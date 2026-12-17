@@ -32,3 +32,6 @@ import VerifiedJudgeKr.Gift.NomineeTrust
 import VerifiedJudgeKr.Gift.NomineeTrustLaws
 import VerifiedJudgeKr.Gift.NomineeTrustCalibration
 import VerifiedJudgeKr.Gift.NomineeTrustHoldout
+import VerifiedJudgeKr.NTS.GoodFaith
+import VerifiedJudgeKr.NTS.GoodFaithLaws
+import VerifiedJudgeKr.NTS.GoodFaithCalibration
