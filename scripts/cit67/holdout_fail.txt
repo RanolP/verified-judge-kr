@@ -1,0 +1,33 @@
+# calibrated가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+79누322-1 # 기대 unlawful; date := 19800311, disposition := .bonus, recipient := some .unclear, realRep := some false — 원고는 직무집행정지로 대표이사 직무를 실제 행사하지 못한 명목상 대표이사에 불과하므로 귀속불분명 소득을 원고에게 상여로 처분할 수 없다고 본 원심을 지지하였다.
+
+81누6-2 # 기대 lawful; date := 19811222, disposition := .bonus, recipient := some .representative — 손금부인된 금액을 대표자에 대한 인정상여로 본 원심의 사실인정에 위법이 없다고 보아 상고를 배척하였다.
+
+82누339-1 # 기대 lawful; date := 19821214, disposition := .bonus, recipient := some .unclear, realRep := some true — 귀속이 분명하지 않은 소득을 대표자 상여로 처분하고 이를 대표자의 종합소득에 포함하여 과세한 것을 적법하다고 본 원심을 지지하였다.
+
+84누81-1 # 기대 unlawful; date := 19840424, disposition := .bonus, realRep := some false — 원고는 경영권을 양도하여 실제로 법인을 경영하지 않은 명목상 대표이사에 불과하므로 그에 대한 인정상여 처분은 위법하다고 본 원심을 지지하였다.
+
+90누1472-1 # 기대 lawful; date := 19901016, disposition := .bonus, recipient := some .unclear, realRep := some true — 원고가 해임 후에도 사실상 대표자로 법인을 경영하였으므로 귀속불분명 소득을 원고에게 상여로 처분한 것이 적법하다고 본 원심을 지지하였다.
+
+90누7289-2 # 기대 unlawful; date := 19910312, disposition := .bonus, recipient := some .shareholder — 소외1은 출자자일 뿐 실질적으로 임원 직무를 수행하지 않았으므로 그에게 귀속된 소득은 배당으로 처분해야 하고 상여 처분은 위법하여 전부 취소된다고 본 원심을 지지하였다.
+
+92누3120-1 # 기대 unlawful; date := 19920714, disposition := .bonus, recipient := some .unclear — 회사정리법상 관리인은 법인의 대표자가 아니므로 귀속불분명 소득을 관리인에게 상여로 처분할 수 없다고 본 원심을 지지하였다.
+
+92누4987-1 # 기대 unlawful; date := 19920728, disposition := .bonus, recipient := some .shareholder — 임원이 아닌 주주에게 상여로 처분한 것은 배당으로 처분해야 할 것이나 그 자체로 취소사유는 아니고, 보전관리인 관리명령 이후에는 인정배당을 할 수 없어 처분이 위법하다고 본 원심을 지지하였다.
+
+92누6747-1 # 기대 unlawful; date := 19920814, disposition := .bonus, recipient := some .otherPerson — 해당 기간 수입은 채권자단의 채무변제에 귀속된 것이 명백하므로 대표자 상여처분은 위법하다고 판단하였다.
+
+92누7771-1 # 기대 lawful; date := 19831231, disposition := .bonus, recipient := some .unclear — 미결산계정 금액은 사외유출되어 귀속이 불분명한 것으로 대표자 인정상여로 처분할 수 있다는 취지로 원심을 파기하였다.
+
+93누1176-1 # 기대 unlawful; date := 19940308, disposition := .bonus, recipient := some .unclear, realRep := some false — 원고는 대표이사 직무대행자였으나 실제로 권한을 행사하지 못하였으므로 대표자로 볼 수 없어 상여처분은 위법하다고 본 원심을 지지하였다.
+
+94누149-1 # 기대 lawful; date := 19950630, disposition := .bonus, recipient := some .unclear, realRep := some true — 관리인 겸 대표이사로서 적극적으로 부당행위를 한 원고는 대표자로 취급되어 상여처분이 적법하다고 본 원심을 지지하였다.
+
+96누14227-1 # 기대 unlawful; date := 19980710, disposition := .bonus, recipient := some .officer — 원고가 임원으로 재직한 회사에 대한 소득처분으로 인정된 의제소득은 위헌결정으로 과세표준에 포함할 수 없다며 이를 적법하다고 본 원심을 파기하였다.
+
+97누9666-2 # 기대 unlawful; date := 19990917, disposition := .dividend, recipient := some .shareholder — 소외2·3이 특수관계자라는 자료가 없어 무상대여 이익이 기타소득에 해당하지 않으므로, 이 부분 처분을 위법하다고 본 원심의 결론은 정당하다며 피고 상고를 기각하였다.
+
+98두16347-2 # 기대 unlawful; date := 19991224, disposition := .bonus, recipient := some .unclear, outflow := some true — 현실귀속 소득 과세에서는 과세관청이 귀속을 입증해야 하고 귀속자가 분명하지 않다고 대표이사에게 현실 귀속되었다고 추정할 수 없으므로, 이 부분 처분을 위법하다고 본 원심을 지지하였다.
+
+98두7350-2 # 기대 unlawful; date := 19881231, disposition := .bonus, recipient := some .officer — 1988년에는 원고에게 현실적으로 귀속된 소득이 없으므로 무상이용 이자를 기타소득으로 본 원심 부분을 파기하고, 미변제 부외예탁금을 1988년 소득으로 볼 수 없다는 결론은 유지하였다.
+
