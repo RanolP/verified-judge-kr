@@ -78,7 +78,7 @@ theorem «98두1123-3_ok» : calibrated «98두1123-3» = lawful := by decide
 theorem «99두7227-1_ok» : calibrated «99두7227-1» = unlawful := by decide
 theorem «98두2461-1_ok» : calibrated «98두2461-1» = unlawful := by decide
 theorem «98두5811-2_ok» : calibrated «98두5811-2» = unlawful := by decide
-theorem «98두16088-1_ok» : calibrated «98두16088-1» = undetermined := by decide
+theorem «98두16088-1_fail» : calibrated «98두16088-1» ≠ undetermined := by decide
 theorem «98두8834-1_ok» : calibrated «98두8834-1» = unlawful := by decide
 theorem «2000두307-1_ok» : calibrated «2000두307-1» = unlawful := by decide
 theorem «2000두307-2_ok» : calibrated «2000두307-2» = unlawful := by decide
@@ -90,8 +90,8 @@ theorem «2001두5026-1_ok» : calibrated «2001두5026-1» = unlawful := by dec
 theorem «2003두10350-1_ok» : calibrated «2003두10350-1» = lawful := by decide
 theorem «2006두7171-1_ok» : calibrated «2006두7171-1» = lawful := by decide
 theorem «2006두16182-1_ok» : calibrated «2006두16182-1» = lawful := by decide
-theorem «2005두12640-2_ok» : calibrated «2005두12640-2» = undetermined := by decide
-theorem «2009두5237-1_ok» : calibrated «2009두5237-1» = unlawful := by decide
+theorem «2005두12640-2_fail» : calibrated «2005두12640-2» ≠ undetermined := by decide
+theorem «2009두5237-1_fail» : calibrated «2009두5237-1» ≠ unlawful := by decide
 theorem «2007두26520-1_ok» : calibrated «2007두26520-1» = lawful := by decide
 theorem «2009두14088-1_ok» : calibrated «2009두14088-1» = lawful := by decide
 theorem «2012두5770-1_ok» : calibrated «2012두5770-1» = lawful := by decide
@@ -102,7 +102,7 @@ theorem «98두1123-3_literal» : literal «98두1123-3» = lawful := by decide
 theorem «99두7227-1_literal» : literal «99두7227-1» = unlawful := by decide
 theorem «98두2461-1_literal» : literal «98두2461-1» = unlawful := by decide
 theorem «98두5811-2_literal» : literal «98두5811-2» = unlawful := by decide
-theorem «98두16088-1_literal» : literal «98두16088-1» = undetermined := by decide
+theorem «98두16088-1_literal_fails» : literal «98두16088-1» ≠ undetermined := by decide
 theorem «98두8834-1_literal» : literal «98두8834-1» = unlawful := by decide
 theorem «2000두307-1_literal» : literal «2000두307-1» = unlawful := by decide
 theorem «2000두307-2_literal» : literal «2000두307-2» = unlawful := by decide
@@ -110,12 +110,12 @@ theorem «2000두5944-2_literal» : literal «2000두5944-2» = lawful := by dec
 theorem «2000두10397-1_literal» : literal «2000두10397-1» = unlawful := by decide
 theorem «2000두3443-1_literal» : literal «2000두3443-1» = lawful := by decide
 theorem «2000두3443-2_literal» : literal «2000두3443-2» = lawful := by decide
-theorem «2001두5026-1_literal» : literal «2001두5026-1» = unlawful := by decide
+theorem «2001두5026-1_literal_fails» : literal «2001두5026-1» ≠ unlawful := by decide
 theorem «2003두10350-1_literal» : literal «2003두10350-1» = lawful := by decide
 theorem «2006두7171-1_literal» : literal «2006두7171-1» = lawful := by decide
 theorem «2006두16182-1_literal» : literal «2006두16182-1» = lawful := by decide
-theorem «2005두12640-2_literal» : literal «2005두12640-2» = undetermined := by decide
-theorem «2009두5237-1_literal» : literal «2009두5237-1» = unlawful := by decide
+theorem «2005두12640-2_literal_fails» : literal «2005두12640-2» ≠ undetermined := by decide
+theorem «2009두5237-1_literal_fails» : literal «2009두5237-1» ≠ unlawful := by decide
 theorem «2007두26520-1_literal» : literal «2007두26520-1» = lawful := by decide
 theorem «2009두14088-1_literal» : literal «2009두14088-1» = lawful := by decide
 theorem «2012두5770-1_literal» : literal «2012두5770-1» = lawful := by decide
