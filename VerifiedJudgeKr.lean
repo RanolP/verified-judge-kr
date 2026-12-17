@@ -141,3 +141,6 @@ import VerifiedJudgeKr.CIT.TimingLaws
 import VerifiedJudgeKr.CIT.TimingCalibration
 import VerifiedJudgeKr.CIT.TimingValidation
 import VerifiedJudgeKr.CIT.TimingHoldout
+import VerifiedJudgeKr.Gift.Scope
+import VerifiedJudgeKr.Gift.ScopeLaws
+import VerifiedJudgeKr.Gift.ScopeCalibration
