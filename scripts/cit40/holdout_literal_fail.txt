@@ -1,0 +1,4 @@
+# literal가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+71누165-1 # 기대 undetermined; date := 19720118, claimedYear := false, item := some .realEstate — 원심은 제17조 제3항 신설 전에는 손익 귀속연도를 대금청산일 또는 소유권이전등기일을 기준으로 정하여야 한다고 보았다. 대법원은 그렇게 해석할 법적 근거가 없고 구 법인세법시행규칙 제6조의3 제2항
+88누7255-1 # 기대 undetermined; date := 19891222, claimedYear := false, item := some .realEstate, statutory := some true — 원심은 고가매입이라면 주식 인수 사업연도에 손금부인해야 하므로 처분이 달라진다며 피고 주장을 배척하였다. 대법원은 투자자산 손익은 양도·대금청산 사업연도에 귀속되고, 고가매입 초과액도 매입연도에는 
+91누1684-3 # 기대 lawful; date := 19920121, claimedYear := true, item := some .loss, accounting := some false — 법적으로 소멸하지 않은 채권은 법인이 대손 회계처리를 한 때에 한하여 그 사업연도의 손금이 되는데, 원고가 실제로 대손처리하였다고 인정할 자료가 없고 그 주장 자체로도 1981 사업연도에서 고려될 
