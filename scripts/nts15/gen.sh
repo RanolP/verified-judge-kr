@@ -11,3 +11,9 @@ python3 scripts/gen_lean_cases.py scripts/nts15/validation.tsv VerifiedJudgeKr/N
   "국세 신의칙·비과세관행·소급과세 검증용 판례 (2015년 이후 선고, 규칙 고정 후)" scripts/nts15/validation_fail.txt \
   literal scripts/nts15/validation_literal_fail.txt
 fi
+if [ -f scripts/nts15/holdout.tsv ]; then
+python3 scripts/gen_lean_cases.py scripts/nts15/holdout.tsv VerifiedJudgeKr/NTS/GoodFaithHoldout.lean \
+  VerifiedJudgeKr.NTS.GoodFaith VJK.NTS.GoodFaith.Holdout calibrated \
+  "국세 신의칙·비과세관행·소급과세 hold-out 판례 (1992~1999년 선고, 규칙 고정 후)" scripts/nts15/holdout_fail.txt \
+  literal scripts/nts15/holdout_literal_fail.txt
+fi
