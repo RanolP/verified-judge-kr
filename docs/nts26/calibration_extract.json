@@ -1,0 +1,1699 @@
+[
+ {
+  "case": "2000두406",
+  "date": "2001-09-14",
+  "file": "대법원_2001-09-14_2000두406.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무신고 증여세 10년 제척기간을 신설한 1990. 12. 31. 개정 국세기본법 부칙 제2조가 소급입법·소급과세금지원칙에 위배되는지",
+    "tax_type": "증여세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": "부칙 제2조: 개정 규정은 1991. 1. 1. 시행 후 최초로 증여세를 부과할 수 있는 날이 개시되는 것부터 적용(제척기간 진행 개시 기준). 이 사건 증여일·기산일은 판결문에 없음",
+    "filed": false,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "부칙 제2조는 시행 후 제척기간 진행이 시작되는 것부터 적용하는 것이어서 진정·부진정 소급입법이 아니고, 부과권 제척기간 규정에는 소급과세금지원칙 위배 문제가 생기지 않는다고 보아 같은 취지의 원심을 지지하고 상고를 기각. 무신고(filed=false)와 10년 적용은 원심이 상속세법 제20조 미신고 시 10년 단서를 적용한 것을 다툰 사건 구조에서 추론한 것임.",
+    "legal_rules": [
+     "국세기본법 부칙(1990. 12. 31.) 제2조는 개정 법률을 시행 후 최초로 증여세를 부과할 수 있는 날이 개시되는 것, 즉 제척기간의 진행이 시작되는 것부터 적용한다는 것으로서 진정소급효 또는 부진정소급효의 입법에 속하지 아니한다.",
+     "부과권은 이미 조세부과의 요건이 완성된 조세채권을 구체적으로 확정하는 권능이므로 그 제척기간에 관한 규정에 대하여는 소급과세금지원칙의 위배 여부가 문제될 수 없다."
+    ]
+   }
+  ],
+  "quote": "국세기본법 부칙(1990. 12. 31.) 제2조 규정은 개정 법률을 그 시행 후 최초로 증여세를 부과할 수 있는 날이 개시되는 것, 즉 제척기간의 진행이 시작되는 것부터 적용한다는 것으로서 제척기간이 이미 경과된 것에 적용한다는 것이 아니므로, 이는 진정소급효 또는 부진정소급효의 입법에 속하지 아니한다"
+ },
+ {
+  "case": "2001두9431",
+  "date": "2002-03-29",
+  "file": "대법원_2002-03-29_2001두9431.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여세과세가액 신고서 미제출 시 증여세 제척기간을 10년으로 연장한 구 국세기본법 제26조의2 제1항 제1호 단서 (가)목의 위헌 여부",
+    "tax_type": "증여세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": false,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "무신고 증여세 10년 제척기간은 신고 실적 저조 및 미등기로 인한 제척기간 도과 방지라는 입법취지와 공평과세 이념에 비추어 입법재량 일탈이 아니어서 재산권 과잉침해가 아니라고 보고, 원심이 적용한 조항의 위헌 주장을 배척. filed=false·10년은 원심이 무신고 단서를 적용한 것에서 추론.",
+    "legal_rules": [
+     "증여세과세가액 신고서를 제출하지 아니한 경우 증여세 제척기간을 10년으로 연장한 구 국세기본법 제26조의2 제1항 제1호 단서 (가)목은 입법자의 합리적 재량의 범위를 일탈하였다고 볼 수 없어 재산권을 과도하게 침해하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국세징수권 소멸시효 규정(제27조 제3항 등)이 증여세 부과처분 무효확인 사건에 적용되는지",
+    "tax_type": "증여세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "other",
+    "holding_note": "국세기본법 제26조는 부과권 제척기간과 징수권 소멸시효를 구분하므로 징수권 소멸시효 규정은 부과처분 무효확인 사건에 적용될 법령이 아니라고 하여 그 위헌 주장을 배척.",
+    "legal_rules": [
+     "국세기본법 제26조는 납세의무가 성립된 상태에서의 실체법적인 국세부과권에 대한 제척기간과 조세채권이 확정된 상태에서의 절차법적인 국세징수권에 대한 소멸시효를 구분하고 있다."
+    ]
+   }
+  ],
+  "quote": "증여세는 이를 부과할 수 있는 날로부터 5년간의 제척기간이 만료된 날 후에는 부과할 수 없되 다만, … 증여세과세가액 신고서를 제출하지 아니한 경우에는 그 제척기간이 10년으로 연장된다고 규정하고 있는바, … 위 제척기간이 입법자의 합리적 재량의 범위를 일탈하였다고 볼 수 없어 그로써 국민의 재산권이 과도하게 침해되었다고는 할 수 없다."
+ },
+ {
+  "case": "2000두6237",
+  "date": "2002-07-23",
+  "file": "대법원_2002-07-23_2000두6237.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종전 처분 취소판결 확정 후 1년 내 위법사유를 보완한 재처분에 제1항 제척기간이 적용되는지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1988~1992 귀속 종합소득세(및 방위세)",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": "제26조의2 제2항 판결 확정 후 1년 내 재처분 특례 - 적용",
+    "special_rule_applies": true,
+    "special_base_date": null,
+    "special_scope_note": "부동산임대소득으로 본 종전처분이 이자소득이라는 이유로 전부 취소 확정된 후, 같은 소득을 이자소득으로 보고 종전 세액을 한도로 한 재처분은 확정판결의 위법사유를 보완한 처분으로 특례 범위 내. 납세자에게 유리한 재처분만 가능하다는 국세행정관행은 부정.",
+    "expired_holding": "not_expired",
+    "holding_note": "판결 확정일로부터 1년 내 위법사유를 보완한 재처분이므로 제척기간 도과 위법이 없다는 원심을 지지. 원고 1의 상고는 기각되었고, 원고 2 부분은 자산합산과세 납세고지 하자라는 제척기간과 무관한 사유로 파기환송(일부 파기).",
+    "legal_rules": [
+     "종전의 과세처분이 위법하다는 이유로 이를 취소하는 판결이 선고·확정된 후 1년 내에 과세관청이 그 잘못을 바로 잡아 다시 과세처분을 한 경우에는 제26조의2 제1항이 정한 제척기간의 적용이 없다.",
+     "과세관청은 납세자에게 유리한 재처분만 할 수 있을 뿐 납세자에게 불리한 재처분을 할 수 없다는 국세행정관행이 존재한다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "종전의 과세처분이 위법하다는 이유로 이를 취소하는 판결이 선고·확정된 후 1년 내에 과세관청이 그 잘못을 바로 잡아 다시 과세처분을 한 경우에는 구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것) 제26조의2 제1항이 정한 제척기간의 적용이 없고"
+ },
+ {
+  "case": "2001두9776",
+  "date": "2003-07-08",
+  "file": "대법원_2003-07-08_2001두9776.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1999. 12. 31. 법률 제6070호로 개정되기 전의 것)",
+   "law_promulgation_no": "6070"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지거래허가구역 내 대금청산 후 허가구역 지정 해제로 계약이 확정적으로 유효가 된 경우 양도소득세 제척기간 기산일",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1998 과세연도(토지거래허가구역 지정 해제 1998. 1.로 계약 확정적 유효)",
+    "filing_due_date": "1999-05-31",
+    "start_date": "1999-06-01",
+    "start_date_note": "계약이 확정적으로 유효가 된 다음 연도 5. 31. 확정신고기한의 다음날. 날짜는 1998. 1. 해제 사실에 법리를 적용해 계산한 것(판결문에 직접 기재 없음). 원심은 대금청산일 1990. 9. 29. 기준 1991. 6. 1. 기산, 1996. 5. 31. 만료로 보았음",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "원심은 양도시기(1990. 9. 29.) 다음 연도 6. 1.부터 5년이 지나 처분이 무효라고 했으나, 대법원은 무효 상태 동안은 양도소득이 없어 신고의무가 없고 계약이 확정적으로 유효가 된 다음 연도 신고기한 다음날부터 제척기간이 진행한다며 파기환송. period 5년은 원심 판단 기재에서 취함.",
+    "legal_rules": [
+     "자산의 양도에 따른 양도소득세 부과의 제척기간은 원칙적으로 과세표준확정신고기한이 종료하는 시점의 다음날인 양도시기 다음 연도 6. 1.부터 진행한다.",
+     "토지거래허가지역 내 토지거래계약이 무효 상태인 동안에는 양도소득이 없어 확정신고의무가 없고, 계약이 확정적으로 유효가 된 다음 연도 5. 1.부터 5. 31.까지 확정신고를 하여야 하며 제척기간은 그 다음날부터 진행한다."
+    ]
+   }
+  ],
+  "quote": "양도인은 토지거래계약이 확정적으로 유효가 된 다음 연도 5. 1.부터 5. 31.까지 같은 법 제110조 제1항 소정의 과세표준확정신고를 하여야 하고, 양도소득세 부과의 제척기간은 그 다음날부터 진행한다."
+ },
+ {
+  "case": "2002두11011",
+  "date": "2004-01-27",
+  "file": "대법원_2004-01-27_2002두11011.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "심판결정이 익금 귀속시기 오류로 종전 처분을 취소한 경우 제척기간이 경과한 다른 사업연도에 익금산입한 재처분이 쟁송 후 특례에 해당하는지",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "1992 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "1999-05-19",
+    "special_rule": "제26조의2 제2항 제1호 심판결정 확정 후 1년 내 처분 특례 - 부적용",
+    "special_rule_applies": false,
+    "special_base_date": "1999-03-12",
+    "special_scope_note": "심판 대상은 1994 귀속 법인세 처분에 한정되므로, 심판결정이 1992 사업연도 익금산입이 정당하다는 취지라도 이미 제척기간이 경과한 1992 사업연도 법인세를 증액하는 처분은 '당해 결정에 따른' 처분이 아님",
+    "expired_holding": "expired",
+    "holding_note": "1992 사업연도 기술개발준비금 익금산입 증액경정은 부과할 수 있는 날부터 5년이 경과한 후의 처분으로 당연무효라는 원심을 지지하여 피고 상고 기각. special_base_date는 심판결정일(1999. 3. 12.)임.",
+    "legal_rules": [
+     "국세심판결정에서 익금의 산입시기가 잘못되었다는 이유로 종전 처분을 취소한 경우, 과세관청이 그 익금을 이미 부과제척기간이 경과한 다른 사업연도의 익금에 산입하여 재처분하는 것은 제26조의2 제2항 제1호의 결정에 따른 처분에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "국세심판결정에서 익금의 산입시기가 잘못되었다는 이유로 종전 처분을 취소하는 결정을 한 경우 과세관청이 당해 익금을 이미 부과제척기간이 경과한 다른 사업연도의 익금에 산입하여 재처분을 하는 것이 국세기본법 제26조의2 제2항 제1호 소정의 … 경우에 해당하지 않는다고 한 사례."
+ },
+ {
+  "case": "2003두1752",
+  "date": "2004-06-10",
+  "file": "대법원_2004-06-10_2003두1752.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속인 1인의 증여세 심판결정을 근거로 망인의 양도소득세를 제척기간 경과 후 증액한 처분이 특별제척기간 적용 재처분인지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1993-11-10",
+    "filing_due_date": "1994-05-31",
+    "start_date": "1994-06-01",
+    "start_date_note": "양도소득세 확정신고기한(1994. 5. 31.)의 다음날. 판결문은 '그 때부터 5년이 되는 1999. 5. 31.'로 만료일을 기재했고 기산일 일자는 법리(신고기한 다음날)에 따라 계산한 것",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2002-04-19",
+    "special_rule": "제26조의2 제2항 판결·결정 확정 후 1년 내 재처분 특례 - 부적용",
+    "special_rule_applies": false,
+    "special_base_date": "2002-02-18",
+    "special_scope_note": "특례는 당해 판결 등에 따른 경정결정이나 부수 처분에 한하고, 판결 등이 취소·변경하는 처분의 효력이 미치는 납세의무자에게만 적용. 원고 2의 증여세 심판결정은 망인이 부담할 양도소득세에 효력이 없어 증액처분은 적법한 재처분이 아님. 심판결정일은 '2002. 2. 18.경'으로 기재",
+    "expired_holding": "expired",
+    "holding_note": "양도일 1993. 11. 10., 제척기간 만료 1999. 5. 31.이므로 2002. 4. 19. 증액처분은 제척기간 도과로 무효이고, 따라서 당초처분(1999. 4. 8.)이 증액처분에 흡수·소멸되지 않는다. 당초처분이 흡수되어 소가 부적법하다며 각하한 원심을 파기환송.",
+    "legal_rules": [
+     "국세부과의 제척기간이 도과된 후에 이루어진 과세처분은 무효이다.",
+     "제26조의2 제2항의 특별제척기간에 의해 과세권자는 당해 판결 등에 따른 경정결정이나 그에 부수되는 처분만을 할 수 있을 뿐, 판결 등에 따르지 아니하는 새로운 결정이나 증액경정결정까지 할 수 있는 것은 아니다.",
+     "납세의무 승계 등 특별한 사정이 없는 한, 판결 등이 취소·변경하는 과세처분의 효력이 미치는 납세의무자에 대하여서만 특례를 적용할 수 있고 제3자에게는 적용할 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세권자로서는 당해 판결 등에 따른 경정결정이나 그에 부수되는 처분만을 할 수 있을 뿐, 판결 등이 확정된 날로부터 1년 내라 하여 당해 판결 등에 따르지 아니하는 새로운 결정이나 증액경정결정까지도 할 수 있는 것은 아니라 할 것이고"
+ },
+ {
+  "case": "2003두278",
+  "date": "2004-12-09",
+  "file": "대법원_2004-12-09_2003두278.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "제척기간이 경과한 1990~1992 사업연도에 잘못 손금산입된 사채인수수수료 부분을 1993 사업연도 이후 손금산입에서 제외할 수 있는지",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "1993 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": "2000-12-15",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "other",
+    "holding_note": "1990~1992 사업연도는 제척기간 경과로 증액경정을 할 수 없을 뿐이고, 그로 인해 덜 납부하는 결과가 생겨도 제척기간 제도가 예정한 것이므로 이를 이유로 이후 사업연도의 적법한 상각액을 손금에서 제외할 수 없다는 원심을 지지(피고 상고 기각). 제척기간 경과 사업연도의 존재는 전제이고 쟁점은 1993 사업연도 손금산입의 적법성이므로 'other'로 분류. assessment_date는 1993 사업연도 증액처분일(당초처분 1999. 3. 18.).",
+    "legal_rules": [
+     "국세부과권의 제척기간 경과로 이전 사업연도의 과세표준과 세액을 증액경정할 수 없게 되어 납세자가 덜 납부하는 결과가 발생하더라도 이는 제척기간 제도가 예정하고 있는 것이므로, 이를 이유로 이후 사업연도에 적법하게 손금산입할 상각액을 손금부인할 수 없다."
+    ]
+   }
+  ],
+  "quote": "국세부과권의 제척기간의 경과로 말미암아 증액경정처분이 안 되는 1990 사업연도부터 1992 사업연도까지 기간 동안 사채발행비로 이미 손금산입된 부분은 제외하고 나머지 사채인수수수료만을 1993. 1. 1. 이후 안분하여 또는 균등하게 손금산입한 것은 위법하다고 한 사례."
+ },
+ {
+  "case": "2003두9473",
+  "date": "2005-03-24",
+  "file": "대법원_2005-03-24_2003두9473.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "제3자(수증자)의 증여세 심판결정을 근거로 제척기간 경과 후 원고에게 한 양도소득세 부과처분에 특례제척기간이 적용되는지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1993-11-10",
+    "filing_due_date": "1994-05-13",
+    "start_date": "1994-05-14",
+    "start_date_note": "사망한 거주자에 대한 상속인의 과세표준 신고기한(상속개시일부터 6월, 1994. 5. 13.)의 다음날. 판결문은 '그 때부터 5년이 경과하는 1999. 5. 13.'을 만료일로 기재했고 기산일 일자는 법리에 따라 계산한 것",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2002-04-19",
+    "special_rule": "제26조의2 제2항 판결·결정 확정 후 1년 내 재처분 특례 - 부적용",
+    "special_rule_applies": false,
+    "special_base_date": null,
+    "special_scope_note": "소외인(수증자)에 대한 증여세 처분의 심판결정은 그 처분의 효력이 미치지 않는 원고의 양도소득세에 특례를 적용할 근거가 되지 못함(제3자에 대한 재처분 불가, 납세의무 승계 등 특별사정 없음)",
+    "expired_holding": "expired",
+    "holding_note": "1993. 11. 10. 부담부증여로 성립한 양도소득세의 제척기간은 1999. 5. 13. 만료되어 2002. 4. 19. 처분은 무효라는 원심을 지지하고 피고 상고 기각.",
+    "legal_rules": [
+     "과세권자는 판결이나 심판결정 등이 확정된 날로부터 1년 내라 하더라도 납세의무 승계 등 특별한 사정이 없는 한, 그 판결 등이 취소·변경하는 과세처분의 효력이 미치는 납세의무자에 대하여서만 경정처분 등을 할 수 있고 제3자에 대하여 재처분을 할 수 없다.",
+     "제26조의2 제2항의 특례제척기간이 적용되지 않는 한 국세부과제척기간이 도과된 후에 이루어진 과세처분은 무효이다."
+    ]
+   }
+  ],
+  "quote": "과세권자는 판결이나 심판결정 등이 확정된 날로부터 1년 내라 하더라도 납세의무가 승계되는 등의 특별한 사정이 없는 한, 당해 판결 등을 받은 자로서 그 판결 등이 취소하거나 변경하고 있는 과세처분의 효력이 미치는 납세의무자에 대하여서만 그 판결 등에 따른 경정처분 등을 할 수 있을 뿐"
+ },
+ {
+  "case": "2005두1688",
+  "date": "2006-02-09",
+  "file": "대법원_2006-02-09_2005두1688.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "시행령 제12조의2 열거 유형이 아닌 허위신고·신고누락으로 상속세 제척기간이 10년으로 연장되는지 및 연장 범위",
+    "tax_type": "상속세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "부정행위가 아니라 신고서 제출자의 '대통령령이 정하는 허위신고 또는 신고누락'(제1항 제1호 (나)목) 해당 여부가 쟁점. 비상속인을 상속인에 포함한 신고는 열거 유형이 아니고, 증여재산 일부 신고누락은 5·6차 처분의 증액사유와 무관",
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "10년 연장 사유가 인정되지 않는다는 원심을 지지(피고 상고 배척). 적용 기간 연수는 판결문에 명시되지 않음(연장이 부정되어 원칙 기간 적용 취지). 판결은 가산금징수처분 부분에 대해서만 처분권주의 위반으로 일부 파기환송.",
+    "legal_rules": [
+     "구 국세기본법 시행령 제12조의2 각 호가 규정한 허위신고 또는 신고누락에 해당하지 않으면 상속세 부과제척기간이 연장되지 않는다.",
+     "부과제척기간이 연장되는 부분도 당해 허위신고 또는 신고누락한 부분에 한정된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "다른 공동상속인(소외인)에 대한 상속세 취소판결 확정을 근거로 원고들에게 추가 부과한 처분에 특례제척기간이 적용되는지",
+    "tax_type": "상속세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": "제26조의2 제2항 판결 확정 후 1년 내 처분 특례 - 부적용",
+    "special_rule_applies": false,
+    "special_base_date": null,
+    "special_scope_note": "소외인에 대한 상속세 취소판결에 따라서는 소외인 상속세 취소에 필요한 처분만 가능하고, 그 처분 효력이 미치지 않는 원고들(제3자)에게 추가 부과 불가",
+    "expired_holding": "expired",
+    "holding_note": "특례제척기간 적용을 부정한 원심을 지지하여 피고의 이 부분 상고 배척.",
+    "legal_rules": [
+     "과세권자는 판결 등이 확정된 날로부터 1년 내라 하더라도 납세의무 승계 등 특별한 사정이 없는 한, 그 판결 등이 취소·변경하는 과세처분의 효력이 미치는 납세의무자에 대하여서만 경정처분 등을 할 수 있고 제3자에 대하여 재처분을 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "시행령 제12조의2 각 호가 규정한 허위신고 또는 신고누락한 경우에 해당하지 않으면 상속세의 부과제척기간이 연장된다고 할 수 없고, 나아가 부과제척기간이 연장되는 부분도 당해 허위신고 또는 신고누락한 부분에 한정된다."
+ },
+ {
+  "case": "2004두3625",
+  "date": "2006-08-24",
+  "file": "대법원_2006-08-24_2004두3625.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속세 부과권 제척기간 내라면 징수권 소멸시효 완성 여부와 상관없이 경정처분을 할 수 있는지",
+    "tax_type": "상속세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1993-11-13",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": "2002-03-11",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "2002. 3. 11. 제4차 경정처분이 상속세 부과권 제척기간 내에 이루어졌으므로 징수권 소멸시효 완성 여부와 무관하게 적법하다는 원심을 지지. 상속세 신고는 1994. 5. 12. 이루어짐. 판결은 신고세액공제·신고불성실가산세 등 다른 쟁점으로 파기환송.",
+    "legal_rules": [
+     "과세관청은 상속세 부과권의 제척기간이 도과하기 전에는 징수권의 소멸시효 완성 여부와 상관없이 경정처분을 할 수 있다."
+    ]
+   }
+  ],
+  "quote": "과세관청은 상속세 부과권의 제척기간이 도과하기 전에는 징수권의 소멸시효 완성 여부와 상관없이 경정처분을 할 수 있다."
+ },
+ {
+  "case": "2006두11750",
+  "date": "2008-10-23",
+  "file": "대법원_2008-10-23_2006두11750.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2006. 4. 28. 법률 제7930호로 개정되기 전의 것)",
+   "law_promulgation_no": "7930"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주된 납세의무자(법인)의 1996 사업연도 법인세·특별부가세 무신고 시 7년 제척기간 적용 여부",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "1996 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": false,
+    "fraud": false,
+    "fraud_note": "신고기한 내 신고했다고 볼 증거가 없어 무신고 7년 적용. 부정행위 판단은 없음",
+    "offshore": null,
+    "period_years_applied": 7,
+    "assessment_date": "2003-12-02",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "주된 납세의무자에 대한 2003. 12. 2. 부과처분이 무신고 7년 제척기간 내라는 원심을 지지. fraud=false는 무신고만 근거로 7년을 적용한 것에서 기재.",
+    "legal_rules": [
+     "법정신고기한 내 과세표준신고를 하였다고 볼 증거가 없으면 무신고로서 7년의 부과제척기간이 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "제2차 납세의무에 대한 부과 제척기간의 독자 진행 여부와 기산일",
+    "tax_type": "법인세",
+    "taxpayer_kind": "제2차납세의무자",
+    "tax_period": "1996 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": "제2차 납세의무가 성립한 날(적어도 주된 납세의무의 납부기한 경과 후). 구체적 일자는 판결문에 없음",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "제2차 납세의무에도 주된 납세의무와 별도로 제척기간이 진행하고 그 성립일부터 5년이라는 법리를 선언. 원고(과점주주 교회)에 대한 처분은 성립일부터 5년 내라 적법. 원심의 '제척기간 규정 부적용' 이유 설시는 부적절하나 결론은 정당하다고 함.",
+    "legal_rules": [
+     "제2차 납세의무에 대해서도 주된 납세의무와는 별도로 부과 제척기간이 진행한다.",
+     "제2차 납세의무의 부과 제척기간은 특별한 사정이 없는 한 부과할 수 있는 날인 제2차 납세의무가 성립한 날로부터 5년간이다.",
+     "제2차 납세의무의 성립시기는 적어도 주된 납세의무의 납부기한이 경과한 이후이다.",
+     "국세를 부과할 수 있는 날은 신고기한이 규정된 경우를 제외하고 원칙적으로 납세의무의 성립시기이다."
+    ]
+   }
+  ],
+  "quote": "제2차 납세의무에 대해서도 주된 납세의무와는 별도로 그 부과의 제척기간이 진행하고, 그 부과 제척기간은 특별한 사정이 없는 한 이를 부과할 수 있는 날인 제2차 납세의무가 성립한 날로부터 5년간으로 봄이 상당하다."
+ },
+ {
+  "case": "2007두16974",
+  "date": "2009-12-24",
+  "file": "대법원_2009-12-24_2007두16974.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신고한 납세자가 부정행위(가공 매입·매출세금계산서)를 하였으나 포탈세액이 없는 경우 세금계산서합계표 불성실가산세의 제척기간이 10년인지 5년인지",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "1997년 제1기~1998년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "가공 매입세금계산서와 동액의 가공 매출세금계산서로 신고하여 포탈세액이 없음. 부정행위가 있었더라도 그로 인한 포탈·환급·공제가 없으면 10년 조항 부적용(타인의 무자료 주류매출 조세포탈 가담도 자신의 포탈세액이 없으면 동일). 포탈 여부는 가산세 제외 본세액 기준, 가공 매출세액 초과분에 한해 포탈 인정. fraud=false는 '부정행위로 포탈'의 10년 요건 불충족을 뜻함",
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2004-01-08",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "포탈세액이 없어 제1항 제3호의 5년이 적용되고 2004. 1. 8. 가산세 부과처분은 제척기간 경과 후로 무효라는 원심을 지지하고 피고 상고 기각.",
+    "legal_rules": [
+     "법정신고기한 내에 과세표준신고서를 제출한 납세자가 사기 기타 부정한 행위를 하였더라도 그로 인하여 국세를 포탈하거나 환급·공제받지 아니하는 경우에는 부과제척기간은 원칙으로 돌아가 5년이 되고, 다른 납세자의 조세포탈에 가담하였더라도 자신의 포탈세액 등이 없는 이상 같다.",
+     "신고납세방식 국세의 포탈이나 부정 환급·공제 여부는 가산세를 제외한 본세액을 기준으로 판단한다.",
+     "가공 매출세금계산서와 가공 매입세금계산서를 기초로 부가가치세를 신고한 경우 가공 매출세액을 초과하는 부분에 한하여 포탈이나 부정 환급·공제가 있었다고 본다."
+    ]
+   }
+  ],
+  "quote": "법정신고기한 내에 과세표준신고서를 제출한 납세자가 사기 기타 부정한 행위를 하였다고 하더라도 그로 인하여 국세를 포탈하거나 환급·공제받지 아니하는 경우에는 원칙으로 돌아가 그 부과제척기간은 5년이 되고, 이는 당해 납세자가 다른 납세자의 조세포탈 등에 가담하였더라도 자신의 포탈세액 등이 없는 이상 달리 볼 것은 아니다."
+ },
+ {
+  "case": "2007두11382",
+  "date": "2010-04-29",
+  "file": "대법원_2010-04-29_2007두11382.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2006. 12. 30. 법률 제8139호로 개정되기 전의 것)",
+   "law_promulgation_no": "8139"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인의 허위 세금계산서 수취로 인한 대표자 인정상여 소득세에 10년(부정행위) 제척기간이 적용되는지 및 제척기간 도과 후 소득금액변동통지의 적법성",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1995~1997 귀속",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": "판결문은 '늦어도 2003. 6. 1. 부과제척기간이 모두 도과'라고만 기재(1997 귀속분 기준). 개별 기산일 미기재",
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "허위 세금계산서 수취·매입 과다계상은 법인세 포탈 행위로 볼 수 있을지언정, 대표자가 인정상여처분까지 예상하여 소득세를 포탈하려 한 것으로 보기 어려워 대표자 소득세에 관해서는 부정행위 포탈 아님",
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2003-08-11",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심은 10년 적용으로 2003. 8. 11. 소득금액변동통지가 적법하다고 했으나, 대법원은 대표자 소득세 제척기간은 제3호 5년으로 2003. 6. 1.까지 도과했으므로 원천징수의무도 성립할 수 없어 통지가 위법하다며 1995~1997 사업연도분 부분을 파기환송(나머지 상고 기각). 원고는 원천징수의무자인 법인이나 제척기간 판단 대상은 대표자(원천납세의무자)의 소득세. assessment_date는 소득금액변동통지일. 5년 조항 근거법은 구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것) 제26조의2 제1항 제3호.",
+    "legal_rules": [
+     "원천납세의무자의 소득세 납세의무가 부과제척기간 도과 등으로 이미 소멸하였다면 법인의 원천징수의무도 성립할 수 없으므로 그 후에 이루어진 소득금액변동통지는 위법하다.",
+     "법인 대표자가 허위 세금계산서로 법인 소득을 은닉한 경우 인정상여처분까지 예상하여 소득세를 포탈하려 한 것으로 보기 어려우므로, 그 인정상여 소득세에 관하여는 '사기 기타 부정한 행위로써 국세를 포탈한 경우'에 해당하지 않고 제척기간은 5년이다."
+    ]
+   }
+  ],
+  "quote": "그 인정상여처분으로 인한 소득세에 관한 한 구 국세기본법(2006. 12. 30. 법률 제8139호로 개정되기 전의 것) 제26조의2 제1항 제1호에서 정한 ‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수는 없고, 해당연도 귀속분 소득세에 대한 부과제척기간은 원칙으로 돌아가 … 제3호에 의하여 5년이 된다"
+ },
+ {
+  "case": "2008두12160",
+  "date": "2010-09-30",
+  "file": "대법원_2010-09-30_2008두12160.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것)",
+   "law_promulgation_no": "9911"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자 부동산 무상제공에 대한 부당행위계산 부인 과세에서 무신고 시 7년 제척기간 적용 여부(1998 귀속)",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1998 귀속",
+    "filing_due_date": "1999-05-31",
+    "start_date": "1999-06-01",
+    "start_date_note": "종합소득세 확정신고기한 다음날. 신고기한·기산일은 판결문에 없고 소득세법 규정으로 계산한 것",
+    "filed": false,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 7,
+    "assessment_date": "2006-05-22",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "부당행위계산 부인 과세에도 법정신고기한 내 과세표준신고서 미제출이면 제1항 제2호 7년이 적용되므로 7년 내 처분은 적법하다는 원심을 지지하고 상고 기각.",
+    "legal_rules": [
+     "부당행위계산 부인에 의한 과세에서도 법정신고기한 내에 과세표준신고서가 제출되지 않은 경우에는 무신고 7년의 부과제척기간(제26조의2 제1항 제2호)이 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "위와 같은 사안의 1999 귀속 종합소득세 7년 제척기간 적용",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1999 귀속",
+    "filing_due_date": "2000-05-31",
+    "start_date": "2000-06-01",
+    "start_date_note": "종합소득세 확정신고기한 다음날. 신고기한·기산일은 판결문에 없고 소득세법 규정으로 계산한 것",
+    "filed": false,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 7,
+    "assessment_date": "2006-06-21",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "쟁점 1과 같은 이유로 7년 내 처분으로 적법.",
+    "legal_rules": [
+     "부당행위계산 부인에 의한 과세에서도 법정신고기한 내에 과세표준신고서가 제출되지 않은 경우에는 무신고 7년의 부과제척기간이 적용된다."
+    ]
+   }
+  ],
+  "quote": "부당행위계산 부인에 의한 과세에서 법정신고기간 내에 과세표준신고서가 제출되지 않은 경우에는 구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것) 제26조의2 제1항 제2호가 적용되므로 종합소득세 부과제척기간을 7년이라고 본 원심판단을 수긍한 사례."
+ },
+ {
+  "case": "2008두10522",
+  "date": "2010-12-23",
+  "file": "대법원_2010-12-23_2008두10522.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인 등기부상 대표이사에 대한 인정상여 종합소득세(1996 귀속)에 부정행위 10년 제척기간이 적용되는지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1996 귀속",
+    "filing_due_date": "1997-05-31",
+    "start_date": "1997-06-01",
+    "start_date_note": "종합소득세 확정신고기한(다음 연도 5. 31.)의 다음날(판결문에 기산일 1997. 6. 1. 명시, 신고기한은 그로부터 역산)",
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "법인의 가공 세금계산서 수취는 대표이사가 인정상여처분까지 예상하여 소득세를 포탈하려 한 행위로 보기 어려워 제1항 제1호 부적용",
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2004-02-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "기산일부터 5년이 경과한 2004. 2. 1. 처분은 무효이므로 제척기간이 도과하지 않았다는 원심 판단은 잘못이나, 원고가 실질 운영자가 아니어서 위법하다는 원심 결론이 정당하므로 상고 기각(직권 판단).",
+    "legal_rules": [
+     "국세부과의 제척기간이 경과한 후에 이루어진 부과처분은 무효이다.",
+     "과세표준과 세액을 신고하는 국세의 부과제척기간은 신고기한 다음날부터 기산한다.",
+     "법인 대표자가 인정상여처분을 받을 것까지 예상하여 소득세를 포탈하려 한 것으로 보기 어려우면 인정상여 소득세의 제척기간은 5년이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 사안의 1997 귀속 종합소득세 제척기간",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1997 귀속",
+    "filing_due_date": "1998-05-31",
+    "start_date": "1998-06-01",
+    "start_date_note": "판결문에 기산일 1998. 6. 1. 명시",
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "쟁점 1과 같음",
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2004-02-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "쟁점 1과 같은 이유로 제척기간 도과 후 처분으로 무효.",
+    "legal_rules": [
+     "법인 대표자가 인정상여처분을 받을 것까지 예상하여 소득세를 포탈하려 한 것으로 보기 어려우면 인정상여 소득세의 제척기간은 5년이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010두13234",
+  "date": "2012-05-09",
+  "file": "대법원_2012-05-09_2010두13234.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2006. 4. 28. 법률 제7930호로 개정되기 전의 것)",
+   "law_promulgation_no": "7930"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주된 납세의무자에 대한 당초 부과처분 직권취소 후 새로운 부과처분이 있은 경우 과점주주 제2차 납세의무의 제척기간 기산",
+    "tax_type": "법인세",
+    "taxpayer_kind": "제2차납세의무자",
+    "tax_period": "2001 사업연도",
+    "filing_due_date": null,
+    "start_date": "2005-06-01",
+    "start_date_note": "새로운 부과처분의 납부기한(2005. 5. 31.) 다음날 - 제2차 납세의무 성립일은 빨라야 주된 납세의무 납부기한 경과 후. 직권취소된 당초 부과처분(2003. 1. 16., 납부기한 2003. 1. 31.)은 기준이 되지 않음",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2008-05-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "제2차 납세의무 제척기간은 빨라야 2005. 6. 1.부터 5년인 2010. 5. 31. 만료하므로 2008. 5. 28. 처분은 적법하다는 원심을 지지하고 상고 기각. 주된 세목은 2001 사업연도 법인세(계산서미교부가산세).",
+    "legal_rules": [
+     "법인의 과점주주 등이 부담하는 제2차 납세의무에 대해서는 주된 납세의무와 별도로 부과제척기간이 진행하고, 특별한 사정이 없는 한 제2차 납세의무가 성립한 날로부터 5년간이다.",
+     "제2차 납세의무의 성립시기는 적어도 주된 납세의무의 납부기한이 경과한 이후이다.",
+     "직권취소된 당초 부과처분은 제2차 납세의무 성립의 전제가 되는 주된 납세의무에 관한 부과처분이라고 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "법인의 과점주주 등이 부담하는 제2차 납세의무에 대해서는 주된 납세의무와 별도로 부과제척기간이 진행하고, 부과제척기간은 특별한 사정이 없는 한 이를 부과할 수 있는 날인 제2차 납세의무가 성립한 날로부터 5년간으로 봄이 상당하다."
+ },
+ {
+  "case": "2013두5555",
+  "date": "2013-07-11",
+  "file": "대법원_2013-07-11_2013두5555.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2006. 12. 30. 법률 제8139호로 개정되기 전의 것)",
+   "law_promulgation_no": "8139"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근로소득만 있는 거주자가 연말정산으로 납부했으나 누락된 다른 근로소득(인정상여)이 있는 경우 제척기간이 5년인지 7년인지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2002 귀속",
+    "filing_due_date": "2003-05-31",
+    "start_date": "2003-06-01",
+    "start_date_note": "종합소득세 확정신고기한 다음날. 신고기한·기산일은 판결문에 없고 소득세법 제70조로 계산한 것",
+    "filed": true,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2010-01-04",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "과세표준확정신고서는 제출하지 않았으나 연말정산으로 소득세를 납부한 근로소득자는 과소신고와 같이 취급되어 무신고 7년(제2호)이 아닌 5년(제3호)이 적용된다는 원심을 지지하고 피고 상고 기각. filed=true는 실제 신고서 제출이 아니라 '무신고에 해당하지 않음'을 표시한 것. 2002 귀속 임대소득이 있다는 피고 주장도 배척.",
+    "legal_rules": [
+     "제26조의2 제1항 제2호의 7년은 과세표준확정신고 의무가 있음에도 아예 신고하지 아니한 무신고에 적용되고, 과소신고에는 제3호의 5년이 적용된다.",
+     "근로소득만 있는 거주자가 연말정산에 의하여 소득세를 납부한 경우 연말정산에서 누락된 다른 근로소득이 있더라도 그 소득세의 부과제척기간은 특별한 사정이 없는 한 5년이다."
+    ]
+   }
+  ],
+  "quote": "근로소득만 있는 거주자가 연말정산에 의하여 소득세를 납부한 경우에는 연말정산에서 누락된 다른 근로소득이 있다고 하더라도 그 소득세에 대한 부과제척기간은 특별한 사정이 없는 한 5년으로 보아야 할 것이다."
+ },
+ {
+  "case": "2013두7667",
+  "date": "2013-12-12",
+  "file": "대법원_2013-12-12_2013두7667.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부당행위계산 은폐를 위한 명의신탁 및 허위 매매계약서·대금 허위지급이 '사기 기타 부정한 행위'로서 법인세 제척기간 10년 사유인지(2001 사업연도 저가매입)",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2001 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": true,
+    "fraud_note": "특수관계 없는 직원 배우자 명의로 주식을 취득·양도하고 허위 매매계약서 작성, 대금 허위지급, 명의자 명의 증권거래세·양도소득세 신고 등 적극적 행위로 부당행위계산 거래를 은폐. 단순 명의신탁이나 단순 무신고·허위신고와 구별되며, 세무회계·기업회계 차이 금액이라도 부정행위로 얻은 소득으로 봄",
+    "offshore": null,
+    "period_years_applied": 10,
+    "assessment_date": "2010-04-08",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "원심은 명의신탁이 공정거래법 규제 회피 목적일 뿐이라며 5년을 적용해 처분을 위법하다고 했으나, 대법원은 부정행위에 해당하여 10년이 적용된다며 파기환송(대법원 법리 방향에 따라 not_expired로 기재).",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 아니하거나 허위의 신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의위장이 조세회피 목적에서 비롯되고 허위 매매계약서 작성, 대금 허위지급, 허위 신고·등기, 허위 장부 작성 등 적극적 행위가 부가되면 '사기 기타 부정한 행위'에 해당한다.",
+     "부당행위계산 부인 세무조정금액은 원칙적으로 부정행위로 얻은 소득이 아니나, 부당행위계산 거래를 은폐하기 위해 타인 명의로 거래하고 적극적으로 서류를 조작·허위기재한 경우에는 부정행위로 국세를 포탈한 경우로서 법인세 제척기간이 10년이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 사안의 2004 사업연도 저가양도분 법인세 10년 제척기간",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2004 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": true,
+    "fraud_note": "쟁점 1과 같음(양도 시에도 명의자를 매도인으로 한 계약서 작성 및 명의자 명의 양도소득세 신고)",
+    "offshore": null,
+    "period_years_applied": 10,
+    "assessment_date": "2010-04-08",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "쟁점 1과 같은 이유로 10년 적용. 2004 사업연도분은 5년 적용 시에도 도과 여부가 달라질 수 있으나 판결은 사업연도별로 구분하지 않고 원심 전부를 파기함.",
+    "legal_rules": [
+     "부당행위계산 거래를 은폐하기 위해 타인 명의로 거래하고 적극적으로 서류를 조작·허위기재한 경우 그 법인세의 부과제척기간은 10년이다."
+    ]
+   }
+  ],
+  "quote": "‘사기 기타 부정한 행위’라 함은 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 다른 어떤 행위를 수반함이 없이 단순히 세법상의 신고를 하지 아니하거나 허위의 신고를 함에 그치는 것은 여기에 해당하지 않는다."
+ },
+ {
+  "case": "2013두22109",
+  "date": "2014-04-10",
+  "file": "대법원_2014-04-10_2013두22109.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2006. 12. 30. 법률 제8139호로 개정되기 전의 것)",
+   "law_promulgation_no": "8139"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득처분 소득 외 다른 종합소득이 없는 자가 원래 확정신고기한 내 신고하지 않은 경우 무신고 7년이 적용되는지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2004 귀속",
+    "filing_due_date": "2005-05-31",
+    "start_date": "2005-06-01",
+    "start_date_note": "소득 귀속 과세기간의 종합소득 확정신고기한 다음날(다음 연도 6. 1.)부터 기산. 판결문에 2005. 6. 1. 명시",
+    "filed": true,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2011-06-13",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심은 2005. 5. 31.까지 신고서 미제출로 7년을 적용해 2011. 6. 13. 소득금액변동통지가 적법하다고 했으나, 대법원은 소득처분 소득만 있는 자는 신고·납부의무가 유예되어 무신고(제2호)가 아니므로 5년이 적용되고, 원천납세의무자의 소득세가 제척기간 도과로 소멸한 후의 통지는 위법하다며 파기환송. filed=true는 실제 신고가 아니라 '무신고에 해당하지 않음'을 표시. 원고는 원천징수의무자 법인이나 제척기간 판단 대상은 귀속자(개인)의 종합소득세이고 assessment_date는 소득금액변동통지일.",
+    "legal_rules": [
+     "소득처분에 따른 소득의 귀속자의 종합소득세 납세의무는 소득이 귀속된 과세기간이 종료하는 때에 성립하고, 부과제척기간은 다음 연도 6. 1.부터 기산된다.",
+     "소득처분에 따른 소득이 귀속된 과세기간에 다른 종합소득이 없는 자는 신고·납부의무가 유예되므로 원래의 확정신고기한 내에 신고서를 제출하지 않더라도 제26조의2 제1항 제2호의 무신고에 해당하지 않고 5년의 제척기간이 적용된다.",
+     "원천납세의무자의 소득세 납세의무가 부과제척기간 도과로 소멸한 후의 소득금액변동통지는 위법하다."
+    ]
+   }
+  ],
+  "quote": "소득처분에 따른 소득이 귀속된 과세기간에 다른 종합소득이 없는 자에게는 소득이 귀속되는 과세기간에 관한 종합소득세의 과세표준 및 세액을 신고·납부하여야 할 의무가 유예되므로, 원래의 종합소득 과세표준 확정신고기한 내에 과세표준신고서를 제출하지 않더라도 … 5년의 원칙적인 국세의 부과제척기간이 적용된다."
+ },
+ {
+  "case": "2000두2181",
+  "date": "2002-03-12",
+  "file": "대법원_2002-03-12_2000두2181.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "처분의 동일성 범위 내 처분사유 변경(이자소득→대금업 사업소득) 시 제척기간 경과 여부 판단 기준시점",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "처분의 동일성이 유지되는 범위 내의 처분사유 변경은 새로운 처분이 아니므로 제척기간 경과 여부는 당초 처분시를 기준으로 판단한다. 처분사유 변경이 제척기간 경과 후 이루어졌더라도 무관하다고 본 원심을 지지하여 원고 상고를 기각했다. 당초 처분일·과세연도 등 구체적 날짜는 판결문에 없음.",
+    "legal_rules": [
+     "처분의 동일성이 유지되는 범위 내에서 처분사유를 변경하는 것은 새로운 처분이 아니므로 국세부과 제척기간 경과 여부는 당초 처분시를 기준으로 판단하고 처분사유 변경시를 기준으로 하지 않는다.",
+     "합산과세되는 종합소득의 범위 안에서 소득의 원천만 달리 주장하는 것은 처분의 동일성 범위 내의 처분사유 변경이다."
+    ]
+   }
+  ],
+  "quote": "처분의 동일성이 유지되는 범위 내에서 처분사유를 변경하는 것은 새로운 처분이라고 할 수 없으므로 국세부과의 제척기간이 경과되었는지 여부도 당초의 처분시를 기준으로 판단하여야 하고 처분사유 변경시를 기준으로 판단하여서는 아니 된다."
+ },
+ {
+  "case": "2000두5852",
+  "date": "2002-04-23",
+  "file": "대법원_2002-04-23_2000두5852.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1994. 12. 22. 법률 제4810호로 개정되기 전의 것)",
+   "law_promulgation_no": "4810"
+  },
+  "is_26_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "조합 현물출자의 양도시기(동업계약 체결일)를 기준으로 한 양도소득세 부과제척기간 경과",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1991-03-09",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": "양도시기를 동업계약 체결일(1991. 3. 9.)로 봄. 신고기한·기산일은 판결문에 명시되지 않음",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "양도소득세 사안. 연립주택 재건축 계약을 동업계약으로 보고 조합에 대한 현물출자 이행시(동업계약 체결일)를 양도시기로 보아 부과제척기간이 경과하였다고 판단한 원심을 지지하여 피고 상고를 기각했다. 기간 연수·처분일은 판결문에 없음.",
+    "legal_rules": [
+     "조합에 대한 자산의 현물출자는 자산의 유상이전으로서 양도소득세의 과세원인인 양도에 해당하고, 그 양도시기는 조합에 현물출자를 이행한 때이다."
+    ]
+   }
+  ],
+  "quote": "조합에 대한 자산의 현물출자는 자산의 유상이전으로서 양도소득세의 과세원인인 양도에 해당하고, 그 양도시기는 조합에 현물출자를 이행한 때이다."
+ },
+ {
+  "case": "2000두6657",
+  "date": "2002-09-24",
+  "file": "대법원_2002-09-24_2000두6657.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "불복절차 계속 중 제척기간 만료 후 과세관청의 감액경정처분 가능 여부",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "1992 사업연도",
+    "filing_due_date": "1993-03-25",
+    "start_date": null,
+    "start_date_note": "원심이 '1992 사업연도 법인세 신고기한인 1993. 3. 25.부터 5년'이라고 설시. 기산일 자체는 별도로 명시되지 않음",
+    "filed": true,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "1998-03-26",
+    "special_rule": "제2항(불복 결정·판결 확정일부터 1년) 관련: 제척기간 만료 후에는 원칙적으로 감액경정 포함 어떠한 처분도 불가하나, 불복절차 계속 중 납세자 불복을 받아들이는 감액경정·취소는 언제든지 가능",
+    "special_rule_applies": true,
+    "special_base_date": null,
+    "special_scope_note": "당초처분이 제척기간 내에 이루어지고 납세자가 불복절차로 다투는 중이면, 소송 도중 제척기간이 만료되어도 불복 취지를 받아들이는 감액경정(2000. 4. 24.)은 적법",
+    "expired_holding": "other",
+    "holding_note": "당초처분(1998. 3. 26.)은 제척기간 내. 원심은 제척기간 경과 후의 감액경정처분(2000. 4. 24.)을 무효로 보았으나, 대법원은 불복절차 계속 중 감액경정은 제척기간 만료와 무관하게 가능하다며 파기환송했다. 기간 경과 자체는 다툼이 없고 '감액경정은 제척기간의 제한을 받지 않는다'는 예외 판단이므로 other로 분류.",
+    "legal_rules": [
+     "제척기간이 만료되면 과세권자는 새로운 결정이나 증액경정결정은 물론 감액경정결정 등 어떠한 처분도 할 수 없음이 원칙이다.",
+     "납세자가 항고소송 등 불복절차로 당초 과세처분을 다투는 경우 과세관청이 불복내용의 전부 또는 일부를 받아들여 감액경정하거나 취소하는 것은 불복절차 계속 중 언제든지 가능하고, 제척기간 만료를 이유로 위법해지지 않는다."
+    ]
+   }
+  ],
+  "quote": "납세자가 항고소송 등 불복절차를 통하여 당초의 과세처분을 다투고 있는 경우에 과세관청이 납세자의 불복내용의 전부 또는 일부를 받아들여 당초의 과세처분을 감액경정하거나 취소하는 것은 그 불복절차의 계속중 언제든지 가능하다고 보아야 하며, 과세제척기간이 만료되었다는 이유 때문에 그러한 처분이 불가능하거나 위법하다고 해석할 것은 아니다."
+ },
+ {
+  "case": "2002두2826",
+  "date": "2003-10-10",
+  "file": "대법원_2003-10-10_2002두2826.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여의제(구 상속세법 제34조 제1항) 수증자가 증여세 신고서를 미제출한 경우 부과제척기간 10년 적용 여부",
+    "tax_type": "증여세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": false,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "원심은 증여의제 수증자에게는 신고의무가 없다며 5년을 적용해 처분을 무효로 보았다. 대법원은 법령상 증여의제되는 자도 신고의무가 있으므로 신고기한 내 미제출 시 10년이 적용된다며 파기환송했다. 증여일·처분일 등 날짜는 판결문에 없음.",
+    "legal_rules": [
+     "법령에 의하여 증여받은 것으로 의제되는 자도 증여세 납세의무자로서 신고의무가 있으므로, 신고기한 내 증여세 신고서를 제출하지 않으면 부과제척기간은 10년이다."
+    ]
+   }
+  ],
+  "quote": "당사자의 합의에 의하여 증여를 받은 자뿐만 아니라, 법령에 의하여 증여받은 것으로 의제되는 자 역시 증여세의 납세의무자로서 신고의무가 있다고 보아야 하므로, 이러한 신고의무를 부담하는 자가 증여세 신고서를 신고기한 내에 제출하지 아니한 이상 그 증여세에 대한 부과제척기간은 10년으로 봄이 상당하다."
+ },
+ {
+  "case": "2002두9971",
+  "date": "2004-02-13",
+  "file": "대법원_2004-02-13_2002두9971.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 6. 11. 법률 제4561호로 개정되기 전의 것)",
+   "law_promulgation_no": "4561"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "제척기간 도과 후 증액경정처분의 효력과 당초처분 확정부분에 대한 쟁송 가부",
+    "tax_type": "상속세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": "판결문은 만료일(1997. 6. 11.)만 적시하고 기산일은 적시하지 않음",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": "1997-05-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "제척기간 만료일(1997. 6. 11.) 후의 6차 증액경정처분은 증액부분만 무효이고 그 전 당초처분은 유효하므로 당초처분 확정부분의 위법을 다시 다툴 수 없다고 본 원심을 지지했다(이 부분 원고 상고 배척). assessment_date는 제척기간 내 당초처분인 4차 처분일.",
+    "legal_rules": [
+     "증액경정처분이 제척기간 도과 후에 이루어진 경우 증액부분만 무효로 되고 제척기간 도과 전의 당초 처분은 유효하므로, 납세의무자는 증액경정처분이 있었다는 이유만으로 당초 처분에 의하여 확정된 부분의 위법을 다시 다툴 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공동상속인별 개별고지세액 기준으로 5차 처분(1998. 12. 7.)이 증액경정인지 여부와 제척기간 도과",
+    "tax_type": "상속세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": "1998-12-07",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "5차 처분은 총세액은 감소했으나 원고들 개별고지세액이 증가하여 4차 처분에 대한 증액경정처분이고, 제척기간 만료일(1997. 6. 11.) 후에 이루어져 무효이다. 원심은 5차 처분을 감액경정으로 보아 유효로 취급했으나 대법원은 4차 처분 세액 초과부분 전체를 취소해야 한다며 원고 패소부분을 파기환송했다.",
+    "legal_rules": [
+     "공동상속인이 있는 경우 상속세경정처분이 증액경정인지 감액경정인지는 각 공동상속인에게 고지된 개별 세액을 기준으로 판단하고 총 상속세액을 기준으로 하지 않는다."
+    ]
+   }
+  ],
+  "quote": "증액경정처분이 제척기간 도과 후에 이루어진 경우에는 증액부분만이 무효로 되고 제척기간 도과 전에 있었던 당초 처분은 유효한 것이므로, 납세의무자로서는 그와 같은 증액경정처분이 있었다는 이유만으로 당초 처분에 의하여 이미 확정되었던 부분에 대하여 다시 위법 여부를 다툴 수는 없다."
+ },
+ {
+  "case": "2002두12137",
+  "date": "2004-09-24",
+  "file": "대법원_2004-09-24_2002두12137.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 전 다른 원인으로 상속인 명의 등기된 재산을 신고누락한 경우 10년 연장 제척기간 적용 여부",
+    "tax_type": "상속세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "부정행위 판단이 아니라 구 시행령 제12조의2 제2호의 '허위신고 또는 신고누락'(상속인 명의로 등기하지 않은 재산의 신고누락) 해당 여부로 10년 적용",
+    "offshore": null,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "상속세 신고서는 제출했으나 원고 1 명의로 미리 등기된 제3부동산을 신고에서 누락. '상속인 명의로 등기 등을 하지 아니한 경우'에는 상속개시 전 상속 아닌 원인으로 상속인 명의 등기된 경우도 포함되므로 10년이 적용되고 처분은 기간 내라는 원심을 지지했다. 상속개시일(1992년경 망인 사망)·처분일은 판결문에 명시 없음.",
+    "legal_rules": [
+     "구 국세기본법 시행령 제12조의2 제2호의 '상속인 명의로 등기 등을 하지 아니한 경우'란 상속개시 후 당해 상속을 원인으로 하는 이전등기를 하지 않은 경우를 말하고, 상속개시 전 다른 원인으로 미리 상속인 명의 이전등기가 된 경우도 포함된다."
+    ]
+   }
+  ],
+  "quote": "'상속인 명의로 등기 등을 하지 아니한 경우'라 함은 상속개시 후 상속재산에 대하여 당해 상속을 원인으로 하는 이전등기 등을 하지 아니한 경우를 의미하고, 따라서 상속개시 이전에 상속 아닌 다른 사유를 원인으로 하여 미리 상속인 명의의 이전등기가 이루어져 있었던 경우는 위에서 말하는 '상속인 명의로 등기 등을 하지 아니한 경우'에 포함된다."
+ },
+ {
+  "case": "2004두11459",
+  "date": "2005-02-25",
+  "file": "대법원_2005-02-25_2004두11459.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1989. 12. 30. 법률 제4177호로 개정되기 전의 것)",
+   "law_promulgation_no": "4177"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "제2항 특례(판결 확정 후 1년)로 증액경정 가능 여부 및 청구기각 판결이 '판결'에 포함되는지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2001-12-10",
+    "special_rule": "제2항 쟁송 특례(판결 확정일부터 1년): 판결에 따른 경정결정·부수처분만 가능하고 새로운 결정·증액경정은 불가, 청구기각 판결은 해당 없음 → 부적용",
+    "special_rule_applies": false,
+    "special_base_date": "2001-06-15",
+    "special_scope_note": "대상 처분은 당초처분보다 세액이 증가한 증액경정(양도소득세·방위세)으로 판결에 따른 처분이 아니고, 근거로 든 대전고법 96구2680 판결은 원고 청구기각 판결이어서 특례의 '판결'에 해당하지 않음",
+    "expired_holding": "expired",
+    "holding_note": "양도소득세·방위세 사안. 일반 제척기간(5년) 경과 후 판결 확정(2001. 6. 15.) 1년 내 이루어진 증액경정처분(2001. 12. 10.)은 무효라는 원심을 지지하여 이 부분 피고 상고를 기각했다. 주민세 부분만 피고적격 흠결로 파기자판(소 각하)했다.",
+    "legal_rules": [
+     "제26조의2 제2항에 따라 과세권자는 판결 등에 따른 경정결정이나 그에 부수되는 처분만 할 수 있을 뿐, 판결 등 확정일부터 1년 내라도 판결에 따르지 않는 새로운 결정이나 증액경정결정은 할 수 없다.",
+     "제2항의 '판결'은 조세부과처분이나 경정거부처분에 대한 취소판결 등 그에 따라 경정결정 기타 처분을 해야 하는 판결을 말하고, 청구기각 판결이나 소각하 판결은 포함되지 않는다."
+    ]
+   }
+  ],
+  "quote": "과세권자로서는 당해 판결 등에 따른 경정결정이나 그에 부수되는 처분만을 할 수 있을 뿐, 판결 등이 확정된 날로부터 1년 내라 하여 판결 등에 따르지 아니하는 새로운 결정이나 증액경정결정까지도 할 수 있는 것은 아니며, 또한 위 법조항 소정의 '판결'이란 … 원고의 청구를 기각하는 판결이나 소를 각하하는 판결은 여기에 해당하지 않는다."
+ },
+ {
+  "case": "2005두7006",
+  "date": "2006-01-26",
+  "file": "대법원_2006-01-26_2005두7006.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국세부과 제척기간 경과 후 후발적 경정청구(제45조의2 제2항 제1호) 가능 여부",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": "후발적 경정청구(제45조의2 제2항 제1호, 판결로 거래가 다른 것으로 확정된 때 안 날부터 2월): 제척기간 경과 후에도 경정청구 가능",
+    "special_rule_applies": true,
+    "special_base_date": null,
+    "special_scope_note": "종합소득세 계산근거인 저작권 양도계약이 판결로 무효 확정됨에 따른 경정청구",
+    "expired_holding": "other",
+    "holding_note": "종합소득세 부과 후 저작권 양도를 둘러싼 소송 도중 제척기간이 경과했더라도, 판결로 양도계약이 무효 확정된 이상 납세자의 후발적 경정청구는 적법하고 그 거부처분은 위법하다는 원심을 지지했다. 부과권 행사가 아니라 납세자의 경정청구 가능 여부 문제이므로 other.",
+    "legal_rules": [
+     "최초 신고·결정·경정의 계산근거가 된 거래 등이 판결에 의하여 다른 것으로 확정된 때에는 납세의무자는 국세부과권의 제척기간이 경과한 후라도 국세기본법 제45조의2 제2항 제1호에 따른 경정청구를 할 수 있다."
+    ]
+   }
+  ],
+  "quote": "최초에 신고하거나 결정 또는 경정한 과세표준 및 세액의 계산근거가 된 거래 또는 행위 등에 대하여 분쟁이 생겨 그에 관한 판결에 의하여 다른 것으로 확정된 때에는, 납세의무자는 국세부과권의 제척기간이 경과한 후라도 국세기본법 제45조의2 제2항 제1호의 규정에 따른 경정청구를 할 수 있다."
+ },
+ {
+  "case": "2006두781",
+  "date": "2006-06-09",
+  "file": "대법원_2006-06-09_2006두781.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "제척기간 경과로 납세자가 납부의무를 면하는 것이 실질과세원칙에 반하는지",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "1997 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "1998 사업연도 처분은 직전사업연도에 정당하게 수입계상되어야 할 금액을 기준으로 해야 하므로 초과부분 위법이고, 그 결과 1997 사업연도 법인세를 제척기간 때문에 증액경정할 수 없게 되더라도 이는 제척기간 제도의 결과로서 실질과세원칙 위반이 아니라는 원심을 지지했다. 1997 사업연도 제척기간 경과는 원심 전제이며 구체 날짜는 판결문에 없음.",
+    "legal_rules": [
+     "제척기간 내에 부과처분이 없으면 과세관청은 더 이상 부과처분을 할 수 없고 그 반사적 효과로 납세자는 납부의무를 면하나, 이는 제척기간 제도에 따른 부득이한 결과로서 실질과세원칙에 반하지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007두1415",
+  "date": "2007-10-25",
+  "file": "대법원_2007-10-25_2007두1415.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식매수선택권 행사이익(을종근로소득) 미신고 시 부과제척기간 7년과 기산일",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2000",
+    "filing_due_date": "2001-05-31",
+    "start_date": "2001-06-01",
+    "start_date_note": "신고기간 만료일(2001. 5. 31.) 다음날",
+    "filed": false,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 7,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "2000. 4. 5. 행사한 주식매수선택권 행사이익은 행사시 귀속되므로 신고기간 내 신고해야 하고, 미신고 시 신고기간 만료일 다음날부터 7년이 적용된다. 처분이 2001. 6. 1.부터 7년 내임이 역수상 분명하다는 원심을 지지했다. 처분일은 판결문에 없음.",
+    "legal_rules": [
+     "주식매수선택권 행사이익은 행사시에 귀속되므로 소득세 신고기간 내 신고해야 하고, 신고하지 않은 경우 부과제척기간은 제26조의2 제1항 제2호에 따라 신고기간 만료일 다음날부터 7년이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007두24364",
+  "date": "2009-05-28",
+  "file": "대법원_2009-05-28_2007두24364.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1996년 귀속 종합소득세(이자소득 누락) 부과제척기간 5년 경과",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1996",
+    "filing_due_date": null,
+    "start_date": "1997-06-01",
+    "start_date_note": "1996년 귀속 종합소득세 과세표준신고기한 다음날",
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "대물변제계약서 허위 작성 등 부정한 행위로 이자소득세를 포탈한 것으로 보기 어려움. 부동산임대·근로소득은 기한 내 신고",
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2003-12-26",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "기한 내 종합소득 신고가 있었고 부정행위도 인정되지 않아 5년이 적용되며, 2003. 6. 이후 이루어진 처분(2003. 11. 8.경 증액결정, 2003. 12. 26.경 증액경정)은 제척기간 경과 후로 무효다. 처분을 적법하다고 본 원심을 파기환송했다.",
+    "legal_rules": [
+     "과세표준과 세액을 신고하는 국세의 부과제척기간은 과세표준신고기한 다음날부터 기산한다(구 시행령 제12조의3 제1항 제1호).",
+     "국세부과 제척기간이 경과한 후에 이루어진 부과처분은 무효이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "1997년 귀속 종합소득세(이자소득 누락) 부과제척기간 5년 경과",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1997",
+    "filing_due_date": null,
+    "start_date": "1998-06-01",
+    "start_date_note": "1997년 귀속 종합소득세 과세표준신고기한 다음날",
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "대물변제계약서 허위 작성 등 부정한 행위로 포탈한 것으로 보기 어려움",
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2003-12-26",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "1998. 6. 1.부터 5년이 경과한 2003. 6. 이후의 처분(2003. 11. 8.경 증액결정, 2003. 12. 26.경 감액경정)은 무효다. 원심 파기환송.",
+    "legal_rules": [
+     "과세표준과 세액을 신고하는 국세의 부과제척기간은 과세표준신고기한 다음날부터 기산한다(구 시행령 제12조의3 제1항 제1호).",
+     "국세부과 제척기간이 경과한 후에 이루어진 부과처분은 무효이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007두20959",
+  "date": "2010-01-28",
+  "file": "대법원_2010-01-28_2007두20959.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표자 횡령금 상여처분 관련 원천납세의무자 소득세의 부정행위(10년)·무신고(7년) 해당 여부",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1998",
+    "filing_due_date": null,
+    "start_date": "1999-06-01",
+    "start_date_note": "원심 설시: 1998년 성립 소득세의 법정신고기한 도과일(1999. 6. 1.)부터 진행. 대법원은 이 점을 다투지 않음",
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "회계장부 조작은 횡령 사실 은폐를 위한 것일 뿐 장래 소득처분에 따른 상여 소득세 포탈 목적으로 보기 어려움. 또 1998년 종합소득세 신고서를 기한 내 제출했다면 횡령금이 빠졌더라도 무신고(7년)에 해당하지 않음 — 제출 여부는 미심리",
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": "2005-04-04",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심은 10년 또는 7년을 적용해 2005. 4. 4. 소득금액변동통지가 기간 내라고 보았으나, 대법원은 부정행위를 부정하고 무신고 인정도 막연하다며 파기환송했다. 법리 방향은 5년 도과(원고 주장)이나 신고 여부 심리가 남아 확정적 기간은 미정. assessment_date는 소득금액변동통지일.",
+    "legal_rules": [
+     "법인 대표자가 횡령 과정에서 회계장부를 조작한 행위는 횡령 사실 은폐를 위한 것일 뿐, 향후 소득처분에 따른 상여 소득세 포탈을 위한 것으로 보기 어려워 '사기 기타 부정한 행위'에 해당하지 않는다.",
+     "소득처분으로 귀속된 과세연도의 종합소득세 과세표준신고서를 기한 내 제출했다면 그 신고서에 해당 소득이 누락되었더라도 '과세표준신고서를 제출하지 아니한 경우'에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원천납세의무자 소득세의 제척기간 도과 시 법인의 원천징수의무 성립 여부",
+    "tax_type": "원천징수",
+    "taxpayer_kind": "원천징수의무자",
+    "tax_period": "1998",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": "2005-04-04",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "소득금액변동통지에 따른 법인의 원천징수의무는 원천납세의무자의 소득세 납세의무가 성립·존속해야 성립하므로, 그 소득세 제척기간이 도과했다면 원천징수의무도 성립하지 않는다. 쟁점 1의 기간 판단과 결합하여 징수처분 적법 판단을 파기했다.",
+    "legal_rules": [
+     "소득금액변동통지를 받은 법인의 원천징수의무가 성립하려면 원천납세의무자의 소득세 납세의무가 성립되어 있어야 하고, 그 소득세가 부과제척기간 도과 등으로 소멸했다면 원천징수의무도 성립할 수 없다."
+    ]
+   }
+  ],
+  "quote": "원천납세의무자의 소득세 납세의무가 그 소득세에 대한 부과제척기간의 도과 등으로 소멸하였다면 원천징수의무도 성립할 수 없다. … 법인의 장부를 조작하는 등의 행위를 한 것은 그 횡령금을 빼돌린 사실을 은폐하기 위한 것일 뿐 … 소득세를 포탈하기 위한 것으로 보기 어려우므로 … '사기 기타 부정한 행위로써 국세를 포탈한 경우'에 해당하지 않는다."
+ },
+ {
+  "case": "2007두16493",
+  "date": "2010-06-24",
+  "file": "대법원_2010-06-24_2007두16493.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2006. 12. 30. 법률 제8139호로 개정되기 전의 것)",
+   "law_promulgation_no": "8139"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고지절차 하자로 증액부분 취소판결 확정 후 1년 내 판결 취지에 따른 재처분(원고 2, 3)의 특례 적용",
+    "tax_type": "상속세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1991-05-14",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": "제2항 쟁송 특례(판결 확정일부터 1년): 판결에 따른 경정결정·부수처분만 가능, 판결에 따르지 않는 새로운 결정·증액경정 불가 → 원고 2, 3에 대한 재처분은 확정판결 취지에 따른 것으로 적용",
+    "special_rule_applies": true,
+    "special_base_date": null,
+    "special_scope_note": "제2차 부과처분 증액부분이 고지절차 하자로 취소 확정된 뒤 1년 내 같은 과세대상으로 한 재처분은 판결 취지에 따른 것. 판결 확정일은 판결문에 명시 없음(1심 2003. 3. 31. 선고 후 항소심 거쳐 확정)",
+    "expired_holding": "not_expired",
+    "holding_note": "원고 2, 3에 대한 이 사건 처분은 확정판결 취지에 따라 특례기간 내 적법하게 이루어졌다는 원심을 지지했다. 상속개시일 1991. 5. 14., 제1차 부과처분 1993. 7. 1.",
+    "legal_rules": [
+     "제26조의2 제2항에 따라 과세권자는 판결 또는 결정에 따른 경정결정이나 부수처분만 할 수 있고, 확정일부터 1년 내라도 판결에 따르지 않는 새로운 결정이나 증액경정결정은 할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "제2항 특례의 인적 범위: 취소소송 당사자가 아닌 공동상속인(원고 5)에 대한 처분",
+    "tax_type": "상속세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1991-05-14",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": "제2항 쟁송 특례의 인적 범위 → 판결 당사자 아닌 원고 5에게 부적용",
+    "special_rule_applies": false,
+    "special_base_date": null,
+    "special_scope_note": "납세의무 승계 등 특별한 사정이 없는 한 판결을 받은 자로서 취소·변경된 과세처분의 효력이 미치는 납세의무자에게만 적용되고 제3자에게는 적용되지 않음",
+    "expired_holding": "expired",
+    "holding_note": "제2차 부과처분 취소판결의 당사자가 아닌 원고 5에 대하여는 특례에 근거한 경정처분을 할 수 없어 이 사건 처분은 제척기간 도과 후의 것으로 위법하다는 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "과세권자는 판결 등 확정일부터 1년 내라도 납세의무 승계 등 특별한 사정이 없는 한 당해 판결 등을 받은 자로서 그 판결이 취소·변경한 과세처분의 효력이 미치는 납세의무자에 대하여만 판결에 따른 경정처분을 할 수 있고, 제3자에게는 제26조의2 제2항을 적용할 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세권자는 판결 등이 확정된 날로부터 1년 내라 하더라도 납세의무가 승계되는 등의 특별한 사정이 없는 한, 당해 판결 등을 받은 자로서 그 판결 등이 취소하거나 변경하고 있는 과세처분의 효력이 미치는 납세의무자에 대하여만 그 판결 등에 따른 경정처분 등을 할 수 있을 뿐 그 취소나 변경의 대상이 된 과세처분의 효력이 미치지 아니하는 제3자에 대하여까지 위 규정을 적용할 수 있는 것은 아니다."
+ },
+ {
+  "case": "2008두18205",
+  "date": "2010-11-25",
+  "file": "대법원_2010-11-25_2008두18205.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_26_2_main_issue": false,
+  "issues": [],
+  "quote": null
+ },
+ {
+  "case": "2009두19984",
+  "date": "2011-07-28",
+  "file": "대법원_2011-07-28_2009두19984.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "후발적 사유로 수정세금계산서를 받아 매입세액공제가 감소한 경우 부가가치세 증가분의 제척기간 기산일",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2006년 제2기",
+    "filing_due_date": null,
+    "start_date": "2007-01-26",
+    "start_date_note": "수정세금계산서 교부일(2006. 7. 18.)이 속하는 2006년 제2기 과세표준신고기한 다음날. 원심은 당초 공급시기 기준 2000년 제1기 신고기한 다음날(2000. 7. 26.)로 봄",
+    "filed": true,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": "2008-03-03",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "원심은 당초 공급시기(2000. 2. 14.)가 속한 2000년 제1기 기준으로 5년이 지나 2008. 3. 3. 처분이 무효라 했으나, 대법원은 증가분은 수정세금계산서 교부일이 속한 2006년 제2기에 귀속되고 2007. 1. 26.부터 기산되므로 기간 내라며 파기환송했다. 기간 5년은 원심 설시이며 대법원도 이를 전제.",
+    "legal_rules": [
+     "후발적 사유로 당초 세금계산서상 공급가액이 감소하여 수정세금계산서를 교부받은 경우 매입세액공제 감소로 인한 부가가치세 증가분의 부과제척기간은 수정세금계산서 교부일이 속하는 과세기간의 과세표준신고기한 다음날부터 진행한다."
+    ]
+   }
+  ],
+  "quote": "후발적 사유로 당초 세금계산서상 공급가액이 감소함에 따라 수정세금계산서를 교부받은 경우 그에 대응하는 매입세액공제액 감소로 인하여 발생한 부가가치세액 증가분에 관하여는 … 수정세금계산서 교부일이 속하는 과세기간의 과세표준신고기한 다음날부터 부과제척기간이 진행한다."
+ },
+ {
+  "case": "2012두6636",
+  "date": "2012-10-11",
+  "file": "대법원_2012-10-11_2012두6636.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것)",
+   "law_promulgation_no": "9911"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "다른 과세기간(2000년) 처분 취소판결 취지에 따른 2002년 귀속 새 처분에 제2항 특례 적용 여부",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2002",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": null,
+    "period_years_applied": 5,
+    "assessment_date": null,
+    "special_rule": "제2항 제1호 쟁송 특례(판결 확정일부터 1년): 과세기간을 달리하는 기간에 대한 새로운 처분에는 부적용",
+    "special_rule_applies": false,
+    "special_base_date": null,
+    "special_scope_note": "기판력은 쟁송대상 과세단위(2000년 귀속)에 한정되므로 다른 과세기간(2002년 귀속)에 대한 처분은 '해당 결정·판결'에 따른 처분이 아님. 2000년분 취소판결은 2008. 11. 19. 선고, '그 무렵' 확정(확정일 미기재)",
+    "expired_holding": "expired",
+    "holding_note": "변호사 착수금을 2000년 소득으로 본 처분이 취소되자 2002년 귀속으로 새로 부과한 처분은 특례가 적용되지 않아 5년 제척기간 도과 후의 것으로 위법하다는 원심을 지지했다. 처분일은 판결문에 없음.",
+    "legal_rules": [
+     "제26조의2 제2항의 특례는 납세자에게 유리한 결정·판결 이행에만 한정되지는 않으나, 기간과세에서 확정된 결정·판결에서 다투어진 처분과 과세기간을 달리하는 기간에 대하여 그 취지에 따른다는 명목으로 한 새로운 과세처분에는 적용되지 않는다.",
+     "확정된 결정·판결의 기판력은 쟁송대상 과세단위에 한정된다."
+    ]
+   }
+  ],
+  "quote": "기간과세에 있어서 확정된 결정 또는 판결에서 다투어진 과세처분과 과세기간을 달리하는 기간에 대하여 해당 결정 또는 판결의 취지에 따른다는 명목으로 한 새로운 과세처분에 대해서까지 위 규정에 따른 특례제척기간의 적용을 허용할 수 있는 것은 아니다."
+ },
+ {
+  "case": "2013두10519",
+  "date": "2013-10-11",
+  "file": "대법원_2013-10-11_2013두10519.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2003. 12. 30. 법률 제7008호로 개정되기 전의 것)",
+   "law_promulgation_no": "7008"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "미등기전매 후 양도소득세 무신고가 '사기 기타 부정한 행위'(10년)에 해당하는지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2002-08-02",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": "양도일은 잔금수령·소유권이전등기일 2002. 8. 2.로 보임(판결문상 사실관계). 신고기한·기산일은 명시 없음",
+    "filed": false,
+    "fraud": true,
+    "fraud_note": "미등기전매 이익을 얻고자 매도인-최종매수인 직접 매매계약서 작성에 가담, 등기를 직접 이전하게 하고 예정·확정신고 없이 기한 도과 → 단순 무신고와 구별되는 적극적 부정행위",
+    "offshore": null,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "양도소득세 사안. 원심이 권리 양도로 전제한 점은 잘못이나 부정행위로 10년을 적용해 원고의 제척기간 도과 주장을 배척한 결론은 정당하다며 원고 상고를 기각했다. 파기환송은 미등기 중과세율 쟁점(피고 상고) 때문.",
+    "legal_rules": [
+     "제26조의2 제1항 제1호의 취지는 과세요건사실 발견을 곤란하게 하거나 허위 사실을 작출하는 부정행위가 있으면 단순 미신고와 달리 부과권 행사가 곤란하므로 제척기간을 10년으로 연장하는 데 있다.",
+     "미등기전매자가 매도인과 최종매수인 간 직접 매매계약서 작성에 가담하고 등기를 직접 이전하게 하며 양도소득세 예정·확정신고 없이 기한을 도과시키는 행위는 '사기 기타 부정한 행위'에 해당한다."
+    ]
+   }
+  ],
+  "quote": "부동산을 매수하여 전매한 자가 미등기전매로 인한 이익을 얻고자 매도인과 최종 매수인 사이에 직접 매매계약을 체결한 것처럼 매매계약서를 작성하는 데에 가담하고, 나아가 소유권이전등기도 매도인으로부터 최종 매수인 앞으로 직접 마치도록 하는 한편 자신의 명의로는 양도소득세 예정신고나 확정신고를 하지 아니한 채 그 신고기한을 도과시키는 등의 행위를 하는 것은 … '사기 기타 부정한 행위'에 해당한다."
+ },
+ {
+  "case": "2013두19516",
+  "date": "2014-02-27",
+  "file": "대법원_2014-02-27_2013두19516.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "허위 도급계약서·허위 세금계산서로 매입세액공제를 받은 경우 10년 부과제척기간 적용 요건",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "허위 세금계산서로 매입세액공제를 받는다는 인식 외에, 발급자가 매출세액을 신고·납부하지 않는 등으로 국가 조세수입 감소를 가져올 것이라는 인식이 필요한데 원심이 이를 심리하지 않음(원고는 면허 대여 목적, 매입세액 상당액 송금 주장)",
+    "offshore": null,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심은 허위 도급계약서 작성·세금계산서 수취만으로 부정행위를 인정해 10년을 적용했으나, 대법원은 조세수입 감소에 대한 인식 여부를 심리해야 한다며 파기환송했다. 법리 방향은 10년 적용 부정(원고 측)이나 결론은 환송심 심리에 달림. 과세기간·처분일은 판결문에 없음.",
+    "legal_rules": [
+     "허위 계약서와 허위 세금계산서로 매입세액 공제·환급을 받은 경우 10년 제척기간이 적용되려면, 허위 세금계산서에 의한 공제 인식 외에 발급자가 해당 매출세액 납부의무를 면탈함으로써 공제가 결과적으로 국가 조세수입 감소를 가져온다는 점에 대한 인식이 있어야 한다."
+    ]
+   }
+  ],
+  "quote": "10년의 부과제척기간이 적용되기 위하여는, 납세자에게 허위의 세금계산서에 의하여 매입세액의 공제 또는 환급을 받는다는 인식 외에, 허위의 세금계산서를 발급한 자가 … 세금계산서상의 부가가치세 납부의무를 면탈함으로써 납세자가 매입세액의 공제를 받는 것이 결과적으로 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+ }
+]

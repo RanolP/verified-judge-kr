@@ -12,3 +12,6 @@ import VerifiedJudgeKr.Crim.Defamation
 import VerifiedJudgeKr.Crim.DefamationLaws
 import VerifiedJudgeKr.Crim.DefamationCalibration
 import VerifiedJudgeKr.Crim.DefamationValidation
+import VerifiedJudgeKr.NTS.Limitation
+import VerifiedJudgeKr.NTS.LimitationLaws
+import VerifiedJudgeKr.NTS.LimitationCalibration
