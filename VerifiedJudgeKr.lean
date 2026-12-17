@@ -27,3 +27,6 @@ import VerifiedJudgeKr.NTS.LimitationValidation
 import VerifiedJudgeKr.VAT.InputTax
 import VerifiedJudgeKr.VAT.InputTaxLaws
 import VerifiedJudgeKr.VAT.InputTaxCalibration
+import VerifiedJudgeKr.Gift.NomineeTrust
+import VerifiedJudgeKr.Gift.NomineeTrustLaws
+import VerifiedJudgeKr.Gift.NomineeTrustCalibration
