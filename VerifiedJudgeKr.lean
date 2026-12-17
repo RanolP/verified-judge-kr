@@ -61,3 +61,5 @@ import VerifiedJudgeKr.LocalTax.PropertyTaxpayerHoldout
 import VerifiedJudgeKr.VAT.Supply
 import VerifiedJudgeKr.VAT.SupplyLaws
 import VerifiedJudgeKr.VAT.SupplyCalibration
+import VerifiedJudgeKr.VAT.SupplyValidation
+import VerifiedJudgeKr.VAT.SupplyHoldout

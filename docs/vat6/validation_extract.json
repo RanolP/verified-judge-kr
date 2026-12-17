@@ -1,0 +1,1366 @@
+[
+ {
+  "case": "2012두28636",
+  "date": "2015-01-29",
+  "file": "대법원_2015-01-29_2012두28636.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1층 정육매장에서 판매한 쇠고기 중 2층 식당에서 소비된 부분이 음식점 용역의 공급인지(면세 미가공식료품 공급인지)",
+    "kind": "other",
+    "event_date": null,
+    "cause": "sale",
+    "supplier_is_business": true,
+    "for_consideration": true,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "고객들이 1층 정육매장에서 쇠고기를 구입·계산함으로써 재화 공급행위는 종료되었고 원고가 2층 식당에서 쇠고기를 조리하여 제공하지도 않았다. 원심은 단일 사업자로서 두 매장을 함께 운영했다는 사정만으로 음식점 용역의 공급으로 볼 수 없다고 하여 처분을 위법하다고 보았고, 대법원은 실질과세 원칙 위반 주장을 배척하고 이를 지지하였다. 쟁점은 면세 재화 공급과 과세 음식점 용역의 구분이므로 other로 분류.",
+    "legal_rules": [
+     "납세의무자는 동일한 경제적 목적을 달성하기 위하여 여러 법률관계 중 하나를 선택할 수 있으므로, 그것이 과중한 세금 부담을 회피하기 위한 행위라도 가장행위에 해당한다고 볼 특별한 사정이 없는 이상 유효하다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013두22291",
+  "date": "2015-06-11",
+  "file": "대법원_2015-06-11_2013두22291.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "태양광발전설비 공사 용역의 공급시기(역무의 제공이 완료되는 때)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 2010년 1월 발전설비를 인수·가동하여 산출물을 사용할 수 있는 상태가 되었으므로 용역의 공급시기는 2010년 제1기이고, 그 후의 공사는 유지보수에 불과하다. 원심은 세금계산서가 공급시기 이후 발급된 것으로 보아 환급거부 및 가산세 처분을 적법하다고 하였고 대법원은 이를 지지하였다. 용역의 공급시기 쟁점.",
+    "legal_rules": [
+     "'역무의 제공이 완료되는 때'란 계약에 따른 역무제공의 범위와 계약조건 등을 고려하여 역무의 제공사실을 가장 확실하게 확인할 수 있는 시점, 즉 역무가 현실적으로 제공됨으로써 역무를 제공받는 자가 역무제공의 산출물을 사용할 수 있는 상태에 놓이게 된 시점을 말한다."
+    ]
+   }
+  ],
+  "quote": "‘역무의 제공이 완료되는 때’란 거래사업자 사이의 계약에 따른 역무제공의 범위와 계약조건 등을 고려하여 역무의 제공사실을 가장 확실하게 확인할 수 있는 시점, 즉 역무가 현실적으로 제공됨으로써 역무를 제공받는 자가 역무제공의 산출물을 사용할 수 있는 상태에 놓이게 된 시점을 말한다."
+ },
+ {
+  "case": "2014두8766",
+  "date": "2016-01-14",
+  "file": "대법원_2016-01-14_2014두8766.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국외에서 제공하는 용역의 영세율 적용에서 공급받는 자가 내국법인이거나 외국법인 국내사업장이 있는지를 가리는지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "'국외에서 제공하는 용역'은 공급받는 상대방이 내국법인인지 외국법인인지, 외국법인의 국내사업장이 존재하는지를 가리지 않는다. 피고의 상고이유를 배척하였다. 영세율 쟁점.",
+    "legal_rules": [
+     "구 부가가치세법 제11조 제1항 제2호의 '국외에서 제공하는 용역'은 용역을 공급받는 상대방이 내국법인인지 외국법인인지, 혹은 외국법인의 국내사업장이 존재하는지를 가리지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "채권 인수 중개·회수 용역의 공급장소가 국외인지(영세율 적용)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 용역의 대가는 해외 투자은행으로부터 채권 인수를 알선·중개하는 업무를 중시하여 결정되었고 협상·결제도 국외에서 이루어졌으며, 국내 회수업무는 단순·기계적이어서 중요하고 본질적인 부분이 국외에서 이루어졌다. 원심이 영세율을 적용하여 처분을 위법하다고 본 판단을 대법원이 지지하였다.",
+    "legal_rules": [
+     "영세율이 적용되는 거래인지는 용역이 제공되는 장소를 기준으로 판단하여야 하고, 내국법인이 제공한 단일한 용역의 중요하고 본질적인 부분이 국외에서 이루어진 경우에는 일부가 국내에서 이루어졌더라도 용역의 제공 장소는 국외로 보아야 한다."
+    ]
+   }
+  ],
+  "quote": "영세율이 적용되는 거래인지는 용역이 제공되는 장소를 기준으로 판단하여야 하고, 내국법인이 제공한 단일한 용역의 중요하고 본질적인 부분이 국외에서 이루어진 경우에는 제공한 용역의 일부가 국내에서 이루어졌다고 하더라도 용역의 제공 장소는 국외로 보아야 한다."
+ },
+ {
+  "case": "2014두13812",
+  "date": "2016-02-18",
+  "file": "대법원_2016-02-18_2014두13812.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2006. 12. 30. 법률 제8142호로 개정되기 전의 것)",
+   "law_promulgation_no": "8142"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국법인이 코다개발 본점 사무실을 국내사업장으로 하여 용역을 제공한 경우 부가가치세 납부의무를 부담하는지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "코다개발 본점 사무실은 원고가 고용인을 통해 6월 넘게 용역을 수행한 장소 등으로서 국내사업장에 해당하므로 원고가 국내사업장 소재지에서 부가가치세 징수·납부의무를 부담한다. 원심 판단을 대법원이 지지하였다. 용역 공급 쟁점.",
+    "legal_rules": [
+     "구 법인세법 제94조에 의한 국내사업장이 없는 외국법인으로부터 용역을 공급받는 경우 공급받은 자가 대리납부하므로 외국법인은 부가가치세 징수·납부의무를 부담하지 않으나, 국내사업장이 있는 외국법인이 국내에서 용역을 제공하는 경우에는 국내사업장 소재지에서 부가가치세 징수·납부의무를 부담한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공급가액 확정 전 용역대금 채권을 양도한 경우 용역의 공급자가 누구인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 공급가액 확정 전에 APIL에 용역 결과물의 소유권을 이전하여 용역대금 채권을 양도하였더라도 공급자는 여전히 원고이다. 원심이 실질과세 원칙을 이유로 원고를 공급자로 본 이유설시는 잘못이나 결론은 정당하다고 하였다. 용역 공급자 쟁점.",
+    "legal_rules": [
+     "사업자가 역무의 제공을 완료하였으나 공급가액이 확정되지 아니한 상태에서 다른 사업자에게 용역대금 채권을 양도하고 그 후 공급가액이 확정된 경우에는 당초 사업자를 공급자로 보아야 한다."
+    ]
+   }
+  ],
+  "quote": "어떤 사업자가 역무의 제공을 완료하였으나 공급가액이 확정되지 아니한 상태에서 다른 사업자에게 용역대금 채권을 양도하고 그 후 비로소 공급가액이 확정된 경우에는, 역무의 제공을 완료한 것은 당초 사업자일 뿐만 아니라 용역대금 채권의 양도로 공급자의 지위에 어떠한 영향을 미치지 못하므로 당초 사업자를 공급자로 보아야 한다."
+ },
+ {
+  "case": "2014두13829",
+  "date": "2016-02-18",
+  "file": "대법원_2016-02-18_2014두13829.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국법인의 국외제공용역이 국내제공용역과 결합하여 공급장소가 국내인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국외제공용역은 국내제공용역과 유기적으로 결합하여 실질적으로 하나의 용역으로 공급되었고 그 중요하고 본질적인 부분이 원고 지점에서 이루어졌다. 원심이 원고를 부가가치세와 법인세 납세의무자로 본 판단을 대법원이 지지하였다. 용역의 공급장소 쟁점.",
+    "legal_rules": [
+     "과세권이 미치는 거래인지는 용역이 제공되는 장소를 기준으로 판단하여야 하고, 외국법인이 제공한 용역의 중요하고 본질적인 부분이 국내에서 이루어졌다면 일부가 국외에서 이루어졌더라도 용역의 공급장소는 국내이다.",
+     "국내사업장을 가진 외국법인이 공급한 용역의 중요하고 본질적인 부분이 국내사업장에서 이루어졌다면 그 용역으로 얻은 소득은 전부 국내사업장에 귀속된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두35706",
+  "date": "2016-02-18",
+  "file": "대법원_2016-02-18_2014두35706.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공급시기 전에 발급된 세금계산서의 매입세액 공제 여부",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 대출을 받기 위해 지급기일 전에 세금계산서를 발급받았으나 같은 과세기간에 대금을 지급하고 용역을 제공받았으며 부당 환급도 없었다. 원심이 매입세액 전부 공제를 인정하여 처분을 위법하다고 한 판단을 대법원이 지지하였다. 매입세액 공제·세금계산서 쟁점.",
+    "legal_rules": [
+     "조기환급 의도 등 특별한 사정이 없는 한, 공급시기 전에 발급된 세금계산서라도 발급일이 속한 과세기간 내에 공급시기가 도래하고 다른 기재사항으로 거래사실이 진정한 것으로 확인되면 매입세액은 공제되어야 한다.",
+     "구 부가가치세법 제9조 제3항, 시행령 제54조 제2항·제3항은 필요적 기재사항이 사실과 같은 세금계산서로 보는 경우에 관한 규정이므로, 이들 규정으로 제17조 제2항 제2호 단서의 적용 대상이나 범위가 당연히 제한되지 않는다."
+    ]
+   }
+  ],
+  "quote": "사업자가 부가가치세를 부담하지 아니한 채 매입세액을 조기환급받을 의도로 공급시기 전에 미리 세금계산서를 발급받는 등의 특별한 사정이 없는 한, ‘공급시기 전에 발급된 세금계산서’이더라도 발급일이 속한 과세기간 내에 공급시기가 도래하고 세금계산서의 다른 기재사항으로 보아 거래사실도 진정한 것으로 확인되는 경우에는 시행령 제60조 제2항 제2호에 의하여 거래에 대한 매입세액은 공제되어야 한다."
+ },
+ {
+  "case": "2014두35553",
+  "date": "2016-04-12",
+  "file": "대법원_2016-04-12_2014두35553.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "태양광발전설비 공사 용역의 공급시기가 사용 전 검사일인지 준공확인일인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사용 전 검사를 거쳐 발전설비를 가동할 수 있게 된 2009. 11. 21. 무렵 용역이 현실적으로 제공되었다고 볼 여지가 있고, 그 후의 산지복구 관련 추가공사는 계약 범위인지 불분명하며 금액도 미미한 마무리 공사로 보인다. 원심이 준공확인일(2010. 7. 7.)을 공급시기로 보아 처분을 위법하다고 한 것은 심리미진이라며 파기환송하였다. 용역의 공급시기 쟁점.",
+    "legal_rules": [
+     "통상적인 공급에서 역무가 현실적으로 제공됨으로써 역무를 제공받는 자가 역무제공의 산출물을 사용할 수 있는 상태에 이르게 되면 '역무의 제공이 완료되는 때'에 해당하여 용역의 공급시기가 도래한다.",
+     "그 후 추가로 제공되는 역무가 통상적으로 뒤따르는 마무리 작업이나 유지·보수 등을 위한 것으로서 규모와 대가가 전체 역무에 비해 미미한 경우에는 용역의 공급시기에 영향을 미치지 아니한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두1956",
+  "date": "2016-07-07",
+  "file": "대법원_2016-07-07_2014두1956.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2011. 12. 31. 법률 제11129호로 개정되기 전의 것)",
+   "law_promulgation_no": "11129"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "판매용으로 수입하여 매입세액을 공제받은 승용차를 임직원용으로 장기간 사용한 것이 비영업용 전용으로서 자가공급(공급의제)에 해당하는지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "self_supply",
+    "supplier_is_business": true,
+    "for_consideration": false,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": true,
+    "holding": "supply",
+    "holding_reason": "all_met",
+    "holding_note": "원고는 판매용 또는 용도 미특정으로 수입하여 매입세액을 공제받은 차량을 약 6개월간 임직원 출장 등에 사용하여 가치가 상당히 하락하였으므로 비영업용으로 전용한 것이고, 전용 시에 재화의 공급으로 의제된다. 원심의 이유 설시에 미흡한 점은 있으나 공급의제 규정을 적용한 처분을 적법하다고 본 결론을 대법원이 지지하였다.",
+    "legal_rules": [
+     "사업자가 영업용 소형승용차를 상당한 기간 비영업용으로 사용하여 가치가 상당한 수준으로 하락한 경우에는 비영업용으로 전용한 것으로 보아야 하고 일시적·잠정적 사용행위로 볼 수 없다.",
+     "비영업용 소형승용차나 그 유지를 위한 재화를 생산·취득한 경우에는 매입세액이 공제되지 아니할 뿐 재화의 공급으로 의제되지 않지만, 영업용 또는 용도가 특정되지 않은 재화를 생산·취득한 경우에는 매입세액이 공제되고 이후 비영업용으로 사용하는 때에 재화의 공급으로 의제된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공급의제로 과세된 차량을 이후 딜러에게 양도한 거래가 별도의 과세대상 거래인지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "sale",
+    "supplier_is_business": true,
+    "for_consideration": true,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "supply",
+    "holding_reason": "all_met",
+    "holding_note": "자동차판매업자인 원고가 비영업용으로 전용되어 공급의제로 과세된 차량을 딜러에게 신차보다 할인하여 다시 판매한 거래는 별도의 부가가치세 과세대상 거래에 해당한다. 원고의 상고이유를 배척하였다.",
+    "legal_rules": [
+     "재화의 공급으로 의제되어 과세된 경우라도 사업자가 계약상 또는 법률상의 원인에 의하여 그 재화를 다시 인도 또는 양도하는 경우에는 특별히 면세되거나 비과세한다는 규정이 없는 한 부가가치세 과세대상 거래에 해당한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "비영업용으로 전용된 판매용 재고자산 승용차의 공급의제 공급가액(시가) 산정 방법",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "판매용 재고자산을 비영업용으로 전용한 경우는 과세사업에 사용된 감가상각자산이 아니므로 시행령 제49조 제1항의 산식으로 시가를 산정할 수 없고 거래가격에 의하여야 한다. 딜러 판매가격을 공급가액으로 본 처분을 적법하다고 한 원심 결론을 지지하였다. 공급가액 쟁점.",
+    "legal_rules": [
+     "재화의 공급으로 보는 경우의 공급가액인 '재화의 시가'는 원칙적으로 공급의제 당시 정상적인 거래에 의하여 형성된 객관적인 교환가격으로 산정하여야 한다.",
+     "판매용 재고자산인 소형승용차가 비영업용으로 전용된 경우와 같이 과세사업에 사용되지 아니한 재화가 공급으로 의제된 경우에는 구 부가가치세법 시행령 제49조 제1항에 따라 공급가액을 산정할 수 없다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "소비자 시승용으로 제공한 차량이 공급의제 대상인 비영업용 소형승용차인지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "self_supply",
+    "supplier_is_business": true,
+    "for_consideration": false,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "other",
+    "holding_note": "시승용 차량은 딜러 요청에 따라 소비자의 구매의사를 강화하여 판매를 촉진하기 위해 제공된 것으로 원고의 자동차판매업에 직접 사용하는 영업용 차량이므로 공급의제 대상이 아니다. 원심 판단을 지지하고 피고의 상고를 기각하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "영업용 소형승용차나 그 유지를 위한 재화 또는 용도가 특정되지 않은 재화를 생산·취득한 경우에는 그에 대한 매입세액은 공제되고 그 이후에 이를 비영업용으로 사용하는 때에 비로소 재화의 공급으로 의제된다. 그리고 이와 같이 재화의 공급으로 의제되어 과세된 경우라도 사업자가 계약상 또는 법률상의 원인에 의하여 그 재화를 다시 인도 또는 양도하는 경우에는 특별히 면세되거나 비과세한다는 별도의 규정이 없는 한 부가가치세 과세대상 거래에 해당한다."
+ },
+ {
+  "case": "2012두22485",
+  "date": "2017-05-18",
+  "file": "대법원_2017-05-18_2012두22485.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "담보신탁의 수탁자가 신탁부동산을 우선수익자에게 수의계약으로 처분한 경우 재화 공급의 주체·납세의무자가 위탁자인지 수탁자인지",
+    "kind": "supply",
+    "event_date": "2009-02-23",
+    "cause": "trust",
+    "supplier_is_business": null,
+    "for_consideration": true,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "other",
+    "holding_note": "수탁자 케이비부동산신탁이 신탁재산 관리·처분권한에 기초하여 건물을 우선수익자에게 처분한 것이므로 그 공급에 따른 납세의무자는 원칙적으로 수탁자이고, 위탁자인 원고가 재화를 공급한 것이 아니다. 전원합의체로 위탁자·수익자를 납세의무자로 보던 종전 판례를 변경하였고, 원심의 이유설시는 부적절하나 원고에 대한 처분이 위법하다는 결론을 지지하였다. holding은 원고(위탁자)에 대한 관계에서 not_supply로 기재(공급 자체는 수탁자의 공급으로 과세).",
+    "legal_rules": [
+     "부가가치세법상 납세의무자에 해당하는지는 원칙적으로 거래에서 발생한 이익이나 비용의 귀속이 아니라 재화 또는 용역의 공급이라는 거래행위를 기준으로 판단하여야 한다.",
+     "재화를 공급하는 자는 위탁매매나 대리와 같이 별도 규정이 없는 한 계약상 또는 법률상 원인에 의하여 재화를 사용·소비할 수 있는 권한을 이전하는 행위를 한 자를 의미한다.",
+     "수탁자가 위탁자로부터 이전받은 신탁재산을 관리·처분하면서 재화를 공급하는 경우 부가가치세 납세의무자는 수탁자이고, 이익과 비용이 위탁자나 수익자에게 최종 귀속된다는 사정만으로 달리 볼 것은 아니다(담보신탁의 경우도 같다)."
+    ]
+   }
+  ],
+  "quote": "수탁자가 위탁자로부터 이전받은 신탁재산을 관리·처분하면서 재화를 공급하는 경우 수탁자 자신이 신탁재산에 대한 권리와 의무의 귀속주체로서 계약당사자가 되어 신탁업무를 처리한 것이므로, 이때의 부가가치세 납세의무자는 재화의 공급이라는 거래행위를 통하여 재화를 사용·소비할 수 있는 권한을 거래상대방에게 이전한 수탁자로 보아야 하고, 그 신탁재산의 관리·처분 등으로 발생한 이익과 비용이 거래상대방과 직접적인 법률관계를 형성한 바 없는 위탁자나 수익자에게 최종적으로 귀속된다는 사정만으로 달리 볼 것은 아니다."
+ },
+ {
+  "case": "2014두13393",
+  "date": "2017-06-15",
+  "file": "대법원_2017-06-15_2014두13393.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주택분양신탁에서 분양보증회사가 분양대금을 환급하고 구상청구를 한 것이 위탁자로부터 분양보증회사로의 별도의 재화의 공급인지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "trust",
+    "supplier_is_business": true,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "other",
+    "holding_note": "대한주택보증은 신탁계약을 원인으로 건물 소유권을 이전받아 수탁자 지위에서 제3자에게 처분한 것이므로, 분양대금 환급 사정만으로 신탁재산 이전과 구별되는 별도의 재화의 공급이 원고로부터 대한주택보증에게 존재한다고 볼 수 없다. 환급 및 구상채무 통지로 건물 권리가 이전되어 재화의 공급에 해당한다고 본 원심을 법리오해로 파기환송하였다.",
+    "legal_rules": [
+     "주택분양신탁의 경우 분양보증회사가 주택분양보증계약에 기초하여 분양계약자들에게 분양대금을 환급하였다는 사정만으로는 당초 신탁재산의 이전과 구별되는 별도의 재화의 공급이 존재한다고 볼 수 없고, 수탁자의 지위에서 신탁재산을 처분할 때 비로소 재화의 공급이 있다.",
+     "수탁자가 신탁재산을 관리·처분하면서 재화를 공급하는 경우 부가가치세 납세의무자는 수탁자이다."
+    ]
+   }
+  ],
+  "quote": "분양보증회사가 주택분양보증계약에 기초하여 분양계약자들에게 분양대금을 환급하였다는 사정만으로는 당초 신탁재산의 이전과 구별되는 별도의 재화의 공급이 존재한다고 볼 수 없고, 수탁자의 지위에서 신탁재산을 처분할 때 비로소 재화를 사용·소비할 수 있는 권한을 거래상대방에게 이전하는 재화의 공급이 있다."
+ },
+ {
+  "case": "2014두6111",
+  "date": "2017-06-15",
+  "file": "대법원_2017-06-15_2014두6111.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "위탁자가 미지급 공사대금 채무에 갈음하여 상가 등을 신탁하고 채권자(시공사)를 우선수익자로 지정한 것이 위탁자의 우선수익자에 대한 재화의 공급인지",
+    "kind": "supply",
+    "event_date": "2006-07-27",
+    "cause": "trust",
+    "supplier_is_business": true,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "other",
+    "holding_note": "위탁자인 원고가 공사대금 채무에 갈음하기로 하면서 수탁자에게 상가 등을 이전하고 롯데건설을 우선수익자로 지정하였더라도 수익권은 신탁계약에 의해 원시적으로 채권자에게 귀속되므로 별도의 재화 공급이 존재하지 않는다. 원고가 롯데건설에 재화를 공급하였다고 보아 처분을 적법하다고 한 원심을 법리오해로 파기환송하였다.",
+    "legal_rules": [
+     "수탁자가 신탁재산을 관리·처분하면서 재화를 공급하는 경우 부가가치세 납세의무자는 수탁자이다.",
+     "채무자인 위탁자가 기존 채무의 이행에 갈음하여 수탁자에게 재산을 신탁하면서 채권자를 수익자로 지정하였더라도 수익권은 신탁계약에 의하여 원시적으로 채권자에게 귀속되므로 신탁재산의 이전과 구별되는 위탁자의 수익자에 대한 별도의 재화의 공급이 존재한다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "채무자인 위탁자가 기존 채무의 이행에 갈음하여 수탁자에게 재산을 신탁하면서 채권자를 수익자로 지정하였더라도, 그러한 수익권은 신탁계약에 의하여 원시적으로 채권자에게 귀속되는 것이어서 위 지정으로 인하여 당초 신탁재산의 이전과 구별되는 위탁자의 수익자에 대한 별도의 재화의 공급이 존재한다고 볼 수 없다."
+ },
+ {
+  "case": "2014두47099",
+  "date": "2017-11-14",
+  "file": "대법원_2017-11-14_2014두47099.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "채권 보전을 위해 미분양 아파트를 신탁하고 채권자를 우선수익자로 지정한 것이 위탁자의 우선수익자에 대한 재화의 공급인지",
+    "kind": "supply",
+    "event_date": "2010-06-11",
+    "cause": "trust",
+    "supplier_is_business": true,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "other",
+    "holding_note": "위탁자인 소외 회사가 원고의 채권 보전을 위해 신탁계약을 체결하면서 원고를 우선수익자로 지정하였더라도 우선수익권은 원시적으로 원고에게 귀속될 뿐이어서 재화의 공급 자체를 상정할 수 없다. 원심의 이유 설시에 부적절한 점이 있으나 결론을 지지하였다. 담보 목적 신탁이지만 판단 근거는 신탁 구조이므로 holding_reason은 other.",
+    "legal_rules": [
+     "채무자인 위탁자가 기존 채무의 이행을 담보하기 위하여 수탁자에게 재산을 신탁하면서 채권자를 수익자로 지정하였더라도 수익권은 신탁계약에 의하여 원시적으로 채권자에게 귀속되므로 위탁자의 수익자에 대한 별도의 재화 공급이 존재한다고 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과세대상 사실관계가 없는 수정신고 및 이에 기초한 처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "신고내용에 의하더라도 과세대상이 되는 법률관계나 사실관계가 전혀 없어 납세의무가 성립하지 않으므로 수정신고와 처분은 하자가 중대·명백하여 무효이다. 원심의 결론을 지지하였다.",
+    "legal_rules": [
+     "신고납세방식 조세에서 신고내용에 의하더라도 과세대상이 되는 법률관계나 사실관계가 전혀 없어 납세의무 자체가 성립하지 아니하는 경우와 같이 신고행위나 이에 기초한 과세처분이 객관적으로 타당한 법적 근거와 합리성이 없는 때에는 그 하자는 중대·명백하여 무효이다."
+    ]
+   }
+  ],
+  "quote": "채무자인 위탁자가 기존 채무의 이행을 담보하기 위하여 수탁자에게 재산을 신탁하면서 채권자를 수익자로 지정하였더라도, 그러한 수익권은 신탁계약에 의하여 원시적으로 채권자에게 귀속되는 것이어서 위 지정으로 인하여 당초 수탁자에 대한 신탁재산의 이전과 구별되는 위탁자의 수익자에 대한 별도의 재화 공급이 존재한다고 볼 수 없다."
+ },
+ {
+  "case": "2015두36959",
+  "date": "2017-11-23",
+  "file": "대법원_2017-11-23_2015두36959.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "담보신탁에서 우선수익자가 기한이익 상실 최고 및 신탁재산 처분요청을 한 것이 위탁자(수익자)의 우선수익자에 대한 재화의 공급인지",
+    "kind": "supply",
+    "event_date": "2010-09-01",
+    "cause": "trust",
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "other",
+    "holding_note": "대출금 채무 담보를 위해 워터파크 건물을 신탁하고 원고를 우선수익자로 지정한 뒤 채무불이행으로 원고가 처분을 요청하였더라도 오렌지웰빙과 원고 사이에 재화의 공급 자체를 상정할 수 없다. 기한이익 상실 최고 시 공급이 있었다고 본 처분은 당연무효이고, 이를 기초로 한 환급금 충당도 효력이 없다는 원심 결론을 지지하였다.",
+    "legal_rules": [
+     "채무자인 위탁자가 기존 채무의 이행을 담보하기 위하여 수탁자에게 재산을 신탁하면서 채권자를 수익자로 지정하였더라도 위탁자의 수익자에 대한 별도의 재화의 공급이 존재한다고 볼 수 없고, 이후 수익자가 신탁계약에 따라 신탁재산의 처분을 요청한 경우에도 마찬가지이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과세대상 사실관계가 전혀 없는 과세처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세대상이 되는 법률관계나 사실관계가 전혀 없어 납세의무 자체가 성립하지 않으므로 처분은 하자가 중대·명백하여 당연무효이다. 원심 결론을 지지하였다.",
+    "legal_rules": [
+     "과세대상이 되는 법률관계나 사실관계가 전혀 없어 납세의무 자체가 성립하지 아니하는 경우와 같이 과세처분이 객관적으로 타당한 법적 근거와 합리성이 없는 때에는 그 하자는 중대하고 명백하여 무효이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두65524",
+  "date": "2018-04-12",
+  "file": "대법원_2018-04-12_2017두65524.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "온실가스 배출 감축실적을 에너지관리공단(정부)에 판매하고 지급금을 받은 것이 재화(권리)의 공급인지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "sale",
+    "supplier_is_business": true,
+    "for_consideration": true,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "supply",
+    "holding_reason": "all_met",
+    "holding_note": "원고가 인증받은 감축실적은 거래되거나 정부에 판매될 수 있어 정부 구매가액만큼의 객관적 재산적 가치가 인정되고, 공단이 지급금을 지급하면서 감축실적을 삭감·보고한 것은 감축실적의 귀속으로서 재화의 공급이다. 원심 판단을 지지하고 원고의 상고를 기각하였다.",
+    "legal_rules": [
+     "부가가치세 과세대상 재화인지 판단하기 위한 재산적 가치의 유무는 거래 당사자의 주관적 평가가 아닌 재화의 경제적 효용가치에 의하여 객관적으로 결정하여야 한다.",
+     "'권리의 공급'에 해당하기 위해서는 현실적으로 이용될 수 있고 경제적 교환가치를 가지는 등 객관적인 재산적 가치가 인정되어 재화로서의 요건을 갖춘 권리의 양도 등이 이루어져야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "감축실적 지급금이 과세표준에서 제외되는 국고보조금인지 공급의 대가인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "지급금은 정부가 구매하는 감축실적의 양에 비례하는 등 감축실적 공급의 대가이고 재정상 원조로 보기 어려우므로 과세표준에 포함된다는 원심 판단을 지지하였다. 과세표준 쟁점.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "공단의 공문을 신뢰한 것이 신의성실 원칙 위반인지 및 가산세 면제 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공단은 과세 권한이 있는 기관이 아니어서 처분이 신의칙에 위반되지 않으나, 원고가 세법상 의무를 알지 못한 데에 정당한 사유가 있어 가산세는 면제된다는 원심 판단을 모두 지지하고 쌍방 상고를 기각하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "부가가치세의 과세거래인 ‘권리의 공급’에 해당하기 위해서는 현실적으로 이용될 수 있고 경제적 교환가치를 가지는 등 객관적인 재산적 가치가 인정되어 재화로서의 요건을 갖춘 권리의 양도 등이 이루어져야 한다."
+ },
+ {
+  "case": "2016두48362",
+  "date": "2018-04-26",
+  "file": "대법원_2018-04-26_2016두48362.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "편의점 가맹본부와 가맹점사업자가 공동사업자인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "완전가맹점사업자는 독립된 사업자로 경영하고 위탁가맹계약은 위탁매매 약정이며 공동사업자등록도 없으므로 공동사업으로 보기 어렵고, 완전가맹계약은 계속적 물품공급계약, 위탁가맹계약은 위탁판매계약이라는 원심 판단을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "완전가맹점의 최저보장지원금에서 차감한 유지보수비가 가맹용역 공급의 대가로서 과세표준에 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "가맹본부가 수취하는 금액은 가맹용역 공급의 대가이고, 가맹점사업자를 대신한 유지보수도 가맹용역 공급의 일환이므로 가맹정산금 계산 시 공제한 유지보수비는 대가에 가산하여야 하며 이를 차감한 것은 매출누락이다. 원심의 결론을 지지하였다. 용역 공급·과세표준 쟁점.",
+    "legal_rules": [
+     "가맹본부가 월 매출총이익 중 가맹정산금을 제외하고 수취하는 금액은 원칙적으로 가맹용역의 공급에 대한 금전적 대가이며, 가맹점사업자를 대신하여 시설물을 유지보수하게 한 것도 가맹용역 공급의 일환이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "위탁가맹점의 위탁판매수수료에서 공제한 유지보수비·전기료 50%·임차료 인상분에 대해 가맹본부가 유지보수·임대 용역과 전기(재화)를 공급한 것인지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "other",
+    "supplier_is_business": true,
+    "for_consideration": false,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "no_consideration",
+    "holding_note": "위탁가맹점의 유지보수비 등은 위탁판매수수료 산정 시 차감 항목에 불과한 이익배분 성격이어서 가맹본부가 별도의 재화 또는 용역을 공급하였다거나 그 금액이 대가에 해당한다고 보기 어렵다. 매입세액을 전액 공제받았더라도 전체 매입세액이 달라지지 않는다. 원심이 유지보수·임대 용역과 전기 공급을 인정한 것은 법리오해라며 파기환송하였다. 전기(재화)와 용역이 함께 문제된 쟁점이어서 kind를 supply로 분류.",
+    "legal_rules": [
+     "위탁가맹계약에서 위탁판매수수료 산정 시 공제되는 유지보수비 등은 이익배분 성격의 차감 항목에 불과하여, 그 자체로 가맹본부가 가맹점사업자에게 별도의 재화 또는 용역을 공급한 대가로 볼 수 없다.",
+     "과세표준에는 거래상대자로부터 받은 대금·요금·수수료 기타 명목 여하에 불구하고 대가관계에 있는 모든 금전적 가치 있는 것을 포함한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두40986",
+  "date": "2018-06-28",
+  "file": "대법원_2018-06-28_2016두40986.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "화학제품제조·도시개발 사업부문의 물적분할이 과세이연 요건을 충족하여 재화의 공급으로 보지 않는 분할에 해당하는지",
+    "kind": "supply",
+    "event_date": "2008-05-01",
+    "cause": "business_transfer",
+    "supplier_is_business": true,
+    "for_consideration": true,
+    "comprehensive_succession": true,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "business_transfer",
+    "holding_note": "분할 사업부문은 독립하여 사업 영위가 가능하고, 분할신설법인이 관련 권리·의무를 포괄승계하였으며(공통 차입금 일부 미승계는 무방), 승계 고정자산을 실제 사용하였고, 분할대가는 전액 주식이었다. 조직형태 변화만 있고 실질적 동일성이 유지되어 과세이연 요건을 충족하므로 재화의 공급으로 보지 않는다는 원심 판단을 지지하고 피고의 상고를 기각하였다.",
+    "legal_rules": [
+     "구 법인세법령상 과세이연 요건을 갖춘 물적분할은 부가가치세 과세대상이 되는 재화의 공급으로 보지 않는다(구 부가가치세법 제6조 제6항 제2호, 시행령 제17조 제2항).",
+     "'분리하여 사업 가능한 독립된 사업부문' 요건은 기능적 관점에서 분할 이후 기존 사업활동을 독립하여 영위할 수 있는 사업부문이 분할되어야 함을 뜻하며, 독립적으로 사업이 가능하면 단일 사업부문의 일부 분할도 가능하다.",
+     "'자산 및 부채의 포괄적 승계' 요건은 해당 사업활동에 필요한 자산·부채가 한꺼번에 이전되어야 함을 뜻하고, 다른 사업부문에 공동으로 사용되는 자산·부채 등 분할하기 어려운 것은 승계되지 않더라도 실질적 동일성을 해치지 않는다.",
+     "'승계받은 사업의 계속 영위' 요건의 처분 또는 직접 사용 여부는 입법 취지와 사업 내용을 고려하여 실제 사용관계를 기준으로 객관적으로 판단하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "폐석회처리공사·호수재정비공사 비용이 토지의 자본적 지출로서 매입세액 불공제 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "폐석회처리공사는 택지 조성 등 토지 가치를 현실적으로 증가시키는 자본적 지출이어서 매입세액 불공제 대상이나, 호수재정비공사는 부지 가치를 증가시켰다고 보기 어려워 자본적 지출이 아니라는 원심 판단을 지지하였다. 매입세액 공제 쟁점.",
+    "legal_rules": [
+     "토지의 가치를 현실적으로 증가시키는 데 소요된 비용인 자본적 지출에 관련된 부가가치세 매입세액은 매출세액에서 공제하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "세무조사 대상 확대가 금지되는 중복세무조사인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2013년 세무조사에서 대상을 2008 사업연도로 확대한 것은 구청장이 제공한 과세자료의 처리를 위한 재조사로서 허용되는 예외에 해당한다는 원심 판단을 지지하였다.",
+    "legal_rules": [
+     "세무공무원은 원칙적으로 같은 세목 및 같은 과세기간에 대하여 재조사를 할 수 없고, 과세자료의 처리를 위한 재조사 등 법령에서 정한 예외적인 경우에 한하여 재조사가 허용된다."
+    ]
+   }
+  ],
+  "quote": "분할법인이 물적분할에 의하여 분할신설법인의 주식을 취득하는 경우로서 일정한 법령상 요건을 충족한 때에는 분할법인의 자산양도차익 상당액을 위 주식의 압축기장충당금으로 계상하여 손금산입하고 해당 주식의 처분 시까지 법인세 과세를 이연한다. 그리고 이러한 요건을 갖춘 분할의 경우에는 부가가치세 과세대상이 되는 재화의 공급으로 보지 않는다."
+ },
+ {
+  "case": "2017두47564",
+  "date": "2019-09-09",
+  "file": "대법원_2019-09-09_2017두47564.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "요트 판매대행(중개) 용역의 공급시기가 매매계약 체결일인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "판매대행 용역 내용에 매매대금 실제 수령까지 포함되었다거나 대금 수령을 조건으로 수수료를 지급하기로 했다고 볼 수 없어, 매매계약 체결일인 2009. 8. 24. 무렵 용역 공급이 완료되었다는 원심 판단은 사실인정 다툼에 불과하다며 상고이유를 배척하였다. 용역의 공급시기 쟁점.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "중개수수료 채권의 익금 귀속시기",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "용역 제공이 2009. 8. 24. 완료되어 중개수수료 채권이 확정적으로 발생하였으므로 2009 사업연도 익금에 산입되어야 한다는 원심 판단을 지지하였다. 법인세 쟁점.",
+    "legal_rules": [
+     "법인세법상 채권의 행사에 법률상 제한이 없다면 권리가 확정된 것으로서 해당 사업연도의 익금으로 산입되고, 그 후 채무자의 무자력 등으로 회수가능성이 없게 되더라도 대손금 처리 사유가 될 뿐 소득의 귀속시기에 영향을 미치지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "용역 공급 완료 후 수수료 채권 양도·감액 및 실제 수령액 부족이 부가가치세 납세의무에 영향을 미치는지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "부가가치세 납세의무는 용역 공급 완료 시 성립하고, 이후 채권양도나 감액, 실제 수령액이 일부에 불과하다는 사정은 이미 성립한 납세의무에 영향을 미치지 않는다. 원심의 실질과세·중복과세 관련 판단을 지지하였다. 용역 공급 쟁점.",
+    "legal_rules": [
+     "통상적인 용역의 공급의 경우 용역의 제공이 완료된 때 공급시기가 도래하여 부가가치세 납세의무가 성립하고, 대가를 받기로 하고 용역을 공급한 이상 실제로 대가를 받았는지는 납세의무 성립 여부에 영향을 미치지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두237",
+  "date": "2021-02-25",
+  "file": "대법원_2021-02-25_2017두237.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2006 사업연도 외국법인의 국내원천소득 범위(선박 외국항행소득 상호면세)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 국내사업장을 가진 외국법인이라는 판단은 정당하나, 매출수익 전부를 국내원천소득으로 본 것은 선박 외국항행소득 상호면세 여부를 심리하지 않은 잘못이 있어 파기환송하였다. 기타수익을 국내원천소득으로 단정하기 어렵다는 부분에 대한 피고 상고는 기각하였다. 법인세 쟁점.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "2007~2009 사업연도 원고의 실질적 관리장소가 국내인지(내국법인 여부)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실질적 관리장소 규정은 조세법률주의에 위반되지 않고, 원고의 중요한 관리·상업적 결정이 국내에서 이루어졌으므로 실질적 관리장소가 국내라는 원심 판단을 지지하였다. 법인세 쟁점.",
+    "legal_rules": [
+     "'실질적 관리장소'란 법인의 사업수행에 필요한 중요한 관리 및 상업적 결정이 실제로 이루어지는 장소를 뜻하며, 이사회 개최 장소, 최고경영자 등의 통상 업무수행 장소, 회계서류 보관 장소 등 제반 사정을 종합하여 개별적으로 판단한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "외국항행 용역을 제공하는 외국법인의 사업자등록의무 및 영세율 과세표준 신고의무 범위",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고는 사업장이 있는 법인으로서 사업자등록의무가 있으나, 2006 사업연도 외국법인으로서 국외에서 선적된 화물 운송 매출분에는 영세율 신고의무가 없으므로 매출 전체를 영세율 신고대상으로 본 원심은 심리미진이라며 해당 신고불성실가산세 부분을 파기환송하였다. 영세율·용역 쟁점.",
+    "legal_rules": [
+     "비거주자 또는 외국법인이 제공하는 외국항행 용역은 여객의 탑승이나 화물의 적재가 국내에서 이루어지는 경우에 한하여 부가가치세 과세대상이 되고, 상호면세국 사업자인 경우 그 경우에만 영세율이 적용되므로 그 경우에만 영세율 과세표준 신고의무가 있다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "가산세 면제의 정당한 사유 및 근거과세원칙 위배·판단누락 여부",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실질적 관리장소 개념의 해석이 확립되지 않았다는 사정은 법령의 부지에 불과하여 정당한 사유가 아니고, 근거과세원칙 주장은 배척 취지가 포함되어 판단누락이 아니라는 원심 판단을 지지하였다.",
+    "legal_rules": [
+     "판결 이유의 전반적 취지에 비추어 주장을 인용하거나 배척하였음을 알 수 있으면 판단누락이 아니고, 주장이 배척될 것이 분명한 때에는 판결 결과에 영향이 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2018두39621",
+  "date": "2022-07-28",
+  "file": "대법원_2022-07-28_2018두39621.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신용카드사가 마스터카드에 지급한 발급사분담금·발급사일일분담금의 소득구분(사용료소득인지 사업소득인지)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "발급사분담금 전액이 상표권 사용료소득이라는 원심 판단은 정당하나, 국외 거래금액 기준으로 매일 지급되는 발급사일일분담금은 국제결제 네트워크를 통한 포괄적 역무의 대가로서 전부 사업소득이므로 일부를 사용료소득으로 본 원심은 법리오해라며 법인세 처분 부분을 파기환송하였다. 법인세 쟁점.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "분담금 관련 용역의 공급장소가 국내인지(부가가치세 대리납부의무)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상표권은 국내에서 사용되었고, 국제결제 네트워크 역무는 원고들 국내사업장에 설치된 장비를 통해 목적이 달성되므로 역무의 중요하고 본질적인 부분이 국내에서 이루어졌다. 원고들에게 대리납부의무가 있다는 원심 판단을 지지하였다. 용역의 공급장소 쟁점.",
+    "legal_rules": [
+     "역무를 제공하는 용역의 경우 과세권이 미치는 거래인지는 역무가 제공되는 장소를 기준으로 판단하고, 외국법인이 제공한 역무의 중요하고도 본질적인 부분이 국내에서 이루어졌다면 일부가 국외에서 이루어졌더라도 제공 장소는 국내이다.",
+     "역무가 제공되기 위해 이를 제공받는 자의 협력행위가 필요한 경우에는 그 협력행위가 어디에서 이루어졌는지도 아울러 고려하여 역무의 중요하고도 본질적인 부분이 어디에서 이루어졌는지를 판단하여야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "면세 금융·보험용역 해당 여부, 비과세관행, 가산세 정당한 사유, 납세고지 하자",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들이 제공받은 용역은 면세 금융·보험용역이 아니고, 비과세관행이 존재한다고 보기 어려우며, 가산세를 면할 정당한 사유와 납세고지의 하자도 없다는 원심 판단을 모두 지지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "역무를 제공하는 용역의 경우 과세권이 미치는 거래인지는 역무가 제공되는 장소를 기준으로 판단하여야 하고, 외국법인이 제공한 역무의 중요하고도 본질적인 부분이 국내에서 이루어졌다면 그 일부가 국외에서 이루어졌더라도 역무가 제공되는 장소는 국내라고 보아야 한다. 한편 역무가 제공되기 위해서 이를 제공받는 자의 협력행위가 필요한 경우에는 그 협력행위가 어디에서 이루어졌는지도 아울러 고려하여야 한다."
+ },
+ {
+  "case": "2019두34913",
+  "date": "2022-07-28",
+  "file": "대법원_2022-07-28_2019두34913.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "해외카드사에 지급한 분담금·기타수수료 관련 용역의 공급장소가 국내인지(대리납부의무)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상표권은 국내에서 사용되었고 국제결제 네트워크 역무는 원고들 국내사업장의 장비를 통해 목적이 달성되므로 중요하고 본질적인 부분이 국내에서 이루어졌으며, 기타수수료 역무는 이에 부수한다. 대리납부의무를 전제로 한 거부처분·부과처분이 적법하다는 원심을 지지하였다. 분담금 성격 다툼은 결론에 영향이 없다고 하였다. 용역의 공급장소 쟁점.",
+    "legal_rules": [
+     "역무를 제공하는 용역의 경우 과세권이 미치는 거래인지는 역무가 제공되는 장소를 기준으로 판단하고, 외국법인이 제공한 역무의 중요하고도 본질적인 부분이 국내에서 이루어졌다면 일부가 국외에서 이루어졌더라도 제공 장소는 국내이다.",
+     "역무가 제공되기 위하여 이를 제공받는 자의 협력행위가 필요한 경우에는 그 협력행위가 어디에서 이루어졌는지도 아울러 고려하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과세표준 산정(국내 사용금액 부분 포함 여부), 면세용역 해당 여부, 비과세관행, 가산세 납세고지 하자",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국내 사용금액 관련 분담금도 과세표준에 포함되고, 면세 금융·보험용역에 해당하지 않으며, 비과세관행과 납세고지 하자도 없다는 원심 판단을 지지하였다. 발급사보전수수료 등 주장은 상고심에서 처음 제기되어 부적법하다고 하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2018두33005",
+  "date": "2023-05-18",
+  "file": "대법원_2023-05-18_2018두33005.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상표권자가 자회사로부터 상표권 사용료를 받지 않은 것이 부당행위계산 부인 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "자회사가 사용한 상표는 원고 등록상표의 일부이거나 유사하고 자회사가 사용료 가치를 넘어설 만큼 상표가치 상승에 기여하지 않았으므로 경제적 합리성을 결여한 거래이며, 감정가액을 시가로 본 것도 적법하다는 원심을 지지하였다. 법인세 쟁점.",
+    "legal_rules": [
+     "상표권자가 상표 사용자로부터 사용료를 지급받지 않았다는 이유만으로 곧바로 경제적 합리성을 결여하였다고 단정할 것은 아니고, 사용 근거, 당사자 관계, 수행 기능과 투여 자본·노력, 수익 창출 기여도, 수요자 인식 등을 종합하여 판단하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국고보조금 일시상각충당금 손금산입 요건 및 선급금 대손금 손금산입 여부",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국고보조금을 지급받은 사업연도에 익금산입·일시상각충당금 계상 절차를 이행하지 않아 손금산입 요건을 충족하지 못하였고, 선급금 미회수는 채권의 임의포기에 불과하여 대손금이 아니라는 원심 판단을 지지하였다. 법인세 쟁점.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "어린이 직업체험 테마파크 국내 라이선스 양도가 사업의 포괄적 양도인지 재화의 공급인지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "business_transfer",
+    "supplier_is_business": true,
+    "for_consideration": null,
+    "comprehensive_succession": false,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "supply",
+    "holding_reason": "not_comprehensive",
+    "holding_note": "원고가 멕시코 본사로부터 취득한 테마파크 국내 라이선스를 자회사에 양도한 것은 사업의 포괄적 양도로 볼 수 없고 부가가치세 과세대상인 재화의 공급이라는 원심 판단을 지지하였다. 구체적 이유는 원심 판시에 따른다고만 설시되어 있다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "신탁 위탁자 겸 수익자가 수익시설 분양수익의 일부로 받은 금원에 대해 재화 공급의 납세의무를 지는지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "trust",
+    "supplier_is_business": true,
+    "for_consideration": true,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "other",
+    "holding_note": "상업시설 분양계약의 당사자는 수탁자 한국토지신탁이므로 그 공급에 따른 납세의무는 원칙적으로 수탁자가 부담하고, 원고는 분양수익의 일부로 금원을 취득한 주체일 뿐이다. 위탁자 겸 수익자인 원고에게 납세의무가 있다고 본 원심을 법리오해로 파기환송하였다. holding은 원고의 공급 여부 기준.",
+    "legal_rules": [
+     "수탁자가 위탁자로부터 이전받은 신탁재산을 관리·처분하면서 재화를 공급하는 경우 부가가치세 납세의무자는 수탁자이고, 이익과 비용이 위탁자나 수익자에게 최종 귀속된다는 사정만으로 달리 볼 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "수탁자가 위탁자로부터 이전받은 신탁재산을 관리·처분하면서 재화를 공급하는 경우 수탁자 자신이 신탁재산에 대한 권리와 의무의 귀속주체로서 계약당사자가 되어 신탁업무를 처리한 것이므로, 이때의 부가가치세 납세의무자는 재화의 공급이라는 거래행위를 통하여 그 재화를 사용·소비할 수 있는 권한을 거래상대방에게 이전한 수탁자로 보아야 한다."
+ },
+ {
+  "case": "2020두56780",
+  "date": "2023-12-28",
+  "file": "대법원_2023-12-28_2020두56780.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "지방자치단체가 한국철도공사에 지급한 관광열차 전세운임이 과세표준에서 제외되는 공공보조금인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "전세운임은 공공성 있는 사업 진행을 위해 지급된 보조금으로서 운임 매출액에 비례해 반환되는 구조이고, 운행 용역을 공급받은 상대방은 철도이용자이므로 용역 공급의 대가가 아닌 재정상 원조이다. 열차 운행대행 용역의 대가로 본 원심을 법리오해로 파기하였다. 과세표준 쟁점.",
+    "legal_rules": [
+     "재화 또는 용역의 공급과 직접 관련되지 아니하는 국고보조금과 공공보조금은 공급가액에 포함하지 아니한다(부가가치세법 제29조 제5항 제4호)."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "경북관광열차 승객에게 공급한 용역이 면세 여객운송 용역인지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "기존 무궁화호 노선을 이용하여 불특정 다수 승객을 운송하고 일반열차와 같은 요금을 받았으므로 면세 여객운송 용역이라는 원심 판단을 지지하였다. 면세 쟁점.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "해랑열차 여행상품 관련 용역의 공급주체(준위탁매매에 위탁매매 규정 유추적용)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "코레일관광개발은 자기 명의로 그러나 원고의 계산으로 여행상품 용역 제공을 영업으로 하는 준위탁매매인이므로, 위탁매매 규정 유추적용에 따라 원고가 고객에게 직접 용역을 공급한 것이고 판매대금 전부에 납세의무를 부담한다. 정산금에만 납세의무가 있다고 본 원심을 파기환송하였다. 용역 공급주체 쟁점.",
+    "legal_rules": [
+     "위탁매매에 의한 매매를 할 때에는 위탁자가 직접 재화를 공급하거나 공급받은 것으로 본다는 부가가치세법 제10조 제7항 본문은 준위탁매매인에 의한 용역 공급의 경우에도 유추적용된다.",
+     "어떠한 계약이 일반 매매계약인지 위탁매매계약인지는 계약의 명칭이나 형식적 문언을 떠나 실질을 중시하여 판단하여야 하고, 준위탁매매에서도 마찬가지이다."
+    ]
+   }
+  ],
+  "quote": "부가가치세법 제10조 제7항 본문은 ‘위탁매매에 의한 매매를 할 때에는 위탁자가 직접 재화를 공급하거나 공급받은 것으로 본다.’고 규정하고 있다. 이는 그 취지에 비추어 볼 때 준위탁매매인에 의한 용역 공급의 경우에도 유추적용된다."
+ },
+ {
+  "case": "2022두51031",
+  "date": "2024-07-25",
+  "file": "대법원_2024-07-25_2022두51031.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국제운송업을 하는 외국법인의 국내원천소득 범위 및 선박 외국항행소득의 증명책임",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국내에서 승선·선적한 여객·화물 관련 소득만 국내원천 사업소득이고, 기타소득 규정으로 국제운송업 소득 전부를 국내원천소득으로 볼 수 없으며, 선박 외국항행소득의 존재·범위는 과세관청이 증명하여야 한다. 매출수익 전부를 국내원천소득으로 보고 증명책임을 원고에게 돌린 원심을 파기환송하였다. 법인세 쟁점.",
+    "legal_rules": [
+     "국내사업장을 가진 외국법인이 국내외에 걸쳐 선박에 의한 국제운송업을 영위하는 경우 국내에서 승선한 여객이나 선적한 화물에 관련하여 발생한 소득만이 국내원천 사업소득으로 법인세 과세표준에 포함된다.",
+     "외국법인의 국내원천소득 총합계액에 포함되는 '선박의 외국항행소득'의 존재 및 범위는 원칙적으로 과세관청이 증명하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "외국항행용역 영세율과세표준 신고불성실가산세에서 영세율과세표준(국내 선적 매출액)의 증명책임",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고의 매출액에는 국외 선적 관련 매출이 포함되었을 개연성이 높고, 영세율과세표준의 증명책임은 과세관청에 있으므로 국내 선적 매출액의 존재·범위를 피고가 증명하여야 한다. 증명의 필요를 원고에게 돌린 원심을 파기환송하였다. 영세율 쟁점.",
+    "legal_rules": [
+     "외국항행용역을 제공하는 외국법인은 여객의 탑승이나 화물의 적재가 국내에서 이루어지는 경우에만 영세율 과세표준을 신고할 의무가 있다.",
+     "영세율 적용 여부 다툼에서 영세율 적용요건의 증명책임은 이를 주장하는 자에게 있고, 영세율과세표준 신고불성실가산세의 근거가 되는 영세율과세표준과 그 기초 공급가액의 적법 산정에 대한 증명책임은 원칙적으로 과세관청에 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "과세전적부심사 예외사유 및 납세고지서 송달 적법 여부, 승소 부분 상고의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "조세범 처벌법 위반으로 고발된 이상 과세전적부심사 예외사유에 해당하고, 주민세 납세고지서는 적법하게 송달되었다고 보기 어렵다는 원심 판단을 지지하였다. 원고의 승소 부분 상고는 불복의 이익이 없어 각하하였다.",
+    "legal_rules": [
+     "판결 중 승소한 부분에 대한 상소는 그 이익이 없어 부적법하다."
+    ]
+   }
+  ],
+  "quote": "비거주자 또는 외국법인에 의하여 제공되는 외국항행용역의 경우에는 여객의 탑승이나 화물의 적재가 국내에서 이루어지는 경우에 한하여 부가가치세 과세대상이 되고, 특히 해당 외국법인이 상호면세국의 사업자인 경우에는 우리나라에서 여객이나 화물이 탑승 또는 적재되는 경우에만 영세율이 적용된다."
+ },
+ {
+  "case": "2025두35626",
+  "date": "2026-04-16",
+  "file": "대법원_2026-04-16_2025두35626.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "예식장에 생화 꽃 장식을 설치하여 고객에게 공급한 것이 (면세) 재화의 공급인지 과세 용역의 공급인지",
+    "kind": "supply",
+    "event_date": null,
+    "cause": "sale",
+    "supplier_is_business": true,
+    "for_consideration": true,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "not_supply",
+    "holding_reason": "other",
+    "holding_note": "계약당사자의 의사는 꽃의 소유권 이전보다 꽃 장식이 설치된 예식장을 이용하게 하는 데 있었고, 가공계약에도 해당하지 않으므로 꽃 장식 공급은 '화초 및 식물 소매업'이 아닌 '예식장업' 또는 유사 사업으로서 용역의 공급이다. 재화의 공급임을 전제로 한 면세 규정은 적용될 여지가 없다는 원심을 지지하였다. holding은 '재화의 공급' 해당 여부 기준으로 not_supply이나 결론은 과세(용역).",
+    "legal_rules": [
+     "부가가치세 과세대상 거래가 한국표준산업분류상 '협회 및 단체, 수리 및 기타 개인서비스업'에 관한 것으로서 용역의 공급인지 '도매 및 소매업'에 속한 것으로서 재화의 공급인지는 개별 사안의 여러 사정을 종합적으로 고려하여 판단하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "꽃 장식 공급이 결혼예식용역 공급에 부수하여 주된 공급에 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "꽃의 소유권이 이전된다고 보더라도 별개 사업장의 꽃 장식 공급은 결혼예식용역 공급과 독립적이지 않고 계약에 편입되어 계약 체결·대금 수수가 일괄적으로 이루어졌으므로 결혼예식용역 공급에 부수하여 포함된다는 원심을 지지하였다. 부수 재화·용역 쟁점.",
+    "legal_rules": [
+     "어느 재화나 용역의 공급이 다른 재화나 용역의 공급에 부수되어 이루어지는지는 실제 공급된 재화나 용역의 유형을 토대로 구체적 사실관계에 따라 거래 내용과 과정 및 태양 등을 종합하여 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": "부가가치세 과세대상인 거래가 한국표준산업분류가 정한 ‘협회 및 단체, 수리 및 기타 개인서비스업’에 관한 것으로서 용역의 공급에 해당하는지 아니면 ‘도매 및 소매업’에 속한 것으로서 재화의 공급에 해당하는지는, 개별 사안에서의 여러 가지 사정들을 종합적으로 고려하여 판단하여야 한다."
+ },
+ {
+  "case": "2026두30500",
+  "date": "2026-08-12",
+  "file": "대법원_2026-08-12_2026두30500.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영세율 대상 국외공급 용역에 일반세율로 발급한 세금계산서를 영세율로 수정한 수정세금계산서 발급의 적법성(본세 부분)",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국외공급 용역은 영세율 대상인데 일반세율로 세금계산서를 발급한 것은 시행령 제70조 제1항 제9호의 '세율을 잘못 적용하여 발급한 경우'에 해당하므로 영세율로 바로잡는 수정세금계산서 발급은 적법하다는 원심을 지지하였다. 영세율·세금계산서·매입세액 쟁점.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "공급받는 자가 일반세율 세금계산서로 매입세액을 공제받은 데 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "cause": null,
+    "supplier_is_business": null,
+    "for_consideration": null,
+    "comprehensive_succession": null,
+    "transferee_taxable": null,
+    "proxy_payment": null,
+    "input_tax_deducted": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "거래는 부가가치세 집행기준에 기초하여 공급자가 세액을 납부하고 공급받는 자가 공제받는 것을 전제로 하였고, 원고가 공급자의 체납을 인식·예견하지 못했을 가능성이 있다. 단순한 법률의 부지라는 이유만으로 정당한 사유를 부정한 원심은 심리미진·법리오해라며 가산세 부분을 파기환송하였다.",
+    "legal_rules": [
+     "세법상 가산세는 단순한 법률의 부지나 오해의 범위를 넘어 세법 해석상 견해 대립 등으로 의무를 알지 못하는 것이 무리가 아니었거나 의무 이행을 기대하는 것이 무리인 사정 등 의무 해태를 탓할 수 없는 정당한 사유가 있는 경우에는 부과할 수 없다.",
+     "국세청 기본통칙이나 세법집행기준은 행정규칙에 불과하여 법원이나 국민을 기속하는 법규가 아니다."
+    ]
+   }
+  ],
+  "quote": "단순한 법률의 부지나 오해의 범위를 넘어 세법 해석상 의의(疑意)로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당하다고 볼 수 있는 사정이 있을 때 또는 의무의 이행을 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다."
+ }
+]
