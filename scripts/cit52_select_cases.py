@@ -3,7 +3,7 @@ root = pathlib.Path(sys.argv[1])
 out=[]
 for f in sorted(root.glob('*.md')):
     t=f.read_text(encoding='utf-8')
-    m=re.search(r'선고일자: (\S+)', t[:800])
+    m=re.search(r"선고일자: '?(\d{4}-\d\d-\d\d)", t[:800])
     if not m: continue
     s=re.search(r'## 참조조문\n(.*?)\n## ', t, re.S)
     if not s: continue
