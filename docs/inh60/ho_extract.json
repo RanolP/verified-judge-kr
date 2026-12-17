@@ -1,0 +1,2921 @@
+[
+ {
+  "case": "78누334",
+  "date": "1979-05-29",
+  "file": "대법원_1979-05-29_78누334.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "타인 채무 담보(근저당)로 제공된 수증부동산의 증여가액에서 피담보채무액을 공제할지(조건부 권리 평가)",
+    "kind": "other",
+    "event_date": "1974-08-09",
+    "asset": null,
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 부동산을 과세시가표준액 39,000,000원으로 평가한 뒤 감사원 지시로 당초 공제한 피담보채무액 상당에 증여세를 추징했다. 원심은 증여 당시 채무자 회사가 결손상태로 채무이행 확실성이 없어 조건부 권리로서 피담보채무액을 공제해야 한다며 추징처분을 위법하다고 했고, 대법원은 이를 수긍했다. 평가방법(시가/보충적) 자체가 아니라 부담 공제가 쟁점.",
+    "legal_rules": [
+     "타인 채무를 위한 근저당권의 목적인 수증부동산의 증여세 과세가액은, 증여 당시 채무자가 피담보채무를 이행할 확실성이 없으면 피담보채무액을 공제하여야 한다."
+    ]
+   }
+  ],
+  "quote": "타인의 채무를 위한 근저당권의 목적이 되어 있는 수증부동산에 대한 증여세 과세가액을 정함에 있어서는, 증여 당시 채무자가 피담보채무를 이행할 확실성이 없는 경우에는 부담을 피담보 채무액을 공제하여야 한다."
+ },
+ {
+  "case": "79누312",
+  "date": "1980-11-11",
+  "file": "대법원_1980-11-11_79누312.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식 순자산가액 산정 시 퇴직급여충당금을 부채로 공제하는지(저가양수 증여의제 판단 전제)",
+    "kind": "valuation",
+    "event_date": "1975-11-10",
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": false,
+    "holding": "unlawful",
+    "holding_reason": "supplementary_error",
+    "holding_note": "원심은 상속세법시행령 제5조 제5항 제1호에 따라 퇴직금충당금 전액을 부채로 공제해 1주당 3,970원29전으로 평가하고, 3,000원 양수는 현저히 저렴한 대가가 아니라고 판단했다. 대법원은 퇴직급여충당금이 부채에 포함된다는 판례에 따라 원심을 지지하고 피고의 상고를 기각했다(피고의 평가·과세는 위법).",
+    "legal_rules": [
+     "법인의 총자산 평가액에서 부채를 공제하여 순자산가액을 산정할 때의 부채 중에는 고정부채에 속하는 퇴직급여충당금이 포함된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "전심절차에서 주장하지 않은 사항을 행정소송에서 주장할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "전심절차와 행정소송의 주장은 전혀 별개가 아닌 한 일치할 필요가 없어, 전심에서 주장하지 않은 사항도 행정소송에서 주장할 수 있다고 보아 원심을 지지했다.",
+    "legal_rules": [
+     "전심절차에서의 주장과 행정소송에서의 주장은 전혀 별개의 주장이 아닌 한 반드시 일치하여야 하는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "주식을 평가함에 있어 법인의 총자산 평가액에서 부채를 공제하여 순자산가액을 산정할 때의 부채중에는 고정부채에 속하는 퇴직급여충당금이 포함된다."
+ },
+ {
+  "case": "80누522",
+  "date": "1982-02-09",
+  "file": "대법원_1982-02-09_80누522.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소송 계속 중 증액경정·재경정결정에 대해 별도 전심절차 없이 청구취지 변경으로 다툴 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "당초처분의 위법사유가 경정·재경정결정에도 그대로 존재하면 별도 전심절차 없이 청구취지를 변경해 취소를 구할 수 있고 제소기간도 따로 따질 필요가 없다며 원심을 지지했다.",
+    "legal_rules": [
+     "당초 부과처분에 대한 적법한 취소소송 계속 중 증액 경정·재경정결정이 있고 동일한 위법사유가 존재하면 따로 전심절차를 거칠 필요 없이 청구취지를 변경하여 취소를 구할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비상장주식(경북농약·삼흥제사)을 상속개시일 근접 실제 거래가격으로 평가해야 하는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": true,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "피고는 상속세법 시행령 제5조 제5항 나호의 보충적 방법으로 주식을 평가했다. 원심은 상속개시일에 근접한 실제 거래가격을 시가로 보아야 한다고 판단했고, 대법원은 비상장주식이라도 정상거래 가격이 객관적 교환가치를 반영하면 시가로 볼 수 있다며 원심을 지지했다.",
+    "legal_rules": [
+     "상속재산 중 주식은 상속개시 당시의 시가를 알 수 있으면 시가로, 알 수 없는 경우에만 시행령 제5조 제5항의 방법으로 산정한다.",
+     "비상장주식이라도 상속개시일에 근접하여 일반적·정상적 방법으로 거래가 이루어져 그 가격이 객관적 교환가치를 적절히 반영하면 그 거래가격을 상속개시 당시의 시가로 볼 수 있다."
+    ]
+   }
+  ],
+  "quote": "상속재산이 증권거래소에 상장되지 아니한 주식이라도 상속개시일에 근접하여 거래가 이루어졌고, 그 거래가 일반적이고 정상적인 방법에 의하여 이루어진 것이어서 그 거래가격이 객관적 교환가치를 적절히 반영하고 있다고 판단되는 경우라면 그 거래가격을 상속개시 당시의 시가로 하여 상속 재산가액을 산정할 수 있다."
+ },
+ {
+  "case": "81누82",
+  "date": "1982-03-23",
+  "file": "대법원_1982-03-23_81누82.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 직전 체결된 상속토지 매매계약의 매매가격을 상속개시 당시 시가로 볼 수 있는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "sale",
+    "evidence_in_period": null,
+    "arms_length": true,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "market_value",
+    "holding_note": "피상속인이 사망 전 1977.9.22 매매계약을 맺고 사망 당일 대금을 250,000,000원으로 증액하였으므로 원심은 이 실지매매가격을 평가액으로 보았다. 대법원은 객관적 교환가치 미반영 등 특별사정이 없는 한 그 매매가격이 시가라며 원심을 지지하고, 계약 실효 시 시가표준액에 의해야 한다는 원고 주장과 계약금 공제 주장을 배척했다.",
+    "legal_rules": [
+     "상속개시 직전에 상속토지에 관하여 매매계약이 체결되어 있었다면 그 거래가격이 객관적 교환가치를 반영하지 않는 등 특별한 사정이 없는 한 그 매매가격은 상속개시 당시의 시가이다."
+    ]
+   }
+  ],
+  "quote": "상속개시 직전에 상속토지에 관하여 매매계약이 체결되어 있었다면 그 거래가격이 객관적 교환가치를 적절히 반영하고 있지 않는 등 특별한 사정이 없는 한 그 매매가격은 상속법 시행령 제5조 제1항 소정의 상속개시 당시의 시가라고 봄이 상당하다."
+ },
+ {
+  "case": "83누480",
+  "date": "1984-01-31",
+  "file": "대법원_1984-01-31_83누480.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "임대 중이고 한국감정원 감정가가 있는 상속부동산을 과세시가표준액이 아닌 시가로 평가해야 하는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "appraisal",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "market_value",
+    "holding_note": "부동산은 상속개시 당시 임대보증금 270,000,000원에 임대 중이었고 한국감정원이 1981.2.8 상속개시 당시 시가를 276,161,200원으로 평가했다. 원심은 시가 산정이 어렵지 않으므로 시가에 의해야 하고 과세시가표준액에 의할 것이 아니라고 했고, 대법원은 이를 지지하며 조세관행·금반언 주장도 배척했다.",
+    "legal_rules": [
+     "상속개시 당시 현황에 의한 가액은 시가에 의하되 시가 산정이 어려울 때에만 배율방법 또는 과세시가표준액에 의한다."
+    ]
+   }
+  ],
+  "quote": "이 사건 부동산이 상속개시 당시 소외인에게 임대중이었고 한국감정원이 위 부동산에 대하여 상속개시당시의 시가를 평가한바 있다면 위 부동산의 상속개시 당시의 시가산정이 어렵지 않다 하겠으므로 위 부동산의 상속개시 당시 현황에 의한 가액은 시가에 의하여야 하고 과세시가표준액에 의할 것이 아니라고 한 조치는 정당하다."
+ },
+ {
+  "case": "84누322",
+  "date": "1984-11-27",
+  "file": "대법원_1984-11-27_84누322.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1981.12.31 법률 제3474호로 개정되기 전의 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "배율방법 등 보충적 평가방법을 정한 구 상속세법시행령 제5조가 모법에 저촉되는 무효 규정인지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상속개시 당시 현황에 의한 가액은 원칙적으로 시가이나 시가 산정이 어려우면 객관적·합리적 방법으로 평가한 가액도 포함하므로, 시행령 제5조는 보충적 평가방법을 정한 유효한 규정이라는 원심을 지지했다.",
+    "legal_rules": [
+     "상속개시 당시의 현황에 의한 가액이란 원칙적으로 시가를 의미하나 시가 산정이 어려운 때에는 객관적이고 합리적인 방법으로 평가한 가액도 포함한다.",
+     "구 상속세법시행령 제5조 제2항 제1호 (가)목의 배율방법은 보충적 평가방법으로서 무효가 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "시가 산정이 가능했는데 배율방법으로 상속부동산을 평가한 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "피고는 시행령 제5조 제2항 제1호 (가)목의 배율방법으로 평가했으나 시가 산정이 어려웠다는 증거가 없고 증언상 시가 산정이 어렵지 않았던 사정이 엿보인다. 원심이 배율방법 평가를 위법하다고 본 판단을 지지했고, 시가의 입증책임은 과세관청에 있다고 했다.",
+    "legal_rules": [
+     "시가 산정이 가능했음에도 시행령 제5조 제2항 내지 제5항의 방법으로 평가하여 과세했다면 위법하다.",
+     "상속개시 당시 시가에 의하여 평가할 수 있는 경우 그 시가에 관한 입증책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "상속개시당시의 현황에 의한 가액이라함은 원칙적으로 상속개시당시의 교환가치인 시가를 의미하나 그 시가를 산정하기 어려운 때에는 시가에 갈음하여 객관적이고 합리적인 방법으로 평가한 가액도 포함하는 개념이다."
+ },
+ {
+  "case": "85누256",
+  "date": "1985-07-23",
+  "file": "대법원_1985-07-23_85누256.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1979.12.28 법률 제3197호로써 개정되기 전의 것)",
+   "law_promulgation_no": "3197"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 2년 전 한국감정원 감정가액을 상속개시 당시 시가로 볼 수 있는지",
+    "kind": "valuation",
+    "event_date": "1979-12-31",
+    "asset": "land",
+    "method_used": "appraisal",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": false,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "out_of_period",
+    "holding_note": "피고는 영등포구 대 270평 1홉을 시가표준액(24,309,000원)이 아닌 1977.11.21 감정가액 40,515,000원으로 평가했고, 원심은 토지상황 불변·시가 불하락을 이유로 이를 수긍했다. 대법원은 2년 전 감정은 물가변동에 비추어 상속개시 당시 시가로 볼 수 없고 달리 시가 자료도 없다며 원심을 파기했다. 당시 법령에 평가기간 규정이 없어 evidence_in_period는 null로 두고 시점 불일치를 out_of_period로 분류.",
+    "legal_rules": [
+     "상속개시 2년 전 감정가액은 감정이 적정하고 토지상황에 변화가 없더라도 상속개시 당시의 시가라고 볼 수 없다.",
+     "상속재산의 가액에 대한 입증책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "상속개시 2년 전에 한국감정원이 감정한 가액은 그 감정이 아무리 적정하고 또 토지상황에 변화가 없다 할지라도 물가변동이 심하였던 우리사회의 실정으로 볼 때 그것이 2년 후의 상속개시 당시의 시가라고 볼 수 없다."
+ },
+ {
+  "case": "85누208",
+  "date": "1985-09-24",
+  "file": "대법원_1985-09-24_85누208.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경영권과 함께 총발행주식을 양도한 거래가격을 비상장주식의 시가로 볼 수 있는지(법인세 부당행위 판단, 상속세법시행령 제5조 제1항의 시가)",
+    "kind": "valuation",
+    "event_date": "1980-03-14",
+    "asset": "unlisted_stock",
+    "method_used": "sale",
+    "evidence_in_period": null,
+    "arms_length": false,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "not_arms_length",
+    "holding_note": "피고는 원고가 1980.3.14 동해생명 주식 15,000주를 주당 1,000원에 양도한 것을, 같은 해 경영권과 함께 총발행주식을 주당 10,300원에 양도한 거래가격을 시가로 보아 부당행위로 과세했다. 원심은 경영권 지배를 수반한 이례적 거래가격은 객관적 교환가치를 반영하는 시가가 아니라며 처분을 위법하다고 했고, 대법원이 이를 지지했다.",
+    "legal_rules": [
+     "비상장주식이라도 근접 시점의 일반적·정상적 거래가격이 객관적 교환가치를 반영하면 시가로 볼 수 있다.",
+     "회사의 경영권을 합쳐 총발행주식을 양도하는 거래가격은 주식만을 양도하는 정상적 주식양도의 객관적 교환가치를 반영하는 일반적인 시가로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "일반적으로 주식의 양도에 경영난의 지배를 수반하는 경우는 이례적이므로 이와 같은 이례에 속하는 회사의 경영권을 합쳐서 그 회사 총발행주식을 양도하는 주식의 거래가격은 주식만을 양도하는 정상적인 주식양도에 있어서의 객관적인 교환가치를 반영하는 일반적인 시가로 볼 수 없다."
+ },
+ {
+  "case": "85누804",
+  "date": "1986-02-25",
+  "file": "대법원_1986-02-25_85누804.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식 저가양도 증여의제에서 근접 매매실례(액면 1,000원)를 시가로 볼 수 있는지",
+    "kind": "valuation",
+    "event_date": "1982-12-19",
+    "asset": "unlisted_stock",
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": true,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "원심은 원고에 대한 주식 양도 다음날(1982.12.20) 다른 주주들이 같은 회사 주식을 주당 1,000원에 양도한 사실과 회사 경영난을 인정해 1,000원이 정상거래로 형성된 시가이고 현저히 저렴한 가액이 아니라고 판단했다. 대법원은 이를 지지하고 피고 상고를 기각했다. 과세관청의 평가방법은 판결문에 명시되지 않음.",
+    "legal_rules": [
+     "시가란 객관적 교환가격을 말한다.",
+     "시장성이 적은 비상장주식이라도 객관적 교환가치를 적정하게 반영한 매매의 실례가 있으면 그 가격을 시가로 본다."
+    ]
+   }
+  ],
+  "quote": "상장주식과 같이 매일 대량거래가 행하여지는 경우에는 그 시장가격을 시가로 볼 것임은 물론이나 시장성이 적은 비상장주식의 경우에도 그에 관한 객관적 교환가치를 적정하게 반영하였다고 인정되는 매매의 실례가 있는 경우에는 그 가격을 시가로 봄이 상당하다."
+ },
+ {
+  "case": "84누72",
+  "date": "1986-06-10",
+  "file": "대법원_1986-06-10_84누72.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1981.12.31 법률 제3474호로 개정되기 전의 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 약 4개월 후 한국감정원이 상속개시일 기준으로 평가한 감정가액을 시가로 본 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "other",
+    "method_used": "appraisal",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "market_value",
+    "holding_note": "피고는 한국감정원의 1981.6.17자 감정가액(235,730,410원)을 시가로 보아 과세했으나 원심은 시가 산정이 어려운 때라며 과세시가표준액에 의해야 한다고 했다. 대법원은 감정평가와 일부 임대 사실에 비추어 시가 산정이 어려운 경우가 아니었다고 보아, 감정가액을 시가로 볼 수 있는지 더 심리하라며 파기환송했다(방향은 감정가 평가 적법 쪽).",
+    "legal_rules": [
+     "상속재산의 가액은 상속개시 당시의 시가에 의함이 원칙이고 시가 산정이 어려운 때에 한하여 보충적 방법으로 평가할 수 있다.",
+     "한국감정원이 상속개시 당시 시가를 평가했고 일부가 임대 중이었다면 상속개시 당시 가액 산정이 어려운 것만은 아니다."
+    ]
+   }
+  ],
+  "quote": "구 상속세법 제9조 제1항 본문, 같은법시행령 제5조 제1항의 규정의 취지는 상속재산의 가액은 상속개시 당시의 시가에 의하여 산정함을 원칙으로 하되 시가산정이 어려운 때에 한하여 보충적인 방법으로 위 시행령 제5조 제2항 내지 제5항에 규정된 방법에 의하여 그 가액을 평가할 수 있다는 뜻이다."
+ },
+ {
+  "case": "86누191",
+  "date": "1986-08-19",
+  "file": "대법원_1986-08-19_86누191.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1978.12.5 법률 제3101호로 개정되기 전의 것)",
+   "law_promulgation_no": "3101"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세가액 결정 통지 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 과세처분에 앞서 상속세과세가액을 결정 통지한 사실을 인정한 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "피상속인의 사망 직전 대출금 99,000,000원이 현금으로 상속되었는지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대출금이 현금으로 상속된 사실을 인정한 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "비상장주식 순손익 산정 시 상속개시 후 확정된 벌금 40,000,000원을 공제하는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "시행령 제5조 제5항 제1호 나목·마목에 따른 보충적 평가에서, 위법행위는 최근 3년 내 발생했으나 벌금형이 상속개시 후(1978.7.20) 확정되어 최근 3년간 손금계정에 오르지 않았으므로 순이익 공제금액이 될 수 없다고 본 원심을 지지했다(벌금 미공제 평가 적법).",
+    "legal_rules": [
+     "법인세법 제16조 제4호 소정 벌금 등은 상속개시일 전 최근 3년간 각 사업연도 소득계산에서 손금계정에 계산된 것에 한하여 순이익 산정의 공제금액이 된다."
+    ]
+   }
+  ],
+  "quote": "위 게기금액은 반드시 상속개시일전의 최근 3년간의 각 사업연도 소득의 금액계산에서 손금계정에 계산된 것에 한하고 위 최근 3년간의 각 사업연도 소득계산상 손금계정에 올라있지 아니한 것은 순이익산정의 공제금액에서 제외되는 것으로 해석함이 상당하다."
+ },
+ {
+  "case": "86누200",
+  "date": "1986-09-23",
+  "file": "대법원_1986-09-23_86누200.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1981.12.31 법률 제3474호로 개정되기 전의 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여일 약 50여일 전 한국감정원 감정가액을 증여 당시 시가로 볼 수 있는지",
+    "kind": "valuation",
+    "event_date": "1979-05-28",
+    "asset": "other",
+    "method_used": "appraisal",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "market_value",
+    "holding_note": "피고는 증여일(1979.5.28)보다 50여일 앞선 4.6자 한국감정원의 대지·공장건물 감정가액으로 평가했다. 부동산 시가 상승은 공지의 사실이고 시가 하락의 특단의 사정이 없으므로 이를 증여 당시 시가로 보아야 하고 과세시가표준액에 의할 것이 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "증여 당시에 근접한 약 50여일 전 감정가액은 그 사이 시가 하락의 특단의 사정이 없는 한 증여 당시의 시가로 봄이 상당하다."
+    ]
+   }
+  ],
+  "quote": "증여당시에 근접한 약 50여일 전에 한국감정원이 한 감정가액이 증여당시의 시가보다 높은 가액이라고 할 수 없고 그 사이에 시가의 하락이 있었다고 볼 특단의 사정이 없는 한 이를 증여당시의 시가로 봄이 상당하다."
+ },
+ {
+  "case": "86누361",
+  "date": "1986-09-23",
+  "file": "대법원_1986-09-23_86누361.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근저당권 설정 상속토지를 채권최고액으로 평가할 때 공동저당 해당 여부의 판단 기준시기",
+    "kind": "valuation",
+    "event_date": "1982-04-02",
+    "asset": "land",
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "부전동 대 403㎡에 상속개시(1982.4.2) 당시 채권최고액 합계 360,000,000원의 근저당권이 있었고 과세시가표준액이 이에 못 미쳐 제9조 제4항·시행령 제5조의2 제3호에 따라 채권최고액으로 평가했다. 상속개시 후 건물이 추가담보로 제공되었으니 안분해야 한다는 원고 주장을, 공동저당 여부는 상속개시 당시 기준이라며 배척한 원심을 지지했다.",
+    "legal_rules": [
+     "상속개시 당시 현황 평가의 원칙은 제9조 제4항·시행령 제5조의2의 예외적 평가방법에도 적용되므로, 근저당권·공동저당권 설정 재산 해당 여부는 상속개시 당시를 기준으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "상속재산이 위 시행령 제5조의 2 제3호 소정의 근저당권이 설정된 여부와 같은 제2호 소정의 공동저당권이 설정된 재산에 해당하는 여부는 상속개시당시를 기준으로 판단하여야 한다."
+ },
+ {
+  "case": "86누318",
+  "date": "1987-01-20",
+  "file": "대법원_1987-01-20_86누318.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1981.12.31 법률 제3474호로 개정된 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식 저가양도 증여의제에서 주식 시가(1주당 1,000원) 인정의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "원심은 1982.1.경 주식 시가가 1주당 1,000원이었다고 확정하고, 현저히 저렴한 양도임을 전제로 한 피고 처분을 위법하다고 했다. 대법원은 객관적 교환가치를 반영한 매매실례가 있으면 그 가격을 시가로 본다는 법리에 따라 원심을 지지했다. 과세관청의 평가방법은 판결문에 명시되지 않음.",
+    "legal_rules": [
+     "시가란 정상적인 거래에 의하여 형성된 객관적 교환가격을 말한다.",
+     "시장성이 적은 비상장주식도 객관적 교환가치를 적정하게 반영한 매매의 실례가 있으면 그 가격을 시가로 본다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양수인이 양도자의 친지로서 특수관계자에 해당하는지와 입증책임",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "동일직장관계만으로는 부족하고 친한 사실이 객관적으로 명백해야 하며 입증책임은 과세관청에 있다고 보아, 특수관계를 부정한 원심을 지지했다.",
+    "legal_rules": [
+     "양도자의 친지로서 특수관계자가 되려면 동일직장관계 등만으로 부족하고 친한 사실이 객관적으로 명백해야 하며 그 입증책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "시장성이 적은 비상장주식의 경우에도 그에 관한 객관적 교환가치를 적정하게 반영하였다고 인정되는 매매의 실례가 있는 경우에는 그 가격을 시가로 봄이 상당하다."
+ },
+ {
+  "case": "86누536",
+  "date": "1987-06-23",
+  "file": "대법원_1987-06-23_86누536.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근저당 채권최고액이 시가보다 현저히 높은 경우에도 제9조 제4항(채권최고액과 큰 금액)이 적용되는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "other",
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "중곡동 대지·건물에 채권최고액 250,000,000원의 근저당권이 있었으나 원심은 상속개시 당시 시가 87,115,300원으로 보아야 한다고 했다. 대법원은 근저당 설정 재산은 반드시 현황가액과 채권최고액 중 큰 금액으로 평가해야 한다며 원심의 이 부분(원고 김종성 관련)을 파기환송했다(채권최고액 평가 적법 방향).",
+    "legal_rules": [
+     "근저당권이 설정된 상속재산의 가액은 상속개시 당시 현황에 의한 가액과 채권최고액 중 큰 금액에 의하여야 하고, 채권최고액이 시가보다 현저히 높다 하여 제9조 제4항의 적용을 배제할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "주택상속공제 대상 주택의 판단기준 및 주택부분 가액 산정",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공부상 여관이어도 실질적으로 주거용으로 사용된 부분은 주택상속공제 대상이고 면적비율로 주택부분 가액을 산출한 원심을 지지했다.",
+    "legal_rules": [
+     "주택상속공제 대상 주택 여부는 공부상 등재가 아니라 실질적 주거용 사용 여부로 판단한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "임차보증금반환채무 상속 인정 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "임차보증금 6,000,000원 반환채무를 상속한 사실을 인정한 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "공동상속인별 세액을 특정하지 않은 과세처분의 효력",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상속인별 세액과 계산명세 없이 'OOO 외 3인'으로 고지한 처분은 나머지 3인에 대해 위법하고, 원심 후 재고지는 영향이 없다며 상고를 기각했다.",
+    "legal_rules": [
+     "과세처분의 위법 여부는 늦어도 사실심 변론종결 전에 제출된 자료에 의하여 판단한다."
+    ]
+   }
+  ],
+  "quote": "상속재산에 관하여 근저당권이 설정되어 있는 경우 그 상속재산가액은 반드시 상속개시당시의 현황에 의한 가액과 당해재산이 담보하는 채권의 최고액을 비교하여 그 중 큰 금액에 의하여야 한다."
+ },
+ {
+  "case": "87누441",
+  "date": "1987-10-13",
+  "file": "대법원_1987-10-13_87누441.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁 해지 주장 배척 및 증여 인정",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "명의신탁 해지 주장을 배척하고 모로부터의 증여를 인정한 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "무신고 증여재산을 부과 당시 가액으로 평가하는 제9조 제2항의 유효성 및 그에 따른 평가",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고가 증여 신고를 하지 않아 피고가 제9조 제2항·제34조의5에 따라 증여세 부과 당시 가액으로 평가해 과세한 처분을 지지한 원심을 수긍했다. 제9조 제2항은 성실신고 유도와 합리적 평가를 위한 규정으로 무효가 아니다.",
+    "legal_rules": [
+     "제34조의5에 의하여 증여세에 준용되는 제9조 제2항은 무효의 규정이라 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제34조의5에 의하여 증여세에 준용되는 동 제9조 제2항은 증여세의 성실한 신고를 유도하고 나아가 그 신고가 없거나 신고에서 누락된 재산을 합리적으로 평가하기 위한 규정으로서 국세기본법에 어긋나거나 국민의 재산권을 보장한 헌법정신에 위배한 무효의 규정이라 할 수 없다."
+ },
+ {
+  "case": "87누934",
+  "date": "1988-12-13",
+  "file": "대법원_1988-12-13_87누934.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근저당 설정 재산을 채권최고액으로 평가하는 시행령 제5조의2 제3호의 유효성",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "근저당권도 저당권의 일종이므로 시행령 제5조의2 제3호는 위임 없는 무효 규정이 아니고, 조세법률주의·실질과세 원칙에도 반하지 않는다며 피고 처분을 정당하다고 본 원심을 지지했다.",
+    "legal_rules": [
+     "근저당권이 설정된 재산의 가액으로 채권최고액을 드는 시행령 제5조의2 제3호는 무효가 아니다.",
+     "제9조 제4항·시행령 제5조의2 제3호는 조세법률주의나 실질과세의 원칙에 배치되지 않는다."
+    ]
+   }
+  ],
+  "quote": "근저당권도 저당권의 일종임이 명백한 이상 상속세법시행령 제5조의2 제3호가 동법 제9조 제4항에서 대통령령이 정하는 바에 따라 평가한 가액의 하나로서 근저당권이 설정된 재산에 있어서 당해 재산이 담보하는 채권의 최고액을 들고 있는 것이 국세기본법 제18조 제1항 소정의 형평의 이념에 반하거나 모법의 위임이 없는 무효의 규정이라고 할 수는 없다."
+ },
+ {
+  "case": "88누8463",
+  "date": "1989-09-12",
+  "file": "대법원_1989-09-12_88누8463.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신주 초과인수 주식 중 증여의제 대상 주식수 산정",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "초과인수 주식이 모두 특수관계자 포기주식에서 배정되었다는 증거가 없다며 기본통칙 산식으로 수증주식수를 산정한 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "비상장주식을 보충적 평가방법으로 평가한 처분의 적법 여부(매매실례 존재)",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "원심은 시가 산정이 어려웠다는 증거가 없고 오히려 회사 주식의 매매실례가 있으며 그 가액이 증여의제 당시 시가로 볼 여지가 있다며 보충적 평가에 의한 처분을 취소했고, 대법원이 이를 지지했다. 보충적 평가방법을 택할 수밖에 없었다는 점의 입증책임은 과세관청에 있다.",
+    "legal_rules": [
+     "비상장주식이라고 항상 시가 산정이 어려운 것은 아니므로, 시가 산정이 어려워 보충적 평가방법을 택할 수밖에 없었다는 점의 입증책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "비상장주식이라고 하여 항상 시가를 산정하기 어려운 것은 아니므로 비상장주식에 대한 증여재산가액을 평가함에 있어서 증여당시의 시가를 산정하기 어려워 상속세법 제9조 제1항, 같은법시행령 제5조 제2항 내지 제5항 소정의 보충적 평가방법을 택할 수 밖에 없었다는 점에 관한 입증책임은 과세관청에 있다."
+ },
+ {
+  "case": "89누1438",
+  "date": "1989-11-28",
+  "file": "대법원_1989-11-28_89누1438.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 전 1년 내 처분재산(미신고)의 과세가액 산입액: 실제 처분가액인지 부과 당시 가액인지",
+    "kind": "other",
+    "event_date": "1983-06-19",
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피상속인이 상속개시(1983.6.19) 전 1983.5.30 부동산을 460,000,000원에 매도했고 피고는 그 처분금액을 과세가액에 산입했다. 제7조의2는 처분금액 산입 취지이므로 미신고라도 제9조 제2항에 따라 부과 당시 가액(과세시가표준액 360,163,975원)으로 평가할 문제는 생기지 않는다며 원고 주장을 배척한 원심을 지지했다.",
+    "legal_rules": [
+     "제7조의2는 상속개시일 전 1년 이내 처분한 재산의 금액을 과세가액에 산입한다는 취지이므로, 미신고라도 제9조 제2항에 따라 부과 당시 가액으로 평가할 문제는 생기지 않고 가산세만 문제된다.",
+     "상속세법 기본통칙은 법원이나 국민에 대한 법적 구속력이 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "피상속인의 약속어음 채무의 진정성(채무공제)",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "어음금 채무가 진정한 채무라고 인정하기 어렵다는 원심을 지지했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "상속인이 같은 법 제20조의 규정에 의하여 위와 같은 부동산의 처분을 신고하지 않았더라도 같은 법 제26조에 의한 가산세납부만이 문제로 될 뿐이고 이를 이유로 같은 법 제9조 제2항에 의하여 그 과세가액을 부과당시의 처분부동산의 가액으로 평가한다는 문제는 생길 여지가 없다."
+ },
+ {
+  "case": "89누6457",
+  "date": "1990-01-25",
+  "file": "대법원_1990-01-25_89누6457.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원인무효인 근저당권설정등기의 채권최고액으로 상속재산을 평가할 수 있는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "근저당권의 채권최고액이 시가보다 높아도 그 최고액으로 평가하도록 한 규정 취지에 비추어, 원인무효로 말소되어야 할 근저당권의 채권최고액은 상속재산 가액으로 삼을 수 없다는 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "원인무효로 말소되어야 할 근저당권설정등기에 기한 채권최고액을 상속재산의 가액으로 삼을 수는 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "대한보증보험 채무 및 임대보증금 반환채무의 상속채무 해당 여부(부대상고)",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "해당 채무가 피상속인의 채무가 아니거나 입증이 없다는 원심을 지지했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "원인무효로 말소되어야 할 근저당권설정등기에 기한 채권최고액을 상속재산의 가액으로 삼을 수는 없다고 보아야 한다."
+ },
+ {
+  "case": "89누7481",
+  "date": "1990-03-27",
+  "file": "대법원_1990-03-27_89누7481.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여등기 직전 말소된 근저당권 부동산이 '근저당권이 설정된 재산'인지 및 채권최고액이 실제가액보다 크다는 점의 입증책임",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "수증자 명의 소유권이전등기 직전까지 근저당권이 유효하게 존재했다면 그 부동산은 시행령 제5조의2 제3호의 근저당권 설정 재산에 포함되고, 채권최고액이 실제가액보다 큰 예외적 경우라는 사실은 주장자가 입증해야 하는데 그런 사정이 없다며 원심을 지지했다.",
+    "legal_rules": [
+     "채권최고액이 부동산 실제가액보다 큰 예외적 경우에 해당한다는 사실은 그것을 주장하는 자가 입증하여야 한다.",
+     "증여로 인한 소유권이전등기 직전까지 근저당권이 유효하게 존재했다면 그 부동산은 '근저당권이 설정된 재산'에 포함된다."
+    ]
+   }
+  ],
+  "quote": "만일 예외적으로 당해 부동산의 실제가액보다 큰 금액을 피담보채권최고액으로 하여 근저당권이 설정된 경우라면 이러한 예외적인 경우에 해당한다는 사실은 그것을 주장하는 자가 입증해야 한다."
+ },
+ {
+  "case": "89누8316",
+  "date": "1990-05-08",
+  "file": "대법원_1990-05-08_89누8316.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁 증여의제 적용 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "조세회피 목적 없음의 주장·입증이 없어 제32조의2 제1항에 따라 증여세를 부과함이 상당하다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "무신고 증여재산 가액이 부과 당시 하락한 경우에도 제9조 제2항이 적용되는지 및 증여의제 당시 가액을 부과 당시 가액으로 본 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "대법원은 제9조 제2항이 가액 하락 시에도 적용된다며 원심의 법리 판단은 잘못이라 했으나, 부동산 가액 상승·보합으로 하락의 특별한 사정이 없어 증여의제 당시 가액 208,000,000원을 부과 당시 가액으로 본 처분이 적법하다는 원심 결론은 정당하다고 했다.",
+    "legal_rules": [
+     "구 상속세법 제9조 제2항은 부과 당시 가액이 증여 당시보다 상승한 경우는 물론 하락한 경우에도 적용된다.",
+     "가액 하락의 특별한 사정이 없는 이상 증여세부과시점보다 13개월 전 증여의제 당시 가액을 부과 당시 가액으로 볼 수 있다."
+    ]
+   }
+  ],
+  "quote": "수증자가 상속세법 제20조의 규정에 의한 증여신고를 하지 아니한 경우에 증여재산의 가액평가는 증여세부과 당시의 가액에 의한다고 하고 있는 구 상속세법 제9조 제2항의 규정은 부과 당시의 가액이 증여당시의 가액보다 상승한 경우는 물론 하락한 경우에도 그 적용이 있다."
+ },
+ {
+  "case": "90누1106",
+  "date": "1990-06-08",
+  "file": "대법원_1990-06-08_90누1106.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 후 설정된 근저당권의 채권최고액으로 상속토지를 평가할 수 있는지",
+    "kind": "valuation",
+    "event_date": "1984-10-21",
+    "asset": "land",
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "마포구 대지 344.8㎡에 상속개시(1984.10.21) 이후인 1986.3.7~7.16 근저당권이 설정되었으므로 근저당권 설정 재산이 아니고, 채권최고액 기준 평가는 위법이다. 원심 이유에 모순이 있었으나 결론에 영향이 없다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "근저당권·공동저당권 설정 재산인지 여부는 상속세부과 당시가 아니라 상속개시 당시를 기준으로 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원고들의 사실인정 관련 상고",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심의 증거취사·사실인정에 위법이 없다고 했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "상속재산이 상속세법시행령 제5조의2 제2호 또는 제3호 소정의 \"공동저당권이 설정된 재산\" 또는 \"근저당권이 설정된 재산\"인지의 여부는 상속세법 제9조 제1항의 규정에 의한 원칙적인 평가방법에 따라 상속개시 당시를 기준으로 판단하여야 하는 것이다."
+ },
+ {
+  "case": "90누2062",
+  "date": "1990-06-26",
+  "file": "대법원_1990-06-26_90누2062.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의자와 실질소유자 판단",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 명의자일 뿐 실질소유자는 소외인이라는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "근저당 설정 부동산을 채권최고액(630,000,000원)으로 평가하는 시행령 제5조의2 제3호의 유효성",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "시행령 제5조의2 제3호는 무효가 아니라는 원심을 지지했고, 원심은 근저당권 피담보채권최고액 합계 630,000,000원을 증여가액으로 보았다.",
+    "legal_rules": [
+     "근저당권이 설정된 재산의 가액으로 채권최고액을 드는 시행령 제5조의2 제3호는 조세법률주의·형평의 이념에 반하거나 위임이 없는 무효 규정이 아니다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "명의신탁에서 조세회피목적 부존재의 입증책임",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "조세회피 목적이 없었다는 점의 주장·입증은 명의자가 해야 한다며 원심을 지지했다.",
+    "legal_rules": [
+     "조세회피를 꾀할 목적이 없었다는 점에 관한 주장·입증은 명의자가 하여야 한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "명의수탁자가 인수하지 않은 임차보증금반환채무의 공제 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "채무 인수 자료가 없고 실질소유자의 무자력 등 사정이 없으므로 공제할 수 없다는 원심을 지지했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "근저당권도 저당권의 일종임이 명백한 이상 상속세법시행령 제5조의 2 제3호가 법 제9조 제4항에서 대통령령이 정하는 바에 따라 평가한 가액의 하나로서 근저당권이 설정된 재산에 있어서 당해 재산이 담보하는 채권의 최고액을 들고 있는 것이 조세법률주의와 국세기본법 제18조 제1항 소정의 형평의 이념에 반하거나 모법의 위임이 없는 무효의 규정이라고 할 수는 없다."
+ },
+ {
+  "case": "90누1939",
+  "date": "1990-07-27",
+  "file": "대법원_1990-07-27_90누1939.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 6개월째 상속토지 매매대금을 상속개시 당시 시가로 본 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1985-10-17",
+    "asset": "land",
+    "method_used": "sale",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": false,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "no_market_value",
+    "holding_note": "피고는 기본통칙(전후 6월 내 매매가액)에 따라 상속개시(1985.10.17) 6개월째인 1986.4.17 서울체신청에 매도한 대금 345,000,000원을 평가액으로 했다. 원심은 통칙은 구속력이 없고 시가 불변동의 입증이 없어 시가 산정이 어려운 경우이므로 배율방법에 의해야 한다며 위법이라 했고, 대법원은 이를 지지했다. 파기는 임차보증금 쟁점 때문.",
+    "legal_rules": [
+     "상속개시 당시 시가는 그 당시의 객관적 교환가치이고 상속재산가액에 대한 입증책임은 과세관청에 있다.",
+     "상속세법기본통칙은 법적 구속력이 없으므로, 상속개시 6월째 매매가격을 시가로 보려면 과세관청이 그 사이 시가 변동이 없었음을 적극 입증해야 하고 6개월 간격만으로 변동 없음을 추정할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상속개시 후 수령한 임차보증금 반환채무의 상속채무 공제 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 공제해야 한다고 했으나, 대법원은 사망 시까지 교부받지 않은 임차보증금의 반환채무는 상속개시 당시 확정·현존 채무가 아니어서 공제할 수 없다며 파기환송했다.",
+    "legal_rules": [
+     "피상속인이 사망할 때까지 교부받지 않은 임차보증금의 반환채무는 상속세과세가액에서 공제할 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 상속개시 당시로부터 6월째 되는 시점의 매매가격을 상속개시 당시의 시가로 보려면 그 사이에 시가의 변동이 없었다는 점을 적극적으로 입증하여야 할 것이고, 상속개시당시와 매매시점 사이의 시간적 간격이 6개월에 불과하다고 하여 그 사이에 시가의 변동이 없었다고 추정할 수는 없다."
+ },
+ {
+  "case": "90누6187",
+  "date": "1990-11-09",
+  "file": "대법원_1990-11-09_90누6187.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무신고 증여재산을 부과 당시 가액으로 평가하는 제9조 제2항이 국세기본법 제21조에 반하는 무효 규정인지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국세기본법 제21조는 추상적 성립시기 규정이고 제9조 제2항은 평가방법·시기 규정으로 규율대상이 달라 무효가 아니라고 했다.",
+    "legal_rules": [
+     "상속세법 제9조 제2항은 국세기본법 제21조 제1항 제3호와 상치되는 무효의 규정이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "신고기간 내 과세자료 통보일(1988.10.26) 기준으로 증여재산을 평가한 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1988-05-24",
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "'증여세부과당시의 가액'은 과세관청이 증여재산이 있음을 알고 부과할 수 있는 때의 가액이므로 신고기간 내 통보일 기준 평가는 잘못이고 원심 판단도 잘못이나, 통보일과 신고기간 경과 시의 평가가액이 같다는 데 다툼이 없어 결론에 영향이 없다며 상고를 기각했다(평가 시점 법리는 위법, 결과 세액은 유지).",
+    "legal_rules": [
+     "제9조 제2항의 '증여세부과당시의 가액'은 과세관청이 증여재산이 있음을 알고 증여세를 부과할 수 있는 때의 가액이므로, 신고기간 내에 안 경우 그 당시 가액으로 평가할 수 없다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제9조 제2항 소정의 \"증여세부과당시의 가액\"이라 함은, 과세관청이 증여재산이 있음을 알고 증여세를 부과할 수 있는 때의 가액을 의미하는 것으로 해석함이 상당하므로, 증여세과세가액신고기간내에는 아직 증여세를 부과할 수 없는 만큼, 증여재산의 가액을 그 때 당시의 가액으로 평가하여 증여세를 부과할 수 없다."
+ },
+ {
+  "case": "90누3799",
+  "date": "1990-11-27",
+  "file": "대법원_1990-11-27_90누3799.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무신고 증여토지의 평가시점: 비과세결의 당시인지 부과처분 당시(1988.6.16)인지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 비과세결의 당시를 기준으로 평가해야 한다며 부과처분일(1988.6.16) 기준 평가 처분 중 초과 부분을 위법하다고 했다. 대법원은 비과세사유를 밝혀보지 않고는 그때 증여재산이 있음을 알았다고 할 수 없고 비과세결의 자료도 없다며 원심을 파기환송했다(피고의 평가시점 적법 방향).",
+    "legal_rules": [
+     "'증여세부과당시'란 과세관청이 증여세를 부과할 수 있는 증여재산이 있음을 안 때이다.",
+     "비과세 결의가 있었더라도 그 사유를 밝혀보지 않고는 그 당시 증여재산이 있음을 알았다고 할 수 없어 그 당시를 기준으로 평가할 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 증여재산에 관하여 증여세의 비과세 결의를 한 일이 있더라도 그 비과세사유가 무엇인지 밝혀보지 않고는 과세관청이 그 당시 증여세를 부과하여야 할 증여재산이 있음을 알았다고 할 수는 없으므로 그 비과세 결의 당시를 기준으로 증여재산가액을 평가하여 그 가액을 기초로 증여세를 산출하여야 한다고 볼 수는 없다."
+ },
+ {
+  "case": "90누4136",
+  "date": "1991-01-29",
+  "file": "대법원_1991-01-29_90누4136.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식 순자산가액 계산 시 미환입 수출손실·해외시장개척준비금에 대한 법인세 등을 부채로 공제하는지",
+    "kind": "valuation",
+    "event_date": "1988-05-01",
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 레이코 주식 45,920주를 시행령 제5조 제5항 제1호 (나)목 산식으로 평가하면서 1987년 손금산입한 준비금 400,660,485원에 대한 장래 법인세 등을 부채로 공제하지 않았다. 원심은 부과 여부가 불확실하여 부채가 아니라며 적법하다고 했고, 대법원이 이를 지지했다.",
+    "legal_rules": [
+     "순자산가액 계산 시 공제할 법인세 등은 상속개시일까지의 소득에 대해 이미 부과되었거나 부과될 것이 확정적인 것을 의미한다.",
+     "상속개시일까지 익금에 산입되지 않은 수출손실준비금·해외시장개척준비금에 대한 법인세 등은 부과가 불확실하여 공제할 부채가 아니다."
+    ]
+   }
+  ],
+  "quote": "상속재산인 비상장주식 1주당 가액을 산출하기 위한 순자산가액을 계산함에 있어 손금으로 계상되고 상속개시일까지 아직 익금에 산입되지 아니한 수출손실준비금 및 해외시장개척준비금에 대하여는 법인세, 주민세, 방위세가 부과될지는 불확실하므로 이를 회사의 재산평가가액에서 공제할 부채라고 볼 수 없다."
+ },
+ {
+  "case": "90누8459",
+  "date": "1991-04-12",
+  "file": "대법원_1991-04-12_90누8459.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수증일로부터 약 4개월 20일 후(1988.12.19) 기준 감정가격을 증여 당시 시가로 본 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "appraisal",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": false,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "out_of_period",
+    "holding_note": "피고는 1988.12.19 기준 감정가격으로 종로구 대지 214.9㎡를 평가했다. 대법원은 가격변동 없음을 과세관청이 입증해야 하고 기본통칙상 기간 내 감정가라는 것만으로 시가가 될 수 없으며 오히려 가격상승이 인정된다며 이 감정가를 시가로 볼 수 없다는 원심을 지지했다. 법정 평가기간 규정이 없어 evidence_in_period는 null.",
+    "legal_rules": [
+     "시가는 원칙적으로 정상거래로 형성된 객관적 교환가격이나 객관적·합리적 방법으로 평가한 가액도 포함하므로, 거래가격이 없으면 공신력 있는 감정기관의 감정가격도 시가로 볼 수 있다.",
+     "수증일로부터 4개월 20일 경과 시점 기준 감정가격을 시가로 보려면 그 사이 가격변동이 없었음을 과세관청이 주장·입증해야 한다.",
+     "상속세법기본통칙은 법원이나 국민에 대한 법적 구속력이 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "증여일 기준 소급감정가격(1990.5.8 감정)으로 시가를 인정하여 정당세액을 산출해야 하는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "appraisal",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "market_value",
+    "holding_note": "원심은 소급감정이라는 이유로 증여일 기준 감정(을 제9호증)을 배척하고 처분 전부를 취소했다. 대법원은 소급감정도 시가가 될 수 있고 정당세액 초과 부분만 취소해야 하므로 다른 배척사유가 있는지 심리하라며 파기환송했다.",
+    "legal_rules": [
+     "감정가액이 소급감정에 의한 것이라도 시가로 볼 수 있다.",
+     "과세처분취소소송에서 정당한 세액이 산출되면 그 초과 부분만 취소하여야 하고 전부를 취소할 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "거래를 통한 교환가격이 없는 경우에는 공신력 있는 감정기관의 감정가격도 시가로 볼 수 있고, 그 가액이 소급감정에 의한 것이라 하여도 달라지지 아니한다."
+ },
+ {
+  "case": "90누5795",
+  "date": "1991-04-23",
+  "file": "대법원_1991-04-23_90누5795.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법시행령(1988.12.31. 대통령령 제12567호로 개정되기 전의 것)",
+   "law_promulgation_no": "12567"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 상고의 적법 여부(상고이유서 미제출·승소부분 불복)",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 패소부분에 상고이유가 없고 승소부분 불복은 허용되지 않아 원고 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "시가 산정 곤란의 입증 없이 과세시가표준액으로 증여부동산을 평가한 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 증여세 부과 당시(1986.12.8) 시가를 알 수 없다며 과세시가표준액으로 평가했다고 주장할 뿐 시가 산정 곤란을 입증하지 않았으므로 처분이 위법하다는 원심을 지지했다. 법원이 직권으로 시가를 산정할 필요는 없다(입증책임 불이행으로 위법).",
+    "legal_rules": [
+     "보충적 평가방법은 증여 당시 또는 부과 당시 시가를 산정하기 어려운 때에 한하여 택할 수 있고, 그 사유의 입증책임은 과세관청에 있다.",
+     "증여재산의 시가산정이 가능한 경우 법원이 직권으로 시가를 산정하여 과세처분의 당부를 판단할 필요는 없다."
+    ]
+   }
+  ],
+  "quote": "구 상속세법시행령 제42조, 제5조 제2항 내지 제5항에 규정하는 방법에 의한 증여재산의 평가는 증여 당시 또는 증여세부과 당시의 시가를 산정하기 어려운 때에 한하여 비로소 택할 수 있는 보충적인 평가방법이고 시가를 산정하기 어려워서 보충적인 위 평가방법을 택할 수밖에 없었다는 점에 관한 입증책임은 과세관청에게 있다."
+ },
+ {
+  "case": "90누9568",
+  "date": "1991-05-14",
+  "file": "대법원_1991-05-14_90누9568.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여세 무신고 시 '증여세부과 당시의 가액' 평가시점과, 실제 부과시점의 특정지역 배율방법 평가의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": false,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 1988.12.20. 실제 증여세 부과 당시의 특정지역 배율방법으로 증여재산가액을 산정하였다. 원심은 과세관청이 증여재산이 있음을 알고 부과할 수 있었던 당시의 시가를 기준으로 평가했어야 한다며 처분을 위법하다고 판단했고, 대법원은 이를 정당하다고 보아 피고 상고를 기각했다.",
+    "legal_rules": [
+     "구 상속세법 제9조 제2항의 '증여세부과 당시의 가액'은 과세관청이 증여재산이 있음을 알고 증여세를 부과할 수 있었던 때의 가액을 의미한다.",
+     "시가는 원칙적으로 정상적인 거래에 의하여 형성된 객관적인 교환가격이지만 객관적이고 합리적인 방법으로 평가된 가액도 포함하므로 공신력 있는 감정기관의 감정가액도 시가로 볼 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "직계존비속 아닌 자(시아버지) 간 부담부증여에서 인수채무의 증여재산가액 공제 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "배우자·직계존비속 간 증여가 아닌 부담부증여에서는 상속세법 제29조의4 제2항 단서 해당 여부를 가리지 않고 수증자가 인수한 채무액을 공제해야 하며, 채무인수 증여계약서가 없어도 같다. 원고가 시아버지로부터 받은 부동산에 대해 인수채무를 공제해야 한다는 원심 판단을 정당하다고 보았다.",
+    "legal_rules": [
+     "배우자 또는 직계존비속간의 증여가 아닌 부담부증여에서 수증자가 인수한 증여자의 채무액은 제29조의4 제2항 단서 해당 여부를 가리지 않고 증여재산가액에서 공제되어야 한다."
+    ]
+   }
+  ],
+  "quote": "시가라 함은 원칙적으로는 정상적인 거래에 의하여 형성된 객관적인 교환가격을 의미하는 것이지만, 객관적이고 합리적인 방법으로 평가된 가액도 포함되는 개념이므로, 공신력이 있는 감정기관이 감정평가한 가액도 시가로 볼 수 있다."
+ },
+ {
+  "case": "91누1394",
+  "date": "1991-06-11",
+  "file": "대법원_1991-06-11_91누1394.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여의제된 비상장주식을 액면가액으로 평가한 증여세 부과처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": false,
+    "holding": "unlawful",
+    "holding_reason": "supplementary_error",
+    "holding_note": "피고는 증여의제한 비상장주식 8,500주의 가액을 액면가액 기준으로 산출하여 과세표준으로 삼았다. 원심은 가액산정이 잘못되어 위법하다고 판단했고, 대법원은 매매실례가 없으면 시행령 제5조 제5항의 유가증권 평가방법에 따라야 하고 액면가액을 바로 과세표준으로 삼을 수 없다며 원심을 지지했다.",
+    "legal_rules": [
+     "증여재산의 가액은 시가에 의함을 원칙으로 하고 시가를 산정하기 어려울 때에 한하여 보충적 평가방법에 의한다.",
+     "비상장주식은 객관적 교환가치를 적정하게 반영한 매매실례가 있으면 그 가격을 시가로 보고, 없으면 시행령 제5조 제5항의 유가증권 평가방법에 따라 평가해야 하며 액면가액을 바로 증여재산가액으로 삼을 수 없다."
+    ]
+   }
+  ],
+  "quote": "증여재산이 비상장주식인 경우에는 그에 관한 객관적인 교환가치를 적정하게 반영된 매매실례가 있으면그 가격을 시가로 보아야 하고, 그와 같은 실례가 없거나 다른 방법으로 그 시가를 산정하기 어려울 때에는 보충적인 방법으로 위 시행령 제5조 제5항에 규정된 유가증권의 평가방법에 따라 주식의 가액을 평가하여야 할 것이지, 주식의 액면가액을 바로 증여재산의 가액으로 보아 이를 과세표준으로 삼을 수는 없다."
+ },
+ {
+  "case": "91누4348",
+  "date": "1991-11-12",
+  "file": "대법원_1991-11-12_91누4348.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신고기간 내에 과세관청이 증여사실을 안 경우의 평가시점과 특정지역배율방법 평가의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1988-04-08",
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고들은 1988.4.8. 토지를 증여받고 신고하지 않았고, 토지 소재지는 같은 해 9.21. 특정지역으로 고시되었다. 신고기간 내에 피고가 증여사실을 알았더라도 그때 부과권을 행사할 수 없으므로 신고기간 경과 다음날인 10.9.경 기준으로 특정지역배율방법에 의해 평가한 처분이 적법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "'증여세부과 당시의 가액'은 과세관청이 증여재산이 있음을 알고 증여세를 부과할 수 있는 때의 가액이다.",
+     "증여세과세가액신고기간 내에 과세관청이 증여재산을 알았더라도 신고기간은 납세자의 이익을 위한 것이므로 그 기간 경과 전 당시의 가액으로 평가할 수 없다."
+    ]
+   }
+  ],
+  "quote": "같은 법 제20조 제1항 소정의 증여세과세가액신고기간 내에 과세관청이 증여재산이 있음을 알았다 하더라도 위 신고기간은 납세자의 이익을 위한 규정이니 만큼 그 기간이 경과하기 전에 증여세부과권을 행사할 수 없어 그때 당시의 가액으로 증여재산의 가액을 평가할 수는 없다."
+ },
+ {
+  "case": "91누5891",
+  "date": "1991-11-26",
+  "file": "대법원_1991-11-26_91누5891.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소유권이전등기 전날 말소된 근저당권의 채권최고액을 증여재산가액으로 평가한 것의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "증여재산의 근저당권설정등기가 원고 앞 증여 소유권이전등기 바로 전일에 변제로 말소된 경우에도, 특별한 사정이 없는 한 채권최고액은 증여 당시 실제가액을 반영하는 최소한의 기준이므로 근저당권이 설정된 재산에 포함시켜도 된다. 같은 취지의 원심을 지지하고 원고 상고를 기각했다.",
+    "legal_rules": [
+     "근저당권이 설정된 재산은 채권최고액과 평가기준일 현황 가액 중 큰 금액으로 평가하는데, 이는 채권최고액이 통상 실제가액 범위에서 정해지기 때문이며 증여재산에도 같다.",
+     "근저당권은 원칙적으로 평가기준일에 유효하게 존재해야 하나, 증여 등기 바로 전일 말소된 경우에도 특별한 사정이 없는 한 근저당권이 설정된 재산에 포함시켜도 무방하다."
+    ]
+   }
+  ],
+  "quote": "증여재산에 근저당권설정등기가 존속해 오다가 위 재산에 관하여 수증자 앞으로 증여를 원인으로 한 소유권이전등기가 경료되기 바로 전일에 피담보채무의 변제를 원인으로 말소된 경우에 있어서는, 특별한 사정이 없는 한 그 피담보채무 최고액은 증여 당시의 실제 재산가액을 반영하는 최소한의 기준이 될 수 있으므로, 근저당권이 설정된 재산에 포함시켜도 무방하다."
+ },
+ {
+  "case": "91누7866",
+  "date": "1992-02-11",
+  "file": "대법원_1992-02-11_91누7866.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속세 '부과 당시의 가액' 평가시점: 탈세제보 접수일 기준 평가의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1984-06-01",
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 탈세제보 접수일인 1989.10.26.을 기준으로 상속재산가액을 평가했고 원심은 이를 적법하다고 했다. 대법원은 사망신고(1984.11.29.)를 받은 시장이 다음달 10일까지 상속개시자료를 통보했을 것이므로 1984.12.10.경이 과세관청이 상속재산을 알고 부과할 수 있었던 때이고 그 시점으로 평가해야 한다며 원심을 파기환송했다.",
+    "legal_rules": [
+     "'상속세 부과 당시의 가액'은 현실적으로 부과하는 때가 아니라 과세관청이 상속재산이 있음을 알고 상속세를 부과할 수 있는 때의 가액이다.",
+     "상속재산이 있음을 안 날은 원칙적으로 과세자료가 소관 과세관청에 접수된 날이나, 법령·내부지침 미준수로 송부되지 않은 경우에는 객관적으로 접수되었을 것으로 인정되는 때이다."
+    ]
+   }
+  ],
+  "quote": "상속세 부과 당시의 가액이라 함은 상속세 부과의 제척기간 내에서 징세의 편의에 따라 임의적으로 선택하여 현실적으로 상속세를 부과하는 때의 가액을 의미하는 것이 아니라 과세관청이 상속재산이 있음을 알고 상속세를 부과할 수 있는 때의 가액을 의미"
+ },
+ {
+  "case": "91누12585",
+  "date": "1992-07-10",
+  "file": "대법원_1992-07-10_91누12585.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "채무자와 소유자가 다른(물상보증) 근저당권 설정 부동산에도 채권최고액 평가 규정이 적용되는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "구 상속세법 제9조 제4항·시행령 제5조의2 제3호의 채권최고액 평가 규정은 채무자와 부동산소유자가 동일인인지와 관계없이 적용된다. 같은 취지의 원심을 지지했다.",
+    "legal_rules": [
+     "근저당권 피담보채권최고액은 통상 부동산 실제가액 범위 내에서 결정되므로 다른 방법으로 산정한 가액보다 클 때 채권최고액을 실제가액으로 보며, 이 규정은 채무자와 부동산소유자가 동일인인지 여부와 관계없이 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "피상속인의 물상보증채무가 상속재산가액에서 공제될 채무인지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "물상보증채무의 공제 여부는 상속개시 당시 피상속인이 종국적으로 부담할 것이 확실한지에 따르며, 담보부동산 평가방법과는 무관하다. 주채무자가 무자력이고 구상권 행사도 실효가 없는 경우에 한해 공제된다는 원심을 지지했다.",
+    "legal_rules": [
+     "물상보증채무는 주채무자가 변제불능의 무자력 상태여서 피상속인이 이행해야 하고 구상권 행사도 실효가 없는 경우에 한하여 상속재산가액에서 공제할 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "원심판결의 세액계산 착오를 상고로 다툴 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심의 세액계산 오류는 계산상 착오에 의한 위산이므로 판결경정절차로 구제받을 것이지 상고로 다툴 성질이 아니라고 했다.",
+    "legal_rules": [
+     "판결의 계산상 착오에 의한 위산은 판결경정절차로 구제받을 사항이고 상고이유가 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "근저당권의 피담보채권최고액이 다른 방법으로 산정한 가액보다 클 때에는 그 채권최고액을 실제가액으로 봄이 일반적으로 거래의 실정에 부합하다고 여겨지기 때문이라는 데 그 규정취지가 있는 것으로서 위 규정들은 채무자와 부동산소유자가 동일인인지의 여부에 관계없이 적용이 있다."
+ },
+ {
+  "case": "92누4840",
+  "date": "1992-07-24",
+  "file": "대법원_1992-07-24_92누4840.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "시가 산정 곤란에 대한 입증 없이 주택·토지를 보충적 평가방법으로 평가한 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1986-02-16",
+    "asset": "other",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "상속재산은 주택 2동과 토지 13필지이다. 피고는 시행령 제5조 제2항 제1호의 보충적 평가방법으로 평가했으나, 시가 산정이 어렵다는 점의 입증책임은 과세관청에 있고 소송 중 제출한 소급감정서의 '거주자가 문을 열어주지 않아 감정불능'이라는 사유는 납득할 만한 감정불능 사유가 아니어서 입증되지 않았다고 보았다. 원심의 처분 위법 판단을 지지했다.",
+    "legal_rules": [
+     "보충적 평가방법을 사용하기 위한 요건인 '시가를 산정하기 어렵다'는 점은 과세관청이 입증책임을 진다.",
+     "거주자가 문을 열어주지 않아 감정을 못하였다는 점은 납득할 만한 감정불능 사유가 아니어서 이것만으로 시가 산정 곤란이 입증되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "정당한 세액을 산출할 수 없는 경우 과세처분 전부 취소 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 한국감정원 감정 시가가 과세 평가총액을 상회하므로 결과적으로 적법하다고 주장했으나, 상속재산 일부에 대한 적법한 가액평가 자료가 없어 정당한 세액을 산출할 수 없으므로 전부 취소할 수밖에 없다고 보았다.",
+    "legal_rules": [
+     "처분의 적법 여부는 정당한 세액 초과 여부로 판단하되, 상속재산 일부에 대해서도 적법한 가액평가 자료가 없어 정당세액을 산출할 수 없으면 과세처분 전부를 취소한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "상속세 '부과 당시의 가액' 평가시점(1988.11.경 기준 평가)의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1986-02-16",
+    "asset": "other",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 1988.11.경을 기준으로 평가했으나 1987.5.21. 이미 부동산을 상속재산으로 적시한 상속세사전안내서를 보낸 바 있어 그 이전에 상속재산을 알았다고 볼 수 있으므로, 특별한 사정이 없는 한 평가시점이 잘못되어 이 사유만으로도 처분이 위법하다고 했다.",
+    "legal_rules": [
+     "'상속세부과 당시의 가액'은 현실적으로 부과하는 때가 아니라 과세관청이 상속재산이 있음을 알고 상속세를 부과할 수 있을 때의 가액이다."
+    ]
+   }
+  ],
+  "quote": "'거주자가 문을 열어 주지 않아 감정을 못하였다'는 점은 납득할 만한 감정불능의 사유라고 볼 수 없어 이것만으로 시가를 산정할 수 없다는 점이 입증되었다고 보기 어렵고, 따라서 … 보충적 평가방법에 의하여 상속재산가액을 평가하기 위한 요건인 '상속세부과 당시의 시가를 산정하기 어렵다'는 점이 입증되었다고 보기 어렵다고 한 사례."
+ },
+ {
+  "case": "92누3922",
+  "date": "1992-09-25",
+  "file": "대법원_1992-09-25_92누3922.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사용대차된 건물 부분에 임대차재산 평가규정(제9조 제4항 제4호)이 적용되는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "building",
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "'사실상 임대차계약이 체결된 재산'에는 민법상 사용대차계약이 체결된 경우가 포함되지 않는다. 상속개시 당시 건물 3층을 소외 회사에 임대하고 있었다는 원고들 주장을 배척한 원심을 정당하다고 보았다.",
+    "legal_rules": [
+     "구 상속세법 제9조 제4항 제4호의 '사실상 임대차계약이 체결된 재산'에는 민법상 사용대차계약이 체결된 경우가 포함되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "일부만 임대된 건물의 평가방법(임대부분과 비임대부분 구분 평가)",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "building",
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "시행령 제5조의2는 시가주의 원칙에 접근하려는 취지이므로, 일동의 건물 중 일부만 임대된 경우 임대부분은 제9조 제4항 제4호·시행령 제5조의2 제6호로, 비임대부분은 제9조 제1항·시행령 제5조 제1항, 제2항 제1호로 구분하여 평가하는 것이 상당하다고 하여 원심의 법리오해가 없다고 했다.",
+    "legal_rules": [
+     "상속재산인 일동의 건물 중 일부가 임대되고 일부가 임대되지 않은 경우 임대된 부분은 제9조 제4항 제4호·시행령 제5조의2 제6호로, 임대되지 않은 부분은 제9조 제1항·시행령 제5조 제1항, 제2항 제1호로 구분 평가한다."
+    ]
+   }
+  ],
+  "quote": "상속재산인 일동의 건물 중 일부가 임대되고 일부가 임대되지 아니한 경우 임대된 부분과 임대되지 아니한 부분을 구분하여 전자의 가액은 같은 법 제9조 제4항 제4호, 같은법시행령 제5조의2 제6호 소정의 방법에 의하여 평가하고, 후자의 가액은 같은 법 제9조 제1항, 같은법시행령 제5조 제1항, 제2항 제1호 소정의 방법에 의하여 평가하는 것이 상당하다."
+ },
+ {
+  "case": "91누2137",
+  "date": "1993-03-23",
+  "file": "대법원_1993-03-23_91누2137.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실제가액보다 큰 채권최고액의 근저당권이 설정된 선박을 채권최고액으로 평가한 것의 적법 여부(전원합의체, 종전 판례 폐기)",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "other",
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "근저당권 채권최고액 평가규정은 시가주의 원칙을 보충하는 취지이므로 예외적으로 실제가액보다 큰 금액이 채권최고액인 경우 납세의무자가 이를 입증하여 그 적용을 벗어날 수 있다. 제1화영호 선박의 채권최고액이 상속개시 당시 시가보다 훨씬 크므로 시가로 평가해야 한다는 원심을 지지하고, 반대 취지의 종전 판례(86누536, 87누354, 87누934)를 폐기했다.",
+    "legal_rules": [
+     "근저당권 채권최고액 평가규정은 시가주의원칙을 보충하여 시가에 근접한 가액을 산정하려는 취지이다.",
+     "재산의 실제가액보다 큰 금액을 피담보채권최고액으로 하여 근저당권이 설정된 경우 납세의무자가 그 예외적 사정을 입증하여 위 규정의 적용에서 벗어날 수 있다."
+    ]
+   }
+  ],
+  "quote": "예외적으로 재산의 실제가액보다 큰 금액을 피담보채권최고액으로 하여 근저당권이 설정된 경우에는 납세의무자가 그와 같은 사정을 입증하여 위 규정의 적용으로부터 벗어날 수 있다."
+ },
+ {
+  "case": "92누14113",
+  "date": "1993-04-13",
+  "file": "대법원_1993-04-13_92누14113.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 1개월여 후를 평가시점으로 한 토지수용보상예정가액을 상속개시 당시 시가로 본 것의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1990-02-12",
+    "asset": "land",
+    "method_used": "auction",
+    "evidence_in_period": true,
+    "arms_length": true,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "market_value",
+    "holding_note": "부천시가 두 감정평가사합동사무소의 1990.3.20. 기준 감정액을 산술평균한 수용보상예정가액으로 협의매수에 임했고 원고들도 당초 그 가액으로 신고했다. 시간 간격이 1개월 남짓이고 매수자 입장에서 제시된 가액이며 급격한 지가상승 사정의 자료가 없으므로 상속개시 당시 시가로 본 원심을 지지했다. (당시 법령에 평가기간 규정은 없으며 evidence_in_period=true는 법원이 시간 간격을 문제삼지 않았다는 의미.)",
+    "legal_rules": [
+     "상속개시 1개월 남짓 후를 평가시점으로 한 토지수용보상예정가액은 그 기간 동안 급격한 지가상승을 초래할 특별한 사정이 있다고 볼 자료가 없는 이상 상속개시 당시의 시가로 볼 수 있다."
+    ]
+   }
+  ],
+  "quote": "상속개시 1개월 남짓 후를 평가시점으로 한 토지수용보상예정가액은 그 기간 동안 급격한 지가상승을 초래할 만한 특별한 사정이 존재하였다고 볼 만한 자료가 없는 이상 이를 상속개시 당시의 시가로 볼 수 있다."
+ },
+ {
+  "case": "92누13240",
+  "date": "1993-05-14",
+  "file": "대법원_1993-05-14_92누13240.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사전증여재산 가산 시 상속세와 증여세 이중과세 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 상속개시 전 3년 이내 증여재산에 증여세를 과세하고 그 가액을 상속재산에 가산한 뒤 증여세 산출세액 상당액을 공제하였으므로 이중과세를 전제로 한 상고이유는 이유 없다고 했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "등기부상 지분을 초과한 예식장 지분을 피상속인의 증여로 본 것의 당부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "등기의 추정력에 따라 지분비율대로 소유했다고 보아, 여관 지분을 초과하여 원고 1 명의로 경료된 예식장 지분은 피상속인이 증여한 것으로 본 원심을 지지했다.",
+    "legal_rules": [
+     "등기는 추정력을 가지므로 특단의 사정이 없으면 등기부상 지분비율대로 소유한 것으로 본다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "건물과 별도의 시설장치 등을 대차대조표상 가액으로 평가한 것의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "other",
+    "method_used": "other",
+    "evidence_in_period": true,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "예식장의 전화가입권·차량운반구·시설장치·비품은 건물과 일체라고 볼 자료가 없어 별도 상속재산이고, 대차대조표상 가액은 상속개시 직전인 1987.12.31. 기준이며 피상속인이 소득세 신고 시 스스로 신고한 감가상각 후 가액으로 보이므로 이를 평가액으로 한 피고의 조처가 타당하다고 했다. 원심 이유설시는 다소 미흡하나 결과는 정당하다고 보았다.",
+    "legal_rules": [
+     "건물에 부착되어 손괴하지 않으면 분리할 수 없거나 분리에 과다한 비용을 요하는 경우가 아닌 시설장치 등은 건물과 별도로 상속재산에 포함된다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "상속개시 전 1년 이내 부동산 처분대금 중 용도불명 금액의 상속세 과세가액 산입",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피상속인이 1987.5.6. 매각한 토지 대금 중 238,495,778원을 세금·생활비 등으로 지출했다고 인정되지 않아 용도가 객관적으로 명백하지 않다고 보고 과세가액에 산입한 처분이 적법하다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "주식 양도를 증여로 본 것 및 제3자 경유 양도를 상속인에 대한 직접 증여로 본 것의 당부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 2에 대한 주식 양도는 대가지급 증거가 없고 자력·연령에 비추어 증여로 보았고, 관리인을 거쳐 상속인들에게 양도된 주식은 상속세법 제34조 제2항에 따라 직접 증여로 본 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "6",
+    "summary": "상속개시 후 10일~1개월 내의 상속부동산 매매가격을 상속개시 당시 시가로 본 것의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "sale",
+    "evidence_in_period": true,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "market_value",
+    "holding_note": "상속부동산(별지목록 1, 2)이 1988.4.3. 및 4.21. 매도되었고, 매도시기가 상속개시일로부터 10일 정도 또는 1개월이 채 안 된 때이며 그 사이 가격변동을 추인할 특별한 사정이 없으므로 그 매매가격을 상속개시 당시 시가로 본 원심을 정당하다고 했다. (당시 법령상 평가기간 규정은 없음; evidence_in_period=true는 시간 간격을 문제삼지 않았다는 의미.)",
+    "legal_rules": [
+     "상속개시일과 근접한 시기의 매매로서 그 사이 가격변동을 추인할 특별한 사정이 없으면 그 매매가격을 상속개시 당시의 시가로 볼 수 있다."
+    ]
+   }
+  ],
+  "quote": "상속부동산의 매도시기는 상속개시일로부터 10일 정도 경과되었거나 1개월이 채 경과하지 아니한 때인데다가 상속개시일과 매매시점과의 사이에 가격변동이 있었음을 추인할 만한 특별한 사정이 엿보이지 아니하므로 그 매매가격은 상속개시 당시의 상속부동산의 시가로 볼 수 있다."
+ },
+ {
+  "case": "92누17174",
+  "date": "1993-07-27",
+  "file": "대법원_1993-07-27_92누17174.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 5개월 후 비상장주식 거래가격을 상속개시 당시 시가로 인정할 수 있는지",
+    "kind": "valuation",
+    "event_date": "1990-04-24",
+    "asset": "unlisted_stock",
+    "method_used": null,
+    "evidence_in_period": true,
+    "arms_length": true,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "원심은 원고들이 1990.4.24. 상속받은 비상장주식(우성운수, 우성양행)에 대해 상속개시 5개월 후의 매매사례를 객관적 교환가치를 반영한 시가로 인정했고, 피고 상고를 기각하며 이를 지지했다. 그 기간 회사 경영상태 변동이 없고 거래 당사자 관계·경위·가격결정 과정상 정상거래이며 조작거래가 아니므로, 불특정다수인 간 반복거래나 대량거래가 아니라는 이유만으로 배척할 수 없다고 했다. 판결문은 피고의 평가방법을 명시하지 않으나 원심이 피고 산정 과세표준보다 낮은 정당 과세표준을 인정했고 피고가 이를 다툰 점에서 holding은 피고 평가가 시가와 달라 위법이라는 방향으로 기재함.",
+    "legal_rules": [
+     "비상장주식이라도 객관적 교환가치를 적정하게 반영한 정상적 거래가격이면 상속개시일로부터 약 5개월 후의 거래라도 그 사이 발행회사 경영상태 변동이 없는 한 상속개시 당시 시가로 볼 수 있다.",
+     "불특정다수인 간 여러 차례 거래로 형성된 가격이 아니거나 대량거래가 아니라는 사정만으로 객관적 교환가치 반영을 부정할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "수정신고(과소)를 정부가 인정하지 않은 경우 신고불성실가산세 산정 기준",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들의 신고 과세표준을 증거 없이 인정해 가산세를 과다 산정했고 당초신고·수정신고 여부를 심리하지 않았다. 당초 적법 신고 후 과세표준을 줄여 수정신고했으나 정부가 인정하지 않은 경우 당초 신고 과세표준과의 차액에만 가산세를 적용해야 하므로, 심리미진·이유불비로 원고 패소부분을 파기환송했다.",
+    "legal_rules": [
+     "상속세를 신고기간 내에 적법하게 신고한 후 과세표준을 줄여 수정신고하였으나 정부가 수정신고를 인정하지 않은 경우 당초 신고한 과세표준과의 차액에 대하여만 신고불성실 가산세를 적용한다."
+    ]
+   }
+  ],
+  "quote": "상속개시일로부터 5개월 후의 비상장주식 거래가격을 상속개시 당시의 시가로 인정한 사례"
+ },
+ {
+  "case": "93누2025",
+  "date": "1993-07-27",
+  "file": "대법원_1993-07-27_93누2025.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법시행령(1990.12.31. 대통령령 제13196호로 개정되기 전의 것)",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여 5일 후 체결된 장기 분할지급 매매계약 대금에서 중간이자를 공제한 금액을 증여토지 시가로 본 것의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "sale",
+    "evidence_in_period": true,
+    "arms_length": true,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "market_value",
+    "holding_note": "원고가 증여받은 토지를 포함한 인접 4필지를 증여일 5일 후 총 122억원(계약금 20억원 당일, 중도금 60억원 2년 후, 잔금 42억원은 2년 6개월 후 오피스텔 소유권이전으로 갈음)에 공영토건에 매도했다. 이 대금이 특별사정에 따른 가격이 아니라 정상거래 가격이므로 중간이자를 공제하고 4필지 기준시가 비율로 안분한 금액을 시가로 본 처분이 적법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "시가는 원칙적으로 정상적인 거래에 의하여 형성된 객관적인 교환가격이지만 객관적이고 합리적인 방법으로 평가된 가액도 포함한다."
+    ]
+   }
+  ],
+  "quote": "증여일로부터 5일 후 증여토지의 매매계약을 체결하면서 중도금과 잔금 지급기일을 2년 이후로 약정한 데 대하여 총매매대금에서 계약일로부터 중도금과 잔금 지급기일까지의 중간이자 상당액을 공제한 금액을 증여토지의 시가로 본 사례."
+ },
+ {
+  "case": "93누18891",
+  "date": "1993-12-10",
+  "file": "대법원_1993-12-10_93누18891.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식의 액면가 거래실례 및 유가증권분석기준에 의한 감정가액이 시가인지, 보충적 평가의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1989-10-30",
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": false,
+    "comparable": null,
+    "market_value_exists": false,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "no_market_value",
+    "holding_note": "피고는 원고가 아버지로부터 증여받은 비상장주식 8,280주를 시행령 제5조 제5항 제1호 나목의 보충적 평가방법으로 평가했다. 1989.6.10. 외국인 투자가가 투자원본 회수를 위해 대표이사에게 액면가로 양도한 거래는 특수한 상황의 거래로 시가를 반영하지 않는다(원심도 같은 판단). 원심이 시가로 본 증권회사 감정가액(1주당 37,594원)은 유가증권분석기준에 따른 것으로 시가보다 낮게 평가되는 경향이 있고 그 기준에도 어긋나 시가로 보기 어려우므로, 시가 산정이 어려워 보충적 평가에 의해야 한다며 원심을 파기환송했다.",
+    "legal_rules": [
+     "시가는 원칙적으로 불특정 다수인 간 자유롭고 정상적인 거래에 의한 객관적 교환가격이나 객관적이고 합리적인 방법으로 평가한 가액도 포함하므로, 비상장주식도 객관적 교환가치를 적정하게 반영한 공신력 있는 감정기관의 감정가액이 있으면 시가로 볼 수 있다.",
+     "유가증권분석에 관한 기준은 증권회사 인수업무 기준으로 시가보다 낮게 평가되는 경향이 있어 그에 따른 평가액을 곧바로 객관적·합리적 방법에 의한 시가로 보기 의문이다.",
+     "거래실례가액이나 감정가액이 객관적 교환가치를 적정하게 반영한 시가로 볼 수 없으면 시가 산정이 어려운 때에 해당하여 보충적 평가방법에 의한다."
+    ]
+   }
+  ],
+  "quote": "위 기준에 따른 주식가액의 평가는 인수자나 투자자의 이익을 고려하여야 하므로 시가에 비하여 낮게 평가되는 경향이 있는 것으로서 위 기준에 따른 평가액이 있다고 하여 이를 상속세법에서 말하는 객관적이고 합리적인 방법으로 평가한 가액으로서의 시가에 해당한다고 볼 수 있는가가 의문시된다."
+ },
+ {
+  "case": "93누20221",
+  "date": "1993-12-28",
+  "file": "대법원_1993-12-28_93누20221.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법 제9조 제2항(1990.12.31. 법률 제4283호로 삭제)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무신고 상속토지의 보충적 평가에 상속개시 당시 시행령(개별공시지가)과 종전 시행령(과세시가표준액) 중 어느 것을 적용하는지",
+    "kind": "valuation",
+    "event_date": "1990-09-13",
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고들은 1990.9.13. 토지 27필지를 상속하고 신고하지 않았고 피고는 1992.7.2. 개별공시지가로 평가해 과세했다. 구 상속세법 제9조 제2항 본문·단서는 평가방법 규정일 뿐 신고의무를 면제하지 않으므로, 신고된 경우에 관한 부칙 제2항(종전 과세시가표준액)을 적용할 것이 아니라 상속개시 당시 시행령에 따라 개별공시지가로 평가해야 한다는 원심을 지지했다.",
+    "legal_rules": [
+     "구 상속세법 제9조 제2항 본문과 단서는 상속재산의 평가방법을 규정한 것에 불과하고 단서에 의하여 제20조의 신고의무가 면제되지 않는다.",
+     "무신고 상속재산은 상속개시 당시 시행령에 따라 개별공시지가로 평가하고 종전 시행령의 과세시가표준액에 의하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "시행령 부칙 제2항(경과조치)의 위임 결여·자의성으로 인한 무효 여부",
+    "kind": "valuation",
+    "event_date": "1990-09-13",
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "부칙 제2항은 시행령 제5조의 평가방법에 관한 경과조치로서 모법의 위임이 필요 없고, 부칙 제1항이 공포일부터 시행한다고 규정한 점에 비추어 납세자에게 불리하거나 비합리적이지 않아 무효가 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "평가방법에 관한 시행령 부칙의 경과조치 규정은 모법의 위임을 요하지 않는다."
+    ]
+   }
+  ],
+  "quote": "구 상속세법 제9조 제2항 본문과 단서는 상속재산의 평가방법을 규정한 것에 불과하고 위 단서규정에 의하여 상속세법 제20조에 따른 신고의무가 면제된다고 할 수 없으므로, 상속개시 당시의 시행령에 따라 개별공시지가에 의하여 상속재산의 가액을 평가할 것이지 … 종전의 시행령에 따라 과세시가표준액에 의할 것은 아니다."
+ },
+ {
+  "case": "94누3032",
+  "date": "1994-10-28",
+  "file": "대법원_1994-10-28_94누3032.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국세청장의 특정지역 기준시가액표(고시)가 무효이거나 실질과세원칙에 반하는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "시행령 제5조 제2항 제1호 (가)목은 시가주의 원칙에 접근하려는 취지의 규정이고, 국세청장의 특정지역 기준시가액표는 특정지역 선정과 적용배율을 결정하는 것에 불과하여 효력이 없다거나 실질과세원칙에 반한다고 볼 수 없다고 했다.",
+    "legal_rules": [
+     "국세청장이 시행령 위임에 따라 작성·공고한 특정지역 기준시가액표는 특정지역 선정과 적용배율을 결정하는 것에 불과하여 무효이거나 실질과세원칙에 반하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "시가 산정 곤란에 대한 주장·입증 없이 특정지역 배율방법으로 평가한 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 상속세법 기본통칙 39…9 제1항 각호에 해당하지 않는다는 이유로 배율방법을 적용했다고 주장할 뿐 시가 산정이 어려운 사정을 주장·입증하지 않았다. 원심이 시가산정 곤란을 전제로 처분을 정당하다고 본 것은 입증책임 법리 오해라며 파기환송했다.",
+    "legal_rules": [
+     "특정지역 배율방법에 의한 평가는 상속개시 당시 또는 부과 당시의 시가를 산정하기 어려울 때에 한하여 택할 수 있는 보충적 평가방법이다.",
+     "시가를 산정하기 어려워 보충적 평가방법을 택할 수밖에 없었다는 점의 주장입증책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "기준시가액표 소정의 특정지역 배율방법에 의한 상속재산의 평가는 상속개시 당시 또는 상속세부과 당시의 각 시가를 산정하기 어려울 때에 한하여 택할 수 있는 보충적인 평가방법이고 시가를 산정하기 어려워서 보충적인 평가방법을 택할 수밖에 없었다는 점에 관한 주장입증책임은 과세관청에게 있다."
+ },
+ {
+  "case": "94누14896",
+  "date": "1995-03-10",
+  "file": "대법원_1995-03-10_94누14896.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1993.12.31. 법률 제4662호로 개정되기 전의 것)",
+   "law_promulgation_no": "4662"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신고된 경우에만 종전 시행령 평가를 적용하는 시행령 부칙 제2항의 무효 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "부칙 제2항은 조세징수에 협력하는 납세자를 우대하고 성실신고를 유도하기 위한 평가방법 경과조치 특례로서 모법 위임이 필요 없고 평등권에 위배되지 않는다는 종전 판례를 유지했다. 구 상속세법 제9조 제2항 본문에 대한 헌법재판소 위헌결정이 있어도 달리 볼 것이 아니라고 했다.",
+    "legal_rules": [
+     "1990.12.31. 이전 상속개시분 중 신고기간 내 신고된 것만 종전 시행령으로 평가하는 부칙 제2항은 모법 위임이 필요 없는 경과조치 특례이며 평등권에 위배되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "토지 보충적 평가를 개별공시지가에 의하도록 한 시행령 규정의 조세법률주의 위배 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "시행령 제5조 제2항 제1호 (가)목이 토지 시가 산정 곤란 시 개별공시지가에 의하도록 한 것은 시가주의 원칙에 근접하려는 취지로서 조세법률주의에 위배되지 않으며, 지가공시법 국회 심의과정의 조항 삭제도 결론을 바꾸지 않는다고 했다.",
+    "legal_rules": [
+     "시가 산정이 어려운 토지를 개별공시지가로 평가하도록 한 시행령 규정은 시가주의 원칙에 근접하려는 취지로서 조세법률주의에 위배되는 무효의 규정이 아니다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "시가 산정이 어려워 개별공시지가로 평가한 처분의 사실인정 당부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": false,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "no_market_value",
+    "holding_note": "피고가 토지 시가를 산정하기 어려워 개별공시지가로 평가할 수밖에 없었다는 원심의 사실인정과 이에 따른 과세처분 적법 판단에 채증법칙 위배나 법리오해가 없다고 했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "상속세법시행령 제5조 제2항 제1호 (가)목이 상속재산인 토지의 시가를 산정하기 어려울 때에는 보충적인 평가방법으로서 그 가액을 개별공시지가에 의하도록 규정하고 있는 것은 … 시가주의 원칙을 채택하고 있는 점을 이어받아 이에 근접하려는 취지하에 규정된 것으로서 조세법률주의에 위배되는 무효의 규정이라고 볼 수 없다."
+ },
+ {
+  "case": "94누8402",
+  "date": "1995-06-30",
+  "file": "대법원_1995-06-30_94누8402.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1993.12.31. 법률 제4662호로 개정되기 전의 것)",
+   "law_promulgation_no": "4662"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 전 1년 이내 처분재산 대가 중 원고 주장 사용처(임차보증금 반환 등)의 인정 여부",
+    "kind": "other",
+    "event_date": "1988-09-02",
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "임차보증금 반환, 학교용지 매수대금, 차용금 변제 지급 주장을 배척하고 과세가액에 포함한 원심을 지지하여 원고들 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "처분대가 중 은행대출 변제·임야·상가 구입·철거비 용도의 명백성 인정 여부",
+    "kind": "other",
+    "event_date": "1988-09-02",
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "해당 금원의 용도가 객관적으로 명백하다는 원심 판단을 지지하여 피고의 이 부분 상고이유를 배척했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "상속개시 3~4개월 전 취득한 임야·상가를 취득가액(시가)이 아닌 기준시가로 평가한 것의 당부",
+    "kind": "valuation",
+    "event_date": "1988-09-02",
+    "asset": "other",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "피고는 과세처분 시 임야·상가를 기준시가로 평가했으나 소송에서 취득가액이 시가라고 주장했고, 원고들은 1988.4.19. 임야 1억 5,000만원, 5.24. 상가 9,800만원 매수 증거를 냈다. 매매가 상속개시 3~4개월 전이고 원심도 비슷한 시기 매수한 여관의 취득가액을 시가로 인정한 점에서 취득가액을 시가로 볼 여지가 충분한데, 원심이 시가를 심리하지 않고 기준시가로 평가한 것은 법리오해·심리미진이라며 피고패소부분을 파기환송했다(방향: 시가가 입증되면 시가로 정당세액 산정).",
+    "legal_rules": [
+     "상속재산 가액은 원칙적으로 시가에 의하고, 시가 산정이 어려울 때에만 보충적 평가방법에 의한다.",
+     "과세관청이 시가 평가가 어렵다는 이유로 기준시가로 과세했더라도 사실심 변론종결시까지 시가가 입증되면 그 시가에 의한 정당세액을 산출하여 처분세액이 이를 초과하는지로 위법 여부를 판단한다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 비록 상속재산의 상속 당시의 시가를 평가하기 어렵다는 이유로 상속재산의 가액을 기준시가로 평가하여 과세처분을 하였다고 하더라도 그 과세처분취소소송의 사실심 변론종결시까지 상속재산의 시가를 입증한 때에는 그 상속재산의 시가에 의한 정당한 상속세액을 산출한 다음 과세처분의 세액이 정당한 세액을 초과하는지 여부에 따라 과세처분의 위법 여부를 판단하여야 한다."
+ },
+ {
+  "case": "95누5301",
+  "date": "1996-05-10",
+  "file": "대법원_1996-05-10_95누5301.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990. 12. 31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인세법시행령 제46조 제2항 제9호(기타 이익분여)의 의미와 제4호 비해당 시 제9호 해당 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "제9호는 제1~8호에 준하는 행위로서 출자자에게 이익분여가 인정되는 경우이므로, 자산거래가 제4호의 저가양도·고가매입에 해당하지 않으면 특별한 사정이 없는 한 제9호에도 해당하지 않는다고 했다(법인세 부당행위계산부인 사건).",
+    "legal_rules": [
+     "자산 거래행위가 법인세법시행령 제46조 제2항 제4호에 해당하지 않으면 특별한 사정이 없는 한 제9호에도 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "주식 양도 직후 불공정합병으로 특수관계자가 얻은 이익을 이익분여로 보고 합병 완료시점 기준으로 주식을 평가할 수 있는지",
+    "kind": "other",
+    "event_date": "1986-09-11",
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 1986.9.11. 한라건설 주식 542,000주를 주당 500원에 특수관계인에게 양도한 다음날 불공정 합병계약이 체결되었으나, 양도 당시 장래 기대이익은 불확실하므로 제4호 저가양도가 아니라면 합병을 별개 이익분여행위로 볼 수 없고 시가 판단 기준시기는 양도시라는 원심을 지지했다.",
+    "legal_rules": [
+     "저가양도 여부의 시가 판단 기준시기는 주식양도시이다.",
+     "양도 당시 장래 기대이익이 불확실·미확정이었다면 양도 후의 합병 등을 별개 이익분여행위로 볼 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "비상장주식 순자산가치 평가 시 대차대조표에 형식적으로만 계상된 사옥을 법인 자산에 포함하고 근저당 채권최고액을 적용한 것의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1986-09-11",
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": false,
+    "holding": "unlawful",
+    "holding_reason": "supplementary_error",
+    "holding_note": "피고는 한국중공업 명의로 등기된 사옥을 한라건설 자산으로 보고 저당권 채권최고액을 적용해 1주당 1,637원으로 평가했다. 사옥은 한국중공업이 점유·사용하고 재산세를 내며, 한라건설은 소유권 회복 소송을 위해 대차대조표에 계상했을 뿐 감가상각 등 세무계산을 하지 않았으므로 자산으로 취급할 수 없다는 원심을 지지했다(법인세 저가양도 판정에서의 주식 평가).",
+    "legal_rules": [
+     "비상장주식 평가 시 특정 재산이 발행법인의 자산인지는 실질적 소유 여부에 따라 판단하고, 대차대조표상 형식적으로 계상된 것에 불과하면 자산에 포함시킬 수 없다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "기업공개 전 특수관계자에게 양도한 주식의 시가를 1년여 후 공모가액으로 평가한 것의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1988-05-25",
+    "asset": "unlisted_stock",
+    "method_used": "other",
+    "evidence_in_period": false,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": false,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "no_market_value",
+    "holding_note": "원고는 1988.5.25.과 6.25. 현대해상화재보험 주식을 특수관계자에게 주당 10,000원에 양도했고, 피고는 1989.7.10. 기업공개 시 공모가액 26,000원(유가증권분석기준에 따라 주간사회사와 협의로 결정)을 양도 당시 시가로 보았다. 양도 당시 교환가치를 반영한 거래실례가 없고, 공모가액은 상당한 시차를 둔 공모단계의 상대가치·시장상황을 고려한 것이어서 양도 당시 시가로 보기 어려우며 감정가액 자료도 없으므로 시가 불분명으로서 상속세법시행령 제5조 제5항 제1호 (나)목으로 평가해야 하고, 그 평가액을 초과하는 가액에 양도했으니 저가양도가 아니라는 원심을 지지했다. 양도 후 교부받은 무상주 가액을 합산할 근거도 없다고 했다.",
+    "legal_rules": [
+     "기업공개 전 양도된 주식에 대해 양도 당시와 상당한 시차를 둔 공모단계에서 상대가치·시장상황 등을 고려해 주간사회사와 협의로 정한 공모가액은 양도 당시 시가를 객관적·합리적으로 반영한 것으로 보기 어렵다.",
+     "거래실례와 감정가액이 없어 시가가 불분명하면 상속세법시행령 제5조 제5항 제1호 (나)목의 보충적 방법으로 평가하며, 양도 1년 후 상장되었다고 달리 볼 것이 아니다.",
+     "주식 평가는 양도 당시를 기준으로 하므로 양도 이후 교부받은 무상주 가액을 합산할 근거가 없다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "법원이 감정가액 입증을 촉구하거나 직권조사하지 않은 것이 행정소송법 제26조 위반인지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "행정소송법 제26조는 필요한 경우 기록상 사실에 의해 직권조사할 수 있다는 의미일 뿐이고, 저가양도 판정에서 시가 입증책임은 과세관청에 있으므로 원심이 감정가액 입증을 촉구하지 않았다고 위법하다고 할 수 없다고 했다. 조세정의를 과세근거로 삼을 수 없다는 점도 판시했다.",
+    "legal_rules": [
+     "저가양도 여부 판정에서 양도자산 시가의 입증책임은 과세관청에 있다.",
+     "행정소송법 제26조는 법원이 필요하다고 인정할 때에 한하여 청구 범위 내에서 직권조사할 수 있다는 의미이다."
+    ]
+   },
+   {
+    "id": "6",
+    "summary": "비상장주식 순자산가액 평가 시 법인 자산에 근저당권 채권최고액 평가규정(제9조 제4항, 시행령 제5조의2)을 적용할 수 있는지",
+    "kind": "valuation",
+    "event_date": "1988-05-31",
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": false,
+    "holding": "unlawful",
+    "holding_reason": "supplementary_error",
+    "holding_note": "피고는 현대엔진 주식을 시행령 제5조 제5항으로 평가하면서 제9조 제4항·시행령 제5조의2를 적용해 1주당 11,593원으로 산정했다. 이 규정은 주식 자체에 질권·양도담보가 설정된 경우에만 적용되고 순자산가액 평가에는 적용되지 않으며, 법인세법시행규칙 제16조의2에 의한 평가라도 같다고 하여 피고 상고를 배척했다.",
+    "legal_rules": [
+     "주식 평가에서 상속세법 제9조 제4항과 시행령 제5조의2는 주식 자체에 질권이 설정되거나 양도담보로 제공된 경우에만 적용되고, 시가를 알기 어려워 순자산가액을 평가하는 경우에는 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "기업 공개 전 특수관계자에게 주식을 양도한 경우 주식양도 당시와 상당한 시차를 둔 주식공모단계에서의 상대가치 및 주식시장상황 등이 고려되어 발행회사의 주간사회사와의 협의에 의하여 결정된 공모주식가액을 위 주식양도가 이루어진 당시의 주식의 시가를 객관적이고 합리적으로 반영한 것으로 보기는 어렵다."
+ },
+ {
+  "case": "96누4411",
+  "date": "1996-08-23",
+  "file": "대법원_1996-08-23_96누4411.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1993. 12. 31. 법률 제4662호로 개정되기 전의 것)",
+   "law_promulgation_no": "4662"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여 후 고시된 당해연도 개별공시지가(납세자에 유리하게 하락)가 아닌 전년도 개별공시지가로 평가한 처분의 적법 여부",
+    "kind": "valuation",
+    "event_date": "1993-04-24",
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": false,
+    "holding": "unlawful",
+    "holding_reason": "supplementary_error",
+    "holding_note": "피고는 증여일 1993.4.24. 당시 고시되어 있던 1992년도 개별공시지가로 평가했다. 개별공시지가는 공시기준일(1.1.) 기준으로 효력이 있으므로 증여 후 고시된 당해연도 개별공시지가가 증여 당시 현황을 더 적정히 반영하며, 납세자에게 유리하게 낮아진 경우 당해연도 공시지가로 평가해야 한다. 상속개시일 현재 고시된 공시지가에 의한다는 기본통칙은 법규가 아니라며 처분을 위법하다고 본 원심을 지지했다.",
+    "legal_rules": [
+     "토지 증여 당시 당해연도 개별공시지가가 고시되지 않았다가 증여 후 공시기준일을 같은 해 1.1.로 한 개별공시지가가 고시된 경우, 그것이 납세자에게 유리하게 낮아졌다면 당해연도 개별공시지가로 평가해야 한다.",
+     "국세청 기본통칙은 행정규칙에 불과하여 법원이나 국민을 기속하지 않는다."
+    ]
+   }
+  ],
+  "quote": "토지의 증여 당시에는 당해 연도의 개별공시지가가 고시되지 아니하였다가 증여 이후에 비로소 공시기준일을 같은 해 1. 1.로 한 개별공시지가가 고시되었다고 하더라도, … 개별공시지가가 납세자에게 유리하게 낮아진 경우에는 당연히 증여 이후 고시된 당해 연도의 개별공시지가를 기준으로 하여 증여토지의 가액을 평가하여야 한다."
+ },
+ {
+  "case": "96누501",
+  "date": "1996-11-15",
+  "file": "대법원_1996-11-15_96누501.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1993. 12. 31. 법률 제4662호로 개정되기 전의 것)",
+   "law_promulgation_no": "4662"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "타인이 임차하여 건물을 지은 상속토지의 평가에서 임대 사실(지상건물)을 고려하지 않은 감정가액을 상속재산가액으로 볼 수 있는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "소외 회사가 상속토지를 적법히 임차하여 정비공장을 건축했다. 원심은 타인 소유 건물이 있는 토지는 낮게 평가된다며 건물의 존재를 고려하지 않은 한국감정원 감정가액을 상속재산가액으로 볼 수 없다고 했으나, 대법원은 시가 또는 보충적 평가방법으로 가액을 산정할 때 임대중이라는 점은 고려사항이 아니라며 원심을 파기환송했다(판결문은 피고가 어떤 방법으로 과세했는지 명시하지 않음; holding은 대법원 법리 방향).",
+    "legal_rules": [
+     "상속재산의 가액은 상속개시 당시의 시가에 의하되 시가 산정이 어려우면 보충적 평가방법에 의하며, 상속재산이 임대중이라는 것은 그 가액 산정에서 고려할 점이 아니다."
+    ]
+   }
+  ],
+  "quote": "그 각 규정의 형식이나 내용에 비추어 볼 때 상속재산이 임대중이라는 것은 그와 같은 방법에 의하여 가액을 산정함에 있어 고려할 점은 아니다."
+ },
+ {
+  "case": "96누2392",
+  "date": "1997-02-11",
+  "file": "대법원_1997-02-11_96누2392.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1993. 12. 31. 법률 제4662호로 개정되기 전의 것)",
+   "law_promulgation_no": "4662"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국인 투자가의 투자원본 회수 목적 거래가격 및 증권회사 감정가액을 증여 비상장주식의 시가로 볼 수 있는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": false,
+    "comparable": null,
+    "market_value_exists": false,
+    "supplementary_ok": null,
+    "holding": "lawful",
+    "holding_reason": "no_market_value",
+    "holding_note": "환송 후 원심은 외국인 투자가가 투자원본 회수를 위해 주식 전부를 내국인에게 처분한 특수한 상황의 거래가격은 시가를 반영하지 않고, 한신증권·대신증권의 감정가액은 객관적·합리적 평가로 보기 어렵다며 배척했고, 대법원은 이를 옳다고 하여 원고 상고를 기각했다.",
+    "legal_rules": [
+     "특수한 상황에서 이루어진 거래가격은 시가를 적절히 반영한 가액이라 할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "순자산가치 산정 시 건물·기계기구를 감정가격으로 평가하고 추가 감가상각을 하지 않은 것의 당부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심이 발행회사의 건물 및 기계기구를 감정평가서상 가격(증여 당시 시가)으로 평가한 것은 타당하고, 감정가격을 시가로 보는 이상 다시 감가상각할 것은 아니라고 했다.",
+    "legal_rules": [
+     "순자산가액 산정 시 법인 자산을 감정가격(시가)으로 평가하는 이상 다시 감가상각할 필요가 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "수익환원가치 산정 시 공제할 법인세액이 산출세액인지 결정세액인지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "시행령 제5조 제5항 제1호 (마)목 (4)의 공제할 법인세액 등은 실제 납부했거나 납부할 세액이므로 세액공제감면 전 산출세액이 아니라 결정세액이라는 원심을 지지했다.",
+    "legal_rules": [
+     "순손익액 계산 시 각 사업연도 소득에서 공제할 법인세액 등은 실제로 납부하였거나 납부할 결정세액이다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "순자산가치 산정 시 보유 제품을 예상수익을 배제한 장부가액(최종 투입원가)으로 평가한 것의 당부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심이 회사 보유 제품을 예상수익을 배제한 최종 투입원가인 장부가액으로 평가한 것은 타당하다며 피고의 상고이유를 배척했다.",
+    "legal_rules": [
+     "비상장주식 자산가치 산정 시 보유 제품은 예상 수익을 배제한 최종 투입원가인 장부가액으로 평가할 수 있다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "이월결손금 누적·배당불능을 이유로 수익환원가치를 '0'으로 본 것의 당부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "supplementary_error",
+    "holding_note": "원심은 이월결손금 누적으로 배당불능 상태라는 이유로 보충적 평가상 수익환원가치(1주당 55,160원이어야 함)를 '0'으로 보았다. 대법원은 순손익액은 법인세법상 각 사업연도 소득에 기초한 예상 순이익으로서 이월결손금 누적은 영향이 없고, 최근 3년 순손익 가중평균이 일정하게 나오는 이상 이를 '0'으로 보지 않는 것이 비합리적이지 않다며 원심 피고패소부분을 파기환송했다(오류는 원심의 평가에 있으므로 holding은 'other').",
+    "legal_rules": [
+     "수익환원가치 산정을 위한 순손익액은 배당가능이익이 아니라 법인세법상 각 사업연도 소득에 기초한 예상 순이익을 전제하므로 이월결손금 누적 등은 순손익액 산정에 영향이 없다.",
+     "경영상태가 호전되어 최근 3년 순손익액 가중평균이 계속 일정하게 나오면 수익환원가치를 '0'으로 보지 않는다고 하여 합리적·객관적 평가가 아니라고 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "구 상속세법시행령 제5조 제5항 제1호 (마)목은 주식의 수익환원가치를 평가하기 위한 순손익액은 법인세법 제9조의 규정에 의한 각 사업연도의 소득을 토대로 할 것을 규정하여, 배당가능이익이 아니라 예상 순이익을 전제하고 있으므로, 이월결손금의 누적 등의 사정은 순손익액의 산정에 영향을 미치는 것이 아니며"
+ },
+ {
+  "case": "96누10423",
+  "date": "1997-07-11",
+  "file": "대법원_1997-07-11_96누10423.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1993. 12. 31. 법률 제4662호로 개정되기 전의 것)",
+   "law_promulgation_no": "4662"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "도시계획상 도로편입 예정 토지에 대해 공법상 제한을 반영한 납세자 의뢰 소급감정가액을 배척하고 개별공시지가로 평가한 것의 당부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들이 처분 후 개인적으로 의뢰한 한국감정원 소급감정가액이 개별공시지가의 72% 정도에 불과하고 장차 공시지가 상당 보상을 받을 수 있는 점을 고려하지 않았다며 배척하고 개별공시지가에 의한 평가를 유지했다. 대법원은 공법상 제한 토지의 교환가격은 보상금이 구체적으로 산정되는 등 특별한 사정이 없으면 제한 상태에서 형성되므로 감정가액도 이를 고려해야 하고, 개인 의뢰나 공시지가보다 현저히 낮다는 점만으로 감정가액의 객관성을 배척할 수 없다며 법리오해·심리미진으로 파기환송했다(방향: 감정가액이 시가로 인정되면 보충적 평가는 위법).",
+    "legal_rules": [
+     "시가는 원칙적으로 정상적 거래에 의한 객관적 교환가격이나, 그러한 가격이 없으면 공신력 있는 객관적·합리적 감정가액도 시가로 볼 수 있고 소급감정이라 하여 달리 볼 것이 아니다.",
+     "도시계획상 도로로 편입되는 등 공법상 제한이 있는 토지의 교환가격은 특별한 사정이 없는 한 제한이 있는 상태에서 형성되므로 감정가액도 그 제한을 고려해야 하며, 장차 공시지가 상당 보상을 받을 수 있다 하여 달리 볼 것이 아니다.",
+     "감정이 개인적 의뢰에 의한 것이라거나 개별공시지가보다 현저히 낮다는 점만으로 감정가액의 객관성·합리성을 배척할 수 없다."
+    ]
+   }
+  ],
+  "quote": "도시계획상 도로로 편입되는 등 공법상의 제한이 있는 토지의 교환가격은 … 그 제한이 있는 상태에서 형성되는 것이 원칙일 것이므로 상속재산인 도로예정지의 평가를 위한 감정가액 또한 그와 같은 제한을 고려하여 산정하여야 하고, … 감정이 개인적인 의뢰에 의한 것이라거나 개별공시지가보다 현저히 낮은 가격으로 평가되었다는 점만으로 감정가액의 객관성 또는 합리성을 배척할 수도 없다."
+ },
+ {
+  "case": "96누15626",
+  "date": "1997-09-09",
+  "file": "대법원_1997-09-09_96누15626.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990. 12. 31. 법률 제4283호로 개정되기 전의 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "군사시설 보호구역으로 지정되지 않은 사실상 군사시설지역 토지에 배율방법상 특수배율(적용특례)을 적용해야 하는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 보호구역 지정은 없으나 1979.경부터 군사시설이 설치되어 거래가 전혀 없는 토지는 지정 토지와 같은 제한을 받으므로 특수배율을 적용해야 한다고 했다. 대법원은 적용특례는 군사시설보호법상 제한을 받는 지정 토지의 세부담 완화 취지이므로 지정되지 않은 토지에는 그 제한이 따르지 않아 특수배율을 적용할 수 없다며 원심을 파기환송했다(피고의 일반배율 적용이 적법하다는 방향).",
+    "legal_rules": [
+     "군사시설물 보호구역 등에 대한 국세청기준시가 적용특례는 군사시설보호법상 이용·개발·처분 제한을 받는 보호구역 지정 토지의 세부담을 완화하려는 취지이다.",
+     "토지 지상에 군사시설이 설치되어 있더라도 군사시설 보호구역으로 지정되지 않았다면 배율방법 평가 시 적용특례의 특수배율을 적용할 수 없다."
+    ]
+   }
+  ],
+  "quote": "어떤 토지 지상에 군사시설이 설치되어 있다고 하더라도 그 토지가 군사시설 보호구역으로 지정되지 아니하였다면 그 토지에 대하여는 그 지정이 있는 토지에 가하여지는 군사시설보호법상의 제한이 따른다고 볼 수 없으므로, … 그 토지를 배율방법에 의하여 평가함에 있어 위 '적용특례'상의 '군사시설물 보호구역'과 같은 특수배율을 적용할 수 없다고 봄이 상당하다."
+ },
+ {
+  "case": "97누8366",
+  "date": "1997-12-26",
+  "file": "대법원_1997-12-26_97누8366.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1994. 12. 22. 법률 제4805호로 개정되기 전의 것)",
+   "law_promulgation_no": "4805"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소송 계속 중 증액경정처분에 따라 소가 변경된 경우 별도 전심절차 필요 여부",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "당초처분에 대해 전심절차를 거쳐 소를 제기한 후 증액경정처분으로 소가 변경되었다면 행정소송법 제22조에 따라 별도 전심절차가 필요 없다는 원심 결론을 지지했다.",
+    "legal_rules": [
+     "처분변경으로 소가 변경된 경우 변경된 소는 전심절차를 거친 것으로 보므로 증액경정처분에 별도 전심절차가 필요 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "임대료·임대보증금 환산가액이 실제 시가보다 큰 경우 감정가액(시가)으로 평가해야 하는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": null,
+    "method_used": "other",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "피고는 임대료·임대보증금 환산가액으로 평가했다. 제9조 제4항은 시가주의를 보충하는 규정이므로 환산가액이 실제 시가보다 큼을 납세의무자가 입증하면 적용되지 않고 시가가 가액이 된다. 감정평가법인 소속 원심 감정인이 비교표준지 선정, 개별요인 비교, 지가변동률·인근 거래실례를 참작해 상속개시 당시 기준으로 한 소급감정가액을 시가로 본 원심을 지지했다.",
+    "legal_rules": [
+     "임대료 및 임대보증금 환산가액이 실제 시가보다 큰 경우임을 납세의무자가 입증하면 제9조 제4항은 적용되지 않고 시가가 상속재산가액이 된다.",
+     "시가는 원칙적으로 불특정 다수인 간 자유롭고 정상적인 거래에 의한 객관적 교환가격이나 공신력 있는 감정기관의 감정가액도 시가로 볼 수 있고 소급감정이라 하여 달리 볼 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "임대료 및 임대보증금을 기준으로 환산한 가액이 당해 상속재산의 실제 시가보다 큰 경우임을 납세의무자가 입증한 경우에는 이 규정은 적용되지 아니하고 시가가 그 상속재산가액이 된다."
+ },
+ {
+  "case": "97누10765",
+  "date": "1998-07-10",
+  "file": "대법원_1998-07-10_97누10765.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1996. 12. 30. 법률 제5193호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5193"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속개시 약 4개월 25일 후 재개발사업시행자에게 감정가의 1.5배로 매도한 가액을 상속개시 당시 시가로 볼 수 있는지",
+    "kind": "valuation",
+    "event_date": "1994-06-28",
+    "asset": null,
+    "method_used": "sale",
+    "evidence_in_period": null,
+    "arms_length": false,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "not_arms_length",
+    "holding_note": "상속개시일 1994.6.28.로부터 약 4개월 25일 후인 11.22. 재개발사업 시행자인 소외 회사에 96억 6,000만원에 매도되었다. 원심은 그 사이 가격변동이 없다며 매매가액을 시가로 보았으나, 1994.4.30. 기준 두 감정평가법인 감정평균은 63억 7,034만 7,000원에 불과하고 시행자가 주변 토지를 다 매수한 뒤 사업 일정상 필요로 매수한 것이어서 주관적 사정이 작용했으므로 객관적 교환가격을 반영한 적정가액으로 단정하기 어렵다며 파기환송했다.",
+    "legal_rules": [
+     "상속개시 후의 매매가액을 상속개시 당시 시가로 보려면 그 매매가액이 객관적으로 일반적이고 정상적인 교환가치를 적정하게 반영하고 있다고 볼 사정이 있어야 하고, 상속개시 당시와 매매일 사이에 가격변동이 없어야 한다."
+    ]
+   }
+  ],
+  "quote": "상속부동산에 관하여 상속개시일로부터 약 4개월 25일 후에 매매가 이루어진 경우 그 매매가액을 상속개시 당시의 시가라고 할 수 있기 위하여는 객관적으로 보아 그 매매가액이 일반적이고도 정상적인 교환가치를 적정하게 반영하고 있다고 볼 사정이 있어야 하고 또한 상속개시 당시와 위 매매일 사이에 그 가격의 변동이 없어야 한다"
+ },
+ {
+  "case": "98두2157",
+  "date": "1998-12-11",
+  "file": "대법원_1998-12-11_98두2157.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1993. 12. 31. 법률 제4662호로 개정되기 전의 것)",
+   "law_promulgation_no": "4662"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실권주 증여의제에서 '양도인의 친지'(특수관계자) 해당 여부와 입증책임",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 동일직장관계 등을 이유로 원고들과 실권주주들 모두 특수관계에 있다고 보았으나, 친인척관계(소외 1·3 부부와 원고 2·4) 외에는 동일직장관계만으로 친한 사실이 객관적으로 명백하다고 단정하기 어렵다며 법리오해·채증법칙 위배를 인정했다.",
+    "legal_rules": [
+     "'양도인의 친지'라고 하려면 동향·동창·동일직장관계만으로는 부족하고 그로 인해 친한 사실이 객관적으로 명백해야 하며, 그 입증책임은 과세관청에 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비상장주식 순자산가액 산정 시 퇴직금추계액의 50%만 부채로 공제한 평가의 적법 여부",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "unlisted_stock",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": false,
+    "holding": "unlawful",
+    "holding_reason": "supplementary_error",
+    "holding_note": "순자산가액평가법은 청산가치를 전제로 하므로 사용인 전원 퇴직 시 퇴직금추계액 전액이 부채로 공제되어야 하고, 50/100만 부채로 규정한 시행규칙 제5조 제3항 제3호는 위임 없이 납세자에게 불리하게 범위를 축소하여 무효이다. 피고들이 50/100만 공제한 것으로 보이는데도 원심이 이를 심리하지 않고 법인장부에 의해 적정 평가했다며 원고 주장을 배척한 것은 법리오해라며 파기환송했다.",
+    "legal_rules": [
+     "비상장주식 보충적 평가의 순자산가액평가법은 청산가치에 의한 평가를 전제로 하므로 퇴직금추계액 전액이 부채로 공제되어야 한다.",
+     "퇴직금추계액의 50/100만 부채에 포함하도록 한 구 상속세법시행규칙 제5조 제3항 제3호는 상위법령의 근거·위임 없이 납세의무자에게 불리하게 규정한 것으로 조세법률주의에 위배되어 무효이다."
+    ]
+   }
+  ],
+  "quote": "순자산가액을 청산가치에 의하여 산정하는 이상, 평가 당시 당해 법인의 사용인 전원이 퇴직할 경우에 지급하여야 할 퇴직금 추계액 전부가 그 (다)목 소정의 부채에 해당하여 그 전액이 공제되어야 할 것인바, 구 상속세법시행규칙 제5조 제3항 제3호는 … 조세법률주의 원칙에 위배되어 그 효력이 없다."
+ },
+ {
+  "case": "99두1595",
+  "date": "1999-04-27",
+  "file": "대법원_1999-04-27_99두1595.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1996. 12. 30. 법률 제5193호 상속세및증여세법으로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5193"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고들 상고(상고이유서 미제출)",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들은 상고장에 상고이유를 기재하지 않고 기간 내 상고이유서도 내지 않아 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "제1토지: 시가 산정 곤란 입증 없이 개별공시지가로 증액경정한 처분과 한국감정원 감정가액의 시가 인정",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "market_value",
+    "holding_note": "피고는 상속인들이 신고한 중앙감정평가법인 평가액(제1토지 22억 1,112만원)으로 과세했다가 지방국세청 감사 지적 후 개별공시지가(38억 8,440만원)로 증액경정했다. 원심은 보충적 평가를 택할 수밖에 없었다는 피고의 입증이 없어 위법하고, 원고 측 두 감정평가액은 시가가 아니며 피고가 제출한 한국감정원 평가액(27억 8,880만원)이 객관적·합리적 시가라고 판단했다. 이 부분은 상고심에서 별도로 다투어지지 않았고 대법원은 시가 입증 시 시가로 정당세액을 산출한다는 법리를 확인했다.",
+    "legal_rules": [
+     "과세관청이 시가 평가가 어렵다며 개별공시지가로 과세했더라도 사실심 변론종결시까지 시가가 입증되면 그 시가에 의한 정당세액을 산출하여 처분세액이 이를 초과하는지로 위법 여부를 판단한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "제2토지: 시가로 인정된 감정가액이 처분 기준 개별공시지가보다 높아 납세자에게 불리한 경우 개별공시지가로 산정할 수 있는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": "supplementary",
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": true,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "market_value",
+    "holding_note": "원심은 제2토지의 한국감정원 평가액 1,320만원이 처분 당시 개별공시지가 1,100만원보다 높아 원고들에게 불리하다며 개별공시지가로 정당세액을 산출했다. 대법원은 감정가액을 객관적·합리적 시가로 인정한 이상 그 시가로 정당세액을 산출해야 하고 납세자에게 불리하다는 이유로 개별공시지가를 쓸 수 없다며 피고 패소부분을 파기환송했다(피고의 개별공시지가 평가 자체가 적법하다는 판단이 아니라 시가 우선 원칙의 적용이므로 holding은 'other').",
+    "legal_rules": [
+     "상속재산의 평가액이 객관적이고 합리적인 시가라고 인정된 이상 이에 의하여 정당한 세액을 산출해야 하고, 일부 부동산의 시가가 처분 기준 개별공시지가보다 높아 납세의무자에게 불리하다는 이유로 그 부동산을 개별공시지가로 산정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "상속재산의 평가액이 객관적이고 합리적인 시가라고 인정한 이상 이에 의하여 정당한 상속세액을 산출한 다음 과세처분의 세액이 정당한 세액을 초과하였는지 여부를 판단하여야 하고, 상속재산 중 일부 부동산에 대한 평가액이 과세처분의 기준이 된 개별공시지가보다 높아 납세의무자에게 불리하다는 이유로 그 부동산에 대하여 개별공시지가에 의하여 상속세액을 산출할 수 없다."
+ },
+ {
+  "case": "98두8360",
+  "date": "1999-09-03",
+  "file": "대법원_1999-09-03_98두8360.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1994. 12. 22. 법률 제4805호로 개정되기 전의 것)",
+   "law_promulgation_no": "4805"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "배우자공제의 '배우자'와 결혼년수에 사실혼 기간이 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "asset": null,
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": null,
+    "supplementary_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "배우자공제의 배우자는 법률상 배우자이고 결혼년수도 법률혼 성립기간만 계산해야 한다. 원심이 법률혼 성립일(1978.5.6.) 전 1944.6.부터의 사실혼 기간을 포함해 결혼년수를 계산한 것은 법리오해라며 피고 패소부분을 파기환송했다.",
+    "legal_rules": [
+     "구 상속세법 제11조 제1항 제1호의 배우자는 법률상 배우자를 뜻하고 사실혼 배우자는 해당하지 않으며, 결혼년수도 법률혼이 성립한 기간만 계산한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "불특정 다수인이 공용하는 사실상 도로(지목 대·전)를 영(0)으로 평가해야 하는지",
+    "kind": "valuation",
+    "event_date": null,
+    "asset": "land",
+    "method_used": null,
+    "evidence_in_period": null,
+    "arms_length": null,
+    "comparable": null,
+    "market_value_exists": false,
+    "supplementary_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "no_market_value",
+    "holding_note": "별지2 목록 2~6번 토지는 지목이 대 또는 전이나 실질적으로 주택가의 좁은 골목길로서 주민들이 사실상 도로로 공용해 왔고, 사용료를 받은 적이 없으며 통행 제한·배타적 사용이 현실적으로 불가능하고 보상가격 등으로 시가가 확인되지 않는다. 기본통칙 44…9(사실상 도로는 시가 확인 등 예외 외에는 0으로 평가)는 합리성이 있어 시가 산정 기준이 될 수 있으므로 0으로 평가한 원심을 지지하고 피고 상고이유를 배척했다(판결문은 피고의 평가방법을 명시하지 않음).",
+    "legal_rules": [
+     "국세청 기본통칙은 내부 업무처리지침이지만, 불특정 다수인이 공용하는 사실상 도로를 보상가격 등으로 시가가 확인되는 등 재산적 가치가 인정되는 경우 외에는 0으로 평가하도록 한 통칙은 합리성이 있어 시가 산정 기준으로 삼을 수 있다."
+    ]
+   }
+  ],
+  "quote": "상속재산이 상속개시 당시 사실상의 도로로서 불특정 다수인의 사용에 제공되고 있는 경우에는 보상가격 등에 의하여 상속개시 당시의 시가가 확인되는 등 재산적 가치가 있다고 인정되는 예외적인 경우를 제외하고는 실질적으로 재산적 가치가 있다고 볼 수 없어 그 평가가액을 영(0)으로 함"
+ }
+]
