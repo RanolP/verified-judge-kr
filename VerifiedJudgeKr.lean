@@ -66,6 +66,9 @@ import VerifiedJudgeKr.LocalTax.PropertyTaxpayerHoldout
 import VerifiedJudgeKr.LocalTax.Metro
 import VerifiedJudgeKr.LocalTax.MetroLaws
 import VerifiedJudgeKr.LocalTax.MetroCalibration
+import VerifiedJudgeKr.LocalTax.Luxury
+import VerifiedJudgeKr.LocalTax.LuxuryLaws
+import VerifiedJudgeKr.LocalTax.LuxuryCalibration
 import VerifiedJudgeKr.VAT.Supply
 import VerifiedJudgeKr.VAT.SupplyLaws
 import VerifiedJudgeKr.VAT.SupplyCalibration

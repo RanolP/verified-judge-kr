@@ -1,0 +1,567 @@
+[
+ {
+  "case": "99두9919",
+  "date": "2001-07-27",
+  "file": "대법원_2001-07-27_99두9919.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "골프장 조성에 든 입목 구입·식재비용, 도로·주차장 조성비용, 카펫 등 비품이 간주취득 과세표준에 포함되고 중과세율이 적용되는지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "골프장 조성에 든 비용은 모두 지목변경 간주취득의 과세표준에 포함되고 중과세율이 적용된다. 입목은 명인방법을 갖춘 독립 물건이 아니므로 간주취득 대상이고, 도로·주차장 조성비용 등과 건축물에 부합된 카펫 등 비품도 중과대상이라고 본 원심을 지지하여 원고 상고를 기각했다. 주로 과세표준 범위 쟁점이라 other로 분류.",
+    "legal_rules": [
+     "골프장 조성에 따른 지목변경 간주취득의 시기는 골프장으로서의 효용에 공하는 모든 공사를 완료하여 체육용지로 지목변경이 되는 때이고, 골프장 조성에 들인 비용은 모두 지목변경 간주취득의 과세표준에 포함되며 중과세율이 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "골프장 내 자연상태 조경지(잔여면적 283,396㎡)가 취득세 중과대상 골프장 토지인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": 283396,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": false,
+    "holding": "not_heavy",
+    "holding_reason": "not_attached_land",
+    "holding_note": "자연상태 조경지가 중과대상 등록대상 토지가 되려면 골프장의 운영 및 유지·관리에 활용되고 있어야 한다. 자연상태 그대로인 잔여면적 283,396㎡는 그렇게 활용되지 않으므로 중과대상이 아니라고 본 원심을 지지하여 피고 상고를 기각했다. land_area는 문제된 토지 면적.",
+    "legal_rules": [
+     "골프장 내에 위치한 자연상태의 조경지가 등록대상으로서 취득세 중과대상에 해당하려면 골프장의 운영 및 유지·관리에 활용되고 있는 것이어야 한다."
+    ]
+   }
+  ],
+  "quote": "골프장 내에 위치한 자연상태의 조경지가 여기서 말하는 등록대상으로서 취득세 중과대상에 해당한다고 하기 위하여는 골프장의 운영 및 유지·관리에 활용되고 있는 것이라야 한다."
+ },
+ {
+  "case": "2001두3433",
+  "date": "2002-09-24",
+  "file": "대법원_2002-09-24_2001두3433.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "관광호텔 부대시설로 등록된 유흥주점이 재산세·종합토지세 중과 제외 대상인 관광음식점에 해당하는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "관광음식점 예외에 해당하려면 관광호텔 부대시설 등록만으로는 부족하고 관광객이용시설업 등록이나 관광편의시설업 지정을 받아야 한다. 이 사건 주점은 그 시설을 갖추지 않았고 등록·지정도 없어 예외에 해당하지 않으므로 중과대상이라고 본 원심을 지지했다(비약상고 기각). 법정 영업 면적 요건은 판결문에서 따로 판단하지 않았다.",
+    "legal_rules": [
+     "식품위생법상 유흥주점이 재산세·종합토지세 중과대상에서 제외되는 관광음식점에 해당하려면 관광호텔 내 부대시설로 등록된 것만으로는 부족하고, 일정한 시설을 갖추어 관광객이용시설업으로 등록하거나 관광편의시설업으로 지정을 받아야 한다."
+    ]
+   }
+  ],
+  "quote": "식품위생법상의 유흥주점이 위 중과대상에서 제외되는 관광음식점에 해당하기 위해서는 관광호텔 내의 부대시설로 등록된 것만으로는 부족하고, 일정한 시설을 갖추어 관광객이용시설업으로 등록을 하거나 관광편의시설업으로 지정을 받아야 한다."
+ },
+ {
+  "case": "2003두2847",
+  "date": "2004-03-12",
+  "file": "대법원_2004-03-12_2003두2847.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고급오락장(룸살롱 등) 건축물의 부속토지만을 상속으로 취득한 경우 취득세 중과대상인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": true,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "중과대상 고급오락장에는 건축물뿐 아니라 부속토지도 포함되므로, 건축물을 함께 취득하지 않거나 건축물과 토지의 소유자가 달라도 부속토지 취득은 중과대상이다. 상속 취득에 대한 중과도 재산권 보장이나 과잉금지원칙에 반하지 않는다며 중과 처분을 적법하다고 본 원심을 지지했다.",
+    "legal_rules": [
+     "취득세 중과대상인 고급오락장에는 고급오락장용 건축물뿐 아니라 그 부속토지도 포함되므로, 반드시 건축물을 취득하는 경우에만 부속토지가 중과대상이 되는 것은 아니며 건축물과 부속토지의 소유자가 다르다고 하여 중과대상에서 제외되는 것도 아니다.",
+     "상속을 원인으로 고급오락장을 취득한 자에게 취득세를 중과하더라도 헌법상 재산권 보장이나 과잉금지원칙에 반하지 않는다."
+    ]
+   }
+  ],
+  "quote": "지방세법상 취득세 중과대상인 고급오락장에는 고급오락장용 건축물뿐 아니라 그 부속토지도 포함되는 것이어서 반드시 고급오락장용 건축물을 취득하는 경우에만 그 부속토지가 중과대상이 되는 것은 아니며, 또한 그 건축물과 부속토지의 소유자가 다르다고 하여 중과세 대상에서 제외되는 것도 아니다."
+ },
+ {
+  "case": "2005두197",
+  "date": "2006-03-10",
+  "file": "대법원_2006-03-10_2005두197.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2002. 12. 30. 법률 제6838호로 개정되기 전의 것)",
+   "law_promulgation_no": "6838"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소규모 춤 공간(21.50㎡ 미만)이 있는 스탠드바(영업장 511.92㎡)가 재산세 중과 대상 무도유흥주점 영업장소인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": false,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "not_entertainment",
+    "holding_note": "무도유흥주점 영업장소는 춤을 출 수 있도록 하는 것을 주된 영업형태로 하고 그에 상응하는 규모로 객석과 구분된 무도장이 설치된 곳만을 말한다. 춤 공간이 21.50㎡에 못 미쳐 전체 511.92㎡에 비해 미미하고 노래·공연 관람이 주된 영업이므로 해당하지 않는다고 본 원심(제1심 인용)을 지지하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "재산세 중과세율이 적용되는 '무도유흥주점 영업장소'란 무도장이 설치된 모든 유흥주점이 아니라 영업형태나 춤 공간의 규모 등을 고려하여 손님이 춤을 출 수 있도록 하는 것을 주된 영업형태로 하고 그에 상응하는 규모로 객석과 구분된 무도장이 설치된 유흥주점 영업장소만을 말한다."
+    ]
+   }
+  ],
+  "quote": "재산세 중과세율이 적용되는 ‘무도유흥주점 영업장소’라 함은 손님들이 춤을 출 수 있는 공간(무도장)이 설치된 모든 유흥주점의 영업장소를 가리키는 것이 아니라 그 영업형태나 춤을 출 수 있는 공간의 규모 등을 고려하여 손님들이 춤을 출 수 있도록 하는 것을 주된 영업형태로 하고 또 그에 상응하는 규모로, 객석과 구분된 무도장이 설치된 유흥주점의 영업장소만을 말한다."
+ },
+ {
+  "case": "2007두10303",
+  "date": "2008-02-15",
+  "file": "대법원_2008-02-15_2007두10303.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것)",
+   "law_promulgation_no": "7843"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득 당시 임차인의 유흥주점영업이 일시 휴업 중이던 건물 지하 2층이 취득세 중과대상 고급오락장인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": false,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "고급오락장 해당 여부는 현황을 객관적으로 보아 유흥주점영업장의 실체를 갖추었는지로 판단한다. 취득 당시 시설과 영업허가가 존속했고 취득 후 영업이 재개되었으므로 실체가 있고, 명도소송 제기나 원고의 다른 용도 사용 목적만으로는 중과를 면할 수 없다고 본 원심을 지지했다.",
+    "legal_rules": [
+     "취득세가 중과되는 고급오락장으로서의 유흥주점영업장에 해당하는지는 현황을 객관적으로 판단하여 유흥주점영업장으로서의 실체를 갖추고 있는지에 달려 있다.",
+     "취득자가 다른 용도로 사용할 목적으로 취득하였고 전 소유자가 명도소송을 제기하였다는 사정만으로는 중과대상에서 벗어나지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2009두23938",
+  "date": "2012-02-09",
+  "file": "대법원_2012-02-09_2009두23938.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것)",
+   "law_promulgation_no": "7843"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득 당시 일부가 고급오락장이었으나 주상복합 신축사업을 위해 취득 직후 철거한 부동산의 취득세 중과 여부",
+    "kind": "luxury",
+    "event_date": "2005-07-11",
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": true,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "change_of_use",
+    "holding_note": "취득 당시 현황이 고급오락장이더라도 취득 전후 객관적 사정상 곧바로 다른 용도로 이용하려 함이 명확하고 짧은 기간 안에 실제로 현황을 변경한 경우 중과할 수 없다. 원고가 취득 전부터 교통영향평가서를 제출하고 취득 직후 설계·철거용역계약을 맺어 철거공사를 착공·완료한 사실에 비추어 중과할 수 없다고 본 원심 결론을 지지하여 피고 상고를 기각했다. 취득일은 판결문상 '2005. 7. 11.경'.",
+    "legal_rules": [
+     "취득세 중과 대상 고급오락장 해당 여부는 취득 당시 현황이 객관적으로 고급오락장으로서 실체를 갖추었는지에 따라 판단한다.",
+     "취득 당시 현황이 고급오락장이더라도 취득 전후 객관적 사정에 비추어 취득 후 바로 다른 용도로 이용하려 함이 명확히 확인되고, 취득 후 짧은 기간 안에 실제 다른 용도로 사용하기 위해 현황을 변경한 경우에는 취득세를 중과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "취득 당시의 현황이 고급오락장이더라도 취득 전후의 객관적 사정에 비추어 취득자가 이를 취득한 후 바로 고급오락장이 아닌 다른 용도로 이용하고자 함을 명확히 확인할 수 있을 뿐만 아니라, 나아가 취득자가 취득 후 짧은 기간 안에 실제 고급오락장이 아닌 용도로 사용하기 위해 그 현황을 변경시킨 경우까지 취득세를 중과세할 수는 없다."
+ },
+ {
+  "case": "2012두13634",
+  "date": "2012-10-25",
+  "file": "대법원_2012-10-25_2012두13634.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수도권 외 골프장 토지 한시 저율 괄호규정이 세부담 상한 계산상 '감면규정'인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "세부담 상한제 적용을 위한 직전 연도 세액 산정 쟁점으로 중과 대상 해당 여부와 무관하다. 괄호규정을 감면규정이 아니라고 보아 2009년도 세율 1,000분의 20을 적용한 원심을 법리오해로 파기환송했다(피고 승소 방향).",
+    "legal_rules": [
+     "수도권 외 지역 골프장용 토지에 2009. 12. 31.까지 1,000분의 20 세율을 정한 구 지방세법 제188조 제1항 제1호 (다)목 (2)의 괄호 규정은 시행령 제142조 제3호의 '감면규정'에 해당하므로, 2010년도 세부담 상한 판정을 위한 2009년도 재산세액 상당액은 1,000분의 40 세율로 산출해야 한다."
+    ]
+   }
+  ],
+  "quote": "이 사건 괄호안 규정은 그 실질에서 수도권 외 지역의 골프장에 한하여 예외적·한시적으로 조세부담을 경감하여 주는 규정으로서 시행령 제142조 제3호에서 말하는 ‘감면규정’에 해당한다고 봄이 상당하며"
+ },
+ {
+  "case": "2012두14064",
+  "date": "2012-10-25",
+  "file": "대법원_2012-10-25_2012두14064.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수도권 외 골프장 토지 한시 저율 괄호규정이 세부담 상한 계산상 '감면규정'인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "세부담 상한제 적용을 위한 직전 연도 세액 산정 쟁점으로 중과 대상 해당 여부와 무관하다. 괄호규정 적용을 배제하고 본문규정 세율(4%)로 산출한 직전 연도 세액 범위 내 처분을 적법하다고 본 원심을 지지하여 원고들 상고를 기각했다.",
+    "legal_rules": [
+     "수도권 외 지역 골프장용 토지에 2009. 12. 31.까지 1,000분의 20 세율을 정한 구 지방세법 제188조 제1항 제1호 (다)목 (2)의 괄호 규정은 시행령 제142조 제3호의 '감면규정'에 해당하므로, 2010년도 세부담 상한 판정을 위한 2009년도 재산세액 상당액은 1,000분의 40 세율로 산출해야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두11904",
+  "date": "2013-02-15",
+  "file": "대법원_2013-02-15_2012두11904.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회원제골프장업으로 등록·구분등록했으나 실제 대중골프장으로만 운영한 토지가 재산세 분리과세(중과) 대상 회원제 골프장용 토지인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": true,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "undetermined",
+    "holding_reason": "public_golf",
+    "holding_note": "분리과세대상 회원제골프장용 토지는 특별한 사정이 없는 한 실제로 회원제골프장으로 사용되어야 하고, 등록을 했어도 실제 대중골프장으로만 운영했다면 해당하지 않는다. 원심이 구분등록 사실만으로 분리과세대상이라 보고 실제 사용 여부를 심리하지 않았으므로 심리미진으로 파기환송했다(대중골프장이면 중과 불가 방향). 과세기준일은 판결문에 없다.",
+    "legal_rules": [
+     "재산세 분리과세대상이 되는 회원제골프장용 토지는 특별한 사정이 없는 이상 실제로 회원제골프장으로 사용되고 있는 토지여야 하고, 체육시설법에 따라 회원제골프장업으로 등록하였더라도 실제로는 대중골프장으로만 운영한 경우 그 토지는 분리과세대상이 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "재산세 분리과세대상이 되는 회원제골프장용 토지는 특별한 사정이 없는 이상 실제로 회원제골프장으로 사용되고 있는 토지이어야 하고, 체육시설의 설치·이용에 관한 법률에 따라 회원제골프장업으로 체육시설업 등록을 하였더라도 실제로는 대중골프장으로만 운영한 경우 그 토지는 … 재산세 분리과세대상이 되지 않는다고 보아야 한다."
+ },
+ {
+  "case": "2011두25142",
+  "date": "2013-09-26",
+  "file": "대법원_2013-09-26_2011두25142.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회원제 골프장 코스 지하 살수시설(급·배수시설)이 구분등록 여부와 무관하게 재산세 중과 골프장용 건축물인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": true,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고가 운영하는 회원제 골프장의 잔디 관리용 살수시설은 급·배수시설로서 골프장 용도에 직접 사용되므로 구분등록 여부와 상관없이 중과세율이 적용되는 골프장용 건축물이라고 본 원심을 지지했다.",
+    "legal_rules": [
+     "급·배수시설 등 지방세법상 건축물로 보는 시설물이 골프장 용도에 직접 사용되는 경우 실제 구분등록 여부와 상관없이 구 지방세법 제188조 제1항 제2호 (가)목의 중과세율이 적용되는 골프장용 건축물에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "살수시설에 골프장 토지와 별도로 재산세를 부과하는 것이 이중과세인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "구분등록 대상 급·배수시설의 가액은 골프장 용지 과세표준에 영향을 미칠 수 없으므로 별도 과세가 이중과세가 아니라고 본 원심 결론을 지지했다.",
+    "legal_rules": [
+     "체육시설법 시행령 제20조 제3항의 구분등록 대상으로서 취득세·재산세 부과 대상인 급·배수시설의 설치비용이나 가액은 특별한 사정이 없는 한 골프장 용지 재산세 과세표준에 포함되거나 영향을 미칠 수 없으므로, 이에 골프장용 토지와 별도로 재산세 등을 부과해도 이중과세가 아니다."
+    ]
+   }
+  ],
+  "quote": "급·배수시설 등의 시설물은 그것이 골프장의 용도에 직접 사용되는 경우에는 실제로 따로 구분등록이 되었는지 여부와는 상관없이 구 지방세법 제188조 제1항 제2호 (가)목의 중과세율이 적용되는 골프장용 건축물에 해당한다고 봄이 타당하다."
+ },
+ {
+  "case": "2012두9192",
+  "date": "2013-10-24",
+  "file": "대법원_2013-10-24_2012두9192.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "골프장 살수시설이 지방세법상 건축물(급·배수시설 중 송수관)에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "살수시설은 잔디 생육용 수분 공급을 위해 지하에 매설되어 물을 운반하는 것이 주기능이므로 시행령 제75조의2 제5호의 송수관에 해당한다고 본 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "살수시설이 구분등록 여부와 무관하게 재산세 중과 골프장용 건축물인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "살수시설은 골프코스 관리를 위한 급·배수시설로 골프장 용도에 직접 사용되어 구분등록 대상 관리시설에 포함되므로 제188조 제1항 제2호 (가)목 세율을 적용한 처분이 적법하다고 본 원심을 지지했다. 판결문은 이 골프장이 회원제라고 명시하지 않아 registered_member_golf는 null.",
+    "legal_rules": [
+     "급·배수시설 등 지방세법상 건축물로 보는 시설물이 골프장 용도에 직접 사용되는 경우 실제 구분등록 여부와 상관없이 구 지방세법 제188조 제1항 제2호 (가)목의 중과세율이 적용되는 골프장용 건축물에 해당한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "살수시설에 골프장 토지와 별도로 재산세를 부과하는 것이 이중과세인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "구분등록 대상 급·배수시설의 가액은 골프장 용지 과세표준에 영향을 미칠 수 없으므로 이중과세가 아니라고 본 원심 결론을 지지했다.",
+    "legal_rules": [
+     "체육시설법 시행령 제20조 제3항의 구분등록 대상으로서 취득세·재산세 부과 대상인 급·배수시설의 설치비용이나 가액은 특별한 사정이 없는 한 골프장 용지 재산세 과세표준에 포함되거나 영향을 미칠 수 없으므로, 이에 골프장용 토지와 별도로 재산세 등을 부과해도 이중과세가 아니다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "살수시설에 대한 비과세 관행 성립 여부",
+    "kind": "other",
+    "event_date": null,
+    "tax": "property",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세관청의 비과세 의사 표시나 일반 납세자에게 받아들여진 관행이 인정되지 않는다며 비과세 관행 주장을 배척한 원심을 지지했다.",
+    "legal_rules": [
+     "비과세 관행이 성립하려면 장기간 과세하지 않은 객관적 사실과 과세할 수 있음을 알면서도 특별한 사정으로 과세하지 않는다는 과세관청의 의사가 있고 그 의사가 대외적으로 명시 또는 묵시로 표시되어야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두4023",
+  "date": "2014-06-26",
+  "file": "대법원_2014-06-26_2014두4023.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2013. 3. 23. 법률 제11690호로 개정되기 전의 것)",
+   "law_promulgation_no": "11690"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대도시 골프장 용지·건물을 매수하고 운영을 위탁한 법인이 대도시에 지점을 설치함에 따라 부동산을 취득한 것인지(대도시 법인 중과)",
+    "kind": "other",
+    "event_date": "2011-08-17",
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "other",
+    "holding_note": "대도시 지점 설치 중과 쟁점으로 사치성 재산 중과와 무관하다. 운영관리위탁계약상 원고가 골프장 운영에 관여·지휘감독할 수 없어 인적 설비를 갖춘 지점으로 볼 수 없으므로 중과 처분이 위법하다고 본 원심을 지지하여 피고 상고를 기각했다. event_date는 대금 지급·소유권이전등기일.",
+    "legal_rules": [
+     "대도시 지점 설치에 따른 취득세 중과에서 '지점 또는 분사무소'는 등록된 사업장으로서 인적·물적 설비를 갖추고 계속하여 사무 또는 사업이 행해지는 장소를 말하고, '인적 설비'는 적어도 해당 법인의 지휘·감독 아래 인원이 상주하는 것을 뜻한다."
+    ]
+   }
+  ],
+  "quote": "‘인적 설비’란 고용형식이 반드시 해당 법인에 직속하는 형태를 취하여야 하는 것은 아니지만 적어도 해당 법인의 지휘·감독 아래 인원이 상주하는 것을 뜻한다."
+ }
+]
