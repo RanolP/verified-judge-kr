@@ -1,0 +1,1923 @@
+[
+ {
+  "case": "95누6670",
+  "date": "1995-12-26",
+  "file": "대법원_1995-12-26_95누6670.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "해외근무 중 취득하여 거주하지 못한 아파트가 거주기간 예외(부득이한 사유)에 해당하는지",
+    "transfer_date": null,
+    "acquisition_date": null,
+    "household": {
+     "single_household": true,
+     "household_note": "원고와 가족(세대 전원)이 해외 근무지로 이사",
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": 3,
+    "residence_years": 0,
+    "residence_requirement": "3년 이상 거주(구 시행령 제15조 제1항)",
+    "holding_exception": "근무상 형편으로 세대 전원 퇴거한 부득이한 사유(구 시행규칙 제6조 제4항 제1호) 해당 여부: 취득 전부터 퇴거를 예상하고 취득했으므로 해당하지 않음",
+    "holding_exception_applies": false,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원심은 해외근무로 거주하지 못했으므로 비과세라고 판단했으나, 대법원은 세대 전원이 퇴거할 것을 예상하면서 취득한 경우는 부득이한 사유가 아니라며 원심을 파기환송(법리오해).",
+    "legal_rules": [
+     "부득이한 사유란 주택 취득 후 생긴 사유로 세대 전원이 다른 시·읍·면으로 퇴거하여 3년 이상 거주하지 못하게 되는 경우를 말한다.",
+     "세대 전원의 퇴거를 예상하면서 주택을 취득한 경우는 부득이한 사유에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "부득이한 사유가 있는 경우란 주택의 취득 후 생긴 사유로 인하여 세대 전원이 다른 시·읍·면으로 퇴거하게 되어 3년 이상 거주하지 못하게 되는 경우를 말하고, 세대 전원이 다른 시·읍·면으로 퇴거하리라는 사정을 예상하면서도 주택을 취득하였다면 이를 위 규정에 의한 부득이한 사유가 있는 경우에 해당한다고 할 것은 아니다."
+ },
+ {
+  "case": "96누16391",
+  "date": "1997-04-08",
+  "file": "대법원_1997-04-08_96누16391.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "서울→구리시 전근으로 세대 전원이 이전하면서 3년 미만 보유·거주 아파트를 양도한 것이 근무상 부득이한 사유에 해당하는지",
+    "transfer_date": "1992-04-23",
+    "acquisition_date": "1989-11-19",
+    "household": {
+     "single_household": true,
+     "household_note": "원고와 처 등 가족 전원이 구리시로 이전",
+     "has_spouse": true,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": 2.4,
+    "holding_requirement_years": 3,
+    "residence_years": null,
+    "residence_requirement": "3년 이상 거주(구 시행령 제15조 제1항)",
+    "holding_exception": "전근 및 배우자 복직으로 세대 전원이 구리시로 퇴거: 근무상 형편에 의한 부득이한 사유(구 시행규칙 제6조 제4항 제1호) 해당",
+    "holding_exception_applies": true,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "원심은 승용차 출퇴근이 가능하다며 부득이한 사유를 부정했으나, 대법원은 그 증거가 없고 서울시 경계를 넘는 출퇴근의 어려움과 배우자의 구리시 출퇴근을 고려하면 부득이한 사유에 해당한다며 파기환송(법리오해·채증법칙 위배).",
+    "legal_rules": [
+     "1세대1주택 비과세 및 부득이한 사유 예외의 취지는 투기 목적이 아닌 주택 양도에 과세하지 않아 주거생활 안정과 거주이전의 자유를 보장하려는 데 있다."
+    ]
+   }
+  ],
+  "quote": "위 전근으로 세대 전원이 구리시로 거주를 이전한 사유는 관계 법령의 규정 취지에 비추어 구 소득세법시행규칙 제6조 제4항 제1호에서 정하는 '근무상의 형편으로 세대 전원이 다른 시로 퇴거하는 경우'에 해당한다고 봄이 상당하다."
+ },
+ {
+  "case": "95누10150",
+  "date": "1997-05-16",
+  "file": "대법원_1997-05-16_95누10150.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1993. 12. 31. 대통령령 제14083호로 개정되기 전의 것)",
+   "decree_promulgation_no": "14083"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양 아파트의 취득일(대금청산 전 소유권이전등기 접수일)과 3년 보유·거주요건 충족 여부",
+    "transfer_date": "1992-11-10",
+    "acquisition_date": "1991-10-14",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": 1.1,
+    "holding_requirement_years": 3,
+    "residence_years": null,
+    "residence_requirement": "취득일 이후 3년 이상 거주(구 시행령 제15조 제1항); 1989-05-23 입주했으나 취득일 기준 3년 미달",
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "잔금을 분양회사가 융자금으로 충당한 날(1991.11.7.) 전에 소유권이전등기(1991.10.14.)가 되었으므로 취득일은 등기접수일이고, 양도일까지 3년 미달이므로 거주 여부를 따질 것 없이 비과세 요건 불충족. 원심 판단 정당.",
+    "legal_rules": [
+     "1세대1주택 비과세는 원칙적으로 1세대가 국내에 1주택을 소유하고 취득일 이후 3년 이상 거주할 것을 요한다.",
+     "비과세 요건의 취득일은 양도차익 계산상의 취득시기 규정(구 소득세법 제27조, 시행령 제53조)에 따른다.",
+     "대금 청산 전에 소유권이전등기를 한 경우 등기접수일이 취득일이다."
+    ]
+   }
+  ],
+  "quote": "양도소득세가 비과세되는 1세대 1주택은 원칙적으로 … 1세대가 국내에 1개의 주택을 소유하고 취득일 이후 3년 이상 거주한 것임을 요한다 할 것이고, 한편 위 취득일의 결정에 관하여는 달리 특별한 규정을 두고 있지 아니하므로 … 제27조, 같은법시행령 … 제53조가 그대로 적용된다."
+ },
+ {
+  "case": "97누3712",
+  "date": "1997-08-26",
+  "file": "대법원_1997-08-26_97누3712.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1993. 12. 31. 법률 제4661호로 개정되기 전의 것)",
+   "law_promulgation_no": "4661",
+   "decree_explicit": "구 소득세법시행령(1993. 5. 27. 대통령령 제13896호로 개정되기 전의 것)",
+   "decree_promulgation_no": "13896"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실질상 공동주택인 겸용주택 중 임대한 2층(공부상 사무실, 실제 주택) 부분이 비과세 1주택 범위에 포함되는지",
+    "transfer_date": "1993-03-11",
+    "acquisition_date": "1988-04-25",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": "not_house",
+    "house_judgment_note": "2층은 공부상 사무실이나 실제 주택 구조(방3·화장실·주방·거실)로 타인에게 임대 중; 실질상 공동주택이므로 양도자 거주부분(3층)만 비과세 1주택이고 임대용 2층은 '다른 목적의 건물'로 취급",
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원심은 2층 부분을 제3자 임대목적 주택으로서 다른 목적의 건물로 보아 과세대상으로 하고 국민주택규모(85㎡) 초과로 일반세율을 적용했으며, 대법원은 이를 정당하다고 보아 상고기각. (3층 거주부분은 비과세 다툼 없음)",
+    "legal_rules": [
+     "겸용주택이 세대별로 독립된 주거 구조를 갖추고 사회관념상 독립 거래 객체가 될 정도로 실질상 공동주택이면, 양도자와 가족이 거주용으로 사용하는 독립 거래 단위 부분만 비과세 1주택이고, 타인 임대 목적 부분은 '다른 목적의 건물'이다.",
+     "공동주택 실질을 갖춘 건축물의 국민주택규모 해당 여부는 과세대상 부분의 세대별 규모로 정한다."
+    ]
+   }
+  ],
+  "quote": "겸용주택이 그 안에 세대별로 각각 독립된 주거생활을 영위할 수 있는 주택의 구조와 시설을 갖추고 있고 사회관념상 독립한 거래의 객체가 될 정도가 되어 실질상 공동주택에 해당된다면, 그 중 양도자와 가족이 거주용으로 사용하는 공간으로서 독립한 거래상의 단위가 될 수 있는 부분만이 양도소득세가 비과세되는 1주택에 해당된다."
+ },
+ {
+  "case": "97누11171",
+  "date": "1997-10-10",
+  "file": "대법원_1997-10-10_97누11171.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종전 주택 철거 후 신축한 다가구주택을 일괄 양도한 경우 비과세 범위(겸용주택 규정에 따라 양도자 주거부분만 비과세)",
+    "transfer_date": "1994-03-16",
+    "acquisition_date": "1978-11-09",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": "house",
+    "house_judgment_note": "다가구주택은 세대별 복수 주택으로 분리 취급되지 않으나, 구 시행령 제15조 제3항의 겸용주택에 해당하여 양도자 거주 2층 면적이 나머지보다 작으므로 거주부분만 주택으로 비과세, 임대 부분과 상응 대지는 과세",
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": "대지 중 신주택 전체 면적에서 거주 면적을 제외한 나머지 면적 비율 상응 부분은 과세대상",
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": "1995.12.30. 신설 시행령 제155조 제15항(다가구주택 일괄양도 시 1주택 간주) 적용 여부: 부칙상 시행 후 결정분부터 적용, 감액경정처분은 새 결정 아님 → 부적용",
+    "special_rule_applies": false,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "매도계약 1994.3.16., 등기 1994.5.31.(판결은 양도일자 1994.5.30.으로도 기재). 원심 이유에 일부 잘못(시행규칙 제6조의2 직접 적용 듯한 판시)이 있으나 결론에 영향 없어 부분 과세 처분 유지, 상고기각. 결론은 거주부분 외 부분에 대한 과세(부분 비과세).",
+    "legal_rules": [
+     "다가구주택을 일괄 양도해도 세대별 복수 주택 양도로 취급되지 않는다.",
+     "다가구주택이 겸용주택에 해당하면 비과세 요건을 갖춘 것으로 인정되지 않는 한 종전 주택이 비과세 대상이었다는 사유만으로 새 겸용주택 전부가 비과세 되지 않고 양도자 주거용 부분만 비과세된다."
+    ]
+   }
+  ],
+  "quote": "그것이 구 소득세법시행령 제15조 제3항 소정의 이른바 겸용주택에 해당할 때에는 동 조항이 정하는 바에 의하여 비과세 요건을 갖춘 것으로 인정되지 아니하는 한, 종전의 주택이 1세대 1주택 비과세 대상이었다는 사유만으로는 곧바로 새로운 겸용주택 전부가 비과세대상이 되는 것으로 취급할 수는 없고 양도자의 주거용 부분만이 비과세 대상이 된다."
+ },
+ {
+  "case": "97누7479",
+  "date": "1997-12-26",
+  "file": "대법원_1997-12-26_97누7479.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1993. 12. 31. 대통령령 제14083호로 개정되기 전의 것)",
+   "decree_promulgation_no": "14083"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "배우자와 일부 자녀가 3년 미만 거주 후 전출했으나 거주자와 자녀 1인이 3년 이상 거주한 경우 거주요건 충족 여부",
+    "transfer_date": "1992-06-29",
+    "acquisition_date": "1989-06",
+    "household": {
+     "single_household": true,
+     "household_note": "배우자·일부 자녀가 1991.11.5. 전출했어도 동일 세대로 취급; 세대원 전원 거주 불요",
+     "has_spouse": true,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": 3.08,
+    "residence_requirement": "3년 이상 거주(구 시행령 제15조 제1항): 세대원 전원이 아니라 원고와 자녀 1인의 거주로 충족",
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "원심은 배우자 등 일부 세대원이 3년 이상 거주하지 않았다며 비과세를 부정했으나, 대법원은 세대원 전원이 3년 거주할 필요는 없다며 파기환송(법리오해). 취득일은 '취득할 무렵 1989.6.1.부터 거주'로만 표시.",
+    "legal_rules": [
+     "1세대1주택에 해당하기 위하여 세대원 전원이 당해 주택에서 3년 이상 거주하여야 하는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "1세대 1주택의 양도로 인하여 발생한 소득에 대하여 양도소득세를 부과하지 아니하는 취지가 국민의 주거생활의 안정과 거주이전의 자유를 보장하여 주려는 데에 있는 점에 비추어 보면, 1세대 1주택에 해당하기 위하여는 '세대원 전원'이 당해 주택에서 3년 이상 거주하여야 하는 것은 아니다."
+ },
+ {
+  "case": "97누19465",
+  "date": "1998-05-29",
+  "file": "대법원_1998-05-29_97누19465.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "별거·생계 별도인 배우자가 아파트를 소유한 경우 배우자도 같은 1세대로 보아 2주택이 되는지",
+    "transfer_date": null,
+    "acquisition_date": null,
+    "household": {
+     "single_household": true,
+     "household_note": "배우자는 동거·생계 여부와 무관하게 배우자라는 사실만으로 거주자와 1세대를 구성(원심의 사실상 동거·생계 기준 배척)",
+     "has_spouse": true,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원심은 별거한 배우자를 별도 세대로 보아 원고 주택을 1세대1주택으로 인정했으나, 대법원은 배우자는 그 사실만으로 1세대를 구성한다며 배우자 소유 아파트를 포함하면 1주택이 아니라는 취지로 파기환송(법리오해). 주택 수 2는 배우자 아파트를 포함한 판결 취지상 추론.",
+    "legal_rules": [
+     "거주자의 배우자는 동거나 생계를 같이하는지와 관계없이 배우자라는 사실만으로 거주자와 1세대를 구성한다(엄격해석).",
+     "가족은 거주자 또는 배우자와 동일 주소·거소에서 생계를 같이해야 1세대를 구성한다.",
+     "배우자 사망·이혼 등 예외적인 경우에만 배우자 없이 세대를 구성할 수 있다."
+    ]
+   }
+  ],
+  "quote": "세법 규정의 엄격해석의 원칙상 거주자의 배우자는 그 배우자라는 사실만으로 거주자와 1세대를 구성한다고 새길 수밖에 없다."
+ },
+ {
+  "case": "97누20816",
+  "date": "1998-07-10",
+  "file": "대법원_1998-07-10_97누20816.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도 당시 고급주택이 아닌 주택의 보유·거주기간 산정에서 과거 고급주택이었던 기간을 제외하는지",
+    "transfer_date": null,
+    "acquisition_date": null,
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": false,
+    "high_value_note": "양도 당시 고급주택이 아니면 족함; 취득 이후 고급주택이었던 기간도 보유·거주기간에 산입",
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "원심은 고급주택이었던 기간을 보유·거주기간에서 제외하여 비과세를 부정했으나, 대법원은 비과세요건은 양도시기 기준으로 판단하므로 양도 당시 고급주택이 아니면 그 기간을 제외할 것이 아니라며 파기환송(법리오해).",
+    "legal_rules": [
+     "과세요건·면세요건 해당 여부는 양도시기를 기준으로 판단한다.",
+     "1세대1주택에서 고급주택을 제외한다는 의미는 양도 당시 고급주택이 아니면 족하다.",
+     "양도 당시 고급주택이 아닌 이상 거주·보유기간 산정에서 고급주택이었던 기간을 제외하지 않는다."
+    ]
+   }
+  ],
+  "quote": "'1세대 1주택에서 고급주택을 제외한다.'는 의미는 그 양도 당시에 고급주택이 아니면 족하고, 더 나아가 당해 주택이 그 취득일 이후 계속하여 고급주택이 아니었을 것까지 필요로 하는 것은 아니라고 할 것이며 … 양도 당시에 고급주택이 아닌 이상, 1세대 1주택의 비과세요건인 거주기간이나 보유기간의 산정에 있어서 고급주택으로 있었던 기간을 제외할 것은 아니다."
+ },
+ {
+  "case": "98두13508",
+  "date": "1998-12-08",
+  "file": "대법원_1998-12-08_98두13508.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기존 단독주택을 헐고 다가구주택을 신축한 경우 '다른 주택 취득'으로 일시적 2주택 특례(시행령 제155조 제1항)가 적용되는지",
+    "transfer_date": "1996-02-28",
+    "acquisition_date": "1989-11-01",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": "일시적 2주택 특례(시행령 제155조 제1항): 기존 주택을 헐고 신축한 것은 별개 주택 취득이 아니므로 적용 안 됨",
+    "special_rule_applies": false,
+    "special_rule_period_note": "다른 주택 취득일부터 1년 이내 종전 주택 양도; 신축 사용검사(1996.2.6.)일을 취득일로 볼 수 없음",
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "단독주택(1976 취득)을 헐고 다가구주택 신축(1996.2.6. 사용검사), 아파트(1989 취득)를 1996.2.28. 양도. 신축은 기존 주택과 별개 주택 취득이 아니어서 일시적 2주택에 해당하지 않으므로 비과세 부정한 원심 정당.",
+    "legal_rules": [
+     "시행령 제155조 제1항은 1주택 1세대가 종전 주택 양도 전 다른 주택을 취득해 일시적 2주택이 된 경우 다른 주택 취득일부터 1년 내 종전 주택을 양도하면 1세대1주택으로 보는 취지이다.",
+     "기존 주택을 헐고 새 주택을 신축한 것은 기존 주택과 별개의 주택을 취득한 것으로 보지 않는다."
+    ]
+   }
+  ],
+  "quote": "기존의 주택을 헐고 그 곳에 새 주택을 신축하였다 하더라도 기존의 주택과 별개의 주택을 취득한 것으로 볼 것은 아니므로, 이를 두고 '국내에 1주택을 소유한 1세대가 그 주택을 양도하기 전에 다른 주택을 취득함으로써 일시적으로 2주택이 된 경우'에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "98두19155",
+  "date": "1999-11-12",
+  "file": "대법원_1999-11-12_98두19155.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "미등기 상태로 아들에게 증여한 다른 주택이 양도 당시 원고 소유인지(증여 취득시기=등기일) 및 1세대1주택 해당 여부",
+    "transfer_date": "1993-11-05",
+    "acquisition_date": null,
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": "3년 이상 거주, 다만 보유기간 5년 이상이면 거주기간 제한 없음(구 시행령 제15조 제1항)",
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": "원심은 미등기 건물이 1984.12.5. 아들에게 사실상 증여되었다고 보았으나, 대법원은 등기를 요하는 재산 증여의 취득·양도시기는 등기일이므로 등기 없는 이상 원고 소유로 봄",
+    "holding_exempt": "taxable",
+    "holding_note": "원심은 다른 주택이 아들에게 증여되어 양도 당시 원고 유일 주택이라고 보아 비과세를 인정했으나, 대법원은 증여 등기가 없으므로 여전히 원고 소유라며 원심 피고 패소부분 파기환송(법리오해). 주택 수 2는 판결 취지상 추론.",
+    "legal_rules": [
+     "양도차익 계산상 취득·양도시기 규정(구 시행령 제53조 제1항 제5호)은 1세대1주택 해당 여부 판단 시 다른 주택의 양도·취득시기 결정에도 적용된다.",
+     "등기를 요하는 재산의 증여에서 '증여를 받는 날'은 등기일이다."
+    ]
+   }
+  ],
+  "quote": "1세대가 소유한 2주택 중 1주택의 양도가 1세대 1주택에 해당하는 여부를 판단함에 있어 나머지 1주택이 그 이전에 먼저 양도되었다고 주장할 경우의 그 주택의 양도 또는 취득시기를 … 위 규정에 따라 … 그대로 적용되는 것으로 봄이 상당하다 할 것인바, 위 시행령 규정의 '증여를 받는 날'은 권리의 이전에 등기를 요하는 재산의 증여에 있어서는 그 등기일을 말한다."
+ },
+ {
+  "case": "2005구합4436",
+  "date": "2007-05-23",
+  "file": "대구지방법원_2007-05-23_2005구합4436.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것)",
+   "law_promulgation_no": "7837",
+   "decree_explicit": "구 소득세법 시행령(2002. 10. 1. 대통령령 제17751호로 개정되기 전의 것); 구 소득세법 시행령(2003. 12. 30. 대통령령 제18173호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17751"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축 사업계획승인일 현재 다른 주택(대덕맨션)을 보유했으나 분양권 양도 전 처분한 조합원의 분양권 양도가 1세대1주택 의제 특례(구 시행령 제155조 제16항)에 해당하는지",
+    "transfer_date": "2003-07-29",
+    "acquisition_date": "1990-12-15",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 0,
+    "house_judgment": "house",
+    "house_judgment_note": "분양권은 주택이 아니나 특례로 1세대1주택으로 의제",
+    "holding_years": 12.2,
+    "holding_requirement_years": 3,
+    "residence_years": null,
+    "residence_requirement": "2002.10.1. 개정 시행령의 1년 거주요건은 부칙 제3조 제1항(시행 후 1년 내 양도 시 종전 규정)에 따라 부적용",
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 600000000,
+    "special_rule": "재건축조합원 분양권 양도 특례(구 시행령 제155조 제16항): 사업계획승인일 현재 기존주택 3년 이상 보유 + 양도일 현재 다른 주택 없음 → 적용",
+    "special_rule_applies": true,
+    "special_rule_period_note": "사업계획승인일(2003.3.11.) 현재 기존주택 보유 3년 이상 충족; 대덕맨션은 2003.7.1. 양도하여 분양권 양도일 현재 다른 주택 없음",
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "피고는 사업계획승인일 현재 1세대 2주택이었으므로 특례 부적용이라 했으나, 법원은 조합원 자격 제한은 기존주택 3년 보유요건을 뜻할 뿐 그 당시 1주택일 것을 요하지 않는다고 보아 처분 취소(원고 승소). houses_owned_at_transfer=0은 분양권 외 주택 없음 의미.",
+    "legal_rules": [
+     "과세요건·면세요건 해당 여부는 양도 당시를 기준으로 판정한다.",
+     "구 시행령 제155조 제16항 특례는 ① 사업계획승인일 현재 기존주택 보유기간 3년 이상, ② 양도일 현재 다른 주택 없음을 충족하면 되고, 사업계획승인일 현재 다른 주택이 없어야 하는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "조합원이 분양권을 양도함에 있어 위 특례가 적용되기 위해서는 첫째, 사업계획승인일 현재 기존주택의 보유기간이 3년 이상일 것, 둘째 양도일 현재 다른 주택이 없을 것의 요건을 충족하면 되고, 사업계획승인일 현재 분양권 이외에 다른 주택이 없어야 하는 것은 아니다."
+ },
+ {
+  "case": "2010누40535",
+  "date": "2011-05-18",
+  "file": "서울고등법원_2011-05-18_2010누40535.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것)",
+   "law_promulgation_no": "6781",
+   "decree_explicit": "구 소득세법 시행령(2002. 10. 1. 대통령령 제17751호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17751"
+  },
+  "is_house_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신축주택 분양계약자 사망 후 수분양권을 상속한 배우자의 주택 양도가 조특법 제99조의3 감면대상인지(1세대1주택 비과세 자체는 쟁점 아님)",
+    "transfer_date": "2006-12-28",
+    "acquisition_date": "2004-12-15",
+    "household": {
+     "single_household": true,
+     "household_note": "원고는 피상속인의 배우자로서 소득세법상 1세대1주택 비과세 규정 적용 시 피상속인과 함께 1세대를 구성(다툼 없음)",
+     "has_spouse": true,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 568000000,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "other",
+    "holding_note": "쟁점은 구 조세특례제한법 제99조의3 제1항 제1호 신축주택 감면 적용 여부. 법원은 상속에 의한 포괄승계와 배우자로서 1세대 구성을 근거로 감면대상이라 보아 경정청구 거부처분 취소(제1심 취소).",
+    "legal_rules": [
+     "구 조특법 제99조의3 제2항은 1세대1주택 비과세 규정 적용 시 감면 신축주택을 거주자 소유주택으로 보지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2003구단8961",
+  "date": "2004-09-17",
+  "file": "서울행정법원_2004-09-17_2003구단8961.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 소득세법시행령(2002. 3. 30. 대통령령 제17555호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17555"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "나중에 취득한 주택을 철거·신축한 경우 일시적 2주택 특례 기간을 신축 사용검사일부터 기산할 수 있는지",
+    "transfer_date": "2002-11-27",
+    "acquisition_date": "1990-07-07",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 268509420,
+    "special_rule": "일시적 2주택 특례(구 시행령 제155조 제1항, 2002.3.30. 개정 전 2년·부칙 제3항 경과조치): 철거 전 주택(1999.7.14. 경매 취득)과 신축 주택은 별개 주택이 아니어서 다른 주택 취득일부터 2년 경과 → 부적용",
+    "special_rule_applies": false,
+    "special_rule_period_note": "다른 주택 취득일 1999.7.14.부터 약 3년 4개월 후 양도; 신축 사용검사일(2001.1.18.)로 기산 불가",
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원고는 신축 사용검사 후 2년 내 양도했다고 주장했으나, 법원은 98두13508을 따라 철거 후 신축은 별개 주택 취득이 아니고 특례 요건은 엄격해석해야 하며 국세청 기본통칙은 구속력이 없다며 청구기각.",
+    "legal_rules": [
+     "기존 주택을 헐고 새 주택을 신축하였다 하더라도 기존 주택과 별개의 주택을 취득한 것으로 볼 것은 아니다.",
+     "일시적 2주택 특례는 예외 규정이므로 요건을 엄격하게 해석해야 한다.",
+     "국세청 기본통칙은 법원이나 국민에 대한 법적 구속력이 없다."
+    ]
+   }
+  ],
+  "quote": "기존의 단독주택을 헐고 그 곳에 새 주택(근린생활시설 포함)을 신축하였다 하더라도 기존의 주택과 별개의 주택을 취득한 것으로 볼 것은 아니므로, 이를 두고 1세대 1주택의 양도로서 양도소득세 비과세 요건에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "2004구단5150",
+  "date": "2005-10-04",
+  "file": "서울행정법원_2005-10-04_2004구단5150.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것)",
+   "law_promulgation_no": "7837",
+   "decree_explicit": "구 소득세법 시행령(2003. 6. 30. 대통령령 제18044호로 개정되기 전의 것)",
+   "decree_promulgation_no": "18044"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축 사업계획승인 후 멸실 전 재건축아파트(분양권으로 변환)를 보유한 채 다른 아파트를 양도한 경우 1주택 보유로 보아 비과세되는지",
+    "transfer_date": "2003-06-18",
+    "acquisition_date": "1998-01-14",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "house",
+    "house_judgment_note": "양도 아파트는 주택. 재건축아파트는 사업계획승인(2003.2.8.)으로 부동산을 취득할 수 있는 권리(분양권)로 변환되어 건물 미멸실·임차인 거주 중이어도 주택 수에 산입하지 않음; 또한 제155조 제16항은 분양권 양도 시에만 주택 간주",
+    "holding_years": 5.4,
+    "holding_requirement_years": 3,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 500000000,
+    "special_rule": "구 시행령 제155조 제16항(분양권 주택 간주): 분양권을 양도하는 경우에만 적용되고 분양권 보유 중 다른 주택 양도 시 분양권을 주택으로 간주하지 않음",
+    "special_rule_applies": false,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "피고는 멸실 전 재건축아파트를 주택으로 보아 2주택이라 했으나, 법원은 사업계획승인 시 분양권으로 변환되어 원고는 분양권 1개와 주택 1채를 보유한 것이고 양도 아파트 3년 보유요건을 갖췄으므로 비과세라며 처분 취소. (판결 (4)의 양도일 '2003. 2. 8.'은 오기로 보이며 처분 경위상 2003.6.18.)",
+    "legal_rules": [
+     "재건축조합원의 분양권은 부동산을 취득할 수 있는 권리이며 그 취득시기는 재건축 사업계획승인 시이다.",
+     "구 시행령 제155조 제16항은 분양권을 양도하는 경우에만 분양권을 주택으로 간주하며, 분양권 보유 중 다른 주택 양도 시 분양권을 주택으로 볼 수 없다.",
+     "사업계획승인 후에는 건물 멸실 전이라도 분양권만 보유한 것으로 본다."
+    ]
+   }
+  ],
+  "quote": "재건축아파트에 대한 사업계획승인이 이루어진 이후 재건축아파트 건물이 멸실되지 아니한 상태에서 다른 주택을 양도한 경우, 다른 주택의 양도소득에 대하여 1세대 1주택의 양도소득을 비과세소득으로 규정한 구 소득세법 시행령 제154조 제1항을 적용할 수 있다."
+ },
+ {
+  "case": "2007구단8273",
+  "date": "2007-12-05",
+  "file": "서울행정법원_2007-12-05_2007구단8273.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "퇴거 후 전기·수도·가스 철거되어 1년 이상 방치된 재건축 대상 아파트(관리처분계획인가 전)가 주택 수에 포함되는지",
+    "transfer_date": "2006-03-20",
+    "acquisition_date": "2001-08-13",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "not_house",
+    "house_judgment_note": "재건축아파트는 2005.3.경 퇴거 후 전기·수도·도시가스 철거 및 철거준비 상태 1년 이상 지속 → 멸실등기 없어도 주택 아님; 관리처분계획인가 전이므로 조합원입주권(소득세법 제89조 제2항)도 아님",
+    "holding_years": 4.6,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "피고는 멸실등기 전이므로 재건축아파트를 주택으로 보아 경정청구를 거부했으나, 법원은 주택은 사실상 상시 주거용 건물을 뜻하며 주거용 중요 시설이 제거된 상태가 계속되면 주택이 아니라며 1세대1주택 비과세 인정, 거부처분 취소.",
+    "legal_rules": [
+     "주택은 공부상 용도·허가·등기와 관계없이 사실상 상시 주거용으로 사용되는 건물로서 실제 입주·생활할 수 있는 구조와 시설을 갖춘 것을 말한다.",
+     "기존 주택이라도 더 이상 주거용으로 사용하지 않을 의사로 중요한 구조·시설이 제거되고 그 상태가 계속되면 공부상 멸실 여부와 관계없이 주택이 아니다.",
+     "관리처분계획인가 전에는 조합원입주권으로 주택 수에 포함되지 않는다."
+    ]
+   }
+  ],
+  "quote": "기존 주택이 공부상 멸실된 것으로 등재되었는지 여부와 관계없이 물리적으로 완전히 철거된 경우는 물론 아직 철거 완료되지 않았다고 하더라도 당해 건물을 더 이상 주거용으로 사용하지 않을 의사에 기하여 주거용으로 사용함에 있어 중요한 구조부분 또는 시설이 제거되고 그러한 상태가 계속적으로 유지되는 경우에는 더 이상 주택이라고 할 수 없다."
+ },
+ {
+  "case": "2007구단10689",
+  "date": "2008-06-03",
+  "file": "서울행정법원_2008-06-03_2007구단10689.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것)",
+   "law_promulgation_no": "6781",
+   "decree_explicit": "구 소득세법 시행령(2002. 10. 1. 대통령령 제17751호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17751"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "지하실 창고 부분을 주택 연면적에 포함하여 264㎡ 이상 고급주택에 해당하는지(1세대1주택 비과세 배제)",
+    "transfer_date": "2002-12-30",
+    "acquisition_date": "2002-04-09",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": "house",
+    "house_judgment_note": "지하 창고 14.16㎡(양도 직전 공부상 용도를 창고로 변경)는 신발장·운동기구 보관 등 주택 효용을 위한 부대시설로 주거전용 지하실 부분 → 연면적 268.17㎡에 포함",
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": true,
+    "high_value_note": "구 시행령 제156조 제1호 (가)목: 단독주택 연면적 264㎡ 이상 + 기준시가 4,000만원 이상 + 실지거래가액 6억원 초과. 연면적 268.17㎡, 양도가 10억 3,000만원",
+    "transfer_price": 1030000000,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "법원은 창고 부분이 하나의 주거용 생활단위에 제공된 부대시설이므로 연면적에 포함되어 고급주택에 해당한다며 본세 부분 청구는 기각. 다만 국세청 예규·법령심사위 의결 및 과세전적부심 비과세결정 등 견해 대립이 있어 가산세는 정당한 사유로 취소(일부 인용). 남편으로부터 증여받은 주택.",
+    "legal_rules": [
+     "고급주택 요건인 주택 연면적 264㎡ 이상은 하나의 주거용 생활단위에 제공된 건물 연면적을 뜻하며 건물 전체의 경제적 용법에 따라 합목적적으로 가린다.",
+     "창고·차고가 구조상 독립되어 있어도 주택 효용과 편익을 위한 부대시설로서 하나의 주거용 생활단위로 제공되면 연면적에 포함한다.",
+     "주거전용 지하실 부분 해당 여부도 주거용 생활단위 부대시설인지 다른 용도인지에 따라 가린다."
+    ]
+   }
+  ],
+  "quote": "주택의 창고, 차고로 사용되는 부분이 구조상 독립되어 있고 외형상 독립한 거래의 대상이 될 수 있다고 하더라도 주택의 효용과 편익을 위한 부대시설로서 하나의 주거용 생활단위로 제공된다면 이는 주거용 건물의 일부로 보아 그 면적을 위 주택의 연면적에 포함해야 하며"
+ },
+ {
+  "case": "2009구합23983",
+  "date": "2009-11-19",
+  "file": "서울행정법원_2009-11-19_2009구합23983.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null
+  },
+  "is_house_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사실혼 배우자에게 아파트 지분을 명의신탁한 것이 1세대 2주택으로 1세대1주택 비과세를 받지 못하게 되는 양도소득세 포탈 목적인지(부동산실명법 과징금 감경 여부)",
+    "transfer_date": null,
+    "acquisition_date": null,
+    "household": {
+     "single_household": null,
+     "household_note": "사실혼 배우자는 부동산실명법 제8조 제2호의 '배우자'에 포함되지 않음",
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": "원고가 아파트 1/2 지분을 사실혼 배우자 명의로 신탁; 명의신탁 당시 원고는 인천 주택과 속초 아파트 1/10 지분 보유 → 추가 소유 시 1세대 2주택이 되어 비과세 불가하게 되는 세액 포탈 목적 인정",
+    "holding_exempt": "other",
+    "holding_note": "쟁점은 부동산실명법 과징금. 법원은 1세대1주택 비과세(소득세법 제89조 제1항 제3호) 상실을 피하려는 조세포탈 목적이 있었다고 보아 감경하지 않은 과징금 처분이 적법하다며 청구기각.",
+    "legal_rules": [
+     "부동산실명법 제8조 제2호의 배우자에는 사실혼 배우자가 포함되지 않는다.",
+     "조세포탈 목적이 아니라는 감경사유는 주장자가 입증해야 하고, 임의적 감경규정이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007구합3771",
+  "date": "2007-11-28",
+  "file": "수원지방법원_2007-11-28_2007구합3771.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것)",
+   "law_promulgation_no": "6781",
+   "decree_explicit": "구 소득세법 시행령(2002. 10. 1. 대통령령 제17751호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17751"
+  },
+  "is_house_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주상복합 공동주택의 외벽 내부 발코니 면적을 전용면적에 포함하여 고급주택(전용 165㎡ 이상·6억 초과)으로 보아 조특법 제99조 신축주택 감면을 배제할 수 있는지",
+    "transfer_date": "2005-01-24",
+    "acquisition_date": "2002-12-12",
+    "household": {
+     "single_household": null,
+     "household_note": "원고와 배우자 각 1/2 공유",
+     "has_spouse": true,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": "house",
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": false,
+    "high_value_note": "고급주택 기준(구 시행령 제156조 제2호): 공동주택 전용면적 165㎡ 이상 + 실지거래가 6억원 초과. 공부상 전용면적 164.97㎡, 발코니 31.53㎡는 국세행정 관행상 전용면적 불산입 → 고급주택 아님",
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "other",
+    "holding_note": "쟁점은 구 조특법 제99조 제1항 신축주택 양도소득세 감면(고급주택 제외) 적용 여부로 1세대1주택 비과세 자체가 아님. 법원은 발코니 면적을 전용면적에 넣는 것은 국세기본법 제18조 제3항의 관행에 반한다며 처분 취소. 고급주택 판단 기준은 1세대1주택 비과세의 고가주택 판단과 동일 규정(시행령 제156조).",
+    "legal_rules": [
+     "고급주택 판단 시 공동주택 전용면적에 발코니 면적은 포함하지 않으며, 주상복합건축물의 외벽 내부 발코니도 일반아파트와 달리 볼 이유가 없다.",
+     "일반적으로 납세자에게 받아들여진 국세행정 관행에 반하는 새로운 해석으로 소급 과세할 수 없다(국세기본법 제18조 제3항)."
+    ]
+   }
+  ],
+  "quote": "양도소득세 감면대상에서 제외되는 고급주택에 해당하는지 여부를 판단함에 있어 일반아파트와 달리 주상복합건축물의 건물 외벽 내부에 있는 발코니 면적을 전용면적에 포함시킬 수 없다."
+ },
+ {
+  "case": "95누10112",
+  "date": "1996-04-09",
+  "file": "대법원_1996-04-09_95누10112.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주택 신축용 대지만 취득한 상태에서 근무상 형편으로 세대전원이 주거이전한 것이 거주기간 제한 예외인 '부득이한 사유'(구 시행규칙 6조 4항 1호)에 해당하는지",
+    "transfer_date": null,
+    "acquisition_date": null,
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": "3년 이상 거주(구 시행령 15조 1항), 부득이한 사유 시 거주기간 제한 배제",
+    "holding_exception": "근무상 형편으로 세대전원이 다른 시로 퇴거: 주택 신축 도중 이전은 부득이한 사유이나, 대지만 분양받은 상태에서 이전한 뒤 주택을 신축한 경우는 아님",
+    "holding_exception_applies": false,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원고는 대구 대지를 분양받은 상태에서 근무 형편상 세대전원이 서울로 이전한 후 주택을 신축·취득하여 양도하였다. 대법원은 대지만 취득한 단계의 주거이전은 부득이한 사유가 아니라며 비과세를 인정한 원심을 법리오해로 파기환송하였다(파기환송).",
+    "legal_rules": [
+     "주택을 신축하는 도중에 근무 등 형편으로 주거이전을 하게 된 경우에는 구 시행규칙 6조 4항의 부득이한 사유가 있으나, 장차 주택을 신축하기 위하여 대지만을 취득한 상태에서 주거이전한 경우는 부득이한 사유가 아니다."
+    ]
+   }
+  ],
+  "quote": "주택을 신축하는 도중에 근무 등 형편으로 주거이전을 하게 된 경우에는 … 부득이한 사유가 있다고 할 수 있을 것이나 장차 주택을 신축하기 위하여 대지만을 취득한 상태에서 근무 등 형편으로 주거이전을 하게 된 경우까지 위 규정에 의한 부득이한 사유가 있다고 할 수는 없다."
+ },
+ {
+  "case": "96누16254",
+  "date": "1997-04-25",
+  "file": "대법원_1997-04-25_96누16254.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고급주택(연면적 264㎡ 이상) 해당 여부: 독립 창고 및 주택·점포 공용 부대시설 면적의 주택 연면적 산입",
+    "transfer_date": null,
+    "acquisition_date": null,
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": "house",
+    "house_judgment_note": "창고 1동과 3층 창고는 주택·점포 공용 부대시설로서 면적비율로 안분하여 주택면적에 산입, 낡아 사용불능이라도 마찬가지",
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": true,
+    "high_value_note": "양도가액 기준 고가주택이 아니라 구 시행령 15조 5항 1호 (가)목의 고급주택(주택 연면적 264㎡ 이상) 해당 판단. 안분 산입 결과 264㎡ 이상이 되어 고급주택으로 비과세 제외",
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원심은 공용 부대시설 면적을 안분 산입하여 주택 연면적이 264㎡ 이상이므로 고급주택이라고 보았고, 대법원은 이를 정당하다고 하여 원고들의 상고를 기각하였다. 고급주택은 1세대1주택 비과세 대상에서 제외된다.",
+    "legal_rules": [
+     "고급주택 요건인 '주택의 연면적 264㎡ 이상'은 하나의 주거용 생활단위에 제공된 건물의 연면적을 뜻하고, 구조상 독립된 창고라도 본건물인 주택의 효용과 편익을 위한 부대시설로서 하나의 주거용 생활단위로 제공되면 주택 연면적에 포함된다.",
+     "주택과 다른 목적 건물의 공용 부대시설은 주택 부분과 다른 목적 부분의 면적비율로 안분하여 주택 면적에 상응하는 부분을 주택 면적에 산입한다."
+    ]
+   }
+  ],
+  "quote": "'주택의 연면적이 264㎡ 이상'이라고 함은 하나의 주거용 생활단위에 제공된 건물의 연면적이 264㎡ 이상임을 뜻하는 것으로서 … 본건물인 주택의 효용과 편익을 위한 부대시설로서 하나의 주거용 생활단위로 제공된다면 … 주택의 연면적에 포함되어 계산되어야 한다."
+ },
+ {
+  "case": "96누12559",
+  "date": "1997-06-13",
+  "file": "대법원_1997-06-13_96누12559.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1993. 12. 31. 법률 제4661호로 개정되기 전의 것)",
+   "law_promulgation_no": "4661",
+   "decree_explicit": "구 소득세법시행령(1992. 12. 31. 대통령령 제13802호로 개정되기 전의 것)",
+   "decree_promulgation_no": "13802"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득 당시 지방근무로 입주하지 못한 아파트를, 이후 서울 전근 뒤 장기해외연수 확정으로 거주 없이 양도한 경우 '부득이한 사유'(구 시행규칙 6조 4항 1호) 해당 여부",
+    "transfer_date": "1992-12-29",
+    "acquisition_date": "1988-09-29",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": 4.25,
+    "holding_requirement_years": null,
+    "residence_years": 0,
+    "residence_requirement": "3년 이상 거주(구 시행령 15조 1항 3호), 부득이한 사유 시 배제",
+    "holding_exception": "장기해외파견연수 대상자 확정이라는 새로운 근무상 사유 발생(취득 중 발생한 사유도 포함, 거주사실 불요)",
+    "holding_exception_applies": true,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "원심은 취득 당시 이미 지방근무로 입주하지 못할 사정을 예상했으므로 부득이한 사유가 없다고 보았다. 대법원은 취득 이후 거주하지 않던 중 해외근무라는 부득이한 사유가 새로 발생하면 거주 여부를 묻지 않고 비과세된다며 원심을 파기환송하였다(파기환송).",
+    "legal_rules": [
+     "구 시행규칙 6조 4항 1호의 부득이한 사유는 주택 취득 후뿐 아니라 매수계약 후 취득 완료 전까지의 기간 중에 발생한 경우도 포함한다.",
+     "주택 취득 후 소유자나 가족이 거주하지 않던 중 부득이한 사유가 새로 발생한 경우에는 거주사실 여부나 그때까지 거주하지 못한 데 부득이한 사유가 있는지를 묻지 아니하고 비과세대상이 된다."
+    ]
+   }
+  ],
+  "quote": "부득이한 사유는 그것이 당해 주택의 취득 후에 발생한 경우뿐만 아니라 그 주택을 취득하고 있는 중에 … 발생한 경우도 포함하고, 또한 주택을 취득한 이후 그 소유자나 가족이 그 곳에서 거주하지 아니하고 있던 중에 위 규칙 소정의 부득이한 사유가 새로이 발생한 경우에는 … 비과세대상이 된다."
+ },
+ {
+  "case": "97누4746",
+  "date": "1997-08-26",
+  "file": "대법원_1997-08-26_97누4746.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비과세 대상 구 주택을 헐고 다가구(겸용)주택을 신축하여 일부만 거주·나머지 임대 후 양도한 경우 부수토지 비과세 범위",
+    "transfer_date": "1994-07-02",
+    "acquisition_date": "1986-12-22",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": "house",
+    "house_judgment_note": "신 주택 중 원고가 거주한 1층 부분만 주거 부분으로 보고, 2층·지층 임대 부분과 함께 구 시행령 15조 3항의 겸용주택으로 봄(거주 면적이 나머지보다 작음)",
+    "holding_years": 7.5,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": "대지 96㎡ 중 거주면적 비율(56.84/166.71)에 상응하는 32.73㎡만 부수토지로 비과세, 나머지 63.27㎡는 과세. 구 주택 시절 부수토지였다는 사유만으로 전부 비과세되지 않음",
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원심은 구 주택 보유 중 이미 대지 전부가 1세대1주택 부수토지였으므로 신 주택 면적과 관계없이 전부 비과세라고 보았다. 대법원은 신 주택이 겸용주택이고 거주 부분이 더 작으면 나머지 비율 상당 대지는 과세대상이라며 원심을 파기환송하였다(파기환송). 과세 판단은 다툼된 대지 63.27㎡ 부분에 관한 것이다.",
+    "legal_rules": [
+     "종전 주택을 철거하고 신축한 건물이 주택이 아니면 1세대1주택 범위에서 제외된다.",
+     "신축 건물이 주택이라도 겸용주택에 해당하면 겸용주택 조항에 따라 비과세 요건을 갖추지 않는 한, 종전 주택이 비과세 대상이었다는 사유만으로 새 겸용주택 전부가 비과세되지 않는다."
+    ]
+   }
+  ],
+  "quote": "종전의 주택이 1세대 1주택 비과세 대상이었다는 사유만으로는 곧바로 새로운 겸용주택 전부가 비과세 대상이 되는 것으로 취급할 수는 없다."
+ },
+ {
+  "case": "97누16404",
+  "date": "1997-12-26",
+  "file": "대법원_1997-12-26_97누16404.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "일시적 2주택 특례(구 시행규칙 6조 1항, 1년 내 양도) 판정 시 취득·양도시기에 구 시행령 53조 1항 2호(대금청산 전 등기 시 등기접수일) 의제 적용 여부",
+    "transfer_date": "1992-10-22",
+    "acquisition_date": "1987-12-17",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": "일시적 2주택 특례(구 시행규칙 6조 1항, 다른 주택 취득일부터 1년 내 종전주택 양도): 부적용",
+    "special_rule_applies": false,
+    "special_rule_period_note": "등기접수일 기준 다른 주택 취득 1991-06-29, 종전주택 양도 1992-10-22로 약 1년 4개월 경과하여 1년 기간 도과",
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원심은 등기접수일을 취득·양도시기로 보아 1년 기간을 넘겼다며 특례 적용을 부정했고, 대법원은 취득시기 의제규정이 1세대1주택 판정에도 적용된다며 상고를 기각하였다.",
+    "legal_rules": [
+     "구 소득세법 27조, 구 시행령 53조 1항 2호의 자산 취득·양도시기 의제규정은 1세대1주택(일시적 2주택) 해당 여부를 가리기 위한 종전주택 양도시기와 다른 주택 취득시기 결정에도 그대로 적용된다."
+    ]
+   }
+  ],
+  "quote": "자산의 양도 또는 취득시기에 관한 의제규정이기는 하나, 같은법시행규칙 … 제6조 제1항에 의한 1세대 1주택에 해당하는지 여부를 가리기 위하여 종전주택의 양도시기와 다른 주택의 취득시기를 결정함에 있어서도 그대로 적용되는 의제규정이다."
+ },
+ {
+  "case": "97누13856",
+  "date": "1998-04-14",
+  "file": "대법원_1998-04-14_97누13856.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1세대1주택 부수토지가 토지구획정리로 환지된 경우 증평면적도 부수토지로서 비과세되는지 및 초과분 취득시기",
+    "transfer_date": "1990-12-17",
+    "acquisition_date": "1978-12-22",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": 12.0,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": "환지 202.6㎡(권리면적 109.7㎡, 증평면적 92.9㎡) 전체를 1세대1주택 부수토지로 보아 구 시행령 15조 9항 면적 범위 내에서 비과세; 범위 초과분의 취득시기는 환지 전 종전 토지 취득일",
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "원심은 권리면적만 부수토지로 비과세하고 증평면적은 환지처분 공고 다음날 취득한 별개 토지로 과세한 처분을 적법하다고 보았다. 대법원은 환지 전체가 종전 토지로 간주되므로 권리·증평면적을 구분할 수 없다며 비과세 범위 심리미진으로 파기환송하였다(파기환송(심리미진)). 비과세는 시행령 15조 9항 면적 한도 내에서만이다.",
+    "legal_rules": [
+     "환지는 환지처분 공고 익일부터 종전 토지로 보므로 환지의 양도에 관하여 과세대상 여부와 취득시기를 권리면적과 증평면적으로 구분할 수 없다.",
+     "1세대1주택 부수토지가 환지된 경우 그 양도는 권리면적과 증평면적을 모두 포함하여 부수토지의 양도로서 시행령 15조 9항의 면적 범위 내에서 비과세되고, 초과 부분의 취득시기는 환지 전 종전 토지의 취득일이다."
+    ]
+   }
+  ],
+  "quote": "양도소득세 비과세 대상인 1세대 1주택의 부수토지로서 소유하고 있던 종전 토지가 토지구획정리사업의 시행으로 환지되었다면 이러한 토지의 양도는 그 권리면적과 증평면적을 모두 포함하여 1세대 1주택에 부수되는 토지의 양도로서 … 면적의 범위 내에서는 비과세되어야 하고"
+ },
+ {
+  "case": "97누13306",
+  "date": "1998-07-10",
+  "file": "대법원_1998-07-10_97누13306.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공동상속주택 소유자 판정 규정(구 시행령 15조 14항)이 공동상속주택 자체를 양도하는 경우에도 적용되는지 및 소유자로 보지 않는 상속인의 비과세 여부",
+    "transfer_date": "1994-12-23",
+    "acquisition_date": "1984-04-04",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": "공동상속주택 소유자 판정 특례(구 시행령 15조 14항: 최대지분 동일 시 거주자→호주승계인→최연장자 순): 적용. 지분 각 1/3, 거주자인 모(소외 1)를 소유자로 보아 원고는 소유자 아님",
+    "special_rule_applies": true,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "원고는 부친 사망으로 모·동생과 주택을 각 1/3 공동상속한 후 다른 주택을 취득하고 공동상속주택을 함께 매도하였다. 원심은 거주자인 모만을 소유자로 보아 원고의 1세대 2주택을 전제한 처분을 취소했고, 대법원은 당시 15조 14항은 공동상속주택 자체 양도에도 적용되며 일시적 2주택 요건을 따로 갖출 필요도 없다며 피고 상고를 기각하였다.",
+    "legal_rules": [
+     "구 시행령(1995. 12. 30. 개정 전) 15조 14항은 적용대상을 공동상속주택 외의 다른 주택 양도로 한정하지 않으므로 조세법규 엄격해석상 공동상속주택을 양도하는 경우에도 적용된다.",
+     "공동상속주택의 소유자로 보지 아니하는 상속인에게는 일시적 1세대 2주택 비과세요건을 별도로 요구하지 않는다."
+    ]
+   }
+  ],
+  "quote": "위 시행령 규정은 … 그 적용대상을 공동상속주택 외의 다른 주택을 양도하는 경우로 한정하고 있지 아니하므로 조세법규의 엄격해석 원칙상 공동상속주택 외의 다른 주택을 양도하는 경우는 물론 공동상속주택을 양도하는 경우에도 적용된다."
+ },
+ {
+  "case": "98두7404",
+  "date": "1998-07-14",
+  "file": "대법원_1998-07-14_98두7404.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "별개 세대이던 모가 주택을 상속받은 뒤 아들이 상속주택으로 이사해 1세대를 이룬 후 종전 주택을 양도한 경우 상속주택 특례(구 시행령 15조 6항) 적용 여부",
+    "transfer_date": "1993-03-12",
+    "acquisition_date": null,
+    "household": {
+     "single_household": true,
+     "household_note": "원고가 1989-04-29 모의 상속주택으로 주거를 옮겨 모와 1세대를 이룸. 상속 당시(1989-02-05)에는 별개 세대",
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": "상속주택 특례(구 시행령 15조 6항: 1세대1주택자가 상속으로 주택을 취득한 경우 먼저 양도하는 주택을 1세대1주택으로 봄): 부적용",
+    "special_rule_applies": false,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "모는 원고와 별개 세대일 때 주택을 상속받았고, 원고가 이후 합가하여 1세대가 된 다음 자기 주택을 양도하였다. 원심과 대법원은 1세대를 구성하던 자들이 상속으로 주택을 취득한 것이 아니므로 상속주택 특례가 적용되지 않는다고 보았다(상고기각).",
+    "legal_rules": [
+     "별개 세대이던 자가 상속받은 주택에 다른 자가 이사하여 1세대를 이룬 뒤 종전 주택을 양도한 경우, 1세대를 구성하던 자들이 상속으로 주택을 취득한 것이 아니어서 상속주택 특례로 비과세되지 않는다."
+    ]
+   }
+  ],
+  "quote": "별개의 세대를 구성하고 있던 어머니와 아들 중 어머니가 협의분할에 의하여 주택을 상속받고 … 아들이 상속주택으로 주거를 옮겨 어머니와 1세대를 이룬 다음 아들이 종전 주택을 매도하였다면, 이는 1세대를 구성하고 있던 자들이 상속에 의하여 주택을 취득한 것이 아니어서 … 비과세 된다고 볼 수 없다."
+ },
+ {
+  "case": "98두17463",
+  "date": "1999-02-23",
+  "file": "대법원_1999-02-23_98두17463.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부부관계가 실질적으로 파탄된 경우 '배우자가 사망하거나 이혼한 경우'(구 시행령 15조 2항 2호)로 보아 부부 일방만으로 1세대를 구성할 수 있는지",
+    "transfer_date": null,
+    "acquisition_date": null,
+    "household": {
+     "single_household": false,
+     "household_note": "원고 단독의 1세대 구성 불인정: 법률상 배우자는 동거·생계 여부를 묻지 않고 거주자와 1세대를 구성하며, 사실상 이혼 상태는 15조 2항 2호의 이혼이 아님",
+     "has_spouse": true,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원심은 15조 2항 2호의 이혼은 법률상 이혼에 한한다며 1세대1주택 주장을 배척했고, 대법원은 법률상 배우자가 있으면 부부관계가 파탄되었어도 배우자 없는 경우를 전제한 15조 2항은 적용되지 않는다며 상고를 기각하였다. 판결문에 주택 수 등 구체 사실은 나오지 않는다.",
+    "legal_rules": [
+     "1세대1주택 판단에서 거주자의 배우자는 사실상 동거하고 생계를 같이하는지 묻지 않고 배우자라는 사실만으로 거주자와 1세대를 구성한다.",
+     "양도 당시 법률상 배우자가 있으면 부부관계가 실질적으로 파탄되었더라도 배우자가 없는 경우를 전제로 한 구 시행령 15조 2항은 적용되지 않으므로 부부 일방만으로 1세대를 구성할 수 없다."
+    ]
+   }
+  ],
+  "quote": "주택의 양도 당시 법률상 배우자가 있다면 비록 그 부부관계가 실질적으로 파탄에 이르렀다고 하더라도, 세법 규정의 엄격해석의 원칙상 배우자가 없는 경우를 전제로 하는 … 제15조 제2항은 그 적용이 없다고 할 것이므로 그 부부의 일방만으로 여기서 말하는 1세대를 구성한다고 볼 수 없다."
+ },
+ {
+  "case": "98두3051",
+  "date": "1999-12-10",
+  "file": "대법원_1999-12-10_98두3051.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803",
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "14467"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재개발조합원이 주택 철거 후 잔존 부수토지와 조합원 지위를 관리처분계획인가 전에 양도한 경우 1세대1주택 비과세 여부",
+    "transfer_date": "1995-02-10",
+    "acquisition_date": "1988-09-30",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "house",
+    "house_judgment_note": "주택이 철거된 후 잔존 부수토지와 장차 건축시설을 분양받을 조합원 지위는 1세대1주택 및 그 부수토지로 간주됨(도시재개발법 49조의 환지 간주)",
+    "holding_years": 6.4,
+    "holding_requirement_years": 5,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "원고는 1988년 취득한 무허가 주택과 토지를 재개발조합에 제공하여 1991년 주택이 철거된 뒤 1995년 토지와 조합원 지위를 양도하였고 당시 다른 주택이 없었다. 원심은 보유기간 5년 이상 경과로 비과세라고 보았고, 대법원은 이를 정당하다며 피고 상고를 기각하였다.",
+    "legal_rules": [
+     "재개발조합원이 주택과 부수토지를 제공하고 관리처분계획에 따라 취득한 아파트분양권을 양도한 경우 그 분양권은 1세대1주택 및 부수토지로 간주된다.",
+     "관리처분계획인가 이전에 주택 철거 후 잔존 부수토지와 조합원 지위를 양도하는 경우에도 그 양도 대상은 1세대1주택 및 부수토지로 간주되고, 양도시까지 구 시행령 15조 1항 2호의 보유기간 요건을 갖추면 비과세된다."
+    ]
+   }
+  ],
+  "quote": "조합원으로서의 지위를 관리처분계획인가 이전에 양도하는 경우에도 그 양도의 대상은 … 1세대 1주택 및 그 부수토지로 간주된다 할 것이고, 그 양도시까지 같은법시행령 제15조 제1항 제2호 소정의 보유기간의 요건을 갖추면 그 양도는 1세대 1주택의 양도로서 양도소득세 비과세대상에 해당된다."
+ },
+ {
+  "case": "2007누19630",
+  "date": "2008-02-12",
+  "file": "서울고등법원_2008-02-12_2007누19630.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것)",
+   "law_promulgation_no": "7837",
+   "decree_explicit": null,
+   "decree_promulgation_no": null
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "아파트 외에 보유한 농장 내 주택(별장)이 1세대1주택 판정상 주택 수에 포함되는지(별장 비과세 관행)",
+    "transfer_date": "2004-10-29",
+    "acquisition_date": "1983-06-23",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "not_house",
+    "house_judgment_note": "계쟁 농장주택은 구조상 소득세법상 주택으로 볼 수 있으나, '지방세법상 별장은 주택으로 보지 않는다'는 예규에 따른 비과세 관행이 형성되어 있고, 상시 주거용이 아닌 휴양용 별장에 해당하므로 1세대1주택 판정에서 주택으로 보지 않음",
+    "holding_years": 21.3,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": "2년 이상 거주(판결문: '2년 이상 거주하면서 보유')",
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": true,
+    "high_value_note": "원고가 고가주택인 1세대1주택으로 신고(양도가액 8억 원). 판결문에 기준금액 명시 없음",
+    "transfer_price": 800000000,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "제1심은 별장도 소득세법상 주택이라며 청구를 기각했으나, 항소심은 별장을 주택으로 보지 않는 비과세 관행이 형성되어 있고 계쟁주택이 상시 주거용이 아닌 별장이라 보아 아파트 양도를 1세대1주택(고가주택) 양도로 인정하고 처분을 취소하였다(제1심 취소, 항소 인용).",
+    "legal_rules": [
+     "소득세법상 주택은 사실상 주거에 제공되는 건물인지로 판단하고, 일시적으로 다른 용도로 사용되더라도 주거기능이 유지·관리되어 언제든 주택으로 사용할 수 있으면 주택이다(대법원 2004두14960).",
+     "별장 해당 여부는 건축물의 사실상 현황에 의하고, 사용주체는 소유자에 한하지 않으며 임차인이라도 무방하다.",
+     "과세관청 예규·심판례상 별장은 1세대1주택 판정에서 주택으로 보지 않는다는 비과세 관행이 형성되어 있다면, 상시 주거용이 아닌 별장은 주택 수에서 제외된다."
+    ]
+   }
+  ],
+  "quote": "구 지방세법 제112조 제2항 제1호에 정한 ‘별장’에 해당하는 건물은 구 소득세법상의 ‘주택’으로 보지 않는다는 행정예규에 따른 비과세 관행이 형성되어 있고 위 농장주택은 상시 주거용으로 사용하는 건물이 아닌 ‘별장’에 해당하므로, 구 소득세법상 1세대 1주택의 양도에 해당한다고 한 사례."
+ },
+ {
+  "case": "2022누49221",
+  "date": "2022-12-13",
+  "file": "서울고등법원_2022-12-13_2022누49221.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2018. 12. 31. 법률 제16104호로 개정되기 전의 것)",
+   "law_promulgation_no": "16104",
+   "decree_explicit": "구 소득세법 시행령(2018. 2. 13. 대통령령 제28637호로 개정되기 전의 것)",
+   "decree_promulgation_no": "28637"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "배우자 소유 오피스텔 2채(임대)가 양도 당시 사실상 주거용으로 사용되어 주택 수에 포함되는지 및 그 증명책임",
+    "transfer_date": "2018-03-12",
+    "acquisition_date": "1984-09-15",
+    "household": {
+     "single_household": true,
+     "household_note": "양도인(소외 1)과 배우자(원고)가 1세대 구성",
+     "has_spouse": true,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": "not_house",
+    "house_judgment_note": "공부상 업무시설(오피스텔)이고 양도 당시 임차인들이 전입신고를 하지 않았으며 사실상 주거용 사용을 단정할 증거가 없어 공부상 용도에 따라 주택이 아님. 공부상 비주택 건물의 사실상 주거용 사용은 과세관청이 증명",
+    "holding_years": 33.5,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": true,
+    "high_value_note": "고가주택(양도가액 9억 원 초과분 과세)으로 신고, 양도가액 20억 원",
+    "transfer_price": 2000000000,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "양도일은 소유권이전등기일(2018-03-12, 매매계약 2018-01-10), 취득일은 등기일(1984-09-15, 등기원인 1982-02-27 매매)로 적었다. 제1심은 처분을 적법하다고 보았으나 항소심은 오피스텔을 주택으로 볼 수 없어 1세대1주택(고가주택) 양도에 해당한다며 1세대 3주택 중과 처분을 취소하였다(제1심 취소).",
+    "legal_rules": [
+     "1세대1주택 비과세요건 충족은 원칙적으로 납세의무자가 증명하나, 납세의무자가 다른 건물의 공부상 용도가 주택이 아님을 증명하면 그 건물이 사실상 주거용으로 사용되었다는 점은 과세관청이 증명하여야 한다(구 소득세법 88조 7호).",
+     "주택 여부는 양도 당시를 기준으로 판단하며, 오피스텔에는 '언제든 주택으로 사용할 수 있는 건물이면 주택'이라는 대법원 2004두14960 법리를 그대로 적용할 수 없다.",
+     "오피스텔의 사실상 주거용 여부는 전입신고, 전기·가스·수도 사용량, 실제 사용자·제3자 진술, 임대차계약 내용 등으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "납세의무자가 1주택을 제외한 나머지 소유 건물의 공부상 용도가 주택이 아니라는 점만 입증하면, 1주택의 양도 당시 나머지 건물이 사실상 주거용으로 사용되었다는 점은 과세관청이 증명하여야 하고"
+ },
+ {
+  "case": "2004구단5945",
+  "date": "2005-04-22",
+  "file": "서울행정법원_2005-04-22_2004구단5945.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것)",
+   "law_promulgation_no": "6781",
+   "decree_explicit": "구 소득세법시행령(2002. 3. 30. 대통령령 제17555호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17555"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축조합원 입주권 양도 시 1세대1주택 요건 판정 기준시점이 입주권 양도일인지 사업계획승인일인지(구 시행령 155조 16항)",
+    "transfer_date": "2002-02-14",
+    "acquisition_date": "1999-10-09",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": "house",
+    "house_judgment_note": "입주자로 선정된 지위(입주권)를 155조 16항에 따라 1세대1주택으로 보되, 기존주택이 사업계획승인일 현재 154조 1항 요건을 갖추어야 함",
+    "holding_years": 0.91,
+    "holding_requirement_years": 1,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 480000000,
+    "special_rule": "재건축 입주권 특례(구 시행령 155조 16항) 및 1999년 취득주택 보유기간 3년→1년 단축(155조 17항 1호): 판정시점인 사업계획승인일(2000-09-06) 현재 보유 1년 미달로 부적용",
+    "special_rule_applies": false,
+    "special_rule_period_note": "취득(잔금) 1999-10-09 ~ 사업계획승인 2000-09-06, 1년 미달. holding_years는 승인일까지의 보유기간",
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원고는 입주권 양도일 기준으로 판정해야 한다고 주장했으나, 법원은 155조 16항이 종전 판례와 달리 판정시점을 사업계획승인일로 앞당긴 데 합리성이 있다며 배척하였다. 승인일 현재 보유 1년 미만이므로 비과세 대상이 아니라며 청구를 기각하였다.",
+    "legal_rules": [
+     "구 시행령 155조 16항은 재건축 입주권 양도의 1세대1주택 요건 판정시점을 입주권 양도일이 아니라 사업계획승인일로 정한 것이고, 비과세 범위를 축소하더라도 합리성이 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사업계획변경승인이 있는 경우 155조 16항의 '사업계획승인일'을 변경승인일로 볼 수 있는지",
+    "transfer_date": "2002-02-14",
+    "acquisition_date": "1999-10-09",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": "재건축 입주권 특례 판정 기준일: 최초 사업계획승인일(2000-09-06)이고 변경승인일(2001-04-07, 2002-09-06)이 아님",
+    "special_rule_applies": false,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "원고는 변경승인일(2001-04-07) 기준이면 보유 1년이 지났다고 주장했으나, 법원은 특별한 사정이 없는 한 최초 사업계획승인일이 기준이고 변경승인일 기준은 비과세 대상의 확장해석이라며 배척하였다.",
+    "legal_rules": [
+     "사업계획승인 당시 재건축대상에 포함되지 않았다가 변경승인으로 비로소 포함되는 등 특별한 사정이 없는 한 155조 16항의 사업계획승인일은 최초의 사업계획승인일이고, 세부 변경승인일을 기준으로 하는 것은 허용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "아파트가 사업계획승인 당시에는 재건축대상에 포함되지 아니하였다가 사업계획변경승인으로 비로소 재건축대상에 포함되었다는 등의 특별한 사정이 없는 한 위 규정에서 정한 사업계획승인일은 종전 아파트에 관한 소유권이 부동산을 취득할 수 있는 권리로 변환되는 최초의 사업계획승인일이라고 해석하여야 할 것이고"
+ },
+ {
+  "case": "2006구단5703",
+  "date": "2007-06-28",
+  "file": "서울행정법원_2007-06-28_2006구단5703.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것)",
+   "law_promulgation_no": "7837",
+   "decree_explicit": null,
+   "decree_promulgation_no": null
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "아파트 외에 보유한 농장 내 주택(별장 주장)이 1세대1주택 판정상 주택에 해당하는지",
+    "transfer_date": "2004-10-29",
+    "acquisition_date": "1983-06-23",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": "house",
+    "house_judgment_note": "지방세법상 별장 해당 여부와 관계없이 소득세법상 주택 여부로 판단; 방 2·거실·욕실 등 주거기능 유지, 관리인 자녀 사용 등으로 언제든 주택으로 사용 가능. 예규를 따르더라도 별장이라 인정하기 부족",
+    "holding_years": 21.3,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": "2년 이상 거주(판결문: '2년 이상 거주하면서 보유')",
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": true,
+    "high_value_note": "원고가 고가주택인 1세대1주택으로 신고(양도가액 8억 원). 기준금액 명시 없음",
+    "transfer_price": 800000000,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "법원은 별장 중과 지방세 규정은 소득세법상 주택 여부와 직접 관련이 없고, 계쟁주택은 주거기능이 유지되는 주택이며 별장으로 보기에도 부족하다고 하여 1세대 2주택을 전제로 한 처분을 적법하다고 보고 청구를 기각하였다. 항소심(2007누19630)에서 취소되었다.",
+    "legal_rules": [
+     "1세대1주택 판정에서 계쟁 건물이 지방세법상 별장인지와 관계없이 소득세법상 주택인지로 판단한다.",
+     "소득세법상 주택은 사실상 주거용인지로 판단하고, 주거기능이 유지·관리되어 언제든 주택으로 사용할 수 있으면 주택이다(대법원 2004두14960)."
+    ]
+   }
+  ],
+  "quote": "1세대 1주택에 대한 판단은 계쟁 건물이 구 지방세법상 ‘별장’에 해당하는지 여부와는 관계없이 소득세법상 ‘주택’에 해당하는지 여부에 의해 판단하는 것이 타당하다."
+ },
+ {
+  "case": "2007구단8082",
+  "date": "2008-01-17",
+  "file": "서울행정법원_2008-01-17_2007구단8082.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것)",
+   "law_promulgation_no": "7837",
+   "decree_explicit": "구 소득세법 시행령(2005. 12. 31. 대통령령 제19254호로 개정되기 전의 것)",
+   "decree_promulgation_no": "19254"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축 사업계획승인 후 다른 아파트를 취득한 경우 재건축아파트 준공일을 기준으로 일시적 2주택 특례(구 시행령 155조 1항, 1년) 적용 여부",
+    "transfer_date": "2005-05-02",
+    "acquisition_date": "2001-04-23",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": "house",
+    "house_judgment_note": "사업계획승인(1999-09-09)으로 재건축대상아파트는 입주자 지위(부동산을 취득할 수 있는 권리)로 전환되어 주택이 아니고, 재건축아파트 준공(2004-08-23) 시 비로소 주택",
+    "holding_years": 4.0,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": "3년 보유·2년 거주 요건; 원고는 쟁점아파트에서 3년 이상 보유·거주",
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 309500000,
+    "special_rule": "일시적 2주택 특례(구 시행령 155조 1항): 적용. 쟁점아파트를 먼저 취득한 기존 주택으로 보고 재건축아파트 취득(준공)일부터 1년 내 양도",
+    "special_rule_applies": true,
+    "special_rule_period_note": "재건축아파트 준공 2004-08-23 → 쟁점아파트 양도 2005-05-02(1년 이내)",
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "피고는 재건축아파트 취득시기를 종전 아파트 취득일(1998-06-09)로 보아야 한다고 했으나, 법원은 입주자 지위는 주택이 아니므로 준공일에 비로소 2주택이 되었고 1년 내 양도했으므로 일시적 2주택이라고 보았다. 기존 주택을 헐고 신축한 경우 별개 주택 취득으로 보지 않는 대법원 98두13508 법리는 처음부터 2주택이 아닌 이 사안에 적용되지 않는다고 하여 처분을 취소하였다.",
+    "legal_rules": [
+     "재건축조합원의 입주자로 선정된 지위는 소유권 취득 시까지 부동산을 취득할 수 있는 권리이고 그 취득시기는 사업계획승인 시이므로, 그 후 다른 주택을 취득하더라도 곧바로 2주택 보유자가 되는 것이 아니라 재건축아파트 준공 시에 2주택 보유자가 된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "시행규칙 71조 2항 4호(재건축 중 취득한 대체주택 특례)의 재건축주택 이사 요건이 보유·거주기간을 이미 갖춘 경우에도 요구되는지",
+    "transfer_date": "2005-05-02",
+    "acquisition_date": "2001-04-23",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": null,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": null,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": "구 시행규칙 71조 2항 4호(재건축 사업기간 중 취득 주택 1년 이상 거주 후 재건축주택으로 세대전원 이사 시 보유·거주기간 제한 배제)는 기간 미충족자 특례일 뿐",
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "원고는 재건축아파트로 이사하지 않았으나, 법원은 위 시행규칙 조항은 154조 1항의 3년 보유·2년 거주를 갖추지 못한 경우의 특례이고 그 기간을 갖춘 원고에게 이사를 요구하는 것으로 해석할 수 없다고 보았다.",
+    "legal_rules": [
+     "시행규칙 71조 2항 4호는 154조 1항의 보유·거주기간을 갖추지 못한 경우의 특례이므로, 그 기간을 갖춘 자에게 재건축주택으로의 이사를 1세대1주택 특례 요건으로 요구하지 않는다."
+    ]
+   }
+  ],
+  "quote": "재건축 대상 아파트의 소유자가 재건축사업계획의 승인 후 다른 아파트를 취득한 때 바로 2주택 보유자가 되는 것은 아니고 재건축아파트의 준공일에 비로소 2주택 보유자가 되는 것이므로, 재건축아파트의 취득일(=준공일)로부터 1년 내에 다른 아파트를 양도하였다면 양도소득세 비과세대상인 ‘일시적 2주택’에 해당한다"
+ },
+ {
+  "case": "2008구단17182",
+  "date": "2009-06-25",
+  "file": "서울행정법원_2009-06-25_2008구단17182.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 소득세법 시행령(2008. 2. 22. 대통령령 제20618호로 개정되기 전의 것)",
+   "decree_promulgation_no": "20618"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "같은 아파트에 함께 거주한 30세 이상 미혼 자매가 각각 별도 1세대인지(구 시행령 154조 2항 1호) 및 생계를 같이하는지",
+    "transfer_date": "2006-05-17",
+    "acquisition_date": "1999-11-29",
+    "household": {
+     "single_household": true,
+     "household_note": "원고(1968년생)와 동생(1972년생) 모두 30세 이상으로 154조 2항 1호에 따라 주소 동일 여부와 관계없이 각각 독립 세대; 예비적으로 각자 독립 소득·생활비 정산·별도 카드·건강보험 등으로 생계를 달리함",
+     "has_spouse": false,
+     "age_30_or_more": true
+    },
+    "houses_owned_at_transfer": 1,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": 6.5,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 550000000,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "exempt",
+    "holding_note": "피고는 동생 소유 아파트를 합산해 1세대 2주택으로 보았으나, 법원은 30세 이상 거주자는 주소 동일 여부와 관계없이 독립 세대이고, 그렇지 않더라도 자매가 생계를 같이하지 않았다며 처분을 취소하였다.",
+    "legal_rules": [
+     "구 시행령 154조 2항 1호는 주소 또는 거소의 동일 여부와 관계없이 거주자의 연령이 30세 이상이면 각각 독립된 세대로 본다는 의미이다.",
+     "독립 1세대 여부의 중요한 기준은 주소·거소의 동일이 아니라 생계를 같이하는지 여부이며, 생계를 같이한다는 것은 일상생활에서 유무상통하여 동일한 생활자금으로 생활하는 것이다."
+    ]
+   }
+  ],
+  "quote": "위 시행령 제154조 제2항 제1호가 규정하는 의미는 주소 또는 거소가 동일한가의 여부와 관계없이 거주자의 연령이 30세 이상인 경우 각각 독립된 세대로 보아야 한다고 해석함이 상당하다."
+ },
+ {
+  "case": "2023구단55644",
+  "date": "2024-02-14",
+  "file": "서울행정법원_2024-02-14_2023구단55644.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 소득세법(2020. 8. 18. 법률 제17477호로 개정되기 전의 것)",
+   "law_promulgation_no": "17477",
+   "decree_explicit": "구 소득세법 시행령(2021. 2. 17. 대통령령 제31442호로 개정되기 전의 것)",
+   "decree_promulgation_no": "31442"
+  },
+  "is_house_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "조정대상지역 일시적 2주택 특례의 신규주택 이사·전입 요건(구 시행령 155조 1항 2호 가목)이 위임범위 일탈·조세법률주의 위반으로 무효인지",
+    "transfer_date": "2020-07-30",
+    "acquisition_date": "2017-01-18",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": 3.5,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 1450000000,
+    "special_rule": "일시적 2주택 특례(구 시행령 155조 1항, 조정대상지역 신규주택 1년 내 이사·전입 요건): 사후 전입요건 미충족으로 부적용",
+    "special_rule_applies": false,
+    "special_rule_period_note": "신규주택 취득 2020-06-23, 종전주택 양도 2020-07-30(37일). 전 소유자·임차인 임대차 종료일(2021-07-29)까지 이사·전입기한 연장되나 미충족",
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "transfer_price는 원고 2인의 각 1/2지분 양도대금(각 7억 2,500만 원) 합계. 법원은 법 89조 1항 3호 (나)목의 위임에 신규주택 전입요건도 포함될 수 있다며 시행령 조항이 유효하다고 보고 특례 배제를 유지하였다.",
+    "legal_rules": [
+     "'다른 주택을 대체취득하는 경우로서 대통령령으로 정하는 주택'의 위임에는 기존주택 보유·거주기간, 양도시기뿐 아니라 일정기한 내 신규주택 실제 전입 요건도 포함될 수 있으므로 구 시행령 155조 1항 2호 가목은 위임범위를 벗어나지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "신규주택 임차인의 계약갱신요구권 행사로 갱신된 임대차에도 '신규주택 취득일 이후 갱신한 임대차계약은 인정하지 않는다'는 부분이 적용되는지",
+    "transfer_date": "2020-07-30",
+    "acquisition_date": "2017-01-18",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": 3.5,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 1450000000,
+    "special_rule": "일시적 2주택 특례 이사·전입기한 연장: 취득일 이후 계약갱신요구권 행사로 갱신된 임대차 종료일(2023-07-29)까지 연장 불인정",
+    "special_rule_applies": false,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "법원은 신 소유자가 실거주를 이유로 갱신요구를 거절할 수 있었으므로 시행령 조항과 주택임대차보호법이 충돌하지 않고, 갱신요구권 행사에 의한 갱신에도 위 제한이 적용된다고 보았다.",
+    "legal_rules": [
+     "구 시행령 155조 1항 2호 가목 중 '신규 주택 취득일 이후 갱신한 임대차계약은 인정하지 않는다'는 부분은 주택임대차보호법 6조의3에 따른 계약갱신요구권 행사에 의한 갱신에도 적용된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "주거이전 목적·37일 만의 양도라는 사정으로 법령 요건 없이 1세대1주택으로 인정할 특별한 사정(대법원 2010두27806)이 있는지",
+    "transfer_date": "2020-07-30",
+    "acquisition_date": "2017-01-18",
+    "household": {
+     "single_household": null,
+     "household_note": null,
+     "has_spouse": null,
+     "age_30_or_more": null
+    },
+    "houses_owned_at_transfer": 2,
+    "house_judgment": null,
+    "house_judgment_note": null,
+    "holding_years": 3.5,
+    "holding_requirement_years": null,
+    "residence_years": null,
+    "residence_requirement": null,
+    "holding_exception": null,
+    "holding_exception_applies": null,
+    "land_area_ratio_note": null,
+    "high_value": null,
+    "high_value_note": null,
+    "transfer_price": 1450000000,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_rule_period_note": null,
+    "substance_over_form_note": null,
+    "holding_exempt": "taxable",
+    "holding_note": "법원은 2010두27806은 장기임대주택 포함 일시적 3주택 중과에 관한 것으로, 일시적 2주택의 보유·거주·전입 요건을 법령이 명확히 규정한 이 사건에는 적용되지 않는다고 보았다. 가산세(납부지연가산세 일부 취소) 쟁점은 제외하였다.",
+    "legal_rules": [
+     "법령이 신규주택 취득 후 종전주택 양도의 비과세 요건을 명확히 규정하고 있는 경우, 사회통념상 일시적이라는 특별한 사정을 들어 그 요건 없이 1세대1주택으로 인정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "관할 세무서장이 甲 등은 종전주택을 양도한 후 사후적으로 구 소득세법 시행령 제155조 제1항 제2호 (가)목에서 정하는 신규주택으로의 이사 및 전입요건을 충족하지 못한 것으로 보아 1세대 1주택 비과세 특례 적용을 배제하여 양도소득세를 경정고지"
+ }
+]
