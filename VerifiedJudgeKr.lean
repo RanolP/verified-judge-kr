@@ -21,3 +21,4 @@ import VerifiedJudgeKr.NTS.RefundCalibration
 import VerifiedJudgeKr.Copyright.Infringement
 import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
+import VerifiedJudgeKr.NTS.LimitationValidation
