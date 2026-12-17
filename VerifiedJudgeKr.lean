@@ -45,3 +45,5 @@ import VerifiedJudgeKr.LocalTax.AcquisitionValidation
 import VerifiedJudgeKr.PIT.Transfer
 import VerifiedJudgeKr.PIT.TransferLaws
 import VerifiedJudgeKr.PIT.TransferCalibration
+import VerifiedJudgeKr.PIT.TransferValidation
+import VerifiedJudgeKr.PIT.TransferHoldout
