@@ -101,6 +101,8 @@ import VerifiedJudgeKr.VAT.ZeroRateHoldout
 import VerifiedJudgeKr.VAT.Exempt
 import VerifiedJudgeKr.VAT.ExemptLaws
 import VerifiedJudgeKr.VAT.ExemptCalibration
+import VerifiedJudgeKr.VAT.ExemptValidation
+import VerifiedJudgeKr.VAT.ExemptHoldout
 import VerifiedJudgeKr.CIT.Disposition
 import VerifiedJudgeKr.CIT.DispositionLaws
 import VerifiedJudgeKr.CIT.DispositionCalibration
