@@ -8,3 +8,6 @@ import VerifiedJudgeKr.PIT.OneHouse
 import VerifiedJudgeKr.PIT.OneHouseCalibration
 import VerifiedJudgeKr.PIT.OneHouseValidation
 import VerifiedJudgeKr.PIT.OneHouseHoldout
+import VerifiedJudgeKr.Crim.Defamation
+import VerifiedJudgeKr.Crim.DefamationLaws
+import VerifiedJudgeKr.Crim.DefamationCalibration
