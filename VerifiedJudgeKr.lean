@@ -36,6 +36,8 @@ import VerifiedJudgeKr.Gift.NomineeTrustHoldout
 import VerifiedJudgeKr.Gift.LowHigh
 import VerifiedJudgeKr.Gift.LowHighLaws
 import VerifiedJudgeKr.Gift.LowHighCalibration
+import VerifiedJudgeKr.Gift.LowHighValidation
+import VerifiedJudgeKr.Gift.LowHighHoldout
 import VerifiedJudgeKr.NTS.GoodFaith
 import VerifiedJudgeKr.NTS.GoodFaithLaws
 import VerifiedJudgeKr.NTS.GoodFaithCalibration
