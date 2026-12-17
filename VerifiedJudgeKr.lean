@@ -38,3 +38,6 @@ import VerifiedJudgeKr.NTS.GoodFaithLaws
 import VerifiedJudgeKr.NTS.GoodFaithCalibration
 import VerifiedJudgeKr.NTS.GoodFaithValidation
 import VerifiedJudgeKr.NTS.GoodFaithHoldout
+import VerifiedJudgeKr.LocalTax.Acquisition
+import VerifiedJudgeKr.LocalTax.AcquisitionLaws
+import VerifiedJudgeKr.LocalTax.AcquisitionCalibration
