@@ -19,7 +19,7 @@
 | 1세대1주택 비과세 | 소득세법 §89, 시행령 §154 | 25/25 | 1/3 | 26/36 | [docs/pit_onehouse](docs/pit_onehouse/README.md) |
 | 부과제척기간 | 국세기본법 §26의2 | 36/40 (28) | 39/44 (39) | | [docs/nts26](docs/nts26/README.md) |
 | 경정청구 | 국세기본법 §45의2 | 29/29 (25) | 22/25 (18) | | [docs/nts45](docs/nts45/README.md) |
-| 매입세액 공제 | 부가가치세법 구 §17, §38·§39 | 58/61 (49) | 진행 중 | | [docs/vat17](docs/vat17/README.md) |
+| 매입세액 공제 | 부가가치세법 구 §17, §38·§39 | 58/61 (49) | 13/15 (13) | | [docs/vat17](docs/vat17/README.md) |
 | 명의신탁 증여의제 | 상증세법 §45의2 | 35/35 (32) | 진행 중 | 진행 중 | [docs/gift45](docs/gift45/README.md) |
 | 명예훼손·모욕 | 형법 §307~§312, 정보통신망법 §70 | 102/102 (86) | 59/63 (50) | | [docs/defamation](docs/defamation/README.md) |
 | 저작권 침해 | 저작권법 §2, §35의3·§35의5, §136 등 | 127/127 (122) | 78/88 (78) | | [docs/copyright](docs/copyright/README.md) |
