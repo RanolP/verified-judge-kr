@@ -86,6 +86,8 @@ import VerifiedJudgeKr.NTS.PenaltyKindHoldout
 import VerifiedJudgeKr.NTS.Substance
 import VerifiedJudgeKr.NTS.SubstanceLaws
 import VerifiedJudgeKr.NTS.SubstanceCalibration
+import VerifiedJudgeKr.NTS.SubstanceValidation
+import VerifiedJudgeKr.NTS.SubstanceHoldout
 import VerifiedJudgeKr.NTS.Penalty
 import VerifiedJudgeKr.NTS.PenaltyLaws
 import VerifiedJudgeKr.NTS.PenaltyCalibration

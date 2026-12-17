@@ -1,0 +1,10 @@
+# calibrated가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+83누106-2 # 기대 undetermined; date := 19801231, type := some .content, bySubstance := some false — 실질과세 원칙상 기준시가에 의한 양도차액은 실지양도가액 범위를 넘을 수 없으므로, 원고가 실지양도가액이 훨씬 적다고 주장하는 이상 이를 심리하지 않은 원심은 법리오해·심리미진이라며 파기환송하였다.
+
+84누2-1 # 기대 undetermined; date := 19840925, type := some .content, bySubstance := some false — 과세처분 위법 여부는 정당세액 초과 여부로 판단하고 당사자는 변론종결시까지 자료를 제출할 수 있으므로, 취소소송에서 실지거래가액이 판명되면 그에 따라 세액을 산출해야 하며 이는 실질과세 원칙에도 합
+84누339-1 # 기대 undetermined; date := 19841211, type := some .content, bySubstance := some false — 원고가 매매계약서·판결 등 실지거래가액 증빙을 제출했음에도 그 신빙성을 심리하지 않고 기준시가 과세를 적법하다고 한 원심은 법리오해·심리미진이라며 파기환송하였다. 취소소송에서 실지거래가액이 판명되면
+89누657-2 # 기대 lawful; date := 19901023, type := some .attribution, bySubstance := some false, gap := some true,  — 실질소유자와 등기명의자가 다른 경우 증여로 의제하되 조세회피 목적이 아닌 부득이한 사정이 있으면 예외인데, 그러한 사정에 관한 주장·입증이 없으므로 증여의제 적용은 정당하고 헌법 제23조나 실질과세
+92누11886-2 # 기대 undetermined; date := 19890627, type := some .content, bySubstance := some false — 기준시가에 의한 양도차익이 실지양도가액을 넘으면 실질과세 원칙상 실지양도가액을 한도로 하여야 하는데, 원고가 실지양도가액이 1,890만원 또는 1,700만원에 불과하다고 주장함에도 이를 심리하지 않
+93누13667-1 # 기대 undetermined; date := 19940308, type := some .content, bySubstance := some false — 건축허가 형식이 단독주택이라도 구조·용도 등 객관적 현황이 다세대주택과 실질내용이 같다면 공동주택으로 보아 세대당 85㎡ 이하인 경우 국민주택으로 부가가치세를 면제해야 한다. 실질을 심리하지 않고 
+94누13152-1 # 기대 undetermined; date := 19950411, type := some .attribution, bySubstance := some false — 원심은 원고 명의 등기와 대금 절반 이상이 원고측에 입금된 점을 들어 명의대여 주장을 배척하였으나, 대금을 원고측과 소외 3측이 엇비슷하게 나눈 이상 경위를 더 심리하여 납세의무자가 누구인지 또는 
+96누860-2 # 기대 undetermined; date := 19911119, type := some .content, bySubstance := some false, specificRule := some t — 구 소득세법 규정은 기준시가 과세원칙으로 전환한 것으로 실질과세원칙의 예외이나, 헌법상 실질적 조세법률주의·과잉금지원칙상 기준시가 양도차익은 실지양도가액을 넘을 수 없다. 감정차액을 기부한 교환은 
