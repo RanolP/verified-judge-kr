@@ -1,0 +1,478 @@
+[
+ {
+  "case": "2014두2980, 2997",
+  "date": "2016-12-29",
+  "file": "대법원_2016-12-29_2014두2980_2997.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것)",
+   "law_promulgation_no": "12153"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축조합이 사용승인 후 조합원 보존등기 전까지 조합원용 아파트의 재산세 납세의무자인 '사실상 소유자'인지",
+    "kind": "taxpayer",
+    "base_date": null,
+    "taxpayer_role": "other",
+    "registered_owner": false,
+    "actual_owner": false,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "not_liable",
+    "holding_reason": "not_actual_owner",
+    "holding_note": "피고는 2007~2012년분 재산세를 재건축조합(원고)에 부과하였다. 조합원들은 분양대금을 모두 납부하고 가처분결정에 따라 입주한 뒤 보존등기를 마쳤다. 대법원은 주택조합은 조합원에게 소유권을 취득시킬 의무를 부담하고 건축물대장상 최초 소유자인 조합원의 보존등기를 막을 수 없으며 취득세 법리와 재산세의 수익세적 성격에 비추어 특별한 사정이 없는 한 사실상 소유자가 아니라고 보아, 원고를 사실상 소유자로 볼 수 없다는 원심 결론을 수긍하였다(이유설시 일부 부적절 지적).",
+    "legal_rules": [
+     "재산세 납세의무자인 '사실상 소유자'란 공부상 소유자로 등재한 여부를 불문하고 재산에 대한 실질적인 소유권을 가진 자를 말한다.",
+     "주택조합은 특별한 사정이 없는 한 조합원용 주택에 관한 재산세 납세의무자인 '사실상 소유자'에 해당하지 아니한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "재건축조합이 구 지방세법 제107조 제3항의 '사용자'로서 납세의무자인지",
+    "kind": "taxpayer",
+    "base_date": null,
+    "taxpayer_role": "other",
+    "registered_owner": false,
+    "actual_owner": false,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "not_liable",
+    "holding_reason": "user",
+    "holding_note": "원심은 원고가 조합원들이 분양받기로 확정될 때까지 아파트를 잠정적으로 관리하고 있을 따름이어서 제107조 제3항의 사용자가 아니라고 판단하였고, 대법원은 재산을 일시 관리하는 자는 사용자에 해당하지 않는다는 법리에 따라 이를 수긍하였다. 소유권 귀속 불분명 요건 충족 여부는 따로 판단하지 않았다.",
+    "legal_rules": [
+     "재산세 과세기준일 현재 소유권의 귀속이 분명하지 아니하여 사실상의 소유자를 확인할 수 없는 경우의 '사용자'에 재산을 일시 관리하는 자는 해당하지 아니한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "납세의무자 아닌 조합에 대한 재산세 부과처분이 당연무효인지",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 피고가 아파트가 조합원용임을 이미 알고 있었던 점, 행정안전부 회신은 하나의 의견에 불과한 점 등을 들어 하자가 중대·명백하여 당연무효라고 판단하였고 대법원은 이를 수긍하였다.",
+    "legal_rules": [
+     "과세처분이 당연무효이려면 하자가 법규의 중요한 부분을 위반한 중대한 것으로서 객관적으로 명백하여야 하고, 법규의 목적·의미·기능과 구체적 사안의 특수성을 함께 고찰하여야 한다."
+    ]
+   }
+  ],
+  "quote": "주택조합은 특별한 사정이 없는 한 조합원용 주택에 관한 재산세 납세의무자인 '사실상 소유자'에 해당하지 아니한다. … 재산을 일시 관리하는 자는 여기의 '사용자'에 해당하지 아니한다."
+ },
+ {
+  "case": "2016두56790",
+  "date": "2017-03-09",
+  "file": "대법원_2017-03-09_2016두56790.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "환지예정지 지정 효력 발생 후 종전 토지 소유자가 환지예정지의 재산세 납세의무자(사실상 소유자)인지",
+    "kind": "taxpayer",
+    "base_date": null,
+    "taxpayer_role": "other",
+    "registered_owner": null,
+    "actual_owner": true,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "liable",
+    "holding_reason": "actual_owner",
+    "holding_note": "원심은 도시개발법 제36조 제1항·제3항에 따라 종전 토지 소유자가 환지예정지에 종전과 같은 권리를 행사하고 이를 사실상 처분할 수 있다는 점 등을 들어 원고들이 과세기준일 현재 환지예정지를 사실상 소유하고 있는 자라고 판단하였고, 대법원은 이 부분 상고이유를 배척하였다. 파기 사유는 재처분금지(쟁점 2)이다.",
+    "legal_rules": [
+     "재산세 납세의무자인 '사실상 소유자'란 공부상 소유자로 등재한 여부를 불문하고 재산에 대한 실질적인 소유권을 가진 자를 말한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "이의신청에 따라 직권취소한 재산세 부과처분을 특별한 사유 없이 번복하여 동일하게 재처분할 수 있는지",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들이 허위자료 제출 등 부정한 방법으로 직권취소를 받았다고 볼 사정이 없는데도 번복할 특별한 사유가 있다고 본 원심에 재처분금지 법리 오해와 심리미진이 있다며 파기환송하였다.",
+    "legal_rules": [
+     "과세관청이 이의신청절차에서 이의신청 사유가 옳다고 인정하여 과세처분을 직권취소한 경우, 납세자가 허위 자료를 제출하는 등 부정한 방법에 기초하여 직권취소되었다는 등의 특별한 사유 없이 이를 번복하고 종전과 동일한 과세처분을 하는 것은 위법하다."
+    ]
+   }
+  ],
+  "quote": "도시개발법 제36조 제1항은 환지예정지가 지정되면 종전 토지 소유자는 … 환지예정지에 대하여 종전과 같은 내용의 권리를 행사할 수 있으며 … 乙 등이 환지예정지 지정처분 효력 발생 이후인 과세기준일 당시 환지예정지를 사실상 소유하고 있는 자에 해당한다고 한 원심판단이 정당하다고 한 사례."
+ },
+ {
+  "case": "2016두50846",
+  "date": "2019-10-31",
+  "file": "대법원_2019-10-31_2016두50846.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것)",
+   "law_promulgation_no": "12153"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "조합 명의 등기 없는 토지가 조합·조합원 사이 신탁재산인지(조합원별 위탁자로 구분하여 재산세 과세표준을 산정해야 하는지)",
+    "kind": "taxpayer",
+    "base_date": "2013-06-01",
+    "taxpayer_role": "truster",
+    "registered_owner": false,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": false,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "liable",
+    "holding_reason": "trust_rule",
+    "holding_note": "토지는 하나다올신탁 명의로 신탁등기되어 있었고, 원심은 원고(미인가 지역주택조합)를 제107조 제2항 제5호의 실질적 위탁자로서 납세의무자로 보아 원고 단위로 합산한 처분을 적법하다고 하였다. 대법원은 과세기준일 현재 원고 앞으로 소유권이전등기가 된 적이 없으므로 원고와 조합원들 사이에서 신탁재산으로 편입되지 않았다며, 이유설시는 부적절하나 결론을 수긍하였다. 원고를 단일 납세의무자로 본 처분이 유지되었다는 의미에서 liable로 적었고, trust_property=false는 원고·조합원 사이 신탁에 관한 판단이다(하나다올신탁에 대한 신탁등기는 존재).",
+    "legal_rules": [
+     "부동산의 신탁에서 수탁자 앞으로 소유권이전등기를 마치기 전에는 해당 부동산 자체가 수탁자의 신탁재산으로 편입되지 않는다."
+    ]
+   }
+  ],
+  "quote": "부동산의 신탁에서 수탁자 앞으로 소유권이전등기를 마치기 전에는 해당 부동산 자체가 수탁자의 신탁재산으로 편입되지 않는다."
+ },
+ {
+  "case": "2017두32142",
+  "date": "2019-10-31",
+  "file": "대법원_2019-10-31_2017두32142.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것)",
+   "law_promulgation_no": "12153"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "(종합부동산세) 조합 명의 등기 없는 토지가 조합·조합원 사이 신탁재산인지(합산 단위인 재산세 납세의무자를 조합원별로 구분해야 하는지)",
+    "kind": "taxpayer",
+    "base_date": "2013-06-01",
+    "taxpayer_role": "truster",
+    "registered_owner": false,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": false,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "liable",
+    "holding_reason": "trust_rule",
+    "holding_note": "종합부동산세 사건이나 합산 단위가 재산세 납세의무자이다. 원심은 원고를 제107조 제2항 제5호의 실질적 위탁자인 납세의무자로 보아 원고 단위 하나의 과세표준으로 산정한 처분이 적법하다고 하였다. 대법원은 과세기준일 현재 원고 앞으로 소유권이전등기가 없어 원고·조합원 사이 신탁재산으로 편입되지 않았다며 원심 결론을 수긍하였다(이유설시 부적절 지적). 2016두50846과 같은 사안.",
+    "legal_rules": [
+     "부동산의 신탁에서 수탁자 앞으로 소유권이전등기를 마치기 전에는 해당 부동산 자체가 수탁자의 신탁재산으로 편입되지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2023두30529",
+  "date": "2023-04-27",
+  "file": "대법원_2023-04-27_2023두30529.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "환지예정지 지정 효력 발생 후 종전 토지 소유자가 환지예정지의 재산세 납세의무자인지",
+    "kind": "taxpayer",
+    "base_date": null,
+    "taxpayer_role": "other",
+    "registered_owner": null,
+    "actual_owner": true,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "liable",
+    "holding_reason": "actual_owner",
+    "holding_note": "대법원은 2016두56790을 인용하여 종전 토지 소유자가 과세기준일 당시 환지예정지를 사실상 소유하는 자로서 재산세 납세의무를 진다고 밝혔다. 이는 다툼의 전제로 설시된 것이고, 실제 쟁점은 과세대상 구분(쟁점 2)이다.",
+    "legal_rules": [
+     "환지예정지 지정의 효력이 발생한 경우 종전 토지 소유자는 재산세 과세기준일 당시 환지예정지를 사실상 소유하고 있는 자로서 재산세 납세의무를 부담한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "재산세가 종전 토지가 아니라 환지예정지 현황에 따라 부과되는지 및 별도합산과세대상 해당 여부",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "환지예정지 현황에 따라 과세되고, 환지예정지는 별도합산과세대상 어디에도 해당하지 않아 종합합산과세대상이라는 원심을 수긍하였다.",
+    "legal_rules": [
+     "환지예정지 지정 효력이 발생한 경우 종전 토지가 아니라 재산세 과세대상 물건인 환지예정지의 현황에 따라 재산세가 부과된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "신뢰보호원칙 위배 여부",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 종합합산과세대상으로 과세하지 않겠다는 공적 견해를 표명하였다고 볼 수 없다는 원심을 수긍하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2023두37315",
+  "date": "2023-08-18",
+  "file": "대법원_2023-08-18_2023두37315.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "한국농어촌공사가 공유수면 매립으로 소유권을 취득한 매립지의 재산세 납세의무자(실질적 소유자)인지",
+    "kind": "taxpayer",
+    "base_date": null,
+    "taxpayer_role": "other",
+    "registered_owner": null,
+    "actual_owner": true,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "liable",
+    "holding_reason": "actual_owner",
+    "holding_note": "원고는 매립지의 실질적 소유자는 국가라고 주장하였다. 원심은 토지가 농업생산기반시설 등이 아니어서 원고가 사업시행자·매립면허취득자로서 소유권을 취득하였고, 국가의 관여는 공공성의 징표일 뿐이라며 원고가 법률상·실질상 소유자로서 납세의무자라고 판단하였으며 대법원은 이를 수긍하였다.",
+    "legal_rules": [
+     "'사실상 소유하고 있는 자'라 함은 공부상 소유자로 등재되어 있는지를 불문하고 과세대상 재산에 대한 실질적인 소유권을 가진 자를 뜻한다.",
+     "한국농어촌공사가 공유수면 매립으로 매립지 소유권을 취득한 경우 국고 지원·국가 감독이 있더라도 소유권은 독립한 공법인인 공사에 귀속되고 공사가 재산세 납세의무자가 된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "매립지가 지방세법 제109조 제1항의 '국가의 소유에 속하는 재산'으로 비과세대상인지",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국가의 소유에 속하는 재산은 국가가 실질적 소유권을 갖는 재산을 뜻하고, 이 사건 토지는 국가 소유가 아니어서 비과세대상이 아니라고 보았다.",
+    "legal_rules": [
+     "지방세법 제109조 제1항 본문의 '국가의 소유에 속하는 재산'은 공부상 소유자 등재와 관계없이 국가가 실질적인 소유권을 갖는 재산을 뜻한다."
+    ]
+   }
+  ],
+  "quote": "공사가 … 그 매립지의 소유권을 취득한 경우에는, … 해당 매립지의 소유권은 법률상·사실상 국가와 별개로 독립한 법인격을 가진 공법인인 공사에 귀속되는 것이고, 이러한 토지는 국가의 소유에 속하지 않으므로 공사가 재산세 납세의무자가 된다."
+ },
+ {
+  "case": "2021두58059",
+  "date": "2024-05-30",
+  "file": "대법원_2024-05-30_2021두58059.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비과세 부동산의 추징사유 발생 시 취득세 납세의무 성립시기와 지방세기본법상 경정청구권 인정 여부",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "취득세(구 지방세법 제107조는 취득세 용도구분 비과세 조항) 사건으로 재산세 납세의무자 쟁점이 아니다. 부과사유 발생 시 납세의무가 성립하여 2011. 1. 1. 이후 성립분에 경정청구권이 인정된다는 원심을 수긍하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "사실상 취득(대금 거의 전부 지급) 시점과 기한 후 신고 해당 여부",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1차 잔금지급일 등에 대금의 거의 전부가 지급되었다고 보기 어렵다는 원심을 수긍하였다.",
+    "legal_rules": [
+     "매매에서 사실상 취득은 사회통념상 대금의 거의 전부가 지급되었다고 볼 만한 정도의 대금지급이 이행되었음을 뜻하고, 미지급 잔금의 액수·비율·경위 등을 종합하여 판단한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "취득세·등록세 추징사유의 3년 유예기간 기산일",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "기산일은 법문대로 취득일·등기일이고 정당한 사유가 소멸한 날로 볼 수 없다고 하였다.",
+    "legal_rules": [
+     "쟁점 추징사유 해당 여부는 취득일·등기일부터 3년 이내에 직접 사용하지 아니한 데 정당한 사유가 있는지에 따라 판단하고, 유예기간 기산일을 '정당한 사유가 소멸한 날'로 볼 수 없다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "정당한 세액 산출 불가 시 처분 전부 취소",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정당한 세액을 산출할 수 없으면 전부 취소할 수밖에 없고 감액경정청구 거부처분 취소소송에서도 같다고 하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "소송비용 재판에 대한 불복",
+    "kind": "other",
+    "base_date": null,
+    "taxpayer_role": null,
+    "registered_owner": null,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": null,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "본안 상고가 이유 없으면 소송비용 재판에 대한 불복은 허용되지 않는다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2022두67630",
+  "date": "2025-08-14",
+  "file": "대법원_2025-08-14_2022두67630.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세기준일 직전 위탁자 지위 이전(가장행위)에도 원래 위탁자가 지방세법 제107조 제2항 제5호의 납세의무자인지",
+    "kind": "taxpayer",
+    "base_date": "2021-06-01",
+    "taxpayer_role": "truster",
+    "registered_owner": false,
+    "actual_owner": null,
+    "price_paid_before_base": null,
+    "trust_property": true,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "liable",
+    "holding_reason": "trust_rule",
+    "holding_note": "원고들은 부동산을 대표자·배우자 등에게 신탁한 직후 10만 원에 위탁자 지위를 친인척 등에게 이전하였고, 수탁자들은 최종 양수인이 납세의무자라고 신고하였다. 원심은 이전이 과세기준일 직전 오로지 조세회피 목적의 가장행위라 보아 원고들이 여전히 위탁자로서 납세의무를 진다고 하였고 대법원은 이를 수긍하였다. 수탁자들의 납세의무자 신고는 있었으나 결론에 영향이 없었다.",
+    "legal_rules": [
+     "경제적으로 하나의 거래임에도 형식적으로 중간 거래를 개입시켰다는 이유만으로 납세의무자가 선택한 거래형식을 부인할 수 없으나, 가장행위에 해당하는 특별한 사정이 있으면 그 뒤의 실질에 따라 과세할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과세기준일 전 신탁해지로 소유권을 회복한 원고 6, 7이 재산세 납세의무자인지",
+    "kind": "taxpayer",
+    "base_date": "2021-06-01",
+    "taxpayer_role": "registered_owner",
+    "registered_owner": true,
+    "actual_owner": true,
+    "price_paid_before_base": null,
+    "trust_property": false,
+    "change_reported": null,
+    "owner_unknown": null,
+    "inheritance_unregistered": null,
+    "holding": "liable",
+    "holding_reason": "actual_owner",
+    "holding_note": "2021. 5. 24. 신탁계약 해지 후 2021. 5. 31. 원고 명의 소유권이전등기가 되어 과세기준일 현재 소유자이므로 납세의무자라는 원심 판단에 대해, 위 원고들이 상고장·상고이유서에 불복 이유를 기재하지 않아 상고가 기각되었다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "그것이 가장행위에 해당한다고 볼 수 있는 특별한 사정이 있을 때에는 과세상 의미를 갖지 않는 가장행위를 제외하고 그 뒤에 숨어있는 실질에 따라 과세할 수 있다."
+ }
+]
