@@ -41,6 +41,7 @@ import VerifiedJudgeKr.NTS.GoodFaithHoldout
 import VerifiedJudgeKr.LocalTax.Acquisition
 import VerifiedJudgeKr.LocalTax.AcquisitionLaws
 import VerifiedJudgeKr.LocalTax.AcquisitionCalibration
+import VerifiedJudgeKr.LocalTax.AcquisitionValidation
 import VerifiedJudgeKr.PIT.Transfer
 import VerifiedJudgeKr.PIT.TransferLaws
 import VerifiedJudgeKr.PIT.TransferCalibration

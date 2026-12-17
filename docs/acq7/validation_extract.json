@@ -1,0 +1,2150 @@
+[
+ {
+  "case": "2011두28714",
+  "date": "2015-01-15",
+  "file": "대법원_2015-01-15_2011두28714.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2007. 12. 31. 법률 제8835호로 개정되기 전의 것)",
+   "law_promulgation_no": "8835"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인이 신탁법상 신탁으로 수탁자에게 이전한 부동산이 과점주주 간주취득세 대상인지",
+    "branch": "B",
+    "event_date": "2007-06-26",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": 100,
+    "B_at_establishment": false,
+    "B_actual_control": null,
+    "B_acquisition_act": true,
+    "B_property_excluded": true,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "other",
+    "holding_note": "신탁등기로 소유권이 대내외적으로 수탁자에게 완전히 이전되므로, 법인 부동산이 신탁된 후 과점주주가 되거나 지분이 증가한 경우 특별한 사정이 없는 한 신탁 부동산을 법인 보유 부동산으로 보아 간주취득세를 부과할 수 없다고 하였다. 신탁 부동산에도 과세할 수 있다고 본 원심을 파기환송하였다.",
+    "legal_rules": [
+     "과점주주 간주취득세는 과점주주가 법인 재산을 사실상 임의처분하거나 관리운용할 수 있는 지위에 서게 되어 실질적으로 그 재산을 직접 소유하는 것과 다를 바 없다는 점에 담세력을 인정하는 것이다.",
+     "법인의 부동산이 신탁법에 의한 신탁으로 수탁자에게 소유권이 이전된 후 그 법인의 과점주주가 되거나 지분 비율이 증가한 경우, 특별한 사정이 없는 한 신탁 부동산을 그 법인 보유 부동산으로 보아 과점주주에게 간주취득세를 부과할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과점주주가 되기 전 매매계약 합의해제로 매도인에게 소유권이 복귀된 부동산(말소등기 미경료)이 간주취득세 대상인지",
+    "branch": "B",
+    "event_date": "2007-06-26",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": 100,
+    "B_at_establishment": false,
+    "B_actual_control": null,
+    "B_acquisition_act": true,
+    "B_property_excluded": true,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "other",
+    "holding_note": "간주취득세는 과점주주가 될 당시 법인이 부동산을 소유할 것을 요건으로 하는데, 법인(푸룸시티)과 매도인이 2007. 3. 23. 소급적 소멸을 목적으로 매매계약을 합의해제하여 소유권이 매도인에게 당연 복귀되었으므로 원고가 발행주식 전부를 취득한 2007. 6. 26. 당시 법인 소유가 아니었다고 보았다. 말소등기가 없다는 이유로 과세를 적법하다고 본 원심을 파기환송하였다.",
+    "legal_rules": [
+     "구 지방세법 제105조 제6항은 과점주주가 될 당시 당해 법인이 부동산 등을 소유할 것을 간주취득세의 과세요건으로 삼고 있다.",
+     "부동산매매계약의 합의해제가 계약의 소급적 소멸을 목적으로 하는 경우 매수인 앞으로 이전되었던 소유권은 당연히 매도인에게 복귀되고, 원상회복의 방법으로 소유권이전등기(또는 가등기·진정명의회복 소송)의 방식을 취하였더라도 마찬가지이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010두1804",
+  "date": "2015-10-29",
+  "file": "대법원_2015-10-29_2010두1804.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2008. 12. 31. 법률 제9302호로 개정되기 전의 것)",
+   "law_promulgation_no": "9302"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축조합 일반분양분 토지 대지권등기에 대한 취득세 신고 중 이미 과세된 제3자 매입 토지 상당(이중납세) 부분의 면적 산정",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": null,
+    "A_registered": true,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": true,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "other",
+    "holding_note": "원심은 제3자로부터 매입하며 이미 취득세를 납부한 토지에 대해 대지권등기를 이유로 다시 한 신고는 이중납세로서 당연무효라고 전제하였고, 대법원은 비조합원용 토지 중 제3자 매입 토지 면적은 실지귀속을 구분할 수 없으면 제3자 매입 토지 면적으로 우선 산정해야 한다고 하여 면적 비율로 안분한 원심을 파기환송하였다.",
+    "legal_rules": [
+     "주택조합 등이 조합원으로부터 신탁받은 토지와 제3자로부터 매입한 토지를 하나의 사업부지로 사용하여 실지귀속을 구분할 수 없다면, 특별한 사정이 없는 한 비조합원용 토지 중 제3자로부터 매입한 토지가 차지하는 면적은 제3자로부터 매입한 토지 면적으로 우선하여 산정하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두44391",
+  "date": "2016-10-27",
+  "file": "대법원_2016-10-27_2016두44391.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상계합의로 대금지급이 처리된 연부취득분에 대한 사실상 취득 시점",
+    "branch": "A",
+    "event_date": "2012-02-29",
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": true,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "buyer",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "토지 잔대금·연부금 일부를 2012. 2. 29.자 상계합의로 처리하고 차액을 지급한 이상 그 범위에서 대금지급은 확정적 효력이 있고, 건물 완공 시까지 효력이 유보된 지급기한 연장으로 볼 수 없어 그 시점에 사실상 취득이 이루어졌다고 보았다. 원심을 지지하였다.",
+    "legal_rules": [
+     "상계합의가 이행된 범위에서 대금지급은 확정적 효력이 발생하므로 상계합의 시점에 그 대금지급분에 대하여 취득세 과세요건인 사실상 취득이 이루어진다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "가산세 부과의 정당한 사유(법령의 부지) 유무",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "가산세는 고의·과실을 고려하지 않고 법령의 부지·착오는 정당한 사유가 아니며, 상계합의에 의한 연부취득분은 2012. 2. 29. 사실상 취득한 것이 분명하여 신고·납부를 기대하기 무리라는 정당한 사유가 없다고 본 원심을 지지하였다.",
+    "legal_rules": [
+     "세법상 가산세는 납세자의 고의·과실은 고려되지 아니하고 법령의 부지·착오 등은 의무위반을 탓할 수 없는 정당한 사유에 해당하지 아니한다."
+    ]
+   }
+  ],
+  "quote": "세법상 가산세는 ... 납세자의 고의·과실은 고려되지 아니하고 법령의 부지·착오 등은 그 의무위반을 탓할 수 없는 정당한 사유에 해당하지 아니한다."
+ },
+ {
+  "case": "2016두44711",
+  "date": "2016-10-27",
+  "file": "대법원_2016-10-27_2016두44711.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되어 2011. 1. 1. 시행되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신탁된 골프장 토지의 지목변경 간주취득 시기(시범라운딩 사실상 사용 여부)와 중과세율 적용",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "other",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "other",
+    "holding_note": "2010. 12. 25.경 일부 홀에서 시범라운딩이 실시되었다고 보기 어렵고 공사 미완료로 사실상 사용으로 볼 수 없어 그때 납세의무가 성립하였음을 전제로 표준세율을 적용해야 한다는 원고 주장을 배척한 원심을 지지하였다(본세 부분 상고기각). 수탁자인 원고가 지목변경 취득세 납세의무자임을 전제로 한다.",
+    "legal_rules": [
+     "토지의 지목변경에 따른 취득은 지목이 사실상 변경된 날에 취득한 것으로 보되, 지목변경일 이전에 임시로 사용하는 부분은 사실상 사용한 날에 취득한 것으로 본다(구 지방세법 시행령 제73조 제9항)."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "지목변경 취득세 납세의무자(수탁자)에 관한 대법원판결 선고 전 미신고·미납부에 대한 가산세 정당한 사유",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2012. 6. 14. 대법원판결 선고 전까지 지목변경 취득세 납세의무자에 관하여 세법해석상 견해 대립이 있었고 과세관청도 위탁자에게 부과했던 점 등에 비추어 수탁자인 원고에게 정당한 사유가 있다고 보아, 가산세 부분 원심을 파기환송하였다.",
+    "legal_rules": [
+     "단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의로 인한 견해 대립이 있는 등으로 납세의무자가 의무를 알지 못한 것이 무리가 아니었거나 의무 이행을 기대하는 것이 무리라는 사정이 있으면 가산세를 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두2980, 2997",
+  "date": "2016-12-29",
+  "file": "대법원_2016-12-29_2014두2980_2997.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것)",
+   "law_promulgation_no": "12153"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축조합이 조합원용 주택의 재산세 납세의무자인 '사실상 소유자' 또는 '사용자'인지와 처분의 당연무효(취득세 납세의무 쟁점 아님)",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "주택조합은 특별한 사정이 없는 한 조합원용 주택의 재산세 납세의무자인 사실상 소유자가 아니고, 잠정 관리자에 불과해 사용자도 아니며, 원고에 대한 재산세 부과는 하자가 중대·명백하여 당연무효라는 원심을 지지하였다. 그 논거로 조합원용 주택 신축 시 취득세 납세의무자는 조합이 아니라 조합원이라는 종래 판례와 구 지방세법 제105조 제10항(현행 제7조 제8항)을 원용하였다.",
+    "legal_rules": [
+     "재산세 납세의무자인 '사실상 소유자'는 공부상 소유자 등재 여부를 불문하고 해당 재산에 대한 실질적인 소유권을 가진 자를 말한다.",
+     "주택조합의 조합원용 주택이 신축되는 경우 주택조합이 아니라 그 조합원이 취득세 납세의무자이다(종래 판례 및 구 지방세법 제105조 제10항, 현행 제7조 제8항).",
+     "주택조합은 특별한 사정이 없는 한 조합원용 주택에 관한 재산세 납세의무자인 '사실상 소유자'에 해당하지 않는다.",
+     "해당 재산을 일시 관리하는 자는 구 지방세법 제107조 제3항의 '사용자'에 해당하지 않는다.",
+     "과세처분이 당연무효이려면 하자가 법규의 중요한 부분을 위반한 중대한 것으로서 객관적으로 명백하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두59713",
+  "date": "2017-04-13",
+  "file": "대법원_2017-04-13_2016두59713.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이미 지주회사인 원고가 비계열 국내회사 주식 51%를 일시 취득해 자회사로 편입하며 과점주주가 된 경우 간주취득세 배제조항(구 조특법 제120조 제6항 제8호) 적용",
+    "branch": "B",
+    "event_date": "2010-10-14",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": 51,
+    "B_at_establishment": false,
+    "B_actual_control": null,
+    "B_acquisition_act": true,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "기존 지주회사가 계열회사 아닌 국내회사 주식을 일시에 취득해 자회사로 새로 편입하면서 과점주주가 된 경우도 감면조항의 '지주회사가 된 경우'에 해당하여 간주취득세 규정이 적용되지 않는다고 보아, 이와 달리 본 원심을 파기환송하였다. 대법원 법리 방향은 과세 위법(감면·배제조항 적용)이다.",
+    "legal_rules": [
+     "이미 공정거래법에 따라 설립 내지 전환된 지주회사가 계열회사가 아닌 국내 회사의 주식을 일시에 취득함으로써 그 국내 회사를 자회사로 새로 편입하여 과점주주가 된 경우에도 구 조세특례제한법 제120조 제6항 제8호의 '지주회사가 된 경우'에 해당한다."
+    ]
+   }
+  ],
+  "quote": "이미 공정거래법에 따라 설립 내지는 전환된 지주회사가 계열회사가 아닌 국내 회사의 주식을 일시에 취득함으로써 국내 회사를 자회사로 새로 편입하여 국내 회사의 과점주주가 된 경우에도, 감면조항에서 정하고 있는 '지주회사가 된 경우'에 해당한다."
+ },
+ {
+  "case": "2014두13706",
+  "date": "2017-05-31",
+  "file": "대법원_2017-05-31_2014두13706.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2007. 12. 31. 법률 제8835호로 개정되기 전의 것)",
+   "law_promulgation_no": "8835"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도담보로 넘긴 명의신탁 주식을 되돌려 받은 명의개서가 과점주주 간주취득(지분율 증가)인지",
+    "branch": "B",
+    "event_date": "2006-10-31",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": 100,
+    "B_ratio_after": 79.67,
+    "B_at_establishment": false,
+    "B_actual_control": true,
+    "B_acquisition_act": false,
+    "B_property_excluded": null,
+    "B_group_related": "원고와 특수관계자(명의수탁자) 소외 3의 합산 지분 79.67%로 피고가 과점주주로 봄",
+    "holding": "not_liable",
+    "holding_reason": "no_increase",
+    "holding_note": "원고는 설립 시부터 2005. 5. 30.까지 명의신탁 형태로 발행주식 전부를 보유한 실질 1인 주주였고, 소외 5 등에의 이전은 투자금 보전을 위한 양도담보여서 그 반환에 따른 명의개서는 '주식을 취득하여 과점주주가 된 경우'가 아니며, 설령 취득이더라도 5년 내 최고비율보다 증가하지 않아 비과세라는 원심을 지지하였다. 과점주주 해당 및 지분율 증가는 주주권을 실질적으로 행사하는 주식을 기준으로 판단한다.",
+    "legal_rules": [
+     "실질귀속자 과세의 원칙(구 국세기본법 제14조 제1항)은 구 지방세법 제82조에 의하여 지방세에 준용된다.",
+     "간주취득세 납세의무를 부담하는 과점주주 해당 여부는 주주명부상 명의가 아니라 의결권 등을 통하여 주주권을 실질적으로 행사하여 법인의 운영을 지배하는지를 기준으로 판단한다.",
+     "주식을 취득하여 과점주주가 되었는지와 구 지방세법 시행령 제78조 제2항에 따라 과점주주의 주식 비율이 증가되었는지도 주주권을 실질적으로 행사하는 주식을 기준으로 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두43554",
+  "date": "2017-06-08",
+  "file": "대법원_2017-06-08_2014두43554.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양보증회사가 신탁으로 토지를 이전받은 후 보증이행(분양대금 환급)으로 같은 토지를 재차 취득한 것인지",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "trust",
+    "A_price_paid": null,
+    "A_registered": true,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": true,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "other",
+    "holding_note": "분양보증회사가 신탁계약을 원인으로 토지를 이전받은 것 자체가 '부동산 취득'에 해당하고, 이후 분양대금 환급이나 제3자 매각으로 같은 토지를 재차 취득한 것으로 볼 수 없으며, 당초 신탁 취득이 비과세되었다고 달리 볼 것이 아니라고 보았다. 새로운 취득으로 보아 한 부과처분을 위법하다고 한 원심을 지지하였다.",
+    "legal_rules": [
+     "구 지방세법 제105조 제1항의 '부동산 취득'은 특별한 사정이 없는 한 실질적으로 완전한 내용의 소유권을 취득하는지 여부와 관계없이 소유권이전등기를 넘겨받는 등으로 부동산을 취득하는 모든 경우를 포함한다.",
+     "구 지방세법 제110조 제1호 (가)목은 신탁을 원인으로 수탁자가 신탁재산을 이전받는 것도 '취득'에 해당함을 전제로 취득세를 부과하지 않도록 한 것이다.",
+     "분양보증회사가 신탁계약을 원인으로 토지를 이전받은 후 주택분양보증의 이행으로 분양대금을 환급하거나 신탁부동산을 매각한다고 하여 재차 동일한 토지를 취득하는 것으로 볼 수 없고, 당초 취득이 비과세되었다고 달리 볼 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "분양보증회사가 주택분양보증을 위하여 신탁계약을 체결하고 이를 원인으로 하여 위탁자로부터 신탁재산인 토지를 이전받았다면 이는 구 지방세법 제105조 제1항에서 정한 '부동산 취득'에 해당한다. 그 후 주택분양보증의 이행으로 수분양자들에게 분양대금을 환급해 주거나 신탁부동산을 제3자에게 매각한다고 하여 재차 동일한 토지를 취득하는 것으로 볼 수 없다."
+ },
+ {
+  "case": "2015두49696",
+  "date": "2017-06-08",
+  "file": "대법원_2017-06-08_2015두49696.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보증사고 후 분양보증회사가 체결한 신탁계약·신탁등기가 목적 불능으로 무효인지",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "분양보증회사가 분양이행·환급이행 후 신탁부동산 처분 목적으로 체결한 신탁계약은 목적이 위법하거나 원시적 불능이라 할 수 없어 유효하다는 원심을 지지하였다.",
+    "legal_rules": [
+     "구 신탁법 제5조 제2항은 신탁이 강행법규에 반하는 등 목적이 위법하거나 원시적 불능인 급부를 목적으로 하면 효력을 인정할 수 없다는 취지이고, 분양보증회사가 분양이행 또는 환급이행 후 신탁부동산을 처분할 목적으로 체결한 신탁계약은 목적이 위법하거나 불능한 때에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "신탁으로 토지를 이전받은 분양보증회사가 분양대금 환급으로 토지를 재취득한 것인지",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "trust",
+    "A_price_paid": null,
+    "A_registered": true,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": true,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "other",
+    "holding_note": "분양보증회사가 신탁계약을 원인으로 토지를 이전받은 것이 이미 '부동산 취득'이므로 이후 분양대금 대부분을 환급했더라도 다시 취득한 것이 아니고, 신탁 취득이 비과세되었다고 달리 볼 것이 아니라며 처분을 위법하다고 본 원심을 지지하였다.",
+    "legal_rules": [
+     "구 지방세법 제105조 제1항의 '부동산 취득'은 특별한 사정이 없는 한 실질적으로 완전한 내용의 소유권을 취득하는지 여부와 관계없이 소유권이전등기를 넘겨받는 등으로 부동산을 취득하는 모든 경우를 포함한다.",
+     "분양보증회사가 신탁계약을 원인으로 신탁재산인 토지를 이전받으면 '부동산 취득'에 해당하고, 그 후 분양대금을 환급하였더라도 이미 취득한 토지를 다시 취득한 것으로 볼 수 없으며, 당초 신탁 취득이 비과세되었다고 달리 볼 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "분양보증회사가 주택분양보증을 위하여 위탁자와 신탁계약을 체결하고 이를 원인으로 위탁자로부터 신탁재산인 토지를 이전받았다면 이는 구 지방세법 제105조 제1항에서 정한 '부동산 취득'에 해당한다. 그 후 주택분양보증의 이행으로 수분양자들에게 분양대금을 환급해 주었다고 하더라도 이미 취득한 토지를 다시 취득한 것으로 볼 수 없다."
+ },
+ {
+  "case": "2015두60808",
+  "date": "2017-06-08",
+  "file": "대법원_2017-06-08_2015두60808.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양보증회사가 신탁으로 토지를 이전받은 후 보증사고로 분양대금을 환급한 것이 토지의 재취득인지",
+    "branch": "A",
+    "event_date": "2009-11-26",
+    "A_acquisition_kind": "trust",
+    "A_price_paid": null,
+    "A_registered": true,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": true,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "other",
+    "holding_note": "원고는 2007. 11. 19. 신탁을 원인으로 토지 소유권이전등기를 받아 이미 '부동산 취득'을 하였으므로, 2009. 11. 26.경까지 보증사고로 분양대금을 환급했더라도 이미 취득한 토지를 다시 취득한 것이 아니며, 신탁 취득이 비과세되었다고 달리 볼 것도 아니라고 보았다. 처분을 위법하다고 한 원심을 지지하였다.",
+    "legal_rules": [
+     "구 지방세법 제105조 제1항의 '부동산 취득'은 특별한 사정이 없는 한 실질적으로 완전한 내용의 소유권을 취득하는지 여부와 관계없이 소유권이전등기를 넘겨받는 등으로 부동산을 취득하는 모든 경우를 포함한다.",
+     "분양보증회사가 신탁계약을 원인으로 신탁재산인 토지를 이전받으면 '부동산 취득'에 해당하고, 그 후 보증사고로 분양대금을 환급하거나 토지를 제3자에게 매각하더라도 이미 취득한 토지를 다시 취득한 것으로 볼 수 없으며, 신탁 취득이 비과세되었다고 달리 볼 것도 아니다."
+    ]
+   }
+  ],
+  "quote": "분양보증회사가 주택분양보증을 위하여 위탁자와 신탁계약을 체결하고 이를 원인으로 위탁자로부터 신탁재산인 토지를 이전받았다면 이는 구 지방세법 제105조 제1항에서 정한 '부동산 취득'에 해당한다. 그 후 보증사고가 발생함에 따라 ... 분양대금을 환급해 주거나 신탁재산인 토지를 제3자에게 매각하더라도 이미 취득한 토지를 다시 취득한 것으로 볼 수 없다."
+ },
+ {
+  "case": "2015두44363",
+  "date": "2017-06-15",
+  "file": "대법원_2017-06-15_2015두44363.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신탁으로 토지를 이전받은 분양보증회사가 분양대금 환급 시점에 토지를 별도로 취득했는지",
+    "branch": "A",
+    "event_date": "2009-03-13",
+    "A_acquisition_kind": "trust",
+    "A_price_paid": null,
+    "A_registered": true,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": true,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "other",
+    "holding_note": "분양보증회사가 신탁계약을 원인으로 토지를 이전받는 것이 '부동산 취득'이고 다만 비과세될 뿐이므로, 분양대금을 환급했다는 사정만으로 별도의 취득행위가 있다고 볼 수 없다는 원심을 지지하여 피고들의 상고를 기각하였다.",
+    "legal_rules": [
+     "구 지방세법 제105조 제1항의 '부동산 취득'은 실질적으로 완전한 내용의 소유권을 취득하는지 여부와 관계없이 소유권이전의 형식에 의한 부동산 취득의 모든 경우를 포함한다.",
+     "분양보증회사가 신탁계약을 원인으로 신탁재산인 토지를 이전받는 것은 '부동산 취득'에 해당하고 구 지방세법 제110조 제1호 (가)목에 의하여 과세대상에서 제외될 뿐이므로, 분양대금 환급 사정만으로 별도의 취득행위가 있다고 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도계약을 원인으로 등기된 아파트 소유권이전등기의 실질이 신탁인지와 등록세 과세표준·세율(무상취득 등기)",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "양도계약과 신탁계약 모두 보증채권 담보 목적이고 아파트 미완공으로 부득이 양도계약을 등기원인으로 내세운 것이며 처분 후 신탁계약상 정산의무를 지는 점 등에서 등기원인의 실질은 신탁으로서 '무상으로 인한 소유권 취득' 등기라고 보아, 유상취득 등록세율과 사실상 취득가액을 적용한 원심의 원고 패소 부분을 파기환송하였다(등록세 쟁점).",
+    "legal_rules": [
+     "수탁자는 재산권을 이전받기 위하여 따로 대가를 출연하지 않으므로 신탁재산 소유권이전등기는 구 지방세법 제131조 제1항 제2호의 '무상으로 인한 소유권의 취득'에 해당하고, 무상 취득 여부는 등기부의 형식적 기재와 관계없이 등기원인 또는 권리관계의 실질에 따라 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두28414",
+  "date": "2017-07-11",
+  "file": "대법원_2017-07-11_2012두28414.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2005. 8. 4. 법률 제7678호로 개정되기 전의 것)",
+   "law_promulgation_no": "7678"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "임원들 명의로 매수·등기한 농지에 대해 매매대금을 부담한 회사(명의신탁자)가 사실상 취득했는지(계약명의신탁)",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": true,
+    "A_registered": false,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": "contract",
+    "A_taxpayer_role": "nominee_truster",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "nominee",
+    "holding_note": "임원들이 업무약정(명의신탁약정)에 따라 직접 계약당사자로 매매계약을 체결하였고 원고에게 법률효과를 귀속시킬 특별한 사정이 없어 계약명의신탁이므로, 원고가 대금을 사실상 부담했더라도 사실상 취득이 아니어서 납세의무가 없다고 보았다. 원심이 3자간 등기명의신탁으로 본 것은 잘못이나 처분이 위법하다는 결론은 정당하다고 하였다.",
+    "legal_rules": [
+     "사실상의 취득이란 일반적으로 등기와 같은 소유권 취득의 형식적 요건을 갖추지는 못하였으나 대금의 지급과 같은 소유권 취득의 실질적 요건을 갖춘 경우를 말한다.",
+     "계약명의신탁에서 명의신탁자는 매매계약의 당사자가 아니고 명의신탁약정도 무효여서 소유권이전등기를 청구할 지위가 없으므로, 매매대금을 부담하였더라도 부동산을 사실상 취득한 것으로 볼 수 없어 취득세 납세의무가 성립하지 않는다.",
+     "타인을 통하여 부동산을 매수하면서 매수인 명의를 그 타인 명의로 하기로 하였다면, 명의신탁자에게 계약의 법률효과를 직접 귀속시킬 의도로 계약을 체결하였다는 등의 특별한 사정이 없는 한 계약명의신탁에 해당한다."
+    ]
+   }
+  ],
+  "quote": "계약명의신탁에 의하여 부동산의 등기를 매도인으로부터 명의수탁자 앞으로 이전한 경우 명의신탁자는 매매계약의 당사자가 아니고 명의수탁자와 체결한 명의신탁약정도 무효이어서 ... 명의신탁자가 매매대금을 부담하였더라도 그 부동산을 사실상 취득한 것으로 볼 수 없으므로, 명의신탁자에게는 취득세 납세의무가 성립하지 않는다."
+ },
+ {
+  "case": "2017두38058",
+  "date": "2017-07-11",
+  "file": "대법원_2017-07-11_2017두38058.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것)",
+   "law_promulgation_no": "12153"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이미 과점주주(78%)인 원고가 타인 명의 주식 22%를 이전받은 것이 명의신탁 주식의 명의회복인지, 새로운 취득으로 지분율이 증가한 것인지",
+    "branch": "B",
+    "event_date": "2012-07-23",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": 78,
+    "B_ratio_after": 100,
+    "B_at_establishment": false,
+    "B_actual_control": true,
+    "B_acquisition_act": true,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "원고가 인수대금을 지급했다는 객관적 자료가 없고 명의신탁계약서는 소급 작성되었으며 명의인 소외 2가 회사 의사결정에 실질 관여한 점 등에 비추어, 원고가 2012. 7. 23. 이전부터 이 사건 주식의 실질주주였다고 보기 어렵다고 하였다. 명의회복에 불과하다며 처분을 위법하다고 본 원심을 파기환송하였다(과세 적법 방향).",
+    "legal_rules": [
+     "간주취득세 납세의무를 부담하는 과점주주 해당 여부는 주주명부상의 주주 명의가 아니라 의결권 등을 통하여 주주권을 실질적으로 행사하여 법인의 운영을 지배하는지를 기준으로 판단하고, 과점주주의 주식 비율 증가 여부도 주주권을 실질적으로 행사하는 주식을 기준으로 판단한다.",
+     "명의상 주주가 아닌 제3자에 의하여 주주권이 실질적으로 행사되었는지는 주식 취득자금의 출처, 명의상 주주와 제3자의 관계, 명의 등재 경위 및 목적, 주주권 행사의 의사결정과정 등 여러 사정을 종합하여 엄격하게 판단하여야 하고, 과점주주의 주식 비율 증가 여부 판단에서도 마찬가지이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2015두39026",
+  "date": "2017-09-12",
+  "file": "대법원_2017-09-12_2015두39026.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것)",
+   "law_promulgation_no": "7843"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "계약명의신탁의 명의수탁자가 매매대금을 모두 지급한 후 제3자에게 전매하여 중간생략등기된 경우 명의수탁자의 사실상 취득",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": true,
+    "A_registered": false,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": "contract",
+    "A_taxpayer_role": "nominee_holder",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "nominee",
+    "holding_note": "원고는 회사와의 계약명의신탁약정에 따라 자기 명의로 매매계약을 체결하고 대금을 전부 지급하였으므로, 소유권이전등기 없이 제3자에게 전매되어 매도인으로부터 제3자에게 직접 등기되었더라도 사실상 취득자로서 취득세 납세의무가 있다는 원심을 지지하였다.",
+    "legal_rules": [
+     "사실상의 취득이란 일반적으로 등기와 같은 소유권 취득의 형식적 요건을 갖추지는 못하였으나 대금의 지급과 같은 소유권 취득의 실질적 요건을 갖춘 경우를 말한다.",
+     "계약명의신탁약정에 따라 명의수탁자가 당사자가 되어 명의신탁약정을 알지 못하는 소유자와 매매계약을 체결한 경우 그 계약은 유효하므로, 매매대금을 모두 지급하면 소유권이전등기를 마치지 않았더라도 명의수탁자에게 취득세 납세의무가 성립하고, 이후 제3자에게 전매하여 최초 매도인이 제3자에게 직접 이전등기를 마친 경우에도 마찬가지이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "중간생략등기로 취득사실을 은폐한 경우 10년 부과제척기간 적용",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 명의 등기 없이 매수인을 변경해 매도인에서 제3자로 직접 등기한 것은 조세 부과징수를 곤란하게 하는 적극적 부정행위로 보아 10년 부과제척기간을 적용한 원심을 지지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "명의신탁자와 명의수탁자가 계약명의신탁약정을 맺고 명의수탁자가 당사자가 되어 명의신탁약정이 있다는 사실을 알지 못하는 소유자와 부동산에 관한 매매계약을 체결한 경우 그 계약은 일반적인 매매계약과 다를 바 없이 유효하므로, 그에 따라 매매대금을 모두 지급하면 소유권이전등기를 마치지 아니하였더라도 명의수탁자에게 취득세 납세의무가 성립하고, 이후 그 부동산을 제3자에게 전매하고서도 최초의 매도인이 제3자에게 직접 매도한 것처럼 소유권이전등기를 마친 경우에도 마찬가지이다."
+ },
+ {
+  "case": "2015두52296",
+  "date": "2017-12-13",
+  "file": "대법원_2017-12-13_2015두52296.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "교회가 실질 사용한 토지를 상속한 상속인의 취득세 납세의무(실질과세원칙)",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "피상속인(목사)이 토지의 완전한 소유권을 취득하였고 원고 등 상속인이 이를 상속한 이상, 사용·수익하지 못했더라도 상속인에게 취득세 납세의무가 성립한다는 원심을 지지하였다(실질과세원칙 위배 아님).",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "교회와의 화해권고결정(소유권이전등기 이행)이 후발적 경정청구사유인지",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "화해권고결정은 피상속인의 소유권 취득과 상속이라는 법률효과가 다른 것으로 확정된 것이 아니라 오히려 이를 전제로 한 것이어서 후발적 경정청구사유가 아니라는 원심을 지지하였다.",
+    "legal_rules": [
+     "구 국세기본법 제45조의2 제2항 제1호의 '거래 또는 행위 등이 그에 관한 소송에 대한 판결 등에 의하여 다른 것으로 확정되었을 때'는 최초의 신고 등 이후 그 거래 또는 행위 등에 관한 분쟁이 발생하여 판결 등에 의하여 그 존부나 법률효과 등이 다른 내용으로 확정됨으로써 최초의 신고 등이 정당하게 유지될 수 없게 된 경우를 의미한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "교회가 목사에게 보존등기 명의신탁한 유치원 건물에 대한 명의수탁자 상속인의 취득세 납세의무",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": false,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": "two_party",
+    "A_taxpayer_role": "nominee_holder",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "nominee",
+    "holding_note": "유치원 건물은 교회가 목사에게 소유권보존등기 명의를 신탁한 것으로 부동산실명법상 보존등기가 무효이므로 상속인들은 말소등기의무를 승계한 것에 불과하고 상속등기도 마치지 않아 취득세 납부의무가 없다는 원심을 지지하고 피고 상고를 기각하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두67810",
+  "date": "2018-02-08",
+  "file": "대법원_2018-02-08_2017두67810.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2013. 1. 1. 법률 제11617호로 개정되기 전의 것)",
+   "law_promulgation_no": "11617"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "담보신탁된 부동산 지분에 관한 위탁자 지위(양도·채무인수 계약)를 이전받은 원고가 계약일에 사실상 취득했는지",
+    "branch": "A",
+    "event_date": "2012-12-03",
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": false,
+    "A_registered": false,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "buyer",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "not_acquired",
+    "holding_note": "신탁등기로 소유권은 대내외적으로 수탁자에게 완전히 이전되므로 위탁자 지위 이전은 '부동산의 취득'이 아니어서 새 위탁자가 신탁재산을 사실상 취득한 것으로 볼 수 없고(2015. 12. 29. 신설 제7조 제15항은 창설적 규정), 계약일에 대금의 거의 전부가 지급되었다고 보기도 어려워 사실상 취득이 없다는 원심을 지지하였다.",
+    "legal_rules": [
+     "사실상 취득이란 등기와 같은 소유권 취득의 형식적 요건을 갖추지 못하였으나 매매대금의 지급과 같은 소유권 취득의 실질적 요건을 갖춘 경우를 말한다.",
+     "부동산 신탁에서 수탁자 앞으로 소유권이전등기를 마치면 소유권이 대내외적으로 수탁자에게 완전히 이전되므로, 위탁자 지위의 이전은 '부동산의 취득'에 해당하지 않고 새로운 위탁자가 신탁재산을 사실상 취득한 것으로 볼 수 없다(원심 판단 수긍).",
+     "2015. 12. 29. 신설된 지방세법 제7조 제15항(위탁자 지위 이전 시 취득 간주)은 창설적 규정이다(원심 판단 수긍)."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두64897",
+  "date": "2018-02-28",
+  "file": "대법원_2018-02-28_2017두64897.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되어 2011. 1. 1. 시행되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "잔금 지급 전 매수인 지위를 신탁회사에 승계시키고 탈퇴한 원매수인들이 토지를 사실상 취득했는지",
+    "branch": "A",
+    "event_date": "2009-10-15",
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": false,
+    "A_registered": false,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "buyer",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "not_acquired",
+    "holding_note": "원고들은 잔금 미지급 상태에서 신탁계약과 승계계약으로 매수인 지위를 코람코자산신탁에 넘기고 매매계약에서 탈퇴하였고, 잔금은 신탁회사가 자기 명의로 지급하였으므로 잔금지급일 기준 사실상 취득자는 신탁회사이며, 내부적으로 원고들이 잔금을 부담했더라도 달리 볼 수 없고 3자간 등기명의신탁도 아니라는 원심을 지지하였다.",
+    "legal_rules": [
+     "사실상의 취득이란 일반적으로 등기와 같은 소유권 취득의 형식적 요건을 갖추지 못하였으나 대금의 지급과 같은 소유권 취득의 실질적 요건을 갖춘 경우를 말한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두43110",
+  "date": "2018-03-22",
+  "file": "대법원_2018-03-22_2014두43110.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 1. 1. 법률 제9924호로 개정되기 전의 것)",
+   "law_promulgation_no": "9924"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대금을 모두 지급하고 3자간 등기명의신탁으로 수탁자 명의 등기를 한 명의신탁자가 이후 자기 명의로 이전등기한 경우 등기일에 새로운 취득세 납세의무가 성립하는지(전원합의체)",
+    "branch": "A",
+    "event_date": "2012-05-10",
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": true,
+    "A_registered": true,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": "three_party",
+    "A_taxpayer_role": "nominee_truster",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": true,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "nominee",
+    "holding_note": "[다수의견] 3자간 등기명의신탁에서도 매매계약은 유효하고 명의신탁자가 매수인이므로 대금을 모두 지급한 잔금지급일에 명의신탁자에게 사실상 취득에 따른 납세의무가 성립하고, 이후 자기 명의로 이전등기를 마친 것은 형식적 요건을 추가로 갖춘 것에 불과하여 등기일(2012. 5. 10.)에 새로운 납세의무가 성립하지 않는다고 하였다. 경정거부처분이 위법하다는 원심을 지지하였다. 반대의견(5인)은 명의수탁자 등기 시 수탁자에게 납세의무가 성립하고 명의신탁자는 자기 명의 등기 시 취득한다고 보았다.",
+    "legal_rules": [
+     "매수인이 매매계약을 체결하고 소유권이전등기에 앞서 매매대금을 모두 지급한 경우 사실상의 잔금지급일에 '사실상 취득'에 따른 취득세 납세의무가 성립하고, 그 후 매매를 원인으로 소유권이전등기를 마치더라도 이는 형식적 요건을 추가로 갖춘 것에 불과하여 등기일에 새로운 취득세 납세의무가 성립하지 않는다.",
+     "이 법리는 매매대금을 모두 지급하여 부동산을 사실상 취득한 자가 3자간 등기명의신탁 약정에 따라 명의수탁자 명의로 등기하였다가 그 후 자신의 명의로 소유권이전등기를 마친 경우에도 마찬가지로 적용된다.",
+     "3자간 등기명의신탁에서 매도인과 명의신탁자 사이의 매매계약은 유효하므로 명의신탁자가 매매대금을 모두 지급하면 잔금지급일에 사실상 취득에 따른 납세의무가 성립하고, 이후 무효인 명의수탁자 명의 등기를 하였다는 사정으로 이미 성립한 납세의무가 소멸하지 않는다."
+    ]
+   }
+  ],
+  "quote": "매수인이 부동산에 관한 매매계약을 체결하고 소유권이전등기에 앞서 매매대금을 모두 지급한 경우 사실상의 잔금지급일에 구 지방세법 제105조 제2항에서 규정한 '사실상 취득'에 따른 취득세 납세의무가 성립하고, 그 후 그 사실상의 취득자가 부동산에 관하여 매매를 원인으로 한 소유권이전등기를 마치더라도 ... 등기일에 ... 새로운 취득세 납세의무가 성립하는 것은 아니다. 이러한 법리는 ... 3자간 등기명의신탁 약정에 따라 명의수탁자 명의로 소유권이전등기를 마쳤다가 그 후 ... 자신의 명의로 소유권이전등기를 마친 경우에도 마찬가지로 적용된다."
+ },
+ {
+  "case": "2017두35844",
+  "date": "2018-03-29",
+  "file": "대법원_2018-03-29_2017두35844.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되어 2011. 1. 1.부터 시행되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "환지방식 도시개발사업에서 조합이 납부한 각종 부담금이 조합원의 건축물 신축·지목변경 취득세 과세표준에 포함되는지",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "환지방식 도시개발사업에서 지목변경·신축에 필수적인 비용은 체비지 매각으로 충당되어 조합원 부담으로 귀속되므로 조합이 지급했더라도 과세표준에 포함된다는 원심을 지지하였다(과세표준 쟁점).",
+    "legal_rules": [
+     "취득가격에는 취득시기 이전에 지급원인이 발생 또는 확정된 직접비용과 그에 준하는 간접비용이 포함된다.",
+     "환지 방식의 도시개발사업에서 토지의 지목변경 또는 건축물 신축에 필수적으로 소요되는 비용은 조합원이 제공한 체비지 매각 등으로 충당되어 조합원 부담으로 귀속되므로, 조합이 지급하였더라도 조합원의 취득세 과세표준에 포함된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "아파트 신축을 위한 대지조성 과정의 지목변경이 환지에 의한 취득 비과세(구 지방세법 제109조 제3항) 대상인지",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "other",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": false,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "비과세는 환지로 인한 토지취득이나 지목변경을 전제로 하는데 이 사건 지목변경은 환지계획이 아니라 아파트 신축을 위한 대지조성 과정에서 이루어져 적용 여지가 없다는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "건축물 공사가 수반되는 토지의 지목 사실상 변경 시점과 조경공사비 과세표준 포함",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "지목의 사실상 변경은 토지의 주된 용도의 사실상 변경으로서 여러 사정을 종합하여 객관적으로 판단하고, 건축물 공사가 수반되면 건축물 부속토지 기능을 갖추는 시점(아파트 완공)에 지목이 변경되므로 그 전에 지급된 조경공사비는 과세표준에 포함된다는 원심을 지지하였다.",
+    "legal_rules": [
+     "토지의 지목을 사실상 변경한다는 것은 토지의 주된 용도를 사실상 변경하는 것을 의미하고, 그 변경 여부는 토지 현황의 물리적 변경뿐 아니라 상하수도·도시가스·전기통신공사 유무 등 여러 사정을 종합하여 객관적으로 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두74672",
+  "date": "2018-04-26",
+  "file": "대법원_2018-04-26_2017두74672.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것)",
+   "law_promulgation_no": "12153"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도 후 이전등기 전 사망한 피상속인의 부동산을 상속인이 등기 없이 상속한 경우 취득세 납세의무",
+    "branch": "A",
+    "event_date": "2013-03-28",
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": false,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "농지 외 부동산을 상속한 경우 상속등기를 마쳤는지를 따질 것 없이 취득세 납세의무가 성립한다고 하였다. 상속인들이 피상속인으로부터 매수인에게 직접 이전등기를 해주었어도 상속에 따른 납세의무가 성립함을 전제로 하였다.",
+    "legal_rules": [
+     "농지 외의 부동산을 상속한 경우 상속에 따른 등기를 마쳤는지를 따질 것 없이 그에 관한 취득세 납세의무가 성립한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "등기하지 않은 상속 취득에 적용되는 취득세율(1천분의 28 vs 중과기준세율)",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상속을 원인으로 농지 외 부동산을 취득하고 등기를 마치지 않은 경우에도 구 지방세법 제11조 제1항 제1호 (나)목의 세율(1천분의 28)이 적용되는데, 중과기준세율을 적용한 원심은 법리오해라며 파기환송하였다(세율 쟁점).",
+    "legal_rules": [
+     "상속인이 상속을 원인으로 농지 외의 부동산을 취득하였으나 등기를 마치지 아니한 경우에도 구 지방세법 제11조 제1항 제1호 (나)목의 취득세율이 적용된다."
+    ]
+   }
+  ],
+  "quote": "농지 외의 부동산을 상속한 경우에 상속에 따른 등기를 마쳤는지를 따질 것 없이 그에 관한 취득세 납세의무가 성립하고, 다른 특례 규정이 없다면 그 세율은 이 사건 조항에 따라야 한다."
+ },
+ {
+  "case": "2015두57345",
+  "date": "2018-09-13",
+  "file": "대법원_2018-09-13_2015두57345.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세기본법(2015. 5. 18. 법률 제13293호로 개정되기 전의 것)",
+   "law_promulgation_no": "13293"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양 아파트 소유권이전등기 후 계약조건 성취로 잔금 일부를 시세하락분과 상계(대금감액)한 경우 취득세 경정청구 가부",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": null,
+    "A_registered": true,
+    "A_contract_rescinded": false,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "buyer",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "other",
+    "holding_note": "등기 이후 계약 조건이 성취되어 대금이 감액되었더라도 당초 취득가액 기준의 적법한 취득행위가 존재하는 이상 이미 성립한 조세채권에 영향이 없어 통상·후발적 경정청구 사유가 아니라고 보아, 경정거부처분이 적법하다는 원심 결론을 지지하였다.",
+    "legal_rules": [
+     "취득세는 재화의 이전이라는 사실 자체를 포착하여 담세력을 인정하는 유통세로 취득자가 재화를 사용·수익·처분하여 얻을 이익을 포착하는 것이 아니다.",
+     "부동산 취득세는 취득행위를 과세객체로 하는 행위세이므로 조세채권은 취득행위라는 과세요건 사실이 존재함으로써 당연히 발생하고, 일단 적법하게 취득한 이상 그 후 계약이 합의해제되거나 해제조건 성취·해제권 행사 등으로 소급 실효되더라도 이미 성립한 조세채권의 행사에 영향을 줄 수 없다.",
+     "매매계약에 따른 소유권이전등기 이후 계약 조건이 사후 성취되어 대금감액이 이루어졌더라도 특별한 사정이 없는 한 취득 당시 과세표준 기준으로 성립한 조세채권에 영향이 없으므로, 이를 이유로 통상의 경정청구나 후발적 경정청구를 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "매매계약에 따른 소유권이전등기가 마쳐진 이후 매매계약에서 정한 조건이 사후에 성취되어 대금감액이 이루어졌다 하더라도, 당초의 취득가액을 기준으로 한 적법한 취득행위가 존재하는 이상 위와 같은 사유는 특별한 사정이 없는 한 취득행위 당시의 과세표준을 기준으로 성립한 조세채권의 행사에 아무런 영향을 줄 수 없다."
+ },
+ {
+  "case": "2018두38345",
+  "date": "2018-09-13",
+  "file": "대법원_2018-09-13_2018두38345.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세기본법(2016. 12. 27. 법률 제14474호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "14474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "잔금 미지급 상태로 소유권이전등기 후 잔금지체를 이유로 매매계약이 해제(조정갈음결정 확정)된 경우 취득세 경정청구 가부",
+    "branch": "A",
+    "event_date": "2013-02-25",
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": false,
+    "A_registered": true,
+    "A_contract_rescinded": true,
+    "A_rescinded_before_acquisition": false,
+    "A_nominee": null,
+    "A_taxpayer_role": "buyer",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "after_rescission_still",
+    "holding_note": "원고는 잔금을 다 지급하지 않았으나 2013. 2. 25. 소유권이전등기를 마쳐 취득하였고, 이후 잔금지체로 계약 해제를 확인하는 조정갈음결정(2015. 12. 12.)이 확정되었더라도 이미 성립한 조세채권에 영향이 없어 경정청구 사유가 아니라는 원심을 지지하였다.",
+    "legal_rules": [
+     "취득세는 재화의 이전이라는 사실 자체를 포착하여 담세력을 인정하는 유통세로 취득자가 재화를 사용·수익·처분하여 얻을 이익을 포착하는 것이 아니다.",
+     "부동산 취득세는 취득행위를 과세객체로 하는 행위세이므로 조세채권은 취득행위라는 과세요건 사실이 존재함으로써 당연히 발생하고, 일단 적법하게 취득한 이상 그 후 계약이 합의해제되거나 해제조건 성취·해제권 행사 등으로 소급 실효되더라도 이미 성립한 조세채권의 행사에 영향을 줄 수 없다.",
+     "매매계약에 따른 소유권이전등기 이후 잔금 지체로 인한 해제권 행사로 계약이 해제되었음을 전제로 한 조정을 갈음하는 결정이 확정되었더라도 특별한 사정이 없는 한 성립한 조세채권에 영향이 없어 통상의 경정청구나 후발적 경정청구를 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "매매계약에 따른 소유권이전등기를 마친 이후 계약이 잔금 지체로 인한 해제권 행사로 해제되었음을 전제로 한 조정을 갈음하는 결정이 확정되었다고 하더라도, 일단 적법한 취득행위가 존재하였던 이상 위와 같은 사유는 특별한 사정이 없는 한 취득행위 당시의 과세표준을 기준으로 성립한 조세채권의 행사에 아무런 영향을 줄 수 없다."
+ },
+ {
+  "case": "2018두44753",
+  "date": "2018-10-04",
+  "file": "대법원_2018-10-04_2018두44753.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것)",
+   "law_promulgation_no": "12153"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "워크아웃 중 무상감자 이행을 위해 반대주주 주식을 매수해 지분율이 증가한 직후 채권단에 처분권·의결권을 위임하고 경영권을 포기한 과점주주의 실질 지배 증가 여부",
+    "branch": "B",
+    "event_date": "2011-04-15",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": 59.96,
+    "B_ratio_after": 76.2,
+    "B_at_establishment": false,
+    "B_actual_control": false,
+    "B_acquisition_act": true,
+    "B_property_excluded": null,
+    "B_group_related": "원고, 남편 소외 1(대표이사), 모친 소외 2의 합산 지분",
+    "holding": "not_liable",
+    "holding_reason": "no_control",
+    "holding_note": "주식 취득 경위·목적(워크아웃 무상감자 이행), 취득 직후 채권은행에 처분권 일임과 경영권포기·의결권 위임으로 회사가 채권단 공동관리에 들어간 점 등을 종합하면 지분 증가분만큼 지배권이 실질적으로 증가했다고 보기 어렵다고 하였다. 취득 시점만을 기준으로 지배력 증가를 인정하고 이후 포기각서 제출은 영향이 없다고 본 원심을 파기환송하였다.",
+    "legal_rules": [
+     "간주취득세 납세의무를 부담하는 과점주주 해당 여부는 주주명부상 명의가 아니라 의결권 등을 통하여 주주권을 실질적으로 행사하여 법인의 운영을 지배하는지를 기준으로 판단하고, 이는 과점주주의 주식 비율 증가분에 대한 간주취득 판단에도 마찬가지로 적용된다.",
+     "지배권의 실질적 증가 여부는 해당 주식 취득 전후의 제반 사정을 전체적으로 고려하여 종합적으로 판단하여야 하고, 취득 시점만을 기준으로 할 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "간주취득세 납세의무 제도의 의의와 취지 및 실질과세의 원칙에 비추어 보더라도, 지배권의 실질적 증가 여부는 해당 주식 취득 전후의 제반 사정을 전체적으로 고려하여 종합적으로 판단하는 것이 옳다."
+ },
+ {
+  "case": "2018두49376",
+  "date": "2018-11-09",
+  "file": "대법원_2018-11-09_2018두49376.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2015. 12. 29. 법률 제13636호로 개정되기 전의 것)",
+   "law_promulgation_no": "13636"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "설립·증자 시 인수해 직원에게 명의신탁한 주식을 명의개서로 회복한 것이 과점주주 지분율 증가인지",
+    "branch": "B",
+    "event_date": "2015-12-30",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": 81.0,
+    "B_ratio_after": 96.97,
+    "B_at_establishment": false,
+    "B_actual_control": true,
+    "B_acquisition_act": false,
+    "B_property_excluded": null,
+    "B_group_related": "원고 단독 40.0%→59.0%, 특수관계인 합계 81.0%→96.97%(피고 산정, 명의 기준)",
+    "holding": "not_liable",
+    "holding_reason": "no_increase",
+    "holding_note": "명의수탁자 소외인은 명의 대여자에 불과하고 주주권을 실질적으로 행사한 것은 원고이므로 명의개서 전후 원고의 실질 소유비율은 동일하여 지분율 증가에 해당하지 않는다고 보았다. 실질 지배가 없었다며 처분이 적법하다고 본 원심을 파기환송하였다.",
+    "legal_rules": [
+     "구 지방세기본법 제17조 제1항의 실질귀속자 과세 원칙상 귀속 명의와 달리 실질적으로 귀속되는 자가 있으면 실질 귀속자를 납세의무자로 삼는다.",
+     "간주취득세 납세의무를 부담하는 과점주주 해당 여부는 주주명부상의 주주 명의가 아니라 의결권 등을 통하여 주주권을 실질적으로 행사하여 법인의 운영을 지배하는지를 기준으로 판단하고, 과점주주의 주식 비율 증가 여부도 주주권을 실질적으로 행사하는 주식을 기준으로 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2018두42559",
+  "date": "2019-01-17",
+  "file": "대법원_2019-01-17_2018두42559.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "19년간 과세하지 않은 학술연구단체 기숙사 부동산에 대한 재산세 부과가 신의성실 원칙에 반하는지(취득세 납세의무 쟁점 아님)",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "내무부장관 회신 후 피고가 19년간 취득세·재산세를 과세하지 않은 것은 비과세에 관한 묵시적 공적 견해표명이고 원고의 신뢰에 귀책사유가 없어, 임대 부분 초과 재산세 부과는 신의칙 위반으로 위법하다는 원심을 지지하였다. 재산세 사건으로 취득세 납세의무 판단은 없다.",
+    "legal_rules": [
+     "과세관청의 행위에 신의성실의 원칙이 적용되려면 ① 공적 견해표명, ② 납세자의 무귀책 신뢰, ③ 신뢰에 따른 행위, ④ 견해표명에 반하는 처분으로 인한 이익 침해가 있어야 한다.",
+     "공적 견해표명 여부는 행정조직상 형식적 권한분장에 구애되지 않고 담당자의 지위와 임무, 언동의 경위, 납세자의 신뢰가능성에 비추어 실질에 의하여 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2018두42559",
+  "date": "2019-01-17",
+  "file": "대법원_2019-01-17_2018두42559_618327.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "19년간 과세하지 않은 학술연구단체 기숙사 부동산에 대한 재산세 부과가 신의성실 원칙에 반하는지(취득세 납세의무 쟁점 아님)",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "내무부장관 회신 후 피고가 19년간 취득세·재산세를 과세하지 않은 것은 비과세에 관한 묵시적 공적 견해표명이고 원고의 신뢰에 귀책사유가 없어, 임대 부분 초과 재산세 부과는 신의칙 위반으로 위법하다는 원심을 지지하였다. 재산세 사건으로 취득세 납세의무 판단은 없다.",
+    "legal_rules": [
+     "과세관청의 행위에 신의성실의 원칙이 적용되려면 ① 공적 견해표명, ② 납세자의 무귀책 신뢰, ③ 신뢰에 따른 행위, ④ 견해표명에 반하는 처분으로 인한 이익 침해가 있어야 한다.",
+     "공적 견해표명 여부는 행정조직상 형식적 권한분장에 구애되지 않고 담당자의 지위와 임무, 언동의 경위, 납세자의 신뢰가능성에 비추어 실질에 의하여 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두42487",
+  "date": "2019-10-31",
+  "file": "대법원_2019-10-31_2016두42487.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것)",
+   "law_promulgation_no": "12153"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신탁으로 수탁자에게 이전된 토지의 지목 사실상 변경에 따른 간주취득세 납세의무자(수탁자)",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "other",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "신탁으로 수탁자 명의로 이전된 토지의 지목이 사실상 변경되어 가액이 증가한 경우 위탁자가 지목을 변경했더라도 간주취득세 납세의무자는 수탁자(원고)라고 보았다. 원심의 판단을 지지하였다.",
+    "legal_rules": [
+     "신탁법에 의한 신탁으로 수탁자에게 소유권이 이전된 토지의 지목이 사실상 변경됨으로써 가액이 증가한 경우, 위탁자가 지목을 사실상 변경하였더라도 간주취득세의 납세의무자는 수탁자이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "수탁자에게 부과된 지목변경 간주취득세에 관광단지 과세특례(구 지특법 제54조 제1항) 적용 요건",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "납세의무자인 수탁자가 관광단지개발 사업시행자로서 사업 시행을 위해 지목이 변경된 것으로 볼 수 있어야 특례가 적용되는데, 원고가 사업시행자라는 증거가 없어 특례를 적용하지 않은 처분이 적법하다는 원심을 지지하였다(감면 쟁점).",
+    "legal_rules": [
+     "간주취득세의 납세의무자인 수탁자가 관광단지개발 사업시행자로서 관광단지개발 사업을 시행하기 위하여 해당 토지의 지목이 사실상 변경된 것으로 볼 수 있어야 구 지방세특례제한법 제54조 제1항을 적용할 수 있다."
+    ]
+   }
+  ],
+  "quote": "신탁법에 의한 신탁으로 수탁자에게 소유권이 이전된 토지의 지목이 사실상 변경됨으로써 가액이 증가한 경우, 위탁자가 그 토지의 지목을 사실상 변경하였다고 하더라도 간주취득세의 납세의무자는 위탁자가 아니라 수탁자이다."
+ },
+ {
+  "case": "2019두53075",
+  "date": "2020-01-16",
+  "file": "대법원_2020-01-16_2019두53075.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2016. 3. 29. 법률 제14116호로 개정되기 전의 것)",
+   "law_promulgation_no": "14116"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축조합이 도시정비법상 무상양도받는 용도폐지 정비기반시설의 취득시기(준공인가 통지 시)와 부과제척기간",
+    "branch": "A",
+    "event_date": "2015-08-28",
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": true,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "용도폐지 정비기반시설의 무상양도는 무상승계취득이나 계약일을 상정할 수 없고 소유권변동시기가 법률(구 도시정비법 제65조 제4항)에 정해져 있어 그 전에는 사실상 취득이 없으므로, 취득시기는 준공인가 통지 시(2015. 8. 28.)라고 보았다. 사업시행인가일을 취득시기로 보아 제척기간이 도과했다는 원고 주장을 배척한 원심을 지지하였다.",
+    "legal_rules": [
+     "구 도시정비법 제65조 제2항 후단에 따라 사업시행자가 용도폐지되는 정비기반시설을 취득하는 것은 무상의 승계취득이고, 그 취득시기는 같은 조 제4항의 '정비사업이 준공인가되어 관리청에 준공인가통지를 한 때'이다.",
+     "계약에 의한 무상승계취득은 계약 성립 자체로 사실상 취득이 있으나, 상속·유증처럼 소유권변동시기가 법률에 규정된 무상승계취득은 그 시기 이전에는 사실상 취득이 있다고 보기 어렵다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비조합원용 토지인 정비기반시설 취득세 납세의무자(재건축조합)",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "이 사건 토지는 조합원에게 귀속되지 않는 비조합원용 토지로서 주택재건축조합인 원고가 납세의무자라는 원심을 지지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2020두49324",
+  "date": "2021-05-07",
+  "file": "대법원_2021-05-07_2020두49324.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2016. 12. 27. 법률 제14474호로 개정되기 전의 것)",
+   "law_promulgation_no": "14474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식 양도인(소외 1 등)과 원고 사이 경영지배관계(구 지방세기본법 제2조 제1항 제34호 (다)목) 특수관계 여부",
+    "branch": "B",
+    "event_date": "2016-04-19",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": 100,
+    "B_at_establishment": false,
+    "B_actual_control": null,
+    "B_acquisition_act": true,
+    "B_property_excluded": null,
+    "B_group_related": "소외 1이 원고 경영에 지배적 영향력을 행사하지 않아 (다)목 경영지배관계 특수관계인이 아님(원심 수긍)",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소외 1이 원고의 경영에 지배적 영향력을 행사하였다고 볼 수 없어 (다)목 경영지배관계가 없다는 원심 판단을 수긍하였다. 이 부분만으로 결론이 나지 않고 (나)목 쟁점에서 파기되었다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "원고 임원의 배우자·자녀로부터 법인 주식 전부를 양수한 경우 (나)목 경제적 연관관계 특수관계인 집단 내부 이전으로 지분율 증가가 없는지",
+    "branch": "B",
+    "event_date": "2016-04-19",
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": 100,
+    "B_ratio_after": 100,
+    "B_at_establishment": false,
+    "B_actual_control": null,
+    "B_acquisition_act": true,
+    "B_property_excluded": null,
+    "B_group_related": "양도인 소외 1 등이 원고 임원 소외 2와 생계를 함께하는 친족이면 (나)목에 따라 원고의 특수관계인이 되고 원고도 그들의 특수관계인으로 보아 하나의 과점주주 집단이 됨; 양도인이 해당 법인 주주가 아닌 임원(소외 2)을 매개로도 특수관계 판단 가능",
+    "holding": "not_liable",
+    "holding_reason": "no_increase",
+    "holding_note": "간주취득세 과점주주 해당 여부는 과점주주 집단의 총주식 비율 증가를 기준으로 하므로, 소외 1 등이 원고 임원과 생계를 함께하는 친족이어서 원고와 특수관계에 있다면 원고가 그들로부터 주식 전부를 양수해 새로 과점주주가 되었어도 집단 비율 변동이 없어 과세대상이 아닐 수 있다고 하였다. 소외 2가 주주가 아니라는 이유로 특수관계 판단을 하지 않은 원심을 심리미진으로 파기환송하였다(대법원 법리 방향은 불성립이나 생계 동일 여부 심리 필요).",
+    "legal_rules": [
+     "간주취득세 납세의무를 부담하는 과점주주 해당 여부는 특정 주주 1명의 주식 증가가 아니라 과점주주 집단이 소유한 총주식 비율의 증가를 기준으로 판단한다.",
+     "과점주주 집단 내부에서 주식이 이전되거나 기존 과점주주와 특수관계에 있으나 주주가 아니었던 자가 기존 과점주주로부터 주식을 이전받아 새로 과점주주가 되었더라도 총주식 비율에 변동이 없다면 간주취득세 과세대상이 아니다.",
+     "본인의 임원 및 임원과 생계를 함께하는 친족은 특수관계인이고, 본인도 그 특수관계인의 특수관계인으로 본다(구 지방세기본법 제2조 제1항 제34호)."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2023두47435",
+  "date": "2023-11-16",
+  "file": "대법원_2023-11-16_2023두47435.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주거용으로 임대한 오피스텔이 재산세 과세대상 '주택'인지(취득세 납세의무 쟁점 아님)",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "재산세 과세대상 주택 여부는 공부상 용도와 관계없이 과세기준일 현재 사실상 주거용으로 사용되는지로 판단한다고 하여, 민간임대주택으로 등록해 주거용으로 임대한 오피스텔을 주택으로 보아 재산세를 부과한 처분이 적법하다는 원심을 지지하였다. 취득세 납세의무 성립과는 무관하다.",
+    "legal_rules": [
+     "재산세 과세대상인 '주택'에 해당하는지는 특별한 사정이 없는 한 공부상의 용도에 관계없이 재산세 과세기준일 현재 사실상 주거용으로 사용되는지를 기준으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "재산세 과세대상인 '주택'에 해당하는지 여부는 특별한 사정이 없는 한 공부상의 용도에 관계없이 재산세 과세기준일 현재 사실상 주거용으로 사용되는지를 기준으로 판단함이 타당하다."
+ },
+ {
+  "case": "2020두49997",
+  "date": "2023-12-28",
+  "file": "대법원_2023-12-28_2020두49997.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2017. 12. 26. 법률 제15292호로 개정되기 전의 것)",
+   "law_promulgation_no": "15292"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사용승인 전 보존등기·신탁등기된 신축 건축물의 취득일과 납세의무자(사용승인 당시 소유자인 수탁자)",
+    "branch": "A",
+    "event_date": "2017-06-26",
+    "A_acquisition_kind": "original",
+    "A_price_paid": null,
+    "A_registered": true,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": true,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "건축물 신축 시 취득일은 사용승인일과 사실상 사용일 중 빠른 날이고 그 당시 소유자가 납세의무자이므로, 그 전에 독립 건물 요건을 갖추고 사용승인 신청·보존등기를 했더라도 납세의무가 성립하지 않는다. 사용승인(2017. 6. 26.) 당시 소유자인 수탁자(원고)가 납세의무자인데 원심이 건물 요건 구비 시점을 기준으로 위탁자(소외 회사)를 납세의무자로 본 것은 잘못이라며 파기환송하였다(경정거부처분 적법 방향).",
+    "legal_rules": [
+     "건축물을 건축하여 취득하는 경우 사용승인일과 사실상의 사용일 중 빠른 날이 건축물의 취득일이 되고, 당시의 건축물 소유자가 취득세 등의 납세의무자이다.",
+     "건축물의 취득시기가 도래하기 전까지는 사회통념상 독립한 건물의 형태와 구조를 갖추고 사용승인을 신청하였거나 소유권보존등기를 마쳤더라도 그 건물에 대하여 취득세 등 납세의무가 성립하지 않는다."
+    ]
+   }
+  ],
+  "quote": "건축물을 건축하여 취득하는 경우에는 사용승인일과 사실상의 사용일 중 빠른 날이 그 건축물의 취득일이 되고, 당시의 건축물 소유자가 취득세 등의 납세의무자에 해당한다고 보아야 한다. 이와 같은 건축물의 취득시기가 도래하기 전까지는, 비록 ... 소유권보존등기를 마쳤다 하더라도 그 건물에 대하여 취득세 등 납세의무가 성립하였다고 볼 수 없다."
+ },
+ {
+  "case": "2022두67630",
+  "date": "2025-08-14",
+  "file": "대법원_2025-08-14_2022두67630.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법 시행령(2021. 12. 31. 대통령령 제32293호로 개정되기 전의 것)",
+   "law_promulgation_no": "32293"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재산세 과세기준일 직전 위탁자 지위 이전이 가장행위인지와 재산세 납세의무자(취득세 납세의무 쟁점 아님)",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "신탁 직후 10만 원에 위탁자 지위를 친인척에게 이전하고 언제든 회복할 수 있게 한 것은 조세회피 목적의 가장행위로서 원고들이 여전히 위탁자로서 재산세 납세의무를 부담한다는 원심을 지지하였다. 양수인들이 위탁자 지위 이전에 따른 취득세를 납부하지 않은 점이 가장행위 판단의 한 사정으로 언급되었을 뿐 취득세 납세의무 판단은 아니다.",
+    "legal_rules": [
+     "경제적으로 하나의 거래임에도 형식적으로 중간 거래를 개입시켰다는 이유만으로 납세의무자가 선택한 거래형식을 함부로 부인할 수 없으나, 가장행위에 해당하는 특별한 사정이 있으면 이를 제외하고 숨어있는 실질에 따라 과세할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2025두33790",
+  "date": "2025-09-25",
+  "file": "대법원_2025-09-25_2025두33790.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "유언대용신탁의 사후수익자가 처분대금에 관한 수익권만 취득한 경우 위탁자 사망 시 신탁 아파트를 상속으로 사실상 취득했는지",
+    "branch": "A",
+    "event_date": null,
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": false,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "not_acquired",
+    "holding_note": "신탁등기로 소유권은 수탁자에게 완전히 이전되어 위탁자 사망 시 민사상 상속재산이 아니고, 수익권이 소유권이전등기청구권처럼 신탁 부동산을 취득할 수 있는 내용이면 상속 개시 시 사실상 취득이 되지만 처분대금 등 금전지급청구권에 불과하면 부동산을 취득한 것으로 볼 수 없다고 하였다. 원고는 처분대금 수익권만 취득하여 사실상 취득이 없다며 처분을 위법하다고 본 원심을 지지하였다.",
+    "legal_rules": [
+     "부동산 신탁에서 수탁자 앞으로 소유권이전등기를 마치면 소유권이 대내외적으로 수탁자에게 완전히 이전되므로, 위탁자가 신탁 설정 후 사망하여 상속이 개시되더라도 그 부동산은 민사법상 상속재산이 아니다.",
+     "유언대용신탁의 수익권이 수탁자에게 신탁 부동산의 소유권이전등기를 청구할 수 있는 권리처럼 신탁재산 원본인 부동산을 취득할 수 있는 내용이면, 수익자는 등기 전이라도 위탁자 사망으로 상속이 개시된 때 부동산을 사실상 무상취득한 것으로 보아 취득세 납세의무자가 되고 이는 지방세법 제7조 제7항의 '상속'으로 인한 취득에 속한다.",
+     "수익권의 내용이 신탁재산 처분대금 등 금전지급청구권에 불과하면 수익자는 위탁자 사망으로 신탁 부동산을 취득하였다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "수익자가 가진 수익권의 내용이 신탁재산의 처분대금 등과 같은 금전의 지급을 청구할 수 있는 권리에 불과하다면, 수익자가 위탁자의 사망으로 신탁재산인 부동산 자체를 사실상 이전받았다고 볼 수 없을 뿐 아니라 ... 수익자는 신탁재산인 부동산을 취득하였다고 볼 수 없다."
+ },
+ {
+  "case": "2024두67238",
+  "date": "2025-10-16",
+  "file": "대법원_2025-10-16_2024두67238.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "직계존속으로부터의 부담부증여에서 인수한 임대차보증금반환채무 상당 부분을 유상취득(지방세법 제7조 제12항 단서, 제11항 단서 제4호)으로 볼 수 있는지(세율 쟁점)",
+    "branch": "other",
+    "event_date": "2022-04-28",
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "직계존비속 간 부담부증여의 채무인수가 '대가의 지급'으로 인정되려면 취득 시점을 기준으로 수증자 본인의 소득·재산(증여 목적물 제외)으로 인수채무를 변제하기 충분하여 부담이 증여자에게 전가되지 않을 개연성이 높아야 한다고 하였다. 장래 새 임차인의 보증금까지 변제자력에 반영해 유상취득으로 본 원심을 파기환송하였다(무상취득 중과세율 적용 경정거부 적법 방향, 세율 쟁점).",
+    "legal_rules": [
+     "조세법규는 법문대로 해석하되 법규 상호 간 해석으로 의미를 명백히 할 필요가 있으면 법적 안정성과 예측 가능성을 해치지 않는 범위에서 입법 취지와 목적을 고려한 합목적적 해석이 불가피하다.",
+     "배우자 또는 직계존비속으로부터의 부담부증여에도 지방세법 제7조 제11항이 적용되어 원칙적으로 무상취득으로 보되, 납세자가 같은 항 단서 제4호 각 목에 의하여 대가 지급 사실을 증명하면 유상취득으로 인정될 수 있다.",
+     "부담부증여에서 '대가를 지급한 사실이 증명되는 경우'란 수증자가 취득 시점 기준으로 인수채무를 변제하기에 충분한 소득이나 재산을 갖추어 증여자가 채무 부담을 실질적으로 면하고 다시 전가되지 않을 개연성이 높은 경우를 말하고, 이때 (다)목의 경우를 제외하고 수증자 본인의 소득과 재산만으로 판단하며 증여 목적물 자체를 고려해서는 안 된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2025두33508",
+  "date": "2025-10-16",
+  "file": "대법원_2025-10-16_2025두33508.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법 시행령(2021. 12. 31. 대통령령 제32293호로 개정되기 전의 것)",
+   "law_promulgation_no": "32293"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "발기설립 시 현물출자 부동산의 취득시기(주식 인수일 vs 설립등기일)와 그에 따른 감면 개정법 적용",
+    "branch": "A",
+    "event_date": "2020-08-12",
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": true,
+    "A_registered": false,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": "buyer",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "liable",
+    "holding_reason": "all_met",
+    "holding_note": "발기설립 시 현물출자는 주주 지위 취득을 반대급부로 하므로 설립등기 시에 반대급부 전부 이행이 이루어지고, 발기인이 2020. 4. 14. 주식을 교부받은 것만으로는 사실상 취득이 아니며 설립등기일인 2020. 8. 12.에 납세의무가 성립한다고 하였다. 주식 인수일에 취득했다고 보아 개정 전 감면규정을 적용한 원심을 파기환송하였다(과세처분 적법 방향).",
+    "legal_rules": [
+     "사실상 취득이란 등기와 같은 형식적 요건을 갖추지 못하였으나 대금의 지급과 같은 소유권 취득의 실질적 요건을 갖춘 경우를 말하므로, 유상승계취득에서 대금 지급 등 실질적 요건이나 소유권 이전의 형식을 갖추지 않은 이상 잔금지급일이 도래하였다고 하여도 취득세 납세의무가 성립하지 않는다.",
+     "주식회사 발기설립 시 현물출자는 주주 지위 취득을 반대급부로 하므로 설립등기 시에 반대급부의 전부 이행이 이루어지고, 발기설립되는 회사도 설립등기 후에야 현물출자 부동산에 관하여 유상승계취득으로서 대금 지급과 같은 소유권 취득의 실질적 요건을 충족한다."
+    ]
+   }
+  ],
+  "quote": "주식회사 발기설립 시의 현물출자는 주주 지위의 취득을 반대급부로 하는 것으로서, 주주의 지위를 취득하게 되는 주식회사의 설립등기 시에 반대급부의 전부 이행이 이루어진다고 볼 수 있고, 이에 따라 발기설립되는 주식회사 역시 그 설립등기가 마쳐진 후에야 비로소 현물출자가 행해지는 부동산에 관하여 유상승계취득으로서 대금의 지급과 같은 소유권 취득의 실질적 요건을 충족할 수 있다."
+ },
+ {
+  "case": "2025두34929",
+  "date": "2026-01-08",
+  "file": "대법원_2026-01-08_2025두34929.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수탁자 권한을 박탈한 부부간 '관리신탁' 후 위탁자 지위를 법인을 거쳐 자녀들에게 100만 원에 이전한 경우 지방세법 제7조 제15항의 취득 간주(신탁 무효)",
+    "branch": "A",
+    "event_date": "2022-01-27",
+    "A_acquisition_kind": "purchase",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": "two_party",
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "nominee",
+    "holding_note": "각 신탁계약은 소유권을 최초 위탁자에게 실질적으로 유보시키고 수탁자의 관리·처분권을 확정적으로 박탈하여 신탁법상 신탁이 아니고, 조세회피 목적의 명의신탁으로서 부동산실명법상 무효라고 본 원심을 지지하였다. 이에 따라 원고들이 위탁자 지위를 이전받아 취득한 것으로 본 처분은 위법하다는 결론을 유지하였다.",
+    "legal_rules": [
+     "부동산 신탁에서 수탁자 앞으로 소유권이전등기를 마치면 대내외적으로 소유권이 수탁자에게 완전히 이전되고 위탁자에게 유보되지 않으며, 수탁자는 신탁 목적 범위 내에서 관리상 제한을 부담할 뿐이다.",
+     "'신탁계약'이라는 명칭에도 대내적으로 소유권이 위탁자에게 실질적으로 유보되고 수탁자의 관리·처분권을 일체 박탈하는 정도에 이르면 신탁의 본질에 반하여 신탁법상 신탁이 아니며, 이는 신탁법의 취지, 체결 동기·목적, 계약 내용, 이행과정, 관련 약정 등을 종합하여 실질에 따라 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "위탁자 지위 이전 취득세를 신고·납부한 원고들이 신탁 무효를 주장하는 것이 신의칙 위반인지",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들이 신고·납부 후 신탁 무효를 주장하는 것이 심한 배신행위에 기인한 것이 아니고 과세관청은 소유자인 소외 1에게 재산세 등을 부과하면 된다는 이유로 신의칙 위반 주장을 배척한 원심을 지지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "'신탁계약'이라는 명칭에도 불구하고 대내적으로는 신탁재산의 소유권이 여전히 위탁자에게 실질적으로 유보되어 있고, 그 계약이 수탁자의 권한을 제한하는 것을 넘어 수탁자로부터 신탁재산에 관한 일체의 관리·처분권을 박탈함으로써 수탁자가 신탁재산에 관하여 대내외적으로 아무런 관리 및 처분행위를 할 수 없게 하는 정도에 이른다면, 이는 신탁의 본질에 반하는 것으로서 신탁법상의 신탁에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "2025두35008",
+  "date": "2026-02-12",
+  "file": "대법원_2026-02-12_2025두35008.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2021. 12. 28. 법률 제18655호로 개정되기 전의 것)",
+   "law_promulgation_no": "18655"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수탁자 권한을 박탈한 '신탁계약' 직후 위탁자 지위를 10만 원에 원고에게 이전한 경우 구 지방세법 제7조 제15항의 위탁자 지위 이전에 따른 취득 간주",
+    "branch": "A",
+    "event_date": "2021-04-28",
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": "two_party",
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "nominee",
+    "holding_note": "신탁계약이 수탁자의 관리·처분권을 전부 박탈하고 위탁자가 언제든 회수할 수 있어 신탁의 본질에 반하므로 신탁법상 신탁이 아니라 부동산실명법상 무효인 명의신탁에 불과하고, 원고도 위탁자 지위를 유효하게 이전받지 못했다고 볼 여지가 크다고 하였다. 제7조 제15항에 따른 취득으로 보아 처분을 적법하다고 한 원심을 법리오해·심리미진으로 파기환송하였다.",
+    "legal_rules": [
+     "법원은 행정소송에서 기록상 자료가 나타나 있는 한 당사자가 주장하지 않았더라도 판단할 수 있다(행정소송법 제26조).",
+     "부동산 신탁에서 수탁자 앞으로 소유권이전등기를 마치면 대내외적으로 소유권이 수탁자에게 완전히 이전되고 위탁자에게 유보되지 않는다.",
+     "'신탁계약'이라는 명칭에도 대내적으로 소유권이 위탁자에게 실질적으로 유보되고 수탁자의 관리·처분권을 일체 박탈하는 정도에 이르면 신탁의 본질에 반하여 신탁법상 신탁이 아니며, 이는 신탁법의 취지, 체결 동기·목적, 계약 내용, 이행과정, 관련 약정 등을 종합하여 실질에 따라 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2025두35070",
+  "date": "2026-02-12",
+  "file": "대법원_2026-02-12_2025두35070.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2021. 12. 28. 법률 제18655호로 개정되기 전의 것)",
+   "law_promulgation_no": "18655"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인이 사내이사에게 명의만 신탁한 아파트의 위탁자 지위를 10만 원에 사내이사의 미성년 자녀(원고)에게 이전한 경우 구 지방세법 제7조 제15항의 취득 간주",
+    "branch": "A",
+    "event_date": "2021-05-03",
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": "two_party",
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "nominee",
+    "holding_note": "신탁계약은 수탁자의 관리·처분권을 전부 박탈하고 최초 위탁자가 자유로이 회수·매도할 수 있어 신탁의 본질에 반하므로 신탁법상 신탁이 아닌 부동산실명법상 무효인 명의신탁에 불과하고, 원고는 위탁자 지위를 유효하게 이전받지 못했다고 볼 여지가 크다고 하였다. 제7조 제15항에 따른 (무상)취득으로 보아 처분이 적법하다고 한 원심을 파기환송하였다.",
+    "legal_rules": [
+     "법원은 행정소송에서 기록상 자료가 나타나 있는 한 당사자가 주장하지 않았더라도 판단할 수 있다(행정소송법 제26조).",
+     "부동산 신탁에서 수탁자 앞으로 소유권이전등기를 마치면 대내외적으로 소유권이 수탁자에게 완전히 이전되고 위탁자에게 유보되지 않는다.",
+     "'신탁계약'이라는 명칭에도 대내적으로 소유권이 위탁자에게 실질적으로 유보되고 수탁자의 관리·처분권을 일체 박탈하는 정도에 이르면 신탁의 본질에 반하여 신탁법상 신탁이 아니며, 이는 신탁법의 취지, 체결 동기·목적, 계약 내용, 이행과정, 관련 약정 등을 종합하여 실질에 따라 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2025두35801",
+  "date": "2026-03-12",
+  "file": "대법원_2026-03-12_2025두35801.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2021. 12. 28. 법률 제18655호로 개정되기 전의 것)",
+   "law_promulgation_no": "18655"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의만 이전된 '관리신탁' 아파트의 위탁자 지위가 법인을 거쳐 원고에게 순차 이전(각 10만 원)된 경우 구 지방세법 제7조 제15항의 취득 간주",
+    "branch": "A",
+    "event_date": "2021-05-03",
+    "A_acquisition_kind": "gift",
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": "two_party",
+    "A_taxpayer_role": "other",
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "not_liable",
+    "holding_reason": "nominee",
+    "holding_note": "신탁계약이 수탁자의 관리·처분권을 박탈하고 최초 위탁자(소외 1)가 언제든 회수·매도할 수 있어 신탁의 본질에 반하므로 부동산실명법상 무효인 명의신탁에 불과하고, 원고는 각 변경계약에 기해 위탁자 지위를 유효하게 이전받지 못했다고 볼 여지가 크다고 하였다. 제7조 제15항에 따른 무상취득으로 보아 처분이 적법하다고 한 원심을 파기환송하였다.",
+    "legal_rules": [
+     "법원은 행정소송에서 기록상 자료가 나타나 있는 한 당사자가 주장하지 않았더라도 판단할 수 있다(행정소송법 제26조).",
+     "부동산 신탁에서 수탁자 앞으로 소유권이전등기를 마치면 대내외적으로 소유권이 수탁자에게 완전히 이전되고 위탁자에게 유보되지 않는다.",
+     "'신탁계약'이라는 명칭에도 대내적으로 소유권이 위탁자에게 실질적으로 유보되고 수탁자의 관리·처분권을 일체 박탈하는 정도에 이르면 신탁의 본질에 반하여 신탁법상 신탁이 아니며, 이는 신탁법의 취지, 체결 동기·목적, 계약 내용, 이행과정, 관련 약정 등을 종합하여 실질에 따라 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2026두30758",
+  "date": "2026-08-12",
+  "file": "대법원_2026-08-12_2026두30758.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2021. 12. 28. 법률 제18655호로 개정되기 전의 것)",
+   "law_promulgation_no": "18655"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과점주주 간주취득세 과세표준 산정 기준(취득의제 당시 장부가액, 평가충당금 공제 여부)",
+    "branch": "other",
+    "event_date": null,
+    "A_acquisition_kind": null,
+    "A_price_paid": null,
+    "A_registered": null,
+    "A_contract_rescinded": null,
+    "A_rescinded_before_acquisition": null,
+    "A_nominee": null,
+    "A_taxpayer_role": null,
+    "A_title_deferred": null,
+    "A_earlier_acquisition": null,
+    "nontaxable": null,
+    "B_ratio_before": null,
+    "B_ratio_after": null,
+    "B_at_establishment": null,
+    "B_actual_control": null,
+    "B_acquisition_act": null,
+    "B_property_excluded": null,
+    "B_group_related": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "간주취득세 과세표준은 취득의제 당시 법인 장부가액 기준이고 신고가액이 정당한 과세표준에 미달하면 과세관청이 달리 산정할 수 있으며, 장부가액도 실제 취득가격에 부합하지 않으면 그대로 따를 필요가 없다고 하였다. 평가충당금의 적정성이 입증되지 않아 취득원가 기준 산정이 타당하다는 원심 결론을 지지하였다(과세표준 쟁점).",
+    "legal_rules": [
+     "과점주주는 과점주주가 된 때에 법인의 자산을 취득한 것으로 의제되고, 간주취득세 과세표준은 취득의제 당시 법인의 자산총액(장부가액)을 기준으로 산정하며, 이는 납세의무자가 과세표준을 자진신고하는 경우에도 마찬가지이다.",
+     "법인의 장부가액이 실제의 취득가격에 부합하는지와 관계없이 무조건 장부가액을 과세표준으로 하여야 하는 것은 아니고, 이 법리는 간주취득세 과세표준 산정에도 적용된다."
+    ]
+   }
+  ],
+  "quote": "과점주주는 과점주주가 된 때에 법인의 자산을 취득한 것으로 의제되고, 이에 따른 취득세의 과세표준은 위 취득의제 당시의 그 법인의 자산총액을 기준으로 산정하며, 과세표준을 해당 법인의 결산서 기타 장부 등에 의한 자산총액을 기초로 산출하는 경우에는 취득의제 당시의 장부가액을 기준으로 과세표준을 산출하여야 한다."
+ }
+]
