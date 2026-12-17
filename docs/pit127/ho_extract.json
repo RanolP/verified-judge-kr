@@ -1,0 +1,1706 @@
+[
+ {
+  "case": "80누192",
+  "date": "1980-12-09",
+  "file": "대법원_1980-12-09_80누192.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사정리절차개시 후 송달된 인정상여 소득금액변동통지에 따른 원천세 징수처분이 공익채권으로서 적법한지",
+    "kind": "withholding",
+    "event_date": "1978-08-07",
+    "income_type": "deemed",
+    "subject_income": true,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "법인세법상 인정상여에 대한 원천세의 과세요건은 소득금액변동통지서가 법인에 송달된 때 발생하므로, 정리절차개시결정(1978.5.27.) 후인 1978.8.7. 송달된 이 사건 원천세 채권은 회사정리법 제119조의 공익채권이다. 원심이 부과처분을 적법하다고 본 판단을 지지하고, 정리채권임을 전제로 한 원고 상고를 배척했다.",
+    "legal_rules": [
+     "법인세법에 의하여 처분되는 인정상여에 대한 원천세의 과세요건은 소득금액변동통지서가 당해 법인에 송달되었을 때 비로소 발생한다.",
+     "소득금액변동통지서가 회사정리절차개시결정 후에 송달되었다면 그 원천세 채권은 회사정리법 제119조 소정의 공익채권이다."
+    ]
+   }
+  ],
+  "quote": "법인세법에 의하여 처분되는 인정상여에 대한 원천세의 과세요건은 이에 대한 소득변동 통지서가 당해 법인에 송달되었을때 비로소 발생되는 것이므로 그 소득변동통지서가 회사정리절차개시결정 후에 송달되었다면 이는 회사정리법 제119조 소정의 공익채권이다."
+ },
+ {
+  "case": "79누347",
+  "date": "1981-09-22",
+  "file": "대법원_1981-09-22_79누347.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "1974.12.24 개정 전의 소득세법",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천징수가 누락된 인정상여(갑종근로소득)에 대해 소득자인 대표이사에게 종합소득세를 부과할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "deemed",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원천징수의무자에 대한 징수처분이 아니라 소득자에 대한 종합소득세 부과의 적법 여부가 쟁점이다. 대법원(전원합의체)은 원천징수가 누락된 경우 소득자에게도 종합소득세를 부과할 수 있다고 하여, 납세의무 없는 자에 대한 처분이라 본 원심을 파기하고 79누430 판결을 폐기했다.",
+    "legal_rules": [
+     "원천징수 대상 소득이라도 종합소득 과세표준에 합산 신고하여야 할 소득으로서 원천징수가 누락되었다면 그 소득자에게 종합소득세로 부과할 수 있다.",
+     "원천징수에서 국가에 대한 관계의 납세의무자가 원천징수의무자에 한정된다는 이유로 소득자에 대한 종합소득세 부과가 위법하게 되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "갑종 근로소득이 원천세를 징수할 소득이라 하더라도 그 소득이 소득세법 소정의 종합소득 과세표준에 합산하여 신고하여야 할 소득으로서 그 원천징수가 누락되었다면 그 소득자에 대하여 종합소득세로서 이를 부과할 수 있다."
+ },
+ {
+  "case": "80누288",
+  "date": "1981-10-13",
+  "file": "대법원_1981-10-13_80누288.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천징수의무자가 배당소득세를 원천징수하고 미납부한 경우 소득자에게 종합소득세로 재부과할 수 있는지",
+    "kind": "other",
+    "event_date": "1977-02-09",
+    "income_type": "dividend",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득자(담세의무자)에 대한 종합소득세 부과의 적법 여부가 쟁점이다. 지급자가 1977.2.9. 배당소득세를 이미 원천징수한 이상 이를 세무관서에 납부하지 않았다 하여 소득자에게 다시 부과할 수 없다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "원천징수의무자에 의하여 원천소득세가 징수된 후에는 원천징수의무자가 이를 납부하지 아니하였다는 사유로 담세의무자에게 다시 부과할 수 없다.",
+     "배당소득은 지급자가 원천징수하여 납부하여야 하므로 원칙적으로 소득자에게 직접 부과할 수 없고, 종합소득세 과세대상이며 원천징수가 누락된 경우에 한하여 부과할 수 있다."
+    ]
+   }
+  ],
+  "quote": "원천징수의무자에 의하여 원천소득세가 징수된 후에는 원천징수의무자가 이를 세무관서에 납부하지 아니하였다는 사유로 담세의무자에게 다시 이를 부과할 수 없다."
+ },
+ {
+  "case": "79누434",
+  "date": "1981-10-24",
+  "file": "대법원_1981-10-24_79누434.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "1974.12.24 개정 전의 소득세법",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천징수의무자에게 원천세를 부과하였으나 미납된 배당·근로소득에 대해 소득자에게 종합소득세를 부과할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "other",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득자에 대한 종합소득세 부과의 적법 여부가 쟁점이다. 원천징수가 누락된 이상 원천징수의무자에게 원천세를 부과하였더라도 소득자에게 종합소득세(원천징수납부불성실가산세 제외)를 부과할 수 있다고 하여 원심을 파기했다.",
+    "legal_rules": [
+     "원천징수 대상 소득이라도 종합소득 과세표준에 합산 신고하여야 할 소득으로서 원천징수가 누락되었다면 그 소득자에게 종합소득세로 부과할 수 있다.",
+     "원천징수의무자가 이미 원천징수하였다면 미납부하였더라도 종합소득세액에서 이를 공제하여야 한다.",
+     "종합소득세로서는 원천징수의무자에 관한 원천징수납부불성실가산세를 가산 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 각 소득이 원천세를 징수할 소득으로서 원천징수가 누락되어 원천징수의무자에게 원천세를 부과하였을지라도 그 소득자인 원고에 대하여 종합소득세(단, 원천징수납부불성실가산세는 제외)로서 이를 부과할 수 있다."
+ },
+ {
+  "case": "80누128",
+  "date": "1982-05-11",
+  "file": "대법원_1982-05-11_80누128.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "1974.12.24 개정 전의 소득세법",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기간을 명시하지 않은 보정요구의 보정기간 기산일과 제소기간 준수 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "보정기간은 보정요구서에 표시된 보정요구일부터 기산하여야 하므로 원심의 계산은 잘못이나, 그렇게 계산해도 제소기간을 도과하여 소 각하 결론은 정당하다고 보아 원고 상고를 기각했다.",
+    "legal_rules": [
+     "기간을 명시하지 아니하고 종기만 표시한 보정요구의 보정기간은 보정요구서에 표시된 보정요구일로부터 종기까지이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원천징수가 누락된 배당소득에 대해 소득자에게 종합소득세를 부과할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "dividend",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득자에 대한 종합소득세 부과의 적법 여부가 쟁점이다. 원천징수 누락 배당소득도 종합소득에 합산할 소득이면 소득자에게 부과할 수 있으므로, 이를 무효로 본 원심의 피고 패소부분을 파기환송했다.",
+    "legal_rules": [
+     "원천징수 대상 소득이라도 종합소득 과세표준에 합산 신고하여야 할 소득으로서 원천징수가 누락되었다면 그 소득자에게 종합소득세로 부과할 수 있다."
+    ]
+   }
+  ],
+  "quote": "원천징수에 해당하는 배당소득이 그 소득자에 대한 관계에 있어서 종합소득금액으로 합산하여 신고하여야 할 소득으로 되는 경우에 그 배당소득에 대한 소득세 원천징수가 누락되었다면 그 소득자에 대하여도 종합소득세로서 이를 부과할 수 있다."
+ },
+ {
+  "case": "81누393",
+  "date": "1982-11-23",
+  "file": "대법원_1982-11-23_81누393.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": "구 소득세법(1980.12.3 개정 전의 법률)",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "감액 재경정결정 후 항고소송의 대상·전심절차 및 소의 이익",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "감액경정은 당초처분의 변경에 불과하므로 소송대상은 당초처분 중 남은 부분이고 전심절차는 당초처분에 대해 거치면 족하다. 이미 취소된 부분의 취소를 구할 소의 이익은 없으므로 그 부분 원심판결을 파기하고 소를 각하했다.",
+    "legal_rules": [
+     "감액 경정 또는 재경정 결정이 있는 경우 항고소송의 대상은 당초 부과처분 중 취소되지 않고 남은 부분이다.",
+     "경정결정으로 이미 취소된 부분에 대하여는 취소를 구할 소의 이익이 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상속부동산 양도 시 취득가액(상속 당시 정상가액) 산정",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상속 후 2개월 만에 매매되고 가격변동 사정이 없다면 매매대금이 상속 당시의 정상시가라고 보아야 하므로 시가표준액을 취득가액으로 삼은 처분은 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "상속으로 취득한 부동산의 취득에 소요된 실지거래가액은 상속 당시의 정상가액이다."
+    ]
+   }
+  ],
+  "quote": "조세부과처분 중 경정 또는 재경정 결정에 의하여 이미 적법하게 취소된 부분에 대하여는 다시 취소를 소구할 소의 이익이 없고, 오직 감액된 당초의 부과처분의 취소를 소구함으로써 족하다."
+ },
+ {
+  "case": "80누272",
+  "date": "1982-12-28",
+  "file": "대법원_1982-12-28_80누272.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "1974.12.24 개정전의 소득세법",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천징수의무자인 회사들이 원천세를 미납한 배당·근로소득에 대해 소득자에게 종합소득세를 부과할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "other",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득자에 대한 종합소득세 부과가 쟁점이다. 원천징수가 누락된 소득도 종합소득 과세표준에 합산할 소득이면 소득자에게 부과할 수 있으므로, 납세의무 없는 자에 대한 처분이라 본 원심을 파기했다.",
+    "legal_rules": [
+     "원천징수 대상 소득이라도 종합소득 과세표준에 합산 신고하여야 할 소득으로서 원천징수가 누락되었다면 그 소득자에게 종합소득세로 부과할 수 있다."
+    ]
+   }
+  ],
+  "quote": "배당소득과 갑종근로소득이 원천세를 징수할 소득이라 하더라도 그 소득이 소득세법 소정의 종합소득과세표준에 합산되어야 할 소득으로서 그 원천징수가 누락되었다면 그 소득자에 대하여도 종합소득세로서 이를 부과할 수 있다."
+ },
+ {
+  "case": "82누229",
+  "date": "1982-12-28",
+  "file": "대법원_1982-12-28_82누229.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법시행령(1980.12.31 개정전)",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천징수가 누락된 대표이사 인정상여에 대해 대표이사에게 종합소득세를 부과할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "deemed",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득자인 대표이사에 대한 종합소득세 부과가 쟁점이다. 인정상여는 회사가 원천징수할 갑종근로소득이나 종합소득에도 해당하므로 원천징수가 누락되었다면 귀속자에게 종합소득세를 부과할 수 있고 가산세 부과도 적법하다고 보았다.",
+    "legal_rules": [
+     "원천징수 대상 소득이라도 종합소득 과세표준에 합산 신고하여야 할 소득으로서 원천징수가 누락되었다면 그 소득자에게 종합소득세로 부과할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사업연도 중 대표자가 변경된 경우 대표자 상여처분 금액의 안분",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "deemed",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대표자 상여로 처분할 소득금액은 사업연도 전체기간에 발생한 것으로 보아 재직일수에 따라 안분한 금액을 당해 대표자에게 귀속시킨 원심을 정당하다고 보았다.",
+    "legal_rules": [
+     "법인 대표자의 상여로 처분할 소득금액은 사업연도 전체기간에 발생한 것으로 보아 변경된 대표자의 재직기간 일수에 따라 안분 계산한다."
+    ]
+   }
+  ],
+  "quote": "결국 원고의 위 소득이 원천세를 징수할 소득이라 하더라도 그 소득이 동법 소정의 종합소득과세표준에 합산하여 신고하여야 할 소득으로서 그 원천징수가누락된 경우라면, 그 소득의 귀속자로 인정되는 원고에게 종합소득세로서 이를 부과할 수 있다."
+ },
+ {
+  "case": "82누35",
+  "date": "1983-04-12",
+  "file": "대법원_1983-04-12_82누35.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국세심판결정에 따른 감액 갱정결정이 독립한 취소소송의 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "감액 갱정결정은 당초처분을 변경하는 절차에 불과하므로 소송대상은 당초 부과처분 중 남은 부분이다. 원심이 석명 없이 갱정결정의 당부를 판단한 것은 심리미진·법리오해라 하여 직권 파기했다.",
+    "legal_rules": [
+     "당초 조세부과처분 중 갱정결정으로 취소되지 않고 남은 세액부분의 취소를 구하는 경우 취소대상은 당초처분 중 아직 효력이 있는 부분이다."
+    ]
+   }
+  ],
+  "quote": "당초의 조세부과처분 중에서 갱정결정으로 취소되지 않고 남은 세액부분이 위법하다고 하여 그 취소를 구하고 있는 경우 취소의 대상이 되는 행정처분은 처음의 조세부과처분중 아직 효력이 있는 부분이 되어야 마땅하다."
+ },
+ {
+  "case": "82누532",
+  "date": "1983-09-13",
+  "file": "대법원_1983-09-13_82누532.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "감액경정처분 후 가산금·중가산금 부과의 기준이 되는 납부기한",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "감액경정은 당초처분의 일부를 취소하는 효력만 있으므로 가산금·중가산금은 당초처분의 납부기한을 기준으로 판단한다. 실지조사에서 추계조사로 방법이 바뀌어도 별개 처분이 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "감액 경정처분은 당초처분의 일부를 취소·변경하는 효력을 갖는 데 불과하므로 체납 가산금·중가산금 부과 여부는 당초처분의 납부기한을 기준으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "과세표준 및 세액을 감액한 경정처분은 당초처분의 전부를 취소한 다음에 새로이 잔액에 관하여 구체적 조세채무를 확정시키는 효과를 갖는 것이 아니라 당초처분의 일부(감액된 부분)를 취소·변경하는 효력을 갖는데 불과하다."
+ },
+ {
+  "case": "83누344",
+  "date": "1983-09-27",
+  "file": "대법원_1983-09-27_83누344.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수사기관 통보만을 근거로 한 사채이자 원천징수세 부과처분이 적법한지(이자 지급사실의 존부)",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "interest",
+    "subject_income": true,
+    "is_payer": null,
+    "paid": false,
+    "beneficial_owner_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "not_paid",
+    "holding_note": "피고는 치안본부 통보만으로 원고가 1981.1.1.~10.31. 사채이자 120,600,000원을 지급하였다고 보아 원천징수 세액을 부과했으나, 원심은 이자 지급사실을 인정할 증거가 없다고 하였다. 대법원은 이 사실인정을 지지하여 지급을 전제로 한 부과처분은 위법하다고 했다.",
+    "legal_rules": [
+     "원천징수 대상 소득의 지급사실이 증명되지 않으면 그 지급을 전제로 한 원천징수세액 부과처분은 위법하다."
+    ]
+   }
+  ],
+  "quote": "세무서장이 치안본부 특수수사대로부터 원고가 사채차입금에 대한 이자를 지급하면서 동 이자에 대한 원천징수를 하지 않았다는 내용의 통지를 받고 이것만을 기초로 한 조세부과처분은 달리 원고가 실제로 사채이자를 지급하였다고 인정할 증거가 없는 이상 위법하다."
+ },
+ {
+  "case": "83누101",
+  "date": "1983-11-22",
+  "file": "대법원_1983-11-22_83누101.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종합소득세 납세고지서에 세액 산출근거가 누락된 경우 과세처분의 위법 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득세법 제128조, 시행령 제183조, 국세징수법 제9조에 따라 산출근거를 누락한 납세고지에 의한 과세처분은 위법하다. 원심이 원고의 이 주장에 대한 판단을 유탈하였으므로 파기했다.",
+    "legal_rules": [
+     "납세고지서에 세액의 산출근거를 누락시킨 경우 그 과세처분 자체가 위법하게 되어 취소대상이 된다."
+    ]
+   }
+  ],
+  "quote": "세무서장이 종합소득세를 부과함에 있어 납세고지서에 세액의 산출근거를 누락시킨 경우라면 그 과세처분 자체가 위법하게 되고 하자있는 처분으로서 취소대상이 된다고 할 것이다."
+ },
+ {
+  "case": "83누422",
+  "date": "1984-02-14",
+  "file": "대법원_1984-02-14_83누422.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실제 근무·급여수령 없이 회사가 임의로 근로소득원천징수영수증을 제출한 경우 소득자에 대한 근로소득 신고누락 과세의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "employment",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득자에 대한 종합소득세 과세가 쟁점이다. 원고는 명목상 이사일 뿐 1980년 급여를 받은 바 없고 대표이사가 영수증을 임의 작성한 것이므로 근로소득 신고누락을 전제로 한 처분은 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "근로소득의 실제 수령이 인정되지 않으면 근로소득 신고누락을 전제로 한 과세처분은 위법하다."
+    ]
+   }
+  ],
+  "quote": "실제로 그 회사에 나가 근무한 바가 없는데 위 소외 회사의 대표이사가 원고에게 봉급을 지급한 것처럼 근로소득원천징수 영수증을 임의로 작성하여 관할세무서에 제출하였던 것이라면 근로소득의 신고누락이 있음을 전제로 한 이 사건 과세처분은 위법하다."
+ },
+ {
+  "case": "83누686",
+  "date": "1984-03-13",
+  "file": "대법원_1984-03-13_83누686.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인세·영업세 납세고지서에 과세표준·세율·산출근거 누락 시 부과처분의 위법 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "납세고지는 과세처분과 징수처분의 성질을 아울러 가지며 통지사항 규정은 강행규정이므로 누락 시 부과처분은 위법하고, 납세자가 사실상 알았더라도 치유되지 않는다고 하여 원심을 지지했다.",
+    "legal_rules": [
+     "부과납세방식 국세의 결정 고지행위의 하자는 과세처분의 하자가 된다.",
+     "납세고지서에 법정 통지사항 일부를 누락한 부과처분은 위법하며, 납세의무자가 사실상 알고 쟁송에 이르렀다 하여 치유되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "병종배당이자소득세 원천징수 징수처분의 납세고지서 기재 누락이 위법한지",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "dividend",
+    "subject_income": null,
+    "is_payer": true,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원천징수 소득세의 납세고지는 원천징수의무자에 대한 징수처분이고, 그 기재사항은 필요적 기재요건이므로 과세표준 등 기재를 누락한 징수처분은 위법하다. 취소를 명한 원심을 지지했다.",
+    "legal_rules": [
+     "원천징수하는 소득세는 소득금액을 지급하는 때에 납세의무가 성립함과 동시에 자동확정되므로 과세관청의 납세고지는 원천징수의무자에 대한 징수처분이다.",
+     "원천징수 소득세 납세고지서의 과세표준·세액 등 기재사항은 필요적 기재사항이므로 그 일부를 누락한 징수처분은 위법하다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "갑종근로소득세 원천징수 징수처분의 납세고지서 기재 누락이 위법한지",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "employment",
+    "subject_income": null,
+    "is_payer": true,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "갑종근로소득세 원천징수분 역시 징수처분으로서 납세고지서 필요적 기재사항을 누락하였으므로 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "원천징수하는 소득세는 소득금액을 지급하는 때에 납세의무가 성립함과 동시에 자동확정되므로 과세관청의 납세고지는 원천징수의무자에 대한 징수처분이다.",
+     "원천징수 소득세 납세고지서의 과세표준·세액 등 기재사항은 필요적 기재사항이므로 그 일부를 누락한 징수처분은 위법하다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "형식상 하자로 인한 취소가 사정판결 사유 또는 소의 이익 부정 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실체가 적법하더라도 형식 하자로 위법한 처분을 취소하는 것이 현저히 공공복리에 적합하지 않은 경우가 아니고 소의 이익도 있다고 했다.",
+    "legal_rules": [
+     "형식상 하자로 위법한 조세부과처분의 취소는 행정소송법 제12조의 현저히 공공복리에 적합하지 않은 경우에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "원천징수하는 소득세 등에 있어서는 소득금액 또는 수입금액을 지급하는 때에 납세의무가 성립함과 동시에 자동적으로 확정되는 것으로서 과세관청의 납세고지는 징수처분이라 볼 것이므로 납세고지서에 필요한 사항의 일부기재를 누락한 것은 징수처분의 하자에 해당한다."
+ },
+ {
+  "case": "82누383",
+  "date": "1984-03-27",
+  "file": "대법원_1984-03-27_82누383.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신고내용대로 결정·통지된 양도소득세 부과처분을 다툴 수 있는지 및 '고지할 세액 없음' 통지가 부과처분인지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "양도소득세는 부과과세제이므로 신고내용대로 결정되었어도 그 오류를 다툴 수 있고, 별도 고지할 세액이 없다는 결정통지로써 부과처분이 있었다고 본 원심을 지지했다.",
+    "legal_rules": [
+     "부과과세 방식의 양도소득세는 과세관청이 과세표준과 세액을 확정하여 통지함으로써 확정된다.",
+     "납부할 세액이 없다는 내용의 결정통지도 부과처분에 해당한다."
+    ]
+   }
+  ],
+  "quote": "피고가 납세의무자에 대하여 양도소득세 과세표준과 산출세액이 이미 자진납부한 금액과 동일하므로 별도로 고지할 세액은 없다는 내용의 결정통지를 하였다면 이로써 양도소득세의 부과처분이 있었다고 할 것이다."
+ },
+ {
+  "case": "84누211",
+  "date": "1984-06-12",
+  "file": "대법원_1984-06-12_84누211.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종합소득세 납세고지서 과세표준·산출근거 누락의 위법성, 사정판결, 전심 미주장 사유의 소송상 주장",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "산출근거 등을 누락한 과세처분은 위법하고, 재처분으로 인한 낭비만으로는 사정판결 사유가 되지 않으며, 전심절차에서 주장하지 않은 공격방어방법도 소송에서 주장할 수 있다고 하여 원심을 지지했다.",
+    "legal_rules": [
+     "납세고지서에 과세표준, 세액산출근거 등의 기재를 누락한 과세처분은 위법하다.",
+     "항고소송에서 원고는 전심절차에서 주장하지 아니한 공격방어방법을 주장할 수 있다."
+    ]
+   }
+  ],
+  "quote": "세무서장이 종합소득세를 부과함에 있어 납세고지서에 과세표준, 세액산출근거 등의 기재를 누락시킨 것이라면 그 과세처분은 위법한 것으로서 취소대상이 된다."
+ },
+ {
+  "case": "83누589",
+  "date": "1984-06-26",
+  "file": "대법원_1984-06-26_83누589.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "인정상여 소득금액변동통지에만 불복한 경우 갑종근로소득세 원천징수 납세고지처분에 대한 전심절차 경유 여부",
+    "kind": "withholding",
+    "event_date": "1981-02-17",
+    "income_type": "deemed",
+    "subject_income": true,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득금액변동통지(1981.2.17.)는 원천징수의무를 성립·확정시키기 위한 선행절차에 불과하여 독립한 처분이 아니고, 원고는 납세고지처분(1981.4.3.)에 대해 전심절차를 거치지 않았거나 제소기간을 도과했다. 본안 판단한 원심을 파기환송했으므로 징수처분의 실체적 적법성은 판단되지 않았다.",
+    "legal_rules": [
+     "인정상여 결정이나 소득금액변동통지는 원천징수의무를 성립·확정시키기 위한 예비적 조치 내지 선행적 절차에 불과하고, 원천징수의무는 부과처분 없이 소득금액의 지급 또는 지급간주 시에 성립·확정된다.",
+     "인정상여 결정이나 소득금액변동통지 자체는 독립하여 전심절차나 항고소송의 대상이 되는 조세부과처분이 아니다."
+    ]
+   }
+  ],
+  "quote": "인정상여 결정이나 소득금액변동 통지는 원천징수의무를 성립, 확정시키기 위한 예비적 조치 내지 선행적 절차에 불과하고 원천징수의무 자체는 하등의 부과처분을 기다리지 아니하고 소득금액의 지급 또는 지급간주 시에 성립, 인정되는 것이므로 인정상여 결정이나 소득금액변동통지 자체는 독립하여 전심절차나 항고소송의 대상이 되는 조세부과 처분이라 할수 없다."
+ },
+ {
+  "case": "83누679",
+  "date": "1984-06-26",
+  "file": "대법원_1984-06-26_83누679.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종합소득세 납세고지서 산출근거 누락 시 부과처분의 위법 및 하자 치유·사정판결 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "통지사항 규정은 부과처분에 관한 강행규정이므로 산출근거 누락 시 부과처분은 위법하고, 납세자가 사실상 알았더라도 치유되지 않으며 사정판결 사유도 아니라고 하여 원심을 지지했다.",
+    "legal_rules": [
+     "납세고지서에 통지사항 일부를 누락한 하자는 부과처분과 징수처분 모두의 하자가 된다.",
+     "그 하자는 납세의무자가 사실상 과세표준과 세액을 알고 쟁송에 이르렀다 하여 치유되지 않는다."
+    ]
+   }
+  ],
+  "quote": "납세고지서에 과세표준등의 기재를 누락시킨 하자가 있는 때에는 적법한 부과결정의 고지라 볼 수 없어 부과처분자체가 위법한 것이므로 설사 납세의무자가 사실상 과세표준과 세액 등을 알고 쟁송에 이르렀다 하여 그 위법이 치유될 수는 없다 할 것이다."
+ },
+ {
+  "case": "84누333",
+  "date": "1985-01-22",
+  "file": "대법원_1985-01-22_84누333.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "산출근거 누락 납세고지 후 2년 이상 지나 소송 중 보정통지한 경우 하자 치유 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "세액산출근거 기재 규정은 강행규정이고, 불복 편의를 줄 수 있는 상당한 기간이 지난 뒤 소송 계속 중의 보정통지로는 위법이 치유되지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "산출근거를 누락한 납세고지의 하자는 불복 여부 결정에 편의를 줄 수 있는 상당한 기간이 지난 뒤의 보정통지로 치유되지 않는다."
+    ]
+   }
+  ],
+  "quote": "세액산출근거 등을 기재하지 않은 납세고지서에 의한 과세처분을 하였다가 그 납세처분시로부터 2년 이상 경과하여 위 과세처분의 취소소송 계속중에 비로소 그 세액산출 근거를 보정하는 통지를 하였더라도 그 위법이 치유된다고 할 수 없다."
+ },
+ {
+  "case": "81누105",
+  "date": "1985-03-26",
+  "file": "대법원_1985-03-26_81누105.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1977.12.19 법률 제3015호로 개정되기 전의 것)",
+   "law_promulgation_no": "3015"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "시가표준액으로 확정결정한 양도소득세를 실지거래가액 확인 후 경정할 수 있는지 및 그 시한",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실지거래가액이 밝혀지면 소득세법 제127조에 따라 확정결정을 경정할 수 있고 예정결정 경정시한 규정은 적용되지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "시가표준액으로 결정한 양도소득세도 실지거래가액이 밝혀지면 경정할 수 있고, 확정결정의 경정에는 예정결정 경정시한이 적용되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국세청 특혜조치(양도소득세 경감)를 경정결정에도 적용해야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "모법에 근거 없는 특혜조치라도 납세자 부담을 획일적으로 경감하는 것이었다면 공평과세 원칙에 따라 경정결정에도 적용되어야 한다는 원심을 지지했다.",
+    "legal_rules": [
+     "납세자 부담을 획일적으로 경감하는 과세관청의 조치는 공평과세 원칙상 경정결정에도 적용되어야 한다."
+    ]
+   }
+  ],
+  "quote": "실지거래가액이 불분명하여 시가표준액에 의하여 양도소득세의 과세표준, 세액등을 결정하였다 하더라도 그 결정후 실지거래가액이 밝혀졌을 때에는 이에 따라 경정할 수 있다."
+ },
+ {
+  "case": "84누289",
+  "date": "1985-05-28",
+  "file": "대법원_1985-05-28_84누289.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "강박에 의한 소득 시인신고가 과세 근거가 되는지 및 산출근거 누락 납세고지의 위법",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "세무처리상 불이익을 두려워해 한 시인신고는 과세처분의 적법성을 뒷받침하지 못하고, 산출근거를 누락한 종합소득세 납세고지는 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "불이익을 두려워하여 과세관청 주장 소득을 시인·신고한 것은 과세처분의 적법성을 뒷받침하는 자료가 될 수 없다.",
+     "납세고지서에 산출근거 등의 기재가 누락되면 과세처분 자체가 위법하다."
+    ]
+   }
+  ],
+  "quote": "납세자가 과세관청이 주장하는 소득액을 시인하고 그에 따라 신고하였다 하여도 그것이 정확한 사실에 근거를 둔 것이 아니라 그 소득액을 부인할 경우에 세무처리상 불이익이 있을 것을 두려워하여 시인한 것에 지나지 않는다면 이와 같은 시인신고는 과세처분의 적법성을 뒷받침 하는 자료가 될 수 없다."
+ },
+ {
+  "case": "84누267",
+  "date": "1985-10-08",
+  "file": "대법원_1985-10-08_84누267.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1974.12.21. 공포 법률 제2686호)",
+   "law_promulgation_no": "2686"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국법인 지점대표자 명의 심사·심판청구가 법인의 전심절차로 인정되는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "지점대표자는 국내에서 원고 법인의 대표권이 있으므로 그 명의의 청구는 원고 법인의 전심청구로 본다.",
+    "legal_rules": [
+     "외국법인 국내지점 대표자가 한 심사·심판청구는 외국법인이 대표자를 통하여 한 청구로 본다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "장부·증빙으로 소득계산이 가능한데 한 추계조사결정의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비치된 서류와 증빙으로 소득금액 계산이 가능하였으므로 추계조사결정의 요건을 흠결하여 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "장부와 증빙으로 소득금액을 계산할 수 있는 경우 추계조사결정은 위법하다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "외국법인 본사가 국내지점 소속 외국인 근로자에게 직접 지급한 급여에 대한 갑종근로소득세 원천징수의무",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "employment",
+    "subject_income": false,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "not_subject",
+    "holding_note": "급여는 국내지점이 아니라 본사가 수표로 직접 지급하였으므로 국외 외국법인으로부터 받은 을종근로소득이고, 소득세법 제142조 제1항은 을종근로소득의 원천징수의무를 규정하지 않으므로 원천제세 부과처분은 위법하다. 국내지점 경비로 계상했다는 사정만으로 국내지점 지급으로 볼 수 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "국외에 있는 외국법인(국내지점 제외)으로부터 받은 급여는 을종근로소득이다.",
+     "소득세법 제142조 제1항은 갑종근로소득에 대해서만 원천징수의무를 규정하므로 외국법인은 을종근로소득에 대하여 원천징수의무를 부담하지 않는다.",
+     "급여를 국내지점 경비로 계상하였다 하여 국내지점이 지급한 것으로 단정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "외국법인의 국내지점소속 외국인근로자에 대하여 급료를 국내지점이 지급한 것이 아니고 외국법인의 본사가 수표로 근로자들에게 직접 지급하였다면 위 급여는 소득세법 제21조 제1항 제2호 (나)목의 을종 근로소득이라 할 것이고, 이에 대하여는 동법 제142조 제1항의 해석상 위 외국법인은 원천징수의무를 부담하지 않는다."
+ },
+ {
+  "case": "84누243",
+  "date": "1985-12-10",
+  "file": "대법원_1985-12-10_84누243.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "강요된 소득신고를 근거로 한 종합소득세 부과 및 산출근거 누락 납세고지의 위법",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고의 소득신고는 과세관청의 강박·회유에 의한 것이어서 소득을 인정할 자료가 없고, 산출근거를 누락한 납세고지는 강행규정 위반으로 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "납세고지서 기재사항에 관한 규정은 엄격히 해석 적용되어야 할 강행규정이고, 세액산출근거 기재가 누락되면 과세처분 자체가 위법하다."
+    ]
+   }
+  ],
+  "quote": "납세고지서에 그와 같은 세액산출근거의 기재가 누락되었다면 과세처분 자체가 위법한 것으로 취소의 대상이 된다."
+ },
+ {
+  "case": "85누45",
+  "date": "1985-12-10",
+  "file": "대법원_1985-12-10_85누45.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "소득세법(1979.8.14. 개정 법률 제3168호)",
+   "law_promulgation_no": "3168"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수사기관 통보 자료에 기한 양도소득세 경정의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실지거래가액이 밝혀진 이상 이에 따라야 하고, 수사기관 통보자료라도 사실과 일치하면 이를 기초로 경정할 수 있다는 원심을 지지했다.",
+    "legal_rules": [
+     "조세자료가 수사기관의 통보에 의한 것이라도 사실과 일치하면 이를 기초로 세액을 경정할 수 있다."
+    ]
+   }
+  ],
+  "quote": "조세자료가 수사기관의 통보에 의한 것이라 하더라도 그것이 사실과 일치하는 경우에는 이를 기초로 하여 세액을 경정함에 아무런 잘못이 없다."
+ },
+ {
+  "case": "85누459",
+  "date": "1985-12-10",
+  "file": "대법원_1985-12-10_85누459.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "서면조사결정 후 탈루 발견 시 경정 가능 여부 및 추계의 합리성",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "서면조사결정 후에도 탈루·오류 발견 시 제127조로 경정할 수 있어 원심 설시 일부는 잘못이나, 판매누락금 인정 자료를 믿을 수 없어 처분이 위법하다는 결론은 정당하다고 했다.",
+    "legal_rules": [
+     "서면조사결정의 방법으로 과세표준과 세액을 결정한 후라도 탈루 또는 오류가 있는 것을 발견한 때에는 소득세법 제127조에 의하여 경정할 수 있다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 일단 서면조사결정의 방법으로 과세표준과 세액을 결정한 후라도 탈루 또는 오류가 있는 것을 발견한 때에는 소득세법 제127조의 규정에 의하여 그 과세표준과세액을 조사하여 경정할 수 있다."
+ },
+ {
+  "case": "84누242",
+  "date": "1985-12-24",
+  "file": "대법원_1985-12-24_84누242.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "산출근거 누락 납세고지 및 강요된 각서·신고에 기한 소득세 부과처분의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "산출근거 누락 납세고지는 위법하고 사정판결 사유도 아니며, 강요에 의한 각서·신고는 과세근거가 될 수 없다고 하여 원심을 지지했다.",
+    "legal_rules": [
+     "부과과세 방식 소득세에서 소득 신고는 과세처분의 참고자료일 뿐 세액을 확정하거나 납세의무자를 기속하지 않는다.",
+     "강요로 작성된 시인 각서·신고서는 과세처분의 적법성을 뒷받침하는 자료가 될 수 없다."
+    ]
+   }
+  ],
+  "quote": "국세징수법 제9조, 소득세법 제128조, 같은법 시행령 제183조 등이 소득세를 부과 징수하고자 할 때에는 과세표준과 세율, 세액 및 그 산출근거를 납세고지서에 명시하여 발부, 통지하도록 한 것은 단순한 훈시규정이 아니라 강행규정이며, 따라서 납세고지서에 세액산출근거 등의 기재가 누락되었다면, 그 과세처분은 위법한 것으로서 취소의 대상이 된다."
+ },
+ {
+  "case": "84누50",
+  "date": "1986-07-08",
+  "file": "대법원_1986-07-08_84누50.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "감액경정결정 후 법인세·부가가치세·이자소득세 등 부과처분에 대한 전심절차 경유 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "감액경정은 당초처분의 변경에 불과하므로 전심절차 경유 여부도 당초처분 기준으로 판단하며, 원고는 당초처분에 대해 심판청구를 하지 않았으므로 소를 각하한 원심을 지지했다.",
+    "legal_rules": [
+     "감액경정결정이 있는 경우 전심절차 경유 여부는 당초처분을 기준으로 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "인정상여 소득금액변동통지에만 불복한 경우 갑종근로소득세 원천징수 부과처분에 대한 전심절차 경유 여부",
+    "kind": "withholding",
+    "event_date": "1982-01-18",
+    "income_type": "deemed",
+    "subject_income": true,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 1982.1.18. 매출누락·채권자불분명 사채이자를 대표이사 상여로 보아 소득금액변동통지를 하고 원고가 원천징수세액을 납부하지 않자 1982.4.2. 갑종근로소득세를 부과했다. 원고는 변동통지에만 불복하였으므로 부과처분에 대한 전심절차를 거치지 않았고, 원심이 소송물·제소 적법성을 심리하지 않고 본안 판단한 것은 위법하여 파기환송했다. 징수처분의 실체 적법성은 판단되지 않았다.",
+    "legal_rules": [
+     "인정상여결정이나 소득금액변동통지는 원천징수의무를 성립·확정시키기 위한 예비적 조치에 불과하고 독립하여 전심절차나 항고소송의 대상이 되는 조세부과처분이 아니다.",
+     "소득금액변동통지에만 불복한 심사·심판청구로는 갑종근로소득세 부과처분에 대한 전심절차를 거친 것이 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "인정상여결정이나 소득세액변동통지는 원천징수의무를 성립, 확정시키기 위한 예비적 조치 내지 선행적 절차에 불과하고 원천징수의무 자체는 하등의 부과처분을 기다리지 아니하고 소득금액의 지급 혹은 지급간주시에 성립, 확정되는 것이므로 인정상여결정이나 소득금액변동통지 자체는 독립하여 전심절차나 항고소송의 대상이 되는 조세부과처분이라 할 수 없다."
+ },
+ {
+  "case": "86누323",
+  "date": "1986-10-28",
+  "file": "대법원_1986-10-28_86누323.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득금액변동통지 전에 사망한 대표자에 대한 인정상여에 관하여 법인의 갑종근로소득세 원천징수의무가 성립하는지",
+    "kind": "withholding",
+    "event_date": "1984-07-24",
+    "income_type": "deemed",
+    "subject_income": false,
+    "is_payer": true,
+    "paid": false,
+    "beneficial_owner_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "대표자 인정상여는 법인이 소득금액변동통지서를 받은 날(1984.7.24.) 지급한 것으로 의제되나, 대표자 권태흥은 그 전인 1983.11.15. 사망하여 원천납세의무가 성립할 수 없고 이를 전제로 한 법인의 원천징수의무도 성립하지 않는다. 과세처분을 위법하다고 본 원심을 지지했다.",
+    "legal_rules": [
+     "원천징수의무자의 징수납부의무는 수급자의 원천납세의무 부담을 전제로 하며 양자는 표리관계이므로, 원천납세의무가 성립하지 않으면 원천징수의무도 성립하지 않는다.",
+     "인정상여는 법인이 소득금액변동통지서를 받은 날 지급한 것으로 의제되므로, 그때 대표자가 생존해 있어야 원천징수의무가 성립하고 이미 사망한 경우에는 성립하지 않는다."
+    ]
+   }
+  ],
+  "quote": "근로소득수급자의 원천납세의무가 성립하지 않는 경우에 있어서는 이를 전제로 한 지급자의 원천징수의무도 성립될 수 없다. … 그가 이미 사망한 경우라면 원천납세의무 자체가 성립할 여지가 없으므로 이를 전제로 한 법인의 원천징수의무도 성립될 수 없다."
+ },
+ {
+  "case": "86누348",
+  "date": "1987-03-24",
+  "file": "대법원_1987-03-24_86누348.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "서면조사결정 대상자의 필요경비 과다계상을 실지조사로 경정할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "경정 가능한 탈루·오류는 처음부터 탈루되었거나 신고내용 자체로 객관적으로 명백한 경우에 한정되므로, 신고에 포함된 필요경비 과다계상을 실지조사로 부인한 경정은 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "서면조사결정 후 경정할 수 있는 탈루 또는 오류는 신고내용에 포함되지 않고 처음부터 탈루된 것이거나 신고내용 자체로 객관적으로 명백한 경우에 한정된다."
+    ]
+   }
+  ],
+  "quote": "비록 납세의무자의 신고내용에 오류 또는 탈루가 있다고 하더라도 위와 같은 서면의 형식적인 미비 또는 오류가 없는 이상 신고내용대로 인정하여야 하고 실지조사를 하여 과세표준과 세액을 경정할 수 없다고 보아야 할 것이다."
+ },
+ {
+  "case": "86누491",
+  "date": "1987-11-10",
+  "file": "대법원_1987-11-10_86누491.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종합소득세 부과처분 취소소송에서 법원이 고지되지 않은 양도소득세액을 산출하여 그 범위 내 처분을 적법하다고 할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "심리대상은 처분으로 인정된 종합소득 과세표준·세액의 존부이고, 납세고지 없는 양도소득세는 유효한 과세처분이 없으며 당사자가 구하지도 않았으므로 이를 산출해 적법하다고 한 원심은 처분권주의 위반이라 하여 해당 부분을 파기했다.",
+    "legal_rules": [
+     "과세처분 취소소송의 심리대상은 과세처분에 의하여 인정된 과세표준 및 세액의 객관적 존부이다.",
+     "종합소득과 양도소득은 합산될 수 없고, 납세고지가 없으면 유효한 과세처분이 있다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세처분의 취소소송은 … 그 심리의 대상은 과세관청의 과세처분에 의하여 인정된 조세채무인 과세표준 및 세액의 객관적 존부 즉 당해 과세처분의 적부가 심리의 대상이 되는 것이고 납세자의 실제의 과세표준이나 세액자체는 심리의 대상이 되는 것은 아니다."
+ },
+ {
+  "case": "87누776",
+  "date": "1987-11-10",
+  "file": "대법원_1987-11-10_87누776.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도소득세 확정결정 내용을 통지하지 않은 경우 유효한 과세처분이 있는지",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "납부할 세액이 없어도 확정결정 내용을 서면 통지하지 않는 한 과세처분이 존재하지 않으므로 소를 부적법하다고 본 원심을 지지했다.",
+    "legal_rules": [
+     "조세부과처분은 상대방에게 통지하여야 효력이 발생하고, 새로 납부할 세액이 없더라도 확정결정을 통지하지 않으면 유효한 과세처분이 없다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 양도소득세에 관하여 내부적으로 확정결정한 내용이 예정결정내용과 동일하여 새로이 납부할 세액이 없게 된 경우라 할지라도 그 확정결정내용을 납세의무자에게 통지하지 않은 한 아직 유효한 과세처분이 있다 할 수 없다."
+ },
+ {
+  "case": "87누102",
+  "date": "1988-01-19",
+  "file": "대법원_1988-01-19_87누102.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1985.12.23 법률 제3793호로 개정되기 전의 것)",
+   "law_promulgation_no": "3793"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "채권자 불분명 사채이자가 대표자 상여로 처분된 경우 법인에게 별도로 이자소득세 원천징수의무가 있는지",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "interest",
+    "subject_income": false,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "not_subject",
+    "holding_note": "채권자 불분명 사채이자로 손금불산입·익금산입되어 대표자 상여로 처분된 이상 그 금액은 대표자에게 귀속된 것으로 보아야 하므로, 법인은 갑종근로소득세 원천징수의무만 있고 채권자에 대한 이자소득세 원천징수의무는 없다. 이자소득세 부과처분을 적법하다고 본 원심을 파기했다(1983·1984년분 및 1985.1.1.~6.30. 지급분 모두).",
+    "legal_rules": [
+     "법인이 지급한 사채이자가 채권자 불분명 사채이자로 인정되어 대표자 상여로 처분된 이상 그 금액은 대표자에게 귀속된 것으로 보아야 하고, 법인은 갑종근로소득세 원천징수의무만 있을 뿐 별도로 채권자에 대한 이자소득세 원천징수의무는 없다."
+    ]
+   }
+  ],
+  "quote": "법인이 사채이자를 지급한 경우 그것이 … 채권자가 불분명한 사채이자로 인정되어 … 대표자에 대한 상여로 처분된 이상 그 금액은 법인의 대표자에게 귀속된 것으로 보아야 하고 불분명한 채권자에게 귀속된 것으로는 볼 수 없으므로 법인은 그에 대한 갑종근로소득세를 원천징수하여 납부해야 할 의무만이 있을뿐 이와는 별도로 채권자에 대한 이자소득세를 원천징수하거나 이를 납부하여야 할 의무는 없다."
+ },
+ {
+  "case": "87누407",
+  "date": "1988-09-27",
+  "file": "대법원_1988-09-27_87누407.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "퇴직금 분쟁 중 가집행선고부 판결에 따라 지급한 금원에 대한 퇴직소득 원천징수의무",
+    "kind": "withholding",
+    "event_date": "1985-04-10",
+    "income_type": "retirement",
+    "subject_income": false,
+    "is_payer": true,
+    "paid": false,
+    "beneficial_owner_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "not_paid",
+    "holding_note": "퇴직 당시 퇴직급여 권리가 분쟁으로 성숙·확정되지 않았고, 1985.4.10. 가집행선고부 판결에 따라 항소하면서 지급한 금원은 잠정적 가집행 지급물로서 원천징수의무가 발생하는 소득금액의 지급이 아니다. 원천징수의무를 부정하고 부과처분을 취소한 원심을 지지했다.",
+    "legal_rules": [
+     "원천징수의무자의 징수납부의무는 수급자의 원천납세의무를 전제로 하므로 원천납세의무가 성립하지 않으면 원천징수의무도 성립하지 않는다.",
+     "소득 발생에는 소득이 발생할 권리가 실현 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 한다.",
+     "가집행선고부 판결에 대한 상소 후 지급된 금원은 특별한 사정이 없는 한 가집행선고로 인한 잠정적 지급물이므로 원천징수의무가 발생하는 소득금액의 지급이라 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "소송에서 가집행선고부의 수급자승소판결이 선고되어 지급자가 불복상소한 후에 지급된 금원은 … 상소심에서 그 가집행선고 또는 본안판결이 취소되는 것을 해제조건으로 하는 잠정적인 것에 지나지 아니하므로 이를 원천징수의무가 발생하는 소득금액의 지급이라 할 수 없다."
+ },
+ {
+  "case": "87누519",
+  "date": "1988-09-27",
+  "file": "대법원_1988-09-27_87누519.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법시행령(1985.12.31. 대통령령 제11813호로 개정되기 전의 것)",
+   "law_promulgation_no": "11813"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인이 대납한 인정상여 원천세 구상채권의 시효소멸 이익이 대표자의 기타소득인지 및 소송대상",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "other_income",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대표자 개인에 대한 종합소득세 부과가 쟁점이다. 인정상여가 실제 귀속되지 않았다면 법인은 대납 원천세를 구상할 수 없고, 구상채권 시효소멸로 인한 반사적 이익은 기타소득이 아니므로 처분은 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "대표자 인정상여에 대한 갑종근로소득세를 법인이 대납하였더라도 상여가 실제로 대표자에게 귀속되지 않았다면 법인은 대표자에게 구상권을 행사할 수 없다.",
+     "구상채권 시효소멸로 대표자가 얻은 반사적 이익은 소득세법 제25조의 기타소득이 아니다."
+    ]
+   }
+  ],
+  "quote": "법인과 대표자 개인 간의 내부관계에서는 법인이 이를 대표자로부터 징수함이 없이 대납하였다 하더라도 상여로 인정된 소득이 실제로 대표자에게 귀속되었던 것이 아니라면 법인은 대표자에 대하여 구상권을 행사할 수 없다."
+ },
+ {
+  "case": "85누451",
+  "date": "1989-03-14",
+  "file": "대법원_1989-03-14_85누451.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천납세의무자가 징수처분 전에 종합소득세로 이미 납부한 이자소득에 대한 원천징수 이자소득세 징수처분의 효력",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "interest",
+    "subject_income": true,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "별지4 채권자들은 원고에 대한 1984.4.29. 징수처분 전에 이자소득을 종합소득세에 합산하여 전액 납부하였으므로 원천납세의무가 소멸하였고, 그 후 원천징수의무자에게 한 이자소득세·방위세 징수처분은 원천징수의무 없는 자에 대한 징수 또는 이중징수로서 무효이다. 취소사유일 뿐 무효가 아니라고 한 원심을 파기했다.",
+    "legal_rules": [
+     "원천납세의무자가 납부할 소득세액이 없거나 이미 납부하여 납세의무가 성립하지 않거나 소멸하였음에도 원천징수의무자에게 원천소득세를 부과징수하는 것은 원천징수의무 없는 자에 대한 징수 또는 이중징수로서 무효이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원천납세의무 소멸 후에도 원천징수납부불성실가산세 납부의무가 존속하는지",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "interest",
+    "subject_income": true,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원천징수납부불성실가산세는 기한 내 미납부 위반사실이 있으면 발생하므로 그 후 원천납세의무자의 납부로 소득세 납세의무가 소멸해도 가산세 납부의무는 소멸하지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "원천징수납부불성실가산세는 소정기간 내 징수·납부하지 아니한 위반사실이 있는 한 발생하며, 그 후 원천납세의무자의 납부로 본세 납세의무가 소멸하더라도 소멸하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "징수처분 후 원천납세의무자가 종합소득세를 납부한 경우 당초 징수처분이 소급하여 무효가 되는지",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "interest",
+    "subject_income": true,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "처분의 위법 판단 기준시는 처분 당시이므로, 징수처분 후 원천납세의무자가 종합소득세로 납부하여 원천징수의무가 소멸하더라도 당초 적법한 징수처분이 소급하여 무효로 되지는 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "원천징수의무자에 대한 원천소득세 부과처분 후 원천납세의무자가 종합소득세로 납부하여 원천징수의무가 소멸하더라도 당초 처분이 소급하여 무효로 되지는 않는다."
+    ]
+   }
+  ],
+  "quote": "원천납세의무자가 납부할 소득세액이 전혀없거나 또는 그 소득세액을 이미 납부하여 납세의무가 성립하지 않거나 소멸하였음에도 그 납세의무의 존속을 전제로 원천징수의무자에게 원천소득세를 부과징수하는 것은 원천징수의무없는 자에 대하여 세액을 징수하거나 이중으로 징수하는 것으로서 무효이다."
+ },
+ {
+  "case": "86누33",
+  "date": "1989-04-11",
+  "file": "대법원_1989-04-11_86누33.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "어음할인 시 이자상당액 공제가 이자의 현실적 지급으로서 원천징수의무를 발생시키는지",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "interest",
+    "subject_income": true,
+    "is_payer": true,
+    "paid": false,
+    "beneficial_owner_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "not_paid",
+    "holding_note": "원고들이 어음을 할인받으며 액면금에서 이자상당액을 공제한 금원만 받은 사실은 인정되나 이자를 현실적으로 지급하였다고 인정할 자료가 없다. 지급사실을 인정해 원천징수의무를 긍정한 원심은 증거 없는 사실인정 또는 심리미진이라 하여 파기했다.",
+    "legal_rules": [
+     "원천징수의무를 인정하려면 원천징수 대상 소득금액의 실제 지급사실이 인정되어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "전달자를 통해 지급된 자금조성사례금에 대한 원천징수의무",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "other_income",
+    "subject_income": true,
+    "is_payer": true,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "lawful",
+    "holding_reason": "subject",
+    "holding_note": "김종무가 사례금 대부분을 실제 할인자들에게 전달하여 전액이 그의 소득은 아니지만, 원고들이 사례금을 지급한 이상 전달자를 거쳐 제3자가 실지소득자가 되더라도 원천징수의무가 있으므로 원심의 잘못은 결과에 영향이 없다고 했다.",
+    "legal_rules": [
+     "원천징수 대상 소득을 지급하는 자는 중간 전달자를 거쳐 제3자가 실지소득자가 되더라도 그 소득에 대한 원천징수의무가 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "공동사업자인 부부의 원천징수세액 연대납부의무",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": true,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고들은 대외합작은행 설립을 공동 추진하며 어음거래를 한 공동사업자이므로 국세기본법 제25조 제1항에 따라 이 사건 세금을 연대 납부할 의무가 있다는 원심을 지지했다.",
+    "legal_rules": [
+     "공동사업자는 국세기본법 제25조 제1항에 따라 그 사업에 관한 원천징수세액을 연대하여 납부할 의무가 있다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "원천소득자가 종합소득세를 납부하여 원천징수의무가 일부 소멸한 경우 공제할 세액",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": true,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원천징수세액에서 공제할 금액은 원천소득자가 종합소득에 합산한 원천징수대상 소득금액에 원천징수세율을 곱한 세액상당액이지 종합소득세 납부세액이 아니다. 종합소득세 납부세액을 공제한 원심을 파기했다(피고 부대상고 인용).",
+    "legal_rules": [
+     "원천소득자가 원천징수대상 소득금액을 종합소득에 합산하여 납부함으로써 원천징수의무가 일부 소멸한 경우 원천징수세액에서 공제할 세액은 그 소득금액에 원천징수세율을 곱한 세액상당액이다."
+    ]
+   }
+  ],
+  "quote": "원천소득자가 원천징수대상 소득금액의 일부를 종합소득에 합산하여 종합소득세를 납부함으로써 원천징수의무자의 원천징수의무가 일부 소멸된 경우 원천징수의무자의 원천징수세액에서 공제될 세액은 원천소득자가 종합소득에 합산한 원천징수대상 소득금액에 당해 원천징수세율을 곱한 세액상당액이고 종합소득세율을 곱한 종합소득세납부세액이 아니다."
+ },
+ {
+  "case": "88누4010",
+  "date": "1989-05-09",
+  "file": "대법원_1989-05-09_88누4010.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "서면심리 결정 후 실지조사에 의한 경정의 한계",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "경정 가능한 탈루·오류는 처음부터 탈루되었거나 신고내용 자체로 객관적으로 명백한 경우에 한정되므로 원자재 가공매입 확인을 이유로 한 경정처분은 위법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "서면심리로 결정된 과세표준과 세액은 신고내용 자체로 탈루·오류가 객관적으로 명백한 경우가 아니면 실지조사로 경정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "비록 납세의무자의 신고내용에 오류 또는 탈루가 있더라도 위와 같은 서면의 형식적인 미비 또는 오류가 없는 이상 신고내용대로 인정하여야 하고 실지조사를 하여 과세표준과 세액을 갱정할 수는 없다."
+ },
+ {
+  "case": "88누9978",
+  "date": "1989-08-08",
+  "file": "대법원_1989-08-08_88누9978.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국법인이 해외지점을 통해 받은 수수료가 국내원천소득인지 및 국내지점 명의 처분의 상대방",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득 발생지가 국내인 이상 해외지점을 통해 실현되어도 국내원천소득이고, 국내지점 명의 처분은 외국법인에 대한 처분이라는 원심을 지지했다(외국법인 법인세 문제로 원천징수 쟁점 아님).",
+    "legal_rules": [
+     "외국법인의 국내원천소득은 발생지가 국내인 이상 실현이 국내지점에서 이루어졌는지를 구별하지 않는다.",
+     "외국법인 국내지점은 별개 법인격이 아니므로 독자적으로 과세처분의 상대방이 될 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "필요경비의 입증책임",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "납세의무자가 입증활동을 하지 않는 필요경비는 부존재가 추정된다는 원심을 지지했다.",
+    "legal_rules": [
+     "납세의무자가 입증활동을 하지 않는 필요경비는 부존재를 추정할 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "외국법인 국내지점 공동대표자가 받은 커미션에 대한 갑종근로소득세 원천징수의무(지급 주체가 국내지점인지 홍콩지점인지)",
+    "kind": "withholding",
+    "event_date": null,
+    "income_type": "employment",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": true,
+    "beneficial_owner_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "not_subject",
+    "holding_note": "커미션이 근로소득이라는 판단은 정당하나, 국외 지점이 직접 지급한 것이라면 을종근로소득이어서 외국법인에게 원천징수의무가 없다. 원심이 지급 주체를 가리지 않고 원천징수의무를 인정한 것은 법리오해라 하여 1984·1985년 귀속 갑종근로소득세 등 부분을 파기환송했다.",
+    "legal_rules": [
+     "외국법인은 을종근로소득에 대하여 원천징수의무를 부담하지 않는다.",
+     "외국법인 국내지점 대표자가 받은 급여를 국외지점이 직접 지급하였다면 을종근로소득으로서 외국법인에게 원천징수의무가 없다."
+    ]
+   }
+  ],
+  "quote": "소득세법 제142조 제1항의 해석상 외국법인은 을종근로소득에 대하여는 원천징수의무를 부담하지 않고, … 외국법인의 국내지점 대표자가 지급받은 급여가 국내지점이 지급한 것이 아니고 그 법인의 국외지점이 직접 지급한 것이라면 이는 을종근로소득에 해당하여 외국법인은 원천징수의무가 없다."
+ },
+ {
+  "case": "88누2830",
+  "date": "1989-10-27",
+  "file": "대법원_1989-10-27_88누2830.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "소득세법(1982.12.21. 법률 제3576호로 개정된 것)",
+   "law_promulgation_no": "3576"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도소득세 증액경정 고지서 기재사항, 필요경비 계산, 가산세 및 취득시기",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "당초 고지서에 필요사항이 기재된 이상 증액경정 고지서에 공제배제·가산세만 기재해도 적법하고, 필요경비 실지지급액 불명 시 기준시가 7/100을 적용하며, 취득시기는 대금청산일이고, 환급 잘못은 과세관청 책임이어서 가산세는 미달 납부분에만 부과된다는 원심을 모두 지지했다.",
+    "legal_rules": [
+     "당초 처분 시 필요사항이 기재된 납세고지를 한 이상 증액경정 고지서에 같은 사항을 다시 기재하지 않아도 위법하지 않다.",
+     "신고불성실가산세 및 납부불성실가산세는 납세자의 고의·과실을 묻지 않는 행정상 제재이다.",
+     "과세처분 취소소송에서 법원은 사실심 변론종결시까지 제출된 자료로 정당한 세액을 직권 산출할 수 있다."
+    ]
+   }
+  ],
+  "quote": "신고불성실가산세 및 납부불성실가산세는 과세권의 행사와 조세채권의 실현을 용이하게 하기 위하여 납세의무자가 정당한 이유없이 법에 규정된 신고의무나 세금납부의무를 위반한 경우에 법이 정하는 바에 의하여 부과하는 행정상의 제재이므로 납세자의 고의, 과실을 묻지 않는다."
+ },
+ {
+  "case": "88누9077",
+  "date": "1989-10-27",
+  "file": "대법원_1989-10-27_88누9077.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "소득세법시행령(1989.8.1. 대통령령 제12,767호로 개정되기 전의 것)",
+   "law_promulgation_no": "12767"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도소득세 확정결정을 서면통지하지 않은 경우 과세처분의 존부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "새로 납부할 세액이 없더라도 확정결정 내용을 서면 통지하지 않은 이상 과세처분은 효력이 없어 소가 부적법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "확정결정의 내용을 소득세법 제128조에 따라 서면 통지하지 않은 이상 양도소득세 과세처분은 효력을 발생하지 않는다."
+    ]
+   }
+  ],
+  "quote": "새로이 더 납부할 세액이 없게 되었더라도, 확정결정의 내용을 같은 법 제128조 및 같은법시행령 제183조에 따라 납세의무자에게 서면으로 통지하지 않은 이상 양도소득세를 부과하는 과세처분이 효력을 발생하였다고 볼 수 없다."
+ },
+ {
+  "case": "88누6412",
+  "date": "1989-11-14",
+  "file": "대법원_1989-11-14_88누6412.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수입상 입금지연으로 수출상이 은행에 지급한 지연이자의 손금 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "지연이자는 수입상이 부담할 것을 대신 지급한 것이어서 구상권이 생기므로 비용지출만 들어 손금으로 본 원심은 위법하다 하여 피고 패소부분을 파기했다.",
+    "legal_rules": [
+     "타인이 부담할 지연이자를 대신 지급한 경우 지급과 동시에 구상권을 가지므로 이를 고려하지 않고 손금으로 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사업연도 경과일수에 상응하는 상여금의 손금 귀속",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상여금 액수가 결산기말 미확정이고 종전 회계관행에 어긋나는 1회적 처리이므로 손금부인이 정당하다는 원심을 지지했다.",
+    "legal_rules": [
+     "경과일수 상응 상여금이 가분적으로 확정되지 않거나 종래 회계관행에 어긋나는 1회적 처리라면 그 손금처리는 용인될 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "이미 법인세로 신고납부한 이자소득에 대해 착오 원천징수된 세액의 기납부세액 공제 및 환급청구권 귀속",
+    "kind": "other",
+    "event_date": null,
+    "income_type": "interest",
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원천납세의무자(대주)의 구제 문제로서 원천징수의무자에 대한 징수처분의 적법성이 쟁점이 아니다. 착오징수 원천세액은 귀속사업연도가 아닌 사업연도의 기납부세액으로 공제받을 수 없고 환급청구권은 원천징수의무자에게 있다고 하여 원고 상고를 기각했다.",
+    "legal_rules": [
+     "원천납세의무가 소멸한 뒤 착오징수된 원천세액의 환급청구권은 납세자인 원천징수의무자에게 속하고 원천납세의무자에게는 없다.",
+     "착오징수된 원천세액은 귀속사업연도가 아닌 다른 사업연도의 기납부세액으로 공제받을 수 없다."
+    ]
+   }
+  ],
+  "quote": "착오징수된 원천세액의 환급청구권은 납세자인 원천징수의무자에게 속하는 것으로서 원천납세의무자인 대주에게는 환급청구권이 없다고 할 것이다."
+ },
+ {
+  "case": "89누3304",
+  "date": "1989-11-28",
+  "file": "대법원_1989-11-28_89누3304.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도차익예정신고를 받아들인 후 확정기간 도과 뒤의 경정처분 가능 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "결정에 탈루·오류가 밝혀지면 즉시 경정하여야 하므로 예정신고를 적법한 신고로 받아들이고 확정기간이 지났어도 경정할 수 있다고 했다.",
+    "legal_rules": [
+     "과세표준과 세액 결정 후 탈루 또는 오류가 밝혀지면 소득세법 제127조에 따라 경정할 수 있고 당초 결정에 불가변력이 생기지 않는다."
+    ]
+   }
+  ],
+  "quote": "과세관청은 과세표준과 세액을 결정한 후에도 그 결정에 탈루 또는 오류가 밝혀진 때에도 즉시 그 과세표준과 세액을 조사하여 갱정하여야 하므로 과세관청이 납세자의 양도차익예정신고를 적법한 신고로 받아들이고 과세표준확정기간 또한 도과되었다 하더라도 갱정처분할 수 있다."
+ },
+ {
+  "case": "89누2882",
+  "date": "1989-12-12",
+  "file": "대법원_1989-12-12_89누2882.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "서면심리 결정 후 실지조사로 수익금 누락이 확인된 경우 재과세 가능 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "신고서에 수익금 누락이 확인되면 다시 과세할 수 있고 판단유탈 주장도 결과에 영향이 없다고 하여 원심을 지지했다.",
+    "legal_rules": [
+     "서면심리로 결정한 후 실지조사 결과 신고서에 수익금 누락이 확인되면 다시 과세할 수 있다."
+    ]
+   }
+  ],
+  "quote": "납세자의 신고에 따라 서면심리로 그 소득에 대한 세액을 결정하여 과세처분을 하였으나 실지조사결과 납세자가 제출한 신고서에 수익금의 누락있음이 확인된 경우에는 그에 따라 다시 과세할 수 있다."
+ },
+ {
+  "case": "89누4840",
+  "date": "1990-01-25",
+  "file": "대법원_1990-01-25_89누4840.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "서면조사결정 후 실지조사 경정 시 미계상 실제경비의 필요경비 산입 및 수입금액 탈루 경정 가능 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실지조사로 경정할 때에는 실제경비를 모두 필요경비에 산입하여야 하고, 수입금액 탈루 발견 시 제127조로 경정할 수 있다는 원심을 지지했다.",
+    "legal_rules": [
+     "서면조사결정 후 수입금액 탈루를 발견하면 소득세법 제127조로 경정할 수 있다.",
+     "실지조사 경정 시 증빙이 갖추어진 실제경비는 모두 당해연도 필요경비에 산입하여야 한다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 소득세법 제119조, 동법시행령 제168조에 의한 납세자의 과세표준확정신고에 의하여 서면조사결정으로 과세처분을 한 후에도 그 수입금액에 탈루가 있는 것을 발견한 때에는 소득세법 제127조의 규정에 의하여 갱정결정을 할 수 있다."
+ },
+ {
+  "case": "89누2851",
+  "date": "1990-02-13",
+  "file": "대법원_1990-02-13_89누2851.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "입증책임 분배 및 서면조사결정 대상자에 대한 실지조사 경정의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "income_type": null,
+    "subject_income": null,
+    "is_payer": null,
+    "paid": null,
+    "beneficial_owner_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정치보복 주장 배척은 정당하나, 신고에 포함된 필요경비 과다계상을 실지조사로 경정한 것은 위법하고 과세처분 전부가 취소되어야 하므로 이를 적법하다고 한 원심을 파기했다.",
+    "legal_rules": [
+     "과세요건사실의 입증책임은 원칙적으로 과세관청에 있고 경험칙상 이례적 사정은 납세자에게 입증 필요가 있다.",
+     "통상적 경비의 부존재는 과세관청이, 이례적인 특별경비의 존재는 납세자가 입증하여야 한다.",
+     "서면심리 결정 대상자의 신고에 형식적 미비·오류가 없는 이상 실지조사하여 경정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세관청은 비록 사후에 그 과세표준과 세액에 탈루 또는 오류가 있는 것이 발견되더라도 그것이 납세의무자의 신고내용에 포함되지 않고 처음부터 탈루된 것이거나 신고내용 자체에 의하여 탈루 또는 오류를 범한 것임이 객관적으로 명백한 경우에 한하여 이를 경정할 수 있을 뿐이다."
+ }
+]
