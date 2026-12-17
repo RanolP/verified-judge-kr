@@ -10,6 +10,8 @@ for c in A:
     iid=f"{c['case']}-{it['id']}"
     if it['holding'] not in('guilty','not_guilty') or iid in OV.get('skip',{}):
       skipped.append((iid,it['holding'],OV.get('skip',{}).get(iid,it['summary'][:60]))); continue
+    if it['charge'] not in CH:
+      skipped.append((iid,it['holding'],'죄명 '+str(it['charge'])+' 은 모형 밖')); continue
     f=[f"charge := {CH[it['charge']]}"]
     pb=it['publicity_basis']; pub=it['publicity']
     if pb=='confidential': f.append('audience := .few (some false)')
