@@ -53,3 +53,6 @@ import VerifiedJudgeKr.NTS.SecondaryLiabilityLaws
 import VerifiedJudgeKr.NTS.SecondaryLiabilityCalibration
 import VerifiedJudgeKr.NTS.SecondaryLiabilityValidation
 import VerifiedJudgeKr.NTS.SecondaryLiabilityHoldout
+import VerifiedJudgeKr.LocalTax.PropertyTaxpayer
+import VerifiedJudgeKr.LocalTax.PropertyTaxpayerLaws
+import VerifiedJudgeKr.LocalTax.PropertyTaxpayerCalibration
