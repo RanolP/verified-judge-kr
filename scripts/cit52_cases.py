@@ -87,6 +87,22 @@ def main():
         (ROOT / 'VerifiedJudgeKr' / 'CIT52' / 'Validation.lean').write_text('\n'.join(out), encoding='utf-8')
         print(f'validation: {len(val)} issues, fail {len([r for r in val if r["id"] in VALIDATION_FAIL])}')
 
+    hpath = ROOT / 'scripts' / 'cit52_holdout.tsv'
+    if hpath.exists():
+        ho = load(hpath)
+        out, _ = render(ho, 'Holdout', '새 hold-out 판례 (규칙 고정 후 연 1990년대 대법원·하급심·2026년 대법원)',
+                        '보정·검증이 끝난 `calibrated` 규칙을 고치지 않고 적용한다. 목록(docs/cit52/holdout.json)은 판결을 열기 전에 고정했다.\n'
+                        '규칙이 판례 결론을 재현하면 `_pass`, 재현하지 못하면 그 불일치를 `_fail` theorem으로 남긴다.',
+                        'calibrated')
+        for r in ho:
+            if r['id'] in HOLDOUT_FAIL:
+                out += [f'theorem «{r["id"]}_fail» : calibrated «{r["id"]}» ≠ {r["expect"]} := by decide']
+            else:
+                out += [f'theorem «{r["id"]}_pass» : calibrated «{r["id"]}» = {r["expect"]} := by decide']
+        out += ['', 'end Holdout', 'end VJK.CIT52', '']
+        (ROOT / 'VerifiedJudgeKr' / 'CIT52' / 'Holdout.lean').write_text('\n'.join(out), encoding='utf-8')
+        print(f'holdout: {len(ho)} issues, fail {len([r for r in ho if r["id"] in HOLDOUT_FAIL])}')
+
 def read_list(name):
     p = ROOT / 'scripts' / name
     if not p.exists():
@@ -95,6 +111,7 @@ def read_list(name):
 
 LITERAL_FAIL = read_list('cit52_literal_fail.txt')
 VALIDATION_FAIL = read_list('cit52_validation_fail.txt')
+HOLDOUT_FAIL = read_list('cit52_holdout_fail.txt')
 
 if __name__ == '__main__':
     main()
