@@ -1,0 +1,392 @@
+[
+ {
+  "case": "2014두8766",
+  "date": "2016-01-14",
+  "file": "대법원_2016-01-14_2014두8766.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "내국법인이 싱가포르 법인 MLPL에 제공한 해외 전환사채(CS채권) 인수 중개·알선 및 회수 용역이 '국외에서 제공하는 용역'으로서 영세율 대상인지",
+    "kind": "zero_rate",
+    "event_date": "2010-06-30",
+    "category": "overseas_service",
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": true,
+    "decree_listed": null,
+    "service_abroad": true,
+    "documents_ok": null,
+    "holding": "zero",
+    "holding_reason": "abroad",
+    "holding_note": "원고는 싱가포르 법인 MLPL에 CS은행 홍콩지점으로부터의 CS채권 인수 중개·알선 및 회수 용역을 제공하고 2010. 3. 19. 미화 85만 달러를 받았다. 원심은 용역 대가가 알선·중개 업무를 중시해 결정되었고 대표이사가 홍콩지점을 방문해 협상했으며 회수업무는 기계적·반복적 단순업무라는 점 등에서 용역의 중요하고 본질적 부분이 국외에서 이루어졌다고 보아 2010년 제1기 부가가치세 부과처분을 위법하다고 판단했고, 대법원은 이를 지지했다. 공급받는 자가 내국법인이거나 국내 고정사업장이 있다는 피고 주장은 국외제공용역에서는 상대방을 가리지 않는다는 이유로 배척했고, 제4호 외화획득 용역 해당 여부는 원심이 판단하지 않았다고 하였다.",
+    "legal_rules": [
+     "구 부가가치세법 제11조 제1항 제2호의 '국외에서 제공하는 용역'은 공급받는 상대방이 내국법인인지 외국법인인지, 외국법인의 국내사업장이 존재하는지를 가리지 않는다.",
+     "영세율 적용 거래인지는 용역이 제공되는 장소를 기준으로 판단하고, 내국법인이 제공한 단일한 용역의 중요하고 본질적인 부분이 국외에서 이루어진 경우 일부가 국내에서 이루어졌더라도 용역의 제공 장소는 국외로 보아야 한다."
+    ]
+   }
+  ],
+  "quote": "'국외에서 제공하는 용역'은 용역을 공급받는 상대방이 내국법인인지 아니면 외국법인인지, 혹은 외국법인의 국내사업장이 존재하는지를 가리지 않는다. … 내국법인이 제공한 단일한 용역의 중요하고 본질적인 부분이 국외에서 이루어진 경우에는 제공한 용역의 일부가 국내에서 이루어졌다고 하더라도 용역의 제공 장소는 국외로 보아야 한다."
+ },
+ {
+  "case": "2016두49679",
+  "date": "2017-01-12",
+  "file": "대법원_2017-01-12_2016두49679.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수용담배를 내국신용장·구매확인서 없이 수출신고필증만 받고 국내 도매업체에 '수출용'으로 판매한 거래가 영세율 대상인지",
+    "kind": "zero_rate",
+    "event_date": null,
+    "category": "export_goods",
+    "goods_left_country": false,
+    "foreign_recipient": false,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": false,
+    "holding": "not_zero",
+    "holding_reason": "not_exported",
+    "holding_note": "원고는 2009년 제1기~2012년 제2기(2010년 제1기 제외)에 특수용담배를 국내 도매업체들에 수출용으로 판매하면서 수출신고필증만 받고 내국신용장·구매확인서를 받지 않았고, 거래업체들은 일부만 중국으로 수출하고 대부분은 국내 유통했다. 원심은 내국신용장·구매확인서에 의하지 않은 국내업체 공급이므로 영세율 대상이 아니고 수출신고필증 교부로도 달리 볼 수 없다고 판단했으며, 대법원은 이를 지지했다.",
+    "legal_rules": [
+     "영세율 적용은 이중과세 방지를 위해 원칙적으로 수출의 경우에만 인정되고, 국내 공급소비에 대하여는 수출에 준하는 경우로서 외국환 관리 및 징수질서를 해하지 않는 범위에서 외화획득 장려 목적에 부합하는 경우에만 법령에 따라 예외적·제한적으로 인정된다.",
+     "사업자가 국내업체에 재화를 공급하면서 내국신용장 또는 구매확인서에 의하지 아니하였다면 그 거래는 영세율 적용대상으로 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "부가가치세 신고·납부의무 불이행에 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 정당한 사유가 있다고 보기 어렵다고 판단했고 대법원은 이를 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "수출용으로 반출된 담배에 담배소비세가 면제되는지와 부가가치세 과세표준에 담배소비세 등을 포함시킨 부분의 적법성",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 실질과세 원칙상 거래업체들에 수출용으로 인도한 것은 구 지방세법 제54조 제1항 제1호(수출)에 해당하여 담배소비세가 면제되고, 같은 법 제49조 제5항은 반출신고된 용도와 다른 용도로 반출한 경우를 포함하지 않으므로 과세표준에 담배소비세 등을 포함시킨 부분은 위법하다고 판단했으며, 대법원은 피고의 상고를 기각했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "사업자가 국내업체에 재화를 공급하면서 위 규정에 따른 내국신용장 또는 구매확인서에 의하지 아니하였다면 그 거래는 영세율 적용대상으로 볼 수 없다."
+ },
+ {
+  "case": "2017두237",
+  "date": "2021-02-25",
+  "file": "대법원_2021-02-25_2017두237.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국내사업장을 가진 외국법인(2006. 1. 1.~3. 31.)의 외국항행 용역 매출 중 국외 선적 화물 운송분에 영세율 신고의무가 있는지(2006년 제1기 영세율 신고불성실가산세)",
+    "kind": "zero_rate",
+    "event_date": "2006-06-30",
+    "category": "shipping",
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고 매출 전체를 영세율 신고대상으로 보고 산출한 가산세가 적법하다고 판단했다. 대법원은 외국법인의 외국항행 용역은 국내에서 여객 탑승·화물 적재가 이루어진 경우에만 과세대상이고 상호면세국 사업자는 그 경우에만 영세율이 적용되므로, 2006. 1. 1.~3. 31. 국외 선적 화물 운송 매출분은 영세율 신고의무가 없다고 보았다. 그 금액을 따져보지 않은 원심을 심리미진으로 파기환송하였다.",
+    "legal_rules": [
+     "비거주자 또는 외국법인이 제공하는 외국항행 용역은 여객의 탑승이나 화물의 적재가 국내에서 이루어지는 경우에 한하여 부가가치세 과세대상이 되고, 상호면세국 사업자인 외국법인은 우리나라에서 탑승·적재되는 경우에만 영세율이 적용되므로 그 경우에만 영세율 과세표준 신고의무가 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국내에 실질적 관리장소를 둔 내국법인으로 인정된 기간(2006. 4. 1. 이후)의 자동차해상운송·용대선 매출 전체에 대한 영세율 신고의무",
+    "kind": "zero_rate",
+    "event_date": null,
+    "category": "shipping",
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "zero",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고가 내국법인 또는 국내사업장을 가진 외국법인으로서 영위한 사업이 영세율 적용 용역의 제공에 해당한다고 보아 매출 전체를 영세율 신고대상으로 본 가산세가 적법하다고 판단했다. 대법원은 2006. 1. 1.~3. 31. 부분만 파기하고 원고의 나머지 상고를 기각하여 그 밖의 기간에 관한 원심 판단은 유지되었다(명시적 별도 설시는 없음).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "원고(홍콩 법인)의 사업연도별 내국법인·외국법인 해당 여부(실질적 관리장소)와 부가가치세법상 사업자등록의무",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고를 2006 사업연도에는 유도해운을 국내사업장으로 가진 외국법인, 2007~2009 사업연도에는 국내에 실질적 관리장소를 둔 내국법인으로 보고 사업자등록의무를 인정했으며, 대법원은 이를 지지했다.",
+    "legal_rules": [
+     "'실질적 관리장소'란 법인의 사업수행에 필요한 중요한 관리 및 상업적 결정이 실제로 이루어지는 장소를 뜻하고, 이사회 개최 장소, 최고경영자 등의 업무수행 장소, 고위 관리자의 일상적 관리 장소, 회계서류 기록·보관 장소 등을 종합적으로 고려하여 판단한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "2006 사업연도 법인세: 외국법인의 선박 외국항행소득 상호면세 공제",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심이 매출수익 전부를 국내원천소득으로 본 것은 구 법인세법 제91조 제1항 제3호의 상호면세(홍콩) 해당 여부를 심리하지 않은 잘못이 있다고 하여 파기환송하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "각 가산세를 면할 정당한 사유 및 근거과세원칙 위배 여부",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실질적 관리장소 개념의 해석이 확립되지 않았다는 사정은 단순한 법령의 부지에 불과하다는 원심 판단과 근거과세원칙 위배 주장 배척을 지지했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2023두58701",
+  "date": "2024-04-12",
+  "file": "대법원_2024-04-12_2023두58701.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법 시행령(2017. 2. 7. 대통령령 제27838호로 개정되기 전의 것)",
+   "law_promulgation_no": "27838"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주한미군 군인·군무원에게 공급한 통신용역이 구 부가가치세법 시행령 제33조 제2항 제1호 (라)목의 '국내사업장이 없는 비거주자'에 대한 외화획득 용역으로서 영세율 대상인지",
+    "kind": "zero_rate",
+    "event_date": null,
+    "category": "fx_earning",
+    "goods_left_country": null,
+    "foreign_recipient": false,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "not_zero",
+    "holding_reason": "domestic_recipient",
+    "holding_note": "원심은 통신용역을 공급받은 주한미군인 등이 국내에 주소를 두거나 183일 이상 거주를 통상 필요로 하는 직업을 가진 소득세법상 거주자이고 주한미군지위협정 제14조 제2항은 부가가치세에 적용되지 않는다고 보아 (라)목의 영세율 대상이 아니라고 판단했다. 대법원은 이유 설시에 일부 부적절한 부분이 있으나 영세율을 적용할 수 없다는 결론은 정당하다고 하였다. 통신업 용역 자체는 (라)목에 열거되어 있으나 공급받는 자 요건이 충족되지 않았다(decree_listed는 null로 둠).",
+    "legal_rules": [
+     "구 부가가치세법 시행령 제33조 제2항 제1호가 정한 비거주자 등 영세율 적용요건은 엄격히 해석하여야 한다.",
+     "영세율 적용 여부의 다툼이 있는 경우 영세율 적용요건에 관한 증명책임은 영세율 적용을 주장하는 자에게 있다.",
+     "통신용역의 국내공급에 영세율이 적용되려면 공급받는 자가 '국내사업장이 없는 비거주자 또는 외국법인'이어야 하고, '비거주자' 해당 여부는 특별한 사정이 없는 한 부가가치세법 제2조 제8호에 따라 소득세법 제1조의2, 같은 법 시행령 제2조, 제2조의2를 적용하여 판단하며, 이는 주한미군의 구성원과 군속에도 주한미군지위협정에 별도 규정이 없는 한 마찬가지이다."
+    ]
+   }
+  ],
+  "quote": "통신용역의 국내공급에 영세율이 적용되기 위해서는 용역을 공급받는 자가 구 부가가치세법 시행령 제33조 제2항 제1호의 ‘국내사업장이 없는 비거주자 또는 외국법인’에 해당하여야 하고, 이때 ‘비거주자’에 해당하는지는 특별한 사정이 없는 한 부가가치세법 제2조 제8호에 따라 소득세법 제1조의2 및 … 소득세법 시행령 제2조, 제2조의2를 적용하여 판단하여야 한다."
+ },
+ {
+  "case": "2022두51031",
+  "date": "2024-07-25",
+  "file": "대법원_2024-07-25_2022두51031.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국내사업장을 가진 외국법인의 2006 사업연도 매출 중 영세율 신고대상(국내 선적분) 범위에 관한 증명책임(2006년 제1기 영세율 신고불성실가산세)",
+    "kind": "zero_rate",
+    "event_date": "2006-06-30",
+    "category": "shipping",
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 국외 선적 매출액의 존재와 범위에 대한 증명의 필요가 원고에게 돌아간다고 보아 손익계산서상 매출 전체를 영세율 신고대상으로 본 가산세가 적법하다고 판단했다. 대법원은 영세율 신고의무 있는 부분은 국내 선적 매출액에 한정되고 그 존재·범위의 증명책임은 피고 서초세무서장에게 있는데 피고가 자료를 제출하지 않았으므로 원고에게 증명의 필요를 돌릴 수 없다고 보아 파기환송하였다(2006. 1.~3. 부분 세액을 특정할 수 없어 전부 파기).",
+    "legal_rules": [
+     "비거주자 또는 외국법인이 제공하는 외국항행용역은 여객의 탑승이나 화물의 적재가 국내에서 이루어지는 경우에 한하여 과세대상이 되고, 상호면세국 사업자는 그 경우에만 영세율이 적용되므로 그 경우에만 영세율 과세표준 신고의무가 있다.",
+     "영세율 적용 여부의 다툼이 있는 경우 영세율 적용요건에 관한 증명책임은 영세율 적용을 주장하는 자에게 있다.",
+     "영세율과세표준 신고불성실가산세의 근거가 되는 영세율과세표준 및 그 기초가 되는 공급가액이 적법하게 산정되었다는 사정의 증명책임은 특별한 사정이 없는 한 과세관청에 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2006 사업연도 법인세: 국제운송업 소득 중 국내원천소득 범위와 선박 외국항행소득의 증명책임",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "국외에서 선적한 화물 관련 소득은 국내원천 사업소득이 아니고, 선박의 외국항행소득의 존재·범위는 과세관청이 증명해야 한다고 보아 매출 전부를 국내원천 기타소득으로 본 원심을 파기했다.",
+    "legal_rules": [
+     "국내사업장을 가진 외국법인이 국내외에 걸쳐 선박에 의한 국제운송업을 영위하는 경우 국내에서 승선한 여객이나 선적한 화물에 관련된 소득만이 국내원천 사업소득으로서 법인세 과세표준에 포함된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "과세전적부심사 예외사유 및 납세고지서 송달",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "조세범 처벌법 위반으로 고발된 이상 과세전적부심사 예외사유에 해당한다는 원심과 법인세할 주민세 납세고지서가 적법하게 송달되지 않았다는 원심을 모두 지지했다. 원고의 원심 승소 부분 상고는 각하했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "구 부가가치세법 … 관련 규정의 문언과 체계 등을 종합하여 보면, 비거주자 또는 외국법인에 의하여 제공되는 외국항행용역의 경우에는 여객의 탑승이나 화물의 적재가 국내에서 이루어지는 경우에 한하여 부가가치세 과세대상이 되고 … 영세율과세표준 확정의 기초가 되는 공급가액이 적법하게 산정되었다는 사정에 대한 증명책임도 특별한 사정이 없는 한 원칙적으로 과세관청에 있다."
+ },
+ {
+  "case": "2024두57262",
+  "date": "2025-02-27",
+  "file": "대법원_2025-02-27_2024두57262.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 6. 7. 법률 제11873호로 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영세율과세표준 부정과소신고가산세의 부과제척기간(5년인지 10년인지)",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 영세율과세표준 부정과소신고가산세 부과처분이 5년의 부과제척기간 경과 후에 이루어져 위법하다고 판단했고, 대법원은 이를 지지했다. 영세율 적용 여부 자체는 쟁점이 아니다.",
+    "legal_rules": [
+     "부정행위가 있었더라도 국세를 포탈하거나 환급·공제받지 아니한 경우 부과제척기간은 5년이고, 포탈 여부는 가산세를 제외한 본세액을 기준으로 판단한다.",
+     "영세율과세표준 부정과소신고가산세는 부가가치세 본세 납세의무와 무관하게 부과되는 별도의 가산세이고 구 국세기본법 제26조의2 제1항 제1호의2의 가산세에 포함되지 않으므로 부과제척기간은 5년이다."
+    ]
+   }
+  ],
+  "quote": "이러한 영세율과세표준 부정과소신고가산세는 사업자의 영세율과세표준 신고의무 위반에 대하여 가하는 제재로서 부가가치세 본세 납세의무와 무관하게 부과되는 별도의 가산세이고, … 그 부과제척기간은 5년이라고 보아야 한다."
+ },
+ {
+  "case": "2026두30500",
+  "date": "2026-08-12",
+  "file": "대법원_2026-08-12_2026두30500.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "오만·카타르 공사 중 기계·배관설치공사 하도급 용역이 부가가치세법 제22조의 국외공급 용역으로 영세율 대상인지 및 일반세율 세금계산서를 영세율로 고친 수정세금계산서의 적법성(본세)",
+    "kind": "zero_rate",
+    "event_date": null,
+    "category": "overseas_service",
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": true,
+    "documents_ok": null,
+    "holding": "zero",
+    "holding_reason": "abroad",
+    "holding_note": "원심은 이 사건 용역이 국외에서 공급하는 용역으로서 부가가치세법 제22조에 따라 영세율이 적용됨에도 일반세율(10%)로 세금계산서를 발급한 것은 시행령 제70조 제1항 제9호의 '세율을 잘못 적용하여 발급한 경우'이므로 수정세금계산서 발급이 적법하다고 판단했고, 대법원은 본세 부분 상고를 기각했다. 원고(공급받는 자)의 매입세액 공제 부인과 수정신고 취소 경정청구 거부가 유지되었다.",
+    "legal_rules": [
+     "영세율이 적용되는 용역에 일반세율을 적용하여 세금계산서를 발급한 것은 부가가치세법 시행령 제70조 제1항 제9호의 '세율을 잘못 적용하여 발급한 경우'에 해당하여 수정세금계산서를 발급할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공급받는 자가 일반세율 세금계산서로 매입세액을 공제받은 데 대한 가산세를 면할 정당한 사유가 있는지(2019년 제1기~2020년 제2기)",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "goods_left_country": null,
+    "foreign_recipient": null,
+    "paid_in_fx": null,
+    "decree_listed": null,
+    "service_abroad": null,
+    "documents_ok": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 일반세율 적용이 단순한 법률의 부지나 오해에서 비롯되었다는 이유로 정당한 사유를 부정했다. 대법원은 집행기준 60-0-19에 따라 공급자가 세액을 납부하면 매입세액 공제가 사실상 용인되었을 것이고, 원고가 소외 회사의 체납을 인식·예견하지 못했을 가능성이 있으므로 이를 더 심리하라며 가산세 부분을 파기환송했다.",
+    "legal_rules": [
+     "단순한 법률의 부지나 오해의 범위를 넘어 세법 해석상 의의로 인한 견해 대립이 있는 등 의무를 알지 못한 것이 무리가 아니었거나 의무 이행을 기대하는 것이 무리라는 사정이 있는 등 정당한 사유가 있으면 가산세를 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 용역은 국외에서 공급하는 용역으로서 부가가치세법 제22조에 따라 영세율이 적용됨에도, 乙 회사가 일반세율(10%)로 적용하여 甲 회사에 세금계산서를 발급한 것은 부가가치세법 시행령 제70조 제1항 제9호의 ‘세율을 잘못 적용하여 발급한 경우’에 해당하므로 … 수정세금계산서를 발급한 것은 위 규정에 근거한 것으로서 적법하다"
+ }
+]
