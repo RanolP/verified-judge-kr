@@ -93,3 +93,6 @@ import VerifiedJudgeKr.VAT.SupplyLaws
 import VerifiedJudgeKr.VAT.SupplyCalibration
 import VerifiedJudgeKr.VAT.SupplyValidation
 import VerifiedJudgeKr.VAT.SupplyHoldout
+import VerifiedJudgeKr.CIT.Disposition
+import VerifiedJudgeKr.CIT.DispositionLaws
+import VerifiedJudgeKr.CIT.DispositionCalibration
