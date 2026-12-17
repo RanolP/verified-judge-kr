@@ -187,8 +187,14 @@ def «2004두14397-1» : Facts :=
     fyStart := none, actDate := none,
     kind := .underpricedLending, price := .deviates, actBefore := some 19990101 }
 
-/-- 2005두10163-1 (선고 20060224). 무주택 사용인 예외 요건 미충족(파기환송, 부인 방향). -/
+/-- 2005두10163-1 (선고 20060224). [검토 정정] 담보대출 원칙 때문에 주택을 먼저 취득한 뒤 대부받아 취득자금을 갚았으면 무주택 사용인 예외에 해당(원심 수긍). -/
 def «2005두10163-1» : Facts :=
+  { citation := { lawBefore := some 5581, decreeBefore := some 15970 },
+    fyStart := none, actDate := none,
+    kind := .underpricedLending, price := .deviates, actBefore := some 19990101, exclusions := [.employeeHousing] }
+
+/-- 2005두10163-2 (선고 20060224). [검토 정정] 주택 취득 후 대출신청한 사용인은 대출금이 취득자금 상환에 쓰였음을 법인이 증명해야 함. 증명 없이 예외를 인정한 원심 파기. -/
+def «2005두10163-2» : Facts :=
   { citation := { lawBefore := some 5581, decreeBefore := some 15970 },
     fyStart := none, actDate := none,
     kind := .underpricedLending, price := .deviates, actBefore := some 19990101 }
@@ -499,6 +505,12 @@ def «2010두4599-2-가» : Facts :=
     fyStart := some 19990101, actDate := some 19991117,
     kind := .delayedCollection, price := .deviates, claimHeld := false }
 
+/-- 2010두4599-원고5 (선고 20131031). [검토 추가] 특수관계 학교법인에 연구개발비 명목으로 준 1억 원은 기부금이 아니라 대여금이고 인정이자 익금산입 적법. -/
+def «2010두4599-원고5» : Facts :=
+  { citation := { lawBefore := none, decreeBefore := some 18706 },
+    fyStart := some 19990101, actDate := none,
+    kind := .underpricedLending, price := .deviates }
+
 /-- 2013두12645-2 (선고 20131128). 비영리법인 고유목적사업 거래에는 부당행위계산 부인 불가. -/
 def «2013두12645-2» : Facts :=
   { citation := { lawBefore := some 10423, decreeBefore := some 21302 },
@@ -572,7 +584,8 @@ def expected : List (String × Facts × Verdict) := [
   ("2003두13267-2-나", «2003두13267-2-나», noDeny),
   ("2004두5904-1", «2004두5904-1», deny),
   ("2004두14397-1", «2004두14397-1», deny),
-  ("2005두10163-1", «2005두10163-1», deny),
+  ("2005두10163-1", «2005두10163-1», noDeny),
+  ("2005두10163-2", «2005두10163-2», deny),
   ("2004두7993-1", «2004두7993-1», noDeny),
   ("2004두6211-2", «2004두6211-2», deny),
   ("2004두3724-2", «2004두3724-2», noDeny),
@@ -624,6 +637,7 @@ def expected : List (String × Facts × Verdict) := [
   ("2012두27091-1", «2012두27091-1», undetermined),
   ("2013두10335-1", «2013두10335-1», noDeny),
   ("2010두4599-2-가", «2010두4599-2-가», noDeny),
+  ("2010두4599-원고5", «2010두4599-원고5», deny),
   ("2013두12645-2", «2013두12645-2», noDeny),
   ("2011두1832-1", «2011두1832-1», noDeny),
   ("2013두20127-2", «2013두20127-2», noDeny),
@@ -662,7 +676,8 @@ theorem «2003두13267-2-가_calibrated» : calibrated «2003두13267-2-가» = 
 theorem «2003두13267-2-나_calibrated» : calibrated «2003두13267-2-나» = noDeny := by decide
 theorem «2004두5904-1_calibrated» : calibrated «2004두5904-1» = deny := by decide
 theorem «2004두14397-1_calibrated» : calibrated «2004두14397-1» = deny := by decide
-theorem «2005두10163-1_calibrated» : calibrated «2005두10163-1» = deny := by decide
+theorem «2005두10163-1_calibrated» : calibrated «2005두10163-1» = noDeny := by decide
+theorem «2005두10163-2_calibrated» : calibrated «2005두10163-2» = deny := by decide
 theorem «2004두7993-1_calibrated» : calibrated «2004두7993-1» = noDeny := by decide
 theorem «2004두6211-2_calibrated» : calibrated «2004두6211-2» = deny := by decide
 theorem «2004두3724-2_calibrated» : calibrated «2004두3724-2» = noDeny := by decide
@@ -714,6 +729,7 @@ theorem «2010두19294-1-(2)_calibrated» : calibrated «2010두19294-1-(2)» = 
 theorem «2012두27091-1_calibrated» : calibrated «2012두27091-1» = undetermined := by decide
 theorem «2013두10335-1_calibrated» : calibrated «2013두10335-1» = noDeny := by decide
 theorem «2010두4599-2-가_calibrated» : calibrated «2010두4599-2-가» = noDeny := by decide
+theorem «2010두4599-원고5_calibrated» : calibrated «2010두4599-원고5» = deny := by decide
 theorem «2013두12645-2_calibrated» : calibrated «2013두12645-2» = noDeny := by decide
 theorem «2011두1832-1_calibrated» : calibrated «2011두1832-1» = noDeny := by decide
 theorem «2013두20127-2_calibrated» : calibrated «2013두20127-2» = noDeny := by decide
@@ -751,7 +767,8 @@ theorem «2003두13267-2-가_literal» : literal «2003두13267-2-가» = noDeny
 theorem «2003두13267-2-나_literal_fails» : literal «2003두13267-2-나» ≠ noDeny := by decide
 theorem «2004두5904-1_literal» : literal «2004두5904-1» = deny := by decide
 theorem «2004두14397-1_literal» : literal «2004두14397-1» = deny := by decide
-theorem «2005두10163-1_literal» : literal «2005두10163-1» = deny := by decide
+theorem «2005두10163-1_literal» : literal «2005두10163-1» = noDeny := by decide
+theorem «2005두10163-2_literal» : literal «2005두10163-2» = deny := by decide
 theorem «2004두7993-1_literal» : literal «2004두7993-1» = noDeny := by decide
 theorem «2004두6211-2_literal» : literal «2004두6211-2» = deny := by decide
 theorem «2004두3724-2_literal_fails» : literal «2004두3724-2» ≠ noDeny := by decide
@@ -803,6 +820,7 @@ theorem «2010두19294-1-(2)_literal_fails» : literal «2010두19294-1-(2)» �
 theorem «2012두27091-1_literal_fails» : literal «2012두27091-1» ≠ undetermined := by decide
 theorem «2013두10335-1_literal_fails» : literal «2013두10335-1» ≠ noDeny := by decide
 theorem «2010두4599-2-가_literal_fails» : literal «2010두4599-2-가» ≠ noDeny := by decide
+theorem «2010두4599-원고5_literal» : literal «2010두4599-원고5» = deny := by decide
 theorem «2013두12645-2_literal_fails» : literal «2013두12645-2» ≠ noDeny := by decide
 theorem «2011두1832-1_literal_fails» : literal «2011두1832-1» ≠ noDeny := by decide
 theorem «2013두20127-2_literal» : literal «2013두20127-2» = noDeny := by decide
