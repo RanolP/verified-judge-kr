@@ -121,3 +121,5 @@ import VerifiedJudgeKr.CIT.DispositionHoldout
 import VerifiedJudgeKr.CIT.Deduction
 import VerifiedJudgeKr.CIT.DeductionLaws
 import VerifiedJudgeKr.CIT.DeductionCalibration
+import VerifiedJudgeKr.CIT.DeductionValidation
+import VerifiedJudgeKr.CIT.DeductionHoldout
