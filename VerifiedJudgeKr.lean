@@ -48,3 +48,6 @@ import VerifiedJudgeKr.PIT.TransferLaws
 import VerifiedJudgeKr.PIT.TransferCalibration
 import VerifiedJudgeKr.PIT.TransferValidation
 import VerifiedJudgeKr.PIT.TransferHoldout
+import VerifiedJudgeKr.NTS.SecondaryLiability
+import VerifiedJudgeKr.NTS.SecondaryLiabilityLaws
+import VerifiedJudgeKr.NTS.SecondaryLiabilityCalibration
