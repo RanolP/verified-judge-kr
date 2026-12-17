@@ -68,11 +68,21 @@ def deemedOk (calibrated : Bool) (f : Facts) : Option Bool :=
   if calibrated then
     if f.cause = some .closureRemaining then given f.inputDeducted
     else some (f.inputDeducted = some true)
-  else f.inputDeducted
+  else
+    -- 매입세액 공제 요건: 폐업 시 잔존재화는 2007. 1. 1.(법률 제8142호), 사업상 증여 등 자가공급류는 1983년(시행령)부터.
+    if f.cause = some .closureRemaining ∧ f.date < 20070101 then some true
+    else if f.cause = some .selfSupply ∧ f.date < 19830101 then some true
+    else f.inputDeducted
+
+/-- 경매·공매: 2006. 2. 9.부터 국세징수법 공매·민사집행법 강제경매, 2008. 2. 22.부터 담보권 실행 경매 등까지 공급이 아니다
+(시행령 제14조 제3항, 현행 제18조 제3항). 그 전에는 일반 원칙. 2006~2008년 사이 임의경매 구분은 입력이 없어 함께 제외로 본다. -/
+def auctionOk (f : Facts) : Option Bool :=
+  if 20060209 ≤ f.date then some false else base f
 
 def judgeWith (calibrated : Bool) (f : Facts) : Verdict :=
   toVerdict <|
   match f.cause with
+  | some .auction => auctionOk f
   | some .businessTransfer => transferOk calibrated f
   | some .security => some false
   | some .selfSupply | some .closureRemaining => deemedOk calibrated f

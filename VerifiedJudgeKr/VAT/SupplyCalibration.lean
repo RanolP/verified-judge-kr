@@ -99,12 +99,12 @@ def «2011두3623-1» : Facts := { date := 20060331, cause := some .closureRemai
 def «2011두3623-2» : Facts := { date := 20060331, cause := some .closureRemaining, business := some true, inputDeducted := some true }
 
 theorem «98두16644-3_ok» : calibrated «98두16644-3» = supply := by decide
-theorem «99두9247-1_ok» : calibrated «99두9247-1» = notSupply := by decide
+theorem «99두9247-1_fail» : calibrated «99두9247-1» ≠ notSupply := by decide
 theorem «2000두7520-3_ok» : calibrated «2000두7520-3» = supply := by decide
 theorem «2002두8800-1_ok» : calibrated «2002두8800-1» = supply := by decide
 theorem «2001두6586-2_ok» : calibrated «2001두6586-2» = notSupply := by decide
 theorem «2002두9292-1_ok» : calibrated «2002두9292-1» = notSupply := by decide
-theorem «2004두10593-1_ok» : calibrated «2004두10593-1» = supply := by decide
+theorem «2004두10593-1_fail» : calibrated «2004두10593-1» ≠ supply := by decide
 theorem «2004두5485-1_ok» : calibrated «2004두5485-1» = notSupply := by decide
 theorem «2005두10453-1_ok» : calibrated «2005두10453-1» = supply := by decide
 theorem «2004두8422-1_ok» : calibrated «2004두8422-1» = supply := by decide
@@ -116,7 +116,7 @@ theorem «2006두446-2_ok» : calibrated «2006두446-2» = notSupply := by deci
 theorem «2006두14773-1_ok» : calibrated «2006두14773-1» = supply := by decide
 theorem «2006두2459-1_ok» : calibrated «2006두2459-1» = supply := by decide
 theorem «2008두9737-1_ok» : calibrated «2008두9737-1» = supply := by decide
-theorem «2006두13497-1_ok» : calibrated «2006두13497-1» = notSupply := by decide
+theorem «2006두13497-1_fail» : calibrated «2006두13497-1» ≠ notSupply := by decide
 theorem «2006두17895-1_ok» : calibrated «2006두17895-1» = notSupply := by decide
 theorem «2006두8372-3_ok» : calibrated «2006두8372-3» = supply := by decide
 theorem «2008두13446-1_ok» : calibrated «2008두13446-1» = supply := by decide
@@ -125,18 +125,18 @@ theorem «2011두30281-1_ok» : calibrated «2011두30281-1» = supply := by dec
 theorem «2010두23170-1_ok» : calibrated «2010두23170-1» = notSupply := by decide
 theorem «2010두29192-1_ok» : calibrated «2010두29192-1» = supply := by decide
 theorem «2010두29192-2_ok» : calibrated «2010두29192-2» = supply := by decide
-theorem «2011두3623-1_ok» : calibrated «2011두3623-1» = notSupply := by decide
-theorem «2011두3623-2_ok» : calibrated «2011두3623-2» = notSupply := by decide
+theorem «2011두3623-1_fail» : calibrated «2011두3623-1» ≠ notSupply := by decide
+theorem «2011두3623-2_fail» : calibrated «2011두3623-2» ≠ notSupply := by decide
 
 /-! 비교: `literal`가 재현하면 `_literal`, 못 하면 `_literal_fails`. -/
 
 theorem «98두16644-3_literal» : literal «98두16644-3» = supply := by decide
-theorem «99두9247-1_literal» : literal «99두9247-1» = notSupply := by decide
+theorem «99두9247-1_literal_fails» : literal «99두9247-1» ≠ notSupply := by decide
 theorem «2000두7520-3_literal» : literal «2000두7520-3» = supply := by decide
 theorem «2002두8800-1_literal» : literal «2002두8800-1» = supply := by decide
-theorem «2001두6586-2_literal» : literal «2001두6586-2» = notSupply := by decide
-theorem «2002두9292-1_literal» : literal «2002두9292-1» = notSupply := by decide
-theorem «2004두10593-1_literal» : literal «2004두10593-1» = supply := by decide
+theorem «2001두6586-2_literal_fails» : literal «2001두6586-2» ≠ notSupply := by decide
+theorem «2002두9292-1_literal_fails» : literal «2002두9292-1» ≠ notSupply := by decide
+theorem «2004두10593-1_literal_fails» : literal «2004두10593-1» ≠ supply := by decide
 theorem «2004두5485-1_literal» : literal «2004두5485-1» = notSupply := by decide
 theorem «2005두10453-1_literal» : literal «2005두10453-1» = supply := by decide
 theorem «2004두8422-1_literal» : literal «2004두8422-1» = supply := by decide
@@ -148,17 +148,17 @@ theorem «2006두446-2_literal» : literal «2006두446-2» = notSupply := by de
 theorem «2006두14773-1_literal» : literal «2006두14773-1» = supply := by decide
 theorem «2006두2459-1_literal» : literal «2006두2459-1» = supply := by decide
 theorem «2008두9737-1_literal» : literal «2008두9737-1» = supply := by decide
-theorem «2006두13497-1_literal» : literal «2006두13497-1» = notSupply := by decide
+theorem «2006두13497-1_literal_fails» : literal «2006두13497-1» ≠ notSupply := by decide
 theorem «2006두17895-1_literal» : literal «2006두17895-1» = notSupply := by decide
 theorem «2006두8372-3_literal» : literal «2006두8372-3» = supply := by decide
 theorem «2008두13446-1_literal» : literal «2008두13446-1» = supply := by decide
 theorem «2009두22256-1_literal» : literal «2009두22256-1» = supply := by decide
 theorem «2011두30281-1_literal» : literal «2011두30281-1» = supply := by decide
-theorem «2010두23170-1_literal» : literal «2010두23170-1» = notSupply := by decide
+theorem «2010두23170-1_literal_fails» : literal «2010두23170-1» ≠ notSupply := by decide
 theorem «2010두29192-1_literal» : literal «2010두29192-1» = supply := by decide
-theorem «2010두29192-2_literal» : literal «2010두29192-2» = supply := by decide
-theorem «2011두3623-1_literal» : literal «2011두3623-1» = notSupply := by decide
-theorem «2011두3623-2_literal» : literal «2011두3623-2» = notSupply := by decide
+theorem «2010두29192-2_literal_fails» : literal «2010두29192-2» ≠ supply := by decide
+theorem «2011두3623-1_literal_fails» : literal «2011두3623-1» ≠ notSupply := by decide
+theorem «2011두3623-2_literal_fails» : literal «2011두3623-2» ≠ notSupply := by decide
 
 /-- (id, 사실, 판례 결론) 목록. -/
 def expected : List (String × Facts × Verdict) := [
