@@ -88,6 +88,9 @@ import VerifiedJudgeKr.LocalTax.LuxuryLaws
 import VerifiedJudgeKr.LocalTax.LuxuryCalibration
 import VerifiedJudgeKr.LocalTax.LuxuryValidation
 import VerifiedJudgeKr.LocalTax.LuxuryHoldout
+import VerifiedJudgeKr.Gift.Valuation
+import VerifiedJudgeKr.Gift.ValuationLaws
+import VerifiedJudgeKr.Gift.ValuationCalibration
 import VerifiedJudgeKr.VAT.Supply
 import VerifiedJudgeKr.VAT.SupplyLaws
 import VerifiedJudgeKr.VAT.SupplyCalibration
