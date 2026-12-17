@@ -1,0 +1,33 @@
+# 실질과세 (국세기본법 §14)
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/NTS/Substance.lean` | 규칙(`literal`, `calibrated`) |
+| `VerifiedJudgeKr/NTS/SubstanceLaws.lean` | 예시(괴리, 다단계 재구성 시기, 조세회피 목적) |
+| `VerifiedJudgeKr/NTS/SubstanceCalibration.lean` | 보정용 판례 |
+| `SubstanceValidation.lean`, `SubstanceHoldout.lean` | 검증용·hold-out 판례 (규칙 고정 후) |
+
+버전표 `versions.md`, 추출 프롬프트 `extract_prompt.md`, 보정용 추출 `cal_extract.json`, 변환 `scripts/nts14/tsv_from_extract.py`, 생성 `scripts/nts14/gen.sh`.
+명의신탁 증여의제는 `docs/gift45`, 부당행위계산 부인은 `docs/cit52`가 다룬다.
+
+## 선별
+
+참조조문에 국세기본법 제14조가 있는 세무 대법원 판결(사건번호 중복 제거). 보정용 2000~2014년 27건, 검증용 2015년 이후 43건,
+hold-out 2000년 전 77건 중 45건 무작위(seed 14) 추출(규칙 고정 후).
+
+## 규칙
+
+- 과세관청이 실질에 따라 과세(`bySubstance = true`): 적법 = 형식·실질 괴리 ∧ 법적 근거.
+  법적 근거: 다단계·우회 거래 재구성(`multistep`)은 제14조 제3항 시행(2008. 1. 1., 법률 제8830호, 부칙 적용례 없음) 후 거래이거나 개별 세법 특별 규정이 있어야 한다.
+  귀속(①)·거래내용(②)은 1975년 제정 때부터 있다.
+- 과세관청이 형식대로 과세(`bySubstance = false`): 적법 = 괴리 없음.
+- `calibrated`는 조세회피 목적(`avoidance`)도 요구한다(2008두8499 전원합의체 법리). 보정용에서는 이것으로 갈리는 사례가 없어 두 규칙의 결과가 같다.
+
+## 결과
+
+| 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
+|---|---|---|---|
+| 보정용(2000~2014) | 29 | 24 | 24 |
+
+실패는 `scripts/nts14/*_fail.txt`(고정 후 고치지 않음). 4건은 외국 단체 성격·실질귀속 심리미진 환송(`undetermined`),
+1건은 개별 세법이 형식을 따르도록 정한 사안(2005두8030-2)이다.
