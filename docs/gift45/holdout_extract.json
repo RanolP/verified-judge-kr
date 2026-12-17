@@ -1,0 +1,2330 @@
+[
+ {
+  "case": "78누396",
+  "date": "1979-01-16",
+  "file": "대법원_1979-01-16_78누396.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신탁법 제3조 등기 없는 단순 명의신탁(토지)을 구 상속세법 제32조의2 증여로 볼 수 있는지",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": false,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "other",
+    "holding_note": "한용범이 동생들을 각성시킬 의도로 토지 명의를 원고와 합의하여 원고 앞으로 이전(1976.6.4 경작권 회수 후)했다가 1977.4.15 환원. 원심은 단순 명의신탁(수동신탁)은 신탁법상 신탁이 아니므로 신탁등기 없음을 이유로 구 상속세법 제32조의2 증여로 볼 수 없다고 판단했고 대법원이 지지. 원고에게 실질 이익이 없어 제34조의4 증여로도 볼 수 없다고 함. 1981.12.31 개정 전 조문 사안으로, 명의신탁은 당시 증여의제 대상이 아니었다는 이유(holding_reason other).",
+    "legal_rules": [
+     "소유권의 명의만이 이전되는 명의신탁은 신탁법 제1조 제2항의 신탁법상 신탁이 아니므로 신탁법 제3조에 의한 등기가 없다 하여 상속세법 제32조의2 소정의 증여로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "소유권의 명의만이 이전되는 이른바 명의신탁은 신탁법 제1조 제2항이 규정하는 신탁법상의 신탁이라고 할 수 없으므로 신탁법 제3조의 규정에 의하여 이를 등기하지 않았다하여 그 명의신탁을 상속세법 제32조의2 소정의 증여로 볼 수 없다."
+ },
+ {
+  "case": "85누313",
+  "date": "1985-07-23",
+  "file": "대법원_1985-07-23_85누313.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원인무효(농지개혁법 위반)인 제3자 명의 등기에 상속세법 제32조의2 적용 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들 명의 토지 등기가 농지개혁법 위반으로 원인무효이고 원고들은 실질소유자도 아니라고 확정. 대법원은 원인무효 등기만으로 실질소유자가 명의자에게 증여한 것으로 볼 수 없다며 원심 지지.",
+    "legal_rules": [
+     "부동산의 실질소유자 아닌 제3자 명의로 된 등기가 원인무효의 등기인 경우에는 상속세법 제32조의2의 증여의제 규정을 적용할 수 없다."
+    ]
+   }
+  ],
+  "quote": "부동산의 실질소유자 아닌 제3자명의로 된 등기가 원인무효의 등기인 경우에는 부동산의 실질소유자와 등기명의자가 다른 경우에 실질소유자가 그 명의자에게 증여한 것으로 본다는 상속세법 제32조의2의 규정은 적용할 수 없다."
+ },
+ {
+  "case": "84누510",
+  "date": "1985-08-13",
+  "file": "대법원_1985-08-13_84누510.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1981.12.31 법률 제3474호로 개정되기 전의 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부가 연립주택을 직접 건축분양하며 건축허가·등기 명의만 자에게 신탁한 경우 대지 증여 여부 및 개정 제32조의2 소급적용 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "other",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "other",
+    "holding_note": "부(소외인)가 공무원 신분 때문에 1978.9.경부터 연립주택 건축허가·보존등기·분양계약 명의만 원고들(아들)에게 신탁한 것이므로 대지 증여가 아님. 1981.12.31 개정 제32조의2는 1982.1.1부터 시행되어 소급적용 불가. 원심 지지, 신의칙 위배 주장도 배척.",
+    "legal_rules": [
+     "1981.12.31 법률 제3474호로 개정된 상속세법 제32조의2는 1982.1.1부터 시행되므로 그 이전 사안에 소급 적용할 수 없다.",
+     "부가 건축분양하면서 편의상 건축허가와 등기 및 분양계약 명의만 자에게 신탁한 경우 자가 대지를 증여받은 것으로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "구 상속세법(1981.12.31 법률 제3474호로 개정되기 전의 것) 시행당시 부가 연립주택을 직접 건축분양하면서 편의상 그 건축허가와 등기 및 분양계약 명의만을 자에게 신탁한 것이라면 자가 부로부터 그 대지를 증여받아 위 연립주택을 건축한 것으로 볼 수는 없는 것이고 증여의제에 관한 상속세법 제32조의2 규정은 1982.1.1 부터 시행되도록 되어 있어 이를 소급 적용할 여지가 없으므로."
+ },
+ {
+  "case": "85누934",
+  "date": "1986-09-09",
+  "file": "대법원_1986-09-09_85누934.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "채권담보 목적으로 채무자 소유 건물 지분을 채권자대표 명의로 이전한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1983-05-06",
+    "registration_kind": "transfer",
+    "owner_differs": false,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": true,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_trust",
+    "holding_note": "원고 등 21인이 부일청과시장에 대여, 1982.7.1 원고 명의 가등기 후 1983.5.6 본등기. 피고는 다른 채권자 20인을 실질소유자로 보아 증여의제 과세. 대법원은 채권자들은 담보권을 보유할 뿐 소유권자가 아니므로 증여의제 규정이 적용될 여지가 없다며 원심 지지. registration_date는 본등기일.",
+    "legal_rules": [
+     "채권 담보 목적으로 채무자 소유부동산의 소유명의가 채권자대표 앞으로 이전된 경우 채권자들은 담보권을 보유할 뿐이어서 대표자 단독명의 등기에 상속세법 제32조의2 증여의제 규정이 적용될 여지가 없다."
+    ]
+   }
+  ],
+  "quote": "채권자들의 채권을 담보할 목적으로 채무자 소유부동산의 소유명의가 채권자대표 앞으로 이전된 것이라면 실질적으로는 채권자들이 그 부동산에 대한 소유권(지분권)을 보유하고 있는 것이 아니라 담보권을 보유하는 것에 불과하며 설사 대표자가 그 단독명의로 등기를 갖추었다 하더라도 이에 대하여 상속세법 제32조의2의 증여의제규정이 적용될 여지가 없다."
+ },
+ {
+  "case": "85누677",
+  "date": "1986-11-25",
+  "file": "대법원_1986-11-25_85누677.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "상속세법 (1981.12.31. 법률 제3474호로 개정된 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "처의 자금으로 매수한 주택 지분을 부 단독명의로 등기한 경우 명의신탁 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1983-05-30",
+    "registration_kind": "transfer",
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원고가 1983.3.24 주택 매수, 5.30 원고 명의 등기, 매수자금 중 2,450만원은 처 소유 가옥 매각대금. 원심은 부부간 자금제공은 증여로 단정할 수 없다며 과세 취소. 대법원은 개정 조문은 단순 명의신탁에도 적용되므로 처의 지분 명의신탁이 인정되면 등기일에 증여의제되어야 하는데 원심이 명의신탁 여부를 심리하지 않았다며 파기환송(증여의제 방향, 명의신탁 사실은 미확정).",
+    "legal_rules": [
+     "1981.12.31 개정 전 상속세법 제32조의2의 증여의제는 신탁법상 신탁에만 적용되었으나, 개정 후 조항은 단순한 명의신탁에도 적용된다.",
+     "처가 주택 자금 일부를 제공하고 그 지분을 공유하면서 부 단독명의로 등기하였다면 지분 명의신탁으로서 등기일에 증여의제된다."
+    ]
+   }
+  ],
+  "quote": "그 주택에 관하여 부단독명의로 소유권이전등기를 마쳤다면 그 지분을 부에게 명의신탁한 것이라고 볼 여지가 있고 그것이 만약 명의신탁한 것이라면 이는 상속세법 (1981.12.31. 법률 제3474호로 개정된 것) 제32조의2 제1항 규정에 의하여 위 등기를 한 날에 처가 부에게 그 지분을 증여한 것으로 간주해야 한다."
+ },
+ {
+  "case": "86누382",
+  "date": "1987-02-10",
+  "file": "대법원_1987-02-10_86누382.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "상속세법 제32조의2 제1항(1981.12.31 법률 제3474호로 개정된 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1980.5.10 이전등기 지분(구법 적용) 부분이 과세대상인지",
+    "property_kind": "real_estate",
+    "registration_date": "1980-05-10",
+    "registration_kind": "transfer",
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 1980.5.10 원고1 앞 이전등기된 지분을 과세대상으로 삼지 않았음이 명백한데 원심이 구법 규정을 들어 과세처분에 영향이 있는 것처럼 판시한 것은 잘못이라고 함(상고이유 제1점 인용).",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "명의자와 의사연락 없이 실질소유자 일방적 행위로 마친 등기에 증여의제 적용 여부 및 의사연락 사실인정",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "법리: 제32조의2 제1항은 합의·의사연락에 의한 등기에만 적용되고 일방적 행위에 의한 경우엔 적용 불가(원심 법리 지지). 그러나 원고들이 전심절차와 소장에서 명의를 빌려주었다고 자인했고 제소전화해조서도 명의신탁을 전제로 하며 농지 등기에 원고들 협력이 필요했을 것이므로, 일방적 등기라는 원심 사실인정은 경험칙 위배라며 파기환송. 등기일은 1983.7.22~9.22 사이 여러 날짜(1983.7.22, 8.29, 9.10, 9.12, 9.22). trust_agreement true는 대법원이 합의를 시사한 방향.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 실질소유자와 명의자가 합의 또는 의사연락에 의하여 등기·등록·명의개서 등을 마친 경우에 적용하여 증여의 의사표시 및 승낙이 있는 것으로 간주하는 규정이므로, 명의자의 의사와 관계없이 실질소유자의 일방적 행위로 이루어진 경우에는 적용할 수 없다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항은 실질소유자와 그 명의자가 합의 또는 의사연락에 의하여 등기, 등록, 명의개서 등을 마친 경우에 이를 적용하여 그를 내부관계에 있어서 증여의 의사표시 및 승낙이 있었는지 여부를 불문하고 그와 같은 의사표시 및 승낙이 있는 것으로 간주한다는 규정이라 해석되고 따라서 그 등기, 등록, 명의개서가 명의자의 의사와 관계없이 실질 소유자의 일방적인 행위에 의하여 이루어진 경우에는 적용할 수 없다."
+ },
+ {
+  "case": "84누363",
+  "date": "1987-02-24",
+  "file": "대법원_1987-02-24_84누363.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "상속세법(1981.12.31. 법률 제3474호로 개정된 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "개정 상속세법 제32조의2 제1항이 단순 명의신탁에도 적용되는지",
+    "property_kind": "real_estate",
+    "registration_date": "1982-01-08",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "원심은 1982.1.8 강명심에서 원고 앞 이전등기가 합의에 의한 명의신탁에 불과해 증여가 아니라며 과세 취소. 대법원은 직권으로 개정 조항이 단순 명의신탁에도 적용된다며 원심이 조항을 간과·오해했다고 파기환송.",
+    "legal_rules": [
+     "1981.12.31 개정 상속세법 제32조의2 제1항의 증여의제 규정은 실질소유자와 명의자 사이의 단순한 명의신탁의 경우에도 적용된다."
+    ]
+   }
+  ],
+  "quote": "상속세법(1981.12.31. 법률 제3474호로 개정된 것) 제32조의 2 제1항 소정의 증여의제의 규정은 실질소유자와 명의자 사이에 단순한 명의신탁의 경우에도 적용이 있다."
+ },
+ {
+  "case": "86누82",
+  "date": "1987-02-24",
+  "file": "대법원_1987-02-24_86누82.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의자(원고)와 상의 없이 원고 이름으로 등록된 기명식 수익증권에 증여의제 적용 여부",
+    "property_kind": "other_registered",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_agreement",
+    "holding_note": "김형목이 아들들 토지 매각대금으로 대한투자신탁 기명식 수익증권을 매입하여 아들들의 생모인 원고와 상의 없이 원고 이름으로 수익증권원부에 등록. 일방적 행위이므로 증여의제 불적용, 원심 지지.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 실질소유자와 명의자가 합의 또는 의사연락에 의하여 등기·등록·명의개서 등을 마친 경우에 적용되고, 명의자의 의사와 관계없이 실질소유자의 일방적 행위로 이루어진 경우에는 적용할 수 없다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항 소정의 증여의제의 규정은 그 등기, 등록, 명의개서가 명의자의 의사와 관계없이 실질소유자의 일방적인 행위에 의하여 이루어진 경우에는 적용될 수 없다."
+ },
+ {
+  "case": "85누1001",
+  "date": "1987-03-10",
+  "file": "대법원_1987-03-10_85누1001.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사가 아파트 부지를 간부사원 명의로 매수·등기 후 2개월 내 환원한 경우 증여의제 적용 배제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "원심은 부지소유자들의 양도소득세 부담 우려로 인한 부지확보 타개책, 일시적 명의수탁, 단기간 환원 등을 이유로 적용 배제했으나 대법원은 내부관계 불문하고 의사소통하 등기면 적용된다고 봄(조세회피목적 판단 자체는 없음).",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "실질소유자(원고회사, 상속세법 제29조의2 제2항에 의한 부과)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "원고회사가 1982.3.8~1983.2.16 사이 간부사원 3인 명의로 13필지 등기 후 각 2개월 내 회사 명의로 이전. 원심은 입법취지·일시적 수탁·과세원인 해소·자유의사 억압 등을 이유로 적용 배제. 대법원은 합의·의사소통하 등기인 이상 내부관계 불문 증여의제된다며 파기환송.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항의 증여의제 규정은 실질소유자와 명의자 사이에 합의나 의사소통이 있어 그런 등기를 한 이상 실질적 증여 여부, 신탁법상 신탁인지 단순 명의신탁인지를 불문하고 그 등기를 한 때에 증여가 있는 것으로 본다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항의 증여의제의 규정은 실질소유자와 명의자 사이에 합의가 있거나 또는 의사소통이 있어 그런 등기를 한 이상 그들간의 내부관계가 어떠하던 간에, 즉 그들간에 실질적인 증여가 있건 없건, 또는 신탁법상의 신탁이 설정되거나 그렇지 아니하고 단순히 명의신탁에 불과하거나 간에 그 등기를 한 때에 증여가 있는 것으로 본다는 규정이라고 해석할 것이다."
+ },
+ {
+  "case": "86누341",
+  "date": "1987-03-24",
+  "file": "대법원_1987-03-24_86누341.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "골프회원권이 '권리의 이전이나 행사에 등기 등을 요하는 재산'인지",
+    "property_kind": "unregistered",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "not_target_property",
+    "holding_note": "대법원은 등기 등을 요하는 재산은 부동산·자동차·선박·중기·주권·사채권 등 법률상 효력발생요건 내지 대항요건으로 등기 등이 요구되는 경우만이고, 계약상 장부 기재 약정에 불과한 골프회원권은 포함되지 않는다고 판단. 원심의 강제집행 기준 설시는 부적절하나 결론 정당.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항의 '권리의 이전이나 그 행사에 등기 등을 요하는 재산'은 부동산, 자동차, 선박, 중기, 주권, 사채권 등과 같이 등기·등록·명의개서 등이 효력발생요건 내지 대항요건으로 법률상 요구되는 경우만을 가리킨다.",
+     "거래당사자 사이의 계약에 의하여 채무자가 채권자 명단 장부를 비치·기재하도록 약정한 골프회원권과 같은 채권은 포함되지 않는다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항 소정의 권리의 이전이나 그 행사에 등기 등을 요하는 재산이라 함은 부동산, 자동차, 선박, 중기, 주권, 사채권등과 같이 권리의 이전이나 행사에 있어 등기, 등록, 명의개서 등이 효력발생요건 내지 대항요건으로서 법률상 요구되는 경우만을 가리키고 골프회원권과 같이 ... 채권은 포함되지 아니한다."
+ },
+ {
+  "case": "85누363",
+  "date": "1987-04-28",
+  "file": "대법원_1987-04-28_85누363.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1981.12.31 법률 제3474호로 개정되기 전의 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실질소유자(김철호)가 원고의 승낙 없이 주주명부에 원고 명의로 주식을 등재한 경우 증여의제 여부(구법·현행법 모두)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "원심 인정: 김철호가 주식과다 소유로 인한 세제상 부담을 면탈하기 위한 방편으로 등재했으나, 판단은 합의 부재로 결론냄.",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_agreement",
+    "holding_note": "원고는 1981.1.29 명성엔지니어링 주식 100주, 1982.2.12 명성식품 주식 15,000주의 주주명부상 소유자로 등재되었으나, 실질소유자 김철호가 사전통지·승낙 없이 임의로 등재한 것(명의 도용). 구법 제32조의2는 단순 명의신탁에 적용되지 않고, 현행법은 합의·승낙하 등기에만 적용되므로 증여의제 불가, 원심 지지. 등재일이 두 개(1981.1.29 구법 / 1982.2.12 현행법)라 registration_date는 null.",
+    "legal_rules": [
+     "구 상속세법(1981.12.31 개정 전) 제32조의2의 증여의제는 신탁법상 신탁재산에 신탁의 공시를 하지 아니한 경우에 관한 것이므로 단순한 명의신탁에는 적용되지 않는다.",
+     "개정 상속세법 제32조의2의 증여의제 규정은 명의자 앞으로의 등기 등이 실질소유자와 명의자 간의 합의나 명의자의 승낙하에 이루어진 경우에만 적용되고, 실질소유자가 명의자의 의사와 관계없이 임의로 등기 등을 한 경우에는 적용될 수 없다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 소정의 증여의제 규정은 실질소유자와 명의자가 다른 경우에 그 명의자 앞으로의 등기등이 실질소유자와 명의자간의 합의나 명의자의 승낙하에 이루어진 경우에만 적용되고 실질소유자가 명의자의 의사와는 관계없이 자기 마음대로 명의자 앞으로 등기등을 해 놓은 경우에는 적용될 수 없다."
+ },
+ {
+  "case": "86누486",
+  "date": "1987-04-28",
+  "file": "대법원_1987-04-28_86누486.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사가 부사장 승낙을 받아 골프회원권을 부사장 명의로 잠정 등재한 경우 증여의제 배제 여부 및 과세 후 환원의 영향",
+    "property_kind": "other_registered",
+    "registration_date": "1983-10-08",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "법인회원 정원 초과로 법인 명의 등재가 불가능하여 권리보전 방법으로 잠정 등재한 사정은 내부적 사정에 불과하다고 봄(조세회피목적 요건 판단 없음).",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(원고)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "한국산업리스가 1983.10.7 골프회원권 취득, 같은 달 8일 부사장인 원고 명의로 회원명부 등재, 1985.5.24 회사 명의 환원. 원심은 부득이한 조치이고 환원으로 과세요건 소멸했다며 과세 취소. 대법원은 승낙하 등재인 이상 내부사정으로 적용 배제 불가, 과세요건은 과세당시 기준이므로 과세 후 환원은 무관하다며 파기환송. 골프회원권의 대상재산 여부는 다투어지지 않음(참조판례로 86누341을 인용하나 본문 판단 없음).",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항의 증여의제규정은 실질소유자와 명의자 사이에 합의나 의사소통이 있어 등기 등이 경료된 이상 내부관계(실질적 증여 여부, 신탁법상 신탁 또는 단순 명의신탁)를 불문하고 그 등기 등을 한 때에 증여가 있은 것으로 본다.",
+     "권리보전 방법으로서 잠정적으로 취한 조치라는 사정은 내부적 사정에 불과하여 증여의제의 적용이 배제되지 않는다.",
+     "과세요건의 충족 여부는 과세당시를 기준으로 판단하므로 과세처분 후 실소유자 명의로 환원되었다 하여 과세처분이 위법해지지 않는다."
+    ]
+   }
+  ],
+  "quote": "골프회원권의 실질적 소유자인 회사가 그 회사부사장의 승낙을 받아 회원명부에 이를 위 부사장의 명의로 등재한 것이라면 설사 당시 법인인 회사명의로는 회원명부상의 등재가 불가능하여 법인명의로의 등재가 가능할 때까지 권리보전의 방법으로서 잠정적으로 취한 조치였다 하더라도 그와 같은 사정은 그들간의 내부적 사정에 불과한 것이어서 이와 같은 사정이 있다하여 증여의제에 관한 상속세법 제32조의2 제1항의 적용이 배제될 수는 없다."
+ },
+ {
+  "case": "87누193",
+  "date": "1987-07-21",
+  "file": "대법원_1987-07-21_87누193.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고가 신축 건물을 김옥란 명의로 보존등기 후 3일 만에 원고 명의로 이전한 경우 증여의제 및 제29조의2 제4항(반환) 적용 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1984-10-29",
+    "registration_kind": "other",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자에 대한 증여의제 확인. 원고는 실질소유자(사건에서 원고에게 부과된 경위는 판결문상 불명확)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "원고가 김옥란 명의로 건축허가 받아 신축 후 1984.10.29 김옥란 명의 보존등기, 11.1 원고 명의 이전등기. 원심은 실질관계 불문 증여의제되고, 제29조의2 제4항은 반환에 대한 재과세 배제 취지일 뿐 당초 증여의제 과세를 면제하는 것이 아니라고 판단, 대법원 지지. 보존등기이므로 registration_kind other. 합의 여부 사실인정은 판결문에 명시 없음.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 실질소유자와 명의자 사이에 실질적 증여가 있건 없건, 신탁이 설정되었건 단순 명의신탁이건 그 등기 등을 한 때에 증여가 있은 것으로 본다.",
+     "상속세법 제29조의2 제4항은 당초 수증자의 증여세 납세의무를 면제하는 뜻이 아니라 증여재산을 증여자에게 반환 또는 재증여한 때 그 반환 등에 대하여 거듭 과세하지 않는다는 뜻이다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항은 실질소유자와 명의자 사이에 실질적인 증여가 있건 없건 또는 신탁이 설정되거나 그렇지 아니하고 단순히 명의신탁에 불과하거나 간에 그 등기 등을 한 때에 증여가 있은 것으로 본다는 규정이라고 해석하여야 한다."
+ },
+ {
+  "case": "87누185",
+  "date": "1987-08-18",
+  "file": "대법원_1987-08-18_87누185.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속세법 제32조의2 제1항 증여의제규정이 헌법 제22조(재산권 보장)에 위반되는지",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": "명의자에게 납세의무를 지우는 것이 입법정책상 필요하다고 판시",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고는 증여의제 규정이 헌법 제22조 취지를 몰각한다고 주장. 대법원은 등기부 기반 세무행정 실정, 외부관계상 명의자 소유로 보는 법률관계 등에 비추어 명의자에게 납세의무를 지우는 것이 조세입법정책상 필요하므로 위헌이 아니라며 상고기각(과세 유지). 사실관계는 판결문에 없음.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 실질과세원칙의 예외로서 명목상 귀속자에게 납세의무를 부담시키는 규정이며, 세무행정 실정과 외부관계상 명의자 소유로 보는 법률관계에 비추어 헌법 제22조의 정신에 배치되지 않는다."
+    ]
+   }
+  ],
+  "quote": "실제의 세무행정에서 등기부나 과세대장 등을 기초로 하여 과세하고 있는 실정 및 재산에 관하여 제3자 명의로 등기 등을 한 경우에 적어도 외부관계에 있어서는 소유권이 명의자에게 있는 것으로 보며 ... 조세입법정책상 소유명의자에게 납세의무를 부담하게 할 필요가 있는 점 등에 비추어 상속세법 제32조의2 제1항은 헌법 제22조의 정신에 배치된다고 할 수 없다."
+ },
+ {
+  "case": "87누118",
+  "date": "1987-10-13",
+  "file": "대법원_1987-10-13_87누118.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "타인(아들) 명의로 당첨된 아파트당첨권이 등기 등을 요하는 재산인지",
+    "property_kind": "unregistered",
+    "registration_date": null,
+    "registration_kind": "other",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "not_target_property",
+    "holding_note": "부 허찬이 1983. 원고 명의 청약예금으로 원고 명의 당첨·분양계약(1983.11.25) 후 1984.11.20 자기 명의로 변경, 1985.1.23 자기 명의 이전등기. 원심은 증여의제 과세 일부 인정(과세표준 일부만). 대법원은 분양자명부·분양계약서 명의변경이 법률상 효력발생·대항요건이 아니므로 당첨권은 대상재산이 아니어서 과세처분 전부 위법이라며 원고 패소부분 파기환송, 피고 상고 기각.",
+    "legal_rules": [
+     "권리의 이전이나 그 행사에 등기 등을 요하는 재산은 등기·등록·명의개서 등이 효력발생요건 내지 대항요건으로서 법률상 요구되는 경우만을 가리키므로, 분양자명부 또는 분양계약서상 명의변경이 법률상 효력발생·대항요건이 아닌 아파트당첨권은 이에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "아파트 분양자명부 또는 분양계약서상의 명의변경 자체가 법률상의 효력발생요건 내지 대항요건이 되지 않는 것이라면 타인명의로 당첨된 아파트당첨권은 상속세법 제32조의2 제1항에 규정된 재산이라고 할 수 없다."
+ },
+ {
+  "case": "87누500",
+  "date": "1987-10-26",
+  "file": "대법원_1987-10-26_87누500.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식인수인이 합의하에 타인 명의로 명의개서(주권 미발행, 양도절차 없음)한 경우 증여의제 여부",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(원고들)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "박해선이 대웅건설(1983.8.29 설립)을 인수하여 원고들과의 합의 아래 주주명부에 원고들을 주주로 등재. 기명주식은 명의개서를 요하는 재산이고 주권 미발행·양도절차 부존재와 무관하게 증여의제된다며 원심 판단 지지. 등재일은 판결문에 없음.",
+    "legal_rules": [
+     "기명주식은 권리이전이나 행사에 명의개서를 요하는 재산에 해당한다.",
+     "주식을 인수하여 타인 명의로 명의개서한 이상 주권이 발행된 바 없고 명의인에게 실제 주식양도절차를 밟지 않았더라도 상속세법 제32조의2 제1항의 증여의제에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "증여의제 주식(비상장)의 가액을 액면가로 평가할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 액면가(1주 5,000원)로 과세표준 산정. 시가는 정상거래에 의한 객관적 교환가격이고 비상장주식도 적정 매매실례가 있으면 그 가격, 없으면 시행령 제5조 제5항 평가방법에 의해야 하며 액면가는 불가. 원심이 이를 심리하지 않아 파기환송.",
+    "legal_rules": [
+     "시가란 정상적인 거래에 의하여 형성된 객관적 교환가격이고, 비상장주식도 객관적 교환가치를 반영한 매매실례가 있으면 그 가격을 시가로 보며, 시가 산정이 어려우면 상속세법시행령 제5조 제5항의 보충적 평가방법에 의하고 액면가액을 증여재산가액으로 삼을 수 없다."
+    ]
+   }
+  ],
+  "quote": "갑이 건설주식회사의 기명주식을 인수하여 주주명부에 을 등 타인명의로 명의개서한 것이라면 설사 회사의 주권이 발행된 바 없고 명의인들에게 실제로 주식양도절차를 밟지 않았다 하더라도 상속세법 제32조의2 제1항의 증여의제에 해당한다."
+ },
+ {
+  "case": "87누512",
+  "date": "1987-11-24",
+  "file": "대법원_1987-11-24_87누512.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1981.12.31 법률 제3474호로 개정되기 전의 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "개정 전 등재된 금강개발 주식(단순 명의신탁)에 구 상속세법 제32조의2 증여의제 적용 여부",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "other",
+    "holding_note": "금강개발 주식은 법 개정 전 원고 명의로 등재. 구법상 증여의제는 신탁법상 신탁의 공시 해태에 관한 것이어서 단순 명의신탁에는 적용 불가. 신탁법상 신탁이나 합의를 인정할 증거도 없음. 원심 지지.",
+    "legal_rules": [
+     "구 상속세법(1981.12.31 개정 전) 제32조의2의 증여의제는 신탁법 제3조의 공시를 하지 않은 신탁재산에 관한 것이고, 단순한 명의신탁은 신탁법상 신탁이 아니므로 증여로 의제할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "김철호가 원고 승낙 없이 일방적으로 원고 명의로 등재한 명성식품 주식(개정법 시행 후)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "원심 인정: 김철호가 주식 소유로 받게 되는 조세 면탈·재산 은닉 방편으로 계열사 임원·친지 명의로 분산(판단 근거는 합의 부재).",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_agreement",
+    "holding_note": "김철호가 원고 승낙 없이 일방적으로 주주명부에 원고 명의로 등재하고 알리지도 않았으며 원고는 주주권 행사 사실 없음. 명의 도용으로 개정법 제32조의2 적용 불가, 원심 지지.",
+    "legal_rules": [
+     "개정 상속세법 제32조의2에 따라 증여의제되려면 명의자 명의로 등기·등록이 경료된 것만으로는 부족하고 그 등기·등록이 실질소유자와 명의자 사이의 합의나 의사소통에 따라 이루어진 경우에 한한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "원고가 대금을 납입하여 취득한 크리스챤신문사 주식",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": false,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_trust",
+    "holding_note": "원고가 대금을 납입하여 적법하게 취득한 실질주주이므로 증여세 부과 여지가 없다는 원심 판단 지지.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "상속세법(1981.12.31 법률 제3474호) 제32조의2의 규정에 따라 증여가 있는 것으로 의제되려면 실질소유자 이외에 명의자가 따로 있고, 그 명의자 명의로 등기, 등록 등이 경료되어 있다는 것만으로는 부족하고, 그 등기, 등록 등이 실질소유자와 명의자 사이에 합의가 있거나 의사소통이 있어 그런 등기 또는 등록이 된 경우에 한한다."
+ },
+ {
+  "case": "87누1052",
+  "date": "1988-04-25",
+  "file": "대법원_1988-04-25_87누1052.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 명의 이전등기가 일방적으로 경료되었다는 사실의 입증책임 및 증여의제 여부(등기된 토지)",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(원고)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "원심은 원고 명의 등기가 실질소유자 권태균에 의해 일방적으로 경료되었다는 원고 주장을 증거 없다고 배척하고 증여의제 인정. 대법원은 일방적 경료 사실은 주장자에게 입증책임이 있다며 지지. 합의 자체가 적극 인정된 것은 아니어서 trust_agreement는 null(입증 실패).",
+    "legal_rules": [
+     "등기가 명의자의 의사와 관계없이 실질소유자에 의하여 일방적으로 경료된 경우에는 증여의제 규정이 적용되지 않으나, 그 일방적 경료 사실은 이를 주장하는 자에게 입증책임이 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "타인 명의를 빌려 매수만 하고 명의자 앞으로 소유권이전등기를 하지 않은 채 전매한 토지",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고 명의 등기 없이 권태균이 원고 명의를 빌려 매수 후 전매한 일부 토지까지 증여의제 대상으로 봄. 대법원은 명의자 앞으로 이전등기를 하지 않은 이상 증여의제 규정 적용 여지가 없다며 원고 패소부분 파기환송(등기 요건 불충족).",
+    "legal_rules": [
+     "부동산 매수인이 타인 명의를 빌려 매수하였더라도 그 매수명의자 앞으로 소유권이전등기를 경료하지 아니한 이상 상속세법 제32조의2 제1항의 증여의제 규정은 적용될 여지가 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "수증토지 가액평가(무신고 시 부과당시 시가) 및 감액경정의 효력발생요건",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "무신고 수증재산은 부과당시 시가로 평가하므로 부과시기에 근접한 전매가격으로 평가한 원심 정당. 감액경정은 납세고지서에 의한 통지가 있어야 효력이 발생한다며 피고 상고 기각.",
+    "legal_rules": [
+     "납세의무자에게 이미 부과고지된 조세의 감액경정은 과세관청이 감액경정결정을 하고 납세고지서에 의하여 통지하여야 효력이 발생한다."
+    ]
+   }
+  ],
+  "quote": "부동산에 대한 등기부상의 소유명의자와 실질소유자가 다른 경우에도 그 소유명의자 명의의 등기가 명의자의 의사와는 관계없이 실질소유자에 의하여 일방적으로 경료된 경우에는 상속세법 제32조의2 제1항의 증여의제규정은 적용될 수 없는 것이지만 이 경우 그 등기가 명의자의 의사와는 관계없이 실질소유자에 의하여 일방적으로 경료되었다는 사실은 이를 주장하는 자에게 입증책임이 있다."
+ },
+ {
+  "case": "88누2755",
+  "date": "1988-06-14",
+  "file": "대법원_1988-06-14_88누2755.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "아파트당첨권이 등기 등을 요하는 재산인지(87누118 환송 후 상고심)",
+    "property_kind": "unregistered",
+    "registration_date": null,
+    "registration_kind": "other",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "not_target_property",
+    "holding_note": "분양자명부·분양계약서상 명의변경은 권리변동이나 대항요건 등 법적 효력이 없으므로 아파트당첨권은 대상재산이 아님. 원고가 부 허찬으로부터 계약금 등을 증여받지 않았다는 원심 확정 사실도 지지, 제34조 제1항 적용 여지도 없음.",
+    "legal_rules": [
+     "아파트 분양자명부 또는 분양계약서상의 명의변경은 권리변동이나 대항요건 등 법적 효력을 발생시키지 않으므로 아파트당첨권은 상속세법 제32조의2 제1항의 등기 등을 요하는 재산이 아니다."
+    ]
+   }
+  ],
+  "quote": "아파트의 분양회사가 관리하고 있는 분양자 명부 또는 분양계약서상의 명의변경은 어떠한 권리변동이나 대항요건등 법적 효력을 발생시키는 것이 아니므로, 아파트당첨권이 상속세법 제32조의2 제1항이 규정하는 권리의 이전이나 행사에 등기, 등록, 명의개서등을 요하는 재산이라고 할수 없다."
+ },
+ {
+  "case": "88누1033",
+  "date": "1988-09-06",
+  "file": "대법원_1988-09-06_88누1033.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공동상속인(모)이 상속분을 아들(원고)에게 명의신탁하여 매매 형식으로 원고 단독명의 이전등기한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(원고)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "김기영 1983.12.24 사망, 처 정씨와 원고 공동상속. 상속등기 없이 정씨가 상속분 2분의 1 지분을 원고에게 명의신탁하기로 하여 1983.12.31 또는 1984.1.16 매매 형식으로 원고 단독명의 이전등기. 합의·의사소통하 등기면 실질 증여 여부 불문 증여의제, 원심 지지. 등기일이 두 개라 registration_date null.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 실질소유자와 명의자 사이에 합의나 의사소통이 있어 등기 등을 한 이상 실질적 증여가 있건 없건, 단순 명의신탁이건 그 등기 등을 한 때에 증여를 한 것으로 본다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항의 증여의제에 관한 규정은 실질소유자와 명의자 사이에 합의가 있거나 의사가 소통되어 그러한 등기 등을 한 이상 그들 사이에 실질적인 증여가 있건 없건 또는 단순히 명의신탁에 지나지 않건간에 그 등기 등을 한 때에 실질소유자가 그 명의자에게 증여를 한 것으로 본다는 취지이다."
+ },
+ {
+  "case": "88누27",
+  "date": "1988-10-11",
+  "file": "대법원_1988-10-11_88누27.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "일방적 등기 주장 입증책임 및 과세처분 후 신탁해제 등기가 과세원인을 소멸시키는지",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(원고)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "원고 명의 토지 등기가 실질소유자 조정환에 의해 일방적으로 이루어졌다는 원고 주장은 증거 없어 배척, 증여의제 인정한 원심 지지. 일방적 경료는 주장자가 입증. 과세처분 후 신탁해제 원인 이전등기를 해도 과세원인은 소멸하지 않고, 이런 해석이 헌법 제22조에 배치되지 않음.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 실질소유자와 명의자 사이에 합의나 의사소통이 있어 등기 등을 한 이상 내부관계를 불문하고 그 등기 등을 한 때에 증여가 있는 것으로 보나, 명의자 의사와 관계없이 일방적으로 경료된 경우에는 적용되지 않는다.",
+     "등기가 명의자 의사와 관계없이 실질소유자에 의하여 일방적으로 경료되었다는 것은 이를 주장하는 측이 입증하여야 한다.",
+     "과세처분 후 신탁해제를 원인으로 실질소유자에게 소유권이전등기를 하였더라도 이미 발생한 증여의제 과세원인에는 변함이 없다."
+    ]
+   }
+  ],
+  "quote": "증여세과세대상이 된 재산을 그 과세처분후 실질소유자에게 되돌려 줄 목적으로 신탁해제를 원인으로 한 소유권이전등기를 경료하였다 하더라도 상속세법 제32조의2 제1항에 의하여 이미 등기명의자에 대하여 증여의제로 인한 과세원인이 생긴 데에는 아무런 변함이 없다."
+ },
+ {
+  "case": "88누10060",
+  "date": "1988-12-27",
+  "file": "대법원_1988-12-27_88누10060.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부(하원대)가 가족 명의 금융자산을 혼합관리하다 유상증자 주식 인수대금이 예금명의와 불일치한 경우 증여(의제) 여부",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": false,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "원고 각자의 금융자산이 주식인수대금보다 훨씬 많아 굳이 다른 원고 명의로 취득하여 증여세를 부담할 필요가 없다고 설시.",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_trust",
+    "holding_note": "평창기업이 1986.5.27~6.28 4차례 증자, 원고들이 혼합관리된 금융자산에서 자금이동으로 주식 인수. 기명식예금은 실질 지배자를 예금주로 보므로 예금명의자를 곧 실질 예금주로 볼 수 없고, 인출액과 인수대금 불일치는 관리 결과일 뿐 상호 증여나 타인 명의 취득으로 볼 수 없으며 명의신탁 합의도 단정 불가. 원심(과세 위법) 지지.",
+    "legal_rules": [
+     "금융기관에 대한 기명식예금은 명의나 금융기관의 인식과 관계없이 예금을 실질적으로 지배하고 있는 자를 예금주로 본다.",
+     "상속세법 제32조의2의 의제증여는 재산의 실질소유자와 명의자가 다르고 그들 사이에 명의신탁에 관한 합의 등이 있을 때 비로소 인정된다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2가 규정한 의제증여는 그 재산에 대한 실질소유자와 명의자가 다르고 그들 사이에 명의신탁에 관한 합의등이 있을 때 비로소 인정된다."
+ },
+ {
+  "case": "88누2632",
+  "date": "1989-03-14",
+  "file": "대법원_1989-03-14_88누2632.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속세법 제32조의2가 실질과세원칙(국세기본법 제14조) 및 조세법률주의(헌법 제59조)에 반하는지",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국세기본법 제3조 제1항에 따라 세법상 특례규정이 우선하므로 제32조의2는 국세기본법에 저촉되지 않고 조세법률주의에도 반하지 않는다는 원심 판단 지지.",
+    "legal_rules": [
+     "상속세법 제32조의2는 국세기본법 제14조(실질과세)에 대한 특례규정으로서 같은 법 제3조 제1항에 따라 우선 적용되므로 국세기본법에 저촉되지 않고 헌법 제59조 조세법률주의에도 반하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "대표이사가 의사연락 없이 원고 이름으로 증자 주식을 인수·등재했다는 주장의 당부",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(원고)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "대명종합건설 대표이사 백제곤이 원고와 의사연락 없이 임의로 원고 이름으로 증자 주식을 인수·주주명부 등재했다는 원고 주장을 증거 없다며 배척한 원심 지지(과세 유지). 합의가 적극 인정된 것은 아니어서 trust_agreement null.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "상속세법 제32조의2는 그 특례규정으로서 상위법인 국세기본법에 저촉되지 않을 뿐 아니라 헌법 제59조가 규정한 조세법률주의에도 반하지 않는다."
+ },
+ {
+  "case": "88누3925",
+  "date": "1989-05-23",
+  "file": "대법원_1989-05-23_88누3925.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "조합이 원고 명의 건축허가로 신축한 건물을 원고 명의로 보존등기 후 즉일 조합 명의로 이전등기한 경우 증여의제 적용 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1985-12-21",
+    "registration_kind": "other",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "등기상 명의신탁 경위가 분명히 드러나 가장행위에 의한 증여회피 가능성이 없고, 원고에게 대외적 소유권 행사 기회가 전혀 없어 담세의 필요·가치가 없다고 봄(조세회피목적이라는 용어로 판단하지는 않음).",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "other",
+    "holding_note": "파주운동용구협동소조합이 원고 명의 건축허가로 1985.12.18경 신축, 조합 명의 허가변경 불가로 원고와 합의하에 1985.12.21 원고 명의 보존등기 후 즉일 연번으로 조합 명의 이전등기. 대법원은 입법취지(가장행위에 의한 조세회피 방지, 명의자의 법률상 지위에 대한 담세)에 비추어 적용 배제한 원심 지지.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항의 입법취지는 등기 등에 나타난 대로 권리변동을 의제하여 가장행위에 의한 조세회피를 방지하고, 합의로 명의자가 된 자가 외부적으로 완전한 소유자로서 처분할 수 있는 법률상 지위를 취득하는 데 담세의 필요 내지 가치를 인정한 것이다.",
+     "명의자 앞 보존등기 후 즉일 연번으로 실질소유자 앞 이전등기가 되어 제3의 등기가 개입할 여지가 없고 명의자에게 대외적 소유권 행사 기회가 없었다면 증여의제 규정은 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "갑 조합이 을의 명의를 빌려 을명의로 건축허가를 받아 건물을 신축하였는데 ... 을과의 합의하에 을명의로 일단 소유권보존등기를 한 후 즉일로 갑조합 명의로 소유권이전등기를 마쳤고 그 중간에 제3의 등기가 개입할 여지가 전혀 없었다면 가장행위에 의한 증여회피의 가능성이 없을 뿐만 아니라 외부적으로 소유권을 취득한 명의자로서의 담세의 필요 내지 가치를 인정할 여지도 없으므로 상속세법 제32조의2 제1항의 증여의제규정은 적용되지 않는다."
+ },
+ {
+  "case": "88누5464",
+  "date": "1989-12-22",
+  "file": "대법원_1989-12-22_88누5464.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인이 법인 명의 이전을 거절하여 회사 대표이사 개인 명의로 명의신탁 등기한 경우 조세회피목적 유무와 증여의제",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "매도인이 법인 명의로의 등기이전을 거절하여 대표이사 개인 명의로 등기한 것으로 추인되어 조세회피목적이 있었다고 보기 어렵다.",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "서울석유가 LPG충전소 부지로 매수했으나 매도인이 법인 명의 이전을 거절하여 대표이사인 원고에게 명의신탁 등기 후 회사 앞 이전. 원심은 내부관계 불문 증여의제라며 청구기각. 대법원은 조세회피목적 없이 다른 사정으로 명의를 달리한 것이 명백하면 과세 위법이라며 파기환송.",
+    "legal_rules": [
+     "상속세법 제32조의2는 원칙적으로 등기이전일에 실질소유자가 명의자에게 증여한 것으로 해석할 수 있으나, 조세회피의 목적 없이 다른 어떤 사정 때문에 실질소유자와 명의자를 다르게 한 것이 명백한 경우에는 증여로 보아 과세하는 것은 위법하다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2의 규정은 원칙적으로 등기이전을 한 날에 실질소유자가 명의자에게 그 부동산을 증여한 것으로 해석할 수 있으나 조세회피의 목적이 없이 다른 어떤 사정때문에 실질소유자와 명의자를 다르게 한 것이 명백한 경우에는 이를 증여로 보아 증여세를 과세하는 것은 위법하다고 할 것이다."
+ },
+ {
+  "case": "88누1028",
+  "date": "1990-02-27",
+  "file": "대법원_1990-02-27_88누1028.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인이 등기명의를 매매계약 당사자(원고)로 고집하여 원고 승낙 아래 명의신탁한 토지(지상 입목 포함)의 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1982-05-20",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "매도인 소외 2가 등기명의인을 매매계약 당사자인 원고로 고집하고 실질소유자 앞 이전을 하지 않아 이루어진 등기이므로 조세회피목적이 없다(실질소유자 명의 등기시 국내외 반향 고려도 언급).",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "환송 후 상고심(환송판결 85누633). 원고가 교회 창시자 소외 1의 지시로 부지를 매수, 원고 승낙 아래 1982.5.20 원고 명의 이전등기, 신탁증서 교부, 1985.4.29 신탁해지 이전등기. 매도인이 실질소유자 앞 이전을 하지 않아 이루어진 등기는 조세회피목적이 없어 토지·입목 모두 증여의제 불가, 원심 지지. 입목의 대상재산 여부·가액 쟁점은 결과에 영향 없다고 판단 생략. 취득세 등 증여 증거 없다는 원심도 지지.",
+    "legal_rules": [
+     "상속세법 제32조의2는 조세회피의 목적 없이 다른 사정 때문에 실질소유자와 명의자를 다르게 한 것이 명백한 경우에는 적용되지 않는다.",
+     "등기취득이 매도인이 실질소유자 앞으로 등기이전을 하여 주지 아니하기 때문에 이루어진 경우에는 조세회피의 목적이 있었다고 보기 어렵다."
+    ]
+   }
+  ],
+  "quote": "그 등기취득이 매도인이 실질소유자 앞으로 등기이전을 하여 주지아니하기 때문에 이루어진 경우라면 조세회피의 목적이 있었다고 보기 어려운 것이다."
+ },
+ {
+  "case": "89누3465",
+  "date": "1990-02-27",
+  "file": "대법원_1990-02-27_89누3465.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "아파트 실질소유자와 명의자가 다르다는 점의 입증책임과 사실인정",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(원고)",
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "피고는 원고 명의 아파트의 실질소유자를 원고의 형 소외 1로 보아 증여의제 과세. 실질소유자와 명의자가 다르다는 입증책임은 과세관청에 있고 원심이 입증책임을 뒤바꾼 흠은 있으나 피고 반대증거로 적극 인정(분양대금 84%가 형 가족 통장에서 출금)했으므로 결과 정당, 과세 유지. 합의·조세회피목적은 개별 판단 없음.",
+    "legal_rules": [
+     "명의자에게 증여의제하여 과세한 처분을 다투는 소송에서 재산의 실질소유자와 명의자가 다르다는 점의 입증책임은 과세관청에 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상속세법 제32조의2 제1항의 위헌 여부",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "제32조의2 제1항은 조세회피 목적이 아닌 경우까지 증여의제하는 취지가 아니므로 위헌이 아니라고 판단.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 조세회피를 목적으로 실질소유자와 명의자를 다르게 등기 등을 한 경우가 아닌 경우까지 증여로 의제하는 취지가 아니므로 위헌이라고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "재산의 실질소유자와 명의자가 다르다는 점을 입증할 책임은 과세관청에게 있다. ... 상속세법 제32조의2 제1항은 조세회피를 목적으로 실질소유자와 명의자를 다르게 등기 등을 한 것이 아닌 경우까지 증여로 의제하는 취지라고 해석 되지 않으므로 위 규정을 위헌이라고 볼 수 없다."
+ },
+ {
+  "case": "89누4857",
+  "date": "1990-03-13",
+  "file": "대법원_1990-03-13_89누4857.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁 약정에 의한 부동산 등기에서 조세회피목적 부존재의 입증책임과 심리 필요성",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "원심이 조세회피목적 유무를 심리하지 않음. 조세회피목적이 없었다는 점의 주장·입증책임은 명의자에게 있음.",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 명의신탁 약정에 터잡은 등기라는 사실만으로 증여의제를 인정하여 청구기각. 대법원은 명의신탁 사실인정은 지지하되, 조세회피목적 없는 경우 적용되지 않으므로 그 유무를 석명·심리했어야 한다며 파기환송. 조세회피목적 유무 자체는 미확정이어서 tax_avoidance_purpose null; holding은 법리 방향(목적 없으면 불성립)으로 표기.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항의 취지는 명의신탁제도를 조세회피 수단으로 악용하는 것을 방지하려는 데 있으므로 조세회피의 목적 없이 실질소유자와 명의자를 다르게 등기 등을 한 경우에는 적용되지 않는다.",
+     "조세회피의 목적이 없었다는 점에 관한 주장·입증책임은 명의자가 진다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항의 규정취지는 권리의 이전이나 행사에 등기 등을 요하는 재산에 있어서 명의신탁제도를 조세회피의 수단으로 악용하는 것을 방지하려는 데에 있는 것이므로 조세회피의 목적이 없이 실질소유자와 명의자를 다르게 등기 등을 한 경우에는 위 규정이 적용되지 아니하는 것으로 해석되고, 이때 조세회피의 목적이 없었다는 점에 관한 주장, 입증의 책임은 그 명의자가 진다고 할 것이다."
+ },
+ {
+  "case": "90누424",
+  "date": "1990-03-13",
+  "file": "대법원_1990-03-13_90누424.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "계열회사 처분압력을 모면할 목적으로 한 주식 명의개서의 증여의제 여부",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "모회사(범양상선) 재무구조 개선을 위한 주거래은행·정부의 계열회사 처분압력을 모면하려고 한호항공이 계열회사가 아닌 것처럼 가장할 목적이었으므로 조세회피목적이 없는 진정한 명의신탁.",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "한호항공 주식에 관하여 실질소유자 소외 1 및 망 소외 2로부터 원고 앞으로 양도를 원인으로 명의개서. 원심은 조세회피목적 없는 진정한 명의신탁으로 원고는 명의만 보유할 뿐이므로 증여의제 불적용이라 판단, 대법원 지지. 명의개서일은 판결문에 없음.",
+    "legal_rules": [
+     "계열회사 처분압력을 모면할 목적으로 한 주식 명의개서는 조세회피의 목적 없이 이루어진 진정한 명의신탁으로서 상속세법 제32조의2 제1항의 증여의제규정이 적용될 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 명의개서는 조세회피의 목적없이 이루어진 진정한 의미의 명의신탁으로서 원고는 위 주식의 소유명의를 보유한데 지나지 않고 실질적으로는 아무런 권리도 취득하지 못한 것이므로 상속세법 제32조의2 제1항 소정의 증여의제규정은 적용될 수 없는 것이다."
+ },
+ {
+  "case": "88누4997",
+  "date": "1990-03-27",
+  "file": "대법원_1990-03-27_88누4997.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인이 법인에의 양도를 기피하여 법인 대표이사 명의로 토지 소유권이전등기를 한 경우 조세회피목적 심리 없이 증여의제한 원심의 당부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "매도인이 양도소득세 부담을 이유로 법인에의 양도를 기피(제3자의 협력거부)하여 대표이사 명의로 취득한 사정이 있으므로 조세회피목적 유무를 심리해야 함(입증책임은 명의자)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 실질소유자((주)우성건설)와 명의자(원고)가 다르다는 이유만으로 증여의제를 인정했다. 대법원은 실정법상 제약이나 제3자의 협력거부 등 부득이한 사정으로 조세회피목적이 없었음이 증명되면 증여의제가 적용되지 않는다며, 목적 유무를 심리하지 않은 원심을 파기환송했다. 불성립이 확정된 것은 아니고 심리미진 파기환송임.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 명의신탁 이유가 실정법상의 제약이나 제3자의 협력거부 등 실질소유자측 사정으로 부득이한 것이었을 뿐 조세회피 목적이 아니었음이 증명된 경우 적용되지 않는다.",
+     "조세회피 목적이 없었다는 점의 주장·입증책임은 명의자에게 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "증여신고 없는 증여재산의 부과당시 시가 평가(구 상속세법 제9조 제2항)와 매매실례가액의 시가 인정",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "구 상속세법 제9조 제2항은 부과당시 가액이 하락한 경우에도 적용된다는 원심판단은 지지했다. 그러나 1983.5.21. 매매대금 993,600,000원을 배척하고 신빙성 없는 감정가로 시가를 산정한 원심은 시가 법리 오해로 파기했다(피고 상고 인용).",
+    "legal_rules": [
+     "구 상속세법 제9조 제2항의 부과당시 시가 평가는 가액이 하락한 경우에도 적용된다.",
+     "객관적 교환가치를 적정하게 반영한 매매실례가 있으면 그 가격을 시가로 본다.",
+     "부과당시 시가를 알 수 없어도 그 이전 시가로 과세한 경우 시가 하락 자료가 없으면 납세자는 가액평가 위법을 다툴 수 없다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항은 재산의 실질소유자가 명의자에게 당해 재산의 소유명의를 신탁하게 된 이유가 실정법상의 제약이나 제3자의 협력거부 등 실질소유자측의 사정으로 인하여 부득이한 것이었을 뿐 그를 이용한 조세회피를 꾀할 목적으로 한 것이 아니었음이 증명된 경우에는 적용이 되지 않는 것으로 보아야 하고, 여기에서 조세회피를 꾀할 목적이 없었다는 점에 관한 주장, 입증은 그 명의자가 해야 하는 것이다."
+ },
+ {
+  "case": "89누7832",
+  "date": "1990-04-24",
+  "file": "대법원_1990-04-24_89누7832.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실질소유자 출연으로 경락받은 부동산을 명의자가 임의로 자기 명의로 등기한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_agreement",
+    "holding_note": "원고가 소외 1의 돈으로 경락받은 부동산을 임의로 자기 명의로 등기했다가 소외 1의 시정요구로 다시 이전해 주었다. 원심은 실질소유자와 명의자가 다르다는 사정만으로 과세 적법이라 했으나, 대법원은 합의·의사소통 없는 일방적 등기에는 제32조의2가 적용되지 않는다며 파기환송했다.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 실질소유자와 명의자 사이에 합의가 있거나 의사소통이 있어 등기 등이 이루어진 경우에 관한 것이고, 합의 또는 의사소통 없이 일방적으로 된 등기에는 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항의 규정은 실질소유자와 명의자 사이에 합의가 있거나 또는 의사소통이 있어 명의자의 등기 등이 이루어진 경우에 관한 것일 뿐이므로 … 갑과 을 사이에 갑명의의 등기경료에 관한 합의나 의사소통이 있었다고는 할 수 없어 위 증여의제규정이 적용될 수 없다고 보아야 할 것이다."
+ },
+ {
+  "case": "89누7443",
+  "date": "1990-04-27",
+  "file": "대법원_1990-04-27_89누7443.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인이 법인 명의 등기를 거절하여 법인 이사 개인 명의로 임야 소유권이전등기를 한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1984-07-16",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "매도인측이 법인(사회복지법인 형제복지원) 명의 등기이전을 거절하여 부득이 이사 개인에게 명의신탁, 1985.8.22. 법인 앞으로 다시 이전등기",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 조세회피목적이 없었으므로 증여의제할 수 없다고 판단했고, 대법원은 이를 정당하다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "조세회피의 목적이 없이 다른 어떤 사정 때문에 실질소유자와 명의자를 다르게 한 것이 명백한 경우에는 상속세법 제32조의2 제1항에 의한 증여의제를 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "조세회피의 목적이 없이 다른 어떤 사정 때문에 실질소유자와 명의자를 다르게 한 것이 명백한 경우에는 이를 증여로 의제 할 수 없는 것인 바, 매도인측에서 실질적 매수인인 법인명의로의 등기이전을 거절하기 때문에 그 이사인 원고개인에게 명의신탁하여 소유권이전 등기를 경료하였다가 다시 실질소유자인 법인 앞으로 이전등기를 경료하였다면 … 증여로 의제할 수 없다."
+ },
+ {
+  "case": "90누1090",
+  "date": "1990-06-12",
+  "file": "대법원_1990-06-12_90누1090.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1988.12.26. 법률제4022호로 개정되기 전의 법률)",
+   "law_promulgation_no": "4022"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "개발제한구역 내 철거대상주택(신축권 부여) 건물을 명의신탁한 경우 증여의제 과세대상이 건물 자체인지 신축권인지",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소외인이 원고들 명의로 신탁하여 등기한 주택에 대해 제32조의2로 증여세를 부과한 사안. 과세대상은 건물 자체이고 주택신축권은 거래가격 형성 요소일 뿐이라는 원심을 지지했다. 증여의제 성립 자체는 다투어지지 않았고 과세는 유지됨.",
+    "legal_rules": [
+     "명의신탁된 건물에 증여세를 부과하는 경우 과세대상인 증여재산은 건물 자체이고, 주택을 신축할 수 있는 권리는 건물 거래가격을 형성하는 요소에 지나지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "증여세 미신고 시 부과당시 시가 산정(매수가액을 시가로 본 조치)",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1986.4.경 소외인의 매수가액을 1988.1.16. 부과당시 시가로 본 피고 조치를 유지한 원심을 지지했다.",
+    "legal_rules": [
+     "증여세신고를 하지 않은 경우 증여재산은 부과당시의 시가로 평가한다(구 상속세법 제9조 제1, 2항)."
+    ]
+   }
+  ],
+  "quote": "명의신탁된 건물에 대하여 증여세를 부과하는 경우에 과세대상인 증여재산은 건물 자체이고, … 주택을 신축할 수 있는 권리가 있다는 사정은 위 건물의 거래가격을 형성하는 주요 요소에 지나지 않을 뿐 그 권리 자체를 과세대상인 증여재산이라고 할 수는 없다."
+ },
+ {
+  "case": "90누2062",
+  "date": "1990-06-26",
+  "file": "대법원_1990-06-26_90누2062.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부동산 명의수탁자가 조세회피목적 없음을 입증하지 못한 경우 증여의제 성립",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "원고 명의 등기가 조세회피목적 없이 이루어졌음을 인정할 증거가 없음(입증책임은 명의자)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "원고는 명의자일 뿐 실질소유자는 소외인이라는 원심 판단을 지지했다. 조세회피목적 부존재의 입증책임은 명의자에게 있는데 그 증거가 없다며 원고 주장을 배척한 원심을 수긍했다.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 명의신탁이 실정법상 제약이나 제3자의 협력거부 등으로 부득이한 것일 뿐 조세회피 목적이 아니었음이 증명되면 적용되지 않으나, 조세회피 목적이 없었다는 점의 주장·입증은 명의자가 해야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "근저당권 설정 재산의 채권최고액 평가 및 명의수탁자가 인수하지 않은 임차보증금반환채무의 공제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상속세법시행령 제5조의2 제3호(채권최고액 평가)는 유효하고, 피담보채권최고액 합계 630,000,000원을 증여가액으로 본 원심을 지지했다. 명의수탁자가 인수하지 않은 실질소유자의 임차보증금반환채무는 특별한 사정이 없는 한 공제할 수 없다.",
+    "legal_rules": [
+     "근저당권이 설정된 재산에 채권최고액을 평가가액의 하나로 든 상속세법시행령 제5조의2 제3호는 유효하다.",
+     "부동산 명의수탁이 증여로 간주되는 경우 명의수탁자가 인수하지 않은 실질소유자의 임차보증금반환채무는, 실질소유자 무자력 등 특별한 사정이 없는 한 증여세 과세가액에서 공제할 수 없다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항은 … 조세회피를 꾀할 목적으로 하게 된 것이 아니었음이 증명된 경우에는 적용이 되지 않는 것이지만, 여기에서 조세회피를 꾀할 목적이 없었다는 점에 관한 주장, 입증은 그 명의자가 해야 하는 것이다."
+ },
+ {
+  "case": "90누2901",
+  "date": "1990-07-13",
+  "file": "대법원_1990-07-13_90누2901.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국 주소 납세자의 이의신청 후 심사청구기간(60일)",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "이의신청을 거친 후 심사청구는 외국 주소 납세자라도 결정통지일로부터 60일 내에 해야 한다는 원심을 지지했다(전심절차 불비로 취소청구 불가, 무효 주장만 판단).",
+    "legal_rules": [
+     "이의신청을 거친 후 심사청구를 할 때에는 납세자가 외국에 주소를 둔 경우에도 결정 통지를 받은 날로부터 60일 내에 심사청구를 해야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "회사가 불가피한 사정으로 대표이사 명의로 부동산을 명의신탁한 경우 증여세 부과처분의 당연무효 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "원고는 불가피한 사정으로 명의신탁했다고 주장했으나, 대법원은 이를 전제하더라도 하자가 중대·명백하지 않다고만 판단(조세회피목적 유무는 판단하지 않음)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소외 회사가 부동산을 매수하며 대표이사(원고) 명의로 등기했다가 다시 회사 명의로 이전한 사안. 불가피한 사정이 있었다 하더라도 제32조의2에 따른 증여세·방위세 부과처분에 무효사유인 중대·명백한 하자는 없다는 원심을 지지했다. 취소가 아닌 무효확인 판단이므로 증여의제 요건 성립 여부 자체는 판단되지 않음.",
+    "legal_rules": [
+     "회사가 불가피한 사정으로 대표이사 명의로 부동산 소유권이전등기를 한 경우라도 제32조의2에 따른 증여세 부과처분에 당연무효 사유인 중대하고 명백한 하자가 있다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "회사가 제3자로부터 부동산을 매수하여 취득함에 있어서 불가피한 사정으로 대표이사 개인명의로 그 소유권이전등기를 경료하여 소유자명의를 신탁하였다가 다시 회사의 명의로 그 소유권이전등기를 경료한 경우, … 그 과세처분을 무효라고 볼 만한 중대하고도 명백한 하자가 있다고 볼 수 없다."
+ },
+ {
+  "case": "90누3461",
+  "date": "1990-07-13",
+  "file": "대법원_1990-07-13_90누3461.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수증자인 아들들이 농지매매증명을 받을 수 없어 일시적으로 6촌형 명의로 농지를 명의신탁한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "아들들이 주민등록 이전 후 6개월 미경과로 농지매매증명을 받을 수 없는 실정법상 제약 때문에 일시 명의신탁; 이후 아들들 명의로 이전등기하고 자진하여 증여세 신고·납부",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 실정법상 제약으로 일시 명의신탁된 것일 뿐 조세회피목적이 없음이 명백하다며 증여의제를 부정했다. 대법원은 원심의 사실인정과 판단을 수긍하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "상속세법 제32조의2 제1항은 조세회피의 목적이 없이 실정법상의 제약 등의 사정으로 실질소유자와 명의자를 다르게 한 것이 명백한 경우에는 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "원고 명의의 소유권이전등기는 조세회피의 목적이 없이 이루어진 것이 명백하므로 상속세법 제32조의2 제1항의 증여의제규정은 적용될 수 없다."
+ },
+ {
+  "case": "89누8224",
+  "date": "1990-07-24",
+  "file": "대법원_1990-07-24_89누8224.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자경의사를 가장해 농지 소유권이전등기를 받은 명의수탁자가 등기 원인무효를 주장하여 증여의제를 피할 수 있는지(신의칙)",
+    "property_kind": "real_estate",
+    "registration_date": "1987-05-20",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원인무효 등기에는 원칙적으로 제32조의2가 적용되지 않지만, 원고가 소외 1과 의논해 자경의사를 가장하여 등기를 마치고 이제 증여세를 면하려 등기무효를 주장하는 것은 신의칙·금반언에 반한다는 원심을 지지했다. 등기일은 판결이 1987.5.20.로 바로잡음(원심은 1987.5.19.로 오기).",
+    "legal_rules": [
+     "실질소유자가 아닌 제3자 명의 등기가 원인무효인 경우 그 등기만으로 제32조의2 제1항을 적용할 수 없다.",
+     "농지 명의수탁자가 스스로 자경의사를 가장해 등기한 뒤 증여세를 면하려 등기무효를 주장하는 것은 신의성실 원칙·금반언 원칙에 반하여 허용되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "조세회피목적 부존재 입증 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1987-05-20",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "원고 명의 등기가 소외 1의 소유권 취득을 위한 부득이한 조치라고 볼 수 없고, 조세회피 가능성이 없다고 단정할 수 없으며, 조세회피목적이 없었음을 인정할 증거가 없음",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "조세회피목적이 없었다는 입증책임은 명의자에게 있는데 그 증거가 없다는 원심 판단을 옳다고 보아 원고 상고를 기각했다.",
+    "legal_rules": [
+     "제32조의2 제1항은 명의신탁 이유가 실정법상 제약이나 제3자의 협력거부 등으로 부득이한 것일 뿐 조세회피 목적이 아니었음이 증명되면 적용되지 않고, 그 주장·입증은 명의자가 해야 한다."
+    ]
+   }
+  ],
+  "quote": "농지의 명의수탁자가 적극적으로 농가이거나 자경의사가 있는 것처럼 하여 소재지관서의 증명을 받아 그 명의로 소유권이전등기를 마치고 … 증여세 등의 부과를 면하기 위하여 농가도 아니고 자경의사도 없었음을 들어 … 그 등기가 무효라고 주장함은 … 신의성실의 원칙이나 반금언의 원칙에 위배되는 행위로서 법률상 용납될 수 없다."
+ },
+ {
+  "case": "90누3430",
+  "date": "1990-08-28",
+  "file": "대법원_1990-08-28_90누3430.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "남편이 매수한 임야를 처 명의로 등기한 경우 합의 부재 주장 및 조세회피목적 부존재 입증책임",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "조세회피목적 없음이라는 예외사정이 입증되지 않으면 당연히 증여의제되고, 구체적인 조세회피 사실이 밝혀질 필요는 없음",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "원고 명의 등기가 원고와의 합의·의사소통 없이 남편에 의해 일방적으로 이루어졌다고 인정할 수 없다는 원심의 사실인정을 수긍했다. 예외사정(조세회피목적 없음)이 입증되지 않았으므로 증여의제가 성립한다며 원고 상고를 기각했다.",
+    "legal_rules": [
+     "조세회피 목적 없이 실정법상 제약이나 제3자의 협력거부 등으로 명의를 달리한 경우 제32조의2 제1항이 적용되지 않으나 그 주장·입증책임은 명의자가 진다.",
+     "예외사정이 입증되지 않으면 당연히 증여로 의제되고, 따로 구체적인 조세회피 목적이 추정되거나 구체적 조세회피 사실이 밝혀져야 하는 것은 아니다.",
+     "조세회피 목적이 없다는 사실이 소극적 사실이라 하여 명의자에게 입증책임을 지우는 것이 입증책임 법리에 어긋나지 않는다."
+    ]
+   }
+  ],
+  "quote": "그 주장입증책임은 그 명의자가 지는 것이므로 위와 같은 예외사정이 입증되지 아니하면 당연히 당해 재산을 증여한 것으로 의제되어 증여세의 과세대상이 되는 것이고, 이 경우 따로 어떤 구체적인 조세의 회피목적이 있었다는 사실이 추정되어야 한다거나 그 구체적인 조세회피의 사실이 밝혀져야 하는 것은 아닐 것이며"
+ },
+ {
+  "case": "90누530",
+  "date": "1990-09-25",
+  "file": "대법원_1990-09-25_90누530.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공사대금채권 담보목적의 가등기·본등기라서 증여의제 대상이 아니라는 원심 인정의 당부",
+    "property_kind": "real_estate",
+    "registration_date": "1987-01-27",
+    "registration_kind": "transfer",
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": false,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고 명의 지분이전등기(1986.9.1. 가등기, 1987.1.27. 본등기)가 공사대금채권 31,000,000원의 담보목적이므로 제32조의2가 적용되지 않는다고 했다. 대법원은 본등기 전날 대금 수령 영수증, 원고가 소외 1의 운전수로 시공능력이 없는 점, 등기 후에도 소외 1이 토지를 처분한 점 등에 비추어 담보목적 인정이 어렵다며 심리미진·채증법칙 위배로 파기환송했다. 방향은 명의신탁(증여의제) 쪽이나 확정 판단은 아님.",
+    "legal_rules": [
+     "채권 담보 목적으로 채무자 소유 토지의 소유명의가 채권자에게 이전된 경우 채권자는 담보권을 보유할 뿐이어서 제32조의2 제1항이 적용되지 않는다(원심 전제, 대법원은 사실인정만 배척)."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "90누4143",
+  "date": "1990-10-10",
+  "file": "대법원_1990-10-10_90누4143.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인의 법인 명의 등기 거부 및 농지개혁법상 제약(오인)으로 회사 매수 토지를 대표이사 명의로 등기한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "대지는 매도인측이 양도소득세 문제로 법인명의 등기를 거부, 농지는 녹지지역으로 법인 명의 이전이 불가하다고 잘못 알고 대표이사 명의로 등기; 회사 자산장부·결산서에 계상하고 법인세 신고, 충전소 영업",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "환송 후 원심은 소외 서울석유주식회사의 명의신탁이 증여를 은폐하여 증여세를 회피할 목적이 아니었다며 증여의제를 부정했다. 대법원은 원심의 사실인정과 판단을 정당하다고 보아 피고 상고를 기각했다.",
+    "legal_rules": [
+     "제32조의2는 명의신탁제도를 증여 은폐 수단으로 악용하는 것을 방지하려는 데 입법취지가 있다.",
+     "양도인이 실질소유자에게 등기이전을 거부하거나 법령상 실질소유자 앞으로 등기이전을 할 수 없는 사정 또는 이와 유사한 부득이한 사정으로 등기명의를 달리한 것이라면 증여로 볼 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "증여사실을 은폐하여 증여세를 회피하려는 목적으로 등기명의를 달리하게 된 것이 아니라 양도인이 실질소유자에게 등기이전을 거부하거나, 법령상 실질소유자 앞으로 등기이전을 할 수 없는 사정이 있거나 기타 이와 유사한 부득이 한 사정 때문에 그 등기명의를 달리하게 된 것이라면 증여로 볼 것이 아니다."
+ },
+ {
+  "case": "90누5023",
+  "date": "1990-10-10",
+  "file": "대법원_1990-10-10_90누5023.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의자 승낙 없이 실질소유자가 일방적으로 등기했다는 점의 입증책임",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "원심은 소외인이 원고와 의사소통 없이 일방적으로 등기했다는 증거를 믿지 않고 원고 주장을 배척했다. 대법원은 일방적 등기라는 입증책임은 명의자에게 있다며 원심을 지지하고 원고 상고를 기각했다. trust_agreement=true는 합의 부재가 입증되지 않았다는 의미.",
+    "legal_rules": [
+     "제32조의2 제1항의 재산에서 명의자로의 등기 등이 명의자의 의사와 관계없이 실질소유자의 일방적 행위로 이루어졌다는 입증은 이를 주장하는 명의자가 해야 한다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항이 규정하는 … 재산에 있어서 실질소유자와 그 명의자가 다른 경우에 그 명의자에로의 등기 등이 명의자의 의사와는 관계없이 실질소유자의 일반적인 행위로 이루어졌다는 입증은 이를 주장하는 명의자가 하여야 할 것이다."
+ },
+ {
+  "case": "90누1403",
+  "date": "1990-10-16",
+  "file": "대법원_1990-10-16_90누1403.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상호신용금고 대주주가 부외자금으로 산 부동산을 금고 명의로 등기할 수 없어 제3자 명의로 명의신탁한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "부외자금으로 구입하여 금고 앞으로 등기할 수 없었기 때문에 명의신탁한 것으로 조세회피 목적이 없음이 명백",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 원고 승낙 없이 일방적으로 등기되었다며(합의 부재) 과세를 위법으로 보았으나, 대법원은 그 사실인정이 채증법칙 위반이라고 배척했다. 다만 부외자금 때문에 금고 명의로 등기할 수 없어 명의신탁한 것이므로 조세회피목적이 없음이 명백하다며 결론은 정당하다고 상고를 기각했다. trust_agreement=true는 승낙 없는 등기라는 원심 인정이 배척되었다는 의미.",
+    "legal_rules": [
+     "부외자금으로 구입하여 실질소유자인 법인 앞으로 등기할 수 없어 명의신탁한 경우 조세회피 목적이 있었다고 볼 수 없어 제32조의2에 의한 증여세를 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "상호신용금고의 대주주로서 업무전반을 통할하고 있던 자가 부외자금으로 이 사건 부동산을 구입한 것이어서 위 금고 앞으로 등기를 할 수 없었기 때문에 원고에게 명의신탁을 한 것이라면, 거기에 조세회피의 목적이 있었다고는 볼 수 없음이 명백하고, 이와 같은 경우에는 상속세법 제32조의2의 규정에 의한 증여세를 부과할 수 없다."
+ },
+ {
+  "case": "90누2291",
+  "date": "1990-10-23",
+  "file": "대법원_1990-10-23_90누2291.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인이 법인 명의 등기를 거절하여 주택건설회사 매수 부동산을 대표이사 명의로 명의신탁한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "양도인의 협력거부 때문에 명의신탁, 곧 법인명의로 환원. 제3자에 대한 다른 세금의 회피가능성은 조세회피목적 부정에 지장 없음(조세회피목적 = 증여를 은폐하여 증여세를 포탈하려는 목적)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 매도인들의 법인 명의 등기 거절로 대표이사인 원고에게 명의신탁했고 곧 법인 명의로 환원되었다고 인정했다. 대법원은 조세회피목적 없이 이루어진 명의신탁임이 명백하다며 피고 상고를 기각했고, 제3자의 다른 세금 회피가능성 주장은 배척했다.",
+    "legal_rules": [
+     "조세회피의 목적 없이 매도인의 협력거부 또는 실정법상의 제약 등으로 실질소유자와 명의자를 다르게 한 것이 명백한 경우 증여로 보아 과세하는 것은 위법하다.",
+     "여기서 조세회피의 목적이란 증여를 은폐하여 증여세를 포탈하려는 목적을 말하고, 그런 목적이 아님이 객관적으로 분명하다는 사유가 명의자의 입증으로 밝혀지면 증여로 볼 수 없다.",
+     "제3자에 대한 다른 세금의 회피가능성은 조세회피 목적 없는 진정한 명의신탁임을 인정하는 데 지장이 없다."
+    ]
+   }
+  ],
+  "quote": "매도인들이 법인에 대하여는 소유권이전등기를 하여 줄 수 없다고 거절하므로 이를 회피하고자 그 대표이사인 원고에게 그 명의를 신탁하게 되었고 그후 곧 법인명의로 소유권이전등기가 환원되었다면, 이는 양도인의 협력거부 때문에 조세회피의 목적없이 명의신탁이 이루어진 경우임이 명백하여 상속세법 제32조의2 제1항을 적용하여 증여로 볼 수는 없다고 할 것이다."
+ },
+ {
+  "case": "90누5320",
+  "date": "1990-11-09",
+  "file": "대법원_1990-11-09_90누5320.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1984.8.7. 법률 제3746호로 개정되기 전의 것)",
+   "law_promulgation_no": "3746"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "구 국세기본법상 부동산 증여세 부과권 소멸시효 기산점",
+    "property_kind": "real_estate",
+    "registration_date": "1983-03-07",
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여세부과권 소멸시효는 원고 1 명의 등기일 1983.3.7.부터 신고기간 6월이 지난 다음날인 9.8.부터 5년이라 보고 부과처분이 시효완성 전이라는 원심을 지지했다.",
+    "legal_rules": [
+     "구 국세기본법 제27조 제1항의 '국세의 징수를 목적으로 하는 국가의 권리'에는 국세부과권도 포함되어 소멸시효 대상이 된다.",
+     "부동산 증여세 부과권 소멸시효는 수증자 명의 소유권이전등기일부터 신고기간 6월이 경과한 다음날부터 5년간 행사하지 않으면 완성된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "채무담보로 등기해 준 것이어서 조세회피목적이 없다는 주장의 입증 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1983-03-07",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "원고 2, 3이 원고 1로부터 30,000,000원을 차용하며 담보로 등기해 준 것이라는 주장에 부합하는 증거를 원심이 모두 믿지 않음(입증책임은 명의자)",
+    "real_name_act_property": null,
+    "security_transfer": false,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "원심은 원고 2, 3이 1983.3.7. 원고 1에게 대지의 소유명의를 신탁하여 등기했다고 인정하고, 담보목적이라 조세회피목적이 없다는 주장의 증거를 배척했다. 대법원은 부득이한 사정에 관한 주장·입증책임이 명의자에게 있다며 원심의 증거 취사를 수긍하고 원고들 상고를 기각했다.",
+    "legal_rules": [
+     "제32조의2의 입법취지는 증여 은폐 수단으로 명의신탁을 악용하는 것을 방지하는 데 있으므로, 양도인의 등기이전 거부, 법령상 제약 등 부득이한 사정에서 비롯된 명의 불일치는 증여로 보지 않는다.",
+     "그와 같은 사정에 관한 주장·입증책임은 명의자에게 있다."
+    ]
+   }
+  ],
+  "quote": "권리의 이전이나 그 행사에 등기 등을 요하는 재산에 있어서 실질소유자와 명의자가 달라지게 된 것이 증여사실을 은폐하여 증여세를 회피하려는 목적에서 비롯된 것이 아니라, … 부득이한 사정에서 비롯된 것이라면 이를 증여한 것으로 볼 것은 아니지만 그와 같은 사정에 관한 주장입증책임은 그 명의자에게 있다."
+ },
+ {
+  "case": "90누1489",
+  "date": "1990-11-13",
+  "file": "대법원_1990-11-13_90누1489.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인의 법인 명의 등기 거절과 농지 법인등기 불가 오인으로 석유회사 매수 토지를 소액주주 명의로 등기한 경우 조세회피목적 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "매도인측이 양도소득세 관계로 법인 명의 등기를 완강히 거절, 농지라 법인 명의 등기 불가로 오인; 토지를 회사 자산장부·결산서에 계상하고 법인세 신고, 주유소로 사용",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 소외 서울석유주식회사가 1982.2.9.경 매입한 토지를 원고 등 공동명의로 등기한 것에 조세회피목적이 없다는 증거가 없다며 과세를 유지했다. 대법원은 증거상 증여를 은폐하여 증여세를 회피할 목적이라 할 수 없다며 심리미진·채증법칙 위반으로 파기환송했다. 등기일은 '그시경'으로만 적혀 있어 null.",
+    "legal_rules": [
+     "매도인의 법인 명의 등기 거절 및 법률상 법인 명의 등기 불가 오인으로 개인 명의로 등기하고 법인 자산으로 계상·사용한 경우 증여 은폐로 증여세를 회피할 목적이라 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 회사가 위 토지를 매수하여 개인 앞으로 소유권이전등기를 한 것이 증여사실을 은폐하여 증여세를 회피할 목적으로 한 것이라고 할 수 없다."
+ },
+ {
+  "case": "90누240",
+  "date": "1990-11-13",
+  "file": "대법원_1990-11-13_90누240.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "농촌 비거주 실질매수인들이 농지매매증명을 얻기 어려워 중개인 명의로 농지를 명의신탁한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "농지매매증명 취득 곤란이라는 실정법적 제약 때문에 중개인에게 일단 명의신탁",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 실질매수인들이 농지매매증명을 얻기 힘들어 중개인인 원고 명의로 일단 명의신탁했다고 인정했다. 대법원은 실정법적 제약 때문에 증여세 회피 목적 없이 이루어진 명의신탁임이 명백하다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "제32조의2는 명의신탁제도를 증여 은폐 수단으로 악용하는 것을 방지하려는 데 입법취지가 있으므로, 양도인의 등기이전 거부, 법령상 제약 등 부득이한 사정으로 등기명의를 달리한 것이라면 증여로 볼 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "농촌에 거주하지 아니한 농지의 실질매수인들이 농지매매증명을 얻기 힘들어 … 중개인에게 일단 명의를 신탁하기로 하여 중개인 명의의 소유권이전등기가 이루어지게 된 것이라면 이는 실정법적인 제약 때문에 증여세 회피의 목적없이 명의신탁이 이루어진 경우임이 명백하므로 상속세법 제32조의2 제1항을 적용하여 증여로 볼 수는 없는 것이다."
+ },
+ {
+  "case": "90누5450",
+  "date": "1990-11-13",
+  "file": "대법원_1990-11-13_90누5450.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사단법인이 농지개혁법상 법인 명의로 등기할 수 없어 자회사 직원 명의로 농지를 명의신탁한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "농지개혁법상 사단법인 명의 등기 불가라는 실정법상 제약; 법인 자산장부·결산서에 계상하고 법인 명의로 농지세·재산세 납부",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 서울칸트리 구락부가 골프장 확장용으로 매수한 농지를 실정법상 제약 때문에 자회사 직원인 원고들 명의로 등기한 것으로 증여세 회피목적이 없다고 판단했다. 대법원은 이를 정당하다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "농지개혁법상 법인 명의 등기를 할 수 없는 실정법상의 제약 때문에 개인 명의로 등기하고 증여세 회피 목적이 없다면 증여로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "농지개혁법상 사단법인 명의로는 소유권이전등기를 할 수 없는 실정법상의 제약 때문에 자회사의 직원인 원고들 앞으로 소유권이전등기를 한 것이고 증여세를 회피할 목적으로 한 것이라고 할 수 없다면 증여로 볼 수 없다."
+ },
+ {
+  "case": "90누1441",
+  "date": "1990-11-23",
+  "file": "대법원_1990-11-23_90누1441.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "동업자 1인 명의 건축허가 때문에 공장건물을 그 단독명의로 보존등기한 경우 다른 동업자 지분에 대한 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1985-06-04",
+    "registration_kind": "other",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "건축허가가 원고 단독명의였기 때문에 보존등기도 원고 단독명의로 했을 뿐이고, 곧바로 양수인(대성산소주식회사) 앞으로 이전등기; 동업자 지분에 실질 소유권을 행사하려는 것이 아님",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 원고 명의로 된 소외 1, 2 지분에 대해 조세회피목적이 없다고 할 수 없다며 증여의제 과세를 정당하다고 했다. 대법원은 건축허가 명의 때문에 단독 보존등기를 하고 곧 제3자에게 이전한 것이므로 조세회피목적이 있었다고 단정할 수 없다며 법리오해로 파기환송했다. registration_kind 'other'는 소유권보존등기.",
+    "legal_rules": [
+     "증여세 회피의 목적 없이 실정법상의 제약이나 제3자의 협력거부 등 다른 어떤 사정 때문에 실질소유자와 명의자를 다르게 한 것이 명백한 경우에는 증여로 의제할 수 없다."
+    ]
+   }
+  ],
+  "quote": "단지 건축허가가 원고 명의로 있었던 관계로 소유권보존등기 역시 원고 단독명의로 한 데 지나지 아니한 것으므로 그 실질소유자와 명의자가 다르다 하여 조세회피의 목적이 있었다고 단정할 수 없는 것이다."
+ },
+ {
+  "case": "90누2321",
+  "date": "1990-11-23",
+  "file": "대법원_1990-11-23_90누2321.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인의 법인 등기 거부 및 법인의 농지 취득 불가로 합자회사 매수 농지를 무한책임사원 명의로 명의신탁한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "매도인의 법인 앞 등기 거부와 법인의 농지 소유권이전등기 불가(실정법상 제약)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 소외 제일특수화물합자회사가 주차장용 농지를 매수했으나 위 사정으로 무한책임사원인 원고에게 명의신탁했다고 인정했다. 대법원은 조세회피목적 없는 명의신탁이라며 피고 상고(입증책임 전도 주장 등)를 기각했다.",
+    "legal_rules": [
+     "실질소유자와 명의자가 달라진 것이 증여 은폐로 증여세를 회피하려는 목적이 아니라 양도인의 등기이전 거부, 법령상 제약 등 부득이한 사정 때문임이 명의자의 입증에 의하여 밝혀지면 증여로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "합자회사인 운수회사가 그 소유 차량의 주차장으로 사용할 목적으로 농지를 구입하였으나, 매도인이 법인에 대한 소유권이전등기를 거부하고, 법인인 위 회사로서는 농지에 대한 소유권이전등기를 할 수 없기 때문에 그 무한책임사원에게 그 명의를 신탁하게 된 것이라면 조세회피의 목적 없이 명의신탁이 이루어진 경우라 할 것이다."
+ },
+ {
+  "case": "90누3942",
+  "date": "1990-12-07",
+  "file": "대법원_1990-12-07_90누3942.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회피대상 조세를 모든 세목으로 보아 조세회피목적을 인정한 원심의 당부(토지 50필지 명의신탁)",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": "원심은 회피목적의 조세에 증여세를 비롯한 모든 세목이 포함된다고 보아 과세를 유지했으나, 대법원은 '증여세를 회피할 목적'이 없이 다른 사정으로 명의를 달리한 경우 과세가 위법하다는 법리를 제시",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원고가 1987.6월경부터 1988.2월경까지 토지 50필지를 매수해 소외인들과 명의신탁 합의 후 그들 명의로 등기한 사안. 원심은 회피대상 조세가 모든 세목이라는 전제에서 조세회피목적 부존재 입증이 없다며 과세를 유지했다. 대법원은 증여세 회피목적 없이 다른 사정으로 명의를 달리한 경우 과세가 위법하다며 원심이 제32조의2 해석을 그르쳤다고 증여의제 부분을 파기환송했다. 불성립 확정이 아닌 법리 방향.",
+    "legal_rules": [
+     "제32조의2는 증여세를 회피할 목적이 없이 다른 사정 때문에 실질소유자와 등기명의자를 다르게 한 것이 확인되는 경우까지 증여로 보아 증여세를 부과하는 것은 위법하다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "채무면제 증여 과세 부분의 판단유탈 여부",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 소송 전 과정에서 채무면제 증여 과세 부분의 위법사유를 주장하지 않았으므로 원심이 판단하지 않은 것은 정당하다며 이 부분 상고를 기각했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "증여세를 회피할 목적이 없이 다른 사정 때문에 실질소유자와 등기명의자를 다르게 한 것이 확인되는 경우에까지 그것을 증여로 보아 증여세를 부과하는 것은 위법하다고 할 것이다."
+ },
+ {
+  "case": "90누8329",
+  "date": "1991-03-27",
+  "file": "대법원_1991-03-27_90누8329.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "계열사 처분압력을 모면하기 위한 주식 명의개서가 증여세 회피목적 없는 명의신탁인지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "주거래은행·정부당국의 재무구조 개선을 위한 계열회사 처분압력을 모면하려고 무관한 회사처럼 가장할 목적(다른 주된 목적)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 한호항공 주식의 원고 앞 명의개서가 계열사 처분압력 모면 목적의 증여세 회피목적 없는 진정한 명의신탁이라 증여의제할 수 없다고 판단했다. 대법원은 이를 정당하다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "증여세 회피의 목적 없이 이루어진 진정한 의미의 명의신탁으로 명의자가 소유자 명의만 보유하고 실질적으로 아무 권리도 취득하지 못한 경우 구 상속세법 제32조의2를 적용하여 증여로 의제할 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 주식에 관한 위 명의신탁은 증여세회피의 목적이 없이 이루어진 진정한 의미의 명의신탁으로서, 원고는 그 주식의 소유자 명의만을 보유한데 지나지 않고 실질적으로는 아무런 권리도 취득하지 못한 것이므로 증여의제규정을 적용할 수 없다."
+ },
+ {
+  "case": "90누9322",
+  "date": "1991-03-27",
+  "file": "대법원_1991-03-27_90누9322.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1990.12.31. 법률 제3474호로 개정되기 전의 것)",
+   "law_promulgation_no": "3474"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매도인이 양도소득세 때문에 법인 앞 이전을 거절하여 회사 경리직원 명의로 부동산을 명의신탁한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "매도인이 양도소득세가 많이 나온다며 법인 앞 이전을 거절(제3자의 협력거부)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 주식회사 화신전선이 매수한 대지·건물을 매도인의 거절로 경리직원인 원고 명의로 등기한 것은 증여세 회피목적이 아니라며 과세를 취소했다. 대법원은 이를 옳다고 보아 피고 상고를 기각했다.",
+    "legal_rules": [
+     "등기명의를 달리한 것이 증여 은폐로 증여세를 회피하려는 목적이 아니라 양도인의 등기이전 거부, 법령상 제약 등 부득이한 사정 때문이라면 증여로 볼 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "주식회사가 회사 자금으로 부동산을 매수하였으나 매도인이 양도소득세가 많이 나온다면서 법인에게 소유권이전함을 거절하기 때문에 부득이 위 회사의 경리직원인 원고에게 명의신탁하기로 하여 원고명의의 소유권이전등기를 경료하였다면, … 증여세를 회피하고자 함이 아니었음이 명백하므로 이 경우에는 증여의제규정이 적용될 수 없다"
+ },
+ {
+  "case": "91누1868",
+  "date": "1991-05-28",
+  "file": "대법원_1991-05-28_91누1868.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "교회 명의 부동산을 은행융자 목적이라며 며느리 명의로 이전등기한 경우 조세회피목적 부존재 인정의 당부",
+    "property_kind": "real_estate",
+    "registration_date": "1984-08-16",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "융자 목적이라면 실질소유자 명의로 하는 것이 경험칙에 맞고, 이후 매각한 사정, 이해관계인 진술뿐인 증거 등에 비추어 조세회피목적 부존재 인정은 경험칙 위반; 시어머니-며느리 관계상 실질 소유권을 넘겨줄 개연성",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "원심은 소외 1이 1981.7.31. 매수해 교회 명의로 등기한 부동산을 은행융자를 위해 1984.8.16. 며느리인 원고 명의로 이전한 것에 증여세 회피목적이 없다며 과세를 취소했다. 대법원은 그 인정이 경험법칙에 어긋난 채증법칙 위반이라며 파기환송했다. 성립이 확정된 것은 아니고 조세회피목적 부존재 입증이 없다는 방향.",
+    "legal_rules": [
+     "융자 목적이라도 굳이 실질소유자 아닌 친족 명의로 한 경우 등 경험칙상 의문이 있는 사정에서 이해관계인 진술만으로 조세회피 목적이 없었다고 인정하는 것은 채증법칙 위반이다."
+    ]
+   }
+  ],
+  "quote": "부동산을 매수한 실질소유자가 교회 명의로 소유권이전등기를 하였다가 그 후 며느리 명의로의 소유권이전등기를 한 것에 대하여 … 융자를 받을 목적이었을 뿐 조세회피 목적이 없었다고 인정한 원심판결에 경험법칙에 어긋난 채증법칙위반의 위법이 있다 하여 파기한 사례."
+ },
+ {
+  "case": "91누1943",
+  "date": "1991-05-28",
+  "file": "대법원_1991-05-28_91누1943.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실질소유자가 명의자 모르게 임의로 명의자 명의로 등기한 경우 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_agreement",
+    "holding_note": "원심은 소외인 소유 부동산의 원고 명의 등기가 원고의 의사와 관계없이 원고가 모르는 사이에 된 것이라 인정하고 제32조의2 적용을 부정했다. 대법원은 이를 정당하다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "제32조의2 제1항은 실질소유자와 명의자 간 합의나 명의자의 승낙에 따라 명의자 명의로 등기 등이 된 때에만 적용되고, 실질소유자가 명의자의 의사와 관계없이 임의로 등기한 때에는 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항은 실질소유자와 명의자가 다른 경우라도 실질소유자와 명의자 간의 합의나 명의자의 승낙에 따라서 그 명의자의 명의로 등기 등이 된 때에만 적용되는 것이지, 실질소유자가 명의자의 의사와는 관계없이 임의로 명의자의 명의로 등기 등을 한 때에는 적용되지 않는다."
+ },
+ {
+  "case": "91누6429",
+  "date": "1991-10-08",
+  "file": "대법원_1991-10-08_91누6429.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "딸이 재혼한 남편의 재산 탈취를 막기 위해 아버지 명의로 일시 명의신탁한 부동산의 증여의제 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1985-02-16",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "폭력적인 남편에게 재산을 빼앗기지 않으려는 재산보전 목적의 일시 명의신탁(다른 주된 목적)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "피고는 1985.2.16. 딸로부터 원고(아버지) 앞 매매 등기를 직계존비속 간 양도(제34조 제1항)로 보아 과세했다. 원심은 증여 시인 확인서의 증명력을 배척하고, 일시 명의신탁이므로 제34조도 적용되지 않으며 재산보전 목적이라 조세회피목적이 없어 제32조의2 증여의제도 할 수 없다고 판단했고, 대법원은 이를 옳다고 보아 피고 상고를 기각했다.",
+    "legal_rules": [
+     "등기명의를 달리한 것이 증여 은폐로 증여세를 회피하려는 목적이 아니라 부득이한 사정 때문이라면 증여로 볼 수 없다.",
+     "재산보전의 목적에서 일시 명의신탁을 한 것에 불과하다면 조세회피 목적이 없어 증여로 의제할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "일시 명의신탁에 의한 등기에 직계존비속 양도 증여추정(상속세법 제34조 제1항) 적용 여부",
+    "property_kind": "real_estate",
+    "registration_date": "1985-02-16",
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "제34조 제1항은 실제 양도행위가 있어야 적용되는데 일시 명의신탁에 터잡은 등기이므로 적용될 수 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "상속세법 제34조 제1항(배우자·직계존비속 양도의 증여의제)은 실제 양도행위가 있어야 적용된다."
+    ]
+   }
+  ],
+  "quote": "딸 소유의 부동산에 관하여 아버지 앞으로 소유권이전등기를 한 것이 재산보전의 목적에서 일시 명의신탁을 한 것에 불과하므로 조세회피의 목적이 없어 이를 증여로 의제할 수 없다고 한 사례."
+ },
+ {
+  "case": "93누1992",
+  "date": "1993-08-27",
+  "file": "대법원_1993-08-27_93누1992.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여를 처분사유로 한 과세에서 법원이 과세관청이 주장하지 않은 명의신탁 증여의제 해당 여부까지 심리해야 하는지",
+    "property_kind": "real_estate",
+    "registration_date": "1989-12-30",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 소외 1(매제)로부터의 증여 사실은 증거가 없고 오히려 누나 소외 2가 원고에게 명의신탁한 것이라 인정하여 증여 전제 처분을 위법하다고 했다. 대법원은 처분사유가 소외 1로부터의 증여였으므로 피고가 주장하지도 않은 소외 2로부터의 명의신탁 증여의제 해당 여부까지 심리할 필요는 없다며 상고를 기각했다(소송법적 쟁점).",
+    "legal_rules": [
+     "과세관청이 당초 처분사유로 삼은 것이 특정인으로부터의 증여라면 법원은 그 증여 사실 유무만 심리하면 족하고, 주장되지 않은 명의신탁 증여의제(제32조의2 제1항) 해당 여부까지 심리 확정할 필요는 없다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 당초 부과처분의 사유로 삼은 것은 부동산의 2분의 1 지분을 갑으로부터 증여받았다는 것이므로 원심으로서는 그와 같은 증여 사실이 있었는지 여부만을 심리 판단함으로써 족하고, 더 나아가 과세관청이 원심에서 주장한 바도 없는 사유인 부동산의 2분의 1 지분을 을로부터 명의신탁받은 것이 상속세법 제32조의2 제1항의 증여의제에 해당하는지의 여부까지 심리 확정하여야 하는 것은 아니다."
+ },
+ {
+  "case": "94누11729",
+  "date": "1995-11-14",
+  "file": "대법원_1995-11-14_94누11729.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "상속세법 제32조의2 제1항(1990. 12. 31. 법률 제4283호로 개정된 것)",
+   "law_promulgation_no": "4283"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부동산등기특별조치법 제7조 제2항에 의하지 않은 명의신탁 토지의 조세회피목적 입증책임과 단서의 '조세' 범위",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "조세회피목적이 없었음을 인정할 증거가 없음(입증책임 명의자); 회피대상 조세는 증여세에 한정되지 않으며, 다른 이유의 명의신탁에 부수한 사소한 조세차질만 제외",
+    "real_name_act_property": false,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "원심은 실질소유자 소외 1, 2가 원고 명의를 빌려 토지를 등기한 데 조세회피목적이 없었음을 인정할 증거가 없다며 개정 제32조의2로 증여의제했다. 대법원은 부동산등기특별조치법 제7조 제2항에 의하지 않은 명의신탁도 조세회피목적이 없으면 제외되나 입증책임은 명의자에게 있고, 단서의 조세는 증여세에 한정되지 않는다며 원심을 지지했다. real_name_act_property=false는 부동산실명법이 아닌 부동산등기특별조치법 제7조 제2항의 명의신탁 제외 사유에 해당하지 않는다는 의미.",
+    "legal_rules": [
+     "부동산등기특별조치법 제7조 제2항에 의하지 않고 타인 명의를 빌려 등기한 부동산은 명의자 등기일에 증여로 보되, 조세회피 목적이 없는 경우에는 그러하지 아니하며, 조세회피 목적이 없었다는 입증책임은 명의자에게 있다.",
+     "제32조의2 제1항 단서의 '조세'는 증여세에 한정되지 않고, 다른 이유의 명의신탁에 부수한 사소한 조세차질은 제외하되 주된 목적이 조세회피이면 증여의제된다."
+    ]
+   }
+  ],
+  "quote": "명의신탁이 조세회피 목적이 아닌 다른 이유에서 이루어졌을 뿐 그에 부수하여 사소한 조세차질이 생기는 것 등을 제외하고, 그 주된 목적이 조세회피에 있는 경우에는 그 단서 소정의 조세를 증여세에 한정할 필요는 없다."
+ },
+ {
+  "case": "95누13531",
+  "date": "1996-05-31",
+  "file": "대법원_1996-05-31_95누13531.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사 공동대표이사가 직원들 동의·승낙 없이 주주명부에 직원 명의로 주식을 등재한 경우 증여의제 여부",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "not_deemed",
+    "holding_reason": "no_agreement",
+    "holding_note": "원심은 주식회사 한영건축 공동대표이사인 소외인이 원고들(운전기사, 현장관리자, 자재부장)의 동의·승낙 없이 주주명부에 원고들 명의로 등재했으므로 증여의제 규정을 적용할 수 없다고 판단했다. 대법원은 이를 옳다고 보고 원심의 가정적 판단에 대한 상고이유는 결과에 영향이 없다며 피고들 상고를 기각했다. 명의개서 경위(양도/신주)는 판결에 기재 없음.",
+    "legal_rules": [
+     "제32조의2 제1항은 실질소유자와 명의자 간의 합의나 명의자의 승낙에 따라 명의자 명의로 등기된 때에만 적용되고, 실질소유자가 명의자의 의사와 관계없이 임의로 등기 등을 한 때에는 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제32조의2 제1항의 규정은 실질소유자와 명의자가 다른 경우라도 실질소유자와 명의자 간의 합의나 명의자의 승낙에 따라서 그 명의자의 명의로 등기된 때에만 적용되는 것이지, 실질소유자가 명의자의 의사와는 관계없이 임의로 명의자의 명의로 등기 등을 한 때에는 적용되지 않는다."
+ }
+]
