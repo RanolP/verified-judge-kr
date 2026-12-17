@@ -24,3 +24,6 @@ import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
 import VerifiedJudgeKr.Copyright.Validation
 import VerifiedJudgeKr.NTS.LimitationValidation
+import VerifiedJudgeKr.VAT.InputTax
+import VerifiedJudgeKr.VAT.InputTaxLaws
+import VerifiedJudgeKr.VAT.InputTaxCalibration

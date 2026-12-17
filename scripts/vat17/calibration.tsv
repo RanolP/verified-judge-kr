@@ -1,0 +1,66 @@
+# 부가가치세 매입세액 공제 보정용 판례(2000~2014년 선고 대법원, 구법 제17조·신법 제38조·제39조 참조) 사실관계.
+# 원자료 docs/vat17/calibration_extract.json(54건 판결). holding이 deductible/not_deductible인 쟁점 61개를 모두 코딩.
+# 열: id, date, facts, expect, note. 판결문에 적힌 사실만 옮긴다. 공급일이 과세기간만 나오면 그 시작일.
+# 파기환송으로 결론이 원심 심리에 달린 쟁점("심리하라", "볼 여지")은 그 사실을 미정으로 두고 undetermined를 기대값으로 한다.
+# 법리 판단으로 결론 방향이 정해진 파기환송은 그 방향을 기대값으로 한다.
+99두11615-1	20010713	category := .exemptBusiness	notDeductible	의료업(면세)·주차장업(과세) 공통매입세액 중 면세 안분분.
+2000두8097-1	20010824	supply := some 19950131, invoice := some (.defective (.falseDate false)), confirmed := some true	deductible	작성일자가 다른 과세기간이나 거래사실 확인·합계표 제출로 공제(2002두5771 전원합의체로 변경된 판례).
+2000두79-1	20020108	supply := some 19951031	deductible	공동매수인 각자 지분 공급받음, 공급시기 전 교부.
+2002두1328-1	20020514	vatCharged := false	notDeductible	경락대금에 부가가치세 거래징수분 없음.
+2002두2277-1	20020628	supply := some 19960331, invoice := some (.defective .falseSupplier), goodFaith := some false	notDeductible	명의위장, 의심할 사정 있어 무과실 아님(파기환송, 법리 방향).
+2001두4849-1	20021108	invoice := some .missing	notDeductible	의제매입세액 증명서류 미제출.
+2001두3105-1	20030110	invoice := some (.defective .other)	notDeductible	사실과 다른 세금계산서(유형 미기재).
+2001두8964-1	20030516	invoice := some (.defective .missingItem), confirmed := some true	deductible	공급받는 자 등록번호 착오, 다른 기재사항으로 거래사실 확인.
+2002두318-1	20031127	registration := .applied	deductible	적법한 등록신청 후 매입(면세사업자등록증 교부와 무관). 공급일 미기재.
+2002두4761-1	20031211	supply := some 19931102, invoice := some (.defective (.falseDate false))	notDeductible	작성일자가 실제 거래시기와 다른 과세기간.
+2002두5146-1	20040312	registration := .exemptOnly	notDeductible	면세사업자 등록증만 교부: 등록 전 매입세액.
+2002두1717-1	20040527	invoice := some (.defective .other)	notDeductible	수정세금계산서 요건 없는 이중발행 세금계산서(파기환송, 법리 방향).
+2002두5771-1	20041118	supply := some 19980101, invoice := some (.defective (.falseDate false)), confirmed := some true	notDeductible	전원합의체: 다른 과세기간 소급 작성은 거래사실 확인돼도 불공제. 과세기간 시작일로 공급일 근사. 원심이 거래사실 확인.
+2003두1905-1	20041126	supply := some 19980101, invoice := some (.defective (.falseDate false)), confirmed := some true	notDeductible	2002두5771에 따름. 원심이 거래사실 확인.
+2003두5853-1	20041126	invoice := some (.defective (.falseDate false))	notDeductible	소급 작성(다른 과세기간). 시행령 제60조 제2항 제3호 유효.
+2004두10425-1	20050623	supply := some 20000121, invoice := some (.defective (.falseDate false)), confirmed := some true	notDeductible	특별한 사정 있어도 다른 과세기간이면 불공제.
+2004두9197-1	20051110	supply := some 19970701, invoice := none	undetermined	사실과 다른 세금계산서인지 더 심리하라는 파기환송.
+2005두14608-1	20060126	invoice := some (.defective .other), recipientMatches := false	notDeductible	신규사업장 재화에 기존사업장 등록번호 기재(사업자도 다름).
+2004두13844-1	20060728	category := .land	notDeductible	골프장 잔디·그린 조성은 토지 조성 자본적 지출.
+2004두13288-1	20061027	category := .exemptBusiness	notDeductible	카지노(비과세사업) 관련분 안분 불공제.
+2006두18522-1	20070906	businessRelated := some false	notDeductible	리스이용자가 부담할 유지보수비.
+2006두18522-2	20070906	supply := some 19981001	deductible	전광판 운영 임료·전력비.
+2006두18522-3	20070906	supply := some 19980401, invoice := some (.defective (.falseDate false))	notDeductible	작성일자가 공급시기와 다른 과세기간.
+2006두18522-4	20070906	invoice := some (.defective .noSupply)	notDeductible	가공 매입세금계산서.
+2005두11036-1	20070920	businessRelated := some false	notDeductible	리스이용자가 운영하는 전광판 전력비.
+2005두11036-2	20070920	businessRelated := some false	notDeductible	임차인 부담분을 대신 부담.
+2007두15049-1	20080118	invoice := some .missing	notDeductible	과세기간 내 세금계산서 미교부.
+2007두2524-1	20080201	category := .land	notDeductible	신축 부지용 기존 건물 취득·철거 비용.
+2006두9900-1	20080911	supply := some 20031101, invoice := some (.defective (.falseDate true)), confirmed := some true	deductible	같은 과세기간, 거래사실 분명.
+2006두11620-1	20081211	businessRelated := some false	notDeductible	임차인에게 무상 양도할 인테리어.
+2008두9737-1	20081211	supply := some 20040213, zeroRated := true, upstreamFraud := true	deductible	금지금 수출, 폭탄업체 존재만으로 명목상 거래 단정 불가(파기환송, 2011 전원합의체 신의칙 법리 이전).
+2007두4896-1	20090514	vatCharged := true	deductible	계약·대금 지급한 서울사무소가 공급받는 자.
+2007두4896-2	20090514	category := .commonSmallExempt	deductible	공통매입세액, 면세비율 5% 미만 전액 공제.
+2009두1808-1	20090611	invoice := some (.defective .falseSupplier), goodFaith := some false	notDeductible	명의위장, 선의·무과실 인정 안 됨.
+2009두1808-2	20090611	supply := some 20050101	deductible	실질적 폐업일 전 매입(파기환송, 법리 방향).
+2008두13446-1	20090623	supply := some 20030930, zeroRated := true, upstreamFraud := true	deductible	2008두9737과 같음.
+2007두15469-1	20090625	invoice := none	undetermined	공급자가 사실과 다른 세금계산서일 수 있다며 심리미진 파기환송.
+2007두10389-1	20090709	category := .exemptBusiness	notDeductible	면세사업(월간지) 전용 매입.
+2007두20744-1	20100114	supply := some 20030701, businessRelated := none	undetermined	토지 소유자 아닌 사업자의 조성비는 토지관련 아님, 사업 관련성 심리하라는 파기환송.
+2007두18017-1	20100325	category := .exemptBusiness	notDeductible	공통매입세액 면세 안분분.
+2008두5520-1	20100819	supply := some 20050621, invoice := some (.defective .withinIssueSpecial)	deductible	교부특례로 다음 달 10일 내 발급.
+2010두11108-1	20101028	invoice := some (.defective .other)	notDeductible	허위 세금계산서(유형 미기재).
+2009두13474-3	20110120	supply := some 20040101, zeroRated := true, upstreamFraud := true	undetermined	전원합의체: 악의·중과실이면 신의칙상 공제 불가, 인식 여부 심리하라는 파기환송.
+2010두6083-1	20110127	supply := some 20030101, category := .exemptBusiness	notDeductible	겸영사업자 공통매입세액 면세분.
+2007두21587-1	20110224	vatCharged := true	deductible	계약 당사자가 공급받는 자.
+2009두15791-2	20110224	supply := some 20040916, zeroRated := true, upstreamFraud := true	undetermined	2009두13474에 따라 인식 여부 심리.
+2009두22317-1	20110224	vatCharged := true	deductible	사실과 다른 세금계산서 아님.
+2009두22317-2	20110224	upstreamFraud := true	deductible	국내 과세거래(영세율 아님)에는 신의칙 제한 없음.
+2010두7758-2	20110630	supply := some 20030101, zeroRated := true, upstreamFraud := true	undetermined	구매확인서 국내 영세율 매출도 신의칙 제한, 인식 여부 심리.
+2010두7758-3	20110630	supply := some 20030101, upstreamFraud := true	deductible	국내 과세거래 부분은 신의칙 제한 없음.
+2009두17070-2	20110728	supply := some 20040214, zeroRated := true, upstreamFraud := true	undetermined	2009두13474에 따라 인식 여부 심리.
+2010두12552-1	20120726	supply := some 20070105	deductible	주식 인수 컨설팅은 사업 관련성 있음(대법원 판단).
+2010두12552-2	20120726	vatCharged := true	deductible	토지관련 매입세액 아님.
+2010두4810-1	20121129	category := .exemptBusiness	notDeductible	면세 안분분.
+2010두15902-1	20130509	supply := some 20061228	deductible	사업 관련성 있음(대법원 판단).
+2013두6527-1	20130725	supply := some 20090101, invoice := some (.defective .falseSupplier), goodFaith := some true	deductible	명의위장 선의·무과실.
+2011두12917-1	20130926	businessRelated := none	undetermined	설립 전 용역의 사업 관련성 "볼 여지가 크다"며 파기환송.
+2013두11796-1	20131114	supply := some 20070701, invoice := some (.defective .missingItem), recipientMatches := false	notDeductible	실질 수입자(본점) 아닌 지점 등록번호 기재.
+2013두14887-1	20131128	supply := some 20090129, category := .entertainment	notDeductible	접대 목적 골프회원권.
+2013두17336-1	20131226	supply := some 20060701, category := .exemptBusiness	notDeductible	여객운송업(면세)에만 관련.
+2012두20618-2	20141211	supply := some 20070101, invoice := some (.defective .falseSupplier), goodFaith := some false	notDeductible	위장거래, 선의·무과실 증명 부족.
