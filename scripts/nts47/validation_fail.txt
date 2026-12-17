@@ -1,0 +1,10 @@
+# calibrated가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+2014두11618-2 # 기대 undetermined; date := 20110725, penalty := some .underReturn, heavy := some true, breached := some true — 원심은 원고가 사실과 다른 세금계산서임을 알았거나 중대한 과실로 몰랐으므로 부당한 방법의 과소신고라며 부당과소신고가산세를 적법하다고 보았다. 대법원은 거짓 증명을 중과실로 알지 못한 것은 부당한 방
+2015두46963-2 # 기대 unlawful; date := 20170215, penalty := some .underReturn, heavy := some false, breached := some true — 원고 8, 9는 재차 증여분을 과소신고하고 종전 증여분도 과소 합산신고하였다. 피고는 재차 증여 과소분에는 제47조의3 제1항 산식을, 종전 증여 합산 미이행분에는 수정 산식을 따로 적용해 합산하였
+2015두59259-1 # 기대 unlawful; date := 20110228, penalty := some .underReturn, heavy := some false, breached := some true — 원심은 시행령 제27조의2 제2항 제2호 (다)목 예외사유가 적용될 수 없다고 보아 과소신고가산세를 적법하다고 했다. 대법원은 원고들이 양도대금 채권을 상속재산에 포함하여 신고했고 피고가 보충적 평
+2017두65159-6 # 기대 unlawful; date := 20190725, penalty := some .latePayment, heavy := some false, fraud := some false,  — 원심은 2005. 8. 4.자 납부불성실 가산세액을 초과하는 부분이 부과제척기간 경과 후의 처분이라 취소되어야 한다고 했다. 피고들은 사기 기타 부정한 행위로 장기 제척기간이 적용된다고 다투었으나,
+2018두37755-2 # 기대 undetermined; date := 20220915, penalty := some .noReturn, heavy := some true, breached := some true — 원심은 명의신탁자인 원고가 다수 차명계좌 사용 등 부정행위를 하였다며 부당무신고가산세 부분을 적법하다고 했다. 대법원은 증여세 납세의무자이자 신고의무자는 명의수탁자이므로 명의수탁자가 무신고와 관련해
+2019두31730-4 # 기대 undetermined; date := 20190909, penalty := some .underReturn, heavy := some true, breached := some true — 원심은 배우자 명의 계좌 이용 매출누락이 부정행위인지 직접 판단하지 않고 부정과소신고가산세 및 장기 제척기간 적용을 적법하다고 했다. 대법원은 차명계좌 이용 외에 다른 은닉행위나 적극적 매출은닉 의
+2023두41055-2 # 기대 undetermined; date := 20260108, penalty := some .latePayment, heavy := some false — 원심은 본세 확정 여부와 상관없이 납부불성실가산세를 독자적으로 부과할 수 있다는 전제에서 가산세 부분을 적법하다고 했다. 대법원은 납부불성실가산세는 본세가 유효하게 확정되어 납세의무가 인정됨을 전제
+2024두57262-1 # 기대 unlawful; date := 20250227, penalty := some .underReturn, heavy := some true — 영세율과세표준 부정과소신고가산세는 영세율과세표준 신고의무 위반에 대한 제재로서 본세 납세의무와 무관한 별도의 가산세이고 제26조의2 제1항 제1호의2의 10년 제척기간 대상 가산세에도 포함되지 않아
+2025두33285-1 # 기대 unlawful; date := 20250814, penalty := some .underReturn, heavy := some false — 제1심은 취득세 본세·납부불성실 가산세 부분을 고지서 필요적 기재사항(산출근거) 누락으로 취소하면서 과소신고 가산세 부분은 유지했고, 원심도 이를 유지했다. 대법원은 과소신고 가산세는 본세 세액의 
