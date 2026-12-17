@@ -73,6 +73,9 @@ import VerifiedJudgeKr.NTS.SecondaryLiabilityLaws
 import VerifiedJudgeKr.NTS.SecondaryLiabilityCalibration
 import VerifiedJudgeKr.NTS.SecondaryLiabilityValidation
 import VerifiedJudgeKr.NTS.SecondaryLiabilityHoldout
+import VerifiedJudgeKr.NTS.PenaltyKind
+import VerifiedJudgeKr.NTS.PenaltyKindLaws
+import VerifiedJudgeKr.NTS.PenaltyKindCalibration
 import VerifiedJudgeKr.NTS.Penalty
 import VerifiedJudgeKr.NTS.PenaltyLaws
 import VerifiedJudgeKr.NTS.PenaltyCalibration
