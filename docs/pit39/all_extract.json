@@ -1,0 +1,1744 @@
+[
+ {
+  "case": "70누54",
+  "date": "1970-07-28",
+  "file": "대법원_1970-07-28_70누54.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "추계결정 시 영업세 과세표준 중 물품세 과세표준 외 잔액 전부를 지금소매금액으로 간주하여 높은 소득표준율을 적용한 것의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": "sale_goods",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고가 1966년도 각 기분 사업소득금액을 추계결정하면서 물품세 비과세 품목 판매금까지 포함된 잔여금액 전부를 지금소매금액으로 간주해 소득표준율 9/100을 적용한 것은 합리적 근거가 없어 위법하다. 이를 위법하다고 본 원심(원고 자인 금액 7,200원 범위 내만 정당)을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "추계조사결정의 경우에도 소득금액은 합리적이고 타당성 있는 근거에 의하여 결정하여야 한다."
+    ]
+   }
+  ],
+  "quote": "납세의무자가 세법상 요구되는 판매물품별로 장부를 기재하지 않은 경우 그 소득금액을 정부의 추계방법에 의하여 결정할 수 있다 하더라도 그 소득금액을 결정함에 있어서는 보다 합리적이고 타당성있는 근거에 의하여야 한다."
+ },
+ {
+  "case": "70누49",
+  "date": "1970-09-22",
+  "file": "대법원_1970-09-22_70누49.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "추계결정 시 물품세 과세표준 외 잔여 판매액 전부를 지금소매금액으로 간주한 것의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": "sale_goods",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "1966년도 각 기분 사업소득금액 추계결정에서 물품세 비과세 대상품 판매금이 포함된 잔여금액 전부를 지금소매금액으로 간주하여 과세한 것은 합리적 근거 없어 위법하다. 원고 자인 금액(21,600원) 범위만 정당하다고 본 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "추계조사결정의 경우에도 소득금액은 합리적이고 타당성 있는 근거에 의하여 결정하여야 한다."
+    ]
+   }
+  ],
+  "quote": "세법상 요구되는 판매물품별 장부를 기재하지 않아 그에 대한 소득금액을 정부의 추계방법에 의하여 결정할 수 있을 경우라도 그 소득금액을 결정함에 있어서는 합리적이고 타당성있는 근거에 의하여 결정해야 한다."
+ },
+ {
+  "case": "70누55",
+  "date": "1970-11-24",
+  "file": "대법원_1970-11-24_70누55.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "추계방식 과세에서 귀금속 외 판매액 전부를 지금 판매액으로 간주한 것의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": "sale_goods",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "장부 미비로 추계방식에 의하더라도 합리적·타당한 근거 없이 귀금속상품 이외 판매액 전부를 지금 판매액으로 추정 간주한 과세는 위법하다. 같은 취지의 원심을 지지하고 피고 상고를 기각했으며, 귀금속 소득표준률 6/100 적용 부분은 원심이 잘못이라 판단한 바 없다고 했다.",
+    "legal_rules": [
+     "추계조사결정의 경우에도 소득금액은 합리적이고 타당성 있는 근거에 의하여 결정하여야 한다."
+    ]
+   }
+  ],
+  "quote": "정부가 추계방식에 의하여 과세소득금액을 결정함에 있어서도 합리적이고 타당성있는 근거에 의하여야 한다."
+ },
+ {
+  "case": "96누11105",
+  "date": "1996-12-10",
+  "file": "대법원_1996-12-10_96누11105.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사채이자소득에 대하여 채권 회수불능을 이유로 과세할 수 없는지 여부",
+    "kind": "timing",
+    "event_date": null,
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": false,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "원고가 처를 통해 소외 2에게 4억 5천만 원을 대여하여 사채이자소득이 발생한 사실을 인정하고, 채무자가 도산하는 등 회수불능을 인정할 자료가 없으므로 과세가 적법하다고 본 원심을 지지했다. 근저당권 설정만으로 소득이 확정되지 않는다는 등 주장은 원심을 오해한 것이라 배척했다.",
+    "legal_rules": [
+     "소득세법은 현실적으로 소득이 없더라도 그 원인이 되는 권리가 확정적으로 발생한 때에는 소득의 실현이 있는 것으로 보는 권리확정주의를 채택하고 있다.",
+     "소득의 원인이 되는 채권이 발생된 때라도 채무자의 도산으로 회수불능이 되어 장래 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 소득세를 부과할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "장부·증빙이 아닌 다른 자료(확인서, 근저당권설정 서류)로 신고내용을 경정할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "비밀노트에 기장되지 않은 사채이자소득 부분을 소외 1 작성 확인서와 근저당권설정 서류로 인정한 원심 판단을 수긍했다.",
+    "legal_rules": [
+     "신고내용 경정은 장부나 증빙에 의함이 원칙이나, 다른 자료에 의하여 오류 또는 탈루가 인정되고 실지조사가 가능한 때에는 그 다른 자료에 의하여서도 경정할 수 있다."
+    ]
+   }
+  ],
+  "quote": "소득세법은 현실적으로 소득이 없더라도 그 원인이 되는 권리가 확정적으로 발생한 때에는 그 소득의 실현이 있는 것으로 보고 과세소득을 계산하는 이른바 권리확정주의를 채택하고 있고, 다만 … 채권이 채무자의 도산으로 인하여 회수불능이 되어 장래 그 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 소득을 과세소득으로 하여 소득세를 부과할 수 없다."
+ },
+ {
+  "case": "96누2200",
+  "date": "1997-04-08",
+  "file": "대법원_1997-04-08_96누2200.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "귀속연도 변경 재처분 후 방위세 부과처분에 대해 별도 전심절차 없이 취소를 구할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 1991년 귀속 종합소득세 부과처분 취소소송 중 이를 취소하고 동일 과세표준으로 1990년 귀속 종합소득세 및 방위세를 부과한 사안에서, 위법사유가 공통되고 전심 판단 기회가 있었으므로 방위세 부분도 전심절차 없이 다툴 수 있다고 보아, 이를 부적법 각하한 원심을 파기했다.",
+    "legal_rules": [
+     "과세처분 불복절차 진행 중 과세관청이 처분을 변경하였고 위법사유가 공통되어 국세청장 등에게 판단 기회가 부여되었으며 다시 전심을 거치게 하는 것이 가혹한 때에는 전심절차 없이 취소소송을 제기할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "분양대행수수료 잔금을 분양대행사무 종료 시점인 1990년 귀속 총수입금액으로 본 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": "1990-12-31",
+    "item": "service",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "분양대행수수료 잔금채권의 존부·범위에 다툼이 있어 소송으로 나아가 1992년 판결로 확정되었고 그 분쟁이 명백히 부당하지 않으므로, 사무 종료일(1990. 5. 31.)에 권리가 확정되었다고 볼 수 없다. 1990년 귀속 처분을 적법하다고 본 원심을 법리오해로 파기했다.",
+    "legal_rules": [
+     "소득세의 과세대상이 되는 소득이 발생하였다고 하기 위하여는 소득이 현실적으로 실현되었을 것까지는 필요 없으나 소득이 발생할 권리가 그 실현의 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 단지 성립한 것에 불과한 단계로서는 소득의 발생이 있다고 할 수 없다.",
+     "소득이 발생할 권리가 성숙·확정되었는지 여부는 개개의 구체적인 권리의 성질이나 내용 및 법률상·사실상의 여러 사항을 종합적으로 고려하여 결정하여야 한다.",
+     "소득의 지급자와 수급자 사이에 채권의 존부 및 범위에 관하여 다툼이 있어 소송으로 나아간 경우 그 분쟁이 명백히 부당하다고 할 수 없다면 판결이 확정된 때에 그 권리가 확정된다."
+    ]
+   }
+  ],
+  "quote": "소득의 지급자와 수급자 사이에 채권의 존부 및 범위에 관하여 다툼이 있어 소송으로 나아간 경우에 그와 같은 분쟁이 경위 및 사안의 성질 등에 비추어 명백히 부당하다고 할 수 없는 경우라면 소득이 발생할 권리가 확정되었다고 할 수 없고, 판결이 확정된 때에 그 권리가 확정된다고 보아야 한다."
+ },
+ {
+  "case": "96누19154",
+  "date": "1997-06-13",
+  "file": "대법원_1997-06-13_96누19154.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "변호사 성공보수 소득을 보수금 채권 판결 확정 이전 연도에 귀속시킨 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": null,
+    "item": "service",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "종중 승소판결은 1993. 5. 11. 확정되었으나 보수금 채권 존부에 관하여 소송이 벌어져 1995. 2. 19. 판결이 확정되었고 그 분쟁이 원고에게 책임을 돌릴 명백히 부당한 것이 아니므로 보수금 판결 확정 시에 권리가 확정된다. 이렇게 본 원심을 지지하고 피고 상고를 기각했다(과세관청이 귀속시킨 연도는 판결문에 명시되지 않음).",
+    "legal_rules": [
+     "권리확정주의에서 '확정'의 개념은 예외 없는 일반원칙으로 단정할 것이 아니고, 소득에 대한 관리·지배와 발생소득의 객관화 정도, 납세자금의 확보시기 등까지 함께 고려하여 소득의 실현 가능성이 상당히 높은 정도로 성숙·확정되었는지를 기준으로 귀속시기를 판단하여야 한다.",
+     "소득의 지급자와 수급자 사이에 채권의 존부 및 범위에 관하여 다툼이 있어 소송으로 나아간 경우 그 분쟁이 명백히 부당하다고 할 수 없다면 판결이 확정된 때에 그 권리가 확정된다.",
+     "변호사 보수금 채권에 관한 분쟁이 명백히 부당한 것이라고 보이지 않는 이상 보수금 채권에 관한 판결이 확정된 때에 변호사의 권리가 확정된다."
+    ]
+   }
+  ],
+  "quote": "변호사가 소송사무를 수행한 결과 승소판결이 확정된 후 보수금 채권의 존부에 관하여 의뢰인과의 사이에 다툼이 생겨 소송으로까지 나아간 끝에 그에 관한 판결이 확정되었다면, 보수금 채권에 관한 분쟁이 … 명백히 부당한 것이라고 보이지 않는 이상 보수금 채권에 관한 판결이 확정된 때에 변호사의 권리가 확정된다고 보아야 한다."
+ },
+ {
+  "case": "97누19144",
+  "date": "1998-06-09",
+  "file": "대법원_1998-06-09_97누19144.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1990. 12. 31. 법률 제4281호로 개정되기 전의 것)",
+   "law_promulgation_no": "4281"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "오퍼(물품매도확약서 발행) 수수료 소득의 귀속시기를 물품 선적일로 본 것의 적법 여부",
+    "kind": "timing",
+    "event_date": null,
+    "item": "service",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "신용장 개설일부터 선적일까지 2~3개월, 실제 수령까지 9개월 이상 걸리는 사정과 용역의 일반적 성격을 고려하면 수수료채권은 물품 선적일에 확정된다. 선적일 기준 귀속을 인정한 원심을 지지하고 원고 상고를 기각했다.",
+    "legal_rules": [
+     "권리확정주의에서 '확정'의 개념은 예외 없는 일반원칙으로 단정할 것이 아니고, 소득에 대한 관리·지배와 발생소득의 객관화 정도, 납세자금의 확보시기 등까지 함께 고려하여 소득의 실현 가능성이 상당히 높은 정도로 성숙·확정되었는지를 기준으로 귀속시기를 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": "물품매도확약서 발행 용역 제공에 따른 수수료채권은 물품의 선적일에 확정된다고 한 사례."
+ },
+ {
+  "case": "97누20366",
+  "date": "1998-06-23",
+  "file": "대법원_1998-06-23_97누20366.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소송 중 지연손해금 일부 감액 약정 아래 청구인낙한 경우 기타소득 총수입금액(지연손해금)의 확정 범위",
+    "kind": "other",
+    "event_date": null,
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "약정금채권은 지연손해금 중 2억 원을 감액하기로 한 약정하에 청구인낙으로 확정되었으므로 지연손해금 소득은 251,711,775원에서 2억 원을 공제한 51,711,775원으로 확정되었다. 지연손해금 전액이 확정·실현되었다고 본 원심을 소득의 발생과 범위에 관한 법리오해로 파기했다.",
+    "legal_rules": [
+     "소득세의 과세대상이 되는 소득이 발생하였다고 하기 위하여는 소득이 현실적으로 실현되었을 것까지는 필요 없으나 소득이 발생할 권리가 그 실현의 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 단지 성립한 것에 불과한 단계로서는 소득의 발생이 있다고 할 수 없다.",
+     "소득이 발생할 권리가 성숙·확정되었는지 여부는 개개의 구체적인 권리의 성질이나 내용 및 법률상·사실상의 여러 사항을 종합적으로 고려하여 결정하여야 한다."
+    ]
+   }
+  ],
+  "quote": "채권의 존부에 관하여 다툼이 있어 소송으로 나아가 채권자 전부 승소의 제1심판결이 선고된 후 항소심 계속중에 지연손해금 중 일부를 감액하여 주기로 하는 약정 아래 상대방이 청구를 인낙하였다면 … 지연손해금채권도 지연손해금 총액에서 위 약정에 따른 감액분을 공제한 금액으로 확정되었다."
+ },
+ {
+  "case": "97누10369",
+  "date": "1998-07-24",
+  "file": "대법원_1998-07-24_97누10369.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경매 배당으로 원리금 일부만 회수되고 잔여채권 회수불능이 명백한 경우 배당금 중 이자소득으로 과세할 수 있는 범위",
+    "kind": "timing",
+    "event_date": "1993-12-31",
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": false,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "원고가 1992. 2. 10. 9억 5천만 원을 대여한 후 1993. 12. 16. 경매 배당으로 원리금 일부만 회수하고 채무자가 행방불명되어 잔여채권 회수가능성이 없으므로, 배당금은 원금에 먼저 충당하고 남는 금액만 이자소득으로 보아야 한다. 민법상 변제충당 순서에 따라 이자소득을 과세한 처분을 위법하다고 본 원심을 지지하고 피고 상고를 기각했다(귀속연도는 배당일 기준으로 추정).",
+    "legal_rules": [
+     "원리금 채권 일부만 회수되고 회수 당시 나머지 채권 회수불능이 객관적으로 명백한 경우, 사법상 변제충당 규정과 관계없이 회수금 중 원금을 먼저 공제하고 남는 금액이 있을 때에만 그 한도에서 이자소득의 실현이 있다."
+    ]
+   }
+  ],
+  "quote": "사법상으로는 변제충당의 규정에 의하여 그 회수금원이 이자에 먼저 충당된다고 하더라도 소득세법상 이자소득의 발생 여부는 그 소득발생의 원천이 되는 원금채권의 회수 가능성 여부를 떠나서는 논할 수 없으므로, 회수금원 중 원금을 먼저 공제하고 남는 금액이 있을 경우에만 그 한도에서 이자소득의 실현이 있다."
+ },
+ {
+  "case": "98두9387",
+  "date": "2000-02-25",
+  "file": "대법원_2000-02-25_98두9387.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "위약 전 매수인에게 일시 반환한 계약금 상당 위약금 채권이 매수인 도산으로 회수불능인 경우 그 금액을 기타소득에 포함할 수 있는지",
+    "kind": "timing",
+    "event_date": null,
+    "item": "loss",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": false,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "원고가 1991. 9. 17. 대지 매매계약을 체결하고 계약금 중 2억 7천만 원을 위약 전 매수인에게 반환하였는데, 매수인 위약으로 1991. 12. 5. 계약을 해제했으나 매수인 도산으로 위약금 채권이 회수불능이 되었다. 위약금 기타소득은 위약·해약 전에는 확정되지 않고, 회수불능이 객관적으로 명백한 반환금 부분은 기타소득에 포함할 수 없다는 원심을 지지하고 피고 상고를 기각했다. 실제 수령분 1억 500만 원만 기타소득이다.",
+    "legal_rules": [
+     "소득세의 과세대상이 되는 소득이 발생하였다고 하기 위하여는 소득이 현실적으로 실현되었을 것까지는 필요 없으나 소득이 발생할 권리가 그 실현의 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 소득이 발생할 권리가 성숙·확정되었는지는 개개 권리의 성질과 내용 및 법률상·사실상 여러 사항을 종합적으로 고려하여 결정한다.",
+     "계약금을 위약금으로 하는 약정이 있는 경우 위약 또는 해약사실이 있기 전까지는 위약금으로서의 기타소득이 발생할 권리가 확정되었다고 할 수 없다.",
+     "위약금 채권이 매수인 도산 등으로 회수불능이 되어 장래 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 금액을 기타소득 금액에 포함시킬 수 없다."
+    ]
+   }
+  ],
+  "quote": "매매계약과 관련하여 계약금을 위약금으로 하는 내용의 약정이 있는 경우 위약 또는 해약사실이 있기 전까지는 … 위약금으로서의 기타소득이 발생할 권리가 확정되었다고 할 수 없으므로, … 매수인의 도산 등으로 그 위약금 채권이 회수불능이 되어 장래 그 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는, 그 반환금액을 … 기타소득 금액에 포함시킬 수 없다."
+ },
+ {
+  "case": "2001두809",
+  "date": "2002-07-09",
+  "file": "대법원_2002-07-09_2001두809.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "변호사가 제1심 가집행선고에 따른 가지급금 중 보수 상당액을 수령·보관한 것을 사업소득으로 과세한 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": null,
+    "item": "service",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "수임약정은 소송사건 판결이 확정되어 사건이 종국적으로 완결된 때에 용역 제공이 완료되어 보수금 소득이 실현되는 내용이고, 사건이 아직 법원에 계속 중이며 가집행선고에 따른 가지급금은 해제조건부 잠정적 지급이므로 원고가 1992년 수령·보관한 415,347,600원은 가수금에 불과하다. 이를 확정적 사업소득으로 과세한 처분이 위법하다는 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "권리확정주의에서 '확정'의 개념은 예외 없는 일반원칙으로 단정할 것이 아니고, 소득에 대한 관리·지배와 발생소득의 객관화 정도, 납세자금의 확보시기 등까지 함께 고려하여 소득의 실현 가능성이 상당히 높은 정도로 성숙·확정되었는지를 기준으로 귀속시기를 판단하여야 한다.",
+     "변호사가 승소 확정 시 승소금액의 일정비율을 보수로 받기로 약정한 경우 소송사무의 처리가 수임사건의 승소로 확정됨으로써 완결된 때에 보수금 소득이 실현된다.",
+     "가집행선고에 따라 지급받은 금원은 상소심에서 취소되는 것을 해제조건으로 하는 잠정적 지급이어서 이를 수령·보관한 것은 가수금에 불과하다."
+    ]
+   }
+  ],
+  "quote": "변호사가 소송사무를 위임받으면서 수임사건이 승소로 확정되었을 때 승소금액의 일정비율 부분을 보수로 받기로 약정한 경우에는 소송사무의 처리가 수임사건의 승소로 확정됨으로써 완결된 때에 그 보수금 소득이 실현된 것으로 보아야 한다."
+ },
+ {
+  "case": "2002두1953",
+  "date": "2002-10-11",
+  "file": "대법원_2002-10-11_2002두1953.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매수인 도산으로 회수불능이 객관적으로 명백한 매매대금채권 부분을 부동산 양도가액에 포함시킨 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": "1993-12-31",
+    "item": "real_estate",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": false,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "원고가 1993. 1. 25. 토지·건물 지분을 매도하고 잔대금 7억 2천만 원을 수표·어음으로 받았으나 매수인이 출국·행방불명되고 재산이 없어 결손처분까지 된 사안에서, 그 대금채권은 회수불능이 객관적으로 명백하므로 건물 양도가액에 포함시킬 수 없고 결국 양도소득이 없다는 원심(환송 후)을 지지하고 피고 상고를 기각했다. 원심은 회수불능액을 필요경비로 공제한 것이 아니라 양도가액에서 제외한 것이라고 했다.",
+    "legal_rules": [
+     "소득세법은 현실적으로 소득이 없더라도 그 원인이 되는 권리가 확정적으로 발생한 때에는 소득의 실현이 있는 것으로 보는 권리확정주의를 채택하고 있다.",
+     "소득의 원인이 되는 채권이 발생된 때라도 그 채권이 채무자의 도산 등으로 회수불능이 되어 장래 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 소득을 과세소득으로 하여 소득세를 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "소득의 원인이 되는 채권이 발생된 때라 하더라도 그 과세대상이 되는 채권이 채무자의 도산으로 인하여 회수불능이 되어 장래 그 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 소득을 과세소득으로 하여 소득세를 부과할 수 없다."
+ },
+ {
+  "case": "2001두1536",
+  "date": "2002-10-25",
+  "file": "대법원_2002-10-25_2001두1536.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도잔대금채권 일부 미회수를 이유로 양도소득이 실현불가능하다는 주장의 당부(양도소득 과세의 적법 여부)",
+    "kind": "timing",
+    "event_date": "1993-12-31",
+    "item": "real_estate",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": false,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "원고 등이 1992. 10. 31. 토지를 매도하고 1993. 2. 2. 잔금 미수령 상태로 소유권이전등기를 넘겨준 뒤 강제경매로 일부만 회수하고 다른 재산에 계속 강제집행을 시도하는 사정만으로는 잔대금채권이 회수불능이 되어 양도소득 실현가능성이 전혀 없게 되었다고 볼 수 없다. 회수불능 주장을 배척한 원심을 지지하고 원고들 상고를 기각했다.",
+    "legal_rules": [
+     "소득세법은 현실적으로 소득이 없더라도 그 원인이 되는 권리가 확정적으로 발생한 때에는 소득의 실현이 있는 것으로 보는 권리확정주의를 채택하고 있다.",
+     "소득의 원인이 되는 채권이 발생된 때라도 그 채권이 채무자의 도산 등으로 회수불능이 되어 장래 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 소득을 과세소득으로 하여 소득세를 부과할 수 없다.",
+     "채권의 회수불능 사정은 납세의무자가 주장·입증하여 과세할 소득이 없는 경우임을 밝혀야 한다.",
+     "채권의 회수불능 여부는 구체적인 거래내용과 그 후의 정황 등을 따져 채무자의 자산상황, 지급능력 등을 종합하여 사회통념에 의하여 객관적으로 평가하는 방법으로 판정한다."
+    ]
+   }
+  ],
+  "quote": "다만 소득의 원인이 되는 채권이 … 회수불능이 되어 장래 그 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 … 소득세를 부과할 수 없다고 할 것이나, 납세의무자가 그와 같은 사정을 주장·입증하여 과세할 소득이 없는 경우임을 밝혀야 하는 것이고, 이 때 그 채권의 회수불능 여부는 … 사회통념에 의하여 객관적으로 평가하는 방법으로 판정하여야 한다."
+ },
+ {
+  "case": "2001두7176",
+  "date": "2003-12-26",
+  "file": "대법원_2003-12-26_2001두7176.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1998. 9. 16. 법률 제5552호로 개정되기 전의 것)",
+   "law_promulgation_no": "5552"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "미수 차임을 약정 지급일이 속한 1993~1995년 귀속 부동산 임대소득으로 과세한 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": null,
+    "item": "rent",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": true,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "월 800만 원 차임 약정으로 차임채권이 상당히 높은 정도로 성숙·확정되어 약정 지급일에 수입이 귀속되며, 임차인 무재산·결손처분 등 사정만으로 수입시기(1993. 12.~1995. 2.) 당시 실현 가능성이 전혀 없게 된 것이 객관적으로 명백하다고 할 수 없다. 그 이후의 사정이나 시효소멸은 그 발생 연도의 대손금 필요경비 산입 문제일 뿐이라는 원심을 지지했다.",
+    "legal_rules": [
+     "권리확정주의는 권리의 확정시기와 소득의 실현시기 사이에 시간적 간격이 있는 경우 권리가 발생한 때를 기준으로 소득을 산정하는 방식으로, 납세자의 자의에 의하여 과세연도의 소득이 좌우되는 것을 방지하는 데 의의가 있다.",
+     "소득세의 과세대상이 되는 소득이 발생하였다고 하기 위하여는 소득이 현실적으로 실현되었을 것까지는 필요 없으나 소득이 발생할 권리가 그 실현의 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 단지 성립한 것에 불과한 단계로서는 소득의 발생이 있다고 할 수 없다.",
+     "소득이 발생할 권리가 성숙·확정되었는지 여부는 일률적으로 말할 수 없고 개개 권리의 성질과 내용 및 법률상·사실상의 여러 사항을 종합적으로 고려하여 결정한다.",
+     "소득의 원인이 되는 채권이 발생된 때라도 그 채권이 채무자의 도산 등으로 회수불능이 되어 장래 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 소득을 과세소득으로 하여 소득세를 부과할 수 없다.",
+     "채권의 회수불능 여부는 구체적인 거래내용과 그 후의 정황 등을 따져 채무자의 자산상황, 지급능력 등을 종합하여 사회통념에 의하여 객관적으로 평가하는 방법으로 판정한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "추계과세에서 원고가 입증한 지급이자 등 필요경비를 별도로 공제하여야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "expense",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "추계조사에 의한 처분의 경위와 대출금 지급이자가 임대소득에 대응하는 필요경비로 보기 어려운 점 등에 비추어 추계과세의 합리성과 타당성이 인정되므로 소득표준율 적용 후 필요경비를 별도로 공제할 것은 아니라는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "추계 시 간주임대료 계산에서 임대보증금에서 건설비 상당액을 공제하여야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "rent",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심에서 제출되지 않은 새로운 주장이어서 적법한 상고이유가 아니고, 1993~1995 귀속분 추계 시 건설비 상당액을 공제할 법령상 근거도 없다(1996. 12. 31. 시행령 개정으로 비로소 가능).",
+    "legal_rules": []
+   }
+  ],
+  "quote": "소득의 원인이 되는 채권이 발생된 때라 하더라도 그 과세대상이 되는 채권이 채무자의 도산 등으로 인하여 회수불능이 되어 장래 그 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 … 소득세를 부과할 수 없다고 할 것이나, 이 때 그 채권의 회수불능 여부는 … 사회통념에 의하여 객관적으로 평가하는 방법으로 판정하여야 한다."
+ },
+ {
+  "case": "2004두4604",
+  "date": "2006-07-13",
+  "file": "대법원_2006-07-13_2004두4604.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특별부가세 납세고지서의 부과고지절차 하자 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "납세고지서에 필요적 기재사항과 과세표준·세액 계산명세를 첨부하여 고지하였으므로 하자가 없다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "직권취소된 종전 처분의 절차상 하자가 새 처분에 승계되는지",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "종전 처분의 하자는 직권취소로 소멸하고 새로 한 처분에 승계되지 않는다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "감면 특별부가세 추징(사업 폐지) 시 자진 납부기한과 미납부가산세 기산",
+    "kind": "other",
+    "event_date": null,
+    "item": "real_estate",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": false,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "원심은 양도대금 청산일이 속한 1998 사업연도에 납세의무가 성립하여 1999. 3. 31.부터 미납부가산세를 부과한 것이 정당하다고 했으나, 구 조세특례제한법 제36조 제2항 제2호상 사업 폐지라는 추징사유가 발생한 과세연도의 신고기한이 자진 납부기한이므로 원심을 파기했다. 다만 고지일까지의 기간에 대해 가산세를 부과한 것 자체는 잘못이 없다고 했다.",
+    "legal_rules": [
+     "특별부가세를 감면받은 자가 양도일부터 3년 이내에 사업을 폐지한 경우 추징사유가 발생한 과세연도의 과세표준 신고기한이 감면세액에 대한 특별부가세의 자진 납부기한이 된다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "상여 소득처분된 금액에 대한 귀속자(대표이사)의 근로소득 수입시기와 종합소득세 납세의무 성립시기",
+    "kind": "timing",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "상여로 처분된 금액은 법인에 대한 소득금액변동통지 송달 여부와 무관하게 근로소득이 되고 근로를 제공한 날(당해 사업연도)이 수입시기이므로 해당 과세기간 종료 시 납세의무가 성립한다. 원고 2에게 소득자통지용 소득금액변동통지서가 적법하게 송달된 이상 종합소득세 부과처분이 정당하다는 원심 결론을 지지했다.",
+    "legal_rules": [
+     "상여로 소득처분된 금액은 소득의 귀속자에 대하여 법인에 대한 소득금액변동통지 송달 여부와 상관없이 근로소득세 과세대상이 되고, 당해 사업연도 중 근로를 제공한 날이 수입시기가 되므로 귀속자의 종합소득세 납세의무는 당해 소득이 귀속된 과세기간이 종료하는 때에 성립한다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "확정신고의무가 면제된 근로소득자에 대한 원천징수 누락 시 종합소득세 및 가산세 부과 가부",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "근로소득만 있어 확정신고의무가 면제된 거주자라도 원천징수가 누락된 이상 종합소득세로 부과할 수 있고, 소득자통지용 변동통지서를 받고도 기한 내 신고·납부하지 않았으므로 불성실가산세도 피할 수 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "근로소득만이 있어 종합소득세 과세표준 확정신고의무가 면제된 거주자라도 갑종근로소득세 원천징수가 누락된 이상 종합소득세로 부과할 수 있다."
+    ]
+   }
+  ],
+  "quote": "그 소득의 귀속자에 대하여는 법인에 대한 소득금액변동통지가 송달되었는지 여부와 상관없이 소득처분이 있게 되면 … 근로소득세의 과세대상이 되고, 당해 소득금액은 부과처분의 대상이 되는 당해 사업연도 중에 근로를 제공한 날이 수입시기가 되므로 … 당해 소득이 귀속된 과세기간이 종료하는 때에 성립한다."
+ },
+ {
+  "case": "2004두9944",
+  "date": "2006-07-27",
+  "file": "대법원_2006-07-27_2004두9944.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인에 대한 법인세 부과·고지 하자가 소득금액변동통지의 효력에 영향을 미치는지",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "법인세 납세고지서 송달 적법 여부는 소득처분(소득금액변동통지)의 효력에 영향을 미치지 않는다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "상여 소득처분 금액에 대한 귀속자의 근로소득 수입시기 및 종합소득세 납세의무 성립시기",
+    "kind": "timing",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "상여 처분 금액은 근로를 제공한 당해 사업연도가 수입시기이고 귀속 과세기간 종료 시 납세의무가 성립하며, 법인통지용 변동통지서가 송달되지 않았어도 원고에게 소득자통지용 변동통지서가 적법 송달된 이상 종합소득세 부과처분은 정당하다는 원심 결론을 지지했다.",
+    "legal_rules": [
+     "상여로 소득처분된 금액은 소득의 귀속자에 대하여 법인에 대한 소득금액변동통지 송달 여부와 상관없이 근로소득세 과세대상이 되고, 당해 사업연도 중 근로를 제공한 날이 수입시기가 되므로 귀속자의 종합소득세 납세의무는 당해 소득이 귀속된 과세기간이 종료하는 때에 성립한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "처분 시점 사실인정과 신고·납부불성실가산세 부과의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "처분이 법정 추가 신고·납부기한 이후인 2002. 7. 2.에 이루어졌다는 원심 사실인정과 가산세 부과가 옳다고 했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "소득처분으로 변동된 소득에 대한 납부불성실가산세의 기산일",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": false,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "구 소득세법 시행령 제134조 제1항의 취지상 납부불성실가산세는 소득금액변동통지서를 받은 날이 속하는 달의 다음달 말일의 다음날부터 기산해야 하는데, 각 귀속연도 확정신고기한 다음날부터 기산한 처분을 정당하다고 본 원심을 파기했다.",
+    "legal_rules": [
+     "종합소득 과세표준 확정신고기한 경과 후 소득처분으로 변동된 소득금액에 대한 납부불성실가산세는 소득금액변동통지서를 받은 날이 속하는 달의 다음달 말일의 다음날부터 기산한다."
+    ]
+   }
+  ],
+  "quote": "그 소득의 귀속자에 대하여는 법인에 대한 소득금액변동통지가 송달되었는지 여부와 상관없이 소득처분이 있게 되면 … 근로소득세의 과세대상이 되고, 당해 소득금액은 … 근로를 제공한 날이 수입시기가 되므로 … 소득의 귀속자의 종합소득세(근로소득세) 납세의무는 … 당해 소득이 귀속된 과세기간이 종료하는 때에 성립한다."
+ },
+ {
+  "case": "2006두16137",
+  "date": "2007-10-26",
+  "file": "대법원_2007-10-26_2006두16137.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "검찰 수사과정의 진술·어음할인내역 자료로 어음할인 수입금액을 경정할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고 진술과 제출 자료가 자유로운 의사에 의한 것이고 합리성·신빙성이 있어 실지조사의 근거가 될 수 있다는 원심을 지지했다.",
+    "legal_rules": [
+     "수사 또는 세무조사 과정에서 작성된 자료도 자유로운 의사에 반하여 작성된 것이 아니고 내용이 합리적이어서 진실성이 있으면 실지조사의 근거가 되는 다른 자료로 삼을 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "어음할인 사업소득을 하도급업체에 어음이 지급된(할인된) 날이 속한 연도에 귀속시킨 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": null,
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": false,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "소득세법 시행령 제48조 제10호에 따라 어음할인 사업소득의 수입시기는 어음 만기일(만기 전 양도 시 양도일)이므로 귀속시기는 만기일이 속하는 연도이다. 어음이 공사기성금으로 지급된 날을 귀속시기로 본 처분이 적법하다는 원심을 법리오해로 파기했다.",
+    "legal_rules": [
+     "거주자의 각 연도의 총수입금액과 필요경비의 귀속연도는 총수입금액과 필요경비가 확정된 날이 속하는 연도로 한다(소득세법 제39조 제1항).",
+     "어음 할인의 경우 사업소득 총수입금액의 수입시기는 그 어음의 만기일(만기 전 양도 시 양도일)이다(소득세법 시행령 제48조 제10호)."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "추계과세 요건 및 필요경비 증명책임",
+    "kind": "other",
+    "event_date": null,
+    "item": "expense",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "수사기관 진술·자료에 근거한 결정은 적법한 실지조사방법이고, 특수한 대금업 형태의 필요경비는 원고 지배영역에 있어 원고에게 입증 필요가 있으며, 납세자가 추계를 원한다는 사유만으로 추계 요건이 갖추어지지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "추계조사는 장부·증빙이 없거나 신뢰성이 없고 달리 실액을 밝힐 방법이 없을 때에만 예외적으로 허용되며, 납세자가 추계를 원한다는 사유만으로는 추계 요건이 갖추어지지 않는다.",
+     "과세표준의 입증책임은 과세관청에 있으나 필요경비는 입증 곤란과 형평을 고려하여 납세의무자에게 입증의 필요성을 인정할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007두5172",
+  "date": "2007-11-15",
+  "file": "대법원_2007-11-15_2007두5172.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국 모회사로부터 받은 주식매수선택권 행사이익이 근로소득에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "국내 자회사 임직원이 외국 모회사로부터 부여받은 주식매수선택권 행사이익은 국내 자회사에 제공한 근로와 대가관계가 있어 을종근로소득에 해당한다는 원심을 지지했다. 직접 고용관계가 없거나 당시 시행령에 열거되지 않았다는 사정으로 달리 볼 것이 아니다.",
+    "legal_rules": [
+     "근로소득은 지급형태나 명칭을 불문하고 근로의 제공과 대가관계에 있는 일체의 경제적 이익과 근로조건의 내용을 이루는 급여를 포함한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "주식매수선택권 행사이익의 소득발생시기(행사시점이 속한 과세기간 귀속)",
+    "kind": "timing",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "주식매수선택권은 행사 여부가 임직원의 선택에 맡겨져 있어 부여만으로는 소득이 발생하지 않고, 행사하여 주식을 취득함으로써 시가와 행사가액의 차액이 확정·현실화되므로 1996~2000년 각 행사시기가 속한 과세기간의 근로소득으로 본 원심을 지지했다.",
+    "legal_rules": [
+     "소득세의 과세대상이 되는 소득이 발생하였다고 하기 위하여는 소득이 현실적으로 실현되었을 것까지는 필요 없으나 소득이 발생할 권리가 그 실현의 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 단지 성립한 것에 불과한 단계로서는 소득의 발생이 있다고 할 수 없다.",
+     "주식매수선택권은 부여 자체만으로는 소득이 발생하지 않고 행사하여 주식을 취득함으로써 시가와 행사가액의 차액 상당 경제적 이익이 확정·현실화되므로 행사 시점에 소득이 발생한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "행사이익을 행사일 시가에서 행사가격을 뺀 차액을 기준환율로 환산하여 산정한 것의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "소득세법 제24조 제2항에 따라 금전 외의 수입은 거래 당시 가액으로 계산하므로 원심의 산정방법은 정당하다.",
+    "legal_rules": [
+     "금전 외의 것을 수입하는 때에는 그 수입금액을 거래 당시의 가액에 의하여 계산한다(소득세법 제24조 제2항)."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "가산세 면제의 정당한 사유 유무",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "국세청이 1986년 이후 근로소득이라는 견해를 밝혀 왔고 다른 납세자들은 스스로 신고하기도 한 사정 등에 비추어, 명시적 규정이 없었다거나 처분이 2001년에야 이루어졌다는 사정만으로 정당한 사유가 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "가산세는 의무위반에 대한 행정상 제재로서 납세자의 고의·과실은 고려되지 않고 법령의 부지·착오는 정당한 사유에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2006두187",
+  "date": "2008-04-24",
+  "file": "대법원_2008-04-24_2006두187.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "귀속불분명 시 대표자 귀속으로 보는 구 법인세법 시행령 제106조 제1항 제1호 단서의 위임범위 일탈 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "구 법인세법 제67조가 위임한 소득처분의 종류와 내용에는 사외유출 익금가산액의 귀속이 불분명한 경우도 포함된다고 보아 위 단서가 무효가 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "소득처분은 이미 특정 과세연도에 귀속된 소득을 사후적으로 확인하는 절차이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상여 소득처분 금액에 대한 귀속자(대표이사)의 근로소득 수입시기 및 종합소득세 납세의무 성립시기",
+    "kind": "timing",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "상여 처분 금액은 근로를 제공한 당해 사업연도가 수입시기이고 귀속 과세기간 종료 시 납세의무가 성립하며, 법인에 변동통지서가 송달되지 않았더라도 귀속자인 원고에게 적법 송달된 이상 종합소득세 부과처분은 정당하다는 원심을 지지했다.",
+    "legal_rules": [
+     "상여로 소득처분된 금액은 소득의 귀속자에 대하여 법인에 대한 소득금액변동통지 송달 여부와 상관없이 근로소득세 과세대상이 되고, 당해 사업연도 중 근로를 제공한 날이 수입시기가 되므로 귀속자의 종합소득세 납세의무는 당해 소득이 귀속된 과세기간이 종료하는 때에 성립한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "원고가 명목상 대표이사에 불과한지(실질 경영 여부)",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "등기부상 대표이사는 실질 운영자로 추정되고 원고가 남편과 함께 회사를 실질적으로 경영하였다고 본 원심 사실인정을 지지했다.",
+    "legal_rules": [
+     "법인등기부상 대표이사로 등재된 자는 실질적으로 회사를 운영한 것으로 추정되므로, 실질적으로 운영하지 않았다는 사실은 이를 주장하는 사람이 입증하여야 한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "인정상여를 원고와 남편에게 1/2씩 안분하여야 한다는 주장",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심에서 주장하지 않은 새로운 사실로서 직권조사사항도 아니어서 적법한 상고이유가 아니라고 했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2006두11576",
+  "date": "2008-09-11",
+  "file": "대법원_2008-09-11_2006두11576.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2000. 12. 29. 법률 제6292호로 개정되기 전의 것)",
+   "law_promulgation_no": "6292"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재해로 비로소 부담하게 된 채무가 재해손실 세액공제의 '상실된 자산'에 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "loss",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "자산 상실 없이 재해로 인하여 비로소 법인이 부담하게 된 채무는 구 법인세법 제58조 제1항의 상실된 자산에 포함되지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "구 법인세법 제58조 제1항의 '상실된 자산'에는 자산의 상실 없이 재해로 비로소 법인이 부담하게 된 채무 등은 포함되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "표준소득률 추계소득금액에 외환차익·외화환산이익을 가산하여 과세표준을 구한 법인세 추계과세의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "표준소득률은 외환차손익·외화환산손익을 모두 반영한 평균소득률이고 법인세법상 과세표준에 외환차익 등을 가산할 근거규정이 없으며 기본통칙은 법규가 아니므로, 이를 가산한 처분은 합리적 추계로 볼 수 없다. 적법하다고 본 원심을 파기했다.",
+    "legal_rules": [
+     "추계조사결정 사유가 있더라도 합리적이고 타당성 있는 방법에 의하여야 하며 그 합리성과 타당성은 과세관청이 주장·증명할 책임이 있다.",
+     "화폐성 외화자산·부채에 대한 외환차손익 및 외화환산손익은 당해연도의 필요경비 또는 총수입금액에 산입된다(구 소득세법 제39조 제4항 등)."
+    ]
+   }
+  ],
+  "quote": "실지조사결정에 의한 과세표준과 세액의 결정이 불가능하여 추계조사결정할 사유가 있는 경우라 하더라도 합리적이고 타당성 있는 방법에 의하여야 하며, 그와 같은 추계방법의 합리성과 타당성에 관하여는 처분의 적법성을 인정받고자 하는 과세관청이 이를 주장·증명할 책임이 있다."
+ },
+ {
+  "case": "2007두337",
+  "date": "2009-04-23",
+  "file": "대법원_2009-04-23_2007두337.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법 시행령(2003. 12. 30. 대통령령 제18173호로 개정되기 전의 것)",
+   "law_promulgation_no": "18173"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건물신축판매업자가 토지 소유권이전등기를 먼저 마친 경우 토지·건물 양도 사업소득 전부를 건물 사용·수익 가능일이 속한 2002년에 귀속시킨 것의 적법 여부",
+    "kind": "timing",
+    "event_date": "2002-12-31",
+    "item": "real_estate",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "모텔 건물을 신축하여 집기·비품과 함께 영업 가능한 상태로 일괄 양도하는 계약이고 토지·건물 일괄 양도가 거래관행에 부합하므로 하나의 거래이다. 토지 대금을 먼저 받고 2001. 12. 31. 토지 이전등기를 마쳤더라도 양도 사업소득 전부는 건물 준공으로 양수인이 일괄 사용·수익할 수 있었던 2002. 3. 30.이 속한 2002년에 귀속된다. 같은 결론의 원심을 지지하고 원고 상고를 기각했다.",
+    "legal_rules": [
+     "권리확정주의는 권리의 확정시기와 소득의 실현시기 사이에 시간적 간격이 있는 경우 소득이 실현된 때가 아닌 권리가 발생한 때를 기준으로 당해연도의 소득을 산정하는 방식으로, 납세자의 자의에 의하여 과세연도의 소득이 좌우되는 것을 방지하는 데 의의가 있다.",
+     "사업자의 상품판매·용역제공 등 각 거래로 인한 소득의 귀속시기는 특별한 사정이 없는 한 하나의 시점으로 정해져야 하고, 하나의 거래인지 2개 이상의 거래인지는 거래의 목적, 상품의 특성, 거래 관행, 당사자의 의사 등을 종합하여 판단한다."
+    ]
+   }
+  ],
+  "quote": "사업자가 상품을 판매하거나 용역을 제공하는 등의 거래를 하는 경우 각각의 거래로 인한 소득의 귀속시기는 특별한 사정이 없는 한 하나의 시점으로 정해져야 하고, 그러한 상품판매 등의 행위가 하나의 거래에 해당하는지 아니면 2개 이상의 거래에 해당하는지는 거래의 목적, 거래되는 상품의 특성, 거래의 관행, 당사자의 의사 등을 종합적으로 고려하여 판단하여야 한다."
+ },
+ {
+  "case": "2009두11874",
+  "date": "2010-01-14",
+  "file": "대법원_2010-01-14_2009두11874.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2006. 12. 30. 법률 제8144호로 개정되기 전의 것)",
+   "law_promulgation_no": "8144"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "미수 임료를 약정 지급일이 속한 2006년 귀속 부동산임대소득으로 과세한 처분의 적법 여부(회수불능 주장)",
+    "kind": "timing",
+    "event_date": "2006-12-31",
+    "item": "rent",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": false,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "2005. 10.부터 매월 25일 임료 지급 약정으로 임료채권이 성숙·확정되어 매월 약정 지급일에 수입이 귀속되고, 임차인이 2007. 9. 30. 폐업했다는 사정만으로 수입시기(2006. 1.~6.)에 실현가능성이 전혀 없게 된 것이 객관적으로 명백하다고 할 수 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "소득세법은 현실적으로 소득이 없더라도 그 원인이 되는 권리가 확정적으로 발생한 때에는 소득이 실현된 것으로 보는 권리확정주의를 채택하고 있다.",
+     "소득의 원인이 되는 채권이 발생된 때라도 그 채권이 채무자의 도산 등으로 회수불능이 되어 장래 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 소득을 과세소득으로 하여 소득세를 부과할 수 없다.",
+     "회수불능 사정은 납세의무자가 주장·입증하여 과세할 소득이 없다는 것을 밝혀야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "점포 취득세·등록세를 필요경비로 공제할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "expense",
+    "perspective": "claimed_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "취득세·등록세는 사업용 자산인 점포의 취득가액에 포함되어 필요경비로 공제될 성질이 아니므로, 귀속연도가 다르다는 원심 이유와 달리 결과적으로 공제 주장 배척은 정당하다.",
+    "legal_rules": [
+     "취득세·등록세는 사업용 자산의 취득가액에 포함되는 것이어서 필요경비로 공제될 성질의 것이 아니다(구 소득세법 제39조 제2항, 구 시행령 제89조 제1항 제1호)."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "임대용 부동산 취득 관련 대출금 지급이자(2006년 지급분)의 필요경비 해당 여부",
+    "kind": "other",
+    "event_date": "2006-12-31",
+    "item": "expense",
+    "perspective": "claimed_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원고가 2006년 지급 대출이자를 필요경비로 공제해야 한다고 주장하며 증빙을 제출했는데 원심이 증거조사 촉구 등 석명권을 행사하지 않고 자료가 없다고 판단한 것은 석명권 불행사·심리미진이라며 파기했다. 대출이 점포 취득자금이라면 2006년 지급이자는 필요경비로 공제되어야 할 여지가 충분하다고 했다.",
+    "legal_rules": [
+     "임대용 부동산 취득 차입금을 다른 차입금으로 상환한 경우나 자기자본으로 취득 후 투하자본 회수를 위해 새로 차입한 경우에도, 초과인출금 상당 부채라는 등 특별한 사정이 없는 한 그 차입금 지급이자는 총수입금액을 얻기 위하여 직접 사용된 부채에 대한 지급이자로서 필요경비에 해당한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "2005년 지출 개발비를 2006년 귀속 총수입금액과 귀속연도가 다르다는 이유만으로 필요경비 공제를 부인할 수 있는지",
+    "kind": "timing",
+    "event_date": "2006-12-31",
+    "item": "expense",
+    "perspective": "claimed_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 모든 비용이 지출한 연도에 귀속한다는 전제에서 개발비를 2006년 필요경비에서 배제했으나, 소득세법 제27조는 기간손익 계산 및 수익·비용 대응 원칙을 규정하고 선급비용은 당해 연도 필요경비에 불산입되므로 모든 비용이 지출연도에 귀속하는 것은 아니다. 개발비의 용도와 지출경위를 심리하여 필요경비 해당 여부를 살펴야 한다고 지적했다.",
+    "legal_rules": [
+     "소득세법 제27조는 기간손익 계산의 원칙 및 수익·비용 대응의 원칙을 아울러 규정하고 있고, 선급비용은 당해 연도의 필요경비에 산입하지 않으므로 모든 비용이 그 지출한 당해 연도에 귀속되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "소득의 원인이 되는 채권이 발생한 경우라 하더라도 그 과세대상이 되는 채권이 채무자의 도산 등으로 인하여 회수불능이 되어 장래 그 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 … 소득세를 부과할 수는 없다. 그런데 이러한 경우에는 납세의무자가 그와 같은 사정을 주장·입증하여 과세할 소득이 없다는 것을 밝혀야 한다."
+ },
+ {
+  "case": "2010두27622",
+  "date": "2011-04-28",
+  "file": "대법원_2011-04-28_2010두27622.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(2003. 7. 30. 법률 제6958호로 개정되기 전의 것)",
+   "law_promulgation_no": "6958"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "세무조사 사전통지 생략의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "사전통지 시 증거인멸 등으로 조사목적을 달성할 수 없는 경우에 해당하여 사전통지 없이 세무조사에 착수·확대한 것이 위법하지 않다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "제1차 합의 이전 용역비 11억 8,000만 원 수령 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": "service",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "처분문서 기재에 의하여 원고가 용역비 일부로 11억 8,000만 원을 지급받았다고 보고 투자손실 공제액이라는 주장을 배척한 원심 사실인정을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "용역 대가로 취득한 상업부지 양도청구권을 7개월 후 5억 원에 전매한 소득의 2003년 귀속 여부",
+    "kind": "timing",
+    "event_date": "2003-12-31",
+    "item": "service",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "양도청구권 취득이 제1차 합의로 문서화되었고 3자 합의로 전매할 수 있을 만큼 실현가능성이 높고 가액의 객관적 평가가 가능했으며 7개월 후 양도대금을 받아 2003년에 납세자금이 확보되었으므로, 사업대행계약 해지와 무관하게 2003년에 소득 5억 원이 귀속되었다는 원심을 지지했다.",
+    "legal_rules": [
+     "권리확정주의는 권리의 확정시기와 소득의 실현시기 사이에 시간적 간격이 있는 경우 소득이 실현된 때가 아닌 권리가 발생한 때를 기준으로 당해연도의 소득을 산정하는 방식으로, 납세자의 자의에 의하여 과세연도의 소득이 좌우되는 것을 방지하는 데 의의가 있다.",
+     "소득세의 과세대상이 되는 소득이 발생하였다고 하기 위하여는 소득이 현실적으로 실현되었을 것까지는 필요 없으나 소득이 발생할 권리가 그 실현의 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 단지 성립한 것에 불과한 단계로서는 소득의 발생이 있다고 할 수 없다.",
+     "소득이 발생할 권리가 성숙·확정되었는지 여부는 일률적으로 말할 수 없고 개개 권리의 성질과 내용 및 법률상·사실상의 여러 사항을 종합적으로 고려하여 결정한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2008두20871",
+  "date": "2011-06-24",
+  "file": "대법원_2011-06-24_2008두20871.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(2009. 12. 31. 법률 제9897호로 개정되기 전의 것)",
+   "law_promulgation_no": "9897"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가집행선고부 승소판결에 기한 강제집행 배당금 중 이자 충당분의 수입시기(배당일이 속한 2004년 vs 판결 확정된 2005년)",
+    "kind": "timing",
+    "event_date": "2004-12-31",
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "원고가 2004. 11. 19. 가집행선고부 승소판결에 기한 강제집행에서 배당받은 금액 중 이자 충당분 406,992,900원은 배당일에 원고 소유로 귀속되어 임의 처분할 수 있고, 상소심에서 판결이 취소되어도 부당이득반환의무만 생기며 경정청구로 구제받을 수 있으므로, 시행령 제45조 제9의2호 단서에 따라 배당일이 속한 2004년이 수입시기라는 원심을 지지하고 2005년 귀속을 주장한 원고 상고를 기각했다.",
+    "legal_rules": [
+     "비영업대금의 이익의 수입시기는 약정에 의한 이자지급일로 하되, 이자지급일 약정이 없거나 약정일 전에 이자를 지급받는 경우 등에는 그 이자지급일로 한다(구 소득세법 시행령 제45조 제9의2호).",
+     "이자소득의 귀속시기는 이자소득에 대한 관리·지배와 객관화 정도, 납세자금의 확보시기 등을 함께 고려하여 실현가능성이 상당히 높은 정도로 성숙·확정되었는지를 기준으로 판단한다.",
+     "가집행선고부 판결에 의한 배당금에 과세된 후 상소심에서 판결이 취소되어 배당금을 반환하게 되더라도 국세기본법 제45조의2 제2항의 경정청구로 구제받을 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "배당금을 별도의 구상금 채권 변제에 충당할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "배당금은 대여원리금의 변제금으로 받은 것이어서 별도 구상금 채권의 변제에 충당할 수 없다는 원심을 수긍했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "이자소득의 수입시기는 대여원리금 청구소송이 확정되어 배당금이 甲에게 확정적으로 귀속된 2005년도가 아니라 배당금을 받은 날이 속하는 2004년도라고 본 원심판단을 수긍한 사례."
+ },
+ {
+  "case": "2009두13160",
+  "date": "2011-09-08",
+  "file": "대법원_2011-09-08_2009두13160.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2006. 12. 30. 법률 제8144호로 개정되기 전의 것)",
+   "law_promulgation_no": "8144"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "약정 변제기일(2004. 10. 18.)에 이자 10억 원을 수입한 것으로 보아 2004년 귀속 이자소득으로 과세한 처분의 적법 여부(채무자 부도로 회수불능 여부)",
+    "kind": "timing",
+    "event_date": "2004-12-31",
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": true,
+    "holding": "unlawful",
+    "holding_reason": "later_event",
+    "holding_note": "비영업대금 이자는 약정 지급일 도래 시 확정되는 것이 원칙이나, 처분 전에 채무자 도산 등으로 회수불능이 객관적으로 명백하면 과세대상이 아니다. 채무자 알디에스 부도 후 흡수합병한 피에스타도 변제 자력이 없었던 사정 등에 비추어 처분 당시(2005. 11. 1.) 대여원리금 채권은 회수불능이 객관적으로 명백하다고 볼 여지가 많은데도 처분을 적법하다고 본 원심을 법리오해·심리미진으로 파기했다(환송심 심리를 전제로 한 위법 방향).",
+    "legal_rules": [
+     "비영업대금의 이익의 수입시기는 약정에 의한 이자지급일로 하되, 이자지급일 약정이 없거나 약정일 전에 이자를 지급받는 경우 등에는 그 이자지급일로 한다(구 소득세법 시행령 제45조 제9의2호).",
+     "비영업대금이 과세표준 확정신고 또는 결정·경정 전에 회수할 수 없는 채권에 해당하면 회수한 금액에서 원금을 먼저 차감하여 총수입금액을 계산하고, 회수액이 원금에 미달하면 총수입금액은 없는 것으로 한다(구 소득세법 시행령 제51조 제7항).",
+     "지급약정일이 도래하였더라도 이자채권이 회수불능이 되어 실현 가능성이 없게 된 것이 객관적으로 명백하다는 특별한 사정의 주장·입증책임은 납세자에게 있고, 회수불능 여부는 거래내용, 그 후의 정황, 채무자의 자산상황·지급능력 등을 종합하여 사회통념에 따라 객관적으로 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010두22597",
+  "date": "2012-05-09",
+  "file": "대법원_2012-05-09_2010두22597.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2010. 12. 27. 법률 제10408호로 개정되기 전의 것)",
+   "law_promulgation_no": "10408"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가처분으로 공탁된 수용보상금에 관한 양도소득의 귀속시기(공탁일 2004. 12. 2. vs 공탁금출급청구권 분쟁 판결 확정일 2010. 5. 13.)와 가산세 부과의 적법 여부",
+    "kind": "timing",
+    "event_date": "2004-12-31",
+    "item": "real_estate",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "하위 종중의 가처분으로 사업시행자가 수용보상금을 공탁한 것은 과실 없이 보상금을 받을 자를 알 수 없어 한 공탁이고, 원고는 분쟁 판결 확정 전에는 공탁금 권리자로 인정받을 수 없었으므로 양도소득은 판결 확정일(2010. 5. 13.)에 비로소 성숙·확정되었다. 공탁일을 양도시기로 보아 2005. 5. 확정신고·납부의무 불이행을 이유로 한 가산세 처분을 적법하다고 본 원심을 파기했다(statutory_timing은 과세관청이 공탁일=대금청산일로 본 것을 기준으로 기재).",
+    "legal_rules": [
+     "구 소득세법 제98조 및 시행령 제162조 제1항의 양도시기를 양도소득 귀속시기에 대한 예외 없는 일반원칙으로 단정해서는 안 되고, 양도소득에 대한 관리·지배와 객관화 정도, 납세자금의 확보시기 등을 함께 고려하여 실현 가능성이 상당히 높은 정도로 성숙·확정되었는지를 기준으로 귀속시기를 판단한다.",
+     "총수입금액의 귀속연도는 총수입금액이 확정된 날이 속하는 과세기간으로 하며(구 소득세법 제39조 제1항), 이는 양도소득세에 준용된다."
+    ]
+   }
+  ],
+  "quote": "구 소득세법 … 제98조 및 구 소득세법 시행령 … 제162조 제1항에서 정하고 있는 양도시기를 양도소득의 귀속시기에 대한 예외 없는 일반원칙으로 단정하여서는 아니 되고, 구체적 사안에 있어 양도소득에 대한 관리, 지배와 양도소득의 객관화 정도, 납세자금의 확보시기 등까지 함께 고려하여 … 그 실현 가능성이 상당히 높은 정도로 성숙·확정되었는지를 기준으로 하여 귀속시기를 합리적으로 판단함이 타당하다."
+ },
+ {
+  "case": "2010두9433",
+  "date": "2012-06-28",
+  "file": "대법원_2012-06-28_2010두9433.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2009. 12. 31. 법률 제9897호로 개정되기 전의 것)",
+   "law_promulgation_no": "9897"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2004년에 공제·수령한 선이자를 2004년 귀속 이자소득으로 과세한 처분의 적법 여부(2005년 채무자 부도로 회수액이 원금에 미달하는 경우)",
+    "kind": "timing",
+    "event_date": "2004-12-31",
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": true,
+    "holding": "unlawful",
+    "holding_reason": "later_event",
+    "holding_note": "원심은 선이자 공제일(2004. 12. 13., 12. 23.)이 약정 및 실제 이자지급일이고 이미 실현된 이자소득은 이후 회수불능사유로 영향받지 않는다고 보았다. 대법원은 시행령 제51조 제7항이 결정·경정 전에 회수불능사유가 발생하여 회수액이 원금에 미달하면 그 전 과세연도에 실제 회수한 이자소득도 과세대상이 아니라는 취지라고 보아, 원고가 2005. 8.까지 원금에도 못 미치는 금액만 변제받고 채무자가 부도난 이 사건에서 선이자가 과세대상이 아닐 여지가 있는데도 심리하지 않은 원심을 파기했다(위법 방향).",
+    "legal_rules": [
+     "비영업대금의 이익의 수입시기는 약정에 의한 이자지급일로 하되, 이자지급일 약정이 없거나 약정일 전에 이자를 지급받는 경우 등에는 그 이자지급일로 한다(구 소득세법 시행령 제45조 제9의2호).",
+     "비영업대금의 이자소득에 대한 과세표준확정신고 또는 결정·경정 전에 원리금 채권을 회수할 수 없는 사유가 발생하여 그때까지 회수한 금액이 원금에 미달하는 때에는 회수불능사유 발생 전의 과세연도에 실제로 회수한 이자소득이 있더라도 이자소득세의 과세대상이 될 수 없다.",
+     "소득세법상 이자소득의 발생 여부는 그 원천이 되는 원금채권의 회수 가능성 여부를 떠나서는 논하기 어렵다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두27954",
+  "date": "2013-04-26",
+  "file": "대법원_2013-04-26_2012두27954.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "행정소송에서 피고 경정 및 청구취지 변경(소득세경정청구거부처분 취소로의 변경) 허용 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "법인에 대한 소득금액변동통지 취소청구와 다른 처분청의 소득세경정청구거부처분 취소청구는 청구의 기초에 변경이 있어 소 변경을 불허한 원심을 지지했다.",
+    "legal_rules": [
+     "행정소송의 원고는 민사소송법 제262조에 따라 청구의 기초에 변경이 없는 한도에서 청구취지 또는 원인을 변경할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "소득처분에 따른 소득 귀속자가 법인에 대한 소득금액변동통지의 취소를 구할 법률상 이익이 있는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "귀속자의 원천납세의무는 법인에 대한 소득금액변동통지와 무관하게 소득세법 제39조 제1항, 시행령 제49조 제1항 제3호 등에 따라 소득이 귀속된 과세기간 종료 시에 성립하고 별도 불복 기회가 보장되므로, 귀속자는 법인에 대한 변동통지의 취소를 구할 법률상 이익이 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "소득처분에 따른 소득 귀속자의 원천납세의무는 법인에 대한 소득금액변동통지와 상관없이 당해 소득이 귀속된 과세기간의 종료시에 성립한다.",
+     "소득처분에 따른 소득의 귀속자는 법인에 대한 소득금액변동통지의 취소를 구할 법률상 이익이 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두29172",
+  "date": "2013-05-24",
+  "file": "대법원_2013-05-24_2012두29172.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2009. 12. 31. 법률 제9897호로 개정되기 전의 것)",
+   "law_promulgation_no": "9897"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양돈업 폐업보상금 수입을 지급받은 2008년에 귀속시킨 처분의 적법 여부(폐업시점 2009년 또는 축산영업금지의무 종료 2010년 귀속 주장)",
+    "kind": "timing",
+    "event_date": "2008-12-31",
+    "item": "loss",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": true,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "원고가 2008. 9. 10. 보상합의를 하고 2008년에 폐업보상금을 지급받았으며 2년 내 축산영업 시 환불한다는 이행각서를 썼더라도, 소득에 대한 관리·지배와 객관화 정도, 납세자금 확보시기 및 후발적 경정청구제도를 고려하면 수입금액이 확정되어 지급받은 2008년이 귀속시기라는 원심을 지지했다(이 쟁점에 관한 상고는 배척).",
+    "legal_rules": [
+     "거주자의 각 연도의 총수입금액과 필요경비의 귀속연도는 총수입금액과 필요경비가 확정된 날이 속하는 연도로 한다(구 소득세법 제39조 제1항).",
+     "소득세법상 수입의 귀속시기는 소득에 대한 관리·지배와 객관화 정도, 납세자금의 확보시기 등을 함께 고려하여 실현가능성이 상당히 높은 정도로 성숙·확정되었는지를 기준으로 판단하며, 국세기본법 제45조의2 제2항의 후발적 경정청구제도도 고려된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "축산 농민이 받은 폐업보상금이 비과세 농가부업소득에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "item": "loss",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "농민의 축산 소득은 전업·부업을 묻지 않고 시행령 제9조 제1항 범위 내에서 비과세이고, 사업장 수용으로 받는 휴·폐업보상금은 축산 사업소득이므로 그 범위 내에서 비과세 농가부업소득이다. 농가부업소득에 해당하지 않는다고 본 원심을 법리오해·심리미진으로 파기했다.",
+    "legal_rules": [
+     "농민이 영위하는 축산에서 발생한 소득은 전업이든 부업이든 구 소득세법 시행령 제9조 제1항 각 호가 정한 범위 내에서는 비과세소득으로 취급한다.",
+     "사업장 수용으로 받는 휴·폐업보상금은 그 사업의 태양에 따른 사업소득이다."
+    ]
+   }
+  ],
+  "quote": "위 보상금 수입의 귀속시기는 그 수입금액이 확정되어 지급받은 날이 속하는 2008년도라고 판단하면서 보상금 수입의 귀속시기를 폐업시점인 2009년 또는 축산영업금지의무 종료일인 2010년으로 보아야 한다는 甲의 주장을 배척한 원심판결을 정당하다고 한 사례."
+ },
+ {
+  "case": "2013두6718",
+  "date": "2013-09-13",
+  "file": "대법원_2013-09-13_2013두6718.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2009. 12. 31. 법률 제9897호로 개정되기 전의 것)",
+   "law_promulgation_no": "9897"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대여 시 수수료 명목으로 받은 4,250만 원이 이자수입인지",
+    "kind": "other",
+    "event_date": null,
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고가 대여하면서 수수료 명목으로 받은 금액이 이자수입이라는 원심 사실인정을 다투는 것은 적법한 상고이유가 아니라고 했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "2005~2007년 수령 이자 및 원금전환 약정 이자를 각 연도 이자소득으로 과세한 처분의 적법 여부(처분 당시 대여원리금 회수불능 여부와 판단 시점)",
+    "kind": "timing",
+    "event_date": null,
+    "item": "interest",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": true,
+    "holding": "unlawful",
+    "holding_reason": "later_event",
+    "holding_note": "원심은 회수불능 여부를 이자 수입시기 기준으로 판단해야 하고 이미 실현된 이자소득은 이후 회수불능사유로 영향받지 않는다고 보았다. 대법원은 회수불능 여부는 과세표준확정신고 또는 결정·경정 시점을 기준으로 판단하며, 처분 당시(2009. 3. 19.) 채무자의 자력이 없어 전부 회수불능이 객관적으로 명백하다고 볼 여지가 많고 그때까지 회수한 이자 합계가 원금 15억 원에 미달하므로 2005~2007년 이자소득 총수입금액은 없는 것으로 보아야 한다며 원심을 파기했다.",
+    "legal_rules": [
+     "비영업대금의 이익의 수입시기는 약정에 의한 이자지급일로 하되, 이자지급일 약정이 없거나 약정일 전에 이자를 지급받는 경우 등에는 그 이자지급일로 한다(구 소득세법 시행령 제45조 제9의2호).",
+     "비영업대금의 이자소득에 대한 과세표준확정신고 또는 결정·경정 전에 회수불능사유가 발생하여 그때까지 회수한 금액이 원금에 미달하는 때에는 회수불능사유 발생 전의 과세연도에 실제 회수한 이자소득도 과세대상이 될 수 없다.",
+     "대여원리금 채권의 회수불능사유 발생 여부는 이자를 수입한 때가 아니라 과세표준확정신고 또는 결정·경정이 있은 때를 기준으로 판단하고, 구체적 거래내용, 그 후의 정황, 채무자의 자산상황·지급능력 등을 종합하여 사회통념에 따라 객관적으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "비영업대금의 이자소득에 대한 과세표준확정신고 또는 과세표준과 세액의 결정·경정 전에 대여원리금 채권을 회수할 수 없는 일정한 사유가 발생하여 그때까지 회수한 금액이 원금에 미달하는 때에는 그와 같은 회수불능사유가 발생하기 전의 과세연도에 실제로 회수한 이자소득이 있다고 하더라도 이는 이자소득세의 과세대상이 될 수 없고, 대여원리금 채권의 전부 또는 일부를 회수할 수 없는 사유가 발생하였는지는 … 과세표준확정신고 또는 과세표준과 세액의 결정·경정이 있은 때를 기준으로 판단하여야 하며"
+ },
+ {
+  "case": "2011두14227",
+  "date": "2014-07-24",
+  "file": "대법원_2014-07-24_2011두14227.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2009. 12. 31. 법률 제9897호로 개정되기 전의 것)",
+   "law_promulgation_no": "9897"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재조사결정 후 재심판청구를 거쳐 제기한 종합소득세 부과처분 취소청구의 제소기간 준수 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "재조사결정에 따른 제소기간은 후속 처분(재조사결과) 통지일부터 기산되고 임의로 거친 재심판청구는 제소기간 진행을 방해하지 않으므로 취소청구 부분은 제소기간 경과로 부적법하다고 직권 판단하여 이 부분을 파기자판(소 각하)했다.",
+    "legal_rules": [
+     "재조사결정에 따른 심사·심판청구기간이나 제소기간은 후속 처분의 통지를 받은 날부터 기산된다.",
+     "국세기본법에 따른 불복절차를 거친 재결에 대하여는 다시 심판청구 등을 할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "이의신청 인용으로 직권취소한 2002년 귀속 종합소득세(인정상여) 부과처분을 특별한 사유 없이 되풀이한 처분의 효력",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원고가 실질적 대표자가 아니라는 이의신청 사유를 옳다고 인정하여 당초 부과처분을 직권취소하고도 특별한 사유 없이 동일 사유로 다시 부과한 것은 위법하고 하자가 중대·명백하여 무효일 여지가 있는데, 번복 사유를 심리하지 않은 원심을 파기환송했다(무효확인청구 부분).",
+    "legal_rules": [
+     "과세관청이 이의신청 사유가 옳다고 인정하여 과세처분을 직권취소하였음에도 특별한 사유 없이 이를 번복하고 종전 처분을 되풀이한 과세처분은 위법하다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "소득 귀속자에 대한 소득금액변동통지(구 시행령 제192조 제1항 단서)가 항고소송 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "귀속자의 원천납세의무는 변동통지 송달과 무관하게 소득이 귀속된 과세기간 종료 시 성립하고 부과처분 취소소송이나 경정청구로 다툴 수 있으므로 귀속자에 대한 변동통지는 행정처분이 아니라는 원심을 지지했다(피고 전주세무서장에 대한 상고 기각).",
+    "legal_rules": [
+     "소득처분에 따른 소득 귀속자의 원천납세의무는 소득금액변동통지 송달 여부와 상관없이 그 소득이 귀속된 과세기간이 종료하는 때에 성립한다.",
+     "구 소득세법 시행령 제192조 제1항 단서에 따른 소득 귀속자에 대한 소득금액변동통지는 항고소송의 대상이 되는 행정처분이 아니다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 과세처분에 대한 이의신청절차에서 납세자의 이의신청 사유가 옳다고 인정하여 과세처분을 직권으로 취소하였음에도, 특별한 사유 없이 이를 번복하고 종전 처분을 되풀이하여서 한 과세처분은 위법하다."
+ },
+ {
+  "case": "2010두1385",
+  "date": "2015-09-10",
+  "file": "대법원_2015-09-10_2010두1385.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(2000. 12. 29. 법률 제6292호로 개정되기 전의 것)",
+   "law_promulgation_no": "6292"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가장 중간거래가 개입된 주식 양도에서 증권거래세 납세의무자와 과세표준",
+    "kind": "other",
+    "event_date": null,
+    "item": "real_estate",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "2단계 매매계약은 가장행위이고 실질은 원고와 최종 양수인 사이의 직접 거래이므로 원고가 실지 약정 양도가액 173억 원을 과세표준으로 증권거래세 납세의무를 부담한다는 원심을 지지했다.",
+    "legal_rules": [
+     "증권거래세 산정의 기초가 되는 주권의 양도가액은 거래 당시 그 대가로 실지 약정된 금액이다.",
+     "중간 거래가 가장행위에 불과하고 실제로는 양도인과 최종 양수인 사이에 하나의 양도거래만 있다면 실질과세 원칙상 양도거래의 효과는 모두 양도인에게 귀속된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "대리인의 부정한 행위로 인한 10년 부과제척기간 적용 여부",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "민법 제116조를 근거로 한 원심 이유는 잘못이나, 부정한 행위에는 납세의무자의 대리인·이행보조자의 부정행위도 포함되므로 10년 제척기간을 적용한 결론은 정당하다.",
+    "legal_rules": [
+     "구 국세기본법 제26조의2 제1항 제1호의 '부정한 행위'에는 특별한 사정이 없는 한 납세의무자의 대리인이나 이행보조자 등의 부정한 행위도 포함된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "가산세를 면할 정당한 사유 유무",
+    "kind": "other",
+    "event_date": null,
+    "item": null,
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고 주장 사정만으로는 가산세를 면할 정당한 사유가 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "의무 이행을 기대하는 것이 무리인 사정 등 정당한 사유가 있는 경우에는 가산세를 부과할 수 없다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "대리인이 횡령한 양도대금 차액 32억 5,000만 원을 1999년 귀속 양도소득으로 과세한 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": "1999-12-31",
+    "item": "real_estate",
+    "perspective": "authority_year",
+    "rights_fixed": false,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": false,
+    "holding": "unlawful",
+    "holding_reason": "not_fixed",
+    "holding_note": "대리인이 양도대금을 수령하면 원칙적으로 본인의 양도소득이 실현되지만, 대리인이 원고를 속여 차액을 횡령하고 미국으로 도피하는 등 손해배상채권이 회수불능이 되어 실현가능성이 전혀 없게 된 것이 객관적으로 명백하므로 차액은 원고의 과세소득으로 실현되었다고 할 수 없다. 대금수령 효과가 본인에게 귀속된다는 이유만으로 적법하다고 본 원심의 양도소득세 부분을 파기했다.",
+    "legal_rules": [
+     "권리확정주의에서 '확정'의 개념은 예외 없는 일반원칙으로 단정할 것이 아니고, 소득에 대한 관리·지배와 발생소득의 객관화 정도, 납세자금의 확보시기 등까지 함께 고려하여 소득의 실현 가능성이 상당히 높은 정도로 성숙·확정되었는지를 기준으로 귀속시기를 판단하여야 한다.",
+     "대리인이 양도대금을 지급받으면 대금수령의 법률적 효과는 본인에게 귀속되고 특별한 사정이 없는 한 본인의 양도소득은 실현되었다고 본다.",
+     "대리인이 본인을 속여 양도대금 일부를 횡령하고 본인의 손해배상채권이 회수불능이 되어 장래 소득 실현 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 소득에 대해 본인에게 양도소득세를 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "만약 대리인이 위임의 취지에 반하여 자산을 저가에 양도한 것처럼 본인을 속여 양도대금의 일부를 횡령하고, 나아가 본인의 대리인에 대한 횡령금액 상당의 손해배상채권이 … 회수불능이 되어 장래 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로 명백한 때에는 그 소득을 과세소득으로 하여 본인에게 양도소득세를 부과할 수 없다."
+ },
+ {
+  "case": "2017두56575",
+  "date": "2018-09-13",
+  "file": "대법원_2018-09-13_2017두56575.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(2016. 12. 20. 법률 제14389호로 개정되기 전의 것)",
+   "law_promulgation_no": "14389"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이사로서 받은 성공보상금(쟁점금액 8억 4,000만 원)이 근로소득인지",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고가 이사로서 직무를 수행하고 그 직무범위 실적과 관련하여 받은 금액이므로 근로와 대가관계에 있거나 밀접히 관련된 급여로서 근로소득이라고 보았다.",
+    "legal_rules": [
+     "근로소득은 지급형태나 명칭을 불문하고 근로의 제공과 대가관계에 있는 일체의 경제적 이익을 포함하고, 근로를 전제로 그와 밀접히 관련되어 근로조건의 내용을 이루는 급여도 포함한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "소송 끝에 2012년 조정으로 수령한 성공보상금의 귀속시기(2012년 vs 약정 체결 2007년) — 2007년 귀속을 이유로 한 경정청구 거부처분의 적법 여부",
+    "kind": "timing",
+    "event_date": "2012-12-31",
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": false,
+    "holding": "lawful",
+    "holding_reason": "fixed",
+    "holding_note": "2007. 10. 8. 약정 당시 회사 재정이 넉넉하지 않았고 이후 지급의무 전반에 관하여 명백히 부당하다고 할 수 없는 민사소송이 벌어져 2012. 4. 20. 조정으로 확정되었으므로, 약정만으로는 소득 실현가능성이 성숙·확정되었다고 보기 어렵고 2012년에 권리가 확정되었다. 원심 이유 설시에 미흡한 점이 있으나 2012년 귀속을 전제로 경정청구를 거부한 처분이 적법하다는 결론을 지지했다.",
+    "legal_rules": [
+     "소득세의 과세대상이 되는 소득이 발생하였다고 하기 위하여는 소득이 현실적으로 실현되었을 것까지는 필요 없으나 소득이 발생할 권리가 그 실현의 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 단지 성립한 것에 불과한 단계로서는 소득의 발생이 있다고 할 수 없다.",
+     "소득이 발생할 권리가 성숙·확정되었는지 여부는 개개 권리의 성질이나 내용 및 법률상·사실상의 여러 사항을 종합적으로 고려하여 결정한다.",
+     "소득의 지급자와 수급자 사이에 채권의 존부 및 범위에 관하여 다툼이 있어 소송으로 나아간 경우 그 분쟁이 명백히 부당하다고 할 수 없다면 판결이 확정된 때에 그 권리가 확정된다."
+    ]
+   }
+  ],
+  "quote": "소득의 지급자와 수급자 사이에 채권의 존부 및 범위에 관하여 다툼이 있어 소송으로 나아간 경우에 그와 같은 분쟁이 경위 및 사안의 성질 등에 비추어 명백히 부당하다고 할 수 없는 경우라면 소득이 발생할 권리가 확정되었다고 할 수 없고, 판결이 확정된 때 권리가 확정된다고 보아야 한다."
+ },
+ {
+  "case": "2016두49525",
+  "date": "2019-06-27",
+  "file": "대법원_2019-06-27_2016두49525.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사의 자기주식 매수가 자산거래(주식 양도)인지 자본거래(주식소각·자본환급)인지",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "토지 매각대금으로 전체 주식의 49.8%를 취득하고 처분 노력 없이 1년 3개월 후 소각한 경위 등에 비추어 주식소각에 의한 자본감소절차의 일환이라는 원심을 지지했다.",
+    "legal_rules": [
+     "주식 매도가 자산거래인지 자본거래인지는 실질과세 원칙상 계약서 형식에만 의존하지 않고 당사자의 의사, 계약체결 경위, 대금 결정방법, 거래 경과 등 거래 전체 과정을 실질적으로 파악하여 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "주식소각에 따른 의제배당소득의 수입시기를 소각결정일(2012. 4. 5.)이 속한 2012년으로 보고 원천징수 고지 및 선지급 주식대금 인정이자 익금산입한 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": "2012-12-31",
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": true,
+    "statutory_timing": true,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "의제배당소득은 일반 주식 양도소득과 달리 소득세법 시행령 제46조 제4호에 따라 주식 소각 결정일에 수입시기가 도래하므로 2012. 4. 5.이 양도주주들의 배당소득 수입시기이고, 그 이전(2011. 1. 12.) 지급된 주식대금은 업무무관가지급금에 불과하다는 원심을 지지했다.",
+    "legal_rules": [
+     "주식의 소각 또는 자본의 감소로 인한 의제배당소득의 수입시기는 주식의 소각, 자본의 감소 등을 결정한 날이다(소득세법 제39조 제6항, 시행령 제46조 제4호)."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "주식 양도일에 특수관계가 해소되었는지(인정이자 익금산입)",
+    "kind": "other",
+    "event_date": null,
+    "item": "other",
+    "perspective": "authority_year",
+    "rights_fixed": null,
+    "statutory_timing": null,
+    "accounting_ok": null,
+    "later_event": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상고심에서 처음 내세운 새로운 주장이어서 적법한 상고이유가 아니고, 기록상으로도 원심에 인정이자 익금산입에 관한 법리오해가 없다고 했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "의제배당소득은 일반적인 주식 양도소득과는 달리 소득세법 시행령 제46조 제4호에서 정한 주식의 소각 등 결정일에 수입시기가 도래하는바, 甲 회사가 주식의 소각을 결정한 날이 乙 등의 배당소득 수입시기로서 소득의 실현시기가 되므로"
+ }
+]
