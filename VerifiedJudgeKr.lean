@@ -159,3 +159,6 @@ import VerifiedJudgeKr.Civil.LeaseLaws
 import VerifiedJudgeKr.Civil.LeaseCalibration
 import VerifiedJudgeKr.Civil.LeaseValidation
 import VerifiedJudgeKr.Civil.LeaseHoldout
+import VerifiedJudgeKr.Crim.DrunkDriving
+import VerifiedJudgeKr.Crim.DrunkDrivingLaws
+import VerifiedJudgeKr.Crim.DrunkDrivingCalibration
