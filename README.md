@@ -44,6 +44,7 @@
 | 손익 귀속시기 | 법인세법 §40·§43, 구 §17 | 30/35 (28) | 15/18 (17) | 33/35 (literal 32) | [docs/cit40](docs/cit40/README.md) |
 | 실질과세 | 국세기본법 §14 | 24/29 (24) | 43/50 (42) | 38/46 | [docs/nts14](docs/nts14/README.md) |
 | 증여세 과세대상(열거→포괄) | 상증세법 §2·§4 | 12/13 (11) | 31/42 (31) | 9/10 (literal 8) | [docs/gift2](docs/gift2/README.md) |
+| 양도소득 과세대상 자산 | 소득세법 §94, 구 §23 | 14/15 (13) | 2/2 (2) | 1/1 | [docs/pit94](docs/pit94/README.md) |
 | 명예훼손·모욕 | 형법 §307~§312, 정보통신망법 §70 | 102/102 (86) | 59/63 (50) | | [docs/defamation](docs/defamation/README.md) |
 | 저작권 침해 | 저작권법 §2, §35의3·§35의5, §136 등 | 127/127 (122) | 78/88 (78) | | [docs/copyright](docs/copyright/README.md) |
 
