@@ -1,0 +1,3 @@
+# literal가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+92도2089-1 # 기대 unlawful; date := 19930713, kind := .severance, employer := some true, retired := some true, unpaid  — 보전관리인인 피고인은 체불 없이 갱생에 노력했으나 대표이사 구속, 정리절차개시신청 기각 등으로 경영이 악화되고 단기간에 많은 종업원이 퇴직하여 1991년부터 퇴직금을 지급할 수 없게 되었다. 원심이
+94도1477-3 # 기대 undetermined; date := 19951110, kind := .severance, employer := some true, retired := some true, unpaid  — 원심은 자금집행계획서에 퇴직금이 계상되었으나 집행하지 않았고 기일연장 합의도 없었다는 이유로 책임조각 주장을 배척했다. 대법원은 계획서 계상만으로 자금 마련이 가능했다고 단정할 수 없고, 불가피한 

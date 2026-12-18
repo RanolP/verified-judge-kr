@@ -1,0 +1,101 @@
+[
+ {
+  "case": "2014두12529",
+  "date": "2015-03-12",
+  "file": "대법원_2015-03-12_2014두12529.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인이 취득한 골프장 부지 내 콘도미니엄이 취득세 중과 대상 별장인지",
+    "kind": "luxury",
+    "event_date": "2009-06-18",
+    "tax": "acquisition",
+    "category": "villa",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": false,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "골프장 부지 내 위치, 분양가 1,903,910,677원, 관리비, 대표자 주거지와의 거리, 전기·수도료 납부현황 등에 비추어 업무협의 장소로 쓰였더라도 주된 용도가 아니고 임직원의 휴양·위락용 별장에 해당한다고 보았다. 이유 설시가 다소 미흡하나 별장으로 본 원심 결론을 지지하여 상고기각. 분양가는 시가표준액이 아니므로 value는 null.",
+    "legal_rules": [
+     "취득세 중과 대상 별장은 공부상 용도에 불구하고 주거용으로 공할 수 있는 건축물로서 사용주체가 상시 주거용에 사용하지 아니하고 휴양·피서·위락 등에 사용하는 것을 말한다.",
+     "별장 해당 여부는 취득 목적·경위, 위치, 주거지와의 거리, 본래 용도와 휴양시설 구비, 규모·가액·사치성·관리형태, 소유자와 이용자 관계, 이용자 범위와 목적·형태, 상시 주거 주택 소유 여부 등을 종합하여 객관적·합리적으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "취득세 중과세 대상인 별장은 공부상의 용도에 불구하고 주거용으로 공할 수 있도록 된 건축물로서 그 소유자나 임차인 등 그 사용주체가 상시 주거용에 사용하지 아니하고 휴양·피서·위락 등의 용도에 사용하는 것을 말하고, 여기에 해당하는지는 … 구체적 사정을 종합적으로 고려하여 객관적·합리적으로 판단하여야 한다."
+ },
+ {
+  "case": "2017두56681",
+  "date": "2017-11-29",
+  "file": "대법원_2017-11-29_2017두56681.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2016. 12. 27. 법률 제14475호로 개정되기 전의 것)",
+   "law_promulgation_no": "14475"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경매로 취득한 무도유흥주점(고급오락장) 부동산에 대해 유치권자의 인도거부로 30일 내 용도변경공사를 착공하지 못한 경우 취득세 중과 가부",
+    "kind": "luxury",
+    "event_date": "2016-04-19",
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": true,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "change_of_use",
+    "holding_note": "원고는 스포츠센터로 쓰려고 취득 후 도급계약·선금지급·용도변경신고를 했으나 유치권자의 인도거부로 30일 내 착공하지 못했고, 장애 해소 즉시 착공하려 했으므로 취득세 중과세율을 적용할 수 없는 정당한 사유가 있다. 중과 대상이라 본 원심을 법리오해로 파기환송.",
+    "legal_rules": [
+     "고급오락장 취득자가 취득 후 바로 다른 용도로 이용하려 하였으나 책임질 수 없는 장애로 30일 이내에 용도변경공사를 착공하지 못하였고 장애 해소 즉시 착공하려는 의사가 명백하면 취득세 중과세율을 적용할 수 없는 정당한 사유가 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 부동산에 대한 재산세 과세기준일(2016. 6. 1.) 현재 고급오락장 재산세 중과 가부",
+    "kind": "luxury",
+    "event_date": "2016-06-01",
+    "tax": "property",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": true,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "change_of_use",
+    "holding_note": "취득세 중과를 막는 장애가 취득 시점에 연이은 재산세 과세기준일까지 계속되었고 장애가 없었다면 과세기준일에 용도변경공사가 이루어졌을 것으로 보이는 특별한 사정이 있어 재산세 중과세율도 적용할 수 없다. 원심 파기.",
+    "legal_rules": [
+     "취득세 중과세율을 적용할 수 없는 장애가 재산세 과세기준일까지 계속되었고 장애가 없었다면 과세기준일에 용도변경공사가 이루어졌을 것으로 보이는 특별한 사정이 있으면 고급오락장 재산세 중과세율도 적용할 수 없다."
+    ]
+   }
+  ],
+  "quote": "고급오락장 취득 전후의 객관적 사정에 비추어 취득자가 취득 후 바로 고급오락장이 아닌 다른 용도로 이용하고자 하였으나 책임질 수 없는 장애로 인하여 취득 후 30일 이내에 용도변경공사를 착공하지 못하였고, 그러한 장애가 해소되는 즉시 용도변경공사를 착공하려는 의사가 명백한 경우라면, 취득세 중과세율을 적용할 수 없는 정당한 사유가 있다고 보아야 한다."
+ }
+]

@@ -1,0 +1,4 @@
+# calibrated가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+2023도188-1 # 기대 lawful; date := 20210528, kind := .severance, employer := some true, retired := some true, unpaid  — 피고인은 퇴직일인 2021. 5. 28. 근로자와 퇴직금 일부는 2021. 6. 16.까지, 나머지는 그 이후 지급하기로 합의하였으나 2021. 6. 16.까지 전혀 지급하지 않았다. 원심은 연장 
+2023도5476-1 # 기대 undetermined; date := 20241212, kind := .wage, employee := some true, employer := some true — 원심은 2017년·2018년 각 연도 동안 학원이 계속하여 5명 이상 사용 사업장이라고 인정하기 어려워 연차휴가 미사용수당 청구권이 성립하지 않는다며 무죄로 판단하였다. 대법원은 강사별 근로 개시일
+2024도14708-1 # 기대 undetermined; date := 20211231, kind := .severance, employee := some true, employer := some true, retire — 원심은 용역계약 성격, 근로계약서·취업규칙 부재, 용역대금 안분 지급, 겸업 등을 들어 근로자성을 부정하고 무죄로 판단하였다. 대법원은 피고인이 업무 배정의 최종 결정권을 갖고 출퇴근·근무장소를 지

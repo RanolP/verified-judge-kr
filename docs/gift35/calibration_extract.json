@@ -1,0 +1,910 @@
+[
+ {
+  "case": "99두967",
+  "date": "2000-02-08",
+  "file": "대법원_2000-02-08_99두967.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1993. 12. 31. 법률 제4662호로 개정되기 전의 것)",
+   "law_promulgation_no": "4662"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "교환계약이 아닌 학교법인과의 매매계약으로 토지를 취득하였는지(사실인정)",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 토지·건물을 동국산업과의 교환계약이 아니라 해성학원과의 1992. 2. 26. 매매계약으로 취득하였다는 원심 사실인정을 수긍했다. 교환계약서를 이유 없이 배척한 잘못은 있으나 판결 결과에 영향이 없다고 보았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "학교법인에 출연했던 토지를 순교성지 보존 목적으로 되돌려받은 경위가 저가양수 증여의제 적용을 배제하는지",
+    "kind": "low_high",
+    "event_date": "1992-02-26",
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": false,
+    "market_value_established": true,
+    "is_public_auction_or_listed": false,
+    "holding": "taxable",
+    "holding_reason": "all_met",
+    "holding_note": "구 상속세법 제34조의2 제1항은 양도 경위를 참작하도록 규정하지 않으므로, 원래 원고가 출연한 토지를 순교성지 보존을 위해 되돌려받는 것이라는 사정으로 증여의제 적용을 배제할 수 없다. 같은 취지의 원심을 지지하고 상고를 기각했다. 시가·대가 금액은 판결문에 나오지 않는다.",
+    "legal_rules": [
+     "구 상속세법 제34조의2 제1항은 현저히 저렴한 대가로 특수관계자에게 양도하면 차액을 증여로 간주할 뿐 양도 경위를 참작하도록 되어 있지 않으므로, 양도 경위를 들어 증여간주 규정의 적용을 배제할 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "증여간주 가액이 공익사업 출연재산으로서 과세가액 불산입 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "원고 법인 이사 중에 공익사업과 특별한 관계가 있는 자(해성학원 사용인)가 포함되어 있으므로 증여간주 가액은 과세가액 불산입 대상이 될 수 없고, 부의 변칙 이전 의도 유무는 따질 필요가 없다고 하여 원심을 지지했다.",
+    "legal_rules": [
+     "공익사업과 특별한 관계가 있는 자가 이사로 되어 있는 법인이 운영하는 공익사업에 출연한 재산은 증여세 과세가액 불산입 대상이 될 수 없고, 증여세 회피·부의 변칙 이전 의도가 있었는지는 따질 필요가 없다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "저가양수 증여가액 산정 기준 시가를 양수 이후 용도를 고려해 평가해야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "양도 재산의 시가는 양도 당시 현황을 기준으로 평가해야 하므로 순교성지 이전장소로 쓸 목적이었다는 양수 이후 용도를 고려할 근거가 없다고 하여 원심을 지지했다.",
+    "legal_rules": [
+     "증여가액 산정의 기준이 되는 양도 재산의 시가는 양도 당시의 현황을 기준으로 평가하여야 하고, 양수 이후의 용도까지 고려하여 평가할 근거는 없다."
+    ]
+   }
+  ],
+  "quote": "구 상속세법 제34조의2 제1항은 … 그 대가와 시가와의 차액에 상당한 금액을 양수자인 위 특수관계에 있는 자에게 증여한 것으로 간주한다'고 규정하고 있을 뿐, 그 양도 경위는 참작하도록 되어 있지 아니하므로, … 순교성지를 보존하기 위하여 학교법인으로부터 양도받은 것이라는 사정을 들어 위 증여간주 규정의 적용을 배제할 수는 없다."
+ },
+ {
+  "case": "2000두4408",
+  "date": "2002-05-31",
+  "file": "대법원_2002-05-31_2000두4408.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1994. 12. 22. 법률 제4805호로 개정되기 전의 것)",
+   "law_promulgation_no": "4805"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무상양도 아님을 이유로 취소된 뒤 특수관계자 간 저가양도를 이유로 한 재처분이 확정판결 기판력에 저촉되는지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "종전 처분은 저가양도임은 별론으로 무상양도가 아니라는 이유로 전부 취소되었고, 피고가 특수관계자 간 저가양도를 이유로 다시 부과한 이 사건 처분은 위법사유를 보완한 별개 처분이라 기판력·기속력에 반하지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "과세처분 취소판결의 기판력은 확정판결에 적시된 위법사유에 한하여 미치므로, 그 위법사유를 보완하여 행한 새로운 과세처분은 별개의 처분으로서 기판력에 저촉되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "형들로부터 차용금 대물변제로 토지를 받은 것이 대물변제 예약으로서 정산의무가 있어 저가양수가 아닌지",
+    "kind": "low_high",
+    "event_date": null,
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": null,
+    "price": 120000000,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "all_met",
+    "holding_note": "원고의 형들이 1억 2천만 원 차용금 변제에 갈음하여 1993. 9.경 토지 소유권을 이전(대물변제)한 사실을 인정하고, 대물변제 예약에 따른 차액 정산의무가 있다는 원고 주장을 배척한 원심을 지지했다. 정확한 양도일과 시가는 판결문에 없고, price는 대물변제된 차용금 채무액이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "토지의 양도가 특수관계자 사이의 저가양도임은 별론으로 하고 무상양도는 아니라는 이유로 증여세부과처분이 확정판결에 의하여 전부 취소된 후 과세관청이 위 토지의 양도가 특수관계자 사이의 저가양도에 해당한다는 이유로 다시 증여세부과처분을 한 경우, 그 처분은 … 확정판결의 기속력 내지 기판력에 반하지 아니한다고 한 사례."
+ },
+ {
+  "case": "2001두6906",
+  "date": "2003-02-11",
+  "file": "대법원_2003-02-11_2001두6906.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1996. 12. 30. 법률 제5193호 상속세및증여세법으로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5193"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "감정가액을 시가로 보아 현저히 저렴한 가액(감정가의 68%) 여부를 판단할 수 있는지",
+    "kind": "low_high",
+    "event_date": null,
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": true,
+    "is_public_auction_or_listed": false,
+    "holding": "taxable",
+    "holding_reason": "all_met",
+    "holding_note": "원고 2가 특수관계인 원고 1에게 부동산을 감정가액의 68%로 양도한 사안에서, 거래가는 정상 교환가격이 아니라 시가로 볼 수 없고 공신력 있는 감정기관의 감정가액을 시가로 하여 현저히 저렴한지 판단해야 한다는 원심을 지지했다. 시행령 제41조 제1항(보충적 평가액의 70%)은 시가를 산정할 수 없을 때만 적용된다. 구체적 금액은 판결문에 없다.",
+    "legal_rules": [
+     "시가는 원칙적으로 정상적인 거래에 의하여 형성된 객관적 교환가격이나 객관적이고 합리적인 방법으로 평가한 가액도 포함하므로, 거래를 통한 교환가격이 없으면 공신력 있는 감정기관의 감정가격도 시가로 볼 수 있다.",
+     "구 상속세법시행령 제41조 제1항의 '보충적 평가액의 100분의 70 이하' 기준은 시가를 산정할 수 없어 보충적 평가방법에 의하는 경우에 적용되고, 시가를 산정할 수 있으면 그 시가를 기준으로 대가와 비교하여 '현저히 저렴한 가액'인지를 가려야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도인의 자력 등에 비추어 거래에 경제적 합리성이 있는지(부당행위계산 부인 및 증여의제)",
+    "kind": "low_high",
+    "event_date": null,
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": false,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "all_met",
+    "holding_note": "원고 2의 자력·부채상태, 부동산 시가와 담보가치 등에 비추어 부득이 원고 1에게 매도해야 할 사정이 인정되지 않아 경제적 합리성이 없다는 원심 판단을 지지했다. 부당행위계산 부인이나 증여의제 법리오해가 없다고 보았다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "시가를 산정할 수 있는 경우에는 그 시가를 기준으로 대가와 비교하여 '현저히 저렴한 가액'에 해당하는지 여부를 가려야 한다."
+ },
+ {
+  "case": "2001두8292",
+  "date": "2003-02-11",
+  "file": "대법원_2003-02-11_2001두8292.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1996. 12. 30. 법률 제5193호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5193"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식 보충적 평가 시 지배주주 할증(10%) 규정이 경영권 이전 여부와 무관하게 적용되는지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "지배주주 주식 10% 할증 규정은 지배주주 주식이 거래현실상 높게 평가되는 점을 반영한 것이고 실제 경영권 이전 결과 발생 여부에 따라 평가가 달라지는 취지가 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "구 상속세법시행령 제5조 제6항 제1호 (사)목의 지배주주 할증 규정은 지배주주 주식이 경영권과 관계되어 일반적으로 높게 평가되는 점을 반영한 것이지, 주식 이전으로 현실적으로 경영권 이전 결과가 발생하는지에 따라 평가가 달라진다는 취지가 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2년 전 비특수관계인 간 1회 거래가격(주당 250,000원)을 시가로 볼 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "소외 1이 1994. 12. 29. 비특수관계인으로부터 1,700주를 주당 250,000원에 매수한 거래는 거래일로부터 2년 전 단 1회 거래에 불과하여 이 사건 주식거래의 시가로 볼 수 없다는 원심을 지지했다. 이 사건 저가·고가 거래 자체의 사실관계(대가, 일자, 방향)는 판결문에 드러나지 않는다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "위 규정의 취지는 비상장회사의 지배주주가 소유하는 주식은 경영권과 관계가 있고 … 그 가치가 높게 평가되는 점을 반영하자는 것이지, 해당 지배주주의 주식이 이전됨으로써 현실적으로 경영권 이전의 결과가 발생하는지 여부에 따라 그 주식의 평가가 달라진다는 취지를 규정한 것이 아니다."
+ },
+ {
+  "case": "2002두12458",
+  "date": "2003-05-13",
+  "file": "대법원_2003-05-13_2002두12458.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세법(1996. 12. 30. 법률 제5193호 상속세및증여세법으로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5193"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자 간 저가양수도에 대해 양수인 증여세와 양도인 양도소득세를 함께 부과하는 것이 이중과세인지",
+    "kind": "other",
+    "event_date": "1996-07-19",
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 양수인에 대한 증여세(저가양수 증여의제)와 양도인 원고에 대한 양도소득세를 동시에 부과하는 것은 실질·공평과세 원칙에 반한다고 보았으나, 대법원은 두 세목은 요건·시기·납세의무자가 달라 중복적용 배제 규정이 없는 한 둘 다 과세할 수 있다고 하여 원심을 파기했다. 이 사건은 양도소득세 처분이고 증여세 과세 적법성 자체는 판단 대상이 아니다.",
+    "legal_rules": [
+     "증여세와 양도소득세는 납세의무의 성립요건과 시기 및 납세의무자를 달리하므로 각각의 과세요건에 따라 독립적으로 판단하여야 하고, 중복적용을 배제하는 특별한 규정이 없는 한 어느 한 쪽의 과세만 가능한 것은 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비상장주식 순자산가액 산정 시 부외채무(지급보증 구상채무 등) 공제 여부와 입증책임",
+    "kind": "other",
+    "event_date": "1996-07-19",
+    "direction": null,
+    "related": null,
+    "market_value": 28163,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "피고는 주식 시가를 주당 28,163원으로 평가했고 원심은 부외부채 9,522,493,678원을 반영하면 주당 -19,459원이라 보았다. 대법원은 부외채무 존재의 입증책임은 납세의무자에게 있고 공제 부채는 종국적으로 부담할 것이 확실한 채무여야 하므로, 지급보증 구상채무가 현실화했는지 등을 심리하지 않은 원심을 파기했다. market_value는 피고 평가 주당 가액이다.",
+    "legal_rules": [
+     "비상장주식 평가 시 순자산가액에 대한 입증책임은 원칙적으로 과세관청에 있으나, 대차대조표에 계상되지 않은 부외채무의 존재는 예외적 사유로서 이를 다투는 납세의무자에게 입증책임이 있다.",
+     "순자산가액 산정 시 자산가액에서 공제되는 부채는 산정 당시 당해 회사가 종국적으로 부담하여 이행하여야 할 것이 확실하다고 인정되는 채무를 뜻한다."
+    ]
+   }
+  ],
+  "quote": "증여세와 양도소득세는 납세의무의 성립요건과 시기 및 납세의무자를 서로 달리하는 것이어서, … 양자의 중복적용을 배제하는 특별한 규정이 없는 한 어느 한 쪽의 과세만 가능한 것은 아니다."
+ },
+ {
+  "case": "2002두8305",
+  "date": "2004-07-22",
+  "file": "대법원_2004-07-22_2002두8305.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1996. 12. 30. 법률 제5193호 상속세및증여세법으로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5193"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "저가양도 증여의제 시 대가와 시가의 차액 전부가 증여가액인지(시가 70% 초과분만인지)",
+    "kind": "other",
+    "event_date": null,
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "원고는 특수관계인 소외 1로부터 토지를 저가양수했다. 저가양도에 해당하는 이상 대가와 시가의 차액 전부가 증여가액이고, 시행령 제41조 제1항이 보충적 평가액의 70% 이하를 저가양도로 규정한다고 달리 볼 수 없다며 원고 상고를 배척했다. 정확한 양도일은 판결문에 없다(1995년 무렵).",
+    "legal_rules": [
+     "구 상속세법 제34조의2에 의한 저가양도에 해당하는 이상 그 대가와 시가와의 차액에 해당하는 금액은 전부 증여가액에 포함되고, 시행령 제41조 제1항의 100분의 70 기준이 있다고 하여 달리 해석할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "환지예정지 지정 전후 토지 시가 산정 시 어느 감정결과를 취신할지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": true,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "환지예정지 지정 전후로 단가 변동 없이 감보 면적만큼 가격이 감소한 사정 등에 비추어 환지예정지 면적을 기초로 한 감정결과가 시가를 가장 잘 반영한다며 이를 토대로 정당세액을 산정한 원심을 지지하고 피고 상고를 배척했다. 인정된 시가 금액은 판결문에 없다(개별공시지가 기준 1995년 446,630,000원, 1997년 201,179,000원만 언급).",
+    "legal_rules": []
+   }
+  ],
+  "quote": "위 규정에 의한 저가양도에 해당하는 이상 그 대가와 시가와의 차액에 해당하는 금액은 전부 증여가액에 포함됨이 명백하고, 같은법시행령 … 제41조 제1항에서 … 100분의 70 이하의 가액으로 양도한 경우를 저가양도에 해당하는 것으로 규정하고 있다고 하여 달리 해석할 수는 없다."
+ },
+ {
+  "case": "2003두4447",
+  "date": "2004-11-26",
+  "file": "대법원_2004-11-26_2003두4447.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1996. 12. 30. 법률 제5193호 상속세및증여세법으로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5193"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식(조흥증권)을 주당 9,000원에 양도한 것이 고가양도(시가의 130% 이상)인지",
+    "kind": "low_high",
+    "event_date": "1994-12-06",
+    "direction": "high_sale",
+    "related": null,
+    "market_value": null,
+    "price": 9000,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": false,
+    "holding": "not_taxable",
+    "holding_reason": "below_threshold",
+    "holding_note": "거래 실례가 있는 비상장주식은 그 거래가격을 시가로 보아야 하고 보충적 평가방법에 의할 수 없다. 1995. 3. 20. 비특수관계인 간 주당 7,500원 거래 등에 비추어 양도 당시 시가는 적어도 9,000원의 100/130(약 6,923원) 이상이므로 '현저히 높은 가액'이 아니다. 원심이 10개월 전 특수관계자 간 거래가(7,000원)를 시가로 본 것은 잘못이나 결론은 정당하다며 피고 상고를 기각했다. 금액은 주당 가액이고, 양수인 소외 회사와의 특수관계는 처분 전제일 뿐 판결이 따로 판단하지 않았다.",
+    "legal_rules": [
+     "고가양도 증여의제의 '현저히 높은 가액'은 시행령 제5조 내지 제7조로 평가한 가액의 100분의 130 이상의 가액이며, 증여재산은 시가로 평가함이 원칙이고 보충적 평가방법은 시가를 산정하기 어려운 때에 한한다.",
+     "시장성이 적은 비상장주식도 객관적 교환가치가 적정하게 반영된 정상적인 거래의 실례가 있으면 그 거래가격을 시가로 보아야 하고 보충적 평가방법에 의하여 평가하여서는 아니 된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2004두9494",
+  "date": "2005-10-28",
+  "file": "대법원_2005-10-28_2004두9494.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세법(1996. 12. 30. 법률 제5193호 상속세 및 증여세법으로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5193"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁 상태로 취득등기 없이 양도(수용)된 토지가 양도소득세 중과 미등기양도자산인지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들이 등기할 수 있었음에도 명의수탁자 명의로 두고 분할 매도 등 소유권을 행사한 점에 비추어 조세회피목적이 없다거나 부득이한 사정이 있다고 볼 수 없어 미등기양도자산에 해당한다는 원심을 지지했다.",
+    "legal_rules": [
+     "자산 취득 시 미등기양도를 통한 조세회피목적이나 투기목적이 없고 등기하지 아니한 책임을 양도자에게 추궁하는 것이 가혹한 부득이한 사정이 있으면 양도소득세 중과 대상 미등기양도자산에서 제외된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "미등기양도자산에 대한 감면규정 주장 판단유탈이 판결에 영향을 미치는지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심이 구 조세감면규제법상 감면 주장에 판단하지 않았으나, 미등기양도자산에는 감면규정이 적용되지 않아 주장이 배척될 것이 명백하므로 판결 결과에 영향이 없다고 했다.",
+    "legal_rules": [
+     "판단유탈의 위법이 있더라도 그 주장이 배척될 경우임이 명백한 때에는 판결 결과에 영향이 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "경영권 분쟁 종결을 위한 교환계약(주식·소송취하 대가로 토지 양도)이 현저히 저렴한 가액의 양도인지",
+    "kind": "low_high",
+    "event_date": "1992-09-30",
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": false,
+    "holding": "not_taxable",
+    "holding_reason": "below_threshold",
+    "holding_note": "이복형제남매 사이 교환계약으로 원고들이 비상장주식 32.4%와 민·형사 소송 취하를 넘기고 토지를 받은 사안이다. 대가에 금전 환산이 어려운 경영권·소송취하가 포함되어 경위 등 제반 사정을 참작해야 하고, 쌍방 급부가 현저히 균형을 잃었다고 할 수 없어 현저히 저렴한 가액의 양도가 아니라는 원심을 지지하고 피고 상고를 기각했다. 시가·대가 금액은 판결문에 없다(소외 1이 주식을 현금 40억 원에 매수해 달라고 요청받은 사정만 언급).",
+    "legal_rules": [
+     "양도대가가 시가의 100분의 70 이하이면 특별한 사정이 없는 한 현저히 저렴한 가액에 의한 양도이나, 대가에 금전으로 환산하기 어려운 부분이 포함된 경우에는 양도에 이르게 된 경위 등 제반 사정을 참작하여 '현저히 저렴한 가액'에 해당하는지를 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": "재산양도의 대가에 금전으로 환산하기 어려운 부분이 포함되어 있는 경우에는 그 밖에도 당사자들이 당해 재산의 양도에 이르게 된 경위 등 제반 사정을 참작하여 구 상속세법 제34조의2 제1항 소정의 '현저히 저렴한 가액'에 해당하는지 여부를 판단하여야 한다."
+ },
+ {
+  "case": "2009두1617",
+  "date": "2011-01-27",
+  "file": "대법원_2011-01-27_2009두1617.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것)",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양수인이 출자하지 않은 채 부(父)만 출자한 법인의 감사가 양수인의 특수관계자(사용인)인지",
+    "kind": "low_high",
+    "event_date": null,
+    "direction": "low_purchase",
+    "related": false,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "not_taxable",
+    "holding_reason": "not_related",
+    "holding_note": "시행령 제19조 제2항 제6호 법인은 양도자 등이 단독으로 또는 친족 등과 함께 30% 이상 출자한 법인을 뜻하고, 양도자 등이 출자하지 않고 친족만 출자한 법인은 해당하지 않는다. 원고가 소외 2 회사 주주가 아니므로 그 감사 소외 1은 특수관계자가 아니라는 원심 결론을 지지했다(이유 설시는 부적절하다고 지적).",
+    "legal_rules": [
+     "구 상증세법 시행령 제19조 제2항 제6호는 양도자 등이 단독으로 또는 양도자 등과 같은 항 제1호 내지 제5호의 자가 함께 발행주식총수 등의 100분의 30 이상을 출자한 법인을 의미하고, 양도자 등은 출자하지 않은 채 제1호 내지 제5호의 자만이 30% 이상 출자한 법인은 이에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "실질 보유자인 부(父)로부터 저가양수했다는 처분사유의 예비적 추가가 허용되는지",
+    "kind": "low_high",
+    "event_date": null,
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "명의수탁자 대신 명의신탁자를 증여자로 보는 것은 동일한 과세원인사실 범위 내이므로, 주식의 실질 보유자가 원고의 부(父) 소외 3이라는 예비적 처분사유 추가는 허용된다. 처분 동일성이 없다며 이를 배척한 원심을 파기환송하여, 부로부터의 저가양수 여부는 환송심에서 심리된다.",
+    "legal_rules": [
+     "과세처분취소소송에서 과세관청은 사실심 변론종결시까지 처분의 동일성이 유지되는 범위 내에서 처분사유를 교환·변경할 수 있고, 명의수탁자 대신 명의신탁자를 증여자로 인정하더라도 과세의 기초사실이 달라지지 않는다."
+    ]
+   }
+  ],
+  "quote": "양도자 등은 출자하지 아니한 채 ‘제19조 제2항 제1호 내지 제5호의 자만이 발행주식총수 등의 100분의 30 이상을 출자하고 있는 법인’은 이에 해당하지 않는다고 봄이 타당하다."
+ },
+ {
+  "case": "2008두1849",
+  "date": "2011-05-13",
+  "file": "대법원_2011-05-13_2008두1849.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 20. 법률 제7010호로 개정되기 전의 것)",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자(형제) 간 비상장주식 저가양도에서 감정평가법인 감정가액을 시가로 볼 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": true,
+    "is_public_auction_or_listed": false,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "시행령 제49조 제1항 제2호가 비상장주식 감정가액을 시가에서 명시적으로 제외하고 있고 감정가액이 객관적 교환가격이라는 증거도 없어 시가 산정이 어렵다고 보고 보충적 평가방법으로 가액을 산정한 처분이 적법하다는 원심을 지지했다. 경쟁입찰 공표 액면가, 특수관계자 간 거래가, 유사 상장주식 주가도 시가로 볼 수 없다고 했다. 원고 2가 형 원고 1에게 양도했고, 일자·금액은 판결문에 없다.",
+    "legal_rules": [
+     "비상장주식에 대한 감정가액은 특별한 사정이 없는 한 구 상증세법 제60조 제2항의 시가에 해당한다고 할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "거래 후 세무조사로 밝혀진 발행회사 소득 탈루를 반영해 주식을 평가한 것이 거래 이후 사정 반영인지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "피고는 평가에 반영되어야 할 발행회사 소득금액이 과소계상된 것을 사후에 발견해 정정한 것일 뿐 거래 이후 새로 발생한 사정을 반영한 것이 아니라는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "저가양도에 따른 양도소득세·증여세 신고납부 불이행에 가산세 면제 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "보충적 평가액에 훨씬 미달하는 가액으로 양도했고 원고들이 발행회사 내부사정을 알 수 있는 지위에 있었으므로 양도소득세·증여세 가산세를 면제할 정당한 사유가 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "가산세는 납세의무자에게 의무 해태를 탓할 수 없는 정당한 사유가 있는 경우가 아닌 한 세법상 의무 불이행에 대하여 부과되어야 한다."
+    ]
+   }
+  ],
+  "quote": "비상장주식에 대한 감정가액은 특별한 사정이 없는 한 구 상증세법 제60조 제2항의 시가에 해당한다고 할 수 없다."
+ },
+ {
+  "case": "2011두22075",
+  "date": "2011-12-22",
+  "file": "대법원_2011-12-22_2011두22075.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비특수관계 법인 간 주식의 포괄적 교환에서 비상장주식 주주가 고가양도로 증여받은 것으로 볼 수 있는지(정당한 사유 증명책임)",
+    "kind": "low_high",
+    "event_date": null,
+    "direction": "high_sale",
+    "related": false,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": true,
+    "market_value_established": false,
+    "is_public_auction_or_listed": false,
+    "holding": "not_taxable",
+    "holding_reason": "justifiable",
+    "holding_note": "원고가 지엠기획 주식 160,000주를 엠넷미디어(코스닥상장)에 이전하고 신주 451,758주를 받은 사안이다. 증권거래법령에 따른 평가와 외부평가기관 적정의견, 공정한 절차, 이익분여 사정 부재, 엠넷미디어 주가 급등 등을 종합하면 정당한 사유 없는 현저한 고가양도로 볼 수 없다며 처분을 위법하다고 본 원심을 지지했다. 정당한 사유 부존재와 보충적 평가방법을 택할 수밖에 없었다는 점의 증명책임이 과세관청에 있다고 했다. 대가가 주식이라 원 단위 금액은 없다.",
+    "legal_rules": [
+     "구 상증세법 제35조 제2항에 의한 증여세 부과처분이 적법하려면 특수관계 없는 자에게 시가보다 현저히 높은 가액으로 양도하였다는 점뿐 아니라 거래의 관행상 정당한 사유가 없다는 점도 과세관청이 증명하여야 한다.",
+     "비상장주식의 보충적 평가방법은 시가를 산정하기 어려울 때에 한하여 택할 수 있고, 시가를 산정하기 어려워 보충적 평가방법을 택할 수밖에 없었다는 점의 증명책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "법 제35조 제2항에 의한 증여세 부과처분이 적법하기 위해서는 양도자가 특수관계에 있는 자 외의 자에게 시가보다 현저히 높은 가액으로 재산을 양도하였다는 점뿐만 아니라 거래의 관행상 정당한 사유가 없다는 점도 과세관청이 증명하여야 한다."
+ },
+ {
+  "case": "2012두3200",
+  "date": "2012-06-14",
+  "file": "대법원_2012-06-14_2012두3200.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2006. 12. 30. 법률 제8139호로 개정되기 전의 것)",
+   "law_promulgation_no": "8139"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고가양도 해당 여부 판단 기준 시가에 보충적 평가방법 평가액이 포함되는지",
+    "kind": "low_high",
+    "event_date": null,
+    "direction": "high_sale",
+    "related": false,
+    "market_value": 14676,
+    "price": 750000,
+    "justifiable_reason": null,
+    "market_value_established": true,
+    "is_public_auction_or_listed": false,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "원고들이 비특수관계인 폴리비전에 비상장주식을 주당 750,000원에 양도했고 피고는 보충적 평가액 주당 14,676원을 기준으로 고가양도라 보았다(금액은 주당 가액). 원심은 보충적 평가액은 과세가액 산정 규정일 뿐 고가양도 판단 기준이 될 수 없다고 했으나, 대법원은 제60조 제3항에 따른 평가액도 고가양도 판단 기준 시가에 해당한다며 파기환송했다. 거래 관행상 정당한 사유는 이 판결에서 판단되지 않았다.",
+    "legal_rules": [
+     "상증세법 제60조 제3항에 따라 제61조 내지 제65조의 방법으로 평가한 가액은 증여재산가액 산정 기준 시가일 뿐 아니라 제35조 제2항 등에 의해 증여세 부과대상이 되는지를 판단하는 기준 시가에도 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고가양도 차액에 증여세, 평가액을 양도가액으로 양도소득세를 각 과세한 것이 이중과세(상증세법 제2조 제2항 위반)인지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "실지양도가액과 보충적 평가액의 차액에 증여세를, 평가액을 양도가액으로 양도소득세를 부과한 것은 과세대상을 달리해 이중과세가 아니며, 제2조 제2항은 중복적용 배제 규정이 아니라고 하여 이를 위법하다고 본 원심을 파기했다.",
+    "legal_rules": [
+     "증여세와 양도소득세는 각각의 과세요건에 따라 독립적으로 판단하여야 하고, 상증세법 제2조 제2항은 양도소득세 규정과 증여세 규정의 중복적용을 배제하는 특별한 규정에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "상증세법 제60조 제3항에 따라 제61조 내지 제65조에 규정된 방법으로 평가한 가액은 증여세가 부과되는 재산의 가액을 산정하는 기준이 되는 시가에 해당함은 물론이고, 상증세법 제35조 제2항 등에 의하여 증여세 부과대상이 되는지를 판단하는 기준이 되는 시가에도 해당한다고 봄이 타당하다."
+ },
+ {
+  "case": "2013두5081",
+  "date": "2013-08-23",
+  "file": "대법원_2013-08-23_2013두5081.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비특수관계인에게 시가 2배로 주식을 양도한 것에 거래 관행상 정당한 사유가 있는지",
+    "kind": "low_high",
+    "event_date": "2007-03-02",
+    "direction": "high_sale",
+    "related": false,
+    "market_value": 5000,
+    "price": 10000,
+    "justifiable_reason": null,
+    "market_value_established": true,
+    "is_public_auction_or_listed": false,
+    "holding": "undetermined",
+    "holding_reason": "justifiable",
+    "holding_note": "원고가 비상장주식 300,000주를 주당 5,000원에 매수해 같은 날 비특수관계인 소외 2에게 주당 10,000원에 양도했다(금액은 주당 가액, 원심이 5,000원을 시가로 인정). 원심은 정당한 사유가 없다고 과세를 적법하다고 했으나, 대법원은 소외 2의 경영 참여와 같은 가격 재매수 약속 가능성, 원고의 대표이사 권한 등에 비추어 양수가 합리적 경제인 관점에서 비정상적이지 않다고 볼 객관적 사유가 있을 여지가 많다며 심리미진으로 파기환송했다.",
+    "legal_rules": [
+     "거래 당사자들이 거래가격을 객관적 교환가치가 반영된 정상가격으로 믿을 만한 합리적 사유가 있었던 경우는 물론, 그런 사유가 없더라도 양수인이 그 가격으로 양수하는 것이 합리적인 경제인의 관점에서 비정상적이었다고 볼 수 없는 객관적 사유가 있었던 경우에도 구 상증세법 제35조 제2항의 '거래의 관행상 정당한 사유'가 있다.",
+     "제35조 제2항 과세처분이 적법하려면 현저히 높은 가액의 양도뿐 아니라 거래의 관행상 정당한 사유가 없다는 점도 과세관청이 증명하여야 한다."
+    ]
+   }
+  ],
+  "quote": "재산을 고가로 양도·양수한 거래 당사자들이 그 거래가격을 객관적 교환가치가 적절하게 반영된 정상적인 가격으로 믿을 만한 합리적인 사유가 있었던 경우는 물론, 그와 같은 사유는 없더라도 양수인이 그 거래가격으로 재산을 양수하는 것이 합리적인 경제인의 관점에서 비정상적이었다고 볼 수 없는 객관적인 사유가 있었던 경우에도 법 제35조 제2항에서 말하는 ‘거래의 관행상 정당한 사유’가 있다고 봄이 타당하다."
+ },
+ {
+  "case": "2011두11990",
+  "date": "2013-09-12",
+  "file": "대법원_2013-09-12_2011두11990.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것)",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양수자가 거래상대방(양도자들)이 출자로 지배하는 법인의 임원인 경우 양도자들이 특수관계자인지",
+    "kind": "low_high",
+    "event_date": "2000-12-06",
+    "direction": "low_purchase",
+    "related": false,
+    "market_value": null,
+    "price": 1000000000,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "not_taxable",
+    "holding_reason": "not_related",
+    "holding_note": "원고가 소외 1 등으로부터 호텔 회사 발행주식 전부 80,000주를 10억 원에 양수했다. 시행령상 '사용인'·'출자에 의하여 지배하는 법인의 임원'은 납세의무자(저가양수의 양수자)를 기준으로 판단하므로, 원고가 상대방 지배 법인의 임원이었더라도 상대방이 특수관계자가 되지 않아 처분이 위법하다. 원고가 임원이 아니었다는 원심 판단을 다투는 피고 상고를 더 볼 필요 없이 기각했다.",
+    "legal_rules": [
+     "구 상증세법 시행령 제26조 제4항 제1호, 제19조 제2항 제2호의 '사용인'이나 '출자에 의하여 지배하고 있는 법인의 임원'은 증여세 납세의무자인 고가양도의 양도자 또는 저가양수의 양수자를 기준으로 그의 사용인이나 그가 출자로 지배하는 법인의 임원을 의미하므로, 납세의무자가 거래상대방의 사용인이나 거래상대방 지배 법인의 임원이라고 하여 거래상대방이 특수관계자가 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "고가양도에서의 양도자 또는 저가양수에서의 양수자가 그 거래상대방의 사용인이나 그 거래상대방이 출자에 의하여 지배하고 있는 법인의 임원에 해당한다고 하여 그 거래상대방을 위 규정상의 ‘특수관계에 있는 자’에 해당한다고 볼 수는 없다."
+ },
+ {
+  "case": "2011두17226",
+  "date": "2013-09-13",
+  "file": "대법원_2013-09-13_2011두17226.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것)",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양수자가 양도인 지배 회사와 임원 고용계약 관계에 있으면 양도인이 양수자의 특수관계자(사용인 관계)인지",
+    "kind": "low_high",
+    "event_date": "2003-11-10",
+    "direction": "low_purchase",
+    "related": false,
+    "market_value": null,
+    "price": 25000000,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "not_taxable",
+    "holding_reason": "not_related",
+    "holding_note": "원고가 소외 1 회사 최대주주·대표이사 소외 2로부터 주식 5만 주를 2,500만 원에 양수했고, 피고는 원고가 임원 고용계약을 체결해 소외 2의 사용인이라며 과세했다. 특수관계자인 '사용인'은 납세의무자(양수자)를 기준으로 그의 사용인을 의미하므로 소외 2가 원고의 사용인이 아닌 이상 특수관계자가 아니어서 처분은 위법하다. 원심 이유에 부적절한 점은 있으나 결론이 정당하다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "구 상증세법 시행령 제26조 제4항 제1호, 제19조 제2항 제2호의 특수관계자인 '사용인'은 증여세 납세의무자인 고가양도의 양도자 또는 저가양수의 양수자를 기준으로 그의 사용인을 의미하므로, 납세의무자가 거래상대방의 사용인이라고 하여 거래상대방이 특수관계자가 되지는 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013두13723",
+  "date": "2013-12-12",
+  "file": "대법원_2013-12-12_2013두13723.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 법인에 대한 비상장주식 저가양도에서 양도 직전 매매사례가액을 시가로 볼 수 있는지",
+    "kind": "other",
+    "event_date": "2009-05-19",
+    "direction": "low_purchase",
+    "related": true,
+    "market_value": 20000,
+    "price": 7500,
+    "justifiable_reason": null,
+    "market_value_established": true,
+    "is_public_auction_or_listed": false,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "망인이 특수관계 법인 소외 2 회사에 비상장주식 21,630주를 주당 7,500원에 양도했고 피고는 보충적 평가로 시가를 주당 186,244원(소외 3 회사)·384,846원(소외 4 회사)으로 보아 양도소득세·증권거래세와 상속세(분여이익 가산)를 증액했다. 원심은 양도 직전 매매사례가액(소외 3 회사 20,000원, 소외 4 회사 15,000원)을 시가로 보아 이를 초과하는 부분만 위법하다고 했고 대법원은 이를 지지했다. market_value는 소외 3 회사 주식 주당 시가이며, 저가양도 자체는 감액된 범위에서 유지된다.",
+    "legal_rules": [
+     "구 상증세법 시행령 제49조 제1항 각 호가 당해 재산의 거래가액 등을 시가로 규정한 것은 시가로 볼 수 있는 대표적인 경우를 예시한 것이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상속 상장주식의 시가를 2개월 평균 최종시세가액으로 볼지, 상속 후 실제 양도가액으로 볼지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": 340150000,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": true,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "상장주식은 특별한 사정이 없는 한 평가기준일 전후 각 2개월 최종시세가액 평균액만 시가로 간주되므로, 상속한 상장주식 5,000주의 시가는 340,150,000원이고 2009. 11. 11.·12. 실제 양도가액 229,380,034원을 매매사례가액으로 볼 수 없다는 원심을 지지했다. 저가·고가양도가 아닌 상속재산 평가 쟁점이다.",
+    "legal_rules": [
+     "상장주식은 특별한 사정이 없는 한 구 상증세법 제60조 제1항 후문에 따라 제63조 제1항 제1호 (가)목의 평가기준일 이전·이후 각 2개월 동안 공표된 매일의 한국거래소 최종시세가액 평균액만이 시가로 간주된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "소외 2 회사에 대한 분여이익의 상속재산가액 가산 부분 상고이유의 적법성",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들이 상고장·상고이유서에 이 부분 상고이유를 구체적으로 밝히지 않아 적법한 상고이유가 아니라고 했다.",
+    "legal_rules": [
+     "상고이유서에는 원심판결의 어떤 점이 법령에 어떻게 위반되었는지 구체적이고 명시적인 이유를 설시하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2011두23047",
+  "date": "2014-04-24",
+  "file": "대법원_2014-04-24_2011두23047.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에 고가양도(제35조)·신주 저가발행(제39조) 규정을 적용할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "direction": null,
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": null,
+    "holding": "not_taxable",
+    "holding_reason": "other",
+    "holding_note": "주식의 포괄적 교환은 주식 이전과 신주 배정이 결합된 일체의 거래이므로 이익 여부는 교환차익으로 판단하고, 제35조 제1항 제2호·제2항이나 제39조 제1항 제1호 (다)목이 아니라 제42조 제1항 제3호를 적용해야 한다. 제39조를 적용한 처분을 적법하다고 본 원심을 파기환송했다. 이 사건 처분은 제39조에 근거한 것이어서 저가·고가양도 처분 자체는 아니다.",
+    "legal_rules": [
+     "완전자회사가 되는 회사의 주주가 주식의 포괄적 교환으로 이익을 얻었는지는 이전한 주식의 상증세법상 평가액과 배정받은 신주의 상증세법상 평가액의 차액, 즉 교환차익이 존재하는지에 따라 결정된다.",
+     "주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에는 고가양도에 관한 구 상증세법 제35조 제1항 제2호, 제2항이나 신주 저가발행에 관한 제39조 제1항 제1호 (다)목을 적용할 수 없고, 제42조 제1항 제3호를 적용하여 과세하여야 한다."
+    ]
+   }
+  ],
+  "quote": "상법상 주식의 포괄적 교환에 의하여 완전자회사가 되는 회사의 주주가 얻은 이익에 대하여는 ‘재산의 고가양도에 따른 이익의 증여’에 관한 구 상증세법 제35조 제1항 제2호, 제2항이나 ‘신주의 저가발행에 따른 이익의 증여’에 관한 구 상증세법 제39조 제1항 제1호 (다)목을 적용하여 증여세를 과세할 수는 없고, ‘법인의 자본을 증가시키는 거래에 따른 이익의 증여’에 관한 구 상증세법 제42조 제1항 제3호를 적용하여 증여세를 과세하여야 할 것이다."
+ },
+ {
+  "case": "2012두20915",
+  "date": "2014-06-12",
+  "file": "대법원_2014-06-12_2012두20915.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경영권 프리미엄을 포함해 코스닥 종가보다 높게 비특수관계인에게 장외 양도한 것에 거래 관행상 정당한 사유가 있는지",
+    "kind": "low_high",
+    "event_date": "2007-09-27",
+    "direction": "high_sale",
+    "related": false,
+    "market_value": 3783,
+    "price": 6962,
+    "justifiable_reason": true,
+    "market_value_established": true,
+    "is_public_auction_or_listed": false,
+    "holding": "not_taxable",
+    "holding_reason": "justifiable",
+    "holding_note": "원고들이 경영권과 함께 코스닥상장 주식을 비특수관계인 소외 4에게 주당 6,962원에 장외 양도했고 과세관청은 코스닥 종가 3,783원을 시가로 보아 과세했다(금액은 주당 가액). 경험 있는 대리인을 통한 자유로운 협상, 다른 투자자들이 140억~160억 원을 제시한 사정 등에 비추어 정당한 사유가 없다고 볼 수 없다는 원심을 지지하고 피고 상고를 기각했다. 정당한 사유 부존재의 증명책임은 과세관청에 있다.",
+    "legal_rules": [
+     "거래 당사자들이 거래가격을 객관적 교환가치가 반영된 정상가격으로 믿을 만한 합리적 사유가 있었던 경우는 물론, 양수인이 그 가격으로 양수하는 것이 합리적인 경제인의 관점에서 비정상적이었다고 볼 수 없는 객관적 사유가 있었던 경우에도 '거래의 관행상 정당한 사유'가 있다.",
+     "구 상증세법 제35조 제2항에 따른 과세처분이 적법하려면 거래의 관행상 정당한 사유가 없다는 점도 과세관청이 증명하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두6797",
+  "date": "2014-09-26",
+  "file": "대법원_2014-09-26_2012두6797.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식의 포괄적 교환으로 완전모회사에 주식을 이전한 완전자회사 주주에게 고가양도(제35조 제1항 제2호) 증여세를 과세할 수 있는지",
+    "kind": "low_high",
+    "event_date": null,
+    "direction": "high_sale",
+    "related": null,
+    "market_value": null,
+    "price": null,
+    "justifiable_reason": null,
+    "market_value_established": null,
+    "is_public_auction_or_listed": false,
+    "holding": "not_taxable",
+    "holding_reason": "other",
+    "holding_note": "원심은 포괄적 교환에서 완전모회사에 시가보다 높게 주식을 양도했다며 제35조 제1항 제2호에 따른 처분을 적법하다고 했으나, 대법원은 포괄적 교환 이익에는 고가양도 규정을 적용할 수 없고 제42조 제1항 제3호(교환차익)를 적용해야 한다며 파기환송했다(2011두23047 참조). 제35조 적용이 배제되는 거래 유형이라는 판단이고 법령상 명시적 적용 제외(공매·상장주식 등)는 아니다. 특수관계 여부와 금액은 판결문에 없다.",
+    "legal_rules": [
+     "주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에는 고가양도에 관한 구 상증세법 제35조 제1항 제2호, 제2항이나 제39조 제1항 제1호 (다)목을 적용할 수 없고, 제42조 제1항 제3호를 적용하여 과세하여야 한다.",
+     "포괄적 교환 이익 여부는 이전한 주식과 배정받은 신주의 상증세법상 평가액 차액(교환차익)에 따라 결정된다."
+    ]
+   }
+  ],
+  "quote": null
+ }
+]

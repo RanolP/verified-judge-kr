@@ -1,0 +1,1172 @@
+[
+ {
+  "case": "2014두44830",
+  "date": "2015-03-12",
+  "file": "대법원_2015-03-12_2014두44830.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것)",
+   "law_promulgation_no": "9911"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수입 주류 주세의 경정청구에 구 관세법 제38조의3 제2항의 2년 청구기간이 적용되는지, 기간 도과 후 경정청구 거절이 거부처분인지",
+    "claim_type": "ordinary",
+    "tax_type": "주세",
+    "claimant_kind": "신고납세자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2011-03-11",
+    "deadline_years_applied": 2,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": null,
+    "eligible_note": "납세신고일자 2008. 8. 22.부터 2009. 1. 9.까지(수입신고 시 납세신고). 청구기간 기산점은 최초 납세신고일.",
+    "timely": false,
+    "holding": "denied",
+    "holding_reason": "late",
+    "holding_note": "수입 주류 주세에는 국세기본법 제45조의2 제1항의 3년이 아니라 구 관세법 제38조의3 제2항의 2년 경정청구기간이 적용된다. 원고는 납세신고일부터 2년이 지난 2011. 3. 11. 경정청구를 하였으므로 부적법하고, 피고의 2011. 4. 5. 거부 회신은 항고소송 대상인 거부처분이 아니라는 원심의 각하 판단을 지지하였다.",
+    "legal_rules": [
+     "수입한 주류의 주세에 대한 경정청구에 관하여는 구 관세법 제38조의3 제2항에서 정한 2년의 경정청구기간이 적용된다.",
+     "경정청구기간이 도과한 후 제기된 경정청구는 부적법하여 과세관청이 결정·경정하거나 거부처분을 할 의무가 없으므로, 과세관청이 경정을 거절하였더라도 항고소송의 대상이 되는 거부처분으로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "수입한 주류의 주세에 대한 경정청구에 관하여 구 관세법 제38조의3 제2항에서 정한 2년의 경정청구기간이 적용된다. 그리고 경정청구기간이 도과한 후 제기된 경정청구는 부적법하여 과세관청이 과세표준 및 세액을 결정 또는 경정하거나 거부처분을 할 의무가 없으므로, 과세관청이 경정을 거절하였다고 하더라도 이를 항고소송의 대상이 되는 거부처분으로 볼 수 없다."
+ },
+ {
+  "case": "2014두5514",
+  "date": "2015-07-16",
+  "file": "대법원_2015-07-16_2014두5514.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "뇌물 등 위법소득에 대한 추징이 확정·집행된 경우 후발적 경정청구사유가 되는지, 그 사유가 있는데 한 과세처분을 항고소송으로 다툴 수 있는지",
+    "claim_type": "subsequent",
+    "tax_type": "종합소득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "뇌물 8,800만 원에 대한 추징 판결 확정 및 2011. 2. 16. 추징금 전액 납부(위법소득에 내재된 경제적 이익의 상실가능성 현실화)",
+    "subsequent_event_kind": null,
+    "event_date": "2011-02-16",
+    "subsequent_window_months": null,
+    "assessed_before": null,
+    "eligible": true,
+    "eligible_note": "경정청구가 아니라 2012. 9. 1. 부과처분 취소소송에서 후발적 경정청구사유의 존재를 다툼. 추징은 판결이나 제45조의2 제2항 각 호 중 어느 호인지 판결이 특정하지 않아 kind는 null. event_date는 추징금 납부일(제1심 판결 선고 2010. 4. 9., 확정일은 미기재).",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "위법소득에 대한 추징이 확정·집행되면 소득이 종국적으로 실현되지 않은 것으로 확정되어 후발적 경정청구사유가 되고, 그 사유가 있음에도 한 과세처분은 위법하다. 추징은 부가형에 불과하여 원귀속자 환원조치와 같이 볼 수 없다는 원심을 배척하고 파기환송(종전 97누19816, 2002두431 판결 변경, 전원합의체).",
+    "legal_rules": [
+     "위법소득의 지배·관리로 납세의무가 성립하였더라도 그 후 몰수나 추징과 같이 경제적 이익의 상실가능성이 현실화되는 후발적 사유가 발생하여 소득이 실현되지 아니하는 것으로 확정되면, 특별한 사정이 없는 한 납세자는 국세기본법 제45조의2 제2항 등의 후발적 경정청구를 하여 납세의무의 부담에서 벗어날 수 있다.",
+     "후발적 경정청구사유가 존재함에도 과세관청이 당초 납세의무가 성립하였던 적이 있음을 이유로 과세처분을 하였다면 그 처분은 위법하므로 항고소송으로 취소를 구할 수 있다."
+    ]
+   }
+  ],
+  "quote": "위법소득의 지배·관리라는 과세요건이 충족됨으로써 일단 납세의무가 성립하였다고 하더라도 그 후 몰수나 추징과 같은 위법소득에 내재되어 있던 경제적 이익의 상실가능성이 현실화되는 후발적 사유가 발생하여 소득이 실현되지 아니하는 것으로 확정됨으로써 당초 성립하였던 납세의무가 전제를 잃게 되었다면, 특별한 사정이 없는 한 납세자는 국세기본법 제45조의2 제2항 등이 규정한 후발적 경정청구를 하여 납세의무의 부담에서 벗어날 수 있다."
+ },
+ {
+  "case": "2012두8885",
+  "date": "2015-07-23",
+  "file": "대법원_2015-07-23_2012두8885.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "알선수재 금품 중 몰수된 부분에 대하여 후발적 경정청구사유가 있어 과세처분이 위법한지",
+    "claim_type": "subsequent",
+    "tax_type": "종합소득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "알선수재 7억 원 중 5억 2,900만 원 몰수(1억 7,100만 원 추징)를 명한 형사판결 2008. 1. 23. 선고, 그 무렵 확정",
+    "subsequent_event_kind": null,
+    "event_date": "2008-01-23",
+    "subsequent_window_months": null,
+    "assessed_before": null,
+    "eligible": true,
+    "eligible_note": "경정청구가 아니라 부과처분(2010. 7. 15. 기타소득, 2010. 10. 7. 사업소득으로 경정) 취소소송에서 후발적 사유를 다툼. event_date는 형사판결 선고일(확정일은 '그 무렵'으로만 기재). 판결이 제45조의2 제2항 어느 호인지 특정하지 않아 kind는 null.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "2014두5514 전원합의체 판결 법리에 따라 몰수된 5억 2,900만 원 부분은 후발적 사유로 납세의무가 전제를 잃었으므로 그 부분 과세처분은 위법하다. 몰수는 부가형에 불과하다는 원심 판단을 배척하고 파기환송.",
+    "legal_rules": [
+     "위법소득에 대하여 몰수나 추징이 이루어져 소득이 실현되지 아니하는 것으로 확정되면 후발적 경정청구를 하여 납세의무의 부담에서 벗어날 수 있고, 그 사유가 있음에도 한 과세처분은 위법하다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013두12652",
+  "date": "2015-08-27",
+  "file": "대법원_2015-08-27_2013두12652.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것)",
+   "law_promulgation_no": "9911"
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "투자수익 보장 약정에 따른 주식 환매가 당초 매매계약의 해제로서 양도가 없어진 것이 되는지",
+    "claim_type": "subsequent",
+    "tax_type": "양도소득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "2008. 6.경부터 2010. 11.경까지 투자수익 보장 약정에 따라 양도주식을 환매(재취득)",
+    "subsequent_event_kind": "not_subsequent",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": null,
+    "eligible": null,
+    "eligible_note": "부과처분(2010. 4. 1.) 취소소송. 제45조의2 제2항은 참조조문에만 기재.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "환매는 당초 매매계약의 해제나 해제조건 성취에 따른 원상회복이 아니라 투자수익금 지급을 위한 별개의 매매이므로 당초 양도가 없어졌다고 할 수 없다. 양도 자체가 없어졌다고 본 원심을 배척하고 파기환송.",
+    "legal_rules": [
+     "매매계약이 해제되면 자산의 양도가 없는 것이 되나, 유효한 매매계약에 따른 양도 후 환매약정에 따른 환매는 원칙적으로 새로운 매매로서 당초 양도에 영향을 미치지 않는다.",
+     "투자금 회수 및 투자수익 보장 약정에 따른 주식 환매는 당초 매매계약의 해제 또는 해제조건 성취에 따른 원상회복의무 이행이 아니라 별개의 매매이다."
+    ]
+   }
+  ],
+  "quote": "이러한 환매는 당초 매매계약의 해제 또는 해제조건의 성취 등에 따른 원상회복의무의 이행으로 볼 수 없고 약정된 투자수익금 등의 지급을 위한 별개의 매매에 해당하므로, 양도소득세의 과세요건인 당초 매매계약이 소멸된다거나 그에 따른 주식의 양도가 없어졌다고 할 수 없다."
+ },
+ {
+  "case": "2014두45246",
+  "date": "2016-07-14",
+  "file": "대법원_2016-07-14_2014두45246.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2014. 12. 23. 법률 제12848호로 개정되기 전의 것)",
+   "law_promulgation_no": "12848"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득처분에 따라 종합소득세를 추가신고한 원천납세의무자가 실제 납부세액 한도가 아니라 추가신고 대상 세액 전부에 대해 통상의 경정청구를 할 수 있는지",
+    "claim_type": "ordinary",
+    "tax_type": "종합소득세",
+    "claimant_kind": "원천납세의무자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2012-10-31",
+    "deadline_years_applied": 3,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": true,
+    "eligible_note": "2002~2010년 귀속 종합소득세 당초 신고는 법정신고기한 내 제출, 소득금액변동통지(2012. 7. 1., 7. 2.) 후 소득세법 시행령 제134조 제1항 추가신고기한 내인 2012. 9. 28. 추가신고(19,035,100원 납부). 법인이 원천징수세액 2,395,847,800원 납부. 경정청구 범위는 추가신고 대상 세액 전부이나 법인 명의 납부세액의 환급청구권자는 원천징수의무자.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "원천납세의무자는 실제 납부한 세액 한도가 아니라 추가신고 대상 과세표준과 세액 전부에 대하여 제45조의2 제1항 제1호의 경정청구를 할 수 있다는 원심 판단을 지지하고, 2012. 12. 26. 거부처분 취소를 인정한 원심에 대한 피고 상고를 기각하였다. 다만 법인 명의 납부세액의 환급청구권자는 원천징수의무자라고 하였다.",
+    "legal_rules": [
+     "소득처분으로 소득세법 시행령 제134조 제1항에 따라 추가신고·자진납부한 경우 제45조의2 제1항 제1호의 경정청구기간은 추가신고·자진납부 기한 다음 날부터 기산된다.",
+     "제45조의2 제1항은 경정청구 요건으로 해당 세액의 납부를 요구하지 않으므로, 추가신고한 원천납세의무자는 추가신고 대상 과세표준과 세액 전부에 대하여 경정청구권을 행사할 수 있다.",
+     "원천징수의무자 명의로 납부된 세액에 관하여는 원천징수의무자가 환급청구권자가 된다."
+    ]
+   }
+  ],
+  "quote": "원천납세의무자는 그가 실제로 납부한 세액의 한도 내에서가 아니라 추가신고의 대상이 된 과세표준과 세액 전부에 대하여 구 국세기본법 제45조의2 제1항 제1호에 따른 경정청구권을 행사할 수 있다."
+ },
+ {
+  "case": "2015두55134, 2015두55141",
+  "date": "2017-07-11",
+  "file": "대법원_2017-07-11_2015두55134_55141.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 1. 1. 법률 제11604호로 개정되기 전의 것)",
+   "law_promulgation_no": "11604"
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "지급명세서·원천징수영수증상 소득자로 기재된 도관회사가 형식적 귀속자에 불과하더라도 제45조의2 제4항의 원천징수대상자로서 경정청구를 할 수 있는지",
+    "claim_type": "withholding",
+    "tax_type": "법인세(원천징수)",
+    "claimant_kind": "원천납세의무자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": "2012-05-09",
+    "deadline_years_applied": 3,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": true,
+    "eligible_note": "원고 하나금융이 2012. 3. 5. 양도소득의 10%를 원천징수·납부. 원고 에스씨에이(벨기에 법인, 도관회사)가 한·벨 조세조약상 비과세를 이유로 경정청구, 2월 내 무통지로 거부 간주. 청구기간 3년은 법령 소개 부분에 기재.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "지급명세서상 소득자로 기재된 원고 에스씨에이가 도관회사라도 제45조의2 제4항의 원천징수대상자로서 경정청구권을 행사할 수 있다는 원심 판단을 지지하여 피고 상고를 기각하였다. 실질귀속자·외국법인 판단과 한·미 조세조약 적용 등 나머지 쟁점은 경정청구 요건과 무관하다.",
+    "legal_rules": [
+     "지급명세서와 원천징수영수증에 기재된 소득자는 해당 소득의 형식적 귀속자에 불과하더라도 구 국세기본법 제45조의2 제4항에 정한 원천징수대상자로서 과세표준 및 세액의 경정청구권을 행사할 수 있다.",
+     "원천징수의무자 또는 원천징수대상자는 원천징수세액의 납부기한이 지난 후 3년 이내에 원천징수영수증에 기재된 과세표준 및 세액의 결정 또는 경정을 청구할 수 있다."
+    ]
+   }
+  ],
+  "quote": "지급명세서와 원천징수영수증에 기재된 소득자는 그가 해당 소득의 형식적 귀속자에 불과하더라도 구 국세기본법 제45조의2 제4항에 정한 원천징수대상자로서 과세표준 및 세액의 경정청구권을 행사할 수 있다고 봄이 타당하다."
+ },
+ {
+  "case": "2017두38812",
+  "date": "2017-08-23",
+  "file": "대법원_2017-08-23_2017두38812.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "추징금 납부를 이유로 한 후발적 경정청구가 안 날부터 2개월이 지나 제기되어 부적법하고 그 각하 회신이 거부처분이 아닌지",
+    "claim_type": "subsequent",
+    "tax_type": "종합소득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": "2015-08-19",
+    "deadline_years_applied": null,
+    "subsequent_event": "배임수재 추징판결(2014. 1. 16. 선고, 2014. 7. 14. 확정)에 따른 2014. 8. 26. 추징금 납부",
+    "subsequent_event_kind": null,
+    "event_date": "2014-08-26",
+    "subsequent_window_months": 2,
+    "assessed_before": true,
+    "eligible": true,
+    "eligible_note": "2015. 3. 16.경 2007년 귀속 종합소득세 부과처분. 추징금 납부는 후발적 경정청구사유에 해당한다고 판단. event_date는 추징금 납부일(판결이 안 날을 따로 특정하지 않음). 제45조의2 제2항 몇 호인지 특정하지 않아 kind는 null.",
+    "timely": false,
+    "holding": "denied",
+    "holding_reason": "late",
+    "holding_note": "추징금 납부는 후발적 경정청구사유이지만, 경정청구는 사유 발생을 안 날부터 2개월이 지나 제기되어 부적법하므로 2015. 10. 19. 각하 회신은 거부처분이 아니고 소는 부적법하다. 2014두5514 전원합의체 판결 선고일부터 기산하여 적법하다고 본 원심을 배척하고 파기환송.",
+    "legal_rules": [
+     "경정청구기간이 도과한 후 제기된 경정청구는 부적법하여 과세관청이 경정을 거절하였더라도 항고소송의 대상이 되는 거부처분으로 볼 수 없다.",
+     "후발적 경정청구기간의 기산점은 특별한 사정이 없는 한 '해당 사유가 발생하였다는 사실을 안 날'이지, '해당 사유가 후발적 경정청구사유에 해당하는지에 관한 판례가 변경되었음을 안 날'이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법령 해석(판례)의 변경이 후발적 경정청구사유인지",
+    "claim_type": "subsequent",
+    "tax_type": "종합소득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": "2015-08-19",
+    "deadline_years_applied": null,
+    "subsequent_event": "대법원 2015. 7. 16. 선고 2014두5514 전원합의체 판결에 의한 판례 변경",
+    "subsequent_event_kind": "not_subsequent",
+    "event_date": "2015-07-16",
+    "subsequent_window_months": 2,
+    "assessed_before": true,
+    "eligible": null,
+    "eligible_note": null,
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "법령에 대한 해석이 최초의 신고·결정 당시와 달라졌다는 사유는 후발적 경정청구사유에 포함되지 않으므로, 판례 변경일을 기산점으로 삼은 원심 판단은 위법하다.",
+    "legal_rules": [
+     "법령에 대한 해석이 최초의 신고·결정 또는 경정 당시와 달라졌다는 사유는 구 국세기본법 제45조의2 제2항 등이 정한 후발적 사유에 포함되지 않는다."
+    ]
+   }
+  ],
+  "quote": "법령에 대한 해석의 변경이 후발적 경정청구사유에 해당하지 아니하는 이상, 납세의무자가 해석의 변경을 이유로 하는 것이 아니라 후발적 경정청구사유의 존재를 이유로 경정청구를 하는 것이라면, 경정청구기간의 기산점은 특별한 사정이 없는 한 '해당 사유가 발생하였다는 사실을 안 날'로 보아야 하는 것이지, '해당 사유가 후발적 경정청구사유에 해당하는지에 관한 판례가 변경되었음을 안 날'로 볼 것은 아니다."
+ },
+ {
+  "case": "2017두41740",
+  "date": "2017-09-07",
+  "file": "대법원_2017-09-07_2017두41740.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도가액을 35억 원으로 확정한 채무부존재확인 민사판결이 부과처분에 대한 제45조의2 제2항 제1호 후발적 경정청구사유인지",
+    "claim_type": "subsequent",
+    "tax_type": "양도소득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2015-05-22",
+    "deadline_years_applied": null,
+    "subsequent_event": "매수인이 제기한 채무부존재확인소송에서 양도가액이 35억 원이라는 민사판결(2015. 4. 23. 선고, 2015. 5. 16. 확정)",
+    "subsequent_event_kind": "judgment",
+    "event_date": "2015-05-16",
+    "subsequent_window_months": 2,
+    "assessed_before": true,
+    "eligible": true,
+    "eligible_note": "원고들은 2008. 11. 5. 양도 후 양도가액 35억 원으로 신고·납부, 피고가 2012. 1. 2. 38억 3,000만 원 전제로 경정·고지. 2015. 7. 28. 거부. 통상의 경정청구로 다툴 수 있었다는 사정만으로 후발적 경정청구가 배제되지 않음. 기간 준수 여부는 판결이 별도로 판단하지 않음.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "부과처분의 기초가 된 양도가액에 관한 분쟁이 민사판결로 35억 원으로 확정되어 부과처분이 정당하게 유지될 수 없게 되었으므로 제45조의2 제2항 제1호 사유에 해당한다. 후발적 경정청구사유가 아니라고 본 원심을 배척하고 파기환송.",
+    "legal_rules": [
+     "제45조의2 제2항 제1호의 '거래 또는 행위 등이 그에 관한 소송에 대한 판결에 의하여 다른 것으로 확정된 때'는 최초의 신고 등이 이루어진 후 계산근거가 된 거래 또는 행위 등에 관한 분쟁이 발생하여 그 소송의 판결로 존부나 법률효과 등이 다른 내용으로 확정됨으로써 최초의 신고 등이 정당하게 유지될 수 없게 된 경우를 의미한다.",
+     "최초의 신고 등의 계산근거가 된 거래 또는 행위 등을 다른 내용으로 확정하는 판결이 있으면 특별한 사정이 없는 한 제2항 제1호 사유에 해당하고, 그 내용을 통상의 경정청구사유로 다툴 수 있었다는 사정만으로 후발적 경정청구가 배제되지 않는다."
+    ]
+   }
+  ],
+  "quote": "최초의 신고 등에서 과세표준 및 세액의 계산근거가 된 거래 또는 행위 등을 다른 내용의 것으로 확정하는 판결이 있는 경우라면 특별한 사정이 없는 한 법 제45조의2 제2항 제1호에서 정한 경정청구사유에 해당하고, 납세의무자가 그 판결에서 확정된 내용을 법 제45조의2 제1항 각호에서 정한 통상의 경정청구사유로 다툴 수 있었다는 사정만으로 납세의무자의 정당한 후발적 경정청구가 배제된다고 할 수 없다."
+ },
+ {
+  "case": "2017두38119",
+  "date": "2017-09-12",
+  "file": "대법원_2017-09-12_2017두38119.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양계약 해제를 이유로 한 법인세 후발적 경정청구에 해약일 사업연도 손금산입을 정한 법인세법 시행령 제69조 제3항(2012. 2. 2. 신설)이 적용되어 제한되는지",
+    "claim_type": "subsequent",
+    "tax_type": "법인세",
+    "claimant_kind": "신고납세자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2014-02-03",
+    "deadline_years_applied": null,
+    "subsequent_event": "새마을금고중앙회 등이 2013. 12.부터 2014년까지 채권자대위로 잔금 미납 1,281세대 분양계약 해제",
+    "subsequent_event_kind": "contract_rescission",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": true,
+    "eligible_note": "2008~2010 사업연도 법인세 신고·납부 후 피고가 2011. 11. 16., 2012. 2. 13. 2009·2010 사업연도 증액부과 후 일부 감액. 2014. 4. 11. 거부. 계약해제의 구체적 일자는 판결에 기재 없음. 기간 준수는 쟁점이 아님.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "이 사건 조항은 해제일과 관계없이 2012. 1. 1. 이후 개시 사업연도에 관한 후발적 경정청구에만 적용되므로 2009·2010 사업연도 경정청구에는 적용되지 않고, 해제일 사업연도에 차감 신고해 온 기업회계 관행 등 특별한 사정도 없다는 원심을 지지하여 피고 상고를 기각하였다.",
+    "legal_rules": [
+     "구 국세기본법 제45조의2 제2항 제5호, 시행령 제25조의2 제2호의 '해제권의 행사나 부득이한 사유로 인한 계약의 해제'는 원칙적으로 법인세에서도 후발적 경정청구사유가 된다.",
+     "법인세법 등에서 해제로 실현되지 아니한 소득금액을 해제일이 속하는 사업연도의 차감사유로 별도로 규정하거나 경상적·반복적 상품판매계약 해제를 기업회계 기준·관행에 따라 해제일 사업연도에서 차감하여 신고해 온 특별한 사정이 있으면 후발적 경정청구사유가 될 수 없다.",
+     "후발적 경정청구를 제한하는 규정은 적용시기를 명시적으로 정하지 않는 한 그 시행 이전 사업연도에 대한 후발적 경정청구권에 영향을 미치지 못하며, 법인세법 시행령 제69조 제3항은 해제일과 관계없이 2012. 1. 1. 이후 개시 사업연도에 관한 후발적 경정청구에 적용된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두60201",
+  "date": "2017-09-21",
+  "file": "대법원_2017-09-21_2016두60201.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2012·2013 사업연도에 이루어진 분양계약 해제가 2009 사업연도 법인세의 후발적 경정청구사유가 되는지(법인세법 시행령 제69조 제3항의 적용시기, 특별한 사정 유무)",
+    "claim_type": "subsequent",
+    "tax_type": "법인세",
+    "claimant_kind": "신고납세자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2013-03-29",
+    "deadline_years_applied": null,
+    "subsequent_event": "수분양자 잔금 미지급 등으로 분양계약이 2011 사업연도 약 17%, 2012 사업연도 약 6%, 2013 사업연도 약 11% 해제",
+    "subsequent_event_kind": "contract_rescission",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": true,
+    "eligible_note": "2008~2010 사업연도 법인세 신고·납부, 해제분은 해제일 사업연도 영업외손실로 계상. 2013. 5. 8. 거부, 조세심판원 2015. 1. 12. 일부 인용 후 2012·2013 사업연도 해제분 거부 부분만 남음. 해제 구체 일자는 판결에 기재 없음.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "이 사건 조항은 2012. 1. 1. 이후 개시 사업연도 분 과세에 대한 후발적 경정청구에 적용되고 그 전 사업연도 분에는 그 후 해제가 있어도 적용되지 않으며, 아파트 분양계약 해제에 대해 해제 사업연도에서 차감하는 기업회계 기준·관행도 없다. 해제가 2012. 1. 1. 이후라는 이유로 후발적 사유가 아니라고 본 원심을 파기환송.",
+    "legal_rules": [
+     "법인세에서도 해제권 행사나 부득이한 사유로 인한 계약의 해제는 원칙적으로 후발적 경정청구사유가 되나, 별도 차감규정이나 기업회계 관행에 따른 신고 등 특별한 사정이 있으면 그렇지 않다.",
+     "후발적 경정청구를 제한하는 규정은 적용시기를 명시적으로 정하는 등 특별한 사정이 없는 한 그 시행 전에 이루어진 잘못된 당초 과세에 대한 후발적 경정청구권에 영향을 미치지 못한다.",
+     "2012. 2. 2. 개정 법인세법 시행령 제69조 제3항은 2012. 1. 1. 이후 개시 사업연도 분의 과세에 대한 후발적 경정청구에 적용되며, 그 전 사업연도 분의 과세에 대하여는 그 이후에 후발적 사유가 발생하였더라도 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "후발적 경정청구를 제한하는 규정은 적용시기를 명시적으로 정하고 있는 등의 특별한 사정이 없는 한 그 규정의 시행 전에 이루어진 잘못된 당초의 과세에 대한 후발적 경정청구권에는 영향을 미치지 못한다."
+ },
+ {
+  "case": "2015두52296",
+  "date": "2017-12-13",
+  "file": "대법원_2017-12-13_2015두52296.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁 부동산에 관하여 상속인들이 교회에 소유권이전등기절차를 이행한다는 화해권고결정이 취득세에 관한 후발적 경정청구사유(판결 등에 의해 다른 것으로 확정)인지",
+    "claim_type": "subsequent",
+    "tax_type": "취득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "교회가 상속인들을 상대로 제기한 소송에서 부당이득반환을 원인으로 한 소유권이전등기절차 이행 화해권고결정 확정",
+    "subsequent_event_kind": "not_subsequent",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": null,
+    "eligible_note": "취득세 부과처분 취소소송에서 후발적 경정청구사유 주장. 화해권고결정 확정일은 판결에 기재 없음.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "화해권고결정만으로 피상속인이 토지의 완전한 소유권을 취득하고 상속인들이 이를 상속하였다는 법률효과가 다른 것으로 확정되었다고 볼 수 없고 오히려 이를 전제로 한 것이어서 후발적 경정청구사유가 아니라는 원심 판단을 지지하였다. 실질과세·명의수탁자 취득세 쟁점은 경정청구 요건과 무관.",
+    "legal_rules": [
+     "제45조의2 제2항 제1호의 '거래 또는 행위 등이 그에 관한 소송에 대한 판결 등에 의하여 다른 것으로 확정되었을 때'는 최초의 신고 등 후 계산근거가 된 거래·행위 등에 관한 분쟁이 발생하여 판결 등으로 그 존부나 법률효과 등이 다른 내용으로 확정됨으로써 최초의 신고 등이 정당하게 유지될 수 없게 된 경우를 의미한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2018두30471",
+  "date": "2018-05-15",
+  "file": "대법원_2018-05-15_2018두30471.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회생계획 인가로 미지급 급여·퇴직금 채무가 면제된 경우 시행령 제25조의2 제4호의 후발적 경정청구사유이고 원천징수의무자도 제45조의2 제4항에 따라 후발적 경정청구를 할 수 있는지",
+    "claim_type": "withholding",
+    "tax_type": "근로소득세·퇴직소득세(원천징수)",
+    "claimant_kind": "원천징수의무자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2014-05-16",
+    "deadline_years_applied": null,
+    "subsequent_event": "회생계획(2014. 3. 18. 인가)에서 특수관계인에 대한 미지급 급여·퇴직금 채무의 대부분 면제 → 회수불능으로 소득 실현가능성 소멸",
+    "subsequent_event_kind": "other_decree",
+    "event_date": "2014-03-18",
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": true,
+    "eligible_note": "원고는 2013. 11. 10. 지급명세서 제출 및 원천징수세액 납부(filed_return은 지급명세서 제출 기준). 경정청구는 2014. 5. 16.과 2014. 12. 2. 두 차례, 2015. 1. 6. 거부. 청구기간 준수 여부는 판단하지 않음.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "급여·퇴직금 채권이 회생계획 인가로 면제되어 회수불능이 되고 소득 실현가능성이 없음이 객관적으로 명백하므로 제45조의2 제4항, 제2항 제5호, 시행령 제25조의2 제4호의 후발적 경정청구사유에 해당하고, 원천징수의무자도 후발적 경정청구를 할 수 있다. 후발적 사유가 아니라고 본 원심을 파기환송.",
+    "legal_rules": [
+     "납세의무 성립 후 소득의 원인이 된 채권이 채무자의 도산 등으로 회수불능이 되어 장래 소득이 실현될 가능성이 전혀 없음이 객관적으로 명백하게 되었다면, 시행령 제25조의2 제2호에 준하는 사유로서 특별한 사정이 없는 한 같은 조 제4호의 후발적 경정청구사유에 해당한다.",
+     "원천납세의무자에게 그와 같은 사유가 발생한 경우 제45조의2 제4항의 요건(연말정산·퇴직소득 원천징수세액 납부 및 지급명세서 기한 내 제출 등)을 갖춘 원천징수의무자도 후발적 경정청구를 할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2015두36003",
+  "date": "2018-06-15",
+  "file": "대법원_2018-06-15_2015두36003.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 1. 1. 법률 제11604호로 개정되기 전의 것)",
+   "law_promulgation_no": "11604"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식 양도 후 정산합의로 매매대금이 감액된 경우 양도소득세·증권거래세에 대해 제45조의2 제1항 제1호 통상의 경정청구로 당초 신고를 바로잡을 수 있는지",
+    "claim_type": "ordinary",
+    "tax_type": "양도소득세, 증권거래세",
+    "claimant_kind": "신고납세자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2011-09-23",
+    "deadline_years_applied": 3,
+    "subsequent_event": "2010. 12. 26. 정산합의로 매매대금이 12,892,860,750원에서 10,917,855,357원으로 감액(통상의 경정청구 사유로 다룸)",
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": true,
+    "eligible_note": "2009. 8. 4. 양도계약, 2009. 11. 30. 당초 대금 기준 신고·납부(법정신고기한 일자는 판결에 기재 없음). 3년은 법령 소개 부분에 기재. 기간 준수는 쟁점 아님.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "양도가액은 현실의 수입금액이므로 사후 매매대금이 감액되면 당초 신고는 정당한 세액을 초과한 것이 되어, 양도인은 대금감액을 이유로 제45조의2 제1항 제1호의 경정청구를 할 수 있고 증권거래세도 같다. 정산합의가 별도의 사후약정에 불과해 경정청구사유가 아니라고 본 원심을 파기환송.",
+    "legal_rules": [
+     "주식 양도 후 당초 약정된 매매대금을 일부 감액하기로 하였다면 양도가액은 감액된 대금이다.",
+     "약정 대금에 기초하여 법정신고기한까지 양도소득세를 신고하였더라도 사후에 매매대금이 감액되면 특별한 사정이 없는 한 양도인은 구 국세기본법 제45조의2 제1항 제1호에 따른 경정청구로 당초 신고를 바로잡을 수 있고, 이는 증권거래세에도 적용된다."
+    ]
+   }
+  ],
+  "quote": "양도인이 주식을 양도하면서 약정된 매매대금에 기초하여 양도소득세를 법정신고기한까지 신고하였더라도 사후에 매매대금이 감액되어 주식의 양도가액이 줄어들게 되면, 당초의 신고는 정당한 과세표준 및 세액을 초과한 것이므로, 특별한 사정이 없는 한 양도인은 대금감액을 이유로 구 국세기본법 제45조의2 제1항 제1호에 따른 경정청구를 하여 당초의 신고를 바로잡을 수 있다."
+ },
+ {
+  "case": "2017두73068",
+  "date": "2018-06-15",
+  "file": "대법원_2018-06-15_2017두73068.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법정신고기한까지 합산배제신고서를 제출하고 부과된 종합부동산세를 납부한 자가 제45조의2 제1항 본문의 통상의 경정청구(5년)를 할 수 있는지",
+    "claim_type": "ordinary",
+    "tax_type": "종합부동산세",
+    "claimant_kind": "기타",
+    "filed_return": true,
+    "filing_due_date": "2012-09-30",
+    "claim_date": "2015-11-02",
+    "deadline_years_applied": 5,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": true,
+    "eligible_note": "claimant는 합산배제신고 후 부과처분을 받은 자로 신고납부자와 같이 취급. 2012년 귀속분 합산배제신고 2012. 9. 28.경(법정신고기한 2012. 9. 30., 청구기한 2017. 9. 30.), 2013년 귀속분 2013. 9. 30.경(법정신고기한 2013. 9. 30., 청구기한 2018. 9. 30.). 부과 2012. 11. 21.경, 2013. 11. 26.경. 피고는 2015. 12. 21. 90일 도과 이유로 각하.",
+    "timely": true,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "합산배제신고서를 법정신고기한까지 제출한 납세의무자는 신고납부한 자와 마찬가지로 통상의 경정청구를 할 수 있고, 2015. 11. 2. 경정청구는 5년의 청구기간 내이므로 이를 각하한 처분은 위법하다. 경정청구권자가 아니어서 거부처분이 아니라며 소를 각하한 원심을 파기환송.",
+    "legal_rules": [
+     "구 종합부동산세법 제8조 제3항의 법정신고기한까지 합산배제신고서를 제출한 납세의무자는 합산배제신고 없이 부과된 후 신고납부한 납세의무자와 마찬가지로 구 국세기본법 제45조의2 제1항 본문에 따른 통상의 경정청구를 할 수 있다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 정당한 세액을 특정할 수 있도록 구 종합부동산세법(2014. 1. 1. 법률 제12153호로 개정되기 전의 것) 제8조 제3항에서 정한 법정신고기한까지 합산배제신고서를 제출한 납세의무자는 합산배제신고를 하지 않고 종합부동산세가 부과된 이후 합산배제 대상주택을 반영하여 종합부동산세를 신고납부한 납세의무자와 마찬가지로 구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것) 제45조의2 제1항 본문에 따른 통상의 경정청구를 할 수 있다고 봄이 타당하다."
+ },
+ {
+  "case": "2016두59188",
+  "date": "2020-01-30",
+  "file": "대법원_2020-01-30_2016두59188.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2014. 12. 23. 법률 제12848호로 개정되기 전의 것)",
+   "law_promulgation_no": "12848"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "해제권 행사에 의한 토지 매매계약 해제가 판결로 확정되지 않아도 법인세 후발적 경정청구사유가 되는지, 이를 배제할 특별한 사정이 있는지",
+    "claim_type": "subsequent",
+    "tax_type": "법인세",
+    "claimant_kind": "신고납세자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "토지 매매계약의 해제권 행사에 의한 해제",
+    "subsequent_event_kind": "contract_rescission",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": null,
+    "eligible": true,
+    "eligible_note": "판결에 신고·청구 일자 등 구체적 사실 기재 없음. 원고 한국철도공사.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "계약이 해제권 행사로 해제되었음이 증명된 이상 판결로 해제 여부가 확정되지 않았어도 후발적 경정청구사유에 해당하고, 이를 배제할 특별한 사정도 없다는 원심 판단을 지지하여 피고 상고를 기각하였다.",
+    "legal_rules": [
+     "법인세에서도 구 국세기본법 제45조의2 제2항 제5호, 시행령 제25조의2 제2호의 '해제권의 행사나 부득이한 사유로 인한 계약의 해제'는 원칙적으로 후발적 경정청구사유가 되나, 별도 차감규정이나 기업회계 관행에 따른 신고 등 특별한 사정이 있으면 그렇지 않다.",
+     "계약이 해제권의 행사에 의하여 해제되었음이 증명된 이상 그에 관한 소송의 판결로 해제 여부가 확정되지 않았더라도 후발적 경정청구사유에 해당한다(원심 판단을 수긍)."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두60898",
+  "date": "2020-02-27",
+  "file": "대법원_2020-02-27_2016두60898.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2016. 12. 20. 법률 제14382호로 개정되기 전의 것)",
+   "law_promulgation_no": "14382"
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기한 후 신고에 대한 경정청구가 허용되지 않던 구법 체제에서 신고시인결정 통지를 처분으로 보는 취지와 통지 없는 내부 결정의 처분성",
+    "claim_type": "ordinary",
+    "tax_type": "양도소득세",
+    "claimant_kind": "기타",
+    "filed_return": false,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": null,
+    "eligible": false,
+    "eligible_note": "원고는 법정신고기한 후 2015. 3. 31. 기한 후 신고·납부. 구 국세기본법 체제에서는 기한 후 신고에 대한 경정청구가 허용되지 않는다는 점을 판시 이유로 언급(2019. 12. 31. 개정 제45조의2는 허용). 경정청구 자체는 이 사건에서 하지 않음.",
+    "timely": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "쟁점은 제45조의3 기한 후 신고에 대한 결정의 외부적 성립(처분성)이다. 답변서·준비서면에서 내부 결정을 밝히거나 가산세감면 거부를 통지한 것만으로는 결정의 통지가 아니므로 처분이 존재하지 않는다고 보아, 이를 신고시인결정 처분으로 본 원심을 직권 파기환송.",
+    "legal_rules": [
+     "신고시인결정 통지를 항고소송 대상 처분으로 인정하는 취지는 기한 후 신고에 대한 경정청구가 허용되지 않는 구 국세기본법 체제에서 납세의무자에게 쟁송을 통한 권리구제 기회를 주는 데 있다(2019. 12. 31. 개정 국세기본법 제45조의2는 기한 후 신고에도 경정청구를 허용).",
+     "과세관청이 기한 후 신고에 대하여 내부적 결정을 하였더라도 납세의무자에게 공식적인 방법으로 통지하지 않으면 결정이 외부적으로 성립하였다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "신고시인결정의 통지를 항고소송의 대상이 되는 처분으로 인정한 취지는 과세관청이 납세의무자가 제출한 신고서와 동일한 내용으로 과세표준과 산출세액을 결정한 것으로 봄으로써 특히 기한 후 신고에 대한 경정청구가 허용되지 않는 구 국세기본법 체제 아래서 납세의무자에게 쟁송을 통한 권리구제의 기회를 주는 데 그 의미가 있다."
+ },
+ {
+  "case": "2017두58991",
+  "date": "2020-06-25",
+  "file": "대법원_2020-06-25_2017두58991.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "당초 처분 취소소송에서 이미 주장·배척된 대여계약 취소를 이유로 한 경정청구 거부처분 취소청구가 선행 확정판결의 기판력에 저촉되는지(원고 1, 2, 4, 5)",
+    "claim_type": "subsequent",
+    "tax_type": "종합소득세(이자소득)",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": "2015-06-12",
+    "deadline_years_applied": null,
+    "subsequent_event": "차용인들의 기망을 이유로 한 대여계약 취소 의사표시(원고 1은 2013. 6. 12.과 2015. 6. 1., 원고 2·4·5는 2013. 6. 18.과 2015. 5. 21.)",
+    "subsequent_event_kind": "contract_rescission",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": null,
+    "eligible_note": "당초 처분 2012. 5. 29.경~2012. 6. 5.경, 선행 취소소송 패소판결 2014. 12. 11.~2015. 7. 25. 확정, 거부처분 2015. 6. 29.~2015. 8. 13.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "other",
+    "holding_note": "감액경정청구 거부처분 취소소송의 소송물은 과세표준 및 세액의 객관적 존부로서 당초 처분 취소소송과 같고, 계약 취소는 선행 소송 변론종결 전에 이미 행사한 공격방어방법이므로 기판력에 저촉되어 청구는 기각되어야 한다. 소송물이 다르다고 보아 청구를 인용한 원심을 직권 파기환송.",
+    "legal_rules": [
+     "감액경정청구에 대한 거부처분 취소소송의 심판대상은 과세표준신고서에 기재된 과세표준 및 세액의 객관적인 존부이고, 그 위법을 내세우는 개개의 위법사유는 공격방어방법에 불과하다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "기망을 이유로 대여계약을 취소하였으나 이자를 반환하지 않고 보유하는 경우 이자소득이 소멸하여 후발적 경정청구가 받아들여지는지(원고 3)",
+    "claim_type": "subsequent",
+    "tax_type": "종합소득세(이자소득)",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": "2015-06-12",
+    "deadline_years_applied": null,
+    "subsequent_event": "2015. 5. 21. 차용인들의 기망을 이유로 한 대여계약 취소 의사표시",
+    "subsequent_event_kind": "contract_rescission",
+    "event_date": "2015-05-21",
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": null,
+    "eligible_note": "이자 반환 여부를 심리하도록 환송.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "대여계약을 적법하게 취소하였더라도 이자를 반환하지 않고 보유하고 있다면 담세력 있는 이자소득이 여전히 존재하므로, 이자 반환 여부를 따져 거부처분의 위법 여부를 판단하여야 한다. 취소만으로 이자소득이 없어졌다고 본 원심을 직권 파기환송(반환되었다면 결론이 달라질 수 있음).",
+    "legal_rules": [
+     "과세소득은 경제적 측면에서 현실로 이득을 지배·관리하며 향수하여 담세력이 있으면 족하고 원인관계에 대한 법률적 평가가 반드시 적법·유효할 필요는 없으므로, 계약이 취소되었더라도 수령한 이자를 반환하지 않고 보유하면 이자소득은 여전히 존재한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두46485",
+  "date": "2020-11-26",
+  "file": "대법원_2020-11-26_2014두46485.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수증자 사망으로 상속개시 후 사해행위취소 판결로 증여계약이 취소되고 재산이 원상회복된 경우 상속인이 상속세에 대해 후발적 경정청구를 할 수 있는지",
+    "claim_type": "subsequent",
+    "tax_type": "상속세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "신용보증기금·신한은행의 사해행위취소 판결에 의한 증여계약 취소 및 증여자 책임재산으로의 원상회복(강제집행)",
+    "subsequent_event_kind": "not_subsequent",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": null,
+    "eligible_note": "상속세 부과처분 후 경정청구 거부. 구체 일자는 판결에 기재 없음.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "사해행위취소와 원상회복은 채무자가 직접 권리를 취득하거나 소급하여 책임재산으로 회복되는 것이 아니므로, 상속인은 후발적 경정청구로 상속세 납세의무를 면할 수 없다. 경정청구 거부처분이 적법하다는 원심을 지지하여 상고기각.",
+    "legal_rules": [
+     "채권자취소권 행사로 사해행위가 취소되고 일탈재산이 원상회복되더라도 채무자가 일탈재산에 대한 권리를 직접 취득하거나 소급하여 책임재산으로 회복되는 것이 아니다.",
+     "수증자 사망으로 상속개시 후 사해행위취소 판결로 증여계약이 취소되고 상속재산이 원상회복되었더라도 수증자의 상속인은 국세기본법 제45조의2 제2항의 후발적 경정청구를 통해 상속세 납세의무를 면할 수 없다."
+    ]
+   }
+  ],
+  "quote": "재산을 증여받은 수증자가 사망하여 증여받은 재산을 상속재산으로 한 상속개시가 이루어졌다면, 이후 사해행위취소 판결에 의하여 그 증여계약이 취소되고 상속재산이 증여자의 책임재산으로 원상회복되었다고 하더라도, 수증자의 상속인은 국세기본법 제45조의2 제2항이 정한 후발적 경정청구를 통하여 상속재산에 대한 상속세 납세의무를 면할 수 없다."
+ },
+ {
+  "case": "2020두53699",
+  "date": "2021-04-08",
+  "file": "대법원_2021-04-08_2020두53699.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "물상보증인의 담보부동산 경매 매각 후 채무자 파산으로 구상권 행사가 불가능해진 것이 양도소득세 후발적 경정청구사유인지",
+    "claim_type": "subsequent",
+    "tax_type": "양도소득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "경매(매각대금 2016. 10. 12. 납부) 후 채무자 주식회사 마아테크놀러지에 대한 2020. 6. 30. 파산선고로 구상권 행사 불가능",
+    "subsequent_event_kind": "not_subsequent",
+    "event_date": "2020-06-30",
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": null,
+    "eligible_note": "경정청구가 아니라 2017. 10. 31. 양도소득세 부과처분 취소소송에서 후발적 경정청구사유를 이유로 처분 위법을 주장.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "구상권은 대위변제의 효과로 발생하는 것이지 경매의 대가가 아니므로 채무자 파산으로 구상권을 행사할 수 없게 되어도 양도소득 성립에 영향이 없고, 과세표준과 세액 산정 근거에 변동을 가져오지 않아 후발적 경정청구사유가 아니다. 시행령 제25조의2 제2호, 제4호 사유에 해당한다고 본 원심을 파기환송.",
+    "legal_rules": [
+     "국세기본법 제45조의2 제2항의 후발적 경정청구는 납세의무 성립 후 일정한 후발적 사유의 발생으로 과세표준과 세액을 산정하는 근거가 된 사항에 변동이 생긴 경우에 할 수 있다.",
+     "물상보증인이 담보로 제공한 부동산이 경매로 매각된 후 채무자의 파산 등으로 구상권 행사가 불가능하게 되었더라도 국세기본법 제45조의2 제2항, 시행령 제25조의2의 후발적 경정청구사유에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "물상보증인이 담보로 제공한 부동산이 경매절차에서 매각된 다음 채무자의 파산 등으로 물상보증인의 구상권 행사가 불가능하게 되었더라도, 이는 목적부동산의 매각에 따른 물상보증인의 양도소득이 성립하는지 여부에는 아무런 영향을 미치지 않는다. 따라서 위와 같은 사정이 발생하더라도 양도소득세 과세표준과 세액을 산정하는 근거가 된 사항에 변동을 가져오지 않으므로, 국세기본법 제45조의2 제2항, 같은 법 시행령 제25조의2가 정한 후발적 경정청구사유에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "2019두50946",
+  "date": "2022-02-10",
+  "file": "대법원_2022-02-10_2019두50946.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2018. 12. 31. 법률 제16097호로 개정되기 전의 것)",
+   "law_promulgation_no": "16097"
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천징수분 법인세에 관하여 지급명세상 수령 명의자가 아닌 국내원천소득의 실질귀속자도 제45조의2 제1항, 제4항 제3호에 따라 경정청구를 할 수 있는지",
+    "claim_type": "withholding",
+    "tax_type": "법인세(원천징수)",
+    "claimant_kind": "원천납세의무자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": "2016-06-29",
+    "deadline_years_applied": null,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": true,
+    "eligible_note": "삼성전자가 2012~2015 사업연도 사용료를 원고 라이센싱 지피 명의 계좌로 지급하고 원천징수분 법인세 납부. 원고들이 2016. 6. 29. 경정청구, 피고 무응답. 원고 코포레이션이 실질귀속자인지는 환송 후 심리 대상. 경정거부처분 취소소송의 소송물·처분사유 변경 쟁점은 별도(경정청구 요건 아님).",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "원천징수의무자는 실질귀속자를 기준으로 원천징수할 의무가 있으므로 소득의 실질귀속자는 제45조의2 제1항, 제4항 제3호에 따라 경정청구를 할 수 있다. 사용료가 라이센싱 지피 명의 계좌로 지급되었다는 이유로 원고 코포레이션의 경정청구권을 부정해 소를 각하한 원심을 파기환송.",
+    "legal_rules": [
+     "원천징수의무자는 특별한 사정이 없는 한 실질과세의 원칙에 따라 국내원천소득의 실질귀속자를 기준으로 법인세를 원천징수할 의무가 있으므로, 소득의 실질귀속자는 구 국세기본법 제45조의2 제1항, 제4항 제3호에 따라 과세표준과 세액의 경정을 청구할 수 있다.",
+     "경정거부처분 취소소송의 소송물은 정당한 세액의 객관적 존부이고, 과세관청은 사실심 변론종결 시까지 처분의 동일성이 유지되는 범위에서 처분사유를 교환·변경할 수 있다."
+    ]
+   }
+  ],
+  "quote": "원천징수의무자는 특별한 사정이 없는 한 실질과세의 원칙에 따라 국내원천소득의 실질귀속자를 기준으로 해당 소득에 대한 법인세를 원천징수할 의무가 있으므로, 소득의 실질귀속자는 구 국세기본법 제45조의2 제1항, 제4항 제3호에 따라 과세표준과 세액의 경정을 청구할 수 있다고 보아야 한다."
+ },
+ {
+  "case": "2017두31347",
+  "date": "2022-03-31",
+  "file": "대법원_2022-03-31_2017두31347.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것)",
+   "law_promulgation_no": "13552"
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "감자대가·배당금의 실질귀속자를 모회사로 본 원천징수 부과처분이 현물출자에 따른 증권거래세의 후발적 경정청구사유(제45조의2 제2항 제2호 귀속 변경 결정·경정)인지",
+    "claim_type": "subsequent",
+    "tax_type": "증권거래세",
+    "claimant_kind": "신고납세자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": "2013-09-10",
+    "deadline_years_applied": null,
+    "subsequent_event": "피고의 2013. 7. 8. 원고 한국다우코닝에 대한 원천징수 법인세 등 부과 등 처분(감자대가·배당금 실질귀속자를 DCC로 봄)",
+    "subsequent_event_kind": "not_subsequent",
+    "event_date": "2013-07-08",
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": null,
+    "eligible_note": "원고 다우코닝코리아는 2009. 8. 28. 현물출자 관련 증권거래세 납부. 피고는 2013. 11. 7. 통상의 경정청구기간 경과를 이유로 거부. 통상 청구기간 도과 자체는 다투어지지 않았고 후발적 경정청구 해당 여부가 쟁점.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "부과 등 처분은 현물출자의 사법상 효력에 영향이 없어 현물출자에 따른 주권양도는 증권거래세 과세대상이고, 제45조의2 제2항 제2호의 '과세물건의 귀속을 제3자에게로 변경시키는 결정 또는 경정' 등의 후발적 사유가 없어 경정청구가 후발적 경정청구로서 적법하지 않다는 원심을 지지하였다. 실질귀속자·의제배당 쟁점은 경정청구 요건과 무관.",
+    "legal_rules": [
+     "실질귀속자를 달리 보아 한 원천징수 법인세 부과처분이 현물출자의 사법상 효력에 영향을 미치지 않는 이상, 현물출자에 따른 주권양도의 증권거래세에 관하여 제45조의2 제2항 제2호의 후발적 경정청구 사유가 있다고 할 수 없다(원심 판단 수긍)."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2021두35346",
+  "date": "2024-06-17",
+  "file": "대법원_2024-06-17_2021두35346.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2022. 12. 31. 법률 제19189호로 개정되기 전의 것)",
+   "law_promulgation_no": "19189"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실질적 경영자와 공모해 법인 자금을 횡령한 소득처분 귀속자가 형사재판 중 횡령금 상당액을 피해법인에 지급한 것이 후발적 경정청구사유인지",
+    "claim_type": "subsequent",
+    "tax_type": "종합소득세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "형사재판 항소심 중 2015. 5.경 채권양도 및 변제공탁으로 횡령한 사용료 상당액 대부분을 피해법인에 지급",
+    "subsequent_event_kind": "not_subsequent",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": null,
+    "eligible_note": "2014. 6.~10.경 기타소득 소득처분, 2017. 9. 1. 종합소득세 경정·고지 처분 취소소송에서 후발적 사유 주장. 지급일은 '2015. 5.경'으로만 기재.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "후발적 경정청구사유는 법령이 열거한 사유로 제한되고, 횡령금은 필요적 몰수·추징 대상인 뇌물과 달리 경제적 이익의 상실가능성이 내재되어 있다고 단정할 수 없으며 형사재판 중 지급은 양형상 이익을 얻기 위한 행위이므로 특별한 사정이 없는 한 후발적 경정청구사유가 아니다. 이를 후발적 사유로 보아 처분을 위법하다고 한 원심을 파기환송(2014두5514 전원합의체 판결은 사안이 다름).",
+    "legal_rules": [
+     "입법자는 조세법률관계의 안정성을 위하여 법령에서 열거한 일정한 후발적 사유로 과세표준 및 세액의 산정기초에 변동이 생긴 경우로 후발적 경정청구사유를 제한하고 있다.",
+     "법인의 실질적 경영자와 공모하여 법인 자금을 횡령하여 소득처분으로 귀속자에게 소득세 납세의무가 성립한 이상, 사후에 귀속자가 형사재판에 이르러 횡령금 상당액을 피해법인에 지급하였더라도 특별한 사정이 없는 한 후발적 경정청구사유에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "법인의 실질적 경영자와 공모하여 법인의 자금을 횡령한 경우, 과세관청이 횡령금 상당액이 사외에 유출되었다고 보아 소득처분을 하여 그 귀속자에게 소득세 납세의무가 성립한 이상, 사후에 그 귀속자가 형사재판에 이르러 해당 횡령금 상당액을 피해법인에 지급하였다고 하더라도, 이는 특별한 사정이 없는 한 구 국세기본법 제45조의2 제2항 등의 후발적 경정청구사유에 해당하지 않는다고 봄이 타당하다."
+ },
+ {
+  "case": "2021두39997",
+  "date": "2024-06-27",
+  "file": "대법원_2024-06-27_2021두39997.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2019. 12. 31. 법률 제16841호로 개정되기 전의 것)",
+   "law_promulgation_no": "16841"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증액경정처분에 대한 불복기간 내에 다투지 않은 신고납세자가 5년 내 통상의 경정청구를 할 수 있는지, 거부처분 취소소송에서 증액경정사유도 다툴 수 있는지와 그 한도",
+    "claim_type": "ordinary",
+    "tax_type": "법인세",
+    "claimant_kind": "신고납세자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2016-07-20",
+    "deadline_years_applied": 5,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": true,
+    "eligible_note": "2014 사업연도 법인세 2015. 3. 31. 신고·납부(554,866,321원), 2015. 12. 22. 증액경정처분(2,290,534,244원), 2016. 7. 20. 경정청구, 2016. 9. 12. 거부. 증액경정 불복기간 경과 시 증가분은 취소를 구할 수 없고 당초 신고세액 한도로만 취소 가능.",
+    "timely": true,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "법정신고기한 내 신고한 납세자는 결정·경정에 대해 불복기간 내 다투지 않았어도 5년의 경정청구기간 내에서 경정청구를 할 수 있고, 거부처분 취소소송에서 과다신고사유와 증액경정사유를 함께 다툴 수 있다(다만 불복기간 경과 시 당초 신고세액 한도). 거부처분을 위법하다고 본 원심을 지지하여 피고 상고를 기각하였다.",
+    "legal_rules": [
+     "과세표준신고서를 법정신고기한 내에 제출한 납세자가 그 후 과세관청의 결정이나 경정으로 인한 처분에 대하여 불복기간 내에 다투지 않았더라도 5년의 경정청구기간 내에서는 경정청구권을 행사할 수 있다.",
+     "납세자는 감액경정청구 거부처분 취소소송에서 당초 신고의 과다신고사유뿐 아니라 과세관청의 증액경정사유도 함께 주장하여 다툴 수 있다.",
+     "증액경정처분에 대한 불복기간이 경과한 경우 구 국세기본법 제45조의2 제1항 단서에 따라 증가된 과세표준 및 세액에 관하여는 취소를 구할 수 없고 당초 신고한 과세표준 및 세액을 한도로만 취소를 구할 수 있다."
+    ]
+   }
+  ],
+  "quote": "과세표준신고서를 법정신고기한 내에 제출한 납세자가 그 후 이루어진 과세관청의 결정이나 경정으로 인한 처분에 대하여 소정의 불복기간 내에 다투지 아니하였더라도 5년의 경정청구기간 내에서는 경정청구권을 행사하는 데에는 아무런 영향이 없다."
+ },
+ {
+  "case": "2025두34152",
+  "date": "2025-11-13",
+  "file": "대법원_2025-11-13_2025두34152.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2022. 12. 31. 법률 제19189호로 개정되기 전의 것)",
+   "law_promulgation_no": "19189"
+  },
+  "is_45_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실질적 경영자의 횡령금이 부패재산몰수법 제6조에 따라 추징되고 피해법인에 환부된 것이 소득처분에 따른 소득세의 후발적 경정청구사유인지",
+    "claim_type": "subsequent",
+    "tax_type": "종합소득세",
+    "claimant_kind": "원천납세의무자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "업무상횡령 유죄판결에서 부패재산몰수법 제6조 제1항 등에 따른 횡령금 추징 확정, 추징금 납부 완료 및 피해 회사들에 대한 환부 결정",
+    "subsequent_event_kind": "not_subsequent",
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": null,
+    "eligible": null,
+    "eligible_note": "원고는 소득금액변동통지에 따라 이미 납부한 세액의 감액경정을 환부 결정 이전에 청구. 구체 일자는 판결에 기재 없음.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "not_subsequent",
+    "holding_note": "횡령금 지급은 특별한 사정이 없는 한 후발적 경정청구사유가 아니라는 2021두35346 법리는 횡령금이 부패재산몰수법에 따라 몰수·추징되어 피해법인에 환부된 경우에도 적용된다. 뇌물 등에 대한 몰수·추징과 달리 범죄피해재산 몰수·추징은 피해회복 목적의 환부 선행절차이므로, 경정청구 거부가 적법하다는 원심을 지지하여 상고기각.",
+    "legal_rules": [
+     "법인의 실질적 경영자와 공모하여 횡령한 금액이 소득처분되어 귀속자에게 소득세 납세의무가 성립한 이상, 사후에 귀속자가 형사재판에서 횡령금 상당액을 피해법인에 지급하였더라도 특별한 사정이 없는 한 후발적 경정청구사유가 아니다.",
+     "위 법리는 횡령금이 부패재산몰수법 제6조 제1항에 따라 몰수·추징되고 같은 조 제2항에 따라 피해법인에 환부된 경우에도 적용된다.",
+     "뇌물 등 위법소득에 대하여 몰수·추징이 이루어졌다면 납세자는 그 몰수·추징을 사유로 후발적 경정청구를 할 수 있으나, 횡령금은 경제적 이익의 상실가능성이 근본적으로 내재되어 있다고 볼 수 없어 피해법인에 환원하였더라도 원칙적으로 상실가능성의 현실화로 평가할 수 없다."
+    ]
+   }
+  ],
+  "quote": "위와 같은 법리는 횡령금이 부패재산몰수법 제6조 제1항에 따라 몰수·추징되고 같은 조 제2항에 따라 피해법인에 환부된 경우에도 마찬가지로 적용된다고 보는 것이 타당하다."
+ },
+ {
+  "case": "2024두33914",
+  "date": "2026-03-12",
+  "file": "대법원_2026-03-12_2024두33914.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "감액경정청구 시 주장하지 않은 사유를 경정거부처분 취소소송에서 새로 주장할 수 있는지",
+    "claim_type": "ordinary",
+    "tax_type": "부가가치세(대리납부)",
+    "claimant_kind": "기타",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": "2015-01-29",
+    "deadline_years_applied": null,
+    "subsequent_event": "대법원 2022. 7. 28. 선고 2018두39621 판결(선행판결) 선고 후 청구원인 추가·변경(후발적 경정청구로 다툰 것은 아님)",
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": null,
+    "eligible_note": "원고는 2012년 제1기·제2기 부가가치세를 대리납부한 신용카드사. 경정청구 2015. 1. 29., 거부 2015. 3. 26. 청구 적격·기간은 쟁점이 아님.",
+    "timely": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "경정거부처분 취소소송의 심판대상은 과세표준 및 세액의 객관적 존부이고 개개 위법사유는 공격방어방법이므로 경정청구 당시 주장하지 않은 사유도 소송에서 주장할 수 있다(원심의 주문 처리 수긍). 파기 사유는 발급사일일분담금의 원천세 상당액을 공급가액에 포함한 부가가치세 과세표준 산정의 법리오해로 경정청구 요건과 무관.",
+    "legal_rules": [
+     "감액경정청구에 대한 거부처분 취소소송의 심판대상은 과세표준신고서에 기재된 과세표준 및 세액의 객관적 존부이고, 감액경정청구 시 개개 위법사유를 모두 주장할 필요는 없으며 청구 당시 주장하지 않은 사항도 거부처분 취소소송에서 새로 주장할 수 있다.",
+     "과세관청은 사실심 변론종결 시까지 처분의 동일성이 유지되는 범위에서 처분사유를 교환·변경할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2022두38199",
+  "date": "2026-05-14",
+  "file": "대법원_2026-05-14_2022두38199.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2019. 12. 31. 법률 제16841호로 개정되기 전의 것)",
+   "law_promulgation_no": "16841"
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비영리내국법인이 결산조정사항인 고유목적사업준비금 손금산입을 소급 철회하고 수입배당금 익금불산입을 적용해 달라는 통상의 경정청구를 할 수 있는지",
+    "claim_type": "ordinary",
+    "tax_type": "법인세",
+    "claimant_kind": "신고납세자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2016-12-30",
+    "deadline_years_applied": null,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": false,
+    "eligible_note": "2011 사업연도분 경정청구 2016. 12. 30.(2개월 내 무통지), 2012 사업연도분 2017. 10. 13.(2018. 3. 29. 거부). 고유목적사업준비금을 설정·손금산입하여 신고·납부. 청구기간은 쟁점이 아님.",
+    "timely": null,
+    "holding": "denied",
+    "holding_reason": "other",
+    "holding_note": "고유목적사업준비금 손금산입을 선택해 결산에 반영한 이상 특별한 사정이 없는 한 소급 철회는 허용되지 않고, 이를 내세운 제45조의2 제1항 경정청구도 불가능하다. 경정청구를 허용해 2011 사업연도 거부처분 일부를 위법하다고 본 원심 중 피고 패소 부분을 파기환송(원고 상고는 기각, 일부 파기).",
+    "legal_rules": [
+     "비영리내국법인이 고유목적사업준비금의 손금산입 적용을 선택하여 이미 결산에 반영하여 손금으로 계상한 이상, 나중에 이를 소급적으로 철회하는 것은 법령상 다른 정함 등 특별한 사정이 없는 한 허용되지 않고, 구 법인세법 제29조 제2항에 따라 지출한 것으로 보는 경우에도 같다.",
+     "납세자인 비영리내국법인이 그러한 소급적 철회를 내세워 구 국세기본법 제45조의2 제1항의 경정청구를 하는 것도 다른 특별한 사정이 없는 한 불가능하다."
+    ]
+   }
+  ],
+  "quote": "납세자인 비영리내국법인이 이러한 소급적 철회를 내세워 구 국세기본법(2019. 12. 31. 법률 제16841호로 개정되기 전의 것) 제45조의2 제1항 소정의 경정청구를 하는 것도 다른 특별한 사정이 없는 한 불가능하다고 보아야 한다."
+ },
+ {
+  "case": "2022두34425",
+  "date": "2026-05-29",
+  "file": "대법원_2026-05-29_2022두34425.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신고납부 법인세의 감액경정청구 거부처분 취소소송에서 거부처분 적법성의 증명책임 소재",
+    "claim_type": "ordinary",
+    "tax_type": "법인세",
+    "claimant_kind": "신고납세자",
+    "filed_return": true,
+    "filing_due_date": null,
+    "claim_date": "2018-05-18",
+    "deadline_years_applied": null,
+    "subsequent_event": null,
+    "subsequent_event_kind": null,
+    "event_date": null,
+    "subsequent_window_months": null,
+    "assessed_before": false,
+    "eligible": null,
+    "eligible_note": "원고는 참여지분 10% 전제로 2013~2015 사업연도 법인세를 신고·납부한 뒤 2018. 5. 18. 참여지분 5%를 이유로 감액·환급 경정청구, 2개월 내 무통지로 거부. 청구 적격·기간은 쟁점이 아님.",
+    "timely": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "감액경정청구 거부처분 취소소송에서도 거부처분 적법성의 증명책임은 원칙적으로 과세관청에 있다는 원심 전제를 수긍하였다. 다만 참여지분 양도의 효력은 인도네시아법에 따라 판단해야 하고 선행조건 성취 사정도 없는데 양도를 인정한 원심을 직권 파기환송(납세자에게 불리한 방향). 경정청구 요건 자체의 판단은 아님.",
+    "legal_rules": [
+     "신고납부방식 조세에 대한 감액경정청구를 받은 과세관청은 신고된 과세표준 및 세액이 객관적으로 정당한 과세표준 및 세액을 초과하는지 조사·확인할 의무가 있다.",
+     "감액경정청구 거부처분 취소소송의 심판대상은 신고된 과세표준 및 세액의 객관적 존부이고, 거부처분의 적법성에 대한 증명책임은 원칙적으로 과세관청에 있으나, 과세관청의 일응의 증명이 있으면 예외적 사정의 증명 필요는 납세의무자에게 돌아간다."
+    ]
+   }
+  ],
+  "quote": "감액경정청구 거부처분 취소소송에서도 처분사유 등 거부처분의 적법성에 대한 증명책임은 원칙적으로 과세관청에 있다. 다만 과세관청에 의하여 경정거부처분의 적법성에 대하여 합리적으로 수긍할 수 있는 일응의 증명이 있는 경우에는 증명의 곤란, 공평의 관념 등에 비추어, 그와 상반되는 예외적인 특별한 사정에 관한 증명의 필요는 구체적인 자료를 제출하기 용이한 납세의무자에게 돌아간다."
+ },
+ {
+  "case": "2026두30077",
+  "date": "2026-09-02",
+  "file": "대법원_2026-09-02_2026두30077.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "is_45_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "용지매매계약 해제로 연부이자에 관한 부수 약정이 소급 실효되면 소득 미실현으로 확정되어 2011 사업연도 익금산입 법인세 부과가 위법한지(후발적 경정청구제도의 취지)",
+    "claim_type": "subsequent",
+    "tax_type": "법인세",
+    "claimant_kind": "부과처분 받은 자",
+    "filed_return": null,
+    "filing_due_date": null,
+    "claim_date": null,
+    "deadline_years_applied": null,
+    "subsequent_event": "PFV의 대출금 미상환에 따른 용지매매계약 자동 해제(2013. 7. 1.), 원고가 2013. 7. 4. 해제 통보, 이후 민사판결로 2013. 7. 1. 해제 확정",
+    "subsequent_event_kind": "contract_rescission",
+    "event_date": "2013-07-01",
+    "subsequent_window_months": null,
+    "assessed_before": true,
+    "eligible": null,
+    "eligible_note": "경정청구가 아니라 2011 사업연도 법인세 부과처분 취소소송. 국세기본법 제45조의2 제2항은 권리확정주의 해석의 근거(입법 취지)로만 인용. 민사판결 확정일은 판결에 기재 없음.",
+    "timely": null,
+    "holding": "allowed",
+    "holding_reason": "all_met",
+    "holding_note": "권리확정주의상 납세의무가 성립했더라도 후발적 사유로 소득이 실현되지 아니하는 것으로 확정되면 특별한 사정이 없는 한 법인세를 부과할 수 없고, 이는 제45조의2 제2항의 취지에도 부합한다. 계약 해제의 적법 여부와 연부이자 약정의 실효 여부를 심리하지 않은 원심 중 2011 사업연도 부분을 파기환송(나머지 상고기각, 일부 파기).",
+    "legal_rules": [
+     "소득의 원인이 되는 권리가 확정적으로 발생하여 납세의무가 성립하였더라도 일정한 후발적 사유로 소득이 실현되지 아니하는 것으로 확정되었다면 원칙적으로 그에 따른 법인세를 부과할 수 없고, 이는 국세기본법 제45조의2 제2항의 입법 취지에 부합한다.",
+     "대손금처럼 후발적 사유 발생 사업연도의 차감사유로 별도 규정하거나 매출에누리·매출환입처럼 기업회계 관행에 따라 발생 사업연도에서 차감 신고해 온 특별한 사정이 있으면 후발적 사유는 당초 납세의무에 영향을 미칠 수 없다."
+    ]
+   }
+  ],
+  "quote": "소득의 원인이 되는 권리가 확정적으로 발생하여 과세요건이 충족됨으로써 일단 납세의무가 성립하였다 하더라도 일정한 후발적 사유의 발생으로 말미암아 소득이 실현되지 아니하는 것으로 확정되었다면, 당초 성립하였던 납세의무는 그 전제를 상실하여 원칙적으로 그에 따른 법인세를 부과할 수 없다고 보아야 한다."
+ }
+]

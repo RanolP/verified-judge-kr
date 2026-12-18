@@ -1,0 +1,2032 @@
+[
+ {
+  "case": "78누169",
+  "date": "1979-06-26",
+  "file": "대법원_1979-06-26_78누169.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대지면적 300평 초과 기준(시행령 제84조의3 제2호 (2)목) 고급주택은 대지와 건물이 동일인 소유여야 하는지",
+    "kind": "luxury",
+    "event_date": "1976-04-22",
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "other",
+    "holding_note": "원고는 건물만 취득하고 대지는 타인 소유로 남았다. 대지면적 기준 고급주택 규정은 대지와 건물이 동일인 소유임을 전제한다고 보아 중과처분을 위법하다고 한 원심을 지지, 피고 상고기각. 피고가 산정한 과세표준액 8,599,688원은 법원이 인정한 시가표준액으로 명시되지 않아 value null. 대지 300평은 평 단위만 기재(㎡ 없음). 이후 90누1915는 동일인 소유 불요로 반대 취지 판시.",
+    "legal_rules": [
+     "'1구의 건축물의 대지면적이 300평을 초과하는 것으로서 그 건축물의 과세시가표준액이 500만원을 초과하는 주거용 건축물'인 고급주택이라고 하려면 대지와 건물이 동일인의 소유임을 요한다."
+    ]
+   }
+  ],
+  "quote": "지방세법시행령 제84조의3, 제2호 2목 \" 1구의 건축물의 대지면적이 300평을 초과하는 것으로서 그 건축물의 과세시가표준액이 500만원을 초과하는 주거용 건축물\" 이라는 규정에서 말하는 구급주택이라고 하려면 대지와 건물이 동일인의 소유임을 요한다."
+ },
+ {
+  "case": "81누118",
+  "date": "1982-09-14",
+  "file": "대법원_1982-09-14_81누118.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "농지 5,000평 위 주택이 영농용 상시 주거용인지, 재산세 중과 대상 별장용 건축물인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "villa",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": false,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고 가족은 상주한 일 없이 서울에 주소를 두고 휴일에 내왕했고, 양돈·양계는 일시적, 과수는 자가소비 정도여서 영농용 상시 주거가 아니라 휴양·위락용이며 관리인 거주는 일시적 방편이라고 본 원심을 지지. 부속건물까지 별장용 건축물에 포함한 것도 적법. 면적은 평 단위만 기재되어 null, 과세기준일 미기재.",
+    "legal_rules": [
+     "관리인이 건물 관리를 위하여 일시적으로 거주하더라도 소유자 가족의 휴양·위락 용도로 사용되는 건축물은 재산세 중과 대상 별장용 건축물에 해당한다."
+    ]
+   }
+  ],
+  "quote": "그 건물을 영농을 위한 상시주거용 건축물이라고 하기보다는 가족의 휴양 또는 위락의 용도로 사용되는 건축물이라고 할 것으로 설사 소외인들이 건물관리를 위하여 일시적으로 거주하고 있다고 하여도 지방세법 소정의 재산세 중과세의 대상인 별장용 건축물에 해당한다."
+ },
+ {
+  "case": "83누32",
+  "date": "1983-05-24",
+  "file": "대법원_1983-05-24_83누32.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기존 주택과 인접 대지에 별도 등기된 지하차고 건물을 신축한 경우 1구의 건물로 보아 연면적 100평 초과 고급주택(증축으로 된 고급주택)인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "1구의 건물 여부는 외기분단성·용도성이나 등기가 아니라 전체로서 하나의 주거용으로 제공되는지로 가려야 하고, 정원·차고로 쓰인 신축 차고는 본건물과 1구로서 연면적 100평 초과 고급주택에 해당한다고 보았다. 차고를 독립 건물로 본 원심을 법리오해로 파기환송. 면적은 평 단위만 기재되어 null, 시가표준액 미기재.",
+    "legal_rules": [
+     "고급주택 판단에서 1구의 건물인지는 전체로서 경제적 용법에 따라 하나의 주거용으로 제공되는지에 의하여 합목적적으로 가려야 하고, 외기분단성·용도성 등 외형이나 민사상 거래관념만으로 가릴 것이 아니다.",
+     "일반건축물을 증축 또는 개축하여 고급주택이 된 경우는 등기법상 1개의 건물로 표시변경등기가 되어야 하는 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "일반 건축물을 증·개축하여 고급주택이 된 건물은 전체로서 경제적 용법에 따라 하나의 주거용으로 제공된 것이냐의 여부에 의하여 합목적적으로 가려져야 하고 단순히 외기분단성이나 용도성등 그 외형이나 민사상의 거래관념에만 의하여 가릴 것이 아니므로"
+ },
+ {
+  "case": "83누568",
+  "date": "1984-03-27",
+  "file": "대법원_1984-03-27_83누568.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "여러 세대가 임차·공용하는 연면적 104.03평 주거용 건물이 고급주택인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": null,
+    "land_area": null,
+    "value": 21908718,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "연면적 104.03평, 과세시가표준액 21,908,718원으로 기준(100평, 1,500만원)을 초과하므로 여러 세대가 임차·공용하더라도 고급주택이라는 원심을 지지. 면적은 평 단위만 기재되어 building_area null.",
+    "legal_rules": [
+     "연면적과 과세시가표준액 기준을 초과하는 주거용 건물은 구조상 여러 세대가 임차·입주할 수 있거나 실제 여러 세대 주거에 공용되더라도 고급주택에 해당한다."
+    ]
+   }
+  ],
+  "quote": "연면적 104.03평, 과세시가표준액 21,908,718원이 되는 주거용 건물은 그 건물구조가 여러 세대가 임차하여 입주사용할 수 있게 되어 있다거나 실제로 여러 세대의 주거에 공용되고 있다 하더라도 … 기준치(연면적 100평, 과세시가표준액 1,500만원)를 초과하므로 고급주택에 해당한다."
+ },
+ {
+  "case": "84누263",
+  "date": "1984-09-25",
+  "file": "대법원_1984-09-25_84누263.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "타인 침범·잠식으로 실사용 대지가 298평(984㎡)인 경우 공부상 대지 315평(1041㎡) 전체를 고급주택 부속대지로 볼지",
+    "kind": "luxury",
+    "event_date": "1982-06-10",
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": null,
+    "land_area": 1041,
+    "value": 18998000,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": true,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "미사용 부분이 법령상 제한이 아니라 원고의 권리행사 태만이나 타인 침범·잠식 묵인에 의한 것이면 공부상 대지면적 전체가 부속대지이고, 공원용지 지정도 소유권 행사에 장애가 아니라고 본 원심을 지지. 건물 과세시가표준액은 지하실을 제외해도 18,998,000원. 건물면적은 평 단위만 기재되어 null.",
+    "legal_rules": [
+     "고급주택 대지 중 실제 사용하지 않는 부분이 법령상 제한이 아니라 소유자의 권리행사 태만이나 타인의 침범·잠식을 묵인·방임한 데 따른 것이면 공부상 대지면적 전체가 그 건물의 부속대지이다."
+    ]
+   }
+  ],
+  "quote": "이건 건물의 대지 315평중 원고가 실지 사용하고 있는 부분이 298평이라 할지라도 그 사용하지 아니하는 부분이 법률상의 제한 때문이 아니라 원고의 권리행사의 태만이나 타인의 침범 내지 잠식을 묵인, 방임함에 의한 것이 분명한 경우에 있어서는 위 공부상의 대지면적 전체가 위 건물에 부속된 대지라 할 것이다."
+ },
+ {
+  "case": "85누263",
+  "date": "1985-08-20",
+  "file": "대법원_1985-08-20_85누263.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "일시 휴업 중인 카바레(무도유흥음식점) 건물이 재산세 중과 고급오락장용 건축물인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": 851.11,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "건축물관리대장에 무도유흥음식점으로 등재되어 있고 현황이 영업장 실체를 갖춘 이상 일시 휴업 중이라도 고급오락장용 건축물이라고 본 원심을 지지. 지하 1층 851.11㎡가 고급오락장 부분(건물 전체 연면적 3,546.81㎡). 납기개시일 미기재.",
+    "legal_rules": [
+     "건축물 과세대장에 고급오락장용 건축물로 등재되어 있고 현황이 무도유흥음식점 영업장의 실체를 구비하고 있으면 일시 휴업 중이라도 고급오락장용 건축물이다."
+    ]
+   }
+  ],
+  "quote": "건축물 과세대장에 고급오락장용 건축물로 등재되어 있고 그 건물현황이 무도유흥음식점 영업장으로서의 실체를 구비하고 있는 이상 설사 무도유흥음식영업이 일시 휴업중에 있다 하더라도 고급오락장용건축물임에는 변함이 없다."
+ },
+ {
+  "case": "86누271",
+  "date": "1986-07-08",
+  "file": "대법원_1986-07-08_86누271.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법 (1981.12.31. 법률 제3488호)",
+   "law_promulgation_no": "3488"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지 소유자와 고급오락장(카바레) 건물 소유자가 다른 경우 그 부속토지가 재산세 중과 대상인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": true,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고 토지(244.5평) 위 건물 3층을 타인이 카바레로 사용하면 연면적 대비 고급오락장 면적 비율 상당 토지가 중과 대상이고 토지·건물 동일인 소유는 요건이 아니라고 본 원심을 지지. 면적은 평 단위만 기재되어 null.",
+    "legal_rules": [
+     "고급오락장용 토지에 대한 재산세 중과는 토지와 지상건물이 동일인 소유일 것을 요건으로 하지 않는다.",
+     "고급오락장이 건축물 일부에 시설된 경우 부속토지는 건축물 부속토지 중 연면적에 대한 고급오락장용 건축물 면적 비율에 해당하는 토지이다."
+    ]
+   }
+  ],
+  "quote": "고급오락장용 토지에 대하여 중과세를 함에 있어서 토지와 지상건물이 동일인의 소유에 속할 것을 중과세요건으로 하고 있지 아니하므로, 고급오락장용 건물이 토지소유자의 소유가 아니라 하여 위 토지가 중과세대상에 해당하지 않는다고 볼 수 없다."
+ },
+ {
+  "case": "85누68",
+  "date": "1986-09-09",
+  "file": "대법원_1986-09-09_85누68.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "임차인이 설치한 골프연습장 시설을 매매목적물에서 제외하고 토지만 매수한 경우 고급오락장(골프연습장) 부속토지 취득으로 중과할 수 있는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": false,
+    "holding": "not_heavy",
+    "holding_reason": "not_attached_land",
+    "holding_note": "골프연습장 시설은 매매목적물에서 제외되어 원고들은 나대지를 매수한 것이므로 중과 대상 골프연습장용 토지 취득이 아니라는 원심을 지지, 피고 상고기각. 간이시설이라 고급오락장이 아니라는 원심 이유는 법리오해이나 결론에 영향 없음.",
+    "legal_rules": [
+     "골프연습장 시설을 매매목적물에서 제외하고 토지만 매수하였다면 제3자가 불법점유하며 영업을 계속하더라도 골프연습장 부속토지를 취득한 것이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "판자·비닐 가건물 18평과 타구대·그물 정도의 간이 골프연습시설이 고급오락장용 건축물인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "객관적으로 골프연습 시설을 설비한 장소이면 구조·규모가 보잘것없어도 고급오락장용 건축물이라며 원심의 반대 판단을 법리오해로 지적했으나, 쟁점 1로 판결 결과에 영향이 없다고 함.",
+    "legal_rules": [
+     "실내외 골프연습 시설을 설비한 장소로 객관적으로 인정되면 건축물의 구조·건평·시설규모가 보잘것없더라도 취득세 중과 대상 고급오락장용 건축물에 해당한다."
+    ]
+   }
+  ],
+  "quote": "객관적으로 위와 같은 시설을 설비한 장소라고 인정되면 비록 그것이 판자와 비닐로 된 건평 18평의 가건물과 타구대 및 공이 멀리 날아가지 않도록 설치한 그물만을 시설해 둔 간이시설에 불과한 것이라 하더라도 취득세중과세대상이 되는 고급오락장용 건축물에 해당한다."
+ },
+ {
+  "case": "85누732",
+  "date": "1987-02-10",
+  "file": "대법원_1987-02-10_85누732.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "지하실 내 물탱크 등 구조물을 연건평에서 공제할 수 있는지와 연건평 105평 주택의 고급주택 해당 여부",
+    "kind": "luxury",
+    "event_date": "1984-06-01",
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "연건평 105평 6작(100평 초과), 과세표준금액 27,923,724원(1,500만원 초과)인 주거용 건물은 고급주택이고 지하실 내 물탱크·기름탱크 등은 연건평에서 공제할 구조물이 아니라고 본 원심을 지지. 판결은 '과세표준금액'이라 하여 시가표준액으로 명시하지 않아 value null, 면적은 평 단위만 기재.",
+    "legal_rules": [
+     "지하실 안에 설치된 물탱크·기름탱크 등은 건축법시행령상 연면적에서 제외되는 구조물이 아니므로 고급주택 연건평에서 공제할 수 없다."
+    ]
+   }
+  ],
+  "quote": "건물의 지하실 안에 설치되어 있는 물탱크, 기름탱크 등은 그것이 지하실 안에 설치된 것이므로 건축법시행령 제101조 제1항 제3호 \"라\"목 소정의 구조물이라고 볼 수 없어 연건평에서 이를 공제할 수 없다."
+ },
+ {
+  "case": "85누10",
+  "date": "1987-06-23",
+  "file": "대법원_1987-06-23_85누10.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1984.12.24 법률 제3757호로 개정되기 전의 것)",
+   "law_promulgation_no": "3757"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "연부취득의 취득세 과세표준과 취득시기",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "연부취득은 계약상·사실상 연부금 지급일에 지급비율만큼 취득하는 것으로 보아 과세표준을 산정한다는 원심을 지지.",
+    "legal_rules": [
+     "부동산 연부취득의 경우 계약상 또 사실상의 연부금 지급일에 연부금을 지급한 비율만큼 당해 재산을 취득하는 것으로 하여 그 금액을 취득세 과세표준으로 삼는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "토지 취득 후 2년 내 취득자의 사용승낙을 받은 제3자가 골프연습장(고급오락장)을 설치한 경우 취득자에 대한 중과 추징 가부",
+    "kind": "luxury",
+    "event_date": "1981-05-25",
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고가 1981.5.25. 경락취득한 토지를 연부매도하고 매수인에게 사용승낙하여 1982.7.1. 골프연습장이 설치되었으므로 취득 후 2년 내 고급오락장용 토지가 된 것으로 중세율 추징이 적법하다는 원심을 지지.",
+    "legal_rules": [
+     "토지 취득 후 2년 이내에 취득자가 직접 고급오락장을 설치한 경우뿐 아니라 취득자로부터 사용승낙을 받은 제3자가 설치한 경우에도 취득자는 중세율에 의한 추징을 면할 수 없다."
+    ]
+   }
+  ],
+  "quote": "취득일로부터 2년 이내에 그 취득자가 직접 당해 토지상에 고급오락장을 설치하는 경우에는 물론 그로부터 사용승낙을 받은 제3자가 이를 설치하는 경우에도 취득자는 중세율에 의한 추징을 면할 수 없다."
+ },
+ {
+  "case": "87누678",
+  "date": "1988-02-09",
+  "file": "대법원_1988-02-09_87누678.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종전 부속토지 일부 지분을 취득하지 못한 경우 대지면적 662㎡ 초과 기준 고급주택 해당 여부",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": 226.55,
+    "land_area": 654,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "undetermined",
+    "holding_reason": "below_threshold",
+    "holding_note": "원고가 경락으로 취득한 대지 지분 환산면적은 654㎡로 662㎡에 미달하므로, 취득하지 못한 지분이 독립 경제적 가치가 없거나 원고가 사용권을 가지는 등 특별한 사정을 심리하지 않고 고급주택 일부 구분취득으로 중과한 원심은 심리미진·법리오해로 파기환송. 대법원 법리 방향은 특별한 사정이 없으면 중과 불가.",
+    "legal_rules": [
+     "'1구의 건물의 대지면적'은 건물 소유자가 건물 사용을 위하여 사실상 공여한 부속토지의 면적만을 가리킨다.",
+     "새 취득자가 종전 부속토지 일부(또는 일부 지분)를 취득하지 못한 경우 특별한 사정이 없는 한 실제 취득한 토지 면적만으로 고급주택 여부를 결정한다.",
+     "취득하지 못한 부분 때문에 고급주택에 해당하지 않으면 고급주택 일부 구분취득 규정(법 제112조 제2항 후단, 시행령 제84조의3 제2항)은 적용 여지가 없다."
+    ]
+   }
+  ],
+  "quote": "위 시행령에서 규정한 '1구의 건물의 대지면적'은 건물의 소유자가 건물사용을 위하여 사실상 공여한 부속토지의 면적만을 가리키는 것이다."
+ },
+ {
+  "case": "89누138",
+  "date": "1989-10-10",
+  "file": "대법원_1989-10-10_89누138.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고급주택을 주거 이외의 용도에 공할 목적으로 승계취득(중과 제외)하였는지 판단방법",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": false,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "주거 이외 용도 목적 승계취득 여부는 공부상 표시가 아니라 취득 당시 취득자 의사를 객관적·합리적으로, 중과 회피 사술 가능성까지 고려하여 판단한다. 이유설시가 다소 미흡하나 단서 해당 주장을 배척한 원심을 지지.",
+    "legal_rules": [
+     "고급주택을 주거 이외의 용도에 공할 목적으로 승계취득하였는지는 실제 취득 당시 취득자의 의사를 객관적·합리적으로 판단하되 중과 회피를 위한 사술 가능성까지 포함한 여러 사정을 고려해야 하고 공부상 표시만 중시할 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "고급주택을 지방세법시행령 제84조의3 제1항 제2호 단서 소정의 주거이외의 용도에 공할 목적으로 승계취득하였는지의 여부는 그 실제취득당시의 당해 취득자의 의사를 객관적, 합리적으로 판단하여 해석하되, 중과세율적용을 회피할 의도로 사술을 부릴 경우가 있을 것까지를 포함한 여러 사정을 고려하여 판단해야 하는 것이지 당해 고급주택에 관한 공부상의 표시만을 중시해야 하는 것은 아니다."
+ },
+ {
+  "case": "88누3208",
+  "date": "1989-10-24",
+  "file": "대법원_1989-10-24_88누3208.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고급오락장을 고급오락장용 토지와 건축물로 규정한 시행령이 모법 위임범위를 벗어나 무효인지(무도유흥음식점 취득세 중과)",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "법 제112조 제2항의 고급오락장은 고급오락장용 토지 및 건축물을 지칭하므로 시행령 규정은 위임범위 내라고 보아 무효 주장을 배척. 중과 대상 면적이 339.41㎡에 불과하다는 주장은 원심에서 하지 않은 새 주장이라 부적법(법원 인정 면적 아님).",
+    "legal_rules": [
+     "지방세법 제112조 제2항 소정의 고급오락장은 고급오락장용 토지 및 건축물을 지칭하므로, 시행령이 이를 고급오락장용 토지와 건축물로 규정한 것은 모법의 위임 범위를 벗어난 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "같은 법 제112조 제2항 소정의 \"고급오락장\"이라 함은 고급오락장용 토지 및 건축물을 지칭하는 것임이 명백하므로 같은법시행령 제84조의3 제1항 제1호에서 같은법 제112조 제2항의 규정에 의한 고급오락장을 같은법시행령 제142조 제1항의 규정에 의한 고급오락장용 토지와 건축물로 규정한 것은 모법의 위임범위를 벗어난 것이라고 할 수 없다."
+ },
+ {
+  "case": "89누3922",
+  "date": "1990-01-25",
+  "file": "대법원_1990-01-25_89누3922.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1986.12.31. 법률 제3878호로 개정되기 전의 것)",
+   "law_promulgation_no": "3878"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영업허가 유지를 위해 기본시설을 존치한 채 휴업 중인 무도유흥음식점이 재산세 중과 고급오락장용 건축물인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": 1327.79,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "재개발로 영업이 부진해 휴업했으나 영업허가 유지를 위해 무도장 등 기본시설을 존치하고 휴업신고를 계속했다면 현황이 영업장 실체를 갖춘 고급오락장용 건축물이라고 본 원심을 지지. 고급오락장 부분 면적 1327.79㎡(지하 575.515㎡, 1층 292.5㎡, 2층 459.776㎡), 건물 연면적 4361.39㎡.",
+    "legal_rules": [
+     "무도유흥음식점 영업이 휴업 중이더라도 영업허가 유지를 위해 무도장 등 기본시설을 존치한 채 휴업신고를 계속해 왔다면 영업장의 실체를 구비한 고급오락장용 건축물로서 건축물과 부속토지에 재산세 중과세율이 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고급오락장이 건축물 일부에 시설된 경우 중과 대상 부속토지 범위 산정",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "property",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": 1327.79,
+    "land_area": 262.67,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": true,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "사실상 현황에 따라 연면적 4361.39㎡, 고급오락장 면적 1327.79㎡로 보고 부속토지 862.8㎡ 중 면적비율 상당 262.67㎡만 고급오락장 부속토지로 보아 세액을 산출한 원심을 지지.",
+    "legal_rules": [
+     "고급오락장이 건축물 일부에 시설된 경우 부속토지는 건축물 부속토지 중 연면적에 대한 고급오락장용 건축물 면적 비율에 해당하는 토지로 하며, 면적은 사실상 현황에 의한다."
+    ]
+   }
+  ],
+  "quote": "무도유흥음식점 영업이 휴업중에 있었더라도 그 영업허가를 계속 유지하기 위하여 무도장 등 기본시설을 존치하여 둔 채 휴업신고를 계속하여 왔다면, 그 건물의 사실상의 현황이 무도유흥음식점 영업장소로서의 실체를 구비하고 있는 것으로서 … 고급오락장용 건축물이라고 보아야 할 것이므로, 그 건축물과 부속토지에 대하여는 … 중과세율을 적용한 재산세를 부과하여야 한다."
+ },
+ {
+  "case": "89누5638",
+  "date": "1990-07-13",
+  "file": "대법원_1990-07-13_89누5638.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "전·답·임야를 골프장으로 조성한 공사비를 지목변경 간주취득 비용으로 보아 골프장 취득세 중과세율을 적용할 수 있는지",
+    "kind": "luxury",
+    "event_date": "1985-10-26",
+    "tax": "acquisition",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "골프장용 토지의 지목변경 간주취득 시기는 골프장 조성공사 준공 시(1985.10.26.)이고 조성비·잔디식재비 등은 지목변경 비용으로서 골프장 토지 취득 비용이므로 중과세율 적용이 정당하다는 원심을 지지. 회원제 등록 여부는 판결에 없음. 과세표준 성격이 섞인 쟁점.",
+    "legal_rules": [
+     "원래 전·답·임야였던 골프장용 토지가 유원지로 지목변경되어 간주취득되는 시기는 골프장으로서의 효용에 공하는 모든 공사를 완료하여 조성공사가 준공된 때이다.",
+     "골프장 조성비와 잔디 파종·식재비 등은 지목변경을 위한 비용으로서 골프장용 토지 취득 비용이므로 이에 대한 중과세율 적용은 정당하다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "골프장 스프링클러·배관과 클럽하우스 태양열 집열판이 취득세 과세대상인 특수부대설비인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "급·배수시설은 기능상 급배수 시설이면 족하고 고시 정의는 예시적이며, 태양열 집열판은 욕탕용 보일러 시설 일부로서 모두 과세대상이라는 원심을 지지.",
+    "legal_rules": [
+     "시행령상 급·배수시설은 구조·형태·용도·기능을 전체적으로 고려하여 급수와 배수기능을 발휘하는 시설이면 족하고 내무부고시의 정의는 예시적이다."
+    ]
+   }
+  ],
+  "quote": "골프장조성비와 잔디파종 및 식재비용 등 골프장공사에 들인 비용은 지목변경을 위하여 소요된 비용으로서 골프장용 토지의 취득을 위한 비용이어서 이에 대한 중과세율 적용은 정당하다."
+ },
+ {
+  "case": "90누1915",
+  "date": "1990-11-13",
+  "file": "대법원_1990-11-13_90누1915.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건물은 부친 소유로 남기고 대지(1,852㎡)만 증여받은 경우 대지면적 기준 고급주택으로 취득세 중과할 수 있는지(동일인 소유 요부)",
+    "kind": "luxury",
+    "event_date": "1988-06-29",
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": null,
+    "land_area": 1852,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "고급주택 해당 여부는 건물·대지의 면적이나 가격 기준 초과 여부로 정해지고 동일인 소유 여부로 달라지지 않는다며, 동일인 소유가 아니라는 이유로 중과처분을 취소한 원심을 파기환송(대법원 법리 방향은 중과 가능). 건물은 1층 110.74㎡, 2층 80.99㎡로 층별만 기재되어 building_area null. 78누169와 반대 취지.",
+    "legal_rules": [
+     "시행령 제84조의3 제1항 제2호 (2)목 고급주택 해당 여부는 건물 또는 대지의 면적이나 가격이 일정 범위를 초과하는지에 따라 결정되고 건물과 대지가 동일인 소유인지에 따라 달라지지 않는다."
+    ]
+   }
+  ],
+  "quote": "취득세의 중과세 대상인 지방세법시행령 제84조의3 제1항 제2호 (2)목에 규정한 고급주택에 해당하는가의 여부는 그 대상건물 또는 대지의 연면적이나 가격이 일정한 범위를 초과하는 것인가의 여부에 따라 결정되는 것이고 그 건물과 대지가 동일인의 소유에 속하는 것인가의 여부에 따라 그 결론이 달라지는 것은 아니다."
+ },
+ {
+  "case": "90누4921",
+  "date": "1990-12-11",
+  "file": "대법원_1990-12-11_90누4921.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고급주택을 주거 이외의 용도에 공할 목적으로 취득하여 중과 제외되는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": false,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "취득 직후 주택과 그 대지 부분을 제3자에게 매도하고, 건축허가 보완요구에 응하지 않아 반려된 뒤 나머지 대지마저 매도한 점에 비추어 주거 이외 용도 목적 취득으로 볼 수 없다는 원심을 지지.",
+    "legal_rules": [
+     "주거 이외의 용도에 공할 목적으로 고급주택을 승계취득하였는지는 여러 사정을 객관적·합리적으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "원고가 취득세 중과세 제외사유인 주거 이외의 용도에 공할 목적으로 이 사건 대지와 주택을 취득하였다던가 원고에게 주거 이외의 목적에 공할 의사가 있었다고 할 수 없다는 원심의 판단은 정당하다."
+ },
+ {
+  "case": "90누7845",
+  "date": "1991-02-22",
+  "file": "대법원_1991-02-22_90누7845.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주택 멸실 목적 취득이 주거 이외 용도 목적 승계취득(중과 제외)에 해당하는지와 판단방법",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": false,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "주택을 멸실시키기 위한 취득도 주거 이외 용도 목적 승계취득에 해당할 수 있으나, 원심은 취득 전후 사정상 그런 목적이 없었다고 인정한 것이므로 정당하다고 보아 상고기각.",
+    "legal_rules": [
+     "고급주택을 주거 이외의 용도에 공할 목적으로 승계취득한 것에는 그 주택을 멸실시키기 위하여 취득하는 경우도 포함된다.",
+     "그 목적 여부는 실제 취득 당시 취득자의 의사를 객관적·합리적으로 판단하여 해석한다."
+    ]
+   }
+  ],
+  "quote": "고급주택을 주거 이외의 용도에 공할 목적으로 승계취득한 것에는 구 주택을 멸실시키기 위하여 취득하는 경우도 이에 해당한다 할 것이나 위와 같은 목적으로 승계취득하였는지의 여부는 그 실제취득 당시의 당해 취득자의 의사를 객관적, 합리적으로 판단하여 해석하여야 할 것이다."
+ },
+ {
+  "case": "90누9513",
+  "date": "1991-05-10",
+  "file": "대법원_1991-05-10_90누9513.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1구의 주거용 건물 중 점포·사무실로 쓰이는 부속건물을 제외하고 고급주택 여부를 판단해야 하는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "below_threshold",
+    "holding_note": "취득 당시 부속건물은 점포·사무실로 쓰였으므로 이를 제외한 나머지 면적만으로 고급주택 해당 여부를 판단한 원심을 지지하고 피고 상고기각(원고 승소 유지). 면적·가액은 판결에 기재 없음.",
+    "legal_rules": [
+     "1구의 주거용 건물 중 실제 주거용으로 쓰이지 않는 부분이 있으면 이를 제외한 나머지 부분만을 기준으로 고급주택 해당 여부를 결정한다."
+    ]
+   }
+  ],
+  "quote": "1구의 주거용 건물 중 실제 주거용으로 쓰여지지 않는 부분이 있을 경우에는 이를 제외한 나머지 부분만을 기준으로 위 고급주택에 해당하는지 여부를 결정하여야 할 것이다."
+ },
+ {
+  "case": "91누11889",
+  "date": "1992-04-28",
+  "file": "대법원_1992-04-28_91누11889.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득 당시 임차인이 운영하던 디스코클럽(무도유흥음식점)이 있는 건물을 의류판매장 목적으로 취득한 경우 고급오락장 취득세 중과 가부",
+    "kind": "luxury",
+    "event_date": "1989-07-10",
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "취득 당시 시설·영업허가·영업 현황이 영업장 실체를 갖췄다면 건물주가 영업하지 않았거나 임차인이 시설했거나 의류판매장 목적으로 취득했거나 경제적 이익이 없었더라도 중과 대상이라고 보아 원심을 지지(원심의 개정 후 법령 적용 잘못은 결과에 영향 없음).",
+    "legal_rules": [
+     "취득 당시 무도유흥음식점 시설을 갖추고 영업허가를 받아 영업하여 객관적으로 영업장 실체를 갖추었다면 건물주의 영업 여부, 임차인 시설 여부, 취득자의 다른 용도 목적과 관계없이 중과 대상이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "무도유흥음식점을 고급오락장으로 정한 구 지방세법시행규칙이 위임 근거 없는 무효 규칙인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "법이 대통령령에 위임하고 시행령이 다시 일부를 재위임한 것이므로 시행규칙은 무효가 아니라고 보아 원고 주장 배척.",
+    "legal_rules": [
+     "지방세법 제112조 제2항의 위임에 따른 시행령이 고급오락장 범위 일부를 재위임한 것이므로 이에 따른 시행규칙은 위임 근거 없는 무효 규칙이 아니다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "'갑 외 3인, 세액 합계' 기재 납세고지의 효력",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "나머지 3인은 특정되지 않아 원고에게만 전부 과세된 것으로 보고, 정당 세액 초과 부분만 위법하다고 판단.",
+    "legal_rules": [
+     "납세고지서에 '갑 외 3인, 세액 합계'라고만 기재되면 나머지 3인에게는 적법한 과세처분이 없고 갑에게만 전부 과세된 것으로 본다."
+    ]
+   }
+  ],
+  "quote": "부동산을 취득할 당시 무도유흥음식점시설을 갖추고 그 영업허가를 받아 영업을 하였고, 그 현황이 객관적으로 영업장으로서의 실체를 갖추고 있었다면 특별한 사정이 없는 한 이는 … 무도유흥음식점 영업장소에 해당한다고 볼 것이고, 건물주 본인이 실지로 그 건물에서 영업을 하였는지 여부는 상관없고, 소유자가 아닌 임차인이 그 시설을 한 경우에도 중과세의 대상이 된다고 볼 것이며"
+ },
+ {
+  "case": "92누978",
+  "date": "1992-07-24",
+  "file": "대법원_1992-07-24_92누978.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "내인가 단계 업무가 법인 고유업무(비업무용 토지 판단)에 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비업무용 토지 중과 쟁점. 유예기간 경과 시 인·허가를 받은 상태여야 고유업무이고 내인가 단계로는 부족하다며 원심(중과 적법)을 지지했다.",
+    "legal_rules": [
+     "행정관청으로부터 인·허가를 받은 업무가 법인의 고유업무가 되려면 중과세 원인사실 발생 당시(유예기간 경과시) 인·허가를 받은 상태에 있어야 하고 내인가 단계로는 부족하다."
+    ]
+   }
+  ],
+  "quote": "지방세법시행령 제84조의4 제2항 제3호 소정의 “행정관청으로부터 인, 허가를 받은 업무”가 법인의 고유업무가 되기 위하여는 취득세 중과세의 원인사실이 발생하는 당시 즉 유예기간의 경과시에 적어도 행정관청으로부터 인, 허가를 받은 상태에 있어야 할 것이고, 내인가의 단계에 있었다는 것만으로는 법인의 고유업무에 포함된다고 할 수 없다."
+ },
+ {
+  "case": "92누930",
+  "date": "1992-09-22",
+  "file": "대법원_1992-09-22_92누930.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "룸싸롱 시설이 철거된 상태로 취득한 건물이 영업허가 존속만으로 고급오락장인지",
+    "kind": "luxury",
+    "event_date": "1990-05-03",
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": false,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "not_entertainment",
+    "holding_note": "원고 은행이 룸싸롱 시설이 모두 철거된 상태에서 1990. 5. 3. 건물을 명도받고 소유권이전등기를 마쳤다. 영업 재개 상황이 아니었으므로 영업허가가 일시 존속했어도 고급오락장 취득이 아니라는 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "건물취득 당시 고급오락장 시설이 모두 철거되고 영업을 재개할 상황이 아닌 경우에는 영업허가가 일시 존속하고 있었더라도 고급오락장을 취득하였다고 할 수 없다.",
+     "시행령 제86조의3 제1호 (3)목의 '영업허가를 받은 날'도 당해 건물이 고급오락장이 된 것을 전제로 한다."
+    ]
+   }
+  ],
+  "quote": "건물을 취득할 당시 룸싸롱시설이 모두 철거되고 영업을 재개할 상황이 아닌 경우에는 비록 영업허가가 일시 존속하고 있었더라도 고급오락장을 취득하였다고 할 수 없어서 취득세 중과세대상이 아니라고 한 사례."
+ },
+ {
+  "case": "93누74",
+  "date": "1993-04-27",
+  "file": "대법원_1993-04-27_93누74.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "임차인이 운영한 영업장소가 무도유흥음식점(고급오락장)인지",
+    "kind": "luxury",
+    "event_date": "1990-08-30",
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": 598.53,
+    "land_area": 107.11,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고가 1990. 8. 30. 부동산(대지 735㎡, 건물 4,076.11㎡)을 취득한 뒤 지하 1층 598.53㎡를 임대했고, 임차인이 1990. 10. 16.부터 플로어·음향·조명과 유리 구획 방 13개를 갖추고 손님이 춤추게 하며 영업했다. 목재 10평 이상 무도장이 없고 입장료를 받지 않아도 무도유흥음식점이라는 원심을 지지했다. 면적은 중과된 영업장소용 건축물·부속토지 면적이다.",
+    "legal_rules": [
+     "무도유흥음식점이란 관계당국의 허가 여부와 관계없이 영업장소 내 일정 공간을 무도장으로 마련하여 손님이 춤출 수 있도록 하는 유흥음식점을 말한다.",
+     "룸살롱이란 일단의 손님들이 다른 손님과 격리된 장소에서 유흥을 즐길 수 있도록 객실이 설치된 것을 말하고, 객실이 유리를 통해 외부에서 보이더라도 마찬가지이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "무도유흥음식점인 경우 무도장 부분만이 아니라 영업장소용 건축물 전부와 부속토지가 중과대상인지",
+    "kind": "luxury",
+    "event_date": "1990-08-30",
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": 598.53,
+    "land_area": 107.11,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": true,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "영업장소가 무도유흥음식점이면 무도장 부분이 아니라 영업장소용 건축물 전부(598.53㎡)와 부속토지(107.11㎡)가 중과대상이라는 원심을 지지했다.",
+    "legal_rules": [
+     "영업장소가 무도유흥음식점에 해당하면 무도장으로 사용되는 부분과 그 부속토지만이 아니라 영업장소용 건축물 전부와 그 부속토지에 대하여 취득세를 중과한다."
+    ]
+   }
+  ],
+  "quote": "무도유흥음식점이라 함은 관계당국의 허가를 받았는지 여부와 관계없이 영업장소 내의 일정한 공간을 무도장으로 마련하여 손님으로 하여금 그 곳에서 춤을 출 수 있도록 하는 유흥음식점을 가리킨다. 영업장소가 취득세의 중과대상인 무도유흥음식점에 해당하면 … 영업장소용 건축물 전부와 부속토지에 대하여 취득세를 중과하게 된다."
+ },
+ {
+  "case": "92누12667",
+  "date": "1993-05-25",
+  "file": "대법원_1993-05-25_92누12667.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "정원으로 쓰인 인접 필지(타인 취득분 포함)를 1구 건물의 대지면적에 포함해 고급주택(대지 662㎡ 초과)인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": 288.56,
+    "land_area": 1068,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": true,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "대 600㎡ 위 2층 주택(288.56㎡)과 정원으로 쓰인 인접 대 468㎡는 사실상 1구의 주택과 대지를 이루므로 대지면적이 662㎡를 초과한다. 과세시가표준액 1,500만 원 초과는 다툼이 없으나 구체 금액은 적혀 있지 않다. 인접 필지를 대지면적에서 제외해 고급주택이 아니라고 본 원심을 배척하고 파기했다. land_area는 두 필지 합계이다.",
+    "legal_rules": [
+     "1구의 건물의 대지는 당해 주택과 경제적 일체를 이루는 토지로서 사회통념상 주거생활공간으로 인정되는 대지를 뜻하므로 1필지일 필요가 없고 수 필지인 경우 소유자가 동일할 필요도 없다.",
+     "취득 당시 객관적 상황이 고급주택 요건을 갖추었다면 특별한 사정이 없는 한 부속대지가 수 필지이고 수인이 구분 취득하였더라도 중과세 대상이다.",
+     "고급주택 여부는 취득 당시의 현황에 의한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "납세의무자별 세액을 특정하지 않은 부과처분인지(납세고지서)",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 직권으로 원고들별 세액을 특정하지 않은 부과처분이라 위법하다고 했으나, 납세고지서가 제출되지 않아 증거 없이 사실을 인정했거나 심리를 다하지 않았다며 파기했다.",
+    "legal_rules": [
+     "취득세 과세처분은 납세의무자별로 과세표준 등 세액산출근거를 명시하고 납부할 세액을 기재한 납세고지서에 의하여 고지하여야 한다."
+    ]
+   }
+  ],
+  "quote": "1구의 건물의 대지인지 여부를 판단함에 있어서는 당해 주택과 경제적 일체를 이루고 있는 토지로서 사회통념상 주거생활공간으로 인정되는 대지를 뜻하는 것이므로 1필지의 토지임을 요하지 아니하고 수 필지로 이루어진 경우 소유자가 동일할 필요도 없다."
+ },
+ {
+  "case": "92누15154",
+  "date": "1993-05-27",
+  "file": "대법원_1993-05-27_92누15154.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "복합목욕탕을 고급오락장으로 정한 시행령·시행규칙이 위임범위를 벗어나 무효인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "복합목욕탕을 고급오락장으로 규정한 시행령·시행규칙은 법률의 위임범위를 벗어난 무효 규정이 아니라며 원고 주장을 배척했다.",
+    "legal_rules": [
+     "공중위생법시행령 제3조 소정의 복합목욕탕을 고급오락장으로 규정한 지방세법시행령이나 시행규칙이 상위규범인 법률의 위임범위를 일탈한 무효의 것이라고 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "허가 없이 특정회원에게만 이용시킨 복합목욕탕이 고급오락장인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "목욕장 부분이 복합목욕탕의 실체를 갖춘 이상 허가 없이 특정회원에게만 이용시켜도 중과대상이라는 원심을 지지했다.",
+    "legal_rules": [
+     "고급오락장 여부는 현황을 객관적으로 판단하여 고급오락장으로서의 실체를 갖추면 충분하고, 인·허가 여부나 불특정다수인·특정회원 중 누구의 이용에 제공하는지는 묻지 않는다."
+    ]
+   }
+  ],
+  "quote": "취득세 중과대상인 고급오락장인지의 여부를 판단하는 기준은 현황을 객관적으로 판단하여 고급오락장으로서의 실체를 갖추고 있으면 충분하고, 영업을 함에 있어 인·허가를 받았는지 여부는 묻지 아니하며 불특정다수인의 이용에 제공하든 특정회원만의 이용에 제공하든 취득세 중과대상이 된다."
+ },
+ {
+  "case": "92누13271",
+  "date": "1993-06-08",
+  "file": "대법원_1993-06-08_92누13271.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "임차인이 취득자 동의 없이 무도유흥음식점을 설치한 경우 취득자에게 중과할 수 있는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "other",
+    "holding_note": "임차인이 원고 측 승낙 없이 무도장 시설을 갖추고 1991. 1. 18. 영업허가를 얻었으나, 원고 측 항의로 1991. 1. 24. 휴업, 1991. 3. 11. 폐업했다. 취득자가 추인·용인한 특별한 사정이 없으므로 중과할 수 없다는 원심을 지지했다. 사유는 취득자 의사 불개입(용인 없음)이라 other로 분류했다.",
+    "legal_rules": [
+     "건물 임차인이 취득자의 의사에 기하지 아니하고 고급오락장을 설치한 경우에는 취득자가 추인하거나 시설을 유지하여 경제적 이익을 누리는 등 설치를 용인하였다고 볼 특별한 사정이 없는 한 취득자에게 중세율에 의한 취득세를 추징할 수 없다."
+    ]
+   }
+  ],
+  "quote": "건물을 임차받은 자가 취득자의 의사에 기하지 아니하고 고급오락장을 설치한 경우에는 취득자가 추인하거나 시설을 그대로 유지하여 경제적 이익을 누리는 등 설치를 용인하였다고 볼 만한 특별한 사정이 없는 한 취득자에게 중세율에 의한 취득세를 추징할 수 없다."
+ },
+ {
+  "case": "93누22760",
+  "date": "1994-01-25",
+  "file": "대법원_1994-01-25_93누22760.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "골프장용 토지를 1년 내 고유업무에 사용하지 못한 데 정당한 사유가 있는지(비업무용 토지)",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": 783787,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비업무용 토지 중과 쟁점. 원고가 1990. 2. 22.~8. 16. 토지 10필 783,787㎡를 취득했으나 환경영향평가 사전협의 등을 거치지 않아 1년 안에 적법한 사업계획승인신청조차 못했으므로 정당한 사유가 없다며 원심을 지지했다.",
+    "legal_rules": [
+     "취득 후 1년 이내에 환경영향평가 사전협의절차 등을 거치지 못해 골프장 사업계획승인신청조차 하지 못했다면 고유업무에 직접 사용하지 못한 데 정당한 사유가 있다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "토지 취득 후 1년 이내에 환경영향평가의 사전협의절차 등을 거치지 못하여 골프장 사업계획승인신청조차 하지 못하였다면 토지 취득일로부터 1년 이내에 그 토지를 고유업무에 직접 사용하지 못한 데에 정당한 사유가 있다고 볼 수 없다 한 사례."
+ },
+ {
+  "case": "93누7013",
+  "date": "1994-02-08",
+  "file": "대법원_1994-02-08_93누7013.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고급주택 정원부분을 분필해 증여받은 지분 취득자에게 고급주택 구분취득으로 중과할 수 있는지",
+    "kind": "luxury",
+    "event_date": "1990-12-07",
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "detached",
+    "building_area": 314.88,
+    "land_area": 1763,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": true,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "주택 314.88㎡의 대지 1,763㎡ 중 1,102㎡를 분필해 1990. 12. 7. 자녀들에게 지분 증여했다. 분필토지가 여전히 정원으로 사실상 종전 토지의 일부로 쓰이면 대지 합계가 662㎡를 초과하고, 과세시가표준액 1,500만 원 초과(구체 금액은 적혀 있지 않음)로 고급주택이다. 대지 일부만 취득해도 구분취득으로 중과된다며, 건물·토지 소유자 동일을 요구한 원심을 파기했다.",
+    "legal_rules": [
+     "고급주택에 해당하는 건물의 일부를 구분 취득하는 경우뿐 아니라 건물과 대지를 구분하여 그중 하나를 취득하거나 대지의 일부를 구분 취득하는 경우에도 취득세가 중과된다.",
+     "1구의 건물의 대지면적은 건물 소유자가 건물 사용을 위하여 사실상 공여하는 부속토지의 면적이고, 부속토지 여부는 취득 당시 현황과 이용실태에 의하며 권리관계·소유형태·필지수를 불문한다."
+    ]
+   }
+  ],
+  "quote": "고급주택에 해당하는 건물의 일부를 구분하여 취득하는 경우뿐만 아니라 건물과 대지를 구분하여 그중 하나를 취득하거나 대지의 일부를 구분하여 취득하는 경우에도 취득세가 중과세되는 것으로 봄이 상당하다. … 1구의 주택에 부속된 토지인지 여부는 당해 토지의 취득 당시 현황과 이용실태에 의하여 결정되고 토지의 권리관계·소유형태 또는 필지수를 불문한다."
+ },
+ {
+  "case": "94누3438",
+  "date": "1994-10-14",
+  "file": "대법원_1994-10-14_94누3438.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국유림과 교환하려고 취득한 임야를 1년 넘게 보유한 데 정당한 사유가 있는지(비업무용 토지)",
+    "kind": "other",
+    "event_date": "1991-06-17",
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비업무용 토지 중과 쟁점. 국유림과 교환하려고 1991. 6. 17. 취득한 임야를 법령상 장애로 교환하지 못하고 보유한 것은 골프장 건설의 사전 준비에 불과하다. 정당한 사유를 인정한 원심을 파기했다(중과 방향).",
+    "legal_rules": [
+     "골프장 부지 국유림과 교환할 대상으로 취득한 임야를 보유하는 행위는 고유목적사업의 사전 준비 단계에 불과하여 고유업무에 직접 사용한 것이 아니고, 외부적 사정으로 교환을 성사시키지 못하였다는 것만으로 정당한 사유가 있다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "법인의 임야와 국유림과의 교환에 따른 일련의 행위는 단지 법인의 고유목적사업인 골프장 건설을 위한 사전 준비 단계의 것임에 지나지 아니하여 … 외부적인 특별 사정으로 인하여 본래의 용도에 따라 그 국유림과의 교환을 성사시키지 못하였다 한들 그것만으로 … “정당한 사유”가 있다고 볼 수 없다."
+ },
+ {
+  "case": "93누21224",
+  "date": "1995-04-28",
+  "file": "대법원_1995-04-28_93누21224.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "강변 휴양지 오피스텔 개별실이 별장인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "villa",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": false,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "북한강변 녹지지역에 있고 수영장·엘리베이터 등을 갖춘 오피스텔 개별실은 상시 주거용으로 쓰이지 않고(다툼 없음) 주말 위주로 간헐적으로 쓰였다. 업무용 취득의 특별한 사정에 관한 반증이 없는 한 별장 용도로 취득한 것으로 추정된다. 업무용이라 본 원심은 입증책임·채증법칙 오해 및 심리미진으로 파기됐다. 대법원 법리 방향(별장 추정)으로 heavy로 적었으나 환송심에서 반증 여지가 남아 있다. 원고 4는 1991. 1. 31. 취득했고 나머지 원고들의 취득일은 적혀 있지 않다.",
+    "legal_rules": [
+     "별장은 공부상 용도에 불구하고 주거용으로 공할 수 있는 건축물로서 사용주체가 상시 주거용으로 사용하지 아니하고 휴양·피서·위락 등의 용도로 사용하는 것이어야 한다.",
+     "별장 여부는 취득목적·경위, 위치, 주거지와의 거리, 본래 용도와 휴양시설 구비 여부, 규모·가액·사치성·관리형태, 이용자 범위·목적·형태, 상시 주거 주택 소유 여부 등을 종합하여 객관적·합리적으로 판단한다.",
+     "오피스텔도 구조상 주거용에 공할 수 있으므로 별장 요건인 주거용 건축물에 해당할 수 있다.",
+     "별장이라는 입증책임은 과세관청에 있으나, 위치·환경·시설이 업무용보다 별장에 적합한 오피스텔은 업무용 취득의 특별한 사정에 관한 반증이 없는 한 별장 용도로 취득한 것으로 추정된다."
+    ]
+   }
+  ],
+  "quote": "별장으로 인정되기 위하여는 공부상의 용도에 불구하고 주거용으로 공할 수 있도록 된 건축물로서 그 소유자나 임차인 등 그 사용주체가 상시 주거용에 사용하지 아니하고 휴양, 피서 또는 위락 등의 용도에 사용하여야 한다고 할 것인데 … 구체적 사정을 종합적으로 고려하여 객관적·합리적으로 판단하여야 한다."
+ },
+ {
+  "case": "96누3258",
+  "date": "1996-12-10",
+  "file": "대법원_1996-12-10_96누3258.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "전용부분이 특정되지 않은 지하주차장 분양면적을 공동주택 1구 건물 연면적(298㎡ 기준)에 포함하는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "apartment",
+    "building_area": 232.16,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "분양면적은 전용 232.16㎡, 공용 42.5308㎡, 지하주차장 35.7821㎡로 합계 310.4729㎡이다. 별동 지하주차장도 단지 내 부대시설로서 1구의 건물을 이루므로, 배타적 사용부분이 특정되지 않아도 공유면적으로 연면적에 포함된다(298㎡ 초과). 주차장 면적을 제외한 원심을 파기했다. 대금 완납은 1994. 8. 12.~10. 31. 사이로 원고별 취득일은 특정되지 않았다.",
+    "legal_rules": [
+     "1구의 건물은 전체로서 경제적 용법에 따라 하나의 주거생활용으로 제공된 것인지에 의하여 합목적적으로 결정되고, 전유부분뿐 아니라 공용부분도 포함된다.",
+     "별개 동의 아파트 지하주차장도 주택의 효용과 편익을 위한 단지 내 부대시설로서 1구의 건물을 이루고, 독점적·배타적 사용부분이 특정되지 않았더라도 공유면적으로 1구 건물 연면적에 포함된다."
+    ]
+   }
+  ],
+  "quote": "1구의 건물은 그 건물이 전체로서 경제적 용법에 따라 하나의 주거생활용으로 제공된 것이냐의 여부에 의하여 합목적적으로 결정되어야 하고, 1구의 건물에는 전유부분뿐만 아니라 공용부분도 포함되는 것이라 할 것인바 … 지하주차장 면적은 공유면적으로서 1구의 건물의 연면적에 포함되어야 한다."
+ },
+ {
+  "case": "97누1426",
+  "date": "1997-04-11",
+  "file": "대법원_1997-04-11_97누1426.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건물 일부가 고급오락장인 경우 중과 과세면적(공용면적 안분) 산정",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "투전기업소·나이트클럽·룸살롱이 고급오락장인 것은 전제됐다. 다른 용도에만 쓰이는 엘리베이터실·복도 등은 공용면적에서 빼고, 실제 공용인 부분만 전용면적 비율로 안분한 원심을 지지했다(피고 상고 기각). 중과 범위 산정 쟁점이라 other로 분류했다.",
+    "legal_rules": [
+     "고급오락장이 건물의 일부인 경우 시행규칙 제46조의2 제2항을 준용하여, 전용 부분을 제외한 건물 전체 공용면적을 고급오락장과 타 용도 전용면적 비율로 안분하여 고급오락장 과세면적을 산정한다.",
+     "이때 공용면적은 고급오락장의 위치·구조와 건물 사용실태 등을 종합하여 고급오락장과 타 용도에 공용으로 이용되는 면적만을 의미한다."
+    ]
+   }
+  ],
+  "quote": "고급오락장이 건물의 일부에 해당되는 경우 … 고급오락장과 타 용도 전용으로 사용되는 부분을 제외한 건물의 전체 공용면적에 대하여는 고급오락장과 타 용도 전용으로 사용되는 각 부분의 면적 비율로 전체 공용면적을 고급오락장 과세면적으로 안분 산정하고, 이 때 건물전체 공용면적의 범위는 … 공용으로 이용되는 공용면적만을 의미한다."
+ },
+ {
+  "case": "96누11129",
+  "date": "1997-04-22",
+  "file": "대법원_1997-04-22_96누11129.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회원제 골프장 시설로 등록됐으나 일반 골프장과 공동으로 쓰이는 시설의 중과 범위",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": true,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "회원제 골프장 시설로 등록된 클럽하우스·주차장 등도 실제로 일반 골프장과 공동시설로 쓰이면, 등록면적 비율로 안분해 회원제 해당 부분만 중과한다는 원심을 지지했다(일부 중과). 피고 상고 기각.",
+    "legal_rules": [
+     "회원제 골프장과 일반 골프장을 동시에 경영하는 경우 회원제 골프장 시설로 등록된 건물·구축물이라도 실제 공동시설로 사용되면 그 실제 용도에 따라 중과세 대상과 일반과세 대상으로 안분하여야 한다."
+    ]
+   }
+  ],
+  "quote": "골프장업자가 회원제 골프장과 일반 골프장을 동시에 경영하는 경우 비록 … 회원제 골프장 시설로 등록된 건물 및 구축물이라 하더라도 실제로는 회원제 골프장과 일반 골프장의 공동시설로 사용되고 있다면 그 시설 전부가 중과세 대상에 해당하는 것이 아니라 그 실제 용도에 따라 중과세 대상과 일반과세 대상으로 안분하여야 한다."
+ },
+ {
+  "case": "96누2934",
+  "date": "1997-07-08",
+  "file": "대법원_1997-07-08_96누2934.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "체육시설법 부칙 착공시한 내 착공이 비업무용 토지 판단에 영향을 주는지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비업무용 토지 쟁점. 부칙 경과조치에 따른 착공은 '고유업무에 직접 사용'과 무관하다며 원고 주장을 배척했다.",
+    "legal_rules": [
+     "체육시설법 부칙 제4조 제1항 단서 후문의 착공시한 내 착공했다고 하여 구 지방세법시행령 제84조의4 제1항의 '법인의 고유업무에 직접 사용'하는 것이 되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "골프장 조성 전 골프장용 토지를 비업무용 토지로 중과하는 것이 중복과세인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "지목변경 간주취득에 대한 골프장 중과와 토지 자체 취득에 대한 비업무용 토지 중과는 부과대상이 달라 중복과세가 아니라고 했다.",
+    "legal_rules": [
+     "골프장용 토지의 지목변경 간주취득에 대한 취득세는 토지 자체 취득에 대한 취득세와 대상이 달라, 골프장 조성 전 비업무용 토지로 중과하는 것은 중복과세가 아니다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "국토이용계획변경승인을 받지 못한 데 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1989. 12. 26.~1990. 9. 15. 토지 38필지를 취득한 뒤 국토이용계획변경승인을 위한 뚜렷한 준비 없이 유예기간을 넘겼으므로 진지한 노력이 없어 정당한 사유가 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "유예기간 동안 고유 사업목적에 사용하기 위하여 진지하게 노력하지 않았다면 정당한 사유가 있다고 할 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "97누9154",
+  "date": "1997-09-26",
+  "file": "대법원_1997-09-26_97누9154.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1995. 12. 6. 법률 제4995호로 개정되기 전의 것)",
+   "law_promulgation_no": "4995"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "유흥접객원 없이 단란주점 형태로 운영된 객실형 점포가 룸살롱(고급오락장)인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": false,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "not_heavy",
+    "holding_reason": "not_entertainment",
+    "holding_note": "지하 1층 점포(판결은 1,265.07㎡의 전용부분 전부라고 하면서 전용면적 847.34㎡, 객실 462.01㎡, 객실 31개라고도 적어 building_area는 null)에 반영구 구획된 2개 이상 객실은 있다. 그러나 유흥접객원이 없고 특수조명 등 유흥시설 없이 실제로는 단란주점 형태로 운영돼 룸살롱이 아니라는 원심을 지지했다. 유흥주점 영업허가 양수는 결론에 영향이 없다.",
+    "legal_rules": [
+     "룸살롱 영업장소인지는 현황을 객관적으로 판단해 고급오락장의 실체를 갖추었는지에 달려 있고 인·허가 여부는 묻지 않는다.",
+     "중과대상 룸살롱이 되려면 적어도 식품위생법상 유흥주점 영업으로서 반영구적으로 구획된 2개 이상 객실을 갖추고 유흥접객원이 손님의 유흥을 돋우며 전체 영업형태가 객실 위주여야 한다(1993. 9. 10. 개정 시행규칙)."
+    ]
+   }
+  ],
+  "quote": "취득세의 중과대상인 룸살롱에 해당하기 위하여는 적어도 식품위생법에 의한 유흥주점 영업으로서 별도의 반영구적으로 구획된 2개 이상의 객실을 갖추고 유흥접객원으로 하여금 손님의 유흥을 돋우며 그 전체적인 영업형태가 객실을 위주로 하는 영업장소이어야 한다."
+ },
+ {
+  "case": "97누7851",
+  "date": "1997-12-12",
+  "file": "대법원_1997-12-12_97누7851.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "밀폐 객실 9개를 둔 룸가요반주 영업장이 룸살롱(고급오락장)인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": true,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "개정 전 시행규칙(1993. 9. 10. 개정 전) 하에서 룸살롱은 격리된 객실이 설치된 것이면 족하고 유흥종사자 유무는 기준이 아니다. 밀폐 객실 9개를 둔 영업장을 룸살롱이라 본 원심을 지지했다(원고 상고 기각).",
+    "legal_rules": [
+     "구 시행규칙(1993. 9. 10. 개정 전) 제46조의2 제1항 제5호의 룸살롱이란 일단의 손님들이 다른 손님과 격리된 장소에서 유흥을 즐길 수 있도록 객실이 설치된 것으로, 실제로 유흥종사자를 두는지는 기준이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "관광호텔 객실층 복도·프런트로비 등이 고급오락장과의 공용면적인지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "entertainment",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "객실만 있는 5~13층 복도, 2층 프런트로비, 3층 화장실복도는 고급오락장과 공동으로 쓰는 부분이 아니라는 원심을 지지했다(피고 상고 기각). 과세면적 범위 쟁점이다.",
+    "legal_rules": [
+     "고급오락장이 건축물 일부에 시설된 경우 시행규칙 제46조의2 제2항을 준용해 공용면적을 전용면적 비율로 안분하되, 공용면적은 고급오락장과 타 용도에 공용으로 이용되는 면적만을 의미한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "관광호텔 부속 나이트클럽·사우나가 등록세 중과대상(겸용 부분)인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": null,
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "등록세 중과 쟁점. 관광진흥법상 사업계획변경승인을 받은 부대시설은 관광호텔시설의 일부여서 등록세 중과대상이 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "등록세 중과가 배제되는 관광호텔업용 부동산인지는 취득목적, 실제 사용관계, 고유업무 수행과의 연관성 등을 종합하여 판단한다."
+    ]
+   }
+  ],
+  "quote": "룸살롱이라 함은 일단의 손님들이 그 밖의 손님과 격리된 장소에서 유흥을 즐길 수 있도록 객실이 설치된 것을 의미하는 것으로 실제로 유흥종사자를 두고 있는지 여부는 룸살롱 영업장소 여부를 정하는 기준이 되는 것은 아니다."
+ },
+ {
+  "case": "96누8789",
+  "date": "1998-05-29",
+  "file": "대법원_1998-05-29_96누8789.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고급주택 중과규정(구 지방세법 제112조 제2항)의 포괄위임 위헌·무효 여부",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "apartment",
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "고급주택 중과규정은 포괄위임이 아니고, 연면적에 공유면적을 포함한 시행령도 위임범위를 벗어나지 않았다며 원고 주장을 배척했다.",
+    "legal_rules": [
+     "구 지방세법 제112조 제2항이 고급주택의 위임 범위를 명시하지 않았더라도 내재적 위임 범위·한계가 인정되므로 포괄위임이 아니다.",
+     "고급주택 기준 연면적에 공유면적을 포함한 시행령 규정은 모법의 위임범위를 벗어난 무효 규정이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원시취득자(건축회사)의 90평형 아파트가 공유면적(주차장 포함)을 넣어 연면적 298㎡ 초과 고급주택인지",
+    "kind": "luxury",
+    "event_date": "1993-07-12",
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "apartment",
+    "building_area": 241.97,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "분양면적은 전용 241.97㎡, 공유 55.681㎡, 공용주차장 4.904㎡로 합계 302.555㎡이다. 독점·배타적 사용 여부와 무관하게 주차장도 공유면적에 포함된다. 원고 회사의 취득시기는 가사용승인일(1993. 7. 12.)이고 감축약정은 그 뒤라 영향이 없다. 원심(고급주택)을 지지했다.",
+    "legal_rules": [
+     "공동주택 1구 건물에는 공용부분도 포함되고, 주거생활단위로 제공되는 이상 독점적·배타적 사용 가능 여부를 불문하며 주차장 면적도 공유면적에서 제외되지 않는다.",
+     "고급주택 해당 여부는 취득시기를 기준으로 판단하고, 원시취득자의 취득시기는 가사용승인일이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "승계취득자(원고 2)가 공유면적 감축약정으로 고급주택을 벗어나는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "luxury_house",
+    "house_type": "apartment",
+    "building_area": 241.97,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "1993. 8. 주차장 면적을 4.904㎡에서 0.304㎡로 줄이는 약정을 했다. 그러나 공용부분은 전유부분과 분리 처분할 수 없고 구조상·이용상 독립성도 없어 약정은 무효이므로 원고 2의 아파트도 고급주택이다. 원고 2의 잔금 지급은 1993. 12. 21.이나 취득일로 명시되지 않아 event_date는 null이다.",
+    "legal_rules": [
+     "공동주택 소유자는 원칙적으로 전유부분과 분리하여 공용부분을 처분할 수 없고, 공용부분을 전유부분으로 변경하려면 구조상·이용상 독립성이 있어야 하므로 그렇지 않은 공유면적 감축약정은 효력이 없다."
+    ]
+   }
+  ],
+  "quote": "1구의 건물의 범위는 그 건물이 전체로서 경제적 용법에 따라 하나의 주거생활용으로 제공된 것이냐의 여부에 의하여 합목적적으로 결정되어야 하는 것으로, 공동주택인 1구의 건물에는 전유부분뿐만 아니라 공용부분도 포함되는 것인바 … 독점적·배타적으로 사용 가능한지 여부를 불문하고 1구의 건물에 포함된다."
+ },
+ {
+  "case": "96누12634",
+  "date": "1998-06-26",
+  "file": "대법원_1998-06-26_96누12634.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "납세고지서 기재사항 누락 하자가 당연무효 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "고지서가 송달된 이상 기재사항 누락은 취소사유일 뿐 당연무효가 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "납세고지서 작성과 관련한 하자는 고지서가 송달된 이상 과세처분의 취소사유가 될 뿐 당연무효 사유는 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "골프장 취득세 중과규정(7.5배 세율, 시행령의 체육시설법 원용)의 위헌·무효 여부",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "골프장 중과는 합리적 이유가 있고 7.5배 세율도 자의적이지 않으며, 포괄위임이 아니고 시행령이 체육시설법 시행령을 원용해도 조세법률주의 위반이 아니라며 원고 주장을 배척했다.",
+    "legal_rules": [
+     "골프장 취득에 통상세율의 7.5배 취득세를 부과하는 것은 평등권·재산권·직업선택의 자유를 침해하지 않는다.",
+     "골프장 중과 위임은 포괄위임이 아니고, 시행령이 체육시설법 시행령을 원용하는 형식도 조세법률주의나 위임범위에 반하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "골프장 조성비·잔디 식재비 등 지목변경 비용에 중과세율을 적용하는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "골프장 토지는 조성공사 준공 시 유원지로 지목변경되어 간주취득되고, 조성비·잔디 식재비 등은 과세표준이며 골프장용 토지 취득을 위한 것이어서 중과세율이 적용된다는 원심을 지지했다. 회원제 등록 여부는 판결에 적혀 있지 않다.",
+    "legal_rules": [
+     "골프장용 토지의 간주취득 시기는 골프장으로서의 효용에 공하는 모든 공사를 완료해 조성공사가 준공된 때이다.",
+     "골프장 조성비와 잔디 파종·식재비용 등은 지목변경 비용으로서 과세표준이 되고 중과세율이 적용된다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "취득시기·타인 소유 토지 오인, 과세표준 산정방법 잘못이 당연무효 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "취득 후 5년 경과 토지·타인 소유 토지 포함, 기숙사 취득일 오인(준공검사일 1990. 10. 11.), 장부 가액 비교 방식의 과세표준 산정 등은 모두 취소사유에 불과하다는 원심을 지지했다.",
+    "legal_rules": [
+     "과세요건 사실 오인이 사실관계를 정확히 조사해야 밝혀질 수 있는 경우 하자가 외관상 명백하지 않아 당연무효가 아니고, 취소사유가 경합해도 마찬가지이다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "과세예고서로 납세고지서 하자가 보완되는지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세예고서에도 필요적 기재사항이 누락돼 있어 하자가 치유되지 않는다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "납세고지서 하자를 사전에 보완하는 서면은 법령상 납세고지 전에 교부되어 고지서와 일체를 이룰 수 있는 것에 한하고 필요적 기재사항이 기재되어 있어야 한다."
+    ]
+   }
+  ],
+  "quote": "골프장 조성비와 잔디 파종 및 식재비용 등 골프장 조성에 들인 비용은 지목변경을 위하여 소요된 비용으로서 모두 취득세 과세표준이 되고, 또한 이들 비용은 골프장용 토지의 취득을 위한 것이므로 이에 대하여는 중과세율이 적용되어야 마땅하다."
+ },
+ {
+  "case": "97누2245",
+  "date": "1999-09-03",
+  "file": "대법원_1999-09-03_97누2245.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지 승계취득분을 증액하지 않은 제2차 처분이 제1차 처분의 토지계정 부분까지 흡수하는 증액경정인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "토지 승계취득과 건축물·지목변경 간주취득은 과세단위가 달라 제2차 처분이 토지계정 부분을 흡수하지 않는다. 이 부분 소는 부적법하므로 원심을 직권 파기했다.",
+    "legal_rules": [
+     "토지 승계취득에 대한 취득세는 건축물 취득·지목변경 간주취득에 대한 취득세와 과세대상·과세단위를 달리하므로, 후자만 증액한 처분은 전자를 포함하는 증액경정처분이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사업자가 거래징수당한 부가가치세 매입세액이 취득가액에 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "환급받는 매입세액은 실지 취득비용이 아니라는 원심을 지지했다(피고 상고 기각).",
+    "legal_rules": [
+     "부가가치세 납세의무자인 사업자가 사업과 관련해 거래징수당한 매입세액은 취득가액에 포함되지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "골프장 조성을 위해 식재한 임목이 입목법상 입목인 경우 그 비용에 골프장 중과세율을 적용하는지",
+    "kind": "luxury",
+    "event_date": null,
+    "tax": "acquisition",
+    "category": "golf",
+    "house_type": null,
+    "building_area": null,
+    "land_area": null,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": true,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원고는 1993. 6. 1. 회원제 골프장으로 등록·개장했다. 미등기 임목 식재비는 지목변경 비용으로 중과되지만, 입목법상 등기된 입목이면 별개 물건이어서 골프장용 토지 취득으로 중과할 수 없다. 입목 해당 여부를 심리하지 않고 중과를 인정한 원심을 파기했다.",
+    "legal_rules": [
+     "미등기 수목·임목의 구입·식재비용은 원칙적으로 지목변경 간주취득의 과세표준에 포함되어 골프장 중과세율이 적용된다.",
+     "골프장 토지에 식재된 임목이 입목에관한법률 제2조의 입목이면 토지와 별개 물건이므로 그 가액에 골프장용 토지 중과세율을 적용할 수 없다."
+    ]
+   }
+  ],
+  "quote": "골프장의 조성을 위하여 골프장용 토지에 식재된 임목이 입목에관한법률 제2조에 의하여 등기된 수목의 집단으로서 '입목'에 해당하는 경우에는 … 취득세 중과대상인 골프장용 '토지'의 취득을 위한 것이라고 하여 중과세율을 적용함은 … 확대해석으로 허용될 수 없다."
+ },
+ {
+  "case": "98두6012",
+  "date": "1999-11-26",
+  "file": "대법원_1999-11-26_98두6012.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것)",
+   "law_promulgation_no": "4794"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "골프장 조성공사만으로 고유업무에 직접 사용한 것인지(비업무용 토지)",
+    "kind": "other",
+    "event_date": "1990-08-28",
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": 130940,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비업무용 토지 쟁점. 1994. 12. 31. 개정 전 시행령 하에서 공사만으로는 준비단계에 불과하다는 원심을 지지했다.",
+    "legal_rules": [
+     "1994. 12. 31. 개정 전 구 시행령 하에서는 고유업무에 직접 사용하기 위한 건축 등 공사를 한 것만으로 토지를 현실적으로 고유업무에 직접 사용하였다고 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "9홀 등록·개장 지연에 정당한 사유가 있는지(비업무용 토지)",
+    "kind": "other",
+    "event_date": "1990-08-28",
+    "tax": "acquisition",
+    "category": null,
+    "house_type": null,
+    "building_area": null,
+    "land_area": 130940,
+    "value": null,
+    "amenity": null,
+    "residential_use": null,
+    "registered_member_golf": null,
+    "entertainment_actual": null,
+    "change_of_use_exception": null,
+    "part_of_land": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비업무용 토지 쟁점. 재정 악화와 대중골프장 전용 검토로 9홀 등록을 1996. 8. 5.까지 미룬 데 정당한 사유가 있다며, 중과를 인정한 원심을 파기했다(중과 불가 방향).",
+    "legal_rules": [
+     "정당한 사유 유무는 영리·비영리 여부, 준비기간, 법령상·사실상 장애, 진지한 노력, 행정관청 귀책 등을 참작하여 개별적으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "법인이 27홀 규모의 회원제 골프장업 사업계획승인을 받아 골프장 시설을 사실상 완공하였으나 … 우선 18홀 시설만 등록·개장하고 약 2년 후에 27홀 전체를 변경등록·개장한 경우, 위 9홀의 골프장 시설 토지를 고유업무에 직접 사용하지 못한 데에는 … '정당한 사유'가 있다고 한 사례."
+ }
+]

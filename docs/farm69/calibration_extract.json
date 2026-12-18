@@ -1,0 +1,528 @@
+[
+ {
+  "case": "2002두11677",
+  "date": "2003-03-11",
+  "file": "대법원_2003-03-11_2002두11677.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세감면규제법(1996. 10. 2. 법률 제5163호로 개정되기 전의 것)",
+   "law_promulgation_no": "5163"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영농자녀 증여세 면제(구 조감법 제58조 제1항) 대상 농지는 증여자가 직접 경작하는 농지여야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "regime": null,
+    "years_farmed": null,
+    "required_years": 2,
+    "resident": null,
+    "self_cultivation": false,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "not_qualifies",
+    "holding_reason": "not_self",
+    "holding_note": "양도소득세가 아닌 증여세 면제 사건. 농지 소유자 소외 1이 1995. 3. 1. 이 사건 농지를 소외 2에게 임대한 사실에 관한 원심 인정을 수긍. 증여세 면제는 증여자가 2년 이상 계속하여 당해 증여대상 농지를 직접 경작하다가 증여하는 경우에만 적용되고, 다른 농지만 자경하면서 비자경농지를 증여하는 경우에는 적용되지 않는다는 원심을 지지.",
+    "legal_rules": [
+     "구 조세감면규제법 제58조 제1항, 시행령 제57조 제1항 제2호에 의한 증여세 면제는 증여자가 2년 이상 계속하여 당해 증여대상 농지를 직접 경작하다가 증여하는 경우에 한하여 적용되고, 증여대상 농지는 자경하지 아니하고 다른 농지를 자경하는 데 불과한 상태에서 그 비자경농지를 증여하는 경우에는 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "이들 규정에 의한 증여세의 면제는, 증여자가 2년 이상 계속하여 당해 증여대상 농지를 직접 경작하다가 이를 증여하는 경우에 한하여 적용되고, 이와 달리 증여대상 농지는 자경하지 아니하고 다른 농지를 자경하는 데 불과한 상태에서 그 비자경농지를 증여하는 경우에까지 적용되는 것은 아니다."
+ },
+ {
+  "case": "2003두12929",
+  "date": "2004-11-25",
+  "file": "대법원_2004-11-25_2003두12929.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "조세특례제한법(1998. 12. 28. 법률 제5584호로 전문 개정된 것) 제69조 제1항 제1호",
+   "law_promulgation_no": "5584"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1999. 1. 1. 이후 양도 농지에 종전 통작거리규정(20㎞ 이내 거주)이 면세 경과규정에 의해 적용되는지",
+    "kind": "farm",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": 8,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "not_qualifies",
+    "holding_reason": "not_resident",
+    "holding_note": "조특법 전문 개정으로 구 시행령 부칙의 면세 경과규정은 실효되었고, 종전 규정이 장래 일정기간 면제를 명시한 것도 아니므로 1999. 1. 1. 이후 양도 농지에는 통작거리규정이 적용되지 않는다고 본 원심을 지지.",
+    "legal_rules": [
+     "법률이 전문 개정된 경우 종전 본칙은 물론 부칙 규정도 모두 소멸하므로 특별한 사정이 없는 한 종전 부칙의 경과규정도 실효된다.",
+     "조세법령이 불리하게 개정된 경우 종전 규정이 장래 한정된 기간 동안 과세요건이 충족되어도 특별히 비과세·면제한다는 내용을 명시하지 않는 한 납세의무자의 신뢰는 단순한 기대에 불과하여 보호되지 않는다.",
+     "전문 개정된 조세특례제한법령이 시행된 1999. 1. 1. 이후 양도된 농지에는 종전의 통작거리규정이 적용되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "행정구역 개편(1988. 1. 1.) 후 거주를 시작한 대전 중구를 유성구의 연접구로 볼 수 있는지 및 실제 거주 주장",
+    "kind": "farm",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": 8,
+    "resident": false,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "not_qualifies",
+    "holding_reason": "not_resident",
+    "holding_note": "원고는 행정구역 개편으로 대전 중구가 유성구(토지 소재지)의 연접구가 아니게 된 1988. 1. 1. 이후인 1990. 3. 23.경 중구에 거주를 시작했으므로 중구를 연접구로 볼 수 없다는 원심을 지지. 주민등록만 중구에 두고 1990. 6.경부터 유성구에 실제 거주했다는 주장도 증거 없다고 배척한 원심을 지지.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2003두13076",
+  "date": "2004-12-09",
+  "file": "대법원_2004-12-09_2003두13076.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "조세특례제한법(1998. 12. 28. 법률 제5584호로 전문 개정된 것) 제69조 제1항 제1호",
+   "law_promulgation_no": "5584"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1999. 1. 1. 이후 양도(토지수용 포함) 농지에 종전 통작거리규정이 적용되는지",
+    "kind": "farm",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": 8,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "not_qualifies",
+    "holding_reason": "not_resident",
+    "holding_note": "면세 경과규정은 조특법 전문 개정으로 실효되었으므로 1999. 1. 1. 이후 양도된 농지에는 통작거리규정이 적용되지 않고, 양도 원인이 토지수용이라도 마찬가지라는 원심을 지지. 원고의 구체적 거주 사실은 판결문에 적혀 있지 않음.",
+    "legal_rules": [
+     "법률이 전문 개정된 경우 종전 부칙의 경과규정도 특별한 사정이 없는 한 실효된다.",
+     "1999. 1. 1. 이후 양도된 농지에는 종전의 통작거리규정이 적용되지 않으며, 양도의 원인이 토지수용인 경우라도 마찬가지이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "통작거리규정을 삭제하고 행정구역만으로 재촌 여부를 판단하도록 한 시행령이 평등권·조세평등주의·신뢰보호원칙 위반으로 무효인지",
+    "kind": "other",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비과세·면세요건 규정은 현저히 불합리하지 않는 한 입법재량에 속하므로, 1995. 12. 30. 개정 조감법 시행령 제54조 제2항 및 조특법 시행령 제66조 제4항이 무효라 할 수 없다는 원심을 지지.",
+    "legal_rules": [
+     "조세 법률에서 과세요건과 그 예외인 비과세·면세요건을 규정하는 것은 현저히 불합리하지 아니하는 한 입법자의 입법재량에 속한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2003두4034",
+  "date": "2004-12-09",
+  "file": "대법원_2004-12-09_2003두4034.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세감면규제법(1998. 12. 28. 법률 제5584호 조세특례제한법으로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5584"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "구 조감법 제55조 제1항 제1호가 포괄위임금지·조세법률주의에 위반되는지",
+    "kind": "other",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "면제대상의 주요 범위를 법률에서 확정하고 대통령령에 규정될 내용이 예측 가능하므로 위헌이 아니라는 원심을 지지.",
+    "legal_rules": [
+     "구 조세감면규제법 제55조 제1항 제1호는 포괄위임입법금지(헌법 제75조) 및 조세법률주의에 위배되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "8년 이상 자경농지의 감면 제외 판정에서 도시계획법상 주거지역 편입일의 의미",
+    "kind": "farm",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": 8,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": true,
+    "holding": "not_qualifies",
+    "holding_reason": "urban",
+    "holding_note": "주거지역 편입일은 구 산업입지법 제17조의 건설부장관 승인 및 도시계획결정사항 고시일이고 지적고시승인일이 아니라고 하여, 이 사건 토지의 주거지역 편입일을 신도시 2단계 실시계획 승인·고시일인 1992. 3. 11.로 본 원심을 지지.",
+    "legal_rules": [
+     "8년 이상 자경농지의 감면 제외 여부 판정에서 도시계획법에 의한 주거지역·상업지역·공업지역에 편입되는 날은 특별한 사정이 없는 한 구 산업입지및개발에관한법률 제17조의 건설부장관 승인과 도시계획결정사항 등에 대한 고시를 한 때이고, 지적고시승인신청이 승인된 때가 아니다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "편입일부터 3년 미경과 농지를 면제하는 1995. 12. 30. 개정 시행령의 적용 여부(당초 처분의 재처분 흡수 여부)",
+    "kind": "farm",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": 8,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": true,
+    "holding": "not_qualifies",
+    "holding_reason": "other",
+    "holding_note": "개정 시행령 부칙 제3조는 1996. 1. 1. 이후 최초로 결정하는 분부터 적용되는데 최초 부과처분이 그 전에 있었고, 당초 처분에 대한 청구기각판결이 확정되었으므로 당초 처분이 2000. 3. 15. 재처분에 흡수되지 않는다고 하여 개정 시행령 적용을 부정한 원심을 지지.",
+    "legal_rules": [
+     "당초 과세처분에 대한 취소소송에서 청구기각판결이 확정된 후 과세관청이 증액 재처분을 한 경우 당초 처분은 재처분에 흡수되어 소멸하지 않는다."
+    ]
+   }
+  ],
+  "quote": "특별한 사정이 없는 한 도시계획법에 의한 주거지역·상업지역·공업지역에 편입되는 날은 구 산업입지및개발에관한법률 제21조 제1항에 의하여 도시계획의 결정에 갈음할 같은 법 제17조의 건설부장관의 승인과 이에 따른 … 도시계획결정사항 등에 대한 고시를 한 때라 할 것이고, … 지적고시승인신청을 하여 승인된 때라 할 것은 아니다."
+ },
+ {
+  "case": "2005두3899",
+  "date": "2006-02-23",
+  "file": "대법원_2006-02-23_2005두3899.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세특례제한법(2002. 12. 11. 법률 제6762호로 개정되기 전의 것)",
+   "law_promulgation_no": "6762"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자경농지 감면 제외 사유인 '환지예정지 지정일로부터 3년 경과'에서 환지예정지 지정일의 의미",
+    "kind": "farm",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "not_qualifies",
+    "holding_reason": "urban",
+    "holding_note": "환지예정지 지정일은 종전 농지 외의 토지로 환지예정지 지정이 이루어진 당초 지정일이고 최종 환지계획 변경인가일이 아니라는 원심을 지지하여 경정청구거부처분 취소 청구를 배척. 구체적 지정일·양도일 등 사실은 판결문에 없음.",
+    "legal_rules": [
+     "구 조특법 시행령 제66조 제2항 제2호의 환지예정지 지정일은 특별한 사정이 없는 한 종전의 농지 외의 토지로 환지예정지의 지정이 이루어진 당초의 지정일을 의미하고, 최종적으로 환지계획의 변경인가가 이루어진 날이 아니다."
+    ]
+   }
+  ],
+  "quote": "여기서 환지예정지의 지정일이라 함은 특별한 사정이 없는 한 종전의 농지 외의 토지로 환지예정지의 지정이 이루어진 당초의 지정일을 의미하는 것으로 보아야 할 것이지 최종적으로 환지계획의 변경인가가 이루어진 날로 볼 것은 아니다."
+ },
+ {
+  "case": "2009두1020",
+  "date": "2010-09-30",
+  "file": "대법원_2010-09-30_2009두1020.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 조세특례제한법(2003. 12. 30. 법률 제7003호로 개정되기 전의 것)",
+   "law_promulgation_no": "7003"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이의신청 단계에서 재촌자경을 인정해 직권취소한 뒤 대규모 개발사업지역 비해당을 이유로 동일 처분을 반복할 수 있는지",
+    "kind": "other",
+    "event_date": "2003-01-30",
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 이의신청 검토 시 재촌자경 요건과 대규모 개발사업지역 해당 여부를 함께 검토해 감면대상으로 판단하고 종전 처분을 직권취소했으므로, 대규모 개발사업지역 비해당은 새로운 사유가 아니다. 특별한 사유 없이 번복해 동일 처분을 한 것은 위법이라 하여, 별개 사유라며 처분을 적법하다고 본 원심을 파기. 감면요건 충족 여부 자체는 판단하지 않음.",
+    "legal_rules": [
+     "과세처분에 관한 이의신청 절차에서 과세관청이 이의신청 사유가 옳다고 인정하여 과세처분을 직권으로 취소한 이상 그 후 특별한 사유 없이 이를 번복하고 종전 처분을 되풀이하는 것은 허용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "과세처분에 관한 이의신청절차에서 과세관청이 이의신청 사유가 옳다고 인정하여 과세처분을 직권으로 취소한 이상 그 후 특별한 사유 없이 이를 번복하고 종전 처분을 되풀이하는 것은 허용되지 않는다."
+ },
+ {
+  "case": "2010두8423",
+  "date": "2010-09-30",
+  "file": "대법원_2010-09-30_2010두8423.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세특례제한법(2008. 12. 29. 법률 제9276호로 개정되기 전의 것)",
+   "law_promulgation_no": "9276"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "'직접 경작'을 농지법상 자경과 같이 정의한 구 조특법 시행령 제66조 제12항이 위임 범위를 벗어나 무효인지",
+    "kind": "other",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "시행령 제66조 제12항은 농지법 제2조 제5호와 같은 내용으로 직접 경작의 의미를 구체화한 것이므로 무효가 아니라는 원심을 지지.",
+    "legal_rules": [
+     "구 조세특례제한법 시행령 제66조 제12항은 위임 근거가 없거나 위임입법의 한계를 벗어난 무효의 규정이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비사업용 토지(부재지주 농지) 판정의 자경을 농지법상 자경으로 한정한 구 소득세법 시행령 제168조의8 제2항이 무효인지",
+    "kind": "other",
+    "event_date": null,
+    "regime": null,
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "시행령 제168조의8 제2항은 농지소재지 거주와 자기 경작의 의미를 구체화한 것에 불과하여 위임 범위를 벗어나지 않았다고 판단.",
+    "legal_rules": [
+     "구 소득세법 시행령 제168조의8 제2항은 모법의 위임 범위를 벗어난 무효의 규정이 아니다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "비사업용 토지 중과의 자경 요건 입증책임",
+    "kind": "other",
+    "event_date": null,
+    "regime": null,
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": false,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비사업용 토지 요건의 입증책임은 과세관청에 있어 원고에게 자경 입증책임을 지운 원심은 잘못이나, 원고가 해당 기간 상시 종사하거나 농작업의 1/2 이상을 자기 노동력으로 경작하지 않은 사실이 인정되어 판결 결과에 영향이 없다고 판단.",
+    "legal_rules": [
+     "양도소득세가 중과되는 비업무용 토지의 요건에 관한 입증책임은 과세관청에 있다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "자경농지 감면에서 '농작업의 1/2 이상 자기 노동력'의 해석과 원고의 직접 경작 여부",
+    "kind": "farm",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": 8,
+    "resident": null,
+    "self_cultivation": false,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "not_qualifies",
+    "holding_reason": "not_self",
+    "holding_note": "시행령 제66조 제12항의 '1/2 이상 자기 노동력'을 문리대로 해석해 원고가 직접 경작하지 않았다고 본 원심을 지지.",
+    "legal_rules": [
+     "구 조특법 제69조 제1항의 직접 경작은 거주자가 소유농지에서 농작물 경작 또는 다년생 식물 재배에 상시 종사하거나 농작업의 2분의 1 이상을 자기의 노동력에 의하여 경작 또는 재배하는 것을 말하며, '1/2 이상의 자기 노동력'은 문리대로 해석한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2011두30274",
+  "date": "2012-05-24",
+  "file": "대법원_2012-05-24_2011두30274.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "조세특례제한법 부칙(1998. 12. 28.) 제15조 제2항(2003. 12. 30. 법률 제7003호로 개정된 것)",
+   "law_promulgation_no": "7003"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "조특법 부칙 제15조 제2항에 따른 영농자녀 증여 농지 증여세 면제 요건(1999. 1. 1. 당시 자경농민 소유)",
+    "kind": "other",
+    "event_date": null,
+    "regime": null,
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "not_qualifies",
+    "holding_reason": "other",
+    "holding_note": "양도소득세가 아닌 증여세 면제 사건. 이 사건 농지는 원고와 부친이 2003. 5. 3. 공동 매수해 2003. 6. 4. 이전등기를 마쳤으므로 조특법 시행 당시(1999. 1. 1.) 증여자가 소유하지 않아 면제대상이 아니라고 봄. 수증자의 영농자녀 요건 미비를 사유로 든 원심 부분은 잘못이나 결론은 정당.",
+    "legal_rules": [
+     "이 사건 부칙 조항에 따라 증여세가 면제되려면 구 조세특례제한법 시행 당시 자경농민이 소유하던 농지를 위 법 시행 후에 영농자녀에게 증여하는 경우에 해당하여야 한다."
+    ]
+   }
+  ],
+  "quote": "이 사건 부칙 조항에 따라 증여세가 면제되기 위해서는 조세특례제한법 시행 당시 자경농민이 소유하던 농지를 위 법 시행 후에 영농자녀에게 증여하는 경우에 해당하여야 한다고 볼 것이다."
+ },
+ {
+  "case": "2010두26841",
+  "date": "2012-08-30",
+  "file": "대법원_2012-08-30_2010두26841.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세특례제한법(2008. 12. 29. 법률 제9276호로 개정되기 전의 것)",
+   "law_promulgation_no": "9276"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주거지역 편입 농지 감면소득 산식(시행령 제66조 제7항)의 '편입시 기준시가'에 적용할 개별공시지가",
+    "kind": "other",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": true,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "감면소득 산정 쟁점. 농지들은 2005. 6.부터 2006. 7. 사이 협의취득·수용으로 잔금 청산되었고 2005년 주거지역에 편입됨. 편입시 기준시가는 편입일이 속한 2005년 개별공시지가이고 소득세법 시행령 제164조 제3항을 유추해 2004년 공시지가를 쓸 것이 아니라는 원심을 지지(원고 승소 유지).",
+    "legal_rules": [
+     "감면소득 산식의 '편입시의 기준시가'는 편입시가 속한 연도의 개별공시지가를 적용하고, 편입시에 그 연도의 개별공시지가가 고시되지 않았다는 이유로 직전연도 개별공시지가를 적용할 것은 아니다.",
+     "구 조세특례제한법 제69조 제1항 단서는 자경농지 감면을 제한하는 규정이므로 엄격하게 해석·적용할 필요가 있다."
+    ]
+   }
+  ],
+  "quote": "이 사건 산식에서 ‘편입시의 기준시가’는 편입시가 속한 연도의 개별공시지가를 적용하는 것이 타당하고, 편입시에 그 연도의 개별공시지가가 고시되지 아니하였다는 이유로 그 직전연도의 개별공시지가를 적용할 것은 아니다."
+ },
+ {
+  "case": "2011두6585",
+  "date": "2012-08-30",
+  "file": "대법원_2012-08-30_2011두6585.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세특례제한법(2008. 12. 29. 법률 제9276호로 개정되기 전의 것)",
+   "law_promulgation_no": "9276"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주거지역 편입 농지 감면소득 산식의 '편입시 기준시가'에 적용할 개별공시지가",
+    "kind": "other",
+    "event_date": null,
+    "regime": "reduction",
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": true,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "감면소득 산정 쟁점. 2010두26841과 같은 법리로, 편입시 기준시가는 2005. 1. 1. 기준 개별공시지가로 보아야 하고 2004. 1. 1. 기준을 적용한 처분은 위법하다는 원심을 지지(피고 상고 기각).",
+    "legal_rules": [
+     "감면소득 산식의 '편입시의 기준시가'는 편입시가 속한 연도의 개별공시지가를 적용하고, 직전연도 개별공시지가를 적용할 것은 아니다.",
+     "구 조세특례제한법 제69조 제1항 단서는 자경농지 감면을 제한하는 규정이므로 엄격하게 해석·적용할 필요가 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010두17281",
+  "date": "2012-10-25",
+  "file": "대법원_2012-10-25_2010두17281.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되어 2007. 12. 31. 법률 제8825호로 개정되기 전의 것)",
+   "law_promulgation_no": "8825"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비사업용 토지 60% 가중세율조항(구 소득세법 제104조 제1항 제2호의7)의 위헌 여부 및 장기보유특별공제 배제조항 주장",
+    "kind": "other",
+    "event_date": null,
+    "regime": null,
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "가중세율조항은 과잉금지원칙·실질적 조세법률주의에 위배되지 않는다고 본 원심을 지지. 원고들이 3년 미만 보유해 장기보유특별공제 배제조항은 처분 근거가 아니므로 그 위헌 주장은 판단하지 않음.",
+    "legal_rules": [
+     "비사업용 토지에 양도소득세과세표준의 60% 세율을 적용하는 구 소득세법 제104조 제1항 제2호의7은 과잉금지원칙이나 실질적 조세법률주의에 위배되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법 시행 전 취득·시행 후 양도 토지에 중과를 적용하는 부칙(2005. 12. 31.) 제3조의 소급입법·신뢰보호 위반 여부",
+    "kind": "other",
+    "event_date": null,
+    "regime": null,
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "부칙 조항은 시행 후 양도분에 적용하는 것이어서 소급입법이 아니고 1년 유예기간을 두었으므로 신뢰보호·과잉금지원칙 위반이 아니라는 원심을 지지.",
+    "legal_rules": [
+     "소득세법 부칙(2005. 12. 31.) 제3조가 시행 전 취득·시행 후 양도 토지에 구 소득세법을 적용하도록 한 것은 소급입법이 아니고 신뢰보호원칙이나 과잉금지원칙에 위배되지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "도시지역 편입일부터 소급 1년 이상 재촌자경 농지만 비사업용 토지에서 제외하는 시행령 제168조의8 제5항 제1호의 위헌·위법 여부",
+    "kind": "other",
+    "event_date": null,
+    "regime": null,
+    "years_farmed": null,
+    "required_years": null,
+    "resident": null,
+    "self_cultivation": null,
+    "farmland_at_transfer": null,
+    "urban_excluded": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "양도소득세 감면이 아닌 비사업용 토지 중과 쟁점. 원고들이 2005. 12. 6. 취득 후 재촌자경했더라도 토지가 2006. 11. 15. 도시지역에 편입되어 편입 전 소유기간이 1년 미만이므로 비사업용 토지에서 제외될 수 없다는 원심을 지지.",
+    "legal_rules": [
+     "구 소득세법 시행령 제168조의8 제5항 제1호가 비사업용 토지에서 제외되는 농지를 '도시지역에 편입된 날부터 소급하여 1년 이상 재촌하면서 자경하던 농지'로 정한 것은 과잉금지원칙이나 실질적 조세법률주의에 위배되지 않는다."
+    ]
+   }
+  ],
+  "quote": "이 사건 시행령 조항이 도시지역으로 편입되기 전에 취득하였다가 도시지역으로 편입된 후 양도할 때까지 재촌하면서 자경하던 농지 중 비사업용 토지에서 제외될 수 있는 농지의 범위를 위와 같이 정하였다고 하여 과잉금지의 원칙이나 실질적 조세법률주의에 위배된다고 볼 수 없다."
+ }
+]

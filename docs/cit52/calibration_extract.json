@@ -1,0 +1,5096 @@
+[
+ {
+  "case": "97누13184",
+  "date": "2000-02-11",
+  "file": "대법원_2000-02-11_97누13184.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조",
+   "tax_years": [
+    "1991"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "외국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국법인이 국내지점 영업 일체를 자회사인 내국법인에 양도하면서 미확정 오퍼수수료 채권을 대가 없이 귀속시킨 것이 부당행위인지",
+    "transaction_type": "88-1-3 저가양도 (구 시행령 제46조 제2항 제4호; 제9호도 참조조문)",
+    "related_party": true,
+    "related_party_desc": "자회사(한국뷔르만)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "미확정 채권은 양도 당시의 가치로 평가하여 양도가액에 포함함이 일반적; 오퍼발행시까지 업무의 70% 수행분을 채권양도 당시 가액으로 산정",
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "대가를 포함해 지급받더라도 가액이 적정하면 자회사가 손금부인당할 위험이 있다고 단정할 수 없다",
+     "자회사승격 목적 달성을 위해 조세위험을 피하기 위한 불가피한 행위가 아니다",
+     "그 행위를 선택할 수밖에 없었던 특별한 사정이 없다"
+    ],
+    "tax_avoidance_intent_note": "주관적 조세회피 의도는 별도 요건이 아니며, 특수관계인 전체의 조세부담이 감소되지 않았다는 점은 부당성 판단에 영향이 없다. 조세부담 감소 판정은 당해 법인 기준.",
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "오퍼수수료 채권 대가만큼 저가로 영업을 양도한 것은 경제적 합리성을 결여하여 조세부담을 부당히 감소시킨 행위라고 본 원심을 지지. 익금 귀속 사업연도(1991)와 익금가산액 산정(70%)도 원심 유지.",
+    "legal_rules": [
+     "조세부담 감소의 판정은 당해 법인을 기준으로 한다",
+     "납세의무자의 주관적인 조세회피 의도는 부당행위계산 부인의 별도 요건이 아니다",
+     "영업양도 시 미확정 채권은 특별한 사정이 없는 한 양도 당시 가치로 평가하여 양도가액에 포함함이 일반적이다"
+    ]
+   }
+  ],
+  "quote": "오퍼수수료 채권 부분에 관하여 그 대가를 지급받음이 없이 이를 자회사인 내국법인에 귀속시킴으로서 그 대가만큼 저가로 영업을 양도한 것은 경제적으로 합리성을 결여한 행위로서 당해 외국법인의 조세부담을 부당히 감소시키는 행위라고 보아야 한다고 한 사례. / 납세의무자의 주관적인 조세회피의 의도가 별도의 요건으로 요구되지 아니하므로 특수관계인 전체의 조세부담이 감소된 바 없어 조세회피의 의도가 없었다는 점이 부당성의 판단에 영향을 미칠 수 없다."
+ },
+ {
+  "case": "97누18462",
+  "date": "2000-09-29",
+  "file": "대법원_2000-09-29_97누18462.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 5. 16. 대통령령 제15797호로 개정되기 전의 것)",
+   "decree_promulgation_no": "15797",
+   "article_cited": "구 법인세법 제20조, 제18조의3 제1항 제3호, 구 시행령 제43조의2 제4항, 제47조 제2항",
+   "tax_years": [],
+   "act_dates": [
+    "1993-04-13",
+    "1994-12-29"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 명의로 발행한 사채 자금 50억 원을 모회사(영풍산업)에 대여한 것으로 보아 인정이자 익금산입·지급이자 손금불산입한 처분에서, 사채의 실질적 채무자가 원고인지(실질과세)",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제47조 제2항 관련)",
+    "related_party": true,
+    "related_party_desc": "모기업(영풍산업)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "쟁점은 부당행위 요건이 아니라 실질과세 원칙상 사채의 실질적 채무자가 누구인지였다. 사채 발행에는 회사법상 절차와 지위가 수반되므로 자금의 실제 사용자·주도자가 영풍산업이라도 영풍산업을 실질적 채무자로 볼 수 없고, 원고가 사채자금을 영풍산업에 대여한 것으로 본 원심을 지지하였다. 대여 이율은 사채 이율과 같은 연 11%였다.",
+    "legal_rules": [
+     "사채발행행위의 사법상 효과를 무시하고 자금의 실제 사용자를 실질적 채무자로 볼 수 없다(실질과세 원칙의 한계)"
+    ]
+   }
+  ],
+  "quote": "실질과세 원칙을 규정하고 있는 국세기본법 제14조, 구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제3조 제2항의 각 규정에 의한 조세법의 적용에 있어서도 갑에 의하여 이루어진 사채발행행위의 사법상의 효과를 무시하고 을을 사채의 실질적 채무자로 볼 수는 없다 할 것이다."
+ },
+ {
+  "case": "98두12055",
+  "date": "2000-11-10",
+  "file": "대법원_2000-11-10_98두12055.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조 제2항 제3호, 제47조",
+   "tax_years": [],
+   "act_dates": [
+    "1992-07-04"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "일반분양에 실패한 계열사 골프회원권 매입이 무수익자산 매입인지",
+    "transaction_type": "88-1-2 무수익자산 (구 시행령 46-2-3)",
+    "related_party": true,
+    "related_party_desc": "계열사(특수관계에 있는 금강레저)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "골프회원권 투자는 목적사업과 무관",
+     "고율 차입금으로 연 100억 이상 이자 부담 중",
+     "직원 체력단련·접대용 회원권을 이미 충분히 보유",
+     "시세 하락으로 미분양된 계열사 회원권 200구좌 중 100구좌 매입",
+     "취득 후 처분·수익 없음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "대법원은 원심이 골프회원권을 무수익자산으로 보아 그 매입을 부당행위계산으로 본 판단을 정당하다고 수긍하였다. 무수익자산 매입은 특수관계 계열사에 자금을 대여한 것과 같다고 보았다.",
+    "legal_rules": [
+     "무수익자산이란 법인의 수익파생에 공헌하지 못하거나 법인의 수익과 관련이 없는 자산으로서 장래에도 그 자산의 운용으로 수익을 얻을 가망성이 희박한 자산을 말한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "무수익자산 매입 부인 시 처리방법(매입대금 인정이자 익금산입)",
+    "transaction_type": "88-1-2 무수익자산 (구 시행령 46-2-3)",
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "부당행위계산 부인의 효과로서, 무수익자산 매입을 부인하고 매입대금 상당을 출자자 등에게 대여한 것으로 의제하여 인정이자를 익금산입한 처분이 적법하다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "무수익자산의 매입으로 인정되면 그 매입은 부인되고 매입대금 상당을 법인이 출자자 등에게 대여한 것으로 의제하여 인정이자를 익금산입함이 타당하다"
+    ]
+   }
+  ],
+  "quote": "부당행위계산의 유형을 정하고 있는 구 법인세법시행령 제46조 제2항 제3호 소정의 무수익자산이라 함은 법인의 수익파생에 공헌하지 못하거나 법인의 수익과 관련이 없는 자산으로서 장래에도 그 자산의 운용으로 수익을 얻을 가망성이 희박한 자산을 말한다."
+ },
+ {
+  "case": "2000두5494",
+  "date": "2000-11-14",
+  "file": "대법원_2000-11-14_2000두5494.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1993. 12. 31. 대통령령 제14080호로 개정되기 전의 것)",
+   "decree_promulgation_no": "14080",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조",
+   "tax_years": [],
+   "act_dates": [
+    "1995-02-16",
+    "1996-02-16"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공사미수금 미추심에 대한 인정이자 과세를 익금누락(실질소득) 과세로 볼 수 있는지 — 처분근거의 구별",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자; 공사미수금 미회수를 대여로 의제)",
+    "related_party": null,
+    "related_party_desc": "모기업(한진건설)과 괌 현지법인(한일리조트)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "과세관청이 부당행위계산 부인으로 소득을 의제하는 것과 조사결정권으로 익금누락 실질소득에 과세하는 것은 처분근거가 다르다. 피고가 원심 변론종결 시까지 익금누락 과세라는 주장을 하지 않았으므로 원심이 지연이자채권 과세 여부를 심리하지 않은 것은 위법이 아니다.",
+    "legal_rules": [
+     "부당행위계산 부인에 따른 소득의 의제와 조사결정권에 기한 익금누락 실질소득 과세는 처분근거를 달리한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "해외 현지법인에 대한 공사미수금을 기한 내 추심하지 않은 것이 부당행위계산(인정이자)에 해당하는지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자; 공사미수금 미회수를 대여로 의제)",
+    "related_party": null,
+    "related_party_desc": "모기업(한진건설)과 괌 현지법인(한일리조트)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "미회수는 괌 현지 부동산경기불황으로 콘도미니엄이 전혀 분양되지 않은 데 기인",
+     "한일리조트의 하와이은행 차입(미화 2,000만 달러)은 한진건설 사우디 지점 차입금 상환을 위한 것이었음",
+     "공사미수금 수령으로 처리하면 괌 세법상 4% 세금 부담이 생겨 차입금으로 계상한 것에 불과",
+     "한일리조트의 다른 공사수입은 원가에도 못 미쳐 변제자력이 없었음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "대법원은 공사미수금을 기한 내 지급받지 않은 것이 경제적 합리성을 무시한 부당행위계산에 해당하지 않는다는 원심 판단을 지지하고 피고 상고를 기각하였다.",
+    "legal_rules": [
+     "부당행위계산 해당 여부는 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 것인지 여부에 의하여 판단한다"
+    ]
+   }
+  ],
+  "quote": "어떤 행위가 법인세법상의 부당행위계산에 해당되느냐의 여부는 거래행위의 제반 사정을 구체적으로 고려하여 과연 그 거래행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 것인지 여부에 의하여 판단하여야 한다."
+ },
+ {
+  "case": "2000두4873",
+  "date": "2001-08-24",
+  "file": "대법원_2001-08-24_2000두4873.md",
+  "outcome": "파기환송(1995년도분 법인세 625,411,385원 및 농어촌특별세 17,168,981원 부분; 비업무용 부동산 쟁점)",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조",
+   "tax_years": [
+    "1995"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부동산 저가양도를 부당행위로 보아 시가로 과세했다가 소송 중 실지양도가액으로 처분사유를 변경한 것이 허용되는지",
+    "transaction_type": "88-1-3 저가양도 (구 시행령 제46조 제2항)",
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "당초 처분은 개별공시지가에 의하여 계산한 시가; 소송 중 실지양도가액으로 처분사유 변경",
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "처분의 동일성 범위 내의 처분사유 변경으로 허용된다고 본 원심을 지지. 부당행위 요건 자체는 판단하지 않음. 파기는 비업무용 부동산(부동산매매업 주업 판정) 쟁점 때문.",
+    "legal_rules": [
+     "과세관청은 사실심 변론종결시까지 처분의 동일성이 유지되는 범위 내에서 처분사유를 교환·변경할 수 있다"
+    ]
+   }
+  ],
+  "quote": "동일한 법인세 및 농어촌특별세의 세목 아래 부동산 양도를 부당행위계산부인의 대상인 저가매매로 보고 시가에 따라 당초 부과처분을 하였다가 소송 도중에 실지양도가액으로 처분사유를 변경한 경우, 처분의 동일성이 인정되는 범위 내로서 허용된다고 본 사례."
+ },
+ {
+  "case": "99두3423",
+  "date": "2001-10-23",
+  "file": "대법원_2001-10-23_99두3423.md",
+  "outcome": "상고기각(쌍방)",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1994. 12. 31. 대통령령 제14468호로 개정되기 전의 것)",
+   "decree_promulgation_no": "14468",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제8호, 제4항, 제5항",
+   "tax_years": [
+    "1990",
+    "1991"
+   ],
+   "act_dates": [
+    "1989-07",
+    "1991"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국외 특수관계자(UIP, CVI)에 지급한 영화·비디오 사용료의 정상사용료율(시가)을 비교가능 제3자 가격법으로 산정하는 방법",
+    "transaction_type": "88-1-7 고리 차용(고율 사용료로 용역 제공받음) (구 시행령 제46조 제2항 제8호)",
+    "related_party": true,
+    "related_party_desc": "국외 출자자 등(원고의 출자자들이 공동출자한 관계회사)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "비교가능 제3자 가격법: 동종 거래로서 거래조건·수량 등이 유사한 독립사업자 간 가격, 차이 조정 가능하면 합리적 조정 후 금액. 영화는 팬아시아 사용료율(우진 평균 불가), 비디오는 킹비디오·에스케이시 사용료율 산술평균이 합리적",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "정상사용료율 초과 사용료 지급",
+     "비교가능성 있는 거래사례 존재"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "비디오는 킹비디오와 에스케이시 사용료율을 산술평균해 지리적·경제적 시장조건 차이를 조정한 것이 적법하다고 본 원심을 지지했다. 영화는 우진 사례가 비교가능하지 않아 피고의 산술평균은 위법하고 팬아시아 사용료율을 정상사용료율로 본 원심도 지지(피고 상고 기각). 사용료율은 영화 69.47%/59.92%, 비디오 51.13%/57.89% 지급, 피고 산정 정상률 영화 51.91%/49.82%, 비디오 49.41%/47.12%.",
+    "legal_rules": [
+     "국외 특수관계자 이전가격의 시가는 비교가능성 있는 독립사업자 간 거래가격으로 하되, 차이를 조정할 수 있으면 합리적으로 조정한 금액을 시가로 한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "정상가격 범위 내 이전가격이면 부당행위가 아닌지와 그 입증책임",
+    "transaction_type": "88-1-7 고리 차용 (구 시행령 제46조 제2항 제8호)",
+    "related_party": true,
+    "related_party_desc": "국외 특수관계자",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "4분위법 정상가격 범위(감정)는 비교가능성·신뢰성 입증 없어 배척",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "감정결과의 정상가격 범위가 신뢰할 만한 수치로 구성되었다고 보기 어렵다"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "이전가격이 신뢰할 만한 여러 비교가격으로 구성된 정상가격 범위 내라면 부당행위가 아니지만, 과세관청이 최선의 노력으로 확보한 자료로 합리적으로 산정한 정상가격과 차이가 나면 정상가격 범위 구성과 그 범위 내임의 입증 필요는 납세의무자에게 있다. 원고 감정결과는 신뢰성이 없어 원고 주장 배척한 원심 정당.",
+    "legal_rules": [
+     "부당행위계산 부인대상이 되려면 경제인의 입장에서 부자연하고 불합리한 행위계산을 함으로써 경제적 합리성을 무시하였다고 인정되어야 한다",
+     "이전가격이 신뢰할 만한 정상가격 범위 내에 있으면 부당행위계산 부인대상이 아니다",
+     "과세관청이 합리적으로 산정한 정상가격과 차이가 있으면 정상가격 범위 및 그 범위 내에 있다는 점의 입증 필요는 납세의무자에게 돌아간다"
+    ]
+   }
+  ],
+  "quote": "국외의 특수관계자와의 이전가격이 구 법인세법 제20조 소정의 부당행위계산 부인대상에 해당한다고 하기 위하여는 경제인의 입장에서 부자연하고 불합리한 행위계산을 함으로써 경제적 합리성을 무시하였다고 인정되는 경우라야 하는바, ... 국외의 특수관계자와의 이전가격이 그 정상가격의 범위 내에 들어있다면 부당행위계산 부인대상에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "99두10131",
+  "date": "2001-11-27",
+  "file": "대법원_2001-11-27_99두10131.md",
+  "outcome": "상고기각(원고·피고 상고 모두 기각)",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조 제2항 제4호, 제9호",
+   "tax_years": [
+    "1993"
+   ],
+   "act_dates": [
+    "1993-10-26",
+    "1993-12",
+    "1994-03-11"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "2",
+    "summary": "합작투자회사에 영업권을 대가 없이 양도한 것이 저가양도 또는 기타 이익분여인지",
+    "transaction_type": "88-1-3 저가양도 (구 시행령 46-2-4) / 88-1-9 기타 이익분여 (구 시행령 46-2-9)",
+    "related_party": null,
+    "related_party_desc": "원고가 51% 출자한 합작투자회사 에이텔",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "피고는 텔스트라 주식발행초과금 20억 원을 원고 지분 51%로 환산한 2,081,632,653원을 시가로 봄(대법원은 판결 결과에 영향 없다고 판단)",
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "합작투자계약상 장부가에 반영되지 않은 영업권을 사실상 추가 출자하기로 함",
+     "상대방 합작사가 지분비율에 따라 주식발행초과금 20억 원을 추가 납입",
+     "원고의 지분 51% 상당 주식발행초과금 납입에 갈음하여 영업권을 양도",
+     "출자비율에 따른 납입의무 이행"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "영업권 양도는 합작투자계약상 출자비율에 따른 주식발행초과금 납입의무를 이행한 것이어서 경제적 합리성이 결여된 비정상적 거래가 아니므로, 저가양도나 기타 이익분여에 해당하지 않는다. 대법원은 부당행위계산이 아니라고 한 원심의 결론을 정당하다고 보고 피고의 상고를 기각하였다.",
+    "legal_rules": [
+     "부당행위계산이란 정상적인 경제인의 합리적 거래형식에 의하지 아니하고 우회행위, 다단계행위 그 밖의 이상한 거래형식을 취함으로써 통상의 합리적 거래형식을 취할 때 생기는 조세의 부담을 경감 내지 배제시키는 행위계산을 말한다",
+     "부당행위계산 부인은 특수관계자와의 거래가 시행령 각 호의 거래형태를 빙자하여 남용함으로써 경제적 합리성을 무시하였다고 인정되어 조세법적 측면에서 부당한 것이라고 보일 때 객관적으로 타당한 소득을 의제하여 과세하는 것이다",
+     "경제적 합리성의 유무는 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여된 비정상적인 것인지 여부에 따라 판단한다"
+    ]
+   }
+  ],
+  "quote": "경제적 합리성의 유무는 거래행위의 제반 사정을 구체적으로 고려하여 그 거래행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여된 비정상적인 것인지 여부에 따라 판단하여야 한다."
+ },
+ {
+  "case": "2001두6715",
+  "date": "2002-05-31",
+  "file": "대법원_2002-05-31_2001두6715.md",
+  "outcome": "원심판결 중 피고 패소 부분 파기환송, 원고 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조 제2항 제4호",
+   "tax_years": [],
+   "act_dates": [
+    "1997-12-23"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자로부터 상장주식(고려증권·고려종금) 고가매입 여부 판단의 기준 시가 — 부도 법인 상장주식, 거래 불성립 시 기세",
+    "transaction_type": "88-1-1 고가매입(구 46-2-4)",
+    "related_party": true,
+    "related_party_desc": "특수관계자인 개인(소외 1, 소외 2)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "상장주식은 평가기준일 당일 증권거래소 종가; 거래 불성립으로 기세가 종가로 공표되면 기세",
+    "market_price_proven": true,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "고려증권 주식의 시가를 평가기준일 종가로 본 원심을 지지하였다. 고려종금 주식에 대해 기세 대신 가장 근접한 거래일 가격을 시가로 본 원심은 법리오해라며 피고 패소 부분을 파기환송하였다(시가를 더 낮게 볼 방향).",
+    "legal_rules": [
+     "시가란 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치를 의미한다",
+     "상장주식은 특별한 사정이 없는 한 평가기준일 당일 증권거래소 종가가 시가이며, 평가기준일 이전에 부도난 경우도 같다",
+     "평가기준일 당일 거래 불성립으로 기세가 종가로 공표되었다면 특별한 사정이 없는 한 기세를 시가로 본다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "매매일자(평가기준일) 인정, 시가 입증책임, 기업회계존중 원칙 위반 여부",
+    "transaction_type": "88-1-1 고가매입(구 46-2-4)",
+    "related_party": true,
+    "related_party_desc": "특수관계자인 개인(소외 1, 소외 2)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": true,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "매매일자를 1997. 12. 23.로 본 원심을 수긍했다. 시가 입증책임은 피고에게 있으나 종가로 시가를 인정할 수 있어 입증책임을 부당 경감한 것이 아니다. 고가매입을 감추려 매매일자를 소급한 것은 기업회계관행이 아니다.",
+    "legal_rules": [
+     "고가매입의 기준이 되는 시가에 관한 입증책임은 과세관청에 있다"
+    ]
+   }
+  ],
+  "quote": "구 법인세법시행령 제46조 제2항 제4호는 … 출자자 등 특수관계에 있는 자로부터 자산을 시가를 초과하여 매입한 때를 들고 있는바, 위 규정에서 시가라 함은 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치를 의미한다 할 것이어서, 상장주식의 경우에는 특별한 사정이 없는 한 평가기준일 당일의 증권거래소의 종가에 따라 시가가 정해진다 할 것이고, 당해 법인이 평가기준일 이전에 부도난 경우라 하여 달리 볼 것은 아니며"
+ },
+ {
+  "case": "2002두2581",
+  "date": "2002-08-27",
+  "file": "대법원_2002-08-27_2002두2581.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제4호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "모회사가 자회사로부터 시세보다 높은 가격(자회사 매수가격)으로 주식을 매수한 것이 명의신탁 해지인지, 고가매입 부당행위인지",
+    "transaction_type": "88-1-1 고가매입 (구 시행령 제46조 제2항 제4호)",
+    "related_party": true,
+    "related_party_desc": "자회사(해운대개발)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "매수 당시 시세(자회사 취득시보다 주당 10,000원 가량 하락)",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "자회사의 주식인수자금 이자부담을 덜고 주식처분손실을 보전해 주기 위한 것",
+     "시세 하락에도 자회사의 매수가격으로 재매수"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "자회사가 스스로 자금을 조달해 주식을 취득했으므로 명의신탁이 아니고, 별도 가격산정·대금정산을 거친 매매로서 출자자 등으로부터 시가 초과 매입에 해당한다고 본 원심을 지지.",
+    "legal_rules": [
+     "자기 명의로 자금을 조달하고 이자를 부담하여 취득한 주식의 소유권은 그 취득자에게 귀속된다"
+    ]
+   }
+  ],
+  "quote": "모회사가 자회사로부터 시세보다 높은 가격으로 위 주식을 매수한 것은 자회사의 주식처분손실을 보전해 주기 위한 것이었으므로, 이는 구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제46조 제2항 제4호에서 정한 '출자자 등으로부터 자산을 시가를 초과하여 매입한 경우'에 해당하는 행위로서 부당행위계산부인의 대상이 된다고 한 사례."
+ },
+ {
+  "case": "2001두7268",
+  "date": "2002-09-04",
+  "file": "대법원_2002-09-04_2001두7268.md",
+  "outcome": "상고기각(쌍방)",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항",
+   "tax_years": [
+    "1995"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자(소외인)로부터 시가 19억여 원의 옥계광업권을 540억 원에 고가매입한 것이 부당행위인지",
+    "transaction_type": "88-1-1 고가매입 (구 시행령 제46조 제2항 제1호)",
+    "related_party": true,
+    "related_party_desc": "한보그룹 총회장(소외인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 54000000000,
+    "market_price_method": "태백광업권 거래가격과 같다는 점에 당사자 간 다툼 없음",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "시가 19억여 원의 광업권을 540억 원에 매입"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "원심이 고가매입을 경제적 합리성 없는 비정상적 거래로 보아 매입가액과 시가의 차액을 1995 사업연도 익금산입한 처분을 적법하다고 본 것을 지지했다. 시가는 '19억여 원'으로만 기재되어 정수 불명.",
+    "legal_rules": [
+     "부당행위계산이란 정상적 경제인의 합리적 거래형식에 의하지 않고 우회행위·다단계행위 등 이상한 거래형식을 취해 조세부담을 경감·배제시키는 행위계산이다",
+     "경제적 합리성 유무는 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것인지에 따라 판단한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고율 차입금을 조달하면서 특수관계자 개인업체(한보상사)에 상환기한 없이 당좌대월이자율로 대여한 것이 부당행위인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조 제2항 제5호 상당)",
+    "related_party": true,
+    "related_party_desc": "소외인이 경영하는 개인업체",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "차입금이자율과 당좌대월이자율의 차이",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "당좌대월이자율보다 높은 이자율로 차입금을 조달",
+     "상환기한을 제대로 정하지 않음",
+     "원금에 당좌대월이자율만 덧붙여 상환 약정"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "이자차액을 익금산입한 처분이 적법하다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "가공노무비·소비대차 형식의 횡령금의 사외유출 주체(소득처분)",
+    "transaction_type": null,
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "부당행위 요건이 아닌 사외유출 판단. 법적 형식(가공노무비, 소비대차)과 무관하게 실질적 당사자의 의사로 사외유출 여부를 판단해, 703,737,100,000원은 한보철강에서 직접 사외유출되었다고 본 원심 지지.",
+    "legal_rules": [
+     "사외유출 여부는 법적 형식이 아니라 실질적인 당사자의 의사나 사정에 비추어 판단한다"
+    ]
+   }
+  ],
+  "quote": "경제적 합리성의 유무에 대한 판단은 제반 사정을 구체적으로 고려하여 그 거래행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것인지의 여부에 따라 판단하여야 한다."
+ },
+ {
+  "case": "2001두9394",
+  "date": "2003-06-13",
+  "file": "대법원_2003-06-13_2001두9394.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조 제2항 제4호, 제9호",
+   "tax_years": [],
+   "act_dates": [
+    "1995-04-10",
+    "1995-06-30",
+    "1995-08-30"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경영권과 함께 양도한 주식의 거래가격을 저가양도 판단의 시가로 볼 수 있는지",
+    "transaction_type": "88-1-3 저가양도 (구 시행령 46-2-4)",
+    "related_party": true,
+    "related_party_desc": "같은 그룹 계열회사(태평양패션, 유미코스메틱)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 5000,
+    "market_price_method": "경영권과 함께 발행주식 전부를 양도한 가격(주당 375,000원)은 주식만의 객관적 교환가치를 반영한 시가로 볼 수 없음",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "원심은 경영권 프리미엄이 포함된 주당 375,000원을 시가로 보아 액면가(주당 5,000원) 양도를 저가양도로 판단했으나, 대법원은 이를 시가로 볼 수 없어 저가양도 판단은 잘못이라고 하였다. 다만 제9호 이익분여로서 부당행위계산이 되므로 결론에 영향이 없다고 보았다(transaction_price는 1주당 가격).",
+    "legal_rules": [
+     "시가란 정상적인 거래에 의하여 형성된 객관적 교환가격을 말한다",
+     "회사의 발행주식을 경영권과 함께 양도하는 경우 그 거래가격은 주식만을 양도하는 경우의 객관적 교환가치를 반영하는 일반적인 시가로 볼 수 없다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "매각 예정 프로야구단 주식을 특수관계자에게 액면가로 양도한 일련의 행위가 기타 이익분여인지",
+    "transaction_type": "88-1-9 기타 이익분여 (구 시행령 46-2-9)",
+    "related_party": true,
+    "related_party_desc": "같은 그룹 계열회사(태평양패션, 유미코스메틱)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "양도 당시 현대 그룹이 경영권 인수를 위해 주식을 시가보다 훨씬 높은 가격에 매수하려 한다는 사실을 알았거나 예상했다",
+     "양도 2~4개월 뒤 주당 375,000원에 매각",
+     "특수관계자에게 액면가로 양도해 차액 상당 이익을 분여",
+     "장래 기대이익이 양도 당시 어느 정도 확정"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "저가양도에 해당하지 않더라도 자산 양도를 수반하는 일련의 행위로서 이전 당시 장래 기대이익이 어느 정도 확정되어 있었으므로 제9호 이익분여행위에 해당한다. 대법원은 부당행위계산이라는 원심의 결론을 유지하고 상고를 기각하였다.",
+    "legal_rules": [
+     "시행령 제46조 제2항 제1호 내지 제8호는 개별적 행위유형, 제9호는 개괄적 행위유형이며 법인의 행위·계산이 각 호의 어느 하나에 해당하면 부당행위계산이다",
+     "제9호는 제1호 내지 제8호의 거래행위 이외에 이에 준하는 행위로서 출자자 등에게 이익분여가 인정되는 경우를 의미한다",
+     "자산의 양도가 저가양도에 해당하지 않더라도 자산의 양도를 수반하는 일련의 행위로 보아 특수관계자에게 이전할 당시 장래의 기대이익이 어느 정도 확정되어 있었다면 제9호의 이익분여행위에 해당한다",
+     "부당행위계산 부인은 특수관계자와의 거래가 시행령 각 호의 거래형태를 빙자하여 남용함으로써 경제적 합리성을 무시하였다고 인정될 때 적용된다"
+    ]
+   }
+  ],
+  "quote": "어떤 자산의 양도가 제4호 소정의 저가양도에 해당하지 아니하는 경우에도 자산의 양도를 수반하는 일련의 행위로 보아 당해 자산을 특수관계자에게 이전할 당시에 그로 인한 장래의 기대이익이 어느 정도 확정되어 있었다고 인정될 수 있는 경우에는 그 일련의 행위를 제9호 소정의 이익분여행위에 해당한다고 할 수 있다."
+ },
+ {
+  "case": "2002두1922",
+  "date": "2003-09-23",
+  "file": "대법원_2003-09-23_2002두1922.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령 (1998. 12. 31. 대통령령 제15970호로 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조",
+   "tax_years": [
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997"
+   ],
+   "act_dates": [
+    "1993-01-01",
+    "1997-12-31"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자(대한항공)에게 급유용역을 다른 업체보다 약 10% 할인된 요율로 제공한 것이 부당행위계산에 해당하는지",
+    "transaction_type": "88-1-6 용역의 저가 제공(구 46-2 해당 호)",
+    "related_party": true,
+    "related_party_desc": "특수관계 있는 자(대한항공) — 계열회사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "대한항공이 총 급유량의 50%를 넘게 점함",
+     "할인율 10%가 과다하지 않음",
+     "차등가격 적용 후에도 적정수준을 상회하는 이윤 획득"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "대량 거래처에 대한 약 10% 할인은 경제적 합리성을 무시한 부당행위가 아니라는 원심 판단을 지지하고 피고 상고를 기각했다. 같은 이유로 부가가치세법상 부당하게 낮은 대가에도 해당하지 않는다고 보았다.",
+    "legal_rules": [
+     "부당행위계산 해당 여부는 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 것인지 여부에 의하여 판단한다"
+    ]
+   }
+  ],
+  "quote": "특수관계가 있는 자에게 급유용역을 제공하면서 다른 거래업체에 비하여 10% 가량 할인된 요율을 적용한 행위가 경제적 합리성을 무시한 부당행위에 해당하지 아니하고 … 한 사례 (판시사항)"
+ },
+ {
+  "case": "2002두7227",
+  "date": "2003-12-11",
+  "file": "대법원_2003-12-11_2002두7227.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제7호, 제47조 제1항",
+   "tax_years": [
+    "1998"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회수불능 대여금에 대한 인정이자를 익금산입할 수 있는지(대손 회계처리 없이)",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조 제2항 제7호)",
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "원심은 원리금이 회수불가능하면 대손 회계처리 여부와 관계없이 인정이자를 익금산입할 수 없다고 했으나, 대법원은 인정이자도 회수불능 여부와 관계없이 먼저 익금산입하고 대손금 요건(결산상 대손 회계처리)을 갖춘 경우에 손금산입한다며 파기환송. 부당행위 요건 자체가 아닌 대손·익금 산입 문제.",
+    "legal_rules": [
+     "부당행위계산 부인으로 익금에 산입되는 인정이자도 회수불능 여부와 관계없이 먼저 익금에 산입한 다음 대손금 요건을 갖추면 손금에 산입한다",
+     "회수불능 사유 대손은 법인이 대손 회계처리를 한 사업연도의 손금으로 산입할 수 있다",
+     "결산 당시 대손 회계처리를 하지 않았다면 이후 경정청구를 할 수 없다"
+    ]
+   }
+  ],
+  "quote": "구 법인세법 제20조, 같은법시행령 제46조 제2항 제7호, 제47조 제1항에 의하여 익금에 산입되는 인정이자도 회수불능 여부와 관계없이 먼저 익금에 산입된 다음 위 규정 소정의 대손금에 해당되는 경우에는 손금에 산입되어 익금에서 공제된다고 할 것이고"
+ },
+ {
+  "case": "2002두9995",
+  "date": "2003-12-12",
+  "file": "대법원_2003-12-12_2002두9995.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제9호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자회사 채무보증을 한 모회사가 자회사 주식·전환사채(180억 원 상당)를 1원에 제3자에게 양도하면서 보증채무 800여억 원을 면책적으로 인수시킨 행위가 부당행위인지",
+    "transaction_type": "88-1-9 기타 이익분여 (구 시행령 제46조 제2항 제9호)",
+    "related_party": true,
+    "related_party_desc": "자회사(태평양패션)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 1,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "자회사 주채무 내용에 변동이 없고 대주주·보증인만 바뀌어 자회사에 분여된 이익이 없다",
+     "모회사로서 도산이 명백히 예견되지 않는 한 보증을 하지 않을 수 없는 위치",
+     "보증을 통한 조력은 원고 보유 주식가치도 증대",
+     "보증 거절 시 금융기관의 일시 이행청구 가능성",
+     "함께 도산할 수 있는 경영상 위험 회피를 위한 불가피한 조치",
+     "경제적 손실 최소화를 위한 합리적인 경영판단"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "제9호의 이익분여가 없고, 채무보증 경위와 이후 손실 최소화 거래의 경위·결과를 종합하면 경제적 합리성이 결여되었다고 보기도 어렵다는 원심을 지지하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "시행령 제46조 제2항 제9호는 제1호 내지 제8호에 준하는 행위로서 출자자 등에게 이익 분여가 인정되는 경우를 의미한다",
+     "경제적 합리성 유무는 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단한다",
+     "부당행위계산이란 정상적인 경제인의 합리적 거래형식에 의하지 않고 이상한 거래형식을 취해 조세부담을 경감·배제시키는 행위계산이다"
+    ]
+   }
+  ],
+  "quote": "제9호의 의미는 제1호 내지 제8호에서 정한 거래행위 이외에 이에 준하는 행위로서 출자자 등에게 이익 분여가 인정되는 경우를 의미한다 할 것이고, 경제적 합리성의 유무에 대한 판단은 제반 사정을 구체적으로 고려하여 그 거래행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것인지의 여부에 따라 판단하여야 한다."
+ },
+ {
+  "case": "2002두11479",
+  "date": "2004-02-13",
+  "file": "대법원_2004-02-13_2002두11479.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조 제2항 제7호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "2",
+    "summary": "특수관계법인에 대한 저리 자금대여 및 수출관련 대금 무상 부담이 부당행위계산인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 46-2-7)",
+    "related_party": true,
+    "related_party_desc": "특수관계법인(소외 3 회사)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "정상이율보다 낮은 이율로 수차 자금 대여",
+     "특수관계법인이 자체 신용으로 은행거래가 불가능해지자 수출을 대행하며 약정과 달리 대금을 우선 결제",
+     "미지급 수출대금과 이자를 자기 비용으로 처리",
+     "과세처분 전 채권 실현 불가능해진 사정은 과세기간 경과 후 사정에 불과"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "원심은 저리 대여 및 수출대금 대신 부담이 경제적 합리성이 결여되어 구 시행령 제46조 제2항 제7호에 해당한다고 보았고, 대법원은 이를 정당하다고 수긍하였다. 과세기간 후 채권 회수불능 사정은 인정이자 익금산입에 영향이 없다. 본문은 시행령을 '1994. 12. 31. 대통령령 제14468호로 개정되기 전의 것'으로도 특정한다.",
+    "legal_rules": [
+     "부당행위계산이란 정상적인 경제인의 합리적 거래형식에 의하지 아니하고 우회행위, 다단계행위 그 밖의 이상한 거래형식을 취함으로써 조세 부담을 경감 내지 배제시키는 행위계산을 말한다",
+     "경제적 합리성의 유무는 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것인지 여부에 따라 판단한다",
+     "과세기간 경과 후에 채권 실현이 불가능해진 사정은 해당 사업연도 인정이자 익금산입에 영향을 미치지 않는다"
+    ]
+   }
+  ],
+  "quote": "법인세법상의 부당행위계산이라 함은 납세자가 정상적인 경제인의 합리적 거래형식에 의하지 아니하고 우회행위, 다단계행위 그 밖의 이상한 거래형식을 취함으로써 통상의 합리적인 거래형식을 취할 때 생기는 조세의 부담을 경감 내지 배제시키는 행위 계산을 말하고, 그 경제적 합리성의 유무에 대한 판단은 제반 사정을 구체적으로 고려하여 ... 판단하여야 한다."
+ },
+ {
+  "case": "2002두7005",
+  "date": "2004-02-13",
+  "file": "대법원_2004-02-13_2002두7005.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조 제2항 제4호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "타법인 발행 신주를 액면가로 인수한 자본거래도 부당행위계산(고가매입) 부인 대상인지",
+    "transaction_type": "88-1-1 고가매입(신주 고가인수; 구 46-2-4)",
+    "related_party": true,
+    "related_party_desc": "동일인·가족 등이 30% 이상 출자한 특수관계 비공개법인, 같은 그룹 계열사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "상법상 액면미달발행이 제한되어 액면대로 인수할 수밖에 없더라도 세무회계상 신주인수는 투자자산 매입이므로 고가매입 여부를 따져야 한다는 원심을 지지했다.",
+    "legal_rules": [
+     "세무회계상 타법인 발행 신주인수는 투자자산의 매입이므로 신주의 정당한 평가가액과 인수가액의 차액으로 고가매입 여부를 판단한다",
+     "손익거래뿐 아니라 자본거래도 소득금액에 영향을 미치고 이익분여로 볼 수 있으면 부인 대상이 된다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "자본잠식 특수관계법인 신주를 액면가로 인수한 것이 경제적 합리성을 결여했는지",
+    "transaction_type": "88-1-1 고가매입(신주 고가인수; 구 46-2-4)",
+    "related_party": true,
+    "related_party_desc": "동일인·가족 등이 30% 이상 출자한 특수관계 비공개법인, 같은 그룹 계열사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "신주발행 당시 발행회사 자산상태 등에 의한 평가가액(액면가 미달)",
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "발행회사가 계속 결손으로 자본잠식 상태였고 사업전망이 유망하지 않았음",
+     "인수 연도에 주식 가치를 0원으로 평가해 감액손실 처리하고 이듬해 취득가액 약 2%에 양도",
+     "다른 주주들의 신주인수권 포기와 원고에 대한 부여는 특수관계자 간 묵시적 합의로 보임",
+     "증자 명목으로 특수관계자에게 자금을 무상 지원한 것과 다름없음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "원심의 경제적 합리성 결여 판단을 정당하다고 보았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "신주 고가인수의 부인액 산정 기준 시가(증자 직전 vs 납입 직후)",
+    "transaction_type": "88-1-1 고가매입(신주 고가인수; 구 46-2-4)",
+    "related_party": true,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "증자 대금 납입 직후의 주식가액",
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "원심은 인수 직전 가액(주당 0원)을 기준으로 부인액을 산정했으나, 대법원은 납입 직후 주식가액을 기준으로 해야 한다며 부인액 범위에 관한 법리오해로 파기환송했다.",
+    "legal_rules": [
+     "신주의 고가인수로 인한 부인액 산정 기준 시가는 증자 대금 납입 직후의 주식가액이다"
+    ]
+   }
+  ],
+  "quote": "세무회계상 타법인 발행의 신주인수는 투자자산의 매입에 해당하므로 신주발행 당시 발행회사의 자산상태 등의 평가에 의한 신주의 정당한 평가가액과 신주인수가액과의 차액을 비교하여 부당행위 부인의 대상이 되는 고가매입 여부를 따져 보아야 한다."
+ },
+ {
+  "case": "2003두1059",
+  "date": "2004-07-09",
+  "file": "대법원_2004-07-09_2003두1059.md",
+  "outcome": "일부 파기환송(기타소득세 원천징수처분 527,319,360원 및 주주들 종합소득세부과처분 부분), 나머지 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것)",
+   "law_promulgation_no": "4804",
+   "decree_explicit": "구 법인세법시행령(1994. 12. 31. 대통령령 제14468호로 개정되기 전의 것)",
+   "decree_promulgation_no": "14468",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제4호·제7호",
+   "tax_years": [
+    "1992",
+    "1993",
+    "1994"
+   ],
+   "act_dates": [
+    "1990-10-10",
+    "1990-12-06",
+    "1992-05-25",
+    "1992-05-26"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주주 명의 토지취득비용 가지급금(무상대여로 부인)의 인정이자 상당액이 주주에게 현실귀속된 소득인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조 제2항 제7호)",
+    "related_party": true,
+    "related_party_desc": "출자자(최대주주 28%, 주주 각 20%)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "가지급금 지급의 실질은 회사가 사업상 필요로 주주 명의로 토지를 매수하고 자금을 부담한 것이어서 인정이자 상당액이 주주에게 현실귀속되었다고 볼 수 없다며 원심의 현실귀속 판단을 파기(심리미진). 소득처분 쟁점.",
+    "legal_rules": [
+     "부당행위계산 부인으로 과세표준 계산상으로만 산출된 가상수치는 출자자에게 현실귀속되었다고 볼 수 없다",
+     "부당행위계산 부인 결과를 고려하지 않고 행위의 실질을 파악한 결과 소득이 사외유출되어 출자자에게 현실귀속되고 법인의 사업을 위해 사용된 것임이 분명하지 않으면 소득세 과세대상이다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법인이 주주들로부터 골프장 편입 토지를 매수한 것이 고가매입인지(시가 산정을 위한 감정평가 채택)",
+    "transaction_type": "88-1-1 고가매입 (구 시행령 제46조 제2항 제4호)",
+    "related_party": true,
+    "related_party_desc": "출자자(주주들)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 13812760000,
+    "market_price_method": "감정가액: 복수 감정 중 매매계약 당시와 근접한 평가선례·매매사례를 더 많이 참작한 대한감정평가법인 감정가 5,582,044,900원을 채택하여 정상시가 산정; 골프장 조성공사·국토이용계획 변경으로 인한 상승분은 제외(회사 노력과 비용으로 이루어졌으므로). 처분 시 과세관청 주장 정상시가는 3,868,071,200원",
+    "market_price_proven": true,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "정상시가와 매매대금의 차액만큼 고가매입했다고 본 원심을 지지. 품등비교만 달리한 복수 감정 중 어느 것을 취신할지는 사실심 재량. 고가매입액은 주주에게 현실귀속된 배당소득이라고 본 원심도 지지. 최종 정상시가 금액은 판결문에 명시되지 않음.",
+    "legal_rules": [
+     "복수 감정결과가 품등비교만 달리한 경우 어느 감정을 취신할지는 사실심 법원의 재량에 속한다",
+     "사외유출 소득의 현실귀속 여부와 소득 종류는 간접사실에 의한 추인이 가능하다",
+     "출자자가 사외유출된 법인 소득을 확정적으로 자신에게 귀속시켰다면 특별한 사정이 없는 한 배당소득으로 추인할 수 있다"
+    ]
+   }
+  ],
+  "quote": "부당행위계산의 부인으로 인한 행위·계산의 결과를 고려하지 않고 그 행위의 실질을 파악한 결과 법인의 소득이 사외유출되어 출자자 등에게 현실귀속되고 또 그 사외유출된 소득이 법인의 사업을 위하여 사용된 것임이 분명하지 아니한 것은 특별한 사정이 없는 한 출자자 등에 대한 현실귀속소득으로 소득세의 과세대상이 된다"
+ },
+ {
+  "case": "2002두1588",
+  "date": "2004-09-23",
+  "file": "대법원_2004-09-23_2002두1588.md",
+  "outcome": "일부 파기환송(원고 패소 부분 중 부가가치세 세금계산서미교부가산세·사실과다른세금계산서가산세 부분), 원고 나머지 상고 및 피고 상고 기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제4호",
+   "tax_years": [
+    "1996"
+   ],
+   "act_dates": [
+    "1996-01",
+    "1996-02-21",
+    "1996-03-31",
+    "1996-04",
+    "1996-05-31",
+    "1996-06-30",
+    "1996-11",
+    "1996-05"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "계열사·해외 현지법인에 PX제품을 저가 공급(공급가격조정·매출취소 후 저가 재판매·수출가격 재조정)한 것이 저가양도 부당행위인지와 시가의 의미",
+    "transaction_type": "88-1-3 저가양도 (구 시행령 제46조 제2항 제4호)",
+    "related_party": true,
+    "related_party_desc": "같은 그룹 계열사 및 홍콩 현지법인",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "특수관계 없는 기업 사이의 거래가격(일반적이고 정상적인 거래에 의하여 형성된 객관적 교환가치)",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "영리법인 또는 합리적 경제인으로서 행하기 어려운 비정상적 거래",
+     "t당 913달러 판매를 취소하고 430달러·408달러로 재판매",
+     "수출가격을 t당 903.88달러에서 433.70달러로 사후 인하"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "세 유형의 거래가 모두 부당행위계산에 해당하고 피고가 정한 시가(특수관계 없는 기업 간 거래가격)가 객관적 교환가치라고 본 원심을 지지하여 원고 상고 기각.",
+    "legal_rules": [
+     "부당행위계산 부인은 경제인의 입장에서 부자연스럽고 불합리한 행위계산으로 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용된다",
+     "경제적 합리성 유무는 당해 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단한다",
+     "시가란 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치를 의미한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "1996. 5. PX제품 공급거래가 시가보다 현저히 낮은 저가양도인지(피고 상고)",
+    "transaction_type": "88-1-3 저가양도 (구 시행령 제46조 제2항 제4호)",
+    "related_party": true,
+    "related_party_desc": "같은 그룹 계열사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "같은 기간 다른 회사들 사이에 피고 인정 시가보다 낮은 공급사례 존재",
+    "market_price_proven": false,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "같은 기간 다른 회사가 피고 인정 시가보다 낮은 가격으로 공급한 사례 존재",
+     "시가보다 현저하게 낮은 가격이라고 보기에 부족"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "1996. 5.분 거래는 시가보다 현저하게 낮은 가격이라 보기 부족해 부당행위계산에 해당하지 않는다는 원심을 수긍하여 피고 상고 기각.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "필요경비 과소계상 주장에 대한 입증책임",
+    "transaction_type": null,
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "과세표준 입증책임은 과세관청에 있으나 납세의무자가 입증하지 않는 필요경비는 부존재가 추정된다. 원고 주장 배척한 원심 지지. (부가가치세 가산세 쟁점은 부당행위 요건과 무관하여 제외)",
+    "legal_rules": [
+     "과세표준의 입증책임은 과세관청에 있으나 납세의무자가 입증활동을 하지 않는 필요경비는 부존재가 추정된다"
+    ]
+   }
+  ],
+  "quote": "구 법인세법시행령 제46조 제2항 제4호는 구 법인세법 제20조가 규정하고 있는 부당행위계산 부인 대상의 하나로 출자자 등 특수관계에 있는 자에게 자산을 시가에 미달하게 양도한 때를 들고 있고, 위 규정에서 시가라 함은 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치를 의미한다."
+ },
+ {
+  "case": "2003두5235",
+  "date": "2004-10-15",
+  "file": "대법원_2004-10-15_2003두5235.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조 제2항 제7호",
+   "tax_years": [
+    "1997",
+    "1998"
+   ],
+   "act_dates": [
+    "1997-01-04"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표사원에 대한 가지급금 거래의 실질이 금전 무상대여인지 및 그 증명책임",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 46-2-7)",
+    "related_party": true,
+    "related_party_desc": "출자자이자 대표사원",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "당좌대월이자율 이상의 이자약정이 있는 포괄적 금전소비대차 계약",
+     "미수이자를 원금에 가산하여 계상·관리하고 수시로 원리금을 상환받음",
+     "1999년 이후 가지급금 잔액이 대폭 감소",
+     "이자약정이나 회계처리가 가장행위라고 단정할 증거 부족"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "원심은 이자약정과 회계처리가 가장행위이고 실질이 무상대여라고 단정할 증거가 부족하다며 무상대여를 전제로 한 처분을 위법하다고 판단하였다. 대법원은 무상·저리 대부에 해당한다는 증명책임이 과세관청에 있다며 원심을 유지하고 피고의 상고를 기각하였다. 처분은 갑종근로소득세 부과처분이다. 판결요지 섹션이 없어 quote는 본문에서 인용.",
+    "legal_rules": [
+     "법인과 출자자 등 특수관계자 사이의 금전대차거래가 '금전을 무상 또는 시가보다 낮은 이율로 대부한 경우'에 해당한다는 사실의 입증책임은 과세관청에 있다"
+    ]
+   }
+  ],
+  "quote": "법인과 그 출자자 등 특수관계자와 사이의 금전대차거래가 법인세법상 부당행위 계산 부인 사유인 '금전을 무상 또는 시가보다 낮은 이율로 대부한 경우'에 해당한다는 사실의 입증책임은 과세관청에 있는 것인바"
+ },
+ {
+  "case": "2003두9893",
+  "date": "2004-10-27",
+  "file": "대법원_2004-10-27_2003두9893.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제7호 (및 구 국조법 제4조)",
+   "tax_years": [],
+   "act_dates": [
+    "1993"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "100% 출자 미국 현지법인이 감자하면서 감자액(미화 70만 달러)을 원고에 대한 장기차입금으로 전환했는데 원고가 이자를 받지 않은 것이 부당행위(무상대여) 또는 국조법상 정상가격 과세조정 대상인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조 제2항 제7호)",
+    "related_party": true,
+    "related_party_desc": "원고가 100% 출자한 해외 현지법인(국외특수관계자)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "감자로 대여금채권을 보유하게 되었는데 이자를 수취하지 않은 것은 통상 선택할 거래가 아니다",
+     "현지법인의 텍사스주 면허세 회피 목적이었더라도 정상이율에 미달한 이상 국조법 제4조 적용대상"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "유효한 감자로 장기차입금(대여금채권)이 생겼고 이자 미수취는 경제적 합리성을 결여한 이상한 행위로서 부당행위계산 부인 대상이며 국조법 제4조 정상가격 과세조정 대상이라고 본 원심을 지지.",
+    "legal_rules": [
+     "부당행위계산 부인은 특수관계자와의 거래에서 정상적인 경제인의 합리적인 방법에 의하지 않고 시행령 열거 거래형태를 빙자·남용하여 조세부담을 부당하게 회피·경감시킨 경우 적용된다",
+     "경제인의 입장에서 부자연스럽고 불합리한 행위계산으로 경제적 합리성을 무시한 경우에 한하여 적용된다",
+     "경제적 합리성 유무는 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단한다"
+    ]
+   }
+  ],
+  "quote": "거주자가 100% 출자한 미국 현지법인이 감자하면서 그 해당금액을 거주자에 대한 장기차입금으로 전환하였음에도 거주자가 그 이자를 수취하지 않은 경우, 부당행위계산의 부인 대상 내지는 구 국제조세조정에관한법률 제4조가 규정하는 정상가격에 의한 과세조정 대상에 해당한다고 한 사례"
+ },
+ {
+  "case": "2003두12493",
+  "date": "2004-10-27",
+  "file": "대법원_2004-10-27_2003두12493.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법시행령 제46조 제2항 제4호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식 거래의 시가로 과세관청이 든 거래사례들이 객관적 교환가치를 반영하는지(시가 입증)",
+    "transaction_type": "88-1-3 저가양도(구 46-2-4) — 참조조문 기준, 판결문상 거래 내용 불명",
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "과세관청이 든 거래사례(임원 간 명의신탁 주식 이전, 대주주의 계열사 주식 인수, 장부가액 매수약정)는 시가로 볼 수 없음",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "특수관계·명의신탁 등으로 이루어진 거래가액은 정상적인 시가로 볼 수 없어 과세관청이 시가를 입증하지 못했다는 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "시가는 정상적인 거래에 의하여 형성된 객관적 교환가격이다",
+     "시가의 입증책임은 과세관청에 있다"
+    ]
+   }
+  ],
+  "quote": "구 법인세법시행령 제46조 제2항 제4호 소정의 시가라 함은 정상적인 거래에 의하여 형성된 객관적 교환가격을 말하는 것으로서, 그 시가에 대한 입증책임은 과세관청인 피고에게 있다."
+ },
+ {
+  "case": "2003두15249",
+  "date": "2005-04-29",
+  "file": "대법원_2005-04-29_2003두15249.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제4호, 제5호, 제9호",
+   "tax_years": [
+    "1998"
+   ],
+   "act_dates": [
+    "1998-07-01"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 계열법인을 흡수합병하면서 회수불능 매출채권(1,060,781,167원)을 장부가로 인수한 뒤 대손 손금산입한 것이 부당행위인지",
+    "transaction_type": "88-1-9 기타 이익분여 (구 시행령 제46조 제2항 제9호; 제4호·제5호도 검토)",
+    "related_party": true,
+    "related_party_desc": "계열법인(피합병법인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 1060781167,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "피합병법인 자산의 실제 가치가 장부가보다 5,094,825,983원 증가하여 매출채권과 영업권(2,276,436,000원)을 상쇄하고도 남는다",
+     "전체로서의 합병행위가 원고에게 불리하다고 보기 어렵다",
+     "합병교부금 등 다른 재산상 이익을 부여한 자료가 없다"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "이익분여를 인정하려면 전체로서의 합병행위가 원고에게 불리하고 피합병법인에게 유리해야 하는데 그렇지 않으므로 피합병법인과 그 주주에게 이익분여가 없다. 원심 이유는 다소 미흡하나 결론이 정당하다며 피고 상고 기각.",
+    "legal_rules": [
+     "시행령 제46조 제2항 제9호는 제1호 내지 제8호에 준하는 행위로서 출자자 등에게 이익 분여가 인정되는 경우를 의미한다",
+     "합병에서 이익분여 여부는 개별 자산이 아니라 전체로서의 합병행위가 합병법인에 불리하고 피합병법인에 유리한지로 본다"
+    ]
+   }
+  ],
+  "quote": "합병법인이 특수관계자를 흡수합병하면서 실질적인 가치가 없는 피합병법인의 매출채권을 장부가로 인수하였다가 후에 대손금으로 손금산입한 행위가 전체로서의 합병행위가 합병법인에게 불리한 것으로 보기 어려운 점 등에 비추어 부당행위계산 부인 대상이 되지 않는다고 한 사례."
+ },
+ {
+  "case": "2003두13267",
+  "date": "2006-01-13",
+  "file": "대법원_2006-01-13_2003두13267.md",
+  "outcome": "상고기각(당사자표시 경정)",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법 시행령 제46조 제2항 제3호, 제4호, 제9호",
+   "tax_years": [],
+   "act_dates": [
+    "1997-05-23",
+    "1997-08-23"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자로부터 매입한 비상장주식이 무수익자산인지",
+    "transaction_type": "88-1-2 무수익자산 (구 시행령 46-2-3)",
+    "related_party": true,
+    "related_party_desc": "특수관계자(개인 소외 2)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 19310000000,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "주식을 담보로 제공하여 담보권 실행으로 275억 원 연대보증채무를 면함",
+     "매도대금이 계열사 운영자금 등으로 쓰여 연대보증채무 부담 경감",
+     "담보로 제공된 자기 소유 주식을 회수·처분하여 220억 원 대출금채무 변제"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "주식 취득이 목적사업과 직접 관련이 없더라도 유·무형의 경제적 이익이 발생하였으므로 무수익자산으로 보기 어렵다는 원심을 정당하다고 하였다.",
+    "legal_rules": [
+     "무수익자산이란 법인의 수익파생에 공헌하지 못하거나 법인의 수익과 관련이 없는 자산으로서 장래에도 그 자산의 운용으로 수익을 얻을 가망성이 희박한 자산을 말한다",
+     "자산 취득이 목적사업과 직접 관련이 없더라도 그로 인한 수익 발생이 있으면 무수익자산이 아니다"
+    ]
+   },
+   {
+    "id": "2-가",
+    "summary": "경영권 지분 주식 매입이 고가매입인지",
+    "transaction_type": "88-1-1 고가매입 (구 시행령 46-2-4)",
+    "related_party": true,
+    "related_party_desc": "특수관계자(개인 소외 2)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 19310000000,
+    "market_price_method": "특수관계 없는 제3자 간 거래가격(230억 6,216만 5,000원 일괄매수) 및 담보권 실행 평가액(275억 원)과 비교; 모두 경영권 프리미엄이 반영된 가격",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "매입가격이 특수관계 없는 제3자 간 거래가격보다 낮음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "매입가격 193억 1,000만 원은 특수관계 없는 제3자들 사이의 거래가격(230억여 원)보다 낮아 시가를 초과한 매입으로 보기 어렵다는 원심을 유지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2-나",
+    "summary": "주식 매입·담보제공이 특수관계자에 대한 기타 이익분여인지",
+    "transaction_type": "88-1-9 기타 이익분여 (구 시행령 46-2-9)",
+    "related_party": true,
+    "related_party_desc": "특수관계자(개인 소외 2), 같은 그룹 계열사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "그룹 계열사들이 상호 연대보증으로 얽혀 자금압박을 받던 상황",
+     "금융기관의 담보제공 요구에 응하지 않으면 원고 사옥 근저당권 실행과 주채무·연대보증채무 일시 청구 위험",
+     "원고는 주채무자로서 추가담보제공의무 부담",
+     "주식 매수로 50억 원 변제와 담보주식 반환으로 220억 원 채무 면제 가능",
+     "지원약정이 그대로 이행됨"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "원고의 주식 매입 및 담보제공으로 특수관계자가 매매대금 상당의 이익을 분여받았다고 보기 어렵고, 설령 이익을 얻었더라도 경제적 합리성을 결여한 비정상적 행위가 아니라는 원심을 대법원이 수긍하였다.",
+    "legal_rules": [
+     "부당행위계산 부인은 특수관계자와의 거래가 시행령 각 호의 거래형태를 빙자하여 남용함으로써 경제적 합리성을 무시하였다고 인정될 때 객관적으로 타당한 소득을 의제하여 과세하는 것이다",
+     "시행령 제46조 제2항 제9호는 제1호 내지 제8호의 거래행위 이외에 이에 준하는 행위로서 출자자 등에게 이익분여가 인정되는 경우를 의미한다",
+     "상대방이 경제적 이익을 얻었더라도 거래가 경제적 합리성을 결여하지 않으면 부당행위계산이 아니다"
+    ]
+   }
+  ],
+  "quote": "같은 법 시행령 제46조 제2항이 ... 제1호 내지 제8호에서는 개별적·구체적인 행위유형을 규정하고, 그 제9호에서는 '기타 출자자 등에게 법인의 이익을 분여하였다고 인정되는 것이 있을 때'라고 하여 개괄적인 행위유형을 규정하고 있으므로, 제9호의 의미는 제1호 내지 제8호에서 정한 거래행위 이외에 이에 준하는 행위로서 출자자 등에게 이익분여가 인정되는 경우를 의미한다."
+ },
+ {
+  "case": "2004두5904",
+  "date": "2006-01-26",
+  "file": "대법원_2006-01-26_2004두5904.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법 시행령 제46조 제2항",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "파산이 명백히 예견된 특수관계 회사의 신규 차입용 어음에 배서한 것이 부당행위계산에 해당하는지",
+    "transaction_type": "88-1-9 기타 이익분여(사실상 무상 자금지원; 구 46-2 해당 호 불명)",
+    "related_party": true,
+    "related_party_desc": "법인세법상 특수관계 회사(고려시스템산업), 모회사-자회사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "특수관계 회사의 파산이 객관적으로 명백하게 예견된 시점이었음",
+     "보증채무를 이행해도 구상권 행사 실효가 없음이 명백",
+     "사실상 구상금채권 포기를 전제로 한 신규 자금지원",
+     "무상 자금 제공을 위해 어음배서 형식을 빌린 것"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "원심의 경제적 합리성 결여 판단을 지지했다. 모회사가 자회사 갱생을 위한 경영판단으로 지원했더라도 경제적 합리성이 없으면 원칙적으로 부인 대상이라며 원고 상고를 기각했다.",
+    "legal_rules": [
+     "부당행위계산 부인은 특수관계자와의 거래가 시행령 각 호 거래형태를 빙자·남용하여 경제적 합리성을 무시한 경우 객관적으로 타당한 소득을 의제하여 과세하는 제도이다",
+     "부당행위계산 해당 여부는 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 것인지 여부에 의하여 판단한다",
+     "모회사가 자회사 갱생을 돕기 위한 경영판단에 따라 지원하였더라도 경제적 합리성을 갖추지 못하면 원칙적으로 부당행위계산 부인 대상이다"
+    ]
+   }
+  ],
+  "quote": "비록 모(母)회사가 자(子)회사의 갱생을 돕기 위한 경영판단에 따라 자(子)회사를 지원하였다고 하더라도 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 갖추지 못한 경우에는 원칙적으로 부당행위계산 부인의 대상이 된다고 보아야 할 것"
+ },
+ {
+  "case": "2004두14397",
+  "date": "2006-02-24",
+  "file": "대법원_2006-02-24_2004두14397.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제7호 단서",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사용인에 대한 주택자금 저리 대출이 '무주택 사용인' 국민주택 취득자금 대부 예외에 해당하는지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조 제2항 제7호)",
+    "related_party": true,
+    "related_party_desc": "사용인(직원)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": "무주택 사용인 국민주택규모 이하 주택 취득·임차자금 대부 예외(구 시행령 제46조 제2항 제7호 단서). 주택 취득 후 대출신청한 사용인(상환 사용 증빙 없음), 상속·일시적 2주택·등기지연 2주택 등은 예외 불해당; 결혼·추가취득 2주택은 그 시점부터, 재건축으로 국민주택규모 초과 시 그 시점부터 부인 대상",
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "원심의 무주택 사용인 판단(예외 불인정 범위)을 정당하다고 보아 상고기각. 단체협약에 의한 대출이라도 임금의 일부로 볼 수 없고 그것만으로 예외에 해당하지 않음.",
+    "legal_rules": [
+     "'무주택 사용인' 여부는 원인무효 등 특별한 사정이 없는 한 건물등기부상 주택 소유 기재 여부로 판단한다",
+     "원칙적으로 주택취득자금 대부 시에 무주택자여야 한다",
+     "담보대출 원칙 때문에 먼저 주택을 취득한 후 대부받아 상환한 경우, 무주택 상태에서 대출신청했다면 무주택 사용인에 해당; 취득 후 대출신청한 경우는 취득에 근접한 시점의 대부이고 취득자금 상환에 사용되었음이 증빙으로 입증된 때에 한하여 적용 배제"
+    ]
+   }
+  ],
+  "quote": "‘무주택 사용인’에 해당하는지 여부는 그것이 원인무효이거나 다른 특별한 사정이 없는 한 건물등기부에 주택을 소유한 것으로 기재되어 있는지 여부에 따라 판단하여야 하고, 또한 원칙적으로 주택취득자금의 대부시에 무주택자일 것을 요한다고 할 것이다."
+ },
+ {
+  "case": "2005두10163",
+  "date": "2006-02-24",
+  "file": "대법원_2006-02-24_2005두10163.md",
+  "outcome": "파기환송(원심 중 피고 패소 부분)",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제7호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "은행이 사용인에게 저리 주택자금을 대부한 것이 무주택 사용인 예외(제7호 단서)에 해당하는지, 주택 선취득 후 대출의 경우 입증책임",
+    "transaction_type": "88-1-6 무상·저리 대여 (구 시행령 제46조 제2항 제7호)",
+    "related_party": true,
+    "related_party_desc": "사용인",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": "무주택 사용인에 대한 국민주택규모 이하 주택 취득·임차자금 대부 예외(구 시행령 제46조 제2항 제7호 단서). 무주택 여부는 건물등기부 기준, 원칙적으로 대부시 무주택. 담보대출 원칙 때문에 주택 선취득 후 근접 시점에 대부받아 취득자금 상환에 쓴 경우도 해당. 다만 선취득 후 대출신청한 경우 상환 사용 사실은 법인이 증빙으로 입증해야 하고, 대출신청이 취득 전이면 사실상 추정.",
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "주택 선취득 후 3개월 내 대출받아 상환에 사용한 경우 무주택 사용인이라는 원심 법리는 수긍하나, 42명에 대해 변론 전체의 취지만으로 대출금의 취득자금 상환 사용을 인정한 것은 위법이라며 피고 패소 부분 파기환송(심리미진/증거 없는 사실인정). 예외 사유 입증 부족 시 부당행위 적용 방향.",
+    "legal_rules": [
+     "무주택 사용인 해당 여부는 원인무효 등 특별한 사정이 없는 한 건물등기부 기재로 판단하고, 원칙적으로 대부시에 무주택자이어야 한다",
+     "주택 선취득 후 대출의 경우 대출금이 취득자금 상환에 사용되었다는 점은 부당행위계산 부인 적용 배제를 주장하는 법인이 입증해야 한다",
+     "대출신청이 주택취득 전이면 상환 사용 사실이 사실상 추정된다"
+    ]
+   }
+  ],
+  "quote": "무주택 사용인이 먼저 주택을 취득한 후에 대출을 받은 경우에 비록 주택취득 후 근접한 시점에서 대출이 이루어졌다고 하더라도 그 대출금이 실제로 당해 주택의 취득자금 상환에 사용되었다는 점은 이를 주장하여 부당행위계산 부인의 적용을 배제하고자 하는 법인측에서 입증하여야 하고, 다만 대출신청이 주택취득 전에 있었다면 대출금이 주택취득자금의 상환에 사용된 사실이 사실상 추정될 수 있을 뿐이다."
+ },
+ {
+  "case": "2004두7993",
+  "date": "2006-05-11",
+  "file": "대법원_2006-05-11_2004두7993.md",
+  "outcome": "일부 파기환송(경정청구거부처분 부분 파기환송), 나머지 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) / 법인세법 제52조",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조 및 법인세법 제52조, 구 시행령 제46조 제2항 제7호·제7의2호, 법인세법 시행령 제88조 제1항 제6호",
+   "tax_years": [],
+   "act_dates": [
+    "1988-06-01"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무연고지 근무 지점장 등에게 사택보조금을 무상대여한 것이 부당행위계산인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 46-2-7, 7의2)",
+    "related_party": null,
+    "related_party_desc": "직원(지점장·차장·과장·소장)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "전국 지점의 관리·운영상 무연고지 근무 임직원에게 사택 제공이 필수",
+     "사택보조금을 다른 용도로 쓸 수 없게 하고 연고지 복귀 시 즉시 회수, 담보 확보 등 사택 제공과 동일하게 운용",
+     "사택 매수·임차보다 관리비용이 적고 경영상 유리하며 주택임대차보호법상 안전",
+     "사택을 제공받은 상위 직급은 부당행위계산 적용 제외인데 하위 직급에만 과세하면 형평에 어긋남"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": "사택 제공(시행령 제88조 제1항 제6호 단서)이 부당행위계산 적용 대상에서 제외되므로, 사택 제공에 갈음한 사택보조금 지급은 실질상 사택 제공과 동일시할 수 있다고 봄",
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "사택보조금 지급은 적용 제외 대상인 사택 제공에 갈음한 것으로 실질상 동일하므로 경제적 합리성을 결한 비정상적 거래가 아니라는 원심을 수긍하였다. 법인세부과처분 부분에 대한 피고의 상고는 기각되었다(경정청구 부분 파기는 부당행위와 무관한 절차 쟁점).",
+    "legal_rules": [
+     "부당행위계산 부인은 경제인의 입장에서 볼 때 부자연스럽고 불합리한 행위계산을 함으로 인하여 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용된다",
+     "경제적 합리성 유무는 당해 거래행위의 대가관계만 따로 떼내어 특수관계자가 아닌 자와의 거래에서 통상 행하여지지 않는다고 하여 바로 인정할 것이 아니라 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단한다"
+    ]
+   }
+  ],
+  "quote": "경제적 합리성의 유무에 대한 판단은 당해 거래행위의 대가관계만을 따로 떼내어 단순히 특수관계자가 아닌 자와의 거래형태에서는 통상 행하여지지 아니하는 것이라 하여 바로 이에 해당되는 것으로 볼 것이 아니라, 거래행위의 제반 사정을 구체적으로 고려하여 과연 그 거래행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것인지의 여부에 따라 판단하여야 하는 것이다."
+ },
+ {
+  "case": "2004두6211",
+  "date": "2006-07-13",
+  "file": "대법원_2006-07-13_2004두6211.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조, 법인세법 시행령 제88조 제1항 제3호, 제89조",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식 저가양도의 시가(상증법 보충적 평가) 산정 시 평가기준일 후 수령한 손실보상금을 순자산가액에 포함할 수 있는지",
+    "transaction_type": "88-1-3 저가양도",
+    "related_party": true,
+    "related_party_desc": "특수관계에 있는 대주주(양수인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "상증법 보충적 평가(사업개시 3년 미만 법인: 순자산가치); 평가기준일 당시 미확정이라도 부과처분 전 확정·수령한 손실보상금을 순자산가액에 포함",
+    "market_price_proven": true,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "양도 당시 손실보상채권이 존재했고 양도 2개월 후 실제 수령했으므로 그 금액을 순자산가액에 가산해 주식을 평가한 처분이 정당하다는 원심을 지지했다. 자산가치 중복평가 주장도 배척했다. 원고의 '부당행위계산 판단 기준시점' 법리오해 주장도 받아들이지 않았다.",
+    "legal_rules": [
+     "법인이 평가기준일 현재 회수가능한 채권을 가진 경우 그 채권은 순자산가액에 포함된다",
+     "채권가액은 평가기준일 현황에 의하는 것이 원칙이나, 평가기준일에 미확정인 손실보상채권도 부과처분 이전에 확정되어 수령했다면 그 금액을 자산에 포함할 수 있다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "곧 수령할 손실보상금을 참작하지 않은 저가로 특수관계 대주주에게 주식을 양도한 것이 부당행위계산인지",
+    "transaction_type": "88-1-3 저가양도",
+    "related_party": true,
+    "related_party_desc": "특수관계에 있는 대주주(양수인); 원고는 발행회사 대주주",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "양도 12일 전 손실보상금 지급 발표가 있었음",
+     "원고는 대주주로서 발행회사가 약 71억 원의 손실보상금을 청구해 둔 사실을 알고 있었음",
+     "손실보상금 수령을 예상했거나 예상할 수 있었음에도 이를 전혀 참작하지 않은 가격으로 양도"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "원고가 주장하는 사정을 모두 고려해도 경제적 합리성을 결한 행위로서 부당행위계산에 해당한다는 원심을 지지하고 원고 상고를 기각했다.",
+    "legal_rules": [
+     "부당행위계산 해당 여부는 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 것인지 여부에 의하여 판단한다"
+    ]
+   }
+  ],
+  "quote": "甲 회사의 대주주가 甲 회사가 乙 회사로부터 수령하게 될 손실보상금을 전혀 참작하지 않은 저렴한 가격으로 특수관계에 있는 대주주에게 주식을 양도한 것은 부당행위계산에 해당한다고 한 사례."
+ },
+ {
+  "case": "2004두3724",
+  "date": "2006-09-08",
+  "file": "대법원_2006-09-08_2004두3724.md",
+  "outcome": "상고기각(원고·피고 상고 모두)",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조, 시행령 제88조 제1항 제6호 (국외특수관계자 거래는 구 국조법 제4조 우선)",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국외특수관계자(미주한국방송)에 대한 방송프로그램 저가 공급에 국조법 정상가격 과세조정과 법인세법 부당행위계산 부인 중 무엇이 적용되는지",
+    "transaction_type": "88-1-6 자산·용역 저가 제공 (국조법 정상가격 과세조정으로 처리)",
+    "related_party": true,
+    "related_party_desc": "한국방송공사가 전액 출자한 미국 법인(국외특수관계자)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "구 국조법상 비교가능 제3자 가격방법(일본 대리점·괌 한인방송국과의 거래가격)",
+    "market_price_proven": true,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": "구 국조법 정상가격 과세조정 규정이 부당행위계산 부인 규정에 우선 적용되므로 부당행위 해당 여부는 판단 불요",
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "국조법상 정상가격에 의한 과세조정이 적법하다고 보아 원고 상고 기각. 국조법 규정이 법인세법 부당행위계산 부인 규정에 우선하므로 부당행위 해당 여부는 따로 판단하지 않음. 문화공보부 지시 주장은 증거 부족으로 배척.",
+    "legal_rules": [
+     "정상가격에 의한 과세조정에 관한 구 국조법 규정은 부당행위계산 부인에 관한 법인세법 규정에 우선하여 적용된다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "한국방송공사의 영화방송권 구입대행 용역(수입통관업무)을 4.5인 인건비 기준 대가로 공급한 것이 부당행위인지",
+    "transaction_type": "88-1-6 용역 저가 제공",
+    "related_party": true,
+    "related_party_desc": "한국방송공사(원고의 특수관계자로 전제)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "4.5인 인건비 기준 공급이 건전한 사회통념이나 상관행에 어긋나는 비정상적 거래라고 보기 어렵다"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "원심이 경제적 합리성이 결여되었다고 보기 어려워 부당행위계산에 해당하지 않는다고 한 판단을 지지하고 피고 상고 기각.",
+    "legal_rules": [
+     "경제적 합리성 유무는 거래행위의 대가관계만 따로 떼어 특수관계자 아닌 자와의 거래에서 통상 행해지지 않는다고 하여 바로 부당행위로 볼 것이 아니라 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단한다",
+     "부당행위계산 부인은 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용된다"
+    ]
+   }
+  ],
+  "quote": "경제적 합리성의 유무에 대한 판단은, 당해 거래행위의 대가관계만을 따로 떼내어 단순히 특수관계자가 아닌 자와의 거래형태에서는 통상 행하여지지 아니하는 것이라 하여 바로 이에 해당되는 것으로 볼 것이 아니라, 거래행위의 제반 사정을 구체적으로 고려하여 과연 그 거래행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것인지의 여부에 따라 판단하여야 한다"
+ },
+ {
+  "case": "2004두8170",
+  "date": "2006-09-08",
+  "file": "대법원_2006-09-08_2004두8170.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제18조의3, 제20조, 구 시행령 제43조의2, 제46조, 제47조",
+   "tax_years": [
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "유상증자 시 회사가 사채업자로부터 차용한 4,198,710,000원으로 신주 인수주주들의 주금을 대납한 것을 가지급금으로 보아 인정이자 익금산입·지급이자 손금불산입한 처분의 적법성",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조, 제47조)",
+    "related_party": true,
+    "related_party_desc": "신주 인수주주(판결문에 관계 상세 불기재)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 4198710000,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "가지급금이 대표이사 개인자금이라는 원고 주장을 배척하고 인정이자 익금산입·지급이자 손금불산입 처분이 적법하다는 원심을 사실인정 차원에서 지지했다. 경제적 합리성에 대한 독자적 판시는 없다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "부외부채 발견 시 귀속사업연도별 손금·익금 산입",
+    "transaction_type": null,
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "부외부채는 귀속사업연도에 손금·익금 산입해야 하나 결과적으로 과세표준이 같아 처분이 적법하다는 원심 지지.",
+    "legal_rules": [
+     "과세관청이 부외부채를 발견하면 그 귀속사업연도를 조사하여 해당 사업연도에 손금 및 익금 산입하여야 한다"
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2006두125",
+  "date": "2006-11-10",
+  "file": "대법원_2006-11-10_2006두125.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(2000. 12. 29. 법률 제6293호로 개정되기 전의 것)",
+   "law_promulgation_no": "6293",
+   "decree_explicit": "구 법인세법 시행령(2000. 12. 29. 대통령령 제17033호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17033",
+   "article_cited": "구 법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제9호",
+   "tax_years": [],
+   "act_dates": [
+    "1994-07-02",
+    "1998-06-16",
+    "1998-10-30",
+    "2000-05-03",
+    "2000-08-01"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "계열사를 위한 무상 채무보증 및 대위변제 등 일련의 행위가 부당행위계산인지",
+    "transaction_type": "88-1-9 기타 이익분여",
+    "related_party": true,
+    "related_party_desc": "같은 그룹 계열회사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "사업목적과 무관하게 단지 계열회사라는 이유로 보증",
+     "아무런 대가나 경제적 이익 없이 보증",
+     "자본총액을 초과하는 채무액에 관하여 11회 연대보증",
+     "대위변제는 기업개선작업약정에 따른 것이고 50% 보증채무를 면하는 이익이 있었으나 이를 감안해도 합리성 결여",
+     "구상채권이 정리계획으로 소멸하여 대위변제금 전액 손실"
+    ],
+    "tax_avoidance_intent_note": "부당행위계산 부인에 있어 반드시 조세부담을 회피하거나 경감시킬 의도가 있어야만 하는 것은 아니다",
+    "exception": "개별 손금산입 규정의 적용 여부가 문제될 경우에도 부당행위계산 부인 규정의 적용이 배제되지 않는다고 판시",
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "채무보증과 그에 따른 대위변제 등 일련의 행위는 경제적 합리성이 결여된 비정상적 행위로서 제88조 제1항 제9호 부당행위계산에 해당한다는 원심을 수긍하였다. 대위변제금(531억여 원)으로 생긴 구상채권의 손금산입 주장은 배척되었다.",
+    "legal_rules": [
+     "부당행위계산 부인에 있어 반드시 조세부담을 회피하거나 경감시킬 의도가 있어야만 하는 것은 아니다",
+     "시행령 제88조 제1항 제9호는 제1호 내지 제8호의 거래행위 이외에 이에 준하는 행위로서 특수관계자에게 이익분여가 인정되는 경우를 의미한다",
+     "경제적 합리성 유무는 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단한다",
+     "개별 손금산입 규정의 적용 여부가 문제될 경우 부당행위계산 부인 규정의 적용이 배제된다고 볼 수 없다"
+    ]
+   }
+  ],
+  "quote": "부당행위계산 부인에 있어 반드시 조세부담을 회피하거나 경감시킬 의도가 있어야만 하는 것은 아니다."
+ },
+ {
+  "case": "2005두4731",
+  "date": "2006-11-23",
+  "file": "대법원_2006-11-23_2005두4731.md",
+  "outcome": "원심판결 중 2000 사업연도 법인세부과처분 부분 파기환송, 피고의 나머지 상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조, 법인세법 시행령 제88조",
+   "tax_years": [
+    "2000"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분할신설회사가 분할 전 회사의 보증채무를 대위변제한 것이 특수관계자에 대한 업무무관 가지급금인지",
+    "transaction_type": "88-1-6 무상·저리 대여(업무무관 가지급금)",
+    "related_party": true,
+    "related_party_desc": "분할 전 회사(덕일건설)와 분할신설회사(원고)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "개별최고를 누락해 원고가 분할 전 회사 채무에 연대책임을 지므로, 대위변제는 원고 자신의 책임에 기한 것이고 업무무관 가지급금으로 볼 수 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "분할 시 알고 있는 채권자에 대한 개별최고를 누락하면 그 채권자에 대해 분할채무관계 효력이 없고 신설회사와 분할되는 회사가 연대책임을 진다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "보증채무 일부(15억 원 한도)를 변제하되 분할 전 회사에 대한 구상권은 행사하지 않기로 한 것이 부당행위계산인지",
+    "transaction_type": "88-1-9 기타 이익분여(구상권 불행사)",
+    "related_party": true,
+    "related_party_desc": "분할 전 회사(덕일건설)와 분할신설회사(원고)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "원고가 연대변제책임을 지는 상황이었음",
+     "보증채무 약 84억 7,000만 원 중 15억 원(약 17.7%)을 한도로 부담",
+     "약정 당시 분할 전 회사의 채무변제능력",
+     "건설업양도신고가 상호보증채무 전부 인수를 조건으로 수리됨",
+     "대위변제금은 주채무자를 상대로 구상"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "제반 사정을 종합하면 구상권 불행사 약정이 경제적 합리성이 결여된 비정상적 행위가 아니라는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "대위변제로 인한 구상채권을 2000 사업연도 손금(대손금)으로 산입할 수 있는지",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "부도·결손처분된 주채무자에 대한 구상채권은 대손금으로 손금산입되나, 화의인가로 2004년 이후 구상 가능한 채권은 대손요건을 갖추지 못했다. 손금산입 여부를 심리하지 않고 부당행위계산 부인 대상이 아니라는 이유만으로 처분 전부를 취소한 원심을 파기환송했다.",
+    "legal_rules": [
+     "부당행위계산 부인 대상이 아니더라도 대위변제 구상채권의 손금산입은 대손요건을 별도로 충족해야 한다"
+    ]
+   }
+  ],
+  "quote": "분할신설된 회사가 분할 전 회사의 보증채무를 연대하여 변제하면서 그 대위변제금에 관하여 분할 전 회사에 대하여는 구상권을 행사하지 않기로 한 경우, 부당행위계산 부인의 대상에 해당하지 않는다고 한 사례."
+ },
+ {
+  "case": "2005두5611",
+  "date": "2007-02-08",
+  "file": "대법원_2007-02-08_2005두5611.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17457",
+   "article_cited": "법인세법 제52조, 구 시행령 제88조 제1항 제9호(제6호에 준하는 행위)",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "기타",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인(두양산업)이 특수관계 소멸 시까지 특수관계인(원고 개인)에 대한 대여금채권을 회수하지 않은 것이 부당행위(채권 포기·이익분여)로서 인정상여 처분 대상인지",
+    "transaction_type": "88-1-9 기타 이익분여 (제6호에 준하는 행위)",
+    "related_party": true,
+    "related_party_desc": "법인과 특수관계에 있던 개인(원고); 이후 특수관계 소멸",
+    "related_party_timing_note": "특수관계 소멸 시점의 원고의 자산상태와 회사사정에 비추어 회수 가능성 및 고의 해태 여부를 판단",
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "대여 당시 금융기관 최고 이율의 이자를 받기로 약정",
+     "주식 등 상당한 담보를 제공받음",
+     "특수관계 소멸 시점의 원고 자산상태나 회사사정상 회수를 고의로 해태하여 채권을 포기·면제한 것으로 볼 수 없다"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": "국세청 기본통칙(특수관계 소멸 시까지 미회수 가지급금 처리 규정)은 법규가 아니어서 과세처분의 근거가 될 수 없음",
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "기본통칙에 근거한 인정상여처분 및 종합소득세 부과처분이 위법하다고 본 원심을 지지. 미회수 행위가 시행령 제88조 제1항 제9호(제6호에 준하는 행위 또는 이익분여)에 해당하지 않는다고 판단. 원고는 법인의 특수관계인 개인(소득처분 상대방).",
+    "legal_rules": [
+     "국세청 기본통칙은 행정규칙에 불과하여 과세처분의 적법한 근거가 될 수 없다",
+     "부당행위계산 부인은 법인이 특수관계자와의 거래에서 정상적인 경제인의 합리적인 방법에 의하지 않고 시행령 제88조 제1항 각 호의 거래형태를 빙자·남용하여 조세부담을 부당하게 회피·경감시킨 경우 소득을 의제하는 제도이다"
+    ]
+   }
+  ],
+  "quote": "법인세법 제52조에서 규정하는 부당행위계산의 부인이라 함은 법인이 특수관계에 있는 자와의 거래에 있어 정상적인 경제인의 합리적인 방법에 의하지 아니하고 법인세법 시행령 제88조 제1항 각 호에 열거된 제반 거래형태를 빙자하여 남용함으로써 조세부담을 부당하게 회피하거나 경감시켰다고 인정되는 경우에, 과세권자가 이를 부인하고 법령에 정해진 방법에 의하여 객관적이고 타당하다고 보여지는 소득이 있는 것으로 의제하는 제도"
+ },
+ {
+  "case": "2005두10545",
+  "date": "2007-04-26",
+  "file": "대법원_2007-04-26_2005두10545.md",
+  "outcome": "원고 패소부분 파기환송, 피고 상고기각, 경정",
+  "law_version": {
+   "explicit": "구 법인세법(2001. 12. 31. 법률 제6558호로 개정되기 전의 것)",
+   "law_promulgation_no": "6558",
+   "decree_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17457",
+   "article_cited": "구 법인세법 제52조, 구 시행령 제88조 제1항 제3호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "생명보험사가 특수관계인(대신증권)에게 부동산을 감정평가액의 약 95% 가격으로 매도한 것이 저가양도 부당행위인지",
+    "transaction_type": "88-1-3 저가양도",
+    "related_party": true,
+    "related_party_desc": "특수관계인(계열회사 대신증권)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "감정평가액(거래가는 약 95%)",
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "양도 당시 우리 경제의 전반적 상황",
+     "대신생명보험의 재정상태",
+     "매매계약 체결 경위 및 승인과정",
+     "결정된 매매대금의 액수(감정가의 약 95%)"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": "명시적 판시 없음(감정가 대비 약 5% 차이, 88조 3항 언급 없음)",
+    "holding_52": "not_applies",
+    "holding_note": "제반 사정을 종합하면 감정가 약 95% 매도가 경제적 합리성 결여의 비정상적 행위라 보기 어렵다는 원심을 지지하여 피고 상고 기각. 원고 패소부분 파기는 특별부가세 부당과소신고가산세(법령 부지·착오) 쟁점 때문으로 부당행위와 무관.",
+    "legal_rules": [
+     "경제적 합리성 유무는 건전한 사회통념이나 상관행에 비추어 판단한다"
+    ]
+   }
+  ],
+  "quote": "특수관계인에게 감정가액의 95% 정도의 가격으로 부동산을 매도한 행위가 법인세법상 부당행위계산 부인 대상에 해당하지 않는다고 본 사례 (판시사항)"
+ },
+ {
+  "case": "2006두8648",
+  "date": "2007-05-17",
+  "file": "대법원_2007-05-17_2006두8648.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17457",
+   "article_cited": "법인세법 제52조 제1항, 구 법인세법 시행령 제88조 제1항 제3호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상증법 시행령 제57조 제2항 제1호(유가증권신고 전 6월 주식 평가)의 효력과 이에 따른 시가 평가의 적법성",
+    "transaction_type": "88-1-3 저가양도",
+    "related_party": null,
+    "related_party_desc": "주주 등 특수관계자(구체적 관계 불명)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "상증법 제63조 제2항 제2호·시행령 제57조 제2항 제1호 방법은 해당 부분이 무효여서 적용 불가",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "주식 양도일 후에 유가증권신고가 된 주식에 대하여 무효인 시행령 규정에 따라 평가한 가액에 기초한 처분은 위법하다는 원심을 유지하였다. 시가 평가 규정의 효력(조세법률주의)에 관한 판단이다.",
+    "legal_rules": [
+     "시행령에서 납세자에게 불리하게 평가대상 주식의 범위를 모법 위임 없이 확장한 부분은 무효이다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "유상증자 발행가액(액면가)을 저가양도 판단의 시가로 볼 수 있는지",
+    "transaction_type": "88-1-3 저가양도",
+    "related_party": null,
+    "related_party_desc": "주주 등 특수관계자(구체적 관계 불명)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "유상증자 발행가액으로 정한 액면가(주당 5,000원)는 시가로 보기 어렵고, 시가 불분명 시 상증법 제63조 제1항 제1호 (다)목 보충적 평가방법으로 평가",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "피고가 주장한 유상증자 발행가액(액면가 5,000원)은 객관적 교환가치를 반영한 시가로 볼 수 없고, 시가가 불분명하면 상증법상 보충적 평가방법으로 평가해야 한다는 원심을 유지하였다. 처분이 위법하다는 결론을 유지했으나, 저가양도 자체의 부존재를 확정한 것이 아니라 과세관청의 시가 산정이 잘못되었다는 판단이다.",
+    "legal_rules": [
+     "시가란 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치를 말한다",
+     "특별한 사정이 없는 한 유상증자시 주식발행 법인이 발행가액으로 결정한 액면가액을 객관적 교환가치가 적정하게 반영된 시가로 보기 어렵다",
+     "시가가 불분명한 비상장주식은 상증법상 보충적 평가방법으로 평가한다"
+    ]
+   }
+  ],
+  "quote": "여기서 '시가'라 함은 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치를 말하는 것이므로, 특별한 사정이 없는 한 유상증자시 주식발행 법인에 의하여 발행가액으로 결정된 액면가액을 객관적 교환가치가 적정하게 반영된 시가라고 보기는 어렵다."
+ },
+ {
+  "case": "2006두18522",
+  "date": "2007-09-06",
+  "file": "대법원_2007-09-06_2006두18522.md",
+  "outcome": "원심판결 원고 패소 부분 중 1997년 제1기분 부가가치세 부과처분 부분 파기환송, 원고의 나머지 상고 및 피고 상고 기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2002. 12. 30. 대통령령 제17826호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17826",
+   "article_cited": "법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제6호, 제89조",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자(원고가 주주인 회사)에 대한 매체사용료 채권을 다른 거래처 평균회수기간을 초과해 회수하지 않은 것에 대한 가지급금 인정이자 익금산입",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자; 채권 장기 미회수)",
+    "related_party": true,
+    "related_party_desc": "원고가 주주인 회사(디지틀조선애드)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "광고용역 발생 다음 달 15일까지 회수했어야 함에도 다른 거래처 평균회수기간을 초과해 회수하지 않음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "장기 미회수를 부당행위계산으로 부인하고 가지급금 인정이자를 익금산입한 처분과 비교대상채권 선정 등 인정이자 산정방식이 적법하다는 원심을 지지했다. 판결의 나머지 쟁점(손금·부가가치세)은 부당행위와 무관하다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "특수관계자에 대한 채권을 회수함에 있어 다른 거래처에 대한 평균회수 기간을 초과하여 회수하지 않은 것은 부당행위계산 부인대상에 해당하므로, 위 채권액을 특수관계자에 대한 가지급금으로 보고 이에 대한 인정이자를 익금산입한 것이 적법하다고 본 사례."
+ },
+ {
+  "case": "2005두9415",
+  "date": "2007-09-20",
+  "file": "대법원_2007-09-20_2005두9415.md",
+  "outcome": "일부 파기환송(1998 사업연도 법인세 부과처분 부분), 나머지 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제7호, 제47조 제2항 단서",
+   "tax_years": [
+    "1998"
+   ],
+   "act_dates": [
+    "1997-11-14",
+    "1997-12-30",
+    "1998-02-13"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "구 법 제20조의 포괄위임금지 위반 및 구 시행령 제47조 제2항의 위임한계 일탈 여부",
+    "transaction_type": null,
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "위헌·위법이 아니라고 보아 원고 상고이유 배척.",
+    "legal_rules": [
+     "구 법인세법 제20조는 포괄위임금지 원칙에 위배되지 않고 구 시행령 제47조 제2항은 모법의 위임한계를 벗어나지 않았다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "특수관계 계열회사 발행 후순위사채·기업어음을 당좌대월이자율보다 높은 수익률(할인율)로 매입한 것이 저율대여 부당행위인지(구 시행령 제47조 제2항 단서 적용 여부)",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조 제2항 제7호)",
+    "related_party": true,
+    "related_party_desc": "계열회사(삼성증권, 삼성종합화학, 삼성에버랜드) — 구 시행령 제46조 제1항 특수관계 인정",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "당좌대월이자율(구 시행령 제47조 제2항 단서; 상환기한을 정하여 당좌대월이자율 이상으로 약정한 경우 당좌대월이자율을 차입금 이자율로 봄). 과세관청은 원고의 차입금 최고 이자율(회사채 25%) 적용",
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "후순위사채 등은 상환기한과 당좌대월이자율보다 높은 수익률이 정해져 있다",
+     "당좌대월이자율보다 높은 이율을 약정했다면 조세 감소가 없다",
+     "당좌대월이자율 약정은 정상거래로 보면서 더 높은 이율 약정에 인정이자를 계산하는 것은 불합리"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": "구 시행령 제47조 제2항 단서(법인 또는 사업 영위 개인에게 상환기한을 정하여 당좌대월이자율로 이자 수수 약정) — 당좌대월이자율 이상 약정도 포함된다고 보아 적용",
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "원심은 경제적 합리성을 결한 부당행위라고 보고 단서 적용을 배척했으나, 대법원은 부당행위 해당 여부 판단에 단서가 배제되지 않으며 당좌대월이자율 이상 약정은 단서에 포함된다고 보아 1998 사업연도 처분 부분 파기환송. 업무무관 가지급금 해당(원심 유지)은 별도 쟁점.",
+    "legal_rules": [
+     "구 시행령 제47조(인정이자 계산)는 제46조 제2항 제7호의 보완규정이다",
+     "부당행위계산 부인 해당 여부 판단에서 구 시행령 제47조 제2항 단서의 적용이 배제되지 않는다",
+     "금전대여자가 당좌대월이자율 이상으로 이자를 수수하기로 약정한 경우도 단서의 '당좌대월이자율로 약정한 경우'에 포함된다"
+    ]
+   }
+  ],
+  "quote": "부당행위계산부인의 해당 여부를 판단함에 있어서 구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제47조 제2항 단서 규정의 적용이 배제된다고 볼 수는 없다."
+ },
+ {
+  "case": "2006두1647",
+  "date": "2007-09-20",
+  "file": "대법원_2007-09-20_2006두1647.md",
+  "outcome": "1998 사업연도 법인세 부분 파기환송, 나머지 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제47조 제2항 (제18조의3 제1항 제3호, 시행령 제43조의2 제2항 제2호)",
+   "tax_years": [
+    "1998"
+   ],
+   "act_dates": [
+    "1997-11-29",
+    "1998-01-01",
+    "1998-09-30"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 계열사(엘지종금) 후순위사채(연 13%) 매입의 업무무관 가지급금 해당 여부 및 지급이자 손금불산입 규정의 위헌·위임일탈 여부",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": "계열회사(엘지종합금융)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 10000000000,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "업무무관 가지급금(구법 제18조의3) 쟁점. 후순위사채 매입은 실질적 대여로서 업무무관 가지급금에 해당하고, 규정은 위헌·위임일탈이 아니라는 원심 지지. 적정 이자를 받아도 업무무관 가지급금에 포함된다.",
+    "legal_rules": [
+     "업무무관 가지급금에는 적정 이자율로 이자를 받는 경우도 포함되고 업무관련성은 법인의 목적·영업내용을 기준으로 객관적으로 판단한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "당좌대월이자율(12%) 이상인 연 13%로 약정한 후순위사채 매입에 대해, 이후 당좌대월이자율이 올라간 기간(1998.1.1.~9.30.)의 인정이자를 계산할 수 있는지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조 제2항, 제47조 제2항 단서)",
+    "related_party": true,
+    "related_party_desc": "계열회사(엘지종합금융)",
+    "related_party_timing_note": "부당행위계산 판단 시기는 행위시(금전대여시) 기준. 대여 당시 당좌대월이자율 이상으로 약정했으면 이후 이자율 변동으로 부인대상이 되지 않는다.",
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "당좌대월이자율(대여 당시 12%) 대비 약정이율 13%",
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "상환기한(만기)과 이자율이 정해져 있다",
+     "약정 이자율 13%가 당시 당좌대월이자율 12%보다 높다"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": "구 시행령 제47조 제2항 단서(당좌대월이자율로 약정한 경우 인정이자 미계산): 당좌대월이자율 이상 약정도 포함",
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "원심은 이자율 약정이 없다며 단서 적용을 배척하고 차입금이자율(33.5%)과의 차액을 인정이자로 보았으나, 대법원은 당좌대월이자율 이상 약정도 단서에 포함되고 판단 시기는 대여시이므로 인정이자를 익금산입할 수 없다며 1998 사업연도 법인세 부분 파기환송.",
+    "legal_rules": [
+     "부당행위계산의 판단 시기는 그 행위시를 기준으로 한다",
+     "당좌대월이자율 이상의 이자를 수수하기로 약정한 경우도 '당좌대월이자율로 약정한 경우'에 포함된다",
+     "대여시 당좌대월이자율 이상으로 약정했다면 이후 당좌대월이자율 변동과 관계없이 부인대상이 아니다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "대여법인에 당좌대월이자율보다 높은 차입금이 있으면 차입금 이자율로 인정이자를 계산하는 구 시행령 제47조 제2항 본문이 위임 한계를 벗어나 무효인지(수익증권 매입 관련)",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제47조 제2항 본문)",
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "소득금액 계산기준은 건전한 사회통념·상관행과 특수관계 없는 자 간 정상거래 가격. 대여법인에 고율 차입금이 있으면 차입금 이자율 기준도 타당",
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "인정이자 산정기준(시가 계산방법)에 관한 쟁점. 대여법인이 고율 차입금 채무를 지는 경우 차입금 이자율을 기준으로 하는 시행령 본문은 모법 위임 범위 내로 유효하다는 원심 지지.",
+    "legal_rules": [
+     "부당행위계산 부인 시 소득금액 계산기준은 건전한 사회통념 및 상관행과 특수관계자가 아닌 자 간의 정상적인 거래에서 적용되거나 적용될 것으로 판단되는 가격을 기준으로 한다"
+    ]
+   }
+  ],
+  "quote": "부당행위계산의 판단 시기는 그 행위시를 기준으로 하여야 할 것인데, 금전대여 당시 당좌대월이자율 또는 그 이상으로 금전을 대여하여 부당행위계산 부인의 대상이 아니었던 금전대여가 이후 당좌대월이자율이 변동되었다는 사정만으로 부당행위계산 부인의 대상으로 변한다고 하는 것 또한 불합리하다"
+ },
+ {
+  "case": "2005두10767",
+  "date": "2007-11-29",
+  "file": "대법원_2007-11-29_2005두10767.md",
+  "outcome": "상고기각(원고·피고 상고 모두 기각)",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조 제1항, 법인세법 시행령 제88조",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계회사에 연수원 임대차보증금을 지급하고도 통상 연수비용을 지급한 것이 부당행위계산인지",
+    "transaction_type": "88-1-9 기타 이익분여 또는 88-1-6 무상 제공 (판결은 호를 특정하지 않음)",
+    "related_party": true,
+    "related_party_desc": "현대그룹 계열회사(현대전자산업)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "임대차보증금을 지급하고도 연수원 사용·수익권이 고려되지 않은 통상의 연수 교육비용을 지급",
+     "연수원을 사용·수익할 수 없는 완공 이전에 보증금 일부를 미리 지급"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "임대차보증금 지급은 경제적 합리성을 무시한 비정상적 거래로서 부당행위계산 부인 대상이라는 원심을 수긍하였다. 공정거래법상 불공정거래행위에 해당하지 않는다고 하여 부당행위계산이 아니라고 볼 수 없다. 판결요지 섹션이 없어 quote는 본문에서 인용.",
+    "legal_rules": [
+     "'법인의 소득에 대한 조세의 부담을 부당히 감소시킨 것으로 인정되는 경우'란 거래형태가 객관적으로 보아 경제적 합리성을 무시한 비정상적인 것이어서 조세법적인 측면에서 부당한 것이라고 인정되는 경우를 뜻한다",
+     "부당행위계산 부인은 공정거래법상 불공정거래행위와 제도의 취지와 판단 기준을 달리하므로, 불공정거래행위에 해당하지 않는다는 이유만으로 부당행위계산이 아니라고 볼 수 없다"
+    ]
+   }
+  ],
+  "quote": "위 법령상의 '법인의 소득에 대한 조세의 부담을 부당히 감소시킨 것으로 인정되는 경우'라 함은 당해 법인이 행한 거래형태가 객관적으로 보아 경제적 합리성을 무시한 비정상적인 것이어서 조세법적인 측면에서 부당한 것이라고 인정되는 경우를 뜻한다고 할 것이다"
+ },
+ {
+  "case": "2005두9552",
+  "date": "2007-11-29",
+  "file": "대법원_2007-11-29_2005두9552.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법 시행령 제46조",
+   "tax_years": [
+    "1998"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 매수인의 대금연체로 매매계약을 해제하고도 약정 위약금과 차임상당 사용이익을 공제하지 않고 기지급 대금을 반환한 것이 부당행위계산인지",
+    "transaction_type": "88-1-9 기타 이익분여(위약금·사용이익 청구 포기; 구 46-2 해당 호 불명)",
+    "related_party": true,
+    "related_party_desc": "원고와 특수관계에 있는 매수인 법인(소외 1 주식회사)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "약정 위약금과 원상회복으로 청구 가능한 차임상당 사용이익을 공제하지 않은 것은 특수관계자와의 거래로 조세부담을 부당히 감소시킨 부당행위계산이라는 원심을 지지했다. 반환대금에 이자를 붙이지 않기로 한 약정이 있어도 사용이익 반환청구까지 포기한 것으로 보기 어렵다.",
+    "legal_rules": [
+     "계약 해제 시 약정 위약금 및 사용이익을 공제하지 않고 특수관계자에게 대금을 반환한 것은 조세부담을 부당히 감소시킨 부당행위계산에 해당한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "특수관계자의 채무불이행을 이유로 매매계약을 해제한 행위 자체가 부당행위계산인지",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": "원고와 특수관계에 있는 매수인 법인(소외 1 주식회사)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "상대방의 채무불이행 시 이행청구 또는 해제는 계약당사자의 선택"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "채무불이행에 따른 계약해제는 특수관계자 사이에서도 정당한 선택이므로 해제 사실만으로 부당행위계산이 아니라는 원심을 지지하고 피고 상고를 배척했다. 판결은 다른 쟁점(차입금과다법인 지급이자, 가산세)으로 파기환송되었다.",
+    "legal_rules": [
+     "계약상대방의 채무불이행 시 이행청구나 해제를 선택할 수 있다는 이치는 특수관계자 사이의 계약에서도 다르지 않으므로 해제했다는 사정만으로 부당행위계산이 되지 않는다"
+    ]
+   }
+  ],
+  "quote": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)상 특수관계에 있는 매수인의 채무불이행으로 매매계약을 해제하고도 매도인이 매수인으로부터 약정된 위약금을 지급받지 않은 것은 구 법인세법 제20조에 정한 부당행위계산에 해당한다고 한 사례."
+ },
+ {
+  "case": "2005두14257",
+  "date": "2007-12-13",
+  "file": "대법원_2007-12-13_2005두14257.md",
+  "outcome": "상고기각(원고·피고 상고 모두)",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17457",
+   "article_cited": "법인세법 제52조, 구 시행령 제88조 제1항",
+   "tax_years": [],
+   "act_dates": [
+    "1997-10-13",
+    "1997-10-15",
+    "1998-03-19"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "3",
+    "summary": "신주인수권을 사실상 무상취득한 회사가 침해된 권리회복을 위해 발행회사의 기존주주들(특수관계자 포함)에게 기존 지분비율대로 주식을 저가 양도한 것이 부당행위인지",
+    "transaction_type": "88-1-3 저가양도",
+    "related_party": true,
+    "related_party_desc": "양수인 중 일부(소외 2, 3, 4, 원고 3)가 원고 회사의 특수관계자",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "과세관청은 주식시장 최종시세가액과 산술 비교; 법원은 비특수관계자(다른 기존주주들)와 동일한 1998. 3. 19.자 합의가격이라는 점 고려",
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "대주주 등이 상법상 제한을 잠탈해 신주인수권을 무상 취득하게 하였다가 기존주주들의 형사고소·민사소송에 따라 부당 취득 주식을 정당하게 귀속될 주주들에게 지분비율대로 양도하기로 합의",
+     "특수관계자에게도 다른 기존주주와 같이 지분비율대로 양도",
+     "특수관계자 양도 주식 수가 전체 양도 주식의 10%에도 못 미침",
+     "양도가격이 다른 기존주주들과 같은 합의가격"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "특수관계자라는 이유만으로 양도가격과 시장 최종시세를 산술 비교하여 부당행위라고 할 수 없다고 본 원심을 지지하고 피고 상고 기각. 판결의 주된 쟁점은 신주인수권 무상수증이익(구 시행령 제12조) 산정이고, 부당행위는 쟁점 3.",
+    "legal_rules": [
+     "부당행위계산 부인은 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용된다",
+     "경제적 합리성 판단은 거래행위의 여러 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단하되, 비특수관계자 간의 거래가격, 거래 당시의 특별한 사정 등도 고려하여야 한다",
+     "특수관계자라는 이유만으로 거래가격과 시가를 산술적으로 비교하여 부당행위로 볼 수 없다"
+    ]
+   }
+  ],
+  "quote": "경제적 합리성의 유무에 대한 판단은 거래행위의 여러 사정을 구체적으로 고려하여 과연 그 거래행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것인지의 여부에 따라 판단하되, 비특수관계자 간의 거래가격, 거래 당시의 특별한 사정 등도 고려하여야 한다."
+ },
+ {
+  "case": "2006두13831",
+  "date": "2008-05-29",
+  "file": "대법원_2008-05-29_2006두13831.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조, 법인세법 시행령 제88조 제1항",
+   "tax_years": [
+    "1998",
+    "1999",
+    "2000",
+    "2001"
+   ],
+   "act_dates": [
+    "1998-01-01",
+    "2001-12-31"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대주주 명의 보일러 특허권 등이 실제로는 회사와 대주주의 공유인 경우, 회사가 대주주에게 지급한 사용료(매출액 2.5%) 중 50%를 손금부인한 처분의 적법성과 증명책임",
+    "transaction_type": "88-1-7 고리 차용(과다 사용료 지급) 또는 88-1-9 기타 이익분여 — 판결문에 호 명시 없음",
+    "related_party": true,
+    "related_party_desc": "대주주(실질적 창업주)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "특허권 등은 회사의 생산·판매 과정 및 연구조직에서 개발되었을 가능성이 높다",
+     "개인의 힘으로 고안하기 어렵다",
+     "회사는 연구부서를 두고 조직적으로 기술개발",
+     "1997년 공유 전제 합의서 작성 후 다시 원상태로 복귀"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "과세요건 사실의 증명책임은 과세관청에 있지만 경험칙상 과세요건 사실이 추정되면 납세자가 반증해야 한다. 특허권 등이 회사와 대주주 공유(회사 지분 50% 이상)라는 사실이 추정되고 원고가 단독발명을 입증하지 못했으므로, 증명 없음을 이유로 처분을 취소한 원심을 파기환송(증명책임 법리오해).",
+    "legal_rules": [
+     "과세요건 사실의 입증책임은 과세관청에 있으나, 경험칙에 비추어 과세요건 사실이 추정되면 상대방이 경험칙 적용 대상적격이 없는 사정을 입증해야 한다"
+    ]
+   }
+  ],
+  "quote": "어떤 회사가 생산·판매하는 보일러와 관련된 특허권 및 실용신안권이 그 회사와 특수관계에 있는 대주주 명의로 등록되어 있으나 실제로는 회사와 대주주가 공동으로 소유하는 경우, 그 회사가 대주주에게 지급한 특허권 등의 사용료에 대하여 손금 부인한 법인세부과처분이 정당하다고 한 사례 (판시사항)"
+ },
+ {
+  "case": "2006두15530",
+  "date": "2008-09-25",
+  "file": "대법원_2008-09-25_2006두15530.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법 시행령 제46조 제2항, 제47조 제2항",
+   "tax_years": [],
+   "act_dates": [
+    "1998-09-30"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "2",
+    "summary": "당좌대월이자율보다 낮은 이자율의 특수관계회사 후순위사채 인수·보유가 부당행위계산인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 46-2-7; 판결은 제46조 제2항으로만 인용)",
+    "related_party": true,
+    "related_party_desc": "같은 계열 특수관계회사(후순위사채 발행회사)",
+    "related_party_timing_note": "부당행위계산 해당 여부의 판단 시기는 거래행위 당시를 기준으로 한다",
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "국세청장 고시 당좌대월이자율과 비교; 인정이자는 구 시행령 제47조 제2항 본문에 따라 차입금 이자율 중 높은 것과 사채 이자율의 차액으로 계산",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "국세청장 고시 당좌대월이자율보다도 낮은 이자율",
+     "특수관계회사의 재무구조 개선 자금 지원 목적",
+     "공모 없이 계열기업들만 계약으로 인수",
+     "유사 금융상품에 여유자금을 투자한 적 없음",
+     "실제 금융업을 영위하지 않음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "후순위사채를 당좌대월이자율보다 낮은 이자율로 인수·보유한 것은 경제적 합리성을 결한 비정상적인 것으로 부당행위계산 부인 대상이고, 사채 이자율이 당좌대월이자율을 상회하기 직전인 1998. 9. 30.까지 인정이자를 익금산입한 처분이 적법하다는 원심을 유지하였다. 같은 거래가 업무무관 가지급금(지급이자 손금불산입)에도 해당한다고 판단하였다. 판결요지 섹션이 없어 quote는 판시사항에서 인용.",
+    "legal_rules": [
+     "부당행위계산 부인은 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것인지 여부에 따라 판단한다",
+     "부당행위계산 해당 여부의 판단 시기는 거래행위 당시를 기준으로 한다",
+     "유가증권 매입이라는 형식이더라도 실질이 특수관계자에 대한 자금 대여이면 대여로 본다"
+    ]
+   }
+  ],
+  "quote": "국세청장 고시의 당좌대월이자율보다도 낮은 이자율로 특수관계회사로부터 후순위사채를 인수하여 보유한 것은, 경제적 합리성을 결한 비정상적인 것으로서 구 법인세법 제20조에 정한 부당행위계산 부인의 대상이 된다"
+ },
+ {
+  "case": "2006두3711",
+  "date": "2008-09-25",
+  "file": "대법원_2008-09-25_2006두3711.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2006. 2. 9. 대통령령 제19358호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "19358",
+   "article_cited": "법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제8호 (나)목",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실권주 고가인수 시 부인 대상 시가초과액의 익금 귀속사업연도",
+    "transaction_type": "88-1-8 자본거래(나목 실권주 고가인수)",
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "원심은 실권주 인수 사업연도에 시가초과액 전부가 귀속된다고 보았으나, 대법원은 투자자산 손익은 양도 후 대금청산일이 속하는 사업연도에 귀속되므로 시가초과액도 그때 과세표준을 증액시킨다며 원심을 파기환송했다(부당행위 요건 자체는 다투어지지 않음).",
+    "legal_rules": [
+     "세무회계상 타인 발행 주식인수는 투자자산의 매입이고 그 손익 귀속시기는 양도 후 대금청산일이 속하는 사업연도이다",
+     "실권주 고가인수의 시가초과액은 인수 사업연도 과세표준에 영향이 없고 주식 양도·대금청산일이 속하는 사업연도에 귀속된다"
+    ]
+   }
+  ],
+  "quote": "법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제8호 (나)목에 정한 실권주 고가인수의 경우, 취득가액 중 부인 대상인 시가초과액은 그 주식을 인수한 날이 속하는 사업연도의 법인의 과세표준에는 아무런 영향을 미치지 못하고, 다만 그 주식을 양도하고 대금을 청산한 날이 속하는 사업연도에 귀속되어 동액 상당의 과세표준을 증액시키게 된다."
+ },
+ {
+  "case": "2006두19013",
+  "date": "2008-10-09",
+  "file": "대법원_2008-10-09_2006두19013.md",
+  "outcome": "상고기각(원고·피고 상고 모두)",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "법인세법 제52조, 구 시행령 제46조 제2항 제9호·제7호의2",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자인 KBS새마을금고에 파견한 임직원 인건비를 원고가 지급한 것이 이익분여인지",
+    "transaction_type": "88-1-9 기타 이익분여 (구 시행령 제46조 제2항 제9호)",
+    "related_party": true,
+    "related_party_desc": "KBS새마을금고(특수관계자)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "새마을금고 회원에 영리 계열사 임직원도 있고 수익은 회원에게만 돌아간다",
+     "사내근로복지기금·공동의료보험조합과 달리 원고 출연기금으로 운영되지 않는다",
+     "파견 임직원이 원고의 고유업무를 수행하거나 원고의 지휘·감독을 받았다고 볼 자료가 없다"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "파견 임직원 인건비 지급이 기타 특수관계자에 대한 이익분여에 해당한다고 본 원심을 지지하고 원고 상고 기각.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "무연고지 근무 직원들에게 무이자로 전세보증금을 대여한 것이 부당행위인지",
+    "transaction_type": "88-1-6 무상·저리 대여 (구 시행령 제46조 제2항 제7호 관련; 사택제공 예외 제7호의2)",
+    "related_party": true,
+    "related_party_desc": "종업원(직원)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "단체협약에 따른 순환근무제에서 무연고지 전보 직원에게 지원",
+     "재직 중인 무연고지 발령 직원만 대상, 금액 과다하지 않음",
+     "구체적 지침으로 지원금액·지급·반납 통제",
+     "실질상 사택 제공과 동일시할 수 있음(주택보유자라도 같음)",
+     "복리후생 목적으로 업무관련성 있음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": "종업원 사택 제공 예외(구 시행령 제46조 제2항 제7호의2)와 실질상 동일시",
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "업무관련성이 있고 경제적 합리성을 결한 비정상 거래가 아니어서 부당행위계산 부인 대상이 아니라고 본 원심을 지지하고 피고 상고 기각.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "협찬업무 대행 관계회사(KBS문화사업단)로부터 협찬금을 2개월 만기 어음으로 지연 수령한 것이 부당행위인지",
+    "transaction_type": "88-1-9 기타 이익분여 (판단 대상 조문 명시 없음; 법인세법 제52조)",
+    "related_party": true,
+    "related_party_desc": "관계회사(KBS문화사업단, 특수관계자)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "지급시기·방법은 수수료율, 세금계산서 발행 대행, 불량채권 책임을 고려한 상호 약정",
+     "현금 지급 약정이었다면 수수료율이 달라졌을 것이므로 상대방에게만 유리한 약정이 아니다"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "경제적 합리성을 결한 비정상 거래라고 단정하기 어렵다고 본 원심을 지지하고 피고 상고 기각. (판시사항 [3]의 문구는 '결한 비정상적인 거래로서 … 대상이 아니라고'로 되어 있으나 본문 취지는 비정상 거래로 단정하기 어렵다는 것)",
+    "legal_rules": []
+   }
+  ],
+  "quote": "회사가 복리후생 등의 목적으로 무연고지에 근무하는 직원들에게 무이자로 전세보증금을 대여한 것은, 업무와 관련성이 있을 뿐 아니라 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 거래라고 할 수 없어 부당행위계산부인의 대상이 아니라고 한 사례"
+ },
+ {
+  "case": "2006두11620",
+  "date": "2008-12-11",
+  "file": "대법원_2008-12-11_2006두11620.md",
+  "outcome": "상고기각(쌍방)",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(2002. 12. 30. 대통령령 제17826호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17826",
+   "article_cited": "구 법인세법 제20조 / 법인세법 제52조, 구 시행령 제88조, 제89조 제2항",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 임차인들에게 인테리어 시설물을 설치해 주고 무상으로 양도한 것을 저가임대와 별개의 무상양도로 보아 부인할 수 있는지",
+    "transaction_type": "88-1-3 저가양도(무상양도) (구 시행령 제46조 제2항 제4호 상당)",
+    "related_party": true,
+    "related_party_desc": "특수관계 임차인들",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 0,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "별다른 이유 없이 대가 없이 시설물 설치·사용수익하게 함",
+     "시설물 내용연수 5년, 임대차가 7~11년 지속되어 이미 경과",
+     "프랜차이즈 점포 시설물은 당해 임차인 외 사용 곤란"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "시설물은 설치와 동시에 임차인들에게 무상양도된 것이고, 시설비용이 임료에 포함된 하나의 저가임대행위로서 임료 차액만 부인해야 한다는 원고 주장을 배척한 원심을 지지. (판시사항 [1]의 '소극'은 원고 주장처럼 전체를 하나의 저가임대로 볼 수 없다는 취지로 보임)",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "점포 적정 임료(시가) 산정: 시가 불분명 시 감정가액, 감정 방법, 보증금 혼합 시 간주임대료 환산",
+    "transaction_type": "88-1-6 무상·저리 대여(저가 임대) (현행 88-1-6 자산 저가 임대)",
+    "related_party": true,
+    "related_party_desc": "특수관계 임차인들",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "특수관계 없는 자와의 정상거래 가격이 원칙, 실례 없으면 공신력 있는 감정기관 감정가액(시행령 제89조 제2항 제1호). 기업은행 임대사례는 일반적 시가라 단정 못함. 적산법(기초가격×연 7~9% 기대이율). 보증금은 국세청 고시 정기예금 이자율로 월임료 환산",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "시가 불분명 시 감정가액을 시가로 본 원심, 적산법 감정, 정기예금 이자율에 의한 간주임대료 환산을 모두 정당하다고 보아 원고 및 피고 상고 기각.",
+    "legal_rules": [
+     "부동산임대용역의 시가는 특수관계 없는 자와의 정상적인 거래가격이 기준이나 그런 실례가 없으면 공신력 있는 감정기관의 감정가액도 시가로 볼 수 있다",
+     "시가가 불분명한 경우 시행령 제89조 제2항 각 호를 순차 적용한다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "무상양도 시설물 감가상각비 손금불산입·매입세액 불공제·기타사외유출 귀속자(임차인) 과세",
+    "transaction_type": null,
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "부당행위계산 부인으로 생긴 세무조정소득을 기타사외유출 처분하고 귀속자인 임차인들에게 사업소득·수익으로 소득세·법인세를 부과한 것은 적법. 감가상각비는 결산조정사항이라 세무조정으로 손금산입 불가.",
+    "legal_rules": [
+     "부당행위계산 부인에 의한 세무조정소득이 기타사외유출 처분되면 그 귀속자에게 무상 귀속된 사업소득 또는 수익으로 과세할 수 있다"
+    ]
+   }
+  ],
+  "quote": "사업자가 특수관계에 있는 자에게 부당하게 낮은 대가를 받고 부동산을 임대한 경우 과세표준이 되는 부동산임대용역의 시가는 사업자와 특수관계 없는 자와의 정상적인 거래에서 형성되는 가격을 기준으로 하여야 하나, 그와 같은 거래의 실례가 없는 경우에는 공신력 있는 감정기관의 감정가액도 부동산임대용역의 시가로 볼 수 있고"
+ },
+ {
+  "case": "2006두19037",
+  "date": "2009-04-23",
+  "file": "대법원_2009-04-23_2006두19037.md",
+  "outcome": "상고기각(원고·피고 상고 모두 기각)",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것); 구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것)",
+   "decree_promulgation_no": "15970;19891",
+   "article_cited": "구 법인세법 시행령 제46조 제2항 제9호, 구 법인세법 시행령 제88조 제1항 제9호",
+   "tax_years": [
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002"
+   ],
+   "act_dates": [
+    "1998-09-30",
+    "2001-05-21"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "2",
+    "summary": "고금리 차입금을 두고 저리 정기예금을 예치하여 특수관계법인 대출 담보로 제공한 것이 이익분여인지",
+    "transaction_type": "88-1-9 기타 이익분여 (구 시행령 46-2-9)",
+    "related_party": true,
+    "related_party_desc": "특수관계 법인들",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "높은 대출이자를 부담하면서 차입금을 상환하지 않음",
+     "상당한 금원(87억 6,000만 원)을 낮은 이율 정기예금에 예치하여 특수관계법인 대출(60억 7,400만 원) 담보로 제공",
+     "지급이자와 수입이자 사이의 현저한 차이로 수입 감소 예상",
+     "대출 상환 시까지 예금 인출 불가로 유동성 상실",
+     "대출 미변제 시 정기예금 상실 위험 감수"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "정기예금 담보제공 행위는 경제적 합리성을 무시한 비정상적 거래로서 제9호 이익분여에 해당한다는 원심을 수긍하고 원고 상고를 기각하였다. 한편 업무무관 가지급금에는 해당하지 않는다는 원심도 유지(피고 상고 기각)하였다.",
+    "legal_rules": [
+     "예금 예치와 은행의 특수관계자에 대한 대출이 별개 법률행위이면 담보제공은 특수관계자에 대한 직접 대여나 그에 준하는 행위가 아니다(업무무관 가지급금 관련)",
+     "고금리 차입금을 상환하지 않고 저리 예금을 특수관계자 대출의 담보로 제공한 행위는 이익분여에 해당할 수 있다"
+    ]
+   }
+  ],
+  "quote": "회사가 높은 대출이자를 부담하고 있었음에도 불구하고, 차입금을 상환하지 않고 상당한 금원을 낮은 이율의 정기예금에 예치하여 특수관계 법인들의 대출금에 대한 담보로 제공한 행위는 경제적 합리성을 무시한 비정상적인 거래이므로, 구 법인세법 시행령 제88조 제1항 제9호에서 정한 부당행위계산의 부인 대상인 '이익 분여'에 해당한다고 한 사례."
+ },
+ {
+  "case": "2006두11224",
+  "date": "2009-05-14",
+  "file": "대법원_2009-05-14_2006두11224.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것)",
+   "decree_promulgation_no": "19891",
+   "article_cited": "구 법인세법 시행령 제88조 제1항 제9호",
+   "tax_years": [
+    "1999",
+    "2000",
+    "2001",
+    "2002"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자본잠식 상태의 회사가 정기예금을 예치해 특수관계 법인들의 은행 대출 담보로 제공한 것이 부당행위계산(이익분여)인지",
+    "transaction_type": "88-1-9 기타 이익분여(예금 담보제공)",
+    "related_party": true,
+    "related_party_desc": "특수관계자인 소외 회사들",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "원고가 1999~2002 사업연도에 자본잠식 및 결손상태였음",
+     "예치와 동시에 담보로 제공하고 특수관계 회사들이 곧바로 같은 금액을 대출받음",
+     "실질적 목적이 특수관계 회사들에 대한 대출을 가능하게 하는 데 있었음",
+     "대출 상환 시까지 예금 유동성을 전혀 행사하지 못함",
+     "채무불이행 시 예금을 상실할 경제적 위험을 감수"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "예금 담보제공이 경제적 합리성을 무시한 비정상적 거래로서 구 시행령 제88조 제1항 제9호의 이익분여에 해당한다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "예금 담보제공액이 법인세법 제28조 제1항 제4호 (나)목의 업무무관 가지급금(지급이자 손금불산입)인지",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": "특수관계자인 소외 회사들",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "예금 예치와 은행의 대출은 별개 법률행위이므로 담보제공을 특수관계자에 대한 직접 대여로 볼 수 없다. 우회 대여로 보아 업무무관 가지급금이라 한 원심은 법리오해로 파기환송되었다.",
+    "legal_rules": [
+     "업무무관 가지급금은 직접 대여 및 성질상 대여금에 준하는 경우를 말하며, 예금 담보제공으로 특수관계자가 대출 편익을 누려도 직접 대여로 볼 수 없다"
+    ]
+   }
+  ],
+  "quote": "회사가 은행에 정기예금을 예치하여 특수관계자 법인들의 대출금에 대한 담보로 제공한 행위는, 구 법인세법 시행령 제88조 제1항 제9호에서 정한 부당행위계산의 부인 대상인 ‘이익 분여’에 해당한다고 한 사례 (판시사항)"
+ },
+ {
+  "case": "2007두4049",
+  "date": "2009-07-09",
+  "file": "대법원_2009-07-09_2007두4049.md",
+  "outcome": "일부 파기환송(피고 패소 부분 중 1997 사업연도 법인세 부과처분 부분; 투자세액공제 증명책임 쟁점), 피고의 나머지 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제7호",
+   "tax_years": [
+    "1997",
+    "1998"
+   ],
+   "act_dates": [
+    "1996-11-08",
+    "1997-10-01"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "2",
+    "summary": "특수관계회사가 리스 중인 리스물건을 리스료 총액을 매매대금으로 일시 현금 지급하여 매수한 것이 금전 무상대여 부당행위인지 및 그 인정 범위",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) (구 시행령 제46조 제2항 제7호)",
+    "related_party": true,
+    "related_party_desc": "대표이사를 겸한 특수관계회사(소외 1 주식회사, 금융리스이용회사)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 6373513593,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "리스회사로부터 직접 리스하지 않고 우회적으로 특수관계회사에 금융이익 제공",
+     "리스료 총액을 매매대금으로 일시에 현금 지급"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "경제적 합리성 없는 비정상 거래로서 금전 등 무상대여에 해당하나, 실질적 대여 부분은 매매대금과 특수관계회사가 이미 지급한 보증금·초기 리스료 등의 차액 상당이고 리스료 지급에 따라 원금이 감소하는 구조를 반영해야 하는데, 피고의 구체적 주장·증명이 없어 인정이자를 산정할 수 없다고 본 원심을 지지(피고 상고 기각). 파기는 투자세액공제 증명책임 쟁점 때문.",
+    "legal_rules": [
+     "우회적 리스물건 매수로 특수관계회사에 금융이익을 제공한 것은 금전 등의 무상대여에 해당한다",
+     "무상대여로 볼 실질적 자금대여 부분은 매매대금과 이미 지급된 보증금·초기 리스료 등의 차액 상당이다",
+     "인정이자 산정 기초사실에 대한 과세관청의 구체적 주장·증명이 없으면 인정이자를 산정할 수 없다"
+    ]
+   }
+  ],
+  "quote": "법인이 리스회사로부터 직접 리스하지 않고 특수관계회사가 리스계약에 따라 이미 사용 중이거나 새로 리스계약을 체결한 리스물건에 대하여 리스료 총액을 매매대금으로 정하여 일시에 현금으로 지급하고 매수하는 우회적인 방법을 통하여 특수관계회사에 금융이익을 제공한 것은, 경제적 합리성이 없는 비정상적인 거래로서 … ‘금전 등의 무상 대여’에 해당하여 부당행위계산부인의 대상이 된다. 그러나 법인이 특수관계회사에 실질적으로 자금을 대여하였다고 볼 수 있는 부분은, 매매대금과 특수관계회사가 리스회사에게 이미 지급한 리스계약 보증금 및 초기 리스료 등과의 차액 상당이라고 봄이 상당하다."
+ },
+ {
+  "case": "2007두16561",
+  "date": "2009-10-29",
+  "file": "대법원_2009-10-29_2007두16561.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조 제1항, 시행령 제88조 제1항 제6호, 제89조 제3항 (제28조 제1항 제4호 (나)목, 시행령 제53조 제1항)",
+   "tax_years": [
+    "2000",
+    "2001",
+    "2002"
+   ],
+   "act_dates": [
+    "1999-08-10",
+    "1999-08-16",
+    "2000-12-29",
+    "2001-12-29"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자(소외 6) 분담분 농어촌특별세를 대위변제한 뒤 구상금채권을 포기한 경우, 그 후에도 구상금채권을 업무무관 가지급금으로 보아 지급이자 손금불산입·인정이자 익금산입할 수 있는지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자)",
+    "related_party": true,
+    "related_party_desc": "특수관계자(개인 소외 6, 은행 대주주 중 1인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 16761851111,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "구상금채권도 대여금에 준하여 업무무관 가지급금이 되고 회수지연이 경제적 합리성을 결하면 인정이자 대상이지만, 이는 채권 보유를 전제로 한다. 채권을 포기했다면 포기행위 자체가 별도의 부인대상이 될 수 있음은 별론으로 하고 보유 전제의 인정이자 익금산입은 할 수 없다며 원심 파기환송. transaction_price는 원고 지급 분담금 총액(소외 6 분담분만은 아님).",
+    "legal_rules": [
+     "업무무관 가지급금에는 구상금채권처럼 성질상 대여금에 준하는 것도 포함된다",
+     "구상금채권 회수 지연이 경제적 합리성을 결하면 인정이자 익금산입 대상이 된다",
+     "인정이자 익금산입은 법인이 채권을 보유하고 있음을 전제로 하므로 채권 포기 후에는 할 수 없고, 포기행위는 별도로 부당행위계산 부인 대상이 될 수 있다"
+    ]
+   }
+  ],
+  "quote": "이와 같은 구상금 채권과 관련하여 지급이자 손금불산입이나 인정이자 익금산입을 하기 위해서는 당해 법인이 구상금채권을 보유하고 있음이 전제가 되어야 하므로 만약 그 법인이 특수관계자에 대한 구상금채권을 포기하였다면 그 포기행위가 별도로 부당행위계산부인의 대상이 되고 ... 그 후에는 더 이상 그 구상금채권의 보유를 전제로 한 지급이자 손금불산입이나 인정이자 익금산입을 할 수는 없다고 보아야 한다."
+ },
+ {
+  "case": "2007두5363",
+  "date": "2009-11-26",
+  "file": "대법원_2009-11-26_2007두5363.md",
+  "outcome": "일부 파기환송(피고들 패소부분 파기환송), 원고 회사 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전부 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 법인세법 시행령 제46조 제2항 제4호, 제9호",
+   "tax_years": [
+    "1997",
+    "1999"
+   ],
+   "act_dates": [
+    "1997-12-02"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대주주인 특수관계자가 포기한 실권주를 액면가로 고가 인수한 것이 부당행위계산인지",
+    "transaction_type": "88-1-9 기타 이익분여 (구 시행령 46-2-9, 46-2-4 고가매입에 준하는 행위; 현행 88-1-8·8의2 자본거래 참조)",
+    "related_party": true,
+    "related_party_desc": "원고 회사 및 계열회사의 대주주(개인 원고 2)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 5000,
+    "market_price_method": "피고는 상증법 시행령 제31조의2 제1항 제1호 산식으로 증자 후 1주당 평가가액 2,010원을 산정(자기주식 포함 계산)",
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "대주주의 신주인수권 포기, 실권주 재배정, 원고 회사의 실권주 인수가 묵시적 합의에 따른 일련의 거래",
+     "특수관계자의 기존 보유주식의 실질적 가치가 증가하는 이익을 얻게 함",
+     "계열회사가 발행한 신주 전부를 인수"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "실권주 고가인수는 출자자 등으로부터 자산을 시가 초과 매입한 경우에 준하는 행위로서 제9호 부당행위계산 부인대상이고, 법령에 분여이익 계산방법이 없어도 객관적이고 합리적인 방법으로 산정할 수 있다는 원심을 수긍하고 원고 회사 상고를 기각하였다. transaction_price는 신주 1주당 인수가액이다.",
+    "legal_rules": [
+     "특수관계자가 포기한 실권주를 고가로 인수하여 특수관계자의 기존 보유주식 가치를 증가시킨 것은 고가매입에 준하는 행위로서 제9호 이익분여에 해당한다",
+     "법령이 분여이익의 계산방법을 따로 규정하지 않더라도 부당행위계산 부인제도의 취지에 비추어 객관적이고 합리적인 방법으로 분여이익을 산정할 수 있다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "분여이익 산정에 상증법 시행령 제31조의2 제1항 제1호 산식을 쓸 수 있는지(위임범위 일탈 여부, 자기주식 제외)",
+    "transaction_type": "88-1-9 기타 이익분여 (구 시행령 46-2-9)",
+    "related_party": true,
+    "related_party_desc": "대주주(개인 원고 2)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 5000,
+    "market_price_method": "상증법 시행령 제31조의2 제1항 제1호 산식은 유효하고 객관적·합리적인 분여이익 산정방법이나, 신주를 배정받지 못한 자기주식은 증자 전 1주당 평가가액·발행주식총수 계산에서 제외",
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "원심은 위 시행령 조항이 무효라며 분여이익을 412,930,047원으로 보아 법인세 166,209,447원 초과부분을 취소했으나, 대법원은 시행령 조항이 유효하고 그에 따른 산정이 객관적·합리적 방법이라며 피고들 패소부분을 파기환송하였다. 다만 자기주식은 제외하고 계산해야 한다고 하였다. 피고가 산정한 분여이익은 1,674,253,490원.",
+    "legal_rules": [
+     "실권주 증여의제 산식(상증법 시행령 제31조의2 제1항 제1호)에 의한 분여이익 산정은 객관적이고 합리적인 방법이다",
+     "그 산식을 적용할 때 상법상 신주를 배정받지 못한 자기주식은 제외하고 계산하여야 한다"
+    ]
+   }
+  ],
+  "quote": "회사가 특수관계자로 하여금 기존 보유주식의 실질적 가치가 증가하는 이익을 얻게 한 이상, ... '출자자 등으로부터 자산을 시가를 초과하여 매입한 경우'에 준하는 행위로서, 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 있다고 볼 수 없으므로 같은 항 제9호에서 정한 부당행위계산 부인대상에 해당하며, 위 법령이 그 분여이익의 계산방법을 따로 규정하고 있지 않더라도 ... 객관적이고 합리적인 방법에 의하여 그 분여이익을 산정할 수 있다"
+ },
+ {
+  "case": "2007두15872",
+  "date": "2009-12-10",
+  "file": "대법원_2009-12-10_2007두15872.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것)",
+   "decree_promulgation_no": "19891",
+   "article_cited": "법인세법 제52조 제1항, 구 법인세법 시행령 제88조 제1항 제6호, 제89조 제3항, 법인세법 시행령 제87조 제1항 제2호",
+   "tax_years": [
+    "2002",
+    "2003"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자회사에 대한 회사정리절차개시결정·파산선고로 모회사와 자회사 사이 특수관계가 소멸하는지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자)",
+    "related_party": true,
+    "related_party_desc": "주주(모회사)-자회사(출자관계)",
+    "related_party_timing_note": "어느 일방에 대한 회사정리절차개시결정이나 파산선고결정이 있어도 출자관계가 소멸하지 않으므로 특수관계는 소멸하지 않는다",
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "자회사들에 대한 정리절차개시·파산선고 후에도 특수관계가 유지된다는 원심을 지지했다.",
+    "legal_rules": [
+     "법인과 주주 사이 특수관계는 어느 일방에 대한 회사정리절차개시결정이나 파산선고결정만으로 소멸하지 않는다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "특수관계자 정리절차개시 후에도 업무무관 가지급금 상당 차입금 지급이자가 손금불산입되는지(법인세법 제28조)",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "가지급금 채권이 대손금으로 확정되기 전까지는 정리절차개시 후에도 지급이자 손금불산입 대상이라는 원심을 지지했다.",
+    "legal_rules": [
+     "지급이자 손금불산입은 적정이자 수령 여부와 무관하며, 가지급금 채권이 대손금으로 확정되기 전까지 정리절차개시 후에도 적용된다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "특수관계자 정리절차개시·파산 후에도 무상대여금에 대한 인정이자를 익금산입하는지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자)",
+    "related_party": true,
+    "related_party_desc": "주주(모회사)-자회사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "정리절차개시 전후를 통해 무상대여로 인한 이익분여 사정은 변하지 않고, 인정이자는 실제 이자채권을 전제로 하지 않으므로 회수불능 여부를 고려할 필요 없이 익금산입된다는 원심을 지지했다.",
+    "legal_rules": [
+     "인정이자는 실제로 이자를 받지 않았음에도 받은 것으로 보아 익금산입하는 것이므로 이자채권의 회수불능 여부는 고려할 필요가 없다",
+     "채무자인 특수관계자에 대한 회사정리절차개시결정 등이 있어도 대여금채권에 관한 인정이자는 익금산입 대상이다"
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "인정이자에 소득세법 시행령 제51조 제7항(회수불능 비영업대금)을 적용할 수 있는지",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "대여금채권이 신고 시까지 대손금으로 확정되지 않았고 실제 이자채권도 없으므로 위 조항은 적용될 여지가 없다. 원심의 판단누락은 판결 결과에 영향이 없다.",
+    "legal_rules": [
+     "이자채권의 실제 보유를 전제로 하지 않는 인정이자에는 소득세법 시행령 제51조 제7항이 적용되지 않는다"
+    ]
+   }
+  ],
+  "quote": "채무자인 특수관계자에 대하여 회사정리절차개시결정 등이 있더라도 채권자인 당해 법인이 보유하는 대여금채권에 관한 인정이자 상당액은 익금산입의 대상이 된다."
+ },
+ {
+  "case": "2007두5646",
+  "date": "2010-01-14",
+  "file": "대법원_2010-01-14_2007두5646.md",
+  "outcome": "일부 파기환송(원고 2에 대한 증여세부과처분 부분), 원고 2의 나머지 상고 및 원고 법인의 상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2009. 2. 4. 대통령령 제21302호로 개정되기 전의 것)",
+   "decree_promulgation_no": "21302",
+   "article_cited": "법인세법 제52조, 구 시행령 제88조 제1항 제6호 (및 법인세법 제28조 제1항 제4호 나목)",
+   "tax_years": [
+    "1998",
+    "1999",
+    "2000",
+    "2001"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자인 미국법인에 판매한 물품 대금을 4년간 정당한 사유 없이 약정기한(60일) 내 회수하지 않은 것이 업무무관 가지급금 및 무상대부 부당행위인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) — 매매대금 회수지연",
+    "related_party": true,
+    "related_party_desc": "특수관계자인 미국법인(Darim Vision Corporation)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "상대방이 상당한 처분가능 현금을 보유하고 있었음에도 회수하지 않음",
+     "4년 동안 매출액의 40.1%~93.7% 상당을 미회수",
+     "정당한 사유 없는 회수지연"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "정당한 사유 없는 매매대금 회수지연은 업무무관 가지급금에 해당하여 지급이자 손금불산입 대상이고, 경제적 합리성이 결여된 경우 인정이자 익금산입 대상이라고 본 원심을 지지하여 원고 법인 상고 기각. 파기 부분은 증여세(상증법) 쟁점.",
+    "legal_rules": [
+     "특수관계자로부터 받을 매매대금의 회수를 정당한 사유 없이 지연시키는 것은 실질적으로 회수 후 다시 가지급한 것과 같은 효과가 있어 업무무관 가지급금에 해당한다",
+     "매매대금 회수지연이 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여되어 조세부담을 부당히 감소시킨 경우 시행령 제88조 제1항 제6호에 의해 인정이자가 익금산입된다"
+    ]
+   }
+  ],
+  "quote": "그와 같은 매매대금의 회수지연이 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여되어 조세의 부담을 부당하게 감소시킨 것으로 인정되는 경우에는 법인세법 제52조, 구 법인세법 시행령(2009. 2. 4. 대통령령 제21302호로 개정되기 전의 것) 제88조 제1항 제6호의 규정에 의한 부당행위계산부인에 의하여 그에 대한 인정이자가 익금에 산입된다."
+ },
+ {
+  "case": "2009두12822",
+  "date": "2010-01-14",
+  "file": "대법원_2010-01-14_2009두12822.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법 (1998. 12. 28. 법률 제5581호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전부 개정되기 전의 것)",
+   "decree_promulgation_no": "15970",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대여금채권을 출자전환하는 방법으로 완전자본잠식 계열사(진로건설)의 실권주를 고가인수한 것이 부당행위인지",
+    "transaction_type": "88-1-1 고가매입(실권주 고가인수) (구 시행령 제46조 제2항)",
+    "related_party": true,
+    "related_party_desc": "동일 그룹 계열사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "계열사 간 상호 거액의 담보·보증 제공",
+     "계열사가 완전 자본잠식 상태",
+     "재무구조 개선 없이는 신규 수주 불가하여 자본확충·채무감축 필수",
+     "화의조건으로 채권자 동의 하에 출자전환, 화의인가",
+     "계열사 자산 대부분이 다른 채권자에게 담보 제공",
+     "화의조건 변경 후 채권 현재가치가 1,178억여 원에 불과",
+     "채권 회수가능성이 거의 없고 계열사 파산 시 원고도 큰 타격 예상",
+     "손해를 줄이기 위해 출자전환이 낫다는 판단"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "제반 사정상 출자전환은 손해를 줄이기 위한 판단에 따른 것으로 경제적 합리성이 없다고 볼 수 없다는 원심을 지지하여 피고 상고 기각. 이익분여가 없다는 원심의 가정적 판단은 결과에 영향 없음.",
+    "legal_rules": [
+     "경제적 합리성 유무는 거래행위의 대가관계만 따로 떼어 특수관계자가 아닌 자와의 거래형태에서 통상 행하여지지 않는다고 바로 판단할 것이 아니라 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단한다",
+     "부당행위계산 부인은 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용된다"
+    ]
+   }
+  ],
+  "quote": "경제적 합리성의 유무에 관한 판단은 그 거래행위의 대가관계만을 따로 떼어내어 단순히 특수관계자가 아닌 사람과의 거래형태에서는 통상 행하여지지 아니하는 것이라 하여 바로 이에 해당하는 것으로 볼 것이 아니라, 거래행위의 제반 사정을 구체적으로 고려하여 과연 그 거래행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 비정상적인 것인지 여부에 따라 판단하여야 한다"
+ },
+ {
+  "case": "2007두17892",
+  "date": "2010-02-11",
+  "file": "대법원_2010-02-11_2007두17892.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2002. 12. 30. 대통령령 제17826호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17826",
+   "article_cited": "법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제3호, 제89조 제2항 제1호·제2호",
+   "tax_years": [
+    "2000"
+   ],
+   "act_dates": [
+    "2000-02-25"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자에게 홍콩 자회사 비상장주식을 양도한 것이 저가양도인지(순자산가액 산정 시 토지사용권·기계장비 평가)",
+    "transaction_type": "88-1-3 저가양도",
+    "related_party": true,
+    "related_party_desc": "특수관계자(소외 1 등)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "시가 불분명 비상장주식은 상증법 보충적 평가(순자산가액). 토지사용권은 홍콩과학기술원 고시가격이 시가에 해당하나, 기계장비는 처분 시 예상가액으로 평가해야 하고 장부가액으로 평가할 수 없음",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "양도가액은 1주당 1 홍콩달러(146.36원), 피고 평가액은 1주당 243원. 대법원은 토지사용권 고시가격을 시가로 보지 않은 원심은 잘못이나, 기계장비를 막연히 장부가액으로 평가하여 순자산가액이 과대평가되었으므로 처분이 위법하다는 결론은 정당하다고 하였다. 시가(과세관청 평가)의 입증 실패로 처분이 취소된 사례다. 판결요지 섹션이 없어 quote는 판시사항에서 인용.",
+    "legal_rules": [
+     "시가란 불특정 다수인 사이에 자유로이 거래가 이루어지는 경우 통상 성립된다고 인정되는 가액, 즉 정상적인 거래에 의하여 형성된 객관적 교환가격을 말하고 객관적이고 합리적인 방법으로 평가한 가액도 포함된다",
+     "시가가 불분명한 비상장주식은 상증법 제61조 내지 제64조를 준용하여 평가한다(구 시행령 제89조 제2항)",
+     "상증법령에 평가방법이 명시되지 않은 기계장비는 처분 시 취득할 수 있다고 예상되는 가액으로 평가해야 하며 막연히 장부가액으로 평가할 수 없다"
+    ]
+   }
+  ],
+  "quote": "구 상속세 및 증여세법령상 '기계장비'에 대해 명시적으로 평가방법을 규정하고 있지 않으므로, 그 보충적 평가방법은 이를 처분할 때에 취득할 수 있다고 예상되는 가액으로 하여야 하고, 막연히 그 법인의 장부가액에 의하여 평가할 수는 없다"
+ },
+ {
+  "case": "2007두18017",
+  "date": "2010-03-25",
+  "file": "대법원_2010-03-25_2007두18017.md",
+  "outcome": "원심판결의 원고 패소 부분 중 법인세 부과처분 부분 파기환송, 원고의 나머지 상고와 피고의 상고 기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "5-1",
+    "summary": "특수관계 회사에 자신의 임차가격보다 훨씬 낮은 가격으로 임차건물을 전대한 것이 부당행위계산인지",
+    "transaction_type": "88-1-6 자산·용역의 저가 제공(저가전대)",
+    "related_party": true,
+    "related_party_desc": "특수관계에 있는 회사(중앙일보미디어인터내셔널, 중앙방송)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "자신의 임차가격보다 훨씬 낮은 가격으로 전대"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "저가전대가 부당행위계산 부인 대상이라는 원심을 지지하고 원고 상고를 배척했다. 판결의 파기 부분은 사업부 교환거래의 처분손익(주식 취득가액) 쟁점이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5-2",
+    "summary": "특수관계 해외 현지법인에 파견한 직원의 인건비를 부담한 것이 부당행위계산인지",
+    "transaction_type": "88-1-9 기타 이익분여(파견직원 인건비 부담)",
+    "related_party": true,
+    "related_party_desc": "특수관계에 있는 해외 현지법인",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "파견 직원이 현지법인 업무 외에 원고의 고유업무도 수행",
+     "원고와 현지법인 사이의 경비 분담비율"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "인건비 부담은 부당행위계산 부인 대상으로 보기 어렵다는 원심을 지지하고 피고 상고를 배척했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "법인이 특수관계에 있는 회사에 자신의 임차가격보다 훨씬 낮은 가격으로 임차건물을 전대한 것은 저가전대로서 부당행위계산 부인의 대상이 되나, 특수관계에 있는 해외 현지법인에 파견한 직원의 인건비를 부담한 것은 그 파견 직원이 현지법인의 업무 외에도 그 법인의 고유업무를 수행한 점과 그 법인 및 그 현지법인 사이의 경비 분담비율 등에 비추어 볼 때 부당행위계산 부인의 대상이 된다고 보기 어렵다고 한 사례."
+ },
+ {
+  "case": "2007두14978",
+  "date": "2010-05-13",
+  "file": "대법원_2010-05-13_2007두14978.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "5581",
+   "decree_explicit": "구 법인세법 시행령(1998. 5. 16. 대통령령 제15797호로 개정되기 전의 것)",
+   "decree_promulgation_no": "15797",
+   "article_cited": "구 법인세법 제20조, 구 시행령 제46조 제2항 제4호",
+   "tax_years": [],
+   "act_dates": [
+    "1994-11-29",
+    "1995-08-25",
+    "1996-05-12",
+    "1996-06-05",
+    "1996-06-19"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표이사 소유 토지를 법인 비용으로 전용허가·대지조성한 뒤 조성된 현황 기준 감정가로 매입한 것이 고가매입 부당행위인지",
+    "transaction_type": "88-1-1 고가매입 (구 시행령 제46조 제2항 제4호; 참조조문은 현행 제88조 제1항 제3호 참조로 표기)",
+    "related_party": true,
+    "related_party_desc": "대표이사이자 대주주(소외 1)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 8700000000,
+    "market_price_method": "법인 비용으로 이루어진 지가상승분 제외, 전·답 상태 기준 시가; 인근 답 비특수관계자 거래(평당 350,000원) 등 고려",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "연구소 건립을 위해 반드시 이 토지를 사용해야 할 부득이한 사정이 없었다",
+     "전·답을 대지로 조성하면 시가가 급격히 상승함을 알고 있었다",
+     "법인 비용으로 전용허가·조성한 지가상승분까지 대표이사 개인에게 귀속시켰다",
+     "상법상 이사의 충실의무 위배"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "고가매입 부당행위계산 부인대상이라는 원심 판단은 정당하다고 봄(상고이유 제1점 배척).",
+    "legal_rules": [
+     "부당행위계산 부인은 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용된다",
+     "경제적 합리성 판단은 거래행위의 여러 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 판단하되 비특수관계자 간 거래가격, 거래 당시의 특별한 사정 등도 고려한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고가매입 부당행위계산 부인 시 부당행위 해당 여부 판단 기준시기와 익금산입·소득처분 금액 산정 기준시기",
+    "transaction_type": "88-1-1 고가매입 (구 시행령 제46조 제2항 제4호)",
+    "related_party": true,
+    "related_party_desc": "대표이사이자 대주주",
+    "related_party_timing_note": null,
+    "market_price": 2294118000,
+    "transaction_price": 8700000000,
+    "market_price_method": "익금산입액 산정은 취득시기(1996. 6. 5.) 당시 전·답 상태 시가 2,294,118,000원 기준이어야 함; 원심·피고는 계약체결일(1995. 8. 25.) 시가 1,930,880,000원을 상회하는 2,015,631,050원 기준으로 산정",
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "부당행위 해당 여부는 거래 당시(대금 확정 시)를 기준으로 판단하나, 익금산입·소득처분 금액은 특별한 사정이 없는 한 취득시기 시가를 기준으로 산정해야 하는데 원심이 계약체결일 기준으로 산정한 처분을 적법하다고 한 것은 법리오해라며 파기환송.",
+    "legal_rules": [
+     "고가매입 부당행위 해당 여부의 기준시기는 거래 당시이다",
+     "고가매입으로 익금산입·소득처분할 금액 산정의 기준시기는 특별한 사정이 없는 한 취득시기이다",
+     "저가양도에서 매매계약체결시기와 양도시기가 다르면 부당행위 해당 여부는 대금을 확정 짓는 거래 당시를 기준으로 판단한다"
+    ]
+   }
+  ],
+  "quote": "고가매입으로 인한 부당행위계산 부인의 경우에도 토지 등의 취득이 부당행위계산에 해당하는지 여부의 기준시기는 거래 당시인 반면, 그 익금에 산입하여 소득처분할 금액 산정의 기준시기는 특별한 사정이 없는 한 그 취득시기로 봄이 상당하다."
+ },
+ {
+  "case": "2007두23309",
+  "date": "2010-05-27",
+  "file": "대법원_2010-05-27_2007두23309.md",
+  "outcome": "원고 패소 부분 파기환송, 피고 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(2008. 12. 26. 법률 제9267호로 개정되기 전의 것)",
+   "law_promulgation_no": "9267",
+   "decree_explicit": "구 법인세법 시행령(2008. 2. 22. 대통령령 제20619호로 개정되기 전의 것)",
+   "decree_promulgation_no": "20619",
+   "article_cited": "구 법인세법 제52조, 구 시행령 제88조 제1항 제6호, 제89조 (제28조 제1항 제4호 (나)목, 제34조 제3항 제2호, 시행령 제53조 제1항)",
+   "tax_years": [
+    "2000",
+    "2001"
+   ],
+   "act_dates": [
+    "1996-08-10",
+    "1999-07",
+    "1999-07-16",
+    "1999-08-23",
+    "2000-04-26",
+    "2000-01-01"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 시행사(화양건업)에 대한 공사대금 회수지연이 부당행위로서 인정이자 익금산입 대상인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자; 공사대금 회수지연)",
+    "related_party": true,
+    "related_party_desc": "동일인(소외인)이 사실상 경영하는 특수관계 회사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "건물 준공 후 시행사가 분양대금을 수령한 이후에도 공사대금을 회수하지 않음",
+     "근저당권을 해지·말소하고 경매·분양대금에서 전혀 회수하지 않음",
+     "다른 공사에서는 기성고 또는 완공 후 1년 이내에 공사대금을 회수",
+     "적어도 회수가 가능하였던 금액 범위 내"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "정당한 사유 없는 공사대금 회수지연은 회수 후 다시 가지급한 것과 같은 효과이므로, 회수가 가능하였던 금액 범위에서는 경제적 합리성 결여의 부당행위다. 원심이 근저당권 해지행위를 부당행위로 설시한 것은 부적절하나 회수가능 금액에 대해 2000. 1. 1.부터 인정이자를 익금산입한 결론은 정당(피고 상고 기각).",
+    "legal_rules": [
+     "특수관계자에 대한 공사대금 등의 회수를 정당한 사유 없이 지연시키는 것은 회수 후 다시 가지급한 것과 같은 효과가 있어 업무무관 가지급금에 해당한다",
+     "공사대금 회수지연이 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여되면 인정이자가 익금산입된다",
+     "회수지연의 부당성은 적어도 회수가 가능하였던 금액의 범위 내에서 인정된다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "회수가능성을 고려하지 않고 미회수 공사대금 전액과 대여금 전액을 업무무관 가지급금으로 본 것의 당부",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": "특수관계 시행사",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "시공사가 수주 과정에서 시행사에 이주비용 등을 대여했을 여지",
+     "시행사는 분양 외 수익사업이 없고 미분양으로 변제자력 부족"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "업무무관 가지급금(제28조) 쟁점. 대부업이 목적이 아니라는 이유만으로 대여가 업무무관이라 단정할 수 없고, 변제자력을 넘는 부분까지 정당한 사유 없이 회수지연했다고 보기 어렵다며 원고 패소 부분 파기환송(심리미진).",
+    "legal_rules": [
+     "업무무관 가지급금에는 대여금에 준하는 것과 적정 이자를 받는 가지급금도 포함되고, 업무관련성은 법인의 목적사업이나 영업 내용을 기준으로 객관적으로 판단한다"
+    ]
+   }
+  ],
+  "quote": "법인이 특수관계자로부터 지급받아야 할 공사대금 등의 회수를 정당한 사유 없이 지연시키는 것은 실질적으로 공사대금 등이 계약상의 의무이행기한 내에 전부 회수된 후 다시 가지급된 것과 같은 효과를 가져온다는 점에서 ... 그와 같은 공사대금 등의 회수지연이 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여되어 조세의 부담을 부당하게 감소시킨 것으로 인정되는 경우에는 ... 그에 대한 인정이자가 익금에 산입된다"
+ },
+ {
+  "case": "2007두26711",
+  "date": "2010-05-27",
+  "file": "대법원_2010-05-27_2007두26711.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조, 법인세법 시행령 제88조 제1항",
+   "tax_years": [
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "2-①",
+    "summary": "공익재단법인이 특수관계 회사에 거래보증금 100억 원을 지급한 것이 부당행위계산인지",
+    "transaction_type": "88-1-6 무상 제공 또는 88-1-9 기타 이익분여 (판결은 호를 특정하지 않음)",
+    "related_party": true,
+    "related_party_desc": "토익시험 독점권을 가진 특수관계 회사(와이비엠시사)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 10000000000,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "응시료는 미리 받으면서 시험자료 대가는 시행 후 60일 내 지급하여 미지급금 평균 잔액이 140억 원에 달해 담보 필요",
+     "상대방이 특수관계 없는 20여 개 거래처로부터도 평균 채권액의 60~150% 상당의 보증금 등 담보를 받음",
+     "다른 시험자료 공급대금도 사실상 담보"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "거래보증금 지급은 경제적 합리성이 없는 비정상적 거래라고 단정할 수 없어 부당행위계산 부인 대상이 아니라는 원심을 수긍하였다. 납세자는 비영리 공익재단법인이다. transaction_price는 보증금 액수.",
+    "legal_rules": [
+     "특수관계 없는 다른 거래처와도 같은 조건의 거래관행이 있으면 경제적 합리성이 인정될 수 있다"
+    ]
+   },
+   {
+    "id": "2-②",
+    "summary": "자기 건물 1층 공용부분에 예술품을 설치하여 특수관계 회사가 혜택을 누린 것이 부당행위계산인지",
+    "transaction_type": "88-1-9 기타 이익분여 (판결은 호를 특정하지 않음)",
+    "related_party": true,
+    "related_party_desc": "특수관계 회사(와이비엠에듀케이션, 1층 임차인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "원고가 건물 여러 층을 소유하여 사무실·시험 접수장소로 사용",
+     "설치 장소가 출입자 모두가 이용하는 엘리베이터 앞 공용부분",
+     "특수관계자가 감상 이익을 독점한다고 볼 수 없음",
+     "원고의 고객(응시신청인)도 다수 감상"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "예술품 설치는 특수관계자 사이의 경제적 합리성이 없는 비정상적 거래라고 단정하기 어렵다는 원심을 수긍하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "공익재단법인이 ... 특수관계자인 甲 회사와 ... 계약을 체결하고 거래보증금으로 100억 원을 지급한 행위와 위 공익재단법인이 자신이 입주하여 사용하고 있는 건물의 1층 공용부분에 예술품을 설치하여 또다른 특수관계자인 乙 회사에 혜택을 준 행위가, 특수관계자 사이의 경제적 합리성이 없는 비정상적인 거래라고 단정하기 어려워 부당행위계산 부인의 대상이 될 수 없다고 본 원심판단을 수긍한 사례."
+ },
+ {
+  "case": "2010두1484",
+  "date": "2010-05-27",
+  "file": "대법원_2010-05-27_2010두1484.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2009. 2. 4. 대통령령 제21302호로 개정되기 전의 것)",
+   "decree_promulgation_no": "21302",
+   "article_cited": "법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제3호, 구 조세특례제한법 제15조",
+   "tax_years": [],
+   "act_dates": [
+    "2005-09-07",
+    "2005-11-04"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "조특법 제15조 과세특례 한도(행사가액 5,000만 원)를 넘는 주식매입선택권 행사분은 제52조 요건 충족 여부를 묻지 않고 부인하는지",
+    "transaction_type": "88-1-3 저가양도(주식매수선택권)",
+    "related_party": true,
+    "related_party_desc": "임직원(종업원)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": "구 조세특례제한법 제15조: 2003. 12. 31.까지 부여된 주식매입선택권 행사 시 1인당 연간 행사가액 5,000만 원 한도에서 제52조 적용 배제. 한도 초과분은 원칙으로 돌아가 제52조 요건을 따져야 함",
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "조특법 제15조 후단은 특례 부분에 부인 규정을 적용하지 않는다는 소극적 명시일 뿐이므로, 한도 초과분은 제52조 요건 해당 여부를 따져 판단해야 한다는 원심을 지지했다.",
+    "legal_rules": [
+     "조특법상 비과세 특례 한도를 넘는 주식매입선택권 행사분이라도 자동으로 부인되는 것이 아니라 제52조 요건 해당 여부를 따져야 한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "부여 당시 시가보다 높은 행사가격으로 부여한 주식매수선택권이 저가양도인지와 판단 기준시기",
+    "transaction_type": "88-1-3 저가양도(주식매수선택권)",
+    "related_party": true,
+    "related_party_desc": "임직원(소외 1, 소외 2)",
+    "related_party_timing_note": null,
+    "market_price": 6238,
+    "transaction_price": 6300,
+    "market_price_method": "계약 체결 당시 구 증권거래법 시행령 제84조의9 제2항 방법으로 평가한 주당 시가(부여 시점 기준)",
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "부여 당시 행사가격(주당 6,300원)이 시가(6,238원)보다 높음",
+     "주가가 단기간 내 급격히 상승할 것이 명확히 예상되었다는 특별한 사정이 없음",
+     "정관 규정·등기, 주주총회 특별결의 등 관계 법령에 따른 절차를 거침"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "저가양도 여부는 행사 시기가 아니라 부여 시기를 기준으로 판단하며, 부여 당시 시가보다 높은 행사가격이면 특별한 사정이 없는 한 저가양도가 아니다. 원심은 이유를 다소 달리했으나 결론이 정당하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "시가란 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치이다",
+     "부당행위계산 해당 여부(시가)는 거래 당시를 기준으로 판단하며, 계약 체결 시기와 양도 시기가 다르면 대금을 확정짓는 거래 당시를 기준으로 한다",
+     "익금산입·소득처분할 금액은 특별한 사정이 없는 한 취득 시기를 기준으로 산정한다",
+     "주식매수선택권 부여의 저가양도 여부는 행사 시기가 아니라 부여 시기를 기준으로 판단한다",
+     "부여 당시 행사가격이 시가보다 높으면 미공개정보로 단기 주가상승이 예상되는 등 특별한 사정이 없는 한 저가양도가 아니다"
+    ]
+   }
+  ],
+  "quote": "‘시가’란 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치를 말하고, 그 판단은 거래 당시를 기준으로 하므로, 만약 거래계약 체결 시기와 양도 시기가 다르다면 그것이 부당행위계산에 해당하는지 여부는 그 대금을 확정짓는 거래 당시를 기준으로 판단하여야 하고, 다만 익금에 산입하여 소득처분할 금액은 특별한 사정이 없는 한 취득 시기를 기준으로 산정하여야 한다."
+ },
+ {
+  "case": "2008두15541",
+  "date": "2010-10-28",
+  "file": "대법원_2010-10-28_2008두15541.md",
+  "outcome": "일부 파기환송(원고 패소 부분), 피고 상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17457",
+   "article_cited": "법인세법 제52조, 구 시행령 제88조 제1항 제6호, 제9호",
+   "tax_years": [
+    "1999",
+    "2000",
+    "2001"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "완전 자본잠식 상태인 특수관계 자회사 발행 회사채(원리금 만기 일시상환)를 취득한 것이 업무무관 가지급금 및 부당행위(자금 대여)인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자) — 회사채 취득을 통한 자금대여",
+    "related_party": true,
+    "related_party_desc": "자회사(소외 3 주식회사), 원고가 모기업",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "의료기기 제조·판매 회사로서 회사채 취득을 정상적 수익사업으로 보기 어렵다",
+     "발행회사가 완전 자본잠식 상태로 원리금 회수가능성이 현저히 낮았다",
+     "제2 회사채 이자율이 당좌대월이자율보다 높았더라도 원리금 만기 일시상환 조건",
+     "특별한 이유 없이 양도·재취득을 반복하며 필요에 따라 대금을 주고받음",
+     "자회사 해외투자 유치를 위한 재무구조 개선 필요는 정당화 사유가 되지 못함"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "제1, 2 회사채 취득대금은 업무무관 가지급금이고, 제2 회사채 취득은 경제적 합리성이 없어 부당행위계산 부인 대상이라고 본 원심을 지지(원고 상고이유 제1점 배척).",
+    "legal_rules": [
+     "부당행위계산 부인은 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용되고, 그 판단은 거래행위의 여러 사정을 구체적으로 고려하되 비특수관계자 간 거래가격, 거래 당시의 특별한 사정 등도 고려한다",
+     "업무무관 가지급금에는 대여금에 준하는 것과 적정 이자를 받는 경우도 포함되고 업무관련성은 법인의 목적사업·영업내용을 기준으로 객관적으로 판단한다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "해외 자회사들에 D/A 조건 수출 후 원고가 대신 지급한 D/A 연장이자·연체수수료를 장기간 회수하지 않은 것이 부당행위(제6호에 준하는 행위로서 제9호)인지",
+    "transaction_type": "88-1-9 기타 이익분여 (제6호에 준하는 행위 — 채권 회수지연)",
+    "related_party": true,
+    "related_party_desc": "해외 자회사들(Medison America 등)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "해외 자회사들이 대부분 자본잠식 상태로 변제자력이 충분하지 않았다",
+     "특수관계 없는 거래처와 재무구조가 악화된 국내 자회사에도 동일하게 지급기한을 연장해 주었다",
+     "당초부터 변제자력이 불충분했는지, D/A 거래를 계속해야 할 특별한 사정이 있었는지, 회수지연 채권 비율 등을 심리해야 한다"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "파기환송(심리미진). 원심은 장기간 회수지연만으로 부당행위 및 업무무관 가지급금이라고 보았으나, 대법원은 정당한 사유나 경제적 합리성 유무를 심리하지 않았다며 파기. 최종 결론은 유보되어 있어 'not_applies'는 원심 판단 배척 방향을 표시한 것임.",
+    "legal_rules": [
+     "특수관계자로부터 받을 채권의 회수를 정당한 사유 없이 지연시키면 미회수 채권 상당액은 업무무관 가지급금에 해당한다",
+     "채권 회수지연이 경제적 합리성이 결여되어 조세부담을 부당히 감소시킨 경우 제88조 제1항 제6호에 준하는 행위로서 제9호에 의해 인정이자가 익금산입된다",
+     "장기간 회수지연이라는 사정만으로 부당행위라고 할 수 없고 정당한 사유·경제적 합리성 유무를 심리해야 한다"
+    ]
+   }
+  ],
+  "quote": "그와 같은 채권의 회수지연이 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여되어 조세의 부담을 부당하게 감소시킨 것으로 인정되는 경우에는 법인세법 제52조, 구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것) 제88조 제1항 제6호에 준하는 행위로서 같은 항 제9호의 규정에 의한 부당행위계산부인에 의하여 그에 대한 인정이자가 익금에 산입된다."
+ },
+ {
+  "case": "2008두8994",
+  "date": "2010-11-11",
+  "file": "대법원_2010-11-11_2008두8994.md",
+  "outcome": "상고기각(쌍방)",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2006. 2. 9. 대통령령 제19328호로 개정되기 전의 것)",
+   "decree_promulgation_no": "19328",
+   "article_cited": "법인세법 제52조 (제4항), 구 시행령 제88조 제1항 제8호 (나)목",
+   "tax_years": [],
+   "act_dates": [
+    "1999-12-01"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 법인(소외 1)의 신주를 액면가 5,000원에 인수한 것이 고가인수인지(시가)와 경제적 합리성(원고 상고)",
+    "transaction_type": "88-1-1 고가매입(신주 고가인수)",
+    "related_party": true,
+    "related_party_desc": "특수관계 법인",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "협회중개시장 구주 거래가격(1주당 3,000원대). 유상증자 발행가액으로 결정된 액면가는 특별한 사정 없는 한 시가로 보기 어렵다. 제3자(와꼬증권)가 같은 가격에 인수했다고 달리 볼 것 아님",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "구주 거래가액이 1주당 인수가액의 60% 정도에 불과",
+     "신주의 가치가 시장가격을 상회할 특별한 사정 없음",
+     "시장가격보다 높게 대량 인수해야 할 필연적 사정 없음",
+     "인수 후 사정변경으로 처분이익을 얻었더라도 마찬가지"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "인수가액을 시가로 볼 수 없고, 경제적 합리성은 거래 당시 기준으로 판단하므로 사후 처분이익이 있어도 경제적 합리성 결여라는 원심을 지지하여 원고 상고 기각.",
+    "legal_rules": [
+     "시가란 일반적이고 정상적인 거래에 의하여 형성된 객관적 교환가치를 말한다",
+     "유상증자 시 발행가액으로 결정된 액면가액은 특별한 사정이 없는 한 시가로 보기 어렵다",
+     "경제적 합리성 유무는 거래 당시를 기준으로 판단한다(사후 사정변경에 따른 이득은 고려하지 않는다)"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "1주당 평가액이 증자 전후 모두 음수인 특수관계자(소외 2)의 실권주를 1주당 5,000원에 고가인수한 것이 실권주주에 대한 이익분여인지(피고 상고)",
+    "transaction_type": "88-1-8 자본거래 (구 시행령 제88조 제1항 제8호 (나)목, 실권주 고가인수)",
+    "related_party": true,
+    "related_party_desc": "실권주주와 특수관계에 있는 주주",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 5000,
+    "market_price_method": "1주당 평가액 증자 전 (-)14,128원, 증자 후 (-)12,813원",
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "실권주주 보유 주식의 1주당 가액이 증자 전후 모두 음수"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "실권주 876,878주를 1주당 5,000원에 인수했으나 주식가액이 증자 전후 모두 음수여서 가액 상승이 없으므로 실권주주에게 분여한 이익이 없다는 원심을 지지하여 피고 상고 기각. 채권자에 대한 이익분여는 별론.",
+    "legal_rules": [
+     "실권주주에게 이익을 분여한 경우란 신주 고가인수로 실권주주 보유 주식의 1주당 가액이 상승하는 것을 의미한다",
+     "증자 전후 1주당 가액이 모두 음수이고 그 절대치만 감소했다면 주식가액 상승이 없어 부당행위계산 부인 대상이 아니다"
+    ]
+   }
+  ],
+  "quote": "신주의 고가인수가 있더라도 이를 전후하여 실권주주가 보유하고 있던 주식의 1주당 가액이 모두 음수로 평가되고 단지 그 음수의 절대치가 감소한 것에 불과하다면 그 주식의 가액은 없다고 보아야 하므로 그 주식의 가액이 상승하였다고 할 수 없고, 따라서 ... 적어도 실권주주가 이익을 분여받았다고 할 수는 없으므로 위 규정에 의한 부당행위계산부인의 대상이 될 수 없다."
+ },
+ {
+  "case": "2008두12320",
+  "date": "2011-01-27",
+  "file": "대법원_2011-01-27_2008두12320.md",
+  "outcome": "상고기각(원고·피고 상고 모두 기각)",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2002. 12. 30. 대통령령 제17826호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17826",
+   "article_cited": "법인세법 제15조 제2항 제1호, 제52조 제2항·제4항, 구 법인세법 시행령 제89조 제2항 제2호",
+   "tax_years": [
+    "2002"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1-다",
+    "summary": "특수관계 개인으로부터 자기주식(비상장)을 매입한 것이 시가 미달 매입인지(순손익가치 평가 가부)",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": "특수관계자인 개인(소외인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "시가 불분명 비상장주식은 상증법 제63조 준용(구 시행령 제89조 제2항 제2호). 주된 사업을 100% 자회사에 양도했더라도 수익이 원고에 귀속되므로 순손익가치로 평가 가능",
+    "market_price_proven": true,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "쟁점은 법인세법 제15조 제2항 제1호(특수관계 개인으로부터 유가증권 저가매입 시 차액 익금산입)이고, 제52조는 시가 정의(제2항)를 빌려온 것이다. 순손익가치로 평가한 가액과 매입가액의 차액을 익금산입한 처분이 적법하다는 원심을 수긍하였다. 그 외 접대비·선급비용 쟁점은 부당행위와 무관하여 제외. 판결요지 섹션이 없어 quote는 판시사항에서 인용.",
+    "legal_rules": [
+     "법인세법 제15조 제2항 제1호의 시가는 제52조 제2항의 시가에 의하고, 시가 불분명 비상장주식은 상증법 제63조를 준용하여 평가한다",
+     "주된 사업을 100% 자회사에 양도하여 계속하지 않더라도 그 수익이 귀속된다면 순손익가치에 의한 평가가 허용된다"
+    ]
+   }
+  ],
+  "quote": "甲 주식회사가 특수관계자 乙에게서 자기주식을 양수하기 전에 100% 주식을 출자한 자회사 丙에 주된 사업인 다단계판매 및 방문판매사업을 양도하여 그 사업을 계속하지 않게 되었는데, 이후 과세관청이 비상장주식인 위 자기주식을 순손익가치에 의하여 평가한 결과를 기준으로 甲 회사가 이를 저가로 매입한 것으로 보고 그 평가액과 매입가액의 차액을 익금산입하여 법인세 부과처분을 한 사안에서, 위 처분은 적법하다고 본 원심판단을 수긍한 사례"
+ },
+ {
+  "case": "2008두9577",
+  "date": "2011-03-24",
+  "file": "대법원_2011-03-24_2008두9577.md",
+  "outcome": "상고기각(원·피고 쌍방)",
+  "law_version": {
+   "explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831",
+   "decree_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17457",
+   "article_cited": "구 법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제1호, 제89조 제2항 제2호",
+   "tax_years": [
+    "1999"
+   ],
+   "act_dates": [
+    "1999-07-08"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1-가",
+    "summary": "특수관계자로부터 합작 대상 자회사(LG LCD) 비상장주식을 1주당 56,300원에 매수한 것이 고가매입 부당행위계산인지",
+    "transaction_type": "88-1-1 고가매입",
+    "related_party": true,
+    "related_party_desc": "법인세법상 특수관계자인 개인(소외 1, 2)",
+    "related_party_timing_note": null,
+    "market_price": 45100,
+    "transaction_price": 56300,
+    "market_price_method": "거래가액은 시가 아님(16억 달러 중 6.3억 달러는 유상증자대금, 당일보다 높은 환율 적용). 시가는 1주당 기준",
+    "market_price_proven": true,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "거래가액이 객관적 기업가치를 적정하게 반영하지 못함(유상증자대금 6.3억 달러까지 기업가치 대가로 계산)",
+     "거래 당일보다 높은 환율 적용",
+     "특수관계자들이 협약 체결과 거래에 주도적 영향력을 행사할 수 있는 위치에 있었음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "거래가액(총 98억 5,250만 원, 1주당 56,300원)은 시가가 아니고 경제적 합리성이 결여된 비정상적 행위로서 부당행위계산 부인 대상이라는 원심을 지지하고 원고 상고를 기각했다.",
+    "legal_rules": [
+     "비상장주식 교환가격 산정 근거가 되는 '정상거래'에는 당해 주식 매매계약뿐 아니라 기업지분 취득을 주목적으로 하는 계약도 포함된다"
+    ]
+   },
+   {
+    "id": "1-나",
+    "summary": "고가매입 주식의 시가를 상증법 보충적 평가로 할지, 비특수관계 합작계약상 구매가격에서 도출한 기업가치로 할지",
+    "transaction_type": "88-1-1 고가매입",
+    "related_party": true,
+    "related_party_desc": "법인세법상 특수관계자인 개인(소외 1, 2)",
+    "related_party_timing_note": null,
+    "market_price": 45100,
+    "transaction_price": 56300,
+    "market_price_method": "특수관계 없는 자(필립스) 사이 합작계약의 구매가격 16억 달러를 기초로 산정한 기업가치 27.7억 달러 × 환율 1,180.50원 ÷ 7,250만 주(1주당 45,100원). 과세관청의 상증법 보충적 평가(1주당 10,734원)는 잘못",
+    "market_price_proven": true,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "비특수관계자 간 정상거래인 합작계약이 객관적 기업가치를 반영하므로 이를 기초로 시가를 산정해야 하며, 시행령 제89조 제2항 제2호의 보충적 평가에 의한 피고의 시가 평가는 잘못이라는 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "비특수관계자 사이의 정상거래(합작계약)에서 객관적 기업가치를 도출할 수 있으면 이를 기초로 시가를 산정하고 상증법 보충적 평가방법에 의하지 않는다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고가매입 차액의 소득처분(상여·배당 vs 기타사외유출)과 소득금액변동통지의 적법성",
+    "transaction_type": null,
+    "related_party": true,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "익금산입액은 특수관계자에게 분여된 소득이므로 상여 또는 배당으로 처분한 것이 조세법률주의·소급과세금지원칙에 위배되지 않는다는 원심을 지지했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "甲 회사가 丁 등에게서 양수한 주식 거래가액이 丙 회사의 객관적인 기업가치를 적정하게 반영한다고 볼 수 없어 이를 주식 시가로 볼 수 없고, 丁 등이 위 협약 체결과 丙 회사가 자신들의 주식을 매수하는 데 주도적인 영향력을 행사할 수 있는 위치에 있었던 점 등을 보면, 위 주식 매수는 경제적 합리성이 결여된 비정상적인 행위로서 구 법인세법 제52조에서 정한 부당행위계산 부인 대상에 해당한다고 본 원심판단을 수긍한 사례 (판시사항)"
+ },
+ {
+  "case": "2008두150",
+  "date": "2011-07-21",
+  "file": "대법원_2011-07-21_2008두150.md",
+  "outcome": "파기환송(전원합의체, 반대의견 4인)",
+  "law_version": {
+   "explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423",
+   "decree_explicit": "구 법인세법 시행령(2002. 12. 30. 대통령령 제17826호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17826",
+   "article_cited": "구 법인세법 제52조 제1항, 구 시행령 제87조 제1항 제4호",
+   "tax_years": [
+    "1999",
+    "2000",
+    "2001"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "납세의무자 법인의 48.57% 주주가 20%를 보유한 거래상대방 법인이 시행령 제87조 제1항 제4호의 특수관계자인지(특수관계 판단 기준 방향: 일방 기준 vs 쌍방관계)",
+    "transaction_type": "88-1-3 저가양도(주식) 및 88-1-6 무상·저리 대여 — 특수관계 요건 판단",
+    "related_party": false,
+    "related_party_desc": "거래상대방 한독건설: 원고의 주주(소외인, 원고 주식 48.57% 보유)가 20%만 출자한 법인",
+    "related_party_timing_note": "1999~2001 사업연도 기간 동안의 지분 보유를 기준으로 판단",
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "다수의견: 특수관계자는 납세의무자인 법인을 기준으로 시행령 제87조 제1항 각호의 관계에 있는 자만 해당하고, 거래상대방을 기준으로 납세의무자가 각호에 해당하는 경우는 포함되지 않음(88누7248 등 변경). 제4호는 납세의무자의 주주가 30% 이상 출자한 다른 법인만 해당하므로 한독건설은 특수관계자가 아니며, 이를 전제로 한 원심(부당행위·업무무관가지급금 적법)을 파기환송. 반대의견(4인)은 쌍방관계설.",
+    "legal_rules": [
+     "특수관계자는 문언상 납세의무자인 법인을 기준으로 시행령 제87조 제1항 각호의 관계에 있는 자만 해당한다",
+     "거래상대방을 기준으로 납세의무자인 법인이 각호에 해당하는 경우 거래상대방을 특수관계자로 보는 것은 문언에 반하여 허용되지 않는다",
+     "특수관계자 범위를 확장해석·유추해석으로 넓힐 수 없다",
+     "시행령 제87조 제1항 제4호는 납세의무자 법인의 주주가 발행주식총수의 30% 이상을 출자한 다른 법인만을 말한다"
+    ]
+   }
+  ],
+  "quote": "문언상 납세의무자인 법인을 기준으로 하여 그와 각호 1의 관계에 있는 자만이 특수관계자에 해당한다고 보아야 한다. 이와 달리 납세의무자인 법인과 거래를 한 상대방을 기준으로 납세의무자인 법인이 각호 1의 관계에 있는 경우에 위 거래상대방이 특수관계자에 해당한다고 보는 것은 위 시행령 조항의 문언에 반하여 허용될 수 없다."
+ },
+ {
+  "case": "2011두29779",
+  "date": "2012-03-29",
+  "file": "대법원_2012-03-29_2011두29779.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2006. 2. 9. 대통령령 제19328호로 개정되기 전의 것)",
+   "decree_promulgation_no": "19328",
+   "article_cited": "구 법인세법 시행령 제11조 제9호, 제88조 제1항 제8호 (나)목",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "제3자 배정 방식(상법 제418조 제2항)으로 신주를 저가 인수한 법인이 특수관계 기존 주주들로부터 분여받은 이익이 시행령 제11조 제9호(제88조 제1항 제8호 자본거래로 분여받은 이익) 익금에 해당하는지",
+    "transaction_type": "88-1-8 자본거래 (제8호 (나)목, 제3자 직접배정은 해당 없음)",
+    "related_party": true,
+    "related_party_desc": "신주 발행법인의 기존 주주들(특수관계)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "이익을 분여받은 쪽(원고)의 익금(시행령 제11조 제9호) 쟁점이다. 제88조 제1항 제8호 (나)목은 신주인수권 포기(실권) 경우만 규정하고 제3자 직접배정은 규정하지 않으므로 분여받은 이익이 있어도 익금이 아니라는 원심을 지지했다. 88-1-8(나) 적용범위 판단으로는 '해당 없음'에 가깝다.",
+    "legal_rules": [
+     "시행령 제88조 제1항 제8호 (나)목은 신주인수권 포기·실권주 고가인수를 규정할 뿐 상법 제418조 제2항에 따른 제3자 직접배정 신주 인수는 포함하지 않는다"
+    ]
+   }
+  ],
+  "quote": "시행령 제11조 제9호에서 인용하고 있는 시행령 제88조 제1항 제8호는 (나)목에서 ‘법인의 증자에 있어서 신주를 배정받을 수 있는 권리의 전부 또는 일부를 포기하는 경우’만을 규정하고 있을 뿐 ‘상법 제418조 제2항에 의하여 당해 법인의 주주가 아닌 자가 당해 법인으로부터 신주를 직접 배정받는 경우’에 관하여는 규정하고 있지 않으므로"
+ },
+ {
+  "case": "2010두19294",
+  "date": "2012-11-29",
+  "file": "대법원_2012-11-29_2010두19294.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423",
+   "decree_explicit": "구 법인세법 시행령(2006. 2. 9. 대통령령 19328호로 개정되기 전의 것)",
+   "decree_promulgation_no": "19328",
+   "article_cited": "구 법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제6호",
+   "tax_years": [
+    "2001",
+    "2002",
+    "2003",
+    "2004"
+   ],
+   "act_dates": [
+    "2001-06-07"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1-(2)",
+    "summary": "특수관계 법인이 발행한 교환사채를 당좌대출이자율보다 낮은 연 8%로 인수한 것이 저율대여 부당행위인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자)",
+    "related_party": true,
+    "related_party_desc": "같은 그룹에서 분리된 특수관계 법인(대성산업)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 54000000000,
+    "market_price_method": "국세청장 고시 당좌대출이자율(2001년 11%, 2002년 이후 9%)과 비교만으로 부족; 동일 신용등급(A) 사채 공시수익률 7.73% 등 비특수관계자 간 거래가격 고려",
+    "market_price_proven": false,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "교환사채는 교환청구권이 있어 보통 사채보다 이자율이 낮은 것이 일반적",
+     "동일 신용등급 기업 사채의 공시수익률 7.73%로 8%와 차이가 크지 않음",
+     "이자율은 이해가 상반된 양측의 협의로 정해짐",
+     "매각 과정에서 교환청구권 가치를 일부 실현(취득가 초과 매각)"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "원심은 당좌대출이자율보다 낮은 연 8%로 인수한 것을 저율대여 부당행위로 보았으나, 대법원은 경제적 합리성을 결여한 비정상적 저율대여로 단정하기 어렵다며 파기환송하였다(파기환송). 같은 거래가 업무무관 가지급금에 해당한다는 원심 판단은 유지되었다. transaction_price는 교환사채 액면가액.",
+    "legal_rules": [
+     "부당행위계산 부인은 경제인의 입장에서 볼 때 부자연스럽고 불합리한 행위계산으로 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용된다",
+     "경제적 합리성 판단 시 비특수관계자 간의 거래가격, 거래 당시의 특별한 사정 등도 고려하여야 한다",
+     "국세청장 고시 당좌대출이자율보다 낮은 이자율이라는 사정만으로 저율대여 부당행위로 단정할 수 없다"
+    ]
+   }
+  ],
+  "quote": "甲 회사가 국세청장 고시 당좌대출이자율보다 낮은 이자율로 교환사채를 인수하였다고 하여 이를 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 비정상적인 자금의 저율대여로서 부당행위계산 부인대상에 해당한다고 단정하기 어렵다"
+ },
+ {
+  "case": "2012두27091",
+  "date": "2013-05-09",
+  "file": "대법원_2013-05-09_2012두27091.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423",
+   "decree_explicit": "구 법인세법 시행령(2010. 12. 30. 대통령령 제22577호로 개정되기 전의 것)",
+   "decree_promulgation_no": "22577",
+   "article_cited": "구 법인세법 제52조 제1항, 제28조 제1항 제4호 (나)목, 구 법인세법 시행령 제88조 제1항 제6호, 제89조 제3항, 제53조 제1항",
+   "tax_years": [
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009"
+   ],
+   "act_dates": [
+    "2004-05-31",
+    "2006-04-14",
+    "2008-02-21",
+    "2008-04-30"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 주주로부터 자기주식을 분할 매입하고 지급한 주식대금이 (자기주식 취득 무효를 전제로) 업무무관 가지급금으로서 지급이자 손금불산입·인정이자 익금산입 대상인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자)",
+    "related_party": true,
+    "related_party_desc": "2대주주이자 이사(소외 1)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 1000005872,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "파기환송(심리미진). 원심은 소각 목적이 없어 자기주식 취득이 무효이고 주식대금이 업무무관 가지급금이라 보았으나, 대법원은 출자금 환급을 위한 감자 목적 매매로 볼 여지가 있고 분할 매입 후 뒤늦게 소각한 사정만으로 소각 목적이 없다고 볼 수 없다며 거래 경위 등을 더 심리하라고 했다.",
+    "legal_rules": [
+     "주식 매도가 자산거래(양도)인지 자본거래(소각·자본환급)인지는 계약서 내용·형식과 당사자 의사, 계약체결 경위, 대금 결정방법, 거래 경과 등 거래 전체과정을 실질적으로 파악하여 판단한다"
+    ]
+   }
+  ],
+  "quote": "주식의 매도가 자산거래인 주식의 양도에 해당하는가 또는 자본거래인 주식의 소각 내지 자본의 환급에 해당하는가는 법률행위 해석의 문제로서 그 거래의 내용과 당사자의 의사를 기초로 하여 판단하여야 할 것이지만, 실질과세의 원칙상 당해 계약서의 내용이나 형식과 아울러 당사자의 의사와 계약체결의 경위, 대금의 결정방법, 거래의 경과 등 거래의 전체과정을 실질적으로 파악하여 판단하여야 한다."
+ },
+ {
+  "case": "2011두29250",
+  "date": "2013-06-14",
+  "file": "대법원_2013-06-14_2011두29250.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423",
+   "decree_explicit": "구 법인세법 시행령(2000. 12. 29. 대통령령 제17033호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17033",
+   "article_cited": "구 법인세법 제15조, 제41조 제1항 제3호, 구 시행령 제72조 제1항 제5호 (시가 개념은 제52조 제2항, 시행령 제89조 제2항 준용)",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사업부를 양도하고 주식을 취득한 교환거래에서 익금산입할 양도금액(=취득 주식의 취득 당시 시가)의 산정과 시가 증명책임",
+    "transaction_type": null,
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "구 시행령 제72조 제1항 제5호의 '시가'는 법 제52조의 시가: 원칙적으로 건전한 사회통념 및 상관행과 특수관계자 아닌 자 간 정상적 거래가격(제52조 제2항), 불분명하면 시행령 제89조 제2항에 따라 상증법 보충적 평가방법. 양도 사업부의 장부가액은 시가로 볼 수 없음",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "교환 취득 주식의 시가에 관해 과세관청이 증명하지 못했으므로 처분손실 2,601,856,391원의 손금산입 부인 부분은 위법하다고 본 원심을 지지. 원심이 보충적 평가방법 적용 불가라고 한 부분은 잘못이나 피고가 그런 처분사유를 주장한 적이 없어 판결에 영향 없음. 부당행위계산 부인 자체가 아니라 제52조의 시가 개념을 차용한 사안.",
+    "legal_rules": [
+     "자산 교환으로 익금산입할 양도금액은 특별한 사정이 없는 한 교환으로 취득한 자산의 취득 당시 시가로 산정한다",
+     "구 시행령 제72조 제1항 제5호의 시가는 법 제52조의 시가를 의미한다",
+     "시가는 원칙적으로 특수관계자 아닌 자 간 정상적 거래가격이고, 불분명하면 상증법 보충적 평가방법에 의한다",
+     "시가에 대한 증명책임은 과세관청에 있다"
+    ]
+   }
+  ],
+  "quote": "구 법인세법 시행령 제72조 제1항 제5호에서 말하는 ‘시가’ 역시 구 법인세법 제52조의 규정에 의한 시가를 의미한다고 봄이 타당하므로, 원칙적으로는 구 법인세법 제52조 제2항의 규정에 따라 ‘건전한 사회통념 및 상관행과 특수관계자가 아닌 자 간의 정상적인 거래에서 적용되거나 적용될 것으로 판단되는 가격’에 의하여야 하고 … 이 경우 시가에 대한 증명책임은 과세관청인 피고에게 있다. (판결요지 없음, 본문 인용)"
+ },
+ {
+  "case": "2013두10335",
+  "date": "2013-09-27",
+  "file": "대법원_2013-09-27_2013두10335.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조, 법인세법 시행령 제88조 제1항",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계자(옥시)로부터 사업부문을 양수하면서 투자유가증권·부실 매출채권을 고가양수했는지: 포괄양수 시 판단 단위와 시가 증명책임",
+    "transaction_type": "88-1-1 고가매입",
+    "related_party": true,
+    "related_party_desc": "특수관계 법인(판결문에 관계 상세 불기재)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "포괄양수 시 개별 자산이 아니라 전체 거래가격과 전체 시가를 비교. 사업부문 전체 시가 입증 부족",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "사업부문 전체를 포괄적으로 양수한 것이 아니라는 사실의 증명 부족"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "개별 자산(투자유가증권, 부실 매출채권)만 따로 떼어 고가양수를 판단할 수 없고, 사업부문 전체의 시가에 대한 피고 입증도 부족하므로 처분이 위법하다는 원심을 지지(경정청구 거부처분 취소).",
+    "legal_rules": [
+     "부당행위계산 부인은 경제인의 관점에서 부자연스럽고 불합리한 행위·계산으로 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용된다",
+     "여러 자산을 포괄적으로 양수한 경우 원칙적으로 전체 거래가격과 시가를 비교하여 포괄적 거래 전체로서 고가양수 여부를 판단한다",
+     "부당행위계산 부인의 적용기준이 되는 시가에 대한 주장·증명책임은 과세관청에 있다"
+    ]
+   }
+  ],
+  "quote": "여러 자산을 포괄적으로 양수한 것으로 인정되는 경우에는 원칙적으로 개개의 자산별로 그 거래가격과 시가를 비교하여 고가양수 등에 해당하는지를 판단할 것이 아니라, 그 자산들의 전체 거래가격과 시가를 비교하여 포괄적 거래 전체로서 고가양수 등에 해당하는지 판단하여야 한다. 그리고 부당행위계산 부인의 적용 기준이 되는 ‘시가’에 대한 주장·증명책임은 과세관청에 있다."
+ },
+ {
+  "case": "2010두4599",
+  "date": "2013-10-31",
+  "file": "대법원_2013-10-31_2010두4599.md",
+  "outcome": "상고기각(원고·피고 상고 모두 기각)",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2005. 2. 19. 대통령령 제18706호로 개정되기 전의 것)",
+   "decree_promulgation_no": "18706",
+   "article_cited": "구 법인세법 시행령 제88조 제1항 제9호",
+   "tax_years": [
+    "1999",
+    "2000"
+   ],
+   "act_dates": [
+    "1999-11-17"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "2-가",
+    "summary": "소멸시효가 완성된 특수관계자 채권의 회수지연에 대해 인정이자 익금산입을 계속할 수 있는지",
+    "transaction_type": "88-1-9 기타 이익분여 (채권 회수지연 = 무상 금전대부에 준함)",
+    "related_party": true,
+    "related_party_desc": "특수관계 회사(소외 2 회사) 및 특수관계 학교법인(소외 1 학교법인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "공사대금채권들이 1993~1998년 말경 소멸시효 완성",
+     "소멸시효 중단 조치를 취하지 않음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "특수관계자 채권의 회수지연은 경제적 합리성이 결여되면 무상 금전대부에 준하여 제9호에 해당하지만, 채권 보유가 전제이므로 소멸시효가 완성된 뒤인 1999 사업연도부터는 인정이자를 익금산입할 수 없다는 원심을 유지하고 피고 상고를 기각하였다. 판결요지 섹션이 없어 quote는 본문에서 인용.",
+    "legal_rules": [
+     "특수관계자에 대한 채권의 회수지연이 경제적 합리성이 결여되어 조세 부담을 부당하게 감소시킨 경우 무상 금전대부에 준하여 제88조 제1항 제9호에 해당하고 인정이자를 익금산입할 수 있다",
+     "이는 법인이 채권을 보유하고 있음을 전제로 하므로, 소멸시효 중단 조치 없이 소멸시효가 완성되면 그 후로는 인정이자 익금산입을 계속할 수 없다"
+    ]
+   },
+   {
+    "id": "1-라",
+    "summary": "특수관계 학교법인에 연구개발비 명목으로 지급한 1억 원이 기부금인지 대여금인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자)",
+    "related_party": true,
+    "related_party_desc": "특수관계 학교법인(소외 1 학교법인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": 100000000,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [
+     "연구 실적이 없고 연구개발비로 사용되지 않음",
+     "거액 공사대금채권을 회수하지 않고 소멸시효를 도과시킨 전력"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "지급액은 조특법상 손금산입 기부금이 아니라 특수관계자에 대한 대여금이라는 원심을 수긍하여, 이를 대여금으로 보아 1999·2000 사업연도 인정이자를 익금산입한 처분을 유지하였다. 쟁점의 중심은 거래의 성격(기부금 해당 여부) 판단이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2-다",
+    "summary": "특수관계자에게 양도한 임대사업자 비상장주식 평가 시 임대주택 토지가액 산정기준",
+    "transaction_type": "88-1-3 저가양도",
+    "related_party": true,
+    "related_party_desc": "특수관계자(☆☆☆)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "하나의 거래단위인 공동주택은 일괄 평가가액이 없으면 토지·건물 분리 평가 가능. 다만 임대주택법상 매각가격 산정기준(택지비 상한)이 있으므로 그보다 높은 개별공시지가로 토지가액을 산정할 수 없음",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "1999년 11월 주식 양도에 관하여, 개별공시지가로 임대주택 토지가액을 산정할 수 없다는 원심을 유지하였다(시가 평가 방법 쟁점). 원심은 주식 과다평가 주장을 받아들여 평가차액 515,212,500원 관련 부분을 익금에서 제외하였다.",
+    "legal_rules": [
+     "법령상 매각가격 상한이 정해진 자산은 그 상한보다 높은 기준으로 평가할 수 없다"
+    ]
+   }
+  ],
+  "quote": "특수관계자에 대한 채권의 회수지연이 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여되어 조세의 부담을 부당하게 감소시킨 것으로 인정되는 경우에는 무상의 금전대부에 준하는 것으로서 ... 제88조 제1항 제9호에 해당하여 그에 대한 인정이자를 익금산입할 수 있지만, ... 소멸시효가 완성된 경우에는 더 이상 그 채권의 보유를 전제로 하는 인정이자 익금산입은 계속할 수 없다"
+ },
+ {
+  "case": "2013두12645",
+  "date": "2013-11-28",
+  "file": "대법원_2013-11-28_2013두12645.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423",
+   "decree_explicit": "구 법인세법 시행령(2009. 2. 4. 대통령령 제21302호로 개정되기 전의 것)",
+   "decree_promulgation_no": "21302",
+   "article_cited": "구 법인세법 제52조, 제28조 제1항 제4호 (나)목, 구 법인세법 시행령 제88조 제1항 제6호",
+   "tax_years": [
+    "2005",
+    "2006",
+    "2007",
+    "2008"
+   ],
+   "act_dates": [
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008"
+   ]
+  },
+  "taxpayer_kind": "기타(비영리내국법인)",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "2",
+    "summary": "비영리법인(수협중앙회)이 고유목적사업을 위해 수익사업 차입금을 소속 조합에 무이자로 대여한 것에 부당행위계산(인정이자)·업무무관 가지급금 규정을 적용할 수 있는지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자)",
+    "related_party": null,
+    "related_party_desc": "소속 회원조합(강진군수산업협동조합 등 44개 조합)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": "비영리법인의 고유목적사업을 위한 거래는 수익사업에 관한 거래가 아니므로 제52조와 제28조 제1항 제4호 (나)목이 적용되지 않음",
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "현금자동인출기 코너 설치비 37억 원 무이자 대여는 법령·정관상 고유목적사업(정보망 구축사업)을 위한 것이므로 부당행위계산부인과 업무무관 가지급금 규정을 적용할 수 없다. 수익사업 손익으로 보아 처분을 적법하다고 한 원심을 파기환송했다.",
+    "legal_rules": [
+     "부당행위계산부인은 법인이 특수관계자와의 거래에서 정상적 경제인의 합리적 방법에 의하지 않고 부당한 거래형태를 빙자·남용해 조세부담을 부당하게 회피·경감한 경우 객관적이고 타당한 소득을 의제하는 제도이다",
+     "비영리법인의 경우 제52조 부당행위계산부인은 법인세 납세의무가 있는 수익사업에 관한 거래에 대해서만 적용된다",
+     "비영리법인이 고유목적사업에 사용하기 위해 수익사업 차입금을 특수관계자에게 무상 대여한 경우 부당행위계산부인을 적용할 수 없다"
+    ]
+   },
+   {
+    "id": "1",
+    "summary": "과소신고가산세 산정 시 손금추인된 신계약비를 '과세표준이 되지 아니하는 금액'으로 볼지",
+    "transaction_type": null,
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "부당행위와 무관한 가산세 쟁점으로 원심 판단은 정당하나, 법인세 부분 파기로 가산세에도 영향이 있어 전체를 파기했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "법인세법 제52조의 부당행위계산부인이나 법인세법 제28조 제1항 제4호 (나)목의 업무무관 가지급금의 손금불산입 관련 규정은 비영리법인의 경우 법인세의 납세의무가 있는 수익사업에 관한 거래에 대하여만 적용되고, 비영리법인이 고유목적사업에 사용하기 위하여 수익사업에 속하는 차입금을 특수관계자에게 무상으로 대여한 경우에는 그것을 수익사업에 관한 거래로 보기 어려우므로 이에 대하여는 부당행위계산부인이나 업무무관 가지급금의 손금불산입 관련 규정을 적용할 수 없다."
+ },
+ {
+  "case": "2011두18120",
+  "date": "2013-12-26",
+  "file": "대법원_2013-12-26_2011두18120.md",
+  "outcome": "일부 파기환송(원고 패소 부분 중 2000~2004 사업연도 법인세 부과처분 부분), 원고의 나머지 상고 및 피고들 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423",
+   "decree_explicit": "구 법인세법 시행령(2011. 6. 3. 대통령령 제22951호로 개정되기 전의 것)",
+   "decree_promulgation_no": "22951",
+   "article_cited": "구 법인세법 제52조 제1항, 구 시행령 제87조 제1항 제1호 (접대비 한도 규정인 법 제25조 제1항 제2호 단서 적용 전제)",
+   "tax_years": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005"
+   ],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "납세의무자 법인이 거래상대방(유동화전문회사들)의 경영에 사실상 영향력을 행사하는 경우 거래상대방이 시행령 제87조 제1항 제1호의 특수관계자인지(특수관계자 접대비 한도 적용 전제)",
+    "transaction_type": null,
+    "related_party": false,
+    "related_party_desc": "원고가 경영에 사실상 영향력을 행사하는 유동화전문회사들 — 방향이 반대이므로 제1호 특수관계자 아님",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "특수관계자는 납세의무자 법인을 기준으로 판단(2008두150 전원합의체 인용). 납세의무자의 경영에 사실상 영향력을 행사하는 자는 제1호 특수관계자이나, 반대로 납세의무자가 상대방 경영에 영향력을 행사하는 경우 상대방은 특수관계자가 아님. 이를 전제로 특수관계자 접대비 한도 규정을 적용한 원심을 파기. 부당행위계산 부인 자체가 아닌 접대비 손금불산입 쟁점이나 제52조 제1항의 특수관계자 범위에 관한 판시.",
+    "legal_rules": [
+     "특수관계자는 문언상 납세의무자인 법인을 기준으로 시행령 제87조 제1항 각 호의 관계에 있는 자만 해당한다",
+     "납세의무자인 법인이 거래상대방의 경영에 사실상 영향력을 행사하는 경우 그 거래상대방은 시행령 제87조 제1항 제1호의 특수관계자가 아니다"
+    ]
+   }
+  ],
+  "quote": "납세의무자인 법인의 경영에 대하여 사실상 영향력을 행사하고 있다고 인정되는 자는 법인세법 시행령 제87조 제1항 제1호의 특수관계자에 해당하지만, 그와 반대로 납세의무자인 법인이 거래상대방의 경영에 대하여 사실상 영향력을 행사하고 있는 경우 그 거래상대방은 법인세법 시행령 제87조 제1항 제1호의 특수관계자에 해당하지 않는다. (판결요지 없음, 본문 인용)"
+ },
+ {
+  "case": "2011두1832",
+  "date": "2013-12-26",
+  "file": "대법원_2013-12-26_2011두1832.md",
+  "outcome": "파기환송(직권)",
+  "law_version": {
+   "explicit": "구 법인세법(2005. 12. 31. 법률 제7838호로 개정되기 전의 것)",
+   "law_promulgation_no": "7838",
+   "decree_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17457",
+   "article_cited": "구 법인세법 제52조 제1항, 구 시행령 제87조 제1항 제2호 (제88조 제1항 제1호)",
+   "tax_years": [
+    "2001",
+    "2002"
+   ],
+   "act_dates": [
+    "2001-06-21",
+    "2001-10-08"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "모회사(원고)가 100%·98.87% 자회사의 유상증자 신주를 고가인수한 경우, 원고가 주주라는 사정만으로 자회사가 시행령 제87조 제1항 제2호의 특수관계자인지",
+    "transaction_type": "88-1-1 고가매입(신주 고가인수)",
+    "related_party": false,
+    "related_party_desc": "자회사(원고가 주주). 특수관계자는 납세의무자 법인을 기준으로 판단하므로, 자회사가 원고의 주주이거나 다른 특수관계자라는 증명 없으면 해당 안 됨",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "시행령 제87조 제1항은 납세의무자 법인을 기준으로 특수관계자를 정하므로 거래상대방 기준(일방관계설)으로 볼 수 없다. 원고가 자회사의 주주라는 사정만으로 자회사가 특수관계자가 아니어서 처분 전부가 위법인데, 특수관계를 전제로 세액 일부만 취소한 원심을 직권 파기환송. 신주 인수가액은 95억 원(190만 주), 280억 원(560만 주).",
+    "legal_rules": [
+     "특수관계자 해당 여부는 문언상 납세의무자인 법인을 기준으로 시행령 제87조 제1항 각 호의 관계에 있는 자인지로 판단한다",
+     "납세의무자 법인이 거래상대방 법인의 주주라는 이유만으로 그 거래상대방을 제87조 제1항 제2호의 특수관계자로 볼 수 없다"
+    ]
+   }
+  ],
+  "quote": "문언상 납세의무자인 법인을 기준으로 하여 그와 위 각 호의 1의 관계에 있는 자만이 특수관계자에 해당한다고 보아야 한다. ... 따라서 납세의무자인 법인이 그 거래상대방인 다른 법인의 주주에 해당한다고 하여 다른 법인을 시행령 제87조 제1항 제2호의 ‘특수관계자’에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "2011두2736",
+  "date": "2013-12-26",
+  "file": "대법원_2013-12-26_2011두2736.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": "구 법인세법 시행령(2002. 12. 30. 대통령령 제17826호로 개정되기 전의 것)",
+   "decree_promulgation_no": "17826",
+   "article_cited": "구 법인세법 제15조 제1항·제3항, 구 법인세법 시행령 제11조 제9호, 제88조 제1항 제8호 (가)목, 제89조 제6항",
+   "tax_years": [
+    "2002"
+   ],
+   "act_dates": [
+    "2002-02-01"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "불공정합병으로 특수관계자로부터 분여받은 이익(시행령 제11조 제9호)을 제89조 제6항에 따라 상증법 시행령 합병증여 규정을 준용하여 계산할 수 있는지",
+    "transaction_type": "88-1-8 자본거래 (가)목 불공정합병 (분여받은 쪽 익금, 시행령 11-9)",
+    "related_party": true,
+    "related_party_desc": "합병상대법인 주주인 특수관계 법인 및 개인",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "'불공정한 합병으로 특수관계자로부터 분여받은 이익'도 분여한 이익에 대응하므로 제89조 제6항에 따라 상증법 시행령 제28조 제3항 내지 제6항을 준용하여 계산할 수 있다는 원심을 수긍하였다.",
+    "legal_rules": [
+     "시행령 제11조 제9호의 '자본거래로 인하여 특수관계자로부터 분여받은 이익'은 제88조 제1항 제8호의 '특수관계자에게 분여한 이익'에 대응하며, 제89조 제6항에 따라 상증법 시행령 규정을 준용하여 계산할 수 있다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "합병 분여이익 계산 시 합병 직전 주식가액을 최근 3년간 순손익액 가중평균액으로 산정할 수 있는지",
+    "transaction_type": "88-1-8 자본거래 (가)목 불공정합병",
+    "related_party": true,
+    "related_party_desc": "합병상대법인 주주인 특수관계 법인 및 개인",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "합병당사법인 합병 직전 주식가액은 특별한 사정이 없는 한 상증법 시행령 제56조 제1항 제1호(최근 3년 순손익 가중평균)로 산정할 수 없음; 제2호 추정이익이 산정되지 않았어도 마찬가지",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "피고가 최근 3년간 순손익액 가중평균으로 합병당사법인 주식가액을 산정하여 분여받은 이익을 계산한 처분을 적법하다고 본 원심을 파기환송하였다. 분여이익 금액 계산(주식 평가방법)에 관한 판단이다.",
+    "legal_rules": [
+     "특수관계 비상장법인 합병으로 인한 이익 계산 시 합병당사법인 합병 직전 주식가액은 특별한 사정이 없는 한 '1주당 최근 3년간 순손익액의 가중평균액'을 기초로 산정할 수 없다",
+     "이 법리는 법인세법 시행령 제88조 제1항 제8호 (가)목 분여이익 및 제11조 제9호 분여받은 이익 계산에도 적용된다"
+    ]
+   }
+  ],
+  "quote": "이러한 법리는 구 법인세법 시행령 제89조 제6항에 따라 구 상증세법 시행령 제28조 제3항 내지 제6항 등의 규정을 준용하여 구 법인세법 시행령 제88조 제1항 제8호 (가)목이 규정한 '불공정한 합병으로 인하여 특수관계자에게 분여한 이익'이나 구 법인세법 시행령 제11조 제9호, 제88조 제1항 제8호 (가)목이 규정한 '불공정한 합병으로 인하여 특수관계자로부터 분여받은 이익'을 계산하기 위하여 '합병당사법인의 합병 직전 주식가액' 등을 산정하는 경우에도 마찬가지이다."
+ },
+ {
+  "case": "2013두20127",
+  "date": "2014-04-10",
+  "file": "대법원_2014-04-10_2013두20127.md",
+  "outcome": "원심판결 중 원고 패소 부분 파기환송, 피고 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(2011. 12. 31. 법률 제11128호로 개정되기 전의 것)",
+   "law_promulgation_no": "11128",
+   "decree_explicit": "구 법인세법 시행령(2009. 2. 4. 대통령령 제21302호로 개정되기 전의 것)",
+   "decree_promulgation_no": "21302",
+   "article_cited": "구 법인세법 제52조 제1항, 제28조 제1항 제4호 (나)목, 구 법인세법 시행령 제88조 제1항 제2호, 제9호",
+   "tax_years": [
+    "2007",
+    "2008",
+    "2009"
+   ],
+   "act_dates": [
+    "2007-12-10",
+    "2007-12-14",
+    "2007-12-21"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 없는 시행사에 지급한 분양대금이 특수관계자(시공사)에게 흘러간 경우 업무무관 가지급금(지급이자 손금불산입)으로 볼 수 있는지",
+    "transaction_type": null,
+    "related_party": false,
+    "related_party_desc": "거래상대방(시행사)은 특수관계 없음; 분양대금으로 채권을 변제받은 시공사(소외 1 회사)가 특수관계자",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "분양계약과 시행사의 공사대금 지급은 별개 법률행위이므로 직접 대여로 볼 수 없어 지급이자 손금불산입은 위법하다는 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "특수관계 없는 자와의 거래로 특수관계자가 간접적으로 편익을 누렸더라도 가장행위이거나 개별 규정으로 부인할 수 있는 정도가 아니면 특수관계자와 직접 거래한 것으로 볼 수 없다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "특수관계 없는 시행사로부터 아파트·호텔을 분양받아 특수관계 시공사가 공사대금을 회수하게 한 것이 무수익자산 매입·이익분여 부당행위계산인지",
+    "transaction_type": "88-1-2 무수익자산 매입 / 88-1-9 기타 이익분여",
+    "related_party": false,
+    "related_party_desc": "거래상대방(시행사)은 특수관계 없음; 이익을 얻은 시공사(소외 1 회사)가 특수관계자",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "노후 기숙사·독신자숙소 대체를 위해 아파트를 분양받음",
+     "실거래가가 분양가 이하가 되면 환매청구 특약이 있었고 실제로 분양대금과 연 5% 이자를 반환받음",
+     "호텔은 확정수익 대신 분양가 25% 할인을 받았고 임직원 연수·휴양시설로 이용하며 운용 배당수익도 받음",
+     "분양수입금은 공동명의 계좌로 관리되어 시공사가 단독 인출할 수 없었고 시행사가 반드시 시공사에 지급할 것이라 단정할 수 없음",
+     "행위 당시 기준으로 수익 관련 자산이며 비용 절감·시세차익 기대가 불합리하지 않음"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "매입 자산이 수익과 관련이 있고 행위 당시 기준으로 경제적 합리성을 결여하지 않았다면, 특수관계 없는 자로부터 매입하여 특수관계자가 결과적으로 이익을 얻었더라도 제88조 제1항 제2호·제9호의 부당행위계산이 아니다. 인정이자 익금산입을 적법하다고 본 원심을 파기환송했다.",
+    "legal_rules": [
+     "부당행위계산이란 정상적인 경제인의 합리적 거래형식에 의하지 않고 우회행위, 다단계행위 등 이상한 거래형식으로 조세부담을 경감·배제하는 행위계산이다",
+     "부당행위계산 부인은 특수관계자와의 거래가 시행령 제88조 제1항 각 호의 거래형태를 빙자·남용하여 경제적 합리성을 무시한 경우 객관적으로 타당한 소득을 의제하여 과세하는 제도이다",
+     "매입 자산이 수익과 관련이 있고 매입행위가 행위 당시 기준으로 경제적 합리성을 결여하지 않았다면 특수관계 없는 자로부터의 매입으로 특수관계자가 이익을 얻었더라도 부당행위계산이 아니다",
+     "부당행위계산 해당 여부는 행위 당시를 기준으로 판단하며 계약 이후 예상과 다른 사정이 발생해도 달라지지 않는다"
+    ]
+   }
+  ],
+  "quote": "법인이 매입한 자산이 수익파생에 공헌하거나 장래에 자산의 운용으로 수익을 얻을 가능성이 있는 등 수익과 관련이 있는 자산에 해당하고 매입행위가 행위 당시를 기준으로 할 때 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 비정상적인 행위라고 할 수 없다면, 설령 법인이 특수관계 없는 자로부터 자산을 매입함으로써 법인과 특수관계에 있는 자가 경제적으로 어떠한 이익을 얻었다고 하더라도 이를 구 법인세법 시행령 제88조 제1항 제2호 또는 제9호의 부당행위계산에 해당한다고 할 수 없다."
+ },
+ {
+  "case": "2013두17633",
+  "date": "2014-05-16",
+  "file": "대법원_2014-05-16_2013두17633.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423",
+   "decree_explicit": "구 법인세법 시행령(2011. 1. 17. 대통령령 제22626호로 개정되기 전의 것)",
+   "decree_promulgation_no": "22626",
+   "article_cited": "구 상증세법 제41조의4 제1항 (법인세법 제52조 제1항, 시행령 제89조 제3항은 비교 대상)",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "개인(소득세법 제41조 등)",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인의 특수관계자인 개인이 법인으로부터 가중평균차입이자율로 금전을 차용한 경우 상증법상 적정이자율 기준 증여세 부과가 가능한지(법인세법 부당행위 기준과의 관계)",
+    "transaction_type": "88-1-6 무상·저리 대여 (법인 측 관점; 본 판결은 차용인 개인의 증여세 문제)",
+    "related_party": true,
+    "related_party_desc": "법인의 특수관계자인 개인(차용인)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "법인세법 시행령 제89조 제3항은 가중평균차입이자율 또는 당좌대출이자율, 상증법 시행령 제31조의7 제3항은 국세청장 고시 적정이자율 — 기준이 달라 조정규정 없음",
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "법인에 부당행위계산 부인을 적용할 수 없는 가중평균차입이자율 거래라도 개인에게 상증법상 적정이자율을 적용해 증여세를 부과한 것은 타당하다고 본 원심을 지지. 가산세 정당한 사유도 부정. 부당행위 요건 자체에 대한 판단은 아님.",
+    "legal_rules": [
+     "법인세법상 부당행위계산 부인 기준(가중평균차입이자율)과 상증법상 금전무상대출 증여 기준(적정이자율)은 별개이며 조정규정이 없다",
+     "가중평균차입이자율은 해당 법인 사정에 따라 객관적·합리적 이자율을 반영하지 못할 수 있다"
+    ]
+   }
+  ],
+  "quote": "과세관청이 법인과 특수관계자인 개인 사이의 금전거래에 구 상속세 및 증여세법 제41조의4 제1항이 정한 적정이자율을 적용한 것은 타당하다고 본 원심판단을 수긍한 사례 (판시사항; 판결요지 없음)"
+ },
+ {
+  "case": "2012두23488",
+  "date": "2014-06-26",
+  "file": "대법원_2014-06-26_2012두23488.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(2005. 12. 31. 법률 제7838호로 개정되기 전의 것)",
+   "law_promulgation_no": "7838",
+   "decree_explicit": "구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것)",
+   "decree_promulgation_no": "19891",
+   "article_cited": "구 법인세법 제52조 제1항, 제4항, 구 시행령 제88조 제1항 제1호, 제8호 (나)목, 제9호",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주주인 법인이 특수관계 법인 발행 신주를 시가보다 높은 액면가로 인수한 것을 제88조 제1항 제1호(고가매입) 또는 제9호로 부인할 수 있는지",
+    "transaction_type": "88-1-1 고가매입 해당 부정 → 88-1-8 자본거래(나목)만 가능",
+    "related_party": true,
+    "related_party_desc": "특수관계 법인(주식회사 보고투자개발)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "자본거래로 인한 순자산 증감을 익금·손금에서 제외하는 규정 취지 등에 비추어 신주 고가인수는 제1호 고가매입이나 이에 준하는 제9호에 해당하지 않고, 이익을 분여받은 다른 주주가 특수관계자인 경우 제8호 (나)목으로만 부인할 수 있다. 제1호를 적용한 처분을 취소한 원심을 지지.",
+    "legal_rules": [
+     "주주인 법인이 특수관계 법인의 신주를 고가 인수해도 제88조 제1항 제1호(자산 고가매입) 또는 이에 준하는 제9호를 적용할 수 없다",
+     "신주 고가인수는 이익을 분여받은 다른 주주가 특수관계자인 경우에 한해 제88조 제1항 제8호 (나)목으로 부인할 수 있다"
+    ]
+   }
+  ],
+  "quote": "주주인 법인이 특수관계자인 다른 법인으로부터 그 발행의 신주를 시가보다 높은 가액으로 인수하였다고 하더라도 이를 ‘자산을 시가보다 높은 가액으로 매입하는 경우’ 또는 ‘그에 준하는 경우’에 해당한다고 보아 구 법인세법 시행령 제88조 제1항 제1호(또는 제1호에서 정하는 행위에 준하는 행위에 관한 제9호)를 적용하여 부당행위계산부인을 할 수는 없고, 다만 신주의 고가 인수로 인하여 이익을 분여받은 다른 주주가 특수관계자인 경우에 구 법인세법 시행령 제88조 제1항 제8호 (나)목을 적용하여 부당행위계산부인을 할 수 있을 뿐이다."
+ },
+ {
+  "case": "2014두4719",
+  "date": "2014-08-26",
+  "file": "대법원_2014-08-26_2014두4719.md",
+  "outcome": "일부 파기환송(2007~2009 사업연도 법인세 부과처분 부분), 나머지 상고기각",
+  "law_version": {
+   "explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423",
+   "decree_explicit": "구 법인세법 시행령(2010. 2. 18. 대통령령 제22035호로 개정되기 전의 것); 구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것) 제89조 제3항",
+   "decree_promulgation_no": "22035;19891",
+   "article_cited": "구 법인세법 제52조, 구 법인세법 시행령 제88조 제1항 제6호, 제9호, 제89조 제3항, 부칙(2007. 2. 28.) 제18조 제2항",
+   "tax_years": [
+    "2007",
+    "2008",
+    "2009"
+   ],
+   "act_dates": [
+    "2007-01-02",
+    "2007-03-02",
+    "2007-07-24"
+   ]
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "2",
+    "summary": "특수관계자에 대한 공사 미수금 회수를 정당한 사유 없이 지연한 것이 부당행위계산(인정이자)인지",
+    "transaction_type": "88-1-9 기타 이익분여 (88-1-6 무상대여에 준함)",
+    "related_party": true,
+    "related_party_desc": "특수관계 회사(남광건설)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": "lacking",
+    "rationality_factors": [
+     "김해 아파트·제주 골프장 공사 미수금 회수를 정당한 사유 없이 지연"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "applies",
+    "holding_note": "특수관계자 채권의 정당한 사유 없는 회수지연은 업무무관 가지급금에 해당하고, 경제적 합리성이 결여되면 제6호에 준하는 행위로서 제9호 부당행위계산으로 인정이자를 익금산입한다는 원심을 수긍하였다. 본문은 이 부분 시행령을 '2009. 2. 4. 대통령령 제21302호로 개정되기 전의 것'으로 특정한다.",
+    "legal_rules": [
+     "특수관계자 채권의 회수를 정당한 사유 없이 지연시키는 것은 실질적으로 채권 상당액이 회수되었다가 다시 가지급된 것과 같은 효과가 있어 업무무관 가지급금에 해당한다",
+     "그 회수지연이 경제적 합리성이 결여되어 조세 부담을 부당하게 감소시킨 경우 제88조 제1항 제6호에 준하는 행위로서 제9호에 의한 부당행위계산부인으로 인정이자가 익금산입된다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "시가 이자율이 가중평균차입이자율로 개정되자 기존 대여금 이자율을 낮춘 것이 저리대부 부당행위인지",
+    "transaction_type": "88-1-6 무상·저리 대여(가지급금 인정이자)",
+    "related_party": true,
+    "related_party_desc": "특수관계 회사(남광건설, 광영토건, 남양개발)",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "과세관청은 개정 시행령 부칙 제18조 제2항에 따라 2007. 2. 28. 전 대여금에 종전 당좌대출이자율(연 9%)을 시가로 적용; 원고는 연 5.5%로 변경",
+    "market_price_proven": null,
+    "economic_rationality": "present",
+    "rationality_factors": [
+     "변경계약은 시가 이자율을 새로 정한 개정 시행령 제89조 제3항 시행에 맞춘 것",
+     "개정은 종전 당좌대출이자율이 거래 실상을 반영하지 못한다는 반성적 고려에서 이루어짐",
+     "부칙이 개정 규정의 적용대상을 제한하더라도 달리 볼 것 아님"
+    ],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": "부칙(2007. 2. 28.) 제18조 제2항: 개정 제89조 제3항은 시행 후 최초로 대여 또는 차용하는 분부터 적용(원심은 이를 근거로 처분 적법 판단; 대법원은 부칙과 무관하게 경제적 합리성 결여가 아니라고 봄)",
+    "holding_52": "not_applies",
+    "holding_note": "원심은 변경계약이 최초 계약의 일부 변경에 불과해 부칙상 개정 규정이 적용되지 않으므로 연 9% 기준 인정이자 익금산입이 적법하다고 했으나, 대법원은 이자율 변경이 경제적 합리성을 결여한 비정상적 거래라고 보기 어렵다며 2007~2009 사업연도 부분을 파기환송하였다(파기환송).",
+    "legal_rules": [
+     "부당행위계산 부인은 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용되며, 경제적 합리성 판단 시 비특수관계자 간 거래가격, 거래 당시의 특별한 사정 등도 고려하여야 한다",
+     "시가 규정의 개정에 맞추어 이자율을 변경한 것은 부칙상 개정 규정이 적용되지 않더라도 그 자체로 경제적 합리성을 결여한 것이라 보기 어렵다"
+    ]
+   }
+  ],
+  "quote": "甲 회사가 개정 시행령 제89조 제3항 시행 후 변경계약을 체결하여 최초 융통계약에서 정한 이자율을 '가중평균차입이자율'을 기준으로 변경하였다고 하여 이를 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 비정상적인 거래행위로서 부당행위계산 부인대상에 해당한다고 보기 어렵다고 한 사례."
+ },
+ {
+  "case": "2012두25248",
+  "date": "2014-11-27",
+  "file": "대법원_2014-11-27_2012두25248.md",
+  "outcome": "파기환송(직권)",
+  "law_version": {
+   "explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831",
+   "decree_explicit": "구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것)",
+   "decree_promulgation_no": "19891",
+   "article_cited": "구 법인세법 시행령 제88조 제1항 제1호, 제8호(준용), 구 법인세법 제67조, 구 법인세법 시행령 제106조 제1항 제3호 (자)목",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식의 포괄적 교환으로 완전모회사가 완전자회사 주식을 고가 양수한 경우 부당행위 부인 익금산입액의 소득처분(기타 사외유출 vs 상여·기타소득)",
+    "transaction_type": "88-1-1 고가매입(주식의 포괄적 교환; 소득처분은 88-1-8 준용)",
+    "related_party": null,
+    "related_party_desc": "완전자회사가 되는 회사의 주주들",
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": null,
+    "market_price_proven": null,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "other",
+    "holding_note": "포괄적 교환은 자본거래이면서 자산의 유상양도 성격도 있어 고가양수 시 제88조 제1항 제1호로 시가초과액을 익금산입한다. 다만 완전자회사 주주의 이익은 상증법 제42조 제1항 제3호로 증여세 과세대상이므로 제8호에 준해 '기타 사외유출'로 처분해야 하고, 귀속자에게 상여·기타소득 처분을 할 수 없다며 직권으로 원심을 파기환송했다.",
+    "legal_rules": [
+     "주식의 포괄적 교환은 자본을 증가시키는 거래이면서 자산의 유상 양도라는 손익거래 성격도 병존한다",
+     "포괄적 교환으로 완전모회사가 완전자회사 주식을 시가보다 높게 양수하면 시행령 제88조 제1항 제1호에 의해 시가초과액을 취득가액에서 제외하고 익금산입한다",
+     "그 익금산입액은 제88조 제1항 제8호에 준하여 기타 사외유출로 처분하고 귀속자에게 배당·상여·기타소득 처분을 할 수 없다"
+    ]
+   }
+  ],
+  "quote": "주식의 포괄적 교환에 의하여 완전모회사가 되는 회사가 완전자회사가 되는 회사의 주식을 시가보다 높은 가액으로 양수함으로써 부당행위계산 부인에 따라 법인의 익금에 산입되는 금액에 대하여는 구 법인세법 시행령 제88조 제1항 제8호의 경우에 준하여 ‘기타 사외유출’로 처분하여야 하고, 그 귀속자에게 배당, 상여 또는 기타소득의 처분을 할 수 없다."
+ },
+ {
+  "case": "2014두40517",
+  "date": "2014-12-11",
+  "file": "대법원_2014-12-11_2014두40517.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "explicit": null,
+   "law_promulgation_no": null,
+   "decree_explicit": null,
+   "decree_promulgation_no": null,
+   "article_cited": "법인세법 제52조",
+   "tax_years": [],
+   "act_dates": []
+  },
+  "taxpayer_kind": "내국법인",
+  "is_52_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "골프카 부품 거래에 대한 부당행위계산 부인에서 과세관청이 산정한 시가(다른 상품과 영업이익률이 같다는 전제)가 증명되었는지",
+    "transaction_type": null,
+    "related_party": null,
+    "related_party_desc": null,
+    "related_party_timing_note": null,
+    "market_price": null,
+    "transaction_price": null,
+    "market_price_method": "과세관청은 골프카 부품의 영업이익률 등이 다른 상품과 같다는 전제로 시가 산정 — 객관적·합리적 평가방법이 아니라고 배척; 상증법 제60조, 제62조 제2항, 시행령 제52조 제2항에 의한 시가 주장도 배척 취지",
+    "market_price_proven": false,
+    "economic_rationality": null,
+    "rationality_factors": [],
+    "tax_avoidance_intent_note": null,
+    "exception": null,
+    "threshold_note": null,
+    "holding_52": "not_applies",
+    "holding_note": "시가 및 익금에 추가 산입할 매출액에 관한 증명이 부족하여 법인세·부가가치세 처분이 위법하다고 본 원심을 지지. 시가 산정은 사실심의 자유심증 영역. 거래 유형(저가 판매 등)과 상대방은 판결문에 명시되지 않음.",
+    "legal_rules": [
+     "부당행위계산 부인의 적용기준이 되는 시가에 관한 주장·증명책임은 과세관청에 있다"
+    ]
+   }
+  ],
+  "quote": "부당행위계산 부인의 적용기준이 되는 시가에 관한 주장·증명책임은 부당행위계산 부인을 주장하는 과세관청에 있다. (판결요지 없음, 본문 인용)"
+ }
+]

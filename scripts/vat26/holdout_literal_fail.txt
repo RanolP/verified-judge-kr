@@ -1,0 +1,4 @@
+# literal가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+86누707-1 # 기대 exempt; date := 19850630, category := some .finance, inScope := some true, separate := some true — 원고(축산업협동조합중앙회)는 배합사료 제조판매에 부수하여 신용사업을 겸하면서, 외상판매대금이 어음 지급기일에 지급되지 않으면 이를 대여한 것으로 하여 연 13.5%의 이자를 받기로 약정하고 이자를 
+95누17793-1 # 기대 undetermined; date := 19960823, category := some .personalService, licensed := some false — 원심은 용역을 제35조 제2호 다목의 인적용역으로 단정하고 원고에게 자격이 없으므로 면세가 아니라고 하였다. 대법원은 제2호 다목은 자격을 요하나 제1호 다목 설계용역은 특별한 사정이 없는 한 자격
+95누9877-1 # 기대 exempt; date := 19951013, category := some .personalService, inScope := some true, licensed := som — 원심은 법률상 자격이 있어야 한다는 특별한 사정이 없는 이상 다른 사업에 부수되거나 타인에 종속되지 않은 기계설계용역은 자격이 없어도 제35조 제1호 다목의 기술용역 등에 해당하여 면세라고 판단하였

@@ -1,0 +1,698 @@
+[
+ {
+  "case": "2014두9912",
+  "date": "2016-09-23",
+  "file": "대법원_2016-09-23_2014두9912.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 1. 1. 법률 제11608호로 개정되기 전의 것)",
+   "law_promulgation_no": "11608"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "순환 가공거래에 중간 개입하여 실물 없이 세금계산서를 수수한 원고에게 세금계산서불성실가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2010-12-31",
+    "penalty_type": "invoice",
+    "law_ignorance": false,
+    "interpretive_dispute": false,
+    "authority_reliance": null,
+    "impossibility": false,
+    "third_party_fault": true,
+    "holding": "penalty",
+    "holding_reason": "other",
+    "holding_note": "원고는 2010년 제1기·제2기에 소외 1이 꾸민 가공 순환거래의 일부로 실물 없는 세금계산서를 수수했다. 대법원은 원고가 이미 정해진 매입처·매출처 사이에 끼어들어 배송·검수에 관여하지 않고 위험 없이 수수료만 얻었으며 배송 확인 조치를 전혀 취하지 않은 점 등에 비추어 정당한 사유가 없고, 매입처가 공기업이라거나 소외 1에게 속아 몰랐다는 사정만으로 달리 볼 수 없다고 했다. 정당한 사유를 인정한 원심을 법리오해로 파기환송했다(event_date는 2010년 제2기 과세기간 말).",
+    "legal_rules": [
+     "구 부가가치세법 제22조 제3항 제2호·제3호는 사업자로 하여금 재화 또는 용역의 공급 없이 세금계산서를 발급하거나 발급받지 않도록 할 의무를 부과하고, 정당한 사유 없이 이를 위반하면 행정상 제재로 세금계산서불성실가산세를 부과하도록 한 것이다.",
+     "세금계산서불성실가산세를 면할 정당한 사유가 있는지가 문제 될 때에는 규정 취지를 충분히 고려하면서 납세의무자가 그 의무를 알지 못한 것이 무리가 아니거나 의무의 이행을 기대하는 것이 무리여서 납세의무자에게 의무해태를 탓할 수 없는 정당한 사유가 있는 경우에 해당한다고 볼 수 있는지를 판단하여야 하고, 단지 재화 또는 용역의 공급 없이 수수되는 세금계산서라는 점을 알지 못하였다는 사정만으로 쉽게 정당한 사유가 있는 경우에 해당한다고 단정하여서는 안 된다."
+    ]
+   }
+  ],
+  "quote": "세금계산서불성실가산세를 면할 정당한 사유가 있는지가 문제 될 때에는 이러한 규정 취지를 충분히 고려하면서 납세의무자가 의무를 알지 못한 것이 무리가 아니거나 의무의 이행을 기대하는 것이 무리여서 납세의무자에게 의무해태를 탓할 수 없는 정당한 사유가 있는 경우에 해당한다고 볼 수 있는지를 판단하여야 하고, 단지 재화 또는 용역의 공급 없이 수수되는 세금계산서라는 점을 알지 못하였다는 사정만으로 쉽게 정당한 사유가 있는 경우에 해당한다고 단정하여서는 안 된다."
+ },
+ {
+  "case": "2014두39760",
+  "date": "2016-10-13",
+  "file": "대법원_2016-10-13_2014두39760.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "4개월 단기간 가공거래에 속아 세금계산서를 수수하고 가공임을 알자 탈세제보한 원고에게 세금계산서불성실가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2010-12-31",
+    "penalty_type": "invoice",
+    "law_ignorance": false,
+    "interpretive_dispute": false,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": true,
+    "holding": "no_penalty",
+    "holding_reason": "third_party",
+    "holding_note": "원고는 2010년 제2기 소외 1의 사기적 가공거래에 따라 세금계산서를 수수했다. 원심은 소외 1이 허위 화물입출고확인증까지 꾸민 점, 원고가 다른 업체와 달리 4개월만 거래하고 증빙을 모두 수취한 점, 가공거래를 인식하자 탈세제보한 점 등에서 원고가 가공거래를 알지 못했고 의심할 상황도 아니었다며 정당한 사유를 인정했다. 대법원은 거래 규모·횟수·경과·원고의 조치 등을 보태어 원심을 수긍하고 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "가산세를 면할 정당한 사유가 있는지가 문제될 때에는 가산세 부과의 근거가 되는 개별 법령 규정의 취지를 충분히 고려하면서, 납세의무자가 그 의무를 알지 못한 것이 무리가 아니었다거나 의무의 이행을 기대하는 것이 무리라고 할 만한 사정이 있어 납세의무자가 의무이행을 다하지 못한 것을 탓할 수 없는 경우에 해당하는지 여부에 따라 판단하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 가공거래로 인한 과소신고가산세·납부불성실가산세에 대한 정당한 사유",
+    "kind": "justifiable",
+    "event_date": "2010-12-31",
+    "penalty_type": "underreport",
+    "law_ignorance": false,
+    "interpretive_dispute": false,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": true,
+    "holding": "no_penalty",
+    "holding_reason": "third_party",
+    "holding_note": "피고는 세금계산서불성실가산세와 함께 과소신고가산세(부당→일반으로 경정)와 납부불성실가산세를 부과했다. 대법원은 이 사건 처분(각 가산세 합계) 전부에 대해 원고에게 의무해태를 탓할 수 없는 정당한 사유가 있다는 원심 판단을 유지했다. 납부불성실가산세도 같은 결론이다.",
+    "legal_rules": [
+     "가산세를 면할 정당한 사유가 있는지가 문제될 때에는 가산세 부과의 근거가 되는 개별 법령 규정의 취지를 충분히 고려하면서, 납세의무자가 그 의무를 알지 못한 것이 무리가 아니었다거나 의무의 이행을 기대하는 것이 무리라고 할 만한 사정이 있어 납세의무자가 의무이행을 다하지 못한 것을 탓할 수 없는 경우에 해당하는지 여부에 따라 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두44391",
+  "date": "2016-10-27",
+  "file": "대법원_2016-10-27_2016두44391.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상계합의로 연부취득분을 사실상 취득한 원고가 취득시기에 관한 견해와 재산세 부과 혼선을 이유로 취득세 신고·납부 가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": null,
+    "penalty_type": "underreport",
+    "law_ignorance": true,
+    "interpretive_dispute": false,
+    "authority_reliance": false,
+    "impossibility": false,
+    "third_party_fault": null,
+    "holding": "penalty",
+    "holding_reason": "ignorance",
+    "holding_note": "원고는 2012. 2. 29. 상계합의로 대금을 지급하여 사업부지 중 연부취득분을 사실상 취득했다. 대법원은 상계합의 시점에 사실상 취득이 이루어진 것이 분명하고, 피고의 재산세 부과 혼선은 원고 등이 대금지급 처리 사실을 명확히 밝히지 않았거나 사실상 소유자가 뒤늦게 파악된 데서 생긴 것이므로 취득세 신고·납부의무 이행을 기대하는 것이 무리라고 볼 정당한 사유가 없다고 하여, 같은 취지의 원심을 유지했다. 신고·납부기한은 판결에 적혀 있지 않다(취득일 2012-02-29).",
+    "legal_rules": [
+     "세법상 가산세는 납세자가 정당한 이유 없이 법에 규정된 신고, 납세 등 각종 의무를 위반한 경우에 개별세법이 정하는 바에 따라 부과하는 행정상의 제재로서, 납세자의 고의·과실은 고려되지 아니하고 법령의 부지·착오 등은 그 의무위반을 탓할 수 없는 정당한 사유에 해당하지 아니한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상계합의에 따른 대금지급으로 취득세 과세요건인 사실상 취득이 이루어졌는지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고는 지상 건물 완공 시까지 지급 효력이 없고 지급기한 연장에 불과하다고 주장했으나, 대법원은 상계합의가 이행된 범위에서 대금지급은 확정적 효력이 있고 지연손해금이 발생하지 않은 점에 비추어 상계합의 시점에 사실상 취득이 이루어졌다고 보아 상고를 배척했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "세법상 가산세는 … 납세자의 고의·과실은 고려되지 아니하고 법령의 부지·착오 등은 그 의무위반을 탓할 수 없는 정당한 사유에 해당하지 아니한다."
+ },
+ {
+  "case": "2016두44711",
+  "date": "2016-10-27",
+  "file": "대법원_2016-10-27_2016두44711.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "골프장 일부 홀의 시범라운딩을 사실상 사용으로 보아 표준세율을 적용할지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 2010. 12. 25.부터 시범라운딩이 실시되었다고 보기 어렵고 실시되었더라도 사실상 사용으로 볼 수 없다며 표준세율 적용 주장을 배척했고, 대법원은 이를 정당하다고 보아 본세 부분 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "신탁 토지 지목변경 취득세 납세의무자가 수탁자라는 대법원판결 선고 전 수탁자가 취득세를 신고·납부하지 않은 데 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": null,
+    "penalty_type": "underreport",
+    "law_ignorance": false,
+    "interpretive_dispute": true,
+    "authority_reliance": true,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "no_penalty",
+    "holding_reason": "dispute",
+    "holding_note": "위탁자 레이포드가 취득세를 신고하고 피고도 레이포드에 부과했다가, 2012. 6. 14. 선고 2010두2395 판결로 수탁자가 납세의무자라는 법리가 선고되자 피고가 이를 직권취소하고 수탁자인 원고에게 취득세 등과 가산세를 고지했다. 대법원은 대법원판결 선고 전까지 납세의무자에 관해 세법해석상 견해 대립이 있었던 점, 과세관청도 당초 위탁자에게 부과한 점, 원고가 스스로 불리하게 해석해 신고·납부할 것을 기대하기 어려운 점에서 정당한 사유가 있다고 보아, 가산세 전부 적법하다고 본 원심 중 취득세 신고불성실·납부불성실가산세 및 농어촌특별세 납부불성실가산세 부분을 파기환송했다.",
+    "legal_rules": [
+     "세법상 가산세는 과세권의 행사 및 조세채권의 실현을 용이하게 하기 위하여 납세의무자가 정당한 이유 없이 법에 규정된 신고, 납세 등 각종 의무를 위반한 경우에 부과하는 행정상의 제재이므로, 단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의로 인한 견해의 대립이 있는 등으로 납세의무자가 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당시할 수 있는 사정이 있을 때 또는 의무의 이행을 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의(疑意)로 인한 견해의 대립이 있는 등으로 납세의무자가 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당시할 수 있는 사정이 있을 때 또는 의무의 이행을 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다."
+ },
+ {
+  "case": "2016두31920",
+  "date": "2016-11-10",
+  "file": "대법원_2016-11-10_2016두31920.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 1. 1. 법률 제11608호로 개정되기 전의 것)",
+   "law_promulgation_no": "11608"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가공순환거래에 이용되어 실물 없이 세금계산서를 수수한 공공기관 원고가 선의였다는 이유로 세금계산서불성실가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2010-12-31",
+    "penalty_type": "invoice",
+    "law_ignorance": false,
+    "interpretive_dispute": false,
+    "authority_reliance": null,
+    "impossibility": false,
+    "third_party_fault": true,
+    "holding": "penalty",
+    "holding_reason": "other",
+    "holding_note": "원고는 2007년 제2기~2010년 제2기 소외 1이 운영하는 제일3사에 매입·매출업무를 포괄 위탁했고 소외 1은 이를 악용해 가공순환거래를 꾸몄다. 원심은 원고가 과도한 권한을 주고 관리하지 않았으며 입고서류·대금내역만 확인하고 별도 확인절차를 거치지 않는 등 확인의무를 게을리했다며 정당한 사유를 부정하고 선의 거래당사자 주장도 간접 배척했다. 대법원은 세금계산서불성실가산세는 공급 없음에 대한 인식을 요건으로 하지 않는다며 원심을 수긍했다(event_date는 마지막 과세기간 말).",
+    "legal_rules": [
+     "세금계산서불성실가산세는 사업자가 재화나 용역의 공급 없이 세금계산서를 수수한다는 점에 관한 인식이 있었을 것을 요건으로 하지 아니한다.",
+     "세금계산서불성실가산세를 면할 정당한 사유가 있는지가 문제 될 때에는 규정 취지를 충분히 고려하면서 납세의무자가 그 의무를 알지 못한 것이 무리가 아니거나 의무의 이행을 기대하는 것이 무리여서 납세의무자에게 의무해태를 탓할 수 없는 정당한 사유가 있는 경우에 해당한다고 볼 수 있는지를 판단하여야 하고, 단지 재화 또는 용역의 공급 없이 수수되는 세금계산서라는 점을 알지 못하였다는 사정만으로 쉽게 정당한 사유가 있는 경우에 해당한다고 단정하여서는 안 된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공급이 일부 있지만 공급가액을 부풀린 월 합계 세금계산서가 구 부가가치세법 제22조 제3항 불성실가산세 대상인지",
+    "kind": "other",
+    "event_date": "2010-12-31",
+    "penalty_type": "invoice",
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대법원은 제3항의 불성실가산세는 공급 없이 수수된 세금계산서만 대상이고 공급가액을 부풀린 세금계산서는 제2항 대상이며, 일부만 가공인 월 합계 세금계산서도 제3항 대상이 아니라고 했다. 이를 제3항 대상으로 본 원심 중 2008년 제1기~2010년 제2기 부가가치세 부과처분 부분을 파기환송했다.",
+    "legal_rules": [
+     "제3항의 불성실가산세는 재화 또는 용역의 공급 없이 수수되는 세금계산서만을 대상으로 하여 세금계산서의 공급가액란에 기재된 금액을 기준으로 부과하는 것이고, 재화 또는 용역의 공급이 있지만 공급가액을 부풀린 세금계산서는 대상에 해당하지 아니하고 제2항의 불성실가산세 대상에 해당한다.",
+     "재화 또는 용역의 공급이 일부 있지만 공급가액을 부풀린 월 합계 세금계산서도 일반 세금계산서의 경우와 마찬가지로 법 제22조 제3항의 불성실가산세 부과대상에 해당하지 아니한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "2010년 제2기에 발급했다가 취소하고 신고대상에서 제외한 세금계산서에 관하여 가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2010-12-31",
+    "penalty_type": "invoice",
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "penalty",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고가 발급 후 취소하고 신고에서 제외한 부분도 재화 공급 없이 수수한 데 정당한 사유가 없다고 보았고, 대법원은 이를 정당하다고 하여 발급의 의미나 정당한 사유에 관한 법리오해 주장을 배척했다. 판결은 구체적 사정을 따로 적지 않았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "신용카드가맹점이 매출금액을 부풀려 신용카드매출전표를 발급한 경우 구 법인세법 제76조 제11항 가산세 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": "invoice",
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고는 2007 사업연도에 지에스리테일에 매출금액을 부풀린 신용카드매출전표 12장을 발급했다. 대법원은 문언상 부풀린 경우를 제외하지 않고 협력의무 부과 취지에 비추어 가산세 대상이라며, 원심 이유 설시에 다소 부적절한 점이 있으나 법인세 부과처분이 적법하다는 결론을 유지했다(사업연도 기간은 판결에 없어 event_date는 null).",
+    "legal_rules": [
+     "신용카드가맹점이 매출금액을 부풀려 신용카드매출전표를 발급한 경우에도 구 법인세법(2008. 12. 26. 법률 제9267호로 개정되기 전의 것) 제76조 제11항의 가산세 부과대상에 해당된다."
+    ]
+   }
+  ],
+  "quote": "세금계산서불성실가산세는 사업자가 재화나 용역의 공급 없이 세금계산서를 수수한다는 점에 관한 인식이 있었을 것을 요건으로 하지 아니한다. … 단지 재화나 용역의 공급 없이 수수되는 세금계산서라는 점을 알지 못하였다는 사정만으로 쉽게 정당한 사유가 있는 경우에 해당한다고 단정하여서는 안 된다."
+ },
+ {
+  "case": "2017두36885",
+  "date": "2017-07-11",
+  "file": "대법원_2017-07-11_2017두36885.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "변호사가 계속·반복적으로 수행한 파산관재 업무 보수가 사업소득인지 기타소득인지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고가 2009~2013년 11개, 2002~2014년 총 40개 파산법인의 파산관재 업무를 수행한 점, 보수 규모 등에 비추어 사업소득이라고 보았고, 대법원은 이를 수긍했다.",
+    "legal_rules": [
+     "어떠한 소득이 사업소득에 해당하는지 아니면 일시소득인 기타소득에 해당하는지는 그 소득이 발생한 납세의무자의 활동 내용, 기간, 횟수, 태양 그 밖에 활동 전후의 모든 사정을 고려하여 그것이 수익을 목적으로 하고 있는지, 계속성·반복성이 있는지 등을 사회통념에 따라 판단하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2000. 2. 11.자 질의회신 등을 근거로 한 신의성실·소급과세금지 원칙 위반 주장",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": false,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 행정예규 등은 일반적 견해 표명에 불과하고 과세관청이 보수가 기타소득이라고 공식 확인해 준 적이 없어 공적 견해 표명이나 일반적 관행이 없다고 보았고, 대법원은 이를 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "파산관재인 보수를 기타소득으로 신고해 온 원고에게 사업소득 신고·납부를 하지 않은 데 대한 가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2013-12-31",
+    "penalty_type": "underreport",
+    "law_ignorance": false,
+    "interpretive_dispute": true,
+    "authority_reliance": false,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "no_penalty",
+    "holding_reason": "dispute",
+    "holding_note": "파산관재인 보수가 사업소득인지에 관해 처분 이전까지 명시적 판단이 없고 세법 해석상 견해가 나뉘었으며, 과세관청은 2000. 2. 11.자 질의회신에서 '일시적' 용역 대가만 기타소득이라 했을 뿐 계속·반복 수행의 경우는 밝힌 적이 없고, 2011년 해명자료 요청 후 아무 조치 없다가 2015년에야 2009~2013년 귀속분을 부과했다. 대법원은 견해 대립이 있었고 과세관청도 확실한 견해가 없었으며 부과경위상 가산세까지 부과하는 것은 지나치게 가혹하다며 정당한 사유를 인정하고, 이를 부정한 원심 중 가산세 부분을 파기환송했다(event_date는 마지막 귀속연도 말).",
+    "legal_rules": [
+     "가산세는 정당한 사유가 있는 때에는 부과하지 않는다(국세기본법 제48조 제1항). 따라서 단순한 법률의 부지나 오해의 범위를 넘어 세법 해석상 견해가 대립하는 등으로 납세의무자가 그 의무를 알지 못한 것에 책임을 귀속시킬 수 없는 합리적인 이유가 있을 때 또는 그 의무의 이행을 당사자에게 기대하기 어려운 사정이 있을 때 등 그 의무를 게을리한 점을 비난할 수 없는 정당한 사유가 있는 경우에는 가산세를 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "단순한 법률의 부지나 오해의 범위를 넘어 세법 해석상 견해가 대립하는 등으로 납세의무자가 그 의무를 알지 못한 것에 책임을 귀속시킬 수 없는 합리적인 이유가 있을 때 또는 그 의무의 이행을 당사자에게 기대하기 어려운 사정이 있을 때 등 그 의무를 게을리한 점을 비난할 수 없는 정당한 사유가 있는 경우에는 가산세를 부과할 수 없다."
+ },
+ {
+  "case": "2017두61508",
+  "date": "2020-06-11",
+  "file": "대법원_2020-06-11_2017두61508.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세기본법(2013. 1. 1. 법률 제11616호로 개정되기 전의 것)",
+   "law_promulgation_no": "11616"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수탁자가 취득한 대체토지에 구 지방세특례제한법 제73조 제1항 감면규정이 적용되는지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 납세의무자인 수탁자 원고가 부재부동산 소유자에 해당하여 감면규정이 적용되지 않는다고 보았다. 대법원은 사업 소재지를 종전 토지 소재지로 한정한 부분은 부적절하나 감면 부정의 결론은 정당하다고 했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "신탁 대체토지 취득세 납세의무자가 수탁자라는 대법원판결 전 위탁자가 구청 고지에 따라 납부한 상황에서 수탁자가 신고·납부하지 않은 데 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "law_ignorance": false,
+    "interpretive_dispute": true,
+    "authority_reliance": true,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "no_penalty",
+    "holding_reason": "dispute",
+    "holding_note": "원고는 2011. 12. 13. 대체토지를 취득했고 위탁자들이 2012. 2. 3. 피고의 신고·납부고지에 따라 취득세 등을 납부했으며, 2012. 6. 14. 2010두2395 판결 후 원고가 2014. 8. 21. 기한 후 신고하자 피고가 신고불성실·납부불성실가산세를 포함해 고지했고 조세심판원은 신고불성실가산세만 취소했다. 대법원은 대법원판결 전까지 납세의무자에 관한 세법 해석상 견해 대립, 피고도 위탁자에게 신고·납부서를 교부한 점, 위탁자 납부가 이미 이루어진 상황에서 원고가 스스로 불리하게 해석해 납부할 것을 기대하기 어려운 점을 들어 정당한 사유를 인정하고, 납부불성실가산세를 적법하다고 본 원심 중 각 가산세 부분을 파기환송했다. 신고·납부기한은 판결에 없다.",
+    "legal_rules": [
+     "세법상 가산세는 과세권의 행사 및 조세채권의 실현을 용이하게 하기 위하여 납세의무자가 정당한 이유 없이 법에 규정된 신고, 납세 등 각종 의무를 위반한 경우에 법이 정하는 바에 따라 부과하는 행정상의 제재이므로, 단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당시할 수 있는 사정이 있을 때 또는 그 의무의 이행을 그 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의(疑意)로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당시할 수 있는 사정이 있을 때 또는 그 의무의 이행을 그 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다."
+ },
+ {
+  "case": "2020두44725",
+  "date": "2021-01-28",
+  "file": "대법원_2021-01-28_2020두44725.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공부상 업무시설인 오피스텔이 조세특례제한법 제106조 제1항 제4호의 부가가치세 면제대상 국민주택인지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 실제 용도를 기준으로 오피스텔이 국민주택에 해당한다고 보았으나, 대법원은 공급 당시 공부상 용도가 업무시설인 오피스텔은 국민주택이 아니고 이후 주거용으로 쓰여도 달리 볼 수 없다며 피고 북인천세무서장 패소 부분을 파기했다.",
+    "legal_rules": [
+     "공급 당시 공부상 용도가 '업무시설'인 '오피스텔'은 그 규모가 주택법에 따른 국민주택 규모 이하인지 여부와 관계없이 조세특례제한법 제106조 제1항 제4호의 '국민주택'에 해당한다고 볼 수 없고, 그 해당 여부는 원칙적으로 공급 당시의 공부상 용도를 기준으로 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "오피스텔 공급을 면세로 보고 2014년 제1기 부가가치세를 신고하지 않은 원고 1, 3에게 가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2014-06-30",
+    "penalty_type": "underreport",
+    "law_ignorance": true,
+    "interpretive_dispute": false,
+    "authority_reliance": false,
+    "impossibility": false,
+    "third_party_fault": null,
+    "holding": "penalty",
+    "holding_reason": "ignorance",
+    "holding_note": "원고들은 이 사건 오피스텔 공급이 조세특례제한법 제106조 제1항 제4호의 면세대상이라고 보고 부가가치세를 신고하지 않았다. 대법원은 공부상 업무시설인 오피스텔은 국민주택에 해당하지 않고 달리 해석할 여지가 없으며, 조세심판원 결정이 2017. 12. 20. 합동회의 전까지 일관되지 않았다는 사정만으로 견해 대립이 있었다고 볼 수 없고, 오히려 국세청은 예규·질의회신으로 일관되게 면세 부적용 견해를 표명했으므로 원고들이 질의 등으로 의문을 해소할 수 있었는데도 유리한 심판례만 근거로 신고하지 않은 것은 단순한 법률의 부지·착오라고 했다. 정당한 사유를 인정한 원심을 파기환송했다.",
+    "legal_rules": [
+     "세법상 가산세는 과세권의 행사 및 조세채권의 실현을 용이하게 하기 위하여 납세의무자가 정당한 이유 없이 법에 규정된 신고, 납세 등 각종 의무를 위반한 경우에 법이 정하는 바에 따라 부과하는 행정상의 제재이므로, 단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당시할 수 있는 사정이 있을 때 또는 그 의무의 이행을 그 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다.",
+     "세법해석상 의의로 인한 견해의 대립 등이 있다고 할 수 없음에도 납세의무자가 자기 나름의 해석에 의하여 납세 등의 의무가 면제된다고 잘못 판단한 것은 단순한 법률의 부지나 오해에 불과하여 그 의무 위반을 탓할 수 없는 정당한 사유에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "오피스텔 공급을 면세로 보고 2015년 제1기 부가가치세를 신고하지 않은 원고 2, 4에게 가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2015-06-30",
+    "penalty_type": "underreport",
+    "law_ignorance": true,
+    "interpretive_dispute": false,
+    "authority_reliance": false,
+    "impossibility": false,
+    "third_party_fault": null,
+    "holding": "penalty",
+    "holding_reason": "ignorance",
+    "holding_note": "원고들은 이 사건 오피스텔 공급이 조세특례제한법 제106조 제1항 제4호의 면세대상이라고 보고 부가가치세를 신고하지 않았다. 대법원은 공부상 업무시설인 오피스텔은 국민주택에 해당하지 않고 달리 해석할 여지가 없으며, 조세심판원 결정이 2017. 12. 20. 합동회의 전까지 일관되지 않았다는 사정만으로 견해 대립이 있었다고 볼 수 없고, 오히려 국세청은 예규·질의회신으로 일관되게 면세 부적용 견해를 표명했으므로 원고들이 질의 등으로 의문을 해소할 수 있었는데도 유리한 심판례만 근거로 신고하지 않은 것은 단순한 법률의 부지·착오라고 했다. 정당한 사유를 인정한 원심을 파기환송했다.",
+    "legal_rules": [
+     "세법상 가산세는 과세권의 행사 및 조세채권의 실현을 용이하게 하기 위하여 납세의무자가 정당한 이유 없이 법에 규정된 신고, 납세 등 각종 의무를 위반한 경우에 법이 정하는 바에 따라 부과하는 행정상의 제재이므로, 단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당시할 수 있는 사정이 있을 때 또는 그 의무의 이행을 그 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다.",
+     "세법해석상 의의로 인한 견해의 대립 등이 있다고 할 수 없음에도 납세의무자가 자기 나름의 해석에 의하여 납세 등의 의무가 면제된다고 잘못 판단한 것은 단순한 법률의 부지나 오해에 불과하여 그 의무 위반을 탓할 수 없는 정당한 사유에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "주택신축판매업 사업개시일과 단순경비율 적용 여부(종합소득세 본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 사업 개시일을 분양 개시 시점으로 보아 기준경비율 추계가 적법하다고 했고, 대법원은 원고들의 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "단순경비율로 2014년 귀속 종합소득세를 신고한 원고 1, 3에게 종합소득세 가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2014-12-31",
+    "penalty_type": "underreport",
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "penalty",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들이 종합소득세 신고·납부의무를 제대로 이행하지 않은 데 정당한 사유가 있다고 보기 어렵다고 했고, 대법원은 법리오해가 없다며 원고들의 상고를 기각했다. 판결은 구체적 사정을 적지 않았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "6",
+    "summary": "단순경비율로 2015년 귀속 종합소득세를 신고한 원고 2, 4에게 종합소득세 가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2015-12-31",
+    "penalty_type": "underreport",
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "penalty",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들이 종합소득세 신고·납부의무를 제대로 이행하지 않은 데 정당한 사유가 있다고 보기 어렵다고 했고, 대법원은 법리오해가 없다며 원고들의 상고를 기각했다. 판결은 구체적 사정을 적지 않았다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두41108",
+  "date": "2022-01-14",
+  "file": "대법원_2022-01-14_2017두41108.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 6. 7. 법률 제11873호로 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종업원이 위조 입장권을 판매해 빼돌린 대금이 원고들의 매출로 귀속되는지(종합소득세·개별소비세·교육세 본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들이 종업원들에게 입장권 판매·대금 수령 권한을 준 이상 대금 수령 효과가 원고들에게 귀속된다고 보았고, 대법원은 이를 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "위조 입장권 소지 고객에게 용역을 공급한 것인지(부가가치세 본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 고객들이 권한 있는 종업원에게 대금을 지급하고 허락을 받아 이용했으므로 무단 이용이 아니라며 부가가치세 본세 부과처분이 적법하다고 했고, 대법원은 이를 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "종업원 횡령으로 누락된 매출에 대한 신고불성실가산세: 횡령 사실을 안 2013. 2. 6. 이후 사정으로 정당한 사유가 소멸하는지",
+    "kind": "justifiable",
+    "event_date": null,
+    "penalty_type": "underreport",
+    "law_ignorance": false,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": true,
+    "holding": "no_penalty",
+    "holding_reason": "third_party",
+    "holding_note": "원심은 원고들이 종업원 고소일인 2013. 2. 6.경에야 횡령 사실을 알았으므로 그 전에는 정당한 사유가 있으나 그 후에는 신고할 수 있었다며 신고불성실가산세를 적법하다고 보았다. 대법원은 정당한 사유는 특별한 사정이 없는 한 개별 세법상 신고·납부기한을 기준으로 판단해야 하고, 누락 매출에 관한 종합소득세·부가가치세·개별소비세·교육세의 신고·납부기한이 모두 2013. 2. 6. 이전이므로 그 당시 정당한 사유가 있었다며 신고불성실가산세도 부과할 수 없다고 하여 원심을 파기환송했다. 각 기한 일자는 판결에 없다.",
+    "legal_rules": [
+     "세법상 가산세는 과세권의 행사 및 조세채권의 실현을 용이하게 하기 위하여 납세의무자가 정당한 이유 없이 법에 규정된 신고, 납세 등 각종 의무를 위반한 경우에 법이 정하는 바에 따라 부과하는 행정상의 제재이므로, 단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당시할 수 있는 사정이 있을 때 또는 그 의무의 이행을 그 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다.",
+     "가산세를 면할 정당한 사유가 있는지 여부는 특별한 사정이 없는 한 개별 세법에 따른 신고·납부기한을 기준으로 판단하여야 한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "같은 누락 매출에 대한 납부불성실가산세: 2013. 2. 6. 이전 발생분과 2013. 2. 7. 이후 발생분",
+    "kind": "justifiable",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "law_ignorance": false,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": true,
+    "holding": "no_penalty",
+    "holding_reason": "third_party",
+    "holding_note": "원심은 2013. 2. 6. 이전 발생 납부불성실가산세는 정당한 사유로 위법하지만 2013. 2. 7. 이후 발생분은 적법하다고 했다. 대법원은 이전 부분에 관한 원심 판단은 정당하다며 피고들의 상고를 기각하고, 납부기한 당시 정당한 사유가 있었던 이상 2013. 2. 7. 이후 발생분도 부과할 수 없다며 그 부분을 파기환송했다.",
+    "legal_rules": [
+     "가산세를 면할 정당한 사유가 있는지 여부는 특별한 사정이 없는 한 개별 세법에 따른 신고·납부기한을 기준으로 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": "가산세는 세법에서 규정한 신고·납세 등 의무 위반에 대한 제재인 점, 구 국세기본법이 세법에 따른 신고기한이나 납부기한까지 과세표준 등의 신고의무나 국세의 납부의무를 이행하지 않은 경우에 가산세를 부과하도록 정하고 있는 점 등에 비추어 보면, 가산세를 면할 정당한 사유가 있는지는 특별한 사정이 없는 한 개별 세법에 따른 신고·납부기한을 기준으로 판단하여야 한다."
+ },
+ {
+  "case": "2020두49539",
+  "date": "2022-12-01",
+  "file": "대법원_2022-12-01_2020두49539.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 관세법(2018. 12. 31. 법률 제16093호로 개정되기 전의 것)",
+   "law_promulgation_no": "16093"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "운송계약 변경합의에 따라 자본비를 특정 항차 운임에만 포함해 신고했다가 세관 지적으로 수정신고·가산세 납부 후 한 가산세 면제신청 거부처분의 위법 여부",
+    "kind": "justifiable",
+    "event_date": null,
+    "penalty_type": "underreport",
+    "law_ignorance": false,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "no_penalty",
+    "holding_reason": "other",
+    "holding_note": "원고는 2010. 1. 15. 수송자와 자본비를 상환 직전 항차에 일시 지급하기로 변경합의하고 그에 따라 신고했으나 세관 지적으로 2017. 9. 14.~10. 13. 197건을 수정신고하고 가산세를 납부한 뒤 구 관세법 시행령 제39조 제2항 제5호에 따른 면제를 신청했고 피고들은 거부했다. 원심은 변경합의로 항차별 운임 자체가 변경되어 최초신고에 잘못이 없고 신고·납부의무 위반이 없는 이상 그 자체로 정당한 사유가 있다며 거부처분이 위법하다고 했고, 대법원은 이를 수긍해 피고들의 상고를 기각했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2024두66181",
+  "date": "2025-06-12",
+  "file": "대법원_2025-06-12_2024두66181.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "관계관청 심의통과 등을 포함한 예술창작품 선정·제작·설치 계약에 따른 용역 공급이 부가가치세 면제대상인지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 이 사건 각 계약이 건물 준공을 위한 종합적인 용역 공급으로서 예술창작품과 심의통과 등이 독자성이 없어 면세 거래가 아니라고 보았고, 대법원은 이를 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "계약에 따른 공급 전체를 예술창작품 면세 대상으로 오인하여 세금계산서를 발급하지 않고 부가가치세를 신고·납부하지 않은 원고에게 가산세를 면할 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": null,
+    "penalty_type": "underreport",
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "undetermined",
+    "holding_reason": "dispute",
+    "holding_note": "원심은 계약서상 하나의 용역으로 기재되어 두 개의 공급으로 볼 여지가 처음부터 없었고 면세 오인은 단순한 법률의 부지·오해라며 정당한 사유를 부정했다. 대법원은 구 문화예술진흥법 제9조 제1항 준수를 위한 계약으로 처분문서에 심의통과 등과 면세 대상인 예술창작품 제작 내용이 혼재되어 원고가 단일 용역인지 별개 공급인지 일의적으로 평가할 수 있었다고 단정할 수 없고, 예술창작품 가액 비중이 약 73% 또는 86%여서 전체를 면세로 오인했을 가능성도 배제할 수 없다며, 계약 당시 당사자들의 실제 인식 등을 더 심리해 오인이 무리가 아니었는지 판단하라고 각 가산세 부분을 파기환송했다(세금계산서 미발급 관련 가산세 포함).",
+    "legal_rules": [
+     "세법상 가산세는 과세권의 행사 및 조세채권의 실현을 용이하게 하기 위하여 납세의무자가 정당한 이유 없이 법에 규정된 신고, 납세 등 각종 의무를 위반하였을 때 법이 정하는 바에 따라 부과하는 행정상의 제재이므로, 단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당하다고 볼 수 있는 사정이 있을 때 또는 그 의무의 이행을 그 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다.",
+     "처분문서는 그 진정성립이 인정되면 특별한 사정이 없는 한 문언의 내용에 따라 당사자의 의사표시가 있었던 것으로 객관적으로 해석하여야 하고, 계약 해석에 이견이 있으면 문언의 내용, 약정의 동기와 경위, 목적 및 당사자의 진정한 의사 등을 종합하여 논리와 경험칙에 따라 합리적으로 해석하여야 한다."
+    ]
+   }
+  ],
+  "quote": "단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의(疑意)로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당하다고 볼 수 있는 사정이 있을 때 또는 그 의무의 이행을 그 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다."
+ },
+ {
+  "case": "2026두30500",
+  "date": "2026-08-12",
+  "file": "대법원_2026-08-12_2026두30500.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영세율 대상 국외공급 용역에 일반세율로 발급한 세금계산서를 영세율로 바로잡은 수정세금계산서 발급이 적법한지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": null,
+    "impossibility": null,
+    "third_party_fault": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 일반세율 적용 발급이 부가가치세법 시행령 제70조 제1항 제9호의 '세율을 잘못 적용하여 발급한 경우'에 해당해 수정세금계산서 발급이 적법하다고 했고, 대법원은 이를 수긍해 본세 부분 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "공급자가 체납한 2019년 제1기~2020년 제2기에 일반세율 세금계산서로 매입세액을 공제받았다가 수정신고로 납부한 과소신고·납부지연 가산세에 정당한 사유가 있는지",
+    "kind": "justifiable",
+    "event_date": "2020-12-31",
+    "penalty_type": "underreport",
+    "law_ignorance": null,
+    "interpretive_dispute": null,
+    "authority_reliance": true,
+    "impossibility": null,
+    "third_party_fault": true,
+    "holding": "undetermined",
+    "holding_reason": "third_party",
+    "holding_note": "원심은 원고가 영세율 적용을 알지 못한 단순한 법률의 부지·오해라며 정당한 사유를 부정했다. 대법원은 일반세율 적용과 매입세액 공제가 부가가치세 집행기준 60-0-19에 기초한 거래 전제였고(집행기준의 법규성은 없다고 하면서도), 소외 회사가 제대로 납부했다면 2017~2018년분처럼 공제가 사실상 용인되었을 것이며, 체납 시작 후에도 원고가 부가가치세 상당액을 계속 지급한 점에서 체납을 예견하지 못했을 가능성이 있다고 했다. 체납 예견 가능성과 스스로 공제를 포기할 기대가능성을 더 심리하라며 각 가산세 부분을 파기환송했다(event_date는 마지막 과세기간 말).",
+    "legal_rules": [
+     "세법상 가산세는 과세권의 행사 및 조세채권의 실현을 용이하게 하기 위하여 납세의무자가 정당한 이유 없이 법에 규정된 신고, 납세 등 각종 의무를 위반하였을 때 법이 정하는 바에 따라 부과하는 행정상의 제재이므로, 단순한 법률의 부지나 오해의 범위를 넘어 세법해석상 의의로 인한 견해의 대립이 있는 등으로 인해 납세의무자가 그 의무를 알지 못하는 것이 무리가 아니었다고 할 수 있어서 그를 정당하다고 볼 수 있는 사정이 있을 때 또는 그 의무의 이행을 그 당사자에게 기대하는 것이 무리라고 하는 사정이 있을 때 등 그 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 이러한 제재를 과할 수 없다.",
+     "국세청의 기본통칙과 이를 보완하는 세법집행기준은 행정규칙에 불과하여 법원이나 국민을 기속하는 법규가 아니므로, 과세처분이 납세의무 성립 당시의 조세법규에 근거한 이상 그 내용이 기본통칙 및 세법집행기준과 상이하더라도 그 점만으로 과세처분이 위법하다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ }
+]

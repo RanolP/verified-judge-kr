@@ -1,0 +1,4 @@
+# calibrated가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+2014두44847-3 # 기대 lawful; date := 20171222, claimedYear := false, item := some .expense, accounting := some true, la — 원고들은 신계약비가 지출연도에 전액 손금이라고 주장했다. 대법원은 보험업회계처리준칙의 신계약비 조항이 과세실무상 확고한 관행이고, 보험료 수입시기에 대응하는 수익비용대응 원칙에 맞으며 자의적 조작 
+2017두169-2 # 기대 unlawful; date := 20171012, claimedYear := true, item := some .expense, accounting := some false, la — 원고는 2002~2006년 기업회계상 비용으로 인식한 주식보상비용을 손금불산입(유보)했고, 2007년 사업양도로 남은 부채가 소멸했다. 원심은 그 부분을 손금불산입(기타)으로 처리해 손금산입을 부인
+2026두30077-7 # 기대 undetermined; date := 20260902, claimedYear := false, item := some .interest, fixed := some true, statut — 원심은 계약 해제로 연부이자 소득이 실현되지 않는 것으로 확정되었다는 주장을 배척하고 처분을 적법하다고 했다. 대법원은 연부이자 약정이 매매계약 존속을 전제로 한 부수적 합의일 여지가 있다고 보았다

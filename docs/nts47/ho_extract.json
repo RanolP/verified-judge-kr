@@ -1,0 +1,979 @@
+[
+ {
+  "case": "76누277",
+  "date": "1977-06-07",
+  "file": "대법원_1977-06-07_76누277.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "농업협동조합법 제8조에 따라 조합의 세금이 감면되는 경우 가산세도 함께 감면되는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 국세기본법 제47조에 따라 가산세는 감면되는 국세에 당연히 포함되지 않고, 농업협동조합법 제8조는 국세기본법보다 우선하는 특별법이 아니라며 원고 주장을 배척했다. 대법원은 원심의 법률해석이 정당하다고 보아 상고를 기각했다.",
+    "legal_rules": [
+     "농업협동조합법 제8조는 국세기본법보다 우선 적용되어야 할 특별법이라 할 수 없으므로, 조합에 대해 국세가 감면되는 경우에도 가산세가 함께 감면되는 것은 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "직원퇴직급여기금 적립금이 직원 급여에서 지급된 것인지(사실인정)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "퇴직기금 적립금은 직원 고정급여에서 일정비율로 추렴한 것으로 결국 직원 급여에서 지급된다는 원심 사실인정을 정당하다고 보았다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "농업협동조합법 8조는 국세기본법보다 우선 적용되어야 할 특별법이라 할 수 없으므로 위 조합에 대해 국세가 감면되는 경우에도 가산세가 함께 감면되는 것은 아니다."
+ },
+ {
+  "case": "79누78",
+  "date": "1979-07-24",
+  "file": "대법원_1979-07-24_79누78.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "개정전 조세감면규제법(1974.12.19. 법률 제2678호)",
+   "law_promulgation_no": "2678"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인세가 면제되는 농업협동조합법상 조합에 법인세법 제41조 가산세(자료제출 의무불이행 가산세 등)를 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 가산세가 법인세의 일종이어서 면제된다며 부과처분을 무효로 보았다. 대법원은 국세기본법 제47조 제2항과 개정전 조세감면규제법 제2조 제2항이 농업협동조합법보다 우선 적용되므로, 이 가산세가 자료제출 의무불이행으로 부과될 수 있는 것이라면 면제 대상에서 제외된다며, 가산세의 종류를 가리지 않은 원심을 심리미진 등으로 파기환송했다.",
+    "legal_rules": [
+     "국세기본법 제47조 제2항에 따라 당해 국세를 감면하는 경우 가산세는 그 감면하는 국세에 포함되지 아니하고, 국세기본법과 개정전 조세감면규제법은 조세감면에 관한 한 농업협동조합법보다 우선 적용된다."
+    ]
+   }
+  ],
+  "quote": "국세기본법 제47조 제2항에 의하면 가산세는 당해 세법이 정하는 국세의 세목으로 하되 당해 국세를 감면하는 경우에는 가산세는 그 감면하는 국세에 포함하지 아니하는 것으로 한다고 규정하고 있고 ... 이들 법률은 조세감면에 관한한 농업협동조합법보다 우선 적용된다고 보아야 한다."
+ },
+ {
+  "case": "79누289",
+  "date": "1980-12-23",
+  "file": "대법원_1980-12-23_79누289.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "국세기본법(1974.12.21 법률 제2697호)",
+   "law_promulgation_no": "2697"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외자도입법상 법인세 면제 법인에 대하여 1975. 1. 1. 이후 과소신고 가산세를 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "조세감면규제법 제2조 제2항 시행(1975. 1. 1.) 후에는 본세인 법인세가 면제되더라도 가산세는 면제되지 않고, 법인세 면제만으로 과세표준 신고의무가 면제되지 않으므로 과소신고한 원고는 과소신고 가산세를 납부할 의무가 있다는 원심을 수긍했다.",
+    "legal_rules": [
+     "조세감면규제법 제2조 제2항이 시행된 1975. 1. 1.부터는 본세인 법인세가 면제되더라도 법인세 가산세는 면제되지 아니한다.",
+     "법인세가 면제되더라도 그것만으로 과세표준 신고의무 자체가 면제되는 것은 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "1977 사업연도 지급보고서 미제출 가산세 중 부가가치세법 시행(1977. 7. 1.) 이후 발생분이 면제되는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "부가가치세 실시에 따른 세법조정에 관한 임시조치법 제4조로 법인세법 제66조가 삭제되어 1977. 7. 1.부터 지급보고서 제출의무가 면제되므로, 그 이후 발생분 가산세는 부과할 수 없다(그 전 발생분은 부칙 제3조에 따라 종전 예대로 부과). 원심은 1977년도 가산세 전부를 적법하다고 했으나 대법원은 이를 구분하지 않았다며 해당 부분(42,196,112원)을 파기환송했다.",
+    "legal_rules": [
+     "부가가치세법 시행 전 발생한 지급보고서 제출의무 불이행 가산세는 임시조치법 부칙 제3조에 따라 종전 법인세법에 의해 부과되나, 그 이후 발생분은 임시조치법 제4조에 의하여 면제된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "국세기본법 제47조·조세감면규제법 제2조 신설 전 기간에 법인세 면제 법인에 법인세 가산세만 독립하여 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "법인세법 소정의 가산세는 법인세의 일종이므로 특별규정이 없는 한 법인세 면제 법인에 가산세만 독립하여 부과할 수 없고, 특별규정 신설 전인 1975. 5. 1. 이전에는 원고에게 법인세 가산세만 떼어 부과할 수 없다는 원심을 수긍하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "법인세법 소정의 가산세는 법인세의 일종이므로 특별규정이 없는 한 본세인 법인세가 면제되는 법인에 대하여 가산세를 독립하여 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "조세감면규제법 제2조 제2항이 시행된 1975.1.1 부터는 본세인 법인세가 면제된다고 하더라도 법인세가산세는 면제되지 아니한다."
+ },
+ {
+  "case": "83누448",
+  "date": "1984-06-26",
+  "file": "대법원_1984-06-26_83누448.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도차익 예정신고·확정신고 불이행을 이유로 배율방법에 의한 기준시가로 양도차익을 산정한 처분의 적부 및 명목소득 과세",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "본세(양도소득세) 산정에 관한 쟁점으로, 배율방법에 의한 기준시가 산정과 물가상승에 따른 명목소득 과세가 적법하다고 보았다.",
+    "legal_rules": [
+     "소득세법 제23조는 현실의 양도가액과 취득가액의 차액을 양도소득 과세대상으로 하며, 물가상승에 따라 명목소득만 발생한 경우에도 양도소득으로 과세한다는 취지이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도소득세 신고 및 납부불성실가산세와 방위세 납부불성실가산세의 근거규정(소득세법 제121조 제1항·제3항, 방위세법 제9조)이 위헌인지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고가 자산양도차익예정신고나 과세표준확정신고를 이행하지 않은 사실이 확정되었고, 가산세 근거규정들이 헌법에 위반되지 않는다며 위헌 주장을 배척했다. 신고불성실과 납부불성실(방위세 포함) 가산세가 함께 문제되었다.",
+    "legal_rules": [
+     "국세기본법 제47조에 근거한 가산세는 세법이 정하는 의무를 위반한 자에게 부과되는 조세세목으로서, 납세의무위반의 발생을 방지하고 징세의 실적을 거두려는 취지에서 나온 것이다.",
+     "가산세에 관한 소득세법 제121조 제1항, 제3항과 방위세법 제9조는 위헌이 아니다."
+    ]
+   }
+  ],
+  "quote": "세법상 가산세는 세법이 정하는 의무를 위반한 자에게 부과하는 것이고, 이에 의하여 납세의무 위반의 발생을 방지하고 징세의 실적을 거두려는 취지에서 나온 것으로서 조세의 세목으로 하고 있으며(국세기본법 제47조)"
+ },
+ {
+  "case": "87누1034",
+  "date": "1988-02-09",
+  "file": "대법원_1988-02-09_87누1034.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사후 내국신용장 개설로 수정세금계산서를 받아 수정신고기간 내 수정신고하며 당초 공제 매입세액을 추가납부한 경우 부가가치세 과소납부가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "당초 신고납부와 이후 수정신고(1986. 1. 25.)는 모두 부가가치세법이 정한 정당한 절차에 따른 것이어서 세법상 의무위반이 없으므로, 추가납부액의 5/100 과소납부가산세 부과처분은 위법하다는 원심을 수긍했다.",
+    "legal_rules": [
+     "국세기본법 제47조 제1항의 가산세는 세법상 의무불이행에 대하여 세금의 형식으로 과징하는 일종의 행정상 제재이므로, 가산세를 부과하려면 세법상 의무위반이 있음을 전제로 하여야 한다."
+    ]
+   }
+  ],
+  "quote": "가산세제도를 규정하고 있는 바, 이는 세법상의 의무불이행에 대하여 세금의 형식으로 과징하는 일종의 행정상의 제재인 것이므로 가산세를 부과하기 위하여는 세법상 의무위반이 있음을 그 전제로 하여야 할 것이다."
+ },
+ {
+  "case": "91누5341",
+  "date": "1991-11-26",
+  "file": "대법원_1991-11-26_91누5341.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공동매수인이 소 취하하면서 받은 합의금이 기타소득(위약금·배상금)인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "합의금 800,000,000원은 양도소득이 아니라 소득세법 제25조 제1항 제9호의 기타소득이라는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "종합소득을 양도소득세로 신고납부한 것이 세법을 몰라서였다는 사정이 가산세를 면할 정당한 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 원고는 종합소득으로 신고하라는 권고를 받고도 양도소득세로 신고했고, 설사 오인이었더라도 세법 부지에 불과하여 정당한 사유가 아니므로 가산세 부과가 적법하다고 보았다.",
+    "legal_rules": [
+     "세법상 가산세는 개별 세법이 정한 의무의 이행을 확보할 목적으로 그 의무를 해태하였을 때 가하여지는 행정벌적 성격의 제재이므로 의무 해태에 정당한 사유가 있으면 부과할 수 없다.",
+     "세법을 숙지하지 못한 것은 가산세를 부과할 수 없는 정당한 사유가 아니다."
+    ]
+   }
+  ],
+  "quote": "설사 원고의 신고납부가 소론과 같은 오인 때문이라고 하더라도 이는 세법을 숙지하지 못한 것에 불과할 따름이므로 이로써 가산세를 부과할 수 없는 정당한 사유라고는 할 수 없다 할 것이다."
+ },
+ {
+  "case": "91누13113",
+  "date": "1992-04-28",
+  "file": "대법원_1992-04-28_91누13113.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부가가치세를 신고하고 납부하지 않은 사업자에 대한 납부불성실가산세 부과·징수처분에서 당초 신고의 당부나 수정신고에 따른 경정거부의 당부를 다툴 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "원고는 1990. 7. 2. 1990년 제1기분 부가가치세를 신고하고 납부세액을 납부하지 않았고, 피고가 1990. 7. 19. 납부불성실가산세를 합하여 납세고지했다. 신고로 확정된 세액을 납부할 의무를 위반한 이상 가산세 부과는 적법하고, 수정신고(1990. 8. 25.)나 경정거부(1991. 2. 5.)의 당부는 이 처분에서 다툴 수 없다고 보았다.",
+    "legal_rules": [
+     "부가가치세 신고 후 납부세액을 납부하지 않아 납부불성실가산세를 합하여 납세고지한 처분은 확정된 세액의 징수처분과 가산세 부과·징수처분이 혼합된 처분이다.",
+     "당초 신고와 수정신고가 하나가 되어 납세의무를 확정하는 것은 아니며, 경정거부처분을 다투지 않고 당초 신고에 따른 징수처분이나 가산세 부과·징수 절차에서 당초 신고의 당부를 다툴 수 없다."
+    ]
+   }
+  ],
+  "quote": "원고는 적법한 절차에 따라 부가가치세 과세표준과 납부세액의 확정신고를 하는 이상 그 신고와 함께 그 과세기간에 대한 납부세액을 납부하여야 하는 것이고(부가가치세법 제19조 제2항), 피고는 이를 납부하지 아니하는 원고에게 가산세를 부과 징수할 수 있는 것이며"
+ },
+ {
+  "case": "91누9596",
+  "date": "1992-05-26",
+  "file": "대법원_1992-05-26_91누9596.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "지급조서미제출가산세만 추가 부과한 처분이 당초 증액경정처분을 다시 결정하는 재경정처분인지, 당초 경정처분(본세) 취소청구의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "가산세만 추가 부과한 처분은 당초 경정처분과 별개의 과세처분이므로 당초 경정처분이 흡수·소멸되지 않고, 전심절차를 거치지 않은 당초 경정처분(본세) 취소청구는 부적법하다며 원심 중 피고 패소부분을 파기환송했다.",
+    "legal_rules": [
+     "가산세는 세법상 의무를 정당한 이유 없이 위반한 납세자에게 부과하는 행정상 제재로서, 징수 편의상 본세 세목으로 하여 함께 징수할 뿐 세법에 따라 성립·확정되는 국세와는 본질적으로 성질이 다르다.",
+     "당초 경정처분의 과세표준과 세액은 그대로 둔 채 지급조서 제출의무 위반을 이유로 가산세만 추가 부과한 처분은 당초 경정처분과 별개의 처분으로 재경정처분이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "가공거래로 본 매입이 실제 거래인 경우 그에 따른 상여처분 금액을 전제로 한 1984·1985 사업연도 지급조서미제출가산세 부분의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고가 철재프레임 등을 실제로 매입했다고 인정하여 그 매입을 가공거래로 본 부분은 위법하다고 보고, 지급조서미제출가산세 중 180,000원·600,000원을 초과하는 부분을 취소했다. 대법원은 실제 매입 사실인정(상고이유 제2점)을 수긍했으나, 본세 경정처분 부분의 부적법을 이유로 피고 패소부분 전체를 파기환송했다. 대법원 판단 방향상 가공거래 전제 가산세 부분은 위법.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "과세관청이 당초 1988.2.16. 증액경정처분을 할 당시 인정한 법인세의 과세표준과 세액은 그대로 둔 채 경정하지 아니하고, 다만 ... 가산세만을 추가하여 부과하기로 한 처분은, 당초의 경정처분과는 별개의 과세처분으로서"
+ },
+ {
+  "case": "93누6744",
+  "date": "1993-06-08",
+  "file": "대법원_1993-06-08_93누6744.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천징수납부불성실가산세가 본세 납부기한(소득금액변동통지 수령 여부) 전에 부과된 것인지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "withholding",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 소득금액변동통지(1984. 3. 31.자) 수령을 인정할 증거가 없어 납기 전인 1984. 4. 12. 가산세를 부과한 것이 위법하다고 직권 판단했으나, 대법원은 통지가 1984. 3. 30. 발송되었고 3. 31. 수령을 엿볼 수 있는데도 송달 여부를 심리하지 않았다며 파기했다. 방향상 납기 전 부과라는 위법사유는 인정되지 않음.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "본세 쟁송 중이거나 회사정리절차개시 단계에 있었다는 사정이 원천징수납부의무 해태의 정당한 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": "withholding",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 원심은 정당한 사유가 있어 가산세가 위법하다고 했으나, 대법원은 가산세에는 고의·과실이 고려되지 않고 쟁송 중이거나 정리절차개시 단계라는 사정은 정당한 사유가 아니라며 파기환송했다(방향상 적법).",
+    "legal_rules": [
+     "세법상 가산세는 납세자가 정당한 이유 없이 신고·납세 등 각종 의무를 위반한 경우 부과되는 행정상 제재로서 납세자의 고의·과실은 고려되지 않는다.",
+     "본세 과세처분취소소송을 제기했거나 회사정리절차개시 단계에 있었다는 사정만으로 소득금액변동통지에 따른 납부의무를 이행하지 않은 것이 정당하다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "세법상 가산세는 과세권의 행사 및 조세채권의 실현을 용이하게 하기 위하여 납세자가 정당한 이유없이 법에 규정된 신고 납세 등 각종 의무를 위반한 경우에 개별세법이 정하는 바에 따라 부과되는 행정상의 제재로서 납세자의 고의 과실은 고려되지 않는다"
+ },
+ {
+  "case": "94누12692",
+  "date": "1995-04-11",
+  "file": "대법원_1995-04-11_94누12692.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "조세감면규제법(1993.12.31. 법률 제4666호로 개정되기 이전의 것), 법인세법 제41조 제1항 제2호(1993.12.31. 법률 제4664호로 개정되기 전의 것)",
+   "law_promulgation_no": "4666"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "조세감면규제법에 의해 법인세특별부가세가 면제되는 양도차익을 신고하지 않은 금융기관에 과소신고가산세를 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "조세감면규제법 제3조 제2항에 따라 감면되는 조세에 가산세는 포함되지 않고, 비과세가 아니라 면제일 뿐인 양도차익은 여전히 법인세법 제26조의 신고대상이므로 원고는 '신고하여야 할 과세표준에 미달하게 신고한 경우'에 해당하여 가산세 부과대상이 된다는 원심을 수긍했다.",
+    "legal_rules": [
+     "본세인 법인세특별부가세가 조세감면규제법에 의하여 면제된다고 하여 그에 대한 가산세가 면제되는 것은 아니다.",
+     "본세가 비과세되는 경우가 아니라 면제될 뿐인 경우에는 법인세법 제26조에 의한 신고의무가 면제된다고 할 수 없다.",
+     "법인세법 제41조 제1항 단서의 '산출세액'은 신고된 과세표준금액에 세율을 곱하여 산출된 것으로 세액공제·감면 전의 금액을 의미한다."
+    ]
+   }
+  ],
+  "quote": "조세감면규제법의 규정에 따라 감면대상이 될 뿐 비과세의 대상이라고 할 수는 없는 이 사건 양도차익은 여전히 신고의 대상이 된다 할 것이므로, 원고는 법인세법 제41조 제1항 제2호에서 규정하고 있는 '신고하여야 할 과세표준에 미달하게 신고한 경우'에 해당되어 가산세부과처분의 대상이 됨을 면할 수 없다"
+ },
+ {
+  "case": "94누3582",
+  "date": "1995-04-28",
+  "file": "대법원_1995-04-28_94누3582.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도 후 직권 경정된 개별공시지가를 소급 적용하여 양도소득세를 과세한 처분의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1991. 6. 28. 양도한 토지에 대해 1991. 7. 1. 경정된 1990년도 공시지가를 기준으로 한 본세 과세처분이 적법하다는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "양도 후 경정된 개별공시지가를 기준으로 신고·납부할 것을 기대할 수 없는 것이 양도소득세 과소신고·납부 가산세를 면할 정당한 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 양도 당시 경정 전 공시지가만 공시되어 있었고, 경정은 훈령에 규정되어 일반 납세자가 알기 어려운 점 등에 비추어 경정된 공시지가로 신고·납부할 것을 기대하기 어려워 정당한 사유가 있으므로 가산세 부과처분은 위법하다는 원심을 수긍하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "세법 해석상 의의로 인한 견해 대립에 기인하여 신고·납부를 잘못한 경우 등 납세자에게 의무 이행을 기대하는 것이 사회통념상 무리인 때에는 가산세를 부과할 수 없는 정당한 사유가 있다."
+    ]
+   }
+  ],
+  "quote": "원고에게 양도 후에 경정된 개별공시지가를 기준으로 양도소득세를 신고·납부할 것을 기대하는 것은 사회통념상 무리가 있다 하지 않을 수 없고, 따라서 원고에게 양도소득세의 과소신고납부를 탓할 수 없는 정당한 사유가 있으므로 이 사건 양도소득세 부과처분 중 가산세부과처분은 위법하다"
+ },
+ {
+  "case": "95누92",
+  "date": "1995-11-07",
+  "file": "대법원_1995-11-07_95누92.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세감면규제법(1990.12.31. 법률 제4285호로 개정되기 전의 것)",
+   "law_promulgation_no": "4285"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부동산 거래가 부동산매매업에 해당하는지, 추계 과세표준 결정, 공공사업용 토지 감면규정의 종합소득세 적용 여부, 부가가치세 과세대상 여부 등 본세 쟁점",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고의 부동산 거래는 계속적·반복적 사업활동으로 부동산매매업에 해당하고, 구 조세감면규제법 제57조 제1항의 감면은 종합소득세에 확장 적용되지 않으며, 신축 건물 양도는 부가가치세 과세대상이라는 원심을 수긍했다.",
+    "legal_rules": [
+     "비과세나 조세감면 요건 규정은 엄격하게 해석하여야 하므로, 양도소득세·특별부가세만을 대상으로 한 공공사업용 토지 감면규정을 종합소득세에 확장·유추적용할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "부동산 양도소득이 양도소득인지 종합소득인지 구분하지 못한 것이 가산세를 면할 정당한 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 양도소득과 종합소득을 구분하지 못한 것은 세법 부지에 불과하여 정당한 사유가 아니므로 가산세 부과가 적법하다는 원심을 수긍했다. 자진납부세액 미공제 주장은 새로운 주장으로 배척.",
+    "legal_rules": [
+     "세법상 가산세는 납세자가 정당한 이유 없이 신고·납세의무 등을 위반한 경우 부과하는 행정상 제재로서 고의·과실은 고려되지 않으며, 법령의 부지는 정당한 사유에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "원고가 이 사건 부동산 양도에 따른 소득이 양도소득인지 종합소득인지를 구분하지 못하였다는 사정이 있다 하더라도 이는 세법을 제대로 알지 못한 것에 불과할 따름이어서 이 사건 가산세 부과에 잘못이 없다"
+ },
+ {
+  "case": "95누10181",
+  "date": "1995-11-14",
+  "file": "대법원_1995-11-14_95누10181.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1988. 12. 26. 법률 제4019호로 개정되기 전의 것)",
+   "law_promulgation_no": "4019"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2년간 가동하지 않은 공장 양도의 양도소득세 면제대상 여부 및 신의성실의 원칙·비과세관행 위배 여부",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "본세 쟁점. 면제대상 공장이 아니고, 국세청장 회신은 일반론적 견해표명에 불과하여 신의칙·비과세관행 위배가 아니라는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "국세청장 회신에 따라 감면신청하고 과세관청이 전액 감면 예정결정했다가 감사원 지적으로 추징한 경우 양도소득세·방위세 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 원고가 감면신청서를 첨부해 1988. 5. 30. 예정신고하고 피고가 전액 감면 예정결정했다가 감사원 지적으로 추징한 사정에서는 의무를 알지 못한 데 무리가 없거나 의무 이행을 기대하기 어려워 정당한 사유가 있으므로 양도소득세 및 방위세 가산세 부과처분은 위법하다는 원심을 수긍하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "가산세는 납세의무자가 의무를 알지 못한 것이 무리가 아니었다고 할 수 있어 정당시할 사정이 있거나 의무 이행을 기대하는 것이 무리라는 사정이 있는 등 정당한 사유가 있으면 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "이 사건 과세처분 중 양도소득세 및 방위세에 대한 각 가산세부과처분은 모두 위법하다고 판단하였는바, 원심의 이러한 판단은 정당하고"
+ },
+ {
+  "case": "95누17274",
+  "date": "1996-10-11",
+  "file": "대법원_1996-10-11_95누17274.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "연장된 납부기한 전 무효인 납세담보 주식의 처분·충당을 신청했으나 거부되어 기한 내 납부하지 못한 경우 법인세 무납부가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": "1993-09-29",
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 1994. 12. 22. 국세기본법 개정(법률 제4810호) 이전의 납세담보 약정은 무효이므로 원고는 담보를 언제든 반환받아 처분할 수 있었고, 피고는 충당 신청 시 담보를 반환하는 등 조치를 했어야 하므로 경영난의 원고가 연장된 납부기한(1993. 9. 29.)에 납부하지 못한 데 정당한 사유가 있다고 보았다. 원심 이유는 잘못이나 결론은 정당하다며 피고 상고를 기각했다.",
+    "legal_rules": [
+     "가산세는 납세의무자가 의무를 알지 못한 것이 무리가 아니었거나 의무 이행을 기대하는 것이 무리라는 사정이 있는 등 의무해태를 탓할 수 없는 정당한 사유가 있으면 부과할 수 없다.",
+     "1994. 12. 22. 국세기본법 개정(법률 제4810호) 이전에 납세기한을 연장하면서 한 납세담보약정은 법률상 근거가 없어 무효이다."
+    ]
+   }
+  ],
+  "quote": "심한 경영난을 겪고 있던 원고가 연장된 납부기한에도 세액을 납부하지 못한 데에는 정당한 사유가 있다 할 것이다."
+ },
+ {
+  "case": "95누14602",
+  "date": "1997-05-16",
+  "file": "대법원_1997-05-16_95누14602.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 개정되기 전의 것), 구 조세감면규제법(1991. 12. 27. 법률 제4451호로 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "개별공시지가 재조사청구 결정이 확정신고기한 후에 내려진 것이 양도소득 과세표준확정신고의무 해태의 정당한 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 재조사청구에 대한 하향 경정결정이 확정신고기한 경과 후에 내려졌다는 사정은 확정신고의무 해태의 정당한 사유가 아니라는 원심을 수긍했다.",
+    "legal_rules": [
+     "세법상 가산세는 행정상 제재로서 납세자의 고의·과실은 고려되지 않고, 의무해태를 탓할 수 없는 정당한 사유가 있는 경우에만 부과할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도소득세가 조세감면규제법으로 감면되는 경우 신고불성실가산세를 감면세액 공제 전 산출세액 기준으로 계산하는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "본세가 감면되어도 가산세는 감면되지 않고, 구 소득세법 제121조 제1항의 '산출세액'은 감면세액 공제 전 금액이므로, 과세표준확정신고의무 해태에 대한 신고불성실가산세를 산출세액 415,873,716원의 10%인 41,587,371원으로 인정한 원심이 정당하다고 보았다.",
+    "legal_rules": [
+     "국세기본법 제47조 제2항 단서와 조세감면규제법 제3조 제2항에 따라 본세인 양도소득세가 감면된다고 하여 그에 대한 가산세가 감면되는 것은 아니다.",
+     "구 소득세법 제121조 제1항의 신고불성실가산세 계산의 기초인 '산출세액'은 세액공제·감면세액을 공제하기 전의 금액이다."
+    ]
+   }
+  ],
+  "quote": "원심이 원고의 과세표준확정신고의무 해태에 대한 신고불성실가산세액을 산출세액 금 415,873,716원의 100분의 10에 상당한 금 41,587,371원으로 인정한 조치는 정당하고"
+ },
+ {
+  "case": "96누6745",
+  "date": "1997-06-13",
+  "file": "대법원_1997-06-13_96누6745.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법 제60조(1978. 12. 5. 법률 제3098호로 개정된 후 1994. 12. 22. 법률 제4803호로 개정되기 전의 것)",
+   "law_promulgation_no": "3098"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "헌법불합치결정된 구 소득세법 제60조(기준시가) 적용 및 환지예정지 잠정등급에 의한 취득가액 산정의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "본세 쟁점. 헌법불합치결정 후에도 개정 전 구 소득세법 제60조를 잠정 적용할 수 있고, 취득일(1988. 9. 1.) 당시 효력 있던 178등급에 기초한 취득가액 산정이 적법하다는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "양도소득세·방위세 가산세가 과세관청의 귀책사유(토지등급가액 잘못 적용 후 증액경정)로 발생한 것으로서 재산권보장원칙에 반하여 무효인지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "이 사건 가산세는 원고가 과세표준확정신고기간 내에 신고 및 자진납부의무를 이행하지 않아 부과된 것일 뿐 피고의 증액경정으로 발생한 것이 아니라는 원심을 수긍하고, 위헌·무효 주장을 배척했다. 신고불성실과 납부불성실이 함께 문제되었다.",
+    "legal_rules": [
+     "세법상 가산세는 납세의무자가 정당한 이유 없이 신고의무나 납부의무를 위반한 경우 고의·과실을 묻지 않고 부과하는 행정상 제재이다."
+    ]
+   }
+  ],
+  "quote": "이 사건 양도소득세 및 방위세에 관한 가산세는 원고가 당초 과세표준확정신고기간 내에 그 신고 및 자진납부의무를 이행하지 아니함으로써 그에 대한 행정상의 제재로서 부과되는 것일 뿐"
+ },
+ {
+  "case": "96누8543",
+  "date": "1997-06-13",
+  "file": "대법원_1997-06-13_96누8543.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도소득세 신고불성실가산세를 조세감면규제법상 감면세액 공제 전 산출세액의 10%로 계산하는지, 감면세액 공제 후 결정세액의 10%로 계산하는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "원심은 감면세액 300,000,000원을 공제한 금액의 10%만 신고불성실가산세라고 했으나, 대법원은 과세표준확정신고의무 해태에 대한 신고불성실가산세는 감면 전 산출세액의 10%라며 원심을 파기환송했다. 대법원 법리 방향상 산출세액 기준 가산세 부과는 적법.",
+    "legal_rules": [
+     "양도소득세 과세표준확정신고의무 해태에 대한 신고불성실가산세액은 산출세액의 100분의 10이지, 조세감면규제법상 감면세액 등을 공제한 결정세액의 100분의 10이 아니다."
+    ]
+   }
+  ],
+  "quote": "양도소득세의 과세표준확정신고의무 해태에 대한 신고불성실가산세액은 산출세액의 100분의 10에 상당하는 금액이지 그 산출세액에서 조세감면규제법 규정에 의한 감면세액 등을 공제한 결정세액의 100분의 10에 상당하는 금액이라고 할 것은 아니다"
+ },
+ {
+  "case": "95누15704",
+  "date": "1998-03-24",
+  "file": "대법원_1998-03-24_95누15704.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것)",
+   "law_promulgation_no": "4672"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사업양수인의 제2차 납세의무가 양수 재산가액을 한도로 하는지 및 본세 납부고지의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사업양수인의 제2차 납세의무는 양수 재산가액(74,992,436원)을 한도로 하나, 고지세액(43,838,110원)이 그 범위 내이므로 납부고지가 적법하다는 원심 결론을 수긍했다.",
+    "legal_rules": [
+     "구 국세기본법 제41조의 사업양수인의 제2차 납세의무는 양수한 재산의 가액을 한도로 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사업 양도·양수 후 양도인에게 부과·고지된 부가가치세·특별소비세 납부불성실가산세에 대하여 사업양수인에게 제2차 납세의무를 지울 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "본세는 양도 전 양도인의 신고로 확정되었으나, 신고 후 미납부에 따른 납부불성실가산세는 과세관청의 별도 부과처분으로 확정되는데 그 부과·고지가 사업 양수 후에 있었으므로, 양수인인 원고에게 가산세 및 가산금에 대한 제2차 납세의무를 지울 수 없다는 원심을 수긍하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "부가가치세·특별소비세는 신고 시 확정되지만, 신고를 하고도 납부하지 않은 경우 납부불성실가산세 납세의무의 확정을 위하여는 과세관청의 가산세 부과처분이 별도로 필요하다."
+    ]
+   }
+  ],
+  "quote": "그 신고를 제대로 하고서도 이를 납부하지 아니한 경우 납부불성실가산세 납세의무의 확정을 위하여는 과세관청의 가산세 부과처분이 별도로 필요한 것인바"
+ },
+ {
+  "case": "97누10895",
+  "date": "1998-07-10",
+  "file": "대법원_1998-07-10_97누10895.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 개정되기 전의 법률), 구 조세감면규제법시행령(1994. 12. 31. 대통령령 제14475호로 개정되기 전의 시행령)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자경농지 양도소득세 면제 해당 여부, 기준시가 과세원칙의 위헌 여부, 원고 제출 서면이 과세표준확정신고서인지 등 원고 상고이유",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1989. 10. 18. 취득·1994. 12. 26. 양도로 8년 미만이어서 면제대상이 아니고, 기준시가 과세원칙은 위헌이 아니며, 원고 주장의 서면은 과세표준확정신고서가 아니라는 원심을 수긍하여 원고 상고를 기각했다.",
+    "legal_rules": [
+     "자경농지 경작기간은 상속의 경우를 제외하고 양도인이 취득한 이후의 경작기간만을 계산한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "기준시가 산출세액을 실지거래가액에 의한 양도차익으로 한정할 때 가산세도 그 한도 비교 대상에 포함되는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 가산세가 포함된 부과처분 전체세액(16,041,350원) 중 실지거래가액 양도차익(10,124,030원)을 넘는 부분을 전부 취소했으나, 대법원은 가산세는 본세와 성질이 다르므로 실지거래가액 양도차익으로 한정되는 세액은 가산세를 제외한 결정세액이라며 피고 패소부분을 파기환송했다. 방향상 가산세 부분은 그 한도에 의해 취소되지 않음. 가산세의 종류는 판결에 특정되어 있지 않다.",
+    "legal_rules": [
+     "가산세는 세법상 의무를 정당한 이유 없이 위반한 납세자에게 부과하는 행정상 제재로서 본세와 본질적으로 성질이 다르므로, 기준시가 산출 총결정세액 중 실지거래가액에 의한 양도차익으로 한정되는 세액은 가산세를 제외한 결정세액이다."
+    ]
+   }
+  ],
+  "quote": "기준시가에 기초하여 산출한 총결정세액(부과처분 세액) 중 실지거래가액에 의한 양도차익으로 한정되는 세액은 가산세를 제외한 결정세액으로 봄이 상당하다고 할 것이다."
+ },
+ {
+  "case": "97누16190",
+  "date": "1999-02-12",
+  "file": "대법원_1999-02-12_97누16190.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 법률)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도 당시 기준시가(1991년도 개별공시지가)의 위법 여부 판단유탈 및 실지양도차익 계산 시 부당행위계산부인(저가양도) 적용 여부 등 본세 쟁점",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "양도일(1992. 4. 11.)이 1992년도 공시지가 고시 전이므로 1991년도 개별공시지가의 위법 여부를 판단했어야 하고, 기준시가 세액 한도가 되는 실지양도차익 계산에도 부당행위계산부인 규정이 적용되므로 저가양도 여부를 심리했어야 한다며 파기했다. 실지양도가액 51,800,000원 인정은 수긍.",
+    "legal_rules": [
+     "기준시가에 의하여 산정한 세액의 한도가 되는 실지양도차익의 계산에도 부당행위계산부인 규정은 그대로 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "기준시가 산출세액을 실지거래가액 양도차익으로 한정할 때 신고불성실·납부불성실 가산세도 한도 비교 대상에 포함되는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고가 자산양도차익 예정신고나 과세표준 확정신고를 하지 않아 피고가 신고불성실 및 납부불성실 가산세를 가산하여 1994. 4. 16. 양도소득세 34,386,090원을 부과했다. 원심은 가산세 포함 전체세액 중 실지양도차익(13,800,000원) 초과분을 전부 취소했으나, 대법원은 한도 대상은 가산세를 제외한 결정세액이라며 파기환송했다. 방향상 가산세 부분은 그 한도에 의해 취소되지 않음.",
+    "legal_rules": [
+     "가산세는 본세와 본질적으로 성질이 다르므로, 기준시가에 기초한 총결정세액 중 실지거래가액에 의한 양도차익으로 한정되는 세액은 가산세를 제외한 결정세액이다."
+    ]
+   }
+  ],
+  "quote": "기준시가에 기초하여 산출한 총결정세액(부과처분 세액) 중 실지거래가액에 의한 양도차익으로 한정되는 세액은 가산세를 제외한 결정세액으로 보아야 할 것이다"
+ },
+ {
+  "case": "98두12130",
+  "date": "1999-07-09",
+  "file": "대법원_1999-07-09_98두12130.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득세할 주민세의 과세표준에 신고불성실가산세 및 납부불성실가산세가 포함된 양도소득총결정세액이 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "가산세 자체의 적법성이 아니라 주민세 과세표준 산정 쟁점. 소득세할 주민세 과세표준은 신고불성실가산세 및 납부불성실가산세가 포함된 양도소득총결정세액이라는 원심을 수긍했다.",
+    "legal_rules": [
+     "소득세할 주민세의 과세표준은 결정세액에 구 소득세법 제121조의 가산세를 가산한 양도소득총결정세액이다."
+    ]
+   }
+  ],
+  "quote": "원심이 이 사건 토지 및 건물의 양도에 따른 소득세할 주민세의 과세표준은 신고불성실가산세 및 납부불성실가산세가 포함된 양도소득총결정세액이 된다고 판단한 것은 정당하고"
+ },
+ {
+  "case": "98두16705",
+  "date": "1999-09-17",
+  "file": "대법원_1999-09-17_98두16705.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세감면규제법(1993. 12. 31. 법률 제4666호로 전문 개정되기 전의 것), 부가가치세법(1994. 12. 22. 법률 제4808호로 개정되기 전의 것)",
+   "law_promulgation_no": "4666"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세사업자로부터 고철을 매입한 경우 구 조세감면규제법상 재활용폐자원 의제매입세액 공제 가부 및 선의·무과실 주장",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "본세 쟁점. 매입처 22인이 과세사업자이므로 의제매입세액 공제를 받을 수 없고, 요건 오인에 과실이 없더라도 공제요건을 갖춘 것으로 볼 수 없다고 보았다.",
+    "legal_rules": [
+     "구 조세감면규제법상 재활용폐자원 의제매입세액 공제 여부는 요건 충족 여부에 따라 객관적으로 정해지며, 납세의무자가 요건을 갖춘 것으로 과실 없이 잘못 알았더라도 공제할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "조세감면규제법 규정을 잘못 해석하여 매입세액 공제 대상으로 안 것이 부가가치세 신고·납부불성실가산세를 면할 정당한 사유인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 가산세에서 고의·과실은 고려되지 않고 법령의 부지는 정당한 사유가 아니므로, 법규 오해만으로는 부가가치세 신고·납부불성실가산세를 부과할 수 없는 정당한 사유가 없다는 원심을 수긍했다.",
+    "legal_rules": [
+     "세법상 가산세는 행정상 제재로서 납세자의 고의·과실은 고려되지 않으며 법령의 부지는 정당한 사유에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "원고가 위 조세감면규제법 규정을 잘못 해석하여 이 사건 고철의 매입이 매입세액 공제 요건에 해당하는 것으로 알았다 하더라도, 그러한 사유만으로는 부가가치세 신고·납부불성실가산세를 부과할 수 없는 정당한 사유가 있다고 볼 수 없다."
+ },
+ {
+  "case": "98두3532",
+  "date": "1999-12-28",
+  "file": "대법원_1999-12-28_98두3532.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1993. 12. 31. 법률 제4661호로 개정되기 전의 것)",
+   "law_promulgation_no": "4661"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기준시가 과세원칙 적용(실지거래가액 증빙 미제출) 및 실지거래가액 양도차익 산정 시 취득세 등 부대비용 공제 여부",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "본세 쟁점. 원고가 실지거래가액 증빙서류를 제출하지 않았으므로 기준시가에 의한 양도차익 결정이 정당하고, 실지거래가액 양도차익 산정 시 취득세 등 부대비용도 공제된다는 원심을 수긍하여 원고 상고와 피고의 해당 상고를 기각했다.",
+    "legal_rules": [
+     "과세표준 확정신고 기간이 지난 후에는 실지거래가액이 확인되더라도 그에 의하여 양도차익을 결정할 수 없다.",
+     "실지거래가액에 의한 양도차익 산정 시 공제할 취득가액에는 취득세 등 부대비용이 포함된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도차익 예정신고 시 법령 부지로 잘못된 연도 기준시가를 적용하고 과세관청이 이를 인정했다가 감사원 지적으로 과세한 경우 신고·납부불성실가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "정당한 사유만 다툰 쟁점. 원심은 정당한 사유가 있다며 신고불성실·납부불성실가산세 부분을 위법하다고 했으나, 대법원은 1990년도 대신 1991년도 기준시가를 적용한 것은 법령의 부지로 인한 것이고 과세관청이 이를 그대로 인정한 것은 사후적 사정에 불과하여 정당한 사유가 아니라며 가산세 부분을 파기환송했다(방향상 적법).",
+    "legal_rules": [
+     "세법상 가산세는 행정상 제재로서 납세자의 고의·과실은 고려되지 않으며, 법령의 부지는 정당한 사유에 해당하지 않는다.",
+     "과세관청이 신고를 그대로 인정하여 과세하지 않았더라도 이는 신고 후의 사후적 사정에 불과하여 정당한 사유가 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "이는 법령의 부지로 인한 것임이 명백하므로, 원고가 양도차익이 없다 하여 양도소득세를 납부하지 않은 것에 대하여 정당한 이유가 있다고는 할 수 없고, 과세관청에서 이를 그대로 인정하여 원고에게 아무런 양도소득세를 부과하지 않았다 하더라도 이는 원고의 위 신고 후의 사후적인 사정에 불과하므로 달리 볼 것은 아니라 할 것이다."
+ }
+]

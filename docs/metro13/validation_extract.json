@@ -1,0 +1,121 @@
+[
+ {
+  "case": "2012두13511",
+  "date": "2015-03-26",
+  "file": "대법원_2015-03-26_2012두13511.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2013. 12. 26. 법률 제12118호로 개정되기 전의 것)",
+   "law_promulgation_no": "12118"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대도시에서 설립된 법인이 설립 후 5년 이내 본점용이 아닌 부동산(경매 취득 주택)을 취득한 경우 취득세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2011-03-31",
+    "tax": "acquisition",
+    "in_metro": true,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": null,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고는 2011. 1. 18. 대도시인 성남시에서 설립되고 2011. 3. 31. 대도시인 서울 강동구 부동산을 경매로 취득했다. 설립 이후 5년 이내 취득은 용도를 불문하고 중과대상이므로 본점 등 용도로 직접 사용할 목적이 아니라는 주장과 입법목적 불부합 주장을 배척한 원심을 지지했다.",
+    "legal_rules": [
+     "대도시에서 법인 설립 등에 따라 부동산을 취득하는 경우(전자)는 본점·주사무소·지점·분사무소 용도로 직접 사용할 목적의 취득에 한하여 중과대상이 되고, 설립·설치·전입 이후 5년 이내 대도시 내 부동산 취득(후자)은 그 요건만 갖추면 용도를 불문하고 중과대상이 된다.",
+     "대도시 중과 규정은 요건사실이 충족되면 일률적으로 적용하여야 하고, 구체적 사안에서 입법목적과의 배치 여부를 따져 적용 여부를 결정할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "구 지방세법 시행령 제27조 제3항의 위헌·위임범위 일탈 여부",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "시행령 제27조 제3항이 과잉금지·평등원칙 위반, 영업의 자유 침해, 위임범위 일탈 또는 조세법률주의 위배로 무효라고 할 수 없다는 원심 판단을 정당하다고 보았다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "전자의 경우에는 법인의 본점·주사무소·지점 또는 분사무소의 용도로 직접 사용할 목적으로 부동산을 취득하는 경우에 한하여 취득세 중과대상이 되고, 후자의 경우에는 법인 또는 사무소 등이 설립·설치·전입 이후 5년 이내에 부동산을 취득하였다는 요건만 갖추면 용도를 불문하고 취득세 중과대상이 된다."
+ },
+ {
+  "case": "2019두39918",
+  "date": "2019-09-10",
+  "file": "대법원_2019-09-10_2019두39918.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2016. 12. 27. 법률 제14475호로 개정되기 전의 것)",
+   "law_promulgation_no": "14475"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대도시 설립 법인이 설립 후 5년 이내 취득한 토지 중 유통산업 매장으로 제3자에게 임대된 부분이 중과 제외 업종 직접 사용으로 보아 중과에서 제외되는지(토지분)",
+    "kind": "metro_heavy",
+    "event_date": "2013-04-10",
+    "tax": "acquisition",
+    "in_metro": true,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": null,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": true,
+    "direct_use": true,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "excluded_industry",
+    "holding_note": "원고는 2012. 10. 24. 서울 송파구를 본점으로 설립되어 2013. 4. 10. 수원시 권선구 토지를 취득했다. 원고의 도·소매업은 유통산업이고, 제3자에게 임대한 매장 부분도 유통산업에 제공되는 매장이므로 대규모점포 해당 여부·개설등록 여부와 상관없이 직접 사용으로 보아 중과에서 제외되어야 한다. 대규모점포 등이 아니어서 임대가 허용되는 매장이 아니라고 본 원심을 법리오해로 파기환송했다. 판결문은 부동산이 대도시 안에 있다고 명시하지 않고 '대도시에서 법인 설립 이후 5년 이내 취득' 중과의 예외 문제로만 다루었다.",
+    "legal_rules": [
+     "구 지방세법 시행령 제26조 제4항 제2호의 '유통산업발전법에 따라 임대가 허용되는 매장'은 유통산업발전법상 대규모점포 등에 국한되지 않는다.",
+     "특별한 사정이 없는 한 유통산업에 제공되는 매장 일부가 제3자에게 임대되었다는 이유만으로 해당 부분에 중과세율에 따른 취득세를 부과할 수 없다.",
+     "중소유통기업이 영위하는 농산물·공산품 등의 도·소매업도 유통산업발전법상 유통산업에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 법인이 그 토지에 신축한 건물 중 제3자에게 임대된 매장 부분의 취득세 중과 여부(건물분)",
+    "kind": "metro_heavy",
+    "event_date": "2013-12-30",
+    "tax": "acquisition",
+    "in_metro": true,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": null,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": true,
+    "direct_use": true,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "excluded_industry",
+    "holding_note": "2013. 12. 30. 신축 취득한 건물 중 212.3㎡를 2014. 2. 6.부터 2015. 10. 9.까지 판매점·미용원·음식점 등으로 임대했으나, 그 부분도 유통산업에 제공되는 매장으로서 직접 사용으로 간주되어 중과 제외된다. 원심의 중과 적법 판단을 파기환송했다.",
+    "legal_rules": [
+     "구 지방세법 제13조 제4항, 시행령 제26조 제4항 제2호는 유통산업 자체를 임대가 불가피한 업종으로 정하여, 대도시 설립 법인이 유통산업을 영위하면서 제3자에게 매장을 임대하더라도 직접 사용으로 간주한다."
+    ]
+   }
+  ],
+  "quote": "‘유통산업발전법에 따라 임대가 허용되는 매장’이 유통산업발전법에서 정한 대규모점포 등에 국한된다고 볼 수 없다. 따라서 특별한 사정이 없는 한 유통산업에 제공되는 매장 일부가 제3자에게 임대되었다는 이유만으로 해당 부분에 대하여 중과세율에 따른 취득세가 부과되어야 한다고 볼 수도 없다."
+ }
+]

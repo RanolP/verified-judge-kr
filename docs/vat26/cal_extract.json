@@ -1,0 +1,1668 @@
+[
+ {
+  "case": "98두2119",
+  "date": "2000-02-11",
+  "file": "대법원_2000-02-11_98두2119.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(1998. 12. 28. 법률 제5585호로 개정되기 전의 것)",
+   "law_promulgation_no": "5585"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주택재개발조합에 대한 조력·자문 용역 제공자가 시행령 제35조 제2호 (다)목의 '기술사업 또는 이와 유사한 업을 영위하는 자'인지",
+    "kind": "exemption",
+    "event_date": "1994-06-30",
+    "category": "personal_service",
+    "in_listed_scope": null,
+    "licensed": false,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "unlicensed",
+    "holding_note": "원고 주장의 학력·경력자는 과세기간 종료일 당시 법령상 기술사 또는 그와 동급 이상의 자격이 인정되지 않아 (다)목의 자에 해당하지 않는다. 특급기술자 인정 규정은 과세기간 이후인 1997. 7. 21. 시행이라 적용되지 않는다. 원심 판단 지지.",
+    "legal_rules": [
+     "'기술사업……또는 이와 유사한 업을 영위하는 자'란 관계 법령에 의하여 기술사의 자격이 인정된 자 또는 그와 동급 이상의 자격이 인정된 자를 말한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "주택재개발사업 조력·자문 용역이 시행령 제35조 제1호 (다)목의 기술용역·기술지도용역인지",
+    "kind": "exemption",
+    "event_date": "1994-06-30",
+    "category": "personal_service",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "이 사건 용역은 고도의 과학기술을 응용한 용역이라고 인정되지 않아 기술용역 또는 기술지도용역에 해당하지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "기술용역·학술용역·기술지도용역은 타인의 위탁에 의해 고도의 과학기술을 응용하여 사업 및 시설물의 계획·연구·설계(건축물의 설계 제외)·분석·조사·구매·조달·시험·감리(건축물의 감리 제외)·시운전·평가·자문·지도 등을 행하는 용역을 말한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "이 사건 용역이 시행령 제35조 제2호 (라)목의 학술연구용역·기술연구용역인지",
+    "kind": "exemption",
+    "event_date": "1994-06-30",
+    "category": "personal_service",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "상고심에서 처음 한 새로운 주장이라 적법한 상고이유가 아니고, 이 사건 용역은 학술·기술의 연구결과를 단순히 이용하는 것에 지나지 않아 학술연구용역 또는 기술연구용역에 해당하지 않는다.",
+    "legal_rules": [
+     "학술연구용역 또는 기술연구용역은 새로운 학술이나 기술을 개발하기 위하여 새로운 이론·방법·공법 또는 공식 등을 연구하는 것으로서 신제품 개발이나 제품의 성능·질·용도 개선 등의 연구용역을 의미하고, 학술·기술의 연구결과를 단순히 응용 또는 이용하여 공급하는 용역은 이에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "면세사업자등록증 교부·검열, 면세사업자 신고 수리, 세무신고 안내가 신의성실 원칙상 공적 견해표명인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사업자등록증 교부·검열과 면세사업자로서의 신고 수리는 공적인 견해표명이 아니라는 원심 판단을 지지했다. 7년간 세무신고 안내 주장은 새로운 주장이고 일반론적 견해표명에 불과하다고 보았다.",
+    "legal_rules": [
+     "사업자등록증의 교부·검열이나 면세사업자로서 한 예정신고·확정신고의 수리만으로는 세무서장이 부가가치세를 과세하지 아니함을 시사하는 언동이나 공적인 견해를 표명한 것이라 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "관계 법령에 의하여 기술사의 자격이 인정된 자 또는 그와 동급 이상의 자격이 인정된 자를 말한다. … 학력·경력자가 … 주택재개발사업 시행에 대한 조력, 자문 등 관련업무에 관한 용역을 제공한 것은 위와 같은 과학기술을 응용한 용역이라고 인정되지 아니하여 … 기술용역 또는 기술지도용역에 해당되지 아니한다."
+ },
+ {
+  "case": "98두9301",
+  "date": "2000-07-04",
+  "file": "대법원_2000-07-04_98두9301.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "춘천시로부터 실비변상조로 받은 위탁수수료(예산 전도자금)가 용역 공급의 대가인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실비변상에 불과한 액수라도 특별한 사정이 없는 한 용역 공급과 경제적·실질적 대가관계가 있다고 보아, 대가성을 부정한 원심 판단은 법리오해라고 했다. 다만 면세 판단이 정당하여 결과에 영향이 없다.",
+    "legal_rules": [
+     "실비변상에 불과한 액수라도 특별한 사정이 없는 한 용역 공급과 경제적·실질적 대가관계에 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공익단체인 춘천시주차시설관리공단이 고유 목적사업으로 실비로 공급한 주차관리·견인 용역이 면세 대상인지",
+    "kind": "exemption",
+    "event_date": "1995-12-31",
+    "category": "public",
+    "in_listed_scope": true,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "exempt",
+    "holding_reason": "in_scope",
+    "holding_note": "원고는 공영주차장 관리운영, 불법 주·정차 차량 견인·관리를 통해 사회 일반의 복리증진을 고유의 직접목적으로 하는 단체이고, 이 사건 용역은 고유의 목적사업을 위하여 실비로 공급한 것이므로 법 제12조 제1항 제16호, 구 시행령 제37조 제1호의 면세 대상이다. 같은 취지의 원심 판단 지지.",
+    "legal_rules": [
+     "법 제12조 제1항 제16호의 공익을 목적으로 하는 단체란 사회 일반의 복리증진을 그 고유의 직접목적으로 하는 단체를 말한다."
+    ]
+   }
+  ],
+  "quote": "공영주차장의 관리운영, 불법 주·정차 차량의 견인과 관리(노상방치차량의 수거 포함)를 통하여 사회 일반의 복리증진을 그 고유의 직접목적으로 하는 단체인 춘천시주차관리공단이 그 고유의 목적사업을 위하여 실비로 공급한 용역은 … 부가가치세 면제대상이 된다."
+ },
+ {
+  "case": "98두2713",
+  "date": "2000-08-18",
+  "file": "대법원_2000-08-18_98두2713.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(1998. 12. 28. 법률 제5585호로 개정되기 전의 것)",
+   "law_promulgation_no": "5585"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "빌딩전산화시스템 구축 재화 공급에 부수하여 직원을 파견해 제공한 기술검토·종합관리·자문 용역이 면세 인적용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "personal_service",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": true,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "incidental",
+    "holding_note": "이 사건 용역은 과세대상인 재화의 공급에 부수되는 업무지원에 불과하여, 기술사업 또는 프로그램개발용역을 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 경우에 해당하지 않는다. 과세사업에 부수된 공급이라 면세되지 않는다는 원심 판단 지지.",
+    "legal_rules": [
+     "시행령 제35조 제2호 (다)목·(라)목의 인적용역을 공급하더라도 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 경우라야 부가가치세가 면제된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국세청장의 법규해석 회신이 신의성실 원칙상 공적 견해표명인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세처분 이후 이 사건과 직접 관련 없는 사례에 대한 일반적 법규해석 회신은 공적인 견해표명이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "과세관청의 행위에 신의성실 원칙이 적용되려면 ① 공적인 견해표명, ② 납세자의 신뢰에 귀책사유 없음, ③ 신뢰에 따른 행위, ④ 견해표명에 반하는 처분으로 납세자 이익 침해가 있어야 한다."
+    ]
+   }
+  ],
+  "quote": "위 각 목 소정의 인적용역을 공급하더라도 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 경우라야 부가가치세가 면제된다고 할 것인바, … 그 용역은 빌딩전산화시스템 구축과 관련한 부가가치세 과세대상인 재화의 공급에 부수되는 업무지원에 불과하므로 … 부가가치세가 면제되지 않는다."
+ },
+ {
+  "case": "99두6460",
+  "date": "2000-11-28",
+  "file": "대법원_2000-11-28_99두6460.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "PC통신을 통한 회원제 과외교육사업에서 교재대 명목 월회비를 받은 것이 과세되는 교육서비스업 용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "education",
+    "in_listed_scope": null,
+    "licensed": false,
+    "incidental": true,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "unlicensed",
+    "holding_note": "원고는 시행령 제30조 소정의 교육시설에 대한 정부의 허가·인가를 받은 적이 없다. 월회비는 주로 PC통신 교육의 대가이고 문제지 제공은 이에 부수한 재화 공급이므로, 전체적으로 교육서비스업 용역의 공급으로서 과세대상이라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "명목 여하에 불구하고 주된 거래가 컴퓨터 통신을 이용한 교육용역이고 문제지 제공이 이에 부수하는 재화 공급이면 전체적으로 교육서비스업 용역의 공급에 해당한다."
+    ]
+   }
+  ],
+  "quote": "그 월회비는 주로 컴퓨터 통신을 이용한 교육에 대한 대가로서 그 사업자의 주된 거래는 컴퓨터 통신을 이용한 교육용역이고 문제지의 제공은 이에 부수하여 제공되는 재화의 공급이므로, 전체적으로 … 교육서비스업 용역의 공급에 해당한다는 이유로 부가가치세 과세대상이 된다고 한 사례."
+ },
+ {
+  "case": "98두1192",
+  "date": "2000-12-26",
+  "file": "대법원_2000-12-26_98두1192.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "생명보험 계약조사·보험사고 조사업무를 주된 사업으로 하는 자의 보험조사용역이 면세 보험용역(시행령 제33조 제1항 제10호, 제2항)인지",
+    "kind": "exemption",
+    "event_date": "1994-12-31",
+    "category": "finance",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": false,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "면세 대상 '보험업'은 보험의 본질적 요소가 포함된 본래 의미의 보험업만을 지칭한다. 그 관련업무인 조사업무를 주된 사업으로 하는 원고는 보험업을 하는 자가 아니고, 부수 업무를 제3자가 독립적으로 영위하는 경우라 제33조 제2항의 면세 대상도 아니다. 면세로 본 원심을 파기환송했다.",
+    "legal_rules": [
+     "조세법규는 과세요건이든 비과세요건이든 엄격히 해석하여야 하고 확장해석이나 유추해석은 허용되지 아니한다.",
+     "시행령 제33조 제1항 제10호의 보험업은 과세대상 보험용역 범위를 정한 시행령 제2조의 보험업처럼 넓게 해석할 수 없고, 보험의 본질적 요소가 포함된 본래 의미의 보험업(한국표준산업분류 중분류)만을 지칭한다.",
+     "보험업의 본질적 부분이 포함되지 않은 부수적 업무는 보험업자가 하면 필수적 부수성 법리에 따라 면세되지만, 제3자가 독립적으로 영위하면 면세 보험용역에 포함되지 아니한다."
+    ]
+   }
+  ],
+  "quote": "보험의 본질적 요소가 포함된 본래의 의미의 보험업(한국표준산업 분류표상의 중분류 항목)만을 지칭하는 것으로 해석하여야 할 것인바, … 부수적인 업무를 제3자가 독립적으로 영위하는 경우에는 면세대상인 보험용역에 포함되지 아니하므로, '보험업'의 부수적인 용역에 불과한 보험조사용역을 주된 사업으로 하는 사업자는 … 면세대상에도 해당하지 않는다."
+ },
+ {
+  "case": "98두10158",
+  "date": "2001-01-19",
+  "file": "대법원_2001-01-19_98두10158.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국에서 도착한 물품이 수입 전 지방자치단체에 기증되어 수입된 경우 관세 면제대상인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "외국으로부터 기증되는지와 관계없이 국가기관·지방자치단체에 기증되어 공용으로 사용할 물품이면 관세법 제30조 제1호의 관세 면제대상이라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "외국으로부터 도착된 공용 물품이 수입 전에 국가기관 또는 지방자치단체에 기증되어 수증자가 수입하면 외국으로부터 기증되는지 여부와 관계없이 관세법 제30조 제1호의 관세 면제대상이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국내법인이 스위스에서 유상 구입한 물품을 수입 전 지방자치단체에 기증하여 지방자치단체 이름으로 수입한 경우 부가가치세 면제(법 제12조 제2항 제5호) 대상인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "public",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "법 제12조 제2항 제5호는 외국으로부터 국가·지방자치단체 등에 기증되는 재화의 수입만 면제하므로, 외국에서 유상으로 구입하여 도착한 물품을 수입 전에 기증받아 수입한 것은 면제대상이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "외국으로부터 유상으로 구입하여 우리 나라에 도착된 물품은 수입 전에 국가·지방자치단체 등에 기증되어 수증자가 수입하더라도 법 제12조 제2항 제5호의 부가가치세 면제대상이 아니다."
+    ]
+   }
+  ],
+  "quote": "부가가치세법 제12조 제2항 제5호는 외국으로부터 국가·지방자치단체 또는 지방자치단체조합에 기증되는 재화의 수입에 대하여는 부가가치세를 면제한다고 규정하고 있으므로, 외국으로부터 유상으로 구입하여 우리 나라에 도착된 물품은, 수입 전에 국가·지방자치단체 등에 기증되어 수증자인 국가·지방자치단체 등이 이를 수입하더라도 위에서 규정한 부가가치세 면제대상에 해당하지 아니한다."
+ },
+ {
+  "case": "99두10810",
+  "date": "2001-02-09",
+  "file": "대법원_2001-02-09_99두10810.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "쌀겨(미강)가 면세 대상 '식용에 공하지 아니하는 농산물'(원시가공 포함)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "food",
+    "in_listed_scope": true,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "exempt",
+    "holding_reason": "in_scope",
+    "holding_note": "쌀겨는 농업에 의하여 생산된 식용에 공하지 아니하는 농산물이고, 벼에서 쌀·왕겨·쌀겨를 분리하는 정도의 가공은 본래의 성상이 변하지 아니하는 원시가공이므로 국내산 쌀겨의 공급은 면세된다. 이를 부정한 원심을 파기환송했다.",
+    "legal_rules": [
+     "벼에서 껍질을 벗겨 쌀과 왕겨·쌀겨를 분리하는 정도의 가공은 개개 구성물의 단순 분리로서, 어느 정도 외형상 변화가 있더라도 원생산물의 본래의 성상이 변하지 아니하는 정도의 원시가공에 속한다."
+    ]
+   }
+  ],
+  "quote": "쌀겨(미강)는 농업에 의하여 생산된 물건으로서 부가가치세법 제12조 제1항 제1호 소정의 '식용에 공하지 아니하는 농산물'에 해당하고, … '원생산물의 본래의 성상이 변하지 아니하는 정도의 원시가공'의 범주에 속하는 것으로 보아야 하므로, 우리 나라에서 생산된 쌀겨의 공급에 대하여는 부가가치세가 면제된다."
+ },
+ {
+  "case": "2000두7131",
+  "date": "2001-03-15",
+  "file": "대법원_2001-03-15_2000두7131.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "곡물가공업체로부터 면세로 공급받은 밀기울(밀가루 제분 부수생산물)을 전매하는 중간수집판매상의 공급이 부수재화로서 면세되는지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "food",
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": false,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "incidental",
+    "holding_note": "법 제12조 제3항의 면세 부수재화 범위는 주된 면세 재화를 공급하면서 부수 재화를 공급하는 사업자 자신의 거래로 국한된다. 밀기울 공급은 곡물가공업체의 공급 단계에서만 면세이고 중간수집판매상의 전매 단계에서는 면세되지 않는다. 원심 판단 지지, 85누954 등 종전 판결은 저촉 범위에서 변경(전원합의체).",
+    "legal_rules": [
+     "조세법규는 과세요건·비과세요건·조세감면요건을 막론하고 특별한 사정이 없는 한 법문대로 엄격하게 해석하고 합리적 이유 없이 확장·유추해석할 수 없다.",
+     "법 제12조 제3항에 따라 면세 재화·용역의 공급에 필수적으로 부수되는 공급으로 보는 범위는 주된 면세 재화·용역을 공급하면서 그에 필수적으로 부수되는 재화·용역을 공급하는 사업자 자신의 거래로만 국한된다."
+    ]
+   }
+  ],
+  "quote": "부가가치세가 면세되는 재화 또는 용역의 공급에 필수적으로 부수되는 재화 또는 용역의 공급으로서 면세되는 재화 또는 용역의 공급에 포함되는 것으로 보는 것의 범위는 부가가치세가 면세되는 주된 재화 또는 용역을 공급하면서 그에 필수적으로 부수되는 어느 재화 또는 용역을 공급하는 사업자 자신의 거래로만 국한하여야 한다."
+ },
+ {
+  "case": "99두11615",
+  "date": "2001-07-13",
+  "file": "대법원_2001-07-13_99두11615.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "의료업(면세)과 주차장업(과세)에 공통된 주차장 건축 매입세액의 안분 방법",
+    "kind": "other",
+    "event_date": null,
+    "category": "medical",
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "주차장 건축 매입세액은 실지귀속을 구분할 수 없는 공통매입세액이므로 주차장업 공급가액과 의료업 수입금액 합계 중 의료업 수입금액 비율로 안분해야 한다는 원심 판단을 지지하고, 유료·무료주차분 비율로 안분하자는 원고 주장을 배척했다.",
+    "legal_rules": [
+     "과세·면세사업 겸영 시 면세사업 관련 매입세액은 실지귀속에 따르되, 실지귀속을 구분할 수 없는 공통매입세액은 원칙적으로 총공급가액 중 면세사업 수입금액 비율로 안분한다."
+    ]
+   }
+  ],
+  "quote": "과세사업과 면세사업에 공통으로 사용되어 실지귀속을 구분할 수 없는 공통매입세액의 경우에는 원칙적으로 과세사업에 대한 공급가액과 면세사업에 대한 수입금액의 합계액(총공급가액) 중 면세사업에 대한 수입금액이 차지하는 비율에 따라 공통매입세액을 안분하여 면세사업에 관련된 매입세액을 계산하여야 한다."
+ },
+ {
+  "case": "99두10131",
+  "date": "2001-11-27",
+  "file": "대법원_2001-11-27_99두10131.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(1998. 12. 28. 법률 제5585호로 개정되기 전의 것)",
+   "law_promulgation_no": "5585"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "빌딩전산화시스템 구축 재화 공급에 부수하여 공급한 인력파견·통합배선기술·컨설팅·전파장애조사 용역이 면세 인적용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "personal_service",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": true,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "incidental",
+    "holding_note": "각 용역은 빌딩전산화시스템 구축과 관련한 과세대상 재화의 공급에 부수되는 공급에 불과하여, 기술사업 또는 프로그램개발용역을 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 용역을 공급하는 경우가 아니므로 면세되지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "구 시행령 제35조 제2호 (다)목·(라)목의 인적용역은 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 당해 인적용역을 공급하는 경우라야 부가가치세가 면제된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국세청장 질의회신이 신의성실 원칙상 공적 견해표명인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1996. 4. 30. 국세청장 회신은 법규의 일반적 해석을 표명한 것일 뿐 이 사건 용역이 면제대상이라는 공적 견해표명이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "과세관청의 행위에 신의성실 원칙이 적용되려면 공적 견해표명, 납세자 귀책사유 없음, 신뢰에 따른 행위, 견해표명에 반하는 처분으로 인한 이익 침해가 있어야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "합작투자회사에 대한 영업권 무상 양도가 법인세법상 부당행위계산(저가양도·이익분여)인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고는 출자지분 51%에 상당하는 주식발행초과금 납입에 갈음하여 영업권을 양도해 합작투자계약상 납입의무를 이행한 것이므로 경제적 합리성이 결여된 비정상적 거래가 아니어서 부당행위계산이 아니라는 원심 결론을 지지했다(피고 상고 기각).",
+    "legal_rules": [
+     "부당행위계산 부인 해당 여부는 거래행위의 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여된 비정상적인 것인지 여부에 따라 판단한다."
+    ]
+   }
+  ],
+  "quote": "위 각 목 소정의 인적용역은 이를 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 당해 인적용역을 공급하는 경우라야 부가가치세가 면제된다."
+ },
+ {
+  "case": "2000두4330",
+  "date": "2002-05-17",
+  "file": "대법원_2002-05-17_2000두4330.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고시원 영업이 면세 대상인 도서관 입장 용역(법 제12조 제1항 제15호)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "culture",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "대실료를 받고 책상 등 가구가 비치된 방을 제공하여 숙박하게 하고 부수하여 식사 편의도 제공하는 고시원 영업은 전체로서 숙박업이고 도서관 입장 용역이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "이용자들로부터 일정기간 대실료를 받아 가구가 비치된 방을 제공하여 숙박하도록 하고 부수하여 식사 편의도 제공하는 고시원 영업은 전체로서 숙박업이고 도서관 입장 용역에 해당하지 아니한다."
+    ]
+   }
+  ],
+  "quote": "이용자들로부터 일정기간의 대실료를 받아 책상 등의 기본적인 가구가 비치된 방을 제공하여 숙박하도록 하고 이에 부수하여 식사의 편의도 제공하는 고시원 영업은 전체로서 숙박업에 해당할 뿐 부가가치세법 제12조 제1항 제15호에서 부가가치세 면제대상으로 규정하고 있는 도서관 입장 용역에 해당하지 아니한다."
+ },
+ {
+  "case": "2001두9370",
+  "date": "2002-09-04",
+  "file": "대법원_2002-09-04_2001두9370.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(1998. 12. 28. 법률 제5585호로 개정되기 전의 것)",
+   "law_promulgation_no": "5585"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "(환송 후) 보험조사용역을 주된 사업으로 하는 자의 용역이 면세 보험용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "finance",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": false,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "환송판결 취지대로, 보험의 본질적 요소가 포함된 본래 의미의 보험업만 면세 대상이고 그 부수 업무를 제3자가 독립적으로 영위하는 보험조사용역은 시행령 제33조 제1항 제10호·제2항의 면세 대상이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "시행령 제33조 제1항 제10호의 보험업은 보험의 본질적 요소가 포함된 본래 의미의 보험업만을 지칭한다.",
+     "보험업의 본질적 부분이 포함되지 않은 부수적 업무를 제3자가 독립적으로 영위하는 경우 면세 보험용역에 포함되지 아니한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "면세사업자등록증 교부와 수년간 면세사업자 신고 수리가 신의성실 원칙상 공적 견해표명인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사업자등록증 교부와 면세사업자 신고 수리만으로는 과세하지 아니함을 시사하는 공적 견해표명이 아니므로 신의칙이 적용되지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "신의성실 원칙이 적용되려면 적어도 과세관청이 신뢰의 대상이 되는 공적인 견해를 명시적 또는 묵시적으로 표명하여야 한다.",
+     "면세사업자등록증 교부와 면세사업자로서 한 예정·확정신고 수리만으로는 공적인 견해표명이라 할 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "보험조사용역을 면세로 오인하여 신고하지 않은 데 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "법령의 부지나 오해는 정당한 사유가 아니고, 면세사업자등록증 교부 및 신고 수리만으로 정당한 사유가 있다고 볼 수 없다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "가산세는 행정상 제재로서 납세자의 고의·과실은 고려되지 않고 법령의 부지나 오해는 정당한 사유에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 납세의무자에게 면세사업자등록증을 교부하고 수년간 면세사업자로서 한 부가가치세 예정신고 및 확정신고를 받은 행위만으로는 과세관청이 납세의무자에게 그가 영위하는 사업에 관하여 부가가치세를 과세하지 아니함을 시사하는 언동이나 공적인 견해를 표명한 것이라 할 수 없다."
+ },
+ {
+  "case": "2001두4849",
+  "date": "2002-11-08",
+  "file": "대법원_2002-11-08_2001두4849.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "의료원 구내식당을 임차해 급식을 제공한 자가 부가가치세법상 독립된 사업자인지",
+    "kind": "other",
+    "event_date": null,
+    "category": "medical",
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고는 진주의료원과 임대차계약을 체결하고 구내식당을 임차하여 독립된 사업형태를 갖추고 자신의 계산하에 계속적으로 급식을 제공하였으므로 의료원에 종속된 자가 아니라 독립된 사업자라는 원심 판단을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "구내식당 임차인의 환자·병원종사자 급식이 면세 의료보건용역에 필수적으로 부수되는 공급인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "medical",
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": false,
+    "cosmetic": null,
+    "separate_supply": true,
+    "holding": "taxable",
+    "holding_reason": "separate_supply",
+    "holding_note": "부수 재화·용역 면세 범위는 주된 면세 공급을 하는 사업자 자신의 거래에 국한된다. 원고는 의료원과 독립하여 자신의 계산하에 상당한 대가를 받고 급식을 제공했고 식대 수입 대부분을 차지했으므로, 의료원의 용역과 별개의 독립된 공급이어서 의료보건용역에 필수적으로 부수되는 공급이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "법 제12조 제3항에 따라 면세되는 부수 재화·용역의 범위는 주된 면세 재화·용역을 공급하면서 그에 필수적으로 부수되는 재화·용역을 공급하는 사업자 자신의 거래로만 국한된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "의료기관 구내식당 급식에 대한 비과세관행 성립 여부",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "의료기관으로부터 구내식당을 임차한 임차인의 급식제공에 대하여 과세관청이 부가가치세를 부과하지 않겠다는 공적 견해나 의사를 표시한 증거가 없어 비과세관행이 성립하지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "비과세관행이 성립하려면 상당 기간 불과세의 객관적 사실과, 과세할 수 있음을 알면서도 특별한 사정 때문에 과세하지 않는다는 과세관청의 명시적·묵시적 의사표시가 있어야 하고, 묵시적 표시는 단순한 과세누락과 달리 과세하지 않겠다는 의사표시로 볼 수 있는 사정이 있어야 한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "가산세를 면할 정당한 사유 유무",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 사업자에 해당하지 않거나 면세대상이 된다는 등 과세를 면할 사정이 없으므로 신고·납부하지 않은 데 정당한 사유가 없다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "가산세는 의무해태를 탓할 수 없는 정당한 사유가 있는 경우가 아닌 한 세법상 의무 불이행에 대하여 부과되어야 한다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "면세농산물 등 의제매입세액 공제 요건(증명서류 제출)",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "면세농산물 등을 공급받은 사실을 증명하는 서류를 제출하지 아니하였다면 의제매입세액 공제를 받을 수 없다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "법 제17조 제3항·제4항의 의제매입세액 공제는 예정·확정신고와 함께 면세농산물 등을 공급받은 사실을 증명하는 서류를 제출하는 경우에 한한다."
+    ]
+   }
+  ],
+  "quote": "부가가치세가 면세되는 재화 또는 용역의 공급에 필수적으로 부수되는 재화 또는 용역의 공급으로서 면세되는 재화 또는 용역의 공급에 포함되는 것으로 보는 것의 범위는 부가가치세가 면세되는 주된 재화 또는 용역을 공급하면서 그에 필수적으로 부수되는 어느 재화 또는 용역을 공급하는 사업자 자신의 거래로만 국한하여야 한다."
+ },
+ {
+  "case": "2001두9745",
+  "date": "2003-03-11",
+  "file": "대법원_2003-03-11_2001두9745.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(1999. 12. 28. 법률 제6049호로 개정되기 전의 것)",
+   "law_promulgation_no": "6049"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "일본 출판법인을 통한 번역출판계약의 저작권 사용료가 면세되는 개인 저작자의 인적용역(시행령 제35조 제1호 (아)목)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "personal_service",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "계약 체결 경위, 계약서 기재, 위임관계 증빙 부재, 사용료 액수 차이 등에 비추어 번역출판계약은 원고와 일본 출판법인 사이에 체결되었고 사용료도 그 법인에 귀속되었으므로, 저작권 사용이 순수하게 저작권자 개인으로부터 제공된 인적용역이 아니다. 면세로 본 원심을 채증법칙 위배·법리오해로 파기환송했다.",
+    "legal_rules": [
+     "구 시행령 제35조 제1호가 개인적 인적용역을 면세하는 이유는 개인이 순수하게 개인 자격으로 자기노동력을 제공한다는 데 있으므로, 저작권 사용료라도 저작권자가 법인에 소속되거나 용역이 법인을 통하여 제공되어 대가가 법인에 귀속되는 등의 경우에는 특별한 사정이 없는 한 면세대상이 아니다."
+    ]
+   }
+  ],
+  "quote": "저작권에 대한 사용료라 하더라도 저작권자가 법인에 소속되거나 그 용역이 법인을 통하여 제공됨으로써 그 대가가 법인에게 귀속되는 등의 경우에는 이를 개인에 의한 자기노동력의 제공이라 할 수 없어 특별한 사정이 없는 한 위 제1호 소정의 부가가치세 면제대상에 해당하지 아니한다."
+ },
+ {
+  "case": "2001두10011",
+  "date": "2003-04-08",
+  "file": "대법원_2003-04-08_2001두10011.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "차도선형여객선에 의한 여객운송용역이 면세 제외사유인 '자동차운송겸용여객선'(구 시행령 제31조 제3호 (다)목)에 의한 용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "other",
+    "in_listed_scope": true,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "exempt",
+    "holding_reason": "in_scope",
+    "holding_note": "면세 제외사유의 자동차운송겸용여객선은 카페리선 형태의 선박을 가리키고, 차량 탑재구역이 상시 개방되고 가까운 섬 주민의 육지 왕래 수단인 차도선형여객선은 이에 해당하지 않으므로 이 사건 여객운송용역은 면세된다. 1998. 12. 31. 개정 시행령 제31조 제3호는 이 법리를 확인한 것에 불과하다. 같은 취지의 원심 지지.",
+    "legal_rules": [
+     "법 제12조 제1항 제6호가 여객운송용역을 면세하는 취지는 일반 국민의 기초적 생활에 필수적으로 관련되는 용역이라는 데 있다.",
+     "면세 제외사유인 '자동차운송겸용여객선'은 차량 탑재구역이 구분되어 일반 승객 출입이 제한되고 주로 관광객과 차량·컨테이너 등의 대량수송을 목적으로 비교적 원거리를 운항하는 카페리선 형태의 선박을 가리키고, 차도선형여객선은 이에 해당하지 아니한다."
+    ]
+   }
+  ],
+  "quote": "'자동차운송겸용여객선'이란, 차량 탑재구역이 구분되어 일반 승객의 출입이 제한되어 있고 주로 관광객과 차량, 컨테이너등의 대량수송을 목적으로 하여 비교적 원거리를 운항하는, 이른바 카페리선 형태의 선박을 가리키는 것이고, … 이른바 차도선형(渡船型)여객선은 위의 면세 제외사유인 선박에 해당되지 아니한다."
+ },
+ {
+  "case": "2001두4795",
+  "date": "2003-05-30",
+  "file": "대법원_2003-05-30_2001두4795.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(1998. 12. 28. 법률 제5585호로 개정되기 전의 것)",
+   "law_promulgation_no": "5585"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "ISO 인증 취득을 위한 지도용역이 면세 인적용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "personal_service",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "대법원은 이 용역이 면세되는 인적용역에 해당하지 않는다는 원심의 전제를 수긍했다(판시사항에도 명시). 면세 여부 자체에 대한 별도 상고이유 판단은 없고 비과세관행 판단의 전제로 다루어졌다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "면세사업자용 사업자등록증 교부가 신의성실 원칙상 공적 견해표명인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "면세사업자용 사업자등록증 교부는 과세하지 아니함을 시사하는 공적 견해표명이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "사업자등록증의 교부는 등록사실을 증명하는 증서의 교부행위에 불과하므로 면세사업자용 사업자등록증 교부만으로 공적인 견해를 표명한 것이라 볼 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "유사 사업자들에 대한 1997년도까지의 불과세로 비과세관행이 성립했는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "이 사건 용역이 면세 인적용역이 아닌 이상 과세관청이 유사 용역 사업자들에게 1997년도까지 부가가치세를 부과하지 않았다는 사실만으로 비과세관행이 성립하지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "비과세관행이 성립하려면 상당 기간 불과세의 객관적 사실과 과세관청의 과세하지 않겠다는 명시적·묵시적 의사표시가 있어야 하며, 묵시적 표시는 단순한 과세누락과 구별되는 사정이 있어야 한다."
+    ]
+   }
+  ],
+  "quote": "국제표준화기구(ISO)의 인증을 받고자 하는 기업들에 대하여 그 인증을 받는데 필요한 지도용역을 제공하는 것은 부가가치세가 면세되는 인적용역에 해당하지 아니하므로 … 그와 같은 사실만으로 위 용역 제공에 대하여 과세하지 아니하겠다는 과세관청의 비과세관행이 성립되었다고 볼 수는 없다고 한 사례."
+ },
+ {
+  "case": "2002두10391",
+  "date": "2004-01-29",
+  "file": "대법원_2004-01-29_2002두10391.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기술개발복권을 할인 인수하여 중간판매인 등에 공급한 자가 면세 복권판매업을 영위한 것인지, 과세 복권판매대행용역을 공급한 것인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "other",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "복권판매 관련 사항에 재단의 협의·승인이 필요하고, 담보 제공이 없으며, 미판매복권 반품이 사실상 무제한 허용되어 판매책임을 지지 않는 점 등에 비추어 실질적으로 원고는 과세대상인 복권판매대행용역을 공급하고 액면가와 인수가액의 차액을 수수료로 받은 것이라는 원심 판단을 지지했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "재단이 발행하는 기술개발복권의 판매업무에 관한 계약을 체결하고 액면가에서 할인된 가격으로 인수하여 중간판매인 등에게 공급한 자는 부가가치세 면세대상인 복권판매업을 영위한 것이 아니라 과세대상인 복권판매대행용역을 공급하고 복권의 액면가와 인수가액의 차액 상당을 수수료로 지급받은 것이라고 한 사례."
+ },
+ {
+  "case": "2002두10384",
+  "date": "2004-02-13",
+  "file": "대법원_2004-02-13_2002두10384.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "은행의 복권판매대행용역이 면세 금융·보험용역(은행업)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "finance",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": false,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "면세 대상 은행업에는 예금 수입·자금 대출·환업무 등 본래 의미의 은행업무와 그에 필수적으로 부수되는 업무만 포함되고, 복권판매대행용역은 그 성질상 이에 해당하지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "구 시행령 제33조 제1항 제1호의 은행업에는 예금의 수입, 자금 대출, 환업무 등 본질적 요소가 포함된 본래 의미의 은행업무와 그에 필수적으로 부수되는 업무만 포함되므로, 은행법상 금융기관이라도 본래 의미에서 벗어나는 용역은 면세 금융·보험용역이 아니다."
+    ]
+   }
+  ],
+  "quote": "여기에서의 은행업에는 예금의 수입, 자금 대출, 환업무 등 본질적 요소가 포함된 본래의 의미의 은행업무와 그에 필수적으로 부수되는 업무만이 포함된다고 해석되므로 … 금융기관이 제공하는 복권판매대행용역은 그 성질상 본래의 의미의 은행업무나 그에 필수적으로 부수되는 것으로 볼 수 없어 면세대상인 금융·보험용역에 해당하지 않는다."
+ },
+ {
+  "case": "2002두12144",
+  "date": "2004-02-13",
+  "file": "대법원_2004-02-13_2002두12144.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기술개발복권 판매계약을 체결한 원고가 면세 복권판매업을 영위한 것인지, 과세 복권판매대행용역을 공급한 것인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "other",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "기술금융이 판매업무를 주도하고, 원고는 계약서 문언과 달리 미판매복권을 반품하여 판매 위험을 전혀 부담하지 않았으며, 판매량에 비례한 대가는 대행수수료와 다르지 않고, 원고가 기술금융의 자회사로서 소매인 관리 등 업무도 수행한 점 등에 비추어 과세대상인 복권판매대행용역을 공급하고 매매차익 형식으로 수수료를 받은 것이라는 원심 판단을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "국세심판 결정 등에 따른 신의성실 원칙·조세관행 존중 원칙 위반 여부",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 1995. 2기분 국세심판사건에서의 공적 견해를 신뢰하여 복권판매업을 영위하였다고 볼 수 없고, 신뢰의 대상이 될 세법 해석이나 국세행정 관행도 성립하지 않았다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "과세관청의 행위에 신의성실 원칙이 적용되려면 공적 견해표명, 납세자 귀책사유 없음, 신뢰에 따른 행위, 견해표명에 반하는 처분으로 인한 이익 침해가 있어야 한다.",
+     "신의성실 원칙이나 국세기본법 제18조 제3항의 조세관행 존중 원칙은 합법성의 원칙을 희생하여서라도 납세자의 신뢰를 보호함이 정의 관념에 부합하는 특별한 사정이 있을 경우에 한하여 적용된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2003두13632",
+  "date": "2005-01-27",
+  "file": "대법원_2005-01-27_2003두13632.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1999. 2. 8. 주택건설촉진법 개정 후 주택은행장의 주택복권 발행 대행이 과세거래인 용역의 공급인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "개정 후에는 건설교통부장관이 발행권한을 가지고 주택은행장은 위탁을 받아 발행업무를 대행하고 수수료를 받는 관계로 변경되었으므로 과세거래인 용역의 공급이라는 원심 판단을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "주택복권 발행 대행이 면세 금융용역(은행업)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "finance",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "국민주택기금 조성·관리 업무는 금융용역이므로 주택은행이 스스로 주체가 되어 주택복권을 발행했다면 면세대상이지만, 법 개정 후의 업무는 건교부장관을 위한 발행 대행에 불과하여 면세 금융용역에 포함되지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "국민주택기금을 조성하여 관리하는 업무는 금융용역에 포함되므로, 은행업을 영위하는 주택은행이 스스로 주체가 되어 기금 조성의 일환으로 주택복권을 발행하는 업무는 면세대상이다.",
+     "타인을 위하여 주택복권의 발행을 대행하는 업무는 면세대상인 금융용역에 포함되지 아니한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "주택복권 발행 대행이 면세 대상인 '복권의 공급'(법 제12조 제1항 제8호)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "other",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "발행 대행 업무는 위탁받은 복권발행업무 수행이라는 용역의 공급이지 복권이라는 재화의 공급이 아니므로 '복권의 공급'에 해당하지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "주택복권의 발행을 대행하는 업무는 용역의 공급이지 복권이라는 재화의 공급이 아니어서 법 제12조 제1항 제8호의 '복권의 공급'에 해당하지 아니한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "국가가 부가가치세를 지급하지 않고 뒤늦게 과세한 것이 신의성실 원칙 위반인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "거래징수를 하지 않은 것이 주택복권 위탁발행은 면세대상이라는 공적 견해표명을 신뢰한 데 기인한 것이라는 증거가 없어 신의칙 위반이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "세금계산서 발행·신고·납부 의무 불이행에 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "법 개정 전후 수수료 규정·실무에 변화가 없었고, 과세관청조차 감사원 지적 후에야 논란 끝에 2000. 12. 29. 시행령 제33조 제4항 신설 이후 2001. 3. 말경 과세방침을 확정한 사정상 정당한 사유가 있다. 가산세 부분을 위법하다고 본 원심을 지지하고 피고 상고를 기각했다.",
+    "legal_rules": [
+     "가산세는 납세의무자가 의무를 알지 못한 것이 무리가 아니었거나 의무 이행을 기대하는 것이 무리라는 사정이 있는 등 의무해태를 탓할 수 없는 정당한 사유가 있는 경우에는 과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "1999. 2. 8. 주택건설촉진법 개정 이후에 주택은행장이 행하는 업무는 스스로 주체가 되어 '주택복권을 발행하는 업무'가 아니라 건설교통부장관을 위하여 '주택복권의 발행을 대행하는 업무'에 불과하므로 이는 면세대상인 금융용역에 포함되지 아니하고, … 부가가치세법 제12조 제1항 제8호 소정의 면세대상인 '복권의 공급'에도 해당하지 아니한다."
+ },
+ {
+  "case": "2007두23255",
+  "date": "2008-06-12",
+  "file": "대법원_2008-06-12_2007두23255.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "민법상 비영리법인인 대한요가협회 분사무소의 요가 교육 용역이 면세 교육용역(정부 허가·인가 받은 '기타 비영리단체')인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "education",
+    "in_listed_scope": null,
+    "licensed": false,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "unlicensed",
+    "holding_note": "원고가 민법 제32조에 따라 주무관청의 허가를 받아 설립된 비영리법인이더라도 교육시설관련법에 따른 허가나 인가를 받지 않은 이상 이 사건 용역은 면세 교육용역이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "구 시행령 제30조의 '기타 비영리단체'는 정부의 허가·인가를 받아 설립된 모든 비영리단체가 아니라 초·중등교육법, 고등교육법, 영유아보육법, 유아교육법, 학원법, 체육시설법, 평생교육법 등 학교나 학원 등의 구체적 시설·설비 기준을 정한 법률에 따른 허가나 인가를 받아 설립된 비영리단체를 의미한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "요가운동법 연구·보급 용역이 공익단체가 고유 목적사업을 위해 실비로 공급하는 면세 용역(법 제12조 제1항 제16호)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "public",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "분사무소가 일반인 준회원에게 용역을 제공하고 회비·교재비·교육비 등을 받은 점에 비추어 원고가 공익 목적 단체라거나 고유 사업목적을 위하여 실비로 제공했다고 볼 수 없다는 원심 판단을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "유사 단체에 대한 면세사업자등록증 교부·고유번호 부여로 신의칙 적용 또는 비과세관행이 성립했는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "면세사업자용 사업자등록증 교부나 고유번호 부여는 공적 견해표명이 아니므로 비과세관행 주장을 배척한 원심 조치를 지지했다.",
+    "legal_rules": [
+     "면세사업자용 사업자등록증 교부는 과세하지 아니함을 시사하는 공적 견해표명이 아니고, 고유번호 부여도 과세자료의 효율적 처리를 위한 것에 불과하여 마찬가지이다."
+    ]
+   }
+  ],
+  "quote": "'기타 비영리단체'라 함은 정부의 허가나 인가를 받아 설립된 모든 비영리단체를 의미하는 것이 아니라, … 학교나 학원 등에 대한 구체적 시설 및 설비의 기준을 정한 법률에 따른 허가나 인가를 받아 설립된 비영리단체를 의미한다."
+ },
+ {
+  "case": "2008두11594",
+  "date": "2008-10-09",
+  "file": "대법원_2008-10-09_2008두11594.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "피부과의원 내 피부관리실에서 미용사자격증 소지 피부관리사가 제공한 피부관리 용역이 면세 의료보건용역 또는 그 필수 부수용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "medical",
+    "in_listed_scope": false,
+    "licensed": false,
+    "incidental": false,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "unlicensed",
+    "holding_note": "피부관리사는 의료법상 의료인이 아니고, 의사의 지도·감독하에 이루어졌더라도 주된 목적이 미용적 효과에 있으며, 일반 피부관리실에서도 행해지는 것으로 의료보건용역에 반드시 부수되어야 하는 것도 아니므로 면세 의료보건용역이나 필수 부수용역이 아니라는 원심 판단을 지지했다. 처분은 진료부분을 제외한 피부관리사 용역 대가 부분에 국한된 것으로 보았다.",
+    "legal_rules": [
+     "조세감면요건 중 명백한 특혜규정은 엄격하게 해석하는 것이 조세공평의 원칙에 부합한다.",
+     "시행령 제29조 제1호의 '의사 등 의료인이 제공하는 용역'은 의료인이 제공하는 모든 용역이 아니라 의료법상 의료행위(질병의 예방·치료행위 및 의료인이 행하지 아니하면 생명·신체나 공중위생에 위해를 발생시킬 우려가 있는 행위)와 그에 필수적으로 부수되는 용역의 제공만을 의미한다."
+    ]
+   }
+  ],
+  "quote": "'의료법에 규정하는 의사·치과의사·한의사·조산사 또는 간호사가 제공하는 용역'이란 의료법에 규정하는 의사 등의 의료인이 제공하는 모든 용역을 의미하는 것이 아니라, 의료법상의 의료행위, 즉 질병의 예방과 치료행위뿐만 아니라 의학적 전문지식이 있는 의료인이 행하지 아니하면 사람의 생명·신체나 공중위생에 위해를 발생시킬 우려가 있는 행위와 그에 필수적으로 부수되는 용역의 제공만을 의미한다."
+ },
+ {
+  "case": "2007두15926",
+  "date": "2009-08-20",
+  "file": "대법원_2009-08-20_2007두15926.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영업인가·시설대여업 등록 취소 후 청산 목적범위 내에서 기존 시설대여계약에 따라 공급한 시설대여 용역이 면세 여신전문금융업인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "finance",
+    "in_listed_scope": true,
+    "licensed": true,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "exempt",
+    "holding_reason": "in_scope",
+    "holding_note": "영업인가 취소 시 해산하므로 청산 목적범위 내 업무는 인가 당시부터 예정되어 있고, 여신전문금융업법 제60조의 취지 등을 종합하면 취소 전 체결된 계약에 따른 시설대여 용역 공급·리스료 수령은 당초 등록의 효력범위 내로서 면세 여신전문금융업에 해당한다. 같은 취지의 원심 지지(피고 상고 기각).",
+    "legal_rules": [
+     "적법 등록 후 시설대여업을 영위하던 종합금융회사가 영업인가 및 등록 취소처분을 받은 후 그 전에 체결된 기존 시설대여계약에 따라 청산의 목적범위 내에서 계약 이행 완료시까지 시설대여 용역을 계속 공급하고 대가를 수령하는 행위는 특별한 사정이 없는 한 당초 등록의 효력 범위 내의 것으로서 면세 여신전문금융업에 해당한다."
+    ]
+   }
+  ],
+  "quote": "취소처분 전에 체결된 기존의 시설대여계약에 따라 청산의 목적범위 내에서 계약의 이행이 완료될 때까지 시설대여 용역을 계속 공급하면서 그 대가를 수령하는 행위는, 특별한 사정이 없는 한 당초 시설대여업 등록의 효력 범위 내의 것으로서 … 부가가치세 면제대상인 여신전문금융업에 해당한다."
+ },
+ {
+  "case": "2007두24333",
+  "date": "2009-10-15",
+  "file": "대법원_2009-10-15_2007두24333.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "금융자동화기기 제조·판매업자가 현금자동지급기를 설치·관리하며 은행의 현금인출·계좌이체·잔액조회를 보조하고 받은 수수료 용역이 면세 '수납·지급대행용역'과 동일·유사한 용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "finance",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "이 사건 용역은 은행이 본래 고객에게 제공하는 서비스를 보조하고 수수료를 받은 것에 불과하여 수납·지급대행용역과 동일 또는 유사한 용역(시행령 제33조 제2항)이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "금융자동화기기의 개발·제조 및 판매 등을 주된 사업으로 하는 자가 현금자동지급기를 설치·관리하면서 은행의 현금인출·계좌이체와 잔액조회 서비스를 보조하여 주고 그 대가로 은행으로부터 수수료를 지급받는 것이, 부가가치세 면세대상인 '수납·지급대행용역'과 동일·유사한 용역에 해당한다고 볼 수 없다고 한 사례."
+ },
+ {
+  "case": "2007두14190",
+  "date": "2010-01-28",
+  "file": "대법원_2010-01-28_2007두14190.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2006. 12. 30. 법률 제8142호로 개정되기 전의 것)",
+   "law_promulgation_no": "8142"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국법인에 지급한 시험문제·소프트웨어 대가가 법인세법·한호 조세조약상 사용료소득인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 독립하여 자기 책임으로 응시자를 모집·응시료를 수취하고 외국법인의 노하우를 사용한 대가를 지급한 것이므로 사용료소득이라는 원심 판단을 지지했다(이 부분 상고 기각).",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "IT 국제공인자격시험 시행 용역이 면세 교육용역 또는 면세 교육과정에 필수적으로 부수되는 용역인지",
+    "kind": "exemption",
+    "event_date": "2001-12-31",
+    "category": "education",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": false,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "시험 용역은 학원 수강생의 성취도 평가용 모의시험 등과 구별되는 것으로 '지식·기술 등을 가르치는 것'이 아니고, 원고가 개설한 IT 교육과정에 필수적으로 부수되는 용역도 아니므로 과세대상이다.",
+    "legal_rules": [
+     "교육용역으로서 대통령령으로 정한 것 이외의 용역은 부가가치세가 면제되지 않는 과세대상이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "과세대상 용역을 과세사업에 공한 경우 대리납부의무 예외에 해당하는지",
+    "kind": "other",
+    "event_date": "2001-12-31",
+    "category": "education",
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 시험 용역을 응시료를 받고 응시생들에게 다시 제공한 것은 대리납부의무 예외인 '과세사업에 공하는 경우'에 해당하므로 대리납부의무가 없다. 수험생으로부터 부가가치세 징수 자료가 없다는 이유로 이를 배척한 원심을 법리오해·채증법칙 위반으로 파기환송(부가가치세 부분만 일부 파기).",
+    "legal_rules": [
+     "국내사업장 없는 외국법인으로부터 과세대상 용역을 공급받는 자는 대가 지급 시 대리납부의무가 있으나, 당해 용역을 과세사업에 공하는 경우에는 대리납부의무가 없다."
+    ]
+   }
+  ],
+  "quote": "원고가 제공한 이 사건 시험이라는 용역은 … '지식·기술 등을 가르치는 것'에 해당하는 교육용역이라고 보기 어렵고, … '면세되는 재화 또는 용역의 공급에 필수적으로 부수되는 용역'을 공급한 것으로 보기도 어려우므로, 부가가치세 면제대상이 아닌 과세대상이 된다."
+ },
+ {
+  "case": "2008두12986",
+  "date": "2011-05-13",
+  "file": "대법원_2011-05-13_2008두12986.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대전광역시로부터 받은 대행사업비(시설비·인건비·경비·대행수수료) 전체가 사업장폐기물 처리용역 대가로서 과세표준인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "시설비·인건비·경비 등은 원고가 대전광역시를 위해 지출을 대행한 것이 아니라 용역 수행 과정에서 원고의 계산으로 지출한 것이므로 대행사업비 전체가 용역 대가로서 과세표준이 된다는 원심 판단을 지지했다. 예산 승인 등 통제는 대가관계를 부정할 사정이 아니라고 보았다.",
+    "legal_rules": [
+     "과세표준에는 거래상대자로부터 받은 대금·요금·수수료 기타 명목 여하에 불구하고 대가관계에 있는 모든 금전적 가치 있는 것이 포함된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사업장폐기물 처리용역이 면세 대상인지(원심 전제)",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "other",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "other",
+    "holding_note": "대법원은 사업장폐기물 처리용역의 제공은 부가가치세 면제대상이 아니라는 원심 판단을 가산세 쟁점의 전제로 수긍했으나, 면세 여부에 대한 독자적 이유는 판결에 적혀 있지 않다(참조조문: 구법 제12조 제1항 제4호·제17호, 구 시행령 제29조 제11호, 제38조).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "면세로 착오하여 세금계산서 미교부·미신고한 데 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "법령의 부지·착오는 정당한 사유가 아니고, 계산서 교부로 세금계산서 교부의무를 실질적으로 이행했다고 볼 수도 없어 정당한 사유가 없다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "가산세 부과에는 납세자의 고의·과실이 고려되지 않고, 법령의 부지·착오 등은 정당한 사유에 해당하지 아니한다.",
+     "계산서와 세금계산서는 기재사항이나 기능에 차이가 있으므로 계산서 교부로써 세금계산서 교부의무를 실질적으로 이행하였다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010두3527",
+  "date": "2012-10-25",
+  "file": "대법원_2012-10-25_2010두3527.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2008. 12. 26. 법률 제9268호로 개정되기 전의 것)",
+   "law_promulgation_no": "9268"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국립공원관리공단의 국립공원 내 주차장 운영 용역이 '국가 등이 공급하는 용역'(구법 제12조 제1항 제17호)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "public",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "원고는 국가로부터 국립공원시설 관리 등을 위탁받아 자신의 명의와 계산으로 용역을 공급한 것이고 국가의 명의와 계산으로 공급한 것이 아니므로 면제 대상이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "구법 제12조 제1항 제17호의 '국가 등이 공급하는 재화 또는 용역'이란 국가 등이 공급주체가 되어 국가 등의 명의와 계산으로 공급하는 것을 의미하고, 국가 등으로부터 시설의 관리 등을 위탁받은 단체가 그 명의와 계산으로 공급하는 경우는 해당하지 아니한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국립공원 주차장 운영업이 조세특례제한법 제106조 제1항 제6호의 정부업무대행단체 면세사업인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "public",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "시행규칙 조항([별표 10] 제25호)이 상위법령에 위배되어 무효라는 원심 이유는 부적절하나, 해당 업무는 시행령 본문·시행규칙에 따라 일단 면세사업 범위에 포함되었다가 시행령 단서 제7호(주차장운영업)로 제외되어 면세사업이 아니라는 결론은 정당하다. 단서의 '주차장운영업'은 영리 목적인 경우에 한정되지 않는다.",
+    "legal_rules": [
+     "하위법령의 상위법령 저촉 여부가 명백하지 않으면 상위법령에 합치되게 해석하는 것이 불가능하지 않은 이상 무효를 선언할 것이 아니다.",
+     "구 조특법 시행령 제106조 제8항 단서 제7호의 '주차장운영업'은 정부업무대행단체가 사경제주체로서 영리를 목적으로 하는 경우만을 의미하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "재정경제부 유권해석 등에 비추어 과세처분이 신뢰보호 원칙에 위배되는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "유권해석은 원고의 주차장운영업에 대한 견해표명이 아니고, 2006. 2. 9. 시행령 개정으로 과세 전환을 충분히 알 수 있었으므로 신뢰보호 원칙 위배가 아니라는 원심 판단을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "시·도지사 관리 국립공원 주차장과의 차이로 형평의 원칙에 위배되는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "두 기관의 특수성 등에 비추어 형평의 원칙 위배가 아니라는 원심 판단을 지지했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "구 부가가치세법 제12조 제1항 제17호에 의하여 부가가치세가 면제되는 '국가·지방자치단체·지방자치단체조합이 공급하는 재화 또는 용역'이란 국가 등이 공급주체가 되어 국가 등의 명의와 계산으로 공급하는 재화 또는 용역을 의미하고, 국가 등으로부터 시설의 관리 등을 위탁받은 단체가 그 명의와 계산으로 재화 또는 용역을 공급하는 경우는 여기에 해당하지 아니한다."
+ },
+ {
+  "case": "2011두3913",
+  "date": "2012-12-13",
+  "file": "대법원_2012-12-13_2011두3913.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "학술연구단체(한국행동과학연구소)가 일반 기업체 의뢰로 수행한 직원 인성·적성검사 용역이 '학술연구와 관련하여 공급하는 용역'으로 면세되는지",
+    "kind": "exemption",
+    "event_date": "2005-12-31",
+    "category": "public",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "면세 범위를 '새로운 학술·기술 개발을 위한 연구용역'에 한정한 원심 법리는 잘못이나, 이 사건 용역은 원고의 기존 연구결과(개발된 검사기법)를 단순히 응용·이용하여 공급한 용역에 불과하여 면세 대상이 아니라는 결론은 정당하다.",
+    "legal_rules": [
+     "구법 제12조 제1항 제16호, 시행령 제37조 제1호 후단의 '학술연구단체 또는 기술연구단체가 학술연구 또는 기술연구와 관련하여 공급하는 용역'에는 새로운 학술·기술 개발을 위한 연구용역뿐 아니라 기존 연구 결과의 타당성을 검토하고 수정·보완하기 위한 연구용역도 포함되지만, 단순히 기존 연구 결과를 응용 또는 이용하는 용역은 포함되지 않는다.",
+     "이 법리는 1999. 12. 31. 개정 전 시행령 제37조 제1호 후단이 '학술연구단체 또는 기술연구단체가 공급하는 재화 및 용역'으로 규정하던 경우에도 마찬가지이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "이전에 같은 용역에 과세하지 않은 것으로 비과세관행이 성립했는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세관청이 부가가치세를 부과하지 않겠다는 공적 견해를 표명하지 않은 이상 비과세관행이 성립하지 않는다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "비과세관행이 성립하려면 상당 기간 불과세의 객관적 사실과 과세관청의 과세하지 않겠다는 명시적·묵시적 의사표시가 있어야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "면세로 오인해 신고하지 않은 데 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "관계 법령을 잘못 해석한 데 기인한 것이므로 정당한 사유가 없다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "법령의 부지·착오 등은 가산세를 면할 정당한 사유에 해당하지 아니한다."
+    ]
+   }
+  ],
+  "quote": "'학술연구단체 또는 기술연구단체가 학술연구 또는 기술연구와 관련하여 공급하는 용역'의 범위에는 새로운 학술 또는 기술을 개발하기 위한 새로운 이론·방법·공법 또는 공식 등의 연구용역뿐만 아니라, 기존의 학술연구나 기술연구 결과의 타당성을 검토하고 그 내용을 수정·보완하기 위한 연구용역 등도 포함되지만, 단순히 기존의 학술연구나 기술연구 결과를 응용 또는 이용하는 용역은 포함되지 않는다."
+ },
+ {
+  "case": "2010두3732",
+  "date": "2013-02-14",
+  "file": "대법원_2013-02-14_2010두3732.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2006. 12. 30. 법률 제8142호로 개정되기 전의 것)",
+   "law_promulgation_no": "8142"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부동산 컨설팅 용역을 제공한 개인(미등록)이 부가가치세법상 사업자인지",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "매매 중개, 자금인출조건 조정, 수차례 계약 변경으로 보수 증대 등 사정에 비추어 계속·반복적 사업활동으로서 사업자에 해당한다는 원심 판단을 지지했다(광범위한 컨설팅 제공 인정 부분은 다소 부적절).",
+    "legal_rules": [
+     "사업상 독립적으로 재화 또는 용역을 공급하는 사람이란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로 재화 또는 용역을 공급하는 사람을 뜻한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "개인의 용역이 물적시설·근로자 없이 성과에 따라 수당을 받는 면세 인적용역(구 시행령 제35조 제1호 (파)목)인지 및 그에 따른 법인세법상 증빙불비 가산세 부과 가부",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "personal_service",
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "법인이 (파)목 용역을 공급받고 사업소득세를 원천징수했다면 지출증빙서류 수취·보관 의무가 없어 증빙불비 가산세를 부과할 수 없다. 원심은 용역이 (파)목에 해당하는지 심리하지 않고 사업자라는 이유만으로 가산세를 인정하여 심리미진·판단누락으로 파기환송했다. 쟁점은 법인세 가산세이고 면세 해당 여부는 미정.",
+    "legal_rules": [
+     "개인이 물적시설 없이 근로자를 고용하지 아니하고 독립적으로 일의 성과에 따라 수당 등을 받는 용역을 법인에 공급하여 사업소득이 발생하고 법인이 소득세를 원천징수한 경우 법인은 지출증빙서류 수취·보관 의무가 없어 구 법인세법 제76조 제5항의 가산세를 부과할 수 없다.",
+     "공급자가 부가가치세법상 사업자라는 사정만으로 법인에게 지출증빙서류 수취·보관 의무가 있다고 단정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "개인이 물적시설 없이 근로자를 고용하지 아니하고 독립적으로 일의 성과에 따라 수당 또는 이와 유사한 성질의 대가를 받는 용역을 법인에 공급함으로써 사업소득이 발생하고 법인이 그 개인의 사업소득에 대하여 소득세를 원천징수한 경우에는, 법인이 그 개인으로부터 지출증빙서류를 수취하여 보관할 의무를 부담하지 아니하므로, … 가산세를 부과할 수 없다."
+ },
+ {
+  "case": "2011두5834",
+  "date": "2013-05-09",
+  "file": "대법원_2013-05-09_2011두5834.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "안마사가 아닌 자가 안마사와 공동으로 안마시술소를 개설하여 안마사를 고용해 제공한 안마용역이 면세 의료보건용역(구 시행령 제29조 제2호)인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "medical",
+    "in_listed_scope": null,
+    "licensed": false,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "unlicensed",
+    "holding_note": "원고 1은 의료법상 안마사가 아니고, 안마사가 아닌 자는 안마사와 공동으로도 안마시술소를 개설할 수 없으므로, 안마사를 고용하여 제공했더라도 면세 대상이 아니다. 공급사업자와 무관하게 안마사가 수행한 안마용역은 면세라고 본 원심을 법리오해로 파기환송했다.",
+    "legal_rules": [
+     "구법 제12조 제1항 제4호, 구 시행령 제29조 제1·2·5호의 면세 의료보건용역은 의료법·수의사법에 규정하는 의사·안마사·수의사 등(의료기관·동물병원 개설자 포함)이 공급의 주체가 되어 해당 법률의 규정에 따라 제공하는 의료보건용역을 의미한다.",
+     "안마사가 아닌 사람이 안마사를 고용하여 제공하는 안마용역은 면세 대상이 아니다.",
+     "안마사가 아닌 사람은 안마사와 공동으로도 안마시술소를 개설할 수 없으므로, 그와 같이 공동 개설하여 안마사를 고용해 제공한 안마용역도 면세 대상이 아니다."
+    ]
+   }
+  ],
+  "quote": "부가가치세가 면제되는 의료보건용역은 의료법이나 수의사법에 규정하는 의사나 안마사, 수의사 등(…)이 공급의 주체가 되어 의료법이나 수의사법의 규정에 따라 제공하는 의료보건용역을 의미한다고 봄이 타당하다. 따라서 의료법에 규정하는 안마사가 아닌 사람이 의료법에 규정하는 안마사를 고용하여 제공하는 안마용역은 … 부가가치세 면제 대상인 '의료법에 규정하는 안마사가 제공하는 용역'에 해당하지 아니한다."
+ },
+ {
+  "case": "2013두1225",
+  "date": "2013-06-13",
+  "file": "대법원_2013-06-13_2013두1225.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "서비스드 레지던스업자가 소유자들로부터 임차하여 투숙객에게 재임대한 부동산의 임차용역이 면세 주택임대용역인지",
+    "kind": "exemption",
+    "event_date": null,
+    "category": "housing",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "최종 소비자의 실제 용도를 기준으로 보면, 7일 이하 투숙객 비율이 가장 높고 대부분 1년 미만 사용, 침구·청소 등 생활편의서비스와 부대시설 제공으로 숙박업에 가깝고, 대가도 통상의 주택 임대료로 보기 어려워 원고가 공급받은 용역은 면세 주택임대용역이 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "면세 주택 임대 해당 여부는 임차인이 실제로 사용한 객관적 용도를 기준으로 상시주거용인지에 따라 판단하고, 공부상 용도나 계약서상 용도와 실제 용도가 다르면 실제 용도를 기준으로 한다.",
+     "주택 임차인이 임차 주택을 직접 사용하지 않고 최종 소비자에게 다시 임대한 경우, 임차인이 제공받은 용역의 면세 여부는 최종 임대용역 소비자가 실제로 사용한 용도를 기준으로 판별한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법인세법 시행규칙 제79조 제6호의 지출증빙서류 수취의무 면제대상 '주택임대용역'의 의미",
+    "kind": "other",
+    "event_date": null,
+    "category": "housing",
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "'주택임대용역'은 단순한 주거용 건축물 임대용역이 아니라 부가가치세 면세대상인 상시주거용 주택의 임대용역을 의미한다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "법인세법 시행규칙 제79조 제6호의 '주택임대용역'은 부가가치세 면세대상인 '상시주거용으로 사용되는 주택'의 임대용역을 의미한다."
+    ]
+   }
+  ],
+  "quote": "부가가치세 면세대상인 주택의 임대에 해당하는지 여부는 임차인이 실제로 당해 건물을 사용한 객관적인 용도를 기준으로 하여 상시주거용으로 사용하는 것인지 여부에 따라 판단하여야 하고, … 주택의 임차인이 그 임차한 주택을 직접 사용하지 아니하고 이를 이용하여 다시 최종 소비자에게 임대한 경우 … 최종적인 임대용역의 소비자가 실제로 사용한 용도를 기준으로 하여 판별하여야 할 것이다."
+ },
+ {
+  "case": "2013두932",
+  "date": "2013-06-28",
+  "file": "대법원_2013-06-28_2013두932.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부가가치세 부과처분이 당연무효인지(주위적 청구)",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "음식물 제공용역의 면세 여부는 거래관행 등 사실관계를 조사해야 비로소 밝혀질 수 있으므로 하자가 중대하더라도 외관상 명백하지 않아 당연무효가 아니라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "과세대상 여부가 사실관계를 정확히 조사하여야 비로소 밝혀질 수 있는 경우라면 하자가 중대하더라도 외관상 명백하다고 할 수 없어 당연무효가 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "전심절차에서 가산세만 다툰 경우 본세 취소청구의 적법성(예비적 청구)",
+    "kind": "other",
+    "event_date": null,
+    "category": null,
+    "in_listed_scope": null,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "본세에 관하여 불복하지 않고 가산세 취소만 구한 뒤 본세 취소를 구하는 부분은 전심절차를 거치지 않아 부적법하다는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "가산세는 본세와 별개의 세목으로 독립한 불복대상이므로, 전심에서 가산세만 다투었다면 항고소송에서 본세 취소를 구하는 부분은 전심절차를 거치지 아니하여 부적법하다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "병원 장례식장 임차·운영자가 상주 등에게 공급한 음식물 제공용역이 면세 장의용역에 통상적으로 부수되는 공급인지",
+    "kind": "exemption",
+    "event_date": "2009-12-31",
+    "category": "medical",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": true,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "exempt",
+    "holding_reason": "incidental",
+    "holding_note": "음식물 제공용역이 장의용역 자체는 아니지만, 부수성의 핵심은 거래 관행상 장의용역 공급 과정에서 누구에 의해서건 음식물 제공이 부수되어 이루어지는지에 있고, 다수 장례식장의 관행과 특정 조문객 대상·빈소 옆 제한된 장소라는 점에 비추어 장의용역에 통상적으로 부수된다는 원심 판단을 지지했다(피고 상고 기각).",
+    "legal_rules": [
+     "구법 제12조 제3항의 '필수적으로 부수되는' 공급은 구법 제1조 제4항 및 구 시행령 제3조 각 호(특히 제2호의 거래 관행상 통상적으로 부수되는 공급)를 고려하여 해석하여야 한다.",
+     "면세 대상인 주된 재화·용역 본래의 의미에 해당하지 않는다는 이유만으로 부수성을 함부로 부정할 것은 아니다.",
+     "장례식장 음식물 제공용역의 부수성은 거래 관행상 장의용역 공급 과정에서 누구에 의해서건 부수되어 이루어지는지가 핵심이고, 장의용역 공급자가 직접 공급해야만 인정되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "부수성 인정 여부의 핵심은 거래 관행상 장의용역 공급 과정에서 누구에 의해서건 음식물 제공용역의 공급이 부수되어 이루어지고 있는 것인지에 있을 뿐, 음식물 제공용역의 공급이 장의용역 공급자에 의해 직접 이루어져야만 부수성을 인정할 수 있는 것으로 제한하여 해석할 아무런 이유가 없는 점 …"
+ },
+ {
+  "case": "2014두2089",
+  "date": "2014-05-29",
+  "file": "대법원_2014-05-29_2014두2089.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고가 제공한 용역이 면세 직업소개용역(구 시행령 제35조 제2호 (마)목)인지 과세 인력공급용역인지",
+    "kind": "exemption",
+    "event_date": "2006-12-31",
+    "category": "personal_service",
+    "in_listed_scope": false,
+    "licensed": null,
+    "incidental": null,
+    "cosmetic": null,
+    "separate_supply": null,
+    "holding": "taxable",
+    "holding_reason": "out_of_scope",
+    "holding_note": "사업자등록 종목이 인력공급이었고, 계산서 공급가액에 수수료와 임금 전체를 기재했으며, 임금을 포함한 금액을 받아 근로자에게 지급한 점, 다른 거래에서 인력공급 세금계산서를 발행한 점 등에 비추어 면세 직업소개용역이 아니라 과세 인력공급용역이라는 원심 판단을 지지했다.",
+    "legal_rules": [
+     "용역 사업의 구분은 원칙적으로 한국표준산업분류에 의하는데, 직업소개소 경영(고용알선업)과 자기 관리하의 노동자를 타인에게 공급하는 인력공급업은 구별된다.",
+     "직업소개용역은 면세 대상이나 인력공급용역은 구 시행령 제35조 제2호 (마)목의 면세 대상이 아니다."
+    ]
+   }
+  ],
+  "quote": null
+ }
+]

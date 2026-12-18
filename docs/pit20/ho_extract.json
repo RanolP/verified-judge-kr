@@ -1,0 +1,1575 @@
+[
+ {
+  "case": "68누160",
+  "date": "1968-11-26",
+  "file": "대법원_1968-11-26_68누160.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "청과물 도매업무 대행법인이 판매위탁자에게 지급하는 대금에 대해 소득세·영업세 원천징수의무를 지는지, 위탁자가 면세대상(농지세 부과 농지 소득·자기수확 농산물)임을 밝히지 않은 경우",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "원고 회사는 위탁자에게 직접 대금을 지급하고 중매인에게 판매하므로 당시 소득세법 제20조·제21조, 영업세법 제26조·제27조의 원천징수의무자라고 본 원심을 지지. 상업적 거래로 위탁하는 자의 소득은 과세대상이고, 지방세법 제233조 제1항(농지세 부과 농지 소득 비과세)·영업세법 제9조 제1항(자기수확 농산물 면세)의 면세를 받으려면 위탁자가 면세대상임을 밝혀야 하며, 그 입증책임은 원고 측에 있다고 하여 상고 기각. 위탁자 소득의 구체적 소득 종류는 판결문에 명시되지 않음.",
+    "legal_rules": [
+     "법정 원천징수의무자는 소득세와 영업세의 면제를 받는 자가 면세대상물이라는 것을 밝히지 아니하면 원천징수를 하여야 한다.",
+     "납세부과 대상물이 아니라고 주장하는 측에 그 입증책임이 있다."
+    ]
+   }
+  ],
+  "quote": "법정 원천징수의무자는 소득세와 영업세의 면제를 받는 자가 면세대상물이라는 것을 밝히지 아니하면 원천징수를 하여야 한다."
+ },
+ {
+  "case": "79누296",
+  "date": "1980-04-22",
+  "file": "대법원_1980-04-22_79누296.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "소득세법 (1967.11.29 법 제1966호...1970.1.1 법 제2169호로써 개정된 것까지)",
+   "law_promulgation_no": "2169"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "변호사가 성공보수 약정 사건의 가집행선고부 판결 집행금 중 일부를 수령한 것이 당해연도 사업소득으로 확정된 소득인지(소득 발생시기)",
+    "kind": "other",
+    "event_date": "1970-12-31",
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 원고가 1970년 수령한 48,981,240원을 확정 소득으로 보아 사업소득세 부과. 원심은 상고심 계속 중이어서 보수금 채권이 확정되지 않았다며 처분 위법 판단. 대법원은 보수청구권이 발생하지 않았고 수령액은 일종의 가수금이므로 발생하지 않은 소득에 대한 과세로 위법하다며 피고 상고 기각.",
+    "legal_rules": [
+     "소득이 발생하였다고 하려면 현실적 실현까지는 필요 없으나 소득이 발생할 권리가 실현 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 권리가 단지 성립한 단계로는 소득발생이 있다고 볼 수 없다(권리확정주의)."
+    ]
+   }
+  ],
+  "quote": "소득세의 과세대상으로서 소득이 발생하였다고 하기 위하여는 소득이 현실적으로 실현된 것까지는 필요없다고 하더라도 적어도 소득이 발생할 권리가 그 실현의 가능성에 있어 상당히 높은 정도로 성숙 확정되어야 한다고 할 것이고, 따라서 그 권리가 단지 성립된 것에 불과한 단계로서는 아직 소득발생이 있다고 볼 수 없다."
+ },
+ {
+  "case": "82누180",
+  "date": "1982-12-14",
+  "file": "대법원_1982-12-14_82누180.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "변호사가 성공보수로 받은 토지를 매각하여 대금을 받은 때 사업소득이 발생하는지(소득 발생시기)",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 원고가 1972. 12.~1973. 12. 보수 토지 115,230평을 매각한 대금을 대금 수령 시기에 따라 1972년 제2기분 및 1973년 제1·2기분 변호사 사업소득으로 과세. 대법원은 민사소송 부분 승소확정에 따라 보수 토지를 매각하여 대금을 받을 때마다 권리가 성숙·확정되었다는 원심을 지지하여 상고 기각.",
+    "legal_rules": [
+     "소득이 발생하였다고 하려면 현실적 실현까지는 요하지 않으나 소득이 발생할 권리가 실현 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 한다.",
+     "권리의 성숙·확정 여부는 일률적으로 정형화할 수 없고 구체적인 권리의 성질과 내용 및 사실상·법률상 여러 조건을 종합적으로 고려하여 정한다."
+    ]
+   }
+  ],
+  "quote": "소득세법상 소득세의 과세대상이 되는 소득이 발생하였다고 하려면 소득이 현실적으로 실현되었을 것까지는 요하지 않으나 적어도 소득이 발생할 권리가 그 실현의 가능성에 있어서 상당히 높은 정도로 성숙 확정되어야한다 할 것이며 이는 구체적인 권리의 성질과 내용 및 사실상, 법률상의 여러 조건 등을 종합적으로 고려하여 정할 것이다."
+ },
+ {
+  "case": "80누496",
+  "date": "1983-12-13",
+  "file": "대법원_1983-12-13_80누496.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건설공제조합이 선이자로 차입한 자금을 조합원에게 저이율·후이자 방식으로 대출한 것이 부당행위계산(법인세법 제20조)에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 1971·1972 사업연도 차입이율(26.4~26.8%)보다 낮은 이율(24% 이하) 대출 차액과 후이자 방식으로 인한 손해를 특수관계자인 조합원에게 이익을 분여한 것으로 보아 부당행위계산 부인이 적법하다고 판단했고, 대법원은 조세회피 목적이 없더라도 경제적 합리성을 무시한 거래라며 이를 지지(1972 사업연도 금액 인정에 대한 피고 상고도 기각).",
+    "legal_rules": [
+     "법인세법 제20조 제1항·시행령 제46조 제2항의 조세부담을 부당히 감소시킨 경우란 열거된 거래형태를 빙자·남용하여 조세부담을 회피·경감하려 기도하거나, 그 의도가 없더라도 거래형태가 경제적 합리성을 무시한 경우를 말한다.",
+     "행정처분의 위법 여부 판단 기준시기는 처분 당시이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비상근 임원(운영위원)에게 지급한 수당·거마비 및 퇴직금·퇴직공로금의 성질(상여금 성질의 급여인지)",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "employment",
+    "correct_as": "employment",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "employment",
+    "holding_note": "운영위원은 비상근 임원으로 일반급료 없이 회의 출석일수와 무관하게 매월 일정액을 수당·거마비로 받았고, 퇴직금·퇴직공로금도 재직 중 근로와 대가성 없이 지급받았으므로 그 실질은 모두 상여금 성질의 급여라는 원심(손금 부인)을 지지. 퇴직금 명목 지급액도 퇴직소득이 아닌 상여 성질 급여로 본 것. 참조조문은 소득세법 제21조(당시 근로소득 조항).",
+    "legal_rules": [
+     "비상근 임원이 회의 출석과 무관하게 매월 일정액을 받는 수당·거마비와 재직 중 근로와 대가성 없이 받는 퇴직금·퇴직공로금은 실질상 상여금 성질의 급여이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "특수관계자에게 임차료를 선불한 데 대한 인정이자 익금가산, 경영진단비용·자동차취득세의 감가상각 처리, 원고의 비영리법인 해당 여부",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "대한건설협회는 특수관계자이고 임차료는 후급이 원칙이므로 선불 임차료의 미도래 기간 인정이자 익금가산은 적법; 경영진단비용은 개발비, 자동차취득세는 취득가액 부대비용으로 감가상각 처리가 정당; 원고는 민법 제32조 비영리법인과 유사한 설립목적의 법인이 아니라는 원심을 각 지지.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "자체운영자금을 조합원에게 당좌대월이율이 아닌 일반대출금리로 대출한 것이 부당행위에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "건설공제조합법이 정한 자금융자업무의 일환으로 기본방침에 따라 일반대출금리로 대출한 것은 조세부담을 부당히 감소시킨 경우가 아니라는 원심을 지지하여 피고 상고 기각(이 부분 처분 위법).",
+    "legal_rules": []
+   }
+  ],
+  "quote": "원고의 비상근 임원인 운영위원에 대한 수당 내지 거마비는 운영위원들이 일반급료를 받은 사실이 없고 다만 회의출석일수와 관련없이 수당 내지 거마비로 매월 일정금액을 지급받았고 또 퇴직금 및 퇴직공로금도 재직중 근무와의 대가성이 없이 지급받은 이상 그 실질은 모두 상여금의 성질을 가진 급여라고 볼 것이다."
+ },
+ {
+  "case": "81누215",
+  "date": "1984-05-29",
+  "file": "대법원_1984-05-29_81누215.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법 (1978.12.5 법률 제3098호로 개정되기전의 법)",
+   "law_promulgation_no": "3098"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국인 직원 급여 손금 제외 부분에 대한 소가 적법한 전심절차를 거쳤는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "심사청구 시 불복사유로 하지 않았다가 심판청구에서 비로소 다툰 부분은 적법한 전심절차를 거치지 않아 부적법하다며 각하한 원심을 수긍.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "외국은행이 외국인 직원에게 지급한 휴가 항공료 보조액·한국어 연수비가 부당행위계산 부인 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "항공료 보조액은 국내업무와 직접 관련성이 없고 한국어 연수비는 전체 직원 대상 일률적 교육훈련비가 아니어서 사용인이 개인적으로 부담할 성질이므로 사용인에게 이익을 분여한 부당행위로 손금부인한 처분이 적법하다는 원심을 지지.",
+    "legal_rules": [
+     "법인이 사용인 개인이 부담할 성질의 비용을 지급한 것은 법인세법 제20조의 조세부담을 부당히 감소시키는 거래에 해당한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "구 조세감면규제법 제15조 제10항·제11항의 외국은행 국내지점 외화대부 이자·수수료 면제 범위",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "면제는 그 사업으로 인한 소득에 상응하는 법인세·방위세를 면제한다는 뜻이지 이자·수수료 전액 상당 과세표준에 대한 세액 면제가 아니라는 원심을 지지.",
+    "legal_rules": [
+     "구 조세감면규제법 제15조 제10항·제11항은 외화대부 사업으로 인한 소득에 상응하는 소득세·법인세와 방위세를 면제한다는 뜻이다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "연간 기본급 400%의 상여를 매월 분할하여 급여에 가산 지급한 경우 근로소득세 계산 시 상여특별공제 대상인 상여소득인지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "employment",
+    "correct_as": "employment",
+    "employment_relation": true,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "employment",
+    "holding_note": "매월 분할 지급된 상여금은 기업 업적과 관계없이 급여의 보충적 의미로 지급되는 수당적 성격이나 소득세법 소정의 상여특별공제 대상인 상여소득에 해당하므로 상여특별공제를 해야 한다는 원심을 지지하여 피고 상고 기각(근로소득 내부의 공제 쟁점).",
+    "legal_rules": [
+     "연간 기본급여의 일정 비율 상여를 매월 분할하여 급여에 가산 지급한 경우에도 소득세법 소정의 상여특별공제 대상인 상여소득에 해당한다."
+    ]
+   }
+  ],
+  "quote": "원고법인이 년간 기본급여의 400퍼센트에 해당하는 금액을 직원들에게 상여로 지급하되 매월 분할하여 일정액을 매월의 급여액에 가산하여 지급하여 온 경우 … 소득세법 소정의 특별공제의 대상이 되는 상여소득에 해당한다 할 것이므로 근로소득세를 계산함에 있어 상여특별공제를 하여야 한다."
+ },
+ {
+  "case": "83누68",
+  "date": "1984-07-10",
+  "file": "대법원_1984-07-10_83누68.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "일부 고지처분에 대해 심판청구를 하였는지(전심절차 범위)",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "employment",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 별지목록 (1),(4),(5),(6) 처분에 대해 심판청구를 하지 않았다는 원심 판단을 수긍하여 원고 상고 기각.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "상여처분에 따른 소득금액변동통지서 미수령 상태의 갑종근로소득세 납세고지 처분의 적법성 및 사후 통지에 의한 하자 치유 여부",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "employment",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원고가 소득금액변동통지서를 수령했다고 인정할 증거가 없어 별지목록 (2),(3) 처분이 위법하다는 원심을 수긍하고, 고지처분 후 1979. 12. 초경 소득금액변동통지를 했더라도 이전 고지처분의 하자가 치유되지 않는다며 피고 상고 기각.",
+    "legal_rules": [
+     "납세고지처분 후 소득금액변동통지서로 상여처분 사실을 통지하였더라도 이전에 행해진 고지처분의 하자가 치유되지 않는다."
+    ]
+   }
+  ],
+  "quote": "납세고지처분 후에 피고(세무서장)가 원고에게 소득금액변동 통지서에 의하여 상여금 처분사실을 통지하였다 하더라도 이로써 이전에 행하여진 고지처분의 하자가 치유된다고는 할 수 없다."
+ },
+ {
+  "case": "83누230",
+  "date": "1985-11-26",
+  "file": "대법원_1985-11-26_83누230.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법 (1979.12.28 법률 제3200호로 개정되기 전의 것)",
+   "law_promulgation_no": "3200"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "결정세액에서 자진납부액·원천징수액을 공제한 차액만 고지한 처분이 차액만의 부과처분인지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "부과과세 방식 하에서 처분은 결정세액 총액을 확정한 것이므로 차액만의 부과처분으로 보고 초과부분 취소청구를 각하한 원심은 위법하다며 파기.",
+    "legal_rules": [
+     "부과과세 방식에서 결정세액에서 자진납부액·원천징수액을 공제한 차액만 고지했더라도 그 처분은 결정세액 총액을 확정한 처분이다.",
+     "자진납부나 원천징수는 납부·징수 방식에 관한 것일 뿐 조세채권의 존재나 세액을 확정하는 효력이 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "지점설립준비기간까지 근속기간에 포함하여 규정 이상으로 초과지급한 퇴직금 5,431,104원이 퇴직소득인지 갑종근로소득인지",
+    "kind": "classification",
+    "event_date": "1979-01-31",
+    "assessed_as": "employment",
+    "correct_as": "employment",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "피고는 초과지급액을 소득세법 제21조 제1항 제1호 (라)의 퇴직으로 인하여 받는 소득으로서 퇴직소득에 속하지 아니하는 갑종근로소득으로 보아 퇴직급여충당금 손금추인을 일부 부인. 대법원은 이 금액이 퇴직소득이 아닌 갑종근로소득이어서 퇴직급여충당금 부인액의 손금추인 사유가 될 수 없다는 점은 수긍(판결요지).",
+    "legal_rules": [
+     "퇴직금 규정을 초과하여 지급된 퇴직금은 소득세법 제21조 제1항 제1호 (라) 소정의 퇴직으로 인하여 지급받은 소득으로서 퇴직소득에 속하지 아니하는 갑종근로소득에 해당한다.",
+     "퇴직금 아닌 근로소득은 퇴직급여충당금에서 충당될 성질이 아니어서 퇴직급여충당금 부인액의 손금추인 사유가 될 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "초과지급 퇴직금(근로소득)을 부당행위로 손금부인했는지 및 그 당부",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "employment",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "근로소득이라도 인건비로 지출된 이상 부당행위 등 특별한 사정이 없으면 손금 대상이므로, 피고가 손금부인했는지와 그 당부를 심리하지 않은 원심에 심리미진·판단유탈이 있다며 파기환송.",
+    "legal_rules": [
+     "퇴직금 아닌 근로소득도 인건비로 지출된 것이 분명한 이상 부당행위·부당계산 등 특별한 사정이 없는 한 손금처리 대상이 된다."
+    ]
+   }
+  ],
+  "quote": "퇴직직원에게 초과지급된 금액은 소득세법 제21조 제1항 제1호 (라) 소정의 퇴직으로 인하여 지급받은 소득으로서 퇴직소득에 속하지 아니하는 갑종근로소득에 해당하므로 퇴직금 아닌 근로소득은 퇴직급여충당금에서 충당될 성질의 것이 아니어서 퇴직급여충당금 부인액의 손금추인 사유로 될 수 없는 것이지만 … 손금처리의 대상은 된다."
+ },
+ {
+  "case": "85누700",
+  "date": "1986-02-11",
+  "file": "대법원_1986-02-11_85누700.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "두 차례 토지 지분 수용으로 인한 소득이 부동산매매업 사업소득인지",
+    "kind": "classification",
+    "event_date": "1982-12-31",
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": false,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "business",
+    "holding_note": "원고는 1980·1981년 매수한 토지 지분 2건을 1982. 3. 서울특별시에 협의수용당함. 피고는 부동산매매업 사업소득으로 과세. 원심은 두 차례 수용만으로는 부동산매매업을 영위한 것으로 볼 수 없다고 판단했고, 대법원은 이를 정당하다며 피고 상고 기각. 올바른 소득구분(양도소득 등)은 판결문에 명시되지 않음.",
+    "legal_rules": [
+     "부동산 매매로 인한 소득이 사업소득인지는 그 매매가 수익 목적이고 규모·회수·태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 비추어 가린다."
+    ]
+   }
+  ],
+  "quote": "부동산의 매매로 인한 소득이 소득세법상의 사업소득에 속하는 것인가의 여부는 그 매매가 수익을 목적으로 하고 그 규모, 회수, 태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성을 가지고 있는지 등의 사정을 고려하여 사회통념에 비추어 가려야 한다."
+ },
+ {
+  "case": "85누904",
+  "date": "1986-11-11",
+  "file": "대법원_1986-11-11_85누904.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "소득세법(1982.12.21 법률 제3576호로 개정되기 전의 소득세법)",
+   "law_promulgation_no": "3576"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "단기금융업 인가·사업자등록 없이 대규모로 금전을 대여하고 받은 이자 상당 수입이 대금업 사업소득인지",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "business",
+    "holding_note": "원심은 원고가 1978. 9.~1980. 4. 자기 계산과 책임하에 차량 5대·상시 직원 7명을 두고 900여억 원으로 70여 명에게 수십 회 대여한 사실을 인정하고 대금업 사업소득으로 판단. 피고는 대금업 사업소득은 인가를 받았거나 사업자등록을 한 자의 이자수입만 지칭한다고 상고했으나 대법원은 배척하고 피고 상고 기각. 처분 당시 피고의 소득구분은 판결문에 명시되지 않음(피고 상고이유로 보아 사업소득이 아닌 것으로 과세한 것으로 보이나 assessed_as는 null로 둠).",
+    "legal_rules": [
+     "인가나 사업자등록이 없더라도 규모와 횟수, 인적·물적 설비, 거래 태양 등에 비추어 이자수익 취득을 목적으로 하는 대금업을 영위한 것이면 그 이자 상당 수입은 대금업으로 인한 사업소득이다."
+    ]
+   }
+  ],
+  "quote": "비록 단기금융업법에 의한 재무부장관의 단기금융업인가를 받지 아니하였고 사업자등록을 필하지 아니하였다 하더라도 위의 금전거래행위는 이자수익의 취득을 목적으로 하는 대금업을 영위한 것이라고 보아야 할 것이므로 위 금전거래로 인하여 취득한 이자상당의 수입은 … 대금업으로 인하여 발생한 사업소득에 해당한다."
+ },
+ {
+  "case": "85누446",
+  "date": "1987-03-10",
+  "file": "대법원_1987-03-10_85누446.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "인가·사업자등록 없이 사채시장에서 특정인 어음을 할인중개하고 받은 중개수수료가 금융업 사업소득인지",
+    "kind": "classification",
+    "event_date": "1981-12-31",
+    "assessed_as": null,
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "business",
+    "holding_note": "원심은 원고가 1980. 10.경 사무실을 차리고 직원 5~6명을 고용해 1981. 2. 13.~4. 3. 어음 합계 2,585억 원을 할인중개하고 수수료 2억 4,000만 원을 받은 사실을 인정하고 사업소득으로 판단. 대법원은 계속성·반복성 등을 사회통념에 따라 판단하고, 소득세법상 '금융'은 시행령 열거 업종(대금업·전당포업·외화환전업)에 한정되지 않고 한국표준산업분류 금융항목의 모든 사업(대부중개인 포함)을 포함한다며 피고 상고 기각. 처분상 피고의 소득구분은 판결문에 명시되지 않음.",
+    "legal_rules": [
+     "대부중개소득이 사업소득인지는 중개수수료 수입 목적 여부, 규모·회수·태양 등에 비춘 계속성·반복성 등을 고려하여 사회통념에 따라 결정하며, 인가·사업자등록 없이 특정인 어음만 중개했다는 사실만으로 사업소득을 부인할 수 없다.",
+     "소득세법 제20조 제1항 제8호의 '금융'의 범위는 시행령이 든 대금업·전당포업·외화환전업에 한정되지 않고 한국표준산업분류표의 금융항목에 분류된 모든 사업을 포함한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "소득귀속자에게 종합소득세를 부과한 후 원고에게 한 원천징수소득세·방위세 부과처분이 이중과세인지(귀속자의 납부 여부 심리미진)",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심에서 소득귀속자가 처분 전에 세금을 납부했다는 주장·증거가 제출되지 않았으므로 심리미진이 아니라며 원고 상고 기각.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "대부중개소득이 소득세법상의 사업소득에 속하는 것인가의 여부는 그 대부중개가 중개수수료의 수입을 목적으로 하는 것인지, 그 규모와 회수, 태양 등에 비추어 어느 정도의 계속성, 반복성을 가지고 있다고 볼 것인지 등의 사정을 고려하여 사회통념에 따라 결정하여야 할 것이므로 당국의 인가를 받지않고 사업자등록도 함이 없이 사채시장에서 특정인의 어음만을 할인중개하였다 하더라도 그와 같은 사실만을 들어 소득세법상의 사업 소득을 부인할 수 없다."
+ },
+ {
+  "case": "87누289",
+  "date": "1987-10-13",
+  "file": "대법원_1987-10-13_87누289.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 조세감면규제법(1976.12.22. 법률 제2932호)",
+   "law_promulgation_no": "2932"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국은행 서울지점이 직원·생계를 같이하는 가족에게 연 6% 저리로 주택자금 등을 대출한 것이 부당행위계산 부인 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "은행법상 직원 주택자금 대출 한도(500만 원) 초과, 특수관계 없는 자에 대한 연 6% 대출은 이례인 점 등에서 부당행위계산 부인 사유에 해당한다는 원심을 지지하고 원고 상고 배척.",
+    "legal_rules": [
+     "특수관계자에 대한 무상·저율 대부는 객관적으로 경제적 합리성을 결여하여 조세부담 회피 행위로 보아 부당행위계산 부인 대상이 되며, 이는 실질과세원칙에 바탕을 둔 것이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "외화대부 법인세 면제에 따른 방위세 감면세액 산출방법",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "방위세 감면세액은 법인세 감면세액을 과세표준으로 한 방위세에 법인세 면제소득이 법인세 과세표준에서 차지하는 비율을 곱하여 산출한다며 피고 결정을 적법하다고 본 원심 지지.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "외국은행 국내지점의 외화대부이자 수입에 대응하는 지급이자 계산(장기 해외차입금 한정 여부)",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "외화대부에 사용할 수 있는 자금은 스왑자금을 제외한 모든 외화재원이고 대응 지급이자는 총자금 지급이자에 실제 대부 사용 자금 비율을 곱한 금액이라는 원심을 지지하여 피고 상고 기각.",
+    "legal_rules": [
+     "외국은행 국내지점의 외화대부이자 수입에 대응하는 지급이자는 스왑자금을 제외한 외화대부에 사용될 수 있는 총자금에 대한 지급이자에 실제 대부에 쓰인 자금 비율을 곱한 금액이다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "연간 월기본급 40%의 상여금을 매월 분할하여 급여에 가산 지급한 경우 상여특별공제 대상 상여소득인지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "employment",
+    "correct_as": "employment",
+    "employment_relation": true,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "employment",
+    "holding_note": "1976. 6. 1.~1978. 12. 노사협약에 따라 매월 분할 지급된 상여금은 수당적 성질이나 소득세법 소정 상여특별공제 대상인 상여소득이어서 근로소득세 계산 시 상여특별공제를 해야 한다는 원심을 지지하여 피고 상고 기각(근로소득 내부의 공제 쟁점).",
+    "legal_rules": [
+     "매월 분할하여 급여에 가산 지급된 상여금도 소득세법 소정 상여특별공제 대상 상여소득에 해당한다."
+    ]
+   }
+  ],
+  "quote": "외국은행 국내지점이 그 직원들에게 연간 월기본급여의 40퍼센트에 해당하는 상여금을 지급하기로 하는 노사협약에 따라 매월분할하여 매월의 급여액에 가산지급하여 왔다면 … 소득세법 소정의 상여특별공제의 대상이 되는 상여소득에 해당한다 할 것이므로 근로소득세를 계산함에 있어 상여특별공제를 하여야 한다."
+ },
+ {
+  "case": "87누287",
+  "date": "1988-01-19",
+  "file": "대법원_1988-01-19_87누287.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1978.12.5 법률 제3098호로 개정되기 전의 것)",
+   "law_promulgation_no": "3098"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "연간 월기본급 400% 상여금을 매월 분할하여 급여에 가산 지급한 경우 월정급여인지 상여특별공제 대상 상여소득인지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "employment",
+    "correct_as": "employment",
+    "employment_relation": true,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "피고는 상여금을 월정급여로 보고 갑종근로소득세·방위세를 부과. 원심은 구 소득세법 제21조 제3항 소정 상여특별공제 대상 상여소득이라며 처분 위법 판단했고, 대법원은 이를 정당하다며 피고 상고 기각(근로소득 내부의 공제 쟁점).",
+    "legal_rules": [
+     "매월 분할하여 월급여액에 가산 지급된 상여금도 기업 업적과 관계없이 급여의 보충적 의미로 지급하는 수당적 성질이지만 구 소득세법 제21조 제3항 소정 상여특별공제 대상 상여소득에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "외국은행 국내지점의 3년 이상 외화대부 면제소득 산출 시 대응 지급이자 계산",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "감면 대상 외화대부에 사용할 수 있는 자금은 스왑자금을 제외한 모든 외화자금이므로 장기상환조건 해외차입금에 한정하여 한 처분은 위법하다는 원심을 지지.",
+    "legal_rules": [
+     "3년 이상 외화대부이자 수입에 대응하는 지급이자는 외화대부에 사용될 수 있는 총자금 지급이자에 실제 3년 이상 외화대부 사용 자금 비율을 곱한 금액이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "과세·면세사업 겸영 법인의 대손충당금 계상방법",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "겸영 법인은 대손충당금을 어느 한 사업부분에만 또는 공통으로 계상할 수 있으므로 원화대부사업에 국한해 구분경리한 대손충당금을 공통 대손충당금으로 취급한 처분은 위법하다는 원심을 지지.",
+    "legal_rules": [
+     "과세사업과 면세사업을 겸영하는 법인은 대손충당금을 어느 하나의 사업부분에만 계상할 수도 있고 양 사업 공통으로 계상할 수도 있다."
+    ]
+   }
+  ],
+  "quote": "위 상여금은 기업의 업적과 관계없이 보수나 급여의 보충적 의미로 지급하는 수당적 성질을 갖는 것으로서 구 소득세법 (1978.12.5 법률 제3098호로 개정되기전의 것) 제21조 제3항 소정의 상여특별공제의 대상이 되는 상여소득에 해당하여 근로소득세를 계산함에 있어서 상여특별공제를 하여야 한다."
+ },
+ {
+  "case": "88누8753",
+  "date": "1989-03-28",
+  "file": "대법원_1989-03-28_88누8753.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "임대 목적으로 신축하여 6년여 임대한 건물과 토지를 매도한 원고가 부가가치세 과세대상인 부동산매매업자인지",
+    "kind": "other",
+    "event_date": "1983-06-30",
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": false,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "매매를 사업목적으로 나타내어 판매하거나 1과세기간 중 1회 이상 취득·2회 이상 판매한 경우(부가가치세법 시행규칙 제1조 제1항)에 해당하지 않아 부동산매매업자가 아니라는 원심을 지지하여 피고 상고 기각.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "위 건물·토지 매도로 인한 소득이 '주택을 신축하여 판매하는 사업'(소득세법 시행령 제33조 제2항)의 사업소득인지",
+    "kind": "classification",
+    "event_date": "1983-12-31",
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": false,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "business",
+    "holding_note": "원고는 1977. 5.경 임대 목적으로 건물 6동을 신축하여 6년여 방실별로 임대하다가 1983. 6. 매도했을 뿐 매매업 사업자등록이나 영업을 한 일이 없으므로 주택신축판매업을 영위했다고 볼 수 없다는 원심을 지지하여 피고 상고 기각. 올바른 소득구분은 판결문에 명시되지 않음.",
+    "legal_rules": [
+     "소득세법상 사업소득인지는 수익 목적 여부와 규모·회수·태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 가린다."
+    ]
+   }
+  ],
+  "quote": "소득세법상의 사업소득에 속하는 것인가의 여부는 그 사업이 수익을 목적으로 하고 있는지와 그 규모, 회수, 태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 가려야 한다."
+ },
+ {
+  "case": "89누1520",
+  "date": "1989-11-14",
+  "file": "대법원_1989-11-14_89누1520.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이자소득으로 과세된 소득이 실제로는 사업소득인 경우 처분의 위법 여부와 법원이 취할 조치(전부취소)",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "interest",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "business",
+    "holding_note": "당사자 쌍방이 이자소득으로 인정했으나 원심은 직권으로 사업소득이라고 인정했고 대법원은 이를 수긍. 사업소득은 손익통산, 사업장별 수입금액 신고의무·조사결정제도, 필요경비 인정 등에서 이자소득과 달라 과세표준이 다르므로, 이자소득 과세처분은 전부 취소해야 하고 법원이 사업소득 세액을 결정해 초과부분만 취소할 수 없다며 피고 상고 기각. 계속성 등 구체적 사업성 사실은 판결문에 기재되지 않음.",
+    "legal_rules": [
+     "이자소득으로 과세된 소득이 과세표준이 다른 사업소득이어서 처분이 위법한 경우 처분 전부를 취소해야 하며, 조사결정권이 없는 법원이 다른 소득에 관한 세액을 결정하여 초과부분만 취소할 수 없다.",
+     "사업소득은 손익통산, 사업장별 총수입금액 신고의무와 조사결정제도, 필요경비 인정 등에서 이자소득과 다르다."
+    ]
+   }
+  ],
+  "quote": "납세의무자의 소득이 이자소득이라고 하여 과세된 경우에 그것이 이자소득이 아니라 과세표준이 다른 사업소득이라 하여 당해 과세처분이 위법한 것으로 판단될 경우에는 당해 처분 전부를 취소해야 하는 것이지 재판대상이 아닌 다른 소득에 관하여 그 조사결정권도 없는 법원이 나서서 세액을 결정하여 그 초과부분을 취소할 수는 없다."
+ },
+ {
+  "case": "90누5481",
+  "date": "1990-09-25",
+  "file": "대법원_1990-09-25_90누5481.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1982. 10.~1988. 1. 6회에 걸쳐 건물을 신축·매수하여 매도해 온 원고의 부동산 양도가 부가가치세법·소득세법상 부동산매매업인지(사업양도 주장 배척)",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "business",
+    "holding_note": "원고가 성남시 태평동에서만 6회에 걸쳐 자기 토지 위에 건물을 신축하거나 매수하여 매도해 왔으므로 이 사건 부동산 양도는 부가가치세법 및 소득세법상 부동산매매업에 해당한다는 원심을 지지하고, 입증책임 전도 주장도 배척하여 원고 상고 기각.",
+    "legal_rules": [
+     "소득세법상 사업소득인지는 수익 목적 여부와 규모·회수·태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 가린다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "주택용이 아닌 건물을 신축·매도하는 사업이 건설업인지 부동산매매업인지(소득세법 시행령 제39조 적용 여부)",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "시행령 제33조·제36조를 종합하면 건물 신축 매도는 원칙적으로 부동산매매업이고 주로 주택용 건물인 때에만 건설업이므로, 주택용이 아닌 건물 매매를 부동산매매업으로 보고 한국표준산업분류 기준 규정(제39조) 적용을 배제한 원심이 정당하다고 봄.",
+    "legal_rules": [
+     "건물을 신축하여 매도하는 경우 원칙적으로 부동산매매업에 해당하고, 그 건물이 주로 주택용 건물인 때에만 건설업에 해당한다."
+    ]
+   }
+  ],
+  "quote": "건물을 신축하여 매도하는 경우에는 원칙적으로 부동산매매업에 해당하고 다만 그 건물이 주로 주택용 건물인 때에만 건설업에 해당하는 것이므로 원심이 주택용 건물이 아닌 이 사건 건물의 매매를 부동산매매업으로 보고 … 위 시행령 제39조의 적용을 배제한 것은 정당하다."
+ },
+ {
+  "case": "90누6682",
+  "date": "1991-02-26",
+  "file": "대법원_1991-02-26_90누6682.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부동산임대업자가 1985·1987년 토지 32필을 매도하여 얻은 소득이 양도소득인지 부동산매매업 사업소득인지",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "business",
+    "holding_note": "원심은 1977~1987년 70여 필 매수, 1985년 10필·1987년 22필 매도(대부분 보유기간 1년 내외), 매매수입이 임대소득보다 훨씬 큰 점, 보유 토지 경작은 처분 대비 부차적 사용수익이고 매수자금이 매매 반복으로 마련된 점 등을 들어 전매차익 목적의 계속·반복된 사업활동으로서 단순한 양도소득이 아닌 사업소득이라고 판단했고, 대법원은 이를 지지하여 원고 상고 기각.",
+    "legal_rules": [
+     "소득세법상 사업소득인지는 수익 목적 여부와 규모·회수·태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 가린다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "실지거래가액을 확인할 수 없는 부동산에 대해 탐문조사로 유추한 가액을 실지거래가액으로 하여 매매차익을 산정한 방법의 적부",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "추계조사 시 실지거래가액을 확인할 수 없으면 기준시가를 매매가액으로 해야 하므로(소득세법 제94조 제1항, 시행령 제142조) 탐문조사 유추가액 사용은 위법하다는 원심을 지지하여 피고 상고 기각.",
+    "legal_rules": [
+     "추계조사로 부동산매매업자의 매매차익을 결정할 때 실지거래가액을 확인할 수 없으면 기준시가를 매매가액으로 해야 하고, 탐문조사로 유추한 가액을 실지거래가액으로 삼을 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "90누9773",
+  "date": "1991-06-14",
+  "file": "대법원_1991-06-14_90누9773.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "금융업 영위 내국법인이 받은 양도성예금증서 이자가 소득세법상 이자소득인지 사업소득인지(지급조서 미제출가산세의 적법성)",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "interest",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "피고는 원고 은행이 금융기관에 지급한 양도성예금증서 이자를 이자소득으로 보아 지급조서 미제출가산세 부과. 대법원은 소득세법 제17조 제1항 제3호, 제20조 제1항 제8호, 시행령 제36조 제1호·제39조에 따라 금융업 영위 내국법인의 소득이면 사업소득이므로 지급조서 제출의무가 없고, 시행령이 이를 원천징수 대상으로 규정했다고 결론이 달라지지 않는다며 가산세 부과를 부적법하다고 본 원심을 지지(시행령의 모법 저촉 여부는 판단 생략).",
+    "legal_rules": [
+     "내국법인이 발행한 채권·증권의 이자나 국내에서 지급받는 예금의 이자(할인액)라도 금융업을 영위하는 내국법인의 금융업에서 발생하는 소득에 해당하면 소득세법상 이자소득이 아니라 사업소득이다.",
+     "지급조서 제출제도와 원천징수제도는 목적이 다르므로 각 대상소득은 해당 근거법조에 따라 정해진다."
+    ]
+   }
+  ],
+  "quote": "내국법인이 발행한 채권 또는 증권의 이자나 국내에서 지급받는 예금의 이자라도 그것이 금융업을 영위하는 내국법인의 소득에 해당할 때에는 소득세법상의 이자소득이 아니고 사업소득에 해당하므로 위 지급조서 제출의무는 없다."
+ },
+ {
+  "case": "91누384",
+  "date": "1991-12-24",
+  "file": "대법원_1991-12-24_91누384.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "소득세법(1989.12.30. 법률 제4163호로 개정되기 전의 것)",
+   "law_promulgation_no": "4163"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "금융기관에 지급한 양도성예금증서 이자가 소득세법상 이자소득인지 사업소득인지(법인세 원천징수불이행가산세·지급조서 미제출가산세의 적법성)",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "interest",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "원고 은행이 1987·1988 사업연도에 금융기관들에 지급한 양도성정기예금증서 이자에 대해 피고는 원천징수불이행가산세(이자소득세)와 지급조서미제출가산세 부과. 전원합의체는 법인세법이 소득세법을 인용해 소득을 구분할 때 개념은 소득세법에 따르고, 금융업 영위 내국법인의 금융업 소득은 이자소득이 아닌 사업소득이므로 원천징수·지급조서 의무가 없다며 처분을 위법하다고 본 원심을 지지.",
+    "legal_rules": [
+     "법인세법이 필요에 따라 소득세법 규정을 인용하여 소득을 구분할 경우 그 소득의 개념은 소득세법의 규정내용에 따라 확정된다.",
+     "내국법인이 발행한 채권·증권의 이자나 국내에서 지급받는 예금의 이자(할인액)라도 금융업을 영위하는 내국법인의 금융업에서 발생하는 소득에 해당하면 소득세법상 이자소득이 아니라 사업소득이다.",
+     "소득세법 제20조 제1항 제8호의 '금융업'은 전당포업·대금업·외화환전업과 한국표준산업분류표 '금융업' 항목으로 분류된 사업을 가리킨다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도성예금증서 이자를 원천징수 대상에 포함시킨 법인세법 시행령 제100조의4 제1항 제3호 단서가 모법 위반으로 무효인지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "interest",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "조세법률주의상 법인세법 제39조 제1항은 원천징수 대상을 제한적으로 열거한 것이고 금융보험업 이자수입은 이자소득금액이 아니므로, 이를 원천징수 대상으로 한 시행령 단서는 모법에 위반되어 무효이며 제39조 제6항 위임을 확장해석할 수 없다고 판단. 조세회피 방지 필요는 법률 개정으로 해결해야 한다고 봄. 제63조 제7항도 대상소득이 아닌 소득에 대한 지급조서 제출 요구 근거가 아니라고 함.",
+    "legal_rules": [
+     "조세법률주의상 과세요건과 부과징수절차는 법률로 규정해야 하고 조세법령은 엄격히 해석하여 확장해석·유추적용이 허용되지 않는다.",
+     "법인세법 시행령 제100조의4 제1항 제3호 단서가 금융보험업 이자수입 중 양도성예금증서 이자·할인액을 원천징수 대상으로 한 것은 모법에 위반되어 무효이다."
+    ]
+   }
+  ],
+  "quote": "내국법인이 발행한 채권 또는 증권의 이자나 국내에서 지급받는 예금의 이자 또는 할인액이라고 하더라도 금융업을 영위하는 내국법인의 금융업에서 발생하는 소득에 해당할 경우에는 소득세법 소정의 “이자소득”이 아닌 “사업소득”에 해당되는 것이라고 보아야 한다."
+ },
+ {
+  "case": "92누6631",
+  "date": "1992-09-01",
+  "file": "대법원_1992-09-01_92누6631.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것)",
+   "law_promulgation_no": "4281"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상가신축업자가 부동산중개인들에게 지급한 분양·임대 소개료가 중개인의 기타소득(원천징수 대상)인지 사업소득인지",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "other_income",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "business",
+    "holding_note": "원고는 1988. 6. 27.~1989. 2. 16. 20여 명의 중개인에게 소개료 합계 97,661,990원 지급. 피고는 이를 중개인들의 기타소득으로 보아 원고에게 원천징수분 소득세 부과. 원심은 중개인들이 사무실을 두고 계속적으로 부동산중개업을 영위(일부 사업자등록)하므로 소개료는 사업소득이고, 사업소득세 납부 여부와 무관하게 원천징수의무가 없어 처분이 위법하다고 판단했고 대법원은 이를 수긍하여 피고 상고 기각.",
+    "legal_rules": [
+     "부동산중개업을 영위하는 중개인이 받은 소개료가 그 중개인의 사업소득이 되는 이상, 중개인이 사업소득세를 납부했는지와 관계없이 지급자에게 소득세법 제142조 제1항 제5호의 원천징수의무가 없다."
+    ]
+   }
+  ],
+  "quote": "부동산중개업을 영위하는 중개인들이 상가의 분양 및 임대를 중개하고 상가신축업자로부터 받은 소개료는 소득세법 제20조 제1항 소정의 당해 중개인의 사업소득이 되는 이상, 그들이 사업소득세를 납부하였는지의 여부와 관계없이 위 신축업자에게는 같은 법 제142조 제1항 제5호 소정의 소득세원천징수의무가 없다."
+ },
+ {
+  "case": "92누14380",
+  "date": "1993-05-27",
+  "file": "대법원_1993-05-27_92누14380.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "도서출판업자가 백과사전 인쇄용 필름을 복제 판매하고 받은 8억 원이 출판업 사업소득인지, 사업용 고정자산(저작권) 일부 양도·출판권 설정인지",
+    "kind": "classification",
+    "event_date": "1988-12-31",
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "business",
+    "holding_note": "피고는 8억 원을 1988년 귀속 사업소득 총수입금액에 합산. 대법원은 필름이 출판업에 제공되는 것이고 복제 판매가 책자 대량 공급과 실질적으로 같으므로 출판업무 관련 수입금액으로 사업소득이며, 원고가 계속 출판할 수 있고 상대방도 자기 이름으로 출판·수정할 수 있어 저작권 일부 양도나 출판권 설정이 아니라는 원심을 지지하여 원고 상고 기각.",
+    "legal_rules": [
+     "출판업에서 발생하는 소득은 사업소득이고, 사업소득 총수입금액은 업무와 관련 있는 수입금액으로서 사업자에게 귀속되었거나 귀속될 금액을 산입한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "판매대금 중 미지급 3,000만 원도 1988년 귀속 총수입금액에 산입되는지",
+    "kind": "other",
+    "event_date": "1988-12-31",
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "필름을 복제·인도하고 대금 중 3,000만 원만 미지급이며 그 실현가능성이 없다고 보이지 않으므로 소득이 발생했고, 상품 등 판매의 수입시기는 인도일이므로 전액이 1988년 귀속 총수입금액이라는 원심을 지지.",
+    "legal_rules": [
+     "소득의 발생은 소득이 발생할 권리가 실현가능성에 있어 상당히 높은 정도로 성숙·확정되면 족하고 현실적 실현까지 요하지 않는다.",
+     "상품·제품 판매의 사업소득 총수입금액 수입시기는 인도한 날이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "94누4523",
+  "date": "1994-10-28",
+  "file": "대법원_1994-10-28_94누4523.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것)",
+   "law_promulgation_no": "4281"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1987~1990년 16회 취득·21회 양도한 부동산 거래 소득이 양도소득인지 부동산매매업 사업소득인지",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "business",
+    "holding_note": "원고는 양도소득세를 자진신고했으나 피고는 부동산매매업 사업소득으로 종합소득세 부과. 원심은 보유기간이 짧게는 1년 2개월·대부분 2년 남짓, 양도대금 총액 1,474,411,600원 등 거래 태양·횟수·규모에 비추어 수익 목적의 계속·반복적 사업활동이라고 판단했고 대법원은 이를 지지.",
+    "legal_rules": [
+     "부동산 거래로 인한 소득이 부동산매매업 사업소득인지는 수익 목적 여부와 매매의 규모·횟수·태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성·반복성이 있는지 등을 고려하여 사회통념에 따라 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도소득세 결정 후 부동산매매업 소득으로 종합소득세를 부과한 것이 신의성실 원칙·과세관행·형평과세에 위배되는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "양도소득세 결정 당시 사업활동임을 알면서 한 것이 아닌 이상 종합소득세를 부과하지 않겠다는 공적 견해표명이 아니므로 신의칙 위배가 아니라고 판단.",
+    "legal_rules": [
+     "국세기본법 제15조 신의성실 원칙이 적용되려면 과세관청이 신뢰의 대상이 되는 공적인 견해표명을 하여야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "주택건축사업자 등에 대한 토지 매도 시 조세감면규제법 감면규정이 사업소득 종합소득세에도 적용되는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "조세감면규제법상 감면대상은 양도소득세와 특별부가세에 한하므로 사업소득에 대한 종합소득세에는 적용되지 않는다고 봄.",
+    "legal_rules": [
+     "조세감면규제법상 토지 매도에 대한 감면은 양도소득세와 특별부가세에 한하므로 그 소득이 사업소득인 경우 종합소득세에는 적용되지 않는다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "취득세·등기비용 등 필요경비 공제 여부",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "피고가 실지조사결정 부분에서 취득가액과 필요경비를 공제했으므로 공제 주장은 이유 없고, 원심의 증거 부족 이유 설시는 부적절하나 판결 결과에 영향이 없다고 봄.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "부동산의 거래행위가 사업활동의 일환으로 이루어진 것이어서 그로 인한 소득이 … 부동산매매업으로 인한 사업소득에 해당하는지의 여부는 그 부동산매매가 수익을 목적으로 하고 그 매매의 규모, 회수, 태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성, 반복성이 있는지 여부 등을 고려하여 사회통념에 따라 판단하여야 한다."
+ },
+ {
+  "case": "94누11170",
+  "date": "1995-03-03",
+  "file": "대법원_1995-03-03_94누11170.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994.12.22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근린생활시설 건물 2동 신축·판매로 인한 소득이 사업소득(건설업·부동산매매업)인지",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "business",
+    "holding_note": "원고는 1988~1990년 2회 토지 취득 후 건물 2동을 신축해 3~5개월 남짓 보유 후 총 10억 5,000만 원에 판매했고 1983~1990년 20여 차례 부동산 취득·양도. 원심이 계속성·반복성을 인정해 사업소득으로 본 것은 옳다고 봄. 부가가치세법 시행규칙 제1조의 판매횟수는 예시에 불과하다고 함.",
+    "legal_rules": [
+     "부동산 신축양도가 건설업·부동산매매업에 해당하는지는 수익 목적, 규모·횟수·태양 등에 비춘 계속성·반복성 등을 고려하여 사회통념에 따라 판단한다.",
+     "부가가치세법 시행규칙 제1조는 부동산매매업의 예시 규정이므로 전체적으로 사업목적하에 계속·반복된 거래라면 판매횟수에 미달하는 과세기간의 거래도 사업성이 부인되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "장부·증빙 미비치로 인한 추계조사결정의 적법성",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고가 장부·증빙 미비치를 자인하므로 추계조사 방법의 과세표준 결정이 적법하다는 원심을 수긍.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "주택 부분이 근린생활시설보다 훨씬 작은 겸용 건물 신축판매에 적용할 소득표준율(부동산매매 34.4% vs 건물신축판매 24.7%)",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "주택 부분 면적이 근린생활시설 부분보다 훨씬 작아 시행령 제33조 제3항의 주택이 아니므로 건설업이 아니고, 소득표준율표상 부동산매매업 중 세세분류 '건물신축판매'(830020, 24.7%)에 해당한다며, '부동산매매'(830010, 34.4%) 적용을 적법하다고 본 원심을 파기환송.",
+    "legal_rules": [
+     "주택 신축판매는 건설업으로 보나, 주택 부분 면적이 근린생활시설 부분보다 훨씬 작은 겸용 건물은 주택에 해당하지 않아 그 신축판매는 소득표준율표상 '건물신축판매'에 해당한다."
+    ]
+   }
+  ],
+  "quote": "부동산의 신축양도가 사업소득세 및 부가가치세의 과세요건인 건설업 및 부동산매매업에 해당하는지 여부는 그 신축양도행위가 수익을 목적으로 하고, 그 규모, 횟수, 태양 등에 비추어 사업활동으로 볼 수 있는 정도의 계속성과 반복성이 있는지 여부 등을 고려하여 사회통념에 비추어 가려져야 하고, 부가가치세법시행규칙 제1조는 부동산매매업으로 볼 수 있는 경우를 예시적으로 규정한 것에 불과하여 …"
+ },
+ {
+  "case": "94누14025",
+  "date": "1995-11-07",
+  "file": "대법원_1995-11-07_94누14025.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "학교용지로 지정된 토지를 취득해 3년 6개월 만에 협의수용으로 양도한 소득이 양도소득인지 부동산매매업 사업소득인지",
+    "kind": "classification",
+    "event_date": "1991-12-31",
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "business",
+    "holding_note": "원고는 1987. 12. 21. 취득한 토지를 1991. 5. 30. 협의수용으로 취득가액의 8.8배에 양도(양도차익 3,157,545,500원). 1969~1991년 62건 취득, 1980~1992년 135건 양도(수용·협의취득 17건 포함) 등 대규모 거래를 계속·반복했으므로 전매이익 목적으로 취득해 부동산매매업의 일환으로 판매한 것이라는 원심을 지지. 실수요 취득·부득이한 양도 주장은 증거 부족으로 배척되고 이는 과세요건사실이 아니어서 입증책임 법리 위반도 아니라고 함.",
+    "legal_rules": [
+     "부동산 양도 소득이 사업소득인지 양도소득세 과세대상일 뿐인지는 양도인의 부동산 취득·보유현황, 조성 유무, 양도의 규모·회수·태양·상대방 등에 비추어 수익 목적과 계속성·반복성 등을 사회통념에 따라 판단하며, 협의수용이라 하여 달리 볼 것이 아니다.",
+     "그 판단에는 당해 부동산뿐 아니라 양도인이 보유하는 부동산 전반에 걸쳐 양도 시기 전후의 모든 사정을 참작한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도소득세 결정 후 사업소득 종합소득세로 경정한 것이 신의칙·법적 안정성에 반하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심에서 주장하지 않은 새로운 주장이어서 적법한 상고이유가 아니고, 공적 견해표명이 없어 신의칙 위배가 아니며, 소득세법 제127조상 오류 발견 시 경정할 수 있으므로 법적 안정성을 해하지 않는다고 봄.",
+    "legal_rules": [
+     "양도소득으로 결정한 후 사업소득으로 인정해야 할 것을 양도소득으로 인정한 오류를 발견하여 종합소득세로 경정하는 것은 법적 안정성을 해하는 위법이 아니다(소득세법 제127조)."
+    ]
+   }
+  ],
+  "quote": "어느 부동산의 양도에 의한 소득이 소득세법상의 사업소득에 속하는 것인가 또는 양도소득세의 과세대상이 될 뿐인가의 여부는 양도인의 부동산 취득 및 보유현황, 조성의 유무, 양도의 규모, 회수, 태양, 상대방 등에 비추어 그 양도가 수익을 목적으로 하고 있는지와 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 판단하여야 하고, 그 양도의 태양이 토지수용법에 의한 협의수용이라 하여 달리 볼 것은 아니며 …"
+ },
+ {
+  "case": "95누12057",
+  "date": "1996-02-23",
+  "file": "대법원_1996-02-23_95누12057.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세기간을 달리하는 종합소득세·부가가치세 부과처분 취소청구를 추가한 경우 제소기간 준수 여부를 처분별로 판단하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1993. 8. 19. 1987년 귀속분만 다투다가 1994. 3. 25. 1988~1990년 귀속 종합소득세 등과 부가가치세 청구를 추가한 것은 별개 처분에 대한 소로서 제소기간 60일 경과 후 제기되어 부적법하다는 원심을 수긍. 처분의 소득구분은 판결문에 명시되지 않음(참조조문 구 소득세법 제20조 제1항 제8호).",
+    "legal_rules": [
+     "소득세·부가가치세 등 기간과세 세목에서 과세기간을 달리하는 처분은 각기 독립한 별개 처분이므로 특별한 사정이 없는 한 제소기간 준수 여부도 처분별로 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공유토지 공유관계 청산으로 원고 단독소유가 되었다는 사실인정의 당부",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 1987. 1.경 공유관계를 청산하여 토지가 원고 단독소유가 되었다는 원심 사실인정에 위법이 없다고 봄.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "소득세나 부가가치세 등과 같이 일정한 기간을 과세단위로 하는 세목에 있어서 과세기간을 달리하는 과세처분은 각기 독립한 별개의 처분이라고 보아야 하므로, 특별한 사정이 없는 한 국세기본법 제56조에서 규정하고 있는 제소기간의 준수 여부도 각 처분별로 판단하여야 한다."
+ },
+ {
+  "case": "96누10881",
+  "date": "1997-02-25",
+  "file": "대법원_1997-02-25_96누10881.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건물 신축 양도 및 4회 취득·5회 양도한 원고가 부가가치세 과세대상인 부동산매매업자인지",
+    "kind": "other",
+    "event_date": "1989-07-21",
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "business",
+    "holding_note": "원고는 1988. 2. 17. 여관 건물을 신축해 1989. 7. 21. 양도했고 1987. 3.~1990. 9. 상가점포 등을 4회 취득·5회 양도. 거래 태양·규모·횟수·보유기간에 비추어 계속성·반복성이 있어 부동산매매업에 해당한다는 원심을 지지(부가가치세 쟁점; 소득구분 자체는 다투어지지 않음).",
+    "legal_rules": [
+     "부동산 거래행위가 부가가치세 과세요건인 부동산매매업에 해당하는지는 수익 목적 여부와 규모·횟수·태양 등에 비추어 사업활동으로 볼 수 있는 정도의 계속성·반복성이 있는지 등을 고려하여 사회통념에 비추어 가린다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "1989년 제2기분 부가가치세 부과제척기간 기산일",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "신고기한 다음날인 1990. 1. 26.이 부과할 수 있는 날로서 제척기간이 진행된다는 원심을 지지.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "양도소득세 부과 후 부가가치세 부과가 중복과세인지, 기납부 양도소득세를 공제해야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "capital_gain",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "당초 양도소득세·방위세 부과처분을 했더라도 부가가치세 부과는 중복과세가 아니고, 과세요건을 달리하는 별개 조세이므로 기납부 양도소득세를 공제할 수 없다는 원심을 지지.",
+    "legal_rules": [
+     "부동산 양도가 부가가치세 과세대상인 부동산매매업에 해당하는 이상 소득세와 별도로 부가가치세 납부의무가 있으므로, 당초 양도소득세 부과처분을 했더라도 부가가치세 부과처분이 중복과세로 위법하지 않다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "96누18557",
+  "date": "1997-04-25",
+  "file": "대법원_1997-04-25_96누18557.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "단독주택 신축 양도 및 12회 취득·5회 양도한 원고가 부가가치세 과세대상인 부동산매매업자인지(협의수용 대가 특별분양 아파트 거래의 참작)",
+    "kind": "other",
+    "event_date": "1990-09-28",
+    "assessed_as": null,
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "business",
+    "holding_note": "원고는 단독주택을 신축해 1990. 9. 28. 양도했고 1982. 7.~1990. 10. 12회 취득·5회 양도(보유기간 약 4개월~1년 5개월), 이후에도 상가 신축 등 거래 계속. 사업성을 인정한 원심을 지지하고, 연립주택 신축분양 관여 부분 사실확정 미흡은 결론에 영향이 없다고 봄(부가가치세 쟁점).",
+    "legal_rules": [
+     "부동산 거래행위가 부가가치세 과세요건인 부동산매매업에 해당하는지는 수익 목적 여부와 규모·횟수·태양 등에 비추어 사업활동으로 볼 수 있는 정도의 계속성·반복성이 있는지 등을 고려하여 사회통념에 비추어 가린다.",
+     "부동산매매업 해당 여부 판단에는 양도인이 보유하는 부동산 전반에 걸쳐 양도 시기 전후의 모든 사정을 참작하며, 협의수용 대가로 특별분양받은 아파트 거래도 참작자료에서 제외되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도소득세 부과 후 부가가치세 부과가 중복과세 등으로 위법한지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "capital_gain",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "부동산매매업에 해당하는 이상 소득세와 별도로 부가가치세 납부의무가 있어 중복과세가 아니라는 원심을 지지하고 신의칙·금반언 등 주장도 배척.",
+    "legal_rules": [
+     "부동산 양도가 부가가치세 과세대상인 부동산매매업에 해당하는 이상 소득세와 별도로 부가가치세 납부의무가 있으므로, 당초 양도소득세 부과처분을 했더라도 부가가치세 부과처분이 중복과세로 위법하지 않다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "96누16315",
+  "date": "1997-09-05",
+  "file": "대법원_1997-09-05_96누16315.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수탁보증인이 구상금 확정판결에 기해 수령한 소송촉진법상 연 25% 지연손해금이 기타소득인 '계약의 위약 또는 해약으로 인하여 받는 위약금과 배상금'인지",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "other_income",
+    "correct_as": "other_income",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": true,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "listed_other",
+    "holding_note": "수탁보증인의 구상권은 위임에 근거한 계약상 권리이므로 그 지연손해금은 구 소득세법 제25조 제1항 제9호·시행령 제49조 제3항의 위약금·배상금(기타소득)에 해당한다는 원심을 지지하여 원고 상고 기각.",
+    "legal_rules": [
+     "수탁보증인의 주채무자에 대한 구상권은 원칙적으로 내부 위임에 근거한 계약상 권리이고 민법 제441조·제425조 제2항은 보충적 임의규정이다.",
+     "수탁보증인이 구상금 확정판결에 기해 수령한 지연손해금은 '계약의 위약 또는 해약으로 인하여 받는 위약금과 배상금'(기타소득)에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 판결에 기해 수령한 면책일 이후 연 5% 법정이자가 위약금·배상금(기타소득) 또는 이자소득인 '비영업대금의 이익'인지",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "other_income",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": false,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "not_listed",
+    "holding_note": "법정이자는 이자의 일종으로 채무불이행 손해배상과 성격이 달라 위약금·배상금이 아니라는 원심을 지지. 피고가 상고심에서 새로 주장한 '비영업대금의 이익'(이자소득)도 법정이자가 대여금으로 인한 것이 아니어서 해당하지 않는다고 하여 피고 상고 기각. 법정이자의 올바른 소득구분은 적극적으로 판단하지 않음.",
+    "legal_rules": [
+     "수탁보증인의 구상권에 속하는 법정이자는 이자의 일종으로 채무불이행 손해배상과 성격을 달리하므로 '계약의 위약 또는 해약으로 인하여 받는 위약금과 배상금'에 해당하지 않는다.",
+     "'비영업대금의 이익'은 금전 대여를 영업으로 하지 않는 자가 일시적·우발적으로 금전을 대여하여 받는 이자·수수료 등을 말하며, 대여금으로 인한 것이 아닌 구상 법정이자는 이에 해당하지 않는다.",
+     "법률상 주장은 당사자가 주장해야 할 공격방어방법으로 공익 관련 직권조사사항이 아니다."
+    ]
+   }
+  ],
+  "quote": "그 지연손해금은 … \"계약의 위약 또는 해약으로 인하여 받는 위약금과 배상금\"에 해당하나, 법정이자는 이자의 일종으로서 채무불이행으로 인하여 발생하는 손해배상과는 그 성격을 달리하는 것이므로, \"계약의 위약 또는 해약으로 인하여 받는 위약금과 배상금\"에 해당하지 아니한다."
+ },
+ {
+  "case": "96누19024",
+  "date": "1997-12-26",
+  "file": "대법원_1997-12-26_96누19024.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "화장품 외판원이 출고가격을 초과하여 입금한 판매대금(초과입금액)이 판매용역 대가인 '자유직업에서 발생하는 소득'(구 시행령 제38조 제13호, 원천징수 대상)인지, 외판원이 독립된 사업자(소매)로서 얻은 판매이윤인지",
+    "kind": "classification",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "business",
+    "holding_note": "구법상 자유직업소득은 사업소득(구 소득세법 제20조 제1항 제10호)이며, 피고 처분은 외판원 소득이 자유직업소득(원천징수 대상)임을 전제로 한 것으로 보임(판결문은 처분 내용을 직접 적지 않음). 원심은 외판원들이 출고가격에 공급받아 독자적으로 가격을 정해 자기 계산과 책임으로 판매하는 부가가치세법상 독립 사업자이고 표준소득율표상 화장품 외판원은 소매업으로 분류되므로 초과입금액은 성과에 따른 수당이 아니라고 판단했고, 대법원은 이를 지지하여 피고 상고 기각. 기본급·직책수당 등 지급 사실도 인정되었으나 결론에 영향 없음.",
+    "legal_rules": [
+     "외판원이 판매업자에게 판매용역을 제공한다고 인정되면 그 소득은 '자유직업에서 발생하는 소득'으로 판매업자에게 원천징수의무가 있으나, 판매업자로부터 재화를 공급받아 독립적으로 소비자에게 공급하는 사업자이면 판매업자는 출고가격 기준 부가가치세를 부담한다.",
+     "외판원이 일정 출고가격에 공급받아 독자적으로 판매가격을 정해 그 계산과 책임 아래 판매하는 경우 부가가치세법상 독립된 사업자이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "97누20366",
+  "date": "1998-06-23",
+  "file": "대법원_1998-06-23_97누20366.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "채권 존부 다툼 중 지연손해금 일부 감액 약정 아래 청구인낙이 된 경우 기타소득(지연손해금) 총수입금액의 확정 범위",
+    "kind": "other",
+    "event_date": "1994-12-31",
+    "assessed_as": "other_income",
+    "correct_as": "other_income",
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": true,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원고는 약정금 5억 원 및 연 25% 지연손해금 251,711,775원을 배당받았으나 그 전에 상대방과 지연손해금 중 2억 원 감액 약정(인낙 형식)을 하고 2억 원을 지급. 대법원은 지연손해금 채권은 감액분을 공제한 51,711,775원으로 확정되었다며, 251,711,775원 전액이 확정·실현되었다고 본 원심을 파기.",
+    "legal_rules": [
+     "소득 발생에는 현실적 실현까지는 필요 없으나 소득이 발생할 권리가 실현 가능성에 있어 상당히 높은 정도로 성숙·확정되어야 하고, 그 여부는 권리의 성질·내용 및 법률상·사실상 여러 사항을 종합하여 결정한다.",
+     "채권 존부 다툼으로 소송 중 지연손해금 일부 감액 약정하에 청구인낙이 되면 채권은 그때 확정되고, 기타소득 총수입금액이 되는 지연손해금도 감액분을 공제한 금액으로 확정된다."
+    ]
+   }
+  ],
+  "quote": "채권의 존부에 관하여 다툼이 있어 소송으로 나아가 채권자 전부 승소의 제1심판결이 선고된 후 항소심 계속중에 지연손해금 중 일부를 감액하여 주기로 하는 약정 아래 상대방이 청구를 인낙하였다면, … 채권자의 기타소득 총수입금액으로 되는 지연손해금채권도 지연손해금 총액에서 위 약정에 따른 감액분을 공제한 금액으로 확정되었다."
+ },
+ {
+  "case": "97누19151",
+  "date": "1999-05-25",
+  "file": "대법원_1999-05-25_97누19151.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인의 장부 누락 매출액(대표이사에게 지급) 중 대응 매입액 상당도 사외유출되어 대표이사의 근로소득(상여)이 되는지(갑종근로소득세 징수처분)",
+    "kind": "classification",
+    "event_date": "1992-12-31",
+    "assessed_as": "employment",
+    "correct_as": "employment",
+    "employment_relation": true,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "employment",
+    "holding_note": "원고 법인은 1992 사업연도 매출 29,883,675원(매입 21,340,909원)을 누락했고 누락 매출 전액이 대표이사에게 지급됨. 원심은 매입액 상당은 대응경비로 지출되어 대표이사 소득으로 볼 수 없다며 갑종근로소득세 징수처분을 유지할 수 없다고 판단. 대법원은 특별한 사정(법인이 입증)이 없는 한 대응경비 포함 매출누락 전액이 사외유출되어 대표이사에게 귀속된 것이고, 사업을 위해 사용된 것이 분명하지 않은 금전은 대표이사 상여 등 근로소득이라며 원심 파기환송.",
+    "legal_rules": [
+     "매출누락이 있으면 대응경비가 밝혀졌더라도 특별한 사정이 없는 한 대응경비 포함 매출누락금 전액이 사외유출된 것으로 보고, 그렇지 않다는 특별한 사정은 법인이 입증해야 한다.",
+     "과세관청이 법인 소득금액 계산에서 경비로 공제해 주었더라도 사외유출되어 대표자에게 귀속되는 소득금액에서 당연히 공제해야 하는 것은 아니다.",
+     "대표이사가 법인 수익을 사외유출시켜 자신에게 귀속시킨 금전 중 법인의 사업을 위해 사용된 것이 분명하지 않은 것은 특별한 사정이 없는 한 대표이사에 대한 상여 내지 이와 유사한 임시적 급여로서 근로소득이다."
+    ]
+   }
+  ],
+  "quote": "법인의 대표이사가 법인의 수익을 사외유출시켜 자신에게 귀속시킨 금전 중 법인의 사업을 위하여 사용된 것임이 분명하지 아니한 것은 특별한 사정이 없는 한 대표이사 자신에 대한 상여 내지 이와 유사한 임시적 급여로서 근로소득에 해당하게 된다."
+ },
+ {
+  "case": "97누17674",
+  "date": "1999-09-21",
+  "file": "대법원_1999-09-21_97누17674.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4803"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1988. 12. 의정부 임야·인천 대지 양도 소득이 양도소득(양도소득세 부과처분)인지 부동산매매업 사업소득인지",
+    "kind": "classification",
+    "event_date": "1988-12-31",
+    "assessed_as": "capital_gain",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "unlawful",
+    "holding_reason": "business",
+    "holding_note": "피고는 이 부분에 양도소득세 354,735,720원·방위세 부과. 원심은 양도소득세 대상이라고 판단. 대법원은 원고가 1978년부터 상가건물 신축분양사업을 하며 1987~1991년 점포를 계속 분양하고 위 토지들을 취득해 거액에 양도한 점 등 보유 부동산 전반의 사정에 비추어 부동산매매업에 해당하여 종합소득세 대상이라며 이 부분 원심 파기.",
+    "legal_rules": [
+     "부동산 양도 소득이 사업소득인지 양도소득인지는 양도인의 부동산 취득·보유 현황, 양도의 규모·횟수·태양·상대방 등에 비추어 수익 목적과 계속성·반복성 등을 사회통념에 따라 판단하고, 양도인이 보유하는 부동산 전반에 걸쳐 양도 시기 전후의 모든 사정을 참작한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "1991년 귀속 종합소득세(부동산매매업) 결정 시 추가납부세액이 없는데 신고불성실가산세를 부과할 수 있는지",
+    "kind": "other",
+    "event_date": "1991-12-31",
+    "assessed_as": "business",
+    "correct_as": "business",
+    "employment_relation": null,
+    "continuous": true,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "unlawful",
+    "holding_reason": "statutory",
+    "holding_note": "총결정세액 741,271,361원보다 기납부세액 794,458,520원이 많아 추가납부세액이 없으므로 구 소득세법 제122조에 따라 신고불성실가산세(68,226,400원)를 적용할 수 없다며 이 부분 원심 파기.",
+    "legal_rules": [
+     "추가납부세액이 없으면 과세표준확정신고를 하지 않았더라도 신고불성실가산세를 적용하지 않는다(구 소득세법 제122조)."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "양도소득세 자진납부세액을 종합소득세 기납부세액으로 공제할 때 환급가산금 상당 이자도 공제해야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": true,
+    "holding": "lawful",
+    "holding_reason": "statutory",
+    "holding_note": "양도소득세 자진납부세액은 오납액이 아니어서 국세환급금·환급가산금 법리가 적용되지 않고 기납부세액 공제는 환급금 충당이 아니므로 환급가산금 상당 이자를 공제할 수 없다는 원심을 지지.",
+    "legal_rules": [
+     "양도소득세를 자진납부했으나 과세관청이 사업소득으로 보아 종합소득세를 부과하면 자진납부세액은 기납부세액으로 공제되며 오납액이 아니어서 환급가산금 법리가 적용되지 않는다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "부동산매매업자 종합소득산출세액 계산 규정(구 소득세법 제82조 제1·2항)의 위헌 여부",
+    "kind": "other",
+    "event_date": null,
+    "assessed_as": "business",
+    "correct_as": null,
+    "employment_relation": null,
+    "continuous": null,
+    "listed_other": null,
+    "statutory_exclusion": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "계속·반복적 소득과 일시적 양도소득을 구분 취급하는 것은 합리적이고, 사후적 요소 감안·추계과세 허용·실지거래가액 기준 산정이 조세법률주의에 반하지 않는다는 원심을 지지.",
+    "legal_rules": [
+     "수익 목적의 계속·반복적 자산 양도 소득은 일시적 양도소득과 성격이 달라 과세상 구분 취급하는 것이 합리적이다."
+    ]
+   }
+  ],
+  "quote": "부동산의 양도로 인한 소득이 소득세법상 사업소득에 속하는지 혹은 양도소득에 속하는지는 양도인의 부동산 취득 및 보유 현황, 양도의 규모, 횟수, 태양, 상대방 등에 비추어 그 양도가 수익을 목적으로 하고 있는지 여부와 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 판단하여야 하고, …"
+ }
+]

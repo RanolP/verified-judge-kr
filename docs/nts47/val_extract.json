@@ -1,0 +1,1741 @@
+[
+ {
+  "case": "2014두11618",
+  "date": "2015-01-15",
+  "file": "대법원_2015-01-15_2014두11618.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의위장 사실과 다른 세금계산서에 의한 매입세액 불공제(본세)",
+    "kind": "other",
+    "event_date": "2011-07-25",
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 풍국 발행 세금계산서가 사실과 다른 세금계산서이고 원고가 명의위장을 알지 못한 데 과실이 없다고 보기 어렵다고 판단했고, 대법원은 이를 정당하다고 보아 상고이유 제1, 2점을 배척했다.",
+    "legal_rules": [
+     "세금계산서상 공급자와 실제 공급자가 다른 경우 공급받는 자가 명의위장 사실을 알지 못하였고 알지 못한 데 과실이 없다는 특별한 사정이 없는 한 매입세액은 공제·환급받을 수 없고, 무과실은 공제를 주장하는 쪽이 증명하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사실과 다른 세금계산서 수취에 따른 부당과소신고가산세(40%) 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": "2011-07-25",
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고가 사실과 다른 세금계산서임을 알았거나 중대한 과실로 몰랐으므로 부당한 방법의 과소신고라며 부당과소신고가산세를 적법하다고 보았다. 대법원은 거짓 증명을 중과실로 알지 못한 것은 부당한 방법이 아니고, 발급자의 납부의무 면탈로 국가 조세수입 감소를 가져오리라는 인식까지 필요하다며, 원고의 인식 여부를 심리하지 않은 원심을 파기환송했다.",
+    "legal_rules": [
+     "납세자가 거짓증명을 수취하여 과세표준을 과소신고하였더라도 수취한 증명이 거짓임을 알지 못하였을 때에는 '부당한 방법으로 과세표준을 과소신고한 경우'에 해당하지 않고, 중대한 과실로 알지 못한 경우도 같다.",
+     "사실과 다른 세금계산서로 매입세액 공제를 받은 행위가 부당과소신고에 해당하려면, 그 인식 외에 발급자가 매출세액 납부의무를 면탈함으로써 공제가 결과적으로 국가의 조세수입 감소를 가져오리라는 점에 대한 인식이 있어야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "사실과 다른 세금계산서에 따른 납부불성실가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": "2011-07-25",
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "원심은 원고가 부가가치세 납부의무를 이행하지 않은 데 정당한 사유가 없다며 납부불성실가산세 부과처분을 적법하다고 보았고, 대법원은 이를 정당하다고 보아 이 부분 상고를 기각했다.",
+    "legal_rules": [
+     "납세자가 정당한 사유 등이 없이 납부기한까지 국세를 납부하지 아니하거나 과소납부한 경우 납부불성실가산세를 부과한다(구 국세기본법 제47조의5 제1항, 제48조 제1항)."
+    ]
+   }
+  ],
+  "quote": "납세자가 거짓증명을 수취하여 과세표준을 과소신고하였다고 하더라도 수취한 증명이 거짓임을 알지 못하였을 때에는 ‘부당한 방법으로 과세표준을 과소신고한 경우’에 해당한다고 볼 수 없고, 납세자가 중대한 과실로 거짓임을 알지 못하였다고 하여 달리 볼 것은 아니다."
+ },
+ {
+  "case": "2015두1243",
+  "date": "2016-02-18",
+  "file": "대법원_2016-02-18_2015두1243.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것)",
+   "law_promulgation_no": "9911"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고의 국내 거주자 해당 여부 및 특정외국법인 배당간주 유보소득 산정(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 2006~2010년 국내 거주자라는 원심 판단은 수긍했다. 그러나 특정외국법인 배당가능 유보소득을 연결재무제표 기준으로 산정한 원심은 각 특정외국법인마다 개별 산정하고 최소금액 1억 원을 각각 공제해야 한다는 법리를 오해했다며 2006~2008년 종합소득세 부과처분 부분을 파기했다.",
+    "legal_rules": [
+     "특정외국법인의 배당가능 유보소득은 특정외국법인마다 개별적으로 산정하여야 하고, 실제발생소득 1억 원 이하인 외국법인은 특정외국법인이 될 수 없으며, 각 특정외국법인마다 최소금액 1억 원을 각각 공제해야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비거주자로 위장(주소지 은폐, 국내 자산 처분, 대표이사 사임)하여 종합소득세를 신고하지 않은 데 대한 2007~2009년 귀속 부당무신고가산세(40%) 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 원고가 조세전문가 조언을 받아 주소지를 은폐하고 국내 자산을 처분하며 대표이사에서 물러난 점 등을 들어 부당한 방법의 무신고로 보아 가산세를 적법하다고 했다. 대법원은 원고가 거주지 이전 의사가 없었다고 단정하기 어렵고 자산 처분 등이 허위·가장행위가 아니어서 위계 기타 부정한 적극적 행위로 볼 수 없다며 원심을 파기환송했다.",
+    "legal_rules": [
+     "부당무신고가산세의 입법 취지는 과세요건사실의 발견을 곤란하게 하거나 허위 사실을 작출하는 등 부정한 방법으로 신고의무를 위반한 납세자를 무겁게 제재하는 데 있다.",
+     "'사기 그 밖에 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 수입이나 매출 등을 고의로 장부에 기재하지 않는 등 적극적 은닉의도가 나타나는 사정 없이 단순히 신고를 하지 않은 것은 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "어드레스 커미션 및 수수료 수입의 원고 귀속 여부(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대법원은 어드레스 커미션 등은 원칙적으로 계약 당사자에게 귀속되어 원고 소득으로 단정하기 어렵다고 보았으나, 정당세액을 산출할 수 없어 세액 전체를 취소한 원심 결론은 정당하다며 피고들의 상고를 기각했다.",
+    "legal_rules": [
+     "당사자가 사실심 변론종결 시까지 정당한 세액 산출 자료를 제출하지 않은 경우 과세처분 전부를 취소할 수밖에 없고 법원이 직권으로 정당세액을 계산할 의무는 없다."
+    ]
+   }
+  ],
+  "quote": "‘사기 그 밖에 부정한 행위’란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 과세대상의 미신고와 아울러 수입이나 매출 등을 고의로 장부에 기재하지 아니한 행위 등 적극적 은닉의도가 나타나는 사정이 덧붙여지지 않은 채 단순히 세법상의 신고를 하지 아니한 것은 여기에 해당하지 않는다."
+ },
+ {
+  "case": "2015두59259",
+  "date": "2016-04-28",
+  "file": "대법원_2016-04-28_2015두59259.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상표권을 영업권과 구분 없이 양도대금채권으로 신고한 후 보충적 평가로 증가한 과세표준에 대한 상속세 과소신고가산세가 시행령상 평가차이 예외사유에 해당하는지",
+    "kind": "penalty",
+    "event_date": "2011-02-28",
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 시행령 제27조의2 제2항 제2호 (다)목 예외사유가 적용될 수 없다고 보아 과소신고가산세를 적법하다고 했다. 대법원은 원고들이 양도대금 채권을 상속재산에 포함하여 신고했고 피고가 보충적 평가방법으로 상표권을 재평가한 차액에 따른 과소신고는 평가방법의 차이로 인한 것이므로 예외사유에 해당한다며 원심을 파기환송했다(과소신고 자체는 있었으나 가산세 예외).",
+    "legal_rules": [
+     "과소신고가산세는 행정상 제재로서 납세자의 고의·과실은 고려되지 않고 법령의 부지·오인은 정당한 사유가 아니다.",
+     "상속인이 일단 상속재산으로 신고를 하였다면 과세표준이 적게 신고된 결과가 있더라도 구 시행령 제27조의2 제2항 제2호 (다)목의 예외사유에 해당하지 않는다고 섣불리 단정해서는 안 된다."
+    ]
+   }
+  ],
+  "quote": "상속인이 일단 상속재산으로 신고를 하였다면 과세표준이 적게 신고된 결과가 있더라도 시행령 조항이 정한 예외사유에 해당하지 않는다고 섣불리 단정하여서는 아니 된다."
+ },
+ {
+  "case": "2016두35335",
+  "date": "2016-07-14",
+  "file": "대법원_2016-07-14_2016두35335.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사실과 다른 세금계산서에 의한 매입세액 불공제(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 6개 업체 발행 세금계산서가 사실과 다른 세금계산서이고 원고의 선의·무과실을 인정하기 어렵다고 판단했으며, 대법원은 원고의 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "경남상사 관련 2010년 1기·2기 부당과소신고가산세 부과의 적법 여부(부당한 방법 인정 여부)",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 원고가 경남상사의 납부의무 면탈을 인식하였다고 보기 어렵다며 부당과소신고가산세가 위법하다고 보았고, 대법원은 이 판단을 정당하다고 보았다. 다만 취소 범위는 쟁점 3에서 일반과소신고가산세 부분을 제외하도록 정정했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "부당과소신고가산세 요건 불충족 시 일반과소신고가산세(10%) 상당 부분은 적법하여 그 초과 부분만 취소해야 하는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "원심은 부당과소신고가산세 전부를 취소했으나, 대법원은 부당과소신고가산세는 일반과소신고가산세와 별개 처분이 아니라 세율만 가중한 것이므로 일반과소신고가산세 상당액(2010년 1기 37,047,925원, 2기 28,089,499원)은 적법하다고 보아 그 부분을 파기하고 자판하여 원고의 항소를 기각했다.",
+    "legal_rules": [
+     "부당과소신고가산세 부과처분은 일반과소신고가산세 부과처분과 독립한 별개의 과세처분이 아니라 동일한 세목의 가산세 부과처분으로서 그 세율만을 가중한 것에 불과하므로, 부당과소신고가산세의 부과요건이 충족되지 않더라도 일반과소신고가산세의 부과요건이 충족된 경우 법원은 일반과소신고가산세액을 초과하는 부분만을 취소하여야 한다."
+    ]
+   }
+  ],
+  "quote": "부당과소신고가산세 부과처분은 일반과소신고가산세 부과처분과는 독립한 별개의 과세처분이 아니라 동일한 세목의 가산세 부과처분으로서 그 세율만을 가중한 것에 불과하므로, 법원이 심리한 결과 부당과소신고가산세의 부과요건이 충족되지 아니하더라도 일반과소신고가산세의 부과요건이 충족된 경우라면 법원으로서는 일반과소신고가산세액을 초과하는 부분만을 취소하여야 할 것이다."
+ },
+ {
+  "case": "2014두39760",
+  "date": "2016-10-13",
+  "file": "대법원_2016-10-13_2014두39760.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가공거래임을 모르고 세금계산서를 수수한 원고에 대한 세금계산서불성실·과소신고·납부불성실가산세에 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": "2011-01-25",
+    "penalty_type": null,
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고가 가공거래임을 알지 못했고 의심할 상황도 아니었으므로 의무해태를 탓할 수 없는 정당한 사유가 있다고 보아 가산세 부과처분을 취소했다. 대법원은 거래 규모·횟수·원고의 조치 등을 보태어 원심 판단을 수긍하고 피고의 상고를 기각했다. 쟁점은 국세기본법 제48조의 정당한 사유에 한정된다(부당과소신고가산세는 조세심판원 결정으로 이미 일반과소신고가산세로 경정됨).",
+    "legal_rules": [
+     "가산세를 면할 정당한 사유가 있는지는 가산세 부과 근거 법령의 취지를 충분히 고려하면서, 납세의무자가 의무를 알지 못한 것이 무리가 아니었다거나 의무 이행을 기대하는 것이 무리라고 할 만한 사정이 있어 의무불이행을 탓할 수 없는 경우인지에 따라 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2015두46963",
+  "date": "2017-02-15",
+  "file": "대법원_2017-02-15_2015두46963.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "교차증여를 구 상증세법 제2조 제4항에 따라 직계비속에 대한 직접 증여로 재구성하여 증여세를 과세할 수 있는지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대법원은 교차증여가 합산과세·누진세율 회피 목적 외에 합당한 이유가 없는 수단이므로 직계후손에 대한 직접 증여로 재구성하여 과세할 수 있다고 보아, 가장행위 설시는 부적절하나 처분이 적법하다는 원심 결론을 유지했다.",
+    "legal_rules": [
+     "여러 단계의 거래를 재구성하여 직접 증여로 보려면 거래 형식이 처음부터 조세회피 목적의 수단에 불과하여 재산이전의 실질이 직접 증여와 동일하게 평가될 수 있어야 하고, 거래 목적·경위·합리적 이유·시간적 간격·위험부담 등을 종합하여 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "10년 내 동일인 종전 증여가 있는 재차 증여에 대한 과소신고가산세 산정방법(과소신고분 과세표준에 합산신고 미이행 종전 증여분 포함 여부)",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원고 8, 9는 재차 증여분을 과소신고하고 종전 증여분도 과소 합산신고하였다. 피고는 재차 증여 과소분에는 제47조의3 제1항 산식을, 종전 증여 합산 미이행분에는 수정 산식을 따로 적용해 합산하였고 원심은 이를 적법하다고 했으나, 대법원은 전체를 수정 산식[(산출세액-종전 증여 산출세액)×(과소신고분 과세표준÷과세표준)]으로 계산해야 한다며 원심을 파기환송했다.",
+    "legal_rules": [
+     "재차 증여일 전 10년 이내 동일인으로부터 받은 종전 증여재산가액을 합친 금액이 1천만 원 이상인 경우 재차 증여에 관한 과소신고가산세는 구 국세기본법 제47조의3 제3항에 따라 준용되는 제47조의2 제8항의 수정 산식[=(산출세액-종전 증여 산출세액)×(과소신고분 과세표준÷과세표준)]에 따라 계산하고, '과소신고분 과세표준'에는 재차 증여의 과소신고분뿐 아니라 합산신고를 하지 아니한 종전 증여 부분도 포함한다.",
+     "종전 증여에 신고불성실가산세를 부과하고 다시 재차 증여 시 합산 미신고를 이유로 그 부분에 추가 가산세를 부과하는 것은 이중 부담이 될 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "증여세 신고납부의무 불이행에 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들에게 가산세를 면할 정당한 사유가 있다고 보기 어렵다고 판단했고, 대법원은 이를 정당하다고 보았다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "재차 증여에 관한 과소신고가산세는 구 국세기본법 제47조의3 제1항의 산식이 아니라 제3항에 따라 준용되는 제47조의2 제8항에 의하여 수정된 산식[=(산출세액-종전 증여 산출세액)×(과소신고분 과세표준÷과세표준)]에 따라 계산하고, 이때 ‘과소신고분 과세표준’에는 재차 증여에 관한 과소신고분뿐만 아니라 합산신고를 하지 아니한 종전 증여 부분도 포함하여 산정한다."
+ },
+ {
+  "case": "2015두44158",
+  "date": "2017-04-13",
+  "file": "대법원_2017-04-13_2015두44158.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식 명의신탁 후 수탁자 명의 주식 양도에 관한 양도소득세(2007·2008년) 부당무신고가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 명의신탁이 누진세율 회피 등 조세포탈 목적에서 비롯되었다고 볼 사정이 없고 수탁자 명의 증권계좌 개설·일반적 방법의 양도는 통상적 부수행위라며 부당무신고가산세 중 일반무신고가산세액 초과 부분을 위법하다고 했다. 대법원은 이유 설시에 다소 부적절한 부분은 있으나 결론이 정당하다며 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "'사기, 그 밖의 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 적극적 은닉의도가 나타나는 사정 없이 단순히 신고를 하지 않거나 허위신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의위장이 조세포탈 목적에서 비롯되고 허위 계약서 작성 등 적극적 행위가 부가되는 등 특별한 사정이 없는 한 명의위장 사실만으로 '사기, 그 밖의 부정한 행위'에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의수탁자 명의로 이자·배당소득을 신고한 데 대한 종합소득세 부당과소신고가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "이자·배당소득이 수탁자 명의로 자동 입금·원천공제되어 수탁자 명의로 신고된 것이고, 세율 구간 차이로 산출세액 차이가 생겼더라도 조세포탈 목적의 적극적 행위로 볼 수 없어 일반과소신고가산세액 초과 부분은 위법하다는 원심 판단을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "상속인들이 차명계좌 인출금 중 사용처 불분명 금액을 상속재산에서 누락한 데 대한 상속세 부당과소신고가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원고들이 차명계좌 잔액을 상속재산에 포함해 신고했고 명의신탁 사실을 세무조사 후에야 알게 된 점 등에 비추어 사용처 불분명 인출금 누락은 단순 누락에 불과하다며 일반과소신고가산세액 초과 부분을 위법하다고 본 원심 판단을 대법원이 수긍했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "납세자가 명의를 위장하여 소득을 얻더라도, 명의위장이 조세포탈의 목적에서 비롯되고 나아가 여기에 허위 계약서의 작성과 대금의 허위지급, 과세관청에 대한 허위의 조세 신고, 허위의 등기·등록, 허위의 회계장부 작성·비치 등과 같은 적극적인 행위까지 부가되는 등의 특별한 사정이 없는 한, 명의위장 사실만으로 ... ‘사기, 그 밖의 부정한 행위’에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "2015두56120",
+  "date": "2018-11-29",
+  "file": "대법원_2018-11-29_2015두56120.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사후 감면신청으로 부가가치세 본세가 면제된 경우 부가가치세 과소신고·납부불성실 가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "항공기 부분품에 대해 적법한 감면신청을 한 원고에게는 부가가치세 본세 납세의무가 인정되지 않으므로, 이를 전제로 하는 과소신고·납부불성실 가산세 납세의무도 인정될 수 없다. 원심 판단을 수긍하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "본세의 세액이 유효하게 확정되어 있을 것을 전제로 하는 무신고·과소신고·납부불성실 가산세 등은 본세 납세의무가 인정되지 않는 경우 따로 부과할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "납부고지 후 5일 내 감면신청으로 관세가 감면된 경우 관세법 제42조 제1항 관세 가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "관세법 시행령 제112조 제2항 제1호에 따라 납부고지 후 기한 내 감면신청이 허용되므로 사전신고 여부에 따라 가산세 납세의무를 달리 볼 근거가 없고, 감면이 유효하게 이루어진 이상 '부족한 관세액'이 없어 가산세를 부과할 수 없다. 원심 판단을 수긍했다.",
+    "legal_rules": [
+     "관세 가산세는 본세 납세의무가 최종적으로 존재하는 것을 전제로 하므로 '부족한 관세액'이 없는 이상 가산세 납세의무만 따로 인정될 수 없다.",
+     "사전신고 시 잘못이 있었더라도 적법한 기한 내 보완하여 관세 감면이 유효하게 이루어진 이상 관세법 제42조의 협력의무 위반이 있었다고 평가할 수 없다."
+    ]
+   }
+  ],
+  "quote": "관세 가산세는 국세기본법의 무신고·과소신고·납부불성실 가산세와 마찬가지로 본세 납세의무가 최종적으로 존재하는 것을 전제로 하는 것으로서, 성질상 그 부과의 기초가 되는 ‘부족한 관세액’이 없는 이상 가산세 납세의무만 따로 인정될 수 없다."
+ },
+ {
+  "case": "2016두53180",
+  "date": "2018-11-29",
+  "file": "대법원_2018-11-29_2016두53180.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 자유무역협정의 이행을 위한 관세법의 특례에 관한 법률(2015. 12. 29. 법률 제13625호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "13625"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "FTA 원산지증명 보완으로 관세 본세 납부의무가 없게 된 경우 관세법 제42조 제1항 가산세만 따로 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "원고가 원산지증명 보완자료를 적법하게 제출하여 관세 납부의무가 없는 것으로 확정되었으므로 '부족한 관세액'을 전제로 한 가산세 부과처분은 기초를 상실하여 위법하다. 원심이 가산세 부과를 위법하다고 본 판단을 대법원이 수긍하고, 적법성 판단 기준시점도 변론종결 시까지의 자료에 의한다고 하여 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "가산세는 본세에 가산하여 징수하는 독립된 조세로서 본세 감면사유가 있다고 가산세가 당연히 감면되는 것은 아니고, 정당한 사유가 있으면 본세 납부의무가 있더라도 가산세를 부과하지 않는다.",
+     "본세 세액이 유효하게 확정된 것을 전제로 신고·납부 불이행을 요건으로 하는 무신고·과소신고·납부불성실 가산세 등은 본세 납부의무가 인정되지 않는 경우 따로 부과할 수 없고, 관세의 경우도 같다.",
+     "관세법 제42조 제1항의 가산세는 본세 납부의무를 전제로 하므로 '부족한 관세액'이 없는 이상 가산세 납부의무만 따로 인정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "본세의 세액이 유효하게 확정된 것을 전제로 납세의무자가 법정기한까지 과세표준과 세액을 제대로 신고하거나 납부하지 않은 것을 요건으로 하는 무신고·과소신고·납부불성실 가산세 등은 신고·납부할 본세의 납부의무가 인정되지 않는 경우에 이를 따로 부과할 수 없다. 이는 관세의 경우에도 마찬가지이다."
+ },
+ {
+  "case": "2015두52616",
+  "date": "2019-02-14",
+  "file": "대법원_2019-02-14_2015두52616.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법 시행령(2013. 6. 28. 대통령령 제24683호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "계약상이 위약물품을 반송하여 본세가 환급된 경우 부가가치세 과소신고·납부불성실 가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "관세법 제106조에 따라 위약물품을 수출자에게 되돌려 보낸 경우 관세와 부가가치세 납세의무가 없으므로, 본세 납세의무를 전제로 하는 국세기본법 제47조의3 과소신고 가산세와 제47조의4 납부불성실 가산세의 납세의무는 인정될 수 없다. 원심의 위법 판단을 수긍하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "본세의 세액이 유효하게 확정되어 있을 것을 전제로 하는 무신고·과소신고·납부불성실 가산세 등은 신고·납부할 본세의 납세의무가 인정되지 않는 경우 따로 부과할 수 없고, 관세도 마찬가지이다.",
+     "품질·규격·수량 등이 계약 명세와 일치하지 않은 수입물품을 법령 절차에 따라 수출자에게 되돌려 보내는 경우 관세와 부가가치세 납세의무가 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "위약물품 반송으로 관세가 환급된 경우 관세법 제42조 제1항 관세 가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "관세 가산세는 본세 납세의무가 최종적으로 존재함을 전제로 하므로 '부족한 관세액'이 없는 이상 따로 인정될 수 없다. 처분 적법성은 변론종결 시까지의 자료로 판단한다는 원심 판단도 수긍했다.",
+    "legal_rules": [
+     "관세법 제42조 제1항의 관세 가산세는 본세 납세의무가 최종적으로 존재하는 것을 전제로 하므로 '부족한 관세액'이 없는 이상 가산세 납세의무만 따로 인정될 수 없다.",
+     "가산세 납세의무의 존부도 수입신고 당시가 아닌 변론종결 시까지 제출된 모든 자료를 종합하여 판단한다."
+    ]
+   }
+  ],
+  "quote": "가산세 부과의 근거가 되는 법률 규정에서 본세의 세액이 유효하게 확정되어 있을 것을 전제로 납세의무자가 법정기한까지 과세표준과 세액을 제대로 신고하거나 납부하지 않은 것을 요건으로 하는 무신고·과소신고·납부불성실 가산세 등은 신고·납부할 본세의 납세의무가 인정되지 아니하는 경우에 이를 따로 부과할 수 없다고 할 것이고, 이는 관세의 경우에도 마찬가지이다."
+ },
+ {
+  "case": "2018두34848",
+  "date": "2019-05-16",
+  "file": "대법원_2019-05-16_2018두34848.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근로소득을 사업소득으로 잘못 구분하여 법정신고기한 내 종합소득세를 신고한 명의사업자에 대한 무신고가산세 부과처분이 당연무효인지(2010·2011년 귀속)",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "원심은 사업소득 신고서 제출을 근로소득에 관한 적법한 신고로 볼 수 없어 무신고라며 무신고가산세를 적법하다고 했다. 대법원은 근로소득을 사업소득에 포함하여 종합소득 과세표준을 신고한 것으로 볼 수 있어 무신고가 아니고, 그 하자는 중대·명백하여 당연무효라며 원심을 파기환송했다.",
+    "legal_rules": [
+     "종합소득금액이 있는 거주자가 법정신고기한 내에 종합소득 과세표준을 신고한 경우 종합소득의 구분과 금액을 잘못 신고하였더라도 이를 무신고로 볼 수 없으므로 무신고가산세를 부과할 수 없다.",
+     "과세처분이 당연무효이려면 하자가 법규의 중요한 부분을 위반한 중대한 것으로서 객관적으로 명백하여야 하고, 법령 적용 불가 법리가 명백히 밝혀지지 않아 해석에 다툼의 여지가 있으면 하자가 명백하다고 할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의사업자의 기납부세액이 체납세액을 초과하는 경우 납부불성실가산세 부과처분이 당연무효인지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "원심은 원고의 기납부세액 납부 효과는 원고에게 귀속되고 실제사업자가 원고 명의로 납부했어도 달리 볼 수 없으며, 기납부세액이 체납세액을 초과하여 금융이익이 없으므로 납부의무 없는 자에 대한 처분으로 당연무효라고 했고, 대법원은 이를 정당하다고 보아 피고 상고를 기각했다.",
+    "legal_rules": [
+     "실제사업자가 사업명의자 명의로 납부행위를 하였거나 납부자금을 부담하였더라도 납부의 법률효과는 과세처분 상대방인 사업명의자에게 귀속된다.",
+     "납부불성실가산세는 미납부 금액에 대한 금융혜택을 받은 것으로 보아 납부의무 위반에 가하는 행정상 제재이다."
+    ]
+   }
+  ],
+  "quote": "종합소득금액이 있는 거주자가 법정신고기한 내에 종합소득 과세표준을 관할 세무서장에게 신고한 경우에는 설령 종합소득의 구분과 금액을 잘못 신고하였다고 하더라도 이를 무신고로 볼 수는 없으므로, 그러한 거주자에 대하여 종합소득 과세표준에 대한 신고가 없었음을 전제로 하는 무신고가산세를 부과할 수는 없다고 봄이 타당하다."
+ },
+ {
+  "case": "2017두68417",
+  "date": "2019-07-11",
+  "file": "대법원_2019-07-11_2017두68417.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여자를 잘못 기재하여 법정신고기한 내 증여세를 신고한 경우 명의신탁 증여의제에 대한 부당무신고 가산세 부과가 적법한지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "원심은 법정신고기한 내 증여세 과세표준을 신고한 이상 증여자를 잘못 신고했더라도 무신고로 볼 수 없으므로 부당한 방법 여부를 판단할 필요 없이 무신고 가산세 부과처분이 위법하다고 했고, 대법원은 이를 수긍했다.",
+    "legal_rules": [
+     "증여세 납세의무자가 법정신고기한 내에 증여세 과세표준을 관할 세무서장에게 신고한 경우에는 설령 증여자를 잘못 신고하였더라도 이를 무신고로 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "유효한 증여세 신고·납부가 있는 경우 납부불성실 가산세 부과가 적법한지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "원심은 원고 2의 증여세 신고가 유효한 이상 증여세 납부의 효력도 유지되므로 납부불성실 가산세 부과처분이 위법하다고 보았고, 대법원은 이를 수긍했다. 평가차액분 납부불성실 가산세는 적법하다는 피고 주장은 상고심에서 처음 한 것이라 적법한 상고이유가 아니라고 했다.",
+    "legal_rules": [
+     "증여세 신고가 유효한 이상 그에 따른 증여세 납부의 효력도 유지된다."
+    ]
+   }
+  ],
+  "quote": "증여세 납세의무자가 법정신고기한 내에 증여세 과세표준을 관할 세무서장에게 신고한 경우에는 설령 증여자를 잘못 신고하였더라도 이를 무신고로 볼 수는 없으므로 부당한 방법으로 무신고하였는지에 관한 부분을 더 나아가 판단할 필요 없이 무신고 가산세 부과처분이 위법하고"
+ },
+ {
+  "case": "2017두65159",
+  "date": "2019-07-25",
+  "file": "대법원_2019-07-25_2017두65159.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2007. 8. 10.자 증여에 관한 세무조사가 위법한 재조사인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 세무조사가 구 국세기본법 제81조의4 제2항 위반 재조사가 아니라고 했고, 대법원은 이유 설시에 일부 부적절한 부분이 있으나 결론은 정당하다고 했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "법정신고기한 후 기한 후 신고를 한 수증자에게 주식 재평가 등에 따른 증액경정분을 포함한 산출세액 전액에 대해 일반무신고 가산세를 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": "2007-11-10",
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "원고 1은 2007. 8. 10. 증여받고 법정신고기한인 2007. 11. 10.까지 신고하지 않았다. 원심은 기한 후 신고로 무신고 사실이 변하지 않고, 증액경정 시 무신고 가산세 추가 부과를 제한하는 규정이나 평가차이 예외 규정이 없으며 과소신고 가산세 예외규정을 유추할 수도 없다며 일반무신고 가산세가 적법하다고 했고, 대법원은 결론을 수긍했다.",
+    "legal_rules": [
+     "기한 후 신고를 하면서 본세 및 가산세를 납부하였더라도 법정신고기한 내 과세표준 등을 신고하지 않았다는 점에는 변함이 없으므로, 기한 후 신고 이후 증여재산 재평가 등에 따른 증액경정이 있더라도 산출세액 전액에 관한 일반무신고 가산세를 부과할 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "원고 1의 신고의무 불이행에 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": "2007-11-10",
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 정당한 사유가 있다고 보기 어렵다고 판단했고 대법원은 이를 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "명의수탁자를 증여자로 허위 기재한 증여계약서를 작성한 수증자에게 부당무신고 가산세(40%)를 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": "2007-11-10",
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 증여자가 허위로 기재된 증여계약서 작성만으로는 사기 기타 부정한 행위로 보기 어렵고(증여를 매매로 조작하지 않았고, 수증자가 원고 1로 명시되었으며, 물납으로 본세 징수가 이루어짐), 명의신탁자·수탁자의 은폐 행위를 원고 1의 행위로 평가할 수 없다며 부당무신고 가산세를 위법하다고 했다. 대법원은 이를 수긍하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "조세범 처벌법상 '사기 기타 부정한 행위로써 조세를 포탈한 경우'와 부당무신고 가산세 요건인 '사기 기타 부정한 행위'는 같은 의미로 해석될 수 있다.",
+     "명의신탁자·수탁자가 납세의무자의 대리인이나 이행보조자라고 볼 증거가 없는 이상 그들의 은폐·가장 행위를 납세의무자의 부당무신고 여부 판단에 고려할 수 없다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "2002. 9. 28.자 증여에 관하여 증여자를 명의수탁자로 하여 기한 내 신고한 수증자들에 대한 무신고 전제 신고불성실 가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": false,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_breach",
+    "holding_note": "원고들은 2002. 12. 26. 증여자를 소외 3으로 하여 기한 내 증여세를 신고·납부하였으므로 무신고로 볼 수 없다. 따라서 2013년 각 신고불성실 가산세 부과처분은 부과제척기간 경과 후의 처분으로 무효 확인의 의미로 취소되어야 한다는 원심 판단을 대법원이 수긍했다.",
+    "legal_rules": [
+     "법정신고기한 내에 증여세 과세가액 및 과세표준을 신고한 이상 증여자를 잘못 기재하였더라도 무신고로 볼 수 없다."
+    ]
+   },
+   {
+    "id": "6",
+    "summary": "2002. 9. 28.자 증여분 납부불성실 가산세에 대해 사기 기타 부정한 행위를 이유로 장기 부과제척기간이 적용되는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 2005. 8. 4.자 납부불성실 가산세액을 초과하는 부분이 부과제척기간 경과 후의 처분이라 취소되어야 한다고 했다. 피고들은 사기 기타 부정한 행위로 장기 제척기간이 적용된다고 다투었으나, 대법원은 원고들이 사기 기타 부정한 행위로 증여세를 과소신고하였다고 보기 어려워 판단누락이 있더라도 결과에 영향이 없다고 했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2019두31730",
+  "date": "2019-09-09",
+  "file": "대법원_2019-09-09_2019두31730.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2014. 12. 23. 법률 제12848호로 개정되기 전의 것)",
+   "law_promulgation_no": "12848"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "확정된 유죄 형사판결에 비추어 아스텍스 명의 세금계산서가 사실과 다른 세금계산서인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고가 거짓 기재 세금계산서 수취로 유죄 확정판결을 받은 사실 등에 비추어 사실과 다른 세금계산서를 교부받았다고 판단했고, 대법원은 이를 정당하다고 보았다.",
+    "legal_rules": [
+     "행정재판에서 동일한 사실관계에 관하여 이미 확정된 형사판결이 유죄로 인정한 사실은 유력한 증거자료가 되므로, 특별한 사정이 없는 한 이와 반대되는 사실은 인정할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사실과 다른 세금계산서에 의한 매입세액 공제에 대한 부정과소신고가산세(40%) 부과의 적법 여부(발급자가 매출세액을 모두 납부한 경우)",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 원고가 국가 조세수입 감소를 충분히 인식했다는 전제에서 매입거래 관련 부정과소신고가산세를 적법하다고 했다. 대법원은 매입거래와 매출누락은 별개 거래이고, 아스텍스가 세금계산서상 매출세액을 모두 납부했으며, 아스텍스에 대한 사후 환급은 원고 인식과 무관하다며 조세수입 감소에 대한 인식을 부정하여 원심을 파기했다.",
+    "legal_rules": [
+     "사실과 다른 세금계산서로 매입세액을 공제받은 행위가 '사기나 그 밖의 부정한 행위' 또는 '부정행위'에 해당하려면, 그 인식 외에 발급자가 매출세액 납부의무를 면탈함으로써 공제가 결과적으로 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "매입거래 관련 2009년 1기~2010년 2기 부가가치세(가산세 포함) 부과처분에 10년의 장기 부과제척기간이 적용되는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "매입거래 관련 행위가 사기나 그 밖의 부정한 행위가 아니므로 5년의 부과제척기간이 적용되어 2009년 1기~2010년 2기 부가가치세 부과처분(가산세 포함)은 제척기간이 도과했다며 원심을 파기했다. 본세 포함 제척기간 쟁점이어서 kind는 other로 분류했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "배우자 명의 계좌를 이용한 매출 신고 누락이 부정과소신고가산세 요건인 부정행위에 해당하는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 배우자 명의 계좌 이용 매출누락이 부정행위인지 직접 판단하지 않고 부정과소신고가산세 및 장기 제척기간 적용을 적법하다고 했다. 대법원은 차명계좌 이용 외에 다른 은닉행위나 적극적 매출은닉 의도가 있는지 심리하여 판단해야 한다며 심리미진·판단누락으로 파기환송했다.",
+    "legal_rules": [
+     "'사기나 그 밖의 부정한 행위' 또는 '부정행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 적극적 은닉의도 없이 단순히 신고를 하지 않거나 허위신고를 함에 그치는 것은 해당하지 않는다.",
+     "차명계좌 이용만으로 언제나 적극적 매출은닉 행위가 되는 것은 아니나, 허위 기장, 지급수단 교환반복, 여러 차명계좌 분산·순차 입금, 명의자와의 특수관계로 은닉효과가 현저한 경우 등 적극적 은닉의도가 인정되면 부정행위에 해당할 수 있다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "부정과소신고가산세 조항의 위헌 여부",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상고심에서 처음 내세운 주장이어서 적법한 상고이유가 아니고, 해당 조항이 과잉금지 원칙에 위배된다고 볼 수도 없다고 했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "납세자에게 사실과 다른 세금계산서에 의하여 매입세액의 공제 또는 환급을 받는다는 인식 외에, ... 그 세금계산서상의 부가가치세 납부의무를 면탈함으로써 납세자가 그 매입세액의 공제를 받는 것이 결과적으로 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+ },
+ {
+  "case": "2017두40235",
+  "date": "2020-06-11",
+  "file": "대법원_2020-06-11_2017두40235.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것)",
+   "law_promulgation_no": "7837"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도소득세 부과제척기간 기산일에서 예정신고기한 다음 날을 제외한 구 국세기본법 시행령 제12조의3 제1항 제1호 후문이 무효인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "양도소득세는 기간과세로 확정신고로 납세의무가 확정되고 부과제척기간 기산일은 일률적으로 정할 필요가 크므로, 기산일 조항은 위임 범위 내이고 평등·재산권·과잉금지 원칙에 위배되지 않는다며 원심 판단을 수긍했다.",
+    "legal_rules": [
+     "양도소득세 부과제척기간 기산일을 확정신고기한 다음 날로 일률적으로 정한 기산일 조항은 '국세를 부과할 수 있는 날'을 모법 범위 내에서 구체화한 것으로 무효가 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양도소득세 납부불성실가산세율 인하(1일 1만분의 5→1만분의 3)를 개정 시행령 시행 후 최초 양도분부터 적용하도록 한 부칙 제4조에 따라 종전 세율을 적용한 납부불성실가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 가산세율 위임은 연체대출이자율 변화를 감안하기 위한 것이고 부칙 제4조는 적용 시기를 명확히 정한 것이며, 양도소득세는 종합소득세와 과세단위가 달라 부칙 제13조와 달리 정해도 차별·재산권 침해가 아니라며 원고 주장을 배척했다. 대법원은 이를 정당하다고 보아 상고를 기각했다.",
+    "legal_rules": [
+     "구 소득세법이 납부불성실가산세율을 대통령령에 위임한 것은 금융기관 연체대출이자율을 적절히 감안하기 위한 것이고, 개정 세율을 시행 후 최초 양도분부터 적용하도록 한 부칙 제4조는 위임 범위를 벗어나거나 평등·재산권·과잉금지 원칙에 위배되지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2019두58896",
+  "date": "2020-12-10",
+  "file": "대법원_2020-12-10_2019두58896.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2014. 12. 23. 법률 제12848호로 개정되기 전의 것)",
+   "law_promulgation_no": "12848"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁 토지 양도 후 수탁자 명의로 신고한 경우 2010·2014년 귀속 양도소득세 부정무신고가산세(40%) 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 처분 전부를 적법하다고 보았으나, 대법원은 명의신탁이 양도소득세 포탈 목적에서 비롯되었다고 볼 사정이 없고 수탁자 명의 신고는 명의신탁의 통상적 부수행위이며 세액 차이도 명의신탁과 무관한 사정으로 발생했다며 부정행위를 부정했다. 일반무신고가산세액을 초과하는 부분만 위법하므로 정당한 일반가산세액을 심리하도록 파기환송했다.",
+    "legal_rules": [
+     "'사기, 그 밖의 부정한 행위' 또는 '부정행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 적극적 은닉 의도가 나타나는 사정 없이 단순히 신고를 하지 않거나 허위신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의위장이 조세포탈 목적에서 비롯되고 허위 계약서 작성, 대금 허위지급, 허위 조세신고, 허위 등기·등록, 허위 회계장부 작성 등 적극적 행위가 부가되는 등 특별한 사정이 없는 한 명의위장 사실만으로 부정행위에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2011년 귀속 양도소득세 부정과소신고가산세 부과의 적법 여부(명의신탁으로 기본공제·누진공제 중복적용)",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "명의신탁으로 기본공제·누진공제가 중복 적용되어 일부 세액이 회피되었으나 이는 기간과세 원칙에 따른 합산의 결과일 뿐 조세포탈 목적의 적극적 행위로 볼 수 없다. 일반과소신고가산세액을 초과하는 부분은 위법하다며 원심을 파기했다.",
+    "legal_rules": [
+     "원심은 정당한 일반무신고·일반과소신고가산세액을 심리한 다음 이를 초과하는 부정무신고·부정과소신고가산세 부분만 취소하여야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "2014년 귀속 부정무신고가산세 산정 시 수탁자 명의로 신고·납부한 세액을 기납부세액으로 공제할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 소외인 명의로 신고·납부한 양도소득세액이 구 국세기본법 제47조의2 제5항의 기납부세액이 아니어서 무신고가산세 산정 시 공제할 수 없다고 했고, 대법원은 이유 설시에 부적절한 점이 있으나 결론은 정당하다고 보았다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "납세자가 명의를 위장하여 소득을 얻더라도, 명의위장이 조세포탈의 목적에서 비롯되고 나아가 여기에 허위 계약서의 작성과 대금의 허위지급, 과세관청에 대한 허위의 조세 신고, 허위의 등기·등록, 허위의 회계장부 작성·비치 등과 같은 적극적인 행위까지 부가되는 등의 특별한 사정이 없는 한, 명의위장 사실만으로 ... ‘부정행위’에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "2020두44725",
+  "date": "2021-01-28",
+  "file": "대법원_2021-01-28_2020두44725.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공부상 업무시설인 오피스텔 공급이 조세특례제한법 제106조 제1항 제4호의 국민주택 면세대상인지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 실제 용도 기준으로 면세대상이라 보았으나, 대법원은 공급 당시 공부상 용도가 업무시설인 오피스텔은 국민주택에 해당하지 않는다며 부가가치세 부과처분 부분을 파기했다.",
+    "legal_rules": [
+     "공급 당시 공부상 용도가 '업무시설'인 '오피스텔'은 규모와 관계없이 조세특례제한법 제106조 제1항 제4호의 '국민주택'에 해당하지 않고, 이후 실제 주거용으로 사용되더라도 달리 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "오피스텔 공급분 부가가치세 무신고·미납부에 대한 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고들은 면세대상이라 보고 부가가치세 신고를 하지 않았다. 원심은 정당한 사유를 인정해 가산세 부분을 위법하다고 했으나, 대법원은 조세심판원 결정이 일관되지 않았다는 사정만으로 세법해석상 견해대립이 있었다고 보기 어렵고 국세청은 일관되게 과세 견해를 표명했으므로 단순한 법률의 부지·착오에 불과하다며 원심을 파기했다.",
+    "legal_rules": [
+     "세법해석상 의의로 인한 견해의 대립 등이 있다고 할 수 없음에도 납세의무자가 자기 나름의 해석으로 의무가 면제된다고 잘못 판단한 것은 단순한 법률의 부지나 오해에 불과하여 정당한 사유에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "주택신축판매업자의 종합소득세 추계 시 단순경비율 적용 여부(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사업 개시일을 주택 분양 개시 시점으로 보아 기준경비율로 추계한 종합소득세 부과처분이 적법하다는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "종합소득세 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들이 종합소득세 신고·납부의무를 제대로 이행하지 않은 데 정당한 사유가 있다고 보기 어렵다고 했고, 대법원은 이를 수긍하여 원고들 상고를 기각했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두38959",
+  "date": "2021-02-18",
+  "file": "대법원_2021-02-18_2017두38959.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상고 후 직권취소된 2005년 1기~2008년 1기 부가가치세(가산세 포함) 부과처분 취소소송의 소의 이익",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 상고 후 원심 취지에 따라 해당 부가가치세 부과처분을 직권취소하였으므로 소의 이익이 없다며 이 부분을 파기하고 소를 각하(자판)했다.",
+    "legal_rules": [
+     "행정처분이 취소되면 효력을 상실하여 존재하지 않으므로 이를 대상으로 한 취소소송은 소의 이익이 없어 부적법하다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사용인의 배임적 부정행위(허위 세금계산서 수취 등)를 이유로 법인에 10년 장기 부과제척기간을 적용할 수 있는지(2005~2007 사업연도 법인세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": true,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "fraud",
+    "holding_note": "다수의견은 사용인의 배임적 부정행위로 과세관청의 부과권 행사가 어렵게 된 이상 원고가 관리·감독상 주의를 다하였다는 증명이 없으면 장기 부과제척기간이 적용된다며 원심 판단을 유지했다. 별개 및 반대의견(5인)은 부당과소신고가산세와 동일하게 장기 부과제척기간도 적용할 수 없다고 보았다. 제척기간 쟁점이어서 kind는 other로 분류했다.",
+    "legal_rules": [
+     "장기 부과제척기간의 '부정한 행위'와 부당과소신고가산세의 '부당한 방법'에는 특별한 사정이 없는 한 납세자의 대리인·사용인 등의 부정한 행위도 포함되나, 납세자가 사용인 등의 부정행위 방지를 위해 상당한 주의 또는 관리·감독을 게을리하지 않았다면 포함되지 않는다.",
+     "사용인 등의 배임적 부정행위가 납세자를 피해자로 하는 범행의 수단으로 행하여졌더라도 특별한 사정이 없는 한 장기 부과제척기간에서 말하는 부정한 행위에 포함된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "법인을 피해자로 한 사용인의 배임적 부정행위로 소득이 누락된 경우 법인에 2005~2010 사업연도 법인세 부당과소신고가산세(40%)를 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 원고가 사용인들의 부정행위 방지를 위한 주의·감독을 다하였다고 인정하기 부족하다며 부당과소신고가산세를 적법하다고 했다. 대법원 전원합의체는 대표자가 아닌 사용인의 부정행위가 법인의 이익·의사에 반하여 법인을 피해자로 한 사기 등 범행의 수단으로 행하여지고 거래 상대방도 가담하여 법인이 쉽게 인식·예상할 수 없었으므로 '납세자가 부당한 방법으로 과소신고한 경우'가 아니라며 일반과소신고가산세액 초과 부분에 관해 원심을 파기환송했다(일반과소신고·납부불성실가산세는 부담).",
+    "legal_rules": [
+     "대표자나 사실상 대표자가 아닌 사용인 등의 부정한 행위가 납세자의 이익이나 의사에 반하여 납세자를 피해자로 하는 사기, 배임 등 범행의 일환으로 행하여지고 거래 상대방이 가담하는 등으로 납세자가 이를 쉽게 인식하거나 예상할 수 없었던 특별한 사정이 있는 경우, 그로 인한 과소신고에 대해 납세자에게 중과세율의 부당과소신고가산세를 부과할 수 없다.",
+     "이 경우 납세자의 선임·감독상 과실에 대한 책임은 일반과소신고가산세와 납부불성실가산세를 부담하는 것으로 족하다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "사용인의 횡령으로 인한 법인세 신고·납부의무 불이행에 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 사용인들이 원고의 지배범위 내 직원이고 감독으로 부정행위를 방지할 수 있었다며 정당한 사유를 부정했고, 대법원은 이를 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "밴 서비스업의 통신업 기준내용연수 적용에 따른 감가상각비 손금불산입 및 관련 가산세",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 사업을 통신업으로 보아 기준내용연수 초과 감가상각비를 손금불산입한 원심을 수긍했고, 감가상각비 관련 가산세 면제에 관한 원심 판단을 다투는 피고의 상고도 기각했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "법인의 대표자나 해당 법인을 실질적으로 경영하면서 사실상 대표하고 있는 자가 아닌 ... 사용인 등의 부정한 행위가 납세자 본인의 이익이나 의사에 반하여 자기 또는 제3자의 이익을 도모할 목적으로 납세자를 피해자로 하는 사기, 배임 등 범행의 일환으로 행하여지고, 거래 상대방이 이에 가담하는 등으로 인하여 납세자가 이들의 부정한 행위를 쉽게 인식하거나 예상할 수 없었던 특별한 사정이 있는 경우라면 ... 중과세율을 적용한 부당과소신고가산세의 제재를 가할 수 없다."
+ },
+ {
+  "case": "2017두69977",
+  "date": "2021-07-08",
+  "file": "대법원_2021-07-08_2017두69977.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 6. 7. 법률 제11873호로 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의수탁자들에 대한 증여세 본세 산정 시 비상장주식 순손익가치 평가(주요업종 변경 여부)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "진미선개발의 주요업종은 숙박업 폐업 전에도 전대업이어서 주요업종이 바뀌지 않았다며 증여세 본세 부과처분이 적법하다는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "특수관계법인에 대한 저가 부동산임대의 시가 산정(부가가치세·종합소득세 본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "임차인이 부담하기로 한 비용과 책임을 고려하지 않고 전대료 상당액을 바로 임대용역 시가로 본 원심은 부당행위계산 부인의 시가 법리를 오해했다며 원고 1 패소 부분을 파기했다.",
+    "legal_rules": [
+     "특수관계인에게 부동산을 저가 임대한 경우 임대용역의 시가는 특수관계인 외의 자와 유사한 상황에서 계속적으로 거래한 가격 또는 제3자 간 일반적 거래가격에 의하고, 그런 가격이 없거나 불분명하면 감정가액 등 법령이 정한 방법으로 계산한 금액에 의한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "주식 명의신탁 시 수탁자 자금 납입·양수대금 지급 외관을 형성한 경우 명의수탁자들에 대한 증여세 부당무신고가산세(40%) 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 명의신탁 당시의 자금거래가 부정행위에 해당한다며 부당무신고가산세를 적법하다고 했다. 대법원은 매매 등 외관 형성은 명의신탁에 통상 뒤따르는 부수행위이고 수탁자들이 증여세 포탈 목적의 적극적 행위를 했다고 보기 어렵다며 부당무신고가산세 부분을 위법하다고 보아 원심을 파기환송했다.",
+    "legal_rules": [
+     "'사기나 그 밖의 부정한 행위' 또는 '부정행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 적극적 은닉 의도 없이 단순히 신고를 하지 않거나 허위신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의신탁재산 증여의제의 경우 주식 매매 등의 외관을 형성하여 그 형식에 따른 계약서나 계좌거래내역 등을 토대로 신고하는 것은 명의신탁에 통상 뒤따르는 부수행위에 불과하므로, 수탁자가 부담할 증여세의 부과·징수를 불가능하게 하거나 현저히 곤란하게 하는 정도에 이르렀다는 특별한 사정이 없는 한 증여세 부당무신고가산세의 부정행위에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "명의신탁재산 증여의제의 경우 명의신탁자가 명의수탁자에게 주식을 명의신탁하면서 주식의 매매 등이 있었던 것과 같은 외관을 형성하여 그 형식에 따른 계약서나 계좌거래내역 등을 토대로 과세관청에 신고하는 것은 주식의 명의신탁에 통상 뒤따르는 부수행위에 불과하다고 볼 수 있다."
+ },
+ {
+  "case": "2017두41108",
+  "date": "2022-01-14",
+  "file": "대법원_2022-01-14_2017두41108.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 6. 7. 법률 제11873호로 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "종업원이 위조 입장권을 판매해 대금을 횡령한 경우 그 매출이 사업자에게 귀속되는지(종합소득세·부가가치세·개별소비세·교육세 본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "종업원에게 입장권 판매·대금수령 권한을 부여한 이상 위조 입장권 판매대금 수령 효과도 원고들에게 귀속되고 용역 공급도 있었다며 각 본세 부과처분이 적법하다는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "종업원 횡령으로 누락된 매출에 대한 신고불성실·납부불성실가산세를 면할 정당한 사유의 판단 기준시점",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고들이 횡령 사실을 안 2013. 2. 6. 이전 발생 납부불성실가산세만 위법하고 신고불성실가산세와 그 이후 납부불성실가산세는 적법하다고 했다. 대법원은 정당한 사유는 개별 세법상 신고·납부기한을 기준으로 판단해야 하고 각 기한 당시 원고들에게 정당한 사유가 있었으므로 신고불성실가산세와 2013. 2. 7. 이후 납부불성실가산세도 부과할 수 없다며 이 부분을 파기했다(정당한 사유 쟁점이라 kind는 other).",
+    "legal_rules": [
+     "세법상 가산세는 정당한 이유 없이 신고·납세 등 의무를 위반한 경우 부과하는 행정상 제재로서, 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있으면 부과할 수 없다.",
+     "가산세를 면할 정당한 사유가 있는지는 특별한 사정이 없는 한 개별 세법에 따른 신고·납부기한을 기준으로 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": "가산세를 면할 정당한 사유가 있는지는 특별한 사정이 없는 한 개별 세법에 따른 신고·납부기한을 기준으로 판단하여야 한다."
+ },
+ {
+  "case": "2018두37755",
+  "date": "2022-09-15",
+  "file": "대법원_2022-09-15_2018두37755.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 6. 7. 법률 제11873호로 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기존 명의신탁 주식 담보 대출금으로 새 주식을 취득해 동일인 명의로 명의개서한 경우 다시 명의신탁 증여의제 과세가 되는지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "명의개서 전에 기존 명의신탁 주식 매도대금으로 대출금을 변제한 경우에는 매도대금으로 재취득한 것과 실질이 같아 다시 증여세를 부과할 수 없고, 그렇지 않으면 별개 명의신탁으로 과세된다는 원심 판단을 수긍했다.",
+    "legal_rules": [
+     "최초 증여의제 대상인 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식에는 특별한 사정이 없는 한 다시 증여의제 과세를 할 수 없고, 기존 주식 담보 대출금으로 취득 후 명의개서 전에 기존 주식 매도대금으로 대출금을 변제한 경우도 같다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의신탁 증여의제 증여세에 대한 부당무신고가산세를 명의신탁자의 부정행위만으로 부과(연대납세의무 지정)할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 명의신탁자인 원고가 다수 차명계좌 사용 등 부정행위를 하였다며 부당무신고가산세 부분을 적법하다고 했다. 대법원은 증여세 납세의무자이자 신고의무자는 명의수탁자이므로 명의수탁자가 무신고와 관련해 부정행위를 했는지 심리해야 한다며, 일반무신고가산세 초과 부분을 파기환송했다.",
+    "legal_rules": [
+     "명의수탁자에게 명의신탁재산 증여의제 증여세에 관한 부당무신고가산세를 부과하거나 명의신탁자에게 연대납세의무를 부담시키려면 그 무신고와 관련하여 본래의 납세의무자인 명의수탁자가 부정행위를 하였다고 평가할 수 있어야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "최대주주 할증평가의 명의신탁 증여의제 적용 및 제외사유 증명책임(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "할증평가가 증여의제 과세표준 산정에도 적용되고 제외사유는 납세의무자가 증명해야 하는데 원고가 증명하지 못했다는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "명의신탁자에 대한 차명주식 배당소득 종합소득세 무신고 관련 부당무신고가산세 부과의 적법 여부(수탁자 명의 신고·납부 존재)",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": true,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "fraud",
+    "holding_note": "원심은 수탁자 명의의 배당소득세 신고·납부를 원고의 적법한 신고·납부로 볼 수 없어 가산세를 부과할 수 있고, 수탁자별 배당소득이 4,000만 원을 초과해도 원고 명의 보유보다 세부담이 적어지는 등의 사정으로 원고의 종합소득세 무신고에 관한 부정행위를 인정할 수 있다고 했으며, 대법원은 이를 정당하다고 보았다. 차명주주·계좌 수, 거래횟수, 관리방법 등에 비추어 부당무신고가산세 및 제척기간 관련 원고 주장은 배척될 수밖에 없다고 했다.",
+    "legal_rules": [
+     "개별 명의수탁자 명의로 배당소득세가 신고·납부되었더라도 이를 납세의무자인 명의신탁자의 적법한 신고·납부로 볼 수 없다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "명의신탁자의 차명주식 양도소득세 무신고에 대한 부당무신고가산세 부과의 적법 여부(1999. 1. 1. 이후 취득분)",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": true,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "fraud",
+    "holding_note": "원심은 원고가 계획적으로 명의신탁 사실을 은닉하였다는 등의 이유로 양도소득세 무신고에 관한 부정행위를 인정하고, 일부 대주주인 명의수탁자에게 양도소득세가 부과되었다는 사정만으로 달리 볼 수 없다고 했으며, 대법원은 이를 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "6",
+    "summary": "대주주 상장주식 양도소득 과세 시행(1999. 1. 1.) 전 차명 취득 주식(및 그 무상주)의 양도에 대한 양도소득세 부당무신고가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "no_return",
+    "heavy_rate": true,
+    "fraud": false,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "no_fraud",
+    "holding_note": "원심은 1999. 1. 1. 전에 차명 취득한 주식을 실명전환 없이 양도한 사정만으로는 양도소득세 무신고에 관한 부정행위를 인정하기 어렵다고 했고(무상주도 같음), 대법원은 이를 정당하다고 보아 피고들의 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "7",
+    "summary": "차명주식 양도차익 산정 시 증여의제 당시 주식가액을 필요경비로 공제할 수 있는지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여의제로 증여세가 부과되어도 실제 증여가 아니고 필요경비 산입 규정도 없어 공제할 수 없다는 원심을 수긍했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "명의수탁자에게 명의신탁재산의 증여의제 규정에 따른 증여세에 관한 부당무신고가산세를 부과하거나 명의신탁자에게 이에 대한 연대납세의무를 부담시키기 위해서는 그 무신고와 관련하여 본래의 증여세 납세의무자인 명의수탁자가 부정행위를 하였다고 평가할 수 있어야 한다."
+ },
+ {
+  "case": "2024두57262",
+  "date": "2025-02-27",
+  "file": "대법원_2025-02-27_2024두57262.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 6. 7. 법률 제11873호로 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영세율과세표준 부정과소신고가산세의 부과제척기간(5년 또는 10년) 및 제척기간 경과 후 부과처분의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "영세율과세표준 부정과소신고가산세는 영세율과세표준 신고의무 위반에 대한 제재로서 본세 납세의무와 무관한 별도의 가산세이고 제26조의2 제1항 제1호의2의 10년 제척기간 대상 가산세에도 포함되지 않아 제척기간이 5년이다. 원심이 이 가산세 부과처분을 5년 제척기간 경과 후의 처분으로 위법하다고 본 것을 수긍하여 피고 상고를 기각했다.",
+    "legal_rules": [
+     "법정신고기한 내 과세표준신고서를 제출한 납세자가 부정행위를 하였더라도 그로 인해 국세를 포탈하거나 환급·공제받지 않은 경우 부과제척기간은 5년이고, 포탈 여부는 가산세를 제외한 본세액을 기준으로 판단한다.",
+     "구 국세기본법 제47조의3 제2항 제2호의 영세율과세표준 부정과소신고가산세는 부가가치세 본세 납세의무와 무관하게 부과되는 별도의 가산세이고, 그 부과제척기간은 5년이다."
+    ]
+   }
+  ],
+  "quote": "영세율과세표준 부정과소신고가산세는 사업자의 영세율과세표준 신고의무 위반에 대하여 가하는 제재로서 부가가치세 본세 납세의무와 무관하게 부과되는 별도의 가산세이고, 구 국세기본법 제26조의2 제1항 제1호의2에 따라 10년의 부과제척기간이 적용되는 별도의 가산세에도 포함되어 있지 않으므로, 그 부과제척기간은 5년이라고 보아야 한다."
+ },
+ {
+  "case": "2024두54935",
+  "date": "2025-03-13",
+  "file": "대법원_2025-03-13_2024두54935.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2018. 12. 31. 법률 제16097호로 개정되기 전의 것)",
+   "law_promulgation_no": "16097"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "모바일게임 이용료의 부가가치세·법인세 납세의무자(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 이용자와 직접 이용계약을 체결하고 약관상 권리·의무를 부담한 점 등에서 용역 공급자이자 소득 귀속자로서 납세의무자라는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "대리징수계약서 소급 작성과 국외 오픈마켓 판매자·수취계좌 명의 변경이 부당과소신고가산세 요건인 부정행위인지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": true,
+    "fraud": true,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "fraud",
+    "holding_note": "원심은 대리징수계약서 소급 작성과 판매자·수취계좌 명의의 해외관계법인 변경이 거짓 문서의 작성·수취, 소득·거래의 조작 또는 은폐에 해당하여 부정행위라고 판단했고, 대법원은 장기부과제척기간 및 부당과소신고가산세 요건인 부정행위 판단에 법리오해가 없다고 했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "본세에 부정행위로 10년 부과제척기간이 적용되는 경우 부당과소신고가산세·납부불성실가산세에도 10년 제척기간이 적용되는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": null,
+    "fraud": true,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "fraud",
+    "holding_note": "구 국세기본법 제26조의2 제1항 제1호의 10년 제척기간이 적용되는 '국세'에는 본세 확정을 전제로 한 무신고·과소신고·납부불성실가산세도 포함되므로, 본세에 10년 제척기간이 적용되면 부당과소신고가산세와 납부불성실가산세에도 10년이 적용된다는 원심을 수긍했다. 과소신고·납부불성실 가산세가 함께 문제되어 penalty_type은 other로 했다.",
+    "legal_rules": [
+     "구 국세기본법 제26조의2 제1항 제1호에서 정한 10년의 부과제척기간이 적용되는 '국세'에는 본세의 세액이 유효하게 확정되어 있을 것을 전제로 신고·납부 불이행을 요건으로 하는 무신고·과소신고·납부불성실가산세 등도 포함된다."
+    ]
+   }
+  ],
+  "quote": "구 국세기본법 제26조의2 제1항 제1호에서 정한 10년의 부과제척기간이 적용되는 ‘국세’에는, 본세의 세액이 유효하게 확정되어 있을 것을 전제로 납세의무자가 법정기한까지 과세표준과 세액을 제대로 신고하거나 납부하지 않은 것을 요건으로 하는 무신고·과소신고·납부불성실가산세 등도 포함된다."
+ },
+ {
+  "case": "2023두41314",
+  "date": "2025-05-29",
+  "file": "대법원_2025-05-29_2023두41314.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2014. 12. 23. 법률 제12848호로 개정하기 전의 것)",
+   "law_promulgation_no": "12848"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자회사 명의로 공급받는 자가 기재된 세금계산서(②)가 사실과 다른 세금계산서로서 모회사 매입세액이 불공제되는지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 모회사들이 자회사 명의만 빌려 사업한 것으로 보아 매입세액 공제를 인정했으나, 대법원은 자회사 설립·인수 경위와 횡령 목적 등에 비추어 세금계산서 발급·수취 주체는 명의자인 자회사이므로 ② 세금계산서는 공급받는 자의 등록번호가 사실과 다르게 적힌 것으로 매입세액이 불공제된다며 원심을 파기했다.",
+    "legal_rules": [
+     "제3자의 위임 아래 제3자 사업자등록을 이용해 실제 거래를 하면서 제3자 명의 세금계산서를 발급·수취한 경우 그 세금계산서는 사실과 다르게 적힌 경우에 해당하고, 명의위장 사실을 몰랐다는 특별한 사정이 없는 한 매입세액은 공제되지 않으며, 결과적으로 공급 없이 가공으로 발급·수취한 것에 해당한다.",
+     "형식적으로 제3자 명의로 사업자등록만 한 채 직접 사업을 운영하며 기재된 수량·가격대로 실제 공급한 경우에는 사실과 다른 세금계산서나 가공 세금계산서가 아니며, 어느 경우인지는 세원 포착 곤란 정도와 세금탈루 가능성 등을 기준으로 제반 사정을 종합해 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "모회사들에 대한 세금계산서미발급·계산서미발급·지출증빙미(허위)수취가산세 및 자회사(합병법인 포함)에 대한 세금계산서가공발급·수취가산세(내부거래 외 부분)의 부과요건 충족 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "원심은 각 가산세 부과요건이 충족되지 않았다고 보았으나, 대법원은 세금계산서 발급·수취 주체가 자회사로 귀결되므로 모회사들은 세금계산서·계산서를 발급하지 않은 경우에 해당하고 자회사 명의 세금계산서는 공급 없는 가공 발급·수취에 해당하여 각 가산세 부과요건을 충족했다고 볼 소지가 크다며 파기환송했다(법리 방향상 적법).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "본세에 10년 장기부과제척기간이 적용되는 경우 모회사들에 대한 법인세 일반과소신고·부당과소신고·납부불성실가산세에도 10년 제척기간이 적용되는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": null,
+    "fraud": true,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "fraud",
+    "holding_note": "원심은 위 가산세들이 제척기간 연장 대상 가산세에 해당하지 않아 5년 제척기간이 적용된다며 당연무효라 했으나, 대법원은 제26조의2 제1항 제1호의 '국세'에 무신고·과소신고·납부불성실가산세도 포함되므로 법인세 본세에 부정행위로 10년이 적용되면 이 가산세들도 10년이 적용된다며 원심을 파기했다.",
+    "legal_rules": [
+     "구 국세기본법 제26조의2 제1항 제1호에서 정한 10년의 부과제척기간이 적용되는 '국세'에는 무신고·과소신고·납부불성실가산세 등도 포함된다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "원고 1 회사에 대한 세금계산서위장수취가산세에 본세 포탈 여부와 무관하게 10년 장기부과제척기간(제1호의2)이 적용되는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": true,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "fraud",
+    "holding_note": "원고 1 회사가 부정행위로 위장세금계산서를 수취한 이상 본세 포탈 여부와 상관없이 세금계산서위장수취가산세에 제26조의2 제1항 제1호의2 (다)목의 10년 제척기간이 적용된다는 원심을 수긍했다.",
+    "legal_rules": [
+     "제1호에 따른 장기부과제척기간은 납세자에게 조세포탈 목적 또는 국가 조세수입 감소에 대한 인식이 필요하나, 납세자가 부정행위로 제26조의2 제1항 제1호의2 각 목의 가산세 부과대상이 되면 본세 포탈이나 그 인식 여부와 무관하게 그 가산세에 10년의 장기부과제척기간이 적용된다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "모회사들의 법인세 본세에 부정행위로 10년 장기부과제척기간이 적용되는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": true,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "fraud",
+    "holding_note": "원고 모회사들이 일련의 부정행위로 국가 조세수입 감소를 초래하였고 법인세 포탈 목적도 있었으므로 10년 장기부과제척기간이 적용된다는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "6",
+    "summary": "모회사·자회사 간 내부거래에 관한 세금계산서가공발급·수취가산세 부과의 적법 여부",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "lawful",
+    "holding_reason": "duty_breached",
+    "holding_note": "내부거래 부분 세금계산서는 재화 등의 공급 없이 발급·수취된 것이어서 세금계산서가공발급·수취가산세 부과가 적법하다는 원심을 수긍하여 원고 2, 4 회사의 상고를 기각했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "구 국세기본법 제26조의2 제1항 제1호에서 정한 10년의 부과제척기간이 적용되는 ‘국세’에는 본세의 세액이 유효하게 확정되어 있을 것을 전제로 납세의무자가 법정기한까지 과세표준과 세액을 제대로 신고하거나 납부하지 않은 것을 요건으로 하는 무신고·과소신고·납부불성실가산세 등도 포함된다."
+ },
+ {
+  "case": "2024두66181",
+  "date": "2025-06-12",
+  "file": "대법원_2025-06-12_2024두66181.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "예술창작품 선정·심의통과·제작·설치를 포괄하는 종합 용역 공급이 부가가치세 면세 대상인지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 이 사건 각 계약이 예술창작품과 심의통과 등을 포괄하는 종합적 용역 공급으로서 면세 대상이 아니라고 판단했고, 대법원은 이를 수긍하여 본세 부분 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "면세 대상으로 오인하여 세금계산서를 발급하지 않고 부가가치세 신고·납부를 하지 않은 데 대한 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 면세 대상으로 인식할 여지가 처음부터 없었다며 단순한 법률의 부지로 보아 정당한 사유를 부정했다. 대법원은 계약서에 심의통과와 예술창작품 제작 내용이 혼재되어 있고 예술창작품 가액 비중이 약 73% 또는 86%여서 면세로 오인할 가능성을 배제할 수 없다며, 계약 당사자들의 실제 인식 등을 추가 심리하도록 가산세 부분을 파기환송했다(정당한 사유 쟁점이라 kind는 other).",
+    "legal_rules": [
+     "세법상 가산세는 행정상 제재로서, 세법해석상 의의로 인한 견해 대립 등으로 의무를 알지 못한 것이 무리가 아니었거나 의무 이행을 기대하는 것이 무리라는 등 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 부과할 수 없다.",
+     "처분문서는 진정성립이 인정되면 특별한 사정이 없는 한 문언대로 객관적으로 해석하되, 해석에 이견이 있으면 문언, 동기·경위, 목적, 당사자의 진정한 의사 등을 종합해 합리적으로 해석한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2025두33285",
+  "date": "2025-08-14",
+  "file": "대법원_2025-08-14_2025두33285.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득세 본세 경정처분이 납세고지서 산출근거 누락으로 취소된 경우 과소신고 가산세 부분도 위법한지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "under_return",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "제1심은 취득세 본세·납부불성실 가산세 부분을 고지서 필요적 기재사항(산출근거) 누락으로 취소하면서 과소신고 가산세 부분은 유지했고, 원심도 이를 유지했다. 대법원은 과소신고 가산세는 본세 세액의 유효한 확정을 전제로 하므로 본세가 소송으로 취소된 이상 처분의 기초를 상실하여 위법하다며 원심을 파기하고 과소신고 가산세 102,878,520원 부분을 취소(자판)했다.",
+    "legal_rules": [
+     "무신고·과소신고·납부불성실 가산세 등은 본세 세액의 유효한 확정을 전제로 하므로 본세 납세의무가 인정되지 않으면 따로 부과할 수 없고, 본세가 소송 등에 의하여 취소되었다면 이러한 가산세도 처분의 기초를 상실하여 위법하게 된다."
+    ]
+   }
+  ],
+  "quote": "본세가 소송 등에 의하여 취소되었다면 이러한 유형의 가산세 역시 처분의 기초를 상실하여 위법하게 된다고 보아야 한다."
+ },
+ {
+  "case": "2023두41055",
+  "date": "2026-01-08",
+  "file": "대법원_2026-01-08_2023두41055.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2020. 12. 22. 법률 제17654호로 개정되기 전의 것)",
+   "law_promulgation_no": "17654"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신고세액 중 미납액에 대한 상속세 고지 중 본세 부분이 항고소송 대상인 부과처분인지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 고지 중 본세 부분은 납부 최고에 불과하다며 소를 각하했으나, 대법원은 상속세는 부과과세방식이고 고지서에 과세표준·세액 산출근거와 불복 안내가 기재되어 부과처분의 성립요건을 충족했다고 볼 여지가 크다며 원심을 파기했다.",
+    "legal_rules": [
+     "상속세 납세의무가 구체적으로 확정되려면 과세관청이 과세표준과 세액을 결정·경정하여 납세고지서로 통지하여야 하고, 부과결정의 고지와 납부명령을 하나의 납세고지서로 하는 경우 그 납세고지는 부과처분과 징수처분의 성질을 아울러 갖는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상속세 본세 납세의무의 확정 여부와 무관하게 납부불성실가산세를 독자적으로 부과할 수 있는지",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "late_payment",
+    "heavy_rate": false,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 본세 확정 여부와 상관없이 납부불성실가산세를 독자적으로 부과할 수 있다는 전제에서 가산세 부분을 적법하다고 했다. 대법원은 납부불성실가산세는 본세가 유효하게 확정되어 납세의무가 인정됨을 전제로 하므로 본세의 위법 여부와 직결된다며, 본세와 함께 본안 심리를 하도록 파기환송했다.",
+    "legal_rules": [
+     "무신고·과소신고·납부불성실가산세 등은 본세 세액의 유효한 확정을 전제로 하므로 본세 납세의무가 인정되지 않으면 따로 부과할 수 없고, 본세가 소송 등으로 취소된 경우에도 처분의 기초를 상실하여 위법하게 된다.",
+     "상속세에 관한 납부불성실가산세는 상속세 본세가 유효하게 확정되어 납세의무가 인정되는 것을 전제로 부과할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2026두30500",
+  "date": "2026-08-12",
+  "file": "대법원_2026-08-12_2026두30500.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영세율 국외공급 용역에 일반세율로 발급된 세금계산서를 공급자가 영세율로 수정한 것이 적법하여 공급받는 자의 매입세액이 불공제되는지(본세, 2019년 1기~2020년 2기)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "일반세율 적용 세금계산서 발급은 부가가치세법 시행령 제70조 제1항 제9호의 '세율을 잘못 적용하여 발급한 경우'로서 수정세금계산서 발급이 적법하다는 원심을 수긍하여 본세 부분 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "공급자가 부가가치세를 체납하여 수정세금계산서가 발급된 후 수정신고로 납부한 과소신고·납부불성실 가산세를 면할 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": true,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 일반세율 적용 매입세액 공제가 단순한 법률의 부지·오해에서 비롯되었다며 정당한 사유를 부정했다. 대법원은 부가가치세 집행기준상 공급자가 세액을 납부하면 매입세액 공제가 용인되었을 것이고 원고가 체납 시작 후에도 부가가치세 상당액을 계속 지급한 점에서 체납을 인식·예견하지 못했을 가능성이 있다며, 인식·예견 가능성 등을 추가 심리하도록 가산세 부분을 파기환송했다(정당한 사유 쟁점이라 kind는 other).",
+    "legal_rules": [
+     "세법상 가산세는 행정상 제재로서, 의무를 게을리한 점을 탓할 수 없는 정당한 사유가 있는 경우에는 부과할 수 없다.",
+     "국세청 기본통칙 및 세법집행기준은 법규가 아니어서 이와 상이하다는 점만으로 과세처분이 위법하지는 않으나, 정당한 사유 판단에서는 집행기준에 따른 거래 전제 등을 고려할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2026두30772",
+  "date": "2026-09-02",
+  "file": "대법원_2026-09-02_2026두30772.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2018. 12. 31. 법률 제16097호로 개정되기 전의 것)",
+   "law_promulgation_no": "16097"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실질 용역을 제공하지 않은 명의자 발행 매입세금계산서가 사실과 다른 세금계산서인지(본세)",
+    "kind": "other",
+    "event_date": null,
+    "penalty_type": null,
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "○○종합건설이 실질적 용역을 제공하지 않았고 원고들이 명의위장을 몰랐다고 볼 사정도 없어 공급자 기재가 사실과 다른 세금계산서라는 원심을 수긍했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "세금계산서위장수취가산세와 본세 전제형 가산세가 혼재된 가산세 부분에 일률적으로 10년 부과제척기간(제1호의2)을 적용할 수 있는지(직권판단)",
+    "kind": "penalty",
+    "event_date": null,
+    "penalty_type": "other",
+    "heavy_rate": null,
+    "fraud": null,
+    "duty_breached": null,
+    "separate_notice": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 가산세 전부를 세금계산서위장수취가산세로 보아 제1호의2의 10년 제척기간을 적용했다. 대법원은 가산세에 다른 유형도 포함되어 있으므로 본세 확정 전제형 가산세와 그렇지 않은 가산세를 구분해 유형별로 제척기간 도과 여부를 살피고, 전자는 본세가 취소되면 기초를 상실하는지도 심리하도록 직권으로 파기환송했다.",
+    "legal_rules": [
+     "10년 부과제척기간이 적용되는 '국세'에는 무신고·과소신고·납부불성실가산세 등도 포함되나, 법정신고기한 내 신고한 납세자가 부정행위를 했더라도 본세를 포탈하거나 환급·공제받지 않았다면 본세와 이러한 가산세의 제척기간은 5년이고, 포탈 여부는 가산세를 제외한 본세액 기준으로 판단한다.",
+     "본세가 소송 등에 의하여 취소되었다면 무신고·과소신고·납부불성실가산세 등은 처분의 기초를 상실하여 위법하게 된다.",
+     "납세자가 부정행위로 제26조의2 제1항 제1호의2 각 목의 가산세 부과대상이 되면 본세 포탈이나 그 인식 여부와 무관하게 그 가산세에 10년의 장기부과제척기간이 적용된다."
+    ]
+   }
+  ],
+  "quote": "법정신고기한 내에 과세표준신고서를 제출한 납세자가 부정행위를 하였더라도 그로 인하여 국세를 포탈하거나 환급ㆍ공제받지 아니하는 경우에는 원칙으로 돌아가 본세를 비롯하여 위와 같은 가산세 역시 그 부과제척기간은 5년이 되고, 신고납세방식의 국세에서 해당 국세의 포탈이나 부정환급ㆍ부정공제가 있었는지는 가산세를 제외한 본세액을 기준으로 판단하여야 한다."
+ }
+]

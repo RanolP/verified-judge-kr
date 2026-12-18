@@ -1,0 +1,1512 @@
+[
+ {
+  "case": "99두1618",
+  "date": "2001-04-10",
+  "file": "대법원_2001-04-10_99두1618.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것)",
+   "law_promulgation_no": "5615"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양 목적으로 신축·취득한 상가 중 분양되지 않은 목욕장에서 한시적으로 영업하려 지점을 설치한 경우 토지·건물 등기가 지점 설치에 따른 부동산등기로 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "1995-11-24",
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": false,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "not_related",
+    "holding_note": "건물 소유권보존등기 1995. 11. 24., 토지 소유권이전등기 1996. 6. 14., 지점설치등기 1996. 1. 16. 원고는 부동산을 분양 목적으로 취득했고, 분양이 무산된 목욕장을 유지하려고 한시적으로 지점을 설치했으므로 취득과 지점 설치 사이에 관련성이 없다고 본 원심을 대법원이 지지하고 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "시행령 제102조 제2항의 '설립·설치·전입 이전에 취득하는 일체의 부동산등기'는 설립·설치·전입과 관련하여 그 이전에 취득하는 부동산의 등기를 뜻한다.",
+     "부동산 전부가 법인·지점 업무에 사용되거나 취득 당시 전부를 본점·지점으로 사용할 의사가 있어야 하는 것은 아니지만, 설립·설치·전입과 관련 없이 취득한 부동산을 나중에 본점·지점 등으로 사용하게 된 경우의 등기까지 포함하지는 않는다."
+    ]
+   }
+  ],
+  "quote": "법인 또는 지점 등이 그 설립·설치·전입과 관련 없이 취득한 부동산을 그 후에 법인의 본점 또는 지점 등으로 사용하게 된 경우의 부동산등기까지 포함하는 것은 아니다."
+ },
+ {
+  "case": "2000두7803",
+  "date": "2001-04-24",
+  "file": "대법원_2001-04-24_2000두7803.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것)",
+   "law_promulgation_no": "5615"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사회간접자본시설사업(노상주차장업) 부지를 임대해 제3자가 주차장을 운영하는 경우 등록세 중과 제외 업종 예외가 적용되는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "branch",
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": true,
+    "direct_use": false,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "not_direct_use",
+    "holding_note": "원고가 이 사건 임대 부분에 노상주차장을 설치한 뒤 소외인(1998. 9. 3. 이후에는 그가 설립한 회사)에게 임대해 운영하게 했으므로, 임대업에 사용한 것이지 노상주차장업에 직접 사용한 것이 아니라고 보았다. 중과 제외대상이라는 원고 주장을 배척한 원심을 지지하고 상고를 기각했다. excluded_industry는 노상주차장업이 제외 업종(사회간접자본시설사업)에 해당한다는 전제로 기재했다.",
+    "legal_rules": [
+     "제138조 제1항 단서에 의한 중과 예외를 적용받으려면 시행령 제101조 제1항 제8호와 같은 특별한 규정이 없는 한 부동산을 취득한 법인이 그 부동산에서 시행령 제101조 제1항 소정의 업종을 직접 영위해야 하고, 이를 임대하는 경우에는 적용받을 수 없다."
+    ]
+   }
+  ],
+  "quote": "같은 법 제138조 제1항 단서의 규정에 의한 중과세의 예외를 적용받기 위해서는 같은법시행령 제101조 제1항 제8호와 같은 특별한 규정이 없는 한 부동산을 취득한 법인이 그 부동산에서 같은법시행령 제101조 제1항 소정의 업종을 직접 영위하여야 하고, 이를 임대하는 경우에는 위 규정을 적용받을 수 없다."
+ },
+ {
+  "case": "2000두222",
+  "date": "2001-10-23",
+  "file": "대법원_2001-10-23_2000두222.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되어 1998. 12. 31. 법률 제5615호로 개정되기 전의 것)",
+   "law_promulgation_no": "5615"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과밀억제권역 안 은행 본점 건물 중 영업장과 그 부대시설 부분이 본점 사무소용 부동산으로서 취득세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "acquisition",
+    "in_metro": null,
+    "trigger": "head_office_build",
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": false,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "not_related",
+    "holding_note": "제112조 제3항은 인구유입과 산업집중을 유발하는 본점·주사무소의 신설·증설을 억제하려는 규정이므로, 본점 사무소에 함께 설치된 영업장소와 그 부대시설은 중과대상이 아니다. 건물 1, 2층 중 영업장과 탕비실·창고 등 부대시설 부분을 중과대상에서 뺀 원심을 지지하고 피고의 상고를 기각했다. 판결은 신축·증축이 아니라 '본점 사무소로 사용하는 부동산의 취득'으로 표현한다.",
+    "legal_rules": [
+     "과밀억제권역 안에서 본점·주사무소의 사무소로 사용하는 부동산과 부대시설용 부동산 취득을 중과하는 취지는 본점·주사무소의 신설·증설을 억제하려는 것이다.",
+     "백화점 매장이나 은행본점 영업장처럼 본점·주사무소의 사무소에 영업장소가 함께 설치된 경우, 그 영업장소와 부대시설 부분은 취득세 중과대상이 아니다."
+    ]
+   }
+  ],
+  "quote": "백화점 등 유통업체의 매장이나 은행본점의 영업장 등과 같이 본점 또는 주사무소의 사무소에 영업장소가 함께 설치되는 경우에 그 영업장소 및 부대시설 부분은 취득세 중과세 대상에 해당하지 않는다"
+ },
+ {
+  "case": "2001두3280",
+  "date": "2002-09-27",
+  "file": "대법원_2002-09-27_2001두3280.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1995. 12. 6. 법률 제4995호로 개정되기 전의 것)",
+   "law_promulgation_no": "4995"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근린생활시설을 취득해 대부분 임대한 법인이 도시형업종 공장(가발제조) 신·증설용 취득이라며 등록세 중과 제외를 주장할 수 있는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "other",
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": false,
+    "direct_use": false,
+    "justifiable_reason": false,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "excluded_industry",
+    "holding_note": "원고는 1995년 부동산을 취득한 후 대부분 임대했고, 이미 다른 곳에 가발공장을 가동 중이었다. 1997. 2.경부터 사무실·사택으로 일부 사용했고 공장 용도변경신청도 없었다. 그래서 도시형업종 공장 신·증설 목적의 취득으로 보기 어렵다는 원심을 지지했다. 1년 내 불사용·정당한 사유 부재에 관한 원심의 가정적 판단(시행령 제101조 제2항 적용)은 부적절하나 결론에 영향이 없다고 했다. 판결은 설립·설치·전입 등기와 공장 신·증설 등기를 함께 거론하여 계기는 'other'로 적었다.",
+    "legal_rules": [
+     "대도시 내 법인·지점 등의 설립·설치·전입 이전 취득 부동산등기, 그 이후 5년 이내 취득 부동산등기, 공장 신·증설에 따른 부동산등기는 등록세 중과대상이다.",
+     "도시형업종 공장 신·증설을 위한 취득은 중과대상에서 제외되나, 그러려면 등기 당시 현실적으로 공장으로 사용하지 않더라도 도시형업종 공장 신·증설을 위한 목적으로 취득했음은 인정되어야 한다.",
+     "시행령 제101조 제2항은 법 제138조 제1항 단서에 의한 중과대상 제외에 적용되는 규정이고, 시행령 제102조 제3항·시행규칙 제55조·제47조 제1항에 의한 도시형업종 공장 제외에는 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "이러한 사유로 등록세 중과대상에서 제외되기 위해서는 등기 당시 현실적으로 그 부동산을 도시형업종 공장의 건축물 및 부속토지로 사용하고 있지는 아니하더라도 도시형업종 공장의 신설 또는 증설을 위한 목적으로 취득하였음은 인정되어야 한다."
+ },
+ {
+  "case": "2001두2720",
+  "date": "2003-06-10",
+  "file": "대법원_2003-06-10_2001두2720.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것)",
+   "law_promulgation_no": "5615"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지 수탁자가 신탁계약에 따라 건물을 신축하고 자기 명의로 보존등기하면서 신탁등기를 병행한 경우 등록세 비과세(제128조 제1호 가목) 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "위탁자에서 수탁자로 재산권이 이전되는 경우의 등기만 비과세대상이다. 수탁자가 신축 건물을 자기 명의로 보존등기하며 신탁등기를 병행한 것은 비과세대상이 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "제128조 제1호 (가)목은 위탁자로부터 수탁자에게 재산권이 이전됨으로써 재산권 취득이 일어나는 경우의 등기만 비과세대상으로 하고, 수탁자가 신탁 토지에 건물을 신축해 자기 명의로 보존등기하며 신탁등기를 병행한 데 지나지 않는 경우는 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "부동산신탁회사(수탁자) 명의 등기의 대도시 등록세 중과 해당 여부를 수탁자 기준으로 판단하는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "other",
+    "holding_note": "등록세는 등기라는 단순한 사실에 부과하는 조세여서 실질적 권리귀속과 무관하며, 이는 제138조 제1항 제3호 중과에도 같다. 따라서 수탁자 명의 등기의 중과 해당 여부는 수탁자를 기준으로 판단한다는 원심을 지지했다. 판결문에 원고의 설립·설치·전입 시점 등 개별 요건 사실은 적혀 있지 않다.",
+    "legal_rules": [
+     "등록세는 등기·등록이라는 단순한 사실을 과세대상으로 하므로 등기의 유·무효나 실질적 권리귀속과 관계없고, 이는 제138조 제1항 제3호 중과에도 마찬가지다.",
+     "신탁계약에 따라 수탁자인 부동산신탁회사 명의로 등기된 경우 제138조 제1항 제3호 중과 해당 여부는 수탁자를 기준으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "신탁법상의 신탁계약에 의하여 수탁자인 부동산신탁회사 명의로 등기가 경료된 경우에 그 등기가 구 지방세법 제138조 제1항 제3호 소정의 중과세 대상에 해당하는지 여부를 판단함에 있어서는 수탁자를 기준으로 하여야 할 것이다."
+ },
+ {
+  "case": "2001두10974",
+  "date": "2003-08-19",
+  "file": "대법원_2003-08-19_2001두10974.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2000. 12. 29. 법률 제6312호로 개정되기 전의 것)",
+   "law_promulgation_no": "6312"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고양시에서 서울로 본점을 이전(대도시 내 전입 간주)한 법인이 5년 내 고양시 소재 부동산을 취득한 경우 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2000-06-09",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": false,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "not_related",
+    "holding_note": "원고는 1991. 1. 29. 서울에서 설립되어 1998. 11. 3. 고양시로, 1999. 10. 2. 서울로 본점을 이전했고, 2000. 6. 9.경 고양시 부동산을 취득했다. 서울 이외 과밀억제권역에서 서울로의 이전은 전입으로 간주되지만, 중과대상 등기는 새로 전입한 서울에 있는 부동산에 한정된다. 그래서 고양시 부동산에도 중과된다고 본 원심을 파기했다. in_metro는 고양시가 과밀억제권역에 속한다는 판시에 따른 것이다.",
+    "legal_rules": [
+     "과밀억제권역에 속하는 도시들은 하나의 대도시에 포함되어 그 사이의 본점 이전은 원칙적으로 대도시 내로의 전입이 아니지만, 서울 이외의 과밀억제권역에서 서울로의 이전은 시행령 제102조 제2항에 의해 대도시 내로의 전입으로 간주된다.",
+     "그 경우에도 시행령 제102조 제4항에 따라 취득 부동산이 새로 전입한 대도시인 서울특별시 안에 있는 경우에 한하여 등록세 중과대상이 된다."
+    ]
+   }
+  ],
+  "quote": "서울특별시 이외의 과밀억제권역에서 서울특별시로 전입한 법인의 전입 이후의 부동산등기가 등록세 중과 대상이 되는 경우에도 … 그 취득하는 부동산이 새로 전입하는 당해 대도시인 서울특별시 내에 소재하고 있는 경우에 한하여 그 부동산등기가 등록세 중과세 대상이 된다고 보는 것이 법령의 취지에 부합하는 타당한 해석이다."
+ },
+ {
+  "case": "2003두6566",
+  "date": "2004-09-03",
+  "file": "대법원_2004-09-03_2003두6566.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것)",
+   "law_promulgation_no": "5615"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "피합병회사의 대도시 내 지점(주유소)을 소속만 바꿔 유지한 것이 지점 설치에 해당하여 그 후 5년 내 취득한 인접 부동산 등기가 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "1996-03-07",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": false,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "소외 3 회사의 직영 주유소(1988. 8. 1.부터 영업)는 1994. 10. 31. 흡수합병으로 소외 4 회사의 것이 되었고, 1994. 11. 1.부터 소외 4 회사의 지점으로 영업했다. 그 후 1996. 3. 7.과 1998. 3. 27.에 인접 대도시 내 부동산을 합병과 무관하게 취득·등기했다. 기존 지점을 소속만 바꿔 유지·존속한 것도 지점 설치에 해당하고, 그 후 5년 내 등기이므로 제3호 후단 중과대상이라는 원심을 지지했다. 계약이전결정에 관한 89누466 판결은 사안이 달라 원용할 수 없다고 했다. related_to_trigger는 후단(설치 이후 등기) 사안이라 따로 판단되지 않아 null로 두었다.",
+    "legal_rules": [
+     "종전 회사를 흡수합병하면서 그 지점을 소속만 합병회사 지점으로 바꾸어 유지·존속한 것도 제138조 제1항 제3호 후단의 대도시 내 지점 설치에 해당하며, 그 이후 5년 이내의 부동산 취득등기는 등록세 중과대상이다."
+    ]
+   }
+  ],
+  "quote": "종전의 회사를 흡수합병하면서 그 지점을 소속만 합병회사의 지점으로 바꾸어 유지·존속한 것이 구 지방세법 제138조 제1항 제3호 후단에서 규정하는 대도시 내에서의 지점 설치에 해당하여 그 이후 5년 이내에 한 부동산 취득등기가 등록세 중과대상이 된다고 한 사례."
+ },
+ {
+  "case": "2003두7293",
+  "date": "2004-09-24",
+  "file": "대법원_2004-09-24_2003두7293.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2001. 12. 29. 법률 제6549호로 개정되기 전의 것)",
+   "law_promulgation_no": "6549"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "서울로 본점을 전입한 지 5년이 안 된 존속법인이 서울에서 5년 이상 된 법인을 흡수합병한 뒤 본점사옥용 부동산을 취득한 경우 피합병법인 자산비율 부분도 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2001-02-20",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": true,
+    "holding": "not_heavy",
+    "holding_reason": "merger",
+    "holding_note": "원고는 2000. 3. 25. 광주에서 서울로 본점을 이전하고 2000. 5. 1. 소외 회사(1973. 5.경 서울에서 설립)를 흡수합병했다. 이어 본점사옥용 부동산을 취득해 2001. 2. 20. 이전등기했다. 피합병법인의 자산비율(합병 당시 자산평가액 기준) 부분은 새 인구유입·경제력 집중을 유발하지 않으므로 중과할 수 없다는 원심을 지지하고 피고의 상고를 기각했다. 원심은 2001. 12. 31. 개정 시행령 제102조 제7항을 직접 적용한 것이 아니라 개정 전 규정의 해석으로 같은 결론에 이르렀다. 나머지(존속법인 자산비율) 부분의 중과는 다툼 대상이 아니었다.",
+    "legal_rules": [
+     "합병 후 존속법인이 서울로 본점을 전입한 후 5년 이내에 부동산 취득등기를 하였더라도, 서울에서 설립된 후 5년이 훨씬 경과한 피합병법인의 자산비율에 해당하는 부분에는 등록세를 중과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "합병 후 존속법인이 서울로 본점을 전입한 후 5년 이내에 부동산의 취득등기를 하게 되었다고 하더라도 이미 서울에서 설립된 후 5년이 훨씬 경과한 피합병법인의 자산비율에 해당하는 부분에 대해서는 등록세를 중과할 수 없다고 보는 것이 타당하고"
+ },
+ {
+  "case": "2004두7634",
+  "date": "2005-08-19",
+  "file": "대법원_2005-08-19_2004두7634.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것)",
+   "law_promulgation_no": "5615"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "지점 신설예정지로 취득한 토지 등기에 대한 중과 등록세 부과제척기간 기산점(지점이 사실상 설치된 날의 의미)",
+    "kind": "other",
+    "event_date": "1995-09-05",
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 은행은 1991. 12. 27. 고양지점 신설예정지로 토지를 매수해 1995. 9. 5. 이전등기했고, 1995. 11. 27. 임차건물에 고양지점을 설치했다. 설치일부터 30일이 지난 다음날인 1995. 12. 28.부터 5년이 지난 2001. 6. 11.의 부과처분은 제척기간 도과로 위법하다는 원심을 지지했다. '사실상 설치된 날'을 지점이 토지를 업무에 사용한 날(1997. 7. 28.)로 보아야 한다는 피고 주장은 배척했다.",
+    "legal_rules": [
+     "'당해 사무소 또는 사업장이 사실상 설치된 날'을 지점 등이 그 부동산의 전부 또는 일부를 업무에 사용한 날로 해석할 근거가 없다.",
+     "부동산의 전부 또는 일부가 법인 또는 지점 등의 업무에 직접 사용되어야만 그때부터 등록세를 중과할 수 있는 것은 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "기존 지점을 이전하는 형식을 취했으나 실질적으로 새 영업소(고양지점)를 개설한 것이 지점 설치인지, 설치 후 5년 내 취득 건물 중 일부만 지점용인 경우 등기 전체가 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고는 1990. 3. 2. 일산지점을 신설했고, 1995. 11. 27. 일산지점의 설비 일부를 옮겨 상호·소재지 변경 형식으로 고양지점을 개설했다. 이는 내인가 설치기한과 영업소 정수 제한을 피하려는 것이었고, 법인등기부에는 고양지점 신설로 등기했으며, 일산지점은 출장소로 축소되었다가 1996. 8. 7. 지점으로 재승격했다. 따라서 실질적으로 새 지점 설치라는 원심을 지지했다. 지점 설치 후 5년 내 취득한 부동산은 일부만 지점용이어도 등기 전체가 중과대상이라고 했다. 건물 등기일은 판결문에 없다. in_metro와 within_5y는 판시사항의 '대도시 내 지점 설치 이후 5년 이내 취득' 표현에 따른 것이다.",
+    "legal_rules": [
+     "형식적으로는 기존 지점을 이전하는 형식이라도 실질적으로 새로운 영업소를 설치한 것은 제138조 제1항 제3호의 '지점의 설치'에 해당한다.",
+     "시행규칙 제55조의2의 '지점 등'(등록된 사업장)은 반드시 지점을 설치하면서 신규로 등록한 사업장에 한정되지 않는다.",
+     "대도시 내 지점 설치 이후 5년 이내에 취득하는 업무용·비업무용, 사업용·비사업용을 불문한 일체의 부동산등기가 중과대상이므로, 일부만 지점이 사용하더라도 전체 등기를 중과할 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "통상세율 등록세 고지서를 받은 것이 중과하지 않겠다는 공적 견해표명으로서 가산세 부과가 신뢰보호원칙에 반하는지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "담당공무원에게서 통상세율 등록세 고지서를 받은 것만으로는 공적 견해표명으로 볼 수 없어, 가산세 부과처분이 신뢰보호원칙에 반하지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "과세관청 행위에 신뢰보호원칙이 적용되려면 공적 견해표명, 납세자의 무귀책 신뢰, 그에 따른 행위, 견해표명에 반하는 처분으로 인한 이익침해가 있어야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005두166",
+  "date": "2005-12-08",
+  "file": "대법원_2005-12-08_2005두166.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것)",
+   "law_promulgation_no": "5615"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "일반도시가스사업(가스공급시설 운영)이 등록세 중과 제외 업종인 사회간접자본시설사업에 해당하여 경기지점 사무실로 직접 사용하는 토지·건물 부분이 중과에서 빠지는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "branch",
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": true,
+    "direct_use": true,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "excluded_industry",
+    "holding_note": "시행령 제101조 제1항 제3호의 사회간접자본시설사업에는 가스공급시설의 신설·증설·개량뿐 아니라 운영에 관한 사업도 포함된다. 원고의 일반도시가스사업은 이에 해당하고, 원고가 토지·건물 중 직접 사용분을 경기지점 사무실(도시가스사업용)로 쓰고 있으므로 그 부분에 중과 면제규정이 적용된다는 원심을 지지하고 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "구 지방세법 시행령 제101조 제1항 제3호의 '사회간접자본시설사업'에는 가스공급시설의 신설·증설 또는 개량에 관한 사업뿐 아니라 그 운영에 관한 사업도 포함된다."
+    ]
+   }
+  ],
+  "quote": "여기서 말하는 사회간접자본시설사업에는 사회간접자본시설인 가스공급시설의 신설·증설 또는 개량에 관한 사업뿐만 아니라 그 운영에 관한 사업도 포함된다고 보아야 한다."
+ },
+ {
+  "case": "2003두7620",
+  "date": "2006-04-27",
+  "file": "대법원_2006-04-27_2003두7620.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것)",
+   "law_promulgation_no": "5615"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "본점과 일산지점 모두에 관계되어 취득한 토지의 등기 중 일산지점(설치 후 5년 이내)과 관계되는 부분이 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "1996-08-10",
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": null,
+    "within_5y": true,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "토지 등기는 1996. 8. 10. 이루어졌다. 일산지점 기준으로는 지점 설치 이후 5년 이내 취득이므로 중과대상이고, 토지가 본점과 일산지점 모두에 관계되어 취득되었으므로 일산지점이 관계되는 부분만 중과대상이라는 원심을 지지했다. 판결문에 지점 설치일은 적혀 있지 않다.",
+    "legal_rules": [
+     "시행령 제102조 제2항의 '일체의 부동산등기'는 당해 법인(본점) 또는 당해 지점 등과 관계되어 설립·설치·전입 이후 5년 이내에 취득하는 부동산등기를 의미하므로, 부동산 전부가 당해 본점·지점에 사용되어야 하는 것은 아니지만 다른 지점 등과 관계되어 취득한 부동산의 등기까지 포함하지는 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 토지의 등기 중 본점(법인 설립 후 5년 경과)과 관계되는 부분이 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "1996-08-10",
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": null,
+    "within_5y": false,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "after_5y",
+    "holding_note": "원고 법인(본점) 기준으로는 설립 이후 5년이 지나 취득한 부동산등기이므로 중과대상에서 제외된다고 본 원심을 지지했다. 일산지점 기준의 5년 이내 요건을 다른 관계 부분에까지 넓혀 중과해야 한다는 피고의 상고를 배척했다. 법인 설립일은 판결문에 없다.",
+    "legal_rules": [
+     "다른 지점 등과 관계되어 취득한 부동산의 등기는 해당 지점 설치 후 5년 이내라는 이유로 중과대상에 포함되지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "설립·설치·전입 이후 부동산등기에 적용할 중과세율의 기준 시점",
+    "kind": "other",
+    "event_date": "1996-08-10",
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "후단 등기는 등기 시에 중과 요건이 충족되어 납세의무가 성립하므로, 등기일인 1996. 8. 10. 당시 시행되던 표준세율의 5배를 적용한 원심을 지지했다. 소급과세금지 위반 주장도 배척했다.",
+    "legal_rules": [
+     "제138조 제1항 제3호 후단의 설립·설치·전입 이후 부동산등기는 등기 시에 중과 요건이 충족되어 납세의무가 성립하므로, 중과세율도 납세의무 성립 당시 시행 중인 법령에 의한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "세무공무원 설명을 근거로 한 신뢰보호, 가산세 정당한 사유, 가산세 조항의 위헌 여부",
+    "kind": "other",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "세무공무원의 공적 견해표명이 인정되지 않고 원고에게 귀책사유가 없다고 볼 수 없어 신뢰보호원칙 위반이 아니라고 했다. 공무원 설명을 믿었더라도 가산세를 면할 정당한 사유가 아니며, 제151조 중 제150조의2 제1항 부분은 위헌이 아니라고 했다.",
+    "legal_rules": [
+     "가산세는 의무 해태를 탓할 수 없는 정당한 사유가 있으면 부과할 수 없다.",
+     "구 지방세법 제151조 중 제150조의2 제1항에 관한 부분은 과잉금지원칙·평등원칙에 반하지 않는다."
+    ]
+   }
+  ],
+  "quote": "여기서 등록세 중과대상이 되는 ‘일체의 부동산등기’라 함은 당해 법인(본점) 또는 당해 지점 등과 관계되어 그 설립·설치·전입 이후 5년 이내에 취득하는 일체의 부동산등기를 의미하는 것이므로, 그 부동산의 전부가 당해 법인(본점) 또는 당해 지점 등에 사용되어야 하는 것은 아니라 하더라도 다른 지점 등과 관계되어 취득한 부동산의 등기까지 포함하는 것은 아니다."
+ },
+ {
+  "case": "2006두2503",
+  "date": "2006-06-15",
+  "file": "대법원_2006-06-15_2006두2503.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2005. 1. 5. 법률 제7332호로 개정되기 전의 것)",
+   "law_promulgation_no": "7332"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인등기부상 출자방법이 '없음'인 비영리법인이 중과 제외대상인 정부출자법인(시행령 제101조 제1항 제10호)에 해당하는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": true,
+    "excluded_industry": false,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "excluded_industry",
+    "holding_note": "정부출자법인은 국가·지방자치단체가 납입자본금의 20% 이상을 직접 출자한 법인에 한한다. 출자는 회사설립·주식인수를 위한 자본 납입인데 원고의 법인등기부에는 출자방법이 '없음'이므로 정부출자법인이 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "시행령 제101조 제1항 제10호의 정부출자법인은 국가 또는 지방자치단체가 납입자본금의 100분의 20 이상을 직접 출자한 법인에 한하고, 출자란 회사설립 또는 주식인수를 위해 주주가 자본을 납입하는 것을 말한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "학술연구·기술진흥단체 등의 설립목적사업(시행령 제101조 제1항 제31호) 중과 제외를 건물 1~8층을 금융기관 등에 임대한 부분에도 적용할 수 있는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": false,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "not_direct_use",
+    "holding_note": "중과 예외를 받으려면 해당 단체가 부동산에서 설립목적 사업을 직접 영위해야 하고 임대하면 적용되지 않는다(2000두7803 인용). 건물 1~8층 임대는 목적사업이 아니고, 정관에 부동산임대를 목적사업으로 둔 것은 내부 규약에 불과하다는 원심을 지지했다. 원고가 제31호 단체에 해당하는지는 따로 판단하지 않았다.",
+    "legal_rules": [
+     "제138조 제1항 단서의 중과 예외를 적용받으려면 부동산을 취득한 시행령 제101조 제1항 제31호 소정 단체가 그 부동산에서 설립목적을 위해 수행하는 사업을 직접 영위해야 하고, 임대하는 경우에는 적용받을 수 없다.",
+     "정관에 목적사업 수행·운영자금 마련을 위한 부동산임대를 사업목적으로 정했더라도 이는 내부 규약에 불과하여 부동산임대업을 설립목적 사업으로 볼 근거가 되지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "등기부상 본점은 용인에 둔 채 직원 대부분과 대외 부서가 대도시 건물에서 근무하는 경우 실질적 본점 전입으로 보아 그 건물 등기를 중과할 수 있는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "직원 240명 중 21명만 등기부상 본점 소재지 용인에서 근무하고(총무부만 있음), 219명과 대외활동 관련 부서는 이 사건 건물에 있으므로 이 건물로 실질적 본점 전입이 이루어졌다는 원심을 지지했다. 중과 대상 등기에는 전입등기가 없어도 실질적으로 대도시 외에서 대도시 내로 본점을 전입한 법인이 그 전입과 관련해 취득한 부동산등기도 포함된다고 했다. in_metro는 판시사항의 '대도시 건물' 표현에 따른 것이다.",
+    "legal_rules": [
+     "대도시 중과의 입법취지는 대도시 인구팽창 억제, 환경 순화보존, 지역 간 균형발전이다.",
+     "등록세 중과대상인 대도시 내로의 본점 전입에 따른 부동산등기에는 본점 전입등기가 없더라도 실질적으로 대도시 외에서 대도시 내로 본점을 전입한 법인이 그 전입과 관련하여 취득한 부동산등기도 포함된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005두4205",
+  "date": "2006-09-08",
+  "file": "대법원_2006-09-08_2005두4205.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2002. 12. 30. 법률 제6852호로 개정되기 전의 것)",
+   "law_promulgation_no": "6852"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득 후 전 소유자에게 임대한 부동산의 등기가 그 뒤 다른 건물로 한 본점 전입에 따른 부동산등기로서 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": false,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "not_related",
+    "holding_note": "원고는 영등포구 부동산을 취득해 이전등기를 마친 뒤 전 소유자(하이마트)에게 임대했고, 그 뒤 본점은 이 부동산이 아닌 마포구 건물로 전입했다. 이 부동산 하나를 사업장소재지로 부동산임대업 사업자등록을 한 사실만으로는 본점 전입과의 관련성을 인정하기 어렵다는 원심을 지지하고 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "시행령 제102조 제2항의 설립·설치·전입 이전 취득 '일체의 부동산등기'는 그 설립·설치·전입과 관련하여 그 이전에 취득하는 부동산의 등기를 뜻하므로, 전부가 업무에 사용될 필요는 없으나 아무런 관련 없이 취득한 부동산의 등기는 포함되지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005두6546",
+  "date": "2006-12-22",
+  "file": "대법원_2006-12-22_2005두6546.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2002. 12. 30. 법률 제6842호로 개정되기 전의 것)",
+   "law_promulgation_no": "6842"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사업자등록을 마쳤다고 볼 증거가 없는 서울지점이 '지점의 설치 이후의 부동산등기'의 지점에 해당하는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "branch",
+    "trigger_recognized": false,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "no_trigger",
+    "holding_note": "원고는 1999. 1. 5. 서울지점을 개설한 후 이 사건 건물·대지를 취득했다. 서울지점이 사업자등록을 마쳤다는 증거가 없으므로 중과 요건인 지점이 아니고, 따라서 건물·대지 등기는 중과대상이 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "'지점의 설치 이후의 부동산등기'의 지점은 실질적 요건으로 인적·물적 설비를 갖추고 계속하여 사무 또는 사업이 행해지는 장소이고, 형식적 요건으로 법인세법·부가가치세법·소득세법에 따른 사업자등록을 마친 사업장이어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "서울지점 설치일(1999. 1. 5.)에 본점이 실질적으로 서울지점 소재지로 전입된 것으로 볼 수 있는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "relocation",
+    "trigger_recognized": false,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "no_trigger",
+    "holding_note": "원고는 서울지점 설치 후에도 2003. 3. 7.까지 부천 본점을 임차하고 2002. 9.분까지 임대료를 냈으며, 그곳을 사업장으로 각종 세금을 납부했다. 서울지점 면적이 더 넓고 업무 상당 부분이 그곳에서 수행되었을 것이라는 사정만으로는 1999. 1. 5. 본점 전입을 단정할 수 없다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "임대용 건물과 주택건축 부지로 취득한 대지의 등기가 그 후 여의도 건물로 한 본점 전입에 따른 부동산등기인지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": false,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "not_related",
+    "holding_note": "원고는 양천구 신정동 건물을 임대용으로, 목동 대지를 주택건축 부지로 취득했고, 그 후 본점은 이들이 아닌 여의도 건물로 전입했다. 따라서 등기와 본점 전입 사이에 관련성이 없다는 원심을 지지하고 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "설립·설치·전입 이전 취득 '일체의 부동산등기'는 그와 관련하여 취득한 부동산의 등기를 뜻하고, 아무런 관련 없이 취득한 부동산의 등기는 포함되지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005두13162",
+  "date": "2007-08-23",
+  "file": "대법원_2007-08-23_2005두13162.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2001. 12. 29. 법률 제6549호로 개정되기 전의 것)",
+   "law_promulgation_no": "6549"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대도시 내 설립 후 5년 이내 법인이 계약이전결정에 따라 부실금융기관의 본점 소재지로 본점을 옮기며 그 토지·건물을 취득한 등기가 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2001-03-30",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": false,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "하나로종금은 2000. 11. 3. 대도시 내인 서울 중구에서 설립되었다. 계약이전결정을 이행하려고 중앙종금 본점 소재지(강남구 역삼동)로 본점을 옮기고 2001. 3. 30. 그 부동산을 이전등기했다. 원심은 기존 본점 사무실을 소속만 바꿔 유지한 것이라 중과대상이 아니라고 보았다. 대법원은 설립 후 5년 이내 취득이면 기존 본점 이전 여부와 무관하게 중과요건에 해당한다고 했다. 계약이전 사정은 조세특례제한법상 등록세 면제 사유일 뿐 중과 배제 사유가 아니고, 입법목적 배치 여부로 적용을 달리할 수 없으며, 2003두7293은 사안이 다르다고 보아 원심을 파기했다.",
+    "legal_rules": [
+     "등록세 중과규정은 법령의 요건사실이 충족되면 일률적으로 적용해야 하고, 구체적 사안에서 입법목적과의 배치 여부를 따져 적용 여부를 결정할 수 없다.",
+     "대도시 내 법인 설립 후 5년 이내에 취득하는 부동산의 등기는 종전부터 존재하던 본점을 그 부동산으로 이전하는지 여부를 불문하고 중과요건에 해당한다.",
+     "계약이전결정을 이행하기 위한 취득은 구 조세특례제한법 제119조 제1항 제12호에 의해 등록세가 면제될 뿐 중과규정 적용까지 배제되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "일단 법령에 정한 요건사실이 충족되면 일률적으로 그 법령을 적용하여야 하는 것이 원칙이고, 구체적인 사안에서 그 입법목적과의 배치 여부를 따져 그 적용 여부를 결정할 수는 없다."
+ },
+ {
+  "case": "2005두13469",
+  "date": "2007-08-24",
+  "file": "대법원_2007-08-24_2005두13469.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2001. 12. 29. 법률 제6549호로 개정되기 전의 것)",
+   "law_promulgation_no": "6549"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부동산투자회사로부터 관리용역을 위탁받은 별도 법인의 사업장이 실질적으로 투자회사의 지점으로서 그 부동산 등기가 지점 설치에 따른 등기로 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2001-08-07",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고는 2001. 8. 7. 부동산을 취득·등기하고 같은 달 29. 그 소재지로 원고지점 명의 사업자등록을 마쳤다. 관리회사 삼일개발은 독립 법인이지만 원고의 지휘·감독 아래 세금계산서 발행, 통장·인감 관리, 임대차계약 대리 등 실질적으로 원고 지점의 업무를 처리했다. 그래서 그 사업장을 원고 지점으로 보고 대도시 내 지점설치에 따른 등기로 중과한 처분이 적법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "중과 요건인 지점 또는 분사무소는 법인세법·부가가치세법·소득세법에 의해 등록된 사업장으로서 명칭 여하를 불문하고 인적·물적 설비를 갖추고 계속하여 당해 법인의 사무 또는 사업이 행해지는 장소를 말한다.",
+     "인적설비란 당해 법인의 지휘·감독하에 인원이 상주하는 것을 뜻할 뿐이고, 그 고용형식이 반드시 당해 법인에 직속하는 형태일 필요는 없다."
+    ]
+   }
+  ],
+  "quote": "여기서 말하는 인적설비란 당해 법인의 지휘·감독하에 인원이 상주하는 것을 뜻할 뿐이고 그 고용형식이 반드시 당해 법인에 직속하는 형태를 취할 것을 요구하는 것은 아니다."
+ },
+ {
+  "case": "2007두26629",
+  "date": "2009-04-09",
+  "file": "대법원_2009-04-09_2007두26629.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2001. 12. 29. 법률 제6549호로 개정되기 전의 것)",
+   "law_promulgation_no": "6549"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "설립 직후 폐업해 사업실적 없던 법인의 주식 전부를 인수해 상호·임원·정관·목적사업을 바꾼 뒤 취득한 부동산의 등기를 '법인의 설립' 후 5년 이내 등기로 보아 중과할 수 있는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "establishment",
+    "trigger_recognized": false,
+    "dormant_company": true,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "no_trigger",
+    "holding_note": "원고는 1996. 1. 9. 설립 직후 폐업해 약 5년간 영업실적이 없었다. 2001. 6. 4. 사업자등록과 목적사업 추가·증자가 있었고, 2001. 6. 15. 주식 전부가 소외 회사에 양도되어 상호·임원이 교체되고 정관이 새로 작성되었으며, 그 직후 증자와 부동산 취득이 이어졌다. 원심은 2001. 6. 15.에 실질적 설립이 있었다고 보아 중과처분을 적법하다고 했다. 대법원은 '법인의 설립'은 설립등기에 의한 설립만을 뜻한다고 보고, 개별 부인규정 없이 이를 설립으로 보는 것은 허용되지 않는 확장·유추해석이라며 원심을 파기했다. 부동산 취득일은 판결문에 없어 within_5y는 null로 두었다.",
+    "legal_rules": [
+     "구 지방세법이 별도 정의 규정을 두지 않은 이상 제138조 제1항 제1호·제3호의 '법인의 설립'은 '설립등기에 의한 설립'을 뜻한다.",
+     "설립등기 후 폐업해 사업실적 없는 법인의 주식 전부를 제3자가 매수한 다음 임원·자본·상호·목적사업 등을 변경한 것은 '법인의 설립'이 아니다.",
+     "그 행위가 중과 회피 목적이어도, 그 효력을 부인하는 개별적·구체적 법률 규정이 없는 이상 '법인의 설립'으로 보아 중과하는 것은 허용되지 않는 확장·유추해석이다.",
+     "실질과세원칙에 따라 조세회피행위의 효력을 부인하려면 법률에 개별적이고 구체적인 부인규정이 있어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 휴면법인 인수 후의 증자등기(제138조 제1항 제1호, 설립 후 5년 내 자본증가 등기) 중과 여부",
+    "kind": "other",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "establishment",
+    "trigger_recognized": false,
+    "dormant_company": true,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "no_trigger",
+    "holding_note": "부동산등기와 같은 이유로, 2001. 6. 15. 실질적 설립이 있었음을 전제로 증자등기를 중과대상으로 본 원심을 파기했다. 부동산이 아닌 자본증가 등기 중과라 kind는 'other'로 분류했다.",
+    "legal_rules": [
+     "제138조 제1항 제1호의 '법인의 설립'도 설립등기에 의한 설립을 뜻한다."
+    ]
+   }
+  ],
+  "quote": "설립등기를 마친 후 폐업을 하여 사업실적이 없는 상태인 법인의 주식 전부를 제3자가 매수한 다음 법인의 임원, 자본, 상호, 목적사업 등을 변경하였다 하여 이를 위 조항이 규정하는 ‘법인의 설립’에 해당한다고 볼 수는 없고"
+ },
+ {
+  "case": "2008두4534",
+  "date": "2009-04-23",
+  "file": "대법원_2009-04-23_2008두4534.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2006. 12. 30. 법률 제8147호로 개정되기 전의 것)",
+   "law_promulgation_no": "8147"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "해산간주 후 회사계속등기를 한, 사업실적 없는 휴면법인의 주식 전부를 인수해 상호·본점·목적사업·임원을 바꾼 것을 '법인의 설립'으로 보아 부동산 등기를 중과할 수 있는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "establishment",
+    "trigger_recognized": false,
+    "dormant_company": true,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "no_trigger",
+    "holding_note": "원고는 2000. 9. 20. 설립등기, 2005. 12. 26. 휴면회사로 해산간주, 2006. 6. 26. 회사계속등기를 했고, 설립 이래 지방세 과세사실이 없었다. 소외 1 등이 중과를 면할 목적으로 2006. 7. 10. 원고 주식 전부를 인수해 상호·본점 소재지·목적사업·임원을 전부 바꾸었다. 그래도 새 법인이 설립된 것이 아니라며 처분을 위법하다고 한 원심을 지지하고(2007두26629 인용) 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "제138조 제1항 제1호·제3호의 '법인의 설립'은 '설립등기에 의한 설립'을 뜻한다.",
+     "휴면법인 주식 전부를 인수해 임원·자본·상호·목적사업 등을 변경한 것은 '법인의 설립'이 아니며, 중과 회피 목적이어도 개별 부인규정 없이 중과하는 것은 허용되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법인격부인 또는 반사회질서 법률행위를 이유로 한 피고의 중과 주장",
+    "kind": "other",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": true,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "주식 인수와 변경사실만으로 종전 법인과 다른 원고 법인의 설립이 인정되지 않는 이상, 별도 법인인 원고가 부동산 매매의 실질적 당사자임을 전제로 한 피고의 법인격부인·반사회질서 법률행위 주장을 배척한 원심도 정당하다고 했다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2008두14067",
+  "date": "2009-05-14",
+  "file": "대법원_2009-05-14_2008두14067.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것)",
+   "law_promulgation_no": "7843"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "약 7년간 영업실적 없던 폐업 법인을 인수해 사업자등록·목적사업·상호·임원을 바꾼 뒤 취득한 부동산 등기를 '법인의 설립' 후 5년 이내 등기로 보아 중과할 수 있는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "establishment",
+    "trigger_recognized": false,
+    "dormant_company": true,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "no_trigger",
+    "holding_note": "○○상사는 1996. 9. 20. 폐업해 약 7년간 영업실적이 없었고, 소외인이 인수해 신규 사업자등록을 하고 목적사업·상호·임원진을 모두 바꾼 뒤 부동산을 취득했다. 원심은 2002. 8. 26. 실질적 설립이 있었다고 보아 그로부터 5년 이내 부동산등기 중과처분을 적법하다고 했다. 대법원은 제138조 제1항 제3호의 법인 설립은 상법과 같이 설립등기에 의한 설립으로 해석해야 하고, 중과 회피 목적이어도 개별 규정 없이 달리 볼 수 없다며 원심을 파기했다.",
+    "legal_rules": [
+     "지방세법에 법인 설립의 별도 정의규정이 없는 이상 제138조 제1항 제3호의 법인 설립은 상법과 동일하게(설립등기로 성립) 해석해야 한다.",
+     "설립등기 후 폐업해 사업실적 없는 법인의 주식 전부를 제3자가 매수해 임원·자본·상호·목적사업 등을 변경한 경우는 법인의 설립이 아니며, 중과 회피 목적이어도 개별적·구체적 법률규정이 없는 이상 달리 볼 수 없다.",
+     "조세회피행위를 실질과세원칙으로 부인하려면 법률에 개별적이고 구체적인 부인규정이 있어야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2008두15091",
+  "date": "2011-04-28",
+  "file": "대법원_2011-04-28_2008두15091.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것)",
+   "law_promulgation_no": "7843"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대도시 내로 본점을 전입한 법인이 임대차보증금 회수불능 손해를 전매차익으로 만회하려고 경매로 낙찰받은 건물의 이전등기가 중과 제외대상인 '채권을 보전하거나 행사할 목적으로 하는 등기'인지",
+    "kind": "metro_heavy",
+    "event_date": "2005-06-30",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고는 2004. 7. 6. 본점을 대도시 내인 서울 마포구로 옮겼다. 같은 대도시 내인 의정부시 건물의 임대차보증금 등 채권 30억 원을 회수할 수 없게 되자 전매차익으로 손해를 만회하려고 임의경매에서 이 건물을 낙찰받아 2005. 6. 30. 이전등기했다. 채권보전·행사 목적 등기는 채권 담보 취득, 변제받는 방법, 담보권 실행 과정의 등기를 말하는데 이 등기는 전매차익 목적이라 이에 해당하지 않는다며 중과처분을 정당하다고 본 원심을 지지했다. 채권보전 등기 제외는 업종 제외가 아니어서 excluded_industry는 null로 두었다.",
+    "legal_rules": [
+     "시행령 제102조 제2항 괄호의 중과 제외대상인 '채권을 보전하거나 행사할 목적으로 하는 등기'는 법인이 채권의 담보를 취득하기 위한 등기, 채권을 변제받는 방법의 일환으로 하는 등기, 채권의 담보권을 실행하는 과정의 등기 등을 말한다(원심 전제를 수긍).",
+     "전매차익으로 채권 회수불능 손해를 만회하려는 목적의 경락 소유권이전등기는 이에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "일반세율 등록세 신고를 접수하고 납부고지서를 발행한 것이 중과하지 않겠다는 공적 견해표명으로 신뢰보호원칙 위반인지",
+    "kind": "other",
+    "event_date": "2005-06-30",
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고 직원이 일반세율 신고를 접수하고 납부고지서를 발행한 것만으로는 공적 견해표명이 아니어서 신뢰보호원칙에 반하지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "조세법률관계에서 신뢰보호원칙이 적용되려면 과세관청이 납세자에게 신뢰의 대상이 되는 공적인 견해표명을 하는 것이 전제되어야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2008두18496",
+  "date": "2011-06-10",
+  "file": "대법원_2011-06-10_2008두18496.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것)",
+   "law_promulgation_no": "7843"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비영리법인이 주사무소 부동산 중 숙박시설 부분을 위탁운영하면서 수탁회사 직원을 지휘·감독하고 사업자등록·분사무소 이전등기를 한 경우 분사무소 설치에 따른 부동산등기로 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고(1980. 11. 26. 설립)는 2004. 12. 20. 강북구 부동산을 매수했고, 2005. 3. 21. 주사무소를 그곳으로 이전한 후 소유권이전등기를 마쳤다. 2005. 7. 4. 숙박시설 부분 호텔 위탁운영계약을 맺었다. 2005. 8. 29. 사업자등록 정정(소재지 변경, 호텔업 추가) 후 2006. 1. 20. 분사무소 이전등기를 했고, 피고는 2006. 12. 10. 중과처분을 했다. 원고가 물적 설비와 수탁회사 직원 지휘·감독을 통한 인적 설비를 갖추고 회계를 구분해 호텔업을 계속 행했으므로 분사무소를 실질적으로 새로 설치했다고 본 원심을 지지했다. 소유권이전등기일은 판결문에 특정되어 있지 않다.",
+    "legal_rules": [
+     "중과 요건인 지점 또는 분사무소는 세법에 따라 등록된 사업장으로서 명칭 여하를 불문하고 인적·물적 설비를 갖추고 계속하여 당해 법인의 사무 또는 사업이 행해지는 장소이며, 인적 설비는 법인의 지휘·감독하에 인원이 상주하면 되고 고용형식이 직속일 필요는 없다.",
+     "중과 규정은 요건사실이 충족되면 일률적으로 적용해야 하고, 구체적 사안에서 입법목적과의 배치 여부를 따져 적용 여부를 결정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "인적 설비는 당해 법인의 지휘·감독하에 인원이 상주하는 것을 뜻할 뿐이고 고용형식이 반드시 당해 법인에 직속하는 형태를 취할 것을 요구하는 것은 아니다. 그리고 … 일단 위 각 규정에 정한 요건사실이 충족되면 일률적으로 규정을 적용하여야 하는 것이 원칙이고, 구체적인 사안에서 입법 목적과의 배치 여부를 따져 적용 여부를 결정할 수는 없다."
+ },
+ {
+  "case": "2010두19812",
+  "date": "2012-03-29",
+  "file": "대법원_2012-03-29_2010두19812.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 1. 1. 법률 제9924호로 개정되기 전의 것)",
+   "law_promulgation_no": "9924"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대도시 내 법인이 설립 후 5년 이내에 대도시 내 공유 부동산을 분할하며 한 공유물 분할등기가 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2009-06-04",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "other",
+    "holding_note": "원고는 2006. 4. 27. 부천시에서 설립되었고, 2007. 12. 20. 서울 강북구 임야 지분을 매수해 2008. 1. 17. 지분이전등기를 했다. 화해권고결정에 따른 분할로 2009. 6. 4. 단독소유 분할등기를 했고, 피고는 2009. 5. 6.(판결문 기재대로) 중과세율로 부과했다. 공유물 분할은 분산된 지분을 특정 부분에 집중시킨 소유형태 변경에 불과해 새 취득에 따른 인구집중 효과가 없고, 법 제131조가 분할등기에 특별히 낮은 세율을 두고 있다. 그래서 중과대상이 아니며 그 부분 처분이 당연무효라는 원심을 지지했다.",
+    "legal_rules": [
+     "대도시 내 법인이 설립 후 5년 이내에 대도시 내의 공유 부동산을 분할함에 따라 하는 등기는 제138조 제1항 제3호, 시행령 제102조 제2항 후단에 따른 등록세 중과대상이 아니다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두6551",
+  "date": "2012-07-12",
+  "file": "대법원_2012-07-12_2012두6551.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되어 2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과밀억제권역 안에서 본점·주사무소용 건축물을 신축해 취득하면서 같은 권역 안의 기존 본점에서 이전해 온 경우 제112조 제3항 취득세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "acquisition",
+    "in_metro": true,
+    "trigger": "head_office_build",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고 건설부문 본점이 구의동 사옥에서 같은 서울(동일 과밀억제권역) 안의 신축건물로 이전했고, 인력·면적은 오히려 줄었으며, 구 사옥은 제3자에게 임대했다. 원심은 입법취지에 반하지 않는다며 중과대상이 아니라고 했다. 대법원은 1998. 12. 31. 개정 후 제112조 제3항이 신축·증축 취득만 대상으로 하여 이미 범위를 좁혔으므로 법문대로 해석해야 하고, 동일 권역 내 이전이어도 인구유입·산업집중 효과가 없다고 할 수 없다며 원심을 파기했다.",
+    "legal_rules": [
+     "1998. 12. 31. 개정 후 제112조 제3항은 과밀억제권역 안 본점·주사무소 사업용 부동산 취득 중 신축·증축에 의한 취득만 대상으로 하고 승계취득 등은 미리 배제했으므로, 특별한 사정이 없는 한 법문대로 해석하고 함부로 축소해석해서는 안 된다.",
+     "과밀억제권역 안에서 본점·주사무소용 건축물을 신축·증축하여 취득하면 동일한 과밀억제권역 안의 기존 본점·주사무소에서 이전해 오는 경우라도 제112조 제3항 취득세 중과대상이다."
+    ]
+   }
+  ],
+  "quote": "과밀억제권역 안에서 본점 또는 주사무소용 건축물을 신축 또는 증축하여 취득하면 동일한 과밀억제권역 안에 있던 기존의 본점 또는 주사무소에서 이전해 오는 경우라고 하더라도 구 지방세법 제112조 제3항에 의한 취득세 중과대상에 해당한다고 봄이 타당하다."
+ },
+ {
+  "case": "2012두6407",
+  "date": "2013-02-15",
+  "file": "대법원_2013-02-15_2012두6407.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2009. 2. 6. 법률 제9433호로 개정되기 전의 것)",
+   "law_promulgation_no": "9433"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득 후 건축허가 때 기부채납이 합의된 토지 부분이 지방자치단체 귀속·기부채납 조건부 취득으로 등록세 비과세(제126조 제2항) 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "비과세되려면 취득·등기 당시 국가 등에 귀속시키는 것이 사실상 확정되어 있어야 한다. 하남시 무상귀속 1,118.02㎡는 취득·등기 후 건축허가 때 비로소 기부채납이 합의되었으므로 비과세대상이 아니라는 원심을 지지했다.",
+    "legal_rules": [
+     "제126조 제2항에 의해 등록세가 비과세되려면 부동산 취득·등기 당시 그 부동산을 국가 등에 귀속시키는 것이 사실상 확정되어 있어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "주택건설사업 법인이 주상복합아파트 신축용으로 취득한 토지 중 판매시설 면적 비율에 따른 부지 지분이 대도시 법인 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2006-06-15",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": true,
+    "direct_use": false,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "not_direct_use",
+    "holding_note": "원고는 2006. 3. 21. 대도시 내에 설립되었고, 2006. 6. 15.부터 2007. 7. 12.까지 토지를 취득·등기했다. 2007. 4. 2. 건축허가(판매시설 50.6%)를 받았고 2007. 8. 3. 50.53%로 변경되었으며, 피고는 2009. 2. 11. 부과처분을 했다. 주택건설 업종이라도 판매시설 부지로 겸용되는 지분은 중과대상이다. 다만 취득·등기 시에는 지분을 특정할 수 없어 전체가 중과에서 빠지고, 착공 시 겸용이 개시되어 판매시설 부지 지분이 중과대상이 된다(제150조의2 제2항). 본세 부과는 적법하다는 원심 결론을 유지했다(취득·등기 시 신고의무가 있다고 본 원심 이유는 부적절). excluded_industry는 주택건설사업 업종이라는 뜻이고, direct_use=false는 판매시설 겸용 지분에 대한 것이다.",
+    "legal_rules": [
+     "주택건설사업 업종에서 취득한 부동산도 주택건설용으로 취득해 실제 그에 사용되는 경우에 한해 중과를 벗어나고, 다른 용도로 겸용하면 그때부터 중과대상이 된다.",
+     "주상복합아파트 신축의 경우 판매시설 부지로 취득·사용되는 토지 부분은 중과대상이고, 주택·판매시설 공동부지는 판매시설 면적 비율에 따른 지분이 중과대상이다.",
+     "취득 시점에 판매시설 부지 지분을 특정할 수 없으면 제150조의2 제2항에 따라 처리하며, 취득 후 3년 내 미착공 시는 물론 착공한 경우에도 판매시설 겸용 범위 내에서는 그때부터 30일 이내에 중과 등록세를 신고·납부해야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "같은 토지 중 주거 부분(주택건설용) 지분의 중과 여부",
+    "kind": "metro_heavy",
+    "event_date": "2006-06-15",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": true,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "excluded_industry",
+    "holding_note": "판결은 판매시설 부지 지분(50.53%)만 중과대상이라고 하여, 주택건설용 주거 부분 지분은 주택건설사업 제외 업종으로 중과에서 빠지는 것을 전제로 한다. 처분도 판매시설 지분에만 이루어졌다. 주거 부분의 실제 사용(착공) 여부는 판결문에 확정되어 있지 않다.",
+    "legal_rules": [
+     "국토해양부에 등록된 주택건설사업 업종에 사용하기 위해 주택건설용으로 취득·등기하는 부동산(취득 후 3년 이내 착공하는 경우에 한함)은 중과에서 제외된다(시행령 제101조 제1항 제5호)."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "중과 등록세 등의 납부불성실가산세 기산일(착공일 기준 여부)과 가산세 부과처분의 적법성",
+    "kind": "other",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "신고·납부 이행기는 착공 시부터 30일이 되는 날이어서 납부불성실가산세는 그 다음날부터 기산해야 하는데, 피고는 건축허가일 기준으로 산정했다. 신고불성실·납부불성실가산세가 구분 고지되지 않아 적법 부분을 가릴 수 없으니 착공일을 심리해야 한다며 가산세 부분만 파기환송하고 나머지 상고는 기각했다.",
+    "legal_rules": [
+     "납부불성실가산세는 신고·납부 이행기의 다음날부터 기산해 산정해야 하고, 신고불성실가산세는 신고지연일수와 무관하게 본세의 일정비율로 부과된다."
+    ]
+   }
+  ],
+  "quote": "주상복합아파트를 신축할 경우라 하더라도 주택과 구분되는 판매시설을 건축하기 위하여 그 부지로 취득·사용되는 토지 부분에 대하여는 등록세 중과세 대상이 된다 할 것이며, 주택과 판매시설의 공동부지로 취득·사용되는 토지의 경우에는 판매시설 면적의 비율에 따른 토지의 지분이 판매시설을 위한 부지에 해당하는 것으로 보아 등록세 중과세 대상이 된다고 봄이 상당하다."
+ },
+ {
+  "case": "2011두12726",
+  "date": "2013-07-11",
+  "file": "대법원_2013-07-11_2011두12726.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 1. 1. 법률 제9924호로 개정되기 전의 것)",
+   "law_promulgation_no": "9924"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기존법인끼리의 합병 과정에서 피합병법인의 종전 본점 소재지에 존속법인 지점을 설치한 뒤 5년 이내에 그 지점 관계 부동산을 취득·등기한 경우 시행령 제102조 제7항(합병 중과 제외)이 적용되는지",
+    "kind": "metro_heavy",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": true,
+    "holding": "not_heavy",
+    "holding_reason": "merger",
+    "holding_note": "기존법인인 원고가 역시 기존법인인 코오롱스포렉스를 흡수합병했다. 그 종전 본점 소재지에 원고 지점을 설치하고 5년 이내에 그 지점 영업에 쓰이던 부동산을 취득·등기했다. 합병에 통상 수반되는 등기의 중과 부담을 완화해 구조조정을 촉진하려는 제7항의 취지상 이 등기에도 제7항이 적용된다는 원심을 지지하고 피고의 상고를 기각했다.",
+    "legal_rules": [
+     "시행령 제102조 제7항: 대도시 안에서 설립 후 5년이 지난 기존법인이 다른 기존법인과 합병하면 중과대상으로 보지 않고, 설립 후 5년 미만 법인과 합병하면 합병 당시 기존법인 자산비율 부분은 중과대상으로 보지 않는다.",
+     "기존법인이 합병 과정에서 피합병법인의 종전 본점·지점 소재지에 존속법인 지점을 설치한 다음 5년 이내에 그 지점에 관계되는 부동산을 취득·등기하는 경우에도 시행령 제102조 제7항이 적용된다."
+    ]
+   }
+  ],
+  "quote": "기존법인이 다른 법인과 합병하는 과정에서 피합병법인의 종전 본점이나 지점 소재지에 존속법인의 지점을 설치한 다음 그때부터 5년 이내에 그 지점에 관계되는 부동산을 취득하여 등기하는 경우에도 그 부동산등기에 대하여 시행령 제102조 제7항이 적용된다고 봄이 타당하다."
+ },
+ {
+  "case": "2011두5940",
+  "date": "2013-12-26",
+  "file": "대법원_2013-12-26_2011두5940.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 1. 1. 법률 제9924호로 개정되기 전의 것)",
+   "law_promulgation_no": "9924"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "설립 5년 미만 주택건설사업자가 주택건설용으로 취득한 토지를 그 법인을 흡수합병한 존속법인이 3년 내 오피스텔 용도로 사용한 경우 존속법인에 중과 등록세 추가납부의무가 있는지, 정당한 사유가 있는지",
+    "kind": "metro_heavy",
+    "event_date": "2007-02-28",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "establishment",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": true,
+    "direct_use": false,
+    "justifiable_reason": false,
+    "merger_exception": false,
+    "holding": "heavy",
+    "holding_reason": "not_direct_use",
+    "holding_note": "파크에이엠씨는 2006. 10. 10. 서울에 설립되어 2006. 12. 15. 주택건설사업자로 등록했고, 2007. 2. 28. 토지를 주택건설용으로 취득해 일반세율로 신고·납부했다. 원고(2000. 3. 17. 서울 설립)와 함께 오피스텔로 사업을 바꾸었고(2007. 8. 16. 정비구역 주용도 변경), 중과를 피하려고 2007. 12. 5. 원고가 이를 흡수합병해 오피스텔을 건축했다. 존속법인은 소멸법인의 중과 관련 법률상 지위를 승계하고, 용도 변경은 원고 측 요청이 주된 원인이며 합병은 중과 회피 목적이어서 정당한 사유가 없다. 원심의 결론을 지지했다(파크에이엠씨를 실체 없는 법인이라 단정한 설시는 부적절).",
+    "legal_rules": [
+     "주택건설사업자가 주택건설용으로 취득한 부동산을 등기일부터 3년 이내에 주택건설사업에 직접 사용하지 않거나 다른 업종에 사용·겸용해도 '정당한 사유'가 있으면 중과에서 제외된다. 정당한 사유에는 법령상 금지·제한 등 외부적 사유와, 정상적 노력을 다했음에도 시간적 여유가 없어 유예기간을 넘긴 내부적 사유가 포함된다. 영리·비영리 여부, 준비기간, 장애사유와 그 정도, 진지한 노력, 행정관청 귀책 등을 참작해 개별적으로 판단한다.",
+     "중과세율에 의한 등록세 추가 부과요건은 특별한 사정이 없는 한 유예기간 경과일 또는 다른 업종에 사용한 날 충족된다.",
+     "주택건설용 부동산 취득 후 유예기간 경과·타용도 사용 전 합병된 경우에도 존속법인은 소멸법인의 등록세 중과 관련 법률상 지위를 승계하므로, 존속법인이 3년 이내에 직접 사용하지 않거나 다른 업종에 사용·겸용하면 중과 등록세를 추가 납부해야 한다. 합병이 구조개선 등을 위해 불가피했다는 사정은 정당한 사유 판단에서 고려될 뿐이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "행정자치부 질의회신 등에 근거한 신뢰보호원칙·비과세 관행 존중의 원칙 위반 여부",
+    "kind": "other",
+    "event_date": null,
+    "tax": "registration",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2007. 3. 2.경 질의는 합병 경위·목적을 밝히지 않았고, 2007. 3. 8.경 회신은 사실관계 확인을 유보했다. 따라서 중과 회피 목적 합병에까지 중과하지 않을 것이라는 정당한 기대를 주지 않았다. 교재나 정보시스템에 수록된 것만으로 비과세 관행이 있다고 볼 수도 없어 원고 주장을 배척한 원심을 지지했다.",
+    "legal_rules": [
+     "신의성실·신뢰보호·비과세 관행 존중의 원칙은 합법성 원칙을 희생해서라도 신뢰를 보호함이 정의에 부합하는 특별한 사정이 있을 때에만 적용되는 예외적 원칙이다.",
+     "중요한 사실관계와 법적 쟁점을 드러내지 않은 질의에 대한 회신은 정당한 기대를 가지게 할 공적 견해표명이 아니다.",
+     "비과세 관행은 불특정 일반 납세자에게 이의 없이 받아들여진 해석·관행을 말하며, 그 존재의 증명책임은 납세자에게 있다."
+    ]
+   }
+  ],
+  "quote": "합병 후 존속법인이 소멸법인의 부동산 취득 등기일로부터 3년 이내에 이를 주택건설사업에 직접 사용하지 아니하거나 다른 업종에 사용 또는 겸용한 경우에는 합병 후 존속법인이 중과세율에 의한 등록세를 추가 납부할 의무를 부담한다고 보아야 하고, 그 흡수합병이 기업의 구조개선 등을 위하여 불가피하였다는 등의 사정은 위와 같은 중과 대상에서 제외되는 ‘정당한 사유’에 해당하는지 여부의 판단에서 고려될 수 있을 뿐이다."
+ },
+ {
+  "case": "2013두19844",
+  "date": "2014-02-13",
+  "file": "대법원_2014-02-13_2013두19844.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 1. 1. 법률 제9924호로 개정되기 전의 것)",
+   "law_promulgation_no": "9924"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "민간투자법상 방식·절차를 따르지 않은 영화상영관 운영사업도 등록세 중과제외업종인 사회기반시설사업에 해당하여 지점 설치 후 5년 내 부동산등기가 중과에서 빠지는지",
+    "kind": "metro_heavy",
+    "event_date": "2008-01-10",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "branch",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": true,
+    "related_to_trigger": null,
+    "excluded_industry": true,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "excluded_industry",
+    "holding_note": "원고가 대도시 내 지점 설치 후 5년 이내인 2008. 1. 10. 마친 부동산등기는 영화상영관(문화예술진흥법상 문화시설, 곧 민간투자법상 사회기반시설) 운영사업에 관한 것이다. 이는 민간투자법상 방식·절차와 관계없이 중과제외업종 등기라는 원심을 지지하고 피고의 상고를 기각했다. 직접 사용 여부는 쟁점이 아니었다.",
+    "legal_rules": [
+     "시행령 제101조 제1항 제3호의 중과제외업종은 사회기반시설에 대한 민간투자법 제2조 제2호의 사회기반시설사업이면 충분하고, 같은 법이 정한 방식과 절차에 따라 시행된 사업(제2조 제5호 민간투자사업)에 국한되지 않는다.",
+     "추징규정(시행령 제101조 제2항)도 추징을 면하는 요건으로 당해 업종에 직접 사용할 것만 요구한다."
+    ]
+   }
+  ],
+  "quote": "구 지방세법 시행령 제101조 제1항 제3호가 규정하는 등록세 중과제외업종은 사회기반시설에 대한 민간투자법 제2조 제2호에 규정된 사회기반시설사업이면 충분하고 같은 법이 정한 방식과 절차에 따라 시행된 사회기반시설사업에 국한되는 것으로 볼 수 없다."
+ },
+ {
+  "case": "2012두20984",
+  "date": "2014-04-10",
+  "file": "대법원_2014-04-10_2012두20984.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10221"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대도시(성남시)로 본점을 사실상 전입하며 취득한 노인복지 사업시설 중 본점 사무실 부분의 등기가 본점 전입에 따른 부동산등기로 등록세 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2009-10-06",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": true,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "heavy",
+    "holding_reason": "all_met",
+    "holding_note": "원고는 사업시설을 건축해 2009. 9. 18. 사용승인, 2009. 10. 6. 보존등기를 했다. 본점을 등기부상 용인시에서 성남시 내 사업시설 일부(사무실)로 사실상 이전해 본점 업무를 수행했고, 피고는 2011. 2. 10. 중과처분(제1처분)을 했다. 원심은 사무실 부분을 중과대상으로 보았고, 이 부분은 상고심에서 다투어지지 않았다(피고만 상고).",
+    "legal_rules": [
+     "시행령 제102조 제2항 전문의 '법인이 본점의 용도로 직접 사용하기 위하여 취득하는 부동산'에는 본점 사무실 용도로 직접 사용하기 위해 취득하는 부동산이 포함된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 커뮤니티시설·요양시설 중 사무실 외 부분(노인복지시설로 본점 사업에 쓰이는 곳)도 본점 용도로 직접 사용하기 위한 부동산으로 중과대상인지",
+    "kind": "metro_heavy",
+    "event_date": "2009-10-06",
+    "tax": "registration",
+    "in_metro": true,
+    "trigger": "relocation",
+    "trigger_recognized": true,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 사무실 외 부분은 본점 사무소와 구분되는 별도 영업용 부동산이라 중과대상이 아니라고 했다. 대법원은 원고 본점이 이 시설에서 노인복지시설사업을 영위한 것으로 보이므로, 인적·물적 설비를 갖추어 본점 사업에 사용하는 곳은 중과대상일 여지가 크다고 했다. 그런 곳이 있는지 심리하지 않은 원심의 제1처분 부분을 파기환송했다(법리 방향은 중과 쪽).",
+    "legal_rules": [
+     "시행령 제102조 제2항 전문의 '법인이 본점의 용도로 직접 사용하기 위하여 취득하는 부동산'에는 본점 사무실 용도의 부동산뿐 아니라 법인이 인적·물적 설비를 갖추어 본점의 사업활동 장소로 사용하기 위하여 취득하는 부동산도 포함된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "토지거래허가구역 내 토지(사업부지)의 취득세 신고·납부기한과 신고·납부불성실가산세(제2처분)",
+    "kind": "other",
+    "event_date": null,
+    "tax": "acquisition",
+    "in_metro": null,
+    "trigger": null,
+    "trigger_recognized": null,
+    "dormant_company": null,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "유동적 무효 상태인 매매는 잔금지급일이 와도 신고·납부의무가 없고 허가 등으로 확정적 유효가 된 때부터 30일 이내에 신고·납부하면 된다. 그래서 허가일부터 30일 내 신고·납부했으므로 가산세 처분이 위법하다는 원심을 지지했다. 제3처분에 대한 상고이유는 사실인정을 다투는 것이어서 적법한 상고이유가 아니라고 했다.",
+    "legal_rules": [
+     "토지거래허가구역 내 토지 매매가 허가 전 유동적 무효 상태이면 잔금지급일이 도래해도 취득세 신고·납부의무가 없고, 허가 등으로 확정적으로 유효하게 된 때부터 30일 이내에 신고·납부하면 된다."
+    ]
+   }
+  ],
+  "quote": "구 지방세법 시행령 제102조 제2항 전문에서 말하는 ‘법인이 본점의 용도로 직접 사용하기 위하여 취득하는 부동산’에는 법인이 본점의 사무실 용도로 직접 사용하기 위하여 취득하는 부동산뿐만 아니라 법인이 인적·물적 설비를 갖추어 본점의 사업활동 장소로 사용하기 위하여 취득하는 부동산도 포함된다."
+ },
+ {
+  "case": "2014두4023",
+  "date": "2014-06-26",
+  "file": "대법원_2014-06-26_2014두4023.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 지방세법(2013. 3. 23. 법률 제11690호로 개정되기 전의 것)",
+   "law_promulgation_no": "11690"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대도시 소재 골프장을 매수한 뒤 운영 일체를 제3자에게 위탁한 법인이 대도시에 지점을 설치함에 따라 골프장을 취득한 것으로 보아 취득세 중과(제13조 제2항 제1호)를 할 수 있는지",
+    "kind": "metro_heavy",
+    "event_date": "2011-08-17",
+    "tax": "acquisition",
+    "in_metro": true,
+    "trigger": "branch",
+    "trigger_recognized": false,
+    "dormant_company": false,
+    "within_5y": null,
+    "related_to_trigger": null,
+    "excluded_industry": null,
+    "direct_use": null,
+    "justifiable_reason": null,
+    "merger_exception": null,
+    "holding": "not_heavy",
+    "holding_reason": "no_trigger",
+    "holding_note": "원고는 2007. 6. 27. 여주군에 본점을 두고 설립되었다. 2011. 8. 11. 대도시인 인천 서구의 골프장 용지·건물 매매계약을 체결하고, 2011. 8. 17. 대금을 완납해 이전등기를 마쳤다(event_date는 대금 완납일). 2011. 8. 26. 소외 2 회사와 운영관리위탁계약을 맺었는데, 운영 일체의 권리의무와 경영권을 위탁하고 원고의 출입·지휘감독·결재 관여가 없었다. 그래서 원고의 지점으로 볼 수 없어 중과처분이 위법하다는 원심을 지지했다. 포괄승계로 명의만 바뀌었다는 점과 사무실 외 부분이 지점 용도가 아니라는 원심의 부가적 판단은 결론에 영향이 없어 판단하지 않았다.",
+    "legal_rules": [
+     "취득세 중과대상인 '대도시에서 법인의 지점 또는 분사무소를 설치함에 따라 대도시의 부동산을 취득하는 경우'의 지점 또는 분사무소는 법인세법·부가가치세법·소득세법에 따라 등록된 사업장으로서 인적·물적 설비를 갖추고 계속하여 사무 또는 사업이 행해지는 장소이다.",
+     "인적 설비는 고용형식이 반드시 해당 법인에 직속할 필요는 없지만 적어도 해당 법인의 지휘·감독 아래 인원이 상주해야 한다."
+    ]
+   }
+  ],
+  "quote": "여기에서 ‘인적 설비’란 고용형식이 반드시 해당 법인에 직속하는 형태를 취하여야 하는 것은 아니지만 적어도 해당 법인의 지휘·감독 아래 인원이 상주하는 것을 뜻한다."
+ }
+]

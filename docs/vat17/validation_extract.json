@@ -1,0 +1,958 @@
+[
+ {
+  "case": "2012두28056",
+  "date": "2015-11-12",
+  "file": "대법원_2015-11-12_2012두28056.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2008. 12. 26. 법률 제9268호로 개정되기 전의 것)",
+   "law_promulgation_no": "9268"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "면세사업자(토지 공급)가 재고자산인 토지 취득 시 지출한 부대비용(금융자문·감정평가·신용평가·법률자문 수수료, 법무사 수수료, 지구단위계획수립용역비) 매입세액의 공제 여부",
+    "supply_period": "2006-07-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "exempt_business",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "excluded_category",
+    "holding_note": "원고가 2006년 제2기부터 2008년 제1기까지 지출한 토지취득 부대비용 합계 2,327,930,000원은 면세재화인 토지를 재고자산으로 취득하여 공급하는 면세사업자의 토지 취득 부대비용으로서 구법 제17조 제2항 제4호의 '면세사업에 관련된 매입세액'이므로 공제될 수 없다. 이를 불공제한 처분이 정당하다는 원심 결론을 지지하고 이 부분 상고이유를 배척. supply_period는 기간 시작인 2006년 제2기 개시일로 적음(계산).",
+    "legal_rules": [
+     "면세재화인 토지를 공급하는 면세사업자가 재고자산인 토지를 취득하면서 지출한 취득가액이나 취득부대비용에 대한 매입세액은 구 부가가치세법 제17조 제2항 제4호의 '면세사업에 관련된 매입세액'이므로 매출세액에서 공제하여서는 안 된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과세·면세 겸영 건물 신축 사업자의 공통매입세액 안분 기준(시행령 제61조 제4항 단서의 예정사용면적 구분 가능 여부)",
+    "supply_period": "2006-07-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "exempt_business",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공통매입세액 중 면세사업 관련분의 안분 계산 방법에 관한 쟁점. 금융자문·신용평가 서류와 사업계획서에 나타난 분기별 예정면적은 객관적·합리적 예상치이므로 예정사용면적 비율(제61조 제4항 제3호)로 안분해야 하는데, 원심은 예정공급가액 비율(제2호)로 안분하고 토지까지 포함하여 계산한 잘못이 있다며 파기환송. 공통매입세액은 토지관련 매입가액을 제외한 금액이므로 건물만의 예정사용면적 비율로 안분해야 함.",
+    "legal_rules": [
+     "시행령 제61조 제4항의 '예정공급가액'이나 '예정사용면적'은 확정치가 아니라 사업자가 신고 당시 사업계획 등을 기초로 추정한 예상치를 의미한다.",
+     "과세·면세 겸영 건물 신축·취득 사업자가 신고 당시 과거 사업실적, 시장 상황, 사업계획서, 대출제안서 등을 토대로 구분하여 추정한 예정면적이 존재하면 특별한 사정이 없는 한 제61조 제4항 단서의 '예정면적을 구분할 수 있는 경우'에 해당하고, 예정면적이 과세기간에 따라 일부 변동되었다고 달리 볼 것이 아니다.",
+     "과세사업과 면세사업에 공통으로 사용되어 실지귀속을 구분할 수 없는 금액은 토지관련 매입가액이 제외된 금액이다."
+    ]
+   }
+  ],
+  "quote": "면세재화인 토지를 공급하는 면세사업자가 재고자산인 토지를 취득하면서 지출한 취득가액이나 취득부대비용에 대한 매입세액은 구 부가가치세법 제17조 제2항 제4호의 ‘면세사업에 관련된 매입세액’이므로 매출세액에서 공제하여서는 안 된다."
+ },
+ {
+  "case": "2012두22447",
+  "date": "2016-02-18",
+  "file": "대법원_2016-02-18_2012두22447.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2008. 12. 26. 법률 제9268호로 개정되기 전의 것)",
+   "law_promulgation_no": "9268"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주택재개발조합이 현물출자받은 일반분양분 토지의 소유 귀속(조합 소유인지)",
+    "supply_period": null,
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": null,
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "일반분양분 토지는 조합원들에게 환원될 것이 아니어서 조합원의 실질 소유로 남아 있다고 볼 수 없고 원고 소유로 본 원심 판단을 수긍, 상고이유 배척. 매입세액 공제 판단의 전제 쟁점.",
+    "legal_rules": [
+     "주택재개발정비사업조합이 조합원들로부터 현물출자를 받은 토지 중 일반분양분 토지는 조합원들에게 환원될 것이 아니어서 조합원들의 실질적인 소유로 남아있다고 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "재개발사업 비용(감정평가수수료, 환경·교통영향평가비용, 정비기반시설 토목설계·설치비용, 측량비용, 소송비용)이 불공제되는 토지관련 매입세액인지 여부",
+    "supply_period": "2008-07-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "land",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "deductible",
+    "holding_reason": "other",
+    "holding_note": "원심은 이 사건 비용이 궁극적으로 일반분양분 토지와 관련된 비용이라고 단정하여 불공제대상이라 보았으나, 대법원은 토지의 취득원가를 구성하지 않는 비용은 토지관련 매입세액으로 쉽게 단정할 수 없고 각 비용마다 사업 내용·지출 목적과 경위에 따라 개별적으로 판단해야 한다며 파기환송. 감정평가수수료 중 분양예정 추산액 산정분, 정비기반시설 비용, 소송비용 등은 토지 관련이 아닐 수 있다고 봄. 'deductible'은 대법원 법리 방향(공제 가능성)으로 적은 것이며 최종 공제 여부는 환송 후 심리에 맡겨짐. supply_period는 2008년 제2기 개시일(계산).",
+    "legal_rules": [
+     "과세대상인 주택과 면세대상인 토지를 함께 공급하는 사업에서 주택 관련 지출 비용의 매입세액은 과세사업 관련으로 공제될 수 있고, 재고자산인 토지 관련 지출 비용의 매입세액은 면세사업 관련으로 공제될 수 없다.",
+     "주택재개발정비사업 시행자가 토지와 종전 건축물을 취득·철거한 후 건축물 신축을 위해 지출한 비용이 토지의 취득원가를 구성하는 것이 아니라면 토지 관련 매입세액에 해당한다고 쉽게 단정할 것은 아니고, 사업의 내용, 지출의 목적과 경위 등에 비추어 각 비용마다 개별적으로 판단하여야 한다.",
+     "정비기반시설 조성을 위한 토목설계·설치비용은 해당 구축물의 취득비용으로서 원칙적으로 토지 관련 비용이나 토지의 취득원가에 해당하지 아니한다."
+    ]
+   }
+  ],
+  "quote": "주택재개발정비사업을 시행하는 사업자가 재고자산인 토지와 지상의 종전 건축물을 취득하여 종전 건축물을 철거한 후 주택 등 건축물을 신축하기 위하여 지출한 비용이 토지의 취득원가를 구성하는 것이 아니라면, 이를 토지와 관련하여 지출한 매입세액에 해당한다고 쉽게 단정할 것은 아니다."
+ },
+ {
+  "case": "2014두35706",
+  "date": "2016-02-18",
+  "file": "대법원_2016-02-18_2014두35706.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공급시기 전에 발급된 세금계산서(작성일자 상이)의 매입세액이 같은 과세기간 내 공급시기 도래·거래사실 확인 시 공제되는지",
+    "supply_period": "2011-10-31",
+    "invoice_received": true,
+    "invoice_kind": "tax_invoice",
+    "invoice_defect": "false_date",
+    "defect_note": "완성도기준지급 내지 중간지급조건부 공사도급에서 공사대금 30억 원에 대한 세금계산서를 지급기일(2011. 10. 31.) 전인 2011. 10. 18. 발급받아 '작성 연월일'이 사실과 다름. 대출 증빙자료로 쓰기 위해 미리 발급받음.",
+    "good_faith": null,
+    "other_facts_confirm": true,
+    "date_within_period": true,
+    "business_related": true,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": true,
+    "holding": "deductible",
+    "holding_reason": "confirmed_by_other",
+    "holding_note": "원고는 같은 과세기간인 2011년 2기에 대금을 지급하고 용역을 제공받았고 부당환급도 없었으므로 시행령 제60조 제2항 제2호에 따라 매입세액 전부 공제되어야 한다는 원심 판단을 지지하고 피고 상고 기각. 공급시기 전 발급 세금계산서 의제 규정(법 제9조 제3항, 시행령 제54조)이 제17조 제2항 제2호 단서 적용을 제한하지 않는다고 봄. supply_period는 판결상 지급기일.",
+    "legal_rules": [
+     "사업자가 매입세액을 조기환급받을 의도로 공급시기 전에 미리 세금계산서를 발급받는 등의 특별한 사정이 없는 한, '공급시기 전에 발급된 세금계산서'이더라도 발급일이 속한 과세기간 내에 공급시기가 도래하고 다른 기재사항으로 보아 거래사실도 진정한 것으로 확인되는 경우에는 시행령 제60조 제2항 제2호에 의하여 매입세액은 공제되어야 한다.",
+     "법 제9조 제3항, 시행령 제54조 제2항, 제3항은 '필요적 기재사항이 사실과 같은 세금계산서'로 보는 경우에 관한 규정이므로 이들 규정으로 '필요적 기재사항이 사실과 다른 세금계산서'에 관한 법 제17조 제2항 제2호 단서 등의 적용 대상이나 범위가 당연히 제한된다고 보기 어렵다."
+    ]
+   }
+  ],
+  "quote": "사업자가 부가가치세를 부담하지 아니한 채 매입세액을 조기환급받을 의도로 공급시기 전에 미리 세금계산서를 발급받는 등의 특별한 사정이 없는 한, ‘공급시기 전에 발급된 세금계산서’이더라도 발급일이 속한 과세기간 내에 공급시기가 도래하고 세금계산서의 다른 기재사항으로 보아 거래사실도 진정한 것으로 확인되는 경우에는 시행령 제60조 제2항 제2호에 의하여 거래에 대한 매입세액은 공제되어야 한다."
+ },
+ {
+  "case": "2013두19875",
+  "date": "2016-03-24",
+  "file": "대법원_2016-03-24_2013두19875.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "폐비닐 수거·재활용 공법인의 외부 위탁처리 관련 매입세액(비과세사업 관련)의 공제 여부 및 단일 과세사업인지 겸영인지",
+    "supply_period": "2005-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": false,
+    "excluded_category": "exempt_business",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "excluded_category",
+    "holding_note": "원심은 원고가 폐비닐을 재활용하는 단일한 과세사업을 한다고 보아 위탁처리 관련 매입세액도 공제되어야 한다고 했으나, 대법원은 원고가 폐비닐·가공품 판매(과세사업)와 별개로 국고보조금 등을 받아 수행하는 폐비닐 재활용 처리 용역(비과세사업)을 겸영한다고 보고, 위탁처리 관련 매입세액은 과세사업과 관련이 없어 공제할 수 없다고 하여 파기환송. 불공제 근거는 면세가 아니라 '비과세사업' 관련이므로 excluded_category는 가장 가까운 exempt_business로 적음. business_related=false는 '과세사업과 관련되지 아니함'의 의미. supply_period는 2005년 제1기 개시일(계산).",
+    "legal_rules": [
+     "기본적으로 비과세사업을 영위하는 사업자가 그 사업 수행 과정에서 일부 과세사업을 영위하였다고 하여 사업 전체를 단일한 과세사업으로 보아 매입세액 전부를 공제하는 것은 부가가치세제의 기본원리에 반한다.",
+     "과세사업과 비과세사업에 관련된 매입세액은 원칙적으로 실지귀속에 따라 계산하고, 오로지 비과세사업에 관련되는 매입세액은 매출세액에서 공제할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "직접 판매·자체 재활용 관련 공통매입세액을 국고보조금 등을 비과세공급가액으로 보아 시행령 제61조 제1항 유추적용으로 안분할 수 있는지",
+    "supply_period": "2005-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "exempt_business",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공통매입세액 안분 방법 쟁점. 국고보조금 등은 비과세 용역 공급의 대가로 볼 수 없으므로 공급가액 비율에 의한 시행령 제61조 제1항을 유추적용할 수 없고, 제61조 제4항 각 호의 방법 등 다른 합리적 안분방법으로 불공제 매입세액을 계산해야 한다며 원심(처분 전부 위법)을 파기환송.",
+    "legal_rules": [
+     "과세사업과 비과세사업에 공통으로 사용되어 실지귀속을 구분할 수 없는 매입세액은 원칙적으로 공통매입세액 안분에 관한 시행령 규정을 유추적용하여 불공제 대상을 가려야 한다.",
+     "비과세사업 용역에 대해 별도 공급대가가 아니라 국가·지방자치단체로부터 국고보조금·단체보조금·환경개선특별회계 출연금을 받는 경우에는 시행령 제61조 제1항을 유추적용할 수 없고, 제61조 제4항 각 호의 방법 등 다른 합리적인 안분계산방법 중 적합한 것을 적용하여야 한다."
+    ]
+   }
+  ],
+  "quote": "과세사업과 비과세사업에 관련된 매입세액은 원칙적으로 실지귀속에 따라 계산하여야 하고, 매입세액이 오로지 비과세사업에 관련되는 경우에는 이를 매출세액에서 공제할 수 없으며, 과세사업과 비과세사업에 공통으로 사용되어 실지귀속을 구분할 수 없는 매입세액이 있다면 원칙적으로 공통매입세액의 안분에 관한 부가가치세법 시행령 규정을 유추적용하여 불공제 대상인 매입세액을 가려야 한다."
+ },
+ {
+  "case": "2014두1956",
+  "date": "2016-07-07",
+  "file": "대법원_2016-07-07_2014두1956.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2011. 12. 31. 법률 제11129호로 개정되기 전의 것)",
+   "law_promulgation_no": "11129"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "판매용으로 수입해 매입세액을 공제받은 벤츠 승용차 62대를 임직원용(비영업용)으로 전용한 경우 공제 및 자가공급 의제",
+    "supply_period": "2007-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "passenger_car",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "excluded_category",
+    "holding_note": "판매용 또는 용도를 특정하지 않고 수입한 소형승용차는 취득 시 매입세액이 공제되고, 이후 약 6개월 등 상당 기간 임직원 출장 등 비영업용으로 사용해 가치가 하락했으면 비영업용 전용으로서 그때 재화의 공급(자가공급)으로 의제되며, 이후 딜러 양도도 별도 과세거래라고 보아 처분 적법 결론의 원심을 지지, 원고 상고 기각. 쟁점의 핵심은 공급의제 과세이므로 holding은 'other'로 적음(취득 시 매입세액 공제는 인정되는 구조). 처음부터 비영업용으로 취득하면 매입세액 불공제일 뿐 공급의제되지 않는다는 법리 포함. supply_period는 2007년 제1기 개시일(계산).",
+    "legal_rules": [
+     "사업자가 영업용 소형승용차를 상당한 기간 비영업용으로 사용하여 가치가 상당한 수준으로 하락한 경우에는 비영업용으로 전용한 것으로 보고, 일시적·잠정적 사용행위로 볼 수 없다.",
+     "사업자가 비영업용 소형승용차나 그 유지를 위한 재화를 생산·취득한 경우에는 매입세액이 공제되지 아니할 뿐 재화의 공급으로 의제되지 않지만, 영업용 소형승용차나 그 유지를 위한 재화 또는 용도가 특정되지 않은 재화를 생산·취득한 경우에는 매입세액은 공제되고 그 이후 비영업용으로 사용하는 때에 비로소 재화의 공급으로 의제된다.",
+     "공급으로 의제되어 과세된 경우라도 사업자가 계약상 또는 법률상 원인에 의하여 그 재화를 다시 인도·양도하면 별도 면세·비과세 규정이 없는 한 과세대상 거래에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비영업용 전용으로 공급의제된 판매용 재고자산 승용차의 공급가액(시가) 산정",
+    "supply_period": "2007-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "passenger_car",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세표준 쟁점. 판매용 재고자산을 전용한 경우 시행령 제49조 제1항(감가상각자산 시가 의제)을 적용할 수 없고 거래가격(딜러 판매가격)으로 공급가액을 산정한 처분이 적법하다는 원심 결론 지지.",
+    "legal_rules": [
+     "구 부가가치세법 제6조 제2항에 따라 재화의 공급으로 보는 경우의 '재화의 시가'는 원칙적으로 공급의제 당시 정상적인 거래에 의하여 형성된 객관적인 교환가격으로 산정하여야 하고, 판매용 재고자산인 소형승용차가 비영업용으로 전용된 경우처럼 과세사업에 사용되지 아니한 재화가 공급으로 의제된 경우에는 시행령 제49조 제1항에 따라 공급가액을 산정할 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "딜러 요청으로 소비자 시승용으로 제공한 승용차 199대가 비영업용 소형승용차인지",
+    "supply_period": "2007-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "시승용 차량은 판매 촉진을 위해 자동차판매업에 직접 사용하는 영업용 차량이므로 공급의제 대상인 비영업용 소형승용차가 아니라는 원심 판단을 지지, 피고 상고 기각. 공급의제 여부 판단이라 'other'로 적었으나 실질상 영업용이므로 비영업용 승용차 불공제 사유에 해당하지 않는다는 의미.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "사업자가 자기의 사업과 관련하여 비영업용 소형승용차나 그 유지를 위한 재화를 생산·취득한 경우에는 그에 대한 매입세액이 공제되지 아니할 뿐 재화의 공급으로 의제되지는 않지만, 영업용 소형승용차나 그 유지를 위한 재화 또는 용도가 특정되지 않은 재화를 생산·취득한 경우에는 그에 대한 매입세액은 공제되고 그 이후에 이를 비영업용으로 사용하는 때에 비로소 재화의 공급으로 의제된다."
+ },
+ {
+  "case": "2016두39849",
+  "date": "2016-10-13",
+  "file": "대법원_2016-10-13_2016두39849.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경정청구 거부처분 취소소송에서 처분사유(수정세금계산서 → 사실과 다른 세금계산서)의 추가·변경 허용 여부",
+    "supply_period": null,
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": null,
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "두 처분사유는 모두 이 사건 수입세금계산서의 매입세액이 공제대상이 아니라는 동일한 사실관계에 기초하고 법률적 평가만 달리하므로 처분사유 추가·변경이 허용된다는 원심 판단 지지.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "명의대여 수입거래에서 실제 수입자에게 새로 발급된 수입세금계산서의 '납부 연월일'이 수입신고수리일과 다른 과세기간인 경우 매입세액 공제 여부",
+    "supply_period": "2011-07-01",
+    "invoice_received": true,
+    "invoice_kind": "tax_invoice",
+    "invoice_defect": "false_date",
+    "defect_note": "일구상사 등 명의로 수입·납부된 부가가치세를 세관이 2013. 11. 7. 원고의 기납부세액으로 공제하면서 납부 연월일 등은 당초와 동일하게 두고 수입자만 원고로 바꾼 수입세금계산서를 발급. 원고 명의 납부가 아니어서 납부 연월일이 사실과 다르고 수입신고수리일과 같은 과세기간 내 납부로 볼 수 없음.",
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": false,
+    "business_related": true,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": true,
+    "holding": "not_deductible",
+    "holding_reason": "invoice_defect",
+    "holding_note": "이 사건 수입세금계산서는 수정수입세금계산서가 아니라 명의대여 확인에 따라 실제 수입자인 원고에게 새로 발급된 것이고, 원고가 수입신고수리일과 같은 과세기간 내에 부가가치세를 납부하였다고 할 수 없어 납부 연월일이 사실과 다른 세금계산서이므로 공제 불가. 원심 이유 설시에 부적절한 부분이 있으나 결론 정당. supply_period는 문제된 수입기간(2011년 2기분~2013년 1기분)의 시작일(계산).",
+    "legal_rules": [
+     "재화의 수입에 관한 거래의 공급시기는 수입신고수리일이다.",
+     "일반 공급거래에서 세금계산서의 실제 작성 연월일이 속한 과세기간과 공급시기가 속한 과세기간이 다르면 매입세액이 공제될 수 없는 것과 마찬가지로, 수입거래에 따른 부가가치세 납부 시기가 실제 수입시기와 다르고 수입세금계산서의 '납부 연월일'이 수입신고수리일과 동일한 과세기간에 속하지 아니하면 특별한 사정이 없는 한 사실과 다른 세금계산서로서 매입세액은 공제될 수 없다.",
+     "수입세금계산서의 '납부 연월일'은 납세의무자가 해당 부가가치세를 자신의 명의로 납부한 일자를 의미한다."
+    ]
+   }
+  ],
+  "quote": "수입거래에 따른 부가가치세를 납부한 시기가 실제 수입시기와 다르고, 나아가 수입세금계산서에 기재된 ‘납부 연월일’이 수입재화의 공급시기인 수입신고수리일과 동일한 과세기간에 속하지 아니하면, 특별한 사정이 없는 한 이는 사실과 다른 세금계산서에 해당하여 매입세액은 매출세액에서 공제될 수 없다."
+ },
+ {
+  "case": "2016두43077",
+  "date": "2016-10-13",
+  "file": "대법원_2016-10-13_2016두43077.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공급자 '성명'란에 실제 운영자 대신 명의대여자 성명이 기재된 세금계산서의 매입세액 공제 여부",
+    "supply_period": "2008-07-01",
+    "invoice_received": true,
+    "invoice_kind": "tax_invoice",
+    "invoice_defect": "false_supplier",
+    "defect_note": "원고들의 대표이사인 원고 1이 친인척 명의로 사업자등록을 하고 인테리어 업체들을 실제 운영하였는데, 원고들이 2008년 2기부터 2012년 2기까지 받은 세금계산서의 '성명'란에 원고 1 대신 명의대여자들의 성명이 기재됨('상호'란은 업체 상호).",
+    "good_faith": null,
+    "other_facts_confirm": false,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "invoice_defect",
+    "holding_note": "세금계산서는 필요적 기재사항인 '공급하는 사업자의 성명'이 사실과 다르게 적힌 것이고 시행령 제60조 제2항 제2호(착오 기재 + 다른 기재사항으로 거래사실 확인)에 해당하지 않으므로 매입세액 불공제라는 원심 판단을 지지, 원고 상고 기각. 선의·무과실 여부는 판단되지 않음(실제 운영자가 원고들의 대표이사). supply_period는 2008년 2기 개시일(계산).",
+    "legal_rules": [
+     "공급하는 사업자의 등록번호와 성명 또는 명칭은 세금계산서의 필요적 기재사항이며, 명의대여자의 성명이 기재된 세금계산서는 '공급하는 사업자의 성명'이 사실과 다르게 적힌 세금계산서에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "타인 명의 사업자의 세금계산서에 대한 과세 사례가 거의 없었다는 사정으로 비과세관행이 성립하는지",
+    "supply_period": null,
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": null,
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세 사례가 거의 없었다는 사정만으로는 과세하지 않겠다는 의사표시가 있다고 볼 수 없어 비과세관행 불성립. 원심의 판단누락은 결론에 영향 없음.",
+    "legal_rules": [
+     "국세기본법 제18조 제3항의 비과세관행이 성립하려면 상당한 기간 과세하지 아니한 객관적 사실과 과세관청이 과세할 수 있음을 알면서도 특별한 사정 때문에 과세하지 않는다는 의사가 있어야 하고, 그 의사는 명시적 또는 묵시적으로 표시되어야 한다."
+    ]
+   }
+  ],
+  "quote": "위 세금계산서는 필요적 기재사항인 ‘공급하는 사업자의 성명’이 사실과 다르게 적힌 세금계산서에 해당하고, 나아가 구 부가가치세법 시행령(2013. 6. 28. 대통령령 제24638호로 전부 개정되기 전의 것) 제60조 제2항 제2호에서 정한 경우로 볼 수 없다는 전제하에 세금계산서의 매입세액은 매출세액에서 공제될 수 없다고 본 원심판단이 정당하다고 한 사례."
+ },
+ {
+  "case": "2014두10714",
+  "date": "2016-12-29",
+  "file": "대법원_2016-12-29_2014두10714.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "병원(면세 의료업)과 과세사업 겸영 법인의 신관 건물 신축 공통매입세액 및 직영 주차장 관리용역비 공통매입세액의 안분 기준",
+    "supply_period": "2007-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "exempt_business",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공통매입세액 안분 방법 쟁점. 신관 건물은 기존 병원과 구조적으로 연결되어 병원 전체의 일부로 운영되므로 예정사용면적 비율(시행령 제61조 제4항)이 아니라 병원 전체의 과세·면세 공급가액 비율로 안분해야 하고, 직영 주차장도 의료업과 구분되는 별도 사업단위가 아니므로 공급가액 비율로 안분한 처분이 적법하다는 원심 판단을 지지. 신축 공통매입세액은 2007년 제1·2기, 주차장은 2007년 제2기~2009년 제1기분.",
+    "legal_rules": [
+     "여러 과세사업과 면세사업을 겸영하는 경우 면세사업 관련 매입세액은 원칙적으로 실지 귀속을 구분하여 계산하고, 공통매입세액은 여러 사업 중 그에 관련되는 과세사업과 면세사업을 가려내어 그 부분만의 총공급가액에 대한 면세공급가액 비율로 계산하여야 한다.",
+     "공통매입세액이 하나의 과세사업 또는 면세사업 중 일부분에 관련되는 경우 그 부분이 사업 장소와 운영 실태 등에 비추어 별개의 독립된 사업 부분이라고 볼 수 없다면 사업 전체의 공급가액을 기준으로 면세사업 관련 매입세액을 계산하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "신관 지하주차장을 관리업체에 임대한 것이 면세사업용 자산의 과세사업 전환(구법 제17조 제6항)으로서 매입세액 공제(환급) 대상인지",
+    "supply_period": "2009-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "exempt_business",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "excluded_category",
+    "holding_note": "2009. 1. 1. 신관 주차장을 경일산업에 임대하고 과세사업 전환 매입세액 3,085,814,165원의 환급을 신청했으나, 운영 실질이 직영 주차장과 같아 과세·면세 공통사용으로 보아야 하고 과세공급가액이 총공급가액의 100분의 5 미만이므로 시행령 제63조 제2항에 따라 공제세액이 없다는 원심 판단을 지지. 과세사업 전환 공제(제17조 제6항) 부인이므로 not_deductible로 분류했으나 일반 매입세액 불공제 사유와는 구조가 다름.",
+    "legal_rules": [
+     "면세사업용 감가상각자산을 과세사업과 면세사업에 공통으로 사용하는 경우 과세공급가액이 총공급가액 중 100분의 5 미만이면 공제세액이 없는 것으로 본다(구 시행령 제63조 제2항)."
+    ]
+   }
+  ],
+  "quote": "공통매입세액이 하나의 과세사업 또는 면세사업 중 일부분에 관련되는 경우에, 그 부분이 사업 장소와 운영 실태 등에 비추어 나머지 부분과 구분되는 별개의 독립된 사업 부분이라고 볼 수 없다면 사업 전체의 공급가액을 기준으로 하여 면세사업에 관련된 매입세액을 계산하여야 한다."
+ },
+ {
+  "case": "2016두51788",
+  "date": "2017-01-25",
+  "file": "대법원_2017-01-25_2016두51788.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가락시장 시설현대화 1단계 사업 관련 공통매입세액을 기존 사업장 전체 공급가액 비율로 안분할지, 1단계 예정사용면적 비율로 안분할지",
+    "supply_period": "2010-07-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "exempt_business",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공통매입세액 안분 방법 쟁점. 1단계 사업은 기존 사업과 구분되는 별개의 독립된 사업 부분이 아니므로 시행령 제61조 제1항에 따라 가락시장 사업장의 과세·면세 공급가액 비율로 안분해야 하는데, 원심이 제61조 제4항 제3호에 따라 1단계 사업만의 예정사용면적 비율로 안분해야 한다고 본 것은 법리오해라며 파기환송. 이 사건 과세기간은 2010년 제2기부터 2013년 제1기까지(supply_period는 그 개시일, 계산).",
+    "legal_rules": [
+     "공통매입세액은 원칙적으로 면세공급가액이 총공급가액에서 차지하는 비율로 안분하되, 이는 공통매입세액이 발생한 사업 부분과 공급가액이 발생한 사업 부분 사이에 관련성이 있을 경우에 한하고, 각 사업 부분이 분리·독립되어 있다면 공급가액 기준으로 안분할 것이 아니다.",
+     "각 사업 부분의 관련성은 재화 등을 공급받은 경위와 목적, 사업운영의 형태, 사업장의 장소적 연관성, 업종의 특성 등을 종합적으로 고려하여 판단한다.",
+     "분리·독립 등의 사유로 과세기간 중 과세·면세 공급가액이 없거나 어느 한쪽이 없을 때에는 매입가액 비율, 예정공급가액 비율 등으로 안분하되, 건물 신축·취득으로 예정면적을 구분할 수 있으면 예정사용면적 비율로 안분한다(시행령 제61조 제4항)."
+    ]
+   }
+  ],
+  "quote": "공급가액의 비율에 따라 공통매입세액을 안분하는 것은 공통매입세액이 발생한 사업 부분과 공급가액이 발생한 사업 부분 사이에 관련성이 있을 경우에 한하고, 각 사업 부분이 서로 분리·독립되어 있다면 공급가액을 기준으로 공통매입세액을 안분할 것은 아니다."
+ },
+ {
+  "case": "2016두52606",
+  "date": "2017-01-25",
+  "file": "대법원_2017-01-25_2016두52606.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 1. 1. 법률 제11608호로 개정되기 전의 것)",
+   "law_promulgation_no": "11608"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세·면세 상품유통업과 과세 물류대행업을 겸영하는 사업자의 물류용역비용 매입세액이 물류대행업(과세사업)에 실지귀속되는지, 공통매입세액인지",
+    "supply_period": null,
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "deductible",
+    "holding_reason": "all_met",
+    "holding_note": "물류용역비용은 협력업체로부터 위탁받은 물류대행용역 제공에 소요되어 물류대행수수료 매출세액에 대응하고, 상품유통업에 필수적이지 않으며 기장상 구분도 확연하므로 과세사업인 물류대행업에 실지귀속된다고 봄. 이를 상품유통업(과·면세)과의 공통매입세액으로 본 원심을 법리오해로 파기환송. 'deductible'은 안분 없이 과세사업 관련 매입세액으로 전액 공제 대상이라는 대법원 법리 방향. 과세기간은 판결문에 없음.",
+    "legal_rules": [
+     "사업자가 과세사업과 면세사업을 겸영하는 경우 과세사업과 면세사업에 관련된 매입세액은 원칙적으로 실지귀속에 따라 계산하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두55605",
+  "date": "2017-03-09",
+  "file": "대법원_2017-03-09_2016두55605.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 비출자공동사업자 간 공동경비 중 법인세법 시행령 제48조 분담기준(직전 사업연도 매출액 비율) 초과지출액의 매입세액 불공제",
+    "supply_period": "2006-04-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": false,
+    "excluded_category": "other",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "not_business",
+    "holding_note": "피고는 분담비율을 재산정한 후 초과지출액의 매입세액을 구법 제17조 제2항 제2호, 시행령 제60조 제3항(사업과 직접 관련 없는 지출)에 따라 불공제함. 대법원은 이를 '위 법령에 따라 사업관련성이 부인된 결과'로 전제하였을 뿐 독립 쟁점으로 다투어 판단하지는 않음(분담비율 재산정 자체는 법인세 쟁점에서 적법하다고 보고 원고 상고 배척). 기간: 제1기간 2006. 4. 1.~2007. 6. 30., 제2기간 2007. 7. 1.~2009. 6. 30.",
+    "legal_rules": [
+     "'사업과 직접 관련이 없는 지출에 대한 매입세액'의 범위는 시행령 제60조 제3항에 따라 공동경비 손금불산입에 관한 법인세법 시행령 제48조 등에 의한다.",
+     "특수관계 비출자공동사업자 사이 공동경비는 직전 사업연도 매출액 비율에 의한 분담금액을 기준으로 하며(구 법인세법 시행령 제48조 제1항 제2호 (가)목), 해당 사업연도 실적에 따라 분담기준을 임의로 선택할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "매입세액이 불공제된 초과지출액만큼 상대방에게 용역을 공급한 것으로 보아 매출세액에 가산할 수 있는지",
+    "supply_period": "2006-04-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": null,
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "초과지출액 매입세액 불공제는 사업관련성 부인의 결과일 뿐 별개의 용역 제공 근거가 없고, 매출세액에 가산하면 불공제된 매입세액을 다시 공제해야 하는 모순이 생기며, 정산을 요구할 수 없어 유상 용역도 아니므로 매출세액 가산 부분은 위법하다며 원심(원고 패소 부분)을 파기환송. 피고의 상고(가산세 납세고지 하자)는 기각.",
+    "legal_rules": [
+     "공동경비 분담기준이 법령 기준과 달라 초과지출액의 매입세액이 불공제되더라도 그것만으로 상대방에게 매출사업과 별개로 용역을 제공하였다고 볼 수 없으므로 초과지출액을 매출세액에 가산할 수 없다."
+    ]
+   }
+  ],
+  "quote": "분담기준이 구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것) 제17조 제2항 제2호 및 구 부가가치세법 시행령(2010. 2. 18. 대통령령 제22043호로 개정되기 전의 것) 제60조 제3항의 기준과 일치하지 아니하여 초과지출액의 매입세액이 불공제되더라도 이는 위 법령에 따라 사업관련성이 부인된 결과일 뿐, 그러한 사정만으로 甲 및 丙 회사 사이에 매출사업과 별개로 상대방에게 용역을 제공하였다고 볼만한 계약상, 법률상 근거를 찾기 어려운 점"
+ },
+ {
+  "case": "2016두57175",
+  "date": "2017-03-22",
+  "file": "대법원_2017-03-22_2016두57175.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "계열회사 간 공동연구개발비 중 직전 사업연도 매출액 비율 분담금액 초과분의 매입세액 불공제 및 분담금액 산정 기준(과세대상 지출에 한정)",
+    "supply_period": null,
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": false,
+    "excluded_category": "other",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "not_business",
+    "holding_note": "원고가 기아자동차와 2004. 6.경부터 공동연구개발 약정에 따라 분담한 외부 연구비 중, 과세대상 지출만을 기준으로 직전 사업연도 매출액 비율로 산정한 분담금액을 초과하는 부분은 사업과 직접 관련 없는 지출로서 그 매입세액을 불공제한 처분이 적법하다는 원심을 지지, 원고 상고 기각. 내부비용·면세 지출까지 포함한 전체 공동경비 기준으로 분담금액을 계산해야 한다는 원고 주장 배척. 문제된 과세기간은 판결문에 없음.",
+    "legal_rules": [
+     "'사업과 직접 관련이 없는 지출에 대한 매입세액'의 범위는 시행령 제60조 제3항에 따라 법인세법 시행령 제48조에 의하며, 특수관계 비출자공동사업자 간 직전 사업연도 매출액 비율에 의한 분담금액 초과액은 이에 해당한다.",
+     "부가가치세 매입세액 공제 범위와 관련하여 시행령 제60조 제3항이 준용하는 법인세법 시행령 제48조의 공동경비는 부가가치세 과세대상인 지출에 한정된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두40986",
+  "date": "2018-06-28",
+  "file": "대법원_2018-06-28_2016두40986.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2010. 1. 1. 법률 제9915호로 개정되기 전의 것)",
+   "law_promulgation_no": "9915"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "물적분할이 과세이연 요건을 충족하여 부가가치세 과세대상인 재화의 공급으로 보지 않는지",
+    "supply_period": "2008-05-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": null,
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2008. 5. 1. 인천공장 화학제품제조·도시개발 사업부문 물적분할은 독립된 사업부문, 포괄승계, 사업계속, 분할대가 전액 주식 요건을 모두 충족하여 과세이연 대상이고 재화의 공급으로 보지 않는다는 원심을 지지, 피고 상고 배척. 매입세액 공제와 무관한 쟁점(중복세무조사 쟁점은 생략).",
+    "legal_rules": [
+     "법인세법령상 물적분할 과세이연 요건을 갖춘 분할은 부가가치세 과세대상인 재화의 공급으로 보지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "폐석회를 유수지에 매립하여 유원지로 조성한 폐석회처리공사 비용이 토지의 자본적 지출로서 매입세액 불공제 대상인지",
+    "supply_period": "2008-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "land",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "excluded_category",
+    "holding_note": "폐석회처리공사는 택지 조성 등 토지의 가치를 현실적으로 증가시키는 것으로서 그 비용이 인천공장 부지에 대한 자본적 지출이므로 관련 매입세액(2008년 1기 공제분)은 불공제 대상이라는 원심 판단을 지지, 원고 상고 배척. supply_period는 2008년 1기 개시일(계산).",
+    "legal_rules": [
+     "토지의 가치를 현실적으로 증가시키는 데 소요된 비용인 자본적 지출에 관련된 부가가치세 매입세액은 매출세액에서 공제하지 않는다(구법 제17조 제2항 제4호, 시행령 제60조 제6항)."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "인천대공원 호수재정비공사 비용이 토지의 자본적 지출로서 매입세액 불공제 대상인지",
+    "supply_period": "2009-07-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "deductible",
+    "holding_reason": "other",
+    "holding_note": "호수재정비공사는 인천공장 부지의 가치를 증가시켰다고 보기 어려워 자본적 지출이 아니므로, 2009년 2기·2010년 1기에 공제한 매입세액을 불공제한 처분 부분을 취소한 원심을 지지, 피고 상고 배척. 토지관련 불공제 사유가 부정된 것일 뿐 사업관련성은 별도로 판단되지 않음. supply_period는 2009년 2기 개시일(계산).",
+    "legal_rules": []
+   }
+  ],
+  "quote": "토지의 가치를 현실적으로 증가시키는 데 소요된 비용인 자본적 지출은 그 지출이 이루어진 사업연도의 비용으로 되지 않고 취득원가에 합쳐서 감가상각의 대상이 될 뿐이며, 그에 관련된 부가가치세 매입세액은 매출세액에서 공제하지 않는다."
+ },
+ {
+  "case": "2016두62726",
+  "date": "2019-08-30",
+  "file": "대법원_2019-08-30_2016두62726.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의위장등록가산세의 부과제척기간(5년) 및 2008년 제1·2기분 처분의 무효",
+    "supply_period": "2008-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": null,
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "가산세 쟁점. 명의위장등록가산세의 부과제척기간은 5년이므로 2014. 3. 10.에 한 2008년 제1·2기분 부과처분은 제척기간 경과 후로서 무효(직권 판단, 파기). 2009년 제1기~2013년 제1기분 가산세는 적법하다는 원심 유지.",
+    "legal_rules": [
+     "국세부과의 제척기간이 경과한 후에 이루어진 부과처분은 무효이다.",
+     "명의위장등록가산세는 본세 납세의무와 무관한 별도의 가산세로서 부과제척기간은 5년이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "직원 명의로 사업자등록한 직영 가맹점(실제 사업자는 원고)이 '공급받는 자'로 기재되어 발급받은 세금계산서의 매입세액 공제 여부",
+    "supply_period": "2008-01-01",
+    "invoice_received": true,
+    "invoice_kind": "tax_invoice",
+    "invoice_defect": "none",
+    "defect_note": "세금계산서의 '공급받는 자' 등록번호·성명이 원고 직원 명의 개인사업자로 기재됨. 다만 공급받는 자의 필요적 기재사항은 등록번호뿐이고, 해당 사업장이 온전히 원고의 계산과 책임으로 운영되어 명의인의 등록번호가 원고의 등록번호로 기능하므로 사실과 다른 세금계산서가 아니라고 판단됨.",
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": true,
+    "holding": "deductible",
+    "holding_reason": "all_met",
+    "holding_note": "원고는 직원 명의로 사업자등록만 했을 뿐 이 사건 사업장을 자신의 계산과 책임으로 운영하며 부가가치세를 신고·납부했으므로 세금계산서의 공급받는 자 등록번호는 원고의 것으로 보아야 하고, 다른 필요적 기재사항이 사실과 다르다는 증명이 없어 매입세액은 공제될 수 있음. 이를 불공제한 2014. 8. 19.자 처분을 적법하다고 본 원심을 파기환송. 대상 과세기간 2008년 제1기~2013년 제1기(supply_period는 개시일, 계산).",
+    "legal_rules": [
+     "매입세액공제 판단 기준인 필요적 기재사항은 '공급하는 사업자'의 경우 '등록번호와 성명 또는 명칭'이지만 '공급받는 자'의 경우 '등록번호'에 한정되고, 공급받는 자의 상호·성명은 필요적 기재사항이 아니다.",
+     "세금계산서의 '공급받는 자의 등록번호'를 실제 공급받는 자의 등록번호로 볼 수 있다면 '공급받는 자의 성명 또는 명칭'이 실제 사업자의 것과 다르다는 사정만으로 사실과 다른 세금계산서라고 단정할 수 없다.",
+     "타인 명의로 사업자등록을 하되 온전히 자신의 계산과 책임으로 사업을 영위하며 부가가치세를 신고·납부하여 해당 사업장이 실제 사업자의 사업장으로 특정될 수 있는 경우 명의인의 등록번호는 곧 실제 사업자의 등록번호로 기능하므로, 그 등록번호가 공급받는 자로 기재된 세금계산서는 사실과 다른 세금계산서가 아니다."
+    ]
+   }
+  ],
+  "quote": "세금계산서에 기재된 ‘공급받는 자의 등록번호’를 실제 공급받는 자의 등록번호로 볼 수 있다면 ‘공급받는 자의 성명 또는 명칭’이 실제 사업자의 것과 다르다는 사정만으로 이를 매입세액공제가 인정되지 않는 사실과 다른 세금계산서라고 단정할 수는 없다."
+ },
+ {
+  "case": "2022두33149",
+  "date": "2022-11-17",
+  "file": "대법원_2022-11-17_2022두33149.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이동통신 멤버십 포인트로 결제된 단말기 대금 상당액이 대리점의 매출 및 매입(이동통신사업자로부터의 단말기 공급) 양쪽에서 에누리액인지",
+    "supply_period": "2012-07-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": null,
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세표준(에누리액) 쟁점. 포인트 상당액은 원고의 고객에 대한 단말기 공급가액과 케이티의 원고에 대한 단말기 공급가액에서 각각 직접 공제되는 에누리액이므로 매출세액과 매입세액에서 동시에 차감되어 납부세액이 줄지 않는다고 보아, 매출 측 에누리만 인정해 거부처분을 위법하다고 본 원심을 파기환송. 매입세액 산정 범위에 영향이 있으나 공제·불공제 사유 판단은 아님. 대상 과세기간 2012년 제2기~2016년 제2기(supply_period는 개시일, 계산).",
+    "legal_rules": [
+     "공급조건이 원인이 되어 통상의 공급가액에서 직접 공제·차감되는 에누리액은 발생시기가 공급시기 전으로 한정되지 않고 공제·차감 방법에도 제한이 없어, 공급가액을 전부 받은 후 일정액을 반환하거나 이와 유사한 방법으로도 발생할 수 있다.",
+     "부가가치세 납부세액은 매출세액에서 매입세액을 뺀 금액이고, 매입세액은 자기의 사업을 위하여 사용하였거나 사용할 목적으로 공급받은 재화·용역에 대한 부가가치세액이다."
+    ]
+   }
+  ],
+  "quote": "재화나 용역의 공급과 관련하여 그 품질이나 수량, 인도조건 또는 공급대가의 결제방법 등의 공급조건이 원인이 되어 통상의 공급가액에서 직접 공제·차감되는 에누리액은 그 발생시기가 재화나 용역의 공급시기 전으로 한정되지 아니하고, 그 공제·차감의 방법에도 특별한 제한이 없다."
+ },
+ {
+  "case": "2022두31570, 31587",
+  "date": "2023-05-18",
+  "file": "대법원_2023-05-18_2022두31570_31587.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2011. 12. 31. 법률 제11129호로 개정되기 전의 것)",
+   "law_promulgation_no": "11129"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이른바 '들러리 입찰'을 위해 지출한 설계용역비 매입세액이 사업과 직접 관련 없는 지출로서 불공제 대상인지",
+    "supply_period": "2010-01-01",
+    "invoice_received": true,
+    "invoice_kind": "tax_invoice",
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": false,
+    "excluded_category": "other",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "not_business",
+    "holding_note": "원고가 특정 사업자가 낙찰받도록 낙찰 가능성이 낮은 금액으로 입찰하는 들러리 입찰을 위해 2010년경 지출한 설계용역비 중 32억 9,940만 원에 대해 매입세금계산서를 받아 2010년 제1기에 공제하였으나, 이는 사업 수행에 필요한 지출이 아니어서 구법 제17조 제2항 제3호의 불공제대상이라는 원심 결론을 지지(이유 설시 일부 부적절), 원고 상고 기각. 파기환송은 2011 사업연도 법인세(정당세액 심리) 부분에 관한 것이며 법인세 쟁점들은 생략.",
+    "legal_rules": [
+     "사업 관련성이 없는 지출에 대한 매입세액은 구 부가가치세법 제17조 제1항, 제2항 제3호에 의하여 매출세액에서 공제될 수 없고, 사업 관련성의 유무는 지출의 목적과 경위, 사업의 내용 등에 비추어 그 지출이 사업의 수행에 필요한 것이었는지를 살펴 개별적으로 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2020두56384",
+  "date": "2023-08-31",
+  "file": "대법원_2023-08-31_2020두56384.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국가철도공단이 정부 출연금으로 공급받은 건널목 관리용역·국가중요시설 방호용역 매입세액이 과세사업(철도시설 임대)과 관련되는지, 오로지 비과세사업 관련인지",
+    "supply_period": "2012-07-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": false,
+    "excluded_category": "exempt_business",
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "not_deductible",
+    "holding_reason": "excluded_category",
+    "holding_note": "원고는 과세사업인 철도시설 임대사업 외에 정부 출연금으로 일반 공중에게 무상 공급하는 철도건널목 관리사업·국가중요시설 방호사업(비과세사업)을 겸영하고, 이 사건 매입세액 9,045,318,513원은 출연사업별 회계 구분 등으로 보아 오로지 비과세사업에 실지귀속되므로 공제할 수 없다. 임대사업과 관련성이 있다며 공제를 인정한 원심을 파기환송. 불공제 근거는 '면세사업 등'(비과세 포함, 제39조 제1항 제7호)이므로 exempt_business로 분류. 적용 법률은 개정 표시 없는 '부가가치세법'(2013. 7. 1. 이후 체계). 대상 과세기간 2012년 제2기~2017년 제1기(supply_period는 개시일, 계산).",
+    "legal_rules": [
+     "사업자가 과세사업과 비과세사업을 겸영하는 경우 과세사업과 비과세사업에 관련된 매입세액은 원칙적으로 실지귀속에 따라 계산하여야 하고, 그 매입세액이 오로지 비과세사업에 관련되는 경우에는 이를 매출세액에서 공제할 수 없다.",
+     "'면세사업 등'에는 면세사업과 부가가치세가 과세되지 아니하는 재화 또는 용역을 공급하는 사업이 포함되며, 그에 관련된 매입세액은 불공제된다(부가가치세법 제29조 제8항, 제39조 제1항 제7호)."
+    ]
+   }
+  ],
+  "quote": "사업자가 과세사업과 비과세사업을 겸영하는 경우에 과세사업과 비과세사업에 관련된 매입세액은 원칙적으로 실지귀속에 따라 계산하여야 하고, 그 매입세액이 오로지 비과세사업에 관련되는 경우에는 이를 매출세액에서 공제할 수 없다."
+ },
+ {
+  "case": "2023두41314",
+  "date": "2025-05-29",
+  "file": "대법원_2025-05-29_2023두41314.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(2017. 12. 19. 법률 제15223호로 개정되기 전의 것)",
+   "law_promulgation_no": "15223"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실제로 물품을 공급받은 모회사들이 횡령 목적으로 기존 자회사(페이퍼컴퍼니) 사업자등록을 이용하여 자회사를 '공급받는 자'로 한 세금계산서(② 세금계산서)를 수취한 경우 매입세액 공제 여부",
+    "supply_period": "2011-01-01",
+    "invoice_received": true,
+    "invoice_kind": "tax_invoice",
+    "invoice_defect": "other",
+    "defect_note": "거래처들로부터 라면스프 원료·포장박스를 실제 공급받은 것은 원고 모회사들인데 세금계산서상 '공급받는 자'는 자회사들로 기재되어 '공급받는 자의 등록번호'가 사실과 다름. 명의자(자회사) 입장에서는 재화 공급 없는 가공 세금계산서에 해당.",
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": false,
+    "holding": "not_deductible",
+    "holding_reason": "invoice_defect",
+    "holding_note": "원심은 모회사들이 자회사 명의만 빌려 자기 계산과 책임으로 사업했다고 보아(2016두62726 류) ② 세금계산서가 사실과 다르지 않다며 공제를 인정했으나, 대법원은 자회사 설립·인수 경위, 기존 사업자등록 이용 양태, 횡령 목적, 내부거래 세금계산서 발급 등에 비추어 모회사들이 단순 명의차용이 아니라 제3자(자회사)의 거래행위를 나타내는 세금계산서를 수수한 것이므로 사실과 다른 세금계산서로서 매입세액 불공제라며 파기환송. 대상 기간 2011년 1기~2017년 2기(supply_period는 개시일, 계산).",
+    "legal_rules": [
+     "세금계산서 필요적 기재사항이 '사실과 다르다'는 것은 거래계약서 등 형식적 기재내용에도 불구하고 재화 등을 실제로 공급하거나 공급받는 주체나 가액, 시기 등과 일치하지 아니하는 경우를 가리킨다.",
+     "제3자의 위임 아래 제3자의 사업자등록을 이용하여 실제 거래를 하면서 제3자 명의로 세금계산서를 발급·수취한 경우, 실제 거래 사업자와 명의자가 다르므로 필요적 기재사항이 사실과 다르게 적힌 경우에 해당하고, 거래상대방이 명의위장 사실을 몰랐다는 특별한 사정이 없는 한 매입세액은 공제 또는 환급받을 수 없으며, 명의자 측에서는 가공 세금계산서 발급·수취에 해당한다.",
+     "자신이 직접 사업체를 운영하면서 형식적으로 사업자등록 명의만 제3자로 한 경우에는 실제 운영자가 세금계산서 발급·수취 주체이므로, 제3자 명의 세금계산서라도 기재된 수량의 재화가 기재된 가격대로 공급되었다면 사실과 다른 세금계산서나 가공 세금계산서가 아니다.",
+     "실제 운영자를 예외적으로 세금계산서 발급·수취 주체로 인정할지는 세원 포착 곤란 정도와 세금탈루 가능성을 기준으로, 명의자와 실제 운영자의 관계, 명의 사용의 동기·목적·경위·시기, 사업 내용과 거래 방식, 수익·비용 관리 및 자금 운영, 명의자의 관여 정도와 이익 유무 등을 종합하여 신중하게 판단하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "라면 완제품 생산업체(원고 1)가 실제 공급자(모회사)가 아닌 자회사 명의 세금계산서(① 세금계산서)를 수취한 경우의 매입세액 불공제 및 위장수취가산세 제척기간",
+    "supply_period": "2011-01-01",
+    "invoice_received": true,
+    "invoice_kind": "tax_invoice",
+    "invoice_defect": "false_supplier",
+    "defect_note": "원고 1 회사가 원고 모회사들로부터 물품을 실제 공급받았음에도 자회사들 명의로 발급된 세금계산서를 수취함.",
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": true,
+    "excluded_category": "none",
+    "registration_note": null,
+    "payer_is_supplied": true,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고 성북세무서장은 ① 세금계산서 매입세액을 불공제하고 위장수취가산세 등을 부과하였으나, 대법원에서는 원고 1 회사의 상고이유인 위장수취가산세의 10년 장기부과제척기간 적용만 판단(원심 지지, 상고 기각)하였고 매입세액 불공제 자체는 독립적으로 판단하지 않음. 선의 여부 판단 없음.",
+    "legal_rules": [
+     "납세자가 부정행위로 구 국세기본법 제26조의2 제1항 제1호의2 각 목의 가산세 부과대상이 될 경우 본세 포탈이나 그 인식 여부와 무관하게 해당 가산세에 10년의 장기부과제척기간이 적용된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "모회사들·자회사들에 대한 세금계산서미발급가산세, 가공발급·수취가산세, 지출증빙미수취가산세 및 가산세 부과제척기간",
+    "supply_period": "2011-01-01",
+    "invoice_received": null,
+    "invoice_kind": null,
+    "invoice_defect": null,
+    "defect_note": null,
+    "good_faith": null,
+    "other_facts_confirm": null,
+    "date_within_period": null,
+    "business_related": null,
+    "excluded_category": null,
+    "registration_note": null,
+    "payer_is_supplied": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "가산세 쟁점. 세금계산서 발급·수취 주체는 명의자인 자회사이므로 모회사들은 세금계산서 미발급에 해당하고, 자회사 명의 ①·② 세금계산서는 가공 발급·수취에 해당하여 각 가산세 요건이 충족될 소지가 크다며 원심 파기. 본세에 10년 제척기간이 적용되면 무신고·과소신고·납부불성실가산세에도 10년이 적용된다고 봄.",
+    "legal_rules": [
+     "구 국세기본법 제26조의2 제1항 제1호의 10년 부과제척기간이 적용되는 '국세'에는 무신고·과소신고·납부불성실가산세 등도 포함된다."
+    ]
+   }
+  ],
+  "quote": "재화 등을 공급하거나 공급받은 자가 제3자의 위임 아래 제3자의 사업자등록을 이용하여 실제 거래를 하면서 제3자 명의로 된 세금계산서를 발급·수취한 경우 … 실제 거래를 한 사업자로부터 재화 등을 공급받은 거래상대방이 제3자 명의로 된 세금계산서가 명의위장된 것임을 몰랐다는 특별한 사정이 없는 한 해당 매입세액은 공제 또는 환급받을 수 없다."
+ }
+]

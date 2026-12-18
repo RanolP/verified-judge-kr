@@ -1,0 +1,2151 @@
+[
+ {
+  "case": "98두16682",
+  "date": "2000-03-28",
+  "file": "대법원_2000-03-28_98두16682.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것)",
+   "law_promulgation_no": "4804"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득처분(상여) 후 소송에서 같은 소득금액이 대표이사·출자자에게 현실귀속되었다고 처분사유를 변경할 수 있는지",
+    "kind": "other",
+    "event_date": "1988-12-31",
+    "disposition": "bonus",
+    "recipient": null,
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 가공 영업권 취득자금 반환 명목 지급액을 사외유출로 보아 소외 1~4에게 상여로 소득처분하였다가 소송 중 현실귀속 소득(근로소득·기타소득)으로 처분사유를 변경하였다. 대법원은 이를 처분의 동일성 범위 내 처분사유 변경으로 허용하고 제척기간·소멸시효는 당초 처분시 기준이라고 본 원심을 지지하였다. 주주 겸 대표이사 소외 1의 근로소득 부분은 상고기각으로 유지되었다.",
+    "legal_rules": [
+     "과세관청은 사실심 변론종결시까지 소득처분과 별도로 같은 소득금액이 대표이사나 출자자에게 현실적 소득으로 귀속되었다고 주장하며 합산과세되는 종합소득 범위 안에서 소득의 원천만을 달리 주장할 수 있다(처분사유 변경).",
+     "처분의 동일성 범위 내 처분사유 변경은 새로운 처분이 아니므로 제척기간·소멸시효 경과 여부는 당초 처분시를 기준으로 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "주주(소외 2·3·4)가 차입금 반환 명목으로 받은 금원이 구 소득세법 제25조 제1항 제12호의 기타소득인지",
+    "kind": "disposition",
+    "event_date": "1988-12-31",
+    "disposition": "other_income",
+    "recipient": "shareholder",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 주주 소외 2·3·4(소외 4는 주주 겸 비상근이사)에게 지급된 금원이 현실귀속된 기타소득이라 보아 징수처분을 적법하다 했다. 대법원은 그 금원 자체는 자산 무상·저가 이용 이익인 '경제적 이익'이 아니어서 기타소득에 해당할 수 없다며 원심을 파기환송하였다. 당초 처분은 상여 소득처분이었고 변경된 처분사유가 기타소득 현실귀속이다.",
+    "legal_rules": [
+     "법인의 주주가 법인으로부터 차입금 반환 명목으로 지급받은 금원 그 자체는 구 소득세법 제25조 제1항 제12호 소정의 기타소득에 해당될 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "원천징수 과세표준에 원천징수 대상 아닌 부동산소득·사업소득을 합산한 것의 위법 여부",
+    "kind": "other",
+    "event_date": "1988-12-31",
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고가 원고가 지급하지 않은 소외 2의 부동산소득금액 및 소외 3의 사업소득금액까지 합산해 원천징수세액을 산정했는데, 원심이 증거 없다고 배척한 것은 채증법칙 위배·심리미진이라며 파기하였다.",
+    "legal_rules": [
+     "구 소득세법 제142조 제1항 등에 규정된 소득 이외의 소득금액은 소득세 원천징수의 대상이 될 수 없다."
+    ]
+   }
+  ],
+  "quote": "법인의 주주가 법인으로부터 차입금 반환 명목으로 지급받은 금원 그 자체는 구 소득세법 제25조 제1항 제12호 소정의 '기타소득'에 해당될 수 없다."
+ },
+ {
+  "case": "99두3324",
+  "date": "2001-09-14",
+  "file": "대법원_2001-09-14_99두3324.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것); 구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "4804"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "위헌 결정된 구 법인세법 제32조 제5항 근거 처분을 취소한 재결 후 현실귀속 소득으로 한 재처분이 재결 기속력에 반하는지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "국세심판소가 위헌 법률 근거 상여처분에 따른 징수처분을 취소하자 피고가 횡령금 현실귀속 근로소득 등으로 재처분하였다. 대법원은 재결의 위법사유를 시정·보완한 새로운 처분으로 기속력에 반하지 않는다는 원심을 지지했다.",
+    "legal_rules": [
+     "부과처분 취소재결이 있는 경우 처분청은 재결의 취지에 반하지 않는 한 재결에 적시된 위법사유를 시정·보완하여 새로 부과할 수 있고 이는 재결의 기속력에 저촉되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "대주주 겸 실질적 경영자가 횡령한 금원(1992~1994 사업연도)이 근로소득인지 및 사후 변제가 납세의무에 영향이 있는지",
+    "kind": "disposition",
+    "event_date": "1994-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": false,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "재처분은 소득처분이 아니라 소외인에게 현실귀속된 갑종근로소득으로 본 것이다. 원심은 대주주이자 실질적 경영자인 소외인의 횡령금이 근로소득이고 사후 변제해도 달리 볼 것이 아니라고 했고, 대법원은 이를 지지했다. recovered=false는 사후 환원이 '특별한 사정'이 아니라는 취지다.",
+    "legal_rules": [
+     "법인의 대표이사 또는 실질적 경영자 등이 지위를 이용하여 법인의 수익을 사외유출시켜 자신에게 귀속시킨 금원 중 법인의 사업을 위하여 사용된 것이 분명하지 아니한 것은 특별한 사정이 없는 한 상여 내지 임시적 급여로서 근로소득에 해당한다.",
+     "대표이사 또는 실질적 경영자 등의 횡령 등 자금 유용행위는 애당초 회수를 전제로 한 것이 아니어서 지출 자체로 이미 사외유출에 해당하고, 일단 소득세 납세의무가 성립하면 사후에 귀속자가 소득금액을 법인에 환원시켜도 이미 발생한 납세의무에 영향이 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "원고 2의 1995 사업연도 사외유출액을 대주주 겸 실질적 경영자에 대한 상여로 소득처분하여 한 원천징수처분의 적법 여부",
+    "kind": "disposition",
+    "event_date": "1995-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": false,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "1995 사업연도분은 개정 법인세법 제32조 제5항 및 시행령 제94조의2 제1항 제1호 단서에 의한 상여 소득처분으로 소득금액변동통지일에 지급 의제되었다. 대법원은 위헌 주장을 배척하고 원심을 유지했다.",
+    "legal_rules": [
+     "소득처분에 의한 상여는 소득금액변동통지일에 지급된 것으로 의제된다(소득세법 제20조 제1항 제1호 (다)목에 직접 근거)."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "원고 1의 1995년 귀속 갑종근로소득세 납부불성실가산세 부과에 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": "1995-12-31",
+    "disposition": "bonus",
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "소득금액변동통지 후 자진납부하지 않아 가산세를 부과한 데 정당한 사유가 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "가산세는 납세자의 고의·과실을 고려하지 않는 행정상 제재이나, 의무해태를 탓할 수 없는 정당한 사유가 있으면 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "법인의 대표이사 또는 실질적 경영자 등의 횡령 등 법인의 자금을 유용하는 행위는 애당초 회수를 전제로 하여 이루어진 것이 아니어서 그 금액에 대한 지출 자체로서 이미 사외유출에 해당하고, 그 사외유출금 중 대표이사 또는 실질적 경영자 등에게 귀속된 부분에 관하여 일단 소득세 납세의무가 성립하면 사후에 그 귀속자가 소득금액을 법인에게 환원시켰다고 하더라도 이미 발생한 납세의무에 영향을 미칠 수 없는 것이다."
+ },
+ {
+  "case": "2000두3726",
+  "date": "2002-01-11",
+  "file": "대법원_2002-01-11_2000두3726.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것)",
+   "law_promulgation_no": "4804"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표이사 가수금으로 계상한 매출누락액이 사외유출되어 대표이사에게 근로소득으로 귀속되었는지",
+    "kind": "disposition",
+    "event_date": "1994-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": false,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "피고는 매출누락액이 사외유출되어 대표이사에게 현실귀속되었다며 원천징수 갑종근로소득세를 징수했다. 원심은 가공부채 계상 후 회사 자금으로 사용했으니 사외유출이 아니라고 했으나, 대법원은 반제 예정 가수금으로 계상한 이상 매출누락액은 대표이사에게 귀속된 것이고 사업상 사용·징수처분 후 상계 대체처리는 영향이 없다며 파기환송했다.",
+    "legal_rules": [
+     "법인이 매출액을 장부에 기재하지 않은 경우 특별한 사정이 없는 한 매출누락액 전액이 사외유출된 것으로 보아야 하고, 사외유출이 아니라는 특별사정은 법인이 입증하여야 한다.",
+     "매출대금을 대표이사로부터의 단기 차입금(반제할 채무)인 가수금으로 계상한 경우, 명목만의 가공채무라는 등 특별한 사정이 없는 한 매출누락액은 이미 사외유출되어 대표이사에게 귀속된 것으로 보아야 한다."
+    ]
+   }
+  ],
+  "quote": "법인이 매출사실이 있음에도 불구하고 그 매출액을 장부에 기재하지 아니한 경우에는 특별한 사정이 없는 한 매출누락액 전액이 사외로 유출된 것으로 보아야 하고, 이 경우 그 매출누락액이 사외로 유출된 것이 아니라고 볼 특별사정은 이를 주장하는 법인이 입증하여야 하며"
+ },
+ {
+  "case": "2001두7268",
+  "date": "2002-09-04",
+  "file": "대법원_2002-09-04_2001두7268.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "한보에 귀속된 바 없는 가공노무비 상당액을 한보에서 사외유출된 것으로 보아 상여처분하고 한 1997년분 근로소득세 원천징수 징수처분이 당연무효인지",
+    "kind": "disposition",
+    "event_date": "1997-12-31",
+    "disposition": "bonus",
+    "recipient": null,
+    "outflow": false,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "not_outflow",
+    "holding_note": "원심은 가공노무비 상당 공사대금이 한보에 실제 귀속된 바 없어 상여처분에 과세요건사실 오인의 중대한 하자가 있으나, 도급계약 존재·장부상 귀속 처리 등 오인할 객관적 사정이 있어 하자가 명백하지 않다고 보았다. 대법원은 이를 지지하여 위법하나 당연무효는 아니라는 결론을 유지했다(원고 상고 기각).",
+    "legal_rules": [
+     "과세대상이 되지 않는 사실관계를 과세대상으로 오인할 만한 객관적 사정이 있고 사실관계를 정확히 조사해야 밝혀질 수 있는 경우라면 하자가 중대하더라도 명백하지 않아 당연무효가 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "특수관계인으로부터 광업권 고가매입 및 저리 대여의 부당행위계산 해당 여부",
+    "kind": "other",
+    "event_date": "1995-12-31",
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "광업권 시가 차액과 이자율 차액을 1995 사업연도 익금산입한 처분이 적법하다는 원심을 지지했다.",
+    "legal_rules": [
+     "부당행위계산 해당 여부(경제적 합리성 유무)는 제반 사정을 구체적으로 고려하여 건전한 사회통념이나 상관행에 비추어 비정상적인지 여부로 판단한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "정리회사에 대한 증액경정 조세채권을 정리채권으로 신고하지 않아 실권되었는지",
+    "kind": "other",
+    "event_date": "1995-12-31",
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "제3·4차 증액경정 부분은 제2회 관계인집회일까지 신고되지 않아 실권 소멸했으므로 위법하다는 원심을 지지했다(피고 상고 기각).",
+    "legal_rules": [
+     "정리절차 개시 전 과세요건이 충족된 조세채권은 정리채권이 되고, 늦어도 제2회 관계인집회일 전까지 신고하지 않으면 실권 소멸된다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "가공노무비·소비대차 형식에도 불구하고 횡령금이 한보가 아니라 한보철강에서 직접 사외유출된 것인지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": null,
+    "recipient": "other_person",
+    "outflow": false,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "not_outflow",
+    "holding_note": "원심은 한보철강-한보 간 대여계약과 가공노무비 증액이 통정허위표시로 무효이고, 한보에서 직접 유출된 295억여 원을 제외한 7,037억여 원은 한보의 순자산증가와 무관하게 한보철강에서 직접 사외유출된 것이라 보았다. 대법원은 법적 형식이 아니라 실질적 당사자 의사에 따라 사외유출 여부를 판단해야 한다며 피고 상고를 기각했다. 한보 측 처분 중 해당 부분이 위법하다는 결론이 유지되었다(outflow=false는 한보로부터의 유출 기준).",
+    "legal_rules": [
+     "가공노무비 계상이나 소비대차 관계가 있는 양 법적 형식을 취했는지에 관계없이 실질적인 당사자의 의사나 사정 등에 비추어 사외유출 여부를 판단하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2001두2560",
+  "date": "2002-12-06",
+  "file": "대법원_2002-12-06_2001두2560.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것)",
+   "law_promulgation_no": "4804"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표이사가 작성한 매출누락 자인 확인서의 증거가치",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "압수 장부 등과 대표이사 확인서에 근거한 매출누락 인정을 지지했다.",
+    "legal_rules": [
+     "세무조사 과정에서 납세의무자로부터 가공거래 자인 확인서를 받았다면 강제 작성이나 내용 미비 등 특별한 사정이 없는 한 그 증거가치는 쉽게 부인할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "매출누락액이 사외유출되어 대표이사에게 근로소득으로 현실귀속되었는지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "대표이사가 매출누락금을 모두 개인용도에 사용했다고 진술·확인했고 1987년부터 대표이사로 근무한 점 등에 비추어 매출누락금 전액이 사외유출되어 대표이사에게 현실귀속되었다는 원심을 지지했다(현실귀속 전제 근로소득세 부과).",
+    "legal_rules": [
+     "법인이 매출액을 장부에 기재하지 않은 경우 특별한 사정이 없는 한 원가상당액을 포함한 매출누락액 전액이 사외유출된 것으로 보아야 하고, 사외유출이 아니라는 특별사정은 법인이 입증하여야 한다."
+    ]
+   }
+  ],
+  "quote": "법인이 매출사실이 있음에도 불구하고 그 매출액을 장부에 기재하지 아니한 경우에는 특별한 사정이 없는 한 원료매입비 등 원가상당액을 포함한 매출누락액 전액이 사외로 유출된 것으로 보아야 하고, 이 경우 그 매출누락액이 사외로 유출된 것이 아니라고 볼 특별사정은 이를 주장하는 법인이 입증하여야 한다."
+ },
+ {
+  "case": "2002두1854",
+  "date": "2003-04-11",
+  "file": "대법원_2003-04-11_2002두1854.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 해외법인 매출채권 인정이자를 기타소득으로 처분하게 한 시행령 제106조 제1항 제1호 (라)목이 위임범위를 벗어났는지",
+    "kind": "disposition",
+    "event_date": "1998-12-31",
+    "disposition": "other_income",
+    "recipient": "other_person",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "피고는 특수관계 해외법인에 대한 미회수 매출채권 인정이자를 1997·1998 사업연도 익금산입하고 해외법인들의 기타소득으로 처분했다. 대법원은 법인세법 제67조의 '등'은 예시이고 (라)목은 상여·배당·기타사외유출에 속하지 않는 사외유출을 기타소득으로 처분하게 한 것으로 위임범위 내라는 원심을 지지했다.",
+    "legal_rules": [
+     "법인세법 제67조는 소득처분 종류를 네 가지로 한정하지 않고 사외유출 유형·기준을 대통령령에 위임한 것이므로, 시행령 제106조 제1항 제1호 (라)목이 그 밖의 사외유출을 기타소득으로 처분하도록 한 것은 위임범위 내이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "현실적 현금 유출이 없는 인정이자 상당액도 '사외에 유출된 것이 분명한 경우'인지",
+    "kind": "disposition",
+    "event_date": "1998-12-31",
+    "disposition": "other_income",
+    "recipient": "other_person",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "매출채권을 장기간 방치해 인정이자 상당액이 사외유출된 것과 같은 결과가 된 경우도 사외유출이 분명한 경우라는 원심을 지지했다.",
+    "legal_rules": [
+     "법인세법 시행령 제106조 제1항 제1호의 '익금에 산입한 금액이 사외에 유출된 것이 분명한 경우'라 함은 반드시 현실적인 현금의 유출이나 유입이 있어야 하는 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "법인세법시행령 제106조 제1항 제1호에서 \"익금에 산입한 금액이 사외에 유출된 것이 분명한 경우\"라 함은 반드시 현실적인 현금의 유출이나 유입이 있어야 하는 것이 아니다."
+ },
+ {
+  "case": "2001두403",
+  "date": "2003-09-05",
+  "file": "대법원_2003-09-05_2001두403.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1996. 12. 30. 법률 제5192호로 개정되기 전의 것)",
+   "law_promulgation_no": "5192"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "잉여금 증감에 따라 익금산입된 카드 수수료 등을 작성요령에 따라 기타사외유출로 처분했더라도 사외유출이 분명하지 않으면 유보소득 계산시 공제할 수 없는지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "retained",
+    "recipient": null,
+    "outflow": false,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "not_outflow",
+    "holding_note": "원고는 소득금액조정합계표 작성요령 제4호 단서에 따라 카드 수수료 등을 기타사외유출로 처분해 유보소득에서 공제했다. 대법원은 작성요령은 행정규칙에 불과하고 사외유출되지 않은 금액은 기타사외유출로 보아 공제할 수 없다는 원심을 지지했다(과세관청의 유보소득 계산 적법).",
+    "legal_rules": [
+     "익금산입되어 세무조정된 금액 중 사외유출이 분명한 경우에만 귀속자에 따라 배당·상여·기타소득·기타사외유출로 처분하고, 사외유출되지 않은 금액은 유보소득 계산시 공제할 수 없다.",
+     "소득금액조정합계표 작성요령은 행정규칙에 불과하여 과세관청이나 국민을 기속하지 않으므로, 이에 따라 기타사외유출로 처분했더라도 사외유출이 분명하지 않으면 공제할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "신의성실 원칙·비과세관행·소급과세금지 위반 여부",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "작성요령에 따른 서류 첨부는 공적 견해표명이 아니고 원고에게 귀책사유가 있으며 비과세관행 증거도 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "과세관청 행위에 신의칙이 적용되려면 공적 견해표명, 신뢰에 귀책사유 없음, 신뢰에 따른 행위, 이익 침해가 있어야 하고, 조세법령 규정내용 및 행정규칙 자체는 공적 견해표명이 아니다.",
+     "국세기본법 제18조 제3항의 관행은 불특정 일반납세자에게 이의 없이 받아들여진 정도여야 하고 그 입증책임은 납세자에게 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "가산세 부과에 정당한 사유가 있는지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "사외유출되지 않은 금액을 기타사외유출로 처분할 수 없음을 알 수 있었으므로 정당한 사유가 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "가산세는 고의·과실을 고려하지 않는 행정상 제재이나 의무해태를 탓할 수 없는 정당한 사유가 있으면 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "비록 납세의무자가 소득금액조정합계표 작성요령 제4호 단서에 의하여 잉여금 증감에 따라 익금산입된 금원을 기타 사외유출로 처분하였다고 하더라도 그 금원이 사외에 유출된 것이 분명하지 아니한 경우에는 이를 기타 사외유출로 보아 유보소득을 계산함에 있어 공제할 수 없다."
+ },
+ {
+  "case": "2002두9254",
+  "date": "2004-04-09",
+  "file": "대법원_2004-04-09_2002두9254.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실질상 피용자인 대표이사의 횡령액(손해배상채권 보유·회수조치)을 사외유출로 보아 대표자 상여로 소득처분한 것의 적법 여부",
+    "kind": "disposition",
+    "event_date": "1997-12-31",
+    "disposition": "bonus",
+    "recipient": "employee",
+    "outflow": false,
+    "estimated": false,
+    "real_representative": false,
+    "already_taxed_recipient": null,
+    "recovered": true,
+    "holding": "unlawful",
+    "holding_reason": "not_outflow",
+    "holding_note": "전임 대표이사가 부지 매입가를 부풀려 약 560억 원을 횡령했고 피고는 대표자 상여로 소득처분했다. 원심은 그가 직함과 달리 실질적으로 까르푸 그룹의 피용자이고 원고가 손해배상채권을 보유하며 국내외 소송·계좌동결 등으로 횡령을 추인하지 않았으므로 사외유출이 아니라고 보았고, 대법원은 이를 지지했다(피고 상고 기각). recovered=true는 회수 의사가 명확하다는 의미다.",
+    "legal_rules": [
+     "대표이사 또는 실질적 경영자 등이 지위를 이용해 사외유출시켜 자신에게 귀속시킨 금원 중 법인 사업에 사용된 것이 분명하지 않은 것은 특별한 사정이 없는 한 근로소득에 해당한다.",
+     "피용자가 법인 업무와 무관하게 개인적 이익을 위해 법인 자금을 횡령하여 법인이 손해배상채권을 취득하는 경우 곧바로 사외유출로 볼 수 없고, 법인이나 실질적 경영자의 묵인, 채권회수포기 등 회수하지 않겠다는 의사를 객관적으로 나타낸 경우에만 사외유출로 보아 상여로 소득처분할 수 있다.",
+     "대표이사 직위에 있더라도 실질상 피용자의 지위에 있으면 마찬가지이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "횡령으로 인한 손해배상채권이 대손충당금 설정 대상 채권인지",
+    "kind": "other",
+    "event_date": "1998-12-31",
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "대손충당금 설정 대상은 외상매출금·대여금 등에 한하고 횡령 손해배상채권은 포함되지 않는다는 원심을 지지했다(원고 상고 기각).",
+    "legal_rules": [
+     "횡령행위로 인한 손해배상채권은 대손충당금을 설정하여 손비로 인정받을 수 있는 채권(외상매출금·대여금 기타 이에 준하는 채권)에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2003두1059",
+  "date": "2004-07-09",
+  "file": "대법원_2004-07-09_2003두1059.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것)",
+   "law_promulgation_no": "4804"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주주 김상윤·박종업에게 지급된 토지취득 가지급금의 인정이자 상당액이 주주에게 현실귀속된 기타소득인지",
+    "kind": "disposition",
+    "event_date": "1994-12-31",
+    "disposition": "other_income",
+    "recipient": "shareholder",
+    "outflow": false,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "not_outflow",
+    "holding_note": "원심은 가지급금이 토지취득자금 무상대여이므로 인정이자 상당 이익이 주주들에게 현실귀속되었다고 했다. 대법원은 가지급금 실질이 회사가 골프장 부지 취득에 사업상 사용한 것이어서 사외유출·현실귀속으로 보기 어렵다며 파기했다(피고도 이들 주주는 수입이 없다고 자인).",
+    "legal_rules": [
+     "부당행위계산 부인으로 과세표준 계산상으로만 산출된 소득처럼 행위 실질상 소득이 현실적으로 귀속될 개연성조차 없으면 출자자 등에게 현실귀속되었다고 볼 수 없다.",
+     "부당행위계산 부인 결과를 고려하지 않고 행위 실질을 파악한 결과 법인 소득이 사외유출되어 출자자 등에게 현실귀속되고 법인 사업에 사용된 것이 분명하지 않으면 특별한 사정이 없는 한 현실귀속소득으로 소득세 과세대상이 된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "최대주주 박성철에게 토지취득 소요자금보다 많이 지급된 가지급금의 인정이자 상당액이 현실귀속 소득인지",
+    "kind": "disposition",
+    "event_date": "1994-12-31",
+    "disposition": "other_income",
+    "recipient": "shareholder",
+    "outflow": null,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "피고 주장대로 박성철에게 소요자금 초과 가지급금이나 매수하지 않은 토지 관리비 명목 지급이 있었는지, 그 경위·용도를 심리해 실질에 따라 판단하라며 환송했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "토지 고가매입액이 주주들에게 현실귀속된 배당소득인지",
+    "kind": "disposition",
+    "event_date": "1992-12-31",
+    "disposition": "dividend",
+    "recipient": "shareholder",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "원심은 감정결과로 정상시가를 정하고, 주주들이 가지급금 공제 후 대금을 직접 받고 회사 비용으로 취득한 토지 일부를 계속 보유한 점 등으로 고가매입액이 주주들에게 현실귀속되었고 배당소득으로 추인된다고 보았다. 대법원은 이를 지지했다(피고 상고 아닌 원고 상고 기각 부분).",
+    "legal_rules": [
+     "사외유출된 소득이 출자자 등에게 현실귀속되었는지와 그 소득의 종류는 사실심의 자유심증에 의한 사실인정 문제로 간접사실에 의한 추인을 배제하지 않는다.",
+     "법인의 출자자가 사외유출된 법인의 소득을 확정적으로 자신에게 귀속시켰다면 특별한 사정이 없는 한 주주총회 결의, 배당가능이익 존부, 출자비율 여부와 관계없이 배당소득으로 추인할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2003두15300",
+  "date": "2005-05-12",
+  "file": "대법원_2005-05-12_2003두15300.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "귀속불분명으로 실질적 대표자 상여처분(통지 송달 하자로 위법)한 매출누락액을 소송 중 대표자 현실귀속 소득으로 처분사유 변경한 경우 현실귀속이 증명되었는지",
+    "kind": "disposition",
+    "event_date": "1998-12-31",
+    "disposition": "bonus",
+    "recipient": "unclear",
+    "outflow": null,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 1998 사업연도 매출누락액을 귀속불분명으로 보아 실질적 대표자인 원고에 대한 상여로 소득처분하고 종합소득세를 부과했으나, 원심은 소득금액변동통지 송달 하자로 그 과세가 위법하다고 보고 변경된 현실귀속 사유로 처분을 적법하다 했다. 대법원은 장부 기재가 임의로 된 것이고 공사대금 상당 부분이 원고 아닌 자에게 지급되었을 여지가 있어 원고에게 현실귀속되었다고 인정하기 어렵다며 파기했다(현실귀속 미증명).",
+    "legal_rules": [
+     "소득처분에 의한 의제소득과 달리 사외유출된 소득이 대표자 등에게 실지 귀속되었음을 이유로 소득세를 부과하려면 과세관청이 현실적 귀속 사실과 소득의 종류를 주장·입증하여야 한다.",
+     "법인으로부터 사외유출된 소득의 귀속자가 분명하지 않은 경우 그것이 대표이사 등에게 현실적으로 귀속되었다고 추정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "법인세법 소정의 소득금액을 지급한 것으로 의제하는 소득처분의 경우와는 달리, 사외유출된 소득이 대표자 등에게 실지 귀속되었음을 이유로 대표자 등에 대한 소득세 부과처분이 적법하다고 하려면, 과세관청으로서는 사외로 유출된 소득이 대표자 등에게 현실적으로 귀속된 사실 및 그 소득의 종류를 주장·입증하여야 하는 것이고"
+ },
+ {
+  "case": "2002두1878",
+  "date": "2006-04-20",
+  "file": "대법원_2006-04-20_2002두1878.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득금액변동통지에 대한 심사청구서 제출을 감액경정청구로 보아 경정거부처분이 존재하는지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 서면은 심사청구일 뿐 경정청구가 아니고 피고의 의견서 송부는 거부처분이 아니므로 주위적 청구 각하가 옳다며 이 부분 상고를 기각했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "소득처분에 따른 소득금액변동통지가 항고소송 대상인 행정처분인지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "전원합의체 다수의견은 소득금액변동통지가 원천징수의무자인 법인의 납세의무에 직접 영향을 미치는 조세행정처분이라며 종전 판례를 변경했다. 예비적 청구를 각하한 원심을 파기하고 제1심판결을 취소해 제1심법원으로 환송했다(반대의견 2, 보충의견 1).",
+    "legal_rules": [
+     "과세관청의 소득처분과 소득금액변동통지가 있으면 법인은 통지서를 받은 날 귀속자에게 소득금액을 지급한 것으로 의제되어 원천징수 소득세 납세의무가 성립·확정되므로, 소득금액변동통지는 항고소송의 대상이 되는 조세행정처분이다."
+    ]
+   }
+  ],
+  "quote": "소득금액변동통지는 원천징수의무자인 법인의 납세의무에 직접 영향을 미치는 과세관청의 행위로서, 항고소송의 대상이 되는 조세행정처분이라고 봄이 상당하다."
+ },
+ {
+  "case": "2004두4604",
+  "date": "2006-07-13",
+  "file": "대법원_2006-07-13_2004두4604.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특별부가세 부과고지 절차 하자 및 직권취소된 종전 처분 하자의 승계 여부",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "납세고지서 기재사항 충족, 종전 처분 하자는 직권취소로 소멸하여 새 처분에 승계되지 않는다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "사업 폐지로 추징되는 감면 특별부가세의 자진 납부기한과 미납부가산세",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 1998 사업연도에 납세의무가 성립했다며 1999. 3. 31.부터 미납부가산세를 인정했으나, 대법원은 추징사유(사업 폐지)가 발생한 과세연도의 신고기한이 납부기한이라며 이 부분을 파기환송했다.",
+    "legal_rules": [
+     "특별부가세 감면 후 3년 이내 사업을 폐지한 경우 그 추징사유가 발생한 과세연도의 과세표준 신고기한이 감면세액에 대한 특별부가세의 자진 납부기한이 된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "대표이사(귀속자)에 대한 상여 소득처분에 기한 종합소득세 납세의무 성립시기와 법인통지 미송달의 영향",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "법인에 대한 소득금액변동통지서가 송달되지 않았더라도 귀속자인 대표이사 원고 2에게 소득자통지용 소득금액변동통지서가 적법하게 송달된 이상 그에 대한 종합소득세 부과는 정당하다는 원심 결론을 지지했다.",
+    "legal_rules": [
+     "상여 소득처분의 경우 법인의 원천징수의무는 소득금액변동통지서 송달일에 성립하나, 귀속자에 대하여는 통지 송달 여부와 상관없이 소득처분이 있으면 '법인세법에 의하여 상여로 처분된 금액'으로 근로소득세 과세대상이 되고 해당 사업연도 중 근로제공일이 수입시기이므로 귀속 과세기간 종료시에 종합소득세 납세의무가 성립한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "확정신고의무가 면제된 근로소득자에게 원천징수 누락분을 종합소득세(가산세 포함)로 부과할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "소득자통지용 소득금액변동통지를 받고도 추가신고·자진납부를 하지 않았으므로 불성실가산세를 포함한 종합소득세 부과가 정당하다는 원심을 지지했다.",
+    "legal_rules": [
+     "근로소득만 있어 확정신고의무가 면제된 거주자라도 갑종근로소득세 원천징수가 누락된 이상 종합소득세로 부과할 수 있다."
+    ]
+   }
+  ],
+  "quote": "그 소득의 귀속자에 대하여는 법인에 대한 소득금액변동통지가 송달되었는지 여부와 상관없이 소득처분이 있게 되면 소득세법 제20조 제1항 제1호 (다)목 소정의 '법인세법에 의하여 상여로 처분된 금액'에 해당하여 근로소득세의 과세대상이 되고"
+ },
+ {
+  "case": "2004두9944",
+  "date": "2006-07-27",
+  "file": "대법원_2006-07-27_2004두9944.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인에 대한 법인세 고지 하자가 소득금액변동통지(소득처분)의 효력에 영향을 미치는지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "법인세 고지절차에 하자가 있더라도 소득금액변동통지가 무효로 되지 않는다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "대표이사(귀속자)에 대한 상여 소득처분에 기한 종합소득세 납세의무 성립시기와 법인통지 미송달의 영향",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "법인통지용 소득금액변동통지서가 송달되지 않았더라도 귀속자인 대표이사 원고에게 소득자통지용 통지서가 적법하게 송달된 이상 종합소득세 부과처분은 정당하다는 원심 결론을 지지했다.",
+    "legal_rules": [
+     "상여 소득처분의 귀속자에 대하여는 법인에 대한 소득금액변동통지 송달 여부와 상관없이 소득처분이 있으면 근로소득세 과세대상이 되고, 귀속 과세기간 종료시에 종합소득세 납세의무가 성립한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "소득처분으로 변동된 소득에 대한 추가 납부불이행 납부불성실가산세의 기산점",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 각 귀속연도 확정신고기한 다음날부터 가산세를 기산한 처분을 정당하다 했으나, 대법원은 소득금액변동통지서를 받은 날이 속하는 달의 다음달 말일의 다음날부터 기산해야 한다며 가산세 부분을 파기환송했다. 신고불성실가산세 부과 자체와 처분 시기에 관한 주장은 배척되었다.",
+    "legal_rules": [
+     "확정신고기한 경과 후 소득처분으로 변동된 소득금액에 대한 추가 납부불이행 납부불성실가산세는 법정 추가 납부기한인 소득금액변동통지서를 받은 날이 속하는 달의 다음달 말일의 다음날부터 기산한다."
+    ]
+   }
+  ],
+  "quote": "종합소득 과세표준 확정신고기한 경과 후에 소득처분에 의하여 변동이 생긴 소득금액에 대한 세액의 추가 납부불이행에 대한 제재로서 부과되는 납부불성실가산세는 그 법정 추가 납부기한인 소득금액변동통지서를 받은 날이 속하는 달의 다음달 말일의 다음날부터 기산하여 산정하는 것이 타당하다."
+ },
+ {
+  "case": "2006두3803",
+  "date": "2006-08-25",
+  "file": "대법원_2006-08-25_2006두3803.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득금액변동통지를 정정(철회)한 후 새 통지 없이 한 원천징수 징수처분의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "other_income",
+    "recipient": "other_person",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 해외 현지법인 송금액을 기타소득으로 처분해 통지했다가 소득금액을 '0'으로 정정통지하고 징수처분을 취소한 뒤, 감사원 지적으로 새 통지 없이 다시 징수고지했다. 대법원은 적법한 소득금액변동통지 없는 징수처분은 위법하고 사후 통지로 소급 유효화되지 않는다는 원심 결론을 지지했다.",
+    "legal_rules": [
+     "소득처분만으로 원천징수의무가 성립하지 않고 소득금액변동통지가 있어야 법인의 원천징수의무가 성립·확정되므로, 통지하지 않았거나 통지를 사후 취소·철회한 경우 법인에게 원천징수의무가 없고 징수처분도 할 수 없다.",
+     "징수처분 이후 다시 소득금액변동통지를 하더라도 징수처분이 소급하여 유효로 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "소득처분만에 의하여 곧바로 원천징수의무가 성립하는 것은 아니며 소득금액변동통지가 있어야만 비로소 법인의 원천징수의무가 성립·확정되는 것이므로"
+ },
+ {
+  "case": "2005두4106",
+  "date": "2006-12-07",
+  "file": "대법원_2006-12-07_2005두4106.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인이 법인세 부과처분 및 인정상여처분에 대해 거친 전심절차로 대표이사의 종합소득세 부과처분 취소소송 전심절차를 거친 것으로 볼 수 있는지",
+    "kind": "other",
+    "event_date": "1998-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "가공 세금계산서 관련 손금불산입액이 사외유출되어 귀속불분명하다며 대표이사인 원고에게 인정상여처분되고 1997·1998년 귀속 종합소득세가 부과되었다. 원심은 인정상여처분에 대한 심사청구로 전심절차를 거쳤다고 보아 청구를 일부 인용했으나, 대법원은 심사청구는 법인 대표이사 자격으로 한 것이고 법인세·인정상여처분과 종합소득세 부과처분은 별개 처분이라며 원심을 파기하고 소를 각하했다.",
+    "legal_rules": [
+     "법인세와 종합소득세는 세목·과세관청·납세의무자가 다르고 소득 귀속도 실제 귀속자에 따라 달라지는 별개 처분이므로, 법인이 법인세 부과처분 및 인정상여처분에 대해 전심절차를 거쳤더라도 귀속자에 대한 종합소득세 부과처분 취소소송의 전심절차를 거친 것으로 볼 수 없고 중복 전심절차가 불필요한 경우에도 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "법인이 법인세 부과처분 및 인정상여처분을 대상으로 전심절차를 거쳤다 하더라도, 당연히 그 인정상여의 귀속자에 대한 종합소득세 부과처분 취소소송의 전심절차를 거친 것으로 볼 수는 없고, 또한 중복하여 전심절차를 거칠 필요가 없는 경우에도 해당하지 않는다."
+ },
+ {
+  "case": "2005두2049",
+  "date": "2006-12-21",
+  "file": "대법원_2006-12-21_2005두2049.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "장부에 기재되지 않은 부동산 양도대금이 사외유출된 것인지(사외유출 아니라는 특별사정의 입증)",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 누락된 부동산 양도대금으로 회사 발행 어음·수표가 결제되었거나 은행 대출원리금이 상환되었다고 인정하기 어렵다며 사외유출이 아니라는 원고 주장을 배척했고, 대법원은 이를 지지했다. 판결문에 소득처분의 종류와 귀속자는 기재되어 있지 않다(참조조문은 구 소득세법 제20조 제1항 제1호 (다)목).",
+    "legal_rules": [
+     "법인이 자산을 양도하고 양도대금을 장부에 기재하지 않은 경우 특별한 사정이 없는 한 기장되지 않은 양도대금 상당액이 사외유출된 것으로 보아야 하고, 사외유출이 아니라는 특별한 사정은 법인측이 입증하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005두10644",
+  "date": "2007-04-26",
+  "file": "대법원_2007-04-26_2005두10644.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "결산서상 대지급금을 대표이사 겸 과점주주와의 특수관계 소멸시까지 회수하지 않았다는 사정만으로 사외유출·귀속불분명 대표자 상여처분을 할 수 있는지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": null,
+    "outflow": null,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 1996 사업연도 결산서상 대지급금 15억 2천만 원을 특수관계 소멸시까지 회수하지 않았으니 사외유출이고 귀속불분명으로 대표이사에게 한 상여처분이 정당하다고 했다. 대법원은 그 사정만으로 익금산입 대상이자 사외유출되었다고 단정할 수 없고 이는 과세관청이 입증해야 한다며 심리미진으로 파기환송했다.",
+    "legal_rules": [
+     "과세요건 사실은 원칙적으로 과세관청이 입증해야 하므로, 결산서상 대지급금을 특수관계 소멸시까지 회수하지 않았다는 사정만으로 곧바로 익금산입 대상이자 사외유출되어 소득처분 대상이라고 단정할 수 없고, 익금산입 대상이고 사외유출되었다는 사실은 과세관청이 입증하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "조건부면세 택시를 사업양도로 재반출할 때 면세승인 절차를 다시 거쳐야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "재반출시 면세절차 요건을 다시 이행해야 하므로 특별소비세 납부의무가 있다는 원심을 지지했다.",
+    "legal_rules": [
+     "조건부면세 물품을 재반출하면서 다시 조건부면세를 받으려면 특별소비세법 제18조 제1항 내지 제3항의 면세절차 요건을 이행하여야 하고, 사업양도로 재반출하는 경우도 같다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005두5666",
+  "date": "2007-09-07",
+  "file": "대법원_2007-09-07_2005두5666.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득처분에 따른 종합소득세 결정에서 원천징수분으로 납부된 세액 부분에 대한 부과처분이 존재하는지",
+    "kind": "other",
+    "event_date": "1997-12-31",
+    "disposition": "bonus",
+    "recipient": "officer",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 원천징수분까지 부과처분이 있다고 보아 본안판단했으나, 대법원은 원천징수 납부로 그 범위의 납세의무가 소멸하여 부과처분이 없으므로 그 취소청구는 부적법하다며 해당 부분을 파기하고 소를 각하했다.",
+    "legal_rules": [
+     "원천징수의무자가 원천징수세액을 납부하면 그 범위에서 원천납세의무자의 납세의무가 소멸하므로, 소득처분에 따라 종합소득세를 다시 결정하면서 원천징수분을 공제한 나머지만 부과·고지한 경우 원천징수분 부분에 관한 부과처분은 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "임원이 회사 소유 장수군 임야를 대가 없이 사실상 취득한 금액을 상여로 소득처분한 것의 적법 여부",
+    "kind": "disposition",
+    "event_date": "1997-12-31",
+    "disposition": "bonus",
+    "recipient": "officer",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "군산세무서장은 임야 매수·매도대금을 익금산입하고 임원인 원고에 대한 상여로 소득처분했다. 대법원은 원고가 장수군 임야를 근로제공이나 대가 없이 사실상 취득했다는 원심 인정을 지지하며 원고의 나머지 상고를 기각했다(피고의 나머지 패소부분은 상고이유 기재 없음).",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005두8030",
+  "date": "2008-01-18",
+  "file": "대법원_2008-01-18_2005두8030.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것)",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "지배주주가 따로 있는 법인의 등기부상 대표이사가 추계결정에 따른 대표자 인정상여의 대상인 대표자인지(명목상 대표이사 여부)",
+    "kind": "disposition",
+    "event_date": "2001-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": true,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "estimated_to_rep",
+    "holding_note": "법인이 2000·2001 사업연도 법인세를 신고하지 않아 추계결정한 과세표준 상당액을 등기부상 대표이사인 원고에게 상여처분했다. 원고는 지배주주 간 이해조정과 준공검사 등 행정업무를 실제 수행하고 보수를 받았으므로 대표이사 권한을 일정 부분 실제 행사하고 경영에 실질적으로 관여한 대표자이며, 지배주주가 따로 있다는 이유만으로 명목상 대표이사로 볼 수 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "대표이사로서의 권한을 일정 부분 실제로 행사하고 경영에 실질적으로 관여한 자는 대표자 인정상여 처분의 대상이 되는 대표자에 해당하고, 지배주주가 따로 있다는 이유만으로 명목상 대표이사로 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "추계결정에 의한 대표자 인정상여에서 차액의 실제 사외유출 여부·귀속자를 고려해야 하는지 및 지배주주가 특례규정상 대표자인지",
+    "kind": "disposition",
+    "event_date": "2001-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": true,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "estimated_to_rep",
+    "holding_note": "원고는 상여처분 금액이 실제로는 지배주주 소외 2·3에게 귀속되었으므로 실질과세 원칙 위반이라고 주장했으나, 대법원은 추계 인정상여에서는 실제 귀속자를 묻지 않는다며 배척했다. 소외 2·3은 등기 임원이 아니고 소외 4·5는 경영을 사실상 지배하지 않아 구 시행령 제106조 제1항 제1호 단서 특례규정상 대표자가 아니라는 결론도 유지했다(당기순이익 자료 미제출로 공제 안 함).",
+    "legal_rules": [
+     "대표자 인정상여 제도는 대표자에게 소득이 발생한 사실에 바탕을 두는 것이 아니라 법인의 세법상 부당행위를 방지하기 위해 일정한 사실을 실질에 관계없이 대표자에 대한 상여로 간주하는 데 취지가 있다.",
+     "추계조사·결정에 의해 과세표준을 산정한 후 대표자에게 상여처분하는 경우 추계 과세표준과 대차대조표상 당기순이익의 차액이 사외유출되었는지, 실제 누구에게 귀속되었는지를 묻지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2006두187",
+  "date": "2008-04-24",
+  "file": "대법원_2008-04-24_2006두187.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "귀속불분명시 대표자 귀속으로 보는 구 법인세법 시행령 제106조 제1항 제1호 단서가 모법 위임범위를 벗어나 무효인지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "unclear_to_rep",
+    "holding_note": "매출누락액 등을 대표이사인 원고에게 상여처분하고 종합소득세를 부과한 사안이다. 대법원은 법 제67조의 '그 귀속자에 따라'라는 문언에도 위임 범위에 귀속불분명의 경우가 포함된다며 시행령 단서가 유효하다는 원심을 지지했다.",
+    "legal_rules": [
+     "소득처분은 익금산입액의 유보·사외유출 여부와 귀속자·소득종류를 확정하여 이미 귀속된 소득을 사후적으로 확인하는 절차이다.",
+     "구 법인세법 제67조가 위임하는 소득처분의 종류와 내용에는 사외유출된 익금가산액의 귀속이 불분명한 경우가 포함되므로, 귀속불분명시 대표자에게 귀속된 것으로 보는 시행령 제106조 제1항 제1호 단서는 위임범위 내로 유효하다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법인에 소득금액변동통지가 송달되지 않았어도 귀속자인 대표이사에게 통지가 송달되었다면 종합소득세 부과가 적법한지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "귀속자의 종합소득세 납세의무는 법인 통지 송달 여부와 무관하게 귀속 과세기간 종료시에 성립하므로, 원고에게 통지가 적법히 송달된 이상 부과처분은 정당하다는 원심을 지지했다.",
+    "legal_rules": [
+     "상여 소득처분 귀속자의 종합소득세(근로소득세) 납세의무는 법인에 대한 소득금액변동통지 송달 여부와 상관없이 당해 소득이 귀속된 과세기간이 종료하는 때에 성립한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "등기부상 대표이사인 원고가 경영에 관여하지 않은 명목상 대표이사인지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "unclear_to_rep",
+    "holding_note": "원심은 등기부상 대표이사는 실질적 운영자로 추정되고 명목상 대표이사라는 사실은 이를 주장하는 자가 입증해야 한다며, 원고가 적어도 남편과 함께 회사를 실질적으로 경영했다고 인정했고 대법원은 이를 지지했다. 인정상여를 남편과 1/2씩 안분해야 한다는 주장은 상고심에서 처음 낸 새로운 주장이라 배척했다.",
+    "legal_rules": [
+     "법인등기부상 대표이사로 등재된 자는 실질적으로 회사를 운영한 것으로 추정되고, 실질적으로 운영하지 않았다는 사실은 이를 주장하는 사람이 입증하여야 한다(원심 판단 지지)."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007두23323",
+  "date": "2008-11-13",
+  "file": "대법원_2008-11-13_2007두23323.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "코스닥 상장법인의 대주주 겸 대표이사(실질적 경영자)들의 횡령액이 지출 자체로 사외유출되어 상여 소득처분 대상인지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": false,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": true,
+    "holding": "unlawful",
+    "holding_reason": "not_outflow",
+    "holding_note": "원심은 소외 2(84억 원)·소외 4(213억여 원)가 대표이사 내지 실질적 경영자이므로 회사의 추인·묵인 여부와 관계없이 횡령금이 사외유출되었다며 상여처분을 적법하다고 했다. 대법원은 소액주주가 45% 이상인 상장법인으로 이들 의사를 회사 의사와 동일시하기 어렵고, 회사가 묵인·추인하지 않았으며 형사고소·손해배상 승소판결로 채권을 확보한 점에서 횡령 당시 회수를 전제하지 않은 사외유출로 보기 어렵다며 파기환송했다.",
+    "legal_rules": [
+     "법인의 실질적 경영자인 대표이사 등의 자금 유용행위는 특별한 사정이 없는 한 애당초 회수를 전제로 한 것이 아니어서 지출 자체로 사외유출에 해당한다.",
+     "회수를 전제하지 않은 것으로 볼 수 없는 특별한 사정은 대표이사 등의 실질적 지위와 지배 정도, 횡령 경위, 횡령 후 법인의 조치 등으로 그 의사를 법인 의사와 동일시하거나 경제적 이해관계가 사실상 일치한다고 보기 어려운지 등을 종합해 개별적으로 판단하며, 이 특별한 사정은 법인이 입증하여야 한다."
+    ]
+   }
+  ],
+  "quote": "법인의 실질적 경영자인 대표이사 등이 법인의 자금을 유용하는 행위는 특별한 사정이 없는 한 애당초 회수를 전제로 하여 이루어진 것이 아니어서 그 금액에 대한 지출 자체로서 이미 사외유출에 해당한다."
+ },
+ {
+  "case": "2006두11620",
+  "date": "2008-12-11",
+  "file": "대법원_2008-12-11_2006두11620.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)",
+   "law_promulgation_no": "5581"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "특수관계 임차인들에게 인테리어 시설물을 설치와 동시에 무상양도한 것의 부당행위계산 부인 및 적정임료·간주임대료 산정",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "시설물 무상양도 인정, 감정가액에 의한 적정임료, 정기예금이자율에 의한 보증금 환산이 적법하다는 원심을 지지했다(원고·피고 상고 모두 기각).",
+    "legal_rules": [
+     "특수관계자에게 저가로 부동산을 임대한 경우 정상거래 실례가 없으면 공신력 있는 감정기관의 감정가액도 부동산임대용역의 시가로 볼 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "무상양도 시설물 관련 부가가치세 매입세액 공제 및 감가상각비 손금산입 여부",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "무상양도 목적 시설물 매입세액은 사업 관련 매입세액이 아니어서 불공제, 감가상각비는 손금불산입이며 결산조정사항이라 임차인 측도 세무조정으로 산입할 수 없다는 원심을 지지했다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "기타사외유출 처분된 세무조정소득이 귀속자인 임차인들의 사업소득·수익으로 무상 귀속되었다며 소득세·법인세를 부과할 수 있는지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "other_outflow",
+    "recipient": "corporation_or_business",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": true,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "무상양도로 인한 부당행위계산 부인 세무조정소득을 원고 회사 익금에 산입하고 기타사외유출로 처분한 뒤, 그 소득이 임차원고들의 사업소득 또는 수익으로 무상 귀속되었다며 소득세·법인세를 부과한 것이 적법하다는 원심을 지지했다. already_taxed_recipient=true는 이 사건 부과로 귀속자 소득에 포함되었다는 의미다.",
+    "legal_rules": [
+     "'기타사외유출' 처분된 세무조정소득의 귀속자인 임차인들에게 그 소득이 사업소득 또는 수익으로 무상 귀속되었음을 전제로 소득세 또는 법인세를 부과할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007두1439",
+  "date": "2009-08-20",
+  "file": "대법원_2009-08-20_2007두1439.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "허위 세금계산서로 증명된 비용의 실지비용 여부 증명책임 및 미공급 선급금의 손금산입 여부",
+    "kind": "other",
+    "event_date": "2002-12-31",
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "세금계산서 공급가액 중 실물거래가 증명된 2억여 원만 손금산입되고, 상품을 공급받지 못한 선급금 2억 4,400만 원은 손금산입할 수 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "세금계산서가 허위로 작성되었다는 점이 과세관청에 의해 상당한 정도로 증명된 경우 비용이 실제 지출되었다는 점은 납세의무자가 증명할 필요가 있다.",
+     "법인이 선급금을 지급했으나 상품을 공급받지 못했다면 판매수익을 상정할 수 없어 대응 비용도 발생하지 않으므로 선급금 상당액을 손금산입할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "손금에 산입하지 않은 가공 부가가치세 매입세액 상당액도 사외유출된 것으로 소득처분 대상인지(귀속불분명 → 대표자)",
+    "kind": "disposition",
+    "event_date": "2002-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "unclear_to_rep",
+    "holding_note": "원심은 가공 매입액 12억 8,729만여 원과 그 부가가치세 1억 2,872만여 원의 합계가 사외유출되었고 귀속이 불분명하므로 구 시행령 제106조 제1항 제1호 단서에 따라 2002 사업연도 대표자 소외 2에게 귀속된 것으로 보았다. 대법원은 매입세액을 손금산입하지 않아 익금가산은 가공 매입액만 하더라도 사외유출된 매입세액 상당액이 소득처분 대상에서 제외되지 않는다며 원심을 지지했다.",
+    "legal_rules": [
+     "법인이 가공 매입액과 매입세액을 계상했으나 매입세액을 손금에 산입하지 않고 신고한 경우 가공 매입액만 익금가산하여 경정해야 하지만, 사외유출된 가공 부가가치세 매입세액 상당액이 소득처분 대상에서 제외되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "법인이 가공의 매입액 및 그에 따른 부가가치세의 매입세액을 장부상 계상하였다고 하더라도 그 부가가치세의 매입세액을 손금에 산입하지 아니한 채 법인세 과세표준 신고를 한 경우에는 가공의 매입액 상당액만을 익금에 가산하여 법인세 과세표준을 경정하여야 하지만, 그렇다고 하여 법인으로부터 사외유출된 그 가공의 부가가치세 매입세액 상당액이 소득처분의 대상에서까지 제외되는 것은 아니다."
+ },
+ {
+  "case": "2007두20959",
+  "date": "2010-01-28",
+  "file": "대법원_2010-01-28_2007두20959.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1인 주주 겸 실질적 경영자의 횡령금 120억 원이 사외유출되어 그에게 귀속되었는지",
+    "kind": "disposition",
+    "event_date": "1998-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": false,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "소외 1은 회사를 실질적으로 경영하는 1인 주주 겸 그룹 회장으로 회사 자금 120억 원을 빼돌렸고, 회사는 이를 관계회사 대여금·지정기부금으로 처리했으며 고소·채권보전·손해배상청구 등 회수 노력을 전혀 하지 않았다. 대법원은 사외유출되어 소외 1에게 귀속되었다는 원심 결론을 지지했다(대표자 상여 소득처분).",
+    "legal_rules": [
+     "법인의 실질적 경영자인 대표이사 등의 자금 유용행위는 특별한 사정이 없는 한 처음부터 회수를 전제로 한 것이 아니어서 지출 자체로 사외유출에 해당하고, 특별한 사정은 제반 사정을 종합해 개별적으로 판단하며 법인이 입증하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "정리절차개시 후 소득금액변동통지가 도달한 원천징수분 근로소득세 채권이 정리채권인지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "정리절차개시(1999. 1. 8.) 후 소득처분(2005. 4. 2.)·통지(2005. 4. 4.)가 이루어졌으므로 정리채권이 아니어서 실권되지 않았다는 원심을 지지했다.",
+    "legal_rules": [
+     "대표자 상여 소득처분에 따른 원천징수분 근로소득세 납세의무는 소득금액변동통지서가 법인에 송달된 때 성립·확정되므로, 통지서가 정리절차개시 후 도달했다면 정리채권이 아니다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "원천납세의무자(대표자)의 소득세 부과제척기간 도과 후 소득금액변동통지에 따른 원천징수의무 성립 여부와 장부조작이 '사기 기타 부정한 행위'인지",
+    "kind": "other",
+    "event_date": "1998-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 회계장부 조작이 소득세 포탈을 위한 부정행위이거나 신고서 미제출로 보여 제척기간이 10년 또는 7년이라며 징수처분을 적법하다 했다. 대법원은 장부조작은 횡령 은폐를 위한 것일 뿐 장래 소득처분에 따른 소득세 포탈 목적으로 보기 어렵고 신고서 미제출도 막연한 사정에 불과하다며 파기환송했다.",
+    "legal_rules": [
+     "대표자 상여로 소득처분된 금액의 지급은 법률상 의제이므로, 법인의 원천징수의무가 성립하려면 통지서를 받은 때 원천납세의무자의 소득세 납세의무가 성립되어 있어야 하고, 그것이 부과제척기간 도과 등으로 소멸했다면 원천징수의무도 성립할 수 없다.",
+     "대표자가 횡령 과정에서 장부를 조작한 것은 횡령 은폐를 위한 것일 뿐 장래 소득처분에 따른 상여 소득세 포탈 목적으로 보기 어려워 국세기본법 제26조의2 제1항 제1호의 '사기 기타 부정한 행위'에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "법인의 실질적 경영자인 대표이사 등이 법인의 자금을 유용하는 행위는 특별한 사정이 없는 한 처음부터 회수를 전제로 하여 이루어진 것이 아니어서 그 금액에 대한 지출 자체로서 이미 사외유출에 해당한다."
+ },
+ {
+  "case": "2007두11382",
+  "date": "2010-04-29",
+  "file": "대법원_2010-04-29_2007두11382.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "구 법인세법 제67조의 위임에 귀속불분명시 대표자 귀속(시행령 제106조 제1항 제1호 단서)이 포함되는지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "unclear_to_rep",
+    "holding_note": "허위 매입세금계산서(1995~2001 사업연도, 103억여 원) 매입액을 손금불산입하고 사외유출·귀속불분명으로 대표자 소외 3에게 인정상여처분했다. 대법원은 시행령 단서가 위임범위 내라는 원심 전제를 지지했다.",
+    "legal_rules": [
+     "소득처분은 익금산입액의 유보·사외유출 여부와 귀속자·소득종류를 확정하여 이미 귀속된 소득을 사후 확인하는 절차이고, 구 법인세법 제67조가 위임한 소득처분의 종류와 내용에는 사외유출된 익금산입액의 귀속이 불분명한 경우가 포함된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "등기부상 대표이사들이 명목상이고 실질 운영자가 인정상여 대상 대표자인지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "unclear_to_rep",
+    "holding_note": "원심은 소외 1·2는 명목상 대표이사일 뿐 실질적으로 소외 3이 원고를 운영했으므로 소외 3이 대표자 인정상여처분 대상인 대표자라고 판단했고, 대법원은 이를 지지했다(인정상여 상대방인 소외 3 기준 real_representative=true).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "대표자의 1995~1997년 귀속 소득세 부과제척기간 도과 후 한 소득금액변동통지의 적법 여부",
+    "kind": "other",
+    "event_date": "1997-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 허위 세금계산서 수취가 사기 기타 부정한 행위여서 제척기간이 10년이라며 2003. 8. 11. 통지를 모두 적법하다 했다. 대법원은 이는 법인세 포탈행위일 뿐 대표자가 인정상여를 예상해 소득세를 포탈한 것으로 보기 어려워 제척기간이 5년이고 늦어도 2003. 6. 1. 도과했다며 1995~1997 사업연도분 통지 부분을 파기환송했다.",
+    "legal_rules": [
+     "원천납세의무자의 소득세 납세의무가 부과제척기간 도과 등으로 이미 소멸했다면 법인의 원천징수의무도 성립할 수 없으므로 그 후의 소득금액변동통지는 위법하다.",
+     "법인 대표자가 허위 세금계산서로 매입액을 과다계상해 소득을 은닉한 것은 장래 인정상여처분을 예상하여 소득세를 포탈하기 위한 것으로 보기 어려워 그 소득세에 관하여 '사기 기타 부정한 행위'에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "원천납세의무자의 소득세 납세의무가 그 소득세에 대한 부과제척기간의 도과 등으로 이미 소멸하였다면 법인의 원천징수의무도 성립할 수 없으므로, 그 후에 이루어진 소득금액변동통지는 위법하다."
+ },
+ {
+  "case": "2007두14978",
+  "date": "2010-05-13",
+  "file": "대법원_2010-05-13_2007두14978.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(1998. 12. 28. 법률 제5581호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "5581"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표이사 소유 토지를 법인 비용으로 전용허가·대지조성 후 조성 현황 기준 가격으로 매입한 것이 부당행위계산(고가매입)인지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "이사의 충실의무 위배이고 법인의 노력·비용으로 인한 지가상승분까지 대표이사에게 귀속시킨 비정상적 거래로 부당행위계산 부인대상이라는 원심을 지지했다.",
+    "legal_rules": [
+     "부당행위계산 부인은 경제적 합리성을 무시한 경우에만 적용되고, 경제적 합리성 유무는 건전한 사회통념이나 상관행에 비추어 판단하되 비특수관계자 간 거래가격, 거래 당시 특별한 사정 등도 고려하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고가매입 부당행위계산 부인시 익금산입·소득처분할 금액 산정의 기준시기",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 매매계약체결일(1995. 8. 25.) 시가를 기준으로 매매대금과의 차액을 익금산입·소득처분한 처분을 적법하다고 했으나, 대법원은 소득처분 금액 산정 기준시기는 특별한 사정이 없는 한 취득시기(1996. 6. 5.)라며 파기환송했다. 판결문에 소득처분의 종류는 기재되어 있지 않다.",
+    "legal_rules": [
+     "고가매입 부당행위계산 부인에서 부당행위 해당 여부의 기준시기는 거래 당시이나, 익금에 산입하여 소득처분할 금액 산정의 기준시기는 특별한 사정이 없는 한 취득시기이다."
+    ]
+   }
+  ],
+  "quote": "고가매입으로 인한 부당행위계산 부인의 경우에도 토지 등의 취득이 부당행위계산에 해당하는지 여부의 기준시기는 거래 당시인 반면, 그 익금에 산입하여 소득처분할 금액 산정의 기준시기는 특별한 사정이 없는 한 그 취득시기로 봄이 상당하다."
+ },
+ {
+  "case": "2010두11108",
+  "date": "2010-10-28",
+  "file": "대법원_2010-10-28_2010두11108.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "허위 세금계산서·가공노무비의 실지비용 증명책임과 손금불산입",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "허위 세금계산서 인정은 사실인정 문제이고, 가공노무비는 손금불산입해야 한다는 원심을 지지했다(원고들 상고 기각).",
+    "legal_rules": [
+     "세금계산서가 허위로 작성되었다는 점과 비용의 용도·상대방이 허위임이 상당한 정도로 증명되면 비용의 실제 지출은 납세의무자가 증명할 필요가 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법인등기부상 대표자도 아니고 시행령 제106조 제1항 제1호 단서 괄호의 주주 등인 임원 요건도 갖추지 못한 자를 인정상여 대상 대표자로 볼 수 있는지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "unclear",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "recipient_mismatch",
+    "holding_note": "원심은 소외 4가 원고 1의 등기부상 대표이사였거나 괄호 안 주주 등 임원 요건을 갖추었다는 증거가 없어 대표자가 아니라고 판단했고, 대법원은 경영을 사실상 지배하더라도 이 경우 대표자에 해당하지 않는다며 피고 상고를 기각했다(소외 4에 대한 인정상여 위법). 소외 4의 사실상 지배 여부는 확정되지 않았다.",
+    "legal_rules": [
+     "대표자 인정상여 제도는 실질에 관계없이 대표자에 대한 상여로 간주하는 것이므로 상여처분 대상인 대표자는 문면에 좇아 제한적으로 엄격히 해석하여야 한다.",
+     "상여처분이 의제되는 대표자는 법인등기부상 대표자로 등재된 자이거나 단서 괄호 안 요건을 갖춘 주주 등 임원 중 경영을 사실상 지배하는 자여야 하고, 그 어느 쪽도 아니면 경영을 사실상 지배하더라도 대표자에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "법인등기부상 대표자로 등재되어 있지 아니하고 괄호 안의 주주 등인 임원으로서의 요건도 갖추지 못한 자의 경우에는 설령 그 자가 법인의 경영을 사실상 지배하고 있다고 하더라도 위 규정에서 말하는 대표자에 해당한다고 할 수 없다."
+ },
+ {
+  "case": "2009두9307",
+  "date": "2011-11-10",
+  "file": "대법원_2011-11-10_2009두9307.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세자료 해명안내문을 받은 후 대표이사로부터 사외유출액을 회수하고 수정신고하며 사내유보 처리한 경우에도 대표이사 상여로 소득처분할 수 있는지",
+    "kind": "disposition",
+    "event_date": "2003-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": true,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "원고는 2003 사업연도 사외유출액을 2005. 5. 17. 대표이사로부터 회수하고 수정신고하며 사내유보로 처리했으나, 이는 2005. 4. 6.경 과세자료 해명안내문을 받아 경정을 미리 안 뒤의 회수라 시행령 제106조 제4항 단서에 따라 자기시정 기회를 상실했다. 대법원은 대표이사 상여 처분과 원천징수 근로소득세 고지가 적법하다는 원심을 지지했다(recovered=true이나 자발적 회수가 아님).",
+    "legal_rules": [
+     "사외유출되어 대표자 등에게 귀속된 금액에 관하여 일단 소득세 납세의무가 성립하면 사후 법인에 환원되어도 영향이 없으므로 시행령 제106조 제1항 제1호에 따라 소득처분하는 것이 원칙이다.",
+     "시행령 제106조 제4항 본문은 수정신고기한 내 자발적 노력으로 회수한 경우 사외유출되지 않은 것으로 보아 사내유보로 처분하게 한 것이고, 자발적 노력에 의한 회수가 아니면(경정을 미리 안 경우) 원칙대로 소득처분하며, 이는 재산권 침해나 소득세법 위반이 아니다."
+    ]
+   }
+  ],
+  "quote": "당해 법인이 사외유출된 금액을 회수하더라도 그것이 당해 법인의 자발적인 노력에 의한 것이 아닌 경우에는 다시 원칙으로 돌아가 소득처분을 하도록 한 것이 같은 항 단서이므로, 그것이 헌법상 보장된 재산권의 본질적인 내용을 침해한다거나 소득세법을 위배하여 소득의 귀속이 없음에도 과세하는 것이라고 볼 수 없다."
+ },
+ {
+  "case": "2009두20274",
+  "date": "2011-11-24",
+  "file": "대법원_2011-11-24_2009두20274.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득처분으로 변동된 소득을 추가신고·자진납부한 경우 경정청구기간의 기산일",
+    "kind": "other",
+    "event_date": "2001-12-31",
+    "disposition": "bonus",
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 원래 확정신고기한(2002. 5. 31.)부터 3년이 지나 경정청구가 부적법하다고 했으나, 대법원은 경정청구기간이 구 소득세법 시행령 제134조 제1항의 추가신고·자진납부기한 다음날부터 기산된다며 파기환송했다.",
+    "legal_rules": [
+     "확정신고기한 경과 후 소득처분으로 소득금액이 변동되어 추가신고·자진납부한 경우 경정청구기간은 구 소득세법 시행령 제134조 제1항의 추가신고·자진납부기한 다음날부터 기산된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2009두14439",
+  "date": "2012-01-26",
+  "file": "대법원_2012-01-26_2009두14439.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2003. 12. 30. 법률 제7005호로 개정되기 전의 것)",
+   "law_promulgation_no": "7005"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득금액변동통지를 다투지 않은 법인이 징수처분 취소소송에서 원천징수 소득세 납세의무 자체를 다툴 수 있는지",
+    "kind": "other",
+    "event_date": "2003-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "허위 세금계산서 공급가액과 매입세액을 대표자 상여로 처분해 통지했으나 원고는 불복기간 내 다투지 않고 징수처분 단계에서 통지 내용만 다투었다. 대법원은 통지가 당연무효가 아닌 한 징수처분 소송에서 이를 다툴 수 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "소득금액변동통지는 항고소송 대상이고 징수처분은 확정된 세액의 납부를 명하는 처분이므로, 통지의 하자는 당연무효가 아닌 한 징수처분에 승계되지 않고 원천징수 소득세 납세의무는 통지에 대한 항고소송에서 다투어야 한다."
+    ]
+   }
+  ],
+  "quote": "과세관청의 소득처분과 그에 따른 소득금액변동통지가 있는 경우 원천징수하는 소득세의 납세의무에 관하여는 이를 확정하는 소득금액변동통지에 대한 항고소송에서 다투어야 하고, 소득금액변동통지가 당연무효가 아닌 한 징수처분에 대한 항고소송에서 이를 다툴 수는 없다."
+ },
+ {
+  "case": "2009두5510",
+  "date": "2012-04-13",
+  "file": "대법원_2012-04-13_2009두5510.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "법인 스스로 한 대표이사 상여 소득처분을 과세관청이 증액·감액 경정하여 전체 금액이 감소한 경우 법인에게 소득금액변동통지 취소를 구할 소의 이익이 있는지",
+    "kind": "other",
+    "event_date": "2003-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고는 2003 사업연도 수정신고에서 단기채권 65억여 원을 익금산입하고 대표이사 상여로 처분했고, 피고는 토지·건물 취득비용으로 쓰인 54억여 원을 차감하고 임대수입 누락분을 가산해 11억여 원만 상여로 처분·통지했다. 대법원은 통지가 원고에게 불이익하지 않아 소의 이익이 없다며 각하 결론의 원심을 유지했다.",
+    "legal_rules": [
+     "법인이 신고하면서 배당·상여·기타소득으로 소득처분한 금액은 신고기일에 지급한 것으로 의제되어 원천징수 소득세 납세의무가 성립·확정된다.",
+     "과세관청이 소득처분을 직권 경정하며 증액과 감액을 동시에 한 결과 전체로서 소득처분금액이 감소한 경우 그 소득금액변동통지는 법인에 불이익한 처분이 아니어서 취소를 구할 이익이 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2009두2887",
+  "date": "2012-05-09",
+  "file": "대법원_2012-05-09_2009두2887.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 전부 개정되기 전의 것)",
+   "law_promulgation_no": "10423"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경정거부행위에 대한 심판청구로 소득금액변동통지에 대한 전심절차를 거친 것으로 볼 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "종전 판례 아래 부득이한 불복방법이었고 기본적 사실관계가 동일하므로 별도 전심절차 없이 소송을 제기할 수 있다는 원심을 지지했다.",
+    "legal_rules": [
+     "단계적·발전적 관련 처분 등 국세청장과 국세심판원에 다시 판단할 기회를 부여했고 재차 전심절차를 요구하는 것이 가혹한 정당한 사유가 있으면 전심절차 없이 취소소송을 제기할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "대주주 겸 대표이사가 역외펀드를 통해 횡령한 8,000만 달러가 회수를 전제하지 않은 사외유출로서 상여 소득처분 대상인지",
+    "kind": "disposition",
+    "event_date": "1997-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": false,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "원심은 회사가 손해배상 승소·형사고소를 했고 금융당국이 공적자금을 투입한 점 등을 들어 사외유출이 아니라며 1997년 귀속 726억여 원 통지를 위법하다고 했다. 대법원은 횡령 무렵 소외 1이 회사를 사실상 지배해 그 의사를 회사 의사와 동일시할 수 있고 회사가 사실상 묵인·추인했으며, 1년 6개월 후 금융감독원 고발과 관리명령 이후 타의에 의한 회수조치는 영향이 없다며 해당 부분을 파기환송했다.",
+    "legal_rules": [
+     "법인의 실질적 경영자인 대표이사 등의 자금 유용행위는 특별한 사정이 없는 한 회수를 전제하지 않아 지출 자체로 사외유출이고, 특별한 사정은 지위·지배 정도·횡령 경위·횡령 후 조치 등을 종합해 판단하며 법인이 입증하여야 한다.",
+     "횡령 이후 상당 기간이 지나 법인이 타의에 의해 회수조치를 취했다고 해서 사외유출 판단이 달라지지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2011두30205",
+  "date": "2012-06-28",
+  "file": "대법원_2012-06-28_2011두30205.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "폐업한 가족회사가 대표이사에 대한 대여금을 회수하지 않은 것을 사외유출로 보아 대표이사 상여로 소득처분한 것의 적법 여부",
+    "kind": "disposition",
+    "event_date": "2007-12-31",
+    "disposition": "bonus",
+    "recipient": null,
+    "outflow": false,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "not_outflow",
+    "holding_note": "원심은 폐업으로 특수관계가 소멸하고 대여금을 회수하지 않아 원고에게 확정 귀속되었다며 상여처분과 종합소득세 부과를 적법하다고 했다. 대법원은 원고 가족만 주주인 회사가 폐업하며 청산절차의 일환으로 대여금 상당액을 잔여재산으로 분배했을 여지가 크고 사외유출이 분명하다고 보기 어렵다며 파기환송했다. 피고가 근거로 삼은 법인세법 기본통칙은 행정규칙으로 처분 근거가 될 수 없다고 지적했다.",
+    "legal_rules": [
+     "구 법인세법 시행령 제106조 제1항 제1호 (나)목은 익금산입액이 사외유출된 것이 분명한 경우 귀속자가 임원 또는 사용인이면 상여로 처분하도록 한다.",
+     "국세청 기본통칙은 행정규칙에 불과하여 과세처분의 적법한 근거가 될 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010두382",
+  "date": "2012-07-26",
+  "file": "대법원_2012-07-26_2010두382.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가공비용을 손금산입했으나 대응 명목상 채무(미지급금)를 부채로 계상한 경우 사외유출로 보아 대표이사 인정상여로 처분할 수 있는지",
+    "kind": "disposition",
+    "event_date": "2004-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": false,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "not_outflow",
+    "holding_note": "허위 매입세금계산서 매입액 중 2억 9,722만 원은 대응 미지급금 채무가 명목상 계상되어 있었다. 원심은 가공경비로 손금산입되었다는 사유만으로 사외유출로 보아 그 중 2억 5,575만 원을 대표이사 원고에 대한 인정상여로 처분하고 종합소득세를 부과한 처분을 적법하다 했으나, 대법원은 순자산 변화가 없어 다른 사정이 없는 한 사외유출이 아니라며 파기환송했다.",
+    "legal_rules": [
+     "법인이 가공의 비용을 손금에 산입했더라도 그에 대응하는 명목상 채무를 대차대조표상 부채로 계상해 둔 경우 순자산에 변화가 없으므로 사외유출을 인정할 다른 사정이 없는 한 그 비용 상당액이 사외유출된 것으로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "납세의무자인 법인이 법인세의 과세표준과 세액을 신고하면서 가공의 비용을 손금에 산입하였다고 하더라도 그에 대응하는 명목상의 채무를 대차대조표상 부채로 계상해 둔 경우에는 당해 법인의 순자산에 아무런 변화가 없으므로 사외유출을 인정할 만한 다른 사정이 없는 한 그 비용 상당액이 사외로 유출된 것으로 볼 수 없다."
+ },
+ {
+  "case": "2010두7796",
+  "date": "2012-11-29",
+  "file": "대법원_2012-11-29_2010두7796.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2005. 12. 31. 법률 제7838호로 개정되기 전의 것)",
+   "law_promulgation_no": "7838"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "유동화전문회사가 가공 컨설팅 용역비를 손금불산입하며 스스로 기타소득(사외유출)으로 처분했으나 손해배상청구권을 갖고 회수한 경우 그 소득증가분이 유보되어 추가배당 소득공제 대상인지",
+    "kind": "disposition",
+    "event_date": "2003-12-31",
+    "disposition": "other_income",
+    "recipient": "other_person",
+    "outflow": false,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": true,
+    "holding": "unlawful",
+    "holding_reason": "recovered",
+    "holding_note": "원고들은 컨설팅 용역비(가공경비 등)를 손금불산입하며 기타소득으로 스스로 소득처분하고 추가배당 후 소득공제를 신청했는데, 피고는 이를 불인정해 증액경정했다. 원심은 원고들이 자산관리회사 등에 손해배상청구권 등을 가지고 결국 회수한 이상 소득증가분은 원고들에게 유보되어 있어 추가배당이 적법하고 소득공제 대상이라며 증액경정을 위법하다 했고, 대법원은 이를 수긍했다. holding=unlawful은 기타소득(사외유출) 처분이 실질에 맞지 않는다는 취지이며 과세관청이 한 소득처분은 아니다.",
+    "legal_rules": [
+     "손금불산입하면서 기타소득(사외유출)으로 소득처분했더라도 법인이 그 금액에 대한 손해배상청구권 등을 가지고 결국 회수했다면 그 소득금액 증가분은 법인에 유보되어 있다(사례 판단)."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국외 특수관계자 후순위사채 이자율의 정상가격 산정(비교가능 제3자 가격방법)에서 국내거래를 비교대상으로 삼을 수 있는지와 합리적 조정 여부",
+    "kind": "other",
+    "event_date": "2003-12-31",
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "비교대상거래에 국내거래도 포함된다는 점에서 원심은 잘못이나, 피고가 비교 상황 차이를 합리적으로 조정하지 못해 16.98%를 정상이자율로 볼 수 없다며 이전가격 부분이 위법하다는 원심 결론을 유지했다.",
+    "legal_rules": [
+     "비교가능 제3자 가격방법의 비교대상거래에는 특수관계 없는 독립 사업자 간 거래 중 국내거래도 포함된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "소송 중 증액경정처분에 대한 청구취지 변경의 전심절차·제소기간",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "당초 처분과 증액경정처분의 위법사유가 공통되므로 별도 전심절차 없이 청구취지를 변경할 수 있고 제소기간 준수를 따질 필요가 없다는 원심 조치를 지지했다.",
+    "legal_rules": [
+     "적법한 취소소송 계속 중 증액경정이 있고 당초 처분의 실체상 위법사유가 경정결정에도 존재하면 별도 전심절차 없이 청구취지를 변경하여 취소를 구할 수 있고 제소기간 준수 여부는 따로 따질 필요가 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두23365",
+  "date": "2013-02-28",
+  "file": "대법원_2013-02-28_2012두23365.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회생절차개시 후 송달된 대표자 상여 소득금액변동통지에 따른 원천징수분 근로소득세 채권이 회생채권인지 및 통지서 수령인 표시 오류의 효력",
+    "kind": "other",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "대표이사 가지급금 채권의 사외유출을 이유로 한 통지가 회생절차개시결정 후 이루어졌으므로 그 근로소득세 채권은 회생채권이 아니고, 수령인 표시의 사소한 오류는 수령권한자가 수령한 이상 통지를 무효로 하지 않는다는 원심 결론을 지지했다.",
+    "legal_rules": [
+     "대표자 상여 소득처분에 따른 원천징수분 근로소득세 납세의무는 소득금액변동통지서 송달시 성립·확정되므로, 회생절차개시 후 송달되었다면 회생채권에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두23822",
+  "date": "2013-02-28",
+  "file": "대법원_2013-02-28_2012두23822.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "그룹 회장이자 사주가 계열사를 거쳐 유용한 회사 자금 397억 5,000만 원이 사외유출되어 그에게 귀속되었는지",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": null,
+    "recipient": "shareholder",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": false,
+    "holding": "lawful",
+    "holding_reason": "recipient_match",
+    "holding_note": "원심은 사주 소외 1이 경비 명목 인출금 297억 5,000만 원과 회사에 귀속될 대가 100억 원을 개인적으로 유용했고, 가지급금·대여금 계상이나 이자·변제기 약정이 없으며 변칙 회계로 은폐했고 통제자도 없고 형사고발·손해배상청구도 없었다며 사외유출되어 소외 1에게 귀속되었다고 보아 소득금액변동통지를 적법하다 했다. 대법원은 이를 지지했다. 판결문에 소득처분 종류와 소외 1의 임원 여부는 기재되지 않았다(recipient는 '사주'로 기재된 점에 따름).",
+    "legal_rules": [
+     "법인의 실질적 경영자인 대표이사 등의 자금 유용행위는 특별한 사정이 없는 한 회수를 전제하지 않아 지출 자체로 사외유출이고, 회수를 전제하지 않은 것으로 볼 수 없는 특별한 사정은 제반 사정을 종합해 판단하며 법인이 입증하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010두20805",
+  "date": "2013-03-28",
+  "file": "대법원_2013-03-28_2010두20805.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "장부 외 사외유출된 매출누락액의 귀속이 제3자(소외 1)에게 분명한지, 그 증명책임과 대표자 상여처분의 적법 여부",
+    "kind": "disposition",
+    "event_date": "2000-12-31",
+    "disposition": "bonus",
+    "recipient": "unclear",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "lawful",
+    "holding_reason": "unclear_to_rep",
+    "holding_note": "원심은 매출누락액이 사외유출되었다고 보고 대표자 소외 2에 대한 소득처분과 소득금액변동통지를 적법하다 했다. 대법원은 귀속이 분명하다는 증명책임은 납세의무자에게 있고 매출누락액이 소외 1에게 귀속되었음이 분명하다고 인정되기 어려워 원고 주장은 배척될 것이 분명하다며 판단누락 주장을 배척했다.",
+    "legal_rules": [
+     "장부에 기재되지 않고 사외유출된 법인의 수입금은 귀속이 분명하지 않은 한 법인세법 시행령 제106조 제1항 제1호 단서에 의하여 대표자에 대한 상여로 소득처분할 수밖에 없고, 귀속이 분명하다는 점의 증명책임은 이를 주장하는 납세의무자에게 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "인적사항이 확인되지 않는 예금 입금액 254,572,725원이 매출누락액인지(과세요건사실 증명)",
+    "kind": "other",
+    "event_date": "2000-12-31",
+    "disposition": "bonus",
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "이 부분은 과세요건사실이 추정되는 사실이 밝혀지지 않아 매출누락액으로 볼 수 없으므로 부가가치세·법인세 부과처분과 소득금액변동통지가 위법하다는 원심을 지지했다(피고 상고 기각). 소득금액변동통지 취소청구의 전심절차도 적법하다고 보았다.",
+    "legal_rules": [
+     "조세부과처분 취소소송에서 과세요건사실의 증명책임은 과세관청에게 있으므로, 과세요건사실을 직접 증명하거나 경험칙상 추정되는 사실을 밝히지 못하면 그 처분은 위법하다."
+    ]
+   }
+  ],
+  "quote": "장부에 기재되지 않고 사외유출된 법인의 수입금은 그 귀속이 분명하지 않은 한 과세관청이 법인세법 제67조, 법인세법 시행령 제106조 제1항 제1호 단서의 규정에 의하여 대표자에 대한 상여로 소득처분할 수밖에 없는 것이고, 이 경우 그 귀속이 분명하다는 점에 관한 증명책임은 이를 주장하는 납세의무자에게 있다."
+ },
+ {
+  "case": "2012두27954",
+  "date": "2013-04-26",
+  "file": "대법원_2013-04-26_2012두27954.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득처분의 귀속자가 법인에 대한 소득금액변동통지의 취소를 구할 법률상 이익이 있는지 및 소 변경 허부",
+    "kind": "other",
+    "event_date": null,
+    "disposition": null,
+    "recipient": null,
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "처분과 처분청이 다른 청구로의 변경은 청구의 기초가 달라 불허되고, 귀속자의 원천납세의무는 법인에 대한 통지와 무관하게 성립하며 별도로 불복할 수 있으므로 귀속자는 법인에 대한 통지의 취소를 구할 법률상 이익이 없다는 원심을 지지했다.",
+    "legal_rules": [
+     "소득처분에 따른 소득의 귀속자는 법인에 대한 소득금액변동통지의 취소를 구할 법률상 이익이 없다.",
+     "행정소송의 원고는 민사소송법 제262조에 따라 청구의 기초에 변경이 없는 한도에서 청구취지 또는 원인을 변경할 수 있다."
+    ]
+   }
+  ],
+  "quote": "원천징수의무자에 대한 소득금액변동통지는 원천납세의무의 존부나 범위와 같은 원천납세의무자의 권리나 법률상 지위에 어떠한 영향을 준다고 할 수 없으므로 소득처분에 따른 소득의 귀속자는 법인에 대한 소득금액변동통지의 취소를 구할 법률상 이익이 없다."
+ },
+ {
+  "case": "2013두611",
+  "date": "2013-05-23",
+  "file": "대법원_2013-05-23_2013두611.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "장부에 누락된 부동산 매각대금 중 4억 6,000만 원 미수금채권이 부외자산으로 보유된 것인지 2005년에 이미 사외유출된 것인지",
+    "kind": "disposition",
+    "event_date": "2005-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 4억 6,000만 원은 회사가 미수금채권으로 보유하다 명의신탁으로 부외자산(상가)으로 보유해 사외유출이 아니라며 이 부분 2005년 귀속 종합소득세 부과를 위법하다 했다. 대법원은 일부 사원만 채권을 알았고, 회사가 선순위 근저당 이자를 부담할 이유가 없었으며 대물변제 명의가 원고 동생인 점 등으로 장부 미기장 시점에 이미 사외유출되었을 여지가 크다며 심리미진으로 파기했다(방향은 사외유출 쪽).",
+    "legal_rules": [
+     "법인이 자산 양도대금을 장부에 기재하지 않은 경우 특별한 사정이 없는 한 기장되지 않은 양도대금 상당액이 사외유출된 것으로 보아야 하고, 사외유출이 아니라는 특별한 사정은 납세자가 증명하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "부외자금 6억 4,000만 원 중 대표사원인 원고에게 현실귀속되었거나 귀속불명으로 대표자 상여 대상인 금액",
+    "kind": "disposition",
+    "event_date": "2006-12-31",
+    "disposition": "bonus",
+    "recipient": "unclear",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "undetermined",
+    "holding_reason": "unclear_to_rep",
+    "holding_note": "원심은 원고에게 현실귀속된 것은 2006년 배당 9,200만 원뿐이라며 이를 초과하는 상여 부분을 위법하다 했다. 대법원은 배당금지급서 등에 원고 8,000만 원 수령, 원고 가지급금 2억 원 회수, 사용처 불명 4,000만 원 등이 나타나 3억 2,000만 원 상당이 원고에게 귀속되었거나 귀속불명일 여지가 있다며, 실제 귀속자·귀속불명 여부·귀속시기 등을 추가 심리하라고 파기환송했다.",
+    "legal_rules": [
+     "장부에 기재되지 않고 사외유출된 법인의 수입금은 귀속이 분명치 않은 한 시행령 제106조 제1항 제1호 단서에 의하여 대표자 상여로 소득처분할 수밖에 없고, 귀속이 분명하다는 점의 증명책임은 납세자에게 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010두24579",
+  "date": "2013-09-26",
+  "file": "대법원_2013-09-26_2010두24579.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세관청이 실질적 대표자로 본 개인에게 소득자통지용 소득금액변동통지서를 송달한 것이 법인에 대한 소득금액변동통지(행정처분)인지",
+    "kind": "other",
+    "event_date": "2002-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": null,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 부동산 양도금액 누락분을 사외유출로 보아 설립 당시 대표이사였던 소외인을 실질적 대표자로 보고 상여처분한 뒤 그에게 소득자통지용 통지서를 송달했다. 대법원은 구 소득세법 시행령 제192조 제1항 단서의 거주자 통지는 추가신고·자진납부 기회를 주는 특칙일 뿐 법인에 대한 통지가 아니어서 이를 법인에 대한 처분으로 전제한 취소청구는 부적법하다는 원심을 지지했다. 법인세 부과처분 부분 상고도 사실인정 다툼이라 배척했다.",
+    "legal_rules": [
+     "구 소득세법 시행령 제192조 제1항 단서에 따라 소득처분을 받은 거주자에게 한 소득금액변동통지는 법인에 대한 소득금액변동통지로 볼 수 없고 그로써 법인이 원천징수의무를 부담하지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013두22109",
+  "date": "2014-04-10",
+  "file": "대법원_2014-04-10_2013두22109.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "다른 종합소득이 없는 소득처분 귀속자(실질적 대표자)가 확정신고기한 내 신고서를 내지 않은 경우 부과제척기간(5년/7년)과 그 경과 후 소득금액변동통지의 적법 여부",
+    "kind": "other",
+    "event_date": "2004-12-31",
+    "disposition": "bonus",
+    "recipient": "representative",
+    "outflow": null,
+    "estimated": null,
+    "real_representative": true,
+    "already_taxed_recipient": null,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "피고는 실질적 대표자 소외인의 횡령금을 2004년 귀속 상여로 처분하고 2011. 6. 13. 원고에게 통지했다. 원심은 신고서 미제출로 제척기간 7년이 적용되어 통지가 적법하다 했으나, 대법원은 다른 종합소득이 없는 귀속자는 신고·납부의무가 유예되므로 5년이 적용되고 2005. 6. 1.부터 5년이 지나 소득세 납세의무가 소멸한 후의 통지는 위법하다며 파기환송했다.",
+    "legal_rules": [
+     "소득처분 귀속자의 종합소득세 납세의무는 귀속 과세기간 종료시 성립하고 부과제척기간은 다음 연도 6. 1.부터 기산된다.",
+     "소득처분에 따른 소득이 귀속된 과세기간에 다른 종합소득이 없는 자는 신고·납부의무가 유예되므로 원래 확정신고기한 내 신고서를 제출하지 않아도 5년의 원칙적 부과제척기간이 적용된다.",
+     "원천납세의무자의 소득세 납세의무가 부과제척기간 도과로 소멸한 후의 소득금액변동통지는 위법하다."
+    ]
+   }
+  ],
+  "quote": "소득처분에 따른 소득이 귀속된 과세기간에 다른 종합소득이 없는 자에게는 소득이 귀속되는 과세기간에 관한 종합소득세의 과세표준 및 세액을 신고·납부하여야 할 의무가 유예되므로, 원래의 종합소득 과세표준 확정신고기한 내에 과세표준신고서를 제출하지 않더라도 구 국세기본법 제26조의2 제1항 제2호가 정한 '납세자가 법정신고기한까지 과세표준신고서를 제출하지 아니한 경우'에 해당하지 않아 구 국세기본법 제26조의2 제1항 제3호가 정한 5년의 원칙적인 국세의 부과제척기간이 적용된다."
+ },
+ {
+  "case": "2012두25248",
+  "date": "2014-11-27",
+  "file": "대법원_2014-11-27_2012두25248.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2007. 12. 31. 법률 제8831호로 개정되기 전의 것)",
+   "law_promulgation_no": "8831"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식의 포괄적 교환으로 완전모회사가 완전자회사 주식을 고가 양수한 부당행위계산 부인 익금산입액을 귀속자에게 상여·기타소득으로 처분할 수 있는지(기타사외유출 여부)",
+    "kind": "disposition",
+    "event_date": null,
+    "disposition": "bonus",
+    "recipient": "shareholder",
+    "outflow": true,
+    "estimated": false,
+    "real_representative": null,
+    "already_taxed_recipient": true,
+    "recovered": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 고가 양수액을 귀속자(완전자회사 주주들)에게 상여나 기타소득으로 처분할 수 있다며 소득금액변동통지를 적법하다 했다. 대법원은 직권으로, 완전자회사 주주가 얻은 이익은 구 상증세법 제42조 제1항 제3호로 증여세가 과세되므로 시행령 제88조 제1항 제8호에 준해 기타사외유출로 처분해야 하고 귀속자에게 배당·상여·기타소득 처분을 할 수 없다며 파기환송했다. disposition은 판결문상 '상여나 기타소득'이며, already_taxed_recipient=true는 귀속자에게 증여세가 과세된다는 의미다.",
+    "legal_rules": [
+     "주식의 포괄적 교환은 자본증가 거래이면서 자산의 유상양도 성격도 있어, 완전모회사가 완전자회사 주식을 시가보다 높게 양수하면 시행령 제88조 제1항 제1호의 부당행위계산 부인으로 시가 초과액을 익금에 산입한다.",
+     "시행령 제106조 제1항 제3호는 사외유출되었더라도 동일 소득이 이미 귀속자의 과세소득을 구성하는 등 귀속자에게 소득세 납세의무를 지우는 것이 부적절한 경우 기타사외유출로 처분하게 하는 취지이다.",
+     "포괄적 주식교환에 따른 고가양수 익금산입액은 제88조 제1항 제8호에 준하여 기타사외유출로 처분하여야 하고 귀속자에게 배당·상여·기타소득 처분을 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "주식의 포괄적 교환에 의하여 완전모회사가 되는 회사가 완전자회사가 되는 회사의 주식을 시가보다 높은 가액으로 양수함으로써 부당행위계산 부인에 따라 법인의 익금에 산입되는 금액에 대하여는 구 법인세법 시행령 제88조 제1항 제8호의 경우에 준하여 '기타 사외유출'로 처분하여야 하고, 그 귀속자에게 배당, 상여 또는 기타소득의 처분을 할 수 없다."
+ }
+]

@@ -1,0 +1,1890 @@
+[
+ {
+  "case": "2014두43653",
+  "date": "2017-01-12",
+  "file": "대법원_2017-01-12_2014두43653.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것)",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속인과 기존 명의수탁자 사이에 새로운 명의신탁 합의가 없어 명의신탁 증여의제 규정(주위적 처분사유)을 적용할 수 없는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "inheritance",
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_agreement",
+    "holding_note": "소외 1이 1975. 12. 27.경부터 소외 2 등 23명에게 ○○산업 주식을 명의신탁하였고 1996. 11. 2. 사망하여 원고가 상속한 뒤 2004. 12. 31.까지 명의개서하지 않았다. 원심은 상속인(원고)과 기존 명의수탁자 사이 명의신탁 합의를 인정할 증거가 없다며 명의신탁 증여의제 규정 적용을 배척하였고, 대법원은 상속인이 명의개서 없이 주주권을 행사하는 데 명의수탁자가 이의하지 않았다는 사정만으로 새 명의신탁 합의를 추정할 수 없다며 원심을 지지하였다.",
+    "legal_rules": [
+     "명의신탁 증여의제 규정을 적용하려면 실제소유자와 명의자 사이에 명의신탁 합의가 있어야 하고 그 증명책임은 과세관청에 있다(원심 판단을 정당하다고 봄)",
+     "명의신탁자 사망 후 상속인이 명의개서 없이 주주권을 행사하는 데 명의수탁자가 이의하지 않았다는 사정만으로 새로운 명의신탁 합의를 추정할 수 없고 명의수탁자에게 새로 증여세를 부과할 근거가 되지 않는다",
+     "명의신탁 증여의제 관련 법령은 증여의 실질 없이 과세하는 것이므로 유추해석이나 확장해석은 엄격하게 절제되어야 한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의신탁 주식이 상속된 후 상속인이 명의개서하지 않은 경우 명의개서해태 증여의제 규정(예비적 처분사유) 적용 대상인지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "inheritance",
+    "owner_differs": true,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "other",
+    "holding_note": "명의개서해태 증여의제 규정은 주식 양수인이 장기간 명의개서를 하지 않은 경우를 전형적 대상으로 하는 예외 규정이고, 상속의 경우 명의수탁자는 새로운 행위를 한 바 없고 명의개서를 강제할 수단이나 배제 규정도 없어 적용 대상이 아니라고 보았다. 원심 이유설시에 다소 부적절한 점이 있으나 처분이 위법하다는 결론은 정당하다고 하였다. 처분은 명의수탁자 23명에게 증여세, 원고에게 명의신탁자로서 연대납세의무를 이유로 부과되었다.",
+    "legal_rules": [
+     "명의개서해태 증여의제 규정은 명의신탁 합의가 없더라도 증여의제 대상이 되도록 한 예외 규정으로서 특별한 의무가 부여되었다고 명확하게 인정되는 경우에 한하여 적용된다",
+     "주식이 명의신탁되어 명의수탁자 앞으로 명의개서가 된 후 명의신탁자가 사망하여 주식이 상속된 경우에는 명의개서해태 증여의제 규정의 적용 대상에 해당하지 않는다"
+    ]
+   }
+  ],
+  "quote": "주식이 명의신탁되어 명의수탁자 앞으로 명의개서가 된 후에 명의신탁자가 사망하여 주식이 상속된 경우에는 명의개서해태 증여의제 규정의 적용 대상에 해당하지 않는다."
+ },
+ {
+  "case": "2011두10232",
+  "date": "2017-02-21",
+  "file": "대법원_2017-02-21_2011두10232.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부가 원고 명의 차명계좌로 취득한 주식의 명의신탁에 원고와의 합의가 있었는지(사실인정)",
+    "property_kind": "stock",
+    "registration_date": "2005-12-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원고는 부 소외인이 일방적으로 계좌를 개설했다고 주장했으나, 원심이 명의신탁이 원고와 소외인 사이 합의 또는 의사소통으로 이루어졌다고 본 것은 사실심 전권에 속하는 사실인정으로 자유심증주의 한계를 벗어나지 않았다며 상고이유를 배척하였다.",
+    "legal_rules": [
+     "사실의 인정과 증거의 취사선택 및 평가는 자유심증주의의 한계를 벗어나지 않는 한 사실심법원의 전권에 속한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의신탁에 조세회피목적이 없었다고 볼 수 있는지",
+    "property_kind": "stock",
+    "registration_date": "2005-12-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "원심이 판시 이유로 조세회피목적이 없었다고 볼 수 없다고 판단하였고 대법원이 이를 정당하다고 봄(구체적 근거는 판결문에 기재 없음)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "명의신탁이 다른 목적에서 이루어지고 부수적으로 사소한 조세경감만 생기면 증여의제할 수 없지만, 다른 목적과 함께 조세회피목적도 있으면 증여의제된다는 법리를 확인하고, 조세회피목적이 없었다고 볼 수 없다는 원심 판단을 지지하였다.",
+    "legal_rules": [
+     "명의신탁행위가 조세회피목적이 아닌 다른 목적에서 이루어졌음이 인정되고 그에 부수하여 사소한 조세경감이 생기는 것에 불과하다면 조세회피목적이 있었다고 보아 증여로 의제할 수 없다",
+     "다른 목적과 아울러 조세회피의 목적도 있었다고 인정되는 경우에는 여전히 증여로 의제된다",
+     "조세회피의 목적이 없었다는 점에 관한 증명책임은 이를 주장하는 명의자에게 있다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "최초 명의개서(2005. 12. 31.) 주식은 증여의제 과세 대상인지",
+    "property_kind": "stock",
+    "registration_date": "2005-12-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "2005. 12. 31. 원고 명의로 명의개서된 부분은 소외인이 원고 앞으로 명의개서한 최초의 명의신탁 주식이므로 이 사건 법률조항을 적용하여 증여로 의제하여 과세할 수 있다고 보았다(이 부분 상고 기각).",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "최초 명의신탁 주식의 매도대금으로 재취득하여 동일인 명의로 명의개서된 주식(2006. 3. 31., 2006. 12. 31., 2007. 3. 31. 명의개서분)에 다시 증여의제를 적용할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "명의개서일은 2006. 3. 31., 2006. 12. 31., 2007. 3. 31.의 세 차례(registration_date는 복수라 null). 이 사건 2차 주식은 최초 명의신탁 주식의 매도대금으로 동일인 명의로 재취득된 주식에 해당할 여지가 있어 원칙적으로 다시 과세할 수 없게 될 수 있는데도, 원심이 이를 심리하지 않고 처분 전부를 적법하다고 본 것은 법리오해·심리미진이라며 파기환송하였다(대법원 법리 방향으로 not_deemed 기재, 최종 결론은 환송 후 심리에 달림).",
+    "legal_rules": [
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식은 그것이 최초의 명의신탁 주식과 시기상 또는 성질상 단절되어 별개의 새로운 명의신탁 주식으로 인정되는 등의 특별한 사정이 없는 한 다시 증여의제 규정이 적용되어 증여세가 과세될 수 없다",
+     "명의신탁 증여의제 규정은 조세회피행위를 방지하기 위하여 필요하고도 적절한 범위 내에서만 적용되어야 한다"
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "2008. 6. 11.자 가산금·중가산금 고지가 항고소송 대상인지(직권판단)",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2008. 6. 11.자 부과처분은 가산세가 아니라 가산금 및 중가산금 고지로서 항고소송 대상이 아니므로 이 부분 소는 부적법하다고 보아 파기자판(제1심판결 취소, 소 각하)하였다.",
+    "legal_rules": [
+     "가산금과 중가산금은 납부기한까지 납부하지 않으면 확정절차 없이 당연히 발생하므로 그 고지는 항고소송의 대상이 되는 처분이 아니다"
+    ]
+   }
+  ],
+  "quote": "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식은 그것이 최초의 명의신탁 주식과 시기상 또는 성질상 단절되어 별개의 새로운 명의신탁 주식으로 인정되는 등의 특별한 사정이 없는 한 다시 구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것) 제45조의2 제1항이 적용되어 증여세가 과세될 수는 없다."
+ },
+ {
+  "case": "2014두42117",
+  "date": "2017-03-22",
+  "file": "대법원_2017-03-22_2014두42117.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "최초 명의신탁 주식(2002년분)의 매도대금으로 재취득하여 동일인 명의로 명의개서된 2003년분 이후 주식에 다시 증여의제를 적용할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "원고의 배우자 소외인이 원고 명의 차명 증권계좌로 2002~2009년 주식투자를 하여 2002. 12. 31., 2003. 12. 31., 2004. 12. 31., 2005. 12. 31., 2006. 12. 31., 2007. 12. 31., 2009. 12. 31. 원고 명의로 명의개서되었고, 피고는 2002년분은 배우자 공제로 세액이 없어 제외하고 나머지에 증여세를 부과하였다. 대법원은 2003년분 이후 주식이 2002년분 주식 매도대금으로 재취득된 것일 여지가 있는데 원심이 이를 심리하지 않고 처분 전부를 적법하다고 본 것은 법리오해·심리미진이라며 파기환송하였다(법리 방향으로 not_deemed 기재).",
+    "legal_rules": [
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식은 최초의 명의신탁 주식과 시기상 또는 성질상 단절되어 별개의 새로운 명의신탁 주식으로 인정되는 등의 특별한 사정이 없는 한 다시 증여의제 규정이 적용되어 증여세가 과세될 수 없다",
+     "명의신탁 증여의제 규정은 조세회피행위를 방지하기 위하여 필요하고도 적절한 범위 내에서만 적용되어야 한다"
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두13207",
+  "date": "2017-04-07",
+  "file": "대법원_2017-04-07_2012두13207.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 2가 원고 1에게 주식을 명의신탁한 것에 조세회피목적이 있었는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "원심: 조세회피와 상관없는 뚜렷한 목적에서 이루어졌다고 볼 수 없고, 회피되는 조세가 없거나 사소한 조세경감에 불과하다고 보기 어렵다",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "원심은 원고 2가 원고 1에게 이 사건 주식을 명의신탁하였고 조세회피와 상관없는 뚜렷한 목적이 없으며 회피 조세가 없거나 사소하다고 보기 어렵다며 처분이 적법하다고 판단하였고, 대법원은 이를 정당하다고 보았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "다른 사람(소외인)에게 명의신탁되어 증여의제된 주식의 매각대금으로 취득한 주식을 다른 명의자(원고 1) 명의로 명의개서한 경우 다시 증여의제 과세할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "증여의제 규정으로 명의신탁재산의 귀속이 달라지지 않으므로 소외인 명의 주식이 증여의제 대상이 되었더라도 소외인에게 귀속되지 않고, 원고 2가 그 매각대금으로 이 사건 주식을 취득해 원고 1 명의로 명의개서한 것은 증여의제 과세 대상이라는 원심을 지지하였다. 2011두10232 판결은 동일인 명의로 다시 명의개서한 경우로서 사안이 다르다고 구별하였다.",
+    "legal_rules": [
+     "명의신탁재산 증여의제 규정은 명의신탁재산의 가액을 증여받은 것으로 의제할 뿐 명의신탁재산의 귀속 여부까지 달라지는 것은 아니므로 명의신탁재산의 실질적인 소유자는 여전히 명의신탁자이다"
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012두5848",
+  "date": "2017-04-13",
+  "file": "대법원_2017-04-13_2012두5848.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고가 취득자금을 차용해 주식을 매수했을 뿐 명의신탁받지 않았다는 주장(사실인정)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원고는 소외 1로부터 취득자금을 차용하여 주식을 매수했을 뿐이라고 주장했으나, 이는 사실심 전권인 증거 취사선택·사실인정을 다투는 것에 불과하여 적법한 상고이유가 아니라고 보았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "최초 명의신탁 주식(1차 주식, 2004. 12. 31. 명의개서)은 증여의제 과세대상인지",
+    "property_kind": "stock",
+    "registration_date": "2004-12-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "소외 1이 2004. 7. 9. 원고 명의 차명계좌를 개설해 주식투자를 하였고 2004. 12. 31. 소외 2 회사 주식 82,690주가 원고 명의로 명의개서되었다. 이는 최초의 명의신탁 주식이므로 과세대상이 될 수 있다고 보았다(이 부분 상고 기각).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "1차 주식 매도대금으로 재취득해 동일인 명의로 명의개서된 2차 주식(2006. 12. 31. 명의개서)에 다시 증여의제를 적용할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": "2006-12-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "소외 1은 2005. 2. 17.부터 2005. 4. 8.까지 1차 주식 양도대금을 출금해 원고 명의 주식 매수대금 등에 사용하였다. 2차 주식(소외 2 회사 주식 8,130주)이 1차 주식 매도대금으로 재취득된 것인지 심리하지 않고 과세를 적법하다고 본 원심은 법리오해·심리미진이라며 이 부분을 파기환송하였다(법리 방향으로 not_deemed 기재). 2005. 7. 15., 2007. 9. 30., 2007. 12. 31. 명의개서된 다른 주식 부분은 원심에서 원고가 승소하였다.",
+    "legal_rules": [
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식은 최초의 명의신탁 주식과 시기상 또는 성질상 단절되어 별개의 새로운 명의신탁 주식으로 인정되는 등의 특별한 사정이 없는 한 다시 증여의제 규정이 적용되어 증여세가 과세될 수 없다"
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두32395",
+  "date": "2017-05-11",
+  "file": "대법원_2017-05-11_2017두32395.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주주명부가 없어 주식등변동상황명세서로 명의개서 여부를 판정하는 경우 증여의제일이 언제인지",
+    "property_kind": "stock",
+    "registration_date": "2007-03-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들에 대한 주식 양도사실이 기재된 주식등변동상황명세서가 관할세무서에 제출된 2007. 3. 31.을 증여의제일로 보아야 한다는 원심을 지지하고 피고들의 상고를 기각하였다. 증여의제 성립 여부가 아니라 증여의제일(명의개서 판정 기준일)에 관한 판단이다.",
+    "legal_rules": [
+     "구 상증세법 제45조의2 제3항에 따라 주식등변동상황명세서 등에 의하여 명의개서 여부를 판정하는 경우, 명세서에 주식의 양도일이나 취득일이 기재되어 있더라도 그 시점에 명의개서가 된 것과 동등한 효력을 부여할 수 없고, 실제소유자와 명의자가 다른 주식의 변동사실이 외부에 분명하게 표시되었다고 볼 수 있는 명세서 등의 제출일을 증여의제일로 보아야 한다"
+    ]
+   }
+  ],
+  "quote": "실제소유자와 명의자가 다른 주식의 변동사실이 외부에 분명하게 표시되었다고 볼 수 있는 위 명세서 등의 제출일을 증여세 목적에 따른 증여의제일로 보아야 한다."
+ },
+ {
+  "case": "2016두55049",
+  "date": "2017-05-17",
+  "file": "대법원_2017-05-17_2016두55049.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것)",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장법인 주권미발행 주식을 타인 명의로 매수한 경우 주주명부 존재(명의개서) 여부를 충분히 심리하지 않고 예비적 처분사유(구법 제41조의2 제1항)를 위법하다고 본 것이 심리미진인지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "연대(실제소유자인 원고들을 연대납세의무자로 지정하여 부과)",
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원고들은 2003. 12.경 대주주 소외 1로부터 소외 5 회사 주식을 소외 2, 3, 4 명의로 매수했고, 회사는 2004. 3. 30. 이를 기재한 주식등변동상황명세서를 제출했다. 피고들이 증여일로 주장한 날은 2005. 1. 1.이다. 원심은 제45조의2 제3항(주위적 사유)은 소급적용할 수 없고, 2005. 1. 1.까지 주주명부가 존재했다는 증거가 부족하다며 예비적 사유도 위법하다고 보았다. 대법원은 유상증자·현금배당·주식이동현황 문서·2014년 주주명부 제출 등에 비추어 주주명부가 있는데 제출을 거부하는 것 아닌지 의심이 든다며 심리미진으로 파기환송하였다(과세 방향, 최종 결론은 환송 후 심리에 달림). 주위적 처분사유에 관한 상고이유는 판단을 생략했다.",
+    "legal_rules": [
+     "주식회사는 주식을 발행한 때 주주명부를 작성하여야 하고(상법 제352조 제1항), 내국법인은 세법상 주주명부를 작성·비치할 의무가 있다(법인세법 제118조); 가족회사가 아닌 회사가 주주명부 존재를 전제로 한 절차를 밟아 온 사정이 있으면 주주명부 부존재 주장을 만연히 받아들여서는 안 된다(사례 판단)"
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두31460",
+  "date": "2017-05-30",
+  "file": "대법원_2017-05-30_2017두31460.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 자금을 차용하여 주식을 양수한 법인(인포테크)이 실제소유자인지, 원고가 법인에 주식을 명의신탁한 것인지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": false,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_trust",
+    "holding_note": "인포테크는 2009. 12. 30. 기륭전자 주식 4,984,436주를 양수하면서 원고로부터 양수대금 93억 원을 차용해 단기차입금으로 계상했고, 주식을 담보로 제공하거나 2010. 11. 25. 매도하여 자신의 대출금 상환 등에 사용하였다. 대법원은 실제소유자는 원고가 아닌 인포테크라고 보아, 원고가 명의신탁하였다고 본 원심을 법리오해로 파기환송하였다. 2009. 12. 30.은 양수일로, 명의개서일은 판결문에 따로 기재되지 않았다.",
+    "legal_rules": [
+     "명의신탁재산 증여의제규정은 권리의 이전이나 행사에 등기 등을 요하는 재산에 있어서 실제소유자와 명의자가 다른 경우에 적용되고, 당사자들 사이에 명의신탁 설정에 관한 합의가 존재하여 해당 재산의 명의자가 실제소유자와 다르다는 점은 과세관청이 증명하여야 한다"
+    ]
+   }
+  ],
+  "quote": "당사자들 사이에 명의신탁 설정에 관한 합의가 존재하여 해당 재산의 명의자가 실제소유자와 다르다는 점은 과세관청이 증명하여야 한다."
+ },
+ {
+  "case": "2016두51689",
+  "date": "2017-06-19",
+  "file": "대법원_2017-06-19_2016두51689.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사 연대보증인 교체 등 경영상 어려움 타개를 위한 친족 명의 주식 명의신탁에 조세회피목적이 있었는지",
+    "property_kind": "stock",
+    "registration_date": "2008-05-26",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "모회사 부도로 선정자 5의 건설공제조합 연대보증인 자격 상실 3일 후 명의신탁하여 연대보증인을 선정자 2로 교체하는 등 경영상 어려움 타개 목적; 명의수탁자가 모두 친족이라 과점주주 제2차 납세의무 회피목적 보기 어려움; 배당 실시가 없어 회피된 종합소득세 없고, 배당했더라도 세율 차이가 거의 없어 누진세율 회피목적 없었다고 볼 여지가 큼",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(선정자 2, 3, 4)에게 부과, 실제소유자(원고, 선정자 5)는 연대납세의무자로 지정",
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "원심은 미처분 이익잉여금의 배당가능성에 따른 종합소득세 경감 가능성과 명의신탁 당시 체납세액 등을 들어 조세회피목적이 없었다고 보기 어렵다고 했으나, 대법원은 명의신탁이 경영상 어려움 타개를 위한 조치이고 누진세율 회피목적이 없었다고 볼 여지가 크다며 법리오해·심리미진으로 파기환송하였다.",
+    "legal_rules": [
+     "명의신탁이 조세회피목적이 아닌 다른 이유에서 이루어졌음이 인정되고 그 명의신탁에 부수하여 사소한 조세경감이 생기는 것에 불과한 경우에는 조세회피목적이 있었다고 볼 수 없다"
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2015두50290",
+  "date": "2017-07-18",
+  "file": "대법원_2017-07-18_2015두50290.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의수탁자 사망으로 상속인이 증여세 납세의무를 상속재산 한도에서 승계한 경우 명의신탁자의 연대납세의무도 그 한도로 제한되는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "연대(명의신탁자 원고 2의 연대납세의무는 명의수탁자 상속인의 승계 한도와 무관)",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 2는 망인에게 2006. 9. 28. 에이스디지텍 주식 100,000주, 2007. 12. 14. 62,000주를 명의신탁했고 망인은 2010. 5. 28. 사망했다(명의신탁 일자가 2건이라 registration_date는 null). 원심은 명의신탁자의 연대납세의무를 수탁자 납세의무 확정 뒤의 연대납부책임으로 보고 상속재산 740,348,142원 한도로 제한했으나, 대법원은 명의신탁 증여의제 연대납세의무는 일반 증여와 성격이 달라 수탁자에 관한 사항의 영향을 받지 않는다며 원고 2 부분을 파기환송하였다. 증여의제 성립 요건이 아니라 납세의무 범위에 관한 판단이다.",
+    "legal_rules": [
+     "명의신탁재산 증여의제의 과세요건을 충족하여 명의신탁자의 증여세 연대납세의무가 성립한 이상, 과세처분으로 확정되기 전이라도 민법 제416조, 제419조, 제421조에 해당하는 경우 이외에는 명의수탁자에 관한 사항이 명의신탁자의 연대납세의무에 영향을 미치지 않고, 명의수탁자가 사망하여 상속인이 상속재산 한도에서 납세의무를 승계하였더라도 마찬가지이다",
+     "명의신탁재산 증여의제는 실질과세원칙의 예외로서 일반적인 증여세 및 그에 따른 연대납세의무와 성격을 달리한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의수탁자의 상속인(원고 1)에 대한 증여세 부과는 상속재산 한도에서만 가능한지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(명의수탁자의 상속인이 상속재산 한도에서 승계)",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 1에게는 상속재산 한도에서만 증여세를 결정·고지할 수 있어 2006년도분 중 740,348,142원 초과 부분과 2007년도분 부과처분이 위법하다는 원심 판단을 지지하고 피고 상고를 기각하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "명의신탁재산 증여의제의 과세요건을 충족하여 명의신탁자의 증여세 연대납세의무가 성립한 이상, 비록 과세처분으로 그러한 납세의무가 확정되기 전이라도 민법 제416조, 제419조, 제421조에 해당하는 경우 이외에는 명의수탁자에 관한 사항이 명의신탁자의 증여세 연대납세의무에 영향을 미치지 않고, 명의수탁자가 사망하여 그 상속인이 명의수탁자의 증여세 납세의무를 상속재산의 한도에서 승계하였더라도 달리 볼 것은 아니다."
+ },
+ {
+  "case": "2017두39419",
+  "date": "2017-12-13",
+  "file": "대법원_2017-12-13_2017두39419.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "체납 중인 남편이 다른 주주들로부터 양수한 주식을 배우자 명의로 한 2006년 명의신탁에 조세회피목적이 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "다년간 국세 체납 상태였던 소외 1이 조세채권 확보를 곤란하게 하고 체납세금 납부를 회피할 의도로 명의신탁; 조세회피와 무관한 뚜렷한 다른 목적 없음",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "소외 1은 2006. 4. 18.경 다른 주주들로부터 3,000주를 원고(배우자) 명의로 양수했다(양수일이 '경'으로 기재되어 registration_date는 null). 체납 상태에서 조세채권 확보를 곤란하게 할 의도로 명의신탁한 것으로 보여 조세회피목적이 없었다고 보기 어렵다며 2006년 귀속 증여세 부분이 적법하다는 원심을 지지하였다.",
+    "legal_rules": [
+     "명의신탁이 조세회피의 목적이 아닌 다른 이유에서 이루어졌음이 인정되고 그 명의신탁에 부수하여 사소한 조세경감이 생기는 것에 불과하다면 조세회피의 목적이 있었다고 단정할 수 없다",
+     "조세회피의 목적이 없었다는 점에 관한 증명책임은 명의자에게 있고, 명의자는 조세회피와 상관없는 뚜렷한 목적이 있었고 명의신탁 당시에나 장래에 회피될 조세가 없었다는 점을 객관적이고 납득할 만한 증거자료에 의하여 통상인이라면 의심을 가지지 않을 정도로 증명하여야 한다",
+     "체납된 조세채무의 납부를 회피할 의도(조세채권 확보 곤란)도 조세회피목적에 해당할 수 있다(사례 판단)"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2009년 유상증자 과정에서 배우자 명의로 배정된 신주 취득에 조세회피목적이 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "경영상 필요에 의한 유상증자에서 절차상 번거로움을 피하려고 종래 주식보유현황에 따라 원고 명의로 인수; 당시 소외 1은 자기 명의 계좌·부동산을 보유하여 자산을 감추지 않았고 압류도 가능했으며 채무 변제도 함; 원고도 이미 제2차 납세의무·간주취득세 부담 상황이어서 과점주주 관련 회피목적 없음; 배당이 없어 회피된 종합소득세 없고 원고 명의로 배당소득 전부 과세 가능",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "소외 1은 2009. 12. 28. 유상증자 과정에서 15,000주를 원고 명의로 취득했다(취득일이며 명의개서일은 별도 기재 없음). 대법원은 이 취득이 체납 조세채무 회피와 무관하게 이루어졌다고 볼 수 있는데도 원심이 조세회피목적이 없었다고 인정하기 부족하다고 단정한 것은 법리오해·심리미진이라며 2009년 귀속 부분을 파기환송하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "증명책임을 부담하는 명의자로서는 명의신탁에 조세회피의 목적이 없었다고 인정될 정도로 조세회피와 상관없는 뚜렷한 목적이 있었고, 명의신탁 당시에나 장래에 회피될 조세가 없었다는 점을 객관적이고 납득할 만한 증거자료에 의하여 통상인이라면 의심을 가지지 않을 정도의 증명을 하여야 한다."
+ },
+ {
+  "case": "2012두27787",
+  "date": "2018-03-29",
+  "file": "대법원_2018-03-29_2012두27787.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에 고가양도 증여(제35조 제2항)를 적용할 수 있는지(원고 2)",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "명의신탁 증여의제가 아닌 이익증여 과세 쟁점이다. 포괄적 교환 이익에는 제42조 제1항 제3호를 적용해야 하고 제35조 제2항(고가양도)을 적용할 수 없다며 원고 2 부분을 파기환송하였다.",
+    "legal_rules": [
+     "상법상 주식의 포괄적 교환에 의하여 완전자회사가 되는 회사의 주주가 얻은 이익에 대하여는 고가양도(제35조)나 신주 저가발행(제39조) 규정이 아니라 법인의 자본을 증가시키는 거래에 따른 이익의 증여(제42조 제1항 제3호)를 적용하여 과세하여야 한다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "소외인이 원고 1 등 명의로 유상증자에 참여해 인수한 스타엠 주식(최초 명의신탁 주식)이 증여의제 대상인지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "소외인은 스타엠이 2005. 11. 24. 실시한 유상증자에서 원고 1, 3, 4 명의로 각 5,000주를 배정받았다(유상증자 실시일이며 명의개서일은 따로 기재 없음). 대법원은 이를 최초의 명의신탁 주식으로서 증여의제 과세할 수 있다고 하였다(쟁점 3의 전제 판단).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "명의신탁 주식의 포괄적 교환 대가로 명의수탁자 명의로 배정받은 완전모회사(반포텍) 신주에 다시 증여의제를 적용할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "반포텍은 2006. 2. 27. 스타엠 주식 인수 대가로 원고들에게 신주를 발행했다. 포괄적 교환으로 받은 신주는 새로운 명의신탁관계로서 그 자체로는 증여의제 대상이 될 수 있으나, 최초 명의신탁 주식의 이전대가로 받은 동일인 명의 주식이므로 재과세할 수 없다고 보았다. 원심이 신주를 스타엠 주식의 변형물에 불과해 재차 명의수탁한 것이 아니라고 본 이유는 잘못이지만 과세가 위법하다는 결론은 정당하다며 피고들의 상고를 기각하였다.",
+    "legal_rules": [
+     "명의수탁자가 주식의 포괄적 교환으로 완전모회사의 신주를 자기 명의로 교부받아 명의개서를 마친 경우 그 신주에 관하여는 종전과 다른 새로운 명의신탁관계가 형성되어 그 자체로는 명의신탁 증여의제의 적용대상이 될 수 있다",
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식은 특별한 사정이 없는 한 다시 증여의제 과세될 수 없고, 주식의 포괄적 교환으로 명의수탁자가 배정받은 신주에도 원칙적으로 이 법리가 그대로 적용된다"
+    ]
+   }
+  ],
+  "quote": "상법상 주식의 포괄적 교환의 경우에도 최초의 명의신탁 주식과 명의수탁자가 완전모회사가 되는 회사로부터 배정받은 신주에 대하여 각각 별도의 증여의제 규정을 적용하게 되면, 위와 같이 증여세의 부과와 관련하여 최초의 명의신탁 주식에 대한 증여의제의 효과를 부정하는 모순을 초래하고 형평에 어긋나는 부당한 결과가 발생하는 것은 마찬가지이므로, 원칙적으로 위 법리가 그대로 적용된다."
+ },
+ {
+  "case": "2018두35025",
+  "date": "2018-06-28",
+  "file": "대법원_2018-06-28_2018두35025.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "홍콩 법인 소득의 실질귀속자가 원고인지(종합소득세, 증명책임)",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 홍콩 법인 세지의 실질주주임을 인정하기 부족하여 종합소득세 부과처분이 위법하다는 원심을 지지하였다. 명의신탁 증여의제와 무관한 쟁점이다.",
+    "legal_rules": [
+     "과세 대상 소득의 귀속이 명의일 뿐이고 사실상 귀속되는 자가 따로 있으면 실질귀속자가 납세의무를 지고, 과세요건 사실의 증명책임은 원칙적으로 과세관청에 있으며 귀속 명의와 실질 귀속의 괴리가 다투어지는 경우에도 같다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의신탁 증여의제가 구 국제조세조정법 제21조의 국외 증여(증여자 납세의무)에 포함되는지",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "실제소유자(증여자)에게 국조법 제21조로 부과한 처분이 위법",
+    "holding": "not_deemed",
+    "holding_reason": "other",
+    "holding_note": "구 국제조세조정법(2010. 1. 1. 법률 제9914호로 개정되기 전의 것) 제21조 제3항은 명의신탁 증여의제 규정을 준용하지 않으므로, 상증세법에 따라 비로소 증여로 의제되는 명의신탁은 국외 증여에 포함되지 않고 같은 조 제1항으로 명의신탁에 대한 증여세를 부과할 수 없다는 원심을 지지하였다. 적용 법률이 국조법이어서 law_version은 null로 둠. 대상 재산의 종류는 판결문에 나타나지 않는다.",
+    "legal_rules": [
+     "상증세법 규정에 따라 비로소 증여로 의제되는 명의신탁은 구 국제조세조정법 제21조의 특례규정에 따라 증여세 과세대상이 되는 국외 증여에 포함되지 않으므로, 같은 조 제1항을 적용하여 명의신탁에 대한 증여세를 부과할 수 없다"
+    ]
+   }
+  ],
+  "quote": "상증세법 규정에 따라 비로소 증여로 의제되는 명의신탁은 구 국제조세조정법 제21조의 특례규정에 따라 증여세 과세대상이 되는 국외 증여에 포함되지 않는다고 보아야 한다. 따라서 구 국제조세조정법 제21조 제1항을 적용하여 명의신탁에 대한 증여세를 부과할 수는 없다."
+ },
+ {
+  "case": "2018두36172",
+  "date": "2018-06-28",
+  "file": "대법원_2018-06-28_2018두36172.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2005. 1. 14. 법률 제7335호로 개정되기 전의 것)",
+   "law_promulgation_no": "7335"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2003년 타인 명의로 매수한 주식에 관해 2004. 1. 1. 이후 주식등변동상황명세서를 제출한 경우 신설된 제45조의2 제3항을 적용해 제출일을 증여의제일로 과세할 수 있는지(2016두55049 환송 후 사건)",
+    "property_kind": "stock",
+    "registration_date": "2004-03-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "연대(실제소유자인 원고들을 연대납세의무자로 지정하여 부과)",
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원고들은 2003. 12.경 소외 회사 주식을 소외 2, 3, 4 명의로 매수했고, 회사는 2004. 3. 31. 주식등변동상황명세서를 제출했다(환송 전 판결 2016두55049에는 2004. 3. 30.로 기재). 원심은 명의개서일을 2003년으로 볼 수 있을 뿐이라며 제3항을 전제로 한 주위적 처분사유를 위법하다고 했으나, 대법원은 2004. 1. 1. 이후 명세서를 제출했으면 그 제출일에 증여의제 요건이 완성되므로 명의신탁 약정이나 주식 인도가 그 전이어도 제3항, 제1항으로 과세할 수 있다며 파기환송하였다. 조세회피목적 등 나머지 요건은 판단하지 않았다.",
+    "legal_rules": [
+     "구 상증세법 제45조의2 제3항은 주주명부가 없어 명의개서가 이루어지지 않은 경우에도 주식등변동상황명세서 등에 의해 명의개서 여부를 판정하여 증여세를 과세하려는 것이고, 그 증여의제일은 명세서 등의 제출일이다",
+     "2004. 1. 1. 이후 주식등변동상황명세서 등을 제출하였고 이에 따라 명의개서 여부가 판정되었다면 그 제출일에 명의신탁 증여의제 요건이 완성되므로, 명의신탁 약정의 체결이나 주식 등의 인도가 그 이전에 있었더라도 제45조의2 제3항, 제1항이 적용되어 증여세를 과세할 수 있다"
+    ]
+   }
+  ],
+  "quote": "2004. 1. 1. 이후 주식등변동상황명세서 등을 제출하였고, 이에 따라 명의개서 여부가 판정되었다면, 그 제출일에 명의신탁 증여의제 요건이 완성되었다고 보아야 한다. 그리고 이로 인한 증여세 납세의무가 2004. 1. 1. 이후 성립된 경우이므로, 명의신탁 약정의 체결이나 주식 등의 인도가 그 이전에 있었다고 하더라도, 구 상증세법 제45조의2 제3항, 제1항이 적용되어 증여세를 과세할 수 있다고 보아야 한다."
+ },
+ {
+  "case": "2013두13655",
+  "date": "2018-10-25",
+  "file": "대법원_2018-10-25_2013두13655.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국 명목회사(C.C.C.) 명의 주식의 실제소유자가 최종 지배주주(원고 2)인지 C.C.C.인지, 즉 원고 1에 대한 명의신탁자가 누구인지",
+    "property_kind": "stock",
+    "registration_date": "2007-12-21",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "원심이 원고 2를 명의신탁자(연대납세의무자)로 본 것은 잘못; 명의신탁자는 C.C.C.",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "C.C.C.는 1999. 9.경 열림기술 주식을 자기 명의로 매수·인수하였고, 원고 2가 최종 1인 주주로서 C.C.C.를 지배한다는 사정만으로 법인격을 부인할 수 없으며 원고 2와 C.C.C. 사이 명의신탁 합의를 인정할 증거도 없다. 따라서 2007. 12. 21.경 원고 2가 C.C.C.를 대표하여 원고 1과 명의신탁 합의를 하고 C.C.C.가 원고 1에게 명의신탁하였다고 보아야 한다며, 원고 2가 명의신탁자라고 본 원심을 배척하였다.",
+    "legal_rules": [
+     "명의신탁 설정에 관한 합의가 존재하여 해당 재산의 명의자가 실제소유자와 다르다는 점은 과세관청이 증명하여야 한다",
+     "적법하게 설립된 법인의 최종 1인 지배주주라는 사정만으로 그 법인의 법인격이나 법률관계를 부인하여 지배주주가 주식을 취득하였다고 볼 수 없다(사례 판단)"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "코스닥 상장심사 통과를 위한 명의신탁에 조세회피목적이 있었는지",
+    "property_kind": "stock",
+    "registration_date": "2007-12-21",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": false,
+    "avoidance_note": "명목회사가 최대주주라는 점이 상장심사에 장애가 된다는 상장주관 증권회사 검토 결과에 따른 뚜렷한 목적; 지분율상 과점주주 간주취득세·제2차 납세의무 회피목적 없음; 명의신탁 전 배당 없고 2008. 4. 3. 한 차례 배당의 원천징수세액 차이는 큰 의미 없음; 열림기술 법인세 추징 단서 발각 우려는 명의신탁과 직접 관련 없음",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_avoidance_purpose",
+    "holding_note": "C.C.C.는 2007. 12. 21.경 열림기술 주식 300만 주를 원고 1 명의로 명의개서하였다. 원심은 배당소득 종합소득세와 외국인투자기업 조세감면 추징 회피 등 조세회피목적을 인정했으나, 대법원은 상장심사 통과라는 뚜렷한 이유에서 이루어졌고 사소한 조세경감만 부수했다며 법리오해로 파기환송하였다.",
+    "legal_rules": [
+     "명의신탁이 조세회피 목적이 아닌 다른 이유에서 이루어졌음이 인정되고 명의신탁에 부수하여 사소한 조세경감이 생기는 것에 불과한 경우에는 조세회피 목적이 있었다고 볼 수 없다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "직권취소된 가산세 부과처분에 대한 취소소송의 소의 이익(직권판단)",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 2012. 12. 6.경 가산세 부분을 직권취소하였으므로 그 부분 소는 소의 이익이 없다며 파기자판(제1심판결 취소, 소 각하)하였다.",
+    "legal_rules": [
+     "행정처분이 취소되면 효력을 상실하여 더 이상 존재하지 않으므로 존재하지 않는 처분에 대한 취소소송은 소의 이익이 없어 부적법하다"
+    ]
+   }
+  ],
+  "quote": "명의신탁이 조세회피 목적이 아닌 다른 이유에서 이루어졌음이 인정되고, 명의신탁에 부수하여 사소한 조세경감이 생기는 것에 불과한 경우에는 구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것) 제45조의2 제1항의 조세회피 목적이 있었다고 볼 수 없다."
+ },
+ {
+  "case": "2016두30644",
+  "date": "2019-01-31",
+  "file": "대법원_2019-01-31_2016두30644.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁된 합병구주의 명의수탁자에게 흡수합병으로 배정된 합병신주에 다시 증여의제를 적용할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "디에스디부림은 2007. 12. 20. 디에스디삼호를 흡수합병했고, 소외인으로부터 피합병회사 주식을 명의신탁받은 원고들은 합병신주를 배정받아 자기 명의로 주주명부에 등재했다(등재일은 판결문에 없음). 합병구주에 대해서는 증여세가 신고·납부 또는 부과되었다. 합병신주에 새로운 명의신탁관계가 형성되기는 하나, 최초 증여의제 대상인 합병구주에 상응하여 배정받은 것에 불과하므로 다시 과세할 수 없다며, 과세를 적법하다고 본 원심을 파기환송하였다.",
+    "legal_rules": [
+     "흡수합병으로 합병구주의 명의수탁자가 합병신주를 배정·교부받아 명의개서를 마친 경우 합병신주에 대해 종전과 다른 새로운 명의신탁관계가 형성되기는 한다",
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 합병구주의 명의수탁자에게 흡수합병에 따라 배정된 합병신주에 대해서는 특별한 사정이 없는 한 다시 명의신탁 증여의제 규정을 적용하여 증여세를 과세할 수 없다"
+    ]
+   }
+  ],
+  "quote": "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 합병구주의 명의수탁자에게 흡수합병에 따라 배정된 합병신주에 대해서는 특별한 사정이 없는 한 다시 위 조항을 적용하여 증여세를 과세할 수 없다."
+ },
+ {
+  "case": "2016두50792",
+  "date": "2019-06-13",
+  "file": "대법원_2019-06-13_2016두50792.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되고 2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "세무조사 사전통지 생략 및 조사대상 세목 통지에 절차상 위법이 있는지",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사전통지 시 증거인멸 등으로 조사목적을 달성할 수 없는 경우에 해당하고 세목도 통지하였다는 원심 판단을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "2000·2001·2003·2004년 명의개서분에 관해 실제소유자와 원고 사이 명의신탁 합의(묵시적 약정)가 있었는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원심은 소외 1과 원고 사이에 2000년, 2001년, 2003년, 2004년경 최소한 묵시적 명의신탁 약정이 있었다고 보았고, 대법원은 이를 다투는 것은 사실인정을 다투는 것에 불과하다며 배척하였다. 1998. 12. 31. 명의개서분은 명시적 명의신탁 약정이 판결문에 기재되어 있다.",
+    "legal_rules": [
+     "명의신탁 합의는 묵시적 약정으로도 인정될 수 있다(원심 판단 지지)"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "코리막스 비상장주식 명의신탁(1998·2000·2001·2003·2004년 각 명의개서)에 조세회피목적이 없었다는 증명이 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "명의자 앞으로 명의개서가 이루어진 사안이므로 제2항 단서(양도자 소유권변경내역 신고)는 적용되지 않고 명의자에게 증명책임이 있는데, 조세회피와 상관없는 뚜렷한 목적이나 회피할 조세가 없었다는 점의 증명이 부족",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "명의개서일은 1998. 12. 31.(188,000주), 2000. 12. 31.(5,000주), 2001. 12. 31.(110,000주), 2003. 12. 31.(118,000주), 2004. 12. 31.(51,392주)로 복수라 registration_date는 null. 각각 새로운 명의신탁에 해당하는 각 명의신탁에 조세회피목적이 없었다는 증명이 부족하다는 원심을 지지하였다. 1998년분은 구법상 명의신탁 증여추정 규정(제43조)이 적용되나 같은 취지라고 하였다.",
+    "legal_rules": [
+     "구 상증세법 제41조의2 제2항 단서(양도자가 양도소득세 신고 등과 함께 소유권변경내역을 신고하면 조세회피목적 추정 배제)는 주식 양수인이 장기간 명의개서를 하지 않아 양도인에게 증여세가 부과되는 경우에 적용되고, 명의자 앞으로 명의개서가 이루어진 경우 조세회피목적이 없었다는 증명책임은 명의자에게 있다"
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "명의신탁 증여의제된 명의수탁자에게도 증여세 신고의무가 있는지(부과제척기간 15년, 무신고가산세)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": "명의자",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "법령에 의해 증여로 의제·추정되는 자에게도 신고의무가 있으므로 신고서를 제출하지 않은 원고에 대한 1998·2000·2001년분 부과제척기간은 15년이고 일반무신고가산세도 적법하다는 원심을 지지하였다.",
+    "legal_rules": [
+     "당사자의 합의에 의하여 증여를 받은 자뿐만 아니라 법령에 의하여 증여받은 것으로 의제되거나 추정되는 자에게도 증여세 신고의무가 있다(원심 판단 지지)"
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "원고가 다른 사람들에게 명의신탁했던 주식을 2003년에 원고 명의로 명의개서한 것에 대한 과세가 이중과세인지",
+    "property_kind": "stock",
+    "registration_date": "2003-12-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원고가 소외 13 외 4인에게 코리막스 주식을 명의신탁했음을 사유로 부과된 증여세는 실질적으로 소외 1의 명의신탁에 대한 증여세이므로, 소외 1이 2003년경 원고에게 명의신탁했음을 이유로 한 2003년 증여분 부과처분은 이중과세가 아니라는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "6",
+    "summary": "원고 명의로 명의개서된 경우 증여재산가액 산정 기준일(명의개서해태 괄호 조항 적용 여부)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "'소유권취득일이 속하는 연도의 다음 연도 말일의 다음 날' 괄호 부분은 양수인이 장기간 명의개서하지 않은 경우에 적용되고, 원고처럼 명의수탁자 앞으로 명의개서된 경우에는 실제 명의개서일(2003. 12. 31., 2004. 12. 31.)을 기준으로 가액을 산정해야 한다는 원심을 지지하였다.",
+    "legal_rules": [
+     "명의개서해태 괄호 부분은 주식 양수인이 장기간 명의개서를 마치지 아니하여 양도인에게 증여세가 부과되는 경우에 적용되고, 명의수탁자 앞으로 명의개서된 경우에는 실제 명의개서일을 기준으로 증여재산가액을 산정한다(원심 판단 지지)"
+    ]
+   },
+   {
+    "id": "7",
+    "summary": "비상장주식 평가(공매가액을 시가로 볼 수 있는지)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공매가액을 시가로 볼 수 없어 보충적 평가방법으로 산정한 것이 적법하다는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "8",
+    "summary": "10년 이내 동일인의 재차 명의신탁이 증여의제되는 경우 재차증여 가산규정(제47조 제2항)이 적용되는지",
+    "property_kind": "stock",
+    "registration_date": "2004-12-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "개정 상증세법 제47조 제1항은 명의신탁 재산가액을 합산배제증여재산으로 규정하지 않았고 제55조 제1항도 별도 항목으로 정하고 있어, 10년 이내 재차 동일인의 명의신탁이 증여의제되는 경우에도 재차증여 가산규정이 적용된다며 2004년 증여분 처분이 적법하다는 원심을 지지하였다. 2018. 12. 31. 개정 현행법의 합산배제 규정은 창설적 규정이라 하였다.",
+    "legal_rules": [
+     "10년 이내 재차 동일인의 명의신탁이 있어 증여로 의제되는 경우에도 재차증여 가산규정인 구 상증세법(2003. 12. 30. 법률 제7010호로 개정되고 2010. 1. 1. 법률 제9916호로 개정되기 전의 것) 제47조 제2항이 적용된다"
+    ]
+   }
+  ],
+  "quote": "10년 이내 재차증여 가산규정의 입법 취지와 체계 및 개정 연혁 등을 종합적으로 고려하면, 10년 이내 재차 동일인의 명의신탁이 있어 증여로 의제되는 경우에도 재차증여 가산규정인 개정 상증세법 제47조 제2항이 적용된다고 해석함이 타당하다."
+ },
+ {
+  "case": "2018두47974",
+  "date": "2019-06-13",
+  "file": "대법원_2019-06-13_2018두47974.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되고 2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사 설립·유상증자 시 발행주식을 원고 2, 3, 4 등에게 명의신탁한 것에 조세회피목적이 없었다고 볼 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "원심이 판시 이유로 조세회피목적이 없었다고 볼 수 없다고 판단(구체적 근거는 판결문에 기재 없음)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자에게 부과, 명의신탁자 원고 1은 연대납세의무자로 지정",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "비앤테크는 2003. 10. 10. 설립 시 30,000주, 2004. 3. 31.·2004. 12. 29.·2005. 12. 30. 유상증자 시 주식을 발행했고 원고 1은 그때마다 명의신탁 약정을 체결해 '그즈음' 명의개서되었다(명의개서일 복수·불명확하여 registration_date는 null). 조세회피목적이 없었다고 볼 수 없다는 원심을 지지하였다. 소외 1 몫은 그 사망 후 상속인들 앞으로 명의개서되어 상속인들에게 부과되었다.",
+    "legal_rules": [
+     "타인의 명의로 재산의 등기 등을 한 경우 조세회피의 목적이 있는 것으로 추정한다(제45조의2 제2항 본문)"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "10년 이내 재차 동일인의 명의신탁이 증여의제되는 경우 재차증여 가산규정이 적용되는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "10년 이내 재차 동일인의 명의신탁이 증여의제되는 경우에도 개정 상증세법 제47조 제2항의 재차증여 가산규정이 적용된다며 2004년 이후 증여분에 위법이 없다는 원심을 지지하였다(2016두50792와 같은 법리).",
+    "legal_rules": [
+     "10년 이내 재차 동일인의 명의신탁이 있어 증여로 의제되는 경우에도 재차증여 가산규정인 개정 상증세법 제47조 제2항이 적용된다",
+     "2018. 12. 31. 개정 현행법의 명의신탁재산 합산배제 규정은 납세의무자 변경에 따른 창설적 규정으로 개정 전 법 해석에 고려할 수 없다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "명의수탁자의 증여세 신고의무 여부와 부과제척기간(15년), 무신고 가산세 정당한 사유",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": "명의자",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "명의수탁자도 증여세 신고의무를 부담하므로 신고서를 내지 않은 원고들에 대한 2003. 10. 10.자, 2004. 3. 31.자, 2004. 12. 29.자 증여분의 부과제척기간은 15년이고 무신고에 정당한 사유가 없다는 원심을 지지하였다.",
+    "legal_rules": [
+     "법령에 의하여 증여받은 것으로 의제되거나 추정되는 자에게도 증여세의 신고의무가 있다(원심 판단 지지)"
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두46380",
+  "date": "2019-07-11",
+  "file": "대법원_2019-07-11_2016두46380.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의수탁자 명의로 배정받은 유상증자 신주의 명의신탁에 조세회피목적이 없었다는 증명이 있는지",
+    "property_kind": "stock",
+    "registration_date": "2005-12-28",
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "조세회피와 상관없는 뚜렷한 목적이 있었다거나 명의신탁 당시나 장래에 회피할 조세가 없었다는 증명이 부족(원심 판단 지지)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "대표이사 소외 1은 2004년경 회사 주식 전부를 양수하면서 41,465주를 원고에게 명의신탁했고, 2005. 12. 28. 유상증자에서 원고 명의로 18,000주가 배정되었다(2005. 12. 28. 증여분으로 과세). 소외 1이 원고 명의로 신주인수대금을 납입해 명의신탁했다는 전제에서 조세회피목적이 없었다는 증명이 부족하다는 원심을 지지하였다.",
+    "legal_rules": [
+     "타인의 명의로 재산의 등기 등을 한 경우 조세회피의 목적이 있는 것으로 추정한다(제45조의2 제2항 본문)"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "유상증자 신주(비상장주식) 가액 평가 방법(발행가액을 시가로 볼 수 있는지, 순자산가치만으로 평가할지)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "발행가액 1주당 24,940원은 시가로 볼 수 없고 순자산가치만으로 평가할 근거도 없어 시행령 제54조 제1항의 순손익가치·순자산가치 가중평균 평가가 적법하다는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "주식변동조사가 위법한 재조사인지",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2012. 2.경 주식변동조사가 위법한 재조사가 아니라는 원심을 지지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두68417",
+  "date": "2019-07-11",
+  "file": "대법원_2019-07-11_2017두68417.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의수탁자로부터 증여받은 것으로 증여자를 잘못 기재해 기한 내 증여세를 신고·납부한 경우 무신고 가산세·납부불성실 가산세를 부과할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": "2007-12-29",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "연대(피고가 원고 1을 증여자, 원고 2를 수증자로 보고 연대납부를 명함)",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 1은 1985년경부터 1999. 12.경까지 취득한 부영 주식을 매제 소외인 앞으로 명의신탁했고, 2007. 12. 29. 소외인이 원고 2에게 증여하는 형식으로 894,622주의 명의를 변경했다. 원고 2는 2008. 3. 29. 소외인으로부터 증여받은 것으로 신고·물납했다. 피고는 제45조의2에 따라 원고 1을 증여자로 보고 본세와 부당무신고·납부불성실 가산세를 부과했다. 대법원은 기한 내 신고가 있으면 증여자를 잘못 신고했어도 무신고가 아니고, 신고가 유효한 이상 납부 효력도 유지되어 두 가산세가 위법하다는 원심을 지지하였다. 증여의제 성립 요건은 다투어지지 않았다.",
+    "legal_rules": [
+     "증여세 납세의무자가 법정신고기한 내에 증여세 과세표준을 관할 세무서장에게 신고한 경우에는 설령 증여자를 잘못 신고하였더라도 이를 무신고로 볼 수 없다",
+     "증여세 신고가 유효한 이상 증여세 납부의 효력도 유지되므로 납부불성실 가산세를 부과할 수 없다(원심 판단 지지)"
+    ]
+   }
+  ],
+  "quote": "증여세 납세의무자가 법정신고기한 내에 증여세 과세표준을 관할 세무서장에게 신고한 경우에는 설령 증여자를 잘못 신고하였더라도 이를 무신고로 볼 수는 없으므로 부당한 방법으로 무신고하였는지에 관한 부분을 더 나아가 판단할 필요 없이 무신고 가산세 부과처분이 위법하고"
+ },
+ {
+  "case": "2017두65159",
+  "date": "2019-07-25",
+  "file": "대법원_2019-07-25_2017두65159.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁자가 수탁자 명의 주식을 증여하면서 수탁자를 증여자로 한 증여계약서로 기한 후 신고한 경우(2007. 8. 10.자 증여) 재조사 위법, 일반무신고 가산세, 부당무신고 가산세 부과 가부",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소외 1이 2007. 8. 10. 매제 소외 2 명의로 보유하던 부영 주식 758,980주를 아들 원고 1에게 증여했고, 원고 1은 소외 2를 증여자로 하여 2008. 3. 17. 기한 후 신고·물납했다. 세무조사는 위법한 재조사가 아니고, 기한 후 신고 이후 재평가 증액분을 포함한 산출세액 전액에 일반무신고 가산세를 부과할 수 있으나, 증여자를 허위 기재한 증여계약서 작성만으로는 부당한 방법의 무신고로 볼 수 없어 부당무신고 가산세는 부과할 수 없다는 원심을 지지하였다. 명의신탁 증여의제 성립 여부가 아니라 실제 증여의 가산세 쟁점이다.",
+    "legal_rules": [
+     "기한 후 신고를 하면서 본세 및 가산세를 납부했더라도 법정신고기한 내에 신고하지 않은 것에는 변함이 없으므로, 이후 재평가 등에 따른 증액경정 시 산출세액 전액에 일반무신고 가산세를 부과할 수 있다(원심 결론 지지)",
+     "명의신탁자가 실제 증여했음에도 명의수탁자로부터 증여받은 것처럼 증여계약서를 작성했다는 사정만으로는 사기 기타 부정한 행위 등 부당한 방법으로 무신고하였다고 보기 어렵다(원심 판단 지지)"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2002. 9. 28.자 명의신탁 주식 증여에 관해 증여자를 명의수탁자로 하여 기한 내 신고한 경우 무신고로 보아 가산세를 부과할 수 있는지(부과제척기간)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소외 1이 2002. 9. 28. 동생 소외 3 명의 동광주택 주식을 원고들에게 증여했고 원고들은 2002. 12. 26. 소외 3을 증여자로 신고·납부했다. 기한 내 신고가 있었으므로 무신고가 아니고, 2013. 11.자 신고불성실·납부불성실 가산세 부과처분은 부과제척기간 경과 후의 것이라 무효 확인 의미로 취소되어야 한다는 원심을 지지하였다. 사기 기타 부정한 행위로 과소신고하였다고 보기도 어렵다고 하였다.",
+    "legal_rules": [
+     "법정신고기한 내에 증여세 과세가액 및 과세표준을 신고한 이상 증여자를 잘못 기재하였더라도 무신고로 볼 수 없다(원심 판단 지지)"
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두1165",
+  "date": "2019-09-10",
+  "file": "대법원_2019-09-10_2016두1165.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)",
+   "law_promulgation_no": "8828"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "전환사채 대금 미납입·위임 부존재로 전환사채 발행과 신주발행이 무효라는 주장(사실인정)",
+    "property_kind": "other_registered",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "전환사채 대금납입이 없었다고 보기 어렵고 원고가 소외 2에게 주식전환 등에 관한 포괄적 권한을 위임한 것으로 보인다는 원심 사실인정을 다투는 것에 불과하여 적법한 상고이유가 아니라고 하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "기명식 전환사채가 '권리의 이전이나 그 행사에 등기 등을 요하는 재산'으로서 명의신탁 증여의제 대상인지",
+    "property_kind": "other_registered",
+    "registration_date": null,
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "하이세스는 2006. 1. 10.과 2006. 1. 26. 기명식 전환사채를 발행해 2006. 1. 16.과 2006. 2. 1. 발행등기를 했고 그 무렵 사채원부에 등재되었다(원고 명의 6억 3,000만 원). 원고 명의로 인수한 전환사채는 소외 2가 최초로 명의신탁한 기명식 전환사채이므로 조세회피목적이 부정되지 않는 한 증여의제 과세할 수 있다고 보았다(조세회피목적은 판단하지 않음). 원심은 전환사채에 대한 과세 가능 여부를 판단하지 않았다.",
+    "legal_rules": [
+     "기명식 전환사채는 그 이전에 관하여 사채원부의 명의개서가 대항요건으로 되어 있으므로(상법 제479조) '권리의 이전이나 그 행사에 등기 등을 요하는 재산'에 해당한다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "명의신탁된 기명식 전환사채의 전환권 행사로 명의수탁자에게 배정된 주식에 다시 증여의제를 적용할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": "2006-02-08",
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "전환청구에 따라 2006. 2. 8. 명의개서가 이루어졌고 피고는 원고가 2006. 2. 8. 소외 2(부)로부터 이 사건 주식 1,984,000주를 증여받은 것으로 의제하여 과세했다. 전환된 주식은 새로운 명의신탁관계이지만 최초 명의신탁 전환사채에 상응하여 배정된 것이므로 전환사채를 과세할 수 있다면 다시 과세할 수 없다며, 전환 주식이 당연히 별개 증여의제 대상이라고 본 원심을 파기환송하였다.",
+    "legal_rules": [
+     "기명식 전환사채의 명의수탁자가 전환권 행사로 발행된 주식을 자신의 명의로 명의개서한 경우 전환된 주식에 대해 새로운 명의신탁관계가 형성된다",
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 기명식 전환사채의 명의수탁자에게 전환권 행사에 따라 배정된 주식에 대해서는 특별한 사정이 없는 한 다시 명의신탁 증여의제 규정을 적용하여 증여세를 과세할 수 없다"
+    ]
+   }
+  ],
+  "quote": "기명식 전환사채는 그 이전에 관하여 사채원부의 명의개서가 대항요건으로 되어 있으므로(상법 제479조 참조), 위 조항에서 정한 ‘권리의 이전이나 그 행사에 등기 등을 요하는 재산’에 해당한다. 최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 기명식 전환사채의 명의수탁자에게 전환권 행사에 따라 배정된 주식에 대해서는 특별한 사정이 없는 한 다시 … 증여세를 과세할 수 없다."
+ },
+ {
+  "case": "2014두2331",
+  "date": "2020-04-29",
+  "file": "대법원_2020-04-29_2014두2331.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2002. 12. 18. 법률 제6780호로 개정되기 전의 것)",
+   "law_promulgation_no": "6780"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식의 실제소유자가 소외인인지, 구체적 합의가 없어 명의신탁이 성립하지 않는지(사실인정)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원고들은 실제소유자가 소외인이 아니거나 거래 규모·종류·수량 등에 관한 구체적 합의가 없었다고 주장했으나, 사실인정을 다투는 것에 불과하다며 명의신탁 성립을 인정한 원심을 유지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "영남제분 주식 명의신탁에 조세회피목적이 없었다는 증명이 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "명의신탁으로 경감되었거나 경감될 양도소득세와 종합소득세 등이 상당함(원심 판단 지지)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "avoidance_purpose",
+    "holding_note": "코스닥상장법인 영남제분 대표이사 소외인이 2000~2005년 원고 1, 원고 2 명의 차명계좌로 주식을 매수·인수했다. 조세회피목적이 없었다는 점에 관한 원고들의 증명이 부족하다는 원심을 지지하였다.",
+    "legal_rules": [
+     "타인의 명의로 재산의 명의개서 등을 한 경우 조세회피목적이 있는 것으로 추정한다(제41조의2 제2항 본문)"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "시세조종으로 형성된 코스닥 주가를 시가로 볼 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "코스닥상장주식은 불특정 다수인 사이에 자유로이 거래되므로 당시 시가를 객관적 교환가격으로 볼 수 있다며 원고들 주장을 배척한 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "1차 주식 매도 전 다른 증권계좌로 매수한 원고 1 명의 3, 4차 주식이 별개의 새로운 명의신탁으로 과세대상인지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "3차 주식 30,800주는 2001. 12. 31., 4차 주식 10,837주는 2004. 12. 31. 명의개서되었다(복수라 registration_date는 null). 이들은 1차 주식을 매도하기 전에 다른 증권계좌(우리투자증권)로 매수한 별개의 새로운 명의신탁 주식이므로 과세대상이 될 수 있다며, 원심 이유 설시에 미흡한 점이 있으나 적법하다는 결론은 정당하다고 하였다.",
+    "legal_rules": [
+     "최초 명의신탁 주식을 매도하기 전에 다른 증권계좌를 통해 매수한 주식은 별개의 새로운 명의신탁 주식으로서 증여의제 과세대상이 될 수 있다(사례 판단)"
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "1차 주식 매도 후 같은 계좌로 매수한 원고 1 명의 2차 주식(2005. 12. 31. 명의개서)이 1차 주식 매도대금으로 재취득한 것인지 심리 없이 과세할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": "2005-12-31",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "1차 주식(25,000주, 2000. 12. 31. 명의개서)은 2005. 5. 26. 전부 매도되었고 매도대금은 2005. 6. 2. 원고 1 명의 다른 계좌로 송금되어 예수금이 0원이 된 뒤, 2005. 9. 9. 125,000,000원이 입금되어 주식을 매수했다. 소외인이 1차 주식 매도대금을 그대로 보관했다가 2차 주식 매수에 사용했는지 심리하지 않고 과세를 적법하다고 본 원심을 파기환송하였다(법리 방향으로 not_deemed 기재, 최종 결론은 심리 결과에 달림).",
+    "legal_rules": [
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식은 시기상 또는 성질상 단절되어 별개의 새로운 명의신탁 주식으로 인정되는 등의 특별한 사정이 없는 한 다시 증여세가 과세될 수 없고, 매도대금이 다른 계좌로 송금된 경우 명의신탁자가 그 대금을 보관하다가 다시 매수대금으로 사용했는지를 심리해야 한다"
+    ]
+   },
+   {
+    "id": "6",
+    "summary": "유상증자 신주인수의 경우 증여의제 재산가액 평가기준일이 명의개서일인지 주금납입일 다음 날인지",
+    "property_kind": "stock",
+    "registration_date": "2000-12-31",
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 1 명의 1차 주식과 원고 2 명의 2차 주식은 유상증자 신주로 2000. 12. 7. 주금을 납입하고 2000. 12. 31. 명의개서되었다. 평가기준일은 명의개서일이므로 주금납입일 다음 날을 기준으로 한 부분이 위법하다는 원심을 지지하고 피고들 상고를 기각하였다.",
+    "legal_rules": [
+     "주식의 경우 증여일로 의제되는 명의개서일을 기준으로 가액을 평가하고, 유상증자에 따른 신주인수의 경우에도 증여의제되는 재산가액의 평가기준일은 신주의 명의개서일이다"
+    ]
+   },
+   {
+    "id": "7",
+    "summary": "원고 2 명의 유상증자 신주(2차 주식)가 매도되지 않고 명의개서되었는지",
+    "property_kind": "stock",
+    "registration_date": "2000-12-31",
+    "registration_kind": "new_issue",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원심은 2차 주식(85,094주)이 2000. 11. 3.~11. 21. 매도분에 포함되었을 수 있어 명의개서된 주식이라 단정할 수 없다고 했으나, 신주인수인은 납입기일 다음 날부터 주주가 되므로(상법 제423조 제1항) 2000. 12. 7. 납입 전 매도분에 포함될 여지가 없고 2000. 12. 19. 계좌 입고 후 2000. 12. 31. 원고 2 명의로 명의개서되었다며 파기환송하였다. 다만 2차 주식이 1차 주식(2000. 10. 24. 명의개서) 매도대금으로 재취득한 것이면 과세대상이 아닐 수 있으므로 이를 심리하라고 지적하였다(과세 방향 파기이나 재명의신탁 여부는 미정이라 애매).",
+    "legal_rules": [
+     "신주의 인수인은 납입을 한 때에는 납입기일의 다음 날로부터 주주의 권리의무가 있으므로(상법 제423조 제1항) 주금납입일 이전에 매도된 주식에 그 신주가 포함될 수 없다"
+    ]
+   }
+  ],
+  "quote": "원칙적으로 주식의 경우 위 각 규정에 따라 증여일로 의제되는 명의개서일을 기준으로 그 가액을 평가한다. 유상증자에 따른 신주인수의 경우에도 증여의제되는 재산가액의 평가기준일은 신주의 명의개서일로 보아야 한다."
+ },
+ {
+  "case": "2019두36971",
+  "date": "2020-06-25",
+  "file": "대법원_2020-06-25_2019두36971.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2015. 12. 15. 법률 제13557호로 개정되기 전의 것)",
+   "law_promulgation_no": "13557"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상고 제기 후 피고가 직권취소한 처분 부분에 대한 소의 이익(직권판단)",
+    "property_kind": null,
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 2019. 6. 20. 원심 패소 부분과 재차증여 가산으로 증가한 세액 부분을 직권취소했으므로 그 부분 소는 소의 이익이 없다며 파기자판(소 각하)하였다.",
+    "legal_rules": [
+     "존재하지 않는 행정처분을 대상으로 한 취소소송은 소의 이익이 없어 부적법하다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원고(명의신탁자의 연인) 명의 SSCP 주식이 대표이사 소외인으로부터 명의신탁받은 것인지(사실인정)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "other",
+    "holding_note": "원고와 소외인의 연인·동거 관계, 원고의 적은 소득, 매수자금이 소외인 전액 출자 회사의 가지급금인 점, 소외인 체류 외국에서 거래 주문이 이루어진 점 등에 비추어 명의신탁을 인정한 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "주주명부 폐쇄일 기준 원고 명의로 남아 있는 주식 중 이미 증여의제 대상이 된 명의신탁 주식을 다시 증여의제할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "피고는 각 주주명부 폐쇄일(2007. 11. 09., 2007. 12. 28., 2008. 12. 28., 2009. 07. 10., 2009. 12. 28., 2010. 12. 28., 2011. 07. 10., 2011. 12. 28.)을 증여의제일로 과세했다. 대법원은 2009. 7. 10.분 중 2,117주, 2009. 12. 28.분 중 14,827주, 2011. 7. 10.분 중 9,428주는 이미 증여의제된 주식이라 제외해야 하고, 2007. 12. 28.분·2010. 12. 28.분·2011. 12. 28.분은 선입선출·후입선출 중 합리적 방식으로 이미 증여의제된 주식을 특정하여 제외하도록 심리하라며 파기환송하였다. (판결문은 2010. 12. 28. 증여의제분의 폐쇄일을 2010. 12. 30.경으로도 기재함.)",
+    "legal_rules": [
+     "기명주식은 주주명부(실질주주명부 포함)에 실제 소유자가 아닌 다른 사람 앞으로 명의개서가 되어야 증여의제 요건에 해당한다",
+     "주주명부 폐쇄일을 기준으로 실제 소유자가 아닌 다른 사람 앞으로 명의개서된 주식 중 이미 증여의제 대상이 된 명의신탁 주식이 그대로 남아 있는 경우 그 주식은 다시 증여의제 대상으로 삼을 수 없다",
+     "증권계좌별로 선입선출법과 후입선출법 중 거래 당사자의 의사 등을 고려해 합리적인 방식으로 기존 증여의제 주식의 매도 시기·수량을 특정해야 한다(사례 판단)"
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "이미 증여의제된 주식의 매도대금으로 재취득한 주식(2009. 5. 11. 매수 6,000주 등)에 다시 증여의제를 적용할 수 있는지와 그 증명책임",
+    "property_kind": "stock",
+    "registration_date": "2009-07-10",
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "3차 주식 중 5,683주의 매도대금 75,606,200원이 2009. 5. 11. 매수한 6,000주의 매수대금으로 사용되었으므로 그 6,000주는 재취득 주식으로서 과세할 수 없다고 보았다(registration_date는 해당 주주명부 폐쇄일). 다른 폐쇄일분도 새로 증여의제된 주식이 남으면 기존 주식 매도대금으로 재취득했는지 심리하라고 하였다.",
+    "legal_rules": [
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식은 특별한 사정이 없는 한 다시 과세될 수 없다",
+     "재취득 주식이라는 사정은 납세의무자에게 유리하고 그 사실관계가 대부분 납세의무자의 지배영역 안에 있으므로, 증명의 곤란이나 형평을 고려하여 합리적인 경우에는 증명의 필요를 납세의무자에게 돌릴 수 있다"
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "각 주주명부 폐쇄일에 새로 원고 명의로 명의개서된 나머지 주식은 증여의제 과세대상인지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "대법원은 2009. 7. 10.분은 145,913주, 2009. 12. 28.분은 2,938주, 2011. 7. 10.분은 129,858주에 대해서만 과세할 수 있다고 특정하였다(복수 일자라 registration_date는 null). 조세회피목적은 쟁점으로 판단되지 않았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "6",
+    "summary": "아파트 취득자금 등 재산취득자금 증여추정 적용 및 증여의제 주식 매매차익과의 이중과세 여부",
+    "property_kind": "real_estate",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "명의신탁 주식 매매차익은 명의수탁자의 소득으로 보기 어렵고 아파트 취득자금이 주식 매도대금이라고 단정하기 어렵다며 재산취득자금 증여추정(제45조 제1항)을 적용한 원심을 지지하고, 이중과세 주장은 전제사실이 인정되지 않아 이유 없다고 하였다. 명의신탁 증여의제와 다른 조문의 쟁점이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "해당 주주명부 폐쇄일을 기준으로 주주명부에 실제 소유자가 아닌 다른 사람 앞으로 명의개서된 주식 중 이미 위 조항에 따라 증여의제 대상이 된 명의신탁 주식이 그대로 남아 있는 경우 그 주식은 다시 증여의제 대상으로 삼을 수 없다."
+ },
+ {
+  "case": "2020두32227",
+  "date": "2020-08-20",
+  "file": "대법원_2020-08-20_2020두32227.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것)",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "해외 SPC·금융기관 명의 주식에 관해 원고가 실제소유자이고 명의신탁 합의가 있었다는 점이 증명되었는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": false,
+    "trust_agreement": false,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_trust",
+    "holding_note": "원심은 피고 제출 증거만으로 원고가 주식의 실제소유자인 사실 및 원고와 SPC 내지 해외 금융기관 사이 명의신탁 합의를 인정하기 부족하다며 증여세와 부당무신고 가산세 부과처분을 취소했고, 대법원은 증명책임이 과세관청에 있다는 법리에 따라 이를 지지하였다. owner_differs·trust_agreement의 false는 '증명 부족'을 뜻한다.",
+    "legal_rules": [
+     "명의신탁재산 증여의제규정은 실제소유자와 명의자가 다른 경우에 적용되고, 당사자들 사이에 명의신탁 설정에 관한 합의가 존재하여 해당 재산의 명의자가 실제소유자와 다르다는 점은 과세관청이 증명하여야 한다",
+     "본세인 증여세 부과처분이 위법하면 부당무신고 가산세 부분도 위법하다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "SPC를 이용한 주식 보유·처분에 따른 배당·양도소득을 실질과세원칙에 따라 원고에게 귀속시킬 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 SPC 지배권을 통해 실질적으로 주식 이익을 향유하고 SPC 이용이 조세회피 목적에서 비롯되었다며 양도소득세·종합소득세 부과처분을 적법하다고 본 원심 결론을 지지하였다(이유 설시에 다소 부적절한 점 있음). 같은 판결에서 소득세는 실질귀속으로 과세되고 증여의제는 명의신탁 합의 증명 부족으로 부정된 점이 특징이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2018두37755",
+  "date": "2022-09-15",
+  "file": "대법원_2022-09-15_2018두37755.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2015. 12. 15. 법률 제13557호로 개정되기 전의 것)",
+   "law_promulgation_no": "13557"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기존 명의신탁 주식을 담보로 한 대출금으로 새 주식을 취득해 동일인 명의로 명의개서한 경우(명의개서 전 기존 주식 매도로 대출 상환하지 않은 경우) 별개의 새로운 명의신탁으로 과세되는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": true,
+    "avoidance_note": "피고들이 차명주식 보유가 조세회피 목적에서 비롯되었다고 보아 과세함(대법원의 별도 판단 없음)",
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": "명의자(명의수탁자가 납세의무자, 명의신탁자 원고는 연대납세의무자)",
+    "holding": "deemed",
+    "holding_reason": "all_met",
+    "holding_note": "원고는 효성 등 상장주식을 계열사 임직원·친인척 명의로 보유했다. 원심은 기존 명의신탁 주식 담보 대출금으로 취득한 새 주식도 별개의 새로운 명의신탁으로 증여세가 부과되어야 한다고 보았고, 대법원은 이 판단을 정당하다고 하여 원고 상고를 기각하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "새 주식 명의개서 전에 기존 명의신탁 주식을 매도해 그 대금으로 담보대출금을 변제한 경우 재명의신탁 법리(재과세 불가)가 적용되는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "transfer",
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "명의개서 전에 기존 명의신탁 주식을 매도하여 그 대금으로 대출금을 변제했다면 기존 주식 매도대금으로 새 주식을 취득한 경우와 실질이 다르지 않으므로 다시 증여세를 부과할 수 없다는 원심을 지지하고 피고들 상고를 기각하였다.",
+    "legal_rules": [
+     "최초로 증여의제 대상이 되어 과세되었거나 과세될 수 있는 명의신탁 주식의 매도대금으로 취득하여 다시 동일인 명의로 명의개서된 주식은 특별한 사정이 없는 한 다시 증여세가 과세될 수 없다",
+     "명의신탁자가 기존 명의신탁 주식을 담보로 받은 대출금으로 새로운 주식을 취득하여 동일인 명의로 명의개서를 하였으나 그 명의개서 전에 기존 명의신탁 주식을 매도하여 그 매도대금으로 대출금을 변제하였다면 위 법리가 그대로 적용될 수 있다"
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "명의신탁 증여의제 증여세의 부당무신고가산세를 명의신탁자의 부정행위만으로 부과(연대납세의무)할 수 있는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": true,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": "명의자(신고의무·부당무신고 판단 주체는 명의수탁자, 명의신탁자는 연대납세의무)",
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 명의신탁자인 원고의 차명계좌 관리 등 부정행위를 이유로 부당무신고가산세를 적법하다고 했으나, 대법원은 납세의무자인 명의수탁자가 무신고와 관련해 부정행위를 했다고 평가할 수 있어야 한다며 일반무신고가산세를 초과하는 부분을 파기환송하였다.",
+    "legal_rules": [
+     "명의신탁재산 증여의제에 따른 증여세의 납세의무자는 명의수탁자이고 명의신탁자는 연대납부의무를 부담할 뿐이므로 신고의무는 명의수탁자에게 있다",
+     "명의수탁자에게 증여의제 증여세의 부당무신고가산세를 부과하거나 명의신탁자에게 그 연대납세의무를 부담시키려면 본래의 납세의무자인 명의수탁자가 무신고와 관련하여 부정행위를 하였다고 평가할 수 있어야 한다"
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "명의신탁 증여의제 증여세 과세표준 산정 시 최대주주 주식 할증평가 적용 및 제외사유 증명책임",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "최대주주 등 주식 할증평가는 증여의제 증여세 과세표준 산정에도 적용될 수 있고, 할증평가 제외사유는 납세의무자가 증명해야 한다는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "차명주식 배당소득 종합소득세·양도소득세 부과처분 관련 가산세, 부정행위, 판단누락, 필요경비 산입 여부",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": null,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": null,
+    "liable_party": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "명의수탁자 명의 신고·납부는 원고의 적법한 신고로 볼 수 없고 원고의 종합소득세·양도소득세 무신고 부정행위를 인정할 수 있으며(1999. 1. 1. 전 차명 취득 주식 양도는 제외), 증여의제 증여세가 부과되었더라도 명의신탁 당시 주식가액을 양도차익 산정 시 필요경비로 공제할 수 없다는 원심을 지지하였다. 증여의제와 다른 세목의 쟁점이다.",
+    "legal_rules": [
+     "명의신탁 증여의제로 증여세가 부과되더라도 실제 증여가 있는 것이 아니므로 차명주식 양도차익 계산 시 명의신탁 당시의 주식 가액을 필요경비로 공제할 수 없다(원심 판단 지지)"
+    ]
+   },
+   {
+    "id": "6",
+    "summary": "소외 1, 2 명의 일부 주식과 소외 3 명의 주식도 원고의 차명주식인지(피고 상고, 사실인정)",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": null,
+    "owner_differs": false,
+    "trust_agreement": null,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": false,
+    "liable_party": null,
+    "holding": "not_deemed",
+    "holding_reason": "no_trust",
+    "holding_note": "원심이 해당 주식을 원고의 차명주식으로 인정하지 않은 데 대해 피고들이 다투었으나, 사실인정을 다투는 것에 불과하다며 배척하였다. owner_differs false는 원심이 명의신탁을 인정하지 않았다는 의미이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "명의신탁자가 기존 명의신탁 주식을 담보로 받은 대출금으로 새로운 주식을 취득하여 동일인 명의로 명의개서를 하였으나, 그 명의개서가 이루어지기 전에 기존 명의신탁 주식을 매도하여 그 매도대금으로 해당 대출금을 변제하였다면, 기존 명의신탁 주식의 매도대금으로 새로운 주식을 취득하여 다시 동일인 명의로 명의개서한 경우와 그 실질이 다르지 않으므로 이러한 경우에도 앞서 본 법리가 그대로 적용될 수 있다."
+ },
+ {
+  "case": "2020두53378",
+  "date": "2023-09-21",
+  "file": "대법원_2023-09-21_2020두53378.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2002. 12. 18. 법률 제6780호로 개정되고 2003. 12. 30. 법률 제7010호로 개정되기 전의 것)",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식 양수인(원고)이 양도인(소외 1) 명의를 그대로 쓰기로 명의신탁 합의한 경우 명의신탁 증여의제만 적용되고 명의개서해태 증여의제(부칙 제9조, 2004. 12. 31. 기준)를 다시 적용할 수 없는지",
+    "property_kind": "stock",
+    "registration_date": "1992-05-12",
+    "registration_kind": "other",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": "명의수탁자(소외 1 등)에게 부과, 원고는 연대납세의무자로 지정",
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "원고는 1992. 5. 12. 소외 1과 길진실업 주식 46,000주 양수도 계약을 체결하고 그중 소외 1 등 명의 26,450주를 2017. 3. 31.까지 명의개서하지 않았다. 피고들은 명의개서해태 증여의제 규정과 부칙 제9조에 따라 2004. 12. 31.까지 명의개서하지 않았다며 과세했다. 원심은 1992. 5. 12. 소외 1 명의 주식에 대한 명의신탁 합의(기존 명의개서 유용)를 인정하여 그날이 증여의제일이고 명의신탁 증여의제 규정만 적용되며, 처분은 그로부터 15년의 부과제척기간 경과 후라 위법하다고 했고 대법원이 이를 지지하였다. 명의신탁 증여의제 요건 자체는 1992. 5. 12. 충족되었으나 이 처분(명의개서해태 근거)은 위법하다는 의미의 not_deemed이다.",
+    "legal_rules": [
+     "명의신탁관계의 성립에 명의수탁자 앞으로의 새로운 명의개서 행위가 반드시 필요한 것은 아니므로, 명의신탁자가 명의수탁자 소유 주식을 취득하면서 명의신탁 합의를 하여 기존 명의개서를 유용하기로 한 경우 새로운 명의신탁관계가 성립하고 그 명의신탁 합의일이 증여의제일이 된다",
+     "명의개서해태 증여의제 규정은 명의개서를 해야 하는 특별한 의무가 부여되었다고 명확하게 인정되는 경우에 한하여 적용된다",
+     "명의신탁 증여의제 규정의 과세요건이 충족되어 증여세가 과세되었거나 과세될 수 있는 주식에 대하여는 이후 명의개서해태 증여의제 규정의 과세요건이 별도로 충족되더라도 명의신탁 증여의제 규정만 적용된다"
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "기존 명의신탁(소외 1-소외 2, 3)을 종료하고 원고와 소외 2, 3 사이에 새로운 명의신탁 합의를 한 경우 별개의 새로운 명의신탁으로서 명의개서해태 규정이 다시 적용될 수 없는지",
+    "property_kind": "stock",
+    "registration_date": null,
+    "registration_kind": "other",
+    "owner_differs": true,
+    "trust_agreement": true,
+    "tax_avoidance_purpose": null,
+    "avoidance_note": null,
+    "real_name_act_property": null,
+    "security_transfer": null,
+    "re_trust": true,
+    "liable_party": "명의수탁자(소외 2, 3)에게 부과, 원고는 연대납세의무자로 지정",
+    "holding": "not_deemed",
+    "holding_reason": "re_trust",
+    "holding_note": "늦어도 1995. 5. 31. 무렵까지 기존 명의신탁 합의를 종료하고 원고와 소외 2, 3 사이에 새로운 명의신탁 합의를 하였다(날짜가 '무렵'이라 registration_date는 null). 그 무렵 새로운 양자간 명의신탁관계가 성립하여 명의신탁 증여의제 규정이 적용되므로 명의개서해태 규정은 다시 적용될 수 없고, 처분은 15년 부과제척기간 경과 후라 위법하다고 하였다. 원심의 '3자간 명의신탁' 표현은 부적절하나 결론은 정당하다고 하였다.",
+    "legal_rules": [
+     "명의신탁자와 명의수탁자 사이에 기존 명의신탁 합의를 종료하고 제3자와 명의수탁자 사이에 새로운 명의신탁 합의를 하면 그 주식은 별개의 새로운 명의신탁 주식으로 인정되고, 제3자는 새로운 명의신탁관계가 성립한 때로부터 명의신탁자로서 명의신탁 증여의제 규정에 따른 과세 대상이 된다",
+     "명의신탁자의 변경으로 종전 명의신탁관계가 종료하고 새로운 양자간 명의신탁관계가 성립하는 것이지 3자간 명의신탁관계가 성립하는 것이 아니다"
+    ]
+   }
+  ],
+  "quote": "명의신탁 합의가 존재하는 등 명의신탁 증여의제 규정의 과세요건이 충족되어 증여세가 과세되었거나 과세될 수 있는 주식에 대하여는 그 이후에 명의개서해태 증여의제 규정의 과세요건이 별도로 충족된다 하더라도 명의신탁 증여의제 규정만 적용되어야 하고, 명의개서해태 증여의제 규정이 다시 적용될 여지는 없다고 보아야 한다."
+ }
+]

@@ -1,0 +1,580 @@
+[
+ {
+  "case": "2012두7608",
+  "date": "2015-01-15",
+  "file": "대법원_2015-01-15_2012두7608.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "의약품 도매상이 약국 등 소매상에게 판매촉진 목적으로 지급한 리베이트(제1비용 중 2008. 12. 14. 전 지급분)의 손금 산입 여부",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "illegal",
+    "business_related": true,
+    "ordinary_or_revenue": false,
+    "actually_spent": true,
+    "statutory_disallow": false,
+    "against_social_order": true,
+    "holding": "not_deductible",
+    "holding_reason": "social_order",
+    "holding_note": "원심은 2008. 12. 14. 전에는 약사법령상 금전 제공이 금지되지 않았다는 등의 이유로 판매부대비용으로 손금 산입을 인정했으나, 대법원은 관계 법령이 명시적으로 금지하지 않더라도 약국 등에 대한 리베이트는 사회질서에 위반하여 지출된 비용이고 통상적 비용으로 보기도 어렵다며 원심을 파기환송하였다. 부외비용이 실제 지출되었다는 원심 사실인정은 유지되었다.",
+    "legal_rules": [
+     "구 법인세법 제19조 제2항의 '일반적으로 용인되는 통상적인 비용'이란 같은 종류의 사업을 영위하는 다른 법인도 동일한 상황 아래에서 지출하였을 것으로 인정되는 비용을 말하고, 지출의 경위와 목적, 형태·액수·효과 등을 종합하여 판단하며, 특별한 사정이 없는 한 사회질서에 위반하여 지출된 비용은 여기서 제외된다.",
+     "의약품 도매상의 약국 등 개설자에 대한 금전 제공이 관계 법령상 금지되지 않았다고 하여 곧바로 사회질서 위반 비용이 아니라고 단정할 수 없고, 부작용, 의약품 유통에 미칠 영향, 사회적 비난 정도, 규제 필요성과 향후 금지 가능성, 상관행과 선량한 풍속 등을 종합하여 사회통념에 따라 판단한다.",
+     "의약품 도매상이 약국 등 개설자에게 판매촉진 목적으로 지급하는 리베이트는 법령상 명시적 금지가 없더라도 사회질서에 위반하여 지출된 것으로 손금에 산입할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "제약회사(종근당) 및 다른 도매상에게 의약품 조달·입찰 편의 대가로 지급한 사례금·정산금(제2·제3비용)의 손금 산입 여부",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "other",
+    "business_related": true,
+    "ordinary_or_revenue": true,
+    "actually_spent": true,
+    "statutory_disallow": null,
+    "against_social_order": false,
+    "holding": "deductible",
+    "holding_reason": "business",
+    "holding_note": "원심은 제약회사와 도매상 또는 도매상 상호 간 사례금 수수는 법령상 금지되지 않았고 종합병원 납품에 협력을 받기 위한 판매부대비용으로서 통상적 비용이며 사회질서 위반이 아니라고 보았고, 대법원은 이 부분 판단을 정당하다고 수긍하였다.",
+    "legal_rules": [
+     "구 법인세법 제19조 제2항의 '일반적으로 용인되는 통상적인 비용'이란 같은 종류의 사업을 영위하는 다른 법인도 동일한 상황 아래에서 지출하였을 것으로 인정되는 비용을 말하고, 특별한 사정이 없는 한 사회질서에 위반하여 지출된 비용은 여기서 제외된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "부외비용의 실제 지출 여부 및 대표자 인정상여 소득처분(소득금액변동통지)의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": true,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 부외비용이 실제 지출되지 않았고 대표자 인정상여 처분이 적법하다고 다투었으나, 대법원은 이는 사실심의 증거 취사선택과 사실인정을 탓하는 것에 불과하다며 원심(실제 지출 인정, 상대방이 존재하여 귀속불분명 아님)을 유지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "의약품 도매상이 약국 등 개설자에게 의약품 판매촉진의 목적으로 이른바 ‘리베이트’라고 불리는 금전을 지급하는 것은 약사법 등 관계 법령이 이를 명시적으로 금지하고 있지 않더라도 사회질서에 위반하여 지출된 것에 해당하여 그 비용은 손금에 산입할 수 없다고 보아야 한다."
+ },
+ {
+  "case": "2015두60884",
+  "date": "2017-09-21",
+  "file": "대법원_2017-09-21_2015두60884.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "1인 주주 겸 대표이사에게 2006~2009 사업연도에 지급한 연 36억 원 보수가 이익처분 상여로서 손금불산입 대상인지",
+    "kind": "deduction",
+    "event_date": "2009-03-31",
+    "expense_type": "salary",
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": true,
+    "against_social_order": null,
+    "holding": "not_deductible",
+    "holding_reason": "statutory",
+    "holding_note": "원심은 보수가 주주총회 이익잉여금 처분으로 지급되지 않았고 이익처분 상여 금액을 인정할 증거가 없다며 전부 손금 산입을 인정했으나, 대법원은 영업이익 대비 비중, 타 임원·동종업계와의 현격한 격차, 무배당, 조세회피 의도 등에 비추어 실질적 이익처분으로서 법인세법 시행령 제43조에 따라 보수 전체가 손금불산입 대상이라며 파기환송하였다. 사업연도는 4. 1.~3. 31.이며 대상은 2006~2009 사업연도(2009. 3. 31. 종료분까지)이다.",
+    "legal_rules": [
+     "법인이 임원에게 직무집행의 대가로 지급하는 보수는 원칙적으로 손금산입 대상이다.",
+     "지배주주인 임원(특수관계 임원 포함)에게 지급한 보수가 제반 사정에 비추어 직무집행의 정상적 대가라기보다 주로 법인에 유보된 이익을 분여하기 위해 보수의 형식을 취한 것에 불과하면, 이익처분 상여금과 실질이 동일하여 법인세법 시행령 제43조에 따라 손금에 산입할 수 없다.",
+     "위 사정이 상당한 정도로 증명되면 보수금 전체가 손금불산입 대상이고, 그 중 직무집행 대가 부분이 있어 손금산입 대상이라는 점은 납세의무자가 증명할 필요가 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2005 사업연도 법인세 부과처분 부분에 대한 상고",
+    "kind": "other",
+    "event_date": "2005-03-31",
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상고장에 상고대상으로 기재되었으나 적법한 상고이유 기재가 없어 상고를 기각하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "해당 보수가 임원의 직무집행에 대한 정상적인 대가라기보다는 주로 법인에 유보된 이익을 분여하기 위하여 대외적으로 보수의 형식을 취한 것에 불과하다면, 이는 이익처분으로서 손금불산입 대상이 되는 상여금과 실질이 동일하므로 법인세법 시행령 제43조에 따라 손금에 산입할 수 없다고 보아야 한다."
+ },
+ {
+  "case": "2014두3044, 3051",
+  "date": "2017-10-12",
+  "file": "대법원_2017-10-12_2014두3044_3051.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "도관회사 상위 투자자 외국법인에게 결정결의서만 교부한 경우 항고소송 대상 과세처분의 존재 여부",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세관청이 원천징수세액 환급금을 상위 투자자의 결정세액에 공제·충당하면서 과세연도·세액·산출근거가 기재된 결정결의서를 교부하였으므로 과세처분이 존재한다고 보아, 피고의 본안전 항변을 배척한 원심을 수긍하였다.",
+    "legal_rules": [
+     "과세관청이 도관인 외국법인의 상위 투자자 외국법인을 납세의무자로 보아 법인세를 결정하면서 원천징수세액 환급금을 결정세액에 공제·충당하고 과세연도·세액·산출근거 등이 기재된 결정결의서를 교부하는 등으로 결정 내용을 자세히 고지하였다면, 상위 투자자는 그 과세처분의 취소를 구하는 항고소송을 제기할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "론스타펀드 원고들의 국내 고정사업장 존재 여부",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "주요 투자·회수 결정은 미국에서 이루어졌고 국내 인사들의 활동은 별개 법인(LSAK, HAK) 임원 자격의 예비적·보조적 활동이라는 이유로 고정사업장을 부정한 원심을 정당하다고 보았다.",
+    "legal_rules": [
+     "외국법인의 국내 고정사업장이 인정되려면 외국법인이 처분·사용권한을 갖는 국내의 사업상 고정된 장소를 통하여 그 직원이나 지시를 받는 사람이 예비적·보조적이 아닌 본질적이고 중요한 사업활동을 수행하여야 하고, 이는 사업활동의 성격과 규모, 전체 사업활동에서 차지하는 비중과 역할 등을 종합하여 판단한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "종속대리인을 통한 간주고정사업장 존재 여부",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국내 관리자들이 원고들의 대리인으로서 계약체결권을 반복 행사하였다는 증거가 없다는 원심 판단을 수긍하고, LSAK·HAK가 종속대리인이라는 주장은 상고심에서 새로 제기된 것이며 이유도 없다고 보았다.",
+    "legal_rules": [
+     "외국법인이 종속대리인을 통하여 국내 고정사업장을 가진다고 하려면 대리인이 국내에서 상시로 외국법인 명의의 계약체결권을 행사하여야 하고, 그 권한도 예비적·보조적인 것을 넘어 사업활동에 본질적이고 중요한 것이어야 한다."
+    ]
+   }
+  ],
+  "quote": "국내에 외국법인의 고정사업장이 존재한다고 보기 위해서는 외국법인이 처분 또는 사용권한을 갖는 국내의 건물, 시설 또는 장치 등의 사업상 고정된 장소를 통하여 외국법인의 직원이나 그 지시를 받는 사람이 예비적이거나 보조적인 사업활동이 아닌 본질적이고 중요한 사업활동을 수행하는 경우여야 하고"
+ },
+ {
+  "case": "2017두51310",
+  "date": "2017-10-26",
+  "file": "대법원_2017-10-26_2017두51310.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "입찰담합에 따라 동종 업체들에게 지급한 담합사례금의 손금 산입 여부",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "illegal",
+    "business_related": true,
+    "ordinary_or_revenue": false,
+    "actually_spent": true,
+    "statutory_disallow": null,
+    "against_social_order": true,
+    "holding": "not_deductible",
+    "holding_reason": "social_order",
+    "holding_note": "원고가 2009~2013 사업연도에 동종 업체들에게 지급한 담합사례금 1,312,600,000원은 공정거래법을 위반하여 입찰 경쟁을 제한하기 위한 담합금으로서 지출 자체가 사회질서에 반하므로 통상적 비용이나 수익과 직접 관련된 비용이 아니라고 보았다. 원심 이유 설시에 일부 부적절한 부분이 있으나 손금불산입 결론은 정당하다며 상고를 기각하였다.",
+    "legal_rules": [
+     "'일반적으로 용인되는 통상적인 비용'이란 같은 종류의 사업을 영위하는 다른 법인도 동일한 상황 아래에서 지출하였을 것으로 인정되는 비용으로, 지출의 경위와 목적, 형태, 액수, 효과 등을 종합하여 객관적으로 판단한다.",
+     "특별한 사정이 없는 한 사회질서에 위반하여 지출된 비용은 일반적으로 용인되는 통상적인 비용에서 제외되며, 수익과 직접 관련된 비용에 해당한다고 볼 수도 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "장부에 기재되지 않은 담합사례금 수령·지급 차액의 사외유출 및 대표자 상여 소득처분 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "차명계좌 금원이 담합사례금 용도로만 쓰였다는 객관적 자료가 없고 대표이사의 유용 가능성을 배제할 수 없다는 등의 이유로 사외유출을 인정하고 소득금액변동통지를 적법하다고 본 원심을 수긍하였다.",
+    "legal_rules": [
+     "장부에 기재되지 않고 사외유출된 법인의 수입금은 귀속이 분명하지 않은 한 대표자 상여로 소득처분할 수밖에 없고, 귀속이 분명하다는 점의 증명책임은 이를 주장하는 납세의무자에게 있다."
+    ]
+   }
+  ],
+  "quote": "특별한 사정이 없는 한 사회질서에 위반하여 지출된 비용은 여기에서 제외되며, 수익과 직접 관련된 비용에 해당한다고 볼 수도 없다."
+ },
+ {
+  "case": "2017두68813",
+  "date": "2021-09-16",
+  "file": "대법원_2021-09-16_2017두68813.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것)",
+   "law_promulgation_no": "10423"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2010~2013년 교육세: 통화선도·스왑 평가손익을 2010년·2011년 개정 교육세법 시행령 제4조 제1항 제5호의 다른 손익과 통산할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 평가손익이 제5호에 해당하지 않아 평가이익만 제8호 기타영업수익으로 과세된다고 보았으나, 대법원은 평가손익이 2010년 개정 시행령의 '외환매매익' 또는 2011년 개정 시행령의 '파생상품 등 거래의 손익'에 해당하여 통산되어야 한다며 파기환송하였다.",
+    "legal_rules": [
+     "통화선도·스왑 평가손익은 2010. 2. 18. 개정 교육세법 시행령 제4조 제1항 제5호의 '외환매매익'이나 2011. 7. 14. 개정 시행령 제4조 제1항 제5호 (나)목의 '파생상품 등 거래의 손익'에 해당하여 다른 손익 항목과 통산되어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2009년 제1, 3기 교육세: 2010년 개정 전 시행령상 평가손익 통산 또는 기타영업수익 해당 여부",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2010년 개정 전 시행령은 '외환매매익'에서 외환평가익을 명시적으로 제외하므로 평가손익은 제5호에 포함되지 않고, 제8호 기타영업수익으로 볼 수도 없다며 원심의 결론을 유지하였다.",
+    "legal_rules": [
+     "2010년 개정 전 교육세법 시행령 제4조 제1항 제5호의 '외환매매익(외환평가익을 제외한다)'에는 통화선도·스왑 평가손익이 포함되지 않고, 이를 제8호의 '기타영업수익'으로 볼 수도 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "외국은행이 국내 은행 퇴직자들과 컨설팅계약을 맺고 지급한 월 13,200,000원 용역비의 손금 산입 여부(2010 사업연도)",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "other",
+    "business_related": true,
+    "ordinary_or_revenue": true,
+    "actually_spent": true,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "deductible",
+    "holding_reason": "business",
+    "holding_note": "원심은 용역비가 사업 관련 통상적 비용이 아니라며 처분을 적법하다고 보았으나, 대법원은 국내 금융시장 파악을 위해 전문가 도움이 필요했고 퇴직자들이 실제 업무를 수행했으며 특수관계 없는 당사자 간 자유로운 협상으로 정해진 금액이어서 과도하다고 단정하기 어렵다며 손금에 해당한다고 보아 파기환송하였다.",
+    "legal_rules": [
+     "'일반적으로 용인되는 통상적인 비용'이란 같은 종류의 사업을 영위하는 다른 법인도 동일한 상황 아래에서 지출하였을 것으로 인정되는 비용으로, 지출의 경위와 목적, 형태, 액수, 효과 등을 종합하여 객관적으로 판단한다.",
+     "법인세 부과처분 취소소송에서 익금과 손금에 대한 증명책임은 원칙적으로 과세관청에 있으므로, 납세의무자가 손금으로 신고한 금액이 손비의 요건을 갖추지 못하였다는 사정도 원칙적으로 과세관청이 증명해야 한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "2008 사업연도 법인세 환급금 충당통지 부분 상고",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상고장이나 상고이유서에 적법한 상고이유 기재가 없어 상고를 기각하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "법인세 부과처분 취소소송에서 과세처분의 적법성과 과세요건사실의 존재에 대한 증명책임은 과세관청에 있으므로 과세표준의 기초가 되는 각 사업연도의 익금과 손금에 대한 증명책임도 원칙적으로 과세관청에 있다. 따라서 납세의무자가 손금으로 신고한 금액이 손비의 요건을 갖추지 못하였다는 사정도 원칙적으로 과세관청이 증명해야 한다."
+ },
+ {
+  "case": "2019두53235",
+  "date": "2022-07-28",
+  "file": "대법원_2022-07-28_2019두53235.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2017. 12. 19. 법률 제15222호로 개정되기 전의 것)",
+   "law_promulgation_no": "15222"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수협중앙회가 재공제사업 이익금 중 회원조합에 배분한 재공제이익수수료 33억 원의 손금 산입 여부(잉여금 처분 해당 여부)",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "other",
+    "business_related": null,
+    "ordinary_or_revenue": false,
+    "actually_spent": true,
+    "statutory_disallow": true,
+    "against_social_order": null,
+    "holding": "not_deductible",
+    "holding_reason": "statutory",
+    "holding_note": "원심은 재공제이익수수료가 전체 공제사업 이익 발생 시에만 출자자인 회원조합에 지급되고, 이용고배당과 실질이 같으며, 재보험이익수수료와 성격이 다르고 재공제사업 수익과 직접 관련된 것으로 볼 수 없다는 등의 이유로 실질이 잉여금의 처분이어서 구 법인세법 제20조 제1호에 따라 손금불산입된다고 보았고, 대법원은 이를 수긍하여 상고를 기각하였다(2009~2011 사업연도).",
+    "legal_rules": [
+     "재공제이익수수료가 재공제사업에 대한 정상적인 대가라기보다 주로 법인에 유보된 이익을 출자자에게 분여하기 위하여 대외적으로 수수료의 형식을 취한 것에 불과하다면, 잉여금의 처분과 실질이 동일하므로 구 법인세법 제20조 제1호에 따라 손금에 산입할 수 없다."
+    ]
+   }
+  ],
+  "quote": "재공제이익수수료가 재공제사업에 대한 정상적인 대가라기보다는 주로 법인에 유보된 이익을 출자자에게 분여하기 위하여 대외적으로 수수료의 형식을 취한 것에 불과하다면, 잉여금의 처분과 실질이 동일하므로 구 법인세법 제20조 제1호에 따라 손금에 산입할 수 없어"
+ },
+ {
+  "case": "2023두45736",
+  "date": "2023-10-12",
+  "file": "대법원_2023-10-12_2023두45736.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2018. 12. 24. 법률 제16008호로 개정되기 전의 것)",
+   "law_promulgation_no": "16008"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신주발행형 우리사주매수선택권 행사 시 신주 시가와 행사가격의 차액(행사차액)의 손금 산입 여부",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "other",
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "not_deductible",
+    "holding_reason": "other",
+    "holding_note": "원심은 행사차액이 실질적으로 순자산을 감소시키는 인건비로서 손금이라고 보았으나, 대법원은 '순자산을 감소시키는 거래'는 법문대로 엄격히 해석해야 하고 신주발행 시 자본이 증가할 뿐 순자산이 감소하지 않으므로 인건비나 그 밖의 손비에 해당하지 않으며, 2022. 2. 15. 신설된 시행령 제19조 제19호의2는 창설적 규정으로 소급 적용·고려할 수 없다며 파기환송하였다(2015~2018 사업연도).",
+    "legal_rules": [
+     "구 법인세법은 손금의 범위를 예시적·포괄적으로 규정하고 손금불산입·손금산입 특례를 열거하므로, 원칙적으로 법인의 순자산을 감소시키는 거래로 인하여 발생하는 손비에 해당하지 않는 금액은 손금산입 특례규정 등에 열거되어 있지 않은 한 손금이 될 수 없다.",
+     "구 법인세법 제19조 제1항의 '순자산을 감소시키는 거래'의 의미는 법문대로 엄격하게 해석하여야 한다.",
+     "2022. 2. 15. 신설된 법인세법 시행령 제19조 제19호의2(우리사주매수선택권 행사차액의 손비 포함)는 창설적 규정으로, 시행 전 행사분에 적용할 수 없고 구 법인세법 해석에 고려할 수도 없다."
+    ]
+   }
+  ],
+  "quote": "원칙적으로 법인의 순자산을 감소시키는 거래로 인하여 발생하는 손비에 해당하지 않는 금액은 손금산입 특례규정 등에 열거되어 있지 않은 한 손금이 될 수 없다고 보아야 한다."
+ },
+ {
+  "case": "2021두35308",
+  "date": "2024-09-12",
+  "file": "대법원_2024-09-12_2021두35308.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 법인세법(2017. 12. 19. 법률 제15222호로 개정되기 전의 것)",
+   "law_promulgation_no": "15222"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자회사 은행이 공동불법행위 확정판결에 따라 지급한 손해배상금 및 지연손해금의 손금 산입 여부(2016 사업연도)",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "other",
+    "business_related": true,
+    "ordinary_or_revenue": true,
+    "actually_spent": true,
+    "statutory_disallow": false,
+    "against_social_order": false,
+    "holding": "deductible",
+    "holding_reason": "business",
+    "holding_note": "원심은 사회질서 위반 행위에 대한 손해배상금이어서 사업관련성·통상성·수익관련성이 없다고 보았으나, 대법원은 확정판결에 따라 실제 손해를 배상한 것으로 지출 자체가 사회질서 위반이 아니고 액수도 과도하다고 단정하기 어려우며 동종 법인도 지출하였을 것이고, 손해배상금은 손금불산입 항목으로 열거되어 있지 않다며 파기환송하였다. 담합사례금 판결(2017두51310)은 사안이 다르다고 하였다.",
+    "legal_rules": [
+     "'일반적으로 인정되는 통상적인 비용'이란 같은 종류의 사업을 영위하는 다른 법인도 동일한 상황 아래에서 지출하였을 것으로 인정되는 비용으로, 지출의 경위와 목적, 형태, 액수, 효과 등을 종합하여 객관적으로 판단하며, 특별한 사정이 없는 한 사회질서에 위반하여 지출된 비용은 제외된다.",
+     "어떠한 비용을 손금불산입 대상으로 할지는 입법정책의 문제이고, 구 법인세법은 손해배상금을 손금불산입 항목으로 규정하고 있지 않다."
+    ]
+   }
+  ],
+  "quote": "위 손해배상금 등은 관련 민사사건의 확정판결에 따라 乙에게 실제 발생한 손해를 배상하기 위하여 지급된 것으로서, 그 지출 자체가 사회질서에 위반한다고 볼 수 없고, 액수 또한 실손해의 범위를 벗어나는 과도한 금액이라고 단정하기 어려우며"
+ },
+ {
+  "case": "2025두36013",
+  "date": "2026-04-30",
+  "file": "대법원_2026-04-30_2025두36013.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보험대리점이 타사 소속 보험설계사 등에게 보험 모집 대가로 지급한 수수료의 손금 산입 여부",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "illegal",
+    "business_related": true,
+    "ordinary_or_revenue": false,
+    "actually_spent": true,
+    "statutory_disallow": null,
+    "against_social_order": true,
+    "holding": "not_deductible",
+    "holding_reason": "social_order",
+    "holding_note": "원심은 원고가 2015~2019년 타사 소속 보험설계사 등에게 지급한 2,658,021,870원이 보험 모집 비용으로 지출되었더라도 보험업법상 모집질서를 위반한 사회질서 위반 지출이어서 손금이 아니라고 보았고, 대법원은 이를 수긍하여 상고를 기각하였다.",
+    "legal_rules": [
+     "특별한 사정이 없는 한 사회질서를 위반하여 지출된 비용은 '일반적으로 인정되는 통상적인 비용'에서 제외되며, 수익과 직접 관련된 비용에 해당한다고 볼 수도 없다.",
+     "보험회사 등이 보험업법 제83조 제1항에서 정한 자가 아닌 자 또는 다른 보험회사 등 소속 보험설계사에게 모집을 하게 하고 지급한 수수료 등은 약정의 사법상 효력과 별개로 사회질서를 위반하여 지출된 것이어서 손금에 산입할 수 없다."
+    ]
+   }
+  ],
+  "quote": "보험회사 등과 다른 보험회사 등에 소속된 보험설계사 사이의 대가 지급 약정이 사법상 유효한지는 별론으로, 이러한 약정에 따라 지급한 돈은 사회질서를 위반하여 지출된 것에 해당하므로, 이를 가리켜 법인세법 제19조 제2항에서 말하는 ‘일반적으로 인정되는 통상적인 비용이나 수익과 직접 관련된 비용’에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "2026두30158",
+  "date": "2026-05-14",
+  "file": "대법원_2026-05-14_2026두30158.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2018. 12. 24. 법률 제16008호로 개정되기 전의 것)",
+   "law_promulgation_no": "16008"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "여신금융기관(캐피탈사)이 대부중개업자에게 구 대부업법상 중개수수료 상한을 초과하여 지급한 재고금융수수료(중개수수료) 부분의 손금 산입 여부",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "illegal",
+    "business_related": null,
+    "ordinary_or_revenue": false,
+    "actually_spent": true,
+    "statutory_disallow": null,
+    "against_social_order": true,
+    "holding": "not_deductible",
+    "holding_reason": "social_order",
+    "holding_note": "원심은 대부중개업자에게 지급한 재고금융수수료 중 일정 비율 초과분이 대부중개수수료 상한을 초과한 중개수수료로서 사회질서 위반 비용이므로 손금에 산입할 수 없다고 보았고, 대법원은 이를 수긍하여 상고를 기각하였다.",
+    "legal_rules": [
+     "특별한 사정이 없는 한 사회질서를 위반하여 지출된 비용은 '일반적으로 인정되는 통상적인 비용'에서 제외되며, 수익과 직접 관련된 비용에 해당한다고 볼 수도 없다.",
+     "대부업자나 여신금융기관이 대부중개업자에게 구 대부업법상 대부중개수수료 상한제를 위반하여 지급한 중개수수료는 사회질서를 위반하여 지출된 비용으로 손금에 산입할 수 없다."
+    ]
+   }
+  ],
+  "quote": "대부업자나 여신금융기관이 대부중개업자에게 대부중개수수료 상한제를 위반하여 중개수수료를 지급하는 것은, 대부업자와 여신금융기관의 불법적 채권추심행위 등을 규제함으로써 금융이용자를 보호하고자 하는 구 대부업법의 목적에 정면으로 위배되는 행위이다. 그러므로 이러한 약정에 따라 지급한 중개수수료는 사회질서를 위반하여 지출된 비용에 해당하고"
+ },
+ {
+  "case": "2022두42020",
+  "date": "2026-08-12",
+  "file": "대법원_2026-08-12_2022두42020.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 법인세법(2018. 12. 24. 법률 제16008호로 개정되기 전의 것)",
+   "law_promulgation_no": "16008"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표이사 등 주도의 분식회계로 당기순이익을 가장하여 임원들에게 지급한 성과급의 손금 산입 여부",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "salary",
+    "business_related": null,
+    "ordinary_or_revenue": false,
+    "actually_spent": true,
+    "statutory_disallow": null,
+    "against_social_order": true,
+    "holding": "not_deductible",
+    "holding_reason": "social_order",
+    "holding_note": "원심은 MOU상 당기순이익 달성 시에만 지급되는 성과급을 2012~2014 사업연도 당기순손실에도 분식회계로 가장하여 지급하였고 대표이사 등이 배임죄로 처벌받았으므로 사회질서 위반 지출이며 동종 조선업 법인이라면 지급하지 않았을 것이어서 통상성도 없다고 보았고, 대법원은 이를 정당하다고 하여 원고 상고를 기각하였다.",
+    "legal_rules": [
+     "특별한 사정이 없는 한 사회질서를 위반하여 지출된 비용은 '일반적으로 인정되는 통상적인 비용'에서 제외되며 수익과 직접 관련된 비용에 해당한다고 볼 수도 없다.",
+     "사회질서 위반 비용 해당 여부는 지출 허용 시의 부작용, 거래에 미칠 영향, 사회적 비난 정도, 규제 필요성과 향후 법령상 금지 가능성, 상관행과 선량한 풍속 등을 종합하여 사회통념에 따라 판단한다.",
+     "법인의 대표자 등의 주도로 분식회계가 이루어지고 이를 기초로 한 성과급 지급이 배임적인 것으로 평가되는 한, 수령 임직원의 귀책사유·인식 여부나 지급의 사법상 효력을 불문하고 그 성과급은 사회질서를 위반하여 지출된 비용으로서 손금에 산입할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "선박건조대금 상환유예약정에 따른 이자수익의 귀속 사업연도",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "이자는 약정상 이자지급일이 속하는 2015 사업연도에 실현가능성이 상당히 높은 정도로 성숙·확정되었고 선주사 경영악화는 대손 사유일 뿐이라는 원심 판단을 수긍하였다.",
+    "legal_rules": [
+     "익금 확정이란 과세대상 소득이 실현될 가능성이 상당히 높은 정도로 성숙되었음을 의미하고, 채무자의 자산 부족으로 이자채권이 변제될 가능성이 없다는 사정은 회수불능 확정 시 대손금 처리 사유가 될 뿐이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "고문료 소득처분을 세무조사 결과 통지('상여')와 달리 '기타소득'으로 한 소득금액변동통지의 절차적 하자 여부",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 기타소득 처분을 충분히 인식할 수 있었고 과세전적부심사로 다투는 데 어려움이 없었다는 이유로 절차적 하자를 부정한 원심을 수긍하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "퇴직 임원 등을 고문으로 위촉하고 지급한 고문료의 손금 산입 여부(2013~2015 사업연도)",
+    "kind": "deduction",
+    "event_date": null,
+    "expense_type": "other",
+    "business_related": null,
+    "ordinary_or_revenue": false,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "not_deductible",
+    "holding_reason": "not_ordinary",
+    "holding_note": "근거 규정 없이 대표이사 임의로 고문을 위촉하고 구체적 보수기준 없이 거액의 고문료를 정기 지급했으나 고문들의 업무 활동 내용이 확인되지 않아, 사업상 필요에 따라 통상적 범위 내에서 지출된 돈으로 볼 합리적 근거가 없다는 원심 판단을 수긍하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "특수관계 회사에 지급한 설계용역비에 대한 부당행위계산 부인 적용 여부(피고 상고)",
+    "kind": "other",
+    "event_date": null,
+    "expense_type": null,
+    "business_related": null,
+    "ordinary_or_revenue": null,
+    "actually_spent": null,
+    "statutory_disallow": null,
+    "against_social_order": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 든 사외협력사 거래단가가 시가라거나 경제적 합리성이 결여되었다고 인정하기 어려워 부당행위계산 부인에 따른 일부 손금불산입이 위법하다고 본 원심을 수긍하여 피고 상고를 기각하였다.",
+    "legal_rules": [
+     "부당행위계산 부인은 경제적 합리성을 무시한 비정상적 행위계산에 한하여 적용되고, 경제적 합리성 유무는 건전한 사회통념이나 상관행에 비추어 판단하며, 부인 사유에 해당한다는 사실의 증명책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "법인의 대표자 등의 주도로 분식회계가 이루어지고, 이를 기초로 한 성과급의 지급이 배임적인 것으로 평가되는 한, 해당 성과급을 지급받은 임직원 개개인의 분식회계에 관한 귀책사유 유무나 그 인식 여부는 물론 해당 임직원에 대한 성과급의 지급 자체가 사법상 유효한지를 불문하고, 이러한 성과급은 사회질서를 위반하여 지출된 비용으로서"
+ }
+]

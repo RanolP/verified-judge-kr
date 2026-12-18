@@ -1,0 +1,1431 @@
+[
+ {
+  "case": "2014두42001",
+  "date": "2015-02-26",
+  "file": "대법원_2015-02-26_2014두42001.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의위장 사실과 다른 세금계산서 매입세액 공제가 10년 제척기간의 부정행위인지",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2001년 제2기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "원심은 부정행위 인정. 대법원은 발급자의 납부의무 면탈로 국가 조세수입 감소를 가져온다는 인식 여부를 심리해야 한다며 파기(미확정).",
+    "offshore": false,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심의 10년 적용 판단을 심리미진·법리오해로 파기환송. 부정행위 여부(조세수입 감소 인식)가 미확정이고 부과처분일도 판결문에 없음. expired는 원심의 10년 적용을 배척한 파기 방향으로 적은 것이며 결론은 환송심에 남음.",
+    "legal_rules": [
+     "사실과 다른(허위) 세금계산서로 매입세액을 공제받은 경우 10년 부과제척기간이 적용되려면, 공제받는다는 인식 외에 발급자가 해당 매출세액 납부의무를 면탈함으로써 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+    ]
+   }
+  ],
+  "quote": "납세자가 … ‘사실과 다른 세금계산서’를 교부받아 매입세액의 공제 또는 환급을 받은 경우 … 10년의 부과제척기간이 적용되기 위하여는, … 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+ },
+ {
+  "case": "2013두16975",
+  "date": "2015-07-09",
+  "file": "대법원_2015-07-09_2013두16975.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것)",
+   "law_promulgation_no": "9911"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2002년 토지 양도 양도소득세 2011. 6. 3. 부과처분의 제척기간 도과 여부",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2002",
+    "filing_due_date": "2003-05-31",
+    "start_date": "2003-06-01",
+    "start_date_note": "양도소득세 확정신고기한(다음 연도 5. 31.)의 다음날(판결문에 명시)",
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "신고한 실지양도가액이 사실에 부합, 연장 사유 없음",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2011-06-03",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원고는 2002. 11. 6. 양도소득세 신고. 기산일 2003. 6. 1.부터 5년이 경과한 2011. 6. 3. 처분은 제척기간 도과 후 처분으로 무효. 하자가 명백하지 않다며 무효를 부정한 원심을 파기.",
+    "legal_rules": [
+     "국세부과의 제척기간이 지난 다음에 이루어진 부과처분은 무효이다.",
+     "양도소득세 부과제척기간은 확정신고기한 다음 연도 6월 1일부터 기산된다."
+    ]
+   }
+  ],
+  "quote": "위 처분은 부과제척기간의 기산일인 2003. 6. 1.부터 5년이 경과한 2011. 6. 3.에 이루어졌고 … 국세부과의 제척기간이 도과된 후에 이루어진 과세처분으로서 무효"
+ },
+ {
+  "case": "2010두1385",
+  "date": "2015-09-10",
+  "file": "대법원_2015-09-10_2010두1385.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(1999. 12. 31. 법률 제6070호로 개정되기 전의 것)",
+   "law_promulgation_no": "6070"
+  },
+  "is_26_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대리인의 부정행위(가장 중간거래)로 포탈된 증권거래세에 10년 적용 여부",
+    "tax_type": "기타:증권거래세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1999년 12월",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "대리인(소외 1)이 가장 2단계 매매계약서를 작성하고 낮은 양도가액으로 신고. 본인이 몰랐어도 대리인의 부정행위는 본인의 부정행위에 포함(상당한 주의·감독 특별사정 없음).",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": "2006-05-04",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "2000. 2. 29. 신고, 2006. 5. 4. 증액처분. 민법 제116조로 대리인 기준을 삼은 원심 이유는 잘못이나 10년 적용 결론은 정당(상고기각 부분). 양도소득세 부분은 소득 미실현을 이유로 파기(제척기간과 무관).",
+    "legal_rules": [
+     "'부정한 행위'에는 납세자 본인뿐 아니라 업무를 위탁한 대리인·이행보조자·사용인 등의 부정한 행위도 특별한 사정이 없는 한 포함된다."
+    ]
+   }
+  ],
+  "quote": "‘부정한 행위’에는 납세의무자 본인의 부정한 행위뿐만 아니라, 납세의무자가 스스로 관련 업무의 처리를 위탁함으로써 행위영역 확장의 이익을 얻게 되는 납세의무자의 대리인이나 이행보조자 등의 부정한 행위도 다른 특별한 사정이 없는 한 포함된다."
+ },
+ {
+  "case": "2014두2522",
+  "date": "2015-09-15",
+  "file": "대법원_2015-09-15_2014두2522.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 12. 27. 법률 제10405호로 개정되기 전의 것)",
+   "law_promulgation_no": "10405"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대부업자의 장부 미작성·차명계좌 사용 등이 부정행위인지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2001~2008",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": true,
+    "fraud_note": "장부를 고의로 작성하지 않거나 은닉, 딸 명의 계좌 반복 사용, 현금거래 등 적극적 은닉의도 인정",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "원심의 부정행위 인정(10년 적용)을 정당하다고 보아 상고기각. 신고 여부·부과처분일은 판결문에 없음.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다.",
+     "과소신고·미신고와 아울러 수입이나 매출을 고의로 장부에 기재하지 않는 등 적극적 은닉의도가 나타나는 사정이 덧붙여지면 부정행위에 해당한다."
+    ]
+   }
+  ],
+  "quote": "과세대상의 미신고나 과소신고와 아울러 수입이나 매출 등을 고의로 장부에 기재하지 않는 행위 등 적극적 은닉의도가 나타나는 사정이 덧붙여진 경우에는 조세의 부과와 징수를 불능 또는 현저히 곤란하게 만든 것으로 볼 수 있다."
+ },
+ {
+  "case": "2016두52811",
+  "date": "2017-01-12",
+  "file": "대법원_2017-01-12_2016두52811.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것)",
+   "law_promulgation_no": "8830"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실물거래 없는 허위 세금계산서 매입세액 공제가 10년 제척기간의 부정행위인지",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2005년 제1기·제2기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "원심은 부정행위 인정. 대법원은 조세수입 감소 인식 여부를 심리해야 한다며 파기(미확정).",
+    "offshore": false,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심은 10년을 전제로 5년 도과 무효 주장을 배척. 대법원은 인식 여부 심리미진으로 파기환송. 부정행위 여부·부과처분일 미확정. expired는 파기 방향 표기.",
+    "legal_rules": [
+     "사실과 다른(허위) 세금계산서로 매입세액을 공제받은 경우 10년 부과제척기간이 적용되려면, 공제받는다는 인식 외에 발급자가 해당 매출세액 납부의무를 면탈함으로써 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두69991",
+  "date": "2018-03-29",
+  "file": "대법원_2018-03-29_2017두69991.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것)",
+   "law_promulgation_no": "9911"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의신탁 주식 배당금 2004년 귀속 종합소득세 - 명의신탁이 부정행위인지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2004",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "명의신탁만으로 조세포탈 목적·적극적 행위 증명 없음(배당 원천징수는 명의자 기준 일률 처리)",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2015-03-09",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "5년 적용, 부과할 수 있는 날부터 5년 경과 후 처분임이 역수상 명백하여 위법. 10년 적용한 원심 파기. 종합소득세 신고 여부는 판결문에 없음.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의위장 사실만으로는 '사기 기타 부정한 행위'에 해당하지 않고, 조세포탈 목적과 허위 계약서·허위 신고·허위 장부 등 적극적 행위가 부가되어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의신탁 주식 배당금 2005년 귀속 종합소득세",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2005",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2015-03-11",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "위와 같음(2015. 3. 11. 처분).",
+    "legal_rules": [
+     "명의위장 사실만으로는 '사기 기타 부정한 행위'에 해당하지 않고, 조세포탈 목적과 허위 계약서·허위 신고·허위 장부 등 적극적 행위가 부가되어야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "명의신탁 주식 양도 2008년 귀속 양도소득세(명의자 명의 신고)",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2008",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "명의수탁자 명의로 일반적 방법으로 처분하고 양도소득세를 모두 신고. 기본공제 차이 등 사소한 세액 차이만으로 부정행위 아님",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2015-03-17",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "2008. 8. 29.경 양도소득세 신고. 5년 경과 후 2015. 3. 17. 처분으로 위법.",
+    "legal_rules": [
+     "명의위장 사실만으로는 '사기 기타 부정한 행위'에 해당하지 않고, 조세포탈 목적과 허위 계약서·허위 신고·허위 장부 등 적극적 행위가 부가되어야 한다."
+    ]
+   }
+  ],
+  "quote": "납세자가 명의를 위장하여 소득을 얻더라도, … 특별한 사정이 없는 한, 명의위장 사실만으로 … ‘사기 기타 부정한 행위’에 해당한다고 볼 수 없다."
+ },
+ {
+  "case": "2018두128",
+  "date": "2018-12-13",
+  "file": "대법원_2018-12-13_2018두128.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것)",
+   "law_promulgation_no": "9911"
+  },
+  "is_26_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2001년 귀속 종합소득세(기지회사 송금·명의신탁 배당·홍콩 계좌 이자) 부정행위 여부",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2001",
+    "filing_due_date": "2002-05-31",
+    "start_date": "2002-06-01",
+    "start_date_note": "판결문이 각 귀속연도 기산일을 다음 해 6. 1.로 명시(신고기한 5. 31.은 구 소득세법 제70조 제1항 기재에서 도출)",
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "BVI 법인 계좌 송금·다층구조는 통상적 투자구조, 실질소유자 기재 정상, 홍콩법인 세금신고서 등은 신고행위 부수, 명의신탁은 명의위장 그 자체 → 부정행위 아님",
+    "offshore": true,
+    "period_years_applied": 5,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "2001년 귀속분은 기산일 2002-06-01부터 5년이 지난 2010. 6. 28. 처분으로 무효. 송금·배당 부분은 원심(10년) 파기, 이자 부분은 원심(5년 도과) 지지. 종합소득세 신고 여부는 판결문에 없으나 법원은 제3호(5년)를 적용. 역외 기지회사 관련이나 당시 법에 역외거래 특례 규정 없음.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의위장 사실만으로는 '사기 기타 부정한 행위'에 해당하지 않고, 조세포탈 목적과 허위 계약서·허위 신고·허위 장부 등 적극적 행위가 부가되어야 한다.",
+     "국세부과의 제척기간이 지난 다음에 이루어진 부과처분은 무효이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2002년 귀속 종합소득세(기지회사 송금·명의신탁 배당·홍콩 계좌 이자) 부정행위 여부",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2002",
+    "filing_due_date": "2003-05-31",
+    "start_date": "2003-06-01",
+    "start_date_note": "판결문이 각 귀속연도 기산일을 다음 해 6. 1.로 명시(신고기한 5. 31.은 구 소득세법 제70조 제1항 기재에서 도출)",
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "BVI 법인 계좌 송금·다층구조는 통상적 투자구조, 실질소유자 기재 정상, 홍콩법인 세금신고서 등은 신고행위 부수, 명의신탁은 명의위장 그 자체 → 부정행위 아님",
+    "offshore": true,
+    "period_years_applied": 5,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "2002년 귀속분은 기산일 2003-06-01부터 5년이 지난 2010. 6. 28. 처분으로 무효. 송금·배당 부분은 원심(10년) 파기, 이자 부분은 원심(5년 도과) 지지. 종합소득세 신고 여부는 판결문에 없으나 법원은 제3호(5년)를 적용. 역외 기지회사 관련이나 당시 법에 역외거래 특례 규정 없음.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의위장 사실만으로는 '사기 기타 부정한 행위'에 해당하지 않고, 조세포탈 목적과 허위 계약서·허위 신고·허위 장부 등 적극적 행위가 부가되어야 한다.",
+     "국세부과의 제척기간이 지난 다음에 이루어진 부과처분은 무효이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "2003년 귀속 종합소득세(기지회사 송금·명의신탁 배당·홍콩 계좌 이자) 부정행위 여부",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2003",
+    "filing_due_date": "2004-05-31",
+    "start_date": "2004-06-01",
+    "start_date_note": "판결문이 각 귀속연도 기산일을 다음 해 6. 1.로 명시(신고기한 5. 31.은 구 소득세법 제70조 제1항 기재에서 도출)",
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "BVI 법인 계좌 송금·다층구조는 통상적 투자구조, 실질소유자 기재 정상, 홍콩법인 세금신고서 등은 신고행위 부수, 명의신탁은 명의위장 그 자체 → 부정행위 아님",
+    "offshore": true,
+    "period_years_applied": 5,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "2003년 귀속분은 기산일 2004-06-01부터 5년이 지난 2010. 6. 28. 처분으로 무효. 송금·배당 부분은 원심(10년) 파기, 이자 부분은 원심(5년 도과) 지지. 종합소득세 신고 여부는 판결문에 없으나 법원은 제3호(5년)를 적용. 역외 기지회사 관련이나 당시 법에 역외거래 특례 규정 없음.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의위장 사실만으로는 '사기 기타 부정한 행위'에 해당하지 않고, 조세포탈 목적과 허위 계약서·허위 신고·허위 장부 등 적극적 행위가 부가되어야 한다.",
+     "국세부과의 제척기간이 지난 다음에 이루어진 부과처분은 무효이다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "2004년 귀속 종합소득세(기지회사 송금·명의신탁 배당·홍콩 계좌 이자) 부정행위 여부",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2004",
+    "filing_due_date": "2005-05-31",
+    "start_date": "2005-06-01",
+    "start_date_note": "판결문이 각 귀속연도 기산일을 다음 해 6. 1.로 명시(신고기한 5. 31.은 구 소득세법 제70조 제1항 기재에서 도출)",
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "BVI 법인 계좌 송금·다층구조는 통상적 투자구조, 실질소유자 기재 정상, 홍콩법인 세금신고서 등은 신고행위 부수, 명의신탁은 명의위장 그 자체 → 부정행위 아님",
+    "offshore": true,
+    "period_years_applied": 5,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "2004년 귀속분은 기산일 2005-06-01부터 5년이 지난 2010. 6. 28. 처분으로 무효. 송금·배당 부분은 원심(10년) 파기, 이자 부분은 원심(5년 도과) 지지. 종합소득세 신고 여부는 판결문에 없으나 법원은 제3호(5년)를 적용. 역외 기지회사 관련이나 당시 법에 역외거래 특례 규정 없음.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다.",
+     "명의위장 사실만으로는 '사기 기타 부정한 행위'에 해당하지 않고, 조세포탈 목적과 허위 계약서·허위 신고·허위 장부 등 적극적 행위가 부가되어야 한다.",
+     "국세부과의 제척기간이 지난 다음에 이루어진 부과처분은 무효이다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "2005년 귀속 종합소득세 - 5년 기준으로도 기간 내인지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2005",
+    "filing_due_date": "2006-05-31",
+    "start_date": "2006-06-01",
+    "start_date_note": "판결문: 2005~2008년 귀속분 기산일은 각 귀속연도 다음 해 6. 1.",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": "피고는 10년 주장, 대법원은 5년으로도 기간 내라 판단 불요",
+    "offshore": true,
+    "period_years_applied": 5,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "2005~2007년 귀속분은 2010. 6. 28. 처분, 5년 통상 제척기간을 적용해도 지나지 않았음이 역수상 명백(피고 상고이유 배척).",
+    "legal_rules": []
+   },
+   {
+    "id": "6",
+    "summary": "2006년 귀속 종합소득세 - 5년 기준으로도 기간 내인지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2006",
+    "filing_due_date": "2007-05-31",
+    "start_date": "2007-06-01",
+    "start_date_note": "판결문: 2005~2008년 귀속분 기산일은 각 귀속연도 다음 해 6. 1.",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": "피고는 10년 주장, 대법원은 5년으로도 기간 내라 판단 불요",
+    "offshore": true,
+    "period_years_applied": 5,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "2005~2007년 귀속분은 2010. 6. 28. 처분, 5년 통상 제척기간을 적용해도 지나지 않았음이 역수상 명백(피고 상고이유 배척).",
+    "legal_rules": []
+   },
+   {
+    "id": "7",
+    "summary": "2007년 귀속 종합소득세 - 5년 기준으로도 기간 내인지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2007",
+    "filing_due_date": "2008-05-31",
+    "start_date": "2008-06-01",
+    "start_date_note": "판결문: 2005~2008년 귀속분 기산일은 각 귀속연도 다음 해 6. 1.",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": "피고는 10년 주장, 대법원은 5년으로도 기간 내라 판단 불요",
+    "offshore": true,
+    "period_years_applied": 5,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "2005~2007년 귀속분은 2010. 6. 28. 처분, 5년 통상 제척기간을 적용해도 지나지 않았음이 역수상 명백(피고 상고이유 배척).",
+    "legal_rules": []
+   },
+   {
+    "id": "8",
+    "summary": "2008년 귀속 종합소득세 - 5년 기준으로도 기간 내인지",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2008",
+    "filing_due_date": "2009-05-31",
+    "start_date": "2009-06-01",
+    "start_date_note": "판결문: 2005~2008년 귀속분 기산일은 각 귀속연도 다음 해 6. 1.",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": "피고는 10년 주장, 대법원은 5년으로도 기간 내라 판단 불요",
+    "offshore": true,
+    "period_years_applied": 5,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "2008년 귀속분은 2009. 11. 1. 처분 후 2010. 6. 28. 증액경정, 5년 통상 제척기간을 적용해도 지나지 않았음이 역수상 명백(피고 상고이유 배척).",
+    "legal_rules": []
+   },
+   {
+    "id": "9",
+    "summary": "1999·2000년 귀속 종합소득세(차명주주 배당금)",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "1999~2000",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": false,
+    "fraud_note": "원심: 명의신탁 외 적극적 행위 없어 5년 도과. 대법원은 한미조세협약상 미국 거주자로 국외원천소득 과세불가라 판단 불요",
+    "offshore": true,
+    "period_years_applied": null,
+    "assessment_date": "2010-06-28",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "other",
+    "holding_note": "한미조세협약상 미국 거주자 간주로 과세 불가라는 원심 판단이 정당하므로 부정행위 관련 상고이유는 더 볼 필요 없이 배척.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "국세는 이를 부과할 수 있는 날부터 5년이 지난 다음에는 부과할 수 없고(제3호), 다만 … 사기 기타 부정한 행위로써 … 10년(제1호), … 과세표준신고서를 제출하지 않은 경우에는 7년(제2호) … 국세부과의 제척기간이 지난 다음에 이루어진 부과처분은 무효이다."
+ },
+ {
+  "case": "2016두62726",
+  "date": "2019-08-30",
+  "file": "대법원_2019-08-30_2016두62726.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2014. 12. 23. 법률 제12848호로 개정되기 전의 것)",
+   "law_promulgation_no": "12848"
+  },
+  "is_26_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "명의위장등록가산세 2008년 제1기분 제척기간(5년) 도과",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2008년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": "'부과할 수 있는 날부터 5년 경과가 역수상 명백'이라고만 함(기산일 미기재)",
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "명의위장등록가산세는 제1호의2 열거 가산세가 아니어서 부정행위 장기기간 대상 아님",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2014-03-10",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "직권판단: 별도 가산세로 신고의무 규정도 없어 5년, 2014. 3. 10. 처분은 제척기간 경과 후로 무효. 적법하다고 본 원심 파기.",
+    "legal_rules": [
+     "본세 납세의무와 무관한 별도의 가산세로서 제1호의2에 열거되지 않은 가산세의 부과제척기간은 5년이다.",
+     "국세부과의 제척기간이 지난 다음에 이루어진 부과처분은 무효이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의위장등록가산세 2008년 제2기분",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2008년 제2기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2014-03-10",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "위와 같음.",
+    "legal_rules": [
+     "본세 납세의무와 무관한 별도의 가산세로서 제1호의2에 열거되지 않은 가산세의 부과제척기간은 5년이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "명의위장등록가산세 2009년 제1기~2013년 제1기분",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2009년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2014-03-10",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "대법원이 '부과제척기간이 도과하지 않은 2009년 제1기분 내지 2013년 제1기분'이라 하고 적법성 판단을 지지.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "명의위장등록가산세는 … 별도의 가산세이고, … 제1호의2에 따라 … 10년의 부과제척기간이 적용되는 별도의 가산세에도 포함되어 있지 않으며, 이에 대한 신고의무에 대하여도 별도의 규정이 없으므로, 부과제척기간은 5년으로 봄이 타당하다."
+ },
+ {
+  "case": "2019두31730",
+  "date": "2019-09-09",
+  "file": "대법원_2019-09-09_2019두31730.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사실과 다른 세금계산서 매입세액 공제(2009년 제1기분) - 부정행위 부정, 5년 도과",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2009년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "발급자(아스텍스)가 매출세액을 모두 신고·납부하여 조세수입 감소 인식 없음",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2016-05-09",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "매입거래 관련 2009년 제1기~2010년 제2기 부과처분은 5년 도과. 10년 적용한 원심 파기.",
+    "legal_rules": [
+     "사실과 다른(허위) 세금계산서로 매입세액을 공제받은 경우 10년 부과제척기간이 적용되려면, 공제받는다는 인식 외에 발급자가 해당 매출세액 납부의무를 면탈함으로써 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사실과 다른 세금계산서 매입세액 공제(2010년 제2기분)",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2010년 제2기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2016-05-09",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "위와 같음.",
+    "legal_rules": [
+     "사실과 다른(허위) 세금계산서로 매입세액을 공제받은 경우 10년 부과제척기간이 적용되려면, 공제받는다는 인식 외에 발급자가 해당 매출세액 납부의무를 면탈함으로써 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "배우자 명의 계좌 이용 매출 신고누락(2009년 제1기~2010년 제2기) 부정행위 여부",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2009년 제1기~2010년 제2기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "차명계좌 사용 외 다른 은닉행위·적극적 은닉의도 여부 심리 필요(미확정)",
+    "offshore": false,
+    "period_years_applied": null,
+    "assessment_date": "2016-05-09",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심이 10년 적용을 전제로 적법 판단한 것을 심리미진으로 파기환송. 부정행위 여부 미확정. expired는 파기 방향 표기.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다.",
+     "차명계좌 이용만으로 곧 부정행위가 되지는 않으나 허위 기장, 분산 입금 등 은닉행위가 곁들여지면 부정행위가 될 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두40235",
+  "date": "2020-06-11",
+  "file": "대법원_2020-06-11_2017두40235.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2006. 12. 30. 법률 제8139호로 개정되기 전의 것)",
+   "law_promulgation_no": "8139"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도소득세 제척기간 기산일에서 예정신고기한 다음날을 제외한 시행령 조항의 효력",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": "양도소득세 기산일은 확정신고기한 다음날(예정신고기한 제외 조항 유효)",
+    "filed": null,
+    "fraud": null,
+    "fraud_note": "판결문에 부정행위 사실 기재 없음(제1호가 참조조문에 포함)",
+    "offshore": false,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "기산일 조항이 무효라는 원고 주장 배척한 원심 지지(상고기각). 양도일·처분일 등 구체적 날짜는 판결문에 없음; expired_holding은 원고의 제척기간 도과 주장 배척 취지로 표기.",
+    "legal_rules": [
+     "양도소득세 부과제척기간의 기산일을 확정신고기한 다음 날로 일률적으로 정하고 예정신고기한을 제외한 시행령 조항은 유효하다."
+    ]
+   }
+  ],
+  "quote": "기산일 조항이 … ‘예정신고기한의 다음 날’을 제외하였더라도 … 무효라고 볼 수 없다."
+ },
+ {
+  "case": "2017두38959",
+  "date": "2021-02-18",
+  "file": "대법원_2021-02-18_2017두38959.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사용인의 배임적 부정행위로 누락된 2005 사업연도 법인세에 10년 적용 여부",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2005 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "사용인(본부장·팀장)의 허위 세금계산서 수취·거래 조작은 법인 이익에 반하는 배임적 행위였더라도 장기 제척기간의 부정행위에 포함(전원합의체 다수의견)",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": "2013-11-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "10년 적용한 원심 판단 정당(부당과소신고가산세 부분만 파기환송). 반대의견은 5년 도과 위법. 사업연도 기간·신고기한은 판결문에 없음.",
+    "legal_rules": [
+     "'부정한 행위'에는 납세자 본인뿐 아니라 업무를 위탁한 대리인·이행보조자·사용인 등의 부정한 행위도 특별한 사정이 없는 한 포함된다.",
+     "사용인 등의 배임적 부정행위라도 장기 부과제척기간의 부정한 행위에는 포함되나, 부당과소신고가산세의 부당한 방법에는 해당하지 않을 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 쟁점 2007 사업연도 법인세",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2007 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": "2013-11-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "위와 같음(2005~2007 사업연도).",
+    "legal_rules": []
+   }
+  ],
+  "quote": "사용인 등의 부정한 행위가 납세자 본인을 피해자로 하는 사기, 배임 등 범행의 수단으로 행하여졌더라도 … 특별한 사정이 없는 한 이러한 사용인 등의 배임적 부정행위는 … 장기 부과제척기간에서 말하는 부정한 행위에 포함된다."
+ },
+ {
+  "case": "2020두54630",
+  "date": "2021-04-29",
+  "file": "대법원_2021-04-29_2020두54630.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2010. 12. 27. 법률 제10405호로 개정되기 전의 것)",
+   "law_promulgation_no": "10405"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "연말정산 근로소득자의 누락 인정상여(2009년 귀속) 종합소득세 - 7년(무신고) 또는 5년",
+    "tax_type": "소득세",
+    "taxpayer_kind": "개인",
+    "tax_period": "2009",
+    "filing_due_date": "2010-05-31",
+    "start_date": null,
+    "start_date_note": "기산일 미기재(법정신고기한 2010. 5. 31.은 판결문 기재)",
+    "filed": false,
+    "fraud": null,
+    "fraud_note": "부정행위 쟁점 아님",
+    "offshore": false,
+    "period_years_applied": null,
+    "assessment_date": "2016-06-07",
+    "special_rule": "소득금액변동통지 추가신고·납부기한(2015. 6. 30.) 언급되나 특례로 판단하지 않음",
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "근로소득만 있고 연말정산으로 소득세가 납부되었다면 누락 근로소득이 있어도 5년(과소신고 취급). 원심은 무신고로 7년 적용; 대법원은 다른 소득 유무·연말정산 납부 여부 심리미진으로 파기환송. 결정적 사실 미확정; expired는 5년 법리 방향 표기. 확정신고는 하지 않았음.",
+    "legal_rules": [
+     "제2호(7년)는 신고의무가 있음에도 아예 신고하지 않은 무신고에 적용되고, 과소신고에는 제3호 5년이 적용된다.",
+     "근로소득만 있는 거주자가 연말정산으로 소득세를 납부한 경우 누락된 다른 근로소득이 있어도 특별한 사정이 없는 한 부과제척기간은 5년이다."
+    ]
+   }
+  ],
+  "quote": "근로소득만 있는 거주자가 연말정산에 의하여 소득세를 납부한 경우에는 연말정산에서 누락된 다른 근로소득이 있다고 하더라도 그 소득세에 대한 부과제척기간은 특별한 사정이 없는 한 5년으로 보아야 한다."
+ },
+ {
+  "case": "2017두75415",
+  "date": "2021-12-30",
+  "file": "대법원_2021-12-30_2017두75415.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2011. 12. 31. 법률 제11124호로 개정되기 전의 것)",
+   "law_promulgation_no": "11124"
+  },
+  "is_26_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사실과 다른 세금계산서 기초 법인세 과소신고(2009 사업연도) 10년 적용",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2009 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "조세포탈 목적으로 사실과 다른 세금계산서를 기초로 법인세 과소신고 - 원심 부정행위 인정 지지",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": "2015-12-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "법인세 부과처분은 10년 내로 적법하다는 원심 정당(2009~2011 사업연도).",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "증명서류 수취 불성실 가산세(2009 사업연도) 부과제척기간 5년",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2009 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "별도 가산세로 제1호의2에 포함되지 않아 5년",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2015-12-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "증명서류 수취 불성실 가산세는 5년. '일부는 5년 경과 후 이루어져 무효로 볼 여지'가 있다며 판단누락으로 파기환송. 어느 부분이 도과인지(기산일)는 미확정; expired는 방향 표기.",
+    "legal_rules": [
+     "본세 납세의무와 무관한 별도의 가산세로서 제1호의2에 열거되지 않은 가산세의 부과제척기간은 5년이다.",
+     "국세부과의 제척기간이 지난 다음에 이루어진 부과처분은 무효이다."
+    ]
+   }
+  ],
+  "quote": "증명서류 수취 불성실 가산세는 … 법인세 본세의 납세의무와 무관하게 부과되는 별도의 가산세이고, … 그 부과제척기간은 5년이라고 보아야 한다."
+ },
+ {
+  "case": "2021두33371",
+  "date": "2021-12-30",
+  "file": "대법원_2021-12-30_2021두33371.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2014. 12. 23. 법률 제12848호로 개정되기 전의 것)",
+   "law_promulgation_no": "12848"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "담합 가공거래 세금계산서 매입세액(2008년 제1기 부가가치세) - 부정행위 부정, 5년 도과",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2008년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "거래회사들이 매출세액을 신고·납부하고 경정청구도 안 함 → 조세수입 감소 인식 없음",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2018-07-16",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "부가가치세 부과처분은 5년 경과 후로 위법하다는 원심 정당(피고 상고기각).",
+    "legal_rules": [
+     "사실과 다른(허위) 세금계산서로 매입세액을 공제받은 경우 10년 부과제척기간이 적용되려면, 공제받는다는 인식 외에 발급자가 해당 매출세액 납부의무를 면탈함으로써 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 쟁점 2013년 제1기 부가가치세",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2013년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": false,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": "2018-10-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "2008년 제2기~2013년 제1기분은 2018. 10. 1. 부과, 5년 경과 후로 위법(원심 지지).",
+    "legal_rules": [
+     "사실과 다른(허위) 세금계산서로 매입세액을 공제받은 경우 10년 부과제척기간이 적용되려면, 공제받는다는 인식 외에 발급자가 해당 매출세액 납부의무를 면탈함으로써 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "가공거래 허위 회계장부 작성에 따른 2009 사업연도 법인세 - 부정행위 인정",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2009 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "담합이익 분배를 위해 실제 거래를 가장한 허위 회계장부 작성, 사실과 다른 세금계산서를 증빙으로 법인세 허위신고 → 적극적 은닉의도",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": "2018-10-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "10년 적용되어 2009~2012 사업연도 법인세 처분은 기간 내 적법. 5년 도과로 본 원심 파기.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "같은 쟁점 2012 사업연도 법인세",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2012 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": "2018-10-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "위와 같음.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "2013 사업연도 법인세 - 기간 내",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2013 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": null,
+    "offshore": false,
+    "period_years_applied": null,
+    "assessment_date": "2018-10-01",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "원심이 '부과제척기간 내에 이루어진 2013 사업연도 법인세 부과처분'으로 적법 판단, 원고 상고기각.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2022두32825",
+  "date": "2022-05-26",
+  "file": "대법원_2022-05-26_2022두32825.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2008. 12. 26. 법률 제9263호로 개정되기 전의 것)",
+   "law_promulgation_no": "9263"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가공거래 세금계산서 증빙 법인세 허위신고(2006 사업연도) 10년",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2006 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "사실과 다른 세금계산서를 증빙으로 법인세 허위신고 + 거래 목적·구조·기간·규모",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": "2017-01-02",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "법인세 처분 10년 내 적법한 원심 정당(상고기각 부분).",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 쟁점 2007 사업연도 법인세",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2007 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": "2018-02-12",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "위와 같음.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "가공 세금계산서 매입세액 공제(2006년 제2기 부가가치세) 10년 적용 요건 심리미진",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2006년 제2기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "발급자(가드피아)의 매출세액 납부의무 면탈 및 원고의 인식 여부 심리 필요(미확정)",
+    "offshore": false,
+    "period_years_applied": null,
+    "assessment_date": "2017-01-02",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심은 10년 적용해 적법 판단; 대법원 심리미진으로 파기환송. 부정행위 미확정; expired는 파기 방향 표기.",
+    "legal_rules": [
+     "사실과 다른(허위) 세금계산서로 매입세액을 공제받은 경우 10년 부과제척기간이 적용되려면, 공제받는다는 인식 외에 발급자가 해당 매출세액 납부의무를 면탈함으로써 국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있어야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2024두57262",
+  "date": "2025-02-27",
+  "file": "대법원_2025-02-27_2024두57262.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2013. 6. 7. 법률 제11873호로 개정되기 전의 것)",
+   "law_promulgation_no": "11873"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "영세율과세표준 부정과소신고가산세의 부과제척기간(5년)",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "부정행위는 있었으나 본세 포탈·부정환급 없음(본세액 기준) → 원칙 5년",
+    "offshore": false,
+    "period_years_applied": 5,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "영세율과세표준 부정과소신고가산세는 별도 가산세로 제1호의2 미포함 → 5년, 5년 경과 후 처분으로 위법하다는 원심 정당. 날짜는 판결문에 없음. 원고 2인(개인으로 추정).",
+    "legal_rules": [
+     "법정신고기한 내 신고한 납세자가 부정행위를 했더라도 그로 인해 국세를 포탈·환급·공제받지 않았다면 제척기간은 5년이고, 포탈 여부는 가산세를 제외한 본세액 기준으로 판단한다.",
+     "본세 납세의무와 무관한 별도의 가산세로서 제1호의2에 열거되지 않은 가산세의 부과제척기간은 5년이다."
+    ]
+   }
+  ],
+  "quote": "법정신고기한 내에 과세표준신고서를 제출한 납세자가 부정행위를 하였더라도 그로 인하여 국세를 포탈하거나 환급·공제받지 아니하는 경우에는 원칙으로 돌아가 그 부과제척기간은 5년이 되고"
+ },
+ {
+  "case": "2024두54935",
+  "date": "2025-03-13",
+  "file": "대법원_2025-03-13_2024두54935.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2018. 12. 31. 법률 제16097호로 개정되기 전의 것)",
+   "law_promulgation_no": "16097"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "본세 부정행위 시 과소신고·납부불성실가산세에도 10년 적용",
+    "tax_type": "기타:부가가치세·법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": null,
+    "fraud": true,
+    "fraud_note": "대리징수계약서 소급 작성, 국외 오픈마켓 판매자·수취계좌 명의 해외관계법인으로 변경 → 거짓 문서 작성, 소득·거래 조작·은폐",
+    "offshore": true,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "본세에 10년 적용되면 부당과소신고가산세·납부불성실가산세에도 10년 적용한 원심 정당. 과세기간·처분일 판결문에 없음.",
+    "legal_rules": [
+     "제26조의2 제1항 제1호의 10년이 적용되는 '국세'에는 본세의 유효한 확정을 전제로 하는 무신고·과소신고·납부불성실가산세 등도 포함된다."
+    ]
+   }
+  ],
+  "quote": "제26조의2 제1항 제1호에서 정한 10년의 부과제척기간이 적용되는 ‘국세’에는, 본세의 세액이 유효하게 확정되어 있을 것을 전제로 … 무신고·과소신고·납부불성실가산세 등도 포함된다."
+ },
+ {
+  "case": "2023두41314",
+  "date": "2025-05-29",
+  "file": "대법원_2025-05-29_2023두41314.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2014. 12. 23. 법률 제12848호로 개정하기 전의 것)",
+   "law_promulgation_no": "12848"
+  },
+  "is_26_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 모회사 법인세 본세(원고 2 회사 2011 사업연도) - 부정행위로 10년",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2011 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "페이퍼컴퍼니 명의 서류 조작으로 공급대금 횡령, 국가 조세수입 감소 및 법인세 포탈 목적",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "원고 2 회사 2011·2012, 원고 3 회사 2008~2012 사업연도 법인세에 10년 적용한 원심 정당. 처분일은 '2019. 1. 18.부터 2019. 4. 1.까지 사이'로만 기재.",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원고 3 회사 2009 사업연도 법인세 본세",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2009 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "위와 같음(처분일 2019. 1. 18.~2019. 4. 1. 사이).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "같은 연도 일반·부당과소신고가산세, 납부불성실가산세에도 10년",
+    "tax_type": "법인세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2011 사업연도",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "본세 부정행위 → 가산세도 10년",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "가산세에 5년을 전제로 도과 위법이라 본 원심을 파기(피고 상고 인용).",
+    "legal_rules": [
+     "제26조의2 제1항 제1호의 10년이 적용되는 '국세'에는 본세의 유효한 확정을 전제로 하는 무신고·과소신고·납부불성실가산세 등도 포함된다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "원고 1 회사 세금계산서위장수취가산세(2011년 제1기~) 제1호의2 10년",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2011년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": true,
+    "fraud_note": "부정행위로 위장세금계산서 수취 → 제1호의2 (다)목 가산세 부과대상, 본세 포탈 여부 무관",
+    "offshore": false,
+    "period_years_applied": 10,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "10년 적용한 원심 정당(원고 1 회사 상고기각). 처분일 2019. 1. 21.~2019. 4. 1. 사이.",
+    "legal_rules": [
+     "부정행위로 제1호의2 각 목의 가산세 부과대상이 되면 본세 포탈 여부와 무관하게 그 가산세에 10년이 적용된다."
+    ]
+   }
+  ],
+  "quote": "납세자가 부정행위로 … 제1호의2 각 목에 따른 가산세 부과대상이 될 경우에는, 본세 자체에 조세포탈이 존재하거나 이에 대한 납세자의 인식이 있었는지 여부와 무관하게 … 10년의 장기부과제척기간이 적용된다."
+ },
+ {
+  "case": "2026두30111",
+  "date": "2026-07-16",
+  "file": "대법원_2026-07-16_2026두30111.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2019. 12. 31. 법률 제16841호로 개정되기 전의 것)",
+   "law_promulgation_no": "16841"
+  },
+  "is_26_2_main_issue": false,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사무장병원 면세 가장 부가가치세 무신고 - 부정행위 부정, 7년 경과분(2011년 제1기)",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2011년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": false,
+    "fraud": false,
+    "fraud_note": "적법 의료기관인 것처럼 부가가치세를 신고하지 않았을 뿐 회계장부 조작 등 적극적 행위 없음",
+    "offshore": false,
+    "period_years_applied": 7,
+    "assessment_date": "2021-07-22",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "무신고 7년 적용, 7년 경과 후 부과된 부가가치세 부분 위법(원심 지지, 피고 상고기각). 부가가치세는 2021. 7. 22. 및 2021. 9. 6. 고지; 기간별 고지일 구분은 판결문에 없음. 2011년 제1기는 어느 날짜든 7년 경과(신고기한 2011. 7. 25.는 계산).",
+    "legal_rules": [
+     "'사기 기타 부정한 행위'란 조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적인 행위를 말하고, 단순히 세법상의 신고를 하지 않거나 허위 신고를 함에 그치는 것은 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "같은 쟁점 2018년 제1기(7년 내 부분)",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "법인",
+    "tax_period": "2018년 제1기",
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": false,
+    "fraud": false,
+    "fraud_note": "위와 같음",
+    "offshore": false,
+    "period_years_applied": 7,
+    "assessment_date": "2021-09-06",
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "not_expired",
+    "holding_note": "원심은 7년 경과 부분만 취소. 7년 내 부분은 적법(원고 상고기각). 판결문은 기간별로 명시하지 않으므로 이 쟁점은 '7년 경과 부분만 위법'이라는 판시에서 도출.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2026두30772",
+  "date": "2026-09-02",
+  "file": "대법원_2026-09-02_2026두30772.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2018. 12. 31. 법률 제16097호로 개정되기 전의 것)",
+   "law_promulgation_no": "16097"
+  },
+  "is_26_2_main_issue": true,
+  "issues": [
+   {
+    "id": "1",
+    "summary": "위장수취가산세 외 가산세(과소신고·납부불성실 등)에 제1호의2 10년 일괄 적용 여부",
+    "tax_type": "부가가치세",
+    "taxpayer_kind": "개인",
+    "tax_period": null,
+    "filing_due_date": null,
+    "start_date": null,
+    "start_date_note": null,
+    "filed": true,
+    "fraud": null,
+    "fraud_note": "본세는 포탈 인정 안 됨(본세 5년); 위장수취가산세는 제1호의2 10년",
+    "offshore": false,
+    "period_years_applied": null,
+    "assessment_date": null,
+    "special_rule": null,
+    "special_rule_applies": null,
+    "special_base_date": null,
+    "special_scope_note": null,
+    "expired_holding": "expired",
+    "holding_note": "원심은 가산세 전부를 위장수취가산세로 보아 10년 적용. 대법원은 본세 확정 전제 유형(5년, 본세 따라감)과 그렇지 않은 유형을 구분해 심리하라며 파기환송. 날짜 없음, 결론 미확정; expired는 본세 전제형 가산세 방향 표기.",
+    "legal_rules": [
+     "제26조의2 제1항 제1호의 10년이 적용되는 '국세'에는 본세의 유효한 확정을 전제로 하는 무신고·과소신고·납부불성실가산세 등도 포함된다.",
+     "부정행위로 제1호의2 각 목의 가산세 부과대상이 되면 본세 포탈 여부와 무관하게 그 가산세에 10년이 적용된다.",
+     "본세가 취소되면 본세 확정을 전제로 하는 무신고·과소신고·납부불성실가산세도 기초를 잃어 위법하다."
+    ]
+   }
+  ],
+  "quote": null
+ }
+]

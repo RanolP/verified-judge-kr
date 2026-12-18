@@ -1,0 +1,2 @@
+# literal가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
+2025두35626-2 # 기대 taxable; date := 20181231, category := some .food, incidental := some true, separate := some false — 설령 꽃의 소유권이 고객에게 이전된다고 보더라도, 별개 사업장의 꽃 장식 공급은 본점 사업장의 결혼예식용역 공급과 독립적으로 이루어진 것이 아니고 계약 내용에 실제 편입되어 계약 체결·대금 수수가 

@@ -1,0 +1,4311 @@
+[
+ {
+  "case": "2000다11836",
+  "date": "2001-01-19",
+  "file": "대법원_2001-01-19_2000다11836.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "유아 시절 성장판 손상 사고로 인한 손해배상채권의 단기시효 기산점(손해 현실화를 안 날)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "1998-01-01",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "사고 당시 만 2세 유아인 피해자의 좌족부 변형이 고정되어 후유장해가 판명된 1998년 1월경(추정: 연·월만 기재) 비로소 법정대리인이 현실화된 손해를 알았다고 보아 그때를 기산점으로 한 원심을 수긍. 보험사의 채무부존재확인(시효소멸 전제) 청구를 기각한 원심 유지.",
+    "legal_rules": [
+     "가해행위와 현실적 손해 발생 사이에 시간적 간격이 있는 불법행위에서 소멸시효 기산점인 '안 날'은 잠재적 손해 인식만으로 부족하고 손해가 현실화된 것을 안 날을 의미한다."
+    ]
+   }
+  ],
+  "quote": "가해행위와 이로 인한 현실적인 손해의 발생 사이에 시간적 간격이 있는 불법행위에 기한 손해배상채권에 있어서 소멸시효의 기산점이 되는 불법행위를 안 날이라 함은 단지 관념적이고 부동적인 상태에서 잠재하고 있던 손해에 대한 인식이 있었다는 정도만으로는 부족하고 그러한 손해가 그 후 현실화된 것을 안 날을 의미한다."
+ },
+ {
+  "case": "2000다57856",
+  "date": "2001-04-24",
+  "file": "대법원_2001-04-24_2000다57856.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국가에 대한 손해배상청구에 예산회계법 5년 시효가 적용되고 민법 제766조 제2항 10년이 '다른 법률의 규정'에 해당하지 않는지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "목포 침수피해에 대한 국가·목포시의 배상책임에서 예산회계법 제96조의 5년 시효가 적용된다고 보아 1990. 7. 28. 이전 손해는 시효완성, 그 이후 1996년 1월경까지의 손해만 인정한 원심을 유지. 민법 제766조 제2항 10년 시효 적용 주장 배척.",
+    "legal_rules": [
+     "예산회계법 제96조의 '다른 법률의 규정'은 5년보다 짧은 소멸시효를 정한 규정을 말하고, 10년을 정한 민법 제766조 제2항은 이에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "영산강하구언 축조에 대한 국가·공사의 사전·사후 방지책임 및 공무원 부작위로 인한 국가배상책임",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사전예견가능성 부정, 국가의 사후방지의무(구 풍수해대책법) 위반 및 목포시의 영조물 관리상 하자 책임 인정한 원심 유지.",
+    "legal_rules": [
+     "법령에 작위의무가 명시되지 않아도 국민의 생명·신체·재산에 절박하고 중대한 위험상태가 있으면 공무원의 작위의무가 인정될 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "위자료 산정, 처분권주의, 영조물 관리주체 등",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "위자료 액수, 처분권주의 위반 주장, 호안시설 관리주체 오인 주장 모두 배척.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "예산회계법 제96조에서 '다른 법률의 규정'이라 함은 다른 법률에 예산회계법 제96조에서 규정한 5년의 소멸시효기간보다 짧은 기간의 소멸시효의 규정이 있는 경우를 가리키는 것이고, 이보다 긴 10년의 소멸시효를 규정한 민법 제766조 제2항은 예산회계법 제96조에서 말하는 '다른 법률의 규정'에 해당하지 아니한다."
+ },
+ {
+  "case": "2001다9496",
+  "date": "2001-09-04",
+  "file": "대법원_2001-09-04_2001다9496.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "예측 여명기간 경과 후 생존으로 발생한 후발손해 배상청구권의 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": "1992-03-12",
+    "know_date": "1998-04-30",
+    "know_unknown": false,
+    "claim_date": "1999-04-15",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "1992. 3. 12. 교통사고로 식물인간 상태가 된 원고가 전소 감정상 여명(1998. 4. 30.)을 넘어 생존하자 1999. 4. 15. 후발손해 배상 소를 제기. 후발손해는 합의 당시 예상할 수 없었으므로 종전 예측 여명기간 경과 시부터 시효가 진행하고 3년 내 제소되었다는 원심을 수긍.",
+    "legal_rules": [
+     "상해 피해자는 통상 상해 시 손해를 안 것이나, 후유증 등으로 예견할 수 없던 새 손해가 발생하거나 손해가 예상외로 확대된 경우 그 사유가 판명된 때부터 그 부분에 대한 민법 제766조 제1항의 시효가 진행한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "권리포기 합의의 효력이 예상 불가능한 후발손해에 미치는지",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "여명이 약 8년 3개월 연장되어 생긴 추가 치료비·개호비 손해는 합의 당시 예상할 수 없었던 중대한 손해이므로 합의 효력이 미치지 않는다고 본 원심 유지.",
+    "legal_rules": [
+     "손해 범위 확인이 어려운 상황에서의 권리포기 합의는 예상 불가능하고 중대한 후발손해에는 미치지 않는다."
+    ]
+   }
+  ],
+  "quote": "새로이 발생 또는 확대된 손해 부분에 대하여는 그러한 사유가 판명된 때로부터 민법 제766조 제1항에 의한 소멸시효기간이 진행된다."
+ },
+ {
+  "case": "99다42797",
+  "date": "2001-09-14",
+  "file": "대법원_2001-09-14_99다42797.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "식물인간 피해자의 의식 회복에 따른 후발손해 배상청구권의 시효 기산점",
+    "kind": "limitation",
+    "act_date": "1992-09-24",
+    "know_date": null,
+    "know_unknown": false,
+    "claim_date": "1997-09-27",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "후발손해의 시효는 원고의 증상이 호전되기 시작한 시점(사고 후 4년 여 경과 후, 구체적 날짜 미특정)부터 진행하고 그로부터 3년 내인 1997. 9. 27. 제소되어 시효 미완성. 원심이 종전 여명기간 경과 시점에 알았다고 단정한 설시는 부적절하나 결론은 정당하다고 하여 피고 상고 기각.",
+    "legal_rules": [
+     "후유증 등으로 예견할 수 없던 새 손해가 발생하거나 손해가 예상외로 확대된 경우 그 사유가 판명된 때부터 새로운 손해 부분의 시효가 진행한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "피보험자와의 확정판결 기판력이 보험자에 대한 직접청구에 미치는지 및 합의 효력의 범위",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "기판력은 보험자에게 미치지 않으나 원심 결론은 정당. 합의 효력은 예상 불가능한 후발손해(생계비 상당 일실수입, 개호비)에 미치지 않음.",
+    "legal_rules": [
+     "피해자의 보험자에 대한 직접청구권과 피보험자에 대한 손해배상채권은 별개이고, 피보험자와의 확정판결은 보험자에게 미치지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "정신적 장해로 인한 감독·보호 필요 시 개호비 인정 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "개호에는 지적·정신적 장해로 인한 감독·보호도 포함되므로 개호비 청구를 기각한 원심 부분을 파기환송.",
+    "legal_rules": [
+     "개호는 지적 또는 정신적 장해로 타인의 감독 내지 보호가 필요한 경우도 포함한다."
+    ]
+   }
+  ],
+  "quote": "이 사건 사고시를 기준으로 4년 여가 경과한 후부터 점차 의식을 회복하는 등 원고의 증상이 호전되기 시작하였다는 것이므로 특별한 사정이 없는 한 적어도 그 이전에는 이 사건 후발손해가 발생하리라는 사정이 판명될 수 없었다고 볼 것인즉, 이 사건 소는 그 시점을 기준으로 따져 보더라도 3년 내에 제기되었음이 역수상 명백하다."
+ },
+ {
+  "case": "2000다16893",
+  "date": "2001-09-25",
+  "file": "대법원_2001-09-25_2000다16893.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공유수면매립으로 관행어업권이 소멸한 경우 손해배상청구권의 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": "1987-10-12",
+    "know_date": null,
+    "know_unknown": true,
+    "claim_date": "1993-05-06",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_known",
+    "holding_note": "관행어장은 1987. 10. 12. 탄도방조제 착공으로 피해가 시작되어 1994년 1월경 기능을 완전히 상실하였고, 원고 등은 소 제기일 1993. 5. 6. 이전까지 손해를 현실적·구체적으로 인식하지 못하였다고 보아 시효항변을 배척한 원심을 수긍. 단기시효는 사전보상 없는 사업 착수를 안 때가 아니라 권리 소멸을 인식한 때부터 진행.",
+    "legal_rules": [
+     "'손해를 안 날'은 위법한 가해행위의 존재, 가해행위와 손해 사이의 상당인과관계 등 불법행위 요건사실을 피해자가 안 때를 말한다.",
+     "사전보상 없는 공유수면매립으로 인한 불법행위는 실질적·현실적 침해 발생 시 성립하고, 단기시효는 권리가 소멸되었다고 인정될 수 있는 시점 이후 그 사실을 인식한 때부터 진행한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "민법 제766조 제2항 10년 기간의 법적 성질(소멸시효인지 제척기간인지)",
+    "kind": "limitation",
+    "act_date": "1987-10-12",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "1993-05-06",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "민법 제766조 제2항의 10년은 소멸시효기간이므로 제척기간임을 전제로 시효중단 법리가 적용되지 않는다는 피고 주장 배척.",
+    "legal_rules": [
+     "민법 제766조 제2항의 '불법행위를 한 날로부터 10년'은 소멸시효기간이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "관행어업권 손해액 산정 방법, 인근구역 권리자에 대한 공유수면매립법 적용, 부제소합의 등",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "신고어업 보상규정 유추, 2년분 순소득액 산정, 주거대책비 공제, 인근구역 권리자에 대한 개정법 적용, 조업일수 산정 등 원심 판단 모두 수긍.",
+    "legal_rules": [
+     "관행어업권 상실 손해는 신고어업 보상규정을 유추적용하여 공유수면매립사업 시행일 기준으로 산정한다."
+    ]
+   }
+  ],
+  "quote": "공유수면매립으로 인하여 어업에 관한 권리가 소멸되었음을 이유로 한 손해배상청구권에 관한 민법 제766조 제1항의 소멸시효는 피해자가 장차 그러한 피해가 예상되는 매립사업이 사전보상 없이 착수되었음을 알았다고 하여 바로 진행한다고 할 수 없고, 사업의 진행에 따라 그 권리가 소멸되었다고 인정될 수 있는 시점 이후 이러한 사실을 인식하였을 때부터 비로소 진행한다."
+ },
+ {
+  "case": "2002다11441",
+  "date": "2002-06-14",
+  "file": "대법원_2002-06-14_2002다11441.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표이사의 법인에 대한 불법행위에서 단기시효 기산점 및 상법 제399조 청구의 소가 불법행위 청구권의 시효를 중단하는지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "1996-12-20",
+    "know_unknown": false,
+    "claim_date": "2000-02-23",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "주식·경영권 양수인과 새 경영진이 실사로 부실채권액을 확인한 1996. 12. 20. 금고가 손해 및 가해자를 알았고, 불법행위 청구를 선택적으로 추가한 2000. 2. 23.에는 3년이 경과하여 시효완성. 상법 제399조에 기한 소 제기는 불법행위 청구권의 시효를 중단하지 않는다는 원심 유지.",
+    "legal_rules": [
+     "법인 대표자가 법인에 불법행위를 한 경우 대표자가 안 것만으로는 부족하고 법인의 이익을 정당하게 보전할 권한을 가진 다른 임원 등이 손해배상청구권을 행사할 수 있을 정도로 안 때부터 단기시효가 진행한다.",
+     "동일 목적의 복수 채권 중 하나를 청구한 것만으로는 특별한 사정이 없는 한 다른 채권의 시효가 중단되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상법 제399조 이사 책임의 총주주 동의에 의한 면제 및 불건전대출 변상약정 책임",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사실상 1인 주주의 묵시적 동의로 상법 제399조 책임이 면제되었고, 변상약정 책임도 일부 변제와 면제로 소멸했다고 보아 원심 결론 유지.",
+    "legal_rules": [
+     "상법 제400조의 총주주 동의는 묵시적으로 할 수 있고 사실상 1인 주주의 동의도 총주주의 동의로 본다."
+    ]
+   }
+  ],
+  "quote": "법인의 대표자가 법인에 대하여 불법행위를 한 경우에는 … 단지 그 대표자가 그 손해 및 가해자를 아는 것만으로는 부족하고, 적어도 법인의 이익을 정당하게 보전할 권한을 가진 다른 임원 또는 사원이나 직원 등이 손해배상청구권을 행사할 수 있을 정도로 이를 안 때에 비로소 위 단기소멸시효가 진행한다."
+ },
+ {
+  "case": "2000다22249",
+  "date": "2002-06-28",
+  "file": "대법원_2002-06-28_2000다22249.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "검사의 불법구속으로 인한 손해배상청구권의 단기시효 기산점(형사재판 확정 시까지 진행 정지 여부)",
+    "kind": "limitation",
+    "act_date": "1992-04-22",
+    "know_date": "1992-04-22",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "1992. 4. 22. 긴급구속 당시 원고는 범죄사실·구속이유 미고지 및 변호인 조력권 침해를 알았으므로 그때부터 시효가 진행하고, 형사재판 확정 시까지 진행하지 않는다고 볼 사정이 없음. 그로부터 3년 경과 후 제소(제소일 미기재)되어 시효완성이라는 원심 유지.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적·구체적으로 인식한 때이며, 개별 사건의 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려하여 합리적으로 인정한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "긴급구속 시 폭행 등 주장에 관한 채증법칙 위배",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "폭행 및 가족 연락 차단 주장을 증거 없다고 배척한 원심 유지.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "검사의 불법구속으로 인한 손해배상청구권의 소멸시효는 불법구속시부터 진행하고 구속된 범죄사실에 관한 형사재판이 확정될 때까지 소멸시효가 진행하지 않는다고 볼 수 없다고 한 사례."
+ },
+ {
+  "case": "2001다60392",
+  "date": "2003-07-25",
+  "file": "대법원_2003-07-25_2001다60392.md",
+  "outcome": "파기자판",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보호감호소 교도관들의 권리행사 방해로 국가의 소멸시효 주장이 권리남용인지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "원고의 권리행사가 피고 소속 교도관들에 의해 사실상 불가능 또는 현저히 곤란하게 되었다는 이유로 피고(대한민국)의 소멸시효 주장을 신의칙 위반의 권리남용으로 배척한 원심을 수긍. 불법행위일은 명시되지 않음(지연손해금 기산일 1992. 8. 17.).",
+    "legal_rules": [
+     "채무자가 시효완성 전에 스스로 채권자의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 한 결과 채권자가 그러한 조치를 할 수 없었던 경우 채무자의 소멸시효 완성 주장은 신의칙에 반하는 권리남용으로 허용될 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "피보호감호자의 집필 불허·접견 중지의 위법성 및 계호 소홀 책임",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "집필 불허와 접견 중지는 필요·합리적 범위를 넘는 제한으로 위법하고 계호 소홀로 인한 폭행 책임도 인정한 원심 유지.",
+    "legal_rules": [
+     "피구금자의 자유 제한은 교화목적·교정질서 유지를 위해 꼭 필요한 경우 합리적 범위 내에서만 허용된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "소송촉진법 법정이율 위헌결정에 따른 지연손해금 이율",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "직권으로 2003. 6. 1. 이후 연 2할 적용하도록 지연손해금 부분 파기자판.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "채무자가 시효완성 전에 스스로 채권자의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 한 결과, 채권자가 그러한 조치를 할 수 없었던 경우에 채무자가 소멸시효의 완성을 주장하는 것은 신의성실의 원칙에 반하는 권리남용으로서 허용될 수 없다."
+ },
+ {
+  "case": "2002다72156",
+  "date": "2003-11-28",
+  "file": "대법원_2003-11-28_2002다72156.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "삼청교육 피해보상 약속 불이행으로 인한 신뢰상실 손해배상청구권의 발생시기와 소멸시효",
+    "kind": "limitation",
+    "act_date": "1993-02-24",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2001-09-15",
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "대통령 담화(1988. 11. 26.)에 따른 신뢰는 그 대통령이 후속조치 없이 퇴임한 1993. 2. 24. 상실되어 손해배상청구권이 발생하였고, 1993. 2. 25.부터 5년이 지난 2001. 9. 15. 제소되어 시효소멸. 제16대 국회 개원 후 1년여 경과 시점에 청구권이 발생했다고 본 원심을 파기환송.",
+    "legal_rules": [
+     "대통령 담화는 시정방침에 불과하고 후임 대통령이 승계할 법적 의무가 없으므로 담화한 대통령이 후속조치 없이 퇴임한 때 피해자들의 신뢰가 상실되어 손해배상청구권이 발생한다."
+    ]
+   }
+  ],
+  "quote": "소외 1 대통령이 위 담화에 따른 아무런 후속조치를 취하지 아니하여 보상관련 정부법률안을 국회에 제출하지도 않은 채 방치하다가 1993. 2. 24. 퇴임한 이상, 그 때 삼청교육 피해자들의 신뢰는 상실되어 손해배상청구권이 발생하였다고 할 것이다."
+ },
+ {
+  "case": "2004다71881",
+  "date": "2005-05-13",
+  "file": "대법원_2005-05-13_2004다71881.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "학도의용군 이중복무 손해배상청구에서 국가의 시효 주장이 권리남용인지 및 장기·단기시효 기산점",
+    "kind": "limitation",
+    "act_date": "1959-08-01",
+    "know_date": "1999-03-11",
+    "know_unknown": false,
+    "claim_date": "2002-12-12",
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "장기시효 기산점은 만기 전역으로 손해가 현실화된 1959. 8. 1.이지 참전사실 확인일(1999. 3. 11.)이 아니며, 국가의 시효 주장을 권리남용으로 볼 특별한 사정도 없음. 확인일을 기산점으로 보더라도 3년 경과 후인 2002. 12. 12. 제소되었으므로 단기시효 완성 여부도 심리했어야 한다며 원심 파기환송. 판결은 민법 제766조 제2항을 언급하였으나 피고가 국가인 금전청구임.",
+    "legal_rules": [
+     "국가에게 국민 보호의무가 있다는 사유만으로 국가의 소멸시효 주장이 권리남용이 되지 않고, 일반 채무자와 같은 특별한 사정이 필요하며 적용에 신중해야 한다.",
+     "민법 제766조 제2항의 '불법행위를 한 날'은 현실적으로 손해의 결과가 발생한 날이며, 피해자가 이를 알았거나 예상할 수 있었는지와 관계없이 진행한다.",
+     "채무자가 권리행사를 곤란하게 했거나, 객관적 장애사유가 있었거나, 시효 불원용 태도로 신뢰를 주었거나, 같은 조건의 다른 채권자가 변제를 받은 등 특별한 사정이 있으면 시효 주장은 권리남용이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "구 병역법 부칙 제62조에 따른 학도의용군 전역조치 불이행의 불법행위 성립",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상당 기간 내 전역시키지 않은 것이 불법행위라는 원심 판단 정당.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "국가에게 국민을 보호할 의무가 있다는 사유만으로 국가가 소멸시효의 완성을 주장하는 것 자체가 신의성실의 원칙에 반하여 권리남용에 해당한다고 할 수는 없으므로, 국가의 소멸시효 완성 주장이 신의칙에 반하고 권리남용에 해당한다고 하려면 일반 채무자의 소멸시효 완성 주장에서와 같은 특별한 사정이 인정되어야 할 것이다."
+ },
+ {
+  "case": "2003다6774",
+  "date": "2005-10-07",
+  "file": "대법원_2005-10-07_2003다6774.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상법 제724조 제2항 보험자 직접청구권의 시효기간(민법 제766조 제1항 3년)과 자동차손해배상 보장법 제33조 적용 여부",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 자배법 제33조를 적용해 보험금 전액이 시효소멸했다고 판단했으나, 대법원은 자배법 제9조 직접청구권은 강제보험금 범위에 한하고, 상법 제724조 제2항 직접청구권은 손해배상채무의 병존적 인수로서 민법 제766조 제1항의 3년 시효가 적용된다며 파기환송. 3년 시효 완성 여부는 환송심에서 판단.",
+    "legal_rules": [
+     "상법 제724조 제2항의 피해자 직접청구권은 보험자가 피보험자의 손해배상채무를 병존적으로 인수한 것으로서 민법 제766조 제1항에 따라 손해 및 가해자를 안 날부터 3년의 시효에 걸린다.",
+     "자동차손해배상 보장법 제33조의 시효 규정은 상법 제724조 제2항에 의한 손해배상청구에 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "상법 제724조 제2항에 의하여 피해자가 보험자에게 갖는 직접청구권은 보험자가 피보험자의 피해자에 대한 손해배상채무를 병존적으로 인수한 것으로서 피해자가 보험자에 대하여 가지는 손해배상청구권이므로 민법 제766조 제1항에 따라 피해자 또는 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다."
+ },
+ {
+  "case": "2005다32913",
+  "date": "2006-10-27",
+  "file": "대법원_2006-10-27_2005다32913.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "은행 직원의 예금 유용에 대한 사용자책임 청구권의 단기시효 기산점 및 증명책임",
+    "kind": "limitation",
+    "act_date": "1994-02-03",
+    "know_date": "2003-08-20",
+    "know_unknown": false,
+    "claim_date": "2003-08-20",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원고가 1994. 2. 3. 맡긴 자기앞수표의 행방을 은행 직원들이 부인하여 알 수 없었고, 2002. 10. 2. 소 제기 후 은행이 제출한 대출서류로 비로소 유용을 짐작하여 2003. 8. 20.자 준비서면으로 사용자책임을 주장하였으므로 그때 손해 및 가해자를 안 것으로 봄. 시효항변을 배척한 원심 결론 유지.",
+    "legal_rules": [
+     "'안 날'은 피해자나 법정대리인이 손해 및 가해자를 현실적이고도 구체적으로 인식한 것을 말하고, 손해를 안 시기는 시효의 이익을 주장하는 자가 증명할 책임이 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "담보물건보관증 교부 시 예금계약 성립 여부 및 과실상계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "예금계약 불성립 및 원고 과실 30% 판단 유지.",
+    "legal_rules": [
+     "예금증서 대신 담보물건보관증을 교부받은 경우 특별한 사정이 없는 한 예금계약 성립을 인정하기 어렵다."
+    ]
+   }
+  ],
+  "quote": "“안 날”이란 피해자나 그 법정대리인이 위 손해 및 가해자를 현실적이고도 구체적으로 인식하는 것을 뜻하며, 권리자인 피해자의 위와 같은 주관적 용태, 즉 손해를 안 시기는 시효의 이익을 주장하는 자가 입증할 책임이 있다."
+ },
+ {
+  "case": "2004다63354",
+  "date": "2006-12-22",
+  "file": "대법원_2006-12-22_2004다63354.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상법 제401조 이사의 제3자 책임에 민법 제766조 제1항 단기시효가 적용되는지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "상법 제401조 책임은 제3자 보호를 위한 특수한 법정책임이므로 민법 제766조 제1항이 적용되지 않고 민법 제162조 제1항의 10년 시효가 적용된다며 단기시효 항변을 배척한 원심 유지.",
+    "legal_rules": [
+     "상법 제401조에 기한 이사의 제3자에 대한 손해배상청구권에는 민법 제766조 제1항이 적용되지 않고 소멸시효기간은 10년이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "분식회계 관여행위와 기업어음 회전매입 손해 사이의 인과관계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정책적 고려에 의한 회전매입 계속은 만기 연장에 불과하여 인과관계가 단절되지 않는다.",
+    "legal_rules": [
+     "대규모 분식회계로 인한 여신에서 회전매입 계속은 실질적으로 만기 연장에 불과하고 인과관계를 단절하지 않는다."
+    ]
+   }
+  ],
+  "quote": "상법 제401조에 기한 이사의 제3자에 대한 손해배상책임이 제3자를 보호하기 위하여 상법이 인정하는 특수한 책임이라는 점을 감안할 때, 일반 불법행위책임의 단기소멸시효를 규정한 민법 제766조 제1항은 적용될 여지가 없고, 일반 채권으로서 민법 제162조 제1항에 따라 그 소멸시효기간은 10년이다."
+ },
+ {
+  "case": "2005다28082",
+  "date": "2007-01-11",
+  "file": "대법원_2007-01-11_2005다28082.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분식회계를 밝히지 못한 외부감사인에 대한 손해배상청구권의 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "2000-09-18",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원심은 실사 결과 구조조정방안 발표(1999. 11. 2.) 또는 실사결과 공식발표(1999. 11. 4.) 이전에 알았다고 보아 시효완성 판단. 대법원은 원고가 손해배상청구 가능성을 안 시점은 적어도 증권선물위원회 징계건의(2000. 9. 18.경) 내지 재경부장관 징계처분(2001. 1. 2.경) 이후라며 파기환송. 제소일은 판결문에 기재 없음.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 손해 발생, 위법한 가해행위, 상당인과관계 등 불법행위 요건사실을 현실적·구체적으로 인식한 때이며, 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려하여 합리적으로 인정한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "외부감사인의 감사상 과실과 금융기관의 기업어음 매입 손해 사이의 인과관계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "인과관계를 부정한 원심을 상당인과관계 법리오해로 파기.",
+    "legal_rules": [
+     "분식회계를 밝히지 못한 감사상 과실과 기업어음 매입 손해 사이에 인과관계가 인정되고 회전매입 계속으로 단절되지 않는다."
+    ]
+   }
+  ],
+  "quote": "원고가, 피고들이 대우전자의 분식회계사실을 밝혀내지 못한 것이 감사인으로서의 주의의무를 다하지 못한 불법행위에 해당한다는 것을 안 것, 즉 피고들을 상대로 손해배상청구를 할 수 있다는 것을 안 시점은 적어도 … 증권선물위원회의 징계건의가 있었던 2000. 9. 18.경 내지는 그에 따른 재경부장관의 징계처분이 있었던 2001. 1. 2.경 이후로 봄이 상당하다."
+ },
+ {
+  "case": "2005다55312",
+  "date": "2007-11-16",
+  "file": "대법원_2007-11-16_2005다55312.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공무원의 등기서류 위조 매각으로 인한 손해배상청구권의 장기시효 기산점('불법행위를 한 날')",
+    "kind": "limitation",
+    "act_date": "2000-09-08",
+    "know_date": "2000-09-08",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "1987. 5.경 위조서류로 원고 명의 이전등기가 되었으나, 피고(경기도)가 제기한 말소등기 소송의 판결이 확정된 2000. 9. 8.에 비로소 손해가 현실화되었으므로 그날이 '불법행위를 한 날'이고 손해 및 가해자를 안 날도 그 무렵이라는 원심을 수긍하여 시효항변 배척. 제소일은 판결문에 기재 없음.",
+    "legal_rules": [
+     "가해행위와 현실적 손해 발생 사이에 시간적 간격이 있는 불법행위의 경우 '불법행위를 한 날'은 잠재적 손해가 현실화되었다고 볼 수 있는 때, 즉 손해의 결과 발생이 현실적인 것으로 된 때이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사용자책임 면책사유인 피해자의 중과실, 중간매도인의 통상손해 산정, 과실상계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고의 중과실 부정, 손해액 2,469,148,271원 산정 및 과실비율 30% 유지.",
+    "legal_rules": [
+     "사용자책임 면책사유인 중대한 과실은 거의 고의에 가까운 정도의 주의 결여를 말한다."
+    ]
+   }
+  ],
+  "quote": "가해행위와 그로 인한 현실적인 손해의 발생 사이에 시간적 간격이 있는 불법행위에 기한 손해배상채권의 경우, 소멸시효의 기산점이 되는 ‘불법행위를 한 날’의 의미는 단지 관념적이고 부동적인 상태에서 잠재적으로만 존재하고 있는 손해가 그 후 현실화되었다고 볼 수 있는 때, 다시 말하자면 손해의 결과 발생이 현실적인 것으로 되었다고 할 수 있는 때로 보아야 한다."
+ },
+ {
+  "case": "2005다65579",
+  "date": "2008-01-18",
+  "file": "대법원_2008-01-18_2005다65579.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분식회계 가담 임직원에 대한 불법행위 손해배상청구권의 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": true,
+    "claim_date": "2002-12-07",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_known",
+    "holding_note": "1999. 11. 4. 실사결과 발표 및 다음날 언론보도만으로는 분식회계에 누가 관여했는지 알았다고 보기 어렵고, 소 제기일 2002. 12. 7.부터 역산한 1999. 12. 7. 이전에 원고가 피고 1, 4의 분식회계 가담을 알았다는 자료가 없다며 시효항변을 배척한 원심 유지.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적·구체적으로 인식한 때이며, 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려하여 합리적으로 인정한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상법 제401조 이사의 제3자 책임의 소멸시효기간",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2002-12-07",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "상법 제401조 책임에는 민법 제766조 제1항이 적용되지 않고 10년 시효가 적용된다며 피고 2, 3, 5의 단기시효 주장 배척.",
+    "legal_rules": [
+     "상법 제401조에 의한 이사의 제3자에 대한 손해배상채무의 소멸시효기간은 10년이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "분식회계와 대출 사이 인과관계, 대출채권 양도와 손해배상채권의 수반 여부, 손해액 산정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "인과관계 인정, 대출채권 양도로 손해배상채권이 수반 양도되지 않음, 손해는 양도대가로 회수되지 않은 대출금채권액으로 확정.",
+    "legal_rules": [
+     "회사의 대출금채무와 임직원의 분식회계로 인한 손해배상채무는 부진정연대 관계이나, 대출금채권 양도만으로 손해배상채권이 수반 양도되지 않는다."
+    ]
+   }
+  ],
+  "quote": "원고로서는 그와 같은 사실만으로는 위 분식회계에 구체적으로 누가 관여한 것인지, 즉 이 사건 불법행위자가 누구인지까지 알았다고 보기 어렵고, 달리 … 1999. 12. 7. 이전에 피고 1, 피고 4가 … 분식회계에 가담한 사실을 원고가 알았다고 볼 자료가 없다."
+ },
+ {
+  "case": "2006다82601",
+  "date": "2008-02-14",
+  "file": "대법원_2008-02-14_2006다82601.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상법 제401조 이사의 제3자 책임에 민법 제766조 제1항 및 외부감사법상 단기시효가 적용되는지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "상법 제401조 책임은 10년 시효이고 민법 제766조 제1항이나 주식회사의 외부감사에 관한 법률 제17조 제7항의 단기시효가 적용되지 않는다는 원심 판단 정당. 다만 다른 쟁점(감사의 중과실, 차환사채 손해)으로 원심 파기.",
+    "legal_rules": [
+     "상법 제401조에 기한 이사의 제3자에 대한 손해배상책임의 시효기간은 10년이며 민법 제766조 제1항 및 외부감사법 제17조 제7항의 단기시효는 적용되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "명의만 빌려준 감사 및 결산업무를 수행한 감사의 중과실 판단",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고 1이 실제 감사 직무를 수행했는지, 분식결산 발견이 용이했는지 심리 없이 중과실을 인정한 원심 파기.",
+    "legal_rules": [
+     "감사가 결산업무를 수행했으나 조직적·교묘한 분식결산을 발견하지 못한 것만으로는 중대한 과실이 아니다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "차환사채 지급보증으로 인한 손해 발생 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "구 회사채 상환용 차환사채 지급보증은 그 범위에서 새 손해가 아니므로 심리미진으로 파기.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "제3자가 상법 제401조에 기한 이사의 제3자에 대한 손해배상책임만을 묻는 손해배상청구 소송에 있어서 주식회사의 외부감사에 관한 법률 제17조 제7항이 정하는 단기소멸시효는 적용될 여지가 없다."
+ },
+ {
+  "case": "2005다60369",
+  "date": "2008-02-28",
+  "file": "대법원_2008-02-28_2005다60369.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상법 제401조 이사의 제3자 책임의 소멸시효기간(10년) 및 외부감사법 단기시효 적용 여부",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "상법 제401조 책임에는 민법 제766조 제1항 및 외부감사법 제17조 제7항의 단기시효가 적용되지 않고 10년 시효가 적용된다는 원심 판단 정당.",
+    "legal_rules": [
+     "상법 제401조에 정한 이사의 제3자에 대한 손해배상청구권의 소멸시효기간은 10년이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "허위 선하증권 발행으로 인한 손해배상청구권(피고 9, 10)의 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "2000-09-20",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원고 직원이 검찰 조사를 받을 무렵인 2000. 9. 20.경 비로소 원고가 손해 및 가해자를 현실적·구체적으로 인식했다는 원심 사실인정을 정당하다고 하여 피고 9, 10의 상고 기각(시효 미완성 결론 유지). 제소일은 판결문에 기재 없음.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "분식회계와 지급보증 사이의 인과관계, 차환사채 손해, 문서제출명령 불응 효과, 직권 과실상계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "차환사채 지급보증 부분 심리미진으로 피고 2~5 패소 부분 파기환송, 나머지 상고 기각.",
+    "legal_rules": [
+     "구 회사채 상환을 위한 신 회사채에 다시 지급보증한 경우 그 범위에서는 새로운 손해가 발생하였다고 할 수 없다.",
+     "법원은 과실상계 항변이 없더라도 직권으로 피해자의 과실을 참작하여야 한다."
+    ]
+   }
+  ],
+  "quote": "상법 제401조에 기한 이사의 제3자에 대한 손해배상책임이 제3자를 보호하기 위하여 상법이 인정하는 특수한 책임이라는 점을 감안할 때 일반 불법행위책임의 단기소멸시효를 규정한 민법 제766조 제1항은 적용될 여지가 없고, 일반 채권으로서 민법 제162조 제1항에 따라 그 소멸시효기간은 10년이며"
+ },
+ {
+  "case": "2006다36905",
+  "date": "2008-02-28",
+  "file": "대법원_2008-02-28_2006다36905.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신협 대표자가 직원의 위법행위에 가담한 경우 변상지침상 단기시효(사고 및 행위자를 안 날)의 기산점",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 중앙회 검사(1996. 3. 4.)·은행감독원 검사(1997. 6.) 결과 통지로 사고가 발각되었다고 보고 변상지침 시행일 2000. 1. 10.부터 3년 경과로 변상책임이 소멸했다고 판단. 대법원은 이사장이 공동불법행위자인 이상 다른 임원 등이 안 때부터 진행한다며 심리미진으로 파기환송.",
+    "legal_rules": [
+     "법인 대표자가 행위자에 가담해 법인에 공동불법행위를 한 경우 대표자가 안 것만으로는 부족하고 법인의 이익을 정당하게 보전할 권한을 가진 다른 임원 등이 손해배상청구권을 행사할 수 있을 정도로 안 때 단기시효가 진행한다(민법 제766조 제1항과 같은 해석)."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "신협 감사의 분식결산 관련 중대한 과실 판단 방법",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "감사의 개인적 사정만으로 중과실을 부정한 원심 파기. 분식의 내용·정도·발견가능성 등을 심리해야 함.",
+    "legal_rules": [
+     "신협 감사의 중과실 여부는 분식회계의 내용, 분식의 정도와 방법, 노출 정도와 발견가능성, 감사업무의 실제 수행 여부 등을 심리하여 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2006다70929",
+  "date": "2008-03-27",
+  "file": "대법원_2008-03-27_2006다70929.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "안기부의 감금·폭행·감시 및 반소제기 5년 전 이전 출국금지로 인한 국가배상청구권의 5년 시효 완성",
+    "kind": "limitation",
+    "act_date": "1987-01-09",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": null,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "① 1987. 1. 9.부터 1987. 4. 1.까지 감금·가혹행위, ② 협박·세뇌, ③ 1998. 12.경까지 감시·관리, ④ 출국금지 중 반소제기일로부터 역산 5년 전 부분은 구 예산회계법 제96조의 5년 시효 완성. 각 행위는 별개의 불법행위로 시효도 각각 진행. 피고 1은 석방 후 비교적 자유롭게 활동했으므로 권리남용 주장 배척. 반소제기일은 판결문에 기재 없음.",
+    "legal_rules": [
+     "소멸시효기간에 관한 주장은 법률상 주장으로 변론주의가 적용되지 않으므로 국가가 10년 시효를 주장해도 법원은 구 예산회계법의 5년 시효를 적용할 수 있다.",
+     "목적·시점·태양·피해법익이 다른 일련의 행위는 각기 별개의 불법행위로서 손해배상청구권의 소멸시효도 각기 진행한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "반소제기 5년 이내 출국금지(1997. 7. 1.~2001. 11. 30. 중 일부)로 인한 손해배상청구권",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": null,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "출국금지 중 반소제기 시점부터 역산하여 5년 이후에 속하는 부분은 시효 미완성이라는 원심 유지.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "간첩조작 은폐 공동불법행위의 내부 부담비율 및 공무원에 대한 구상권 범위",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고 1 부담 10%, 장세동에 대한 구상 2/9 한도, 다른 공무원 구상 불허, 사해행위취소 배척, 부대상고 각하.",
+    "legal_rules": [
+     "국가배상법 제2조 제2항의 구상권은 손해의 공평한 분담 견지에서 신의칙상 상당한 한도 내에서만 행사할 수 있다."
+    ]
+   }
+  ],
+  "quote": "어떤 권리의 소멸시효기간이 얼마나 되는지에 관한 주장은 단순한 법률상의 주장에 불과하므로 변론주의의 적용대상이 되지 않고 법원이 직권으로 판단할 수 있다."
+ },
+ {
+  "case": "2006다35865",
+  "date": "2008-04-17",
+  "file": "대법원_2008-04-17_2006다35865.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "위법한 건축행위로 인한 일조방해 손해배상청구권의 단기시효 기산점(전원합의체)",
+    "kind": "limitation",
+    "act_date": "1995-11-20",
+    "know_date": "1995-11-20",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "가해 아파트가 1995. 11. 20. 사용승인을 받았고 철거의무를 부과할 정도의 위법성은 아니므로, 원고들은 그 무렵 일조방해로 인한 재산상·정신적 손해를 모두 알았고 그로부터 3년 경과로 시효완성이라는 원심 유지(다수의견). 반대의견은 정신적 손해의 위자료청구권은 가해 건물 존속 중 날마다 개별 진행한다고 봄.",
+    "legal_rules": [
+     "위법한 건축행위로 건물이 준공되거나 외부골조공사가 완료되면 피해 토지 소유자는 그때 현재·장래의 재산상·정신적 손해를 예견할 수 있으므로 일조방해 손해배상청구권의 단기시효는 원칙적으로 그때부터 진행한다.",
+     "건물 소유자 등이 철거의무를 부담하는 예외적 경우에는 철거의무 불이행이 날마다 새로운 불법행위가 되어 각 손해를 안 때부터 각별로 시효가 진행한다."
+    ]
+   }
+  ],
+  "quote": "위법한 건축행위에 의하여 건물 등이 준공되거나 외부골조공사가 완료되면 그 건축행위에 따른 일영의 증가는 더 이상 발생하지 않게 되고 해당 토지의 소유자는 그 시점에 이러한 일조방해행위로 인하여 현재 또는 장래에 발생 가능한 재산상 손해나 정신적 손해 등을 예견할 수 있다고 할 것이므로, 이러한 손해배상청구권에 관한 민법 제766조 제1항 소정의 소멸시효는 원칙적으로 그 때부터 진행한다."
+ },
+ {
+  "case": "2006다30440",
+  "date": "2008-04-24",
+  "file": "대법원_2008-04-24_2006다30440.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "위법한 긴급체포로 인한 국가배상청구권의 단기시효 기산점(관련 형사판결 확정 시)",
+    "kind": "limitation",
+    "act_date": "1999-12-11",
+    "know_date": null,
+    "know_unknown": true,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "not_known",
+    "holding_note": "원심은 불법구금이 구속영장 집행 시(1999. 12. 11.) 종료되고 형사 제1심이 긴급체포 위법을 판단한 2000. 5. 23.에는 알았다며 시효완성으로 판단. 대법원은 긴급체포 적법성은 법적 평가가 불확실하고 형사재판에서 계속 다투어졌으므로 관련 형사판결 확정 시 비로소 알았다고 보아 파기환송(확정일 미기재). act_date는 불법상태 종료일.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적·구체적으로 인식한 때로서 개별 사건의 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려해 합리적으로 인정한다.",
+     "긴급체포의 적법성이 법적 평가의 귀추가 불확실하고 형사재판에서 다투어진 경우 관련 형사판결 확정 시에 손해를 현실적·구체적으로 인식하였다고 볼 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "자백강요·증거조작·위법 공소제기 주장",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증거 부족으로 배척한 원심 유지.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "긴급체포의 적법 여부는 주로 긴급체포의 요건 충족 여부와 관련된 것으로서 일반인을 기준으로 볼 때 불법행위 당시 그 법적 평가의 귀추가 불확실하다고 볼 여지가 있고, 실제로 관련 형사재판에서 긴급체포의 적법성이 다투어지고 있는 경우에는 관련 형사판결이 확정된 때에 비로소 그로 인한 손해 등을 현실적·구체적으로 인식하였다고 볼 수 있다."
+ },
+ {
+  "case": "2007다76221",
+  "date": "2008-04-24",
+  "file": "대법원_2008-04-24_2007다76221.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "농협 징계변상준칙상 3년 단기시효의 민사 손해배상청구 적용 및 '손해를 안 날'",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "2001-08-23",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "변상규정의 감축된 시효기간은 민사상 손해배상청구에도 적용되고, 원고 농협은 징계처분일인 2001. 8. 23.경 이미 손해 발생을 알았으므로 그때부터 3년 시효가 진행하여 완성되었다는 원심 유지. 제소일 미기재.",
+    "legal_rules": [
+     "손해를 안다는 것은 손해의 발생사실을 알면 되고 그 정도나 액수를 구체적으로 알아야 하는 것은 아니다.",
+     "농협이 직원 변상규정에서 단축된 시효를 정한 경우 직원에 대한 민법상 손해배상청구에도 그 규정이 적용된다."
+    ]
+   }
+  ],
+  "quote": "그 손해를 안다는 것은 손해의 발생사실을 알면 되는 것이고 그 손해의 정도나 액수를 구체적으로 알아야 하는 것은 아니다."
+ },
+ {
+  "case": "2004다33469",
+  "date": "2008-05-29",
+  "file": "대법원_2008-05-29_2004다33469.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "거창사건 희생자·유족의 국가배상청구권 단기시효 완성 및 국가의 시효항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": "1951-02-09",
+    "know_date": "1951-12-16",
+    "know_unknown": false,
+    "claim_date": "2001-02-17",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "1951. 2. 9.~11. 국군이 주민 수백 명을 사살한 거창사건에 대해, 원고들은 적어도 중앙고등군법회의 유죄판결 선고 시(1951. 12. 16.) 손해와 가해자를 알았고 그로부터 3년 경과로 단기시효 완성. 국가가 권리행사를 곤란하게 하거나 시효 불원용 태도를 보인 특별한 사정이 없어 시효항변이 권리남용이 아니라는 원심 유지. 소 제기일 2001. 2. 17.",
+    "legal_rules": [
+     "국가배상법 제2조 제1항 배상책임에는 민법 제766조 제1항 단기시효가 적용되고, 가해자를 안다는 것은 가해 공무원과 국가의 공법상 근무관계 및 직무집행 관련성을 인식하는 것을 말한다.",
+     "국가의 소멸시효 주장이 권리남용이 되려면 일반 채무자와 같은 특별한 사정이 필요하며 그 적용에 신중해야 한다.",
+     "국회에서 보상 법률안이 의결되었으나 확정되지 않은 사정만으로 국가가 시효 이익을 포기하거나 불원용 태도를 보였다고 할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "1960년대 초~1970년대 말 유족들에 대한 국가의 불법행위로 인한 유족 고유 위자료청구권의 5년 시효",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2001-02-17",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "1960년대 초부터 1970년대 말까지의 불법행위(위령비 훼손, 임용 배제, 감시 등)에 대한 배상청구권은 구 예산회계법 제96조의 5년 시효가 완성되었고, 소 제기일 2001. 2. 17.부터 역산 5년 내 가해행위나 법률상 장애사유도 없다는 원심 유지.",
+    "legal_rules": [
+     "국가배상법 제2조 제1항에 따른 배상청구권은 구 예산회계법 제96조에 따라 5년간 행사하지 않으면 시효로 소멸한다.",
+     "'권리를 행사할 수 없는' 경우는 법률상 장애사유를 말하고, 권리의 존재나 행사 가능성을 알지 못한 사실상 장애는 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "입법부작위 불법행위 및 법률안 의결에 따른 신뢰이익 침해 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "구체적 입법의무가 없어 입법부작위 불법행위가 성립하지 않고, 법률로 확정되지 않은 법률안 의결만으로 보호할 신뢰이익이 형성되지 않는다.",
+    "legal_rules": [
+     "국회의 입법행위는 헌법 문언에 명백히 위배되는 특수한 경우가 아니면 국가배상법상 위법행위가 아니다."
+    ]
+   }
+  ],
+  "quote": "국가에게 국민을 보호할 의무가 있다는 사유만으로 국가가 소멸시효의 완성을 주장하는 것 자체가 신의성실의 원칙에 반하여 권리남용에 해당한다고 할 수는 없으므로, 국가의 소멸시효 완성 주장이 신의칙에 반하고 권리남용에 해당한다고 하려면 앞서 본 바와 같은 특별한 사정이 인정되어야 한다."
+ },
+ {
+  "case": "2007다36445",
+  "date": "2008-06-12",
+  "file": "대법원_2008-06-12_2007다36445.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무권리자의 위법한 보존등기 후 제3자의 등기부 시효취득으로 소유권을 상실한 경우 장기시효 기산점",
+    "kind": "limitation",
+    "act_date": "2004-02-27",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "1970. 11. 26. 위법한 보존등기가 되었으나, 소유권 상실 손해는 제3자에 대한 말소청구 소송이 패소 확정된 2004. 2. 27. 현실화되었으므로 그날이 시효 기산점이라는 원심 결론 유지. 등기부 취득시효 완성 시에 손해가 현실화된 것이 아니다.",
+    "legal_rules": [
+     "가해행위와 현실적 손해 사이에 시간적 간격이 있는 경우 '불법행위를 한 날'은 손해의 결과발생이 현실화된 때이다.",
+     "무권리자 등기 후 제3자가 등기부 시효취득을 주장하는 경우 소유권 상실 손해는 소유자의 등기말소 청구 소송이 패소 확정된 때 현실화된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상당인과관계, 통상공동소송의 모순 결론, 확정 민사판결의 증명력, 고의 불법행위자의 과실상계 주장",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상당인과관계 인정, 손해액은 패소 확정 시 시가 기준, 피해자 부주의를 이용한 고의 불법행위자의 과실상계 주장 불허.",
+    "legal_rules": [
+     "피해자의 부주의를 이용하여 고의로 불법행위를 저지른 자는 특별한 사정이 없는 한 그 부주의를 이유로 과실상계를 주장할 수 없다."
+    ]
+   }
+  ],
+  "quote": "소유자가 제3자를 상대로 제기한 등기말소 청구 소송이 패소 확정될 때에 그 손해의 결과발생이 현실화된다고 볼 것이며, 그 등기말소 청구 소송에서 제3자의 등기부 시효취득이 인정된 결과 소유자가 패소하였다고 하더라도 그 등기부 취득시효 완성 당시에 이미 손해가 현실화되었다고 볼 것은 아니다."
+ },
+ {
+  "case": "2008다21518",
+  "date": "2008-07-10",
+  "file": "대법원_2008-07-10_2008다21518.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수핵탈출증 재발로 인한 후유장해 손해의 단기시효 기산점과 증명책임",
+    "kind": "limitation",
+    "act_date": "2002-04-22",
+    "know_date": null,
+    "know_unknown": true,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_known",
+    "holding_note": "원심은 2차 수술일 2002. 5. 20.경 손해를 알 수 있었다며 시효완성으로 보았으나, 대법원은 같은 부위 재발 사정만으로 그 당시 재발과 손해를 현실적·구체적으로 인식했다고 단정할 수 없고 증명책임은 시효이익 주장자에게 있다며 파기환송. 제소일 미기재.",
+    "legal_rules": [
+     "'손해를 안 날'은 손해를 현실적·구체적으로 인식한 때이고 손해발생의 추정이나 의문만으로는 부족하며, 예견할 수 없던 새 손해·확대 손해는 그 사유가 판명된 때부터 시효가 진행한다.",
+     "손해를 안 시기는 시효의 이익을 주장하는 자가 증명할 책임이 있다."
+    ]
+   }
+  ],
+  "quote": "‘손해를 안 날’이라 함은 피해자나 그 법정대리인이 손해를 현실적이고도 구체적으로 인식하는 것을 뜻하고 손해발생의 추정이나 의문만으로는 충분하지 않으며 … 손해를 안 시기는 시효의 이익을 주장하는 자에게 이를 입증할 책임이 있다."
+ },
+ {
+  "case": "2005다51471",
+  "date": "2008-12-11",
+  "file": "대법원_2008-12-11_2005다51471.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이사·감사의 회사에 대한 임무해태 손해배상책임(상법 제399조, 제414조)에 민법 제766조 제1항 단기시효가 적용되는지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "이사·감사의 회사에 대한 임무해태 책임은 위임관계로 인한 채무불이행책임이므로 민법 제766조 제1항이 적용되지 않는다며 피고들의 단기시효 주장을 배척한 원심 유지.",
+    "legal_rules": [
+     "상법 제399조 제1항, 제414조 제1항의 이사·감사의 회사에 대한 임무해태 손해배상책임은 위임관계로 인한 채무불이행책임이므로 민법 제766조 제1항의 단기소멸시효가 적용되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "청구 병합 형태와 항소심 심판범위, 책임해제·면제, 이사의 감시의무, 대환, 손해배상액 제한",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고와 피고들의 상고를 모두 기각.",
+    "legal_rules": [
+     "단순병합으로 구할 청구를 선택적·예비적으로 병합하는 것은 부적법하고, 하나만 인용된 판결에 피고만 항소하면 항소심 심판범위는 불복한 청구에 한정된다.",
+     "총주주의 동의에 의한 책임 면제는 묵시적으로도 가능하나 양수인이 책임을 더 묻지 않기로 하는 의사표시로 볼 사정이 있어야 한다."
+    ]
+   }
+  ],
+  "quote": "상법 제399조 제1항, 제414조 제1항에서 규정하고 있는 주식회사의 이사 또는 감사의 회사에 대한 임무해태로 인한 손해배상책임은 위임관계로 인한 채무불이행책임이므로 민법 제766조 제1항의 단기소멸시효가 적용되지 않는다."
+ },
+ {
+  "case": "2007다65245",
+  "date": "2009-01-30",
+  "file": "대법원_2009-01-30_2007다65245.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "실용신안권 침해로 인한 손해배상청구권의 단기시효 기산점(침해자 실용신안 등록무효 판결 확정 시)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "2005-01-28",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원고가 경고장 발송·가처분신청을 했더라도 피고들이 자신의 등록 실용신안권에 기한 실시라고 다투어 가처분이 기각되었고, 피고 1의 실용신안등록 무효 특허법원 판결이 확정된 2005. 1. 28.에야 손해배상청구 가능성을 알았다고 보아 시효항변을 배척한 원심 유지.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적·구체적으로 인식한 때로서, 개별 사건의 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려해 합리적으로 인정한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "등록고안 침해 및 과실 추정 번복 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "자신의 실용신안권에 기해 제작했다고 믿은 것만으로는 과실 추정이 번복되지 않는다.",
+    "legal_rules": [
+     "타인의 등록고안을 허락 없이 실시한 자가 과실 추정을 벗어나려면 권리 존재를 몰랐거나 권리범위에 속하지 않는다고 믿은 점을 정당화할 사정을 증명해야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2009다2545",
+  "date": "2009-05-14",
+  "file": "대법원_2009-05-14_2009다2545.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "직장 내 부당처우로 인한 손해배상청구권의 단기시효 기산점(요양승인처분 취소소송 패소 확정 시)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "2003-08-01",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원고는 피고 회사가 제기한 요양승인처분 취소소송이 피고 회사 패소로 확정된 2003. 8.경(일자 추정)에야 불법행위 요건사실을 현실적·구체적으로 인식하여 손해배상청구가 사실상 가능하게 되었다는 원심 판단을 수긍하여 피고 회사 상고 기각. 부당처우는 1999. 8.경.",
+    "legal_rules": [
+     "'손해를 안 날'은 불법행위 요건사실을 현실적·구체적으로 인식한 때이고 손해의 액수나 정도까지 알 필요는 없으나, 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려해 합리적으로 인정한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "대표이사의 과실에 의한 불법행위 방조책임",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대표이사가 담당 임원에게 적절한 조치를 지시한 이상 그 이상의 구체적 주의의무를 인정하기 어렵다며 피고 2 패소 부분 파기환송.",
+    "legal_rules": [
+     "민법 제760조 제3항의 방조에는 부작위 및 과실에 의한 방조도 포함되나 방조행위와 불법행위 사이에 상당인과관계가 있어야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2008다88832",
+  "date": "2009-10-15",
+  "file": "대법원_2009-10-15_2008다88832.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "협박에 의한 금원 갈취 피해자의 손해배상채권 단기시효 기산점(수사기관 진술 시)",
+    "kind": "limitation",
+    "act_date": "2001-07-17",
+    "know_date": "2003-11-19",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "2001. 7. 17.부터 2002. 10. 14.까지 6억 원을 갈취당한 피해자는 수사기관에 갈취 사실을 밝힌 2003. 11. 19.에는 손해 및 가해자를 알았고, 그로부터 3년이 지난 후 소가 제기되어 시효소멸(형사판결 확정 시부터 진행한다는 주장 배척). 시효항변이 권리남용이라고 볼 사정도 없음. 제소일 미기재(채권양도 2007. 8. 28.).",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적·구체적으로 인식한 때로서 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려해 합리적으로 인정한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "채권양도통지에 포함된 강박에 의한 증여 취소 의사표시의 효력과 취소권 제척기간",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "종전 채권양도통지에 취소 의사표시가 묵시적으로 포함되나 그 양도가 소송신탁으로 무효이므로 취소 의사표시만 유효할 수 없어 부당이득반환 청구도 배척한 원심 결론 유지.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2009다79897",
+  "date": "2010-02-11",
+  "file": "대법원_2010-02-11_2009다79897.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "미성년 피해자의 성폭력 피해에서 법정대리인이 알지 못한 경우 단기시효의 진행",
+    "kind": "limitation",
+    "act_date": "2000-07-25",
+    "know_date": null,
+    "know_unknown": true,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": true,
+    "majority_date": "2005-04-25",
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_known",
+    "holding_note": "2000. 7. 25. 청소년수련원 숙소에서 만 15세 원고가 간음당한 사건에서, 법정대리인이 피해사실과 가해자를 알았다는 증거가 없으므로 원고가 성년이 된 2005. 4. 25.경까지 단기시효가 진행하지 않았다는 원심 판단을 수긍. 제소일 미기재.",
+    "legal_rules": [
+     "불법행위 피해자가 행위능력이 제한된 미성년자인 경우 특별한 사정이 없는 한 법정대리인이 손해 및 가해자를 알아야 민법 제766조 제1항의 소멸시효가 진행한다."
+    ]
+   }
+  ],
+  "quote": "불법행위의 피해자가 미성년자로 행위능력이 제한된 자인 경우에는 다른 특별한 사정이 없는 한 그 법정대리인이 손해 및 가해자를 알아야 민법 제766조 제1항의 소멸시효가 진행한다고 할 것이다."
+ },
+ {
+  "case": "2009다86147",
+  "date": "2010-03-11",
+  "file": "대법원_2010-03-11_2009다86147.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "군 가혹행위로 인한 자살 사건에서 부실 수사를 이유로 국가의 시효항변을 권리남용으로 볼 수 있는지",
+    "kind": "limitation",
+    "act_date": "1988-01-10",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "1988. 1. 10. 선임병 구타 후 자살한 사건에서 원심은 군 수사대가 자살 동기를 애인 변심으로 단정·통보해 권리행사를 곤란하게 했다며 시효항변을 권리남용으로 배척. 대법원은 부실수사나 수사방향 의혹 정도로는 은폐·방해로 볼 수 없다며 파기환송(시효완성 방향). 기간 계산의 구체적 판단은 판결문에 없음.",
+    "legal_rules": [
+     "국가의 소멸시효 완성 주장이 권리남용이 되려면 일반 채무자와 같은 특별한 사정이 인정되어야 하고 그 적용에 신중해야 한다.",
+     "군 수사기관의 부실수사나 수사방향에 대한 의혹만으로는 채무자가 권리행사를 불가능·현저히 곤란하게 하거나 불필요하다고 믿게 한 것으로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2009다99105",
+  "date": "2010-04-29",
+  "file": "대법원_2010-04-29_2009다99105.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보험자의 치료비 직접 지급이 손해배상채무 전체의 승인으로 시효를 중단하는지",
+    "kind": "limitation",
+    "act_date": "2002-08-26",
+    "know_date": "2002-09-04",
+    "know_unknown": false,
+    "claim_date": "2003-01-25",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "interrupted",
+    "holding_note": "2002. 8. 26. 사고, 2002. 9. 4. 추간판탈출증 진단 시 손해를 알았다는 기산점 판단은 수긍. 그러나 피고 보험자가 시효 완성 전 2003. 1. 25., 2003. 2. 28., 2005. 9. 23., 2005. 9. 26. 치료비를 의료기관에 직접 지급한 것은 손해배상채무 전체의 승인이므로 일실수입·위자료에도 시효중단 효력이 미친다며 원심 파기환송.",
+    "legal_rules": [
+     "시효중단 사유로서의 승인은 형식을 요하지 않고 묵시적으로도 할 수 있다.",
+     "가해자의 보험자가 자배법에 따라 치료비를 의료기관에 직접 지급한 경우 특별한 사정이 없는 한 손해배상채무 전체를 승인한 것으로 보아야 하고 적극적 손해에 한정되지 않는다.",
+     "후유증 등으로 예견할 수 없던 새 손해·확대 손해는 그 사유가 판명된 때부터 시효가 진행한다."
+    ]
+   }
+  ],
+  "quote": "불법행위에 따른 손해배상청구권의 소멸시효 완성 전에 가해자의 보험자가 피해자의 치료비를 … 의료기관에 직접 지급한 경우, 특별한 사정이 없는 한 보험자가 피해자에 대한 손해배상책임이 있음을 전제로 그 손해배상채무 전체를 승인한 것으로 봄이 상당하고, 치료비와 같은 적극적인 손해에 한정하여 채무를 승인한 것으로 볼 수는 없다."
+ },
+ {
+  "case": "2010다7577",
+  "date": "2010-05-27",
+  "file": "대법원_2010-05-27_2010다7577.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공범 가담자가 혐의를 부인하고 형사 1심 무죄 후 항소심 유죄가 된 경우 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": "2002-09-01",
+    "know_date": "2006-07-26",
+    "know_unknown": false,
+    "claim_date": "2008-07-07",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "배임 공모가담(2002년 9월~2003년 2월, act_date는 시작월 1일로 추정)에 대해 피고가 혐의를 극력 부인하고 형사 1심(2005. 7. 15.)에서 무죄였으므로 원고는 빨라도 항소심 유죄판결 선고일 2006. 7. 26.에 가해자를 알았고, 그로부터 3년 내인 2008. 7. 7. 제소되어 시효 미완성. 원심은 기소일 2004. 4. 22.을 기산점으로 보되 2003. 4. 11.부터의 가압류로 시효중단을 인정했는데, 결론이 정당하다고 하여 상고 기각. 선행 일부청구 소송 계속은 잔부 청구의 기산점에 영향 없음.",
+    "legal_rules": [
+     "민법 제766조 제1항의 단기시효는 형사 소추와 무관한 민사 고유의 제도로서 그 기산점은 원칙적으로 관련 형사사건의 소추 여부 및 결과에 영향을 받지 않는다.",
+     "다만 가해자가 혐의를 극력 부인하고 형사 1심에서 무죄가 선고된 경우 피해자는 항소심 유죄판결 시에야 가해자를 현실적·구체적으로 인식하였다고 볼 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "신의칙에 의한 손해배상책임 제한 주장",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "책임 제한 주장을 배척한 원심 유지.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "민법 제766조 제1항에서 규정하는 불법행위의 단기소멸시효는 형사상의 소추와는 무관하게 설정한 민사관계에 고유한 제도이므로 그 시효의 기산점은 원칙적으로 관련 형사사건의 소추 여부 및 그 결과에 영향을 받지 아니한다."
+ },
+ {
+  "case": "2008다15865",
+  "date": "2010-09-09",
+  "file": "대법원_2010-09-09_2008다15865.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국공립대 교원 재임용거부 불법행위 손해배상청구에서 종전 대법원 견해가 법률상 장애인지 및 국가의 시효항변이 신의칙에 반하는지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "재임용거부처분을 다툴 수 없다는 종전 대법원 견해(2004. 4. 22. 전원합의체로 변경)는 손해배상청구의 법률상 장애사유가 아니므로 시효가 개정 교육공무원법 시행일 2005. 1. 27.부터 진행한다는 주장을 배척하고, 종전 견해의 존재를 이유로 국가의 시효 주장이 신의칙에 반한다는 주장도 배척한 원심 유지. 재임용거부일·제소일·적용 시효기간은 판결문에 기재 없음.",
+    "legal_rules": [
+     "'권리를 행사할 수 없는' 경우는 기간 미도래·조건 불성취 등 법률상 장애를 말하고, 권리의 존부나 행사 가능성을 알지 못한 것은 사실상 장애에 불과하다.",
+     "대법원의 종전 견해가 판례 변경되었더라도 그 종전 견해는 손해배상청구에 대한 법률상 장애사유가 아니다.",
+     "객관적 장애사유를 들어 시효 주장을 신의칙 위반으로 평가하는 것은 법률상/사실상 장애 구분을 무너뜨릴 위험이 있어 특히 신중해야 한다."
+    ]
+   }
+  ],
+  "quote": "‘권리를 행사할 수 없다’라고 함은 그 권리행사에 법률상의 장애사유, 예컨대 기간의 미도래나 조건불성취 등이 있는 경우를 말하는 것이고, 사실상 그 권리의 존부나 권리행사의 가능성을 알지 못하였거나 알지 못함에 과실이 없다고 하여도 이러한 사유는 법률상 장애사유에 해당한다고 할 수 없다."
+ },
+ {
+  "case": "2010다48561",
+  "date": "2010-10-14",
+  "file": "대법원_2010-10-14_2010다48561.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "편취 방조자에 대한 손해배상청구권의 단기시효 기산점(주범 형사판결 확정 시)",
+    "kind": "limitation",
+    "act_date": "2002-08-15",
+    "know_date": "2006-04-14",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "주범의 편취행위가 인정되지 않는 한 방조자인 피고에게 손해배상을 구하기 어려운 특수한 사정이 있으므로, 관련 형사판결이 확정된 2006. 4. 14. 비로소 손해 등을 현실적·구체적으로 인식하였다는 원심 판단을 수긍. 보증금 지급은 2002. 8. 15.~9. 5. 제소일 미기재.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적·구체적으로 인식한 때로 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려하여 합리적으로 인정한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고의 불법행위 방조자의 과실상계 주장 허용 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피해자 부주의를 이용한 사유가 없는 다른 불법행위자는 과실상계 주장 가능. 원고 과실 40% 유지.",
+    "legal_rules": [
+     "피해자의 부주의를 이용한 고의 불법행위자가 아닌 다른 불법행위자는 과실상계를 주장할 수 있고, 고의 불법행위라도 가해자가 이익을 최종 보유하는 결과가 아니면 책임 제한이 가능하다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010다71592",
+  "date": "2010-12-09",
+  "file": "대법원_2010-12-09_2010다71592.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경찰관 폭행 피해자가 무고죄로 기소되었다가 무죄 확정된 경우 국가배상청구권의 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": "2005-02-22",
+    "know_date": "2007-10-11",
+    "know_unknown": false,
+    "claim_date": "2008-03-12",
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원심은 폭행 다음날 2005. 2. 23. 손해를 알았다며 3년 경과 후 2008. 3. 12. 제소로 시효완성 판단. 대법원은 무고죄가 유죄가 되면 손해배상청구가 사실상 불가능하므로 무고죄 무죄판결이 확정된 때(상고기각 2007. 10. 11.)부터 시효가 진행한다며 파기환송.",
+    "legal_rules": [
+     "민법 제766조 제1항의 손해를 안다는 것은 손해 발생 사실뿐 아니라 가해행위가 불법행위로서 손해배상을 소구할 수 있다는 것까지 아는 것을 의미한다."
+    ]
+   }
+  ],
+  "quote": "민법 제766조 제1항에 정한 손해를 안다는 것은 단순히 손해 발생의 사실을 아는 것만으로는 부족하고 가해행위가 불법행위로서 이를 원인으로 하여 손해배상을 소구할 수 있다는 것까지 아는 것을 의미한다."
+ },
+ {
+  "case": "2010다52225",
+  "date": "2010-12-23",
+  "file": "대법원_2010-12-23_2010다52225.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공동불법행위자 중 1인의 손해배상채무가 시효로 소멸한 후 다른 공동불법행위자(의 보증인)가 배상한 경우 구상권 행사 가부",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들의 변제 당시 회생회사의 피해자(조합)에 대한 손해배상채무가 이미 시효로 소멸하였더라도, 부담 부분을 넘어 배상한 공동불법행위자 측은 그 다른 공동불법행위자에게 구상권을 행사할 수 있다는 원심 판단 정당. 시효 완성 자체의 날짜 판단은 없음. 원심은 하자보수비 공제 주장 판단유탈로 파기.",
+    "legal_rules": [
+     "공동불법행위자 중 1인의 손해배상채무가 시효로 소멸한 후 다른 공동불법행위자가 자기 부담 부분을 넘는 손해를 배상한 경우에도 시효 소멸한 공동불법행위자에게 구상권을 행사할 수 있다.",
+     "부진정연대채무자 중 1인의 보증인이 변제한 경우 다른 부진정연대채무자에게는 그 부담 부분에 한하여 구상권을 행사할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "건설공제조합 변제액 공제 주장에 대한 판단유탈 및 회생계획상 이자 면제 주장",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공제 주장에 대한 판단유탈로 피고 패소 부분 파기. 이자 면제 주장은 상고심의 새로운 주장으로 배척.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "공동불법행위자 중 1인의 손해배상채무가 시효로 소멸한 후에 다른 공동불법행위자 1인이 피해자에게 자기의 부담 부분을 넘는 손해를 배상하였을 경우에도, 그 공동불법행위자는 다른 공동불법행위자에게 구상권을 행사할 수 있다."
+ },
+ {
+  "case": "2010다67500",
+  "date": "2011-01-13",
+  "file": "대법원_2011-01-13_2010다67500.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보험자대위로 취득한 피보험자의 손해배상채권의 소멸시효기간과 기산점",
+    "kind": "limitation",
+    "act_date": "2004-11-19",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고 보험사가 공동불법행위자 간 구상권을 대위취득했다며 10년 시효를 적용해 항변을 배척. 대법원은 피보험자가 공동불법행위자가 아니므로 원고는 피보험자의 손해배상채권 자체를 취득하고, 피보험자가 손해 및 가해자를 안 때부터 민법 제766조 제1항의 3년 시효가 진행하므로 그 시점을 심리하라며 파기환송. 사고일 2004. 11. 19.",
+    "legal_rules": [
+     "상법 제682조의 보험자대위로 피보험자의 권리는 동일성을 잃지 않고 이전되므로 보험자가 취득한 채권의 시효기간과 기산점은 피보험자의 제3자에 대한 채권 자체를 기준으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "보험자대위에 의하여 피보험자 등의 제3자에 대한 권리는 동일성을 잃지 않고 그대로 보험자에게 이전되므로, 이 때 보험자가 취득하는 채권의 소멸시효 기간과 그 기산점 또한 피보험자 등이 제3자에 대하여 가지는 채권 자체를 기준으로 판단하여야 한다."
+ },
+ {
+  "case": "2010다13282",
+  "date": "2011-03-10",
+  "file": "대법원_2011-03-10_2010다13282.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "위장폐업에 의한 부당해고 위자료청구권의 단기시효 기산점(신설회사 설립 시점인지)",
+    "kind": "limitation",
+    "act_date": "2004-01-01",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2009-10-12",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "not_known",
+    "holding_note": "원심은 신설회사 설립일 2004. 1. 2.경 손해 및 가해자를 알았다며 3년 경과 후 2009. 10. 12. 추가된 위자료청구가 시효소멸했다고 판단. 대법원은 신설회사 설립만으로 위장폐업과 실질적 사주의 가해를 알았다고 단정할 수 없고, 2007. 3. 21. 고발, 피고의 부인, 2008. 2. 22. 유죄판결 확정 등을 고려해 인식 시점을 더 심리하라며 파기환송.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 손해발생의 추정이나 의문만으로는 부족하고 가해행위가 불법행위를 구성한다는 사실, 즉 위법한 가해행위·손해·인과관계까지 안 날을 뜻한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "위장폐업에 의한 부당해고의 불법행위 성립과 임금 상당 손해배상 및 위자료",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "임금청구권이 있다는 이유로 임금 상당 손해 발생을 부정한 원심 파기.",
+    "legal_rules": [
+     "위장폐업에 의한 부당해고는 불법행위를 구성하고, 근로자는 임금청구와 불법행위 손해배상청구를 선택적으로 행사할 수 있으며 위자료도 청구할 수 있다."
+    ]
+   }
+  ],
+  "quote": "민법 제766조 제1항에 규정한 ‘손해 및 가해자를 안 날’이란 피해자나 그 법정대리인이 손해 및 가해자를 현실적이고도 구체적으로 인식하는 것을 의미하는 것으로서 손해발생의 추정이나 의문만으로는 충분하지 않고, 손해의 발생사실뿐만 아니라 가해행위가 불법행위를 구성한다는 사실 … 까지 안 날을 뜻한다."
+ },
+ {
+  "case": "2007다83991",
+  "date": "2011-05-26",
+  "file": "대법원_2011-05-26_2007다83991.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보험가입약정 위반(채무불이행) 손해배상에서 과실상계 허용 여부 및 과실비율 20%",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "고의 채무불이행이라도 채권자 착오를 이용해 부당이득을 취한 경우가 아니므로 과실상계 허용, 원고 과실 20%로 본 원심 정당.",
+    "legal_rules": [
+     "고의에 의한 채무불이행으로서 채무자가 계약 체결 당시 채권자의 착오를 이용하거나 적극 편승하여 부당한 이익을 취득하는 경우 등에는 채권자의 과실에 터잡은 과실상계 주장을 허용하여서는 안 된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "크레인 공작물책임(민법 758조)에 기한 예비적 청구의 단기소멸시효 완성 여부",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": false,
+    "claim_date": "2007-02-01",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "원심은 태풍으로 크레인이 전파된 사고일에 원고가 손해 및 가해자를 알았다고 보고, 사고일로부터 3년이 넘은 2007. 2. 1. 제기된 공작물책임 예비적 청구는 단기시효 완성으로 판단했고 대법원은 이를 지지. 사고일의 구체적 날짜는 판결문에 기재되지 않아 act_date·know_date는 null(둘 다 사고일).",
+    "legal_rules": [
+     "민법 제766조 제1항의 '손해 및 가해자를 안 날'은 손해의 발생, 위법한 가해행위의 존재, 가해행위와 손해 사이의 상당인과관계 등 불법행위 요건사실을 현실적이고도 구체적으로 인식하였을 때를 의미한다.",
+     "민법 제758조 제1항 공작물책임에서는 손해의 발생, 공작물의 설치·보존상 하자의 존재, 하자와 손해 사이의 상당인과관계 등 공작물책임 요건사실을 현실적·구체적으로 인식한 때를 의미한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "보험가입약정의 해석('재산가액'은 객관적 시가) 및 손해액(보험금 차액)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "약정은 재산가액 상당액 이상 손해보험 가입의무이고 재산가액은 객관적 시가, 손해는 보험금 차액 상당이라는 원심 판단 정당.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "민법 제758조 제1항에서 정하는 공작물의 설치·보존상 하자로 인한 손해배상청구에서 ‘손해 및 가해자를 안 날’이라고 함은 손해의 발생, 공작물의 설치·보존상 하자의 존재, 그 하자와 손해의 발생 사이에 상당인과관계가 있다는 사실 등 공작물책임의 요건사실에 대하여 현실적이고도 구체적으로 인식하였을 때를 의미한다."
+ },
+ {
+  "case": "2009다72599",
+  "date": "2011-06-30",
+  "file": "대법원_2011-06-30_2009다72599.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "울산 국민보도연맹 학살 유족의 국가배상청구에 대한 국가의 소멸시효 항변이 신의칙 위반인지",
+    "kind": "limitation",
+    "act_date": "1950-08-05",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2008-06-17",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "1950. 8. 5.경부터 8. 26.경까지 집단 총살(act_date는 시작일 '경'). 과거사정리위원회 진실규명결정일 2007. 11. 27.까지는 객관적으로 권리를 행사할 수 없는 장애사유가 있었고, 처형자 명부를 3급 비밀로 지정해 진상을 은폐한 국가의 시효 항변은 신의칙 위반. 시효항변을 받아들여 청구를 기각한 원심을 파기환송.",
+    "legal_rules": [
+     "채무자가 시효완성 전에 채권자의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 하였거나, 그러한 조치가 불필요하다고 믿게 하는 행동을 하였거나, 객관적으로 채권자가 권리를 행사할 수 없는 장애사유가 있었거나, 시효완성 후 시효를 원용하지 아니할 것 같은 태도를 보였거나, 채권자보호의 필요성이 크고 같은 조건의 다른 채권자가 변제를 수령하는 등 특별한 사정이 있으면 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "전시 중 국가기관이 조직적으로 자행한 기본권 침해에 대해 과거사정리위원회의 진실규명결정이 있었던 때까지는 객관적으로 유족들이 권리를 행사할 수 없었다고 보아야 한다."
+    ]
+   }
+  ],
+  "quote": "과거사정리위원회의 진실규명결정이 있었던 2007. 11. 27.까지는 객관적으로 유족들이 권리를 행사할 수 없었다고 보아야 하고 … 처형자 명부 등을 3급 비밀로 지정함으로써 진상을 은폐한 국가가 이제 와서 뒤늦게 … 소멸시효 완성을 주장하여 채무이행을 거절하는 것은 현저히 부당하여 신의성실 원칙에 반하는 것으로서 허용될 수 없다."
+ },
+ {
+  "case": "2009다66969",
+  "date": "2011-09-08",
+  "file": "대법원_2011-09-08_2009다66969.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "문경학살 사건을 직접 원인으로 한 손해배상청구에 대한 국가의 소멸시효 항변이 신의칙 위반인지",
+    "kind": "limitation",
+    "act_date": "1949-12-24",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2008-07-10",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "원심은 사건 발생 후 5년이 지난 1954. 12. 24.경 장기시효 완성, 헌법소원 청구일 2000. 3. 18.부터 3년 경과로 단기시효도 완성되었다고 보고 권리남용 주장을 배척. 대법원은 과거사정리위원회 진실규명결정일 2007. 6. 26.까지 객관적 장애사유가 있었고 진상을 은폐·조작한 국가의 시효항변은 신의칙 위반이라며 이 부분을 파기환송.",
+    "legal_rules": [
+     "채무자가 시효완성 전에 채권자의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 하였거나, 그러한 조치가 불필요하다고 믿게 하는 행동을 하였거나, 객관적으로 채권자가 권리를 행사할 수 없는 장애사유가 있었거나, 시효완성 후 시효를 원용하지 아니할 것 같은 태도를 보였거나, 채권자보호의 필요성이 크고 같은 조건의 다른 채권자가 변제를 수령하는 등 특별한 사정이 있으면 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "유족들의 탄원·국회청원·헌법소원 등 진상규명 노력만으로 진실이 밝혀지지 않은 상태에서는 손해배상청구권을 행사할 수 없는 장애사유가 해소되었다고 볼 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "문경학살 이후 진상 왜곡·은폐, 유족 체포 등 새로운 불법행위를 원인으로 한 손해배상청구",
+    "kind": "limitation",
+    "act_date": "1960-01-01",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2008-07-10",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "은폐·체포 행위는 사건 직후나 1960년 무렵(act_date는 '추정')에 이루어져 그로 인한 손해배상청구권은 시효로 소멸했고, 그 후의 계속적 불법행위는 인정되지 않는다는 원심 판단을 정당하다고 하여 이 부분 상고기각.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "진실을 은폐하고 진상규명을 위한 노력조차 게을리 한 국가가 이제 와서 뒤늦게 문경학살 사건의 유족들이 위 과거사정리위원회의 진실규명결정에 따라 진실을 알게 된 다음 제기한 손해배상청구의 소에 대하여 미리 소를 제기하지 못한 것을 탓하는 취지로 소멸시효완성의 항변을 하여 채무이행을 거절하는 것은 현저히 부당하여 신의칙에 반하는 것으로서 허용될 수 없다."
+ },
+ {
+  "case": "2008다16776",
+  "date": "2011-09-29",
+  "file": "대법원_2011-09-29_2008다16776.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "혈액제제(훽나인)와 혈우병 환자 HIV 감염 사이 인과관계 추정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "투여 전 감염 의심 증상 없음, 투여 후 감염 확인, 오염의 상당한 가능성이 증명되면 인과관계가 추정되고 원심의 인과관계 부정은 위법. 원고 1, 11, 21, 17, 28, 32에 대한 사실인정도 심리미진 등으로 파기.",
+    "legal_rules": [
+     "혈액제제 투여 전 감염 의심 증상이 없고 투여 후 감염이 확인되었으며 혈액제제가 바이러스에 오염되었을 상당한 가능성이 증명되면 결함 또는 과실과 감염 사이의 인과관계가 추정된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "HIV 감염·AIDS 발병 손해배상청구권의 장기소멸시효 기산점",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "파기환송하면서 부가 판단: AIDS 잠복기는 약 10년으로 길고 HIV 감염과 AIDS 발병은 구별되므로 AIDS 환자가 되었다는 손해는 실제 AIDS 환자가 되었을 때 현실적으로 발생하였다고 볼 여지가 있다며, 환송심이 이를 살펴 소멸시효 완성 여부를 심리하도록 지적.",
+    "legal_rules": [
+     "민법 제766조 제2항의 '불법행위를 한 날'은 가해행위가 있었던 날이 아니라 현실적으로 손해의 결과가 발생한 날을 의미한다.",
+     "감염의 잠복기가 길거나 병의 진행 단계를 예측하기 어려운 경우 감염 자체로 인한 손해 외에 증상 발현 또는 병의 진행으로 인한 손해는 그 시점에 현실적으로 발생한다고 볼 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "피고 주식회사 녹십자(1999년 설립)에 대한 청구",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "녹십자피디는 원고들의 감염 이후 설립되었으므로 그 제조 혈액제제로 감염되었다고 볼 수 없어 상고기각.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "감염의 잠복기가 길거나, 감염 당시에는 장차 병이 어느 단계까지 진행될 것인지 예측하기 어려운 경우 … 감염 자체로 인한 손해 외에 증상의 발현 또는 병의 진행으로 인한 손해가 있을 수 있고, 그러한 손해는 증상이 발현되거나 병이 진행된 시점에 현실적으로 발생한다고 볼 수 있다."
+ },
+ {
+  "case": "2011다36091",
+  "date": "2011-10-13",
+  "file": "대법원_2011-10-13_2011다36091.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "구타·가혹행위로 자살한 군인 유족의 국가배상청구에 대한 국가의 소멸시효 항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": "1991-02-03",
+    "know_date": "2009-03-16",
+    "know_unknown": false,
+    "claim_date": "2009-12-10",
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "망인 사망일 1991. 2. 3.부터 5년이 훨씬 지난 2009. 12. 10. 소 제기. 함구명령·부실 조사로 유족은 군의문사진상규명위원회 2009. 3. 16. 진상규명결정으로 비로소 불법행위를 알았거나 알 수 있었으므로 그 전까지 객관적 장애가 있었고, 국가의 시효항변은 권리남용이라는 원심 판단을 지지.",
+    "legal_rules": [
+     "채무자가 시효완성 전에 채권자의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 하였거나, 그러한 조치가 불필요하다고 믿게 하는 행동을 하였거나, 객관적으로 채권자가 권리를 행사할 수 없는 장애사유가 있었거나, 시효완성 후 시효를 원용하지 아니할 것 같은 태도를 보였거나, 채권자보호의 필요성이 크고 같은 조건의 다른 채권자가 변제를 수령하는 등 특별한 사정이 있으면 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "군 내부 불법행위는 군이 정보를 공개하거나 스스로 밝혀내지 않는 한 민간인이 인식하기 원칙적으로 불가능에 가까우므로, 진상규명결정 전까지는 객관적 장애가 있었다고 볼 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "피고 책임비율 50% 제한의 당부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "책임제한 비율은 사실심 전권사항으로 현저히 불합리하지 않음.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "유족들은 위 자살사고가 … 불법행위로 인하여 발생한 것이라는 점을 군의문사진상규명위원회의 2009. 3. 16. 자 진상규명결정이 내려짐으로써 비로소 알았거나 알 수 있었다고 할 것이므로, 2009. 3. 16. 전까지의 기간 동안에는 유족들이 국가를 상대로 손해배상청구를 할 수 없는 객관적 장애가 있었다고 보아야 하고"
+ },
+ {
+  "case": "2011다54709",
+  "date": "2011-10-27",
+  "file": "대법원_2011-10-27_2011다54709.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "10·27법난 불법구금·고문 피해자의 국가배상청구권 소멸시효 완성 및 국가의 시효항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": "1980-11-26",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2009-06-05",
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "1980년 10~11월 불법구금·고문, 시효는 불법구금에서 벗어난 1980. 11. 26.부터 기산되어 5년이 훨씬 지난 2009. 6. 5. 소 제기로 완성. 정치적 상황은 사실상 장애에 불과하고, 국무총리 사과·국방부 과거사위 보고서·특별법 제정은 시효이익 포기가 아니며, 적어도 5공특위 국정조사결과보고서 채택일 1990. 7. 12.부터는 객관적 장애도 없어 시효항변이 권리남용이 아니라는 원심을 지지. 진실·화해위원회 사건이 아니라 국방부 과거사진상규명위원회 조사 사건이므로 past_history는 false로 둠.",
+    "legal_rules": [
+     "채무자가 시효완성 전에 채권자의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 하였거나, 그러한 조치가 불필요하다고 믿게 하는 행동을 하였거나, 객관적으로 채권자가 권리를 행사할 수 없는 장애사유가 있었거나, 시효완성 후 시효를 원용하지 아니할 것 같은 태도를 보였거나, 채권자보호의 필요성이 크고 같은 조건의 다른 채권자가 변제를 수령하는 등 특별한 사정이 있으면 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "국가에게 국민을 보호할 의무가 있다는 사유만으로 국가의 소멸시효 완성 주장 자체가 권리남용이 되지 않으며, 신의칙 적용은 법적 안정성을 고려하여 신중해야 한다.",
+     "민법 제166조 제1항의 '권리를 행사할 수 없는 때'는 법률상 장애를 말하고 사실상 장애는 이에 해당하지 않으며, 사실상 장애만을 들어 시효완성 주장이 신의칙에 반한다고 쉽사리 인정해서는 안 된다."
+    ]
+   }
+  ],
+  "quote": "국가에게 국민을 보호할 의무가 있다는 사유만으로 국가가 소멸시효의 완성을 주장하는 것 자체가 신의성실의 원칙에 반하여 권리남용에 해당한다고 할 수는 없으므로, 국가의 소멸시효 완성 주장이 신의칙에 반하고 권리남용에 해당한다고 하려면 앞서 본 바와 같은 특별한 사정이 인정되어야 하고"
+ },
+ {
+  "case": "2011다54686",
+  "date": "2011-11-10",
+  "file": "대법원_2011-11-10_2011다54686.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 상고: 2000. 2. 21.자 강간 위자료 외 나머지 청구 기각의 당부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대리권 흠결·판단누락·심리미진 등 위법 없음.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "강간 피해자가 무고·간통 무죄판결 확정 후 청구한 손해배상의 단기시효 기산점 및 지급명령 신청에 의한 시효중단",
+    "kind": "limitation",
+    "act_date": "2000-02-21",
+    "know_date": "2004-09-24",
+    "know_unknown": false,
+    "claim_date": "2007-09-21",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "interrupted",
+    "holding_note": "원고가 무고·간통으로 기소되어 있는 동안에는 강간으로 인한 손해배상청구가 사실상 불가능하므로 무죄판결 확정일 2004. 9. 24.부터 단기시효 진행. 2007. 9. 21. 지급명령 신청이 2007. 11. 13. 각하되었으나 6개월 내 2008. 3. 18. 소를 제기했으므로 민법 170조 2항에 따라 2007. 9. 21. 시효중단. 피고 시효항변 배척한 원심 지지.",
+    "legal_rules": [
+     "민법 제766조 제1항의 '손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적이고도 구체적으로 인식한 때를 의미하고, 그 시점은 여러 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려하여 합리적으로 인정하여야 한다.",
+     "민법 제170조 제1항의 '재판상의 청구'에는 지급명령 신청도 포함되고, 지급명령 신청이 각하되어도 6개월 내 다시 소를 제기하면 당초 지급명령 신청 시에 시효가 중단된다."
+    ]
+   }
+  ],
+  "quote": "민법 제170조 제1항에 규정하고 있는 ‘재판상의 청구’란 종국판결을 받기 위한 ‘소의 제기’에 한정되지 않고, 권리자가 이행의 소를 대신하여 재판기관의 공권적인 법률판단을 구하는 지급명령 신청도 포함된다고 보는 것이 타당하다."
+ },
+ {
+  "case": "2011다83189",
+  "date": "2012-03-29",
+  "file": "대법원_2012-03-29_2011다83189.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "다세대주택 취득 관련 사용자책임 손해배상청구의 단기시효 기산점('가해자를 안 날')",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": true,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_known",
+    "holding_note": "원고들이 각 다세대주택 소유권을 취득할 당시 이미 소외인이 가해자라는 사실을 알았다고 보기 어렵다며 피고들의 소멸시효 완성 주장을 배척한 원심을 지지. 판결문에 구체적 날짜는 기재되지 않음.",
+    "legal_rules": [
+     "민법 제766조 제1항의 '손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적이고도 구체적으로 인식한 때를 의미하고, 그 시점은 여러 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려하여 합리적으로 인정하여야 한다.",
+     "'가해자를 안다'는 것은 사실에 관한 인식의 문제이지 법률적 평가의 문제가 아니다.",
+     "사용자책임에서 피해자가 가해자를 안다는 것은 사용관계 인식 외에 일반인이 당해 불법행위가 사용자의 사무집행과 관련하여 행하여진 것이라고 판단하기에 족한 사실까지 인식하는 것을 말한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2009다33754",
+  "date": "2012-04-13",
+  "file": "대법원_2012-04-13_2009다33754.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "납북자 본인의 국가배상청구권(상속채권) 소멸시효가 납북상태 동안 진행하는지",
+    "kind": "limitation",
+    "act_date": "1977-10-12",
+    "know_date": "1977-10-12",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "군무원의 직무상 불법행위로 1977. 10. 12. 납북. 본인이 그날 손해·가해자를 알았더라도 납북상태에서는 권리행사가 객관적으로 불가능하므로 민법 166조 1항에 따라 시효가 진행하지 않는다(실종선고 확정 2005. 8. 23. 후 상속인 행사 가능). 불법행위일부터 시효가 진행한다고 보아 완성을 인정한 원심을 파기. 소 제기일은 판결문에 없음.",
+    "legal_rules": [
+     "국가배상청구권의 3년 단기시효도 민법 제166조 제1항이 적용되어 '손해 및 가해자를 안 날'에 더하여 '권리를 행사할 수 있는 때'가 도래해야 진행한다.",
+     "공무원의 직무상 불법행위로 납북된 경우 납북상태가 지속되는 동안은 소멸시효가 진행하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "납북자 가족(처·자녀) 고유 위자료 청구권의 단기시효 완성 및 권리남용 여부",
+    "kind": "limitation",
+    "act_date": "1977-10-12",
+    "know_date": "1977-10-13",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "처이자 자녀들의 법정대리인인 원고 1이 1977. 10. 13.경 손해 및 가해자를 알았으므로 다음날부터 3년이 지난 1980. 10. 14. 단기시효 완성. 시효완성 전 국가가 권리행사를 곤란하게 했다거나 객관적 장애가 있었다고 보기 어려워 시효항변은 권리남용이 아니라는 원심 결론 지지.",
+    "legal_rules": [
+     "국가배상법 제2조 제1항 본문 전단의 국가배상청구권에는 같은 법 제8조에 의하여 민법 제766조 제1항이 적용된다.",
+     "채무자가 시효완성 전에 채권자의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 하였거나, 그러한 조치가 불필요하다고 믿게 하는 행동을 하였거나, 객관적으로 채권자가 권리를 행사할 수 없는 장애사유가 있었거나, 시효완성 후 시효를 원용하지 아니할 것 같은 태도를 보였거나, 채권자보호의 필요성이 크고 같은 조건의 다른 채권자가 변제를 수령하는 등 특별한 사정이 있으면 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다."
+    ]
+   }
+  ],
+  "quote": "공무원의 직무수행 중 불법행위에 의하여 납북된 것을 원인으로 하는 국가배상청구권 행사의 경우 … 다른 특별한 사정이 없는 한 북한에 납북된 사람이 국가를 상대로 대한민국 법원에 소장을 제출하는 등으로 권리를 행사하는 것은 객관적으로도 불가능하므로, 납북상태가 지속되는 동안은 소멸시효가 진행하지 않는다"
+ },
+ {
+  "case": "2012다20475",
+  "date": "2012-07-12",
+  "file": "대법원_2012-07-12_2012다20475.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표이사가 회사에 대해 불법행위(무단 채무면제)를 하고 감사가 방조한 경우 회사의 손해배상청구권 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": "2006-12-22",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "대표이사가 2006. 12. 22. 이사회결의 없이 채무면제. 동석한 감사는 부작위에 의한 방조로 공동불법행위자이므로 감사가 안 때부터 시효가 진행한다고 볼 수 없고, 다른 각자 대표이사 등 회사의 이익을 정당하게 보전할 권한 있는 자가 안 때를 기산점으로 다시 판단하라며, 감사가 안 때부터 시효완성을 인정한 원심을 파기환송.",
+    "legal_rules": [
+     "법인의 '손해 및 가해자를 안 날'은 통상 대표자가 안 날이나, 대표자가 법인에 불법행위를 한 경우에는 법인의 이익을 정당하게 보전할 권한을 가진 다른 대표자·임원·직원 등이 손해배상청구권을 행사할 수 있을 정도로 안 때부터 단기시효가 진행하고, 공동불법행위를 한 임원 등은 배제하고 판단한다.",
+     "작위의무 있는 감사가 필요한 조치를 취하지 않은 부작위도 과실에 의한 방조로서 공동불법행위가 될 수 있다."
+    ]
+   }
+  ],
+  "quote": "법인 대표자가 법인에 대하여 불법행위를 한 경우에는 … 적어도 법인의 이익을 정당하게 보전할 권한을 가진 다른 대표자, 임원 또는 사원이나 직원 등이 손해배상청구권을 행사할 수 있을 정도로 이를 안 때에 비로소 단기소멸시효가 진행하고, 만약 임원 등이 법인 대표자와 공동불법행위를 한 경우에는 그 임원 등을 배제하고 단기소멸시효 기산점을 판단하여야 한다."
+ },
+ {
+  "case": "2010다54566",
+  "date": "2012-08-30",
+  "file": "대법원_2012-08-30_2010다54566.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부실 구매승인서 발급 은행에 대한 국가의 손해배상청구권 장기시효 기산점(모나코 관련, 순번 4)",
+    "kind": "limitation",
+    "act_date": "2004-08-30",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2006-08-31",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원심은 물품 공급 시(1999. 9. 7.~11. 4.)를 기산점으로 5년 경과를 이유로 시효완성 판단. 대법원은 부가가치세를 부과·징수할 수 없는 손해는 부과처분 취소판결 확정일 2004. 8. 30.에 현실화되었으므로 그때가 기산점이라며 파기. 2006. 8. 31. 소 제기. 원고가 국가인 사건이라 state_money(피고 국가) 해당 없음.",
+    "legal_rules": [
+     "가해행위와 현실적 손해 발생 사이에 시간적 간격이 있는 불법행위에서 '불법행위를 한 날'은 잠재적 손해가 현실화되었다고 볼 수 있는 때, 즉 손해의 결과 발생이 현실적인 것으로 되었다고 할 수 있는 때이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "부실 구매승인서 발급 은행에 대한 국가의 손해배상청구권 장기시효 기산점(진도 관련, 순번 1)",
+    "kind": "limitation",
+    "act_date": "2005-02-18",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2006-08-31",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원심은 물품 공급 시(1999. 6.~9.)를 기산점으로 시효완성 판단. 대법원은 진도에 대한 부과처분 취소판결 확정일 2005. 2. 18.에 손해가 현실화되었으므로 그때가 기산점이라며 파기.",
+    "legal_rules": [
+     "가해행위와 현실적 손해 발생 사이에 시간적 간격이 있는 불법행위에서 '불법행위를 한 날'은 잠재적 손해가 현실화되었다고 볼 수 있는 때, 즉 손해의 결과 발생이 현실적인 것으로 되었다고 할 수 있는 때이다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "순번 2, 3 등: 근거서류 미확인 발급 사실의 증명 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증거 부족으로 청구를 배척한 원심 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "순번 5~13 등: 부과처분이 적법 확정된 거래에 관한 손해 발생·인과관계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "부가가치세를 부과·징수할 수 있게 된 이상 손해 없음, 공급자 무자력은 인과관계 없음.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "가해행위와 그로 인한 현실적인 손해의 발생 사이에 시간적 간격이 있는 불법행위에 기한 손해배상채권의 경우, 소멸시효의 기산점이 되는 ‘불법행위를 한 날’의 의미는 단지 관념적이고 부동적인 상태에서 잠재적으로만 존재하고 있는 손해가 그 후 현실화되었다고 볼 수 있는 때, 다시 말하자면 손해의 결과 발생이 현실적인 것으로 되었다고 할 수 있는 때로 보아야 한다."
+ },
+ {
+  "case": "2012다202819",
+  "date": "2013-05-16",
+  "file": "대법원_2013-05-16_2012다202819.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "진실·화해위원회 조사보고서(진실규명결정)의 증명력과 희생 사실 인정(전원합의체)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "다수의견: 조사보고서는 유력한 증거이나 법률상 사실추정 효력은 없고, 진술의 구체성·증명력이 현저히 부족한 경우 원시자료 등 증거조사가 필요. 조사보고서만으로 망인들이 경찰에 사살되었다고 인정한 원심은 심리미진으로 파기. 반대의견(4인)은 진실규명결정에 고도의 증명력 인정.",
+    "legal_rules": [
+     "정리위원회 조사보고서나 진실규명결정은 법률상 '사실의 추정'과 같은 효력이나 반증을 허용하지 않는 증명력을 가지지 않으며, 개별 당사자가 희생자인지는 증거에 의해 확정하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "진도군 민간인 희생사건 유족의 국가배상청구에 대한 국가의 소멸시효 항변이 권리남용인지 및 권리행사의 '상당한 기간'",
+    "kind": "limitation",
+    "act_date": "1950-10-24",
+    "know_date": "2009-04-06",
+    "know_unknown": false,
+    "claim_date": "2012-02-14",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "망 소외 2는 1950. 10. 24., 망 소외 1은 1950. 11. 10. 경찰에 사살되었다는 원고 주장(act_date는 앞선 날). 국가에 대한 손해배상청구권은 구 회계법상 불법행위일부터 5년으로 이미 완성되었으나, 과거사정리법 제정과 진실규명결정(2009. 4. 6.)으로 국가가 시효를 원용하지 않을 것 같은 태도를 보였고, 결정 후 2년 10개월 만인 2012. 2. 14. 소 제기도 특별법 입법을 기다린 특수 사정상 상당한 기간 내이므로 시효항변은 권리남용. 원심이 든 '객관적 장애'·'현저한 부당' 사유는 잘못이나 결론 정당. 진실규명결정 시 손해 및 가해자를 알았다고 봄.",
+    "legal_rules": [
+     "진실규명결정을 받은 피해자 등은 특별한 사정이 없는 한 진실규명결정이 있었던 때에 손해 및 가해자를 알았다고 본다.",
+     "국가에 대한 불법행위 손해배상청구권의 5년 시효는 불법행위일부터 바로 진행하므로 진실규명결정이 있었어도 피해일부터 5년 경과로 완성된다.",
+     "채무자가 시효완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 신뢰를 부여하고 권리자가 상당한 기간 내에 권리를 행사하였다면 시효완성 주장은 권리남용이다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하여 단기간(6개월)으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 민법 제766조 제1항의 3년을 넘을 수 없다.",
+     "과거사정리법 적용대상인데도 진실규명신청조차 없었던 경우에는 국가의 시효 주장이 특별한 사정이 없는 한 권리남용이 아니다.",
+     "객관적 장애사유나 국가의 국민보호의무만을 들어 시효항변을 신의칙 위반으로 보는 것은 신중하여야 한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "한국전쟁 전후 희생사건 위자료 산정의 재량 한계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "위자료는 시대와 일반적 법감정에 부합해야 하고, 피해자 상호 간 형평과 유족 수 등에 따른 조정이 필요하다는 취지로 원심 위자료 산정도 재검토하도록 함.",
+    "legal_rules": [
+     "위자료 산정이 형평의 원칙에 현저히 반하면 사실심 재량의 한계를 일탈한 것이다."
+    ]
+   }
+  ],
+  "quote": "위 권리행사의 ‘상당한 기간’은 특별한 사정이 없는 한 민법상 시효정지의 경우에 준하여 단기간으로 제한되어야 한다. 그러므로 개별 사건에서 매우 특수한 사정이 있어 그 기간을 연장하여 인정하는 것이 부득이한 경우에도 불법행위로 인한 손해배상청구의 경우 그 기간은 아무리 길어도 민법 제766조 제1항이 규정한 단기소멸시효기간인 3년을 넘을 수는 없다고 보아야 한다."
+ },
+ {
+  "case": "2013다23211",
+  "date": "2013-06-27",
+  "file": "대법원_2013-06-27_2013다23211.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "군 복무 중 사망사고에 대한 국가의 과실·인과관계 및 과실상계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국가배상책임 인정, 망인 과실 없음으로 과실상계 배척한 원심 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "1956년 군 사망사고 유족의 국가배상청구: 시효항변의 권리남용 여부와 권리행사 '상당한 기간'",
+    "kind": "limitation",
+    "act_date": "1956-12-15",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "abuse",
+    "holding_note": "국가에 대한 청구권은 구 재정법상 사망일 1956. 12. 15.부터 5년 경과로 이미 완성. 국방부가 2009. 12. 7.경 조사결과를 통보해 시효를 원용하지 않을 것이라는 신뢰를 부여했으므로 상당한 기간 내 권리행사 시 시효항변은 권리남용이라는 원심 판단은 정당하나, 그때부터 3년의 시효가 새로 진행한다고 본 것은 잘못. 상당한 기간을 6개월로 제한할지 3년 범위에서 연장할지 심리하도록 파기환송. 소 제기일은 판결문에 없음.",
+    "legal_rules": [
+     "국가에 대한 불법행위 손해배상청구권의 5년 시효는 불법행위일로부터 바로 진행하므로 뒤늦게 사망원인을 알았더라도 사망일부터 5년 경과로 완성된다.",
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 권리행사를 기대할 수 있는 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 민법상 시효정지에 준하여 단기간(6개월)으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 권리행사의 ‘상당한 기간’은 특별한 사정이 없는 한 민법상 시효정지의 경우에 준하여 단기간으로 제한되어야 한다. 그리고 개별 사건에서 매우 특수한 사정이 있어 그 기간을 연장하여 인정하는 것이 부득이한 경우에도 불법행위로 인한 손해배상청구의 경우 그 기간은 아무리 길어도 민법 제766조 제1항이 규정한 단기소멸시효기간인 3년을 넘을 수는 없다"
+ },
+ {
+  "case": "2012다204747",
+  "date": "2013-07-11",
+  "file": "대법원_2013-07-11_2012다204747.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "진실·화해위원회 조사보고서의 증명력과 희생 사실 인정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심 이유설시는 부적절하나 진술의 구체성 등을 종합하면 사실인정은 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "영암군 민간인 희생사건 유족의 국가배상청구에 대한 국가의 소멸시효 항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "한국전쟁 전후 희생(일자는 판결문에 없음). 정리위원회 진실규명결정일 2010. 6. 29.부터 약 1년 10개월 후 소 제기(정확한 일자 미기재로 claim_date null). 국가 입법 조치를 기대할 사정이 있어 상당한 기간 내 권리행사로 보아 시효항변은 권리남용이라며 원심 결론 지지.",
+    "legal_rules": [
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 권리행사를 기대할 수 있는 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "한국전쟁 전후 희생사건 위자료 산정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증액된 기준 적용이 다소 부적절하나 형평에 현저히 반하지 않아 재량 일탈 아님.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "국가가 과거사정리법의 적용 대상인 피해자의 진실규명신청을 받아 피고 산하 정리위원회에서 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 피해자나 그 유족이 상당한 기간 내에 권리를 행사할 경우에, 피고가 적어도 소멸시효의 완성을 들어 권리소멸을 주장하지 않을 것이라는 데 대한 신뢰를 가질 만한 특별한 사정이 있다고 봄이 상당하고"
+ },
+ {
+  "case": "2006다17539",
+  "date": "2013-07-12",
+  "file": "대법원_2013-07-12_2006다17539.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국제재판관할·준거법(구 섭외사법), 고엽제의 제조물성·제조업자 해당성·설계상 결함 및 면책 주장",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "손해발생지인 대한민국 법원의 국제재판관할 인정, 불법행위지에 손해결과발생지 포함, 정부 공급계약 제조물도 제조물책임 대상, 고도의 위험방지의무 위반으로 결함 인정.",
+    "legal_rules": [
+     "제조물책임소송에서 손해발생지 법원의 국제재판관할은 제조업자가 그 지역에서 제소될 것을 합리적으로 예견할 수 있을 정도의 실질적 관련성이 있는지로 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고엽제 노출과 염소성여드름(특이성 질환)·당뇨병 등(비특이성 질환) 사이 인과관계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "염소성여드름은 개연성 인정, 비특이성 질환은 역학적 상관관계와 노출·발병 사실만으로는 개연성이 증명되지 않아 원심의 인정은 위법(파기). 비율적 인과관계론 배척.",
+    "legal_rules": [
+     "비특이성 질환은 역학적 상관관계가 있더라도 노출과 발병 사실만으로 개별 인과관계의 개연성이 증명되지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "고엽제후유증환자 등록 후 3년 내·발병 후 10년 내 권리행사한 참전군인들의 소멸시효 완성 여부",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": false,
+    "claim_date": "1999-05-04",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원심은 고엽제후유증환자 등록 무렵 비로소 손해를 현실적·구체적으로 인식했다고 보고, 등록일부터 3년 내에 특허권 가압류(1999. 5. 4.) 또는 소 제기(1999. 9. 30.)한 선정자들에 대해 단기시효 항변을, 발병시기 증명이 없는 경우 장기시효 항변을 배척. 대법원 지지. 선정자별 등록일·발병일은 판결문에 개별 기재 없음.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 손해 및 가해자를 현실적·구체적으로 인식한 날로서 손해발생의 추정이나 의문만으로는 부족하고 불법행위 요건사실까지 안 날이며, 손해를 안 시기의 증명책임은 소멸시효 완성을 주장하는 자에게 있다.",
+     "가해행위와 손해 발생 사이에 시간적 간격이 있는 경우 민법 제766조 제2항의 '불법행위를 한 날'은 객관적·구체적으로 손해가 발생한 때이고, 그 발생 시기의 증명책임은 소멸시효의 이익을 주장하는 자에게 있다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "염소성여드름 발병 후 10년 장기시효가 경과한 참전군인 중 등록 후 상당한 기간 내 권리행사한 자에 대한 시효항변의 권리남용 여부 (선정자 559 등 18명)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": false,
+    "claim_date": "1999-05-04",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "1990년대 초에야 고엽제 후유증 논의가 시작되었고 염소성여드름은 진단·고지 전에는 인식이 극히 곤란하여, 고엽제후유증환자 등록 전까지 객관적 장애사유가 있었음. 등록 후 시효정지에 준하는 단기간 내 권리행사는 어려웠으나 국제재판관할·준거법 검토, 증거의 미국 소재 등 매우 특수한 사정이 있어 상당한 기간(3년 이내) 내 권리행사로 보아 시효항변은 권리남용.",
+    "legal_rules": [
+     "채무자가 시효완성 전에 권리행사를 곤란하게 하였거나 객관적으로 권리를 행사할 수 없는 장애사유가 있었던 경우 등에 권리자가 그 장애 해소 후 상당한 기간 내에 권리를 행사하면 시효항변은 권리남용이다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "고엽제후유증환자 등록일부터 3년이 지난 후 가압류·소 제기한 참전군인들에 대한 시효항변 (선정자 1,725, 6,586, 9,742)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": false,
+    "claim_date": "1999-05-04",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "등록으로 장애사유가 소멸했는데 그때부터 3년이 지난 후에야 가압류·소 제기하였으므로 시효항변은 권리남용이 아니라며, 권리남용을 인정한 원심 부분을 파기.",
+    "legal_rules": [
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "6",
+    "summary": "원고들 상고: 포괄적 위자료·위자료 액수 등",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "재산적 손해를 갈음하는 포괄적 위자료 불인정 및 위자료 액수 판단 정당, 원고 상고 기각.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "장기소멸시효의 기산점이 되는 ‘불법행위를 한 날’은 객관적·구체적으로 손해가 발생한 때, 즉 손해의 발생이 현실적인 것으로 되었다고 할 수 있을 때를 의미하고, 그 발생 시기에 대한 증명책임은 소멸시효의 이익을 주장하는 자에게 있다."
+ },
+ {
+  "case": "2006다17553",
+  "date": "2013-07-12",
+  "file": "대법원_2013-07-12_2006다17553.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국제재판관할·준거법(구 섭외사법), 고엽제의 제조물성·제조업자 해당성·설계상 결함 및 면책 주장",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "손해발생지인 대한민국 법원의 국제재판관할 인정, 불법행위지에 손해결과발생지 포함, 정부 공급계약 제조물도 제조물책임 대상, 고도의 위험방지의무 위반으로 결함 인정.",
+    "legal_rules": [
+     "제조물책임소송에서 손해발생지 법원의 국제재판관할은 제조업자가 그 지역에서 제소될 것을 합리적으로 예견할 수 있을 정도의 실질적 관련성이 있는지로 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "고엽제 노출과 염소성여드름(특이성 질환)·당뇨병 등(비특이성 질환) 사이 인과관계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "염소성여드름은 개연성 인정, 비특이성 질환은 역학적 상관관계와 노출·발병 사실만으로는 개연성이 증명되지 않아 원심의 인정은 위법(파기). 비율적 인과관계론 배척.",
+    "legal_rules": [
+     "비특이성 질환은 역학적 상관관계가 있더라도 노출과 발병 사실만으로 개별 인과관계의 개연성이 증명되지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "고엽제후유증환자 등록 후 3년 내·발병 후 10년 내 권리행사한 참전군인들의 소멸시효 완성 여부",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": false,
+    "claim_date": "1999-05-04",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "원심은 고엽제후유증환자 등록 무렵 비로소 손해를 현실적·구체적으로 인식했다고 보고, 등록일부터 3년 내에 특허권 가압류(1999. 5. 4.) 또는 소 제기(1999. 9. 30.)한 선정자들에 대해 단기시효 항변을, 발병시기 증명이 없는 경우 장기시효 항변을 배척. 대법원 지지. 선정자별 등록일·발병일은 판결문에 개별 기재 없음.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 손해 및 가해자를 현실적·구체적으로 인식한 날로서 손해발생의 추정이나 의문만으로는 부족하고 불법행위 요건사실까지 안 날이며, 손해를 안 시기의 증명책임은 소멸시효 완성을 주장하는 자에게 있다.",
+     "가해행위와 손해 발생 사이에 시간적 간격이 있는 경우 민법 제766조 제2항의 '불법행위를 한 날'은 객관적·구체적으로 손해가 발생한 때이고, 그 발생 시기의 증명책임은 소멸시효의 이익을 주장하는 자에게 있다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "염소성여드름 발병 후 10년 장기시효가 경과한 참전군인 중 등록 후 상당한 기간 내 권리행사한 자에 대한 시효항변의 권리남용 여부 (선정자 4, 163 등 11명)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": false,
+    "claim_date": "1999-05-04",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "1990년대 초에야 고엽제 후유증 논의가 시작되었고 염소성여드름은 진단·고지 전에는 인식이 극히 곤란하여, 고엽제후유증환자 등록 전까지 객관적 장애사유가 있었음. 등록 후 시효정지에 준하는 단기간 내 권리행사는 어려웠으나 국제재판관할·준거법 검토, 증거의 미국 소재 등 매우 특수한 사정이 있어 상당한 기간(3년 이내) 내 권리행사로 보아 시효항변은 권리남용.",
+    "legal_rules": [
+     "채무자가 시효완성 전에 권리행사를 곤란하게 하였거나 객관적으로 권리를 행사할 수 없는 장애사유가 있었던 경우 등에 권리자가 그 장애 해소 후 상당한 기간 내에 권리를 행사하면 시효항변은 권리남용이다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "고엽제후유증환자 등록일부터 3년이 지난 후 가압류·소 제기한 참전군인들에 대한 시효항변 (선정자 32, 66 등 33명)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": false,
+    "claim_date": "1999-05-04",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "등록으로 장애사유가 소멸했는데 그때부터 3년이 지난 후에야 가압류·소 제기하였으므로 시효항변은 권리남용이 아니라며, 권리남용을 인정한 원심 부분을 파기.",
+    "legal_rules": [
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "6",
+    "summary": "고엽제후유증환자 등록일 사실오인(선정자 1,222, 1,243, 1,882)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "1999-05-04",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 등록일을 1988. 3. 18., 1972. 6. 1., 1972. 1. 1.로 인정했으나 고엽제법은 1993. 5. 11. 시행되어 명백한 오인. 보훈병원 검진결과 통보일(1994. 1. 11., 1995. 3. 9., 1993년 8월경) 무렵 등록되었을 여지가 있으므로 등록일과 그로부터 3년 내 권리행사 여부를 다시 심리하라며 파기.",
+    "legal_rules": [
+     "'손해 및 가해자를 안 날'은 손해 및 가해자를 현실적·구체적으로 인식한 날로서 손해발생의 추정이나 의문만으로는 부족하고 불법행위 요건사실까지 안 날이며, 손해를 안 시기의 증명책임은 소멸시효 완성을 주장하는 자에게 있다."
+    ]
+   },
+   {
+    "id": "7",
+    "summary": "원고들 상고: 포괄적 위자료·위자료 액수 등",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "재산적 손해를 갈음하는 포괄적 위자료 불인정 및 위자료 액수 판단 정당, 원고 상고 기각.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "장기소멸시효기간 경과 선정자들이 고엽제후유증환자로 등록하여 … 손해배상청구권의 존재에 관하여 인식할 수 있게 되기까지는 이들에게 객관적으로 피고들을 상대로 고엽제 피해와 관련한 손해배상청구권을 행사할 것을 기대하기 어려운 장애사유가 있었다고 봄이 상당하다."
+ },
+ {
+  "case": "2012다203911",
+  "date": "2013-07-25",
+  "file": "대법원_2013-07-25_2012다203911.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "진실·화해위원회 조사보고서에 의한 희생 사실 인정(함평 국민보도연맹 사건)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "생존자 진술의 구체성·관련성에 비추어 조사보고서 사실확정 수긍, 원심 사실인정 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "함평 국민보도연맹 사건 유족의 국가배상청구에 대한 국가의 소멸시효 항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": "1950-07-23",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "망인은 1950. 7. 23. 3차 집단총살로 희생. 국가에 대한 청구권은 피해일부터 5년으로 완성되었으나, 진실규명신청과 희생자 확인결정으로 국가가 시효를 원용하지 않으리라는 신뢰를 부여했고, 결정일부터 약 2년 7개월 후 소 제기도 입법조치 기대라는 특수사정상 상당한 기간 내. 원심이 든 객관적 장애·현저한 부당 사유는 잘못이나 결론 정당. 진실규명결정일·소 제기일은 판결문에 없음.",
+    "legal_rules": [
+     "국가에 대한 불법행위 손해배상청구권의 5년 시효(구 회계법 제32조)는 불법행위일부터 바로 진행하므로 진실규명결정이 있었어도 희생자에게 피해가 생긴 날부터 5년 경과로 완성된다.",
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "위자료 액수",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "지나치게 과다하지 않음.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "과거사정리법에는, 그 목적과 내용에 비추어, 과거사정리법에 근거한 진실규명신청이 있는 경우에는 특별한 사정이 없는 한 그 피해자나 유족 등에 의한 국가배상청구소송 등에서 소멸시효를 주장하지 않겠다는 의사를 표명한 취지가 포함되어 있다고 볼 수 있으므로, 이에 반하여 국가가 소멸시효를 주장하는 것은 신의성실의 원칙에 반하는 권리남용에 해당한다."
+ },
+ {
+  "case": "2013다16602",
+  "date": "2013-07-25",
+  "file": "대법원_2013-07-25_2013다16602.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "청주·청원 국민보도연맹 사건: 망 소외 1의 희생 사실 인정(원고 49 등)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "조사보고서상 참고인 진술 내용을 알 수 없고 유족 진술은 오히려 다른 경위를 시사하므로 원시자료 확인 등 심리 없이 총살 사실을 인정한 원심은 심리미진으로 파기. 나머지 피해자 부분 사실인정은 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "청주·청원 국민보도연맹 사건 유족의 국가배상청구에 대한 국가의 소멸시효 항변(직권조사 진실규명결정 포함)",
+    "kind": "limitation",
+    "act_date": "1950-07-01",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "1950. 7. 초순경~중순경 집단 총살(act_date는 '추정'). 2008. 11. 26. 진실규명결정(망 소외 4, 5는 직권조사, 나머지는 신청) 후 약 7개월 뒤 소 제기는 상당한 기간 내이므로 시효항변은 권리남용. 직권조사에 의한 진실규명결정도 신청에 의한 경우와 달리 볼 이유가 없음. 소 제기일 정확한 날짜는 판결문에 없음.",
+    "legal_rules": [
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다.",
+     "진실규명신청이 없었더라도 정리위원회가 과거사정리법 제22조 제3항에 따라 직권으로 조사를 개시하여 희생자로 확인·추정하는 진실규명결정을 한 경우에도 국가의 소멸시효 주장은 마찬가지로 권리남용에 해당한다."
+    ]
+   }
+  ],
+  "quote": "비록 피해자 등으로부터 진실규명신청이 없었더라도 정리위원회가 … 과거사정리법 제22조 제3항에 따라 직권으로 조사를 개시하여 희생자로 확인 또는 추정하는 진실규명결정을 한 경우에는 … 그 희생자나 유족의 권리행사에 대하여 국가가 소멸시효를 주장하는 것은 마찬가지로 권리남용에 해당한다."
+ },
+ {
+  "case": "2013다203529",
+  "date": "2013-07-25",
+  "file": "대법원_2013-07-25_2013다203529.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "진실·화해위원회 조사·결정의 증거능력(양평 부역혐의 희생사건)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정리위원회 조사·결정의 증거 채택은 사실심 재량이고, 집단 학살 사실 인정은 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "양평 부역혐의 희생사건 유족이 진실규명결정 후 3년이 지나 제소한 경우 국가의 시효항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": "1950-10-01",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-03-07",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "망인들은 1950. 10.경 희생(act_date '추정'), 사망일부터 5년 경과로 시효 완성. 진실규명결정 2009. 2. 16.부터 3년을 넘긴 2012. 3. 7. 소 제기이므로 시효항변은 권리남용이 아님. 진실규명결정 무렵까지 권리행사 불가·손해를 알지 못했다며 항변을 배척한 원심 파기.",
+    "legal_rules": [
+     "국가에 대한 불법행위 손해배상청구권의 5년 시효(구 회계법 제32조)는 불법행위일부터 바로 진행하므로 진실규명결정이 있었어도 희생자에게 피해가 생긴 날부터 5년 경과로 완성된다.",
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다.",
+     "한국전쟁 전후 희생사건에서 진실규명결정이 있은 때부터 3년을 넘어 이루어진 권리행사에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "한국전쟁 전후 희생사건에서 정리위원회의 진실규명결정이 있은 때부터 3년의 기간을 넘어 이루어진 채권자의 권리행사에 대해 채무자가 소멸시효 완성 주장을 하는 것은 신의성실 원칙에 반하는 권리남용에 해당되지 않는다고 보아야 한다."
+ },
+ {
+  "case": "2012다204693",
+  "date": "2013-08-22",
+  "file": "대법원_2013-08-22_2012다204693.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "진실·화해위원회 조사보고서에 의한 희생 사실 인정(전남 서남부지역 민간인희생 사건)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심 이유설시 일부 부적절하나 진술 등을 종합하면 사실인정 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "전남 서남부지역 민간인희생 사건 유족의 국가배상청구에 대한 국가의 소멸시효 항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "진실규명결정 2009. 4. 6. 후 약 2년 11개월 만에 소 제기(정확한 일자·희생일은 판결문에 없음). 입법조치 기대 사정이 있어 상당한 기간 내 권리행사이므로 시효항변은 권리남용이라며 원심 결론 지지.",
+    "legal_rules": [
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "한국전쟁 전후 희생사건 위자료 산정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증액 기준 적용이 다소 부적절하나 형평에 현저히 반하지 않아 재량 일탈 아님.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013다200568",
+  "date": "2013-08-22",
+  "file": "대법원_2013-08-22_2013다200568.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "광주 민간인 희생사건 망인들 본인 위자료(상속분) 청구에 대한 국가의 소멸시효 항변",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2011-11-21",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "진실규명결정 2008. 11. 25.부터 약 2년 11개월 후인 2011. 11. 21. 소 제기로 망인 본인 위자료를 청구한 것은 상당한 기간 내이므로 시효항변은 권리남용. 원심 결론 지지(희생일은 판결문에 없음).",
+    "legal_rules": [
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "망인들 배우자·부모·자녀 고유 위자료를 진실규명결정 후 3년이 지나 청구취지 변경으로 추가한 경우 국가의 시효항변",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-06-13",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "고유 위자료 청구권은 본인 위자료와 별개 권리로, 진실규명결정일 2008. 11. 25.부터 3년이 지난 2012. 6. 13.자 또는 2012. 7. 16.자 청구취지 변경으로 비로소 청구되었으므로 상당한 기간 내 권리행사가 아니어서 시효항변은 권리남용이 아님. 이를 배척한 원심 부분(원고 14, 15 부분 포함) 파기.",
+    "legal_rules": [
+     "생명침해로 인한 피해자 본인의 위자료 청구권과 민법 제752조에 의한 유족 고유의 위자료 청구권은 별개이므로 소멸시효 완성 여부도 각각 그 권리를 행사한 때를 기준으로 판단한다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "한국전쟁 전후 희생사건 위자료 산정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증액 기준 적용이 다소 부적절하나 형평에 현저히 반하지 않아 재량 일탈 아님.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "생명침해의 불법행위로 인한 피해자 본인의 위자료 청구권과 민법 제752조에 의한 배우자 등 유족의 정신적 피해로 인한 그 고유의 위자료 청구권은 별개이므로 소멸시효 완성 여부도 각각 그 권리를 행사한 때를 기준으로 판단하여야 한다."
+ },
+ {
+  "case": "2012다203652",
+  "date": "2013-08-23",
+  "file": "대법원_2013-08-23_2012다203652.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "직권조사로 진실규명결정된 한국전쟁 전후 희생자 유족의 국가배상청구에 대한 국가의 소멸시효 항변",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "정리위원회가 2008. 12. 30. 직권으로 희생자 확인 진실규명결정, 약 2년 11개월 후 소 제기는 상당한 기간 내이므로 시효항변은 권리남용이라는 원심 결론 지지(희생일·소 제기일 정확한 날짜는 판결문에 없음).",
+    "legal_rules": [
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다.",
+     "정리위원회가 과거사정리법 제22조 제3항에 따라 직권으로 조사하여 진실규명결정을 한 경우에도 국가의 소멸시효 주장은 마찬가지로 권리남용에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "한국전쟁 전후 희생사건 위자료 산정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증액 기준 적용이 다소 부적절하나 형평에 현저히 반하지 않아 재량 일탈 아님.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012다204273",
+  "date": "2013-08-23",
+  "file": "대법원_2013-08-23_2012다204273.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "광산 보도연맹 사건 유족의 국가배상청구(소장 청구분)에 대한 국가의 소멸시효 항변",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-03-14",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "진실규명결정 2009. 8. 18.부터 약 2년 6개월 후인 2012. 3. 14. 소 제기는 상당한 기간 내이므로 시효항변은 권리남용이라는 원심 결론 지지(희생일은 판결문에 없음).",
+    "legal_rules": [
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "망인의 아들(망 소외 1) 고유 위자료를 진실규명결정 후 3년이 지나 청구취지 변경으로 추가한 부분",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-10-30",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "원고 4 등은 진실규명결정일 2009. 8. 18.부터 3년이 지난 2012. 10. 30. 청구취지 변경으로 망 소외 1의 고유 위자료를 추가했으므로 상당한 기간 내 권리행사가 아니어서 시효항변이 정당. 원심 해당 부분 파기.",
+    "legal_rules": [
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다.",
+     "소장에서 청구하지 않았다가 나중에 추가한 다른 망인의 사망 또는 유족 고유 위자료에 관한 청구는 청구원인을 달리하는 별개의 청구이므로 그 추가 시점을 기준으로 상당한 기간 내 권리행사 여부를 판단한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "한국전쟁 전후 희생사건 위자료 산정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증액 기준 적용이 다소 부적절하나 형평에 현저히 반하지 않음.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "위 권리행사의 ‘상당한 기간’은 아무리 길어도 민법 제766조 제1항이 규정한 단기소멸시효기간인 3년을 넘을 수 없다고 할 것이다."
+ },
+ {
+  "case": "2013다23464",
+  "date": "2013-09-13",
+  "file": "대법원_2013-09-13_2013다23464.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 3의 동생인 아기의 희생 사실 및 가족관계 인정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "진실규명결정서의 개괄적 기재와 제적등본 등에 비추어 아기의 존재와 가족관계 증명이 부족한데도 추가 증거조사 없이 인정한 원심은 심리미진으로 파기. 나머지 사실인정은 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "종전 손해배상 패소 확정판결(2002가단4144)의 기판력 저촉 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "기판력 저촉 주장 배척한 원심 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "함평 장교마을 사건 등 유족이 소장에서 청구한 부분에 대한 국가의 소멸시효 항변",
+    "kind": "limitation",
+    "act_date": "1950-12-06",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2010-06-28",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "국군에 의한 1950. 12. 6. 장교마을 주민 총살 등. 진실규명결정 2007. 7. 3.부터 3년 내인 2010. 6. 28. 소 제기한 부분은 상당한 기간 내 권리행사로 시효항변이 권리남용이라는 원심 결론 지지.",
+    "legal_rules": [
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "원고 1(사촌형 소외 1)·원고 2(할머니 소외 2) 사망 손해배상을 항소이유서에서 추가한 부분",
+    "kind": "limitation",
+    "act_date": "1950-12-06",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-06-29",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "진실규명결정일 2007. 7. 3.부터 3년을 훨씬 지난 2012. 6. 29. 항소이유서로 별개 청구를 추가했으므로 상당한 기간 내 권리행사가 아니어서 시효항변은 권리남용 아님. 원심 파기. act_date는 장교마을 사건일로 각 망인의 희생일은 판결문상 개별 확인되지 않음.",
+    "legal_rules": [
+     "소장에서 청구하지 않았다가 나중에 추가한 다른 망인의 사망 또는 유족 고유 위자료에 관한 청구는 청구원인을 달리하는 별개의 청구이므로 그 추가 시점을 기준으로 상당한 기간 내 권리행사 여부를 판단한다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "5",
+    "summary": "원고 4의 여동생인 아기 사망 손해배상을 진실규명결정 3년 후 추가한 부분",
+    "kind": "limitation",
+    "act_date": "1950-12-06",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2011-10-14",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "2011. 10. 14. 준비서면(2011. 12. 1. 청구취지 확장)으로 비로소 추가되어 진실규명결정일 2007. 7. 3.부터 3년 경과 후이므로 시효항변은 권리남용 아님. 원심 파기.",
+    "legal_rules": [
+     "소장에서 청구하지 않았다가 나중에 추가한 다른 망인의 사망 또는 유족 고유 위자료에 관한 청구는 청구원인을 달리하는 별개의 청구이므로 그 추가 시점을 기준으로 상당한 기간 내 권리행사 여부를 판단한다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "6",
+    "summary": "원고 5의 누나 소외 3, 4 사망 손해배상(청구 변경)",
+    "kind": "limitation",
+    "act_date": "1950-12-06",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2010-06-28",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원고 5는 소장에서 호적 미기재 누이 1명을 청구했다가 2011. 10. 14.~12. 1. 누나 소외 3, 4로 변경. 적어도 1명에 관하여는 상당한 기간 내 권리행사가 아니나, 소장에서 누구를 청구했는지 특정할 수 없으므로 이를 가려 판단하라며 파기환송.",
+    "legal_rules": [
+     "소장에서 청구하지 않았다가 나중에 추가한 다른 망인의 사망 또는 유족 고유 위자료에 관한 청구는 청구원인을 달리하는 별개의 청구이므로 그 추가 시점을 기준으로 상당한 기간 내 권리행사 여부를 판단한다."
+    ]
+   },
+   {
+    "id": "7",
+    "summary": "위자료 액수",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "형평에 현저히 반하지 않음.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013다205624",
+  "date": "2013-09-26",
+  "file": "대법원_2013-09-26_2013다205624.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공권력에 의한 인권침해 피해자(진실규명결정)의 국가배상청구에 대한 국가의 소멸시효 항변과 진실규명결정에 의한 신뢰부여",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "abuse",
+    "holding_note": "원고는 2000. 8. 19. 탄원서 제출 또는 2000. 11. 30. 부대 회신 이후에는 객관적 장애가 없었다는 원심 판단은 정당. 그러나 과거사위원회가 2009. 12. 15. 원고를 위법한 공권력 행사에 의한 인권침해 피해자로 확인한 진실규명결정은 국가가 시효를 원용하지 않을 태도를 보인 경우에 해당하므로, 결정 후 1년 6개월여 만의 소 제기가 상당한 기간 내인지 심리하라며 파기환송. 불법행위일·소 제기일은 판결문에 없음.",
+    "legal_rules": [
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013다206429",
+  "date": "2013-09-26",
+  "file": "대법원_2013-09-26_2013다206429.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가혹행위로 자살한 군인 유족의 국가배상청구: 객관적 장애 해소(군의문사 진상규명결정) 후 권리행사의 '상당한 기간'",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "2009-08-21",
+    "know_unknown": false,
+    "claim_date": "2012-01-10",
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "abuse",
+    "holding_note": "군 의문사 진상조사위원회 2009. 8. 21. 진상규명결정 전까지 객관적 장애가 있었다는 원심 판단은 정당. 그러나 그로부터 3년 내인 2012. 1. 10. 소 제기했으므로 당연히 시효항변이 권리남용이라고 본 원심은 잘못이며, 상당한 기간을 시효정지에 준하는 단기간으로 할지 3년 범위에서 연장할지 심리하라며 파기환송. 사망일은 판결문에 없음.",
+    "legal_rules": [
+     "객관적으로 권리를 행사할 수 없는 장애사유가 있었던 경우에도 채권자는 장애가 해소된 때부터 상당한 기간 내에 권리를 행사하여야 시효항변을 저지할 수 있다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   }
+  ],
+  "quote": "채권자에게 객관적으로 자신의 권리를 행사할 수 없는 장애사유가 있었던 경우에도 채권자는 그러한 장애가 해소된 때로부터 상당한 기간 내에 권리를 행사하여야만 채무자의 소멸시효 항변을 저지할 수 있다."
+ },
+ {
+  "case": "2011다60247",
+  "date": "2013-11-28",
+  "file": "대법원_2013-11-28_2011다60247.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근로자파견관계 해당 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "계약 명칭과 무관하게 실질에 따라 근로자파견관계 인정한 원심 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "파견근로자의 사용사업주에 대한 안전배려의무 위반(채무불이행) 손해배상청구권에 민법 766조 1항이 적용되는지",
+    "kind": "other",
+    "act_date": "2005-11-15",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "2005. 11. 15. 사출기 압착사고. 사용사업주와 파견근로자 사이에 보호의무·안전배려의무에 관한 묵시적 약정이 있어 채무불이행책임을 지고, 이에는 불법행위에 관한 민법 766조 1항 단기시효가 적용되지 않으므로 사용사업주의 시효항변을 배척한 원심 지지. 불법행위 손해배상청구권의 시효 판단이 아니어서 kind는 other.",
+    "legal_rules": [
+     "근로자파견관계에서 사용사업주는 파견근로자에 대해 보호의무·안전배려의무를 부담한다는 묵시적 약정이 있고, 그 위반에 따른 채무불이행 손해배상청구권에는 민법 제766조 제1항의 소멸시효가 적용되지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "피고 2 회사의 책임제한 비율(70%)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사실심 전권사항으로 현저히 불합리하지 않음.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "이러한 약정상 의무 위반에 따른 채무불이행책임을 원인으로 하는 손해배상청구권에 대하여는 불법행위책임에 관한 민법 제766조 제1항의 소멸시효 규정이 적용될 수는 없다."
+ },
+ {
+  "case": "2013다201844",
+  "date": "2013-12-12",
+  "file": "대법원_2013-12-12_2013다201844.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 상고: 위자료 액수 과소 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공무원 인권침해 불법행위의 위자료 산정 요소를 고려해도 원심 위자료가 재량 일탈할 정도로 과소하지 않음.",
+    "legal_rules": [
+     "위자료 지연손해금이 사실심 변론종결일부터 기산되는 예외적 경우에는 배상 지연 사정을 참작하여 위자료 원금을 산정할 필요가 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "간첩조작 사건 재심무죄 후 국가배상청구에 대한 국가의 소멸시효 항변과 형사보상청구에 따른 '상당한 기간' 연장",
+    "kind": "limitation",
+    "act_date": "1983-07-19",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-02-01",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "1983. 7. 19. 보안부대의 불법 체포·고문, 1984. 6. 8. 유죄 확정. 2009. 1. 19. 진실·화해위원회 진실규명결정, 2011. 1. 27. 재심판결(대부분 무죄) 확정까지 사실상 장애. 그로부터 6개월 내인 2011. 2. 15. 형사보상청구, 2011. 12. 19. 형사보상결정 확정 후 6개월 내인 2012. 2. 1. 소 제기하여 상당한 기간 내 권리행사이므로 시효항변 배척한 원심 결론 정당.",
+    "legal_rules": [
+     "위법수사로 수집된 증거에 기초한 유죄확정판결이 재심에서 무죄로 확정된 경우, 재심무죄판결 확정 시까지는 손해배상청구를 기대할 수 없는 사실상의 장애사유가 있어 국가의 시효항변은 권리남용이 된다.",
+     "채권자는 특별한 사정이 없는 한 재심무죄판결 확정일부터 시효정지에 준하는 6개월 내에 권리를 행사하여야 하나, 그 기간 내에 형사보상청구를 한 경우에는 형사보상결정 확정일부터 6개월 내에 소를 제기하면 상당한 기간 내 권리행사로 볼 수 있고, 다만 재심무죄판결 확정일부터 3년을 넘을 수 없다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   }
+  ],
+  "quote": "채권자가 재심무죄판결 확정일로부터 6개월 내에 손해배상청구의 소를 제기하지는 아니하였더라도 그 기간 내에 형사보상법에 따른 형사보상청구를 한 경우에는 … 형사보상결정 확정일로부터 6개월 내에 손해배상청구의 소를 제기하면 상당한 기간 내에 권리를 행사한 것으로 볼 수 있다. 다만 이 경우에도 그 기간은 … 재심무죄판결 확정일로부터 3년을 넘을 수는 없다고 보아야 한다."
+ },
+ {
+  "case": "2013다202526",
+  "date": "2013-12-12",
+  "file": "대법원_2013-12-12_2013다202526.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보안사 고문·조작 수사로 유죄판결 후 재심무죄를 받은 망인의 상속인들의 국가배상청구에 대한 시효항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": "1973-07-30",
+    "know_date": "1973-07-30",
+    "know_unknown": false,
+    "claim_date": "2011-12-06",
+    "state_money": true,
+    "past_history": null,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "불법구금·고문 후 1973. 7. 30.경 육군고등군법회의 유죄판결(act_date·know_date는 원심이 '그 당시 손해 및 가해자를 알았다'고 본 유죄판결일 '경'). 법률상 장애가 없어 단기 3년·장기 5년 시효가 완성되었다는 원심 판단은 정당. 그러나 2011. 6. 3. 재심무죄 확정 전까지 객관적 장애가 있었고 그 후 2011. 12. 6. 소 제기 간격에 비추어 시효항변은 권리남용으로 볼 여지가 충분한데, 1980년경·1988년경·2007. 5. 29.경 장애가 소멸했다고 본 원심을 파기.",
+    "legal_rules": [
+     "객관적으로 채권자가 권리를 행사할 수 없는 장애사유가 있었고 채권자가 그로부터 상당한 기간 내에 권리를 행사하였다면 채무자의 소멸시효 완성 주장은 권리남용이다.",
+     "위법수사로 수집된 증거에 기초한 유죄확정판결이 재심에서 무죄로 확정된 경우, 재심무죄판결 확정 시까지는 손해배상청구를 기대할 수 없는 사실상의 장애사유가 있어 국가의 시효항변은 권리남용이 된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013다210220",
+  "date": "2013-12-12",
+  "file": "대법원_2013-12-12_2013다210220.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "한국전쟁 전후 희생사건 유족이 진실규명결정 후 3년이 지나 제소한 경우 국가의 시효항변이 권리남용인지",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-01-16",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "진실규명결정 2009. 1. 5.부터 3년을 넘긴 2012. 1. 16. 소 제기이므로 시효항변은 권리남용이 아님. 결정이 신청인에게 2009. 1. 21.경 통지되었더라도 달리 볼 것 아님. 상당한 기간 내 권리행사로 본 원심 파기(희생일은 판결문에 없음).",
+    "legal_rules": [
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다.",
+     "한국전쟁 전후 희생사건에서 진실규명결정이 있은 때부터 3년의 기간을 넘어 이루어진 권리행사에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당하지 않으며, 기산은 결정의 통지일이 아니라 결정일이다."
+    ]
+   }
+  ],
+  "quote": "한국전쟁 전후 희생사건에서 정리위원회의 진실규명결정이 있은 때부터 3년의 기간을 넘어 이루어진 채권자의 권리행사에 대해 채무자가 소멸시효 완성 주장을 하는 것은 신의성실 원칙에 반하는 권리남용에 해당되지 않는다고 보아야 한다."
+ },
+ {
+  "case": "2013다212646",
+  "date": "2013-12-26",
+  "file": "대법원_2013-12-26_2013다212646.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가혹행위로 사망한 군인 유족의 국가배상청구: 군의문사 진상규명결정 후 권리행사의 '상당한 기간'",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "2009-10-21",
+    "know_unknown": false,
+    "claim_date": "2012-10-19",
+    "state_money": true,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "abuse",
+    "holding_note": "군의문사 진상규명위원회 2009. 10. 21. 진상규명결정으로 유족이 사망원인을 비로소 알았거나 알 수 있었고 그때까지 객관적 장애가 있었다는 판단은 정당. 그러나 3년 내인 2012. 10. 19. 소 제기면 당연히 상당한 기간 내라고 본 원심은 잘못이므로, 시효정지에 준하는 단기간으로 제한할지 3년 범위에서 연장할지 심리하라며 파기환송. 사망일은 판결문에 없음.",
+    "legal_rules": [
+     "객관적으로 권리를 행사할 수 없는 장애사유가 있었던 경우에도 채권자는 장애가 해소된 때부터 상당한 기간 내에 권리를 행사하여야 시효항변을 저지할 수 있다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013다205341",
+  "date": "2014-01-16",
+  "file": "대법원_2014-01-16_2013다205341.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보안사 간첩조작 사건 재심무죄 후 국가배상청구에 대한 국가의 소멸시효 항변(형사보상청구 경유)",
+    "kind": "limitation",
+    "act_date": "1985-09-16",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-02-23",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "1985. 9. 16. 불법 체포·구금·고문, 1986. 7. 22.경 유죄 확정. 2008. 11. 18. 진실·화해위원회 진실규명결정, 재심무죄 확정 2011. 4. 14.까지 사실상 장애. 6개월 내 2011. 4. 27. 형사보상청구, 2011. 10. 10. 형사보상결정 후 6개월 내 2012. 2. 23. 소 제기로 상당한 기간 내 권리행사이므로 시효항변 배척 원심 결론 정당.",
+    "legal_rules": [
+     "시효완성 전에 객관적으로 권리를 행사할 수 없는 사실상의 장애사유가 있어 권리행사를 기대할 수 없는 특별한 사정이 있는 경우 채무자의 소멸시효 완성 주장은 권리남용이다.",
+     "위법수사로 수집된 증거에 기초한 유죄확정판결이 재심에서 무죄로 확정된 경우, 재심무죄판결 확정 시까지는 손해배상청구를 기대할 수 없는 사실상의 장애사유가 있어 국가의 시효항변은 권리남용이 된다.",
+     "채권자는 재심무죄판결 확정일부터 6개월 내에 권리를 행사하여야 하나, 그 기간 내 형사보상청구를 한 경우 형사보상결정 확정일부터 6개월 내에 소를 제기하면 상당한 기간 내 권리행사로 보며, 다만 재심무죄판결 확정일부터 3년을 넘을 수 없다.",
+     "'상당한 기간'은 특별한 사정이 없는 한 시효정지에 준하는 단기간으로 제한되고, 매우 특수한 사정이 있어도 불법행위 손해배상청구의 경우 3년을 넘을 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "위자료 액수(과다 여부)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공무원 인권침해 불법행위의 위자료 산정 요소 등을 고려하면 과다하지 않음.",
+    "legal_rules": [
+     "위자료 지연손해금이 사실심 변론종결일부터 기산되는 예외적 경우 배상 지연 사정을 참작하여 위자료 원금을 산정할 수 있다."
+    ]
+   }
+  ],
+  "quote": "국가기관이 수사과정에서 한 위법행위 등으로 수집한 증거 등에 기초하여 공소가 제기되고 유죄의 확정판결까지 받았으나 … 재심절차에서 무죄판결이 확정될 때까지는 채권자가 손해배상청구를 할 것을 기대할 수 없는 사실상의 장애사유가 있었다고 볼 것이다."
+ },
+ {
+  "case": "2013다59081",
+  "date": "2014-02-13",
+  "file": "대법원_2014-02-13_2013다59081.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "교통사고와 추간판탈출증 사이 인과관계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "인과관계 인정한 원심 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "교통사고 후 진단된 추간판탈출증(새로 판명된 손해)의 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": "2004-04-26",
+    "know_unknown": false,
+    "claim_date": null,
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "undetermined",
+    "holding_reason": "short_expired",
+    "holding_note": "원고는 2004. 4. 26.경 추간판탈출증 진단을 받을 때 그 발생과 교통사고와의 인과관계까지 인식하였다고 볼 여지가 충분하므로 그때부터 시효가 진행한다. 병원 상대 소송의 조정갈음결정 확정일에 비로소 알았다고 본 원심을 파기환송(시효완성 방향). 사고일·소 제기일은 판결문에 없음.",
+    "legal_rules": [
+     "'손해를 안 날'은 손해를 현실적·구체적으로 인식한 날로 추정이나 의문만으로는 부족하며, 통상 상해 피해자는 상해 시 손해를 알았다고 보지만 불법행위 당시 예견할 수 없던 새로운 손해가 발생하거나 손해가 확대된 경우 그 사유가 판명된 때부터 그 부분의 시효가 진행한다."
+    ]
+   }
+  ],
+  "quote": "후유증 등으로 인하여 불법행위 당시에는 전혀 예견할 수 없었던 새로운 손해가 발생하거나 예상외로 손해가 확대된 경우에는 그러한 사유가 판명된 때에 새로이 발생 또는 확대된 손해를 알았다고 보아야 하고, 이와 같이 새로이 발생 또는 확대된 손해 부분에 대하여는 그러한 사유가 판명된 때로부터 시효소멸기간이 진행된다."
+ },
+ {
+  "case": "2012다67061",
+  "date": "2014-02-27",
+  "file": "대법원_2014-02-27_2012다67061.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "판매목표강제·불이익제공행위(공정거래법상 불공정거래행위) 해당 여부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "직권해약방어 대납비용 강제는 판매목표강제, 해피콜 비용 등 부담은 불이익제공행위로 본 원심 정당. 선납권 판매행위 부분 원고 주장 배척도 정당.",
+    "legal_rules": [
+     "판매목표강제에는 상대방이 목표를 달성하지 않을 수 없는 객관적 상황을 만드는 것과 계약 형식으로 목표가 설정되는 경우도 포함된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공정거래법 위반 손해배상청구권(2006. 12. 22. 이전 발생분)의 단기시효 기산점('손해를 안 날')",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": true,
+    "claim_date": "2009-12-22",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_known",
+    "holding_note": "원심은 원고들이 비용 지출 시 손해를 알았다고 보아 소 제기일 2009. 12. 22.부터 3년 전 이전 발생분의 시효 완성을 인정. 대법원은 불공정거래행위 해당 여부는 일반인이 쉽게 알 수 없어 비용 지출 당시 손해배상을 소구할 수 있다는 사실을 현실적·구체적으로 인식했다고 단정할 수 없다며 파기. 개별 비용 지출일은 판결문에 없음.",
+    "legal_rules": [
+     "민법 제766조 제1항의 '손해를 안다'는 것은 단순히 손해발생 사실을 아는 것만으로는 부족하고 가해행위가 불법행위로서 이를 원인으로 손해배상을 소구할 수 있다는 것까지 아는 것을 의미한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "손해경감의무·책임제한(70%) 및 매출장려금 청구",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "책임제한 비율 정당, 계약 해지 이후 매출장려금 청구 배척 정당.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "민법 제766조 제1항에 정한 ‘손해를 안다’는 것은 단순히 손해발생의 사실을 아는 것만으로는 부족하고 가해행위가 불법행위로서 이를 원인으로 하여 손해배상을 소구할 수 있다는 것까지 아는 것을 의미한다."
+ },
+ {
+  "case": "2013다209831",
+  "date": "2014-02-27",
+  "file": "대법원_2014-02-27_2013다209831.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "진도 간첩조작 사건(사형집행) 재심무죄 후 유족의 국가배상청구에 대한 국가의 소멸시효 항변",
+    "kind": "limitation",
+    "act_date": "1980-08-14",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-02-15",
+    "state_money": true,
+    "past_history": null,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "1980. 8. 14.경 중앙정보부 불법 체포·고문, 1982. 5. 25. 사형 확정, 1985. 10. 31. 집행. 재심무죄 확정 2011. 2. 24.까지 사실상 장애. 6개월 내 2011. 3. 14. 형사보상청구, 2011. 9. 27. 형사보상결정 확정 후 6개월 내 2012. 2. 15. 소 제기로 상당한 기간 내 권리행사이므로 시효항변은 권리남용. 원심 결론 정당. 진실·화해위원회 결정 여부는 판결문에 언급 없음.",
+    "legal_rules": [
+     "위법수사로 수집된 증거에 기초한 유죄확정판결이 재심에서 무죄로 확정된 경우, 재심무죄판결 확정 시까지는 손해배상청구를 기대할 수 없는 사실상의 장애사유가 있어 국가의 시효항변은 권리남용이 된다.",
+     "채권자는 재심무죄판결 확정일부터 6개월 내에 권리를 행사하여야 하나, 그 기간 내 형사보상청구를 한 경우 형사보상결정 확정일부터 6개월 내에 소를 제기하면 상당한 기간 내 권리행사로 본다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "위자료 액수",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "인권침해 불법행위 위자료 산정 요소를 고려하면 과다하지 않음.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013다217467, 2013다217474",
+  "date": "2014-05-29",
+  "file": "대법원_2014-05-29_2013다217467_217474.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 2, 3, 4: 망 소외 1(희생 '추정' 결정)의 희생 사실 인정",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "자녀들 진술이 전문이나 구체적이고 조사보고서 개괄 내용 및 다른 유족 진술과 부합하여 희생 개연성이 매우 큼에도 증명 부족으로 본 원심은 위법(파기).",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "망 소외 4의 희생 사실 인정(피고 상고)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "참고인 진술의 일관성·구체성 등으로 희생자 인정한 원심 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "경남 마산·창원·진해 국민보도연맹 사건 유족(망 소외 4)의 국가배상청구에 대한 국가의 소멸시효 항변",
+    "kind": "limitation",
+    "act_date": "1950-08-08",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2012-07-26",
+    "state_money": true,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": true,
+    "holding": "unlawful",
+    "holding_reason": "abuse",
+    "holding_note": "망 소외 4는 음력 1950. 6. 25.(양력 1950. 8. 8.) 연행 후 총살(제적부 사망일 1950. 9. 8.; act_date는 연행일). 2009. 11. 3. 진실규명결정 후 약 2년 8~10개월 뒤인 2012. 7. 26. 또는 2012. 9. 10. 소 제기는 상당한 기간 내이므로 시효항변은 권리남용이라는 원심 지지.",
+    "legal_rules": [
+     "채무자가 소멸시효 완성 후 시효를 원용하지 아니할 것 같은 태도를 보여 권리자로 하여금 이를 신뢰하게 하였고, 권리자가 그로부터 상당한 기간 내에 권리를 행사하였다면, 채무자의 소멸시효 완성 주장은 신의성실 원칙에 반하는 권리남용으로 허용될 수 없다.",
+     "과거사정리위원회가 진실규명신청에 따라 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 상당한 기간 내에 권리를 행사한 피해자 등에 대한 국가의 소멸시효 완성 주장은 권리남용에 해당한다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "위자료 액수",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "지연손해금 미가산 사정 등을 고려한 위자료가 과다하지 않음.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "국가(피고)가 과거사정리법의 적용 대상인 피해자의 진실규명신청을 받아 피고 산하 정리위원회에서 희생자로 확인 또는 추정하는 진실규명결정을 하였다면, 그 결정에 기초하여 피해자나 그 유족이 상당한 기간 내에 권리를 행사할 경우에, 피고가 적어도 소멸시효의 완성을 들어 권리소멸을 주장하지 아니할 것이라는 데 대한 신뢰를 가질 만한 특별한 사정이 있다고 봄이 타당하고"
+ },
+ {
+  "case": "2012다6035",
+  "date": "2014-08-20",
+  "file": "대법원_2014-08-20_2012다6035.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 상고: 도메인이름 사용에 의한 상표권 침해 및 손해액 5,000만 원",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "침해 불인정 및 손해액 산정 정당.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "피고 상고: 상표권 행사의 권리남용, 후행 등록상표 무효의 효과, 병행수입 항변",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "등록 후 무단 사용으로 주지성을 얻었더라도 상표권 행사는 권리남용 아님, 후행 등록상표 무효로 침해를 면하지 않음, 진정상품 병행수입 요건 불충족.",
+    "legal_rules": [
+     "등록상표와 동일·유사한 상표를 정당한 이유 없이 사용한 결과 주지성을 취득하였다는 사정만으로 상표권에 기한 침해금지·손해배상 청구가 권리남용이 되지 않는다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "계속적 상표권 침해로 인한 손해배상청구권의 단기시효(소 제기 3년 전 발생분)",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2009-12-08",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "lawful",
+    "holding_reason": "short_expired",
+    "holding_note": "피고는 2000. 5. 31.경부터 계속 침해. 소 제기일 2009. 12. 8.부터 3년 전(2006. 12. 8. 이전)에 발생한 침해로 인한 손해배상청구권은 3년 단기시효로 소멸하고, 그 이후 발생분은 소멸하지 않았다는 원심 판단을 지지(계속적 불법행위는 각 손해를 안 때부터 각별로 진행). 이후 발생분은 시효 미완성.",
+    "legal_rules": [
+     "불법행위가 계속적으로 행하여지는 결과 손해도 계속적으로 발생하는 경우 특별한 사정이 없는 한 그 손해는 날마다 새로운 불법행위에 기한 손해이므로, 민법 제766조 제1항의 소멸시효는 각 손해를 안 때부터 각별로 진행한다."
+    ]
+   }
+  ],
+  "quote": "불법행위가 계속적으로 행하여지는 결과 손해도 역시 계속적으로 발생하는 경우에는 특별한 사정이 없는 한 그 손해는 날마다 새로운 불법행위에 기하여 발생하는 손해이므로, 민법 제766조 제1항에서 정한 불법행위로 인한 손해배상청구권의 소멸시효는 그 각 손해를 안 때부터 각별로 진행된다고 보아야 한다."
+ },
+ {
+  "case": "2012다37343",
+  "date": "2014-09-04",
+  "file": "대법원_2014-09-04_2012다37343.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "생동성 시험자료 조작자에 대한 요양급여비용 손해배상과 손익상계",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대체의약품 비용 지급의무를 면한 이익을 이유로 손익상계를 인정한 원심은 손해·손익상계 법리 오해(파기).",
+    "legal_rules": [
+     "손익상계가 허용되려면 손해배상책임 원인행위로 피해자가 새로운 이득을 얻었을 뿐 아니라 그 이득이 배상할 손해의 범위에 대응하는 것이어야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국민건강보험공단의 생동성 시험자료 조작자에 대한 손해배상청구권 단기시효 기산점",
+    "kind": "limitation",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": true,
+    "claim_date": "2009-12-30",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_known",
+    "holding_note": "원심은 보건복지부장관의 급여중지 지시 공문을 받은 2006. 9. 29.경 손해 및 가해자를 알았다고 보아 그로부터 3년이 넘은 2009. 12. 30. 소 제기로 시효 완성 판단. 대법원은 식약청 발표와 일시적 급여중지 공문만으로는 가담자·위법행위 내용·손해의 확정적 발생을 현실적·구체적으로 인식했다고 볼 수 없다며 파기.",
+    "legal_rules": [
+     "민법 제766조 제1항의 '손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적이고도 구체적으로 인식한 때를 의미하고, 그 시점은 여러 객관적 사정과 손해배상청구가 사실상 가능하게 된 상황을 고려하여 합리적으로 인정하여야 한다.",
+     "다른 국가기관(식약청)이 알고 있던 사항을 피해자인 별개 기관이 모두 알았다고 단정할 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "제약회사(유니메드제약)의 불법행위책임 및 제약회사들에 대한 부당이득·채권자대위 청구",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공모·방조·관리감독의무 위반 불인정, 요양기관이 받은 요양급여비용이 법률상 원인 없다고 할 수 없어 부당이득 및 대위청구 배척(대위 부분 부적법).",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2013다215843",
+  "date": "2014-09-04",
+  "file": "대법원_2014-09-04_2013다215843.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부당한 공동행위(DDC 수수료 담합)로 인한 간접적 용역공급자의 손해배상청구 가부",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "간접구매자·간접적 용역공급자도 상당인과관계가 있으면 공정거래법 제56조 제1항에 따라 손해배상청구 가능, 원심의 책임 인정 정당.",
+    "legal_rules": [
+     "부당한 공동행위를 한 사업자로부터 직접 상품을 구입한 직접구매자뿐 아니라 간접구매자도 상당인과관계가 인정되는 한 손해배상청구를 할 수 있고, 이는 간접적 용역공급자에게도 마찬가지로 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공정거래법 제56조 손해배상청구권의 단기소멸시효 기산점(행정소송 판결 확정시)",
+    "kind": "limitation",
+    "act_date": "2005-03-01",
+    "know_date": "2009-03-26",
+    "know_unknown": false,
+    "claim_date": "2011-09-09",
+    "state_money": false,
+    "past_history": false,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "unlawful",
+    "holding_reason": "not_expired",
+    "holding_note": "공정위 처분의 취소소송이 다투어지는 동안은 인식 부족, 공동행위자 1인의 행정소송 판결 확정시 인식. 신용카드사들은 2009. 3. 26., VAN사들은 2009. 8. 27.부터 3년 진행, 2011. 9. 9. 소 제기로 시효 미완성. act_date는 인하 수수료 지급 개시 2005. 3.(일자 추정).",
+    "legal_rules": [
+     "공정거래법 제56조 제1항에 의한 손해배상청구권은 불법행위로 인한 손해배상청구권이므로 민법 제766조 제1항의 단기소멸시효가 적용된다.",
+     "'손해 및 가해자를 안 날'은 불법행위 요건사실을 현실적이고도 구체적으로 인식한 때를 의미한다.",
+     "공정위 처분이 행정소송으로 다투어지는 상황에서는 처분 사실만으로 인식하였다고 할 수 없고 행정소송 판결이 확정된 때 인식하였다고 보되, 공동행위자 1인에 대한 판결 확정으로 전부의 불법행위를 인식하였다고 본다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "담합으로 인한 손해액 산정(2차수거전표의 가상 경쟁수수료)",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2차수거전표에도 1차수거전표와 동일한 가상 경쟁수수료·실제수수료를 적용한 원심은 손해액 산정 법리 오해(파기). 피고 현대카드 상고는 상고이유서 미제출로 기각.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "공정거래법 제56조 제1항에 의한 손해배상청구권은 그 법적 성격이 불법행위로 인한 손해배상청구권이므로 이에 관하여는 민법 제766조 제1항의 단기소멸시효가 적용된다."
+ },
+ {
+  "case": "2007나4288",
+  "date": "2009-02-03",
+  "file": "부산고등법원_2009-02-03_2007나4288.md",
+  "outcome": "기타",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "강제징용 피해자의 일본 기업 상대 소송에 대한 국제재판관할권 및 준거법",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고의 국내 연락사무소 존재, 불법행위지 일부가 대한민국이어서 실질적 관련성 있어 국제재판관할 인정. 불법행위 청구는 대한민국법 또는 일본법, 임금 청구는 일본법이 준거법.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "일본 법원 패소확정판결의 승인 및 기판력",
+    "kind": "other",
+    "act_date": null,
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": null,
+    "state_money": null,
+    "past_history": null,
+    "minor_sexual": null,
+    "majority_date": null,
+    "abuse": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "일본 판결 승인이 선량한 풍속 기타 사회질서에 어긋나지 않아 민사소송법 제217조 요건 충족, 동일 청구는 기판력에 저촉되어 이유 없다고 하여 항소기각(고등법원 판결).",
+    "legal_rules": [
+     "외국 법원의 확정판결이 민사소송법 제217조 요건을 충족하면 동일한 소송을 우리 법원에 다시 제기하는 것은 그 기판력에 저촉된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "강제징용 손해배상채권의 장기소멸시효 완성 여부 및 시효항변의 권리남용 여부(대한민국법 적용 전제의 가정적 판단)",
+    "kind": "limitation",
+    "act_date": "1944-09-01",
+    "know_date": null,
+    "know_unknown": null,
+    "claim_date": "2000-05-01",
+    "state_money": false,
+    "past_history": true,
+    "minor_sexual": false,
+    "majority_date": null,
+    "abuse": false,
+    "holding": "lawful",
+    "holding_reason": "long_expired",
+    "holding_note": "반인도적 전쟁범죄 관련 채권이라는 사정만으로 시효 적용을 배제할 수 없고, 불법행위일은 물론 국교정상화일(1965. 6. 22.)이나 1974. 8.경부터 기산해도 10년이 지나 2000. 5. 1. 소 제기 전에 시효 완성. 청구권협정·일본 국내법은 법률상 장애사유가 아니어서 2005. 8. 26. 기산 주장 배척, 피고 태도만으로 권리남용 아님. act_date는 징용 시기 1944. 9.경(원고별 상이, 일자 추정).",
+    "legal_rules": [
+     "반인도적 전쟁범죄와 관련된 손해배상채권이라는 사정만으로 소멸시효의 적용을 배제할 수 없다.",
+     "'권리를 행사할 수 없는' 경우는 법률상 장애사유를 말하고, 사실상 권리의 존재나 행사 가능성을 알지 못한 것은 이에 해당하지 않는다.",
+     "채무자의 소멸시효 항변이 권리남용이 되는 것은 권리행사 방해, 객관적 장애사유, 시효원용 않을 듯한 태도로 인한 신뢰, 현저한 부당·불공평 등 특별한 사정이 있는 경우에 한한다."
+    ]
+   }
+  ],
+  "quote": "원고 등의 이 사건 손해배상채권에도 소멸시효 제도는 적용된다 할 것이므로, 특별한 사정이 없는 한 위 채권은 대한민국법에 의하더라도 불법행위를 한 날로부터 10년간 이를 행사하지 아니하면 시효로 소멸한다고 할 것인데(민법 제766조 제2항), 원고들이 주장하는 이 사건 불법행위가 있은 날로부터는 물론, 피고의 주장과 같이 그 이후 대한민국과 일본국의 국교가 정상화된 1965. 6. 22.로부터 기산하더라도 이 사건 소가 그로부터 10년이 이미 경과된 후인 2000. 5. 1. 제기되었음이 기록상 명백하므로"
+ }
+]
