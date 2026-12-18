@@ -154,3 +154,6 @@ import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
 import VerifiedJudgeKr.Gift.ScopeValidation
 import VerifiedJudgeKr.Gift.ScopeHoldout
+import VerifiedJudgeKr.Civil.Lease
+import VerifiedJudgeKr.Civil.LeaseLaws
+import VerifiedJudgeKr.Civil.LeaseCalibration
