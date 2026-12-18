@@ -73,6 +73,9 @@ import VerifiedJudgeKr.PIT.WithholdingLaws
 import VerifiedJudgeKr.PIT.WithholdingCalibration
 import VerifiedJudgeKr.PIT.WithholdingValidation
 import VerifiedJudgeKr.PIT.WithholdingHoldout
+import VerifiedJudgeKr.PIT.CapitalAsset
+import VerifiedJudgeKr.PIT.CapitalAssetLaws
+import VerifiedJudgeKr.PIT.CapitalAssetCalibration
 import VerifiedJudgeKr.NTS.SecondaryLiability
 import VerifiedJudgeKr.NTS.SecondaryLiabilityLaws
 import VerifiedJudgeKr.NTS.SecondaryLiabilityCalibration
