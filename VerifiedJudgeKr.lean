@@ -172,3 +172,5 @@ import VerifiedJudgeKr.Crim.TrafficAccidentHoldout
 import VerifiedJudgeKr.Civil.TortLimitation
 import VerifiedJudgeKr.Civil.TortLimitationLaws
 import VerifiedJudgeKr.Civil.TortLimitationCalibration
+import VerifiedJudgeKr.Civil.TortLimitationValidation
+import VerifiedJudgeKr.Civil.TortLimitationHoldout

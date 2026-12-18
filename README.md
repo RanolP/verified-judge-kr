@@ -49,6 +49,7 @@
 | 주택임대차 대항력·우선변제·소액임차인 | 주택임대차보호법 §3·§3의2·§8 | 67/82 (65) | 27/29 (27) | 34/45 (literal 31) | [docs/lease3](docs/lease3/README.md) |
 | 음주운전·음주측정거부 | 도로교통법 §44·§148의2, 구 §41·§107의2 | 48/48 (46) | 15/21 (14) | 13/15 (literal 11) | [docs/dui44](docs/dui44/README.md) |
 | 교통사고처리 특례 | 교통사고처리특례법 §3·§4 | 21/22 (20) | 17/19 (17) | 22/24 (literal 20) | [docs/traffic3](docs/traffic3/README.md) |
+| 불법행위 손해배상청구권 소멸시효 | 민법 §766, 국가재정법 §96 | 76/96 (55) | 44/65 (42) | 54/76 (literal 51) | [docs/tort766](docs/tort766/README.md) |
 | 명예훼손·모욕 | 형법 §307~§312, 정보통신망법 §70 | 102/102 (86) | 59/63 (50) | | [docs/defamation](docs/defamation/README.md) |
 | 저작권 침해 | 저작권법 §2, §35의3·§35의5, §136 등 | 127/127 (122) | 78/88 (78) | | [docs/copyright](docs/copyright/README.md) |
 
