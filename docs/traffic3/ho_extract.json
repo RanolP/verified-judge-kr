@@ -1,0 +1,1583 @@
+[
+ {
+  "case": "83도1296",
+  "date": "1983-07-12",
+  "file": "대법원_1983-07-12_83도1296.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "안전운전의무 위반 범칙금 납부 후 업무상과실치상죄 처벌이 이중처벌인지",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "안전운전의무 위반행위와 업무상과실치상행위는 별개이므로 범칙금 납부 후 교통사고처리특례법위반으로 처벌해도 이중처벌이 아니라고 보아, 면소 주장을 배척하고 원심을 유지하였다.",
+    "legal_rules": [
+     "도로교통법상 안전운전의무 위반행위와 업무상과실치상행위는 별개이므로 안전운전의무 위반으로 범칙금을 납부하였어도 업무상과실치상으로 처벌하는 것은 이중처벌이 아니다."
+    ]
+   }
+  ],
+  "quote": "도로교통법 제43조 소정의 안전운전의무 위반행위와 차량운전중 과실로 인체에 상해를 입히는 업무상과실치상행위는 별개의 것이라 할 것이므로 피고인이 안전운전의무 위반으로 통고처분에 따른 범칙금을 납부하였다 하여도 피고인을 교통사고처리특례법 제3조 위반죄 (업무상 과실치상)로 처벌한다 하여 이중처벌이라 할 수 없다."
+ },
+ {
+  "case": "83도1052",
+  "date": "1983-09-13",
+  "file": "대법원_1983-09-13_83도1052.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "피해자의 오빠의 처벌불원 의사표시가 제3조 제2항 본문의 피해자 의사표시로 되는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": false,
+    "holding": "lawful",
+    "holding_reason": "consent",
+    "holding_note": "피해자의 오빠가 제1심 법정에서 처벌불원 의사를 표시하였으나 피해자의 대리행위라고 인정할 자료가 없으므로 피해자의 처벌불원 의사표시로 볼 수 없다. 따라서 유죄로 판단한 원심은 제3조 제2항에 위반되지 않는다고 하여 상고를 기각하였다.",
+    "legal_rules": [
+     "피해자 아닌 친족(오빠)의 처벌불원 의사표시는 피해자의 대리행위로 인정할 자료가 없는 한 교통사고처리특례법 제3조 제2항의 피해자의 명시한 의사로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "피해자의 오빠의 제1심 법정에서의 진술중에서 피고인의 처벌을 불원하는 의사표시를 하였다는 사실만으로는, 달리 피해자의 대리행위라고 인정할 자료가 없는 이상 원심의 유죄판결이 교통사고처리특례법 제3조 제2항 규정에 위반한 위법판결이라고 할 수 없다."
+ },
+ {
+  "case": "83도3006",
+  "date": "1984-03-13",
+  "file": "대법원_1984-03-13_83도3006.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "치료기간 미상 기재 공소사실의 특정 여부",
+    "kind": "other",
+    "event_date": "1983-01-05",
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "치상의 치료기간은 필요적 기재사항이 아니므로 공소사실은 특정되었다고 보았다.",
+    "legal_rules": [
+     "치상의 경우 치료기간은 공소사실의 필요적 기재사항이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "버스운전자(피고인 2)의 과실 인정 여부",
+    "kind": "other",
+    "event_date": "1983-01-05",
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "중앙선을 침범해 경쟁하던 상대 버스가 반대차선을 가로막을 것을 예견하거나 회피할 수 있었다고 인정하기 어려운데도 과실을 인정한 원심은 심리미진·채증법칙 위반이라 하였다.",
+    "legal_rules": [
+     "운전자가 예견하거나 회피할 수 없었던 사고에 대하여는 과실을 인정하기 어렵다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "사후영장 없는 긴급검증조서의 증거능력",
+    "kind": "other",
+    "event_date": "1983-01-05",
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사후영장을 받지 않은 형사소송법 제216조 제3항 검증조서는 증거능력이 없으나 피고인 1에 대하여는 다른 증거로 충분하여 판결에 영향이 없다고 보았다.",
+    "legal_rules": [
+     "형사소송법 제216조 제3항에 의한 영장 없는 검증 후 사후영장을 받지 않은 검증조서는 유죄의 증거로 할 수 없다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "회사가 운전자들을 위해 한 피해자 합의(가해자를 갑 또는 회사로 기재)가 갑·을 모두에게 효력이 있는지",
+    "kind": "exception",
+    "event_date": "1983-01-05",
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": true,
+    "holding": "unlawful",
+    "holding_reason": "consent",
+    "holding_note": "사용자인 회사가 피용인인 피고인들을 위하여 피해자들과 합의한 것이므로 합의서에 가해자가 갑 또는 회사로 기재되었더라도 특단의 사정이 없는 한 두 피고인 모두에게 효력이 있다. 원심이 피고인 김성태에 대해 해당 피해자 부분을 공소기각하지 않고 상상적 경합으로 처단한 것은 반의사불벌죄 법리오해라 하여 파기하였다.",
+    "legal_rules": [
+     "사용자인 회사가 사고차량 운전자들을 위하여 피해자와 합의한 경우 합의서상 가해자 기재가 일부 운전자 또는 회사로 되어 있어도 특단의 사정이 없는 한 운전자 모두에 대하여 합의의 효력이 있다.",
+     "상상적 경합관계에 있는 수죄 중 일부만 유죄인 경우와 전부 유죄인 경우는 양형에 차이가 생길 수 있으므로 그 판단오류는 판결결과에 영향을 미친다."
+    ]
+   }
+  ],
+  "quote": "사고차량 운전자인 피고인(갑), (을)을 위하여 사용자인 회사가 합의를 하고 그 합의서를 작성함에 있어 일부 피해자들과 사이의 합의서에는 피고인(갑)이 가해자로 기재하였고 일부와의 합의서에는 피고인(갑)의 소속 회사를 가해자로 기재하였음이 인정된다면 위의 합의는 회사가 그 피용인인 피고인(갑), (을)을 위하여 합의를 한 것으로서 특단의 사정이 없는 한 피고인(갑), (을) 두 사람에 대하여 모두 합의의 효력이 있다고 함이 상당하다."
+ },
+ {
+  "case": "84도182",
+  "date": "1984-03-27",
+  "file": "대법원_1984-03-27_84도182.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "중앙선이 그어져 있지 않은 교차로에서의 충돌이 중앙선 침범 사고인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": true,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "사고지점이 중앙선이 그어져 있지 않은 교차로이므로 중앙선 침범 사고라 할 수 없고, 공제조합에 가입된 차량 운전자에 대한 공소는 무효라 하여 공소기각한 제1심을 유지한 원심을 수긍하였다.",
+    "legal_rules": [
+     "중앙선이 그어져 있지 않은 교차로에서의 충돌사고는 중앙선을 침범함으로써 야기한 사고라 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "이 사건 충돌사고지점은 중앙선이 그어져 있지 않은 교차로라면 이 사건 사고는 중앙선을 침범함으로써 야기한 사고라 할 수 없다."
+ },
+ {
+  "case": "84도240",
+  "date": "1984-04-24",
+  "file": "대법원_1984-04-24_84도240.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "근접거리에서 중앙선을 침범해 들어온 자전거와 충돌한 오토바이 운전자의 과실 유무",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "자기 차선을 정상 진행하던 피고인이 근접거리에서 갑자기 중앙선을 침범해 들어온 자전거를 예견해 감속할 주의의무까지 지지 않는다고 보아 무죄를 선고한 원심을 유지하였다.",
+    "legal_rules": [
+     "자기 차선을 정상 운행하는 운전자는 대향차선의 자전거가 근접거리에서 갑자기 중앙선을 침범해 들어올 것까지 예견하여 감속할 주의의무가 없다."
+    ]
+   }
+  ],
+  "quote": "피해자가 방향조작을 잘못하여 피고인의 차선으로 침범하여 들어왔다면 그러한 상황하에서는 피고인에게 자전거가 피고인의 운행차선 전방으로 진입해 들어올 것까지를 예견해서 감속하는 등 충돌을 방지할 주의의무를 위반하였다고 탓할 수 없다 할 것이다."
+ },
+ {
+  "case": "84도1695",
+  "date": "1984-09-25",
+  "file": "대법원_1984-09-25_84도1695.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "야간 무등화 자전거의 차도 무단횡단을 예상할 주의의무 유무",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "야간에 무등화 자전거가 차도를 무단횡단하는 경우까지 예상하여 감속·서행할 주의의무는 없다고 보아 전방주시의무 위반 과실이 없다며 무죄로 본 원심을 유지하였다.",
+    "legal_rules": [
+     "운전자에게 야간에 무등화인 자전거를 타고 차도를 무단횡단하는 경우까지 예상하여 감속하고 반대차선 동태까지 살피며 서행할 주의의무는 없다."
+    ]
+   }
+  ],
+  "quote": "운전자에게 야간에 무등화인 자전거를 타고 차도를 무단횡단하는 경우까지를 예상하여 제한속력을 감속하고 잘 보이지 않는 반대차선상의 동태까지 살피면서 서행운행할 주의의무가 있다고 할 수 없다."
+ },
+ {
+  "case": "84도2208",
+  "date": "1985-03-12",
+  "file": "대법원_1985-03-12_84도2208.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "정지선(706번) 표지만 있는 횡단보도에서 일시정지하지 않은 것이 제3조 제2항 단서 제1호의 안전표지 지시위반인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "signal",
+    "exception_met": true,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "lawful",
+    "holding_reason": "exception_applies",
+    "holding_note": "원심은 706번 정지선 표지는 일시정지를 지시하는 표지가 아니고 자전거 탄 사람은 보행자가 아니라며 공소기각하였다. 대법원은 횡단보도의 일시정지를 표시하는 노면표지는 706번뿐이므로 그 표지만 있는 횡단보도에서 일시정지 없이 운행하면 단서 제1호에 해당한다고 보아 원심을 파기환송하였다.",
+    "legal_rules": [
+     "도로교통법시행규칙 별표 1의 706번 정지선표지만 되어 있는 횡단보도에서 일시정지함이 없이 자동차를 운행하면 교통사고처리특례법 제3조 제2항 단서 제1호의 '일시정지를 내용으로 하는 안전표지가 표시하는 지시에 위반하여 운전한 경우'에 해당한다."
+    ]
+   }
+  ],
+  "quote": "위 706번 표지만 되어 있는 횡단보도에서 일시정지함이 없이 자동차를 운행하면 교통사고처리특례법 제3조 제2항 단서 제1호 소정의 \"일시정지를 내용으로 하는 안전표지가 표시하는 지시에 위반하여 운전한 경우\"에 해당한다"
+ },
+ {
+  "case": "84도864",
+  "date": "1985-03-12",
+  "file": "대법원_1985-03-12_84도864.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "인도와 트럭 사이로 추월하려는 오토바이를 위해 정차·진로양보할 주의의무 유무(사망사고)",
+    "kind": "other",
+    "event_date": "1982-01-15",
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "편도 2차선 오르막길에서 트럭과 인도 사이 좁은 틈으로 추월하려던 오토바이가 스스로 균형을 잃고 충돌한 사고에서 트럭운전자에게 정차하거나 1차선으로 양보할 주의의무가 없다고 보아 무죄를 선고한 원심을 유지하였다.",
+    "legal_rules": [
+     "트럭과 인도 사이 좁은 틈으로 추월하려는 오토바이를 위해 트럭 운전자가 일시 정차하거나 다른 차량이 진행 중인 1차선으로 진로를 양보할 주의의무까지 있다고 보기 어렵다."
+    ]
+   }
+  ],
+  "quote": "트럭 운전자에게 동 오토바이를 추월시키기 위하여 트럭을 일시 정차하거나 위 오토바이보다 속력을 더 내어 자기차선도 아니고 더우기 택시등 다른 차량이 계속하여 진행해오는 1차선 쪽으로 그 진로를 양보할 주의의무까지 있다고 보기 어렵다."
+ },
+ {
+  "case": "84도3031",
+  "date": "1985-03-12",
+  "file": "대법원_1985-03-12_84도3031.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "중앙선 침범 후 되돌아간 오토바이가 다시 침범할 경우까지 대비할 주의의무 유무",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "자기 차선으로 되돌아간 오토바이가 다시 중앙선을 침범하여 달려들 경우까지 예상해 대비할 주의의무가 없다고 보아 무죄를 선고한 원심을 유지하였다.",
+    "legal_rules": [
+     "운전자는 중앙선을 침범하였다가 자기 차선으로 되돌아간 오토바이가 다시 중앙선을 침범하여 달려들 경우까지 예상하여 대비할 주의의무는 없다."
+    ]
+   }
+  ],
+  "quote": "위 운전자로서는 자기차선으로 되돌아간 오토바이가 다시 중앙선을 침범하여 달려들 경우까지 예상하여 이에 대비할 주의의무는 없다."
+ },
+ {
+  "case": "84도2194",
+  "date": "1985-04-09",
+  "file": "대법원_1985-04-09_84도2194.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사업용 차량의 지급기준 한정 종합보험이 제4조 제2항의 보험에 해당하는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "undetermined",
+    "holding_reason": "insured",
+    "holding_note": "원심은 확정판결상 배상금 전액을 보상하는 보험에 가입되었다고 보고 공소기각하였다. 대법원은 사업용 차량은 지급기준에 따른 금액만 배상하는 약관이고 가입증명서에 '제4조의 규정에 의한 증명이 아니다'라고 기재되어 있어 제4조 제2항의 보험이 아닐 여지가 있으므로 약관 내용을 더 심리해 공소제기 적법 여부를 가려야 한다며 파기환송하였다.",
+    "legal_rules": [
+     "제3조 제2항 본문의 죄를 범한 운전자에 대하여 공소를 제기할 수 없는 경우라고 하기 위하여는 그 차량이 제4조 제2항의 보험(종국적으로 확정판결 등에 의한 손해배상금 전액을 보상하는 보험)에 가입되었는지를 심리판단하여야 한다.",
+     "사업용 차량의 자동차종합보험 약관이 대인배상보험금 지급기준에 의하여 산출한 금액과 비용만을 배상하기로 되어 있다면 제4조 제2항의 보험에 해당하지 않는다고 볼 여지가 있다."
+    ]
+   }
+  ],
+  "quote": "사고차량이 사업용인 경우 위 약관에 의한 보험은 교통사고처리특례법 제4조 제2항 소정의 보험에 해당하지 않는다고 볼 여지가 있으므로 위 약관의 내용을 더 심리확정한 다음 공소제기의 적법여부를 가려야 한다."
+ },
+ {
+  "case": "85도384",
+  "date": "1985-05-14",
+  "file": "대법원_1985-05-14_85도384.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "급브레이크로 미끄러져 중앙선을 넘어 전복된 사고가 단서 제2호 중앙선 침범에 해당하는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "폭우 중 급브레이크를 밟은 과실로 미끄러져 중앙선을 넘어 언덕 아래로 전복되어 동승자가 다친 사고는 중앙선 침범행위가 직접 원인이 아니므로 단서 제2호를 적용할 수 없다고 본 제1심을 유지하고 검사의 비약적 상고를 기각하였다.",
+    "legal_rules": [
+     "단서 제2호의 중앙선을 침범한 경우란 사고차량의 중앙선 침범행위가 교통사고 발생의 직접적 원인이 된 경우를 말하고, 사고장소가 중앙선을 넘어선 지점인 모든 경우를 가리키는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "여기서 중앙선을 침범한 경우라 함은 사고차량의 중앙선침범행위가 교통사고 발생의 직접적 원인이 된 경우를 말하고 교통사고 발생장소가 중앙선을 넘어선 지점에 있는 모든 경우를 가리키는 것은 아니라 할 것"
+ },
+ {
+  "case": "84도2923",
+  "date": "1985-06-11",
+  "file": "대법원_1985-06-11_84도2923.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자전거를 피하려 중앙선을 넘어 추월 중 자전거가 도로 중앙으로 꺾어들어 충돌한 사고가 중앙선 침범 사고인지",
+    "kind": "exception",
+    "event_date": "1983-11-09",
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "사고장소가 중앙선을 넘어선 지점이기는 하나 자전거가 갑자기 도로 중앙으로 꺾어 들어와 일어난 사고로서 중앙선 침범 운전행위로 인한 것이 아니므로 예외규정에 해당하지 않는다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "단서 제2호 전단의 중앙선을 침범하였을 때란 교통사고가 중앙선을 침범하여 운전한 행위로 인하여 일어난 경우를 말하고 사고장소가 중앙선을 넘어선 지점인 모든 경우를 포함하는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "그 교통사고가 중앙선을 침범하여 운전한 행위로 인하여 일어난 경우를 말하는 것이고 교통사고장소가 중앙선을 넘어선 지점인 모든 경우를 포함하는 것은 아니다."
+ },
+ {
+  "case": "84도2012",
+  "date": "1985-06-11",
+  "file": "대법원_1985-06-11_84도2012.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보험료영수증이 제4조 제3항의 보험가입사실 증명서면(제5조 허위작성죄 객체)인지",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "보험료영수증은 보험가입사실증명서와 성질이 다르고 제4조 제2항의 취지가 기재되어 있지 않으므로 제4조 제3항의 서면이 아니다. 이를 허위작성한 행위를 제5조 제1항 위반으로 유죄 인정한 원심을 파기하였다.",
+    "legal_rules": [
+     "보험료영수증(납입증명서)은 제4조 제2항 소정 취지가 기재되어 있지 않으므로 제4조 제3항의 보험에 가입된 사실을 증명하는 서면이라고 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 영수증만으로는 교통사고로 인하여 사람을 살상한 차량이 위 법 소정의 보험에 가입된 여부를 확단할 수 있는 서면이라고 할 수 없어 위 영수증을 위 법 제4조 제3항의 보험에 가입된 사실을 증명하는 서면이라고 인정할 수는 없다."
+ },
+ {
+  "case": "85도1407",
+  "date": "1985-09-10",
+  "file": "대법원_1985-09-10_85도1407.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 교통사고처리특례법(1984.8.4 법률 제3744호로 개정되기 전의 것)",
+   "law_promulgation_no": "3744"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "횡단자를 피하려 급좌회전하여 중앙선을 넘어 택시와 충돌한 사고가 구법 단서 제2호 중앙선 침범에 해당하는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "전방 횡단자를 뒤늦게 발견하고 피하려 급히 좌회전해 중앙선을 침범하였다가 마주오던 택시와 충돌한 경우 부득이한 사유로 인한 침범이므로 예외규정에 해당하지 않는다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "구법 단서 제2호의 중앙선을 침범하였을 때란 중앙선을 침범하여 계속적인 침범운행을 한 행위로 교통사고를 발생케 하였거나, 계속적 침범운행은 없었더라도 부득이한 사유 없이 중앙선을 침범하여 교통사고를 발생케 한 경우를 뜻한다.",
+     "운행 당시 객관적 여건이 장애물을 피행하여야 하는 등 긴박하여 부득이 중앙선을 침범할 수밖에 없었다면 중앙선을 넘어선 지점에서 사고를 일으켰더라도 예외규정에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "운행당시 객관적인 여건이 장애물을 피행하여야 되는등 긴박하여 부득이 중앙선을 침범할 수 밖에 없었다면 그로 인하여 중앙선을 넘어선 지점에서 교통사고를 일으켰다 하더라도 위 처벌특례의 예외규정에 해당하지 아니한다."
+ },
+ {
+  "case": "84도1572",
+  "date": "1985-09-10",
+  "file": "대법원_1985-09-10_84도1572.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "육교 밑 횡단금지 차도로 뛰어든 보행자에 대한 버스운전자의 과실 유무(사망사고)",
+    "kind": "other",
+    "event_date": "1983-09-14",
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "육교를 눈앞에 둔 성인 보행자가 횡단금지 차도로 뛰어들 거동을 보이지 않았다면 운전자는 육교 이용을 신뢰하면 족하고, 제동거리 안에 있었는지 심리하지 않고 과실을 인정한 원심은 법리오해·심리미진이라며 파기환송하였다.",
+    "legal_rules": [
+     "보행자의 횡단이 금지된 육교 밑 차도를 주행하는 운전자는 보행자가 육교를 이용하여 횡단할 것을 신뢰하여 운행하면 족하고 불의에 뛰어드는 보행자를 예상하여 방지조치를 취할 업무상 주의의무는 없다.",
+     "속력을 낮추지 못한 잘못을 인정하려면 감속·정지조치로 충돌을 방지할 수 있었던 경우(제동거리 밖)이어야 한다."
+    ]
+   }
+  ],
+  "quote": "운전자로서는 일반보행자들이 교통관계법규를 지켜 차도를 횡단하지 아니하고 육교를 이용하여 횡단할 것을 신뢰하여 운행하면 족하다 할 것이고 불의에 뛰어드는 보행자를 예상하여 이를 사전에 방지해야 할 조치를 취할 업무상 주의의무는 없다."
+ },
+ {
+  "case": "85도1893",
+  "date": "1985-11-12",
+  "file": "대법원_1985-11-12_85도1893.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "보행자 적색신호에 무단횡단한 보행자에 대한 운전자의 과실 유무",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "교통이 빈번한 간선도로 횡단보도의 보행자 신호가 적색인 경우 운전자는 보행자가 신호를 지킬 것을 기대하면 되고 적색신호를 무시하고 뛰어나올 것까지 예견할 주의의무는 없다고 보아 무죄를 선고한 원심을 유지하였다.",
+    "legal_rules": [
+     "횡단보도 보행자 신호등이 적색인 경우 운전자에게 보행자가 적색신호를 무시하고 갑자기 뛰어나오리라는 것까지 예견하여 운전할 업무상 주의의무는 없다."
+    ]
+   }
+  ],
+  "quote": "교통이 빈번한 간선도로에서 횡단보도의 보행자 신호등이 적색으로 표시된 경우, 자동차운전자에게 보행자가 동 적색신호를 무시하고 갑자기 뛰어나오리라는 것까지 미리 예견하여 운전하여야 할 업무상의 주의의무까지는 없다."
+ },
+ {
+  "case": "85도1959",
+  "date": "1986-01-21",
+  "file": "대법원_1986-01-21_85도1959.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "트럭과 인도 사이로 무리하게 빠져나가려던 오토바이와의 충돌에 대한 트럭운전자의 과실 유무(사망사고)",
+    "kind": "other",
+    "event_date": "1984-12-05",
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "오토바이가 트럭과 인도 사이로 무리하게 빠져나가려다 트럭 뒷바퀴에 부딪친 사고로 보이므로, 트럭운전자에게 후방주시나 일시정차·감속으로 오토바이를 선행시킬 주의의무가 없다며 유죄로 인정한 원심을 파기환송하였다.",
+    "legal_rules": [
+     "선행 트럭 운전자에게 후방주시까지 하여 트럭과 인도 사이로 앞지르려는 오토바이를 발견하고 일시 정차하거나 속도를 낮추어 선행하도록 할 업무상 주의의무는 없다."
+    ]
+   }
+  ],
+  "quote": "피고인으로서는 후방주시까지 하여 뒤에서 오는 피해자의 오토바이를 발견하고 충돌을 방지할 조치를 취하여야 한다든가 나아가 선행차량이 일시 정차하거나 속도를 낮추어 앞지르려는 오토바이를 선행하도록 하여 줄 업무상 주의의무가 있다고 할 수 없다."
+ },
+ {
+  "case": "85도2651",
+  "date": "1986-02-25",
+  "file": "대법원_1986-02-25_85도2651.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이미 중앙선을 침범해 오는 오토바이를 목격한 운전자의 주의의무",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "반대방향 오토바이가 커브를 돌며 중앙선을 침범해 비정상 운행하는 것을 약 100m 전방에서 발견하고도 감속·피행 조치 없이 운행한 과실을 인정한 원심을 유지하였다.",
+    "legal_rules": [
+     "자기 차선을 운행하는 운전자는 반대방향 차량이 중앙선을 침범할 경우까지 예견할 의무는 없으나, 반대방향 차량이 이미 중앙선을 침범하여 비정상적 운행을 하고 있음을 목격한 경우에는 그 동태를 살피며 감속·피행하는 등 사고를 방지할 업무상 주의의무가 있다."
+    ]
+   }
+  ],
+  "quote": "반대방향에서 오는 차량이 이미 중앙선을 침범하여 비정상적인 운행을 하고 있음을 목격한 경우에는 자기의 진행전방에 돌입할 가능성을 예견하여 그 차량의 동태를 주의깊게 살피면서 속도를 줄여 피행하는 등 적절한 조치를 취함으로써 사고발생을 미연에 방지할 업무상 주의의무가 있다."
+ },
+ {
+  "case": "86도50",
+  "date": "1986-03-11",
+  "file": "대법원_1986-03-11_86도50.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 교통사고처리특례법(1984.8.4 법률 제3744호로 개정되기 전의 것)",
+   "law_promulgation_no": "3744"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "끼어드는 차량과의 충돌을 피하려 급정차하다 미끄러져 중앙선을 넘은 경우가 구법 단서 제2호 중앙선 침범인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "2차선 차량이 갑자기 끼어들자 충돌을 피하려 급정차했으나 빗길에 미끄러져 차체가 돌면서 중앙선을 넘어 승객이 다친 경우 중앙선 침범에 해당하지 않는다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "갑자기 자기 차선으로 들어오는 차량과의 충돌을 피하려 급정차하였으나 미끄러져 차체가 돌면서 중앙선을 넘어선 경우는 구법 제3조 제2항 단서 제2호의 중앙선을 침범한 경우에 해당하지 아니한다."
+    ]
+   }
+  ],
+  "quote": "편도 2차선도로의 1차선을 운행하던 차량이 같은 방향 2차선으로 진행하던 다른 차량이 갑자기 차선을 변경하여 자기차선으로 들어오는 것을 보고 충돌을 피하려고 급정차하였으나 바로 정차하지 못하고 차체가 왼쪽으로 돌면서 중앙선을 넘어선 경우라면 이는 구 교통사고처리특례법 제3조 제2항 단서 제2호에서 말하는 차선이 설치된 도로의 중앙선을 침범한 경우에 해당하지 아니한다."
+ },
+ {
+  "case": "86도76",
+  "date": "1986-07-22",
+  "file": "대법원_1986-07-22_86도76.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "빙판 내리막길에서 미끄러져 중앙선을 넘어 버스와 충돌한 사고가 단서 제2호 중앙선 침범인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": true,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "보험에 가입된 차량이 얼음이 언 내리막길에서 미끄러지며 중앙선을 넘어 마주오던 버스를 충격한 경우 계속적 침범운행이나 부득이한 사유 없는 침범이 아니므로 예외규정에 해당하지 않는다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "단서 제2호 전단의 중앙선 침범이란 교통사고 발생지점이 중앙선을 넘어선 모든 경우가 아니라 계속적인 중앙선 침범운행을 하였거나 부득이한 사유 없이 중앙선을 침범하여 사고를 일으킨 경우를 뜻한다."
+    ]
+   }
+  ],
+  "quote": "교통사고의 발생지점이 중앙선을 넘어선 모든 경우를 말하는 것이 아니라 계속적인 중앙선침범운행을 하였거나 부득이한 사유가 없이 중앙선을 침범하여 사고를 일으키게 한 경우를 뜻하는 것이다."
+ },
+ {
+  "case": "86도589",
+  "date": "1986-08-19",
+  "file": "대법원_1986-08-19_86도589.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "교차로 통과 직전 직진신호가 주의신호로 바뀐 경우 반대편 좌회전 차량에 대비할 주의의무 유무",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "교차로를 거의 통과할 무렵 주의신호로 바뀐 경우 신속히 빠져나가면 되고 반대편 대기차량이 미리 좌회전해 올 것까지 대비할 주의의무는 없다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "교차로를 거의 통과할 무렵 직진신호가 주의신호로 바뀐 경우 운전자는 신속히 교차로를 빠져나가면 되고 반대편 좌회전 대기차량이 미리 좌회전해 올 것을 예상하여 대비할 업무상 주의의무는 없다."
+    ]
+   }
+  ],
+  "quote": "교차로를 거의 통과할 무렵 직진신호가 주의신호로 바뀐 경우 자동차운전자로서는 계속 진행하여 신속히 교차로를 빠져나가면 되는 것이고 반대편에서 좌회전을 하기 위해 대기하던 차량이 주의신호임에도 미리 좌회전해 올지 모른다는 것을 예상하고 이에 대한 대비조치를 강구하면서까지 운전할 업무상 주의의무는 없다."
+ },
+ {
+  "case": "86도1142",
+  "date": "1986-09-09",
+  "file": "대법원_1986-09-09_86도1142.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "노견 정차차량을 1차 충격 후 핸들 과대조작으로 중앙분리대를 넘어 반대차선 차량과 충돌한 사고가 단서 제2호 중앙선 침범인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "정차차량을 뒤늦게 발견해 급정차하다 미끄러져 1차 충격 후 당황하여 핸들을 과대조작하는 바람에 중앙분리대를 넘어 반대차선 차량과 2차 충돌한 경우 단서 제2호에 해당하지 않는다고 본 원심을 수긍하였다.",
+    "legal_rules": [
+     "단서 제2호의 중앙선 침범이란 계속적인 침범운행으로 사고를 발생케 하였거나 부득이한 사유 없이 중앙선을 침범하여 사고를 발생케 한 경우를 뜻하고, 객관적 여건이 긴박하여 부득이 중앙선을 침범할 수밖에 없었다면 예외규정에 해당하지 아니한다."
+    ]
+   }
+  ],
+  "quote": "운행당시의 객관적인 여건이 장애물을 피행하여야 되는등 긴박하여 부득이 중앙선을 침범할 수 밖에 없었다면 그로 인하여 중앙선을 넘어선 지점에서 교통사고를 일으켰다 하더라도 위 처벌특례의 예외규정에 해당하지 아니한다."
+ },
+ {
+  "case": "84도473",
+  "date": "1986-09-23",
+  "file": "대법원_1986-09-23_84도473.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "피해자의 최초 진술조서상 처벌불원 기재가 명시한 처벌불원 의사인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": false,
+    "holding": "lawful",
+    "holding_reason": "consent",
+    "holding_note": "피해자가 사고 직후 제1회 진술조서에서 처벌을 원치 않는다고 하였으나 이후 보상하지 않으면 처벌을 원한다고 진술한 점, 상해 정도와 사고경위에 비추어 치료비가 해결되면 처벌을 원치 않는다는 취지로 보여 명시한 처벌불원 의사가 있었다고 할 수 없다며 유죄로 본 원심을 유지하였다.",
+    "legal_rules": [
+     "치료비 해결을 조건으로 한 취지의 처벌불원 진술이 제대로 기재되지 않은 진술조서의 기재만으로는 피해자의 처벌을 원하지 아니하는 명시한 의사가 있었다고 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "피해자가 사고운전사의 처벌을 원치않는 명시한 의사가 있은 것으로 볼수 없다고 판단한 사례"
+ },
+ {
+  "case": "86도1802",
+  "date": "1986-11-25",
+  "file": "대법원_1986-11-25_86도1802.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "내리막 교차로에서 신호·후방확인 없이 우회전하다 오토바이를 충격한 버스운전사의 업무상과실(사망사고)",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "우회전 신호도 없이 후방 확인 없이 우회전하다 오토바이 동승자를 치사케 한 버스운전사를 교통사고처리특례법 제3조 제1항, 형법 제268조로 처단한 원심을 유지하였다.",
+    "legal_rules": [
+     "우회전 신호를 보내지 않고 후방 차량 유무를 확인하지 않은 채 우회전하다 뒤따르던 오토바이를 충격한 버스운전사에게는 업무상 과실이 있다."
+    ]
+   }
+  ],
+  "quote": "시내버스 운전사가 편도 1차선의 약 10도정도 경사진 내리막길인 교차로에서 우회전 신호를 보내지도 않고 거울을 통하여 뒤따라 오는 차량이 있는지 여부를 확인함도 없이 우회전하다가 동버스의 우측 뒤를 따라오던 오토바이를 버스의 우측 뒷바퀴 부분 차체로 충격 사상케 한 경우, 교통사고처리특례법 제3조 제1항, 형법 제268조 위반의 죄로 처단한 것은 정당하다."
+ },
+ {
+  "case": "87도2173",
+  "date": "1987-12-22",
+  "file": "대법원_1987-12-22_87도2173.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "안전거리 미확보 과실이 있으나 앞 택시와의 충돌을 피하려 부득이 중앙선을 침범한 사고가 단서 제2호에 해당하는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "피고인에게 앞 택시와의 안전거리를 확보하지 않고 미끄러운 도로를 운행한 과실이 있더라도, 택시와의 충돌을 피하기 위해 부득이 중앙선을 침범할 수밖에 없었던 이상 중앙선 침범 사고에 해당하지 않는다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "단서 제2호 전단의 중앙선 침범이란 교통사고 발생지점이 중앙선을 넘어선 모든 경우가 아니라 계속적인 침범운행으로 사고를 발생케 하였거나 부득이한 사유 없이 중앙선을 침범하여 사고를 발생케 한 경우를 뜻한다."
+    ]
+   }
+  ],
+  "quote": "교통사고의 발생지점이 중앙선을 넘어선 모든 경우를 말하는 것이 아니라 중앙선을 침범하여 계속적인 침범운행을 한 행위로 인하여 교통사고를 발생케 하였거나 계속적인 침범운행은 없었다 하더라도 부득이한 사유가 없는데도 중앙선을 침범하여 교통사고를 발생케 한 경우를 뜻한다."
+ },
+ {
+  "case": "87도2171",
+  "date": "1988-03-22",
+  "file": "대법원_1988-03-22_87도2171.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "고인 빗물을 피하려 차선 변경 중 미끄러져 중앙선을 침범한 사고가 단서 제2호 전단에 해당하는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": true,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "lawful",
+    "holding_reason": "exception_applies",
+    "holding_note": "원심은 빗물을 피하려다 미끄러져 중앙선을 침범한 것이 부득이하다며 예외규정 해당을 부정하였다. 대법원은 고인 빗물은 장애물이라 할 수 없고, 과속 상태에서 핸들을 급히 꺾지 않는 한 단순 차선변경으로 미끄러질 수 없어 운전자가 지배할 수 없는 외부적 여건에 의한 것이 아니므로 부득이한 사유가 아니라고 보아 원심을 파기환송하였다.",
+    "legal_rules": [
+     "단서 제2호 전단의 중앙선 침범은 부득이한 사유 없이 중앙선을 침범하여 사고를 발생케 한 경우를 뜻한다.",
+     "부득이한 사유란 진행차선에 나타난 장애물을 피하기 위해 다른 적절한 조치를 취할 겨를이 없었다거나 운전자가 지배할 수 없는 외부적 여건으로 어쩔 수 없이 중앙선을 침범하게 되었다는 등 중앙선 침범 자체에 대하여 운전자를 비난할 수 없는 객관적 사정을 말한다.",
+     "비오는 날 전방의 고인 빗물을 피하려 차선을 변경하다 미끄러져 중앙선을 침범한 것은 부득이한 사유에 기한 것이라 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "이 때의 부득이한 사유라 함은 진행차선에 나타난 장애물을 피하기 위하여 다른 적절한 조치를 취할 겨를이 없었다거나 자기 차선을 지켜 운행하려고 하였으나 운전자가 지배할 수 없는 외부적 요건으로 말미암아 어쩔 수 없이 중앙선을 침범하게 되었다는 등 중앙선침범 자체에 대하여는 운전자를 비난할 수 없는 객관적 사정을 말한다."
+ },
+ {
+  "case": "88도1484",
+  "date": "1989-03-28",
+  "file": "대법원_1989-03-28_88도1484.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자동차전용도로 무단횡단 보행자에 대한 운전자의 과실 유무(사망사고)",
+    "kind": "other",
+    "event_date": "1987-02-16",
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "자동차전용도로에서는 특별한 사정이 없는 한 무단횡단 보행자를 예상해 급정차할 수 있도록 운전할 주의의무가 없는데, 특별한 사정을 심리하지 않고 과실을 인정한 원심을 파기환송하였다.",
+    "legal_rules": [
+     "자동차전용도로를 운행하는 운전자는 특별한 사정이 없는 한 무단횡단하는 보행자가 나타날 경우를 미리 예상하여 급정차할 수 있도록 운전해야 할 주의의무는 없다."
+    ]
+   }
+  ],
+  "quote": "자동차 전용도로를 운행하는 자동차의 운전자로서는 특별한 사정이 없는 한 무단횡단하는 보행자가 나타날 경우를 미리 예상하여 급정차할 수 있도록 운전해야 할 주의의무는 없다."
+ },
+ {
+  "case": "88도2010",
+  "date": "1989-05-23",
+  "file": "대법원_1989-05-23_88도2010.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "앞차 급정차로 충돌을 피하려다 미끄러져 중앙선을 넘어 횡단대기 보행자들을 친 사고가 단서 제2호에 해당하는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "앞차가 급정차하자 충돌을 피하려 핸들을 틀며 급제동했으나 미끄러져 중앙선을 넘어 보행자들을 충돌한 경우 중앙선 침범은 부득이한 것이어서 예외규정에 해당하지 않는다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "단서 제2호 전단의 중앙선 침범이란 교통사고가 중앙선을 침범하여 운전한 행위로 인하여 일어난 경우를 말하고, 중앙선을 넘어선 지점에서 일어난 모든 경우를 포함하는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "같은항 제2호 전단의 중앙선을 침범하였을 때라 함은 입법취지에 비추어 그 교통사고가 중앙선을 침범하여 운전한 행위로 인하여 일어난 경우를 말하고, 교통사고가 중앙선을 넘어선 지점에서 일어난 모든 경우를 포함하는 것은 아니다."
+ },
+ {
+  "case": "89도377",
+  "date": "1990-01-12",
+  "file": "대법원_1990-01-12_89도377.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "동승한 운전사와 조수 중 사고차량 운전자가 누구인지에 관한 사실인정",
+    "kind": "other",
+    "event_date": "1987-10-15",
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심이 든 증거들만으로는 피고인이 사고 당시 운전하였다고 인정할 수 없고 오히려 조수가 운전하였다는 변소가 수긍되는 면이 있으므로, 채증법칙 위반으로 원심을 파기환송하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "동승하고 있던 운전사와 조수 중 교통사고를 낸 자가 운전사라고 잘못 인정한 위법이 있다고 본 사례"
+ },
+ {
+  "case": "89도1774",
+  "date": "1990-02-09",
+  "file": "대법원_1990-02-09_89도1774.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "녹색신호에 따라 제한속도를 초과해 교차로를 직진하다 신호위반 오토바이와 충돌한 운전자의 과실 유무(사망사고)",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "녹색등화에 따라 직진하는 운전자는 다른 차량이 신호를 위반해 가로질러 올 것까지 예상할 주의의무가 없으므로 제한속도를 초과하였더라도 업무상과실치사 책임이 없다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "신호등에 의해 교통정리가 행해지는 교차로를 녹색등화에 따라 직진하는 운전자는 특별한 사정이 없는 한 다른 차량이 신호를 위반하여 앞을 가로질러 올 경우까지 예상하여 사고를 방지할 특별한 조치를 강구할 업무상 주의의무가 없고, 제한속도를 초과하였더라도 마찬가지이다."
+    ]
+   }
+  ],
+  "quote": "피고인이 녹색등화에 따라 사거리 교차로를 통과할 무렵 제한속도를 초과하였더라도, 신호를 무시한 채 왼쪽도로에서 사거리 교차로로 가로 질러 진행한 피해자에 대한 업무상 과실치사의 책임이 없다."
+ },
+ {
+  "case": "90도296",
+  "date": "1990-06-26",
+  "file": "대법원_1990-06-26_90도296.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "도로를 가로질러 후진해 차 뒷부분이 중앙선에 걸친 후 반대차선을 45도로 역주행하다 오토바이와 충돌한 것이 중앙선 침범인지",
+    "kind": "exception",
+    "event_date": "1988-03-07",
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": true,
+    "insured": true,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "lawful",
+    "holding_reason": "exception_applies",
+    "holding_note": "원심은 일시적 중앙선 침범이 사고의 직접 원인이 아니고 보험에 가입되어 있다며 공소기각을 유지하였다. 대법원은 후진으로 중앙선에 걸친 뒤 진행해야 할 차선이 아닌 반대방향 차선을 따라 운행한 것은 중앙선을 침범 통과하여 반대차선에 이른 경우와 같은 범주로서 단서의 중앙선 침범행위에 해당한다며 파기환송하였다.",
+    "legal_rules": [
+     "도로를 가로질러 후진하여 차 뒷부분이 중앙선에 걸친 후 진행하여야 할 차선이 아닌 반대방향 차선을 따라 운행한 것은 반대차선을 침범 운행하는 상태로서 제3조 제2항 단서의 중앙선 침범행위에 해당한다.",
+     "중앙선 침범을 예외사유로 둔 취지는 반대차선 운전자의 신뢰에 크게 어긋나고 사고 위험성이 큰 행위를 경과실 사고와 구별하려는 데 있다."
+    ]
+   }
+  ],
+  "quote": "진행하여야 할 차선을 따라 운행하지 아니하고 반대방향 차선을 따라 45도 각도로 운행하였다면 반대차선을 침범 운행하고 있는 상태에 놓여 있는 행위로서 처음부터 자신의 진행차선 위로 운행하다가 중앙선을 침범 통과하여 반대차선에 이른 경우와 같은 범주에 속하는 행위라 할 것 이므로 교통사고처리특례법 제3조 제2항 단서에서 말하는 중앙선침범행위에 해당한다고 보아야 할 것이다."
+ },
+ {
+  "case": "90도761",
+  "date": "1990-10-16",
+  "file": "대법원_1990-10-16_90도761.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "손수레를 끌고 횡단보도를 건너는 사람이 제3조 제2항 제6호의 보행자인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "crosswalk",
+    "exception_met": true,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "lawful",
+    "holding_reason": "exception_applies",
+    "holding_note": "원심은 손수레를 끄는 사람은 차의 운전자이므로 보행자가 아니라며 공소기각한 제1심을 유지하였다. 대법원은 손수레는 끌고 가는 것 외에 다른 이동방법이 없으므로 횡단보도를 건널 때는 보행자로 보호받아야 한다고 보아 원심을 파기환송하였다.",
+    "legal_rules": [
+     "손수레가 도로교통법상 '차'에 해당하더라도 손수레를 끌고 횡단보도를 건너는 사람은 교통사고처리특례법 제3조 제2항 제6호 및 도로교통법 제48조 제3호의 '보행자'에 해당한다."
+    ]
+   }
+  ],
+  "quote": "손수레를 끌고가는 사람이 횡단보도를 통행할 때에는 걸어서 횡단보도를 통행하는 일반인과 마찬가지로 보행자로서의 보호조치를 받아야 할 것이므로 손수레를 끌고 횡단보도를 건너는 사람은 교통사고처리특례법 제3조 제2항 제6호 및 도로교통법 제48조 제3호에서 규정한 '보행자'에 해당한다고 해석함이 상당하다."
+ },
+ {
+  "case": "90도1873",
+  "date": "1990-11-23",
+  "file": "대법원_1990-11-23_90도1873.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "피고인 트럭에 의한 사고인지에 관한 사실인정(채증법칙)",
+    "kind": "other",
+    "event_date": "1986-03-14",
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "목격자 진술, 트럭에서 수거된 털실과 피해자 스웨터의 동일성 감정 등에 비추어 피고인 트럭에 충격된 사고로 보아야 하는데도 무죄를 선고한 원심은 채증법칙 위반이라며 파기환송하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "교통사고처리특례법위반의 공소사실에 대하여 무죄를 선고한 것이 채증법칙위반의 위법을 저질렀다고 하여 원심판결을 파기한 사례"
+ },
+ {
+  "case": "90도2420",
+  "date": "1991-02-12",
+  "file": "대법원_1991-02-12_90도2420.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "정차 버스를 앞지르며 일부 중앙선을 침범한 상태에서 자기 진행차선 내 횡단자를 친 사고가 중앙선 침범사고인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "화물차 왼쪽 일부가 중앙선을 침범한 상태였으나 자기 진행차선 내에서 차체 오른쪽 부분으로 버스 앞에서 나온 횡단자를 친 것이므로 중앙선 침범행위로 인한 사고가 아니라고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "차체 일부가 중앙선을 침범한 상태였더라도 자기 진행차선 내에서 횡단자를 충격한 경우에는 중앙선 침범행위로 인하여 사고가 발생하였다고 볼 수 없어 단서 제2호의 중앙선침범사고에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "피고인의 중앙선침범행위로 인하여 위 교통사고가 발생하였다고 볼 수 없으므로 위 사고는 교통사고처리특례법 제3조 제2항 단서 제2호 소정의 중앙선침범사고에 해당하지 아니한다."
+ },
+ {
+  "case": "91도1746",
+  "date": "1991-09-10",
+  "file": "대법원_1991-09-10_91도1746.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "방향지시등 없이 1차선에서 우회전한 덤프트럭 운전자(피고인 1)의 과실(사망사고)",
+    "kind": "other",
+    "event_date": "1990-06-15",
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "후행차량의 동정을 살펴 진로양보를 기다려 우회전할 주의의무를 게을리한 피고인 1의 과실을 인정한 원심을 유지하고 상고를 기각하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "2차선을 진행하다 갑자기 우회전한 트럭과 충돌한 승용차 운전자(피고인 2)의 과실(사망사고)",
+    "kind": "other",
+    "event_date": "1990-06-15",
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1차선으로 중앙선 가까이 접근하며 방향지시등도 켜지 않은 트럭이 갑자기 우회전해 2차선으로 들어올 것을 예견하기 어려웠으므로 특별한 사정이 없는 한 피고인 2의 과실을 인정하기 어렵다며 그 부분 원심을 파기환송하였다.",
+    "legal_rules": [
+     "방향지시등을 켜지 않고 1차선으로 중앙선 가까이 접근한 선행 트럭이 갑자기 우회전하여 2차선으로 들어올 것을 후행 운전자가 예견하기 어려운 경우, 이를 예견할 다른 사정이나 회피가능성이 인정되지 않는 한 후행 운전자의 업무상 과실을 인정하기 어렵다."
+    ]
+   }
+  ],
+  "quote": "방향지시등을 켜지 않은 채 2차선 도로의 1차선상에서 우회전하는 화물차와 같은 방향의 2차선상을 운행하는 승용차가 충돌하여 발생한 교통사고처리특례법위반사건에 있어서 승용차 운전자의 과실을 인정하기 어렵다고 한 사례."
+ },
+ {
+  "case": "92도1137",
+  "date": "1992-07-28",
+  "file": "대법원_1992-07-28_92도1137.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "중앙선 없는 비포장도로에서 좌측으로 진행해 온 오토바이와 충돌한 승용차 운전자의 과실 유무",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "승용차가 도로 우측 끝에 거의 정지한 상태에서 교통법규를 어겨 도로 좌측으로 진행해 온 오토바이와 충돌한 것이므로 피고인에게 주의의무 위반의 과실이 없다며, 유죄로 인정한 원심을 파기환송하였다.",
+    "legal_rules": [
+     "중앙선이 없는 비포장도로라도 마주 오는 차가 도로 중앙 우측을 통행할 것으로 신뢰하는 것이 보통이므로 마주 오는 차가 중앙이나 좌측으로 진행해 올 것까지 예상할 주의의무는 없는 것이 원칙이다.",
+     "마주 오는 차가 이미 비정상적으로 중앙이나 좌측으로 진행해 오는 것을 목격한 경우에는 충돌을 방지할 적절한 조치를 취할 주의의무가 있으나, 적절한 조치를 취하였음에도 상대 운전자의 중대한 과실로 충돌을 방지할 수 없었다면 과실이 없다."
+    ]
+   }
+  ],
+  "quote": "자동차의 운전자가 업무상 요구되는 적절한 조치를 취하였음에도 불구하고 마주 오는 차의 운전자의 중대한 과실로 인하여 충돌사고의 발생을 방지할 수 없었던 것으로 인정되는 때에는 자동차의 운전자에게 과실이 있다고 할 수 없다."
+ },
+ {
+  "case": "91도2674",
+  "date": "1992-10-13",
+  "file": "대법원_1992-10-13_91도2674.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "횡단보도 진입 시 신호위반(단서 제1호) 사실의 인정 여부",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "signal",
+    "exception_met": false,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "피해자가 보행자 신호에 따라 횡단 중 사고를 당했다는 증거를 배척하고 피고인 진입 시 차량신호가 황색이었다는 증거도 없다고 한 원심의 사실인정을 수긍하였다. 황색등에 관한 원심의 설시는 가정적 판단이라 판결에 영향이 없다고 하였다.",
+    "legal_rules": [
+     "신호기에 황색등이 켜진 경우 차마는 정지선이나 횡단보도 직전 또는 교차로 직전에 정지하여야 하며 이미 교차로에 진입한 경우에는 신속히 교차로 밖으로 진행하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "단서 제1호 위반으로 공소제기된 경우 법원이 단서 제6호(횡단보도 보행자 보호의무) 위반 여부를 판단할 수 있는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "crosswalk",
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "공소장에 단서 제1호 위반사실을 들어 공소제기되었음이 명백하므로 현실적 공판심리 범위를 넘어 단서 제6호 위반 여부까지 판단할 수 없다고 한 원심을 정당하다고 보았다.",
+    "legal_rules": [
+     "교통사고처리특례법 제3조 제2항 단서 제1호 위반사실을 들어 공소가 제기된 경우 법원은 현실적인 공판심리의 범위를 넘어 같은 조항 단서 제6호의 위반 여부까지 판단할 수 없다."
+    ]
+   }
+  ],
+  "quote": "교통사고처리특례법 제3조 제2항 단서 제1호 위반사실을 들어 공소가 제기된 경우 법원이 현실적인 공판심리의 범위를 넘어 같은 조항 단서 제6호의 위반 여부까지 판단할 수는 없다."
+ },
+ {
+  "case": "92도2579",
+  "date": "1993-01-15",
+  "file": "대법원_1993-01-15_92도2579.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "녹색신호 직진 중 신호위반 좌회전 오토바이와 충돌한 운전자의 주의의무 및 과속과 사고 간 인과관계",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "녹색신호에 따라 직진하는 피고인은 대향 오토바이가 신호를 위반해 중앙선을 침범하며 좌회전해 올 것까지 예상할 주의의무가 없고, 과속이 있었더라도 사고와 상당인과관계가 없다고 본 원심을 유지하였다.",
+    "legal_rules": [
+     "신호등 있는 교차로를 녹색등화에 따라 직진하는 운전자는 대향차량이 신호를 위반하여 앞을 가로질러 좌회전할 경우까지 예상하여 특별한 조치를 강구할 업무상 주의의무가 없다.",
+     "그러한 경우 직진차량 운전자가 제한속도를 위반하여 과속운전한 잘못이 있더라도 그 잘못과 교통사고 발생 사이에 상당인과관계가 있다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 직진차량 운전자가 사고지점을 통과할 무렵 제한속도를 위반하여 과속운전한 잘못이 있었다 하더라도 그러한 잘못과 교통사고의 발생과의 사이에 상당인과관계가 있다고 볼 수 없다."
+ },
+ {
+  "case": "93도1118",
+  "date": "1993-08-13",
+  "file": "대법원_1993-08-13_93도1118.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "횡단보도상에 엎드려 있던 피해자에 대하여 단서 제6호 보행자 보호의무가 있는지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": null,
+    "fled": null,
+    "exception_item": "crosswalk",
+    "exception_met": false,
+    "insured": true,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "'보행자가 횡단보도를 통행하고 있는 때'는 도로를 횡단할 의사로 통행하는 경우에 한하므로 횡단보도상에 엎드려 있던 피해자에 대하여는 보행자 보호의무가 없다. 단서에 해당하지 않고 공제조합에 가입되어 있어 제1심 유죄판결을 취소하고 공소기각한 원심을 정당하다고 보았다.",
+    "legal_rules": [
+     "도로교통법 제48조 제3호의 '보행자가 횡단보도를 통행하고 있는 때'란 사람이 횡단보도에 있는 모든 경우가 아니라 도로를 횡단할 의사로 횡단보도를 통행하고 있는 경우에 한한다.",
+     "횡단보도상에 엎드려 있던 피해자에 대하여는 횡단보도상의 보행자 보호의무가 없다."
+    ]
+   }
+  ],
+  "quote": "도로교통법 제48조 제3호의 보행자가 횡단보도를 통행하고 있는 때라고 함은 사람이 횡단보도에 있는 모든 경우를 의미하는 것이 아니라 도로를 횡단할 의사로 횡단보도를 통행하고 있는 경우에 한한다 할 것이므로 피해자가 사고 당시 횡단보도상에 엎드려 있었다면 횡단보도를 통행하고 있었다고 할 수 없음이 명백하여 그러한 피해자에 대한 관계에 있어서는 횡단보도상의 보행자 보호의무가 있다고 할 수 없다."
+ },
+ {
+  "case": "94도548",
+  "date": "1994-04-26",
+  "file": "대법원_1994-04-26_94도548.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "차량진행신호에 따라 진행 중 횡단보도를 신호무시 무단횡단한 오토바이를 친 운전자의 과실 유무(사망사고)",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "제한속도를 준수하며 차량진행신호에 따라 진행한 운전자는 오토바이가 신호를 무시하고 횡단보도를 무단횡단할 것까지 예상할 주의의무가 없고, 횡단하려고 서 있는 것을 미리 발견하였더라도 마찬가지라고 보아 무죄를 선고한 원심을 유지하였다.",
+    "legal_rules": [
+     "차량진행신호에 따라 제한속도를 준수하며 진행하는 운전자는 오토바이가 신호를 무시하고 횡단보도를 갑자기 무단횡단할 경우까지 예상하여 사고예방 조치를 취할 업무상 주의의무가 없다."
+    ]
+   }
+  ],
+  "quote": "횡단보도에서 갑자기 무단횡단하던 오토바이운전자를 치어 사망케 한 승용차운전자에게 과실이 없다고 본 사례."
+ },
+ {
+  "case": "94도995",
+  "date": "1994-06-28",
+  "file": "대법원_1994-06-28_94도995.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "'ㅓ'자형 교차로에서 중앙을 넘어 달려든 무면허 오토바이와 충돌한 트럭운전자의 과실 유무(신뢰의 원칙, 사망사고)",
+    "kind": "other",
+    "event_date": null,
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "교차로 직전 일시정지·서행하지 않았더라도 우회전하던 오토바이가 피고인 차선으로 넘어올 것까지 예측할 의무는 없어 사고 원인이 되었다고 할 수 없고, 급제동·피양조치를 다하였다며 무죄를 선고한 원심을 유지하였다.",
+    "legal_rules": [
+     "신뢰의 원칙상 교차로를 진행하는 운전자는 교차로에서 우회전하는 오토바이가 핸들 조작을 잘못하여 자기 진행차선으로 넘어올 것까지 예측하여 피양조치를 취할 의무는 없다."
+    ]
+   }
+  ],
+  "quote": "'ㅓ'자형의 교차로에서 발생한 교통사고에서 이른바 신뢰의 원칙을 적용하여 운전자에게 과실이 없다고 한 사례."
+ },
+ {
+  "case": "95도382",
+  "date": "1995-07-11",
+  "file": "대법원_1995-07-11_95도382.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "반대차선 소로에서 중앙선을 넘어 진입한 오토바이와 충돌한 운전자의 과실 유무",
+    "kind": "other",
+    "event_date": "1993-07-16",
+    "injury_only": true,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "두 줄 황색중앙선이 있는 직선도로 운전자는 반대차선 소로에서 진입하는 차량이 중앙선을 침범해 자기 차선에 진입하는 범법행위까지 예상할 의무가 없고 회피가능성도 보기 어려운데 과실을 인정한 원심(고등군사법원)을 파기환송하였다.",
+    "legal_rules": [
+     "두 줄 황색중앙선이 있는 직선도로 운전자는 특별한 사정이 없는 한 상대방향 차량이 중앙선을 넘어 진입하지 않으리라고 믿으면 되고, 반대차선에 연결된 소로에서 진입하는 차량이 중앙선을 침범해 자기 차선에 진입하는 범법행위까지 예상하여 서행하거나 동태를 예의주시할 의무는 없다."
+    ]
+   }
+  ],
+  "quote": "반대차선에 연결된 소로에서 주도로로 진입하는 차량이 있다고 하더라도 그 차량이 법률상 금지된 중앙선을 침범하여 자기가 진행하는 차선에 진입하는 범법행위까지를 예상하여 자기가 운전하는 차량을 서행하거나 일일이 그 차량의 동태를 예의주시할 의무가 있다고 할 수 없다."
+ },
+ {
+  "case": "95도1928",
+  "date": "1995-12-08",
+  "file": "대법원_1995-12-08_95도1928.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "교차로 입구에서 약 29m 떨어진 횡단보도 위 차량신호기의 정지신호를 위반해 교차로에서 좌회전 차량과 충돌한 것이 단서 제1호 신호위반인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "signal",
+    "exception_met": true,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "lawful",
+    "holding_reason": "exception_applies",
+    "holding_note": "원심은 위 신호기가 횡단보도 보행자 보호용일 뿐 교차로 통행 지시 신호기가 아니라며 공소기각한 제1심을 유지하였다. 대법원은 교차로의 성상·규모, 신호기 위치, 교차로 입구 정지선의 존재 등에 비추어 그 신호기는 교차로를 통과하는 모든 차량에 대한 지시를 표시하는 것이므로 정지신호를 무시하고 진행하다 낸 사고는 단서 제1호의 신호위반 사고라며 파기환송하였다.",
+    "legal_rules": [
+     "교차로 부근 차량신호기가 교차로 통과 차량의 통행방법을 지시하는지는 교차로의 성상 및 규모, 신호기와 교차로의 거리, 피관측 방향, 주변 다른 신호기의 위치·형태 및 신호연계체계 등을 종합하여 판단한다.",
+     "신호기가 반드시 교차로를 가로질러 설치되어야만 교차로 통행방법을 지시하는 신호기로 볼 수 있는 것은 아니다.",
+     "교차로 입구에서 약 29m 떨어진 횡단보도 위의 차량신호기도 사정에 따라 교차로를 통과하는 모든 차량에 관한 지시를 표시하는 신호기로 볼 수 있고, 그 정지신호를 위반해 사고를 낸 경우 단서 제1호의 신호위반에 해당한다."
+    ]
+   }
+  ],
+  "quote": "차량신호기가 비록 교차로 입구로부터 약 29m 떨어진 횡단보도 위에 설치되어 있다고 하더라도 이는 횡단보도를 통행하는 보행자를 보호하기 위하여 그 횡단보도를 지나는 차량들에 대한 지시를 표시하는 신호기일 뿐 아니라, 교차로를 통과하는 모든 차량들에 관한 지시를 표시하는 신호기라고 본 사례."
+ },
+ {
+  "case": "96도2030",
+  "date": "1996-12-20",
+  "file": "대법원_1996-12-20_96도2030.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "야간에 미등·차폭등 없이 굽은 도로 2차선에 걸쳐 주차한 행위와 오토바이 추돌 사망사고 사이의 인과관계",
+    "kind": "other",
+    "event_date": "1995-03-27",
+    "injury_only": false,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사고지점 조명으로 장애물 식별이 어렵지 않았다는 사실인정은 경험칙상 수긍하기 어렵고 주차가 교통에 지장이 없었다고 단정할 수도 없으므로, 미등 미점등 등으로 피해자가 화물차를 뒤늦게 발견해 사고가 난 것인지 더 심리했어야 한다며 무죄를 유지한 원심을 파기하였다.",
+    "legal_rules": [
+     "주차가 금지된 장소가 아니더라도 밤중에 도로 가장자리에 주차하는 운전자는 미등과 차폭등을 켜 주차사실을 쉽게 식별할 수 있도록 하고 다른 교통에 장해가 되지 않도록 주차할 법령상 의무가 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "도로상 주차로 교통에 장해를 끼친 행위가 도로법 제47조 제3호에 해당하는지",
+    "kind": "other",
+    "event_date": "1995-03-27",
+    "injury_only": null,
+    "fled": null,
+    "exception_item": null,
+    "exception_met": null,
+    "insured": null,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "도로법 제47조 제3호는 도로 손궤나 장애물 적치와 동일시할 정도로 도로관리·교통에 지장을 끼치는 행위를 말하므로 도로상 주차는 이에 해당하지 않는다고 보아 원심 판단을 수긍하되, 상상적 경합 관계라 함께 파기하였다.",
+    "legal_rules": [
+     "도로법 제47조 제3호의 행위는 같은 조 제1, 2호의 도로 손궤나 장애물 적치와 동일시할 수 있을 정도로 도로관리 및 교통에 지장을 끼치는 행위를 말하고, 도로상 주차로 교통에 장해를 끼치는 행위는 도로교통법상 처벌대상일 뿐 이에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": "야간에 2차선의 굽은 도로 상에 미등과 차폭등을 켜지 않은 채 화물차를 주차시켜 놓음으로써 오토바이가 추돌하여 그 운전자가 사망한 사안에서, 주차행위와 사고발생 사이에 인과관계가 없다고 보아 무죄를 선고한 원심판결을 심리미진 등을 이유로 파기한 사례."
+ },
+ {
+  "case": "98도832",
+  "date": "1998-07-28",
+  "file": "대법원_1998-07-28_98도832.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "피고인 차량이 직접 중앙선을 넘어 마주오던 차량들을 들이받은 사고(피해자 공소외 6, 7, 8 외 3인 상해)가 중앙선 침범사고인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": true,
+    "insured": true,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "lawful",
+    "holding_reason": "exception_applies",
+    "holding_note": "피고인이 운전 조작 미숙으로 급차선변경해 1차선 차량을 들이받고 곧바로 중앙선을 침범해 마주오던 차량들을 들이받은 것이므로, 들이받혀 부득이 중앙선을 넘었다는 피고인 주장을 배척한 원심 판단을 정당하다고 보았다.",
+    "legal_rules": [
+     "단서 제2호 전단의 중앙선 침범이란 부득이한 사유 없이 중앙선을 침범하여 교통사고를 발생케 한 경우를 뜻하고, 부득이한 사유란 장애물을 피하기 위해 다른 적절한 조치를 취할 겨를이 없었다거나 운전자가 지배할 수 없는 외부적 여건으로 어쩔 수 없이 중앙선을 침범하게 되는 등 중앙선 침범 자체에 운전자를 비난할 수 없는 객관적 사정이 있는 경우를 말한다.",
+     "중앙선 침범행위가 교통사고 발생의 직접적인 원인이 된 이상 사고장소가 반대차선이어야 할 필요는 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "피고인 차량에 들이받힌 차량이 밀려 중앙선을 넘어 마주오던 차량과 충돌한 사고(피해자 공소외 1, 4, 5 상해)가 중앙선 침범사고인지",
+    "kind": "exception",
+    "event_date": null,
+    "injury_only": true,
+    "fled": null,
+    "exception_item": "centerline",
+    "exception_met": false,
+    "insured": true,
+    "serious_injury": null,
+    "victim_consent": null,
+    "holding": "unlawful",
+    "holding_reason": "exception_not_met",
+    "holding_note": "이 부분 상해 사고는 피고인 차량에 들이받힌 공소외 1 차량이 밀려 중앙선을 넘어 발생한 것으로 피고인의 중앙선 침범행위가 직접 원인이 아니므로 중앙선침범사고가 아니고, 종합보험에 가입되어 있으므로 공소기각하였어야 한다. 이를 유죄로 인정해 나머지와 하나의 형을 선고한 원심을 직권으로 전부 파기환송하였다(같은 충돌로 공소외 3은 사망).",
+    "legal_rules": [
+     "중앙선 침범행위가 교통사고 발생의 직접적인 원인이 아니라면 교통사고가 중앙선 침범운행 중에 일어났다고 하여 모두 중앙선침범사고에 포함되는 것은 아니다.",
+     "피고인 차량에 들이받힌 다른 차량이 중앙선을 넘어 마주오던 차량과 충돌한 사고는 중앙선을 넘은 지점에서 발생하였더라도 피고인의 중앙선침범사고가 아니다."
+    ]
+   }
+  ],
+  "quote": "중앙선 침범행위가 교통사고 발생의 직접적인 원인이 된 이상 사고장소가 중앙선을 넘어선 반대차선이어야 할 필요는 없으나, 중앙선 침범행위가 교통사고 발생의 직접적인 원인이 아니라면 교통사고가 중앙선 침범운행중에 일어났다고 하여 모두 이에 포함되는 것은 아니다."
+ }
+]
