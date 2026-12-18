@@ -174,3 +174,6 @@ import VerifiedJudgeKr.Civil.TortLimitationLaws
 import VerifiedJudgeKr.Civil.TortLimitationCalibration
 import VerifiedJudgeKr.Civil.TortLimitationValidation
 import VerifiedJudgeKr.Civil.TortLimitationHoldout
+import VerifiedJudgeKr.Labor.WageSettlement
+import VerifiedJudgeKr.Labor.WageSettlementLaws
+import VerifiedJudgeKr.Labor.WageSettlementCalibration

@@ -1,0 +1,1215 @@
+[
+ {
+  "case": "2001도204",
+  "date": "2001-02-23",
+  "file": "대법원_2001-02-23_2001도204.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "체불 임금·퇴직금에 관한 불가피한 사정(책임조각) 주장에 대한 원심의 심리미진",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": null,
+    "employer": true,
+    "retired": null,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "undetermined",
+    "holding_reason": "unavoidable",
+    "holding_note": "피고인은 대표이사 취임 전부터 회사 재정이 극도로 악화되었고 체불임금 해소를 위해 차량·부동산 처분 등 노력했다고 항소이유에서 주장하며 자료도 제출했다. 원심이 항소이유를 양형부당으로만 보고 불가피한 사정을 심리·판단하지 않은 것은 심리미진·판단유탈이라며 파기환송했다. 결론은 환송심의 심리에 맡겨졌다.",
+    "legal_rules": [
+     "사용자가 기업이 불황이라는 사유만으로 임금·퇴직금을 지급하지 않는 것은 허용되지 않으나, 모든 성의와 노력을 다했어도 체불을 방지할 수 없었다는 것이 사회통념상 긍정될 정도로 불가피한 사정이 인정되면 근로기준법 제36조, 제42조 각 위반범죄의 책임조각사유가 된다."
+    ]
+   }
+  ],
+  "quote": "사용자가 퇴직금 지급을 위하여 최선의 노력을 다하였으나 경영부진으로 인한 자금사정 등으로 도저히 지급기일 내에 퇴직금을 지급할 수 없었다는 등의 불가피한 사정이 인정되는 경우에는 그러한 사유는 근로기준법 제36조, 제42조 각 위반범죄의 책임조각사유로 된다."
+ },
+ {
+  "case": "2002도3666",
+  "date": "2002-09-24",
+  "file": "대법원_2002-09-24_2002도3666.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상여금 미지급에 대한 불가피한 사정 인정으로 무죄",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": null,
+    "employer": true,
+    "retired": null,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": true,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "unavoidable",
+    "holding_note": "피고인이 근로자들에게 상여금을 지급하기 위해 최선의 노력을 다했으나 경영부진에 따른 자금사정으로 지급기일 안에 지급할 수 없었던 피할 수 없는 사정이 인정된다고 보아 무죄를 선고한 제1심을 유지한 원심을 지지했다. 검사의 상고를 기각했다. 판결문에 퇴직 여부 등 구체 사실은 나오지 않는다.",
+    "legal_rules": [
+     "사용자가 임금을 지급하기 위하여 최선의 노력을 다하였으나 경영부진으로 인한 자금사정 등으로 도저히 지급기일 안에 임금을 지급할 수 없었다는 등의 피할 수 없는 사정이 인정된다면 근로기준법 제36조 위반범죄의 책임조각사유가 된다."
+    ]
+   }
+  ],
+  "quote": "사용자가 임금을 지급하기 위하여 최선의 노력을 다하였으나 경영부진으로 인한 자금사정 등으로 도저히 지급기일 안에 임금을 지급할 수 없었다는 등의 피할 수 없는 사정이 인정된다면 그러한 사유는 근로기준법 제36조 위반범죄의 책임조각사유가 된다."
+ },
+ {
+  "case": "2002도5044",
+  "date": "2002-11-26",
+  "file": "대법원_2002-11-26_2002도5044.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "14일 경과 전 해임된 전 대표이사의 금품청산 위반 죄책",
+    "kind": "wage_settlement",
+    "event_date": "1999-09-30",
+    "employee": null,
+    "employer": false,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "not_employer",
+    "holding_note": "근로자 17명의 퇴직일은 1999. 9. 30.이고 14일이 경과한 1999. 10. 15. 당시 피고인은 이미 1999. 10. 4. 대표이사직에서 해임된 상태였다. 죄는 14일 경과 시 성립하므로 그때 지급권한을 가진 대표자가 죄책을 지고, 피고인은 죄책이 없다. 무죄를 선고한 원심을 지지하고 검사의 상고를 기각했다.",
+    "legal_rules": [
+     "퇴직금 등 체불로 인한 근로기준법 제112조 위반죄는 지급사유 발생일로부터 14일이 경과하는 때에 성립한다.",
+     "사업주가 법인이면 14일 경과 당시 지급권한을 갖는 대표자가 죄책을 지고, 14일 경과 전에 퇴직 등으로 지급권한을 상실한 대표자는 특별한 사정이 없는 한 죄책을 지지 않는다."
+    ]
+   }
+  ],
+  "quote": "사업주가 법인일 경우에는 위 14일이 경과할 당시에 퇴직금 등의 지급 권한을 갖는 대표자가 그 체불로 인한 죄책을 짐이 원칙이고, 14일이 경과하기 전에 퇴직 등의 사유로 그 지급 권한을 상실하게 된 대표자는 특별한 사정이 없는 한 그 죄책을 지지 않는다."
+ },
+ {
+  "case": "2002도649",
+  "date": "2002-11-26",
+  "file": "대법원_2002-11-26_2002도649.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소사장 법인 소속 근로자에 대한 기존기업 대표이사의 사용자성과 임금·퇴직금 체불 책임",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": null,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": false,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "소사장 법인들은 독자성·독립성이 없어 형식적 존재에 불과하므로 그 소속 근로자는 공소외 1 회사와 사용종속관계에 있고, 대표이사인 피고인이 사용자라고 본 원심을 수긍했다. 피고인이 지급의무 자체를 부정하는 등 최선의 노력을 다하지 않았으므로 기대가능성 부존재·긴급피난 주장을 배척했다. 공소사실(근로기준법 제36조·제42조)을 모두 유죄로 본 원심을 유지했다. 퇴직 여부 등 개별 사실은 판결문에 나오지 않는다.",
+    "legal_rules": [
+     "소사장 기업 소속 근로자를 기존 기업의 근로자로 보려면 소사장 기업이 사업주로서 독자성·독립성을 결여하여 형식적·명목적 존재에 지나지 않고 사실상 기존 기업과 사용종속관계에 있다고 평가될 수 있어야 한다.",
+     "근로기준법 제112조, 제36조, 제42조의 임금·퇴직금 등 기일 내 지급의무 위반죄는 사용자가 최선의 노력을 다하였으나 경영부진으로 인한 자금사정 등으로 지급할 수 없었던 불가피한 사정이 인정되는 경우에만 면책되고, 단순히 경영부진으로 자금압박을 받았다는 것만으로는 책임을 면할 수 없다."
+    ]
+   }
+  ],
+  "quote": "근로기준법 제112조, 제36조, 제42조에서 정하는 임금 및 퇴직금 등의 기일 내 지급의무 위반죄는 사용자가 그 지급을 위하여 최선의 노력을 다하였으나, 경영부진으로 인한 자금사정 등으로 지급기일 내에 지급할 수 없었던 불가피한 사정이 인정되는 경우에만 면책되는 것이고, 단순히 사용자가 경영부진 등으로 자금압박을 받아 이를 지급할 수 없었다는 것만으로는 그 책임을 면할 수 없다."
+ },
+ {
+  "case": "2002도5679",
+  "date": "2003-02-11",
+  "file": "대법원_2003-02-11_2002도5679.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "선원 퇴직금 미지급(선원법 제5조, 근로기준법 제36조)에 관한 불가피한 사정 심리미진",
+    "kind": "severance",
+    "event_date": "2001-04-21",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": false,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "undetermined",
+    "holding_reason": "unavoidable",
+    "holding_note": "피고인 1이 2001. 4. 21.부터 6. 27.까지 퇴직한 선원 39명의 퇴직금을 14일 이내에 지급하지 않았다는 공소사실을 원심은 유죄로 보았다. 대법원은 피고인이 사재를 투입하는 등 모든 노력을 다한 흔적이 있고 2001. 6. 5. 재산보전처분으로 법원 허가 없이 채무를 변제할 수 없었던 점을 들어 불가피한 사정 여부를 더 심리해야 한다며 파기환송했다. event_date는 첫 퇴직일.",
+    "legal_rules": [
+     "선원법 제5조에 의하여 근로기준법 제36조의 금품청산 규정은 선원의 근로관계에도 적용된다.",
+     "사용자가 기업이 불황이라는 사유만으로 임금·퇴직금을 지급하지 않는 것은 허용되지 않으나, 모든 성의와 노력을 다했어도 체불을 방지할 수 없었다는 것이 사회통념상 긍정될 정도로 불가피한 사정이 인정되면 근로기준법 제36조 위반죄의 책임조각사유가 된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "업무상배임·특경법위반(배임)·사기·무고 등 다른 죄와 불이익변경금지",
+    "kind": "other",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고인 1~4의 배임죄, 피고인 5·6의 배임·사기·무고 등에 관한 원심의 유죄 판단을 수긍하고 상고를 기각했다. 금품청산과 무관한 쟁점이다.",
+    "legal_rules": [
+     "피고인만 항소한 사건에서 항소심이 제1심 인정 범죄사실 일부를 무죄로 하면서 동일한 형을 선고해도 불이익변경금지 원칙 위반이 아니다."
+    ]
+   }
+  ],
+  "quote": "선원법 제5조에 의하면, 근로기준법 제36조 소정의 근로자가 사망 또는 퇴직한 경우의 임금·보상금 기타 일체의 금품청산규정은 선원의 근로관계에 관하여도 적용되는바, ... 피할 수 없는 사정이 인정된다면 그러한 사유는 근로기준법 제36조 위반죄의 책임조각사유가 된다."
+ },
+ {
+  "case": "2002도5721",
+  "date": "2004-04-16",
+  "file": "대법원_2004-04-16_2002도5721.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "경영권 분쟁으로 배제된 개인사업주의 금품청산 책임과 책임조각사유",
+    "kind": "wage_settlement",
+    "event_date": "2000-02-03",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": true,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": false,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "원심은 피고인이 2000. 2. 1.부터 경영에서 배제되었고 부득이한 사정이 있었다며 무죄를 선고했다. 대법원은 피고인 명의로 사업자등록하고 근로계약을 체결했으므로 대외적으로 피고인만 의무를 지고, 근로자들은 2000. 2. 3. 퇴직하여 피고인이 14일 내 지급의무를 진다고 보았다. 220만 원만 주고 잠적하는 등 구체적 노력이 없어 부득이한 사정도 인정되지 않는다며 파기환송했다(유죄 방향).",
+    "legal_rules": [
+     "사업자등록 명의자로서 대외적으로 근로계약을 체결한 자는 동업자가 내부적으로 수입금을 관리했더라도 대외적으로 임금·퇴직금 지급의무를 부담한다.",
+     "퇴직일부터 14일 내에 제3자의 면책적 채무인수나 당사자 합의에 의한 지급기일 연장 등 특별한 사정이 없는 한 사용자는 미지급 책임을 면할 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005도157",
+  "date": "2005-04-15",
+  "file": "대법원_2005-04-15_2005도157.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상가 운영위원회 대표자의 임금·퇴직금 미지급에 대한 불가피한 사정",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": null,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": true,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "unavoidable",
+    "holding_note": "관리비 미납으로 운영위원회 부채가 쌓이고, 피고인이 미납자 176명을 상대로 소송을 제기했으나 운영위원회가 관리단이 아니라는 판결로 징수가 막혔으며, 점포 매도도 어려웠고 휴업 후에도 5개월간 임금을 지급한 사실을 인정했다. 퇴직 후 14일 이내 지급이나 기일연장 합의 등 적법행위를 기대할 수 없었던 불가피한 사정이 있다고 보아 무죄를 선고한 원심을 지지했다.",
+    "legal_rules": [
+     "사용자가 기업이 불황이라는 사유만으로 임금·퇴직금을 지급하지 않는 것은 허용되지 않으나, 모든 성의와 노력을 다했어도 체불을 방지할 수 없었다는 것이 사회통념상 긍정될 정도로 불가피한 사정이 인정되면 근로기준법 제36조 위반죄의 책임조각사유가 된다."
+    ]
+   }
+  ],
+  "quote": "사용자가 모든 성의와 노력을 다했어도 임금의 체불이나 미불을 방지할 수 없었다는 것이 사회통념상 긍정할 정도가 되어 사용자에게 더 이상의 적법행위를 기대할 수 없는 경우에는 근로기준법 제36조 위반 범죄의 책임조각사유로 된다."
+ },
+ {
+  "case": "2005도4462",
+  "date": "2005-10-28",
+  "file": "대법원_2005-10-28_2005도4462.md",
+  "outcome": "파기자판",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "처벌불원 의사를 표시한 피해자 4명 부분: 개정법(반의사불벌) 적용으로 공소기각",
+    "kind": "severance",
+    "event_date": "2003-12-11",
+    "employee": null,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": false,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": true,
+    "holding": "unlawful",
+    "holding_reason": "no_punish_wish",
+    "holding_note": "2003. 12. 11. 퇴직한 공소외 1~4의 퇴직금 등 미지급에 대해 원심은 불가피한 사정을 이유로 무죄를 유지했다. 대법원은 직권으로, 2005. 7. 1. 시행 개정 근로기준법 제112조 제2항이 제36조 위반죄를 반의사불벌죄로 바꾸었고 피고인에게 유리하므로 적용되며, 피해자들이 공소제기 전 2004. 1. 9. 처벌불원 의사를 표시했으므로 공소기각해야 한다고 보아 파기자판했다.",
+    "legal_rules": [
+     "반의사불벌죄에서 처벌불원 의사표시의 부존재는 소극적 소송조건으로 직권조사사항이다.",
+     "2005. 3. 31. 개정 근로기준법 제112조 제2항으로 제36조 위반죄가 반의사불벌죄로 되었고, 경과규정이 없어도 피고인에게 유리하므로 형법 제1조 제2항에 따라 개정법이 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "공소외 5 부분: 불가피한 사정으로 무죄",
+    "kind": "severance",
+    "event_date": null,
+    "employee": null,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": true,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "unavoidable",
+    "holding_note": "피고인이 퇴직금 등을 지급하거나 기일연장 합의를 하는 등 적법행위를 기대할 수 없었던 불가피한 사정이 있었다며 무죄를 유지한 원심을 수긍하고 검사의 상고를 기각했다. 공소외 5의 퇴직일은 판결문에 나오지 않는다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2005도9230",
+  "date": "2006-02-09",
+  "file": "대법원_2006-02-09_2005도9230.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "인원감축에 치중하고 변제노력이 없었던 사용자의 불가피한 사정(면책) 주장 배척",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": null,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": false,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "피고인은 회사 경영이 악화되자 2003. 2.경부터 권고사직 등 인원감축에 치중했을 뿐 퇴직 근로자들의 임금·퇴직금 청산을 위한 변제노력이나 구체적 변제계획 제시, 근로자측과의 성실한 협의가 없었다. 불가피한 사정을 인정하지 않고 유죄로 본 원심을 지지했다.",
+    "legal_rules": [
+     "임금·퇴직금 기일 내 지급의무 위반죄는 최선의 노력에도 경영부진에 따른 자금사정 등으로 지급할 수 없었던 불가피한 사정이 사회통념상 인정되는 경우에만 면책된다.",
+     "불가피한 사정 판단에서는 사용자가 최대한 변제노력을 기울이거나 장래 변제계획을 분명히 제시하고 근로자측과 성실히 협의하는 등 퇴직 근로자 입장에서 상당히 수긍할 만한 조치를 했는지가 구체적 징표가 된다."
+    ]
+   }
+  ],
+  "quote": "‘임금이나 퇴직금을 기일 안에 지급할 수 없었던 불가피한 사정’이 있었는지 여부를 판단함에 있어서는, 사용자가 ... 최대한 변제노력을 기울이거나 장래의 변제계획을 분명하게 제시하고 이에 관하여 근로자측과 성실한 협의를 하는 등, 퇴직 근로자 등의 입장에서 상당한 정도 수긍할 만한 수준이라고 객관적으로 평가받을 수 있는 조치들이 행하여졌는지 여부도 하나의 구체적인 징표가 될 수 있다."
+ },
+ {
+  "case": "2005도8364",
+  "date": "2006-05-11",
+  "file": "대법원_2006-05-11_2005도8364.md",
+  "outcome": "파기자판",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "퇴직 전 발생 체불임금에 대한 제36조 위반죄 별도 성립(제42조 위반죄와 실체적 경합)",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "제36조 위반죄와 제42조 위반죄는 실체적 경합이므로 퇴직 전 이미 발생한 체불임금에도 제36조 위반죄가 별도로 성립한다며 제42조만 적용되어야 한다는 상고이유를 배척했다. 이 쟁점은 법리 판단이고 최종 결론은 쟁점 2(면소)이다.",
+    "legal_rules": [
+     "근로기준법 제112조, 제36조 위반죄와 제112조, 제42조 위반죄는 실체적 경합관계이므로, 사망 또는 퇴직 전에 이미 발생한 체불임금에 대해서도 제42조 위반죄와 별도로 제36조 위반죄가 성립할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2000. 3. 4. 이후 사용자 지위 부정과 공소시효 완성에 따른 면소",
+    "kind": "wage_settlement",
+    "event_date": "2000-03-04",
+    "employee": true,
+    "employer": false,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "공소외 1이 2000. 3. 5. 공소외 3의 업체로 옮긴 뒤에는 피고인을 사업주·사업경영담당자 등 사용자로 볼 수 없어, 피고인 사업장에서의 퇴직일은 2000. 3. 4.경이다. 죄는 그로부터 14일 경과한 2000. 3. 18.경 성립했고 공소는 3년이 지난 2003. 11. 26. 제기되어 공소시효가 완성되었다. 2002. 7. 11.까지 사용자 지위를 인정한 원심을 파기하고 제1심판결도 파기하여 면소를 선고했다.",
+    "legal_rules": [
+     "사용자는 사업주 또는 사업경영담당자(사업주로부터 사업경영의 전부 또는 일부에 대하여 포괄적 위임을 받고 대외적으로 사업을 대표·대리하는 자) 기타 근로자의 인사·급여·노무관리 등에 관하여 사업주로부터 일정한 권한과 책임을 부여받은 자를 말한다.",
+     "근로기준법 제112조, 제36조 위반죄는 사망 또는 퇴직으로 인한 지급사유 발생일부터 14일이 경과하는 때에 성립하고 공소시효는 3년이다."
+    ]
+   }
+  ],
+  "quote": "근로자가 사망 또는 퇴직하기 이전에 이미 발생하여 있던 체불임금에 대해서는 근로기준법 제112조, 제42조 위반죄와는 별도로 근로기준법 제112조, 제36조 위반죄가 성립할 수 있다."
+ },
+ {
+  "case": "2006도300",
+  "date": "2006-12-07",
+  "file": "대법원_2006-12-07_2006도300.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "납품업체로부터 보수를 받은 농협 하나로마트 판매원의 근로자성과 농협 대표자의 사용자성(퇴직금·금품청산)",
+    "kind": "severance",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "농협 직원들이 고소인들의 근무 여부, 보수, 업무내용을 정하고 출퇴근·휴가를 관리했으며, 고소인들은 농협 전체 상품의 진열·재고조사 등을 수행했다. 명시적 근로계약이 없어도 실질적으로 농협에 고용된 근로자이고 농협 대표자인 피고인이 근로기준법 제32조, 제36조의 의무를 지는 사용자라고 본 원심을 지지했다. 납품업체가 준 돈은 임금이 아니라 비용 부담이라고 보았다.",
+    "legal_rules": [
+     "근로자 해당 여부는 계약 형식과 관계없이 실질적으로 임금을 목적으로 종속적 관계에서 근로를 제공했는지에 따라 업무 내용 결정, 지휘·감독, 근무시간·장소 구속, 보수의 성격 등 여러 요소를 종합하여 판단한다.",
+     "누가 근로기준법 제32조, 제36조의 의무를 지는 사용자인지도 계약 형식이나 관련 법규 내용과 관계없이 실질적 근로관계를 기준으로 판단한다."
+    ]
+   }
+  ],
+  "quote": "어떤 근로자에 대하여 누가 근로기준법 제32조, 제36조 소정의 의무를 부담하는 사용자인가를 판단함에 있어서도 계약의 형식이나 관련 법규의 내용에 관계없이 실질적인 근로관계를 기준으로 하여야 하고, 이 때에도 위와 같은 여러 요소들을 종합적으로 고려하여야 한다."
+ },
+ {
+  "case": "2007도97",
+  "date": "2007-03-29",
+  "file": "대법원_2007-03-29_2007도97.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "연봉제 퇴직금 포함 약정과 대여금 미반환 상황에서 퇴직금 미지급의 고의 부정",
+    "kind": "severance",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": true,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "dispute_ground",
+    "holding_note": "피고인은 근로자와 임금에 퇴직금을 포함하는 연봉제 약정을 하고 따로 돈을 빌려주었는데, 근로자는 차용금을 갚지 않고 우편으로 사직서를 낸 뒤 연락을 끊었고 상당 기간 퇴직금 이의를 제기하지 않았다. 피고인이 퇴직금 지급의무가 없다고 믿은 데 정당한 이유가 있고 기대가능성도 없다며 무죄로 본 원심을 지지했다.",
+    "legal_rules": [
+     "임금·퇴직금 기일 내 지급의무 위반죄는 경영부진 등 불가피한 경우뿐 아니라 기타 사정으로 사용자의 부지급에 고의가 없거나 비난할 수 없는 경우에도 성립하지 않는다.",
+     "임금·퇴직금 등 지급의무의 존부 및 범위에 관하여 다툴 만한 근거가 있으면 미지급에 상당한 이유가 있어 근로기준법 제112조, 제36조 위반죄의 고의를 인정하기 어렵다."
+    ]
+   }
+  ],
+  "quote": "임금·퇴직금 등 지급의무의 존부 및 범위에 관하여 다툴 만한 근거가 있는 것이라면 사용자가 임금·퇴직금 등을 지급하지 아니한 데에 상당한 이유가 있다고 보아야 할 것이어서 그 고의를 인정하기 어려운 것이다."
+ },
+ {
+  "case": "2007도1807",
+  "date": "2007-05-10",
+  "file": "대법원_2007-05-10_2007도1807.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사 업무를 총괄하지 않았다는 피고인의 사용자성 증명 부족",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": null,
+    "employer": false,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "not_employer",
+    "holding_note": "근로감독관 작성 피의자신문조서는 피고인이 내용을 인정하지 않아 증거능력이 없고, 나머지 증거로는 피고인이 임금체불에 관한 사용자라는 점이 증명되지 않는다며 제1심 유죄를 파기하고 무죄를 선고한 원심을 지지했다. 검사의 상고를 기각했다.",
+    "legal_rules": [
+     "사용자는 사업주 또는 사업경영담당자(사업주로부터 사업경영의 전부 또는 일부에 대하여 포괄적 위임을 받고 대외적으로 사업을 대표·대리하는 자) 기타 근로자의 인사·급여·노무관리 등에 관하여 사업주로부터 일정한 권한과 책임을 부여받은 자를 말한다.",
+     "검사 이외의 수사기관이 작성한 공범 피의자신문조서도 피고인이 내용을 인정하지 않으면 증거능력이 없다(형사소송법 제312조 제2항)."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007도1539",
+  "date": "2007-06-28",
+  "file": "대법원_2007-06-28_2007도1539.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "노조 협의를 거친 상여금 삭감에 따른 상여금·퇴직금 차액 미지급의 고의",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": true,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "dispute_ground",
+    "holding_note": "이미 발생한 상여금은 단체협약만으로 포기·유예할 수 없어 상여금 및 퇴직금 차액의 지급의무는 인정된다(원심 지지). 그러나 경영난 속에서 노조 의견을 묻는 공식 절차를 거쳤고 노조가 수긍했으며 피고인이 사재를 출연한 점 등에 비추어 다툴 만한 근거가 있어 고의를 단정하기 어렵다. 고의를 인정한 원심을 파기환송했다(무죄 방향).",
+    "legal_rules": [
+     "이미 구체적으로 지급청구권이 발생한 임금(상여금 포함)이나 퇴직금은 근로자들의 개별적 동의나 수권 없이 노동조합이 단체협약만으로 포기나 지급유예할 수 없다.",
+     "노동조합원이 아닌 자에게는 단체협약의 효력 확장이 없는 한 단체협약의 규범적 효력이 미치지 않는다.",
+     "임금 등 지급의무의 존부 및 범위에 관하여 다툴 만한 근거가 있는지는 지급거절 이유와 지급의무의 근거, 회사의 조직·규모·사업 목적, 다툼 당시의 제반 정황에 비추어 판단하고, 사후에 민사상 지급책임이 인정된다고 곧바로 고의가 인정되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "임금 등 지급의무의 존재에 관하여 다툴 만한 근거가 있는 것이라면 사용자가 그 임금 등을 지급하지 아니한 데에는 상당한 이유가 있다고 보아야 할 것이어서 ... 사후적으로 사용자의 민사상 지급책임이 인정된다고 하여 곧바로 사용자에 대한 같은 법 제112조, 제36조 위반죄의 고의가 인정된다고 단정해서는 안된다."
+ },
+ {
+  "case": "2007도3436",
+  "date": "2007-06-29",
+  "file": "대법원_2007-06-29_2007도3436.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "제3자(인력공급업자)의 사후 대위변제와 임금 미지급죄 성립, 고소·처벌의사 부재",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": null,
+    "employer": true,
+    "retired": null,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": false,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "임금을 법정기간 내에 지급하지 않은 이상 그 후 인력공급 사업자 등 제3자로부터 대위변제를 받았는지는 범죄 성립과 무관하다. 이 죄는 친고죄가 아니라 반의사불벌죄이므로 고소나 처벌희망 의사가 없었다는 것만으로 소추요건 흠결이 아니다. 유죄로 본 원심을 지지하고 적용법조를 구 근로기준법으로 경정했다. 적용조문(제36조 여부)과 퇴직 사실은 판결문에 명시되지 않았다.",
+    "legal_rules": [
+     "근로자에 대한 임금을 법정기간 내에 지급하지 아니한 이상 근로자가 그 후 제3자로부터 대위변제를 받았는지 여부는 범죄 성립과 관계가 없다.",
+     "근로기준법상 임금 미지급죄는 친고죄가 아니라 반의사불벌죄이므로 고소가 없거나 처벌을 원하는 의사가 없었다고 하더라도 소추요건에 흠결이 있는 것이 아니다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2007도4171",
+  "date": "2007-08-23",
+  "file": "대법원_2007-08-23_2007도4171.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "월급에 퇴직금을 포함하는 연봉제 관행을 이유로 한 퇴직금 미지급의 고의",
+    "kind": "severance",
+    "event_date": "2005-10-01",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": true,
+    "unpaid": true,
+    "extension": false,
+    "dispute_ground": false,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "2005. 10. 1. 퇴직한 가정의학과장의 퇴직금 미지급에 대해 원심은 연봉제로 퇴직금이 중간정산된 것으로 믿었다며 고의를 부정하고 무죄를 선고했다. 대법원은 퇴직금 포함 약정이 체결되었다고 보기 어렵고, 체결되었더라도 퇴직금 지급의 효력이 없고 사전포기로 무효이므로 이를 내세운 거절은 다툴 만한 근거가 아니라며 파기환송했다(유죄 방향).",
+    "legal_rules": [
+     "임금·퇴직금 등 지급의무의 존부 및 범위에 관하여 다툴 만한 근거가 있으면 미지급에 상당한 이유가 있어 근로기준법 제112조, 제36조 위반죄의 고의를 인정하기 어렵다.",
+     "매월 월급이나 일당 속에 퇴직금 명목의 금원을 지급해도 퇴직금 지급의 효력이 없고, 그러한 약정은 퇴직금청구권의 사전 포기로서 강행법규인 근로기준법 제34조에 위반되어 무효이다.",
+     "사법상 효력이 없는 퇴직금 포함 약정을 내세워 퇴직금 지급을 거절하는 것은 다툴 만한 근거가 있는 경우가 아니므로 제112조, 제36조 위반죄의 고의가 없다고 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "사용자가 사법상의 효력이 없는 ‘매월의 월급이나 매일의 일당 속에 퇴직금을 포함시켜 지급한다’는 내용의 약정을 내세워 퇴직한 근로자에 대한 퇴직금의 지급을 거절하는 경우, 이를 퇴직금지급의무의 존부에 관하여 다툴 만한 근거가 있어 사용자가 퇴직금을 지급하지 아니한 데에 상당한 이유가 있는 경우라고 볼 수 없고..."
+ },
+ {
+  "case": "2006도7329",
+  "date": "2007-11-30",
+  "file": "대법원_2007-11-30_2006도7329.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "지입차주들에 대한 임금 등 미지급: 지입차주의 근로자성",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": false,
+    "employer": true,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "not_employee",
+    "holding_note": "운수회사 운영자가 지입제를 직영제로 운영하려고 한 사실만으로 지입차주들이 근로자로 전환된다고 단정할 수 없다고 보아, 지입차주들을 근로자로 볼 수 없다고 한 원심의 무죄 판단을 수긍하고 검사의 상고를 기각하였다.",
+    "legal_rules": [
+     "근로기준법상 근로자 해당 여부는 계약 형식에 관계없이 실질에 있어 임금을 목적으로 종속적인 관계에서 사용자에게 근로를 제공하였는지에 따라 업무 내용 결정·지휘감독, 근무시간·장소 구속, 업무 대체성, 보수 성격, 계속성·전속성 등을 종합하여 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "지입차주를 제외한 나머지 근로자들에 대한 임금 등 미지급: 불가피한 사정(책임조각)",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": null,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": true,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "unavoidable",
+    "holding_note": "피고인이 지입차주 외 근로자들에게 임금 등을 지급하지 않았더라도 지급을 위해 최선의 노력을 다하였으나 채권자들의 압류에 따른 자금사정 등으로 지급기일 내에 지급할 수 없었던 불가피한 사정이 있었다고 보아 책임을 지울 수 없다고 한 원심 판단을 수긍하였다. 원심 무죄 유지.",
+    "legal_rules": [
+     "임금 및 퇴직금 등의 기일 내 지급의무 위반죄는 사용자가 지급을 위하여 최선의 노력을 다하였으나 경영부진으로 인한 자금사정 등으로 지급기일 내에 지급할 수 없었던 불가피한 사정이 인정되는 경우에만 면책되고, 단순히 경영부진 등으로 자금압박을 받아 지급할 수 없었다는 것만으로는 책임을 면할 수 없다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "명예훼손·라디오에의한명예훼손 및 강제집행면탈의 점",
+    "kind": "other",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "명예훼손은 공연한 사실적시나 비방 목적을 인정하기 어렵다고 보고, 강제집행면탈은 진의에 의한 재산양도로서 허위양도·은닉이 아니라고 본 원심의 무죄 판단을 수긍하였다.",
+    "legal_rules": [
+     "진의에 의하여 재산을 양도하였다면 강제집행 면탈 목적이 있었더라도 강제집행면탈죄의 허위양도 또는 은닉에 해당하지 않는다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2008도5984",
+  "date": "2008-10-09",
+  "file": "대법원_2008-10-09_2008도5984.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표자 유고 사업장을 상무 직함으로 사실상 운영한 피고인이 사용자(사업주를 위하여 행위하는 자)인지",
+    "kind": "wage_settlement",
+    "event_date": "2006-07-31",
+    "employee": true,
+    "employer": null,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "undetermined",
+    "holding_reason": "not_employer",
+    "holding_note": "원심은 피고인이 사업장을 사실상 운영해 온 이상 사용자에 해당한다며 퇴직 운전기사(2006. 7. 31.경 퇴직)의 9개월분 임금 및 퇴직금 체불을 유죄로 보았다. 대법원은 피고인이 인사·급여·근로조건 결정 등 실질적 사용자 권한을 행사한 자료가 없고 다른 직원과 같은 급여 직원에 불과해 보여 사용자로 단정하기 어렵다며 심리미진을 이유로 파기환송하였다(무죄 방향).",
+    "legal_rules": [
+     "구 근로기준법상 '근로자에 관한 사항에 대하여 사업주를 위하여 행위하는 자'란 근로자의 인사·급여·후생·노무관리 등 근로조건의 결정 또는 업무상의 명령이나 지휘·감독을 하는 등의 사항에 관하여 사업주로부터 일정한 권한과 책임을 부여받은 자를 말한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "구조적 경영난으로 전 직원 급여를 지급하지 못한 사정이 책임조각사유인지",
+    "kind": "wage_settlement",
+    "event_date": "2006-07-31",
+    "employee": true,
+    "employer": null,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "undetermined",
+    "holding_reason": "unavoidable",
+    "holding_note": "설령 피고인이 사업장을 운영한 것으로 보더라도 구조적이고 고질적인 경영난으로 피고인 자신을 포함한 전 직원 급여를 지급할 수 없었던 이상 적법행위 기대가능성이 없는 경우에 해당할 여지가 있으므로 원심이 이를 더 심리했어야 한다고 보아 파기환송하였다.",
+    "legal_rules": [
+     "기업이 불황이라는 사유만으로 임금 등을 체불하는 것은 허용되지 않지만, 모든 성의와 노력을 다했어도 임금의 체불이나 미불을 방지할 수 없었다는 것이 사회통념상 긍정할 정도가 되어 사용자에게 더 이상의 적법행위를 기대할 수 없거나 불가피한 사정이었음이 인정되면 구 근로기준법 제36조 위반죄의 책임조각사유가 된다."
+    ]
+   }
+  ],
+  "quote": "모든 성의와 노력을 다했어도 임금의 체불이나 미불을 방지할 수 없었다는 것이 사회통념상 긍정할 정도가 되어 사용자에게 더 이상의 적법행위를 기대할 수 없거나 불가피한 사정이었음이 인정되는 경우, 그러한 사유는 구 근로기준법 제36조 위반죄의 책임조각사유가 된다."
+ },
+ {
+  "case": "2009도7908",
+  "date": "2009-11-12",
+  "file": "대법원_2009-11-12_2009도7908.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "징계해고 후 구제명령에 따라 해고를 취소·복직시킨 경우 퇴직금 미지급죄 성립 여부",
+    "kind": "severance",
+    "event_date": "2006-12-27",
+    "employee": true,
+    "employer": true,
+    "retired": false,
+    "demanded": null,
+    "unpaid": null,
+    "extension": false,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "조합장인 피고인이 2006. 12. 27. 징계해고한 근로자의 퇴직금을 14일 내 지급하지 않았다는 공소사실에 대해, 원심은 해고 취소는 범죄성립 이후의 사정이라며 유죄로 보았다. 대법원은 해고처분 취소·복직발령으로 해고의 효력과 퇴직금지급의무가 소급 소멸하여 구성요건사실의 증명이 없게 되었다며 원심을 파기환송하였다(무죄 방향).",
+    "legal_rules": [
+     "구 근로기준법 제112조 제1항, 제36조 위반죄는 퇴직 등에 따른 금품지급의무를 지급사유 발생일부터 14일 안에 이행하지 않을 때 성립하고, 퇴직금지급청구권은 근로관계의 적법한 종료를 요건으로 하므로 근로계약이 유효하게 존속하는 한 퇴직금지급의무가 발생하지 않아 위 죄가 성립하지 않으며, 사용자가 해고처분을 취소하여 해고의 효력과 퇴직금지급의무가 소급적으로 소멸하는 경우에도 마찬가지이다.",
+     "형벌법규는 엄격히 해석하여야 하고 피고인에게 불리한 확장해석이나 유추해석은 허용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "근로자의 퇴직금지급청구권은 퇴직이라는 근로관계의 적법한 종료를 요건으로 하여 발생하는 것이므로 근로계약이 유효하게 존속하는 한 사용자의 퇴직금지급의무는 발생할 여지가 없어 위 죄가 성립하지 아니한다. 이는 사용자가 그 해고처분을 취소함으로써 해고의 효력 및 그에 기한 퇴직금지급의무가 소급적으로 소멸하게 되는 경우에도 마찬가지이다."
+ },
+ {
+  "case": "2009도7722",
+  "date": "2010-05-27",
+  "file": "대법원_2010-05-27_2009도7722.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사기의 점",
+    "kind": "other",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "검사의 상고이유가 사실인정을 다투는 것에 불과하여 적법한 상고이유가 아니라고 보았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "지급기일 경과 전 회사 파산선고로 지급권한을 상실한 대표이사의 금품청산 위반 책임",
+    "kind": "wage_settlement",
+    "event_date": "2008-04-05",
+    "employee": true,
+    "employer": false,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "not_employer",
+    "holding_note": "근로자들의 퇴사일(2008. 4. 5., 4. 6., 4. 9.)부터 14일이 경과하기 전인 2008. 4. 18. 회사가 파산선고를 받아 대표이사인 피고인이 임금·퇴직금 지급권한을 상실하였으므로 제109조 제1항의 죄책을 물을 수 없다고 한 원심의 무죄 판단을 수긍하고 검사의 상고를 기각하였다. event_date는 퇴사일 중 가장 이른 날.",
+    "legal_rules": [
+     "근로기준법 제109조 제1항, 제36조 위반죄는 지급사유 발생일부터 14일이 경과하는 때에 성립하므로, 사업주가 법인이면 14일 경과 당시 지급권한을 갖는 대표자가 죄책을 지는 것이 원칙이고, 14일 경과 전 지급권한을 상실한 대표자는 특별한 사정이 없는 한 죄책을 지지 않는다.",
+     "지급권한 상실 원인에는 해임·사임 등 고용계약 종료뿐 아니라 법령에 의한 상실(파산선고로 인한 관리처분권의 파산관재인 전속 등)도 포함된다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2009도2357",
+  "date": "2011-05-26",
+  "file": "대법원_2011-05-26_2009도2357.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "기간만료로 종료된 근로자에 대한 퇴직금 지급의무",
+    "kind": "severance",
+    "event_date": "2007-08-22",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "근로자가 사직하거나 합의해지한 것이 아니라 2007. 8. 22. 근로계약기간 만료로 근로관계가 종료되었고 계속근로연수가 1년 이상이므로 퇴직금 지급의무가 있다는 원심 판단을 수긍하고 피고인 상고를 기각하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "연말정산 환급금이 금품청산 대상 '일체의 금품'인지",
+    "kind": "wage_settlement",
+    "event_date": "2007-08-22",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": false,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "연말정산 환급금은 근로자에게 귀속되어야 하는 금품으로서 근로기준법 제36조의 '일체의 금품'에 해당한다고 본 원심을 수긍하고, 근로자에 대한 부당이득반환채권이 있다는 피고인 주장 배척도 수긍하였다.",
+    "legal_rules": [
+     "소득세법 제137조에 따른 근로소득세액 연말정산 환급금은 근로기준법 제36조의 근로자가 사망 또는 퇴직한 경우 사용자가 14일 이내에 지급하여야 할 임금, 보상금, 그 밖에 일체의 금품에 해당한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "포괄임금에 연월차휴가수당이 포함되었는지(검사 상고)",
+    "kind": "wage_settlement",
+    "event_date": "2007-08-22",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": false,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "not_wage",
+    "holding_note": "근로계약이 포괄임금계약으로서 포괄임금에 연월차휴가수당이 포함되어 있다고 본 원심 판단을 수긍하여 이 부분에 관한 검사의 상고를 기각하였다.",
+    "legal_rules": [
+     "연월차휴가수당을 소정기간 근로를 전제로 일당임금이나 매월 일정액에 포함하여 지급하는 것이 불가능하지 않고, 그러한 포괄임금 합의가 연월차휴가권을 박탈하는 것이라 할 수 없다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "기간을 정한 근로계약의 기간만료와 갱신거절이 해고인지(검사 상고)",
+    "kind": "other",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "근로계약은 기간의 정함이 없는 계약이 아니라 2006. 8. 23.부터 2007. 8. 22.까지의 기간제 계약이므로 계약갱신거절 통지는 해고가 아니라고 본 원심을 수긍하였다.",
+    "legal_rules": [
+     "기간을 정한 근로계약서를 작성하였더라도 기간의 정함이 단지 형식에 불과하다는 사정이 인정되면 기간의 정함이 없는 근로계약으로 보나, 그렇지 않으면 근로관계는 기간만료로 당연히 종료된다."
+    ]
+   }
+  ],
+  "quote": "소득세법 제137조에 따른 근로소득세액의 연말정산에 의한 환급금은 ... 근로기준법 제36조에서 정한 ‘근로자가 사망 또는 퇴직한 경우에 사용자가 그 지급사유가 발생한 때부터 14일 이내에 지급하여야 할 임금, 보상금, 그 밖에 일체의 금품’에 해당한다."
+ },
+ {
+  "case": "2011도3015",
+  "date": "2011-09-08",
+  "file": "대법원_2011-09-08_2011도3015.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "퇴직 근로자의 연말정산환급금 미지급",
+    "kind": "wage_settlement",
+    "event_date": "2006-07-18",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": false,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "2006. 7. 18. 퇴직한 근로자의 2006년도 연말정산환급금 999,166원을 지급기일 연장 합의 없이 지급사유 발생일부터 14일 이내에 지급하지 않은 행위가 구 근로기준법 제112조 제1항, 제36조 위반죄에 해당한다고 본 원심을 수긍하였다. event_date는 퇴직일(환급금의 지급사유 발생일은 판결에 특정되지 않음).",
+    "legal_rules": []
+   }
+  ],
+  "quote": "사용자인 피고인이 퇴직 근로자 乙의 당해 연도 연말정산환급금을 당사자 사이에 지급기일 연장에 관한 합의 없이 지급사유가 발생한 날로부터 14일 이내에 지급하지 아니한 사안에서, 피고인의 행위가 구 근로기준법 제112조 제1항, 제36조 위반죄에 해당한다고 본 원심판단을 수긍한 사례."
+ },
+ {
+  "case": "2009도8248",
+  "date": "2011-10-13",
+  "file": "대법원_2011-10-13_2009도8248.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "퇴직금 분할 약정의 효력과 퇴직금 지급의무 존부에 다툴 만한 근거(고의)",
+    "kind": "severance",
+    "event_date": "2006-05-31",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": false,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": true,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "dispute_ground",
+    "holding_note": "퇴직금 분할 약정은 중간정산이 아닌 한 무효여서 퇴직금 지급의 효력이 없다는 원심 판단은 정당하다. 그러나 근로자들 요구로 분할 약정을 맺고 퇴직금 명목 금원을 구분 지급하였고, 근로자들이 퇴직 후 수개월간 이의·지급요구가 없었으며, 퇴직 후 공소 퇴직금 합계를 훨씬 초과하는 금원을 지급한 점 등에 비추어 지급의무 존부에 다툴 만한 근거가 있어 고의를 단정하기 어렵다며 유죄 원심을 파기환송하였다. 퇴직일은 2006. 5. 31.~2006. 9. 12.(가장 이른 날 기재).",
+    "legal_rules": [
+     "퇴직금 지급청구권은 퇴직금 중간정산으로 유효하게 성립하는 경우가 아닌 한 근로계약 존속 중에는 발생하지 않으므로, 월급·일당과 함께 퇴직금 명목 금원을 미리 지급하기로 한 퇴직금 분할 약정은 퇴직금청구권의 사전 포기로서 강행법규인 근로자퇴직급여 보장법 제8조에 위배되어 무효이고 그에 따른 지급은 퇴직금 지급의 효력이 없다.",
+     "임금·퇴직금 지급의무의 존부 및 범위에 관하여 다툴 만한 근거가 있으면 미지급에 상당한 이유가 있어 위반죄의 고의를 인정하기 어렵고, 다툴 만한 근거 유무는 지급거절 이유, 지급의무의 근거, 회사의 조직·규모·사업 목적, 다툼 당시 제반 정황에 비추어 판단하며, 사후적으로 민사상 지급책임이 인정되었다고 곧바로 고의가 인정되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2010도14693",
+  "date": "2011-10-27",
+  "file": "대법원_2011-10-27_2010도14693.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "중간정산·촉탁 재계약을 이유로 한 퇴직금 차액 미지급과 다툴 만한 근거(고의)",
+    "kind": "severance",
+    "event_date": "2008-09-14",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": false,
+    "dispute_ground": true,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "dispute_ground",
+    "holding_note": "민사판결로 법정퇴직금과 중간정산액의 차액 1,620,484원 지급의무가 확정되었으나, 근로자가 중간정산에 이의 없이 수령·독촉하였고 다른 근로자들도 이의가 없었으며 6개월 촉탁 근로기간은 종전 근로관계와 단절된 것으로 볼 여지가 있어 피고인이 지급의무가 없다고 믿을 수 있었으므로 다툴 만한 근거가 있다고 보았다. 유효한 중간정산 약정이 없다는 사정만 중시해 유죄로 본 원심을 파기환송하였다.",
+    "legal_rules": [
+     "임금·퇴직금 지급의무의 존부 및 범위에 관하여 다툴 만한 근거가 있으면 미지급에 상당한 이유가 있어 위반죄의 고의를 인정하기 어렵고, 다툴 만한 근거 유무는 지급거절 이유, 지급의무의 근거, 회사의 조직·규모·사업 목적, 다툼 당시 제반 정황에 비추어 판단하며, 사후적으로 민사상 지급책임이 인정되었다고 곧바로 고의가 인정되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "임금 등 지급의무의 존재에 관하여 다툴 만한 근거가 있는 경우라면 사용자가 임금 등을 지급하지 아니한 데 상당한 이유가 있다고 보아야 할 것이어서 사용자에게 근로기준법 제36조, 제109조 제1항 위반죄의 고의가 있었다고 인정하기 어렵고, ... 사후적으로 사용자의 민사상 지급책임이 인정된다고 하여 곧바로 사용자에게 같은 법 제36조, 제109조 제1항 위반죄의 고의가 인정된다고 단정해서는 안 된다."
+ },
+ {
+  "case": "2011도10539",
+  "date": "2011-11-10",
+  "file": "대법원_2011-11-10_2011도10539.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "항공사 운항중단 후 퇴사 직원들에 대한 임금 등 체불의 책임조각사유 및 처벌규정의 위헌 여부",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": false,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "처벌규정(제36조, 제43조, 제109조)은 위헌이 아니라고 보았다. 대표이사인 피고인이 무리하게 취항했다가 2008. 12. 1.경 운항을 중단하고 직원들에게 '투자유치가 될 것이니 기다려 달라'는 말만 했을 뿐 구체적 지급계획 설명이나 합의가 없었으므로 체불 방지 노력을 다했다고 볼 수 없다며 책임조각 주장을 배척한 원심을 수긍하였다.",
+    "legal_rules": [
+     "근로기준법 제36조, 제43조, 제109조는 입법목적이 정당하고 법익균형성을 갖추었으며 불가피한 사정은 책임조각사유가 될 수 있으므로 헌법에 위배되지 않는다.",
+     "임금 및 퇴직금 등의 기일 내 지급의무 위반죄는 사용자가 지급을 위하여 최선의 노력을 다하였으나 경영부진으로 인한 자금사정 등으로 지급기일 내에 지급할 수 없었던 불가피한 사정이 인정되는 경우에만 면책되고, 단순히 경영부진 등으로 자금압박을 받아 지급할 수 없었다는 것만으로는 책임을 면할 수 없다.",
+     "불가피한 사정 유무 판단에서는 사용자가 조기 청산을 위해 최대한 변제노력을 기울이거나 장래 변제계획을 분명히 제시하고 근로자 측과 성실히 협의하는 등 퇴직 근로자 입장에서 상당히 수긍할 만한 수준의 조치를 하였는지가 하나의 구체적 징표가 된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "사기의 점(공소장변경 없는 사실인정)",
+    "kind": "other",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공소사실과 기본적 사실관계가 동일하고 방어권 행사에 실질적 불이익이 없으므로 공소장변경 없이 다르게 사실을 인정해도 위법이 아니라며 유죄 원심을 수긍하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "사문서위조·위조사문서행사(통장사본) 및 사기미수(중지미수 여부)의 점",
+    "kind": "other",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "컴퓨터로 만든 통장사본도 문서위조죄 객체가 되고, 범행 발각이 두려워 차용을 포기한 것은 자의에 의한 중지미수가 아니라고 본 원심을 수긍하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2011도8529",
+  "date": "2012-04-13",
+  "file": "대법원_2012-04-13_2011도8529.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "퇴직금 미지급(인정된 죄명 근로자퇴직급여보장법위반) 유죄 원심의 증거인 증언이 위증으로 확정된 경우 재심사유",
+    "kind": "severance",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심이 퇴직금 미지급 공소사실을 유죄로 인정하며 인용한 제1심 증인의 증언(사직서·퇴직금 중간정산 서류를 작성하지 않았다는 진술)이 원심 후 위증 유죄판결 확정으로 허위로 증명되었으므로 재심청구 사유가 있는 때에 해당한다며 직권으로 원심을 파기환송하였다. 금품청산 요건 자체에 대한 판단은 없다.",
+    "legal_rules": [
+     "형사소송법 제420조 제2호의 '원판결의 증거된 증언'은 원판결 이유에서 증거로 채택되어 범죄사실 인정에 인용된 증언을 뜻하고, 그것이 범죄사실과 직접·간접으로 관련되면 해당하며, 확정판결로 허위가 증명된 이상 다른 증거로 유죄 인정이 가능한지와 관계없이 재심사유가 있다."
+    ]
+   }
+  ],
+  "quote": "원판결의 이유에서 증거로 인용된 증언이 ‘죄로 되는 사실’과 직접 혹은 간접적으로 관련된 내용이라면 위 법조에서 정한 ‘원판결의 증거된 증언’에 해당하고, 그 증언이 나중에 확정판결에 의하여 허위인 것이 증명된 이상 허위증언 부분을 제외하고도 다른 증거에 의하여 ‘죄로 되는 사실’이 유죄로 인정될 것인지에 관계없이 형사소송법 제420조 제2호의 재심사유가 있다고 보아야 한다."
+ },
+ {
+  "case": "2011도9077",
+  "date": "2012-11-15",
+  "file": "대법원_2012-11-15_2011도9077.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "방문요양보호사의 근로자성과 퇴직 후 임금 등 미지급",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "요양보호사는 기관을 통해서만 요양대상자를 맡을 수 있고, 근무시간·장소·내용이 회사 계약으로 정해지며, 근무상황일지 보고·대체근무 등 회사의 상당한 지휘·감독을 받고, 시간당 보수를 받을 뿐 손익을 부담하지 않으므로 근로자에 해당한다고 본 원심의 유죄 판단을 수긍하였다.",
+    "legal_rules": [
+     "근로기준법상 근로자 해당 여부는 계약 형식에 관계없이 실질에 있어 임금을 목적으로 종속적인 관계에서 사용자에게 근로를 제공하였는지에 따라 업무 내용 결정·지휘감독, 근무시간·장소 구속, 업무 대체성, 보수 성격, 계속성·전속성 등을 종합하여 판단한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012도6537",
+  "date": "2013-09-26",
+  "file": "대법원_2013-09-26_2012도6537.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "등기 상무·전무이사(주주)의 근로자성과 임금·퇴직금 미지급",
+    "kind": "wage_settlement",
+    "event_date": "2010-10-15",
+    "employee": null,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "undetermined",
+    "holding_reason": "not_employee",
+    "holding_note": "레미콘 사업부장으로 영입된 등기이사로서 8% 넘는 주식을 보유하고 사업부 운영에 상당한 재량과 독립적 권한을 행사한 점 등에 비추어 근로자로 쉽게 단정하기 어려운데도, 원심이 형식적·명목적 이사인지 충분히 심리하지 않고 근로자로 보아 유죄를 유지한 것은 임원의 근로자성 법리 오해·심리미진이라며 파기환송하였다(무죄 방향).",
+    "legal_rules": [
+     "근로기준법상 근로자는 계약 형식에 관계없이 실질적으로 임금을 목적으로 종속적인 관계에서 사용자에게 근로를 제공하였는지에 따라 판단한다.",
+     "주식회사 이사가 상법상 이사 업무를 실질적으로 수행하면서 경영 업무를 함께 담당하는 경우 전체 사무의 실질이 사용자의 지휘·감독 아래 일정한 근로를 제공하는 것에 그치지 않는다면 위임받은 사무를 처리하는 것으로 볼 수 있다.",
+     "이사가 정관·주주총회 결의에 따라 받는 보수와 회사 규정에 의한 퇴직금은 원칙적으로 근로기준법상 임금·퇴직금이 아니라 위임 사무 집행의 대가이므로 그 지급 사정을 이유로 이사의 지위를 달리 볼 것은 아니다.",
+     "형사재판에서 유죄 인정은 합리적 의심의 여지가 없는 증명에 의하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012도10902",
+  "date": "2013-12-26",
+  "file": "대법원_2013-12-26_2012도10902.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "퇴직급여법 적용을 위한 상시 근로자 수 산정 기준(전체 근무기간)",
+    "kind": "severance",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "근로기준법 시행령 제7조의2는 퇴직급여법상 상시 근로자 수 산정에 적용되지 않고 해당 근로자의 전체 근무기간을 기준으로 해야 한다고 하면서, 급여대장상 상용·일용근로자 고용 현황과 사업 특성에 비추어 상시 근로자 5인 이상을 인정하여 유죄로 본 원심을 수긍하였다.",
+    "legal_rules": [
+     "근로자퇴직급여 보장법에 따른 퇴직금 지급의무 존부 판단을 위한 상시 근로자 수 산정에는 근로기준법 시행령 제7조의2가 적용되지 않고, 해당 근로자의 전체 근무기간을 기준으로 상태적으로 5인 이상인지(일용근로자 포함)를 사회통념에 따라 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "양형부당 주장",
+    "kind": "other",
+    "event_date": null,
+    "employee": null,
+    "employer": null,
+    "retired": null,
+    "demanded": null,
+    "unpaid": null,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "벌금형이 선고된 사건에서 형이 너무 무겁다는 주장은 적법한 상고이유가 되지 못한다고 하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2012도5875",
+  "date": "2013-12-26",
+  "file": "대법원_2013-12-26_2012도5875.md",
+  "outcome": "파기환송",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "퇴직급여법 적용을 위한 상시 근로자 수 산정 기준(전체 근무기간): 퇴직 전 1개월 기준 무죄 판단의 당부",
+    "kind": "severance",
+    "event_date": "2010-08-15",
+    "employee": true,
+    "employer": true,
+    "retired": true,
+    "demanded": null,
+    "unpaid": true,
+    "extension": false,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "lawful",
+    "holding_reason": "established",
+    "holding_note": "2003. 10. 20.~2010. 8. 15. 근무한 근로자의 퇴직금 10,184,097원 미지급 공소사실에 대해, 원심은 근로기준법 시행령 제7조의2에 따라 퇴직일 전 1개월 기준 상시 근로자 4인 이하로 보아 무죄를 유지하였다. 대법원은 위 시행령은 퇴직급여법 적용에 적용되지 않고 전체 근무기간을 기준으로 산정해야 한다며 검사 상고를 받아들여 파기환송하였다(유죄 방향, 최종 상시 근로자 수는 환송심 판단).",
+    "legal_rules": [
+     "근로자퇴직급여 보장법에 따른 퇴직금 지급의무 존부 판단을 위한 상시 근로자 수 산정에는 근로기준법 시행령 제7조의2가 적용되지 않고, 해당 근로자의 전체 근무기간을 기준으로 상태적으로 5인 이상인지(일용근로자 포함)를 사회통념에 따라 판단한다."
+    ]
+   }
+  ],
+  "quote": "근로자퇴직급여 보장법에 따른 퇴직금 지급의무 유무를 판단하기 위한 상시 근로자의 수는 해당 근로자의 전체 근무기간을 기준으로 산정하여야 하고, 여기에서 상시라 함은 상태(常態)라고 하는 의미로서 근로자의 수가 때때로 5인 미만이 되는 경우가 있어도 사회통념에 의하여 객관적으로 판단하여 상태적으로 5인 이상이 되는 경우에는 이에 해당하며"
+ },
+ {
+  "case": "2011도12114",
+  "date": "2014-06-26",
+  "file": "대법원_2014-06-26_2011도12114.md",
+  "outcome": "상고기각",
+  "issues": [
+   {
+    "id": "1",
+    "summary": "직업학교 교수들과의 포괄임금계약 효력과 법정수당 미지급",
+    "kind": "wage_settlement",
+    "event_date": null,
+    "employee": true,
+    "employer": true,
+    "retired": null,
+    "demanded": null,
+    "unpaid": false,
+    "extension": null,
+    "dispute_ground": null,
+    "unavoidable": null,
+    "no_punish_wish": null,
+    "holding": "unlawful",
+    "holding_reason": "not_wage",
+    "holding_note": "교수들의 업무가 근로시간 산정이 어려운 단속적 업무라고 본 원심 판단은 수긍하기 어렵지만, 포괄임금계약이 근로시간 규제 등 강행법규를 위반하거나 근로자에게 불이익하여 무효라고 볼 증거가 없어 미달 법정수당 지급의무가 인정되지 않으므로, 해당 공소사실을 무죄로 본 원심은 결론에서 정당하다며 검사 상고를 기각하였다.",
+    "legal_rules": [
+     "근로시간 산정이 어려운 경우 포괄임금제 임금지급계약은 근로자에게 불이익이 없고 제반 사정에 비추어 정당하면 유효하다.",
+     "근로시간 산정이 어려운 경우가 아닌데 포괄임금제 계약을 체결하고 포함된 법정수당이 근로기준법 기준에 미달하면 그 부분은 무효이고 사용자는 미달 법정수당을 지급할 의무가 있다."
+    ]
+   }
+  ],
+  "quote": null
+ }
+]
