@@ -1,0 +1,333 @@
+[
+ {
+  "file": "대법원/대법원_1992-12-08_90누10346.md",
+  "case": "90누10346",
+  "date": "1992-12-08",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "무허가건물 소유·거주 후 재개발로 이주, 연고권으로 대지를 매수해 조합에 출자하고 분양받은 아파트분양권을 분양처분고시 전에 양도한 경우 1세대1주택 양도로 볼 것인지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1988-05-02",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": {
+     "base_met": true
+    },
+    "subject_acquired": "1983-03-29",
+    "others": [],
+    "holding_months": 61,
+    "residence_months": 43,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "대법원은 분양권을 1세대1주택인 무허가건물과 부수토지로 간주한 원심을 수긍(상고기각). 취득일은 무허가건물 소유 시작일 1983-03-29로 적음(대지는 1987-02-28 매수, 아파트 분양 1988-02-22, 분양처분고시 1988-09-13). 거주기간은 1983-03-29~1986-10-30(이사일)로 계산, 보유기간은 1983-03-29~양도일로 계산. 원심은 '1년 이상 거주하다가 재개발사업 시행으로 부득이 이사'라고 설시하였으나 대법원은 시행규칙 제6조 제4항 제2호 적용 여부와 무관하게 결론을 유지하여 period_exception은 기본값. base_met은 종전 무허가건물을 1세대1주택으로 본 판단에 따라 true로 적음(관리처분계획 인가일 기준 판단은 명시 없음).",
+    "quote": "원고가 양도한 위 아파트분양권은 결국 소득세법 제5조 제6호 (자)목, 같은법시행령 제15조 제1항에 정한 1세대 1주택인 위 무허가건물과 이에 부수되는 토지로 간주된다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1992-12-08_90누10346_602933.md",
+  "case": "90누10346",
+  "date": "1992-12-08",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "무허가건물 소유·거주 후 재개발로 이주, 연고권으로 대지를 매수해 조합에 출자하고 분양받은 아파트분양권을 분양처분고시 전에 양도한 경우 1세대1주택 양도로 볼 것인지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1988-05-02",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": {
+     "base_met": true
+    },
+    "subject_acquired": "1983-03-29",
+    "others": [],
+    "holding_months": 61,
+    "residence_months": 43,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "대법원은 분양권을 1세대1주택인 무허가건물과 부수토지로 간주한 원심을 수긍(상고기각). 취득일은 무허가건물 소유 시작일 1983-03-29로 적음(대지는 1987-02-28 매수, 아파트 분양 1988-02-22, 분양처분고시 1988-09-13). 거주기간은 1983-03-29~1986-10-30(이사일)로 계산, 보유기간은 1983-03-29~양도일로 계산. 원심은 '1년 이상 거주하다가 재개발사업 시행으로 부득이 이사'라고 설시하였으나 대법원은 시행규칙 제6조 제4항 제2호 적용 여부와 무관하게 결론을 유지하여 period_exception은 기본값. base_met은 종전 무허가건물을 1세대1주택으로 본 판단에 따라 true로 적음(관리처분계획 인가일 기준 판단은 명시 없음).",
+    "quote": "원고가 양도한 위 아파트분양권은 결국 소득세법 제5조 제6호 (자)목, 같은법시행령 제15조 제1항에 정한 1세대 1주택인 위 무허가건물과 이에 부수되는 토지로 간주된다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1993-04-13_93누562.md",
+  "case": "93누562",
+  "date": "1993-04-13",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "낡은 주택을 헐고 같은 대지에 신주택을 재건축한 경우 거주기간 산정 시 신·구주택 거주기간을 통산하는지",
+    "citation": {
+     "law_before_no": 4281,
+     "decree_before_no": 13194
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "신·구주택 거주기간을 통산해야 한다는 원심을 수긍하여 과세관청 상고기각. 판결문에 양도일·취득일·거주기간 등 구체적 사실은 없음. 시행령 표기는 본문 '1991. 12. 31. 대통령령 제13194호', 판시사항 '1990.12.31. 대통령령 제13194호'(참조조문에는 '제3194호' 오기)로 되어 있음.",
+    "quote": "신주택을 재건축한 경우에는 위 법령 소정의 거주기간을 산정함에 있어서 신·구주택의 거주기간을 통산하여야 하고 신주택의 거주기간만에 의할 것은 아니라 할 것"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1993-04-13_93누562_604379.md",
+  "case": "93누562",
+  "date": "1993-04-13",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "낡은 주택을 헐고 같은 대지에 신주택을 재건축한 경우 거주기간 산정 시 신·구주택 거주기간을 통산하는지",
+    "citation": {
+     "law_before_no": 4281,
+     "decree_before_no": 13194
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "신·구주택 거주기간을 통산해야 한다는 원심을 수긍하여 과세관청 상고기각. 판결문에 양도일·취득일·거주기간 등 구체적 사실은 없음. 시행령 표기는 본문 '1991. 12. 31. 대통령령 제13194호', 판시사항 '1990.12.31. 대통령령 제13194호'(참조조문에는 '제3194호' 오기)로 되어 있음.",
+    "quote": "신주택을 재건축한 경우에는 위 법령 소정의 거주기간을 산정함에 있어서 신·구주택의 거주기간을 통산하여야 하고 신주택의 거주기간만에 의할 것은 아니라 할 것"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1993-06-11_93누3011.md",
+  "case": "93누3011",
+  "date": "1993-06-11",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "5년 이상 보유한 주택의 보유기간 중 배우자가 다른 주택을 취득하였다가 양도 전에 처분한 경우에도 1세대1주택에 해당하는지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1990-08-30",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1983-12-12",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1986-04-30",
+      "held": false
+     }
+    ],
+    "holding_months": 80,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "파기환송. 대법원은 5년 이상 보유하고 양도 당시 세대가 소유한 유일한 주택이면 충분하다고 판시(시행령 제15조 제1항 제2호). 원심 인정 사실상 배우자 주택(1986-04-30 취득)은 1990-04-27 처분되어 양도 당시 유일한 주택이었으므로 방향은 비과세. 거주기간은 판결문에 없음; 5년 이상 보유로 거주기간 제한을 받지 않는 경우이나 period_exception 열거 사유가 아니어서 기본값으로 둠. 구법 표기는 시행규칙(1992.2.29. 재무부령 제1875호 개정 전)뿐.",
+    "quote": "당해 주택의 보유기간이 5년 이상으로서 양도 당시 양도인이 구성하는 세대가 국내에 소유하는 1개의 주택이면 충분하고"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1993-06-29_92누14601.md",
+  "case": "92누14601",
+  "date": "1993-06-29",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "1세대1주택 요건을 갖춘 종전 주택이 도로부지로 협의매수되어 보상금조로 특별분양받은 아파트를 양도한 경우 취득시기·거주기간을 종전 주택과 통산할 수 있는지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1989-10-23",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1987-11-20",
+    "others": [],
+    "holding_months": 23,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "재개발사업 시행에 의한 취득이 아니므로 취득시기 소급·거주기간 통산 불가, 취득일(1987-11-20)부터 3년 이상 거주하지 않고 양도하여 비과세 요건 미충족(상고기각). 실제 거주 개월 수는 판결문에 없어 null(보유 23개월 이내). 협의매수된 것은 종전 주택이고 양도 자산은 특별분양 아파트임.",
+    "quote": "이 사건 아파트를 취득한 날인 87.11.20.로부터 3년 이상 거주하지 아니하고 이를 타에 양도하였으니 이 사건 아파트의 양도는 1세대 1주택의 비과세요건을 충족하지 못하였다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1993-07-13_92누16546.md",
+  "case": "92누16546",
+  "date": "1993-07-13",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "질병 요양·근무상 형편 등 부득이한 사유(시행규칙 제6조 제4항 제1호)가 있으면 그 주택에 거주한 사실이 없어도 1세대1주택에 해당하는지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": 0,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "undetermined",
+    "note": "파기환송. 부득이한 사유가 있으면 거주 사실 유무를 묻지 않는다고 판시하고, 부득이한 사유 해당 여부는 원심이 심리하지 않았다고 하여 환송(방향 미정). period_exception은 법원 판단이 없어 기본값 false. 원심 인정: 거주 사실 없음, 보유기간 5년 미달(개월 수·양도일·취득일은 판결문에 없음).",
+    "quote": "부득이한 사유가 있는 경우에는 주택의 양도인이 그 주택에서 거주한 사실이 있는지의 여부는 묻지 않고 “1세대 1주택”에 해당하는 것으로 보아"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1993-07-27_93누10163.md",
+  "case": "93누10163",
+  "date": "1993-07-27",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "노후한 구주택을 헐고 같은 대지에 신주택을 신축한 뒤 양도한 경우 거주기간을 신·구주택 통산할 것인지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": 13194
+    },
+    "transfer": "1990-05-14",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": 144,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "신·구주택 거주기간 통산을 인정하여 과세처분을 위법하다고 한 원심 수긍(상고기각). 양도 당시 이 사건 주택만 소유. 대지 취득 1977-12-30, 종전주택 신축 1978-02-22, 1987-11 철거 후 신축(신주택 완공일 없음); 법원이 취득시기를 특정하지 않아 subject_acquired는 null. 거주기간은 판결문 기재 1977-11-25~1980-07-14(31), 1980-09-13~1982-07-19(22), 1982-10-07~1990-05-14(91)의 만 개월 합계.",
+    "quote": "구주택이 너무 낡아 이를 헐고 그 곳에 신주택을 재개축한 경우에는 위 법령 소정의 거주기간을 산정함에 있어서는 마땅히 신·구주택의 거주기간을 통산하여야 할 것"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1993-08-24_92누15994.md",
+  "case": "92누15994",
+  "date": "1993-08-24",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "취득세 사건: 다가구용 단독주택이 구 지방세법시행령상 주거용 공동주택에 해당하여 고급주택 취득세 중과대상에서 제외되는지(양도소득세 1세대1주택 비과세 쟁점 아님; 반대의견에서 다가구주택의 1세대1주택 취급을 언급할 뿐)."
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1993-08-24_93누3202.md",
+  "case": "93누3202",
+  "date": "1993-08-24",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "비과세 요건을 갖춘 1세대1주택과 부수토지의 지분(각 10분의 1씩 9인에게)을 양도한 것이 비과세 대상인지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "1주택을 2 이상의 주택으로 분할 양도한 것이 아니라 1주택의 일부(지분)를 양도한 것에 불과하여 비과세 대상이라고 한 원심 수긍(상고기각). 양도일·취득일·기간 등 구체적 사실은 판결문에 없고, 원심이 비과세 요건을 갖춘 1세대1주택이라고 확정함.",
+    "quote": "각 10분의 1 지분을 소외 9인에게 각 양도한 것이라면 그 1주택을 분할하여 양도한 경우에 해당되지 아니하고, 1주택의 일부를 양도한 것에 불과하여 양도소득세 비과세 대상에 해당"
+   }
+  ]
+ }
+]

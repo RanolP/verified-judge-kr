@@ -1,0 +1,377 @@
+[
+ {
+  "file": "하급심/대전지방법원_2025-10-22_2025구합200664.md",
+  "case": "2025구합200664",
+  "date": "2025-10-22",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "조정대상지역 1세대 2주택 중과세율 적용 배제(시행령 167조의10 1항 3호) 및 장기보유특별공제 적용 여부(제1부동산 주택 부분). 부득이한 사유에 의한 취득이 아니어서 중과 대상, 공제 배제."
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "제2부동산 주택 부분의 장기보유특별공제율(법 95조 2항 단서·시행령 159조의4의 1세대1주택 40%) 적용 여부. 원고가 거주한 사실이 없어 불인정. 전세보증금의 필요경비 해당 여부도 부정. 비과세 요건은 다투어지지 않음."
+   }
+  ]
+ },
+ {
+  "file": "하급심/부산고등법원_2024-08-30_2024누20314.md",
+  "case": "2024누20314",
+  "date": "2024-08-30",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "3주택 세대가 1주택(㉠)을 먼저 처분해 2주택이 된 뒤 남은 주택 중 ㉡주택을 양도한 경우 일시적 2주택 비과세 특례(시행령 155조 1항) 적용 여부 및 보유기간 기산일(시행령 154조 5항 단서)",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": 32654
+    },
+    "transfer": "2021-11-26",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "2017-04-20",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2019-04-19",
+      "held": true
+     },
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2015-12-07",
+      "held": false
+     }
+    ],
+    "holding_months": 55,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "2019-04-19",
+     "rebuild_of_own": false,
+     "one_house_before": false,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": null
+    },
+    "expect": "taxable",
+    "note": "㉡주택(2017-04-20 등기, 2019-04-26 배우자에게 1/2 증여) 양도. ㉢주택 취득(2019-04-19) 당시 ㉠·㉡ 2주택 보유였으므로 one_house_before=false. ㉠주택은 2021-01-13 이전등기로 처분(held=false). 법원은 3주택-1주택=2주택은 일시적 2주택 특례 대상이 아니라고 보았고, 가정적으로 유추하더라도 보유기간 기산일은 ㉠주택 처분 시점(그 기준으로는 약 10개월)이라고 판시. holding_months 55는 취득등기일~양도등기일의 단순 계산. 양도일·취득일은 법원이 따로 확정하지 않아 소유권이전등기일을 적음. 조정대상지역 여부는 판결문에 없음.",
+    "quote": "원고들과 같이 3주택을 보유한 1세대가 그중 1주택을 처분하고 남은 2주택을 보유함으로써 1세대 2주택이 된 경우를 전제로 하고 있지 않음이 분명하다."
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "종전 기획재정부·국세청 예규에 대한 신뢰보호원칙 위배 주장. 배척."
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울고등법원_1990-11-23_90구6905.md",
+  "case": "90구6905",
+  "date": "1990-11-23",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "재개발조합에 무허가건물과 대지를 출자하고 분양받은 아파트 분양권을 분양처분 고시 전에 양도한 경우 1세대1주택(종전 건물과 부수토지)의 양도로 볼 수 있는지",
+    "citation": {
+     "law_before_no": 4019,
+     "decree_before_no": 12509
+    },
+    "transfer": "1988-05-02",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": {
+     "base_met": true
+    },
+    "subject_acquired": "1983-03-29",
+    "others": [],
+    "holding_months": 61,
+    "residence_months": 43,
+    "residence_area": true,
+    "period_exception": true,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "양도 자산은 재개발 아파트 분양권(1988-02-22 관리처분계획에 따라 분양, 분양처분 고시 1988-09-13). 무허가건물은 1983-03-29부터 소유·거주, 1986-07-30 사업시행인가 고시 후 1986-10-30 이사(거주 43개월), 대지는 1987-02-28 서울시로부터 매수. 법원은 건물 5년 이상·대지 1년 이상 소유, 재개발로 거주하지 못한 것은 시행령 15조 1항 3호의 부득이한 사유라고 판단. subject_acquired·holding_months는 무허가건물 기준(1983-03-29~1988-05-02). 관리처분계획 인가일은 판결문에 없음.",
+    "quote": "원고가 양도한 위 아파트분양권은 결국 위 각 규정에 따라 1세대 1주택인 위 무허가건물과 이에 부수되는 토지로 간주된다고 할 것이고, 따라서 이의 양도로 인한 소득은 비과세소득이라고 할 것이므로"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울고등법원_1991-05-30_90구18076.md",
+  "case": "90구18076",
+  "date": "1991-05-30",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "대체주택 취득 후 1년 내 종전 주택을 양도하고 잔대금을 받은 같은 날 처 명의로 매수한 또 다른 주택의 잔대금을 지급한 경우 양도 당시 1세대 2주택(대체취득 특례 포함 시 3주택)인지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1989-04-30",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1978-10-15",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1988-06-25",
+      "held": true
+     },
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1989-04-30",
+      "held": false
+     }
+    ],
+    "holding_months": 126,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "1988-06-25",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": null
+    },
+    "expect": "exempt",
+    "note": "종전 주택(중화동) 1978-10-15 취득·거주, 우성연립 1988-06-25 취득, 종전 주택 1989-04-30 잔대금 수령(양도). 같은 날 처 명의 신동아아파트(1989-04-01 계약) 잔대금을 종전 주택 잔대금으로 지급. 법원은 같은 날이라도 실제 선후에 따라야 하고 양도 당시에는 아파트를 아직 취득하지 않았다고 판단 → others 두 번째 항목은 held=false로 적음(양도 직후 같은 날 취득). 거주기간은 판결문에 수치 없음. 구법 표기 없음.",
+    "quote": "원고가 위 중화동 주택의 매도대금을 수령한 후에 비로소 위 방학동 주택의 매수대금을 지급한 이 사건에 있어서, 원고가 위 중화동 주택의 양도 당시 위 아파트를 취득한 상태에 있었다고 볼 수는 없다"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울고등법원_1993-05-19_92구27821.md",
+  "case": "92구27821",
+  "date": "1993-05-19",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "공부상 주택으로 등재되었으나 실제 화장실·창고로 쓰인 부속건물(제2건물)의 부지가 1세대1주택에 부수되는 토지인지(방위세 부과처분)",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1990-12-08",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1977-01-01",
+    "others": [],
+    "holding_months": 167,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "쟁점 부분은 제2건물 부지인 (주소 2) 대지 331㎡. 법원은 제2건물이 본건물(제1건물)과 하나의 주거생활단위를 이루는 부대시설로서 하나의 주거용 건물의 일부이고 그 부지는 1세대1주택 부수토지라고 판단. 제2건물을 별도 주택으로 보지 않았으므로 others는 비움. 양도일은 서울특별시 앞 협의취득 원인 소유권이전등기일(1990-12-08)을 적음(대금청산일 불명). 취득은 '1977.1.1.경부터 소유'. 제2건물은 1985-06경 신축. 협의취득에 따른 기간 특례 판단은 없음. 거주기간 수치 없음. 부수토지 면적 한도는 다투어지지 않음.",
+    "quote": "그 부지인 위 (주소 2 생략) 대지는 위 주거용건물의 부지로서 양도소득세의 비과세대상인 1세대 1주택에 부수되는 토지에 해당한다고 보아야 할 것이어서"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울고등법원_1995-02-16_94구20398.md",
+  "case": "94구20398",
+  "date": "1995-02-16",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "1세대1주택 요건을 갖춘 아파트 보유자가 주택을 상속받은 뒤 상속주택 양도와 동시에 주거이전 목적으로 신주택을 취득하고 경과규정 기간 내에 종전 아파트를 양도한 경우 비과세 여부",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 12509
+    },
+    "transfer": "1989-02-10",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1985-03-08",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1987-11-29",
+      "held": true
+     },
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1987-01-20",
+      "held": false
+     }
+    ],
+    "holding_months": 47,
+    "residence_months": 19,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "1987-11-29",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": false,
+     "new_contract": "1987-10-05",
+     "moved_in": true
+    },
+    "expect": "exempt",
+    "note": "아파트 1985-03-08 취득, 1985-03-13~1986-10-30 거주(1년 7개월여), 1989-01-05 매도·1989-02-10 등기로 양도. 상속주택 1987-01-20 상속, 1987-11-29 잔금 수령으로 양도(등기 1987-12-08, held=false; 시행령 15조 6항으로 1세대1주택 양도 간주). 신주택 1987-10-05 매수, 1987-11-29 잔금 지급으로 취득(전입신고 1987-11-27). 법원은 상속주택 양도와 '동시에' 신주택을 취득했다고 보아 one_house_before=true로 적음. 1988-08-25 개정 시행령·시행규칙 부칙 경과규정에 따라 개정 전 규정(거주 1년, 대체취득 2년; 경과기한 1989-02-25) 적용. 피고의 '양도 시까지 계속 거주하다 이전해야 한다'는 주장 배척(moved_in=true). 법률 표기는 참조조문의 제4803호(본문에는 '제4019호로 개정되기 전의 것이나 개정 후나 내용 같다'는 표기도 있음).",
+    "quote": "신주택취득이후에 이미 종전의 법령에 의하여 1세대 1주택의 요건에 해당된 이 사건 아파트를 위에서 본 개정법규의 각 부칙에서 정한 소정의 기간(1989. 2. 25.) 내인 1989. 2. 10.에 양도하였으므로"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울고등법원_1997-02-12_96구25427.md",
+  "case": "96구25427",
+  "date": "1997-02-12",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "겸용건물(1층 위락시설·점포, 2층 주택, 3층 근린생활시설 공부)에서 주택 면적이 주택 외 면적보다 커 건물 전체를 주택으로 볼 수 있는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14083
+    },
+    "transfer": "1989-06-02",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1977-05-02",
+    "others": [],
+    "holding_months": 145,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "토지·1층 1977-05-02 매입, 2층 1977-08 증축, 3층 1988년 증축, 1989-06-02 양도(등기 1989-06-15). 피고는 1층 일부 29.88㎡와 2층 133.42㎡만 주택으로 인정. 법원은 실제 구조·사용형태로 판정하여 3층 중 49.33㎡도 주택으로 사용되었다고 보아 주택 212.63㎡가 주택 외 면적보다 크므로 시행령 15조 3항 본문에 따라 전체를 주택으로 판단(쟁점 부분=주택 외로 과세된 부분, subject_is_house=true). 1977년부터 가족과 거주했으나 거주기간은 다투어지지 않아 null.",
+    "quote": "주택으로 사용된 면적은 1층의 일부 29.88㎡와 2층 전부 133.42㎡ 및 3층의 일부 49.33㎡ 도합 212.63㎡로서 주택 이외의 면적보다 크므로, 위 소득세법시행령 제15조 제3항 본문에 따라서 이 사건 건물 전체를 주택으로 보아"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울고등법원_2006-10-13_2006누2406.md",
+  "case": "2006누2406",
+  "date": "2006-10-13",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "재건축 조합원 입주자 지위(분양권) 양도 시 장기보유특별공제액 산정: 보유기간 시기(기존주택 취득시), 고가주택 및 '기준면적 미만 고가주택' 해당 여부를 분양권 양도가액·분양주택 전용면적 기준으로 판단. 분양권이 구 시행령(대통령령 제18705호로 개정되기 전의 것) 155조 16항에 따라 1세대1주택으로 의제되고 양도가액 18.5억 원으로 고가주택이라는 점은 전제일 뿐 비과세 요건 자체는 다투어지지 않음(사실관계는 인용된 제1심 판결에 있어 이 판결문에 없음)."
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울고등법원_2007-12-04_2007누12851.md",
+  "case": "2007누12851",
+  "date": "2007-12-04",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "본안전 항변: 이의신청 기각결정을 경정청구 거부처분으로 보아 전심절차·제소기간을 도과했는지. 배척."
+   },
+   {
+    "id": "2",
+    "about_exemption": true,
+    "summary": "각자 일시적 2주택 보유자인 두 사람이 혼인하여 1세대 4주택이 된 뒤, 원고가 신규 주택 취득일부터 1년 내·혼인일부터 2년 내에 종전 주택을 먼저 양도한 경우 혼인 합가 특례(시행령 155조 5항) 적용 여부",
+    "citation": {
+     "law_before_no": 6781,
+     "decree_before_no": 17751
+    },
+    "transfer": "2002-11-27",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1999-09-30",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2002-08-22",
+      "held": true
+     },
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2000-09-15",
+      "held": true
+     },
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2001-12-27",
+      "held": true
+     }
+    ],
+    "holding_months": 37,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "marriage",
+     "date": "2002-10-19",
+     "each_had_one": true
+    },
+    "expect": "exempt",
+    "note": "원고: 1주택(강동구 아파트) 1999-09-30 취득·2002-11-27 양도, 2주택(용인) 2002-08-22 취득. 2002-10-19 혼인. 배우자: 3주택(광주시) 2000-09-15 취득·2003-03-06 양도, 4주택(용인) 2001-12-27 취득. 법원은 155조 1항의 일시적 2주택 보유자도 5항의 '1주택을 보유하는 자'에 포함된다고 보아 혼인 당시 각자 1주택 보유자(each_had_one=true)로 판단하고, 원고가 배우자보다 먼저, 2주택 취득일부터 1년 내에 양도했으므로 비과세라고 판단. 개정 전 시행령·부칙 3조에 따라 보유기간 3년만 요건으로 설시(거주요건 미적용으로 보아 residence_area=false). others는 양도일 현재 세대 보유 3채(2·3·4주택).",
+    "quote": "혼인 당시 원고와 소외인은 모두 '1주택을 보유하는 자‘에 해당하였고, 원고가 소외인에 앞서, 이 사건 2주택의 취득일로부터 1년 이내에 이 사건 1주택을 처분한 이상"
+   }
+  ]
+ }
+]
