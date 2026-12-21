@@ -1,0 +1,287 @@
+[
+ {
+  "case": "2004두8958",
+  "date": "2005-04-14",
+  "file": "대법원_2005-04-14_2004두8958.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세및증여세법(1998. 12. 28. 법률 제5582호로 개정되기 전의 것) 제45조",
+   "law_promulgation_no": "5582"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "23세 대학생이 낙찰받은 부동산의 취득자금 370,020,000원을 아버지로부터 증여받은 것으로 추정한 처분",
+    "kind": "fund45",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": "acquisition_fund",
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": 370020000,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": false,
+    "own_means": false,
+    "donor_wealth": true,
+    "holding": "lawful",
+    "holding_reason": "presumption_applies",
+    "holding_note": "취득 당시 23세 대학생으로 소득이 없었고 아버지는 주차장업·부동산임대업을 하며 여러 필지를 소유해 증여할 재력이 충분하였으므로 취득자금을 증여받은 것으로 추정된다. 낙찰 후 부동산을 담보로 대출받아 아버지 계좌에 입금한 사실만으로는 차용이라고 보기 어렵고 지불각서도 믿기 어렵다. 차용으로 보아 처분을 위법하다고 한 원심을 파기환송하였다(법리 방향: 처분 적법).",
+    "legal_rules": [
+     "일정한 직업이나 재산이 없는 사람이 당해 재산의 취득자금 출처에 관하여 납득할 만한 입증을 하지 못하고, 그 직계존속 등이 증여할 만한 재력이 있는 경우에는 그 취득자금을 그 재력이 있는 자로부터 증여받았다고 추정함이 옳다."
+    ]
+   }
+  ],
+  "quote": "일정한 직업이나 재산이 없는 사람이 당해 재산의 취득자금 출처에 관하여 납득할 만한 입증을 하지 못하고, 그 직계존속 등이 증여할 만한 재력이 있는 경우에는 그 취득자금을 그 재력이 있는 자로부터 증여받았다고 추정함이 옳다고 할 것이다"
+ },
+ {
+  "case": "2006두6604",
+  "date": "2007-02-22",
+  "file": "대법원_2007-02-22_2006두6604.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2002. 12. 18. 법률 제6780호로 개정되기 전의 것)",
+   "law_promulgation_no": "6780"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주권 미발행 주식을 증여받았다는 사실인정과 명의개서 미경료, 신고기한 후 반환의 효과",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "주식을 증여한 것으로 인정한 원심의 사실인정을 수긍하였다. 주권 미발행 주식은 의사표시만으로 양도되고 명의개서는 과세요건이 아니며, 신고기한이 지난 뒤 반환받아도 과세요건이 소급하여 소멸하지 않는다고 하였다. 제44조는 참조조문에만 있고 증여추정의 적용 여부를 판단하지 않았다.",
+    "legal_rules": [
+     "과세요건사실의 증명책임은 과세권자에게 있으나 경험칙상 과세요건사실이 추정되는 사실이 밝혀지면 상대방이 경험칙 적용의 대상이 되지 못하는 사정을 증명하여야 한다.",
+     "주식 이전으로 증여세 과세요건이 충족된 이상 신고기한이 지나 반환받아도 과세요건이 소급하여 소멸하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "비상장주식의 보충적 평가와 최대주주 할증",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "거래 실례가 정상적인 거래로 형성된 가격이 아니면 보충적 평가방법으로 산정할 수 있고 최대주주 10% 할증평가도 적법하다고 한 원심을 지지하였다.",
+    "legal_rules": [
+     "시가를 산정하기 어려운 비상장주식은 보충적 평가방법에 따라 가액을 산정할 수 있다."
+    ]
+   }
+  ],
+  "quote": "주식의 이전에 의하여 일단 증여세의 과세요건이 충족된 이상, 그 후 상속세 및 증여세법 제68조의 규정에 의한 신고기한이 지나서 소외 1이 주주권확인의 소를 통하여 원고들로부터 이 사건 주식을 다시 반환받았다고 하더라도 이미 충족된 증여세의 과세요건이 소급하여 소멸된다고 볼 수 없다."
+ },
+ {
+  "case": "2007두19331",
+  "date": "2009-04-09",
+  "file": "대법원_2009-04-09_2007두19331.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것) 제41조의2 제1항",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식 명의신탁 증여의제에서 조세회피목적의 유무",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대출한도를 피하려는 주된 목적 외에 배당소득에 대한 종합소득세 부담을 줄이려는 의도도 있었다고 보아 조세회피목적이 없었다는 주장을 배척한 원심을 지지하였다. 증여추정(제44조·제45조) 쟁점이 아니다.",
+    "legal_rules": [
+     "다른 주된 목적과 아울러 조세회피의 의도도 있었다고 인정되면 조세회피목적이 없다고 할 수 없고, 그 목적이 없었다는 점의 증명책임은 명의자에게 있다."
+    ]
+   }
+  ],
+  "quote": "다른 주된 목적과 아울러 조세회피의 의도도 있었다고 인정되면 조세회피의 목적이 없다고 할 수 없다"
+ },
+ {
+  "case": "2008두20598",
+  "date": "2010-07-22",
+  "file": "대법원_2010-07-22_2008두20598.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것) 제45조 제1항",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득이 연 1,000만 원 내외인 원고의 부동산 취득자금을 증여자 특정 없이 증여받은 것으로 추정한 처분",
+    "kind": "fund45",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": "acquisition_fund",
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": false,
+    "donor_wealth": null,
+    "holding": "undetermined",
+    "holding_reason": "donor_wealth_not_proven",
+    "holding_note": "2003. 12. 30. 개정으로 '다른 자로부터'가 삭제되고 완전포괄주의가 도입되었어도 직계존속·배우자 등에게 증여할 만한 재력이 있다는 점에 관한 과세관청의 증명책임은 없어지지 않는다. 원고에게 자력이 없다는 이유만으로 증여자의 재력이 증명되었는지 살피지 않고 처분을 적법하다고 한 원심을 심리미진으로 파기환송하였다.",
+    "legal_rules": [
+     "재산취득 당시 일정한 직업과 상당한 재력이 있고 실제로도 상당한 소득이 있었던 자라면 취득자금을 일일이 제시하지 못하더라도 특별한 사정이 없는 한 증여받은 것이라고 인정할 수 없다.",
+     "일정한 직업 또는 소득이 없는 사람이 납득할 만한 자금출처를 대지 못하고 그 직계존속이나 배우자 등이 증여할 만한 재력이 있는 경우에는 그 재력 있는 자로부터 증여받았다고 추정한다.",
+     "증여를 추정하려면 수증자에게 일정한 직업이나 소득이 없다는 점 외에 증여자에게 증여할 만한 재력이 있다는 점을 과세관청이 증명하여야 하고, 2003. 12. 30. 개정 뒤에도 같다."
+    ]
+   }
+  ],
+  "quote": "위와 같은 개정이 있었다고 하여 재산취득자의 직계존속이나 배우자 등에게 재산을 증여할 만한 재력이 있다는 점에 관한 과세관청의 증명책임이 소멸되었다고 볼 것은 아니다."
+ },
+ {
+  "case": "2010두7277",
+  "date": "2012-05-24",
+  "file": "대법원_2012-05-24_2010두7277.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것) 제45조 제1항",
+   "law_promulgation_no": "7010"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득자금 증여추정으로 한 처분에 명의신탁 증여의제를 예비적 처분사유로 추가할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "당초 처분사유(제45조 제1항 취득자금 증여추정)와 추가된 처분사유(제41조의2 명의신탁 증여의제)는 원고 앞 명의개서라는 하나의 사실관계에 대한 법적 평가만 달리하므로 처분의 동일성 범위 안의 추가·변경으로 허용된다. 이를 불허한 원심을 파기환송하였다. 취득자금 증여추정의 성립 여부 자체는 대법원이 판단하지 않았다.",
+    "legal_rules": [
+     "과세관청은 사실심 변론종결 시까지 처분의 동일성이 유지되는 범위 내에서 처분사유를 교환·변경할 수 있다."
+    ]
+   }
+  ],
+  "quote": "이 사건 처분의 당초 처분사유와 예비적으로 추가된 처분사유는 이 사건 주식에 관하여 원고 앞으로 명의개서가 이루어진 하나의 객관적 사실관계에 관하여 과세요건의 구성과 법적 평가만을 달리할 뿐 과세원인이 되는 기초사실을 달리하는 것은 아니므로"
+ },
+ {
+  "case": "2010두27189",
+  "date": "2013-01-24",
+  "file": "대법원_2013-01-24_2010두27189.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것) 제44조 제1항",
+   "law_promulgation_no": "9916"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "미성년 자녀의 토지 지분이 이모 명의를 거쳐 어머니 명의로 매매를 원인으로 이전된 것을 자녀의 어머니에 대한 증여로 추정한 처분(자녀에 대한 연대납세의무 지정통지)",
+    "kind": "transfer44",
+    "event_date": "2004-12-24",
+    "assessment_date": "2009-06-01",
+    "basis": "spouse_transfer",
+    "transferee_is_spouse_or_lineal": true,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": "ordinary",
+    "registered_exchange": null,
+    "consideration_proven": false,
+    "transfer_void": true,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "unlawful",
+    "holding_reason": "transfer_void",
+    "holding_note": "이모 명의 등기는 명의신탁약정에 따른 것으로 무효여서 지분은 여전히 자녀 소유이고, 어머니가 법정대리인으로서 자녀 앞으로 회복해야 할 지분을 자기 명의로 이전한 것은 친권자와 자 사이의 이해상반행위로서 특별대리인 없이 한 이상 무효다. 제44조 제1항에 의해 증여로 추정된다는 사정만으로 처분을 적법하다고 한 원심을 파기환송하였다(법리 방향: 처분 위법). 어머니는 매매대금을 지급하지 않았다.",
+    "legal_rules": [
+     "증여를 원인으로 한 소유권이전등기가 경료되었더라도 그 등기원인이 된 증여행위가 부존재하거나 무효이면 소유권이전의 효력이 처음부터 발생하지 않으므로 말소를 명하는 판결의 유무와 관계없이 증여세 과세대상이 될 수 없다.",
+     "친권자가 미성년자와 이해상반되는 행위를 특별대리인에 의하지 않고 한 경우 특별한 사정이 없는 한 무효이다."
+    ]
+   }
+  ],
+  "quote": "증여를 원인으로 한 소유권이전등기가 경료되었더라도 그 등기원인이 된 증여행위가 부존재하거나 무효인 경우라면 그로 인한 소유권이전의 효력이 처음부터 발생하지 아니하므로 소유권이전등기의 말소를 명하는 판결의 유무와 관계없이 증여세의 과세대상이 될 수 없다"
+ }
+]
