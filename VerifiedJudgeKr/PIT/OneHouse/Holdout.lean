@@ -189,7 +189,7 @@ theorem «91누12523-1_fail» : calibrated «91누12523-1» ≠ taxable := by de
 theorem «92누886-1_ok» : calibrated «92누886-1» = taxable := by decide
 theorem «92누1889-1_fail» : calibrated «92누1889-1» ≠ undetermined := by decide
 theorem «92누5713-1_ok» : calibrated «92누5713-1» = exempt := by decide
-theorem «92누5713-2_ok» : calibrated «92누5713-2» = undetermined := by decide
+theorem «92누5713-2_fail» : calibrated «92누5713-2» ≠ undetermined := by decide
 theorem «92누8439-1_ok» : calibrated «92누8439-1» = taxable := by decide
 theorem «92누8781-1_fail» : calibrated «92누8781-1» ≠ undetermined := by decide
 theorem «90누10346-1_ok» : calibrated «90누10346-1» = exempt := by decide
@@ -249,7 +249,7 @@ theorem «91누12523-1_literal_fails» : literal «91누12523-1» ≠ taxable :=
 theorem «92누886-1_literal» : literal «92누886-1» = taxable := by decide
 theorem «92누1889-1_literal_fails» : literal «92누1889-1» ≠ undetermined := by decide
 theorem «92누5713-1_literal» : literal «92누5713-1» = exempt := by decide
-theorem «92누5713-2_literal» : literal «92누5713-2» = undetermined := by decide
+theorem «92누5713-2_literal_fails» : literal «92누5713-2» ≠ undetermined := by decide
 theorem «92누8439-1_literal» : literal «92누8439-1» = taxable := by decide
 theorem «92누8781-1_literal_fails» : literal «92누8781-1» ≠ undetermined := by decide
 theorem «90누10346-1_literal» : literal «90누10346-1» = exempt := by decide

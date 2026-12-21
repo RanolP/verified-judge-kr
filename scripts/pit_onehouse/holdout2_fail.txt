@@ -13,3 +13,4 @@
 97누19199-1	# 기대 taxable, 결과 exempt
 94구20398-1	# 기대 exempt, 결과 taxable
 2007누12851-2	# 기대 exempt, 결과 taxable
+92누5713-2 # 2026-12-21 TSV 정정 후 재현 실패(CI 확인)

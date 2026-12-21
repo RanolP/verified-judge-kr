@@ -84,7 +84,7 @@ def «2009두13702-1» : Facts := { others := [{ kind := .entitlement, approval 
 def «2007두26544-1» : Facts := { citation := { lawBefore := some 6781, decreeBefore := some 17751 }, transfer := some 20021127, others := [{ acquired := some 20020822 }, {}, {}], special := .marriage 20021019 false }
 
 /-- 2009두6537-1 (선고 20110908). 상속받은 재건축 입주자 지위(2005. 11. 29. 상속)는 잔금 지급(2006. 11. 15.) 전까지 권리일 뿐이라 양도 당시 다른 주택이 없다. 승인일은 판결문에 없어 상속일을 상한으로 적었다. 거주는 '2년 이상'. -/
-def «2009두6537-1» : Facts := { citation := { lawBefore := some 9897, decreeBefore := some 19890 }, transfer := some 20060918, subjectAcquired := some 19971206, holdingMonths := some 105, residenceArea := true, residenceMonths := some 24, others := [{ kind := .entitlement, approval := some 20051129, acquired := some 20051129 }], others[0].approval := some 20030630 }
+def «2009두6537-1» : Facts := { citation := { lawBefore := some 9897, decreeBefore := some 19890 }, transfer := some 20060918, subjectAcquired := some 19971206, holdingMonths := some 105, residenceArea := true, residenceMonths := some 24, others := [{ kind := .entitlement, approval := some 20030630, acquired := some 20051129 }] }
 
 /-- 2010두13807-1 (선고 20111124). 조합원입주권 2개 중 1개를 양도. 다른 입주권이 있으면 '양도일 현재 다른 주택이 없는 경우'가 아니다. -/
 def «2010두13807-1» : Facts := { citation := { lawBefore := some 8144, decreeBefore := some 18850 }, transfer := some 20061228, subjectAcquired := some 19961203, entitlement := some { baseMet := none }, others := [{ kind := .entitlement, approval := some 20061228, acquired := some 20000928 }] }

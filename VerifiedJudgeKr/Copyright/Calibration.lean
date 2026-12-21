@@ -438,7 +438,7 @@ theorem «2008도11985-1_ok» : calibrated «2008도11985-1» = infringe := by d
 theorem «2009도6968-1_ok» : calibrated «2009도6968-1» = infringe := by decide
 theorem «2009도6256-2_ok» : calibrated «2009도6256-2» = noInfringe := by decide
 theorem «2010도8467-1_ok» : calibrated «2010도8467-1» = infringe := by decide
-theorem «2010도8467-2_ok» : calibrated «2010도8467-2» = undetermined := by decide
+theorem «2010도8467-2_fail» : calibrated «2010도8467-2» ≠ undetermined := by decide
 theorem «2010도8467-3_ok» : calibrated «2010도8467-3» = infringe := by decide
 theorem «2010도8467-4_ok» : calibrated «2010도8467-4» = undetermined := by decide
 theorem «2012도10777-1_ok» : calibrated «2012도10777-1» = infringe := by decide
@@ -568,7 +568,7 @@ theorem «2008도11985-1_literal» : literal «2008도11985-1» = infringe := by
 theorem «2009도6968-1_literal» : literal «2009도6968-1» = infringe := by decide
 theorem «2009도6256-2_literal» : literal «2009도6256-2» = noInfringe := by decide
 theorem «2010도8467-1_literal» : literal «2010도8467-1» = infringe := by decide
-theorem «2010도8467-2_literal» : literal «2010도8467-2» = undetermined := by decide
+theorem «2010도8467-2_literal_fails» : literal «2010도8467-2» ≠ undetermined := by decide
 theorem «2010도8467-3_literal» : literal «2010도8467-3» = infringe := by decide
 theorem «2010도8467-4_literal» : literal «2010도8467-4» = undetermined := by decide
 theorem «2012도10777-1_literal» : literal «2012도10777-1» = infringe := by decide

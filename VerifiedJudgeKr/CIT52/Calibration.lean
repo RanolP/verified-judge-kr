@@ -310,8 +310,8 @@ def «2006두13831-1» : Facts :=
 /-- 2006두15530-2 (선고 20080925). 당좌대월이자율보다 낮은 후순위사채 인수. -/
 def «2006두15530-2» : Facts :=
   { citation := { lawBefore := some 5581, decreeBefore := some 15970 },
-    fyStart := none, actDate := some 19980930,
-    kind := .underpricedLending, price := .deviates, - (facts에 actBefore := some 19981001) }
+    fyStart := none, actDate := none,
+    kind := .underpricedLending, price := .deviates, actBefore := some 19981001 }
 
 /-- 2006두19013-1 (선고 20081009). 특수관계 새마을금고 파견 임직원 인건비 부담. -/
 def «2006두19013-1» : Facts :=
@@ -538,7 +538,7 @@ def «2012두23488-1» : Facts :=
 /-- 2014두4719-2 (선고 20140826). 특수관계자 공사미수금을 정당한 사유 없이 회수 지연. -/
 def «2014두4719-2» : Facts :=
   { citation := { lawBefore := some 10423, decreeBefore := some 22035 },
-    fyStart := some 20070101, actDate := none,
+    fyStart := some 20070101, actDate := some 20070102,
     kind := .delayedCollection, price := .deviates }
 
 /-- 2014두4719-3 (선고 20140826). 가중평균차입이자율로 이자율을 낮춘 것은 부당행위 아님. -/

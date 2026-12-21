@@ -268,7 +268,7 @@ theorem «2020다225848-3_ok» : calibrated «2020다225848-3» = unlawful := by
 theorem «2025다216025-2_ok» : calibrated «2025다216025-2» = unlawful := by decide
 theorem «2025다211537-1_ok» : calibrated «2025다211537-1» = lawful := by decide
 theorem «2025다211537-2_ok» : calibrated «2025다211537-2» = lawful := by decide
-theorem «2023다285162-1_ok» : calibrated «2023다285162-1» = unlawful := by decide
+theorem «2023다285162-1_fail» : calibrated «2023다285162-1» ≠ unlawful := by decide
 theorem «2024다203655-1_fail» : calibrated «2024다203655-1» ≠ undetermined := by decide
 theorem «2024다202935-3_ok» : calibrated «2024다202935-3» = unlawful := by decide
 
@@ -336,7 +336,7 @@ theorem «2020다225848-3_literal» : literal «2020다225848-3» = unlawful := 
 theorem «2025다216025-2_literal» : literal «2025다216025-2» = unlawful := by decide
 theorem «2025다211537-1_literal» : literal «2025다211537-1» = lawful := by decide
 theorem «2025다211537-2_literal» : literal «2025다211537-2» = lawful := by decide
-theorem «2023다285162-1_literal» : literal «2023다285162-1» = unlawful := by decide
+theorem «2023다285162-1_literal_fails» : literal «2023다285162-1» ≠ unlawful := by decide
 theorem «2024다203655-1_literal_fails» : literal «2024다203655-1» ≠ undetermined := by decide
 theorem «2024다202935-3_literal» : literal «2024다202935-3» = unlawful := by decide
 

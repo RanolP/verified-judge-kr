@@ -49,7 +49,7 @@
 2005두9552-2	20071129	5581	15970	19980101	-	kind := .otherBenefit, rationality := .present "채무불이행에 따른 계약 해제"	noDeny	계약 해제 자체는 부당행위 아님.
 2005두14257-3	20071213	-	17457	-	-	kind := .underpricedTransfer, price := .deviates, rationality := .present "침해된 권리 회복"	noDeny	권리회복을 위한 신주인수권 반환.
 2006두13831-1	20080529	-	-	19980101	19980101	kind := .overpricedBorrowing, price := .deviates	deny	공유 특허권 사용료를 대주주에게 과다 지급.
-2006두15530-2	20080925	5581	15970	-	19980930	kind := .underpricedLending, price := .deviates, - (facts에 actBefore := some 19981001)	deny	당좌대월이자율보다 낮은 후순위사채 인수.
+2006두15530-2	20080925	5581	15970	-	-	kind := .underpricedLending, price := .deviates, actBefore := some 19981001	deny	당좌대월이자율보다 낮은 후순위사채 인수.
 2006두19013-1	20081009	-	15970	-	-	kind := .otherBenefit	deny	특수관계 새마을금고 파견 임직원 인건비 부담.
 2006두19013-2	20081009	-	15970	-	-	kind := .underpricedLending, price := .deviates, exclusions := [.employeeHousing]	noDeny	무연고지 직원 전세보증금 무이자 대여는 사택 예외.
 2006두19013-3	20081009	-	15970	-	-	kind := .delayedCollection, price := .deviates, rationality := .present "업계 관행상 어음 수령"	noDeny	협찬금 2개월 어음 수령은 부당행위 아님.
@@ -87,6 +87,6 @@
 2011두1832-1	20131226	7838	17457	20010101	20010621	kind := .newShareOverpriced, price := .deviates, relation := .counterpartySideOnly	noDeny	주주라는 사정만으로 자회사가 특수관계인 아님(납세의무자 기준).
 2013두20127-2	20140410	11128	21302	20070101	20071210	kind := .unprofitableAsset, relation := .none, rationality := .present "분양받은 자산의 사업상 필요", assetUnprofitable := false	noDeny	특수관계 없는 시행사로부터 분양받음.
 2012두23488-1	20140626	7838	19891	-	-	kind := .newShareOverpriced, price := .deviates, benefitToRelated := false	noDeny	신주 고가인수는 제1호·제9호가 아니라 제8호 나목으로만 부인.
-2014두4719-2	20140826	10423	22035	20070101	-	kind := .delayedCollection, price := .deviates	deny	특수관계자 공사미수금을 정당한 사유 없이 회수 지연.
+2014두4719-2	20140826	10423	22035	20070101	20070102	kind := .delayedCollection, price := .deviates	deny	특수관계자 공사미수금을 정당한 사유 없이 회수 지연.
 2014두4719-3	20140826	10423	22035	20070101	20070102	kind := .underpricedLending, price := .withinMarket, rationality := .present "개정된 시가 이자율에 맞춘 조정"	noDeny	가중평균차입이자율로 이자율을 낮춘 것은 부당행위 아님.
 2014두40517-1	20141211	-	-	-	-	kind := .otherBenefit, price := .notProven	noDeny	과세관청 시가 산정 전제 증명 부족.
