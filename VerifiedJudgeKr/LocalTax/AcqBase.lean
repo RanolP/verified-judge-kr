@@ -244,7 +244,7 @@ def itemRule (f : Facts) (i : Item) : Option Bool :=
   | .advertisingSales | .utilityShare | .relocationCompensation => if f.date ≥ 20100101 then some false else none
   | .other => none
 
-/-- 문언("해당 물건을 취득하기 위하여 거래 상대방 또는 제3자에게 지급하였거나 지급하여야 할 일체의 비용", 직접·간접비용).
+/-- 문언("[원문 생략: legalize-kr]", 직접·간접비용).
 * 물건 자체의 대가·공사비, 부합·부수 시설물 설치비(2012두1600), 취득에 필요불가결한 준비·수반행위와 취득절차 비용
   (2009두5343, 2013두5517)은 포함.
 * 분양·판매를 위한 비용은 취득을 위한 비용이 아니므로 제외(2009두12150, 2009두22034).
