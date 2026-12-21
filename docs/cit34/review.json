@@ -1,0 +1,43 @@
+[
+ {
+  "file": "대법원_2005-05-26_2003두797.md",
+  "issue_id": "1",
+  "field": "mortgage_on_debtor",
+  "old": null,
+  "new": true,
+  "quote": "이에 대한 담보로 이 사건 근저당권과 지상권까지 취득함으로써 법인세법상 소득을 얻게 되었다고 할 것이며",
+  "reason": "원고가 채무자(매수인 소외 회사) 앞으로 이전등기한 토지에 잔대금·지연이자 채권을 담보하는 채권최고액 150억 원의 근저당권을 설정한 사실을 판결이 인정하였으므로 null이 아니라 true다."
+ },
+ {
+  "file": "대법원_2010-09-09_2008두2156.md",
+  "issue_id": "2",
+  "field": "booked_in_year",
+  "old": null,
+  "new": false,
+  "quote": "소외 주식회사의 관리인은 2000 사업연도 결산시 이 사건 가지급금 채권을 대손처리한 것이 아니라 그에 대하여 963,928,247원의 대손충당금을 설정한 것에 불과한 사실을 알 수 있는데",
+  "reason": "대법원이 2000 사업연도 결산에서 대손처리한 것이 아니라 대손충당금을 설정한 것에 불과하다고 사실을 인정하였고, 지침상 대손충당금 설정은 대손처리가 아니므로 false다."
+ },
+ {
+  "file": "대법원_2010-09-09_2008두2156.md",
+  "issue_id": "2",
+  "field": "reserve",
+  "old": {
+   "balance": null,
+   "loss_amount": null,
+   "prev_balance": null,
+   "regulator_required": null,
+   "booked": null,
+   "allowed_by_office": null
+  },
+  "new": {
+   "balance": null,
+   "loss_amount": null,
+   "prev_balance": null,
+   "regulator_required": null,
+   "booked": 963928247,
+   "allowed_by_office": null
+  },
+  "quote": "소외 주식회사의 관리인은 2000 사업연도 결산시 이 사건 가지급금 채권을 대손처리한 것이 아니라 그에 대하여 963,928,247원의 대손충당금을 설정한 것에 불과한 사실을 알 수 있는데",
+  "reason": "법인이 계상한 대손충당금 963,928,247원이 판결문에 명시되어 있으므로 reserve.booked에 적어야 한다."
+ }
+]

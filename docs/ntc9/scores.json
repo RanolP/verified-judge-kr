@@ -1,0 +1,73 @@
+{
+ "calibration": {
+  "raw_calibrated": {
+   "issues": 22,
+   "ok": 22
+  },
+  "raw_literal": {
+   "issues": 22,
+   "ok": 15
+  },
+  "review": "#APPLIED 26 REJECTED 0",
+  "skipped": 31,
+  "calibrated": {
+   "issues": 22,
+   "ok": 22
+  },
+  "literal": {
+   "issues": 22,
+   "ok": 15
+  },
+  "judgments": 23
+ },
+ "validation": {
+  "raw_calibrated": {
+   "issues": 6,
+   "ok": 5,
+   "clean_issues": 4,
+   "clean_ok": 4
+  },
+  "raw_literal": {
+   "issues": 6,
+   "ok": 5,
+   "clean_issues": 4,
+   "clean_ok": 4
+  },
+  "review": "#APPLIED 0 REJECTED 0",
+  "skipped": 20,
+  "calibrated": {
+   "issues": 6,
+   "ok": 5,
+   "clean_issues": 4,
+   "clean_ok": 4
+  },
+  "literal": {
+   "issues": 6,
+   "ok": 5,
+   "clean_issues": 4,
+   "clean_ok": 4
+  },
+  "judgments": 11
+ },
+ "holdout": {
+  "raw_calibrated": {
+   "issues": 24,
+   "ok": 23
+  },
+  "raw_literal": {
+   "issues": 24,
+   "ok": 8
+  },
+  "review": "#APPLIED 0 REJECTED 0",
+  "skipped": 25,
+  "calibrated": {
+   "issues": 24,
+   "ok": 23
+  },
+  "literal": {
+   "issues": 24,
+   "ok": 8
+  },
+  "judgments": 30
+ }
+}

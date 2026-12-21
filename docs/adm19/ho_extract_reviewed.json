@@ -1,0 +1,1567 @@
+[
+ {
+  "case": "76누286",
+  "date": "1977-01-25",
+  "file": "대법원_1977-01-25_76누286.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가산세 부분만 전심절차를 거친 뒤 소송에서 본세까지 취소를 구할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "직권으로, 본세 부분은 전심절차를 거치지 않았거나 제소기간 경과 후 청구를 변경한 것이어서 부적법하다고 하였다. 전심절차·제소기간 판단이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "법인 결정금액과 신고금액의 차액을 대표자 상여로 보아 과세할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "부당행위계산 부인이 전제되어야 한다고 본 원심의 법령 해석이 잘못이라고 하여 파기환송하였다. 본안 판단이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "82누333",
+  "date": "1983-07-26",
+  "file": "대법원_1983-07-26_82누333.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "전심절차에서 주장하지 않은 사유를 소송에서 주장할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사실심 변론종결 시까지 새로운 사유를 주장할 수 있고 장기간 주장하지 않았다고 하자가 치유되지 않는다고 하였다. 전심절차·주장 범위 판단이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "세금 납부 후에도 부과처분 취소소송을 제기할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "세금을 자진 납부하여도 부과처분의 하자가 치유되지 않으므로 납부 후에도 취소소송을 제기할 수 있다고 하였다. 소의 대상에 관한 판단이 아니다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "납세고지서 하자를 이유로 한 취소소송과 사정판결",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사정판결을 하여야 한다는 주장은 조세법률주의에 위배된다고 배척하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "84누169",
+  "date": "1984-06-12",
+  "file": "대법원_1984-06-12_84누169.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "전심절차 미경유를 이유로 한 각하판결에 대한 상고이유서의 적법성",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심의 각하 이유를 지적하지 않고 납세의무 부존재만 주장한 상고이유서는 적법한 상고이유서 제출로 볼 수 없다고 하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "84누288",
+  "date": "1984-09-25",
+  "file": "대법원_1984-09-25_84누288.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "심판청구 계류 중 증액경정처분에 대하여 다시 심사청구를 거쳐야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "심판청구 취지를 변경하여 증액경정처분에 대한 심판을 거쳤으면 적법한 전심절차를 거친 것이라고 본 원심을 수긍하였다. 전심절차 판단이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "소득세법시행령 제170조 제1항 단서(환산가액 규정)의 효력",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "위임근거 없이 과세요건을 확장한 규정이어서 무효라는 판례에 따라 상고이유를 배척하였다. 본안 판단이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "당초 과세처분과 증액경정처분 가운데 무엇이 심판 대상인지",
+    "kind": "target",
+    "event_date": "1983-03-01",
+    "sued_act": "increase",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "increase",
+    "holding_note": "1982. 8. 30. 자 당초 과세처분은 1983. 3. 1. 과세표준과 세액을 증액한 경정처분에 흡수되어 소멸하였으므로 원심은 증액경정처분의 적법 여부만 판단하면 된다고 하였다. 원심이 당초 처분의 적법 여부까지 판단한 것은 불필요한 판단에 불과하다고 보아, 당초 처분이 유효하게 존재함을 전제로 한 상고이유를 배척하였다. 원고는 증액경정처분에 대한 심판을 거쳐 취소소송을 제기하였다고 적혀 있다.",
+    "legal_rules": [
+     "당초 과세처분은 그 과세표준과 세액을 증액한 경정처분에 흡수되어 소멸하므로 증액경정처분의 적법 여부만 판단하면 된다."
+    ]
+   }
+  ],
+  "quote": "1982.8.30자 과세처분(양도소득세 11,140,243원, 방위세 2,228,048원)은 위에서 본바와 같이 피고가 1983.3.1에 그 과세표준과 세액을 증액한 갱정처분을 함으로서 이에 흡수되어 소멸된 것이라 할 것이므로, 원심으로서는 증액갱정처분의 적법여부만 판단하면 될 것을 그 판단에 덧붙여 위 증액갱정처분에 흡수되어 소멸한 당초의 과세처분의 적법여부에 대하여서 까지 불필요한 판단을 한 것에 불과하다."
+ },
+ {
+  "case": "85누304",
+  "date": "1985-07-23",
+  "file": "대법원_1985-07-23_85누304.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "이의신청 각하 뒤 심사·심판청구 없이 제기한 소의 전심절차 충족 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "심사 및 심판절차를 거치지 않아 부적법하다고 소를 각하한 원심을 수긍하였다. 전심절차 판단이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "85누358",
+  "date": "1985-11-26",
+  "file": "대법원_1985-11-26_85누358.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "동업으로 토지 처분 이익을 분배받은 자에 대한 양도소득세 부과처분의 적부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 토지를 매수하였다가 처분하였음을 전제로 한 부과처분은 과세요건을 흠결하였다고 본 원심을 수긍하였다. 본안 판단이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "84누772",
+  "date": "1986-01-21",
+  "file": "대법원_1986-01-21_84누772.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세처분 세액이 정당한 세액을 초과하는 경우의 취소범위",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "양도소득 발생을 인정하면서 처분 전부를 취소한 원심을 심리미진으로 파기환송하였다. 정당한 세액을 심리하여 초과 부분만 취소하여야 한다는 심판 범위 판단이다.",
+    "legal_rules": [
+     "과세처분의 위법 여부는 그 세액이 정당한 세액을 초과하는지에 의하여 판단하고, 초과하는 부분만 취소하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "86누94",
+  "date": "1986-06-24",
+  "file": "대법원_1986-06-24_86누94.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공동사업자 해당 여부를 오인한 과세처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "하자가 객관적으로 명백하다고 볼 수 없어 당연무효가 아니라는 원심을 수긍하였다. 당연무효 판단이다.",
+    "legal_rules": [
+     "행정처분이 당연무효가 되려면 하자가 중대할 뿐 아니라 객관적으로 명백하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "86누198",
+  "date": "1986-07-22",
+  "file": "대법원_1986-07-22_86누198.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "잘못된 과세자료로 사실관계를 오인한 증여세 부과처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "등기부 기재에 따른 사실 오인은 외형상 객관적으로 명백한 하자가 아니어서 당연무효가 아니라는 원심을 수긍하였다. 당연무효 판단이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "85누689",
+  "date": "1986-10-14",
+  "file": "대법원_1986-10-14_85누689.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "여러 과세객체를 하나의 납세고지서로 일괄 부과할 때 세액산출근거 기재 방법",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세객체별 세액산출근거가 기재되지 않은 납세고지서에 의한 재산세 부과처분은 위법하다고 본 원심을 수긍하였다. 납세고지 방식 판단이다(판결문의 '취소의 대상이 된다'는 위법하여 취소되어야 한다는 뜻으로 쓰였다).",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "86누147",
+  "date": "1986-10-28",
+  "file": "대법원_1986-10-28_86누147.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가산금·중가산금 납부독촉(징수처분)이 취소소송으로 다툴 수 있는 대상인지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "assessment",
+    "act_exists": true,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "가산금·중가산금은 법률에 따라 당연히 발생·확정되지만 징수절차 개시는 독촉으로 가능하고, 납부독촉이 부당하거나 절차에 하자가 있으면 그 징수처분에 대하여 취소소송으로 불복할 수 있다고 하였다. 독촉장 발부는 가산금을 새로 과세하는 것이 아니어서 부과처분이 존재하지 않는다며 청구를 배척한 원심을, 원고 청구는 부과처분이든 독촉처분이든 가산금 등을 납부하라는 처분의 취소를 구하는 취지라고 보아 파기환송하였다. sued_act는 판결이 '납부독촉처분(징수처분)'이라 부른 데 따라 'assessment'로 적었으나 실체는 독촉이다. 독촉일은 판결문에 없다.",
+    "legal_rules": [
+     "가산금·중가산금은 국세체납이 있으면 당연히 발생하고 액수도 확정되나, 그 납부독촉이 부당하거나 절차에 하자가 있는 경우 그 징수처분에 대하여 취소소송에 의한 불복이 가능하다."
+    ]
+   }
+  ],
+  "quote": "국세징수법 제21조, 제22조 소정의 가산금, 중가산금은 국세체납이 있는 경우에 위 법조에 따라 당연히 발생하고, 그 액수도 확정되는 것이기는 하나, 그에 관한 징수절차를 개시하려면 독촉장에 의하여 그 납부를 독촉함으로써 가능한 것이고 위 가산금 및 중가산금의 납부독촉이 부당하거나 그 절차에 하자가 있는 경우에는 그 징수처분에 대하여도 취소소송에 의한 불복이 가능하다고 할 것이다"
+ },
+ {
+  "case": "86누474",
+  "date": "1987-02-10",
+  "file": "대법원_1987-02-10_86누474.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "행정소송법(1984.12.24. 법률 제3754호로 개정되어 1985.10.1부터 시행된 행정소송법)",
+   "law_promulgation_no": "3754"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "등록세 부과처분에 대한 행정소송 제소기간(구 지방세법 적용)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "개정 행정소송법이 소급 적용되지 않고 구 지방세법에 따라 심사결정 통지일부터 30일 이내에 제소하여야 하므로 기간 도과로 부적법하다는 원심을 수긍하였다. 제소기간 판단이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "84누134",
+  "date": "1987-03-24",
+  "file": "대법원_1987-03-24_84누134.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "감액경정과 함께 추가결정되었으나 납세고지서 등으로 고지되지 않은 법인세·방위세 추가결정 부분에 대한 취소소송(무효확인을 구하는 의미의 취소소송 포함)의 적부",
+    "kind": "target",
+    "event_date": "1982-01-15",
+    "sued_act": "increase",
+    "act_exists": false,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "no_act",
+    "holding_note": "피고가 1982.1.15 종전 세액을 판결에 따라 감액하면서 신고누락 양도소득분을 추가결정하여 합산 경정결정하였으나 납세고지서 등으로 통지하지 않았다. 추가결정된 부분은 적법하게 고지된 바 없어 효력을 발생할 수 없으므로 그 취소소송은 대상이 되는 처분이 존재하지 않아 부적법하다는 원심 판단을 지지하였다. 무효확인을 구하는 의미의 취소소송으로 보더라도 같은 이유로 부적법하다고 하여 원심의 가정판단은 잘못이나 각하 결론은 정당하다고 보았다. (sued_act는 종전 세액에 추가결정된 부분이라는 뜻에서 'increase'로 적음. event_date는 결정일이며 고지일은 없음.)",
+    "legal_rules": [
+     "과세처분 중 추가결정된 부분이 납세의무자에게 납세고지서 등에 의하여 적법하게 고지된 바 없다면 효력을 발생할 수 없으므로 그 부분에 대한 부과처분취소소송은 대상이 되는 처분이 존재하지 아니하는 것에 대한 것으로 부적법하다.",
+     "행정소송의 대상이 되는 처분이 존재하지 아니하여 취소소송이 부적법하다면 무효확인을 구하는 의미의 취소소송 역시 같은 이유로 부적법하다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "1980 사업연도 법인세 등 과세처분이 이중과세 등으로 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "이중으로 부과한 과세처분이 아니고 양도차익이 이중계산되었다고 가정하더라도 사실관계 오인에 불과하여 하자가 중대·명백하다고 할 수 없어 당연무효가 아니라는 원심 판단을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "과세대상 중 일부에 대한 납세고지로 나머지 신고누락분에 관한 과세권의 소멸시효가 중단되는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "일부청구는 청구하지 아니한 나머지 부분에 대한 시효중단 효력이 없고 조세채권도 같으므로 1978.1.12자 납세고지로 신고누락분에 관한 소멸시효가 중단되지 않는다는 원심 판단을 지지하였다.",
+    "legal_rules": [
+     "청구부분이 특정될 수 있는 경우의 일부청구는 나머지 부분에 대한 시효중단의 효력이 발생하지 아니하며 이는 국가조세채권에서도 같다."
+    ]
+   }
+  ],
+  "quote": "과세처분중 추가결정된 부분은 아직 원고에게 납세고지서 등에 의하여 적법하게 고지된 바가 없어서 아직 그 효력을 발생할 수 없으므로 원고의 이 부분에 관한 부과처분취소의 소송은 그 대상이 되는 처분이 존재하지 아니하는 것에 대한 것으로서 부적법하다고 판단하였는 바, 기록에 의하면 원심의 이러한 판단은 정당하고"
+ },
+ {
+  "case": "83누112",
+  "date": "1987-04-14",
+  "file": "대법원_1987-04-14_83누112.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부가가치세 확정신고 후 수정신고기간 내에 환급세액 및 착오납부세액의 환급을 구하는 수정신고를 한 데 대한 세무관청의 거부가 취소소송의 대상인지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "refusal",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "수정신고기간 내에 환급을 구하는 취지의 수정신고를 한 데 대하여 피고가 거부한 경우 그 환급거부처분의 취소를 구하는 소송을 제기할 수 있다고 하였다. 환급거부결정 자체만의 취소를 구하는 청구는 소의 이익이 없어 부적법하다고 한 원심은 환급거부처분 또는 수정신고거부처분의 법리를 오해한 것이라고 하였다. 다만 청구가 주장 자체로 이유 없고 원고만 상고하여 각하한 원심판결을 유지(상고기각)하였다. 신청권의 근거 법조는 판결문에 적혀 있지 않아 application_basis는 null. sued_act는 판결이 '환급거부처분 또는 수정신고거부처분'이라 하여 'refusal'로 적음.",
+    "legal_rules": [
+     "부가가치세의 확정신고를 마친 납세의무자가 수정신고기간 내에 환급세액 및 착오 납부한 부가가치세를 환급하여 달라는 취지의 수정신고를 한 데 대하여 세무관청이 이를 거부한 경우 그 환급거부처분의 취소를 구하는 소송을 제기할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "구 조세감면규제법 제11조의2 제2항 제1호에 의해 면제되는 부가가치세의 범위(매입세액 공제 여부)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "면제되는 부가가치세는 자기생산 부가가치에 대한 부가가치세만이므로 국민주택 규모 이하 주택건설용역에 대한 매입세액은 매출세액에서 공제할 수 없어 환급신청은 주장 자체로 이유 없다고 직권 판단하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "소각하 판결에 대하여 패소자가 청구기각 사유를 들어 상고할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "각하판결에 대하여 패소자가 청구기각 사유를 들어 다투는 것은 자기에게 불리한 사유의 주장이어서 상고이유로 삼을 수 없다고 하였다.",
+    "legal_rules": [
+     "소각하 판결에 대하여 그 패소자가 청구기각 사유를 들어 상고심에서 다투는 것은 상고이유로 삼을 수 없다."
+    ]
+   }
+  ],
+  "quote": "부가가치세의 확정신고를 마친바 있는 그 수정신고기간내에 부가가치세법에 의한 환급세액 및 착오 납부한 부가가치세를 환급하여 달라는 취지의 수정신고를 한데 대하여 피고가 이를 거부한 경우에는 원고는 피고를 상대로 하여 이러한 수정신고에 따른 환급거부처분의 취소를 구하는 소송을 제기할 수 있다 할 것이다."
+ },
+ {
+  "case": "85누419",
+  "date": "1987-04-28",
+  "file": "대법원_1987-04-28_85누419.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지 기준시가 산정에서 평당 가액 기준의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "양도시기(1981.8.5)에 비추어 평당 가액을 기준으로 산출한 기준시가에 따른 과세처분은 적법하다는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "납세고지서의 기납부세액 공제란에 일부 착오기재·누락이 있는 경우 납세고지의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "고지된 세액이 정당한 공제를 한 금액을 밝히고 있는 이상 그 납세고지를 위법하다고 할 수 없다는 원심을 지지하였다.",
+    "legal_rules": [
+     "납세고지서의 공제할 기납부세액란에 일부 착오기재 내지 누락이 있더라도 고지된 세액이 정당한 공제를 한 금액을 밝히고 있다면 그 납세고지는 위법하지 않다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "사전안내서에 따라 자진납부한 자에 대한 갱정결정 및 신고불성실·납부불성실가산세 부과의 적부(신의성실 원칙)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세관청은 탈루·오류 발견 시 갱정결정을 할 수 있고 예정신고를 하지 않은 자는 확정신고의무가 면제되지 않아 가산세 부과 자체는 위법하지 않다고 하였다. 다만 사전안내서에 따른 자진납부세액 부분에까지 신고불성실가산세를 부과한 것은 신의성실 원칙상 위법할 수 있다고 보아 양도소득세에 관한 원고 패소 부분을 파기환송하고 나머지 상고는 기각하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "87누10",
+  "date": "1987-04-28",
+  "file": "대법원_1987-04-28_87누10.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건축업자가 아닌 자를 사업자로 보고 한 부가가치세 과세처분의 당연무효 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "취소사유가 됨은 별문제로 하고 중대하고도 명백한 하자가 있는 당연무효의 처분이라고는 볼 수 없다는 원심을 지지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "87누837",
+  "date": "1987-12-08",
+  "file": "대법원_1987-12-08_87누837.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "사실관계를 오인한 양도소득세 과세처분의 당연무효 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "사실오인의 하자가 중대하더라도 외형상 객관적으로 명백하지 않다면 취소할 수 있음에 불과하고 당연무효가 아니라는 원심을 지지하였다.",
+    "legal_rules": [
+     "과세처분에 사실관계를 오인한 하자가 있는 경우 그 하자가 중대하더라도 외형상 객관적으로 명백하지 않다면 당연무효라고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "90누6903",
+  "date": "1990-11-13",
+  "file": "대법원_1990-11-13_90누6903.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "국세심판소 결정에 따라 내부적으로 감액경정결정을 하였으나 납세의무자에게 통지하지 않은 경우 취소소송의 대상(당초 부과처분인지)",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "assessment",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": false,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "피고가 국세심판소의 감액결정에 따라 감액경정하는 결정을 하였으나 원고에게 통지하지 아니하였으므로 부과처분취소소송의 대상은 갱정 이전의 당초 부과처분이라고 하였다. 당초의 부과처분을 대상으로 삼아 정당한 세액을 초과하는 부분을 취소한 원심의 조처를 정당하다고 하고, 환급통지를 수령하였다는 피고 주장은 원심에서 주장하지 않은 사실이라 하여 배척하였다. (later_decrease는 감액경정결정이 내부적으로만 있고 통지되지 않아 대법원이 효력 있는 감액경정으로 보지 않았으므로 false로 적음.)",
+    "legal_rules": [
+     "국세심판소의 결정에 따라 과세관청이 내부적으로 세액의 감액갱정결정을 하였으나 납세의무자에게 아직 이를 통지하지 아니하였다면 부과처분취소소송의 대상은 갱정 이전의 당초의 부과처분이다."
+    ]
+   }
+  ],
+  "quote": "국세심판소의 결정에 따라 과세관청이 내부적으로 세액의 감액갱정결정을 하였으나 납세의무자에게 아직 이를 통지하지 아니하였다면 부과처분취소소송의 대상은 갱정이전의 당초의 부과처분이 되는 것이다."
+ },
+ {
+  "case": "90누5771",
+  "date": "1990-12-26",
+  "file": "대법원_1990-12-26_90누5771.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "납세의무자의 상속세 등 감액수정신청을 거절한 과세관청의 회신이 항고소송의 대상인 거부처분인지",
+    "kind": "target",
+    "event_date": "1989-09-27",
+    "sued_act": "refusal",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": "none",
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "no_right_to_apply",
+    "holding_note": "국가는 부과권 존속기간 내에 직권으로 경정결정할 수 있고 불리한 과세처분을 받은 납세의무자는 그에 불복할 수 있으므로 조리상의 감액경정청구권을 별도로 인정할 것이 아니라고 하였다. 따라서 상속세 등 감액수정신청을 거절하였다 하여 항고소송의 대상인 거부처분이 되는 것은 아니라고 하여, 상속세법에 규정이 없는 감액수정신청의 거절은 거부처분이 아니라며 소를 각하한 원심을 지지하였다.",
+    "legal_rules": [
+     "국가의 직권에 의한 경정결정에 대응하여 납세의무자에게 조리상의 감액경정청구권을 별도로 인정할 것이 아니므로 납세의무자의 상속세 등의 감액수정신청을 과세관청이 거절하였다 하여 그것이 항고소송의 대상이 되는 거부처분으로 되는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": "국가의 직권에 의한 위 경정결정에 대응하여 납세의무자에게는 조리상의 감액경정청구권을 별도로 인정할 것이 아니므로 납세의무자의 상속세 등의 감액수정신청에 대하여 과세관청이 이를 거절하였다 하여 그것이 항고소송의 대상이 되는 거부처분으로 되는 것은 아니라 할 것이다."
+ },
+ {
+  "case": "90누3485",
+  "date": "1991-05-10",
+  "file": "대법원_1991-05-10_90누3485.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "조세회피 목적 없는 명의신탁 또는 원인무효 등기에 대한 증여세부과처분의 당연무효 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "그러한 하자는 취소사유에 지나지 않고 중대하고도 명백한 하자라고 할 수 없어 당연무효가 아니라는 원심을 지지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "90누8244",
+  "date": "1991-07-26",
+  "file": "대법원_1991-07-26_90누8244.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "신고로 확정된 특별부가세에 대한 증액경정처분이 그 후 취소된 경우 당초 신고에 의하여 확정되었던 과세표준과 세액의 위법을 다툴 수 있는지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "increase",
+    "act_exists": true,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "remaining_part",
+    "holding_note": "증액경정처분에 의하여 신고확정의 효력은 소멸되어 증액경정처분에 흡수되고, 그 후 증액경정처분을 취소하여도 신고확정의 효력이 되살아나는 것이 아니라 신고된 금액의 한도로 감액경정처분을 한 것으로 보아야 하므로 신고된 금액만큼의 부과처분이 존재한다고 하였다. 따라서 당사자는 신고로 확정되었던 과세표준과 세액의 위법도 다툴 수 있다는 원심 판단을 지지하고 피고의 상고를 기각하였다(원고 패소 부분은 본안 사유로 파기환송). 판결문에 청구취지가 직접 적혀 있지 않아 sued_act는 판결이 존재한다고 본 '(신고액 한도로 남은) 증액경정처분'을 기준으로 'increase'로 적음.",
+    "legal_rules": [
+     "과세관청이 신고내용에 오류·탈루가 있다고 인정하여 과세표준과 세액을 증액하는 경정처분을 한 경우 신고확정의 효력은 소멸되어 증액경정처분에 흡수된다.",
+     "과세관청이 그 후 증액경정처분을 취소하여도 신고확정의 효력이 되살아나는 것이 아니고 신고된 금액의 한도로 감액경정처분을 한 것으로 보아야 하여 신고된 금액만큼의 부과처분이 존재하므로, 당사자는 신고에 의하여 확정되었던 과세표준과 세액에 대하여도 그 위법 여부를 다툴 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "실지거래가액이 불분명한 경우 특별부가세 양도차익 계산에서 자본적 지출액 공제 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "실지양도가액이나 실지취득가액이 불분명한 경우 공제할 취득가액은 취득 당시 기준시가에 의한 취득가액만을 의미하고 자본적 지출액은 포함되지 않는다는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "취득 당시 과세시가표준액 산정(조정율, 건물 구분·경과년수)의 적부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "토지 조정율 1.10, 건물이 특수건물이고 경과년수 6년인 점을 반영하지 않은 원심에 심리미진·채증법칙 위배가 있다고 하여 원고 패소 부분을 파기환송하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "과세관청이 그 후에 위 증액경정처분을 취소하여도 위 신고확정의 효력이 되살아 나는 것이 아니고 위 신고된 금액의 한도로 감액경정처분을 한 것으로 보아야 할 것이어서 결과적으로 위 신고된 금액만큼의 부과처분이 존재한다 할 것이고 이 경우 당사자는 신고에 의하여 확정되었던 과세표준과 세액에 대하여도 그 위법여부를 다툴 수 있다 할 것이다."
+ },
+ {
+  "case": "91누1547",
+  "date": "1991-10-08",
+  "file": "대법원_1991-10-08_91누1547.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "당초 과세처분 뒤의 증액경정처분에 대한 소송에서 증액경정처분만이 쟁송 대상이 되고 당초 처분의 과세표준·세액의 위법도 다툴 수 있는지",
+    "kind": "target",
+    "event_date": "1988-03-16",
+    "sued_act": "increase",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "increase",
+    "holding_note": "증액경정의 경우 처음의 과세처분은 경정처분의 일부로 흡수되어 소멸하고 오직 경정처분만이 쟁송의 대상이 되며, 처음의 처분이 확정된 뒤에 증액경정이 있어도 경정처분에 대한 소송에서 처음 처분의 과세표준과 세액의 위법을 다툴 수 있다고 하였다. 1987.12.31. 부과처분 뒤 1988.3.16. 증액경정처분이 있었으므로 1988.3.16.자 경정처분을 쟁송대상으로 삼아 전체 과세표준과 세액을 판단한 원심은 정당하다고 하고, 증액부분만이 쟁송의 대상이라는 피고의 논지를 배척하였다.",
+    "legal_rules": [
+     "증액경정처분이 있으면 처음의 과세처분은 뒤의 경정처분의 일부로 흡수되어 독립된 존재가치를 상실하여 소멸하고 오직 경정처분만이 쟁송의 대상이 된다.",
+     "처음의 과세처분이 불복기간의 경과나 전심절차의 종결로 확정된 뒤에 증액경정처분을 한 경우에도 당사자는 경정처분에 대한 소송절차에서 처음의 과세처분에 의하여 결정된 과세표준과 세액의 위법 여부를 다툴 수 있고 법원도 이를 심리판단하여 위법한 때에는 취소하여야 한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "구 상속세법 제32조의2 제1항 증여의제 규정의 적용 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고 명의 등기가 실질소유자와 원고 사이에 의사소통이나 합의 없이 경료된 것이어서 증여의제 규정이 적용될 수 없다는 원심을 지지하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "처음의 과세처분은 뒤의 경정처분의 일부로 흡수되어 독립된 존재 가치를 상실하여 소멸하고 오직 경정처분만이 쟁송의 대상이 되고, 처음의 과세처분이 불복기간의 경과나 전심절차의 종결로 이미 확정된 뒤에 증액경정처분을 한 경우에도 당사자는 경정처분에 대한 소송절차에서 이미 확정된 처음의 과세처분에 의하여 결정된 과세표준과 세액에 대하여 그 위법여부를 다툴 수 있으며"
+ },
+ {
+  "case": "92누7580",
+  "date": "1992-12-22",
+  "file": "대법원_1992-12-22_92누7580.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "체납처분절차에서 담보권자의 공매대금(매각대금) 배분신청을 거부한 세무서장의 행위가 행정쟁송의 대상인 거부처분인지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "refusal",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": "statute",
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "국세징수법 제81조 제1항 제3호, 같은법시행령 제79조는 세무서장에게 압류재산의 매각대금을 담보권자에게 우선순위에 따라 배분할 공법상의 의무를 부과한 것이므로 그 규정에 따른 담보권자의 매각대금배분신청을 거부한 행위는 행정쟁송의 대상인 거부처분에 해당한다고 하였다. 나아가 거부처분이 위법하다는 원심 판단을 지지하였다.",
+    "legal_rules": [
+     "국세징수법 제81조 제1항 제3호, 같은법시행령 제79조는 체납처분절차를 행하는 세무서장에게 압류재산의 매각대금을 담보권자에게 우선순위에 따라 배분할 공법상의 의무를 부과한 것이므로, 세무서장이 위 규정에 따른 담보권자의 매각대금배분신청을 거부한 행위는 행정쟁송의 대상인 거부처분에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "소유자의 이의가 있다는 사정만으로 담보권자의 배분신청을 거부할 수 있는지(거부처분의 위법 여부)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "담보권이 명백히 무효라는 등의 특별한 사정이 없는 한 우선순위에 따라 배분하여야 하고 소유자의 이의만으로 거부할 수 없으므로 기본통칙을 이유로 한 거부처분은 위법하다는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "국세청 기본통칙의 법규성 유무",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "기본통칙은 행정규칙에 불과하여 법원이나 국민을 기속하는 법규가 아니고 오랫동안 시행되어 왔다는 사정만으로 법규적 효력을 인정할 수 없다고 하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "위 각 규정은 체납처분절차에서 압류재산에 관계되는 담보권의 우선변제권을 보호하기 위하여 그 절차를 행하는 세무서장에 대하여 압류재산의 매각대금을 압류 전후를 불문하고 위 법 소정의 담보권자에게 우선순위에 따라 배분할 공법상의 의무를 부과한 것으로 해석되므로, 세무서장이 위 각 규정에 따른 담보권자의 매각대금배분신청을 거부한 행위는 행정쟁송의 대상인 거부처분에 해당하는 것이라고 보아야 할 것이다."
+ },
+ {
+  "case": "92누10180",
+  "date": "1993-09-28",
+  "file": "대법원_1993-09-28_92누10180.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지 일부 공매로 인한 법인의 과세소득 산정(장부가액 공제, 개발비)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공매대금에서 장부상 토지가액 중 공매된 토지에 해당하는 부분을 공제한 금액을 과세소득으로 하여야 하고 개발비 투입은 인정하기 부족하다는 원심을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "세액 산출과정에 잘못이 있어도 부과고지된 세액이 정당세액 범위 내인 경우 그 처분을 취소할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "부과고지된 세액이 정당한 산출세액의 범위를 넘지 않고 잘못된 방식이 과세단위와 처분사유의 범위를 달리하는 정도가 아니라면 취소할 것이 아니라는 원심을 지지하였다.",
+    "legal_rules": [
+     "과세관청이 과세표준과 세액을 산출 결정하는 과정에서 잘못을 저질러 과세처분이 위법한 경우라도 부과고지된 세액이 정당한 산출세액의 범위를 넘지 아니하고 잘못된 방식이 과세단위와 처분사유의 범위를 달리하는 정도가 아니라면 정당세액 범위 내의 부과고지처분을 취소할 것은 아니다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "93누9989",
+  "date": "1993-11-09",
+  "file": "대법원_1993-11-09_93누9989.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "취득세 감액경정처분(감액된 세액의 납세고지서 재발급 포함)을 새로운 과세처분으로 보아 그 취소를 구하는 소의 대상적격",
+    "kind": "target",
+    "event_date": "1991-11-25",
+    "sued_act": "decrease",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "decrease",
+    "holding_note": "감액경정처분은 당초 부과처분과 별개 독립의 과세처분이 아니라 당초 부과처분의 변경으로서 세액의 일부취소라는 유리한 효과를 가져오는 처분이므로, 남은 부분을 다투는 경우 항고소송의 대상은 당초 부과처분 중 취소되지 않고 남은 부분이고 경정결정은 대상이 아니라고 하였다. 감액된 세액과 종전과 동일한 납기를 기재한 납세고지서의 재발급은 새로운 부과처분이 아니라 감액경정처분에 따른 징수처분 및 납세편의를 위한 것이라고 보았다. 따라서 1991.11.25.자 감액경정처분을 새로운 과세처분으로 보아 취소를 구하는 소는 전심절차의 적법 여부를 가릴 필요 없이 각하하여야 한다고 하여, 원심이 전심절차를 판단한 것은 잘못이나 각하 결론은 정당하다고 하였다.",
+    "legal_rules": [
+     "과세표준과 세액을 감액하는 경정처분은 당초 부과처분과 별개 독립의 과세처분이 아니라 그 실질은 당초 부과처분의 변경이고 세액의 일부취소라는 납세자에게 유리한 효과를 가져오는 처분이므로, 남아 있는 부분이 위법하다 하여 다투는 경우 항고소송의 대상은 당초 부과처분 중 경정결정에 의하여 취소되지 않고 남은 부분이고 경정결정이 항고소송의 대상이 되는 것은 아니다.",
+     "감액경정 통지와 함께 감액된 세액과 종전과 동일한 납기를 기재한 납세고지서를 재발급한 것은 당초 부과처분을 전부 취소하고 새로운 부과처분을 한 것이 아니라 감액경정처분에 따른 징수처분을 함과 아울러 납세편의를 위한 것이다."
+    ]
+   }
+  ],
+  "quote": "그 경정결정으로도 아직 취소되지 않고 남아 있는 부분이 위법하다 하여 다투는 경우에 항고소송의 대상이 되는 것은 당초의 부과처분 중 경정결정에 의하여 취소되지 않고 남은 부분이 된다 할 것이고, 경정결정이 항고소송의 대상이 되는 것은 아니라 할 것이다"
+ },
+ {
+  "case": "94누11835",
+  "date": "1995-01-20",
+  "file": "대법원_1995-01-20_94누11835.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "하나의 과세처분 중 일부에 대한 과세권만 없는 경우 과세처분 전부를 취소할 수 있는지(취소의 범위)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정당한 세액을 심리 확정한 후 이를 초과하는 부분만 취소하여야 하는데도 주민세 부과처분 전부를 취소한 원심은 심리미진 또는 취소 범위에 관한 법리오해가 있다고 하여 파기환송하였다.",
+    "legal_rules": [
+     "하나의 과세처분에 대하여 그 일부에 대한 과세권만 없을 뿐 나머지 부분에 대하여는 적법한 과세권이 있고 그 과세표준 및 세율적용이 가능한 경우 법원은 정당한 세액을 심리 확정한 후 이를 초과하는 부분만을 취소할 것이지 과세처분 전부를 취소할 수는 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "93누10118",
+  "date": "1996-05-14",
+  "file": "대법원_1996-05-14_93누10118.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지초과이득세 부과처분 취소소송에서 선행처분인 개별공시지가결정의 위법을 독립된 불복사유로 주장할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "개별공시지가결정 자체를 행정처분으로 보아 다툴 수 있음은 물론 이를 기초로 한 과세처분 취소소송에서도 그 위법을 독립된 불복사유로 주장할 수 있다고 하여 이와 다른 피고의 논지를 배척하였다(선행처분 하자의 주장 가부에 관한 판단으로 소의 대상 쟁점이 아님).",
+    "legal_rules": [
+     "개별공시지가의 결정에 위법이 있는 경우 그 자체를 행정소송의 대상이 되는 행정처분으로 보아 다툴 수 있음은 물론 이를 기초로 한 과세처분 등의 취소를 구하는 행정소송에서도 선행처분인 개별공시지가결정의 위법을 독립된 불복사유로 주장할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "개별공시지가 결정과정에서 단수 절사방법 변경의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "절사방법의 선택이나 변경이 현저히 불합리하다고 볼 수 없는 이상 개별공시지가가 위법하다고 단정할 수 없다고 하여 이와 달리 본 원심의 피고 패소 부분을 파기환송하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "93누17935",
+  "date": "1996-06-25",
+  "file": "대법원_1996-06-25_93누17935.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지초과이득세 부과처분 취소소송에서 개별공시지가결정의 위법을 독립된 쟁송사유로 주장할 수 있는지 및 전심절차의 이행방법",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "개별공시지가결정의 위법을 과세처분 취소소송에서 독립된 쟁송사유로 주장할 수 있고 당해 과세처분에 대한 전심절차를 거치면 충분하며 개별공시지가결정 자체에 대한 별도 전심절차는 요구되지 않는다는 원심을 지지하였다(선행처분 하자의 주장 가부·전심절차에 관한 판단).",
+    "legal_rules": [
+     "개별공시지가결정의 위법을 독립된 쟁송사유로 주장하는 과세처분 항고소송에서는 당해 과세처분에 대한 전심절차를 거침으로써 충분하고 개별공시지가결정 자체에 대한 별도의 전심절차 이행이 요구되지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "가감조정된 개별토지가격이 현저하게 불합리한지 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "인근 토지·표준지의 지가상승 등에 비추어 현저하게 불합리하거나 형평을 잃은 것이라 보기 어렵다고 하여 이와 달리 본 원심을 파기환송하였다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "96누13941",
+  "date": "1998-03-10",
+  "file": "대법원_1998-03-10_96누13941.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양계약 합의해제 및 분양대금 반환 사실인정의 당부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "합의해제와 계약금·중도금 반환 사실을 인정한 원심에 채증법칙 위반 등의 위법이 없다고 하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "당초 부가가치세 부과처분과 증액경정처분 사이에 재화공급계약이 합의해제된 경우 부과처분 전의 합의해제에 해당하여 부과처분이 위법한지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증액경정처분이 되면 당초 처분은 흡수되어 소멸하고 증액경정처분만이 존재하며 위법 판단의 기준시기는 처분 당시이므로, 1993.6.16. 당초 처분과 1993.9.16. 증액경정처분 사이의 합의해제는 부과처분 전의 합의해제에 해당하고 재화의 공급이 처음부터 없었던 것이 되어 부과처분이 위법하다는 원심을 지지하였다. 흡수 법리는 본안(위법 판단 기준시)의 전제로 설시되었을 뿐 소의 대상에 관한 다툼이나 직권 판단은 없다.",
+    "legal_rules": [
+     "증액경정처분이 되면 당초 처분은 증액경정처분에 흡수되어 소멸하므로 그 증액경정처분만이 존재한다.",
+     "부가가치세 부과처분 전에 재화공급계약이 합의해제되고 공급대가까지 모두 반환되었다면 재화의 공급은 처음부터 없었던 것으로 보아야 하므로 이를 과세원인으로 하는 부과처분은 할 수 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "97누16329",
+  "date": "1999-05-28",
+  "file": "대법원_1999-05-28_97누16329.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "행정소송법(1994. 7. 27. 법률 제4770호로 개정되기 전의 것)",
+   "law_promulgation_no": "4770"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "제1차 상속세 부과처분 뒤 차액만을 추가 고지한 제3차 처분이 제1차 처분의 증액경정처분으로서 유일한 소송 대상이 되고 그 소송에서 제1차 처분의 과세표준·세액을 다툴 수 있는지",
+    "kind": "target",
+    "event_date": "1993-08-05",
+    "sued_act": "increase",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "increase",
+    "holding_note": "증액경정처분이 되면 당초처분은 흡수되어 소멸하고 오직 경정처분만이 쟁송의 대상이 되며 차액만을 추가 고지한 경우에도 같다고 하였다. 감액한 제2차 결정은 납세고지서로 통지된 바 없어 제2차 처분이 존재하지 않으므로, 차액만 기재한 제3차 처분은 납세고지서의 객관적 의미상 제1차 처분에 대한 증액경정처분이고 제1차 처분은 이에 흡수·소멸되었다고 보았다. 제3차 처분만이 소송의 대상이 됨을 전제로, 전심제기기간이 도과된 제1차 처분을 대상으로 한 소여서 부적법하다는 피고의 본안전 항변을 배척한 원심을 지지하였다. (그 뒤 1996.1.10. 제4차 처분으로 제3차 결정 중 증액 부분이 취소되었으나 원심은 이를 감액경정에 불과하다고 보았다.)",
+    "legal_rules": [
+     "증액경정처분이 되면 먼저 된 당초처분은 증액경정처분에 흡수되어 당연히 소멸하고 오직 경정처분만이 쟁송의 대상이 되며, 이는 증액경정시에 당초 결정분과의 차액만을 추가로 고지한 경우에도 동일하다.",
+     "당초처분이 불복기간의 경과나 전심절차의 종결로 확정되었다 하여도 증액경정처분에 대한 소송절차에서 납세자는 당초처분에 의하여 결정된 과세표준과 세액에 대하여도 그 위법 여부를 다툴 수 있다.",
+     "상속세의 부과결정 또는 경정결정의 고지가 납세고지서에 의하여 행하여지는 경우에는 납세고지서에 기재된 객관적인 의미대로 그 효력을 발생함이 원칙이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과세관청의 착오에 의한 제3차 처분의 당연무효 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "종전 세액의 선택을 그르친 착오는 행정청 내부의 문제에 불과하여 하자가 객관적으로 명백하다고 볼 수 없으므로 당연무효가 아니라는 원심을 지지하였다.",
+    "legal_rules": [
+     "과세처분이 착오에 기인한 것이라고 하여 언제나 당연무효가 되는 것은 아니고 당연무효라고 하기 위하여는 하자가 중대하고 명백하여야 한다."
+    ]
+   }
+  ],
+  "quote": "증액경정처분이 되면 먼저 된 당초처분은 증액경정처분에 흡수되어 당연히 소멸하고 오직 경정처분만이 쟁송의 대상이 되는 것이고, 이는 증액경정시에 당초 결정분과의 차액만을 추가로 고지한 경우에도 동일하다 할 것이며"
+ }
+]

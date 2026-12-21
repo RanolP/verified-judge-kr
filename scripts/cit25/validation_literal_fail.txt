@@ -1,0 +1,1 @@
+# literal가 재현하지 못한 쟁점. scripts/batch2/mkfail.py가 기계적으로 만들었다. 주석은 기대 결론과 note 앞부분.

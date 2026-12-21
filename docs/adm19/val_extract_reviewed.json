@@ -1,0 +1,1624 @@
+[
+ {
+  "case": "2015두622",
+  "date": "2015-09-10",
+  "file": "대법원_2015-09-10_2015두622.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "정당한 세액이 산출되지 않는 경우 과세처분 전부를 취소해야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정당한 세액이 산출되지 않으면 과세처분 전부를 취소할 수밖에 없고 법원이 직권으로 정당세액을 계산할 의무는 없다고 하여, 처분 전부를 취소한 원심을 지지하였다. 소의 대상에 관한 판단은 없다(심판 범위·정당세액).",
+    "legal_rules": [
+     "과세처분 취소소송에서 정당한 세액이 산출되는 때에는 이를 초과하는 부분만 취소하지만, 그렇지 않으면 과세처분 전부를 취소할 수밖에 없고 법원이 직권으로 정당한 세액을 계산할 의무는 없다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두2980, 2997",
+  "date": "2016-12-29",
+  "file": "대법원_2016-12-29_2014두2980_2997.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재건축조합이 조합원용 주택의 재산세 납세의무자(사실상 소유자·사용자)인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "주택조합은 특별한 사정이 없는 한 조합원용 주택의 사실상 소유자가 아니고 일시 관리자는 사용자가 아니라고 본 원심을 지지하였다(본안).",
+    "legal_rules": [
+     "주택조합은 특별한 사정이 없는 한 조합원용 주택에 관한 재산세 납세의무자인 사실상 소유자에 해당하지 않는다.",
+     "재산을 일시 관리하는 자는 구 지방세법 제107조 제3항의 사용자가 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "납세의무자 아닌 재건축조합에 대한 재산세 부과처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "납세의무자가 아닌 자에 대한 과세처분으로 하자가 중대·명백하여 당연무효라고 본 원심을 지지하였다(당연무효 여부).",
+    "legal_rules": [
+     "과세처분이 당연무효이려면 하자가 법규의 중요한 부분을 위반한 중대한 것으로서 객관적으로 명백하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2014두47099",
+  "date": "2017-11-14",
+  "file": "대법원_2017-11-14_2014두47099.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "담보신탁에서 우선수익자 지정이 위탁자의 수익자에 대한 재화의 공급인지, 그에 기초한 수정신고·과세처분이 무효인지(전부금 청구)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "수익자 지정으로 별도의 재화 공급이 존재한다고 볼 수 없고, 수정신고와 그에 기초한 처분은 납세의무 자체가 성립하지 않는 경우로 하자가 중대·명백하여 무효라고 본 원심 결론을 지지하였다(본안·당연무효). 소의 대상 판단은 없다.",
+    "legal_rules": [
+     "신고납세방식 조세에서 신고내용에 의하더라도 과세대상이 되는 법률관계나 사실관계가 전혀 없어 납세의무 자체가 성립하지 않는 경우 신고행위나 이에 기초한 과세처분은 하자가 중대·명백하여 무효이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2015두36959",
+  "date": "2017-11-23",
+  "file": "대법원_2017-11-23_2015두36959.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "담보신탁 수익자의 처분 요청이 재화의 공급인지, 그 부가가치세 부과처분이 당연무효여서 환급금 충당이 효력 없는지(환급세액 지급청구)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "재화의 공급 자체를 상정할 수 없어 처분은 당연무효이고 이를 기초로 한 국세환급금 충당도 효력이 없다고 본 원심 결론을 지지하였다(본안·당연무효). 소의 대상 판단은 없다.",
+    "legal_rules": [
+     "과세대상이 되는 법률관계나 사실관계가 전혀 없어 납세의무 자체가 성립하지 않는 경우와 같이 과세처분이 객관적으로 타당한 법적 근거와 합리성이 없는 때에는 하자가 중대·명백하여 무효이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2018두34848",
+  "date": "2019-05-16",
+  "file": "대법원_2019-05-16_2018두34848.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소득 구분을 잘못 신고한 자에 대한 무신고가산세 부과처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "종합소득 과세표준을 법정신고기한 내 신고한 이상 소득 구분·금액을 잘못 신고하였더라도 무신고가 아니므로 무신고가산세 부과처분은 위법하고 당연무효라고 하여, 적법하다고 본 원심을 파기환송하였다(당연무효 여부).",
+    "legal_rules": [
+     "종합소득 과세표준을 법정신고기한 내에 신고한 경우 종합소득의 구분과 금액을 잘못 신고하였더라도 무신고로 볼 수 없어 무신고가산세를 부과할 수 없다.",
+     "법령 해석에 다툼의 여지가 있는 때에는 과세관청이 이를 잘못 해석하여 과세처분을 하였더라도 하자가 명백하다고 할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "기납부세액이 체납세액을 초과하는 명의사업자에 대한 납부불성실가산세 부과처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "납부의무 없는 자에 대한 처분으로 하자가 중대·명백하여 당연무효라고 본 원심을 지지하고 피고 상고를 기각하였다(당연무효 여부).",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두35854, 35861, 35878, 35885, 35892, 35908",
+  "date": "2020-01-16",
+  "file": "대법원_2020-01-16_2016두35854_35861_35878_35885_35892_35908.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "룩셈부르크 SICAV가 한·룩 조세조약상 거주자·수익적 소유자인지, 제28조의 지주회사인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "SICAV는 룩셈부르크 거주자이자 배당 등의 수익적 소유자이고 제28조의 지주회사가 아니어서 제한세율이 적용되어야 한다고 본 원심을 지지하였다(본안).",
+    "legal_rules": [
+     "한·룩 조세조약상 룩셈부르크의 거주자란 룩셈부르크 법에 의하여 포괄적인 납세의무가 인정되는 자를 말하고, 면세혜택으로 실제 과세되지 않았더라도 납세의무가 없다고 할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법인세 원천징수세액 부과처분이 확정적으로 취소되기 전에도 법인세분 지방소득세 부과처분의 취소를 구할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "법인세액은 법인세분의 과세표준에 지나지 않으므로 법인세 부과처분에 대한 불복과 별개로 그 법인세액 결정이 위법하다는 이유로 법인세분 부과처분의 취소를 구할 수 있다고 하여 원심을 지지하였다. 지방소득세 부과처분에서 주장할 수 있는 위법사유(본안)의 문제로 소의 대상 자체에 관한 판단은 아니다.",
+    "legal_rules": [
+     "법인세 부과처분에 대한 불복과는 별개로 과세표준이 되는 해당 법인세액의 결정이 위법하다는 이유로 법인세분 부과처분의 취소를 구할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2016두60898",
+  "date": "2020-02-27",
+  "file": "대법원_2020-02-27_2016두60898.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2016. 12. 20. 법률 제14382호로 개정되기 전의 것)",
+   "law_promulgation_no": "14382"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "납세자에게 통지되지 않은 기한 후 신고에 대한 내부적 결정(신고시인결정)이 항고소송의 대상인 처분으로 존재하는지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "assessment",
+    "act_exists": false,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": true,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "no_act",
+    "holding_note": "직권 판단. 피고가 2015. 5. 18.과 2015. 6. 11. 기한 후 신고 내용대로 내부적으로 결정하였으나 원고에게 통지하지 않았고, 소송상 답변서·준비서면에서 밝힌 것이나 가산세감면 신청 거부 통지는 그 결정의 공식적 통지가 아니므로, 외부적 성립을 인정할 다른 사정이 없는 한 항고소송의 대상이 되는 처분이 존재한다고 보기 어렵다고 하였다. 이를 신고시인결정 처분으로 보고 본안판단한 원심을 법리오해·심리미진으로 파기환송(대법원 법리 방향은 처분 부존재). event_date는 외부적으로 성립한 행위가 없어 null로 두었다. duty_arises는 '기한 후 신고의 납세의무는 관할 세무서장이 결정하는 때에 비로소 확정된다'는 일반 설시에 따른 것이다.",
+    "legal_rules": [
+     "기한 후 신고에 대한 신고시인결정 통지는 구 국세기본법 제45조의3 제3항이 정한 과세관청의 결정으로서 항고소송의 대상이 되는 처분이다.",
+     "행정처분의 외부적 성립 여부는 행정의사가 법령 등에서 정하는 공식적인 방법으로 외부에 표시되었는지를 기준으로 판단한다.",
+     "과세관청이 기한 후 신고에 대하여 내부적 결정을 하였더라도 납세의무자에게 공식적인 방법으로 통지하지 않은 경우에는 결정이 외부적으로 성립하였다고 볼 수 없어 항고소송의 대상이 되는 처분이 존재한다고 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 납세의무자의 기한 후 신고에 대하여 내부적인 결정을 하였다 하더라도 이를 납세의무자에게 공식적인 방법으로 통지하지 않은 경우에는 기한 후 신고에 대한 결정이 외부적으로 성립하였다고 볼 수 없으므로, 항고소송의 대상이 되는 처분이 존재한다고 할 수 없다."
+ },
+ {
+  "case": "2018두57490",
+  "date": "2020-04-09",
+  "file": "대법원_2020-04-09_2018두57490.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2005 사업연도 법인세 부과처분 중 과세전적부심사결정에 따라 직권취소된 5,884,163,742원 부분의 무효확인·취소를 구할 수 있는지",
+    "kind": "target",
+    "event_date": "2011-03-22",
+    "sued_act": "assessment",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": true,
+    "sued_part_cancelled": true,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "cancelled_part",
+    "holding_note": "직권으로 취소된 부분의 무효확인·취소를 구하는 것은 이미 소멸하고 없는 처분에 관하여 과거의 법률관계의 효력을 다투는 것으로 소의 이익이 없어 부적법하다고 하였다. 이 부분 주위적 청구를 인용한 원심을 파기하고 자판하여 소를 각하하였다(판결 전체로는 일부 파기자판·일부 파기환송·나머지 상고기각).",
+    "legal_rules": [
+     "행정처분이 취소되면 그 처분은 효력을 상실하여 더는 존재하지 않고, 직권으로 취소된 처분에 관하여 무효확인이나 취소를 구하는 소는 존재하지 않는 행정처분을 대상으로 하거나 과거의 법률관계의 효력을 다투는 것에 불과하여 소의 이익이 없어 부적법하다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2012. 3. 2.자 2006 사업연도 법인세 본세 증액경정(6차 경정) 중 실제 증액분 268,623,126원을 초과하는 2,163,309,945원 부분의 취소를 구할 수 있는지",
+    "kind": "target",
+    "event_date": "2012-03-02",
+    "sued_act": "increase",
+    "act_exists": false,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "no_act",
+    "holding_note": "직권 판단. 6차 경정은 지체상금 과소계상 2,431,933,071원 증액과 임시투자세액 추가공제 2,163,309,945원 감액이 함께 이루어져 268,623,126원만 증액된 것이어서, 초과 부분은 관념적으로 산출한 세액에 불과하고 실제 부과한 적이 없으며 이미 불복기간이 경과한 세액이므로, 존재하지 아니하는 처분에 관한 것이거나 불가쟁력이 발생한 세액의 취소를 구하는 것으로 부적법하다고 하였다. 본안판단하여 기각한 원심을 파기하고 자판하여 각하하였다.",
+    "legal_rules": [
+     "증액경정처분이 있는 경우 당초 신고나 결정은 증액경정처분에 흡수되어 원칙적으로 증액경정처분만이 항고소송의 심판대상이 되고, 납세자는 그 항고소송에서 당초 신고나 결정에 대한 위법사유도 함께 주장할 수 있다.",
+     "구 국세기본법 제22조의2 제1항에 따라 확정된 당초 신고나 결정에서의 세액에 관하여는 취소를 구할 수 없고 증액경정처분에 의하여 증액된 세액의 한도 내에서만 취소를 구할 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "2012. 3. 2.자 2006 사업연도 법인세 본세 증액경정 중 실제 증액된 268,623,126원 부분이 취소소송의 대상인지",
+    "kind": "target",
+    "event_date": "2012-03-02",
+    "sued_act": "increase",
+    "act_exists": true,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "increase",
+    "holding_note": "2012. 3. 2.자 부과처분에 대하여는 그 처분에 의하여 증액된 268,623,126원의 한도 내에서 취소를 구할 수 있다고 하고, 이 부분을 '본안판단의 대상'으로 삼아 귀속시기에 관한 심리미진을 이유로 원심을 파기환송하였다.",
+    "legal_rules": [
+     "증액경정처분에 대하여는 그 처분에 의하여 증액된 세액의 한도 내에서만 취소를 구할 수 있다."
+    ]
+   },
+   {
+    "id": "4",
+    "summary": "2012. 3. 2.자 2006년 가산세 부과처분 7,559,998,734원 중 6,522,259,004원을 초과하는 부분의 취소를 구할 수 있는지",
+    "kind": "target",
+    "event_date": "2012-03-02",
+    "sued_act": "increase",
+    "act_exists": false,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "no_act",
+    "holding_note": "이 부분은 존재하지 아니하는 처분에 관한 것일 뿐만 아니라 이미 불가쟁력이 발생하여 확정된 세액의 취소를 구하는 것으로 부적법하다고 본 원심 판단을 정당하다고 하여 원고의 상고이유를 배척하였다. 대법원 자신의 상세한 이유 설시는 없다.",
+    "legal_rules": []
+   },
+   {
+    "id": "5",
+    "summary": "과세전적부심사 결정 전에 한 2005 사업연도 법인세 부과처분이 무효인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "예외사유 없이 과세전적부심사 결정 전에 한 과세처분은 절차상 하자가 중대·명백하여 무효라고 본 원심을 (부적법한 부분을 제외한 나머지에 관하여) 지지하였다(당연무효 여부).",
+    "legal_rules": [
+     "과세예고 통지 후 과세전적부심사 청구나 그에 대한 결정이 있기 전에 한 과세처분은 특별한 사정이 없는 한 절차상 하자가 중대하고도 명백하여 무효이다."
+    ]
+   },
+   {
+    "id": "6",
+    "summary": "지체상금 면제로 인한 익금 등의 귀속사업연도",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2007. 1. 1.부터 발생한 지체상금 관련 익금 등의 귀속시기는 2007 사업연도라고 하여, 2006 사업연도 귀속을 전제로 한 원심을 파기환송하였다(본안).",
+    "legal_rules": [
+     "과세관청은 과세소득이 있다는 사실 및 그 소득이 해당 사업연도에 귀속된다는 사실을 증명하여야 한다."
+    ]
+   }
+  ],
+  "quote": "직권으로 취소된 처분에 관하여 무효확인이나 취소를 구하는 소는 존재하지 않는 행정처분을 대상으로 하거나 과거의 법률관계의 효력을 다투는 것에 불과하므로 소의 이익이 없어 부적법하다. … 증액경정처분이 있는 경우 당초 신고나 결정은 증액경정처분에 흡수됨으로써 독립한 존재가치를 잃게 되어 원칙적으로 당초 신고나 결정에 대한 불복기간의 경과 여부 등에 관계없이 증액경정처분만이 항고소송의 심판대상이 되고"
+ },
+ {
+  "case": "2017두72935",
+  "date": "2020-06-25",
+  "file": "대법원_2020-06-25_2017두72935.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "필리핀법인의 국내 고정사업장에 귀속되는 이윤의 범위와 증명책임",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "고정사업장에 귀속되는 이윤의 증명책임은 과세관청에 있고 모집수수료 전액을 고정사업장 귀속 수입금액으로 본 처분은 위법하다고 본 원심을 지지하였다(본안).",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "정당한 세액을 산출할 수 없는 경우 과세처분 전부를 취소해야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정당세액을 산출할 자료가 없어 처분 전부를 취소한 원심을 지지하였다(심판 범위·정당세액).",
+    "legal_rules": [
+     "정당한 세액을 산출할 수 없는 경우에는 과세처분 전부를 취소할 수밖에 없고 법원이 직권으로 정당한 세액을 계산할 의무까지 지는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2017두44084",
+  "date": "2020-08-20",
+  "file": "대법원_2020-08-20_2017두44084.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자기주식 매입이 '수익이 없는 자산의 매입'에 해당하는지와 부당행위계산 부인 시 익금산입 방법(소득금액변동통지의 적법성)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "수익이 없는 자산의 매입에 해당하고 인정이자 상당액을 익금산입하여 그에 따른 소득금액변동통지를 하여야 한다고 하여, 시가초과액을 기준으로 한 처분이 위법하다고 본 원심을 지지하였다(본안). 소득금액변동통지의 처분성은 다투어지지도 직권 판단되지도 않았다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "소득금액변동통지의 정당한 소득금액이 산출되지 않는 경우 전부 취소해야 하는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정당세액 불산출 시 전부 취소 법리는 소득금액변동통지의 정당한 소득금액에도 마찬가지라고 하여 처분 전체를 취소한 원심을 지지하였다(심판 범위).",
+    "legal_rules": [
+     "정당한 세액을 산출할 수 없는 경우 과세처분 전부를 취소할 수밖에 없다는 법리는 소득금액변동통지의 정당한 소득금액에 관하여도 마찬가지이다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2019두50946",
+  "date": "2022-02-10",
+  "file": "대법원_2022-02-10_2019두50946.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 국세기본법(2018. 12. 31. 법률 제16097호로 개정되기 전의 것)",
+   "law_promulgation_no": "16097"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천징수분 법인세에 관하여 국내원천소득의 실질귀속자(원고 코포레이션)가 경정청구권자인지, 그 경정청구 거부를 다투는 소가 적법한지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "refusal",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": "statute",
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원고들은 2016. 6. 29. 경정청구를 하였고 피고는 아무런 통지를 하지 않았다(거부 회신일 없음). 원심은 사용료가 원고 라이센싱 지피 명의 계좌로 지급된 이상 원고 코포레이션에는 별도의 경정청구권이 없다는 이유로 그 소를 각하하였으나, 대법원은 소득의 실질귀속자는 구 국세기본법 제45조의2 제1항, 제4항 제3호에 따라 경정을 청구할 수 있다고 하여, 실질귀속자인지에 관한 심리미진으로 원심을 파기환송하였다(실질귀속자 여부는 미정). 판결은 이를 '소의 대상'이라는 표현으로 설시하지는 않았고 경정청구권자(원천징수대상자)의 의미 문제로 다루었다.",
+    "legal_rules": [
+     "원천징수의무자는 실질과세의 원칙에 따라 국내원천소득의 실질귀속자를 기준으로 법인세를 원천징수할 의무가 있으므로, 소득의 실질귀속자는 구 국세기본법 제45조의2 제1항, 제4항 제3호에 따라 과세표준과 세액의 경정을 청구할 수 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "국내 미등록 특허권 사용료가 국내원천소득(사용료소득 또는 기타소득)인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "한미조세협약상 국내 미등록 특허권에 대한 사용료는 국내원천소득이 아니고 기타소득 요건도 인정되지 않는다고 본 원심을 지지하였다(본안).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "경정청구에 무응답한 경우 제기된 경정거부처분 취소소송의 심리대상과 처분사유의 추가·변경",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고들이 무응답을 거부로 보고 경정거부처분 취소의 소를 제기한 이상 법원은 이를 부작위위법확인소송으로 보아 심리대상을 처분의무 위반 여부로 한정할 수 없고, 소송물은 정당한 세액의 객관적 존부이므로 피고가 저작권·노하우 등 사용대가가 포함되어 있다고 주장한 것은 동일성 범위 내 처분사유 추가·변경이어서 심리하였어야 한다고 하여 원심을 파기환송하였다(심판 범위·처분사유 변경). 거부처분의 존부 자체를 판단한 것은 아니다.",
+    "legal_rules": [
+     "경정거부처분 취소소송의 소송물은 정당한 세액의 객관적 존부이고, 과세관청은 사실심 변론종결 시까지 처분의 동일성이 유지되는 범위에서 처분사유를 교환·변경할 수 있다.",
+     "행정소송에서 심판 대상은 원고의 의사에 따라 특정된다."
+    ]
+   }
+  ],
+  "quote": "원천징수의무자는 특별한 사정이 없는 한 실질과세의 원칙에 따라 국내원천소득의 실질귀속자를 기준으로 해당 소득에 대한 법인세를 원천징수할 의무가 있으므로, 소득의 실질귀속자는 구 국세기본법 제45조의2 제1항, 제4항 제3호에 따라 과세표준과 세액의 경정을 청구할 수 있다고 보아야 한다."
+ },
+ {
+  "case": "2019두56319",
+  "date": "2022-03-11",
+  "file": "대법원_2022-03-11_2019두56319.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무효인 상증세법 시행령 제31조 제6항을 적용한 증여세 부과처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "시행령 조항은 모법의 위임범위를 벗어나 무효이나, 처분 당시 그 위헌·위법 여부가 객관적으로 명백하였다고 보기 어려워 당연무효라고 할 수 없다고 하여, 당연무효로 본 원심을 파기환송하였다(당연무효 여부).",
+    "legal_rules": [
+     "시행령을 위헌·위법하여 무효라고 선언한 대법원 판결이 선고되지 아니한 상태에서는 그 위헌·위법 여부가 해석상 다툼의 여지가 없을 정도로 명백하지 않은 이상 그 시행령에 근거한 행정처분의 하자는 취소사유에 해당할 뿐 무효사유가 아니다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2022두33712",
+  "date": "2022-05-26",
+  "file": "대법원_2022-05-26_2022두33712.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여세 과세가액의 범위",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심의 과세가액 인정(2,275,638,962원)을 지지하였다(본안).",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "정당한 세액이 산출되는 경우 처분 전부를 취소할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "변론에 나타난 자료로 정당세액을 산정할 수 있었는데도 처분 전부를 취소한 원심을 심리미진으로 파기환송하였다(심판 범위·정당세액). 당초 처분 중 감액되고 남은 부분을 '이 사건 처분'으로 지칭하였을 뿐 소의 대상에 관한 다툼·판단은 없다.",
+    "legal_rules": [
+     "과세처분 취소소송의 소송물은 정당한 세액의 객관적 존부이므로 사실심 변론종결 시까지 제출된 자료에 의하여 정당한 세액이 산출되는 경우에는 그 정당한 세액을 초과하는 부분만 취소하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2019두48905",
+  "date": "2022-12-01",
+  "file": "대법원_2022-12-01_2019두48905.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "덤핑방지관세율을 정한 기획재정부령(시행규칙)이 항고소송의 대상인지",
+    "kind": "target",
+    "event_date": "2015-08-19",
+    "sued_act": "other_act",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": false,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "직권 판단. 이 사건 시행규칙은 덤핑물품·공급자·관세율을 정한 조세법령으로서 그것만으로 덤핑방지관세 납부의무가 성립하지 않고, 세관장의 부과처분 등 별도의 집행행위가 있어야 권리의무에 영향을 미치며, 납부할 자는 수입 화주이지 수출자인 원고가 아니어서 원고의 권리의무에 직접적 변동을 초래하지 않으므로 항고소송의 대상이 될 수 없다고 하였다. 본안판단하여 청구를 인용한 제1심·원심을 파기·취소하고 소를 각하하였다. holding_reason은 '집행행위의 매개 없이 직접 변동을 초래하지 않는 일반적·추상적 법령'이라는 이유로 선택지에 꼭 맞는 것이 없어 other로 적었다.",
+    "legal_rules": [
+     "항고소송의 대상이 되는 행정처분은 행정청의 공법상 행위로서 상대방의 권리의무에 직접 영향을 미치는 행위이어야 하고, 다른 집행행위의 매개 없이 그 자체로 상대방의 구체적인 권리의무나 법률관계에 직접적인 변동을 초래하는 것이 아닌 일반적·추상적인 법령 등은 그 대상이 될 수 없다."
+    ]
+   }
+  ],
+  "quote": "이 사건 시행규칙은 수입된 덤핑물품에 관한 세관장의 덤핑방지관세 부과처분 등 별도의 집행행위가 있어야 비로소 상대방의 권리의무나 법률관계에 영향을 미치게 된다. … 따라서 이 사건 시행규칙은 항고소송의 대상이 될 수 없고, 이 사건 시행규칙의 취소를 구하는 이 사건 소는 부적법하다."
+ },
+ {
+  "case": "2022두31570, 31587",
+  "date": "2023-05-18",
+  "file": "대법원_2023-05-18_2022두31570_31587.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "구상채권 미수이자·선급공사원가·추가공사비 채권·면제이자의 손금산입, 들러리 입찰 설계용역비 매입세액 공제, 상표권 사용료 미수취의 부당행위계산 부인",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "각 쟁점에 관한 원심 판단을 모두 지지하였다(본안). 결손금 감액경정·경정거부 등의 대상적격에 관한 다툼이나 판단은 없다.",
+    "legal_rules": [
+     "사업 관련성의 유무는 지출의 목적과 경위, 사업의 내용 등에 비추어 그 지출이 사업의 수행에 필요한 것이었는지를 살펴 개별적으로 판단한다.",
+     "상표권자가 상표권 사용료를 지급받지 않았다는 이유만으로 곧바로 경제적 합리성을 결여하였다고 단정할 것은 아니고 제반 사정을 종합하여 판단한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "정당한 세액이 산출되는 경우 2011 사업연도 법인세 부과처분의 취소 범위",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 원심에서 제출한 경정결의서로 정당세액을 산정할 수 있었는데도 취소를 구하는 부분 전부를 취소한 원심을 심리미진으로 파기환송하였다(심판 범위·정당세액).",
+    "legal_rules": [
+     "사실심 변론종결 시까지 제출된 자료에 의하여 정당한 세액이 산출되는 경우에는 그 정당한 세액을 초과하는 부분만 취소하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2020두46073",
+  "date": "2023-06-29",
+  "file": "대법원_2023-06-29_2020두46073.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "무효확인을 구하는 각 부과처분이 존재하는지, 납세고지서 송달에 중대·명백한 하자가 있는지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "assessment",
+    "act_exists": true,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "피고들의 전산시스템에는 1996. 6. 15.부터 2000. 6. 10.까지 각 부과처분이 있었던 것으로 입력되어 있다(처분이 여럿이어서 event_date는 null). 대법원은 각 처분이 부존재한다고 보기 어렵고 납세고지서 송달에 중대·명백한 하자가 있다고 보기 어렵다고 본 원심 판단을 정당하다고 하고 본안(무효사유)의 판단으로 나아갔다. 처분의 부존재는 무효확인소송의 무효사유 주장과 함께 다루어졌고, 소의 적법 여부(대상적격)라는 표현으로 설시되지는 않았다.",
+    "legal_rules": [
+     "행정처분의 당연무효를 주장하여 무효 확인을 구하는 소송에서는 원고에게 무효인 사유를 주장·증명할 책임이 있고, 납세고지서가 적법하게 송달되지 않은 경우의 과세처분은 무효이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과세처분 무효확인소송에서 처분사유가 변경된 경우 증명책임의 귀속",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 당초 처분사유(위헌결정으로 효력을 상실한 구 법인세법 제32조 제5항)에 대하여 무효사유를 증명한 이상 변경된 처분사유를 전제로 한 처분의 적법성은 과세관청이 증명하여야 한다고 하여, 원고에게 증명책임을 지운 원심 중 제5·7 처분 부분을 파기환송하였다(처분사유 변경·증명책임).",
+    "legal_rules": [
+     "과세처분 무효확인소송의 소송물은 객관적인 조세채무의 존부확인이므로 과세관청은 처분의 동일성이 유지되는 범위 내에서 처분사유를 교환·변경할 수 있다.",
+     "무효확인소송에서 원고가 당초의 처분사유에 대하여 무효사유를 증명한 경우 과세관청이 교환·변경된 처분사유를 근거로 하는 처분의 적법성에 대한 증명책임을 부담한다.",
+     "행정처분의 무효 확인을 구하는 소에는 특단의 사정이 없는 한 취소를 구하는 취지도 포함되어 있다."
+    ]
+   }
+  ],
+  "quote": "원심은 판시와 같은 이유로, 이 사건 각 처분이 부존재한다고 보기 어렵고, 이 사건 각 처분에 관한 납세고지서 송달에 중대·명백한 하자가 있다고 보기 어렵다고 판단하였다. 원심판결 이유를 관련 법리와 기록에 비추어 보면, 이러한 원심의 판단에 이 사건 각 처분의 송달사실 존부에 관한 법리를 오해하는 등으로 판결에 영향을 미친 잘못이 없다."
+ },
+ {
+  "case": "2023두40588",
+  "date": "2023-08-18",
+  "file": "대법원_2023-08-18_2023두40588.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표자 인정상여처분에 따른 종합소득세 부과처분의 적법 여부(실질적 운영자인지)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 회사를 실질적으로 운영하였다고 인정하기 어렵다고 보아 처분이 위법하다고 한 원심을 지지하였다(본안).",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "세무서장이 종합소득세와 함께 부과고지한 개인지방소득세 부과처분의 취소를 세무서장을 상대로 구할 수 있는지(피고적격·소의 이익)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "세무서장은 지방세법 부칙에 따라 개인지방소득세의 부과고지 업무만을 대행한 것에 불과하므로 피고는 납세지 관할 시장이어야 하고, 종합소득세 부과처분의 취소판결을 받으면 족하여 별도로 취소를 구할 필요도 없으므로, 이 부분 소는 피고적격이 없는 자를 상대로 한 것이거나 소의 이익이 없어 부적법하다고 하여 원심을 파기하고 자판하여 각하하였다. 피고적격·소의 이익의 문제로 판단되었고 소의 대상(처분성) 판단은 아니다.",
+    "legal_rules": [
+     "세무서장이 종합소득세 부과고지를 하면서 개인지방소득세 부과고지를 함께 한 것은 처분권한을 위임·위탁받아 자기 권한으로 한 것이 아니라 부과고지 업무만을 대행한 것에 불과하다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2021두39997",
+  "date": "2024-06-27",
+  "file": "대법원_2024-06-27_2021두39997.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "당초 신고에 대한 경정청구 거부처분 취소소송에서 불복기간이 지난 증액경정처분의 위법사유를 주장할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증액경정처분을 불복기간 내에 다투지 않았더라도 5년의 경정청구기간 내 경정청구권 행사에는 영향이 없고, 거부처분 취소소송의 심판대상은 과세표준 및 세액의 객관적 존부이므로 과다신고사유뿐 아니라 증액경정사유도 함께 주장할 수 있으며, 다만 불복기간이 지난 경우 당초 신고한 세액을 한도로만 취소를 구할 수 있다고 하여 원심을 지지하였다. 거부처분 취소소송의 심판 범위·주장할 수 있는 위법사유의 문제이고, 거부처분(2016. 9. 12.)이 소의 대상이 되는지는 다투어지지 않았다.",
+    "legal_rules": [
+     "과세표준신고서를 법정신고기한 내에 제출한 납세자가 그 후의 결정·경정 처분을 불복기간 내에 다투지 않았더라도 5년의 경정청구기간 내에서는 경정청구권 행사에 영향이 없다.",
+     "납세자는 감액경정청구에 대한 거부처분 취소소송에서 당초 신고에 대한 과다신고사유뿐만 아니라 과세관청의 증액경정사유도 함께 주장하여 다툴 수 있다.",
+     "증액경정처분에 대한 불복기간이 경과한 경우에는 경정으로 인하여 증가된 과세표준 및 세액에 관하여는 취소를 구할 수 없고 당초 신고한 과세표준 및 세액을 한도로 하여서만 취소를 구할 수 있다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2022두65160",
+  "date": "2024-10-31",
+  "file": "대법원_2024-10-31_2022두65160.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "2003년 제2기~2004년 제1기, 2005년 제2기~2007년 제2기 부가가치세에 관하여 감액경정결정 중 일부 증액된 항목(쟁점 부분)만을 분리하여 취소·무효확인을 구할 수 있는지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "decrease",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "decrease",
+    "holding_note": "신고 확정 후 과세관청이 직권으로 일부 항목 증액과 다른 항목 감액을 동시에 하여 전체 세액이 감소한 경정은 납세자에게 불이익하지 않으므로 그 감액경정처분의 취소·무효확인을 구할 소의 이익이 없다는 법리 아래, 이 부분 소가 제소기간 경과 또는 소의 이익이 없어 부적법하다고 본 원심의 결론을 정당하다고 하였다(원심은 제소기간 경과 또는 쟁점 부분만 분리하여 다툴 수 없음을 이유로 삼았고, 대법원은 어느 기간분이 어느 사유인지 구분하여 설시하지 않았다). 경정처분일은 판결문에 없다.",
+    "legal_rules": [
+     "감액경정처분은 당초 신고 또는 부과처분의 변경으로서 세액의 일부취소라는 유리한 효과를 가져오는 처분이므로, 남아 있는 부분을 다투는 경우 항고소송의 대상은 당초 신고나 부과처분 중 경정결정에 의하여 취소되지 않고 남은 부분이고 감액경정결정이 항고소송의 대상이 되는 것은 아니다.",
+     "경정처분이 불이익한 것인지는 납세자가 부담할 세액이 증가하였는지를 기준으로 판단하고, 일부 항목 증액과 다른 항목 감액을 동시에 하여 전체로서 세액이 감소된 때에는 특별한 사정이 없는 한 그 감액경정처분의 취소나 무효확인을 구할 소의 이익이 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "2004년 제2기·2005년 제1기 부가가치세에 관하여 재조사결정에 따른 후속 처분(증액경정) 중 당초 경정처분 세액을 초과하는 27,530,560원·210,693,660원 부분이 항고소송의 대상인지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "increase",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "increase",
+    "holding_note": "이 사건 경정처분은 원고에게 유리한 감액경정결정이어서 다툴 소의 이익이 없고, 증액경정결정에 해당하는 같은 기간의 후속 처분만이 항고소송의 심판대상이 되며 제소기간도 준수하였다고 한 다음, 후속 처분 중 당초 처분 세액을 초과하는 부분은 불이익변경금지원칙에 위배되어 위법하다고 하여 이 부분 소를 각하한 원심을 파기하고 자판하여 취소하였다. 후속 처분일은 판결문에 없다. 주문은 '그에 해당하는 경정처분을 각 취소'라고 하고 이유는 '이 사건 후속 처분을 각 취소'라고 적었다.",
+    "legal_rules": [
+     "감액경정결정에 대하여는 다툴 소의 이익이 없고, 증액경정결정에 해당하는 후속 처분만이 항고소송의 심판대상이 된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "2004년 제2기~2005년 제1기 부가가치세에 관한 나머지 주위적·예비적 청구(감액경정결정 중 일부 증액된 부분만 분리하여 다투는 부분)가 적법한지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "decrease",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "unlawful",
+    "holding_reason": "decrease",
+    "holding_note": "인용 부분을 제외한 나머지 주위적·예비적 청구는 감액경정결정 중 일부 증액된 부분만을 분리하여 다투는 것으로 취소나 무효확인을 구할 소의 이익을 인정할 수 없다고 하여, 이 부분 소를 부적법하다고 본 원심 결론을 지지하였다.",
+    "legal_rules": []
+   },
+   {
+    "id": "4",
+    "summary": "재조사결정에 따른 후속 처분이 당초 처분보다 불리한 경우 불이익변경금지원칙 위배 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "재조사결정의 취지에 따른 후속 처분 중 당초 처분의 세액을 초과하는 부분은 구 국세기본법 제79조 제2항의 불이익변경금지원칙에 위배되어 위법하다고 하였다(본안).",
+    "legal_rules": [
+     "재조사결정의 취지에 따른 후속 처분이 심판청구를 한 당초 처분보다 청구인에게 불리하면 불이익변경금지원칙에 위배되어 후속 처분 중 당초 처분의 세액을 초과하는 부분은 위법하다."
+    ]
+   }
+  ],
+  "quote": "감액경정처분은 당초의 신고 또는 부과처분과 별개인 독립의 과세처분이 아니라 그 실질은 당초의 신고 또는 부과처분의 변경이고 그에 의하여 세액의 일부취소라는 납세자에게 유리한 효과를 가져오는 처분이므로 그 경정결정으로도 아직 취소되지 않고 남아 있는 부분이 위법하다 하여 다투는 경우 항고소송의 대상은 당초 신고나 부과처분 중 경정결정에 의하여 취소되지 않고 남은 부분이며, 감액경정결정이 항고소송의 대상이 되는 것은 아니라 할 것이고"
+ },
+ {
+  "case": "2024두49469",
+  "date": "2024-12-12",
+  "file": "대법원_2024-12-12_2024두49469.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "추계조사방법의 합리성·타당성에 관한 증명책임",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "추계방법의 합리성은 과세관청이 증명해야 한다고 보아 과세표준 산정이 위법하다는 원심 판단을 수긍하였다. 본안 판단이다.",
+    "legal_rules": [
+     "추계방법의 합리성과 타당성은 과세관청이 주장·증명할 책임이 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "가공세금계산서 발급 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "허위 세금계산서 발급이 증명되지 않았다는 원심 판단을 수긍하였다. 본안 판단이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "정당한 세액이 산출되는 경우 과세처분의 취소범위",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심이 일부 처분사유만 위법하다고 보면서 정당세액을 산출하지 않고 처분과 소득금액변동통지 전부를 취소한 것은 취소범위에 관한 법리오해라고 보아 파기환송하였다. 심판 범위(정당한 세액) 문제이고 소의 대상 판단은 없다.",
+    "legal_rules": [
+     "과세처분 취소소송의 소송물은 정당한 세액의 객관적 존부이므로 사실심 변론종결 시까지 제출된 자료로 정당한 세액이 산출되면 이를 초과하는 부분만 취소하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2023두46777",
+  "date": "2025-02-13",
+  "file": "대법원_2025-02-13_2023두46777.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "심판청구를 각하한 조세심판원 재결이 재결 고유의 위법을 이유로 취소소송의 대상이 되는지",
+    "kind": "target",
+    "event_date": null,
+    "sued_act": "other_act",
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "lawful",
+    "holding_reason": "other",
+    "holding_note": "행정심판청구가 부적법하지 않은데도 각하한 재결은 원처분에 없는 고유한 하자가 있어 취소소송의 대상이 되고, 이는 조세심판원 결정에도 적용된다고 하였다. 이 사건 재결에 고유한 하자가 있다고 볼 여지가 있는데도 재결이 적법하다고 본 원심을 파기환송하였다. 파기환송 판결로서 고유한 하자의 존부는 환송 후 심리에 맡겨졌고, holding은 대법원 법리 방향으로 적었다.",
+    "legal_rules": [
+     "행정소송법 제19조의 '재결 자체에 고유한 위법'이란 재결 자체에 주체, 절차, 형식 또는 내용상의 위법이 있는 경우를 뜻한다.",
+     "행정심판청구가 부적법하지 않음에도 각하한 재결은 실체심리를 받을 권리를 박탈한 것으로서 원처분에 없는 고유한 하자가 있어 취소소송의 대상이 된다.",
+     "이 법리는 조세심판원 결정의 취소나 무효확인을 구하는 항고소송에도 적용된다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "부과제척기간 만료일까지 3개월 이하인 때에도 과세예고통지를 하여야 하는지, 생략한 과세처분의 효력",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세전적부심사 예외사유를 과세예고통지 예외로 확장해석할 수 없고, 과세예고통지 없이 한 과세처분은 특별한 사정이 없는 한 위법하다고 하였다. 하자가 중대·명백하여 무효이면 납세고지 효력이 없어 이의신청 기간 경과를 단정할 수 없다고 보았다. 절차 하자·무효 여부에 관한 판단이다.",
+    "legal_rules": [
+     "과세예고통지 대상에 해당하면 부과제척기간 만료일까지 3개월 이하인 때에도 과세예고통지를 하여야 한다.",
+     "과세예고통지 없이 이루어진 과세처분은 절차적 정당성이 상실되지 않았다고 볼 특별한 사정이 없는 한 위법하고, 그 특별한 사정은 과세관청이 증명하여야 한다."
+    ]
+   }
+  ],
+  "quote": "행정심판청구가 부적법하지 않음에도 각하한 재결은 심판청구인의 실체심리를 받을 권리를 박탈한 것으로서 원처분에 없는 고유한 하자가 있는 경우에 해당하고, 따라서 위 재결은 취소소송의 대상이 된다(대법원 2001. 7. 27. 선고 99두2970 판결 등 참조). 이러한 법리는 조세심판원 결정의 취소나 무효확인을 구하는 항고소송의 경우에도 마찬가지로 적용된다."
+ },
+ {
+  "case": "2025두33652",
+  "date": "2025-11-20",
+  "file": "대법원_2025-11-20_2025두33652.md",
+  "outcome": "파기자판",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부과제척기간 경과 후 증여세 과세표준·세액 미결정 부작위의 위법확인을 구할 소의 이익",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "부과제척기간이 지나 더는 처분을 할 수 없으므로 부작위위법확인을 구할 소의 이익이 상실되었다는 원심 판단을 수긍하였다. 부작위위법확인의 소의 이익 문제로 항고소송(취소·무효확인)의 대상 판단이 아니다.",
+    "legal_rules": [
+     "당사자에게 생긴 사정 변화로 부작위위법확인을 받아도 권리·이익을 구제받는 것이 불가능하게 되었다면 그 확인을 구할 이익이 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "처분(증여세 결정 통지)부존재확인소송에 보충성이 요구되는지, 확인을 구할 법률상 이익",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "무효 등 확인소송에 보충성이 요구되지 않는다는 법리는 처분 등의 존재 여부를 확인하는 소송에도 적용된다고 보아, 소의 이익을 부정하고 소를 각하한 원심을 파기하고 피고의 항소를 기각하였다. 확인의 이익 문제이다.",
+    "legal_rules": [
+     "행정처분의 근거 법률이 보호하는 직접적이고 구체적인 이익이 있으면 행정소송법 제35조의 법률상 이익이 있고, 별도로 보충성이 요구되지 않는다.",
+     "이 법리는 처분 등의 존재 여부를 확인하는 소송에도 마찬가지로 적용된다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "재차증여 합산 재계산분 증여세 경정·고지가 종전 신고분에 대한 과세표준·세액 결정통지에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "2018. 9. 1. 2013. 3. 25. 자 증여분 증여세를 경정·고지한 것은 그 자체로 해당 증여분 신고·납부에 관한 결정통지에 해당한다고 보아 그 부분 주위적·예비적 청구를 배척한 원심을 수긍하였다. 부존재확인청구의 본안 판단이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2025두34741",
+  "date": "2026-01-29",
+  "file": "대법원_2026-01-29_2025두34741.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소송 계속 중 직권 감액경정 뒤 남은 처분의 취소범위",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고가 원심 계속 중 쟁점 ① 관련 세액만큼 직권 감액경정하여 남은 최종처분에는 그 위법사유를 더 상정할 수 없고 정당세액 초과 부분도 없다고 볼 여지가 큰데도 최종처분 전부를 취소한 원심을 파기환송하였다. 취소범위(정당한 세액)에 관한 판단이다. 제1심이 이미 감액경정된 세액 부분의 소를 각하한 사실은 경위로만 적혀 있고 대법원의 판단 대상이 아니었다.",
+    "legal_rules": [
+     "과세처분 취소소송의 소송물은 정당한 세액의 객관적 존부이므로 정당한 세액이 산출되는 경우 이를 초과하는 부분만 취소하여야 한다."
+    ]
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2025두35061",
+  "date": "2026-01-29",
+  "file": "대법원_2026-01-29_2025두35061.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "처분사유의 추가·변경 허용 범위",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "당초 처분사유와 추가된 처분사유가 기본적 사실관계가 동일하다고 본 원심을 수긍하였다.",
+    "legal_rules": [
+     "처분 당시 적시한 구체적 사실을 변경하지 않는 범위에서 근거법령만 추가·변경하거나 당초 처분사유를 구체적으로 표시하는 것은 새로운 처분사유의 추가·변경이 아니다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "임대사업자의 감면 취득세 추징 사유(임대 외 용도 사용) 해당 여부",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "임차인이 주거용으로 사용하지 않을 것을 알면서 임대한 경우 추징 사유에 해당한다고 본 원심을 수긍하였다. 본안 판단이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2024두33914",
+  "date": "2026-03-12",
+  "file": "대법원_2026-03-12_2024두33914.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원천세 상당액 지급 합의의 존부(처분문서 해석)",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "별도 합의가 있다는 원고 주장을 배척한 원심을 수긍하였다. 본안 판단이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "경정거부처분 취소소송의 심판 대상과 항소심에서 추가된 주장의 성격",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "심판 대상은 과세표준신고서에 기재된 과세표준 및 세액의 객관적 존부이고 개개의 위법사유는 공격방어방법에 불과하므로, 예비적 청구 기각의 별도 주문 없이 항소를 기각한 원심이 정당하다고 하였다. 소송물·심판 범위에 관한 판단이다.",
+    "legal_rules": [
+     "감액경정청구 거부처분 취소소송의 심판 대상은 과세표준신고서에 기재된 과세표준 및 세액의 객관적 존부이고, 경정청구 당시 주장하지 않은 사항도 소송에서 새로 주장할 수 있다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "발급사일일분담금 원천세 상당액이 부가가치세 공급가액에 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국내원천소득인지와 관계없이 원천세 상당액을 공급가액에 포함시킨 것이 적법하다고 본 원심을 법리오해·심리미진으로 파기환송하였다. 본안 판단이다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": null
+ },
+ {
+  "case": "2024두31963",
+  "date": "2026-05-14",
+  "file": "대법원_2026-05-14_2024두31963.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "평가기간 밖 감정가액을 시가로 인정하기 위한 '가격변동의 특별한 사정' 요건",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "이 사건 감정가액은 가격변동의 특별한 사정이 없다고 볼 수 없어 시가로 인정할 수 없다는 원심 결론을 수긍하였다. 본안 판단이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "정당한 세액이 산출되지 않는 경우 과세처분의 취소범위",
+    "kind": "other",
+    "event_date": null,
+    "sued_act": null,
+    "act_exists": null,
+    "by_authority": null,
+    "later_increase": null,
+    "later_separate_unit": null,
+    "later_decrease": null,
+    "sued_part_cancelled": null,
+    "application_basis": null,
+    "notice_recipient": null,
+    "writeoff_date": null,
+    "duty_arises": null,
+    "internal_step": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "정당한 세액이 산출되지 않으면 처분 전부를 취소할 수밖에 없고 법원이 직권으로 계산할 의무는 없다고 보아 전부 취소한 원심을 수긍하였다. 취소범위에 관한 판단이다.",
+    "legal_rules": [
+     "정당한 세액이 산출되지 않는 경우 과세처분 전부를 취소할 수밖에 없고 법원이 직권으로 정당한 세액을 계산할 의무까지 지는 것은 아니다."
+    ]
+   }
+  ],
+  "quote": null
+ }
+]
