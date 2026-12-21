@@ -18,7 +18,7 @@ def «89도2014-1» : Facts := { date := 19900309, kind := .refusal, bacProven :
 def «90도720-1» : Facts := { date := 19900727, kind := .drunk, bacMilli := some 21, driving := some true, bacProven := some false }
 
 /-- 90도720-2 (선고 19900727). 위드마크 공식으로 추산해도 범행 당시 혈중알코올농도는 0.021%에 불과하여 술에 취한 상태(0.05% 이상)였다는 수사보고서는 믿을 수 없고 달리 증거가 없다고 본 원심을 지지하여 검사 상고를 기각했다. 당시 법리상 음주측정불응죄도 기준치 이상 주취 상태를 요건으로 하였으므로 함께 무죄가 유지되었다. -/
-def «90도720-2» : Facts := { date := 19900727, kind := .refusal, bacMilli := some 21, bacProven := some false }
+def «90도720-2» : Facts := { date := 19900727, kind := .refusal, bacMilli := some 21, bacProven := some false, driving := some true }
 
 /-- 92도2901-1 (선고 19930119). 혈중알코올 0.31% 상태로 노상주차장에서 시동을 걸고 약 1m 운전했으나 차량 일부도 도로에 진입하지 않았으므로 도로에서의 주취운전이 아니라는 원심 결론을 지지했다. 다만 '도로에 완전히 진입하지 않은 이상 도로 운행이 아니다'라는 원심 설시는 잘못이고, 일부라도 도로에 진입하면 도로에서의 주취운전이라고 밝혔다. -/
 def «92도2901-1» : Facts := { date := 19930119, kind := .drunk, bacMilli := some 310, driving := some true, onRoad := some false }

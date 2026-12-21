@@ -24,7 +24,7 @@ def «2002도446-2» : Facts := { criminal := true }
 def «2005도7793-1» : Facts := { criminal := true, exception := some true }
 
 /-- 2005도872-1 (선고 20071214). 하드디스크 저장은 개정 저작권법(2000. 7. 1. 시행)상 '유형물에 고정하는 것'으로 복제에 해당한다고 보았다. 원심의 무죄 판단을 배척하는 전제가 되었다. -/
-def «2005도872-1» : Facts := { criminal := true, actDate := some 20000701 }
+def «2005도872-1» : Facts := { criminal := true, actDate := some 20000701, digitalOnly := true }
 
 /-- 2005도872-2 (선고 20071214). [구법(2000. 7. 1. 개정 전) 기간의 MP3 저장(디지털 저장만). 정확한 일자는 없어 그 기간 대표일 2000. 1. 1.로 입력] 구 저작권법(2000. 1. 12. 개정 전) 적용 기간에는 MP3 저장이 '유형물로 다시 제작하는 것'이 아니어서 복제가 아니므로, 2000. 7. 1. 이후 다운로드가 단정되지 않는 공소외 4, 5에 대해서는 방조범이 될 수 없다고 하여 이 부분 검사 상고를 기각하였다. -/
 def «2005도872-2» : Facts := { criminal := true, digitalOnly := true, actDate := some 20000101, useAct := some true }
@@ -33,7 +33,7 @@ def «2005도872-2» : Facts := { criminal := true, digitalOnly := true, actDate
 def «2005도872-3» : Facts := { criminal := true, act := .distribute, useAct := some false }
 
 /-- 2005도872-4 (선고 20071214). 피고인들이 이용자들의 무단 복제를 예견하면서 프로그램을 무료 배포하고 서버를 운영하며 경고에도 계속한 것은 미필적 고의에 의한 복제권 침해 방조에 해당한다. 이를 무죄로 본 원심을 파기환송하였다. -/
-def «2005도872-4» : Facts := { criminal := true, actDate := some 20000701 }
+def «2005도872-4» : Facts := { criminal := true, actDate := some 20000701, digitalOnly := true }
 
 /-- 2008도29-1 (선고 20090130). 원심은 평면도·배치도에 창작성이 없다고 보아 무죄를 선고하였고, 대법원은 이를 정당하다고 하여 검사의 상고를 기각하였다. -/
 def «2008도29-1» : Facts := { criminal := true, actDate := some 20060701, original := some false }
@@ -150,7 +150,7 @@ def «2009도6256-2» : Facts := { criminal := true, act := .other, actDate := s
 def «2010도8467-1» : Facts := { criminal := true }
 
 /-- 2010도8467-2 (선고 20130328). 원심은 심볼파일 전부와 라이브러리에 창작성이 있다고 전제하여 유죄로 보았으나, 대법원은 창작성 있는 부분을 가려 실질적 유사성을 판단해야 한다며 창작성·실질적 유사성 법리오해로 파기. -/
-def «2010도8467-2» : Facts := { criminal := true, original := some false }
+def «2010도8467-2» : Facts := { criminal := true, original := some false, similar := none }
 
 /-- 2010도8467-3 (선고 20130328). 세 개의 폰트파일을 복제하여 배포한 이상 InerCAD에 이를 사용하는 기능이 없더라도 프로그램저작권 침해가 된다는 원심 판단을 지지. -/
 def «2010도8467-3» : Facts := { criminal := true, act := .distribute }
@@ -222,13 +222,13 @@ def «2012다76829-3» : Facts := { criminal := false }
 def «99도863-1» : Facts := { criminal := true }
 
 /-- 2002도965-1 (선고 20050127). 원심은 공소외 3을 피해 회사의 도면 작성 보조자로 보아 피해 회사의 저작권을 인정했으나, 대법원은 도면 작성 경위와 내용에 비추어 위 도면들은 공소외 3이 작성한 것이므로 피해 회사가 저작권자가 아니라고 보았다. 원심의 저작권 귀속 판단을 배척하고 파기환송했다. -/
-def «2002도965-1» : Facts := { criminal := true, owner := some false }
+def «2002도965-1» : Facts := { criminal := true, owner := some false, actDate := some 19990526 }
 
 /-- 2002도965-2 (선고 20050127). 대법원은 위 도면들이 시방서 그림과 동일하거나 통상적 도시에 불과해 창작성이 없다고 보아, 저작물성을 인정한 원심을 배척하고 파기환송했다. -/
-def «2002도965-2» : Facts := { criminal := true, original := some false }
+def «2002도965-2» : Facts := { criminal := true, original := some false, actDate := some 19990526 }
 
 /-- 2002도965-3 (선고 20050127). 원심은 기능 구현 방식과 표현방법이 다양하고 합체의 원칙이 적용되지 않는다며 도면의 저작물성을 인정해 유죄로 판단했다. 대법원은 기술 구성 차이에 따른 표현 차이만으로 창작성을 인정할 수 없고 일반적 도면 작성방법에 따른 것이라며 원심을 파기환송했다. -/
-def «2002도965-3» : Facts := { criminal := true, original := some false }
+def «2002도965-3» : Facts := { criminal := true, original := some false, actDate := some 19990526 }
 
 /-- 2005도3130-1 (선고 20061208). 사진저작물성을 부정한 원심의 판단을 정당하다고 보아 검사의 이 부분 상고이유를 배척했다. -/
 def «2005도3130-1» : Facts := { criminal := true, original := some false }
@@ -309,7 +309,7 @@ def «2012다104137-1» : Facts := { actDate := some 20080402 }
 def «2014다14375-1» : Facts := { act := .derivative, similar := some false }
 
 /-- 2001도3115-1 (선고 20030228). 원심은 원작 그대로가 아니라 일부만, 저자를 달리하여 복제·배포했으므로 출판권 침해가 아니라고 무죄를 유지했다. 대법원은 '원작 그대로'는 개작·번역 없이 출판한다는 뜻일 뿐 전부 출판을 뜻하지 않으므로 상당한 양을 복제하면 출판권 침해이고, 저자 표시를 달리해도 마찬가지라며 파기환송했다(상당한 양 여부는 환송심 심리). 구법 제98조 제1호상 배포는 따로 처벌대상이 아니라고 덧붙였다. -/
-def «2001도3115-1» : Facts := { criminal := true, actDate := some 19980115 }
+def «2001도3115-1» : Facts := { criminal := true, actDate := some 19980115, similar := none }
 
 /-- 2005도70-1 (선고 20050429). 국내 배포 목적 수입(침해 간주행위, 제97조의5 참조)을 유죄로 본 원심을 수긍했다. 캐릭터의 주지성·고객흡인력은 저작권 보호 여부에서 고려할 사항이 아니라며 상고이유를 배척했다. 다만 상상적 경합 관계인 부정경쟁방지법위반 부분 파기로 원심판결 전부가 파기환송되었다. -/
 def «2005도70-1» : Facts := { criminal := true, act := .other, actDate := some 20021230 }
@@ -360,10 +360,10 @@ def «2006다55593-1» : Facts := { licensed := some true }
 def «2009다80637-1» : Facts := { act := .transmit, useAct := some false, link := true }
 
 /-- 2009다80637-2 (선고 20100311). 제12조 제2항의 '저작물 이용'은 복제·전송 등 저작자의 권리로 보호되는 방식의 이용을 뜻하는데, 피고 회사는 그런 방식으로 이용하지 않았으므로 성명표시권 침해가 아니다. 원심과 이유는 다르나 결론은 정당하다고 했다. -/
-def «2009다80637-2» : Facts := { act := .moral, useAct := some false }
+def «2009다80637-2» : Facts := { act := .moral, useAct := some false, link := true }
 
 /-- 2009다80637-3 (선고 20100311). [방조: 삭제·차단 의무 없음] 저작권 표시 없는 이미지의 침해 여부를 쉽게 알 수 없었고 자동 필터링 기술도 없었으며 게시 사실을 구체적으로 인식했거나 외관상 명백히 인식할 수 있었던 사정도 없어 삭제·차단 의무가 없으므로 방조책임이 없다는 원심을 수긍했다. 사용자책임도 부정했다. -/
-def «2009다80637-3» : Facts := { useAct := some false, intent := some false, accessoryDuty := some false }
+def «2009다80637-3» : Facts := { intent := some false, accessoryDuty := some false }
 
 /-- 2010다57497-1 (선고 20120112). 이미 서비스를 구입한 이용자들도 범위는 한정되나 '특정 다수인'으로서 저작권법 제2조 제32호의 '공중'에 해당하므로 계속 이용하게 한 행위는 별도의 전송권(공중송신권) 침해다. 공중이 아니라고 본 원심을 파기환송했다. -/
 def «2010다57497-1» : Facts := { act := .transmit }
@@ -375,13 +375,13 @@ def «2010다57497-2» : Facts := { useAct := some false }
 def «2010다57497-3» : Facts := { act := .moral }
 
 /-- 2010다57497-5 (선고 20120112). [링크] 단순 음원검색 서비스 제공이나, 이용자들이 블로그에 건 링크의 대상 사이트 운영자 지위에 있을 뿐인 경우는 별도의 저작재산권(복제권·전송권) 침해가 아니라는 원심을 수긍했다. -/
-def «2010다57497-5» : Facts := { act := .transmit, useAct := some false, link := true }
+def «2010다57497-5» : Facts := { act := .transmit, useAct := some false }
 
 /-- 2010다57497-6 (선고 20120112). [동일성 해할 변경 없음] 미디 반주곡이 원곡의 동일성을 해할 정도로 내용·형식이 변경되었다고 볼 증거가 부족하다는 원심을 수긍했다. -/
 def «2010다57497-6» : Facts := { act := .moral, useAct := some false }
 
 /-- 2010다70520-1 (선고 20120830). 원심은 원고 서적이 전체적으로 창작성이 있고 일부 내용이 유사하다는 이유로 복제권 침해를 인정했다. 대법원은 다투어진 부분별로 창작성, 의거, 실질적 유사성, 양적·질적 비중을 살펴야 하는데 이를 하지 않은 심리미진이 있다며 본소 피고 패소 부분을 파기환송했다(비침해 방향). -/
-def «2010다70520-1» : Facts := { original := some false, similar := some false }
+def «2010다70520-1» : Facts := { original := none, similar := none }
 
 /-- 2010다70520-2 (선고 20120830). 학술적 내용을 이용했더라도 창작성이 드러난 구체적 표현까지 베끼지 않았으므로 복제권 침해가 아니라는 원심을 유지하고 반소 상고를 기각했다. -/
 def «2010다70520-2» : Facts := { similar := some false }
@@ -438,7 +438,7 @@ theorem «2008도11985-1_ok» : calibrated «2008도11985-1» = infringe := by d
 theorem «2009도6968-1_ok» : calibrated «2009도6968-1» = infringe := by decide
 theorem «2009도6256-2_ok» : calibrated «2009도6256-2» = noInfringe := by decide
 theorem «2010도8467-1_ok» : calibrated «2010도8467-1» = infringe := by decide
-theorem «2010도8467-2_ok» : calibrated «2010도8467-2» = noInfringe := by decide
+theorem «2010도8467-2_ok» : calibrated «2010도8467-2» = undetermined := by decide
 theorem «2010도8467-3_ok» : calibrated «2010도8467-3» = infringe := by decide
 theorem «2010도8467-4_ok» : calibrated «2010도8467-4» = undetermined := by decide
 theorem «2012도10777-1_ok» : calibrated «2012도10777-1» = infringe := by decide
@@ -491,7 +491,7 @@ theorem «2010다87474-1_ok» : calibrated «2010다87474-1» = noInfringe := by
 theorem «2010다87474-2_ok» : calibrated «2010다87474-2» = infringe := by decide
 theorem «2012다104137-1_ok» : calibrated «2012다104137-1» = infringe := by decide
 theorem «2014다14375-1_ok» : calibrated «2014다14375-1» = noInfringe := by decide
-theorem «2001도3115-1_ok» : calibrated «2001도3115-1» = infringe := by decide
+theorem «2001도3115-1_ok» : calibrated «2001도3115-1» = undetermined := by decide
 theorem «2005도70-1_ok» : calibrated «2005도70-1» = infringe := by decide
 theorem «2007도4848-1_ok» : calibrated «2007도4848-1» = noInfringe := by decide
 theorem «2006도4334-1_ok» : calibrated «2006도4334-1» = infringe := by decide
@@ -515,7 +515,7 @@ theorem «2010다57497-2_ok» : calibrated «2010다57497-2» = noInfringe := by
 theorem «2010다57497-3_ok» : calibrated «2010다57497-3» = infringe := by decide
 theorem «2010다57497-5_ok» : calibrated «2010다57497-5» = noInfringe := by decide
 theorem «2010다57497-6_ok» : calibrated «2010다57497-6» = noInfringe := by decide
-theorem «2010다70520-1_ok» : calibrated «2010다70520-1» = noInfringe := by decide
+theorem «2010다70520-1_ok» : calibrated «2010다70520-1» = undetermined := by decide
 theorem «2010다70520-2_ok» : calibrated «2010다70520-2» = noInfringe := by decide
 theorem «2012다73493-1_ok» : calibrated «2012다73493-1» = infringe := by decide
 theorem «2013다8984-1_ok» : calibrated «2013다8984-1» = noInfringe := by decide
@@ -568,7 +568,7 @@ theorem «2008도11985-1_literal» : literal «2008도11985-1» = infringe := by
 theorem «2009도6968-1_literal» : literal «2009도6968-1» = infringe := by decide
 theorem «2009도6256-2_literal» : literal «2009도6256-2» = noInfringe := by decide
 theorem «2010도8467-1_literal» : literal «2010도8467-1» = infringe := by decide
-theorem «2010도8467-2_literal» : literal «2010도8467-2» = noInfringe := by decide
+theorem «2010도8467-2_literal» : literal «2010도8467-2» = undetermined := by decide
 theorem «2010도8467-3_literal» : literal «2010도8467-3» = infringe := by decide
 theorem «2010도8467-4_literal» : literal «2010도8467-4» = undetermined := by decide
 theorem «2012도10777-1_literal» : literal «2012도10777-1» = infringe := by decide
@@ -621,7 +621,7 @@ theorem «2010다87474-1_literal» : literal «2010다87474-1» = noInfringe := 
 theorem «2010다87474-2_literal» : literal «2010다87474-2» = infringe := by decide
 theorem «2012다104137-1_literal» : literal «2012다104137-1» = infringe := by decide
 theorem «2014다14375-1_literal» : literal «2014다14375-1» = noInfringe := by decide
-theorem «2001도3115-1_literal» : literal «2001도3115-1» = infringe := by decide
+theorem «2001도3115-1_literal» : literal «2001도3115-1» = undetermined := by decide
 theorem «2005도70-1_literal» : literal «2005도70-1» = infringe := by decide
 theorem «2007도4848-1_literal» : literal «2007도4848-1» = noInfringe := by decide
 theorem «2006도4334-1_literal» : literal «2006도4334-1» = infringe := by decide
@@ -638,14 +638,14 @@ theorem «2004마639-1_literal» : literal «2004마639-1» = noInfringe := by d
 theorem «2005다11626-1_literal» : literal «2005다11626-1» = infringe := by decide
 theorem «2006다55593-1_literal» : literal «2006다55593-1» = noInfringe := by decide
 theorem «2009다80637-1_literal_fails» : literal «2009다80637-1» ≠ noInfringe := by decide
-theorem «2009다80637-2_literal» : literal «2009다80637-2» = noInfringe := by decide
+theorem «2009다80637-2_literal_fails» : literal «2009다80637-2» ≠ noInfringe := by decide
 theorem «2009다80637-3_literal» : literal «2009다80637-3» = noInfringe := by decide
 theorem «2010다57497-1_literal» : literal «2010다57497-1» = infringe := by decide
 theorem «2010다57497-2_literal» : literal «2010다57497-2» = noInfringe := by decide
 theorem «2010다57497-3_literal» : literal «2010다57497-3» = infringe := by decide
-theorem «2010다57497-5_literal_fails» : literal «2010다57497-5» ≠ noInfringe := by decide
+theorem «2010다57497-5_literal» : literal «2010다57497-5» = noInfringe := by decide
 theorem «2010다57497-6_literal» : literal «2010다57497-6» = noInfringe := by decide
-theorem «2010다70520-1_literal» : literal «2010다70520-1» = noInfringe := by decide
+theorem «2010다70520-1_literal» : literal «2010다70520-1» = undetermined := by decide
 theorem «2010다70520-2_literal» : literal «2010다70520-2» = noInfringe := by decide
 theorem «2012다73493-1_literal» : literal «2012다73493-1» = infringe := by decide
 theorem «2013다8984-1_literal» : literal «2013다8984-1» = noInfringe := by decide
@@ -698,7 +698,7 @@ def expected : List (String × Facts × Verdict) := [
   ("2009도6968-1", «2009도6968-1», infringe),
   ("2009도6256-2", «2009도6256-2», noInfringe),
   ("2010도8467-1", «2010도8467-1», infringe),
-  ("2010도8467-2", «2010도8467-2», noInfringe),
+  ("2010도8467-2", «2010도8467-2», undetermined),
   ("2010도8467-3", «2010도8467-3», infringe),
   ("2010도8467-4", «2010도8467-4», undetermined),
   ("2012도10777-1", «2012도10777-1», infringe),
@@ -751,7 +751,7 @@ def expected : List (String × Facts × Verdict) := [
   ("2010다87474-2", «2010다87474-2», infringe),
   ("2012다104137-1", «2012다104137-1», infringe),
   ("2014다14375-1", «2014다14375-1», noInfringe),
-  ("2001도3115-1", «2001도3115-1», infringe),
+  ("2001도3115-1", «2001도3115-1», undetermined),
   ("2005도70-1", «2005도70-1», infringe),
   ("2007도4848-1", «2007도4848-1», noInfringe),
   ("2006도4334-1", «2006도4334-1», infringe),
@@ -775,7 +775,7 @@ def expected : List (String × Facts × Verdict) := [
   ("2010다57497-3", «2010다57497-3», infringe),
   ("2010다57497-5", «2010다57497-5», noInfringe),
   ("2010다57497-6", «2010다57497-6», noInfringe),
-  ("2010다70520-1", «2010다70520-1», noInfringe),
+  ("2010다70520-1", «2010다70520-1», undetermined),
   ("2010다70520-2", «2010다70520-2», noInfringe),
   ("2012다73493-1", «2012다73493-1», infringe),
   ("2013다8984-1", «2013다8984-1», noInfringe)

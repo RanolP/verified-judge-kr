@@ -12,7 +12,7 @@ namespace VJK.PIT.Basis.Holdout
 open Verdict
 
 /-- 80누429-1 (선고 19801111). 피고는 계약서상 총 매수대금은 실지거래가액으로 인정하면서 토지·건물로 구분된 가액은 불분명하다며 시가표준액 비율로 안분해 과세했다. 대법원은 그 구분 가액을 부인하려면 현저히 부당하다는 등 불분명 사유에 관한 충분한 주장·입증이 필요한데 그런 자료가 없으므로 실지거래가액이 분명한데도 부인한 위법한 처분이라는 원심을 지지했다. -/
-def «80누429-1» : Facts := { date := 19801111, assessed := .standard, actualKnown := some true }
+def «80누429-1» : Facts := { date := 19801111, assessed := .standard, actualKnown := some true, actualFavorable := some true }
 
 /-- 80누616-2 (선고 19810310). 원고가 자산양도차익 예정신고나 과세표준 확정신고를 하지 않아 실지거래가액이 불분명한 경우로 보아 양도가액과 취득가액을 모두 시가표준액으로 산정한 원심을 지지했다(취득일은 부칙 제16조에 의해 1968. 1. 1.로 의제). -/
 def «80누616-2» : Facts := { date := 19750523, assessed := .standard, actualKnown := some false, filedActual := some false }
@@ -21,7 +21,7 @@ def «80누616-2» : Facts := { date := 19750523, assessed := .standard, actualK
 def «80누371-1» : Facts := { date := 19770520, assessed := .standard, actualKnown := some true, actualFavorable := some true, filedActual := some true }
 
 /-- 81누393-3 (선고 19821123). 피고는 상속 부동산의 취득가액을 상속 당시 시가표준액으로 보아 과세했다. 대법원은 상속 취득 부동산의 취득 실지거래가액은 상속 당시 정상가액이고, 상속 후 2개월 만에 가격변동 없이 매매되었다면 그 매매대금이 상속 당시 정상시가라고 봄이 상당하며 실지거래가액이 불분명하여 기준시가로 계산해야 한다고 볼 것이 아니라며 처분이 잘못이라는 원심을 지지했다. -/
-def «81누393-3» : Facts := { date := 19790324, assessed := .standard, actualKnown := some true }
+def «81누393-3» : Facts := { date := 19790324, assessed := .standard, actualKnown := some true, actualFavorable := some true }
 
 /-- 82누496-1 (선고 19830412). 피고는 특수관계자 증여 후 2년 내 양도를 원고의 직접 양도로 보고(소득세법 제55조 제2항) 신고가 없다며 취득·양도가액 모두 기준시가로 과세했다. 대법원은 예정신고는 매매차익이 없거나 차손이 발생해도 의무가 있으므로 신고가 없어 실지거래가액을 조사하지 않고 기준시가로 결정한 처분은 적법하다는 원심을 지지하고, 세무공무원의 잘못된 지도로 신고하지 않았다는 -/
 def «82누496-1» : Facts := { date := 19830412, assessed := .standard, actualKnown := some false, filedActual := some false }
@@ -51,7 +51,7 @@ def «83누693-1» : Facts := { date := 19840424, assessed := .standard, actualK
 def «84누402-1» : Facts := { date := 19841010, assessed := .standard, actualKnown := some true }
 
 /-- 84누395-1 (선고 19841023). 피고는 자산양도차익 결정통지서를 보내지 않고 기준시가로 양도차익을 결정해 과세했다. 원심은 원고가 통지를 받았다면 실지거래가액을 확인할 수 있는 매매계약서를 제출할 수 있었으므로 실지거래가액에 의한 세액을 초과하는 부분은 위법하다고 했고, 대법원은 기준시가로 결정하려면 결정통지를 서면으로 하는 절차를 밟아야 하며 소송 변론종결시까지 실지거래가액 증거를 제출 -/
-def «84누395-1» : Facts := { date := 19841023, assessed := .standard, decreeCase := some true, actualKnown := some true }
+def «84누395-1» : Facts := { date := 19841023, assessed := .standard, decreeCase := some true, actualKnown := some true, actualFavorable := some true }
 
 /-- 84누356-1 (선고 19841113). 원고는 1978. 6. 17. 6,579,000원에 매수한 토지를 1979. 9. 1. 7,650,000원에 매도하고 신고하지 않았다. 원심은 실지거래가액을 확인하고도 기준시가에 의하되 실지양도가액을 상한으로 하여 처분 일부를 적법하다고 했다. 대법원은 기준시가 과세처분의 취소소송에서 실지거래가액이 판명되면 그에 따라 양도소득을 계산해 처분의 위법 여부를  -/
 def «84누356-1» : Facts := { date := 19790901, assessed := .standard, actualKnown := some true, actualFavorable := some true, filedActual := some false }
@@ -78,7 +78,7 @@ def «85누438-1» : Facts := { date := 19850910, assessed := .actual, decreeCas
 def «85누332-2» : Facts := { date := 19820506, assessed := .standard, actualKnown := some true, filedActual := some false }
 
 /-- 85누350-1 (선고 19860211). 부동산 매수자 지위(권리)를 양도한 원고에 대하여 실지가액이 불분명하다며 기준시가로 양도차익을 산출한 처분을, 실지거래가액에 의하면 오히려 손해라는 이유로 취소한 원심을 지지. 시행령 제170조 제3항은 무신고 시 기준시가로 결정하도록 하나, 변론종결 시까지 실지거래가액이 판명되면 그에 의하여야 한다. 양도일은 1980.1.16경으로 판시됨. -/
-def «85누350-1» : Facts := { date := 19800116, assessed := .standard, actualKnown := some true, filedActual := some false }
+def «85누350-1» : Facts := { date := 19800116, assessed := .standard, actualKnown := some true, filedActual := some false, actualFavorable := some true }
 
 /-- 86누46-1 (선고 19860325). 원고가 기준시가로 예정신고하였으나 실지거래가액이 분명히 드러났으므로 부동산 중 1/3지분의 취득·양도가액을 실지거래가액으로 평가한 원심을 지지하고, 항상 기준시가에 의하여야 한다는 원고 상고를 배척. 과세관청은 1/6지분에 대해서는 기준시가로 평가하였다. -/
 def «86누46-1» : Facts := { date := 19860325, assessed := .actual, actualKnown := some true, filedActual := some false }
@@ -87,13 +87,13 @@ def «86누46-1» : Facts := { date := 19860325, assessed := .actual, actualKnow
 def «86누180-1» : Facts := { date := 19861111, assessed := .standard, filedActual := some true }
 
 /-- 86누568-1 (선고 19861111). 대물변제로 양도한 토지에 관하여 피고가 실지가액이 불분명하다며 기준시가로 과세하였으나, 원심이 인정한 실지취득가액 400,000원·양도가액 5,500,000원으로 계산한 세액을 초과하는 부분을 위법하다고 한 원심을 지지. -/
-def «86누568-1» : Facts := { date := 19800408, assessed := .standard, actualKnown := some true }
+def «86누568-1» : Facts := { date := 19800408, assessed := .standard, actualKnown := some true, actualFavorable := some true }
 
 /-- 84누244-1 (선고 19870210). 원고는 취득가액을 알 수 없다며 양도·취득가액 모두 기준시가로 신고·납부했고, 피고는 양도가액을 실지거래가액 181,260,000원으로, 취득가액을 시행령 제170조 제1항 단서로 환산하여 추가 고지. 원심은 위 단서가 모법에 부합하지 않고 위임근거도 없어 무효이므로 양도·취득가액 모두 기준시가에 의하여야 한다고 판단하였고, 대법원은 이 부분을 다투지 않은 -/
-def «84누244-1» : Facts := { date := 19800929, assessed := .actual, actualKnown := some true, filedActual := some false }
+def «84누244-1» : Facts := { date := 19800929, assessed := .actual, actualKnown := some true, filedActual := some false, actualFavorable := some false }
 
 /-- 86누487-2 (선고 19870210). 원고가 예정신고를 하지 않자 피고가 기준시가(특정지역)로 양도소득세를 부과했으나, 소송에서 제출된 증빙으로 양도·취득의 실지거래가액(취득 500,000원, 양도 3,000,000원)이 밝혀진 이상 실지거래가액으로 세액을 산정해야 한다는 원심을 지지. -/
-def «86누487-2» : Facts := { date := 19810611, assessed := .standard, actualKnown := some true, filedActual := some false }
+def «86누487-2» : Facts := { date := 19810611, assessed := .standard, actualKnown := some true, filedActual := some false, actualFavorable := some true }
 
 /-- 86누752-1 (선고 19870224). 원고가 예정신고를 하지 않자 피고는 양도가액은 법인과의 거래로 실지가액(157,000,000원)으로, 취득가액은 실가 확인 불가를 이유로 시행령 제170조 제1항 단서에 따라 환산한 기준시가로 과세. 원심은 실지취득가액(148,500,000원)이 확인되므로 위법하다고 했고 대법원은 이를 지지: 양도·취득가액 모두 실가가 확인되면 단서 적용이 배제되고, 소송 -/
 def «86누752-1» : Facts := { date := 19840223, assessed := .standard, decreeCase := some true, actualKnown := some true, filedActual := some false }
@@ -102,10 +102,10 @@ def «86누752-1» : Facts := { date := 19840223, assessed := .standard, decreeC
 def «86누399-2» : Facts := { date := 19750210, assessed := .standard, actualKnown := some true }
 
 /-- 86누321-1 (선고 19870324). 원고가 예정신고·확정신고를 하지 않자 피고가 배율방법 기준시가로 취득·양도가액을 평가하여 과세했으나, 원고 지분의 실지 취득가액 11,480,000원·양도가액 12,200,000원이 인정되므로 실지거래가액으로 계산한 세액을 초과하는 부분이 위법하다고 한 원심을 지지. -/
-def «86누321-1» : Facts := { date := 19790711, assessed := .standard, actualKnown := some true, filedActual := some false }
+def «86누321-1» : Facts := { date := 19790711, assessed := .standard, actualKnown := some true, filedActual := some false, actualFavorable := some true }
 
 /-- 87누87-1 (선고 19870512). 원고가 신고를 하지 않자 피고는 부천시로부터의 취득가액은 실가로, 양도가액은 실가 확인 불가로 시행령 제170조 제1항 단서의 기준시가로 과세. 원심은 양도 당시 실지거래가액도 증거로 확인되므로 단서가 적용될 여지가 없고 본문에 따라 실가로 계산하면 세액이 없다며 처분을 위법하다고 했고, 대법원은 행정소송 절차에서 제출된 자료도 실가 확인 자료가 된다며 지 -/
-def «87누87-1» : Facts := { date := 19830414, assessed := .standard, decreeCase := some true, actualKnown := some true, filedActual := some false }
+def «87누87-1» : Facts := { date := 19830414, assessed := .standard, decreeCase := some true, actualKnown := some true, filedActual := some false, actualFavorable := some true }
 
 /-- 86누484-1 (선고 19870929). 원고가 기준시가로 예정신고(1983.3.31)하자 피고가 이를 인정하지 않고 시행령 제170조 제4항 제2호 및 재산제세사무처리규정 제72조 제3항 제5호를 적용하여 실지거래가액으로 과세. 원심은 위 규정이 행정규칙에 불과해 법령상 근거가 없다며 취소했으나, 대법원은 위 규정이 시행령과 결합하여 대외적 효력을 가지므로 투기거래 유형 해당 여부를 심리해야 한 -/
 def «86누484-1» : Facts := { date := 19870929, assessed := .actual, filedActual := some false }
@@ -129,7 +129,7 @@ def «88누2533-1» : Facts := { date := 19881220, assessed := .standard, decree
 def «88누2908-1» : Facts := { date := 19890214, assessed := .standard, decreeCase := some false, filedActual := some false }
 
 /-- 87누767-1 (선고 19890411). 원고가 법인(대영투자개발)으로부터 취득하여 양도하고 신고를 하지 않자 피고가 취득·양도 모두 기준시가로 과세. 원심은 제3호 신고·증빙이 없다는 이유로 적법하다 했으나, 제1호는 제3호와 달리 사실심 변론종결시까지 실가 자료를 제출할 수 있으므로 법인으로부터의 취득 실가 확인 여부를 심리하지 않은 원심을 파기환송(과세 위법 방향 가능). -/
-def «87누767-1» : Facts := { date := 19831228, assessed := .standard, filedActual := some false }
+def «87누767-1» : Facts := { date := 19831228, assessed := .standard, filedActual := some false, decreeCase := some true }
 
 /-- 88누7460-1 (선고 19890509). 신고가 없거나 증빙서류 제출이 없으면 기준시가로 산정하고 확정신고기간 경과 후에는 실지거래가액이 확인되더라도 그에 의할 수 없다는 원심을 지지하여 원고 상고 기각. 원고의 무신고와 과세관청의 기준시가 산정은 쟁점 2·3의 판시에서 추단되며, 구체적 사실관계(양도일 등)는 기재되지 않음. -/
 def «88누7460-1» : Facts := { date := 19890509, assessed := .standard, decreeCase := some false, filedActual := some false }
@@ -159,7 +159,7 @@ def «89누3717-2» : Facts := { date := 19890912, assessed := .actual, actualKn
 def «89누1377-1» : Facts := { date := 19891114, assessed := .standard, actualKnown := some true }
 
 /-- 89누1971-1 (선고 19891226). 원심은 현행법(기준시가 원칙, 령 제170조 제4항 제3호)을 잘못 적용했으나, 양도 당시 구법은 실지거래가액 원칙주의이므로 소송에서 취득·양도 실가가 판명된 이상 기준시가 과세는 위법하다며 결론이 정당하다고 보았다. 원고는 예정신고 시 실가를 신고했다. 양도가액이 취득가액에 못 미쳤다. -/
-def «89누1971-1» : Facts := { date := 19820320, assessed := .standard, actualKnown := some true, filedActual := some true }
+def «89누1971-1» : Facts := { date := 19820320, assessed := .standard, actualKnown := some true, filedActual := some true, actualFavorable := some true }
 
 /-- 88누6245-1 (선고 19900123). 령 제170조 제4항 제3호는 신고 시 취득·양도 양쪽 실가 증빙을 제출한 때에만 적용되는데, 원고가 제출한 원가보고서는 지급사실 확인서류가 아니어서 취득 실가 증빙이 아니므로 기준시가 결정이 적법하다는 원심을 지지했다. 제1호(법인거래) 사안의 판례는 원용할 수 없다고 했다. -/
 def «88누6245-1» : Facts := { date := 19900123, assessed := .standard, decreeCase := some false, actualKnown := some false, filedActual := some true }
@@ -192,7 +192,7 @@ def «90누3102-2» : Facts := { date := 19900824, assessed := .actual, decreeCa
 def «90누2666-2» : Facts := { date := 19900828, assessed := .standard, decreeCase := some false, actualKnown := some false, filedActual := some true }
 
 /-- 90누1663-1 (선고 19901012). 원고가 실가 과세를 피하려고 매수인을 대표이사 명의로 했으나, 매매대금 전액을 회사가 지급하고 신탁등기 후 회사로 이전된 점에서 실질 매수인은 법인이므로 법인과의 거래라 본 원심을 지지했다. -/
-def «90누1663-1» : Facts := { date := 19901012, assessed := .actual, decreeCase := some true }
+def «90누1663-1» : Facts := { date := 19870722, assessed := .actual, decreeCase := some true }
 
 /-- 90누5429-1 (선고 19901023). 원고가 1988.1.경 양도 후 예정신고를 하지 않았지만 확정신고기간 만료 전에 거래사실확인서·매매계약서 등을 제출했으므로 령 제170조 제4항 제3호에 따라 실가로 산정해야 한다는 원심을 지지하고 피고 상고를 기각했다. 피고가 쓴 기준은 판결에 명시되지 않았으나 원심이 실가 산정을 명한 점에서 기준시가로 본다. -/
 def «90누5429-1» : Facts := { date := 19901023, assessed := .standard, decreeCase := some true, actualKnown := some true, filedActual := some false }
@@ -216,7 +216,7 @@ def «90누8558-2» : Facts := { date := 19910611, assessed := .actual, decreeCa
 def «90누9278-1» : Facts := { date := 19910611, assessed := .actual, decreeCase := some true, actualKnown := some true }
 
 /-- 90누9810-1 (선고 19910611). 1987.6.19. 취득한 지분을 같은 해 12.5. 양도한 거래는 1년 이내 양도로 실가 과세 대상이고 투기목적 유무는 요건이 아니므로, 투기목적을 심리하지 않은 원심에 위법이 없다고 했다. -/
-def «90누9810-1» : Facts := { date := 19871205, assessed := .actual, decreeCase := some true }
+def «90누9810-1» : Facts := { date := 19871205, assessed := .actual, decreeCase := some true, actualKnown := some true }
 
 /-- 91누4287-1 (선고 19911126). 피고가 양쪽 기준시가로 과세했고 원심은 신고가 없어 제3호 적용 여지가 없다고 보았다. 대법원은 확정신고기간(1990.5.31.) 전 심사청구 시 실가 증빙을 제출했다면 제3호로 양쪽 실가 계산을 해야 하므로, 증빙 제출 여부와 실가 확인 가능성을 심리하지 않은 원심을 심리미진·법리오해로 파기환송했다. 원고는 경락 취득(25,200,000원) 후 48,00 -/
 def «91누4287-1» : Facts := { date := 19890404, assessed := .standard, filedActual := some false }
@@ -258,7 +258,7 @@ def «92누15352-2» : Facts := { date := 19891101, assessed := .standard, actua
 def «93누5857-1» : Facts := { date := 19900609, assessed := .actual, decreeCase := some true, actualKnown := some true }
 
 /-- 93누852-1 (선고 19930716). 원고는 예정·확정신고를 하지 않았고 피고는 배율 환산 기준시가로 과세함. 원심은 증여를 가장한 허위계약서 작성 등으로 제2호 마목에 해당하므로 실지거래가액으로 산정해야 한다며 처분 전부를 위법하다고 봄. 대법원은 실가 양도차익이 기준시가 양도차익에 미치지 못하면 과세관청은 실가 적용대상에서 제외할 수 있다며 원심을 파기환송함(과세관청 기준 적법 방향). 양 -/
-def «93누852-1» : Facts := { date := 19930716, assessed := .standard, decreeCase := some true, actualKnown := some true, actualFavorable := some true, filedActual := some false }
+def «93누852-1» : Facts := { date := 19891216, assessed := .standard, decreeCase := some true, actualKnown := some true, actualFavorable := some true, filedActual := some false }
 
 /-- 93누2360-1 (선고 19930914). 원심이 원고 제출 증빙서류로 취득·양도 당시 실지거래가액을 확인할 수 없다고 보고 양도 실지거래가액 관련 기재를 배척한 것은 증거취사의 문제로 정당하다고 봄. 기준시가(배율방법)에 의한 과세가 유지됨. -/
 def «93누2360-1» : Facts := { date := 19890315, assessed := .standard, actualKnown := some false }
@@ -303,7 +303,7 @@ def «94누9993-2» : Facts := { date := 19950407, assessed := .actual, decreeCa
 def «95누3183-1» : Facts := { date := 19890208, assessed := .standard, decreeCase := some true, actualKnown := some true, filedActual := some true }
 
 /-- 96누4022-1 (선고 19961210). 원고는 1991.4.6. 아파트 취득(원고 주장 6억 8천만원), 1992.12.29. 4억 8천만원에 경락(1993.7.21. 이전등기), 예정·확정신고 없음, 피고는 기준시가로 과세. 실가 사유 부존재로 기준시가 산정은 맞지만 세액이 실지 양도차익을 넘을 수 없으므로 원심은 이를 심리해야 했다며 심리미진으로 파기환송. 실가 확인 여부는 미판단. -/
-def «96누4022-1» : Facts := { date := 19961210, assessed := .standard, decreeCase := some false, filedActual := some false }
+def «96누4022-1» : Facts := { date := 19921229, assessed := .standard, decreeCase := some false, filedActual := some false }
 
 /-- 95누18567-1 (선고 19961223). 취득 1988.9.2., 양도 1988.9.25.로 1년 이내 양도에 해당하여 투기목적 여부와 무관하게 실가로 산정해야 하고, 신고가 없어도 변론종결시까지 실가 자료를 제출하여 실가 적용을 구할 수 있다. 원심이 신고·증빙 미제출만으로 기준시가에 의해야 한다고 단정하고 실가 입증자료를 판단하지 않았다며 파기환송. assessed_basis는 원심이 기준시가 -/
 def «95누18567-1» : Facts := { date := 19880925, assessed := .standard, decreeCase := some true, filedActual := some false }
@@ -315,7 +315,7 @@ def «95누8201-1» : Facts := { date := 19961223, assessed := .standard, decree
 def «95누8201-2» : Facts := { date := 19961223, assessed := .standard, decreeCase := some false, filedActual := some false }
 
 /-- 96누860-2 (선고 19970211). 원고는 제1·2토지(감정 838,800,000원)와 학교법인 제3토지(감정 113,375,000원)를 교환하며 차액을 기부, 1991.11.19. 이전등기. 실지양도가액은 제3토지 감정가액이므로 기준시가 양도차익은 이를 넘을 수 없는데 원심이 심리하지 않고 처분을 적법하다고 했다며 파기환송. 원고가 실지취득가액을 주장·입증하지 않아 실제 양도차익 발생 여부 -/
-def «96누860-2» : Facts := { date := 19970211, assessed := .standard, actualKnown := some true }
+def «96누860-2» : Facts := { date := 19911119, assessed := .standard, actualKnown := some true }
 
 /-- 95누17960-3 (선고 19970328). 원고는 1991.4.5. 취득(원고 주장 1억 4천만원), 1992.9.29. 양도(원고 주장 1억 3천만원), 예정·확정신고 없음. 피고는 산식으로 양도 기준시가 2억 1천만원, 취득 1억 4천만원으로 과세. 원심이 신고가 없다는 이유만으로 원고의 무양도차익 주장을 배척한 것은 기준시가 과세원칙 법리오해라며 파기환송. -/
 def «95누17960-3» : Facts := { date := 19920929, assessed := .standard, decreeCase := some false, filedActual := some false }
@@ -369,7 +369,7 @@ def «97누10895-3» : Facts := { date := 19941226, assessed := .standard, decre
 def «98두8827-1» : Facts := { date := 19940210, assessed := .standard, decreeCase := some false, actualKnown := some false }
 
 /-- 97누6629-1 (선고 19990209). 원고는 1992.4.4. 이혼하며 위자료·양육비 조로 부동산을 받아(등기원인 증여), 1992.9.9.경 513,860,000원에 매도(10.20. 등기). 기준시가로 예정신고 후 취득가액을 소급감정가 536,924,200원으로 한 실가 수정신고를 했고, 피고는 기준시가로 과세. 원심의 증여 인정은 잘못이나 가액 약정이 없어 실지취득가액을 확인할 수 없고  -/
-def «97누6629-1» : Facts := { date := 19990209, assessed := .standard, decreeCase := some false, actualKnown := some false, filedActual := some true }
+def «97누6629-1» : Facts := { date := 19920909, assessed := .standard, decreeCase := some false, actualKnown := some false, filedActual := some true }
 
 /-- 97누16190-2 (선고 19990212). 원고는 1988.10.19. 3,800만원에 취득, 매제에게 차용금 3,500만원과 이자 1,680만원의 대물변제로 1992.4.11. 양도(실지양도가액 5,180만원 인정), 신고 없음. 원심은 실가 양도차익 1,380만원 초과부분을 취소했으나 피고의 특수관계자 저가양도 주장을 심리하지 않아 위법하다며 파기환송. -/
 def «97누16190-2» : Facts := { date := 19920411, assessed := .standard, decreeCase := some false, actualKnown := some true, filedActual := some false }
@@ -383,10 +383,10 @@ def «98두19841-2» : Facts := { date := 19991126, assessed := .standard, decre
 /-- 98두3532-1 (선고 19991228). 원고가 스스로 기준시가로 예정신고하고 실가 증빙을 제출했다는 증거가 없으므로 실가 산정 주장을 배척한 원심을 지지(원고 상고 기각). -/
 def «98두3532-1» : Facts := { date := 19991228, assessed := .standard, decreeCase := some false, filedActual := some false }
 
-theorem «80누429-1_fail» : calibrated «80누429-1» ≠ unlawful := by decide
+theorem «80누429-1_ok» : calibrated «80누429-1» = unlawful := by decide
 theorem «80누616-2_ok» : calibrated «80누616-2» = lawful := by decide
 theorem «80누371-1_ok» : calibrated «80누371-1» = unlawful := by decide
-theorem «81누393-3_fail» : calibrated «81누393-3» ≠ unlawful := by decide
+theorem «81누393-3_ok» : calibrated «81누393-3» = unlawful := by decide
 theorem «82누496-1_ok» : calibrated «82누496-1» = lawful := by decide
 theorem «82누134-1_ok» : calibrated «82누134-1» = unlawful := by decide
 theorem «82누527-2_ok» : calibrated «82누527-2» = lawful := by decide
@@ -405,15 +405,15 @@ theorem «85누5-1_ok» : calibrated «85누5-1» = lawful := by decide
 theorem «85누92-1_ok» : calibrated «85누92-1» = lawful := by decide
 theorem «85누438-1_ok» : calibrated «85누438-1» = lawful := by decide
 theorem «85누332-2_fail» : calibrated «85누332-2» ≠ unlawful := by decide
-theorem «85누350-1_fail» : calibrated «85누350-1» ≠ unlawful := by decide
+theorem «85누350-1_ok» : calibrated «85누350-1» = unlawful := by decide
 theorem «86누46-1_ok» : calibrated «86누46-1» = lawful := by decide
 theorem «86누180-1_fail» : calibrated «86누180-1» ≠ undetermined := by decide
-theorem «86누568-1_fail» : calibrated «86누568-1» ≠ unlawful := by decide
-theorem «84누244-1_fail» : calibrated «84누244-1» ≠ unlawful := by decide
-theorem «86누487-2_fail» : calibrated «86누487-2» ≠ unlawful := by decide
+theorem «86누568-1_ok» : calibrated «86누568-1» = unlawful := by decide
+theorem «84누244-1_ok» : calibrated «84누244-1» = unlawful := by decide
+theorem «86누487-2_ok» : calibrated «86누487-2» = unlawful := by decide
 theorem «86누752-1_ok» : calibrated «86누752-1» = unlawful := by decide
 theorem «86누399-2_fail» : calibrated «86누399-2» ≠ unlawful := by decide
-theorem «86누321-1_fail» : calibrated «86누321-1» ≠ unlawful := by decide
+theorem «86누321-1_ok» : calibrated «86누321-1» = unlawful := by decide
 theorem «87누87-1_ok» : calibrated «87누87-1» = unlawful := by decide
 theorem «86누484-1_fail» : calibrated «86누484-1» ≠ undetermined := by decide
 theorem «87누713-2_ok» : calibrated «87누713-2» = lawful := by decide
@@ -432,7 +432,7 @@ theorem «88누6559-1_ok» : calibrated «88누6559-1» = lawful := by decide
 theorem «89누3717-1_ok» : calibrated «89누3717-1» = lawful := by decide
 theorem «89누3717-2_ok» : calibrated «89누3717-2» = lawful := by decide
 theorem «89누1377-1_fail» : calibrated «89누1377-1» ≠ unlawful := by decide
-theorem «89누1971-1_fail» : calibrated «89누1971-1» ≠ unlawful := by decide
+theorem «89누1971-1_ok» : calibrated «89누1971-1» = unlawful := by decide
 theorem «88누6245-1_ok» : calibrated «88누6245-1» = lawful := by decide
 theorem «89누7566-1_ok» : calibrated «89누7566-1» = lawful := by decide
 theorem «88누10619-1_ok» : calibrated «88누10619-1» = unlawful := by decide

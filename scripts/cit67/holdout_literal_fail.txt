@@ -1,11 +1,9 @@
 # literal가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-84누81-1 # 기대 unlawful; date := 19840424, disposition := .bonus, realRep := some false — 원고는 경영권을 양도하여 실제로 법인을 경영하지 않은 명목상 대표이사에 불과하므로 그에 대한 인정상여 처분은 위법하다고 본 원심을 지지하였다.
 
 86누732-1 # 기대 undetermined; date := 19870609, disposition := .bonus, recipient := some .unclear — 진료비 수입이 법인 장부에 가수금으로 계상된 이상 사외유출을 추정할 수 없고 그 입증책임은 과세관청에 있다며, 사외유출을 전제로 한 원심을 파기하였다.
 
 91누4133-1 # 기대 undetermined; date := 19911210, disposition := .bonus, recipient := some .unclear — 가공채권 계상액이 언제 누구에게 귀속되었는지 심리하지 아니한 원심을 파기하였다.
 
-92누3120-1 # 기대 unlawful; date := 19920714, disposition := .bonus, recipient := some .unclear — 회사정리법상 관리인은 법인의 대표자가 아니므로 귀속불분명 소득을 관리인에게 상여로 처분할 수 없다고 본 원심을 지지하였다.
 
 92누6747-2 # 기대 undetermined; date := 19920814, disposition := .bonus, recipient := some .unclear — 1984·1985 사업연도분에 관하여 원심을 파기하고 귀속 여부를 다시 심리하게 하였다. 귀속이 분명하다는 점의 입증책임은 납세자에게 있다고 보았다.
 

@@ -42,7 +42,7 @@ def «2005도4462-2» : Facts := { date := 20051028, kind := .severance, employe
 def «2005도9230-1» : Facts := { date := 20060209, kind := .wage, employer := some true, retired := some true, unpaid := some true, unavoidable := some false }
 
 /-- 2005도8364-2 (선고 20060511). 공소외 1이 2000. 3. 5. 공소외 3의 업체로 옮긴 뒤에는 피고인을 사업주·사업경영담당자 등 사용자로 볼 수 없어, 피고인 사업장에서의 퇴직일은 2000. 3. 4.경이다. 죄는 그로부터 14일 경과한 2000. 3. 18.경 성립했고 공소는 3년이 지난 2003. 11. 26. 제기되어 공소시효가 완성되었다. 2002. 7. 11.까지 사용자 지위 -/
-def «2005도8364-2» : Facts := { date := 20000304, kind := .wage, employee := some true, employer := some false, retired := some true, unpaid := some true }
+def «2005도8364-2» : Facts := { date := 20020711, kind := .wage, employee := some true, employer := some false, retired := some true, unpaid := some true }
 
 /-- 2006도300-1 (선고 20061207). 농협 직원들이 고소인들의 근무 여부, 보수, 업무내용을 정하고 출퇴근·휴가를 관리했으며, 고소인들은 농협 전체 상품의 진열·재고조사 등을 수행했다. 명시적 근로계약이 없어도 실질적으로 농협에 고용된 근로자이고 농협 대표자인 피고인이 근로기준법 제32조, 제36조의 의무를 지는 사용자라고 본 원심을 지지했다. 납품업체가 준 돈은 임금이 아니라 비용 부담이라고 -/
 def «2006도300-1» : Facts := { date := 20061207, kind := .severance, employee := some true, employer := some true }

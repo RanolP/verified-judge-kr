@@ -57,7 +57,7 @@ def «2011두16971-2» : Facts := { claim := .subsequent .prospectiveOnly none }
 def «2013두18810-1» : Facts := { claim := .subsequent .incomeUnrealized none }
 
 /-- 2012두12822-1 (선고 20140626). 법정신고기한부터 3년 전 증액경정 → 당초 처분 세액도 다툴 수 있음. 날짜 일부만 기재, 기간 내 다툼 없음. -/
-def «2012두12822-1» : Facts := { claim := .ordinary none none }
+def «2012두12822-1» : Facts := { claim := .ordinary none none, claimDate := some 20090408 }
 
 /-- 2012두28254-1 (선고 20141127). 다른 회사 판결에서 다른 판단: 법령 해석 변경에 불과. -/
 def «2012두28254-1» : Facts := { claim := .subsequent .interpretationChange none }

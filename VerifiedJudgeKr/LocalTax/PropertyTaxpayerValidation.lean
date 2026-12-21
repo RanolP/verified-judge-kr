@@ -21,10 +21,10 @@ def «2014두2980-2» : Facts := { date := 20161229, role := some .other, regist
 def «2016두56790-1» : Facts := { date := 20170309, role := some .other, actualOwner := some true }
 
 /-- 2016두50846-1 (선고 20191031). 토지는 하나다올신탁 명의로 신탁등기되어 있었고, 원심은 원고(미인가 지역주택조합)를 제107조 제2항 제5호의 실질적 위탁자로서 납세의무자로 보아 원고 단위로 합산한 처분을 적법하다고 하였다. 대법원은 과세기준일 현재 원고 앞으로 소유권이전등기가 된 적이 없으므로 원고와 조합원들 사이에서 신탁재산으로 편입되지 않았다며, 이유설시는 부적절하나 결론을 수긍하였 -/
-def «2016두50846-1» : Facts := { date := 20130601, role := some .truster, registeredOwner := some false, trust := some false }
+def «2016두50846-1» : Facts := { date := 20130601, role := some .truster, registeredOwner := some false, trust := some true }
 
 /-- 2017두32142-1 (선고 20191031). 종합부동산세 사건이나 합산 단위가 재산세 납세의무자이다. 원심은 원고를 제107조 제2항 제5호의 실질적 위탁자인 납세의무자로 보아 원고 단위 하나의 과세표준으로 산정한 처분이 적법하다고 하였다. 대법원은 과세기준일 현재 원고 앞으로 소유권이전등기가 없어 원고·조합원 사이 신탁재산으로 편입되지 않았다며 원심 결론을 수긍하였다(이유설시 부적절 지적). 201 -/
-def «2017두32142-1» : Facts := { date := 20130601, role := some .truster, registeredOwner := some false, trust := some false }
+def «2017두32142-1» : Facts := { date := 20130601, role := some .truster, registeredOwner := some false, trust := some true }
 
 /-- 2023두30529-1 (선고 20230427). 대법원은 2016두56790을 인용하여 종전 토지 소유자가 과세기준일 당시 환지예정지를 사실상 소유하는 자로서 재산세 납세의무를 진다고 밝혔다. 이는 다툼의 전제로 설시된 것이고, 실제 쟁점은 과세대상 구분(쟁점 2)이다. -/
 def «2023두30529-1» : Facts := { date := 20230427, role := some .other, actualOwner := some true }
@@ -41,8 +41,8 @@ def «2022두67630-2» : Facts := { date := 20210601, role := some .registeredOw
 theorem «2014두2980-1_ok» : calibrated «2014두2980-1» = notLiable := by decide
 theorem «2014두2980-2_ok» : calibrated «2014두2980-2» = notLiable := by decide
 theorem «2016두56790-1_ok» : calibrated «2016두56790-1» = liable := by decide
-theorem «2016두50846-1_fail» : calibrated «2016두50846-1» ≠ liable := by decide
-theorem «2017두32142-1_fail» : calibrated «2017두32142-1» ≠ liable := by decide
+theorem «2016두50846-1_ok» : calibrated «2016두50846-1» = liable := by decide
+theorem «2017두32142-1_ok» : calibrated «2017두32142-1» = liable := by decide
 theorem «2023두30529-1_ok» : calibrated «2023두30529-1» = liable := by decide
 theorem «2023두37315-1_ok» : calibrated «2023두37315-1» = liable := by decide
 theorem «2022두67630-1_ok» : calibrated «2022두67630-1» = liable := by decide
@@ -53,8 +53,8 @@ theorem «2022두67630-2_ok» : calibrated «2022두67630-2» = liable := by dec
 theorem «2014두2980-1_literal» : literal «2014두2980-1» = notLiable := by decide
 theorem «2014두2980-2_literal» : literal «2014두2980-2» = notLiable := by decide
 theorem «2016두56790-1_literal» : literal «2016두56790-1» = liable := by decide
-theorem «2016두50846-1_literal_fails» : literal «2016두50846-1» ≠ liable := by decide
-theorem «2017두32142-1_literal_fails» : literal «2017두32142-1» ≠ liable := by decide
+theorem «2016두50846-1_literal» : literal «2016두50846-1» = liable := by decide
+theorem «2017두32142-1_literal» : literal «2017두32142-1» = liable := by decide
 theorem «2023두30529-1_literal» : literal «2023두30529-1» = liable := by decide
 theorem «2023두37315-1_literal» : literal «2023두37315-1» = liable := by decide
 theorem «2022두67630-1_literal» : literal «2022두67630-1» = liable := by decide

@@ -24,7 +24,7 @@ def «2001두6906-1» : Facts := { date := 20030211, direction := some .lowPurch
 def «2001두6906-2» : Facts := { date := 20030211, direction := some .lowPurchase, related := some true, justifiable := some false }
 
 /-- 2003두4447-1 (선고 20041126). 거래 실례가 있는 비상장주식은 그 거래가격을 시가로 보아야 하고 보충적 평가방법에 의할 수 없다. 1995. 3. 20. 비특수관계인 간 주당 7,500원 거래 등에 비추어 양도 당시 시가는 적어도 9,000원의 100/130(약 6,923원) 이상이므로 '현저히 높은 가액'이 아니다. 원심이 10개월 전 특수관계자 간 거래가(7,000원)를 시가로 본 것 -/
-def «2003두4447-1» : Facts := { date := 19941206, direction := some .highSale, price := some 9000, excluded := some false }
+def «2003두4447-1» : Facts := { date := 19941206, direction := some .highSale, price := some 9000, excluded := some false, marketValue := some 7500 }
 
 /-- 2004두9494-3 (선고 20051028). 이복형제남매 사이 교환계약으로 원고들이 비상장주식 32.4%와 민·형사 소송 취하를 넘기고 토지를 받은 사안이다. 대가에 금전 환산이 어려운 경영권·소송취하가 포함되어 경위 등 제반 사정을 참작해야 하고, 쌍방 급부가 현저히 균형을 잃었다고 할 수 없어 현저히 저렴한 가액의 양도가 아니라는 원심을 지지하고 피고 상고를 기각했다. 시가·대가 금액은 판결문에  -/
 def «2004두9494-3» : Facts := { date := 19920930, direction := some .lowPurchase, related := some true, excluded := some false }
@@ -60,7 +60,7 @@ theorem «99두967-2_ok» : calibrated «99두967-2» = taxable := by decide
 theorem «2000두4408-2_ok» : calibrated «2000두4408-2» = taxable := by decide
 theorem «2001두6906-1_ok» : calibrated «2001두6906-1» = taxable := by decide
 theorem «2001두6906-2_ok» : calibrated «2001두6906-2» = taxable := by decide
-theorem «2003두4447-1_fail» : calibrated «2003두4447-1» ≠ notTaxable := by decide
+theorem «2003두4447-1_ok» : calibrated «2003두4447-1» = notTaxable := by decide
 theorem «2004두9494-3_fail» : calibrated «2004두9494-3» ≠ notTaxable := by decide
 theorem «2009두1617-1_fail» : calibrated «2009두1617-1» ≠ notTaxable := by decide
 theorem «2009두1617-2_fail» : calibrated «2009두1617-2» ≠ undetermined := by decide
@@ -78,7 +78,7 @@ theorem «99두967-2_literal» : literal «99두967-2» = taxable := by decide
 theorem «2000두4408-2_literal» : literal «2000두4408-2» = taxable := by decide
 theorem «2001두6906-1_literal» : literal «2001두6906-1» = taxable := by decide
 theorem «2001두6906-2_literal» : literal «2001두6906-2» = taxable := by decide
-theorem «2003두4447-1_literal_fails» : literal «2003두4447-1» ≠ notTaxable := by decide
+theorem «2003두4447-1_literal» : literal «2003두4447-1» = notTaxable := by decide
 theorem «2004두9494-3_literal_fails» : literal «2004두9494-3» ≠ notTaxable := by decide
 theorem «2009두1617-1_literal_fails» : literal «2009두1617-1» ≠ notTaxable := by decide
 theorem «2009두1617-2_literal_fails» : literal «2009두1617-2» ≠ undetermined := by decide

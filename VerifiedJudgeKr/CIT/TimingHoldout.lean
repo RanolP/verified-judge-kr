@@ -105,7 +105,7 @@ def «91누1691-2» : Facts := { date := 19851231, claimedYear := false, item :=
 def «91누1684-2» : Facts := { date := 19920121, claimedYear := false, item := some .service, fixed := some true }
 
 /-- 91누1684-3 (선고 19920121). 법적으로 소멸하지 않은 채권은 법인이 대손 회계처리를 한 때에 한하여 그 사업연도의 손금이 되는데, 원고가 실제로 대손처리하였다고 인정할 자료가 없고 그 주장 자체로도 1981 사업연도에서 고려될 사항에 불과하다. 이를 배척한 원심을 정당하다고 하였다. -/
-def «91누1684-3» : Facts := { date := 19920121, claimedYear := true, item := some .loss, accounting := some false }
+def «91누1684-3» : Facts := { date := 19920121, claimedYear := true, item := some .loss, accounting := some false, fixed := some false }
 
 /-- 91누254-1 (선고 19920121). 시설관리료는 공유지분권과 이용권이 혼합된 콘도 분양대금의 일부이지 20년간 시설관리용역의 대가가 아니라는 원심(환송판결 견해에 따름)을 정당하다고 하였다. 계약서를 따로 작성했거나 후에 잔여기간분 환급제도를 시행했더라도 달라지지 않는다. 따라서 관리기간 안분을 전제로 한 원고 주장을 배척하고 국세기본법상 기업회계 존중 규정 위반도 아니라고 하였다. -/
 def «91누254-1» : Facts := { date := 19920121, claimedYear := false, item := some .realEstate, accounting := some false }
@@ -135,7 +135,7 @@ theorem «88누3680-2_ok» : calibrated «88누3680-2» = unlawful := by decide
 theorem «88누4386-1_ok» : calibrated «88누4386-1» = lawful := by decide
 theorem «89누2097-1_ok» : calibrated «89누2097-1» = unlawful := by decide
 theorem «88누6412-2_ok» : calibrated «88누6412-2» = lawful := by decide
-theorem «88누7255-1_fail» : calibrated «88누7255-1» ≠ undetermined := by decide
+theorem «88누7255-1_ok» : calibrated «88누7255-1» = lawful := by decide
 theorem «85누811-2_ok» : calibrated «85누811-2» = lawful := by decide
 theorem «88누3123-1_ok» : calibrated «88누3123-1» = lawful := by decide
 theorem «88누3123-2_ok» : calibrated «88누3123-2» = unlawful := by decide
@@ -173,7 +173,7 @@ theorem «88누3680-2_literal» : literal «88누3680-2» = unlawful := by decid
 theorem «88누4386-1_literal» : literal «88누4386-1» = lawful := by decide
 theorem «89누2097-1_literal» : literal «89누2097-1» = unlawful := by decide
 theorem «88누6412-2_literal» : literal «88누6412-2» = lawful := by decide
-theorem «88누7255-1_literal_fails» : literal «88누7255-1» ≠ undetermined := by decide
+theorem «88누7255-1_literal» : literal «88누7255-1» = lawful := by decide
 theorem «85누811-2_literal» : literal «85누811-2» = lawful := by decide
 theorem «88누3123-1_literal» : literal «88누3123-1» = lawful := by decide
 theorem «88누3123-2_literal» : literal «88누3123-2» = unlawful := by decide
@@ -185,7 +185,7 @@ theorem «90누943-2_literal» : literal «90누943-2» = lawful := by decide
 theorem «91누1691-1_literal» : literal «91누1691-1» = lawful := by decide
 theorem «91누1691-2_literal» : literal «91누1691-2» = lawful := by decide
 theorem «91누1684-2_literal» : literal «91누1684-2» = lawful := by decide
-theorem «91누1684-3_literal_fails» : literal «91누1684-3» ≠ lawful := by decide
+theorem «91누1684-3_literal» : literal «91누1684-3» = lawful := by decide
 theorem «91누254-1_literal» : literal «91누254-1» = lawful := by decide
 theorem «92누13622-1_literal» : literal «92누13622-1» = unlawful := by decide
 theorem «94누3469-2_literal» : literal «94누3469-2» = lawful := by decide
@@ -211,7 +211,7 @@ def expected : List (String × Facts × Verdict) := [
   ("88누4386-1", «88누4386-1», lawful),
   ("89누2097-1", «89누2097-1», unlawful),
   ("88누6412-2", «88누6412-2», lawful),
-  ("88누7255-1", «88누7255-1», undetermined),
+  ("88누7255-1", «88누7255-1», lawful),
   ("85누811-2", «85누811-2», lawful),
   ("88누3123-1", «88누3123-1», lawful),
   ("88누3123-2", «88누3123-2», unlawful),

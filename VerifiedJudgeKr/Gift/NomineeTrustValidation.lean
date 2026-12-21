@@ -36,7 +36,7 @@ def «2014두42117-1» : Facts := { sameTrustRelation := true }
 def «2012두13207-1» : Facts := { avoidance := some true }
 
 /-- 2012두13207-2 (선고 20170407). 증여의제 규정으로 명의신탁재산의 귀속이 달라지지 않으므로 소외인 명의 주식이 증여의제 대상이 되었더라도 소외인에게 귀속되지 않고, 원고 2가 그 매각대금으로 이 사건 주식을 취득해 원고 1 명의로 명의개서한 것은 증여의제 과세 대상이라는 원심을 지지하였다. 2011두10232 판결은 동일인 명의로 다시 명의개서한 경우로서 사안이 다르다고 구별하였다. -/
-def «2012두13207-2» : Facts := { avoidance := some true, sameTrustRelation := true }
+def «2012두13207-2» : Facts := { avoidance := some true }
 
 /-- 2012두5848-1 (선고 20170413). 원고는 소외 1로부터 취득자금을 차용하여 주식을 매수했을 뿐이라고 주장했으나, 이는 사실심 전권인 증거 취사선택·사실인정을 다투는 것에 불과하여 적법한 상고이유가 아니라고 보았다. -/
 def «2012두5848-1» : Facts := { property := .stock }
@@ -87,7 +87,7 @@ def «2016두50792-2» : Facts := { property := .stock }
 def «2016두50792-3» : Facts := { avoidance := some true }
 
 /-- 2016두50792-5 (선고 20190613). 원고가 소외 13 외 4인에게 코리막스 주식을 명의신탁했음을 사유로 부과된 증여세는 실질적으로 소외 1의 명의신탁에 대한 증여세이므로, 소외 1이 2003년경 원고에게 명의신탁했음을 이유로 한 2003년 증여분 부과처분은 이중과세가 아니라는 원심을 지지하였다. -/
-def «2016두50792-5» : Facts := { date := some 20031231, sameTrustRelation := true }
+def «2016두50792-5» : Facts := { date := some 20031231, avoidance := some true }
 
 /-- 2018두47974-1 (선고 20190613). 비앤테크는 2003. 10. 10. 설립 시 30,000주, 2004. 3. 31.·2004. 12. 29.·2005. 12. 30. 유상증자 시 주식을 발행했고 원고 1은 그때마다 명의신탁 약정을 체결해 '그즈음' 명의개서되었다(명의개서일 복수·불명확하여 registration_date는 null). 조세회피목적이 없었다고 볼 수 없다는 원심을 지지하였다 -/
 def «2018두47974-1» : Facts := { avoidance := some true }
@@ -108,7 +108,7 @@ def «2014두2331-1» : Facts := { property := .stock }
 def «2014두2331-2» : Facts := { avoidance := some true }
 
 /-- 2014두2331-4 (선고 20200429). 3차 주식 30,800주는 2001. 12. 31., 4차 주식 10,837주는 2004. 12. 31. 명의개서되었다(복수라 registration_date는 null). 이들은 1차 주식을 매도하기 전에 다른 증권계좌(우리투자증권)로 매수한 별개의 새로운 명의신탁 주식이므로 과세대상이 될 수 있다며, 원심 이유 설시에 미흡한 점이 있으나 적법하다는 결론 -/
-def «2014두2331-4» : Facts := { avoidance := some true, sameTrustRelation := true }
+def «2014두2331-4» : Facts := { avoidance := some true }
 
 /-- 2014두2331-5 (선고 20200429). 1차 주식(25,000주, 2000. 12. 31. 명의개서)은 2005. 5. 26. 전부 매도되었고 매도대금은 2005. 6. 2. 원고 1 명의 다른 계좌로 송금되어 예수금이 0원이 된 뒤, 2005. 9. 9. 125,000,000원이 입금되어 주식을 매수했다. 소외인이 1차 주식 매도대금을 그대로 보관했다가 2차 주식 매수에 사용했는지 심리하지 않 -/
 def «2014두2331-5» : Facts := { date := some 20051231, sameTrustRelation := true }
@@ -154,7 +154,7 @@ theorem «2011두10232-3_ok» : calibrated «2011두10232-3» = deemed := by dec
 theorem «2011두10232-4_ok» : calibrated «2011두10232-4» = notDeemed := by decide
 theorem «2014두42117-1_ok» : calibrated «2014두42117-1» = notDeemed := by decide
 theorem «2012두13207-1_ok» : calibrated «2012두13207-1» = deemed := by decide
-theorem «2012두13207-2_fail» : calibrated «2012두13207-2» ≠ deemed := by decide
+theorem «2012두13207-2_ok» : calibrated «2012두13207-2» = deemed := by decide
 theorem «2012두5848-1_ok» : calibrated «2012두5848-1» = deemed := by decide
 theorem «2012두5848-2_ok» : calibrated «2012두5848-2» = deemed := by decide
 theorem «2012두5848-3_ok» : calibrated «2012두5848-3» = notDeemed := by decide
@@ -171,14 +171,14 @@ theorem «2013두13655-2_ok» : calibrated «2013두13655-2» = notDeemed := by 
 theorem «2016두30644-1_ok» : calibrated «2016두30644-1» = notDeemed := by decide
 theorem «2016두50792-2_ok» : calibrated «2016두50792-2» = deemed := by decide
 theorem «2016두50792-3_ok» : calibrated «2016두50792-3» = deemed := by decide
-theorem «2016두50792-5_fail» : calibrated «2016두50792-5» ≠ deemed := by decide
+theorem «2016두50792-5_ok» : calibrated «2016두50792-5» = deemed := by decide
 theorem «2018두47974-1_ok» : calibrated «2018두47974-1» = deemed := by decide
 theorem «2016두46380-1_ok» : calibrated «2016두46380-1» = deemed := by decide
 theorem «2016두1165-2_ok» : calibrated «2016두1165-2» = deemed := by decide
 theorem «2016두1165-3_ok» : calibrated «2016두1165-3» = notDeemed := by decide
 theorem «2014두2331-1_ok» : calibrated «2014두2331-1» = deemed := by decide
 theorem «2014두2331-2_ok» : calibrated «2014두2331-2» = deemed := by decide
-theorem «2014두2331-4_fail» : calibrated «2014두2331-4» ≠ deemed := by decide
+theorem «2014두2331-4_ok» : calibrated «2014두2331-4» = deemed := by decide
 theorem «2014두2331-5_ok» : calibrated «2014두2331-5» = notDeemed := by decide
 theorem «2014두2331-7_fail» : calibrated «2014두2331-7» ≠ deemed := by decide
 theorem «2019두36971-2_ok» : calibrated «2019두36971-2» = deemed := by decide

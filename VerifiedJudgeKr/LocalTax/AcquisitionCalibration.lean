@@ -42,7 +42,7 @@ def «2000두9311-2» : Facts := { date := 19941231, branch := .acquire, kind :=
 def «2001두11090-1» : Facts := { date := 20030819, branch := .acquire, kind := some .other, paid := some true, role := some .buyer, titleDeferred := some true }
 
 /-- 2003두4331-1 (선고 20030819). 재산분할로 부동산 소유권을 취득한 것은 제105조 제1항의 부동산 취득이고 제110조 제4호의 공유권 분할 비과세에 해당하지 않는다는 원심을 수긍하였다. -/
-def «2003두4331-1» : Facts := { date := 20030819, branch := .acquire, kind := some .other, role := some .other, nontaxable := some false }
+def «2003두4331-1» : Facts := { date := 20030819, branch := .acquire, kind := some .other, role := some .other, nontaxable := some false, registered := some true }
 
 /-- 2002두12762-1 (선고 20030822). 2000. 4. 29. 임시사용승인, 원고 등은 2000. 5. 17. 징수금 완납 후 같은 해 6. 9. 취득세를 자진 신고납부하였으나 분양처분 고시는 없었다. 원심은 사실상 취득이라고 보았으나, 대법원은 구 도시재개발법상 분양처분 고시 다음날 소유권을 취득하고 그 전에는 아파트 자체가 취득대상이 될 수 없다며 파기환송하였다. -/
 def «2002두12762-1» : Facts := { date := 20000517, branch := .acquire, kind := some .other, paid := some true, role := some .buyer, titleDeferred := some true }
@@ -142,7 +142,7 @@ theorem «2003두4331-1_ok» : calibrated «2003두4331-1» = liable := by decid
 theorem «2002두12762-1_ok» : calibrated «2002두12762-1» = notLiable := by decide
 theorem «2002두5115-1_ok» : calibrated «2002두5115-1» = notLiable := by decide
 theorem «2002두1144-1_ok» : calibrated «2002두1144-1» = notLiable := by decide
-theorem «2003두13342-1_fail» : calibrated «2003두13342-1» ≠ liable := by decide
+theorem «2003두13342-1_ok» : calibrated «2003두13342-1» = notLiable := by decide
 theorem «2003두7453-1_ok» : calibrated «2003두7453-1» = liable := by decide
 theorem «2003두10343-2_ok» : calibrated «2003두10343-2» = liable := by decide
 theorem «2004두6426-1_ok» : calibrated «2004두6426-1» = liable := by decide
@@ -184,7 +184,7 @@ theorem «2003두4331-1_literal» : literal «2003두4331-1» = liable := by dec
 theorem «2002두12762-1_literal_fails» : literal «2002두12762-1» ≠ notLiable := by decide
 theorem «2002두5115-1_literal_fails» : literal «2002두5115-1» ≠ notLiable := by decide
 theorem «2002두1144-1_literal» : literal «2002두1144-1» = notLiable := by decide
-theorem «2003두13342-1_literal_fails» : literal «2003두13342-1» ≠ liable := by decide
+theorem «2003두13342-1_literal_fails» : literal «2003두13342-1» ≠ notLiable := by decide
 theorem «2003두7453-1_literal» : literal «2003두7453-1» = liable := by decide
 theorem «2003두10343-2_literal» : literal «2003두10343-2» = liable := by decide
 theorem «2004두6426-1_literal» : literal «2004두6426-1» = liable := by decide
@@ -226,7 +226,7 @@ def expected : List (String × Facts × Verdict) := [
   ("2002두12762-1", «2002두12762-1», notLiable),
   ("2002두5115-1", «2002두5115-1», notLiable),
   ("2002두1144-1", «2002두1144-1», notLiable),
-  ("2003두13342-1", «2003두13342-1», liable),
+  ("2003두13342-1", «2003두13342-1», notLiable),
   ("2003두7453-1", «2003두7453-1», liable),
   ("2003두10343-2", «2003두10343-2», liable),
   ("2004두6426-1", «2004두6426-1», liable),

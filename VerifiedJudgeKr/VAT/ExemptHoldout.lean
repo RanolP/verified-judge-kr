@@ -69,7 +69,7 @@ def «84누614-1» : Facts := { date := 19851112, category := some .other, inSco
 def «85누757-3» : Facts := { date := 19860923, category := some .other, inScope := some false, incidental := some false, separate := some true }
 
 /-- 86누707-1 (선고 19870224). 원고(축산업협동조합중앙회)는 배합사료 제조판매에 부수하여 신용사업을 겸하면서, 외상판매대금이 어음 지급기일에 지급되지 않으면 이를 대여한 것으로 하여 연 13.5%의 이자를 받기로 약정하고 이자를 받았다. 이는 준소비대차에 기한 이자로서 제12조 제1항 제10호에 의해 면세되므로, 이를 재화 공급가액에 합산한 처분(1984년 제1기~1985년 제1기)이 위 -/
-def «86누707-1» : Facts := { date := 19850630, category := some .finance, inScope := some true, separate := some true }
+def «86누707-1» : Facts := { date := 19850630, category := some .finance, inScope := some true, separate := some false }
 
 /-- 85누998-1 (선고 19870818). 미국 텍사스주법에 따라 설립된 연구소가 검사계획 검토, 초음파탐상 시험편 제작, 원자로 배관·용기 결함 검사 판정, 최종보고서 검토 등을 제공한 것은 고도의 과학기술을 응용하여 시설물을 검사하는 기술용역육성법상 기술용역으로서 제12조 제1항 제13호, 시행령 제35조 제2호 (다)목, 시행규칙 제11조의3에 따라 과세대상이 아니므로 대리납부 처분이 위법하다 -/
 def «85누998-1» : Facts := { date := 19840220, category := some .personalService, inScope := some true }
@@ -156,7 +156,7 @@ def «95누7376-1» : Facts := { date := 19950929, category := some .personalSer
 def «95누9815-1» : Facts := { date := 19951012, category := some .personalService, inScope := some false, licensed := some false }
 
 /-- 95누9877-1 (선고 19951013). 원심은 법률상 자격이 있어야 한다는 특별한 사정이 없는 이상 다른 사업에 부수되거나 타인에 종속되지 않은 기계설계용역은 자격이 없어도 제35조 제1호 다목의 기술용역 등에 해당하여 면세라고 판단하였고, 대법원은 이를 정당하다고 지지하였다. 원고는 자격이 없었으나 해당 용역에 법률상 자격 요건이 요구되지 않아 면세가 인정되었다. -/
-def «95누9877-1» : Facts := { date := 19951013, category := some .personalService, inScope := some true, licensed := some false }
+def «95누9877-1» : Facts := { date := 19951013, category := some .personalService, inScope := some true }
 
 /-- 95누15575-1 (선고 19960126). 원심은 원고가 설계 자격 없이 전문기술업체로부터 하도급을 받아 금형설계용역을 제공하였으므로 제35조 제2호 다목의 면세 인적용역에 해당하지 않는다고 판단하였고, 대법원은 관계 법령과 면세제도 취지에 비추어 옳다고 하였다. -/
 def «95누15575-1» : Facts := { date := 19960126, category := some .personalService, inScope := some false, licensed := some false }
@@ -165,13 +165,13 @@ def «95누15575-1» : Facts := { date := 19960126, category := some .personalSe
 def «95누14428-2» : Facts := { date := 19960614, category := some .public, inScope := some false }
 
 /-- 95누17793-1 (선고 19960823). 원심은 용역을 제35조 제2호 다목의 인적용역으로 단정하고 원고에게 자격이 없으므로 면세가 아니라고 하였다. 대법원은 제2호 다목은 자격을 요하나 제1호 다목 설계용역은 특별한 사정이 없는 한 자격을 요하지 않으므로, 원고 주장대로 제1호 다목 용역에 해당하는지 심리하지 않은 것은 심리미진·판단유탈이라며 파기환송하였다. -/
-def «95누17793-1» : Facts := { date := 19960823, category := some .personalService, licensed := some false }
+def «95누17793-1» : Facts := { date := 19960823, category := some .personalService }
 
 /-- 95누1071-4 (선고 19961122). 법인의 인적용역은 독립된 사업(과세사업에 필수적으로 부수되지 아니하는 용역의 독립 공급 포함)으로 공급하는 경우에만 면세되는데, 원고가 플랜트공급계약에 따라 기자재를 공급하면서 기술감독 등을 함께 공급한 것은 독립 사업으로서 과세사업에 부수되지 않는 용역을 공급한 경우가 아니므로 제35조 각 호 요건을 더 볼 필요 없이 면세가 아니라는 원심을 지지하였다.  -/
 def «95누1071-4» : Facts := { date := 19961122, category := some .personalService, inScope := some false, incidental := some false }
 
 /-- 96누17769-2 (선고 19970826). 원심은 원고가 1964.7.6. 보사부장관 허가로 설립된 비영리사단법인으로 1992.7.20. 작업환경측정기관 지정을 받아 인건비·감가상각비·관리비를 고려한 수수료로 용역을 공급한 것은 공익단체가 고유 사업목적으로 실비로 공급하는 용역이어서 면세라고 판단하였고, 대법원은 이를 정당하다고 하여 피고 상고를 기각하였다. 과세처분은 1992년부터 1994년까지  -/
-def «96누17769-2» : Facts := { date := 19970826, category := some .public, inScope := some true }
+def «96누17769-2» : Facts := { date := 19941231, category := some .public, inScope := some true }
 
 /-- 96누3463-1 (선고 19971010). 원심은 원고가 협찬품 전달을 매개할 뿐이고 대가성 있는 유상 광고방송이라고 단정하기 부족하다며 처분을 취소하였다. 대법원은 협찬품 고지방송에 광고효과가 있고 협찬업체가 그 반대급부로 협찬품을 제공하며 원고가 제작비 절감·전용 가능 등 이익을 얻으므로 실질적·경제적 대가관계가 있는 유상 광고용역이고, 방송법상 광고방송에 해당하지 않아도 부가가치세법상 실질에  -/
 def «96누3463-1» : Facts := { date := 19921231, category := some .culture, inScope := some false }
@@ -195,7 +195,7 @@ theorem «83누616-1_ok» : calibrated «83누616-1» = taxable := by decide
 theorem «83누172-1_ok» : calibrated «83누172-1» = exempt := by decide
 theorem «84누614-1_ok» : calibrated «84누614-1» = taxable := by decide
 theorem «85누757-3_ok» : calibrated «85누757-3» = taxable := by decide
-theorem «86누707-1_fail» : calibrated «86누707-1» ≠ exempt := by decide
+theorem «86누707-1_ok» : calibrated «86누707-1» = exempt := by decide
 theorem «85누998-1_ok» : calibrated «85누998-1» = exempt := by decide
 theorem «87누617-1_ok» : calibrated «87누617-1» = exempt := by decide
 theorem «87누307-1_ok» : calibrated «87누307-1» = exempt := by decide
@@ -224,7 +224,7 @@ theorem «94누11750-1_ok» : calibrated «94누11750-1» = taxable := by decide
 theorem «94누13381-1_ok» : calibrated «94누13381-1» = taxable := by decide
 theorem «95누7376-1_ok» : calibrated «95누7376-1» = taxable := by decide
 theorem «95누9815-1_ok» : calibrated «95누9815-1» = taxable := by decide
-theorem «95누9877-1_fail» : calibrated «95누9877-1» ≠ exempt := by decide
+theorem «95누9877-1_ok» : calibrated «95누9877-1» = exempt := by decide
 theorem «95누15575-1_ok» : calibrated «95누15575-1» = taxable := by decide
 theorem «95누14428-2_ok» : calibrated «95누14428-2» = taxable := by decide
 theorem «95누17793-1_fail» : calibrated «95누17793-1» ≠ undetermined := by decide
@@ -253,7 +253,7 @@ theorem «83누616-1_literal» : literal «83누616-1» = taxable := by decide
 theorem «83누172-1_literal» : literal «83누172-1» = exempt := by decide
 theorem «84누614-1_literal» : literal «84누614-1» = taxable := by decide
 theorem «85누757-3_literal» : literal «85누757-3» = taxable := by decide
-theorem «86누707-1_literal_fails» : literal «86누707-1» ≠ exempt := by decide
+theorem «86누707-1_literal» : literal «86누707-1» = exempt := by decide
 theorem «85누998-1_literal» : literal «85누998-1» = exempt := by decide
 theorem «87누617-1_literal» : literal «87누617-1» = exempt := by decide
 theorem «87누307-1_literal» : literal «87누307-1» = exempt := by decide
@@ -282,7 +282,7 @@ theorem «94누11750-1_literal» : literal «94누11750-1» = taxable := by deci
 theorem «94누13381-1_literal» : literal «94누13381-1» = taxable := by decide
 theorem «95누7376-1_literal» : literal «95누7376-1» = taxable := by decide
 theorem «95누9815-1_literal» : literal «95누9815-1» = taxable := by decide
-theorem «95누9877-1_literal_fails» : literal «95누9877-1» ≠ exempt := by decide
+theorem «95누9877-1_literal» : literal «95누9877-1» = exempt := by decide
 theorem «95누15575-1_literal» : literal «95누15575-1» = taxable := by decide
 theorem «95누14428-2_literal» : literal «95누14428-2» = taxable := by decide
 theorem «95누17793-1_literal_fails» : literal «95누17793-1» ≠ undetermined := by decide

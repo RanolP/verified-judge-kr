@@ -117,10 +117,10 @@ def «2010도2935-1» : Facts := { date := 20100715, kind := .refusal, driving :
 def «2010도6579-1» : Facts := { date := 20090929, kind := .refusal, driving := some true, onRoad := some true, refused := some true }
 
 /-- 2009도2109-1 (선고 20110428). 피고인이 사고로 의식을 잃고 응급실에 호송되자 경찰관이 영장 없이 피고인의 동서로부터 채혈동의를 받아 의사로 하여금 채혈하게 하였고 사후 영장도 받지 않았다. 혈액 감정서와 이에 기초한 주취운전자적발보고서는 위법수집증거로 증거능력이 없어 음주운전 무죄로 본 원심을 지지. -/
-def «2009도2109-1» : Facts := { date := 20080625, kind := .drunk, driving := some true, bacProven := some false, lawfulRequest := some false }
+def «2009도2109-1» : Facts := { date := 20080625, kind := .drunk, driving := some true, bacProven := some false, lawfulRequest := some false, onRoad := some true }
 
 /-- 2009도10871-1 (선고 20110513). 피고인이 사고로 의식을 잃고 응급실에 호송되자 경찰관이 영장이나 감정처분허가장 없이 피고인의 처로부터 동의를 받아 간호사로 하여금 채혈하게 하였고 사후 영장도 받지 않았다. 감정의뢰회보, 수사보고, 주취운전자적발보고서는 위법수집증거로 증거능력이 없고 동승자 진술만으로는 부족하다며 주위적 공소사실 무죄인 원심을 지지(예비적 공소사실은 상고이유 기재 없음). -/
-def «2009도10871-1» : Facts := { date := 20080711, kind := .drunk, driving := some true, bacProven := some false, lawfulRequest := some false }
+def «2009도10871-1» : Facts := { date := 20080711, kind := .drunk, driving := some true, bacProven := some false, lawfulRequest := some false, onRoad := some true }
 
 /-- 2011도4328-1 (선고 20120209). 피고인은 도로 1차로에 시동을 켠 채 정차하여 잠들어 있다가 깨우는 경찰관을 폭행하였고, 술냄새·붉은 혈색·꼬인 혀·비틀거림으로 보호조치되어 지구대에 온 직후 3회 측정요구에 불응하였다. 원심은 보호조치 종결 후 위법 체포 상태의 요구라며 무죄로 보았으나, 대법원은 보호조치된 운전자에 대한 측정요구도 적법하고 위법한 보호조치 이용 등 특별한 사정이 없는 한 -/
 def «2011도4328-1» : Facts := { date := 20091103, kind := .refusal, onRoad := some true, suspicion := some true, refused := some true, lawfulRequest := some true }

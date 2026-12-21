@@ -72,7 +72,7 @@ def «2025도6752-1» : Facts := { date := 20240128, kind := .drunk, driving := 
 def «2025도8137-1» : Facts := { date := 20231009, kind := .drunk, bacMilli := some 37, driving := some true, onRoad := some true, bacProven := some true }
 
 /-- 2025도16613-1 (선고 20261001). 원심은 입헹굼물 미제공은 피고인 귀책이고 신빙성 문제에 불과하며 상승기를 감안해도 0.03% 이상이 인정된다며 유죄를 유지하였다. 대법원은 시행규칙 조항이 법규명령이고 입헹굼물 제공 절차는 형사소송법 제308조의2의 적법절차에 해당하는데, 잠들어 있다는 이유로 이를 이행하지 않고 얻은 호흡측정 결과(0.081%)는 위법수집증거이며 예외에도 해당하지 않아 유 -/
-def «2025도16613-1» : Facts := { date := 20231209, kind := .drunk, driving := some true, onRoad := some true, lawfulRequest := some false }
+def «2025도16613-1» : Facts := { date := 20231209, kind := .drunk, driving := some true, onRoad := some true, lawfulRequest := some false, bacProven := some false }
 
 theorem «2014도16051-1_ok» : calibrated «2014도16051-1» = lawful := by decide
 theorem «2013도8481-1_ok» : calibrated «2013도8481-1» = unlawful := by decide
@@ -94,7 +94,7 @@ theorem «2020도6417-1_ok» : calibrated «2020도6417-1» = unlawful := by dec
 theorem «2024도11906-1_ok» : calibrated «2024도11906-1» = unlawful := by decide
 theorem «2025도6752-1_ok» : calibrated «2025도6752-1» = lawful := by decide
 theorem «2025도8137-1_ok» : calibrated «2025도8137-1» = lawful := by decide
-theorem «2025도16613-1_fail» : calibrated «2025도16613-1» ≠ unlawful := by decide
+theorem «2025도16613-1_ok» : calibrated «2025도16613-1» = unlawful := by decide
 
 /-! 비교: `literal`가 재현하면 `_literal`, 못 하면 `_literal_fails`. -/
 
@@ -118,7 +118,7 @@ theorem «2020도6417-1_literal» : literal «2020도6417-1» = unlawful := by d
 theorem «2024도11906-1_literal» : literal «2024도11906-1» = unlawful := by decide
 theorem «2025도6752-1_literal» : literal «2025도6752-1» = lawful := by decide
 theorem «2025도8137-1_literal» : literal «2025도8137-1» = lawful := by decide
-theorem «2025도16613-1_literal_fails» : literal «2025도16613-1» ≠ unlawful := by decide
+theorem «2025도16613-1_literal» : literal «2025도16613-1» = unlawful := by decide
 
 /-- (id, 사실, 판례 결론) 목록. -/
 def expected : List (String × Facts × Verdict) := [

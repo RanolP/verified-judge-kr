@@ -54,13 +54,13 @@ def «87누934-1» : Facts := { date := 19881213, method := .other }
 def «88누8463-2» : Facts := { date := 19890912, method := .supplementary, asset := some .unlistedStock, marketExists := some true }
 
 /-- 89누6457-1 (선고 19900125). 근저당권의 채권최고액이 시가보다 높아도 그 최고액으로 평가하도록 한 규정 취지에 비추어, 원인무효로 말소되어야 할 근저당권의 채권최고액은 상속재산 가액으로 삼을 수 없다는 원심을 지지하고 피고 상고를 기각했다. -/
-def «89누6457-1» : Facts := { date := 19900125, method := .other }
+def «89누6457-1» : Facts := { date := 19900125, method := .other, supplementaryOk := some false }
 
 /-- 89누7481-1 (선고 19900327). 수증자 명의 소유권이전등기 직전까지 근저당권이 유효하게 존재했다면 그 부동산은 시행령 제5조의2 제3호의 근저당권 설정 재산에 포함되고, 채권최고액이 실제가액보다 큰 예외적 경우라는 사실은 주장자가 입증해야 하는데 그런 사정이 없다며 원심을 지지했다. -/
 def «89누7481-1» : Facts := { date := 19900327, method := .other }
 
 /-- 90누1106-1 (선고 19900608). 마포구 대지 344.8㎡에 상속개시(1984.10.21) 이후인 1986.3.7~7.16 근저당권이 설정되었으므로 근저당권 설정 재산이 아니고, 채권최고액 기준 평가는 위법이다. 원심 이유에 모순이 있었으나 결론에 영향이 없다며 피고 상고를 기각했다. -/
-def «90누1106-1» : Facts := { date := 19841021, method := .other, asset := some .land }
+def «90누1106-1» : Facts := { date := 19841021, method := .other, asset := some .land, supplementaryOk := some false }
 
 /-- 90누2062-2 (선고 19900626). 시행령 제5조의2 제3호는 무효가 아니라는 원심을 지지했고, 원심은 근저당권 피담보채권최고액 합계 630,000,000원을 증여가액으로 보았다. -/
 def «90누2062-2» : Facts := { date := 19900626, method := .other }
@@ -96,10 +96,10 @@ def «91누5891-1» : Facts := { date := 19911126, method := .other, supplementa
 def «91누12585-1» : Facts := { date := 19920710, method := .other, supplementaryOk := some true }
 
 /-- 92누4840-1 (선고 19920724). 상속재산은 주택 2동과 토지 13필지이다. 피고는 시행령 제5조 제2항 제1호의 보충적 평가방법으로 평가했으나, 시가 산정이 어렵다는 점의 입증책임은 과세관청에 있고 소송 중 제출한 소급감정서의 '거주자가 문을 열어주지 않아 감정불능'이라는 사유는 납득할 만한 감정불능 사유가 아니어서 입증되지 않았다고 보았다. 원심의 처분 위법 판단을 지지했다. -/
-def «92누4840-1» : Facts := { date := 19860216, method := .supplementary, asset := some .other }
+def «92누4840-1» : Facts := { date := 19860216, method := .supplementary, asset := some .other, marketExists := some true }
 
 /-- 92누4840-3 (선고 19920724). 피고는 1988.11.경을 기준으로 평가했으나 1987.5.21. 이미 부동산을 상속재산으로 적시한 상속세사전안내서를 보낸 바 있어 그 이전에 상속재산을 알았다고 볼 수 있으므로, 특별한 사정이 없는 한 평가시점이 잘못되어 이 사유만으로도 처분이 위법하다고 했다. -/
-def «92누4840-3» : Facts := { date := 19860216, method := .supplementary, asset := some .other }
+def «92누4840-3» : Facts := { date := 19860216, method := .supplementary, asset := some .other, supplementaryOk := some false }
 
 /-- 91누2137-1 (선고 19930323). 근저당권 채권최고액 평가규정은 시가주의 원칙을 보충하는 취지이므로 예외적으로 실제가액보다 큰 금액이 채권최고액인 경우 납세의무자가 이를 입증하여 그 적용을 벗어날 수 있다. 제1화영호 선박의 채권최고액이 상속개시 당시 시가보다 훨씬 크므로 시가로 평가해야 한다는 원심을 지지하고, 반대 취지의 종전 판례(86누536, 87누354, 87누934)를 폐기했다. -/
 def «91누2137-1» : Facts := { date := 19930323, method := .other, asset := some .other, marketExists := some true }
@@ -129,7 +129,7 @@ def «93누20221-2» : Facts := { date := 19900913, method := .supplementary, as
 def «94누3032-1» : Facts := { date := 19941028, method := .supplementary, asset := some .land, supplementaryOk := some true }
 
 /-- 94누3032-2 (선고 19941028). 피고는 상속세법 기본통칙 39…9 제1항 각호에 해당하지 않는다는 이유로 배율방법을 적용했다고 주장할 뿐 시가 산정이 어려운 사정을 주장·입증하지 않았다. 원심이 시가산정 곤란을 전제로 처분을 정당하다고 본 것은 입증책임 법리 오해라며 파기환송했다. -/
-def «94누3032-2» : Facts := { date := 19941028, method := .supplementary, asset := some .land }
+def «94누3032-2» : Facts := { date := 19941028, method := .supplementary, asset := some .land, marketExists := some true }
 
 /-- 94누14896-1 (선고 19950310). 부칙 제2항은 조세징수에 협력하는 납세자를 우대하고 성실신고를 유도하기 위한 평가방법 경과조치 특례로서 모법 위임이 필요 없고 평등권에 위배되지 않는다는 종전 판례를 유지했다. 구 상속세법 제9조 제2항 본문에 대한 헌법재판소 위헌결정이 있어도 달리 볼 것이 아니라고 했다. -/
 def «94누14896-1» : Facts := { date := 19950310, method := .supplementary, asset := some .land, supplementaryOk := some true }
@@ -190,9 +190,9 @@ theorem «86누361-1_ok» : calibrated «86누361-1» = lawful := by decide
 theorem «86누536-1_ok» : calibrated «86누536-1» = lawful := by decide
 theorem «87누934-1_ok» : calibrated «87누934-1» = lawful := by decide
 theorem «88누8463-2_ok» : calibrated «88누8463-2» = unlawful := by decide
-theorem «89누6457-1_fail» : calibrated «89누6457-1» ≠ unlawful := by decide
+theorem «89누6457-1_ok» : calibrated «89누6457-1» = unlawful := by decide
 theorem «89누7481-1_ok» : calibrated «89누7481-1» = lawful := by decide
-theorem «90누1106-1_fail» : calibrated «90누1106-1» ≠ unlawful := by decide
+theorem «90누1106-1_ok» : calibrated «90누1106-1» = unlawful := by decide
 theorem «90누2062-2_ok» : calibrated «90누2062-2» = lawful := by decide
 theorem «90누1939-1_ok» : calibrated «90누1939-1» = unlawful := by decide
 theorem «90누4136-1_ok» : calibrated «90누4136-1» = lawful := by decide
@@ -204,8 +204,8 @@ theorem «91누1394-1_ok» : calibrated «91누1394-1» = unlawful := by decide
 theorem «91누4348-1_ok» : calibrated «91누4348-1» = lawful := by decide
 theorem «91누5891-1_ok» : calibrated «91누5891-1» = lawful := by decide
 theorem «91누12585-1_ok» : calibrated «91누12585-1» = lawful := by decide
-theorem «92누4840-1_fail» : calibrated «92누4840-1» ≠ unlawful := by decide
-theorem «92누4840-3_fail» : calibrated «92누4840-3» ≠ unlawful := by decide
+theorem «92누4840-1_ok» : calibrated «92누4840-1» = unlawful := by decide
+theorem «92누4840-3_ok» : calibrated «92누4840-3» = unlawful := by decide
 theorem «91누2137-1_fail» : calibrated «91누2137-1» ≠ unlawful := by decide
 theorem «92누14113-1_ok» : calibrated «92누14113-1» = lawful := by decide
 theorem «92누13240-3_ok» : calibrated «92누13240-3» = lawful := by decide
@@ -215,7 +215,7 @@ theorem «93누18891-1_ok» : calibrated «93누18891-1» = lawful := by decide
 theorem «93누20221-1_ok» : calibrated «93누20221-1» = lawful := by decide
 theorem «93누20221-2_ok» : calibrated «93누20221-2» = lawful := by decide
 theorem «94누3032-1_ok» : calibrated «94누3032-1» = lawful := by decide
-theorem «94누3032-2_fail» : calibrated «94누3032-2» ≠ unlawful := by decide
+theorem «94누3032-2_ok» : calibrated «94누3032-2» = unlawful := by decide
 theorem «94누14896-1_ok» : calibrated «94누14896-1» = lawful := by decide
 theorem «94누14896-2_ok» : calibrated «94누14896-2» = lawful := by decide
 theorem «94누14896-3_ok» : calibrated «94누14896-3» = lawful := by decide
@@ -248,9 +248,9 @@ theorem «86누361-1_literal» : literal «86누361-1» = lawful := by decide
 theorem «86누536-1_literal» : literal «86누536-1» = lawful := by decide
 theorem «87누934-1_literal» : literal «87누934-1» = lawful := by decide
 theorem «88누8463-2_literal» : literal «88누8463-2» = unlawful := by decide
-theorem «89누6457-1_literal_fails» : literal «89누6457-1» ≠ unlawful := by decide
+theorem «89누6457-1_literal» : literal «89누6457-1» = unlawful := by decide
 theorem «89누7481-1_literal» : literal «89누7481-1» = lawful := by decide
-theorem «90누1106-1_literal_fails» : literal «90누1106-1» ≠ unlawful := by decide
+theorem «90누1106-1_literal» : literal «90누1106-1» = unlawful := by decide
 theorem «90누2062-2_literal» : literal «90누2062-2» = lawful := by decide
 theorem «90누1939-1_literal» : literal «90누1939-1» = unlawful := by decide
 theorem «90누4136-1_literal» : literal «90누4136-1» = lawful := by decide
@@ -262,8 +262,8 @@ theorem «91누1394-1_literal» : literal «91누1394-1» = unlawful := by decid
 theorem «91누4348-1_literal» : literal «91누4348-1» = lawful := by decide
 theorem «91누5891-1_literal» : literal «91누5891-1» = lawful := by decide
 theorem «91누12585-1_literal» : literal «91누12585-1» = lawful := by decide
-theorem «92누4840-1_literal_fails» : literal «92누4840-1» ≠ unlawful := by decide
-theorem «92누4840-3_literal_fails» : literal «92누4840-3» ≠ unlawful := by decide
+theorem «92누4840-1_literal» : literal «92누4840-1» = unlawful := by decide
+theorem «92누4840-3_literal» : literal «92누4840-3» = unlawful := by decide
 theorem «91누2137-1_literal_fails» : literal «91누2137-1» ≠ unlawful := by decide
 theorem «92누14113-1_literal» : literal «92누14113-1» = lawful := by decide
 theorem «92누13240-3_literal» : literal «92누13240-3» = lawful := by decide
@@ -273,7 +273,7 @@ theorem «93누18891-1_literal» : literal «93누18891-1» = lawful := by decid
 theorem «93누20221-1_literal» : literal «93누20221-1» = lawful := by decide
 theorem «93누20221-2_literal» : literal «93누20221-2» = lawful := by decide
 theorem «94누3032-1_literal» : literal «94누3032-1» = lawful := by decide
-theorem «94누3032-2_literal_fails» : literal «94누3032-2» ≠ unlawful := by decide
+theorem «94누3032-2_literal» : literal «94누3032-2» = unlawful := by decide
 theorem «94누14896-1_literal» : literal «94누14896-1» = lawful := by decide
 theorem «94누14896-2_literal» : literal «94누14896-2» = lawful := by decide
 theorem «94누14896-3_literal» : literal «94누14896-3» = lawful := by decide

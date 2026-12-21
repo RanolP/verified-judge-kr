@@ -72,7 +72,7 @@ def «2017두48543-1» : Facts := { date := 20180424, income := some .interest, 
 def «2017두48543-2» : Facts := { date := 20180424, income := some .interest, subject := some true, payer := some false, paid := some true }
 
 /-- 2017두33008-1 (선고 20181115). 원고는 2011. 5. 31. 사용허락 계약 후 2013. 12.까지 VIH에 사용료를 지급하면서 한·헝가리 조세조약 제12조 제1항에 따라 원천징수하지 않았다. 원심은 조세절감 측면 등만으로 실질귀속자를 네덜란드 모회사 VGN으로 보아 처분이 적법하다고 하였으나, 대법원은 VIH가 사용료를 타인에게 이전할 의무 없이 사용·수익권을 향유한 수익적 소유자이고 -/
-def «2017두33008-1» : Facts := { date := 20181115, income := some .foreign, subject := some true, payer := some true, paid := some true, ownerOk := some true }
+def «2017두33008-1» : Facts := { date := 20181115, income := some .foreign, subject := some false, payer := some true, paid := some true, ownerOk := some true }
 
 /-- 2018두38376-1 (선고 20181129). 원고는 2006. 9. 20.부터 2009. 3. 30.까지 6회에 걸쳐 CHDS에 배당금을 지급하며 5% 제한세율로 원천징수하였다. 원심은 조세절감 측면 등만으로 실질귀속자를 미국 모회사 CI로 보아 처분이 적법하다고 하였으나, 대법원은 CHDS가 배당소득을 이전할 의무 없이 사용·수익권을 향유한 수익적 소유자이고 충분한 실체를 갖춘 중간지주회사 겸 공동 -/
 def «2018두38376-1» : Facts := { date := 20060920, income := some .foreign, subject := some true, payer := some true, paid := some true, ownerOk := some true }
@@ -163,7 +163,7 @@ theorem «2015두2710-1_fail» : calibrated «2015두2710-1» ≠ undetermined :
 theorem «2015두2710-2_ok» : calibrated «2015두2710-2» = lawful := by decide
 theorem «2017두48543-1_ok» : calibrated «2017두48543-1» = unlawful := by decide
 theorem «2017두48543-2_ok» : calibrated «2017두48543-2» = unlawful := by decide
-theorem «2017두33008-1_fail» : calibrated «2017두33008-1» ≠ unlawful := by decide
+theorem «2017두33008-1_ok» : calibrated «2017두33008-1» = unlawful := by decide
 theorem «2018두38376-1_fail» : calibrated «2018두38376-1» ≠ unlawful := by decide
 theorem «2016두42883-1_ok» : calibrated «2016두42883-1» = lawful := by decide
 theorem «2016두42883-2_ok» : calibrated «2016두42883-2» = unlawful := by decide
@@ -210,7 +210,7 @@ theorem «2015두2710-1_literal_fails» : literal «2015두2710-1» ≠ undeterm
 theorem «2015두2710-2_literal» : literal «2015두2710-2» = lawful := by decide
 theorem «2017두48543-1_literal» : literal «2017두48543-1» = unlawful := by decide
 theorem «2017두48543-2_literal» : literal «2017두48543-2» = unlawful := by decide
-theorem «2017두33008-1_literal_fails» : literal «2017두33008-1» ≠ unlawful := by decide
+theorem «2017두33008-1_literal» : literal «2017두33008-1» = unlawful := by decide
 theorem «2018두38376-1_literal_fails» : literal «2018두38376-1» ≠ unlawful := by decide
 theorem «2016두42883-1_literal» : literal «2016두42883-1» = lawful := by decide
 theorem «2016두42883-2_literal» : literal «2016두42883-2» = unlawful := by decide

@@ -24,7 +24,7 @@ def «98두2119-3» : Facts := { date := 19940630, category := some .personalSer
 def «98두9301-2» : Facts := { date := 19951231, category := some .public, inScope := some true }
 
 /-- 98두2713-1 (선고 20000818). 이 사건 용역은 과세대상인 재화의 공급에 부수되는 업무지원에 불과하여, 기술사업 또는 프로그램개발용역을 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 경우에 해당하지 않는다. 과세사업에 부수된 공급이라 면세되지 않는다는 원심 판단 지지. -/
-def «98두2713-1» : Facts := { date := 20000818, category := some .personalService, inScope := some false, incidental := some true }
+def «98두2713-1» : Facts := { date := 20000818, category := some .personalService, inScope := some false }
 
 /-- 99두6460-1 (선고 20001128). 원고는 시행령 제30조 소정의 교육시설에 대한 정부의 허가·인가를 받은 적이 없다. 월회비는 주로 PC통신 교육의 대가이고 문제지 제공은 이에 부수한 재화 공급이므로, 전체적으로 교육서비스업 용역의 공급으로서 과세대상이라는 원심 판단을 지지했다. -/
 def «99두6460-1» : Facts := { date := 20001128, category := some .education, licensed := some false, incidental := some true }
@@ -42,7 +42,7 @@ def «99두10810-1» : Facts := { date := 20010209, category := some .food, inSc
 def «2000두7131-1» : Facts := { date := 20010315, category := some .food, incidental := some false }
 
 /-- 99두10131-1 (선고 20011127). 각 용역은 빌딩전산화시스템 구축과 관련한 과세대상 재화의 공급에 부수되는 공급에 불과하여, 기술사업 또는 프로그램개발용역을 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 용역을 공급하는 경우가 아니므로 면세되지 않는다는 원심 판단을 지지했다. -/
-def «99두10131-1» : Facts := { date := 20011127, category := some .personalService, inScope := some false, incidental := some true }
+def «99두10131-1» : Facts := { date := 20011127, category := some .personalService, inScope := some false }
 
 /-- 2000두4330-1 (선고 20020517). 대실료를 받고 책상 등 가구가 비치된 방을 제공하여 숙박하게 하고 부수하여 식사 편의도 제공하는 고시원 영업은 전체로서 숙박업이고 도서관 입장 용역이 아니라는 원심 판단을 지지했다. -/
 def «2000두4330-1» : Facts := { date := 20020517, category := some .culture, inScope := some false }
@@ -84,7 +84,7 @@ def «2007두23255-1» : Facts := { date := 20080612, category := some .educatio
 def «2007두23255-2» : Facts := { date := 20080612, category := some .public, inScope := some false }
 
 /-- 2008두11594-1 (선고 20081009). 피부관리사는 의료법상 의료인이 아니고, 의사의 지도·감독하에 이루어졌더라도 주된 목적이 미용적 효과에 있으며, 일반 피부관리실에서도 행해지는 것으로 의료보건용역에 반드시 부수되어야 하는 것도 아니므로 면세 의료보건용역이나 필수 부수용역이 아니라는 원심 판단을 지지했다. 처분은 진료부분을 제외한 피부관리사 용역 대가 부분에 국한된 것으로 보았다. -/
-def «2008두11594-1» : Facts := { date := 20081009, category := some .medical, inScope := some false, licensed := some false, incidental := some false }
+def «2008두11594-1» : Facts := { date := 20041231, category := some .medical, inScope := some false, licensed := some false, incidental := some false }
 
 /-- 2007두15926-1 (선고 20090820). 영업인가 취소 시 해산하므로 청산 목적범위 내 업무는 인가 당시부터 예정되어 있고, 여신전문금융업법 제60조의 취지 등을 종합하면 취소 전 체결된 계약에 따른 시설대여 용역 공급·리스료 수령은 당초 등록의 효력범위 내로서 면세 여신전문금융업에 해당한다. 같은 취지의 원심 지지(피고 상고 기각). -/
 def «2007두15926-1» : Facts := { date := 20090820, category := some .finance, inScope := some true, licensed := some true }

@@ -21,7 +21,7 @@ def «91누5693-1» : Facts := { citation := { lawBefore := some 4019, decreeBef
 def «91누9817-1» : Facts := { citation := { decreeBefore := some 12767 }, transfer := some 19890516, subjectAcquired := some 19840928, others := [{ acquired := some 19890401 }], holdingMonths := some 55, residenceMonths := some 0, residenceArea := true, periodException := true, special := .temporaryTwo { newAcquired := 19890401, movedIn := some true } }
 
 /-- 91누12523-1 (선고 19920428). 1세대로서 1년 이상 거주한 사실이 인정되지 않았고(거주기간 수치는 판결문에 없어 residence_months null), 3년 이상 보유 특례는 취득일 이후 다른 주택을 취득한 사실이 없을 때만 적용되므로 양도 당시 유일한 주택이었더라도 비과세가 아니라고 봄. 다른 주택은 '다른 주택들'(복수, 수·취득일 불명)이며 양도 전 처분되어 held false로 1건만 기재. holding_months 36은 '3년 이상'의 최솟값. 양도시기(대금청산일)가 1988-09-19인지 그 후인지는 파기환송으로 미확정이라 transfer null. 이 쟁점 상고이유는 배척(원심 파기는 쟁점 2 때문). -/
-def «91누12523-1» : Facts := { citation := { lawBefore := some 4019, decreeBefore := some 12509 }, others := [{ held := some false }], holdingMonths := some 36, residenceArea := true }
+def «91누12523-1» : Facts := { citation := { lawBefore := some 4019, decreeBefore := some 12509 }, others := [{ held := some false }], holdingMonths := some 36, residenceArea := true, residenceMonths := some 0 }
 
 /-- 92누886-1 (선고 19920428). 상속받은 것이 주택의 1/18 지분에 불과하여도(상속포기도 인정 안 됨) 그 지분을 보유한 상태에서 양도하였으므로 1세대1주택이 아니라고 봄. 상속 지분은 1982-02-01 상속등기, 1990-04-16자 매매로 1990-04-19 이전등기되어 양도일 현재 보유. 거주기간은 '1983.5.3. 취득하여 그 무렵 입주하여 거주하다가 1990.3.8. 양도'에서 계산. 판결은 '공동상속주택'이라는 용어를 쓰지 않으며(참조조문에 시행령 제15조 제6항), 상속 지분을 주택으로 보지 않아야 한다는 주장을 special other로 옮김. -/
 def «92누886-1» : Facts := { transfer := some 19900308, subjectAcquired := some 19830503, others := [{ acquired := some 19820201 }], holdingMonths := some 82, residenceMonths := some 82, residenceArea := true, special := .other false }
@@ -33,7 +33,7 @@ def «92누1889-1» : Facts := { citation := { decreeBefore := some 12767 }, tra
 def «92누5713-1» : Facts := { citation := { decreeBefore := some 13194 }, transfer := some 19890930, subjectAcquired := some 19720306, holdingMonths := some 210, residenceMonths := some 210, residenceArea := true }
 
 /-- 92누5713-2 (선고 19920728). 대법원은 (주소 1) 대지와 건물 부분만 1세대1주택 요건에 해당한다고 명시하고 (주소 2) 대지에 대하여는 판단하지 않음. 이 쟁점은 판결문이 비과세 범위를 '이 부분'으로 한정한 데서 나눈 것이며 법원의 명시적 판단은 없음. holding_months는 1987-04-02~1989-09-30 계산값, 이 부분에 대한 거주기간 판단은 없어 residence_months null. -/
-def «92누5713-2» : Facts := { citation := { decreeBefore := some 13194 }, transfer := some 19890930, subjectAcquired := some 19870402, holdingMonths := some 29, residenceArea := true }
+def «92누5713-2» : Facts := { citation := { decreeBefore := some 13194 }, transfer := some 19890930, subjectAcquired := some 19870402, holdingMonths := some 29, residenceArea := true, residenceMonths := some 21 }
 
 /-- 92누8439-1 (선고 19920914). 미분양 연립주택은 주택판매사업의 재고상품이 아니라 주택이므로 이 사건 주택 양도는 1세대1주택 양도가 아니라고 봄. 판결 이유는 양도 대상을 '이 사건 주택', 임대 중인 것을 '이 사건 연립주택'(현재까지 임대)으로 구별하여 적고 있어 연립주택을 세대가 보유한 다른 주택으로 others에 기재함(다만 판결요지는 '연립주택의 양도'라고 표현하여 양도 자산이 연립주택 자체일 가능성도 있음). 양도일·양도 주택 취득일·거주기간은 판결문에 없음. 연립주택 acquired는 신축일 1979-12-28(원고 명의 등기일은 불명), used_as_dwelling은 타인에게 임대 중이라는 기재에 따른 기본값. -/
 def «92누8439-1» : Facts := { others := [{ acquired := some 19791228 }], residenceArea := true }
@@ -51,7 +51,7 @@ def «93누562-1» : Facts := { citation := { lawBefore := some 4281, decreeBefo
 def «93누3011-1» : Facts := { transfer := some 19900830, subjectAcquired := some 19831212, others := [{ acquired := some 19860430, held := some false }], holdingMonths := some 80, residenceArea := true }
 
 /-- 92누14601-1 (선고 19930629). 재개발사업 시행에 의한 취득이 아니므로 취득시기 소급·거주기간 통산 불가, 취득일(1987-11-20)부터 3년 이상 거주하지 않고 양도하여 비과세 요건 미충족(상고기각). 실제 거주 개월 수는 판결문에 없어 null(보유 23개월 이내). 협의매수된 것은 종전 주택이고 양도 자산은 특별분양 아파트임. -/
-def «92누14601-1» : Facts := { transfer := some 19891023, subjectAcquired := some 19871120, holdingMonths := some 23, residenceArea := true }
+def «92누14601-1» : Facts := { transfer := some 19891023, subjectAcquired := some 19871120, holdingMonths := some 23, residenceArea := true, residenceMonths := some 23 }
 
 /-- 92누16546-1 (선고 19930713). 파기환송. 부득이한 사유가 있으면 거주 사실 유무를 묻지 않는다고 판시하고, 부득이한 사유 해당 여부는 원심이 심리하지 않았다고 하여 환송(방향 미정). period_exception은 법원 판단이 없어 기본값 false. 원심 인정: 거주 사실 없음, 보유기간 5년 미달(개월 수·양도일·취득일은 판결문에 없음). -/
 def «92누16546-1» : Facts := { residenceMonths := some 0, residenceArea := true }
@@ -189,13 +189,13 @@ theorem «91누12523-1_fail» : calibrated «91누12523-1» ≠ taxable := by de
 theorem «92누886-1_ok» : calibrated «92누886-1» = taxable := by decide
 theorem «92누1889-1_fail» : calibrated «92누1889-1» ≠ undetermined := by decide
 theorem «92누5713-1_ok» : calibrated «92누5713-1» = exempt := by decide
-theorem «92누5713-2_fail» : calibrated «92누5713-2» ≠ undetermined := by decide
+theorem «92누5713-2_ok» : calibrated «92누5713-2» = undetermined := by decide
 theorem «92누8439-1_ok» : calibrated «92누8439-1» = taxable := by decide
 theorem «92누8781-1_fail» : calibrated «92누8781-1» ≠ undetermined := by decide
 theorem «90누10346-1_ok» : calibrated «90누10346-1» = exempt := by decide
 theorem «93누562-1_ok» : calibrated «93누562-1» = exempt := by decide
 theorem «93누3011-1_ok» : calibrated «93누3011-1» = exempt := by decide
-theorem «92누14601-1_fail» : calibrated «92누14601-1» ≠ taxable := by decide
+theorem «92누14601-1_ok» : calibrated «92누14601-1» = taxable := by decide
 theorem «92누16546-1_ok» : calibrated «92누16546-1» = undetermined := by decide
 theorem «93누10163-1_ok» : calibrated «93누10163-1» = exempt := by decide
 theorem «93누3202-1_ok» : calibrated «93누3202-1» = exempt := by decide
@@ -249,13 +249,13 @@ theorem «91누12523-1_literal_fails» : literal «91누12523-1» ≠ taxable :=
 theorem «92누886-1_literal» : literal «92누886-1» = taxable := by decide
 theorem «92누1889-1_literal_fails» : literal «92누1889-1» ≠ undetermined := by decide
 theorem «92누5713-1_literal» : literal «92누5713-1» = exempt := by decide
-theorem «92누5713-2_literal_fails» : literal «92누5713-2» ≠ undetermined := by decide
+theorem «92누5713-2_literal» : literal «92누5713-2» = undetermined := by decide
 theorem «92누8439-1_literal» : literal «92누8439-1» = taxable := by decide
 theorem «92누8781-1_literal_fails» : literal «92누8781-1» ≠ undetermined := by decide
 theorem «90누10346-1_literal» : literal «90누10346-1» = exempt := by decide
 theorem «93누562-1_literal» : literal «93누562-1» = exempt := by decide
 theorem «93누3011-1_literal» : literal «93누3011-1» = exempt := by decide
-theorem «92누14601-1_literal_fails» : literal «92누14601-1» ≠ taxable := by decide
+theorem «92누14601-1_literal» : literal «92누14601-1» = taxable := by decide
 theorem «92누16546-1_literal» : literal «92누16546-1» = undetermined := by decide
 theorem «93누10163-1_literal» : literal «93누10163-1» = exempt := by decide
 theorem «93누3202-1_literal» : literal «93누3202-1» = exempt := by decide

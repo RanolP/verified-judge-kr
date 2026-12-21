@@ -186,7 +186,7 @@ def «95누4599-1» : Facts := { date := 19910311, cause := some .alimony, forVa
 def «96누8901-1» : Facts := { date := 19970121, cause := some .sale, forValue := some true, transferred := some true, void := some true, rescinded := some false, ownerTaxed := some true }
 
 /-- 95누18383-1 (선고 19970320). 전원합의체 판결로, 원고(매수인)가 1990. 12.경 토지를 매수하였으나 토지거래허가가 나지 않자 1991. 3. 8. 증여 원인 이전등기를 마친 사안이다. 계약은 확정적으로 무효이고, 매매계약이 무효인 이상 대금이 양도인에게 지급되었어도 자산의 양도나 양도소득이 있다고 할 수 없으며(92누8361), 증여받은 것도 아니어서 증여세 부과도 위법하다고 했다 -/
-def «95누18383-1» : Facts := { date := 19910308, cause := some .sale, forValue := some true, transferred := some true, void := some true, retained := some true, rescinded := some false, ownerTaxed := some false }
+def «95누18383-1» : Facts := { date := 19910308, cause := some .sale, forValue := some true, transferred := some true, void := some true, retained := none, rescinded := some false, ownerTaxed := some false }
 
 /-- 96누16704-1 (선고 19970507). 교환에 의한 자산 이전은 유상이전이고 목적이 토지 합병이라도 실질적 교환이 아니라고 할 수 없다고 하여 양도로 본 원심을 지지하고 원고 상고를 기각했다. 원고가 든 판례는 공유물 분할에 관한 것이어서 원용이 부적절하다고 했다. -/
 def «96누16704-1» : Facts := { date := 19930511, cause := some .exchange, forValue := some true, transferred := some true, void := some false, rescinded := some false, ownerTaxed := some true }

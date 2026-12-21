@@ -7,6 +7,4 @@
 97다11195-1 # 기대 unlawful; date := 19940711, kind := .opposability, deposit := some 80000000, genuine := some true, d — 피고(임차인)는 1994.6.2 보증금 8,000만원에 임차, 6.16 입주, 7.11 주민등록했고 경매에서 배당요구하여 전액 배당하는 배당표가 작성되었으나 후순위 근저당권자의 배당이의소송이 제기되
 97다28407-1 # 기대 unlawful; date := 19980918, kind := .priority, genuine := some true, beforeSenior := some true, fixe — 양수인에게 대항할 수 있고 우선변제권도 있는 피고(임차인)가 기간 만료 전 배당요구를 했으나 경매법원이 임대인에게 배당요구 사실을 통지하지 않았고 합의해지나 해지통고도 없었다. 대법원은 대항력 있는
 98다1560-1 # 기대 unlawful; date := 19981027, kind := .priority, genuine := some true, beforeSenior := some true, fixe — 경매법원이 피고(임차인)의 배당요구통지서를 금융기관이 신고한 임대인 주소로 송달했다가 송달불능되자 등기우편으로 발송했다. 대법원은 금융기관연체대출금특조법상 송달 간주는 경매절차상 효력일 뿐 해지 의
-98다34584-1 # 기대 lawful; date := 19950614, kind := .priority, genuine := some true, delivered := some true, registr — 피고(임차인)는 대항요건과 확정일자를 갖춘 후 계속 거주하면서 주민등록만 1995.6.5 이전했다가 6.14 재전입했고, 원고 근저당권은 1995.10.13 설정되었다. 대법원은 재전입시부터 새 대
-98마1031-1 # 기대 lawful; date := 19980824, kind := .opposability, deposit := some 50000000, genuine := some true, d — 채권최고액 375만원 선순위 근저당권 다음에 보증금 5,000만원의 대항요건을 갖춘 임차권, 그 후 후순위 근저당권이 있었고, 낙찰허가결정(1998.3.5) 후 대금지급기일(3.26) 전인 3.24
 99다25532-1 # 기대 unlawful; date := 19990723, kind := .small, smallByCourt := some true — 원고의 대지 저당권 설정 후에 건물이 신축되었고 피고는 그 건물의 소액임차인이다. 대법원은 대지 저당권 실행시 지상건물 소액임차인의 대지 환가대금 우선변제는 저당권 설정 당시 건물이 존재한 경우에만

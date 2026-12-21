@@ -30,7 +30,7 @@ def «2016도20890-1» : Facts := { charge := .insult, isFact := false, defamato
 def «2016도14678-1» : Facts := { charge := .netFalse }
 
 /-- 2017도16939-1 (선고 20200213). 원심은 피고인이 주관적 추측에 기해 단정적으로 제보하여 고의로 허위사실을 적시하였다며 유죄로 보았다. 대법원은 허위성·허위인식의 증명책임이 검사에게 있는데, 기사가 피고인 진술대로 작성되었다는 전제가 증명되지 않았고, 적시 사실은 중요 부분에서 객관적 사실에 부합하며 허위 인식이 미필적으로라도 있었다고 보기 어렵다고 하여 파기환송하였다. -/
-def «2017도16939-1» : Facts := { charge := .pressFalse, truth := some .mainlyTrue, knewFalsity := false }
+def «2017도16939-1» : Facts := { charge := .pressFalse, truth := some .mainlyTrue, knewFalsity := false, press := false }
 
 /-- 2019도12282-1 (선고 20201210). 원심은 발언 사실 인정이 부족하고 설령 발언했더라도 명예훼손적 표현이 아니라며 무죄로 보았다. 대법원은 상대방 진술의 신빙성을 배척한 원심 판단이 부당하고, 발언은 피해자의 지극히 개인적 부분에 부정적 인상을 주어 사회적 평가를 저하시키며, 공개된 식당에 손님들이 있었고 피고인과 상대방의 관계에 비추어도 공연성이 인정된다고 보아 파기환송하였다. -/
 def «2019도12282-1» : Facts := { charge := .fact, audience := .few (some true) }
@@ -99,7 +99,7 @@ def «2017도2661-1» : Facts := { charge := .insult, isFact := false, defamator
 def «2019도13404-1» : Facts := { charge := .fact, truth := some .truth, slanderPurpose := false, publicInterest := some true, belief := some .proven }
 
 /-- 2019도13404-2 (선고 20200813). 원심은 공소외 3이 혐의없음 처분을 받은 점 등으로 허위 및 허위 인식을 인정하였다. 대법원은 공소외 3의 임무위배 정황 등에 비추어 허위이고 피고인이 허위임을 인식했다는 점이 합리적 의심 없이 증명되지 않았다고 하여 심리미진·법리오해로 파기환송하였다(파기환송(심리미진)). -/
-def «2019도13404-2» : Facts := { charge := .falseFact, truth := some .unproven }
+def «2019도13404-2» : Facts := { charge := .falseFact, truth := some .unproven, knewFalsity := false }
 
 /-- 2015도12933-1 (선고 20201230). 원심은 친구가 비밀을 지켜줄 관계가 아니어서 전파가능성이 있다고 보아 유죄를 유지하였다. 대법원은 특정 소수에 대한 발언은 전파가능성에 대해 검사의 엄격한 증명이 필요하고, 친밀한 친구 관계에서는 비밀보장이 기대되어 특별한 사정이 있어야 공연성이 인정되는데 원심이 이를 심리하지 않았다며 파기환송하였다(파기환송(심리미진)). -/
 def «2015도12933-1» : Facts := { charge := .falseFact, audience := .few (some false) }
@@ -295,7 +295,7 @@ theorem «2016도15819-1_literal_fails» : literal «2016도15819-1» ≠ guilty
 theorem «2018도4200-1_literal» : literal «2018도4200-1» = notGuilty := by decide
 theorem «2017도2661-1_literal» : literal «2017도2661-1» = notGuilty := by decide
 theorem «2019도13404-1_literal» : literal «2019도13404-1» = notGuilty := by decide
-theorem «2019도13404-2_literal_fails» : literal «2019도13404-2» ≠ notGuilty := by decide
+theorem «2019도13404-2_literal» : literal «2019도13404-2» = notGuilty := by decide
 theorem «2015도12933-1_literal» : literal «2015도12933-1» = notGuilty := by decide
 theorem «2017도17643-1_literal» : literal «2017도17643-1» = notGuilty := by decide
 theorem «2020도12861-1_literal» : literal «2020도12861-1» = notGuilty := by decide

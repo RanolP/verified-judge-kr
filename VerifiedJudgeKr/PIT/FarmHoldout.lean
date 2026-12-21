@@ -27,7 +27,7 @@ def «85누722-1» : Facts := { date := 19801217, regime := some .exemption, sel
 def «87누402-1» : Facts := { date := 19871013, regime := some .exemption, resident := some false, selfCultivation := some false }
 
 /-- 87누777-1 (선고 19871110). 원고가 임야를 매수·개간하여 1973. 4.경부터 양도 당시인 1981. 5.경까지 포도밭으로 8년 이상 계속 경작한 사실을 서면 외 자료로 인정한 원심을 유지하였다. 양도일은 1981. 5.경(일자 미상)이라 event_date null. -/
-def «87누777-1» : Facts := { date := 19871110, regime := some .exemption, yearsX10 := some 81, selfCultivation := some true }
+def «87누777-1» : Facts := { date := 19871110, regime := some .exemption, yearsX10 := some 81, selfCultivation := some true, farmland := some true }
 
 /-- 88누6252-1 (선고 19890214). 1979. 1. 1.부터 지하철 건설본부가 자재를 쌓아 두어 원고가 경작을 포기하고 있다가 1982. 12. 매각하였으므로 양도일 현재 실제 경작에 사용된 토지가 아니어서 비과세 대상이 아니라는 원심을 유지하였다. 양도일은 1982. 12.(일자 미상)로 event_date null. -/
 def «88누6252-1» : Facts := { date := 19890214, regime := some .exemption, farmland := some false }
@@ -69,10 +69,10 @@ def «92누11893-1» : Facts := { date := 19890609, regime := some .exemption, y
 def «94누996-1» : Facts := { date := 19941021, regime := some .exemption, resident := some false, selfCultivation := some false }
 
 /-- 94누11859-1 (선고 19950203). 원고는 출생 후 1979. 6. 26. 서울로 이주할 때까지 농지 인근에서 조부·형과 함께 거주하며 가족으로서 농사를 지었고, 그와 생계·세대를 같이하던 조부나 형이 원고 소유 토지(1964. 12. 22. 원고 명의 등기)를 경작하였다면 자경하지 않았다고 할 수 없다. 이를 배척한 원심을 채증법칙 위반·법리오해로 파기하였다(파기환송, qualifies는  -/
-def «94누11859-1» : Facts := { date := 19920711, regime := some .exemption, yearsX10 := some 145, selfCultivation := some true }
+def «94누11859-1» : Facts := { date := 19920711, regime := some .exemption, yearsX10 := some 145, selfCultivation := some true, resident := some true }
 
 /-- 94누13213-1 (선고 19950629). 종중 위토를 종중원 일부가 경작했다면 종중의 자경에 해당하므로, 1979. 2. 이후 양도 시까지 종중원(소외 7과 그 아들)이 경작했다는 증언과 이에 부합하는 공문서 등을 가볍게 배척한 원심은 채증법칙 위배라며 파기환송하였다. 원심은 양도 당시 자연녹지지역의 농지로 8년 이상 농작물을 경작해 온 토지임은 인정하였다. 종중원의 경작 여부는 환송심에서 재심리 -/
-def «94누13213-1» : Facts := { date := 19901122, regime := some .exemption, farmland := some true }
+def «94누13213-1» : Facts := { date := 19901122, regime := some .exemption, farmland := some true, urban := some false }
 
 /-- 95누9709-1 (선고 19951114). 원고는 3필지를 건물 대지로 편입해 건축허가를 받고 대지로 조성하여 1990. 1. 20. 건물을 준공한 후 건물 사용에 방해되지 않는 일부에만 농작물을 경작하다가 건물을 철거하고 1991. 3. 16. 양도하였다. 토지의 주된 용도는 대지이고 일부 경작은 잠정적 이용에 불과하여 자경농지가 아니라는 원심 결론을 유지하였다. -/
 def «95누9709-1» : Facts := { date := 19910316, regime := some .exemption, farmland := some false }

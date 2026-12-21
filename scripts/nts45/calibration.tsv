@@ -21,7 +21,7 @@
 2011두16971-1	20130711	claim := .ordinary (some 20010331) none, claimDate := some 20060310	denied	2000 사업연도 법정신고기한 2001.3.31. 2년 경과 후 2006.3.10. 증액경정.
 2011두16971-2	20130711	claim := .subsequent .prospectiveOnly none	denied	분식결산 과다신고 후 다음 연도 가공비용 상쇄 시도: 과다신고 연도 산정기초의 후발적 변동 아님.
 2013두18810-1	20140129	claim := .subsequent .incomeUnrealized none	allowed	미수령 배당금이 회사 도산으로 회수불능 확정 → 소득 미실현 확정, 후발적 경정청구 가능.
-2012두12822-1	20140626	claim := .ordinary none none	allowed	법정신고기한부터 3년 전 증액경정 → 당초 처분 세액도 다툴 수 있음. 날짜 일부만 기재, 기간 내 다툼 없음.
+2012두12822-1	20140626	claim := .ordinary none none, claimDate := some 20090408	allowed	법정신고기한부터 3년 전 증액경정 → 당초 처분 세액도 다툴 수 있음. 날짜 일부만 기재, 기간 내 다툼 없음.
 2012두28254-1	20141127	claim := .subsequent .interpretationChange none	denied	다른 회사 판결에서 다른 판단: 법령 해석 변경에 불과.
 2004두2332-1	20050127	claim := .subsequent .prospectiveOnly (some 20000430)	denied	합의는 장래효 새 약정, 거래시로 소급하지 않음.
 2005두7006-1	20060126	claim := .subsequent .transactionJudgment none	allowed	판결로 저작권 양도계약 무효 확정. 제척기간 경과 후에도 청구 가능. 2개월 준수 다툼 없음.

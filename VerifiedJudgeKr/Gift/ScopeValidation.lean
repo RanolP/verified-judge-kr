@@ -12,13 +12,13 @@ namespace VJK.Gift.Scope.Validation
 open Verdict
 
 /-- 2013두13266-1 (선고 20151015). 원심은 임대업에 사용하던 부동산을 호봉건업에 증여한 것은 단순한 부동산 증여일 뿐 사업양수도 등에 해당하지 않는다고 판단하였고, 대법원은 이를 수긍하였다. 따라서 법 제42조 제1항 제3호를 근거로 한 과세는 요건을 충족하지 못한다. -/
-def «2013두13266-1» : Facts := { date := 20060228, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false }
+def «2013두13266-1» : Facts := { date := 20060228, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true }
 
 /-- 2013두13266-2 (선고 20151015). 원고의 외조부가 원고가 주주인 호봉건업에 부동산을 증여하여 원고 보유 주식가치가 상승하였더라도, 호봉건업은 결손금이 없거나 과세대상에 이르지 않는 범위였고 자산수증이익에 대한 법인세를 부담하였다. 법 제41조와 시행령 제31조 제6항은 결손법인의 결손금 초과분이나 결손금 없는 법인과의 거래로 인한 이익을 과세대상에서 제외하는 한계를 설정한 것이므로 법 제2 -/
 def «2013두13266-2» : Facts := { date := 20060228, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true }
 
 /-- 2014두37924-1 (선고 20151015). 법은 재산의 무상사용에 따른 이익(제37조, 제41조의4, 제42조 제1항 제1호)과 용역의 무상제공에 따른 이익(제42조 제1항 제2호)을 구분하여 규정하므로, 금전 무상대여에 따른 이자 상당 이익은 용역 무상제공 이익에 해당하지 않는다. 같은 취지의 원심을 수긍하였다. -/
-def «2014두37924-1» : Facts := { date := 20060209, gratuitous := some true, specificRule := some true, specificMet := some false }
+def «2014두37924-1» : Facts := { date := 20060209, gratuitous := some true, specificRule := some true, specificMet := some false, excluded := some true }
 
 /-- 2014두37924-2 (선고 20151015). 원고는 2006. 2. 9.부터 2007. 5. 15.까지 특수관계 없는 소외인으로부터 합계 2억 3,900만 원을 무상으로 대여받았다. 법 제41조의4 제1항은 특수관계자 간의 금전 무상대여에 한정하여 과세하므로 특수관계 없는 자 간의 금전 무상대여는 과세대상에서 제외하는 한계를 설정한 것이고, 법 제2조 제3항으로도 과세할 수 없다. 처분이 위법하다는  -/
 def «2014두37924-2» : Facts := { date := 20060209, gratuitous := some true, specificRule := some true, specificMet := some false, excluded := some true }
@@ -33,7 +33,7 @@ def «2013두15224-4» : Facts := { date := 20060228, gratuitous := some true, c
 def «2013두25177-1» : Facts := { date := 20071019, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true }
 
 /-- 2014두40722-1 (선고 20151223). 법은 재산의 무상사용 이익과 용역의 무상제공 이익을 구분하여 규정하므로 금전 무상대여에 따른 이자 상당 이익은 법 제42조 제1항 제2호에 해당하지 않는다는 원심을 수긍하였다. -/
-def «2014두40722-1» : Facts := { date := 20070514, gratuitous := some true, specificRule := some true, specificMet := some false }
+def «2014두40722-1» : Facts := { date := 20070514, gratuitous := some true, specificRule := some true, specificMet := some false, excluded := some true }
 
 /-- 2014두40722-2 (선고 20151223). 특수관계 없는 소외인이 2007. 5. 14.경부터 2010. 6. 30.경까지 원고 1에게 합계 187억여 원, 2007. 11. 7. 원고 2에게 5억 원을 무상대여하였다. 법 제41조의4 제1항은 특수관계자 간 금전 무상대여만 과세대상으로 하여 한계를 설정한 것이므로 법 제2조 제3항으로도 과세할 수 없다며 처분을 위법하다고 본 원심을 지지하였다. -/
 def «2014두40722-2» : Facts := { date := 20070514, gratuitous := some true, specificRule := some true, specificMet := some false, excluded := some true }
@@ -137,14 +137,14 @@ def «2025두32962-2» : Facts := { date := 20160610, civilGift := some false, s
 /-- 2025두35812-1 (선고 20260430). 소외 1 회사는 2018. 12. 19. 결의된 소외 2 회사의 주주배정 신주발행 당시 소외 2 회사 주식 30% 이상을 출자하고 있었고 원고는 소외 2 회사 이사로서 시행령 제2조의2 제1항 제2호의 특수관계인에 해당한다. 주주 간 계약으로 의결권이 제한되었다거나 경제적 연관관계가 없다는 사정, 신주 인수 포기가 자발적이지 않았다는 사정은 과세요건이 아니 -/
 def «2025두35812-1» : Facts := { date := 20260430, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false }
 
-theorem «2013두13266-1_fail» : calibrated «2013두13266-1» ≠ unlawful := by decide
+theorem «2013두13266-1_ok» : calibrated «2013두13266-1» = unlawful := by decide
 theorem «2013두13266-2_ok» : calibrated «2013두13266-2» = unlawful := by decide
-theorem «2014두37924-1_fail» : calibrated «2014두37924-1» ≠ unlawful := by decide
+theorem «2014두37924-1_ok» : calibrated «2014두37924-1» = unlawful := by decide
 theorem «2014두37924-2_ok» : calibrated «2014두37924-2» = unlawful := by decide
 theorem «2013두15224-1_ok» : calibrated «2013두15224-1» = lawful := by decide
 theorem «2013두15224-4_ok» : calibrated «2013두15224-4» = unlawful := by decide
 theorem «2013두25177-1_ok» : calibrated «2013두25177-1» = unlawful := by decide
-theorem «2014두40722-1_fail» : calibrated «2014두40722-1» ≠ unlawful := by decide
+theorem «2014두40722-1_ok» : calibrated «2014두40722-1» = unlawful := by decide
 theorem «2014두40722-2_ok» : calibrated «2014두40722-2» = unlawful := by decide
 theorem «2013두7384-1_ok» : calibrated «2013두7384-1» = lawful := by decide
 theorem «2014두43516-1_fail» : calibrated «2014두43516-1» ≠ undetermined := by decide
@@ -182,14 +182,14 @@ theorem «2025두35812-1_ok» : calibrated «2025두35812-1» = lawful := by dec
 
 /-! 비교: `literal`가 재현하면 `_literal`, 못 하면 `_literal_fails`. -/
 
-theorem «2013두13266-1_literal_fails» : literal «2013두13266-1» ≠ unlawful := by decide
+theorem «2013두13266-1_literal» : literal «2013두13266-1» = unlawful := by decide
 theorem «2013두13266-2_literal» : literal «2013두13266-2» = unlawful := by decide
-theorem «2014두37924-1_literal_fails» : literal «2014두37924-1» ≠ unlawful := by decide
+theorem «2014두37924-1_literal» : literal «2014두37924-1» = unlawful := by decide
 theorem «2014두37924-2_literal» : literal «2014두37924-2» = unlawful := by decide
 theorem «2013두15224-1_literal» : literal «2013두15224-1» = lawful := by decide
 theorem «2013두15224-4_literal» : literal «2013두15224-4» = unlawful := by decide
 theorem «2013두25177-1_literal» : literal «2013두25177-1» = unlawful := by decide
-theorem «2014두40722-1_literal_fails» : literal «2014두40722-1» ≠ unlawful := by decide
+theorem «2014두40722-1_literal» : literal «2014두40722-1» = unlawful := by decide
 theorem «2014두40722-2_literal» : literal «2014두40722-2» = unlawful := by decide
 theorem «2013두7384-1_literal» : literal «2013두7384-1» = lawful := by decide
 theorem «2014두43516-1_literal_fails» : literal «2014두43516-1» ≠ undetermined := by decide

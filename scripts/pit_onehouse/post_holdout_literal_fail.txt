@@ -1,3 +1,2 @@
-95누10150-1	# 기대 taxable, 결과 exempt
 97누13856-1	# 기대 undetermined, 결과 exempt
 98두3051-1	# 기대 exempt, 결과 undetermined

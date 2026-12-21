@@ -24,7 +24,7 @@ def «84누510-1» : Facts := { property := .realEstate }
 def «85누934-1» : Facts := { property := .realEstate, date := some 19830506, ownerDiffers := some false }
 
 /-- 85누677-1 (선고 19861125). 원고가 1983.3.24 주택 매수, 5.30 원고 명의 등기, 매수자금 중 2,450만원은 처 소유 가옥 매각대금. 원심은 부부간 자금제공은 증여로 단정할 수 없다며 과세 취소. 대법원은 개정 조문은 단순 명의신탁에도 적용되므로 처의 지분 명의신탁이 인정되면 등기일에 증여의제되어야 하는데 원심이 명의신탁 여부를 심리하지 않았다며 파기환송(증여의제 방향,  -/
-def «85누677-1» : Facts := { property := .realEstate, date := some 19830530 }
+def «85누677-1» : Facts := { property := .realEstate, date := some 19830530, ownerDiffers := none }
 
 /-- 86누382-2 (선고 19870210). 법리: 제32조의2 제1항은 합의·의사연락에 의한 등기에만 적용되고 일방적 행위에 의한 경우엔 적용 불가(원심 법리 지지). 그러나 원고들이 전심절차와 소장에서 명의를 빌려주었다고 자인했고 제소전화해조서도 명의신탁을 전제로 하며 농지 등기에 원고들 협력이 필요했을 것이므로, 일방적 등기라는 원심 사실인정은 경험칙 위배라며 파기환송. 등기일은 1983.7.2 -/
 def «86누382-2» : Facts := { property := .realEstate }
@@ -48,7 +48,7 @@ def «85누363-1» : Facts := { agreement := some false }
 def «86누486-1» : Facts := { property := .otherRegistered, date := some 19831008 }
 
 /-- 87누193-1 (선고 19870721). 원고가 김옥란 명의로 건축허가 받아 신축 후 1984.10.29 김옥란 명의 보존등기, 11.1 원고 명의 이전등기. 원심은 실질관계 불문 증여의제되고, 제29조의2 제4항은 반환에 대한 재과세 배제 취지일 뿐 당초 증여의제 과세를 면제하는 것이 아니라고 판단, 대법원 지지. 보존등기이므로 registration_kind other. 합의 여부 사실인정은  -/
-def «87누193-1» : Facts := { property := .realEstate, date := some 19841029 }
+def «87누193-1» : Facts := { property := .realEstate, date := some 19841029, returnedInTime := true }
 
 /-- 87누118-1 (선고 19871013). 부 허찬이 1983. 원고 명의 청약예금으로 원고 명의 당첨·분양계약(1983.11.25) 후 1984.11.20 자기 명의로 변경, 1985.1.23 자기 명의 이전등기. 원심은 증여의제 과세 일부 인정(과세표준 일부만). 대법원은 분양자명부·분양계약서 명의변경이 법률상 효력발생·대항요건이 아니므로 당첨권은 대상재산이 아니어서 과세처분 전부 위법이라며 원 -/
 def «87누118-1» : Facts := { property := .unregistered }
@@ -69,7 +69,7 @@ def «87누512-3» : Facts := { ownerDiffers := some false }
 def «87누1052-1» : Facts := { property := .realEstate }
 
 /-- 87누1052-2 (선고 19880425). 원심은 원고 명의 등기 없이 권태균이 원고 명의를 빌려 매수 후 전매한 일부 토지까지 증여의제 대상으로 봄. 대법원은 명의자 앞으로 이전등기를 하지 않은 이상 증여의제 규정 적용 여지가 없다며 원고 패소부분 파기환송(등기 요건 불충족). -/
-def «87누1052-2» : Facts := { property := .realEstate }
+def «87누1052-2» : Facts := { property := .realEstate, registered := some false }
 
 /-- 88누2755-1 (선고 19880614). 분양자명부·분양계약서상 명의변경은 권리변동이나 대항요건 등 법적 효력이 없으므로 아파트당첨권은 대상재산이 아님. 원고가 부 허찬으로부터 계약금 등을 증여받지 않았다는 원심 확정 사실도 지지, 제34조 제1항 적용 여지도 없음. -/
 def «88누2755-1» : Facts := { property := .unregistered }
@@ -87,7 +87,7 @@ def «88누10060-1» : Facts := { ownerDiffers := some false, agreement := some 
 def «88누2632-2» : Facts := { property := .stock }
 
 /-- 88누3925-1 (선고 19890523). 파주운동용구협동소조합이 원고 명의 건축허가로 1985.12.18경 신축, 조합 명의 허가변경 불가로 원고와 합의하에 1985.12.21 원고 명의 보존등기 후 즉일 연번으로 조합 명의 이전등기. 대법원은 입법취지(가장행위에 의한 조세회피 방지, 명의자의 법률상 지위에 대한 담세)에 비추어 적용 배제한 원심 지지. -/
-def «88누3925-1» : Facts := { property := .realEstate, date := some 19851221 }
+def «88누3925-1» : Facts := { property := .realEstate, date := some 19851221, avoidance := some false }
 
 /-- 88누5464-1 (선고 19891222). 서울석유가 LPG충전소 부지로 매수했으나 매도인이 법인 명의 이전을 거절하여 대표이사인 원고에게 명의신탁 등기 후 회사 앞 이전. 원심은 내부관계 불문 증여의제라며 청구기각. 대법원은 조세회피목적 없이 다른 사정으로 명의를 달리한 것이 명백하면 과세 위법이라며 파기환송. -/
 def «88누5464-1» : Facts := { property := .realEstate, avoidance := some false }
@@ -189,7 +189,7 @@ theorem «78누396-1_fail» : calibrated «78누396-1» ≠ notDeemed := by deci
 theorem «85누313-1_fail» : calibrated «85누313-1» ≠ notDeemed := by decide
 theorem «84누510-1_fail» : calibrated «84누510-1» ≠ notDeemed := by decide
 theorem «85누934-1_ok» : calibrated «85누934-1» = notDeemed := by decide
-theorem «85누677-1_fail» : calibrated «85누677-1» ≠ deemed := by decide
+theorem «85누677-1_ok» : calibrated «85누677-1» = undetermined := by decide
 theorem «86누382-2_fail» : calibrated «86누382-2» ≠ deemed := by decide
 theorem «84누363-1_fail» : calibrated «84누363-1» ≠ deemed := by decide
 theorem «86누82-1_ok» : calibrated «86누82-1» = notDeemed := by decide
@@ -204,13 +204,13 @@ theorem «87누512-1_ok» : calibrated «87누512-1» = notDeemed := by decide
 theorem «87누512-2_ok» : calibrated «87누512-2» = notDeemed := by decide
 theorem «87누512-3_ok» : calibrated «87누512-3» = notDeemed := by decide
 theorem «87누1052-1_fail» : calibrated «87누1052-1» ≠ deemed := by decide
-theorem «87누1052-2_fail» : calibrated «87누1052-2» ≠ notDeemed := by decide
+theorem «87누1052-2_ok» : calibrated «87누1052-2» = notDeemed := by decide
 theorem «88누2755-1_ok» : calibrated «88누2755-1» = notDeemed := by decide
 theorem «88누1033-1_fail» : calibrated «88누1033-1» ≠ deemed := by decide
 theorem «88누27-1_fail» : calibrated «88누27-1» ≠ deemed := by decide
 theorem «88누10060-1_ok» : calibrated «88누10060-1» = notDeemed := by decide
 theorem «88누2632-2_ok» : calibrated «88누2632-2» = deemed := by decide
-theorem «88누3925-1_fail» : calibrated «88누3925-1» ≠ notDeemed := by decide
+theorem «88누3925-1_ok» : calibrated «88누3925-1» = notDeemed := by decide
 theorem «88누5464-1_ok» : calibrated «88누5464-1» = notDeemed := by decide
 theorem «88누1028-1_ok» : calibrated «88누1028-1» = notDeemed := by decide
 theorem «89누3465-1_fail» : calibrated «89누3465-1» ≠ deemed := by decide
@@ -250,7 +250,7 @@ theorem «78누396-1_literal_fails» : literal «78누396-1» ≠ notDeemed := b
 theorem «85누313-1_literal_fails» : literal «85누313-1» ≠ notDeemed := by decide
 theorem «84누510-1_literal_fails» : literal «84누510-1» ≠ notDeemed := by decide
 theorem «85누934-1_literal» : literal «85누934-1» = notDeemed := by decide
-theorem «85누677-1_literal_fails» : literal «85누677-1» ≠ deemed := by decide
+theorem «85누677-1_literal» : literal «85누677-1» = undetermined := by decide
 theorem «86누382-2_literal_fails» : literal «86누382-2» ≠ deemed := by decide
 theorem «84누363-1_literal_fails» : literal «84누363-1» ≠ deemed := by decide
 theorem «86누82-1_literal» : literal «86누82-1» = notDeemed := by decide
@@ -265,13 +265,13 @@ theorem «87누512-1_literal» : literal «87누512-1» = notDeemed := by decide
 theorem «87누512-2_literal» : literal «87누512-2» = notDeemed := by decide
 theorem «87누512-3_literal» : literal «87누512-3» = notDeemed := by decide
 theorem «87누1052-1_literal_fails» : literal «87누1052-1» ≠ deemed := by decide
-theorem «87누1052-2_literal_fails» : literal «87누1052-2» ≠ notDeemed := by decide
+theorem «87누1052-2_literal» : literal «87누1052-2» = notDeemed := by decide
 theorem «88누2755-1_literal» : literal «88누2755-1» = notDeemed := by decide
 theorem «88누1033-1_literal_fails» : literal «88누1033-1» ≠ deemed := by decide
 theorem «88누27-1_literal_fails» : literal «88누27-1» ≠ deemed := by decide
 theorem «88누10060-1_literal» : literal «88누10060-1» = notDeemed := by decide
 theorem «88누2632-2_literal» : literal «88누2632-2» = deemed := by decide
-theorem «88누3925-1_literal_fails» : literal «88누3925-1» ≠ notDeemed := by decide
+theorem «88누3925-1_literal» : literal «88누3925-1» = notDeemed := by decide
 theorem «88누5464-1_literal» : literal «88누5464-1» = notDeemed := by decide
 theorem «88누1028-1_literal» : literal «88누1028-1» = notDeemed := by decide
 theorem «89누3465-1_literal_fails» : literal «89누3465-1» ≠ deemed := by decide
@@ -311,7 +311,7 @@ def expected : List (String × Facts × Verdict) := [
   ("85누313-1", «85누313-1», notDeemed),
   ("84누510-1", «84누510-1», notDeemed),
   ("85누934-1", «85누934-1», notDeemed),
-  ("85누677-1", «85누677-1», deemed),
+  ("85누677-1", «85누677-1», undetermined),
   ("86누382-2", «86누382-2», deemed),
   ("84누363-1", «84누363-1», deemed),
   ("86누82-1", «86누82-1», notDeemed),

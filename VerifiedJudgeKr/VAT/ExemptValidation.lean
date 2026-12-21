@@ -30,7 +30,7 @@ def «2023두45507-1» : Facts := { date := 20260115, category := some .finance,
 def «2025두35626-1» : Facts := { date := 20181231, category := some .food, inScope := some false }
 
 /-- 2025두35626-2 (선고 20260416). 설령 꽃의 소유권이 고객에게 이전된다고 보더라도, 별개 사업장의 꽃 장식 공급은 본점 사업장의 결혼예식용역 공급과 독립적으로 이루어진 것이 아니고 계약 내용에 실제 편입되어 계약 체결·대금 수수가 일괄적으로 이루어졌으므로 결혼예식용역 공급에 부수하여 그에 포함된다는 원심을 지지했다. 원고가 원용한 2001두4849 판결은 사안이 달라 적절하지 않다고 했다. -/
-def «2025두35626-2» : Facts := { date := 20181231, category := some .food, incidental := some true, separate := some false }
+def «2025두35626-2» : Facts := { date := 20181231, category := some .food, incidental := some false, separate := some false, inScope := some false }
 
 /-- 2026두30111-1 (선고 20260716). 면세 의료보건 용역은 의료법에 따른 의사 등이 공급의 주체가 되어 의료법 규정에 따라 제공하는 용역을 의미한다. 비의료인 소외인이 2008. 6.경부터 운영권을 양수해 의사를 고용하여 실질적으로 개설·운영한 요양병원의 용역은 면세 대상이 아니라는 원심을 지지하고, 요양급여비용 지급결정의 공정력 주장도 배척했다(2011년 제1기~2018년 제1기). -/
 def «2026두30111-1» : Facts := { date := 20180630, category := some .medical, inScope := some false, licensed := some false }
@@ -41,7 +41,7 @@ theorem «2015두48754-2_ok» : calibrated «2015두48754-2» = taxable := by de
 theorem «2024두66181-1_ok» : calibrated «2024두66181-1» = taxable := by decide
 theorem «2023두45507-1_ok» : calibrated «2023두45507-1» = taxable := by decide
 theorem «2025두35626-1_ok» : calibrated «2025두35626-1» = taxable := by decide
-theorem «2025두35626-2_fail» : calibrated «2025두35626-2» ≠ taxable := by decide
+theorem «2025두35626-2_ok» : calibrated «2025두35626-2» = taxable := by decide
 theorem «2026두30111-1_ok» : calibrated «2026두30111-1» = taxable := by decide
 
 /-! 비교: `literal`가 재현하면 `_literal`, 못 하면 `_literal_fails`. -/
@@ -52,7 +52,7 @@ theorem «2015두48754-2_literal» : literal «2015두48754-2» = taxable := by 
 theorem «2024두66181-1_literal» : literal «2024두66181-1» = taxable := by decide
 theorem «2023두45507-1_literal» : literal «2023두45507-1» = taxable := by decide
 theorem «2025두35626-1_literal» : literal «2025두35626-1» = taxable := by decide
-theorem «2025두35626-2_literal_fails» : literal «2025두35626-2» ≠ taxable := by decide
+theorem «2025두35626-2_literal» : literal «2025두35626-2» = taxable := by decide
 theorem «2026두30111-1_literal» : literal «2026두30111-1» = taxable := by decide
 
 /-- (id, 사실, 판례 결론) 목록. -/

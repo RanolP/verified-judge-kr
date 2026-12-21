@@ -5,7 +5,7 @@
 # 파기환송으로 결론이 원심 심리에 달린 쟁점: 사실 자체가 미정이면 미정으로 입력(2026두30077), 모형에 없는 요소가 미정이면 사실대로 입력하고 기대값 undetermined(2017두58991-2).
 # 건너뛴 쟁점: 2017두58991-1(기판력: 소송법), 2022두38199-1(고유목적사업준비금 철회: 실체 쟁점). holding other 3개(2016두60898, 2024두33914, 2022두34425)는 추출 단계에서 제외.
 2014두44830-1	20150312	claim := .ordinary none none, claimDate := some 20110311, timely := some false	denied	수입 주류 주세는 관세법상 2년 경정청구기간. 납세신고일 미기재, 법원이 기간 도과 판단.
-2014두5514-1	20150716	claim := .subsequent .incomeUnrealized none	allowed	뇌물 추징 확정·집행 → 소득 미실현 확정(전원합의체).
+2014두5514-1	20150716	claim := .subsequent .incomeUnrealized (some 20110216)	allowed	뇌물 추징 확정·집행 → 소득 미실현 확정(전원합의체).
 2012두8885-1	20150723	claim := .subsequent .incomeUnrealized none	allowed	몰수된 부분 소득 미실현 확정.
 2013두12652-1	20150827	claim := .subsequent .prospectiveOnly none	denied	환매는 원상회복이 아니라 별개 매매.
 2014두45246-1	20160714	claim := .ordinary none none, claimDate := some 20121031	allowed	원천납세의무자(추가신고 대상)의 통상 경정청구. 기간 다툼 없음.

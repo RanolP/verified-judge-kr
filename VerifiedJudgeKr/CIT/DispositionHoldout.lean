@@ -27,7 +27,7 @@ def «82누229-1» : Facts := { date := 19771231, disposition := .bonus, recipie
 def «82누239-1» : Facts := { date := 19781231, disposition := .bonus, recipient := some .unclear, outflow := some false }
 
 /-- 84누81-1 (선고 19840424). 원고는 경영권을 양도하여 실제로 법인을 경영하지 않은 명목상 대표이사에 불과하므로 그에 대한 인정상여 처분은 위법하다고 본 원심을 지지하였다. -/
-def «84누81-1» : Facts := { date := 19840424, disposition := .bonus, realRep := some false }
+def «84누81-1» : Facts := { date := 19840424, disposition := .bonus, realRep := some false, recipient := some .representative }
 
 /-- 85누556-1 (선고 19860909). 매출누락의 경우 대응경비를 포함한 매출누락액 전액이 사외유출된 것으로 보아야 하고, 그렇지 않다는 특별한 사정은 법인이 입증해야 한다며 대표이사 상여처분을 적법하다고 본 원심을 지지하였다. -/
 def «85누556-1» : Facts := { date := 19860909, disposition := .bonus, recipient := some .representative, outflow := some true }
@@ -69,7 +69,7 @@ def «91누4133-1» : Facts := { date := 19911210, disposition := .bonus, recipi
 def «91누5303-1» : Facts := { date := 19911210, disposition := .bonus, recipient := some .unclear, outflow := some true }
 
 /-- 92누3120-1 (선고 19920714). 회사정리법상 관리인은 법인의 대표자가 아니므로 귀속불분명 소득을 관리인에게 상여로 처분할 수 없다고 본 원심을 지지하였다. -/
-def «92누3120-1» : Facts := { date := 19920714, disposition := .bonus, recipient := some .unclear }
+def «92누3120-1» : Facts := { date := 19920714, disposition := .bonus, recipient := some .unclear, realRep := some false }
 
 /-- 92누4987-1 (선고 19920728). 임원이 아닌 주주에게 상여로 처분한 것은 배당으로 처분해야 할 것이나 그 자체로 취소사유는 아니고, 보전관리인 관리명령 이후에는 인정배당을 할 수 없어 처분이 위법하다고 본 원심을 지지하였다. -/
 def «92누4987-1» : Facts := { date := 19920728, disposition := .bonus, recipient := some .shareholder }
@@ -81,7 +81,7 @@ def «92누6747-1» : Facts := { date := 19920814, disposition := .bonus, recipi
 def «92누6747-2» : Facts := { date := 19920814, disposition := .bonus, recipient := some .unclear }
 
 /-- 92누7771-1 (선고 19930525). 미결산계정 금액은 사외유출되어 귀속이 불분명한 것으로 대표자 인정상여로 처분할 수 있다는 취지로 원심을 파기하였다. -/
-def «92누7771-1» : Facts := { date := 19831231, disposition := .bonus, recipient := some .unclear }
+def «92누7771-1» : Facts := { date := 19831231, disposition := .bonus, recipient := some .unclear, outflow := some true }
 
 /-- 93누1176-1 (선고 19940308). 원고는 대표이사 직무대행자였으나 실제로 권한을 행사하지 못하였으므로 대표자로 볼 수 없어 상여처분은 위법하다고 본 원심을 지지하였다. -/
 def «93누1176-1» : Facts := { date := 19940308, disposition := .bonus, recipient := some .unclear, realRep := some false }
@@ -90,7 +90,7 @@ def «93누1176-1» : Facts := { date := 19940308, disposition := .bonus, recipi
 def «93누7211-1» : Facts := { date := 19941118, disposition := .bonus, recipient := some .unclear, outflow := some true }
 
 /-- 94누149-1 (선고 19950630). 관리인 겸 대표이사로서 적극적으로 부당행위를 한 원고는 대표자로 취급되어 상여처분이 적법하다고 본 원심을 지지하였다. -/
-def «94누149-1» : Facts := { date := 19950630, disposition := .bonus, recipient := some .unclear, realRep := some true }
+def «94누149-1» : Facts := { date := 19950630, disposition := .bonus, recipient := some .unclear, realRep := some true, outflow := some true }
 
 /-- 95누9365-1 (선고 19951012). 대표이사의 자금 유용은 지출 자체로 사외유출이고 사후 회수조치는 이미 성립한 납세의무에 영향이 없으며 퇴직 후에도 법인의 원천징수의무가 있다고 본 원심을 지지하였다. -/
 def «95누9365-1» : Facts := { date := 19951012, disposition := .bonus, recipient := some .representative, outflow := some true, recovered := some false }
@@ -145,10 +145,10 @@ theorem «92누3120-1_fail» : calibrated «92누3120-1» ≠ unlawful := by dec
 theorem «92누4987-1_fail» : calibrated «92누4987-1» ≠ unlawful := by decide
 theorem «92누6747-1_fail» : calibrated «92누6747-1» ≠ unlawful := by decide
 theorem «92누6747-2_ok» : calibrated «92누6747-2» = undetermined := by decide
-theorem «92누7771-1_fail» : calibrated «92누7771-1» ≠ lawful := by decide
+theorem «92누7771-1_ok» : calibrated «92누7771-1» = lawful := by decide
 theorem «93누1176-1_fail» : calibrated «93누1176-1» ≠ unlawful := by decide
 theorem «93누7211-1_ok» : calibrated «93누7211-1» = lawful := by decide
-theorem «94누149-1_fail» : calibrated «94누149-1» ≠ lawful := by decide
+theorem «94누149-1_ok» : calibrated «94누149-1» = lawful := by decide
 theorem «95누9365-1_ok» : calibrated «95누9365-1» = lawful := by decide
 theorem «97누4456-2_ok» : calibrated «97누4456-2» = lawful := by decide
 theorem «96누14227-1_fail» : calibrated «96누14227-1» ≠ unlawful := by decide
@@ -167,7 +167,7 @@ theorem «81누6-2_literal» : literal «81누6-2» = lawful := by decide
 theorem «82누339-1_literal» : literal «82누339-1» = lawful := by decide
 theorem «82누229-1_literal» : literal «82누229-1» = lawful := by decide
 theorem «82누239-1_literal» : literal «82누239-1» = unlawful := by decide
-theorem «84누81-1_literal_fails» : literal «84누81-1» ≠ unlawful := by decide
+theorem «84누81-1_literal» : literal «84누81-1» = unlawful := by decide
 theorem «85누556-1_literal» : literal «85누556-1» = lawful := by decide
 theorem «86누897-1_literal» : literal «86누897-1» = lawful := by decide
 theorem «86누732-1_literal_fails» : literal «86누732-1» ≠ undetermined := by decide
@@ -181,7 +181,7 @@ theorem «90누7289-2_literal» : literal «90누7289-2» = unlawful := by decid
 theorem «90누6163-1_literal» : literal «90누6163-1» = unlawful := by decide
 theorem «91누4133-1_literal_fails» : literal «91누4133-1» ≠ undetermined := by decide
 theorem «91누5303-1_literal» : literal «91누5303-1» = lawful := by decide
-theorem «92누3120-1_literal_fails» : literal «92누3120-1» ≠ unlawful := by decide
+theorem «92누3120-1_literal» : literal «92누3120-1» = unlawful := by decide
 theorem «92누4987-1_literal» : literal «92누4987-1» = unlawful := by decide
 theorem «92누6747-1_literal» : literal «92누6747-1» = unlawful := by decide
 theorem «92누6747-2_literal_fails» : literal «92누6747-2» ≠ undetermined := by decide

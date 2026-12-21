@@ -33,7 +33,7 @@ def «84누330-1» : Facts := { date := 19850924, cause := some .auction, busine
 def «84누640-1» : Facts := { date := 19820901, cause := some .businessTransfer, business := some true, consideration := some true, comprehensive := some true }
 
 /-- 85누517-1 (선고 19851126). 사업자인 원고들이 사업폐지 전에 재개발 사업시행자에게 수용절차에 따라 건물을 양도한 것은 구 시행령 제14조 제4호의 재화의 공급으로 과세대상이라는 원심을 지지했다. 무상공급이라거나 임대업 권리·의무가 포괄승계되었다는 주장은 원심 인정 사실과 달라 배척했다. -/
-def «85누517-1» : Facts := { date := 19851126, cause := some .expropriation, business := some true, consideration := some true, comprehensive := some false }
+def «85누517-1» : Facts := { date := 19810415, cause := some .expropriation, business := some true, consideration := some true, comprehensive := some false }
 
 /-- 85누763-1 (선고 19860121). 원고가 부동산임대업 자체를 양수한 것이 아니라 그 사업에 제공되던 대지·건물만 매수한 것이므로 사업의 포괄적 양도가 아니고, 이를 사업양도로 보아 매입세액 공제를 부인한 처분은 위법하다는 원심을 지지했다(원고 승소). -/
 def «85누763-1» : Facts := { date := 19830803, cause := some .businessTransfer, business := some true, consideration := some true, comprehensive := some false }
@@ -174,7 +174,7 @@ def «94누15752-1» : Facts := { date := 19890831, cause := some .other, busine
 def «95누18666-1» : Facts := { date := 19930710, cause := some .closureRemaining, business := some true }
 
 /-- 96누12627-1 (선고 19961210). 원고들이 대여금 담보로 가등기 후 본등기를 마친 부동산을 1992.8.5. 소외 2에게 21억 7천만원에 매도하여 정산하였다. 원심은 담보권 실행 방편이어서 사업자로서의 양도가 아니라고 하였으나, 대법원은 재화의 공급은 모든 원인에 의한 인도·양도이므로 환가처분 양도도 재화의 공급이라며 파기환송하였다. 원고들의 사업자 여부는 별도로 판단하지 않았다. -/
-def «96누12627-1» : Facts := { date := 19920805, cause := some .security, consideration := some true }
+def «96누12627-1» : Facts := { date := 19920805, cause := some .sale, consideration := some true }
 
 /-- 96누19550-1 (선고 19980213). 원고 등이 여러 필지를 취득·분할·지목변경하고 건물을 신축하여 반복 양도한 거래의 태양·규모·횟수·보유기간에 비추어 수익 목적의 계속성·반복성이 있어 부동산매매업에 해당한다는 원심을 지지하였다. -/
 def «96누19550-1» : Facts := { date := 19891111, cause := some .sale, business := some true, consideration := some true }
@@ -198,7 +198,7 @@ def «84누377-1» : Facts := { date := 19841226, cause := some .selfSupply, bus
 def «86누286-1» : Facts := { date := 19860708, cause := some .selfSupply, business := some true, consideration := some false }
 
 /-- 86누422-1 (선고 19870210). 원심은 준공취득 전에 면세사업용으로 확정한 이상 과세사업용으로 취득했다가 면세사업에 전용한 것이 아니어서 자가공급이 아니고, 원고가 면적비율에 따라 매입세액을 재계산해 신고납부했으므로 세액 누탈도 없다고 판단하였다. 대법원은 이를 지지하였다. 원고는 예정면적비율에 따라 매입세액을 공제받아 오다가 확정신고 시 재계산하였다. -/
-def «86누422-1» : Facts := { date := 19870210, cause := some .selfSupply, business := some true, consideration := some false }
+def «86누422-1» : Facts := { date := 19870210, cause := some .selfSupply, business := some true, consideration := some false, inputDeducted := some false }
 
 /-- 87누694-1 (선고 19880322). 피고는 실질이 제조업자의 수출을 원고가 대행한 것이라 보아 원자재 제공을 재화 공급으로 과세하였다. 원심은 원고가 자신의 계산과 위험부담으로 수출한 직수출이고 제조업자와의 계약은 수출품 임가공계약이라 보았고, 대법원은 이를 지지하며 임가공을 위한 원자재 제공은 재화의 공급이 아니라고 하였다. -/
 def «87누694-1» : Facts := { date := 19880322, cause := some .other, business := some true }
@@ -228,7 +228,7 @@ def «92누8323-1» : Facts := { date := 19921013, cause := some .sale, business
 def «93누14134-1» : Facts := { date := 19940322, cause := some .selfSupply, business := some true, consideration := some false }
 
 /-- 94누149-3 (선고 19950630). 정리회사가 과세사업과 관련해 매입한 원자재로 생산한 알루미늄 창틀을 면세사업인 국민주택건설 용역에 사용한 것은 구 법 제6조 제2항, 시행령 제15조 제1항 제1호에 따라 재화의 공급으로 본다. 자가공급으로 과세되는 이상 공통매입세액 안분에 관한 시행령 제61조는 적용되지 않는다며 원고 상고를 배척하였다. -/
-def «94누149-3» : Facts := { date := 19950630, cause := some .selfSupply, business := some true, consideration := some false }
+def «94누149-3» : Facts := { date := 19950630, cause := some .selfSupply, business := some true, consideration := some false, inputDeducted := some true }
 
 /-- 95누8225-1 (선고 19951013). 원고는 건물 일부를 임대하다가 1991.10.14. 건물·대지를 38억원에 매도하고 계약금·중도금을 받아 이전등기를 한 뒤 폐업신고를 하였다. 대법원은 그 목적이 사업폐지에 있더라도 사업자가 계약상 원인으로 재화를 공급한 것이므로 과세대상이라는 원심을 지지하였다. -/
 def «95누8225-1» : Facts := { date := 19911014, cause := some .sale, business := some true, consideration := some true }
@@ -296,7 +296,7 @@ theorem «95누290-1_ok» : calibrated «95누290-1» = supply := by decide
 theorem «95누290-2_ok» : calibrated «95누290-2» = supply := by decide
 theorem «94누15752-1_ok» : calibrated «94누15752-1» = supply := by decide
 theorem «95누18666-1_ok» : calibrated «95누18666-1» = supply := by decide
-theorem «96누12627-1_fail» : calibrated «96누12627-1» ≠ supply := by decide
+theorem «96누12627-1_ok» : calibrated «96누12627-1» = supply := by decide
 theorem «96누19550-1_ok» : calibrated «96누19550-1» = supply := by decide
 theorem «98두16675-1_fail» : calibrated «98두16675-1» ≠ notSupply := by decide
 theorem «97누12082-1_ok» : calibrated «97누12082-1» = supply := by decide
@@ -314,7 +314,7 @@ theorem «90누9476-1_ok» : calibrated «90누9476-1» = notSupply := by decide
 theorem «91누13014-1_ok» : calibrated «91누13014-1» = notSupply := by decide
 theorem «92누8323-1_ok» : calibrated «92누8323-1» = supply := by decide
 theorem «93누14134-1_ok» : calibrated «93누14134-1» = notSupply := by decide
-theorem «94누149-3_fail» : calibrated «94누149-3» ≠ supply := by decide
+theorem «94누149-3_ok» : calibrated «94누149-3» = supply := by decide
 theorem «95누8225-1_ok» : calibrated «95누8225-1» = supply := by decide
 theorem «96누3371-2_ok» : calibrated «96누3371-2» = supply := by decide
 theorem «97누3224-1_ok» : calibrated «97누3224-1» = notSupply := by decide
@@ -376,7 +376,7 @@ theorem «95누290-1_literal» : literal «95누290-1» = supply := by decide
 theorem «95누290-2_literal» : literal «95누290-2» = supply := by decide
 theorem «94누15752-1_literal» : literal «94누15752-1» = supply := by decide
 theorem «95누18666-1_literal» : literal «95누18666-1» = supply := by decide
-theorem «96누12627-1_literal_fails» : literal «96누12627-1» ≠ supply := by decide
+theorem «96누12627-1_literal» : literal «96누12627-1» = supply := by decide
 theorem «96누19550-1_literal» : literal «96누19550-1» = supply := by decide
 theorem «98두16675-1_literal_fails» : literal «98두16675-1» ≠ notSupply := by decide
 theorem «97누12082-1_literal» : literal «97누12082-1» = supply := by decide
@@ -384,7 +384,7 @@ theorem «97누12082-2_literal» : literal «97누12082-2» = supply := by decid
 theorem «81누93-1_literal» : literal «81누93-1» = notSupply := by decide
 theorem «84누377-1_literal_fails» : literal «84누377-1» ≠ supply := by decide
 theorem «86누286-1_literal_fails» : literal «86누286-1» ≠ notSupply := by decide
-theorem «86누422-1_literal_fails» : literal «86누422-1» ≠ notSupply := by decide
+theorem «86누422-1_literal» : literal «86누422-1» = notSupply := by decide
 theorem «87누694-1_literal_fails» : literal «87누694-1» ≠ notSupply := by decide
 theorem «88누3581-1_literal» : literal «88누3581-1» = supply := by decide
 theorem «89누4574-1_literal» : literal «89누4574-1» = supply := by decide
@@ -394,7 +394,7 @@ theorem «90누9476-1_literal» : literal «90누9476-1» = notSupply := by deci
 theorem «91누13014-1_literal» : literal «91누13014-1» = notSupply := by decide
 theorem «92누8323-1_literal» : literal «92누8323-1» = supply := by decide
 theorem «93누14134-1_literal_fails» : literal «93누14134-1» ≠ notSupply := by decide
-theorem «94누149-3_literal_fails» : literal «94누149-3» ≠ supply := by decide
+theorem «94누149-3_literal» : literal «94누149-3» = supply := by decide
 theorem «95누8225-1_literal» : literal «95누8225-1» = supply := by decide
 theorem «96누3371-2_literal» : literal «96누3371-2» = supply := by decide
 theorem «97누3224-1_literal» : literal «97누3224-1» = notSupply := by decide

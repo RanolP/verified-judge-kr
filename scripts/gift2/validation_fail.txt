@@ -1,7 +1,4 @@
 # calibrated가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-2013두13266-1 # 기대 unlawful; date := 20060228, gratuitous := some true, civilGift := some false, specificRule := some t — 원심은 임대업에 사용하던 부동산을 호봉건업에 증여한 것은 단순한 부동산 증여일 뿐 사업양수도 등에 해당하지 않는다고 판단하였고, 대법원은 이를 수긍하였다. 따라서 법 제42조 제1항 제3호를 근거로
-2014두37924-1 # 기대 unlawful; date := 20060209, gratuitous := some true, specificRule := some true, specificMet := some  — 법은 재산의 무상사용에 따른 이익(제37조, 제41조의4, 제42조 제1항 제1호)과 용역의 무상제공에 따른 이익(제42조 제1항 제2호)을 구분하여 규정하므로, 금전 무상대여에 따른 이자 상당 이
-2014두40722-1 # 기대 unlawful; date := 20070514, gratuitous := some true, specificRule := some true, specificMet := some  — 법은 재산의 무상사용 이익과 용역의 무상제공 이익을 구분하여 규정하므로 금전 무상대여에 따른 이자 상당 이익은 법 제42조 제1항 제2호에 해당하지 않는다는 원심을 수긍하였다.
 
 2014두43516-1 # 기대 undetermined; date := 20160714, gratuitous := some true, specificRule := some true, specificMet := some  — 원고가 주식을 시가보다 현저히 낮은 가액으로 양수하여 차액 상당 이익을 얻었다고 보아 증여세가 부과되었다. 원심은 납부능력 유무를 부과처분 시점 기준으로 판단하여 처분을 위법하다고 보았으나, 대법원
 2015두45700-1 # 기대 unlawful; date := 20110420, civilGift := some false, specificRule := some true — 원고들과 특수관계 있는 소외인이 2011. 4. 20. 결손법인인 하이메트에 주식을 증여하자, 피고들은 실제 이익과 무관하게 시행령 조항에 따라 주식가액에 지분비율을 곱한 금액을 증여이익으로 간주하

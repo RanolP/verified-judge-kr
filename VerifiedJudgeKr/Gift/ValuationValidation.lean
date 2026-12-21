@@ -18,7 +18,7 @@ def «2012두7905-2» : Facts := { date := 20050520, method := .supplementary, a
 def «2015두49986-1» : Facts := { date := 20120618, method := .other, asset := some .other, marketExists := some false }
 
 /-- 2015두53046-1 (선고 20160928). 증여일은 2012. 7. 3.과 2012. 7. 19.(두 건)이며 모두 청약철회기간 경과 후다. 증여재산가액은 해지환급금 상당액(각 832,536,017원)으로 보아야 하는데, 납입보험료를 기준으로 처분이 전부 적법하다고 본 원심을 법리오해로 파기했다. -/
-def «2015두53046-1» : Facts := { date := 20160928, method := .other, asset := some .other, marketExists := some false }
+def «2015두53046-1» : Facts := { date := 20120703, method := .other, asset := some .other, marketExists := some false }
 
 /-- 2015두51613-1 (선고 20161013). 증여 당시 청약철회기간이 지나지 않아 보험료 환급권의 가액은 납입보험료 전액이고, 정기금 수급권 평가액이 이보다 낮으므로 납입보험료로 평가한 처분이 적법하다고 본 원심을 지지했다. 상증세법 제34조 제1항은 적용되지 않는다고 보았다. -/
 def «2015두51613-1» : Facts := { date := 20110110, method := .other, asset := some .other, marketExists := some false }
@@ -105,7 +105,7 @@ def «2024두62509-2» : Facts := { date := 20211231, method := .sale, asset := 
 def «2022두67357-1» : Facts := { date := 20190103, method := .supplementary, asset := some .other, marketExists := some true, supplementaryOk := some false }
 
 /-- 2025두32147-1 (선고 20260812). 원고가 상속세를 신고하지 않자 피고는 토지(답 1,064㎡)를 보충적 평가방법으로 71,075,200원으로 평가하고 세액 0원으로 결정했다. 이후 피고는 이 가액이 양도소득세 취득가액으로 의제된다며 경정청구를 거부했다. 대법원은 위 규정이 결정 가액이 객관성과 합리성을 갖춘 경우에만 적용된다고 보았다. 따라서 원고는 그에 우선하는 상속개시 당시 시가를 주장 -/
-def «2025두32147-1» : Facts := { date := 20141203, method := .supplementary, asset := some .land }
+def «2025두32147-1» : Facts := { date := 20141203, method := .supplementary, asset := some .land, marketExists := some true }
 
 /-- 2025두32147-2 (선고 20260812). 원심은 정상적인 거래가액이 있으면 시가 산정이 어려운 경우가 아니어서 보충적 평가를 할 수 없다고 전제했다. 비교 대상 토지와 면적이 다소 달라도 면적이 가액 산정의 중요한 요인이 아니므로, 그 거래가액을 기준으로 한 가액을 취득가액으로 보아 처분 전부를 취소했다. 대법원은 유사재산 법리에 비추어 이를 수긍했다. -/
 def «2025두32147-2» : Facts := { date := 20141203, method := .supplementary, asset := some .land, comparable := some true, marketExists := some true, supplementaryOk := some false }
@@ -141,7 +141,7 @@ theorem «2025두30615-1_ok» : calibrated «2025두30615-1» = unlawful := by d
 theorem «2024두62509-1_fail» : calibrated «2024두62509-1» ≠ undetermined := by decide
 theorem «2024두62509-2_fail» : calibrated «2024두62509-2» ≠ undetermined := by decide
 theorem «2022두67357-1_ok» : calibrated «2022두67357-1» = unlawful := by decide
-theorem «2025두32147-1_fail» : calibrated «2025두32147-1» ≠ unlawful := by decide
+theorem «2025두32147-1_ok» : calibrated «2025두32147-1» = unlawful := by decide
 theorem «2025두32147-2_ok» : calibrated «2025두32147-2» = unlawful := by decide
 
 /-! 비교: `literal`가 재현하면 `_literal`, 못 하면 `_literal_fails`. -/
@@ -177,7 +177,7 @@ theorem «2025두30615-1_literal» : literal «2025두30615-1» = unlawful := by
 theorem «2024두62509-1_literal_fails» : literal «2024두62509-1» ≠ undetermined := by decide
 theorem «2024두62509-2_literal_fails» : literal «2024두62509-2» ≠ undetermined := by decide
 theorem «2022두67357-1_literal» : literal «2022두67357-1» = unlawful := by decide
-theorem «2025두32147-1_literal_fails» : literal «2025두32147-1» ≠ unlawful := by decide
+theorem «2025두32147-1_literal» : literal «2025두32147-1» = unlawful := by decide
 theorem «2025두32147-2_literal» : literal «2025두32147-2» = unlawful := by decide
 
 /-- (id, 사실, 판례 결론) 목록. -/

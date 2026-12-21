@@ -93,7 +93,7 @@ def «2016두39573-1» : Facts :=
 /-- 2017두47519-1 (선고 20181228). 주식양수도가 경제적 합리성 없는 비정상 거래라 보기 어려움. -/
 def «2017두47519-1» : Facts :=
   { citation := { lawBefore := some 10423, decreeBefore := some 22035 },
-    fyStart := some 20090101, actDate := some 20090603,
+    fyStart := some 20090101, actDate := some 20090724,
     kind := .underpricedTransfer, price := .deviates, rationality := .present "주식양수도계약의 경제적 합리성" }
 
 /-- 2016두54213-1 (선고 20190530). 주식·경영권 일괄 매도 대금을 주식 수로 나눠 경영권 프리미엄을 특수관계 이사들에게 분여. -/
@@ -105,7 +105,7 @@ def «2016두54213-1» : Facts :=
 /-- 2017두44084-1 (선고 20200820). 경제적 합리성 없는 수익 없는 자산 매입(부인 금액 산정 방식은 별도 쟁점). -/
 def «2017두44084-1» : Facts :=
   { citation := { lawBefore := some 11128, decreeBefore := some 23589 },
-    fyStart := none, actDate := some 20050719,
+    fyStart := none, actDate := some 20100701,
     kind := .unprofitableAsset }
 
 /-- 2017두35165-1 (선고 20201210). 대표이사 대신 주식 매수가 비정상 거래라 보기 어려움. -/
@@ -142,13 +142,13 @@ def «2018두59182-1» : Facts :=
 def «2018두33005-1» : Facts :=
   { citation := { lawBefore := some 11128, decreeBefore := some 23589 },
     fyStart := some 20070101, actDate := none,
-    kind := .underpricedLending, price := .amounts 1583739000 0, actBefore := some 20090101 }
+    kind := .underpricedLending, price := .amounts 1583739000 0, actBefore := some 20120101 }
 
 /-- 2022두31570-4 (선고 20230518). 상표권 사용료 미수취. 72억여 원이 시가. -/
 def «2022두31570-4» : Facts :=
   { citation := { lawBefore := some 16008, decreeBefore := some 26981 },
     fyStart := some 20100101, actDate := none,
-    kind := .underpricedLending, price := .amounts 7247131508 0, actBefore := some 20120101 }
+    kind := .underpricedLending, price := .amounts 7247131508 0, actBefore := some 20150101 }
 
 /-- 2019두38472-1 (선고 20230601). 장외거래라 상증법 평가액이 시가. 저가양도. -/
 def «2019두38472-1» : Facts :=

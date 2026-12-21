@@ -15,7 +15,7 @@ open Verdict
 def «2014두44830-1» : Facts := { claim := .ordinary none none, claimDate := some 20110311, timely := some false }
 
 /-- 2014두5514-1 (선고 20150716). 뇌물 추징 확정·집행 → 소득 미실현 확정(전원합의체). -/
-def «2014두5514-1» : Facts := { claim := .subsequent .incomeUnrealized none }
+def «2014두5514-1» : Facts := { claim := .subsequent .incomeUnrealized (some 20110216) }
 
 /-- 2012두8885-1 (선고 20150723). 몰수된 부분 소득 미실현 확정. -/
 def «2012두8885-1» : Facts := { claim := .subsequent .incomeUnrealized none }

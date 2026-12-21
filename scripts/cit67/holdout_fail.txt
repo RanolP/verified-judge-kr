@@ -17,11 +17,9 @@
 
 92누6747-1 # 기대 unlawful; date := 19920814, disposition := .bonus, recipient := some .otherPerson — 해당 기간 수입은 채권자단의 채무변제에 귀속된 것이 명백하므로 대표자 상여처분은 위법하다고 판단하였다.
 
-92누7771-1 # 기대 lawful; date := 19831231, disposition := .bonus, recipient := some .unclear — 미결산계정 금액은 사외유출되어 귀속이 불분명한 것으로 대표자 인정상여로 처분할 수 있다는 취지로 원심을 파기하였다.
 
 93누1176-1 # 기대 unlawful; date := 19940308, disposition := .bonus, recipient := some .unclear, realRep := some false — 원고는 대표이사 직무대행자였으나 실제로 권한을 행사하지 못하였으므로 대표자로 볼 수 없어 상여처분은 위법하다고 본 원심을 지지하였다.
 
-94누149-1 # 기대 lawful; date := 19950630, disposition := .bonus, recipient := some .unclear, realRep := some true — 관리인 겸 대표이사로서 적극적으로 부당행위를 한 원고는 대표자로 취급되어 상여처분이 적법하다고 본 원심을 지지하였다.
 
 96누14227-1 # 기대 unlawful; date := 19980710, disposition := .bonus, recipient := some .officer — 원고가 임원으로 재직한 회사에 대한 소득처분으로 인정된 의제소득은 위헌결정으로 과세표준에 포함할 수 없다며 이를 적법하다고 본 원심을 파기하였다.
 

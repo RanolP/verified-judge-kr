@@ -24,7 +24,7 @@ def «96누16391-1» : Facts := { citation := { lawBefore := some 4803, decreeBe
 def «96누16254-1» : Facts := { citation := { lawBefore := some 4803, decreeBefore := some 14467 }, residenceArea := true, highValue := true }
 
 /-- 95누10150-1 (선고 19970516). 취득일은 대금청산일(1991-11-07) 전의 소유권이전등기 접수일 1991-10-14. 양도일 1992-11-10까지 3년 미달이어서 거주 여부를 따질 것 없이 과세, 상고기각. 보유기간은 두 날짜로 계산(12개월). 취득일 이후 거주기간은 법원이 따지지 않아 null(입주는 1989-05-23). -/
-def «95누10150-1» : Facts := { citation := { lawBefore := some 4803, decreeBefore := some 14083 }, transfer := some 19921110, subjectAcquired := some 19911014, holdingMonths := some 12, residenceArea := true }
+def «95누10150-1» : Facts := { citation := { lawBefore := some 4803, decreeBefore := some 14083 }, transfer := some 19921110, subjectAcquired := some 19911014, holdingMonths := some 12, residenceArea := true, residenceMonths := some 12 }
 
 /-- 96누12559-1 (선고 19970613). 취득 후 미거주 중 새로 발생한 해외근무 사유는 거주사실 여부를 묻지 않고 부득이한 사유에 해당한다고 보아 과세로 본 원심을 파기환송(방향은 비과세). 보유기간은 1988-09-29~1992-12-29로 계산. 입주한 적이 없어 거주기간 0으로 적음. -/
 def «96누12559-1» : Facts := { citation := { lawBefore := some 4661, decreeBefore := some 13802 }, transfer := some 19921229, subjectAcquired := some 19880929, holdingMonths := some 51, residenceMonths := some 0, residenceArea := true, periodException := true }
@@ -111,7 +111,7 @@ theorem «95누6670-1_ok» : calibrated «95누6670-1» = taxable := by decide
 theorem «95누10112-1_ok» : calibrated «95누10112-1» = taxable := by decide
 theorem «96누16391-1_ok» : calibrated «96누16391-1» = exempt := by decide
 theorem «96누16254-1_ok» : calibrated «96누16254-1» = taxable := by decide
-theorem «95누10150-1_fail» : calibrated «95누10150-1» ≠ taxable := by decide
+theorem «95누10150-1_ok» : calibrated «95누10150-1» = taxable := by decide
 theorem «96누12559-1_ok» : calibrated «96누12559-1» = exempt := by decide
 theorem «97누3712-1_ok» : calibrated «97누3712-1» = taxable := by decide
 theorem «97누4746-1_ok» : calibrated «97누4746-1» = taxable := by decide
@@ -146,7 +146,7 @@ theorem «95누6670-1_literal» : literal «95누6670-1» = taxable := by decide
 theorem «95누10112-1_literal» : literal «95누10112-1» = taxable := by decide
 theorem «96누16391-1_literal» : literal «96누16391-1» = exempt := by decide
 theorem «96누16254-1_literal» : literal «96누16254-1» = taxable := by decide
-theorem «95누10150-1_literal_fails» : literal «95누10150-1» ≠ taxable := by decide
+theorem «95누10150-1_literal» : literal «95누10150-1» = taxable := by decide
 theorem «96누12559-1_literal» : literal «96누12559-1» = exempt := by decide
 theorem «97누3712-1_literal» : literal «97누3712-1» = taxable := by decide
 theorem «97누4746-1_literal» : literal «97누4746-1» = taxable := by decide

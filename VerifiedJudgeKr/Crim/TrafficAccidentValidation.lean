@@ -27,10 +27,10 @@ def «2016도18941-1» : Facts := { date := 20150615, item := some .centerline, 
 def «2016도17442-1» : Facts := { date := 20170315, item := some .crosswalk, injuryOnly := some true, exceptionMet := some true }
 
 /-- 2016도21034-1 (선고 20170531). 트럭이 완전히 정차되어 있었더라도 사고가 트럭의 이동·정차 과정에서 발생하여 특례법상 교통사고에 해당하고, 트럭이 제4조 제1항의 보험에 가입되어 있으므로 운전자인 피고인 2에 대한 공소기각은 정당하다며 이 부분 검사 상고 기각. -/
-def «2016도21034-1» : Facts := { date := 20170531, insured := some true }
+def «2016도21034-1» : Facts := { date := 20170531, insured := some true, injuryOnly := some true }
 
 /-- 2016도21034-2 (선고 20170531). 피고인 1은 트럭을 운전하지 않았고 다른 회사의 작업팀장으로서 상하차 작업상 안전조치를 하지 않은 업무상 과실로 기소되었으므로, 공소사실이 인정되면 특례법이 적용되는 운전자가 아니라 형법 제268조의 죄책을 진다. 피고인 2와 같이 특례법을 적용해 공소기각한 1심·원심을 파기하고 1심법원에 환송. -/
-def «2016도21034-2» : Facts := { date := 20170531, insured := some true }
+def «2016도21034-2» : Facts := { date := 20170531, insured := some true, injuryOnly := some true }
 
 /-- 2017도9392-1 (선고 20171129). 원심은 회전교차로 표지와 유도표시가 회전방향 지시일 뿐 통행금지 안전표지가 아니라며 종합보험 가입을 이유로 공소기각. 대법원은 이들 표지가 화살표 반대방향 진행을 금지하는 안전표지이므로 역주행은 단서 제1호 해당이라며 원심 파기환송. -/
 def «2017도9392-1» : Facts := { date := 20160514, item := some .signal, injuryOnly := some true, exceptionMet := some true, insured := some true }

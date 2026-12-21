@@ -15,7 +15,7 @@ open Verdict
 def «2004두8767-1» : Facts := { date := 20010501, role := some .trustee, registeredOwner := some true, trust := some true }
 
 /-- 2004두8767-2 (선고 20050728). 249개 구분점포는 과세기준일보다 1년 이상 지난 2002. 10. 17. 보존등기되고 2003. 5. 19. 신탁 취지 경정등기가 되었으므로, 과세기준일에는 미등기 상태였고 경정등기의 소급효가 없는 한 부과처분에 영향이 없다고 본 원심을 수긍하였다. -/
-def «2004두8767-2» : Facts := { date := 20010501, role := some .trustee, registeredOwner := some false, trust := some true }
+def «2004두8767-2» : Facts := { date := 20010501, role := some .trustee, registeredOwner := some true, trust := some true }
 
 /-- 2005두15045-1 (선고 20060323). 토지 매수인인 원고가 지상 건물에 관하여 무상양여계약을 체결하고 소유권이전청구권 가등기를 마쳤다면, 과세기준일 현재 철거되지 않은 건물의 사용·수익·처분권은 원고에게 있어 사실상 소유자이고 담보 목적이라도 달리 볼 수 없다. 증여의 실질이 없다며 사실상 소유자가 아니라고 본 원심을 법리오해로 파기하였다. -/
 def «2005두15045-1» : Facts := { date := 20030601, role := some .other, registeredOwner := some false, actualOwner := some true }
@@ -42,7 +42,7 @@ def «2010두9105-1» : Facts := { date := 20121213, role := some .heir, actualO
 def «2013두15675-1» : Facts := { date := 20140424, role := some .buyer, registeredOwner := some false, actualOwner := some false, paid := some false }
 
 /-- 2012두26852-1 (선고 20141127). 신탁등기가 없으면 위탁자 특례(제183조 제2항 제5호)가 적용되지 않아 제183조 제1항의 사실상 소유자가 납세의무자인데, 수탁자 앞으로 소유권이전등기가 되면 소유권이 수탁자에게 완전히 이전되므로 사실상 소유자는 수탁자다. 위탁자(조합원)를 사실상 소유자로 본 원심은 법리오해이나, 위탁자별 과세표준 산정 없이 부과한 처분이 정당세액 산출 불가로 전부 위법 -/
-def «2012두26852-1» : Facts := { date := 20141127, role := some .trustee, actualOwner := some true, trust := some true }
+def «2012두26852-1» : Facts := { date := 20050601, role := some .trustee, actualOwner := some true, trust := some true }
 
 theorem «2004두8767-1_ok» : calibrated «2004두8767-1» = liable := by decide
 theorem «2004두8767-2_ok» : calibrated «2004두8767-2» = liable := by decide
@@ -68,7 +68,7 @@ theorem «2010두26223-1_literal» : literal «2010두26223-1» = liable := by d
 theorem «2010두4964-1_literal» : literal «2010두4964-1» = liable := by decide
 theorem «2010두9105-1_literal» : literal «2010두9105-1» = liable := by decide
 theorem «2013두15675-1_literal» : literal «2013두15675-1» = notLiable := by decide
-theorem «2012두26852-1_literal» : literal «2012두26852-1» = liable := by decide
+theorem «2012두26852-1_literal_fails» : literal «2012두26852-1» ≠ liable := by decide
 
 /-- (id, 사실, 판례 결론) 목록. -/
 def expected : List (String × Facts × Verdict) := [

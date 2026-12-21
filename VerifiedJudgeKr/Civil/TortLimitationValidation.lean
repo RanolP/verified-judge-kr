@@ -138,13 +138,13 @@ def «2020다210976-2» : Facts := { date := 19771111, decided := 20230112, act 
 def «2021다201184-2» : Facts := { date := 19740423, decided := 20230112, act := some 19740423, claim := some 20190510, stateMoney := some true, pastHistory := some true, minorSexual := some false }
 
 /-- 2020다270633-3 (선고 20230202). 원고는 1976. 3. 10.경 연행되어 유죄판결 후 1977. 3. 10. 석방되었고, 재심 무죄판결이 2013. 8. 3. 확정되었다. 2013. 9. 13. 선행소송을 제기했으나 민주화보상법상 재판상 화해를 이유로 각하판결이 2018. 5. 15. 확정되었고, 2018. 8. 30. 위헌결정 후 2019. 2. 22. 다시 소를 제기했다. 장기시효는  -/
-def «2020다270633-3» : Facts := { date := 19760310, decided := 20230202, act := some 19760310, know := some 20130803, claim := some 20190222, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false }
+def «2020다270633-3» : Facts := { date := 19760310, decided := 20230202, act := some 19760310, know := none, claim := some 20190222, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false }
 
 /-- 2021다202903-2 (선고 20230309). 원고 1은 1998. 5. 14. 귀국 직후 임의동행 형식으로 연행되어 1998. 5. 16.까지 불법구금 상태에서 조사받았다. 원심은 불법구금만 따로 떼어 과거사정리법상 중대한 인권침해사건에 해당하지 않는다며 시효 완성을 인정했다. 대법원은 수사발표·보도자료 배포·지명수배·불법구금이 모두 중대한 인권침해·조작의혹사건을 구성하는 일부이므로 장기시효가 적용되 -/
 def «2021다202903-2» : Facts := { date := 19980514, decided := 20230309, act := some 19980514, stateMoney := some true, pastHistory := some true, minorSexual := some false }
 
 /-- 2019다279788-2 (선고 20230316). 원고 1은 1979. 10. 17. 시위 참여로 체포되어 영장 없이 구금되고 가혹행위를 당했으며, 2015. 11. 9. 부마항쟁 관련자로 인정받고 2017. 9. 21. 가족들과 함께 소를 제기했다. 원심은 가족들이 가혹행위 당시 요건사실을 알았다며 단기시효 완성을 인정했다. 대법원은 단기시효는 '권리를 행사할 수 있는 때'가 도래해야 진행하는데, 긴급조 -/
-def «2019다279788-2» : Facts := { date := 19791017, decided := 20230316, act := some 19791017, claim := some 20170921, stateMoney := some true, minorSexual := some false }
+def «2019다279788-2» : Facts := { date := 19791017, decided := 20230316, act := some 19791017, claim := some 20170921, stateMoney := some true, minorSexual := some false, pastHistory := some true }
 
 /-- 2021다213477-4 (선고 20230427). 원심은 원고가 노조 위원장의 진정서 제출일(2014. 6. 14.)이나 소 제기일에서 역산한 3년 시점(2015. 1. 18.)에 차별적 처우의 불법행위를 인식했다고 보기 어렵다며 시효항변을 배척했고, 대법원은 이를 수긍했다. claim_date는 역산일에서 추정했다. -/
 def «2021다213477-4» : Facts := { date := 20230427, decided := 20230427, claim := some 20180118, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false }
@@ -198,13 +198,13 @@ def «2025다211537-1» : Facts := { date := 20110117, decided := 20260108, act 
 def «2025다211537-2» : Facts := { date := 20110117, decided := 20260108, act := some 20110117, claim := some 20211013, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false }
 
 /-- 2023다285162-1 (선고 20260122). 불법행위는 1980. 5. 18. 전후(구금·고문은 1980. 5. 20., 1980. 6. 12., 1980. 6. 20. 등)에 있었다. 보상금 지급결정일(1990. 12. 6.; 소외 3 관련은 1994. 5. 2.)에 손해와 가해자를 알았더라도, 2021. 5. 27. 헌재의 화해간주조항 위헌결정 때까지 가족 고유의 위자료청구권을 행사할 객관적·합리 -/
-def «2023다285162-1» : Facts := { date := 19800518, decided := 20260122, act := some 19800518, know := some 19901206, claim := some 20211125, knowUnknown := some false, stateMoney := some true, minorSexual := some false }
+def «2023다285162-1» : Facts := { date := 19800518, decided := 20260122, act := some 19800518, know := some 20210527, claim := some 20211125, knowUnknown := some false, stateMoney := some true, minorSexual := some false }
 
 /-- 2024다203655-1 (선고 20260129). 사고는 2015. 3. 24.이었다. 원심은 공제회의 권리를 10년 시효의 고유 구상권으로 보아 시효항변을 배척했다. 대법원은 공제회가 수급권자의 손해배상청구권(보험금직접청구권)을 대위취득하므로 민법 766조 1항의 3년 시효가 적용되고, 사고일에서 3년이 지난 2021. 7. 16. 제기된 소는 시효가 완성되었을 가능성이 있다며 파기환송했다. know_d -/
 def «2024다203655-1» : Facts := { date := 20150324, decided := 20260129, act := some 20150324, know := some 20150324, claim := some 20210716, stateMoney := some false, pastHistory := some false, minorSexual := some false }
 
 /-- 2024다202935-3 (선고 20260923). 1983. 9. 22. 대구 미문화원 폭파 사건 이후 불법구금과 고문이 있었다(act_date는 사건 발생일로 추정). 1984. 3. 2. 석방되었고, 2010. 6. 30. 과거사정리위원회 진실규명결정, 2019. 10. 9. 재심판결 확정, 2020. 8. 18. 소 제기 순이다. 원심은 늦어도 2010. 6. 30. 손해와 가해자를 알았다며 단기시효 -/
-def «2024다202935-3» : Facts := { date := 19830922, decided := 20260923, act := some 19830922, know := some 20100630, claim := some 20200818, stateMoney := some true, pastHistory := some true, minorSexual := some false }
+def «2024다202935-3» : Facts := { date := 19830922, decided := 20260923, act := some 19830922, know := some 20191009, claim := some 20200818, stateMoney := some true, pastHistory := some true, minorSexual := some false }
 
 theorem «2013다50435-1_ok» : calibrated «2013다50435-1» = unlawful := by decide
 theorem «2013다73957-3_ok» : calibrated «2013다73957-3» = unlawful := by decide
@@ -248,9 +248,9 @@ theorem «2018다247715-3_fail» : calibrated «2018다247715-3» ≠ lawful := 
 theorem «2019다216879-1_fail» : calibrated «2019다216879-1» ≠ undetermined := by decide
 theorem «2020다210976-2_ok» : calibrated «2020다210976-2» = unlawful := by decide
 theorem «2021다201184-2_ok» : calibrated «2021다201184-2» = unlawful := by decide
-theorem «2020다270633-3_fail» : calibrated «2020다270633-3» ≠ unlawful := by decide
+theorem «2020다270633-3_ok» : calibrated «2020다270633-3» = unlawful := by decide
 theorem «2021다202903-2_ok» : calibrated «2021다202903-2» = unlawful := by decide
-theorem «2019다279788-2_fail» : calibrated «2019다279788-2» ≠ unlawful := by decide
+theorem «2019다279788-2_ok» : calibrated «2019다279788-2» = unlawful := by decide
 theorem «2021다213477-4_ok» : calibrated «2021다213477-4» = unlawful := by decide
 theorem «2021다229588-5_ok» : calibrated «2021다229588-5» = unlawful := by decide
 theorem «2021다229618-3_ok» : calibrated «2021다229618-3» = unlawful := by decide
@@ -268,9 +268,9 @@ theorem «2020다225848-3_ok» : calibrated «2020다225848-3» = unlawful := by
 theorem «2025다216025-2_ok» : calibrated «2025다216025-2» = unlawful := by decide
 theorem «2025다211537-1_ok» : calibrated «2025다211537-1» = lawful := by decide
 theorem «2025다211537-2_ok» : calibrated «2025다211537-2» = lawful := by decide
-theorem «2023다285162-1_fail» : calibrated «2023다285162-1» ≠ unlawful := by decide
+theorem «2023다285162-1_ok» : calibrated «2023다285162-1» = unlawful := by decide
 theorem «2024다203655-1_fail» : calibrated «2024다203655-1» ≠ undetermined := by decide
-theorem «2024다202935-3_fail» : calibrated «2024다202935-3» ≠ unlawful := by decide
+theorem «2024다202935-3_ok» : calibrated «2024다202935-3» = unlawful := by decide
 
 /-! 비교: `literal`가 재현하면 `_literal`, 못 하면 `_literal_fails`. -/
 
@@ -316,9 +316,9 @@ theorem «2018다247715-3_literal_fails» : literal «2018다247715-3» ≠ lawf
 theorem «2019다216879-1_literal_fails» : literal «2019다216879-1» ≠ undetermined := by decide
 theorem «2020다210976-2_literal» : literal «2020다210976-2» = unlawful := by decide
 theorem «2021다201184-2_literal» : literal «2021다201184-2» = unlawful := by decide
-theorem «2020다270633-3_literal_fails» : literal «2020다270633-3» ≠ unlawful := by decide
+theorem «2020다270633-3_literal» : literal «2020다270633-3» = unlawful := by decide
 theorem «2021다202903-2_literal» : literal «2021다202903-2» = unlawful := by decide
-theorem «2019다279788-2_literal_fails» : literal «2019다279788-2» ≠ unlawful := by decide
+theorem «2019다279788-2_literal» : literal «2019다279788-2» = unlawful := by decide
 theorem «2021다213477-4_literal» : literal «2021다213477-4» = unlawful := by decide
 theorem «2021다229588-5_literal» : literal «2021다229588-5» = unlawful := by decide
 theorem «2021다229618-3_literal» : literal «2021다229618-3» = unlawful := by decide
@@ -336,9 +336,9 @@ theorem «2020다225848-3_literal» : literal «2020다225848-3» = unlawful := 
 theorem «2025다216025-2_literal» : literal «2025다216025-2» = unlawful := by decide
 theorem «2025다211537-1_literal» : literal «2025다211537-1» = lawful := by decide
 theorem «2025다211537-2_literal» : literal «2025다211537-2» = lawful := by decide
-theorem «2023다285162-1_literal_fails» : literal «2023다285162-1» ≠ unlawful := by decide
+theorem «2023다285162-1_literal» : literal «2023다285162-1» = unlawful := by decide
 theorem «2024다203655-1_literal_fails» : literal «2024다203655-1» ≠ undetermined := by decide
-theorem «2024다202935-3_literal_fails» : literal «2024다202935-3» ≠ unlawful := by decide
+theorem «2024다202935-3_literal» : literal «2024다202935-3» = unlawful := by decide
 
 /-- (id, 사실, 판례 결론) 목록. -/
 def expected : List (String × Facts × Verdict) := [

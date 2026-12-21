@@ -69,7 +69,7 @@ def «2010두27622-3» : Facts := { date := 20031231, claimedYear := false, item
 def «2008두20871-1» : Facts := { date := 20041231, claimedYear := false, item := some .interest, fixed := some true, statutory := some true, laterEvent := some true }
 
 /-- 2009두13160-1 (선고 20110908). 비영업대금 이자는 약정 지급일 도래 시 확정되는 것이 원칙이나, 처분 전에 채무자 도산 등으로 회수불능이 객관적으로 명백하면 과세대상이 아니다. 채무자 알디에스 부도 후 흡수합병한 피에스타도 변제 자력이 없었던 사정 등에 비추어 처분 당시(2005. 11. 1.) 대여원리금 채권은 회수불능이 객관적으로 명백하다고 볼 여지가 많은데도 처분을 적법하다고 본 원 -/
-def «2009두13160-1» : Facts := { date := 20041231, claimedYear := false, item := some .interest, fixed := some false, statutory := some true, laterEvent := some true }
+def «2009두13160-1» : Facts := { date := 20041231, claimedYear := false, item := some .interest, fixed := some false, statutory := some false, laterEvent := some true }
 
 /-- 2010두22597-1 (선고 20120509). 하위 종중의 가처분으로 사업시행자가 수용보상금을 공탁한 것은 과실 없이 보상금을 받을 자를 알 수 없어 한 공탁이고, 원고는 분쟁 판결 확정 전에는 공탁금 권리자로 인정받을 수 없었으므로 양도소득은 판결 확정일(2010. 5. 13.)에 비로소 성숙·확정되었다. 공탁일을 양도시기로 보아 2005. 5. 확정신고·납부의무 불이행을 이유로 한 가산세 처분을 적 -/
 def «2010두22597-1» : Facts := { date := 20041231, claimedYear := false, item := some .realEstate, fixed := some false, statutory := some true }

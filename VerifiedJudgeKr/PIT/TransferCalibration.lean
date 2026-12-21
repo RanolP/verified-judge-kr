@@ -57,7 +57,7 @@ def «2002두6422-1» : Facts := { date := 20031114, cause := some .divorceDivis
 def «2002두6149-1» : Facts := { date := 19960401, cause := some .readjustment, transferred := some true, void := some false, rescinded := some false, ownerTaxed := some true }
 
 /-- 2010두15452-1 (선고 20101209). 매도·교환·현물출자 이외의 사유라도 자산이 유상으로 사실상 이전되면 양도이고, 건물 시가 상당 보상금 지급 약정으로 지방공사가 가등기를 마치고 철거할 수 있게 되었으므로 건물이 사실상 유상 이전되었다고 본 원심을 지지했다. 원고들의 양도 개념·실질과세 법리오해 주장을 배척했다. -/
-def «2010두15452-1» : Facts := { date := 20101209, cause := some .expropriation, forValue := some true, transferred := some true, void := some false, rescinded := some false, ownerTaxed := some true }
+def «2010두15452-1» : Facts := { date := 20070907, cause := some .expropriation, forValue := some true, transferred := some true, void := some false, rescinded := some false, ownerTaxed := some true }
 
 /-- 2010두23644-1 (선고 20110721). (전원합의체) 토지거래허가를 배제·잠탈할 목적의 매매·전매계약은 확정적으로 무효이나, 최종매수인 명의 이전등기가 말소되지 않고 남아 있고 원고가 전매대금을 반환하지 않고 보유하고 있으면 예외적으로 양도소득세 과세대상이라고 했다. 계약이 무효이므로 양도가 아니라고 본 원심을 파기하고 종전 95누18383 전원합의체 판결 등을 변경했다. 대법관 6인의 반대의견 -/
 def «2010두23644-1» : Facts := { date := 20110721, cause := some .sale, forValue := some true, transferred := some true, void := some true, retained := some true, rescinded := some false, ownerTaxed := some true }

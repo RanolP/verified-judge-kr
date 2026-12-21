@@ -18,13 +18,13 @@ def «96누3272-2» : Facts := { date := 19970211, gratuitous := some true, spec
 def «95누18383-1» : Facts := { date := 19910308, gratuitous := some false, civilGift := some false, specificRule := some false }
 
 /-- 96누5032-1 (선고 19970328). 건축비를 분양대금으로 충당하기로 한 공동사업으로 연립주택을 신축하고 공유 보존등기를 하였으나 처분 당시까지 분양·임대가 계속되어 건축비 실제 출자액이 확정되지 않았으므로 증여 여부도 확정되지 않았다. 원고들(미성년 자녀) 명의 부분을 증여로 볼 수 없다고 한 원심을 지지하고, 원고들이 무자력이라는 등 피고 주장을 배척하였다. -/
-def «96누5032-1» : Facts := { date := 19970328, specificRule := some false }
+def «96누5032-1» : Facts := { date := 19970328, specificRule := some false, civilGift := some false }
 
 /-- 97누7493-1 (선고 19970905). 증여세 납세의무자는 수증자이고 증여자의 납부의무는 종된 채무이므로, 시행령 제38조에 따라 증여자가 직접 납부책임을 지는 경우가 아닌 한 증여자의 증여세 대납은 수증자에 대한 새로운 증여이다. 망인이 1991. 12. 21. 원고의 증여세를 대납한 것을 과세대상으로 본 원심을 지지하였다. -/
 def «97누7493-1» : Facts := { date := 19911221, gratuitous := some true, specificRule := some false, excluded := some false }
 
 /-- 96누4725-1 (선고 19971128). 원심은 제1부동산 가액 중 위자료 5억 원을 제외한 재산분할 상당액은 구 상속세법 제29조의2 제1항 제1호에 의해 과세대상이라 하였다. 그러나 헌법재판소가 96헌바14로 위 조항 중 재산분할 초과분 과세 부분을 위헌결정하여 당해 사건에 소급효가 미치므로 처분은 법률상 근거 없는 위법한 처분이 되었다고 직권으로 판단하여 원고 패소 부분을 파기하였다. -/
-def «96누4725-1» : Facts := { date := 19911209, gratuitous := some false, civilGift := some false, specificRule := some true }
+def «96누4725-1» : Facts := { date := 19911209, gratuitous := some false, civilGift := some false, specificRule := some true, specificMet := some false }
 
 /-- 96누4725-2 (선고 19971128). 원심은 5억 원을 위자료로 보아 증여세 부과대상에서 제외하였다. 피고는 위자료 인정이 과다하다고 다투었으나, 그 금액이 재산분할에 해당하더라도 증여세 부과의 법적 근거가 없으므로 피고 상고를 기각하였다. -/
 def «96누4725-2» : Facts := { date := 19911209, gratuitous := some false, civilGift := some false, excluded := some true }
@@ -43,7 +43,7 @@ def «98두11830-1» : Facts := { date := 19990921, gratuitous := some true, civ
 
 theorem «96누3272-2_ok» : calibrated «96누3272-2» = lawful := by decide
 theorem «95누18383-1_ok» : calibrated «95누18383-1» = unlawful := by decide
-theorem «96누5032-1_fail» : calibrated «96누5032-1» ≠ unlawful := by decide
+theorem «96누5032-1_ok» : calibrated «96누5032-1» = unlawful := by decide
 theorem «97누7493-1_ok» : calibrated «97누7493-1» = lawful := by decide
 theorem «96누4725-1_ok» : calibrated «96누4725-1» = unlawful := by decide
 theorem «96누4725-2_ok» : calibrated «96누4725-2» = unlawful := by decide
@@ -56,9 +56,9 @@ theorem «98두11830-1_ok» : calibrated «98두11830-1» = lawful := by decide
 
 theorem «96누3272-2_literal» : literal «96누3272-2» = lawful := by decide
 theorem «95누18383-1_literal» : literal «95누18383-1» = unlawful := by decide
-theorem «96누5032-1_literal_fails» : literal «96누5032-1» ≠ unlawful := by decide
+theorem «96누5032-1_literal» : literal «96누5032-1» = unlawful := by decide
 theorem «97누7493-1_literal» : literal «97누7493-1» = lawful := by decide
-theorem «96누4725-1_literal_fails» : literal «96누4725-1» ≠ unlawful := by decide
+theorem «96누4725-1_literal» : literal «96누4725-1» = unlawful := by decide
 theorem «96누4725-2_literal» : literal «96누4725-2» = unlawful := by decide
 theorem «98두2164-1_literal» : literal «98두2164-1» = lawful := by decide
 theorem «98두15177-1_literal» : literal «98두15177-1» = lawful := by decide

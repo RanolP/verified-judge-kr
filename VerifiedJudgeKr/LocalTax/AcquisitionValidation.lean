@@ -72,13 +72,13 @@ def «2017두74672-1» : Facts := { date := 20131231, branch := .acquire, kind :
 def «2015두57345-1» : Facts := { date := 20180913, branch := .acquire, kind := some .purchase, registered := some true, rescinded := some false, role := some .buyer }
 
 /-- 2018두38345-1 (선고 20180913). 원고는 잔금을 다 지급하지 않았으나 2013. 2. 25. 소유권이전등기를 마쳐 취득하였고, 이후 잔금지체로 계약 해제를 확인하는 조정갈음결정(2015. 12. 12.)이 확정되었더라도 이미 성립한 조세채권에 영향이 없어 경정청구 사유가 아니라는 원심을 지지하였다. -/
-def «2018두38345-1» : Facts := { date := 20170327, branch := .acquire, kind := some .purchase, paid := some false, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .buyer }
+def «2018두38345-1» : Facts := { date := 20130225, branch := .acquire, kind := some .purchase, paid := some false, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .buyer }
 
 /-- 2018두44753-1 (선고 20181004). 주식 취득 경위·목적(워크아웃 무상감자 이행), 취득 직후 채권은행에 처분권 일임과 경영권포기·의결권 위임으로 회사가 채권단 공동관리에 들어간 점 등을 종합하면 지분 증가분만큼 지배권이 실질적으로 증가했다고 보기 어렵다고 하였다. 취득 시점만을 기준으로 지배력 증가를 인정하고 이후 포기각서 제출은 영향이 없다고 본 원심을 파기환송하였다. -/
 def «2018두44753-1» : Facts := { date := 20131231, branch := .oligopoly, ratioBefore := some 5996, ratioAfter := some 7620, atEstablishment := some false, actualControl := some false, acquisitionAct := some true }
 
 /-- 2018두49376-1 (선고 20181109). 명의수탁자 소외인은 명의 대여자에 불과하고 주주권을 실질적으로 행사한 것은 원고이므로 명의개서 전후 원고의 실질 소유비율은 동일하여 지분율 증가에 해당하지 않는다고 보았다. 실질 지배가 없었다며 처분이 적법하다고 본 원심을 파기환송하였다. -/
-def «2018두49376-1» : Facts := { date := 20151231, branch := .oligopoly, ratioBefore := some 8100, ratioAfter := some 9697, atEstablishment := some false, actualControl := some true, acquisitionAct := some false }
+def «2018두49376-1» : Facts := { date := 20151231, branch := .oligopoly, ratioBefore := some 9697, ratioAfter := some 9697, atEstablishment := some false, actualControl := some true, acquisitionAct := some false }
 
 /-- 2016두42487-1 (선고 20191031). 신탁으로 수탁자 명의로 이전된 토지의 지목이 사실상 변경되어 가액이 증가한 경우 위탁자가 지목을 변경했더라도 간주취득세 납세의무자는 수탁자(원고)라고 보았다. 원심의 판단을 지지하였다. -/
 def «2016두42487-1» : Facts := { date := 20131231, branch := .acquire, kind := some .other, role := some .other }
@@ -99,10 +99,10 @@ def «2020두49997-1» : Facts := { date := 20171231, branch := .acquire, kind :
 def «2025두33790-1» : Facts := { date := 20250925, branch := .acquire, kind := some .gift, registered := some false, role := some .other }
 
 /-- 2025두33508-1 (선고 20251016). 발기설립 시 현물출자는 주주 지위 취득을 반대급부로 하므로 설립등기 시에 반대급부 전부 이행이 이루어지고, 발기인이 2020. 4. 14. 주식을 교부받은 것만으로는 사실상 취득이 아니며 설립등기일인 2020. 8. 12.에 납세의무가 성립한다고 하였다. 주식 인수일에 취득했다고 보아 개정 전 감면규정을 적용한 원심을 파기환송하였다(과세처분 적법 방향). -/
-def «2025두33508-1» : Facts := { date := 20200812, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, role := some .buyer }
+def «2025두33508-1» : Facts := { date := 20200812, branch := .acquire, kind := some .purchase, paid := some true, registered := some true, role := some .buyer }
 
 /-- 2025두34929-1 (선고 20260108). 각 신탁계약은 소유권을 최초 위탁자에게 실질적으로 유보시키고 수탁자의 관리·처분권을 확정적으로 박탈하여 신탁법상 신탁이 아니고, 조세회피 목적의 명의신탁으로서 부동산실명법상 무효라고 본 원심을 지지하였다. 이에 따라 원고들이 위탁자 지위를 이전받아 취득한 것으로 본 처분은 위법하다는 결론을 유지하였다. -/
-def «2025두34929-1» : Facts := { date := 20220127, branch := .acquire, kind := some .purchase, nominee := some .twoParty, role := some .other }
+def «2025두34929-1» : Facts := { date := 20220127, branch := .acquire, kind := some .purchase, nominee := some .twoParty, role := some .other, registered := some false, paid := some true }
 
 /-- 2025두35008-1 (선고 20260212). 신탁계약이 수탁자의 관리·처분권을 전부 박탈하고 위탁자가 언제든 회수할 수 있어 신탁의 본질에 반하므로 신탁법상 신탁이 아니라 부동산실명법상 무효인 명의신탁에 불과하고, 원고도 위탁자 지위를 유효하게 이전받지 못했다고 볼 여지가 크다고 하였다. 제7조 제15항에 따른 취득으로 보아 처분을 적법하다고 한 원심을 법리오해·심리미진으로 파기환송하였다. -/
 def «2025두35008-1» : Facts := { date := 20210428, branch := .acquire, kind := some .gift, nominee := some .twoParty, role := some .other }
@@ -172,7 +172,7 @@ theorem «2017두74672-1_literal» : literal «2017두74672-1» = liable := by d
 theorem «2015두57345-1_literal» : literal «2015두57345-1» = liable := by decide
 theorem «2018두38345-1_literal» : literal «2018두38345-1» = liable := by decide
 theorem «2018두44753-1_literal_fails» : literal «2018두44753-1» ≠ notLiable := by decide
-theorem «2018두49376-1_literal_fails» : literal «2018두49376-1» ≠ notLiable := by decide
+theorem «2018두49376-1_literal» : literal «2018두49376-1» = notLiable := by decide
 theorem «2016두42487-1_literal_fails» : literal «2016두42487-1» ≠ liable := by decide
 theorem «2019두53075-1_literal» : literal «2019두53075-1» = liable := by decide
 theorem «2019두53075-2_literal» : literal «2019두53075-2» = liable := by decide

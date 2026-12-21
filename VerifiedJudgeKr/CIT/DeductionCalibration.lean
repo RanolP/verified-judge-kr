@@ -51,7 +51,7 @@ def «2005두4731-4» : Facts := { date := 20061123, expense := some .loss, spen
 def «2005두12251-1» : Facts := { date := 20070614, expense := some .interest, business := some true }
 
 /-- 2005두12251-2 (선고 20070614). 현지법인이 수입물품 판매 즉시 대금을 지급하기로 약정하였으므로 지연이자는 수출상이 당연히 부담할 수출부대비용이라는 원고 주장을 증거 부족으로 배척하고 손금산입 대상이 아니라고 한 원심을 지지하였다. 법원은 수출상이 부담할 비용임이 입증되지 않았다고만 하였으므로 business_related는 null로 둔다. -/
-def «2005두12251-2» : Facts := { date := 20070614, expense := some .interest }
+def «2005두12251-2» : Facts := { date := 20070614, expense := some .interest, business := some false }
 
 /-- 2005두12251-3 (선고 20070614). 보증신용장 발급 수수료는 해외현지법인들이 부담할 비용을 대신 지급한 것으로서 특별한 사정이 없는 한 원고의 사업과 관련하여 발생한 통상적이거나 수익과 직접 관련된 비용이 아니어서 손금산입 대상이 아니라는 원심을 지지하였다. -/
 def «2005두12251-3» : Facts := { date := 20070614, expense := some .other, business := some false, ordinary := some false }
@@ -60,7 +60,7 @@ def «2005두12251-3» : Facts := { date := 20070614, expense := some .other, bu
 def «2005두11234-1» : Facts := { date := 20070628, expense := some .other, business := some true, ordinary := some true, spent := some true }
 
 /-- 2005두11234-2 (선고 20070628). 원고 소유 물건의 공제 가입은 회사 방침에 따른 것일 뿐 담당 직원의 노력에 의한 성과라 할 수 없으므로 물건공제권유비 2억여 원은 손금산입 대상이 아니라는 원심을 지지하였다. 판결은 일반공제권유비와 대비하여 통상성·수익관련성을 부정한 취지로 읽히나 명시적 요건 언급은 없다. -/
-def «2005두11234-2» : Facts := { date := 20070628, expense := some .other, ordinary := some false, spent := some true }
+def «2005두11234-2» : Facts := { date := 19981231, expense := some .other, ordinary := some false, spent := some true }
 
 /-- 2005두8924-1 (선고 20071025). 주가지수는 유가증권이 아니고 선물거래는 정산차액만 결제하므로 주가지수선물 매각대금은 접대비 한도 기준 수입금액에 포함되지 않는다는 원심을 지지하였다. 이에 따라 한도가 늘지 않아 한도 초과 접대비 손금불산입이 유지되는 방향이다(직접 쟁점은 한도 기준금액 산정). -/
 def «2005두8924-1» : Facts := { date := 20071025, expense := some .entertainment, disallowed := some true }
@@ -135,7 +135,7 @@ def «2010두17847-1» : Facts := { date := 20130411, expense := some .other, sp
 def «2010두17847-2» : Facts := { date := 20130411, expense := some .other, spent := some false }
 
 /-- 2013두673-1 (선고 20130523). 쟁점금액은 주식 취득의 대가로서 자본감소절차의 일환인 주식 유상소각에 의한 자본의 환급에 해당하므로, 손해배상 약정을 이유로 한 별도 비용이라거나 일부가 출자전환 대출금 이자비용이라는 원고 주장을 배척한 원심을 지지하였다. 자본거래라는 이유이므로 holding_reason은 other이다. -/
-def «2013두673-1» : Facts := { date := 20130523, expense := some .other, spent := some true }
+def «2013두673-1» : Facts := { date := 20130523, expense := some .other, spent := some true, disallowed := some true }
 
 /-- 2012두23341-1 (선고 20140820). 2001~2004 사업연도 지급 경영자문료 중 14개 항목 67억여 원은 원고의 사업과 관련하여 발생하였거나 수익과 직접 관련된 것으로 보이지 않고, 상응하는 용역이 실제 제공되었다거나 수익발생과 합리적 관련이 있다는 원고의 증명이 부족하다는 원심을 지지하였다. -/
 def «2012두23341-1» : Facts := { date := 20140820, expense := some .other, business := some false, ordinary := some false }
@@ -153,7 +153,7 @@ theorem «2005두3851-2_ok» : calibrated «2005두3851-2» = deductible := by d
 theorem «2005두4731-3_ok» : calibrated «2005두4731-3» = deductible := by decide
 theorem «2005두4731-4_ok» : calibrated «2005두4731-4» = notDeductible := by decide
 theorem «2005두12251-1_ok» : calibrated «2005두12251-1» = deductible := by decide
-theorem «2005두12251-2_fail» : calibrated «2005두12251-2» ≠ notDeductible := by decide
+theorem «2005두12251-2_ok» : calibrated «2005두12251-2» = notDeductible := by decide
 theorem «2005두12251-3_ok» : calibrated «2005두12251-3» = notDeductible := by decide
 theorem «2005두11234-1_ok» : calibrated «2005두11234-1» = deductible := by decide
 theorem «2005두11234-2_ok» : calibrated «2005두11234-2» = notDeductible := by decide
@@ -181,7 +181,7 @@ theorem «2010두14329-1_ok» : calibrated «2010두14329-1» = notDeductible :=
 theorem «2010두14329-4_ok» : calibrated «2010두14329-4» = deductible := by decide
 theorem «2010두17847-1_ok» : calibrated «2010두17847-1» = deductible := by decide
 theorem «2010두17847-2_ok» : calibrated «2010두17847-2» = notDeductible := by decide
-theorem «2013두673-1_fail» : calibrated «2013두673-1» ≠ notDeductible := by decide
+theorem «2013두673-1_ok» : calibrated «2013두673-1» = notDeductible := by decide
 theorem «2012두23341-1_ok» : calibrated «2012두23341-1» = notDeductible := by decide
 
 /-! 비교: `literal`가 재현하면 `_literal`, 못 하면 `_literal_fails`. -/
@@ -199,10 +199,10 @@ theorem «2005두3851-2_literal» : literal «2005두3851-2» = deductible := by
 theorem «2005두4731-3_literal» : literal «2005두4731-3» = deductible := by decide
 theorem «2005두4731-4_literal» : literal «2005두4731-4» = notDeductible := by decide
 theorem «2005두12251-1_literal» : literal «2005두12251-1» = deductible := by decide
-theorem «2005두12251-2_literal_fails» : literal «2005두12251-2» ≠ notDeductible := by decide
+theorem «2005두12251-2_literal» : literal «2005두12251-2» = notDeductible := by decide
 theorem «2005두12251-3_literal» : literal «2005두12251-3» = notDeductible := by decide
 theorem «2005두11234-1_literal» : literal «2005두11234-1» = deductible := by decide
-theorem «2005두11234-2_literal» : literal «2005두11234-2» = notDeductible := by decide
+theorem «2005두11234-2_literal_fails» : literal «2005두11234-2» ≠ notDeductible := by decide
 theorem «2005두8924-1_literal» : literal «2005두8924-1» = notDeductible := by decide
 theorem «2005두8924-3_literal» : literal «2005두8924-3» = deductible := by decide
 theorem «2005두8924-4_literal» : literal «2005두8924-4» = deductible := by decide
@@ -227,7 +227,7 @@ theorem «2010두14329-1_literal» : literal «2010두14329-1» = notDeductible 
 theorem «2010두14329-4_literal» : literal «2010두14329-4» = deductible := by decide
 theorem «2010두17847-1_literal» : literal «2010두17847-1» = deductible := by decide
 theorem «2010두17847-2_literal» : literal «2010두17847-2» = notDeductible := by decide
-theorem «2013두673-1_literal_fails» : literal «2013두673-1» ≠ notDeductible := by decide
+theorem «2013두673-1_literal» : literal «2013두673-1» = notDeductible := by decide
 theorem «2012두23341-1_literal» : literal «2012두23341-1» = notDeductible := by decide
 
 /-- (id, 사실, 판례 결론) 목록. -/

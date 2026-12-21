@@ -51,7 +51,7 @@ def «2023도17354-1» : Facts := { criminal := true }
 def «2011다101148-1» : Facts := { actDate := some 20040406 }
 
 /-- 2011다101148-2 (선고 20150409). 그러한 변경은 음악저작물을 노래반주기에 이용할 때 일반적으로 통용되는 범위를 초과하지 않는다며 동일성유지권 침해 주장을 배척한 원심을 유지했다. -/
-def «2011다101148-2» : Facts := { act := .moral }
+def «2011다101148-2» : Facts := { act := .moral, useAct := some false }
 
 /-- 2011다101148-3 (선고 20150409). 인터넷 사이트상 이용행위가 이용허락 범위를 벗어난 것이라는 원심 판단을 유지했다. -/
 def «2011다101148-3» : Facts := { act := .transmit }
@@ -60,7 +60,7 @@ def «2011다101148-3» : Facts := { act := .transmit }
 def «2011다101148-4» : Facts := { act := .moral }
 
 /-- 2011다101148-5 (선고 20150409). 미리듣기는 음원 일부를 변경 없이 통상적 방법으로 전송하는 것이어서 수요자가 일부임을 쉽게 알 수 있고 사상·감정 왜곡이나 내용·형식 오인 우려가 없어, 이용허락이 없더라도 동일성유지권 침해가 아니다. 침해를 인정한 원심을 파기했다. -/
-def «2011다101148-5» : Facts := { act := .moral }
+def «2011다101148-5» : Facts := { act := .moral, useAct := some false }
 
 /-- 2011다101148-6 (선고 20150409). 정보제공계약 내용상 단순 매개 온라인서비스제공자가 아니라 자신의 이름으로 복제·전송을 포함한 서비스를 제공한 주체이고, 고의·과실이 없다는 주장도 배척한 원심을 유지했다. -/
 def «2011다101148-6» : Facts := { criminal := false }
@@ -78,7 +78,7 @@ def «2015다1017-2» : Facts := { licensed := some true, exception := some true
 def «2016다271608-1» : Facts := { act := .transmit }
 
 /-- 2016다271608-2 (선고 20190228). 원고의 요청서는 검색어와 카페 대표주소만 기재하고 URL이나 게시물 제목을 특정하지 않아 구체적·개별적 삭제·차단 요구로 보기 어렵고, 피고가 게시 사정을 구체적으로 인식하거나 기술적·경제적으로 관리·통제할 수 있었다고 보기도 어렵다. 삭제·차단 의무를 전제로 방조에 의한 공동불법행위책임을 인정한 원심을 파기했다. -/
-def «2016다271608-2» : Facts := { useAct := some false }
+def «2016다271608-2» : Facts := { accessoryDuty := some false }
 
 /-- 2020다244672-1 (선고 20210603). 전속계약 해지 후 피고가 원고 녹음실의 MR파일을 외장 하드에 다운로드한 것은 음반제작자의 복제권 침해이고, 원본을 원고가 보유하더라도 정당한 대가 상당 손해가 있다고 볼 여지가 있다. 손해 발생을 부정한 원심을 파기했다. -/
 def «2020다244672-1» : Facts := { criminal := false }
@@ -99,7 +99,7 @@ def «2023다297400-1» : Facts := { actDate := some 20180503, original := some 
 def «2011도10872-1» : Facts := { criminal := true }
 
 /-- 2015도16701-1 (선고 20160526). 앱 아이콘 클릭 시 인터넷 링크처럼 피해자 제작 모바일 웹페이지로 연결될 뿐이어서 복제·전시가 아니고 2차적저작물에도 해당하지 않는다고 보아 무죄를 선고한 제1심을 유지한 원심을 수긍하고 검사의 상고를 기각하였다. 대상은 모바일 웹페이지(저작물 유형 미특정). -/
-def «2015도16701-1» : Facts := { criminal := true, act := .other, useAct := some false }
+def «2015도16701-1» : Facts := { criminal := true, act := .other, useAct := some false, link := true }
 
 /-- 2015도1877-1 (선고 20170818). 복제·개작으로 침해 프로그램을 만든 사람은 침해 복제물을 '취득한 자'에 해당하지 않으므로 제29조 제1항 위반으로 처벌하면 족하고 제4항 제2호 위반은 아니라고 본 원심을 수긍하여 검사의 상고를 기각하였다. -/
 def «2015도1877-1» : Facts := { criminal := true, act := .other, useAct := some false }
@@ -120,7 +120,7 @@ def «2019도9601-1» : Facts := { criminal := true, actDate := some 20130801 }
 def «2018도525-1» : Facts := { criminal := true, act := .other }
 
 /-- 2017도19025-1 (선고 20210909). 링크는 웹 위치 정보 또는 경로를 나타낸 것에 지나지 않고 전송 주체는 업로드한 측이므로 링크 행위는 전송에 해당하지 않는다는 확립된 판례를 유지하였다(정범 성립 부정). -/
-def «2017도19025-1» : Facts := { criminal := true, act := .transmit, useAct := some false }
+def «2017도19025-1» : Facts := { criminal := true, act := .transmit, useAct := some false, link := true }
 
 /-- 2017도19025-2 (선고 20210909). 정범이 게시를 철회하지 않는 한 범죄행위가 종료되지 않아 방조 대상이 되고, 피고인이 침해 사실을 충분히 인식하면서 광고수익 목적의 링크 사이트에 450회 링크를 영리적·계속적으로 게시한 것은 방조범이 성립할 수 있다고 보아, 방조가 될 수 없다며 무죄로 본 원심을 파기환송하였다(종전 2012도13748 판결 변경, 반대의견 3인). 영리·상습 방조이므로 고소 불요. -/
 def «2017도19025-2» : Facts := { criminal := true, actDate := some 20150725 }
@@ -132,22 +132,22 @@ def «2020도10180-1» : Facts := { criminal := true, act := .moral, actDate := 
 def «2020도10180-2» : Facts := { criminal := true, act := .moral, actDate := some 20150301 }
 
 /-- 2022도2827-1 (선고 20251211). 원심은 1987. 6. 30. 이전 공표 음반의 외국인 실연자 전송권이 사망 다음 해부터 30년간 보호된다며 유죄로 보았으나, 대법원은 실연자 국적국에서 보호기간이 만료되면 제64조 제2항에 따라 국내 보호기간이 인정되지 않으므로 국적국과 만료 여부를 심리하라며 유죄 부분을 파기환송하였다(만료 여부 미확정이므로 term_expired는 null). 대상은 실연(저작인접권)이라 work_typ -/
-def «2022도2827-1» : Facts := { criminal := true, act := .transmit, actDate := some 20170301 }
+def «2022도2827-1» : Facts := { criminal := true, act := .transmit, actDate := some 20170301, owner := none }
 
 /-- 2012다109798-1 (선고 20150409). 이용허락에 따른 이용권은 채권적 성질에 불과하므로 승계 약정 등 특별한 사정이 없는 한 신탁종료 후 이용행위에 대하여 수탁자의 이용허락으로 원저작권자에게 대항할 수 없다고 보아, 대항할 수 있다고 본 원심을 파기하였다. -/
 def «2012다109798-1» : Facts := { criminal := false }
 
 /-- 2012다109798-2 (선고 20150409). 녹음파일 저장은 이용자의 복제행위에 의한 것이라며 피고 1 회사의 침해를 부정한 원심을 수긍하였다(침해 주체 문제). -/
-def «2012다109798-2» : Facts := { criminal := false }
+def «2012다109798-2» : Facts := { criminal := false, useAct := some false }
 
 /-- 2012다109798-3 (선고 20150409). 사적 이용행위라며 침해를 부정한 원심에 사적 이용을 위한 복제에 관한 법리오해가 있다고 보아 파기하였다. -/
 def «2012다109798-3» : Facts := { criminal := false }
 
 /-- 2012다109798-4 (선고 20150409). 노래반주기 이용 시 일반적으로 통용되는 범위를 초과한 변경으로 보기 어렵다며 동일성유지권 침해를 부정한 원심을 수긍하였다. -/
-def «2012다109798-4» : Facts := { act := .moral }
+def «2012다109798-4» : Facts := { act := .moral, useAct := some false }
 
 /-- 2012다109798-5 (선고 20150409). 미리보기는 성격상 일부만 제공됨이 분명하여 전부로 오인될 염려가 없으므로 동일성유지권 침해가 아니라는 원심을 수긍하였다. -/
-def «2012다109798-5» : Facts := { act := .moral }
+def «2012다109798-5» : Facts := { act := .moral, useAct := some false }
 
 /-- 2012다109798-6 (선고 20150409). 피고 3·4 회사가 서비스 운영 주체로서 이용허락 없이 음악저작물을 이용하여 저작재산권 침해의 고의·과실이 있다고 본 원심을 수긍하였다. -/
 def «2012다109798-6» : Facts := { criminal := false }
@@ -159,7 +159,7 @@ def «2014다5333-1» : Facts := { owner := some false }
 def «2014다5333-2» : Facts := { act := .derivative, licensed := some true }
 
 /-- 2017다222757-1 (선고 20170907). 링크는 웹 위치 정보 내지 경로를 나타낸 것에 불과하여 전송에 해당하지 않으므로 전송권을 직접 침해하는 행위로 보기 어렵다는 원심을 수긍하였다. -/
-def «2017다222757-1» : Facts := { act := .transmit, useAct := some false }
+def «2017다222757-1» : Facts := { act := .transmit, useAct := some false, link := true }
 
 /-- 2016다227625-1 (선고 20180515). 창작성, 실질적 유사성, 의거관계를 모두 인정하여 피고들의 숭례문 모형 제작·판매가 저작재산권 침해라고 본 원심을 수긍하였다. 모형의 저작물 유형은 판결에 명시되지 않아 '미술'로 분류. -/
 def «2016다227625-1» : Facts := { criminal := false }
@@ -186,7 +186,7 @@ def «2021다216872-3» : Facts := { licensed := some true }
 def «2021다216872-4» : Facts := { original := some false }
 
 /-- 2021다216872-5 (선고 20240711). 태안군은 2 노래비의 제작·관리 주체가 아니고 제천시는 3 노래비 관련 침해에 가담·방조하지 않았다는 원심을 수긍하였다. -/
-def «2021다216872-5» : Facts := { criminal := false }
+def «2021다216872-5» : Facts := { criminal := false, accessoryDuty := some false }
 
 /-- 2023다300443-1 (선고 20250123). 시중 판매 음원파일의 복제물이므로 판매용 음반이라며 공연권 제한을 인정한 원심을 파기환송하였다(act_date는 '2013. 1. 무렵'을 월 첫날로 기재). -/
 def «2023다300443-1» : Facts := { act := .perform, actDate := some 20130101 }
@@ -213,7 +213,7 @@ def «2017도18746-2» : Facts := { criminal := true, act := .moral, actDate := 
 def «2018도144-1» : Facts := { criminal := true, act := .moral }
 
 /-- 2016도8040-1 (선고 20210930). 정범들이 허락 없이 해외 동영상 사이트에 영상저작물을 올려 공중송신권을 침해하는 중에, 피고인이 이를 알면서 링크 636건을 광고 수익 사이트에 유형별로 게시한 것은 공중송신권 침해의 방조에 해당한다. 링크가 실행행위를 용이하게 하지 않는다며 무죄로 본 원심을 파기환송하였다(2017도19025 전원합의체 판결 법리). -/
-def «2016도8040-1» : Facts := { criminal := true, actDate := some 20140925 }
+def «2016도8040-1» : Facts := { criminal := true, actDate := some 20140925, link := true, act := .transmit }
 
 /-- 2020도17863-1 (선고 20231207). 실질적 유사성은 창작적 표현형식만 대비하여 판단해야 한다는 법리에 따라, 촙파를 제외한 나머지 블록 모형이 캐릭터들과 실질적으로 유사하다는 원심 판단에 법리오해가 없다고 하였다. -/
 def «2020도17863-1» : Facts := { criminal := true }
@@ -237,7 +237,7 @@ def «2014다49180-1» : Facts := { criminal := false }
 def «2014다49180-2» : Facts := { similar := some false }
 
 /-- 2014다49180-3 (선고 20171109). 원심은 선택·배열의 창작성을 심리하지 않은 채 저작물성을 부정하고 실질적 유사성도 단정적으로 부정하였으므로 창작성과 실질적 유사성 법리를 오해하였다며 피고 영상물 2 부분을 파기환송하였다(유사성 인정 '여지'가 있다는 취지). -/
-def «2014다49180-3» : Facts := { criminal := false }
+def «2014다49180-3» : Facts := { criminal := false, similar := none }
 
 /-- 2016다20916-1 (선고 20181115). 라이선스 계약은 약정한 최대 수를 넘는 일시적 복제를 허락하지 않았고, 원고 소프트웨어로 RAM에 남는 복제는 독립한 경제적 가치를 가져 제35조의2 면책 범위 밖이다. 원고 소프트웨어가 일시적 복제권을 침해하였다는 원심 결론을 정당하다고 하였다. -/
 def «2016다20916-1» : Facts := { criminal := false }
@@ -258,7 +258,7 @@ def «2019다268061-2» : Facts := { actDate := some 20111120, similar := some f
 def «2020다240304-1» : Facts := { licensed := some true }
 
 /-- 2020다240304-2 (선고 20220512). 원심 이유에 미흡한 부분이 있으나 저작인격권 침해를 부정한 결론은 정당하다고 하였다. 어떤 저작인격권(성명표시·동일성유지·공표)인지와 구체적 근거는 판결문에 설시되지 않았다. -/
-def «2020다240304-2» : Facts := { criminal := false }
+def «2020다240304-2» : Facts := { criminal := false, act := .moral }
 
 /-- 2021다272001-1 (선고 20240711). 게시행위가 시험 목적에 필요한 정당한 범위를 벗어나 제32조가 적용되지 않는다는 원심 판단에 법리오해가 없다고 하였다. -/
 def «2021다272001-1» : Facts := { act := .transmit }
@@ -288,10 +288,10 @@ theorem «2021도10903-1_ok» : calibrated «2021도10903-1» = infringe := by d
 theorem «2021도10903-2_ok» : calibrated «2021도10903-2» = infringe := by decide
 theorem «2023도17354-1_ok» : calibrated «2023도17354-1» = infringe := by decide
 theorem «2011다101148-1_ok» : calibrated «2011다101148-1» = infringe := by decide
-theorem «2011다101148-2_fail» : calibrated «2011다101148-2» ≠ noInfringe := by decide
+theorem «2011다101148-2_ok» : calibrated «2011다101148-2» = noInfringe := by decide
 theorem «2011다101148-3_ok» : calibrated «2011다101148-3» = infringe := by decide
 theorem «2011다101148-4_ok» : calibrated «2011다101148-4» = infringe := by decide
-theorem «2011다101148-5_fail» : calibrated «2011다101148-5» ≠ noInfringe := by decide
+theorem «2011다101148-5_ok» : calibrated «2011다101148-5» = noInfringe := by decide
 theorem «2011다101148-6_ok» : calibrated «2011다101148-6» = infringe := by decide
 theorem «2013다14828-1_ok» : calibrated «2013다14828-1» = noInfringe := by decide
 theorem «2015다1017-1_ok» : calibrated «2015다1017-1» = noInfringe := by decide
@@ -315,12 +315,12 @@ theorem «2017도19025-1_ok» : calibrated «2017도19025-1» = noInfringe := by
 theorem «2017도19025-2_ok» : calibrated «2017도19025-2» = infringe := by decide
 theorem «2020도10180-1_ok» : calibrated «2020도10180-1» = infringe := by decide
 theorem «2020도10180-2_ok» : calibrated «2020도10180-2» = infringe := by decide
-theorem «2022도2827-1_fail» : calibrated «2022도2827-1» ≠ noInfringe := by decide
+theorem «2022도2827-1_ok» : calibrated «2022도2827-1» = undetermined := by decide
 theorem «2012다109798-1_ok» : calibrated «2012다109798-1» = infringe := by decide
-theorem «2012다109798-2_fail» : calibrated «2012다109798-2» ≠ noInfringe := by decide
+theorem «2012다109798-2_ok» : calibrated «2012다109798-2» = noInfringe := by decide
 theorem «2012다109798-3_ok» : calibrated «2012다109798-3» = infringe := by decide
-theorem «2012다109798-4_fail» : calibrated «2012다109798-4» ≠ noInfringe := by decide
-theorem «2012다109798-5_fail» : calibrated «2012다109798-5» ≠ noInfringe := by decide
+theorem «2012다109798-4_ok» : calibrated «2012다109798-4» = noInfringe := by decide
+theorem «2012다109798-5_ok» : calibrated «2012다109798-5» = noInfringe := by decide
 theorem «2012다109798-6_ok» : calibrated «2012다109798-6» = infringe := by decide
 theorem «2014다5333-1_ok» : calibrated «2014다5333-1» = noInfringe := by decide
 theorem «2014다5333-2_ok» : calibrated «2014다5333-2» = noInfringe := by decide
@@ -333,7 +333,7 @@ theorem «2021다216872-1_ok» : calibrated «2021다216872-1» = infringe := by
 theorem «2021다216872-2_ok» : calibrated «2021다216872-2» = infringe := by decide
 theorem «2021다216872-3_ok» : calibrated «2021다216872-3» = noInfringe := by decide
 theorem «2021다216872-4_ok» : calibrated «2021다216872-4» = noInfringe := by decide
-theorem «2021다216872-5_fail» : calibrated «2021다216872-5» ≠ noInfringe := by decide
+theorem «2021다216872-5_ok» : calibrated «2021다216872-5» = noInfringe := by decide
 theorem «2023다300443-1_ok» : calibrated «2023다300443-1» = infringe := by decide
 theorem «2024다228661-1_ok» : calibrated «2024다228661-1» = infringe := by decide
 theorem «2015도3352-2_ok» : calibrated «2015도3352-2» = infringe := by decide
@@ -342,7 +342,7 @@ theorem «2014도16517-2_ok» : calibrated «2014도16517-2» = infringe := by d
 theorem «2016도16031-1_ok» : calibrated «2016도16031-1» = infringe := by decide
 theorem «2017도18746-2_ok» : calibrated «2017도18746-2» = noInfringe := by decide
 theorem «2018도144-1_ok» : calibrated «2018도144-1» = infringe := by decide
-theorem «2016도8040-1_ok» : calibrated «2016도8040-1» = infringe := by decide
+theorem «2016도8040-1_fail» : calibrated «2016도8040-1» ≠ infringe := by decide
 theorem «2020도17863-1_ok» : calibrated «2020도17863-1» = infringe := by decide
 theorem «2020도17863-2_ok» : calibrated «2020도17863-2» = infringe := by decide
 theorem «2013다14378-1_ok» : calibrated «2013다14378-1» = infringe := by decide
@@ -350,7 +350,7 @@ theorem «2013다14378-2_ok» : calibrated «2013다14378-2» = infringe := by d
 theorem «2016다204653-2_ok» : calibrated «2016다204653-2» = infringe := by decide
 theorem «2014다49180-1_ok» : calibrated «2014다49180-1» = infringe := by decide
 theorem «2014다49180-2_ok» : calibrated «2014다49180-2» = noInfringe := by decide
-theorem «2014다49180-3_ok» : calibrated «2014다49180-3» = infringe := by decide
+theorem «2014다49180-3_ok» : calibrated «2014다49180-3» = undetermined := by decide
 theorem «2016다20916-1_ok» : calibrated «2016다20916-1» = infringe := by decide
 theorem «2016다208600-1_ok» : calibrated «2016다208600-1» = infringe := by decide
 theorem «2016다208600-2_ok» : calibrated «2016다208600-2» = infringe := by decide
@@ -379,10 +379,10 @@ theorem «2021도10903-1_literal» : literal «2021도10903-1» = infringe := by
 theorem «2021도10903-2_literal» : literal «2021도10903-2» = infringe := by decide
 theorem «2023도17354-1_literal» : literal «2023도17354-1» = infringe := by decide
 theorem «2011다101148-1_literal» : literal «2011다101148-1» = infringe := by decide
-theorem «2011다101148-2_literal_fails» : literal «2011다101148-2» ≠ noInfringe := by decide
+theorem «2011다101148-2_literal» : literal «2011다101148-2» = noInfringe := by decide
 theorem «2011다101148-3_literal» : literal «2011다101148-3» = infringe := by decide
 theorem «2011다101148-4_literal» : literal «2011다101148-4» = infringe := by decide
-theorem «2011다101148-5_literal_fails» : literal «2011다101148-5» ≠ noInfringe := by decide
+theorem «2011다101148-5_literal» : literal «2011다101148-5» = noInfringe := by decide
 theorem «2011다101148-6_literal» : literal «2011다101148-6» = infringe := by decide
 theorem «2013다14828-1_literal» : literal «2013다14828-1» = noInfringe := by decide
 theorem «2015다1017-1_literal» : literal «2015다1017-1» = noInfringe := by decide
@@ -395,27 +395,27 @@ theorem «2019다283725-2_literal_fails» : literal «2019다283725-2» ≠ noIn
 theorem «2023다290386-1_literal» : literal «2023다290386-1» = infringe := by decide
 theorem «2023다297400-1_literal» : literal «2023다297400-1» = noInfringe := by decide
 theorem «2011도10872-1_literal» : literal «2011도10872-1» = infringe := by decide
-theorem «2015도16701-1_literal» : literal «2015도16701-1» = noInfringe := by decide
+theorem «2015도16701-1_literal_fails» : literal «2015도16701-1» ≠ noInfringe := by decide
 theorem «2015도1877-1_literal» : literal «2015도1877-1» = noInfringe := by decide
 theorem «2015도1877-2_literal» : literal «2015도1877-2» = infringe := by decide
 theorem «2017도18230-1_literal» : literal «2017도18230-1» = noInfringe := by decide
 theorem «2017도18230-2_literal» : literal «2017도18230-2» = noInfringe := by decide
 theorem «2019도9601-1_literal» : literal «2019도9601-1» = infringe := by decide
 theorem «2018도525-1_literal» : literal «2018도525-1» = infringe := by decide
-theorem «2017도19025-1_literal» : literal «2017도19025-1» = noInfringe := by decide
+theorem «2017도19025-1_literal_fails» : literal «2017도19025-1» ≠ noInfringe := by decide
 theorem «2017도19025-2_literal» : literal «2017도19025-2» = infringe := by decide
 theorem «2020도10180-1_literal» : literal «2020도10180-1» = infringe := by decide
 theorem «2020도10180-2_literal» : literal «2020도10180-2» = infringe := by decide
-theorem «2022도2827-1_literal_fails» : literal «2022도2827-1» ≠ noInfringe := by decide
+theorem «2022도2827-1_literal» : literal «2022도2827-1» = undetermined := by decide
 theorem «2012다109798-1_literal» : literal «2012다109798-1» = infringe := by decide
-theorem «2012다109798-2_literal_fails» : literal «2012다109798-2» ≠ noInfringe := by decide
+theorem «2012다109798-2_literal» : literal «2012다109798-2» = noInfringe := by decide
 theorem «2012다109798-3_literal» : literal «2012다109798-3» = infringe := by decide
-theorem «2012다109798-4_literal_fails» : literal «2012다109798-4» ≠ noInfringe := by decide
-theorem «2012다109798-5_literal_fails» : literal «2012다109798-5» ≠ noInfringe := by decide
+theorem «2012다109798-4_literal» : literal «2012다109798-4» = noInfringe := by decide
+theorem «2012다109798-5_literal» : literal «2012다109798-5» = noInfringe := by decide
 theorem «2012다109798-6_literal» : literal «2012다109798-6» = infringe := by decide
 theorem «2014다5333-1_literal» : literal «2014다5333-1» = noInfringe := by decide
 theorem «2014다5333-2_literal» : literal «2014다5333-2» = noInfringe := by decide
-theorem «2017다222757-1_literal» : literal «2017다222757-1» = noInfringe := by decide
+theorem «2017다222757-1_literal_fails» : literal «2017다222757-1» ≠ noInfringe := by decide
 theorem «2016다227625-1_literal» : literal «2016다227625-1» = infringe := by decide
 theorem «2017다212095-1_literal» : literal «2017다212095-1» = infringe := by decide
 theorem «2017다261981-1_literal» : literal «2017다261981-1» = infringe := by decide
@@ -424,7 +424,7 @@ theorem «2021다216872-1_literal» : literal «2021다216872-1» = infringe := 
 theorem «2021다216872-2_literal» : literal «2021다216872-2» = infringe := by decide
 theorem «2021다216872-3_literal» : literal «2021다216872-3» = noInfringe := by decide
 theorem «2021다216872-4_literal» : literal «2021다216872-4» = noInfringe := by decide
-theorem «2021다216872-5_literal_fails» : literal «2021다216872-5» ≠ noInfringe := by decide
+theorem «2021다216872-5_literal» : literal «2021다216872-5» = noInfringe := by decide
 theorem «2023다300443-1_literal» : literal «2023다300443-1» = infringe := by decide
 theorem «2024다228661-1_literal» : literal «2024다228661-1» = infringe := by decide
 theorem «2015도3352-2_literal» : literal «2015도3352-2» = infringe := by decide
@@ -441,7 +441,7 @@ theorem «2013다14378-2_literal» : literal «2013다14378-2» = infringe := by
 theorem «2016다204653-2_literal» : literal «2016다204653-2» = infringe := by decide
 theorem «2014다49180-1_literal» : literal «2014다49180-1» = infringe := by decide
 theorem «2014다49180-2_literal» : literal «2014다49180-2» = noInfringe := by decide
-theorem «2014다49180-3_literal» : literal «2014다49180-3» = infringe := by decide
+theorem «2014다49180-3_literal» : literal «2014다49180-3» = undetermined := by decide
 theorem «2016다20916-1_literal» : literal «2016다20916-1» = infringe := by decide
 theorem «2016다208600-1_literal» : literal «2016다208600-1» = infringe := by decide
 theorem «2016다208600-2_literal» : literal «2016다208600-2» = infringe := by decide
@@ -497,7 +497,7 @@ def expected : List (String × Facts × Verdict) := [
   ("2017도19025-2", «2017도19025-2», infringe),
   ("2020도10180-1", «2020도10180-1», infringe),
   ("2020도10180-2", «2020도10180-2», infringe),
-  ("2022도2827-1", «2022도2827-1», noInfringe),
+  ("2022도2827-1", «2022도2827-1», undetermined),
   ("2012다109798-1", «2012다109798-1», infringe),
   ("2012다109798-2", «2012다109798-2», noInfringe),
   ("2012다109798-3", «2012다109798-3», infringe),
@@ -532,7 +532,7 @@ def expected : List (String × Facts × Verdict) := [
   ("2016다204653-2", «2016다204653-2», infringe),
   ("2014다49180-1", «2014다49180-1», infringe),
   ("2014다49180-2", «2014다49180-2», noInfringe),
-  ("2014다49180-3", «2014다49180-3», infringe),
+  ("2014다49180-3", «2014다49180-3», undetermined),
   ("2016다20916-1", «2016다20916-1», infringe),
   ("2016다208600-1", «2016다208600-1», infringe),
   ("2016다208600-2", «2016다208600-2», infringe),

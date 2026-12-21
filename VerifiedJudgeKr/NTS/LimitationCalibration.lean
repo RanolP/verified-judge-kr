@@ -114,10 +114,10 @@ def «2007두20959-1» : Facts := { kind := .general, start := some 19990601, as
 def «2007두20959-2» : Facts := { kind := .general, start := some 19990601, assessed := some 20050404, fraud := some false }
 
 /-- 2007두16493-1 (선고 20100624). 상속개시 1991.5.14.(신고기한 6월 다음날 1991.11.15. 계산). 2차 처분 증액부분이 고지절차 하자로 취소 확정된 뒤 1년 내 같은 과세대상으로 한 재처분(원고 2·3). 확정일 미기재 → 1심 선고일 2003.3.31.을 하한으로 적음; 처분일은 결정결의서일 2004.3.2.로 봄. -/
-def «2007두16493-1» : Facts := { kind := .inheritGift, start := some 19911115, assessed := some 20040302, litigation := some { finalized := some 20030331, followsDecision := true, sameTaxpayer := true, sameUnit := true } }
+def «2007두16493-1» : Facts := { kind := .inheritGift, start := some 19911115, assessed := some 20040302, litigation := some { finalized := some 20030331, followsDecision := true, sameTaxpayer := true, sameUnit := true }, filed := some true }
 
 /-- 2007두16493-2 (선고 20100624). 취소소송 당사자가 아닌 공동상속인(원고 5)에 대한 처분: 판결 효력이 미치지 않는 제3자라 특례 부적용, 제척기간 도과. -/
-def «2007두16493-2» : Facts := { kind := .inheritGift, start := some 19911115, assessed := some 20040302, litigation := some { finalized := some 20030331, followsDecision := true, sameTaxpayer := false, sameUnit := true } }
+def «2007두16493-2» : Facts := { kind := .inheritGift, start := some 19911115, assessed := some 20040302, litigation := some { finalized := some 20030331, followsDecision := true, sameTaxpayer := false, sameUnit := true }, filed := some true }
 
 /-- 2009두19984-1 (선고 20110728). 후발적 공급가액 감액 수정세금계산서(2006.7.18.) 수취에 따른 매입세액 감소분은 2006년 제2기 귀속, 신고기한 다음날 2007.1.26.부터 기산(판결문). 2008.3.3. 처분 기간 내. -/
 def «2009두19984-1» : Facts := { kind := .general, start := some 20070126, assessed := some 20080303, filed := some true }

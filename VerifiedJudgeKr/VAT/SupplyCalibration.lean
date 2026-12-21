@@ -30,7 +30,7 @@ def «2001두6586-2» : Facts := { date := 20030425, cause := some .selfSupply, 
 def «2002두9292-1» : Facts := { date := 20031212, cause := some .selfSupply, business := some true }
 
 /-- 2004두10593-1 (선고 20041210). 원고들은 모텔 부동산과 집기·비품 등 일체의 시설을 양도하였으나 양수인이 간이과세자로 등록하였다. 대법원은 과세유형을 달리하는 간이과세자에 대한 양도는 사업의 동일성을 유지한 포괄적 양도가 아니어서 시행령 제17조 제2항 괄호에 의해 사업양도에서 제외되고, 과세기간 종료일 기준으로 양수인이 간이과세자이면 적용된다고 하여 재화의 공급으로 본 원심을 지지하였다 -/
-def «2004두10593-1» : Facts := { date := 20020510, cause := some .businessTransfer, business := some true, consideration := some true, comprehensive := some true, transfereeTaxable := some true }
+def «2004두10593-1» : Facts := { date := 20020510, cause := some .businessTransfer, business := some true, consideration := some true, comprehensive := some true, transfereeTaxable := some false }
 
 /-- 2004두5485-1 (선고 20050728). 채무변제와 관련한 재산권 양도는 특별한 사정이 없는 한 담보 또는 변제 방법으로 추정되고 제3자가 양도한 경우도 같다. 원고들은 담보 목적으로 입회금납입영수증을 받았고 담보권자로서 환가를 의뢰하였으며 회원명부상 매원개발이 매수인에게 직접 양도한 것으로 되어 있으므로 원고들의 재화 공급이 아니라는 원심 결론을 지지하였다. 다만 사업 무관 재화라는 원심의 부가 -/
 def «2004두5485-1» : Facts := { date := 20050728, cause := some .security }
@@ -104,7 +104,7 @@ theorem «2000두7520-3_ok» : calibrated «2000두7520-3» = supply := by decid
 theorem «2002두8800-1_ok» : calibrated «2002두8800-1» = supply := by decide
 theorem «2001두6586-2_ok» : calibrated «2001두6586-2» = notSupply := by decide
 theorem «2002두9292-1_ok» : calibrated «2002두9292-1» = notSupply := by decide
-theorem «2004두10593-1_fail» : calibrated «2004두10593-1» ≠ supply := by decide
+theorem «2004두10593-1_ok» : calibrated «2004두10593-1» = supply := by decide
 theorem «2004두5485-1_ok» : calibrated «2004두5485-1» = notSupply := by decide
 theorem «2005두10453-1_ok» : calibrated «2005두10453-1» = supply := by decide
 theorem «2004두8422-1_ok» : calibrated «2004두8422-1» = supply := by decide
@@ -136,7 +136,7 @@ theorem «2000두7520-3_literal» : literal «2000두7520-3» = supply := by dec
 theorem «2002두8800-1_literal» : literal «2002두8800-1» = supply := by decide
 theorem «2001두6586-2_literal_fails» : literal «2001두6586-2» ≠ notSupply := by decide
 theorem «2002두9292-1_literal_fails» : literal «2002두9292-1» ≠ notSupply := by decide
-theorem «2004두10593-1_literal_fails» : literal «2004두10593-1» ≠ supply := by decide
+theorem «2004두10593-1_literal» : literal «2004두10593-1» = supply := by decide
 theorem «2004두5485-1_literal» : literal «2004두5485-1» = notSupply := by decide
 theorem «2005두10453-1_literal» : literal «2005두10453-1» = supply := by decide
 theorem «2004두8422-1_literal» : literal «2004두8422-1» = supply := by decide

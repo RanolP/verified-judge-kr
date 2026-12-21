@@ -87,7 +87,7 @@ def «2007두11382-1» : Facts := { date := 20100429, disposition := .bonus, rec
 def «2007두11382-2» : Facts := { date := 20100429, disposition := .bonus, recipient := some .representative, outflow := some true, estimated := some false, realRep := some true }
 
 /-- 2010두11108-2 (선고 20101028). 원심은 소외 4가 원고 1의 등기부상 대표이사였거나 괄호 안 주주 등 임원 요건을 갖추었다는 증거가 없어 대표자가 아니라고 판단했고, 대법원은 경영을 사실상 지배하더라도 이 경우 대표자에 해당하지 않는다며 피고 상고를 기각했다(소외 4에 대한 인정상여 위법). 소외 4의 사실상 지배 여부는 확정되지 않았다. -/
-def «2010두11108-2» : Facts := { date := 20101028, disposition := .bonus, recipient := some .unclear, outflow := some true, estimated := some false }
+def «2010두11108-2» : Facts := { date := 20101028, disposition := .bonus, recipient := some .unclear, outflow := some true, estimated := some false, realRep := some false }
 
 /-- 2009두9307-1 (선고 20111110). 원고는 2003 사업연도 사외유출액을 2005. 5. 17. 대표이사로부터 회수하고 수정신고하며 사내유보로 처리했으나, 이는 2005. 4. 6.경 과세자료 해명안내문을 받아 경정을 미리 안 뒤의 회수라 시행령 제106조 제4항 단서에 따라 자기시정 기회를 상실했다. 대법원은 대표이사 상여 처분과 원천징수 근로소득세 고지가 적법하다는 원심을 지지했다(rec -/
 def «2009두9307-1» : Facts := { date := 20031231, disposition := .bonus, recipient := some .representative, outflow := some true, estimated := some false, recovered := some true }
@@ -141,7 +141,7 @@ theorem «2007두1439-2_ok» : calibrated «2007두1439-2» = lawful := by decid
 theorem «2007두20959-1_ok» : calibrated «2007두20959-1» = lawful := by decide
 theorem «2007두11382-1_ok» : calibrated «2007두11382-1» = lawful := by decide
 theorem «2007두11382-2_ok» : calibrated «2007두11382-2» = lawful := by decide
-theorem «2010두11108-2_fail» : calibrated «2010두11108-2» ≠ unlawful := by decide
+theorem «2010두11108-2_ok» : calibrated «2010두11108-2» = unlawful := by decide
 theorem «2009두9307-1_ok» : calibrated «2009두9307-1» = lawful := by decide
 theorem «2009두2887-2_ok» : calibrated «2009두2887-2» = lawful := by decide
 theorem «2011두30205-1_ok» : calibrated «2011두30205-1» = unlawful := by decide
@@ -179,7 +179,7 @@ theorem «2007두1439-2_literal» : literal «2007두1439-2» = lawful := by dec
 theorem «2007두20959-1_literal» : literal «2007두20959-1» = lawful := by decide
 theorem «2007두11382-1_literal» : literal «2007두11382-1» = lawful := by decide
 theorem «2007두11382-2_literal» : literal «2007두11382-2» = lawful := by decide
-theorem «2010두11108-2_literal_fails» : literal «2010두11108-2» ≠ unlawful := by decide
+theorem «2010두11108-2_literal» : literal «2010두11108-2» = unlawful := by decide
 theorem «2009두9307-1_literal» : literal «2009두9307-1» = lawful := by decide
 theorem «2009두2887-2_literal» : literal «2009두2887-2» = lawful := by decide
 theorem «2011두30205-1_literal» : literal «2011두30205-1» = unlawful := by decide

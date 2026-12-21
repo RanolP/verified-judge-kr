@@ -39,7 +39,7 @@ def «97누4203-1» : Facts := { date := 19971010, role := some .registeredOwner
 def «98두14549-2» : Facts := { date := 19960601, role := some .other, actualOwner := some true }
 
 /-- 98두13140-1 (선고 19991012). 원심은 원고를 사실상 소유자로 오신할 객관적 사정이 있어 하자가 명백하지 않다며 무효가 아니라고 했으나, 대법원은 소유권 변동 신고나 직권등재·통지 자료가 없어 피고가 원고를 사실상 소유자로 인정한 것이 아니라 소유자로 오인한 것이고, 과세기준일 현재 등기부상 소유자가 원고가 아니므로 하자가 외관상 명백하다며 원심을 파기환송하였다(예비적 청구 부분도 함께  -/
-def «98두13140-1» : Facts := { date := 19991012, role := some .other, registeredOwner := some false, reported := some false }
+def «98두13140-1» : Facts := { date := 19991012, role := some .other, registeredOwner := some false, reported := some false, actualOwner := some false }
 
 /-- 98두11458-2 (선고 20001208). 제182조 제1항은 원칙적으로 과세대장상 소유자에게, 대금 완납 등 실질적 소유권 변동이 있으면 사실상 소유자에게 과세하는 취지인데, 사해행위취소와 원상회복은 채권자와 수익자 사이에서만 효력이 있고 채무자가 직접 권리를 취득하지 않으므로, 매매계약 취소·등기말소 판결이 1997.4.18. 확정되었더라도(근저당권 때문에 말소등기도 되지 않음) 1997년 과세 -/
 def «98두11458-2» : Facts := { date := 19970501, role := some .buyer, registeredOwner := some true, actualOwner := some true }
@@ -59,7 +59,7 @@ theorem «93누1022-1_ok» : calibrated «93누1022-1» = notLiable := by decide
 theorem «93누1022-2_ok» : calibrated «93누1022-2» = notLiable := by decide
 theorem «97누4203-1_ok» : calibrated «97누4203-1» = liable := by decide
 theorem «98두14549-2_ok» : calibrated «98두14549-2» = liable := by decide
-theorem «98두13140-1_fail» : calibrated «98두13140-1» ≠ notLiable := by decide
+theorem «98두13140-1_ok» : calibrated «98두13140-1» = notLiable := by decide
 theorem «98두11458-2_ok» : calibrated «98두11458-2» = liable := by decide
 theorem «99두5580-1_ok» : calibrated «99두5580-1» = notLiable := by decide
 theorem «2002두6361-1_ok» : calibrated «2002두6361-1» = notLiable := by decide
@@ -75,7 +75,7 @@ theorem «93누1022-1_literal» : literal «93누1022-1» = notLiable := by deci
 theorem «93누1022-2_literal» : literal «93누1022-2» = notLiable := by decide
 theorem «97누4203-1_literal» : literal «97누4203-1» = liable := by decide
 theorem «98두14549-2_literal» : literal «98두14549-2» = liable := by decide
-theorem «98두13140-1_literal_fails» : literal «98두13140-1» ≠ notLiable := by decide
+theorem «98두13140-1_literal» : literal «98두13140-1» = notLiable := by decide
 theorem «98두11458-2_literal» : literal «98두11458-2» = liable := by decide
 theorem «99두5580-1_literal» : literal «99두5580-1» = notLiable := by decide
 theorem «2002두6361-1_literal» : literal «2002두6361-1» = notLiable := by decide

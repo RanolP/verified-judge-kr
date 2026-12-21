@@ -18,7 +18,7 @@ def «2012두28636-1» : Facts := { date := 20091231, type := some .content, byS
 def «2013두21373-1» : Facts := { date := 20060209, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false }
 
 /-- 2013두21373-2 (선고 20150723). 양도인을 내세운 것만 조세회피 목적에서 비롯되었고 양수인(원고)을 내세운 것에는 조세회피 목적이 없으므로 양도의 사법상 효과를 양수인에게 귀속시키는 것까지 부인할 수 없고, IPIC와 원고 간 직접 양도거래로 보아 과세할 수 있다. 원고가 이후 현대중공업에 양도한 거래의 실질귀속자가 IPIC라 하더라도 당초 양도가 명목상 양도로 되는 것은 아니라는 원심을  -/
-def «2013두21373-2» : Facts := { date := 20060209, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some false, specificRule := some false }
+def «2013두21373-2» : Facts := { date := 20060209, type := some .attribution, bySubstance := some false, gap := some true, avoidance := some false, specificRule := some false }
 
 /-- 2014두40166-1 (선고 20150819). 원고는 주식양도에 관하여 형식상 거래당사자 역할만 수행했고 실질적 주체는 IPIC이며, 형식과 실질의 괴리는 한·네 조세조약을 적용받아 조세를 회피할 목적에서 비롯되었다고 본 원심을 지지하였다. 실질과세 원칙은 조세조약 해석에도 적용되므로 경정거부처분은 적법하다. -/
 def «2014두40166-1» : Facts := { date := 20100812, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false }
@@ -66,7 +66,7 @@ def «2014두13706-1» : Facts := { date := 20061031, type := some .attribution,
 def «2015두55134-1» : Facts := { date := 20120209, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false }
 
 /-- 2015두55134-2 (선고 20170711). 6개 상위투자자는 고유한 투자목적을 가진 영리단체로서 설립국 법령과 실질에 비추어 구성원과 독립된 권리·의무 귀속주체이므로 외국법인에 해당하고, 그 귀속분에 대하여 최종투자자를 실질귀속자로 볼 수 없다는 원심을 지지하였다. -/
-def «2015두55134-2» : Facts := { date := 20120209, type := some .attribution, bySubstance := some true, gap := some false, specificRule := some false }
+def «2015두55134-2» : Facts := { date := 20120209, type := some .attribution, bySubstance := some false, gap := some false, specificRule := some false }
 
 /-- 2017두44879-1 (선고 20171012). WWP 분담금은 주로 미국 본사의 상표 명칭과 로고를 대중에 노출시키는 데 쓰인 비용으로 원칙적으로 상표권자가 수행할 활동에 관한 것이고 상표권 가치 상승 시 추가 사용료를 요구할 이유가 있으므로, 명목에도 불구하고 실질은 권리사용 대가라는 원심을 지지하였다. -/
 def «2017두44879-1» : Facts := { date := 20171012, type := some .content, bySubstance := some true, gap := some true, specificRule := some false }
@@ -81,7 +81,7 @@ def «2017두57516-1» : Facts := { date := 20171222, type := some .multistep, b
 def «2017두59253-1» : Facts := { date := 20110720, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false }
 
 /-- 2017두59253-2 (선고 20171228). 상위투자자들은 고유한 사업목적을 가진 영리단체로서 구성원과 독립된 권리·의무 귀속주체이므로 외국법인에 해당하고 배당소득은 이들에게 귀속되며 최종투자자를 실질귀속자로 볼 수 없다는 원심을 지지하였다. -/
-def «2017두59253-2» : Facts := { date := 20110720, type := some .attribution, bySubstance := some true, gap := some false, specificRule := some false }
+def «2017두59253-2» : Facts := { date := 20110720, type := some .attribution, bySubstance := some false, gap := some false, specificRule := some false }
 
 /-- 2017두59253-4 (선고 20171228). 원고가 성실하게 조사하였음에도 실질귀속자가 SCA가 아니라는 사실을 알 수 없었다고 보기 어려우므로 실질귀속자 기준 원천징수의무가 있고 가산세 부과도 정당하다는 원심을 지지하였다. -/
 def «2017두59253-4» : Facts := { date := 20110720, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false }
@@ -147,7 +147,7 @@ def «2016두35212-1» : Facts := { date := 20191224, type := some .attribution,
 def «2017두41313-1» : Facts := { date := 20081008, type := some .multistep, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some true }
 
 /-- 2017두41313-2 (선고 20220825). 상고심에서 처음 제기된 새로운 주장이어서 적법한 상고이유가 되지 못하고, 나아가 보더라도 납세의무자가 원고라는 원심 판단에 잘못이 없다고 하였다. -/
-def «2017두41313-2» : Facts := { date := 20081028, type := some .attribution, bySubstance := some false, specificRule := some false }
+def «2017두41313-2» : Facts := { date := 20081028, type := some .attribution, bySubstance := some false, specificRule := some false, gap := some false }
 
 /-- 2020두37857-1 (선고 20231130). 우선주약정은 출자계약과 별도로 체결되어 사업양도대금에 영향이 없고, 특수관계 없는 Nortel이 원고의 사업 협력 유인을 위해 체결한 것으로 사업목적이 뚜렷하며, 사업양도대가는 가치평가액을 상회하여 적정하고, 감자는 상법상 절차를 갖추어 이익잉여금으로 지급되었으므로 쟁점 금원은 수입배당금이다. 실질이 사업양도대금이라고 본 원심을 실질과세원칙 법리오해로 파기 -/
 def «2020두37857-1» : Facts := { date := 20231130, type := some .content, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false }
@@ -179,12 +179,12 @@ theorem «2016두51511-2_ok» : calibrated «2016두51511-2» = unlawful := by d
 theorem «2015두49320-1_ok» : calibrated «2015두49320-1» = unlawful := by decide
 theorem «2014두13706-1_ok» : calibrated «2014두13706-1» = unlawful := by decide
 theorem «2015두55134-1_ok» : calibrated «2015두55134-1» = lawful := by decide
-theorem «2015두55134-2_fail» : calibrated «2015두55134-2» ≠ lawful := by decide
+theorem «2015두55134-2_ok» : calibrated «2015두55134-2» = lawful := by decide
 theorem «2017두44879-1_ok» : calibrated «2017두44879-1» = lawful := by decide
 theorem «2015두53084-1_ok» : calibrated «2015두53084-1» = unlawful := by decide
 theorem «2017두57516-1_ok» : calibrated «2017두57516-1» = unlawful := by decide
 theorem «2017두59253-1_ok» : calibrated «2017두59253-1» = lawful := by decide
-theorem «2017두59253-2_fail» : calibrated «2017두59253-2» ≠ lawful := by decide
+theorem «2017두59253-2_ok» : calibrated «2017두59253-2» = lawful := by decide
 theorem «2017두59253-4_ok» : calibrated «2017두59253-4» = lawful := by decide
 theorem «2017두58236-1_ok» : calibrated «2017두58236-1» = unlawful := by decide
 theorem «2018두35025-1_ok» : calibrated «2018두35025-1» = unlawful := by decide
@@ -206,7 +206,7 @@ theorem «2018두33449-2_ok» : calibrated «2018두33449-2» = unlawful := by d
 theorem «2016두30132-1_ok» : calibrated «2016두30132-1» = unlawful := by decide
 theorem «2016두35212-1_ok» : calibrated «2016두35212-1» = unlawful := by decide
 theorem «2017두41313-1_ok» : calibrated «2017두41313-1» = lawful := by decide
-theorem «2017두41313-2_fail» : calibrated «2017두41313-2» ≠ lawful := by decide
+theorem «2017두41313-2_ok» : calibrated «2017두41313-2» = lawful := by decide
 theorem «2020두37857-1_ok» : calibrated «2020두37857-1» = unlawful := by decide
 theorem «2023두37896-1_ok» : calibrated «2023두37896-1» = lawful := by decide
 theorem «2022두67630-1_ok» : calibrated «2022두67630-1» = lawful := by decide
@@ -216,7 +216,7 @@ theorem «2026두30111-3_ok» : calibrated «2026두30111-3» = lawful := by dec
 
 theorem «2012두28636-1_literal» : literal «2012두28636-1» = unlawful := by decide
 theorem «2013두21373-1_literal» : literal «2013두21373-1» = lawful := by decide
-theorem «2013두21373-2_literal» : literal «2013두21373-2» = lawful := by decide
+theorem «2013두21373-2_literal_fails» : literal «2013두21373-2» ≠ lawful := by decide
 theorem «2014두40166-1_literal» : literal «2014두40166-1» = lawful := by decide
 theorem «2010두1385-1_literal_fails» : literal «2010두1385-1» ≠ lawful := by decide
 theorem «2013두25399-1_literal_fails» : literal «2013두25399-1» ≠ undetermined := by decide
@@ -232,12 +232,12 @@ theorem «2016두51511-2_literal» : literal «2016두51511-2» = unlawful := by
 theorem «2015두49320-1_literal» : literal «2015두49320-1» = unlawful := by decide
 theorem «2014두13706-1_literal» : literal «2014두13706-1» = unlawful := by decide
 theorem «2015두55134-1_literal» : literal «2015두55134-1» = lawful := by decide
-theorem «2015두55134-2_literal_fails» : literal «2015두55134-2» ≠ lawful := by decide
+theorem «2015두55134-2_literal» : literal «2015두55134-2» = lawful := by decide
 theorem «2017두44879-1_literal» : literal «2017두44879-1» = lawful := by decide
 theorem «2015두53084-1_literal» : literal «2015두53084-1» = unlawful := by decide
 theorem «2017두57516-1_literal» : literal «2017두57516-1» = unlawful := by decide
 theorem «2017두59253-1_literal» : literal «2017두59253-1» = lawful := by decide
-theorem «2017두59253-2_literal_fails» : literal «2017두59253-2» ≠ lawful := by decide
+theorem «2017두59253-2_literal» : literal «2017두59253-2» = lawful := by decide
 theorem «2017두59253-4_literal» : literal «2017두59253-4» = lawful := by decide
 theorem «2017두58236-1_literal» : literal «2017두58236-1» = unlawful := by decide
 theorem «2018두35025-1_literal» : literal «2018두35025-1» = unlawful := by decide
@@ -259,7 +259,7 @@ theorem «2018두33449-2_literal» : literal «2018두33449-2» = unlawful := by
 theorem «2016두30132-1_literal» : literal «2016두30132-1» = unlawful := by decide
 theorem «2016두35212-1_literal» : literal «2016두35212-1» = unlawful := by decide
 theorem «2017두41313-1_literal» : literal «2017두41313-1» = lawful := by decide
-theorem «2017두41313-2_literal_fails» : literal «2017두41313-2» ≠ lawful := by decide
+theorem «2017두41313-2_literal» : literal «2017두41313-2» = lawful := by decide
 theorem «2020두37857-1_literal» : literal «2020두37857-1» = unlawful := by decide
 theorem «2023두37896-1_literal» : literal «2023두37896-1» = lawful := by decide
 theorem «2022두67630-1_literal» : literal «2022두67630-1» = lawful := by decide

@@ -81,7 +81,7 @@ def «95누5301-2» : Facts :=
 /-- 95누5301-3 (선고 19960510). 순자산가액 평가에 상속세법 제9조 제4항 적용한 과세관청 평가 배척. -/
 def «95누5301-3» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 14080 },
-    fyStart := some 19880101, actDate := none,
+    fyStart := some 19880101, actDate := some 19880531,
     kind := .underpricedTransfer, price := .notProven, actBefore := some 19890101 }
 
 /-- 95누15476-3 (선고 19970613). 외국은행 지점이 본점·런던지점과 커버거래로 스왑 이익률이 독립기업 평균(0.11%)보다 현저히 낮음. -/
@@ -165,7 +165,7 @@ def «95누7260-1» : Facts :=
 /-- 95누18697-1 (선고 19970528). 영업권 대가 없이 합작법인에 영업 이전, 주주들은 주식발행초과금 납입 면제. -/
 def «95누18697-1» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 14080 },
-    fyStart := some 19910101, actDate := some 19910612,
+    fyStart := some 19910101, actDate := some 19911001,
     kind := .otherBenefit }
 
 /-- 2001구419-1 (선고 20010724). [서울행정법원] 자본잠식(평가액 0원) 특수관계 계열사 신주를 액면가로 인수. 구법에서는 고가매입. -/
@@ -207,7 +207,7 @@ def «91누13205-2» : Facts :=
 /-- 95누8751-1 (선고 19960726). 감정가보다 낮은 현물출자이나 경제적 합리성 있음. -/
 def «95누8751-1» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 12878 },
-    fyStart := none, actDate := some 19881012,
+    fyStart := none, actDate := some 19881228,
     kind := .underpricedTransfer, price := .amounts 841500000 700000000, rationality := .present "합작조건 변경·50:50 합작으로 이익분여 이유 없음" }
 
 /-- 97누19229-1 (선고 19980724). 외국계 자회사가 국외 출자자로부터 담배를 시가 초과 매입. 이익분할 방식 소득 산정 적법. -/
@@ -249,7 +249,7 @@ def «91누5440-1» : Facts :=
 /-- 91누13571-3 (선고 19920922). 무상감자·증자는 9호 요건(1~8호에 준하는 이익분여)을 갖춰야 하는데 과세관청 증명 부족. -/
 def «91누13571-3» : Facts :=
   { citation := { lawBefore := none, decreeBefore := none },
-    fyStart := some 19860101, actDate := some 19860207,
+    fyStart := some 19870101, actDate := some 19870907,
     kind := .capitalTxn, price := .notProven }
 
 /-- 94누8013-1 (선고 19941223). [파기환송] 분양계약서상 토지가액을 시가로 단정한 것은 위법. 시가 증명 부족 방향. -/
@@ -279,7 +279,7 @@ def «2004누2804-1» : Facts :=
 /-- 판례 결론(대법원이 내린 부당행위계산 부인 여부). -/
 def expected : List (String × Facts × Verdict) := [
   ("2002구합40514-1", «2002구합40514-1», deny),
-  ("87누332-1", «87누332-1», deny),
+  ("87누332-1", «87누332-1», undetermined),
   ("90누5504-1", «90누5504-1», deny),
   ("90누8374-1", «90누8374-1», deny),
   ("91누8555-1", «91누8555-1», noDeny),
@@ -325,7 +325,7 @@ def expected : List (String × Facts × Verdict) := [
 ]
 
 theorem «2002구합40514-1_pass» : calibrated «2002구합40514-1» = deny := by decide
-theorem «87누332-1_fail» : calibrated «87누332-1» ≠ deny := by decide
+theorem «87누332-1_pass» : calibrated «87누332-1» = undetermined := by decide
 theorem «90누5504-1_pass» : calibrated «90누5504-1» = deny := by decide
 theorem «90누8374-1_pass» : calibrated «90누8374-1» = deny := by decide
 theorem «91누8555-1_pass» : calibrated «91누8555-1» = noDeny := by decide

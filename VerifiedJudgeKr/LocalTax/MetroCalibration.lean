@@ -81,7 +81,7 @@ def «2008두4534-1» : Facts := { date := 20090423, tax := some .registration, 
 def «2008두14067-1» : Facts := { date := 20090514, tax := some .registration, trigger := some .establishment, recognized := some false, dormant := some true }
 
 /-- 2008두15091-1 (선고 20110428). 원고는 2004. 7. 6. 본점을 대도시 내인 서울 마포구로 옮겼다. 같은 대도시 내인 의정부시 건물의 임대차보증금 등 채권 30억 원을 회수할 수 없게 되자 전매차익으로 손해를 만회하려고 임의경매에서 이 건물을 낙찰받아 2005. 6. 30. 이전등기했다. 채권보전·행사 목적 등기는 채권 담보 취득, 변제받는 방법, 담보권 실행 과정의 등기를 말하는데  -/
-def «2008두15091-1» : Facts := { date := 20050630, tax := some .registration, trigger := some .relocation, inMetro := some true, recognized := some true, dormant := some false, within5y := some true }
+def «2008두15091-1» : Facts := { date := 20050630, tax := some .registration, trigger := some .relocation, inMetro := some true, recognized := some true, dormant := some false, within5y := some true, related := some false }
 
 /-- 2008두18496-1 (선고 20110610). 원고(1980. 11. 26. 설립)는 2004. 12. 20. 강북구 부동산을 매수했고, 2005. 3. 21. 주사무소를 그곳으로 이전한 후 소유권이전등기를 마쳤다. 2005. 7. 4. 숙박시설 부분 호텔 위탁운영계약을 맺었다. 2005. 8. 29. 사업자등록 정정(소재지 변경, 호텔업 추가) 후 2006. 1. 20. 분사무소 이전등기를 했고, 피 -/
 def «2008두18496-1» : Facts := { date := 20110610, tax := some .registration, trigger := some .branch, inMetro := some true, recognized := some true, dormant := some false, related := some true }
@@ -139,7 +139,7 @@ theorem «2005두13469-1_ok» : calibrated «2005두13469-1» = heavy := by deci
 theorem «2007두26629-1_ok» : calibrated «2007두26629-1» = notHeavy := by decide
 theorem «2008두4534-1_ok» : calibrated «2008두4534-1» = notHeavy := by decide
 theorem «2008두14067-1_ok» : calibrated «2008두14067-1» = notHeavy := by decide
-theorem «2008두15091-1_ok» : calibrated «2008두15091-1» = heavy := by decide
+theorem «2008두15091-1_fail» : calibrated «2008두15091-1» ≠ heavy := by decide
 theorem «2008두18496-1_ok» : calibrated «2008두18496-1» = heavy := by decide
 theorem «2010두19812-1_fail» : calibrated «2010두19812-1» ≠ notHeavy := by decide
 theorem «2012두6551-1_ok» : calibrated «2012두6551-1» = heavy := by decide

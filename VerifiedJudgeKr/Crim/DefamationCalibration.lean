@@ -63,7 +63,7 @@ def «2007도9885-1» : Facts := { charge := .fact, publicInterest := some true,
 def «2008도6515-1» : Facts := { charge := .fact, audience := .few (some true) }
 
 /-- 2008도6515-3 (선고 20081023). 발언 경위에 비추어 전과의 진위 확인 또는 확인해 보자는 소극적 확인답변에 불과하여 사실 적시도 아니고 범의도 없다는 원심을 수긍. -/
-def «2008도6515-3» : Facts := { charge := .fact, intent := false }
+def «2008도6515-3» : Facts := { charge := .fact, intent := false, isFact := false }
 
 /-- 2007도5312-2 (선고 20081127). 피고인 2는 제보를 진실이라고 믿고 성명서를 작성한 것으로 보여 허위 인식이 있었다고 보기 어렵다는 원심을 수긍. 검사 상고기각. -/
 def «2007도5312-2» : Facts := { charge := .falseFact, knewFalsity := false }
@@ -237,7 +237,7 @@ def «99도4757-3» : Facts := { charge := .falseFact, truth := some .truth }
 def «2001도1012-1» : Facts := { charge := .fact, publicInterest := some false }
 
 /-- 2001도1012-2 (선고 20010612). 원심은 피고인들이 피해자를 모욕하거나 명예를 훼손하였다고 인정하고 동기·목적의 정당성과 수단의 상당성이 없어 정당행위가 아니라고 보았으며 대법원이 이를 지지하였다. -/
-def «2001도1012-2» : Facts := { charge := .insult }
+def «2001도1012-2» : Facts := { charge := .fact }
 
 /-- 2000도3045-1 (선고 20020628). [기사화를 부탁하거나 고도로 예상한 사정이 없어 출판물 이용을 피고인에게 귀속할 수 없음: press := false] 파기환송(법리오해). 피고인은 분쟁을 야당 의원을 통해 정치적으로 해결하려 한 것일 뿐 기사화를 특별히 부탁했거나 기사화가 고도로 예상되는 사정이 없으므로, 국회의원의 공개로 신문에 보도되었더라도 출판물에 의한 명예훼손죄 책임을 물을 수 없다. 원심 유죄 판단 배척. -/
 def «2000도3045-1» : Facts := { charge := .pressFalse, truth := some .falsehood, press := false }

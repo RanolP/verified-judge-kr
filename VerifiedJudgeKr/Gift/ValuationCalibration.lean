@@ -27,7 +27,7 @@ def «99두2505-3» : Facts := { date := 20000211, method := .supplementary, ass
 def «98두13942-1» : Facts := { date := 20000324, method := .appraisal, asset := some .unlistedStock, marketExists := some true }
 
 /-- 97누1679-1 (선고 20000623). 상속인들이 이자부담·가압류 등으로 1993. 12. 27. 부동산(토지·건물)을 12억 원에 긴급 매도했으나, 이는 공시지가·과세시가표준액 기준 가액(16억여 원)과 매도 직후 감정가액(24억여 원)에도 훨씬 못 미쳐 정상적 거래에 의한 객관적 교환가격이 아니다. 따라서 구 상속세법 제9조 제4항, 시행령 제5조의2 제3호의 보충적 평가방법에 따라 근저당권 -/
-def «97누1679-1» : Facts := { date := 19931108, method := .appraisal, asset := some .other, armsLength := some false, marketExists := some false }
+def «97누1679-1» : Facts := { date := 19931108, method := .supplementary, asset := some .other, armsLength := some false, marketExists := some false }
 
 /-- 2000두1287-2 (선고 20000728). 상속개시 후 1990. 6. 21. 제3자 간 고려서적 주식 6,200주 매매가격(1주당 25,000원)은 당사자 관계, 거래 시기·경위, 상속개시일에 근접한 금융기관 평가가액(27,704원)과의 근접성 등에 비추어 정상적 거래의 실례이므로 이를 시가로 본 원심을 지지했다. 과세관청이 보충적 평가방법을 썼다는 점은 판시 법리와 피고 상고로부터 추단되며 판결 -/
 def «2000두1287-2» : Facts := { date := 19891225, method := .supplementary, asset := some .unlistedStock, armsLength := some true, marketExists := some true }
@@ -60,7 +60,7 @@ def «99두4860-2» : Facts := { date := 20011030, method := .appraisal, asset :
 def «99두4860-3» : Facts := { date := 20011030, method := .appraisal, asset := some .land }
 
 /-- 2000두10489-1 (선고 20020125). 제66조는 법문상 상속재산에 관한 규정이고 증여재산에 준용하는 규정이 없으므로 이를 증여재산에 적용하는 것은 허용되지 않는 확장·유추해석이라는 원심을 지지하여 피고의 상고를 기각했다. 과세관청이 제66조 방식으로 증여재산을 평가했다는 점은 쟁점 구조에서 추단된다. -/
-def «2000두10489-1» : Facts := { date := 20020125, method := .other }
+def «2000두10489-1» : Facts := { date := 20020125, method := .other, supplementaryOk := some false }
 
 /-- 2000두7766-1 (선고 20020412). 상속된 개인업체 중 협성기계의 영업권(정수)만 상속재산에 포함하고 노원주유소의 부수 영업권은 없는 것으로 본 처분이 정당하다는 원심을 지지했다. 부수 영업권은 채무와 같은 개념이 아니어서 공제·통산할 수 없다. -/
 def «2000두7766-1» : Facts := { date := 20020412, method := .supplementary, asset := some .other, supplementaryOk := some true }
@@ -255,7 +255,7 @@ def «2011두22280-1» : Facts := { date := 20131114, method := .supplementary, 
 def «2013두13723-1» : Facts := { date := 20090519, method := .supplementary, asset := some .unlistedStock, inPeriod := some false, armsLength := some true, marketExists := some true }
 
 /-- 2013두13723-2 (선고 20131212). 원고들은 2009. 6. 21. 상속한 상장주식 5,000주를 2009. 11. 11.~12. 양도한 가액 229,380,034원을 매매사례가액인 시가로 보아야 한다고 주장하였다. 대법원은 상장주식은 특별한 사정이 없는 한 제63조 제1항 제1호 (가)목에 따른 전후 각 2개월 최종시세가액 평균액(340,150,000원)만이 시가로 간주된다며 원고들 주장을 -/
-def «2013두13723-2» : Facts := { date := 20090621, method := .supplementary, asset := some .listedStock, supplementaryOk := some true }
+def «2013두13723-2» : Facts := { date := 20090621, method := .supplementary, asset := some .listedStock, supplementaryOk := some true, marketExists := some false }
 
 /-- 2011두198-3 (선고 20140227). 피고들은 2006. 1. 2. 소외 5 회사가 대표이사의 어머니인 소외 2에게 매도한 1주당 78,815원을 이 사건 비상장주식의 시가라고 주장하였다. 원심은 거래당사자가 특수관계이고 그 가액이 경영권과 함께 양수한 합병 목적 거래가와 동일하며 소외 2가 같은 가격에 되팔아 차익이 없었던 점 등에서 객관적 교환가치를 반영한 매매사례가액이 아니라고 보았고,  -/
 def «2011두198-3» : Facts := { date := 20140227, method := .sale, asset := some .unlistedStock, armsLength := some false, marketExists := some false }
@@ -268,7 +268,7 @@ theorem «98두16774-2_fail» : calibrated «98두16774-2» ≠ lawful := by dec
 theorem «99두2505-2_ok» : calibrated «99두2505-2» = lawful := by decide
 theorem «99두2505-3_ok» : calibrated «99두2505-3» = lawful := by decide
 theorem «98두13942-1_fail» : calibrated «98두13942-1» ≠ unlawful := by decide
-theorem «97누1679-1_fail» : calibrated «97누1679-1» ≠ lawful := by decide
+theorem «97누1679-1_ok» : calibrated «97누1679-1» = lawful := by decide
 theorem «2000두1287-2_ok» : calibrated «2000두1287-2» = unlawful := by decide
 theorem «99두2277-1_ok» : calibrated «99두2277-1» = lawful := by decide
 theorem «2000두5098-1_fail» : calibrated «2000두5098-1» ≠ undetermined := by decide
@@ -279,7 +279,7 @@ theorem «2000두406-1_ok» : calibrated «2000두406-1» = lawful := by decide
 theorem «99두4860-1_ok» : calibrated «99두4860-1» = lawful := by decide
 theorem «99두4860-2_ok» : calibrated «99두4860-2» = lawful := by decide
 theorem «99두4860-3_fail» : calibrated «99두4860-3» ≠ undetermined := by decide
-theorem «2000두10489-1_fail» : calibrated «2000두10489-1» ≠ unlawful := by decide
+theorem «2000두10489-1_ok» : calibrated «2000두10489-1» = unlawful := by decide
 theorem «2000두7766-1_ok» : calibrated «2000두7766-1» = lawful := by decide
 theorem «2000두5180-1_ok» : calibrated «2000두5180-1» = lawful := by decide
 theorem «2000두6244-1_ok» : calibrated «2000두6244-1» = lawful := by decide
@@ -355,7 +355,7 @@ theorem «98두16774-2_literal_fails» : literal «98두16774-2» ≠ lawful := 
 theorem «99두2505-2_literal» : literal «99두2505-2» = lawful := by decide
 theorem «99두2505-3_literal» : literal «99두2505-3» = lawful := by decide
 theorem «98두13942-1_literal_fails» : literal «98두13942-1» ≠ unlawful := by decide
-theorem «97누1679-1_literal_fails» : literal «97누1679-1» ≠ lawful := by decide
+theorem «97누1679-1_literal» : literal «97누1679-1» = lawful := by decide
 theorem «2000두1287-2_literal» : literal «2000두1287-2» = unlawful := by decide
 theorem «99두2277-1_literal» : literal «99두2277-1» = lawful := by decide
 theorem «2000두5098-1_literal_fails» : literal «2000두5098-1» ≠ undetermined := by decide
@@ -366,7 +366,7 @@ theorem «2000두406-1_literal» : literal «2000두406-1» = lawful := by decid
 theorem «99두4860-1_literal» : literal «99두4860-1» = lawful := by decide
 theorem «99두4860-2_literal» : literal «99두4860-2» = lawful := by decide
 theorem «99두4860-3_literal_fails» : literal «99두4860-3» ≠ undetermined := by decide
-theorem «2000두10489-1_literal_fails» : literal «2000두10489-1» ≠ unlawful := by decide
+theorem «2000두10489-1_literal» : literal «2000두10489-1» = unlawful := by decide
 theorem «2000두7766-1_literal» : literal «2000두7766-1» = lawful := by decide
 theorem «2000두5180-1_literal» : literal «2000두5180-1» = lawful := by decide
 theorem «2000두6244-1_literal» : literal «2000두6244-1» = lawful := by decide

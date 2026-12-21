@@ -18,7 +18,7 @@ def «2014두42001-1» : Facts := { kind := .general, start := some 20020126, el
 def «2013두16975-1» : Facts := { kind := .general, start := some 20030601, assessed := some 20110603, filed := some true, fraud := some false }
 
 /-- 2010두1385-1 (선고 20150910). 1999년 12월 귀속 증권거래세(양도 1999.12.17., 신고 2000.2.29., 처분 2006.5.4.). 증권거래세 신고기한은 판결문에 없어 기산일 미상; 기산일은 양도일 뒤이므로 경과 7년 미만으로 적음. 대리인의 가장 중간거래 계약서 작성은 본인의 부정행위 → 10년. -/
-def «2010두1385-1» : Facts := { kind := .general, elapsed := some (0, 7), filed := some true, fraud := some true }
+def «2010두1385-1» : Facts := { kind := .general, elapsed := some (0, 7), filed := some true, fraud := some true, assessed := some 20060504 }
 
 /-- 2014두2522-1 (선고 20150915). 대부업 2001~2008 귀속 종합소득세: 장부 고의 미작성·차명계좌 → 부정행위 10년. 대표로 가장 이른 2001 귀속(신고기한 다음날 2002.6.1. 계산) 코딩. 처분일 미기재, 원심(2014.1.8.) 전이라 경과 12년 미만. 신고 여부 미기재. -/
 def «2014두2522-1» : Facts := { kind := .general, start := some 20020601, elapsed := some (0, 12), fraud := some true }
@@ -138,7 +138,7 @@ def «2023두41314-4» : Facts := { kind := .general, start := some 20110726, el
 def «2026두30111-1» : Facts := { kind := .general, start := some 20110726, elapsed := some (9, 11), filed := some false, fraud := some false }
 
 /-- 2026두30111-2 (선고 20260716). 같은 처분 2018년 제1기: 원심이 7년 경과 부분만 취소 → 그 밖 부분은 기간 내(판시에서 도출). 기산일 계산, 고지 2021.7.22./9.6. -/
-def «2026두30111-2» : Facts := { kind := .general, start := some 20180726, elapsed := some (3, 4), filed := some false, fraud := some false }
+def «2026두30111-2» : Facts := { kind := .general, start := some 20180726, elapsed := some (2, 4), filed := some false, fraud := some false }
 
 /-- 2026두30772-1 (선고 20260902). 부가세 가산세: 위장수취가산세(제1호의2, 10년)와 본세 확정 전제 가산세(본세 따라 5년)를 구분하지 않은 원심을 파기환송. 가산세 유형 구분·본세 취소 여부 미정, 과세기간·처분일 판결문에 없음. -/
 def «2026두30772-1» : Facts := { kind := .general, filed := some true }

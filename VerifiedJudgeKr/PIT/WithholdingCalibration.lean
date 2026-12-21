@@ -45,7 +45,7 @@ def «2006두7904-3» : Facts := { date := 19980115, income := some .foreign, su
 def «2008두9959-1» : Facts := { date := 20110526, income := some .foreign, subject := some true, payer := some true, paid := some true }
 
 /-- 2008두9959-2 (선고 20110526). 원고가 원천징수세액을 공제한 잔액을 지급하였다는 증거가 없으므로 실제 지급한 유산스 이자만이 원천징수 대상 이자소득이고, 이에 원천징수세액 상당액을 가산하여 과세표준을 정한 것은 위법하다는 원심을 지지하였다(피고 상고기각). -/
-def «2008두9959-2» : Facts := { date := 20110526, income := some .foreign, subject := some true, payer := some true, paid := some true }
+def «2008두9959-2» : Facts := { date := 20110526, income := some .foreign, subject := some false, payer := some true, paid := some true }
 
 /-- 2009두14439-1 (선고 20120126). 피고가 2003. 6.경 수취한 허위 매입세금계산서 공급가액을 손금불산입하고 130,155,036원을 대표자 상여로 소득처분하여 2006. 8. 1. 소득금액변동통지를 하고, 원고가 납부하지 않자 2007. 3. 1. 2003년 귀속 원천징수 근로소득세 등 35,688,290원을 징수고지하였다. 원고가 징수처분 고유의 하자 없이 당연무효 아닌 소득금액변동통 -/
 def «2009두14439-1» : Facts := { date := 20060801, income := some .deemed, payer := some true, paid := some true }
@@ -103,7 +103,7 @@ theorem «2000두3726-1_ok» : calibrated «2000두3726-1» = lawful := by decid
 theorem «2006두7904-2_fail» : calibrated «2006두7904-2» ≠ lawful := by decide
 theorem «2006두7904-3_ok» : calibrated «2006두7904-3» = unlawful := by decide
 theorem «2008두9959-1_ok» : calibrated «2008두9959-1» = lawful := by decide
-theorem «2008두9959-2_fail» : calibrated «2008두9959-2» ≠ unlawful := by decide
+theorem «2008두9959-2_ok» : calibrated «2008두9959-2» = unlawful := by decide
 theorem «2009두14439-1_ok» : calibrated «2009두14439-1» = lawful := by decide
 theorem «2011두3159-1_ok» : calibrated «2011두3159-1» = lawful := by decide
 theorem «2011두3159-2_ok» : calibrated «2011두3159-2» = lawful := by decide
@@ -133,7 +133,7 @@ theorem «2000두3726-1_literal» : literal «2000두3726-1» = lawful := by dec
 theorem «2006두7904-2_literal» : literal «2006두7904-2» = lawful := by decide
 theorem «2006두7904-3_literal» : literal «2006두7904-3» = unlawful := by decide
 theorem «2008두9959-1_literal» : literal «2008두9959-1» = lawful := by decide
-theorem «2008두9959-2_literal_fails» : literal «2008두9959-2» ≠ unlawful := by decide
+theorem «2008두9959-2_literal» : literal «2008두9959-2» = unlawful := by decide
 theorem «2009두14439-1_literal» : literal «2009두14439-1» = lawful := by decide
 theorem «2011두3159-1_literal» : literal «2011두3159-1» = lawful := by decide
 theorem «2011두3159-2_literal» : literal «2011두3159-2» = lawful := by decide

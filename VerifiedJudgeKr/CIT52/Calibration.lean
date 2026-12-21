@@ -34,13 +34,13 @@ def «2000두5494-2» : Facts :=
 /-- 99두3423-1 (선고 20011023). 국외 특수관계자에 정상사용료율을 넘는 영화 사용료 지급. -/
 def «99두3423-1» : Facts :=
   { citation := { lawBefore := some 5581, decreeBefore := some 14468 },
-    fyStart := some 19900101, actDate := none,
+    fyStart := some 19890701, actDate := none,
     kind := .overpricedBorrowing, price := .deviates }
 
 /-- 99두3423-2 (선고 20011023). 정상가격 범위를 넘는 사용료. 시가 입증됨. -/
 def «99두3423-2» : Facts :=
   { citation := { lawBefore := some 5581, decreeBefore := some 14468 },
-    fyStart := some 19900101, actDate := none,
+    fyStart := some 19890701, actDate := none,
     kind := .overpricedBorrowing, price := .deviates }
 
 /-- 99두10131-2 (선고 20011127). 합작투자회사에 영업권을 대가 없이 넘긴 것에 경제적 합리성 있음. -/
@@ -118,7 +118,7 @@ def «2002두7005-2» : Facts :=
 /-- 2003두1059-2 (선고 20040709). 주주들로부터 골프장 토지 고가매입(감정가 기초 시가). -/
 def «2003두1059-2» : Facts :=
   { citation := { lawBefore := some 4804, decreeBefore := some 14468 },
-    fyStart := some 19920101, actDate := some 19901010,
+    fyStart := some 19920101, actDate := some 19920525,
     kind := .overpricedPurchase, price := .deviates }
 
 /-- 2002두1588-1 (선고 20040923). 계열사·현지법인에 PX제품 저가 공급. -/
@@ -131,7 +131,7 @@ def «2002두1588-1» : Facts :=
 def «2002두1588-2» : Facts :=
   { citation := { lawBefore := some 5581, decreeBefore := some 15970 },
     fyStart := some 19960101, actDate := some 19960501,
-    kind := .underpricedTransfer, price := .notProven, rationality := .present "현저한 저가 아님" }
+    kind := .underpricedTransfer, price := .notProven }
 
 /-- 2003두5235-1 (선고 20041015). 무상대여라는 증명책임은 과세관청에 있고 증명 부족. -/
 def «2003두5235-1» : Facts :=
@@ -173,7 +173,7 @@ def «2003두13267-2-가» : Facts :=
 def «2003두13267-2-나» : Facts :=
   { citation := { lawBefore := some 5581, decreeBefore := some 15970 },
     fyStart := none, actDate := some 19970523,
-    kind := .otherBenefit, rationality := .present "경영권 확보 목적" }
+    kind := .otherBenefit, rationality := .present "계열사 연대보증채무 부담 경감과 담보주식 회수로 채무 변제" }
 
 /-- 2004두5904-1 (선고 20060126). 파산이 예견된 특수관계 회사 어음에 배서. -/
 def «2004두5904-1» : Facts :=
@@ -298,7 +298,7 @@ def «2005두9552-2» : Facts :=
 /-- 2005두14257-3 (선고 20071213). 권리회복을 위한 신주인수권 반환. -/
 def «2005두14257-3» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 17457 },
-    fyStart := none, actDate := some 19971013,
+    fyStart := none, actDate := none,
     kind := .underpricedTransfer, price := .deviates, rationality := .present "침해된 권리 회복" }
 
 /-- 2006두13831-1 (선고 20080529). 공유 특허권 사용료를 대주주에게 과다 지급. -/
@@ -311,7 +311,7 @@ def «2006두13831-1» : Facts :=
 def «2006두15530-2» : Facts :=
   { citation := { lawBefore := some 5581, decreeBefore := some 15970 },
     fyStart := none, actDate := some 19980930,
-    kind := .underpricedLending, price := .deviates }
+    kind := .underpricedLending, price := .deviates, - (facts에 actBefore := some 19981001) }
 
 /-- 2006두19013-1 (선고 20081009). 특수관계 새마을금고 파견 임직원 인건비 부담. -/
 def «2006두19013-1» : Facts :=
@@ -389,7 +389,7 @@ def «2007두15872-3» : Facts :=
 def «2007두5646-1» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 21302 },
     fyStart := some 19980101, actDate := none,
-    kind := .delayedCollection, price := .deviates, actBefore := some 20010101 }
+    kind := .delayedCollection, price := .deviates, actBefore := some 20020101 }
 
 /-- 2009두12822-1 (선고 20100114). 대여금 출자전환 방식의 실권주 인수는 경제적 합리성 있음. -/
 def «2009두12822-1» : Facts :=
@@ -418,7 +418,7 @@ def «2007두18017-5-2» : Facts :=
 /-- 2007두14978-1 (선고 20100513). 법인 비용으로 조성한 대표이사 토지를 조성 후 감정가로 매입. -/
 def «2007두14978-1» : Facts :=
   { citation := { lawBefore := some 5581, decreeBefore := some 15797 },
-    fyStart := none, actDate := some 19941129,
+    fyStart := some 19960101, actDate := some 19960512,
     kind := .overpricedPurchase, price := .deviates }
 
 /-- 2007두23309-1 (선고 20100527). 특수관계 시행사 공사대금 회수 지연. -/
@@ -442,14 +442,14 @@ def «2007두26711-2-②» : Facts :=
 /-- 2010두1484-2 (선고 20100527). 부여 당시 시가(6,238원)보다 높은 행사가격(6,300원)의 주식매수선택권은 저가양도 아님. -/
 def «2010두1484-2» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 21302 },
-    fyStart := none, actDate := some 20050907,
-    kind := .underpricedTransfer, price := .amounts 6238 6300 }
+    fyStart := none, actDate := none,
+    kind := .underpricedTransfer, price := .amounts 6238 6300, actBefore := some 20000908 }
 
 /-- 2008두15541-1 (선고 20101028). 완전자본잠식 자회사 회사채 취득은 업무무관 가지급금·저리 대여. -/
 def «2008두15541-1» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 17457 },
     fyStart := some 19990101, actDate := none,
-    kind := .underpricedLending, price := .deviates }
+    kind := .otherBenefit, price := .deviates }
 
 /-- 2008두15541-3 (선고 20101028). 회수 지연의 정당한 사유·경제적 합리성 미심리로 파기환송. -/
 def «2008두15541-3» : Facts :=
@@ -460,20 +460,20 @@ def «2008두15541-3» : Facts :=
 /-- 2008두8994-1 (선고 20101111). 특수관계 법인 신주를 액면가로 고가인수, 실권주주에 이익분여. -/
 def «2008두8994-1» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 19328 },
-    fyStart := none, actDate := some 19991201,
+    fyStart := none, actDate := none,
     kind := .newShareOverpriced, price := .deviates }
 
 /-- 2008두8994-2 (선고 20101111). 증자 전후 1주당 가액이 모두 음수라 분여이익 없음. -/
 def «2008두8994-2» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 19328 },
-    fyStart := none, actDate := some 19991201,
-    kind := .capitalTxn, benefitToRelated := false }
+    fyStart := some 19990101, actDate := some 19991201,
+    kind := .newShareOverpriced, benefitToRelated := false }
 
 /-- 2008두9577-1-가 (선고 20110324). 비상장주식을 시가 45,100원보다 높은 56,300원에 매수. -/
 def «2008두9577-1-가» : Facts :=
   { citation := { lawBefore := some 8831, decreeBefore := some 17457 },
     fyStart := some 19990101, actDate := some 19990708,
-    kind := .overpricedPurchase, price := .amounts 45100 56300 1750000 }
+    kind := .overpricedPurchase, price := .amounts 45100 56300 175000 }
 
 /-- 2008두150-1 (선고 20110721). 전원합의체: 특수관계는 납세의무자 기준. 상대방 기준 관계로는 부족. -/
 def «2008두150-1» : Facts :=
@@ -502,7 +502,7 @@ def «2013두10335-1» : Facts :=
 /-- 2010두4599-2-가 (선고 20131031). 소멸시효 완성 후에는 채권 보유 전제가 없어 인정이자 불가. -/
 def «2010두4599-2-가» : Facts :=
   { citation := { lawBefore := none, decreeBefore := some 18706 },
-    fyStart := some 19990101, actDate := some 19991117,
+    fyStart := some 19990101, actDate := none,
     kind := .delayedCollection, price := .deviates, claimHeld := false }
 
 /-- 2010두4599-원고5 (선고 20131031). [검토 추가] 특수관계 학교법인에 연구개발비 명목으로 준 1억 원은 기부금이 아니라 대여금이고 인정이자 익금산입 적법. -/
@@ -527,7 +527,7 @@ def «2011두1832-1» : Facts :=
 def «2013두20127-2» : Facts :=
   { citation := { lawBefore := some 11128, decreeBefore := some 21302 },
     fyStart := some 20070101, actDate := some 20071210,
-    kind := .unprofitableAsset, relation := .none, rationality := .present "분양받은 자산의 사업상 필요" }
+    kind := .unprofitableAsset, relation := .none, rationality := .present "분양받은 자산의 사업상 필요", assetUnprofitable := false }
 
 /-- 2012두23488-1 (선고 20140626). 신주 고가인수는 제1호·제9호가 아니라 제8호 나목으로만 부인. -/
 def «2012두23488-1» : Facts :=
@@ -538,7 +538,7 @@ def «2012두23488-1» : Facts :=
 /-- 2014두4719-2 (선고 20140826). 특수관계자 공사미수금을 정당한 사유 없이 회수 지연. -/
 def «2014두4719-2» : Facts :=
   { citation := { lawBefore := some 10423, decreeBefore := some 22035 },
-    fyStart := some 20070101, actDate := some 20070102,
+    fyStart := some 20070101, actDate := none,
     kind := .delayedCollection, price := .deviates }
 
 /-- 2014두4719-3 (선고 20140826). 가중평균차입이자율로 이자율을 낮춘 것은 부당행위 아님. -/

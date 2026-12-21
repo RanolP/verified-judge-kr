@@ -33,7 +33,7 @@ def «91누9015-2» : Facts := { date := 19920512, penaltyType := some .underrep
 def «92누14816-2» : Facts := { date := 19900523, penaltyType := some .underreport, impossibility := some false }
 
 /-- 93누15939-1 (선고 19931123). 원고는 1991. 12. 30. 아파트를 취득한 뒤 1992. 1. 20. 분양면적이 표시된 분양계약서를 제시하며 담당공무원의 조언을 구했고 중과대상임을 간과한 공무원으로부터 일반세율 안내와 납부서를 받아 납부했다. 원심은 담당공무원의 조언을 믿은 데 정당한 사유가 있다고 했으나, 대법원은 연면적 298㎡ 초과 고급주택으로서 중과대상임이 법령상 의문이 없고 -/
-def «93누15939-1» : Facts := { date := 19931123, penaltyType := some .underreport, ignorance := some true, dispute := some false, reliance := some true }
+def «93누15939-1» : Facts := { date := 19931123, penaltyType := some .underreport, ignorance := some true, dispute := some false, reliance := some false }
 
 /-- 95누92-3 (선고 19951107). 원심은 원고가 양도소득과 종합소득을 구분하지 못했더라도 세법을 제대로 알지 못한 것에 불과하다며 가산세 부과에 잘못이 없다고 했고, 대법원은 이를 정당하다고 했다. 양도소득세 자진납부세액 미공제 주장은 새로운 주장으로 배척했다. 과세연도는 1986~1990년 거래로 특정 기한은 판결에 없다. -/
 def «95누92-3» : Facts := { date := 19951107, penaltyType := some .underreport, ignorance := some true, dispute := some false }
@@ -48,7 +48,7 @@ def «95누3596-1» : Facts := { date := 19930922, penaltyType := some .latePaym
 def «95누17274-2» : Facts := { date := 19930929, penaltyType := some .latePayment, impossibility := some true }
 
 /-- 96누15404-2 (선고 19970822). 원고들은 담당 세무공무원이 작성해 준 상속세 신고납부서대로 상속세를 신고납부하면 증여세를 별도로 신고납부할 필요가 없는 것으로 알았다(그 결과 세액공제 한도 제한이 적용되지 않아 부담세액이 줄었다). 대법원은 세무공무원의 잘못된 설명을 믿었더라도 관계 법령에 어긋남이 명백한 때에는 그 사유만으로 정당한 사유가 없다며 원심을 수긍했다. 국세환급가산금 미가산  -/
-def «96누15404-2» : Facts := { date := 19970822, penaltyType := some .underreport, ignorance := some true, dispute := some false, reliance := some true }
+def «96누15404-2» : Facts := { date := 19970822, penaltyType := some .underreport, ignorance := some true, dispute := some false, reliance := some false }
 
 /-- 96누16308-3 (선고 19981127). 1991. 4. 30. 상속개시된 사안에서, 대법원은 상속재산가액의 평가방법이나 자산 평가차익에 대한 법인세 부과 여부를 알지 못해 과소신고한 사정은 단순한 법률의 부지나 오해에 불과해 정당한 사유가 아니라는 원심을 수긍했다. 신고기한 일자는 판결에 없다. -/
 def «96누16308-3» : Facts := { date := 19981127, penaltyType := some .underreport, ignorance := some true, dispute := some false }
@@ -72,12 +72,12 @@ theorem «91누6415-4_ok» : calibrated «91누6415-4» = penalty := by decide
 theorem «91누9848-3_ok» : calibrated «91누9848-3» = penalty := by decide
 theorem «91누9015-2_ok» : calibrated «91누9015-2» = penalty := by decide
 theorem «92누14816-2_ok» : calibrated «92누14816-2» = penalty := by decide
-theorem «93누15939-1_fail» : calibrated «93누15939-1» ≠ penalty := by decide
+theorem «93누15939-1_ok» : calibrated «93누15939-1» = penalty := by decide
 theorem «95누92-3_ok» : calibrated «95누92-3» = penalty := by decide
 theorem «95누10181-3_ok» : calibrated «95누10181-3» = noPenalty := by decide
 theorem «95누3596-1_ok» : calibrated «95누3596-1» = penalty := by decide
 theorem «95누17274-2_ok» : calibrated «95누17274-2» = noPenalty := by decide
-theorem «96누15404-2_fail» : calibrated «96누15404-2» ≠ penalty := by decide
+theorem «96누15404-2_ok» : calibrated «96누15404-2» = penalty := by decide
 theorem «96누16308-3_ok» : calibrated «96누16308-3» = penalty := by decide
 theorem «98두2379-2_ok» : calibrated «98두2379-2» = penalty := by decide
 theorem «99두3515-2_ok» : calibrated «99두3515-2» = penalty := by decide

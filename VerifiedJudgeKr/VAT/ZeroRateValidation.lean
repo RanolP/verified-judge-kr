@@ -18,7 +18,7 @@ def «2014두8766-1» : Facts := { date := 20100630, category := some .overseasS
 def «2016두49679-1» : Facts := { date := 20170112, category := some .exportGoods, leftCountry := some false, foreignRecipient := some false, documents := some false }
 
 /-- 2023두58701-1 (선고 20240412). 원심은 통신용역을 공급받은 주한미군인 등이 국내에 주소를 두거나 183일 이상 거주를 통상 필요로 하는 직업을 가진 소득세법상 거주자이고 주한미군지위협정 제14조 제2항은 부가가치세에 적용되지 않는다고 보아 (라)목의 영세율 대상이 아니라고 판단했다. 대법원은 이유 설시에 일부 부적절한 부분이 있으나 영세율을 적용할 수 없다는 결론은 정당하다고 하였다. 통 -/
-def «2023두58701-1» : Facts := { date := 20240412, category := some .fxEarning, foreignRecipient := some false }
+def «2023두58701-1» : Facts := { date := 20240412, category := some .fxEarning, foreignRecipient := some false, listed := some true }
 
 /-- 2026두30500-1 (선고 20260812). 원심은 이 사건 용역이 국외에서 공급하는 용역으로서 부가가치세법 제22조에 따라 영세율이 적용됨에도 일반세율(10%)로 세금계산서를 발급한 것은 시행령 제70조 제1항 제9호의 '세율을 잘못 적용하여 발급한 경우'이므로 수정세금계산서 발급이 적법하다고 판단했고, 대법원은 본세 부분 상고를 기각했다. 원고(공급받는 자)의 매입세액 공제 부인과 수정신고 취소  -/
 def «2026두30500-1» : Facts := { date := 20260812, category := some .overseasService, abroad := some true }

@@ -96,7 +96,7 @@ def «2007다76221-1» : Facts := { date := 20080424, decided := 20080424, know 
 def «2004다33469-1» : Facts := { date := 19510209, decided := 20080529, act := some 19510209, know := some 19511216, claim := some 20010217, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false }
 
 /-- 2004다33469-2 (선고 20080529). 1960년대 초부터 1970년대 말까지의 불법행위(위령비 훼손, 임용 배제, 감시 등)에 대한 배상청구권은 구 예산회계법 제96조의 5년 시효가 완성되었고, 소 제기일 2001. 2. 17.부터 역산 5년 내 가해행위나 법률상 장애사유도 없다는 원심 유지. -/
-def «2004다33469-2» : Facts := { date := 20080529, decided := 20080529, claim := some 20010217, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false }
+def «2004다33469-2» : Facts := { date := 19610518, decided := 20080529, claim := some 20010217, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false, act := some 19610518 }
 
 /-- 2007다36445-1 (선고 20080612). 1970. 11. 26. 위법한 보존등기가 되었으나, 소유권 상실 손해는 제3자에 대한 말소청구 소송이 패소 확정된 2004. 2. 27. 현실화되었으므로 그날이 시효 기산점이라는 원심 결론 유지. 등기부 취득시효 완성 시에 손해가 현실화된 것이 아니다. -/
 def «2007다36445-1» : Facts := { date := 20040227, decided := 20080612, act := some 20040227, stateMoney := some false, pastHistory := some false, minorSexual := some false }
@@ -111,7 +111,7 @@ def «2005다51471-1» : Facts := { date := 20081211, decided := 20081211, state
 def «2007다65245-1» : Facts := { date := 20090130, decided := 20090130, know := some 20050128, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false }
 
 /-- 2009다2545-1 (선고 20090514). 원고는 피고 회사가 제기한 요양승인처분 취소소송이 피고 회사 패소로 확정된 2003. 8.경(일자 추정)에야 불법행위 요건사실을 현실적·구체적으로 인식하여 손해배상청구가 사실상 가능하게 되었다는 원심 판단을 수긍하여 피고 회사 상고 기각. 부당처우는 1999. 8.경. -/
-def «2009다2545-1» : Facts := { date := 20090514, decided := 20090514, know := some 20030801, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false }
+def «2009다2545-1» : Facts := { date := 19990801, decided := 20090514, know := some 20030801, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, act := some 19990801 }
 
 /-- 2008다88832-1 (선고 20091015). 2001. 7. 17.부터 2002. 10. 14.까지 6억 원을 갈취당한 피해자는 수사기관에 갈취 사실을 밝힌 2003. 11. 19.에는 손해 및 가해자를 알았고, 그로부터 3년이 지난 후 소가 제기되어 시효소멸(형사판결 확정 시부터 진행한다는 주장 배척). 시효항변이 권리남용이라고 볼 사정도 없음. 제소일 미기재(채권양도 2007. 8. 28.). -/
 def «2008다88832-1» : Facts := { date := 20010717, decided := 20091015, act := some 20010717, know := some 20031119, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false }
@@ -297,7 +297,7 @@ def «2012다37343-2» : Facts := { date := 20140904, decided := 20140904, claim
 def «2013다215843-2» : Facts := { date := 20050301, decided := 20140904, act := some 20050301, know := some 20090326, claim := some 20110909, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false }
 
 /-- 2007나4288-3 (선고 20090203). 반인도적 전쟁범죄 관련 채권이라는 사정만으로 시효 적용을 배제할 수 없고, 불법행위일은 물론 국교정상화일(1965. 6. 22.)이나 1974. 8.경부터 기산해도 10년이 지나 2000. 5. 1. 소 제기 전에 시효 완성. 청구권협정·일본 국내법은 법률상 장애사유가 아니어서 2005. 8. 26. 기산 주장 배척, 피고 태도만으로 권리남용 아님. act -/
-def «2007나4288-3» : Facts := { date := 19440901, decided := 20090203, act := some 19440901, claim := some 20000501, stateMoney := some false, pastHistory := some true, minorSexual := some false, abuse := some false }
+def «2007나4288-3» : Facts := { date := 19440901, decided := 20090203, act := some 19440901, claim := some 20000501, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false }
 
 theorem «2000다11836-1_ok» : calibrated «2000다11836-1» = unlawful := by decide
 theorem «2000다57856-1_fail» : calibrated «2000다57856-1» ≠ lawful := by decide
@@ -426,7 +426,7 @@ theorem «2006다35865-1_literal_fails» : literal «2006다35865-1» ≠ lawful
 theorem «2006다30440-1_literal_fails» : literal «2006다30440-1» ≠ undetermined := by decide
 theorem «2007다76221-1_literal_fails» : literal «2007다76221-1» ≠ lawful := by decide
 theorem «2004다33469-1_literal» : literal «2004다33469-1» = lawful := by decide
-theorem «2004다33469-2_literal_fails» : literal «2004다33469-2» ≠ lawful := by decide
+theorem «2004다33469-2_literal» : literal «2004다33469-2» = lawful := by decide
 theorem «2007다36445-1_literal» : literal «2007다36445-1» = unlawful := by decide
 theorem «2008다21518-1_literal» : literal «2008다21518-1» = unlawful := by decide
 theorem «2005다51471-1_literal» : literal «2005다51471-1» = unlawful := by decide

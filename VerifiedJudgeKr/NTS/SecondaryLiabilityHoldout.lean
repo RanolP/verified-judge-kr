@@ -39,7 +39,7 @@ def «80누403-1» : Facts := { date := 19810113, kind := .shareholder, groupRat
 def «80누500-1» : Facts := { date := 19810324, kind := .transferee, transferOk := some false }
 
 /-- 80누223-2 (선고 19820511). 인정상여는 소득금액변동통지를 받은 날(1977.9.) 지급된 것으로 보아 그때 원천징수의무와 불이행 가산세 납세의무가 성립하는데, 1977.3.21 처제(소외 2)가 3,500주를 양도하여 그 시점에 원고(30,000주 중 10,000주)와 처(4,000주)는 과점주주가 아니었다. 지정처분 취소를 명한 원심을 지지했고, 주식양도 사실 인정도 정당하다고 했다 -/
-def «80누223-2» : Facts := { date := 19820511, kind := .shareholder, shareholderAtDate := some true, insufficient := some true }
+def «80누223-2» : Facts := { date := 19820511, kind := .shareholder, shareholderAtDate := some true, insufficient := some true, groupRatio := some 4667, ownRatio := some 3333 }
 
 /-- 82누129-1 (선고 19820914). 회사는 아들 박기수가 단독 출자한 사실상 1인 회사로 형식을 갖추려 원고를 주주로 등재했고 원고는 주주가 된 사실도 몰랐으며 경영에 관여하지 않았다. 형식상 주주에 불과해 과점주주가 아니라는 원심을 지지했다. -/
 def «82누129-1» : Facts := { date := 19820914, kind := .shareholder, groupRatio := some 9250, ownRatio := some 250, nominalOnly := some true, actualControl := some false, related := some true }
@@ -75,7 +75,7 @@ def «82누123-2» : Facts := { date := 19761231, kind := .shareholder, sharehol
 def «83누272-1» : Facts := { date := 19830927, kind := .shareholder, nominalOnly := some true, actualControl := some false, shareholderAtDate := some false }
 
 /-- 83누503-1 (선고 19831108). 피고는 주주 조회 결과(송달불능·취득 부인 등)를 근거로 1978년 증자분이 위장분산이라 했으나, 원심은 이를 인정하기 미흡하여 최종 증자 당시 원고들 지분이 51%에 미달한다고 보았다. 대법원은 과점주주 여부의 입증책임은 과세관청에 있고, 증자등기의 진정성은 추정되며 송달불능·취득 부인만으로 주주명부가 허위라 볼 수 없다며 원심을 지지했다. -/
-def «83누503-1» : Facts := { date := 19831108, kind := .shareholder, related := some true, insufficient := some true }
+def «83누503-1» : Facts := { date := 19831108, kind := .shareholder, related := some true, insufficient := some true, groupRatio := some 3915 }
 
 /-- 81누134-1 (선고 19831213). 원심은 포괄적 사업양수인으로 보아 일부만 취소했으나, 대법원은 포괄 승계란 사업시설뿐 아니라 상호·영업권·무체재산권·채권채무 등 일체의 인적·물적 권리의무를 양수하여 양도인과 동일시되는 정도로 법률상 지위를 승계하는 것이어야 하므로 위 사실만으로는 사업양수인이 아니라며 원고 패소부분을 파기환송했다. -/
 def «81누134-1» : Facts := { date := 19831213, kind := .transferee, transferOk := some false }
@@ -141,16 +141,16 @@ def «85누813-1» : Facts := { date := 19860121, kind := .shareholder, nominalO
 def «85누585-1» : Facts := { date := 19860211, kind := .shareholder, actualControl := some false, related := some true, shareholderAtDate := some false }
 
 /-- 86누6-1 (선고 19860311). 소외인이 설립요건을 갖추려고 처남인 원고를 형식상 주주로 등재하고 이사로 등기했을 뿐 원고는 다른 직종에 근무하며 권한 행사나 경영 참여가 없었다는 원심을 지지했다. -/
-def «86누6-1» : Facts := { date := 19860311, kind := .shareholder, nominalOnly := some true, actualControl := some false, shareholderAtDate := some false }
+def «86누6-1» : Facts := { date := 19860311, kind := .shareholder, nominalOnly := some true, actualControl := some false, shareholderAtDate := none }
 
 /-- 86누39-1 (선고 19860610). 납세의무 성립 당시 원고들은 주주명부에 형식상 등재되었을 뿐 실제 주주가 아니라는 원심을 지지했다. -/
 def «86누39-1» : Facts := { date := 19860610, kind := .shareholder, nominalOnly := some true, shareholderAtDate := some false }
 
 /-- 86누105-1 (선고 19860708). 원고들은 주금을 납입하거나 회사운영에 관여하는 등 주주권을 행사한 사실이 없어 법인 운영을 실질 지배할 위치에 있지 않았다는 원심을 지지했다. -/
-def «86누105-1» : Facts := { date := 19860708, kind := .shareholder, nominalOnly := some true, actualControl := some false, shareholderAtDate := some false }
+def «86누105-1» : Facts := { date := 19860708, kind := .shareholder, nominalOnly := some true, actualControl := some false, shareholderAtDate := none }
 
 /-- 86누146-1 (선고 19860722). 원고들은 각 20% 출자한 유한책임사원으로 무한책임사원 유순자와 특수관계에 있으나, 특수관계는 주주 또는 유한책임사원과의 관계로 정하므로 무한책임사원과의 관계는 합산 근거가 되지 않는다. 유한책임사원 상호간에는 원고 이종태·김수웅 사이에만 특수관계가 있어 누구도 51%를 넘지 못한다는 원심을 지지하고, 무한책임사원 포함 60%를 주장한 피고 상고를 배척했다 -/
-def «86누146-1» : Facts := { date := 19860722, kind := .shareholder, ownRatio := some 2000, nominalOnly := some false }
+def «86누146-1» : Facts := { date := 19860722, kind := .shareholder, ownRatio := some 2000, nominalOnly := some false, groupRatio := some 4000 }
 
 /-- 86누167-1 (선고 19860722). 원심은 주주명부상 3,000주 주주이고 특수관계자 합계가 51%를 넘는다며 과점주주로 보았다. 대법원은 원고의 투자·배당·권리행사 등 실질 지배를 인정할 자료가 없고 대표이사의 세무서 진술서도 믿기 어려우며 과점주주 요건사실의 입증책임은 과세관청에 있다고 하여 원고 패소부분을 파기환송했다(대법원 법리 방향은 불성립). -/
 def «86누167-1» : Facts := { date := 19860722, kind := .shareholder, nominalOnly := some true, actualControl := some false, related := some true }
@@ -189,7 +189,7 @@ def «86누605-1» : Facts := { date := 19870224, kind := .transferee, transferO
 def «86누747-1» : Facts := { date := 19820630, kind := .shareholder, nominalOnly := some false }
 
 /-- 86누747-2 (선고 19870224). 원고 이영원이 750주를 처인 원고 이정수 모르게 그 명의로 등재했고(증자로 2,500주) 이정수는 납세의무성립일까지 이를 몰랐다. 대법원은 형식상 등재된 자로서 과점주주가 아니라는 원심을 지지하여 이 부분 상고를 기각했다. -/
-def «86누747-2» : Facts := { date := 19870224, kind := .shareholder, nominalOnly := some true, related := some true }
+def «86누747-2» : Facts := { date := 19820630, kind := .shareholder, nominalOnly := some true, related := some true }
 
 /-- 86누699-1 (선고 19870414). 원고의 동생이 전액 출자로 회사를 설립하고 친족 명의로 주식을 위장분산했으며 원고를 승낙 없이 공동대표이사로 등기했을 뿐 원고는 주금 납입이나 회사운영 관여가 없었다. 대법원은 과세처분을 위법하다 한 원심을 지지했다. -/
 def «86누699-1» : Facts := { date := 19870414, kind := .shareholder, nominalOnly := some true, actualControl := some false }
@@ -213,7 +213,7 @@ def «88누1653-1» : Facts := { date := 19890214, kind := .transferee, transfer
 def «88누10961-1» : Facts := { date := 19841231, kind := .shareholder, groupRatio := some 7125, ownRatio := some 5000, actualControl := some false, shareholderAtDate := some true }
 
 /-- 88누9268-1 (선고 19891128). 원고 학교법인은 소외 동경물산 총발행주식 250,000주 중 130,000주를 기본재산으로 보유하다 1982.5.6. 무상양도했으나 감독청 허가가 없어 처분은 무효다. 회사 운영에 실질적으로 관여한 적이 없어도 51% 이상을 보유하고 있었으므로 운영을 실질적으로 지배할 수 있는 위치에 있어 과점주주로서 제2차 납세의무를 부담한다며, 과점주주가 아니라고 한  -/
-def «88누9268-1» : Facts := { date := 19891128, kind := .shareholder, nominalOnly := some false, actualControl := some true, shareholderAtDate := some true }
+def «88누9268-1» : Facts := { date := 19891128, kind := .shareholder, nominalOnly := some false, actualControl := some true, shareholderAtDate := some true, groupRatio := some 5200, ownRatio := some 5200 }
 
 /-- 89누3748-1 (선고 19891128). 남대문상가 합명회사는 사업 폐지 없이 1983.12.2. 대봉특수산업에 합병·등기되어 법인세·부가가치세 납세의무성립일은 그날인데, 원고는 1983.8.17. 퇴사했다. 납세의무성립일 현재 사원이 아닌 원고에 대한 제2차 납세의무 부과처분을 위법하다 한 원심을 지지했다(제39조 제1호 무한책임사원). -/
 def «89누3748-1» : Facts := { date := 19831202, kind := .shareholder, shareholderAtDate := some false }
@@ -234,7 +234,7 @@ def «89누8118-1» : Facts := { date := 19900309, kind := .shareholder, nominal
 def «89누1414-1» : Facts := { date := 19900413, kind := .shareholder, nominalOnly := some true }
 
 /-- 89누8262-1 (선고 19900427). 주주명부상 원고 15%, 원고의 동서 소외 1이 65%, 소외 1의 처와 원고의 동서 소외 3이 각 10%였다. 원심은 소외 1 등의 증언만으로 원고를 명목상 주주로 보았으나, 대법원은 원고가 발기인으로 정관에 서명날인하고 이사로 상근했다는 진술, 4,500주 주주 기재와 증자대금 배당 결과 등 반대 자료를 배척하지 않은 채증법칙 위배·심리미진으로 파기환송 -/
-def «89누8262-1» : Facts := { date := 19900427, kind := .shareholder, ownRatio := some 1500 }
+def «89누8262-1» : Facts := { date := 19900427, kind := .shareholder, ownRatio := some 1500, groupRatio := some 10000 }
 
 /-- 90누1892-1 (선고 19900828). 원고는 소외 아진물산의 사업체를 5천만원에 매수하면서 임차권 승계, 채무 8,160만원 중 5천만원 인수·상계, 공장건물·기계·전화가입권·차량 임차 승계, 근로자를 신규채용 형식으로 고용하고 같은 사업자로 등록했다. 대법원은 사업양수인에 해당한다는 원심을 지지하여 원고 상고를 기각했다. -/
 def «90누1892-1» : Facts := { date := 19900828, kind := .transferee, transferOk := some true }
@@ -279,7 +279,7 @@ def «93누23411-1» : Facts := { date := 19920331, kind := .shareholder, groupR
 def «93누23411-2» : Facts := { date := 19920331, kind := .shareholder, groupRatio := some 7000, ownRatio := some 500, related := some true }
 
 /-- 94누7997-1 (선고 19950120). 원고들이 납세의무성립일 현재 범아관광의 실질 주주로서 운영을 지배할 위치에 있었다고 보고, 주식을 봉명에 양도해 형식 주주로 남았다거나 원고 2, 3, 4가 명의수탁자라는 주장을 배척한 원심을 수긍하였다. 입증책임 법리를 재확인하였다. -/
-def «94누7997-1» : Facts := { date := 19950120, kind := .shareholder, nominalOnly := some false, shareholderAtDate := some true }
+def «94누7997-1» : Facts := { date := 19950120, kind := .shareholder, nominalOnly := some false, shareholderAtDate := some true, actualControl := some true }
 
 /-- 94누7997-2 (선고 19950120). 실질 주주라면 경영권을 봉명측에 넘기고 직접 관여하지 않았더라도 봉명을 통해 간접적으로 운영을 실질 지배할 위치에 있었다고 보아 과점주주라고 하였다. 대표이사가 아닌 원고들도 과점주주로 인정한 원심에 이유모순이 없다고 하였다. -/
 def «94누7997-2» : Facts := { date := 19950120, kind := .shareholder, nominalOnly := some false, actualControl := some true, shareholderAtDate := some true }
@@ -309,7 +309,7 @@ def «97누17469-1» : Facts := { date := 19980313, kind := .transferee, transfe
 def «95누15704-1» : Facts := { date := 19980324, kind := .transferee, transferOk := some true }
 
 /-- 97누5930-1 (선고 19981013). 비상장 소외 회사 주식을 원고 2 36.36%, 그 아버지 원고 1과 동생 원고 3이 각 18.18% 소유한 사안. 원심은 과점주주집단의 일원이라는 이유로 원고 1의 책임을 인정했으나, 1993. 12. 31. 개정법 (나)목은 과점주주 개개인이 경영에 관여해 사실상 지배했는지로 판단해야 하므로 지분 등재와 공동 경영 사실만으로는 단정할 수 없다며 심리미진 -/
-def «97누5930-1» : Facts := { date := 19981013, kind := .shareholder, ownRatio := some 1818, listed := some false, related := some true }
+def «97누5930-1» : Facts := { date := 19981013, kind := .shareholder, ownRatio := some 1818, listed := some false, related := some true, groupRatio := some 7273 }
 
 /-- 98두12062-1 (선고 19981208). (다)·(라)목은 헌법재판소 위헌결정(97헌가13)으로 효력을 잃었고 원고 2, 3은 최대주주가 아니어서 (나)목 해당 여부만 문제된다. 대표이사 소외 2의 아들로서 이사로 등재되고 소외 2가 횡령한 회사 재산을 함께 생활비로 썼다는 사실만으로는 경영을 사실상 지배했다고 보기 어려운데, 과점주주라는 이유만으로 책임을 인정한 원심을 파기환송하였다(대법원 방향 -/
 def «98두12062-1» : Facts := { date := 19981208, kind := .shareholder, groupRatio := some 10000, nominalOnly := some false, actualControl := some false, related := some true }
@@ -326,7 +326,7 @@ theorem «80누150-3_fail» : calibrated «80누150-3» ≠ notLiable := by deci
 theorem «79누447-1_ok» : calibrated «79누447-1» = liable := by decide
 theorem «80누403-1_ok» : calibrated «80누403-1» = notLiable := by decide
 theorem «80누500-1_ok» : calibrated «80누500-1» = notLiable := by decide
-theorem «80누223-2_fail» : calibrated «80누223-2» ≠ notLiable := by decide
+theorem «80누223-2_ok» : calibrated «80누223-2» = notLiable := by decide
 theorem «82누129-1_ok» : calibrated «82누129-1» = notLiable := by decide
 theorem «82누291-1_ok» : calibrated «82누291-1» = notLiable := by decide
 theorem «82누8-1_ok» : calibrated «82누8-1» = notLiable := by decide
@@ -338,7 +338,7 @@ theorem «82누359-1_ok» : calibrated «82누359-1» = notLiable := by decide
 theorem «82누553-1_ok» : calibrated «82누553-1» = notLiable := by decide
 theorem «82누123-2_ok» : calibrated «82누123-2» = notLiable := by decide
 theorem «83누272-1_ok» : calibrated «83누272-1» = notLiable := by decide
-theorem «83누503-1_fail» : calibrated «83누503-1» ≠ notLiable := by decide
+theorem «83누503-1_ok» : calibrated «83누503-1» = notLiable := by decide
 theorem «81누134-1_ok» : calibrated «81누134-1» = notLiable := by decide
 theorem «83누607-1_ok» : calibrated «83누607-1» = notLiable := by decide
 theorem «82누311-1_ok» : calibrated «82누311-1» = notLiable := by decide
@@ -363,7 +363,7 @@ theorem «85누585-1_ok» : calibrated «85누585-1» = notLiable := by decide
 theorem «86누6-1_ok» : calibrated «86누6-1» = notLiable := by decide
 theorem «86누39-1_ok» : calibrated «86누39-1» = notLiable := by decide
 theorem «86누105-1_ok» : calibrated «86누105-1» = notLiable := by decide
-theorem «86누146-1_fail» : calibrated «86누146-1» ≠ notLiable := by decide
+theorem «86누146-1_ok» : calibrated «86누146-1» = notLiable := by decide
 theorem «86누167-1_ok» : calibrated «86누167-1» = notLiable := by decide
 theorem «86누167-2_ok» : calibrated «86누167-2» = notLiable := by decide
 theorem «86누167-3_fail» : calibrated «86누167-3» ≠ notLiable := by decide
@@ -431,7 +431,7 @@ theorem «80누150-3_literal_fails» : literal «80누150-3» ≠ notLiable := b
 theorem «79누447-1_literal» : literal «79누447-1» = liable := by decide
 theorem «80누403-1_literal_fails» : literal «80누403-1» ≠ notLiable := by decide
 theorem «80누500-1_literal» : literal «80누500-1» = notLiable := by decide
-theorem «80누223-2_literal_fails» : literal «80누223-2» ≠ notLiable := by decide
+theorem «80누223-2_literal» : literal «80누223-2» = notLiable := by decide
 theorem «82누129-1_literal_fails» : literal «82누129-1» ≠ notLiable := by decide
 theorem «82누291-1_literal» : literal «82누291-1» = notLiable := by decide
 theorem «82누8-1_literal» : literal «82누8-1» = notLiable := by decide
@@ -443,7 +443,7 @@ theorem «82누359-1_literal» : literal «82누359-1» = notLiable := by decide
 theorem «82누553-1_literal» : literal «82누553-1» = notLiable := by decide
 theorem «82누123-2_literal» : literal «82누123-2» = notLiable := by decide
 theorem «83누272-1_literal» : literal «83누272-1» = notLiable := by decide
-theorem «83누503-1_literal_fails» : literal «83누503-1» ≠ notLiable := by decide
+theorem «83누503-1_literal» : literal «83누503-1» = notLiable := by decide
 theorem «81누134-1_literal» : literal «81누134-1» = notLiable := by decide
 theorem «83누607-1_literal» : literal «83누607-1» = notLiable := by decide
 theorem «82누311-1_literal» : literal «82누311-1» = notLiable := by decide
@@ -465,10 +465,10 @@ theorem «85누19-1_literal_fails» : literal «85누19-1» ≠ notLiable := by 
 theorem «85누405-1_literal» : literal «85누405-1» = notLiable := by decide
 theorem «85누813-1_literal» : literal «85누813-1» = notLiable := by decide
 theorem «85누585-1_literal» : literal «85누585-1» = notLiable := by decide
-theorem «86누6-1_literal» : literal «86누6-1» = notLiable := by decide
+theorem «86누6-1_literal_fails» : literal «86누6-1» ≠ notLiable := by decide
 theorem «86누39-1_literal» : literal «86누39-1» = notLiable := by decide
-theorem «86누105-1_literal» : literal «86누105-1» = notLiable := by decide
-theorem «86누146-1_literal_fails» : literal «86누146-1» ≠ notLiable := by decide
+theorem «86누105-1_literal_fails» : literal «86누105-1» ≠ notLiable := by decide
+theorem «86누146-1_literal» : literal «86누146-1» = notLiable := by decide
 theorem «86누167-1_literal_fails» : literal «86누167-1» ≠ notLiable := by decide
 theorem «86누167-2_literal» : literal «86누167-2» = notLiable := by decide
 theorem «86누167-3_literal_fails» : literal «86누167-3» ≠ notLiable := by decide

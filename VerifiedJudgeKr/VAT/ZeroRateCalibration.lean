@@ -24,7 +24,7 @@ def «2003두9718-3» : Facts := { date := 20060908, category := some .special, 
 def «2004두12117-1» : Facts := { date := 20060922, category := some .fxEarning, foreignRecipient := some true, paidInFx := some true, listed := some true, abroad := some false }
 
 /-- 2005두12718-1 (선고 20070614). 시행령 제26조 제1항 제1호의 '대금을 외국환은행에서 원화로 받는 것'은 엄격히 해석해야 하고, 상계 방식을 영세율 대상으로 본 기본통칙 11-26-4는 법규성이 없고 올바른 해석도 아니므로, 영세율 대상이라고 본 원심을 파기환송하였다. 원심이 과세기간 당시 시행령이 아닌 개정 시행령을 적용한 잘못도 지적하였다. -/
-def «2005두12718-1» : Facts := { date := 20070614, category := some .fxEarning, foreignRecipient := some true, paidInFx := some false, listed := some false, abroad := some false }
+def «2005두12718-1» : Facts := { date := 20070614, category := some .fxEarning, foreignRecipient := some true, paidInFx := some false, listed := none, abroad := some false }
 
 /-- 2006두1098-5 (선고 20080710). 광고대행사는 원고의 준위탁매매인이므로 제6조 제5항 유추적용에 따라 공급주체는 원고이고, 광고대행사가 외국법인 광고주로부터 외국환은행을 통해 원화로 받은 광고료는 원고가 받은 것으로 보아 영세율 대상이라는 원심을 지지하였다(피고 상고기각). -/
 def «2006두1098-5» : Facts := { date := 20080710, category := some .fxEarning, foreignRecipient := some true, paidInFx := some true, listed := some true, abroad := some false }

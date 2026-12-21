@@ -2,9 +2,7 @@
 2010두1385-1 # 기대 lawful; date := 19991217, type := some .multistep, bySubstance := some true, gap := some true, spe — 2단계 매매계약은 가장행위에 불과하고 실질은 원고와 대유리젠트증권·한누리투자증권 사이의 직접 매매이므로 양도자인 원고가 실지 약정된 양도가액 173억 원을 과세표준으로 증권거래세 납세의무를 부담한다
 2013두25399-1 # 기대 undetermined; date := 20091231, type := some .attribution, bySubstance := some true, gap := some true, a — 소외 3 회사는 조세피난처에 설립되어 재산 지배·관리 및 사업활동 능력이 없고 원고들이 지배권을 통해 의사결정과 자산관리를 하였으며 명의와 실질의 괴리는 소득을 유보하려는 조세회피 목적에서 비롯되었
 2014두335-1 # 기대 undetermined; date := 20080201, type := some .attribution, bySubstance := some true, gap := some true, a — PGC는 조세피난처에 설립되어 재산 지배·관리 및 사업활동 능력이 없고 소외 1, 2가 지배권을 통하여 의사결정과 자산관리를 하였으며 명의와 실질의 괴리는 소득 유보를 위한 조세회피 목적에서 비롯되
-2015두55134-2 # 기대 lawful; date := 20120209, type := some .attribution, bySubstance := some true, gap := some false,  — 6개 상위투자자는 고유한 투자목적을 가진 영리단체로서 설립국 법령과 실질에 비추어 구성원과 독립된 권리·의무 귀속주체이므로 외국법인에 해당하고, 그 귀속분에 대하여 최종투자자를 실질귀속자로 볼 수 
 2016두841-3 # 기대 unlawful; date := 20190627, type := some .attribution, bySubstance := some true, gap := some true, a — TMW는 아시아 부동산 투자를 목적으로 다수 투자를 수행한 실체가 있고, GmbH 1, 2를 설립해 주식을 취득했더라도 적정한 경제적 이유 없이 15% 제한세율 적용을 주요 목적으로 삼았다고 보기 
 2016두865-2 # 기대 unlawful; date := 20190711, type := some .attribution, bySubstance := some true, gap := some true, a — TMW Hansol은 사업활동·인적 구성이 없는 귀속명의자에 불과하여 5% 제한세율 주장은 제27조 제2항에 의해 허용되지 않으나, 아시아 부동산 투자 실체가 있는 TMW가 적정한 경제적 이유 없이
-2017두41313-2 # 기대 lawful; date := 20081028, type := some .attribution, bySubstance := some false, specificRule := so — 상고심에서 처음 제기된 새로운 주장이어서 적법한 상고이유가 되지 못하고, 나아가 보더라도 납세의무자가 원고라는 원심 판단에 잘못이 없다고 하였다.
 
-2017두59253-2 # 기대 lawful; date := 20110720, type := some .attribution, bySubstance := some true, gap := some false,  — 상위투자자들은 고유한 사업목적을 가진 영리단체로서 구성원과 독립된 권리·의무 귀속주체이므로 외국법인에 해당하고 배당소득은 이들에게 귀속되며 최종투자자를 실질귀속자로 볼 수 없다는 원심을 지지하였다.
+2013두21373-2 # 2026-12-21 TSV 정정 후 재현 실패(예상)

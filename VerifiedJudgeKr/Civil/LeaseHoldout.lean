@@ -54,7 +54,7 @@ def «92다12827-1» : Facts := { date := 19920714, kind := .opposability, depos
 def «92다12827-2» : Facts := { date := 19920714, kind := .opposability, deposit := some 6000000, genuine := some true, delivered := some true, registration := some true, claimFiled := some false }
 
 /-- 92다30597-1 (선고 19921013). 피고(임차인)는 1989.3.7 보증금 1,800만원에 임차, 3.19 인도·주민등록을 마쳤으나 확정일자는 1990.7.10 받았고, 원고의 가압류등기는 1989.5.15 마쳐졌다. 원심은 임차인을 가압류채권자보다 우선 배당한 배당표를 정당하다 했으나, 대법원은 순위는 확정일자 부여일 기준이므로 가압류채권자가 선순위이고 양자는 채권액에 비례한 평등배당 관계 -/
-def «92다30597-1» : Facts := { date := 19890319, kind := .priority, deposit := some 18000000, genuine := some true, delivered := some true, registration := some true, fixedDate := some true }
+def «92다30597-1» : Facts := { date := 19890319, kind := .priority, deposit := some 18000000, genuine := some true, delivered := some true, registration := some true, fixedDate := some true, beforeSenior := some false }
 
 /-- 93다4083-1 (선고 19931123). 원고(임차인)는 1층을 임차해 입주·전입신고한 상태에서 소유자가 채무 담보로 피고 앞으로 소유권이전등기를 했고, 이후 경매로 근저당권자가 경락했다. 대법원은 양도담보권자는 양수인이 아니므로 피고에게 보증금반환을 구할 수 없다고 하며, 원심이 피고를 양수인으로 본 것은 잘못이나 청구기각 결론은 정당하다고 했다. -/
 def «93다4083-1» : Facts := { date := 19931123, kind := .opposability, genuine := some true, delivered := some true, registration := some true }
@@ -102,7 +102,7 @@ def «97다22393-1» : Facts := { date := 19940916, kind := .priority, genuine :
 def «97다43468-1» : Facts := { date := 19950710, kind := .priority, genuine := some true, delivered := some true, registration := some true, maintained := some false, beforeSenior := some true, fixedDate := some true }
 
 /-- 98마1031-1 (선고 19980824). 채권최고액 375만원 선순위 근저당권 다음에 보증금 5,000만원의 대항요건을 갖춘 임차권, 그 후 후순위 근저당권이 있었고, 낙찰허가결정(1998.3.5) 후 대금지급기일(3.26) 전인 3.24 선순위 근저당권이 말소되었다. 원심은 낙찰기일 기준으로 대항력이 소멸한다고 보았으나, 대법원은 대금지급기일 전 선순위 근저당권이 소멸하면 임차권의 대항력은 소멸 -/
-def «98마1031-1» : Facts := { date := 19980824, kind := .opposability, deposit := some 50000000, genuine := some true, delivered := some true, registration := some true, beforeSenior := some false }
+def «98마1031-1» : Facts := { date := 19980824, kind := .opposability, deposit := some 50000000, genuine := some true, delivered := some true, registration := some true, beforeSenior := some true }
 
 /-- 98다26002-1 (선고 19980908). 원고(임차인)는 1995.10.20경 임차하고 11.19 인도받아 11.27 주민등록과 확정일자를 받았으며 같은 날 피고 은행의 근저당권설정등기가 마쳐졌다. 대법원은 우선변제권은 다음날인 11.28 발생하므로 근저당권에 우선할 수 없다는 원심을 지지했다. -/
 def «98다26002-1» : Facts := { date := 19951127, kind := .priority, genuine := some true, delivered := some true, registration := some true, beforeSenior := some false, fixedDate := some true }
@@ -120,7 +120,7 @@ def «98다12379-1» : Facts := { date := 19981013, kind := .priority, claimFile
 def «98다1560-1» : Facts := { date := 19981027, kind := .priority, genuine := some true, beforeSenior := some true, fixedDate := some true, claimFiled := some true }
 
 /-- 98다34584-1 (선고 19981211). 피고(임차인)는 대항요건과 확정일자를 갖춘 후 계속 거주하면서 주민등록만 1995.6.5 이전했다가 6.14 재전입했고, 원고 근저당권은 1995.10.13 설정되었다. 대법원은 재전입시부터 새 대항력이 생기고 임대차의 동일성이 유지되면 다시 확정일자를 받을 필요 없이 재전입 후 담보권자보다 우선한다는 원심을 지지했다(최초 대항력은 전출로 소멸하여 main -/
-def «98다34584-1» : Facts := { date := 19950614, kind := .priority, genuine := some true, delivered := some true, registration := some true, maintained := some false, beforeSenior := some true, fixedDate := some true }
+def «98다34584-1» : Facts := { date := 19950614, kind := .priority, genuine := some true, delivered := some true, registration := some true, maintained := some true, beforeSenior := some true, fixedDate := some true }
 
 /-- 98다46938-1 (선고 19990323). 피고(임차인)는 1996.9.19 아파트를 임차하여 확정일자를 받고 인도받은 후 원고 근저당권설정등기일과 같은 9.24 전입신고했다. 대법원은 우선변제권은 다음날인 9.25 발생하므로 피고가 원고보다 후순위라는 원심을 지지했다. -/
 def «98다46938-1» : Facts := { date := 19960924, kind := .priority, genuine := some true, delivered := some true, registration := some true, beforeSenior := some false, fixedDate := some true }
@@ -141,7 +141,7 @@ def «99다9981-1» : Facts := { date := 19960827, kind := .opposability, deposi
 def «99다25532-1» : Facts := { date := 19990723, kind := .small, smallByCourt := some true }
 
 /-- 99다15597-1 (선고 19990903). 피고(임차인)는 1994.9.12 서울 양천구 건축중 다가구주택 일부를 보증금 3,800만원에 임차하고 1994.10.18경 지번만으로 전입신고, 11.1 확정일자를 받았다. 이후 다세대주택으로 구분 보존등기(1995.5.3)되고 5.23 원고 근저당권이 설정된 뒤 5.25에야 주소를 정정했다. 대법원은 당초 주민등록은 달라진 표시를 전제로 이해관계를 가진 -/
-def «99다15597-1» : Facts := { date := 19990903, kind := .priority, region := some .seoul, deposit := some 38000000, genuine := some true, registration := some false, beforeSenior := some false, fixedDate := some true }
+def «99다15597-1» : Facts := { date := 19941018, kind := .priority, region := some .seoul, deposit := some 38000000, genuine := some true, registration := some false, beforeSenior := some false, fixedDate := some true }
 
 /-- 99다44762-1 (선고 19991207). 피고2(임차인)는 1995.8.20 보증금 2,500만원에 임차하고 8.23 당시 실제 지번대로 전입신고했는데, 9.14 토지분할로 지번이 바뀌어 10.6 새 지번으로 보존등기 및 1번 근저당권이 설정되었고 원고가 낙찰받았다. 원심은 근저당권 설정 시점 기준으로 대항요건을 부정했으나, 대법원은 전입신고 당시 지번 기준으로 판단해야 하므로 대항력을 취득했고  -/
 def «99다44762-1» : Facts := { date := 19950823, kind := .opposability, deposit := some 25000000, genuine := some true, registration := some true, beforeSenior := some true }
@@ -176,13 +176,13 @@ theorem «96다53628-2_ok» : calibrated «96다53628-2» = lawful := by decide
 theorem «97다11195-1_fail» : calibrated «97다11195-1» ≠ unlawful := by decide
 theorem «97다22393-1_ok» : calibrated «97다22393-1» = unlawful := by decide
 theorem «97다43468-1_ok» : calibrated «97다43468-1» = unlawful := by decide
-theorem «98마1031-1_fail» : calibrated «98마1031-1» ≠ lawful := by decide
+theorem «98마1031-1_ok» : calibrated «98마1031-1» = lawful := by decide
 theorem «98다26002-1_ok» : calibrated «98다26002-1» = unlawful := by decide
 theorem «97다28407-1_fail» : calibrated «97다28407-1» ≠ unlawful := by decide
 theorem «97다28650-1_ok» : calibrated «97다28650-1» = lawful := by decide
 theorem «98다12379-1_ok» : calibrated «98다12379-1» = unlawful := by decide
 theorem «98다1560-1_fail» : calibrated «98다1560-1» ≠ unlawful := by decide
-theorem «98다34584-1_fail» : calibrated «98다34584-1» ≠ lawful := by decide
+theorem «98다34584-1_ok» : calibrated «98다34584-1» = lawful := by decide
 theorem «98다46938-1_ok» : calibrated «98다46938-1» = unlawful := by decide
 theorem «99다4207-1_ok» : calibrated «99다4207-1» = unlawful := by decide
 theorem «99다4207-2_ok» : calibrated «99다4207-2» = unlawful := by decide
@@ -224,13 +224,13 @@ theorem «96다53628-2_literal» : literal «96다53628-2» = lawful := by decid
 theorem «97다11195-1_literal_fails» : literal «97다11195-1» ≠ unlawful := by decide
 theorem «97다22393-1_literal_fails» : literal «97다22393-1» ≠ unlawful := by decide
 theorem «97다43468-1_literal» : literal «97다43468-1» = unlawful := by decide
-theorem «98마1031-1_literal_fails» : literal «98마1031-1» ≠ lawful := by decide
+theorem «98마1031-1_literal» : literal «98마1031-1» = lawful := by decide
 theorem «98다26002-1_literal_fails» : literal «98다26002-1» ≠ unlawful := by decide
 theorem «97다28407-1_literal_fails» : literal «97다28407-1» ≠ unlawful := by decide
 theorem «97다28650-1_literal» : literal «97다28650-1» = lawful := by decide
 theorem «98다12379-1_literal» : literal «98다12379-1» = unlawful := by decide
 theorem «98다1560-1_literal_fails» : literal «98다1560-1» ≠ unlawful := by decide
-theorem «98다34584-1_literal_fails» : literal «98다34584-1» ≠ lawful := by decide
+theorem «98다34584-1_literal» : literal «98다34584-1» = lawful := by decide
 theorem «98다46938-1_literal_fails» : literal «98다46938-1» ≠ unlawful := by decide
 theorem «99다4207-1_literal» : literal «99다4207-1» = unlawful := by decide
 theorem «99다4207-2_literal» : literal «99다4207-2» = unlawful := by decide

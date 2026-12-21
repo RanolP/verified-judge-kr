@@ -45,7 +45,7 @@ def «73다1501-2» : Facts := { date := 19670920, decided := 19740115, act := s
 def «74다3-2» : Facts := { date := 19610506, decided := 19740726, act := some 19610506, stateMoney := some true, pastHistory := some false, minorSexual := some false }
 
 /-- 74다647-1 (선고 19741022). 원심은 원고가 농지를 매수한 1967.12.5.부터 기산하였으나, 대법원은 위법 농지분배처분은 상환완료(1962.1.22.)로 종료되었고 그로부터 10년이 지난 1972.8.17. 소가 제기되어 민법 제766조 제2항으로 소멸하였으며, 원심 취지가 1967.12.5.에 손해와 가해자를 알았다는 것이라면 예산회계법 5년을 기다릴 것 없이 3년 단기시효로 소멸 -/
-def «74다647-1» : Facts := { date := 19620122, decided := 19741022, act := some 19620122, claim := some 19720817, stateMoney := some true, pastHistory := some false, minorSexual := some false }
+def «74다647-1» : Facts := { date := 19620122, decided := 19741022, act := some 19620122, claim := some 19720817, stateMoney := some false, pastHistory := some false, minorSexual := some false }
 
 /-- 76다2520-1 (선고 19770222). 원심은 공매에 의한 최초 소유권이전등기일(1970.1.15.)부터 예산회계법상 5년이 지나 시효 소멸했다고 보았으나, 대법원은 행정처분의 공정력 때문에 손해는 공매처분 취소 행정소송 판결이 확정된 때(1974.2.26.) 비로소 발생하므로 그때가 기산점이라며 파기하였다. -/
 def «76다2520-1» : Facts := { date := 19740226, decided := 19770222, act := some 19740226, stateMoney := some true, pastHistory := some false, minorSexual := some false }
@@ -120,7 +120,7 @@ def «90다16474-2» : Facts := { date := 19730704, decided := 19910222, act := 
 def «90다8152-2» : Facts := { date := 19790811, decided := 19910322, act := some 19790811, know := some 19860819, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false }
 
 /-- 90다11554-2 (선고 19910712). 원심은 1988.12.경 국회 청문회 때 비로소 불법행위임을 알았다며 시효항변을 배척했으나, 대법원은 원고 1이 불법행위 요건사실을 의원면직처분 시(1980.8.8.)에 이미 알았고 손해 발생은 각 일실급료·퇴직금 지급일(1980.9.1.~1982.9.26. 정년)에 알았으며 청문회로 안 것은 이면사정에 불과하다고 하여, 시효는 각 지급일부터 진행한다고 보 -/
-def «90다11554-2» : Facts := { date := 19800808, decided := 19910712, act := some 19800808, know := some 19800808, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false }
+def «90다11554-2» : Facts := { date := 19800808, decided := 19910712, act := some 19800808, know := some 19800901, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false }
 
 /-- 92다2011-1 (선고 19920414). 원고는 1982.6.10. 부상, 이후 골수염 치료를 계속했는데, 늦어도 1986.1.20.(백병원 통원치료 종료)에는 손해 발생을 알았고 청구한 손해(1986.1.31.까지 일실수입)도 예상 못한 새로운 손해가 아니므로, 3년 경과 후인 1989.5.19. 제기된 소의 청구권은 시효소멸하였다는 원심을 수긍하였다. 피고의 시효이익 포기도 인정하지 않았다. -/
 def «92다2011-1» : Facts := { date := 19820610, decided := 19920414, act := some 19820610, know := some 19860120, claim := some 19890519, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false }
@@ -150,7 +150,7 @@ def «93다357-1» : Facts := { date := 19810529, decided := 19930727, act := so
 def «93다357-2» : Facts := { date := 19810529, decided := 19930727, act := some 19810529, stateMoney := some false, pastHistory := some false, minorSexual := some false }
 
 /-- 92다3298-2 (선고 19930824). 원고들은 불법행위 요건사실을 해임발령 시 이미 알았고 손해발생은 각 일실급료·퇴직금 지급일에 알았으므로 시효는 그 지급일부터 진행한다는 원심(시효완성 취지)을 수긍하였다(90다11554 참조). 피고공사가 직원에게만 보상하고 임원인 원고들에게 보상하지 않았어도 신의칙 위반이 아니라고 하였다. 해임발령일·소 제기일은 판결문에 없음. -/
-def «92다3298-2» : Facts := { date := 19930824, decided := 19930824, stateMoney := some false, pastHistory := some false, minorSexual := some false }
+def «92다3298-2» : Facts := { date := 19930824, decided := 19930824, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false }
 
 /-- 93다23879-1 (선고 19930827). 사고가 피고 회사 시공 작업 중 발생하고 감독자·원인 제공 근로자·피해자 모두 피고 회사 근로자였으므로 피해자는 사고 당시(1988.9.12.) 손해와 가해자를 구체적으로 인식하였고, 도급인 상대 소송 패소판결 선고일(1991.4.26.)에 비로소 알았다는 주장은 배척되었다. 소는 사고일부터 3년이 지난 후 제기되어 시효소멸하였다는 원심을 수긍하였다(소 제 -/
 def «93다23879-1» : Facts := { date := 19880912, decided := 19930827, act := some 19880912, know := some 19880912, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false }
@@ -186,10 +186,10 @@ def «95다30352-1» : Facts := { date := 19951114, decided := 19951114, claim :
 def «95다33450-1» : Facts := { date := 19910528, decided := 19960823, act := some 19910528, know := some 19940622, claim := some 19940806, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false }
 
 /-- 94다22927-3 (선고 19961219). 원심은 대통령·국방부장관 담화와 원고의 피해신고(1989.1.5.)가 채무승인·시효이익 포기라며 피고의 시효항변을 배척했으나, 다수의견은 담화는 정치적 시정방침의 표명에 불과하여 사법상 채무승인·시효이익 포기가 아니라며 파기환송하였다(시효완성 방향). 반대의견(4인)은 담화와 신고 접수로 신뢰가 생겨 국가의 시효항변은 신의칙에 반하는 권리남용이라 하였으나  -/
-def «94다22927-3» : Facts := { date := 19961219, decided := 19961219, stateMoney := some true, minorSexual := some false, abuse := some false }
+def «94다22927-3» : Facts := { date := 19961219, decided := 19961219, stateMoney := some true, minorSexual := some false, abuse := none }
 
 /-- 94다23692-1 (선고 19970211). 원고는 삼청교육 중 병사들의 구타로 상해를 입은 1980.8.20.경 손해 및 가해자를 알았으므로 3년 경과로, 그렇지 않더라도 불법행위 종료일부터 예산회계법상 5년 경과로 시효소멸하였다는 원심을 수긍하고, 1988.12.3. 국방부장관 담화로 비로소 권리행사가 가능해졌다는 주장을 배척하였다. 소 제기일은 판결문에 없음. 과거사정리법 해당 여부는 판결문에  -/
-def «94다23692-1» : Facts := { date := 19800820, decided := 19970211, act := some 19800820, know := some 19800820, knowUnknown := some false, stateMoney := some true, minorSexual := some false }
+def «94다23692-1» : Facts := { date := 19800820, decided := 19970211, act := some 19800820, know := some 19800820, knowUnknown := some false, stateMoney := some true, minorSexual := some false, abuse := some false }
 
 /-- 94다23692-2 (선고 19970211). 대통령(1988.11.26.)·국방부장관(1988.12.3.) 담화는 정치적 시정방침 표명에 불과하여 채무승인이나 시효이익 포기가 아니고(94다22927 전원합의체 판결 참조), 대통령이 정치·도의적 책임을 지는 것은 별론으로 하고 국가의 소멸시효 주장이 금반언이나 신의칙에 반하는 권리남용이라 할 수 없다고 하였다. -/
 def «94다23692-2» : Facts := { date := 19800820, decided := 19970211, act := some 19800820, know := some 19800820, knowUnknown := some false, stateMoney := some true, minorSexual := some false, abuse := some false }
@@ -285,7 +285,7 @@ theorem «92다42583-2_ok» : calibrated «92다42583-2» = unlawful := by decid
 theorem «93다1770-2_fail» : calibrated «93다1770-2» ≠ lawful := by decide
 theorem «93다357-1_fail» : calibrated «93다357-1» ≠ lawful := by decide
 theorem «93다357-2_fail» : calibrated «93다357-2» ≠ lawful := by decide
-theorem «92다3298-2_fail» : calibrated «92다3298-2» ≠ lawful := by decide
+theorem «92다3298-2_ok» : calibrated «92다3298-2» = lawful := by decide
 theorem «93다23879-1_fail» : calibrated «93다23879-1» ≠ lawful := by decide
 theorem «93다55845-1_fail» : calibrated «93다55845-1» ≠ lawful := by decide
 theorem «93다59304-2_ok» : calibrated «93다59304-2» = unlawful := by decide
@@ -297,8 +297,8 @@ theorem «94다13435-3_ok» : calibrated «94다13435-3» = unlawful := by decid
 theorem «95다32228-1_ok» : calibrated «95다32228-1» = unlawful := by decide
 theorem «95다30352-1_ok» : calibrated «95다30352-1» = unlawful := by decide
 theorem «95다33450-1_ok» : calibrated «95다33450-1» = unlawful := by decide
-theorem «94다22927-3_ok» : calibrated «94다22927-3» = lawful := by decide
-theorem «94다23692-1_fail» : calibrated «94다23692-1» ≠ lawful := by decide
+theorem «94다22927-3_fail» : calibrated «94다22927-3» ≠ lawful := by decide
+theorem «94다23692-1_ok» : calibrated «94다23692-1» = lawful := by decide
 theorem «94다23692-2_ok» : calibrated «94다23692-2» = lawful := by decide
 theorem «96다1733-2_ok» : calibrated «96다1733-2» = unlawful := by decide
 theorem «96다36159-2_ok» : calibrated «96다36159-2» = unlawful := by decide

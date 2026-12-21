@@ -36,7 +36,7 @@ def «2010두12347-2» : Facts := { date := 20121018, penalty := some .underRetu
 def «2010두12347-4» : Facts := { date := 20121018, penalty := some .underReturn, heavy := some false, breached := some true, noticeOk := some false }
 
 /-- 2010두12347-5 (선고 20121018). 쟁점 4와 동일한 납세고지서로 함께 부과된 납부불성실가산세도 종류 구분과 산출근거 기재가 없어 위법하다며 원심의 가산세 부분을 파기환송했다. 납부불성실 자체의 요건(미달 납부)에 대한 별도 판단은 없다. -/
-def «2010두12347-5» : Facts := { date := 20121018, penalty := some .latePayment, heavy := some false, noticeOk := some false }
+def «2010두12347-5» : Facts := { date := 20121018, penalty := some .latePayment, heavy := some false, noticeOk := some false, breached := some true }
 
 /-- 2013두12362-1 (선고 20131128). 원심은 2000~2002사업연도 작업진행률 조작(전표·보조원장 허위작성 및 재무제표 허위작성)과 이후 익금 과소계상을 일련의 행위로 보아 시행령 제27조 제2항 제1·5·6호의 부당한 방법에 해당한다고 했다. 대법원은 원고가 2007·2008사업연도에는 이미 과다 산입한 익금을 공제하는 소극적 방법으로 과소신고했을 뿐 새로운 부정한 적극적 행위가 없고 누진 -/
 def «2013두12362-1» : Facts := { date := 20131128, penalty := some .underReturn, heavy := some true, fraud := some false, breached := some true }

@@ -63,7 +63,7 @@ def «84누238-1» : Facts := { date := 19840925, tax := some .registration, tri
 def «84누214-1» : Facts := { date := 19800111, tax := some .registration, trigger := some .branch, inMetro := some true, recognized := some true, within5y := some true, related := some true }
 
 /-- 84누66-1 (선고 19841211). 원고는 1980. 3. 15. 본점을 거제군에서 서울 중구로 이전(같은 해 11. 26. 동대문구로 재이전)하고, 상가·사무실 신축 분양 목적으로 1982. 8. 31. 토지를 매수하여 1982. 9. 10. 이전등기를 했다. 1981. 12. 31. 개정 시행령상 전입 후 5년 이내 사업용에 공하기 위한 부동산 등기는 주택건설업자의 직접 주택건설용 토지만 -/
-def «84누66-1» : Facts := { date := 19820910, tax := some .registration, trigger := some .relocation, inMetro := some true, recognized := some true, within5y := some true, related := some true, excludedIndustry := some false }
+def «84누66-1» : Facts := { date := 19820910, tax := some .registration, trigger := some .relocation, inMetro := some true, recognized := some true, within5y := some true, related := some false, excludedIndustry := some false }
 
 /-- 84누676-1 (선고 19850409). 원고(미국 법인)는 1974. 9. 17. 서울에 분사무소를 설치·운영하다가 1976. 11. 15. 부산으로 분사무소를 이전하고 같은 해 12. 23. 그 등기를 했다. 등기 정정을 위한 형식적 절차였다는 주장을 배척한 원심 사실인정을 유지하고, 다른 대도시에서 당해 대도시로의 전입도 제3호의 대도시내 전입에 포함된다고 하여 상고를 기각했다. 문제된 부동 -/
 def «84누676-1» : Facts := { date := 19850409, tax := some .registration, trigger := some .relocation, inMetro := some true, recognized := some true }
@@ -78,7 +78,7 @@ def «85누1-1» : Facts := { date := 19850514, tax := some .registration, trigg
 def «84누444-1» : Facts := { date := 19820427, tax := some .registration, trigger := some .other, inMetro := some true, recognized := some false }
 
 /-- 85누636-1 (선고 19851126). 원고는 1976. 서울지점을 설치한 뒤 수차 이전하다가 1982.12.18 영등포 대지·건물을 매수해 지점이전절차와 이전등기를 마쳤고, 매도인의 명도 지연으로 종전 화양동 지점을 1983.10.10까지 임시 사용했다. 이는 지점이전에 따른 등기이지 지점설치에 따른 등기가 아니어서 제3호 중과대상이 아니라는 원심을 지지했다. 1982.12.18이 매수일인지  -/
-def «85누636-1» : Facts := { date := 19851126, tax := some .registration, trigger := some .branch, inMetro := some true, recognized := some false }
+def «85누636-1» : Facts := { date := 19821218, tax := some .registration, trigger := some .branch, inMetro := some true, recognized := some false, within5y := some false }
 
 /-- 85누630-1 (선고 19860121). 원고가 근저당권을 설정하고 금전을 대여했다가 채무불이행으로 경락취득한 부동산은 불량채권 회수를 위한 것으로 사업에 사용하기 위하여 취득한 것이 아니므로 등록세 중과대상이 아니라는 원심을 지지했다. 설립일·취득일 등 날짜는 판결문에 없다. -/
 def «85누630-1» : Facts := { date := 19860121, tax := some .registration, trigger := some .establishment, related := some false }
@@ -102,7 +102,7 @@ def «85누658-1» : Facts := { date := 19860722, tax := some .registration, tri
 def «85누629-1» : Facts := { date := 19861028, tax := some .registration, trigger := some .establishment, related := some false }
 
 /-- 87누191-1 (선고 19870707). 개정 시행령 제102조 제2항은 설립 후 5년 내 업무용·비업무용, 사업용·비사업용 불문 일체의 부동산등기를 중과대상으로 하므로, 불량채권 회수 목적의 일시 경락취득도 개정 시행령 시행 후이고 설립 후 5년 내이면 중과대상이라는 원심을 지지했다. related_to_trigger true는 개정 시행령상 용도 불문 일체 등기에 해당한다는 의미. 날짜 사실은 -/
-def «87누191-1» : Facts := { date := 19870707, tax := some .registration, trigger := some .establishment, within5y := some true, related := some true }
+def «87누191-1» : Facts := { date := 19870707, tax := some .registration, trigger := some .establishment, within5y := some true, related := some false }
 
 /-- 87누356-1 (선고 19870825). 원고는 1978.8.18 설립되어 서울에 본점을 두다가 1979.3.12 본점을 포천으로 이전하면서 종래 본점자리에 서울사무소를 두고 업무를 계속했다. 그날 서울지점 또는 분사무소를 설치한 것으로 보고, 그로부터 5년 내인 1984.3.7 서울사무소·사업장용 대지·건물을 취득·등기했으므로 중과가 정당하다는 원심을 지지했다. 기간 계산 잘못 주장도 배척했다. -/
 def «87누356-1» : Facts := { date := 19840307, tax := some .registration, trigger := some .branch, inMetro := some true, recognized := some true, within5y := some true, related := some true }
@@ -114,7 +114,7 @@ def «87누68-1» : Facts := { date := 19810417, tax := some .registration, trig
 def «84누185-1» : Facts := { date := 19810514, tax := some .registration, trigger := some .establishment, recognized := some true, within5y := some true }
 
 /-- 87누772-1 (선고 19880322). 원고는 1983.5.2 설립되어 대구에 본점을 두고 1985.11.7 경락을 원인으로 소유권이전등기를 마쳤다. 개정 시행령(1985.8.26) 아래에서는 설립 후 5년 내 용도 불문 일체의 부동산등기가 중과대상이므로 일시적 채권회수 목적이어도 제외되지 않는다는 원심을 지지했다. 대구가 대도시라는 명시적 판시는 없어 in_metro null. -/
-def «87누772-1» : Facts := { date := 19851107, tax := some .registration, trigger := some .establishment, recognized := some true, within5y := some true, related := some true }
+def «87누772-1» : Facts := { date := 19851107, tax := some .registration, trigger := some .establishment, recognized := some true, within5y := some true, related := some false }
 
 /-- 87누881-1 (선고 19880322). 서울 종로에 본점을 둔 원고가 1984.7.3 도봉구에 건물을 축조해 1984.8.20 보존등기하고, 1984.10.12 3~5층을 사업장으로 예식장 영업허가를 얻어 직원 6명을 상주시키며 영업하고 나머지는 임대했다. 예식장은 지점에 해당하고, 설치 전 취득 등기는 사업 사용 여부를 불문하므로 건물 전체가 지점 설치에 따른 중과대상이라는 원심을 지지했다.  -/
 def «87누881-1» : Facts := { date := 19840820, tax := some .registration, trigger := some .branch, inMetro := some true, recognized := some true, related := some true }
@@ -150,7 +150,7 @@ def «89누7207-1» : Facts := { date := 19860701, tax := some .registration, tr
 def «90누127-1» : Facts := { date := 19861013, tax := some .registration, trigger := some .branch, inMetro := some true, recognized := some true, within5y := some true }
 
 /-- 91누5815-1 (선고 19920121). 원고가 1988.6.4 서울 노원구 상가건물을 매수해 1988.8.4 이전등기하고, 1988.6.27 지점을 설치·사업자등록, 6.28 지점설치등기를 했다. 원심은 중과처분을 유지했으나, 지점은 등록만으로 부족하고 실질적으로 인적·물적 설비를 갖춘 계속적 사업장이어야 하는데 이를 부정하는 취지의 복명서·증언을 원심이 판단하지 않았다며 증거가치 판단 잘못으로 -/
-def «91누5815-1» : Facts := { date := 19880804, tax := some .registration, trigger := some .branch, inMetro := some true }
+def «91누5815-1» : Facts := { date := 19880804, tax := some .registration, trigger := some .branch, inMetro := some true, within5y := some true }
 
 /-- 91누10619-1 (선고 19920512). 원고 은행이 1990.3.8. 부동산 취득등기 후 같은 해 6.11. 지점 설립등기, 6.14. 인적·물적시설을 갖추어 영업개시·사업자등록. 대법원은 중과요건이 '대도시 내 부동산등기 + 이후 지점설치' 2가지이고 지점 설치 시에 납세의무가 성립한다는 원심 판시를 정당하다고 함(원고는 6.14. 중과세액을 자진납부). -/
 def «91누10619-1» : Facts := { date := 19900308, tax := some .registration, trigger := some .branch, recognized := some true, related := some true }
@@ -195,10 +195,10 @@ def «96누17943-1» : Facts := { date := 19970328, tax := some .registration, e
 def «97누9253-1» : Facts := { date := 19940923, tax := some .registration, trigger := some .branch, inMetro := some true, recognized := some true }
 
 /-- 97누7899-1 (선고 19971111). 원고는 1989.3.3. 부산에서 설립, 1992.3.19. 토지 취득등기, 1993.12.28. 공동주택·복리시설 보존등기. 중과대상을 고정자산 등기로 한정할 수 없고 시행령 제102조 제2항은 위임범위 내이며 법인 대도시 중과는 위헌 아니라고 하여 원고 주장 배척. -/
-def «97누7899-1» : Facts := { date := 19971111, tax := some .registration, trigger := some .establishment, recognized := some true, within5y := some true, related := some true }
+def «97누7899-1» : Facts := { date := 19920319, tax := some .registration, trigger := some .establishment, recognized := some true, within5y := some true, related := some false }
 
 /-- 97누7899-2 (선고 19971111). 피고는 공동주택과 주택단지 필수 복리시설(구매시설·생활시설)을 제외한 나머지(교육연구·의료·근린생활시설 등)를 중과. 필수 복리시설 외의 시설은 사업승인을 받았어도 주택건설용 부동산이 아니라며 원고 주장을 배척한 결론 지지. -/
-def «97누7899-2» : Facts := { date := 19931228, tax := some .registration, trigger := some .establishment, recognized := some true, within5y := some true, related := some true, excludedIndustry := some false }
+def «97누7899-2» : Facts := { date := 19931228, tax := some .registration, trigger := some .establishment, recognized := some true, within5y := some true, related := some false, excludedIndustry := some false }
 
 /-- 96누10539-1 (선고 19971128). 원고 보험회사의 주례영업소는 부가가치세법·법인세법상 사업자등록을 하지 않았음. 부가세 면제사업자라도 법인세법상 등록이 가능한 이상 사업자등록은 지점 요건이므로 지점이 아님. 등록 없이 지점으로 본 원심을 파기환송. -/
 def «96누10539-1» : Facts := { date := 19971128, tax := some .registration, trigger := some .branch, recognized := some false }
@@ -244,7 +244,7 @@ theorem «84누3-1_ok» : calibrated «84누3-1» = heavy := by decide
 theorem «83누357-1_ok» : calibrated «83누357-1» = heavy := by decide
 theorem «84누238-1_ok» : calibrated «84누238-1» = heavy := by decide
 theorem «84누214-1_ok» : calibrated «84누214-1» = heavy := by decide
-theorem «84누66-1_ok» : calibrated «84누66-1» = heavy := by decide
+theorem «84누66-1_fail» : calibrated «84누66-1» ≠ heavy := by decide
 theorem «84누676-1_ok» : calibrated «84누676-1» = heavy := by decide
 theorem «84누687-1_ok» : calibrated «84누687-1» = heavy := by decide
 theorem «85누1-1_ok» : calibrated «85누1-1» = heavy := by decide
@@ -257,11 +257,11 @@ theorem «85누659-1_ok» : calibrated «85누659-1» = notHeavy := by decide
 theorem «83누596-1_ok» : calibrated «83누596-1» = heavy := by decide
 theorem «85누658-1_ok» : calibrated «85누658-1» = notHeavy := by decide
 theorem «85누629-1_ok» : calibrated «85누629-1» = notHeavy := by decide
-theorem «87누191-1_ok» : calibrated «87누191-1» = heavy := by decide
+theorem «87누191-1_fail» : calibrated «87누191-1» ≠ heavy := by decide
 theorem «87누356-1_ok» : calibrated «87누356-1» = heavy := by decide
 theorem «87누68-1_ok» : calibrated «87누68-1» = notHeavy := by decide
 theorem «84누185-1_fail» : calibrated «84누185-1» ≠ notHeavy := by decide
-theorem «87누772-1_ok» : calibrated «87누772-1» = heavy := by decide
+theorem «87누772-1_fail» : calibrated «87누772-1» ≠ heavy := by decide
 theorem «87누881-1_ok» : calibrated «87누881-1» = heavy := by decide
 theorem «88누3031-1_ok» : calibrated «88누3031-1» = heavy := by decide
 theorem «87누1001-1_ok» : calibrated «87누1001-1» = heavy := by decide
@@ -288,8 +288,8 @@ theorem «95누13623-1_fail» : calibrated «95누13623-1» ≠ undetermined := 
 theorem «96누358-1_ok» : calibrated «96누358-1» = heavy := by decide
 theorem «96누17943-1_ok» : calibrated «96누17943-1» = heavy := by decide
 theorem «97누9253-1_fail» : calibrated «97누9253-1» ≠ undetermined := by decide
-theorem «97누7899-1_ok» : calibrated «97누7899-1» = heavy := by decide
-theorem «97누7899-2_ok» : calibrated «97누7899-2» = heavy := by decide
+theorem «97누7899-1_fail» : calibrated «97누7899-1» ≠ heavy := by decide
+theorem «97누7899-2_fail» : calibrated «97누7899-2» ≠ heavy := by decide
 theorem «96누10539-1_ok» : calibrated «96누10539-1» = notHeavy := by decide
 theorem «97누7851-3_ok» : calibrated «97누7851-3» = notHeavy := by decide
 theorem «98두2737-1_ok» : calibrated «98두2737-1» = heavy := by decide

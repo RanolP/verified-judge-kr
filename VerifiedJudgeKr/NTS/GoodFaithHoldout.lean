@@ -39,7 +39,7 @@ def «90누10384-1» : Facts := { doctrine := .authority, publicStatement := som
 def «90누10384-2» : Facts := { doctrine := .practice, longNonTaxation := some false }
 
 /-- 93누517-1 (선고 19930924). 양도소득세결정결의서에 기재된 사유가 1987.1.26. 개정으로 신설된 조항인 것은 맞으나, 과세관청은 처분의 동일성 범위 내에서 변론종결시까지 처분의 적법성을 뒷받침하는 주장과 자료를 제출할 수 있으므로 원심이 개정 전 규정(1985.5.1. 훈령 제946호) 제72조 제3항 제5호의 투기거래로 인정한 것에 위법이 없다. 원고 상고는 기각했다. -/
-def «93누517-1» : Facts := { doctrine := .retroactivity, retroactiveApplied := some false }
+def «93누517-1» : Facts := { doctrine := .retroactivity, retroactiveApplied := some false, liabilityBefore := some true }
 
 /-- 93누517-2 (선고 19930924). 원심은 피고가 토지를 원고가 형에게 증여한 것으로 보고 증여세를 부과·징수한 이상 원고에게 양도소득세를 부과하는 것은 선행행위와 모순되어 신의칙·금반언에 위배된다고 보았다. 대법원은 증여세와 양도소득세는 성립요건·시기·납세의무자가 달라 각각 실질에 따라 독립적으로 판단해야 하므로 소유권 귀속에 관해 상반된 입장을 취했다는 이유만으로 신의칙 위반이 아니라며  -/
 def «93누517-2» : Facts := { doctrine := .authority, contrary := some true }
