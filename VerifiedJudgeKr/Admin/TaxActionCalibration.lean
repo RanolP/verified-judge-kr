@@ -12,13 +12,13 @@ namespace VJK.Admin.TaxAction.Calibration
 open Verdict
 
 /-- 98두16149-1 (선고 20000908). 피고가 1995. 6. 30. 1994년 귀속 종합소득세 부과처분을 한 뒤 1996. 8. 16. 같은 귀속연도 과세표준과 세액을 증액결정하여 고지한 사실이 인정된다. 당초 처분은 증액경정처분에 흡수되어 소멸하였으므로 그 취소를 구하는 부분은 부적법하다고 직권으로 판단하여, 본안 판단을 한 원심을 파기하고 소를 각하하였다. -/
-def «98두16149-1» : Facts := { date := 19950630, act := some .assessment, laterIncrease := some true }
+def «98두16149-1» : Facts := { date := 19950630, act := some .assessment, laterIncrease := some true, separateUnit := some false }
 
 /-- 98두892-1 (선고 20011109). 납세고지서의 총세액은 징수세액의 표시일 뿐이고 원고들 각자에 대한 부과처분은 연대납세의무자별 고지세액 명세서에 적힌 각 세액 부분이다. 그 부분을 제외한 나머지 부분의 처분은 아예 존재하지 않으므로 그 취소를 구하는 소는 소송요건을 결하여 각하하였어야 한다고 직권으로 판단하고, 처분이 존재한다는 전제에서 본안 판단을 한 원심을 파기하였다. -/
 def «98두892-1» : Facts := { date := 20011109, act := some .assessment, actExists := some false }
 
 /-- 2000두10083-1 (선고 20011227). 양도차익예정결정 뒤 그 과세대상을 포함한 같은 과세연도 과세대상 전체에 대하여 한 양도소득세 부과처분은 증액경정에 해당한다. 예정결정은 1998. 1. 4. 자 증액경정처분에 흡수되어 소멸하였으므로 그 취소를 구하는 부분은 부적법하다고 직권으로 판단하여, 본안 판단을 한 원심을 파기하고 소를 각하하였다. -/
-def «2000두10083-1» : Facts := { date := 19961216, act := some .assessment, laterIncrease := some true }
+def «2000두10083-1» : Facts := { date := 19961216, act := some .assessment, laterIncrease := some true, separateUnit := some false }
 
 /-- 2000두6084-1 (선고 20020329). 원고가 1999. 2. 19. 동일한 내용의 압류해제신청을 다시 하자 피고가 1999. 2. 22. 압류해제가 불가능함은 이미 통보한 바와 같다고 회신하였다. 이 회신은 독립한 압류해제 거부처분으로 취소소송의 대상이 된다고 본 원심을 지지하였다. 압류해제신청은 국세징수법 제53조 제1항 제2호에 따라 세무서장이 해제하여야 하는 사유에 관한 신청이다. -/
 def «2000두6084-1» : Facts := { date := 19990222, act := some .refusal, basis := some .statute }
@@ -48,7 +48,7 @@ def «2003두7651-2» : Facts := { date := 20060512, act := some .refusal, basis
 def «2006두17390-1» : Facts := { date := 20090514, act := some .increase }
 
 /-- 2008두17134-2 (선고 20090514). 국세기본법 제22조의2 시행 이후에도 당초 신고나 결정은 증액경정처분에 흡수되어 독립된 존재가치를 잃는다. 2005. 8. 1. 자 부과처분의 취소를 구하는 부분은 2007. 2. 1. 자 증액경정처분에 흡수된 처분을 대상으로 한 것이어서 부적법하다고 본 원심을 지지하였다. -/
-def «2008두17134-2» : Facts := { date := 20050801, act := some .assessment, laterIncrease := some true }
+def «2008두17134-2» : Facts := { date := 20050801, act := some .assessment, laterIncrease := some true, separateUnit := some false }
 
 /-- 2007두18284-1 (선고 20100225). 세법에 근거하지 않은 경정청구를 거부하는 회신은 항고소송의 대상인 거부처분이 아니라고 본 원심을 지지하여 원고의 상고를 기각하였다. -/
 def «2007두18284-1» : Facts := { date := 20100225, act := some .refusal, basis := some .absent }
