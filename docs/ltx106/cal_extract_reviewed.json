@@ -121,7 +121,7 @@
    "law_explicit": "지방세법(1994. 12. 22. 법률 제4794호로 개정된 것)",
    "law_promulgation_no": "4794",
    "decree_explicit": null,
-   "decree_before_date": null
+   "decree_before_date": "1996-12-31"
   },
   "issues": [
    {
@@ -202,8 +202,7 @@
     "holding": "lawful",
     "holding_reason": "general",
     "holding_note": "과세기준일(1996. 6. 1.) 전후 현장조사에서 토지 상당 부분에 모델하우스가 건립되어 사용 중이고 나머지에는 건축폐자재가 방치되어 있었으며 건축공사의 진척이 없었다. 과세기준일 현재 건축 중인 토지로 볼 수 없다고 한 원심을 지지하였다.",
-    "legal_rules": [],
-    "decree_before_date": "1996-12-31"
+    "legal_rules": []
    }
   ],
   "quote": "위 규정 소정의 비과세 대상은 국가 등이 공용 또는 공공용으로 사용하는 토지만을 말한다 할 것이고, 인접토지의 공용 또는 공공용 사용으로 인하여 당해 토지를 소유자가 사용하지 못하였다고 하여 당해 토지가 위 규정에 의한 비과세 대상이 될 수는 없다"
