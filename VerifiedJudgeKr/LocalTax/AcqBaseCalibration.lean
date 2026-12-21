@@ -78,7 +78,7 @@ def «2013두5517-2» : Facts := { date := 20091231, kind := .scope, acqType := 
 def «2013두5517-3» : Facts := { date := 20091231, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .necessary, beforeAcq := some true, included := some true }
 
 /-- 2013두11680-1 (선고 20131024). 판결문·법인장부에 의하여 입증되는 가격이라도 그것이 당해 물건의 사실상의 취득가격이 아니면 과세표준으로 삼을 수 없다. 지분참여약정은 대지지분과 신축상가를 교환하고 차액을 정산하는 교환계약인데 시가감정 없이 가액 차이만 정산하였으므로 사실상의 취득가격이 확인되지 않고, 쟁점금액 15억 원은 등기를 보장받기 위해 받아 두었다가 반환하는 돈일 뿐 취득 대가가  -/
-def «2013두11680-1» : Facts := { date := 20081231, kind := .method, acqType := some .exchange, corp := some false, basis := some .actual, proof := some .judgment, simpleExchange := some true, reported := some 1193293017, standard := some 1193293017, actual := some 2223134087 }
+def «2013두11680-1» : Facts := { date := 20081231, kind := .method, acqType := some .exchange, corp := some false, basis := some .actual, proof := some .judgment, simpleExchange := some true, unverifiable := some true, reported := some 1193293017, standard := some 1193293017, actual := some 2223134087 }
 
 theorem «98두19193-1_ok» : calibrated «98두19193-1» = unlawful := by decide
 theorem «99두9919-1_ok» : calibrated «99두9919-1» = lawful := by decide
