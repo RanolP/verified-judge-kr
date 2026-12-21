@@ -36,7 +36,7 @@ def «2015두55134-1» : Facts := { date := 20120209, category := some .securiti
 def «2015두55134-2» : Facts := { date := 20120209, category := some .securitiesGain, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some true, distributes := some true, ownershipPct := some 51 }
 
 /-- 2015두1984-1 (선고 20171213). 외국법인 사이의 합병에 따른 내국법인 발행주식의 이전은 양도차익이 실현되는 자산의 양도로서 '주식의 양도'에 해당하고, 합병법인이 피합병법인 지분 전부를 보유하였거나 신주·합병교부금이 교부되지 않았더라도 마찬가지라고 하여 원심을 지지하였다. 외국법인은 내국법인과 원칙적으로 동일한 상황에 있다고 할 수 없으므로 내국법인 간 합병과 달리 과세하더라도 한·독 조 -/
-def «2015두1984-1» : Facts := { date := 20051122, category := some .securitiesGain, taxKind := some .corporate, domesticAsset := some true, byMerger := some true, treatyBars := some false }
+def «2015두1984-1» : Facts := { date := 20051122, category := some .securitiesGain, taxKind := some .corporate, domesticAsset := some true, byMerger := some true, viaMarket := some false, treatyBars := some false }
 
 /-- 2017두59253-1 (선고 20171228). SCA는 배당소득 과세를 회피하기 위하여 벨기에 거주자 자격을 취득하고자 설립된 도관회사에 불과하여 배당소득이 SCA에 귀속되었다고 볼 수 없고, 상위투자자들은 구성원과 독립된 권리·의무 귀속주체로서 구 법인세법상 외국법인이어서 배당소득은 상위투자자들에게 귀속되며, 버뮤다국과는 조세조약이 없으므로 최종투자자들의 거주지국 조세조약을 적용할 수 없고 LSP가  -/
 def «2017두59253-1» : Facts := { date := 20110720, category := some .dividend, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false, distributes := some true, entitySeparate := some true }

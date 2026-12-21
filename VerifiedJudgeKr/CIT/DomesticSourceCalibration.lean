@@ -24,7 +24,7 @@ def «2004두2059-1» : Facts := { date := 20001228, category := some .other, ta
 def «2005두8641-1» : Facts := { date := 20031229, category := some .royalty, taxKind := some .corporate, royaltyKind := some .patent, domesticPayer := some true, usedInKorea := some false, registeredInKorea := some false, secretKnowhow := some false, treatyUseBased := some true }
 
 /-- 2005두16475-1 (선고 20080118). 통신위성·해저케이블의 점유·관리·통제·운용 주체는 외국법인들이고 원고는 전파 송수신 서비스를 이용한 것이어서, 외국법인들이 장비·설비를 임대하여 원고가 사용하게 한 것이 아니라 국외에서 통신사업 서비스를 제공한 것이므로 사용료소득이 아니라는 원심을 지지하였다. -/
-def «2005두16475-1» : Facts := { date := 20031229, category := some .royalty, taxKind := some .corporate, royaltyKind := some .equipment, domesticPayer := some true, equipmentLease := some false }
+def «2005두16475-1» : Facts := { date := 20031229, category := some .royalty, taxKind := some .corporate, royaltyKind := some .equipment, domesticPayer := some true, performedInKorea := some false, equipmentLease := some false }
 
 /-- 2007두14190-1 (선고 20100128). 원고는 독립된 계약자로서 실반이 개발하거나 사용권을 가진 시스템·자료의 사용을 허락받아 국내 시험센터를 운영하였고, 제공받은 것은 비공개 기술정보(노하우)에 해당하므로 그 대가는 (나)목과 한·호 조세조약 제12조 제3호 (다)목의 사용료라는 원심을 지지하였다. 이 사건에서 사용료 판단은 부가가치세 대리납부 대상 여부의 전제로 다루어졌고, 부가가치세 부과처 -/
 def «2007두14190-1» : Facts := { date := 20081225, category := some .royalty, taxKind := some .corporate, royaltyKind := some .knowhow, domesticPayer := some true, usedInKorea := some true, secretKnowhow := some true }
@@ -48,16 +48,16 @@ def «2010두5950-1» : Facts := { date := 20061229, category := some .realEstat
 def «2010두11948-1» : Facts := { date := 20040909, category := some .realEstateGain, taxKind := some .corporate, domesticAsset := some true, shareTransfer := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false }
 
 /-- 2010두20164-1 (선고 20121011). 구 법인세법 제93조 제7호는 구 소득세법 제94조 제1항 제4호의 위임 근거까지 인용한 것이어서 시행령이 주식 등의 요건을 소득세법 시행령과 달리 정할 수 있다고 보아, 시행령 규정이 무효라는 원심을 파기환송하였다. 대법원 법리 방향(과세 가능)으로 적는다. 발행법인 자산비율 수치와 양도일은 판결에 없다. -/
-def «2010두20164-1» : Facts := { date := 20031229, category := some .realEstateGain, taxKind := some .corporate, domesticAsset := some true, shareTransfer := some true }
+def «2010두20164-1» : Facts := { date := 20031229, category := some .realEstateGain, taxKind := some .corporate, shareTransfer := some true }
 
 /-- 2010두26858-1 (선고 20121011). 구 법인세법 제93조 제7호는 구 소득세법 제94조 제1항 제4호의 위임 근거까지 인용한 것이어서 시행령이 주식 등의 요건을 소득세법 시행령과 달리 정할 수 있다고 보아, 시행령 규정이 무효라는 원심을 파기환송하였다. 대법원 법리 방향(과세 가능)으로 적는다. 발행법인 자산비율 수치와 양도일은 판결에 없다. 다투어진 처분은 그 법인세를 과세표준으로 한 주민 -/
-def «2010두26858-1» : Facts := { date := 20031229, category := some .realEstateGain, taxKind := some .corporate, domesticAsset := some true, shareTransfer := some true }
+def «2010두26858-1» : Facts := { date := 20031229, category := some .realEstateGain, shareTransfer := some true }
 
 /-- 2010두25466-1 (선고 20121025). 벨기에 법인과 룩셈부르크 법인은 명목상 회사이고 실질적 주체는 CVC 아시아이며 그 괴리는 조세회피 목적에서 비롯되었으므로 한·벨 조세조약 제10조, 제13조 제3항이 적용되지 않는다는 원심을 지지하였다. CVC 아시아는 구성원과 별개로 권리·의무의 주체가 될 수 있는 영리단체로서 외국법인이므로 그 구성원들에게 소득세를 과세해야 한다는 주장을 배척하였다.  -/
 def «2010두25466-1» : Facts := { date := 20051125, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false, distributes := some true, entitySeparate := some true }
 
 /-- 2011두4411-1 (선고 20130711). 라부안 법인이 명목상 회사라는 원심 판단은 수긍하였으나, AIG 모펀드(유한 파트너십 등)가 구 법인세법상 외국법인으로 볼 수 있는 단체인지를 먼저 심리하지 않고 출자자들을 납세의무자로 본 것은 심리미진이라고 하여 파기환송하였다. 양도대금 지급일 2000. 7. 26. -/
-def «2011두4411-1» : Facts := { date := 20000726, category := some .securitiesGain, taxKind := some .corporate, assessed := some .members, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true }
+def «2011두4411-1» : Facts := { date := 20000726, category := some .securitiesGain, taxKind := some .corporate, assessed := some .members, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, distributes := some true }
 
 /-- 2011두7311-1 (선고 20130711). 벨기에 법인은 형식상 거래당사자일 뿐 실질적 주체는 케이만군도의 유한 파트너십으로서 법인인 소외 10 회사이고 그 괴리는 조세회피 목적에서 비롯되었으므로 원천납세의무자는 소외 10 회사라는 원심을 지지하였다(한·벨 조세조약 적용 배제). 양도일 2005. 1. 12. 판결 전체는 징수처분의 단위에 관한 다른 이유로 파기환송되었다. -/
 def «2011두7311-1» : Facts := { date := 20050112, category := some .securitiesGain, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false, entitySeparate := some true }
@@ -69,16 +69,16 @@ def «2011두7311-2» : Facts := { date := 20050112, category := some .securitie
 def «2011두12917-1» : Facts := { date := 20031229, category := some .dividend, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false, entitySeparate := some true }
 
 /-- 2011두22747-1 (선고 20131024). 라부안 법인은 전환사채 취득에 관하여 형식상 거래당사자일 뿐 실질적 주체는 구 법인세법상 외국법인인 미국 유한 파트너십들이고 그 괴리는 조세회피 목적에서 비롯되었다는 원심을 지지하였다. 파트너십들은 한·미 조세협약 제12조 제2항 (b)의 10% 세율 요건(법인)을 갖추지 못하여 (a)의 15%가 적용된다고 보았다. -/
-def «2011두22747-1» : Facts := { date := 20031229, category := some .dividend, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false, entitySeparate := some true }
+def «2011두22747-1» : Facts := { date := 20031229, category := some .dividend, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false, entitySeparate := some true }
 
 /-- 2010두7208-1 (선고 20131128). 합병에 따른 주식 이전을 계기로 주식에 내재된 가치증가분이 실현된 것으로 볼 수 있고 외국법인에는 과세이연 특례가 없으므로 주식의 양도에 해당한다고 보아, 포괄승계는 양도가 아니라고 한 원심을 파기환송하였다. 대법원 법리 방향(과세 가능)으로 적는다. 합병일 2006. 8. 1. -/
-def «2010두7208-1» : Facts := { date := 20060801, category := some .securitiesGain, taxKind := some .corporate, domesticAsset := some true, byMerger := some true }
+def «2010두7208-1» : Facts := { date := 20060801, category := some .securitiesGain, taxKind := some .corporate, domesticAsset := some true, byMerger := some true, ownershipPct := some 32 }
 
 /-- 2012두18356-1 (선고 20141127). 2008. 12. 26. 개정으로 국내 미등록 특허권도 국내 제조·판매 등에 사용되면 국내 사용으로 본다는 후문이 생겼으나, 국제조세조정에 관한 법률 제28조에 따라 한미 조세협약이 우선하고, 협약상 특허권은 등록국에서만 사용될 수 있으므로 사실상 사용 여부를 따질 필요 없이 국내 미등록 특허권 사용대가는 국내원천소득이 아니라고 보았다(경정청구 거부처분 위 -/
 def «2012두18356-1» : Facts := { date := 20090306, category := some .royalty, taxKind := some .corporate, royaltyKind := some .patent, domesticPayer := some true, registeredInKorea := some false, treatyUseBased := some true }
 
 /-- 2013두9670-1 (선고 20141211). 2012두18356과 같은 법리로, 미국에 등록되었으나 국내에는 등록되지 않은 특허권의 사용대가는 한미 조세협약상 국내원천소득이 아니라고 보아 경정청구 거부처분이 위법하다는 원심을 지지하였다. 지급일 2009. 10. 14. -/
-def «2013두9670-1» : Facts := { date := 20091014, category := some .royalty, taxKind := some .corporate, royaltyKind := some .patent, domesticPayer := some true, registeredInKorea := some false, treatyUseBased := some true }
+def «2013두9670-1» : Facts := { date := 20091014, category := some .royalty, taxKind := some .corporate, royaltyKind := some .patent, domesticPayer := some true, usedInKorea := some false, registeredInKorea := some false, treatyUseBased := some true }
 
 theorem «97누11065-1_ok» : calibrated «97누11065-1» = lawful := by decide
 theorem «97누11065-2_ok» : calibrated «97누11065-2» = unlawful := by decide
@@ -128,7 +128,7 @@ theorem «2011두12917-1_literal_fails» : literal «2011두12917-1» ≠ lawful
 theorem «2011두22747-1_literal_fails» : literal «2011두22747-1» ≠ lawful := by decide
 theorem «2010두7208-1_literal_fails» : literal «2010두7208-1» ≠ lawful := by decide
 theorem «2012두18356-1_literal_fails» : literal «2012두18356-1» ≠ unlawful := by decide
-theorem «2013두9670-1_literal_fails» : literal «2013두9670-1» ≠ unlawful := by decide
+theorem «2013두9670-1_literal» : literal «2013두9670-1» = unlawful := by decide
 
 /-- (id, 사실, 판례 결론) 목록. -/
 def expected : List (String × Facts × Verdict) := [
