@@ -57,7 +57,7 @@ def «88누4379-1» : Facts := { date := some 19861211, tax := some .national, r
 def «89누923-1» : Facts := { tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, relatedBy := some .coObligor }
 
 /-- 88누6337-1 (선고 19900227). 피고는 1984.2.7. 법인세 등 부과처분과 함께 소득금액변동통지를 하고 1984.3.17. 갑종근로소득세 등 부과처분을 하였다. 원고는 소득금액변동통지에 대하여 심사청구를 하였으나 심사결정(1984.3.30.)은 갑종근로소득세 부과처분에 대하여 아무런 심리·판단을 하지 않았고 심판청구도 소득금액변동통지만을 대상으로 하였으며, 1985.1.24. 소 제기 -/
-def «88누6337-1» : Facts := { date := some 19850124, tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, suitFiled := some 19850124, suitAmended := some 19850821, disposed := some 19840317, relatedBy := some .self }
+def «88누6337-1» : Facts := { date := some 19850124, tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, commonGround := some false, suitFiled := some 19850124, suitAmended := some 19850821, disposed := some 19840317, relatedBy := some .self }
 
 /-- 90누5108-1 (선고 19901023). 원심은 원고가 1988.12.16. 심사청구 기각결정 통지를 받고 1989.2.15. 심판청구를 하여 60일을 하루 도과하였다며 소를 각하하였다. 대법원은 1988.12.16. 수령을 단정할 증거가 원고의 소장 기재뿐이고(결정문은 12.15. 17:00 국세청에서 발송), 원고가 스스로 기간 도과 사실을 아무 설명 없이 소장에 기재하는 것은 이례적이며 피고 -/
 def «90누5108-1» : Facts := { date := some 19890215, tax := some .national, review := some true, tribunal := some true, claimFiled := some 19890215 }

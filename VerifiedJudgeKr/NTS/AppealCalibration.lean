@@ -15,10 +15,10 @@ open Verdict
 def «99두9346-2» : Facts := { date := some 19970324, tax := some .national, objection := some true, review := some true, extCause := some false, claimBase := some 19970423, claimFiled := some 19970730 }
 
 /-- 2000두1164-1 (선고 20000704). 과세처분의 상대방은 처분의 통지를 받은 날부터 청구기간을 계산하고, 묵시적으로 수령권한을 위임받은 아파트 경비원이 납세고지서를 수령한 1997. 1. 23.이 통지를 받은 날이다. 그로부터 60일이 지난 1997. 3. 25. 제기된 이의신청과 후속 심사청구·심판청구는 모두 부적법하므로 소도 적법한 전심절차를 거치지 않아 부적법하다고 하여, 본안전 항변을  -/
-def «2000두1164-1» : Facts := { date := some 19970325, tax := some .national, objection := some true, review := some true, tribunal := some true, claimBase := some 19970123, claimFiled := some 19970325 }
+def «2000두1164-1» : Facts := { date := some 19970325, tax := some .national, objection := some true, review := some true, tribunal := some true, claimBase := some 19970123, claimFiled := some 19970325, disposed := some 19970115 }
 
 /-- 98두18510-1 (선고 20000922). 납세의무자가 당초 처분 외에 증액경정처분에 대하여도 전심절차를 거쳤다면 제소기간은 그 증액경정처분에 대한 심판결정 통지 수령일부터 60일이다. 제2차 증액경정처분에 대한 심판결정 통지 수령일 1996. 11. 26.부터 60일이 지난 1997. 7. 22. 제기된 소는 부적법하다고 본 원심을 지지하였다. 원고들이 책임질 수 없는 사유로 불변기간을 지키지 못 -/
-def «98두18510-1» : Facts := { date := some 19970722, tax := some .national, review := some true, tribunal := some true, suitBase := some 19961126, suitFiled := some 19970722 }
+def «98두18510-1» : Facts := { date := some 19970722, tax := some .national, review := some true, tribunal := some true, suitBase := some 19961126, suitFiled := some 19970722, disposed := some 19951001 }
 
 /-- 99두1557-3 (선고 20000926). 과세관청이 소송 계속 중인 1997. 6. 30. 종전 처분을 취소하고 1997. 7. 8. 같은 세액의 최종 처분을 하자 원고들이 최종 처분의 취소를 구하는 것으로 소를 변경하였다. 위법사유가 공통되고 당초 처분에 대하여 같은 사유로 전심절차를 적법하게 거쳤으므로 최종 처분에 대하여 전심절차를 거치지 않았어도 소는 적법하다고 하여 피고의 상고이유를 배척하 -/
 def «99두1557-3» : Facts := { date := some 19970708, tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, commonGround := some true, disposed := some 19970708, relatedBy := some .self }
@@ -39,10 +39,10 @@ def «2000두536-1» : Facts := { date := some 19961229, tax := some .national, 
 def «2001두3525-1» : Facts := { date := some 19981230, tax := some .local, objection := some false, review := some true, suitFiled := some 19990316, known := some 19981031 }
 
 /-- 2005두10170-1 (선고 20060414). 2002. 10. 2.자 증액경정처분에 대한 심판결정(2003. 2. 21.) 후 불복기간이 끝나기 전인 2003. 5. 1. 증액재경정처분이 있어 종전 처분은 이에 흡수되었고, 심판청구에서 주장한 위법사유(분식회계 관련 손금·익금)가 재경정처분에 대한 위법사유와 공통되어 국세심판원에 판단 기회가 이미 주어졌다. 다시 전심절차를 거치게 하는 것은 가혹하므로 -/
-def «2005두10170-1» : Facts := { date := some 20030501, tax := some .national, tribunal := some false, relatedExhausted := some true, commonGround := some true, suitDecision := some 20030221, disposed := some 20030501, relatedBy := some .self }
+def «2005두10170-1» : Facts := { date := some 20030501, tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, commonGround := some true, suitDecision := some 20030221, disposed := some 20030501, relatedBy := some .self }
 
 /-- 2005두10170-2 (선고 20060414). 2000 사업연도 처분에 대하여는 따로 전심절차를 거치지 않았으나, 다른 사업연도 처분에 대한 심판청구 당시 2000년도 과세표준 변경 내용도 다투고 분식결산 자료가 일괄 제출되어 그 사실관계와 법률상 쟁점에 대한 심리가 사실상 마쳐졌다. 같은 취지로 배척될 것이 예상되어 따로 전심절차를 밟게 하는 것은 무의미하고 가혹하므로 소가 적법하다는 원심을 지지하였 -/
-def «2005두10170-2» : Facts := { date := some 20030501, tax := some .national, tribunal := some false, relatedExhausted := some true, commonGround := some true, disposed := some 20030501, relatedBy := some .self }
+def «2005두10170-2» : Facts := { date := some 20030501, tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, commonGround := some true, disposed := some 20030501, relatedBy := some .self }
 
 /-- 2005두4106-1 (선고 20061207). 2001. 9. 7.자 심사청구는 원고가 법인의 대표이사 자격으로 법인세 처분과 인정상여처분에 대하여 한 것이고 원고 개인의 종합소득세 처분에 대한 것이 아니다. 법인세와 종합소득세는 세목, 과세관청, 납세의무자가 다른 독립한 별개의 처분이어서 법인이 거친 전심절차로 종합소득세 처분의 전심절차를 거쳤다고 볼 수 없고 중복하여 거칠 필요가 없는 경우도 아니라 -/
 def «2005두4106-1» : Facts := { date := some 20020206, tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, suitFiled := some 20020206, disposed := some 20010702, relatedBy := some .otherPerson }
@@ -60,10 +60,10 @@ def «2007두25817-1» : Facts := { date := some 20071230, tax := some .national
 def «2007두12514-1» : Facts := { date := some 20050629, tax := some .national, objection := some true, review := some true, claimReinvest := some true, claimDecision := some 20050727, claimFiled := some 20051028, claimFollowup := some 20051024 }
 
 /-- 2009두13436-1 (선고 20110127). 제2·3차 처분에 대하여 원고들이 주장하는 위법사유는 주식과 경영권을 양도하여 과점주주가 아니라는 것으로 제1차 처분과 공통되고, 제1차 처분에 대한 2006. 12. 22.자 심판결정 당시 그 사실관계와 쟁점에 대한 심리가 사실상 이루어졌다. 제2·3차 처분에 대하여 전심절차를 거치더라도 같은 취지로 배척될 것이 예상되어 따로 거치게 하는 것은 무의미하고 -/
-def «2009두13436-1» : Facts := { date := some 20060313, tax := some .national, tribunal := some false, relatedExhausted := some true, commonGround := some true, suitDecision := some 20061222, disposed := some 20060313, relatedBy := some .self }
+def «2009두13436-1» : Facts := { date := some 20060313, tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, commonGround := some true, suitDecision := some 20061222, disposed := some 20060313, relatedBy := some .self }
 
 /-- 2011두25005-1 (선고 20130214). 위법사유가 공통되어 당초 처분이 위법하면 증액경정처분도 위법한 경우 당초 처분에 대한 전심절차를 그대로 진행한 데에는 증액경정처분의 취소를 구하는 의사가 포함되어 있으므로 따로 전심절차를 거칠 필요 없이 당초 심사청구 결정 통지일부터 90일 안에 제소할 수 있고, 청구취지를 바로잡은 경우 제소기간은 당초 소 제기 시를 기준으로 본다. 심사결정(2007. 1 -/
-def «2011두25005-1» : Facts := { date := some 20071230, tax := some .national, review := some false, suitTimely := some true, relatedExhausted := some true, commonGround := some true, suitDecision := some 20071218, suitFiled := some 20080318, suitAmended := some 20091116, disposed := some 20070501, relatedBy := some .self }
+def «2011두25005-1» : Facts := { date := some 20071230, tax := some .national, review := some false, tribunal := some false, suitTimely := some true, relatedExhausted := some true, commonGround := some true, suitDecision := some 20071218, suitFiled := some 20080318, suitAmended := some 20091116, disposed := some 20070501, relatedBy := some .self }
 
 /-- 2011두14227-1 (선고 20140724). 재조사결정에 따른 제소기간은 후속 처분의 통지를 받은 날부터 기산되고, 국세기본법상 불복절차를 거친 재결에 대하여는 다시 심판청구를 할 수 없다. 2008. 11. 11. 재조사결정, 2008. 12. 12. 재조사결과 통지 뒤 2009. 3. 9. 다시 한 심판청구는 법령에 따른 절차가 아니어서 제소기간 진행을 막지 못하므로, 재조사결과 통지일부터 90일 -/
 def «2011두14227-1» : Facts := { date := some 20080502, tax := some .national, tribunal := some true, suitReinvest := some true, reclaim := some true, suitDecision := some 20081111, suitFiled := some 20100127, suitFollowup := some 20081212, disposed := some 20080204 }
