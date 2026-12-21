@@ -21,7 +21,7 @@ def «2000두2990-1» : Facts := { date := 19920217, claim := some .entertainmen
 def «2001두1918-1» : Facts := { date := 19951215, fyStart := some 19950101, claim := some .notDonation, gratuitous := some true, recipient := some .outsider, bizDirect := some true, donee := some .statutory, mode := some .gift }
 
 /-- 2003두6559-1 (선고 20031212). 원고는 판매촉진비 예산을 편성하고 경쟁이 치열한 지역 대리점의 매출·판매목표 등을 분석하여 판매촉진 목적으로 할인·리베이트와 함께 정품을 지원하였다. 그 경위에 비추어 접대비가 아니라 판매에 직접 관련하여 소요된 판매부대비용이라고 보아 처분이 위법하다는 원심 결론을 지지하였다. 사전약정을 요구한 시행규칙 제4조 제1항은 예시 규정이어서 무효는 아니라고 하였 -/
-def «2003두6559-1» : Facts := { date := 19931231, fyStart := some 19930101, claim := some .entertainment, gratuitous := some true, business := some true, recipient := some .businessParty, salesDirect := some true }
+def «2003두6559-1» : Facts := { date := 19931231, fyStart := some 19930101, claim := some .entertainment, gratuitous := some true, business := some true, recipient := some .businessParty, goodwill := some false, salesDirect := some true }
 
 /-- 2003두247-1 (선고 20040129). 기부금의 귀속시기는 현금주의이므로 타인의 원금·이자채무를 인수한 경우 기부금 해당 여부는 원금과 이자가 각 지급되는 때를 기준으로 판단한다. 비지정기부금에 해당하는 원금채무를 인수하였다고 그 뒤 이자 지급이 자기 채무의 이행이 되어 기부금에서 벗어나는 것은 아니라는 원심을 지지하였다. -/
 def «2003두247-1» : Facts := { date := 20040129, claim := some .nonDeductible, gratuitous := some true, donee := some .other, mode := some .gift }
@@ -36,7 +36,7 @@ def «2005두937-1» : Facts := { date := 19981231, claim := some .nonDeductible
 def «2004두3724-2» : Facts := { date := 20060908, claim := some .entertainment, gratuitous := some true, recipient := some .businessParty, goodwill := some true }
 
 /-- 2004두3724-3 (선고 20060908). 접대비로 시부인한 부분은 프로그램 제작 작업일지 등에 기재하지 않고 한식당·일식당·호텔 등 음식점과 주점에서 지출된 금액이고, 연간 건수와 건당 지출액 규모에 비추어 접대비로 과세한 것이 적법하다는 원심을 지지하였다. -/
-def «2004두3724-3» : Facts := { date := 20060908, claim := some .entertainment, recipient := some .businessParty, ordinary := some .no }
+def «2004두3724-3» : Facts := { date := 20060908, claim := some .entertainment, business := some true, recipient := some .businessParty, ordinary := some .no }
 
 /-- 2005두8924-1 (선고 20071025). 유가증권지수는 유가증권의 개념에 해당하지 않고 선물거래는 정산차액만 수수하므로, 증권거래법이 선물거래를 유가증권 매매거래로 본다고 해도 접대비 한도 계산 기준인 유가증권매각대금에 주가지수선물 매각대금은 포함되지 않는다는 원심을 지지하여 원고 상고를 기각하였다. -/
 def «2005두8924-1» : Facts := { date := 20071025, claim := some .entertainment }
@@ -51,7 +51,7 @@ def «2005두8924-4» : Facts := { date := 20071025, claim := some .entertainmen
 def «2006두1098-1» : Facts := { date := 20080710, claim := some .entertainment, gratuitous := some true, recipient := some .businessParty, goodwill := some true, salesDirect := some false }
 
 /-- 2007두26650-1 (선고 20080710). 원고와 협력업체는 용역대가에서 1인당 일정액을 업무수행경비 명목으로 차감하고 원고가 그 금액을 지출하기로 사전약정하였고, 지출은 휴일·야간근무 시 식대·간식비로 실비를 보전하는 수준이며, 목적은 업무 효율을 높이는 데 있을 뿐 친목 도모에 있지 않다. 사업과 관련하여 지출된 통상적인 비용이고 접대비가 아니라고 하여, 접대비로 보아 처분이 적법하다고 한 원심 -/
-def «2007두26650-1» : Facts := { date := 20080710, fyStart := some 20030101, claim := some .entertainment, gratuitous := some false, business := some true, recipient := some .businessParty, goodwill := some false, ordinary := some .yes }
+def «2007두26650-1» : Facts := { date := 20080710, claim := some .entertainment, gratuitous := some false, business := some true, recipient := some .businessParty, goodwill := some false, ordinary := some .yes }
 
 /-- 2008두7779-2 (선고 20090623). 보전금은 접대·향응·오락·답례 등의 방식으로 지출된 것이 아니고, 거래상대방과 친목을 두텁게 하여 거래관계의 원활한 진행을 도모하기 위한 것이라기보다 외환위기 상황에서 수탁고 격감과 대규모 해지·인출 사태를 막기 위한 불가피한 방편이었으므로 접대비가 아니라고 하여 피고 주장을 배척하였다(원심의 판단누락은 결과에 영향 없음). -/
 def «2008두7779-2» : Facts := { date := 20090623, fyStart := some 19980101, claim := some .entertainment, business := some true, recipient := some .businessParty, goodwill := some false }
@@ -63,7 +63,7 @@ def «2007두10389-3» : Facts := { date := 20090709, fyStart := some 19970101, 
 def «2007두10389-4» : Facts := { date := 20090709, fyStart := some 19970101, claim := some .entertainment, recipient := some .businessParty }
 
 /-- 2007두12422-1 (선고 20091112). 기존 대리점이 영업을 중지한 지역의 영업을 추가로 맡기면서 신규시장 개척과 판매촉진을 위하여 사전약정에 따라 인건비·차량비를 현금으로 지원하였고 매출액 대비 비중도 크지 않다. 일반적으로 용인되는 통상적인 것으로서 판매 장려를 목적으로 상대방 사업자에게 지급된 판매부대비용이므로, 접대비로 보아 전부를 한도초과액으로 손금불산입한 부분은 위법하다는 원심을 지지 -/
-def «2007두12422-1» : Facts := { date := 20091112, fyStart := some 19990101, claim := some .entertainment, gratuitous := some true, business := some true, recipient := some .businessParty, salesDirect := some true, ordinary := some .yes }
+def «2007두12422-1» : Facts := { date := 20091112, fyStart := some 19990101, claim := some .entertainment, business := some true, recipient := some .businessParty, goodwill := some false, salesDirect := some true, ordinary := some .yes }
 
 /-- 2007두9839-1 (선고 20100225). 설령 정상가액보다 높은 가액으로 매입하였더라도 비상장법인을 인수할 목적으로 실제로는 현금 투자 없이 상호 주식을 교환하는 방법을 택한 사정 등에 비추어 그 취득가액으로 매입한 데 정당한 사유가 있다는 원심을 지지하여 피고 상고를 기각하였다. -/
 def «2007두9839-1» : Facts := { date := 20000331, claim := some .nonDeductible, mode := some .highPurchase, justified := some true }
