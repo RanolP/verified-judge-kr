@@ -24,7 +24,7 @@ def «2002두4587-1» : Facts := { date := 19981231, event := some .merger, hold
 def «2003두1059-2» : Facts := { date := 19921231, event := some .profit, holder := some true, formal := some false, attributed := some true }
 
 /-- 2003두7224-1 (선고 20040820). 대상 주식회사가 1999. 3. 31.경 자산재평가적립금을 자본전입하면서 자기주식에는 신주를 교부하지 않고 일반 주주에게만 교부하여 원고가 지분비율보다 보통주 2,959,285주, 우선주 10,667주를 더 받았고, 그 초과분의 가액은 구 소득세법 제17조 제2항 제5호의 의제배당이라는 이유로 경정청구 거부처분이 정당하다고 본 원심을 지지하였다. 주식 수는 -/
-def «2003두7224-1» : Facts := { date := 19990331, event := some .treasuryAllot, holder := some true, treasuryHeld := some true, excess := some true, allotted := some 6612211, proRata := some 3652926, source := some .revalUnspec }
+def «2003두7224-1» : Facts := { date := 19990331, event := some .treasuryAllot, holder := some true, treasuryHeld := some true, excess := some true, received := some 1484976000, allotted := some 6612211, proRata := some 3652926, source := some .revalUnspec }
 
 /-- 2003두9596-1 (선고 20041112). 재평가적립금에는 일정토지분과 기타자산분 재평가차액이 구분 없이 혼재하므로 소득세법령에 안분 규정이 없더라도 법인이 임의로 기타자산분만 전입한 것으로 구분할 수 없고, 전입액을 재평가차액 비율로 안분한 토지분 상당액은 의제배당이라고 하여, 전입분이 기타자산분만으로 이루어졌다고 본 원심을 파기환송하였다. 대법원 법리 방향은 토지분 상당액에 대한 배당소득세 원천 -/
 def «2003두9596-1» : Facts := { date := 19991231, event := some .capitalization, source := some .revalMixed }

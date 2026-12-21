@@ -21,7 +21,7 @@ def «2013두21038-2» : Facts := { date := 20040430, event := some .reduction, 
 def «2018두128-2» : Facts := { date := 20011231, event := some .profit, holder := some true, formal := some false, attributed := some true }
 
 /-- 2016두49525-1 (선고 20190627). 원심은 원고가 2011. 1. 12. 임시주주총회 결의를 거쳐 주주 5명에게서 자기주식 4,980주(49.8%)를 5,695,128,000원(주당 1,143,600원)에 매수하고 2012. 4. 5. 소각 결의, 2012. 5. 10. 감자 변경등기를 한 사실을 인정하고, 토지 매각대금으로 같은 날 취득하면서 처분 대책이 없었던 점, 처분 노력이 없었던 점 -/
-def «2016두49525-1» : Facts := { date := 20120405, event := some .reduction, holder := some true, formSale := some true, cancelled := some true, cancelPurpose := some true, received := some 5695128000 }
+def «2016두49525-1» : Facts := { date := 20120405, event := some .reduction, holder := some true, formSale := some true, cancelled := some true, cancelPurpose := some true, gain := some true, received := some 5695128000 }
 
 /-- 2017두31347-1 (선고 20220331). 원심은 감자대가의 실질귀속자가 명의 주주인 네덜란드 법인(원고 다우코닝코리아)이 아니라 DCC이고, 의제배당소득도 현물출자가액이 아니라 DCC의 감자 대상 주식 취득가액(102억 1,160만 원)을 기준으로 산정해야 하며, 이는 주식양도소득 과세가 아니어서 한미조세협약 제16조에 위배되지 않는다고 판단했고 대법원은 이를 수긍했다. 유상감자는 2009. 9. -/
 def «2017두31347-1» : Facts := { date := 20090914, event := some .reduction, holder := some true, formSale := some false, received := some 93020000000, cost := some 10211600000 }
