@@ -24,7 +24,7 @@ def «83누729-2» : Facts := { date := 19810711, txn := some .sale, contract :=
 def «83누447-1» : Facts := { date := 19741228, firstPart := some 19741228, taxBasis := some .registration }
 
 /-- 84누182-1 (선고 19841211). 원심은 법 제27조(계약금 이외의 대가의 일부를 영수한 날 또는 영수할 날)에 따라 안양 주택의 양도시기를 약정 중도금 지급일인 1980. 4. 10.로 확정하고, 그때는 서산 주택(1980. 5. 4. 소유권 환원)을 함께 소유하고 있었으므로 1세대 1주택이 아니라고 하여 처분을 적법하다고 보았고 대법원이 지지. first_part_date는 계약서상 중 -/
-def «84누182-1» : Facts := { date := 19800410, txn := some .sale, contract := some 19800327, firstPart := some 19800410, balanceDue := some 19800506, lastDue := some 19800506, taxDate := some 19800410, cutoff := some 19800505, nInst := some 2, dueFixed := some true, taxBasis := some .firstPart, taxSide := some .before }
+def «84누182-1» : Facts := { date := 19800410, txn := some .sale, contract := some 19800327, firstPart := some 19800410, balanceDue := some 19800506, lastDue := some 19800506, cutoff := some 19800505, nInst := some 2, dueFixed := some true, taxSide := some .before }
 
 /-- 85누855-1 (선고 19860211). 원심은 1977. 4. 22. 매도, 중도금 1억 원 1977. 5. 10. 수령, 잔금 1978. 12. 30. 수령, 1978. 12. 15.자 매매를 원인으로 소유권이전등기된 사실을 인정하고 중도금 지급시기를 기준으로 조세채권이 시효소멸했다고 판단. 피고(상고인)는 중도금·잔금 간격이 장기간이라며 매매계약 조건을 부인했으나 대법원은 그 사정만으로 부인 -/
 def «85누855-1» : Facts := { date := 19770510, txn := some .sale, contract := some 19770422, firstPart := some 19770510, paid := some 19781230, regCause := some 19781215, nInst := some 2, payUnclear := some false }

@@ -30,13 +30,13 @@ def «99두1731-4» : Facts := { date := 19890628, txn := some .sale, contract :
 def «2000두1263-1» : Facts := { date := 19970802, txn := some .sale, contract := some 19941224, paid := some 19970802, cutoff := some 19970521, taxSide := some .onOrAfter }
 
 /-- 99두8268-2 (선고 20010727). 감면배제 해당 여부는 특별부가세에 준용되는 소득세법시행령 제162조의 양도시기(대금청산일 1995. 4. 6.)를 기준으로 일률적으로 판정한다. 취득(1993. 12. 27.) 후 1년 안에 매매예약과 대금 33.7% 수령이 있었다는 사정으로 1994. 12. 23.에 양도했다고 본 원심을 파기환송하였다. -/
-def «99두8268-2» : Facts := { date := 19950406, txn := some .sale, paid := some 19950406, cutoff := some 19941227, taxSide := some .onOrAfter }
+def «99두8268-2» : Facts := { date := 19950406, txn := some .sale, firstPart := some 19941223, paid := some 19950406, cutoff := some 19941227, taxSide := some .onOrAfter }
 
 /-- 99두4310-4 (선고 20011030). 법인세법에 취득시기 규정이 없어 소득세법 규정을 그대로 적용할 수는 없으나 유상승계취득의 취득시기는 원칙적으로 대금청산일이다. 대금 완납일이 1996. 5. 9.이므로 1991·1992 사업연도에는 비업무용 부동산이 아니라는 원심 결론을 지지하여 피고 상고를 기각하였다. 처분은 그 사업연도에 이미 취득한 것을 전제로 하였다. -/
 def «99두4310-4» : Facts := { date := 20011030, acquisition := some true, txn := some .sale, paid := some 19960509, cutoff := some 19930101, taxSide := some .before }
 
 /-- 2000두6282-1 (선고 20020412). 법률의 규정에 의한 소유권이전에도 법 제98조·영 제162조 제1항이 적용된다. 수용시기(1996. 11. 30.)에 소유권이 이전되었어도 양도시기는 영 제162조 제1항 제2호에 따라 등기접수일(1997. 1. 7.)이라는 원심을 지지하였다. 보상금은 1996. 11. 29. 공탁되었다가 이의재결로 증액되어 1997. 6. 2. 추가 공탁되었다. -/
-def «2000두6282-1» : Facts := { date := 19970107, txn := some .expropriation, paid := some 19970602, reg := some 19970107, expStart := some 19961130, taxDate := some 19970107, taxBasis := some .registration }
+def «2000두6282-1» : Facts := { date := 19970107, txn := some .expropriation, paid := some 19970602, regCause := some 19961130, reg := some 19970107, expStart := some 19961130, taxDate := some 19970107, taxBasis := some .registration }
 
 /-- 2000두5852-2 (선고 20020423). 조합에 대한 현물출자는 양도이고 그 양도시기는 조합에 현물출자를 이행한 때이다. 양도시기를 동업계약 체결일(1991. 3. 9.)로 보아 부과제척기간이 지났다고 한 원심을 지지하여 피고 상고를 기각하였다. 처분이 어느 날을 양도시기로 보았는지는 판결문에 없다. -/
 def «2000두5852-2» : Facts := { date := 19910309, txn := some .partnershipContribution, contract := some 19910309, effect := some 19910309 }
@@ -54,7 +54,7 @@ def «2001두11144-1» : Facts := { date := 19950420, acquisition := some true, 
 def «2002두6422-1» : Facts := { date := 20031114, acquisition := some true, txn := some .propertyDivision, taxBasis := some .priorAcq }
 
 /-- 2003두6924-1 (선고 20040409). 위치를 측량으로 특정하고 평수 증감에 따라 대금을 증감하기로 한 매매는 목적물이 확정되지 않은 경우이고 영 제162조는 취득시기에도 같이 적용된다(피고 상고 기각). 다만 목적물이 확정된 때(1995. 2. 13.)까지 대금이 청산되지 않았으면 대금청산일이 취득일인데, 일부 기각 판결이 확정된 1996. 2. 9.에야 기지급액 범위로 대금이 청산되었으므로  -/
-def «2003두6924-1» : Facts := { date := 20040409, acquisition := some true, txn := some .sale, contract := some 19831117, paid := some 19960209, completion := some 19950213, taxDate := some 19831117, unfinished := some true, taxBasis := some .contract }
+def «2003두6924-1» : Facts := { date := 20040409, acquisition := some true, txn := some .sale, contract := some 19831117, firstPart := some 19831117, paid := some 19960209, completion := some 19950213, taxDate := some 19831117, unfinished := some true, taxBasis := some .contract }
 
 /-- 2004두1520-2 (선고 20050513). 10% 세율 적용 요건인 중소기업 해당사업 영위 여부는 당해 주식의 대금청산일을 기준으로 판정하고, 양도시기(잔금청산일)인 1998. 6.경에는 건설업을 주된 사업으로 하는 중소기업이었다는 원심을 지지하여 피고 상고를 기각하였다. 대금청산일의 날짜와 처분이 본 기준일은 판결문에 없다. -/
 def «2004두1520-2» : Facts := { date := 20050513, txn := some .sale, contract := some 19970324 }
@@ -66,22 +66,22 @@ def «2004두6914-1» : Facts := { date := 19980928, txn := some .expropriation,
 def «2005두13148-1» : Facts := { date := 19970309, acquisition := some true, txn := some .sale, contract := some 19960409, firstPart := some 19960409, lastDue := some 20010409, taxDate := some 19960409, cutoff := some 19970310, nInst := some 61, dueFixed := some true, taxBasis := some .firstPart, taxSide := some .before }
 
 /-- 2007두146-2 (선고 20080529). 조합원공급분 주택은 자기가 건설하는 건축물과 실질적으로 같으므로 그 취득일은 사용승인 등을 받은 날이다. 원고는 2003. 11. 사용승인을 받은 뒤 2004. 4. 양도했으므로 감면대상인데, 양도 당시 소유권을 취득하지 못했다는 이유로 감면을 부정한 원심을 파기환송하였다. 사용승인일의 날짜(日)는 판결문에 없다. -/
-def «2007두146-2» : Facts := { date := 20080529, acquisition := some true, txn := some .memberHousing, taxBasis := some .registration }
+def «2007두146-2» : Facts := { date := 20080529, acquisition := some true, txn := some .memberHousing }
 
 /-- 2009두2733-1 (선고 20090528). 법률의 규정에 의하여 소유권을 취득하는 경매는 경락대금 완납일이 양도·취득시기이다. 재경매명령 취소결정으로 경락허가결정이 유효하게 되어 명의수탁자가 경락대금을 완납한 1991. 2. 8.경에 취득했다는 원심을 지지하였다. -/
-def «2009두2733-1» : Facts := { date := 20090528, acquisition := some true, txn := some .auction, paid := some 19910208, taxDate := some 19910208, taxBasis := some .payment }
+def «2009두2733-1» : Facts := { date := 20090528, acquisition := some true, txn := some .auction, paid := some 19910208 }
 
 /-- 2007두14107-1 (선고 20100211). 중도금 5회와 잔금을 1994. 10. 25.부터 1997. 4. 25.까지 나누어 받기로 한 매매이고, 매수인들의 1994. 6. 30.경부터의 사용·수익은 매매계약에 따른 것이어서 장기할부조건부 매매에 해당한다. 제1회 중도금 지급일(1994. 10. 25.)을 양도시기로 본 처분이 적법하다는 원심을 지지하였다. -/
-def «2007두14107-1» : Facts := { date := 19941025, txn := some .sale, contract := some 19940425, firstPart := some 19941025, paid := some 19960905, delivery := some 19940630, lastDue := some 19970425, taxDate := some 19941025, nInst := some 6, dueFixed := some true, taxBasis := some .firstPart }
+def «2007두14107-1» : Facts := { date := 19941025, txn := some .sale, contract := some 19940425, firstPart := some 19941025, paid := some 19960905, balanceDue := some 19970425, delivery := some 19940630, lastDue := some 19970425, taxDate := some 19941025, nInst := some 6, dueFixed := some true, taxBasis := some .firstPart }
 
 /-- 2010두15452-2 (선고 20101209). 유보금을 포함한 총 보상금(영업이익 보상 제외)이 건물 철거의 반대급부인 대금이고, 유보금을 수령해 총 보상금을 모두 받은 날 대금청산이 이루어졌으므로 양도시기는 유보금 수령일(원고 1은 2007. 9. 7., 원고 2는 2007. 8. 24.)이라는 원심을 지지하였다. 날짜는 원고 1 기준으로 적었다. -/
-def «2010두15452-2» : Facts := { date := 20070907, txn := some .sale, paid := some 20070907, taxDate := some 20070907, taxBasis := some .payment }
+def «2010두15452-2» : Facts := { date := 20070907, txn := some .sale, paid := some 20070907 }
 
 /-- 2008두5650-1 (선고 20110728). 법인세법에 교환 취득 자산의 취득시기 규정이 없어 소득세법 규정을 그대로 적용할 수는 없으나, 교환으로 취득하는 자산의 취득시기는 그 자산에 대한 실질적인 처분권을 취득한 때이다. 양도대가인 현금과 주권을 교부받은 2000. 7. 26.의 시가로 양도금액을 산정해야 하고 감액 합의일인 2000. 7. 25.이 아니라는 원심 결론을 지지하여 법인세 부분 피고 -/
-def «2008두5650-1» : Facts := { date := 20000726, acquisition := some true, txn := some .exchange, contract := some 20000615, paid := some 20000726, effect := some 20000726, taxDate := some 20000725 }
+def «2008두5650-1» : Facts := { date := 20000726, acquisition := some true, txn := some .exchange, contract := some 20000615, paid := some 20000726, delivery := some 20000726, effect := some 20000726, taxDate := some 20000725 }
 
 /-- 2009두6537-1 (선고 20110908). 재건축조합원의 분양받을 권리는 주택 소유권을 취득할 때까지 부동산을 취득할 수 있는 권리이고, 소유권 취득에는 대가적 급부가 거의 전부 이행된 사실상 취득도 포함된다. 원고는 분양대금 잔금을 낸 2006. 11. 15.에 비로소 재건축아파트를 사실상 취득했으므로 2006. 9. 18. 다른 아파트 양도는 1세대 1주택 비과세 대상이다. 사용검사필증 교부일( -/
-def «2009두6537-1» : Facts := { date := 20060918, acquisition := some true, txn := some .memberHousing, contract := some 20041028, paid := some 20061115, reg := some 20070112, completion := some 20060919, cutoff := some 20060919, taxSide := some .before }
+def «2009두6537-1» : Facts := { date := 20060918, acquisition := some true, txn := some .memberHousing, contract := some 20041028, paid := some 20061115, reg := some 20070112, completion := some 20060919, succession := some 20051129, cutoff := some 20060919, taxSide := some .before }
 
 /-- 2010두22597-1 (선고 20120509). 법 제98조·영 제162조 제1항의 양도시기는 예외 없는 일반원칙이 아니고 소득의 실현 가능성이 상당히 높은 정도로 성숙·확정되었는지로 귀속시기를 판단한다. 보상금 채권의 귀속 다툼으로 공탁된 보상금에 관한 원고의 권리는 상대방 청구를 각하한 판결이 확정된 2010. 5. 13.에 성숙·확정되었으므로 양도시기는 공탁일(2004. 12. 2.)이 아니라 판결 -/
 def «2010두22597-1» : Facts := { date := 20100513, txn := some .expropriation, paid := some 20041202, reg := some 20041216, suitFinal := some 20100513, taxDate := some 20041202, ownershipDispute := some true, taxBasis := some .payment }
@@ -110,10 +110,10 @@ theorem «2003두6924-1_ok» : calibrated «2003두6924-1» = unlawful := by dec
 theorem «2004두1520-2_fail» : calibrated «2004두1520-2» ≠ unlawful := by decide
 theorem «2004두6914-1_ok» : calibrated «2004두6914-1» = unlawful := by decide
 theorem «2005두13148-1_ok» : calibrated «2005두13148-1» = lawful := by decide
-theorem «2007두146-2_ok» : calibrated «2007두146-2» = unlawful := by decide
-theorem «2009두2733-1_ok» : calibrated «2009두2733-1» = lawful := by decide
+theorem «2007두146-2_fail» : calibrated «2007두146-2» ≠ unlawful := by decide
+theorem «2009두2733-1_fail» : calibrated «2009두2733-1» ≠ lawful := by decide
 theorem «2007두14107-1_ok» : calibrated «2007두14107-1» = lawful := by decide
-theorem «2010두15452-2_ok» : calibrated «2010두15452-2» = lawful := by decide
+theorem «2010두15452-2_fail» : calibrated «2010두15452-2» ≠ lawful := by decide
 theorem «2008두5650-1_ok» : calibrated «2008두5650-1» = unlawful := by decide
 theorem «2009두6537-1_ok» : calibrated «2009두6537-1» = unlawful := by decide
 theorem «2010두22597-1_ok» : calibrated «2010두22597-1» = unlawful := by decide
@@ -140,10 +140,10 @@ theorem «2003두6924-1_literal» : literal «2003두6924-1» = unlawful := by d
 theorem «2004두1520-2_literal_fails» : literal «2004두1520-2» ≠ unlawful := by decide
 theorem «2004두6914-1_literal» : literal «2004두6914-1» = unlawful := by decide
 theorem «2005두13148-1_literal» : literal «2005두13148-1» = lawful := by decide
-theorem «2007두146-2_literal» : literal «2007두146-2» = unlawful := by decide
-theorem «2009두2733-1_literal» : literal «2009두2733-1» = lawful := by decide
+theorem «2007두146-2_literal_fails» : literal «2007두146-2» ≠ unlawful := by decide
+theorem «2009두2733-1_literal_fails» : literal «2009두2733-1» ≠ lawful := by decide
 theorem «2007두14107-1_literal» : literal «2007두14107-1» = lawful := by decide
-theorem «2010두15452-2_literal» : literal «2010두15452-2» = lawful := by decide
+theorem «2010두15452-2_literal_fails» : literal «2010두15452-2» ≠ lawful := by decide
 theorem «2008두5650-1_literal» : literal «2008두5650-1» = unlawful := by decide
 theorem «2009두6537-1_literal» : literal «2009두6537-1» = unlawful := by decide
 theorem «2010두22597-1_literal_fails» : literal «2010두22597-1» ≠ unlawful := by decide
