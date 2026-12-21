@@ -1,5 +1,6 @@
 {
  "counted": [
+  "국세기본법 제22조",
   "국세기본법 제55조",
   "국세기본법 제81조의15",
   "국세기본법 제81조의4",
@@ -7,218 +8,480 @@
   "법인세법 시행규칙 제26조",
   "법인세법 시행령 제104조",
   "법인세법 시행령 제49조",
+  "법인세법 시행령 제61조",
+  "법인세법 시행령 제72조",
   "법인세법 제16조",
+  "법인세법 제24조",
+  "법인세법 제25조",
   "법인세법 제27조",
   "법인세법 제28조",
+  "법인세법 제34조",
+  "법인세법 제41조",
   "법인세법 제66조",
   "법인세법 제93조",
   "부가가치세법 시행령 제62조",
   "부가가치세법 제29조",
+  "부가가치세법 제3조",
+  "상속세및증여세법 제13조",
+  "상속세및증여세법 제16조",
   "상속세및증여세법 제38조",
   "상속세및증여세법 제39조",
   "상속세및증여세법 제42조",
+  "상속세및증여세법 제48조",
   "소득세법 시행령 제143조",
+  "소득세법 시행령 제162조",
+  "소득세법 시행령 제167조",
+  "소득세법 시행령 제98조",
+  "소득세법 제101조",
   "소득세법 제104조",
   "소득세법 제17조",
+  "소득세법 제41조",
   "소득세법 제80조",
+  "소득세법 제98조",
   "지방세법 시행령 제101조",
   "지방세법 시행령 제102조",
   "지방세법 시행령 제18조",
   "지방세법 제106조",
   "지방세법 제10조",
+  "행정소송법 제19조",
+  "행정소송법 제20조",
+  "행정소송법 제2조"
+ ],
+ "counted_clean": [
+  "국세기본법 제55조",
+  "국세기본법 제81조의15",
+  "국세기본법 제81조의4",
+  "국세징수법 제6조",
+  "법인세법 시행규칙 제26조",
+  "법인세법 시행령 제104조",
+  "법인세법 시행령 제49조",
+  "법인세법 시행령 제61조",
+  "법인세법 시행령 제72조",
+  "법인세법 제24조",
+  "법인세법 제25조",
+  "법인세법 제27조",
+  "법인세법 제28조",
+  "법인세법 제34조",
+  "법인세법 제41조",
+  "법인세법 제66조",
+  "법인세법 제93조",
+  "부가가치세법 제29조",
+  "상속세및증여세법 제16조",
+  "상속세및증여세법 제39조",
+  "상속세및증여세법 제42조",
+  "상속세및증여세법 제48조",
+  "소득세법 시행령 제167조",
+  "소득세법 제101조",
+  "소득세법 제104조",
+  "소득세법 제17조",
+  "지방세법 시행령 제101조",
+  "지방세법 시행령 제102조",
+  "지방세법 시행령 제18조",
+  "지방세법 제106조",
+  "지방세법 제10조",
+  "행정소송법 제19조",
   "행정소송법 제20조"
  ],
  "evidence": {
   "vat29": {
    "부가가치세법 제29조": {
     "calibration": 25,
-    "validation": 22
+    "validation": 22,
+    "validation_clean": 15
    },
    "부가가치세법 시행령 제62조": {
     "calibration": 4,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 0
    }
   },
   "cit93": {
    "법인세법 제93조": {
     "calibration": 20,
-    "validation": 27
+    "validation": 27,
+    "validation_clean": 7
    }
   },
   "nts81": {
    "국세기본법 제81조의4": {
     "calibration": 5,
-    "validation": 8
+    "validation": 8,
+    "validation_clean": 7
    },
    "국세기본법 제81조의6": {
     "calibration": 0,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 1
    },
    "국세기본법 제81조의15": {
     "calibration": 1,
-    "validation": 8
+    "validation": 8,
+    "validation_clean": 6
    },
    "국세기본법 시행령 제63조의15": {
     "calibration": 0,
-    "validation": 5
+    "validation": 5,
+    "validation_clean": 4
    }
   },
   "ltx106": {
    "지방세법 제106조": {
-    "calibration": 6,
-    "validation": 5
+    "calibration": 5,
+    "validation": 5,
+    "validation_clean": 5
    },
    "지방세법 시행령 제101조": {
     "calibration": 1,
-    "validation": 2
+    "validation": 2,
+    "validation_clean": 2
    },
    "지방세법 시행령 제102조": {
-    "calibration": 5,
-    "validation": 3
+    "calibration": 4,
+    "validation": 3,
+    "validation_clean": 3
    },
    "지방세법 시행령 제103조": {
     "calibration": 0,
-    "validation": 2
+    "validation": 2,
+    "validation_clean": 2
    }
   },
   "acq10": {
    "지방세법 제10조": {
     "calibration": 17,
-    "validation": 4
+    "validation": 4,
+    "validation_clean": 2
    },
    "지방세법 제10조의3": {
     "calibration": 0,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 1
    },
    "지방세법 제10조의4": {
     "calibration": 0,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    },
    "지방세법 제10조의6": {
     "calibration": 0,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    },
    "지방세법 시행령 제18조": {
     "calibration": 3,
-    "validation": 3
+    "validation": 3,
+    "validation_clean": 2
    },
    "지방세법 시행령 제2조": {
     "calibration": 0,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    }
   },
   "cit28": {
    "법인세법 제27조": {
     "calibration": 9,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 1
    },
    "법인세법 제28조": {
-    "calibration": 24,
-    "validation": 1
+    "calibration": 16,
+    "validation": 1,
+    "validation_clean": 1
    },
    "법인세법 시행령 제49조": {
-    "calibration": 8,
-    "validation": 1
+    "calibration": 7,
+    "validation": 1,
+    "validation_clean": 1
    },
    "법인세법 시행령 제53조": {
     "calibration": 17,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    },
    "법인세법 시행규칙 제26조": {
     "calibration": 9,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 1
    }
   },
   "pit17": {
    "소득세법 제17조": {
     "calibration": 8,
-    "validation": 5
+    "validation": 5,
+    "validation_clean": 2
    },
    "법인세법 제16조": {
     "calibration": 3,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 0
    },
    "소득세법 시행령 제27조": {
     "calibration": 2,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    }
   },
   "pit104": {
    "소득세법 제104조": {
     "calibration": 18,
-    "validation": 5
+    "validation": 5,
+    "validation_clean": 4
    },
    "소득세법 시행령 제168조": {
     "calibration": 1,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    }
   },
   "ntc9": {
    "국세징수법 제6조": {
     "calibration": 20,
-    "validation": 3
+    "validation": 3,
+    "validation_clean": 2
    }
   },
   "pit80": {
    "소득세법 제80조": {
     "calibration": 12,
-    "validation": 2
+    "validation": 2,
+    "validation_clean": 0
    },
    "소득세법 시행령 제143조": {
-    "calibration": 9,
-    "validation": 2
+    "calibration": 10,
+    "validation": 2,
+    "validation_clean": 0
    },
    "법인세법 제66조": {
     "calibration": 4,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 1
    },
    "법인세법 시행령 제104조": {
     "calibration": 3,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 1
    }
   },
   "gift38": {
    "상속세및증여세법 제38조": {
     "calibration": 1,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 0
    },
    "상속세및증여세법 제39조": {
     "calibration": 8,
-    "validation": 5
+    "validation": 5,
+    "validation_clean": 2
    },
    "상속세및증여세법 제42조": {
     "calibration": 5,
-    "validation": 9
+    "validation": 9,
+    "validation_clean": 1
    },
    "상속세및증여세법 제45조의5": {
     "calibration": 0,
-    "validation": 2
+    "validation": 2,
+    "validation_clean": 1
    }
   },
   "nts55": {
    "국세기본법 제55조": {
     "calibration": 8,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 1
    },
    "국세기본법 제56조": {
     "calibration": 12,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    },
    "국세기본법 제61조": {
     "calibration": 4,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    },
    "국세기본법 제68조": {
     "calibration": 2,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    },
    "행정소송법 제18조": {
     "calibration": 7,
-    "validation": 0
+    "validation": 0,
+    "validation_clean": 0
    },
    "행정소송법 제20조": {
     "calibration": 4,
-    "validation": 1
+    "validation": 1,
+    "validation_clean": 1
+   }
+  },
+  "adm19": {
+   "행정소송법 제2조": {
+    "calibration": 9,
+    "validation": 1,
+    "validation_clean": 0
+   },
+   "행정소송법 제19조": {
+    "calibration": 9,
+    "validation": 3,
+    "validation_clean": 2
+   }
+  },
+  "pit101": {
+   "소득세법 제41조": {
+    "calibration": 8,
+    "validation": 1,
+    "validation_clean": 0
+   },
+   "소득세법 제101조": {
+    "calibration": 12,
+    "validation": 4,
+    "validation_clean": 1
+   },
+   "소득세법 시행령 제98조": {
+    "calibration": 12,
+    "validation": 2,
+    "validation_clean": 0
+   },
+   "소득세법 시행령 제167조": {
+    "calibration": 9,
+    "validation": 3,
+    "validation_clean": 1
+   }
+  },
+  "cit25": {
+   "법인세법 제24조": {
+    "calibration": 6,
+    "validation": 2,
+    "validation_clean": 1
+   },
+   "법인세법 제25조": {
+    "calibration": 13,
+    "validation": 1,
+    "validation_clean": 1
+   },
+   "법인세법 시행령 제35조": {
+    "calibration": 5,
+    "validation": 0,
+    "validation_clean": 0
+   }
+  },
+  "vat3": {
+   "부가가치세법 제2조": {
+    "calibration": 0,
+    "validation": 0,
+    "validation_clean": 0
+   },
+   "부가가치세법 제3조": {
+    "calibration": 7,
+    "validation": 1,
+    "validation_clean": 0
+   }
+  },
+  "cit41": {
+   "법인세법 제41조": {
+    "calibration": 13,
+    "validation": 8,
+    "validation_clean": 3
+   },
+   "법인세법 시행령 제72조": {
+    "calibration": 16,
+    "validation": 8,
+    "validation_clean": 2
+   }
+  },
+  "inh13": {
+   "상속세및증여세법 제13조": {
+    "calibration": 5,
+    "validation": 1,
+    "validation_clean": 0
+   },
+   "상속세및증여세법 제14조": {
+    "calibration": 7,
+    "validation": 0,
+    "validation_clean": 0
+   },
+   "상속세및증여세법 제15조": {
+    "calibration": 1,
+    "validation": 0,
+    "validation_clean": 0
+   }
+  },
+  "cit34": {
+   "법인세법 제19조의2": {
+    "calibration": 0,
+    "validation": 1,
+    "validation_clean": 1
+   },
+   "법인세법 제34조": {
+    "calibration": 7,
+    "validation": 3,
+    "validation_clean": 2
+   },
+   "법인세법 시행령 제19조의2": {
+    "calibration": 0,
+    "validation": 0,
+    "validation_clean": 0
+   },
+   "법인세법 시행령 제61조": {
+    "calibration": 1,
+    "validation": 3,
+    "validation_clean": 2
+   }
+  },
+  "nts22": {
+   "국세기본법 제21조": {
+    "calibration": 13,
+    "validation": 0,
+    "validation_clean": 0
+   },
+   "국세기본법 제22조": {
+    "calibration": 11,
+    "validation": 1,
+    "validation_clean": 0
+   },
+   "국세기본법 제22조의3": {
+    "calibration": 0,
+    "validation": 1,
+    "validation_clean": 0
+   }
+  },
+  "gift48": {
+   "상속세및증여세법 제16조": {
+    "calibration": 2,
+    "validation": 3,
+    "validation_clean": 2
+   },
+   "상속세및증여세법 제48조": {
+    "calibration": 3,
+    "validation": 3,
+    "validation_clean": 2
+   }
+  },
+  "pit98": {
+   "소득세법 제98조": {
+    "calibration": 16,
+    "validation": 1,
+    "validation_clean": 0
+   },
+   "소득세법 시행령 제162조": {
+    "calibration": 21,
+    "validation": 1,
+    "validation_clean": 0
+   },
+   "소득세법 시행규칙 제78조": {
+    "calibration": 4,
+    "validation": 0,
+    "validation_clean": 0
+   }
+  },
+  "gift44": {
+   "상속세및증여세법 제45조": {
+    "calibration": 2,
+    "validation": 0,
+    "validation_clean": 0
    }
   }
  }
