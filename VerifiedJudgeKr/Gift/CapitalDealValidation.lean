@@ -54,7 +54,7 @@ def «2014두14976-2» : Facts := { date := 20071231, kind := .capIncrease }
 def «2015두3096-1» : Facts := { date := 20031231, kind := .mergerListing }
 
 /-- 2012두27787-1 (선고 20180329). 대법원은 주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에는 제35조 제1항 제2호·제2항이나 제39조 제1항 제1호 (다)목을 적용할 수 없고 제42조 제1항 제3호를 적용하여 과세하여야 한다고 보아, 제35조 제2항을 적용한 과세가 적법하다고 본 원심 중 원고 2 부분을 파기환송하였다. 반포텍은 2006. 2. 27. 주식교환계약에 따라 신주를 발행 -/
-def «2012두27787-1» : Facts := { date := 20060227, kind := .transfer35, method := some .otherProvision, shareExchange := some true }
+def «2012두27787-1» : Facts := { date := 20060227, kind := .transfer35, method := some .statutory, shareExchange := some true, issuerListed := some true }
 
 /-- 2015두40941-1 (선고 20181213). 대법원은 제41조의3 제1항이 법인 설립 전(설립 단계) 발기인의 주식 인수 등 그 규정이 정하지 않은 유형의 주식 취득에 대해서는 상장이익이 있더라도 과세하지 않도록 한계를 설정한 것이라고 보아, 원고가 최대주주로 예정된 소외인으로부터 증여받은 돈으로 발기인으로서 취득한 최초 발행주식에는 제41조의3을 적용하거나 유추적용할 수 없다는 원심을 지지하고 상고 -/
 def «2015두40941-1» : Facts := { date := 20071231, kind := .listing }
@@ -260,7 +260,7 @@ theorem «2015두45700-1_literal_fails» : literal «2015두45700-1» ≠ unlawf
 theorem «2014두14976-1_literal» : literal «2014두14976-1» = lawful := by decide
 theorem «2014두14976-2_literal» : literal «2014두14976-2» = lawful := by decide
 theorem «2015두3096-1_literal» : literal «2015두3096-1» = lawful := by decide
-theorem «2012두27787-1_literal» : literal «2012두27787-1» = unlawful := by decide
+theorem «2012두27787-1_literal_fails» : literal «2012두27787-1» ≠ unlawful := by decide
 theorem «2015두40941-1_literal_fails» : literal «2015두40941-1» ≠ unlawful := by decide
 theorem «2015두41821-1_literal_fails» : literal «2015두41821-1» ≠ unlawful := by decide
 theorem «2016두59546-1_literal_fails» : literal «2016두59546-1» ≠ unlawful := by decide
