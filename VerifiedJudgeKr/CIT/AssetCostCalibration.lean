@@ -12,13 +12,13 @@ namespace VJK.CIT.AssetCost.Calibration
 open Verdict
 
 /-- 98두16774-1 (선고 20000211). 과세관청이 원용한 감정가액(㎡당 333,000원)은 철거할 시설물을 고려하지 않아 시가로 볼 수 없고 일부 수정으로 시가를 산정할 수도 없으므로 시가 산정이 어려운 경우로서 보충적 평가방법(개별공시지가)에 의해야 한다고 보았다. 다만 증여 후 고시된 1995년도 개별공시지가(㎡당 400,000원)가 감정가액을 웃도므로 세액이 정당한 세액을 초과하지 않을 개 -/
-def «98두16774-1» : Facts := { date := some 19950529, method := some .other, basis := some .fmvAcquired, role := some .income, acqDate := some 19950529, fmvShown := some false, taxValue := some 333000, properValue := some 400000 }
+def «98두16774-1» : Facts := { date := some 19950529, method := some .other, basis := some .fmvAcquired, role := some .income, acqDate := some 19950529, valuedAt := some 19950615, fmvShown := some false, taxValue := some 333000, properValue := some 400000 }
 
 /-- 2005두1022-1 (선고 20051110). 합병으로 주주가 취득한 주식의 취득가액은 의제배당소득에 법인세가 과세되었는지와 무관하게 종전 장부가액에 의제배당소득금액을 가산한 가액이라고 보았다. 가산하지 않으면 비과세 효과가 없어지기 때문이다. 같은 취지로 경정거부처분을 위법하다고 본 원심을 지지하여 피고 상고를 기각하였다. -/
 def «2005두1022-1» : Facts := { method := some .mergerShare, item := some .deemedDividend, role := some .deduction, taxIncluded := some false }
 
 /-- 2004두8194-1 (선고 20060609). 집합건물을 하나의 거래단위로 일괄취득한 뒤 여러 차례 분할 양도한 경우, 층별 시가 차이를 무시하고 면적비율 또는 기준시가로 일률 안분한 과세관청의 취득가액 산정은 불합리하고, 총취득가액을 취득시기에 가까운 시점의 층별 감정가액에 비례하여 안분해야 한다는 원심을 지지하였다. -/
-def «2004두8194-1» : Facts := { method := some .purchase, allocation := some .uniform, role := some .deduction, landBuilding := some false }
+def «2004두8194-1» : Facts := { allocation := some .uniform, role := some .deduction, landBuilding := some false }
 
 /-- 2006두2558-1 (선고 20080911). 환율조정계정은 대차대조표상의 가공자산에 불과하여 영업양도의 대상 자산이 아니고, 원고가 계상한 영업권은 환율조정계정의 명목만 바꾼 것으로 초과수익력에 대한 평가도 없고 초과수익력도 인정되지 않는다고 보았다. 이를 자산(영업권)의 취득으로 인정하지 않은 처분을 적법하다고 본 원심을 지지하였다. -/
 def «2006두2558-1» : Facts := { date := some 19981227, method := some .purchase, item := some .cost, role := some .deduction, taxIncluded := some false, assetExists := some false }
@@ -54,13 +54,13 @@ def «2008두21614-1» : Facts := { date := some 20000726, method := some .other
 def «2008두5650-1» : Facts := { date := some 20000726, method := some .other, basis := some .fmvAcquired, role := some .income, acqDate := some 20000726, valuedAt := some 20000725, fmvShown := some false }
 
 /-- 2011두29250-1 (선고 20130614). 교환으로 취득한 자산의 취득가액인 시가는 법인세법 제52조의 시가를 뜻하고, 불분명하면 상속세 및 증여세법의 보충적 평가방법에 의하며, 시가의 증명책임은 과세관청에 있다고 보았다. 주식의 취득 당시 시가가 양도한 사업부의 장부가액과 같다고 단정할 수 없고 피고가 시가를 증명하지 못하였으므로 처분손실 부인 부분이 전부 위법하다는 원심을 지지하였다. 보충적 평 -/
-def «2011두29250-1» : Facts := { date := some 19991123, method := some .other, basis := some .bookGiven, role := some .income, acqDate := some 19991123, fmvShown := some false }
+def «2011두29250-1» : Facts := { date := some 20001228, method := some .other, basis := some .bookGiven, role := some .income, fmvShown := some false }
 
 /-- 2011두20369-1 (선고 20131226). 교환으로 취득한 자산의 취득가액은 취득 당시의 시가이므로, 합병법인이 포괄적 주식교환으로 취득한 포합주식의 취득가액은 취득한 포합주식 그 자체의 취득 당시 시가로 산정해야 한다고 보았다. 대가로 교부한 합병법인 주식의 시가로 산정해야 한다는 피고 주장을 배척한 원심을 지지하였다. -/
 def «2011두20369-1» : Facts := { date := some 20090203, method := some .other, basis := some .fmvGiven, role := some .income, fmvShown := some false }
 
 /-- 2011두1719-1 (선고 20140327). 매입·제조 외의 방법으로 취득한 자산도 취득에 소요된 부대비용은 취득가액에 포함되고, 합병 취득 주식의 취득가액 규정(종전 장부가액에 의제배당 등 가산)은 이중과세 방지 취지일 뿐 예외가 아니라고 보았다. 당초 합병비율대로 합병이 이루어지도록 지급한 농어촌특별세 분담금은 주식 취득을 위한 비용으로 취득가액에 포함되어 주식 양도 사업연도의 손금이 되므로 경정 -/
-def «2011두1719-1» : Facts := { date := some 19990914, method := some .mergerShare, item := some .incidental, role := some .deduction, acqDate := some 19990914, taxIncluded := some false, forAcquisition := some true }
+def «2011두1719-1» : Facts := { date := some 19990914, method := some .mergerShare, item := some .incidental, role := some .deduction, acqDate := some 19990914, taxIncluded := some false, assetExists := some true, forAcquisition := some true }
 
 theorem «98두16774-1_ok» : calibrated «98두16774-1» = lawful := by decide
 theorem «2005두1022-1_ok» : calibrated «2005두1022-1» = unlawful := by decide
