@@ -15,7 +15,7 @@ open Verdict
 def «98두13102-1» : Facts := { date := 19901231, kind := some .share, ownName := some false, beneficial := some true, excludedShare := some false }
 
 /-- 98두6029-1 (선고 20000208). 취득 후 행정작용(여신관리 규제에 따른 주거래은행의 승인 거부)으로 현실적으로 사용이 금지·제한된 경우도 시행규칙 제18조 제4항 제1호의 '법령의 규정에 의하여 사용이 금지 또는 제한된 부동산'에 해당한다고 보아 비업무용 부동산이 아니라고 한 원심을 지지하였다(피고 상고기각). -/
-def «98두6029-1» : Facts := { date := 19901231, kind := some .realty, ground := some .unused, restriction := some .administrative, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some true, acquireDate := some 19891205, disposedDate := some 19901227, restrictStart := some 19900508 }
+def «98두6029-1» : Facts := { date := 19901231, kind := some .realty, ground := some .unused, graceClass := some .specialSite, restriction := some .administrative, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some true, acquireDate := some 19891205, disposedDate := some 19901227, restrictStart := some 19900508 }
 
 /-- 97누10154-1 (선고 20000425). 임대용 부동산으로서 수입금액 비율에 미달하더라도, 공업단지 임대 동의에 따라 임대료가 제한된 것은 주무부장관 승인 등에 의한 임대료 제한에 해당하여 비업무용 부동산에서 제외된다고 본 원심을 지지하였다(피고 상고기각). -/
 def «97누10154-1» : Facts := { date := 19981231, kind := some .realty, ground := some .listedType, typeException := some false, listedExclusion := some true }
@@ -30,7 +30,7 @@ def «97누18462-1» : Facts := { date := 19981231, kind := some .loan, transact
 def «98두7916-1» : Facts := { date := 19901231, kind := some .realty, ground := some .listedType, directlyUsed := some true, typeException := some false }
 
 /-- 99두8107-1 (선고 20010116). 법인이 유효하게 소유권을 취득하지 못한 부동산은 등기가 되어 있더라도 법인이 취득·보유하는 비업무용 부동산이라 할 수 없어 손금불산입 규정을 적용할 수 없다고 본 원심을 지지하였다. -/
-def «99두8107-1» : Facts := { date := 19981231, kind := some .realty, ground := some .unused, acquisitionValid := some false, directlyUsed := some false }
+def «99두8107-1» : Facts := { date := 19931231, kind := some .realty, acquisitionValid := some false }
 
 /-- 99두11738-1 (선고 20010413). 보험사업자가 총자산의 일정 비율 안에서 부동산을 보유하는 것은 보험업법이 정한 재산운용으로서 업무에 직접 사용하는 것이므로 제3항 제1호의 비업무용 부동산이 아니라고 본 원심 판단은 정당하다고 하였다. -/
 def «99두11738-1» : Facts := { date := 19901231, kind := some .realty, ground := some .unused, directlyUsed := some true }
@@ -72,10 +72,10 @@ def «2002두11479-1» : Facts := { date := 19981231, kind := some .loan, transa
 def «2002두11479-2» : Facts := { date := 19981231, kind := some .realty, ground := some .unused, directlyUsed := some false, justified := some false }
 
 /-- 2003두7651-1 (선고 20060512). 특수관계자로부터 공사대금을 정당한 사유 없이 회수하지 않고 지연한 것은 실질적으로 그 금액을 대여한 것과 같으므로 회수하여야 할 날에 업무무관 가지급금을 지출한 것으로 본 원심을 지지하였다. 경정청구 부분은 각하하였다. -/
-def «2003두7651-1» : Facts := { date := 19981231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, delayJustified := some false }
+def «2003두7651-1» : Facts := { date := 19981231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, businessRelated := some false, delayJustified := some false }
 
 /-- 2004두8170-1 (선고 20060908). 법인이 사채업자로부터 차용한 돈으로 신주 인수 주주들의 인수대금을 대신 납입한 것은 주주들에 대한 가지급금이라고 보아 인정이자 익금산입과 지급이자 손금불산입이 적법하다고 한 원심을 지지하였다. -/
-def «2004두8170-1» : Facts := { date := 19921231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false }
+def «2004두8170-1» : Facts := { date := 19921231, kind := some .loan, transaction := some .quasiLoan, relatedParty := some true, businessRelated := some false }
 
 /-- 2005두1558-1 (선고 20061026). 대금을 받지 않고 소유권을 넘겨준 뒤 약정기일을 넘겨 지연이자 없이 대금을 받은 것은 정당한 사유 없는 회수 지연으로 볼 여지가 있는데 원심이 이를 심리하지 않고 가지급금이 아니라고 단정하였다고 하여 파기환송하였다(방향은 적법). -/
 def «2005두1558-1» : Facts := { date := 19981231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, interestCharged := some false }
@@ -99,7 +99,7 @@ def «2006두19037-1» : Facts := { date := 19981231, kind := some .loan, transa
 def «2006두11224-1» : Facts := { date := 19991231, kind := some .loan, transaction := some .collateral, relatedParty := some true }
 
 /-- 2007두5646-1 (선고 20100114). 상대방이 처분 가능한 현금을 보유하였는데도 4년간 매출액의 대부분을 정당한 사유 없이 회수하지 않았으므로 약정기한이 지난 미회수 매매대금은 업무무관 가지급금이라고 보아 지급이자 손금불산입과 인정이자 익금산입이 적법하다고 한 원심을 지지하였다. -/
-def «2007두5646-1» : Facts := { date := 19981231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, delayJustified := some false }
+def «2007두5646-1» : Facts := { date := 19981231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, interestCharged := some false, delayJustified := some false }
 
 /-- 2007두18017-1 (선고 20100325). 업무와 관련하여 독립 사업자인 배달센터에 무상으로 사용하게 한 부분도 임대한 경우로서 법인이 직접 사용하지 않는 부동산에 포함된다고 보아 지급이자 손금불산입이 적법하다고 하였다. -/
 def «2007두18017-1» : Facts := { date := 19981231, kind := some .leverageRealty, freeUse := some true }
@@ -117,10 +117,10 @@ def «2007두23309-2» : Facts := { date := 20001231, kind := some .loan, transa
 def «2010두19294-1» : Facts := { date := 20011231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some true }
 
 /-- 2012두27091-1 (선고 20130509). 주식소각(감자)을 위한 자기주식 취득으로 볼 여지가 있고 소각이 늦어졌다는 사정만으로 소각 목적이 없었다고 단정할 수 없는데 원심이 이를 심리하지 않고 취득이 무효여서 대금이 가지급금이라고 본 것은 잘못이라고 하여 파기환송하였다. -/
-def «2012두27091-1» : Facts := { date := 20101231, kind := some .loan, transaction := some .payment, relatedParty := some true }
+def «2012두27091-1» : Facts := { date := 20051231, kind := some .loan, transaction := some .payment, relatedParty := some true }
 
 /-- 2011두16971-1 (선고 20130711). 실제 도급계약 체결을 인정하기 어렵고 업무관련성이나 상환기간·이자율 약정을 인정할 자료가 없으므로 업무무관 가지급금이라고 본 원심을 지지하였다. -/
-def «2011두16971-1» : Facts := { date := 20021231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false }
+def «2011두16971-1» : Facts := { date := 20021231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some false }
 
 /-- 2011두16971-2 (선고 20130711). 정관상 유동화증권 상환을 마친 뒤 배당금을 지급하도록 되어 있어 이행기를 장래의 일정한 사유 발생 시로 정한 데 정당한 사유가 있으므로 가지급금도 부당행위도 아니라고 본 원심을 지지하였다(피고 상고기각). -/
 def «2011두16971-2» : Facts := { date := 20021231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, delayJustified := some true }
@@ -199,7 +199,7 @@ theorem «2002두4068-1_literal» : literal «2002두4068-1» = lawful := by dec
 theorem «2002두11479-1_literal_fails» : literal «2002두11479-1» ≠ lawful := by decide
 theorem «2002두11479-2_literal» : literal «2002두11479-2» = lawful := by decide
 theorem «2003두7651-1_literal_fails» : literal «2003두7651-1» ≠ lawful := by decide
-theorem «2004두8170-1_literal» : literal «2004두8170-1» = lawful := by decide
+theorem «2004두8170-1_literal_fails» : literal «2004두8170-1» ≠ lawful := by decide
 theorem «2005두1558-1_literal_fails» : literal «2005두1558-1» ≠ undetermined := by decide
 theorem «2005두9415-1_literal» : literal «2005두9415-1» = lawful := by decide
 theorem «2006두1647-1_literal» : literal «2006두1647-1» = lawful := by decide
