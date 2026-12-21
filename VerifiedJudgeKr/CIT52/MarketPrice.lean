@@ -350,11 +350,12 @@ def loanDate (cal : Bool) (f : Facts) : Option Date :=
   | _ => f.actDate
 
 def finding (cal : Bool) (f : Facts) : Option PriceFinding :=
-  match f.kind.direction with
-  | none => some .notNeeded
-  | some d =>
+  match f.basis, f.kind.direction with
+  | .asserted, _ => some (if cal then .notProven else .deviates none)
+  | _, none => some .notNeeded
+  | b, some d =>
     agree ((envs f.citation f.fyStart f.actDate (loanDate cal f)).map fun e =>
-      match f.basis with
+      match b with
       | .goods ev => goodsFinding cal e d f.price f.qty ev
       | .loan l => loanFinding cal e d l
       | .asserted => some (if cal then .notProven else .deviates none))
