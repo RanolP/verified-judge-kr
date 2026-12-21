@@ -60,7 +60,7 @@ def «84누216-3» : Facts := { date := some 19800630, tax := some .corporate, b
 def «86누364-1» : Facts := { date := some 19831231, tax := some .income, byEstimate := some true, reasonable := some false }
 
 /-- 86누721-1 (선고 19870310). 원고는 일기장의무자로서 총계정원장, 금전출납부, 보조장, 진료기록부, 세금계산서, 전표 등을 비치·기장했고 그 일부가 미비 또는 허위라고 볼 증거가 없으며, 피고가 제시 서류의 부당성을 지적하고 새 자료를 요구하는 등 실지조사 노력을 한 흔적도 없었다. 또 비교 대상으로 든 인근 두 의원의 수입금액과 권형을 이룬다고 볼 자료가 없어 동업자권형 방식도 합리성 -/
-def «86누721-1» : Facts := { date := some 19821231, tax := some .income, byEstimate := some true, booksMissing := some false, supplementTried := some false, reasonable := some false, method := some .peer }
+def «86누721-1» : Facts := { date := some 19821231, tax := some .income, byEstimate := some true, booksMissing := some false, supplementTried := some false, reasonable := some false, method := some .revenueStatutory }
 
 /-- 86누663-2 (선고 19870623). 원심은 원고 법인이 제출한 장부와 증빙서류로 실지조사에 의한 세액 산출이 가능한 이상 소득표준율로 추계과세한 처분은 위법하다고 보고 실지조사방법으로 각 사업연도 세액을 산출했다. 대법원은 이를 정당하다고 하고, 실지조사에 의한 결과가 추계과세보다 납세자에게 불리하다고 하여 결론이 달라지지 않는다고 하며 원고의 상고를 기각했다. -/
 def «86누663-2» : Facts := { date := some 19811231, tax := some .corporate, byEstimate := some true, booksMissing := some false, otherEvidence := some true, method := some .standardRate }
@@ -75,7 +75,7 @@ def «87누537-1» : Facts := { date := some 19831231, tax := some .income, byEs
 def «90누4655-1» : Facts := { tax := some .income, byEstimate := some true, booksMissing := some true, otherEvidence := some true }
 
 /-- 92누1353-2 (선고 19920914). 피고는 1986.12.~1987.3.은 금전출납부 등으로 실지조사하고 1987.4.~6.은 같은 명동에 있고 면적·종업원수·탁자수가 같은 다른 다방의 매출신고액을 원고 수입으로 추계했으며, 원심은 장부·증빙이 없는 기간은 추계할 수밖에 없고 그 추계가 불합리하지 않다고 했다. 대법원은 비교 사업장이 상당한 거리를 두고 떨어져 있고 중심대로변과 골목이라는 차 -/
-def «92누1353-2» : Facts := { date := some 19871231, tax := some .income, byEstimate := some true, booksMissing := some true, mixed := some true, reasonable := some false, method := some .peer }
+def «92누1353-2» : Facts := { date := some 19871231, tax := some .income, byEstimate := some true, booksMissing := some true, mixed := some true, reasonable := some false, method := some .revenueStatutory }
 
 /-- 95누2777-1 (선고 19951208). 원심은 장부와 증빙서류가 제3자에 의해 버려져 멸실되었고 원고에게 귀책사유가 없으므로 추계사유에 해당하지 않는다고 했다. 대법원은 그런 경위로 멸실되었더라도 실지조사결정 등을 할 수 없는 이상 추계사유에 해당하고, 멸실 원인이 불가항력인지에 따라 추계 방법(소득표준율 또는 동업자권형)만 달라질 뿐이라고 하여 원심을 파기환송했다. 파기환송이므로 처분의 최종  -/
 def «95누2777-1» : Facts := { tax := some .income, byEstimate := some true, booksMissing := some true }

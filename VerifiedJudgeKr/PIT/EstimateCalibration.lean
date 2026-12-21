@@ -21,7 +21,7 @@ def «99두11493-1» : Facts := { tax := some .income, byEstimate := some true, 
 def «98두1581-1» : Facts := { date := some 19931231, tax := some .income, byEstimate := some false, otherEvidence := some true }
 
 /-- 99두1861-1 (선고 20020329). 원고는 1989~1991년 귀속분을 조정계산서를 붙여 신고해 서면조사결정을 받았으나 실지조사에서 수입금액 누락이 확인되었고, 과세표준 결정에 필요한 장부와 증빙서류를 제출하지 않아 피고가 추계조사결정으로 경정하였다. 수입금액 탈루가 명백한 경우로서 서면조사결정의 예외사유에 해당한다는 원심을 지지하였다. 총수입금액에 소득표준율을 곱한 과세표준에 세율을 적용한 -/
-def «99두1861-1» : Facts := { date := some 19891231, tax := some .income, byEstimate := some true, booksMissing := some true, writtenReview := some true, obviousError := some true, method := some .standardRate }
+def «99두1861-1» : Facts := { date := some 19891231, tax := some .income, byEstimate := some true, booksMissing := some true, writtenReview := some true, obviousError := some true, reasonable := some true, method := some .standardRate }
 
 /-- 2001두4399-1 (선고 20030311). 1995년 귀속 약정보수금이 서면조사결정된 과세표준에서 누락되어 피고가 이를 가산해 경정하였다. 수입금액이 처음부터 탈루되었음이 명백한 경우 서면조사결정 뒤에도 경정할 수 있고, 신고누락 소득을 밝혀 가산한 처분은 실지조사에 의한 것이어서 적법하다고 본 원심을 지지하였다. 원고가 주장하는 추가 필요경비는 증명되지 않았고, 그 필요경비를 공제하기 위해 소득을 -/
 def «2001두4399-1» : Facts := { date := some 19951231, tax := some .income, byEstimate := some false, writtenReview := some true, obviousError := some true, expenseOnly := some true }
@@ -51,7 +51,7 @@ def «2004두8293-2» : Facts := { date := some 19981231, tax := some .income, b
 def «2005두14561-1» : Facts := { date := some 19991231, tax := some .corporate, byEstimate := some true, mixed := some true, method := some .revenueOwnRatio }
 
 /-- 2006두16137-3 (선고 20071026). 추계조사는 장부·증빙이 없거나 중요 부분이 미비·허위여서 신뢰성이 없고 달리 소득 실액을 밝힐 방법이 없는 때에만 예외적으로 허용되므로, 장부를 비치·기장하지 않았더라도 다른 증빙으로 과세표준을 계산할 수 있으면 실지조사에 의해야 하고, 납세자가 추계를 원한다는 사유만으로 추계 요건이 갖추어지지 않는다. 이 사건 어음할인 소득에 직접적인 장부나 증빙서류는  -/
-def «2006두16137-3» : Facts := { tax := some .income, byEstimate := some false, booksMissing := some true, otherEvidence := some true }
+def «2006두16137-3» : Facts := { tax := some .income, byEstimate := some false, booksMissing := some true, otherEvidence := some true, expenseOnly := some true }
 
 /-- 2006두9535-2 (선고 20080131). 2002년 수령한 보상금을 실지조사로 총수입금액에 가산한 것은 적법하고 누락수입에 대응하는 필요경비가 있다고 인정하기 어렵다고 하여, 추계조사방법에 의해야 한다는 원고 주장을 배척한 원심을 지지하였다. 다른 사업장의 소득이 추계로 결정되었더라도 사업장별로 반드시 같은 방법으로 결정해야 하는 것은 아니라고 하였다. -/
 def «2006두9535-2» : Facts := { date := some 20021231, tax := some .income, byEstimate := some false, expenseOnly := some true }
