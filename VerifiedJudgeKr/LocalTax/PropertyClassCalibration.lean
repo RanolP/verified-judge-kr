@@ -18,7 +18,7 @@ def «2000두5746-1» : Facts := { date := 19980601, land := some .forest, fores
 def «99두5511-2» : Facts := { date := 19960601, land := some .building, completed := some false, construction := some false }
 
 /-- 2001두5101-4 (선고 20011214). 분리과세대상 토지를 정한 시행령 제194조의15 제4항 각 호는 한정적 규정이어서 개인 소유 위토인 농지는 그에 해당하지 않고, 종중 농지만 분리과세하는 것이 평등원칙에 반하지도 않는다. 제1항 제2호 가목 본문 요건을 갖추어도 시지역 도시계획구역 안 농지는 개발제한구역·녹지지역 안에 있어야만 분리과세대상이라고 하여, 분리과세대상이 아니라고 본 원심을 지지 -/
-def «2001두5101-4» : Facts := { date := 19990601, land := some .farmland, urban := some true, greenZone := some false, owner := some .individual }
+def «2001두5101-4» : Facts := { date := 19990601, land := some .farmland, urban := some true, owner := some .individual }
 
 /-- 2000두9847-1 (선고 20020208). 분리과세대상이 되는 전·답·과수원은 공부상 지목과 관계없이 사실상 현황이 경작에 이용되는 토지여야 하고, 정당한 사유가 있어 경작하지 못하였더라도 달리 볼 것이 아니다. 지목은 전이지만 과세기준일 현재 실제 경작에 사용하지 않는 토지를 종합합산과세대상으로 삼은 처분이 적법하다고 한 원심을 지지하였다. -/
 def «2000두9847-1» : Facts := { date := 19980601, assessed := .general, land := some .farmland, farmed := some false }
@@ -27,7 +27,7 @@ def «2000두9847-1» : Facts := { date := 19980601, assessed := .general, land 
 def «2000두9854-1» : Facts := { date := 19980715, land := some .building, completed := some false, construction := some true, haltJustified := some false, haltMonths := some 6 }
 
 /-- 2007두14237-1 (선고 20080229). 주거용 건축물의 부속토지를 종합합산과세대상으로 한 취지는 주거용 건축물의 과다보유 억제에 있고 공급을 규제하려는 것이 아니다. 주택건설촉진법상 사업계획승인 대상에서 제외되어 건축허가를 받은 주상복합건물의 주거부분은 건축 중일 때에는 종합합산과세대상인 주거용 건축물에 해당하지 않는다고 본 원심을 지지하여 피고 상고를 기각하였다. -/
-def «2007두14237-1» : Facts := { date := 20011230, land := some .building, completed := some false, construction := some true, residential := some true }
+def «2007두14237-1» : Facts := { date := 20011230, land := some .building, completed := some false, construction := some true, permitted := some true, residential := some true }
 
 /-- 2006두2626-2 (선고 20080626). 전기사업자인 원고가 특례법 제5조 제1항 단서에 따라 주무장관의 승인을 얻지 않고 취득한 변전소 부지를 승인을 얻어 취득한 토지와 달리 취급할 이유가 없으므로 시행령 제194조의15 제4항 제5호의 분리과세대상토지에 해당한다고 본 원심을 지지하여 피고들 상고를 기각하였다. -/
 def «2006두2626-2» : Facts := { date := 20031229, land := some .power, approval := some .exempt, siteUse := some .facility }
@@ -45,7 +45,7 @@ def «2009두5008-2» : Facts := { date := 20061229, land := some .power, siteUs
 def «2009두5008-3» : Facts := { date := 20061229, land := some .power, siteUse := some .related }
 
 /-- 2009두9390-1 (선고 20110908). 과세기준일(2006. 6. 1.) 현재 공업지역 내 토지 위 건물에서 자동차종합수리업만 영위되었고 자동차 개조·재생업(제조업)은 2008년에야 추가되었다. 제조·가공을 수반하지 않고 자동차정비 등 수선 목적으로만 쓰는 건축물의 부속토지는 공장용 건축물의 부속토지(분리과세)가 아니라 별도합산과세대상이라고 하여 처분이 적법하다고 본 원심을 지지하였다. -/
-def «2009두9390-1» : Facts := { date := 20060601, assessed := .special, land := some .factory, completed := some true, manufacturing := some false, sepZone := some true }
+def «2009두9390-1» : Facts := { date := 20060601, assessed := .special, land := some .factory, completed := some true, manufacturing := some false, sepZone := some true, zone := some .industrial }
 
 /-- 2011두19963-1 (선고 20130726). 분리과세대상을 정한 시행령 제132조 제5항 각 호는 한정적 규정이고, 제24호는 도시개발법의 규율을 받는 도시개발사업에 제공하는 토지로 제한된다. 원고가 종전 도시계획법에 따라 사업시행자 지정과 실시계획변경인가를 받아 시가지조성사업에 제공하는 주택건설용 토지는 이에 해당하지 않는다고 본 원심을 지지하였다. -/
 def «2011두19963-1» : Facts := { date := 20090729, land := some .listedSeparate, itemSubject := some false, itemUse := some true }
@@ -55,7 +55,7 @@ def «2013두10687-1» : Facts := { date := 20090601, assessed := .general, land
 
 theorem «2000두5746-1_ok» : calibrated «2000두5746-1» = lawful := by decide
 theorem «99두5511-2_ok» : calibrated «99두5511-2» = lawful := by decide
-theorem «2001두5101-4_ok» : calibrated «2001두5101-4» = lawful := by decide
+theorem «2001두5101-4_fail» : calibrated «2001두5101-4» ≠ lawful := by decide
 theorem «2000두9847-1_ok» : calibrated «2000두9847-1» = lawful := by decide
 theorem «2000두9854-1_ok» : calibrated «2000두9854-1» = lawful := by decide
 theorem «2007두14237-1_ok» : calibrated «2007두14237-1» = unlawful := by decide
@@ -72,7 +72,7 @@ theorem «2013두10687-1_ok» : calibrated «2013두10687-1» = lawful := by dec
 
 theorem «2000두5746-1_literal» : literal «2000두5746-1» = lawful := by decide
 theorem «99두5511-2_literal» : literal «99두5511-2» = lawful := by decide
-theorem «2001두5101-4_literal» : literal «2001두5101-4» = lawful := by decide
+theorem «2001두5101-4_literal_fails» : literal «2001두5101-4» ≠ lawful := by decide
 theorem «2000두9847-1_literal_fails» : literal «2000두9847-1» ≠ lawful := by decide
 theorem «2000두9854-1_literal» : literal «2000두9854-1» = lawful := by decide
 theorem «2007두14237-1_literal_fails» : literal «2007두14237-1» ≠ unlawful := by decide
