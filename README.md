@@ -17,6 +17,7 @@
 | 영역 | 조문 | 보정용 calibrated (literal) | 검증용 calibrated (literal) | hold-out | 설명 |
 |---|---|---|---|---|---|
 | 부당행위계산 부인 | 법인세법 §52, 시행령 §88 | 90/90 (53) | 26/27 (12) | 41/44 | [docs/cit52](docs/cit52/README.md) |
+| 위 영역에 특수관계인·시가 연결 | 시행령 §87·§89, 구 §46① | 39/45 (27) | 18/21 (7) | 26/31 (literal 18, 개봉 이력 있음) | [docs/cit52](docs/cit52/README.md#시행령-제87조특수관계인제89조시가) |
 | 1세대1주택 비과세 | 소득세법 §89, 시행령 §154 | 25/25 | 1/3 | 26/36 | [docs/pit_onehouse](docs/pit_onehouse/README.md) |
 | 부과제척기간 | 국세기본법 §26의2 | 36/40 (28) | 39/44 (39) | | [docs/nts26](docs/nts26/README.md) |
 | 경정청구 | 국세기본법 §45의2 | 29/29 (25) | 22/25 (18) | | [docs/nts45](docs/nts45/README.md) |
