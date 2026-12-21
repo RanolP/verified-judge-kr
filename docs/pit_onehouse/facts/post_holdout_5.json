@@ -1,0 +1,114 @@
+[
+ {
+  "file": "하급심/서울행정법원_2009-06-25_2008구단17182.md",
+  "case": "2008구단17182",
+  "date": "2009-06-25",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "30세 이상 미혼 자매가 같은 아파트에 함께 거주한 경우 각각 독립된 세대인지(동생 소유 주택을 원고 세대의 주택으로 볼 것인지)",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": 20618
+    },
+    "transfer": "2006-05-17",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1999-11-29",
+    "others": [],
+    "holding_months": 77,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "원고(1968년생)와 함께 거주한 동생(1972년생, 2000-06부터 다른 아파트 보유)은 시행령 154조 2항 1호에 따라, 또 생계를 달리하므로 각각 독립 세대라고 보아 1세대 2주택 전제의 과세처분을 취소. 동생 주택은 별도 세대 소유로 보아 others에 넣지 않음. 보유기간은 1999-11-29~2006-05-17로 계산(77개월). 서울 서초구 소재라 residence_area true로 적었으나 판결은 거주기간을 다투거나 명시하지 않음(양도 당시 거주 사실만 나옴).",
+    "quote": "원고와 동생 소외인이 비록 동일한 이 사건 아파트에서 거주하였다고 하더라도 생계를 달리하는 것으로 각각 독립된 세대를 구성하는 것으로 보아야 할 것이다."
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울행정법원_2009-11-19_2009구합23983.md",
+  "case": "2009구합23983",
+  "date": "2009-11-19",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "부동산실명법 과징금 부과처분 취소 사건. 사실혼 배우자에 대한 명의신탁에 부부간 특례(8조 2호)가 적용되는지, 조세포탈 목적 부존재에 따른 과징금 감경 여부. 1세대1주택 비과세는 조세포탈 목적 인정의 근거로만 언급되고 비과세 요건 자체는 판단하지 않음. 청구 기각."
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울행정법원_2024-02-14_2023구단55644.md",
+  "case": "2023구단55644",
+  "date": "2024-02-14",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "조정대상지역 내 종전주택·신규주택의 일시적 2주택 특례(시행령 155조 1항 2호)에서 신규주택 이사·전입요건 미충족 시 비과세 배제 여부(시행령 조항의 위임범위·명확성, 임차인의 계약갱신요구권 행사에 따른 전입기한 연장 주장 포함)",
+    "citation": {
+     "law_before_no": 17477,
+     "decree_before_no": 31442
+    },
+    "transfer": "2020-07-30",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "2017-01-18",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2020-06-23",
+      "held": true
+     }
+    ],
+    "holding_months": 42,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "2020-06-23",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": true,
+     "new_contract": null,
+     "moved_in": false
+    },
+    "expect": "taxable",
+    "note": "원고 2인(각 1/2 지분)이 종전주택 취득(2017-01-18) 후 신규주택 취득(2020-06-23), 종전주택 양도(2020-07-30). 신규주택에 전 소유자와 임차인 간 임대차(2019-07-30~2021-07-29)가 있어 전입기한은 2021-07-29까지 연장되나, 원고들이 그때까지 이사·전입하지 못함(임차인이 원고들에게 계약갱신요구권 행사, 이는 연장 사유 아님). 시행령 조항은 유효하고 특례 배제는 적법. 보유기간은 두 날짜로 계산(42개월). 판결은 종전주택을 조정대상지역 소재라고만 하고 거주기간 요건 적용 여부·거주기간은 판단하지 않아 residence_area는 기본값 false, residence_months는 null('거주하던 중'이라고만 나옴). 시행령은 '2020. 2. 11. 대통령령 제30395호로 개정되어 2021. 2. 17. 대통령령 제31442호로 개정되기 전의 것'. 신규주택이 양도일 현재 임차인 거주 중이었으나 주택으로 사용 중이므로 used_as_dwelling true.",
+    "quote": "실제거주예정임을 이유로 임차인의 계약갱신요구를 거절할 수 있는 지위에 있었던 신규주택의 신 소유자인 원고들에게는 위 특례규정이 적용될 수 없음이 당연하고"
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "과소신고가산세·납부지연가산세의 적법 여부. 과소신고가산세는 정당한 사유 없어 적법, 납부지연가산세 중 2020-10-06~2021-07-29(전입기한 도래 전) 기간분은 위법하여 일부 취소."
+   }
+  ]
+ },
+ {
+  "file": "하급심/수원지방법원_2007-11-28_2007구합3771.md",
+  "case": "2007구합3771",
+  "date": "2007-11-28",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "구 조세특례제한법 99조 신축주택 취득자 양도소득세 감면에서 제외되는 고급주택 해당 여부. 주상복합건축물(커튼월 공법)의 발코니 면적을 전용면적(165㎡ 기준)에 포함할 수 없고, 포함하여 과세하는 것은 국세행정 관행(국세기본법 18조 3항)에 반하여 위법. 감면 쟁점이며 1세대1주택 비과세 요건 판단은 아님. 처분 취소."
+   }
+  ]
+ }
+]

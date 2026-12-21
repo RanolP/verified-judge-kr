@@ -1,0 +1,9 @@
+2004두9456-1	# 기대 exempt, 결과 taxable
+2004두14960-1	# 기대 taxable, 결과 exempt
+2004두10869-1	# 기대 exempt, 결과 taxable
+2006두16397-1	# 기대 exempt, 결과 taxable
+2006두16397-2	# 기대 exempt, 결과 taxable
+2007두10501-1	# 기대 exempt, 결과 taxable
+2007두10501-2	# 기대 exempt, 결과 taxable
+2007두8973-1	# 기대 taxable, 결과 exempt
+2008두11310-1	# 기대 taxable, 결과 exempt

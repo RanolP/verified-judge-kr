@@ -1,0 +1,264 @@
+[
+ {
+  "file": "하급심/서울행정법원_2005-04-22_2004구단5945.md",
+  "case": "2004구단5945",
+  "date": "2005-04-22",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "재건축조합원 입주권 양도: 기존주택이 1세대1주택 요건을 갖추어야 하는 기준시점(최초 사업계획승인일 vs 양도일·변경승인일)",
+    "citation": {
+     "law_before_no": 6781,
+     "decree_before_no": 17555
+    },
+    "transfer": "2002-02-14",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": {
+     "base_met": false
+    },
+    "subject_acquired": "1999-10-09",
+    "others": [],
+    "holding_months": 28,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "other",
+     "name": "1999년 계약 주택 보유기간 1년 단축 특례(구 시행령 제155조 제17항 제1호)",
+     "applies": true
+    },
+    "expect": "taxable",
+    "note": "입주권(입주자로 선정된 지위) 양도. 법원은 기준시점을 최초 사업계획승인일 2000-09-06으로 보고, 1999-09-02 계약으로 보유기간 3년이 1년으로 단축되나 취득일 1999-10-09부터 승인일까지 1년 미만(약 10개월)이라 요건 불비로 과세. holding_months 28은 기존 아파트 취득일(1999-10-09)부터 입주권 양도일(2002-02-14)까지의 만 개월 수이고, 승인일 기준 보유는 만 10개월. 사업계획변경승인일 2001-04-07, 2002-09-06은 기준이 아니라고 판단. 양도일 현재 다른 주택 유무는 판결에 언급 없음.",
+    "quote": "이 사건 아파트는 사업계획승인일 현재 그 보유기간이 1년이 경과되지 아니하여 구 소득세법시행령 제154조 제1항이 정한 1세대 1주택의 요건을 갖추지 못하였다 할 것이므로"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울행정법원_2005-10-04_2004구단5150.md",
+  "case": "2004구단5150",
+  "date": "2005-10-04",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "사업계획승인 후 아직 멸실되지 않은 재건축아파트를 보유한 채 다른 주택을 양도한 경우 재건축아파트를 주택으로 볼 것인지",
+    "citation": {
+     "law_before_no": 6852,
+     "decree_before_no": 18044
+    },
+    "transfer": "2003-06-18",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1998-01-14",
+    "others": [
+     {
+      "kind": "entitlement",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": "2003-02-08",
+      "acquired": "1991-12-24",
+      "held": true
+     }
+    ],
+    "holding_months": 65,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "법원은 사업계획승인(2003-02-08) 후의 재건축아파트는 건물이 멸실되지 않았어도 분양권(부동산을 취득할 수 있는 권리)만 보유한 것으로 보고, 구 시행령 제155조 제16항은 분양권을 양도할 때에만 주택으로 간주하므로 다른 주택 양도 시에는 주택 수에 넣지 않는다고 하여 비과세. 재건축아파트 건물은 양도일 당시 존속하였고 임차인이 2003-09-26까지 거주(철거 2004-05-18)하여 dwelling_structure·used_as_dwelling은 true로 적음. others.acquired는 종전 아파트 취득일(법원은 권리의 취득시기를 사업계획승인 시로 봄). 법 표기: 판결 본문은 '소득세법(2002.12.30. 법률 제6852호로 개정되기 전의 것)'(제94조 관련), 판결요지는 제7006호, 참조조문 [2]는 제89조에 관하여 제7837호로 서로 다름 - 본문 표기를 적음. 판결은 보유기간 3년 요건만 언급하고 거주요건은 언급하지 않아 residence_area false. 판결문 (4)항의 '2003. 2. 8.에 이르러 양도'는 처분 경위의 양도일 2003-06-18과 달라 처분 경위를 따름.",
+    "quote": "비록 이 사건 재건축아파트에 대하여 사업계획승인이 난 이후 건물이 아직 멸실되지 아니한 상태라 하더라도 원고로서는 사업계획승인에 따라 이 사건 재건축아파트가 변환된 분양권만을 소유하고 있는 것으로 봄이 더 타당하다"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울행정법원_2007-06-28_2006구단5703.md",
+  "case": "2006구단5703",
+  "date": "2007-06-28",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "아파트 양도 당시 보유한 농장주택(별장 주장)이 소득세법상 주택에 해당하는지",
+    "citation": {
+     "law_before_no": 7837,
+     "decree_before_no": null
+    },
+    "transfer": "2004-10-29",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1983-06-23",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1976-07-14",
+      "held": true
+     }
+    ],
+    "holding_months": 256,
+    "residence_months": 24,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": true,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "other",
+     "name": "별장(지방세법상 별장은 주택으로 보지 않는다는 예규)",
+     "applies": false
+    },
+    "expect": "taxable",
+    "note": "법원은 농장주택이 구조·기능상 주거용에 적합하고 주거기능이 유지·관리되어 언제든지 주택으로 사용할 수 있는 상태이므로 주택이고, 예규에 따르더라도 별장으로 인정하기 부족하다고 하여 1세대1주택 부정. 양도일은 '2004. 10. 29.경 매도'를 그대로 적음. 거주는 '2년 이상 거주'의 최솟값 24. high_value는 원고가 고가주택인 1세대1주택(양도가액 8억 원)으로 신고한 전제를 따른 것으로 법원이 따로 다투어 판단한 것은 아님. 농장주택 used_as_dwelling은 원고 세대가 상주한 적은 없으나 관리인 가족·회사 직원이 전부 또는 일부를 주거용으로 사용하고 있었다는 인정에 따름. 시행령은 '구' 표기 없음.",
+    "quote": "이 사건 계쟁주택은 그 구조·기능이나 시설 등이 본래 주거용으로서 주거용에 적합한 상태에 있고 주거기능이 그대로 유지·관리되고 있어 언제든지 원고나 제3자가 주택으로 사용할 수 있는 상태에 있었다 할 것이므로 이는 주택으로 봄이 상당하다"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울행정법원_2007-12-05_2007구단8273.md",
+  "case": "2007구단8273",
+  "date": "2007-12-05",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "퇴거 후 전기·수도·가스 시설이 철거되고 관리처분계획인가 전인 재건축 대상 아파트가 주택 또는 조합원입주권에 해당하는지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "2006-03-20",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "2001-08-13",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": false,
+      "used_as_dwelling": false,
+      "approval": null,
+      "acquired": null,
+      "held": true
+     }
+    ],
+    "holding_months": 55,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "법원은 다른 아파트(재건축 대상)가 2005-03-19경 퇴거 후 전기·수도·도시가스 시설이 철거된 채 1년 이상 지속되어 주거용 사용이 불가능하므로 주택이 아니고, 관리처분계획인가 전이라 조합원입주권도 아니라고 보아 1세대1주택 인정(경정거부처분 취소). 재건축 대상 아파트 취득일은 '양도시기 이전부터 소유'라고만 나와 null. '구 법' 표기 없음(관계 법령은 별지로 판결문에 없음). 양도 아파트의 거주기간·거주요건에 관한 판시는 없고, residence_area는 2006년 양도 서울(송파구) 주택이라는 지침 기준에 따라 true로 적음.",
+    "quote": "비록 건물의 외형이 남아 있었다고 하더라도 더 이상 주거 용도로 사용하는 것이 불가능한 상태에 있다고 보여지므로 원고가 이 사건 주택 이외에 다른 주택을 보유하고 있었다고는 볼 수는 없다"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울행정법원_2008-01-17_2007구단8082.md",
+  "case": "2007구단8082",
+  "date": "2008-01-17",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "재건축사업계획 승인 후 취득한 다른 아파트를 재건축아파트 준공일부터 1년 내 양도한 경우 일시적 2주택 특례 적용 여부",
+    "citation": {
+     "law_before_no": 7837,
+     "decree_before_no": 19254
+    },
+    "transfer": "2005-05-02",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "2001-04-23",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2004-08-23",
+      "held": true
+     }
+    ],
+    "holding_months": 48,
+    "residence_months": 36,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "2004-08-23",
+     "rebuild_of_own": true,
+     "one_house_before": true,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": null
+    },
+    "expect": "exempt",
+    "note": "원고는 1998-06-09 취득한 아파트가 1999-09-09 사업계획승인으로 입주자로 선정된 지위로 전환된 뒤 2001-04-23 쟁점아파트를 취득, 재건축아파트는 2004-08-23 준공. 법원은 준공일에 비로소 2주택이 되었고 그로부터 1년 내 양도하였으므로 일시적 2주택(시행령 제155조 제1항)으로 비과세. rebuild_of_own은 신규 주택이 원고가 종전에 가졌던 아파트의 재건축분이라는 사실에 따라 true로 적었으나, 법원은 2주택 중 하나를 헐고 신축한 경우에 관한 대법원 98두13508 법리는 이 사건(쟁점아파트 취득 전에 이미 권리로 변환)에는 적용되지 않는다고 판단. one_house_before는 준공 당시 쟁점아파트 1채만 보유하였다는 판단에 따름. 거주는 '3년 이상 보유·거주'의 최솟값 36, 판결은 요건을 '3년 보유, 2년 거주'로 적음. 원고는 재건축아파트로 이사하지 않았으나 법원은 이사가 요건이 아니라고 봄(시행규칙 제71조 제2항 제4호 관련). 재건축아파트의 실제 주거 사용 여부는 언급 없어 기본값.",
+    "quote": "이 사건 재건축아파트가 2004. 8. 23. 완성됨으로써 비로소 2주택 보유자가 되었다 할 것인데, 2주택 보유자가 된 때로부터 1년 이내인 2005. 5. 2. 이 사건 쟁점아파트를 양도하였으므로 일시적으로 2주택을 보유하게 되었다고 볼 수 있다"
+   }
+  ]
+ },
+ {
+  "file": "하급심/서울행정법원_2008-06-03_2007구단10689.md",
+  "case": "2007구단10689",
+  "date": "2008-06-03",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "지하실 창고 부분(14.16㎡)을 연면적에 포함하여 고급주택(연면적 264㎡ 이상)에 해당하는지",
+    "citation": {
+     "law_before_no": 6781,
+     "decree_before_no": 17751
+    },
+    "transfer": "2002-12-30",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "2002-04-09",
+    "others": [],
+    "holding_months": 8,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": true,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "법원은 창고 부분이 주택의 효용과 편익을 위한 부대시설로서 주거전용 지하실 부분이므로 연면적에 포함되어 268.17㎡로 264㎡ 이상인 고급주택(실지거래가액 10억 3,000만 원)에 해당한다고 보아 비과세 배제, 본세 유지. 취득은 2002-04-09 남편으로부터의 증여이고 holding_months 8은 그 날부터 양도일까지의 만 개월 수이며, 보유·거주기간은 다투어지지 않았고 판결에 판단 없음. 적용 시행령이 제17751호 개정 전의 것이고 거주요건 언급이 없어 residence_area false.",
+    "quote": "그렇다면 이 사건 주택은 그 연면적이 264㎡ 이상이어서 고급주택에 해당하므로, 이를 다투는 원고의 위 주장은 이유 없다"
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "과세전적부심사에서 비과세로 직권시정한 뒤 감사원 시정요구에 따라 다시 과세한 것이 위법한 번복인지(위법하지 않음)"
+   },
+   {
+    "id": "3",
+    "about_exemption": false,
+    "summary": "신고불성실·납부불성실 가산세에 정당한 사유가 있는지(정당한 사유 인정, 가산세 부분 취소)"
+   }
+  ]
+ }
+]

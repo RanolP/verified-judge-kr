@@ -1,0 +1,5 @@
+95누10150-1	# 기대 taxable, 결과 exempt
+97누13856-1	# 기대 undetermined, 결과 exempt
+98두3051-1	# 기대 exempt, 결과 undetermined
+2022누49221-1	# 기대 excessOnly, 결과 taxable
+2007구단8082-1	# 기대 exempt, 결과 taxable

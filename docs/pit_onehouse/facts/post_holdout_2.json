@@ -1,0 +1,404 @@
+[
+ {
+  "file": "대법원/대법원_1997-12-26_97누7479.md",
+  "case": "97누7479",
+  "date": "1997-12-26",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "세대원 일부(배우자·일부 자녀)가 3년 거주 전에 전출한 경우에도 1세대1주택 거주요건(3년)을 갖추는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14083
+    },
+    "transfer": "1992-06-29",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": 36,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "세대원 전원이 3년 이상 거주할 필요는 없고 원고와 자녀 1인이 3년 이상 거주했으면 1세대1주택이라고 보아 파기환송. 방향은 비과세. 거주기간은 1989-06-01(취득할 무렵 입주)~1992-06-29(양도)로 36개월 계산. 취득일은 '취득할 무렵'으로만 나와 null.",
+    "quote": "소외 1 등이 3년 이상 거주하지 않았다고 하더라도 원고와 자녀 1인이 이 사건 주택에서 3년 이상 거주한 것이라면, 이 사건 주택은 양도소득세 비과세 대상인 1세대 1주택에 해당한다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1998-04-14_97누13856.md",
+  "case": "97누13856",
+  "date": "1998-04-14",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "환지된 토지 중 증평면적 부분도 1세대1주택 부수토지로서 비과세 대상인지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1990-12-17",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1978-12-22",
+    "others": [],
+    "holding_months": 143,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "undetermined",
+    "note": "환지 전체(권리면적+증평면적)가 1세대1주택 부수토지의 양도이고 시행령 15조 9항 면적 범위 내에서는 비과세되어야 한다고 보아 파기환송. 면적 한도 초과 여부는 심리되지 않아 증평 부분의 비과세 여부는 확정되지 않음. 보유기간은 종전 토지 취득 1978-12-22~양도 1990-12-17로 143개월 계산.",
+    "quote": "이 사건 토지의 양도는 그 권리면적과 증평면적을 모두 포함하여 1세대 1주택에 부수되는 토지의 양도로서 시행령 제15조 제9항에서 정하는 면적의 범위 내에서는 비과세되어야 하고"
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "비과세 범위를 넘는 부분이 있을 경우 환지(증평면적)의 취득시기는 환지처분 공고일 다음날이 아니라 환지 전 종전 토지의 취득일이라는 양도차익 계산상 취득시기 쟁점"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1998-05-29_97누19465.md",
+  "case": "97누19465",
+  "date": "1998-05-29",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "별거하며 생계를 달리하는 법률상 배우자가 거주자와 1세대를 구성하는지(배우자 소유 아파트가 세대의 다른 주택인지)",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": null,
+    "household": false,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": null,
+      "held": true
+     }
+    ],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "배우자는 동거·생계 여부와 무관하게 배우자라는 사실만으로 1세대를 구성한다고 보아, 배우자를 별도 세대로 본 원심을 파기환송. 원고가 주장한 세대 구성(배우자 제외)이 부정되어 household=false, 배우자 소유 아파트를 others에 넣음. 방향은 과세. 양도일·취득일은 판결문에 없음.",
+    "quote": "세법 규정의 엄격해석의 원칙상 거주자의 배우자는 그 배우자라는 사실만으로 거주자와 1세대를 구성한다고 새길 수밖에 없다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1998-07-10_97누13306.md",
+  "case": "97누13306",
+  "date": "1998-07-10",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "공동상속주택(각 1/3 지분)을 양도하는 경우에도 구 시행령 15조 14항의 소유자 판정 규정이 적용되어, 다른 주택을 가진 원고가 1세대 2주택이 아닌지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1994-12-23",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1984-04-04",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1993-08-10",
+      "held": true
+     }
+    ],
+    "holding_months": 128,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "other",
+     "name": "공동상속주택",
+     "applies": true
+    },
+    "expect": "exempt",
+    "note": "지분이 같은 공동상속인 중 그 주택에 거주한 모친만을 소유자로 보므로 원고가 1세대 2주택임을 전제로 한 과세는 위법(상고기각, 처분 취소 유지). 양도 자산이 공동상속주택 자체이고 others는 원고가 1993-08-10 취득한 다른 주택. transfer는 매도일 1994-12-23. 보유기간은 상속개시 1984-04-04~1994-12-23로 128개월 계산. 원고 세대의 거주기간은 판결문에 없음(모친이 거주).",
+    "quote": "소외 1만이 이 사건 주택에 거주한 이상 소외 1만을 그 소유자로 보아야 할 것이므로, 원고가 1세대 2주택을 보유한 것임을 전제로 한 이 사건 부과처분은 위법하다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1998-07-10_97누20816.md",
+  "case": "97누20816",
+  "date": "1998-07-10",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "고급주택이 일부 용도변경으로 양도 당시 일반주택이 된 경우 거주·보유기간 산정에 고급주택이었던 기간을 포함하는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "양도 당시 고급주택이 아니면 족하고 고급주택이었던 기간도 거주·보유기간에 포함된다고 보아, 그 기간을 제외해 비과세를 부정한 원심을 파기환송. 원심이 든 유일한 부정 사유가 배척되어 방향은 비과세로 적었으나, 판결문에 양도일·취득일·구체적 기간은 없음.",
+    "quote": "양도 당시에 고급주택이 아닌 이상, 1세대 1주택의 비과세요건인 거주기간이나 보유기간의 산정에 있어서 고급주택으로 있었던 기간을 제외할 것은 아니라고 볼 것이다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1998-07-14_98두7404.md",
+  "case": "98두7404",
+  "date": "1998-07-14",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "별개 세대이던 모친이 주택을 상속받은 뒤 원고가 그 주택으로 옮겨 1세대를 이루고 종전 주택을 매도한 경우 상속주택 특례(구 시행령 15조 6항) 적용 여부",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1993-03-12",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1989-02-05",
+      "held": true
+     }
+    ],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "other",
+     "name": "상속주택",
+     "applies": false
+    },
+    "expect": "taxable",
+    "note": "1세대를 구성하던 자가 상속으로 주택을 취득한 것이 아니므로 비과세 아님(상고기각). 모친의 상속주택(1989-02-05 상속개시)을 같은 세대의 다른 주택으로 others에 넣음. transfer는 매도일 1993-03-12. 양도 주택의 취득일·거주기간은 판결문에 없음.",
+    "quote": "1세대를 구성하고 있던 원고와 소외 1이 상속에 의하여 주택을 취득한 것이 아니어서, 이 사건 주택의 매매에 대하여 양도소득세가 비과세 된다고 볼 수 없다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1998-12-08_98두13508.md",
+  "case": "98두13508",
+  "date": "1998-12-08",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "2주택 세대가 1주택을 헐고 그 자리에 다가구주택을 신축해 사용검사를 받은 뒤 1년 내 다른 주택(아파트)을 양도한 경우 일시적 2주택 특례(시행령 155조 1항) 적용 여부",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1996-02-28",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1989-11-01",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1976-08-06",
+      "held": true
+     }
+    ],
+    "holding_months": 75,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "1996-02-06",
+     "rebuild_of_own": true,
+     "one_house_before": false,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": null
+    },
+    "expect": "taxable",
+    "note": "기존 주택을 헐고 신축한 것은 별개 주택의 취득이 아니므로 일시적 2주택에 해당하지 않음(상고기각). 구 법 표기 없음(현행 소득세법 89조 3호, 시행령 155조 1항 적용). others의 acquired는 법원이 본 취득시기인 단독주택 취득일 1976-08-06, special.new_acquired는 납세자가 신규 취득으로 주장한 다가구주택 사용검사일 1996-02-06(철거 1995-09-27). 판시사항이 '국내에 2주택을 소유하던 1세대'라고 하여 one_house_before=false. 보유기간은 1989-11-01~1996-02-28로 75개월 계산.",
+    "quote": "원고가 기존의 주택을 헐고 그 곳에 새 주택을 신축하였다 하더라도 기존의 주택과 별개의 주택을 취득한 것으로 볼 것은 아니므로"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1999-02-23_98두17463.md",
+  "case": "98두17463",
+  "date": "1999-02-23",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "부부관계가 실질적으로 파탄된 경우 '배우자가 이혼한 경우'(구 시행령 15조 2항 2호)로 보아 부부 일방만으로 1세대를 구성하는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": null,
+    "household": false,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "법률상 배우자가 있으면 파탄 상태라도 15조 2항이 적용되지 않아 부부 일방만으로 1세대를 구성할 수 없다고 보아 1세대1주택 주장 배척(상고기각). 원고 주장 세대 구성이 부정되어 household=false. 이 판결문 자체에는 배우자 소유 주택에 관한 사실 설시가 없어 others는 비움(환송판결 97누19465에는 배우자가 양도 당시 아파트를 소유했다고 나옴). 양도일 등 날짜 없음.",
+    "quote": "주택의 양도 당시 법률상 배우자가 있다면 비록 그 부부관계가 실질적으로 파탄에 이르렀다고 하더라도 … 그 부부의 일방만으로 여기서 말하는 1세대를 구성한다고 볼 수 없다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1999-11-12_98두19155.md",
+  "case": "98두19155",
+  "date": "1999-11-12",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "양도 전에 아들에게 증여하였다는 미등기 건물(주택)이 양도 당시 원고 소유의 다른 주택인지(증여 취득·양도시기=등기일)",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1993-11-05",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1972",
+      "held": true
+     }
+    ],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "증여를 받는 날은 등기일이므로 등기가 없는 이상 이 사건 건물(주택)은 양도 당시 여전히 원고 소유라고 보아, 유일한 주택이라고 본 원심을 파기환송. 방향은 과세. others의 acquired는 '1972.경 건축'에 따라 1972. 양도 주택(○○동 주택)의 취득일·거주기간은 판결문에 없음.",
+    "quote": "그에 따른 등기를 경료하지 아니한 이상 소외인이 이를 취득하였다고 볼 수 없고, 따라서 이 사건 건물(주택)은 이 사건 ○○동 주택의 양도 당시 여전히 원고의 소유였다고 볼 수밖에 없다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1999-12-10_98두3051.md",
+  "case": "98두3051",
+  "date": "1999-12-10",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "재개발로 주택이 철거된 뒤 관리처분계획 인가 전에 잔존 토지와 조합원 지위(분양받을 권리)를 양도한 경우 1세대1주택 양도로 볼 수 있는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1995-02-10",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": {
+     "base_met": null
+    },
+    "subject_acquired": "1988-09-30",
+    "others": [],
+    "holding_months": 76,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "관리처분계획 인가 전 양도라도 양도 대상은 1세대1주택 및 부수토지로 간주되고, 양도시까지 보유기간 5년 이상이며 다른 주택이 없어 비과세(상고기각). 법원은 보유기간을 양도시 기준으로 판단하였고 인가일·철거일(1991-07-22) 현재 요건 충족 여부는 판단하지 않아 base_met=null. 관리처분계획 인가는 양도 후인 1996-08-23. 보유기간은 1988-09-30~1995-02-10로 76개월 계산. 거주기간은 판결문에 없음(5년 이상 보유 시 거주기간 제한 없음).",
+    "quote": "그 양도 당시 다른 주택을 보유하지 않은 상태에서 보유기간 5년 이상이 경과되었으므로, 위 양도로 인한 소득은 1세대 1주택 및 그 부수토지의 양도로서 비과세대상에 해당한다"
+   }
+  ]
+ }
+]

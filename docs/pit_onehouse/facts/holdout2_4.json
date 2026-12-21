@@ -1,0 +1,449 @@
+[
+ {
+  "file": "대법원/대법원_1995-05-09_94누15165.md",
+  "case": "94누15165",
+  "date": "1995-05-09",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "일시적 2주택: 해외근무로 신주택에 기간 내 주거이전하지 않은 경우 종전주택 비과세 여부",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": null
+    },
+    "transfer": "1992-02-28",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1988-09-19",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1991-09-27",
+      "held": true
+     }
+    ],
+    "holding_months": 41,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": true,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "1991-09-27",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": false
+    },
+    "expect": "taxable",
+    "note": "종전주택 1988-09-19 취득·거주, 1991-03-19부터 해외근무, 1991-09-27 신주택 매수(판결은 이를 취득으로 전제하여 6월 내 양도 인정), 1992-02-28 종전주택 양도, 1993-06-29 신주택 입주. 대법원은 시행령 15조 1항 3호 부득이한 사유로 3년 거주요건은 충족으로 보았으나(거주기간은 3년 미만이라고만 판시, 개월 수 없음) 기간 내 신주택 주거이전이 없어 비과세 불가라며 파기환송. 방향은 과세.",
+    "quote": "같은 기간 내에 이 사건 신주택으로 주거를 이전한 사실이 없어 위 (1)의 요건을 갖추지는 못하였으므로, 이 사건 종전주택의 양도가 비과세요건이 충족되는 것이라 할 수는 없을 것임에도"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1995-07-14_94누15530.md",
+  "case": "94누15530",
+  "date": "1995-07-14",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "세대원(모→자) 간 증여로 소유자가 바뀐 주택의 1세대 1주택 소유·거주요건을 세대 단위로 보는지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1989-11-10",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1976-06-03",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1981-07-18",
+      "held": false
+     }
+    ],
+    "holding_months": 161,
+    "residence_months": 161,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "모가 1976-06-03 주택 건립·보존등기 후 원고와 1세대로 계속 거주, 원고가 1987-08-13 증여받아 1989-11-10 매도(이전등기 1990-01-05). 판결은 양도시기를 따로 특정하지 않아 transfer는 매도일을 적음. 소유·거주요건을 세대 단위로 보므로 subject_acquired·기간은 세대 기준(1976-06-03~1989-11-10)으로 적음(원고 개인 취득은 1987-08-13). 모의 다른 공동주택은 1981-07-18 취득, 1983-12-30 양도로 양도 당시 미보유.",
+    "quote": "1세대를 구성하는 세대원 간에 증여 등을 원인으로 하여 그 주택의 소유권자가 다르게 되었다고 하더라도 그 양도 전후를 통하여 1세대를 구성하는 이상 소유권자별로 별도로 볼 것은 아니므로"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1995-08-22_95누7383.md",
+  "case": "95누7383",
+  "date": "1995-08-22",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "주택 대지에 접한 별도 필지(화원으로 사용)가 1세대 1주택에 부수되는 토지인지",
+    "citation": {
+     "law_before_no": 4019,
+     "decree_before_no": null
+    },
+    "transfer": "1988-09-28",
+    "household": true,
+    "subject_is_house": false,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "1988-09-28경 주택과 그 대지 및 인접 대지 451.6㎡를 양도. 인접 대지는 울타리로 구분되고 지반이 연속되지 않으며 비닐하우스 화원으로 사용되어 주택 부수토지가 아니라고 판단(양도 시점 기준). 쟁점 부분은 인접 대지뿐이며 과세.",
+    "quote": "위 주택과 경제적 일체를 이루고 있는 토지로서 사회통념상 주거생활의 공간으로 인정되는 토지는 위 (주소 1 생략) 대지에 한정되고, 인접된 위 (주소 2 생략) 대지는 위 주택이부수되는 토지라고는 볼 수 없다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1995-11-21_95누10723.md",
+  "case": "95누10723",
+  "date": "1995-11-21",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "일시적 2주택: 종전 주택 양도시기(등기접수일)와 신규 아파트로의 주거이전 요건",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1992-11-23",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1992-01-06",
+      "held": true
+     }
+    ],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "1992-01-06",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": false
+    },
+    "expect": "taxable",
+    "note": "대금청산일 불분명으로 양도시기는 등기접수일 1992-11-23. 신규 아파트 취득 1992-01-06. 시행규칙 6조 1항의 기간은 1년이어서 기간 내 양도는 했으나(원심의 6개월 판단은 잘못) 같은 기간 내 신규 아파트로 주거를 이전하지 않아 비과세 불가. 종전 주택의 취득일·거주기간은 판결문에 없음.",
+    "quote": "같은 기간 내에 이 사건 아파트로 주거를 이전한 사실이 없어 위 (1)의 요건을 갖추지는 못하였으므로, 이 사건 부동산의 양도가 위 소득세법시행규칙 제6조 제1항에 해당되어 비과세되는 것이라고 할 수 없으므로"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1995-11-21_95누10723_621729.md",
+  "case": "95누10723",
+  "date": "1995-11-21",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "일시적 2주택: 종전 주택 양도시기(등기접수일)와 신규 아파트로의 주거이전 요건",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1992-11-23",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1992-01-06",
+      "held": true
+     }
+    ],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "1992-01-06",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": false
+    },
+    "expect": "taxable",
+    "note": "대금청산일 불분명으로 양도시기는 등기접수일 1992-11-23. 신규 아파트 취득 1992-01-06. 시행규칙 6조 1항의 기간은 1년이어서 기간 내 양도는 했으나(원심의 6개월 판단은 잘못) 같은 기간 내 신규 아파트로 주거를 이전하지 않아 비과세 불가. 종전 주택의 취득일·거주기간은 판결문에 없음.",
+    "quote": "같은 기간 내에 이 사건 아파트로 주거를 이전한 사실이 없어 위 (1)의 요건을 갖추지는 못하였으므로, 이 사건 부동산의 양도가 위 소득세법시행규칙 제6조 제1항에 해당되어 비과세되는 것이라고 할 수 없으므로"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1995-11-24_95누4599.md",
+  "case": "95누4599",
+  "date": "1995-11-24",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "이 사건 주택이 원고 소유로서 남편에게 명의신탁한 것이라는 주장 배척(사실인정)"
+   },
+   {
+    "id": "2",
+    "about_exemption": true,
+    "summary": "이혼 위자료로 남편에게서 받은 주택을 처가 다시 양도한 경우 1세대 1주택 요건을 처만 기준으로 판단하는지",
+    "citation": {
+     "law_before_no": null,
+     "decree_before_no": null
+    },
+    "transfer": "1992-01-24",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1991-03-11",
+    "others": [],
+    "holding_months": 10,
+    "residence_months": 10,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "원고(처)가 1991-03-11 남편으로부터 위자료에 갈음하여 취득해 거주하다 1992-01-24 양도. 남편과 관계없이 원고만을 기준으로 판단하여 비과세 부정. 거주기간은 취득일~양도일로 계산한 값(취득 전 거주 여부는 판결문에 없음).",
+    "quote": "\"1세대1주택\"의 양도로 인하여 발생하는 소득에 해당되는 것인지 여부는 남편과는 관계없이 아내인 원고만을 기준으로 하여 판단하여야 하는 것이다"
+   },
+   {
+    "id": "3",
+    "about_exemption": false,
+    "summary": "기준시가에 의한 양도차익 산정 시 실지 소요 필요경비 추가 공제 불가"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1996-09-06_95누17007.md",
+  "case": "95누17007",
+  "date": "1996-09-06",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "주택을 공공사업 시행자에게 매도하고 이주대책으로 받은 이주자택지분양권의 양도가 1세대 1주택 양도인지",
+    "citation": {
+     "law_before_no": 4281,
+     "decree_before_no": 13194
+    },
+    "transfer": "1990-07-31",
+    "household": true,
+    "subject_is_house": false,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1987-05-15",
+      "held": true
+     }
+    ],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "양도 자산은 이주자택지분양권(부동산을 취득할 수 있는 권리)으로 주택·부수토지가 아님. 1990-07-10 매도, 잔금 1990-07-31 수령(양도시기 명시 없어 잔금수령일을 적음). 취득시기는 이주대책대상자 확인·결정시이나 날짜 없음. 판결문상 종전 주택(1987-05-15경 매수)은 1990-12-28 공사에 매도·1991-01-09 대금 수령으로 적혀 있어 분양권 양도일 무렵 보유 중인 것으로 others에 넣음. 재개발·재건축 입주자 지위가 아니어서 entitlement는 null.",
+    "quote": "'부동산을 취득할 수 있는 권리'에 지나지 않고, 이를 1세대 1주택으로서 양도소득세 비과세대상이 되는 이 사건 주택 및 이에 부수하는 토지로 볼 수 없다"
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "이주자택지분양권의 취득가액(양수인이 낸 택지대금은 취득가액에 불포함)"
+   },
+   {
+    "id": "3",
+    "about_exemption": false,
+    "summary": "공공사업용 토지 양도소득세 감면(조세감면규제법 57조) 주장: 상고심 신주장, 적용대상 아님"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1996-10-25_95누14039.md",
+  "case": "95누14039",
+  "date": "1996-10-25",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "분양대금 납입 중 해외이민하여 양도 시 비거주자인 자의 아파트 양도에 1세대 1주택 비과세(비과세관행) 적용 여부",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1994-01-05",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1984-06-29",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": null,
+      "held": false
+     }
+    ],
+    "holding_months": 114,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "undetermined",
+    "note": "원고 부부 1983-09-05 미국 이민, 1984-06-29 대금청산·취득, 아들들이 거주하다 1985-06·1985-12 이민, 1994-01-05 양도. 대법원은 취득 당시(1985-12까지)는 거주자였다고 보고, 양도 시 비거주자라도 비과세하는 관행(기본통칙 1-2-39…5)의 존부를 심리하라며 파기환송. 비과세 여부 방향 미정. 종전 아파트는 이 사건 아파트 취득 직전 매각(날짜 없음)되어 held=false. 원고 세대의 거주기간은 판결문상 특정되지 않음(아들들 거주만 언급). 해외이주에 따른 기간 예외 해당 여부도 판단 없음(기본값).",
+    "quote": "원심으로서는 위와 같은 비과세 관행이 존재하는지를 심리하여 원고의 이 사건 아파트의 양도가 양도소득세의 비과세대상에 해당하는지 여부를 판단하여야 할 것인데도"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1996-10-25_96누9935.md",
+  "case": "96누9935",
+  "date": "1996-10-25",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "일시적 2주택: 제2주택으로 기간 내 주거이전하지 않은 경우 종전 주택 비과세 여부(근무상 부득이한 사유 주장 포함)",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1993-10-13",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1993-09-16",
+      "held": true
+     }
+    ],
+    "holding_months": null,
+    "residence_months": 0,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "1993-09-16",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": false
+    },
+    "expect": "taxable",
+    "note": "제2주택 대금청산(취득) 1993-09-16, 이 사건 주택 대금청산(양도) 1993-10-13으로 양도 당시 일시적 2주택. 제2주택으로 주거이전하지 않아 비과세 불가. 원고는 이 사건 주택에 전혀 거주하지 않음(원심 인정). 대법원은 부득이한 사유가 있으면 거주 사실을 묻지 않는다고 하면서도 그 사유 존부는 판단하지 않아 period_exception은 기본값. 매매계약일은 날짜 없음.",
+    "quote": "위 시행규칙 제6조 제1항 소정의 기간 내에 이 사건 제2주택으로 주거를 이전하지 아니한 원고는 종전 주택인 이 사건 주택의 양도로 인한 소득에 대하여 비과세를 받을 수 없다고 할 것이다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1996-11-22_96누11440.md",
+  "case": "96누11440",
+  "date": "1996-11-22",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "이혼 위자료 지급조로 거주기간 2년 남짓인 아파트를 양도한 것이 거주기간 제한을 받지 않는 부득이한 사유인지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": 24,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "거주기간은 '2년 남짓'이라고만 나와 최솟값 24로 적음. 양도일·취득일은 판결문에 없음. 이혼 위자료 지급을 위한 양도는 시행규칙 6조 4항 1호의 부득이한 사유에 해당하지 않아 3년 거주요건 미충족으로 과세.",
+    "quote": "'취학, 질병의 요양, 근무 또는 사업상의 형편으로 세대 전원이 다른 시·읍·면으로 퇴거하는 경우'에 해당하지 아니함이 명백하고"
+   }
+  ]
+ }
+]
