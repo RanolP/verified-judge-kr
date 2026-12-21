@@ -4,10 +4,9 @@ import VerifiedJudgeKr.CIT52.Calibration
 import VerifiedJudgeKr.CIT52.Laws
 import VerifiedJudgeKr.CIT52.Validation
 import VerifiedJudgeKr.CIT52.Holdout
-import VerifiedJudgeKr.PIT.OneHouse
-import VerifiedJudgeKr.PIT.OneHouseCalibration
-import VerifiedJudgeKr.PIT.OneHouseValidation
-import VerifiedJudgeKr.PIT.OneHouseHoldout
+import VerifiedJudgeKr.PIT.OneHouse.Statute
+import VerifiedJudgeKr.PIT.OneHouse.Laws
+import VerifiedJudgeKr.PIT.OneHouse.Calibration
 import VerifiedJudgeKr.Crim.Defamation
 import VerifiedJudgeKr.Crim.DefamationLaws
 import VerifiedJudgeKr.Crim.DefamationCalibration
