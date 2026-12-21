@@ -69,13 +69,13 @@ def «2018두39027-3» : Facts := { date := 20080701, kind := some .consideratio
 def «2017두53170-1» : Facts := { date := 20080701, kind := some .reduction, reduction := some .incentive }
 
 /-- 2022두33149-1 (선고 20221117). 파기환송이나 이 쟁점의 공급가액 판단은 납세자 주장대로임. 대법원은 포인트가 사전에 약정된 할인받을 지위를 수치화한 것이고, 고객은 포인트 상당액을 감액한 나머지 대금만 지급하고 단말기를 공급받았으므로 포인트 상당액은 원고(대리점)의 고객에 대한 단말기 공급가액에서 직접 공제되는 에누리액이라고 봄(원심도 같은 판단). 다만 같은 금액이 이동통신사업자의 원고 -/
-def «2022두33149-1» : Facts := { date := 20120701, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false }
+def «2022두33149-1» : Facts := { date := 20120701, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false, taxPeriod := some 20122 }
 
 /-- 2019두58766-1 (선고 20230601). 피고 상고 기각. 원심은 업무 제휴 계약에 따라 1차 거래 시 포인트를 적립해 주고 2차 거래 시 적립된 포인트로 결제대금을 할인받을 수 있도록 한 것이고 제휴사와의 정산 시기·방법은 사업상 필요에 따라 달라질 수 있는 것이므로 2015두58959 전원합의체 판결의 법리가 적용되어 제휴사포인트 사용액은 에누리액이라고 판단했고 대법원은 이를 정당하다고 함.  -/
-def «2019두58766-1» : Facts := { date := 20110701, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false }
+def «2019두58766-1» : Facts := { date := 20110701, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false, taxPeriod := some 20112 }
 
 /-- 2019두58766-3 (선고 20230601). 원고 상고 기각. 원심은 복지포인트 관련 거래를 실질적으로 보면 제휴사가 원고에게 복지포인트 사용액을 지급한 것은 고객이 원고로부터 공급받은 재화나 용역의 대가를 대납한 것으로 평가할 수 있다는 등의 이유로 에누리액이 아니라고 했고, 대법원은 이유 설시에 일부 부적절한 부분이 있지만 결론은 정당하다고 함. 복지포인트는 쇼핑몰 구매로 적립되지 않고 제휴사가  -/
-def «2019두58766-3» : Facts := { date := 20110701, kind := some .reduction, reduction := some .priceCut, afterSupply := some false }
+def «2019두58766-3» : Facts := { date := 20110701, kind := some .reduction, reduction := some .priceCut, afterSupply := some false, taxPeriod := some 20112 }
 
 /-- 2020두56780-1 (선고 20231228). 원심은 전세운임이 경상북도에 대한 열차 운행대행 용역의 대가여서 과세표준에 포함된다고 보았으나, 대법원은 전세운임이 변동비용 일부 보전 목적으로 교부된 보조금이고, 운임 매출액의 40%를 전세운임 한도로 돌려받는 구조이며, 운행 용역을 직접 공급받은 상대방은 철도이용자이므로 '용역의 공급과 직접 관련되지 아니하는 공공보조금'에 해당하여 과세표준에 포함되지  -/
 def «2020두56780-1» : Facts := { date := 20231228, kind := some .subsidy, fundedBySubsidy := some true, supplierIsGrantee := some true, linkedToSupply := some false }

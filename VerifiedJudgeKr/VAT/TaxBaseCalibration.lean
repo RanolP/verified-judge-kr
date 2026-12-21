@@ -66,13 +66,13 @@ def «2005두4755-6» : Facts := { date := 19940301, kind := some .consideration
 def «2008두11211-1» : Facts := { date := 20061229, kind := some .reduction, reduction := some .incentive }
 
 /-- 2006두11620-7 (선고 20081211). 부당하게 낮은 대가로 부동산을 임대한 경우 시가는 특수관계 없는 자와의 정상적인 거래에서 형성되는 가격이 기준이나 그런 거래 실례가 없으면 공신력 있는 감정기관의 감정가액도 시가로 볼 수 있다. 기업은행에 대한 임대 사례는 일반적으로 거래된 시가라고 단정할 수 없어 시가가 불분명한 경우이므로 감정가액을 시가로 본 원심을 지지하고 과세관청의 상고를 기각하였다 -/
-def «2006두11620-7» : Facts := { date := 20081211, kind := some .lowPrice, method := some .comparable, goods := some false, related := some true, gratuitous := some false, undulyLow := some true, comparableExists := some false }
+def «2006두11620-7» : Facts := { date := 20081211, kind := some .lowPrice, method := some .comparable, goods := some false, related := some true, gratuitous := some false, undulyLow := some true, comparableExists := some false, valuationSound := some false }
 
 /-- 2006두2565-1 (선고 20081224). 복권판매대행 용역의 과세표준은 그 대가로 받은 판매대행수수료 상당액이다. 원고와 중간도매상 사이의 계약이 판매대행 용역의 위탁이 아니라 단순한 복권판매계약이라면 과세표준은 중간도매상에 대한 판매가액과 재단 인수가액의 차액이 되는데, 원심이 계약의 성질을 충분히 심리하지 않고 액면가와 인수가액의 차액 전부를 대가로 보았다고 하여 파기환송하였다(대법원 방향은  -/
 def «2006두2565-1» : Facts := { date := 20081224, kind := some .consideration, nature := some .price }
 
 /-- 2007두10389-7 (선고 20090709). 금전 이외의 대가를 받은 경우 과세표준은 받은 현물의 가액이 아니라 공급한 용역의 시가이므로, 과세관청이 협찬품의 가액을 기준으로 협찬품 광고게재 용역의 과세표준을 산정한 것은 위법하다는 원심을 지지하였다(과세관청 상고 기각). -/
-def «2007두10389-7» : Facts := { date := 20001228, kind := some .nonMonetary, method := some .receivedValue, goods := some false }
+def «2007두10389-7» : Facts := { date := 20001228, kind := some .nonMonetary, method := some .receivedValue, goods := some false, valuationSound := some false }
 
 /-- 2007두7505-1 (선고 20090924). 지료의 연수익률이 공시지가 기준 0.57~0.81%로 정기예금이자율에 비해 현저히 낮아 부가가치세 부담을 부당하게 감소시킨 것이고, 원고가 든 인접 토지 임대사례는 유사 거래사례가 아니다. 2003. 1. 1. 시행 시행령을 준용하여 법인세법 시행령 제89조 제4항 제1호의 방식으로 산정한 금액은 인근 유사토지의 실제 임대사례가 없는 이 사건에서 객관적이고 -/
 def «2007두7505-1» : Facts := { date := 19990101, kind := some .lowPrice, method := some .formula, goods := some false, related := some true, gratuitous := some false, undulyLow := some true, comparableExists := some false, valuationSound := some true }
@@ -81,7 +81,7 @@ def «2007두7505-1» : Facts := { date := 19990101, kind := some .lowPrice, met
 def «2008두12986-1» : Facts := { date := 20060208, kind := some .consideration, nature := some .costPass, customerBurden := some false, separatelyCollected := some false }
 
 /-- 2008두18939-1 (선고 20110630). 금전 이외의 대가를 받는 경우이므로 각 과세기간별로 그 과세기간에 실제로 공급한 토지임대용역 중 휴게소 등과 대가관계가 있는 부분의 시가를 합산하여야 한다. 이와 달리 이전받기로 한 휴게소 등의 신축원가 중 과세기간 대응분을 합산한 처분은 위법하다고 하여 원심 결론을 유지하였다(과세관청 상고 기각). -/
-def «2008두18939-1» : Facts := { date := 20010101, kind := some .nonMonetary, method := some .receivedValue, goods := some false }
+def «2008두18939-1» : Facts := { date := 20010101, kind := some .nonMonetary, method := some .receivedValue, goods := some false, valuationSound := some false }
 
 /-- 2009두10901-1 (선고 20110825). 세관장이 부가가치세를 징수한 경우 공급자는 원래의 공급가액에서 수입에 대한 과세표준 해당액을 공제한 금액을 합계표의 공급가액으로 적어야 한다. 받은 대가 합계액과 수입 과세표준 합계액이 같아 적어야 할 공급가액은 0원인데 2,682,733,000원으로 적었으므로 공급가액을 사실과 다르게 기재한 경우라고 하여, 처분이 위법하다고 본 원심을 파기환송하였다. -/
 def «2009두10901-1» : Facts := { date := 20030101, kind := some .consideration, authorityIncludes := false, nature := some .importBase, customsCollected := some true }
