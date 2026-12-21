@@ -1,0 +1,30 @@
+{
+ "calibration": {
+  "skipped": 22,
+  "calibrated": {
+   "issues": 17,
+   "ok": 17
+  },
+  "literal": {
+   "issues": 17,
+   "ok": 10
+  },
+  "judgments": 29
+ },
+ "validation": {
+  "skipped": 24,
+  "calibrated": {
+   "issues": 14,
+   "ok": 12,
+   "clean_issues": 3,
+   "clean_ok": 3
+  },
+  "literal": {
+   "issues": 14,
+   "ok": 11,
+   "clean_issues": 3,
+   "clean_ok": 3
+  },
+  "judgments": 14
+ }
+}
