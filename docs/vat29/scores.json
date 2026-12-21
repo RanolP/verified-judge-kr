@@ -1,0 +1,42 @@
+{
+ "calibration": {
+  "skipped": 40,
+  "calibrated": {
+   "issues": 28,
+   "ok": 28
+  },
+  "literal": {
+   "issues": 28,
+   "ok": 18
+  },
+  "judgments": 26
+ },
+ "validation": {
+  "skipped": 30,
+  "calibrated": {
+   "issues": 31,
+   "ok": 28,
+   "clean_issues": 19,
+   "clean_ok": 16
+  },
+  "literal": {
+   "issues": 31,
+   "ok": 26,
+   "clean_issues": 19,
+   "clean_ok": 15
+  },
+  "judgments": 27
+ },
+ "holdout": {
+  "skipped": 20,
+  "calibrated": {
+   "issues": 36,
+   "ok": 31
+  },
+  "literal": {
+   "issues": 36,
+   "ok": 28
+  },
+  "judgments": 30
+ }
+}
