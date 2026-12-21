@@ -1,1 +1,4 @@
 /.lake/
+
+# legalize-kr 원문은 커밋하지 않는다(index.tsv만 둔다)
+data/statutes/**/*.md

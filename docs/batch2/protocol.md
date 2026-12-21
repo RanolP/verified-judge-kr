@@ -22,7 +22,7 @@
 
 ## A 단계 요구
 
-1. 조문 버전: `python3 scripts/statute_versions.py $LK kr/<법령>/<법률|시행령|시행규칙>.md <조문> data/statutes/<법령>/<종류>/<조문>`. 현행 조문과 판례가 적용한 구 조문을 모두 뽑는다. `versions.md`에 버전표와 부칙 적용례, 같은 번호가 다른 내용이던 시기를 적는다. 버전은 판례의 "구 법(… 개정되기 전의 것)" 표기 우선, 없으면 납세의무 성립 시기와 부칙 적용례. 선고일은 쓰지 않는다.
+1. 조문 버전(원문 .md는 저장하지 않고 index.tsv만 만든다. 본문은 `scripts/statute_text.py`로 꺼낸다): `python3 scripts/statute_versions.py $LK kr/<법령>/<법률|시행령|시행규칙>.md <조문> data/statutes/<법령>/<종류>/<조문>`. 현행 조문과 판례가 적용한 구 조문을 모두 뽑는다. `versions.md`에 버전표와 부칙 적용례, 같은 번호가 다른 내용이던 시기를 적는다. 버전은 판례의 "구 법(… 개정되기 전의 것)" 표기 우선, 없으면 납세의무 성립 시기와 부칙 적용례. 선고일은 쓰지 않는다.
 2. `docs/<영역>/domain.json`: `{"current_articles": ["법령명 제N조", ...], "question": "규칙이 답하는 질문 한 문장"}`. `current_articles`에는 **지금 시행 중이고, 규칙이 그 요건을 실제로 옮긴** 조문만 적는다(인용만 하거나 입력으로 통째로 받는 조문은 적지 않는다).
 3. `extract_prompt.md`: 기존 영역(`docs/pit94/extract_prompt.md`, `docs/nts14/extract_prompt.md`)과 같은 틀. 판결 하나에 JSON 객체 하나, `issues[]`마다 `id, summary, kind, event_date, <사실 필드들>, holding(lawful|unlawful|undetermined|other), holding_reason, holding_note, legal_rules`. 사실 필드는 판결이 인정한 사실이나 하위 요건 판단이어야 한다. **결론과 같은 뜻의 필드(예: "과세표준에 포함되는가")는 두지 않는다.** 판결문에 없으면 null.
 4. 보정용 추출: `calibration` 전부를 지침대로 읽어 `cal_extract.json`. 하위 에이전트를 쓸 수 있으면 지침과 파일 목록만 주고 나눠 맡긴다.

@@ -4,7 +4,7 @@
 
 각 영역은 같은 절차를 따른다.
 
-1. 조문 원문을 버전별로 모은다(`data/statutes/`, legalize-kr 이력). 버전은 공포번호와 부칙 적용례로 고른다.
+1. 조문 버전을 모은다(`data/statutes/<법령>/<종류>/<조문>/index.tsv`). 조문 원문은 이 레포에 포함하지 않고 legalize-kr를 참조한다. index.tsv가 공포번호·legalize-kr 파일 경로(`source`)·조문·본문 sha256을 담고, 본문은 로컬 legalize-kr 클론에서 `python -X utf8 scripts/statute_text.py <legalize-kr 경로> <조문 디렉터리> <공포번호>`로 꺼내 sha256을 대조한다. 버전은 공포번호와 부칙 적용례로 고른다.
 2. 판례를 선고 연도로 나눈다. 2000~2014년은 보정용, 2015년 이후는 검증용이다. 일부 영역은 그 전 판례를 hold-out으로 둔다.
 3. 조문 문언 그대로의 `literal` 규칙과 보정용 판례에 맞춘 `calibrated` 규칙을 쓰고, 보정용 판례 결론을 theorem으로 재현한다.
 4. 규칙을 커밋으로 고정한 뒤 검증용 판례를 추출해 결과를 적는다. 고정 뒤에는 규칙을 고치지 않는다. 재현 못한 쟁점은 `_fail` theorem(≠)으로 남긴다.

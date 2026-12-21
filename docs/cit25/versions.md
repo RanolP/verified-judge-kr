@@ -1,6 +1,6 @@
 # 조문 버전 (접대비·기부금 손금불산입)
 
-원문은 `scripts/statute_versions.py`로 legalize-kr 이력에서 꺼냈다. 버전은 파일 frontmatter의 공포일자·공포번호·시행일자로 가리킨다.
+버전은 `scripts/statute_versions.py`로 legalize-kr 이력에서 찾았다(원문은 저장하지 않고 `scripts/statute_text.py`로 꺼낸다). 버전은 파일 frontmatter의 공포일자·공포번호·시행일자로 가리킨다.
 
 | 디렉터리 | 내용 | 비고 |
 |---|---|---|

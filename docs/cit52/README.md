@@ -29,7 +29,7 @@
 2. 없으면 납세의무가 성립한 사업연도와 부칙 적용례로 고른다.
 3. 선고일은 쓰지 않는다.
 
-버전별 원문은 legalize-kr 이력에서 `scripts/statute_versions.py`로 꺼내 `data/statutes/`에 두었다.
+버전 목록은 legalize-kr 이력에서 `scripts/statute_versions.py`로 만들어 `data/statutes/`의 index.tsv에 두었다. 원문은 포함하지 않으며 `scripts/statute_text.py`로 꺼낸다.
 legalize-kr 커밋 날짜는 의미가 없어(1970-01-01) frontmatter의 공포일자·공포번호·시행일자로 버전을 가리킨다.
 
 결론을 가르는 버전 차이와 근거 부칙:
