@@ -1,0 +1,23 @@
+# 제87조·제89조 검증용 사실관계 (2015년 이후 선고). 규칙 고정(a5e4c24) 뒤에 변환했다. 이 표로 규칙을 고치지 않는다.
+# 열: id, rp, mp, expRel, expPrice, note. 대상 기준은 보정용과 같다(각 호·시가 근거를 판단할 사실이 판결문에 있는 쟁점).
+2013두6206-1	fromCounterparty := [.shareholder {}]	-	related	-	원고가 신주 발행법인의 주주. 판결은 특수관계자로 전제(결론은 제8호 나목 법리로 불부인).
+2014두335-2	fromTaxpayer := [.shareholder { permille := some 1000 }]	-	related	-	상대방 PGC가 원고 주식 전부를 보유.
+2017두36045-1	fromTaxpayer := [.shareholder { permille := some 1000 }]	-	related	-	국가가 원고에 100% 출자.
+2018두33005-1	fromCounterparty := [.shareholder { tiedToController := true }]	price := some 0, basis := .goods { appraisals := [.amt 1583739000] }	related	some (.amounts 1583739000 0 1)	상대방은 원고의 자회사. 상표권 사용료 시가가 불분명해 감정가액을 시가로 봄.
+2022두31570-4	fromTaxpayer := [.groupAffiliate]	basis := .asserted	related	some (.amounts 7247131508 0 1)	같은 그룹 계열사. 순매출액에 사용요율을 곱한 가액을 객관적·합리적 방법의 평가액으로 인정.
+2021두30679-1	fromTaxpayer := [.groupAffiliate]	-	related	-	계열회사.
+2021두30679-2	fromTaxpayer := [.groupAffiliate]	-	related	-	계열회사.
+2017두35165-1	fromTaxpayer := [.officerOrEmployee]	-	related	-	대표이사.
+2016두54213-1	fromTaxpayer := [.officerOrEmployee]	-	related	-	이사들.
+2014두14228-1	-	basis := .goods { asset := .unlistedShare, supplementary := some .dev, supplementaryLawful := false }	-	some .notProven	보충적 평가(순손익가치)가 배제사유에 해당해 부적법.
+2014두43301-1	-	basis := .asserted	-	some .notProven	사택 무상 제공을 금전 대여로 의율. 금전 대여 사실 증명 없음.
+2017두56827-1	-	basis := .asserted	-	some .notProven	2014두43301과 같은 쟁점.
+2015두39842-1	-	basis := .asserted	-	some .notProven	선순위 이자율에 일부 프리미엄만 더한 13.41%는 시가로 단정 불가.
+2015두45298-1	-	basis := .asserted	-	some .notProven	선순위 이자율에 프리미엄을 더한 11.27%는 시가로 인정되지 않음.
+2016두32848-1	-	basis := .asserted	-	some .notProven	과세관청이 전제한 13.15%를 시가로 할 수 없음.
+2016두40375-1	-	basis := .asserted	-	some .notProven	비교대상을 임의로 줄여 산정한 13.21%는 시가 증명 부족.
+2015두56458-1	-	basis := .asserted	-	some .notProven	과세관청 주장 11.35% 배척.
+2016두39573-1	-	basis := .loan { agreed := 1306, overdraft := 850 }	-	some (.deviates (some true))	차입 이자율 13.06%, 제89조 제3항 당좌대출이자율 8.5%(2009~2011년).
+2019두38472-1	-	price := some 33531, qty := 1500000, basis := .goods { asset := .listedShare, venue := .offExchange, supplementary := some (.amt 37285) }	-	some (.amounts 37285 33531 1500000)	코스닥 상장주식 장외거래. 상증법 평가액 37,285원이 시가.
+2019두38472-2	-	price := some 33531, qty := 1500000, basis := .goods { asset := .listedShare, venue := .offExchange, supplementary := some (.amt 37285) }	-	some (.amounts 37285 33531 1500000)	위와 같은 거래.
+2017두47519-1	-	basis := .goods { asset := .unlistedShare, supplementary := some .dev }	-	-	과세관청은 상증법 보충적 평가 적용. 두 추출의 시가 인정이 엇갈려 시가 단계 기대값은 두지 않음.

@@ -8,6 +8,8 @@ import VerifiedJudgeKr.CIT52.MarketPrice
 import VerifiedJudgeKr.CIT52.Full
 import VerifiedJudgeKr.CIT52.FullLaws
 import VerifiedJudgeKr.CIT52.FullCalibration
+import VerifiedJudgeKr.CIT52.FullValidation
+import VerifiedJudgeKr.CIT52.FullHoldout
 import VerifiedJudgeKr.CIT52.Holdout
 import VerifiedJudgeKr.PIT.OneHouse
 import VerifiedJudgeKr.PIT.OneHouseCalibration
