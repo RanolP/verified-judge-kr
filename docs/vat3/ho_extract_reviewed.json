@@ -1,0 +1,1559 @@
+[
+ {
+  "case": "82누483",
+  "date": "1983-01-18",
+  "file": "대법원_1983-01-18_82누483.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "우리 영토 밖에서만 용역(선박 용선)을 공급한 외국법인이 부가가치세법 제2조 제1항의 '용역을 공급하는 자'로서 납세의무자인지, 그로부터 용역을 공급받은 자에게 대리납부의무가 있는지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "소외 벤캠프회사(원고에게 선박을 나용선해 준 미국법인)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "용역 공급자가 외국인이고 공급행위가 우리 영토 밖에서만 이루어진 경우 과세권이 미치지 않아 그 외국인은 제2조 제1항의 '용역을 공급하는 자'에 포함되지 않고 납세의무가 없으며, 따라서 용역을 공급받은 원고에게 제34조의 대리납부의무도 없다. 같은 취지의 원심을 정당하다고 하여 피고 상고를 기각하였다. 처분 상대방은 원고(용역을 공급받은 자)이고, 납세의무자 부정의 이유는 사업형태가 아니라 과세권(공급장소)이다. 용선료 지급일은 1980. 2. 4.이나 공급일은 판결문에 없다.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 '용역을 공급하는 자'에는 우리 영토 밖에서 용역을 공급하는 외국인은 포함되지 않는다.",
+     "외국법인이 영토 밖에서 용역을 공급하여 납부의무가 없는 경우에는 제34조의 대리납부의 대상이 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "부가가치세법 제2조 제1항 규정의 \" 용역을 공급하는 자\" 라는 개념속에는 위와 같은 이 우리 영토밖에서 용역을 공급하는 외국인은 포함되지 아니하는 것이고 따라서 그 외국인은 부가가치세를 납부할 의무가 없다"
+ },
+ {
+  "case": "82누546",
+  "date": "1983-07-27",
+  "file": "대법원_1983-07-27_82누546.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "타인(사단법인 국민문고 북부지부)의 명의를 빌려 고철을 납품한 자가 그 거래의 부가가치세 납부의무자인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(타인 명의를 빌려 고철을 수집·납품한 자)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": "self",
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원고가 고철을 수집하여 인천제철에 납품 매도하면서 납품명의만 타인 명의를 빌렸으므로 거래는 실질상·사실상 원고에게 귀속되고, 실질과세의 원칙상 원고에게 납부의무가 있다고 본 원심을 정당하다고 하였다.",
+    "legal_rules": [
+     "납품명의를 타인 명의로 빌려 거래한 자는 그 거래의 실질상·사실상 귀속주체로서 실질과세의 원칙상 부가가치세 납부의무가 있다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "과세처분 취소청구에 무효확인을 구하는 취지가 포함되는지, 석명의무",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "포함되지 않고 석명의무도 없다. 절차 쟁점.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "위 거래는 실질상 및 사실상 원고에게 귀속된다고 할 것이므로 실질과세의 원칙상 그 거래에 따른 부가가치세는 원고에게 그 납부의무가 있다고 단정한 원심의 판단은 정당하고"
+ },
+ {
+  "case": "82누82",
+  "date": "1983-12-27",
+  "file": "대법원_1983-12-27_82누82.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "금전등록기 설치 사업자가 외상매출금을 포함하여 사업을 양도한 경우 외상매출금에 대한 부가가치세 납세의무가 양수인에게 승계되는지(제32조 제4항 현금수입 기준 특례의 취지)",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "납세의무는 재화 인도·용역 공급 완료 시에 발생하고 제32조 제4항은 부과시기의 특례일 뿐 납세의무의 귀속을 정하는 것이 아니므로, 사업양도로 양수인에게 승계되지 않고 공급자인 원고에게 부과한 처분은 적법하다는 원심을 수긍하였다. 공급시기·납세의무 승계 쟁점이고 원고가 사업자인지는 다투어지지 않았다.",
+    "legal_rules": [
+     "부가가치세 납세의무는 현금·외상판매 모두 재화가 인도되는 때 또는 용역의 공급이 완료되는 때에 발생한다.",
+     "제32조 제4항(금전등록기 현금수입 기준)은 부과시기에 관한 특례규정이고 납세의무의 귀속을 정하는 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "금전등록기를 설치한 사업자가 그 외상매출금을 포함하여 그 사업을 양도하였다고 하더라도 그 외상매출금에 대한 부가가치세 납세의무가 그 양수인에게 승계된다고는 볼 수 없고"
+ },
+ {
+  "case": "83누712",
+  "date": "1984-05-29",
+  "file": "대법원_1984-05-29_83누712.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "원고 법인 설립 전(1977. 7. 1.~1978. 5. 12.) 별개 법인인 소외 사단법인이 사업주체로서 공급한 용역에 대하여 원고가 납세의무자인지",
+    "kind": "taxpayer",
+    "event_date": "1977-07-01",
+    "subject": "원고 농지개량조합연합회(1978. 5. 13. 설립된 특수공법인)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "other_person_supplied",
+    "holding_note": "원고(특수공법인)와 해산한 소외 사단법인 농지개량조합연합회는 사업목적·조직운영이 같더라도 별개의 법인이다. 1977. 7. 1.부터 1978. 5. 12.까지의 거래는 소외 사단법인이 사업주체가 되어 공급한 것이므로 그 납세의무자가 원고가 될 수 없다고 본 원심을 정당하다고 하였다. 타인의 계산 여부가 아니라 공급 주체가 별개 법인이라는 이유이므로 actor는 null로 두었다.",
+    "legal_rules": [
+     "사업목적과 조직운영이 동일하더라도 별개의 법인이 사업주체가 되어 공급한 용역에 대하여 다른 법인이 부가가치세 납세의무자가 될 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원고 법인이 설립 후 실비로 공급한 조사설계·공사감독·환지용역, 관급자재 알선용역이 공익단체의 면세 대상인지",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공익 목적 단체가 고유 목적사업을 위하여 실비로 공급한 용역으로 면세대상이라고 본 원심을 수긍하였다. 면세 쟁점.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "1977.7.1부터 1978.5.12까지의 거래는 소외 사단법인 농지개량조합연합회가 사업주체가 되어 공급한 농지개량사업에 수반된 조사, 설계 및 환지용역에 관한 것이라는 사실을 확정하고 그 용역의 공급에 따른 부가가치세의 납세의무자가 원고 법인이 될 수 없다고 판단한 조치는 정당하고"
+ },
+ {
+  "case": "84누414",
+  "date": "1984-11-13",
+  "file": "대법원_1984-11-13_84누414.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "10명이 공동출자하여 토지를 매수하고 건물 1동을 신축하여 점포별로 구분 분양한 경우(등기는 출자자 개인별) 건물분양판매업으로서 과세대상인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(공동출자자 10명 중 1인)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": "group",
+    "group_entity": false,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원고 등 10명이 공동으로 자금을 출자하여 건물 1동을 취득하고 여러 상가점포로 구분 분양한 것이고, 이는 공동으로 출자하여 한 것이어서 개인별로 나누어 볼 것이 아니므로 건물분양판매업에 해당한다고 본 원심을 정당하다고 하였다. 등기는 각 출자자 명의로 보존·이전되었다(단체 명의 거래라는 인정은 없고 '공동으로 출자하여 한 것'이라는 인정만 있음). 단체의 법적 성질(조합 등)에 관한 명시적 판단은 없으며 공동출자라는 인정에 따라 group_entity를 false로 적었다. 분양일은 원심 별지에만 있어 판결문에 없다.",
+    "legal_rules": [
+     "공동으로 출자하여 1동의 건물을 신축하고 구분 분양한 경우, 출자자별로 보존등기·이전등기가 되었더라도 개인별로 나누어 볼 것이 아니고 건물분양판매업에 해당한다."
+    ]
+   }
+  ],
+  "quote": "원고들은 1동의 건물을 취득하여 이를 여러 상가점포 등으로 구분 분양하였고, 또 이는 원고들이 공동으로 출자하여 한 것이어서 개인별로 나누어서 볼 것이 아니므로 이는 부가가치세법 제2조, 같은법시행규칙 제1조에 해당하여 부가가치세의 과세대상이 되는 건물분양판매업이 된다 할 것이다."
+ },
+ {
+  "case": "84누629",
+  "date": "1984-12-26",
+  "file": "대법원_1984-12-26_84누629.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재산 보존·증식 목적으로 매입해 둔 지금(地金) 1,100돈을 현금 마련을 위해 위탁 판매한 자가 사업상 독립하여 재화를 공급하는 자인지",
+    "kind": "taxpayer",
+    "event_date": "1981-04-01",
+    "subject": "원고(보유 지금을 위탁 매도한 개인)",
+    "premise_business": true,
+    "business_form": false,
+    "continuous": false,
+    "independent": null,
+    "actor": "self",
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원고는 정미소업·중장비사업 수입으로 재산 가치보존·증식 목적으로 지금을 매입해 두었다가 사업 실패 후 어떠한 사업조직을 갖추고 계속 반복할 의사 없이 단순히 현금을 마련하고자 미도금속 경영자에게 판매를 위탁하여 전량 매도하였다. 사업상 독립하여 재화를 공급한 것이 아니어서 납세의무가 없다고 본 원심을 정당하다고 하여 피고 상고를 기각하였다. 매도 시기는 '1981.4.경'이어서 event_date는 그 달 1일로 적었다. actor는 자기 소유 지금을 위탁하여 매도하였다는 인정에 따른 것이다.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 사업상 독립하여 재화 또는 용역을 공급하는 자란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속·반복적인 의사로 재화 또는 용역을 공급하는 자를 말한다."
+    ]
+   }
+  ],
+  "quote": "부가가치세법 제2조 제1항 소정의 사업상 독립하여 재화 또는 용역을 공급하는 자라고 함은 부가가치를 창출해낼 수 있는 정도의 사업형태를 갖추고 계속, 반복적인 의사로 재화 또는 용역을 공급하는 자라고 풀이해야 할 것"
+ },
+ {
+  "case": "86누216",
+  "date": "1986-09-09",
+  "file": "대법원_1986-09-09_86누216.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "매수한 대지 대금의 지급방법으로 매도인에게 주택 1동을 신축하여 준 자가 사업상 독립하여 용역을 공급하는 자인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(대지 매매대금 지급방법으로 주택 1동을 신축해 준 개인)",
+    "premise_business": true,
+    "business_form": false,
+    "continuous": false,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원고가 1982. 6. 1. 대지를 매입하고 대금 중 일부의 지급방법으로 매도인에게 주택 1동을 건축하여 준 것은 일시적인 것에 불과하여 사업자에 해당하지 않는다고 본 원심을 정당하다고 하였다. 1과세기간에 2동을 신축한 셈이더라도 1동은 자신의 주택이어서 사업형태를 갖추고 계속 반복적 의사로 공급한 것으로 보기 어렵다고 하였다. 주택 공급일은 판결문에 없다(1982. 6. 1.은 대지 매입일).",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 사업상 독립하여 재화 또는 용역을 공급하는 자란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속·반복적인 의사로 재화 또는 용역을 공급하는 자를 말한다."
+    ]
+   }
+  ],
+  "quote": "원고가 1과세기간에 2동의 주택을 신축한 셈이 된다고 하더라도 그 1동은 자신의 주택으로 신축한 것일뿐이어서 그 점만으로는 원고가 부가가치를 창출해낼 수 있는 정도의 사업형태를 갖추고 계속 반복적인 의사로 재화 또는 용역을 공급한 것으로 보기 어렵다 할 것"
+ },
+ {
+  "case": "86누493",
+  "date": "1986-09-23",
+  "file": "대법원_1986-09-23_86누493.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "미성년인 자(子)가 상속받은 대지와 자 명의 건물을 모(母)가 자동차정비사업에 사용한 경우, 자가 모에 대한 임대용역을 사업상 독립적으로 공급하는 자인지(원고 박철홍)",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고 박철홍(상속 대지·건물 명의자인 미성년자)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": false,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "모가 원고들이 상속받은 대지 위에 원고들 명의로 건물을 짓고 자녀들의 생계유지를 위하여 모 명의로 정비사업허가를 받아 경영하였다. 원고들의 모에 대한 대지·건물 임대용역의 공급은 사업상의 목적이 아니라 가족 구성원으로서 가계를 관리·유지하기 위한 목적에서 이루어진 것이어서 사업상 독립적으로 용역을 공급하는 자에 해당하지 않는다고 본 원심을 수긍하였다. 사업형태·계속성에 관한 별도 판단은 없다.",
+    "legal_rules": [
+     "사업상의 목적이 아니라 가족 구성원으로서 가계를 관리·유지하기 위한 목적에서 이루어진 임대용역의 공급을 한 자는 부가가치세법 제2조의 사업상 독립적으로 용역을 공급하는 자에 해당하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원고 박철민에 대한 상고",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "상고이유서 미제출로 이유 없다. 절차.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "원고들의 위 함을훈에 대한 위 대지 및 건물의 임대용역의 공급은 사업상의 목적에서가 아니라 ... 같은 가족의 구성원으로 되어 있는 가계를 관리, 유지하기 위한 목적에서 이루어진 것이므로 원고들은 부가가치세법 제2조 소정의 사업상 독립적으로 용역을 공급하는 자에게는 해당하지 아니하고"
+ },
+ {
+  "case": "86누622",
+  "date": "1987-01-20",
+  "file": "대법원_1987-01-20_86누622.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "시장 운영·관리를 목적사업으로 하는 회사가 번영회의 지위를 승계하여 신축 시장건물 점포를 입주상인들에게 분양한 경우 그 분양에 관한 부가가치세 납세의무자(사업자)인지",
+    "kind": "taxpayer",
+    "event_date": "1984-02-01",
+    "subject": "원고 주식회사 기장시장(시장건물 점포 분양자)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "사업자에는 당해 공급 자체를 사업으로 하는 자뿐 아니라 자기 사업의 범위 내에서 이와 관련 또는 부수하여 공급하는 자도 포함된다. 점포 분양은 원고가 영위하는 사업의 범위 내에서 관련·부수하여 이루어진 재화의 공급이므로 원고에게 납세의무가 있다는 취지의 원심을 정당하다고 하여 원고 상고를 기각하였다. 처분은 환급거부처분이며 판결문에 처분사유의 상세는 없으나 원고가 납세의무자라는 판단으로 원고가 패소하였으므로 premise_business를 true로 적었다. 도상분양계약 체결이 '1984.2.경'이어서 event_date는 그 달 1일.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 사업상 독립하여 재화 또는 용역을 공급하는 자에는 당해 재화·용역의 공급 자체를 사업으로 하는 자뿐만 아니라 자기가 영위하는 사업의 범위 내에서 이와 관련 또는 부수하여 당해 재화·용역을 공급하는 자가 포함된다."
+    ]
+   }
+  ],
+  "quote": "부가가치세법 제2조 제1항 소정의 사업상 독립하여 재화 또는 용역을 공급하는 자라 함은 당해 재화 또는 용역의 공급 자체를 사업으로 하는 자 뿐만 아니라 자기가 영위하는 사업의 범위내에서 이와 관련 또는 부수하여 당해 재화 또는 용역을 공급하는 자를 포함하는 것이라 할 것이다."
+ },
+ {
+  "case": "86누489",
+  "date": "1987-03-24",
+  "file": "대법원_1987-03-24_86누489.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "아동복제조업 사업자가 그 사업과 무관하게 재산증식 목적으로 매수한 공장 기계를 매도한 경우 그 양도에 관하여 부가가치세 납세의무가 있는지",
+    "kind": "taxpayer",
+    "event_date": "1984-05-31",
+    "subject": "원고(아동복제조업 사업자, 사업과 무관한 기계의 양도인)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원고와 남편이 각자의 사업과 관계없이 재산증식 목적으로 1984. 5. 11. 성업공사로부터 공장 토지·건물·기계류를 매수하였다가 그중 기계를 1984. 5. 31. 매도하였다. 원고가 비록 사업자라 하더라도 이 기계 양도는 그 사업과 관련 없이 이루어진 것이어서 납세의무가 없다고 본 원심을 정당하다고 하였다. 원고가 (아동복제조업의) 사업자임은 인정되었고, 부정된 것은 문제된 공급의 사업 관련성이다. 사업형태·계속성에 관한 개별 인정은 없다. holding_reason은 가장 가까운 not_business로 적었다.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 사업상 독립하여 재화 또는 용역을 공급하는 자란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속·반복적인 의사로 재화 또는 용역을 공급하는 자를 말한다.",
+     "과세대상이 되는 재화·용역의 공급은 그러한 사업에서 생산해 낸 재화와 용역의 공급에 한하고, 사업에서 생산해 내지 않은 재화나 용역 및 사업과 관련 없는 재화의 공급은 과세대상이 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "원고가 비록 사업상 독립하여 재화를 공급하는 사업자라 하더라도 이 사건 기계의 양도는 그 사업과 관련없이 이루어진 경우이므로 원고는 이에 관하여 부가가치세의 납세의무가 없다"
+ },
+ {
+  "case": "87누10",
+  "date": "1987-04-28",
+  "file": "대법원_1987-04-28_87누10.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건축업자 아닌 자가 한 차례 주택을 건축·공급한 것을 사업자의 공급으로 보고 한 과세처분이 당연무효인지",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "그 처분이 위법하여 취소사유가 됨은 별문제로 하고 중대·명백한 하자가 있는 당연무효의 처분은 아니라고 본 원심을 수긍하였다. 결론을 좌우한 것은 하자의 중대·명백성(당연무효 여부)이고, 원고가 사업자인지는 확정 판단하지 않았다.",
+    "legal_rules": [
+     "건축업자가 아닌 자가 한 차례만 주택을 건축하여 공급한 것을 사업상 독립하여 재화·용역을 공급하는 자로 보고 한 과세처분은 위법하여 취소사유가 됨은 별문제로 하고 당연무효라고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "이는 피고의 이 사건 처분이 위법하여 취소사유가 됨은 별문제로 하고 그것이 중대하고도 명백한 하자가 있는 처분이라고 보기 어렵다는 전제하에 당연무효의 처분이 아니라고 본 것으로 보여지므로"
+ },
+ {
+  "case": "86누876",
+  "date": "1987-05-26",
+  "file": "대법원_1987-05-26_86누876.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "타인 명의로 토지 등기·건축허가를 받아 건물 5동을 신축·분양한 자가 부동산매매업을 영위하는 사업자(납세의무자)인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(건축업을 경영하던 자, 택지 조성 후 건물 5동 신축·분양)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": true,
+    "independent": null,
+    "actor": "self",
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원고가 토지를 매수하여 택지로 조성·분할하고, 미분양 택지에 건물 5동을 신축하면서 1필지는 원고, 4필지는 소외인들 명의로 등기와 건축허가를 받았으나 실질적으로 원고가 자기사업으로 신축하였고 '명성단독주택 3차 분양'이라 표방하여 광고·매도하였다. 부동산매매를 사업목적으로 나타내어 판매하였거나 1과세기간 중 2회 이상 판매하여 부동산매매업 사업자에 해당한다고 본 원심을 정당하다고 하였다. continuous는 1과세기간 2회 이상 판매 인정에 따른 것이다. 건물 매도일은 판결문에 없다(1983. 2. 초순은 토지 매수 시기).",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 사업상 독립하여 재화 또는 용역을 공급하는 자란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속·반복적인 의사로 재화 또는 용역을 공급하는 자를 말한다.",
+     "부동산매매업을 사업목적으로 나타내거나 사업상의 목적으로 1과세기간 중 1회 이상 취득, 2회 이상 판매한 실적이 있는 경우 부동산매매업으로 보아 과세대상으로 삼는다.",
+     "거래의 귀속이 명의일 뿐이고 사실상 귀속되는 자가 따로 있는 때에는 사실상 귀속되는 자를 납세의무자로 삼아야 한다(실질과세의 원칙)."
+    ]
+   }
+  ],
+  "quote": "실질적으로는 원고가 자기사업으로 이를 신축하였으며, 또 이를 분양함에 있어서도 판시와 같이 원고가 명성단독주택 3차 분양이라 표방하여 분양광고를 하고 이에 바탕하여 이 사건 건물 5동을 판시와 같이 소외인들에게 각 매도한 사실을 확정하고"
+ },
+ {
+  "case": "86누915",
+  "date": "1987-08-25",
+  "file": "대법원_1987-08-25_86누915.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "소유 목적으로 신축해 임대하던 건물의 1층 부분을 임차인들에게 양도한 원고가 부가가치세법상 부동산매매업자(사업자)인지",
+    "kind": "taxpayer",
+    "event_date": "1981-06-02",
+    "subject": "원고(신축 건물 1층 부분을 임차인들에게 양도한 건물주)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": false,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원고는 소유 목적으로 건물을 신축해 일부는 처에게 여관업을 하게 하고 일부는 임대하다가 자금압박으로 1층 부분만 1981.6.2.~1982.2.26. 임차인들에게 양도하였고, 나머지 층은 그대로 소유하며 다른 부동산매매를 한 사실이 없다. 사실상의 부동산매매업자도 아니고 부동산매매를 사업목적으로 나타내어 판매한 것도 아니며 1과세기간 중 1회 이상 취득·2회 이상 판매한 경우도 아니어서 부동산매매업자가 아니라고 보아 과세처분을 위법하다고 한 원심을 정당하다고 하여 피고 상고를 기각.",
+    "legal_rules": [
+     "소유 목적으로 신축·임대하던 건물의 일부를 자금압박으로 양도하였을 뿐 다른 부동산매매 실적이 없고 부가가치세법시행규칙 제1조 제1항의 요건(사업목적 표방 판매, 1과세기간 중 1회 이상 취득·2회 이상 판매)에도 해당하지 않으면 부동산매매업자로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "원고는 사실상의 부동산매매업자도 아니고, 부동산의 매매를 사업목적으로 나타내어 부동산을 판매했다고도 볼 수 없으며 또한 1과세기간중에 1회이상 부동산을 취득하고 2회이상 판매한 경우도 아니므로 원고를 부가가치세법 소정의 부동산매매업자라고 볼 수 없으므로"
+ },
+ {
+  "case": "88누2489",
+  "date": "1988-12-06",
+  "file": "대법원_1988-12-06_88누2489.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "외국법인이 국외(일본)에서 제공한 수출대행 용역에 부가가치세를 부과할 수 있는지(용역 제공 장소·과세권 범위)",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "용역을 제공하는 자가 외국인이고 용역제공행위 자체가 국외에서 이루어진 경우 부가가치세를 부과할 수 없다고 하여 피고 상고를 기각. 누가 사업자인지의 판단이 아니라 국외 제공 용역의 과세 여부 판단이다.",
+    "legal_rules": [
+     "용역을 제공하는 자가 외국인이고 그 용역제공행위 자체가 국외에서 이루어진 경우에는 부가가치세를 부과할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "법인세 부당행위계산 부인(오파수수료 기준율 7% 적용)의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고는 오파상으로 중개한 것이 아니라 일본 국내에서 수출업무만 대행한 것이어서 오파상수수료기준율을 적용한 수입 계산은 위법하다고 판단.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "용역을 제공하는 자가 외국인이고 그 용역제공행위 자체가 국외에서 이루어진 경우에는 부가가치세를 부과할 수 없다고 할 것이므로"
+ },
+ {
+  "case": "88누5754",
+  "date": "1989-02-14",
+  "file": "대법원_1989-02-14_88누5754.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "광업권을 취득하였다가 채광업을 경영한 일 없이 양도한 원고가 사업상 독립하여 재화를 공급하는 자인지",
+    "kind": "taxpayer",
+    "event_date": "1984-11-29",
+    "subject": "원고(광업권 양도인, 양수 회사의 대표이사)",
+    "premise_business": true,
+    "business_form": false,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원고는 광업권을 취득한 뒤 1984.11.29. 소외 회사에 양도할 때까지 석회석채광업을 경영한 사실이 없고 채광계획 인가·산림훼손허가신청 등 준비절차도 한 일이 없다. 원고가 대표이사인 소외 회사가 광업권을 양수하여 채광업을 경영하였더라도 원고 개인을 사업자로 볼 수 없다고 하여 과세처분을 위법하다고 본 원심을 정당하다고 하고 피고 상고를 기각.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 '사업상 독립하여 재화 또는 용역을 공급하는 자'란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로 재화 또는 용역을 공급하는 자를 말한다."
+    ]
+   }
+  ],
+  "quote": "부가가치세법 제2조 제1항 소정의 \"사업상 독립하여 재화 또는 용역을 공급하는 자\"라 함은 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속, 반복의 의사로 재화 또는 용역을 공급하는 자라고 풀이하여야 할 것이다"
+ },
+ {
+  "case": "88누11339",
+  "date": "1989-07-25",
+  "file": "대법원_1989-07-25_88누11339.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주택 건축·판매 목적으로 공장 대지·건물·기계장치를 일괄 경락받은 사업자가 불필요한 기계장치를 분리 매도한 것이 사업상 독립하여 재화를 공급한 것인지",
+    "kind": "taxpayer",
+    "event_date": "1984-05-21",
+    "subject": "원고(부동산임대·주택건축판매 사업자, 경락받은 기계장치 매도인)",
+    "premise_business": true,
+    "business_form": true,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원심은 건물건축과 관련 없는 기계장치 매도는 일회성·우연성에 그쳐 사업상 독립하여 재화를 공급한 경우가 아니라고 보아 처분을 위법하다고 하였다. 대법원은 부동산임대 및 주택건축판매를 사업목적으로 하는 원고가 주택 건축·판매 목적으로 매수한 것 중 택지조성에 불필요한 기계장치를 분리 매도한 것은 원고가 영위하는 사업의 범위 내에서 이와 관련 또는 부수하여 이루어진 재화의 공급이라고 하여 원심을 파기환송(대법원 법리 방향은 처분 전제가 맞다는 것). 계속·반복성 자체를 따로 인정한 것은 아니고 부수 공급 법리로 판단. 원고가 거래상대방으로부터 부가가치세를 징수한 사정도 언급.",
+    "legal_rules": [
+     "사업상 독립하여 재화 또는 용역을 공급하는 자란 부가가치를 창출해 낼 수 있을 정도의 사업형태를 갖추고 계속 반복적인 의사로 재화 또는 용역을 공급하는 자로서, 자기가 영위하는 사업에서 생산한 재화 또는 용역의 공급 자체를 사업으로 하는 자뿐만 아니라 그 사업의 범위 내에서 이와 관련 또는 부수하여 생산한 재화 또는 용역을 공급하는 자를 포함한다."
+    ]
+   }
+  ],
+  "quote": "사업상 독립하여 재화 또는 용역을 공급하는 자라 함은 부가가치를 창출해 낼 수 있을 정도의 사업형태를 갖추고 계속 반복적인 의사로 재화 또는 용역을 공급하는 자로서 자기가 영위하는 사업에서 생산해 낸 재화 또는 용역의 공급 자체를 사업으로 하는 자 뿐만 아니라 그 사업의 범위내에서 이와 관련 또는 부수하여 생산해 낸 재화 또는 용역을 공급하는 자를 포함하는 것이라 할 것이다"
+ },
+ {
+  "case": "89누2646",
+  "date": "1990-02-27",
+  "file": "대법원_1990-02-27_89누2646.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건축사무소 사무장으로 근무하면서 건설회사 명의를 빌려 상가신축공사를 도급받아 대금을 수령한 원고가 건설업을 영위하는 사업자인지",
+    "kind": "taxpayer",
+    "event_date": "1984-05-01",
+    "subject": "원고(건축사무소 사무장, 상가신축공사 수급인)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": "self",
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 원고가 1984.5.1. 도급계약을 체결하고(같은 날 건설회사 명의를 빌려 노임도급계약 체결) 1984.5.27.~12.6. 대금 117,300,000원을 수령한 사실만으로 건설업 사업자라고 보았다. 대법원은 건축사무소 사무장으로 근무하는 자라는 사실만으로는 사업형태를 갖추고 계속적·반복적 의사로 건설용역을 공급하는 사업자라고 단정하기에 미흡하고, 건축사무소의 실제 업무형태와 실적, 도급인과의 관계, 건축을 맡게 된 경위 등을 더 심리하였어야 한다며 심리미진·이유불비로 파기환송. event_date는 도급계약일(공급일 자체는 판결문에 없음). actor는 원고가 타인 명의를 빌려 스스로 계약하고 대금을 수령하였다는 원심 인정사실에 따른 것.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항은 영리목적의 유무에 불구하고 사업상 독립적으로 재화 또는 용역을 공급하는 자를 납세의무자로 규정하고, 이는 부가가치를 창출해 낼 수 있을 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로 재화 또는 용역을 공급하는 사업자를 가리킨다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "타인 명의로 면허받은 건설업에서 사실상 소득을 얻은 자에게 소득세를 부과할 수 있는지(소득세법 제7조 제1항 단서)",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소득세법 제7조 제1항 단서·시행령 제21조 제1호는 명의자에게 과세할 수 있다는 취지일 뿐 사실상의 귀속자에 대한 과세를 불허하는 취지가 아니라고 한 원심을 정당하다고 판단(소득세 쟁점).",
+    "legal_rules": [
+     "소득세법 제7조 제1항 단서, 같은법시행령 제21조 제1호는 건설업 면허 명의자에게 과세할 수 있다는 취지이지 실질과세 원칙을 배제하여 사실상의 귀속자에 대한 과세를 허용하지 않는다는 취지가 아니다."
+    ]
+   }
+  ],
+  "quote": "원고가 건축사무소의 사무장으로 근무하는 자라는 사실만으로 원고를 부가가치를 창출해 낼 수있을 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로 건설용역을 공급하는 사업자라고 단정하기에 미흡하며"
+ },
+ {
+  "case": "89누6952",
+  "date": "1990-04-24",
+  "file": "대법원_1990-04-24_89누6952.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양받은 토지에 임대 목적으로 건물을 신축하였다가 채무변제를 위해 토지·건물을 매각한 원고가 사업상 독립하여 재화를 공급하는 자인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(분양받은 토지와 신축 건물의 매도인)",
+    "premise_business": true,
+    "business_form": false,
+    "continuous": false,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원고는 3년 이내 건축 제한이 있는 분양 토지에 별다른 재산·직업 없이 생계 방편으로 건물을 지어 임대하기로 하고 사채를 얻어 신축하였으나 채무변제를 위해 부득이 대지와 건물을 매각하였다. 이러한 취득·신축·매매 경위에 비추어 원고가 사업형태를 갖추고 계속적·반복적 의사로 매도한 것이 아니라고 한 원심 판단을 수긍하고 피고 상고를 기각.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 '사업상 독립하여 재화 또는 용역을 공급하는 자'란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로 재화 또는 용역을 공급하는 자를 말한다."
+    ]
+   }
+  ],
+  "quote": "원고는 사업형태를 갖추고 계속적이고 반복적인 의사로 이 사건 토지 및 건물을 매도한 것이 아니라고 판단한 조치에 수긍이 가고"
+ },
+ {
+  "case": "90누1311",
+  "date": "1990-05-22",
+  "file": "대법원_1990-05-22_90누1311.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "약 5년간 10개 부동산을 신축·취득하여 7개를 단기 보유 후 양도한 원고의 행위가 부가가치세법상 부동산매매업에 해당하는지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(주택 등 부동산을 연이어 신축·양도한 자)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": true,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": true,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원고가 1983.8.25.~1988.11.18. 약 5년간 10회에 걸쳐 10개 부동산을 신축 취득하여 그중 7개를 양도하였고 보유기간이 20일~9개월의 단기간인 점, 규모 등에 비추어 수익을 목적으로 한 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있다고 보아 부가가치세·종합소득세 부과처분을 적법하다고 한 원심을 수긍하고 이 부분 원고 상고를 기각. 개별 양도일은 판결문에 없어 event_date는 null.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "원고와 공유하던 건물의 1/2 지분을 단 1회 원고와 공동으로 처분한 공유자(소외 1)가 부동산매매업자인지, 그 지분분 부가가치세까지 원고에게 부과할 수 있는지",
+    "kind": "taxpayer",
+    "event_date": "1988-07-01",
+    "subject": "소외 1(원고와 7번 건물을 공유한 공유자, 1/2 지분 양도인)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": false,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원심은 공유건물(7번) 양도에 따른 부가가치세 전부를 원고에게 부과한 처분을 적법하다고 하였다. 대법원은 소외 1은 단 1회 1/2 지분을 처분한 것에 불과하여 부동산매매업자로 볼 수 없고, 사업자인 원고와 공동으로 처분하였다는 사정만으로 부동산매매업자가 되는 것도 아니므로 원고를 공유물·공동사업에 관한 연대납세의무자로 볼 수 없어 소외 1 지분 부분에 한하여 처분이 위법하다고 하여 1988년 제2기분 중 그 부분을 파기환송. event_date는 과세기간(1988년 제2기) 첫날.",
+    "legal_rules": [
+     "사업자가 아닌 공유자가 사업자인 다른 공유자와 공동으로 그 지분을 단 1회 처분하였다는 사정만으로 부동산매매업자가 되는 것은 아니며, 이 경우 사업자인 공유자를 공유물 또는 공동사업에 관한 연대납세의무자로 보아 다른 공유자 지분에 대한 부가가치세까지 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 소외 1은 단 1회 위 7번 건물의 1/2지분을 처분한 것에 불과하였던 것으로 위 소외 1을 부가가치세법시행규칙 제1조 제1항 소정의 부동산매매업자라고 볼 수는 없다 할 것이고 또 그가 사업자로 인정되는 원고와 공동으로 그 지분을 처분하였다고 하더라도 그와 같은 사정만으로 위 소외 1이 부동산매매업자로 되는 것은 아니므로"
+ },
+ {
+  "case": "90누6958",
+  "date": "1991-02-22",
+  "file": "대법원_1991-02-22_90누6958.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "차량부품을 공급하고 거래징수를 하지 못한 공급자(원고)가 그 공급의 부가가치세 납세의무자인지(공급받는 자가 아니라)",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(차량부속품 도매·소매업 경영자, 차량부품 공급자)",
+    "premise_business": true,
+    "business_form": true,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "납세의무자는 사업상 독립적으로 재화·용역을 공급하는 사업자이고 공급받는 자는 담세자일 뿐이므로, 세금계산서 교부의 어려움 등 거래징수를 하지 못한 이유나 책임소재에 따라 납세의무자가 달라지지 않는다. 원심이 공급 상대방을 보험회사로 인정한 것은 잘못(피보험자)이나 사업자인 원고에게 납부의무가 있다는 결론에는 영향이 없다고 하여 원고 상고를 기각. 납세의무자는 법 규정으로 정해지고 세무공무원 재량으로 달리 정할 수 없다고도 판시. business_form은 '차량부속품의 도매 및 소매업을 경영하는 원고'라는 인정에 따른 것(사업형태를 따로 논증한 것은 아님).",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항은 사업상 독립적으로 재화·용역을 공급하는 자(사업자)를 납세의무자로 하고 있고, 제15조의 거래징수 규정은 부가가치세 상당액을 공급받는 자에게 전가시켜 최종소비자에게 부담시키겠다는 취지에 불과하여 공급받는 자가 거래상대방이나 국가에 대하여 부가가치세를 지급·납부할 의무가 있는 것이 아니며, 거래징수를 하지 못한 이유나 책임소재에 따라 납세의무자가 달라지지 않는다.",
+     "부가가치세 납세의무자는 법의 규정에 의하여 정하여지는 것이고 세무공무원의 재량에 의하여 달리 정할 수 있는 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "부가가치세법 제2조 제1항은 사업상 독립적으로 재화 및 용역을 공급하는 자(사업자)를 부가가치세 납세의무자로 하고 있으므로(따라서 공급을 받는 자는 이른바 재정학상의 담세자이고 조세법상의 납세의무자가 아니다)"
+ },
+ {
+  "case": "90누7388",
+  "date": "1991-04-09",
+  "file": "대법원_1991-04-09_90누7388.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자신이 대표이사인 회사에 두 차례 광학기자재를 매도한 원고가 사업상 독립적으로 재화를 공급하는 자인지",
+    "kind": "taxpayer",
+    "event_date": "1987-06-20",
+    "subject": "원고(소외 회사의 대표이사, 광학렌즈·부품·기계장치 매도인)",
+    "premise_business": true,
+    "business_form": false,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원고는 1987.6.20.과 9.15. 두 차례 광학렌즈 및 부품, 기계장치를 대금 27억 원과 384,282,175원에 매도하였다. 원심은 물품이 상당한 전문지식을 요하고 양이 트럭 4,5대분으로 많으며 대금이 다액인 점에 비추어, 별도의 사업장을 경영하는 등 사업형태를 갖추고 있지 않고 매도 횟수가 2회에 불과하더라도 사업상 독립적으로 재화를 공급하는 자에 해당한다고 하였고, 대법원은 이를 수긍하여 원고 상고를 기각. 계속·반복성은 '2회에 불과하다 하더라도'라고만 하여 따로 인정·부정하지 않았으므로 null.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "비록 원고가 별도의 사업장을 경영하고 있는 등 사업형태를 갖추고 있지 아니하며 매도 횟수가 2회에 불과하다 하더라도, 부가가치세법 제2조 소정의 사업상 독립적으로 재화를 공급하는 자에 해당하므로"
+ },
+ {
+  "case": "90누10209",
+  "date": "1991-04-23",
+  "file": "대법원_1991-04-23_90누10209.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "자동차부품을 공급하고 부가가치세를 거래징수하지 않은 공급자(원고)가 그 공급의 납세의무자인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(자동차부품 공급자)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "사업자가 공급받는 자로부터 실제로 거래징수를 하였는지, 거래징수를 하지 못한 데 대한 책임 유무, 징수 가능성 등을 따져 납세의무 유무를 가릴 것이 아니라고 하였다. 원심이 공급받은 자를 보험회사로 인정한 것은 잘못(보험계약자·피보험자)이나 원고의 납세의무 존부·범위가 달라지지 않으므로 부과처분이 적법하다는 원심 결론은 정당하다고 하여 원고 상고를 기각. 원심의 면세대상 아님 판단(법 제12조 제1항 제10호)도 언급되나 대법원이 따로 판단하지는 않음.",
+    "legal_rules": [
+     "사업상 독립적으로 재화 또는 용역을 공급하는 자는 부가가치세 납세의무가 있고, 제15조의 거래징수 규정이 있다 하여 공급받는 자가 부가가치세를 지급·납부할 의무가 있는 것은 아니므로, 실제 거래징수 여부나 거래징수를 하지 못한 책임 유무, 징수 가능성 등을 따져 납세의무 유무를 가릴 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "사업자가 공급을 받는 자로부터 실제로 거래징수를 하였는지의 여부나 그 거래징수를 하지 못한 데 대한 책임의 유무, 징수 가능성 등을 따져 납세의무의 유무를 가릴 것은 아니라 할 것이다."
+ },
+ {
+  "case": "90누9155",
+  "date": "1991-04-23",
+  "file": "대법원_1991-04-23_90누9155.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부과처분 전에 한 이의신청으로 전심절차를 거친 것으로 볼 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세 전 통지를 받고 부과처분을 예견하여 한 이의신청을 부과처분 후 기각함에 따라 심사·심판청구를 거친 경우 이의신청을 거친 것으로 본 원심을 정당하다고 판단(절차).",
+    "legal_rules": [
+     "과세 전 조사내용통지 등을 받고 부과처분을 예견하여 한 이의신청을 과세관청이 부과처분 후 그 당부를 판단하여 기각하고 그에 대한 심사·심판청구를 거쳐 제소한 경우 그 부과처분에 대하여 이의신청을 거친 것으로 본다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "약 2년 사이 주택 5동을 신축 판매한 원고의 행위 중 처음 2회의 거래도 부가가치세 과세요건인 건설업(사업)에 해당하는지",
+    "kind": "taxpayer",
+    "event_date": "1986-07-01",
+    "subject": "원고(주택 5동을 신축 판매한 자)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": true,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": true,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원심은 1986.2.26.~1988.3.18. 주택 5동 신축 판매 중 목록 1,2 거래는 소득세법기본통칙(1과세기간 내 1동 이상 신축·2동 이상 판매) 등에 비추어 사업성이 없다고 보아 그에 대한 부가가치세 등 부과처분을 취소하였다. 대법원은 5동의 신축양도행위는 모두 수익을 목적으로 한 것으로 계속성과 반복성이 있는 사업활동으로 보기에 충분하고 처음 2회만 달리 볼 사정이 없으며 기본통칙만으로 사업성을 부정할 근거가 되지 못한다고 하여 1986년 2기분 및 1987년 1기분 부가가치세 부과처분 취소 부분을 파기환송(대법원 법리 방향은 처분 전제가 맞다는 것). event_date는 문제된 과세기간(1986년 2기) 첫날.",
+    "legal_rules": [
+     "부동산의 신축양도가 사업소득세 및 부가가치세의 과세요건인 건설업에 해당하는지는 그 신축양도행위가 수익을 목적으로 하고 그 규모, 횟수, 양태 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 판단하여야 한다.",
+     "소득세법기본통칙이 1과세기간 내 2동 이상 주택을 판매한 경우를 건설업으로 보도록 하고 있다는 것만으로 일련의 거래 중 일부 거래의 사업성을 부정할 근거가 되지 못한다."
+    ]
+   },
+   {
+    "id": "3",
+    "summary": "종합소득세 등 추계조사결정의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "추계조사결정의 합리성·타당성에 관한 입증이 없고 소송 중 장부 등이 제출된 사정을 들어 종합소득세 등 추계조사결정이 위법하다고 한 원심을 수긍(소득세·추계).",
+    "legal_rules": []
+   }
+  ],
+  "quote": "부동산의 신축양도가 사업소득세 및 부가가치세의 과세요건인 건설업에 해당하는 여부는 그 신축양도행위가 수익을 목적으로 하고 그 규모, 횟수, 양태 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지의 여부 등을 고려하여 사회통념에 따라 판단하여야 할 것인바"
+ },
+ {
+  "case": "90누8442",
+  "date": "1991-05-28",
+  "file": "대법원_1991-05-28_90누8442.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "건축설계사무소에 근무하면서 건설회사 명의만 빌려 노무도급계약을 체결하고 용역을 제공하여 대가를 받은 원고가 사업상 독립하여 용역을 공급하는 자인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(건축설계사무소 근무자, 명의를 빌린 노무도급 용역 제공자)",
+    "premise_business": true,
+    "business_form": false,
+    "continuous": false,
+    "independent": null,
+    "actor": "self",
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원심은 원고가 건설회사 명의만을 빌려 소외 회사와 노무도급계약을 체결하고 용역을 제공하고 대가를 받은 사실을 인정하면서도, 원고가 사업형태를 갖추고 계속적·반복적 의사로 재화·용역을 공급하는 사업자에 해당한다고 볼 자료가 없다고 하여 과세처분을 위법하다고 하였다. 대법원은 시간적 경과가 요구되는 단 한 번의 용역을 공급할 의사로 용역을 제공하는 경우까지 계속적으로 공급할 의사가 있었다고 할 수 없다는 법리를 밝히고 원심의 증거판단과 결론을 수긍하여 피고 상고를 기각. business_form·continuous는 '해당한다고 볼 자료가 없다'는 판단에 따른 것.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 '사업상 독립하여 재화 또는 용역을 공급하는 자'란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로 재화 또는 용역을 공급하는 자를 말한다.",
+     "계속적이고 반복적으로 재화 또는 용역을 공급한다 함은 여러 차례의 재화 또는 용역의 공급이 계속 반복된다는 뜻이고, 시간적 경과가 요구되는 단 한 번의 용역을 공급할 의사로 용역을 제공하는 경우에까지 계속적으로 용역을 공급할 의사가 있었다고 할 수는 없다."
+    ]
+   }
+  ],
+  "quote": "여기서 계속적이고 반복적으로 재화 또는 용역을 공급한다 함은 여러차례의 재화 또는 용역의 공급이 계속 반복된다는 뜻이고 시간적 경과가 요구되는 단 한번의 용역을 공급할 의사로 용역을 제공하는 경우에까지 계속적으로 용역을 공급할 의사가 있었다고 할 수는 없는 것이다."
+ },
+ {
+  "case": "92누5225",
+  "date": "1992-07-24",
+  "file": "대법원_1992-07-24_92누5225.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "공동으로 신축한 건물을 준공 직후 1인에게 단 1회 양도한 원고들이 부가가치세법상 부동산매매업자(사업자)인지",
+    "kind": "taxpayer",
+    "event_date": "1989-10-19",
+    "subject": "원고들(공동으로 신축한 건물을 소외 1에게 양도한 공유자 2인)",
+    "premise_business": true,
+    "business_form": false,
+    "continuous": false,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "unlawful",
+    "holding_reason": "not_business",
+    "holding_note": "원심은 건물 규모가 크고(지하 1층 지상 5층, 연면적 1,156.76㎡) 준공검사 후 1주일 정도 만에 양도한 점을 들어 매매 의사로 신축·매도한 것으로 추정하여 처분을 적법하다고 하였다. 대법원은 원고들이 사채 등으로 신축하여 일부는 거주하고 나머지는 임대하다가 자금사정으로 부득이 전체를 1인에게 양도한 것이고, 단 1회 양도하였을 뿐 다른 부동산 매매 실적이 없으며 광고·사무실 설치·판매중개인 활용 등 영업적 활동이 전혀 없어 사업형태를 갖추고 계속적·반복적 의사로 부동산매매업을 영위하였다고 볼 수 없고(매매차익을 노린 판매 목적 신축이 아니라 생계 방편으로 신축·일시 소유한 것으로 짐작), 시행규칙 제1조 제1항 요건에도 해당하지 않는다고 하여 납세의무자 법리오해로 파기환송(대법원 법리 방향은 처분 전제가 틀렸다는 것). event_date는 건물 지분 이전등기일 중 빠른 날.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항의 독립하여 재화 또는 용역을 공급하는 자란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로 재화 또는 용역을 공급하는 자이다.",
+     "건물이 비교적 대규모이고 단기간 보유하였다는 사정만으로 그 양도행위를 부가가치세 과세대상 거래(부동산매매업)로 단정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "원고들이 일정한 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로서 부동산매매업을 영위하였다고는 도저히 보기 어렵고, 오히려 이 사건 건물은 원고들이 단기간의 매매차익의 취득을 노려 판매를 목적으로 신축 소유하게 된 것이 아니라 생계를 위한 방편으로 신축하여 일시 소유하다가 자금사정 등에 의하여 이를 양도처분하게 된 것이라고 짐작이 간다."
+ },
+ {
+  "case": "93누1053",
+  "date": "1993-05-11",
+  "file": "대법원_1993-05-11_93누1053.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대지·건물을 취득해 건물을 철거·신축한 뒤 단기간에 양도하는 거래를 반복한 원고가 부동산매매업자(사업자)인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(대지와 신축건물 양도인)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": true,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원고는 대지와 지상건물을 취득한 후 3개월여 만에 건물을 철거하고 지하 1층 지상 4층 근린생활시설 및 주택을 신축한 다음 1개월여 만에 대지와 함께 양도하였고, 그 전에도 1982년부터 약 6년 동안 7회에 걸쳐 같은 방식의 거래를 하였으며 이후에도 유사한 거래를 하였다. 원고는 부동산매매업의 일환으로 양도하였다고 본 원심을 정당하다고 하여 원고 상고를 기각. 문제된 양도일은 판결문에 없음.",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항 소정의 사업상 독립하여 재화 또는 용역을 공급하는 자란 부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고 계속적이고 반복적인 의사로 재화 또는 용역을 공급하는 사업자를 가리킨다."
+    ]
+   }
+  ],
+  "quote": "그 전에도 1982년부터 약 6년 동안 7회에 걸쳐 대지와 그 지상건물을 취득한 다음 곧 지상건물을 철거하고 건물을 신축하여 그 대지와 신축건물을 양도한 데다가 이 사건 이후에도 유사한 거래를 하였다면 원고는 부가가치세법상의 부동산매매업의 일환으로 이 사건 대지와 그 지상 신축건물을 양도하였다고 할 것이므로"
+ },
+ {
+  "case": "94누8969",
+  "date": "1994-12-09",
+  "file": "대법원_1994-12-09_94누8969.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "분양받은 택지를 6필지로 분할하여 주택 6동을 신축·처분한 원고의 행위가 부가가치세 과세요건인 건설업(사업)에 해당하고 실질적으로 원고가 한 것인지",
+    "kind": "taxpayer",
+    "event_date": "1989-01-01",
+    "subject": "원고(주택 6동을 신축양도한 자)",
+    "premise_business": true,
+    "business_form": null,
+    "continuous": true,
+    "independent": null,
+    "actor": "self",
+    "group_entity": null,
+    "profit_motive": true,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "주택 6동의 신축양도가 명의상으로는 물론 실질에 있어서도 원고에 의하여 이루어진 것이라고 본 원심을 수긍하였다. 택지를 6필지로 분할하여 주택 6동을 신축한 다음 1989년과 1990년에 걸쳐 모두 처분한 것은 당초부터 수익을 목적으로 계속적·반복적으로 행하여진 것으로 인정하기에 충분하다고 하고, 건설업 면허나 허가를 받아 경영하였을 것을 요하지 않는다고 하여 이 부분 상고이유를 배척. 다만 부가가치세 부과처분 부분은 쟁점 3(국민주택 면세)의 이유로 파기환송. event_date는 '1989년'만 판결문에 있어 그 해 첫날로 적음(구체적 공급일 없음).",
+    "legal_rules": [
+     "주택의 신축양도가 사업소득세 및 부가가치세의 과세요건인 건설업에 해당하는지는 그 신축양도행위가 수익을 목적으로 하고 그 규모, 횟수, 태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 판단하여야 하고, 반드시 건설업법에 의한 면허를 받거나 지방자치단체로부터 허가 등을 받아 사업을 경영하였을 것을 요하지 않는다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "결정근거 미송부의 절차 위법, 세법해석 기준·소급과세 금지 위반 여부, 소득세법상 명의자과세 규정 적용 잘못 주장",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "결정근거 열람·교부 요구가 없었던 이상 미송부로 위법하다 할 수 없고, 사후 조사로 실질에 맞게 과세한 것이 세법해석 기준 위반이나 소급과세가 아니라고 한 원심을 수긍. 원고가 실제 건설업을 한 것으로 인정되는 이상 명의자과세 규정 적용이 잘못이라는 사정만으로 처분이 위법하지 않다고 판단.",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "summary": "구 조세감면규제법 제74조 제1항 제1호의 부가가치세 면제대상 '국민주택'의 의미(면세)",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "국민주택기금 지원 여부를 불문하고 1세대당 85㎡ 이하이면 조세감면규제법상 국민주택에 해당하여 면세되고, 국민주택 자체의 공급은 건설업 면허·등록업자가 공급하는 경우로 한정되지 않는다고 하여, 이를 심리하지 않은 원심을 부가가치세 부분에 한하여 파기환송.",
+    "legal_rules": [
+     "구 조세감면규제법(1993.12.31. 법률 제4666호로 전문 개정되기 전의 것) 제74조 제1항 제1호의 국민주택은 국민주택기금 지원 여부를 불문하고 1호 또는 1세대당 85㎡ 이하이면 해당하고, 국민주택 자체의 공급은 건설업 면허자·주택건설촉진법 등록자가 공급하는 경우만을 말하는 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "주택의 신축양도가 사업소득세 및 부가가치세의 과세요건인 건설업에 해당하는 지 여부는 그 신축양도행위가 수익을 목적으로 하고 그 규모, 횟수, 태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지의 여부 등을 고려하여 사회통념에 따라 판단하여야 하는 것이고, 반드시 건설업법에 의한 면허를 받거나 지방자치단체로부터 허가 등을 받아 사업을 경영하였을 것을 요하는 것은 아니다."
+ },
+ {
+  "case": "94누11712",
+  "date": "1994-12-23",
+  "file": "대법원_1994-12-23_94누11712.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토사석 채취 목적으로 토지를 1년 이상 임대하고 1억 8천만 원을 받은 토지소유자(원고)가 사업상 독립하여 용역을 공급하는 자인지",
+    "kind": "taxpayer",
+    "event_date": "1990-11-22",
+    "subject": "원고(숙박업 종사자, 토사석 채취용 토지 임대인)",
+    "premise_business": true,
+    "business_form": false,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원고는 1990.11.22. 소유 토지 약 15,000여 평을 임대하여 1991.12.30.까지 토사석을 채취하게 하는 계약을 체결하고 계약금 8천만 원, 1991.1.5. 잔금 1억 원을 수령하였다. 임대 목적, 1년 이상의 기간, 넓은 면적, 비교적 고액인 대가에 비추어, 원고가 부동산임대를 위한 별도의 사업장을 경영하는 등 사업형태를 갖추고 있지 않고 종전에 부동산을 임대한 사실이 없더라도 사업상 독립하여 용역을 공급하는 자에 해당한다고 한 원심을 정당하다고 하여 원고 상고를 기각. 계속·반복성은 따로 인정·부정하지 않음. event_date는 임대계약 체결일.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "토사석 채취를 위한 토지 임대가 부가가치세 과세대상인 용역의 공급인지",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "토사석채취를 위한 토지의 임대를 과세대상인 용역의 공급으로 본 원심을 정당하다고 판단(공급 해당 여부).",
+    "legal_rules": []
+   }
+  ],
+  "quote": "비록 원고가 부동산임대를 위한 별도의 사업장을 경영하고 있는 등 사업형태를 갖추고 있지는 아니하며 종전에 부동산을 임대한 사실이 없다고 하더라도 원고는 부가가치세법 제2조 소정의 사업상 독립하여 용역을 공급하는 자에 해당된다고 판단한 다음"
+ },
+ {
+  "case": "96누13941",
+  "date": "1998-03-10",
+  "file": "대법원_1998-03-10_96누13941.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 부가가치세법(1993. 12. 31. 법률 제4663호로 개정되기 전의 것)",
+   "law_promulgation_no": "4663"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부가가치세 부과처분(증액경정처분) 전에 분양계약이 합의해제되고 대금이 반환된 경우 재화의 공급이 있었다고 볼 수 있는지(공급 해당 여부·처분 기준시)",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증액경정처분이 있으면 당초 처분은 흡수·소멸하므로 증액경정처분 전의 합의해제는 부과처분 전의 합의해제에 해당하고, 부과처분 전에 재화공급계약이 합의해제되어 공급대가까지 모두 반환되었다면 재화의 공급은 처음부터 없었던 것이 되어 부과처분은 위법하다고 한 원심을 수긍하고 피고 상고를 기각. 누가 사업자인지에 관한 판단은 없음(제2조 제1항은 참조조문으로만 인용).",
+    "legal_rules": [
+     "증액경정처분이 되면 당초 처분은 증액경정처분에 흡수되어 소멸하고 증액경정처분만이 존재한다.",
+     "부과처분의 위법성 판단 기준시기는 처분 당시이고, 부가가치세 부과처분 전에 재화공급계약이 합의해제되고 공급대가까지 모두 반환되었다면 재화의 공급은 처음부터 없었던 것으로 보아야 하므로 이를 과세원인으로 하는 부과처분은 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세관청이 부가가치세의 부과처분을 하기 전에 재화공급계약이 합의해제 되고, 그 공급대가까지 모두 반환되었다면 재화공급계약의 효력은 소급적으로 소멸하여 재화의 공급은 처음부터 없었던 것으로 보아야 하므로, 이를 과세원인으로 하는 부가가치세의 부과처분은 할 수 없다 할 것이다"
+ },
+ {
+  "case": "97누14927",
+  "date": "1999-07-09",
+  "file": "대법원_1999-07-09_97누14927.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "식당·운동시설 등을 갖추고 회원 및 동반 비회원에게 사용하게 하고 회비·식대 등을 받은 비영리 사단법인(원고)이 사업상 독립적으로 용역을 공급하는 자인지",
+    "kind": "taxpayer",
+    "event_date": null,
+    "subject": "원고(비영리 사단법인인 사교클럽)",
+    "premise_business": true,
+    "business_form": true,
+    "continuous": null,
+    "independent": true,
+    "actor": "self",
+    "group_entity": null,
+    "profit_motive": false,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "lawful",
+    "holding_reason": "is_business",
+    "holding_note": "원고는 문화교류·친목 등을 목적으로 설립된 비영리 사단법인으로 식당·수영장·운동시설·사우나를 갖추고 회원 및 회원이 동반한 비회원에게 사용하게 하면서 가입비·기여금·최저부담금·월회비·식대를 받았다. 대법원은 용역을 공급받는 상대방이 주로 회원들이더라도 원고는 자기계산 및 자기책임하에 용역을 공급한 것이므로 사업상 독립하여 용역을 공급하는 자에 해당하고, 설립목적이 그러한 용역 공급에 있지 않더라도 달리 볼 수 없다고 하여 과세처분이 적법하다는 원심 결론을 정당하다고 하고 원고 상고를 기각. 원심의 회원권 임의양도 가능 인정은 잘못이나 결과에 영향 없음. business_form은 '식당·운동시설 등을 갖추고'라는 인정에, profit_motive는 비영리 사단법인이라는 인정에 따른 것(제2조 제1항은 영리 목적 유무를 불문한다고 설시). 문제된 과세기간은 판결문에 명시되지 않음(1989~1994년 수입·지출 수치만 있음).",
+    "legal_rules": [
+     "부가가치세법 제2조 제1항은 영리 목적의 유무에 불구하고 사업상 독립적으로 재화 또는 용역을 공급하는 자는 부가가치세를 납부할 의무가 있다고 규정한다.",
+     "시설을 갖추고 회원 등에게 사용하게 하는 용역을 자기계산 및 자기책임하에 공급하였다면, 공급받는 상대방이 주로 회원들이고 설립목적이 그러한 용역의 공급에 있지 않더라도 사업상 독립하여 용역을 공급하는 자에 해당한다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "회원들로부터 받은 회비 등(반환되지 않는 가입비·기여금·최저부담금·월회비)이 용역의 대가로서 과세표준에 포함되는지",
+    "kind": "other",
+    "event_date": null,
+    "subject": null,
+    "premise_business": null,
+    "business_form": null,
+    "continuous": null,
+    "independent": null,
+    "actor": null,
+    "group_entity": null,
+    "profit_motive": null,
+    "registered": null,
+    "trust": null,
+    "trust_set_date": null,
+    "trust_role": null,
+    "security_disposal": null,
+    "designated_developer": null,
+    "settlor_name": null,
+    "settlor_control": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "식대 및 회비 등은 용역과 경제적 대가관계가 있으므로 과세표준에는 식대뿐 아니라 회비 등도 포함된다고 판단(과세표준·대가관계).",
+    "legal_rules": [
+     "회원제 시설 이용 용역과 경제적 대가관계에 있는 회비 등은 과세표준에 포함된다."
+    ]
+   }
+  ],
+  "quote": "위 용역을 공급받는 상대방이 주로 회원들이라고 하더라도 원고는 자기계산 및 자기책임하에 용역을 공급한 것이므로 사업상 독립하여 용역을 공급하는 자에 해당한다 할 것이고, 원고가 내세운 설립목적이 위와 같은 용역의 공급에 있지 않다 하더라도 달리 볼 수는 없으며"
+ }
+]

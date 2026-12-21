@@ -27,7 +27,7 @@ def «84누629-1» : Facts := { date := 19810401, premise := some true, form := 
 def «86누216-1» : Facts := { date := 19860909, dateIsJudgment := true, premise := some true, form := some false, continuous := some false }
 
 /-- 86누493-1 (선고 19860923). 모가 원고들이 상속받은 대지 위에 원고들 명의로 건물을 짓고 자녀들의 생계유지를 위하여 모 명의로 정비사업허가를 받아 경영하였다. 원고들의 모에 대한 대지·건물 임대용역의 공급은 사업상의 목적이 아니라 가족 구성원으로서 가계를 관리·유지하기 위한 목적에서 이루어진 것이어서 사업상 독립적으로 용역을 공급하는 자에 해당하지 않는다고 본 원심을 수긍하였다. 사업 -/
-def «86누493-1» : Facts := { date := 19860923, dateIsJudgment := true, premise := some true }
+def «86누493-1» : Facts := { date := 19860923, dateIsJudgment := true, premise := some true, profit := some false }
 
 /-- 86누622-1 (선고 19870120). 사업자에는 당해 공급 자체를 사업으로 하는 자뿐 아니라 자기 사업의 범위 내에서 이와 관련 또는 부수하여 공급하는 자도 포함된다. 점포 분양은 원고가 영위하는 사업의 범위 내에서 관련·부수하여 이루어진 재화의 공급이므로 원고에게 납세의무가 있다는 취지의 원심을 정당하다고 하여 원고 상고를 기각하였다. 처분은 환급거부처분이며 판결문에 처분사유의 상세는 없으나 -/
 def «86누622-1» : Facts := { date := 19840201, premise := some true }
