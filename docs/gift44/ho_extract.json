@@ -1,0 +1,1388 @@
+[
+ {
+  "case": "80누14",
+  "date": "1980-09-09",
+  "file": "대법원_1980-09-09_80누14.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "등기원인을 증여로 한 소유권이전등기가 명의신탁 재산의 환원에 불과하여 증여가 아닌지(일반적인 증여 사실인정)",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "공동매수인 1인 명의로 신탁해 둔 토지 중 원고 매수부분을 원고 앞으로 이전하면서 등기원인만 증여로 한 것은 원고 재산의 환원일 뿐 증여가 아니라고 본 원심을 지지하였다. 배우자등 양도재산·취득자금 증여추정과 무관하다.",
+    "legal_rules": [
+     "등기원인이 증여로 되어 있어도 자기가 매수한 재산을 자기 앞으로 환원하는 의사로 한 것이면 증여받은 것으로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "이는 위 소외 정효현이 무상으로 그의 재산을 원고에게 이전한 의사로서 한 것이 아니라 원고가 매수한 원고의 재산을 원고 앞으로 환원하는 의사로서 한 것이어서 새로운 양도행위를 한다는 의사가 없었을 뿐만 아니라"
+ },
+ {
+  "case": "82누223",
+  "date": "1983-09-27",
+  "file": "대법원_1983-09-27_82누223.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여세 부과권의 소멸시효 기산일(신고서 제출기간) 및 특수관계자로부터 저가 양수한 비상장주식의 시가 평가",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "소멸시효는 수증일부터 3월이 지난 다음날부터 기산한다고 하여 시효완성 주장을 배척하고, 특수관계자로부터의 저가 양수에 따른 차액 증여 간주와 주식 평가방법을 정당하다고 본 원심을 지지하였다. 배우자등 양도재산·취득자금 증여추정 쟁점은 아니다.",
+    "legal_rules": [
+     "구 상속세법 제20조 제1항의 신고서 제출기간은 납세자의 이익을 위한 기간이므로 그 기간 경과 전에는 부과권을 행사할 수 없다.",
+     "증여세 부과권의 소멸시효는 수증일로부터 3월이 경과한 다음날부터 기산한다."
+    ]
+   }
+  ],
+  "quote": "법 제20조 제1항의 신고서 제출기간은 납세자의 이익을 위한 기간이라고 풀이함이 상당하고, 따라서 그 기간이 경과하기 전에 과세관청이 증여세부과권을 행사함은 납세자의 이익을 박탈하는 것이 되어 허용될 수 없다"
+ },
+ {
+  "case": "85누751",
+  "date": "1985-11-26",
+  "file": "대법원_1985-11-26_85누751.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "대표이사가 전무이사·공장장에게 주식을 저가로 양도한 것이 특수관계자에 대한 현저한 저가양도(상속세법 제34조의2)에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "1주당 평가액 3,154원인 주식을 1,000원에 취득한 것은 동일직장관계에 있는 특수관계자에게 현저히 저렴한 가액으로 양도한 거래에 해당한다고 본 원심을 지지하였다. 저가양도 증여의제(제34조의2) 쟁점으로 배우자등 양도재산·취득자금 증여추정이 아니다. 제34조는 참조조문에만 있다.",
+    "legal_rules": [
+     "회사의 전무이사·공장장과 대표이사 사이의 주식 양도는 동일직장관계에 있는 특수관계자 사이의 거래에 해당한다."
+    ]
+   }
+  ],
+  "quote": "피고가 원고들과 위 소외인들간의 위 주식양도는 동일직장관계에 있는 특수관계자에게 현저하게 저렴한 가액으로 양도한 거래에 해당한다 하여 상속세법 제34조의 2의 규정에 따라 부과한 이 사건 과세처분은 적법하다는 취지로 판단하고 있다."
+ },
+ {
+  "case": "86누25",
+  "date": "1986-07-08",
+  "file": "대법원_1986-07-08_86누25.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여세 납세의무 성립시기(증여재산 취득시기: 가등기시인지 본등기시인지)와 부과권 시효",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여의 의사표시가 가등기시에 있었더라도 증여세 납세의무는 증여재산을 취득한 때(원고 명의 소유권이전등기 경료일 1983. 2. 28.)에 성립한다고 보아 시효소멸 주장을 배척한 원심을 지지하였다. 증여추정 쟁점이 아니다.",
+    "legal_rules": [
+     "증여세 납세의무는 증여재산을 취득한 때에 성립한다."
+    ]
+   }
+  ],
+  "quote": "증여의 의사표시는 가등기시인 1973.4.6에 있었다고 본다 하더라도 원고가 수증재산을 취득한 시기는 원고명의의 본등기가 경료된 1983.2.28이며, 증여세는 증여재산을 취득한 때에 성립된다 할 것이므로"
+ },
+ {
+  "case": "86누263",
+  "date": "1986-09-23",
+  "file": "대법원_1986-09-23_86누263.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비상장주식의 시가 산정방법과 보충적 평가방법 적용 요건의 입증책임(재산 평가)",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "매매실례 등으로 시가를 산정하기 어렵다는 점의 증명 없이 보충적 평가방법으로 주식가액을 산출해 차액을 증여로 본 과세처분은 위법하다고 한 원심을 지지하였다. 재산 평가 쟁점이다.",
+    "legal_rules": [
+     "비상장주식도 객관적 교환가치를 적정하게 반영한 매매실례가 있으면 그 가격이 시가이고, 그런 실례가 없거나 시가 산정이 어려울 때 비로소 보충적 평가방법에 의한다.",
+     "시가를 산정하기 어려워 보충적 평가방법을 택할 수밖에 없었다는 점의 입증책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "증여당시의 시가를 산정하기 어려워서 보충적인 평가방법을 택할 수 밖에 없었다는 점에 관한 입증책임은 과세처분의 적법성을 내세우는 과세관청에 있다함이 당원의 견해이다"
+ },
+ {
+  "case": "87누41",
+  "date": "1987-05-12",
+  "file": "대법원_1987-05-12_87누41.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여세 과세대상 재산이 취득원인무효 판결로 당초 소유자에게 환원된 경우 증여세 과세 가부(상속세법 제29조의2)",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "시부·시삼촌 지분이 1983. 3. 31. 원고 앞으로 이전등기되자 그 관계를 이유로 증여가 있었다고 보아 1985. 2. 23. 과세하였으나, 그 등기가 무권한자에 의한 것으로 말소판결을 받아 말소되었으므로 유효한 증여를 전제로 한 처분은 위법하다고 한 원심을 지지하였다. 판결은 제29조의2(증여에 의한 재산취득)만을 판단하였고 배우자등 양도재산 증여의제 규정(제34조)의 적용 여부는 판단하지 않았다.",
+    "legal_rules": [
+     "증여세 과세대상이 된 재산이 취득원인 무효의 판결에 의하여 당초 소유자에게 환원되면 법률상 증여가 없었던 것이 되므로 증여세를 과세할 수 없다."
+    ]
+   }
+  ],
+  "quote": "증여세과세대상이 된 재산이 취득원인무효의 판결에 의하여 당초 소유자에게 환원되면 법률상 증여가 없었던 것이 되므로 증여세를 과세할 수 없다고 할 것인바"
+ },
+ {
+  "case": "87누95",
+  "date": "1987-07-07",
+  "file": "대법원_1987-07-07_87누95.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "처가 남편 명의로 분양받은 건물을 처 명의로 환원(남편 명의 무효인 제2보존등기에 터잡아 매매 원인 이전등기)한 것이 상속세법 제34조 제1항의 재산의 양도인지",
+    "kind": "transfer44",
+    "event_date": "1984-10-02",
+    "assessment_date": null,
+    "basis": "spouse_transfer",
+    "transferee_is_spouse_or_lineal": true,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": "ordinary",
+    "registered_exchange": false,
+    "consideration_proven": null,
+    "transfer_void": true,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "unlawful",
+    "holding_reason": "transfer_void",
+    "holding_note": "피고는 남편이 1984. 10. 2. 원고(처) 앞으로 소유권이전등기를 하였다는 이유로 제34조 제1항에 따라 증여로 간주해 과세하였다. 원심은 남편 명의 제2보존등기가 실체관계에 부합하지 않는 무효의 이중등기여서 이에 터잡은 원고 명의 이전등기도 효력이 없고, 분양 권리자 명의 변경도 원고가 남편에게 신탁했던 분양명의를 되돌린 것에 불과하여 양도가 없었다고 보아 처분을 위법하다고 하였고, 대법원은 이를 정당하다고 하여 피고의 상고를 기각하였다.",
+    "legal_rules": [
+     "처가 애초부터 남편 명의로 분양받아 분양대금을 납부해 오다가 그 분양자 명의를 자기 앞으로 환원한 것은 상속세법 제34조 제1항의 재산의 양도가 아니다.",
+     "동일 건물에 소유명의자를 달리한 보존등기가 중복된 경우 실체관계에 부합하지 않는 후등기는 무효이고, 추인으로 유효가 되지 않는다."
+    ]
+   }
+  ],
+  "quote": "원고가 애초부터 이 사건 건물을 그 남편인 강대석 명의로 분양을 받고 그 분양대금을 납부하여 오다가 판시와 같은 경위를 거쳐 그 분양자명의를 다시 원고앞으로 환원한 것이라면 이를 상속세법 제34조 제1항의 재산의 양도가 있었다 할 수는 없는 것이며"
+ },
+ {
+  "case": "87누821",
+  "date": "1987-11-24",
+  "file": "대법원_1987-11-24_87누821.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여를 원인으로 한 소유권이전등기가 위조 계약서에 의한 원인무효인 경우 증여에 의한 재산취득(상속세법 제29조의2)이 있는지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여계약서가 위조되어 경료된 원고 명의 등기는 원인무효이고 달리 증여 사실을 인정할 증거가 없으므로 부과처분이 위법하다고 한 원심을 지지하였다. 원상회복을 증여계약 해제 형식으로 하였더라도 같다. 일반적인 증여 사실인정 쟁점으로 증여추정 규정의 적용 판단은 없다.",
+    "legal_rules": [
+     "증여를 원인으로 한 소유권이전등기가 원인무효이면, 그 후 원상회복의 방법으로 증여계약 해제의 형식을 취하였더라도 타인의 증여에 의하여 재산을 취득하였다고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "증여를 원인으로 하여 경료된 원고명의의 이 사건 소유권이전등기가 원인무효인 경우라면 그 후 원상회복의 방법으로 증여계약의 해제라는 형식을 취하였다 하더라도 원고명의의 위 소유권이전등기경료를 가리켜 상속세법 제29조의2에 규정된 타인의 증여에 의하여 재산을 취득하였다고 볼 수 없다 할 것이다."
+ },
+ {
+  "case": "88누7132",
+  "date": "1989-03-28",
+  "file": "대법원_1989-03-28_88누7132.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "주식 양도자들과 원고가 상속세법 제34조 제2항·시행령 제41조 제2항 제6호의 특수관계('양도자의 친지')에 있는지",
+    "kind": "transfer44",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "unlawful",
+    "holding_reason": "other",
+    "holding_note": "원심은 소외인들이 원고에게 주식을 양도할 당시 같은 직장에 근무하지 않았고, 같은 직장이었다 해도 친한 관계였다고 인정할 증거가 없다고 하여 제34조 제2항의 특수관계를 전제로 한 과세처분을 위법하다고 하였고, 대법원은 이를 정당하다고 하여 피고의 상고를 기각하였다. 판결문에는 처분의 구체적 구조(원고가 당초 양도자의 배우자등인지, 재양도가 있었는지, 저가양도 여부)와 날짜가 나오지 않아 사실 필드는 비워 둔다. 특수관계 요건 불충족이 이유이므로 holding_reason은 other.",
+    "legal_rules": [
+     "상속세법 제34조 제2항, 시행령 제41조 제2항 제6호의 '양도자의 친지'라는 특수관계는 과세원인 발생 당시에 있어야 한다.",
+     "양도자와 친한 관계에 있다는 점의 입증책임은 과세관청에 있다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제34조 제2항, 같은 시행령 제41조 제2항 제6호 소정의 \"양도자의 친지\"라는 특수관계는 과세원인 발생당시에 있어야 하고 양도자와 친한 관계에 있다는 점에 대한 입증책임은 과세관청인 피고에게 있다"
+ },
+ {
+  "case": "88누5228",
+  "date": "1989-05-09",
+  "file": "대법원_1989-05-09_88누5228.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속세법 제34조 제1항에 의해 증여로 의제되는 양도가 소득세법 제55조 제2항 부당행위계산 부인의 대상인 '증여'에 해당하는지(양도소득세 부과처분)",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "양도소득세 부과처분 사건이다. 피고는 어머니가 아들에게 한 양도(1983. 2. 22.)를 상속세법 제34조 제1항으로 증여 의제한 뒤 소득세법 제55조 제2항을 적용하였으나, 대법원은 부인 대상 증여는 실제로 존재해야 하고 증여 의제만으로는 부족하다고 한 원심을 지지하였다. 증여의제에 따른 증여세 처분의 적법 여부를 판단한 것이 아니다.",
+    "legal_rules": [
+     "소득세법 제55조 제2항의 부당행위계산 부인 대상인 증여는 실지로 존재하는 것이어야 하고, 상속세법 제34조 제1항에 의하여 증여로 의제된다는 사유만으로는 그 증여가 있었다고 할 수 없다.",
+     "상속세법 제34조 제1항은 사실상 증여를 하면서 증여세 부담을 회피하기 위해 양도를 가장하는 경우 이를 부인하고 양수인에게 증여세를 부과하려는 데 목적이 있다."
+    ]
+   }
+  ],
+  "quote": "상속세법 제34조 제1항은 사실상 증여를 하면서도 증여세의 부담을 회피하기 위하여 양도를 가장하는 경우에 이를 부인하고 양수자에게 증여세를 부과하려는데 그 목적이 있다 할 것이므로 위 상속세법의 규정을 소득세법 제55조 제2항에 그대로 적용할 수 없는 것이다."
+ },
+ {
+  "case": "88누3741",
+  "date": "1989-05-23",
+  "file": "대법원_1989-05-23_88누3741.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여자의 증여세 연대납세의무에 대한 독촉처분이 가능한 시기(납세고지 필요 여부)",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여자의 연대납세의무는 국세징수법 제9조의 납세고지로 구체적으로 확정되므로 그 고지 없이는 독촉처분을 할 수 없다고 한 원심을 지지하였다. 수증자의 무효확인청구에 관한 상고도 기각하였다. 납세고지 쟁점이다.",
+    "legal_rules": [
+     "증여자의 증여세 연대납세의무는 시행령 제38조 각호 사유 발생 시 추상적으로 성립하고 국세징수법 제9조의 납세고지로 구체적으로 확정되므로, 그 고지 없이는 독촉처분을 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "세무서장이 증여자에게 상속세법시행령 제39조에 따른 증여납부통지를 하였다고 하더라도 국세징수법 제9조에 따른 납세의 고지를 하지 않은 이상 징수권을 행사하여 독촉처분을 할 수 없는 것이다"
+ },
+ {
+  "case": "88누10916",
+  "date": "1989-09-12",
+  "file": "대법원_1989-09-12_88누10916.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "처 앞으로 매매를 원인으로 이전등기하였다가 부과처분 전에 해제를 원인으로 말소한 경우 상속세법 제34조 제1항 증여의제에 따른 증여세 부과 가부",
+    "kind": "transfer44",
+    "event_date": "1986-12-02",
+    "assessment_date": "1987-07-01",
+    "basis": "spouse_transfer",
+    "transferee_is_spouse_or_lineal": true,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": "ordinary",
+    "registered_exchange": false,
+    "consideration_proven": null,
+    "transfer_void": true,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "unlawful",
+    "holding_reason": "transfer_void",
+    "holding_note": "원고가 1986. 12. 2. 처 명의로 매매 원인 소유권이전등기를 하였다가 1987. 6. 12. 해제를 원인으로 말소하였고 피고는 1987. 7. 1. 과세하였다. 원심은 매매라도 제34조에 의해 증여로 보므로 처분이 적법하다고 하였으나, 대법원은 부과처분 전에 양도계약이 적법하게 해제되어 말소등기까지 되면 양도는 처음부터 없었던 것이 되어 과세할 수 없다고 하여 원심을 파기환송하였다(대법원의 법리 방향은 위법).",
+    "legal_rules": [
+     "증여나 상속세법 제34조 제1항에 의하여 증여한 것으로 보게 되는 재산의 양도가 있더라도, 부과처분 전에 그 양도계약이 적법하게 해제되고 해제에 의한 말소등기가 된 때에는 물권변동의 효과가 소급적으로 소멸하여 증여나 증여로 볼 양도가 처음부터 없었던 것이 되므로 증여세를 부과할 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세관청에서 증여를 과세원인으로 하는 부과처분을 하기 전에 그 양도계약이 적법하게 해제되고 그 해제에 의한 말소등기가 된 때에는 그 계약의 이행으로 생긴 물권변동의 효과는 소급적으로 소멸하고 증여나 증여로 볼 수 있는 양도는 처음부터 없었던 것으로 보아야 할 것이므로 이를 과세원인으로 하는 증여세의 부과처분은 할 수 없는 것이라 할 것이다"
+ },
+ {
+  "case": "89누3168",
+  "date": "1989-09-12",
+  "file": "대법원_1989-09-12_89누3168.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "직업·재력·사업경험이 있는 자가 여관 건축자금 일부의 출처를 명확히 밝히지 못한 경우 아버지로부터 증여받은 것으로 추정할 수 있는지",
+    "kind": "fund45",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": "acquisition_fund",
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": true,
+    "own_means": true,
+    "donor_wealth": null,
+    "holding": "unlawful",
+    "holding_reason": "own_means",
+    "holding_note": "원심은 원고가 형과 공동으로 여관을 건축하면서 건축자금을 스스로 마련하였다고 볼 증빙이 있다고 인정하고, 설령 자금출처가 분명하지 않더라도 원고가 제재소·다방 경영, 건물 임대 등 사업을 하며 예금까지 하고 있으므로 아버지로부터 증여받은 것으로 추정할 수 없다고 하였다. 대법원은 이 사실인정과 판단을 모두 정당하다고 하여 피고의 상고를 기각하였다. 금액·취득일·처분일은 판결문에 없다.",
+    "legal_rules": [
+     "일정한 직업과 상당한 재력 또는 사업경험이 있는 자라면 그 사업자금 일부의 출처를 명확히 밝히지 아니한다고 하여 곧바로 그만큼의 자금을 다른 사람으로부터 증여받은 것이라고 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "일정한 직업과 상당한 재력 또는 사업경험이 있는 자라면 그 사업자금의 일부에 대한 출처를 명확히 밝히지 아니한다고 하여 곧바로 그 만큼의 자금을 다른 사람으로부터 증여받은 것이라고 볼 수는 없는 것이므로"
+ },
+ {
+  "case": "89누5898",
+  "date": "1989-11-28",
+  "file": "대법원_1989-11-28_89누5898.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "수증자 명의로 건물을 신축하여 증여한 경우의 증여시기(준공일)와 국세징수권 소멸시효",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "아버지가 원고 등에게 증여할 목적으로 원고 등 명의로 건물을 신축한 경우 증여시기는 준공검사일(1981. 5. 1.)이라고 보아 소멸시효 완성을 인정한 원심을 지지하였다. 증여시기 쟁점으로 증여추정 판단은 없다.",
+    "legal_rules": [
+     "다른 사람에게 증여하기 위하여 수증자 명의로 건물을 신축한 경우 증여시기는 준공검사서의 준공일이다."
+    ]
+   }
+  ],
+  "quote": "다른 사람에게 증여하기 위하여 수증자명의로 건물을 신축한 경우에 있어서의 증여자의 의사는 수증자에게 건축비 등을 증여하고 이로써 건물을 신축하여 수증자로 하여금 직접 그 건물의 소유권을 취득하도록 하는 것과 다름이 없다 할 것이므로 이 때의 증여시기는 그 준공검사서의 준공일로 보아야 할 것이다."
+ },
+ {
+  "case": "89누7382",
+  "date": "1990-03-13",
+  "file": "대법원_1990-03-13_89누7382.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "남편이 옛 직장 동료에게 양도한 부동산을 그 동료가 다시 처(원고)에게 양도한 경우, 그 동료가 '양도자의 친지'인 특수관계자로서 상속세법 제34조 제2항의 증여의제가 적용되는지",
+    "kind": "transfer44",
+    "event_date": "1987-04-24",
+    "assessment_date": null,
+    "basis": "via_related",
+    "transferee_is_spouse_or_lineal": true,
+    "intermediary_related": true,
+    "first_transfer_date": "1986-07-03",
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": "ordinary",
+    "registered_exchange": false,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "lawful",
+    "holding_reason": "presumption_applies",
+    "holding_note": "원고의 남편이 1986. 7. 3. 소외 1에게 매도한 부동산을 원고가 1987. 4. 24. 소외 1로부터 매수하였다. 원심은 두 사람이 1968년 같은 직장에서 7개월간 근무하였고 대여금 채권확보조로 취득했다가 매수가격대로 되판 등기이전 경위에 비추어 친한 사실이 객관적으로 명백한 때에 해당한다고 보았고, 대법원은 이를 정당하다고 하여 원고의 상고를 기각하였다(처분 적법). 원고 측이 약속어음 1,500만 원을 교부한 사실은 인정되었으나 대가 지급 입증 여부에 관한 판단은 없다.",
+    "legal_rules": [
+     "동일직장관계에 있었고 등기이전의 경위에 비추어 친한 사실이 객관적으로 명백하면 '양도자의 친지'인 특수관계자에 해당한다."
+    ]
+   }
+  ],
+  "quote": "위 소외 1과 소외 2는 동일직장관계에 있었을 뿐 아니라 그 등기이전의 경위에 비추어 두 사람이 친한 사실이 객관적으로 명백한 때에 해당한다고 보기에 충분하다고 판시하고 있는 바 기록에 의하여 살펴보면, 원심의 사실인정과 판단은 정당하고"
+ },
+ {
+  "case": "89누4949",
+  "date": "1990-03-27",
+  "file": "대법원_1990-03-27_89누4949.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "상속세법",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부자간 유상양도에 대해 상속세법 제34조 제1항(배우자등 양도 증여의제)을 적용한 증여세 처분의 적법 여부",
+    "kind": "transfer44",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": "spouse_transfer",
+    "transferee_is_spouse_or_lineal": true,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": "ordinary",
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "undetermined",
+    "holding_reason": "other",
+    "holding_note": "원심은 부(소외 1)가 자(원고)에게 한 양도가 유상양도임을 확정하고도 제34조 제1항의 '본다'를 의제로 보고 시행령 제41조 제3항(교환)을 한정적 위임명령으로 보아 처분을 적법하다고 하였다. 대법원은 '본다'는 대가 지급 반증을 배제하지 않고 시행령의 교환 규정은 예시에 불과하므로, 상당한 반대급여를 지급하고 양도된 사실이 명백히 인정되면 증여로 보지 않는다고 하여 원심을 파기하였다. 원심이 확정한 유상양도가 제34조 제3항 제5호의 '상당한 반대급여를 지급하고 양도된 사실이 명백히 인정된 경우'인지 심리하여 적용 여부를 정하라며 환송(대가 지급 사실 자체에 대한 대법원의 확정 판단은 없음).",
+    "legal_rules": [
+     "구 상속세법 제34조 제1항의 증여한 것으로 '본다'는 규정은 양수인이 상당한 대가를 지급하고 양도받았다는 반대자료에 의한 증명의 효력을 배제하지 않는다.",
+     "제34조 제3항 제5호의 '대가'는 상당한 반대급여를 뜻하고, 상당한 반대급여를 지급하고 양도된 사실이 명백히 인정되면 증여로 보지 않는다.",
+     "상속세법시행령 제41조 제3항(등기·등록을 요하는 재산의 교환)은 예시적 규정이고 대가 지급 양도를 교환의 경우로 한정한 것이 아니다."
+    ]
+   }
+  ],
+  "quote": "결국 상속세법 제34조 제3항 제5호는 상당한 반대급여를 지급하고 양도된 사실이 명백히 인정되기만 하면 증여로 보지 않는 것으로 풀이해야 하는 것이지 그 예시적인 사항이 대통령령으로 정해져야만 같은 규정을 적용할 수 있는 것으로 보아서는 아니된다"
+ },
+ {
+  "case": "90누738",
+  "date": "1990-06-08",
+  "file": "대법원_1990-06-08_90누738.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "일정한 직업·소득과 저축실적이 있는 처가 취득한 부동산의 취득자금을 남편으로부터 증여받은 것으로 추정할 수 있는지",
+    "kind": "fund45",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": "acquisition_fund",
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": false,
+    "own_means": true,
+    "donor_wealth": null,
+    "holding": "unlawful",
+    "holding_reason": "own_means",
+    "holding_note": "원심은 원고에게 일정한 직업과 소득이 있고 장기간 상당한 금액의 저축실적이 있으므로, 부동산 취득자금 출처를 일일이 밝히지 않는다고 하여 곧바로 남편으로부터 증여받은 것으로 추정할 수 없고 달리 증여의 증거도 없다고 하여 과세처분을 위법하다고 하였다. 대법원은 이를 수긍하고 피고의 상고를 기각하였다. 증여자로 지목된 남편의 재력, 취득일·금액은 판결문에 없다.",
+    "legal_rules": [
+     "일정한 직업과 소득이 있고 장기간 상당한 금액의 저축실적이 있는 사람이 부동산을 취득하면서 자금출처를 일일이 밝히지 않는다고 하여 곧바로 그 취득자금을 배우자로부터 증여받은 것으로 추정할 수 없다."
+    ]
+   }
+  ],
+  "quote": "원고가 일정한 직업과 소득이 있고 장기간에 걸쳐 상당한 금액의 저축실적도 있다는 것이고, 이러한 처지의 원고가 부동산을 취득하면서 그 자금출처를 일일이 밝히지 않는다고 하여 곧바로 그 취득자금을 그 남편으로부터 증여받은 것으로 추정할 수 없는 일이며"
+ },
+ {
+  "case": "91누1493",
+  "date": "1991-06-11",
+  "file": "대법원_1991-06-11_91누1493.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "토지 증여의 증여세 납세의무 성립시기(증여재산 취득시기)",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "토지를 증여받은 경우 취득시기는 특단의 사정이 없는 한 소유권이전등기시이고, 증여자가 공매에 참가해 수증자 명의로 낙찰받아 대금을 완납했거나 매수인 명의변경을 마쳤다고 달라지지 않는다고 한 원심을 지지. 증여추정 적용 여부는 판단 대상이 아님.",
+    "legal_rules": [
+     "물권 이전에 등기를 효력요건으로 하는 토지를 증여받은 경우 증여재산의 취득시기는 특단의 사정이 없는 한 소유권이전등기시이다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "상속세법 제32조의2 증여의제의 한계 위반 주장(상고심 신주장)",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여세 포탈 목적이 없었다는 주장은 상고심에서 처음 한 주장이어서 적법한 상고이유가 아니라고 배척.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "물권의 이전에 등기를 그 효력요건으로 하고 있는 토지를 증여받은 경우에 그 증여세 납세의무의 성립시기인 증여재산의 취득시기는 특단의 사정이 없는 한 그 소유권이전등기시가 된다고 봄이 상당하다"
+ },
+ {
+  "case": "91누834",
+  "date": "1991-06-11",
+  "file": "대법원_1991-06-11_91누834.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "부로부터 부동산을 증여받은 사실 및 시가 산정 곤란 사실인정의 당부",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 1988.5.25. 아버지로부터 부동산을 증여받아 8.1. 소유권이전등기를 마친 사실 등을 인정한 원심에 채증법칙 위반이 없다고 판단. 일반적인 증여 사실인정으로 증여추정 쟁점 아님.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "증여 원인 소유권이전등기가 원인무효라는 말소판결이 확정된 것이 그 전에 한 증여세 과세처분에 영향을 미치는지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여를 원인으로 소유권이전등기가 적법하게 마쳐진 이상 등기시에 증여세 납부의무와 조세채권이 성립하므로, 그 후 원인무효를 이유로 한 말소판결이 확정되었다는 사유만으로는 1989.3.17.자 과세처분에 영향이 없다고 한 원심을 지지.",
+    "legal_rules": [
+     "증여를 원인으로 한 소유권이전등기가 적법하게 마쳐진 이상 그 등기시에 증여세 납부의무가 성립하고, 그 후 원인무효를 이유로 한 말소판결이 확정되었다는 사유만으로는 과세처분에 영향을 미칠 수 없다."
+    ]
+   }
+  ],
+  "quote": "원고의 명의로 증여를 원인으로 하여 이 사건 부동산의 소유권이전등기가 적법하게 마쳐진 이상, 원고의 명의로 그 등기를 한 때에 원고의 증여세납부의무와 국가의 그에 대한 조세채권이 적법하게 성립하였다고 할 것이므로"
+ },
+ {
+  "case": "91누12776",
+  "date": "1992-02-25",
+  "file": "대법원_1992-02-25_91누12776.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여계약이 부담부 증여인지 정지조건부 증여인지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "대출금 상환을 정지조건으로 한 증여가 아니라 부담부 증여라고 본 원심을 지지.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "summary": "과세처분 후 증여계약 해제를 원인으로 한 말소판결 확정·등기 말소가 증여세 부과처분의 적법성에 영향을 미치는지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "과세처분의 위법 판단 기준시는 처분 당시이고, 처분 전에 증여계약이 해제되어 말소등기까지 된 경우에는 과세할 수 없으나, 처분 후에 해제를 원인으로 한 말소판결이 확정되고 등기가 말소되었다는 사유만으로는 처분의 적법성을 다툴 수 없다고 한 원심을 지지.",
+    "legal_rules": [
+     "조세소송에서 과세처분의 위법성 판단 기준시기는 처분 당시이다.",
+     "과세처분 전에 증여계약이 적법하게 해제되고 말소등기가 된 때에는 증여세를 과세할 수 없으나, 과세처분 후 해제를 원인으로 한 말소판결이 확정되었다는 사유만으로는 증여세부과처분의 적법성을 다툴 수 없다."
+    ]
+   }
+  ],
+  "quote": "과세처분이 있은 후에 증여계약을 해제하였음을 원인으로 한 소유권이전등기말소청구소송이 제기되어 그 승소판결이 확정되었다 하더라도 증여를 원인으로 한 소유권이전등기가 적법하게 마쳐진 이상 그때에 그에 대한 조세채권은 적법하게 성립한 것이므로"
+ },
+ {
+  "case": "91누6115",
+  "date": "1992-03-27",
+  "file": "대법원_1992-03-27_91누6115.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "재력 있는 부가 자기 단독 소유 토지에 직업·수입 없는 아들들과 공동명의로 신축한 건물의 아들들 지분(각 1/5)을 부가 증여한 것으로 볼 것인지(신축자금 출처 입증)",
+    "kind": "fund45",
+    "event_date": "1984-05-30",
+    "assessment_date": "1988-07-16",
+    "basis": "acquisition_fund",
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": false,
+    "own_means": false,
+    "donor_wealth": true,
+    "holding": "lawful",
+    "holding_reason": "presumption_applies",
+    "holding_note": "원심은 원고들(아들 4인)이 각자 건축금액의 1/5 이상을 조달한 내역(토지 수용보상금·매각대금, 장교빌딩 운영수익적립금, 어음할인 차용금, 임대보증금)이 밝혀졌다며 처분을 위법하다고 하였다. 대법원은 원고들은 신축 당시 일정한 직업·수입이 없었고 부친은 부동산을 다수 보유한 재력가이므로 아들들이 신축자금을 제공하였다는 별도의 입증이 없는 한 부친이 단독 출자하여 해당 지분을 증여한 것으로 봄이 상당하다고 하고, 원심이 인정한 자금은 임대보증금(증여가액에서 공제할 성질)을 제외하고는 인정하기 어렵다고 하여 파기환송하였다(대법원이 밝힌 방향은 증여 인정). 처분은 '건물 지분의 증여'로 과세한 것이고 조문상 추정규정이 아닌 경험칙상 추정이며, event_date는 원고들 명의 소유권보존등기일(준공일은 1984.1.25.)이다. 건설도급계약상 건축금액은 전체 824,560,000원이고 원고별 문제 금액은 판결문에 특정되어 있지 않다.",
+    "legal_rules": [
+     "재력이 있는 자가 단독 소유 토지에 건물을 건축하면서 일정한 직업이나 수입이 없는 아들들과 공동명의로 신축하였다면, 아들들이 신축자금을 제공하였다는 별도의 입증이 없는 이상 부친이 단독으로 출자하여 신축하면서 해당 지분을 증여하였다고 봄이 상당하다.",
+     "부동산을 다수 보유하는 자가 일부 부동산을 미성년자인 아들 명의로 취득한 경우 등기사실만으로 실질적 증여가 있었다고 단정할 수 없고, 그 처분대금을 다른 증여사건의 자금출처로 내세우려면 실질적으로 증여되었다는 별도의 증거자료가 필요하다.",
+     "부동산 처분대금 등이 수증자로 인정된 자의 유일한 자금출처인 경우에는 처분대금의 존재뿐 아니라 그 대금이 수증재산으로 인정된 재산의 취득자금으로 사용되었다는 점까지 입증하여야 한다.",
+     "20세 미만 학생 신분인 자의 명의로 어음할인 방식으로 금융기관에서 거액을 차용한 경우 특별한 사정이 없는 한 금융거래실적이 있는 부친이 차용한 것으로 보아야 한다.",
+     "공동소유자 공동명의로 받은 임대보증금이 건축공사대금으로 투입된 경우 이는 지분비율에 따라 반환채무를 부담할 성질의 것으로 증여가액에서 공제하여야 한다."
+    ]
+   }
+  ],
+  "quote": "재력이 있는 자가 그 단독 소유의 지상에 임대빌딩을 건축하면서 일정한 직업이나 수입이 없는 아들들과 공동명의로 건물을 신축하였다면 위 아들들이 그 신축자금을 제공하였다는 점에 관한 별도의 입증이 없는 이상 이는 부친이 단독으로 자금을 출자하여 건물을 신축하면서 아들들에게 건물의 해당지분을 증여하였다고 봄이 상당하다고 할 것이다."
+ },
+ {
+  "case": "91누10404",
+  "date": "1992-06-09",
+  "file": "대법원_1992-06-09_91누10404.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "증여 원인 소유권이전등기가 무효를 이유로 한 말소판결로 말소된 경우(부과처분 전 합의해제) 증여세 과세대상이 되는지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여가 무효가 아닌데도 말소판결을 받아 말소하였더라도 증여세 부과처분 전에 증여계약을 합의해제하고 등기를 말소한 이상 증여의 효력은 소급하여 소멸하므로 과세대상이 될 수 없다고 하여 처분을 취소한 원심을 지지. 담합소송이라는 점의 입증책임은 이를 주장하는 과세관청에 있다고 판시. 증여추정 쟁점 아님.",
+    "legal_rules": [
+     "증여세 부과처분으로 구체적 조세채권이 발생하기 전에 증여계약을 합의해제하고 소유권이전등기를 말소하였다면 처음부터 증여가 없었던 것과 같아 증여세의 과세대상이 될 수 없다.",
+     "증여가 무효가 아닌데도 당사자가 담합하여 무효인 것처럼 제소하여 판결을 받았다는 점은 이를 주장하는 자에게 입증책임이 있다."
+    ]
+   }
+  ],
+  "quote": "증여세의 부과처분이 있어 국가의 구체적 조세채권이 발생하기 전에 당사자 사이에서 그 증여계약을 합의해제하고 소유권이전등기를 말소하였다면 증여계약의 이행으로 인한 물권변동의 효과는 소급적으로 소멸하여 처음부터 증여는 없었던 것과 같이 되므로 이 경우에도 증여세의 과세대상이 될 수 없는 것이다"
+ },
+ {
+  "case": "92누10784",
+  "date": "1992-12-24",
+  "file": "대법원_1992-12-24_92누10784.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "상속세법",
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "처 명의 부동산 지분이 남편(원고) 앞으로 이전등기된 것이 상속세법 제34조 제1항의 배우자간 양도(증여의제)에 해당하는지(명의신탁 해지에 따른 명의 환원)",
+    "kind": "transfer44",
+    "event_date": "1988-06-16",
+    "assessment_date": null,
+    "basis": "spouse_transfer",
+    "transferee_is_spouse_or_lineal": true,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": "ordinary",
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": true,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "unlawful",
+    "holding_reason": "transfer_void",
+    "holding_note": "원심은 부동산은 원래 원고가 자기 자금으로 매수·신축하여 일부 지분을 처에게 명의신탁해 둔 것이고, 1988.6.16. 신탁해지 또는 매매를 원인으로 한 원고 앞 지분이전등기는 명의신탁을 해지하여 소유 명의를 환원한 것에 불과하다고 확정하고, 제34조 제1항의 재산양도에 해당함을 이유로 한 처분을 위법하다고 취소하였다. 대법원은 명의신탁 해지로 명의를 환원받은 것은 같은 조항의 '양도'가 아니어서 증여로 의제할 수 없다는 확립된 판례에 부합한다며 피고의 상고를 기각하였다. (transfer_void는 '양도에 해당하는 원인행위가 없고 명의 환원에 불과하다'는 판단을 옮긴 것이며, 등기원인 일부가 '매매'로 되어 있어 disposal_mode를 ordinary로 적었다.)",
+    "legal_rules": [
+     "재산을 명의신탁하였다가 명의신탁계약을 해지하고 소유 명의를 환원받은 것에 불과한 경우에는 상속세법 제34조 제1항 소정의 재산의 양도로 볼 수 없어 위 조항에 의하여 증여로 의제할 수 없다."
+    ]
+   }
+  ],
+  "quote": "재산을 명의신탁하였다가 그 명의신탁계약을 해지하고 소유 명의를 환원받은 것에 불과한 경우에는 상속세법 제34조 제1항 소정의 재산의 양도로 볼 수가 없으므로 위 조항에 의하여 증여로 의제할 수는 없다"
+ },
+ {
+  "case": "93누23985",
+  "date": "1994-12-09",
+  "file": "대법원_1994-12-09_93누23985.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "생전 증여받았으나 증여자 사망 후 이전등기한 부동산에 대해 다른 공동상속인들의 상속지분을 증여받았다고 본 증여세 처분의 적법 여부",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "등기 전 증여자가 사망하였으므로 부동산은 상속재산에 속하나, 공동상속인들은 피상속인의 증여채무도 상속하였으므로 원고 고유 상속지분 초과 부분의 이전은 증여채무의 이행이지 다른 상속인들로부터의 증여가 아니라고 하여, 처분을 취소한 원심을 결론에서 지지. 증여추정 쟁점 아님.",
+    "legal_rules": [
+     "부동산 증여에서 취득일은 소유권이전등기를 한 때이고, 등기 전에 증여자가 사망하면 그 부동산은 상속재산에 속한다.",
+     "공동상속인들은 피상속인의 증여채무도 상속하므로 수증자 앞 이전등기 중 고유 상속지분 초과 부분은 그 증여채무의 이행이고 다른 공동상속인들로부터의 증여가 아니다."
+    ]
+   }
+  ],
+  "quote": "위 부동산에 대한 원고 명의의 소유권이전등기 중 원고의 고유의 상속지분을 초과한 나머지 부분은 다른 공동상속인들의 원고에 대한 위 증여채무를 이행한 것이라고 할 수 있고, 따라서 위 부동산에 대하여 원고가 다른 공동상속인들로부터 자신들의 상속지분을 증여받은 것이라고는 할 수 없을 것이므로"
+ },
+ {
+  "case": "95누1217",
+  "date": "1995-07-11",
+  "file": "대법원_1995-07-11_95누1217.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "가족인 대표이사가 주주들의 신주인수대금을 납입해 준 뒤 주식 명의를 대표이사로 변경한 경우, 증여 대상이 주식인지 인수대금인지 및 합의해제에 따른 원상회복 해당 여부",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 주식 자체를 증여하였다가 합의해제로 원상회복하였으므로 과세할 수 없다고 하였으나, 대법원은 증여된 것은 주식인수대금이지 주식이 아니고 명의 변경을 주식증여계약 합의해제에 따른 원상회복이라 할 수 없다며 파기환송. 대금을 대표이사가 납입한 사실은 인정된 사실이고 자금출처 증여추정의 적용 여부가 판단된 것은 아님. 원고 2에 대한 증액경정처분을 간과한 잘못도 지적.",
+    "legal_rules": [
+     "주주의 신주인수권에 기한 인수대금을 타인이 납입해 준 경우 증여된 것은 주식인수대금이지 주식이 아니며, 그 후 주식 명의를 납입자로 변경한 것을 주식증여계약의 합의해제에 따른 원상회복이라 할 수 없다."
+    ]
+   }
+  ],
+  "quote": "위 소외인이 원고들에게 증여한 것은 위 주식인수대금이지 원고들이 인수한 주식이라고 할 수는 없고, 따라서 그후 위 주식의 명의를 위 소외인으로 변경한 것을 주식증여계약의 합의해제에 따른 원상회복이라 할 수도 없는 것이다."
+ },
+ {
+  "case": "95누4353",
+  "date": "1995-09-15",
+  "file": "대법원_1995-09-15_95누4353.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "비출자임원이 경영 호전 공로의 대가로 주식을 양도받은 것이 증여에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "주식을 양도한 자는 실질 사주 개인이 아니라 회사이고, 회사와 원고 사이에 공로라는 대가적 출연이 있으므로 증여세를 부과할 수 없다고 하여 원심의 결론을 지지(원심의 일부 표현은 잘못이라고 지적). 상법 제388조상 주주총회 결의 문제도 95% 주주의 의사에 비추어 유효하다고 봄. 증여추정 쟁점 아님.",
+    "legal_rules": [
+     "증여세는 무상의 재산 수여 관계를 전제로 하므로 증여자와 수증자 사이에 대가적 출연이 있는 경우에는 증여로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "증여세는 무상의 재산 수여 관계를 전제로 하는 것이므로 증여자와 수증자 사이에 대가적 출연이 있는 경우에는 이를 증여로 볼 수 없다 할 것인데"
+ },
+ {
+  "case": "95누10969",
+  "date": "1996-02-23",
+  "file": "대법원_1996-02-23_95누10969.md",
+  "outcome": "기타",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "간호사·조산원으로 상당한 소득이 있던 처가 취득한 부동산의 취득자금 일부를 남편으로부터 증여받은 것으로 볼 수 있는지",
+    "kind": "fund45",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": "acquisition_fund",
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": 183409000,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": false,
+    "own_means": true,
+    "donor_wealth": null,
+    "holding": "unlawful",
+    "holding_reason": "own_means",
+    "holding_note": "원심은 부동산 취득자금의 일부인 183,409,000원 중 84,189,000원을 제외한 나머지 자금에 관하여, 원고가 간호사·조산원으로 상당한 소득이 있었고 저축·계·전세보증금·융자금·부동산매각대금 등으로 순차 매입한 사실을 인정한 뒤, 자금출처를 일일이 제시하지 못하거나 주장하는 출처를 신빙할 수 없다는 이유만으로 남편으로부터 증여받았다고 단정할 수 없다고 판단하였다. 대법원은 이를 정당하다고 하여 이 부분 피고 상고를 기각하였다. fund_amount는 판결문의 '취득자금의 일부인 금 183,409,000원'을 적은 것이고, 제외된 84,189,000원의 처리(입증 여부 등)는 판결문에 나오지 않으며 판단 대상은 나머지 자금이다. 남편의 재력에 관한 판단은 없다.",
+    "legal_rules": [
+     "상당한 수입이 예상되는 직업이 있고 실제로 상당한 소득이 있었던 것으로 인정되는 이상, 수년 전에 취득한 부동산의 자금출처를 일일이 제시하지 못한다거나 주장하는 자금출처를 신빙할 수 없다는 이유만으로 그 자금을 배우자로부터 증여받은 것으로 단정할 수 없다."
+    ]
+   },
+   {
+    "id": "2",
+    "summary": "원고의 부동산 거래가 사업소득세·부가가치세 과세요건인 부동산매매업에 해당하는지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원심은 부동산매매업이 아니라고 하였으나 대법원은 거래의 태양·규모·횟수에 비추어 부동산매매업에 해당한다고 하여 종합소득세·부가가치세 부분을 파기환송. 증여추정과 무관.",
+    "legal_rules": [
+     "부동산 거래가 부동산매매업에 해당하는지는 수익 목적, 규모·횟수·태양에 비추어 사업활동으로 볼 수 있는 계속성·반복성이 있는지를 사회통념에 따라 판단한다."
+    ]
+   }
+  ],
+  "quote": "원고에게 상당한 수입이 예상되는 직업이 있었고 또 그로 인하여 실제로도 상당한 소득이 있었던 것으로 인정되는 이상 원고가 수년 전에 취득한 이 사건 부동산의 자금출처를 일일이 제시하지 못한다거나 원고 주장의 그 자금출처를 신빙할 수 없다는 이유만으로 그 자금을 남편으로부터 증여받은 것으로 단정할 수 없다고 판단하였다."
+ },
+ {
+  "case": "96누1900",
+  "date": "1996-05-10",
+  "file": "대법원_1996-05-10_96누1900.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "별다른 직업·재산이 없는 처가 취득한 토지의 매수자금을 재력 있는 남편으로부터 증여받은 것으로 추정할 수 있는지",
+    "kind": "fund45",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": "acquisition_fund",
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": false,
+    "own_means": false,
+    "donor_wealth": true,
+    "holding": "lawful",
+    "holding_reason": "presumption_applies",
+    "holding_note": "원심은 원고가 토지 취득 당시 별다른 직업이 없고 부동산·예금도 보유하지 않았던 반면 남편은 제조업을 영위하고 부동산을 수회 취득하는 등 상당한 재력이 있었다고 인정하고, 매수 약 9개월 전 신용금고에서 대출받은 30,000,000원이 매수자금에 충당되었다고 볼 객관적 금융자료가 없으므로 매수대금은 출처가 불분명하여 남편으로부터 증여받은 것으로 봄이 상당하다고 판단하였다. 대법원은 이 사실인정과 판단이 판례 법리에 따른 것으로 정당하다며 원고의 상고를 기각하였다. 취득일·취득가액·처분일은 판결문에 없다.",
+    "legal_rules": [
+     "증여세 부과요건인 증여사실은 과세관청이 입증할 사항이고, 일정한 직업이 있고 상당한 재력이 있는 자가 자금 일부의 출처를 명확히 입증하지 못하였다 하여 바로 배우자나 직계존속으로부터 증여받았다고 추정할 것은 아니다.",
+     "특별한 직업이나 재산이 없는 사람이 당해 재산의 자금출처에 관하여 납득할 만한 입증을 하지 못하고 그 직계존속 등이 증여할 만한 재력이 있는 경우에는 그 재산을 그 재력 있는 자로부터 증여받았다고 추정함이 옳다."
+    ]
+   }
+  ],
+  "quote": "특별한 직업이나 재산이 없는 사람이 당해 재산의 자금출처에 관하여 납득할 만한 입증을 하지 못하고 그 직계존속 등이 증여할 만한 재력이 있는 경우에는 그 재산을 그 재력 있는 자로부터 증여받았다고 추정함이 옳다"
+ },
+ {
+  "case": "95누15964",
+  "date": "1996-09-24",
+  "file": "대법원_1996-09-24_95누15964.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "회사의 불균등 감자(특정 주주 주식의 액면가 취득·소각)로 다른 주주의 주식 평가액·보유율이 증가한 이익이 증여세 과세대상인지",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "증여는 무상 재산수여 의사의 합치를 말하므로 감자로 다른 주주가 얻은 이익은 증여가 아니고, 1990.12.31. 신설된 상속세법 제34조의5 제1항 제2호에 의하여 비로소 증여의제 과세가 가능해졌다고 하여 처분을 위법하다고 본 원심을 지지. 증여추정 쟁점 아님.",
+    "legal_rules": [
+     "증여세 과세대상인 증여란 당사자 일방이 무상으로 재산을 수여하는 의사를 표시하고 상대방이 승낙하여 의사가 합치된 것을 말한다."
+    ]
+   }
+  ],
+  "quote": "회사가 자본의 감소를 위하여 특정 주주의 주식을 상속세법상의 주당 평가액보다 적은 액면가액으로 취득하여 소각함으로써 다른 주주들의 주당 평가액이 감자 이전보다 높아지는 이익을 얻었다 하여도 이를 증여세 과세대상이 되는 증여라 할 수는 없다 할 것이다"
+ },
+ {
+  "case": "96누13194",
+  "date": "1997-05-07",
+  "file": "대법원_1997-05-07_96누13194.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "과세처분 전에 매매대금이 증감된 경우 상속세법 제34조의2 제1항 저가양도 증여의제 해당 여부의 판단 기준",
+    "kind": "other",
+    "event_date": null,
+    "assessment_date": null,
+    "basis": null,
+    "transferee_is_spouse_or_lineal": null,
+    "intermediary_related": null,
+    "first_transfer_date": null,
+    "income_tax_sum": null,
+    "presumed_gift_tax": null,
+    "disposal_mode": null,
+    "registered_exchange": null,
+    "consideration_proven": null,
+    "transfer_void": null,
+    "fund_amount": null,
+    "proven_amount": null,
+    "ten_year_total": null,
+    "source_explained": null,
+    "own_means": null,
+    "donor_wealth": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "원고가 장인으로부터 토지를 매수하면서 대금을 880,000,000원에서 480,000,000원으로 감액 약정하였다가 과세처분(1994.8.16.) 전에 그 감액약정을 합의해제하였으므로 매매대금은 880,000,000원이고 평가액의 70%를 초과하여 저가양도가 아니라고 한 원심을 지지. 제34조의2(저가양도 의제) 쟁점이고 제34조 배우자등 양도 증여추정은 판단되지 않음.",
+    "legal_rules": [
+     "증여의제 대상인 저가양도 해당 여부는 과세처분 전에 최종적으로 정하여진 매매대금을 기준으로 판단한다.",
+     "구 상속세법 제29조의2 제4항은 증여재산 반환에 관한 규정으로 매매대금 액수를 증감시키는 것에 불과한 경우에는 적용되지 않는다."
+    ]
+   }
+  ],
+  "quote": "이 사건 과세처분 전에 최종적으로 정하여진 매매대금이 금 880,000,000원이라면 이 대금을 기준으로 저가양도 해당 여부를 판단하여야 할 것이므로"
+ }
+]
