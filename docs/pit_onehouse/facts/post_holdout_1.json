@@ -1,0 +1,382 @@
+[
+ {
+  "file": "대법원/대법원_1995-12-26_95누6670.md",
+  "case": "95누6670",
+  "date": "1995-12-26",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "해외근무 중 아파트를 매수하고 가족도 곧 해외로 이사하여 전혀 입주하지 못한 경우 거주기간 제한을 받지 않는 부득이한 사유(근무상 형편)에 해당하는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": 0,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "퇴거하리라는 사정을 예상하면서 취득한 것은 부득이한 사유가 아니라고 보아 비과세로 본 원심을 파기환송(방향은 과세). 입주하지 못했다고 하여 거주기간 0으로 적음. 취득일·양도일은 판결문에 없음.",
+    "quote": "원고는 근무 형편상 세대 전원이 이 사건 아파트에서 거주할 수 없음을 예상하면서도 이를 취득한 것이므로 위 규정에 의한 부득이한 사유로 인하여 3년 이상 거주하지 못하게 되는 경우에 해당한다고 할 수 없다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1996-04-09_95누10112.md",
+  "case": "95누10112",
+  "date": "1996-04-09",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "주택 신축용 대지만 분양받은 상태에서 근무 형편으로 세대 전원이 서울로 이전한 뒤 주택을 신축하여 거주 없이 양도한 경우 부득이한 사유에 해당하는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": 0,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "대지만 취득한 상태에서의 주거이전은 부득이한 사유가 아니라고 보아 비과세로 본 원심을 파기환송(방향은 과세). 구 법·시행령 표기는 참조조문에만 있고 본문은 구 시행규칙(총리령 제505호)만 표기. 판시사항의 '비거주'에 따라 거주기간 0으로 적음. 취득일·양도일 없음.",
+    "quote": "장차 주택을 신축하기 위하여 대지만을 취득한 상태에서 근무 등 형편으로 주거이전을 하게 된 경우까지 위 규정에 의한 부득이한 사유가 있다고 할 수는 없다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1997-04-08_96누16391.md",
+  "case": "96누16391",
+  "date": "1997-04-08",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "서울 광진구 아파트 거주자가 구리시 지점으로 전근되어 세대 전원이 구리시로 이전하면서 보유·거주 3년 미만인 아파트를 양도한 것이 근무상 형편에 의한 부득이한 사유인지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1992-04-23",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1989-11-19",
+    "others": [],
+    "holding_months": 29,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": true,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "근무상의 형편으로 세대 전원이 다른 시로 퇴거하는 경우에 해당한다고 보아 과세로 본 원심을 파기환송(방향은 비과세). 보유기간은 1989-11-19~1992-04-23로 계산. 거주기간은 3년 미만이라고만 나와 null.",
+    "quote": "원고의 전근으로 세대 전원이 구리시로 거주를 이전한 사유는 … '근무상의 형편으로 세대 전원이 다른 시로 퇴거하는 경우'에 해당한다고 봄이 상당하다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1997-04-25_96누16254.md",
+  "case": "96누16254",
+  "date": "1997-04-25",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "주택과 점포의 공용 부대시설인 창고 면적을 면적비율로 안분하여 주택 연면적에 산입하면 264㎡ 이상이 되어 고급주택으로서 비과세에서 제외되는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": true,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "공용 창고를 안분 산입하여 주택 연면적 264㎡ 이상인 고급주택으로 본 원심을 수긍, 상고기각. 취득일·양도일·보유·거주기간은 판결문에 없음.",
+    "quote": "주택의 면적에 상응하는 부분만큼은 주택의 면적으로 산입한 결과 주택의 연면적이 264㎡ 이상이 된다고 하여 이 사건 각 건물을 고급주택으로 본 것은 정당하고"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1997-05-16_95누10150.md",
+  "case": "95누10150",
+  "date": "1997-05-16",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "분양 아파트에 1989-05-23 입주하였으나 잔금(은행융자 대체) 청산 전 소유권이전등기가 된 경우 3년 거주요건의 기산점인 취득일이 언제인지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14083
+    },
+    "transfer": "1992-11-10",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1991-10-14",
+    "others": [],
+    "holding_months": 12,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "취득일은 대금청산일(1991-11-07) 전의 소유권이전등기 접수일 1991-10-14. 양도일 1992-11-10까지 3년 미달이어서 거주 여부를 따질 것 없이 과세, 상고기각. 보유기간은 두 날짜로 계산(12개월). 취득일 이후 거주기간은 법원이 따지지 않아 null(입주는 1989-05-23).",
+    "quote": "위 취득일로부터 … 양도일인 1992. 11. 10.까지의 기간은 3년에 미달함이 분명하므로 그 기간 동안의 거주 여부를 따질 것도 없이 이 사건 아파트의 양도는 1세대 1주택의 비과세 요건에 해당되지 아니한다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1997-06-13_96누12559.md",
+  "case": "96누12559",
+  "date": "1997-06-13",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "지방근무 중 취득하여 전혀 거주하지 않던 아파트를, 서울 전근 후 장기해외연수파견 확정통보를 받고 양도한 경우 부득이한 사유(근무상 형편)에 해당하는지",
+    "citation": {
+     "law_before_no": 4661,
+     "decree_before_no": 13802
+    },
+    "transfer": "1992-12-29",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1988-09-29",
+    "others": [],
+    "holding_months": 51,
+    "residence_months": 0,
+    "residence_area": true,
+    "period_exception": true,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "취득 후 미거주 중 새로 발생한 해외근무 사유는 거주사실 여부를 묻지 않고 부득이한 사유에 해당한다고 보아 과세로 본 원심을 파기환송(방향은 비과세). 보유기간은 1988-09-29~1992-12-29로 계산. 입주한 적이 없어 거주기간 0으로 적음.",
+    "quote": "해외근무를 하여야 할 사유가 새로이 발생하여 이 사건 아파트를 양도하고 … 이러한 사유는 … 시행규칙 제6조 제4항 제1호 소정의 부득이한 사유에 해당한다고 봄이 상당하다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1997-08-26_97누3712.md",
+  "case": "97누3712",
+  "date": "1997-08-26",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "실질상 공동주택인 겸용건물(지층 다방, 1층 소매점, 2층 임대 주택, 3층 원고 거주)에서 타인에게 임대한 2층 부분이 비과세되는 1주택에 포함되는지",
+    "citation": {
+     "law_before_no": 4661,
+     "decree_before_no": 13896
+    },
+    "transfer": "1993-03-11",
+    "household": true,
+    "subject_is_house": false,
+    "entitlement": null,
+    "subject_acquired": "1989-03-06",
+    "others": [],
+    "holding_months": 48,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "임대한 2층은 영 제15조 제3항의 '다른 목적의 건물'이어서 과세대상이라고 본 원심 수긍, 상고기각. 쟁점 부분은 2층. 취득시기는 신 건물 건축일(1989. 3. 6.경)로 적고 보유기간은 그날부터 양도일까지로 계산함(대지 취득은 1988-04-25). 거주기간은 날짜가 없어 null.",
+    "quote": "신 건물 중 '2층 부분'은 … 제3자에 대한 임대목적으로 사용된 주택으로서 영 제15조 제3항에서 정한 '다른 목적의 건물'에 해당하는 것이고"
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "2층 부분(104.94㎡)이 국민주택규모 이하 주택 양도에 적용되는 세율의 대상인지(세대별 규모로 판단, 일반세율 적용 적법)"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1997-08-26_97누4746.md",
+  "case": "97누4746",
+  "date": "1997-08-26",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "1세대1주택이던 구 주택을 헐고 다가구주택을 신축하여 1층만 거주하고 지층·2층은 임대하다 일괄 양도한 경우, 대지 중 임대 부분 면적비율에 상응하는 부분(63.27㎡)이 비과세인지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1994-07-02",
+    "household": true,
+    "subject_is_house": false,
+    "entitlement": null,
+    "subject_acquired": "1986-12-22",
+    "others": [],
+    "holding_months": 90,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "신 주택은 겸용주택이고 거주 부분이 나머지보다 작으므로 대지 중 임대 부분 비율 상당은 과세대상이라고 보아 전부 비과세로 본 원심을 파기환송(방향은 과세). 쟁점 부분은 임대 부분에 상응하는 대지. 보유기간은 대지·구 주택 취득일 1986-12-22부터 양도일까지로 계산. 거주기간은 구체적 날짜가 없어 null.",
+    "quote": "이 사건 대지 중 신 주택의 전체 면적에서 원고나 그 가족의 거주 면적을 제외한 나머지 부분의 면적이 차지하는 비율에 상응하는 부분은 … 양도소득세 과세대상에 해당한다"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1997-10-10_97누11171.md",
+  "case": "97누11171",
+  "date": "1997-10-10",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "구 주택을 헐고 신축한 다가구주택(2층 거주, 지하·1층 5가구 임대)을 하나의 매매단위로 양도한 경우 임대 부분 비율에 상응하는 대지 부분이 비과세인지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1994-05-30",
+    "household": true,
+    "subject_is_house": false,
+    "entitlement": null,
+    "subject_acquired": "1978-11-09",
+    "others": [],
+    "holding_months": 186,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "taxable",
+    "note": "신주택은 겸용주택이고 거주 부분이 나머지보다 작아 거주 면적 외 비율 상당 대지는 과세대상, 상고기각. 쟁점 부분은 임대 부분에 상응하는 대지. 양도일은 원심이 든 1994-05-30으로 적음(매매계약 1994-03-16, 이전등기 1994-05-31). 보유기간은 1978-11-09 취득일부터 계산. 거주기간은 날짜가 없어 null.",
+    "quote": "신주택의 전체 면적에서 원고나 그 가족의 거주 면적을 제외한 나머지 부분의 면적이 차지하는 비율에 상응하는 부분은 위 시행령 규정 등이 정하는 바에 따라 양도소득세 과세대상에 해당한다"
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "시행규칙 제6조의2 신설 전 양도라는 신뢰보호 주장(위 규칙을 근거로 한 처분이 아니고 새로운 주장이어서 배척)"
+   },
+   {
+    "id": "3",
+    "about_exemption": false,
+    "summary": "1995. 12. 30. 개정 시행령 제155조 제15항(다가구주택 일괄양도 특례)이 부칙 제8조 제2항에 따라 감액경정처분에 의해 적용되는지(감액경정은 독립한 처분이 아니어서 부적용)"
+   },
+   {
+    "id": "4",
+    "about_exemption": false,
+    "summary": "개정 시행령 시행 2주 전에 부과처분을 한 것이 국세기본법 제15조(신의칙) 위반인지(배척)"
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_1997-12-26_97누16404.md",
+  "case": "97누16404",
+  "date": "1997-12-26",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "주거이전 목적 대체취득(다른 주택 취득일부터 1년 이내 종전 주택 양도)에서 취득·양도시기를 대금청산 전 등기접수일로 의제하는 시행령 제53조 제1항 제2호가 적용되는지",
+    "citation": {
+     "law_before_no": 4803,
+     "decree_before_no": 14467
+    },
+    "transfer": "1992-10-22",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1987-12-17",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "1991-06-29",
+      "held": true
+     }
+    ],
+    "holding_months": 58,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "1991-06-29",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": null
+    },
+    "expect": "taxable",
+    "note": "제2부동산 취득일 1991-06-29(등기접수일), 제1부동산 양도일 1992-10-22(등기접수일)로 약 1년 4개월이 지나 1년 이내 양도에 해당하지 않아 과세, 상고기각. 보유기간은 1987-12-17~1992-10-22로 계산. 거주기간과 신규 주택 이전 여부는 판결문에 없음.",
+    "quote": "원고가 위 제2부동산을 취득한 후 약 1년 4개월이 경과한 시점에서 위 제1부동산을 양도한 것이 역수상 명백한바"
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "원심이 소를 각하한 부분에 대한 상고(상고이유 기재 없음)"
+   }
+  ]
+ }
+]

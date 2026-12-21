@@ -1,0 +1,238 @@
+[
+ {
+  "file": "대법원/대법원_2016-01-28_2015두37235.md",
+  "case": "2015두37235",
+  "date": "2016-01-28",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "주택 연면적이 상가보다 넓은 겸용주택(고가주택)의 양도차익을 환산취득가액으로 계산할 때 시행령 154조 3항 본문에 따라 전체를 주택으로 보는지",
+    "citation": {
+     "law_before_no": 12169,
+     "decree_before_no": 25193
+    },
+    "transfer": "2011-02-21",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1988-09-28",
+    "others": [],
+    "holding_months": 268,
+    "residence_months": null,
+    "residence_area": true,
+    "period_exception": false,
+    "high_value": true,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "excess_only",
+    "note": "직접 쟁점은 고가주택 환산취득가액 계산방법(양도차익 계산)이나, 대법원이 154조 3항 본문으로 상가 부분 포함 전체를 주택으로 보고 1세대1주택·고가주택(16억 원)임을 전제로 시행령 160조 1항 1호의 초과분 계산을 적용한다고 판시하여 비과세 범위 쟁점으로 적음. 파기환송. residence_area는 지침의 '2002~2011년 서울 주택' 기준에 따른 것이고 판결은 거주요건·거주기간을 언급하지 않음. 양도일 2011.2.21.은 판결이 '양도'한 날로 적은 날.",
+    "quote": "원고는 양도 당시 1세대 1주택자에 해당하였던 사실 … 특별한 사정이 없는 한 구 소득세법 시행령 제154조 제3항 본문에 의하여 그 전체를 주택으로 보아 개별주택가격을 적용하여 계산하여야 한다."
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_2017-09-07_2016두35083.md",
+  "case": "2016두35083",
+  "date": "2017-09-07",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "양도 전 협의이혼한 종전 배우자(이혼 후 사실혼 유지, 아파트 8채 소유)가 양도 당시 거주자와 같은 1세대인지",
+    "citation": {
+     "law_before_no": 9897,
+     "decree_before_no": 22034
+    },
+    "transfer": "2008-09-08",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "2003-05-21",
+    "others": [],
+    "holding_months": 63,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "none"
+    },
+    "expect": "exempt",
+    "note": "대법원은 1세대를 구성하는 배우자는 법률상 배우자만이고 조세회피 목적 이혼·사실혼 유지만으로 이혼이 무효가 아니므로 종전 배우자는 별도 세대라고 보아, 이 사건 아파트가 비과세 대상 1세대1주택에 해당한다고 판시(파기환송). 종전 배우자의 아파트 8채는 별도 세대 소유여서 others에 넣지 않음. 처분은 1세대 3주택 이상 60% 중과세율 적용이었음. 양도는 서울특별시 협의취득이나 기간 예외에 관한 판단은 없음. 아파트 소재지·거주요건 언급 없어 residence_area는 기본값(판결은 보유 3년 요건만 인용).",
+    "quote": "원고는 이 사건 아파트의 양도 당시 이미 이혼한 소외인과는 분리되어 따로 1세대를 구성하므로 이 사건 아파트는 비과세 대상인 1세대 1주택에 해당한다."
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_2017-10-26_2017두52504.md",
+  "case": "2017두52504",
+  "date": "2017-10-26",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "1세대1주택으로 의제되고 9억 원 초과 고가주택에 해당하는 조합원입주권(1987.11.25. 취득 주택, 2010.8.26. 관리처분계획인가, 2015.1.20. 26억 원 양도)의 장기보유특별공제 대상이 관리처분계획인가 전 양도차익으로 한정되는지(적극, 상고기각). 장기보유특별공제 쟁점이고 비과세 요건은 다투어지지 않음."
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_2023-12-21_2023두53799.md",
+  "case": "2023두53799",
+  "date": "2023-12-21",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "상속개시 당시 피상속인과 1세대를 구성하던 상속인이 공동으로 상속받은 주택이 시행령 155조 3항의 공동상속주택(다른 주택 양도 시 거주자의 주택으로 보지 않음)에 해당하는지",
+    "citation": {
+     "law_before_no": 17477,
+     "decree_before_no": 30395
+    },
+    "transfer": null,
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": null,
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": null,
+      "held": true
+     }
+    ],
+    "holding_months": null,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "other",
+     "name": "공동상속주택",
+     "applies": false
+    },
+    "expect": "taxable",
+    "note": "155조 3항은 상속개시 당시 상속인과 피상속인이 별도 세대임을 전제로 하므로 동일 세대 상속인이 공동상속한 주택은 공동상속주택이 아니라고 보아 과세처분 적법(상고기각). 판결문에 양도일·취득일·소재지 등 구체적 사실이 없어 날짜·기간은 null. others의 1건은 공동상속받은 주택이며 취득일·실제 사용 여부는 판결문에 없음(기본값).",
+    "quote": "상속개시 당시 피상속인과 1세대를 구성하는 상속인이 공동으로 상속받은 주택은 이 사건 특례조항의 ‘공동상속주택’에 해당하지 않는다고 보아야 한다."
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_2025-02-13_2024두55426.md",
+  "case": "2024두55426",
+  "date": "2025-02-13",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "2주택 세대가 신규 주택을 취득해 3주택이 되었다가 1주택을 처분해 2주택이 된 뒤 양도한 주택에 일시적 2주택 특례(시행령 155조 1항 1호)가 적용되는지",
+    "citation": {
+     "law_before_no": 18578,
+     "decree_before_no": 32654
+    },
+    "transfer": "2021-11-26",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "2017-04-20",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2019-04-19",
+      "held": true
+     },
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2015-12-07",
+      "held": false
+     }
+    ],
+    "holding_months": 55,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "2019-04-19",
+     "rebuild_of_own": false,
+     "one_house_before": false,
+     "both_adjusted": false,
+     "new_contract": null,
+     "moved_in": null
+    },
+    "expect": "taxable",
+    "note": "부부인 원고들이 ㉠주택(2015.12.7. 취득, 2021.1.13. 처분), ㉡주택(2017.4.20. 취득, 2021.11.26. 양도, 쟁점 자산), ㉢주택(2019.4.19. 취득)을 보유. 155조 1항 1호는 1주택 세대가 신규 주택 취득으로 일시적 2주택이 된 경우를 전제하므로 적용 불가, 과세 적법(상고기각). 양도일은 판결이 '양도한' 날로 적은 날. 소재지·조정대상지역 여부·거주 여부는 판결문에 없음(기본값).",
+    "quote": "국내에 2주택을 소유한 1세대가 신규 주택을 취득함으로써 3주택이 되었다가 종전의 주택 중 1주택을 처분하여 2주택이 된 경우는 구 소득세법 시행령 제155조 제1항 제1호에 따른 양도소득세 비과세 대상에 해당하지 않는다."
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "주택 보유기간 기산일과 관련한 신뢰보호원칙 위배 주장. 원심의 가정적 판단에 불과하여 판결 결과에 영향이 없다며 배척."
+   }
+  ]
+ },
+ {
+  "file": "대법원/대법원_2026-06-05_2026두30078.md",
+  "case": "2026두30078",
+  "date": "2026-06-05",
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "조정대상지역 내 일시적 2주택 특례의 신규 주택 전입요건(시행령 155조 1항 2호 가목·단서)에서 '임대차기간이 끝나는 날'에 신규 주택 취득 후 기존 임차인과 약정으로 연장한 종료일이 포함되는지",
+    "citation": {
+     "law_before_no": 18578,
+     "decree_before_no": 31380
+    },
+    "transfer": "2020-12-23",
+    "household": true,
+    "subject_is_house": true,
+    "entitlement": null,
+    "subject_acquired": "1999-12-29",
+    "others": [
+     {
+      "kind": "house",
+      "dwelling_structure": true,
+      "used_as_dwelling": true,
+      "approval": null,
+      "acquired": "2020-11-02",
+      "held": true
+     }
+    ],
+    "holding_months": 251,
+    "residence_months": null,
+    "residence_area": false,
+    "period_exception": false,
+    "high_value": false,
+    "land_after_expropriation_months": null,
+    "special": {
+     "type": "temporary_two",
+     "new_acquired": "2020-11-02",
+     "rebuild_of_own": false,
+     "one_house_before": true,
+     "both_adjusted": true,
+     "new_contract": "2020-09-07",
+     "moved_in": false
+    },
+    "expect": "taxable",
+    "note": "종전 주택(목동) 1999.12.27. 매수·12.29. 등기, 2020.9.3. 매도·2020.12.23. 잔금 및 이전등기. 신규 주택(공덕동) 2020.9.7. 매수·2020.11.2. 잔금 및 등기, 기존 임대차 2019.10.10.~2021.10.9., 2021.3.13. 약정으로 2022.6.7. 명도·전입. 두 주택 모두 조정대상지역. 대법원은 취득 후 연장 약정에 따른 종료일(2022.6.7.)은 단서의 '임대차기간이 끝나는 날'이 아니라고 보아 전입요건 충족을 인정한 원심을 파기환송. 파기환송이나 판시 법리와 인정 사실상 전입요건 불충족 방향이어서 taxable·moved_in=false로 적음. 취득시기는 판결이 명시하지 않아 등기일(종전)·잔금일(신규)로 적음. 종전 주택 매매대금 14억 5,000만 원이나 고가주택 판단은 없어 high_value 기본값. 신규 주택은 양도일 당시 임차인 거주.",
+    "quote": "신규 주택을 취득한 이후에 기존 임차인과 사이에 임대차기간을 연장하거나 이를 갱신하기로 하는 약정을 체결한 데 따른 임대차기간의 종료일은 여기에 포함되지 않는다고 보아야 한다."
+   }
+  ]
+ }
+]
