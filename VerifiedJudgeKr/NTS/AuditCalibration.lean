@@ -21,7 +21,7 @@ def «2004두12070-1» : Facts := { date := 19991101, priorAudit := some true, s
 def «2007두5004-3» : Facts := { date := 20010212, priorAudit := some true, sameItem := some true, samePeriod := some true, fieldAudit := some false }
 
 /-- 2008두10461-1 (선고 20101223). '조세탈루의 혐의를 인정할 만한 명백한 자료가 있는 경우'는 탈루사실이 확인될 상당한 정도의 개연성이 객관성과 합리성이 뒷받침되는 자료에 의하여 인정되는 경우로 엄격히 제한되어야 한다고 하였다. 제보자가 탈세 기간 중 법인등기부상 대표이사였고, 제보에 허위 세금계산서 수취 방법과 통장사본·계좌번호가 구체적으로 적시되고 관련 서류가 첨부되었으며, 조사 결과  -/
-def «2008두10461-1» : Facts := { date := 20021217, priorAudit := some true, sameItem := some true, samePeriod := some true, fieldAudit := some true, basedOnReaudit := some true, material := some true, materialObjective := some true }
+def «2008두10461-1» : Facts := { date := 20021217, priorAudit := some true, sameItem := some true, samePeriod := some true, fieldAudit := some true, basedOnReaudit := some true, material := some true, materialObjective := some true, materialNew := some true }
 
 /-- 2010두6083-1 (선고 20110127). 과세·면세 겸영사업자인데 공통매입세액 전액을 공제한 잘못을 바로잡아 면세사업분 매입세액을 불공제한 부분(2003년 제1기분, 제2기분 일부)은 2차 세무조사와 무관하게 당초 경정처분의 오류를 경정한 것뿐이어서 2차 세무조사가 위법한지와 상관없이 적법하다고 하여, 이유는 달리하나 이 부분을 적법하다고 본 원심 결론을 지지하였다(상고기각 부분). -/
 def «2010두6083-1» : Facts := { date := 20060904, priorAudit := some true, sameItem := some true, samePeriod := some true, fieldAudit := some true, basedOnReaudit := some false, material := some true, materialNew := some false }
