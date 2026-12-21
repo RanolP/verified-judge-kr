@@ -1,4 +1,4 @@
-# 양도소득세 세율 구분 보정용 판례(2000~2014년 선고 대법원). scripts/pit104/tsv_from_extract.py로 기계 변환.
+# 양도소득세율(미등기양도자산 등) 보정용 판례(2000~2014년 선고 대법원). scripts/pit104/tsv_from_extract.py로 기계 변환.
 2004두1520-2	20050513	date := some 19981231, applied := some .shareGeneral, asset := some .domesticShare, sme := some true	unlawful	중소기업 해당사업을 주된 사업으로 영위하는지는 주식의 대금청산일을 기준으로 판정한다. 소외 회사는 양도시기(잔금청산일)인 1998. 6.경 아파트 신축사업(건설업)을 주된 사업으로 하는 중소기업에 해당한다고 본 원심을 지지하여 피고 상고를 기각하였다. 양도일은 연·월(1998. 6.경)만 나온다.
 2004두9494-1	20051028	date := some 19940913, applied := some .unregistered, asset := some .realEstate, registered := some false, regFeasible := some true, unavoidable := some false	lawful	원고들은 자기 명의로 소유권이전등기를 할 수 있었는데도 명의를 수탁자에게 둔 채 일부를 분할·매도하는 등 소유권을 행사하였으므로 조세회피목적이 없었다거나 부득이한 사정이 있었다고 볼 수 없어 미등기양도자산에 해당한다는 원심을 지지하였다. 미등기양도자산에는 비과세·감면 규정도 적용되지 않는다고 하였다.
 2009두23747-1	20100513	date := some 20011227, applied := some .shareGeneral, asset := some .domesticShare, sme := some true	unlawful	구 소득세법 시행령 제167조의2는 양도일이 속하는 사업연도의 직전 사업연도 종료일 현재 중소기업기본법 제2조의 기업을 중소기업으로 정하므로 그 기준만으로 판단하여야 하고, 건물종합 건설업은 상시근로자 400명 이내이면 중소기업이다. 부영이 2000. 12. 31. 현재 387.2명을 고용하여 중소기업에 해당한다는 원심을 지지하여 피고 상고를 기각하였다. 
