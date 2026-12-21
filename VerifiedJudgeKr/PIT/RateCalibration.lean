@@ -51,7 +51,7 @@ def «2010두18543-1» : Facts := { date := some 20061019, applied := some .nonB
 def «2011두14425-1» : Facts := { date := some 20071217, applied := some .nonBusinessLand, asset := some .realEstate, useMet := some false, excuse := some false, acqDate := some 19970329 }
 
 /-- 2011두7557-1 (선고 20131212). 대금 미청산 상태에서 매수인 지위를 양도하고 탈퇴하면 원칙적으로 미등기 중과세율을 적용할 수 없으나, 원고는 계약금·중도금과 잔금 상당 부분을 내어 잔금 일부(74,464,500원)만 내면 바로 취득 등기를 할 수 있었는데도 중과 회피 의도로 미지급한 채 양도하였으므로 미등기양도자산의 양도에 해당한다. 조세회피·전매이득 목적이 없었다거나 책임 추궁이 가혹한 -/
-def «2011두7557-1» : Facts := { date := some 20060428, applied := some .unregistered, asset := some .acquireRight, registered := some false, regFeasible := some true, unavoidable := some false }
+def «2011두7557-1» : Facts := { date := some 20060428, applied := some .unregistered, asset := some .acquireRight, registered := some false, regFeasible := some true, unavoidable := some false, appliedRate := some 70 }
 
 /-- 2011두5056-1 (선고 20140213). 계약명의신탁에서 상대방(재건축조합)이 명의신탁 약정을 알았다는 점에 대한 피고의 증명이 없는 한 명의수탁자가 완전한 소유권을 취득하므로 처가 신규아파트 1/4 지분을 소유한다고 볼 수 없다. 그 지분을 포함하여 3주택으로 보고 60% 세율을 적용한 처분을 적법하다고 한 원심을 파기환송하였다(대법원 법리 방향은 처분 위법). 과세관청은 양도 주택, 보유 아파 -/
 def «2011두5056-1» : Facts := { date := some 20091231, applied := some .multiHouse, asset := some .realEstate, appliedRate := some 60, threshold := some 3, houses := some 2 }

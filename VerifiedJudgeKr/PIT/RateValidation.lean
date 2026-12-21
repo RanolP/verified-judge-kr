@@ -30,7 +30,7 @@ def «2023두34637-2» : Facts := { date := some 20160429, applied := some .nonB
 def «2024두54560-1» : Facts := { date := some 20210930, applied := some .multiHouse, asset := some .realEstate, threshold := some 3, houses := some 2, acqDate := some 20190811 }
 
 /-- 2026두30895-1 (선고 20260923). 원심은 제1, 2 부동산이 원고 등의 직장 소재지와 같은 안산시에 있더라도 주거 이전을 위해 제1 부동산 외에 제2 부동산까지 한꺼번에 취득하여 1세대 2주택이 될 필요가 없었던 이상 제1 부동산 중 주택 부분의 양도는 시행령 제167조의10 제1항 제3호 사유에 해당하지 않는다고 판단하였고, 대법원은 이를 수긍하여 원고 상고를 기각하였다. 사건명은 경정거 -/
-def «2026두30895-1» : Facts := { applied := some .multiHouse, asset := some .realEstate, threshold := some 2, houses := some 2 }
+def «2026두30895-1» : Facts := { applied := some .multiHouse, asset := some .realEstate, transferredSpecial := some false, threshold := some 2, houses := some 2 }
 
 theorem «2015두36034-1_ok» : calibrated «2015두36034-1» = unlawful := by decide
 theorem «2014두7886-1_fail» : calibrated «2014두7886-1» ≠ undetermined := by decide
