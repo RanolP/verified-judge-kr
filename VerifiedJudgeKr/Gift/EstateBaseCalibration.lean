@@ -27,7 +27,7 @@ def «2003두9886-5» : Facts := { kind := .deduction, deathLo := 19970101, deat
 def «2004두14373-1» : Facts := { kind := .giftAdd, deathLo := 20000928, deathHi := 20000928, giftDate := some 19991229, doneeHeir := some false, giftProven := some true }
 
 /-- 2006두9207-1 (선고 20060922). 상속재산가액에서 채무 등을 빼면 음수의 차감잔액이 생기는데도 그 잔액이 없는 것으로 보아 생전 증여재산가액 전액이 과세가액이 된다고 본 원심을 파기환송하였다. 음수 잔액을 0으로 본다는 규정이 없으므로 음수 잔액을 기초로 증여재산가액을 가산하여야 한다고 하였다(원고 상고 인용). -/
-def «2006두9207-1» : Facts := { kind := .giftAdd, deathLo := 19970101, deathHi := 20060922, giftProven := some true, deficit := some true, floored := some true }
+def «2006두9207-1» : Facts := { kind := .giftAdd, deathLo := 19970101, deathHi := 20060922, deficit := some true, floored := some true }
 
 /-- 2005두13148-3 (선고 20070615). 미상환할부금채무는 상속 당시 확정된 채무로서 상속개시일 현재 가액으로 현가하여 전체 상속재산가액에서 차감하여야 한다고 보았다. 피고는 시설물 가액에서 그 채무를 공제하여 0으로 평가하였고, 재산정하여도 처분이 정당한 과세가액 범위 안이어서 적법하다고 본 원심을 지지하였다. -/
 def «2005두13148-3» : Facts := { kind := .deduction, deathLo := 19970309, deathHi := 19970309, officeDeducted := some true, proven := some true, item := some .debt }
