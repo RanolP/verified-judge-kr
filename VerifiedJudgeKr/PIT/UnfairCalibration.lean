@@ -15,7 +15,7 @@ open Verdict
 def «99두1731-1» : Facts := { date := 19890422, lawBefore := some 19891230, income := some .transfer, deal := some .lowTransfer, relation := some .corpShare, market := some .proven, ownHolds := some true, relatedFound := some true, unfavorable := some true, rational := some false, groupShareBp := some 5638 }
 
 /-- 99두11936-1 (선고 20010629). 구 소득세법 제55조 제1항은 부동산소득·사업소득·기타소득·양도소득·산림소득이 있는 거주자만 열거하므로 이자소득이 있는 거주자의 행위·계산은 부인 대상이 아니다. 준소비대차의 변제기 내 약정이율에 의한 돈은 지연손해금(기타소득)이 아니라 이자이므로 면제한 이자에 부당행위계산 부인을 적용할 수 없다고 본 원심을 지지하였다. -/
-def «99두11936-1» : Facts := { date := 19941231, lawBefore := some 19941222, income := some .interest, deal := some .lowProvision, relation := some .corpShare, free := some true }
+def «99두11936-1» : Facts := { date := 19941231, lawBefore := some 19941222, income := some .interest, deal := some .lowProvision, relation := some .corpShare, ownHolds := some true, free := some true, groupShareBp := some 10000 }
 
 /-- 2000두1799-2 (선고 20020111). 보증금 시가가 평당 300만 원인 건물 77평을 동생에게 보증금 2,000만 원·월 차임 30만 원에 임대한 것은 저가임대로서 부당행위계산에 해당한다고 본 원심을 지지하였다. 조세회피 목적이나 경제적 손실은 요건이 아니고, 월 차임을 월 2%로 역환산해 공제한 금액을 정상 보증금으로 본 계산도 적법하다고 하였다. -/
 def «2000두1799-2» : Facts := { date := 19951231, lawBefore := some 19941222, income := some .rental, deal := some .lowProvision, relation := some .relative, market := some .proven, unfavorable := some true, free := some false }
@@ -24,7 +24,7 @@ def «2000두1799-2» : Facts := { date := 19951231, lawBefore := some 19941222,
 def «2001두4146-1» : Facts := { date := 20030110, lawBefore := some 19961230, income := some .transfer, deal := some .giftResale, relation := some .relative, rational := some true, withinPeriod := some true, proceedsToDonee := some true }
 
 /-- 2002두12458-2 (선고 20030513). 부외채무의 존재는 납세의무자가 증명해야 하고 공제되는 부채는 회사가 종국적으로 부담하여 이행할 것이 확실한 채무에 한한다. 지급보증채무·할인어음채무가 그런 채무인지 심리하지 않은 채 전액을 공제하여 주식 가액을 음수로 보고 처분이 위법하다고 한 원심을 심리미진으로 파기환송하였다. 시가는 환송 후 정해진다. -/
-def «2002두12458-2» : Facts := { date := 19960719, lawBefore := some 19961231, income := some .transfer, deal := some .lowTransfer, relation := some .other, market := some .remanded, listed := some false }
+def «2002두12458-2» : Facts := { date := 19960719, lawBefore := some 19961231, income := some .transfer, deal := some .lowTransfer, relation := some .other, market := some .remanded, listed := some false, assessedValue := some 28163, unitOnly := true }
 
 /-- 2001두8452-2 (선고 20040227). 증여 후 1달여 만에 협의취득되었고, 원고가 직접 양도하면 증여세를 훨씬 웃도는 양도소득세를 내야 하며, 수용될 것을 알고 있었고, 양도대금이 수증자에게 모두 귀속되었다고 보기 어려우므로 양도소득세를 부당하게 감소시키기 위한 증여라고 본 원심의 결론을 지지하였다. 다만 원심이 양도소득의 실질귀속 여부와 관계없이 부당행위가 성립한다고 전제한 것은 잘못이라고  -/
 def «2001두8452-2» : Facts := { date := 20040227, lawBefore := some 19961230, income := some .transfer, deal := some .giftResale, relation := some .relative, relatedFound := some true, withinPeriod := some true, taxReduced := some true, proceedsToDonee := some false }
