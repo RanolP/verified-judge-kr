@@ -1,5 +1,14 @@
 {
  "calibration": {
+  "raw_calibrated": {
+   "issues": 15,
+   "ok": 15
+  },
+  "raw_literal": {
+   "issues": 15,
+   "ok": 11
+  },
+  "review": "#APPLIED 3 REJECTED 0",
   "skipped": 17,
   "calibrated": {
    "issues": 15,
@@ -12,6 +21,19 @@
   "judgments": 15
  },
  "validation": {
+  "raw_calibrated": {
+   "issues": 5,
+   "ok": 4,
+   "clean_issues": 4,
+   "clean_ok": 3
+  },
+  "raw_literal": {
+   "issues": 5,
+   "ok": 3,
+   "clean_issues": 4,
+   "clean_ok": 3
+  },
+  "review": "#APPLIED 0 REJECTED 0",
   "skipped": 10,
   "calibrated": {
    "issues": 5,

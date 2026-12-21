@@ -27,7 +27,7 @@ def «2003두6870-1» : Facts := { date := 19981231, disp := some .denyLoss, exi
 def «2003두14802-1» : Facts := { date := 19980331, disp := some .includeIncome, ground := some .insolvency, exists_ := some true, uncollectible := some false }
 
 /-- 2003두797-1 (선고 20050526). 원심은 매수인이 부도·폐업하여 지연이자 중 근저당권으로 담보되지 않는 부분은 권리가 확정되지 않았다고 보았다. 대법원은 채무자의 자산부족으로 이자채권이 변제될 가능성이 없다면 회수불능으로 확정된 때에 대손금으로 처리할 사유가 될 뿐이고, 근저당권·지상권 행사로 채권최고액을 넘어 변제받을 가능성도 배제할 수 없으며 원고 스스로 미수수익으로 계상해 왔고 대손처 -/
-def «2003두797-1» : Facts := { date := 20050526, disp := some .includeIncome, ground := some .insolvency, exists_ := some true, uncollectible := some false, booked := some false }
+def «2003두797-1» : Facts := { date := 20050526, disp := some .includeIncome, ground := some .insolvency, exists_ := some true, uncollectible := some false, booked := some false, mortgage := some true }
 
 /-- 2005두4731-2 (선고 20061123). 원고가 연대책임에 따라 보증채무를 대위변제할 당시 주채무자 경희종합건설은 이미 부도로 국세결손처분을 받아 구상채권을 행사할 수 없는 상태였고 다른 공동보증인에 대한 구상채권도 발생할 여지가 없었다. 대법원은 이 구상채권은 대위변제 당시 이미 회수할 수 없는 채권으로서 당해 사업연도에 귀속된 대손금으로 보아 손금에 산입함이 상당하다고 하였다. 채무보증 구상채 -/
 def «2005두4731-2» : Facts := { date := 20001231, disp := some .denyLoss, ground := some .insolvency, exists_ := some true, uncollectible := some true, guarantee := some true }
@@ -48,7 +48,7 @@ def «2007두23309-2» : Facts := { date := 20001231, disp := some .denyReserve,
 def «2007두23309-3» : Facts := { date := 20001231, disp := some .denyReserve, claim := some .loan, exists_ := some true, relatedAtLoan := some true, relatedAtLoss := some true }
 
 /-- 2008두2156-2 (선고 20100909). 원심은 관리인이 가지급금 채권을 회수절차 없이 대손처리하여 포기하였으므로 채무면제이익이 귀속되었다고 보아 소득처분이 정당하다고 하였다. 대법원은 관리인은 대손처리가 아니라 대손충당금을 설정한 것에 불과하고, 대손충당금 설정은 채권을 자산계정에 둔 채 평가계정을 두는 것이어서 채권포기의 의사표시를 하였다고 볼 다른 사정이 없는 한 채무면제이익이 귀속되었다고  -/
-def «2008두2156-2» : Facts := { date := 20001231, disp := some .waiver, claim := some .loan, exists_ := some true, relatedAtLoan := some true, relatedAtLoss := some true, reserveOnly := some true }
+def «2008두2156-2» : Facts := { date := 20001231, disp := some .waiver, claim := some .loan, exists_ := some true, booked := some false, relatedAtLoan := some true, relatedAtLoss := some true, reserveOnly := some true, reserveBooked := some 963928247 }
 
 /-- 2009두14965-1 (선고 20120817). 피고는 원고가 결산 때 금융감독위원회 기준으로 적립하였고 국가 등에 대한 채권에는 적립하지 않았다는 이유로, 국가 등에 대한 채권을 뺀 채권만을 대상으로 금융감독위원회 기준에 따라 한도를 계산하여 초과액을 손금불산입하였고 원심도 이를 지지하였다. 대법원은 결산 때 쓴 적립방법과 관계없이 채권잔액의 2%와 대손실적률 적용액 중 큰 금액도 한도로 고를 수 있고 -/
 def «2009두14965-1» : Facts := { date := 20001231, disp := some .denyReserve, exists_ := some true, financial := some true, officeNarrowed := some true }
