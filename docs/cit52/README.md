@@ -112,7 +112,7 @@ hold-out(`Holdout.lean`, `scripts/cit52_holdout.tsv`): 목록을 판결을 열�
 | `RelatedParty.lean` | 구 시행령 제46조 제1항 → 시행령 제87조 → 법 제2조 제12호·시행령 제2조 제5항. 각 호(`Tie`)와 소액주주 판정, 납세의무자 기준·상대방 기준 |
 | `MarketPrice.lean` | 제89조 제1항(비교 거래가격·상장주식 종가), 제2항(감정가액·상증법 보충적 평가), 제3항(금전 대차 이자율), 제4항(임대료·용역), 제5항(익금 산입액) |
 | `Full.lean` | 두 모듈의 출력으로 `Statute.Facts`의 `relation`·`price`를 채워 기존 `literal`·`calibrated`를 부른다 |
-| `FullLaws.lean` | 버전별 성질 theorem(예: 1% 미만 비상장 주주는 2003 사업연도부터 소액주주, 2012. 2. 2. 전 거래는 30% 간접출자) |
+| `FullLaws.lean` | 버전별 성질 theorem(예: 1% 미만 비상장 주주는 2003 사업연도부터 소액주주, 40% 단계 출자는 2012. 2. 2. 이후 거래부터 특수관계) |
 | `FullCalibration.lean`·`FullValidation.lean`·`FullHoldout.lean` | `scripts/cit52_full_cases.py`가 `scripts/cit52_full_<split>.tsv`에서 만든 판례 theorem |
 
 `Full.calibrated`는 판례가 인정한 관계·시가 "결론"이 아니라 그 밑의 사실(지분율, 임원 여부, 비교 거래, 감정가액, 약정 이자율 등)을 받는다.
