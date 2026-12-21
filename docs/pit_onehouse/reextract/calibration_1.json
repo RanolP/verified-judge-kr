@@ -1,0 +1,1141 @@
+[
+ {
+  "file": "대법원/대법원_2000-02-08_98두1123.md",
+  "case": "98두1123",
+  "date": "2000-02-08",
+  "court": "대법원",
+  "outcome": "상고기각",
+  "citation": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_before_no": 4803,
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_before_no": 14467,
+   "articles": [
+    "구 소득세법 제5조 제6호 (자)목",
+    "구 소득세법시행령 제15조 제3항",
+    "구 소득세법시행령 제15조 제4항",
+    "구 소득세법 제60조"
+   ]
+  },
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "구 소득세법 제60조(기준시가)에 대한 헌법불합치결정 후에도 위 조항을 적용하여 기준시가에 의한 취득가액을 산출할 수 있는지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": null
+    },
+    "subject": {
+     "kind": null,
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "other",
+    "conclusion_note": "헌법불합치결정은 개정 법률 시행 전까지 구 소득세법 제60조의 잠정 적용을 허용하는 취지이므로 이를 적용하여 취득가액을 산출한 원심은 정당하다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "about_exemption": true,
+    "summary": "1필지 토지 위의 상가건물과 주택겸용건물의 부수토지가 구분되어 있지 않은 경우 겸용주택 비과세 범위를 양 건물 전체면적 기준으로 비교할 것인지, 주택겸용건물만 떼어 비교할 것인지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": "양도일자는 판결문에 나타나지 않음. 토지 및 건물을 일괄하여 양도함"
+    },
+    "subject": {
+     "kind": "mixed_use",
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": "이 사건 토지(1필지) 위에 상가건물과 주택겸용건물이 있고, 각 부수토지가 경계 표시나 담장 등으로 구분되어 있지 않으며 용도상으로도 구분되어 있지 않음",
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "taxable",
+    "conclusion_note": "양 건물은 동일 부수토지 내에 설치된 경우에 해당하므로 비과세 범위는 양 건물 전체면적 중 주택 면적과 주택 이외 면적을 비교하여 정해야 하고, 주택겸용건물만 떼어 비교할 수 없다고 하여 원고들 주장을 배척(과세처분 유지). 구체적 면적과 비과세·과세 부분의 범위는 판결문에 나타나지 않음.",
+    "legal_rules": [
+     "구 소득세법시행령 제15조 제3항의 '동일 지번상에 주택과 다른 목적의 건물이 설치되어 있는 경우'란 '동일 부수토지상에 주택과 다른 목적의 건물이 설치되어 있는 경우'로 풀이함이 상당하고, 이와 같이 볼 경우 위 시행령 규정이 모법의 위임범위를 벗어난 무효의 규정이라고 할 수 없다.",
+     "상가건물과 주택겸용건물의 각 부수토지가 경계 표시나 담장 등으로 구분되어 있지 않고 용도상으로도 구분되어 있지 않은 경우, 양 건물은 동일 부수토지 내에 설치되어 있는 경우에 해당하므로 비과세 범위는 양 건물의 전체면적 중 주택의 면적과 주택 이외의 면적을 비교하여 결정하여야 하고, 주택겸용건물만을 떼어내 비교하여 결정할 수는 없다.",
+     "구 소득세법시행령 제15조 제3항: 주택의 일부에 점포 등 다른 목적의 건물이 설치되어 있거나 동일 지번상에 주택과 다른 목적의 건물이 설치되어 있는 경우에는 그 전부를 주택으로 본다. 다만 주택의 면적이 주택 이외의 면적보다 작거나 같을 때에는 주택부분 이외의 건물은 주택으로 보지 아니한다."
+    ]
+   },
+   {
+    "id": "3",
+    "about_exemption": false,
+    "summary": "이 사건 토지만의 실지양도가액이 구분하여 정해졌는지 여부",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": null
+    },
+    "subject": {
+     "kind": null,
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "other",
+    "conclusion_note": "토지 및 건물의 양도가액은 일괄하여 정해진 것으로 인정되어, 토지만의 양도가액이 구분되어 정해졌음을 전제로 한 원고들 주장을 배척한 원심은 정당하다.",
+    "legal_rules": []
+   }
+  ],
+  "quote": "위 양 건물은 동일 부수토지 내에 설치되어 있는 경우에 해당한다고 보아야 하므로 비과세 범위는 양 건물의 전체면적 중 주택의 면적과 주택 이외의 면적을 비교하여 결정하여야 하고, 주택겸용건물만을 떼어내 그 면적 중 주택의 면적과 주택 이외의 면적을 비교하여 결정할 수는 없다.",
+  "uncertain": [
+   "주택 면적·주택 이외 면적, 양도일, 취득일 등 구체적 사실이 판결문에 없음",
+   "쟁점 2의 결론을 taxable로 적었으나, 이는 원고들 주장(주택겸용건물만 비교) 배척 및 처분 유지라는 의미이고, 주택 부분이 비과세되었는지(partial 여부)는 판결문에서 확인되지 않음",
+   "원고들은 망 소외인(양도인으로 보임)의 소송수계인이나, 양도인이 누구인지 판결문에 명시되어 있지 않음"
+  ]
+ },
+ {
+  "file": "대법원/대법원_2000-07-07_98두16095.md",
+  "case": "98두16095",
+  "date": "2000-07-07",
+  "court": "대법원",
+  "outcome": "상고기각",
+  "citation": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_before_no": 4803,
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_before_no": 14467,
+   "articles": [
+    "구 소득세법 제5조 제6호 (자)목",
+    "구 소득세법시행령 제15조 제3항"
+   ]
+  },
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "겸용주택인 이 사건 주택의 1층 및 2층이 양도 당시 주택으로 사용되었는지(시행령 제15조 제3항의 '다른 목적의 건물'인지) 및 그 입증책임의 소재",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": "양도일자는 판결문에 나타나지 않음(원고 명의 전화가 1993. 7. 10. 이설된 사실만 나타남)"
+    },
+    "subject": {
+     "kind": "mixed_use",
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": false,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": false
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": "양도시까지 원고의 주민등록이 종전 주소지인 광주 동구 소재 아파트에 그대로 남아 있었고, 종전 주소지의 원고 명의 전화는 1993. 7. 10. 원고의 현주거지인 같은 아파트 다른 동·호수로 이설되어 그대로 있음(1·2층이 주택으로 사용되지 않았다는 판단의 근거 사실)"
+    },
+    "other_assets": [],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": "판결문에 이 사건 주택 소재지 명시 없음(원고 주민등록지는 광주 동구)",
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "taxable",
+    "conclusion_note": "이 사건 주택의 1층 및 2층은 주택이 아닌 '다른 목적의 건물'이라고 봄이 상당하므로 이를 전제로 양도소득세를 산정한 부과처분은 적법. 원심의 입증책임 법리오해는 결과에 영향이 없음. (주택으로 인정된 나머지 부분의 범위·면적은 판결문에 없음)",
+    "legal_rules": [
+     "구 소득세법시행령 제15조 제3항 본문에 의하여 겸용주택 전부가 비과세대상이라는 점은 이를 주장하는 납세의무자에게 입증책임이 있으나, 같은 항 단서의 규정에 의하여 다른 목적의 건물이 비과세에서 제외된다는 점은 과세관청에게 그 입증책임이 있다.",
+     "구 소득세법시행령 제15조 제3항: 주택의 일부에 점포 등 다른 목적의 건물이 설치되어 있거나 동일 지번 상에 주택과 다른 목적의 건물이 설치되어 있는 경우에는 그 전부를 주택으로 본다. 다만 주택의 면적이 주택 이외의 면적보다 작거나 같을 때에는 주택 부분 이외의 건물은 주택으로 보지 아니한다."
+    ]
+   }
+  ],
+  "quote": "사정이 이와 같다면 이 사건 주택의 1층 및 2층 부분은 주택이 아닌 '다른 목적의 건물'이라고 봄이 상당하므로, 위 1층 및 2층을 시행령 제15조 제3항의 '다른 목적의 건물'로 보고 양도소득세를 산정한 이 사건 부과처분이 적법하다고 할 것이어서",
+  "uncertain": [
+   "건물 전체 층수, 주택 면적·주택 이외 면적, 양도일·취득일이 판결문에 없음",
+   "결론을 taxable로 적었으나 쟁점인 1·2층(다른 목적의 건물) 부분에 관한 것이며, 나머지 주택 부분이 비과세되었는지(partial 여부)는 판결문에서 명시적으로 확인되지 않음",
+   "1·2층에 관한 사실 중 일부(온돌·벽체 제거, 합판 칸막이)는 원고 주장 자체에 의한 것이고, 연탄 아궁이·보일러 부존재 및 야전용 침대·전기장판은 기록상 매수인 취득 당시 상태로 대법원이 직접 인정한 것"
+  ]
+ },
+ {
+  "file": "대법원/대법원_2001-07-13_2000두1263.md",
+  "case": "2000두1263",
+  "date": "2001-07-13",
+  "court": "대법원",
+  "outcome": "파기환송",
+  "citation": {
+   "law_explicit": "구 소득세법(1998. 12. 28. 법률 제5580호로 개정되기 전의 것)",
+   "law_before_no": 5580,
+   "decree_explicit": "구 소득세법시행령(1999. 12. 31. 대통령령 제16664호로 개정되기 전의 것)",
+   "decree_before_no": 16664,
+   "articles": [
+    "구 소득세법 제89조 제3호",
+    "구 소득세법 제98조",
+    "구 소득세법시행령 제154조",
+    "구 소득세법시행령 제155조 제5항",
+    "구 소득세법시행령 제162조 제1항"
+   ]
+  },
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "혼인으로 1세대 2주택이 된 후 재건축조합에 매도한 대지의 양도시기가 주택 철거일(혼인 후 1년 이내)인지 대금청산일(1년 경과)인지",
+    "transfer": {
+     "contract_date": "1994-12-24",
+     "balance_date": "1997-08-02",
+     "registration_date": null,
+     "court_transfer_date": "1997-08-02",
+     "note": "원고가 재건축 주택건설사업을 시행하는 보광동지역주택조합의 조합원으로서 이 사건 대지를 조합에 매도. 조합이 잔금 지급 전인 1997-01-21 이 사건 주택을 철거. 원심은 철거일을 양도시기로 보았으나 대법원은 대금청산일을 양도일로 봄"
+    },
+    "subject": {
+     "kind": "land_only",
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": "양도 대상은 이 사건 대지이고 그 지상의 이 사건 주택은 양도일(대금청산일) 전인 1997-01-21 철거됨. 원심은 대지 면적 중 지상 주택 면적의 5배에 해당하는 부분을 1세대 1주택 부수토지에 준하여 비과세로 보았음",
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": true,
+     "court_single_household": null,
+     "note": "각 1세대 1주택의 요건을 갖추고 있던 원고와 소외인이 1996-05-20 혼인신고를 마침"
+    },
+    "other_assets": [
+     {
+      "desc": "배우자 소외인이 혼인 전부터 보유한 주택(각 1세대 1주택 요건을 갖추고 있었다고만 기재)",
+      "kind": "house",
+      "acquired": null,
+      "acquired_how": null,
+      "owner": "배우자",
+      "actual_residential_use": null,
+      "registered_use": null,
+      "plan_approval_date": null,
+      "disposed_before_transfer": null,
+      "court_counts_as_house": true,
+      "note": "혼인으로 1세대가 2주택을 보유하게 된 것으로 전제됨. 양도일 현재 보유 여부는 명시 없음"
+     }
+    ],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": "판결문에 소재지 명시 없음(조합 명칭: 보광동지역주택조합)",
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "marriage",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": "1996-05-20",
+     "period_stated": "혼인한 날부터 1년 이내에 먼저 양도하는 주택",
+     "sub_requirements": [
+      {
+       "req": "1주택을 보유하고 1세대를 구성하는 자가 1주택을 보유하고 1세대를 구성하는 자와 혼인하여 1세대가 2주택을 보유하게 될 것",
+       "facts": "각 1세대 1주택의 요건을 갖추고 있던 원고와 소외인이 1996-05-20 혼인신고",
+       "court_met": true
+      },
+      {
+       "req": "혼인한 날부터 1년 이내에 먼저 양도할 것",
+       "facts": "양도일은 대금청산일인 1997-08-02로 혼인일 1996-05-20부터 1년 경과(주택 철거일 1997-01-21은 양도일이 아님)",
+       "court_met": false
+      }
+     ],
+     "court_applies": false
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "taxable",
+    "conclusion_note": "이 사건 대지의 양도일은 대금청산일인 1997-08-02이고 주택 철거일을 양도일로 볼 수 없으므로, 혼인일부터 1년 이내 양도를 전제로 비과세라고 본 원심은 1세대 1주택 법리오해로 파기환송(비과세 부정 방향).",
+    "legal_rules": [
+     "구 소득세법 제89조 제3호, 시행령 제155조 제5항에 의하면, 1주택을 보유하고 1세대를 구성하는 자가 1주택을 보유하고 1세대를 구성하는 자와 혼인함으로써 1세대가 2주택을 보유하게 되는 경우 그 혼인한 날부터 1년 이내에 먼저 양도하는 주택은 이를 1세대 1주택으로 보아 비과세된다.",
+     "위 양도일의 결정에 관하여는 달리 특별한 규정을 두고 있지 아니하므로 취득시기 및 양도시기를 규정한 법 제98조, 시행령 제162조가 그대로 적용되고, 시행령 제162조 제1항에 의하면 취득시기 및 양도시기는 원칙적으로 당해 자산의 대금을 청산한 날이다.",
+     "재건축사업 시행의 일환으로 주택이 철거되었다는 사정만으로 주택이 철거된 날을 양도일로 볼 수는 없다."
+    ]
+   }
+  ],
+  "quote": "이 사건 대지의 양도일은 대금청산일인 1997. 8. 2.이라 할 것이고, 원심 판시와 같은 사정만으로 이 사건 주택이 철거된 날을 양도일로 볼 수는 없다 할 것이다.",
+  "uncertain": [
+   "파기환송 판결로 대법원이 최종적으로 과세를 확정한 것은 아니나, 1년 이내 양도 요건 불충족이라는 방향을 밝혔으므로 taxable로 기재",
+   "양도 대상이 대지(주택은 양도일 전 철거)여서 subject.kind를 land_only로 적었으나, 원심은 주택 및 부수토지의 양도에 준하는 것으로 다룸",
+   "원고의 이 사건 주택·대지 취득일, 보유·거주기간, 배우자 주택의 내역은 판결문에 없음"
+  ]
+ },
+ {
+  "file": "대법원/대법원_2001-09-28_2000두10465.md",
+  "case": "2000두10465",
+  "date": "2001-09-28",
+  "court": "대법원",
+  "outcome": "상고기각",
+  "citation": {
+   "law_explicit": "구 소득세법(1998. 12. 28. 법률 제5580호로 개정되기 전의 것)",
+   "law_before_no": 5580,
+   "decree_explicit": "구 소득세법시행령(1996. 12. 31. 대통령령 제15191호로 개정되기 전의 것)",
+   "decree_before_no": 15191,
+   "articles": [
+    "구 소득세법 제89조 제3호",
+    "구 소득세법시행령 제156조",
+    "헌법 제59조",
+    "헌법 제75조"
+   ]
+  },
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "구 소득세법 제89조 제3호 중 '대통령령이 정하는 고급주택' 부분이 조세법률주의에 위배되어 무효인지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": null
+    },
+    "subject": {
+     "kind": null,
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "other",
+    "conclusion_note": "고급주택의 개념이 지나치게 추상적·불명확하다고 볼 수 없고 그 범위를 법률로 모두 규율하는 것은 부적당하므로 조세법률주의에 반하지 않는다(소극).",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "about_exemption": false,
+    "summary": "고급주택의 범위를 정한 구 소득세법시행령 제156조가 법률에 의하지 않고 국민의 권리를 제한하여 위헌인지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": null
+    },
+    "subject": {
+     "kind": null,
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "other",
+    "conclusion_note": "시행령 제156조는 헌법 제75조에 따른 구 소득세법 제89조 제3호의 위임에 기한 것이므로 헌법 위반이 아니다(소극).",
+    "legal_rules": []
+   },
+   {
+    "id": "3",
+    "about_exemption": true,
+    "summary": "1세대 1주택이라도 고급주택에 해당하는지 여부를 양도시기 기준으로 판단하는지(취득 당시에는 고급주택이 아니었던 경우), 시행령 개정으로 고급주택 규모를 초과하게 된 면적 부분만 분리 과세할 것인지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": "양도일자·취득일자는 판결문에 나타나지 않음"
+    },
+    "subject": {
+     "kind": "house",
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": true,
+     "high_value_note": "이 사건 부동산은 양도시기에 양도 당시의 법령(구 소득세법시행령 제156조)에 의하여 고급주택에 해당. 해당 기준(면적·가액 등)의 구체적 수치는 판결문에 없음. 원고는 취득시기에는 고급주택이 아니었다고 주장"
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "taxable",
+    "conclusion_note": "고급주택 해당 여부는 양도시기를 기준으로 판단하므로 양도시기에 고급주택에 해당하는 이상 취득시기에 고급주택이 아니었는지를 막론하고 과세대상이고, 시행령 개정으로 고급주택 규모를 초과하게 된 면적 부분만 분리하여 과세할 근거도 없다.",
+    "legal_rules": [
+     "양도자산이 과세요건 및 면세요건에 해당하는지 여부는 양도시기를 기준으로 판단하여야 하므로, 구 소득세법 제89조 제3호 소정의 고급주택에 해당하는지 여부 역시 양도시기를 기준으로 판단하여야 한다.",
+     "양도 당시의 법령에 의하여 고급주택에 해당되는 이상 시행령 제156조의 개정으로 고급주택 해당규모를 초과하게 되는 면적 부분에 한하여 분리하여 양도소득세의 부과대상이 되는 것으로 볼 근거가 없다.",
+     "1세대 1주택 비과세의 취지는 주택이 국민생활의 기초가 되는 것이므로 1세대가 국내에 소유하는 1개의 주택을 양도하는 것이 양도소득을 얻거나 투기를 할 목적으로 일시적으로 거주하거나 소유하다가 양도하는 것이 아니라고 볼 수 있는 일정한 경우에는 소득세를 부과하지 아니함으로써 국민의 주거생활의 안정과 거주이전의 자유를 보장하여 주려는 데 있고, 고급주택은 비록 1세대 1주택이라고 하여도 비과세대상에서 제외된다.",
+     "고급주택이란 일정한 규모, 가액, 시설을 초과하는 주거용 건물을 의미한다."
+    ]
+   }
+  ],
+  "quote": "이 사건 부동산이 그 양도시기에 고급주택에 해당되는 이상 취득시기에 고급주택에 해당되지 아니하였는지 여부를 막론하고 고급주택으로 보아 양도소득세를 부과한 피고의 부과처분이 적법하다고 판단한 것은 정당하고",
+  "uncertain": [
+   "쟁점 1·2는 비과세 요건 충족 여부가 아니라 근거 규정의 위헌·무효 여부여서 about_exemption을 false로 분류함",
+   "이 사건 부동산의 면적·가액, 양도일, 취득일, 고급주택 판정의 구체적 기준이 판결문에 없음",
+   "고급주택 외의 1세대 1주택 요건(보유기간 등) 충족 여부는 판결문에 명시되지 않음"
+  ]
+ },
+ {
+  "file": "대법원/대법원_2002-10-11_2001두1994.md",
+  "case": "2001두1994",
+  "date": "2002-10-11",
+  "court": "대법원",
+  "outcome": "상고기각",
+  "citation": {
+   "law_explicit": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)",
+   "law_before_no": 4803,
+   "decree_explicit": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것)",
+   "decree_before_no": 14467,
+   "articles": [
+    "구 소득세법 제5조 제6호 (자)목",
+    "구 소득세법시행령 제15조 제3항",
+    "행정소송법 제19조"
+   ]
+  },
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": false,
+    "summary": "과세관청이 소송 중 처분사유를 '주택 이외 부분 면적이 주택 부분보다 크다'에서 '양도 당시 다른 주택 1채를 더 소유하여 1세대 1주택 요건 불비'로 변경하는 것이 처분의 동일성 범위 내인지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": null
+    },
+    "subject": {
+     "kind": null,
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "other",
+    "conclusion_note": "과세처분취소소송의 소송물은 세액의 객관적 존부이므로 사실심 변론종결시까지 처분의 동일성이 유지되는 범위 내에서 사유를 교환·변경할 수 있고, 위 변경은 처분의 동일성이 유지되는 범위 내의 것이다.",
+    "legal_rules": []
+   },
+   {
+    "id": "2",
+    "about_exemption": true,
+    "summary": "점포 및 주택 건물의 양도 당시 원고가 다른 주택(원포리 주택)을 소유하고 있어 1세대 1주택 요건을 갖추지 못하였는지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": "1993-09",
+     "note": "원고가 1993. 9.경 강릉시 교동 소재 대지와 건물을 타에 양도한 것으로 인정(계약일·잔금일 구분 없음)"
+    },
+    "subject": {
+     "kind": "mixed_use",
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": "강릉시 교동 893-36 대 102㎡와 그 위 철근콘크리트조 스라브즙 3층 점포 및 주택. 피고의 당초 처분사유는 건축물대장 등 공부상 용도에 의할 때 주택용도 이외 부분 면적이 주택용도 부분 면적보다 크다는 것(법원의 면적 인정은 없음)",
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [
+     {
+      "desc": "강원 양양군 현남면 원포리 81 위의 목조함석 주택 39.67㎡(원포리 주택)",
+      "kind": "house",
+      "acquired": null,
+      "acquired_how": null,
+      "owner": "본인",
+      "actual_residential_use": null,
+      "registered_use": null,
+      "plan_approval_date": null,
+      "disposed_before_transfer": false,
+      "court_counts_as_house": true,
+      "note": "원고는 1979.경 이미 타에 매도하였다고 주장하였으나 이에 부합하는 증거가 배척되고 양도 당시에도 소유하고 있었던 것으로 인정됨"
+     }
+    ],
+    "court_house_count_at_transfer": 2,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": "강릉시 교동",
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "taxable",
+    "conclusion_note": "원고가 이 사건 건물 양도 당시 원포리 주택을 아울러 소유하고 있었으므로 구 소득세법 제5조 제6호 (자)목 소정의 '1세대 1주택'에 해당하지 않아 처분은 적법.",
+    "legal_rules": [
+     "양도 당시 양도 건물 이외에 다른 주택을 아울러 소유하고 있었던 경우 구 소득세법 제5조 제6호 (자)목 소정의 '1세대 1주택'의 요건을 갖추지 못한다."
+    ]
+   }
+  ],
+  "quote": "원고가 이 사건 건물을 양도할 당시에도 원포리 주택을 소유하고 있어 구 소득세법 관계 규정 소정의 '1세대 1주택'의 요건을 갖추지 못하였다고 본 것은 옳고",
+  "uncertain": [
+   "이 사건 처분은 주택용도 이외 부분에 대한 양도소득세만 부과한 것(감액경정 후 22,362,350원)이어서, 주택 부분에 대한 과세 여부는 판결문에 나타나지 않음",
+   "court_house_count_at_transfer 2는 '다른 곳에 주택 1채를 더 소유'라는 판시에 따른 것",
+   "이 사건 건물의 취득일, 주택·점포 면적, 원포리 주택의 취득일·실제 용도는 판결문에 없음"
+  ]
+ },
+ {
+  "file": "대법원/대법원_2005-03-11_2004두9456.md",
+  "case": "2004두9456",
+  "date": "2005-03-11",
+  "court": "대법원",
+  "outcome": "상고기각",
+  "citation": {
+   "law_explicit": "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것)",
+   "law_before_no": 6781,
+   "decree_explicit": "구 소득세법시행령(2001. 12. 31. 대통령령 제17456호로 개정되기 전의 것)",
+   "decree_before_no": 17456,
+   "articles": [
+    "구 소득세법 제89조 제3호",
+    "구 소득세법 제94조 제1항 제2호 (가)목",
+    "구 소득세법시행령 제154조 제1항",
+    "구 소득세법시행령 제155조 제1항",
+    "구 소득세법시행령 제155조 제16항",
+    "구 소득세법시행령 제157조 제3항 제2호"
+   ]
+  },
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "재건축조합원이 기존주택에 갈음하여 취득한 분양권을, 다른 주택(신주택) 취득 후 2년 이내에 양도한 경우 일시적 2주택 특례(시행령 제155조 제1항)에 따라 비과세되는지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": "2001-01-30",
+     "note": "원고가 이 사건 분양권을 2001. 1. 30.경 타에 양도한 것으로 인정(계약일·잔금일 구분 없음)"
+    },
+    "subject": {
+     "kind": "redevelopment_right",
+     "acquired": "1994-05-03",
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": "양도 대상은 재건축조합원으로서 1999. 7. 29.경 승인된 사업계획에 따라 취득한 분양권(입주자로 선정된 지위). 원고는 1994. 5. 3.경 기존주택을 취득하여 그곳에서 거주하다가 재건축사업이 시행되자 이주함. acquired는 기존주택 취득일",
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": null
+    },
+    "other_assets": [
+     {
+      "desc": "이 사건 신주택(재건축사업 시행으로 이주하기 위해 취득한 주택)",
+      "kind": "house",
+      "acquired": "1999-04-26",
+      "acquired_how": null,
+      "owner": "본인",
+      "actual_residential_use": null,
+      "registered_use": null,
+      "plan_approval_date": null,
+      "disposed_before_transfer": null,
+      "court_counts_as_house": true,
+      "note": "분양권 양도 전에 취득한 다른 주택으로서 시행령 제155조 제1항의 '다른 주택'으로 취급됨. 원고가 취득하여 이주"
+     }
+    ],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": "기존주택 취득 1994. 5. 3.경부터 사업계획 승인일 1999. 7. 29.경까지. 법원은 '사업계획의 승인일 당시에 기존주택을 3년 이상 보유'하였다고만 판시(개월 수 계산 없음)",
+     "residence_months": null,
+     "residence_note": "기존주택을 취득하여 그곳에서 거주하다가 1999. 4. 26.경 신주택으로 이주(기간 계산 없음)",
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": "당해 주택의 보유기간이 3년 이상(관리처분계획의 인가일 또는 사업계획의 승인일, 그 전에 기존주택이 철거되는 경우에는 철거일 현재 기준)",
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "temporary_two",
+     "new_house_acquired": "1999-04-26",
+     "new_house_first_held": "1999-04-26",
+     "event_date": "1999-07-29",
+     "period_stated": "다른 주택을 취득한 날부터 2년 이내에 종전의 주택(분양권)을 양도",
+     "sub_requirements": [
+      {
+       "req": "다른 주택을 취득한 날부터 2년 이내에 분양권을 양도할 것",
+       "facts": "신주택 취득 1999. 4. 26.경, 분양권 양도 2001. 1. 30.경",
+       "court_met": true
+      },
+      {
+       "req": "사업계획의 승인일(또는 관리처분계획 인가일, 그 전 철거 시 철거일) 현재 기존주택이 시행령 제154조 제1항의 요건(3년 이상 보유 등)에 해당할 것",
+       "facts": "기존주택 취득 1994. 5. 3.경, 사업계획 승인 1999. 7. 29.경으로 승인일 당시 3년 이상 보유",
+       "court_met": true
+      },
+      {
+       "req": "재개발조합 또는 재건축조합의 조합원이 당해 조합을 통하여 취득한 입주자로 선정된 지위일 것",
+       "facts": "재건축사업 시행에 따라 승인된 사업계획에 의해 취득한 분양권",
+       "court_met": true
+      }
+     ],
+     "court_applies": true
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "exempt",
+    "conclusion_note": "신주택 취득일부터 2년 이내에 분양권을 양도하였고 사업계획 승인일 당시 기존주택을 3년 이상 보유하는 등 시행령 제155조 제1항 소정의 비과세요건을 모두 충족하여 분양권 양도소득은 비과세대상.",
+    "legal_rules": [
+     "재개발조합 또는 재건축조합의 조합원이 분양권을 양도하는 경우 그 분양권은 '부동산을 취득할 수 있는 권리'로서 '주택'과는 구별되므로 법 제89조 제3호 및 시행령 제154조 제1항을 직접 적용하여 양도소득세를 비과세할 수는 없다.",
+     "조합원이 분양권을 양도할 당시 다른 주택이 없고 관리처분계획의 인가일(또는 사업계획의 승인일, 그 전에 기존주택이 철거되는 경우에는 기존주택의 철거일) 현재 기존주택의 보유기간이 3년 이상 되는 등 시행령 제154조 제1항 소정의 비과세요건을 갖춘 경우에는, 그 분양권은 시행령 제155조 제16항에 따라 '주택'으로 취급되어 그 양도소득이 비과세대상이 된다.",
+     "분양권을 소유한 1세대가 분양권을 양도하기 전에 다른 주택을 취득한 경우 다른 주택을 취득한 날부터 2년 이내에 분양권을 양도하고 또 기존주택에 대하여 시행령 제155조 제16항 소정의 보유기간의 요건 등을 갖춘 경우에는, 시행령 제155조 제1항이 정하는 바에 따라 그 분양권의 양도로 인하여 발생한 소득 역시 양도소득세 비과세대상에 해당한다.",
+     "시행령 제154조 제1항: '1세대 1주택'이라 함은 거주자 및 그 배우자가 그들과 동일한 주소 또는 거소에서 생계를 같이하는 가족과 함께 구성하는 1세대가 양도일 현재 국내에 1주택을 보유하고 있는 경우로서 당해 주택의 보유기간이 3년 이상인 것을 말한다."
+    ]
+   }
+  ],
+  "quote": "원고가 이 사건 신주택을 취득한 날로부터 2년 이내에 이 사건 분양권을 양도하였고, 또 사업계획의 승인일 당시에 이 사건 기존주택을 3년 이상 보유하는 등 시행령 제155조 제1항 소정의 비과세요건을 모두 충족한 이상, 이 사건 분양권의 양도로 인하여 발생한 소득은 양도소득세 비과세대상에 해당한다",
+  "uncertain": [
+   "날짜가 모두 '경'으로 표시됨(1994. 5. 3.경, 1999. 4. 26.경, 1999. 7. 29.경, 2001. 1. 30.경)",
+   "판결은 '분양권'이라 하나 재건축조합원의 입주자로 선정된 지위이므로 subject.kind를 redevelopment_right로 분류함",
+   "special.event_date에는 사업계획 승인일(1999-07-29)을 적음. 기존주택 철거일은 판결문에 없음",
+   "기존주택·신주택의 취득 원인, 소재지, 양도일 현재 주택 수에 대한 명시적 판단은 없음(court_house_count_at_transfer null)",
+   "참조조문은 법률 제6781호 개정 전 법을 들면서, 이유에서 2000. 12. 29. 개정 법의 제94조 제1항 제2호 (가)목과 시행령 제157조 제3항 제2호의 관계(입법 미비)를 언급함"
+  ]
+ },
+ {
+  "file": "대법원/대법원_2005-04-28_2004두14960.md",
+  "case": "2004두14960",
+  "date": "2005-04-28",
+  "court": "대법원",
+  "outcome": "상고기각",
+  "citation": {
+   "law_explicit": "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것)",
+   "law_before_no": 6781,
+   "decree_explicit": "구 소득세법시행령(2001. 12. 31. 대통령령 제17456호로 개정되기 전의 것)",
+   "decree_before_no": 17456,
+   "articles": [
+    "구 소득세법 제89조 제3호",
+    "구 소득세법시행령 제154조 제1항",
+    "구 영유아보육법(2004. 1. 29. 법률 제7153호로 전문 개정되기 전의 것) 제6조 제4호",
+    "건축법 제2조 제2항",
+    "건축법시행령 제3조의4 [별표 1]"
+   ]
+  },
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "주택 양도 당시 원고의 처가 소유한, 취득 이후 가정보육시설(놀이방) 전용으로 사용되어 온 아파트가 구 소득세법 제89조 제3호의 '주택'에 해당하는지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": "양도 주택의 내역과 양도일자는 판결문에 나타나지 않음"
+    },
+    "subject": {
+     "kind": "house",
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": true,
+     "court_single_household": null,
+     "note": "이 사건 제3 아파트는 원고의 처 소외 1이 취득·소유. 세대 분리 여부에 관한 다툼이나 판단은 판결문에 없고, 처 소유 아파트를 주택 수에 포함하는 것을 전제로 판단"
+    },
+    "other_assets": [
+     {
+      "desc": "이 사건 제3 아파트(원고의 처 소외 1이 취득한 이후 가정보육시설인 놀이방 전용시설로 사용)",
+      "kind": "house",
+      "acquired": null,
+      "acquired_how": null,
+      "owner": "배우자",
+      "actual_residential_use": false,
+      "registered_use": "건축법상 주택으로 분류(가정보육시설이 설치된 건축물은 근린생활시설이나 복지시설이 아닌 주택)",
+      "plan_approval_date": null,
+      "disposed_before_transfer": null,
+      "court_counts_as_house": true,
+      "note": "취득 이후 놀이방 전용으로 사용되고 주거용으로 사용된 적이 없으나, 침실·주방 및 식당·화장실 겸 욕실 등으로 이루어져 독립된 주거에 적합한 형태를 갖추고 있고, 언제든지 소외 1 본인이 용도·구조변경 없이 주거용으로 사용할 수 있으며 제3자에게 양도하는 경우에도 주거용 건물(아파트)로 양도될 것이 예상됨"
+     }
+    ],
+    "court_house_count_at_transfer": null,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "none",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [],
+     "court_applies": null
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "taxable",
+    "conclusion_note": "놀이방으로 사용되는 이 사건 제3 아파트는 구 소득세법이 정한 주택에 해당한다고 본 원심은 정당하고 1세대 1주택 비과세요건에 관한 법리오해가 없다(원고 상고기각, 비과세 부정).",
+    "legal_rules": [
+     "주택을 양도한 자가 다른 건물을 소유하고 있는 경우, 그 다른 건물이 구 소득세법 제89조 제3호, 같은법시행령 제154조 제1항에 정한 '주택'에 해당하는지 여부는 건물공부상의 용도구분에 관계없이 실제 용도가 사실상 주거에 공하는 건물인가에 의하여 판단하여야 한다.",
+     "일시적으로 주거가 아닌 다른 용도로 사용되고 있다고 하더라도 그 구조·기능이나 시설 등이 본래 주거용으로서 주거용에 적합한 상태에 있고 주거기능이 그대로 유지·관리되고 있어 언제든지 본인이나 제3자가 주택으로 사용할 수 있는 건물의 경우에는 이를 주택으로 보아야 한다."
+    ]
+   }
+  ],
+  "quote": "이 사건 제3 아파트의 구조·기능이나 시설 등은 침실, 주방 및 식당, 화장실 겸 욕실 등으로 이루어져 독립된 주거에 적합한 형태를 갖추고 있으며, 언제든지 소외 1 본인이 용도나 구조변경 없이 주거용으로 사용할 수 있고, … 이 사건 아파트는 구 소득세법이 정한 주택에 해당된다고 판단한 조치는 옳고",
+  "uncertain": [
+   "양도한 주택의 내역(종류·소재지·취득일·양도일), 보유기간, 양도일 현재 세대의 주택 수가 판결문에 없음. '제3 아파트'라는 명칭상 다른 아파트(제1·제2)가 더 있었을 가능성이 있으나 판결문에 설명 없음",
+   "제3 아파트의 취득일이 판결문에 없음",
+   "결론 taxable은 상고기각과 '1세대 1주택 비과세요건에 관한 법리오해 없음' 판시에 근거한 것이며, 과세처분의 구체적 내용은 판결문에 없음",
+   "판결이유에서는 시행령에 대해 '같은법시행령 제154조 제1항'이라고만 하고, 대통령령 제17456호 표기는 판결요지·참조조문에 있음"
+  ]
+ },
+ {
+  "file": "대법원/대법원_2005-12-23_2004두10869.md",
+  "case": "2004두10869",
+  "date": "2005-12-23",
+  "court": "대법원",
+  "outcome": "상고기각",
+  "citation": {
+   "law_explicit": "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것)",
+   "law_before_no": 6781,
+   "decree_explicit": "구 소득세법 시행령(2003. 12. 30. 대통령령 제18173호로 개정되기 전의 것)",
+   "decree_before_no": 18173,
+   "articles": [
+    "구 소득세법 제89조 제3호",
+    "구 소득세법 시행령 제155조 제7항",
+    "구 소득세법 시행령 제155조 제7항 제3호",
+    "구 소득세법 시행령 제155조 제11항"
+   ]
+  },
+  "issues": [
+   {
+    "id": "1",
+    "about_exemption": true,
+    "summary": "귀농주택과 일반주택을 보유한 세대가 과거 다른 일반주택을 취득·양도(1세대 3주택 상태, 비과세 미적용)한 적이 있는 경우, 이 사건 일반주택 양도가 시행령 제155조 제11항의 '귀농 후 최초로 양도하는 1개의 일반주택'에 해당하는지",
+    "transfer": {
+     "contract_date": null,
+     "balance_date": null,
+     "registration_date": null,
+     "court_transfer_date": null,
+     "note": "양도일자는 판결문에 나타나지 않음"
+    },
+    "subject": {
+     "kind": "house",
+     "acquired": null,
+     "acquired_how": null,
+     "actual_residential_use": null,
+     "mixed_use": {
+      "house_area": null,
+      "other_area": null,
+      "court_treats_as_house": null
+     },
+     "appurtenant_land_note": null,
+     "price": null,
+     "high_value": null,
+     "high_value_note": null
+    },
+    "household": {
+     "taxpayer_has_spouse": null,
+     "court_single_household": null,
+     "note": "원고는 1개의 일반주택과 1개의 귀농주택을 보유하고 있는 세대에 속하여 있었음(각 주택의 소유 명의는 명시 없음)"
+    },
+    "other_assets": [
+     {
+      "desc": "귀농주택(영농의 목적으로 취득한 농어촌주택) 1개",
+      "kind": "rural_house",
+      "acquired": null,
+      "acquired_how": null,
+      "owner": null,
+      "actual_residential_use": null,
+      "registered_use": null,
+      "plan_approval_date": null,
+      "disposed_before_transfer": false,
+      "court_counts_as_house": true,
+      "note": "시행령 제155조 제7항에 의해 일반주택 양도 시 1개의 주택을 소유한 것으로 보는 특례의 대상인 농어촌주택. 양도 당시 보유. 소유 명의(본인/세대원) 불명"
+     },
+     {
+      "desc": "종전에 취득하였다가 양도한 다른 일반주택 1개",
+      "kind": "house",
+      "acquired": null,
+      "acquired_how": null,
+      "owner": null,
+      "actual_residential_use": null,
+      "registered_use": null,
+      "plan_approval_date": null,
+      "disposed_before_transfer": true,
+      "court_counts_as_house": true,
+      "note": "일반주택 1개와 귀농주택 1개를 보유한 상태에서 취득하였다가 양도(1세대 3주택 상태에서의 양도로 제7항 비과세요건 불비, 비과세 혜택 받지 않음). 이 사건 양도 전에 처분된 것으로 판시됨"
+     }
+    ],
+    "court_house_count_at_transfer": 2,
+    "periods": {
+     "holding_months": null,
+     "holding_note": null,
+     "residence_months": null,
+     "residence_note": null,
+     "residence_requirement_applies": null,
+     "location": null,
+     "requirement_stated": null,
+     "exception_claimed": null,
+     "exception_facts": null,
+     "court_exception_applies": null
+    },
+    "special": {
+     "type": "rural",
+     "new_house_acquired": null,
+     "new_house_first_held": null,
+     "event_date": null,
+     "period_stated": null,
+     "sub_requirements": [
+      {
+       "req": "농어촌주택(귀농주택)과 일반주택을 각각 1개씩 소유하고 있는 1세대가 일반주택을 양도할 것(시행령 제155조 제7항)",
+       "facts": "이 사건 양도 당시 1개의 일반주택과 1개의 귀농주택을 보유한 상태에서 1개의 일반주택을 양도",
+       "court_met": true
+      },
+      {
+       "req": "귀농 후 최초로 양도하는 1개의 일반주택일 것(시행령 제155조 제11항)",
+       "facts": "종전 다른 일반주택의 양도는 1세대 3주택 상태에서의 양도로 제7항 비과세요건을 갖추지 못한 것이어서 '최초 양도'에서 제외되고, 종전에 비과세 혜택을 받은 바 없음",
+       "court_met": true
+      }
+     ],
+     "court_applies": true
+    },
+    "expropriation_remaining_land_months": null,
+    "conclusion": "exempt",
+    "conclusion_note": "이 사건 양도는 1개의 일반주택과 1개의 귀농주택을 보유하여 제7항의 비과세요건을 갖춘 상태에서 1개의 일반주택을 양도한 것이고 종전에 비과세 혜택을 받은 바 없으므로 제11항의 '귀농 후 최초로 양도하는 1개의 일반주택'에 해당하여 비과세대상.",
+    "legal_rules": [
+     "시행령 제155조 제11항에 정해진 '귀농 후 최초로 양도하는 1개의 일반주택'은 귀농 후 비과세요건이 갖추어지지 아니한 상태에서의 일반주택 양도는 제외하고, 1개의 일반주택과 1개의 귀농주택을 보유함으로써 제7항의 비과세요건이 갖추어진 상태에서 1개의 일반주택을 최초로 양도하는 경우를 의미한다.",
+     "시행령 제155조 제7항 본문: 농어촌주택과 그 외의 주택(일반주택)을 각각 1개씩 소유하고 있는 1세대가 일반주택을 양도하는 경우에 1개의 주택을 소유하고 있는 것으로 보아 양도소득세를 부과하지 않는다. 제3호는 농어촌주택의 하나로 영농의 목적으로 취득한 귀농주택을 든다.",
+     "시행령 제155조 제11항: 귀농으로 인하여 세대전원이 농어촌주택으로 이사하는 경우에는 귀농 후 최초로 양도하는 1개의 일반주택에 한하여 제7항 본문의 규정을 적용한다.",
+     "제11항의 취지는 제7항에 따라 비과세적용을 받고도 그 후 다시 다른 일반주택을 취득하여 양도하는 행위를 반복하는 경우 계속 제7항을 적용하지는 않고 귀농 후 양도하는 주택 중 1개의 일반주택에 한하여 비과세 혜택을 주겠다는 것이다."
+    ]
+   }
+  ],
+  "quote": "이 사건 양도 당시에는 1개의 일반주택과 1개의 귀농주택을 보유하여 위 제7항의 비과세요건을 갖춘 상태에서 1개의 일반주택을 양도한 것이고 종전에 비과세 혜택을 받은 바 없으므로 위 제11항에 정해진 ‘귀농 후 최초로 양도하는 1개의 일반주택’에 해당하여 양도소득세 비과세대상이 된다",
+  "uncertain": [
+   "각 주택의 취득일·양도일·소재지·소유 명의, 귀농 시기, 보유·거주기간 등 구체적 사실이 판결문에 없음",
+   "court_house_count_at_transfer 2는 '1개의 일반주택과 1개의 귀농주택을 보유'라는 판시에 따른 실제 보유 수이며, 특례 적용상으로는 1개의 주택을 소유한 것으로 봄",
+   "판결요지·참조조문은 법률 제6781호 개정 전 소득세법을 들지만, 판결이유 본문에는 시행령(대통령령 제18173호 개정 전) 표기만 있음"
+  ]
+ }
+]
