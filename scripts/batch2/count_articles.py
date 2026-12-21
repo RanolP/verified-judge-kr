@@ -12,7 +12,7 @@ hold-out은 세는 조건에 넣지 않는다(2000년 전 구법이라 현행 �
 import json, os, re, sys, pathlib
 PK = pathlib.Path(sys.argv[1])
 c = json.load(open('docs/batch2/clusters.json'))
-alias = json.load(open('docs/batch2/aliases.json'))
+alias = {k: v for k, v in json.load(open("docs/batch2/aliases.json")).items() if not k.startswith("_")}
 tok = re.compile(r'(?:구\s*)?([가-힣·ㆍ]+(?:\s[가-힣·ㆍ]+)*?(?:\s(?:시행령|시행규칙))?)(?:\([^)]*\))?\s*(?=제\d+조)|제(\d+)조(?:의(\d+))?')
 def arts(fn):
     t = (PK / fn).read_text(encoding='utf-8')
