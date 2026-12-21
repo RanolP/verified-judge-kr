@@ -1,0 +1,166 @@
+[
+ {
+  "case": "2014두44076",
+  "date": "2015-02-26",
+  "file": "대법원_2015-02-26_2014두44076.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": null,
+   "law_promulgation_no": null
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "양도대금을 모두 받은 뒤 매매계약이 합의해제된 경우 양도소득세 부과처분이 위법한지",
+    "kind": "other",
+    "event_date": null,
+    "mode": null,
+    "txn": null,
+    "contract_date": null,
+    "first_part_date": null,
+    "paid_date": null,
+    "payment_unclear": null,
+    "balance_due_date": null,
+    "reg_cause_date": null,
+    "reg_date": null,
+    "reg_before_payment": null,
+    "delivery_date": null,
+    "n_installments": null,
+    "last_due_date": null,
+    "last_due_fixed": null,
+    "unfinished_asset": null,
+    "completion_date": null,
+    "use_date": null,
+    "no_permit": null,
+    "succession_date": null,
+    "prior_acq_date": null,
+    "effect_date": null,
+    "expropriation_start_date": null,
+    "ownership_dispute_deposit": null,
+    "suit_final_date": null,
+    "tax_date": null,
+    "tax_basis": null,
+    "cutoff_date": null,
+    "tax_side": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "피고는 잔금을 받은 2008. 8. 20. 양도가 있었다고 보아 과세했으나, 그 뒤 매매계약이 이행 관련 분쟁으로 합의해제(2013. 7. 3.)되어 효력이 소급 상실되었으므로 양도소득이 있음을 전제로 한 처분은 위법하다고 본 원심을 지지. 시기 판단이 아니라 양도 해당 여부(합의해제의 효력)가 쟁점.",
+    "legal_rules": [
+     "부동산 매매계약을 체결하고 양도대금을 모두 지급받았더라도 매매계약의 이행과 관련한 분쟁으로 합의해제되었다면 계약의 효력이 소급하여 상실되므로 양도소득이 있었음을 전제로 한 양도소득세 부과처분은 위법하다.",
+     "부과처분 후 계약해제 등 후발적 사유가 발생한 경우 경정청구와 별도로 처분 자체를 다툴 수 있다."
+    ]
+   }
+  ],
+  "quote": "부동산에 대한 매매계약을 체결하고 양도대금을 모두 지급받았다고 하더라도 매매계약의 이행과 관련한 분쟁으로 인하여 매매계약이 합의해제되었다면, 위 매매계약은 그 효력이 소급하여 상실되었다고 할 것이므로 매도인에게 양도로 인한 소득이 있었음을 전제로 한 양도소득세부과처분은 위법하며"
+ },
+ {
+  "case": "2015두41630",
+  "date": "2018-11-09",
+  "file": "대법원_2018-11-09_2015두41630.md",
+  "outcome": "파기환송",
+  "law_version": {
+   "law_explicit": "구 소득세법 시행령(2008. 2. 29. 대통령령 제20720호로 개정되기 전의 것)",
+   "law_promulgation_no": "20720"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "3자간 등기명의신탁에 따라 명의수탁자 명의로 등기한 뒤 대금을 청산한 경우 양도시기(등기접수일인지 대금청산일인지)와 2005년 귀속 처분의 적법 여부",
+    "kind": "timing",
+    "event_date": "2006-01-20",
+    "mode": "transfer",
+    "txn": "sale",
+    "contract_date": "2005-12-29",
+    "first_part_date": null,
+    "paid_date": "2006-01-20",
+    "payment_unclear": false,
+    "balance_due_date": "2006-01-19",
+    "reg_cause_date": null,
+    "reg_date": null,
+    "reg_before_payment": false,
+    "delivery_date": null,
+    "n_installments": 2,
+    "last_due_date": "2006-01-19",
+    "last_due_fixed": true,
+    "unfinished_asset": null,
+    "completion_date": null,
+    "use_date": null,
+    "no_permit": null,
+    "succession_date": null,
+    "prior_acq_date": null,
+    "effect_date": null,
+    "expropriation_start_date": null,
+    "ownership_dispute_deposit": null,
+    "suit_final_date": null,
+    "tax_date": null,
+    "tax_basis": null,
+    "cutoff_date": "2006-01-01",
+    "tax_side": "before",
+    "holding": "unlawful",
+    "holding_reason": "payment_date",
+    "holding_note": "파기환송. 처분은 양도소득이 2005년에 귀속함을 전제로 한 것(처분이 본 구체적 날짜는 판결문에 없음). 원심은 명의수탁자 명의 등기접수일(2005. 12. 29., 12. 30.)을 양도시기로 보아 적법하다고 했으나, 대법원은 명의수탁자 명의 등기는 영 제162조 제1항 제2호의 소유권이전등기가 아니므로 양도시기는 대금을 청산한 '2006. 1. 20. 무렵'(승계하기로 한 근저당권 말소일)이고 처분은 그 자체로 위법하다고 판단. reg_date는 매수인(명의신탁자) 앞 등기가 없어 null로 둠(수탁자 소외 3 명의 등기 접수일은 2005-12-29, 2005-12-30). 중도금은 계약상 2005. 12. 29. 지급 약정이나 실제 수수일은 판결문에 명시 없음. paid_date는 판결이 '무렵'이라고 한 날.",
+    "legal_rules": [
+     "구 소득세법 시행령 제162조 제1항 제2호의 소유권이전등기는 원칙적으로 해당 자산을 양수하는 자가 그 양수의 원인이 된 법률행위 등을 등기원인으로 하여 마치는 등기를 의미한다.",
+     "3자간 등기명의신탁 약정에 따라 명의수탁자 명의로 마친 소유권이전등기는 위 조항의 소유권이전등기에 해당하지 않는다.",
+     "매도인이 3자간 등기명의신탁 약정에 따라 명의수탁자 명의로 소유권이전등기를 마쳐준 다음 매수인인 명의신탁자와 대금을 청산한 경우 양도시기는 대금을 청산한 날이다.",
+     "양도가 무효인 경우 양수인이 대금청산 전에 원인무효의 소유권이전등기를 하였더라도 등기접수일을 양도시기로 볼 수 없다."
+    ]
+   }
+  ],
+  "quote": "3자간 등기명의신탁 약정에 따라 명의수탁자 명의로 마친 소유권이전등기는 위 조항에서 말하는 소유권이전등기에 해당하지 않는다고 보는 것이 타당하다. 따라서 매도인이 부동산을 양도하면서 3자간 등기명의신탁 약정에 따라 명의수탁자 명의로 소유권이전등기를 마쳐준 다음 매수인인 명의신탁자와 대금을 청산한 경우 해당 부동산의 양도시기는 구 소득세법 시행령 제162조 제1항 본문에 따라 대금을 청산한 날이라고 보아야 한다."
+ },
+ {
+  "case": "2025두34935",
+  "date": "2026-01-15",
+  "file": "대법원_2026-01-15_2025두34935.md",
+  "outcome": "상고기각",
+  "law_version": {
+   "law_explicit": "구 소득세법 시행령(2024. 2. 29. 대통령령 제34265호로 개정되기 전의 것)",
+   "law_promulgation_no": "34265"
+  },
+  "issues": [
+   {
+    "id": "1",
+    "summary": "상속으로 취득한 주택의 장기보유 특별공제(표 2) '거주기간'에 상속 전 피상속인·본인의 거주기간을 통산할 수 있는지",
+    "kind": "other",
+    "event_date": null,
+    "mode": null,
+    "txn": null,
+    "contract_date": null,
+    "first_part_date": null,
+    "paid_date": null,
+    "payment_unclear": null,
+    "balance_due_date": null,
+    "reg_cause_date": null,
+    "reg_date": null,
+    "reg_before_payment": null,
+    "delivery_date": null,
+    "n_installments": null,
+    "last_due_date": null,
+    "last_due_fixed": null,
+    "unfinished_asset": null,
+    "completion_date": null,
+    "use_date": null,
+    "no_permit": null,
+    "succession_date": null,
+    "prior_acq_date": null,
+    "effect_date": null,
+    "expropriation_start_date": null,
+    "ownership_dispute_deposit": null,
+    "suit_final_date": null,
+    "tax_date": null,
+    "tax_basis": null,
+    "cutoff_date": null,
+    "tax_side": null,
+    "holding": "other",
+    "holding_reason": "other",
+    "holding_note": "거주기간은 양도자가 주택 취득일부터 양도일까지의 보유기간 중 거주한 기간을 뜻하고 상속 취득도 같다고 하여, 상속 후 거주기간이 1개월뿐이라 거주기간별 공제율을 적용하지 않은 원심을 지지. 판결은 영 제162조 제1항 제5호(상속 취득시기=상속개시일)를 관련 규정으로 들었으나, 다툼은 취득시기 자체가 아니라 '거주기간'의 의미와 통산 여부·신뢰보호여서 other로 분류. 상속개시일·양도일 등 날짜는 판결문에 없음.",
+    "legal_rules": [
+     "구 소득세법 제95조 제2항 단서 및 표 2의 '거주기간'은 양도자가 양도자산인 주택의 취득일부터 양도일까지의 보유기간 중 해당 주택에서 거주한 기간을 의미하고, 취득원인이 상속인 경우에도 마찬가지이다.",
+     "구 소득세법 시행령 제162조 제1항 제5호는 상속으로 취득한 자산의 취득시기를 상속이 개시된 날로 정하고 있다."
+    ]
+   }
+  ],
+  "quote": "구 소득세법 제95조 제2항 단서 및 같은 항 단서 표 2에서 정하는 ‘거주기간’은 양도자가 양도자산인 주택의 취득일부터 양도일까지의 보유기간 중 해당 주택에서 거주한 기간을 의미하고, 이는 주택의 취득원인이 상속인 경우에도 마찬가지라고 보아야 한다."
+ }
+]
