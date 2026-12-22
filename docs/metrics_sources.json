@@ -1,0 +1,12 @@
+{
+  "measured_at": "2026-12-22",
+  "legalize_kr": {
+    "commit": "0698adc",
+    "files": 5807,
+    "articles": 208594
+  },
+  "precedent_kr": {
+    "commit": "52eb293",
+    "cases": 125684
+  }
+}

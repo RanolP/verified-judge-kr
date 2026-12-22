@@ -4,15 +4,15 @@
 예:   python -X utf8 scripts/coverage.py lk
 
 분자
-  verified  README '영역과 결과' 표의 조문 열에 적힌 현행 조문('구 ...'는 뺀다). 판례로 보정하고
-            규칙 고정 뒤 검증용·hold-out 판례로 확인한 조문이다. 같은 조문은 한 번만 센다.
+  verified  docs/results.md 표의 조문 열에 적힌 현행 조문('구 ...'와 '(세지 않음: ...)'은 뺀다).
+            판례로 보정하고 규칙 고정 뒤 검증용·hold-out 판례로 확인한 조문이다. 같은 조문은 한 번만 센다.
   collected data/statutes/<법령>/<법령구분>/<조문>/ 디렉터리 수(원문만 모은 조문, 구 조문 포함).
 분모
   legalize-kr kr/ 아래 모든 법령 파일의 조문 제목(`#... 제N조`, `제N조의M`) 수. 삭제 조문도 센다.
   세법: 국세기본법 제2조 제2호의 세법 + 국세기본법 + 지방세 4법(각 법률·시행령·시행규칙).
   법률 수는 법제처 현행법령 통계 값을 아래 상수로 적는다(스크립트로 가져오지 않는다).
 
-README 표에 영역을 추가하면 이 스크립트를 다시 돌려 README의 커버리지 문단을 고친다.
+docs/results.md 표에 영역을 추가하면 이 스크립트를 다시 돌려 커버리지 문단을 고친다.
 표에 새 약칭이 나오면 ALIAS에 정식 디렉터리명을 더한다(모르는 이름은 오류로 멈춘다).
 """
 import pathlib, re, sys
@@ -36,12 +36,19 @@ ART = re.compile(r'§(\d+)(?:의(\d+))?(?:~§(\d+)(?:의(\d+))?)?')
 
 
 def table_cells():
-    lines = (ROOT / 'README.md').read_text(encoding='utf-8').splitlines()
-    i = next(k for k, l in enumerate(lines) if l.startswith('| 영역 |'))
-    for l in lines[i + 2:]:
-        if not l.startswith('|'):
-            break
-        yield l.split('|')[2].strip()
+    lines = (ROOT / 'docs' / 'results.md').read_text(encoding='utf-8').splitlines()
+    in_table = False
+    for l in lines:
+        if l.startswith('| 영역 |') or l.startswith('| 참고 영역 |'):
+            in_table = True
+            continue
+        if in_table:
+            if l.startswith('|---'):
+                continue
+            if not l.startswith('|'):
+                in_table = False
+                continue
+            yield l.split('|')[2].strip()
 
 
 def expand(m):
@@ -57,6 +64,9 @@ def expand(m):
 def verified():
     out, law = set(), None
     for cell in table_cells():
+        cell = cell.split(';')[0].replace('†', '').strip()
+        if not cell or cell.startswith('(세지 않음:'):
+            continue
         for seg in re.split(r',\s*', cell):
             seg = seg.replace(' 등', '').strip()
             name = re.match(r'(?:구 )?([가-힣ㆍ·]+?법(?:률)?)\s', seg + ' ')

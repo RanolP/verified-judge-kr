@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 406" width="620" height="406" role="img" aria-labelledby="title desc">
+<title id="title">verified-judge-kr 진행 현황</title>
+<desc id="desc">조문 208,594개 중 127개 구현(0.06%), 판례 125,684건 중 1,708건 통과(1.36%), 판사 재현율 81.9%.</desc>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --sub: #64748b;
+    --track: #e2e8f0;
+    --accent: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --sub: #8b949e;
+      --track: #21262d;
+      --accent: #58a6ff;
+    }
+  }
+  text {
+    font-family: 'Noto Sans CJK KR', 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    fill: var(--text);
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .hero-line { font-size: 15px; font-weight: 500; fill: var(--sub); letter-spacing: -0.02em; }
+  .hero-strong { font-size: 18px; font-weight: 800; fill: var(--text); letter-spacing: -0.02em; }
+  .hero-accent { font-size: 18px; font-weight: 800; fill: var(--accent); letter-spacing: -0.02em; }
+  .hero-pct { font-size: 13.5px; font-weight: 600; fill: var(--sub); }
+  .leg { font-size: 10.5px; fill: var(--sub); }
+  .c-title { font-size: 12.5px; font-weight: 700; }
+  .c-pct { font-size: 10.5px; font-weight: 700; letter-spacing: -0.03em; }
+  .c-sub { font-size: 11px; fill: var(--sub); }
+</style>
+<rect x="0.5" y="0.5" width="619" height="405" rx="10" fill="var(--bg)" stroke="var(--border)" />
+<rect x="20" y="21" width="3.5" height="82" rx="1.75" fill="var(--accent)" />
+<text x="34" y="39" class="hero-line num">조문 208,594개 중 <tspan class="hero-strong">127개</tspan> 구현 <tspan class="hero-pct">(0.06%)</tspan></text>
+<text x="34" y="68" class="hero-line num">판례 125,684건 중 <tspan class="hero-strong">1,708건</tspan> 통과 <tspan class="hero-pct">(1.36%)</tspan></text>
+<text x="34" y="97" class="hero-line num">판사 재현율 <tspan class="hero-accent">81.9%</tspan> <tspan class="hero-pct">(쟁점 2,800개 중 2,292개 통과)</tspan></text>
+<circle cx="522" cy="93" r="3.5" fill="var(--accent)" />
+<text x="530" y="97" class="leg">일치</text>
+<circle cx="562" cy="93" r="3.5" fill="var(--track)" />
+<text x="570" y="97" class="leg">불일치</text>
+<line x1="18" y1="117" x2="602" y2="117" stroke="var(--border)" />
+<rect x="18" y="132" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
+<circle cx="52.0" cy="161.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="161.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="101.63 119.38" transform="rotate(-90 52.0 161.0)" />
+<text x="52.0" y="164.8" text-anchor="middle" class="c-pct num">85.1%</text>
+<text x="83" y="156" class="c-title">비세법</text>
+<text x="83" y="174" class="c-sub num">쟁점 491개 중 418개 통과</text>
+<rect x="315" y="132" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
+<circle cx="349.0" cy="161.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="161.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="100.75 119.38" transform="rotate(-90 349.0 161.0)" />
+<text x="349.0" y="164.8" text-anchor="middle" class="c-pct num">84.4%</text>
+<text x="380" y="156" class="c-title">부가가치세</text>
+<text x="380" y="174" class="c-sub num">쟁점 282개 중 238개 통과</text>
+<rect x="18" y="198" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
+<circle cx="52.0" cy="227.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="227.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="100.35 119.38" transform="rotate(-90 52.0 227.0)" />
+<text x="52.0" y="230.8" text-anchor="middle" class="c-pct num">84.1%</text>
+<text x="83" y="222" class="c-title">국세기본·조세소송</text>
+<text x="83" y="240" class="c-sub num">쟁점 552개 중 464개 통과</text>
+<rect x="315" y="198" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
+<circle cx="349.0" cy="227.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="227.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="98.06 119.38" transform="rotate(-90 349.0 227.0)" />
+<text x="349.0" y="230.8" text-anchor="middle" class="c-pct num">82.1%</text>
+<text x="380" y="222" class="c-title">법인세</text>
+<text x="380" y="240" class="c-sub num">쟁점 336개 중 276개 통과</text>
+<rect x="18" y="264" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
+<circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="97.26 119.38" transform="rotate(-90 52.0 293.0)" />
+<text x="52.0" y="296.8" text-anchor="middle" class="c-pct num">81.5%</text>
+<text x="83" y="288" class="c-title">지방세</text>
+<text x="83" y="306" class="c-sub num">쟁점 259개 중 211개 통과</text>
+<rect x="315" y="264" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
+<circle cx="349.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="95.65 119.38" transform="rotate(-90 349.0 293.0)" />
+<text x="349.0" y="296.8" text-anchor="middle" class="c-pct num">80.1%</text>
+<text x="380" y="288" class="c-title">소득세</text>
+<text x="380" y="306" class="c-sub num">쟁점 503개 중 403개 통과</text>
+<rect x="18" y="330" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
+<circle cx="52.0" cy="359.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="359.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="89.30 119.38" transform="rotate(-90 52.0 359.0)" />
+<text x="52.0" y="362.8" text-anchor="middle" class="c-pct num">74.8%</text>
+<text x="83" y="354" class="c-title">상속·증여세</text>
+<text x="83" y="372" class="c-sub num">쟁점 377개 중 282개 통과</text>
+</svg>
