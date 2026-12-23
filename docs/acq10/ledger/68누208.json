@@ -18,62 +18,62 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 이연합성약품주식회사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 서울특별시 성북구청장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원 판 결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등 1968. 10. 29. 선고 68구190 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고대리인의 상고 이유를 보건대,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심이 확정한 사실에 의하면, 원고는 1964.11경에 본건 부동산을 매수한 후 그 취득 신고를 하지 않은 까닭에 피고는 그해 12월경에",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s10",
    "text": "지방세법 111조 2항 단서에 따라 그 취득세부과 표준액을 8,094,000원으로 사정하고 178,068원을 원고에게 과세하였다가 그 완납후인 1967.12.1 그 실취득 가격이 2,797만원이라 위 과세표준액보다 많다 하여 그 초과 부분에 해당한 취득세로서 다시 원고에게 397,520원을 부과하였다는 것인 바, 위 법조에 의하면 부동산취득자가 그 취득 신고를 하지 않은 경우에는 등록세법에 규정된 등록세 과세표준액을 산정하는 예에 따라 산출한 액을 그 과세표준으로 한다하였으므로 이 과세표준액에 의하여 정당하게 일단 취득세를 부과한 이상, 그 과세표준액이 실취득 가격보다 적었다 하여도 그 초과 부분에 대하여 다시 취득세를 부과하지 못한다고 보는 것이 타당할 것이므로 이와 같은 취지의 원심 판결은 정당하고, 이와 견해를 달리한 논지는 채용할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "그러므로 상고를 기각하고, 상고 비용은 패소자의 부담으로 하여 관여법관 일치의 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "대법원판사 사광욱(재판장) 김치걸 주운화 홍남표",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -81,8 +81,63 @@
    "id": "68누208-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19730331, kind := .method, acqType := some .onerous, corp := some true, basis := some .actual, standard := some 8094000, actual := some 27970000",
-   "old_note": "원고는 1964. 11.경 부동산을 매수하고 취득신고를 하지 않았고, 피고는 같은 해 12월경 지방세법 제111조 제2항 단서에 따라 과세표준 8,094,000원으로 취득세 178,068원을 부과하였다가 완납 후 1967. 12. 1. 실취득가격 2,797만 원을 기준으로 초과 부분 397,520원을 다시 부과하였다. 대법원은 등록세 과세표준액 산정의 예에"
+   "old_note": "원고는 1964. 11.경 부동산을 매수하고 취득신고를 하지 않았고, 피고는 같은 해 12월경 지방세법 제111조 제2항 단서에 따라 과세표준 8,094,000원으로 취득세 178,068원을 부과하였다가 완납 후 1967. 12. 1. 실취득가격 2,797만 원을 기준으로 초과 부분 397,520원을 다시 부과하였다. 대법원은 등록세 과세표준액 산정의 예에",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s10",
+    "quote": "그 초과 부분에 대하여 다시 취득세를 부과하지 못한다고 보는 것이 타당할 것이므로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고는 1964.11경에 본건 부동산을 매수한 후",
+     "prop": "19641101 ≤ w.acqDate ∧ w.acqDate ≤ 19641130",
+     "note": "판결문은 매수 시점만 적었다. 그해 12월경 그 취득에 과세했다고 하므로 매수 시점을 취득일로 읽었다."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고는 1964.11경에 본건 부동산을 매수한 후",
+     "prop": "w.cause = some .sale"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "그 취득 신고를 하지 않은 까닭에",
+     "prop": "w.filed = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "지방세법 111조 2항 단서에 따라 그 취득세부과 표준액을 8,094,000원으로 사정하고",
+     "prop": "w.standardAmt = some 8094000",
+     "note": "제2항 단서(신고가 없을 때의 과세표준)에 따라 사정한 금액이므로 시가표준액으로 옮겼다."
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "그 실취득 가격이 2,797만원이라 위 과세표준액보다 많다 하여 그 초과 부분에 해당한 취득세로서 다시 원고에게 397,520원을 부과하였다는 것인 바",
+     "prop": "w.basis = some .actual",
+     "note": "다투어지는 것은 1967. 12. 1.의 추가 부과이고, 그 부과는 실취득가격을 기준으로 초과 부분에 과세한 것이다. 과세관청의 평가가 아니라 처분의 내용이다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "1964년 당시 제5항에도 국가 등으로부터의 취득·수입·공매 사유가 있었는데, 판결문에 이 사건 매수가 그런 취득이 아니라는 구절이 없어 제5항 사유가 없다(¬ Para5)는 것을 끌어낼 수 없다. 법원은 제5항을 판단하지 않고 제2항 단서대로 한 번 부과한 뒤에는 초과 부분에 다시 부과하지 못한다고만 했으므로 사유 하나짜리 목표(ActualBarredOn)도 쓰지 않았다. 사실상의 취득가격을 기준으로 한 부과라는 점, 신고가 없어 제2항으로는 시가표준액에 의한다는 점, 취득일로 보아 1966. 8. 3. 이후에 생긴 사유들은 적용되지 않는다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "OldRegime w ∧ w.basis = some .actual ∧ Para2Base w .standard ∧ ¬ GroundMet w .corpAcquirer ∧ ¬ GroundMet w .judgment ∧ ¬ GroundMet w .corpBooks ∧ ¬ GroundMet w .deed ∧ ¬ GroundMet w .report",
+    "proof": "have hd := hf.f2\nhave key : ∀ a d, 19660803 ≤ d → ¬ lawOn w a d := by\n  intro a d hle h\n  simp only [lawOn, hf.f1] at h\n  exact absurd (Nat.le_trans (Nat.le_trans hle h) hd.2) (by decide)\nrefine ⟨?_, hf.f6, Or.inl hf.f4, ?_, ?_, ?_, ?_, ?_⟩\n· simp only [OldRegime, lawOff, hf.f1]\n  exact Nat.lt_of_le_of_lt hd.2 (by decide)\n· exact fun h => key _ _ (by decide) h.1\n· exact fun h => key _ _ (by decide) h.1\n· exact fun h => key _ _ (by decide) h.1\n· intro h\n  rcases h with h | h | h <;> exact key _ _ (by decide) h.1\n· exact fun h => key _ _ (by decide) h.1"
+   },
+   "model": "acqDate := 19641115\ncause := some .sale\nfiled := some false\nstandardAmt := some 8094000\nbasis := some .actual",
+   "same_case_doctrine": []
   }
  ]
 }

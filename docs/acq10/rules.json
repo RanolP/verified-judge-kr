@@ -1,0 +1,320 @@
+{
+ "area": "acq10",
+ "title": "취득세 과세표준 (지방세법 제10조~제10조의6·시행령 제18조, 구 지방세법 제111조·구 시행령 제82조의2·제82조의3)",
+ "lean_ns": "VJK.LocalTax.AcqBase",
+ "lean_dir": "VerifiedJudgeKr/LocalTax/AcqBase",
+ "rules_module": "VerifiedJudgeKr.LocalTax.AcqBase.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "ActualBaseOk w",
+   "DefaultBaseOk w",
+   "InstallmentOk w",
+   "ShareholderOk w",
+   "NewBaseOk w",
+   "CostLawful w",
+   "StdYearOk w",
+   "CostGrounded w",
+   "DefaultKeptOn w .state",
+   "DefaultKeptOn w .imported",
+   "DefaultKeptOn w .judgment",
+   "DefaultKeptOn w .corpBooks",
+   "DefaultKeptOn w .publicSale",
+   "DefaultKeptOn w .report",
+   "DefaultKeptOn w .deed",
+   "DefaultKeptOn w .corpAcquirer"
+  ],
+  "unlawful": [
+   "ActualBaseBarred w",
+   "DefaultBaseBarred w",
+   "AppraisalBarred w",
+   "InstallmentBarred w",
+   "ShareholderBarred w",
+   "NewBaseBarred w",
+   "CostUnlawful w",
+   "StdYearBarred w",
+   "CostOmitted w",
+   "ActualBarredOn w .state",
+   "ActualBarredOn w .imported",
+   "ActualBarredOn w .judgment",
+   "ActualBarredOn w .corpBooks",
+   "ActualBarredOn w .publicSale",
+   "ActualBarredOn w .report",
+   "ActualBarredOn w .deed",
+   "ActualBarredOn w .corpAcquirer",
+   "CostBarredOn w .direct",
+   "CostBarredOn w .named",
+   "CostBarredOn w .equivalent",
+   "CostBarredOn w .change"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "StdYearOk w",
+  "CostGrounded w",
+  "DefaultKeptOn w .state",
+  "DefaultKeptOn w .imported",
+  "DefaultKeptOn w .judgment",
+  "DefaultKeptOn w .corpBooks",
+  "DefaultKeptOn w .publicSale",
+  "DefaultKeptOn w .report",
+  "DefaultKeptOn w .deed",
+  "DefaultKeptOn w .corpAcquirer",
+  "StdYearBarred w",
+  "CostOmitted w",
+  "ActualBarredOn w .state",
+  "ActualBarredOn w .imported",
+  "ActualBarredOn w .judgment",
+  "ActualBarredOn w .corpBooks",
+  "ActualBarredOn w .publicSale",
+  "ActualBarredOn w .report",
+  "ActualBarredOn w .deed",
+  "ActualBarredOn w .corpAcquirer",
+  "CostBarredOn w .direct",
+  "CostBarredOn w .named",
+  "CostBarredOn w .equivalent",
+  "CostBarredOn w .change"
+ ],
+ "conclusion_ko": {
+  "lawful": "처분(신고)이 삼은 과세표준이 적법하다",
+  "unlawful": "처분(신고)이 삼은 과세표준이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore",
+  "decreeBefore"
+ ],
+ "evaluative": [
+  "judgmentProves",
+  "booksProve",
+  "deedProves",
+  "oldDecreeDoc",
+  "unfairIncomeTax",
+  "unfairCorpTax",
+  "unfairCalc",
+  "hardToAppraise",
+  "actualUnknown",
+  "ownPrice",
+  "paidAsPrice",
+  "procedureCost",
+  "necessaryPrep",
+  "attachedFacility",
+  "otherObject",
+  "forSale",
+  "serviceNeeded",
+  "loanForAcq",
+  "equivIn",
+  "equivOut",
+  "forChange"
+ ],
+ "rule_predicates": [
+  "lawOn",
+  "lawOff",
+  "decOn",
+  "decOff",
+  "OldRegime",
+  "NewRegime",
+  "NonCorp",
+  "Gratuitous",
+  "SimpleExchange",
+  "JudgmentOk",
+  "GroundMet",
+  "Para5",
+  "Para5Excluded",
+  "OffReport",
+  "Para6Floor",
+  "Para2Base",
+  "ActualBaseOk",
+  "ActualBaseBarred",
+  "DefaultBaseOk",
+  "DefaultBaseBarred",
+  "ActualBarredOn",
+  "DefaultKeptOn",
+  "AppraisalBarred",
+  "InstallmentOk",
+  "InstallmentBarred",
+  "ShareholderOk",
+  "ShareholderBarred",
+  "StdYearOk",
+  "StdYearBarred",
+  "NewBase",
+  "NewCovered",
+  "NewBaseOk",
+  "NewBaseBarred",
+  "NamedIn",
+  "NamedOut",
+  "CostGroundMet",
+  "CostIn",
+  "CostOut",
+  "CostLawful",
+  "CostUnlawful",
+  "CostGrounded",
+  "CostOmitted",
+  "CostBarredOn"
+ ],
+ "doctrines": {
+  "limited_list": {
+   "text": "구 지방세법 제111조 제5항에 열거된 사유는 사실상의 취득가격에 의할 수 있는 제한적·한정적 요건이다",
+   "sources": [
+    "2005두11128",
+    "2009두23570"
+   ]
+  },
+  "regardless_of_report": {
+   "text": "제5항·제6항의 사유가 있으면 취득자의 신고와 관계없이 사실상의 취득가격을 과세표준으로 한다",
+   "sources": [
+    "87누953",
+    "95누1491",
+    "97누10178",
+    "83누316"
+   ]
+  },
+  "merger_gratuitous": {
+   "text": "법인의 합병으로 인한 취득은 무상취득으로 본다",
+   "sources": [
+    "98두19193"
+   ]
+  },
+  "gratuitous_standard": {
+   "text": "사실상의 취득가액이 없는 무상취득은 시가표준액에 의하고 법인장부의 가격을 과세표준으로 삼을 수 없다",
+   "sources": [
+    "98두19193",
+    "2002두240"
+   ]
+  },
+  "proven_actual": {
+   "text": "판결문·법인장부로 입증되는 가격이라도 당해 물건의 사실상의 취득가격이 아니면 과세표준으로 삼을 수 없다",
+   "sources": [
+    "2013두11680",
+    "95누1491"
+   ]
+  },
+  "simple_exchange": {
+   "text": "시가감정과 차액 정산절차 없이 가액 차이만 합의한 단순교환은 사실상의 취득가격을 확인할 수 없다",
+   "sources": [
+    "2013두11680"
+   ]
+  },
+  "report_price": {
+   "text": "제5항 제5호는 검증체계로 적정하다고 판정된 신고가액을 사실상의 취득가격으로 본다는 뜻이고 실지조사로 밝혀낸 다른 가격을 과세표준으로 할 수 있다는 뜻이 아니다",
+   "sources": [
+    "2008두17783"
+   ]
+  },
+  "unverified_report": {
+   "text": "부동산거래신고를 했어도 검증이 이루어지지 않았으면 제5항 제5호에 해당하지 않는다",
+   "sources": [
+    "2009두23570"
+   ]
+  },
+  "settlement_excluded": {
+   "text": "재판상 화해의 경우에는 제5항 제3호가 적용되지 않는다(시행령이 판결문에서 화해 등을 제외)",
+   "sources": [
+    "2001두5521"
+   ]
+  },
+  "no_market_value": {
+   "text": "지방세법은 취득세 과세표준에 관하여 시가주의를 취하지 않으므로 감정평가액을 기준으로 삼을 수 없다",
+   "sources": [
+    "2001두5316"
+   ]
+  },
+  "notice_at_acquisition": {
+   "text": "취득일에 당해 연도 개별공시지가가 고시되지 않았으면 납부기한 안에 고시되어도 직전 연도 가격을 적용한다",
+   "sources": [
+    "2001두5316"
+   ]
+  },
+  "book_at_deemed": {
+   "text": "과점주주의 과세표준을 장부에 의하여 산출할 때에는 취득의제 당시의 장부가액을 기준으로 한다",
+   "sources": [
+    "2007두11399"
+   ]
+  },
+  "cost_scope": {
+   "text": "취득가격에는 당해 물건 자체의 가격(직접비용)과 실제로 그 가격으로 지급되었다고 볼 수 있거나 그에 준하는 취득절차비용(간접비용)이 포함된다",
+   "sources": [
+    "95누4155",
+    "2009두5343",
+    "2009두12150",
+    "2009두22034",
+    "2012두1600",
+    "97누10178"
+   ]
+  },
+  "other_object": {
+   "text": "취득의 대상이 아닌 물건이나 권리에 관한 것이어서 당해 물건 자체의 가격이라고 볼 수 없는 것은 취득시기 이전에 지급원인이 발생·확정되었어도 취득가격에 포함되지 않는다",
+   "sources": [
+    "95누4155",
+    "2009두12150",
+    "2009두22034",
+    "2007두15643",
+    "97누10178"
+   ]
+  },
+  "real_payment": {
+   "text": "명목이 취득가격이 아니어도 취득자가 실질적으로 그 취득을 위하여 지급한 금액이면 사실상의 취득가격에 포함된다",
+   "sources": [
+    "82누151",
+    "83누245",
+    "85누23"
+   ]
+  },
+  "attached": {
+   "text": "건축물을 신축하면서 그에 부합되거나 부수되는 시설물을 함께 설치하면 그 설치비용도 취득가격에 포함된다",
+   "sources": [
+    "2012두1600"
+   ]
+  },
+  "necessary_prep": {
+   "text": "취득에 필요불가결한 준비행위·수반행위에 든 비용은 취득가격에 포함된다",
+   "sources": [
+    "2009두5343",
+    "2009두22034"
+   ]
+  },
+  "for_sale": {
+   "text": "건축물의 취득(건축)이 아니라 분양(판매)에 관한 비용은 취득가격에 포함되지 않는다(그렇게 본 원심 판단을 수긍한 것이고 일반 법리 문장은 아니다)",
+   "sources": [
+    "2009두22034",
+    "2009두12150"
+   ]
+  },
+  "agreed_debt": {
+   "text": "취득자 조건 부담액과 채무인수액은 당사자의 약정에 따른 것만을 뜻한다",
+   "sources": [
+    "2022두42402"
+   ]
+  },
+  "construction_interest": {
+   "text": "취득을 위한 차입금의 이자는 간접적으로 투자된 금액으로 과세표준에 합산하되, 그 차입금이 취득에 직접 쓰였거나 실질적으로 투자된 것이어야 한다",
+   "sources": [
+    "85누430",
+    "86누811",
+    "2014두46935"
+   ]
+  },
+  "timing": {
+   "text": "취득가격은 취득시기 이전에 지급원인이 발생·확정된 비용만 포함한다",
+   "sources": [
+    "93누6690"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/지방세법/법률/제111조/index.tsv",
+  "data/statutes/지방세법/법률/제10조/index.tsv",
+  "data/statutes/지방세법/법률/제10조의2/index.tsv",
+  "data/statutes/지방세법/법률/제10조의3/index.tsv",
+  "data/statutes/지방세법/법률/제10조의4/index.tsv",
+  "data/statutes/지방세법/법률/제10조의5/index.tsv",
+  "data/statutes/지방세법/법률/제10조의6/index.tsv",
+  "data/statutes/지방세법/법률/제4조/index.tsv",
+  "data/statutes/지방세법/시행령/제82조의2/index.tsv",
+  "data/statutes/지방세법/시행령/제82조의3/index.tsv",
+  "data/statutes/지방세법/시행령/제18조/index.tsv",
+  "data/statutes/지방세법/시행령/제80조의2/index.tsv",
+  "data/statutes/지방세법/시행령/제2조/index.tsv"
+ ]
+}

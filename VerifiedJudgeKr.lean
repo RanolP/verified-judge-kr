@@ -149,11 +149,6 @@ import VerifiedJudgeKr.LocalTax.PropertyClassLaws
 import VerifiedJudgeKr.LocalTax.PropertyClassCalibration
 import VerifiedJudgeKr.LocalTax.PropertyClassValidation
 import VerifiedJudgeKr.LocalTax.PropertyClassHoldout
-import VerifiedJudgeKr.LocalTax.AcqBase
-import VerifiedJudgeKr.LocalTax.AcqBaseLaws
-import VerifiedJudgeKr.LocalTax.AcqBaseCalibration
-import VerifiedJudgeKr.LocalTax.AcqBaseValidation
-import VerifiedJudgeKr.LocalTax.AcqBaseHoldout
 import VerifiedJudgeKr.CIT.Interest
 import VerifiedJudgeKr.CIT.InterestLaws
 import VerifiedJudgeKr.CIT.InterestCalibration
@@ -252,3 +247,5 @@ import VerifiedJudgeKr.PIT.Farm.Rules
 import VerifiedJudgeKr.PIT.Farm.Cases
 import VerifiedJudgeKr.LocalTax.Luxury.Rules
 import VerifiedJudgeKr.LocalTax.Luxury.Cases
+import VerifiedJudgeKr.LocalTax.AcqBase.Rules
+import VerifiedJudgeKr.LocalTax.AcqBase.Cases

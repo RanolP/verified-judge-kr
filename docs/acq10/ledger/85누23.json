@@ -23,82 +23,82 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 라이프주택개발주식회사  소송대리인 변호사 김강영",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 서울특별시 강동구청장  소송대리인 변호사 김기홍",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1984.12.7. 선고 84구316 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "지방세법 제130조 제3항,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "제111조 제5항에서 규정한 “사실상의 취득가격”에는 그 명목이 취득가격으로 되어 있지 않더라도 과세대상물건의 취득자가 실질적으로 그 취득을 위하여 지급한 금액이면 여기에 포함된다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "고 해석함이 상당하다는 것이 이건 환송판결의 취지이고 원심이 위 환송판결의 취지에 따라 원판시 이 사건",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "토지매매대금 지급의 지체로 인한 원판시 연체료는 그 명목은 연체료이나 취득자인 원고가 실질적으로 그 토지의 취득을 위하여 지급한 금액으로서 위 “사실상의 취득”의 일부를 이루는 것이라고 판단한 것은 정당하고 거기에 소론과 같은",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "지방세법 제130조,",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "제111조의 해석을 잘못한 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "따라서 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "대법관 강우영(재판장) 윤일영 김덕주 오성환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -106,8 +106,59 @@
    "id": "85누23-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19850326, kind := .scope, acqType := some .onerous, corp := some true, item := some .lateFeeInstallmentInterest, relation := some .object, included := some true",
-   "old_note": "환송판결의 취지에 따라 연체료는 명목은 연체료이나 취득자인 원고가 실질적으로 토지의 취득을 위하여 지급한 금액으로서 사실상의 취득가격의 일부를 이룬다고 판단한 원심이 정당하다고 하여 원고의 상고를 기각하였다. 등록세 등 추징과세처분 사건이며, 매도인·금액·일자 등 사실관계는 이 판결문에 적혀 있지 않다."
+   "old_note": "환송판결의 취지에 따라 연체료는 명목은 연체료이나 취득자인 원고가 실질적으로 토지의 취득을 위하여 지급한 금액으로서 사실상의 취득가격의 일부를 이룬다고 판단한 원심이 정당하다고 하여 원고의 상고를 기각하였다. 등록세 등 추징과세처분 사건이며, 매도인·금액·일자 등 사실관계는 이 판결문에 적혀 있지 않다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s12",
+    "quote": "위 “사실상의 취득”의 일부를 이루는 것이라고 판단한 것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "토지매매대금 지급의 지체로 인한 원판시 연체료",
+     "prop": "w.cause = some .sale"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "토지매매대금 지급의 지체로 인한 원판시 연체료",
+     "prop": "w.costKind = some .lateFee"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "그 명목은 연체료이나 취득자인 원고가 실질적으로 그 토지의 취득을 위하여 지급한 금액으로서",
+     "prop": "w.paidAsPrice"
+    }
+   ],
+   "doctrines_used": [
+    "real_payment"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 처분이 연체료를 과세표준에 넣었다는 문장(costInBase)과 연체료의 지급원인이 취득시기 이전에 생겼다는 문장(costBeforeAcq)이 없다. 취득일·매도인도 적혀 있지 않다. 연체료에 포함 근거(실질적으로 취득을 위하여 지급한 금액)가 있다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "∃ g, CostGroundMet w g",
+    "proof": "exact ⟨.asPrice, ha.a1⟩"
+   },
+   "model": "cause := some .sale\ncostKind := some .lateFee\npaidAsPrice := True",
+   "note": "a1은 원심의 판단이고 대법원이 s12에서 '정당하고'라고 수긍했다.",
+   "same_case_doctrine": [
+    "real_payment"
+   ]
   }
  ]
 }
