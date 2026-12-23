@@ -18,57 +18,57 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【변 호 인】 변호사 염승준",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【원심판결】 제주지법 2014. 4. 24. 선고 2014노137 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "도로교통법 제148조의2 제1항 제1호(이하 ‘이 사건 법률조항’이라고 한다)는 입법취지가 반복적 음주운전행위에 대한 법정형을 강화하기 위한 데 있다고 보이고, 조문의 체계가 일정한 구성요건을 규정하는 형식으로 되어 있으며, 적용요건이나 효과도 형법 제35조와 달리 규정되어 있는 점, 누범을 가중 처벌하는 이유는 전범에 대한 형벌에 의하여 주어진 기왕의 경고를 무시하고 다시 범죄를 저질렀다는 점에서 비난가능성 및 책임이 높기 때문이지 전범에 대하여 처벌을 받았음에도 다시 범행을 하는 경우에 전범도 후범과 일괄하여 다시 처벌한다는 것은 아닌 점 등에 비추어 보면, 이 사건 법률조항을 적용하고 다시 형법 제35조에 의한 누범가중을 허용한다고 하더라도 헌법상의 일사부재리나 이중처벌금지에 반한다고 볼 수 없다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "그렇다면 원심이 유지한 제1심판결이 피고인의 이 사건 범죄행위에 대하여 이 사건 법률조항을 적용한 후 다시 형법 제35조에 의하여 누범가중을 한 조치는 정당하고, 거기에 피고인이 주장하는 바와 같은 일사부재리 원칙을 위반한 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "그러므로 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 이인복(재판장) 민일영 박보영 김신(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -76,8 +76,39 @@
    "id": "2014도5868-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20140710, kind := .drunk, driving := some true",
-   "old_note": "반복 음주운전 가중조항은 독자적 구성요건을 규정한 것이고 누범가중은 기왕의 경고를 무시한 데 대한 책임 가중이므로, 위 조항 적용 후 누범가중을 하여도 일사부재리·이중처벌금지에 반하지 않는다며 유죄 원심을 지지."
+   "old_note": "반복 음주운전 가중조항은 독자적 구성요건을 규정한 것이고 누범가중은 기왕의 경고를 무시한 데 대한 책임 가중이므로, 위 조항 적용 후 누범가중을 하여도 일사부재리·이중처벌금지에 반하지 않는다며 유죄 원심을 지지.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "이 사건 법률조항을 적용한 후 다시 형법 제35조에 의하여 누범가중을 한 조치는 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.actDate = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "제148조의2 제1항 제1호",
+     "prop": "w.penalty = some .art148_2"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문은 제148조의2 제1항 제1호를 적용한 뒤 형법 제35조의 누범가중을 하는 것이 일사부재리·이중처벌금지에 반하지 않는다는 법리 판단만 적었다. 행위일, 위반 전력 횟수, 운전 사실, 혈중알코올농도를 말하는 문장이 없어 Repeat w(RepeatSubject w, DrunkDriving w)의 전제가 하나도 없다. 누범가중과 이중처벌의 관계는 규칙에도 없다.",
+   "model": "penalty := some .art148_2",
+   "same_case_doctrine": []
   }
  ]
 }

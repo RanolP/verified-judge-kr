@@ -53,57 +53,57 @@
   {
    "id": "s1",
    "text": "【피고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상고인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "대전지법 2004. 7. 23. 선고 2004노452 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이유】음주측정불응죄가 성립하기 위하여는 음주측정 요구 당시 운전자가 반드시 혈중알코올농도 0.05% 이상의 상태에 있어야 하는 것은 아니지만 적어도 혈중알코올농도 0.05%이상의 상태에 있다고 인정할 만한 상당한 이유가 있어야 하는 것이고, 나아가 술에 취한 상태에 있다고 인정할 만한 상당한 이유가 있는지 여부는 음주측정 요구 당시 개별 운전자마다 그의 외관·태도·운전 행태 등 객관적 사정을 종합하여 판단하여야 한다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s8",
    "text": "대법원 2003. 1. 24. 선고 2002도6632 판결 참조).",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s9",
    "text": "원심판결과 원심이 유지한 제1심판결의 채용 증거들을 기록에 비추어 살펴보면, 피고인은 당시 스스로도 소주 3잔을 마셨음을 인정하고 있고 얼굴이 붉고 술냄새를 풍겼음에도 수회에 걸친 경찰의 요청에도 불구하고 음주측정기의 작동에 필요한 정도의 숨을 불어 넣지 아니하였고 인근 병원에서의 혈액채취의 방법으로 음주측정을 할 것을 요구받고도 이를 거부한 다음, 경찰이 피고인의 혈액채취 요청을 거절하였다고 주장하고 있는 사실, 당시 피고인이 심장질환으로 음주측정기가 작동하지 못할 정도로 약한 숨만 불어 넣을 수밖에 없었다거나 음주측정기에 이상이 있었다고 볼 아무런 자료도 없는 사실을 인정할 수 있는바, 위 인정 사실에서 알 수 있는 당시 피고인의 외관·태도·말바꾸기 등 객관적 사정을 종합하여 보면 피고인이 술에 취한 상태에 있었다고 인정할 만한 상당한 이유가 있었음에도 경찰의 음주측정에 정당한 사유 없이 불응하였다고 보이므로, 원심이 피고인에 대한 판시 범죄사실을 유죄로 인정하였음은 정당하다고 수긍되고, 원심판결에 상고이유에서 주장하는 바와 같이 심리를 제대로 하지 아니한 채 채증법칙을 위반하여 사실을 잘못 인정하거나 법리를 오해한 위법이 있다고 볼 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 이규홍 윤재식(주심) 이용우 김영란",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -111,8 +111,66 @@
    "id": "2004도5249-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20041014, kind := .refusal, driving := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
-   "old_note": "피고인은 소주 3잔 음주를 인정하고 얼굴이 붉고 술냄새를 풍겼으며, 수회 요청에도 측정기 작동에 필요한 숨을 불어넣지 않고 혈액채취 요구도 거부한 뒤 말을 바꾸었다. 심장질환이나 측정기 이상을 인정할 자료도 없어 상당한 이유 있는 상태에서 정당한 사유 없이 불응하였다고 본 원심 유죄를 지지."
+   "old_note": "피고인은 소주 3잔 음주를 인정하고 얼굴이 붉고 술냄새를 풍겼으며, 수회 요청에도 측정기 작동에 필요한 숨을 불어넣지 않고 혈액채취 요구도 거부한 뒤 말을 바꾸었다. 심장질환이나 측정기 이상을 인정할 자료도 없어 상당한 이유 있는 상태에서 정당한 사유 없이 불응하였다고 본 원심 유죄를 지지.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심이 피고인에 대한 판시 범죄사실을 유죄로 인정하였음은 정당하다고 수긍되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.actDate = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "m4",
+     "quote": "제107조의2 제2호",
+     "prop": "w.penalty = some .art107_2"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "수회에 걸친 경찰의 요청에도 불구하고 음주측정기의 작동에 필요한 정도의 숨을 불어 넣지 아니하였고",
+     "prop": "w.request = some .breathalyzer ∧ w.response = some .insufficient"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "피고인이 술에 취한 상태에 있었다고 인정할 만한 상당한 이유가 있었음에도",
+     "prop": "w.suspicion"
+    },
+    {
+     "name": "a2",
+     "src": "s9",
+     "quote": "당시 피고인이 심장질환으로 음주측정기가 작동하지 못할 정도로 약한 숨만 불어 넣을 수밖에 없었다거나 음주측정기에 이상이 있었다고 볼 아무런 자료도 없는 사실",
+     "prop": "¬ w.unableToBlow"
+    }
+   ],
+   "doctrines_used": [
+    "suspicion",
+    "pretend",
+    "unable_to_blow"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "Refusal w에는 Driver w(차종·조작·장소)와 RequestGround w가 필요한데, 판결문에 피고인이 어떤 차를 어디서 운전했는지 인정한 구절이 없다. 행위일·구법 표기가 없고 벌칙이 제107조의2여서 1995. 7. 1. 이후의 측정 사유(SuspicionGround)도 끌어낼 수 없고, 교통안전상 필요(safetyNeed)를 말하는 구절도 없다. 벌칙 조문의 주체(RefusalSubject)와 측정 불응(NotComplied)만 부분 증명했다.",
+   "partial": {
+    "goal": "RefusalSubject w ∧ NotComplied w",
+    "proof": "refine ⟨Or.inr ⟨?_, ha.a1⟩, Or.inl ⟨hf.f4.1, Or.inr ⟨hf.f4.2, ha.a2⟩⟩⟩\nsimp [SuspicionEra, byVersion, hf.f1, hf.f2, hf.f3]"
+   },
+   "model": "penalty := some .art107_2\nrequest := some .breathalyzer\nresponse := some .insufficient\nsuspicion := True",
+   "same_case_doctrine": []
   }
  ]
 }

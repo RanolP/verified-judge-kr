@@ -150,11 +150,6 @@ import VerifiedJudgeKr.Civil.LeaseLaws
 import VerifiedJudgeKr.Civil.LeaseCalibration
 import VerifiedJudgeKr.Civil.LeaseValidation
 import VerifiedJudgeKr.Civil.LeaseHoldout
-import VerifiedJudgeKr.Crim.DrunkDriving
-import VerifiedJudgeKr.Crim.DrunkDrivingLaws
-import VerifiedJudgeKr.Crim.DrunkDrivingCalibration
-import VerifiedJudgeKr.Crim.DrunkDrivingValidation
-import VerifiedJudgeKr.Crim.DrunkDrivingHoldout
 import VerifiedJudgeKr.Crim.TrafficAccident
 import VerifiedJudgeKr.Crim.TrafficAccidentLaws
 import VerifiedJudgeKr.Crim.TrafficAccidentCalibration
@@ -279,3 +274,5 @@ import VerifiedJudgeKr.PIT.Rate.Rules
 import VerifiedJudgeKr.PIT.Rate.Cases
 import VerifiedJudgeKr.NTS.Appeal.Rules
 import VerifiedJudgeKr.NTS.Appeal.Cases
+import VerifiedJudgeKr.Crim.DrunkDriving.Rules
+import VerifiedJudgeKr.Crim.DrunkDriving.Cases

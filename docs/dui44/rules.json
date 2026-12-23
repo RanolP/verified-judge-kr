@@ -1,0 +1,59 @@
+{
+ "area": "dui44",
+ "title": "음주운전·음주측정거부 (도로교통법 제44조·제148조의2, 구 제41조·제109조·제107조의2·제150조)",
+ "lean_ns": "VJK.Crim.DrunkDriving",
+ "lean_dir": "VerifiedJudgeKr/Crim/DrunkDriving",
+ "rules_module": "VerifiedJudgeKr.Crim.DrunkDriving.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": ["DrunkDriving w", "Refusal w", "Repeat w",
+   "OverLimit w", "NotComplied w", "RepeatSubject w", "Tier w 200", "Tier w 100", "Tier w 80"],
+  "unlawful": ["¬ DrunkDriving w", "¬ Refusal w", "RefusalExcepted w", "RepeatVoid w", "¬ Repeat w",
+   "¬ Tier w 200", "¬ Tier w 100", "¬ Tier w 80"],
+  "undetermined": []
+ },
+ "weak_goals": ["OverLimit w", "NotComplied w", "RepeatSubject w", "Tier w 200", "Tier w 100", "Tier w 80"],
+ "conclusion_ko": {
+  "lawful": "죄가 성립한다(유죄 판단을 수긍하거나 무죄 판단을 파기)",
+  "unlawful": "죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": ["actDate", "lawBefore"],
+ "evaluative": ["suspicion", "safetyNeed", "custodyLawful", "refusalClear", "unableToBlow", "openToPublic"],
+ "rule_predicates": ["byVersion", "OldPenalty", "Std05", "Std03", "RoadOnly", "OffRoadIncluded", "Art109Era",
+  "SuspicionEra", "SafetyOnly", "SuspicionGround", "Era2011", "Since2011", "Era16037", "Era17371",
+  "CoveredVehicle", "Driving", "OnRoad", "PlaceOk", "Driver", "OverLimit", "DrunkDriving", "TierInForce", "Tier",
+  "RefusalSubject", "RequestGround", "NotComplied", "Refusal", "RequestUnlawful", "Momentary", "BreathImpossible", "RefusalExcepted",
+  "RepeatSubject", "Repeat", "RepeatVoid"],
+ "doctrines": {
+  "launch": {"text": "운전은 발진조작의 완료를 요하고, 차가 고장·결함으로 애초부터 객관적으로 발진할 수 없었으면 운전이 아니다", "sources": ["2017도10815"]},
+  "partly_on_road": {"text": "차의 일부라도 주차장을 벗어나 도로에 들어서면 도로에서 운전한 것이고, 차 전부가 노상주차장 안에 있으면 도로에서 운전한 것이 아니다", "sources": ["92도2901", "2007도678"]},
+  "suspicion": {"text": "술에 취한 상태에 있다고 인정할 만한 상당한 이유는 측정 요구 당시의 외관·태도·운전 행태 등 객관적 사정을 종합해 판단한다", "sources": ["2001도5987", "2000도6026"]},
+  "art109_subject": {"text": "구 제109조 제3호의 '술에 취한 상태에 있는 자'는 대통령령이 정한 한계수치 이상의 알코올을 체내에 보유한 자다", "sources": ["89도2014"]},
+  "evidence_request": {"text": "1995. 7. 1. 전 구 제41조 제2항의 측정은 교통안전과 위험방지의 필요가 있을 때만 요구할 수 있고, 이미 끝난 음주운전의 증거 확보를 위한 요구는 여기에 들지 않는다", "sources": ["92도3402"]},
+  "breath_only": {"text": "제44조 제2항의 측정은 호흡조사이고, 혈액 채취 요구에 응하지 않은 것은 측정 불응이 아니다", "sources": ["2010도2935"]},
+  "pretend": {"text": "숨을 부는 시늉만 해 수치가 나오지 않게 한 것은 실질적으로 측정에 불응한 것이다", "sources": ["2002도4220"]},
+  "unable_to_blow": {"text": "신체 이상 등으로 호흡측정이 불가능하거나 심히 곤란하면 호흡측정이 되지 않았어도 불응이 아니다", "sources": ["2002도4220", "2005도7125", "2010도2935"]},
+  "sensor": {"text": "음주감지기 시험을 명시적으로 거부해 측정에 응할 의사가 없음을 객관적으로 명백하게 나타냈으면 측정 불응이다", "sources": ["2017도5115"]},
+  "refusal_clear": {"text": "측정에 응하지 아니한 경우란 응할 의사가 없음이 객관적으로 명백한 때이고, 일시적인 거부나 계속 반복되지 않은 소극적 거부는 여기에 들지 않는다", "sources": ["2013도8481"]},
+  "unlawful_arrest": {"text": "위법한 체포 상태에서 이루어진 측정 요구는 위법하고, 거기에 응하지 않아도 음주측정거부죄로 처벌할 수 없다", "sources": ["2004도8404", "2012도11162", "2013도8481"]},
+  "prior_count": {"text": "가중처벌 조항의 위반 전력에는 개정법 시행 전의 위반과 실효·사면된 전과가 포함되고, 형의 선고나 확정판결이 없어도 위반 사실이 인정되면 되며, 소년보호처분 전력도 포함된다", "sources": ["2012도10269", "2020도7154", "2018도11378", "2018도6870"]},
+  "repeat_void": {"text": "헌법재판소 위헌결정(2021. 11. 25. 2019헌바446 등, 2022. 5. 26. 2021헌가30 등)으로 제148조의2 제1항의 해당 부분은 소급해 효력을 잃었다", "sources": ["2021도12856", "2022도32"]}
+ },
+ "statutes": [
+  "data/statutes/도로교통법/법률/제2조/index.tsv",
+  "data/statutes/도로교통법/법률/제44조/index.tsv",
+  "data/statutes/도로교통법/법률/제148조의2/index.tsv",
+  "data/statutes/도로교통법/법률/제41조/index.tsv",
+  "data/statutes/도로교통법/법률/제107조의2/index.tsv",
+  "data/statutes/도로교통법/법률/제109조/index.tsv",
+  "data/statutes/도로교통법/법률/제150조/index.tsv",
+  "data/statutes/도로교통법/법률/제39조/index.tsv",
+  "data/statutes/도로교통법/법률/제75조/index.tsv",
+  "data/statutes/도로교통법/시행령/제29조/index.tsv",
+  "data/statutes/도로교통법/시행령/제30조/index.tsv",
+  "data/statutes/도로교통법/시행령/제31조/index.tsv",
+  "docs/dui44/versions.md"
+ ]
+}

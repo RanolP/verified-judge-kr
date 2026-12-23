@@ -28,97 +28,97 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【변 호 인】 변호사 김섭",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【원심판결】 의정부지법 2009. 7. 24. 선고 2009노1159 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "1.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "도로교통법 제150조 제2호,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "제44조 제2항의 위헌 여부에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "헌법 제12조 제2항은 “모든 국민은 고문을 받지 아니하며, 형사상 자기에게 불리한 진술을 강요당하지 아니한다.”고 규정하여 형사책임에 관하여 자신에게 불이익한 진술을 강요당하지 아니할 것을 국민의 기본권으로 보장하고 있고, 헌법이 진술거부권을 기본적 권리로 보장하는 것은 형사 피의자나 피고인의 인권을 형사소송의 목적인 실체적 진실발견이나 구체적 사회정의의 실현이라는 국가이익보다 우선적으로 보호함으로써 인간의 존엄성과 가치를 보장하고, 나아가 비인간적인 자백의 강요와 고문을 근절하려는 데 있고, 여기서 “진술”이라 함은 생각이나 지식, 경험사실을 정신작용의 일환인 언어를 통하여 표출하는 것을 의미하는데 반해,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "도로교통법 제44조 제2항에 규정된 음주측정은 호흡측정기에 입을 대고 호흡을 불어 넣음으로써 신체의 물리적, 사실적 상태를 그대로 드러내는 행위에 불과하므로 이를 두고 “진술”이라 할 수 없으며, 따라서 주취운전의 혐의자에게 호흡측정기에 의한 주취 여부의 측정에 응할 것을 요구하고 이에 불응할 경우에는",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "같은 법 제150조 제2호에 따라 처벌한다고 하여도 이를 형사상 불리한 “진술”을 비인간적으로 강요하는 것에 해당한다고 볼 수는 없으므로, 도로교통법의 위 조항들이 자기부죄금지의 원칙을 규정한",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "헌법 제12조 제2항에 위반된다고 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "2. 그 밖의 주장에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "피고인에게 10년 미만의 징역형이 선고된 이 사건에서 형이 너무 무거워서 부당하다는 취지의 주장은 적법한 상고이유가 될 수 없고, 이 사건 본형이 확정될 경우 피고인에 대한 별건 집행유예의 선고가 실효될 처지에 있으므로 선처하여 달라는 취지의 주장 역시 적법한 상고이유가 될 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "3. 결론",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s18",
    "text": "그러므로 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s19",
    "text": "대법관 전수안(재판장) 양승태(주심) 김지형 양창수",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -126,8 +126,40 @@
    "id": "2009도7924-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20090924, kind := .refusal, driving := some true, refused := some true, lawfulRequest := some true",
-   "old_note": "호흡측정은 신체의 물리적·사실적 상태를 드러내는 행위에 불과하여 '진술'이 아니므로, 측정 불응을 처벌하는 도로교통법 제150조 제2호, 제44조 제2항은 헌법 제12조 제2항에 위반되지 않는다며 유죄 원심에 대한 피고인 상고를 기각."
+   "old_note": "호흡측정은 신체의 물리적·사실적 상태를 드러내는 행위에 불과하여 '진술'이 아니므로, 측정 불응을 처벌하는 도로교통법 제150조 제2호, 제44조 제2항은 헌법 제12조 제2항에 위반되지 않는다며 유죄 원심에 대한 피고인 상고를 기각.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s14",
+    "quote": "헌법 제12조 제2항에 위반된다고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.actDate = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "m2",
+     "quote": "제150조 제2호",
+     "prop": "w.penalty = some .art150"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "쟁점은 측정거부 처벌 조항(제150조 제2호, 제44조 제2항)이 헌법 제12조 제2항(진술거부권)에 위반되는지다. 규칙에 위헌 여부 판단이 없다. 판결문은 이 사건의 운전, 측정 요구와 불응, 상당한 이유를 인정한 문장을 하나도 적지 않았다.",
+   "model": "penalty := some .art150",
+   "note": "유죄 원심에 대한 피고인의 상고를 기각했다.",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -33,72 +33,72 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 수원지법 2007. 1. 4. 선고 2006노3663 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "도로교통법 제2조 제1호 (다)목은 도로법에 의한 도로 또는 유료도로법에 의한 유료도로가 아니더라도, “현실적으로 불특정 다수의 사람 또는 차마의 통행을 위하여 공개된 장소로서 안전하고 원활한 교통을 확보할 필요가 있는 장소”도 도로에 해당하는 것으로 규정하고 있는 한편,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s8",
    "text": "도로교통법 제41조 제1항이 술에 취한 상태에서의 자동차의 운전을 금지하는 것은 도로에서 일어나는 교통상의 위험과 장해를 방지하고 제거하여 안전하고 원활한 교통을 확보하자는 데에 목적이 있는데(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "도로교통법 제1조), 주취운전한 자동차가 도로의 일부에라도 진입하였을 때에는 이와 같은 도로교통의 안전이 해쳐질 우려가 있다고 할 것이므로 자동차의 일부라도 주차장을 벗어나 도로에 진입한 경우에는 도로에서 주취운전을 한 경우에 해당한다고 할 것이다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "대법원 1993. 1. 19. 선고 92도2901 판결 등 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "이러한 법리 및 기록에 의하여 살펴보면, 원심이 같은 취지에서 피고인이 0.134%의 주취상태로 판시 보보스 쉐르빌 주상복합건물의 1층 주차장에서 판시 승용차를 운전하여 주차장을 빠져나와 그 주차장 입구와 연결된 횡단보도에 위 승용차의 앞 부분이 30cm가량 걸치도록 진입한 행위를 주취운전에 해당하는 것으로 본 조치는 옳고, 거기에 상고이유에서 주장하는 바와 같은 채증법칙 위반으로 인한 사실오인, 도로교통법상 도로에서의 운전에 관한 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법관 박시환(재판장) 김용담 박일환 김능환(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -106,8 +106,62 @@
    "id": "2007도678-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20070330, kind := .drunk, bacMilli := some 134, driving := some true, onRoad := some true, bacProven := some true",
-   "old_note": "피고인이 0.134% 주취상태로 주상복합건물 1층 주차장에서 승용차를 운전해 나와 입구와 연결된 횡단보도에 앞부분이 30cm가량 걸치도록 진입하였다. 자동차의 일부라도 주차장을 벗어나 도로에 진입하면 도로에서의 주취운전에 해당한다며 유죄 원심을 지지."
+   "old_note": "피고인이 0.134% 주취상태로 주상복합건물 1층 주차장에서 승용차를 운전해 나와 입구와 연결된 횡단보도에 앞부분이 30cm가량 걸치도록 진입하였다. 자동차의 일부라도 주차장을 벗어나 도로에 진입하면 도로에서의 주취운전에 해당한다며 유죄 원심을 지지.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s12",
+    "quote": "주취운전에 해당하는 것으로 본 조치는 옳고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.actDate = none"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 도로교통법(2005. 5. 31. 법률 제7545호로 전문 개정되기 전의 것)",
+     "prop": "w.lawBefore = some 7545"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "피고인이 0.134%의 주취상태로",
+     "prop": "w.bac = some 134"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "판시 승용차를 운전하여 주차장을 빠져나와",
+     "prop": "w.vehicle = some .automobile"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "판시 승용차를 운전하여 주차장을 빠져나와",
+     "prop": "w.operation = some .drove"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "그 주차장 입구와 연결된 횡단보도에 위 승용차의 앞 부분이 30cm가량 걸치도록 진입한",
+     "prop": "w.place = some .partlyOnRoad",
+     "note": "횡단보도는 도로의 부분이다. 법원도 이 진입을 도로 진입으로 보았다."
+    }
+   ],
+   "assessments": [],
+   "goal": "DrunkDriving w",
+   "doctrines_used": [
+    "partly_on_road"
+   ],
+   "status": "proved",
+   "proof": "refine ⟨⟨Or.inl hf.f4, Or.inl hf.f5, Or.inr (Or.inr (Or.inl hf.f6))⟩, ?_⟩\nrefine overLimit_of_std05 w 134 ?_ hf.f3 (by decide)\nsimp [Std05, byVersion, hf.f1, hf.f2]",
+   "model": "lawBefore := some 7545\nbac := some 134\nvehicle := some .automobile\noperation := some .drove\nplace := some .partlyOnRoad",
+   "same_case_doctrine": [
+    "partly_on_road"
+   ]
   }
  ]
 }
