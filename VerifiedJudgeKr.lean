@@ -11,14 +11,10 @@ import VerifiedJudgeKr.Crim.Defamation
 import VerifiedJudgeKr.Crim.DefamationLaws
 import VerifiedJudgeKr.Crim.DefamationCalibration
 import VerifiedJudgeKr.Crim.DefamationValidation
-import VerifiedJudgeKr.NTS.Limitation
-import VerifiedJudgeKr.NTS.LimitationLaws
-import VerifiedJudgeKr.NTS.LimitationCalibration
 import VerifiedJudgeKr.Copyright.Infringement
 import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
 import VerifiedJudgeKr.Copyright.Validation
-import VerifiedJudgeKr.NTS.LimitationValidation
 import VerifiedJudgeKr.VAT.InputTax
 import VerifiedJudgeKr.VAT.InputTaxLaws
 import VerifiedJudgeKr.VAT.InputTaxCalibration
@@ -287,3 +283,5 @@ import VerifiedJudgeKr.Gift.PresumptionValidation
 import VerifiedJudgeKr.Gift.PresumptionHoldout
 import VerifiedJudgeKr.NTS.Refund.Rules
 import VerifiedJudgeKr.NTS.Refund.Cases
+import VerifiedJudgeKr.NTS.Limitation.Rules
+import VerifiedJudgeKr.NTS.Limitation.Cases

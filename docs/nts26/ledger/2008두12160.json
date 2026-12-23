@@ -18,67 +18,67 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고 겸 망 소외 1의 소송수계인 원고 1 외 3인 (소송대리인 변호사 박형준)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 남대문세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2008. 6. 13. 선고 2007누33179 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고들이 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "원심판결의 당사자 표시 중 \"2. 망 소외 2의 소송수계인\"을 \"2. 망 소외 1의 소송수계인\"으로 경정한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것, 이하 ‘국세기본법’이라고 한다) 제26조의2 제1항은 그 제3호에서 상속세 및 증여세를 제외한 국세의 부과제척기간을 원칙적으로 당해 국세를 부과할 수 있는 날부터 5년간으로 규정하면서, 그 제2호에서 납세자가 법정신고기한까지 과세표준신고서를 제출하지 아니한 경우에는 당해 국세를 부과할 수 있는 날부터 7년간으로 규정하고 있다.",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "원심은, 원고 1과 원고들의 피상속인인 망인이 1994년경부터 2004년경까지 그들 소유의 이 사건 부동산을 특수관계자인 소외 3 주식회사로 하여금 무상으로 사용하도록 제공하고도 그에 따른 종합소득과세표준 및 세액을 전혀 신고하지 않은 사실, 피고는 원고 1과 망인의 위와 같은 부동산 무상제공행위에 대하여 구 소득세법(2006. 12. 30. 법률 제8144호로 개정되기 전의 것) 제41조 소정의 부당행위계산 부인규정을 적용하여 원고 1과 망인에게 2006. 5. 22. 1998년 귀속 종합소득세를, 2006. 6. 21. 1999년 귀속 종합소득세를 각 부과하는 이 사건 처분을 한 사실 등을 인정한 다음, 이 사건 처분과 같은 부당행위계산 부인에 의한 과세에 있어서도 법정신고기간 내에 과세표준신고서가 제출되지 않은 경우에는 국세기본법 제26조의2 제1항 제2호가 적용되므로, 위 각 종합소득세를 부과할 수 있는 날로부터 그 부과제척기간인 7년 이내에 이루어진 이 사건 처분은 적법하다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "앞서 본 규정과 기록 등에 비추어 보면, 원심의 위와 같은 판단은 정당하고, 거기에 상고이유에서 주장하는 국세의 부과제척기간에 관한 법리오해의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "그러므로 상고를 모두 기각하고, 상고비용은 패소자들이 부담하도록 하며, 원심판결의 당사자 표시에 명백한 오류가 있으므로 이를 경정하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "대법관 안대희(재판장) 박시환 차한성 신영철(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -86,15 +86,139 @@
    "id": "2008두12160-1",
    "set": "calibration",
    "old_expect": "withinPeriod",
-   "old_facts": "kind := .general, start := some 19990601, assessed := some 20060522, filed := some false",
-   "old_note": "부동산 무상제공 부당행위계산 부인 1998 귀속 종합소득세, 전혀 신고 안 함 → 무신고 7년. 기산일 계산."
+   "old_note": "부동산 무상제공 부당행위계산 부인 1998 귀속 종합소득세, 전혀 신고 안 함 → 무신고 7년. 기산일 계산.",
+   "court_conclusion": "withinPeriod",
+   "conclusion": {
+    "src": "s11",
+    "quote": "원심의 위와 같은 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "prop": "w.tax = .income",
+     "quote": "2006. 5. 22. 1998년 귀속 종합소득세를"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "prop": "w.levy = .principal",
+     "quote": "2006. 5. 22. 1998년 귀속 종합소득세를"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "prop": "w.liable = .taxpayer",
+     "quote": "원고 1과 망인에게 2006. 5. 22. 1998년 귀속 종합소득세를",
+     "note": "부동산을 무상으로 제공한 소유자 본인들에게 부과했다."
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "prop": "w.assessed = 20060522",
+     "quote": "2006. 5. 22. 1998년 귀속 종합소득세를"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "prop": "w.filedInTime = false",
+     "quote": "그에 따른 종합소득과세표준 및 세액을 전혀 신고하지 않은 사실"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.regime = none"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "prop": "NonFiling w",
+     "quote": "법정신고기간 내에 과세표준신고서가 제출되지 않은 경우에는 국세기본법 제26조의2 제1항 제2호가 적용되므로",
+     "note": "원심 판단(이 사건이 제2호의 무신고에 해당한다). 대법원이 s11에서 수긍했다. 신고의무가 없거나 유예된 경우가 아니라는 점을 사실 필드로 말한 구절이 없어 판단으로 받았다."
+    }
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "1998년 귀속 종합소득세의 과세표준신고기한이나 기산일을 날짜로 말한 구절이 판결문에 없다(\"위 각 종합소득세를 부과할 수 있는 날로부터 그 부과제척기간인 7년 이내\"라고만 한다). 세법별 신고기한 계산은 규칙에 없어 기산일을 정할 수 없다. 기산일이 1995. 1. 1. 이후이고 처분일이 그로부터 7년 안이면 기간 안이라는 조건부 명제만 부분 증명했다.",
+   "partial": {
+    "goal": "∀ d, StartsOn w d → 19950101 ≤ d → w.assessed < d + 70000 → Within w",
+    "proof": "intro d hs h95 h7\nhave _ := hf.f5\nexact within_of_seven w d hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 (by simp [Plain, hf.f6]) ha.a1 h7"
+   },
+   "doctrines_used": [],
+   "model": "assessed := 20060522\nfiledInTime := false",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨by simp [NonFiling, FilingExcused, model, World.base]⟩⟩",
+   "same_case_doctrine": []
   },
   {
    "id": "2008두12160-2",
    "set": "calibration",
    "old_expect": "withinPeriod",
-   "old_facts": "kind := .general, start := some 20000601, assessed := some 20060621, filed := some false",
-   "old_note": "같은 사안 1999 귀속, 무신고 7년. 기산일 계산."
+   "old_note": "같은 사안 1999 귀속, 무신고 7년. 기산일 계산.",
+   "court_conclusion": "withinPeriod",
+   "conclusion": {
+    "src": "s11",
+    "quote": "원심의 위와 같은 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "prop": "w.tax = .income",
+     "quote": "2006. 6. 21. 1999년 귀속 종합소득세를"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "prop": "w.levy = .principal",
+     "quote": "2006. 6. 21. 1999년 귀속 종합소득세를"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "prop": "w.liable = .taxpayer",
+     "quote": "원고 1과 망인에게 2006. 5. 22. 1998년 귀속 종합소득세를, 2006. 6. 21. 1999년 귀속 종합소득세를 각 부과하는 이 사건 처분을 한 사실",
+     "note": "부동산을 무상으로 제공한 소유자 본인들에게 부과했다."
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "prop": "w.assessed = 20060621",
+     "quote": "2006. 6. 21. 1999년 귀속 종합소득세를"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "prop": "w.filedInTime = false",
+     "quote": "그에 따른 종합소득과세표준 및 세액을 전혀 신고하지 않은 사실"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.regime = none"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "prop": "NonFiling w",
+     "quote": "법정신고기간 내에 과세표준신고서가 제출되지 않은 경우에는 국세기본법 제26조의2 제1항 제2호가 적용되므로",
+     "note": "원심 판단(이 사건이 제2호의 무신고에 해당한다). 대법원이 s11에서 수긍했다. 신고의무가 없거나 유예된 경우가 아니라는 점을 사실 필드로 말한 구절이 없어 판단으로 받았다."
+    }
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "1999년 귀속 종합소득세의 과세표준신고기한이나 기산일을 날짜로 말한 구절이 판결문에 없다(\"위 각 종합소득세를 부과할 수 있는 날로부터 그 부과제척기간인 7년 이내\"라고만 한다). 세법별 신고기한 계산은 규칙에 없어 기산일을 정할 수 없다. 기산일이 1995. 1. 1. 이후이고 처분일이 그로부터 7년 안이면 기간 안이라는 조건부 명제만 부분 증명했다.",
+   "partial": {
+    "goal": "∀ d, StartsOn w d → 19950101 ≤ d → w.assessed < d + 70000 → Within w",
+    "proof": "intro d hs h95 h7\nhave _ := hf.f5\nexact within_of_seven w d hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 (by simp [Plain, hf.f6]) ha.a1 h7"
+   },
+   "doctrines_used": [],
+   "model": "assessed := 20060621\nfiledInTime := false",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨by simp [NonFiling, FilingExcused, model, World.base]⟩⟩",
+   "same_case_doctrine": []
   }
  ]
 }

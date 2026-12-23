@@ -1,0 +1,77 @@
+import VerifiedJudgeKr.NTS.Limitation.Rules
+
+/-!
+# 대법원 2013-07-11 선고 2013두5555 (종합소득세부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_2013-07-11_2013두5555.md` (sha256 `64f4354f6ecca274…`).
+문장 대장: `docs/nts26/ledger/2013두5555.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.NTS.Limitation.Cases.C2013Du5555
+
+namespace I1
+
+/-!
+## 쟁점 2013두5555-1 — 보정용
+
+법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
+[s16] 원문: "원심의 이러한 판단은 앞서 본 법리에 따른 것으로서 정당하고"
+
+**미증명** (no_facts): 기산일을 정할 구절이 없다. 2002년 귀속 종합소득세의 확정신고기한 날짜도, 부과할 수 있는 날(기산일)도 판결문에 적혀 있지 않다(세법별 신고기한 계산은 규칙에 없다). 처분일 2010. 1. 4.만 있다. 기간이 5년이라는 점만 부분 증명했다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+structure Findings (w : World) : Prop where
+  /-- [s14] 원문: "2010. 1. 4. 원고에게 2002년 귀속 종합소득세 343,261,850원을 부과하는 이 사건 처분을 한 사실" -/
+  f1 : w.tax = .income
+  /-- [s14] 원문: "2002년 귀속 종합소득세 343,261,850원을 부과하는 이 사건 처분" -/
+  f2 : w.levy = .principal
+  /-- [s14] 원문: "원고에게 2002년 귀속 종합소득세 343,261,850원을 부과하는 이 사건 처분" -/
+  f3 : w.liable = .taxpayer
+  /-- [s14] 원문: "2010. 1. 4. 원고에게 2002년 귀속 종합소득세 343,261,850원을 부과하는 이 사건 처분을 한 사실" -/
+  f4 : w.assessed = 20100104
+  /-- [s14] 원문: "피고가 주식회사 골든브릿지개발의 대표자인 원고에게 상여로 처분된 금액을 토대로 하여 2010. 1. 4. 원고에게 2002년 귀속 종합소득세 343,261,850원을 부과하는 이 사건 처분을 한 사실" -/
+  f5 : ∃ t, w.disposedOn = some t ∧ t ≤ 20100104
+  /-- [s15] 원문: "원고가 2002년 귀속 근로소득에 대한 원천징수 및 연말정산을 거쳐 근로소득세 891,719원을 납부하였고 이 사건 처분에 관계되는 소득은 상여처분에 따른 근로소득" -/
+  f6 : w.wageOnlySettled = true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.regime = none
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s15] 원문: "그 소득세에 대한 부과제척기간은 5년으로 보아야 한다고 판단한 다음" -/
+  a1 : ¬ FraudEvasion w
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ d, 19950101 ≤ d → Period w d 5 := by
+  intro d hd
+  obtain ⟨t, ht, hle⟩ := hf.f5
+  refine .base hf.f3 (Or.inl hf.f2) ?_ hd ?_ ?_ ?_ ?_
+  · simp [IG, hf.f1]
+  · simp [Plain, hf.f7]
+  · exact fun h => h.elim ha.a1 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
+  · exact not_nonFiling_of_excused w ⟨hf.f1, Or.inl hf.f6⟩
+  · exact Or.inl (by rw [hf.f4]; decide)
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    assessed := 20100104
+    disposedOn := some 20100104
+    wageOnlySettled := true }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl⟩, ⟨fun h => h.1⟩⟩
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.NTS.Limitation.Cases.C2013Du5555

@@ -1,0 +1,353 @@
+{
+ "area": "nts26",
+ "title": "국세 부과제척기간 (국세기본법 제26조의2, 시행령 제12조의2·제12조의3)",
+ "lean_ns": "VJK.NTS.Limitation",
+ "lean_dir": "VerifiedJudgeKr/NTS/Limitation",
+ "rules_module": "VerifiedJudgeKr.NTS.Limitation.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "expired": [
+   "Expired w",
+   "Expired w ∧ ¬ RulingSpecial w"
+  ],
+  "withinPeriod": [
+   "Within w",
+   "RulingSpecial w"
+  ],
+  "undetermined": []
+ },
+ "conclusion_ko": {
+  "expired": "부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)",
+  "withinPeriod": "부과제척기간 안의 처분이다(쟁송 특례에 따른 처분 포함)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "startShift",
+  "disposedOn",
+  "regime",
+  "rulingFinal"
+ ],
+ "evaluative": [
+  "fraudAct",
+  "evaded",
+  "awareRevenueLoss",
+  "corpFraud",
+  "followsRuling"
+ ],
+ "rule_predicates": [
+  "ReturnTax",
+  "Main",
+  "Separate",
+  "StartsOn",
+  "IG",
+  "Enumerated",
+  "Plain",
+  "FilingExcused",
+  "NonFiling",
+  "FraudEvasion",
+  "DisposedLong",
+  "Long",
+  "LateDisposalOff",
+  "ListedFlaw",
+  "Period",
+  "Expired",
+  "Within",
+  "RulingSpecial"
+ ],
+ "doctrines": {
+  "void_after_period": {
+   "text": "부과제척기간이 지난 뒤에 한 부과처분은 무효다",
+   "sources": [
+    "2008두10522",
+    "2013두16975",
+    "2016두62726",
+    "2007두24364"
+   ]
+  },
+  "secondary_liability": {
+   "text": "제2차 납세의무는 주된 납세의무와 별도로 그 성립일부터 5년의 부과제척기간이 진행한다",
+   "sources": [
+    "2006두11750",
+    "2010두13234"
+   ]
+  },
+  "dependent_penalty": {
+   "text": "본세의 확정을 전제로 하는 무신고·과소신고·납부불성실가산세는 제1호의 국세에 포함되어 본세와 같은 기간이 적용된다",
+   "sources": [
+    "2024두54935",
+    "2023두41314",
+    "2026두30772"
+   ]
+  },
+  "separate_penalty": {
+   "text": "본세 납세의무와 무관한 별도의 가산세(명의위장등록가산세, 증명서류 수취 불성실 가산세, 영세율과세표준 과소신고가산세)로서 제1호의2 각 목에 없으면 부과제척기간은 5년이다",
+   "sources": [
+    "2016두62726",
+    "2017두75415",
+    "2024두57262"
+   ]
+  },
+  "listed_penalty": {
+   "text": "제1호의2의 가산세 10년에는 본세의 포탈이나 그에 대한 인식이 요건이 아니다",
+   "sources": [
+    "2023두41314",
+    "2026두30772"
+   ]
+  },
+  "evasion_on_principal": {
+   "text": "포탈·부정환급·부정공제가 있었는지는 가산세를 뺀 본세액을 기준으로 보고, 부정행위가 있어도 포탈이 없으면 5년이다",
+   "sources": [
+    "2007두16974",
+    "2024두57262",
+    "2026두30772"
+   ]
+  },
+  "revenue_loss_awareness": {
+   "text": "사실과 다른 세금계산서로 매입세액을 공제·환급받은 경우 부정행위 포탈이 되려면 국가의 조세수입 감소를 가져온다는 인식이 있어야 한다",
+   "sources": [
+    "2013두19516",
+    "2014두42001",
+    "2016두52811",
+    "2019두31730",
+    "2021두33371",
+    "2022두32825"
+   ]
+  },
+  "agent_fraud": {
+   "text": "부정한 행위에는 납세자 본인뿐 아니라 특별한 사정이 없는 한 대리인·사용인 등의 부정한 행위도 포함된다",
+   "sources": [
+    "2010두1385",
+    "2017두38959"
+   ]
+  },
+  "wage_only_settled": {
+   "text": "근로소득만 있는 거주자가 연말정산으로 소득세를 납부했으면 누락된 근로소득이 있어도 무신고가 아니라 5년이다",
+   "sources": [
+    "2013두5555"
+   ]
+  },
+  "disposed_income_only": {
+   "text": "소득처분에 따른 소득 말고 다른 종합소득이 없는 자는 신고의무가 유예되어 신고서를 내지 않았어도 무신고가 아니다",
+   "sources": [
+    "2013두22109"
+   ]
+  },
+  "pre_registered_omission": {
+   "text": "상속개시 전에 다른 원인으로 상속인 명의로 등기된 재산의 신고누락도 시행령 제12조의2 제2호에 든다",
+   "sources": [
+    "2002두12137"
+   ]
+  },
+  "listed_flaw_only": {
+   "text": "시행령 제12조의2가 열거하지 않은 허위신고·신고누락은 기간을 늘리지 않는다",
+   "sources": [
+    "2005두1688"
+   ]
+  },
+  "ruling_follows": {
+   "text": "쟁송 특례로는 그 결정·판결에 따른 경정결정이나 부수 처분만 할 수 있고 새로운 결정이나 증액경정은 할 수 없다",
+   "sources": [
+    "2004두11459",
+    "2007두16493"
+   ]
+  },
+  "ruling_dismissed": {
+   "text": "청구를 기각하거나 소를 각하한 판결은 쟁송 특례의 판결이 아니다",
+   "sources": [
+    "2004두11459"
+   ]
+  },
+  "ruling_party": {
+   "text": "납세의무가 승계되는 등의 사정이 없는 한, 쟁송의 당사자가 아니어서 결정·판결의 효력이 미치지 않는 납세자에게는 쟁송 특례로 처분할 수 없다",
+   "sources": [
+    "2007두16493",
+    "2005두1688",
+    "2003두1752",
+    "2003두9473"
+   ]
+  },
+  "ruling_same_period": {
+   "text": "쟁송 대상과 다른 과세기간·과세단위에 관한 처분은 쟁송 특례로 할 수 없다",
+   "sources": [
+    "2012두6636",
+    "2002두11011"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/국세기본법/법률/제26조의2/index.tsv",
+   "source": "kr/국세기본법/법률.md",
+   "article": "제26조의2",
+   "note": "버전별 시행일·sha256은 index.tsv. 아래는 규칙이 버전을 가르는 개정이다.",
+   "versions": [
+    {
+     "no": "03746",
+     "promulgated": "1984-08-07",
+     "effective": "1985-01-01",
+     "sha256": "c97817444573260054163d06d36922eb1a88eb89cb18a13192c5d33251c2ee1d"
+    },
+    {
+     "no": "04277",
+     "promulgated": "1990-12-31",
+     "effective": "1991-01-01",
+     "sha256": "a5bf0bf676f4e234339ff3867ab4c8416e52619aecb3b7c0c05d37aa412bf523"
+    },
+    {
+     "no": "04672",
+     "promulgated": "1993-12-31",
+     "effective": "1993-12-31",
+     "sha256": "11dad61427949d84bc38ce5840faf49ad76bcde3b151f75568b43bae1bb0f3c7"
+    },
+    {
+     "no": "04810",
+     "promulgated": "1994-12-22",
+     "effective": "1995-01-01",
+     "sha256": "d077d73af0fbf6edfdcfc9994fdd65a799ffbf0af381be3566e70e6206f26048"
+    },
+    {
+     "no": "10405",
+     "promulgated": "2010-12-27",
+     "effective": "2011-01-01",
+     "sha256": "512f834cfa3f14769b7cd2a482f5d1f15a2c023c114f7c3d63e7d87fda00a0ea"
+    },
+    {
+     "no": "11124",
+     "promulgated": "2011-12-31",
+     "effective": "2012-01-01",
+     "sha256": "62260c1d0a51f17651c1ae48aba0b314a29ebe5ac5f601748b305c865e15fd85"
+    },
+    {
+     "no": "11604",
+     "promulgated": "2013-01-01",
+     "effective": "2013-01-01",
+     "sha256": "fabe4f58c899ba48093240e44a418ad3c443691e63233dc310f149181e79bf92"
+    },
+    {
+     "no": "12848",
+     "promulgated": "2014-12-23",
+     "effective": "2015-01-01",
+     "sha256": "bca776eab35b14c52d63d7c677331d3d9247765d4fc6a30aa3e6557b7c2275fe"
+    },
+    {
+     "no": "16097",
+     "promulgated": "2018-12-31",
+     "effective": "2019-01-01",
+     "sha256": "9768c5a5a2f80a09ad28ee2732eeca44b1fd982f5d7b462db208f12ccd0aa8d1"
+    },
+    {
+     "no": "16841",
+     "promulgated": "2019-12-31",
+     "effective": "2020-01-01",
+     "sha256": "627b87fd7f6c0d8cfa07f2257168111a67590e3999ce3949be93d17864f867fc"
+    },
+    {
+     "no": "20611",
+     "promulgated": "2024-12-31",
+     "effective": "2025-01-01",
+     "sha256": "deddbb610aeee15dc970666b25b06e1d51c65f859e51774c1483ccbd75f74b3c"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국세기본법/시행령/제12조의2/index.tsv",
+   "source": "kr/국세기본법/시행령.md",
+   "article": "제12조의2",
+   "note": "1985~1990년은 기산일, 1991년부터 허위신고·누락신고의 범위(2012년부터 부정행위의 유형 추가)",
+   "versions": [
+    {
+     "no": "11577",
+     "promulgated": "1984-12-31",
+     "effective": "1985-01-01",
+     "sha256": "ff90d1acc51e480fc368ef56590862be4384a2437e7f6bcd59e482cb932cf163"
+    },
+    {
+     "no": "13192",
+     "promulgated": "1990-12-31",
+     "effective": "1991-01-01",
+     "sha256": "e2876805797a4999ecda8df82addd31603390739a8befb1dde82012fd480639d"
+    },
+    {
+     "no": "14076",
+     "promulgated": "1993-12-31",
+     "effective": "1994-01-01",
+     "sha256": "606f24790a7bc0edf010ab4807781ce6b0a860575530f79ccd6f98147d55c352"
+    },
+    {
+     "no": "14473",
+     "promulgated": "1994-12-31",
+     "effective": "1995-01-01",
+     "sha256": "9b5d92cfee2246d974275e22b86ddb5133e31f10bcf9a78cd4839016db05a15f"
+    },
+    {
+     "no": "23592",
+     "promulgated": "2012-02-02",
+     "effective": "2012-02-02",
+     "sha256": "c008d5ac60237de07ad80ee51a5a1dd90a6d268317f4cc4487303fc61d3f7f46"
+    },
+    {
+     "no": "29534",
+     "promulgated": "2019-02-12",
+     "effective": "2019-02-12",
+     "sha256": "b14d6ece274dd501e6cc6b6249b3772312c2409b07ebe8bbbd940cb1e75438a2"
+    },
+    {
+     "no": "30400",
+     "promulgated": "2020-02-11",
+     "effective": "2020-02-11",
+     "sha256": "7c44186b4e301802791e6be7ab45f99d7590f9d53186aa49f20e4953facccda7"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국세기본법/시행령/제12조의3/index.tsv",
+   "source": "kr/국세기본법/시행령.md",
+   "article": "제12조의3",
+   "note": "기산일(1991년부터)",
+   "versions": [
+    {
+     "no": "13192",
+     "promulgated": "1990-12-31",
+     "effective": "1991-01-01",
+     "sha256": "bdcd621421c2a2536e4cdc744b66f127e323b095b490c937e4375bb83888a9a7"
+    },
+    {
+     "no": "14076",
+     "promulgated": "1993-12-31",
+     "effective": "1994-01-01",
+     "sha256": "db9abb4e2930c8d85a24520070271144ca281876ea8981940ac367d9dd631dfa"
+    },
+    {
+     "no": "15968",
+     "promulgated": "1998-12-31",
+     "effective": "1999-01-01",
+     "sha256": "f6f163bd360738541dd99db0acbc603a6c0677fb5a4064ddb8824fca630a9d24"
+    },
+    {
+     "no": "19893",
+     "promulgated": "2007-02-28",
+     "effective": "2007-02-28",
+     "sha256": "35e004901a4472356278ac9fa5fa0c26b278303a2ad80be8a1cf95fedbeac098"
+    },
+    {
+     "no": "22038",
+     "promulgated": "2010-02-18",
+     "effective": "2010-02-18",
+     "sha256": "14510e219d75a578baf7f171f121bb4e6f29978d681d3d45a93892087582a64d"
+    },
+    {
+     "no": "30400",
+     "promulgated": "2020-02-11",
+     "effective": "2020-02-11",
+     "sha256": "d659cfa15a7141b57f0bc2dddf44fc596d137240420e81a74482942cb23569b9"
+    }
+   ]
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/국세기본법/법률.md",
+   "article": "부칙(제3746호 제4조, 제4277호 제2조, 제4672호 제2조, 제4810호 제3조, 제10405호 제2조, 제11124호 제2조, 제11604호 제4조, 제12848호 제4조, 제16097호 제10조, 제22143호 제1조·제3조)",
+   "note": "적용례. 최신 파일의 부칙 절에서 확인"
+  }
+ ]
+}
