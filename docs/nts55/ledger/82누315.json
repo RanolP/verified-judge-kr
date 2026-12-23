@@ -33,67 +33,67 @@
   {
    "id": "s1",
    "text": "【원고, 상고인 겸 피상고인】 심상우 소송대리인 변호사 이금원",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인 겸 피상고인】 광주세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 광주고등법원 1982.5.25. 선고 77구13 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 각 상고인의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  1. 원고 소송대리인의 상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심이 확정한 바와 같이",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s9",
    "text": "원고가 이 사건 부과처분에 대한 심사청구 및 심판청구를 함에 있어서 그 중 본세에 관한 부분에 대하여는 불복사유를 전혀기재하지 아니하고 다만 가산세의 부과처분만이 위법하다고 기재하였고 또 이 사건 국세심판청구 기각결정을 1976.6.1 송달받은 후 60일 이내인 같은해 6.22이 사건 행정소송을 제기하였는데 이때에는 가산세부분의 취소를 구하다가 같은해 8.26 그 청구를 변경하여 이 사건 종합소득세부과처분 전부(본세포함)의 취소를 구하기에 이른 것이라면 본세에 관한 부분에 관하여는 그 전심절차를 거치지 아니하였고 또 그 제소기간 경과 후에 제소된 부적법한 것이라 할 것이니 같은 취지의 원심판결은 정당하고 거기에 소론과 같은 행정소송의 전심절차에 관한 법리오해가 있다 할 수 없으므로 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "2. 피고 소송수행자의 상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "원심판결 이유에 의하면, 원심은 소외 서광주세무서장이 피고 주장과 같이 1975.11.7자로 원고에 대한 종합소득금액 변동결정의 통지를 하였다고 인정할 수 없고 1975.12.5자로 그 통지를 한 사실과 원고가 1975.12.5 위 소득금액변동 통지를 송달받은 날로부터 15일 이내에 그 판시 종합소득세액을 신고하고 납부한 사실을 확정하고 원고의 위 신고와 세액납부는 법정기간내에 신고 납부한 것이므로 그것이 법정기간내에 신고 납부되지 아니한 것을 전제로 한 원판시 신고 및 납부불성실 가산세부과처분은 위법한 것이라고 판단하고 있는바 원심이 위와 같은 사실인정에 있어 거친 증거의 취사과정을 기록에 비추어 살펴보아도 정당하고 거기에 소론과 같이 채증법칙을 위반하여 사실을 오인한 위법이 없고 또 원심판결에 소론과 같이 구 소득세법에 관한 법리를 오해한 위법이 없으므로 논지는 모두 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "따라서 상고를 모두 기각하고, 상고비용은 각 패소자의 부담으로 하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "대법관 정태균(재판장) 윤일영 김덕주 오성환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -101,15 +101,138 @@
    "id": "82누315-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := some 19760622, tax := some .national, review := some false, tribunal := some false, relatedExhausted := some true, commonGround := some false, suitBase := some 19760601, suitFiled := some 19760622, suitAmended := some 19760826, relatedBy := some .self",
-   "old_note": "대법원은 원고가 심사청구·심판청구에서 본세 부분에 대하여는 불복사유를 전혀 기재하지 않고 가산세 부과처분만 위법하다고 하였고, 심판청구 기각결정을 1976. 6. 1. 송달받은 뒤 1976. 6. 22. 가산세 부분 취소의 소를 제기하였다가 1976. 8. 26. 청구를 변경하여 부과처분 전부(본세 포함)의 취소를 구한 것이라면, 본세 부분은 전심절차를 거"
+   "old_note": "대법원은 원고가 심사청구·심판청구에서 본세 부분에 대하여는 불복사유를 전혀 기재하지 않고 가산세 부과처분만 위법하다고 하였고, 심판청구 기각결정을 1976. 6. 1. 송달받은 뒤 1976. 6. 22. 가산세 부분 취소의 소를 제기하였다가 1976. 8. 26. 청구를 변경하여 부과처분 전부(본세 포함)의 취소를 구한 것이라면, 본세 부분은 전심절차를 거",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "본세에 관한 부분에 관하여는 그 전심절차를 거치지 아니하였고 또 그 제소기간 경과 후에 제소된 부적법한 것이라 할 것이니"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "이 사건 종합소득세부과처분 전부(본세포함)의 취소를 구하기에 이른 것",
+     "prop": "w.tax = .national"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고가 이 사건 부과처분에 대한 심사청구 및 심판청구를 함에 있어서",
+     "prop": "(w.claim .tribunal).made = true",
+     "note": "다투는 처분은 이 사건 종합소득세부과처분(본세 포함). 심판청구는 그 부과처분에 대하여 제기되었다. 불복사유로 가산세만 적었다는 사정(본세 부분은 전심을 거치지 않았다는 법원의 판단)은 옮기지 않았다."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "이 사건 국세심판청구 기각결정을 1976.6.1 송달받은 후",
+     "prop": "(w.claim .tribunal).reinvest = false",
+     "note": "기각결정이므로 재조사결정이 아니다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "이 사건 국세심판청구 기각결정을 1976.6.1 송달받은 후",
+     "prop": "(w.claim .tribunal).notice = some 19760601"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "이 사건 국세심판청구 기각결정을 1976.6.1 송달받은 후 60일 이내인 같은해 6.22이 사건 행정소송을 제기하였는데",
+     "prop": "w.suitFiled = some 19760622",
+     "note": "'같은해'는 1976년."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "같은해 8.26 그 청구를 변경하여 이 사건 종합소득세부과처분 전부(본세포함)의 취소를 구하기에 이른 것",
+     "prop": "w.suitAmended = some 19760826",
+     "note": "'같은해'는 1976년."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.holidays = none"
+    }
+   ],
+   "assessments": [],
+   "goal": "Unlawful w",
+   "doctrines_used": [
+    "amended_claim"
+   ],
+   "status": "proved",
+   "proof": "refine unlawful_of_suitLate w (suitLate_decision w .tribunal 19760601 19760826 (Or.inl hf.f1)\n  (.amended _ hf.f6) (Or.inl ⟨rfl, hf.f2⟩) hf.f3 (noticed_self w hf.f4) ?_)\nsimp only [SuitWithin, World.hol, hf.f7]\ndecide",
+   "model": "claim := fun s => match s with\n  | .tribunal => { made := true, notice := some 19760601 }\n  | _ => {}\nsuitFiled := some 19760622\nsuitAmended := some 19760826",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "amended_claim"
+   ]
   },
   {
    "id": "82누315-2",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := some 19760622, tax := some .national, review := some true, tribunal := some true, suitBase := some 19760601, suitFiled := some 19760622",
-   "old_note": "대법원은 원심 확정 사실로 원고가 가산세 부과처분에 대하여 심사청구·심판청구를 하였고 심판청구 기각결정을 1976. 6. 1. 송달받은 후 60일 이내인 1976. 6. 22. 소를 제기하였다고 적었다. 가산세 부분은 본안 판단(가산세 부과처분 위법)까지 나아가 피고 상고를 기각하였다. [추출 주의] 가산세 부분의 적법성에 관한 별도 판시는 없고 위 사실 "
+   "old_note": "대법원은 원심 확정 사실로 원고가 가산세 부과처분에 대하여 심사청구·심판청구를 하였고 심판청구 기각결정을 1976. 6. 1. 송달받은 후 60일 이내인 1976. 6. 22. 소를 제기하였다고 적었다. 가산세 부분은 본안 판단(가산세 부과처분 위법)까지 나아가 피고 상고를 기각하였다. [추출 주의] 가산세 부분의 적법성에 관한 별도 판시는 없고 위 사실 ",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "이 사건 국세심판청구 기각결정을 1976.6.1 송달받은 후 60일 이내인 같은해 6.22이 사건 행정소송을 제기하였는데"
+   },
+   "note": "가산세 부분의 소가 적법하다는 명시적 판시는 없다. 법원은 결정 송달 후 60일 이내에 소를 제기했다고 적고 가산세 부분은 본안을 판단했다(s11).",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "가산세부분의 취소를 구하다가 같은해 8.26 그 청구를 변경하여 이 사건 종합소득세부과처분 전부(본세포함)의 취소를 구하기에 이른 것",
+     "prop": "w.tax = .national",
+     "note": "다투는 처분은 이 사건 종합소득세부과처분 중 가산세 부분(국세)."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고가 이 사건 부과처분에 대한 심사청구 및 심판청구를 함에 있어서",
+     "prop": "(w.claim .review).made = true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고가 이 사건 부과처분에 대한 심사청구 및 심판청구를 함에 있어서",
+     "prop": "(w.claim .tribunal).made = true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "이 사건 국세심판청구 기각결정을 1976.6.1 송달받은 후",
+     "prop": "(w.claim .tribunal).notice = some 19760601"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "이 사건 국세심판청구 기각결정을 1976.6.1 송달받은 후 60일 이내인 같은해 6.22이 사건 행정소송을 제기하였는데",
+     "prop": "w.suitFiled = some 19760622",
+     "note": "'같은해'는 1976년."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "이 사건 행정소송을 제기하였는데 이때에는 가산세부분의 취소를 구하다가",
+     "prop": "w.suitAmended = none",
+     "note": "가산세 부분은 소 제기 때부터 소송의 대상이었다. 1976. 8. 26.의 청구 변경은 본세 부분을 더한 것이어서 가산세 부분을 대상으로 삼은 변경이 아니다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "deemed_dismissal"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "1999. 1. 1. 전 제소분이라 결정 통지일(1976. 6. 1.)을 기산일로 쓰려면 그 통지가 결정기간 안에 왔다는 사실(DeemedOff: 심판청구일과 보정기간)이 필요한데, 판결문에 심판청구일과 보정기간이 없어 구법의 기각 간주로 기산일이 앞당겨지지 않았음을 보일 수 없다. 필요적 전치, 제소일, 결정 통지일, 통지일부터 60일 안의 제소라는 점은 부분 증명했다.",
+   "partial": {
+    "goal": "Mandatory w ∧ SuitDateL w 19760622 ∧ DecisionNoticed w .tribunal 19760601 ∧ SuitWithin w 19760601 19760622",
+    "proof": "exact ⟨Or.inl hf.f1, .filed _ hf.f6 hf.f5, noticed_self w hf.f4, suitWithin_of_le60 w _ _ (by decide)⟩"
+   },
+   "model": "claim := fun s => match s with\n  | .review => { made := true }\n  | .tribunal => { made := true, notice := some 19760601 }\n  | _ => {}\nsuitFiled := some 19760622",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": []
   }
  ]
 }

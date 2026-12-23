@@ -28,82 +28,82 @@
   {
    "id": "s1",
    "text": "【원고, 상 고 인】 구창배",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 마산세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "대구고등법원 1986.10.22 선고 85구232 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "원심판결중 원고 패소부분을 파기하고, 이 부분 사건을 대구고등법원에 환송한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  직권으로 이 사건 소의 적법여부에 관하여 살펴본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "국세기본법 제81조,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s9",
    "text": "제65조 제5항,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "제56조의 각 규정을 모아보면, 국세부과처분에 대한 심판결정은 그 심판청구를 받은 날로부터 90일 이내에 하여야 하고 그 결정기간내에 결정의 통지가 없는 때에는 심판청구는 기각된 것으로 보며, 조세부과처분에 대한 행정소송은 심판청구에 대한 결정의 통지를 받은 날, 결정의 통지를 받지 못한 경우에는 심판청구가 기각된 것으로 보는 그 결정기간이 경과된 날로부터 60일 이내에 이를 제기하여야 하는 바, 위의 심판청구가 기각된 것으로 보는 경우에는 그 기간의 경과로서 당연히 기각된 것으로 보며 그 기간경과후에 심판청구인에게 결정서가 송달되었다고 하여 이에 아무런 영향을 미칠 수는 없는 것이다",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "(",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s12",
    "text": "당원 1986.5.27. 선고 85누999 판결 및",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s13",
    "text": "1984.11.27. 선고 84누245 판결등 참조), 기록에 의하면, 원고는 1985.3.8 심판청구를 하고 이로부터 90일 이내인 같은해 6.6(공휴일)의 다음날인 6.7까지 위 심판청구에 대한 결정의 통지를 받지 못하였으므로(같은해 6.10에야 위 심판청구기각 결정을 받았다) 이로부터 60일 이내인 같은해 8.6까지 행정소송을 제기하여야 함에도 불구하고 같은해 8.7에야 이 사건 소를 제기하였음이 분명하니 그렇다면 이는 특단의 사유가 없는 한 제소기간 도과후에 제기된 부적법한 소임을 면할 수 없다 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "그러므로 원심으로서는 이 사건 심판청구절차에 있어서 보정요구가 있었는지 여부 등을 가려 제소기간의 준수여부에 관한 심리판단이 있었어야 함에도 이에 관하여는 전혀 심리한 흔적도 없이 만연히 본안에 관한 판단을 하였음은 제소기간에 관한 법리를 오해하였거나 심리를 다하지 아니하여 판결에 영향을 미친 위법을 범한 것이라고 아니할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "따라서, 상고이유를 판단할 필요없이 원심판결중 원고 패소부분을 파기환송하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "대법관 윤관(재판장) 김형기 이명희",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -111,8 +111,69 @@
    "id": "86누805-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := some 19850308, tax := some .national, tribunal := some true, suitBase := some 19850610, suitFiled := some 19850807, holidays := [19850606]",
-   "old_note": "대법원은 직권으로, 원고가 1985. 3. 8. 심판청구를 하고 90일 이내인 1985. 6. 6.(공휴일)의 다음 날인 1985. 6. 7.까지 결정 통지를 받지 못하였으므로(1985. 6. 10.에야 기각결정을 받음) 그로부터 60일 이내인 1985. 8. 6.까지 소를 제기하여야 하는데 1985. 8. 7.에야 제기하였으니 특단의 사유가 없는 한 제소"
+   "old_note": "대법원은 직권으로, 원고가 1985. 3. 8. 심판청구를 하고 90일 이내인 1985. 6. 6.(공휴일)의 다음 날인 1985. 6. 7.까지 결정 통지를 받지 못하였으므로(1985. 6. 10.에야 기각결정을 받음) 그로부터 60일 이내인 1985. 8. 6.까지 소를 제기하여야 하는데 1985. 8. 7.에야 제기하였으니 특단의 사유가 없는 한 제소",
+   "court_conclusion": "undetermined",
+   "conclusion": {
+    "src": "s14",
+    "quote": "원심으로서는 이 사건 심판청구절차에 있어서 보정요구가 있었는지 여부 등을 가려 제소기간의 준수여부에 관한 심리판단이 있었어야 함에도"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "원고는 1985.3.8 심판청구를 하고",
+     "prop": "w.tax = .national",
+     "note": "법원이 이 심판청구에 국세기본법 제81조·제65조 제5항·제56조(국세부과처분의 심판결정, s8-s10)를 적용했다. 판례내용 본문에는 세목 이름이 없다(사건명은 부가가치세부과처분취소)."
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "원고는 1985.3.8 심판청구를 하고",
+     "prop": "(w.claim .tribunal).made = true"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "원고는 1985.3.8 심판청구를 하고",
+     "prop": "(w.claim .tribunal).filed = some 19850308"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "같은해 6.10에야 위 심판청구기각 결정을 받았다",
+     "prop": "(w.claim .tribunal).notice = some 19850610",
+     "note": "'같은해'는 같은 문장 앞의 1985년."
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "같은해 8.7에야 이 사건 소를 제기하였음이 분명하니",
+     "prop": "w.suitFiled = some 19850807"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "같은해 6.6(공휴일)",
+     "prop": "w.holidays = some [19850606]",
+     "note": "판결문이 공휴일이라고 적은 날은 1985. 6. 6. 하나다(양력 고정 공휴일이라 규칙이 어차피 계산한다)."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "deemed_dismissal"
+   ],
+   "status": "unproved",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "법원은 '특단의 사유가 없는 한' 제소기간을 넘긴 부적법한 소라고 하면서도, 심판청구절차에서 보정요구가 있었는지(보정기간은 결정기간에 들어가지 않는다) 등을 심리하지 않았다는 이유로 파기환송했다(s13, s14). 소가 부적법하다는 결론을 확정하지 않았다. 옛 추출값(unlawful)과 다르다. 보정기간 (w.claim .tribunal).correction에 관한 인정사실이 없어 DeemedAt도 성립시킬 수 없다. 보정요구가 없었다면(correction = some 0) 부적법하다는 조건부 명제만 부분 증명했다(법원의 계산 1985. 6. 7. 기각 간주, 8. 6. 말일, 8. 7. 제소와 같다).",
+   "partial": {
+    "goal": "(w.claim .tribunal).correction = some 0 → Unlawful w",
+    "proof": "intro hc\nhave hb : (19850607 : Date) = deemedEnd w .tribunal 19850308 0 := by\n  simp only [deemedEnd, World.hol, hf.f6]\n  decide\nhave hl : ¬ SuitWithin w 19850607 19850807 := by\n  simp only [SuitWithin, World.hol, hf.f6]\n  decide\nexact unlawful_of_suitLate w (Or.inl ⟨Or.inl hf.f1, 19850607, 19850807, .filed _ hf.f5,\n  .deemed .tribunal _ (Or.inl ⟨rfl, hf.f2⟩)\n    ⟨by decide, 19850308, 0, hf.f3, hc, hb, Or.inr ⟨19850610, hf.f4, by decide⟩⟩, hl⟩)"
+   },
+   "model": "claim := fun s => match s with\n  | .tribunal => { made := true, filed := some 19850308, notice := some 19850610 }\n  | _ => {}\nsuitFiled := some 19850807\nholidays := some [19850606]",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "deemed_dismissal"
+   ]
   }
  ]
 }

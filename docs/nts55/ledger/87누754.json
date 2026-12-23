@@ -48,92 +48,92 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 김승수 피고, 피상고인  영월세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 영월세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1987.6.26 선고 86구984 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "국세기본법 제66조 제5항,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "제65조 제2항,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "제5항의 각 규정에 의하면 이의신청을 한 날로부터 30일 내에 이에 대한 결정의 통지가 없을 때에는 이의신청은 기각된 것으로 간주하도록 되어 있으므로, 일단 위 결정기간이 경과하여 이의신청이 기각된 것으로 간주된 이상 그 후 이의신청에 대한 결정통지가 있었다고 하더라도 심사청구기간은 위 기각간주된 날로부터 기산하여야 할 것이며 만약 그 심사청구기간을 도과하여 심사청구를 하였다면 그 심사청구는 부적법하다 할 것이다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "당원 1986.12.9 선고 86누181 판결 ;",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s13",
    "text": "1983.4.26 선고 83누55 판결 등 참조) 또 이 사건에 있어 심사청구에 대한 국세청장의 기각결정은 원고의 심사청구가 앞서 본 불변기간을 도과하여 된 것이라는 점을 간과하고 한 결정에 지나지 않는 것이어서 그와 같은 결정이 있었다하여 원고가 이 사건 행정소송의 전제가 되는 전심절차를 적법하게 거친 것으로 되거나 그 하자가 치유될 수도 없다고 할 것이다",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "(",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s15",
    "text": "당원 1985.10.22 선고 85누117 판결 참조).  원심이 같은 취지에서 원고의 이 사건 심사청구는 이의신청기각 간주일로부터 법정의 심사청구기간 60일을 도과하여 제기된 것이고, 따라서 이 사건 소는 부적법한 소라 하여 이를 각하하였음은 정당하고, 거기에 소론과 같은 법리오해의 위법이 있다 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "이에 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s18",
    "text": "대법관 배석(재판장) 윤일영 최재호",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -141,8 +141,64 @@
    "id": "87누754-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "tax := some .national, objection := some true, review := some true, claimTimely := some false",
-   "old_note": "대법원은 이의신청을 한 날부터 30일 내에 결정 통지가 없으면 기각된 것으로 간주되므로 그 뒤 결정 통지가 있었더라도 심사청구기간은 기각 간주된 날부터 기산하고, 원고의 심사청구는 이의신청 기각 간주일부터 법정 심사청구기간 60일을 도과하여 제기된 것이어서 부적법하다고 하였다. 국세청장이 기간 도과를 간과하고 기각결정(본안 결정)을 하였더라도 전심절차를 적"
+   "old_note": "대법원은 이의신청을 한 날부터 30일 내에 결정 통지가 없으면 기각된 것으로 간주되므로 그 뒤 결정 통지가 있었더라도 심사청구기간은 기각 간주된 날부터 기산하고, 원고의 심사청구는 이의신청 기각 간주일부터 법정 심사청구기간 60일을 도과하여 제기된 것이어서 부적법하다고 하였다. 국세청장이 기간 도과를 간과하고 기각결정(본안 결정)을 하였더라도 전심절차를 적",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s15",
+    "quote": "이 사건 소는 부적법한 소라 하여 이를 각하하였음은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "이 사건에 있어 심사청구에 대한 국세청장의 기각결정",
+     "prop": "w.tax = .national",
+     "note": "국세기본법상 국세청장에 대한 심사청구가 있었던 처분이다. 판례내용 본문에는 세목 이름이 없다(사건명은 양도소득세등부과처분취소)."
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "원고의 이 사건 심사청구는",
+     "prop": "(w.claim .review).made = true"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "이의신청기각 간주일로부터",
+     "prop": "(w.claim .objection).made = true",
+     "note": "이의신청이 기각 간주되었다고 했으므로 이의신청을 한 것이다."
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "이 사건에 있어 심사청구에 대한 국세청장의 기각결정",
+     "prop": "∃ d, (w.claim .review).decided = some d",
+     "note": "결정일은 판결문에 없다. 결정이 있었다는 것만 옮겼다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "원고의 이 사건 심사청구는 이의신청기각 간주일로부터 법정의 심사청구기간 60일을 도과하여 제기된 것이고",
+     "prop": "∃ b f, (w.claim .review).filed = some f ∧ DeemedAt w .objection f b ∧ ¬ ClaimWithin w b f",
+     "note": "판결문에 이의신청일·심사청구일이 없어 날짜로 계산하지 못한다. 원심의 판단(이의신청이 기각 간주되었고 심사청구가 그 간주일부터 청구기간을 넘겼다)을 대법원이 정당하다고 한 것을 전제로 받았다. 기산일을 기각 간주일로 삼는 것(ClaimStartU.deemed)과 그 흠이 소의 부적법으로 이어지는 것은 규칙에서 끌어낸다."
+    }
+   ],
+   "goal": "Unlawful w",
+   "doctrines_used": [
+    "deemed_dismissal",
+    "late_claim"
+   ],
+   "status": "proved",
+   "proof": "obtain ⟨b, f, hfl, hd, hn⟩ := ha.a1\nexact unlawful_of_notExhausted w (notExhausted_of_late w .review hf.f1 hf.f2\n  ⟨b, f, hfl, .deemed .objection b (by simp [prev, hf.f3]) hd, hn⟩)",
+   "model": "claim := fun s => match s with\n  | .objection => { made := true, filed := some 19860102, correction := some 0 }\n  | .review => { made := true, filed := some 19860501, decided := some 19860601 }\n  | _ => {}",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨_, rfl⟩⟩, ⟨⟨19860201, 19860501, rfl, ⟨by decide, 19860102, 0, rfl, rfl, by decide, Or.inl rfl⟩, ?_⟩⟩⟩\nshow ¬ (onTime 20060428 true [] 19860201 (taxDays 19860201 19860501) 19860501 = true)\ndecide",
+   "note": "모델의 날짜는 가정이 모순되지 않음을 보이려고 넣은 임의의 값이고 판결문의 날짜가 아니다.",
+   "same_case_doctrine": [
+    "deemed_dismissal",
+    "late_claim"
+   ]
   }
  ]
 }

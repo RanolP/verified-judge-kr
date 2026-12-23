@@ -28,82 +28,82 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 신용남",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 부천세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1985.10.2 선고 84구1176 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "원심판결을 파기하고, 사건을 서울고등법원에 환송한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유에 대한 판단에 앞서 직권으로 이 사건 소의 적법여부에 관하여 살펴본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "국세기본법 제81조,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s9",
    "text": "제65조,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "제56조의 각 규정취지를 종합하면 국세부과처분에 대한 심판결정은 그 심판청구를 받은 날로부터 90일 이내에 하여야 하고 그 결정기간내에 결정의 통지가 없는 때에는 심판청구는 기각된 것으로 보며,조세부과처분에 대한 행정소송은 심판청구에 대한 결정의 통지를 받은 날, 결정의 통지를 받지 못한 경우에는 심판청구가 기각된 것으로 보는 그 결정기간이 경과된 날로부터 60일내에 이를 제기하여야 하는 바, 위의 심판청구가 기각된 것으로 보는 경우에는 그 기간의 경과로서 당연히 기각된 것으로 보며 그 기간경과 이후에 심판청구인에게 결정서가 송달되었다고 하여 이에 아무런 영향을 미칠 수 없는 것이다",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "(",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s12",
    "text": "당원 1984.11.27 선고 84누245 판결 참조).",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s13",
    "text": "기록에 의하면, 원고는 1984.6.28 심판청구를 하고 이로부터 90일 이내인 같은해 9.26까지 위 심판청구에 대한 결정의 통지를 받지 못하였으므로(같은해 9.28에야 심판청구기각 결정통지를 받았다) 이로부터 60일 이내인 같은해 11.25(일요일)의 다음날인 11.26까지 행정소송을 제기하여야 함에도 같은해 11.27에 이 사건 소를 제기하였음이 분명하니 이는 제소기간 도과후에 제기된 부적법한 소임을 면할 수 없다 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "따라서 원심으로서는 이 사건 국세심판소의 심판절차에 있어서 보정요구를 한 사실이 있는지의 여부등을 조사하여 제소기간의 적법여부에 관한 심리판단이 있었어야 함에도 전혀 심리한 흔적도 없이 바로 본안판단으로 나아갔음은 제소기간에 관한 법리를 오해하였거나 심리를 다하지 아니하여 판결에 영향을 미친 위법을 저지른 것이라 아니할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "따라서 상고이유를 판단할 필요없이 원심판결을 파기하고, 사건을 원심법원으로 환송하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "대법관 황선당(재판장) 윤일영 이명희 최재호",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -111,8 +111,68 @@
    "id": "85누848-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := some 19840628, tax := some .national, tribunal := some true, suitBase := some 19840928, suitFiled := some 19841127, holidays := [19841125]",
-   "old_note": "대법원은 직권으로, 원고가 1984. 6. 28. 심판청구를 하고 90일 이내인 1984. 9. 26.까지 결정 통지를 받지 못하였으므로(1984. 9. 28.에야 기각결정 통지를 받음) 그로부터 60일 이내인 1984. 11. 25.(일요일)의 다음 날인 1984. 11. 26.까지 소를 제기하여야 하는데 1984. 11. 27. 제기하였으니 제소기간 도"
+   "old_note": "대법원은 직권으로, 원고가 1984. 6. 28. 심판청구를 하고 90일 이내인 1984. 9. 26.까지 결정 통지를 받지 못하였으므로(1984. 9. 28.에야 기각결정 통지를 받음) 그로부터 60일 이내인 1984. 11. 25.(일요일)의 다음 날인 1984. 11. 26.까지 소를 제기하여야 하는데 1984. 11. 27. 제기하였으니 제소기간 도",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s13",
+    "quote": "이는 제소기간 도과후에 제기된 부적법한 소임을 면할 수 없다 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "이 사건 국세심판소의 심판절차",
+     "prop": "w.tax = .national",
+     "note": "국세심판소의 심판절차를 거친 국세 부과처분."
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "원고는 1984.6.28 심판청구를 하고",
+     "prop": "(w.claim .tribunal).made = true"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "원고는 1984.6.28 심판청구를 하고",
+     "prop": "(w.claim .tribunal).filed = some 19840628"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "같은해 9.28에야 심판청구기각 결정통지를 받았다",
+     "prop": "(w.claim .tribunal).notice = some 19840928",
+     "note": "'같은해'는 같은 문장 앞의 1984년."
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "같은해 11.27에 이 사건 소를 제기하였음이 분명하니",
+     "prop": "w.suitFiled = some 19841127"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.holidays = none",
+     "note": "판결문이 적은 1984. 11. 25.은 일요일이라 규칙이 계산한다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "deemed_dismissal"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "기각 간주일(결정기간 말일)부터 세는 DeemedAt는 보정기간(correction)을 알아야 하는데, 대법원 스스로 보정요구를 한 사실이 있는지 등을 조사하지 않았다고 하여 원심판결을 파기환송했다(s14). 보정기간이 인정되지 않았으므로 기각 간주일 1984. 9. 26.을 기산일로 확정할 수 없다. 실제 결정 통지일 1984. 9. 28.부터 세면 1984. 11. 27. 제소는 60일째 날이라 기간 안이다. 부분 증명은 '보정기간이 0일이라면'이라는 조건을 목표에 드러낸 조건부 명제이고, 그 조건은 인정사실이 아니다. 법원의 결론도 기록상의 판단이고 최종 결론은 환송 후 심리에 맡겨졌다.",
+   "partial": {
+    "goal": "(w.claim .tribunal).correction = some 0 → Unlawful w",
+    "proof": "intro hc\nhave hb : deemedEnd w .tribunal 19840628 0 = 19840926 := by\n  simp only [deemedEnd, World.hol, hf.f6]\n  decide\nrefine unlawful_of_suitLate w (Or.inl ⟨Or.inl hf.f1, 19840926, 19841127, .filed _ hf.f5,\n  .deemed .tribunal _ (Or.inl ⟨rfl, hf.f2⟩)\n    ⟨by decide, 19840628, 0, hf.f3, hc, hb.symm, Or.inr ⟨19840928, hf.f4, by decide⟩⟩, ?_⟩)\nsimp only [SuitWithin, World.hol, hf.f6]\ndecide"
+   },
+   "model": "claim := fun s => match s with\n  | .tribunal => { made := true, filed := some 19840628, notice := some 19840928 }\n  | _ => {}\nsuitFiled := some 19841127",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "deemed_dismissal"
+   ]
   }
  ]
 }

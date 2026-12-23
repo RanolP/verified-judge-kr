@@ -218,11 +218,6 @@ import VerifiedJudgeKr.Gift.CapitalDeal
 import VerifiedJudgeKr.Gift.CapitalDealLaws
 import VerifiedJudgeKr.Gift.CapitalDealCalibration
 import VerifiedJudgeKr.Gift.CapitalDealValidation
-import VerifiedJudgeKr.NTS.Appeal
-import VerifiedJudgeKr.NTS.AppealLaws
-import VerifiedJudgeKr.NTS.AppealCalibration
-import VerifiedJudgeKr.NTS.AppealValidation
-import VerifiedJudgeKr.NTS.AppealHoldout
 import VerifiedJudgeKr.Admin.TaxAction
 import VerifiedJudgeKr.Admin.TaxActionLaws
 import VerifiedJudgeKr.Admin.TaxActionCalibration
@@ -282,3 +277,5 @@ import VerifiedJudgeKr.NTS.Limitation.Rules
 import VerifiedJudgeKr.NTS.Limitation.Cases
 import VerifiedJudgeKr.PIT.Rate.Rules
 import VerifiedJudgeKr.PIT.Rate.Cases
+import VerifiedJudgeKr.NTS.Appeal.Rules
+import VerifiedJudgeKr.NTS.Appeal.Cases
