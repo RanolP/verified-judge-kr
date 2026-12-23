@@ -28,127 +28,127 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 황충엽  소송대리인 변호사 양기준",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 서울특별시 종로구청장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1989.5.9. 선고 87구668 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  1.  원고소송대리인의 상고이유 제1점에 대한 판단",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심은, 서울 종로구 서린동 115의 1 및 112 양 지상건물이 원고와 소외 곽명자의 공동소유인 사실, 원고나 원고로부터 위 건물의 일부씩을 임차한 사람들이 위 건물중, 지하실 575.515평방미터 부분에는 1983.5.17. \"쎄시봉\"이란 상호로, 1층 292.5평방미터 부분에는 1981.8.1. \"스타다스트\"라는 상호로, 2층459.776평방미터 부분에는 1981.8.1. \"스타다스트(구내)\"라는 상호로, 각기 식품위생법상의 무도유흥음식점 영업허가를 받아 무도유흥음식점 영업을 하여 오다가, 이 사건 토지를 비롯한 부근일대의 토지가 서린지구재개발 지역에 포함되게 되어 위 각 업소의 영업이 부진하게 되자, 1층 \"스타다스트\"는 1984.7.16.부터 계속하여 휴업하였고, 지하 \"쎄시봉\"과 2층 \"스타다스트(구내)\"도 그 무렵부터 휴업과 개업을 반복하여 왔으나, 강북 4대문안에서는 신규로 무도유흥음식점 영업허가를 하여 주지 않는다는 것이 당국의 방침이었으므로, 기존의 영업허가를 유지하여 재개발이 완료된 후 신축되는 건물에 영업허가를 활용할 목적으로, 무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채 약 6개월마다 휴업신고를 계속하여 온 사실 등을 인정한 다음,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "무도유흥음식점 영업이 휴업중에 있었다고 하더라도 무도유흥음식점 영업허가를 계속 유지하기 위하여 무도장등 기본시설을 존치하여 둔 채 휴업신고를 계속하여 왔다면, 그 건물의 사실상의 현황이 무도유흥음식점 영업장으로서의 실체를 구비하고 있는 것으로서,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "지방세법(1986.12.31. 법률 제3878호로 개정되기 전의 것) 제188조 제1항 제2호 (2)목,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s12",
    "text": "제3항,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s13",
    "text": "같은법시행령(1989.8.24. 대통령령 제12783호로 개정되기 전의 것) 제142조 제1항 제2호 (4)목,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s14",
    "text": "같은법시행규칙 제78조의4 제1항 제8호 소정의 고급오락장용건축물이라고 보아야 할 것이므로, 위 각 무도유흥음식점 영업장소인 건축물과 그 건물에 부속된 토지에 대하여는",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s15",
    "text": "위 지방세법 제188조 제1항 제1호 (2)목과",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s16",
    "text": "제2호 (2)목 소정의 중과세율을 적용한 재산세를 부과하여야 한다",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s17",
    "text": "고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s18",
    "text": "관계증거와 기록에 의하면, 원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고(",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "당원 1985.8.20. 선고 85누23 판결;",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s20",
    "text": "1987.5.26. 선고 87누113 판결등 참조), 원심판결에 채증법칙을 위반한 위법이나 지방세법 소정의 고급오락장용건축물의 요건에 관한 법리를 오해한 위법이 있다고 볼 수 없으므로, 논지는 이유가 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s21",
    "text": "2.  같은 상고이유 제2점에 대한 판단",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s22",
    "text": "원심은 이 사건 건축물의 공부상등재상황과 사실상의 현황이 다르므로,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s23",
    "text": "지방세법시행령(1986.12.31.대통령령 제12028호로 개정되기 전의 것) 제139조에 따라 사실상의 현황에 의하여 그 건축물의 연면적을 4361.39평방미터로, 고급오락장용 건축물의 면적을 1327.79평방미터로 보고, 같은법시행규칙 제78조의4 제2항에 따라 그 건축물에 부속된 토지 862.8 평방미터중 그 건축물의 연면적에 대한 고급오락장용 건축물 면적의 비율에 해당하는 토지를 262.67평방미터(862.8평방미터x(1327.79/4631.39), 원심은 분모를 4361.38로 기재하였으나 이는 4361.39의 오기임이 명백하다)로 계산하여, 이것만을 고급오락장용 건축물에 부속된 토지로 보아 재산세의 세액을 산출하였는 바, 관계증거와 기록에 의하면 원심의 이와 같은 판단은 정당한 것으로 수긍이 되고, 원심판결에 세액을 잘못 산출한 위법이 있다고 볼 수 없으므로, 논지도 이유가 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s24",
    "text": "3. 그러므로 원고의 상고를 기각하고, 상고비용은 패소자의 원고의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s25",
    "text": "대법관 이재성(재판장) 박우동 윤영철 김용준",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -156,15 +156,166 @@
    "id": "89누3922-1",
    "set": "holdout",
    "old_expect": "heavy",
-   "old_facts": "date := 19900125, tax := some .property, category := some .entertainment, buildingArea := some 132779, entertainmentActual := some true",
-   "old_note": "재개발로 영업이 부진해 휴업했으나 영업허가 유지를 위해 무도장 등 기본시설을 존치하고 휴업신고를 계속했다면 현황이 영업장 실체를 갖춘 고급오락장용 건축물이라고 본 원심을 지지. 고급오락장 부분 면적 1327.79㎡(지하 575.515㎡, 1층 292.5㎡, 2층 459.776㎡), 건물 연면적 4361.39㎡."
+   "old_note": "재개발로 영업이 부진해 휴업했으나 영업허가 유지를 위해 무도장 등 기본시설을 존치하고 휴업신고를 계속했다면 현황이 영업장 실체를 갖춘 고급오락장용 건축물이라고 본 원심을 지지. 고급오락장 부분 면적 1327.79㎡(지하 575.515㎡, 1층 292.5㎡, 2층 459.776㎡), 건물 연면적 4361.39㎡.",
+   "court_conclusion": "heavy",
+   "conclusion": {
+    "src": "s18",
+    "quote": "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "같은법시행령(1989.8.24. 대통령령 제12783호로 개정되기 전의 것) 제142조 제1항 제2호 (4)목",
+     "prop": "w.decreeBefore = some 12783",
+     "note": "원심 판단을 소개한 문장 안의 법령 표기다(대법원이 s18에서 수긍). s23에는 제139조에 관해 '대통령령 제12028호로 개정되기 전의 것' 표기가 따로 있으나 고급오락장 정의 조문(제142조)에 붙은 표기를 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "m3",
+     "quote": "같은법시행규칙 (1989.11.13. 내무부령 제499호로 폐지되기 전의 것) 제78조의4 제1항 제8호",
+     "prop": "w.ruleBefore = some 499",
+     "note": "본문(s14)은 '같은법시행규칙 제78조의4 제1항 제8호'라고만 적었고 폐지 전 표기는 참조조문에만 있다."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "지방세법(1986.12.31. 법률 제3878호로 개정되기 전의 것) 제188조 제1항 제2호 (2)목",
+     "prop": "w.lawBefore = some 3878"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "각기 식품위생법상의 무도유흥음식점 영업허가를 받아 무도유흥음식점 영업을 하여 오다가",
+     "prop": "w.venue = .danceBar",
+     "note": "원심 인정사실. s18 '원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고'."
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "소정의 중과세율을 적용한 재산세를 부과하여야 한다",
+     "prop": "w.tax = .property"
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "소정의 고급오락장용건축물이라고 보아야 할 것이므로",
+     "prop": "w.ground = .entertainment",
+     "note": "판결문이 처분 내용을 따로 적지 않았다. 중과의 근거로 다투어진 재산 종류가 고급오락장이라는 것만 옮겼다(고급오락장에 해당한다는 판단을 사실로 받은 것이 아니다)."
+    },
+    {
+     "name": "f7",
+     "src": "s14",
+     "quote": "위 각 무도유흥음식점 영업장소인 건축물과 그 건물에 부속된 토지에 대하여는",
+     "prop": "w.object = .building",
+     "note": "이 쟁점은 그 가운데 건축물 부분이다. 부속토지는 쟁점 2에서 다룬다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "그 건물의 사실상의 현황이 무도유흥음식점 영업장으로서의 실체를 구비하고 있는 것으로서",
+     "prop": "w.inSubstance",
+     "note": "원심의 판단이고 대법원이 s18에서 '원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고'라고 받아들였다."
+    }
+   ],
+   "goal": "Heavy w",
+   "doctrines_used": [
+    "venue_substance"
+   ],
+   "status": "proved",
+   "proof": "refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr ha.a1) (Or.inl ?_) (Or.inr (Or.inl ?_))\n· simp [DecreeV, inForce, hf.f1]\n· simp [RuleV, inForce, hf.f2]\n· simp [hf.f7]\n· simp [hf.f7]",
+   "model": "decreeBefore := some 12783\nruleBefore := some 499\nlawBefore := some 3878\nvenue := .danceBar\ntax := .property\ninSubstance := True",
+   "same_case_doctrine": [
+    "venue_substance"
+   ]
   },
   {
    "id": "89누3922-2",
    "set": "holdout",
    "old_expect": "heavy",
-   "old_facts": "date := 19900125, tax := some .property, category := some .entertainment, buildingArea := some 132779, landArea := some 26267, attachedLand := some true",
-   "old_note": "사실상 현황에 따라 연면적 4361.39㎡, 고급오락장 면적 1327.79㎡로 보고 부속토지 862.8㎡ 중 면적비율 상당 262.67㎡만 고급오락장 부속토지로 보아 세액을 산출한 원심을 지지."
+   "old_note": "사실상 현황에 따라 연면적 4361.39㎡, 고급오락장 면적 1327.79㎡로 보고 부속토지 862.8㎡ 중 면적비율 상당 262.67㎡만 고급오락장 부속토지로 보아 세액을 산출한 원심을 지지.",
+   "court_conclusion": "heavy",
+   "conclusion": {
+    "src": "s23",
+    "quote": "원심의 이와 같은 판단은 정당한 것으로 수긍이 되고, 원심판결에 세액을 잘못 산출한 위법이 있다고 볼 수 없으므로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "같은법시행령(1989.8.24. 대통령령 제12783호로 개정되기 전의 것) 제142조 제1항 제2호 (4)목",
+     "prop": "w.decreeBefore = some 12783",
+     "note": "원심 판단을 소개한 문장 안의 법령 표기다(대법원이 s18에서 수긍). s23에는 제139조에 관해 '대통령령 제12028호로 개정되기 전의 것' 표기가 따로 있으나 고급오락장 정의 조문(제142조)에 붙은 표기를 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "m3",
+     "quote": "같은법시행규칙 (1989.11.13. 내무부령 제499호로 폐지되기 전의 것) 제78조의4 제1항 제8호",
+     "prop": "w.ruleBefore = some 499",
+     "note": "본문(s14)은 '같은법시행규칙 제78조의4 제1항 제8호'라고만 적었고 폐지 전 표기는 참조조문에만 있다."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "지방세법(1986.12.31. 법률 제3878호로 개정되기 전의 것) 제188조 제1항 제2호 (2)목",
+     "prop": "w.lawBefore = some 3878"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "각기 식품위생법상의 무도유흥음식점 영업허가를 받아 무도유흥음식점 영업을 하여 오다가",
+     "prop": "w.venue = .danceBar",
+     "note": "원심 인정사실. s18 '원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고'."
+    },
+    {
+     "name": "f5",
+     "src": "s23",
+     "quote": "재산세의 세액을 산출하였는 바",
+     "prop": "w.tax = .property"
+    },
+    {
+     "name": "f6",
+     "src": "s23",
+     "quote": "고급오락장용 건축물의 면적을 1327.79평방미터로 보고",
+     "prop": "w.ground = .entertainment",
+     "note": "중과의 근거로 삼은 재산 종류가 고급오락장이라는 것만 옮겼다."
+    },
+    {
+     "name": "f7",
+     "src": "s23",
+     "quote": "그 건축물에 부속된 토지 862.8 평방미터중",
+     "prop": "w.object = .land",
+     "note": "이 쟁점의 과세 물건은 토지다. 그 토지가 고급오락장의 부속토지인지는 a2(판단)로 받는다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "그 건물의 사실상의 현황이 무도유흥음식점 영업장으로서의 실체를 구비하고 있는 것으로서",
+     "prop": "w.inSubstance",
+     "note": "원심의 판단이고 대법원이 s18에서 '원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고'라고 받아들였다."
+    },
+    {
+     "name": "a2",
+     "src": "s23",
+     "quote": "이것만을 고급오락장용 건축물에 부속된 토지로 보아 재산세의 세액을 산출하였는 바, 관계증거와 기록에 의하면 원심의 이와 같은 판단은 정당한 것으로 수긍이 되고",
+     "prop": "w.attachedLand",
+     "note": "연면적 비율로 안분한 262.67㎡ 부분에 관한 판단이다. 안분 계산(862.8㎡ × 1327.79/4361.39)은 World에 옮길 어휘가 없다."
+    }
+   ],
+   "goal": "Heavy w",
+   "doctrines_used": [
+    "venue_substance"
+   ],
+   "status": "proved",
+   "proof": "refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr ha.a1) (Or.inr ha.a2) (Or.inr (Or.inr (Or.inl ?_)))\n· simp [DecreeV, inForce, hf.f1]\n· simp [RuleV, inForce, hf.f2]\n· simp [LawV, inForce, hf.f3]",
+   "model": "decreeBefore := some 12783\nruleBefore := some 499\nlawBefore := some 3878\nvenue := .danceBar\ntax := .property\nobject := .land\ninSubstance := True\nattachedLand := True",
+   "same_case_doctrine": [
+    "venue_substance"
+   ]
   }
  ]
 }

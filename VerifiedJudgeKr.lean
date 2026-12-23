@@ -89,11 +89,6 @@ import VerifiedJudgeKr.LocalTax.PropertyTaxpayerLaws
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerCalibration
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerValidation
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerHoldout
-import VerifiedJudgeKr.LocalTax.Luxury
-import VerifiedJudgeKr.LocalTax.LuxuryLaws
-import VerifiedJudgeKr.LocalTax.LuxuryCalibration
-import VerifiedJudgeKr.LocalTax.LuxuryValidation
-import VerifiedJudgeKr.LocalTax.LuxuryHoldout
 import VerifiedJudgeKr.Gift.Valuation
 import VerifiedJudgeKr.Gift.ValuationLaws
 import VerifiedJudgeKr.Gift.ValuationCalibration
@@ -255,3 +250,5 @@ import VerifiedJudgeKr.Civil.TortLimitation.Rules
 import VerifiedJudgeKr.Civil.TortLimitation.Cases
 import VerifiedJudgeKr.PIT.Farm.Rules
 import VerifiedJudgeKr.PIT.Farm.Cases
+import VerifiedJudgeKr.LocalTax.Luxury.Rules
+import VerifiedJudgeKr.LocalTax.Luxury.Cases
