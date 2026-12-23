@@ -1,0 +1,133 @@
+{
+ "case": "2002두2581",
+ "area": "cit52",
+ "module": "C2002Du2581",
+ "source": "세무/대법원/대법원_2002-08-27_2002두2581.md",
+ "source_sha256": "01c1058d9e6a68670ef88a19c3841bf953c54f0ed354fefeb9858ff05348acfc",
+ "court": "대법원",
+ "date": "2002-08-27",
+ "title": "법인세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제20조(현행 제52조 참조), 구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제46조 제2항 제4호(현행 제88조 제1항 제1호 참조)",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 주식회사 신세계(변경 전 상호 : 주식회사 신세계백화점) (소송대리인 변호사 배만운)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 중부세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고법 2002. 1. 24. 선고 2001누11092 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결 이유에 의하면, 원심은 판시와 같은 사실을 인정한 다음, 원고의 자회사인 해운대개발 주식회사(이하 '해운대개발'이라 함)가 한일합섬 주식회사로부터 이 사건 주식을 매수함에 있어 자신의 명의로 기업어음을 발행하고 할인받아 스스로 취득자금을 조달하고, 그 어음할인채무에서 발생하는 이자까지 부담한 이상 이 사건 주식의 소유권은 해운대개발에게 귀속되는 것으로 보아야 하고, 원고가 해운대개발로부터 이 사건 주식을 매수할 때도 별도의 가격산정 과정 및 대금정산을 거친 매매거래로서의 실질을 갖추고 있어 이를 단순한 명의신탁의 해지로 볼 수는 없으며, 원고가 이 사건 주식을 매수할 당시 시세가 해운대개발이 취득할 때보다 주당 10,000원 가량 하락한 상태였음에도 해운대개발의 매수가격으로 이 사건 주식을 다시 매수한 것은, 특수관계자인 해운대개발이 위 주식인수자금 차입과 관련한 이자부담을 이길 수 없을 정도가 되어 해운대개발이 보유한 주식을 다시 매수해 주기로 하면서 해운대개발의 주식처분손실을 보전해 주기 위한 것이었으므로, 이는 구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제46조 제2항 제4호에서 정한 '출자자 등으로부터 자산을 시가를 초과하여 매입한 경우'에 해당하는 행위로서 부당행위계산 부인의 대상이 된다고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "관련 법규정과 기록에 비추어 살펴보면, 위와 같은 원심의 인정과 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 채증법칙 위배로 인한 사실오인이나 심리미진, 법인세법상 부당행위계산 부인의 요건에 관한 법리오해 및 실질과세원칙에 대한 법리오해 등의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 배기원(재판장) 서성 이용우(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2002두2581-1",
+   "set": "calibration",
+   "old_expect": "deny",
+   "old_note": "모회사가 자회사로부터 시세보다 높게 주식 매수. 구법 사건.",
+   "court_conclusion": "deny",
+   "conclusion": {
+    "src": "s8",
+    "quote": "'출자자 등으로부터 자산을 시가를 초과하여 매입한 경우'에 해당하는 행위로서 부당행위계산 부인의 대상이 된다고 판단하였다"
+   },
+   "note": "결론 구절은 원심 판단(s8)이고 대법원이 s9에서 '위와 같은 원심의 인정과 판단은 정당하고'라며 받아들였다.",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제20조",
+     "prop": "w.lawBefore = some 5581"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제46조 제2항 제4호",
+     "prop": "w.decreeBefore = some 15970"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "해운대개발의 매수가격으로 이 사건 주식을 다시 매수한 것",
+     "prop": "w.form = .purchase"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "특수관계자인 해운대개발",
+     "prop": "Related w"
+    },
+    {
+     "name": "a2",
+     "src": "s8",
+     "quote": "'출자자 등으로부터 자산을 시가를 초과하여 매입한 경우'에 해당하는 행위",
+     "prop": "Above w"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "경제적 합리성이 없다(¬ w.rational)는 판단을 말하는 구절이 판결문에 없다. 법원은 주식처분손실 보전 목적이라는 사실과 고가매입 해당만 적고 곧바로 부인 대상이라고 했다. 특수관계도 '자회사', '특수관계자'라는 말뿐이고 출자비율이 없어 판단을 전제로 받았다.",
+   "partial": {
+    "goal": "Related w ∧ TypeMet w",
+    "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a2"
+   },
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .purchase\nprice := 2\ntiesFromTaxpayer := [.officerOrEmployee]\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inl (by simp [decreeLacks, model]))⟩⟩⟩",
+   "same_case_doctrine": []
+  }
+ ]
+}

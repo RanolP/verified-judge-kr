@@ -1,0 +1,154 @@
+{
+ "case": "92누1971",
+ "area": "cit52",
+ "module": "C92Nu1971",
+ "source": "세무/대법원/대법원_1992-10-27_92누1971.md",
+ "source_sha256": "edfc9710db1acbefb4bd2e64ecf2c149367d93f9b7a453a8dcf0066422e2b742",
+ "court": "대법원",
+ "date": "1992-10-27",
+ "title": "법인세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "법인세법시행령 제46조 제2항 제4호, 같은법시행규칙 제16조의2",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 대륙화학공업주식회사",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 동대전세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1991.12.18. 선고 91구7332 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】원고의 상고이유에 대하여 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심은, 법인세법시행령 제46조 제2항 제4호 소정의 자산의 시가라 함은 통상의 거래에 의하여 정상적으로 형성되는 자산의 가액을 의미하는 것이므로 저가양도인가의 여부는 정상적인 거래가액을 기준으로 결정할 것이고(대법원 1983.11.8. 선고 83누392 판결 등 참조), 한편 증권거래소에 상장되지 아니하고 거래의 선례가 없는 주식에 대한 거래가 이루어진 경우라도 그 거래가 일반적이고 정상적인 방법에 의하여 이루어진 것이어서 당시의 객관적인 교환가치를 적정하게 반영하고 있다고 볼 수 있는 사정이 있으면 그 거래가격을 당시의 시가로 볼 수 있고, 주식의 매매가액을 그대로 당시의 시가로 볼 수 있는 한 그 주식은 시가가 불분명한 경우에 해당한다고 할 수 없어 법인세법시행규칙 제16조의2의 규정이 적용될 여지가 없다고 할 것인바(대법원 1987.5.26. 선고 86누408 판결 등 참조), 이 사건의 경우 원고와 원고 법인의 주주인 소외 1과 사이에 1988.6.14. 양도된 대전투자금융주식회사 발행주식의 그 당시의 시가가, 소외 충남방적주식회사가 6.28. 특수관계 없는 소외 2로부터 일반적이고 정상적인 방법에 의하여 매수한 가격인 1주당 금 15,000원 정도는 되는 것으로 보이므로, 1주당 금 4,985원씩에 거래된 이 사건 주식의 양도는 법인이 출자자 등에게 자산을 시가에 미달하게 양도함으로써 조세의 부담을 부당히 감소시킨 것으로 인정되는 경우에 해당하는 것이라고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "관계증거 및 기록과 관계법령의 규정내용에 비추어 보면 원심의 위와 같은 인정판단은 정당한 것으로 수긍이 되고, 원심판결에 소론과 같이 심리를 제대로 하지 아니한 채 법인세법시행규칙 제16조의2 등에 관한 법리를 오해한 위법이 있다고 볼 수 없으므로, 논지는 이유가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 원고의 상고를 기각하고 상고비용은 패소자인 원고의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 윤관(재판장) 최재호 김주한 김용준",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "92누1971-1",
+   "set": "holdout",
+   "old_expect": "deny",
+   "old_note": "비상장주식을 주주에게 주당 4,985원에 양도. 2주 뒤 제3자 거래가(약 15,000원)가 시가.",
+   "court_conclusion": "deny",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심의 위와 같은 인정판단은 정당한 것으로 수긍이 되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "원고와 원고 법인의 주주인 소외 1과 사이에 1988.6.14. 양도된 대전투자금융주식회사 발행주식",
+     "prop": "w.form = .transfer"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "1988.6.14. 양도된",
+     "prop": "w.actDate = 19880614"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "소외 충남방적주식회사가 6.28. 특수관계 없는 소외 2로부터 일반적이고 정상적인 방법에 의하여 매수한 가격인 1주당 금 15,000원 정도",
+     "prop": "({ amount := 15000 } : Comparable) ∈ w.comparables",
+     "note": "비교 거래의 상대방이 특수관계 없는 자라는 것(unrelated := true, 기본값)도 이 구절이 말한다. 가격은 판결문이 '1주당 금 15,000원 정도'라고 적은 것을 15000으로 옮겼다."
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "1주당 금 4,985원씩에 거래된 이 사건 주식의 양도",
+     "prop": "w.price = 4985"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "원고 법인의 주주인 소외 1",
+     "prop": "∃ h, Tie.shareholder h ∈ w.tiesFromTaxpayer",
+     "note": "지분율·상장 여부는 판결문에 없어 Holding을 정하지 않았다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "일반적이고 정상적인 방법에 의하여 매수한 가격",
+     "prop": "w.comparableFit { amount := 15000 }"
+    }
+   ],
+   "doctrines_used": [
+    "comparable_fit"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "저가양도(유형 해당)는 인정사실에서 끌어냈다. 그러나 (1) 경제적 합리성이 없다는 판단을 결론('조세의 부담을 부당히 감소시킨 것으로 인정되는 경우에 해당')과 따로 말하는 구절이 없고, (2) 주주 소외 1의 지분율과 원고가 상장법인인지를 말하는 구절이 없어 소액주주가 아니라는 것(NotSmall)을 끌어낼 수 없다. '출자자 등에게'는 결론 문장의 일부라 전제로 받지 않았다.",
+   "partial": {
+    "goal": "TypeMet w",
+    "proof": "simp only [TypeMet, hf.f3]\nrefine ⟨15000, .comparable { amount := 15000 } ⟨hf.f5, rfl, ha.a1⟩, by simp [hf.f6], ?_⟩\nsimp [GapOk, ThresholdOff, hf.f4]"
+   },
+   "model": "form := .transfer\nactDate := 19880614\nprice := 4985\ncomparables := [{ amount := 15000 }]\ncomparableFit := fun _ => True\ntiesFromTaxpayer := [.shareholder {}]",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base], rfl, ⟨{}, by simp [model, World.base]⟩⟩, ⟨by simp [model, World.base]⟩⟩",
+   "same_case_doctrine": []
+  }
+ ]
+}

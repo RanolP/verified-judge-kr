@@ -1,0 +1,55 @@
+"""영역의 대장을 집계한다.
+
+사용: python3 scripts/ledger/summary.py <영역> [--write]
+  --write: docs/<영역>/ledger_summary.json, <lean_dir>/Cases.lean(모든 판례 파일 import)을 쓴다.
+
+집계 항목(세트별: 보정용 / 검증용 / hold-out):
+  proved          증명됨(holding theorem이 있고 빌드가 통과)
+  proved_pure     그중 판단 전제 없이 인정사실과 규칙만으로 증명
+  with_assess     그중 법원의 판단을 전제로 받은 쟁점 수
+  assessments     받은 판단 전제의 개수(증명된 쟁점 기준)
+  same_case       그중 같은 판결이 세운 법리로 증명한 쟁점 수
+  unproved        미증명(종류별)
+"""
+import sys
+from collections import Counter
+from common import *
+
+
+def main():
+    area = sys.argv[1]
+    rules = load_json(ROOT / 'docs' / area / 'rules.json')
+    stats, mods, pending = {}, [], []
+    for lp in sorted((ROOT / 'docs' / area / 'ledger').glob('*.json')):
+        led = load_json(lp)
+        if any(s.get('class') is None for s in led['sentences']):
+            pending.append(led['case'])
+            continue
+        mods.append(led['module'])
+        for it in led['issues']:
+            s = stats.setdefault(it['set'], Counter())
+            s['issues'] += 1
+            s['sentences_used'] += len(it.get('findings', [])) + len(it.get('assessments', []))
+            if it['status'] == 'proved':
+                s['proved'] += 1
+                n = len(it.get('assessments', []))
+                s['assessments'] += n
+                s['with_assess' if n else 'proved_pure'] += 1
+                if it.get('same_case_doctrine'):  # proved only
+                    s['same_case'] += 1
+            else:
+                s['unproved'] += 1
+                s['unproved:' + it['unproved_kind']] += 1
+                if it.get('partial'):
+                    s['partial'] += 1
+    out = {'area': area, 'pending_cases': pending, 'sets': {k: dict(v) for k, v in stats.items()}}
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    if '--write' in sys.argv:
+        dump_json(ROOT / 'docs' / area / 'ledger_summary.json', out)
+        mod = rules['rules_module'].rsplit('.', 1)[0]
+        (ROOT / rules['lean_dir'] / 'Cases.lean').write_text(
+            ''.join(f'import {mod}.Cases.{m}\n' for m in sorted(mods)), encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()

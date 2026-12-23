@@ -4,6 +4,10 @@
 
 ## 지금 상태
 
+- 2026-12-23 세션(브랜치 `claude/sweet-heisenberg-fr52pz`): 판례 theorem을 "판결문 문장 → 명제 → theorem" 구조로 바꾸기 시작했다. 사용자 결정: (1) 모든 문장을 대장에 남기고 쟁점에 쓰이는 문장만 Lean 명제로, (2) 판례 법리는 법령 규칙과 따로 표시하고 같은 판결의 법리로 증명한 경우를 따로 셈, (3) 조문 원문 대신 참조만, (4) 영역 이전이 끝나면 이전 판례 파일·TSV 삭제, (5) 다중 에이전트, (6) cit52 뒤 멈춰 확인.
+  - cit52만 끝났다. 결과와 한계는 `docs/cit52/README.md`, 옮기는 규칙은 `docs/ledger_guide.md`, 도구는 `scripts/ledger/`.
+  - 새 영역 순서: `Rules.lean`(어휘·규칙)과 `docs/<영역>/rules.json` 작성 → `issues.json` → `prepare.py` → 에이전트가 옮기고 다른 에이전트가 검토 → `summary.py --write` → 이전 파일 삭제.
+  - 나머지 61개 영역은 이전 구조 그대로다. 사용자 확인 뒤 진행한다.
 - 2026-12-21 2차 확대(batch2) 세션(브랜치 `claude/hopeful-euler-7dzqc8`, PR #7): 세법 23개 영역을 차단벽을 둔 절차로 추가했다. 절차는 `docs/batch2/protocol.md`, 영역 목록은 `docs/batch2/clusters.json`.
   - 결과(calibrated, 판결문 대조 반영 후): 보정용 427/438, 검증용 194/273(한 번도 열지 않은 판결만 95/135), hold-out 272/367. 대조 전 수치는 각 영역 `scores.json`의 `raw_*`.
   - 전체 합계: 보정용 1765/1890, 검증용 910/1138, hold-out 1328/1662.
