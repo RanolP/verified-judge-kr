@@ -29,7 +29,7 @@
 
 증명됨 907건 중 251건은 결론의 요건 하나만 증명한 것이다. 미증명은 1,190건이다.
 
-나머지 38개 영역은 이전 구조로 남아 있다. 위 그림과 [전체 검증 결과](docs/results.md)의 표는 이전 구조의 수치다. 자세한 내용: [영역별 수치](docs/ledger_progress.md), [cit52](docs/cit52/README.md), [옮기는 규칙](docs/ledger_guide.md).
+나머지 38개 영역은 이전 구조로 남아 있다. 위 그림은 새 구조로 옮긴 23개 영역의 수치다. [전체 검증 결과](docs/results.md)의 표는 이전 구조의 수치다. 자세한 내용: [영역별 수치](docs/ledger_progress.md), [cit52](docs/cit52/README.md), [옮기는 규칙](docs/ledger_guide.md).
 
 ## 빌드
 

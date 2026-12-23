@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""실제 Lean 4 theorem과 legalize-kr/precedent-kr 원본에서 지표를 산출해 docs/metrics.svg를 생성한다.
+"""새 구조(판결문 문장 → 명제 → theorem)의 판결문 대장에서 지표를 산출해 docs/metrics.svg를 생성한다.
+
+이전을 마친 영역(docs/<영역>/ledger_summary.json이 있고 남은 판결이 없는 영역)만 센다.
 
 사용:
-  # 기본: docs/metrics_sources.json에 기록된 실측 분모 + 로컬 Lean theorem으로 생성
+  # 기본: docs/metrics_sources.json에 기록된 판례 수 + 로컬 대장으로 생성
   python3 scripts/render_metrics_svg.py
 
-  # GitHub(legalize-kr/legalize-kr, legalize-kr/precedent-kr) 최신 HEAD에서 분모까지 재실측 후 생성
+  # GitHub(legalize-kr/precedent-kr) 최신 HEAD에서 판례 수까지 다시 세고 생성
   python3 scripts/render_metrics_svg.py --fetch
 
-  # 로컬 클론 경로에서 분모 재실측 후 생성
-  python3 scripts/render_metrics_svg.py --legalize-kr ../legalize-kr --precedent-kr ../precedent-kr
+  # 로컬 클론에서 판례 수를 다시 세고 생성
+  python3 scripts/render_metrics_svg.py --precedent-kr ../precedent-kr
 """
 from __future__ import annotations
 
@@ -20,21 +22,18 @@ import html
 import json
 import math
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SCRIPTS = ROOT / "scripts"
-VJK = ROOT / "VerifiedJudgeKr"
+DOCS = ROOT / "docs"
 SOURCES_JSON = ROOT / "docs" / "metrics_sources.json"
 OUT = ROOT / "docs" / "metrics.svg"
 
-LEGALIZE_KR_REPO = "https://github.com/legalize-kr/legalize-kr.git"
 PRECEDENT_KR_REPO = "https://github.com/legalize-kr/precedent-kr.git"
 
-# VerifiedJudgeKr/<최상위 폴더> → 표시 분야 매핑 (새 도메인 파일은 자동 탐색)
+# VerifiedJudgeKr/<최상위 폴더> → 표시 분야 매핑 
 DIR_TO_GROUP = {
     "NTS": "국세기본·조세소송",
     "Admin": "국세기본·조세소송",
@@ -50,48 +49,10 @@ DIR_TO_GROUP = {
     "Copyright": "비세법",
 }
 
-# 기존 영역과 사건이 겹치거나 사후 검증에 해당하는 파일만 집계에서 제외
-EXCLUDED_LEAN_FILES = {
-    "VerifiedJudgeKr/CIT52/FullValidation.lean",
-    "VerifiedJudgeKr/CIT52/FullHoldout.lean",
-    "VerifiedJudgeKr/PIT/OneHouse/Validation.lean",
-    "VerifiedJudgeKr/PIT/OneHouse/PostHoldout.lean",
-}
-
-THM_RE = re.compile(
-    r"^theorem\s+«([^»]+)»\s*:\s*calibrated\s+«([^»]+)»\s*(=|≠)\s*.*:=\s*by\s+decide",
-    re.M,
-)
-ARTICLE_HEADING_RE = re.compile(r"^#+ (제\d+조(?:의\d+)?)", re.M)
-
-
-def case_of(issue_id: str) -> str:
-    if "-" in issue_id:
-        base, tail = issue_id.rsplit("-", 1)
-        if re.match(r"^\d+[a-z]?$", tail):
-            return base
-    return issue_id
-
-
 def git_head_short(repo: pathlib.Path) -> str:
     return subprocess.check_output(
         ["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], text=True
     ).strip()
-
-
-def count_legalize_kr(repo: pathlib.Path) -> dict:
-    kr = repo / "kr"
-    if not kr.is_dir():
-        sys.exit(f"legalize-kr 경로에 kr/ 디렉터리가 없음: {repo}")
-    files = list(kr.rglob("*.md"))
-    total_articles = sum(
-        len(set(ARTICLE_HEADING_RE.findall(p.read_text(encoding="utf-8")))) for p in files
-    )
-    return {
-        "commit": git_head_short(repo),
-        "files": len(files),
-        "articles": total_articles,
-    }
 
 
 def count_precedent_kr(repo: pathlib.Path) -> dict:
@@ -109,90 +70,56 @@ def count_precedent_kr(repo: pathlib.Path) -> dict:
 def resolve_sources(args: argparse.Namespace) -> dict:
     if args.fetch:
         with tempfile.TemporaryDirectory(prefix="vjk_metrics_") as td:
-            lk_dir = pathlib.Path(td) / "lk"
             pk_dir = pathlib.Path(td) / "pk"
             subprocess.check_call(
-                ["git", "clone", "--depth", "1", "--quiet", LEGALIZE_KR_REPO, str(lk_dir)]
+                ["git", "clone", "--depth", "1", "--filter=blob:none", "--no-checkout", "--quiet",
+                 PRECEDENT_KR_REPO, str(pk_dir)]
             )
-            subprocess.check_call(
-                [
-                    "git",
-                    "clone",
-                    "--depth",
-                    "1",
-                    "--filter=blob:none",
-                    "--no-checkout",
-                    "--quiet",
-                    PRECEDENT_KR_REPO,
-                    str(pk_dir),
-                ]
-            )
-            sources = {
-                "measured_at": datetime.date.today().isoformat(),
-                "legalize_kr": count_legalize_kr(lk_dir),
-                "precedent_kr": count_precedent_kr(pk_dir),
-            }
-        SOURCES_JSON.write_text(
-            json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-        return sources
+            precedent = count_precedent_kr(pk_dir)
+    elif args.precedent_kr:
+        precedent = count_precedent_kr(pathlib.Path(args.precedent_kr))
+    else:
+        if not SOURCES_JSON.exists():
+            sys.exit(f"{SOURCES_JSON.relative_to(ROOT)}가 없음. 먼저 --fetch 또는 --precedent-kr로 실행하세요.")
+        return json.loads(SOURCES_JSON.read_text(encoding="utf-8"))
 
-    if args.legalize_kr or args.precedent_kr:
-        sources = (
-            json.loads(SOURCES_JSON.read_text(encoding="utf-8"))
-            if SOURCES_JSON.exists()
-            else {"measured_at": datetime.date.today().isoformat()}
-        )
-        sources["measured_at"] = datetime.date.today().isoformat()
-        if args.legalize_kr:
-            sources["legalize_kr"] = count_legalize_kr(pathlib.Path(args.legalize_kr))
-        if args.precedent_kr:
-            sources["precedent_kr"] = count_precedent_kr(pathlib.Path(args.precedent_kr))
-        if "legalize_kr" not in sources or "precedent_kr" not in sources:
-            sys.exit("--legalize-kr와 --precedent-kr 둘 다 지정하거나 docs/metrics_sources.json이 있어야 함")
-        SOURCES_JSON.write_text(
-            json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-        return sources
+    sources = {"measured_at": datetime.date.today().isoformat(), "precedent_kr": precedent}
+    SOURCES_JSON.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return sources
 
-    if not SOURCES_JSON.exists():
-        sys.exit(
-            f"{SOURCES_JSON.relative_to(ROOT)}가 없음. 먼저 --fetch 또는 --legalize-kr/--precedent-kr로 실행하세요."
-        )
-    return json.loads(SOURCES_JSON.read_text(encoding="utf-8"))
+
+def load_json(path: pathlib.Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def collect_metrics(sources: dict) -> dict:
-    sys.path.insert(0, str(SCRIPTS))
-    import coverage
-
-    cov_all = len(coverage.verified())
-
+    manifest = load_json(DOCS / "ledger_areas.json")
     cat_stats: dict[str, list[int]] = collections.defaultdict(lambda: [0, 0])
-    indep_cases: dict[str, list[bool]] = collections.defaultdict(list)
-    lean_files_scanned = 0
+    cases: dict[str, list[bool]] = collections.defaultdict(list)
+    areas = 0
+    pure = 0
 
-    for p in sorted(VJK.rglob("*.lean")):
-        rel = p.relative_to(ROOT).as_posix()
-        if rel in EXCLUDED_LEAN_FILES:
+    for area in ["cit52"] + manifest["order"]:
+        summary_path = DOCS / area / "ledger_summary.json"
+        if not summary_path.exists():
             continue
-        stem = p.stem
-        if not (stem.endswith("Validation") or stem.endswith("Holdout") or stem.endswith("Transfer")):
+        summary = load_json(summary_path)
+        if summary["pending_cases"]:
             continue
-        top_dir = p.relative_to(VJK).parts[0]
+        areas += 1
+        # cit52는 manifest의 areas에 없다.
+        top_dir = "CIT52" if area == "cit52" else manifest["areas"][area]["lean_dir"].split("/")[1]
         if top_dir not in DIR_TO_GROUP:
-            sys.exit(f"DIR_TO_GROUP에 없는 모듈 디렉터리: {top_dir} ({rel})")
+            sys.exit(f"DIR_TO_GROUP에 없는 모듈 디렉터리: {top_dir} ({area})")
         grp = DIR_TO_GROUP[top_dir]
-        hits = THM_RE.findall(p.read_text(encoding="utf-8"))
-        if not hits:
-            continue
-        lean_files_scanned += 1
-        for _thm_name, issue_id, op in hits:
-            ok = op == "="
-            cat_stats[grp][1] += 1
-            if ok:
-                cat_stats[grp][0] += 1
-            indep_cases[case_of(issue_id)].append(ok)
+        for counts in summary["sets"].values():
+            cat_stats[grp][0] += counts.get("proved", 0)
+            cat_stats[grp][1] += counts.get("issues", 0)
+            pure += counts.get("proved_pure", 0)
+        for ledger_path in sorted((DOCS / area / "ledger").glob("*.json")):
+            ledger = load_json(ledger_path)
+            for issue in ledger["issues"]:
+                cases[ledger["case"]].append(issue.get("status") == "proved")
 
     cats = [
         {"name": name, "ok": ok, "n": n, "pct": 100.0 * ok / n}
@@ -202,17 +129,17 @@ def collect_metrics(sources: dict) -> dict:
 
     tot_ok = sum(r["ok"] for r in cats)
     tot_n = sum(r["n"] for r in cats)
-    cases_ok = sum(1 for vs in indep_cases.values() if all(vs))
 
     return {
-        "lean_files": lean_files_scanned,
-        "total_articles": sources["legalize_kr"]["articles"],
+        "areas": areas,
         "total_cases": sources["precedent_kr"]["cases"],
-        "cases_ok": cases_ok,
-        "cov_all": cov_all,
-        "indep_ok": tot_ok,
-        "indep_n": tot_n,
-        "indep_pct": 100.0 * tot_ok / tot_n,
+        "cases_used": len(cases),
+        "cases_ok": sum(1 for vs in cases.values() if vs and all(vs)),
+        "ok": tot_ok,
+        "n": tot_n,
+        "pct": 100.0 * tot_ok / tot_n,
+        "pure": pure,
+        "pure_pct": 100.0 * pure / tot_n,
         "cats": cats,
     }
 
@@ -233,10 +160,7 @@ def render_svg(m: dict) -> str:
     W = 620
     esc = html.escape
 
-    total_articles = m["total_articles"]
     total_cases = m["total_cases"]
-    prec_pct = 100.0 * m["cases_ok"] / total_cases
-    art_pct = 100.0 * m["cov_all"] / total_articles
 
     grid_y0 = 132
     col_w, row_h, col_gap, row_gap = 287, 58, 10, 8
@@ -249,7 +173,7 @@ def render_svg(m: dict) -> str:
     )
     parts.append('<title id="title">verified-judge-kr 진행 현황</title>')
     parts.append(
-        f'<desc id="desc">조문 {total_articles:,}개 중 {m["cov_all"]}개 구현({art_pct:.2f}%), 판례 {total_cases:,}건 중 {m["cases_ok"]:,}건 통과({prec_pct:.2f}%), 판사 재현율 {m["indep_pct"]:.1f}%.</desc>'
+        f'<desc id="desc">{m["areas"]}개 영역. 쟁점 {m["n"]:,}개 중 {m["ok"]:,}개 증명({m["pct"]:.1f}%), 판단 전제 없이 {m["pure"]:,}개({m["pure_pct"]:.1f}%). 쟁점을 모두 증명한 판결 {m["cases_ok"]:,}건. 사후 검증, 사람 검토 전.</desc>'
     )
     parts.append(
         """<style>
@@ -296,20 +220,20 @@ def render_svg(m: dict) -> str:
     # Top Editorial Typography Block
     parts.append('<rect x="20" y="21" width="3.5" height="82" rx="1.75" fill="var(--accent)" />')
     parts.append(
-        f'<text x="34" y="39" class="hero-line num">조문 {total_articles:,}개 중 <tspan class="hero-strong">{m["cov_all"]}개</tspan> 구현 <tspan class="hero-pct">({art_pct:.2f}%)</tspan></text>'
+        f'<text x="34" y="39" class="hero-line num">쟁점 증명 <tspan class="hero-accent">{m["pct"]:.1f}%</tspan> <tspan class="hero-pct">(쟁점 {m["n"]:,}개 중 {m["ok"]:,}개)</tspan></text>'
     )
     parts.append(
-        f'<text x="34" y="68" class="hero-line num">판례 {total_cases:,}건 중 <tspan class="hero-strong">{m["cases_ok"]:,}건</tspan> 통과 <tspan class="hero-pct">({prec_pct:.2f}%)</tspan></text>'
+        f'<text x="34" y="68" class="hero-line num">판단 전제 없이 <tspan class="hero-strong">{m["pure"]:,}개</tspan> <tspan class="hero-pct">({m["pure_pct"]:.1f}%)</tspan> · 모두 증명한 판결 <tspan class="hero-strong">{m["cases_ok"]:,}건</tspan></text>'
     )
     parts.append(
-        f'<text x="34" y="97" class="hero-line num">판사 재현율 <tspan class="hero-accent">{m["indep_pct"]:.1f}%</tspan> <tspan class="hero-pct">(쟁점 {m["indep_n"]:,}개 중 {m["indep_ok"]:,}개 통과)</tspan></text>'
+        f'<text x="34" y="97" class="hero-line num">{m["areas"]}개 영역 · 판결 {m["cases_used"]:,}건 <tspan class="hero-pct">(전체 판례 {total_cases:,}건) · 사후 검증, 사람 검토 전</tspan></text>'
     )
 
     # Legend
-    parts.append('<circle cx="522" cy="93" r="3.5" fill="var(--accent)" />')
-    parts.append('<text x="530" y="97" class="leg">일치</text>')
-    parts.append('<circle cx="562" cy="93" r="3.5" fill="var(--track)" />')
-    parts.append('<text x="570" y="97" class="leg">불일치</text>')
+    parts.append('<circle cx="522" cy="35" r="3.5" fill="var(--accent)" />')
+    parts.append('<text x="530" y="39" class="leg">증명</text>')
+    parts.append('<circle cx="562" cy="35" r="3.5" fill="var(--track)" />')
+    parts.append('<text x="570" y="39" class="leg">미증명</text>')
 
     # Divider
     parts.append('<line x1="18" y1="117" x2="602" y2="117" stroke="var(--border)" />')
@@ -329,16 +253,15 @@ def render_svg(m: dict) -> str:
         parts.append(donut_svg(dcx, dcy, 19, 4.5, item["pct"]))
         parts.append(f'<text x="{dcx:.1f}" y="{dcy + 3.8:.1f}" text-anchor="middle" class="c-pct num">{item["pct"]:.1f}%</text>')
         parts.append(f'<text x="{tx}" y="{y + 24}" class="c-title">{esc(item["name"])}</text>')
-        parts.append(f'<text x="{tx}" y="{y + 42}" class="c-sub num">쟁점 {item["n"]:,}개 중 {item["ok"]:,}개 통과</text>')
+        parts.append(f'<text x="{tx}" y="{y + 42}" class="c-sub num">쟁점 {item["n"]:,}개 중 {item["ok"]:,}개 증명</text>')
 
     parts.append("</svg>\n")
     return "\n".join(parts)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="실제 Lean theorem과 원본 저장소에서 docs/metrics.svg 생성")
-    parser.add_argument("--fetch", action="store_true", help="GitHub의 legalize-kr, precedent-kr 최신 HEAD에서 분모 재실측")
-    parser.add_argument("--legalize-kr", help="로컬 legalize-kr 클론 경로")
+    parser = argparse.ArgumentParser(description="판결문 대장에서 docs/metrics.svg 생성")
+    parser.add_argument("--fetch", action="store_true", help="precedent-kr 최신 HEAD에서 판례 수 다시 세기")
     parser.add_argument("--precedent-kr", help="로컬 precedent-kr 클론 경로")
     parser.add_argument("--check", action="store_true", help="docs/metrics.svg가 최신 상태인지 검증만 수행(불일치 시 종료코드 1)")
     args = parser.parse_args()
@@ -350,15 +273,14 @@ def main() -> None:
     if args.check:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != svg:
             sys.exit(f"{OUT.relative_to(ROOT)}가 최신 데이터와 다릅니다. `python3 scripts/render_metrics_svg.py`를 실행하세요.")
-        print(f"OK: {OUT.relative_to(ROOT)} matches {metrics['lean_files']} Lean files")
+        print(f"OK: {OUT.relative_to(ROOT)} matches {metrics['areas']} areas")
         return
 
     OUT.write_text(svg, encoding="utf-8")
     print(
-        f"Wrote {OUT.relative_to(ROOT)} ({len(svg):,} bytes) from {metrics['lean_files']} Lean files "
-        f"[조문 {metrics['cov_all']}/{metrics['total_articles']:,}, "
-        f"판례 {metrics['cases_ok']:,}/{metrics['total_cases']:,}, "
-        f"쟁점 {metrics['indep_ok']:,}/{metrics['indep_n']:,} ({metrics['indep_pct']:.1f}%)]"
+        f"Wrote {OUT.relative_to(ROOT)} ({len(svg):,} bytes) from {metrics['areas']} areas "
+        f"[쟁점 {metrics['ok']:,}/{metrics['n']:,} ({metrics['pct']:.1f}%), 판단 전제 없이 {metrics['pure']:,}, "
+        f"판결 {metrics['cases_ok']:,}/{metrics['cases_used']:,}]"
     )
 
 
