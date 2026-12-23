@@ -192,11 +192,6 @@ import VerifiedJudgeKr.CIT.AssetCost
 import VerifiedJudgeKr.CIT.AssetCostLaws
 import VerifiedJudgeKr.CIT.AssetCostCalibration
 import VerifiedJudgeKr.CIT.AssetCostValidation
-import VerifiedJudgeKr.Gift.EstateBase
-import VerifiedJudgeKr.Gift.EstateBaseLaws
-import VerifiedJudgeKr.Gift.EstateBaseCalibration
-import VerifiedJudgeKr.Gift.EstateBaseValidation
-import VerifiedJudgeKr.Gift.EstateBaseHoldout
 import VerifiedJudgeKr.CIT.BadDebt
 import VerifiedJudgeKr.CIT.BadDebtLaws
 import VerifiedJudgeKr.CIT.BadDebtCalibration
@@ -243,3 +238,5 @@ import VerifiedJudgeKr.Gift.Presumption.Rules
 import VerifiedJudgeKr.Gift.Presumption.Cases
 import VerifiedJudgeKr.Gift.LowHigh.Rules
 import VerifiedJudgeKr.Gift.LowHigh.Cases
+import VerifiedJudgeKr.Gift.EstateBase.Rules
+import VerifiedJudgeKr.Gift.EstateBase.Cases
