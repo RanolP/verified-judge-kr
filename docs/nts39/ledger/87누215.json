@@ -23,72 +23,72 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 이혜자 외 1인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상 고 인】 용산세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1987.1.30 선고 86구714 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "국세기본법 제39조 제2호,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "같은법시행령 제20조의 규정에 의하여 법인의 주주에게 과점주주로서의 제2차납세의무를 지우기 위하여는 체납국세의 납세의무성립일 현재 과점주주로서 그 법인의 운영을 실질적으로 지배할 수 있는 위치에 있어야 할 것이므로",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "원심이 그 증거에 의하여 이 사건 체납국세의 납세의무성립일 이전인 1982.7.12 원고들이 그들이 소유하는 소외 매산건업주식회사의 주식 전부와 경영권을 소외 홍 일장에게 양도한 사실을 확정하고 나서 위와 같은 취지에서 원고들이 위 법이 정하는 제2차납세의무를 지는 과점주주가 아니라 고 판시한 조치에 주장하는 바와 같은 채증법칙을 어긴 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "주장은 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "그러므로 상고를 기각하고, 상고비용은 피고의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법관 정기승(재판장) 이명희 윤관",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -96,8 +96,34 @@
    "id": "87누215-1",
    "set": "holdout",
    "old_expect": "notLiable",
-   "old_facts": "date := 19870609, kind := .shareholder, actualControl := some false, shareholderAtDate := some false",
-   "old_note": "원고들은 체납국세의 납세의무성립일 이전인 1982.7.12. 소유 주식 전부와 경영권을 홍일장에게 양도했다. 대법원은 원고들이 제2차 납세의무를 지는 과점주주가 아니라는 원심을 지지했다."
+   "old_note": "원고들은 체납국세의 납세의무성립일 이전인 1982.7.12. 소유 주식 전부와 경영권을 홍일장에게 양도했다. 대법원은 원고들이 제2차 납세의무를 지는 과점주주가 아니라는 원심을 지지했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s11",
+    "quote": "원고들이 위 법이 정하는 제2차납세의무를 지는 과점주주가 아니라 고 판시한 조치에 주장하는 바와 같은 채증법칙을 어긴 위법이 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "원고들이 그들이 소유하는 소외 매산건업주식회사의 주식 전부",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "이 사건 체납국세의 납세의무성립일 이전인 1982.7.12 원고들이 그들이 소유하는 소외 매산건업주식회사의 주식 전부와 경영권을 소외 홍 일장에게 양도한 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel ≠ .self",
+     "note": "holders는 주된 납세의무 성립일 현재의 보유다. 성립일 이전에 소유 주식 전부를 양도했다는 인정을 성립일 현재 본인 보유가 없다는 것으로 옮겼다(양도 뒤 다시 취득하지 않았다는 점은 구절에 없고 법원의 결론 맥락에 기댄다)."
+    }
+   ],
+   "goal": "¬ Liable39 w",
+   "doctrines_used": [],
+   "status": "proved",
+   "note": "원심이 확정한 사실을 대법원이 수긍했다(채증법칙 위배 없음). 판단 전제 없이 인정사실만으로 증명했다. 성립일 자체의 날짜와 양도 전 지분율은 판결문에 없다. 경영권 양도는 1993년 전 조문 규칙에 쓰이지 않아 옮기지 않았다. f1의 role은 과세관청이 원고들을 주주(과점주주)로 보았다는 지위의 종류다.",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => absurd hs (hf.f2 x hx)))",
+   "model": "role := .shareholder",
+   "same_case_doctrine": []
   }
  ]
 }

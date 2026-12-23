@@ -18,57 +18,57 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 용산세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1985.12.4 선고 84구1101 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고 소송비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  피고의 상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "국세기본법 제39조 제2호에 의하여 법인의 주주에게 제2차 납세의무를 부담시키기 위하여 는 과점주주로서 그 법인의 운영을 실질적으로 지배할 수 있는 위치에 있음을 요하고 단지 형식항 법인의 주주명부에 주주로 등재되어 있는 사유만으로 곧 과점주주라고 하여 납세의무를 부담시킬 수는 없다고 함이 당원이 누차에 걸쳐 밝혀온 견해이다(당원1981.1.13 선고 80누403; 1982.9.28 선고 82누8; 1984.1.24 선고 83누607; 1985.5.28 선고 85누55 및 1985.6.11선고 85누63 각 판결등 참조). 원심판결 이유에 의하면, 원심은 거시증거에 의하여 소외인은 소외 태화정밀주식회사의 설립당시 주식회사 설립에 필요한 법정 발기인수를 채우는 등 그 설립요건을 갖추기 위하여 그 처남인 원고를 주주명부상의 형식상 주주로 등재하고, 회사등기부에 이사인양 등재하였으나 원고는 다른 직종에 근무할 뿐 위 소외 회사의 주주 또는 이사로서의 권한을 행사하거나 회사경영에 참여한 바 없는 사실을 인정한 다음 원고가 위 소외 회사의 과점주주였음을 전제로 한 이 사건 처분은 위법하다고 판시하였는바, 기록에 의하여 살펴보면 원심의 위 사실인정과 판단은 정당하고 거기에 소론과 같은 채증법칙위배 내지 사실오인 또는 법리오해의 위법이 있음을 발견할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 신정철(재판장) 정태균 이정우 김형기",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -76,8 +76,44 @@
    "id": "86누6-1",
    "set": "holdout",
    "old_expect": "notLiable",
-   "old_facts": "date := 19860311, kind := .shareholder, nominalOnly := some true, actualControl := some false, shareholderAtDate := none",
-   "old_note": "소외인이 설립요건을 갖추려고 처남인 원고를 형식상 주주로 등재하고 이사로 등기했을 뿐 원고는 다른 직종에 근무하며 권한 행사나 경영 참여가 없었다는 원심을 지지했다."
+   "old_note": "소외인이 설립요건을 갖추려고 처남인 원고를 형식상 주주로 등재하고 이사로 등기했을 뿐 원고는 다른 직종에 근무하며 권한 행사나 경영 참여가 없었다는 원심을 지지했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원고가 위 소외 회사의 과점주주였음을 전제로 한 이 사건 처분은 위법하다고 판시하였는바, 기록에 의하여 살펴보면 원심의 위 사실인정과 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "그 처남인 원고를 주주명부상의 형식상 주주로 등재하고",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "그 처남인 원고를 주주명부상의 형식상 주주로 등재하고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "원고를 주주명부상의 형식상 주주로 등재하고, 회사등기부에 이사인양 등재하였으나 원고는 다른 직종에 근무할 뿐 위 소외 회사의 주주 또는 이사로서의 권한을 행사하거나 회사경영에 참여한 바 없는 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+    }
+   ],
+   "goal": "¬ Liable39 w",
+   "doctrines_used": [
+    "group_member",
+    "register_proof"
+   ],
+   "status": "proved",
+   "note": "s8은 법리, 원심 인정, 대법원의 수긍이 한 문장에 들어 있어 judgment로 분류했다(인정사실 구절은 quote로 집었다). 등재가 납세의무 성립일 현재의 것이라는 날짜 구절은 없다. 원고가 소외인의 처남이라는 사실, 등기부에 이사로 올라 있었다는 사실(형식상)은 증명에 쓰지 않았다. 주주명부 등재는 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)과 지분율은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 임의의 값이다.",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
+   "same_case_doctrine": []
   }
  ]
 }

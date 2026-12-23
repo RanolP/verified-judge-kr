@@ -59,11 +59,6 @@ import VerifiedJudgeKr.PIT.CapitalAssetLaws
 import VerifiedJudgeKr.PIT.CapitalAssetCalibration
 import VerifiedJudgeKr.PIT.CapitalAssetValidation
 import VerifiedJudgeKr.PIT.CapitalAssetHoldout
-import VerifiedJudgeKr.NTS.SecondaryLiability
-import VerifiedJudgeKr.NTS.SecondaryLiabilityLaws
-import VerifiedJudgeKr.NTS.SecondaryLiabilityCalibration
-import VerifiedJudgeKr.NTS.SecondaryLiabilityValidation
-import VerifiedJudgeKr.NTS.SecondaryLiabilityHoldout
 import VerifiedJudgeKr.NTS.PenaltyKind
 import VerifiedJudgeKr.NTS.PenaltyKindLaws
 import VerifiedJudgeKr.NTS.PenaltyKindCalibration
@@ -240,3 +235,5 @@ import VerifiedJudgeKr.Gift.LowHigh.Rules
 import VerifiedJudgeKr.Gift.LowHigh.Cases
 import VerifiedJudgeKr.Gift.EstateBase.Rules
 import VerifiedJudgeKr.Gift.EstateBase.Cases
+import VerifiedJudgeKr.NTS.SecondaryLiability.Rules
+import VerifiedJudgeKr.NTS.SecondaryLiability.Cases

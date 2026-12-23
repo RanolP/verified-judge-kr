@@ -23,142 +23,142 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 동대문세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2005. 6. 15. 선고 2004누22178 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "원심판결을 파기하고, 이 사건을 서울고등법원에 환송한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "1. 상고이유 제1점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "가. 원심은, 원고가",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "구 국세기본법(1998. 12. 28. 법률 제5579호로 개정되기 전의 것, 이하 ‘개정 전 국세기본법’이라 한다) 제39조 제2항 소정의 과점주주로서 태천건설 주식회사(이하 ‘태천건설’이라고 한다)의 발행주식총액의 100분의 49에 해당하는 주식에 관한 권리는 실질적으로 행사하였다고 볼 수 있으나 그 이상의 주식에 관한 권리를 행사하였다고 볼 증거가 없으므로 원고는",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "개정 전 국세기본법 제39조 제1항 제2호 (가)목 소정의 제2차 납세의무자에 해당되지 아니한다는 이유로 피고가 원고를 제2차 납세의무자로 지정하고 행한 이 사건 각 부과처분은 위법하다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "나. 그러나",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s12",
    "text": "조세법령이 개정되면서 그 부칙에서 개정조문과 관련하여 별도의 경과규정을 두지 아니한 경우에는 납세의무가 성립한 당시에 시행되는 법령을 적용하여야 할 것이고, 한편 제2차 납세의무가 성립하기 위하여는 주된 납세의무자의 체납 등 그 요건에 해당하는 사실이 발생하여야 하는 것이므로, 그 성립시기는 적어도 ‘주된 납세의무의 납부기한’이 경과한 이후라고 할 것이다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s13",
    "text": "대법원 2005. 4. 15. 선고 2003두13083 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s14",
    "text": "이러한 법리와 원심이 확정한 사실관계 및 기록에 의하면, 원고의 이 사건 제2차 납세의무는 태천건설의 1997, 1998년도 1, 2기분 부가가치세 및 1998 사업연도 귀속 법인세에 대한 것으로서 그 제2차 납세의무의 성립시기는 적어도 주된 납세의무자인 태천건설의 체납사실이 발생한 이후라고 할 것인데, 태천건설의 위 각 부가가치세 및 법인세 납세의무의 납부기한은 피고가 각 해당 납세고지서에서 지정한 납기일인 2000. 1. 30.이라고 할 것이므로, 원고의 이 사건 제2차 납세의무는 위 개정 전 국세기본법 이후 개정된 국세기본법(1998. 12. 28. 법률 제5579호로 개정되어 1999. 1. 1.부터 시행된 것, 이하 ‘개정 국세기본법’이라 한다)의 시행일인 1999. 1. 1. 이후에 성립한 것이고,",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "개정 국세기본법은 제39조 제1항 제2호의 개정규정에 대한 별도의 경과규정을 두지 않고 있으므로, 결국 원고의 이 사건 제2차 납세의무의 성립 및 범위 등에 관하여는 그 납세의무가 성립된 당시에 시행되는 법령인 개정 국세기본법이 적용된다고 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s17",
    "text": "나아가 원고가",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s18",
    "text": "개정 국세기본법 제39조 제1항 제2호 (가)목의 과점주주에 해당하는지 여부에 관하여 살피건대, 원심판결 이유 및 기록에 의하면, 원고는 이 사건 부가가치세 및 법인세의 각 납세의무 성립일 현재 태천건설의 발행주식총수의 100분의 49에 해당하는 주식을 소유하고 있으면서 1997. 3. 19.부터 2004. 3. 10.까지 태천건설의 대표이사로 법인등기부상 등재되어 있는 자이고, 원고의 남편인",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s19",
    "text": "소외 1은 동생들인",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s20",
    "text": "소외 2,",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s21",
    "text": "3 명의로 되어 있는 나머지 주식들(1998. 12. 31. 당시 합계 100분의 51)의 실제 소유자로서 태천건설의 공사 수주 및 시공을 담당하는 등 태천건설의 경영을 사실상 지배하고 있었던 자인 사실을 알 수 있는바, 사정이 그러하다면 원고는 이 사건 부가가치세 및 법인세의 납세의무 성립일 현재 특수관계인인 남편",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s22",
    "text": "소외 1과 더불어 위 회사의 발행주식총수의 100분의 51 이상의 주식에 관한 권리를 실질적으로 행사하는 자로서 원고 혼자서 실질적으로 권리를 행사하는 주식의 비율이 100분의 51에 미달되는 것과는 상관없이",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s23",
    "text": "개정 국세기본법 제39조 제1항 제2호 (가)목 소정의 제2차 납세의무자에 해당한다고 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s24",
    "text": "다만, 원고의 이 사건 제2차 납세의무는",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s25",
    "text": "개정 국세기본법 제39조 제1항 단서에 따라 원고의 소유주식 비율에 따른 금액을 한도로 제한된다고 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s26",
    "text": "라. 그럼에도, 개정 전 국세기본법이 적용됨을 전제로 원고가 태천건설의 체납액에 관한 제2차 납세의무자에 해당되지 아니한다고 판단한 원심판결에는 그 법령적용의 잘못과 제2차 납세의무자에 관한 법리 오해로 인하여 판결에 영향을 미친 위법이 있다고 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s27",
    "text": "2. 그러므로 나머지 상고이유에 대한 판단을 생략하고, 원심판결을 파기하여 이 사건을 다시 심리·판단하게 하기 위하여 원심법원으로 환송하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s28",
    "text": "대법관 김능환(재판장) 김용담 박시환(주심) 박일환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -166,15 +166,107 @@
    "id": "2005두8498-1",
    "set": "calibration",
    "old_expect": "liable",
-   "old_facts": "date := 20061222, kind := .shareholder, ownRatio := some 4900, related := some true, groupRatio := some 10000, actualControl := some true, shareholderAtDate := some true",
-   "old_note": "주된 부가가치세·법인세의 납부기한이 2000. 1. 30.이므로 제2차 납세의무는 개정법 시행 후 성립하여 개정 국세기본법이 적용되며, 원고의 책임은 제39조 제1항 단서에 따라 소유주식 비율에 따른 금액으로 제한된다고 하였다. 개정 전 법을 적용한 원심의 법령적용을 잘못이라 하였다."
+   "old_note": "주된 부가가치세·법인세의 납부기한이 2000. 1. 30.이므로 제2차 납세의무는 개정법 시행 후 성립하여 개정 국세기본법이 적용되며, 원고의 책임은 제39조 제1항 단서에 따라 소유주식 비율에 따른 금액으로 제한된다고 하였다. 개정 전 법을 적용한 원심의 법령적용을 잘못이라 하였다.",
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s25",
+    "quote": "개정 국세기본법 제39조 제1항 단서에 따라 원고의 소유주식 비율에 따른 금액을 한도로 제한된다고 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "국세기본법(1998. 12. 28. 법률 제5579호로 개정되어 1999. 1. 1.부터 시행된 것, 이하 ‘개정 국세기본법’이라 한다)",
+     "prop": "w.lawBefore = none",
+     "note": "법원이 적용된다고 한 법에는 '개정되기 전의 것' 표기가 없다. '제5579호로 개정되기 전의 것' 표기(s9)는 원심이 잘못 적용한 법을 가리키므로 옮기지 않았다."
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "각 해당 납세고지서에서 지정한 납기일인 2000. 1. 30.",
+     "prop": "w.primaryDue = 20000130"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "law_at_accrual"
+   ],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 쟁점의 결론은 개정 국세기본법이 적용되어 책임이 소유주식 비율 한도로 제한된다는 것인데, 한도는 액수 문제라 규칙에 없다. 적용 버전(Y1999 w)도 사실만으로는 끌어내지 못했다: 납부기한(2000. 1. 30.)은 있으나 주된 납세의무 성립일의 날짜를 적은 구절이 없다('1997, 1998년도 1, 2기분 부가가치세 및 1998 사업연도 귀속 법인세'라고만 한다).",
+   "model": "primaryDue := 20000130",
+   "same_case_doctrine": []
   },
   {
    "id": "2005두8498-2",
    "set": "calibration",
    "old_expect": "liable",
-   "old_facts": "date := 20061222, kind := .shareholder, groupRatio := some 10000, ownRatio := some 4900, nominalOnly := some false, actualControl := some true, related := some true, shareholderAtDate := some true",
-   "old_note": "원심은 원고 혼자 49%에 관한 권리만 행사하였다며 (가)목 해당을 부정하였으나, 대법원은 원고가 특수관계인인 남편과 더불어 51% 이상의 주식에 관한 권리를 실질적으로 행사하는 자이므로 원고 단독 비율이 51%에 미달하는 것과 상관없이 (가)목의 제2차 납세의무자에 해당한다며 파기환송하였다. group_ratio 100은 원고 49%와 남편 실질소유 51"
+   "old_note": "원심은 원고 혼자 49%에 관한 권리만 행사하였다며 (가)목 해당을 부정하였으나, 대법원은 원고가 특수관계인인 남편과 더불어 51% 이상의 주식에 관한 권리를 실질적으로 행사하는 자이므로 원고 단독 비율이 51%에 미달하는 것과 상관없이 (가)목의 제2차 납세의무자에 해당한다며 파기환송하였다. group_ratio 100은 원고 49%와 남편 실질소유 51",
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s23",
+    "quote": "개정 국세기본법 제39조 제1항 제2호 (가)목 소정의 제2차 납세의무자에 해당한다고 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "국세기본법(1998. 12. 28. 법률 제5579호로 개정되어 1999. 1. 1.부터 시행된 것, 이하 ‘개정 국세기본법’이라 한다)",
+     "prop": "w.lawBefore = none",
+     "note": "법원이 적용된다고 한 법에는 '개정되기 전의 것' 표기가 없다. '제5579호로 개정되기 전의 것' 표기(s9)는 원심이 잘못 적용한 법을 가리키므로 옮기지 않았다."
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "각 해당 납세고지서에서 지정한 납기일인 2000. 1. 30.",
+     "prop": "w.primaryDue = 20000130"
+    },
+    {
+     "name": "f3",
+     "src": "s18",
+     "quote": "태천건설의 발행주식총수의 100분의 49에 해당하는 주식을 소유하고 있으면서",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f4",
+     "src": "s18",
+     "quote": "원고는 이 사건 부가가치세 및 법인세의 각 납세의무 성립일 현재 태천건설의 발행주식총수의 100분의 49에 해당하는 주식을 소유하고 있으면서",
+     "prop": "({ rel := .self, bp := 4900 } : Holder) ∈ w.holders"
+    },
+    {
+     "name": "f5",
+     "src": "s21",
+     "quote": "3 명의로 되어 있는 나머지 주식들(1998. 12. 31. 당시 합계 100분의 51)의 실제 소유자로서",
+     "prop": "({ rel := .spouse, bp := 5100 } : Holder) ∈ w.holders",
+     "note": "실제 소유자는 '원고의 남편인'(s18 끝) 소외 1이다(s21 '특수관계인인 남편'). 51%는 '1998. 12. 31. 당시'의 수치이고, 법원은 이를 납세의무 성립일 현재의 판단(s21~s22)에 그대로 썼다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "그 납세의무가 성립된 당시에 시행되는 법령인 개정 국세기본법이 적용된다고 할 것이다",
+     "prop": "Y1999 w",
+     "note": "주된 납세의무 성립일의 날짜를 적은 구절이 없어 적용 버전을 사실에서 끌어내지 못하고 법원의 판단으로 받았다. 개정 국세기본법은 법률 제5579호로 개정되어 1999. 1. 1.부터 시행된 것(s14)이다."
+    },
+    {
+     "name": "a2",
+     "src": "s22",
+     "quote": "소외 1과 더불어 위 회사의 발행주식총수의 100분의 51 이상의 주식에 관한 권리를 실질적으로 행사하는 자로서",
+     "prop": "w.exercises"
+    }
+   ],
+   "goal": "Obligor39 w",
+   "doctrines_used": [
+    "exercise_status",
+    "law_at_accrual"
+   ],
+   "status": "proved",
+   "note": "법인 재산의 부족을 말하는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. 원고 49%와 남편 51%의 합계는 100%라서 과점주주 기준(51% 이상이든 50% 초과든)을 버전과 무관하게 채운다.",
+   "proof": "have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by\n  intro l a b hma hmb hne\n  obtain ⟨s, t, rfl⟩ := List.append_of_mem hma\n  rcases List.mem_append.mp hmb with h | h\n  · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))\n  · rcases List.mem_cons.mp h with h | h\n    · exact absurd h.symm hne\n    · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))\nhave hT : ThresholdMet w 10000 := by\n  cases hl : w.lawBefore with\n  | none =>\n    rcases Nat.lt_or_ge w.accrualDate 20070101 with h | h\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n  | some n =>\n    rcases Nat.lt_or_ge 8139 n with h | h\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\nrefine .exercise1999 ha.a1 ⟨Or.inl hf.f3, ?_⟩ ha.a2\nrcases key w.holders _ _ hf.f4 hf.f5 (by decide) with h | h\n· refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩\n· refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩",
+   "model": "primaryDue := 20000130\naccrualDate := 19981231\nrole := .shareholder\nholders := [{ rel := .self, bp := 4900 }, { rel := .spouse, bp := 5100 }]\nexercises := True",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Y1999]",
+   "same_case_doctrine": []
   }
  ]
 }

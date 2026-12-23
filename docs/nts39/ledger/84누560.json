@@ -23,87 +23,87 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 주식회사 신흥전설  소송대리인 변호사 임영득",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 북부세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1984.6.26. 선고 83구826 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고 소송수행자의 상고이유 제1 내지 55점을 함께 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "국세기본법 제41조 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "같은법시행령 제22조에 규정된 사업의 양수인이라 함은 사업에 관한 모든 권리와 의무를 포괄적으로 승계한 자를 말하는 것으로서 그 사업시설 뿐만 아니라 영업권 및 그 사업에 관한 채권ㆍ채무등 일체의 인적ㆍ물적 권리와 의무를 양수하여 양도인과 동일시 되는 정도로 법률상 지위를 승계한 자이어야 한다는 것이 당원의 판례이다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "1983.12.13. 선고 81누134 판결 ;",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "1984.4.24. 선고 82누311 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s13",
    "text": "원심이 적법히 확정한 사실에 의하면, 원고는 소외 신화전설주식회사로부터 위 소외 회사의 제1종 전기공사업면허와 그 회사소유의 법정공구 28종을 모두 포함한 47종의 공구만을 대금 27,000,000원에 양수하고 기타 사업시설이나 인적ㆍ물적권리 등을 양수한 바 없다는 것이므로, 원고를",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s14",
    "text": "국세기본법 제41조 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s15",
    "text": "같은법시행령 제22조에 규정된 사업의 양수인이라고 볼 수 없는 것으로서 같은 취지로 판단한 원심판결은 정당하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "결국 원심판결에 채증법칙 위반과 사실오인의 위법이 있다는 논지는 이유없으므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "대법관 이일규(재판장) 전상석 이회창",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -111,8 +111,31 @@
    "id": "84누560-1",
    "set": "holdout",
    "old_expect": "notLiable",
-   "old_facts": "date := 19850213, kind := .transferee, transferOk := some false",
-   "old_note": "원고는 제1종 전기공사업면허와 공구 47종만 2,700만원에 양수하고 다른 사업시설이나 인적·물적 권리를 양수하지 않았으므로 사업양수인이 아니라는 원심을 지지했다."
+   "old_note": "원고는 제1종 전기공사업면허와 공구 47종만 2,700만원에 양수하고 다른 사업시설이나 인적·물적 권리를 양수하지 않았으므로 사업양수인이 아니라는 원심을 지지했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s15",
+    "quote": "같은법시행령 제22조에 규정된 사업의 양수인이라고 볼 수 없는 것으로서 같은 취지로 판단한 원심판결은 정당하다"
+   },
+   "findings": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "47종의 공구만을 대금 27,000,000원에 양수하고 기타 사업시설이나 인적ㆍ물적권리 등을 양수한 바 없다는 것이므로",
+     "prop": "¬ w.comprehensive",
+     "note": "원심이 적법히 확정한 사실(면허와 공구만 양수하고 그 밖의 사업시설이나 인적·물적 권리 등은 양수하지 않음)이다. 그 사업에 관한 모든 권리와 의무를 포괄적으로 승계하지 않았다는 뜻으로 옮겼다. comprehensive가 평가적 술어라 판단 전제에 두었다."
+    }
+   ],
+   "goal": "¬ Liable41 w",
+   "doctrines_used": [
+    "comprehensive"
+   ],
+   "status": "proved",
+   "note": "법원은 포괄적 승계가 아니라는 말을 따로 하지 않고 인정사실에서 곧바로 사업의 양수인이 아니라고 했다. 양수 대상(제1종 전기공사업면허, 공구 47종, 대금 27,000,000원)은 World에 값 필드가 없어 따로 옮기지 못했다. s9·s14는 문장 조각(조문 이름)이다.",
+   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
+   "model": "",
+   "same_case_doctrine": []
   }
  ]
 }

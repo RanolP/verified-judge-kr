@@ -23,67 +23,67 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 서린개발주식회사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 성동세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1984.6.12. 선고 84구49 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결 이유에 의하면, 원심은 원고회사는 소외 홍일건설주식회사로부터 동 회사의 목적사업중의 일부분에 불과한 토목, 건축에 관한 건설업면허와 그에 따른 미결공사에 대한 권리의무 및 기술자등을 인수, 고용하였을 뿐이고 소외 회사의 건설공제조합 출자증권, 토목건축업 이외의 사업에 관한 권리, 이미 발생한 제세공과금, 기성공사에 대한 하자책임 및 그 이외의 일체의 채권, 채무등은 인수하지 아니한 사실을 확정하고, 위 대상목적물을 양수한 것만으로는 원고회사가 위 소외 회사의 사업을 포괄적으로 양수한 사업양수인이라 볼 수 없다고 판단하고 있는 바, 원심의 이와 같은 사실인정과 판단은 정당하고, 거기에 소론과 같은",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "국세기본법 제41조,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "동법시행령 제22조의 법리를 오해한 위법이 있다 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "대법관 오성환(재판장) 강우영 윤일영 김덕주",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -91,8 +91,31 @@
    "id": "84누513-1",
    "set": "holdout",
    "old_expect": "notLiable",
-   "old_facts": "date := 19851022, kind := .transferee, transferOk := some false",
-   "old_note": "원고는 건설업면허와 미결공사 권리의무 및 기술자 등만 인수했고 출자증권, 다른 사업 권리, 제세공과금, 하자책임 등 채권·채무는 인수하지 않았으므로 포괄 사업양수인이 아니라는 원심을 지지했다."
+   "old_note": "원고는 건설업면허와 미결공사 권리의무 및 기술자 등만 인수했고 출자증권, 다른 사업 권리, 제세공과금, 하자책임 등 채권·채무는 인수하지 않았으므로 포괄 사업양수인이 아니라는 원심을 지지했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원고회사가 위 소외 회사의 사업을 포괄적으로 양수한 사업양수인이라 볼 수 없다고 판단하고 있는 바, 원심의 이와 같은 사실인정과 판단은 정당하고"
+   },
+   "findings": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "소외 회사의 건설공제조합 출자증권, 토목건축업 이외의 사업에 관한 권리, 이미 발생한 제세공과금, 기성공사에 대한 하자책임 및 그 이외의 일체의 채권, 채무등은 인수하지 아니한 사실",
+     "prop": "¬ w.comprehensive",
+     "note": "원심이 확정하고 대법원이 수긍한 사실(일체의 채권·채무 등을 인수하지 않음)이다. 그 사업에 관한 모든 권리와 의무를 포괄적으로 승계하지 않았다는 뜻으로 옮겼다. comprehensive가 평가적 술어라 판단 전제에 두었다."
+    }
+   ],
+   "goal": "¬ Liable41 w",
+   "doctrines_used": [
+    "comprehensive"
+   ],
+   "status": "proved",
+   "note": "양수 대상(건설업면허, 미결공사에 대한 권리의무, 기술자)과 인수하지 않은 것의 목록은 World에 값 필드가 없어 따로 옮기지 못했다. s9는 s8에서 이어지는 문장 조각(조문 이름)이다.",
+   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
+   "model": "",
+   "same_case_doctrine": []
   }
  ]
 }

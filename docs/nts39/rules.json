@@ -1,0 +1,51 @@
+{
+ "area": "nts39",
+ "title": "출자자·사업양수인의 제2차 납세의무 (국세기본법 제39조·제41조, 시행령 제20조·제22조)",
+ "lean_ns": "VJK.NTS.SecondaryLiability",
+ "lean_dir": "VerifiedJudgeKr/NTS/SecondaryLiability",
+ "rules_module": "VerifiedJudgeKr.NTS.SecondaryLiability.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "liable": ["Liable39 w", "Liable41 w", "Obligor39 w", "Scope41 w"],
+  "notLiable": ["¬ Liable39 w", "¬ Liable41 w"],
+  "undetermined": []
+ },
+ "weak_goals": ["Obligor39 w", "Scope41 w"],
+ "conclusion_ko": {
+  "liable": "제2차 납세의무를 진다",
+  "notLiable": "제2차 납세의무를 지지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": ["lawBefore", "decreeBefore"],
+ "evaluative": ["nominal", "specialRel", "insufficient", "exercises", "controlsMgmt", "dominant", "principalCovered", "specialExtension",
+  "comprehensive", "taxOfBusiness", "relatedToTransferor", "avoidancePurpose"],
+ "rule_predicates": ["Pre1993", "Post1993", "Y1994", "Y1999", "Y2012", "Y2021", "Y2025", "Thr51", "Thr50",
+  "ThresholdMet", "OldRel", "NewRel", "Kin2012", "RelOk", "Counts", "bpSum", "Majority", "EligibleRole", "Oligo", "Largest",
+  "Obligor39", "Liable39", "KospiOut", "KosdaqOut", "ListedExcluded", "SecondTier", "Decree2019", "Decree2019Off",
+  "Transferee", "FixedBy", "Timing41", "Scope41", "Liable41"],
+ "doctrines": {
+  "group_member": {"text": "1993년 개정 전 제39조 제2호의 과점주주인지는 과반수 주식 소유집단의 일원인지로 판단하고 구체적으로 경영에 관여했는지는 묻지 않는다. 형식상 주주명부에 올라 있을 뿐인 자는 과점주주가 아니다", "sources": ["85누63", "86누105", "94누7997", "95누14770", "97누5930"]},
+  "register_proof": {"text": "주식의 소유는 주주명부·주식이동상황명세서·법인등기부등본 등으로 증명하면 되고, 명의를 도용당했거나 차명으로 등재된 사정이 있으면 그 명의만으로 주주라고 볼 수 없다(그 사정은 명의자가 증명한다)", "sources": ["94누7997", "95누14770", "2003두1615", "2008두983"]},
+  "largest_exercise": {"text": "1993~1998년 가목의 '주식을 가장 많이 소유한 자'는 형식적 기준과 함께 51% 이상 주식에 관한 권리를 실질적으로 행사하는지로 판단한다", "sources": ["99두9346", "2001두5354"]},
+  "control_individual": {"text": "나목의 '법인의 경영을 사실상 지배하는 자'는 과점주주 개개인을 기준으로 경영에 관여하여 사실상 지배했는지로 판단한다", "sources": ["97누5930", "99두9346"]},
+  "exercise_status": {"text": "가목의 권리 행사는 현실로 주주권을 행사한 실적이 아니라 행사할 수 있는 지위에 있으면 되고, 그런 과점주주에 해당하는 자들은 모두 책임을 진다(1인이 혼자 51% 이상을 행사할 필요는 없다)", "sources": ["2001두5354", "2008두983"]},
+  "law_at_accrual": {"text": "경과규정이 없으면 제2차 납세의무가 성립한 당시의 법을 적용하고, 그 성립 시기는 적어도 주된 납세의무의 납부기한이 지난 뒤다", "sources": ["2003두13083", "2004두3656"]},
+  "limited_partner_basis": {"text": "특수관계는 주주 또는 유한책임사원을 기준으로 정하고 무한책임사원과의 관계는 세지 않는다", "sources": ["86누146"]},
+  "commercial_concepts": {"text": "제39조 제2호의 주주·유한책임사원은 상법상 개념과 같게 해석하고, 영어조합법인의 출자자는 과점주주가 될 수 없다", "sources": ["2019두60226"]},
+  "second_tier": {"text": "1차 과점주주의 과점주주(2차 과점주주)에게는 특별한 사정이 없는 한 제2차 납세의무를 넓힐 수 없다", "sources": ["2018두36110"]},
+  "comprehensive": {"text": "사업의 포괄적 승계란 사업시설·영업권·채권·채무 등 일체의 인적·물적 권리와 의무를 양수하여 양도인과 동일시되는 정도로 법률상 지위를 그대로 승계하는 것이다", "sources": ["82누311", "84누674", "87누36", "2000두4095"]},
+  "already_imposed": {"text": "1993년 개정 전 제41조에서 사업양수인이 책임지는 국세는 사업의 양도·양수 당시 이미 양도인에게 부과된 것이어야 한다", "sources": ["80누150", "91누8999", "92누10210"]},
+  "fixed_by_return": {"text": "예정신고를 한 부가가치세는 그때 확정되고, 납부불성실가산세는 부과처분으로, 가산금·중가산금은 납부기한이 지난 때 확정된다", "sources": ["2010두3428"]}
+ },
+ "statutes": [
+  {"path": "data/statutes/국세기본법/법률/제39조/index.tsv", "article": "국세기본법 제39조", "note": "공포번호별 시행일과 조문 sha256(21개 버전)이 이 표에 있다", "index_sha256": "7a434147228d6892d5e6e2d3ba1d6dfa7c3ef6d1a7b603b51989207c90380b89"},
+  {"path": "data/statutes/국세기본법/시행령/제20조/index.tsv", "article": "국세기본법 시행령 제20조", "note": "공포번호별 시행일과 조문 sha256이 이 표에 있다", "index_sha256": "d4e2166531daae9973792ad6014ae3f4e2c8bf076fe13eb8916ebf67f9ce8a9a"},
+  {"path": "data/statutes/국세기본법/시행령/제18조의2/index.tsv", "article": "국세기본법 시행령 제18조의2", "note": "제39조와 관련 있는 것은 2012-02-02 이후 버전뿐이다", "index_sha256": "bd53b36d82578413cd782056538570d92a5fbd5135c045c0452e3deba14a68f3"},
+  {"path": "data/statutes/국세기본법/시행령/제1조의2/index.tsv", "article": "국세기본법 시행령 제1조의2", "note": "특수관계인의 범위는 2012-02-02 이후 버전뿐이다. 제1항(친족 범위)은 대통령령 제33276호로 2023-03-01부터 바뀌었다(Kin2012)", "index_sha256": "54c12c70c162534b52297f3aad4be0a29f30bac06550b6532a84f8f1407d2f5f"},
+  {"path": "data/statutes/국세기본법/법률/제22조/index.tsv", "article": "국세기본법 제22조", "note": "납세의무의 확정"},
+  {"path": "legalize-kr kr/국세기본법/법률.md", "article": "국세기본법 제41조", "effective": "현행(법률 제4672호 1993-12-31 시행분부터 요건이 같다)", "note": "data/statutes에 없다. 옛 문언은 판결문 인용(80누150, 95누15704, 97누17469, 2010두3428)으로만 확인했다"},
+  {"path": "legalize-kr kr/국세기본법/시행령.md", "article": "국세기본법 시행령 제22조", "effective": "대통령령 제29534호 2019-02-12 시행(각 호 신설), 부칙 제3조", "note": "data/statutes에 없다"},
+  {"path": "legalize-kr kr/국세기본법/법률.md", "article": "부칙 제4672호 제5조, 제8139호 제4조, 제11124호 제3조, 제12848호 제6조, 제17650호 제2조, 제20611호 제5조", "note": "버전 적용례"}
+ ]
+}

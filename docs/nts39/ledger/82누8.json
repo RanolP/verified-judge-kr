@@ -18,72 +18,72 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 이희복  소송대리인 변호사 이재수",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 성동세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1981.12.2. 선고 81구254 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "국세기본법 제39조 제2호에 의하여 법인의 주주에 대하여 제2차 납세의무를 부담시키기 위하여서는 과점주주로서 그 법인의 운영을 실질적으로 지배할 수 있는 위치에 있음을 요하며 형식상 법인의 주주명부에 주주로 등재되어 있는 사유만으로 곧 과점주주라고 하여 납세의무를 부담시킬 수 없다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "고 할 것이다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "당원 1981.1.13 선고 80누403 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "원심판결에 의하면, 원심은 소외 화진교통주식회사에게 부과된 판시 국세의 납세의무가 성립될 당시 원고는 동 회사의 주주명부에 형식상 주주로서 등재되어 있었으나 동 회사의 주주가 아니라고 인정한 다음 원고가 위 소외 회사의 과점주주였음을 전제로 한 이 사건 처분은 위법하다고 판시하였는바, 기록에 의하여 살펴보면 원심의 위 사실인정과 판단은 정당하고 거기에 소론과 같은 심리미진의 위법이 있음을 발견할 수 없으므로 논지는 채용할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법관 이회창(재판장) 이일규 이성렬 전상석",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -91,8 +91,44 @@
    "id": "82누8-1",
    "set": "holdout",
    "old_expect": "notLiable",
-   "old_facts": "date := 19820928, kind := .shareholder, nominalOnly := some true, shareholderAtDate := some false",
-   "old_note": "원심은 납세의무 성립 당시 원고가 형식상 주주명부에 등재되었을 뿐 주주가 아니라고 인정했고, 대법원은 이 사실인정과 판단을 정당하다고 했다."
+   "old_note": "원심은 납세의무 성립 당시 원고가 형식상 주주명부에 등재되었을 뿐 주주가 아니라고 인정했고, 대법원은 이 사실인정과 판단을 정당하다고 했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s12",
+    "quote": "원고가 위 소외 회사의 과점주주였음을 전제로 한 이 사건 처분은 위법하다고 판시하였는바, 기록에 의하여 살펴보면 원심의 위 사실인정과 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "원고는 동 회사의 주주명부에 형식상 주주로서 등재되어 있었으나",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "원고는 동 회사의 주주명부에 형식상 주주로서 등재되어 있었으나",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "원고는 동 회사의 주주명부에 형식상 주주로서 등재되어 있었으나 동 회사의 주주가 아니라고 인정",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+    }
+   ],
+   "goal": "¬ Liable39 w",
+   "doctrines_used": [
+    "group_member",
+    "register_proof"
+   ],
+   "status": "proved",
+   "note": "원심 인정을 대법원이 정당하다고 수긍했다. 주주명부 등재는 인정사실(registered)로, 형식상 주주일 뿐 주주가 아니라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 판결문에 지분율이 없어 넣은 임의의 값이다.",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
+   "same_case_doctrine": []
   }
  ]
 }
