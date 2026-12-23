@@ -51,6 +51,7 @@ const DESIGN = `${BASE}
    - 결론 술어(goal)는 가능하면 규칙으로 정의된 Prop이어야 한다. 결론 전체가 평가적 원시 술어 하나뿐이면 그 판단을 전제로 받는 증명은 순환이라 금지된다는 점을 고려해, 요건을 실제 조문 구조대로 나눈다.
  (나) docs/${A.area}/rules.json — docs/cit52/rules.json과 같은 키: area, title, lean_ns("${A.lean_ns}"), lean_dir("${A.lean_dir}"), rules_module("${A.rules_module}"), world, base,
    goals(키는 issues.json의 old_expect에 나오는 결론 값 전부와 "undetermined". 값은 그 결론일 때 허용되는 Lean 목표 문자열 목록. undetermined는 []),
+   weak_goals(goals에 넣은 목표 가운데 결론 전체가 아니라 요건 하나만 말하는 것의 목록. 법원이 그 요건만 판단한 쟁점에 쓰며 집계에서 따로 센다. 없으면 []),
    conclusion_ko, whole_text_fields(판결문 전체에 언급이 없음을 '= none'으로 둘 수 있는 필드. 없으면 []),
    evaluative(평가적 원시 술어 필드 이름 전부 — findings에 나오면 안 되는 이름), rule_predicates(규칙 술어 이름 전부 — findings에 나오면 안 되는 이름),
    doctrines({키: {text, sources:[사건번호]}}), statutes(참조: 경로·조문·시행일. sha256은 data/statutes에 있으면 적는다).
@@ -105,6 +106,7 @@ const rr = await agent(`${BASE}
  2. '[법리]'로 표시된 규칙이 출처 판결문에 실제로 있는 법리인가. 판결문에 없는 법리는 지운다.
  3. World의 값 필드에 법적·평가적 판단이 숨어 있지 않은가(Bool/Option Bool/열거형으로 받는 '해당 여부'·'정당한 사유' 등). 있으면 원자 사실 규칙으로 풀거나 Prop 필드(평가적 원시 술어)로 옮기고 rules.json의 evaluative에 넣는다.
  4. rules.json의 evaluative·rule_predicates가 Rules.lean의 이름을 빠짐없이 담는가. goals가 issues.json의 old_expect 값 전부(와 undetermined)를 키로 가지는가. 목표가 평가적 원시 술어 하나를 그대로 되풀이하는 꼴이면 조문 구조대로 나눌 수 있는지 본다.
+ 4-1. 결론 전체가 아니라 요건 하나만 말하는 목표가 goals에 있으면 rules.json의 weak_goals에 빠짐없이 들어 있는가. 전제 하나를 그대로 되풀이해 닫히는 목표는 뺀다.
  5. sorry·axiom·native_decide가 없는가. World.base가 있는가.
 틀린 것은 직접 고치고 다시 컴파일한다: ${COMPILE_RULES}
 Rules.lean을 고쳤으면 시범 판결을 'python3 scripts/ledger/build.py ${A.area} <사건번호>'로 다시 만들고 lake env lean으로 컴파일한다. 깨지면 대장의 issues를 고친다(증명을 살리려고 전제를 더하지 않는다. 안 되면 미증명).

@@ -18,67 +18,67 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고 (소송대리인 법무법인(유한) 광장 담당변호사 손병준 외 1인)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 서대문세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2014. 11. 20. 선고 2014누53027 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고가 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "채권자취소권의 행사로 사해행위가 취소되고 일탈재산이 원상회복되더라도, 채무자가 일탈재산에 대한 권리를 직접 취득하는 것이 아니고 사해행위 취소의 효력이 소급하여 채무자의 책임재산으로 회복되는 것도 아니다(대법원 2000. 12. 8. 선고 98두11458 판결, 대법원 2006. 8. 24. 선고 2004다23127 판결, 대법원 2012. 8. 23. 선고 2012두8151 판결 등 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "따라서 재산을 증여받은 수증자가 사망하여 증여받은 재산을 상속재산으로 한 상속개시가 이루어졌다면, 이후 사해행위취소 판결에 의하여 그 증여계약이 취소되고 상속재산이 증여자의 책임재산으로 원상회복되었다고 하더라도, 수증자의 상속인은 국세기본법 제45조의2 제2항이 정한 후발적 경정청구를 통하여 상속재산에 대한 상속세 납세의무를 면할 수 없다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "원심은 그 판시와 같은 사실을 인정한 다음, 이 사건 토지를 증여받은 소외인이 사망하여 이 사건 토지를 상속재산으로 한 상속개시가 이루어진 이상, 이후에 신용보증기금이나 주식회사 신한은행의 사해행위취소 판결에 의하여 그 증여계약이 취소되고 이 사건 토지가 증여자의 책임재산으로 원상회복되어 강제집행까지 이루어졌다고 하더라도, 그러한 사유는 원고가 소외인의 상속인으로서 이 사건 토지를 상속재산에 포함하여 이루어진 상속세 부과처분에 대하여 국세기본법 제45조의2 제2항에서 정한 후발적 경정을 청구할 사유에 해당하지 아니하므로, 원고의 경정청구를 거부한 이 사건 처분이 적법하다는 취지로 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "앞서 본 법리와 기록에 비추어 살펴보면, 원심의 위와 같은 판단에 상고이유 주장과 같이 후발적 경정청구 사유에 관한 법리 등을 오해한 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자가 부담하도록 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "대법관 이기택(재판장) 박정화 김선수(주심) 이흥구",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -86,8 +86,46 @@
    "id": "2014두46485-1",
    "set": "validation",
    "old_expect": "denied",
-   "old_facts": "claim := .subsequent .relativeJudgment none",
-   "old_note": "사해행위취소·원상회복은 상대적 효력."
+   "old_note": "사해행위취소·원상회복은 상대적 효력.",
+   "court_conclusion": "denied",
+   "conclusion": {
+    "src": "s11",
+    "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이 후발적 경정청구 사유에 관한 법리 등을 오해한 잘못이 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "신용보증기금이나 주식회사 신한은행의 사해행위취소 판결에 의하여 그 증여계약이 취소되고",
+     "prop": "w.event = .ruling .fraudRevocation",
+     "note": "원심 판단을 소개한 문장이고 s11이 그 판단을 수긍했다. 원고가 든 사유가 이 사해행위취소 판결이라는 점은 같은 문장의 '그러한 사유는 … 후발적 경정을 청구할 사유에 해당하지 아니하므로'에서 나온다."
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "이 사건 토지를 증여받은 소외인이 사망하여 이 사건 토지를 상속재산으로 한 상속개시가 이루어진 이상",
+     "prop": "w.levy = .inheritanceOfGift",
+     "note": "세목이 상속세라는 점은 같은 문장의 '이 사건 토지를 상속재산에 포함하여 이루어진 상속세 부과처분'에 있다."
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "이 사건 토지를 상속재산에 포함하여 이루어진 상속세 부과처분",
+     "prop": "w.determined = true",
+     "note": "상속세 부과처분(과세표준과 세액의 결정)이 있었다는 구절이다. 증명에는 쓰지 않는다."
+    }
+   ],
+   "goal": "¬ SubsequentOk w",
+   "doctrines_used": [
+    "fraud_revocation"
+   ],
+   "status": "proved",
+   "proof": "have _ := hf.f3\napply not_subsequent_of_not_ground\nintro hg\nsimp [Ground, hf.f1, hf.f2] at hg",
+   "model": "event := .ruling .fraudRevocation\nlevy := .inheritanceOfGift\ndetermined := true",
+   "note": "대법원 판결문에는 날짜·청구인 신고 사실이 없다. 사유(사해행위취소 판결)와 세목(증여받은 재산을 상속재산으로 한 상속의 상속세)만으로 이 판결이 세운 법리(s9)에 따라 사유 불해당이 나온다.",
+   "same_case_doctrine": [
+    "fraud_revocation"
+   ]
   }
  ]
 }

@@ -14,10 +14,6 @@ import VerifiedJudgeKr.Crim.DefamationValidation
 import VerifiedJudgeKr.NTS.Limitation
 import VerifiedJudgeKr.NTS.LimitationLaws
 import VerifiedJudgeKr.NTS.LimitationCalibration
-import VerifiedJudgeKr.NTS.Refund
-import VerifiedJudgeKr.NTS.RefundLaws
-import VerifiedJudgeKr.NTS.RefundCalibration
-import VerifiedJudgeKr.NTS.RefundValidation
 import VerifiedJudgeKr.Copyright.Infringement
 import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
@@ -289,3 +285,5 @@ import VerifiedJudgeKr.Gift.PresumptionLaws
 import VerifiedJudgeKr.Gift.PresumptionCalibration
 import VerifiedJudgeKr.Gift.PresumptionValidation
 import VerifiedJudgeKr.Gift.PresumptionHoldout
+import VerifiedJudgeKr.NTS.Refund.Rules
+import VerifiedJudgeKr.NTS.Refund.Cases

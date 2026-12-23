@@ -9,6 +9,7 @@
   with_assess     그중 법원의 판단을 전제로 받은 쟁점 수
   assessments     받은 판단 전제의 개수(증명된 쟁점 기준)
   same_case       그중 같은 판결이 세운 법리로 증명한 쟁점 수
+  proved_weak     그중 목표가 결론의 요건 하나뿐인 쟁점 수(rules.json의 weak_goals. 법원이 그 요건만 판단한 쟁점)
   unproved        미증명(종류별)
 """
 import sys
@@ -37,6 +38,8 @@ def main():
                 n = len(it.get('assessments', []))
                 s['assessments'] += n
                 s['with_assess' if n else 'proved_pure'] += 1
+                if it.get('goal') in rules.get('weak_goals', []):
+                    s['proved_weak'] += 1
                 if it.get('same_case_doctrine'):  # proved only
                     s['same_case'] += 1
             else:
