@@ -18,82 +18,82 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고 1 외 4인  원고들  소송대리인 변호사 우창록 외 2인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 삼성세무서장 외 1인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1994.6.23. 선고 91구19250 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고들의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  원고들 소송대리인의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "1. 제1점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "국토이용관리법 소정의 거래신고구역 안의 토지를 양도하기 위하여 토지 등의 거래계약의 예정신고를 함에 있어 양도예정금액을 실지거래가액보다 낮게 허위신고하는 것은 같은 법 제21조의7 제1항 및 제33조 제4호 위반행위이고, 이는 실지거래가액에 의하여 과세할 수 있는 경우를 규정하고 있는 구 소득세법시행령(1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제2호 (마)목 소정의 “부동산을 양도함에 있어서 관계 법령에 위반한 경우”에 해당한다 할 것이며(당원 1993.6.25. 선고 93누5857 판결 참조), 위 소득세법시행령의 규정은 구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것) 제23조 제4항 제1호 단서, 제45조 제1항 제1호 단서 규정의 위임에 따른 것으로 모법에 근거가 없다거나 조세법률주의에 위배되어 무효라고는 인정되지 아니한다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "같은 취지의 원심판단은 옳고, 그와 다른 견해에서 원심을 비난하는 주장은 받아들일 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "그리고 내세우는 당원 판례(1991.12.24. 선고 91누4829 판결)는 사안을 달리하여 이 사건에 원용할 만한 것이 되지 못한다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "2. 제2점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "원심판결 이유에 의하면, 원심은 거시증거들에 의하여 이 사건 토지를 포함한 일대의 토지는 그 지역주민들이 1985년경부터 재개발사업지구로 지정받기 위하여 계속 노력을 하고 있던 토지인데, 원고들은 연고가 없던 자들로서 이를 대규모로 매입한 사실, 원고들이 이 사건 토지일대를 1986.3.21. 취득한 후 같은 해 7.19. 지역주민들의 재개발사업에 동의하여 1987.11.26. 이 사건 토지를 포함한 88,684㎡ 가 재개발사업구역으로 지정된 후에는 재개발사업에 적극적으로 참여하지 아니하고 이 사건 토지를 나대지로 방치하였다가 지가가 대폭 상승한 시점에서 취득한 토지의 대부분을 아파트분양권을 취득하려는 다수의 매수자들에게 매각처분한 사실, 원고들은 이 사건 토지를 취득한 지 약 3년 6개월만에 취득가액의 10배에 달하는 가액에 처분한 사실 등을 인정한 다음, 위에서 인정한 이 사건 토지의 취득 양도경위, 이용실태, 보유기간 등에 비추어 보면 이 사건 토지의 거래를 정상적인 경제행위로서 투기성이 없다고 볼 수 없다고 판단하였는바, 기록에 대조 검토하여 볼 때, 원심의 위 인정과 판단은 정당한 것으로 수긍이 되고 거기에 채증법칙 위배로 인한 사실오인이나 위 소득세법시행령 제170조 제4항 제2호 단서의 규정에 관한 법리오해의 위법이 있다고 볼 수 없다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s14",
    "text": "논지도 이유 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "3. 그러므로 상고를 모두 기각하고 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "대법관 지창권(재판장) 천경송(주심) 안용득 신성택",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -101,15 +101,127 @@
    "id": "94누9993-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19950407, assessed := .actual, decreeCase := some true",
-   "old_note": "양도예정금액 허위 저가신고는 국토이용관리법 위반으로 시행령 제170조 제4항 제2호 (마)목의 관계 법령 위반에 해당하고, 위 시행령은 구 소득세법 제23조 제4항 제1호 단서, 제45조 제1항 제1호 단서의 위임에 따른 것으로 무효가 아니라는 원심 판단을 지지. which는 판결이 양도가액·취득가액 조항을 함께 인용한 데 따름."
+   "old_note": "양도예정금액 허위 저가신고는 국토이용관리법 위반으로 시행령 제170조 제4항 제2호 (마)목의 관계 법령 위반에 해당하고, 위 시행령은 구 소득세법 제23조 제4항 제1호 단서, 제45조 제1항 제1호 단서의 위임에 따른 것으로 무효가 아니라는 원심 판단을 지지. which는 판결이 양도가액·취득가액 조항을 함께 인용한 데 따름.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s10",
+    "quote": "같은 취지의 원심판단은 옳고, 그와 다른 견해에서 원심을 비난하는 주장은 받아들일 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것) 제23조 제4항 제1호 단서",
+     "prop": "w.lawBefore = some 4281"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 소득세법시행령(1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제2호 (마)목",
+     "prop": "w.decreeBefore = some 13194"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "이 사건 토지를 취득한 지 약 3년 6개월만에",
+     "prop": "w.asset = .realty"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.transferDate = none",
+     "note": "양도일은 판결문에 없다('취득한 지 약 3년 6개월만에 … 처분'이라는 어림만 있다)."
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.assessDate = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법원은 거래계약 예정신고 때 양도예정금액을 낮게 허위신고하는 것이 구 시행령 제170조 제4항 제2호 (마)목의 관계 법령 위반에 해당하고 그 규정이 무효가 아니라는 원심 판단을 옳다고 했다. 그러나 판결문에는 (1) 원고들이 실제로 그런 허위신고를 했다는 인정사실 구절이 없고(s9는 일반론이고 s10은 '같은 취지의 원심판단'이라고만 한다), (2) 이 사건 토지가 국세청장이 정한 일정규모 이상(w.largeScale)이라는 구절이 없으며('대규모로 매입'은 그 기준을 말하는 것이 아니다), (3) 피고가 실지거래가액으로 과세했다는 처분 내용과 양쪽 실지거래가액의 금액도 없다. 그래서 DealKind w도 Lawful w도 증명하지 못한다. 시기(EraB w, 제12767호 이후)만 부분 증명했는데, 양도일이 없어 '제13194호로 개정되기 전의 것' 표기를 직전 판으로 읽는 근사에 기댄 것이다.",
+   "partial": {
+    "goal": "EraB w ∧ DecHas w 12767 19890801",
+    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f4, hf.f1], by simp [LawLacks, Lacks, hf.f4, hf.f1], Or.inl hf.f3⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f5, hf.f2]⟩\nexact ⟨hB, by simp [DecHas, Has, hf.f4, hf.f2]⟩"
+   },
+   "model": "lawBefore := some 4281\ndecreeBefore := some 13194",
+   "same_case_doctrine": []
   },
   {
    "id": "94누9993-2",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19950407, assessed := .actual, decreeCase := some true",
-   "old_note": "원고들이 1986.3.21. 연고 없이 대규모 취득 후 재개발에 참여하지 않고 나대지로 방치하다가 취득 약 3년 6개월 만에 취득가액의 10배에 처분한 사실에 비추어 투기성이 없다고 볼 수 없다는 원심 판단을 지지."
+   "old_note": "원고들이 1986.3.21. 연고 없이 대규모 취득 후 재개발에 참여하지 않고 나대지로 방치하다가 취득 약 3년 6개월 만에 취득가액의 10배에 처분한 사실에 비추어 투기성이 없다고 볼 수 없다는 원심 판단을 지지.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s13",
+    "quote": "원심의 위 인정과 판단은 정당한 것으로 수긍이 되고 거기에 채증법칙 위배로 인한 사실오인이나 위 소득세법시행령 제170조 제4항 제2호 단서의 규정에 관한 법리오해의 위법이 있다고 볼 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것) 제23조 제4항 제1호 단서",
+     "prop": "w.lawBefore = some 4281"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 소득세법시행령(1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제2호 (마)목",
+     "prop": "w.decreeBefore = some 13194"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "이 사건 토지를 취득한 지 약 3년 6개월만에",
+     "prop": "w.asset = .realty"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.transferDate = none",
+     "note": "양도일은 판결문에 없다('취득한 지 약 3년 6개월만에 … 처분'이라는 어림만 있다)."
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.assessDate = none"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "원고들이 이 사건 토지일대를 1986.3.21. 취득한 후",
+     "prop": "w.acqDate = some 19860321"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "이 사건 토지의 거래를 정상적인 경제행위로서 투기성이 없다고 볼 수 없다고 판단하였는바",
+     "prop": "¬ w.nonSpeculative",
+     "note": "원심 판단이고 같은 문장에서 대법원이 '원심의 위 인정과 판단은 정당한 것으로 수긍이 되고'라고 했다."
+    }
+   ],
+   "doctrines_used": [
+    "non_speculative"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이 쟁점에서 법원이 판단한 것은 제2호 단서(투기성 없는 거래의 제외)가 적용되지 않는다는 점이고, 이는 허용 목표가 아닌 ¬ DealExcluded w에 해당한다. Lawful w에는 과세관청이 쓴 기준(w.assessed), 거래 유형(DealKind w: 규모 기준·관계 법령 위반), 양쪽 실지거래가액의 확인(Found w)이 더 필요한데 판결문에 그 인정사실·금액 구절이 없다(취득가액의 10배라고만 한다). 투기성 없는 거래로 제외되지 않는다는 점만 부분 증명했다(시기는 양도일이 없어 시행령 표기에 기댔다).",
+   "partial": {
+    "goal": "EraB w ∧ ¬ DealExcluded w",
+    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f4, hf.f1], by simp [LawLacks, Lacks, hf.f4, hf.f1], Or.inl hf.f3⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f5, hf.f2]⟩\nexact ⟨hB, fun h => ha.a1 h.2.2⟩"
+   },
+   "model": "lawBefore := some 4281\ndecreeBefore := some 13194\nacqDate := some 19860321",
+   "same_case_doctrine": []
   }
  ]
 }

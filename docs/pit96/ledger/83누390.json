@@ -38,132 +38,132 @@
   {
    "id": "s1",
    "text": "【원고, 상 고 인】 임호수 외 3인  원고들 소송대리인 변호사 오세도",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 진주세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "대구고등법원 1983.5.31. 선고 82구233 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 원고들의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심이 확정한 바에 의하면, 원고 정인환과 원고 임호수, 민계숙, 임재숙의 피상속인인 소외 망 임광윤이가 1978.10.4소외 신주철로부터 진주시 상대동 298의 49대 156평 1홉중 101평 1홉을 매수하여 1979.9.12소외 김용수에게 양도하고도",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "당시 시행되던",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "소득세법 제95조 또는",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s12",
    "text": "제100조에 의한 자산양도 차익예정신고 또는 과세표준확정신고를 하지 아니하였으므로 피고는 실지거래가액이 불분명한 경우라 보고 기준시가에 의거 양도차익을 산출한 후 필요경비를 공제하고 이 사건 과세처분을 하였다",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s13",
    "text": "는 것인바 위",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s14",
    "text": "소득세법 제23조 제4항에 의하면 양도가액은 실지거래가액에 의하되 그 실지거래가액이 불분명한 경우에는 그 자산의 양도 당시의 기준시가에 의한다고 규정되어 있고",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s15",
    "text": "같은법시행령 제170조 제3항에 의하면",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s16",
    "text": "법 제23조 제1항 각호의 자산을 양도한 거주자가",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s17",
    "text": "법 제95조의 규정에 의하여 자산양도차익예정신고를 하지 아니함으로써 실지거래가액을 알 수 없는 때에는 당해 자산의 양도 당시의 기준시가로평가한 양도가액에서 취득 당시의 기준시가로 평가한 취득가액과 양도소득공제액(연 90만원을 한도로 하고 보유기간이 2년미만인 자산과 미등기 양도자산에 대하여는 이를 공제하지 아니한다)을 공제한 금액을 양도소득금액으로 한다고 규정되어 있고",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s18",
    "text": "같은 제4항에 의하면",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s19",
    "text": "제3항의 규정에 의하여 양도소득금액의 결정을 받은 거주자가 당해 양도소득에 대하여 과세표준확정신고를 한 때에는 실지거래가액에 따라 그 양도소득 금액을 결정할 수 있다고 규정 되어 있고",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s20",
    "text": "같은법 제95조 제1항에 의하면",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s21",
    "text": "제23조 제1항 각호에 규정하는 자산을 양도한 거주자는",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s22",
    "text": "동조 제2항의 규정에 의하여 계산한 양도차익을 그 양도일이 속하는 달의 다음달 말일까지 대통령이 정하는 바에 의하여 정부에 신고하여야 한다고 규정되어 있는바 이러한 규정취지에 비추어 이 사건 과세처분을 적법하다고 판단한 원심판결은 정당하다 할 것이고(",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s23",
    "text": "당원 1977.12.27. 선고 77누222 판결 및",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s24",
    "text": "1980.2.26. 선고 79누329 판결 참조)거기에 소론과 같은 채증법칙 위반의 위법이 있다고 할 수 없으므로 논지는 채용할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s25",
    "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자들의 부담으로 하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s26",
    "text": "대법관 이회창(재판장) 이일규 이성렬 전상석",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -171,8 +171,75 @@
    "id": "83누390-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19790912, assessed := .standard, actualKnown := some false, filedActual := some false",
-   "old_note": "1978. 10. 4. 매수한 토지를 1979. 9. 12. 양도하고 예정신고·확정신고를 하지 않아 실지거래가액이 불분명하다고 보아 기준시가로 양도차익을 산출하고 필요경비를 공제한 처분이 적법하다는 원심을 지지했다."
+   "old_note": "1978. 10. 4. 매수한 토지를 1979. 9. 12. 양도하고 예정신고·확정신고를 하지 않아 실지거래가액이 불분명하다고 보아 기준시가로 양도차익을 산출하고 필요경비를 공제한 처분이 적법하다는 원심을 지지했다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s22",
+    "quote": "이러한 규정취지에 비추어 이 사건 과세처분을 적법하다고 판단한 원심판결은 정당하다 할 것이고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "1979.9.12소외 김용수에게 양도하고도",
+     "prop": "w.transferDate = some 19790912"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "자산양도 차익예정신고 또는 과세표준확정신고를 하지 아니하였으므로",
+     "prop": "w.prelim = .none"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "자산양도 차익예정신고 또는 과세표준확정신고를 하지 아니하였으므로",
+     "prop": "w.final = .none"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "기준시가에 의거 양도차익을 산출한 후 필요경비를 공제하고 이 사건 과세처분을 하였다",
+     "prop": "w.assessed = .standard"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "진주시 상대동 298의 49대 156평 1홉중 101평 1홉을 매수하여",
+     "prop": "w.asset = .realty"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "소외 신주철로부터",
+     "prop": "w.acquiredFrom = .individual"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "소외 김용수에게 양도",
+     "prop": "w.transferredTo = .individual"
+    },
+    {
+     "name": "f8",
+     "src": "m1",
+     "quote": "구 소득세법(1978.12.5 법률 제3098호) 제23조",
+     "prop": "w.lawAsOf = some 3098"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "presumption_rebuttable"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "1975~1982년 양도분의 기준시가 과세가 적법하려면 실지거래가액이 확인되지 않아야 하는데(OldStandardGround의 Unclear), 판결문에는 '피고는 실지거래가액이 불분명한 경우라 보고'라는 과세관청이 본 내용만 있고 법원이 실지거래가액을 확인할 수 없다고 인정한 구절이 없다. 법원은 무신고와 시행령 제170조 제3항의 취지만으로 처분을 적법하다고 했다. 시기(1979. 9. 12. 양도, 법률 제3271호 전)와 무신고는 부분 증명했다.",
+   "partial": {
+    "goal": "OldActualEra w ∧ Law1975 w ∧ NoFiling w",
+    "proof": "refine ⟨?_, ?_, hf.f2, hf.f3⟩\n· simp [OldActualEra, LawLacks, Lacks, hf.f1]\n· simp [Law1975, LawLacks, Lacks, hf.f1]"
+   },
+   "model": "transferDate := some 19790912\nlawAsOf := some 3098",
+   "same_case_doctrine": []
   }
  ]
 }

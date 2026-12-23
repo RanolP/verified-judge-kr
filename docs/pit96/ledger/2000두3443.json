@@ -18,57 +18,57 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고 (소송대리인 법무법인 화백 담당변호사 박현순 외 1인)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 제주세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 광주고법 2000. 4. 7. 선고 (제주)99누198 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것) 제23조 제4항 제1호, 제45조 제1항 제1호 (가)목에 의하면, 제23조 제1항 제1호 등의 규정에 의한 자산의 경우 양도가액 또는 취득가액은 당해 자산의 양도 당시의 기준시가에 의하되, 다만 대통령령이 정하는 경우에는 실지거래가액에 의하도록 규정하고 있고, 이에 따라 구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것) 제170조 제4항 제3호에서는, 실지거래가액에 의할 수 있는 예외적 경우의 하나로서 '양도자가 법 제95조 또는 법 제100조의 규정에 의한 신고시 실지거래가액에 의하여 신고한 경우'를 들고 있는바, 이들 규정은 일정한 자산을 양도한 경우에 그 양도차익 산정에 관하여 기준시가 과세원칙에 대한 실질과세의 예외로서 납세의무자가 기준시가에 의한 양도차익의 산정으로 말미암아 실지거래가액에 의한 경우보다 불이익을 받지 아니하도록 보완하기 위한 규정으로 해석되므로, 일정한 자산을 양도한 경우에 그 자산의 양도차익 예정신고 또는 과세표준 확정신고시 양도자가 실지거래가액이라 하여 신고한 가액이 실지거래가액으로 확인되면 그 실지의 양도 및 취득가액에 의하여 양도차익을 산정하되, 위와 같은 신고가 없거나 신고가 있더라도 그 신고한 가액이 실지거래가액으로 확인되지 아니하면 기준시가에 의하여 양도차익을 산정하여야 하고, 비록 달리 실지거래가액이 확인되더라도 실지거래가액에 의할 것은 아니라 할 것이고(대법원 1996. 5. 10. 선고 95누13807 판결, 2000. 4. 25. 선고 99두9421 판결 등 참조), 기준시가에 의하여 산정하는 경우에도 실질과세원칙에 비추어 볼 때 양도차익이 실지양도가액의 범위를 넘을 수는 없다 할 것이다(대법원 1987. 12. 22. 선고 87누483 판결, 1997. 2. 11. 선고 96누860 판결 등 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s8",
    "text": "원심판결 이유에 의하면, 원심은, 원고가 양도소득세과세표준확정신고시 제출한 증빙서류에 의하여 원고가 주장하는 판시 각 토지 및 건물의 취득가액과 양도가액이 실지거래가액으로 확인되는지 여부에 관하여, 판시와 같은 이유로 원고가 증빙서류로 제출한 매매계약서(갑 제10호증)에 의하여 원고가 주장하는 이 사건 각 토지의 취득가액 금 7,750,000원을 실지거래가액이라고 인정하기 어렵고, 각 매매계약서(갑 제14호증, 갑 제18호증) 및 각 각서(갑 제15호증의 1, 갑 제19호증)만으로 원고가 이 사건 각 건물의 실지취득가액이라고 주장하는 금액에 관하여 신빙성 있는 자료가 제출된 것으로 볼 수 없으며, 각 매매계약서(갑 제7호증, 갑 제8호증)는 이 사건 각 토지 및 건물의 실지거래가액에 관한 신빙성 있는 증빙자료가 되지 못한다고 하여 기준시가를 적용하여 양도소득세를 부과한 이 사건 처분은 적법하다고 판단하고, 나아가 이 사건 소송과정에 있어서도 이 사건 각 토지 및 건물의 실지양도가액이 확인되지 아니하는 이상 기준시가에 의한 양도차익이 실지양도가액을 초과하는지 여부도 따져 볼 필요가 없다고 하여 이 사건 양도소득세액을 계산함에 있어 실지거래가액 내에서 양도차익을 계산하여야 한다는 원고의 주장을 배척하고 있다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "기록과 관계 법령에 비추어 살펴보면, 원심의 사실인정과 판단은 정당한 것으로 수긍이 되고, 거기에 상고이유로 주장하는 바와 같이 채증법칙을 위배하고 심리를 다하지 아니하여 사실을 오인하였거나 실지거래가액에 관한 법리를 오해한 위법이 있다고 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 송진훈(재판장) 변재승 윤재식(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -76,15 +76,109 @@
    "id": "2000두3443-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20020628, assessed := .standard, decreeCase := some false, actualKnown := some false, filedActual := some true",
-   "old_note": "원고가 확정신고시 제출한 매매계약서·각서 등이 토지·건물 실지거래가액의 신빙성 있는 증빙이 되지 못한다고 보아 기준시가로 과세한 처분이 적법하다는 원심을 지지하고 원고 상고를 기각하였다."
+   "old_note": "원고가 확정신고시 제출한 매매계약서·각서 등이 토지·건물 실지거래가액의 신빙성 있는 증빙이 되지 못한다고 보아 기준시가로 과세한 처분이 적법하다는 원심을 지지하고 원고 상고를 기각하였다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심의 사실인정과 판단은 정당한 것으로 수긍이 되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "기준시가를 적용하여 양도소득세를 부과한 이 사건 처분",
+     "prop": "w.assessed = .standard"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "판시 각 토지 및 건물의 취득가액과 양도가액",
+     "prop": "w.asset = .realty"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것) 제23조 제4항 제1호",
+     "prop": "w.lawBefore = some 4803"
+    },
+    {
+     "name": "f4",
+     "src": "m1",
+     "quote": "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것) 제170조 제4항 제3호",
+     "prop": "w.decreeBefore = some 14467"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.transferDate = none"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "원고가 양도소득세과세표준확정신고시 제출한 증빙서류",
+     "prop": "w.docsByFinalDeadline = true"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawAsOf = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeAsOf = none"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "각 매매계약서(갑 제7호증, 갑 제8호증)는 이 사건 각 토지 및 건물의 실지거래가액에 관한 신빙성 있는 증빙자료가 되지 못한다고 하여",
+     "prop": "¬ w.filingConfirmed",
+     "note": "원심의 판단이고 s9에서 대법원이 '원심의 사실인정과 판단은 정당'하다고 수긍했다."
+    }
+   ],
+   "goal": "Lawful w",
+   "doctrines_used": [
+    "filed_must_confirm"
+   ],
+   "status": "proved",
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f5, hf.f3], by simp [LawLacks, Lacks, hf.f5, hf.f3], Or.inl hf.f2⟩\nhave hD : ¬ EraD w := by\n  intro h\n  have h2 := h.2\n  simp [LawHas, Has, hf.f5, hf.f3, hf.f7] at h2\nhave hP : ¬ PublicGround w := by\n  intro h\n  have h2 := h.2.1\n  simp [DecLacks, Lacks, hf.f5, hf.f4, hf.f8] at h2\nsimp only [Lawful, hf.f1]\nexact Or.inl ⟨hS, not_filing_of_not_confirmed w hD ha.a1, hP⟩",
+   "note": "법인 등과의 거래 사유(구 시행령 제170조 제4항 제1호, 제12767호로 삭제)가 없다는 점은 '대통령령 제14467호로 전문 개정되기 전의 것' 표기에서 끌어냈다. 양도일이 판결문에 없어 '개정되기 전의 것' 표기를 그 직전 판으로 읽어 시기를 정했다(rules_notes의 근사). 사람이 다시 봐야 한다.",
+   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ndocsByFinalDeadline := true",
+   "same_case_doctrine": []
   },
   {
    "id": "2000두3443-2",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20020628, assessed := .standard, actualKnown := some false, filedActual := some true",
-   "old_note": "기준시가로 산정하는 경우에도 양도차익이 실지양도가액을 넘을 수 없다는 법리는 있으나, 소송과정에서도 실지양도가액이 확인되지 않으므로 그 초과 여부를 따질 필요가 없다며 원고 주장을 배척한 원심을 지지하였다."
+   "old_note": "기준시가로 산정하는 경우에도 양도차익이 실지양도가액을 넘을 수 없다는 법리는 있으나, 소송과정에서도 실지양도가액이 확인되지 않으므로 그 초과 여부를 따질 필요가 없다며 원고 주장을 배척한 원심을 지지하였다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심의 사실인정과 판단은 정당한 것으로 수긍이 되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "이 사건 소송과정에 있어서도 이 사건 각 토지 및 건물의 실지양도가액이 확인되지 아니하는 이상",
+     "prop": "w.transferPrice = none",
+     "note": "원심의 인정이고 s9에서 대법원이 수긍했다."
+    }
+   ],
+   "assessments": [],
+   "goal": "¬ CeilingExceeded w",
+   "doctrines_used": [
+    "ceiling"
+   ],
+   "status": "proved",
+   "proof": "intro h\nrcases h with ⟨g, p, _, hp, _⟩ | ⟨t, p, a, _, hp, _⟩ <;> simp [hf.f1] at hp",
+   "model": "",
+   "same_case_doctrine": []
   }
  ]
 }

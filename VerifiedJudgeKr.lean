@@ -28,11 +28,6 @@ import VerifiedJudgeKr.PIT.TransferLaws
 import VerifiedJudgeKr.PIT.TransferCalibration
 import VerifiedJudgeKr.PIT.TransferValidation
 import VerifiedJudgeKr.PIT.TransferHoldout
-import VerifiedJudgeKr.PIT.Basis
-import VerifiedJudgeKr.PIT.BasisLaws
-import VerifiedJudgeKr.PIT.BasisCalibration
-import VerifiedJudgeKr.PIT.BasisValidation
-import VerifiedJudgeKr.PIT.BasisHoldout
 import VerifiedJudgeKr.PIT.IncomeClass
 import VerifiedJudgeKr.PIT.IncomeClassLaws
 import VerifiedJudgeKr.PIT.IncomeClassCalibration
@@ -227,3 +222,5 @@ import VerifiedJudgeKr.PIT.OneHouse.Rules
 import VerifiedJudgeKr.PIT.OneHouse.Cases
 import VerifiedJudgeKr.Gift.Valuation.Rules
 import VerifiedJudgeKr.Gift.Valuation.Cases
+import VerifiedJudgeKr.PIT.Basis.Rules
+import VerifiedJudgeKr.PIT.Basis.Cases

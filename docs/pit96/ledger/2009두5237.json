@@ -43,127 +43,127 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 구로세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2009. 3. 25. 선고 2008누27591 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "원심판결을 파기하고, 사건을 서울고등법원에 환송한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것, 이하 같다) 제96조 제1항 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s8",
    "text": "제97조 제1항 제1호 (가)목은,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s9",
    "text": "같은 법 제94조 제1항 제1호 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "제2호의 규정에 의한 자산의 양도가액 및 취득가액은 원칙적으로 기준시가에 의하도록 규정하면서, 예외적으로 실지거래가액에 의하는 경우의 하나로",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "같은 법 제96조 제1항 제6호 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s12",
    "text": "제97조 제1항 제1호 (가)목 단서에서 ‘양도자가 양도 당시 및 취득 당시의 실지거래가액을 증빙서류와 함께 양도소득과세표준 확정신고기한까지 납세지 관할세무서장에게 신고하는 경우’를 규정하는 한편,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s13",
    "text": "같은 법 제114조 제4항은 그 단서(이하 ‘이 사건 단서 규정’이라 한다)에서 “거주자가",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s14",
    "text": "제96조 제1항 제6호 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s15",
    "text": "제97조 제1항 제1호 (가)목 단서의 규정에 의하여 양도소득과세표준 예정신고 또는 확정신고를 한 경우로서 당해 신고가액이 사실과 달라 납세지 관할세무서장 또는 지방국세청장이 실지거래가액을 확인한 때에는 그 확인된 가액을 양도가액 또는 취득가액으로 하여 양도소득과세표준과 세액을 경정한다.”라고 규정하고 있다.",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s16",
    "text": "구 소득세법 제96조 제1항 제6호,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s17",
    "text": "제97조 제1항 제1호 (가)목 단서가 기준시가 과세원칙의 예외로서 실지거래가액에 의하여 신고할 수 있는 종기를 양도소득과세표준 확정신고기한까지로 규정하고 있는 취지, 양도소득과세표준 예정신고와 확정신고의 관계 등에 비추어 보면, 이 사건 단서 규정 소정의 ‘",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s18",
    "text": "제96조 제1항 제6호 및",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s19",
    "text": "제97조 제1항 제1호 가목 단서의 규정에 의하여 양도소득과세표준 예정신고 또는 확정신고를 한 경우’라 함은 양도소득과세표준 확정신고기한까지 실지거래가액에 의한 양도소득과세표준 예정신고 또는 확정신고의 효력이 유지되고 있는 경우를 의미한다고 봄이 타당하다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s20",
    "text": "따라서 양도자가 실지거래가액에 의하여 양도소득과세표준 예정신고를 한 후 확정신고기한 내에 기준시가에 의하여 양도소득과세표준 확정신고를 함으로써 양도소득과세표준 예정신고의 효력이 소멸한 경우에는 당초 예정신고한 가액이 사실과 달라 관할세무서장 등이 실지거래가액을 확인하였다고 하더라도 그 확인된 가액에 의하여 양도소득과세표준과 세액을 경정할 수 없다고 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s21",
    "text": "그리고 이 경우 과세관청이 실지거래가액을 확인한 후에 양도자가 기준시가에 의하여 양도소득과세표준 확정신고를 하였다는 이유만으로 그 확정신고가 효력이 없다고 할 수도 없다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s22",
    "text": "그럼에도 원심은 양도자가 사실과 다른 실지거래가액에 의하여 양도소득과세표준 예정신고를 한 후 과세관청이 이 사건 단서 규정에 따라 실지거래가액을 확인한 경우에는 이로써 이 사건 단서 규정의 적용요건을 충족하게 되고, 그 후 납세자가 확정신고기한 전에 다시 기준시가에 의하여 양도소득과세표준 확정신고를 하였다고 하더라도 그 확정신고는 효력이 없다는 이유로, 피고가 확인된 실지거래가액에 의하여 양도소득과세표준과 세액을 산정하여 한 이 사건 처분이 적법하다고 판단하고 말았으니, 이러한 원심판결에는 이 사건 단서 규정의 적용요건 및 양도소득과세표준 확정신고의 효력 등에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s23",
    "text": "이 점을 지적하는 상고이유의 주장은 이유 있다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s24",
    "text": "그러므로 원심판결을 파기하고, 사건을 다시 심리·판단하게 하기 위하여 원심법원에 환송하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s25",
    "text": "대법관 김영란(재판장) 이홍훈 김능환(주심) 민일영",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -171,8 +171,71 @@
    "id": "2009두5237-1",
    "set": "calibration",
    "old_expect": "unlawful",
-   "old_facts": "date := 20100429, assessed := .actual, decreeCase := some false, actualKnown := some true, filedActual := some false",
-   "old_note": "제114조 제4항 단서의 '실가 예정신고 또는 확정신고를 한 경우'는 확정신고기한까지 실가 신고의 효력이 유지되는 경우를 말하므로, 실가 예정신고 후 기한 내 기준시가 확정신고로 예정신고 효력이 소멸하면 확인된 실가로 경정할 수 없고, 과세관청의 실가 확인 후의 확정신고라 하여 무효도 아니다. 확인된 실가로 한 처분을 적법하다 본 원심을 파기환송하였다. t"
+   "old_note": "제114조 제4항 단서의 '실가 예정신고 또는 확정신고를 한 경우'는 확정신고기한까지 실가 신고의 효력이 유지되는 경우를 말하므로, 실가 예정신고 후 기한 내 기준시가 확정신고로 예정신고 효력이 소멸하면 확인된 실가로 경정할 수 없고, 과세관청의 실가 확인 후의 확정신고라 하여 무효도 아니다. 확인된 실가로 한 처분을 적법하다 본 원심을 파기환송하였다. t",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s22",
+    "quote": "이러한 원심판결에는 이 사건 단서 규정의 적용요건 및 양도소득과세표준 확정신고의 효력 등에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s22",
+     "quote": "피고가 확인된 실지거래가액에 의하여 양도소득과세표준과 세액을 산정하여 한 이 사건 처분",
+     "prop": "w.assessed = .actual"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것)",
+     "prop": "w.lawBefore = some 7837"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.transferDate = none"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.assessDate = none"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeAsOf = none"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawAsOf = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "effective_filing"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 이 사건의 인정사실 문장이 없다. 원고가 실지거래가액으로 예정신고한 뒤 확정신고기한 안에 기준시가로 확정신고했다는 점은 법리 문장(s20)과 원심의 이유를 일반적인 말(\"양도자가 … 납세자가 … 하였다고 하더라도\")로 옮긴 구절(s22)에만 있고, 법원이 원고에 관해 인정한 사실로 적혀 있지 않다. 자산의 종류, 양도일도 없다. Unlawful w에는 거래 사유가 없다는 점(¬ DealGround w)도 필요한데 그 구절도 없다. 대법원은 법리오해로 파기환송했다. 확정신고가 기준시가 신고이면(w.final = .standard) 신고 사유가 없다는 조건문만 부분 증명했다.",
+   "partial": {
+    "goal": "w.final = .standard → ¬ FilingGround w",
+    "proof": "intro hfin g\ncases g with\n| docs hB _ _ _ =>\n  have h := hB.2\n  simp [Dec1996Off, Lacks, hf.f4, hf.f5, hf.f6] at h\n| filed94 hB _ _ _ =>\n  have h := hB.2\n  simp [Dec1996Off, Lacks, hf.f4, hf.f5, hf.f6] at h\n| filed96 hC _ _ =>\n  have h := hC.2.2\n  simp [LawLacks, Lacks, hf.f3, hf.f2, hf.f7] at h\n| filed00 _ he _ =>\n  simp [EffectiveActualFiling, hfin] at he"
+   },
+   "model": "assessed := .actual\nlawBefore := some 7837",
+   "same_case_doctrine": [
+    "effective_filing"
+   ]
   }
  ]
 }
