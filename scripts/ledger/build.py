@@ -33,6 +33,10 @@
  4. findings의 prop에는 평가적 술어·규칙 술어가 나오지 않는다(원자 사실만).
  5. goal은 court_conclusion에 허용된 목표 가운데 하나다.
  6. proof·model에 sorry, axiom, native_decide 등이 없다.
+ 7. 하급심 문장(a…: 원심, b…: 제1심)을 출처로 쓰는 명제에는 accepted가 있다.
+    {"how": "affirmed", "src": "s12", "quote": "…"}   # 상급심이 그 인정을 수긍한 구절
+    {"how": "undisturbed", "note": "…"}                # 상고이유로 다투어지지 않았고 파기되지 않았다는 설명
+    상급심이 파기했거나 받아들이지 않은 인정은 쓸 수 없다.
 """
 import re, sys
 from common import *
@@ -59,9 +63,9 @@ class Bad(Exception):
 def expand(ids):
     out = []
     for x in ids:
-        m = re.fullmatch(r's(\d+)-s(\d+)', x)
+        m = re.fullmatch(r'([sab])(\d+)-\1(\d+)', x)
         if m:
-            out += [f's{i}' for i in range(int(m.group(1)), int(m.group(2)) + 1)]
+            out += [f'{m.group(1)}{i}' for i in range(int(m.group(2)), int(m.group(3)) + 1)]
         else:
             out.append(x)
     return out
@@ -77,10 +81,11 @@ def merge(led, ann):
                 raise Bad(f'{i}에 분류가 둘: {cls[i]}, {c}')
             cls[i] = c
     for s in led['sentences']:
-        if s['id'][0] == 's':
-            if s['id'] not in cls:
+        if s['id'][0] != 'm':
+            if s['id'] in cls:
+                s['class'] = cls.pop(s['id'])
+            elif s.get('class') is None:
                 raise Bad(f'{s["id"]}에 분류가 없음')
-            s['class'] = cls.pop(s['id'])
     if cls:
         raise Bad(f'없는 문장 번호: {sorted(cls)}')
     old = {i['id']: i for i in led['issues']}
@@ -105,6 +110,8 @@ def check(led, rules):
     src_path = PK / led['source']
     if src_path.exists():
         _, sents, sha = split_judgment(src_path)
+        for ls in led.get('lower_sources', []):
+            sents += split_judgment(PK / ls['source'], ls['key'])[1]
         if [(s['id'], s['text']) for s in sents] != [(s['id'], s['text']) for s in led['sentences']]:
             raise Bad('대장의 문장이 원문과 다름')
     for s in led['sentences']:
@@ -118,6 +125,19 @@ def check(led, rules):
             raise Bad(f'{where}: 없는 문장 {p.get("src")}')
         if not p.get('quote') or norm(p['quote']) not in norm(sent[p['src']]['text']):
             raise Bad(f'{where}: quote가 {p["src"]}의 부분 문자열이 아님: {p.get("quote")!r}')
+        if p['src'][0] in 'ab':
+            # 하급심 문장을 전제로 쓰려면 상급심이 그 인정을 파기·배척하지 않았다는 근거를 적는다.
+            acc = p.get('accepted') or {}
+            if acc.get('how') not in ('affirmed', 'undisturbed'):
+                raise Bad(f'{where}: 하급심 출처에는 accepted.how (affirmed|undisturbed)가 있어야 함')
+            if sent[p['src']]['class'] not in ('fact', 'judgment'):
+                raise Bad(f'{where}: 하급심 출처 {p["src"]}가 {sent[p["src"]]["class"]} 분류임')
+            if acc['how'] == 'affirmed':
+                if acc.get('src', '')[:1] != 's' or acc['src'] not in sent or \
+                        norm(acc.get('quote', '')) not in norm(sent[acc['src']]['text']) or not acc.get('quote'):
+                    raise Bad(f'{where}: accepted(affirmed)에는 대법원 문장 src와 quote가 있어야 함')
+            elif not acc.get('note'):
+                raise Bad(f'{where}: accepted(undisturbed)에는 다투어지지 않았다는 설명 note가 있어야 함')
 
     for it in led['issues']:
         w = it['id']
@@ -192,9 +212,12 @@ def indent(t, n):
 def render(led, rules):
     sent = {s['id']: s for s in led['sentences']}
     W, base = rules['world'], rules['base']
+    lower = {ls['key']: ls for ls in led.get('lower_sources', [])}
     o = [f'import {rules["rules_module"]}', '', '/-!',
          f'# {led["court"]} {led["date"]} 선고 {led["case"]} ({led["title"]})', '',
          f'원문: precedent-kr `{led["source"]}` (sha256 `{led["source_sha256"][:16]}…`).',
+         *[f'{ls["level"]}: {ls["court"]} {ls["date"]} 선고 {ls["case"]}, precedent-kr `{ls["source"]}` '
+           f'(sha256 `{ls["source_sha256"][:16]}…`).' for ls in led.get('lower_sources', [])],
          f'문장 대장: `docs/{led["area"]}/ledger/{led["case"]}.json` (판결문의 모든 문장과 분류).', '',
          '**에이전트가 옮긴 명제다. 사람 검토 전이다.**',
          '이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.', '-/', '',
@@ -223,6 +246,14 @@ def render(led, rules):
             for p in ps:
                 if p['src'] == 'whole':
                     q = '[판결문 전체] 해당 표기가 없다.'
+                elif p['src'][0] in lower:
+                    ls, acc = lower[p['src'][0]], p['accepted']
+                    q = f'[{ls["level"]} {ls["court"]} {ls["date"]} 선고 {ls["case"]} · {p["src"]}] 원문: ' \
+                        f'"{doc(norm(p["quote"]))}"\n  '
+                    if acc['how'] == 'affirmed':
+                        q += f'상급심이 수긍함: [{acc["src"]}] "{doc(norm(acc["quote"]))}"'
+                    else:
+                        q += f'상급심에서 파기·배척되지 않음: {doc(norm(acc["note"]))}'
                 else:
                     q = f'[{p["src"]}] 원문: "{doc(norm(p["quote"]))}"'
                 o += [f'  /-- {q} -/', f'  {p["name"]} : {p["prop"]}']

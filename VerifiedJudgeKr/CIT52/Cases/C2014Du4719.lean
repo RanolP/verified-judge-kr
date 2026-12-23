@@ -4,6 +4,8 @@ import VerifiedJudgeKr.CIT52.Rules
 # 대법원 2014-08-26 선고 2014두4719 (법인세부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2014-08-26_2014두4719.md` (sha256 `44e4c324eedf9090…`).
+원심: 서울고등법원 2014-02-12 선고 2013누11415, precedent-kr `세무/하급심/서울고등법원_2014-02-12_2013누11415.md` (sha256 `fcb3dedf4e624e14…`).
+제1심: 서울행정법원 2013-04-05 선고 2012구합32383, precedent-kr `세무/하급심/서울행정법원_2013-04-05_2012구합32383.md` (sha256 `ab054961864d4233…`).
 문장 대장: `docs/cit52/ledger/2014두4719.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,10 +24,10 @@ namespace I2
 법원의 결론: 부당행위계산으로 부인한다
 [s16] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍이 가고"
 
-**미증명** (no_facts): 미수금에 대해 실제 받은 이자(거래가액)와 시가 이자율을 말하는 구절이 없어 Below w를 세울 수 없다. 경제적 합리성 결여도 원심의 '정당한 사유 없이 지연'이라는 표현만 있고 대법원은 '판시와 같은 사정'을 옮기지 않은 채 원심 판단을 수긍했을 뿐이라 ¬ w.rational로 받지 않았다. 이 쟁점에 적용된 시행령 표기(제21302호 개정 전)는 법리 문장 s13에만 있어 옮기지 않았다.
+**미증명** (no_facts): 하급심에서 미수금에 대해 이자를 받지 않았다는 인정(a31)은 가져왔으나, 이 미수금(2005~2009 사업연도)의 인정이자에 적용된 시가 이자율과 기산일(loanDate)·사업연도별 적용 시행령을 말하는 구절이 하급심에도 없어 Below w를 세울 수 없다(연 9%는 상고이유 제3점의 대여금에 관한 것이다). 특수관계도 하급심 역시 '특수관계자인 남광건설'(b19)이라고만 적고 출자비율·임원 지위를 적지 않아 판단 전제로 둔다. 경제적 합리성 결여는 원심·제1심 모두 '정당한 사유 없이 지연'이라고만 판단했고(a31, b81) 대법원도 그 판단을 수긍했을 뿐이라 ¬ w.rational로 받지 않았다. 이 쟁점에 적용된 시행령 표기(제21302호 개정 전)는 법리 문장(s13, a30, b80)에만 있어 옮기지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법(2010. 12. 30. 법률 제10423호로 개정되기 전의 것) 제52조" -/
   f1 : w.lawBefore = some 10423
@@ -33,6 +35,9 @@ structure Findings (w : World) : Prop where
   f2 : w.form = .nonCollection
   /-- [s14] 원문: "로부터 받아야 할 김해 아파트 공사 미수금 및 제주 골프장 공사 미수금" -/
   f3 : w.claimHeld = true
+  /-- [원심 서울고등법원 2014-02-12 선고 2013누11415 · a31] 원문: "이에 대한 지연 이자도 받지 않은 점"
+  상급심이 수긍함: [s16] "원심의 위와 같은 판단은 정당한 것으로 수긍이 가고" -/
+  f4 : w.price = 0
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -47,7 +52,7 @@ def model : World :=
     tiesFromTaxpayer := [.officerOrEmployee] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -4,6 +4,7 @@ import VerifiedJudgeKr.CIT52.Rules
 # 대법원 2012-11-29 선고 2010두19294 (법인세부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2012-11-29_2010두19294.md` (sha256 `e0721502e04a8c41…`).
+원심: 대구고등법원 2010-08-13 선고 2009누2291, precedent-kr `세무/하급심/대구고등법원_2010-08-13_2009누2291.md` (sha256 `237174e820443014…`).
 문장 대장: `docs/cit52/ledger/2010두19294.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -37,8 +38,9 @@ structure Findings (w : World) : Prop where
   f5 : w.loanDate = 20010607
   /-- [s9] 원문: "이자율 연 8%" -/
   f6 : w.price = 800
-  /-- [s9] 원문: "그가 소유하고 있는 상장주식인 원고의 주식 180만 주" -/
-  f7 : w.tiesFromTaxpayer = [.shareholder { listed := true }]
+  /-- [원심 대구고등법원 2010-08-13 선고 2009누2291 · a48] 원문: "원고의 보통주 180만주(전체발행주식수의 62.9%)"
+  상급심에서 파기·배척되지 않음: 원심 인정사실 (2). 대법원도 s9에서 원심이 인정한 사실로 "그가 소유하고 있는 상장주식인 원고의 주식 180만 주"를 그대로 적었고, 상고이유는 업무무관 가지급금 해당 여부·경제적 합리성·재조사만 다투었으며 대성산업의 주식 보유와 특수관계는 다투어지지 않았다(s14는 특수관계 있는 대성산업에 대한 대여라는 원심 판단을 수긍). 파기 사유는 경제적 합리성 판단(s19, s20)과 재조사(s29, s30)다. -/
+  f7 : w.tiesFromTaxpayer = [.shareholder { permille := some 629, listed := true }]
   /-- [s10] 원문: "국세청장이 고시한 당좌대출이자율(2001년 11%, 2002년 이후에는 9%)" -/
   f8 : w.overdraftRate = 1100
 
@@ -62,7 +64,7 @@ def model : World :=
     actDate := 20010607
     loanDate := 20010607
     price := 800
-    tiesFromTaxpayer := [.shareholder { listed := true }]
+    tiesFromTaxpayer := [.shareholder { permille := some 629, listed := true }]
     overdraftRate := 1100
     rational := True }
 

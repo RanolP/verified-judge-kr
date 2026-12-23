@@ -4,6 +4,8 @@ import VerifiedJudgeKr.CIT52.Rules
 # 대법원 2018-07-20 선고 2015두39842 (경정청구거부처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2018-07-20_2015두39842.md` (sha256 `ecac49a4b784bb58…`).
+원심: 대전고등법원 2015-01-29 선고 2014누10668, precedent-kr `세무/하급심/대전고등법원_2015-01-29_2014누10668.md` (sha256 `aa269ef5d0107bd0…`).
+제1심: 대전지방법원 2014-05-21 선고 2013구합100339, precedent-kr `세무/하급심/대전지방법원_2014-05-21_2013구합100339.md` (sha256 `a5cd967cb2e9f470…`).
 문장 대장: `docs/cit52/ledger/2015두39842.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -23,7 +25,7 @@ namespace I1
 [s50] 원문: "원고가 후순위차입금 이자율을 연 16%로 정한 것이 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 없는 비정상적인 것이라고 보기 어렵다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법(2011. 12. 31. 법률 제11128호로 개정되기 전의 것) 제52조" -/
   f1 : w.lawBefore = some 11128
@@ -33,6 +35,9 @@ structure Findings (w : World) : Prop where
   f3 : w.form = .borrowing
   /-- [s22] 원문: "그 다음 날부터 2012년 말까지는 연 16%" -/
   f4 : w.price = 1600
+  /-- [원심 대전고등법원 2015-01-29 선고 2014누10668 · a17] 원문: "같은 날 주주이던 소외 1 회사로부터 1,822.5억 원을"
+  상급심이 수긍함: [s21] "위 주주들로부터 후순위로 차입하는 후순위대출약정을 체결하였고" -/
+  f5 : ∃ h : Holding, Tie.shareholder h ∈ w.tiesFromTaxpayer
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -52,10 +57,12 @@ def model : World :=
     decreeBefore := some 26981
     form := .borrowing
     price := 1600
+    tiesFromTaxpayer := [.shareholder {}]
     rational := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨{}, by simp [model]⟩⟩, ⟨?_⟩⟩
+  simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

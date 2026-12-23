@@ -1,0 +1,47 @@
+{
+ "area": "cit52",
+ "pending_cases": [],
+ "sets": {
+  "holdout": {
+   "issues": 44,
+   "sentences_used": 268,
+   "proved": 20,
+   "assessments": 40,
+   "with_assess": 20,
+   "unproved": 24,
+   "unproved:no_facts": 14,
+   "partial": 9,
+   "unproved:rule_gap": 3,
+   "unproved:court_undetermined": 6,
+   "unproved:vocab_gap": 1
+  },
+  "calibration": {
+   "issues": 90,
+   "sentences_used": 497,
+   "proved": 41,
+   "assessments": 87,
+   "with_assess": 40,
+   "unproved": 49,
+   "unproved:no_facts": 33,
+   "partial": 25,
+   "unproved:rule_gap": 11,
+   "same_case": 8,
+   "unproved:vocab_gap": 1,
+   "unproved:court_undetermined": 4,
+   "proved_pure": 1
+  },
+  "validation": {
+   "issues": 27,
+   "sentences_used": 175,
+   "unproved": 12,
+   "unproved:no_facts": 7,
+   "partial": 8,
+   "unproved:rule_gap": 1,
+   "unproved:court_undetermined": 2,
+   "unproved:vocab_gap": 2,
+   "proved": 15,
+   "assessments": 24,
+   "with_assess": 15
+  }
+ }
+}

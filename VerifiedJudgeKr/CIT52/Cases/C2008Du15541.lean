@@ -4,6 +4,8 @@ import VerifiedJudgeKr.CIT52.Rules
 # 대법원 2010-10-28 선고 2008두15541 (법인세부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2010-10-28_2008두15541.md` (sha256 `294e1af1cdefcb45…`).
+원심: 서울고등법원 2008-08-20 선고 2007누25079, precedent-kr `세무/하급심/서울고등법원_2008-08-20_2007누25079.md` (sha256 `5460d27da44f54d2…`).
+제1심: 춘천지방법원 2007-07-20 선고 2004구합2057, precedent-kr `세무/하급심/춘천지방법원_2007-07-20_2004구합2057.md` (sha256 `d5b19913191f3a69…`).
 문장 대장: `docs/cit52/ledger/2008두15541.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,10 +24,10 @@ namespace I1
 법원의 결론: 부당행위계산으로 부인한다
 [s13] 원문: "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
 
-**미증명** (no_facts): 유형 요건을 뒷받침하는 구절이 없다. 판결문은 제2 회사채 취득이 시행령 제88조 제1항의 어느 호에 해당하는지, 시가 이자율이 얼마인지, 이익을 분여했는지를 말하지 않는다. 오히려 약정 이자율이 당좌대월이자율보다 높았다고 하므로 저율 대부(Below)를 사실에서 끌어낼 수 없다. 법원이 든 사정(완전 자본잠식으로 원리금 회수가능성이 현저히 낮은데 이자를 만기에 일시 상환받는 조건)은 World 어휘에 없다.
+**미증명** (no_facts): 유형 요건을 뒷받침하는 구절이 없다. 판결문은 제2 회사채 취득이 시행령 제88조 제1항의 어느 호에 해당하는지, 시가 이자율이 얼마인지, 이익을 분여했는지를 말하지 않는다. 오히려 약정 이자율이 당좌대월이자율보다 높았다고 하므로 저율 대부(Below)를 사실에서 끌어낼 수 없다. 법원이 든 사정(완전 자본잠식으로 원리금 회수가능성이 현저히 낮은데 이자를 만기에 일시 상환받는 조건)은 World 어휘에 없다. [하급심 보강] 제1심(원심 인용)에서 제2 회사채 약정 이자율(연 13%)은 찾았으나, 당좌대월이자율 수치·시가 이자율·적용 호를 말하는 인정사실은 하급심에도 없다. 특수관계도 '실질적 최대주주로서 법인세법상 특수관계자'(b77)라는 평가만 있고 출자비율이 없어 Related는 판단 전제로 둔다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법 시행령(2001. 12. 31. 대통령령 제17457호로 개정되기 전의 것) 제88조 제1항" -/
   f1 : w.decreeBefore = some 17457
@@ -39,6 +41,9 @@ structure Findings (w : World) : Prop where
   f5 : w.toBusiness = true
   /-- [s12] 원문: "그 모기업인 원고의 입장에서는" -/
   f6 : ∃ (r : Option Nat) (b : Nat) (d : Bool), Tie.investee r b d ∈ w.tiesFromTaxpayer
+  /-- [제1심 춘천지방법원 2007-07-20 선고 2004구합2057 · b78] 원문: "이자율 연13%로서 원금과 이자를 만기에 일시상환하는 조건으로 제2회사채를 발행하였는데"
+  상급심에서 파기·배척되지 않음: 원심(a16)은 제1심 이유를 인용했고 고친 부분(a19-a38)에 이 구절은 없다(a16은 '1.항, 2.항'이라고 적었으나 a21·a22가 고친 12면·13면 문구가 제1심 판단 부분 b84·b89의 것이어서 이 부분도 인용 대상이다). 원고 상고이유 제1점은 업무무관 가지급금·부당행위계산부인의 법리오해를 다투었고 대법원은 원심의 사실인정을 전제로 판단을 수긍했다(s12, s13). 대법원도 제2 회사채 이자율이 당좌대월이자율보다 높았다는 같은 사실을 적고 있다. -/
+  f7 : w.price = 1300
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -59,13 +64,13 @@ def model : World :=
   { World.base with
     decreeBefore := some 17457
     form := .lending
-    price := 1
+    price := 1300
     fixedTerm := true
     toBusiness := true
     tiesFromTaxpayer := [.investee (some 300)] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, by decide, rfl, rfl, ⟨some 300, 0, false, by simp [model]⟩⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ?_⟩⟩
+  refine ⟨⟨rfl, rfl, by decide, rfl, rfl, ⟨some 300, 0, false, by simp [model]⟩, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ?_⟩⟩
   simp [model, World.base]
 
 #assert_no_extra_axioms consistent

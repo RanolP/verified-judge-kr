@@ -2,6 +2,7 @@
 
 대장은 판결문 `## 판례내용`의 모든 문장을 번호(s1, s2, …)와 함께 그대로 담는다.
 `## 참조조문`의 줄은 편집자가 붙인 것이므로 m1, m2, …로 따로 담는다(class는 meta 고정).
+하급심 판결문이 있으면 같은 대장에 원심은 a1, a2, …, 제1심은 b1, b2, …로 담는다(`lower_sources`).
 문장 분리는 이 스크립트가 기계적으로 하고, 에이전트는 문장 글자를 고치지 못한다.
 """
 import hashlib, json, os, pathlib, re
@@ -74,7 +75,7 @@ def _split_line(line):
     return [s.strip() for s in out if s.strip()]
 
 
-def split_judgment(path):
+def split_judgment(path, prefix='s'):
     """판결문 파일 → (메타, 문장 목록). 문장은 원문 그대로(양끝 공백만 제거)."""
     raw = pathlib.Path(path).read_text(encoding='utf-8')
     meta = {}
@@ -86,16 +87,17 @@ def split_judgment(path):
                 meta[k.strip()] = v.strip().strip("'")
     sections = dict(re.findall(r'^## (\S+)\n(.*?)(?=^## |\Z)', raw, re.S | re.M))
     sents = []
-    for i, ln in enumerate([l.strip() for l in sections.get('참조조문', '').splitlines() if l.strip()], 1):
-        sents.append({'id': f'm{i}', 'text': ln, 'class': 'meta'})
+    if prefix == 's':
+        for i, ln in enumerate([l.strip() for l in sections.get('참조조문', '').splitlines() if l.strip()], 1):
+            sents.append({'id': f'm{i}', 'text': ln, 'class': 'meta'})
     body = sections.get('판례내용', '')
     k = 0
     for ln in re.split(r'\n|<br\s*/?>', body):
         for s in _split_line(ln):
             k += 1
-            sents.append({'id': f's{k}', 'text': s, 'class': None})
+            sents.append({'id': f'{prefix}{k}', 'text': s, 'class': None})
     squash = lambda t: re.sub(r'\s+|<br\s*/?>', '', t)
-    assert squash(''.join(s['text'] for s in sents if s['id'][0] == 's')) == squash(body), path
+    assert squash(''.join(s['text'] for s in sents if s['id'][0] != 'm')) == squash(body), path
     return meta, sents, hashlib.sha256(raw.encode('utf-8')).hexdigest()
 
 

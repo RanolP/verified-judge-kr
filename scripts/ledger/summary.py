@@ -30,6 +30,8 @@ def main():
             s = stats.setdefault(it['set'], Counter())
             s['issues'] += 1
             s['sentences_used'] += len(it.get('findings', [])) + len(it.get('assessments', []))
+            s['lower_court_premises'] += sum(1 for k in ('findings', 'assessments') for p in it.get(k, [])
+                                             if p['src'][:1] in ('a', 'b'))
             if it['status'] == 'proved':
                 s['proved'] += 1
                 n = len(it.get('assessments', []))
