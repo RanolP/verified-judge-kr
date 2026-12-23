@@ -1,3 +1,0 @@
-# literal가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-2016다248431-1 # 기대 unlawful; date := 20080808, kind := .opposability, deposit := some 240000000, genuine := some true,  — 피고 1은 2008. 8. 8. 인도·전입·확정일자를 갖추어 2012. 6. 1. 1순위 근저당보다 앞선 대항력과 우선변제권을 가졌다. 그러나 매각물건명세서에 공시된 배당요구 내용을 신뢰해 보증금 
-2019다300095-1 # 기대 unlawful; date := 20220217, kind := .opposability, genuine := some true, delivered := some true, reg — 신탁계약상 수탁자 사전승낙 아래 위탁자 명의로 임대하도록 약정되고 이것이 신탁원부에 기재되어 임차인에게도 대항할 수 있으므로 보증금반환채무는 위탁자 케이피에게 있다. 수탁자가 임대인 지위에 있지 않

@@ -18,67 +18,67 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 만승농업협동조합",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 피고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 청주지법 1999. 4. 15. 선고 98나3369 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "임차주택의 환가대금 및 주택가액에 건물뿐만 아니라 대지의 환가대금 및 가액도 포함된다고 규정하고 있는 주택임대차보호법(1999. 1. 21. 법률 제5641호로 개정되기 전의 것) 제3조의2 제1항 및 제8조 제3항의 각 규정과 같은 법의 입법 취지 및 통상적으로 건물의 임대차에는 당연히 그 부지 부분의 이용을 수반하는 것인 점 등을 종합하여 보면, 대지에 관한 저당권의 실행으로 경매가 진행된 경우에도 그 지상 건물의 소액임차인은 대지의 환가대금 중에서 소액보증금을 우선변제받을 수 있다고 할 것이다(대법원 1996. 6. 14. 선고 96다7595 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "그러나 이와 같은 법리는 대지에 관한 저당권 설정 당시에 이미 그 지상 건물이 존재하는 경우에만 적용될 수 있는 것이고, 저당권 설정 후에 비로소 건물이 신축된 경우에까지 공시방법이 불완전한 소액임차인에게 우선변제권을 인정한다면 저당권자가 예측할 수 없는 손해를 입게 되는 범위가 지나치게 확대되어 부당하므로, 이러한 경우에는 소액임차인은 대지의 환가대금에 대하여 우선변제를 받을 수 없다고 보아야 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "원심이 같은 취지에서, 이 사건 대지에 관한 원고의 저당권 설정 후에 신축된 이 사건 건물의 소액임차인인 피고에게는 이 사건 대지의 환가대금에 대하여 우선변제권이 인정되지 않는다고 판단한 것은 옳고, 거기에 상고이유가 지적하는 바와 같은 법리오해 등의 위법은 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "상고이유는 받아들일 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "대법관 송진훈(재판장) 이돈희(주심) 지창권 변재승",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -86,8 +86,42 @@
    "id": "99다25532-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19990723, kind := .small, smallByCourt := some true",
-   "old_note": "원고의 대지 저당권 설정 후에 건물이 신축되었고 피고는 그 건물의 소액임차인이다. 대법원은 대지 저당권 실행시 지상건물 소액임차인의 대지 환가대금 우선변제는 저당권 설정 당시 건물이 존재한 경우에만 인정되므로 피고에게 우선변제권이 없다는 원심을 지지했다."
+   "old_note": "원고의 대지 저당권 설정 후에 건물이 신축되었고 피고는 그 건물의 소액임차인이다. 대법원은 대지 저당권 실행시 지상건물 소액임차인의 대지 환가대금 우선변제는 저당권 설정 당시 건물이 존재한 경우에만 인정되므로 피고에게 우선변제권이 없다는 원심을 지지했다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s10",
+    "quote": "이 사건 대지에 관한 원고의 저당권 설정 후에 신축된 이 사건 건물의 소액임차인인 피고에게는 이 사건 대지의 환가대금에 대하여 우선변제권이 인정되지 않는다고 판단한 것은 옳고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "이 사건 건물의 소액임차인인 피고",
+     "prop": "w.leased = true"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "이 사건 대지에 관한 원고의 저당권",
+     "prop": "w.rival = .secured"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이 사건 건물의 소액임차인인 피고",
+     "prop": "SmallTenant w"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원은 대지에 관한 저당권 설정 뒤에 건물이 신축된 경우 그 건물의 소액임차인은 대지의 환가대금에서 우선변제받을 수 없다는 법리로 권리를 부정했다. 규칙(SmallPriority, SmallDefeated)에는 대지만의 경매, 대지 저당권 설정 당시 건물의 존재 여부가 없다(rules_notes의 '규칙에 없는 것: 대지만의 경매'). 판결문에는 보증금, 소재지, 저당권 설정일, 대항요건을 갖춘 날, 경매신청 등기일도 없다.",
+   "model": "rival := .secured\nrivalDate := some 19900301\ndeposit := some 1\nsite := some .seoul",
+   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· exact smallTenant_intro model 19900301 .seoul 1 20000000 rfl rfl (locIs_plain model .seoul .seoul rfl rfl) rfl (by decide) rfl (by decide)",
+   "note": "법원이 피고를 '소액임차인'이라고 부른 구절을 SmallTenant 판단 전제(a1)로 받았으나 결론(대지 환가대금에 대한 우선변제권 부정)에는 쓰이지 않는다. 원고의 저당권은 주택이 아니라 대지에 관한 것인데 Rival에는 그 구별이 없어 secured로 옮겼다. 목적물은 '이 사건 건물'로만 적혀 있어 premises로 옮기지 않았다. 모델의 날짜·보증금·소재지는 가정이 모순되지 않음을 보이려고 고른 값이고 판결문의 값이 아니다.",
+   "same_case_doctrine": []
   }
  ]
 }

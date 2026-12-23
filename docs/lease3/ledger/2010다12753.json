@@ -18,72 +18,72 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울동부지법 2010. 1. 13. 선고 2009나8149 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고가 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "임차인이 임차건물에 관한 저당권설정등기 이전에 대항력을 갖춘 임차권을 취득한 경우에는 그 임차권으로써 저당권자에게 대항할 수 있음은 물론이나, 저당권설정등기 후에 임대인과 사이에 임차보증금을 증액하기로 합의하고 증액된 부분의 보증금을 지급하였다면 그 합의는 저당권자의 권리를 해하는 것이므로 저당권자에게는 대항할 수 없다고 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "따라서 임차인은 위 저당권에 기하여 건물을 경락받은 소유자의 건물명도 청구에 대하여 증액전 임차보증금을 상환받을 때까지 그 건물을 명도할 수 없다고 주장할 수 있을 뿐이고 저당권설정등기 이후에 증액한 임차보증금으로써는 소유자에게 대항할 수 없는 것이다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "대법원 1990. 8. 14. 선고 90다카11377 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "이러한 법리는 대항력을 갖춘 임차인이 체납처분에 의한 압류등기 이후에 임대인과 보증금을 증액하기로 합의하고 초과부분을 지급한 경우에도 마찬가지로 적용된다고 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "원심이 이와 같은 취지에서 이 사건 임차보증금의 증액시기가 이 사건 건물에 관하여 다수의 압류등기가 마쳐진 후인 이상 임차인인 피고가 그 증액분에 기한 임차권으로 경락인인 원고에게 대항할 수 없다고 판단한 것은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 주택임대차보호법 등에 관한 법리오해의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자가 부담하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법관 전수안(재판장) 양승태(주심) 김지형 양창수",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -91,8 +91,33 @@
    "id": "2010다12753-1",
    "set": "calibration",
    "old_expect": "unlawful",
-   "old_facts": "date := 20100513, kind := .opposability, genuine := some true, delivered := some true, registration := some true, beforeSenior := some false",
-   "old_note": "임차보증금 증액이 건물에 다수의 압류등기가 마쳐진 후에 이루어진 이상 임차인인 피고는 증액분에 기한 임차권으로 경락인인 원고에게 대항할 수 없다는 원심 판단을 정당하다고 보아 상고를 기각하였다. 증액 전 보증금 범위에서는 대항할 수 있다."
+   "old_note": "임차보증금 증액이 건물에 다수의 압류등기가 마쳐진 후에 이루어진 이상 임차인인 피고는 증액분에 기한 임차권으로 경락인인 원고에게 대항할 수 없다는 원심 판단을 정당하다고 보아 상고를 기각하였다. 증액 전 보증금 범위에서는 대항할 수 있다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s12",
+    "quote": "임차인인 피고가 그 증액분에 기한 임차권으로 경락인인 원고에게 대항할 수 없다고 판단한 것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "임차인인 피고",
+     "prop": "w.leased = true"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "경락인인 원고",
+     "prop": "w.rival = .auctionBuyer"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원은 대항력을 갖춘 임차인이 압류등기 뒤에 증액한 보증금 부분으로는 경락인에게 대항할 수 없다고 했다. 규칙은 보증금 증액분의 대항을 담고 있지 않고(rules_notes '규칙에 없는 것'), World에 증액 시기를 적을 필드가 없다. 판결문에는 인도일·주민등록일·압류등기일·증액일의 날짜도 없다.",
+   "model": "rival := .auctionBuyer",
+   "note": "옛 추출의 delivered·registration = true, beforeSenior = false를 뒷받침하는 날짜 구절이 없다. 목적물은 '이 사건 건물'로만 적혀 premises를 옮기지 않았다. 증액 전 보증금 범위에서는 대항할 수 있다는 것이 일반론(s9)이다.",
+   "same_case_doctrine": []
   }
  ]
 }

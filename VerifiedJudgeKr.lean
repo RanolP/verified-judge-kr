@@ -145,11 +145,6 @@ import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
 import VerifiedJudgeKr.Gift.ScopeValidation
 import VerifiedJudgeKr.Gift.ScopeHoldout
-import VerifiedJudgeKr.Civil.Lease
-import VerifiedJudgeKr.Civil.LeaseLaws
-import VerifiedJudgeKr.Civil.LeaseCalibration
-import VerifiedJudgeKr.Civil.LeaseValidation
-import VerifiedJudgeKr.Civil.LeaseHoldout
 import VerifiedJudgeKr.Civil.TortLimitation
 import VerifiedJudgeKr.Civil.TortLimitationLaws
 import VerifiedJudgeKr.Civil.TortLimitationCalibration
@@ -267,3 +262,5 @@ import VerifiedJudgeKr.Labor.WageSettlement.Rules
 import VerifiedJudgeKr.Labor.WageSettlement.Cases
 import VerifiedJudgeKr.Crim.TrafficAccident.Rules
 import VerifiedJudgeKr.Crim.TrafficAccident.Cases
+import VerifiedJudgeKr.Civil.Lease.Rules
+import VerifiedJudgeKr.Civil.Lease.Cases

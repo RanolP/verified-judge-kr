@@ -18,87 +18,87 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 김재규",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 고점순",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "광주지방법원 1987.12.10. 선고 87나423 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  원고의 상고이유에 대하여,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "주택임차인이 그 임대차로서 제3자에게 대항하기 위한 요건으로서의",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "주택임대차보호법 제3조 소정의 주민등록은 그 대항력 취득시 뿐만 아니라그 대항력을 유지하기 위하여서도 계속 존속하고 있어야 한다(단독세대주인경우",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "당원 1987.2.24. 선고 86다카1695 판결 참조). 그러나 임차인이 그 가족과 함께 그 주택에 대한 점유를 계속하고 있으면서 그 가족의 주민등록은 그대로 둔 채 임차인만 주민등록을 일시 다른 곳으로 옮긴 일이 있다 하더라도 전체적으로나 종국적으로 주민등록의 이탈이라고 볼 수 없는 이상 임대차의 제3자에 대한 대항력을 상실하지 아니한다고 하여야 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "원심이 확정한 바에 의하면, 피고가 1984.4.18. 그 자녀들과 함께 이 사건 임차주택의 주소지에 주민등록을 마치고 점유사용하여 오다가 근저당권설정이후 인 1985.2.27.자로 피고의 주민등록을 대출관계상 광주 북구 중흥동 696의 15로 퇴거하였다가 그해 3.18. 다시 위 임차주택의 주소지로 전입신고를한 사실이 있다는 것과 그럼에도 불구하고 그 자녀들 셋은 계속하여 그 주민등록을 하고 피고와 함께 계속거주하고 있었던 사실을 인정하고 있다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s13",
    "text": "이러한 사정이라면 앞에서 말한 이치대로 피고의 주민등록은 계속 존속하고 있는 것과 동일하게 다룰수 있을 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "따라서 피고의 주민등록주소지에서의 퇴거를 이유로 그 퇴거이전에 설정된 근저당권에 기한 경매절차에서 부동산을 취득한 원고에 대하여 임대차로서 대항할 수 없다는 원고의 주장을 배척한 원심의 이유설시는 위와 다르나 그 대항력을 인정한 결론은 같으므로 정당하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "논지는 채택할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "이에 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s17",
    "text": "대법관 이재성(재판장) 박우동 윤영철",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -106,8 +106,58 @@
    "id": "88다카143-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19840418, kind := .opposability, genuine := some true, delivered := some true, registration := some true, maintained := some true, beforeSenior := some true",
-   "old_note": "피고(임차인)는 1984.4.18 자녀들과 주민등록 후 점유했고, 그 후 근저당권이 설정되었다. 피고 본인만 1985.2.27 주민등록을 옮겼다가 3.18 재전입했으나 자녀들은 계속 주민등록·거주했다. 대법원은 주민등록이 계속 존속한 것과 동일하게 보아 경락인 원고에 대한 대항력을 인정한 원심 결론을 지지했다(이유는 달리함)."
+   "old_note": "피고(임차인)는 1984.4.18 자녀들과 주민등록 후 점유했고, 그 후 근저당권이 설정되었다. 피고 본인만 1985.2.27 주민등록을 옮겼다가 3.18 재전입했으나 자녀들은 계속 주민등록·거주했다. 대법원은 주민등록이 계속 존속한 것과 동일하게 보아 경락인 원고에 대한 대항력을 인정한 원심 결론을 지지했다(이유는 달리함).",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s14",
+    "quote": "그 대항력을 인정한 결론은 같으므로 정당하다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "이 사건 임차주택의 주소지에 주민등록을 마치고 점유사용하여 오다가",
+     "prop": "w.leased = true"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "이 사건 임차주택의 주소지에",
+     "prop": "w.premises = .dwelling"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "피고가 1984.4.18. 그 자녀들과 함께 이 사건 임차주택의 주소지에 주민등록을 마치고",
+     "prop": "w.registered = some 19840418"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "주민등록을 마치고 점유사용하여 오다가",
+     "prop": "∃ x : Nat, w.delivered = some x"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "그 퇴거이전에 설정된 근저당권에 기한 경매절차에서 부동산을 취득한 원고",
+     "prop": "w.rival = .auctionBuyer"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "family_registration"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "경매로 소멸한 근저당권의 설정일이 판결문에 없다('근저당권설정이후 인 1985.2.27.', '그 퇴거이전에 설정된 근저당권'이라고만 한다). 그래서 대항요건을 갖춘 날(주민등록 1984.4.18.)이 기준일보다 앞서는지 견줄 수 없다. 점유를 시작한 날도 날짜로 적혀 있지 않다. 대법원이 실제로 판단한 것은 임차인 본인만 주민등록을 일시 옮기고 가족의 주민등록은 그대로 둔 경우 대항력을 잃지 않는다는 점인데, 규칙에서는 대항요건 상실(OppLost)이 없다는 것을 따로 증명하는 목표가 없다.",
+   "partial": {
+    "goal": "LeaseCovered w ∧ Perfected w",
+    "proof": "obtain ⟨x, hx⟩ := hf.f4\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, x + 19840418, x, 19840418, hx, hf.f3, by omega, by omega⟩"
+   },
+   "model": "rival := .auctionBuyer\nregistered := some 19840418\ndelivered := some 19840418",
+   "note": "s12는 원심이 확정한 사실의 소개이고 대법원이 s13에서 '이러한 사정이라면'이라고 그대로 전제로 삼았다. 피고 본인의 주민등록 퇴거(1985.2.27.)와 재전입(1985.3.18.)은 lostDate로 옮기지 않았다. 자녀들의 주민등록과 거주가 계속되었고(가족의 주민등록도 제3조의 주민등록이다) 법원이 주민등록의 이탈이 아니라고 보았기 때문이다. 옮기면 OppLost가 법원과 반대 방향을 가리키게 된다. 모델의 인도일은 자리값이다. 옛 추출의 beforeSenior = true는 근저당권 설정일 구절이 없어 가져오지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }
