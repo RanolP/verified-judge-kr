@@ -5,9 +5,17 @@
 ## 지금 상태
 
 - 2026-12-23 세션(브랜치 `claude/sweet-heisenberg-fr52pz`): 판례 theorem을 "판결문 문장 → 명제 → theorem" 구조로 바꾸기 시작했다. 사용자 결정: (1) 모든 문장을 대장에 남기고 쟁점에 쓰이는 문장만 Lean 명제로, (2) 판례 법리는 법령 규칙과 따로 표시하고 같은 판결의 법리로 증명한 경우를 따로 셈, (3) 조문 원문 대신 참조만, (4) 영역 이전이 끝나면 이전 판례 파일·TSV 삭제, (5) 다중 에이전트, (6) cit52 뒤 멈춰 확인.
+- **나머지 60개 영역 이전(진행 중, 2026-12-23 사용자 지시)**: cit52와 같은 구조·기준으로 모든 영역을 옮긴다. 숫자·날짜 영역부터. 머지하지 않는다(PR #8).
+  - 진행 상황은 `docs/ledger_progress.md`(영역·세트별 쟁점, 옛 재현, 증명됨, 판단 전제 없이, 판단 전제 수, 미증명, 상태)에 있다. `python3 scripts/ledger/progress.py`로 다시 만든다.
+  - 영역 순서와 새 폴더·옛 파일 목록은 `docs/ledger_areas.json`. 쟁점 목록(`docs/<영역>/issues.json`), 옛 수치(`old_results.json`), 문장 대장 뼈대(`ledger/*.json`)는 60개 영역 모두 만들어 두었다(`issues_from_tsv.py`, `prepare.py`).
+  - 영역 하나를 옮기는 절차: (1) `python3 scripts/ledger/wfargs.py <영역>`의 출력을 인자로 워크플로 `scripts/ledger/area_workflow.js`를 실행한다(설계자가 `Rules.lean`·`rules.json`·`rules_notes.md`를 쓰고 시범 판결을 옮김 → 규칙 검토자 → 묶음별 작업자 → 묶음별 검토자). (2) `python3 scripts/ledger/finalize.py <영역>`(대장 전부 다시 생성, 집계, 옛 Lean 파일과 `scripts/<영역>` 삭제, 루트 import 교체, 진행표 갱신). (3) `lake build`, 커밋, 푸시, CI 확인.
+  - 워크플로가 중간에 끊기면 `wfargs.py`가 끝난 판결을 빼고 남은 묶음만 내놓는다. 이미 `Rules.lean`이 있는 영역은 설계 단계를 건너뛰도록 워크플로 스크립트의 Design·RuleReview 호출을 빼고 돌린다.
+  - cit40과 pit39는 옛 Lean 파일이 서로 이어져 있어(`PIT/TimingTransfer.lean`이 `CIT.Timing`을 import) 함께 마무리한다.
+  - 이번 이전에서는 하급심 판결문 보강(cit52에서 한 것)을 하지 않는다. 남은 일이다.
+  - `docs/metrics.svg`와 `scripts/render_metrics_svg.py`는 옛 구조 기준이다. 새 구조 기준으로 다시 만드는 일이 남아 있다.
   - cit52만 끝났다. 결과와 한계는 `docs/cit52/README.md`, 옮기는 규칙은 `docs/ledger_guide.md`, 도구는 `scripts/ledger/`.
   - 새 영역 순서: `Rules.lean`(어휘·규칙)과 `docs/<영역>/rules.json` 작성 → `issues.json` → `prepare.py` → 에이전트가 옮기고 다른 에이전트가 검토 → `summary.py --write` → 이전 파일 삭제.
-  - 나머지 61개 영역은 이전 구조 그대로다. 사용자 확인 뒤 진행한다.
+  - (당시 기록) 나머지 영역은 이전 구조 그대로였다. 아래 항목대로 진행 중이다.
 - 2026-12-21 2차 확대(batch2) 세션(브랜치 `claude/hopeful-euler-7dzqc8`, PR #7): 세법 23개 영역을 차단벽을 둔 절차로 추가했다. 절차는 `docs/batch2/protocol.md`, 영역 목록은 `docs/batch2/clusters.json`.
   - 결과(calibrated, 판결문 대조 반영 후): 보정용 427/438, 검증용 194/273(한 번도 열지 않은 판결만 95/135), hold-out 272/367. 대조 전 수치는 각 영역 `scores.json`의 `raw_*`.
   - 전체 합계: 보정용 1765/1890, 검증용 910/1138, hold-out 1328/1662.
