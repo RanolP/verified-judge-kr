@@ -1,0 +1,354 @@
+{
+ "area": "farm69",
+ "title": "자경농지 양도소득세 비과세·감면 (구 소득세법 제5조 제6호 (라)목·(차)목, 구 조세감면규제법 제55조, 조세특례제한법 제69조, 각 시행령)",
+ "lean_ns": "VJK.PIT.Farm",
+ "lean_dir": "VerifiedJudgeKr/PIT/Farm",
+ "rules_module": "VerifiedJudgeKr.PIT.Farm.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "qualifies": [
+   "Exempt w",
+   "Requisite w",
+   "Years w",
+   "FarmlandAt w"
+  ],
+  "notQualifies": [
+   "¬ Requisite w",
+   "Excluded w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Requisite w",
+  "Years w",
+  "FarmlandAt w"
+ ],
+ "conclusion_ko": {
+  "qualifies": "비과세·감면 요건을 갖추었다",
+  "notQualifies": "비과세·감면 요건을 갖추지 못했다(제외 사유 해당 포함)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "decreeBefore"
+ ],
+ "evaluative": [
+  "ownAccount",
+  "temporaryFallow",
+  "fullTime",
+  "halfOwnLabor",
+  "farmingNeed",
+  "intendsToTill",
+  "largeProject",
+  "zonedByProject",
+  "phasedOrDelayed",
+  "publicDeveloper",
+  "unavoidable",
+  "projectWithinThree"
+ ],
+ "rule_predicates": [
+  "TransferFrom",
+  "TransferBefore",
+  "DecreeLacks",
+  "ResidenceOff",
+  "HomeOk",
+  "TillerOk",
+  "TillOk",
+  "Years",
+  "Unbroken",
+  "ReplotWithinYear",
+  "FarmlandAt",
+  "FarmTaxable",
+  "FarmTaxOff",
+  "Direct",
+  "DirectOn",
+  "DirectOff",
+  "SwapVersion",
+  "SwapTiming",
+  "SwapSize",
+  "TillingAtTransfer",
+  "Swap",
+  "Requisite",
+  "ZoneExcluded",
+  "ProvisionalExcluded",
+  "Relieved",
+  "Excluded",
+  "Exempt",
+  "VersionOn",
+  "VersionOff",
+  "ym",
+  "months",
+  "total"
+ ],
+ "doctrines": {
+  "hired_labor": {
+   "text": "\"자기가 경작\"에는 양도자가 손수 경작하는 경우뿐 아니라 자기의 책임과 계산 아래 다른 사람을 고용하여 경작하는 경우도 포함된다 (\"책임과 계산 아래\"는 평가적 원시 술어 ownAccount로 받는다)",
+   "sources": [
+    "86누204",
+    "90누1168",
+    "90누6064",
+    "94누996",
+    "90누639",
+    "91누1806"
+   ]
+  },
+  "household": {
+   "text": "생계나 세대를 같이하는 가족으로 하여금 경작하게 한 경우도 자경이다",
+   "sources": [
+    "94누11859"
+   ]
+  },
+  "clan_member": {
+   "text": "종중 소유 위토를 종중원 일부가 경작했으면 종중이 자기가 경작한 토지다",
+   "sources": [
+    "94누13213"
+   ]
+  },
+  "burden": {
+   "text": "토지가 농지로 이용된 사실이 인정된다고 양도자의 자경 사실까지 추정되지는 않고, 자경 사실은 이를 주장하는 양도자가 입증해야 한다",
+   "sources": [
+    "85누722",
+    "87누402",
+    "90누639",
+    "90누6293",
+    "92누11893",
+    "94누996"
+   ]
+  },
+  "actual_acquisition": {
+   "text": "등기부상 소유 일자와 상관없이 사실상 취득하여 경작한 때부터 기간을 센다",
+   "sources": [
+    "84누423",
+    "90누4082",
+    "92누16775"
+   ]
+  },
+  "actual_use": {
+   "text": "양도일 현재의 농지는 지목과 상관없이 양도일 현재 실제로 경작에 사용되는 토지다",
+   "sources": [
+    "88누6252",
+    "89누2110",
+    "90누6064",
+    "97누706"
+   ]
+  },
+  "contract_date": {
+   "text": "구 소득세법 제5조 제6호 (라)목의 \"양도일 현재의 농지\"와 구 법인세법 제59조의3의 \"양도할 때\"는 양도계약 체결 당시를 기준으로 본다(이 두 조문에만 쓴다)",
+   "sources": [
+    "90누4662",
+    "92누18849"
+   ]
+  },
+  "temporary_fallow": {
+   "text": "일시적 휴경 상태에서 양도된 토지는 농지의 양도로 본다(구 소득세법 제5조 제6호 (라)목에만 쓴다)",
+   "sources": [
+    "97누706"
+   ]
+  },
+  "farm_taxable": {
+   "text": "농작물을 재배하는 토지는 지목과 상관없이 농지세 부과대상이고 실제로 부과되었는지는 묻지 않는다(농업소득세로 바뀐 2001. 1. 1. 이후의 조특법 양도분에는 쓰지 않는다)",
+   "sources": [
+    "92누18849",
+    "90누6064"
+   ]
+  },
+  "zone_date": {
+   "text": "주거지역 등에 편입된 날은 도시계획결정(이에 갈음하는 실시계획 승인)과 그 고시가 있은 때이고 지적고시 승인일이 아니다",
+   "sources": [
+    "96누18434",
+    "2003두4034"
+   ]
+  },
+  "provisional_date": {
+   "text": "환지예정지 지정일은 농지 외의 토지로 환지예정지 지정이 이루어진 당초의 지정일이다",
+   "sources": [
+    "2005두3899"
+   ]
+  },
+  "commuting_distance_lapsed": {
+   "text": "1999. 1. 1. 이후 양도된 농지에는 종전 통작거리 규정(20km)과 그 경과규정이 적용되지 않는다",
+   "sources": [
+    "2003두12929",
+    "2003두13076"
+   ]
+  },
+  "swap_tilling": {
+   "text": "대토 비과세는 종전 토지와 새 토지가 농지이고, 양도 당시 양도인이 자경하고 있으며, 자경할 목적으로 새 토지를 취득할 것을 전제로 한다",
+   "sources": [
+    "90누639",
+    "91누1806"
+   ]
+  },
+  "swap_no_residence": {
+   "text": "조세감면규제법 시행령의 소재지 거주 요건은 소득세법 제5조 제6호 (차)목의 대토에 적용되지 않는다",
+   "sources": [
+    "91누1806"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "index": "data/statutes/소득세법/법률/제5조/index.tsv",
+   "source": "kr/소득세법/법률.md",
+   "article": "제5조",
+   "promulgation_no": "02705",
+   "effective": "1975-01-01",
+   "sha256": "28ce52cbb4b0092cd5781b5528497b3b7172d6f3997c1fc185b088c965fe2121",
+   "note": "제6호 (라)목 신설(자경농지 비과세)"
+  },
+  {
+   "index": "data/statutes/소득세법/법률/제5조/index.tsv",
+   "source": "kr/소득세법/법률.md",
+   "article": "제5조",
+   "promulgation_no": "02932",
+   "effective": "1977-07-01",
+   "sha256": "455bac28660fba3aac8d26b55a6c26f3d19dbbf69f0a773cc54009e0773c84fc",
+   "note": "제6호 (차)목 신설(농지 대토 비과세)"
+  },
+  {
+   "index": "data/statutes/소득세법/법률/제5조/index.tsv",
+   "source": "kr/소득세법/법률.md",
+   "article": "제5조",
+   "promulgation_no": "04019",
+   "effective": "1989-01-01",
+   "sha256": "ff2d372b306c329f8a5e0d91f984a2aecd083319c092887bba19f56f35d5e5c0",
+   "note": "(라)목에 \"대통령령이 정하는 토지\" 위임"
+  },
+  {
+   "index": "data/statutes/소득세법/법률/제5조/index.tsv",
+   "source": "kr/소득세법/법률.md",
+   "article": "제5조",
+   "promulgation_no": "04661",
+   "effective": "1994-01-01",
+   "sha256": "dd3c0c387ae4ed6f95e7663acd2f02336bd354b2a9c66c7d50a3fbfde1c6fbcb",
+   "note": "(라)목 삭제"
+  },
+  {
+   "index": "data/statutes/소득세법/시행령/제14조/index.tsv",
+   "source": "kr/소득세법/시행령.md",
+   "article": "제14조",
+   "promulgation_no": "07458",
+   "effective": "1975-01-01",
+   "sha256": "75928b14954c5883b7076406a390478739dd735d60cccbe700ceb7a3224a2d62",
+   "note": "제3항: 취득~양도 사이 8년 이상 자기가 경작한 양도일 현재의 농지"
+  },
+  {
+   "index": "data/statutes/소득세법/시행령/제14조/index.tsv",
+   "source": "kr/소득세법/시행령.md",
+   "article": "제14조",
+   "promulgation_no": "10120",
+   "effective": "1981-01-01",
+   "sha256": "4ff614896afa47fce8bdecf690162c44dbb58abc7c6e14c01de4ee0c0ec7a7c6",
+   "note": "제3항 괄호: 환지처분 공고일부터 1년 내 양도"
+  },
+  {
+   "index": "data/statutes/소득세법/시행령/제14조/index.tsv",
+   "source": "kr/소득세법/시행령.md",
+   "article": "제14조",
+   "promulgation_no": "12564",
+   "effective": "1989-01-01",
+   "sha256": "a33cdb12d4167fa6ff3cfbbc557f9246f1e65b54704c9a8d00f2e06375b53d42",
+   "note": "제3항 제1호·제2호 제외 사유 신설, 제7항 대토 개정"
+  },
+  {
+   "index": "data/statutes/소득세법/시행령/제14조/index.tsv",
+   "source": "kr/소득세법/시행령.md",
+   "article": "제14조",
+   "promulgation_no": "13194",
+   "effective": "1991-01-01",
+   "sha256": "fdca0bb3353353c5f913cec55452d33f69b2208c4574c9d6e3a76e21a6d25163",
+   "note": "제3항 재촌 요건, 제8항 농지소재지"
+  },
+  {
+   "index": "data/statutes/소득세법/시행령/제14조/index.tsv",
+   "source": "kr/소득세법/시행령.md",
+   "article": "제14조",
+   "promulgation_no": "14083",
+   "effective": "1994-01-01",
+   "sha256": "6eed6d25bb877577a1971e8bfa241c9c6102d6ba181ef5a1ec2d40f68a61df5b",
+   "note": "제3항 삭제"
+  },
+  {
+   "index": "data/statutes/조세특례제한법/법률/제69조/index.tsv",
+   "source": "kr/조세특례제한법/법률.md",
+   "article": "제69조",
+   "promulgation_no": "05584",
+   "effective": "1999-01-01",
+   "sha256": "f49fef423771205a3c12e48a3f9c2963dd935bdae9a68cc16ca18a02b1948a85",
+   "note": "제69조 신설(면제)"
+  },
+  {
+   "index": "data/statutes/조세특례제한법/법률/제69조/index.tsv",
+   "source": "kr/조세특례제한법/법률.md",
+   "article": "제69조",
+   "promulgation_no": "06538",
+   "effective": "2002-01-01",
+   "sha256": "64eb5e7be905e41c7aea4913f580dff3098dcc61143eefbd7dba3cf9b170427b",
+   "note": "100분의 100 감면, 단서(편입일까지 소득)"
+  },
+  {
+   "index": "data/statutes/조세특례제한법/법률/제69조/index.tsv",
+   "source": "kr/조세특례제한법/법률.md",
+   "article": "제69조",
+   "promulgation_no": "10406",
+   "effective": "2011-01-01",
+   "sha256": "478797889c6ea708331c5a94eedea2d5976dbaa4184fe13b2adbf50da55ccc46",
+   "note": "농업소득세 과세대상 요건 삭제"
+  },
+  {
+   "index": "data/statutes/조세특례제한법/시행령/제66조/index.tsv",
+   "source": "kr/조세특례제한법/시행령.md",
+   "article": "제66조",
+   "promulgation_no": "15976",
+   "effective": "1999-01-01",
+   "sha256": "bdfe75596629241d13c776f872651f6797de9cafa511168a5f5232fffc0f48e9",
+   "note": "재촌 지역, 대상 토지와 제외 사유(3년)"
+  },
+  {
+   "index": "data/statutes/조세특례제한법/시행령/제66조/index.tsv",
+   "source": "kr/조세특례제한법/시행령.md",
+   "article": "제66조",
+   "promulgation_no": "17458",
+   "effective": "2002-01-01",
+   "sha256": "2d9416cd0e0267bbda4da9cbdd0695f15e31d75dab34eef84e3f3c6a0e97da2e",
+   "note": "행정구역 개편 지역 포함"
+  },
+  {
+   "index": "data/statutes/조세특례제한법/시행령/제66조/index.tsv",
+   "source": "kr/조세특례제한법/시행령.md",
+   "article": "제66조",
+   "promulgation_no": "19329",
+   "effective": "2006-02-09",
+   "sha256": "42532d49246dadccb0b2ac03ea5102a9569abde2e03ce41974869ddc449a925d",
+   "note": "제12항 직접 경작의 정의 신설"
+  },
+  {
+   "index": "data/statutes/조세특례제한법/시행령/제66조/index.tsv",
+   "source": "kr/조세특례제한법/시행령.md",
+   "article": "제66조",
+   "promulgation_no": "20620",
+   "effective": "2008-02-22",
+   "sha256": "310e0d3c6060f37cafc7d2c534c892b66e5c88e8f227ac6e2669e4a9ba60b048",
+   "note": "직선거리 20km, 제4항 제1호 단서 나목"
+  },
+  {
+   "index": "data/statutes/조세특례제한법/시행령/제66조/index.tsv",
+   "source": "kr/조세특례제한법/시행령.md",
+   "article": "제66조",
+   "promulgation_no": "26070",
+   "effective": "2015-02-03",
+   "sha256": "5029168e2836a671c8d11e64b6daf8306ee145eadedc055b1211e464aec66073",
+   "note": "직선거리 30km"
+  },
+  {
+   "source": null,
+   "article": "구 조세감면규제법 제55조, 같은 법 시행령 제54조",
+   "note": "legalize-kr에 법령이 없다. 판결문(96누18434, 2003두12929, 2003두13076, 2003두4034)이 인용한 문언만 옮겼다."
+  },
+  {
+   "source": null,
+   "article": "구 법인세법 제59조의3 제1항 제4호",
+   "note": "data/statutes에 조문이 없다. 판결문(92누18849)이 인용한 문언만 옮겼다."
+  }
+ ]
+}

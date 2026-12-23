@@ -18,62 +18,62 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 동대구세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 대구고등법원 1990.5.9. 선고 89구658 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "구 소득세법(1988.12.26. 법률 제4019호로 개정되기 전의 것) 제5조 제6호 (라)목 및 같은법시행령(1988.12.31. 대통령령 제12564호로 개정되기 전의 것) 제14조 제3항에 의하여 양도소득세를 부과하지 아니하는 경우인 양도할 때까지 8년 이상 자기가 경작한 토지로서 \"양도일 현재의 농지\"라 함은 양도계약체결당시에 농지임을 요한다는 취지로 해석할 것이고 양도계약체결 후 그 계약내용에 의하여 양수인이 토지를 인도받아 그 중도금이나 잔금지급 전에 대지화시켰다고 하더라도 양도계약체결당시까지 8년 이상 자경한 농지인 경우에는 양도소득세를 부과 할 수 없다고 할 것이다(당원 1984.4.10. 선고 84누16 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "원심이 이 사건 토지는 그 지목이 전 내지 유지였으나 사실상 답으로서 원고가 1973.4.17.경 취득하여 원판시 매매계약체결일인 1987.11.13.까지 계속하여 벼농사를 지어 왔는데 위 토지의 매수인인 소외인이 원고의 양해를 얻어 대지 조성을 위하여 중도금 및 잔금지급 전인 1987.12.10.경부터 원판시 공사를 하여 그 해 말경에는 이 사건 토지가 모두 사실상 대지로 바뀐 사실을 확정하고 같은 취지에서 원고의 위 토지양도로 인한 소득은 비과세소득에 해당한다고 판시하고 있는 바, 기록에 의하여 살펴보면 원심의 사실인정과 판단은 정당하고 거기에 소론과 같은 채증법칙위반이나 법리오해의 위법이 있다고 할 수 없다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "대법관 윤관(재판장) 배만운 안우만",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -81,8 +81,53 @@
    "id": "90누4662-1",
    "set": "holdout",
    "old_expect": "qualifies",
-   "old_facts": "date := 19901226, regime := some .exemption, yearsX10 := some 146, selfCultivation := some true, farmland := some true",
-   "old_note": "원고가 1973. 4. 17.경 취득하여 매매계약 체결일인 1987. 11. 13.까지 벼농사를 지어 왔고, 매수인이 잔금 지급 전 1987. 12. 10.경부터 대지 조성 공사를 하였더라도 계약 체결 당시 농지였으므로 비과세라는 원심을 유지하였다. farmland_at_transfer=true는 판례가 판단 기준으로 삼은 계약 체결 시점 기준이며, 양도일"
+   "old_note": "원고가 1973. 4. 17.경 취득하여 매매계약 체결일인 1987. 11. 13.까지 벼농사를 지어 왔고, 매수인이 잔금 지급 전 1987. 12. 10.경부터 대지 조성 공사를 하였더라도 계약 체결 당시 농지였으므로 비과세라는 원심을 유지하였다. farmland_at_transfer=true는 판례가 판단 기준으로 삼은 계약 체결 시점 기준이며, 양도일",
+   "court_conclusion": "qualifies",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심의 사실인정과 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 소득세법(1988.12.26. 법률 제4019호로 개정되기 전의 것) 제5조 제6호 (라)목",
+     "prop": "w.basis = .pit5d"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 소득세법시행령 (1988.12.31. 대통령령 제12564호로 개정되기 전의 것) 제14조 제3항",
+     "prop": "w.decreeBefore = some 12564"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "사실상 답으로서 원고가 1973.4.17.경 취득하여 원판시 매매계약체결일인 1987.11.13.까지 계속하여 벼농사를 지어 왔는데",
+     "prop": "{ tiller := .owner, start := 19730417, stop := 19871113 } ∈ w.spells",
+     "note": "거주지는 인정되지 않아 home은 기본값(.unknown)."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원판시 매매계약체결일인 1987.11.13.까지 계속하여 벼농사를 지어 왔는데",
+     "prop": "w.tilledAtContract = some true"
+    }
+   ],
+   "assessments": [],
+   "goal": "Requisite w",
+   "doctrines_used": [
+    "contract_date",
+    "actual_use",
+    "farm_taxable"
+   ],
+   "status": "proved",
+   "proof": "simp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w _ hf.f3 ⟨trivial, ?_⟩ (by decide), Or.inr (Or.inl ⟨hf.f4, Or.inl hf.f1⟩), Or.inl ⟨⟨_, hf.f3⟩, Or.inl (by simp [hf.f1])⟩⟩\nsimp [HomeOk, hf.f1, ResidenceOff, VersionOff, hf.f2]",
+   "model": "basis := .pit5d\ndecreeBefore := some 12564\ntilledAtContract := some true\nspells := [{ tiller := .owner, start := 19730417, stop := 19871113 }]",
+   "note": "판결문에 양도일(잔금 지급일·등기일)이 없어 제외 사유가 없음(¬ Excluded w)을 규칙에서 끌어낼 수 없다. 그래서 목표를 본문 요건 Requisite w로 두었다. 1987.12.10.경부터 매수인이 공사를 해 그 해 말경 사실상 대지로 바뀌었다는 사실은 양도일을 알 수 없어 tilledAtTransfer로 옮기지 않았다.",
+   "same_case_doctrine": [
+    "contract_date"
+   ]
   }
  ]
 }

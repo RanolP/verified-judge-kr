@@ -49,11 +49,6 @@ import VerifiedJudgeKr.PIT.BasisLaws
 import VerifiedJudgeKr.PIT.BasisCalibration
 import VerifiedJudgeKr.PIT.BasisValidation
 import VerifiedJudgeKr.PIT.BasisHoldout
-import VerifiedJudgeKr.PIT.Farm
-import VerifiedJudgeKr.PIT.FarmLaws
-import VerifiedJudgeKr.PIT.FarmCalibration
-import VerifiedJudgeKr.PIT.FarmValidation
-import VerifiedJudgeKr.PIT.FarmHoldout
 import VerifiedJudgeKr.PIT.IncomeClass
 import VerifiedJudgeKr.PIT.IncomeClassLaws
 import VerifiedJudgeKr.PIT.IncomeClassCalibration
@@ -258,3 +253,5 @@ import VerifiedJudgeKr.LocalTax.Metro.Rules
 import VerifiedJudgeKr.LocalTax.Metro.Cases
 import VerifiedJudgeKr.Civil.TortLimitation.Rules
 import VerifiedJudgeKr.Civil.TortLimitation.Cases
+import VerifiedJudgeKr.PIT.Farm.Rules
+import VerifiedJudgeKr.PIT.Farm.Cases

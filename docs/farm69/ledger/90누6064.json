@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 동대구세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원 판 결】 대구고등법원 1990.6.13. 선고 89구825 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  기록에 대조하여 원심판결을 살펴보면 원심이 그 거시의 증거들을 종합하여 이 사건 토지는 원래 답이었고 원고는 1975.12. 이를 취득한 후 계속 자기의 계산과 책임 아래 관리인을 고용하여 벼농사를 직영해왔으며 1981. 토지구획정리사업에 의하여 그 지목이 대지로 변경된 후에도 종전처럼 계속하여 벼농사를 직영하여 왔으나 1984. 말에 이르러 위 토지가 성토되어 수로가 끊김으로서 벼농사가 불가능하여 지자 관상수인 향나무 약 150본을 식재하여 계속 경작하여 오다가 1986.12. 소외 한국토지개발공사에 이를 매각하였는바 그때까지 위 지상에 향나무 약 400본이 식재, 경작되고 있었던 사실을 인정한 다음 위 토지는 그 지목의 변경에 불구하고 지방세법 제197조에 의하여 농지세 과세대상이 되는 벼농사 또는 관상수 경작에 사용되던 농지로서 원고는 양도할 때까지 8년 이상 이를 자경하였으므로 방위세법 제3조 제3항, 소득세법 제5조 제6호 (라)목의 규정에 의하여 토지의 양도에 대하여는 방위세가 부과되지 아니하여야 할 것인즉 이에 대하여 방위세를 부과한 피고의 이 사건 처분은 위법하다고 판단하였는 바 기록에 대조하여 원심판결을 살펴 보면 원심의 위 사실인정은 수긍되고 논지가 주장하는 바와 같은 위 향나무 식재가 단순히 조세회피의 목적을 위하여 경작을 위장함에 지나지 아니한다는 사실을 간과했다거나 기타 채증법칙위반이 있다할 수 없으며 원고가 위 농지 소재지 아닌 곳에 거주하는 은행원이라 하더라도 자기의 책임과 계산 아래 타인을 고용하여 경작하였다면 그 토지는 소득세법 제5조 제6호 (라)목의 자경농지에 해당한다고 할 것이니(당원 1985.12.24. 선고 85누145판결 참조)같은 취지의 원심판단에 소론 사실오인이나 법리오해 등의 위법이 있다 할 수 없다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "논지 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그러므로 상고를 기각하고 상고비용은 패소자에게 부담시키기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 김용준(재판장) 박우동 이재성 윤영철",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,70 @@
    "id": "90누6064-1",
    "set": "holdout",
    "old_expect": "qualifies",
-   "old_facts": "date := 19900928, regime := some .exemption, yearsX10 := some 110, resident := some false, selfCultivation := some true, farmland := some true",
-   "old_note": "원고는 1975. 12. 취득 후 관리인을 고용해 벼농사를 직영하고, 지목이 대지로 변경되고 성토로 벼농사가 불가능해진 뒤에는 향나무를 식재·경작하다가 1986. 12. 매각하였다. 소재지 외 거주 은행원이라도 자기 책임과 계산 아래 타인을 고용해 경작했다면 자경농지라는 원심을 유지하였다(방위세 부과처분 취소). 양도일은 1986. 12.(일자 미상)로 e"
+   "old_note": "원고는 1975. 12. 취득 후 관리인을 고용해 벼농사를 직영하고, 지목이 대지로 변경되고 성토로 벼농사가 불가능해진 뒤에는 향나무를 식재·경작하다가 1986. 12. 매각하였다. 소재지 외 거주 은행원이라도 자기 책임과 계산 아래 타인을 고용해 경작했다면 자경농지라는 원심을 유지하였다(방위세 부과처분 취소). 양도일은 1986. 12.(일자 미상)로 e",
+   "court_conclusion": "qualifies",
+   "conclusion": {
+    "src": "s7",
+    "quote": "같은 취지의 원심판단에 소론 사실오인이나 법리오해 등의 위법이 있다 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "소득세법 제5조 제6호 (라)목",
+     "prop": "w.basis = .pit5d"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "1986.12. 소외 한국토지개발공사에 이를 매각하였는바",
+     "prop": "w.transferDate = some 19861200",
+     "note": "판결문은 매각한 달만 적었다(일은 00). 매각 말고 따로 양도일을 적은 구절은 없다."
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "원고는 1975.12. 이를 취득한 후 계속 자기의 계산과 책임 아래 관리인을 고용하여 벼농사를 직영해왔으며 1981. 토지구획정리사업에 의하여 그 지목이 대지로 변경된 후에도 종전처럼 계속하여 벼농사를 직영하여 왔으나 1984. 말에 이르러 위 토지가 성토되어 수로가 끊김으로서 벼농사가 불가능하여 지자",
+     "prop": "{ tiller := .hired, start := 19751231, stop := 19841200 } ∈ w.spells",
+     "note": "관리인을 고용한 벼농사 기간만 옮겼다. 시작 '1975.12.'은 달의 끝(31일)으로, 끝 '1984. 말'은 12월 첫머리(00일)로 적어 기간을 길게 잡지 않았다(끝을 1984.10.로 잡아도 96개월 이상). 그 뒤 1986.12.까지의 향나무 경작은 누가 했는지 구절이 분명하지 않아 넣지 않았다. 판결문은 '농지 소재지 아닌 곳에 거주하는 은행원이라 하더라도'라고만 하여 거주지는 기본값(.unknown)으로 두었다(1986년 양도분에는 재촌 요건이 없다)."
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "그때까지 위 지상에 향나무 약 400본이 식재, 경작되고 있었던 사실",
+     "prop": "w.tilledAtTransfer = some true",
+     "note": "'그때'는 1986.12. 매각한 때다. 지목은 대지로 바뀌었으나 실제 경작에 쓰였다(법리 actual_use)."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s7",
+     "quote": "자기의 계산과 책임 아래 관리인을 고용하여 벼농사를 직영해왔으며",
+     "prop": "w.ownAccount",
+     "note": "원심 인정이고 대법원이 '원심의 위 사실인정은 수긍되고'라고 했다."
+    }
+   ],
+   "goal": "Exempt w",
+   "doctrines_used": [
+    "hired_labor",
+    "actual_use",
+    "farm_taxable"
+   ],
+   "status": "proved",
+   "proof": "refine ⟨?_, not_excluded_of_before_1990 w hf.f1 ⟨_, hf.f3, by decide⟩⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w _ hf.f4 ⟨⟨Or.inl hf.f1, ha.a1⟩, ?_⟩ (by decide), Or.inl hf.f5, Or.inl ⟨⟨_, hf.f4⟩, Or.inl (by simp [hf.f1])⟩⟩\nsimp only [HomeOk, hf.f1]\nrefine Or.inl ?_\nsimp only [ResidenceOff, VersionOff, hf.f2]\nexact ⟨_, hf.f3, by decide⟩",
+   "model": "basis := .pit5d\ntransferDate := some 19861200\ntilledAtTransfer := some true\nspells := [{ tiller := .hired, start := 19751231, stop := 19841200 }]\nownAccount := True",
+   "note": "1986년 양도분이라 재촌 요건(1991년 양도분부터)과 시행령의 제외 사유(1990년 양도분부터)가 없다.",
+   "same_case_doctrine": [
+    "actual_use",
+    "farm_taxable",
+    "hired_labor"
+   ]
   }
  ]
 }

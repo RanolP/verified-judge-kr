@@ -18,77 +18,77 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 홍순익  소송대리인 변호사 전정구",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 서울 용산세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1983.11.10. 선고 83구394 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심판결 이유에 의하면 원심은, 그 거시증거를 종합하면 원고는 1972.7.3 소외 황창성으로부터 이 사건 부동산을 금 33,960,000원에 매수하여 그 잔대금기일인 같은해 8.3경까지 그 대금 전액을 지급하고 그 시경 위 황창성으로부터 이를 인도받아 밭벼와 채소 등을 경작하면서 1980년 1기분까지의 농지세를 납부하여 오다가 1980.9.17 소외 신동아건설주식회사에게 이를 금141,500,000원에 매도하고 같은해 12.8경까지 그 대금 전액을 수령한 사실이 인정되니 위 인정사실에 의하면,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "원고는 1972.8.3경 이 사건 부동산을 취득하여 8년 이상 계속 경작하다가 위 소외 회사에 농지인 상태로 양도하였다 할 것이므로 원고의 이 사건 부동산의 위 양도에 따른 소득은 위 양도 당시에 시행되던",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "소득세법(1980.12.13 법 제3271호로 개정되기 전까지의 법률) 제5조 제6호 (라)목 소정의 비과세소득에 해당",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s12",
    "text": "하며, 따라서 이와 같은 비과세소득에 대하여 한 피고의 이 사건 과세처분은 위법하여 취소되어야 한다고 판시하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s13",
    "text": "기록에 비추어 원심의 사실인정과 그 판단과정을 검토하여 보니 원심의 위 조치는 정당하여 수긍이 가고 거기에 소론이 지적하는 채증법칙에 위반한 사실오인의 위법이 없으므로 논지는 모두 그 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "대법관 신정철(재판장) 김중서 강우영 이정우",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -96,8 +96,62 @@
    "id": "83누691-1",
    "set": "holdout",
    "old_expect": "qualifies",
-   "old_facts": "date := 19800917, regime := some .exemption, yearsX10 := some 81, selfCultivation := some true, farmland := some true",
-   "old_note": "원고가 1972. 8. 3.경 취득·인도받아 밭벼·채소를 경작하며 농지세를 납부하다가 1980. 9. 17. 농지인 상태로 양도한 사실을 인정한 원심을 수긍하여 비과세소득으로 보고 과세처분을 취소한 원심을 유지하였다."
+   "old_note": "원고가 1972. 8. 3.경 취득·인도받아 밭벼·채소를 경작하며 농지세를 납부하다가 1980. 9. 17. 농지인 상태로 양도한 사실을 인정한 원심을 수긍하여 비과세소득으로 보고 과세처분을 취소한 원심을 유지하였다.",
+   "court_conclusion": "qualifies",
+   "conclusion": {
+    "src": "s13",
+    "quote": "원심의 위 조치는 정당하여 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 소득세법(1980.12.13 개정되기전 법) 제5조 제6호(라)목",
+     "prop": "w.basis = .pit5d"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "1980.9.17 소외 신동아건설주식회사에게 이를 금141,500,000원에 매도하고 같은해 12.8경까지 그 대금 전액을 수령한 사실",
+     "prop": "∃ t, w.transferDate = some t ∧ 19800917 ≤ t ∧ t ≤ 19801231",
+     "note": "판결문은 양도일을 하나로 적지 않았다. 매도(계약)일 1980.9.17과 대금 전액 수령 ‘같은해 12.8경’만 있으므로 양도일이 1980.9.17 이후 같은 해 안이라는 것만 옮겼다. 원심 인정이고 대법원이 s13에서 수긍했다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "밭벼와 채소 등을 경작하면서 1980년 1기분까지의 농지세를 납부하여 오다가 1980.9.17 소외 신동아건설주식회사에게 이를 금141,500,000원에 매도하고",
+     "prop": "w.tilledAtContract = some true",
+     "note": "경작하여 오다가 매도했다는 인정. s10도 ‘농지인 상태로 양도하였다’고 했다."
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "같은해 8.3경까지 그 대금 전액을 지급하고 그 시경 위 황창성으로부터 이를 인도받아 밭벼와 채소 등을 경작하면서 1980년 1기분까지의 농지세를 납부하여 오다가 1980.9.17 소외 신동아건설주식회사에게 이를 금141,500,000원에 매도하고",
+     "prop": "{ tiller := .owner, start := 19720803, stop := 19800917 } ∈ w.spells",
+     "note": "‘같은해’는 앞 구절의 1972년. 원고가 1972.8.3경 인도받아 매도일 1980.9.17까지 경작. 시작일이 ‘8.3경’이지만 1972.8.17까지 늦어도 꽉 찬 달 수는 97로 같다. s10도 ‘1972.8.3경 이 사건 부동산을 취득하여 8년 이상 계속 경작하다가’라고 했다. 거주지는 인정되지 않아 home은 기본값."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "1980년 1기분까지의 농지세를 납부하여 오다가",
+     "prop": "w.farmTaxPaid = true"
+    }
+   ],
+   "assessments": [],
+   "goal": "Exempt w",
+   "doctrines_used": [
+    "contract_date"
+   ],
+   "status": "proved",
+   "proof": "obtain ⟨t, ht, h1, h2⟩ := hf.f3\nhave hb : TransferBefore w 19900101 := ⟨t, ht, Nat.lt_of_le_of_lt h2 (by decide)⟩\nrefine ⟨?_, not_excluded_of_before_1990 w hf.f1 hb⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w _ hf.f5 ⟨trivial, ?_⟩ (by decide), Or.inr (Or.inl ⟨hf.f4, Or.inl hf.f1⟩), Or.inr hf.f6⟩\nsimp only [HomeOk, hf.f1]\nrefine Or.inl ?_\nsimp only [ResidenceOff, VersionOff, hf.f2]\nexact ⟨t, ht, Nat.lt_of_le_of_lt h2 (by decide)⟩",
+   "model": "basis := .pit5d\ntransferDate := some 19800917\ntilledAtContract := some true\nfarmTaxPaid := true\nspells := [{ tiller := .owner, start := 19720803, stop := 19800917 }]",
+   "note": "1980년 양도분에는 재촌 요건도 시행령의 제외 사유도 없다. 양도일 현재의 농지는 매매계약 당시 경작 사실과 법리 contract_date로, 농지세 과세대상은 농지세 납부 사실로 끌어냈다.",
+   "same_case_doctrine": []
   }
  ]
 }
