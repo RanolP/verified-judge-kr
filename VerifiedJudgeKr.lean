@@ -204,11 +204,6 @@ import VerifiedJudgeKr.PIT.DividendLaws
 import VerifiedJudgeKr.PIT.DividendCalibration
 import VerifiedJudgeKr.PIT.DividendValidation
 import VerifiedJudgeKr.PIT.DividendHoldout
-import VerifiedJudgeKr.PIT.Rate
-import VerifiedJudgeKr.PIT.RateLaws
-import VerifiedJudgeKr.PIT.RateCalibration
-import VerifiedJudgeKr.PIT.RateValidation
-import VerifiedJudgeKr.PIT.RateHoldout
 import VerifiedJudgeKr.NTS.Notice
 import VerifiedJudgeKr.NTS.NoticeLaws
 import VerifiedJudgeKr.NTS.NoticeCalibration
@@ -285,3 +280,5 @@ import VerifiedJudgeKr.NTS.Refund.Rules
 import VerifiedJudgeKr.NTS.Refund.Cases
 import VerifiedJudgeKr.NTS.Limitation.Rules
 import VerifiedJudgeKr.NTS.Limitation.Cases
+import VerifiedJudgeKr.PIT.Rate.Rules
+import VerifiedJudgeKr.PIT.Rate.Cases

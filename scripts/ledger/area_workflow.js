@@ -19,7 +19,7 @@ const BASE = `작업 폴더: /home/user/verified-judge-kr (영역: ${A.area}).
 이 저장소는 판결의 결론을 Lean 4(core만, Mathlib 없음)로 증명한다. 옛 구조는 법적 판단을 Bool 입력으로 받아 'by decide'로 계산했다.
 새 구조는 판결문 문장을 대장에 담고, 법원이 인정한 사실만 전제로 삼아, 조문을 옮긴 규칙으로 결론을 theorem으로 끌어낸다.
 cit52 영역이 먼저 새 구조로 옮겨졌고, 그것이 본보기다.
-Lean 실행: export PATH=/home/user/lean/lean-4.15.0-linux/bin:$PATH 후 'lake env lean <파일>'만 쓴다. 'lake build'와 git 명령은 전부 금지(읽기 전용 git도 쓰지 않는다).
+Lean 실행: export PATH=/home/user/lean/lean-4.15.0-linux/bin:$PATH 후 'lake env lean <파일>'만 쓴다. 'lake build'는 금지. 이 저장소(/home/user/verified-judge-kr)에서는 git 명령을 전혀 쓰지 않는다. 단, 법령 저장소 /home/user/legalize-kr/legalize-kr 안에서는 옛 조문을 보기 위한 읽기 전용 git(log, show)만 써도 된다(이력이 얕아 없을 수 있다).
 다른 영역의 파일, scripts/, 옛 Lean 파일(${A.legacy_lean.join(', ')})은 고치지 않는다.
 판결 원문: /home/user/legalize-kr/precedent-kr, 법령 원문: /home/user/legalize-kr/legalize-kr/kr/<법명>/, 저장소 안 조문 자료: data/statutes/.
 환경변수: export PRECEDENT_KR=/home/user/legalize-kr/precedent-kr`

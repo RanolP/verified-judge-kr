@@ -1,0 +1,242 @@
+{
+ "area": "pit104",
+ "title": "양도소득세 세율 구분의 적용 (소득세법 제104조, 시행령 제168조, 구 소득세법 제70조)",
+ "lean_ns": "VJK.PIT.Rate",
+ "lean_dir": "VerifiedJudgeKr/PIT/Rate",
+ "rules_module": "VerifiedJudgeKr.PIT.Rate.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Applies w"
+  ],
+  "unlawful": [
+   "¬ Applies w",
+   "Excepted w"
+  ],
+  "undetermined": []
+ },
+ "conclusion_ko": {
+  "lawful": "처분이 적용한 세율 구분의 요건을 갖췄다(적법)",
+  "unlawful": "처분이 적용한 세율 구분을 적용할 수 없다(위법)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore",
+  "decedentAcq",
+  "donorAcq"
+ ],
+ "evaluative": [
+  "excludedBy",
+  "noEvasionPurpose",
+  "harshToBlame",
+  "regFeasibleSpecial",
+  "itemPeriod",
+  "useRestricted",
+  "otherExcuse",
+  "periodShort",
+  "transferredExcluded",
+  "marriageTransient",
+  "replacementTransient",
+  "sme",
+  "excludedCount",
+  "majorShareholder"
+ ],
+ "rule_predicates": [
+  "Since",
+  "Until",
+  "Before",
+  "Covered",
+  "Registered",
+  "RegImpossible",
+  "Unregistered",
+  "ExclusionInForce",
+  "UnregExcepted",
+  "daysIn",
+  "nextDay",
+  "HeldUnder",
+  "HeldAtLeast",
+  "holdStart",
+  "BandMet",
+  "ShortTerm",
+  "FarmAbsentee",
+  "NonBusiness",
+  "NonBizExcepted",
+  "units",
+  "MultiInForce",
+  "MultiHouse",
+  "MarriageDeduct",
+  "MarriageTransient",
+  "ReplacementTransient",
+  "MultiExcepted",
+  "LowRateShare",
+  "ShareGeneral",
+  "ForeignShare",
+  "Applies",
+  "Excepted"
+ ],
+ "doctrines": {
+  "nominee_registration": {
+   "text": "명의신탁으로 수탁자 이름의 소유권이전등기를 해 둔 자산은 미등기양도자산이 아니다",
+   "sources": [
+    "85누310",
+    "86누232",
+    "86누914",
+    "89누8057"
+   ]
+  },
+  "unavoidable": {
+   "text": "조세회피·투기 목적이 없고 등기하지 않은 책임을 추궁하는 것이 가혹한 부득이한 사정이 있으면 시행령 각 호에 준하여 미등기양도자산에서 제외한다",
+   "sources": [
+    "94누8020",
+    "2004두9494",
+    "2011두7557"
+   ]
+  },
+  "buyer_position": {
+   "text": "대금 미청산 매수인이 지위를 넘기고 계약에서 빠지면 특별한 사정이 없는 한 취득 등기 자체가 불가능해 미등기 중과세율을 적용할 수 없고, 지위를 유지한 채 다시 매매계약을 맺으면 부동산의 양도다",
+   "sources": [
+    "2013두10519",
+    "2011두7557"
+   ]
+  },
+  "reg_feasible_special": {
+   "text": "잔금 일부만 내면 바로 등기할 수 있는데 중과세율 적용을 피할 의도 등으로 내지 않고 권리를 양도한 특별한 사정이 있으면 미등기 중과세율을 적용한다",
+   "sources": [
+    "2011두7557"
+   ]
+  },
+  "first_day_counted": {
+   "text": "보유기간 규정은 국세기본법 제4조의 특별한 규정이어서 초일불산입이 배제되고 취득일을 기산일로 한다",
+   "sources": [
+    "91누8548"
+   ]
+  },
+  "use_restricted": {
+   "text": "법령에 따라 사용이 금지 또는 제한된 토지는 용도에 따른 통상적 제한을 넘어 특별히 사용이 제한된 토지이고, 본래 용도에 따른 사용 제한 여부를 원칙적 기준으로 한다",
+   "sources": [
+    "2010두18543",
+    "2011두14425",
+    "2014두7886",
+    "2023두34637"
+   ]
+  },
+  "decedent_excuse": {
+   "text": "피상속인 보유 중 건축물 철거 등 부득이한 사유가 생긴 뒤 상속인이 양도한 경우에도 그 규정을 적용한다",
+   "sources": [
+    "2010두21020"
+   ]
+  },
+  "marriage_transient": {
+   "text": "혼인으로 일시적으로 3주택자가 된 경우(혼인 당시 배우자의 주택을 빼면 3주택에 못 미치고, 혼인한 뒤 양도하기까지의 기간이 일시적인 경우)에는 혼인 합가 특례 신설 전에도 3주택 중과세율을 적용할 수 없다",
+   "sources": [
+    "2009두10840"
+   ]
+  },
+  "replacement_transient": {
+   "text": "제외 주택을 빼고 2주택이 되었더라도 주거 이전을 위한 대체주택 취득으로 투기 목적이 없고 종전주택 양도까지의 기간이 사회통념상 일시적이면 3주택 중과를 할 수 없다",
+   "sources": [
+    "2010두27806"
+   ]
+  },
+  "presale_contract_date": {
+   "text": "주택 수를 셀 때 분양권은 청약당첨일이 아니라 분양계약일부터 보유한 것으로 본다",
+   "sources": [
+    "2024두54560"
+   ]
+  },
+  "depositary_receipt": {
+   "text": "내국법인 주식을 해외 예탁기관에 넘기고 예탁기관이 이를 원주로 주식예탁증서를 발행한 경우 양도한 자산은 주식예탁증서가 아니라 그 주식이다",
+   "sources": [
+    "2011두18557"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/소득세법/법률/제104조/index.tsv",
+   "article": "소득세법 제104조",
+   "use": "세율 구분(제1항), 보유기간(제2항), 미등기양도자산(제3항), 다주택(제4항·제7항). 1996. 1. 1. 이후 양도분",
+   "current": {
+    "공포번호": "20615",
+    "시행일자": "2025-01-01",
+    "sha256": "c28cff60afdf29db66ee3761f5c33287100b5c9809f117b178960eb148803f26"
+   }
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제70조/index.tsv",
+   "article": "구 소득세법 제70조 제3항·제6항·제7항",
+   "use": "1979~1995년 양도분의 세율·보유기간·미등기양도자산(법률 제3098호~제4661호)",
+   "current": {
+    "공포번호": "21065",
+    "시행일자": "2025-10-01",
+    "sha256": "a13a020fa762a43e925372606435c26e513b47576f26a5b1c46a078a8c2d92a2"
+   }
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제94조/index.tsv",
+   "article": "소득세법 제94조 제1항 제1호·제2호",
+   "use": "미등기·단기보유 세율의 대상 자산",
+   "current": {
+    "공포번호": "20615",
+    "시행일자": "2025-01-01",
+    "sha256": "ebbc1a3666f66b88643f5624181d8dc604d13e0918c04b00411e6a6f8b171446"
+   }
+  },
+  {
+   "path": "data/statutes/소득세법/시행령/제168조/index.tsv",
+   "article": "소득세법 시행령 제168조 제1항",
+   "use": "미등기양도 제외 자산(대통령령 제14467호 이후)",
+   "current": {
+    "공포번호": "36737",
+    "시행일자": "2026-10-01",
+    "sha256": "dbfc155bd277846cfd29a5e148ea6616fd4bdb6f530a750fd43f73745769cf8a"
+   }
+  },
+  {
+   "path": "data/statutes/소득세법/시행령/제121조의2/index.tsv",
+   "article": "구 소득세법 시행령 제121조의2",
+   "use": "미등기양도 제외 자산(대통령령 제9229호~제14083호)",
+   "current": {
+    "공포번호": "18173",
+    "시행일자": "2004-01-01",
+    "sha256": "90e0d544e2cea73c76593f1610af2717dbc3d9664c9ab11ee3eca0c163256e95"
+   }
+  },
+  {
+   "source": "legalize-kr kr/소득세법/법률.md",
+   "article": "소득세법 제104조의3",
+   "use": "비사업용 토지의 범위(법률 제7837호, 2006. 1. 1. 시행). data/statutes에 없어 sha256 없음"
+  },
+  {
+   "source": "legalize-kr kr/소득세법/법률.md",
+   "article": "소득세법 제118조의2 제3호, 제118조의5 제1항 제3호",
+   "use": "국외자산인 주식과 그 세율. data/statutes에 없음"
+  },
+  {
+   "source": "legalize-kr kr/소득세법/시행령.md",
+   "article": "소득세법 시행령 제167조의3 제1항·제9항",
+   "use": "1세대 3주택 이상에 해당하는 주택의 범위, 혼인 합가 특례(대통령령 제23588호, 2012. 2. 2. 시행, 부칙 제2조 제2항: 시행 후 최초 양도분). data/statutes에 없음"
+  },
+  {
+   "source": "legalize-kr kr/소득세법/시행령.md",
+   "article": "소득세법 시행령 제167조의8",
+   "use": "중소기업·대주주의 범위. data/statutes에 없음"
+  },
+  {
+   "source": "legalize-kr kr/소득세법/시행령.md",
+   "article": "소득세법 시행령 제168조의6, 제168조의14",
+   "use": "비사업용 토지의 기간 기준, 부득이한 사유. data/statutes에 없음"
+  },
+  {
+   "source": "legalize-kr kr/소득세법/시행규칙.md",
+   "article": "소득세법 시행규칙 제83조의5",
+   "use": "부득이한 사유의 세부 기준. data/statutes에 없음"
+  },
+  {
+   "source": "legalize-kr kr/소득세법/법률.md 부칙 <제17477호,2020.8.18>",
+   "article": "소득세법 부칙(법률 제17477호) 제1조~제4조",
+   "use": "분양권을 주택 수에 넣는 시기(2021. 1. 1. 이후 양도분, 2021. 1. 1. 이후 취득한 분양권). data/statutes에 없음"
+  }
+ ]
+}
