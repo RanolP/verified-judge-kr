@@ -1,0 +1,374 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 민법 제766조, 국가재정법 제96조 등: 불법행위 손해배상청구권의 소멸시효 (명제 규칙)
+
+조문 원문은 싣지 않는다. 참조(경로·조문·sha256·시행일)는 `data/statutes/민법/법률/제766조/index.tsv` 등과
+`docs/tort766/rules.json`에 있다. 각 정의 옆에 조문 번호와 공포번호·시행일을 적는다.
+
+이 파일은 세 가지를 구분한다.
+
+1. **원자 사실**(`World`의 값 필드): 판결문의 인정사실 문장이 직접 말하는 것. 청구의 근거, 당사자가 국가인지,
+   소 제기일·최고일, 성년이 된 날 등.
+2. **평가적 원시 술어**(`World`의 `Prop` 필드와 `docs/tort766/rules.json`의 `evaluative` 목록):
+   '손해 및 가해자를 안 날', '불법행위를 한 날(손해가 현실화된 날)', 채무 승인, 신의칙 위반의 특별한 사정처럼
+   원자 사실로 풀지 못한 판단. 판례 파일에서는 `Assessments`(법원의 판단을 전제로 받음)에만 쓸 수 있다.
+3. **법령 규칙**(이 파일의 `def`·`inductive`): 조문을 옮긴 명제. 판례 법리에서 온 요건은 `[법리]`로 표시하고
+   출처 판결을 `docs/tort766/rules.json`의 `doctrines`에 적는다.
+
+## 본문과 재항변
+
+시효 항변의 요건(기산일부터 시효기간이 지난 뒤에 권리를 행사했다)을 `Lapsed w`로 둔다.
+중단(`Interrupted`), 미성년자 성적 침해의 진행 정지(`MinorTolled`), 위헌결정에 따른 장기시효 배제(`LongExcluded`),
+신의칙에 따른 항변 배척(`DefenseBarred`)은 `Lapsed`에 넣지 않고 따로 둔다. 이런 사유가 '없다'는 것은
+판결문에 문장이 없는 한 전제할 수 없기 때문이다.
+
+법원이 시효 완성을 인정한 쟁점은 `Lapsed w`를, 시효기간이 지나지 않았다고 본 쟁점은 `¬ Lapsed w`
+(법원이 한쪽 기간만 판단했으면 `¬ ShortLapsed w` 또는 `¬ LongLapsed w`)를, 재항변을 받아들인 쟁점은
+그 재항변 술어를 증명한다.
+
+## 기간 계산
+
+날짜는 `YYYYMMDD` 자연수다. 초일 불산입(민법 제157조 본문)과 역에 의한 계산(제160조)에 따라
+기산점이 되는 날 `d`의 `n`년 뒤 같은 날(`addYears d n`)이 기간의 말일이고, 그날이 지난 뒤(`addYears d n < c`)의
+권리행사는 기간이 지난 뒤의 것이다. 해당일이 없는 달(2월 29일 등)은 `YYYYMMDD` 대소 비교에서 그 달 말일과 같은 결과가 된다(제160조 제3항).
+말일이 토요일·공휴일이면 다음 날 만료한다는 제161조는 옮기지 않았다(`docs/tort766/rules_notes.md`).
+사람 검토 전이다.
+-/
+
+namespace VJK.Civil.TortLimitation
+
+/-! ## 원자 사실의 어휘 -/
+
+/-- 원고가 내세운 청구권의 근거(청구원인). 어느 조문에 기대어 청구했는가는 소송상 사실이다. -/
+inductive Basis
+  /-- 불법행위로 인한 손해배상청구(민법 제750조 이하, 국가배상법 포함). -/
+  | tort
+  /-- 상법 제401조·제401조의2에 기한 이사·업무집행지시자 등의 제3자에 대한 손해배상청구. -/
+  | directorThirdParty
+  /-- 이사·감사의 회사에 대한 임무해태 책임(상법 제399조·제414조) 등 위임관계의 채무불이행책임 청구. -/
+  | mandateBreach
+  /-- 그 밖의 근거. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 채권자·채무자가 국가나 지방자치단체인지. -/
+inductive Party
+  | privateParty
+  /-- 국가(대한민국). -/
+  | state
+  /-- 지방자치단체. -/
+  | localGov
+  deriving Repr, DecidableEq
+
+/-- 한 쟁점(한 청구권 또는 그 일부)의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
+판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
+structure World where
+  -- 청구와 당사자
+  /-- 이 쟁점에서 시효가 문제된 청구권의 근거. -/
+  basis : Basis
+  /-- 채무자(피고). -/
+  debtor : Party
+  /-- 채권자(원고). -/
+  creditor : Party
+  -- 권리행사의 사실(민법 제168조 제1호·제2호)
+  /-- 권리자가 이 청구권을 재판상 청구(소 제기, 청구의 추가·확장, 지급명령 신청)나 압류·가압류·가처분 신청으로
+  행사한 날. 여럿이면 판결문이 인정한 가장 이른 날. -/
+  claimDate : Option Date
+  /-- 재판 밖에서 이행을 청구(최고)한 날(민법 제174조). -/
+  demandDate : Option Date
+  -- 미성년자 성적 침해(민법 제766조 제3항)
+  /-- 피해자가 미성년자일 때 성폭력·성추행·성희롱 등 성적 침해를 당해 생긴 손해의 배상청구다. -/
+  minorSexual : Bool
+  /-- 피해자가 성년이 된 날. -/
+  majorityDate : Option Date
+  -- 위헌결정(헌법재판소 2018. 8. 30. 2014헌바148 등)
+  /-- 위헌결정 당시(2018. 8. 30.) 이 소송이 법원에 계속되어 있었다. -/
+  pendingAtUnconst : Bool
+  -- 과거사정리법에 따른 진실규명결정(2012다202819)
+  /-- 진실·화해를 위한 과거사정리위원회가 피해자를 희생자로 확인 또는 추정하는 진실규명결정을 한 날. -/
+  truthFindingDate : Option Date
+  -- 재심 무죄판결 뒤의 형사보상(2013다201844)
+  /-- 재심 무죄판결이 확정된 날. -/
+  acquittalFinalDate : Option Date
+  /-- 형사보상법에 따른 형사보상을 청구한 날. -/
+  compClaimDate : Option Date
+  /-- 형사보상결정이 확정된 날. -/
+  compFinalDate : Option Date
+  -- 평가적 원시 술어
+  /-- [평가] `d`가 민법 제766조 제1항의 '피해자나 그 법정대리인이 그 손해 및 가해자를 안 날'이다.
+  [법리] 손해의 발생, 가해자, 가해행위가 불법행위로서 손해배상을 청구할 수 있다는 것을 현실적·구체적으로 인식한 날이다
+  (98다30285 등). 후발손해는 그것이 판명된 날이다(2001다9496). -/
+  knewOn : Date → Prop
+  /-- [평가] `d`가 민법 제766조 제2항의 '불법행위를 한 날'이다.
+  [법리] 가해행위와 손해 발생 사이에 시간적 간격이 있으면 손해의 결과 발생이 현실적인 것으로 된 날이다(2005다55312, 97다36613). -/
+  tortOn : Date → Prop
+  /-- [평가] 채무자가 `d`일에 채무를 승인했다(민법 제168조 제3호. 승인의 뜻은 2009다99105). -/
+  acknowledged : Date → Prop
+  /-- [평가][법리] 채무자가 시효완성 전에 채권자의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 했거나
+  그런 조치가 불필요하다고 믿게 하는 행동을 했다(2011다36091, 2001다60392). -/
+  obstructed : Prop
+  /-- [평가][법리] 채권자 보호의 필요성이 크고 같은 조건의 다른 채권자가 변제를 받는 등으로 채무이행의 거절을 인정함이
+  현저히 부당하거나 불공평하다(2011다36091). -/
+  grosslyUnfair : Prop
+  /-- [평가][법리] 객관적으로 채권자가 권리를 행사할 수 없는 장애사유가 있다가 `d`일에 해소되었다(2013다201844).
+  소 제기 때까지 장애가 이어졌다고 본 경우에는 장애가 해소된 것으로 본 날을 적는다. -/
+  barLiftedOn : Date → Prop
+  /-- [평가][법리] 채무자가 `d`일에 시효완성 후 시효를 원용하지 않을 것 같은 태도를 보여 권리자가 이를 신뢰하게 했다(2012다202819). -/
+  trustGivenOn : Date → Prop
+  /-- [평가][법리] 권리행사의 '상당한 기간'을 시효정지에 준하는 단기간보다 늘려 인정할 매우 특수한 사정이 있다(2012다202819). -/
+  specialDelay : Prop
+  /-- [평가] 과거사정리법 제2조 제1항 제3호의 민간인 집단 희생사건 또는 제4호의 중대한 인권침해사건·조작의혹사건에서
+  공무원의 위법한 직무집행으로 입은 손해의 배상청구권이다. -/
+  pastHistory34 : Prop
+  /-- [평가] 그 밖의 이유로 위헌결정의 효력이 이 사건에 미친다(당해 사건, 위헌제청신청을 한 사건 등). -/
+  unconstApplies : Prop
+
+/-! ## 기간 계산: 민법 제157조, 제160조 -/
+
+/-- `d`의 `n`년 뒤 같은 날. `d`의 다음 날부터 센 `n`년 기간의 말일이다(민법 제157조 본문, 제160조 제2항). -/
+def addYears (d : Date) (n : Nat) : Date := d + n * 10000
+
+/-- `d`의 `n`개월 뒤 같은 날. `d`의 다음 날부터 센 `n`개월 기간의 말일이다(민법 제157조 본문, 제160조 제2항). -/
+def addMonths (d : Date) (n : Nat) : Date :=
+  (d / 10000 + (d / 100 % 100 - 1 + n) / 12) * 10000 + ((d / 100 % 100 - 1 + n) % 12 + 1) * 100 + d % 100
+
+/-! ## 시효기간 -/
+
+/-- 국가나 지방자치단체가 채권자 또는 채무자인 금전채권이다(손해배상청구권은 금전의 급부를 목적으로 한다).
+* 국가재정법 제96조 제1항·제2항(법률 제8050호, 2007. 1. 1. 시행. 그 뒤 개정은 제3항·제4항 정비).
+* 그 전은 구 예산회계법 제96조(1989년 전부개정 전 제71조), 구 재정법, 구 회계법 제32조(2012다202819).
+  이 법률들의 원문은 저장소에 없다(판결문이 인용한 범위에서만 확인).
+* 지방자치단체는 지방재정법 제82조 제1항·제2항. -/
+def PublicMoney (w : World) : Prop := w.debtor ≠ .privateParty ∨ w.creditor ≠ .privateParty
+
+instance (w : World) : Decidable (PublicMoney w) := by unfold PublicMoney; exact inferInstance
+
+/-- 객관적 기산점('불법행위를 한 날')부터 세는 장기 시효기간의 햇수.
+민법 제766조 제2항은 10년, 국가·지방자치단체에 대한(또는 국가·지방자치단체의) 금전채권은 5년이다.
+[법리] 10년을 정한 민법 제766조 제2항은 예산회계법 제96조의 '다른 법률의 규정'이 아니므로 5년이 적용된다(2000다57856). -/
+def longYears (w : World) : Nat := if PublicMoney w then 5 else 10
+
+/-! ## 시효 항변의 본문 요건: 민법 제766조 제1항·제2항 -/
+
+/-- `d`일 현재 단기 시효기간이 지났다: 손해 및 가해자를 안 날부터 3년(민법 제766조 제1항, 법률 제471호, 1960. 1. 1. 시행).
+* 불법행위로 인한 손해배상청구권이어야 한다.
+  [법리] 상법 제401조의 책임(2004다63354), 이사·감사의 회사에 대한 임무해태 책임(2005다51471)에는 적용되지 않는다.
+* [법리] 국가배상청구권에도 민법 제766조 제1항이 적용된다(2011다54709). -/
+def ShortRunOut (w : World) (d : Date) : Prop :=
+  w.basis = .tort ∧ ∃ k, w.knewOn k ∧ addYears k 3 < d
+
+/-- `d`일 현재 장기 시효기간이 지났다: 불법행위를 한 날부터 10년(민법 제766조 제2항) 또는 5년(`longYears`).
+[법리] 이 10년은 제척기간이 아니라 소멸시효기간이다(2000다16893). 그래서 중단(`Interrupted`)이 적용된다. -/
+def LongRunOut (w : World) (d : Date) : Prop :=
+  w.basis = .tort ∧ ∃ t, w.tortOn t ∧ addYears t (longYears w) < d
+
+/-- 단기 시효기간이 지난 뒤에 권리를 행사했다(민법 제766조 제1항). -/
+def ShortLapsed (w : World) : Prop := ∃ c, w.claimDate = some c ∧ ShortRunOut w c
+
+/-- 장기 시효기간이 지난 뒤에 권리를 행사했다(민법 제766조 제2항, 국가재정법 제96조 등). -/
+def LongLapsed (w : World) : Prop := ∃ c, w.claimDate = some c ∧ LongRunOut w c
+
+/-- 시효 항변의 본문 요건을 갖췄다: 두 기간 가운데 하나라도 지난 뒤에 권리를 행사했다.
+민법 제766조 제2항의 "전항과 같다"는 제1항과 따로 시효로 소멸한다는 뜻이다. -/
+def Lapsed (w : World) : Prop := ShortLapsed w ∨ LongLapsed w
+
+/-! ## 재항변 1: 시효중단 (민법 제168조, 제174조, 제178조) -/
+
+/-- `d`일 현재 시효가 완성되지 않았다(그 전의 승인에 따른 중단을 반영).
+* `running`: 어느 기간도 지나지 않았다.
+* `afterAck`: 완성 전인 `a`일에 채무자가 승인했고(제168조 제3호) 그때부터 새로 진행한 기간(제178조 제1항) 안이다.
+  새 기간은 짧은 쪽인 3년으로 센다(장기 기간만 문제되는 사안에서는 충분조건일 뿐이다). -/
+inductive Alive (w : World) : Date → Prop
+  | running (d : Date) : ¬ ShortRunOut w d → ¬ LongRunOut w d → Alive w d
+  | afterAck (a d : Date) : Alive w a → w.acknowledged a → a ≤ d → d ≤ addYears a 3 → Alive w d
+
+/-- 시효가 중단되어 완성되지 않았다.
+* 승인(제168조 제3호, 제178조 제1항): 완성 전에 승인이 있었고 그로부터 3년 안에 권리를 행사했다.
+* 최고(제174조): 완성 전에 최고했고 그로부터 6월 안에 재판상 청구 등을 했다. -/
+def Interrupted (w : World) : Prop :=
+  ∃ c, w.claimDate = some c ∧
+    ((∃ a, Alive w a ∧ w.acknowledged a ∧ a ≤ c ∧ c ≤ addYears a 3) ∨
+     (∃ d, w.demandDate = some d ∧ Alive w d ∧ d ≤ c ∧ c ≤ addMonths d 6))
+
+/-! ## 재항변 2: 미성년자 성적 침해 (민법 제766조 제3항) -/
+
+/-- 민법 제766조 제3항(법률 제17503호 신설, 2020. 10. 20. 시행)이 적용되어 시효가 완성되지 않았다.
+* 부칙 제2조: 시행 전의 성적 침해로 생긴 청구권은 시행 당시 종전 규정에 따른 시효가 완성되지 않았어야 한다
+  (2020. 10. 20. 현재 어느 기간도 지나지 않았다. 시행 뒤의 침해는 이 조건을 당연히 채운다).
+* 성년이 될 때까지 진행하지 않으므로 성년이 된 날부터 센다. 성년이 된 날부터 3년 안에 행사했거나,
+  장기 기간(10년·5년) 안에 행사했고 안 날부터 3년이 지나지 않았으면 완성되지 않았다.
+* 성년은 생일 오전 영시에 되므로(제158조) 성년이 된 날은 기간에 넣는다(제157조 단서). 그래서 성년이 된 날부터 센
+  `n`년 기간의 말일은 `n`년 뒤 같은 날의 전날이고(제160조 제2항), 그 안의 행사는 `c < addYears m n`이다. -/
+def MinorTolled (w : World) : Prop :=
+  w.minorSexual = true ∧ ¬ ShortRunOut w 20201020 ∧ ¬ LongRunOut w 20201020 ∧
+    ∃ m c, w.majorityDate = some m ∧ w.claimDate = some c ∧
+      (c < addYears m 3 ∨ (c < addYears m (longYears w) ∧ ¬ ShortRunOut w c))
+
+/-! ## 재항변 3: 위헌결정에 따른 장기시효 배제 -/
+
+/-- 장기 시효(민법 제766조 제2항, 국가재정법 제96조 제2항·구 예산회계법 제96조 제2항의 5년)가 적용되지 않는다.
+헌법재판소 2018. 8. 30. 2014헌바148 등 결정: 민법 제166조 제1항, 제766조 제2항 중 과거사정리법 제2조 제1항
+제3호·제4호 사건에 적용되는 부분은 위헌이다.
+[법리] 위헌결정의 효력은 결정 당시 법원에 계속된 사건에도 미치고, 5년 시효도 객관적 기산점을 전제로 하는 한
+적용되지 않는다(2018다233686, 2019다231625). 결정문 원문은 저장소에 없다(판결문이 인용한 범위에서만 확인). -/
+def LongExcluded (w : World) : Prop :=
+  w.pastHistory34 ∧ (w.pendingAtUnconst = true ∨ w.unconstApplies)
+
+/-! ## 재항변 4: 신의성실의 원칙에 따른 시효 항변의 배척 (민법 제2조) -/
+
+/-- [법리] 장애가 해소되거나 신뢰가 부여된 날 `d`부터 '상당한 기간' 안인 `c`일에 권리를 행사했다.
+* `within6`: 특별한 사정이 없는 한 민법상 시효정지에 준하는 단기간(6개월) 안이어야 한다(2012다202819, 2013다201844).
+  어느 경로든 3년을 넘을 수 없다는 조건을 함께 적는다(올바른 날짜에서는 6개월 조건이 3년 조건을 포함한다).
+* `special`: 매우 특수한 사정이 있어 기간을 늘리더라도 민법 제766조 제1항의 3년을 넘을 수 없다(2012다202819).
+* `criminalComp`: 재심 무죄판결 확정일(`d`)부터 6개월 안에 형사보상을 청구했으면 형사보상결정 확정일부터 6개월 안에
+  소를 제기하면 된다. 이때도 재심 무죄판결 확정일부터 3년을 넘을 수 없다(2013다201844).
+  이 경로는 `d`가 재심 무죄판결 확정일일 때만 쓸 수 있다(진실규명결정일 등 다른 날에는 이 법리가 없다). -/
+inductive Timely (w : World) (d c : Date) : Prop
+  | within6 : c ≤ addMonths d 6 → c ≤ addYears d 3 → Timely w d c
+  | special : w.specialDelay → c ≤ addYears d 3 → Timely w d c
+  | criminalComp (q f : Date) : w.acquittalFinalDate = some d → w.compClaimDate = some q → q ≤ addMonths d 6 →
+      w.compFinalDate = some f → c ≤ addMonths f 6 → c ≤ addYears d 3 → Timely w d c
+
+/-- [법리] `d`일에 권리행사의 장애가 해소되었거나 채무자가 시효를 원용하지 않을 것이라는 신뢰를 주었다.
+* 객관적 장애사유의 해소(`barLiftedOn`), 신뢰 부여(`trustGivenOn`)는 법원의 판단으로 받는다.
+* 국가가 과거사정리법의 적용 대상인 피해자를 희생자로 확인 또는 추정하는 진실규명결정을 했으면, 피해자나 유족이
+  상당한 기간 안에 권리를 행사할 때 국가가 시효 완성을 주장하지 않을 것이라고 신뢰할 만한 특별한 사정이 있다
+  (2012다202819, 2012다204273). 이 경우는 채무자가 국가라는 사실과 결정일에서 바로 나온다. -/
+def ReliefOn (w : World) (d : Date) : Prop :=
+  w.barLiftedOn d ∨ w.trustGivenOn d ∨ (w.debtor = .state ∧ w.truthFindingDate = some d)
+
+/-- [법리] 채무자의 시효완성 주장이 신의성실의 원칙에 반하는 권리남용이어서 허용되지 않는다(민법 제2조).
+판례가 드는 네 유형이다(2011다36091).
+* 채무자가 시효완성 전에 권리행사나 시효중단을 불가능·현저히 곤란하게 했다(`obstructed`).
+* 채무이행의 거절이 현저히 부당하거나 불공평하다(`grosslyUnfair`).
+* 객관적 장애사유가 있었거나, 시효완성 후 채무자가 시효를 원용하지 않을 것 같은 신뢰를 주었다(`ReliefOn`).
+  이 두 유형은 그때부터 상당한 기간(`Timely`) 안에 권리를 행사해야 한다(2012다202819, 2013다201844).
+
+앞의 두 유형은 평가적 원시 술어 하나로 바로 성립한다. 그 판단을 원자 사실로 푸는 법리가 판결문에 없기 때문이다. -/
+def DefenseBarred (w : World) : Prop :=
+  w.obstructed ∨ w.grosslyUnfair ∨
+    ∃ d c, ReliefOn w d ∧ w.claimDate = some c ∧ Timely w d c
+
+/-- [법리] 장애가 해소되거나 신뢰가 부여된 날부터 3년을 넘겨 권리를 행사했다.
+이때는 상당한 기간 안의 권리행사가 아니어서 그 사정으로는 시효 항변을 막지 못한다(2012다202819). -/
+def LateAfterRelief (w : World) : Prop :=
+  ∃ d c, ReliefOn w d ∧ w.claimDate = some c ∧ addYears d 3 < c
+
+/-! ## 규칙에 관한 일반 정리 -/
+
+/-- 기산점이 `x` 이전이면 `x`부터 센 기간이 지난 날에는 그 기산점부터 센 기간도 지났다("늦어도 `x`에는 알았다"). -/
+theorem addYears_lt_of_le {k x c : Date} {n : Nat} (h : k ≤ x) (hx : addYears x n < c) : addYears k n < c :=
+  Nat.lt_of_le_of_lt (Nat.add_le_add_right h _) hx
+
+/-- 기산점이 `x` 이후이면 `x`부터 센 기간 안의 날은 그 기산점부터 센 기간 안이다("`x` 전에는 알지 못했다"). -/
+theorem le_addYears_of_le {k x c : Date} {n : Nat} (h : x ≤ k) (hx : c ≤ addYears x n) : c ≤ addYears k n :=
+  Nat.le_trans hx (Nat.add_le_add_right h _)
+
+theorem lapsed_of_short (w : World) (h : ShortLapsed w) : Lapsed w := Or.inl h
+
+theorem lapsed_of_long (w : World) (h : LongLapsed w) : Lapsed w := Or.inr h
+
+/-- 불법행위 청구이고, 안 날 `k`부터 3년이 지난 `c`일에 권리를 행사했으면 단기 시효기간이 지났다. -/
+theorem short_lapsed_intro (w : World) (k c : Date) (hb : w.basis = .tort) (hk : w.knewOn k)
+    (hc : w.claimDate = some c) (h : addYears k 3 < c) : ShortLapsed w :=
+  ⟨c, hc, hb, k, hk, h⟩
+
+/-- 불법행위 청구이고, 불법행위를 한 날 `t`부터 장기 기간이 지난 `c`일에 권리를 행사했으면 장기 시효기간이 지났다. -/
+theorem long_lapsed_intro (w : World) (t c : Date) (hb : w.basis = .tort) (ht : w.tortOn t)
+    (hc : w.claimDate = some c) (h : addYears t (longYears w) < c) : LongLapsed w :=
+  ⟨c, hc, hb, t, ht, h⟩
+
+/-- 장기 기간은 길어야 10년이다. -/
+theorem longYears_le_ten (w : World) : longYears w ≤ 10 := by
+  unfold longYears
+  split <;> decide
+
+/-- 불법행위를 한 날 `t`부터 10년이 지난 `c`일에 권리를 행사했으면, 당사자가 국가인지와 관계없이 장기 시효기간이 지났다. -/
+theorem long_lapsed_of_ten (w : World) (t c : Date) (hb : w.basis = .tort) (ht : w.tortOn t)
+    (hc : w.claimDate = some c) (h : addYears t 10 < c) : LongLapsed w :=
+  long_lapsed_intro w t c hb ht hc
+    (Nat.lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_right _ (longYears_le_ten w)) _) h)
+
+/-- 불법행위 청구가 아니면 민법 제766조 제1항의 단기 시효기간은 지나지 않는다. -/
+theorem not_short_of_basis (w : World) (h : w.basis ≠ .tort) : ¬ ShortLapsed w :=
+  fun ⟨_, _, hb, _⟩ => h hb
+
+/-- 불법행위 청구가 아니면 민법 제766조 제2항의 장기 시효기간은 지나지 않는다. -/
+theorem not_long_of_basis (w : World) (h : w.basis ≠ .tort) : ¬ LongLapsed w :=
+  fun ⟨_, _, hb, _⟩ => h hb
+
+/-- `c`일에 권리를 행사했고 안 날이 모두 `c`의 3년 전 이후이면 단기 시효기간은 지나지 않았다. -/
+theorem not_short_of_knew (w : World) (c : Date) (hc : w.claimDate = some c)
+    (h : ∀ k, w.knewOn k → c ≤ addYears k 3) : ¬ ShortLapsed w := by
+  intro ⟨c', hc', _, k, hk, hlt⟩
+  have : c' = c := by rw [hc] at hc'; exact (Option.some.inj hc').symm
+  subst this
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (h k hk))
+
+/-- `c`일에 권리를 행사했고 불법행위를 한 날이 모두 `c`의 장기 기간 전 이후이면 장기 시효기간은 지나지 않았다. -/
+theorem not_long_of_tort (w : World) (c : Date) (hc : w.claimDate = some c)
+    (h : ∀ t, w.tortOn t → c ≤ addYears t (longYears w)) : ¬ LongLapsed w := by
+  intro ⟨c', hc', _, t, ht, hlt⟩
+  have : c' = c := by rw [hc] at hc'; exact (Option.some.inj hc').symm
+  subst this
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (h t ht))
+
+/-- 날짜 계산의 예: 2009. 8. 18.의 6개월 뒤는 2010. 2. 18., 2011. 10. 31.의 6개월 뒤는 2012. 4. 31.(= 4월 말일까지). -/
+example : addMonths 20090818 6 = 20100218 ∧ addMonths 20111031 6 = 20120431 ∧ addYears 20090818 3 = 20120818 := by
+  decide
+
+theorem not_lapsed_intro (w : World) (hs : ¬ ShortLapsed w) (hl : ¬ LongLapsed w) : ¬ Lapsed w :=
+  fun h => h.elim hs hl
+
+/-- 국가나 지방자치단체가 채무자이면 장기 기간은 5년이다. -/
+theorem longYears_of_public_debtor (w : World) (h : w.debtor ≠ .privateParty) : longYears w = 5 := by
+  simp [longYears, PublicMoney, h]
+
+/-- 국가나 지방자치단체가 채권자이면 장기 기간은 5년이다. -/
+theorem longYears_of_public_creditor (w : World) (h : w.creditor ≠ .privateParty) : longYears w = 5 := by
+  simp [longYears, PublicMoney, h]
+
+/-- 채권자와 채무자가 모두 국가·지방자치단체가 아니면 장기 기간은 10년이다. -/
+theorem longYears_of_private (w : World) (hd : w.debtor = .privateParty) (hc : w.creditor = .privateParty) :
+    longYears w = 10 := by
+  simp [longYears, PublicMoney, hd, hc]
+
+/-- 3년을 넘기면 어느 경로로도 상당한 기간 안이 아니다. -/
+theorem not_timely_of_late (w : World) (d c : Date) (h : addYears d 3 < c) : ¬ Timely w d c := by
+  intro ht
+  cases ht with
+  | within6 _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
+  | special _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
+  | criminalComp _ _ _ _ _ _ _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
+
+/-- 국가가 진실규명결정을 한 날은 신뢰가 부여된 날이다. -/
+theorem relief_of_truth_finding (w : World) (d : Date) (hs : w.debtor = .state)
+    (ht : w.truthFindingDate = some d) : ReliefOn w d := Or.inr (Or.inr ⟨hs, ht⟩)
+
+/-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
+def World.base : World where
+  basis := .tort
+  debtor := .privateParty
+  creditor := .privateParty
+  claimDate := none
+  demandDate := none
+  minorSexual := false
+  majorityDate := none
+  pendingAtUnconst := false
+  truthFindingDate := none
+  acquittalFinalDate := none
+  compClaimDate := none
+  compFinalDate := none
+  knewOn := fun _ => False
+  tortOn := fun _ => False
+  acknowledged := fun _ => False
+  obstructed := False
+  grosslyUnfair := False
+  barLiftedOn := fun _ => False
+  trustGivenOn := fun _ => False
+  specialDelay := False
+  pastHistory34 := False
+  unconstApplies := False
+
+end VJK.Civil.TortLimitation

@@ -140,11 +140,6 @@ import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
 import VerifiedJudgeKr.Gift.ScopeValidation
 import VerifiedJudgeKr.Gift.ScopeHoldout
-import VerifiedJudgeKr.Civil.TortLimitation
-import VerifiedJudgeKr.Civil.TortLimitationLaws
-import VerifiedJudgeKr.Civil.TortLimitationCalibration
-import VerifiedJudgeKr.Civil.TortLimitationValidation
-import VerifiedJudgeKr.Civil.TortLimitationHoldout
 import VerifiedJudgeKr.VAT.TaxBase
 import VerifiedJudgeKr.VAT.TaxBaseLaws
 import VerifiedJudgeKr.VAT.TaxBaseCalibration
@@ -261,3 +256,5 @@ import VerifiedJudgeKr.Civil.Lease.Rules
 import VerifiedJudgeKr.Civil.Lease.Cases
 import VerifiedJudgeKr.LocalTax.Metro.Rules
 import VerifiedJudgeKr.LocalTax.Metro.Cases
+import VerifiedJudgeKr.Civil.TortLimitation.Rules
+import VerifiedJudgeKr.Civil.TortLimitation.Cases

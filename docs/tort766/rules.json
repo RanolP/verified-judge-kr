@@ -1,0 +1,276 @@
+{
+ "area": "tort766",
+ "title": "불법행위 손해배상청구권의 소멸시효 (민법 제766조, 국가재정법 제96조·지방재정법 제82조)",
+ "lean_ns": "VJK.Civil.TortLimitation",
+ "lean_dir": "VerifiedJudgeKr/Civil/TortLimitation",
+ "rules_module": "VerifiedJudgeKr.Civil.TortLimitation.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Lapsed w",
+   "LateAfterRelief w"
+  ],
+  "unlawful": [
+   "¬ Lapsed w",
+   "¬ ShortLapsed w",
+   "¬ LongLapsed w",
+   "LongExcluded w ∧ ¬ ShortLapsed w",
+   "LongExcluded w",
+   "Interrupted w",
+   "MinorTolled w",
+   "DefenseBarred w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "LateAfterRelief w",
+  "¬ ShortLapsed w",
+  "¬ LongLapsed w",
+  "LongExcluded w"
+ ],
+ "conclusion_ko": {
+  "lawful": "시효가 완성되어 청구권이 소멸했다",
+  "unlawful": "시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다",
+  "undetermined": "결론을 내지 않았다(기산점·중단 등 심리 미진으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "knewOn",
+  "tortOn",
+  "acknowledged",
+  "obstructed",
+  "grosslyUnfair",
+  "barLiftedOn",
+  "trustGivenOn",
+  "specialDelay",
+  "pastHistory34",
+  "unconstApplies"
+ ],
+ "rule_predicates": [
+  "PublicMoney",
+  "longYears",
+  "ShortRunOut",
+  "LongRunOut",
+  "ShortLapsed",
+  "LongLapsed",
+  "Lapsed",
+  "Alive",
+  "Interrupted",
+  "MinorTolled",
+  "LongExcluded",
+  "ReliefOn",
+  "Timely",
+  "DefenseBarred",
+  "LateAfterRelief"
+ ],
+ "doctrines": {
+  "knew_concrete": {
+   "text": "'손해 및 가해자를 안 날'은 손해의 발생, 가해자, 가해행위가 불법행위로서 손해배상을 청구할 수 있다는 것을 현실적·구체적으로 인식한 날이다",
+   "sources": [
+    "98다30285"
+   ]
+  },
+  "later_damage": {
+   "text": "불법행위 당시 예견할 수 없었던 후발손해·확대손해는 그 사유가 판명된 때 알았다고 본다",
+   "sources": [
+    "2001다9496"
+   ]
+  },
+  "realized": {
+   "text": "가해행위와 손해 발생 사이에 시간적 간격이 있으면 '불법행위를 한 날'은 손해의 결과 발생이 현실적인 것으로 된 날이다",
+   "sources": [
+    "2005다55312",
+    "97다36613"
+   ]
+  },
+  "state_5y": {
+   "text": "국가·지방자치단체에 대한 금전채권에는 5년 시효가 적용되고, 10년을 정한 민법 제766조 제2항은 예산회계법 제96조의 '다른 법률의 규정'이 아니다",
+   "sources": [
+    "2000다57856",
+    "2012다202819"
+   ]
+  },
+  "state_short": {
+   "text": "국가배상청구권도 손해 및 가해자를 안 날부터 3년 또는 불법행위를 한 날부터 5년이 지나면 시효로 소멸한다",
+   "sources": [
+    "2011다54709"
+   ]
+  },
+  "not_tort_basis": {
+   "text": "상법 제401조의 책임과 이사·감사의 회사에 대한 임무해태 책임에는 민법 제766조 제1항이 적용되지 않는다",
+   "sources": [
+    "2004다63354",
+    "2005다51471"
+   ]
+  },
+  "long_is_prescription": {
+   "text": "민법 제766조 제2항의 10년은 제척기간이 아니라 소멸시효기간이어서 시효중단이 적용된다",
+   "sources": [
+    "2000다16893"
+   ]
+  },
+  "acknowledgment": {
+   "text": "승인은 채무자가 권리의 존재를 인식하고 있다는 뜻을 표시하는 것으로 묵시적으로도 할 수 있다",
+   "sources": [
+    "2009다99105"
+   ]
+  },
+  "abuse_types": {
+   "text": "시효 항변도 신의칙의 지배를 받아, 채무자가 권리행사를 곤란하게 했거나, 객관적 장애사유가 있었거나, 시효완성 후 원용하지 않을 듯한 신뢰를 주었거나, 이행 거절이 현저히 부당·불공평하면 권리남용으로 허용되지 않는다",
+   "sources": [
+    "2011다36091",
+    "2001다60392",
+    "2012다202819"
+   ]
+  },
+  "reasonable_period": {
+   "text": "신뢰 부여나 장애 해소 뒤 상당한 기간 안에 권리를 행사해야 하고, 그 기간은 시효정지에 준하는 단기간이며 특수한 사정이 있어도 3년을 넘을 수 없다",
+   "sources": [
+    "2012다202819",
+    "2013다201844"
+   ]
+  },
+  "criminal_comp": {
+   "text": "재심 무죄판결 확정일부터 6개월 안에 형사보상을 청구했으면 형사보상결정 확정일부터 6개월 안에 소를 제기하면 되고, 그때도 재심 무죄판결 확정일부터 3년을 넘을 수 없다",
+   "sources": [
+    "2013다201844"
+   ]
+  },
+  "unconst": {
+   "text": "헌법재판소 2014헌바148 등 위헌결정의 효력이 미치는 과거사정리법 제2조 제1항 제3호·제4호 사건의 국가배상청구권에는 민법 제766조 제2항과 5년 시효가 적용되지 않는다",
+   "sources": [
+    "2018다233686",
+    "2019다231625"
+   ]
+  },
+  "truth_finding_trust": {
+   "text": "국가가 과거사정리법에 따라 피해자를 희생자로 확인·추정하는 진실규명결정을 했으면 상당한 기간 안의 권리행사에 대해 시효를 주장하지 않을 것이라고 신뢰할 만한 특별한 사정이 있다",
+   "sources": [
+    "2012다202819",
+    "2012다204273"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/민법/법률/제766조/index.tsv",
+   "source": "kr/민법/법률.md",
+   "article": "민법 제766조",
+   "versions": [
+    {
+     "공포번호": "00471",
+     "시행일자": "1960-01-01",
+     "sha256": "bf7fa93619f83f1d923430ba614d56ad67fd07e4ebcdf5e97f7f65c0dd24841e",
+     "use": "제1항(3년)·제2항(10년)"
+    },
+    {
+     "공포번호": "17503",
+     "시행일자": "2020-10-20",
+     "sha256": "c19e95a2a1d369fce1757cb07eb93b4326646edae0edadee424b57455ae7e88d",
+     "use": "제3항 신설(미성년자 성적 침해). 부칙 제2조: 시행 당시 시효가 완성되지 않은 청구권에도 적용"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/민법/법률/제166조/index.tsv",
+   "source": "kr/민법/법률.md",
+   "article": "민법 제166조",
+   "versions": [
+    {
+     "공포번호": "00471",
+     "시행일자": "1960-01-01",
+     "sha256": "355c274e427ba080cc8adac7cb8dcaa50b26d418bbc41f81c2a14adb58ea90c0",
+     "use": "위헌결정의 대상 조문(규칙은 제766조 제2항의 기산점만 쓴다)"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/민법/법률/제168조/index.tsv",
+   "source": "kr/민법/법률.md",
+   "article": "민법 제168조",
+   "versions": [
+    {
+     "공포번호": "00471",
+     "시행일자": "1960-01-01",
+     "sha256": "28232cfae6b76bc702b1b4e8bd21b3dc4855c24b49744f3d7417d283543cb555",
+     "use": "중단사유(청구, 압류·가압류·가처분, 승인)"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/민법/법률/제2조/index.tsv",
+   "source": "kr/민법/법률.md",
+   "article": "민법 제2조",
+   "versions": [
+    {
+     "공포번호": "00471",
+     "시행일자": "1960-01-01",
+     "sha256": "9cd775f96a4ea1ce2d8028fab5361afb647853b4b3a068086c410da7757c400c",
+     "use": "신의성실·권리남용(시효 항변의 배척)"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국가재정법/법률/제96조/index.tsv",
+   "source": "kr/국가재정법/법률.md",
+   "article": "국가재정법 제96조",
+   "versions": [
+    {
+     "공포번호": "08050",
+     "시행일자": "2007-01-01",
+     "sha256": "f44aada6771e6191f0ec3b5b312e7e047e152177ff035ac5de161154eded7133",
+     "use": "제1항·제2항(5년)"
+    },
+    {
+     "공포번호": "09708",
+     "시행일자": "2009-08-23",
+     "sha256": "bf3d05d4ef18bce85a9c54525b5da8024da2ac8b68c5d656465ba6270f4d34cb",
+     "use": "제1항·제2항 5년은 같다"
+    },
+    {
+     "공포번호": "10484",
+     "시행일자": "2011-04-01",
+     "sha256": "f44aada6771e6191f0ec3b5b312e7e047e152177ff035ac5de161154eded7133",
+     "use": "같다"
+    },
+    {
+     "공포번호": "17339",
+     "시행일자": "2020-06-09",
+     "sha256": "92a8a6fec9a54dd7c1a875dcc979593cbe5a41119008814a509310833a32797d",
+     "use": "제3항 문구 정비. 5년은 같다"
+    }
+   ]
+  },
+  {
+   "path": null,
+   "source": "kr/민법/법률.md",
+   "article": "민법 제157조, 제160조, 제174조, 제178조",
+   "note": "data/statutes에 없다. legalize-kr 현행 본문으로 확인(제정 이후 개정 표시 없음). 기간 계산, 최고, 중단 후 진행"
+  },
+  {
+   "path": null,
+   "source": "kr/지방재정법/법률.md",
+   "article": "지방재정법 제82조",
+   "note": "data/statutes에 없다. 현행 본문으로 확인(5년). 옛 조문 번호와 개정 이력은 확인하지 못했다"
+  },
+  {
+   "path": null,
+   "source": "kr/진실ㆍ화해를위한과거사정리기본법/법률.md",
+   "article": "과거사정리법 제2조 제1항 제3호·제4호",
+   "note": "data/statutes에 없다. 현행 본문으로 확인. 해당 여부는 평가적 원시 술어 pastHistory34로 받는다"
+  },
+  {
+   "path": null,
+   "source": null,
+   "article": "구 예산회계법 제96조(구 제71조), 구 재정법, 구 회계법 제32조",
+   "note": "legalize-kr에 없다. 판결문(2000다57856, 2012다202819, 2018다233686)이 인용한 범위에서만 확인(5년)"
+  },
+  {
+   "path": null,
+   "source": null,
+   "article": "헌법재판소 2018. 8. 30. 2014헌바148 등 결정",
+   "note": "결정문 원문은 저장소에 없다. 판결문(2018다233686, 2019다231625)이 인용한 범위에서만 확인"
+  }
+ ]
+}

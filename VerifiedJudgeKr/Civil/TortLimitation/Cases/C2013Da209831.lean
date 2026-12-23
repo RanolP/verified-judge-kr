@@ -1,0 +1,64 @@
+import VerifiedJudgeKr.Civil.TortLimitation.Rules
+
+/-!
+# 대법원 2014-02-27 선고 2013다209831 (손해배상(기))
+
+원문: precedent-kr `민사/대법원/대법원_2014-02-27_2013다209831.md` (sha256 `5c10a4f0b16acf64…`).
+문장 대장: `docs/tort766/ledger/2013다209831.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Civil.TortLimitation.Cases.C2013Da209831
+
+namespace I1
+
+/-!
+## 쟁점 2013다209831-1 — 보정용
+
+법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
+[s14] 원문: "원심이 피고의 소멸시효 항변을 신의성실의 원칙에 반하는 권리남용에 해당한다고 보아 이를 배척한 것은 결과적으로 정당하고"
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "2011. 2. 24. 상고가 기각됨에 따라 무죄판결이 그대로 확정된 사실" -/
+  f1 : w.acquittalFinalDate = some 20110224
+  /-- [s12] 원문: "위 재심판결 확정일로부터 6개월 내인 2011. 3. 14. 서울고등법원 2011코12호로 형사보상청구를 하여" -/
+  f2 : w.compClaimDate = some 20110314
+  /-- [s12] 원문: "위 결정이 2011. 9. 27. 확정된 사실" -/
+  f3 : w.compFinalDate = some 20110927
+  /-- [s12] 원문: "2012. 2. 15.에 이 사건 소를 제기한 사실" -/
+  f4 : w.claimDate = some 20120215
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s13] 원문: "소외 1에 대한 재심판결이 확정된 2011. 2. 24.까지는 원고들이 피고에 대해 이 사건 손해배상청구권을 행사할 것을 기대할 수 없는 객관적인 사실상의 장애가 있었다고 볼 수 있고" -/
+  a1 : w.barLiftedOn 20110224
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
+  refine Or.inr (Or.inr ⟨20110224, 20120215, Or.inl ha.a1, hf.f4, ?_⟩)
+  exact .criminalComp 20110314 20110927 hf.f1 hf.f2 (by decide) hf.f3 (by decide) (by decide)
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    acquittalFinalDate := some 20110224
+    compClaimDate := some 20110314
+    compFinalDate := some 20110927
+    claimDate := some 20120215
+    barLiftedOn := fun d => d = 20110224 }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Civil.TortLimitation.Cases.C2013Da209831
