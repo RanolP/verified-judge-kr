@@ -18,82 +18,82 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 검사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울형사지방법원 1985.12.12 선고 85노4231 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결에 의하면, 원심은 피고인이 대표이사로 있는",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "회사가 회사정리법에 의한 정리절차개시결정을 받게 됨에 따라",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "위 법 제53조에 의하여 회사 사업의 경영과 재산의 관리 및 처분을 하는 권한이 그 관리인에게 전속하게 된 이상 그 회사의 대표이사인 피고인은 정리절차개시이후에 퇴직한 근로자에 대하여 퇴직금등 금품의 청산을 하여야 할 의무를 부담하는",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "근로기준법 제30조의 사용자에 해당하지 아니한다",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s12",
    "text": "는 견해에서 피고인에게 무죄를 선고한 제1심판결을 그대로 유지하고 있는바, 원심의 위와 같은 판단은 정당하게 수긍이 되고 이에 근로기준법의 법리를 오해한 위법이 있다 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "(",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s14",
    "text": "당원 1985.5.14 선고 85도558 판결 참조)",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s15",
    "text": "그러므로 상고를 기각하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "대법관 윤일영(재판장) 이명희 최재호 황선당",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -101,8 +101,50 @@
    "id": "86도830-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19860624, kind := .severance, employer := some false, retired := some true",
-   "old_note": "정리절차개시결정으로 회사 경영과 재산 관리·처분 권한이 관리인에게 전속되었으므로, 대표이사인 피고인은 개시 이후 퇴직한 근로자에 대한 퇴직금 등 청산의무를 지는 사용자가 아니다. 무죄를 선고한 제1심을 유지한 원심을 지지하고 검사의 상고를 기각했다."
+   "old_note": "정리절차개시결정으로 회사 경영과 재산 관리·처분 권한이 관리인에게 전속되었으므로, 대표이사인 피고인은 개시 이후 퇴직한 근로자에 대한 퇴직금 등 청산의무를 지는 사용자가 아니다. 무죄를 선고한 제1심을 유지한 원심을 지지하고 검사의 상고를 기각했다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s12",
+    "quote": "원심의 위와 같은 판단은 정당하게 수긍이 되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "근로기준법 제30조",
+     "prop": "w.charge = .lsa"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고인이 대표이사로 있는",
+     "prop": "w.role = some .corpRep"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "정리절차개시이후에 퇴직한 근로자",
+     "prop": "w.endKind = some .retire"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "회사 사업의 경영과 재산의 관리 및 처분을 하는 권한이 그 관리인에게 전속하게 된 이상 그 회사의 대표이사인 피고인은 정리절차개시이후에 퇴직한 근로자에 대하여",
+     "prop": "w.endAfterAuthLost = true"
+    }
+   ],
+   "assessments": [],
+   "goal": "Exempt w",
+   "doctrines_used": [
+    "left_before_retirement"
+   ],
+   "status": "proved",
+   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nexact exempt_of_lostAuthority w (Or.inl hf.f4)",
+   "model": "role := some .corpRep\nendKind := some .retire\nendAfterAuthLost := true",
+   "note": "법원(원심 판단을 수긍)은 정리절차개시결정으로 경영·재산 관리처분 권한이 관리인에게 전속하게 되어 대표이사인 피고인이 그 뒤 퇴직한 근로자에 대하여 제30조의 사용자가 아니라고 했다. 규칙은 대표이사를 지위만으로 사업경영담당자로 보므로(97도813) ¬ Offense w(사용자 아님)로는 끌어낼 수 없고, 같은 법리를 옮긴 LostAuthority(지급권한을 잃은 뒤 퇴직, 법리 left_before_retirement의 출처가 이 판결)로 Exempt w를 증명했다. 법원의 표현(사용자 불해당)과 증명의 경로(지급권한 상실)가 다르다. 정리절차개시결정일과 퇴직일은 판결문에 없다. 출처 문장 s8·s10은 원심 판단을 소개한 문장이고 대법원이 s12에서 수긍했다.",
+   "same_case_doctrine": [
+    "left_before_retirement"
+   ]
   }
  ]
 }

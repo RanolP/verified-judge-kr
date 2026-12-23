@@ -38,72 +38,72 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "수원지방법원 1983.6.10. 선고 83노19 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "기록에 의하면,",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s9",
    "text": "피고인은 정리절차를 밟고 있던 삼흥유지공업주식회사의 공동관리인 또는 상무로서 위 회사의 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행하여온 사실이 인정되어",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s10",
    "text": "근로기준법 제15조 소정의 사용자라 할 것이고, 회사정리절차에서 공익채권에 속하는 퇴직금은 우선권이 있으며 정리채권이나 정리담보권과 같이 신고, 조사, 확정절차를 거치지 아니하고도 수시 변제하는 것이므로 피고인은 이 사건 퇴직금의 청산을 위하여 최선을 다하여야 할 뿐만 아니라 특별한 사정이 있어서 14일 이내에 의무를 이행하기가 어려우면 그 기일연장을 위하여 당사자 사이에 합의라도 하여야할 터인데 그러한 노력을 전혀 하지 아니한 채 근로기준법 소정의 기일을 도과하였음이 분명하니 피고인의 이 사건 소위를 근로기준법위반으로 의율한 원심의 조치는 정당",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "하여 긍인되고 거기에 소론과 같은 근로기준법상의 사용자에 관한 법리오해의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "논지는 그 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "따라서 상고를 기각하기로 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법관 신정철(재판장) 김중서 강우영 이정우",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -111,8 +111,53 @@
    "id": "83도1850-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19840410, kind := .severance, employer := some true, retired := some true, unpaid := some true, extension := some false, unavoidable := some false",
-   "old_note": "피고인은 정리회사의 공동관리인 또는 상무로서 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행해 온 근로기준법 제15조의 사용자이다. 공익채권인 퇴직금은 수시변제가 가능하므로 청산에 최선을 다하거나 기일연장 합의라도 했어야 하는데 그런 노력 없이 기일을 도과했다. 유죄로 본 원심을 지지했다."
+   "old_note": "피고인은 정리회사의 공동관리인 또는 상무로서 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행해 온 근로기준법 제15조의 사용자이다. 공익채권인 퇴직금은 수시변제가 가능하므로 청산에 최선을 다하거나 기일연장 합의라도 했어야 하는데 그런 노력 없이 기일을 도과했다. 유죄로 본 원심을 지지했다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s10",
+    "quote": "근로기준법 제15조 소정의 사용자라 할 것이고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "이 사건 소위를 근로기준법위반으로 의율한",
+     "prop": "w.charge = .lsa"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "근로기준법 소정의 기일을 도과하였음이 분명하니",
+     "prop": "w.paidWithin14 = some false"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "그 기일연장을 위하여 당사자 사이에 합의라도 하여야할 터인데 그러한 노력을 전혀 하지 아니한 채",
+     "prop": "w.extAgreed = some false"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "위 회사의 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행하여온 사실이 인정되어",
+     "prop": "w.actsForOwner"
+    },
+    {
+     "name": "a2",
+     "src": "s10",
+     "quote": "이 사건 퇴직금의 청산을 위하여 최선을 다하여야 할 뿐만 아니라 특별한 사정이 있어서 14일 이내에 의무를 이행하기가 어려우면 그 기일연장을 위하여 당사자 사이에 합의라도 하여야할 터인데 그러한 노력을 전혀 하지 아니한 채",
+     "prop": "¬ w.bestEfforts"
+    }
+   ],
+   "goal": "Employer w",
+   "doctrines_used": [],
+   "status": "proved",
+   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nhave _ := ha.a2\nexact Or.inr (Or.inr ha.a1)",
+   "model": "paidWithin14 := some false\nextAgreed := some false\nactsForOwner := True",
+   "note": "법원은 공동관리인 또는 상무인 피고인이 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행해 왔다는 인정에서 사용자라고 판단했다. 이를 '근로자에 관한 사항에 대하여 사업주를 위하여 행위하는 자'(actsForOwner) 판단으로 받아 약한 목표 Employer w만 증명했다. 결론 전체(Offense w)는 증명하지 못했다. 상대방이 근로자라는 점, 퇴직(퇴직일·경위), 퇴직금 지급의무를 인정한 구절이 없다('이 사건 퇴직금'이라는 표현뿐이다). 기일 도과(f2), 연장 합의를 위한 노력이 전혀 없었다는 것(f3), 최선을 다하지 않았다는 판단(a2)은 옮겼으나 목표에는 쓰지 않았다. f3은 합의를 위한 노력을 전혀 하지 않았다는 구절을 연장 합의가 없었다는 것으로 옮긴 것이다. 공동관리인·상무라는 지위 자체는 Role 어휘에 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -48,97 +48,97 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 검사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울동부지법 2006. 12. 14. 선고 2006노594 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "근로기준법에서 규정하는 임금·퇴직금 등의 기일 내 지급의무 위반죄는 사용자가 경영부진으로 인한 자금사정 등으로 지급기일 내에 임금·퇴직금 등을 지급할 수 없었던 불가피한 경우뿐만 아니라 기타의 사정으로 사용자의 임금부지급에 고의가 없거나 비난할 수 없는 경우에도 그 죄가 되지 않는다 할 것이고(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s8",
    "text": "대법원 1998. 6. 26. 선고 98도1260 판결 참조),",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s9",
    "text": "임금·퇴직금 등 지급의무의 존부 및 범위에 관하여 다툴 만한 근거가 있는 것이라면 사용자가 임금·퇴직금 등을 지급하지 아니한 데에 상당한 이유가 있다고 보아야 할 것이어서 그 고의를 인정하기 어려운 것이다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "대법원 2005. 6. 9. 선고 2005도1089 판결 등 참조).",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s11",
    "text": "원심판결 이유를 위 법리 및 기록에 비추어 살펴보면, 피고인은 근로자인",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "공소외인과 근로계약을 체결하면서 임금 속에 퇴직금을 포함시켜 지급하기로 하는 이른바 연봉제 봉급약정을 하여 매월 임금을 지급하여 왔고, 또한",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s13",
    "text": "공소외인에게 따로 금원을 대여하였는데,",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s14",
    "text": "공소외인이 위 차용금을 반환하지 아니한 채 우편으로 사직서를 제출하고 출근하지 않으면서 피고인과 연락을 끊었으며 상당한 기간이 지날 때까지 퇴직금에 관하여 이의를 제기한 사실이 없다면(기록에 의하면,",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s15",
    "text": "공소외인은 피고인이 제기한 대여금청구 소송에서 패소하였고, 이에 따라 자신이 수령할 퇴직금보다 훨씬 많은 1,200만 원이 넘는 돈을 지급하면서도 퇴직금에 대하여는 전혀 언급하지 않았음을 알 수 있다), 피고인으로서는",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s16",
    "text": "공소외인에게 퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다고 할 것이고, 또한 그와 같은 상황에서 피고인에 대하여",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "공소외인에게 따로 퇴직금을 지급할 것을 기대할 수 없다고 할 것이어서 피고인의 행위는 죄가 되지 아니한다고 판단하여 피고인에게 무죄를 선고한 원심의 조치는 충분히 수긍할 수 있고, 거기에 상고이유의 주장과 같은 채증법칙 위반 및 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s18",
    "text": "그러므로 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s19",
    "text": "대법관 김황식(재판장) 김영란 이홍훈 안대희(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -146,8 +146,49 @@
    "id": "2007도97-1",
    "set": "calibration",
    "old_expect": "unlawful",
-   "old_facts": "date := 20070329, kind := .severance, employee := some true, employer := some true, retired := some true, disputeGround := some true",
-   "old_note": "피고인은 근로자와 임금에 퇴직금을 포함하는 연봉제 약정을 하고 따로 돈을 빌려주었는데, 근로자는 차용금을 갚지 않고 우편으로 사직서를 낸 뒤 연락을 끊었고 상당 기간 퇴직금 이의를 제기하지 않았다. 피고인이 퇴직금 지급의무가 없다고 믿은 데 정당한 이유가 있고 기대가능성도 없다며 무죄로 본 원심을 지지했다."
+   "old_note": "피고인은 근로자와 임금에 퇴직금을 포함하는 연봉제 약정을 하고 따로 돈을 빌려주었는데, 근로자는 차용금을 갚지 않고 우편으로 사직서를 낸 뒤 연락을 끊었고 상당 기간 퇴직금 이의를 제기하지 않았다. 피고인이 퇴직금 지급의무가 없다고 믿은 데 정당한 이유가 있고 기대가능성도 없다며 무죄로 본 원심을 지지했다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s17",
+    "quote": "피고인의 행위는 죄가 되지 아니한다고 판단하여 피고인에게 무죄를 선고한 원심의 조치는 충분히 수긍할 수 있고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m2",
+     "quote": "근로기준법 제36조",
+     "prop": "w.charge = .lsa"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "우편으로 사직서를 제출하고 출근하지 않으면서",
+     "prop": "w.endKind = some .retire"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다고 할 것이고",
+     "prop": "w.disputable"
+    },
+    {
+     "name": "a2",
+     "src": "s11",
+     "quote": "근로자인",
+     "prop": "w.worker"
+    }
+   ],
+   "goal": "Exempt w",
+   "doctrines_used": [
+    "dispute_ground"
+   ],
+   "status": "proved",
+   "proof": "exact exempt_of_noIntent w ha.a1",
+   "model": "endKind := some .retire\ndisputable := True\nworker := True",
+   "note": "법원은 s9의 법리(지급의무의 존부에 다툴 만한 근거가 있으면 고의를 인정하기 어렵다)를 든 뒤 '퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다'고 한 원심 판단을 수긍했다. 이 구절을 다툴 만한 근거가 있다는 판단(disputable)으로 옮겼다. 글자가 '다툴 만한 근거'와 같지는 않다는 점을 검토자가 본다. '따로 퇴직금을 지급할 것을 기대할 수 없다'(s17)는 기대가능성 판단은 Excused(성의와 노력을 다함 + 불가피한 사정)의 어휘와 맞지 않아 옮기지 않았다. s12~s15의 사실은 '…사실이 없다면'이라는 꼴로 적힌 원심 인정사실의 요약이다.",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -38,87 +38,87 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "부산지방법원 1987.2.17 선고 86노820 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "근로기준법 제30조 단서는 근로자가 퇴직한 경우에 당사자의 합의에 의하여 퇴직금 등의 지급기일을 연장할 수 있도록 규정하고 있는데 사용자가 사업의 부진 등으로 자금압박을 받아 이를 지급할 수 없었다는 것만으로는 이를 위에서 규정한 특별한 사정이라고 할 수 없는 것이므로",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "피고인이 이를 이유로 근로자와의 사이에 연장합의도 없이 퇴직금 등을 제때에 지급하지 않았다면 이 사건 범죄를 구성한다 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "같은 취지의 원심판단은 정당하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "근로기준법 제14조가 근로자라 함은 직업의 종류를 불문하고 사업 또는 사업장에 임금을 목적으로 근로를 제공하는 자를 말한다고 규정하고 있으므로 비록 도급계약의 형식을 빌렸다 하더라도 그 계약내용이 사용자와의 사이에 사용종속관계를 유지하면서 도급인의 사업 또는 사업장에 특정한 노무제공만을 그 목적으로 하고 있고 그 노무제공에 대하여 능률금 내지 성과금을 지급받기로 하는 것이라면 이에 따라 노무를 제공한 자는 위법에서 말하는 근로자에 해당한다 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "따라서 원심이 김태수가 피고인의 사업장안에서 그의 지휘 감독하에 노무를 제공하고 도급제로 급료를 받아 온 사실을 확정하고 위 김태수를 근로기준법상의 근로자로 본 것도 정당하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "결국 원심판결에 주장하는 바와 같은 법리의 오해나 채증법칙을 어긴 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "이 사건에 있어서와 같이 벌금형이 선고된 판결에 대하여는 형사소송법상 양형부당을 들어 적법한 상고이유로 삼을 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "주장은 모두 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "그러므로 상고를 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s17",
    "text": "대법관 정기승(재판장) 이명희 윤관",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -126,8 +126,34 @@
    "id": "87도604-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19870526, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false, unavoidable := some false",
-   "old_note": "사업 부진 등으로 자금압박을 받아 지급할 수 없었다는 것만으로는 제30조 단서의 특별한 사정이 아니므로 연장합의 없이 퇴직금 등을 제때 지급하지 않았다면 범죄가 성립한다. 피고인 사업장에서 지휘감독하에 노무를 제공하고 도급제로 급료를 받은 김태수는 근로자이다. 원심의 유죄 판단을 지지하고, 벌금형에 대한 양형부당 주장은 부적법하다고 했다."
+   "old_note": "사업 부진 등으로 자금압박을 받아 지급할 수 없었다는 것만으로는 제30조 단서의 특별한 사정이 아니므로 연장합의 없이 퇴직금 등을 제때 지급하지 않았다면 범죄가 성립한다. 피고인 사업장에서 지휘감독하에 노무를 제공하고 도급제로 급료를 받은 김태수는 근로자이다. 원심의 유죄 판단을 지지하고, 벌금형에 대한 양형부당 주장은 부적법하다고 했다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "이 사건 범죄를 구성한다 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m2",
+     "quote": "근로기준법 제30조",
+     "prop": "w.charge = .lsa"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "위 김태수를 근로기준법상의 근로자로 본 것도 정당하다",
+     "prop": "w.worker"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문은 '연장합의도 없이 퇴직금 등을 제때에 지급하지 않았다면 이 사건 범죄를 구성한다'고 가정 꼴로만 적어, 퇴직(퇴직일·경위), 지급의무, 14일 이내 미지급, 연장 합의가 없었다는 것을 인정사실로 말한 구절이 없다. 피고인의 지위도 '피고인의 사업장'이라는 표현뿐이어서 사업주(개인)인지 법인 대표자인지 옮기지 않았다. 근로자성 판단(김태수)만 판단 전제로 옮겼고, 근로자성만으로 닫히는 허용 목표는 없다.",
+   "model": "worker := True",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -1,0 +1,58 @@
+import VerifiedJudgeKr.Labor.WageSettlement.Rules
+
+/-!
+# 대법원 2006-12-07 선고 2006도300 (근로기준법위반)
+
+원문: precedent-kr `형사/대법원/대법원_2006-12-07_2006도300.md` (sha256 `c376e6cd49613359…`).
+문장 대장: `docs/wage36/ledger/2006도300.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Labor.WageSettlement.Cases.C2006Do300
+
+namespace I1
+
+/-!
+## 쟁점 2006도300-1 — 보정용
+
+법원의 결론: 금품 청산 의무 위반죄가 성립하고 처벌할 수 있다
+[s10] 원문: "근로기준법 제32조, 제36조 소정의 의무를 부담하는 사용자에 해당한다고 할 것이며"
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "근로기준법 제32조, 제36조 소정의 의무" -/
+  f1 : w.charge = .lsa
+  /-- [s10] 원문: "위 농협의 대표자인 피고인" -/
+  f2 : w.role = some .corpRep
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "실질적으로 위 조합에 고용되어 그 지휘·감독을 받는 근로자에 해당하고" -/
+  a1 : w.worker
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w := by
+  have _ := hf.f1
+  have _ := ha.a1
+  exact Or.inr (Or.inl (Or.inl hf.f2))
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    role := some .corpRep
+    worker := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Labor.WageSettlement.Cases.C2006Do300

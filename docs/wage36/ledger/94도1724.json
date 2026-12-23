@@ -18,62 +18,62 @@
   {
    "id": "s1",
    "text": "【피 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울형사지방법원 1994.5.11. 선고 93노8462 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "원심판결을 파기하고 사건을 서울지방법원 본원 합의부에 환송한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "원심판결과 원심이 유지한 제1심판결의 이유를 기록에 비추어 검토하여 보면, 원심은 피고인이 1991.4.20.부터 1991.7.29.까지 공소외 1 주식회사의 대표이사로, 1991.7.30.부터 1991. 11.19.까지 위 공소외 1 주식회사에서 상호를 바꾼 공소외 2 주식회사의 대표이사로 각 재직하고 있던 사용자로서, 1991.4.29.부터 1991.12.2.사이에 위 회사에서 근무하다 퇴직한 공소외 3 외 5명의 퇴직금 합계 금 14,139,332원(금 13,839,332원의 오기로 보인다)을 각 퇴직일로부터 14일 이내에 각 지급하지 아니하였다 하여 피고인에 대한 판시 범죄사실에 대하여 근로기준법 제109조, 제30조를 적용하여 유죄를 선고한 제1심판결을 그대로 유지하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "그러나 회사의 대표이사로서 근로기준법상 사용자가 되어 퇴직금 체불의 죄책을 지게 되는 것은 그가 사용자로 있을 당시에 퇴직한 근로자에 대한 퇴직금에 한정될 뿐이고, 그가 사용자의 지위를 떠난 이후에 퇴직한 근로자에 대하여는 퇴직금 체불의 죄책을 지지 아니한다 할 것인데, 기록에 의하면 제1심판결은 피고인이 위 회사의 대표이사직을 물러나 사용자의 지위를 떠난 이후인 1991.12.2.에 퇴직한 공소외 4에 대한 퇴직금 체불까지 그 책임을 지우고 있음이 명백한바, 이는 필경 근로기준법 제30조의 퇴직금 체불에 관한 법리를 오해한 위법을 저지른 것이라고 아니할 수 없으므로 이 점을 지적하는 상고이유의 주장은 이유 있다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "한편 근로기준법 제109조, 제30조 위반의 범죄는 근로자에 대하여 일정기일까지 임금을 지급받게 하기 위한 취지이므로 근로자가 수인일 경우 그 범의가 단일한 것이라고 인정하기 어려울 때에는 지급을 받을 수 없었던 근로자 각자마다에 대하여 같은 법조 위반의 범의가 있다고 인정하여야 할 것인바, 기록에 의하면 이 사건 근로자들의 퇴직일자가 모두 다른 등 그 범의의 단일성을 인정할 만한 증거가 없음에도 원심이 피고인에 대한 범죄를 포괄일죄로 의율한 제1심판결을 그대로 유지한 것은 필경 포괄일죄에 관한 법리를 오해한 위법을 저질렀다고 아니할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "이 점에 있어서도 원심판결은 유지될 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "그러므로 원심판결을 파기하고 사건을 서울지방법원 본원 합의부에 환송하기로 관여 법관들의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "대법관 박만호(재판장) 박준서 김형선(주심) 이용훈",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -81,15 +81,101 @@
    "id": "94도1724-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19911202, kind := .severance, employer := some false, retired := some true, unpaid := some true",
-   "old_note": "피고인은 1991. 11. 19.까지 대표이사였는데 공소외 4는 그 이후인 1991. 12. 2. 퇴직했다. 사용자 지위를 떠난 이후 퇴직한 근로자에 대하여는 퇴직금 체불의 죄책을 지지 않으므로 이를 유죄로 본 원심은 법리오해라 하여 파기했다."
+   "old_note": "피고인은 1991. 11. 19.까지 대표이사였는데 공소외 4는 그 이후인 1991. 12. 2. 퇴직했다. 사용자 지위를 떠난 이후 퇴직한 근로자에 대하여는 퇴직금 체불의 죄책을 지지 않으므로 이를 유죄로 본 원심은 법리오해라 하여 파기했다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s8",
+    "quote": "공소외 4에 대한 퇴직금 체불까지 그 책임을 지우고 있음이 명백한바, 이는 필경 근로기준법 제30조의 퇴직금 체불에 관한 법리를 오해한 위법을 저지른 것"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "근로기준법 제30조",
+     "prop": "w.charge = .lsa"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고인이 위 회사의 대표이사직을 물러나 사용자의 지위를 떠난 이후인 1991.12.2.에 퇴직한 공소외 4",
+     "prop": "w.endAfterAuthLost = true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "1991.12.2.에 퇴직한 공소외 4",
+     "prop": "w.endDate = some 19911202"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "1991.12.2.에 퇴직한 공소외 4",
+     "prop": "w.endKind = some .retire"
+    }
+   ],
+   "assessments": [],
+   "goal": "Exempt w",
+   "doctrines_used": [
+    "left_before_retirement"
+   ],
+   "status": "proved",
+   "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f4\nexact exempt_of_lostAuthority w (Or.inl hf.f2)",
+   "model": "endAfterAuthLost := true\nendDate := some 19911202\nendKind := some .retire",
+   "note": "원심이 적은 대표이사 재직 기간(1991. 11. 19.까지, s7)에서 지위를 잃은 날을 계산해 authLost로 넣지 않았다(물러난 날이 11. 19.인지 11. 20.인지 구절이 없다). 대법원이 직접 '대표이사직을 물러나 사용자의 지위를 떠난 이후에 퇴직'했다고 적은 구절을 옮겼다.",
+   "same_case_doctrine": [
+    "left_before_retirement"
+   ]
   },
   {
    "id": "94도1724-2",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19950414, kind := .severance, employer := some true, retired := some true, unpaid := some true",
-   "old_note": "피고인이 대표이사 재직 중 퇴직한 나머지 근로자들에 대한 퇴직금을 14일 이내 지급하지 않은 점 자체는 다투어지지 않았다. 다만 근로자들의 퇴직일자가 모두 달라 범의 단일성이 인정되지 않는데도 포괄일죄로 의율한 원심은 법리오해라 하여 파기환송했다."
+   "old_note": "피고인이 대표이사 재직 중 퇴직한 나머지 근로자들에 대한 퇴직금을 14일 이내 지급하지 않은 점 자체는 다투어지지 않았다. 다만 근로자들의 퇴직일자가 모두 달라 범의 단일성이 인정되지 않는데도 포괄일죄로 의율한 원심은 법리오해라 하여 파기환송했다.",
+   "court_conclusion": "undetermined",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심이 피고인에 대한 범죄를 포괄일죄로 의율한 제1심판결을 그대로 유지한 것은 필경 포괄일죄에 관한 법리를 오해한 위법을 저질렀다고 아니할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "근로기준법 제30조",
+     "prop": "w.charge = .lsa"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "피고인이 1991.4.20.부터 1991.7.29.까지 공소외 1 주식회사의 대표이사로, 1991.7.30.부터 1991. 11.19.까지 위 공소외 1 주식회사에서 상호를 바꾼 공소외 2 주식회사의 대표이사로 각 재직하고 있던",
+     "prop": "w.role = some .corpRep"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "이 사건 근로자들의 퇴직일자가 모두 다른",
+     "prop": "w.endKind = some .retire"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "각 퇴직일로부터 14일 이내에 각 지급하지 아니하였다",
+     "prop": "w.paidWithin14 = some false"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "rep_is_manager"
+   ],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 쟁점에서 법원이 판단한 것은 죄수다(근로자마다 범의가 따로 있으므로 포괄일죄로 의율한 것은 위법). 규칙은 죄수를 다루지 않는다. 법원은 나머지 근로자 5명에 대한 죄의 성립 여부는 따로 판단하지 않고 파기환송했으므로 결론을 '판단하지 않음'으로 적었다. 근로자성(worker)과 지급의무(owed)를 말하는 법원의 판단 구절도 없다.",
+   "partial": {
+    "goal": "Employer w ∧ Terminated w ∧ NonPayment w",
+    "proof": "have _ := hf.f1\nrefine ⟨Or.inr (Or.inl (Or.inl hf.f2)), ?_, Or.inl hf.f4⟩\nsimp [Terminated, hf.f3]"
+   },
+   "model": "role := some .corpRep\nendKind := some .retire\npaidWithin14 := some false",
+   "note": "옛 값은 lawful이었으나 판결문에는 나머지 근로자에 대한 유죄를 수긍하는 구절이 없어 undetermined로 고쳤다. f2·f4는 원심이 유지한 제1심의 범죄사실을 소개한 문장(s7)에서 왔다. 원심판결은 파기되었지만 파기 사유는 공소외 4 부분(퇴임 뒤 퇴직)과 죄수이고, 대표이사 재직과 14일 이내 미지급 인정은 파기 사유가 아니며 대법원도 재직 기간을 전제로 판단했다(s8). 다만 f4는 공소외 4를 포함한 6명 전체에 대한 원심의 서술이므로 검토가 필요하다. 부분 증명은 대표이사 재직 중 퇴직한 근로자에 대한 것이다.",
+   "same_case_doctrine": []
   }
  ]
 }

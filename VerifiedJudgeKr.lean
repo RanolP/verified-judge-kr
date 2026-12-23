@@ -160,11 +160,6 @@ import VerifiedJudgeKr.Civil.TortLimitationLaws
 import VerifiedJudgeKr.Civil.TortLimitationCalibration
 import VerifiedJudgeKr.Civil.TortLimitationValidation
 import VerifiedJudgeKr.Civil.TortLimitationHoldout
-import VerifiedJudgeKr.Labor.WageSettlement
-import VerifiedJudgeKr.Labor.WageSettlementLaws
-import VerifiedJudgeKr.Labor.WageSettlementCalibration
-import VerifiedJudgeKr.Labor.WageSettlementValidation
-import VerifiedJudgeKr.Labor.WageSettlementHoldout
 import VerifiedJudgeKr.VAT.TaxBase
 import VerifiedJudgeKr.VAT.TaxBaseLaws
 import VerifiedJudgeKr.VAT.TaxBaseCalibration
@@ -273,3 +268,5 @@ import VerifiedJudgeKr.Crim.DrunkDriving.Rules
 import VerifiedJudgeKr.Crim.DrunkDriving.Cases
 import VerifiedJudgeKr.PIT.TransferDate.Rules
 import VerifiedJudgeKr.PIT.TransferDate.Cases
+import VerifiedJudgeKr.Labor.WageSettlement.Rules
+import VerifiedJudgeKr.Labor.WageSettlement.Cases

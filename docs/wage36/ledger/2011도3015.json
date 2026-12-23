@@ -18,57 +18,57 @@
   {
    "id": "s1",
    "text": "【피 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울중앙지법 2011. 2. 9. 선고 2010노4320 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "원심은 그 채용 증거에 의하여, 피고인이 공소외 1 주식회사에서 근무하다가 2006. 7. 18. 퇴직한 근로자 공소외 2의 2006년도 연말정산환급금 999,166원을 당사자 사이에 지급기일 연장에 관한 합의 없이 그 지급사유가 발생한 날로부터 14일 이내에 지급하지 아니한 사실을 인정한 다음, 피고인의 위와 같은 행위는 구 근로기준법 제112조 제1항, 제36조 위반죄에 해당한다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "위 법리와 기록에 비추어 살펴보면, 원심의 판단은 정당하고, 거기에 상고이유로 주장하는 바와 같은 채증법칙 위반 또는 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "상고이유로 주장하는 대법원판결들은 사안이 달라 이 사건에 적용하기에 적절하지 않다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "그러므로 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 민일영(재판장) 김능환(주심) 안대희 이인복",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -76,8 +76,57 @@
    "id": "2011도3015-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20060718, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false",
-   "old_note": "2006. 7. 18. 퇴직한 근로자의 2006년도 연말정산환급금 999,166원을 지급기일 연장 합의 없이 지급사유 발생일부터 14일 이내에 지급하지 않은 행위가 구 근로기준법 제112조 제1항, 제36조 위반죄에 해당한다고 본 원심을 수긍하였다. event_date는 퇴직일(환급금의 지급사유 발생일은 판결에 특정되지 않음)."
+   "old_note": "2006. 7. 18. 퇴직한 근로자의 2006년도 연말정산환급금 999,166원을 지급기일 연장 합의 없이 지급사유 발생일부터 14일 이내에 지급하지 않은 행위가 구 근로기준법 제112조 제1항, 제36조 위반죄에 해당한다고 본 원심을 수긍하였다. event_date는 퇴직일(환급금의 지급사유 발생일은 판결에 특정되지 않음).",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 근로기준법(2007. 4. 11. 법률 제8372호로 전부 개정되기 전의 것) 제36조",
+     "prop": "w.charge = .lsa"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "2006. 7. 18. 퇴직한",
+     "prop": "w.endKind = some .retire"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "그 지급사유가 발생한 날로부터 14일 이내에 지급하지 아니한 사실",
+     "prop": "w.paidWithin14 = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "당사자 사이에 지급기일 연장에 관한 합의 없이",
+     "prop": "w.extAgreed = some false"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s7",
+     "quote": "퇴직한 근로자 공소외 2",
+     "prop": "w.worker"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "피고인의 지위(사업주인지 법인의 대표자인지 등)를 말하는 구절이 없어 Employer를 끌어낼 수 없다. 연말정산환급금이 지급하여야 할 금품(owed)이라는 판단도 결론 문장('제36조 위반죄에 해당한다')에만 들어 있고 따로 말한 구절이 없다(판결문은 '위 법리'라고 하면서 법리를 적지 않았다). 근로자, 퇴직, 14일 이내 미지급, 연장 합의 없음만 부분 증명했다.",
+   "partial": {
+    "goal": "w.worker ∧ Terminated w ∧ NonPayment w ∧ ¬ Extended w",
+    "proof": "have _ := hf.f1\nrefine ⟨ha.a1, ?_, Or.inl hf.f3, not_extended_of_no_agreement w hf.f4⟩\nsimp [Terminated, hf.f2]"
+   },
+   "model": "endKind := some .retire\npaidWithin14 := some false\nextAgreed := some false\nworker := True",
+   "note": "s7은 원심 인정사실의 소개이고 대법원이 s8에서 원심 판단을 정당하다고 했으며 채증법칙 위반 주장을 배척했다. 판결문은 퇴직일(2006. 7. 18.)만 적고 2006년도 연말정산환급금의 지급사유 발생일은 적지 않았으므로 endDate는 옮기지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }
