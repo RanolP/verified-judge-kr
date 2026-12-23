@@ -28,87 +28,87 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 구로세무서장외 4인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2005. 1. 28. 선고 2004누2914 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고들이 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "증여재산의 평가방법을 규정한",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것) 제60조 제1항에서의 증여일 현재의 ‘시가’라 함은 원칙적으로 정상적인 거래에 의하여 형성된 객관적인 교환가격을 말하는 것인바, 거래가액을 증여 당시의 시가라고 할 수 있기 위하여는 객관적으로 보아 그 거래가액이 일반적이고도 정상적인 교환가치를 적정하게 반영하고 있다고 볼 사정이 있어야 하고, 또한 증여 당시와 위 거래일 사이에 가격의 변동이 없어야 한다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "(",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s11",
    "text": "대법원 1998. 7. 10. 선고 97누10765 판결,",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s12",
    "text": "2000. 2. 11. 선고 99두2505 판결 등 참조).",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s13",
    "text": "원심은 그 채용증거들을 종합하여 판시와 같은 사실을 인정한 다음, 피고가 이 사건 양도주식의 시가에 해당한다고 주장하는 삼지전자 주식회사(이하 ‘삼지전자’라 한다)의 공모희망가액 주당 11,000원은 삼지전자가 증권업협회 등록을 위한 유가증권신고를 한 후 주식을 공모함에 있어, 등록주간사인 동양증권 주식회사가 삼지전자의 매출액 및 경상이익의 증가를 예측하고 그 미래수익의 현금흐름을 현가로 할인한 수익가치와 자산가치를 참작하여 산출한 본질가치 및 사업성 등을 감안하여 결정·제시한 가액이고, 신주공모가액 주당 17,000원 또한 주식공모시점에서의 위와 같은 삼지전자의 본질가치 및 수요예측조사결과 등이 고려되어 등록주간사와 삼지전자와의 협의에 의하여 결정된 가액으로서, 이러한 공모희망가액 및 공모가액의 결정과정, 그 가액의 기준시점과 이 사건 주식의 양도시점의 차이 등을 종합하면 위 공모주식 가액 및 공모주식 희망가액을 이 사건 주식의 양도 당시의 시가로 볼 수는 없다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s14",
    "text": "앞서 본 법리와 기록에 비추어 살펴보면 원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 가고, 거기에 상고이유에서 주장하는 바와 같은 심리미진, 채증법칙 위배로 인한 사실오인 등의 위법이 있다고 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "3. 결 론",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "그러므로 상고를 모두 기각하고, 상고비용은 패소자들이 부담하도록 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s17",
    "text": "대법관 김영란(재판장) 김황식 이홍훈(주심) 안대희",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -116,8 +116,57 @@
    "id": "2005두2841-1",
    "set": "calibration",
    "old_expect": "unlawful",
-   "old_facts": "date := 20070531, method := .other, asset := some .unlistedStock, marketExists := some false",
-   "old_note": "피고는 삼지전자의 공모희망가액 주당 11,000원 또는 신주공모가액 주당 17,000원이 이 사건 양도주식의 시가라고 주장하였다. 원심은 그 가액이 등록주간사가 미래수익 할인가치 등 본질가치와 수요예측으로 결정한 가액이고 양도시점과 기준시점이 달라 양도 당시 시가로 볼 수 없다고 판단하였고, 대법원은 이를 정당하다며 피고들의 상고를 기각하였다."
+   "old_note": "피고는 삼지전자의 공모희망가액 주당 11,000원 또는 신주공모가액 주당 17,000원이 이 사건 양도주식의 시가라고 주장하였다. 원심은 그 가액이 등록주간사가 미래수익 할인가치 등 본질가치와 수요예측으로 결정한 가액이고 양도시점과 기준시점이 달라 양도 당시 시가로 볼 수 없다고 판단하였고, 대법원은 이를 정당하다며 피고들의 상고를 기각하였다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s14",
+    "quote": "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m2",
+     "quote": "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것) 제60조 제1항",
+     "prop": "w.act = some .ietga"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "피고가 이 사건 양도주식의 시가에 해당한다고 주장하는 삼지전자 주식회사(이하 ‘삼지전자’라 한다)의 공모희망가액 주당 11,000원",
+     "prop": "∃ e, e ∈ w.evidence ∧ e.amount = 11000",
+     "note": "시가 후보로 든 가액 자료가 있다는 사실로만 옮겼다(주당 가액). 피고의 소송상 주장이므로 과세관청이 처분에서 쓴 가액(w.used)으로는 옮기지 않았다. 공모희망가액은 매매·감정·수용·경매·공매 어느 것도 아니어서 kind는 말하지 않았다. 원심 인정이고 대법원이 s14에서 수긍했다."
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "신주공모가액 주당 17,000원 또한 주식공모시점에서의 위와 같은 삼지전자의 본질가치 및 수요예측조사결과 등이 고려되어 등록주간사와 삼지전자와의 협의에 의하여 결정된 가액",
+     "prop": "∃ e, e ∈ w.evidence ∧ e.amount = 17000",
+     "note": "위와 같다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "위 공모주식 가액 및 공모주식 희망가액을 이 사건 주식의 양도 당시의 시가로 볼 수는 없다",
+     "prop": "∀ e, e ∈ w.evidence → (e.amount = 11000 ∨ e.amount = 17000) → ¬ MarketValue w e",
+     "note": "원심 판단이고 대법원이 s14에서 수긍했다. 원심은 가액의 결정과정과 기준시점의 차이를 '종합'하여 시가가 아니라고 했을 뿐, 객관적 교환가치를 반영하지 않는다(¬ sound)거나 가격변동이 있었다(¬ stable)고 따로 말하지 않아 더 낮은 단계로 풀지 않았다."
+    }
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문은 공모희망가액·공모가액을 '피고가 시가에 해당한다고 주장하는' 가액으로만 적는다(s13). 과세관청이 처분에서 그 가액을 시가로 보아 평가했다는 사실(w.method = .market, e ∈ w.used)을 말하는 구절이 없어 ¬ Lawful w를 끌어낼 수 없다. 증여일(양도일), 재산의 종류를 적은 구절도 없다. 공모가액이라는 가액 자료의 종류도 Kind에 없다. 두 가액이 시가가 아니라는 부분만 부분 증명했다.",
+   "partial": {
+    "goal": "(∃ e, e ∈ w.evidence ∧ e.amount = 11000 ∧ ¬ MarketValue w e) ∧ (∃ e, e ∈ w.evidence ∧ e.amount = 17000 ∧ ¬ MarketValue w e)",
+    "proof": "obtain ⟨e1, h1, m1⟩ := hf.f2\nobtain ⟨e2, h2, m2⟩ := hf.f3\nexact ⟨⟨e1, h1, m1, ha.a1 e1 h1 (Or.inl m1)⟩, ⟨e2, h2, m2, ha.a1 e2 h2 (Or.inr m2)⟩⟩"
+   },
+   "doctrines_used": [
+    "objective_value",
+    "price_stable"
+   ],
+   "model": "act := some .ietga\nevidence := [{ kind := .sale, amount := 11000, date := none, own := true }, { kind := .sale, amount := 17000, date := none, own := true }]",
+   "consistent_proof": "refine ⟨⟨rfl, ⟨_, List.mem_cons_self _ _, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ hm\nexact not_market_of_not_sound (fun h => h) hm",
+   "same_case_doctrine": []
   }
  ]
 }
