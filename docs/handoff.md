@@ -14,7 +14,7 @@
   - 이번 이전에서는 하급심 판결문 보강(cit52에서 한 것)을 하지 않는다. 남은 일이다.
   - `docs/metrics.svg`와 `scripts/render_metrics_svg.py`는 옛 구조 기준이다. 새 구조 기준으로 다시 만드는 일이 남아 있다.
   - **현재 상태(2026-12-23)**: 60개 가운데 23개 영역을 옮겼다(pit104, nts26, nts45, nts55, pit98, dui44, tort766, wage36, lease3, traffic3, metro13, lux13, farm69, pit_onehouse, nts39, gift45, acq10, pit96, inh60, inh13, gift35, gift44 + cit52는 그 전에 끝남). 수치는 `docs/ledger_progress.md`.
-  - 남은 37개 영역(순서대로): gift38, gift48, pit17, pit80, pit101, pit88, pit94, cit40, pit39, cit19, cit25, cit28, cit34, cit41, cit67, cit93, pit127, pit20, vat17, vat21, vat26, vat29, vat3, vat6, acq7, ltx106, prop107, ntc9, nts22, nts47, nts48, nts81, adm19, nts14, nts15, gift2, defamation, copyright. 이 가운데 gift38·gift48·pit17·pit80·pit101·pit88은 설계 단계에서 사용량 한도로 끊겨 커밋된 산출물이 없다. 처음부터 다시 돌린다.
+  - 남은 37개 영역(순서대로): gift38, gift48, pit17, pit80, pit101, pit88, pit94, cit40, pit39, cit19, cit25, cit28, cit34, cit41, cit67, cit93, pit127, pit20, vat17, vat21, vat26, vat29, vat3, vat6, acq7, ltx106, prop107, ntc9, nts22, nts47, nts48, nts81, adm19, nts14, nts15, gift2, defamation, copyright. 이 가운데 gift38·gift48·pit17·pit80·pit101·pit88은 설계 단계에서 사용량 한도로 끊겼다. gift38·gift48·pit17·pit80은 검토 전 부분 산출물(Rules.lean 초안, rules.json, 시범 대장 일부)이 "WIP" 커밋으로 들어 있으나 루트 import에는 없고 믿을 수 없다. 여섯 영역 모두 설계부터 다시 돌린다.
   - 워크플로가 사용량 한도로 끊기면 같은 실행 ID와 **같은 인자**(전체 묶음: `batches(a, skip=set())`)로 `resumeFromRunId` 재개를 하면 끝난 단계는 캐시에서 나온다. 인자 없이 재개하면 바로 실패한다.
   - cit52의 결과와 한계는 `docs/cit52/README.md`, 옮기는 규칙은 `docs/ledger_guide.md`, 도구는 `scripts/ledger/`.
   - 새 영역 순서: `Rules.lean`(어휘·규칙)과 `docs/<영역>/rules.json` 작성 → `issues.json` → `prepare.py` → 에이전트가 옮기고 다른 에이전트가 검토 → `summary.py --write` → 이전 파일 삭제.

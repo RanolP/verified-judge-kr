@@ -1,0 +1,272 @@
+{
+ "area": "gift38",
+ "title": "자본거래 등에 따른 이익의 증여 (상속세 및 증여세법 제38조~제42조의3, 구 제41조·제45조의5, 제45조의3)",
+ "lean_ns": "VJK.Gift.CapitalDeal",
+ "lean_dir": "VerifiedJudgeKr/Gift/CapitalDeal",
+ "rules_module": "VerifiedJudgeKr.Gift.CapitalDeal.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Taxable w",
+   "SpecCorp w",
+   "SpecGain w",
+   "AcqFits w",
+   "FormFits w",
+   "Timely w"
+  ],
+  "unlawful": [
+   "¬ Taxable w",
+   "Excepted w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "SpecCorp w",
+  "SpecGain w",
+  "AcqFits w",
+  "FormFits w",
+  "Timely w"
+ ],
+ "conclusion_ko": {
+  "lawful": "처분 근거 규정의 과세요건을 갖췄다(처분 적법)",
+  "unlawful": "과세요건을 갖추지 못했거나 제외 규정에 해당한다(처분 위법)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore",
+  "decreeBefore"
+ ],
+ "evaluative": [
+  "relatedHeld",
+  "justCause",
+  "deemedOffering",
+  "viaUnderwriter",
+  "reorgLike",
+  "riseLike",
+  "lacksMeans",
+  "similarCorpDeal",
+  "giftConcept",
+  "art35Met",
+  "largeAltMet"
+ ],
+ "rule_predicates": [
+  "lawOn",
+  "lawOff",
+  "decreeOn",
+  "decreeOff",
+  "TieOk",
+  "Related",
+  "Major",
+  "Below",
+  "Above",
+  "AmountOrRatio",
+  "BothNonPos",
+  "MarkedGap",
+  "InForce",
+  "Fits",
+  "IncreaseExtOn",
+  "Threshold2004",
+  "IncreaseReq",
+  "OfferingExcluded",
+  "SpecCorp",
+  "SpecDeal",
+  "ShareGain",
+  "SpecGain",
+  "AcqFits",
+  "Within",
+  "Timely",
+  "ListingThreshold",
+  "FromIssuer",
+  "ConvReq",
+  "RelatedOrNoCause",
+  "UseGain",
+  "ReorgGain",
+  "RiseCauseOk",
+  "RatioOver",
+  "HoldOver",
+  "Req",
+  "Meets",
+  "Limits",
+  "WithinLimits",
+  "Taxable",
+  "Excepted",
+  "FormFits"
+ ],
+ "doctrines": {
+  "share_value_comparison": {
+   "text": "특정법인 주주의 이익은 거래 전·후 1주당 가액을 비교해 산정하고, 전·후 모두 부수이면 증가분이 없다",
+   "sources": [
+    "2003두4249",
+    "2006두19693",
+    "2004두4727",
+    "2004두4734"
+   ]
+  },
+  "negative_as_zero": {
+   "text": "거래 전 1주당 가액이 부수이면 0원으로 보고, 부수의 절대치가 줄어든 부분은 이익이 아니다",
+   "sources": [
+    "2004두4727",
+    "2004두4734",
+    "2003두11872"
+   ]
+  },
+  "decree31_6_void": {
+   "text": "구 시행령 제31조 제6항(2003. 12. 30. 개정, 2014. 2. 21. 개정)은 무효이고 2010. 1. 1.~2016. 2. 4. 증여분은 모법만으로 과세할 수 없다",
+   "sources": [
+    "2006두19693",
+    "2008두747",
+    "2015두45700",
+    "2019두35695",
+    "2019두39635",
+    "2019두56319",
+    "2021두33937"
+   ]
+  },
+  "current_year_loss": {
+   "text": "이월결손금이 없으면 증여일이 속하는 사업연도 개시일부터 증여일까지 손금이 익금을 넘어야 결손금이 있는 법인이다",
+   "sources": [
+    "2014두5392",
+    "2008두6813"
+   ]
+  },
+  "limits": {
+   "text": "개별 규정이 과세의 범위와 한계를 정했으면 거기서 빠진 거래는 일반 규정(증여 개념)으로 과세할 수 없다",
+   "sources": [
+    "2013두13266",
+    "2014두5392",
+    "2013두15224",
+    "2013두25177",
+    "2015두40941",
+    "2015두41821",
+    "2016두55926",
+    "2020두53224",
+    "2022두62208",
+    "2021두44951"
+   ]
+  },
+  "section40_not_exclusive": {
+   "text": "제40조의 요건을 못 갖춰도 구 제42조 제1항 제3호의 요건을 갖추면 그에 따라 과세할 수 있다",
+   "sources": [
+    "2018두65538"
+   ]
+  },
+  "share_exchange": {
+   "text": "주식의 포괄적 교환에는 제39조·제35조가 아니라 구 제42조 제1항 제3호를 적용한다",
+   "sources": [
+    "2011두23047",
+    "2012두6797",
+    "2012두27787"
+   ]
+  },
+  "money_loan_not_service": {
+   "text": "금전의 무상대여는 구 제42조 제1항 제2호의 용역 제공이 아니다",
+   "sources": [
+    "2014두37924"
+   ]
+  },
+  "deemed_offering": {
+   "text": "모집방법 배정 제외에는 간주모집도 포함된다(2016. 2. 5. 전 증여분)",
+   "sources": [
+    "2011두198",
+    "2012두25712"
+   ]
+  },
+  "discount_over_limit": {
+   "text": "발행규정의 할인율 한도를 넘겨 배정했으면 간주모집 요건을 채워도 모집방법이 아니다",
+   "sources": [
+    "2014두14976"
+   ]
+  },
+  "both_nonpositive_increase": {
+   "text": "고가 증자에서 증자 후 1주당 가액이 영 이하인 부분은 실권주주가 이익을 얻은 것이 아니다",
+   "sources": [
+    "2003두11872"
+   ]
+  },
+  "per_merging_corp": {
+   "text": "다자간 합병에서 기준금액은 주가가 과대평가된 합병당사법인별로 판단한다",
+   "sources": [
+    "2011두18427"
+   ]
+  },
+  "new_shares": {
+   "text": "상장 이익의 신주에는 당초 취득 주식에 기초한 무상·유상 신주와 증여받은 재산으로 인수한 신주가 들고, 그와 무관한 신주와 설립 때 발기인 인수는 들지 않는다",
+   "sources": [
+    "2013두14559",
+    "2020두52405",
+    "2016두55926",
+    "2015두40941",
+    "2015두41821"
+   ]
+  },
+  "underwriter": {
+   "text": "제40조의 인수인은 자본시장법 제9조 제12항의 인수인이고 투자자의 지위에서 취득한 자는 인수인이 아니다",
+   "sources": [
+    "2017두52030",
+    "2017두55268",
+    "2017두57899",
+    "2017두47847",
+    "2017두49560",
+    "2018두33449"
+   ]
+  },
+  "market_minus_price": {
+   "text": "재산사용·용역의 이익은 시가와 대가의 차액으로 산정하고 다른 조문의 산식을 유추할 수 없다",
+   "sources": [
+    "2011두18458"
+   ]
+  },
+  "no_avoidance_intent": {
+   "text": "증여의사나 조세회피 목적은 요건이 아니다",
+   "sources": [
+    "2004두4727",
+    "2004두4734"
+   ]
+  },
+  "no_self_gift": {
+   "text": "지배주주가 특수관계법인의 주주이기도 해도 자기증여라 하여 과세대상에서 빠지지 않는다",
+   "sources": [
+    "2017두52795",
+    "2017두45742",
+    "2020두52214"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/상속세및증여세법/법률/제38조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제39조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제39조의2/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제39조의3/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제40조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제41조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제41조의3/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제41조의5/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제42조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제42조의2/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제42조의3/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제45조의3/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제45조의5/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제2조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제4조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제35조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제28조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제29조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제29조의2/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제29조의3/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제30조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제31조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제31조의2/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제31조의3/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제31조의5/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제31조의6/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제31조의9/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제32조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제32조의2/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제32조의3/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제34조의2/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제34조의3/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제34조의4/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제34조의5/index.tsv"
+ ]
+}
