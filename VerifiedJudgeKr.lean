@@ -256,11 +256,6 @@ import VerifiedJudgeKr.Gift.PublicInterestLaws
 import VerifiedJudgeKr.Gift.PublicInterestCalibration
 import VerifiedJudgeKr.Gift.PublicInterestValidation
 import VerifiedJudgeKr.Gift.PublicInterestHoldout
-import VerifiedJudgeKr.PIT.TransferDate
-import VerifiedJudgeKr.PIT.TransferDateLaws
-import VerifiedJudgeKr.PIT.TransferDateCalibration
-import VerifiedJudgeKr.PIT.TransferDateValidation
-import VerifiedJudgeKr.PIT.TransferDateHoldout
 import VerifiedJudgeKr.Gift.Presumption
 import VerifiedJudgeKr.Gift.PresumptionLaws
 import VerifiedJudgeKr.Gift.PresumptionCalibration
@@ -276,3 +271,5 @@ import VerifiedJudgeKr.NTS.Appeal.Rules
 import VerifiedJudgeKr.NTS.Appeal.Cases
 import VerifiedJudgeKr.Crim.DrunkDriving.Rules
 import VerifiedJudgeKr.Crim.DrunkDriving.Cases
+import VerifiedJudgeKr.PIT.TransferDate.Rules
+import VerifiedJudgeKr.PIT.TransferDate.Cases
