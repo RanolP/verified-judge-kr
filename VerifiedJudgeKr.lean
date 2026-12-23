@@ -94,11 +94,6 @@ import VerifiedJudgeKr.LocalTax.PropertyTaxpayerLaws
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerCalibration
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerValidation
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerHoldout
-import VerifiedJudgeKr.LocalTax.Metro
-import VerifiedJudgeKr.LocalTax.MetroLaws
-import VerifiedJudgeKr.LocalTax.MetroCalibration
-import VerifiedJudgeKr.LocalTax.MetroValidation
-import VerifiedJudgeKr.LocalTax.MetroHoldout
 import VerifiedJudgeKr.LocalTax.Luxury
 import VerifiedJudgeKr.LocalTax.LuxuryLaws
 import VerifiedJudgeKr.LocalTax.LuxuryCalibration
@@ -264,3 +259,5 @@ import VerifiedJudgeKr.Crim.TrafficAccident.Rules
 import VerifiedJudgeKr.Crim.TrafficAccident.Cases
 import VerifiedJudgeKr.Civil.Lease.Rules
 import VerifiedJudgeKr.Civil.Lease.Cases
+import VerifiedJudgeKr.LocalTax.Metro.Rules
+import VerifiedJudgeKr.LocalTax.Metro.Cases

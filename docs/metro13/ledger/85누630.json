@@ -23,77 +23,77 @@
   {
    "id": "s1",
    "text": "【원고,피상고인】 대구투자금융주식회사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고,상고인】  대구직할시 중구청장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 대구고등법원 1985.6.21. 선고 85구121 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판시 부동산취득등기 당시에 시행되던",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s9",
    "text": "지방세법시행령 제102조 제2항(1985.8.26. 대통통령 제11751호로 개정되기 전의 것)에 의하면",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "지방세법 제138조 제1항 제3호에서 \"그 설립, 설치, 전입이후의 부동산등기\"라 함은 법인 또는 지점등이 설립, 설치, 전입이후 5년 이내에 그 사업에 사용하기 위하여 취득하는 일체의 부동산등기를 말한다고 규정하고 있는 바, 여기에서",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "그 사업에 사용하기 위하여 취득하는 부동산등기라 함은 그 중과세의 입법취지와 규정내용에 비추어 법인의 업무수행을 위하여 필요적으로 소요되는 사무소 또는 공장, 창고, 하치장등 시설물로서 계속적이고 고정적으로 그 업무에 사용되는 고정재산적 성질을 가지는 부동산취득에 관한 등기를 말한다고 풀이함이 상당하다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "당원 1982.6.22. 선고 82누42 판결 참조) 원심이 확정한 바와 같이 원고가",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s13",
    "text": "이 사건 부동산에 근저당권설정등기를 받고 그 판시와 같은 금전을 대여하였다가 채무자가 원리금을 변제하지 않아 근저당권 실행에 의하여 이를 경락취득한 것이라면 원고의 이 사건 부동산취득은 원고의 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 것으로서 원고법인이 그 사업에 사용하기 위하여 취득한 것이라고 볼 수 없으므로 같은 취지에서 등록세 중과세대상이 아니라고 본 원심판단은 정당하고 거기에 소론과 같은 법리오해나 심리미진의 위법이 있다 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "그러므로 논지 이유없다 하여 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "대법관 윤일영(재판장) 강우영 김덕주 오성환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -101,8 +101,67 @@
    "id": "85누630-1",
    "set": "holdout",
    "old_expect": "notHeavy",
-   "old_facts": "date := 19860121, tax := some .registration, trigger := some .establishment, related := some false",
-   "old_note": "원고가 근저당권을 설정하고 금전을 대여했다가 채무불이행으로 경락취득한 부동산은 불량채권 회수를 위한 것으로 사업에 사용하기 위하여 취득한 것이 아니므로 등록세 중과대상이 아니라는 원심을 지지했다. 설립일·취득일 등 날짜는 판결문에 없다."
+   "old_note": "원고가 근저당권을 설정하고 금전을 대여했다가 채무불이행으로 경락취득한 부동산은 불량채권 회수를 위한 것으로 사업에 사용하기 위하여 취득한 것이 아니므로 등록세 중과대상이 아니라는 원심을 지지했다. 설립일·취득일 등 날짜는 판결문에 없다.",
+   "court_conclusion": "notHeavy",
+   "conclusion": {
+    "src": "s13",
+    "quote": "같은 취지에서 등록세 중과세대상이 아니라고 본 원심판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "m2",
+     "quote": "1985.8.26. 대통령령 제11751호로 개정되기 전의것",
+     "prop": "w.decreeBefore = some 11751"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.decreeAsOf = none"
+    },
+    {
+     "name": "f4",
+     "src": "m1",
+     "quote": "지방세법 제138조 제1항 제3호",
+     "prop": "w.basis = .metroCorp",
+     "note": "본문에서 제138조 제1항 제3호를 말하는 문장은 법령 문장이어서 출처가 될 수 없다. 참조조문 표기에서 집었다."
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "등록세 중과세대상이 아니라고 본 원심판단은 정당하고",
+     "prop": "w.tax = .registration"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "원고법인이 그 사업에 사용하기 위하여 취득한 것이라고 볼 수 없으므로",
+     "prop": "¬ w.ownUse",
+     "note": "원심 판단을 대법원이 같은 취지로 수긍하며 스스로 말한 판단이다."
+    }
+   ],
+   "doctrines_used": [
+    "fixed_asset_use"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 법인 설립일·부동산 취득일·등기일이 없고, 취득이 설립 이후라는 사실 구절도 없다. 그래서 설립 이전 취득분 갈래(BeforeScope 가운데 1984. 4. 6. 이후의 '설립과 관련하여 취득' 갈래)를 닫지 못해 ¬ Scope w, ¬ Heavy w에 이르지 못한다. 법원은 '설립 이후 5년 이내에 그 사업에 사용하기 위하여 취득하는 부동산등기'에 해당하지 않는다는 것만 판단했고, 그 부분(¬ AfterScope w)만 부분 증명했다.",
+   "partial": {
+    "goal": "¬ AfterScope w",
+    "proof": "intro h\nrcases h with ⟨h, _⟩ | ⟨_, h, _⟩ | ⟨_, _, _, _, h⟩ | ⟨_, _, _, h⟩\n· have h2 := h.2\n  rw [hf.f5] at h2\n  cases h2\n· have h1 := h.1\n  simp [decreeHas, hf.f2] at h1\n· exact ha.a1 h\n· exact ha.a1 h"
+   },
+   "model": "decreeBefore := some 11751",
+   "note": "원심이 확정한 사실(근저당권 설정 후 금전 대여, 채무불이행으로 근저당권 실행, 경락취득)은 World에 옮길 필드가 없다. creditPurpose는 2001. 1. 1. 이후 규정의 평가 술어라 이 사건에 쓰지 않았다.",
+   "same_case_doctrine": [
+    "fixed_asset_use"
+   ]
   }
  ]
 }

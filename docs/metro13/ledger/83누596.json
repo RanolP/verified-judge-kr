@@ -28,137 +28,137 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 주식회사 뉴서울상사  소송대리인 변호사 김태현",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 서울성북구청장  소송대리인 변호사 장원찬",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1983.9.14 선고 83구297 판결.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "이건 당시 시행되던",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "지방세법(1981.12.31 법률 제3488호) 제138조 제1항 제3호에 의하면, 대도시내에서의 법인의 설립과 지점 또는 분사무소의 설치 및 대도시내로의 법인의 본점, 주사무소, 지점 또는 분사무소의 전입에 따른 부동산등기와 그 설립, 설치, 전입이후의 부동산등기에 대하여 등록세의 중과세를 규정하고 있고,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "같은법시행령(1981.12.31 대통령령 제10663호) 제102조 제2항에 의하면",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s12",
    "text": "위 법 제138조 제1항 제3호에서 “그 설립, 설치, 전입이후의 부동산등기”라 함은 법인 또는 지점등이 그 설립, 설치, 전입이후 5년 이내에 당해법인 또는 지점등의 사업용에 각각 공하기 위하여 취득한 부동산(법인의 비업무용 토지를 포함한다)의 등기를 말한다.",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s13",
    "text": "다만",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s14",
    "text": "주택건설촉진법 제6조의 규정에 의하여 건설부에 등록된 주택건설업자인 법인이 직접 주택건설용으로 취득등기하는 토지에 대하여는 본문 후단의 규정을 적용하지 아니한다고 규정하고 있는 바, 위 규정들의 내용을 보면,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s15",
    "text": "대도시내에 설립, 전입된 법인등이 그 설립, 전입 이후 5년 이내에 사업용에 공하기 위하여 취득한 부동산의 등기는",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s16",
    "text": "주택건설촉진법 제6조의 규정에 의하여 건설부에 등록된 주택건설업자인 법인이 직접 주택건설용으로 취득등기하는 토지만을 제외하고 모두 위",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s17",
    "text": "지방세법 제138조 제1항 제3호 소정의 등록세중과세 대상이 되는 부동산등기에 해당하는 것이라고 보아야 할 것",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s18",
    "text": "이다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s19",
    "text": "당원 1984.12.11 선고 84누66 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s20",
    "text": "원심이 적법히 확정한 바와 같이 부동산임대업등을 그 고유목적사업으로 하는 원고회사가 1980.2.1 그 본점 소재지를 성남시 상대원동 307의 10에서 서울 성북구 길음동 25의 2로 이전하고 그 목적사업인 부동산임대업에 제공하기 위하여 1982.8.5 원판시 이사건 토지 3필지를 원고회사의 대표이사인 소외 김은묵으로부터 매수하여 같은날 그 소유권이전등기를 한 것이라면 원고회사는 서울특별시내로 전입한 이후 5년 이내에 원고회사의 사업용에 공하기 위하여 위 토지들을 취득하여 그 소유권이전등기를 한 것이라 할 것이므로 위 등기는",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s21",
    "text": "지방세법 제138조 제1항 제3호 소정의 등록세 중과세대상이 되는 부동산등기에 해당하는 것이라 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s22",
    "text": "같은 취지의 원심판단은 정당하고, 거기에 소론과 같은",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s23",
    "text": "지방세법 제138조 제1항 제3호,",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s24",
    "text": "같은법시행령 제102조 제2항의 법리를 오해하였거나 이유불비의 위법이 있다고 볼 수 없고, 소론 대법원판례들은",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s25",
    "text": "같은법시행령 제102조 제2항이 개정되기 전의 것으로서 이 사건에 적절한 것이 되지 못하며 더우기 이 사건 과세와 취득한 부동산의 임대여부와는 무관한 것이므로 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s26",
    "text": "따라서 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하기로 하여 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s27",
    "text": "대법관 박우동(재판장) 김형기 정기승 김달식",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -166,8 +166,104 @@
    "id": "83누596-1",
    "set": "holdout",
    "old_expect": "heavy",
-   "old_facts": "date := 19820805, tax := some .registration, trigger := some .relocation, inMetro := some true, recognized := some true, within5y := some true, related := some true, excludedIndustry := some false",
-   "old_note": "부동산임대업 법인인 원고가 1980.2.1 본점을 성남에서 서울 성북구로 이전하고 1982.8.5 임대업에 제공하려고 토지 3필지를 매수·이전등기했다. 전입 후 5년 내 사업용 취득이므로 중과대상이라는 원심을 지지했고, 취득 부동산의 임대 여부는 무관하다고 했다. 제외는 주택건설촉진법상 등록 주택건설업자의 주택건설용 토지뿐이다."
+   "old_note": "부동산임대업 법인인 원고가 1980.2.1 본점을 성남에서 서울 성북구로 이전하고 1982.8.5 임대업에 제공하려고 토지 3필지를 매수·이전등기했다. 전입 후 5년 내 사업용 취득이므로 중과대상이라는 원심을 지지했고, 취득 부동산의 임대 여부는 무관하다고 했다. 제외는 주택건설촉진법상 등록 주택건설업자의 주택건설용 토지뿐이다.",
+   "court_conclusion": "heavy",
+   "conclusion": {
+    "src": "s21",
+    "quote": "지방세법 제138조 제1항 제3호 소정의 등록세 중과세대상이 되는 부동산등기에 해당하는 것이라 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "m2",
+     "quote": "구 지방세법시행령 (1981.12.31. 대통령령 제10663호) 제102조 제2항",
+     "prop": "w.decreeAsOf = some 10663",
+     "note": "판결문 본문(s11, 법령 문장)도 같은 공포번호를 적용 시행령으로 적었다. 증명에는 쓰지 않았다"
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "지방세법 제138조 제1항 제3호 소정의 등록세 중과세대상이 되는 부동산등기",
+     "prop": "w.basis = .metroCorp"
+    },
+    {
+     "name": "f5",
+     "src": "s21",
+     "quote": "등록세 중과세대상이 되는 부동산등기",
+     "prop": "w.tax = .registration"
+    },
+    {
+     "name": "f6",
+     "src": "s20",
+     "quote": "1982.8.5 원판시 이사건 토지 3필지를 원고회사의 대표이사인 소외 김은묵으로부터 매수하여 같은날 그 소유권이전등기를 한",
+     "prop": "w.regDate = some 19820805"
+    },
+    {
+     "name": "f7",
+     "src": "s20",
+     "quote": "1982.8.5 원판시 이사건 토지 3필지를 원고회사의 대표이사인 소외 김은묵으로부터 매수하여 같은날 그 소유권이전등기를 한",
+     "prop": "w.acqDate = some 19820805",
+     "note": "1982.8.5 매수하여 같은 날 소유권이전등기를 했으므로 취득일은 그날이다(매수 전일 수도 등기 뒤일 수도 없다). 법원도 '위 토지들을 취득하여 그 소유권이전등기를 한 것'이라고 했다"
+    },
+    {
+     "name": "f8",
+     "src": "s20",
+     "quote": "1980.2.1 그 본점 소재지를 성남시 상대원동 307의 10에서 서울 성북구 길음동 25의 2로 이전하고",
+     "prop": "w.eventKind = .relocation"
+    },
+    {
+     "name": "f9",
+     "src": "s20",
+     "quote": "1980.2.1 그 본점 소재지를 성남시 상대원동 307의 10에서 서울 성북구 길음동 25의 2로 이전하고",
+     "prop": "w.eventDate = some 19800201"
+    },
+    {
+     "name": "f10",
+     "src": "s20",
+     "quote": "1980.2.1 그 본점 소재지를 성남시 상대원동 307의 10에서 서울 성북구 길음동 25의 2로 이전하고",
+     "prop": "w.eventPlace = some .seoul"
+    },
+    {
+     "name": "f11",
+     "src": "s20",
+     "quote": "1980.2.1 그 본점 소재지를 성남시 상대원동 307의 10에서 서울 성북구 길음동 25의 2로 이전하고",
+     "prop": "∃ f, w.fromPlace = some f ∧ f ≠ .seoul",
+     "note": "옮기기 전 본점은 성남시에 있었다. 판결문이 성남시를 대도시(수도권)라고도 그 밖이라고도 적지 않아 `capital`·`outside` 가운데 어느 것으로도 정하지 않고 '서울이 아닌 곳'이라는 것만 옮겼다"
+    },
+    {
+     "name": "f12",
+     "src": "s20",
+     "quote": "1980.2.1 그 본점 소재지를 성남시 상대원동 307의 10에서 서울 성북구 길음동 25의 2로 이전하고",
+     "prop": "w.moved = some true"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "원고회사의 사업용에 공하기 위하여 위 토지들을 취득하여",
+     "prop": "w.ownUse",
+     "note": "대통령령 제10663호(1982. 1. 1.~)의 '사업용에 공하기 위하여 취득한' 요건에 대한 법원의 판단"
+    }
+   ],
+   "goal": "TriggerMet w ∧ Scope w",
+   "doctrines_used": [],
+   "status": "proved",
+   "note": "이 사건 토지 3필지의 소재지를 말하는 인정사실 구절이 없어 `PropOk`를 끌어낼 수 없으므로 `Heavy w` 전체가 아니라 전입 요건과 범위 요건만 증명했다. 전입 경로는 옮기기 전의 곳이 서울이 아닌 어느 곳이든(수도권이면 서울 전입 간주, 그 밖이면 대도시 밖에서의 전입) 요건에 맞는다는 것을 경우를 나누어 보였다. 5년 이내는 전입일(1980.2.1)과 취득일(1982.8.5)로 계산했다.",
+   "proof": "have hreg : taxDate w = some 19820805 := by simp [taxDate, hf.f5, hf.f6]\nhave hdh : ∀ n, decreeHas w n := by\n  intro n\n  simp [decreeHas, hf.f2]\nrefine ⟨?_, ?_⟩\n· simp only [TriggerMet, hf.f8]\n  refine ⟨?_, Or.inl hf.f12⟩\n  obtain ⟨f, hfp, hne⟩ := hf.f11\n  refine ⟨f, .seoul, hfp, hf.f10, by simp [InMetro], ?_⟩\n  cases f with\n  | seoul => exact absurd rfl hne\n  | capital => exact Or.inr ⟨rfl, rfl, Or.inr ⟨hdh 9702, Or.inl ⟨19820805, hreg, by decide⟩⟩⟩\n  | busan => exact Or.inl ⟨Or.inr (by decide), Or.inl (by decide)⟩\n  | daegu => exact Or.inl ⟨Or.inr (by decide), Or.inl (by decide)⟩\n  | outside => exact Or.inl ⟨Or.inl (by simp [InMetro]), Or.inl (by decide)⟩\n· exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820805, hreg, by decide⟩, ⟨hdh 8697, Or.inl ⟨19820805, hreg, by decide⟩⟩, ⟨19800201, 19820805, hf.f9, hf.f7, by decide, by decide⟩, ha.a1⟩)))",
+   "model": "decreeAsOf := some 10663\nregDate := some 19820805\nacqDate := some 19820805\neventKind := .relocation\neventDate := some 19800201\neventPlace := some .seoul\nfromPlace := some .capital\nmoved := some true\nownUse := True",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨.capital, rfl, by decide⟩, rfl⟩, ⟨trivial⟩⟩",
+   "same_case_doctrine": []
   }
  ]
 }
