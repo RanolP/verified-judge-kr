@@ -28,102 +28,102 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 검사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 인천지방법원 1991.8.8. 선고 90노1533 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "1. 제1점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결 이유를 기록과 대조하여 살펴보면, 피해자 B가 보행자용 신호기의 신호에 따라 횡단보도를 건너던 중에 이 사건 사고를 당하였다는 이 사건 공소사실에 부합하는 증거들을 그 대비증거에 비추어 믿을 수 없다고 배척하고 피고인이 이 사건 횡단보도에 진입할 당시 차량운행용 신호기에 황색등이 들어와 있었음을 인정할 증거도 없다고 한 원심의 인정 판단은 정당한 것으로 수긍이 되고, 거기에 채증법칙을 위배하여 사실을 오인한 위법은 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "논지는 이유 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "2. 제2점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "가.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "도로교통법 제4조,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s13",
    "text": "동법시행규칙 제5조 제2항(별표 3)에 의하면, 신호기에 황색등이 켜진 경우 차마는 정지선이 있거나 횡단보도가 있을 때에는 그 직전이나 교차로의 직전에 정지하여야 하며 이미 교차로에 진입하고 있는 경우에는 신속히 교차로 밖으로 진행하여야 한다고 되어 있는바, 원심은 판시이유에서 이와 상반되는 설시를 하고 있으나 원심이 이러한 판시를 하기에 앞서 피고인의 횡단보도 진입시에 차량운행용 신호기에 황색등이 들어와 있었음을 인정할 증거가 없다고 판단한 이상 위 판시는 가정적 사실을 전제로 한 판단으로 거기에 잘못이 있다 하더라도 판결결과에 영향을 미칠 위법사유가 될 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "나.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "교통사고처리특례법 제3조 제2항(단서) 제1호 위반사실을 들어 공소가 제기되었음은 공소장 기재 그 자체에 의하여 명백하므로 원심이 이 사건에 관하여 현실적인 공판심리의 범위를 넘어",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "같은 조항(단서) 제6호의 위반 여부까지 판단할 수 없다고 한 것은 정당하고",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "거기에 공판심리의 범위에 관한 법리를 오해한 위법은 없다(",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s18",
    "text": "당원 1988.8.23. 선고 88도632 판결 참조). 논지도 모두 이유 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "3. 그러므로 상고를 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "대법관 배만운(재판장) 이회창 김석수 최종영",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -131,15 +131,64 @@
    "id": "91도2674-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19921013, item := some .signal, exceptionMet := some false",
-   "old_note": "피해자가 보행자 신호에 따라 횡단 중 사고를 당했다는 증거를 배척하고 피고인 진입 시 차량신호가 황색이었다는 증거도 없다고 한 원심의 사실인정을 수긍하였다. 황색등에 관한 원심의 설시는 가정적 판단이라 판결에 영향이 없다고 하였다."
+   "old_note": "피해자가 보행자 신호에 따라 횡단 중 사고를 당했다는 증거를 배척하고 피고인 진입 시 차량신호가 황색이었다는 증거도 없다고 한 원심의 사실인정을 수긍하였다. 황색등에 관한 원심의 설시는 가정적 판단이라 판결에 영향이 없다고 하였다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 인정 판단은 정당한 것으로 수긍이 되고, 거기에 채증법칙을 위배하여 사실을 오인한 위법은 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "교통사고처리특례법 제3조 제2항(단서) 제1호 위반사실을 들어 공소가 제기되었음은 공소장 기재 그 자체에 의하여 명백하므로",
+     "prop": "w.raised = some [.clause .signal]",
+     "note": "공소장이 든 단서 사유는 제1호다. 구절은 '제1호'라고만 하고, 그것이 신호위반(전단)임은 s8(보행자용 신호기의 신호에 따라 횡단, 차량운행용 신호기의 황색등)에서 알 수 있다. 검토자가 볼 것."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "단서 제1호 전단(신호위반) 불해당을 끌어내려면 신호위반이 없었다는 인정·판단(¬ signalViolated, ranRed = false)이나 직접 원인이 아니라는 판단이 있어야 한다. 판결문에는 '공소사실에 부합하는 증거들을 믿을 수 없다고 배척'했고 '횡단보도에 진입할 당시 차량운행용 신호기에 황색등이 들어와 있었음을 인정할 증거도 없다'는 원심 판단이 정당하다는 구절뿐이다(증명 부족). 신호위반이 없었다고 인정하거나 판단한 구절이 아니어서 전제로 옮기지 않았다('인정할 증거가 없다'를 = false로 옮길지는 rules_notes 약속 1이 정하지 않았다). 피고인의 운전, 공소사실의 죄명, 처벌불원·보험을 말하는 구절도 없다.",
+   "note": "원심의 주문(무죄인지 공소기각인지)은 판결문에 적혀 있지 않다. 옛 값(unlawful)을 그대로 두었다.",
+   "model": "raised := some [.clause .signal]",
+   "same_case_doctrine": []
   },
   {
    "id": "91도2674-2",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19921013, item := some .crosswalk",
-   "old_note": "공소장에 단서 제1호 위반사실을 들어 공소제기되었음이 명백하므로 현실적 공판심리 범위를 넘어 단서 제6호 위반 여부까지 판단할 수 없다고 한 원심을 정당하다고 보았다."
+   "old_note": "공소장에 단서 제1호 위반사실을 들어 공소제기되었음이 명백하므로 현실적 공판심리 범위를 넘어 단서 제6호 위반 여부까지 판단할 수 없다고 한 원심을 정당하다고 보았다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s16",
+    "quote": "같은 조항(단서) 제6호의 위반 여부까지 판단할 수 없다고 한 것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "교통사고처리특례법 제3조 제2항(단서) 제1호 위반사실을 들어 공소가 제기되었음은 공소장 기재 그 자체에 의하여 명백하므로",
+     "prop": "w.raised = some [.clause .signal]",
+     "note": "공소장이 든 단서 사유는 제1호다. 구절은 '제1호'라고만 하고, 그것이 신호위반(전단)임은 s8(보행자용 신호기의 신호에 따라 횡단, 차량운행용 신호기의 황색등)에서 알 수 있다. 검토자가 볼 것."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "charged_scope"
+   ],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원이 판단한 것은 '공소장이 제1호 위반사실을 들었으므로 제6호 위반 여부까지는 판단할 수 없다'는 심판 범위뿐이다. 이 법리는 규칙에서 Barred·RaisedGroundsFail이 raised에 든 사유만 보는 꼴로 들어 있을 뿐, 허용 목표 가운데 '공소장이 들지 않은 사유는 심판 대상이 아니다'만 말하는 것이 없다. Barred·RaisedGroundsFail은 제1호 불해당(쟁점 1, 미증명)이 있어야 하고 처벌불원·보험을 말하는 구절도 없다. 제6호가 문제 된 사유 목록에 없다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "∀ gs, w.raised = some gs → Ground.clause .crosswalk ∉ gs",
+    "proof": "intro gs h\nrw [hf.f1] at h\ncases h\ndecide"
+   },
+   "model": "raised := some [.clause .signal]",
+   "same_case_doctrine": [
+    "charged_scope"
+   ]
   }
  ]
 }

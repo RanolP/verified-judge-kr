@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 대전지법 2007. 3. 15. 선고 2006노2528 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "원심이 유지한 제1심판결의 채택증거에 의하면 피고인에 대한 판시 범죄사실을 인정할 수 있고, 그 판단에 주장과 같은 법리오해의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s8",
    "text": "중앙선 침범 행위를 불처벌의 예외사유로 규정하고 있는 이유 중의 하나가 반대차선을 운행중인 운전자의 신뢰를 보호하려는 데 있다 하여서 중앙선 침범사고는 반대차선 차량 운전자의 신뢰와 어긋난 운행으로 사고를 일으킨 경우에 한하여 적용하여야 한다고 볼 수 없으며, 피고인이 들고 있는 대법원 판례들 중 중앙선 침범 사고가 아니라고  판시된 사안들은 중앙선 침범이 직접적인 사고발생 원인이 되지 않았던 사안에 대한 것들이어서 이 사건에서 선례로 될 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그러므로 상고를 기각하기로 관여 대법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 이홍훈(재판장) 김영란(주심) 김황식 안대희",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,28 @@
    "id": "2007도2330-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20070531, item := some .centerline, exceptionMet := some true",
-   "old_note": "중앙선 침범을 예외사유로 둔 이유 중 하나가 반대차선 운전자의 신뢰 보호에 있다 하여 그 신뢰에 어긋난 운행으로 사고를 일으킨 경우에 한정할 수 없고, 피고인이 든 선례들은 중앙선 침범이 직접적 사고원인이 아니었던 사안이라며 유죄를 인정한 원심을 지지하여 피고인의 상고를 기각하였다."
+   "old_note": "중앙선 침범을 예외사유로 둔 이유 중 하나가 반대차선 운전자의 신뢰 보호에 있다 하여 그 신뢰에 어긋난 운행으로 사고를 일으킨 경우에 한정할 수 없고, 피고인이 든 선례들은 중앙선 침범이 직접적 사고원인이 아니었던 사안이라며 유죄를 인정한 원심을 지지하여 피고인의 상고를 기각하였다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s7",
+    "quote": "피고인에 대한 판시 범죄사실을 인정할 수 있고, 그 판단에 주장과 같은 법리오해의 위법이 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "중앙선 침범 행위를 불처벌의 예외사유로 규정하고 있는 이유",
+     "prop": "w.raised = some [.clause .centerline]",
+     "note": "판결이 문제 삼은 단서 사유는 중앙선 침범 하나다."
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문은 '판시 범죄사실을 인정할 수 있다'고만 하고 사고 경위를 적지 않았다. 피고인 차가 중앙선을 넘었다는 사실, 부득이한 사유가 없다는 판단, 침범이 사고의 직접 원인이라는 판단, 공소사실의 죄명을 말하는 구절이 없다(s8은 피고인이 든 선례가 이 사건과 다르다는 말뿐이다).",
+   "model": "raised := some [.clause .centerline]",
+   "note": "s8은 상고이유(법리 주장)를 배척하는 판단이다. 이 사건의 침범이 직접 원인이라는 말은 선례와의 대비에서 미루어지는 것일 뿐 구절로는 없어 판단 전제로 받지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }

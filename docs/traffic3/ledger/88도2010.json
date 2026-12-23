@@ -18,77 +18,77 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 검사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "인천지방법원 1988.5.12. 선고 87노759 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  검사의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "교통사고처리특례법 제3조 제2항 소정의 피해자의 명시한 의사에반하여 공소를 제기할 수 없는 처벌특례의 예외규정인",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "같은 항 제2호 전단의중앙선을 침범하였을 때라 함은 위 특례법의 입법취지에 비추어 그 교통사고가 중앙선을 침범하여 운전한 행위로 인하여 일어난 경우를 말하고 교통사고가 중앙선을 넘어선 지점인 모든 경우를 포함하는 것은 아니라는 것이 당원이견지해온 견해이다.(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "1985.3.12.선고 84도2651 판결 ;",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s11",
    "text": "1985.3.26.선고 85도83 판결 등).",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s12",
    "text": "이 사건에서 원심이 유지한 1심판결이 적법히 확정한 사실에 의하면, 피고인은 사고차량을 운전하여 번호미망 영업용 차량을 뒤따라 가다가 앞차가 급정차하자 충돌을 피하기 위하여 핸들을 좌측으로 틀면서 급제동을 하였으나주행탄력으로 사고차량이 미끄러지면서 중앙선을 침범하여 때마침 위 도로를 횡단키 위해 그곳에 서있던 피해자들을 충돌하였다는 것이므로, 이 사건 사고가 비록 중앙선을 넘어선 지점에서 발생하였다고 하여도 중앙선침범은 부득이한 것이어서 위 처벌특례의 예외인 중앙선침범에 해당하지 않는다고 판단한원심판결은 정당하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "기록에 의하여 살펴보아도 논지가 주장하는 것과 같이 원심판결에 채증법칙을 위반하여 사실을 오인하고 심리미진으로 판결에 영향을 미친 위법이 없으며, 논지는 사실심 변론에서 조사되지 아니한 증거들을 들어 원심인정을 탓하고 있어 채용할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "대법관 김상원(재판장) 이회창 배석 김주한",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -96,8 +96,63 @@
    "id": "88도2010-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19890523, item := some .centerline, exceptionMet := some false",
-   "old_note": "앞차가 급정차하자 충돌을 피하려 핸들을 틀며 급제동했으나 미끄러져 중앙선을 넘어 보행자들을 충돌한 경우 중앙선 침범은 부득이한 것이어서 예외규정에 해당하지 않는다고 본 원심을 유지하였다."
+   "old_note": "앞차가 급정차하자 충돌을 피하려 핸들을 틀며 급제동했으나 미끄러져 중앙선을 넘어 보행자들을 충돌한 경우 중앙선 침범은 부득이한 것이어서 예외규정에 해당하지 않는다고 본 원심을 유지하였다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s12",
+    "quote": "중앙선침범은 부득이한 것이어서 위 처벌특례의 예외인 중앙선침범에 해당하지 않는다고 판단한원심판결은 정당하다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "피고인은 사고차량을 운전하여 번호미망 영업용 차량을 뒤따라 가다가",
+     "prop": "w.accusedDrove = true"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "피고인은 사고차량을 운전하여 번호미망 영업용 차량을 뒤따라 가다가",
+     "prop": "w.whileDriving = true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "사고차량이 미끄러지면서 중앙선을 침범하여",
+     "prop": "Line.center ∈ w.crossedLines"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "위 처벌특례의 예외인 중앙선침범에 해당하지 않는다고 판단한",
+     "prop": "w.raised = some [.clause .centerline]",
+     "note": "판결이 판단한 단서 사유는 제2호 전단(중앙선 침범) 하나다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "중앙선침범은 부득이한 것이어서",
+     "prop": "w.unavoidable",
+     "note": "원심의 판단이고 대법원이 정당하다고 했다."
+    }
+   ],
+   "doctrines_used": [
+    "centerline_unavoidable"
+   ],
+   "status": "unproved",
+   "note": "검토자: 작업자가 사고 경위 서술에서 미루어 넣었던 인정사실 `w.keptAcross = false`를 지웠다(구절보다 더 말한다). 그 결과 RaisedGroundsFail은 '계속적인 침범운행이 없었다면'이라는 조건부로만 증명된다(87도2173과 같은 처리).",
+   "model": "crossedLines := [.center]\nraised := some [.clause .centerline]\nunavoidable := True",
+   "same_case_doctrine": [
+    "centerline_unavoidable"
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "규칙상 중앙선 침범 행위는 '계속적인 침범운행을 했거나 부득이한 사유 없이 침범한 경우'다. 부득이한 침범이라는 판단 구절은 있으나, 계속적인 침범운행이 없었다(keptAcross = false)고 말하는 구절이 없다. 확정된 경위('급제동 → 미끄러지며 중앙선 침범 → 그곳에 서 있던 피해자들 충돌')에서 그렇게 미루어 볼 수는 있으나 구절이 직접 말하는 것은 아니므로 전제로 두지 않았다. 처벌불원 의사·보험 가입, 죄명을 말하는 구절도 없어 Barred는 더욱 끌어낼 수 없다.",
+   "partial": {
+    "goal": "w.keptAcross = false → RaisedGroundsFail w",
+    "proof": "intro hk\nrefine ⟨_, hf.f4, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\ncases hm.2.1.2.2 with\n| inl h => simp [hk] at h\n| inr h => exact h ha.a1"
+   }
   }
  ]
 }

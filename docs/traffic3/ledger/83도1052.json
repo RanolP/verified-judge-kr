@@ -23,67 +23,67 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【변 호 인】 변호사 신오철",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "서울형사지방법원 1983.3.24 선고 83노559 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고인의 사선변호인의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심이 인용한 제1심판결의 거시증거들을 기록과 대조하여 살펴보건대, 피고인에 대한 판시범죄사실을 인정한 원심의 조치에 수긍이 가고 거기에 소론과 같은 채증법칙 위배로 인한 사실오인이나 업무상과실에 관한 법리오해의 위법이 없고",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "또한 기록상 피해자 이진희의 대리행위라고 인정할 수 없는 이 건에 있어서 그 오빠인 이용훈이 제1심 법정에서 피고인의 처벌을 불원하는 의사표시를 하였다는 사실만으로는",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "교통사고처리특례법 제3조 제2항의 규정에 위반한 위법 판결이라고 할 수 없으므로 논지는 모두 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "그러므로 상고를 기각하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "대법관 김덕주(재판장) 정태균 윤일영 오성환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -91,8 +91,42 @@
    "id": "83도1052-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19830913, injuryOnly := some true, consent := some false",
-   "old_note": "피해자의 오빠가 제1심 법정에서 처벌불원 의사를 표시하였으나 피해자의 대리행위라고 인정할 자료가 없으므로 피해자의 처벌불원 의사표시로 볼 수 없다. 따라서 유죄로 판단한 원심은 제3조 제2항에 위반되지 않는다고 하여 상고를 기각하였다."
+   "old_note": "피해자의 오빠가 제1심 법정에서 처벌불원 의사를 표시하였으나 피해자의 대리행위라고 인정할 자료가 없으므로 피해자의 처벌불원 의사표시로 볼 수 없다. 따라서 유죄로 판단한 원심은 제3조 제2항에 위반되지 않는다고 하여 상고를 기각하였다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s11",
+    "quote": "교통사고처리특례법 제3조 제2항의 규정에 위반한 위법 판결이라고 할 수 없으므로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "그 오빠인 이용훈이 제1심 법정에서 피고인의 처벌을 불원하는 의사표시를 하였다는 사실만으로는",
+     "prop": "∃ d : Declarant, d ≠ .victim ∧ w.waivers = [{ who := d, stage := .beforeFirstJudgment }]",
+     "note": "피해자의 오빠(피해자 본인이 아닌 사람)가 제1심 법정에서 한 의사표시 하나다. 그가 대리인으로 행동했는지(.proxy)·자기 이름으로 했는지(.other)는 법원의 판단('대리행위라고 인정할 수 없는')에 달린 것이어서 값으로 정하지 않았다(검토자 수정). '제1심 법정에서'를 제1심 판결선고 전으로 옮겼다. 목록이 이것 하나뿐이라는 점은 '…하였다는 사실만으로는'이라는 구절에 기댔다(기록상 다른 처벌불원 의사표시가 없다는 뜻으로 읽었다). 사람 검토 필요."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "기록상 피해자 이진희의 대리행위라고 인정할 수 없는 이 건에 있어서",
+     "prop": "∀ v, v ∈ w.waivers → ¬ (v.who = .proxy ∧ w.authorized v)",
+     "note": "그 의사표시가 피해자의 (권한 있는) 대리행위가 아니라는 법원의 판단. 결론(¬ Consented w)이 아니라 그 한 요건이다."
+    }
+   ],
+   "goal": "¬ Consented w",
+   "doctrines_used": [
+    "waiver_proxy"
+   ],
+   "status": "proved",
+   "note": "판결문에는 운전·죄명·보험·단서 사유에 관한 문장이 없다. 법원이 실제로 판단한 요건인 처벌불원 의사의 부존재만 증명했다(약한 목표). Prosecutable w는 보험 가입 여부에 관한 구절이 없어 끌어낼 수 없다.",
+   "proof": "intro ⟨v, hv, hs, he, hw⟩\nobtain ⟨d, hd, hl⟩ := hf.f1\ncases hw with\n| inl h =>\n  rw [hl] at hv\n  simp at hv\n  subst hv\n  exact hd h\n| inr h => exact ha.a1 v hv h",
+   "model": "waivers := [{ who := .other, stage := .beforeFirstJudgment }]",
+   "same_case_doctrine": [
+    "waiver_proxy"
+   ],
+   "consistent_proof": "refine ⟨⟨⟨.other, by decide, rfl⟩⟩, ⟨?_⟩⟩\nintro v _ h\nexact h.2"
   }
  ]
 }

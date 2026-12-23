@@ -18,72 +18,72 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 검사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 대구지방법원 1990.9.20. 선고 90노836 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】  검사의 상고이유에 대하여 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "원심은,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "피고인이 화물자동차를 운전하여 매시 약 40킬로미터의 속도로 진행하던 중, 도로 오른쪽에 정차하고 있던 시내버스를 앞지르기 위하여 화물자동차의 왼쪽 일부가 중앙선을 침범한 상태로 진행하다가, 화물자동차의 진행차선내에서 화물자동차의 차체 오른쪽부분으로, 시내버스의 앞쪽으로 나와 오른쪽에서 왼쪽으로 도로를 횡단하던 피해자 김현구를 부딪쳐 땅에 넘어지게 함으로써, 그가 약4주간의 치료를 요하는 좌측쇄골골절상 등의 상해를 입게 된 사실을 인정한 다음, 이와 같이 피고인이 운전하던 화물자동차의 진행차선 내에서, 도로의 오른쪽에서 왼쪽으로 횡단하던 피해자를 화물자동차의 차체 오른쪽부분으로 부딪쳐 이 사건 교통사고가 발생한 만큼, 피고인이 중앙선을 침범한 행위로 인하여 이 사건 교통사고가 발생하였다고 볼 수 없으므로, 이 사건  교통사고는",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "교통사고처리특례법 제3조 제2항 단서 제2호 소정의 중앙선침범사고에 해당하지 아니하는 것이라고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "원심의 이와 같은 판단은 정당한 것으로 수긍이 되고, 원심 판결에 소론과 같이 중앙선침범사고에 관한 법리를 오해한 위법이 있다고 볼 수 없으므로, 논지는 이유가 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "소론이 내세우는",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "당원 1989.4.11. 선고 88도1678 판결 등은 이 사건과 사안을 달리하는 사건에 관한 것들이어서 이 사건에 원용하기에는 적절하지 않다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "그러므로 검사의 상고를 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법관 윤관(재판장) 최재호 김주한 김용준",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -91,8 +91,71 @@
    "id": "90도2420-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19910212, item := some .centerline, injuryOnly := some true, exceptionMet := some false",
-   "old_note": "화물차 왼쪽 일부가 중앙선을 침범한 상태였으나 자기 진행차선 내에서 차체 오른쪽 부분으로 버스 앞에서 나온 횡단자를 친 것이므로 중앙선 침범행위로 인한 사고가 아니라고 본 원심을 유지하였다."
+   "old_note": "화물차 왼쪽 일부가 중앙선을 침범한 상태였으나 자기 진행차선 내에서 차체 오른쪽 부분으로 버스 앞에서 나온 횡단자를 친 것이므로 중앙선 침범행위로 인한 사고가 아니라고 본 원심을 유지하였다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s10",
+    "quote": "원심의 이와 같은 판단은 정당한 것으로 수긍이 되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "피고인이 화물자동차를 운전하여 매시 약 40킬로미터의 속도로 진행하던 중",
+     "prop": "w.accusedDrove = true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고인이 화물자동차를 운전하여 매시 약 40킬로미터의 속도로 진행하던 중",
+     "prop": "w.whileDriving = true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "매시 약 40킬로미터의 속도로 진행하던 중",
+     "prop": "w.speed = some 40"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "화물자동차의 왼쪽 일부가 중앙선을 침범한 상태로 진행하다가",
+     "prop": "Line.center ∈ w.crossedLines"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "화물자동차의 진행차선내에서",
+     "prop": "w.laneMarked = true"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "교통사고처리특례법 제3조 제2항 단서 제2호 소정의 중앙선침범사고에 해당하지 아니하는 것이라고 판단하였다",
+     "prop": "w.raised = some [.clause .centerline]",
+     "note": "판결이 판단한 단서 사유는 제2호의 중앙선 침범 하나다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "피고인이 중앙선을 침범한 행위로 인하여 이 사건 교통사고가 발생하였다고 볼 수 없으므로",
+     "prop": "¬ w.directCause .centerline",
+     "note": "원심의 판단이고 대법원이 s10에서 정당하다고 수긍했다."
+    }
+   ],
+   "goal": "RaisedGroundsFail w",
+   "doctrines_used": [
+    "direct_cause"
+   ],
+   "status": "proved",
+   "note": "처벌불원 의사·보험 가입을 말하는 구절이 없어 Barred는 끌어낼 수 없다. '중앙선을 침범한 상태로 진행'을 keptAcross(계속적인 침범운행)로 옮기지는 않았다(법원이 그렇게 평가하지 않았고 증명에도 쓰이지 않는다). 검토자: '상해를 입게 된 사실'에서 옮겼던 `w.charge = .injury`를 지웠다. charge는 공소사실의 죄인데 그 구절은 피해자가 다쳤다는 인정사실일 뿐 공소가 어떤 죄로 제기되었는지를 말하지 않는다(증명에도 쓰이지 않는다).",
+   "proof": "refine ⟨_, hf.f6, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nexact not_clauseMet_of_not_cause w _ ha.a1 hm",
+   "model": "speed := some 40\ncrossedLines := [.center]\nraised := some [.clause .centerline]",
+   "same_case_doctrine": [
+    "direct_cause"
+   ]
   }
  ]
 }
