@@ -1,0 +1,54 @@
+import VerifiedJudgeKr.PIT.OneHouse.Rules
+
+/-!
+# 대법원 1991-09-24 선고 91누5693 (양도소득세등부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_1991-09-24_91누5693.md` (sha256 `94d974352b8b7615…`).
+문장 대장: `docs/pit_onehouse/ledger/91누5693.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.PIT.OneHouse.Cases.C91Nu5693
+
+namespace I1
+
+/-!
+## 쟁점 91누5693-1 — 두 번째 hold-out(사후 검증)
+
+법원의 결론: 비과세하지 않는다(과세)
+[s15] 원문: "토지의 양도로 인한 소득은 비과세소득이라고 할 수 없다고 판단한 것은 수긍할 수 있고"
+
+**미증명** (rule_gap): 법원은 주택과 부수토지를 각 1년 이상 소유해야 하므로 취득 후 1년 이내에 양도한 토지의 소득은 비과세가 아니라고 판단했다(이 판결의 법리). 규칙은 부수토지 자체의 소유기간 요건을 담고 있지 않다: SubjectOk는 토지에 대해 appurtenant와 RemnantOk만 보고, PeriodBy의 w.acquired는 양도 주택의 취득일이다(rules_notes: 부수토지 1년 소유는 옮기지 않음). 토지의 취득일도 판결문에 특정되어 있지 않다(1987.10.26. 매수계약, 1987.12.23. 잔대금 지급).
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [m1] 원문: "구 소득세법 (1988.12.26. 법률 제4019호로 개정되기 전의 것) 제5조 제6호 (자)목" -/
+  f1 : w.lawBefore = some 4019
+  /-- [m1] 원문: "동법시행령 (1988.8.25. 대통령령 제12509호로 개정되기 전의 것) 제15조 제1항" -/
+  f2 : w.decreeBefore = some 12509
+  /-- [s24] 원문: "원심이 이 사건 토지와 건물의 양도일이 1987.12.23.이라고 인정한 것도 수긍할 수 있고" -/
+  f3 : w.transfer = some 19871223
+  /-- [s15] 원문: "원고가 이 사건 토지는 취득하여 1년 이내에 양도한 것이므로" -/
+  f4 : w.subject = .land
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    lawBefore := some 4019
+    decreeBefore := some 12509
+    transfer := some 19871223
+    subject := .land }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.PIT.OneHouse.Cases.C91Nu5693

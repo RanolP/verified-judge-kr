@@ -1,0 +1,158 @@
+{
+ "case": "88누6252",
+ "area": "farm69",
+ "module": "C88Nu6252",
+ "source": "세무/대법원/대법원_1989-02-14_88누6252.md",
+ "source_sha256": "dfbf047870c9bb4f3f7e3a26f3a25e73ba73b3e8eed0b2486098a2ef6aeefe8f",
+ "court": "대법원",
+ "date": "1989-02-14",
+ "title": "양도소득세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "소득세법 제5조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "소득세법시행령 제14조 제3항,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "소득세법시행규칙 제5조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 김영준  소송대리인 변호사 최휴섭",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 성동세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1988.4.29. 선고 87구1280 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "소득세법 제5조 제6호 (라)목으로 \"양도할 때까지 8년 이상 계속하여 자기가 경작한 토지로서 농지세의 과세대상이 되는 토지\"의 양도로 인하여 발생하는 소득에 대하여는 소득세를 부과하지 않는다고 규정하고 있는바,",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "같은법시행령 제14조 제3항,",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "같은법시행규칙 제5조 제1항의 각 규정들에 의하면 위 양도할 때까지 8년 이상 계속하여 자기가 경작한 토지란 공부상 지목에 관계없이 양도일 현재 실제로 경작에 사용되는 토지를 말하는 것이고 논지가 지적하는 바와 같이 실제로 경작하지는 않더라도 토지의 형상이 농경에 사용할 수 있는 상태에 있는 토지를 말하는 것은 아니라고 해석되므로",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": ", 원심이 적법하게 확정한 바와 같이 이 사건 토지상에 1979.1.1.부터 서울특별시 지하철 건설본부가 지하철선로 및 뚝섬역의 건설을 위하여 자재를 쌓아 놓아서 원고가 경작을 포기하고 있다가 1982.12. 이를 매각하였다면 이는 양도할 때까지 8년 이상 계속하여 경작한 토지에 해당하지 않는다 할 것이므로 이와 반대의 견해에서 원판결을 비난하는 논지는 그 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자인 원고의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법관 박우동(재판장) 이재성 윤영철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "88누6252-1",
+   "set": "holdout",
+   "old_expect": "notQualifies",
+   "old_note": "1979. 1. 1.부터 지하철 건설본부가 자재를 쌓아 두어 원고가 경작을 포기하고 있다가 1982. 12. 매각하였으므로 양도일 현재 실제 경작에 사용된 토지가 아니어서 비과세 대상이 아니라는 원심을 유지하였다. 양도일은 1982. 12.(일자 미상)로 event_date null.",
+   "court_conclusion": "notQualifies",
+   "conclusion": {
+    "src": "s12",
+    "quote": "이는 양도할 때까지 8년 이상 계속하여 경작한 토지에 해당하지 않는다 할 것이므로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "소득세법 제5조",
+     "prop": "w.basis = .pit5d",
+     "note": "참조조문은 제5조까지만 적었다. (라)목은 s9(법령 문장)에서 확인된다."
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "1982.12. 이를 매각하였다면",
+     "prop": "w.transferDate = some 19821200",
+     "note": "달까지만 적혀 있어 일을 00으로 적었다."
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "이 사건 토지상에 1979.1.1.부터 서울특별시 지하철 건설본부가 지하철선로 및 뚝섬역의 건설을 위하여 자재를 쌓아 놓아서 원고가 경작을 포기하고 있다가 1982.12. 이를 매각하였다면",
+     "prop": "w.tilledAtTransfer = some false",
+     "note": "원심이 적법하게 확정한 사실로 대법원이 받아들였다. 1979.1.1.부터 경작을 포기한 상태로 있다가 매각했다."
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "원고가 경작을 포기하고 있다가 1982.12. 이를 매각하였다면",
+     "prop": "w.tilledAtContract = some false",
+     "note": "경작을 포기한 상태에서 매각(매매)했으므로 매매계약 당시에도 경작에 사용되지 않았다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "actual_use"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "양도일·계약일 현재 실제로 경작되지 않았다는 사실은 있으나, 규칙의 FarmlandAt에는 일시적 휴경(temporaryFallow, 평가)과 환지처분 뒤 1년 내 양도(replotDate)의 길이 더 있다. 판결문에는 일시적 휴경이 아니라는 판단 구절도, 환지처분이 없었다는 구절도 없어 ¬ FarmlandAt w를 끌어낼 수 없다(법원은 '농경에 사용할 수 있는 상태에 있는 토지'로는 부족하다는 법 해석만 했다). 8년 미만이라는 길(¬ Years)도 경작 시작일이 없어 쓸 수 없다.",
+   "partial": {
+    "goal": "¬ (w.tilledAtTransfer = some true ∨ (w.tilledAtContract = some true ∧ (w.basis = .pit5d ∨ w.basis = .cit59 ∨ (w.basis = .stta69 ∧ w.buyerAltered = true))))",
+    "proof": "simp [hf.f3, hf.f4]"
+   },
+   "model": "basis := .pit5d\ntransferDate := some 19821200\ntilledAtTransfer := some false\ntilledAtContract := some false",
+   "note": "부분 증명은 FarmlandAt의 네 갈래 가운데 앞의 둘(양도일 현재 경작, 계약 당시 경작)이 성립하지 않는다는 것이다.",
+   "same_case_doctrine": [
+    "actual_use"
+   ]
+  }
+ ]
+}

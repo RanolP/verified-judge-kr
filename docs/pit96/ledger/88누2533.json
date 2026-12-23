@@ -1,0 +1,166 @@
+{
+ "case": "88누2533",
+ "area": "pit96",
+ "module": "C88Nu2533",
+ "source": "세무/대법원/대법원_1988-12-20_88누2533.md",
+ "source_sha256": "f615005a968c385ad7b77fd1aefc5a03746584c01a2cd3890d1a039c9c53530a",
+ "court": "대법원",
+ "date": "1988-12-20",
+ "title": "방위세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "소득세법시행령 제115조 제1항 제1호(다)목,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제170조 제1항 단서,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "소득세법시행규칙 제56조의5 제5항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 김진명  소송대리인 변호사 하죽봉",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 남부세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1988.1.22. 선고 87구413 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  원고의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "소득세법시행령 제170조 제1항 단서,",
+   "class": "law"
+  },
+  {
+   "id": "s9",
+   "text": "제115조 제1항 제1호 (다)목,",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "소득세법시행규칙 제56조의5 제5항의 각 규정에 의하면, 이 사건 토지와 같이 국가에게 양도되어 양도당시의 실지거래가액은 확인되나 취득당시의 실지거래가액은 확인할 수 없는 경우에는 취득당시의 가액은",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "위 시행규칙 제56조의5 제5항에 규정하는 산식에 의하여 산출한 기준시가에 의하여야 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "동 시행규칙 제6항에 의하면,",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "위 제5항의 규정을 적용함에 있어서 양도자산의 과세시가표준액 변동율이 인근지역의 실지거래가액 변동율에 비하여 현격한 차이가 있는 경우에 동항의 규정에 의하여 환산한 가액이 적정하지 아니하다고 국세청장이 인정하는 때에는 국세청장의 정하는 방법에 의하여 환산한 가액으로 한다고 되어 있는데 전단의 규정, 즉",
+   "class": "law"
+  },
+  {
+   "id": "s14",
+   "text": "동 시행규칙 제5항에 의하여 환산한 가액이 적정하지 아니한다고 국세청장이 인정하는 때가 특정지역고시를 한 경우를 의미한다고 볼 수 없고 또 후단이 정한 국세청장이 정하는 방법이 곧 배율방법에 의하여 평가한 가액,",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "즉 동 시행령 제115조 제1항 제1호 (가)목에 의한 기준시가를 말하는 것이라고도 할 수 없으므로 논지 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자인 원고의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 박우동(재판장) 이재성 윤영철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "88누2533-1",
+   "set": "holdout",
+   "old_expect": "lawful",
+   "old_note": "양도가액은 국가와의 거래로 실가가 확인되나 취득 실가는 확인할 수 없으므로 취득가액을 시행규칙 제56조의5 제5항 산식에 의한 기준시가로 결정하여야 한다며 원고 상고 기각.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s11",
+    "quote": "위 시행규칙 제56조의5 제5항에 규정하는 산식에 의하여 산출한 기준시가에 의하여야 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "이 사건 토지",
+     "prop": "w.asset = .realty"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "이 사건 토지와 같이 국가에게 양도되어",
+     "prop": "w.transferredTo = .state"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "양도당시의 실지거래가액은 확인되나",
+     "prop": "∃ p, w.transferPrice = some p",
+     "note": "금액은 판결문에 없다. 확인된다는 것만 옮겼다."
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "취득당시의 실지거래가액은 확인할 수 없는 경우",
+     "prop": "w.acqPrice = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 과세관청이 양도차익을 어떤 기준으로 산정했는지(w.assessed) 말하는 구절이 없고, 양도일도 법령 공포번호 표기도 없어 EraB(구 시행령 제170조 적용 시기)를 세울 수 없다. 그래서 MixedOk w(혼합 과세의 Lawful)도 DealKind w도 증명되지 않는다. 한쪽 실지거래가액만 확인되고 국가와의 거래로 그 양도가액이 확인된다는 점만 부분 증명했다. 또 이 판결의 실제 다툼은 취득가액 환산 방법(시행규칙 제56조의5 제5항 산식인지, 제6항의 국세청장이 정하는 방법·배율방법인지)인데 환산가액 계산은 규칙에 없다(rule_gap).",
+   "partial": {
+    "goal": "OneSideFound w ∧ PublicConfirmed w",
+    "proof": "exact ⟨Or.inl ⟨hf.f3, hf.f4⟩, Or.inr ⟨by simp [hf.f2], hf.f3⟩⟩"
+   },
+   "model": "transferredTo := .state\ntransferPrice := some 1",
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨1, rfl⟩, rfl⟩",
+   "same_case_doctrine": []
+  }
+ ]
+}

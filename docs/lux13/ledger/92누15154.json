@@ -1,0 +1,207 @@
+{
+ "case": "92누15154",
+ "area": "lux13",
+ "module": "C92Nu15154",
+ "source": "세무/대법원/대법원_1993-05-27_92누15154.md",
+ "source_sha256": "f6793d3ce0f8abf728418c9db0f021a331452fc7014ada666ea4d9df3d914f28",
+ "court": "대법원",
+ "date": "1993-05-27",
+ "title": "취득세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "지방세법 제112조 제2항,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "같은법시행령 제84조의3 제1항 제1의 3호,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "같은법시행규칙 제46조의2 제1항 제3호,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "공중위생법시행령 제3조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 사단법인 서울클럽  소송대리인 변호사  한만수",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 서울중구청장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1992.8.14. 선고, 92구7797 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "1. 제1점에 대하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "지방세법 제112조 제2항,",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "같은법시행령 제84조의3 제1항 제1의 3호,",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "같은법시행규칙 제46조의2 제1항 제3호의 각 규정형식과 고급오락장을 사치성재산으로 보아 취득세를 중과하는 입법취지에 비추어 볼 때,",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "공중위생법시행령 제3조 소정의 복합목욕탕을 고급오락장으로 규정한 지방세법상의 시행령이나 시행규칙이 상위규범인 법률의 위임범위를 일탈한 무효의 것이라고 볼 수 없다(",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "당원 93.2.12. 선고, 92누5478 판결 참조)",
+   "class": "other"
+  },
+  {
+   "id": "s15",
+   "text": "할 것이다.",
+   "class": "other"
+  },
+  {
+   "id": "s16",
+   "text": "이와 반대의 견해에서 위 규정이 무효임을 전제로 이사건 부과처분의 위법을 내세우는 논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "2. 제2점에 대하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s18",
+   "text": "취득세 중과대상인 고급오락장인지의 여부를 판단하는 기준은 그 현황을 객관적으로 판단하여 고급오락장으로서의 실체를 갖추고 있으면 그것으로 충분하다 할 것으로서, 그 영업을 함에 있어 인,허가를 받았는지 여부는 묻지 아니하며 이를 불특정다수인의 이용에 제공하든 특정회원만의 이용에 제공하든 가리지 않고 취득세의 중과대상이 된다고 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s19",
+   "text": "원심이, 이 사건 건축물 중 목욕장 부분의 현황이 복합목욕탕의 실체를 갖추고 있음을 확정한 다음, 같은 취지에서, 비록 허가도 받지 아니한 채 특정회원들에게만 그 이용을 허용하고 있다 하더라도 취득세 중과대상이 되는 사치성재산에 해당된다고 판단한 것은 정당하여 수긍이 가고, 거기에 논지가 지적하는 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s21",
+   "text": "이에 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s22",
+   "text": "대법관 박만호(재판장) 박우동 김상원(주심) 윤영철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "92누15154-2",
+   "set": "holdout",
+   "old_expect": "heavy",
+   "old_note": "목욕장 부분이 복합목욕탕의 실체를 갖춘 이상 허가 없이 특정회원에게만 이용시켜도 중과대상이라는 원심을 지지했다.",
+   "court_conclusion": "heavy",
+   "conclusion": {
+    "src": "s19",
+    "quote": "취득세 중과대상이 되는 사치성재산에 해당된다고 판단한 것은 정당하여 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s19",
+     "quote": "취득세 중과대상이 되는 사치성재산에 해당된다고 판단한 것은 정당하여",
+     "prop": "w.tax = .acquisition",
+     "note": "세목만 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "s19",
+     "quote": "이 사건 건축물 중 목욕장 부분",
+     "prop": "w.object = .building"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.decreeBefore = none",
+     "note": "판결문에 '개정되기 전의 것' 표기가 없다."
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "prop": "w.ruleBefore = none",
+     "note": "판결문에 '개정되기 전의 것' 표기가 없다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s19",
+     "quote": "이 사건 건축물 중 목욕장 부분의 현황이 복합목욕탕의 실체를 갖추고 있음을 확정한 다음",
+     "prop": "w.inSubstance",
+     "note": "원심의 확정을 대법원이 같은 문장에서 '정당하여 수긍이 가고'라고 받아들였다."
+    }
+   ],
+   "doctrines_used": [
+    "venue_substance"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "취득일이 판결문에 없고 '개정되기 전의 것' 표기도 없어 복합목욕탕의 호(구 시행규칙 제46조의2 제1항 제3호)가 적용되는 시기인지(OldRule) 정할 수 없다. 영업의 종류(venue)도 허가·신고 업종이나 실제 영업을 사실로 적은 구절이 없고 '복합목욕탕의 실체를 갖추고 있음'이라는 평가만 있어 옮기지 않았다. 처분의 근거(ground)를 직접 말하는 문장도 없다. 그 용도에 사용된다는 것(Used w)과 건축물이라 부속토지 요건이 문제되지 않는다는 것(Attached w)만 부분 증명했다.",
+   "partial": {
+    "goal": "Used w ∧ Attached w",
+    "proof": "exact ⟨Or.inr ha.a1, Or.inl (by simp [hf.f2])⟩"
+   },
+   "model": "inSubstance := True",
+   "same_case_doctrine": [
+    "venue_substance"
+   ]
+  }
+ ]
+}

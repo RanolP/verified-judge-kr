@@ -1,0 +1,536 @@
+{
+ "area": "lease3",
+ "title": "주택임대차 대항력·확정일자 우선변제권·소액임차인 최우선변제권 (주택임대차보호법 제3조·제3조의2·제8조, 시행령 제10조·제11조)",
+ "lean_ns": "VJK.Civil.Lease",
+ "lean_dir": "VerifiedJudgeKr/Civil/Lease",
+ "rules_module": "VerifiedJudgeKr.Civil.Lease.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Opposable w",
+   "Priority w",
+   "SmallPriority w",
+   "LeaseCovered w",
+   "Perfected w",
+   "SmallTenant w"
+  ],
+  "unlawful": [
+   "¬ Opposable w",
+   "¬ Priority w",
+   "¬ SmallPriority w",
+   "OppDefeated w",
+   "PriDefeated w",
+   "SmallDefeated w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "LeaseCovered w",
+  "Perfected w",
+  "SmallTenant w"
+ ],
+ "conclusion_ko": {
+  "lawful": "임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다",
+  "unlawful": "임차인이 그 권리를 주장할 수 없다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "residentialUse",
+  "lessorAuthorized",
+  "regPublic",
+  "sham",
+  "abusive",
+  "leaseOver",
+  "smallInGap",
+  "overcrowded",
+  "oldLawUntimed"
+ ],
+ "rule_predicates": [
+  "Housing",
+  "LeaseCovered",
+  "RequisitesBy",
+  "Perfected",
+  "EffectiveBefore",
+  "refDate",
+  "Opposable",
+  "Sham",
+  "NoTitle",
+  "NoNoticeBefore",
+  "OppLost",
+  "OppDefeated",
+  "PriorityBefore",
+  "Priority",
+  "PriLost",
+  "ProvisoOn",
+  "TermBar",
+  "PriDefeated",
+  "tierOf",
+  "limit",
+  "limitAt",
+  "LocIs",
+  "SmallTenant",
+  "AuctionTimely",
+  "SmallTiming",
+  "SmallPriority",
+  "Abuse",
+  "SmallDefeated",
+  "not_effective_of_registered_late",
+  "not_effective_of_delivered_late",
+  "not_perfected_of_no_registration",
+  "not_perfected_of_no_delivery",
+  "perfected_of_effective",
+  "effective_intro",
+  "not_opposable_of_not_effective",
+  "not_opposable_of_not_covered",
+  "not_priority_of_no_fixed_date",
+  "not_priority_of_not_effective",
+  "not_priority_of_fixed_late",
+  "locIs_unique",
+  "locIs_plain",
+  "locIs_incheon",
+  "locIs_gyeonggi",
+  "smallTenant_intro",
+  "not_smallTenant_of_over",
+  "not_smallTenant_of_pre1984",
+  "not_smallPriority_of_not_small",
+  "not_smallPriority_of_not_timely",
+  "not_smallPriority_of_not_timely_nonsecured"
+ ],
+ "doctrines": {
+  "next_day_midnight": {
+   "text": "대항력은 인도와 주민등록을 마친 다음 날 오전 0시부터 생긴다",
+   "sources": [
+    "99다9981"
+   ]
+  },
+  "auction_senior": {
+   "text": "경매로 소멸하는 최선순위 권리보다 뒤에 대항력을 갖춘 임차권은 함께 소멸하고 매수인에게 대항할 수 없다",
+   "sources": [
+    "99다59306"
+   ]
+  },
+  "family_registration": {
+   "text": "주민등록은 임차인 본인뿐 아니라 배우자·자녀 등 가족의 주민등록을 포함한다",
+   "sources": [
+    "87다카3093"
+   ]
+  },
+  "registration_notice": {
+   "text": "주민등록은 제3자가 임차권의 존재를 인식할 수 있는 공시방법이어야 대항요건이 된다",
+   "sources": [
+    "2000다1549",
+    "99다59306",
+    "2000다8069",
+    "89다카18648"
+   ]
+  },
+  "requisites_kept": {
+   "text": "인도와 주민등록은 대항력을 유지하기 위해서도 계속 있어야 한다(임차인의 의사와 무관하게 제3자가 주민등록을 옮긴 경우는 제외)",
+   "sources": [
+    "2000다37012",
+    "2003다25461"
+   ]
+  },
+  "requisites_until_cutoff": {
+   "text": "우선변제의 요건인 인도와 주민등록은 배당요구의 종기(구법: 경락기일)까지 계속 있어야 한다",
+   "sources": [
+    "2007다17475",
+    "2000다61466"
+   ]
+  },
+  "sham_lease": {
+   "text": "실제로 사용·수익할 목적 없이 대항력의 외관만 만든 임대차계약은 통정허위표시로 무효다",
+   "sources": [
+    "2000다24184"
+   ]
+  },
+  "lessor_authority": {
+   "text": "소유자가 아니어도 적법한 임대권한을 가진 임대인과 맺은 임대차에는 이 법이 적용되고, 적법한 임대권한이 없는 임대인에게서 임차한 사람은 대항력·우선변제권을 얻지 못한다",
+   "sources": [
+    "2007다38908",
+    "2012다45689",
+    "2012다93794"
+   ]
+  },
+  "fixed_date_basis": {
+   "text": "확정일자를 대항요건과 같은 날 또는 그 전에 갖췄으면 우선변제권은 대항요건을 갖춘 다음 날을 기준으로 생긴다",
+   "sources": [
+    "97다22393",
+    "98다26002"
+   ]
+  },
+  "term_bar": {
+   "text": "구법에서 양수인에게 대항할 수 있는 임차인은 임대차가 종료된 뒤가 아니면 우선순위에 따른 배당을 받을 수 없다",
+   "sources": [
+    "97다28407"
+   ]
+  },
+  "small_abuse": {
+   "text": "주된 목적이 사용·수익이 아니라 소액임차인으로 보호받아 부당한 이득을 얻는 데 있는 임대차의 임차인은 소액임차인으로 보호하지 않는다",
+   "sources": [
+    "2001다14733",
+    "2007다23203",
+    "2013다62223"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "index": "data/statutes/주택임대차보호법/법률/제3조/index.tsv",
+   "article": "법률 제3조",
+   "use": "대항력(제1항), 양수인의 임대인 지위 승계",
+   "versions": [
+    {
+     "promulgated": "1981-03-05",
+     "no": "03379",
+     "effective": "1981-03-05",
+     "sha256": "7a9d664546d126f83c82240428703f0985fedb0f6256787adef5633a888a1ed7"
+    },
+    {
+     "promulgated": "1983-12-30",
+     "no": "03682",
+     "effective": "1984-01-01",
+     "sha256": "7e922a5f28ba5886ba9a9d95b63d06eb5d8ebb68dee8a0f42fa375fddfe0d87a"
+    },
+    {
+     "promulgated": "2007-08-03",
+     "no": "08583",
+     "effective": "2007-11-04",
+     "sha256": "c865332bc36922939f78969b5418e7b7c39f0a262deca4f224dc488b00dc4dcf"
+    },
+    {
+     "promulgated": "2008-03-21",
+     "no": "08923",
+     "effective": "2008-03-21",
+     "sha256": "7eaca00af0a937556d542c7c9861551598a1734300453ba673263a78f6d78c53"
+    },
+    {
+     "promulgated": "2013-08-13",
+     "no": "12043",
+     "effective": "2014-01-01",
+     "sha256": "9d0057b006515fd2a80a94352a23f9a8edb69d81e7fdbffa8ab40524fc68e89c"
+    },
+    {
+     "promulgated": "2015-01-06",
+     "no": "12989",
+     "effective": "2015-07-01",
+     "sha256": "95d8cc683cdf70b97d390c89ee16d976d3140bb34ededb680b2cc537e17f3995"
+    }
+   ]
+  },
+  {
+   "index": "data/statutes/주택임대차보호법/법률/제3조의2/index.tsv",
+   "article": "법률 제3조의2",
+   "use": "확정일자 우선변제권(1989. 12. 30. 신설 당시 제1항, 1999. 3. 1.부터 제2항), 구 제1항 단서",
+   "versions": [
+    {
+     "promulgated": "1989-12-30",
+     "no": "04188",
+     "effective": "1989-12-30",
+     "sha256": "8df622f510a637385dfc3c4bfc7e44153bfd91b9d2ae756538d0f23e8c87c969"
+    },
+    {
+     "promulgated": "1997-12-13",
+     "no": "05454",
+     "effective": "1998-01-01",
+     "sha256": "2ffb6759def724f2b3be8186da7739d16d6f0ed7b758c87296fa49b5ab94ce94"
+    },
+    {
+     "promulgated": "1999-01-21",
+     "no": "05641",
+     "effective": "1999-03-01",
+     "sha256": "678579119344b82f97fd99e656b8398e40aa947a2361020b8674915b7f1e7263"
+    },
+    {
+     "promulgated": "2002-01-26",
+     "no": "06627",
+     "effective": "2002-07-01",
+     "sha256": "784408788e3293ddfbcde011950f3e8b7e969f184e041a3919cac505e22eabce"
+    },
+    {
+     "promulgated": "2007-08-03",
+     "no": "08583",
+     "effective": "2007-11-04",
+     "sha256": "f9747db7f5bd1416bbe761fb188b17f9acd88ed3bdea29758f8bbe8a22eada3a"
+    },
+    {
+     "promulgated": "2008-03-21",
+     "no": "08923",
+     "effective": "2008-03-21",
+     "sha256": "f23d13a1803dd8c45459f611fe85d5ed0e16ae84496ce6be5993639dd18ab6ed"
+    },
+    {
+     "promulgated": "2013-08-13",
+     "no": "12043",
+     "effective": "2014-01-01",
+     "sha256": "7fd297e1a855612376ad65ea515c6d70d9f19951e0ec842e3af67416d442e82c"
+    },
+    {
+     "promulgated": "2015-01-06",
+     "no": "12989",
+     "effective": "2015-07-01",
+     "sha256": "ce8087c296b0b2d680baf63383ba3c09fefb2eca03a6f6ea58d2d4aa6e707058"
+    },
+    {
+     "promulgated": "2016-05-29",
+     "no": "14242",
+     "effective": "2016-12-01",
+     "sha256": "a8ece45ac12122f76a1b6d855be60d9bbdca316aaf18f36c3467322219843cc3"
+    }
+   ]
+  },
+  {
+   "index": "data/statutes/주택임대차보호법/법률/제8조/index.tsv",
+   "article": "법률 제8조",
+   "use": "소액임차인의 보증금 중 일정액 우선변제",
+   "versions": [
+    {
+     "promulgated": "1981-03-05",
+     "no": "03379",
+     "effective": "1981-03-05",
+     "sha256": "33c68e3e680f857ef1d2e46deb4ab454b906370d556e1805015c1799846708ea"
+    },
+    {
+     "promulgated": "1983-12-30",
+     "no": "03682",
+     "effective": "1984-01-01",
+     "sha256": "2cf73aa2b7abc1d22aa64a6bdb34939fb8f25559044fb059009879d24028fd73"
+    },
+    {
+     "promulgated": "1989-12-30",
+     "no": "04188",
+     "effective": "1989-12-30",
+     "sha256": "89d75362cee2281a9aff310a00c9968e652230007ec6f09d30137507fe61b884"
+    },
+    {
+     "promulgated": "1999-01-21",
+     "no": "05641",
+     "effective": "1999-03-01",
+     "sha256": "5f022c60bf2cff9508aa11da30c802becea7227c959983d1444d2674b19f32dd"
+    },
+    {
+     "promulgated": "2008-03-21",
+     "no": "08923",
+     "effective": "2008-03-21",
+     "sha256": "261c9751c0121df91bed2abcb95a28810a5af1217ead1a5658c837254cf936c6"
+    },
+    {
+     "promulgated": "2009-05-08",
+     "no": "09653",
+     "effective": "2009-08-09",
+     "sha256": "db4796f5cc6c7c297d5fa1f0efde53937e61af8e9bf16b9e69e9094ebc077560"
+    }
+   ]
+  },
+  {
+   "index": "data/statutes/주택임대차보호법/시행령/제3조/index.tsv",
+   "article": "시행령 제3조",
+   "use": "2013년까지 보증금 중 일정액의 범위(1984~1989년에는 소액보증금의 범위)",
+   "versions": [
+    {
+     "promulgated": "1984-06-14",
+     "no": "11441",
+     "effective": "1984-06-14",
+     "sha256": "1d3a976c316b3a6f7adb5af2ffc4d26d3b9e56735a703d5250f080ca56a65c8c"
+    },
+    {
+     "promulgated": "1987-12-01",
+     "no": "12283",
+     "effective": "1987-12-01",
+     "sha256": "0c411e85c203c5d2c5a9be95d62f467d12e094179c15767a5952f88b6b1be060"
+    },
+    {
+     "promulgated": "1990-02-19",
+     "no": "12930",
+     "effective": "1990-02-19",
+     "sha256": "eb130ae8ce3108377d01fe0babb4bf6095a3309b2d05715207ecc98d71368a4a"
+    },
+    {
+     "promulgated": "1995-10-19",
+     "no": "14785",
+     "effective": "1995-10-19",
+     "sha256": "6d4ed7136703c9428ea11818f1f670a1b838d63c98b81dfae48d8e85a955b671"
+    },
+    {
+     "promulgated": "2001-09-15",
+     "no": "17360",
+     "effective": "2001-09-15",
+     "sha256": "2fd5de3a595d62bde39430d102b575f0174007e7fd25eaa7ed0f0e883588b30c"
+    },
+    {
+     "promulgated": "2008-08-21",
+     "no": "20971",
+     "effective": "2008-08-21",
+     "sha256": "7e6c384e266d68755f7069f68b57491fbf1a8224aed91b9c35eb9ada535cfbc5"
+    },
+    {
+     "promulgated": "2010-07-21",
+     "no": "22284",
+     "effective": "2010-07-26",
+     "sha256": "38d142016476b8e2e5b71d43a4859054777e0c15b42a4ff4806588d3df047c53"
+    },
+    {
+     "promulgated": "2013-12-30",
+     "no": "25035",
+     "effective": "2014-01-01",
+     "sha256": "2e8fa04bb14ed673a99954f8ac8ff0d77bbefd88a2260a66c01fdbcd021364ef"
+    },
+    {
+     "promulgated": "2016-01-22",
+     "no": "26922",
+     "effective": "2016-01-25",
+     "sha256": "76a770031c6ee77bff9abbc2b7e5c7719d8ffed32150e98639a9055527367ca2"
+    }
+   ]
+  },
+  {
+   "index": "data/statutes/주택임대차보호법/시행령/제4조/index.tsv",
+   "article": "시행령 제4조",
+   "use": "1990. 2. 19. ~ 2013. 12. 31. 우선변제를 받을 임차인의 범위",
+   "versions": [
+    {
+     "promulgated": "1990-02-19",
+     "no": "12930",
+     "effective": "1990-02-19",
+     "sha256": "2d87dfa02849e0a2db0d33c475d032176d1a76c778957bfec79ab919fe5a019f"
+    },
+    {
+     "promulgated": "1995-10-19",
+     "no": "14785",
+     "effective": "1995-10-19",
+     "sha256": "5b693114aaa632aab7b1a2538dd0b204dd911df4ba7dff92308bc13b133eda94"
+    },
+    {
+     "promulgated": "2001-09-15",
+     "no": "17360",
+     "effective": "2001-09-15",
+     "sha256": "7f7c43b4690a39be2c5b8cd9f4dd9ce67ff723c159f9695ce3704eb17e6c1b9b"
+    },
+    {
+     "promulgated": "2008-08-21",
+     "no": "20971",
+     "effective": "2008-08-21",
+     "sha256": "3d3425c2d6e49353c52975b9ee1138751891257c5e86aa5bc7310a48d2d0726d"
+    },
+    {
+     "promulgated": "2010-07-21",
+     "no": "22284",
+     "effective": "2010-07-26",
+     "sha256": "b55634b31b932a067d704a01bc433dc205f56d6c1a0b7257ee55517be316391a"
+    },
+    {
+     "promulgated": "2013-12-30",
+     "no": "25035",
+     "effective": "2014-01-01",
+     "sha256": "fbbf887595a0eae9dcb100d44c239c7305124933a548ea3d45e5839948ac64f9"
+    }
+   ]
+  },
+  {
+   "index": "data/statutes/주택임대차보호법/시행령/제10조/index.tsv",
+   "article": "시행령 제10조",
+   "use": "2014. 1. 1.부터 보증금 중 일정액의 범위",
+   "versions": [
+    {
+     "promulgated": "2009-07-30",
+     "no": "21650",
+     "effective": "2009-08-09",
+     "sha256": "49ffad1cac8f6e4a51d45795ab31c57d7c5771c71ddd429fff39b40f429e2c0b"
+    },
+    {
+     "promulgated": "2013-03-23",
+     "no": "24415",
+     "effective": "2013-03-23",
+     "sha256": "9c7fe438868c6752de91d1dda9df72715e0b529b838c3fb3eb90946c386de740"
+    },
+    {
+     "promulgated": "2013-12-30",
+     "no": "25035",
+     "effective": "2014-01-01",
+     "sha256": "266c99b65c63e48d1313d17e86e5ae14d7d18db6122a3883ccb4082539bcfe71"
+    },
+    {
+     "promulgated": "2016-03-31",
+     "no": "27078",
+     "effective": "2016-03-31",
+     "sha256": "c35c73c4c1931ab9da1c31470f50c52669bf8a0f18b2397d538d7940db30919d"
+    },
+    {
+     "promulgated": "2018-09-18",
+     "no": "29162",
+     "effective": "2018-09-18",
+     "sha256": "e22abf78d013f82910bbcf1f32841f0e62a0f1dfc42984f6bada45dff8182541"
+    },
+    {
+     "promulgated": "2021-05-11",
+     "no": "31673",
+     "effective": "2021-05-11",
+     "sha256": "2e1f4ba2d1ef78b2555dea1338d7dc68c79d9e9d6120233316688aa5db011f7b"
+    },
+    {
+     "promulgated": "2023-02-21",
+     "no": "33254",
+     "effective": "2023-02-21",
+     "sha256": "0f6d0aca64225d23c22396a4d3be2c3e3cd6f66ec4b5a10408847b50a3cb9725"
+    }
+   ]
+  },
+  {
+   "index": "data/statutes/주택임대차보호법/시행령/제11조/index.tsv",
+   "article": "시행령 제11조",
+   "use": "2014. 1. 1.부터 우선변제를 받을 임차인의 범위",
+   "versions": [
+    {
+     "promulgated": "2009-07-30",
+     "no": "21650",
+     "effective": "2009-08-09",
+     "sha256": "97512a19fc3311315f24c5067081724ff2f2168fd1b496f7c297618bd3afe3a4"
+    },
+    {
+     "promulgated": "2013-12-30",
+     "no": "25035",
+     "effective": "2014-01-01",
+     "sha256": "c73df2763f110913c87f32790f65ab58a533dd4a59cf7ab224023224e48ee9d5"
+    },
+    {
+     "promulgated": "2016-03-31",
+     "no": "27078",
+     "effective": "2016-03-31",
+     "sha256": "f21a88c0be3f245b999c66bdb8a20246806fa4b1e674c4131a82861647026db0"
+    },
+    {
+     "promulgated": "2018-09-18",
+     "no": "29162",
+     "effective": "2018-09-18",
+     "sha256": "5a6d5cac902cb85987d404df0c7322286c4fc4237f07da6a173cfe3708af7fbc"
+    },
+    {
+     "promulgated": "2021-05-11",
+     "no": "31673",
+     "effective": "2021-05-11",
+     "sha256": "65f6b51589323620a3038ca2ab1d74270370635fdcfe82c174806469431101d9"
+    },
+    {
+     "promulgated": "2023-02-21",
+     "no": "33254",
+     "effective": "2023-02-21",
+     "sha256": "7b73d7bbb78e87a4f61044f94df670933fa6dc2641ac35312248269e25e51d57"
+    }
+   ]
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/주택임대차보호법/법률.md",
+   "article": "제2조, 제3조의5, 부칙(제3379호 ②, 제3682호 ④, 제4188호 ②③⑤, 제5641호 ②)",
+   "use": "적용 범위, 경매에 의한 임차권의 소멸, 경과조치(현행 파일의 누적 부칙으로 확인)",
+   "sha256": "061b8ce5596fa62d4dc764eaba3501545797b755cb13946d4e9a29ab559380b1"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/주택임대차보호법/시행령.md",
+   "article": "제10조, 제11조, 부칙(제12283호 ②, 제14785호 ②, 제17360호 ②, 제20971호 제2조, 제22284호 제2조, 제25035호 제4조, 제27078호·제29162호·제31673호·제33254호 제2조)",
+   "use": "현행 기준(제33254호)과 각 개정령의 담보물권자 경과조치",
+   "sha256": "05740bdd4105ba614abded954312d2dc48681e8324e30a546496f9a59280b51f"
+  }
+ ]
+}

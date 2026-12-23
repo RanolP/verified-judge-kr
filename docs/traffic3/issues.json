@@ -1,0 +1,522 @@
+[
+ {
+  "id": "99도3716-1",
+  "case": "99도3716",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20000222, item := some .passenger, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "15t 화물차 적재함에서 철근 적재작업을 하던 피해자가 내린 것을 확인하지 않고 출발해 요치 16주 상해를 입힌 사안. 제10호 의무는 사람의 운송에 공하는 차의 운전자가 승객에 대해 부담하는 의무이므로 이 사고는 단서 제10호에 해당하지 않는다고 본 원심을 지지하고 검사의 상고를 기각하였다."
+ },
+ {
+  "id": "2001도2939-1",
+  "case": "2001도2939",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20011009, item := some .crosswalk, exceptionMet := some false",
+  "old_note": "피해자가 보행 녹색등화 점멸 개시 후 횡단을 시작했고 적색으로 바뀐 뒤 차량신호에 따라 진행한 피고인 차량에 충격된 사안. 피해자는 점멸신호에 위반하여 횡단 중이어서 횡단보도를 통행 중인 보행자라고 보기 어렵다며, 업무상 과실은 별론으로 하고 단서 제6호의 보행자보호의무 위반에 해당하지 않는다고 본 원심을 지지하여 검사의 상고를 기각하였다."
+ },
+ {
+  "id": "2001도4283-1",
+  "case": "2001도4283",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20011214, injuryOnly := some true, consent := some true",
+  "old_note": "피해자가 치료비 전액 부담 조건으로 민·형사상 문제삼지 않기로 합의하고 합의금 일부 150만 원을 받으며 합의서를 교부, 피고인이 이를 수사기관에 제출한 사안. 피해자가 피고인에게 처벌불원의사 표시 대리권을 수여한 것으로 보아 적법하게 표시되었고, 이후 치료비 전액 미지급이어도 철회할 수 없으므로 공소제기가 무효라는 원심(공소기각)을 지지하여 검사의 상고를"
+ },
+ {
+  "id": "2003도1895-1",
+  "case": "2003도1895",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20030627, item := some .centerline, exceptionMet := some false",
+  "old_note": "고속도로 건설공사와 관련해 건설회사가 우회도로를 개설하며 설치한 황색 점선은 지방경찰청장이 설치하거나 그 위임에 따라 설치한 것이라는 증거가 없으므로 단서 제2호의 중앙선이 아니라고 본 원심을 지지하여 검사의 상고를 기각하였다."
+ },
+ {
+  "id": "2003도1895-2",
+  "case": "2003도1895",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20030627, item := some .signal, exceptionMet := some false",
+  "old_note": "적법한 설치권자가 설치한 황색 점선은 안전표지(노면표지)이나, 이 사건 황색 점선은 건설회사가 임의로 설치한 것으로 도로교통법 제64조에 따라 관할경찰서장의 지시로 설치된 것도 아니고 사후 승인 자료도 없어 단서 제1호의 안전표지도 아니라고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2003도3529-1",
+  "case": "2003도3529",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20020508, item := some .crosswalk, injuryOnly := some true, exceptionMet := some true, insured := some true",
+  "old_note": "피고인이 보행등 없는 횡단보도를 건너던 15세 피해자를 충격해 약 6주 상해를 입힌 사안. 원심은 교차로 차량진행신호에 따라 진행했으므로 보행자보호의무 위반이 아니고 종합보험에 가입되어 있다며 공소기각하였으나, 대법원은 횡단보도표시가 있는 이상 도로교통법상 횡단보도이고 차량신호는 교차로 진행을 허용할 뿐 보행자보호의무를 면제하지 않는다며 원심을 파기환송하였"
+ },
+ {
+  "id": "2003도8145-1",
+  "case": "2003도8145",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20040326, item := some .centerline",
+  "old_note": "원심은 택시가 왼쪽 일부만 중앙선을 침범한 상태로 자기 진행차로 내에서 피해자를 충격했을 개연성이 높다며 중앙선침범사고가 아니라고 보아 공소기각한 제1심을 유지하였다. 대법원은 도로 폭과 차량 폭, 목격자 진술 등에 비추어 택시가 완전히 또는 대부분 중앙선을 침범한 상태에서 사고가 났을 가능성을 배제할 수 없고, 승합차가 어린이통학버스라면 사고가 중앙선 침"
+ },
+ {
+  "id": "2004도2551-1",
+  "case": "2004도2551",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20040709, insured := some false",
+  "old_note": "26세 이상 가족운전자 한정운전 특약이 붙은 종합보험 차량을 피보험자 의사에 기하지 않고 26세 미만 가족이나 제3자가 운전한 경우, 보험회사가 도난 조항으로 보험금 지급책임을 지더라도 이는 기명피보험자의 배상책임을 대상으로 할 뿐 당해 운전자의 배상책임을 대상으로 하지 않으므로 '당해 차의 운전자'에 해당하지 않는다. 원심 이유는 부적절하나 결론은 옳다며"
+ },
+ {
+  "id": "2004도4693-1",
+  "case": "2004도4693",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20041126, item := some .signal, injuryOnly := some true, exceptionMet := some false, insured := some true",
+  "old_note": "피고인이 신호위반 과실로 피해자에게 2주 경추부 염좌상을 입혔다는 공소사실에 대해 원심은 신호위반 증거가 없다며 무죄를 선고하였다. 대법원은 신호위반이 없다는 사실인정은 수긍하되, 차량이 종합보험에 가입되어 있으므로 특례법 제4조 제1항에 위반한 공소제기로서 공소기각하여야 한다며 원심과 제1심을 파기하고 공소를 기각하였다."
+ },
+ {
+  "id": "2007도828-2",
+  "case": "2007도828",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20070412, item := some .passenger, injuryOnly := some true, fled := some false, exceptionMet := some true",
+  "old_note": "도주차량 공소사실에 포함된 특례법 위반죄(제3조 제1항, 제2항 제10호)를 공소장변경 없이 인정해도 방어권에 실질적 불이익이 없고, 피고인이 뒷문이 열린 상태에서 시내버스를 출발시킨 업무상 과실로 내리던 피해자를 넘어지게 하여 상해를 입힌 사실을 인정해 유죄로 본 원심을 지지하여 피고인의 상고를 기각하였다."
+ },
+ {
+  "id": "2007도2330-1",
+  "case": "2007도2330",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20070531, item := some .centerline, exceptionMet := some true",
+  "old_note": "중앙선 침범을 예외사유로 둔 이유 중 하나가 반대차선 운전자의 신뢰 보호에 있다 하여 그 신뢰에 어긋난 운행으로 사고를 일으킨 경우에 한정할 수 없고, 피고인이 든 선례들은 중앙선 침범이 직접적 사고원인이 아니었던 사안이라며 유죄를 인정한 원심을 지지하여 피고인의 상고를 기각하였다."
+ },
+ {
+  "id": "2008도2092-1",
+  "case": "2008도2092",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080612, injuryOnly := some true, insured := some false",
+  "old_note": "피고인이 무보험 '대포차'를 운전하다 무단횡단 피해자에게 늑골 골절 등 상해를 입혔고, 다른 차량 보험의 '다른 자동차 운전담보 특별약관'으로 피해액이 배상되자 원심은 보험 가입에 해당한다며 공소기각한 제1심을 유지하였다. 대법원은 운전자가 가입한 운행 관련 보험도 손해배상금 전액의 신속·확실한 보상이 주어지면 포함되나, 위 특약은 대인배상Ⅰ을 보장하지 않"
+ },
+ {
+  "id": "2007도9598-1",
+  "case": "2007도9598",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20090514, item := some .crosswalk, injuryOnly := some true, exceptionMet := some true, consent := some true",
+  "old_note": "원심은 피해자가 녹색등화 점멸 중 횡단을 시작해 점멸신호를 위반하였으므로 횡단보도 통행 보행자가 아니어서 단서 제6호에 해당하지 않고 피해자가 처벌을 원하지 않는다며 공소기각하였다. 대법원은 점멸신호는 보행자에 대한 신호일 뿐 운전자의 보호의무에 영향이 없고, 점멸 중 횡단보도를 통행하는 모든 보행자가 보호대상이라며 원심을 파기환송하였다. 2001도2939"
+ },
+ {
+  "id": "2009도12671-1",
+  "case": "2009도12671",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110428, item := some .crosswalk, injuryOnly := some true, exceptionMet := some true, insured := some true",
+  "old_note": "피고인 차량이 횡단보도를 걷던 공소외인을 충격하여 그가 부축하던 피해자가 횡단보도 밖에서 밀려 넘어져 상해를 입은 사안. 원심은 피해자가 횡단보도 밖에 있었으므로 보호대상이 아니라며 특례법 제3조 제2항·제4조 제1항 본문을 적용해 공소기각한 제1심을 유지하였으나, 대법원은 보행자보호의무 위반과 상해 사이에 직접적 원인관계가 있으면 제3자의 상해라도 단서 "
+ },
+ {
+  "id": "2009도8222-1",
+  "case": "2009도8222",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110728, item := some .signal, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "피고인이 삼거리 교차로 차량신호 적색, 연접 횡단보도 보행등 녹색인 상태에서 정지선에 정지하지 않고 횡단보도를 통과해 우회전하다 신호에 따라 직진하던 자전거를 들이받아 운전자에게 상해를 입힌 사안. 원심은 신호위반 책임이 없다며 공소기각한 제1심을 유지했으나, 대법원은 교차로 차량용 적색등화는 횡단보도 앞 정지의무도 명하고 보행등이 녹색이면 우회전할 수 없"
+ },
+ {
+  "id": "2011도3970-1",
+  "case": "2011도3970",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110728, item := some .signal, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "택시 운전자인 피고인이 교차로에서 적색등화에 우회전하다 신호에 따라 진행하던 피해자 승용차를 충격해 상해를 입힌 사안. 적색등화 시 우회전 허용 규정은 다른 차마의 교통을 방해하지 않을 안전운전의무를 부과한 것일 뿐 방해 시 신호위반 책임까지 지우려는 것이 아니라며, 신호위반 사고가 아니라고 보아 공소기각한 제1심을 유지한 원심을 지지하여 검사의 상고를 기"
+ },
+ {
+  "id": "2010도3436-1",
+  "case": "2010도3436",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120315, item := some .centerline, injuryOnly := some true, exceptionMet := some false, consent := some true",
+  "old_note": "피고인이 일반도로를 후진하여 역주행한 과실로 횡단하던 피해자에게 상해를 입힌 사안. 구 도로교통법 제62조의 후진 금지는 고속도로·자동차전용도로에 한하므로 일반도로 후진은 단서 제2호 후단에 해당하지 않고, 중앙선 우측 차로 내 후진은 전단의 중앙선 침범에도 해당하지 않으므로 반의사불벌죄인데, 피해자가 공소제기 전 처벌희망 의사를 철회하였다며 공소기각한 원"
+ },
+ {
+  "id": "2011도17117-1",
+  "case": "2011도17117",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110521, item := some .signal, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "택시 운전자인 피고인이 적색 등화임에도 정지선 직전에 정지하지 않고 횡단보도에 진입하였고 녹색으로 바뀌자 그대로 교차로에 진입하여 교차로를 거의 통과한 피해 승용차를 충돌해 상해를 입힌 사안. 원심은 신호위반이 직접 원인이라 단정하기 어렵다며 공소기각한 제1심을 유지하였으나, 대법원은 정지선에서 정지하였다면 사고가 발생하지 않았을 것이 분명하므로 신호위반이"
+ },
+ {
+  "id": "2011도6273-1",
+  "case": "2011도6273",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20121025, injuryOnly := some true, insured := some false",
+  "old_note": "피고인이 자전거를 운전하다 전방주시 태만으로 피해자에게 다발성타박상 등을 입혔고, 별도로 가입한 일상생활 배상책임(한도 1억 원) 종합보험으로 피해액이 배상되자 원심은 보험 가입에 해당한다며 공소기각하였다. 대법원은 보상한도가 1억 원에 불과하여 손해배상금 전액보상을 요건으로 하는 제4조 제1·2항의 보험이 아니라며 원심을 파기환송하였다."
+ },
+ {
+  "id": "2012도568-1",
+  "case": "2012도568",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20130926, injuryOnly := some true, consent := some false",
+  "old_note": "피해자가 의식을 회복하지 못해 처벌희망 여부에 관한 소송능력이 없고, 아버지가 피해자를 대리하여 처벌불원 의사를 표시하는 것은 허용되지 않으며, 성년 피해자의 경우 의사능력이 없다는 것만으로 아버지가 당연히 법정대리인이 되는 것도 아니므로 그 의사표시는 효력이 없다고 본 원심을 지지하였다. 형사소송법 제26조·제225조 유추적용 주장을 배척하고 피고인의 상"
+ },
+ {
+  "id": "2014도3235-1",
+  "case": "2014도3235",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20140828, item := some .centerline, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "도로교통법 제62조의 유턴 금지는 고속도로·자동차전용도로에 한하므로 사고 도로가 고속도로 등이라는 증거가 없는 이상 단서 제2호 후단에 해당하지 않는다고 본 원심 판단은 정당하다고 하였다(이 부분 검사의 상고이유 배척)."
+ },
+ {
+  "id": "2014도3235-2",
+  "case": "2014도3235",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20140828, item := some .signal, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "피고인이 녹색 직진신호에 유턴금지 교차로에서 유턴하려다 같은 방향 후방에서 진입한 피해차량에 충격된 사안. 원심은 신호위반 증명 부족으로 공소기각 사유에 해당한다고 보았으나, 대법원은 이러한 교차로에서 녹색등화에 유턴한 것은 특별한 사정이 없는 한 신호위반이고, 같은 방향 후방 차량의 신뢰도 보호할 필요가 있어 후방차량에 대하여도 신호위반 책임을 진다며 원"
+ },
+ {
+  "id": "83도1052-1",
+  "case": "83도1052",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19830913, injuryOnly := some true, consent := some false",
+  "old_note": "피해자의 오빠가 제1심 법정에서 처벌불원 의사를 표시하였으나 피해자의 대리행위라고 인정할 자료가 없으므로 피해자의 처벌불원 의사표시로 볼 수 없다. 따라서 유죄로 판단한 원심은 제3조 제2항에 위반되지 않는다고 하여 상고를 기각하였다."
+ },
+ {
+  "id": "83도3006-4",
+  "case": "83도3006",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19830105, injuryOnly := some true, consent := some true",
+  "old_note": "사용자인 회사가 피용인인 피고인들을 위하여 피해자들과 합의한 것이므로 합의서에 가해자가 갑 또는 회사로 기재되었더라도 특단의 사정이 없는 한 두 피고인 모두에게 효력이 있다. 원심이 피고인 김성태에 대해 해당 피해자 부분을 공소기각하지 않고 상상적 경합으로 처단한 것은 반의사불벌죄 법리오해라 하여 파기하였다."
+ },
+ {
+  "id": "84도182-1",
+  "case": "84도182",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19840327, item := some .centerline, exceptionMet := some false, insured := some true",
+  "old_note": "사고지점이 중앙선이 그어져 있지 않은 교차로이므로 중앙선 침범 사고라 할 수 없고, 공제조합에 가입된 차량 운전자에 대한 공소는 무효라 하여 공소기각한 제1심을 유지한 원심을 수긍하였다."
+ },
+ {
+  "id": "84도2208-1",
+  "case": "84도2208",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19850312, item := some .signal, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "원심은 706번 정지선 표지는 일시정지를 지시하는 표지가 아니고 자전거 탄 사람은 보행자가 아니라며 공소기각하였다. 대법원은 횡단보도의 일시정지를 표시하는 노면표지는 706번뿐이므로 그 표지만 있는 횡단보도에서 일시정지 없이 운행하면 단서 제1호에 해당한다고 보아 원심을 파기환송하였다."
+ },
+ {
+  "id": "84도2194-1",
+  "case": "84도2194",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19850409",
+  "old_note": "원심은 확정판결상 배상금 전액을 보상하는 보험에 가입되었다고 보고 공소기각하였다. 대법원은 사업용 차량은 지급기준에 따른 금액만 배상하는 약관이고 가입증명서에 '제4조의 규정에 의한 증명이 아니다'라고 기재되어 있어 제4조 제2항의 보험이 아닐 여지가 있으므로 약관 내용을 더 심리해 공소제기 적법 여부를 가려야 한다며 파기환송하였다."
+ },
+ {
+  "id": "85도384-1",
+  "case": "85도384",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19850514, item := some .centerline, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "폭우 중 급브레이크를 밟은 과실로 미끄러져 중앙선을 넘어 언덕 아래로 전복되어 동승자가 다친 사고는 중앙선 침범행위가 직접 원인이 아니므로 단서 제2호를 적용할 수 없다고 본 제1심을 유지하고 검사의 비약적 상고를 기각하였다."
+ },
+ {
+  "id": "84도2923-1",
+  "case": "84도2923",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19831109, item := some .centerline, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "사고장소가 중앙선을 넘어선 지점이기는 하나 자전거가 갑자기 도로 중앙으로 꺾어 들어와 일어난 사고로서 중앙선 침범 운전행위로 인한 것이 아니므로 예외규정에 해당하지 않는다고 본 원심을 유지하였다."
+ },
+ {
+  "id": "85도1407-1",
+  "case": "85도1407",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19850910, item := some .centerline, exceptionMet := some false",
+  "old_note": "전방 횡단자를 뒤늦게 발견하고 피하려 급히 좌회전해 중앙선을 침범하였다가 마주오던 택시와 충돌한 경우 부득이한 사유로 인한 침범이므로 예외규정에 해당하지 않는다고 본 원심을 유지하였다."
+ },
+ {
+  "id": "86도50-1",
+  "case": "86도50",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19860311, item := some .centerline, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "2차선 차량이 갑자기 끼어들자 충돌을 피하려 급정차했으나 빗길에 미끄러져 차체가 돌면서 중앙선을 넘어 승객이 다친 경우 중앙선 침범에 해당하지 않는다고 본 원심을 유지하였다."
+ },
+ {
+  "id": "86도76-1",
+  "case": "86도76",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19860722, item := some .centerline, exceptionMet := some false, insured := some true",
+  "old_note": "보험에 가입된 차량이 얼음이 언 내리막길에서 미끄러지며 중앙선을 넘어 마주오던 버스를 충격한 경우 계속적 침범운행이나 부득이한 사유 없는 침범이 아니므로 예외규정에 해당하지 않는다고 본 원심을 유지하였다."
+ },
+ {
+  "id": "86도1142-1",
+  "case": "86도1142",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19860909, item := some .centerline, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "정차차량을 뒤늦게 발견해 급정차하다 미끄러져 1차 충격 후 당황하여 핸들을 과대조작하는 바람에 중앙분리대를 넘어 반대차선 차량과 2차 충돌한 경우 단서 제2호에 해당하지 않는다고 본 원심을 수긍하였다."
+ },
+ {
+  "id": "84도473-1",
+  "case": "84도473",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19860923, injuryOnly := some true, consent := some false",
+  "old_note": "피해자가 사고 직후 제1회 진술조서에서 처벌을 원치 않는다고 하였으나 이후 보상하지 않으면 처벌을 원한다고 진술한 점, 상해 정도와 사고경위에 비추어 치료비가 해결되면 처벌을 원치 않는다는 취지로 보여 명시한 처벌불원 의사가 있었다고 할 수 없다며 유죄로 본 원심을 유지하였다."
+ },
+ {
+  "id": "87도2173-1",
+  "case": "87도2173",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19871222, item := some .centerline, exceptionMet := some false",
+  "old_note": "피고인에게 앞 택시와의 안전거리를 확보하지 않고 미끄러운 도로를 운행한 과실이 있더라도, 택시와의 충돌을 피하기 위해 부득이 중앙선을 침범할 수밖에 없었던 이상 중앙선 침범 사고에 해당하지 않는다고 본 원심을 유지하였다."
+ },
+ {
+  "id": "87도2171-1",
+  "case": "87도2171",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19880322, item := some .centerline, exceptionMet := some true",
+  "old_note": "원심은 빗물을 피하려다 미끄러져 중앙선을 침범한 것이 부득이하다며 예외규정 해당을 부정하였다. 대법원은 고인 빗물은 장애물이라 할 수 없고, 과속 상태에서 핸들을 급히 꺾지 않는 한 단순 차선변경으로 미끄러질 수 없어 운전자가 지배할 수 없는 외부적 여건에 의한 것이 아니므로 부득이한 사유가 아니라고 보아 원심을 파기환송하였다."
+ },
+ {
+  "id": "88도2010-1",
+  "case": "88도2010",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19890523, item := some .centerline, exceptionMet := some false",
+  "old_note": "앞차가 급정차하자 충돌을 피하려 핸들을 틀며 급제동했으나 미끄러져 중앙선을 넘어 보행자들을 충돌한 경우 중앙선 침범은 부득이한 것이어서 예외규정에 해당하지 않는다고 본 원심을 유지하였다."
+ },
+ {
+  "id": "90도296-1",
+  "case": "90도296",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19880307, item := some .centerline, injuryOnly := some true, exceptionMet := some true, insured := some true",
+  "old_note": "원심은 일시적 중앙선 침범이 사고의 직접 원인이 아니고 보험에 가입되어 있다며 공소기각을 유지하였다. 대법원은 후진으로 중앙선에 걸친 뒤 진행해야 할 차선이 아닌 반대방향 차선을 따라 운행한 것은 중앙선을 침범 통과하여 반대차선에 이른 경우와 같은 범주로서 단서의 중앙선 침범행위에 해당한다며 파기환송하였다."
+ },
+ {
+  "id": "90도761-1",
+  "case": "90도761",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901016, item := some .crosswalk, exceptionMet := some true",
+  "old_note": "원심은 손수레를 끄는 사람은 차의 운전자이므로 보행자가 아니라며 공소기각한 제1심을 유지하였다. 대법원은 손수레는 끌고 가는 것 외에 다른 이동방법이 없으므로 횡단보도를 건널 때는 보행자로 보호받아야 한다고 보아 원심을 파기환송하였다."
+ },
+ {
+  "id": "90도2420-1",
+  "case": "90도2420",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19910212, item := some .centerline, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "화물차 왼쪽 일부가 중앙선을 침범한 상태였으나 자기 진행차선 내에서 차체 오른쪽 부분으로 버스 앞에서 나온 횡단자를 친 것이므로 중앙선 침범행위로 인한 사고가 아니라고 본 원심을 유지하였다."
+ },
+ {
+  "id": "91도2674-1",
+  "case": "91도2674",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19921013, item := some .signal, exceptionMet := some false",
+  "old_note": "피해자가 보행자 신호에 따라 횡단 중 사고를 당했다는 증거를 배척하고 피고인 진입 시 차량신호가 황색이었다는 증거도 없다고 한 원심의 사실인정을 수긍하였다. 황색등에 관한 원심의 설시는 가정적 판단이라 판결에 영향이 없다고 하였다."
+ },
+ {
+  "id": "91도2674-2",
+  "case": "91도2674",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19921013, item := some .crosswalk",
+  "old_note": "공소장에 단서 제1호 위반사실을 들어 공소제기되었음이 명백하므로 현실적 공판심리 범위를 넘어 단서 제6호 위반 여부까지 판단할 수 없다고 한 원심을 정당하다고 보았다."
+ },
+ {
+  "id": "93도1118-1",
+  "case": "93도1118",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930813, item := some .crosswalk, exceptionMet := some false, insured := some true",
+  "old_note": "'보행자가 횡단보도를 통행하고 있는 때'는 도로를 횡단할 의사로 통행하는 경우에 한하므로 횡단보도상에 엎드려 있던 피해자에 대하여는 보행자 보호의무가 없다. 단서에 해당하지 않고 공제조합에 가입되어 있어 제1심 유죄판결을 취소하고 공소기각한 원심을 정당하다고 보았다."
+ },
+ {
+  "id": "95도1928-1",
+  "case": "95도1928",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19951208, item := some .signal, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "원심은 위 신호기가 횡단보도 보행자 보호용일 뿐 교차로 통행 지시 신호기가 아니라며 공소기각한 제1심을 유지하였다. 대법원은 교차로의 성상·규모, 신호기 위치, 교차로 입구 정지선의 존재 등에 비추어 그 신호기는 교차로를 통과하는 모든 차량에 대한 지시를 표시하는 것이므로 정지신호를 무시하고 진행하다 낸 사고는 단서 제1호의 신호위반 사고라며 파기환송하였다"
+ },
+ {
+  "id": "98도832-1",
+  "case": "98도832",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19980728, item := some .centerline, injuryOnly := some true, exceptionMet := some true, insured := some true",
+  "old_note": "피고인이 운전 조작 미숙으로 급차선변경해 1차선 차량을 들이받고 곧바로 중앙선을 침범해 마주오던 차량들을 들이받은 것이므로, 들이받혀 부득이 중앙선을 넘었다는 피고인 주장을 배척한 원심 판단을 정당하다고 보았다."
+ },
+ {
+  "id": "98도832-2",
+  "case": "98도832",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19980728, item := some .centerline, injuryOnly := some true, exceptionMet := some false, insured := some true",
+  "old_note": "이 부분 상해 사고는 피고인 차량에 들이받힌 공소외 1 차량이 밀려 중앙선을 넘어 발생한 것으로 피고인의 중앙선 침범행위가 직접 원인이 아니므로 중앙선침범사고가 아니고, 종합보험에 가입되어 있으므로 공소기각하였어야 한다. 이를 유죄로 인정해 나머지와 하나의 형을 선고한 원심을 직권으로 전부 파기환송하였다(같은 충돌로 공소외 3은 사망)."
+ },
+ {
+  "id": "2012도11431-1",
+  "case": "2012도11431",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20150514, item := some .signal, injuryOnly := some true, exceptionMet := some false, insured := some true",
+  "old_note": "신호위반 과실로 2주 상해를 입혔다는 공소사실에 대해 신호위반 증명이 부족하고 피고인 차량이 공제조합에 가입되어 제4조 제1항 본문 사유가 있다. 원칙적으로 공소기각 사유이나, 실체심리가 완료되어 단서 사유가 없고 달리 제3조 제1항의 죄도 인정되지 않으면 피고인 이익을 위해 무죄를 선고할 수 있다며 무죄 유지 원심을 지지, 검사 상고 기각."
+ },
+ {
+  "id": "2013도10958-1",
+  "case": "2013도10958",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20150528, item := some .signal, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "신호위반으로 2주 상해와 수리비 약 6,109만 원(대물한도 5천만 원 초과)의 재물손괴를 야기했다는 공소사실에 대해, 신호위반 증거는 증거능력이 없거나 믿기 어려워 신호위반이 인정되지 않는다. 신호위반 외 다른 업무상 과실도 인정할 증거가 없어 피고인 이익을 위한 무죄 유지가 정당하다며 검사 상고 기각."
+ },
+ {
+  "id": "2015도3107-1",
+  "case": "2015도3107",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20151112, item := some .signal, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "원심은 교차로 직전 백색실선·직진표지가 교차로 내 진로변경도 금지한다며 단서 제1호 해당으로 유죄 인정. 대법원은 교차로 진입 직전 백색실선을 교차로 내 진로변경 금지 안전표지와 동일시할 수 없어 단서 제1호 지시위반 사고가 아니라며 원심 파기환송(연쇄충돌로 보도의 피해자 상해)."
+ },
+ {
+  "id": "2016도18941-1",
+  "case": "2016도18941",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20150615, item := some .centerline, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "피고인은 적색신호에 유턴허용구역의 흰색 점선을 넘어 유턴하다 직진 오토바이와 충돌하여 2주 상해를 입혔다. 원심은 흰색 점선에 중앙선 의미가 있다고 전제하되 중앙선 침범이 직접 원인이 아니라며 공소기각 1심을 유지. 대법원은 유턴허용구역의 흰색 점선을 넘은 것은 애초에 중앙선 침범이 아니라며 이유 설시는 부적절하나 결론은 정당하다고 상고 기각."
+ },
+ {
+  "id": "2016도17442-1",
+  "case": "2016도17442",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20170315, item := some .crosswalk, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "원심은 보행자 신호가 녹색으로 바뀌었는데도 일시정지하지 않은 과실로 피해자에게 상해를 입혔고 인과관계도 있다며, 보행자 보호의무 위반이 아니라고 보아 공소기각한 1심을 파기환송하였다. 대법원은 횡단보도 진입 선후를 불문하고 일시정지 등으로 보행자 통행을 방해하지 않아야 한다는 법리에 따라 원심을 지지, 피고인 상고 기각."
+ },
+ {
+  "id": "2016도21034-1",
+  "case": "2016도21034",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170531, insured := some true, injuryOnly := some true",
+  "old_note": "트럭이 완전히 정차되어 있었더라도 사고가 트럭의 이동·정차 과정에서 발생하여 특례법상 교통사고에 해당하고, 트럭이 제4조 제1항의 보험에 가입되어 있으므로 운전자인 피고인 2에 대한 공소기각은 정당하다며 이 부분 검사 상고 기각."
+ },
+ {
+  "id": "2016도21034-2",
+  "case": "2016도21034",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20170531, insured := some true, injuryOnly := some true",
+  "old_note": "피고인 1은 트럭을 운전하지 않았고 다른 회사의 작업팀장으로서 상하차 작업상 안전조치를 하지 않은 업무상 과실로 기소되었으므로, 공소사실이 인정되면 특례법이 적용되는 운전자가 아니라 형법 제268조의 죄책을 진다. 피고인 2와 같이 특례법을 적용해 공소기각한 1심·원심을 파기하고 1심법원에 환송."
+ },
+ {
+  "id": "2017도9392-1",
+  "case": "2017도9392",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20160514, item := some .signal, injuryOnly := some true, exceptionMet := some true, insured := some true",
+  "old_note": "원심은 회전교차로 표지와 유도표시가 회전방향 지시일 뿐 통행금지 안전표지가 아니라며 종합보험 가입을 이유로 공소기각. 대법원은 이들 표지가 화살표 반대방향 진행을 금지하는 안전표지이므로 역주행은 단서 제1호 해당이라며 원심 파기환송."
+ },
+ {
+  "id": "2017도12194-1",
+  "case": "2017도12194",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20150615, item := some .signal, injuryOnly := some true, insured := some true, consent := some true",
+  "old_note": "원심은 긴급자동차로서 긴급하고 부득이한 경우였으므로 신호위반이 아니라며 종합보험 가입 및 피해자들의 처벌불원을 이유로 공소기각 1심을 유지. 대법원은 도로교통법 제29조 제2항이 의무 전부를 면제하지 않으므로 교통안전에 특히 주의하여 통행하였는지 심리한 뒤 신호위반 여부를 판단해야 한다며 심리미진으로 파기환송(신호위반 인정 방향)."
+ },
+ {
+  "id": "2018도14262-1",
+  "case": "2018도14262",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20161211, item := some .signal, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "원심은 정지선이나 횡단보도가 없으면 황색등화에 교차로 직전 정지의무가 없다며 교특법위반(치상) 및 도로교통법위반(재물손괴)을 모두 무죄로 본 1심을 유지. 대법원은 황색등화 시 교차로 직전에 정지해야 하고 진행 여부를 선택할 수 없으므로 신호위반이라며 원심 파기환송."
+ },
+ {
+  "id": "2020도8675-1",
+  "case": "2020도8675",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20201224, item := some .crosswalk, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "피고인 차량이 신호기 없는 횡단보도에 진입한 순간 주차차량 뒤에서 피해자가 뛰어 건너기 시작해 충돌하였다. 원심은 일시정지 또는 감속 의무를 게을리한 것이 보행자 보호의무 위반이라며 공소기각 1심을 파기환송하였고, 대법원은 이를 정당하다고 보아 피고인 상고 기각."
+ },
+ {
+  "id": "2020도17724-1",
+  "case": "2020도17724",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20200204, item := some .crosswalk, injuryOnly := some true, exceptionMet := some true",
+  "old_note": "피고인 화물차가 피해자(14세)보다 먼저 신호기 없는 횡단보도에 진입하였더라도 일시정지 등 보행자 보호의무가 있고, 이를 위반하여 통과한 것은 단서 제6호에 해당하며 그 위반이 사고의 원인이 되었다고 본 원심을 지지, 피고인 상고 기각."
+ },
+ {
+  "id": "2021도17733-1",
+  "case": "2021도17733",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20230629, item := some .unlicensed, injuryOnly := some true, exceptionMet := some false",
+  "old_note": "원심은 무면허운전 고의가 증명되지 않았다며 도로교통법위반(무면허운전) 무죄, 교특법위반(치상) 공소기각의 1심을 유지. 대법원은 단서 제7호의 '도로교통법 제43조 위반'도 무면허운전죄와 같이 유효한 면허 없음을 알면서 운전한 경우만 의미한다며 검사 상고 기각."
+ },
+ {
+  "id": "2021도11126-1",
+  "case": "2021도11126",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20181119, injuryOnly := some true, seriousInjury := some true, consent := some false",
+  "old_note": "피고인은 자전거 운행 중 전방주시 태만으로 보행자를 들이받아 식물인간 상태의 중상해를 입혔고, 성년후견인(배우자)이 가정법원 허가 범위 내에서 합의금 4,000만 원을 받고 1심 판결선고 전 처벌불원서를 제출하였다. 전원합의체 다수의견은 반의사불벌죄에서 성년후견인은 명문 규정 없이 처벌불원의사를 대리할 수 없다며 유죄를 유지한 원심을 지지, 상고 기각(5인"
+ },
+ {
+  "id": "2022도12175-1",
+  "case": "2022도12175",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20210709, item := some .signal, injuryOnly := some true, exceptionMet := some false, insured := some true",
+  "old_note": "피고인이 백색실선을 넘어 진로변경하자 2차로 택시가 급정지하여 승객이 2주 상해를 입었다. 원심은 백색실선이 통행금지 안전표지가 아니고 종합보험에 가입되어 있다며 공소기각 1심을 유지. 전원합의체는 백색실선 진로변경제한선은 단서 제1호의 통행금지 안전표지가 아니어서 처벌특례가 적용된다며 검사 상고 기각하고 2004도1196 등 종전 판례를 변경."
+ },
+ {
+  "id": "2024도15542-1",
+  "case": "2024도15542",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20250313, injuryOnly := some true, insured := some true",
+  "old_note": "피고인이 저수지 준설 공사현장에서 굴착기 작업 중 후방주시 없이 후진하여 근로자에게 상해를 입혔다. 원심은 '차'인 굴착기를 운전하여 후진한 이상 작업수행 중이라도 제4조 제1항 본문 특례가 적용된다며 공소기각하였고, 대법원은 이를 정당하다고 보아 검사 상고 기각."
+ },
+ {
+  "id": "2025도1049-2",
+  "case": "2025도1049",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20220722, item := some .speeding, injuryOnly := some true, exceptionMet := some false, insured := some true",
+  "old_note": "직권판단으로, 제한속도 초과가 사고의 직접 원인이라 단정할 수 없고 택시가 공제에 가입되어 있어 제4조 제1항 본문에 반한 공소제기로 무효이다. 유죄 원심과 무죄 1심(공소기각했어야 함)을 모두 파기하고 형사소송법 제327조 제2호로 공소기각 자판."
+ },
+ {
+  "id": "2024도16742-1",
+  "case": "2024도16742",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20250716, item := some .signal, injuryOnly := some true, exceptionMet := some true, insured := some true",
+  "old_note": "원심은 적색등화 우회전에 신호위반 책임이 없고 사고 장소가 횡단보도 밖이라 인과관계도 없다며 종합보험 가입을 이유로 공소기각. 대법원은 교차로 차량신호기가 연접 횡단보도 통행까지 지시하므로 보행등 녹색 시 정지·우회전 금지이고, 신호위반이 사고의 직접 원인이면 장소가 횡단보도 밖이라도 신호위반 업무상과실치상이 성립한다며 원심 파기환송."
+ },
+ {
+  "id": "2025도14445-1",
+  "case": "2025도14445",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20230627, item := some .centerline, injuryOnly := some true, exceptionMet := some true, insured := some true",
+  "old_note": "원심은 중앙선 침범 및 보행자 보호의무 위반(제6호) 증명이 부족하다며 유죄 1심을 파기하고 종합보험 가입을 이유로 공소기각. 대법원은 단일한 중앙선 침범 좌회전 중 사고로 위험이 일단락되지 않았고 피해자 통행방법도 비정상적이지 않으며 부득이한 사유도 없어 중앙선 침범이 직접 원인이라며 원심 파기환송(제6호 상고이유는 판단 생략)."
+ }
+]

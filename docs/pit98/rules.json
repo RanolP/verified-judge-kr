@@ -1,0 +1,438 @@
+{
+ "area": "pit98",
+ "title": "양도·취득의 시기 (소득세법 제98조, 시행령 제162조, 시행규칙 제78조 제3항 / 구 소득세법 제27조, 구 시행령 제53조)",
+ "lean_ns": "VJK.PIT.TransferDate",
+ "lean_dir": "VerifiedJudgeKr/PIT/TransferDate",
+ "rules_module": "VerifiedJudgeKr.PIT.TransferDate.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Lawful w",
+   "At w .payment",
+   "At w .registration",
+   "At w .regCause",
+   "At w .balanceDue",
+   "At w .firstPart",
+   "At w .firstPartDue",
+   "At w .contract",
+   "At w .handover",
+   "At w .approval",
+   "At w .use",
+   "At w .succession",
+   "At w .possession",
+   "At w .prescription",
+   "At w .expropriation",
+   "At w .suitFinal",
+   "At w .completion",
+   "At w .priorAcq",
+   "At w .incorporation",
+   "At w .contribution",
+   "At w .disposalPower"
+  ],
+  "unlawful": [
+   "Unlawful w",
+   "At w .payment",
+   "At w .registration",
+   "At w .regCause",
+   "At w .balanceDue",
+   "At w .firstPart",
+   "At w .firstPartDue",
+   "At w .contract",
+   "At w .handover",
+   "At w .approval",
+   "At w .use",
+   "At w .succession",
+   "At w .possession",
+   "At w .prescription",
+   "At w .expropriation",
+   "At w .suitFinal",
+   "At w .completion",
+   "At w .priorAcq",
+   "At w .incorporation",
+   "At w .contribution",
+   "At w .disposalPower"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "At w .payment",
+  "At w .registration",
+  "At w .regCause",
+  "At w .balanceDue",
+  "At w .firstPart",
+  "At w .firstPartDue",
+  "At w .contract",
+  "At w .handover",
+  "At w .approval",
+  "At w .use",
+  "At w .succession",
+  "At w .possession",
+  "At w .prescription",
+  "At w .expropriation",
+  "At w .suitFinal",
+  "At w .completion",
+  "At w .priorAcq",
+  "At w .incorporation",
+  "At w .contribution",
+  "At w .disposalPower"
+ ],
+ "conclusion_ko": {
+  "lawful": "처분이 전제한 양도·취득시기가 법령상 시기와 맞다(시기 판단에서 처분이 적법하다)",
+  "unlawful": "처분이 전제한 양도·취득시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore",
+  "decreeBefore"
+ ],
+ "evaluative": [
+  "payUnclear",
+  "regBeforePay",
+  "unfinished",
+  "nearlyPaid",
+  "disposalPower",
+  "matured"
+ ],
+ "rule_predicates": [
+  "Fits",
+  "keyOnOrAfter",
+  "keyBefore",
+  "decreeAllows",
+  "decreeLacks",
+  "Has",
+  "Lacks",
+  "NewAct",
+  "OldAct",
+  "Has1989",
+  "Lacks1989",
+  "Has2002",
+  "Lacks2002",
+  "Has2000",
+  "Lacks2000",
+  "RuleHas",
+  "RuleLacks",
+  "monthAfter",
+  "Earliest",
+  "RegBeforePay",
+  "InstCount",
+  "InstSpan",
+  "Installment",
+  "BuiltLike",
+  "Timing",
+  "At",
+  "Lawful",
+  "Unlawful"
+ ],
+ "doctrines": {
+  "by_law_transfer": {
+   "text": "수용·경매 등 법률의 규정에 의한 소유권이전에도 양도·취득시기 규정을 적용한다(경매는 경락대금 완납일, 수용은 수용재결에서 정한 손실보상금의 공탁일이 대금청산일)",
+   "sources": [
+    "2000두6282",
+    "2009두2733",
+    "2004두6914"
+   ]
+  },
+  "uniform_date": {
+   "text": "1세대 1주택 등 다른 요건의 기준이 되는 양도일에도 특별한 규정이 없으면 법 제98조·영 제162조를 그대로 적용한다",
+   "sources": [
+    "2000두1263"
+   ]
+  },
+  "acq_version": {
+   "text": "개정령 부칙이 \"시행 후 최초로 양도하는 분부터\"라고 하면, 양도시기가 그 뒤일 때 취득시기도 개정령으로 정한다(영 제14083호 부칙 제3조에 관한 판시. 같은 문언의 다른 부칙에도 썼다)",
+   "sources": [
+    "2001두11144"
+   ]
+  },
+  "buyer_borne_tax": {
+   "text": "양수인이 부담하기로 한 양도소득세액은 대금청산일의 대금이 아니다",
+   "sources": [
+    "99두165"
+   ]
+  },
+  "nominee_reg": {
+   "text": "3자간 등기명의신탁의 명의수탁자 앞 등기는 제2호의 소유권이전등기가 아니다",
+   "sources": [
+    "2015두41630"
+   ]
+  },
+  "due_fixed": {
+   "text": "장기할부(연불)조건의 최종 지급기일은 계약에서 정한 기일이고, 실제 지급이 늦어지거나 앞당겨져도 달라지지 않는다",
+   "sources": [
+    "2013두2037",
+    "98두9639",
+    "2005두13148"
+   ]
+  },
+  "delivery_possible": {
+   "text": "연불조건의 기산점인 인도시기는 특약으로 정한 인도가 가능한 날을 포함한다",
+   "sources": [
+    "98두9639"
+   ]
+  },
+  "nearly_paid": {
+   "text": "대가적 급부가 사회통념상 거의 전부 이행된 때에도 양도·취득이 있다",
+   "sources": [
+    "2013두2037",
+    "2009두6537"
+   ]
+  },
+  "member_housing": {
+   "text": "조합원공급분 주택은 자기가 건설하는 건축물과 실질적으로 같아 사용승인 등을 받은 날이 취득일이다",
+   "sources": [
+    "2007두146"
+   ]
+  },
+  "prescription": {
+   "text": "(제6호 신설 전) 점유취득시효로 취득한 부동산의 취득시기는 취득시효 완성시다",
+   "sources": [
+    "96누525"
+   ]
+  },
+  "incorporation": {
+   "text": "주식회사 발기설립 때 현물출자의 양도시기는 대금청산일에 상응하는 설립등기일이다",
+   "sources": [
+    "98두7558"
+   ]
+  },
+  "partnership": {
+   "text": "조합에 대한 현물출자의 양도시기는 현물출자를 이행한 때다",
+   "sources": [
+    "2000두5852"
+   ]
+  },
+  "exchange": {
+   "text": "교환으로 인한 양도·취득시기는 교환으로 취득하는 자산의 실질적인 처분권을 취득한 때다",
+   "sources": [
+    "95누7475",
+    "2008두5650"
+   ]
+  },
+  "division": {
+   "text": "재산분할로 이전받은 부동산의 취득가액은 최초의 취득시를 기준으로 정한다",
+   "sources": [
+    "2002두6422"
+   ]
+  },
+  "matured": {
+   "text": "양도시기 규정은 예외 없는 일반원칙이 아니고 소득이 성숙·확정된 때를 귀속시기로 본다",
+   "sources": [
+    "2010두22597"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/소득세법/법률/제98조/index.tsv",
+   "source": "kr/소득세법/법률.md",
+   "article": "제98조",
+   "note": "1996. 1. 1.~ 근거 조문. 10408(2011. 1. 1.)부터 대금청산일 원칙을 법률에 둔다. 02705·04520 판은 다른 조문이라 쓰지 않는다",
+   "versions": [
+    {
+     "공포일자": "1994-12-22",
+     "공포번호": "04803",
+     "시행일자": "1996-01-01",
+     "sha256": "29df5cc44d5e2c17e2035be7bc9c43b2783b587b03752e76536c4351c4982823"
+    },
+    {
+     "공포일자": "2010-12-27",
+     "공포번호": "10408",
+     "시행일자": "2011-01-01",
+     "sha256": "e1f632d7300f06334a282360577fdd25cc1ecf7e598aa1e3f1c3e55e3cb1e578"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제27조/index.tsv",
+   "source": "kr/소득세법/법률.md",
+   "article": "구 제27조",
+   "note": "1975. 1. 1.~1995. 12. 31. 근거 조문. 이 세 판만 양도·취득의 시기 조문이다",
+   "versions": [
+    {
+     "공포일자": "1974-12-24",
+     "공포번호": "02705",
+     "시행일자": "1975-01-01",
+     "sha256": "a57377137fb065af6572ea7b71c94d0f0bc2f21b53d7acd6594bdfc6aaca87a3"
+    },
+    {
+     "공포일자": "1978-12-05",
+     "공포번호": "03098",
+     "시행일자": "1978-12-05",
+     "sha256": "b73ca111d9575a3b8df07877254e7d82f107a425fe3864d6e0a91e8dede7cc30"
+    },
+    {
+     "공포일자": "1982-12-21",
+     "공포번호": "03576",
+     "시행일자": "1983-01-01",
+     "sha256": "f370063d5354c783a714ed945ef4850793902c86eae9d3be4abbe23dce51f81a"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/소득세법/시행령/제162조/index.tsv",
+   "source": "kr/소득세법/시행령.md",
+   "article": "제162조",
+   "note": "1996. 1. 1.~. 14467 전의 판은 다른 조문이다",
+   "versions": [
+    {
+     "공포일자": "1994-12-31",
+     "공포번호": "14467",
+     "시행일자": "1996-01-01",
+     "sha256": "c966780079791d12dbcd8df6b752469197ac61e544192017dbba90bf6d05b8a1"
+    },
+    {
+     "공포일자": "1998-12-31",
+     "공포번호": "15969",
+     "시행일자": "1999-01-01",
+     "sha256": "e014b756a051b1de62db20ab659a7da23d7df26bb22a7d9612a1d808616bab44"
+    },
+    {
+     "공포일자": "1999-12-31",
+     "공포번호": "16664",
+     "시행일자": "2000-01-01",
+     "sha256": "81fd624f23a2f5c3bf2a33566cfa3a13299d9070b5f0ba728f98377a7724deb5"
+    },
+    {
+     "공포일자": "2001-12-31",
+     "공포번호": "17456",
+     "시행일자": "2002-01-01",
+     "sha256": "1658d25b836e64ef98ded4cc522a7090d9727a4adad1e6744e4dc6ea5e4dafb6"
+    },
+    {
+     "공포일자": "2010-02-18",
+     "공포번호": "22034",
+     "시행일자": "2010-02-18",
+     "sha256": "c5a5e9a86f32d5bdf2d5ef44913ea740974a3d4c6ce5d02ab52ad63f26ff3999"
+    },
+    {
+     "공포일자": "2010-12-30",
+     "공포번호": "22580",
+     "시행일자": "2011-01-01",
+     "sha256": "ef80ff46439bf08942ef52505386109521a4924964e8167c3478c91a40532129"
+    },
+    {
+     "공포일자": "2014-02-21",
+     "공포번호": "25193",
+     "시행일자": "2014-02-21",
+     "sha256": "031b2f8bcb73d322d32e7c0db76abfc08bd7c4369c05856d84f9cb0fac01add5"
+    },
+    {
+     "공포일자": "2015-02-03",
+     "공포번호": "26067",
+     "시행일자": "2015-02-03",
+     "sha256": "cf965f6455b3db1812e72d3f669ce0abcc099fecc53407deb8a3f5c806632545"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/소득세법/시행령/제53조/index.tsv",
+   "source": "kr/소득세법/시행령.md",
+   "article": "구 제53조",
+   "note": "1975. 1. 1.~1995. 12. 31. 07458~14083 판만 양도·취득의 시기 조문이다",
+   "versions": [
+    {
+     "공포일자": "1974-12-31",
+     "공포번호": "07458",
+     "시행일자": "1975-01-01",
+     "sha256": "a51428ca5b414dc8b86baf47a5d1340bb9d8e75f4660fc9485f6080bcf59d456"
+    },
+    {
+     "공포일자": "1978-12-30",
+     "공포번호": "09229",
+     "시행일자": "1978-12-05",
+     "sha256": "61d0fc57f052be312eb3add5d3e63e572e3e7413951ec2c20a5ecff6fc64b707"
+    },
+    {
+     "공포일자": "1982-12-31",
+     "공포번호": "10977",
+     "시행일자": "1983-01-01",
+     "sha256": "2446c7895517267d4e2169ede5d426d0c712e6a1227c54fc6e269bb514c696cf"
+    },
+    {
+     "공포일자": "1983-07-01",
+     "공포번호": "11156",
+     "시행일자": "1983-07-01",
+     "sha256": "dda1f9ca5682aaa7360c831d6e71435b6c85f5d07f837b2a3df2606a392a1b3a"
+    },
+    {
+     "공포일자": "1988-12-31",
+     "공포번호": "12564",
+     "시행일자": "1989-01-01",
+     "sha256": "a68522cb2b17898ac8f20c89a9ba6211e3b78699e48935266edd087b1fc5ba4b"
+    },
+    {
+     "공포일자": "1989-08-01",
+     "공포번호": "12767",
+     "시행일자": "1989-08-01",
+     "sha256": "35dc4351793be0e4ffdc5796080e92f94a306a4fd5bd50bdc60ba0043c9769b4"
+    },
+    {
+     "공포일자": "1993-12-31",
+     "공포번호": "14083",
+     "시행일자": "1994-01-01",
+     "sha256": "5a00797aca2a27530695d6b22738305db83b2f02094538613fe20f832db7d1bd"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/소득세법/시행령/제108조/index.tsv",
+   "source": "kr/소득세법/시행령.md",
+   "article": "구 제108조",
+   "note": "연불·장기할부조건의 범위(~1995. 12. 31.)",
+   "versions": [
+    {
+     "공포일자": "1978-12-30",
+     "공포번호": "09229",
+     "시행일자": "1978-12-05",
+     "sha256": "c69d00c4c7fd1eb3ce351c9af6ad850d12754e66e41743e6f07026357b7b83c5"
+    },
+    {
+     "공포일자": "1992-12-31",
+     "공포번호": "13802",
+     "시행일자": "1993-01-01",
+     "sha256": "d7a2fc565c82f30bc33afb04960a3b1ff0680633208cc4bbaa61eab18d84ec8b"
+    },
+    {
+     "공포일자": "1993-12-31",
+     "공포번호": "14083",
+     "시행일자": "1994-01-01",
+     "sha256": "fbfa10f2d29572ee220497f3da3b957e602cd20b75b43e7674b64a04a67f93a3"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/소득세법/시행규칙/제78조/index.tsv",
+   "source": "kr/소득세법/시행규칙.md",
+   "article": "제78조 제3항",
+   "note": "장기할부조건의 범위(1996. 1. 1.~)",
+   "versions": [
+    {
+     "공포일자": "1995-05-03",
+     "공포번호": "00505",
+     "시행일자": "1996-01-01",
+     "sha256": "720dda053a8b562f0773ae410f658ea5d9e7359f35a9d63a32f07e0ae76c335c"
+    },
+    {
+     "공포일자": "1999-05-07",
+     "공포번호": "00078",
+     "시행일자": "1999-05-07",
+     "sha256": "5bbe9177c392969f52cce36ccc28aa443d01332d9e63075caeecbd989173fc4d"
+    },
+    {
+     "공포일자": "2000-04-03",
+     "공포번호": "00138",
+     "시행일자": "2000-04-03",
+     "sha256": "cae4746605ba435039f2688860acebbfbf3100dacd436f69b6682c1ceb67fa9c"
+    },
+    {
+     "공포일자": "2011-03-28",
+     "공포번호": "00195",
+     "시행일자": "2011-03-28",
+     "sha256": "e7fd0501885dc95b8ce9b3f7a59b3c0005eff83985ca1cff88f0b0460304cb98"
+    }
+   ]
+  }
+ ],
+ "statute_notes": "부칙 적용례와 버전표는 docs/pit98/versions.md. data/statutes에는 index.tsv(공포번호·시행일·sha256)만 있고 옛 판의 원문은 legalize-kr git 이력에 있다."
+}

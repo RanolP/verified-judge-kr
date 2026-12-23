@@ -1,0 +1,56 @@
+{
+ "area": "tort766",
+ "pending_cases": [],
+ "sets": {
+  "calibration": {
+   "issues": 96,
+   "sentences_used": 258,
+   "lower_court_premises": 0,
+   "unproved": 48,
+   "unproved:no_facts": 22,
+   "partial": 19,
+   "proved": 48,
+   "assessments": 50,
+   "with_assess": 42,
+   "proved_weak": 19,
+   "same_case": 9,
+   "unproved:court_undetermined": 19,
+   "proved_pure": 6,
+   "unproved:vocab_gap": 4,
+   "unproved:rule_gap": 3
+  },
+  "validation": {
+   "issues": 65,
+   "sentences_used": 191,
+   "lower_court_premises": 0,
+   "unproved": 34,
+   "unproved:no_facts": 18,
+   "proved": 31,
+   "assessments": 40,
+   "with_assess": 28,
+   "unproved:court_undetermined": 7,
+   "proved_weak": 18,
+   "partial": 8,
+   "same_case": 2,
+   "unproved:rule_gap": 8,
+   "proved_pure": 3,
+   "unproved:vocab_gap": 1
+  },
+  "holdout": {
+   "issues": 76,
+   "sentences_used": 174,
+   "lower_court_premises": 0,
+   "proved": 25,
+   "assessments": 31,
+   "with_assess": 25,
+   "proved_weak": 14,
+   "unproved": 51,
+   "unproved:court_undetermined": 11,
+   "unproved:no_facts": 33,
+   "partial": 20,
+   "unproved:rule_gap": 6,
+   "same_case": 2,
+   "unproved:vocab_gap": 1
+  }
+ }
+}

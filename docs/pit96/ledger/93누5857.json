@@ -1,0 +1,173 @@
+{
+ "case": "93누5857",
+ "area": "pit96",
+ "module": "C93Nu5857",
+ "source": "세무/대법원/대법원_1993-06-25_93누5857.md",
+ "source_sha256": "160080485addfe78393f079135ab06611a8055b6e4a3b319fe71beac038568c4",
+ "court": "대법원",
+ "date": "1993-06-25",
+ "title": "양도소득세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 소득세법시행령 (1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 전주세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 광주고등법원 1993.2.4. 선고 91구1911 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고들의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  원고들의 상고이유에 대하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심은 다툼 없는 사실과 그 채택증거에 의하여, 원고들이 1989.5.17. 소외 1과 공동으로 이 사건 임야를 금 6,978,000원에 취득하였다가 1990.6.9.경 소외 2 외 4인에게 금 250,000,000원에 매도하였는데, 원고들은 국토이용관리법 제21조의7의 규정에 따라 이 사건 임야의 거래계약신고를 함에 있어 실지거래가액보다 적은 금 41,863,920원으로 신고한 사실, 피고가 원고들의 이 사건 임야의 양도가 구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것) 제23조 제4항 제1호 단서, 구 소득세법시행령(1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제2호 (마)목 소정의 “허위계약서의 작성 및 관계법령에 위반한 경우”에 해당된다고 보고 실지거래가액에 의하여 이 사건 부과처분을 한 사실을 인정하고 있는 바, 원심의 사실인정은 정당하고 그 양도가액의 인정에 채증법칙위반의 잘못이 있다고 할 수 없다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "이와 같이 국토이용관리법 소정의 거래신고구역안의 토지를 양도하기 위하여 토지 등의 거래계약의 예정신고를 함에 있어 양도예정금액을 실지거래가액보다 낮게 허위신고하는 것은 같은 법 제21조의7 제1항 및 제33조 제4호 등 법령을 위반한 행위이고, 이는 실지거래가액에 의하여 과세할 수 있는 경우를 규정하고 있는 위 소득세법시행령 제170조 제4항 제2호 (마)목 소정의 “부동산을 양도함에 있어서 관계법령에 위반한 경우”에 해당한다 할 것이며(당원 1992.7.10.선고 92누5836 판결 참조), 위 소득세법시행령의 규정은 위 소득세법 제23조 제4항 제1호 단서, 제45조 제1항 제1호 (가)목 단서 규정의 위임에 따른 것으로 모법에 근거가 없다거나 조세법률주의에 위배되어 무효라고는 인정되지 아니한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "또한 기록에 의하여도 이 사건 임야의 거래가 투기성이 없는 것이라고 인정할 만한 자료가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "따라서 같은 취지에서 이 사건 임야의 거래에 대하여 실지거래가액에 의하여 세액을 산정하여 한 이 사건 부과처분을 지지한 원심판결은 정당하고 상고논지가 지적하는 바와 같은 잘못이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "이상의 이유로 상고를 모두 기각하고 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 윤영철(재판장) 박우동(주심) 김상원 박만호",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "93누5857-1",
+   "set": "holdout",
+   "old_expect": "lawful",
+   "old_note": "원고들이 6,978,000원에 취득한 임야를 2억5천만원에 양도하면서 거래계약신고를 41,863,920원으로 함. 피고가 실지거래가액으로 과세한 처분을 지지한 원심을 정당하다고 봄. 위 시행령 규정은 법 제23조 제4항 제1호 단서 등의 위임에 따른 것으로 무효가 아니며, 투기성이 없다고 인정할 자료도 없다고 함.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s11",
+    "quote": "이 사건 임야의 거래에 대하여 실지거래가액에 의하여 세액을 산정하여 한 이 사건 부과처분을 지지한 원심판결은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "1990.6.9.경 소외 2 외 4인에게 금 250,000,000원에 매도하였는데",
+     "prop": "∃ d, w.transferDate = some d ∧ 19900101 ≤ d ∧ d ≤ 19901231",
+     "note": "'1990.6.9.경 매도'를 1990년 중의 양도로 옮겼다('경'이라는 표현, 매도일과 양도시기의 차이)."
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "이 사건 임야",
+     "prop": "w.asset = .realty"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "1990.6.9.경 소외 2 외 4인에게 금 250,000,000원에 매도하였는데",
+     "prop": "w.transferPrice = some 250000000"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "소외 1과 공동으로 이 사건 임야를 금 6,978,000원에 취득하였다가",
+     "prop": "w.acqPrice = some 6978000"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "실지거래가액에 의하여 이 사건 부과처분을 한 사실",
+     "prop": "w.assessed = .actual"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "구 소득세법시행령(1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제2호 (마)목",
+     "prop": "w.decreeBefore = some 13194"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.assessDate = none"
+    },
+    {
+     "name": "f8",
+     "src": "s8",
+     "quote": "원고들이 1989.5.17. 소외 1과 공동으로 이 사건 임야를 금 6,978,000원에 취득하였다가",
+     "prop": "w.acqDate = some 19890517"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "“부동산을 양도함에 있어서 관계법령에 위반한 경우”에 해당한다 할 것이며",
+     "prop": "w.unfairMeans"
+    },
+    {
+     "name": "a2",
+     "src": "s10",
+     "quote": "이 사건 임야의 거래가 투기성이 없는 것이라고 인정할 만한 자료가 없다",
+     "prop": "¬ w.nonSpeculative"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "Lawful w(실지거래가액 과세)에는 DealKind.specUnfair가 필요하고, 구 시행령 제170조 제4항 제2호 (마)목은 '국세청장이 정한 일정규모 이상의 부동산'(w.largeScale)을 요건으로 한다. 판결문은 관계법령 위반에 해당한다고만 판단했고 이 사건 임야가 그 규모 기준 이상이라는 구절이 없다. 시기, 양쪽 실지거래가액의 확인, 관계법령 위반, 투기성 없는 거래로 제외되지 않는다는 점은 전제에 있어, 규모 요건만 있으면 Lawful w가 나온다는 것을 부분 증명했다.",
+   "partial": {
+    "goal": "w.largeScale → Lawful w",
+    "proof": "intro hL\nobtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f6]⟩\nhave hH : DecHas w 12767 19890801 := by simp only [DecHas, Has, hd]; omega\nsimp only [Lawful, hf.f5]\nhave hF : Found w := ⟨⟨250000000, hf.f3⟩, ⟨6978000, hf.f4⟩⟩\nhave hG : DealGround w := ⟨.specUnfair hB hH hL ha.a1, fun _ => hF⟩\nhave hE : ¬ DealExcluded w := fun h => ha.a2 h.2.2\nexact Or.inr (Or.inr ⟨hS, Or.inr ⟨hG, hE⟩⟩)"
+   },
+   "model": "transferDate := some 19900609\nacqDate := some 19890517\ntransferPrice := some 250000000\nacqPrice := some 6978000\nassessed := .actual\ndecreeBefore := some 13194\nunfairMeans := True",
+   "consistent_proof": "exact ⟨⟨⟨19900609, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, fun h => h⟩⟩",
+   "same_case_doctrine": []
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "case": "2003두5235",
+ "area": "cit52",
+ "module": "C2003Du5235",
+ "source": "세무/대법원/대법원_2004-10-15_2003두5235.md",
+ "source_sha256": "188ec3c90236310ab3821d715fe56a0041923dcdb031593c52ea6a7f75bf583e",
+ "court": "대법원",
+ "date": "2004-10-15",
+ "title": "갑종근로소득세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1]",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제20조",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "(",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "현행 제52조 참조)",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제46조 제2항 제7호",
+   "class": "meta"
+  },
+  {
+   "id": "m6",
+   "text": "(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m7",
+   "text": "제88조 제1항 제6호 참조)",
+   "class": "meta"
+  },
+  {
+   "id": "m8",
+   "text": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제20조",
+   "class": "meta"
+  },
+  {
+   "id": "m9",
+   "text": "(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m10",
+   "text": "제52조 참조)",
+   "class": "meta"
+  },
+  {
+   "id": "m11",
+   "text": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제46조 제2항 제7호",
+   "class": "meta"
+  },
+  {
+   "id": "m12",
+   "text": "(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m13",
+   "text": "제88조 제1항 제6호 참조)",
+   "class": "meta"
+  },
+  {
+   "id": "m14",
+   "text": "행정소송법 제26조[증명책임]",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고,피상고인】 합자회사 화성전력 (소송대리인 법무법인 삼덕 담당변호사 김백영)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고,상고인】 동래세무서장 (소송대리인 변호사 이임수 외 5인)",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "부산고법 2003. 4. 25. 선고 2002누4648 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 피고가 부담한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이유】원심판결 이유에 의하면, 원심은 판시 채용 증거들을 종합하여, 원고는 1997.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "1. 4. 원고의 출자자로서 대표사원인 김영준과 '이자는 회계연도 중 회사가 부담한 지급이자의 이율이 당좌대월 이자율보다 높은 것이 있을 때는 그 이율로 하고 당좌대월 이자율보다 낮은 경우에는 당좌대월 이자율로 하며, 이자의 지급시기는 회계연도 종료일로 하고, 다른 사항은 일반 상관례에 의한다.'는 내용의 포괄적인 금전소비대차 계약을 체결한 후 변제기의 정함이 없이 대표자에 대한 가지급금의 형식으로 수시로 금전을 대여하였다가 변제받는 방식으로 금전소비대차 거래를 해 온 사실, 원고는 김영준에게 1997.에 총 2,637,477,053원을 대여하여 그 중 1,656,544,430원을 회수하였고, 1998.에는 총 2,519,545,398원을 대여하여 그 중 1,075,153,630원을 회수함으로써, 위 약정에 따라 각 회계연도말에 김영준이 원고에게 상환하여야 할 이자가 1997년도에는 146,000,000원, 1998년도에는 210,000,000원에 이른 사실, 이에 원고와 김영준은 변제하여야 할 이자를 준소비대차 형식으로 다시 가지급금의 원금에 산입하기로 하고, 다만, 가지급금장부, 수입이자와 할인료장부, 현금출납장 등의 장부상에는 김영준으로부터 각 사업연도말에 해당 이자가 입금된 것으로 기장한 다음, 이를 같은 날 다시 김영준에게 가지급금으로 대여한 것으로 회계처리 한 후 이에 터 잡아 산정한 1997년도, 1998년도 법인세를 신고·납부한 사실, 김영준에 대한 사업연도말 장부상 가지급금 잔액은 1997년도에는 980,932,623원, 1998년도에는 1,444,391,768원으로 다소 증가하였다가, 1999년도에는 1,142,891,768원, 2000년도에는 427,437,465원으로 대폭 감소한 사실 등을 인정한 다음, 김영준이 원고 회사의 대표자이고, 원고가 각 사업연도말에 김영준으로부터 실제로 가지급금의 이자를 지급 받은 사실이 없음에도 장부상으로는 이를 받은 것처럼 기재하기는 하였으나, 원고가 당초 김영준과의 약정내용에 따른 가지급금에 대한 미수이자를 가지급금의 원금에 가산하여 장부에 계상, 관리하면서 김영준으로부터 수시로 그 원리금을 상환 받아왔고, 그 결과 1999. 이후에는 가지급금의 잔액이 대폭 감소한 점 등에 비추어 원고와 김영준과 사이에 체결된 금전소비대차 계약상의 이자약정이나 이에 따른 회계처리가 실질적인 법률관계를 은폐하기 위하여 마련한 가장행위일 뿐 그 거래의 실질은 금전의 무상대여에 불과하다고 단정하기에는 부족하고, 달리 이 점을 인정할 만한 증거가 없으므로, 원고와 김영준과 사이의 이 사건 가지급금 거래의 실질이 무상대여임을 전제로 한 피고의 이 사건 처분은 위법하다고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "법인과 그 출자자 등 특수관계자와 사이의 금전대차거래가 법인세법상 부당행위 계산 부인 사유인 '금전을 무상 또는 시가보다 낮은 이율로 대부한 경우'에 해당한다는 사실의 입증책임은 과세관청에 있는 것인바(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "대법원 1995. 12. 26. 선고 95누3589 판결 참조), 기록에 비추어 살펴보면 원심의 위와 같은 사실인정 및 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 과세요건사실에 대한 입증책임에 관한 법리오해, 채증법칙 위배로 인한 사실오인 등의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자가 부담하게 하여 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 변재승(재판장) 강신욱 박재윤(주심) 고현철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2003두5235-1",
+   "set": "calibration",
+   "old_expect": "noDeny",
+   "old_note": "무상대여라는 증명책임은 과세관청에 있고 증명 부족.",
+   "court_conclusion": "noDeny",
+   "conclusion": {
+    "src": "s11",
+    "quote": "원심의 위와 같은 사실인정 및 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m2",
+     "quote": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제20조",
+     "prop": "w.lawBefore = some 5581"
+    },
+    {
+     "name": "f2",
+     "src": "m5",
+     "quote": "구 법인세법시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제46조 제2항 제7호",
+     "prop": "w.decreeBefore = some 15970"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "수시로 금전을 대여하였다가 변제받는 방식으로 금전소비대차 거래를 해 온 사실",
+     "prop": "w.form = .lending"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원고의 출자자로서 대표사원인 김영준",
+     "prop": "∃ h, Tie.shareholder h ∈ w.tiesFromTaxpayer"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "김영준이 원고 회사의 대표자이고",
+     "prop": "Tie.officerOrEmployee ∈ w.tiesFromTaxpayer"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "이자는 회계연도 중 회사가 부담한 지급이자의 이율이 당좌대월 이자율보다 높은 것이 있을 때는 그 이율로 하고",
+     "prop": "∀ h, w.higherBorrowingRate = some h → w.price = h"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "당좌대월 이자율보다 낮은 경우에는 당좌대월 이자율로 하며",
+     "prop": "w.higherBorrowingRate = none → w.price = w.overdraftRate"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "변제기의 정함이 없이",
+     "prop": "w.fixedTerm = false"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원은 '무상 또는 저율 대부'라는 사실의 증명책임이 과세관청에 있고 이자약정이 가장행위라고 단정할 증거가 부족하다는 이유로 부인하지 않았다. 규칙에는 증명책임 법리가 없고, ¬ Below w를 끌어내려면 제89조(구 제47조)의 다른 시가 방법(비교가격 등)이 없다는 사실이 필요한데 그런 구절이 없다. 약정 이자율(당좌대월이자율과 그보다 높은 차입이자율 가운데 높은 쪽)이 규칙상 시가 이자율(MarketRate)보다 낮지 않다는 것과 특수관계는 부분 증명했다.",
+   "partial": {
+    "goal": "Related w ∧ ∀ r, MarketRate w r → r ≤ w.price",
+    "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f5, trivial⟩, ?_⟩\nintro r hr\nhave hd : w.decreeBefore = some 15970 := hf.f2\ncases hr with\n| electedOverdraft h1 _ => simp [Rate2011On, decreeHas, hd] at h1\n| over5y h1 _ _ => simp [Rate2011On, decreeHas, hd] at h1\n| weighted2011 r h1 _ _ _ => simp [Rate2011On, decreeHas, hd] at h1\n| fallback2011 h1 _ => simp [Rate2011On, decreeHas, hd] at h1\n| weighted2009 r _ h2 _ _ => simp [Rate2009On, decreeHas, hd] at h2\n| overdraft2009 _ h2 _ => simp [Rate2009On, decreeHas, hd] at h2\n| weighted2007 r _ _ h3 _ => simp [Rate2007On, decreeHas, hd] at h3\n| fallback2007 _ _ h3 _ => simp [Rate2007On, decreeHas, hd] at h3\n| higher =>\n  have := hf.f6 _ ‹w.higherBorrowingRate = some _›\n  omega\n| overdraft _ _ _ hc =>\n  rcases hc with hn | ho | hh\n  · have := hf.f7 hn\n    omega\n  · exact ho.2.2\n  · simp [Housing2004On, decreeHas, hd] at hh"
+   },
+   "note": "f6·f7은 원심이 인정한 금전소비대차 계약의 이자약정을 옮겼다(대법원이 s11에서 사실인정을 받아들임). 이자를 실제로 받지 않고 준소비대차로 원금에 산입한 사실은 어휘가 없어 옮기지 못했다.",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\ntiesFromTaxpayer := [.shareholder {}, .officerOrEmployee]",
+   "consistent_proof": "refine ⟨rfl, rfl, rfl, ⟨{}, by simp [model, World.base]⟩, by simp [model, World.base], ?_, ?_, rfl⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": []
+  }
+ ]
+}

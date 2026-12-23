@@ -1,0 +1,400 @@
+{
+ "area": "traffic3",
+ "title": "교통사고처리 특례: 반의사불벌·보험 가입 특례와 그 배제 (교통사고처리 특례법 제3조 제2항·제4조)",
+ "lean_ns": "VJK.Crim.TrafficAccident",
+ "lean_dir": "VerifiedJudgeKr/Crim/TrafficAccident",
+ "rules_module": "VerifiedJudgeKr.Crim.TrafficAccident.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Prosecutable w",
+   "Excluded3 w",
+   "¬ Consented w",
+   "¬ Insured w",
+   "AnyClauseAct w"
+  ],
+  "unlawful": [
+   "BarredStrict w",
+   "Barred w",
+   "RaisedGroundsFail w",
+   "Consented w",
+   "Insured w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ Consented w",
+  "¬ Insured w",
+  "AnyClauseAct w",
+  "RaisedGroundsFail w",
+  "Consented w",
+  "Insured w"
+ ],
+ "conclusion_ko": {
+  "lawful": "공소를 제기할 수 있다(특례가 적용되지 않는다)",
+  "unlawful": "공소를 제기할 수 없다(공소기각 사유)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore",
+  "raised"
+ ],
+ "evaluative": [
+  "closelyRelated",
+  "explicit",
+  "authorized",
+  "art4Policy",
+  "payDutyGone",
+  "fled",
+  "testObstructed",
+  "seriousInjury",
+  "directCause",
+  "signalViolated",
+  "prohibitive",
+  "unavoidable",
+  "overtakingViolated",
+  "cutInViolated",
+  "railroadViolated",
+  "failedToYield",
+  "pedestrianLike",
+  "drugImpaired",
+  "sidewalkViolated",
+  "fallDutyViolated",
+  "childDutyViolated",
+  "cargoViolated"
+ ],
+ "rule_predicates": [
+  "lawHas",
+  "AccidentOnOrAfter",
+  "Since",
+  "ByTraffic",
+  "Covered",
+  "WaiverOk",
+  "Consented",
+  "PolicyOk",
+  "Insured",
+  "SignCounts",
+  "PedProtected",
+  "OverLimit",
+  "ClauseAct",
+  "ClauseMet",
+  "GroundMet",
+  "Excluded3",
+  "Excluded4",
+  "Art3Body",
+  "Art4Body",
+  "Prosecutable",
+  "BarredStrict",
+  "RaisedFail3",
+  "RaisedFail4",
+  "Barred",
+  "RaisedGroundsFail",
+  "AnyClauseAct"
+ ],
+ "doctrines": {
+  "traffic": {
+   "text": "'차의 교통'은 차량을 운전하는 행위 및 그와 동일하게 평가할 수 있을 정도로 밀접하게 관련된 행위를 포함한다",
+   "sources": [
+    "2016도21034"
+   ]
+  },
+  "driver_only": {
+   "text": "특례는 차의 운전자에게만 적용된다(운전자가 아닌 사람은 형법 제268조로 처벌된다)",
+   "sources": [
+    "2016도21034"
+   ]
+  },
+  "direct_cause": {
+   "text": "단서 각 호의 위반행위가 사고 발생의 직접적인 원인이어야 한다",
+   "sources": [
+    "2011도17117",
+    "2025도1049",
+    "85도384",
+    "90도2420",
+    "98도832"
+   ]
+  },
+  "charged_scope": {
+   "text": "법원은 공소장이 든 단서 사유의 범위에서 심판한다",
+   "sources": [
+    "91도2674"
+   ]
+  },
+  "dismiss_not_acquit": {
+   "text": "단서 사유가 인정되지 않고 보험·공제에 가입되어 있으면 과실이 증명되지 않았더라도 공소기각 사유다",
+   "sources": [
+    "2004도4693",
+    "2025도1049"
+   ]
+  },
+  "waiver_proxy": {
+   "text": "처벌불원 의사는 피해자에게서 권한을 받은 사람이 대신 표시할 수 있고, 권한이 인정되지 않는 제3자의 표시는 효력이 없다",
+   "sources": [
+    "2001도4283",
+    "83도1052"
+   ]
+  },
+  "waiver_guardian": {
+   "text": "의사능력이 없는 성년 피해자를 위하여 부모나 성년후견인이 처벌불원 의사를 대리하거나 독립하여 표시할 수 없다",
+   "sources": [
+    "2012도568",
+    "2021도11126"
+   ]
+  },
+  "policy_full": {
+   "text": "보상한도가 있어 손해배상금 전액을 보상하지 않는 보험은 제4조의 보험이 아니다",
+   "sources": [
+    "2011도6273"
+   ]
+  },
+  "policy_driver": {
+   "text": "그 운전자의 배상책임을 대상으로 하지 않는 보험은 제4조의 보험 가입이 아니다(평가 술어 art4Policy로 받는다)",
+   "sources": [
+    "2004도2551"
+   ]
+  },
+  "policy_by_driver": {
+   "text": "운전자가 차의 운행과 관련하여 가입한 보험도 손해배상금 전액의 신속·확실한 보상이 주어지면 포함된다",
+   "sources": [
+    "2008도2092",
+    "2011도6273"
+   ]
+  },
+  "white_line": {
+   "text": "진로변경제한선인 백색실선은 통행금지를 내용으로 하는 안전표지가 아니다",
+   "sources": [
+    "2022도12175"
+   ]
+  },
+  "official_marking": {
+   "text": "설치권한 있는 자나 그 위임을 받은 자가 설치하지 않은 선·표시는 중앙선·안전표지가 아니다",
+   "sources": [
+    "2003도1895"
+   ]
+  },
+  "centerline_unavoidable": {
+   "text": "중앙선 침범은 계속적인 침범운행을 했거나 부득이한 사유 없이 침범한 경우를 뜻한다",
+   "sources": [
+    "85도1407",
+    "87도2171",
+    "88도2010"
+   ]
+  },
+  "uturn_zone": {
+   "text": "유턴허용구역의 흰색 점선을 넘어 유턴한 것은 중앙선 침범이 아니다",
+   "sources": [
+    "2016도18941"
+   ]
+  },
+  "expressway_only": {
+   "text": "횡단·유턴·후진 금지 위반은 고속도로·자동차전용도로에서만 성립한다",
+   "sources": [
+    "2010도3436",
+    "2014도3235"
+   ]
+  },
+  "ped_cart": {
+   "text": "손수레를 끌고 횡단보도를 건너는 사람은 보행자다",
+   "sources": [
+    "90도761"
+   ]
+  },
+  "ped_crossing": {
+   "text": "횡단보도에 엎드려 있는 사람은 횡단보도를 통행하고 있는 보행자가 아니다",
+   "sources": [
+    "93도1118"
+   ]
+  },
+  "ped_light": {
+   "text": "녹색 점멸 중 통행하는 보행자는 보호 대상이고, 적색으로 바뀐 뒤 횡단보도 위에 있는 사람은 통행 중인 보행자로 보기 어렵다",
+   "sources": [
+    "2007도9598",
+    "2001도2939",
+    "2009도8222"
+   ]
+  },
+  "unlicensed_intent": {
+   "text": "단서 제7호는 유효한 면허가 없음을 알면서 운전한 경우만을 뜻한다",
+   "sources": [
+    "2021도17733"
+   ]
+  },
+  "passenger_duty": {
+   "text": "승객 추락방지의무는 사람의 운송에 쓰는 차의 운전자가 그 승객에 대하여 지는 의무다",
+   "sources": [
+    "99도3716"
+   ]
+  },
+  "red_light": {
+   "text": "적색 등화에서는 정지선·횡단보도·교차로 직전에 정지하여야 하고, 정지하지 않고 진입하면 신호위반이다",
+   "sources": [
+    "2011도17117",
+    "2009도8222"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/교통사고처리특례법/법률/제3조/index.tsv",
+   "source": "kr/교통사고처리특례법/법률.md",
+   "article": "제3조",
+   "versions": [
+    {
+     "law_no": "03490",
+     "promulgated": "1981-12-31",
+     "effective": "1982-01-01",
+     "sha256": "4d878fefc1ba2b4d24b1a9c4284b0f986eb909b1ee3673f560f4fba4f8b12572"
+    },
+    {
+     "law_no": "03744",
+     "promulgated": "1984-08-04",
+     "effective": "1985-02-05",
+     "sha256": "d179cbc82fe034ce5acfdc428382523b44ca815d692d33300e45fae8a9318a61"
+    },
+    {
+     "law_no": "04548",
+     "promulgated": "1993-06-11",
+     "effective": "1993-07-01",
+     "sha256": "c50768fcb3c0dd65fa8c5ca06fc43268e1e1759f7b937287ad5113b580835fc9"
+    },
+    {
+     "law_no": "04872",
+     "promulgated": "1995-01-05",
+     "effective": "1995-07-01",
+     "sha256": "eb29bc696a56c1c9d93eedf8832b79786f040de8ecd2666249c09a6c961b8bd1"
+    },
+    {
+     "law_no": "05157",
+     "promulgated": "1996-08-14",
+     "effective": "1996-08-14",
+     "sha256": "85ffb61286a9f0a0cd73220ada8459823a0acad3c2c98e1a54422840525492e3"
+    },
+    {
+     "law_no": "06891",
+     "promulgated": "2003-05-29",
+     "effective": "2003-08-30",
+     "sha256": "2c2ae46a1e64cf1e8db06b2072ce6acf531d92f8423f86648c49e6a75263de39"
+    },
+    {
+     "law_no": "07545",
+     "promulgated": "2005-05-31",
+     "effective": "2006-06-01",
+     "sha256": "a46056bff2d222ca252e4225fec37eb93b1c76617c29d62f163f8c7df9915099"
+    },
+    {
+     "law_no": "08718",
+     "promulgated": "2007-12-21",
+     "effective": "2009-12-22",
+     "sha256": "1f91356551bc9bc013701e8428aa8217fb3328d550bb8f7a29ea04f88eb62453"
+    },
+    {
+     "law_no": "09941",
+     "promulgated": "2010-01-25",
+     "effective": "2010-01-25",
+     "sha256": "b3e297c94e3998e41d119c2377c9acc610f06877ce35c2069ed52d2b9fa8b78e"
+    },
+    {
+     "law_no": "10575",
+     "promulgated": "2011-04-12",
+     "effective": "2011-04-12",
+     "sha256": "0d8d7187cf72881f48136ec187492d1414c5eff1cbf0ee485b500051d93c4b32"
+    },
+    {
+     "law_no": "13829",
+     "promulgated": "2016-01-27",
+     "effective": "2016-07-28",
+     "sha256": "7e9713eb5552feeb332271a7f787d60f43e4131e505fc36f31fcff5f1df477df"
+    },
+    {
+     "law_no": "14277",
+     "promulgated": "2016-12-02",
+     "effective": "2017-12-03",
+     "sha256": "ce81fd664919fc9accb72db9a7c90352fa6cf20631af2932ccfb008bd6f7985b"
+    },
+    {
+     "law_no": "20634",
+     "promulgated": "2025-01-07",
+     "effective": "2025-06-04",
+     "sha256": "80dd9bb0e56a7c12b7bf34cc5d7ce066d31eb17078dba3c47cf6acfffce6bab3"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/교통사고처리특례법/법률/제4조/index.tsv",
+   "source": "kr/교통사고처리특례법/법률.md",
+   "article": "제4조",
+   "versions": [
+    {
+     "law_no": "03490",
+     "promulgated": "1981-12-31",
+     "effective": "1982-01-01",
+     "sha256": "808ed7181935dd67594cd375c330d20bbe7005e9f82f897603069624b1fc2d17"
+    },
+    {
+     "law_no": "03744",
+     "promulgated": "1984-08-04",
+     "effective": "1985-02-05",
+     "sha256": "2ced94e8fff25c11f7207b6dc3be621af35c771681b3ee354c242b34497d064a"
+    },
+    {
+     "law_no": "05157",
+     "promulgated": "1996-08-14",
+     "effective": "1996-08-14",
+     "sha256": "cf709844ee2ec04de18c72a01b3ce68f901ed31e1a91b8f92feece3125d47406"
+    },
+    {
+     "law_no": "05408",
+     "promulgated": "1997-08-30",
+     "effective": "1998-01-01",
+     "sha256": "b5c7eeb9a1f34d43b87ef1b3559cd5ab5662f34323466e22daf9914be1365308"
+    },
+    {
+     "law_no": "06891",
+     "promulgated": "2003-05-29",
+     "effective": "2003-08-30",
+     "sha256": "cb9292fa14dd77202f791d66ac240dd92af92934e2c3b07a0dfead6e60da3ae2"
+    },
+    {
+     "law_no": "08979",
+     "promulgated": "2008-03-21",
+     "effective": "2008-03-21",
+     "sha256": "32951b13520e57e14bb1503122e899c0737fc6052ed8cd758d70991845c275f8"
+    },
+    {
+     "law_no": "09941",
+     "promulgated": "2010-01-25",
+     "effective": "2010-01-25",
+     "sha256": "caecefeafe4b4a8b1db6f7bb0e9419932eee8d42d94d00c47cf142e77f932996"
+    },
+    {
+     "law_no": "10575",
+     "promulgated": "2011-04-12",
+     "effective": "2011-04-12",
+     "sha256": "55a8bc36390d9dad396fafaf35041a01438a3dde5d510b61fe0dd01fe93aa666"
+    }
+   ]
+  },
+  {
+   "source": "kr/교통사고처리특례법/법률.md",
+   "article": "제2조(정의), 부칙(제3490호·제4548호·제4872호·제8718호·제9941호·제14277호·제20634호)",
+   "note": "data/statutes에 없음. legalize-kr 현행 통합본에서 확인."
+  },
+  {
+   "path": "data/statutes/도로교통법/법률/제44조/index.tsv",
+   "source": "kr/도로교통법/법률.md",
+   "article": "제44조 제4항(술에 취한 상태의 기준, 법률 제16037호 2019-06-25 시행)"
+  },
+  {
+   "source": "kr/도로교통법/법률.md",
+   "article": "제2조(어린이 13세 미만), 제57조·제62조(고속도로등 횡단 등 금지), 제27조 제1항, 제39조 제3항·제4항",
+   "note": "data/statutes에 조문별 자료 없음. 현행 통합본에서 확인."
+  },
+  {
+   "source": "kr/형사소송법/법률.md",
+   "article": "제232조 제1항·제3항",
+   "note": "data/statutes에 없음. 현행 통합본에서 확인."
+  },
+  "docs/traffic3/versions.md"
+ ]
+}

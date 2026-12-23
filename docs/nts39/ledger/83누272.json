@@ -1,0 +1,140 @@
+{
+ "case": "83누272",
+ "area": "nts39",
+ "module": "C83Nu272",
+ "source": "세무/대법원/대법원_1983-09-27_83누272.md",
+ "source_sha256": "e14ff7606b0013936f4878e5b8443f4bb415dd65228fd59945e204474cc84d68",
+ "court": "대법원",
+ "date": "1983-09-27",
+ "title": "제2차납세의무자지정처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "국세기본법 제39조 제2호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 이선화 외 1인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 서대문세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1983.4.13 선고 82구244 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고 소송비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "국세기본법 제39조 제2호에 의하여 법인의 주주에 대하여 제2차 납세의무를 부담시키기 위하여는 과점주주로서 그 법인의 운영을 실질적으로 지배할 수 있는 위치에 있음을 요하고, 단지 형식상으로 법인의 주주명부에 주주로 등재되어 있는 사유만으로 곧 과점주주라고 하여 납세의무를 부담시킬 수는 없다고 함이 당원의 판례인 바(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "당원 1981.1.13 선고 80누403 판결 ;",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "1982.9.28 선고 82누8 판결 각 참조)원심판결 이유에 의하면 원심은 그 거시의 증거에 의하여, 소외 배진산업주식회사는 원래 소외 박창소와 김정태가 공동출자하여 설립한 회사로서 그 설립당시 상법상의 요건을 갖추기 위하여 동 소외인들 외에 원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것으로서 원고 이용하는 당시 23세로서 위 회사에 근무하였거나 주주총회에 참석한 바도 없으며, 원고 이선화는 위 회사의 2차 증자시인 1979.2.5에 소외 박 원의 주식을 인수하여 새로 주주가 된 양 주주명부에 등재되어 있으나, 이는 소외 회사 직원이던 위 박 원이 퇴사하게 되자 그 명의로 등재되었던 주식을 원고 이선화 명의로 옮겨 등재한 것에 불과하고 실제로 동원고가 위 박 원으로부터 주식을 인수한 바 없어, 원고들은 위 회사의 주주가 아니라고 인정한 다음, 원고가 위 회사의 과점주주였음을 전제로 하는 이 사건처분은 위법하다고 판시하고 있는바, 기록에 의하여 살펴보면 원심의 위 인정과 판단은 정당한 것으로 수긍되고 거기에 소론과 같은 채증법칙 위반이나 과점주주에 대한 법리오해의 위법이 있다고는 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법관 김중서(재판장) 강우영 이정우 신정철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "83누272-1",
+   "set": "holdout",
+   "old_expect": "notLiable",
+   "old_note": "회사는 박창소·김정태의 공동출자 회사로, 원고 이용하는 형식적 주주로 등재되었을 뿐 근무하거나 주주총회에 참석한 바 없고, 원고 이선화는 퇴사한 직원 명의 주식을 옮겨 등재받았을 뿐 실제 인수하지 않았다. 원고들이 주주가 아니라는 원심을 지지했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s11",
+    "quote": "원고가 위 회사의 과점주주였음을 전제로 하는 이 사건처분은 위법하다고 판시하고 있는바, 기록에 의하여 살펴보면 원심의 위 인정과 판단은 정당한 것으로 수긍되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "원고 이선화는 위 회사의 2차 증자시인 1979.2.5에 소외 박 원의 주식을 인수하여 새로 주주가 된 양 주주명부에 등재되어 있으나",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "실제로 동원고가 위 박 원으로부터 주식을 인수한 바 없어, 원고들은 위 회사의 주주가 아니라고 인정",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+    }
+   ],
+   "goal": "¬ Liable39 w",
+   "doctrines_used": [
+    "group_member",
+    "register_proof"
+   ],
+   "status": "proved",
+   "note": "원심 인정을 대법원이 정당하다고 수긍했다. 주주명부 등재는 인정사실(registered)로, 형식상 주주일 뿐 주주가 아니라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 판결문에 지분율이 없어 넣은 임의의 값이다. 원고가 둘(이용하, 이선화)이고 세계 하나는 지정된 자 1인을 나타내므로, 등재 사실을 원고별 구절로 f2(이용하)·f3(이선화)에 같은 명제로 적었다. 등재가 납세의무 성립일 현재의 것이라는 점은 구절에 날짜가 없고 과점주주 판단이라는 맥락에 기댄다. s11은 판례 인용 꼬리와 원심 소개·이 법원의 수긍이 한 문장에 섞여 있어 judgment로 분류했다.",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
+   "same_case_doctrine": []
+  }
+ ]
+}

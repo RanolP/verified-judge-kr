@@ -1,0 +1,192 @@
+{
+ "case": "79누73",
+ "area": "metro13",
+ "module": "C79Nu73",
+ "source": "세무/대법원/대법원_1979-06-26_79누73.md",
+ "source_sha256": "e8b8294e10cad51d5d101db8ecc7eb0e3ef8e03a99cd66f27ea3d1723e39313e",
+ "court": "대법원",
+ "date": "1979-06-26",
+ "title": "등록세추징과세처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 지방세법(1976. 12. 31 법률 제2945호) 제138조 제1항 제3호,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "구 지방세법시행령(1976. 12. 31 법률 제8339호) 제102조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 라이프주택개발주식회사  소송대리인 변호사 김강영",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고 상고인】 서울특별시 동대문구청장  소송대리인 변호사 유재방",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 판 결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1979.2.20. 선고 78구104 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고 소송비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  피고 소송대리인의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "원판결이유에 의하면 이사건 당시 시행된",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "지방세법(1976.12.31 법률 제2945호) 제138조 제1항 제3호에 의하면 대도시내에서의 법인의 설립과 지점 또는 분사무소의 설치 및 대도시내로의 법인의 본점, 주사무소, 지점 또는 분사무소의 전입에 따른 부동산등기와 그 설립, 설치, 전입 이후의 부동산의 등기를 하는 경우에는 그 세율을",
+   "class": "lower"
+  },
+  {
+   "id": "s11",
+   "text": "같은 법 제131조에 규정한 세율의 5배로 한다고 규정되여 있으나",
+   "class": "lower"
+  },
+  {
+   "id": "s12",
+   "text": "같은 법 제138조 제3항의 위임에 의거 제정된",
+   "class": "lower"
+  },
+  {
+   "id": "s13",
+   "text": "같은 법 시행령(1976.12.31 령 제8339호 제102조 제2항에 의하면 법인의 설립, 설치, 전입에 따른 부동산등기라 함은 당해 법인이 직접 그 업무에 사용하기 위하여 취득한 부동산등기를 말한다고 규정되어 있고 이는 법인이 그 업무수행을 위하여 필요적으로 소요되는 사무소 또는 공장시설 등으로서 계속적이고 고정적으로 직접 그 업무에 사용되는 고정자산적 성질을 가지는 부동산의 취득에 관한 등기를 뜻한다고 볼 것이라고 한 다음 그 채택증거에 변론의 전취지를 종합하여 원고는",
+   "class": "lower"
+  },
+  {
+   "id": "s14",
+   "text": "토목 건축업, 부동산 매매임대업 등을 목적사업으로 1975.3.31 서울시내에서 설립된 법인으로 이 사건 토지상에 아파트를 건설하여 실수요자인 입주자에게 분양할 목적으로 위 토지를 1976.8.17 매수하여 동 지상에 미주아파트 3동을 건축하여 1977.6.30 이를 준공하는 동시에 원고 명의로 위 토지에 대한 소유권취득등기를 경료한 후 분양을 완료하여 각 입주자 명의로 등기까지 필한 사실을 인정함으로써 원고의 이 사건 토지에 대한 소유권 취득등기는 장차 아파트 완공과 동시에 입주자들에게 양도하기 위하여 한 것이고 그와 같은 목적수행을 위한 거래의 편의상 일시 잠정적으로 그 취득등기를 한데 지나지 못하므로 원고 법인이 직접 그 업무에 사용하기 위하여 취득한 부동산등기에는 해당하지 아니하여",
+   "class": "lower"
+  },
+  {
+   "id": "s15",
+   "text": "위 지방세법 제138조 제1항 3호 소정의 등록세 중과세 대상이 되지 아니한다",
+   "class": "lower"
+  },
+  {
+   "id": "s16",
+   "text": "고 하였는 바 이는 정당한 법령의 해석과 적법한 사실인정에 따른 옳은 판단이라 할 것이고 소론 법리오해나 이유불비·모순의 위법 있다고 볼 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "그러므로 상고를 기각하기로 하고 상고 소송비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s18",
+   "text": "대법관 서윤홍(재판장) 양병호 안병수 유태흥",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "79누73-1",
+   "set": "holdout",
+   "old_expect": "notHeavy",
+   "old_note": "원고는 1975. 3. 31. 서울에서 설립된 건설회사로 1976. 8. 17. 토지를 매수하여 아파트를 건축하고 1977. 6. 30. 준공과 동시에 소유권취득등기를 한 뒤 분양했다. 이 등기는 입주자에게 양도하기 위해 거래 편의상 일시 잠정적으로 한 것이어서 법인이 직접 업무에 사용하기 위하여 취득한 부동산등기가 아니라는 원심 판단을 지지했다.",
+   "court_conclusion": "notHeavy",
+   "conclusion": {
+    "src": "s16",
+    "quote": "이는 정당한 법령의 해석과 적법한 사실인정에 따른 옳은 판단이라 할 것이고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "위 지방세법 제138조 제1항 3호 소정의 등록세 중과세 대상",
+     "prop": "w.basis = .metroCorp"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "위 지방세법 제138조 제1항 3호 소정의 등록세 중과세 대상",
+     "prop": "w.tax = .registration"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "같은 법 시행령(1976.12.31 령 제8339호 제102조 제2항",
+     "prop": "w.decreeAsOf = some 8339",
+     "note": "적용 시행령을 대통령령 제8339호로 적었다"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "토목 건축업, 부동산 매매임대업 등을 목적사업으로 1975.3.31 서울시내에서 설립된 법인",
+     "prop": "w.eventKind = .establishment"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "토목 건축업, 부동산 매매임대업 등을 목적사업으로 1975.3.31 서울시내에서 설립된 법인",
+     "prop": "w.eventDate = some 19750331"
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "토목 건축업, 부동산 매매임대업 등을 목적사업으로 1975.3.31 서울시내에서 설립된 법인",
+     "prop": "w.eventPlace = some .seoul"
+    },
+    {
+     "name": "f7",
+     "src": "s14",
+     "quote": "1977.6.30 이를 준공하는 동시에 원고 명의로 위 토지에 대한 소유권취득등기를 경료한 후",
+     "prop": "w.regDate = some 19770630"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "원고 법인이 직접 그 업무에 사용하기 위하여 취득한 부동산등기에는 해당하지 아니하여",
+     "prop": "¬ w.ownUse",
+     "note": "원심의 판단이고 대법원이 옳다고 했다(s16)"
+    }
+   ],
+   "goal": "¬ Heavy w",
+   "doctrines_used": [
+    "fixed_asset_use"
+   ],
+   "status": "proved",
+   "note": "원심의 사실인정과 판단을 대법원이 그대로 수긍했다(s16). 1976. 8. 17.은 매수일이고 취득일이라고 적은 문장이 아니어서 acqDate로 옮기지 않았다. 범위의 모든 갈래를 닫는다: 1985년 이후 갈래는 등기일(1977. 6. 30.)·설립일(1975. 3. 31.)·적용 시행령(제8339호)으로, 그 전 갈래는 직접 업무 사용이 아니라는 판단으로.",
+   "proof": "apply not_heavy_of_not_scope w hf.f1\nhave hon : ∀ n d, 8339 < n → 19770630 < d → ¬ On w n d := by\n  intro n d hn hd h\n  rcases h.2 with ⟨t, ht, hle⟩ | ⟨a, ha', hle⟩\n  · simp [taxDate, hf.f2, hf.f7] at ht\n    subst ht\n    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hd hle)\n  · rw [hf.f3] at ha'\n    cases ha'\n    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hn hle)\nhave honb : ∀ n d, 8339 < n → 19770630 < d → ¬ OnB w n d := by\n  intro n d hn hd h\n  rcases h with h | ⟨_, e, he, hle⟩\n  · exact hon n d hn hd h\n  · rw [hf.f5] at he\n    cases he\n    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (Nat.lt_trans (by decide : 19750331 < 19770630) hd) hle)\nhave hreg : ¬ NewRegime w := by\n  intro h\n  have h2 := h.2\n  rw [hf.f2] at h2\n  cases h2\nintro hs\nrcases hs with (⟨h, _⟩ | ⟨_, h, _⟩ | ⟨_, _, _, _, h⟩ | ⟨_, _, _, h⟩) | ⟨_, (⟨h, _⟩ | ⟨_, h, _⟩ | ⟨_, _, h, _⟩ | ⟨_, _, h⟩)⟩\n· exact hreg h\n· exact hon 11751 19850826 (by decide) (by decide) h\n· exact ha.a1 h\n· exact ha.a1 h\n· exact hreg h\n· exact honb 21498 20090521 (by decide) (by decide) h\n· exact honb 11399 19840406 (by decide) (by decide) h\n· exact ha.a1 h",
+   "model": "decreeAsOf := some 8339\neventDate := some 19750331\neventPlace := some .seoul\nregDate := some 19770630",
+   "same_case_doctrine": [
+    "fixed_asset_use"
+   ]
+  }
+ ]
+}

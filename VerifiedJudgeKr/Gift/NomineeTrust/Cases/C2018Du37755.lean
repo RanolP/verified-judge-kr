@@ -1,0 +1,127 @@
+import VerifiedJudgeKr.Gift.NomineeTrust.Rules
+
+/-!
+# 대법원 2022-09-15 선고 2018두37755 (증여세연대납세의무자지정통지처분등취소[기존 주식에 대한 명의신탁 증여의제와 별도로, 기존 주식의 담보대출금으로 취득한 신 주식에 대하여 증여의제 규정을 중복 적용하여 증여세를 부과하고, 명의신탁자를 기준으로 부정행위 유무를 판단하여 부당무신고가산세를 부과한 사안])
+
+원문: precedent-kr `세무/대법원/대법원_2022-09-15_2018두37755.md` (sha256 `009bed675301e4be…`).
+문장 대장: `docs/gift45/ledger/2018두37755.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Gift.NomineeTrust.Cases.C2018Du37755
+
+namespace I1
+
+/-!
+## 쟁점 2018두37755-1 — 검증용(사후 검증)
+
+법원의 결론: 증여의제가 성립한다(과세 적법)
+[s22] 원문: "원심의 이러한 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: new_trust
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "효성 등 주권상장법인의 주식을 보유하였다" -/
+  f1 : w.asset = .share
+  /-- [s20] 원문: "새로운 주식을 취득하여 동일인 명의로 명의개서를 하였다" -/
+  f2 : w.record = .shareRegister
+  /-- [s20] 원문: "기존 명의신탁 주식을 담보로 받은 대출금으로 새로운 주식을 취득하여" -/
+  f3 : w.origin = .pledgedLoan
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "원고는 주식회사 효성(이하 ‘효성’이라 한다) 및 그 계열사의 임직원과 친인척 등의 명의로 효성 등 주권상장법인의 주식을 보유하였다" -/
+  a1 : w.ownerDiffers
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NewTrust w := by
+  have _ := hf.f1
+  have _ := hf.f2
+  have _ := ha.a1
+  exact Or.inr (Or.inr (Or.inl hf.f3))
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    asset := .share
+    record := .shareRegister
+    origin := .pledgedLoan
+    ownerDiffers := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+namespace I2
+
+/-!
+## 쟁점 2018두37755-2 — 검증용(사후 검증)
+
+법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
+[s22] 원문: "원심의 이러한 판단은 정당하고"
+
+**미증명** (no_facts): Repeated w에는 바탕이 된 기존 명의신탁 주식이 증여의제로 과세되었거나 과세될 수 있다는 것(PriorCovered: priorTaxed 사실 또는 priorDeemable 판단)이 필요한데, 판결문에는 이 사건 기존 명의신탁 주식에 관해 그것을 말하는 구절이 없다(s18은 일반 법리이고, s13의 부과처분은 차명주식 전체에 관한 것으로 기존 주식이 과세되었는지 가리지 않는다).
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "효성 등 주권상장법인의 주식을 보유하였다" -/
+  f1 : w.asset = .share
+  /-- [s20] 원문: "새로운 주식을 취득하여 동일인 명의로 명의개서를 하였다" -/
+  f2 : w.record = .shareRegister
+  /-- [s21] 원문: "새로운 주식에 관한 명의개서가 이루어지기 전에 기존 명의신탁 주식을 매도하여 그 매도대금으로 해당 대출금을 변제한 경우" -/
+  f3 : w.origin = .loanRepaidBeforeEntry
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "원고는 주식회사 효성(이하 ‘효성’이라 한다) 및 그 계열사의 임직원과 친인척 등의 명의로 효성 등 주권상장법인의 주식을 보유하였다" -/
+  a1 : w.ownerDiffers
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : PriorCovered w → Repeated w := by
+  intro h
+  refine Or.inl ?_
+  simp only [hf.f3]
+  exact h
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    asset := .share
+    record := .shareRegister
+    origin := .loanRepaidBeforeEntry
+    ownerDiffers := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
+
+namespace I6
+
+/-!
+## 쟁점 2018두37755-6 — 검증용(사후 검증)
+
+법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
+[s66] 원문: "원심의 판단에 상고이유 주장과 같이 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어나는 등의 잘못이 없다"
+
+**미증명** (no_facts): 원심이 소외 1, 소외 2 명의의 일부 주식과 소외 3 명의의 주식을 원고의 차명주식으로 보지 않았다는 것은 상고이유를 소개한 문장(s64, '원심의 판단과는 달리 … 역시 원고의 차명주식이라는 취지')에서 간접적으로만 드러나고, 그 주식의 실제소유자가 누구인지(명의자와 같은지)를 말하는 인정사실·판단 구절이 없다. '원고의 차명주식이 아니다'는 ¬ w.ownerDiffers(실제소유자가 명의자와 같다)보다 좁은 말이어서 그대로 받을 수 없다.
+-/
+
+end I6
+
+end VJK.Gift.NomineeTrust.Cases.C2018Du37755

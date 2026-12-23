@@ -1,0 +1,762 @@
+[
+ {
+  "id": "99두7876-1",
+  "case": "99두7876",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19951228, kind := some .landBuilding, appraisalExists := some true, appraisalSound := some false",
+  "old_note": "감정평가법인의 감정평가액이라도 적정한 감정방법에 따른 공정하고 합리적인 것이어야 시행령 제48조의2 제4항 제3호의 실지거래가액으로 볼 수 있다. 원고가 의뢰한 감정은 고급자재 투입비용을 인정하지 않고 복성식평가법을 써 시가를 적정하게 반영하지 못했고 분양가격의 절반 정도여서 이를 받아들이지 않은 원심을 지지하였다."
+ },
+ {
+  "id": "99두12229-1",
+  "case": "99두12229",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981227, kind := some .consideration, authorityIncludes := false, nature := some .lateInterest",
+  "old_note": "이 사건 연체료는 공사용역과 대가관계에 있는 금전이라고 볼 수 없어 부가가치세의 과세표준에 포함되지 않는다는 원심 판단을 정당하다고 하였다. 과세관청의 이 사건 처분도 연체료가 과세표준이 아님을 전제로 매입세액을 공제하지 않은 것이다."
+ },
+ {
+  "id": "99두8169-1",
+  "case": "99두8169",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19951229, kind := some .nonMonetary, method := some .comparable, goods := some false, valuationSound := some false",
+  "old_note": "금전 이외의 대가를 받은 경우 과세표준은 받은 현물의 가액이 아니라 공급한 용역의 시가이고 시가는 정상적인 거래에서 형성된 객관적 교환가격이다. 협찬품 고지방송의 시가는 프로그램광고료에서 방송물 제작비 상당을 뺀 방송순서전파료에 국한되므로 이를 초과하는 부과처분은 위법하다는 원심을 지지하였다(과세관청 상고 기각). 과세관청이 프로그램광고료 수준을 기준으로 "
+ },
+ {
+  "id": "2000두369-1",
+  "case": "2000두369",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19970520, kind := some .subsidy, fundedBySubsidy := some true, supplierIsGrantee := some false, linkedToSupply := some true",
+  "old_note": "국고보조금 제외 규정은 사업자가 보조사업의 수행자로서 재화·용역을 공급하고 국고보조금을 받은 경우에 적용된다. 원고는 보조사업 수행자인 추진위원회로부터 공사를 도급받아 대가를 받은 자에 불과하므로 대금의 재원이 국고보조금이라는 이유만으로 과세표준에서 제외할 수 없다고 하여, 제외된다고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2000두8875-1",
+  "case": "2000두8875",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981227, kind := some .consideration, nature := some .tip, tipStated := some true, tipPaid := some true, tipIsWage := some true",
+  "old_note": "영업주임은 독립된 사업자가 아니라 실질적으로 원고의 종업원이고 담당 고객별 매출액의 25%를 지급한 돈은 성과급 형태의 보수일 뿐 과세표준에 포함하지 않는 봉사료로 볼 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2001두3105-2",
+  "case": "2001두3105",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981227, kind := some .consideration, nature := some .costPass, customerBurden := some false",
+  "old_note": "수질개선부담금은 먹는물관리법상 제조업자가 부담하는 것이고 도·소매상이 부담할 것이 아니므로, 이를 판매대금에 덧붙여 받은 것은 자신의 경제적 부담을 전가한 것으로서 재화 공급의 대가에 해당하여 과세표준에 포함된다는 원심을 지지하였다."
+ },
+ {
+  "id": "2001두10707-1",
+  "case": "2001두10707",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20030411, kind := some .consideration, nature := some .costPass, separatelyCollected := some false, atCost := some false",
+  "old_note": "실제 사용량이 아니라 점포 면적에 비례한 일정액 관리비로 징수하였고, 추가 징수분도 자가계량기와 자체 기준으로 산정하였으며, 요금 전액을 용역 원가에 산입하고 매입세액으로 공제받은 점 등에 비추어 납부 대행이 아니라 관리용역과 대가관계가 있다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2001두6586-1",
+  "case": "2001두6586",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20030425, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some true",
+  "old_note": "에누리액은 품질·수량·인도·결제 기타 공급조건에 따라 정해지면 충분하고 발생 시기가 공급시기 전으로 한정되지 않는다. 이 사건 할인액은 서비스 가입이라는 공급조건에 따라 통상의 공급가액에서 직접 공제한 금액으로 에누리액이고, 상당 부분이 공급 후에 정해졌어도 미수금 결제와 관련한 할인액이 아니라고 본 원심을 지지하였다(과세관청 상고 기각)."
+ },
+ {
+  "id": "2002두1892-1",
+  "case": "2002두1892",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930101, kind := some .lowPrice, method := some .comparable, goods := some false, related := some true, gratuitous := some false, undulyLow := some false",
+  "old_note": "특수관계 회사가 총 급유물량의 50%를 넘게 차지하고 할인율 10%가 과다하지 않으며 차등가격으로도 적정 수준을 넘는 이윤을 얻은 점 등에 비추어 부당하게 낮은 대가를 받은 경우가 아니라는 원심을 지지하였다(과세관청 상고 기각)."
+ },
+ {
+  "id": "2002두4051-4",
+  "case": "2002두4051",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20030905, kind := some .nonMonetary, method := some .cost, goods := some false, valuationSound := some true, reclamation := some true",
+  "old_note": "금전 이외의 대가를 받은 경우이므로 과세표준은 용역의 시가, 즉 공사비 총액이고 그에 포함된 부가가치세도 시가에 포함된다. 다른 회사와 국가 사이의 화해만으로 공사비가 과다책정되었다고 단정할 수 없다고 하여, 공사비 총액을 기초로 한 과세표준 산정을 정당하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2002두1922-2",
+  "case": "2002두1922",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930101, kind := some .lowPrice, method := some .comparable, goods := some false, related := some true, gratuitous := some false, undulyLow := some false",
+  "old_note": "특수관계 회사가 총 급유량의 50%를 넘게 차지하고 할인율 10%가 과다하지 않으며 차등가격으로도 적정 수준을 넘는 이윤을 얻은 점 등에 비추어 구 부가가치세법 제13조 제1항 제3호의 부당하게 낮은 대가를 받은 경우가 아니라는 원심을 지지하였다(과세관청 상고 기각)."
+ },
+ {
+  "id": "2002두1588-3",
+  "case": "2002두1588",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19960101, kind := some .lowPrice, method := some .comparable, goods := some true, related := some true, gratuitous := some false, undulyLow := some true, comparableExists := some true, valuationSound := some true",
+  "old_note": "세 거래는 합리적인 경제인으로서 행하기 어려운 비정상적 거래이고 과세관청이 정한 시가는 특수관계 없는 기업 사이의 거래가격으로 객관적 교환가치이다. 부당하게 낮은 대가로 공급한 경우 시가와의 매출차액은 신고하여야 할 영세율 과세표준에 미달하게 신고한 것이어서 영세율과세표준신고불성실가산세가 적법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2002두1588-6",
+  "case": "2002두1588",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19960501, kind := some .lowPrice, method := some .comparable, goods := some true, related := some true, gratuitous := some false, undulyLow := some false",
+  "old_note": "같은 기간 다른 회사가 과세관청이 인정한 시가보다 낮은 가격으로 공급한 사례가 있는 점 등에 비추어 1996년 5월 공급가격은 시가보다 현저하게 낮다고 보기 부족하여 부당행위계산이 아니라는 원심을 지지하였다(과세관청 상고 기각)."
+ },
+ {
+  "id": "2004두11299-2",
+  "case": "2004두11299",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20050909, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "금전으로 대가를 받는 경우 과세표준은 부가가치세를 제외한 그 대가이므로 골프회원권을 다시 양도하는 경우 과세표준은 양도대금 총액이고 그 속에 입회보증금 상당액이 포함되어 있어도 같다고 하여, 양도대금 전액을 과세표준으로 한 처분을 적법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2006두18522-4",
+  "case": "2006두18522",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19970101, kind := some .consideration, nature := some .price, received := some true, overlapClaimed := some true",
+  "old_note": "원고가 매체사용료를 세금계산서 발행금액과 상계하는 방법으로 지급받고도 매출을 누락하였다는 원심의 사실인정은 수긍하였다. 그러나 직접 광고용역을 제공하였다는 것과 타인에게 전광판을 이용하게 하고 매체사용료만 받았다는 것은 양립할 수 없으므로 매체사용료를 가산하는 이상 양립할 수 없는 광고용역 매출액은 감액되어야 하는데, 원심이 이중 산입 여부를 심리·판단하지"
+ },
+ {
+  "id": "2007두9778-1",
+  "case": "2007두9778",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070906, kind := some .consideration, nature := some .costPass, customerBurden := some true, separatelyCollected := some true, atCost := some true",
+  "old_note": "공공요금도 공급과 대가관계가 있는지에 따라 과세표준 포함 여부가 정해지고, 거래상대방이 부담하는 공공요금을 대가와 구분하여 편의상 함께 받아 납부를 대행한 것에 불과하면 대가관계가 없다. 원고는 관리용역비와 전기·가스요금을 구분 징수하였고 실제 사용량 또는 전체 사용량의 면적 비례로 산정하였으며 수수료 등을 더하지 않았으므로 납부 대행이고, 매입세액으로 공"
+ },
+ {
+  "id": "2005두4755-6",
+  "case": "2005두4755",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19940301, kind := some .consideration, nature := some .damages, inExchange := some true",
+  "old_note": "중도해지된 경우 임차인이 렌탈자산을 반환하지 않고 미도래 렌탈료와 물건양도금액의 현재가치 할인액을 지급한다는 것은 렌탈회사가 더 이상 반환을 요구하지 않는다는 뜻이어서 실질적으로 렌탈자산의 소유권이 양도된 것이므로 그 금액은 렌탈자산의 공급대가라는 원심을 지지하였다."
+ },
+ {
+  "id": "2008두11211-1",
+  "case": "2008두11211",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20061229, kind := some .reduction, reduction := some .incentive",
+  "old_note": "게임업자가 공급하는 것은 게임기 이용 용역뿐이고 상품권은 게임의 우연한 결과에 따라 부수적으로 주는 경품으로 장려금적 성격이 있다고 볼 여지가 있으며 부가가치세에는 비용 공제 개념이 없으므로, 투입 총금액에서 상품권 가액을 공제할 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2006두11620-7",
+  "case": "2006두11620",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20081211, kind := some .lowPrice, method := some .comparable, goods := some false, related := some true, gratuitous := some false, undulyLow := some true, comparableExists := some false, valuationSound := some false",
+  "old_note": "부당하게 낮은 대가로 부동산을 임대한 경우 시가는 특수관계 없는 자와의 정상적인 거래에서 형성되는 가격이 기준이나 그런 거래 실례가 없으면 공신력 있는 감정기관의 감정가액도 시가로 볼 수 있다. 기업은행에 대한 임대 사례는 일반적으로 거래된 시가라고 단정할 수 없어 시가가 불분명한 경우이므로 감정가액을 시가로 본 원심을 지지하고 과세관청의 상고를 기각하였다"
+ },
+ {
+  "id": "2006두2565-1",
+  "case": "2006두2565",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20081224, kind := some .consideration, nature := some .price",
+  "old_note": "복권판매대행 용역의 과세표준은 그 대가로 받은 판매대행수수료 상당액이다. 원고와 중간도매상 사이의 계약이 판매대행 용역의 위탁이 아니라 단순한 복권판매계약이라면 과세표준은 중간도매상에 대한 판매가액과 재단 인수가액의 차액이 되는데, 원심이 계약의 성질을 충분히 심리하지 않고 액면가와 인수가액의 차액 전부를 대가로 보았다고 하여 파기환송하였다(대법원 방향은 "
+ },
+ {
+  "id": "2007두10389-7",
+  "case": "2007두10389",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20001228, kind := some .nonMonetary, method := some .receivedValue, goods := some false, valuationSound := some false",
+  "old_note": "금전 이외의 대가를 받은 경우 과세표준은 받은 현물의 가액이 아니라 공급한 용역의 시가이므로, 과세관청이 협찬품의 가액을 기준으로 협찬품 광고게재 용역의 과세표준을 산정한 것은 위법하다는 원심을 지지하였다(과세관청 상고 기각)."
+ },
+ {
+  "id": "2007두7505-1",
+  "case": "2007두7505",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990101, kind := some .lowPrice, method := some .formula, goods := some false, related := some true, gratuitous := some false, undulyLow := some true, comparableExists := some false, valuationSound := some true",
+  "old_note": "지료의 연수익률이 공시지가 기준 0.57~0.81%로 정기예금이자율에 비해 현저히 낮아 부가가치세 부담을 부당하게 감소시킨 것이고, 원고가 든 인접 토지 임대사례는 유사 거래사례가 아니다. 2003. 1. 1. 시행 시행령을 준용하여 법인세법 시행령 제89조 제4항 제1호의 방식으로 산정한 금액은 인근 유사토지의 실제 임대사례가 없는 이 사건에서 객관적이고"
+ },
+ {
+  "id": "2008두12986-1",
+  "case": "2008두12986",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20060208, kind := some .consideration, nature := some .costPass, customerBurden := some false, separatelyCollected := some false",
+  "old_note": "원고는 대행사업비를 총액으로 일괄 지급받아 전체를 수입으로 회계처리하였고 인건비 대상 직원도 원고 소속이다. 시설비·인건비·경비는 광역시를 위하여 지출을 대행하는 것이 아니라 용역 수행 과정에서 원고의 계산으로 지출하는 것이므로 대행사업비 전체가 용역의 대가로서 과세표준이 되고, 예산 승인 등 통제를 받는다는 사정만으로 대가관계를 부정할 수 없다는 원심을 "
+ },
+ {
+  "id": "2008두18939-1",
+  "case": "2008두18939",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20010101, kind := some .nonMonetary, method := some .receivedValue, goods := some false, valuationSound := some false",
+  "old_note": "금전 이외의 대가를 받는 경우이므로 각 과세기간별로 그 과세기간에 실제로 공급한 토지임대용역 중 휴게소 등과 대가관계가 있는 부분의 시가를 합산하여야 한다. 이와 달리 이전받기로 한 휴게소 등의 신축원가 중 과세기간 대응분을 합산한 처분은 위법하다고 하여 원심 결론을 유지하였다(과세관청 상고 기각)."
+ },
+ {
+  "id": "2009두10901-1",
+  "case": "2009두10901",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20030101, kind := some .consideration, authorityIncludes := false, nature := some .importBase, customsCollected := some true",
+  "old_note": "세관장이 부가가치세를 징수한 경우 공급자는 원래의 공급가액에서 수입에 대한 과세표준 해당액을 공제한 금액을 합계표의 공급가액으로 적어야 한다. 받은 대가 합계액과 수입 과세표준 합계액이 같아 적어야 할 공급가액은 0원인데 2,682,733,000원으로 적었으므로 공급가액을 사실과 다르게 기재한 경우라고 하여, 처분이 위법하다고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2011두8178-1",
+  "case": "2011두8178",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20050915, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some true, taxPeriod := some 20052, adjustDate := some 20051130",
+  "old_note": "에누리액에는 공급조건에 따라 공급이 이루어지지 않았음을 이유로 공급 후에 당초 공급가액에서 차감되는 금액도 포함된다. 유치권 행사로 임대용역을 제대로 공급하지 못해 면제한 차임 2,010만 원은 에누리액이고 면제합의일이 속하는 2005년 제2기 공급가액에서 차감되어야 하므로 이를 포함한 처분 부분은 위법하다고 하여 원심을 파기환송하였다."
+ },
+ {
+  "id": "2011두8178-2",
+  "case": "2011두8178",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20050901, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some true, taxPeriod := some 20052, adjustDate := some 20061220",
+  "old_note": "이 차임도 에누리액이지만 면제합의일인 2006. 12. 20.이 속하는 2006년 제2기의 총공급가액에서 차감되어야 한다고 하여, 2005년 제2기 처분 중 이 부분에 관한 원고의 상고이유는 받아들이지 않았다."
+ },
+ {
+  "id": "2011두8178-3",
+  "case": "2011두8178",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070410, kind := some .consideration, nature := some .damages, inExchange := some false",
+  "old_note": "보증금 잔액은 임차인의 원상회복의무 이행에 갈음하여 손해배상금 명목으로 받은 것이고 원고 등이 임차인에게 철거용역을 제공한 바도 없으므로 이를 2007년 제1기 과세표준에 포함한 처분은 위법하다는 원심을 지지하였다(과세관청 상고 기각)."
+ },
+ {
+  "id": "82누451-1",
+  "case": "82누451",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19831213, kind := some .consideration, nature := some .price, received := some false",
+  "old_note": "원심은 원고들이 1상자당 2,260원의 판매계산서·세금계산서를 발행하고 그 금액만 입금받았으며 배달원들이 원고들 모르게 팁·수수료 명목의 웃돈(1상자당 2,800원 이상 수령)을 받아 임의 소비한 사실을 인정하였다. 대법원은 그 초과 금전은 원고들이 재화 공급의 대가로 수령한 금전이 아니므로 공급가액은 2,260원을 기초로 산출하여야 한다는 원심을 지지하였"
+ },
+ {
+  "id": "81누412-1",
+  "case": "81누412",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19780701, kind := some .consideration, nature := some .damages, inExchange := some false",
+  "old_note": "원심은 계약보증금이 기준가격에 묶인 물품대금을 관세환급금 상당액만큼 더 받은 것으로서 실질상 물품대금의 일부라고 보았으나, 대법원은 매수업체 중 상당수가 수출하여 보증금을 찾아간 사실 등에 비추어 그렇게 보기 어렵고, 계약보증금은 명목 여하에 불구하고 연강선재 공급과 대가관계에 있는 대금의 일부가 아니라고 하여 파기환송하였다. 임의처리 시기는 1978년 하"
+ },
+ {
+  "id": "82누465-1",
+  "case": "82누465",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19770101, kind := some .reduction, reduction := some .priceCut, afterSupply := some true, taxPeriod := some 19771",
+  "old_note": "원심은 납품 후 15~20일 뒤 견적서에 의한 단가 타협으로 가격이 정해지는 거래에서, 매수인이 견적가격 과다를 이유로 도색비용 상당액을 삭감하여 원고가 나머지 대금에만 세금계산서를 발행하고 도색비용은 가매출로 기장하였다가 1978년 결산 시 결손처분한 사실을 인정하고, 그 금액은 공급가액에 포함된 것이 아니라고 하였으며 대법원이 이를 지지하였다. 납품 시"
+ },
+ {
+  "id": "84누264-1",
+  "case": "84누264",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19850723, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "대법원은 수출업자가 정부로부터 환급받아 원고에게 지급한 관세환급금은 원고가 공급한 수출품의 원자재 원가에 포함된 것으로서 공급재화의 대가를 구성하는 일부이므로 과세표준에 포함되고(영세율 적용), 내국신용장 대금액에 포함되지 않은 것은 환급액을 미리 확정할 수 없었기 때문일 뿐이라고 하여 같은 취지의 원심을 지지하였다. 과세기간은 판결문에 없다. 이중 산입 "
+ },
+ {
+  "id": "85누514-1",
+  "case": "85누514",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19820217, kind := some .lowPrice, method := some .comparable, goods := some true, related := some true, gratuitous := some false, undulyLow := some false",
+  "old_note": "피고는 다른 거래처 판매가 9,739,000원과의 차액 3,299,000원에 과세하였으나, 원심은 매수인이 최종소비자가 아니어서 대리점이 아닌 업자에게 판매하는 가격인 6,440,000원(부가가치세 별도)으로 팔았고 매수인은 이를 실수요자에게 8,854,090원에 납품한 사실을 인정하고, 그 가격이 시가보다 현저하게 낮은 대가라고 인정할 자료가 없다고 하였"
+ },
+ {
+  "id": "86누10-1",
+  "case": "86누10",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19810101, kind := some .reduction, reduction := some .priceCut, afterSupply := some true, taxPeriod := some 19811",
+  "old_note": "원심은 수정계약상 원고가 받을 수입금을 도급금액에서 상대방 공급 자재대금 178,574,385원을 뺀 66,425,615원으로 확정하고, 공사 완공(1981. 6. 하순)을 공급시기로 보아 1981년 제1기 조세채무가 성립하였으며 그 뒤 소송에서 일부 화해로 공사대금이 감액되었더라도 이미 성립한 조세채권에 영향이 없다고 하였고 대법원이 이를 지지하였다. 화"
+ },
+ {
+  "id": "86누229-1",
+  "case": "86누229",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19861125, kind := some .landBuilding, splitStated := some true",
+  "old_note": "분양계약서에 토지평수 및 공급가액이 따로 표시되어 있어 총대금 중 건물공급가액과 토지공급가액의 구분이 분명하고 그 가액은 실지거래가액으로 인정되므로, 시행령 제48조의2 제3항 단서의 안분계산을 적용한 처분은 추계결정 요건을 결여하여 위법하다고 한 원심을 대법원이 지지하였다. 공급시기와 신고·안분 금액은 판결문에 없다."
+ },
+ {
+  "id": "84누465-1",
+  "case": "84누465",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19870210, kind := some .nonMonetary, method := some .cost, goods := some false, valuationSound := some true, reclamation := some false",
+  "old_note": "대법원은 원고가 건물을 완공하여 준공검사를 받고 재단법인 명의로 보존등기까지 마쳐 준 것은 용역의 공급이고 그 대가로 건물 일부의 사용권을 취득하였으므로 법 제13조 제1항 제2호에 따라 용역의 시가 즉 공사비 총액 1,749,194,813원이 과세표준이 된다고 하여, 공사비 총액을 과세표준으로 한 처분을 적법하다고 본 원심을 지지하였다. 임대보증금 14억"
+ },
+ {
+  "id": "86누532-1",
+  "case": "86누532",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19870310, kind := some .lowPrice, method := some .other, goods := some false, related := some true, gratuitous := some false, undulyLow := some false",
+  "old_note": "원심은 원고가 받은 보증금 및 임대료가 국세청 예규(1984. 12. 20.자 부가 1265-15018, 특수관계자에게 무상 제공한 토지용역의 과세표준 산식)로 산출한 임대료 시가에 비추어 낮다는 이유만으로는 조세 부담을 부당하게 감소시킬 것으로 인정되는 시가보다 현저하게 낮은 대가를 받았다고 할 수 없다고 하여 처분을 위법하다고 하였고 대법원이 이를 지지"
+ },
+ {
+  "id": "86누647-1",
+  "case": "86누647",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19870512, kind := some .landBuilding, splitStated := some true",
+  "old_note": "원심은 추계결정 요건이 될 자료가 없고, 분양계약서에 토지평수 및 공급가액이 따로 표시되어 건물공급가액과 토지공급가액의 구분이 분명하며 그 가액은 실지거래가액으로 인정된다고 하여, 시행령 제48조의2 제3항 단서를 적용한 처분은 과세표준 산정방법을 그르쳐 위법하다고 하였고 대법원이 이를 지지하였다. 공급시기와 신고·안분 금액은 판결문에 없다."
+ },
+ {
+  "id": "86누863-1",
+  "case": "86누863",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19790101, kind := some .lowPrice, method := some .other, goods := some false, related := some true, gratuitous := some true, realEstateLease := some true, valuationSound := some false",
+  "old_note": "피고는 1979년도부터 1984년 1기분까지 토지 임대료 상당액을 '점포 총임대료 × 토지 시가표준액 ÷ (토지 시가표준액 + 점포 시가표준액)'으로 계산하였으나, 대법원은 토지 임대료와 지상건물 임대료가 반드시 정비례하지 않고 건물 자체 요인에 좌우되는 건물 시가표준액까지 기초로 삼게 되어 부당함이 명백하므로 합리적인 방법이 아니라고 하여, 처분을 위법하"
+ },
+ {
+  "id": "86누874-1",
+  "case": "86누874",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19870512, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "원고(삼성전자 대리점)가 신용판매 시 출고가격과 대리점 이익을 합한 소비자가격에 수금수수료를 가산한 금액으로 판매하고 수금은 본사가 대행한 사실을 전제로, 수금수수료도 원고의 과세표준에 포함된다고 본 원심을 정당하다고 하였다. 본사가 수금수수료를 자기 수입으로 하는 것은 본사가 대리점에 수금이라는 별개 용역을 제공하고 대리점이 대가를 지급하는 것일 뿐이라고"
+ },
+ {
+  "id": "86누510-2",
+  "case": "86누510",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19871028, kind := some .lowPrice, method := some .other, goods := some false, related := some true, gratuitous := some false, valuationSound := some false",
+  "old_note": "원심은 가정판단으로, 피고가 법적 구속력도 합리성도 없는 국세청 업무지시·예규 지시공문만에 의하여 토지 위에 건축한 건물을 타에 임대하여 얻은 총임대료를 기준으로 삼은 것은 정상적인 거래에 의하여 형성되는 가격이라고 볼 수 없다고 하여 과세처분 취소를 명하였고, 대법원은 이를 정당하다고 하였다. 임대료가 실제로 현저히 낮은지, 유사 거래 실례가 있는지는 판"
+ },
+ {
+  "id": "87누718-1",
+  "case": "87누718",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19871110, kind := some .lowPrice, method := some .other, goods := some false, related := some true, gratuitous := some false, undulyLow := some false",
+  "old_note": "원고가 특수관계 있는 합명회사에 토지를 임대하고 받은 전세보증금 가격이 국세청 예규(특수관계자에게 무상으로 제공한 토지용역의 과세표준 산식)로 산출한 임대료 시가에 비추어 낮다는 이유만으로는 조세부담을 부당하게 감소시킬 것으로 인정되는 시가보다 현저하게 낮은 대가를 받았다고 할 수 없다고 하여, 그 산식에 따른 과세처분을 위법하다고 한 원심을 정당하다고 하"
+ },
+ {
+  "id": "86누801-1",
+  "case": "86누801",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19871124, kind := some .lowPrice, method := some .other, goods := some false, related := some true, gratuitous := some false, undulyLow := some false, comparableExists := some true, valuationSound := some false",
+  "old_note": "피고가 국세청 업무지시 산식으로 산정한 토지 임대료 시가는 특수관계 회사가 토지 위에 건축한 건물의 총임대료를 기준으로 하여 건물 면적에 따라 토지 임대료가 증감되는 부당한 결과가 되므로 특수관계 없는 자와의 정상적인 거래에서 형성되는 임대가격이라고 볼 수 없다고 하여 과세처분을 위법하다고 한 원심을 정당하다고 하였다. 또한 원고가 받은 임대료는 인근 토지"
+ },
+ {
+  "id": "87누628-1",
+  "case": "87누628",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19830101, kind := some .lowPrice, method := some .other, goods := some false, related := some true, gratuitous := some false, valuationSound := some false",
+  "old_note": "원고가 받은 임대료가 국세청 예규(84.12.15.자 부가 1265.2-2667) 산식으로 산출된 가격에 비추어 낮다는 이유만으로 부당하게 낮은 대가를 받은 것으로 보고 그 산출가격을 과세표준으로 한 과세처분은 정상적인 거래가격을 기준으로 한 것이 아니어서 위법하다고 한 원심을 정당하다고 하였다(이 부분 피고 상고 기각). 처분 대상은 1983년 1기~19"
+ },
+ {
+  "id": "87누181-1",
+  "case": "87누181",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19880913, kind := some .lowPrice, method := some .other, goods := some false, related := some true, valuationSound := some false",
+  "old_note": "피고가 정상거래 가격 기준 또는 토지의 지목·위치·주위환경·이용상황·유사토지 적정거래가능가격 등을 참작하는 방법에 의하지 않고 법적 구속력도 합리성도 없는 국세청 예규 지시공문만을 따라 산정한 것은 정상적인 거래에 의하여 형성되는 가격이라고 볼 수 없다고 한 원심을 정당하다고 하였다. 판결문에는 임차인과의 구체적 관계, 받은 임대료, 과세기간이 나오지 않고"
+ },
+ {
+  "id": "88누1417-2",
+  "case": "88누1417",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19891010, kind := some .consideration, nature := some .lateInterest",
+  "old_note": "관리비 납부를 지체하면 10분의 1의 연체료를 가산 징수하기로 한 것은 관리비 지급을 제때 하지 않은 데 대한 사적 제재로서 위약벌의 성격을 가지고, 이러한 연체료는 상가점포 관리용역의 공급과 대가관계에 있는 금전이 아니어서 과세표준에 포함되지 않는다고 한 원심을 정당하다고 하였다. 관리비는 1980.1.18. 총회에서 정해졌고 관리업무는 1980.10.3"
+ },
+ {
+  "id": "89누2332-1",
+  "case": "89누2332",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19790302, kind := some .consideration, nature := some .price, received := some false",
+  "old_note": "피고가 누락으로 인정한 ① 주기관 공급가액 차액 10,151,670원(1979.3.2. 판매), ② 크레인 대금 중 기장누락 22,700,000원(1979.6.18.), ③ 추가공사비 10,000,000원(1979.7.9. 수령), ④ 주기관·보조기관 공급가액 16,328,600원, ⑤ 주기관 2대 26,000,000원 및 부품 3,290,450원, ⑥ 주"
+ },
+ {
+  "id": "89누2332-2",
+  "case": "89누2332",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19891212, kind := some .nonMonetary, method := some .receivedValue, goods := some true, valuationSound := some false, reclamation := some false",
+  "old_note": "원고가 100톤급 저인망 어선 2척 건조계약(1978.9.20.)의 대가 일부로 해체선 2척을 해체한 고철을 인도받고(1978.12.22.경 전량 해체) 기장누락한 사안에서, 해체선 선체가액은 선체로서의 가격이 아니라 시중 고철 거래단가에 따라 5,995,000원(109,000kg×55원)으로 평가하여야 하고 이를 관세감정가액 14,339,070원으로 평가"
+ },
+ {
+  "id": "89누2332-3",
+  "case": "89누2332",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19790925, kind := some .consideration, nature := some .price",
+  "old_note": "원심은 피고 주장에 부합하는 증거를 배척하였으나, 대법원은 원고 회사에서 발견된 메모·장부 등에 의하더라도 기장한 20,000,000원을 훨씬 초과하는 수입이 있었음이 인정된다고 하면서 원심이 해체작업에 따른 수입을 더 심리하여 밝혔어야 한다고 하여 이 부분을 파기환송하였다(1979년 2기, 1980년 1·2기, 1981년 2기 부가가치세 및 1979·19"
+ },
+ {
+  "id": "89누2332-4",
+  "case": "89누2332",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19891212, kind := some .consideration, nature := some .price, received := some false",
+  "old_note": "원고가 한진상운으로부터 도급받은 선박을 건조하면서 한진상운이 수입하여 공급한 외자재를 사용하였고 그 가액 상당 323,535,962원을 총 선박건조계약대금에서 공제하기로 합의한 사실을 전제로, 그 외자재 가액은 과세표준에 포함할 것이 아니라고 한 원심을 정당하다고 하였다. 공급시기는 판결문에 없다."
+ },
+ {
+  "id": "89누169-1",
+  "case": "89누169",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19840101, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "피고 소속 공무원들이 수분양자들을 상대로 실지조사하여 얻은 자료는 그 성립·내용의 진정함을 인정할 수 있어 과세근거자료로 삼을 수 있고, 이에 의하면 원고 제출 장부 등의 기재는 허위여서 경정사유에 해당한다고 하여, 제1형 점포에 관하여 확인된 가액을 실지거래가액으로 본 원심을 정당하다고 하였다. 분양은 1984.4.경부터 1985. 사이에 이루어졌고 신고"
+ },
+ {
+  "id": "89누169-2",
+  "case": "89누169",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19840101, kind := some .landBuilding, splitStated := some false",
+  "old_note": "제1형 점포는 원고 제출 장부·증빙서류의 기재가 허위여서 경정사유에 해당하고, 이 경우 토지 공급가액과 건물가액은 시행령 제48조의2 제3항의 적용대상이 된다고 하여, 과세시가표준액에 의한 안분계산을 정당하다고 본 원심을 지지하였다(원고 나머지 상고 기각). 감정평가나 금액은 판결문에 없다."
+ },
+ {
+  "id": "89누169-3",
+  "case": "89누169",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19840101, kind := some .landBuilding, splitStated := some true",
+  "old_note": "제3형 점포는 원고가 토지 공급가액과 건물가액을 구분하여 세금계산서를 발행하고 장부에 기장하였고 그 기재가 허위라고 볼 자료가 없으며 피고도 그 분양가액을 실지거래가액으로 인정하면서 구분 기재만 무시한 것이므로, 시행령 제48조의2 제3항의 적용대상이 아니고 경정사유에도 해당하지 않는다고 하였다. 안분계산이 적법하다고 본 원심(구분에 부합하는 증거를 믿지 "
+ },
+ {
+  "id": "89누169-4",
+  "case": "89누169",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19840101, kind := some .lowPrice, method := some .comparable, goods := some true, related := some true, comparableExists := some false, valuationSound := some false",
+  "old_note": "제2형 점포와 권형점포는 위치·구조·면적이 반드시 같지 않고 사용목적도 판이하며 분양시기도 차이가 있으므로 권형점포의 거래가액을 제2형 점포의 시가로 삼을 수 없다고 한 원심을 정당하다고 하였다(피고 상고 기각). 제2형 점포의 실제 분양대가와 그 대가가 현저히 낮은지에 관한 판단은 판결문에 없다. 법인세 부당행위계산과 공통된 쟁점이다."
+ },
+ {
+  "id": "89누3267-1",
+  "case": "89누3267",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19841217, kind := some .consideration, nature := some .price, received := some false",
+  "old_note": "피고는 계약서상 매매대금 1,889,000,000원 외에 매수인이 인수한 채무 504,655,520원도 매매대금의 일부라고 보아 총액을 2,393,655,520원으로 인정하였고 원심도 같았다. 대법원은 인수채무는 원래 병원설립위원회의 채무로서 원고와 무관하고, 원고와 한인의료재단 사이의 매매대금은 1,889,000,000원이며 채무인수금은 매매대금과 별도로"
+ },
+ {
+  "id": "89누3656-2",
+  "case": "89누3656",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19860801, kind := some .nonMonetary, method := some .cost, goods := some false, valuationSound := some true, reclamation := some false",
+  "old_note": "원고는 건설용역 제공의 대가로 금전이 아니라 사용료 총액이 휴게소 건물 감정평가액에 달할 때까지의 무상사용권을 취득한 것이므로 과세표준은 법 제13조 제1항 제2호에 의하여 용역의 시가, 즉 공사비 총액(1,528,172,203원)이 된다고 한 원심을 정당하다고 하였다. 판결문에 공급시기라는 표시는 없고, event_date는 준공검사일(1986.8.1.)"
+ },
+ {
+  "id": "90누2017-2",
+  "case": "90누2017",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19880208, kind := some .nonMonetary, goods := some true, reclamation := some false",
+  "old_note": "원고는 캐노피 공급대가로 금전이 아니라 사용료 총액이 기부가액에 달할 때까지의 무상사용권을 취득하였으므로 과세표준은 법 제13조 제1항에 의하여 그 재화의 시가가 되고 사용료 상당액 중 1년분을 과세표준으로 할 것은 아니라고 한 원심을 정당하다고 하였다. 피고가 시가를 구체적으로 어떤 금액·방법으로 산정하였는지와 그 합리성에 관한 판단은 판결문에 없다(va"
+ },
+ {
+  "id": "90누9339-1",
+  "case": "90누9339",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19910423, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "원고가 임차인으로부터 받은 임대분양금을 임대분양기간 월수로 나누어 매월 균등 공제처리하여 기간 종료 후 반환할 필요가 없도록 하고 매월 공제액에 대한 부가가치세는 임차인이 부담하기로 약정하였다면, 매월 공제하는 월세 상당액은 과세대상이 되고, 점용허가를 받아 임대하고 임대보증금을 받은 경우가 아니어서 건설비 상당액을 임대보증금으로 보지 않는다는 시행령 조항"
+ },
+ {
+  "id": "91누8104-1",
+  "case": "91누8104",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19920428, kind := some .consideration, nature := some .tip, tipStated := some false, tipPaid := some true, tipBooked := some false, tipIsWage := some true",
+  "old_note": "원심은 캐디가 원고와 고용관계 없이 독립적으로 용역을 공급하고 원고는 봉사료를 대신 받아 전달할 뿐이라고 보아 봉사료를 과세표준에 포함시킨 처분을 위법하다고 하였다. 대법원은 원고가 동업자 간 협의로 봉사료 금액을 정하고 정액 봉사료를 회비에 가산하여 시설이용료와 구분 없이 일괄 납부받았으며 영수증에 봉사료를 별도로 기재하지 않은 사실이 인정되고, 캐디 서"
+ },
+ {
+  "id": "92누9715-3",
+  "case": "92누9715",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930727, kind := some .consideration, nature := some .importBase",
+  "old_note": "보세구역 내에서 재화를 공급하고 공급받은 자가 이를 수입하여 공급과 수입이 모두 과세대상이 되는 경우 공급의 과세표준은 수입 과세표준 금액을 제외한 나머지가 되므로, 원고의 국내조달 기자재 공급 과세표준에서 소외회사의 외국조달 부품 수입 과세표준 상당액은 제외되어야 하고 이는 그 수입에 부가가치세가 면제되는지와 상관없다고 하여 피고의 상고를 기각하였다. 원"
+ },
+ {
+  "id": "96누13-1",
+  "case": "96누13",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19880701, kind := some .consideration, nature := some .costPass, separatelyCollected := some true",
+  "old_note": "임대사업자가 임차인으로부터 월 임료 등과 구분하여 편의상 함께 수령하는 관리비 명목의 전기료·수도료·냉난방료·청소비·경비비 등은 공공요금 등의 납입 대행이거나 다른 용역의 대가여서 임대용역의 과세표준에 포함되지 않는다고 하여, 순수 임대용역의 시가 산정에서 관리비가 포함되지 않는다고 본 원심을 정당하다고 하였다(피고 상고 기각). 이 사건에서는 저가 임대의"
+ },
+ {
+  "id": "96누13-2",
+  "case": "96누13",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19880701, kind := some .lowPrice, method := some .comparable, goods := some false, related := some true, gratuitous := some false, undulyLow := some true, comparableExists := some true, valuationSound := some true",
+  "old_note": "원고는 1988.10. 원고와 가족을 주주로 한 소외 1 회사를 설립하여 부동산 전체를 보증금 3억 원(1992.1.1. 6억 원)에 임대하고 소외 1 회사는 종전 임차인들에게 전대하였다. 원심은 소외 1 회사가 수령한 임대료가 특수관계 없는 자와의 정상적인 거래에서 형성된 가격으로서 시가이고, 원고가 받은 임대료는 그 20~30%에 불과하여 현저하게 낮으"
+ },
+ {
+  "id": "97누15722-1",
+  "case": "97누15722",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19971209, kind := some .consideration, nature := some .lateInterest",
+  "old_note": "아파트 분양업체가 수분양자들이 중도금과 잔금을 약정기일에 지급하지 않으면 지체된 금액에 대하여 지체 기간 동안 일정 연체요율에 의한 연체료를 가산하여 받기로 약정하고 그에 따라 대금과 연체료를 받아 온 경우, 그 연체료는 아파트 공급과 대가관계에 있는 금전이 아니어서 과세표준에 포함되지 않는다고 한 원심을 판례에 따른 것으로 정당하다고 하였다(환급거절처분 "
+ },
+ {
+  "id": "97누14927-2",
+  "case": "97누14927",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990709, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "원고가 회원들로부터 받은 식대 및 회비 등(탈퇴 시 반환되지 않는 가입비, 기여금, 최저부담금, 월회비)은 식당·운동시설 등을 사용하게 하는 용역과 경제적 대가관계가 있으므로, 과세표준에는 이미 신고·납부한 식대뿐 아니라 회비 등도 포함된다고 하여 과세처분이 적법하다고 본 원심의 결론을 정당하다고 하였다. 탈퇴 시 반환되는 정회원 가입비는 제외된다(판결요지"
+ },
+ {
+  "id": "2013두19615-1",
+  "case": "2013두19615",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130606, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true",
+  "old_note": "파기환송. 원심은 원고와 대리점 사이에 보조금만큼 할인 판매하기로 하는 약정이 있다고 보기 어렵다고 보아 에누리액이 아니라 공급가액에 포함된다고 판단했으나, 대법원은 대리점이 보조금 지원 요건을 갖춘 가입자에게 보조금 상당액만큼 할인 판매하는 것을 조건으로 단말기 공급가액에서 보조금 상당액을 감액하여 결제하기로 하는 약정이 있었고 보조금 상당액은 공급가액에"
+ },
+ {
+  "id": "2014두144-1",
+  "case": "2014두144",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060101, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false",
+  "old_note": "상고기각. 원심은 위탁매매관계에서 상품구매자가 할인쿠폰 등에 의하여 할인된 가격을 상품의 대가로 지급했고 할인액은 상품의 판매가격 자체를 인하한 것으로서 공급조건에 따라 통상의 상품가격에서 직접 공제되는 에누리액이라고 보아, 할인액의 실질을 홈쇼핑업체가 구매자를 대신하여 지급한 판매대금으로 본 과세처분이 위법하다고 판단했고 대법원은 이를 수긍함. 판매수수료"
+ },
+ {
+  "id": "2014두298-1",
+  "case": "2014두298",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060101, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false",
+  "old_note": "상고기각. 원심은 공제액이 용역계약상 '판매회원은 프로모션에 동의하고 할인금액만큼 상품판매 가격을 인하한다'는 용역제공의 조건에 따라 서비스 이용료에서 직접 공제되는 에누리액이고, 공제액의 발생 근거·적용사유·공제 액수 등에 관한 사전적 합의가 있었다고 보아, 이를 원고가 구매회원을 대신해 지급한 판매대금 내지 판매촉진비로 본 처분이 위법하다고 판단했고 대"
+ },
+ {
+  "id": "2015두58959-1",
+  "case": "2015두58959",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20090101, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false",
+  "old_note": "전원합의체, 파기환송. 원심은 쟁점금액이 1차 거래 이후 제공되는 장려금 또는 이와 유사한 금액으로서 2차 거래의 공급가액에 포함된다고 보아 경정거부처분이 적법하다고 했으나, 다수의견은 포인트·증정 상품권은 사전 약정에 따라 할인받을 수 있는 지위를 수치화한 것에 불과하고 그에 따른 공제액은 미리 정해진 결제 조건에 따라 공급가액을 직접 공제·차감한 에누리"
+ },
+ {
+  "id": "2017두55329-1",
+  "case": "2017두55329",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080701, kind := some .subsidy, fundedBySubsidy := some true, supplierIsGrantee := some true, linkedToSupply := some false",
+  "old_note": "파기환송. 과세관청은 보상액을 과세표준에 가산한 것이 아니라, 원고가 철도이용객에게 제공하는 서비스 비용을 국가가 대신 부담한 것(비과세대상 용역의 공급대가·수입금액)으로 보아 공통매입세액 안분에 반영했음. authority_position은 '공급의 대가로 보았다'는 뜻에서 include로 적었으나 과세표준 산입 처분은 아님에 유의. 원심은 보상액을 비과"
+ },
+ {
+  "id": "2016두48362-2",
+  "case": "2016두48362",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080101, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "대법원은 가맹본부가 월 매출총이익 중 가맹정산금을 제외하고 수취하는 금액은 원칙적으로 가맹용역의 대가이고, 가맹점사업자를 대신하여 유지보수업체로 하여금 시설물을 유지보수하게 한 것도 가맹용역 공급의 일환이며, 공제되는 유지보수비는 이익배분의 성격을 가지므로 가맹정산금 계산 시 공제한 유지보수비도 가맹용역의 금전적 대가에 가산해야 한다고 봄. 유지보수비를 매"
+ },
+ {
+  "id": "2016두48362-3",
+  "case": "2016두48362",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080101, kind := some .consideration, nature := some .price, received := some false",
+  "old_note": "파기환송. 원심은 가맹본부가 위탁가맹점사업자들에게 유지보수 및 임대 용역과 전기를 공급했다고 보아 그 대가 상당액을 과세표준에 포함해야 한다고 했으나, 대법원은 유지보수비 등은 이익배분의 성격을 가진 것으로서 위탁판매수수료 산정 시의 차감 항목에 불과하고, 가맹본부가 유지보수비 등과 관련하여 별도의 재화·용역을 공급한다거나 그 차감 항목이 그 대가에 해당한"
+ },
+ {
+  "id": "2016두48362-4",
+  "case": "2016두48362",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080701, kind := some .consideration, nature := some .price, received := some false",
+  "old_note": "파기환송. 과세관청은 위탁가맹점사업자들이 수수료에서 유지보수비 등을 공제함으로써 그만큼 매출액을 누락했다고 보았으나, 대법원은 위탁가맹계약의 경우 가맹점사업자가 제공하는 위탁판매용역의 대가는 원칙적으로 이익배분액과 유지보수비 등을 공제하는 산정방식에 따른 금액으로 보아야 한다고 하여 차감 전 금액을 과세표준에 포함해야 한다는 원심 판단을 배척함. 나머지 원"
+ },
+ {
+  "id": "2018두57063-1",
+  "case": "2018두57063",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110101, kind := some .consideration, nature := some .costPass, customerBurden := some true, separatelyCollected := some true, atCost := some true",
+  "old_note": "파기환송. 원고는 전기요금을 포함해 신고·납부한 뒤 대납 전기요금의 매입세액 공제를 구하는 경정청구를 했고 과세관청은 세금계산서가 폐업자와의 거래에 관한 것이고 공급시기 뒤에 발급되었다는 이유로 거부함(결과적으로 전기요금이 과세표준에 포함된 상태 유지). 원심은 전기요금 대납업무가 건물 신축회사로부터 받기로 한 도급관리비와 대가관계에 있다는 등의 이유로 전"
+ },
+ {
+  "id": "2017두61119-1",
+  "case": "2017두61119",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110701, kind := some .consideration, nature := some .damages, inExchange := some true",
+  "old_note": "파기환송. 원심은 위약금 등이 공급대가가 아니라 계약을 위반한 이용자로부터 받은 위약금에 불과하여 공급가액이 아니라고 했으나, 대법원은 약정에 따른 요금 등 할인은 중도 해지를 해제조건으로 하는 조건부 할인이고 위약금 등은 할인받은 금액의 반환(할인받은 금액 중 일부를 추가로 납부하는 금액)이므로 명목이 위약금이라도 전체적으로 원고의 재화 또는 용역 공급의"
+ },
+ {
+  "id": "2019두43238-1",
+  "case": "2019두43238",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110701, kind := some .reduction, reduction := some .incentive",
+  "old_note": "상고기각. 원심은 원고가 고객으로부터 통신요금을 지급받았으므로 그 전부가 공급가액이고, 포인트 적립·사용에 관한 약정 내용은 이동통신 용역의 공급조건과 아무런 관련이 없으며, 포인트는 유통성이 없고 현금과 동일한 금전적 가치가 있다고 평가하기 어려워 적립대금을 운영사에 지급하고 포인트를 적립하게 한 것만으로 통신요금 중 일정액을 고객에게 반환했다고 볼 수 "
+ },
+ {
+  "id": "2017두72935-2",
+  "case": "2017두72935",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20111230, kind := some .consideration",
+  "old_note": "상고기각. 원심은 '그 판시와 같은 이유로' 롤링커미션은 원고가 정켓들에게 반드시 지급해야 하는 돈이므로 지급하지 않았다고 보기 어렵고, 모집수수료 중 롤링커미션 해당 부분은 법인세와 부가가치세의 과세표준에 포함될 수 없다고 판단했고, 대법원은 지급 사실을 다투는 상고이유는 사실인정을 다투는 것이어서 적법한 상고이유가 아니며 원심 판단도 정당하다고 함. 대"
+ },
+ {
+  "id": "2017두69977-1",
+  "case": "2017두69977",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080901, kind := some .lowPrice, method := some .comparable, goods := some false, related := some true, gratuitous := some false, valuationSound := some false",
+  "old_note": "파기환송(원고 1 패소 부분). 원심은 임대용역의 시가를 임차 법인이 받은 전대료 상당액으로 보아 부가가치세·종합소득세 부과처분이 적법하다고 했으나, 대법원은 임차 법인이 종전과 달리 시설보수·유지업무, 세금·공과금, 세입자 분쟁 해결과 책임을 부담하기로 약정했고 약정 임대료는 이러한 비용과 책임이 고려된 것으로 보이므로, 그에 대한 고려 없이 전대료가 종"
+ },
+ {
+  "id": "2017두51983-1",
+  "case": "2017두51983",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080101, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "원고 상고 기각. 원심은 건축물 소유권을 무상으로 이전받는 것은 실질적으로 토지 임대료의 일부를 후불로 지급받는 것이라고 보아, 금전으로 받은 토지사용료만을 기초로 과세표준을 산정해야 한다는 원고 주장을 배척했고 대법원은 이를 수긍함. 금전이 아닌 건축물 소유권 이전(금전 외의 대가)의 대가관계 인정 여부 쟁점이며, 그 시가 산정방식은 쟁점 2로 따로 적음"
+ },
+ {
+  "id": "2017두51983-2",
+  "case": "2017두51983",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080101, kind := some .nonMonetary, method := some .receivedValue, goods := some false, valuationSound := some false",
+  "old_note": "피고 상고 기각(이 부분). 과세관청은 대가로 받을 건축물의 토지사용기간 만료 시점 시가(감정평가액)를 전체 토지사용기간으로 안분한 금액을 과세표준에 가산했음(받는 현물의 가액 기준이라 received_value로 적음. 그 가액 자체는 감정으로 평가). 원심은 금전으로 받은 토지사용료에 해당 과세기간 토지임대용역 중 건축물과 대가관계가 있는 부분의 시가를"
+ },
+ {
+  "id": "2017두51983-4",
+  "case": "2017두51983",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080101, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "파기환송. 원심은 실시협약 단계에서 토지사용기간 만료 후 골프장 용도로 계속 사용할 것이 확정되지 않았고 원상회복 가능성도 있어 조성비를 선수임대료로 받았다고 볼 수 없다고 했으나, 대법원은 조성비 지출로 원고 토지의 가치가 현실적으로 증가했으므로 토지에 대한 자본적 지출이고 그 조성비 상당은 토지 임대에 대한 대가이며, 가치 증가는 골프장 공사 완료 시 "
+ },
+ {
+  "id": "2018두39027-2",
+  "case": "2018두39027",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080701, kind := some .nonMonetary, method := some .receivedValue, goods := some false, valuationSound := some false",
+  "old_note": "피고 상고 기각(이 부분). 원고가 건축물 신축가액 안분액으로 신고했다가 경정청구하자, 과세관청은 감정으로 평가한 건축물의 토지사용기간 만료 시 가액을 토지사용기간으로 안분한 금액에 금전 토지사용료를 합산하여 다시 산정하고 초과분만 감액함(받는 현물의 가액 기준이라 received_value로 적음). 원심은 금전으로 받은 토지사용료와 해당 과세기간 토지임"
+ },
+ {
+  "id": "2018두39027-3",
+  "case": "2018두39027",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080701, kind := some .consideration, nature := some .price, received := some true",
+  "old_note": "원고 상고 기각. 원심은 건축물 소유권을 이전받기로 한 것은 실질적으로 토지 임대료의 일부를 후불로 지급받는 것이라고 보아, 금전으로 받은 토지사용료만을 기초로 과세표준을 정해야 한다는 원고 주장을 배척했고 대법원은 대가관계와 시가 개념에 관한 법리오해가 없다고 함. 금전 외의 대가의 대가관계 인정 여부 쟁점."
+ },
+ {
+  "id": "2017두53170-1",
+  "case": "2017두53170",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080701, kind := some .reduction, reduction := some .incentive",
+  "old_note": "상고기각. 원심은 보조금이 이동통신용역의 일정 기간 이용을 조건으로 단말기 구입비용을 지원하기 위해 지급되는 것이라는 점에 원고와 이용자 사이에 의사 합치가 있었고, 원고가 대리점에 보조금을 지급함으로써 이용자가 대리점에 지급할 단말기 대금 일부를 대신 변제한 것이며, 보조금을 이동통신용역의 공급가액에서 직접 공제하기로 하는 의사 합치가 있었다고 보기 어렵"
+ },
+ {
+  "id": "2022두33149-1",
+  "case": "2022두33149",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120701, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false, taxPeriod := some 20122",
+  "old_note": "파기환송이나 이 쟁점의 공급가액 판단은 납세자 주장대로임. 대법원은 포인트가 사전에 약정된 할인받을 지위를 수치화한 것이고, 고객은 포인트 상당액을 감액한 나머지 대금만 지급하고 단말기를 공급받았으므로 포인트 상당액은 원고(대리점)의 고객에 대한 단말기 공급가액에서 직접 공제되는 에누리액이라고 봄(원심도 같은 판단). 다만 같은 금액이 이동통신사업자의 원고"
+ },
+ {
+  "id": "2019두58766-1",
+  "case": "2019두58766",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110701, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false, taxPeriod := some 20112",
+  "old_note": "피고 상고 기각. 원심은 업무 제휴 계약에 따라 1차 거래 시 포인트를 적립해 주고 2차 거래 시 적립된 포인트로 결제대금을 할인받을 수 있도록 한 것이고 제휴사와의 정산 시기·방법은 사업상 필요에 따라 달라질 수 있는 것이므로 2015두58959 전원합의체 판결의 법리가 적용되어 제휴사포인트 사용액은 에누리액이라고 판단했고 대법원은 이를 정당하다고 함. "
+ },
+ {
+  "id": "2019두58766-3",
+  "case": "2019두58766",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110701, kind := some .reduction, reduction := some .priceCut, afterSupply := some false, taxPeriod := some 20112",
+  "old_note": "원고 상고 기각. 원심은 복지포인트 관련 거래를 실질적으로 보면 제휴사가 원고에게 복지포인트 사용액을 지급한 것은 고객이 원고로부터 공급받은 재화나 용역의 대가를 대납한 것으로 평가할 수 있다는 등의 이유로 에누리액이 아니라고 했고, 대법원은 이유 설시에 일부 부적절한 부분이 있지만 결론은 정당하다고 함. 복지포인트는 쇼핑몰 구매로 적립되지 않고 제휴사가 "
+ },
+ {
+  "id": "2020두56780-1",
+  "case": "2020두56780",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20231228, kind := some .subsidy, fundedBySubsidy := some true, supplierIsGrantee := some true, linkedToSupply := some false",
+  "old_note": "원심은 전세운임이 경상북도에 대한 열차 운행대행 용역의 대가여서 과세표준에 포함된다고 보았으나, 대법원은 전세운임이 변동비용 일부 보전 목적으로 교부된 보조금이고, 운임 매출액의 40%를 전세운임 한도로 돌려받는 구조이며, 운행 용역을 직접 공급받은 상대방은 철도이용자이므로 '용역의 공급과 직접 관련되지 아니하는 공공보조금'에 해당하여 과세표준에 포함되지 "
+ },
+ {
+  "id": "2022두49984-1",
+  "case": "2022두49984",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20120101, kind := some .consideration, nature := some .damages, inExchange := some true",
+  "old_note": "원고가 대리점에 출고가격으로 단말기를 팔고 대리점이 보조금 상당액을 깎아 이용자에게 판 경우, 이용자가 원고에게 위약금을 직접 지급한 것은 단축급부이고 원고는 대리점과의 할인판매계약에 따라 정당하게 수령한 것이므로 단말기 공급대가로서 공급가액에 포함된다고 본 원심 결론을 지지하였다(공급자 지위 이전 합의가 있다는 원심 설시는 부적절하다고 지적). 과세기간은"
+ },
+ {
+  "id": "2022두49984-2",
+  "case": "2022두49984",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120101, kind := some .consideration, nature := some .damages, inExchange := some false",
+  "old_note": "원심은 3면 계약으로 공급자 지위가 원고에게 이전되었다고 보아 이 부분 위약금도 원고의 단말기 공급대가라고 하였으나, 대법원은 원고가 제조사 유통 단말기 공급거래에 관여한 적이 없고 계약인수 합의를 인정하기 어려워(할부금 채권 양수로 볼 여지만 있음) 재화의 공급 없이 받은 이 부분 위약금은 공급가액에 포함될 수 없다고 하여 파기환송하였다. 해당 금액을 특"
+ },
+ {
+  "id": "2023두34644-1",
+  "case": "2023두34644",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20160101, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, taxPeriod := some 20161",
+  "old_note": "원심은 용역 단위가 각 숙박계약의 중개행위이므로 초과할인액은 에누리가 아닌 장려금이라고 보아 경정거부처분을 적법하다고 하였으나, 대법원은 원고와 제휴점 사이에 정산기간 동안 총판매대금 기준 수수료에서 같은 기간 할인액을 일괄 공제하기로 하는 사전 합의가 있었고 여러 거래를 통산하여 공급조건이 정해졌으므로, 실제 공제된 할인 상당액은 해당 정산기간 총수수료를"
+ },
+ {
+  "id": "2024두33914-1",
+  "case": "2024두33914",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20120101, kind := some .consideration, nature := some .price",
+  "old_note": "원심은 발급사일일분담금이 국외원천 사업소득이더라도 원천세 상당액 역시 용역의 대가로서 과세표준에 포함된다고 보았으나, 대법원은 발급사일일분담금이 당연히 국내원천소득이라고 단정하기 어려우므로 이를 전제로 원천세 상당액을 공급가액에 일률적으로 포함시킬 수 없다고 하여 파기환송하면서, 적용될 조세조약, 분담금의 법적 성격, 원천징수의무 유무를 먼저 심리하라고 하"
+ },
+ {
+  "id": "2025두33035-1",
+  "case": "2025두33035",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170401, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false, taxPeriod := some 20171",
+  "old_note": "원심은 위 시행령 조항이 유효하다는 전제에서 제3자적립마일리지에 해당하는 타사 포인트 결제액을 과세표준에 포함시킨 경정거부처분을 적법하다고 보았으나, 대법원(전원합의체, 전원일치)은 2017년 개정 전 법 제29조 제3항 제6호를 위임 근거로 하는 위 시행령 조항이 에누리액에 해당하는 제3자적립마일리지를 법률 근거 없이 제외하여 무효라고 하여 파기환송하였다"
+ },
+ {
+  "id": "2025두34707-1",
+  "case": "2025두34707",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170401, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false, taxPeriod := some 20171",
+  "old_note": "대법원(전원합의체, 전원일치)은 2017년 개정 전 법 제29조 제3항 제6호를 위임 근거로 하는 시행령 조항은 무효이므로 이에 기한 2017년 제1기분 및 제2기분 경정거부처분은 위법하다고 보아, 이 부분을 위법하다고 한 원심을 지지하고 피고의 상고를 기각하였다."
+ },
+ {
+  "id": "2025두34707-2",
+  "case": "2025두34707",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20180101, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false, taxPeriod := some 20181",
+  "old_note": "원심은 포인트 결제액이 에누리액인 이상 제3자로부터 정산금을 받았더라도 공급가액에 포함될 수 없다고 하여 이 부분 처분도 위법하다고 보았으나, 대법원은 2018. 1. 1. 시행된 개정 법 제29조 제3항 제6호가 위임 근거를 부여하여 시행령 조항(개정 전·후)이 유효하고 그 범위에서 공급가액이 확대되고 에누리액 범위는 축소되었으므로 이 부분 처분은 위법하"
+ },
+ {
+  "id": "2025두34733-1",
+  "case": "2025두34733",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170401, kind := some .reduction, reduction := some .priceCut, tiedToTerms := some true, afterSupply := some false, taxPeriod := some 20171",
+  "old_note": "원심은 포인트 사용액이 에누리액이어서 과세표준에 포함되지 않는다고 보아 경정거부처분을 위법하다고 하였고, 대법원은 위 시행령 조항이 무효라는 전원합의체 판결(2025두33035, 2025두34707)을 따라 원심 결론이 정당하다고 하여 피고들의 상고를 기각하였다(원심 이유 설시 일부는 부적절하다고 지적). 멤버십 운영사가 월별로 적립·사용 포인트 차액을 계"
+ }
+]

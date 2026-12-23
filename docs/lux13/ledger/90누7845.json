@@ -1,0 +1,147 @@
+{
+ "case": "90누7845",
+ "area": "lux13",
+ "module": "C90Nu7845",
+ "source": "세무/대법원/대법원_1991-02-22_90누7845.md",
+ "source_sha256": "60d3e88f33c0447cb808fa5042afd4b60048022d0d96a394c4755597dca603d8",
+ "court": "대법원",
+ "date": "1991-02-22",
+ "title": "취득세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "지방세법 제112조 제2항, 같은법시행령 제84조의3 제1항 제2호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 원고 소송대리인 변호사 최종백",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 서울특별시 성북구청장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1990.8.22. 선고 90구3708 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "지방세법 제112조 제2항같은법시행령 제84조의3 제1항 제2호에 의하면 고급주택은 사치성 재산이므로 그 취득에 관하여는 일반의 경우보다 그 취득세율을 높게 하고 다만 그 고급주택을 주거 이외의 용도에 공할 목적으로 승계취득하는 경우에는 중과세율을 적용하지 아니하도록 규정하고 있는바, 고급주택을 주거 이외의 용도에 공할 목적으로 승계취득한 것에는 그 주택을 멸실시키기 위하여 취득하는 경우도 이에 해당한다 할 것이나 위와 같은 목적으로 승계취득하였는지의 여부는 그 실제취득 당시의 당해취득자의 의사를 객관적, 합리적으로 판단하여 해석하여야 할 것이다(당원 1989.10.10. 선고 89누138 판결참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "이 사건에 있어서 원심이 이 사건 주택의 취득이 위에서 본 지방세법시행령 단서규정에 해당한다는 원고의 주장을 배척함에 있어 설시한 이유는 원고가 이 사건 주택의 취득당시의 전후의 사정에 비추어 주거 이외의 용도에 공할 목적으로 이 사건 주택을 취득한 것이 아니라고 판시한 것이지 주택의 멸실이 주거 이외의 용도에 해당하지 아니한다고 판시한 것이 아니므로 거기에 소론이 지적하는 바와같은 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그리고 기록에 의하여 살펴보면 원심의 증거취사와 이 사건 주택의 취득에 관한 사실인정은 수긍이 가고 거기에 채증법칙위반으로 인한 사실오인의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "논지는 모두 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 박우동(재판장) 배석 김상원 윤영철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "90누7845-1",
+   "set": "holdout",
+   "old_expect": "heavy",
+   "old_note": "주택을 멸실시키기 위한 취득도 주거 이외 용도 목적 승계취득에 해당할 수 있으나, 원심은 취득 전후 사정상 그런 목적이 없었다고 인정한 것이므로 정당하다고 보아 상고기각.",
+   "court_conclusion": "heavy",
+   "conclusion": {
+    "src": "s9",
+    "quote": "거기에 소론이 지적하는 바와같은 법리오해의 위법이 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "이 사건 주택의 취득이 위에서 본 지방세법시행령 단서규정에 해당한다는 원고의 주장을 배척함에 있어",
+     "prop": "w.ground = .house",
+     "note": "판결문이 처분 내용을 따로 적지 않았다. 다투어진 것이 구 시행령 제84조의3 제1항 제2호(고급주택) 단서의 적용 여부뿐이라는 구절로 처분의 근거를 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeBefore = none",
+     "note": "판결문에 '개정되기 전의 것' 표기가 없다."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.lawBefore = none",
+     "note": "판결문에 '개정되기 전의 것' 표기가 없다."
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "이 사건 주택의 취득에 관한 사실인정은 수긍이 가고",
+     "prop": "w.dwelling = true"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "원고가 이 사건 주택의 취득당시의 전후의 사정에 비추어 주거 이외의 용도에 공할 목적으로 이 사건 주택을 취득한 것이 아니라고 판시한 것이지",
+     "prop": "¬ w.nonResidentialPurpose",
+     "note": "원심의 판단을 소개한 구절이다. 대법원은 같은 문장에서 법리오해가 없다고 했고 s10에서 '원심의 증거취사와 이 사건 주택의 취득에 관한 사실인정은 수긍이 가고'라고 받아들였다."
+    }
+   ],
+   "doctrines_used": [
+    "house_purpose"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "취득일(납세의무 성립일)이 판결문에 없고 '개정되기 전의 것' 표기도 없어 적용 조문 버전을 고를 수 없다. 그래서 30일 내 용도변경 단서(1994년 이후 문언)가 적용되지 않는다는 것을 끌어낼 수 없어 ¬ Excepted w 전체는 증명되지 않는다. 선고일은 쓰지 않는다. 부분 증명은 제외 사유가 성립하려면 납세의무 성립일이 1994. 1. 1. 이후여야 한다는 것(곧 구 시행령 제84조의3 제1항 제2호 단서의 '주거 이외 용도 목적 승계취득'으로는 제외되지 않는다는 것)까지다. 원심이 본 '취득당시의 전후의 사정'의 내용도 판결문에 없다.",
+   "partial": {
+    "goal": "Excepted w → ∃ d, w.date = some d ∧ 19940101 ≤ d",
+    "proof": "intro h\nhave hg := hf.f1\nhave hd := hf.f2\nhave hl := hf.f3\ncases h with\n| housePurpose _ _ hs hp => exact absurd hp ha.a1\n| houseConvert30 _ _ hv _ =>\n  cases hdt : w.date with\n  | none => simp [DecreeV, LawV, inForce, hd, hl, hdt] at hv\n  | some d =>\n    simp only [DecreeV, LawV, inForce, hd, hl, hdt] at hv\n    rcases hv with h1 | h1 <;> exact ⟨d, rfl, Nat.le_trans (by decide) h1.1⟩\n| houseConvert60 _ _ hv _ =>\n  cases hdt : w.date with\n  | none => simp [LawV, inForce, hl, hdt] at hv\n  | some d =>\n    simp only [LawV, inForce, hl, hdt] at hv\n    exact ⟨d, rfl, Nat.le_trans (by decide) hv.1⟩\n| _ => simp_all"
+   },
+   "model": "ground := .house\ndwelling := true",
+   "same_case_doctrine": [
+    "house_purpose"
+   ]
+  }
+ ]
+}

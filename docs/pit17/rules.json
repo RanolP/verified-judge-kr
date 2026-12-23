@@ -1,0 +1,320 @@
+{
+ "area": "pit17",
+ "title": "배당소득과 의제배당 (소득세법 제17조, 구 제18조·제26조, 시행령 제27조, 법인세법 제16조)",
+ "lean_ns": "VJK.PIT.Dividend",
+ "lean_dir": "VerifiedJudgeKr/PIT/Dividend",
+ "rules_module": "VerifiedJudgeKr.PIT.Dividend.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Dividend w",
+   "Dividend w ∧ ¬ Excluded w",
+   "ReductionEvent w",
+   "BonusParExcluded w",
+   "ParRule w",
+   "MarketRule w"
+  ],
+  "unlawful": [
+   "NotDividend w",
+   "Excluded w",
+   "BonusParCounted w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "ReductionEvent w",
+  "BonusParExcluded w",
+  "ParRule w",
+  "MarketRule w",
+  "BonusParCounted w"
+ ],
+ "conclusion_ko": {
+  "lawful": "배당소득(의제배당)으로 본 처분이 적법하다",
+  "unlawful": "배당소득(의제배당)으로 본 처분이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore",
+  "decreeBefore"
+ ],
+ "evaluative": [
+  "attributed",
+  "capitalRefund",
+  "profitSharing",
+  "qualifiedReorg",
+  "provisoByDecree"
+ ],
+ "rule_predicates": [
+  "lawHas",
+  "lawLacks",
+  "decHas",
+  "decLacks",
+  "Scope",
+  "CorpPayer",
+  "Distribution",
+  "ParRule",
+  "MarketRule",
+  "Received",
+  "ProvisoCat",
+  "Proviso",
+  "ProvisoAt",
+  "BonusParExcluded",
+  "BonusParCounted",
+  "CostBasis",
+  "Exceeds",
+  "ReductionEvent",
+  "ReductionDeemed",
+  "CapBody",
+  "TreasuryDeemed",
+  "LiquidationDeemed",
+  "MergerDeemed",
+  "DivisionDeemed",
+  "Similar",
+  "Core",
+  "Dividend",
+  "NotDividend",
+  "Excluded"
+ ],
+ "doctrines": {
+  "attributed": {
+   "text": "출자자가 사외유출된 법인의 소득을 확정적으로 자신에게 귀속시켰으면 주주총회 결의, 배당가능이익, 출자비율과 관계없이 배당소득으로 추인한다",
+   "sources": [
+    "2003두1059"
+   ]
+  },
+  "capital_refund": {
+   "text": "주식 매도가 양도인지 소각·자본 환급인지는 계약 형식만이 아니라 거래의 전체 과정을 실질적으로 파악해 판단한다",
+   "sources": [
+    "2001두6227",
+    "2008두19628",
+    "2016두49525"
+   ]
+  },
+  "partnership": {
+   "text": "조합체의 소득은 조합원에게 곧바로 귀속하므로 탈퇴 조합원이 지분의 계산으로 얻는 소득은 배당소득(의제배당, 유사 소득 포함)이 아니다",
+   "sources": [
+    "2012두8977",
+    "2013두21038"
+   ]
+  },
+  "surplus_accounting": {
+   "text": "제17조 제2항 제2호 본문의 잉여금은 기업회계상 의미이고 세무조정을 거친 뒤의 것으로 좁히지 않는다",
+   "sources": [
+    "2026두30733"
+   ]
+  },
+  "reval_land_mixed": {
+   "text": "토지분과 기타자산분이 함께 든 재평가적립금의 일부를 전입하면 재평가차액 비율로 안분한 토지분 상당액이 의제배당이다",
+   "sources": [
+    "2003두9596"
+   ]
+  },
+  "treasury_legal_limit": {
+   "text": "자기주식 몫 초과 배정의 의제배당은 자기주식 취득 제한이라는 법령상 제한 때문에 배정하지 못한 경우에도 적용한다",
+   "sources": [
+    "2005두8924",
+    "2003두7224"
+   ]
+  },
+  "actual_cost": {
+   "text": "'취득하기 위하여 소요된 금액'은 실제로 지출한 금액이고, 단서가 든 자본준비금·재평가적립금의 자본전입으로 받은 무상주의 액면가액은 여기에 들지 않는다",
+   "sources": [
+    "90누2154",
+    "91누9886",
+    "91누9916",
+    "91누9824",
+    "92누4116"
+   ]
+  },
+  "earned_bonus_counted": {
+   "text": "이익준비금의 자본전입으로 받은 무상주는 전입 결정일에 의제배당소득으로 확정되므로 액면가액을 취득비용에 넣는다. 실제 과세 여부와 관계없다",
+   "sources": [
+    "92누4116"
+   ]
+  },
+  "bonus_at_cap_time": {
+   "text": "무상주가 제2호 단서에 해당하는지는 그 무상주를 받을 당시의 조문으로 본다",
+   "sources": [
+    "2007두10211"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/소득세법/법률/제17조/index.tsv",
+   "article": "소득세법 제17조 (배당소득, 의제배당; 법률 제4803호부터)",
+   "versions": [
+    {
+     "공포번호": "04803",
+     "공포일자": "1994-12-22",
+     "시행일자": "1996-01-01",
+     "sha256": "55bfa4fe97b807e3b8502cbb69dd0c5f0bc5818ec163b1d5c64e63bca1be8003"
+    },
+    {
+     "공포번호": "05580",
+     "공포일자": "1998-12-28",
+     "시행일자": "1999-01-01",
+     "sha256": "5fe721231e7928394f7c4d94b90dbb7decf4e043cc0aebcb89131883eb83c586"
+    },
+    {
+     "공포번호": "06557",
+     "공포일자": "2001-12-31",
+     "시행일자": "2002-01-01",
+     "sha256": "ce08d711c9550e100b7fcdb59ced7247452bd801ea77b8fe91b3c365c1a3a2a1"
+    },
+    {
+     "공포번호": "08825",
+     "공포일자": "2007-12-31",
+     "시행일자": "2008-01-01",
+     "sha256": "6e3760a3ece980db46a2ac03c4b5145e37ced8ccc973f7742a59d1d822ddad95"
+    },
+    {
+     "공포번호": "11146",
+     "공포일자": "2012-01-01",
+     "시행일자": "2012-01-01",
+     "sha256": "02cb2561261a9b78bd37f9f80004de74bb13f6a7f0cf5ae5c30ec273bc094759"
+    },
+    {
+     "공포번호": "21221",
+     "공포일자": "2025-12-23",
+     "시행일자": "2026-01-01",
+     "sha256": "836c8f8d25afe2f5a79103c94e76b00c47955e4051e44ae345010cf46beb62a0"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제18조/index.tsv",
+   "article": "구 소득세법 제18조 (배당소득; 법률 제2705호~제4661호)",
+   "versions": [
+    {
+     "공포번호": "02705",
+     "공포일자": "1974-12-24",
+     "시행일자": "1975-01-01",
+     "sha256": "025836d3d5a99798adb2e6fbc36fba8a3a825c09b92071a8f4c7a1e46d65154e"
+    },
+    {
+     "공포번호": "04281",
+     "공포일자": "1990-12-31",
+     "시행일자": "1991-01-01",
+     "sha256": "34ad364110e5fc4e65bd6ccc19369fcf2848f88da2f14f0323445987996c20fb"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제26조/index.tsv",
+   "article": "구 소득세법 제26조 (의제배당; 법률 제2705호~제4744호)",
+   "versions": [
+    {
+     "공포번호": "02705",
+     "공포일자": "1974-12-24",
+     "시행일자": "1975-01-01",
+     "sha256": "5e84db98a0d514241f3720591caa85452c253b57351b9aa8839d1bba33b20713"
+    },
+    {
+     "공포번호": "03098",
+     "공포일자": "1978-12-05",
+     "시행일자": "1978-12-05",
+     "sha256": "5b575b2379ef2899ab441d9e6ce60c36718755bfe2a9e8a05873a43f89bd12d4"
+    },
+    {
+     "공포번호": "03175",
+     "공포일자": "1979-12-28",
+     "시행일자": "1980-01-01",
+     "sha256": "4a80ad1e42cd851069deda9e2f26dea3ac59b004d166fc1efe4124e43524bbb7"
+    },
+    {
+     "공포번호": "03472",
+     "공포일자": "1981-12-31",
+     "시행일자": "1982-01-01",
+     "sha256": "d405a4797d6e7d0cfd854c56055acde409f1842583a67aa58a68a1414b59277c"
+    },
+    {
+     "공포번호": "03793",
+     "공포일자": "1985-12-23",
+     "시행일자": "1986-01-01",
+     "sha256": "e1d7e5dc443e1c581803eb708f766ce8c1690ef2676a83261db02100c2f75af4"
+    },
+    {
+     "공포번호": "04281",
+     "공포일자": "1990-12-31",
+     "시행일자": "1991-01-01",
+     "sha256": "f8fdcbcb8a939c553358303a34d7e5d4eaa41077a911f046f797564a1891b55a"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/소득세법/시행령/제27조/index.tsv",
+   "article": "소득세법 시행령 제27조 (의제배당의 계산; 대통령령 제14467호부터)",
+   "versions": [
+    {
+     "공포번호": "14467",
+     "공포일자": "1994-12-31",
+     "시행일자": "1996-01-01",
+     "sha256": "b9499c5a51c9fa0680a3f02217ec6a39502cf466caf6180ec5887b208ad6a47d"
+    },
+    {
+     "공포번호": "15969",
+     "공포일자": "1998-12-31",
+     "시행일자": "1999-01-01",
+     "sha256": "37a15a1b2adb8c1dcf8f457baaf06e293d4b3d219f92a130d05dce6b891eea60"
+    },
+    {
+     "공포번호": "16664",
+     "공포일자": "1999-12-31",
+     "시행일자": "2000-01-01",
+     "sha256": "d747829f7a6ec813f86ffeb58053cb76f5812a96ac3806560ed32dd4e6186d76"
+    },
+    {
+     "공포번호": "17032",
+     "공포일자": "2000-12-29",
+     "시행일자": "2001-01-01",
+     "sha256": "a3065218e97a04e23b6723091c0bc5562ceeeee46321b5e0d7c2c9b9253c8409"
+    },
+    {
+     "공포번호": "22185",
+     "공포일자": "2010-06-08",
+     "시행일자": "2010-06-08",
+     "sha256": "ba954cc487341e294d53274699873b44a9f27894db5dd62b4d02497a3143bed5"
+    },
+    {
+     "공포번호": "36737",
+     "공포일자": "2026-09-30",
+     "시행일자": "2026-10-01",
+     "sha256": "c2cad36d880ea7e31c817a5ab929596fd77c4fb64d73cf1b9a9b32b91199acc9"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/법인세법/법률/제16조/index.tsv",
+   "article": "법인세법 제16조 (배당금 또는 분배금의 의제; 법률 제5581호부터)",
+   "versions": [
+    {
+     "공포번호": "05581",
+     "공포일자": "1998-12-28",
+     "시행일자": "1999-01-01",
+     "sha256": "b3f0d3f4bc898dc749d5ccff0367103dbd096ffa3af65663e1bb2c1c53392702"
+    },
+    {
+     "공포번호": "21217",
+     "공포일자": "2025-12-23",
+     "시행일자": "2026-01-01",
+     "sha256": "5199cc2be6a6be7dc5c9711e282473fa99bf6c34cc5a0c570c4db55f780b681d"
+    }
+   ]
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/소득세법/법률.md",
+   "article": "소득세법 제17조 현행(법률 제22151호, 2026. 12. 22. 공포, 2027. 1. 1. 시행)과 부칙(제4803호 제1조, 제5580호 제1조·제2조·제4조, 제8825호 제5조, 제22151호 제1조·제4조)",
+   "note": "data/statutes의 index.tsv에는 법률 제22151호 판이 아직 없다. 이 파일 본문과 부칙으로 확인했다."
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/소득세법/시행령.md",
+   "article": "소득세법 시행령 제27조 현행과 부칙(제14467호 제1조, 제15969호 제1조·제2조, 제17032호 제7조, 제22185호 제1조·제3조)"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/법인세법/법률.md",
+   "article": "법인세법 제16조 제1항, 제17조 제1항 현행"
+  }
+ ]
+}

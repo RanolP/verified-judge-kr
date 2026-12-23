@@ -1,0 +1,57 @@
+import VerifiedJudgeKr.PIT.TransferDate.Rules
+
+/-!
+# 대법원 2014-06-12 선고 2013두2037 (양도소득세부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_2014-06-12_2013두2037.md` (sha256 `6b0a72e2fb3a852a…`).
+문장 대장: `docs/pit98/ledger/2013두2037.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.PIT.TransferDate.Cases.C2013Du2037
+
+namespace I1
+
+/-!
+## 쟁점 2013두2037-1 — 보정용
+
+법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 맞다(시기 판단에서 처분이 적법하다)
+[s19] 원문: "원고에게 2006년 귀속 양도소득세를 부과한 이 사건 처분이 위법하다고 판단하였으니, 원심의 이러한 판단에는"
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [m1] 원문: "구 소득세법(2009. 12. 31. 법률 제9897호로 개정되기 전의 것) 제98조" -/
+  f1 : w.lawBefore = some 9897
+  /-- [m1] 원문: "구 소득세법 시행령(2008. 2. 29. 대통령령 제20720호로 개정되기 전의 것) 제162조 제1항" -/
+  f2 : w.decreeBefore = some 20720
+  /-- [s18] 원문: "그 잔금이 모두 지급된 날인 2006. 12. 22." -/
+  f3 : w.paid = some 20061222
+  /-- [s19] 원문: "원고에게 2006년 귀속 양도소득세를 부과한 이 사건 처분" -/
+  f4 : w.premise = some (.inYear 2006)
+
+theorem holding (w : World) (hf : Findings w) : Lawful w := by
+  exact (Timing.payment 20061222 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f3).lawful hf.f4 (by simp [Premise.Fits])
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    lawBefore := some 9897
+    decreeBefore := some 20720
+    paid := some 20061222
+    premise := some (.inYear 2006) }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.PIT.TransferDate.Cases.C2013Du2037

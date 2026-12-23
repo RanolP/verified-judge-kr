@@ -1,0 +1,650 @@
+[
+ {
+  "id": "98두13102-1",
+  "case": "98두13102",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .share, ownName := some false, beneficial := some true, excludedShare := some false",
+  "old_note": "법인이 타인 명의로 취득하였더라도 실질적으로 취득·보유한 주식이면 구 법인세법 제18조의3의 다른 법인의 주식에 해당하고, 시행령이 정한 제외 주식에 해당하지 않는다고 본 원심을 지지하였다. 차입금이 그 주식 취득에 직접 쓰였을 것을 요하지도 않는다고 보았다."
+ },
+ {
+  "id": "98두6029-1",
+  "case": "98두6029",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .unused, graceClass := some .specialSite, restriction := some .administrative, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some true, acquireDate := some 19891205, disposedDate := some 19901227, restrictStart := some 19900508",
+  "old_note": "취득 후 행정작용(여신관리 규제에 따른 주거래은행의 승인 거부)으로 현실적으로 사용이 금지·제한된 경우도 시행규칙 제18조 제4항 제1호의 '법령의 규정에 의하여 사용이 금지 또는 제한된 부동산'에 해당한다고 보아 비업무용 부동산이 아니라고 한 원심을 지지하였다(피고 상고기각)."
+ },
+ {
+  "id": "97누10154-1",
+  "case": "97누10154",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19981231, kind := some .realty, ground := some .listedType, typeException := some false, listedExclusion := some true",
+  "old_note": "임대용 부동산으로서 수입금액 비율에 미달하더라도, 공업단지 임대 동의에 따라 임대료가 제한된 것은 주무부장관 승인 등에 의한 임대료 제한에 해당하여 비업무용 부동산에서 제외된다고 본 원심을 지지하였다(피고 상고기각)."
+ },
+ {
+  "id": "99두4006-1",
+  "case": "99두4006",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .realty, ground := some .listedType, restriction := some .notRestricted, typeException := some false, listedExclusion := some false",
+  "old_note": "임업을 주업으로 하지 않는 법인의 임야는 시행규칙 제18조 제3항 제4호의 비업무용 부동산이고, 예고등기는 법원에 의한 사용 금지에 해당하지 않으며, 제4항에 열거되지 않은 '정당한 사유'만으로는 제외되지 않는다고 본 원심을 지지하였다. 시행규칙의 위임도 유효하다고 보았다."
+ },
+ {
+  "id": "97누18462-1",
+  "case": "97누18462",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some true",
+  "old_note": "사채의 실질 채무자는 원고이고 조달 자금을 특수관계 있는 모회사에 대여한 것이므로 업무와 관련 없는 가지급금에 해당한다고 보아 지급이자 손금불산입과 인정이자 익금산입이 적법하다고 한 원심을 지지하였다."
+ },
+ {
+  "id": "98두7916-1",
+  "case": "98두7916",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .listedType, directlyUsed := some true, typeException := some false",
+  "old_note": "휴양시설업용 토지는 그 사업을 주업으로 하는 법인의 것이 아니면 비업무용 부동산으로 열거되어 있고, 원고의 주업은 기존 관광숙박업이므로 건설에 착수하여 업무에 사용 중이더라도 비업무용 부동산이라고 본 원심을 지지하였다."
+ },
+ {
+  "id": "99두8107-1",
+  "case": "99두8107",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19931231, kind := some .realty, acquisitionValid := some false",
+  "old_note": "법인이 유효하게 소유권을 취득하지 못한 부동산은 등기가 되어 있더라도 법인이 취득·보유하는 비업무용 부동산이라 할 수 없어 손금불산입 규정을 적용할 수 없다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "99두11738-1",
+  "case": "99두11738",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .unused, directlyUsed := some true",
+  "old_note": "보험사업자가 총자산의 일정 비율 안에서 부동산을 보유하는 것은 보험업법이 정한 재산운용으로서 업무에 직접 사용하는 것이므로 제3항 제1호의 비업무용 부동산이 아니라고 본 원심 판단은 정당하다고 하였다."
+ },
+ {
+  "id": "99두11738-2",
+  "case": "99두11738",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .listedType, directlyUsed := some true",
+  "old_note": "제2·3토지가 시행규칙 제18조 제3항 제2호·제4호 등에 해당하면 업무에 직접 사용하더라도 비업무용 부동산이 되는데 원심이 이를 심리하지 않았다고 하여 파기환송하였다(피고 상고 인용)."
+ },
+ {
+  "id": "2000두4873-1",
+  "case": "2000두4873",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19951231, kind := some .realty, ground := some .trading, mainBusiness := some true, realtySales3y := some 11967993095, totalRevenue3y := some 13538766591",
+  "old_note": "부동산매출액에는 주택 등 건물 신축분양 매출액이 포함되므로 원고는 부동산매매업을 주업으로 하는 법인인데, 원심이 이를 제외하여 비업무용 부동산이라고 본 것은 법리오해라고 하여 파기환송하였다. 취득 후 2년 경과 여부는 판단하지 않았다(방향은 위법)."
+ },
+ {
+  "id": "99두4310-1",
+  "case": "99두4310",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941231, kind := some .realty, ground := some .unused, directlyUsed := some false",
+  "old_note": "임대아파트의 실제 부지만 비업무용 부동산에서 제외되고 나머지 토지는 비업무용 부동산이라고 본 원심의 사실인정과 판단을 지지하였다(원고 상고기각)."
+ },
+ {
+  "id": "99두4310-2",
+  "case": "99두4310",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19911231, kind := some .realty, ground := some .trading, acquireDate := some 19960509",
+  "old_note": "유상승계취득의 취득시기는 원칙적으로 대금청산일이고 원고는 1996. 5. 9. 대금을 완납하였으므로 1991·1992 사업연도에는 비업무용 부동산이 될 수 없다고 하였다(피고 상고기각)."
+ },
+ {
+  "id": "99두4310-3",
+  "case": "99두4310",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19941231, kind := some .realty, ground := some .unused, restriction := some .administrative, directlyUsed := some false, restrictBlocks := some true",
+  "old_note": "행정청이 건축허가를 일률적으로 통제하여 현실적으로 사용이 금지·제한된 경우도 법령에 의한 사용 금지·제한에 포함되고, 제한된 날부터 3년 안에 해제되어도 3년간은 비업무용 부동산에서 제외된다고 본 원심을 지지하였다(피고 상고기각)."
+ },
+ {
+  "id": "2000두4989-1",
+  "case": "2000두4989",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .realty, ground := some .listedType, acquisitionValid := some true, typeException := some false, acquireDate := some 19930820, disposedDate := some 19950921",
+  "old_note": "등기를 마쳐 실질적으로 사용·수익할 수 있었으므로 합의해제로 반환하기까지는 원고가 취득·보유한 부동산이고 공장입지 기준면적을 초과하는 토지로서 비업무용 부동산이 될 수 있다고 본 원심을 지지하였다(원고 상고기각)."
+ },
+ {
+  "id": "2000두4989-2",
+  "case": "2000두4989",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19941231, kind := some .realty, ground := some .unused, acquisitionValid := some true, directlyUsed := some false, justified := some true, acquireDate := some 19930820, disposedDate := some 19950921",
+  "old_note": "원고가 업무에 사용하려고 정상적인 노력을 하였고 합의해제로 사용 의무가 없어진 사정 등에 비추어 유예기간 안에 업무에 사용하지 못한 데 정당한 사유가 있다고 본 원심을 지지하였다(피고 상고기각)."
+ },
+ {
+  "id": "2000두5968-1",
+  "case": "2000두5968",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .realty, ground := some .listedType, typeException := some false, listedExclusion := some false",
+  "old_note": "골프장업을 겸영한 것으로는 볼 수 있으나 부칙이 정한 구분경리 요건을 갖추지 못하여 골프장업을 주업으로 하는 법인으로 볼 수 없고, 법령상 의무 보유 최소면적 규정도 없어 제외사유에 해당하지 않는다고 하여 비업무용 부동산이라고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2000두1416-1",
+  "case": "2000두1416",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .leverageRealty, listedUse := some true, useException := some false",
+  "old_note": "임대에 쓰는 부동산을 손금불산입 대상으로 정한 시행령·시행규칙은 위임 범위 안이고, 수입금액 비율이 일정 수준 이상이라는 사정은 제외사유가 아니라고 하여 처분이 적법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2002두4068-1",
+  "case": "2002두4068",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some true",
+  "old_note": "업무무관 가지급금에는 적정한 이자를 받는 것도 포함되고 업무관련성은 법인의 목적사업·영업내용을 기준으로 객관적으로 판단하여야 하는데, 원고의 예치는 업무와 관련 없는 자금 대여라고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2002두11479-1",
+  "case": "2002두11479",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .loan, transaction := some .quasiLoan, relatedParty := some true, businessRelated := some false",
+  "old_note": "특수관계 회사에 대한 저리 대여금과, 수출대행을 하면서 그 회사가 지급하지 않은 수출대금을 대신 부담하여 생긴 채권은 대여금에 준하는 것으로서 업무무관 가지급금이라고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2002두11479-2",
+  "case": "2002두11479",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .realty, ground := some .unused, directlyUsed := some false, justified := some false",
+  "old_note": "공장용 부지는 착공신고만 하고 실제 착공은 1995. 4. 4.에야 하였고 사원아파트 부지도 1997. 1. 14.에야 착공하였는데, 주민 반대 등 주장 사정만으로는 유예기간 안에 사용하지 못한 데 정당한 사유가 없다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2003두7651-1",
+  "case": "2003두7651",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, businessRelated := some false, delayJustified := some false",
+  "old_note": "특수관계자로부터 공사대금을 정당한 사유 없이 회수하지 않고 지연한 것은 실질적으로 그 금액을 대여한 것과 같으므로 회수하여야 할 날에 업무무관 가지급금을 지출한 것으로 본 원심을 지지하였다. 경정청구 부분은 각하하였다."
+ },
+ {
+  "id": "2004두8170-1",
+  "case": "2004두8170",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19921231, kind := some .loan, transaction := some .quasiLoan, relatedParty := some true, businessRelated := some false",
+  "old_note": "법인이 사채업자로부터 차용한 돈으로 신주 인수 주주들의 인수대금을 대신 납입한 것은 주주들에 대한 가지급금이라고 보아 인정이자 익금산입과 지급이자 손금불산입이 적법하다고 한 원심을 지지하였다."
+ },
+ {
+  "id": "2005두1558-1",
+  "case": "2005두1558",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19981231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, interestCharged := some false",
+  "old_note": "대금을 받지 않고 소유권을 넘겨준 뒤 약정기일을 넘겨 지연이자 없이 대금을 받은 것은 정당한 사유 없는 회수 지연으로 볼 여지가 있는데 원심이 이를 심리하지 않고 가지급금이 아니라고 단정하였다고 하여 파기환송하였다(방향은 적법)."
+ },
+ {
+  "id": "2005두9415-1",
+  "case": "2005두9415",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19971231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some true",
+  "old_note": "금융업을 영위하지 않는 원고가 특수관계 회사의 유동성 지원을 위하여 그 발행 증권을 매입한 것은 실질적으로 자금 대여로서 이자율이 높더라도 업무무관 가지급금이라고 본 원심을 지지하였다. 1998 사업연도 인정이자(부당행위계산) 부분만 파기환송하였다."
+ },
+ {
+  "id": "2006두1647-1",
+  "case": "2006두1647",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19971231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some true",
+  "old_note": "금융업을 영위하지 않는 원고가 특수관계 회사의 유동성 지원을 위하여 그 발행 증권을 매입한 것은 실질적으로 자금 대여로서 이자율이 높더라도 업무무관 가지급금이라고 본 원심을 지지하였다. 1998 사업연도 인정이자(부당행위계산) 부분만 파기환송하였다."
+ },
+ {
+  "id": "2005두9552-1",
+  "case": "2005두9552",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .share, ownName := some true, beneficial := some true, bookValuePositive := some true",
+  "old_note": "무상주의 당초 장부가액은 0이지만 자산재평가법에 따른 재평가로 재평가액이 장부가액이 되었으므로 지급이자 손금불산입 대상인 다른 법인의 주식에 해당하는데 원심이 이를 부정한 것은 잘못이라고 하여 파기환송하였다(방향은 적법)."
+ },
+ {
+  "id": "2006두1098-1",
+  "case": "2006두1098",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some false",
+  "old_note": "선급금 명목이지만 인쇄비로 대체되지 않고 장기간 회수되지 않아 실질은 장기 무상 대여이므로 업무무관 가지급금이라고 보아 지급이자 손금불산입과 인정이자 익금산입이 적법하다고 한 원심을 지지하였다."
+ },
+ {
+  "id": "2006두19037-1",
+  "case": "2006두19037",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19981231, kind := some .loan, transaction := some .collateral, relatedParty := some true",
+  "old_note": "예금 예치와 은행의 대출은 별개의 법률행위이고 담보 제공은 특수관계자에게 직접 자금을 대여한 것도 그에 준하는 것도 아니므로 업무무관 가지급금이 아니라고 본 원심을 지지하였다(피고 상고기각). 부당행위계산 부분은 따로 판단하였다."
+ },
+ {
+  "id": "2006두11224-1",
+  "case": "2006두11224",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19991231, kind := some .loan, transaction := some .collateral, relatedParty := some true",
+  "old_note": "정기예금 담보 제공은 특수관계자에 대한 직접 대여가 아니므로 업무무관 가지급금으로 볼 수 없는데 원심이 이를 가지급금으로 본 것은 잘못이라고 하여 파기환송하였다(방향은 위법)."
+ },
+ {
+  "id": "2007두5646-1",
+  "case": "2007두5646",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, interestCharged := some false, delayJustified := some false",
+  "old_note": "상대방이 처분 가능한 현금을 보유하였는데도 4년간 매출액의 대부분을 정당한 사유 없이 회수하지 않았으므로 약정기한이 지난 미회수 매매대금은 업무무관 가지급금이라고 보아 지급이자 손금불산입과 인정이자 익금산입이 적법하다고 한 원심을 지지하였다."
+ },
+ {
+  "id": "2007두18017-1",
+  "case": "2007두18017",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, kind := some .leverageRealty, freeUse := some true",
+  "old_note": "업무와 관련하여 독립 사업자인 배달센터에 무상으로 사용하게 한 부분도 임대한 경우로서 법인이 직접 사용하지 않는 부동산에 포함된다고 보아 지급이자 손금불산입이 적법하다고 하였다."
+ },
+ {
+  "id": "2007두20867-1",
+  "case": "2007두20867",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20100325, kind := some .borrowing, financialInstitution := some true, fromPublic := some false",
+  "old_note": "수신자금은 예금 수입이나 유가증권·채무증서 발행으로 불특정 다수인으로부터 채무를 부담하여 조달한 자금을 말하고, 특정 금융기관을 상대로 사모 발행한 사채 자금은 이에 해당하지 않아 차입금에서 제외되지 않는다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2007두23309-1",
+  "case": "2007두23309",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20001231, kind := some .loan, transaction := some .lending, relatedParty := some true",
+  "old_note": "공사 수주 과정에서 대여한 것으로 볼 여지가 있어 대부업을 하지 않는다는 이유만으로 업무와 무관하다고 단정할 수 없다고 하여 원심을 파기환송하였다."
+ },
+ {
+  "id": "2007두23309-2",
+  "case": "2007두23309",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20001231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, delayJustified := some true",
+  "old_note": "시행사의 변제자력(분양수입)을 넘는 부분까지 정당한 사유 없이 회수를 지연하였다고 보기 어려우므로 미회수 공사대금 전액을 가지급금으로 본 원심은 잘못이라고 하여 파기환송하였다(변제자력 초과분의 방향은 위법)."
+ },
+ {
+  "id": "2010두19294-1",
+  "case": "2010두19294",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20011231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some true",
+  "old_note": "교환사채 인수는 자산운용이 아니라 실질적으로 경영권 확보를 위한 자금을 대여한 것으로서 업무무관 가지급금에 해당하여 지급이자 손금불산입이 적법하다고 본 원심을 지지하였다. 인정이자·재조사 부분은 따로 판단하였다."
+ },
+ {
+  "id": "2012두27091-1",
+  "case": "2012두27091",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20051231, kind := some .loan, transaction := some .payment, relatedParty := some true",
+  "old_note": "주식소각(감자)을 위한 자기주식 취득으로 볼 여지가 있고 소각이 늦어졌다는 사정만으로 소각 목적이 없었다고 단정할 수 없는데 원심이 이를 심리하지 않고 취득이 무효여서 대금이 가지급금이라고 본 것은 잘못이라고 하여 파기환송하였다."
+ },
+ {
+  "id": "2011두16971-1",
+  "case": "2011두16971",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20021231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false, interestCharged := some false",
+  "old_note": "실제 도급계약 체결을 인정하기 어렵고 업무관련성이나 상환기간·이자율 약정을 인정할 자료가 없으므로 업무무관 가지급금이라고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2011두16971-2",
+  "case": "2011두16971",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20021231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true, delayJustified := some true",
+  "old_note": "정관상 유동화증권 상환을 마친 뒤 배당금을 지급하도록 되어 있어 이행기를 장래의 일정한 사유 발생 시로 정한 데 정당한 사유가 있으므로 가지급금도 부당행위도 아니라고 본 원심을 지지하였다(피고 상고기각)."
+ },
+ {
+  "id": "2013두12645-1",
+  "case": "2013두12645",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20051231, kind := some .loan, transaction := some .lending, nonprofitPurpose := some true, relatedParty := some true, interestCharged := some false",
+  "old_note": "지급이자 손금불산입과 부당행위계산 규정은 비영리법인에는 수익사업에 관한 거래에만 적용되므로 고유목적사업을 위하여 특수관계자에게 무상 대여한 경우에는 적용할 수 없는데 원심이 이를 적용한 것은 잘못이라고 하여 파기환송하였다(방향은 위법)."
+ },
+ {
+  "id": "2013두12324-1",
+  "case": "2013두12324",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20090520, kind := some .realty, ground := some .unused, graceClass := some .buildingSite, restriction := some .statute, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some false, listedExclusion := some false, justified := some false, acquireDate := some 20030902, disposedDate := some 20090107, restrictStart := some 20070201, graceMonths := some 60",
+  "old_note": "도시계획조례 변경과 용도지역 변경 고시가 있었으나 원고가 취득 당시 금지된 규모의 사옥을 지을 구체적 목적이나 진지한 노력이 없었으므로 취득 후 법령에 의한 사용 금지·제한이나 정당한 사유에 해당하지 않고, 건물 철거도 제외사유가 아니어서 업무무관 부동산이라고 본 원심을 지지하였다. 취득일은 면적 대부분인 제1토지 기준이다."
+ },
+ {
+  "id": "2013두20127-1",
+  "case": "2013두20127",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20071231, kind := some .loan, transaction := some .payment, relatedParty := some false",
+  "old_note": "업무무관 가지급금 규정은 특수관계자에게 자금을 대여하거나 그에 준하는 행위를 한 경우에만 적용되고, 특수관계 없는 자와의 거래로 특수관계자가 간접적으로 편익을 얻었더라도 가장행위 등 특별한 사정이 없으면 적용할 수 없다고 하여 지급이자 손금불산입은 위법하다고 하였다."
+ },
+ {
+  "id": "85누933-1",
+  "case": "85누933",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19861223, kind := some .borrowing, financialInstitution := some false",
+  "old_note": "대법원은 유산스 수입대전에 포함된 이자는 국제무역거래에서 물품매입에 따른 부대비용이고, 물품대금과 그 이자는 법인세법 제18조의3 제1항의 차입금과 그 이자에 해당하지 않는다고 하여 같은 취지의 원심을 정당하다고 하고 피고의 상고를 기각하였다. 원고는 밀가루를 생산하는 제분회사(금융기관 아님)이다. 이 쟁점의 사업연도는 판결문에 특정되어 있지 않다(다른 쟁"
+ },
+ {
+  "id": "91누1950-1",
+  "case": "91누1950",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .listedType",
+  "old_note": "대법원은 '임대에 쓰이고 있는 건축물이 없는 토지'란 당해 법인의 임대에 쓰이고 있는 토지로서 그 지상에 건축물이 없는 토지를 뜻하고, 그 건축물이 토지 소유 법인의 소유건축물에 한정되지 않는다고 하여, 같은 취지의 원심(원고 승소)을 정당하다고 하고 피고의 상고를 기각하였다. 판결문에는 토지의 구체적 사실관계(취득일, 사업연도, 지상 건축물 소유자 등)가"
+ },
+ {
+  "id": "91누11643-1",
+  "case": "91누11643",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .listedType",
+  "old_note": "파기환송. 원심은 골프장용 부동산을 수입금액만으로 비업무용으로 판정하게 한 시행규칙 제18조 제3항 제8호·제5항 제2호가 모법에 위배되어 무효이거나 행정규칙에 불과하다고 보아 처분을 취소하였으나, 대법원은 위 규정이 위임범위를 벗어난 무효의 규정이 아니고 법규성이 있다고 하여 원심을 파기하였다(지급이자 손금불산입이 적법하다는 방향). 원심 인정 사실: 원"
+ },
+ {
+  "id": "91누11643-2",
+  "case": "91누11643",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .listedType, directlyUsed := some true",
+  "old_note": "대법원은 유지관리비 손금불산입은 법 제16조 제7호, 시행령 제30조 제1호만으로 따로 판단하여야 하고, 과세요건 발생 당시인 1988년도에는 시행령 제30조 제1호의 '업무에 관련이 없는 자산'의 범위에 시행규칙 제18조 제3항 제8호와 같은 규정이 없었다고 하였다(1990.4.4. 재무부령 제1818호로 시행규칙 제11조가 개정되면서 비로소 포함). 골"
+ },
+ {
+  "id": "91누8302-1",
+  "case": "91누8302",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .loan, transaction := some .lending, relatedParty := some true, businessRelated := some false",
+  "old_note": "파기환송. 원심은 대여가 은행들의 구제금융조치와 기업지도반의 자금관리지도에 따른 것이고 원고의 존속·소생을 위하여 필요한 대여여서 업무와 직접 관련이 있다고 보아 처분을 위법하다고 하였다. 대법원은 순수한 운전자금 대여라면 원고의 목적사업·영업내용에 비추어 업무와 관련없이 지급한 가지급금에 해당하고, 기업지도반의 지도·승인이 있었다거나 원고의 존속·소생을 "
+ },
+ {
+  "id": "91누8302-2",
+  "case": "91누8302",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .loan, transaction := some .quasiLoan, relatedParty := some true, businessRelated := some false",
+  "old_note": "파기환송. 대법원은 조선견직의 부채를 대위변제함으로써 발생한 채권도 원고의 목적사업·영업내용에 비추어 업무와 관련없이 지급한 가지급금에 해당하고, 기업지도반의 지도·승인이나 원고의 존속·소생 목적이 있었다 하여 결론을 달리할 것이 아니라고 하여, 업무와 직접 관련이 있다고 본 원심을 파기하였다(손금불산입이 적법하다는 방향). 판결은 대여금과 대위변제 채권을"
+ },
+ {
+  "id": "92누3854-1",
+  "case": "92누3854",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .unused, acquisitionValid := some true, directlyUsed := some true",
+  "old_note": "대법원은 행정관청으로부터 인·허가를 받은 업무는 법인의 업무에 포함되고, 재개발사업 시행의 일환으로 토지를 추가 취득하고 지상 건축물을 철거하며 미취득 토지의 매수협의를 계속한 일련의 준비작업도 재개발사업의 업무범위에 속하므로, 적어도 사업시행인가기간 내에는 건축공사에 착공하지 못하였다는 사유만으로 업무에 직접 사용하지 아니하는 부동산이라고 단정할 수 없다"
+ },
+ {
+  "id": "92누5416-1",
+  "case": "92누5416",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .borrowing, financialInstitution := some true, fromPublic := some false",
+  "old_note": "대법원은 상호신용금고가 상호신용금고법 제11조 제1항의 업무(상호신용계·신용부금 등)와 관련하여 지급하는 이자는 영업비용으로서 전부 손금산입되지만, 업무로서 수신한 자금이 아닌 타금융기관으로부터 빌린 일반차입금의 이자는 구 법인세법 제18조의3 제1항 및 시행령 제43조의2의 '차입금의 지급이자'에 해당한다고 하여, 같은 취지의 원심을 정당하다고 하고 원고"
+ },
+ {
+  "id": "92누12131-1",
+  "case": "92누12131",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .share, beneficial := some true, excludedShare := some false, bookValuePositive := some false",
+  "old_note": "파기환송. 원심은 무상주에 대한 적용 배제 규정이 없고 법령 개정으로 보유까지 규제하게 되었다는 이유로 무상주도 '다른 법인의 주식'에 포함된다고 보았다(피고는 액면가액 상당을 자산의 합계액에 포함). 대법원은 입법취지상 기업의 실제 자금운용 기준으로 해석하여야 하고, 자산의 합계액 중 다른 법인의 주식가액은 주식을 취득하기 위하여 실제 지급하였거나 지급할"
+ },
+ {
+  "id": "94누3889-1",
+  "case": "94누3889",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .unused, acquireDate := some 19900711",
+  "old_note": "대법원은 유예기간 산정의 기준인 취득시기에 관하여 구 법인세법 제18조의3, 시행령 제43조의2, 시행규칙 제18조에 따로 정한 바 없고, 지급이자 손금부인과 양도차익 과세는 입법목적이 달라 조세법률주의상 특별부가세의 취득시기 규정을 비업무용 부동산 판정에 그대로 적용할 수 없다고 하였다. 원고는 1986.4.10. 한국토지개발공사로부터 토지를 매수(잔대금"
+ },
+ {
+  "id": "94누2619-1",
+  "case": "94누2619",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19910331, kind := some .realty, ground := some .listedType, directlyUsed := some true",
+  "old_note": "파기환송. 원심은 이 부동산이 법인세법 제18조의3 제1항 제1호의 부동산이 아니므로 법 제16조 제7호, 시행령 제30조 제1호로 손금불산입할 수 없다고 하였다. 대법원은 제18조의3은 지급이자에 관한 규정이어서 적용 여지가 없고(원심이 든 제1항 제1호는 1990.12.31. 법률 제4282호로 개정된 것으로 1991.1.1. 이후 최초 개시 사업연도분"
+ },
+ {
+  "id": "95누1026-1",
+  "case": "95누1026",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19950613, kind := some .realty, ground := some .unused, graceClass := some .specialSite, restriction := some .administrative, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some true, restrictStart := some 19901110",
+  "old_note": "대법원은 '법령의 규정에 의하여 사용이 금지 또는 제한된 부동산'에는 법령 규정 자체로 직접 금지·제한된 경우뿐 아니라 행정청이 행정작용의 일환으로 건축허가를 일체 하여 주지 않아 현실적으로 사용이 금지·제한된 경우도 포함된다고 하였다. 원고는 1990.1.22.부터 1990.7.18.까지 4회에 걸쳐 토지 10필을 주택건설용으로 취득하여 아파트 건축 설계"
+ },
+ {
+  "id": "96누4886-1",
+  "case": "96누4886",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, acquisitionValid := some true, listedExclusion := some true",
+  "old_note": "대법원은 법인이 목적사업에 관한 행정관청의 허가 등을 받기 위하여 법령이나 행정관청이 정한 기준을 갖추려면 의무적으로 확보하여야 하는 범위 내의 토지는 목적사업 수행을 위하여 반드시 보유하여야 하는 것이므로 시행규칙 제18조 제3항 제2호의 규정에 불구하고 그 전부가 비업무용 부동산에 해당하지 않는다고 하여, 같은 취지의 원심을 정당하다고 하고 피고 상고를"
+ },
+ {
+  "id": "96누19215-1",
+  "case": "96누19215",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19931231, kind := some .realty, ground := some .listedType, restriction := some .notRestricted, directlyUsed := some true, typeException := some false",
+  "old_note": "대법원은 주차장업을 주업으로 하는 법인이 허가를 받아 노외주차장을 설치·운영하면서 주차요금을 주차장법에 기한 조례와 관리규정에 따라 받도록 되어 있다고 하여 '법령의 규정에 의하여 사용이 금지 또는 제한된 부동산'에 해당한다고 볼 수 없다고 하고, 비업무용 부동산에서 제외되지 않는다고 본 원심을 정당하다고 하였다. 또 자산가액을 취득가액·장부가액·기준시가 "
+ },
+ {
+  "id": "96누19215-2",
+  "case": "96누19215",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19931231, kind := some .realty, ground := some .listedType, restriction := some .notRestricted, directlyUsed := some true, typeException := some false",
+  "old_note": "대법원은 구 시행령 제30조 제1호는 법 제16조 제7호의 '직접 그 업무에 관련이 없다고 정부가 인정한 금액'의 의미를 구체화한 것에 지나지 않아 모법의 위임을 벗어난 것이 아니고, 그 비용은 전액을 손금에 산입하지 않는 것이지 수입금액 비율 미달로 비업무용 부동산이 된 경우라 하여 실제 수입금액에 상응하는 비용만큼을 손금에 산입할 수는 없다고 하여, 같"
+ },
+ {
+  "id": "96누3821-1",
+  "case": "96누3821",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19900531, kind := some .realty, ground := some .unused, graceClass := some .bareLand, restriction := some .notRestricted, directlyUsed := some false, restrictBlocks := some false, graceMonths := some 24",
+  "old_note": "대법원은 원고가 1984.3.15. 차고지를 이전한 후 토지를 업무에 사용하지 않고 나대지로 보유하였으므로 시행규칙 제18조 제3항 제1호의 업무에 직접 사용되지 아니하는 부동산에 해당하고 유예기간(1990.4.4. 개정 전 취득 후 2년, 개정 후 1년)이 도과하였음이 역수상 명백하다고 하였다. 시행규칙 제18조 제3항 각 호의 어느 하나에 해당하면 바로"
+ },
+ {
+  "id": "97누1280-1",
+  "case": "97누1280",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .unused, graceClass := some .specialSite, restriction := some .administrative, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some false, justified := some false, acquireDate := some 19880212, disposedDate := some 19920824, restrictStart := some 19781222, graceMonths := some 24",
+  "old_note": "취득 전부터 시흥군수의 공동주택 건설사업계획 승인 보류 방침(1986. 9. 11. 공고, 1987. 6. 5. 재공고)과 1978. 12. 22. 이후의 계획도로 예정으로 행정작용에 의한 사용 금지·제한이 이미 있었으므로 '취득 후' 사용이 금지·제한된 토지가 아니라고 본 원심을 지지. 정당한 사유는 일반적 예외사유가 아니라고 하여 상고기각(법원은 정당한"
+ },
+ {
+  "id": "96누17011-1",
+  "case": "96누17011",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .share, beneficial := some true, bookValuePositive := some true",
+  "old_note": "원고가 1981. 8. 22. 이래 4회에 걸쳐 이익잉여금 자본전입에 따른 무상주를 취득·보유 중인데, 그 액면금액은 의제배당으로 익금산입되므로 세무상 장부가액이 되어 다른 법인 주식의 가액에 포함된다고 보아 이를 포함시켜 손금불산입 지급이자를 산출한 처분이 적법하다고 한 원심을 지지. 기업회계기준상 수익으로 인식하지 않는다거나 구 서식이 '주식취득자금'이"
+ },
+ {
+  "id": "97누2641-1",
+  "case": "97누2641",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19980313, kind := some .realty, ground := some .trading, graceClass := some .specialSite, restriction := some .statute, acquisitionValid := some true, restrictBlocks := some false, justified := some false, acquireDate := some 19880804, restrictStart := some 19870502",
+  "old_note": "이 사건 토지 일대에는 취득(1988. 8. 4. 잔대금 지급) 전인 1987. 5. 2. 아파트지구 지정고시가 있어 취득 당시 이미 사용이 제한되어 있었으므로 '취득 후' 사용이 금지·제한된 토지가 아니고, 개발기본계획 미신청으로 지구지정 효력이 상실된 것은 제한의 해제일 뿐 새로운 제한이 아니라고 하여 원심을 지지. 정당한 사유는 일반적 예외사유가 아니"
+ },
+ {
+  "id": "96누3906-1",
+  "case": "96누3906",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19881231, kind := some .realty, ground := some .unused, graceClass := some .buildingSite, restriction := some .statute, acquisitionValid := some true, directlyUsed := some true, restrictBlocks := some false, useStartDate := some 19860417, graceMonths := some 6",
+  "old_note": "파기환송. 원심은 가건물을 지어 공사기간 동안 사용하였더라도 고유업무에 사용한 것이 아니라고 하였으나, 대법원은 원심이 확정한 대로 토지 일부를 현장사무실·인부숙소용 가건물의 부속토지로 사용하였다면 시행규칙 제18조 제3항 제2호 소정의 기준면적은 건축물에 직접 사용하는 부속토지로서 비업무용 부동산에서 제외된다고 하였다(기준면적 초과 부분만 비업무용). 면"
+ },
+ {
+  "id": "96누3906-2",
+  "case": "96누3906",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19881231, kind := some .realty, ground := some .unused, graceClass := some .buildingSite, restriction := some .statute, acquisitionValid := some true, restrictBlocks := some false, graceMonths := some 6",
+  "old_note": "파기환송. 원심은 야적장 사용 주장 사실을 심리하지 않은 채 야적장으로 사용하였더라도 고유업무 사용이 아니라고 하였으나, 대법원은 토목·건축을 목적사업으로 하는 법인이 토지를 건축자재 야적장으로 사용하는 것은 고유업무에 직접 사용하는 것이므로 원고 주장대로 사용하였다면 1988·1989 사업연도에는 '업무에 직접 사용하지 아니하는 부동산'에 해당하지 않는다"
+ },
+ {
+  "id": "96누3906-3",
+  "case": "96누3906",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .unused, graceClass := some .buildingSite, restriction := some .statute, acquisitionValid := some true, directlyUsed := some true, restrictBlocks := some false, useStartDate := some 19861201, graceMonths := some 6",
+  "old_note": "파기환송. 원고는 1984. 7. 25. 이사회 결의로 재개발 후 취득할 건물을 사옥으로 정하고 1986. 12. 1. 건물신축공사에 착공하여 공사를 계속하다가 완공 전에 토지를 양도하였다. 대법원은 1990. 4. 4. 신설된 시행규칙 제18조 제6항(업무용으로 사용하기 위하여 건설에 착공한 때에는 업무에 직접 사용한 것으로 봄)이 적용되는 1990·19"
+ },
+ {
+  "id": "96누3906-4",
+  "case": "96누3906",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .unused, restriction := some .statute, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some false, justified := some false, graceMonths := some 6",
+  "old_note": "나머지 상고 기각 부분. 재개발사업시행 인가를 받지 않았고 목적사업에 재개발구역 내 토지 취득·보유가 없는 원고가 재개발공사 수급을 위해 토지를 취득·보유하여 조합원이 되었거나 토지가 재개발사업에 제공되었다는 것만으로는 고유업무에 직접 사용한 것이 아니고, 취득 전에 이미 재개발구역으로 지정고시되어 '취득 후' 사용제한이 아니며, 원고가 주장하는 사유는 시"
+ },
+ {
+  "id": "97누4036-1",
+  "case": "97누4036",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .listedType, typeException := some false, listedExclusion := some false",
+  "old_note": "원고 상고 기각. 면허 또는 인가에서 정한 정류장 규모 범위 내의 토지만 (마)목의 정류장용 토지로서 비업무용 부동산에서 제외되고, 규모변경 인가로 정류장 면적에서 제외된 이 사건 토지는 이에 해당하지 않는다고 본 원심을 지지. 토지의 실제 사용 여부에 관한 상고이유는 원심의 부가적 판단에 관한 것이라 하여 판단하지 않았다. 사업연도·취득일·규모변경일은 판"
+ },
+ {
+  "id": "97누4036-2",
+  "case": "97누4036",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19901231, kind := some .realty, ground := some .listedType, typeException := some false, listedExclusion := some true",
+  "old_note": "피고 상고 기각. 정류장 규모변경은 사업의 일부 폐업에 다름없으므로 제18조 제4항 제3호를 적용하여 규모변경일로부터 2년간은 비업무용 부동산으로 볼 수 없다고 한 원심을 지지. 제4항은 제3항에 '불구하고' 비업무용으로 보지 않는다는 것이므로 그 2년 동안 임대용으로 사용되었더라도 결론이 달라지지 않는다고 하였다. 날짜는 판결문에 없다."
+ },
+ {
+  "id": "98두2539-1",
+  "case": "98두2539",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19941231, kind := some .leverageRealty, excessBorrowing := some true, listedUse := some false",
+  "old_note": "파기환송. 원심은 공장·창고·기숙사 전체(3,941.94㎡)를 하나로 보아 임대 전용 부동산이라 하였으나, 대법원은 기숙사 건물이 필지를 달리하는 토지에 별도로 축조되어 블록 담으로 경계가 지워져 있고 전혀 임대된 바 없으므로 별개의 건물로 보아 그 자체만으로 판단하여야 하고, 임대에 제공된 바 없는 이상 임대 전용 부동산이 아니라고 하였다. 원고가 차입금"
+ },
+ {
+  "id": "98두2539-2",
+  "case": "98두2539",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941231, kind := some .leverageRealty, excessBorrowing := some true, listedUse := some true",
+  "old_note": "대법원은 공장 및 창고 건물은 공장 이전(1991. 3. 18.경) 후 모두 임대에 제공하거나 일시 빈 공간으로 남겨져 있었다고 보고 '이 사건 부동산 중 임대 전용 부동산에 해당하는 부분은 실제로 임대에 제공된 공장 및 창고 건물에 한한다'고 하였다. 원심판결 전부가 파기환송되었으나 이 부분에 대한 대법원의 방향은 임대 전용 부동산 해당이다. 공장 462"
+ },
+ {
+  "id": "97누3736-2",
+  "case": "97누3736",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, kind := some .leverageRealty, listedUse := some true",
+  "old_note": "위 부칙은 차입금 과다법인 지급이자 손금불산입 규정이 신설된 1989. 12. 30. 이전에 이미 제2항 제3호의 부동산을 취득한 법인을 위한 유예규정이므로, 1989. 12. 31. 이전에 취득하였더라도 취득 당시 그 규정의 부동산이 아니었다면 적용되지 않는다고 하여 부칙을 적용하지 않은 원심을 지지. 부동산의 구체적 용도, 차입금·자기자본, 사업연도는 "
+ },
+ {
+  "id": "97누12068-1",
+  "case": "97누12068",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981110, kind := some .realty, ground := some .unused, graceClass := some .buildingSite, restriction := some .administrative, acquisitionValid := some true, restrictBlocks := some false, acquireDate := some 19890511, restrictStart := some 19900515",
+  "old_note": "파기환송(피고 패소 부분). 대법원은 1990. 5. 15. 서울특별시장의 상업용 건물 건축허가제한 조치가 '법령의 규정에 의한 사용 금지·제한'에 포함된다는 원심 판단은 지지하였으나, 이 토지는 1983. 2. 4. 유원지로 결정되고 세부시설에 관광호텔이 포함되어 있지 않아(1996. 4. 10. 변경결정에도 불포함) 특별한 사정이 없는 한 취득 전에 이"
+ },
+ {
+  "id": "97누11812-2",
+  "case": "97누11812",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19921231, kind := some .borrowing, financialInstitution := some true, fromPublic := some false",
+  "old_note": "원심이 1992. 12. 31. 대통령령 제13803호로 개정된 시행령 제43조의2 제8항이 원고의 1992 사업연도에 적용되지 않는다고 본 것은 잘못이나(부칙상 시행 후 최초 신고분부터 적용), 수신자금은 예금 수입, 유가증권·채무증서 발행으로 불특정 다수인으로부터 채무를 부담하여 획득한 자금을 말하고 콜머니 자금은 이에 해당하지 않으며 열거된 개별 차입"
+ },
+ {
+  "id": "97누14163-1",
+  "case": "97누14163",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19940630, kind := some .realty, ground := some .unused, graceClass := some .other, acquisitionValid := some true, directlyUsed := some false, listedExclusion := some false, justified := some false, acquireDate := some 19921229",
+  "old_note": "원고가 1992. 12. 29. 근저당권 실행으로 토지 및 지상 건물을 취득하여 업무에 직접 사용하지 않다가 1994. 3. 9. 성업공사에 매각을 위임하였다. 시행규칙 제18조 제4항 제11호 (가)목으로 취득일부터 1년간, (나)목으로 매각 위임 이후 기간은 제외되나, 비업무용 부동산 해당 여부는 사업연도 단위로 판정하는 것이 아니므로 그 사이 69일간"
+ },
+ {
+  "id": "98두1482-1",
+  "case": "98두1482",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990525, kind := some .realty, ground := some .unused, acquisitionValid := some true, directlyUsed := some false, justified := some false",
+  "old_note": "유상승계취득의 취득시기는 원칙적으로 대금을 청산한 날이고 양도인으로부터 사용을 승낙받은 날이 아니라는 원심을 지지. 원심이 1994. 3. 12. 개정 시행규칙(정당한 사유 참작)이 적용되는 것처럼 정당한 사유 주장에 나아가 판단하여 배척한 것은 적절하지 않으나(피고가 비업무용으로 본 기간은 1993. 12. 27.까지여서 개정 규정은 1994. 1. 1."
+ },
+ {
+  "id": "97누14194-1",
+  "case": "97누14194",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19931231, kind := some .realty, ground := some .unused, graceClass := some .buildingSite, restriction := some .administrative, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some true, acquireDate := some 19901126, restrictStart := some 19910506, restrictEnd := some 19921231",
+  "old_note": "피고 상고 기각. 원고 은행이 1990. 11. 26. 건물신축용으로 토지를 취득한 뒤 건축허가신청을 하였으나 1991. 5. 6.부터 1992. 12. 31.까지 계속된 구 건축법 제44조 제2항의 건축허가제한조치로 허가를 받지 못하여 사용하지 못한 것은 법령의 규정에 의한 사용 금지·제한에 해당한다는 원심을 지지. 취득 당시(1990. 6. 5.~199"
+ },
+ {
+  "id": "97누7219-1",
+  "case": "97누7219",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19921231, kind := some .realty, ground := some .unused, graceClass := some .bareLand, acquisitionValid := some true, directlyUsed := some false, justified := some false, graceMonths := some 12",
+  "old_note": "콩크리트제품 제조·판매업 법인인 원고가 1990. 5. 7.부터 1992. 2. 12.까지 사이에 토지거래허가지역 내 토지 17필지를 매수하여 그 무렵 잔금을 청산하고 인도받은 뒤 1993. 3. 26.~1994. 3. 28. 사이에 허가를 받고 1993. 5. 18.~1994. 5. 11. 사이에 등기하였으나 업무에 직접 사용하지 않았다. 유동적 무효 상"
+ },
+ {
+  "id": "99두3379-1",
+  "case": "99두3379",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941231, kind := some .leverageRealty, listedUse := some true",
+  "old_note": "가·나·다동과 창고·소각장이 한 울타리 안에 있고 하나의 등기부·건축물대장에 등재되어 있으나 용도가 구분되고 상당한 거리를 두며 연결통로가 없고 가·나동은 후문으로 출입하는 등 각각 독립적으로 이용하기에 부족함이 없으므로 건물별로 판정하여야 한다고 보아 과세처분이 적법하다고 한 원심을 지지. 위 규정에 근거한 처분이 영업활동을 과도하게 제한하는 위법한 것이"
+ },
+ {
+  "id": "2016두51672-1",
+  "case": "2016두51672",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101231, kind := some .realty, ground := some .unused, restriction := some .notRestricted, acquisitionValid := some true, directlyUsed := some false, restrictBlocks := some false, justified := some false",
+  "old_note": "원심은 시민휴식공간 조성·수목 식재만으로는 토지가 유원지시설의 일부라거나 업무에 직접 사용되었다고 볼 수 없고, 1998. 7.경 도시기본계획 일부 변경은 일반 국민에 대한 직접적 구속력이 없어 사용 금지·제한에 해당하지 않으며, 업무에 사용하지 못한 주된 이유는 사업부진으로 개발비용을 조달하지 못한 채 무리하게 사업을 추진한 데 있어 '도시계획의 변경 등"
+ },
+ {
+  "id": "2014두43301-2",
+  "case": "2014두43301",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20071231, kind := some .realty, ground := some .unused, acquisitionValid := some true",
+  "old_note": "피고는 이 사건 부동산이 비업무용 부동산이라는 이유로 2007~2010 사업연도 감가상각비·유지관리비·재산세 등 합계 104,794,066원과 2009 사업연도 지급이자 중 7,506,157원을 손금불산입하였고 원심은 이 당초 처분사유가 적법하다고 하였다. 대법원은 주주인 임원에게 거주용 주택을 무상 또는 유상으로 사용하게 한 것은 사택 제공으로서 업무무관"
+ },
+ {
+  "id": "2017두56827-2",
+  "case": "2017두56827",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20111231, kind := some .realty, ground := some .unused, acquisitionValid := some true",
+  "old_note": "원심은 이 사건 부동산이 비업무용 부동산이라는 이유로 2011~2013 사업연도 감가상각비·유지관리비를 손금불산입한 피고들의 당초 처분사유가 적법하다고 하였다. 대법원은 주주인 임원에게 거주용 주택을 무상 또는 유상으로 사용하게 한 것은 사택 제공으로서 업무무관지출 규정이 적용되는 것은 별론으로 하고 비업무용 부동산에 관한 법인세법 제27조 제1호는 적용될"
+ },
+ {
+  "id": "2014두44342-1",
+  "case": "2014두44342",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20091231, kind := some .realty, ground := some .trading, graceClass := some .trading, acquisitionValid := some true, directlyUsed := some true, mainBusiness := some true, graceMonths := some 60",
+  "old_note": "원고는 1997년부터 2004년까지 순차 취득한 매매용 토지를 2009. 12. 30. 물적분할로 설립한 부영주택에 회사분할을 원인으로 이전하였고, 유예기간 경과 후부터 이전 전까지만 업무무관자산으로 신고하였다. 피고는 '취득 후 계속하여 업무에 사용하지 아니하고 양도'한 경우로 보아 단서를 적용해 유예기간에 대해서도 지급이자를 손금불산입하였고 원심은 이를"
+ },
+ {
+  "id": "2017두36045-1",
+  "case": "2017두36045",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20071231, kind := some .loan, transaction := some .delayedCollection, relatedParty := some true",
+  "old_note": "원심은 원고가 국가에 대하여 건설비 상당의 채권을 가지고 있으나 회수지연에 정당한 사유 내지 경제적 합리성이 결여되었다고 단정하기 어렵다는 이유로 이 부분 처분이 위법하다고 하였다. 대법원은 원고가 공항공사법 부칙 제8조 제1항 단서 후문에 따라 철도역사의 소유권을 취득하여 계속 보유하고 있고 국가와 소유권 이전 합의가 확정적으로 이루어지지도 않았으므로 국"
+ }
+]

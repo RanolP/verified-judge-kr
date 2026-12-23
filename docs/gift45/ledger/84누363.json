@@ -1,0 +1,154 @@
+{
+ "case": "84누363",
+ "area": "gift45",
+ "module": "C84Nu363",
+ "source": "세무/대법원/대법원_1987-02-24_84누363.md",
+ "source_sha256": "736e9f5cf24d28bbf7ac1c322c607113c6c706c03841fb6d9d61723592f9237e",
+ "court": "대법원",
+ "date": "1987-02-24",
+ "title": "증여세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "상속세법(1981.12.31 법률 제3474호로 개정된 것)  제32조의2 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 장영화",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상 고 인】 영도세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "대구고등법원 1984.4.17 선고 83구135 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "원심판결을 파기하고, 사건을 대구고등법원에 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유 판단에 앞서 직권으로 살피건대,원심판결 이유에 의하면, 원심은 이 사건 부동산에 관하여 소외 강명심명의에서 원고명의로 1982.1.8경료된 소유권이전등기는 위 강명심과 원고와의 합의에 의해 위 강명심이 원고에게 명의신탁한 것에 불과하고 위 강명심이 원고에게 위 부동산을 증여한것으로는 볼 수 없다하여 이를 증여한 것으로 보고 한 피고의 이 사건 과세처분은 위법하다고 판시하고 있다.",
+   "class": "lower"
+  },
+  {
+   "id": "s8",
+   "text": "그러나",
+   "class": "other"
+  },
+  {
+   "id": "s9",
+   "text": "1981.12.31. 법률 제3474호로 개정된 상속세법 제32조의2 제1항은 권리의 이전이나 그 행사에 등기등을 요하는 재산에 있어서 실질소유자와 명의자가 다른 경우에는",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날에 실질소유자가 그 명의자에게 증여한 것으로 본다라고 규정하고있고 이 증여의제의 규정은 실질소유자와 명의자 사이에 단순한 명의신탁의경우에도 그 적용이 있다할 것이므로",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "원심이 위와 같이 위 부동산은 위 강 명심이가 원고에게 명의신탁한 것이라는 점을 인정하고도 이를 증여라고 할 수없다 하여 피고의 과세처분이 위법하다고 판단하였음은 위 개정된 상속세법조항을 간과하였거나 그 해석을 그르쳐 판결결과에 영향을 미쳤다 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "그러므로 원심판결을 파기하고, 사건을 다시 심리판단케 하기 위하여 원심법원에 환송하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 박우동(재판장) 오성환 이준승",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "84누363-1",
+   "set": "holdout",
+   "old_expect": "deemed",
+   "old_note": "원심은 1982.1.8 강명심에서 원고 앞 이전등기가 합의에 의한 명의신탁에 불과해 증여가 아니라며 과세 취소. 대법원은 직권으로 개정 조항이 단순 명의신탁에도 적용된다며 원심이 조항을 간과·오해했다고 파기환송.",
+   "court_conclusion": "deemed",
+   "conclusion": {
+    "src": "s11",
+    "quote": "위 개정된 상속세법조항을 간과하였거나 그 해석을 그르쳐 판결결과에 영향을 미쳤다 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "상속세법(1981.12.31 법률 제3474호로 개정된 것)",
+     "prop": "w.lawAs = some 3474"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "원고명의로 1982.1.8경료된 소유권이전등기",
+     "prop": "w.regDate = some 19820108"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "이 사건 부동산에 관하여 소외 강명심명의에서 원고명의로 1982.1.8경료된 소유권이전등기",
+     "prop": "w.asset = .land ∨ w.asset = .building",
+     "note": "판결문은 '부동산'이라고만 했다. 토지인지 건물인지는 없어 둘 중 하나라고만 옮겼다."
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "원고명의로 1982.1.8경료된 소유권이전등기",
+     "prop": "w.record = .landRegistry"
+    },
+    {
+     "name": "f6",
+     "src": "s7",
+     "quote": "위 강명심과 원고와의 합의에 의해",
+     "prop": "w.consent = some true"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "위 부동산은 위 강 명심이가 원고에게 명의신탁한 것이라는 점을 인정하고도",
+     "prop": "w.ownerDiffers"
+    }
+   ],
+   "goal": "Deemed w",
+   "doctrines_used": [
+    "simple_trust_1982"
+   ],
+   "status": "proved",
+   "proof": "have _ := hf.f6\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1, hf.f2]\n· rcases hf.f4 with h | h <;> simp [Target, h, Lacks, hf.f1, hf.f3]\n· simp [Recorded, hf.f5]",
+   "model": "lawAs := some 3474\nregDate := some 19820108\nasset := .land\nrecord := .landRegistry\nconsent := some true\nownerDiffers := True",
+   "note": "s7은 원심 인정 소개다. 대법원은 그 사실인정(1982.1.8 등기, 합의에 의한 명의신탁)을 그대로 전제로 삼고(s11 '인정하고도') 법률 적용만 잘못이라고 하여 파기환송했다. 대법원이 사실을 따로 인정한 것은 아니고 환송 후 심리가 남아 있다는 점은 검토자가 볼 점이다. 조세회피 목적은 판단되지 않았다.",
+   "same_case_doctrine": [
+    "simple_trust_1982"
+   ]
+  }
+ ]
+}

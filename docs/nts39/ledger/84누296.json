@@ -1,0 +1,110 @@
+{
+ "case": "84누296",
+ "area": "nts39",
+ "module": "C84Nu296",
+ "source": "세무/대법원/대법원_1984-07-10_84누296.md",
+ "source_sha256": "b5e7f6e895927ffb797b8ad3adb6f248a041198722ac514f54ce449f140d3c2f",
+ "court": "대법원",
+ "date": "1984-07-10",
+ "title": "제2차납세의무자지정처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "국세기본법 제41조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 한창건설주식회사  소송대리인 변호사 김병영",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 용산세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1984.3.21. 선고 83구707 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "국세기본법 제41조에 규정된 제2차 납세의무있는 사업양수인이란 사업장별로 그 사업에 관한 모든 권리의무를 포괄적으로 승계한 자를 말하는 것인바, 원심이 확정한 바와 같이 원고가 소외 서울기계설비주식회사로부터 위생 및 난방설비공사업에 대한 단종공사업 면허만을 양수받은 것이라면 원고를 위 소외 회사의 사업에 관한 모든 권리의무를 포괄적으로 승계한 자라 할 수 없을 것이고, 따라서 원고는 소외 회사의 사업양수인이라 할 수 없을 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "같은 취지의 원심판단은 정당하고, 거기에 소론과 같이 제2차 납세의무있는 사업양수인에 관한 법리오해의 위법이 없으므로 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "따라서 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 정태균(재판장) 윤일영 김덕주 오성환",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "84누296-1",
+   "set": "holdout",
+   "old_expect": "notLiable",
+   "old_note": "원고는 위생·난방설비공사업 단종공사업 면허만 양수했으므로 사업에 관한 모든 권리의무를 포괄 승계한 자가 아니어서 사업양수인이 아니다. 같은 취지의 원심을 지지하고 피고 상고를 기각했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s9",
+    "quote": "따라서 원고는 소외 회사의 사업양수인이라 할 수 없을 것이다"
+   },
+   "findings": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "원고를 위 소외 회사의 사업에 관한 모든 권리의무를 포괄적으로 승계한 자라 할 수 없을 것이고",
+     "prop": "¬ w.comprehensive"
+    }
+   ],
+   "goal": "¬ Liable41 w",
+   "doctrines_used": [
+    "comprehensive"
+   ],
+   "status": "proved",
+   "note": "인정사실(\"위생 및 난방설비공사업에 대한 단종공사업 면허만을 양수받은 것\")은 World에 양수 대상을 적는 값 필드가 없어 옮기지 못했고, 그 사실에서 나온 법원의 판단(포괄적 승계가 아님)을 평가로 받았다. 결론(사업양수인이 아님)은 그 판단에서 규칙으로 끌어냈다.",
+   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
+   "model": "",
+   "same_case_doctrine": []
+  }
+ ]
+}

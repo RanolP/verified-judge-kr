@@ -1,0 +1,300 @@
+{
+ "case": "2007두10501",
+ "area": "pit_onehouse",
+ "module": "C2007Du10501",
+ "source": "세무/대법원/대법원_2008-06-12_2007두10501.md",
+ "source_sha256": "05cb4f3333d14e1ee2587ba93226881eeb80ee5818204b02e705b5819a401001",
+ "court": "대법원",
+ "date": "2008-06-12",
+ "title": "양도소득세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것) 제89조 제3호,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "구 소득세법 시행령(2003. 6. 30. 대통령령 제18044호로 개정되기 전의 것) 제154조 제1항,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제155조 제16항(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "제155조 제17항 참조)",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 강서세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고법 2007. 5. 3. 선고 2006누18968 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피고가 부담한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것) 제89조 제3호는 “대통령령이 정하는 1세대 1주택과 이에 부수되는 일정한 토지의 양도로 인하여 발생하는 소득에 대하여는 양도소득세를 과세하지 아니한다”고 규정하고,",
+   "class": "law"
+  },
+  {
+   "id": "s9",
+   "text": "구 소득세법 시행령(2003. 6. 30. 대통령령 제18044호로 개정되기 전의 것, 이하 ‘구 시행령’이라 한다) 제154조 제1항은 “1세대가 양도일 현재 국내에 1주택을 보유하고 있는 경우로서 당해 주택의 보유기간이 3년 이상(일부지역은 거주기간이 1년 이상)인 경우의 양도소득에 대하여는 비과세한다”고 규정하며,",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "구 시행령 제155조 제16항은 “도시재개발법에 의한 재개발조합 또는 주택건설촉진법에 의한 재건축조합의 조합원(",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "도시재개발법 제34조의 규정에 의한 관리처분계획의 인가일 또는",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "주택건설촉진법 제33조의 규정에 의한 사업계획승인일, 그 전에 기존주택이 철거되는 경우에는 기존주택의 철거일 현재",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "제154조 제1항의 규정에 해당하는 기존주택을 소유하는 자에 한한다)이 당해 조합을 통하여 취득한 입주자로 선정된 지위를 양도하는 경우 양도일 현재 다른 주택이 없는 경우에는 이를",
+   "class": "law"
+  },
+  {
+   "id": "s14",
+   "text": "제154조 제1항의 규정에 의한 1세대 1주택으로 본다”고 규정하고 있다.",
+   "class": "law"
+  },
+  {
+   "id": "s15",
+   "text": "구 시행령 제155조 제16항의 입법 취지나 입법 경위, 규정 내용 및 관련 법령 등에 비추어 볼 때, 재건축조합의 조합원이 당해 조합에 기존주택이나 대지를 제공하고 그 사업계획이 승인됨에 따라 취득한 분양권을 양도하는 경우",
+   "class": "doctrine"
+  },
+  {
+   "id": "s16",
+   "text": "구 시행령 제155조 제16항에 따라 분양권의 양도에 따른 소득이 양도소득세 비과세되기 위하여는 그 분양권을 양도할 당시 다른 주택이 없고, 사업계획승인일 현재 기존주택의 보유기간이 3년 이상(일부지역은 거주기간이 1년 이상) 되는 등",
+   "class": "doctrine"
+  },
+  {
+   "id": "s17",
+   "text": "구 시행령 제154조 제1항 소정의 비과세요건을 갖추면 되는 것이지, 그 외에 사업계획승인일 현재 1세대가 1주택을 보유할 요건까지 갖출 것을 요구하는 것은 아니라고 할 것이다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s18",
+   "text": "(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s19",
+   "text": "대법원 2005. 3. 11. 선고 2004두9456 판결,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s20",
+   "text": "대법원 2007. 2. 22. 선고 2006두16397 판결 등 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s21",
+   "text": "같은 취지에서 원심은, 원고가 1985. 5. 16. 이 사건 구주택을, 1999. 8. 20. 인천아파트를 각 취득하여 순차 거주하였고, 2001. 4. 28. 이 사건 구주택에 대한 재건축사업계획이 승인되자 2002. 6. 5. 인천아파트를 양도하였다가 2002. 12. 12. 이 사건 신주택을 취득하여 이주한 후 위 사업계획에 따라 취득한 이 사건 분양권을 2003. 6. 29. 양도한 사실을 인정한 다음, 원고가 이 사건 분양권을 양도할 당시 대체취득을 위한 이 사건 신주택 외에는 다른 주택을 소유하지 않았고, 이 사건 분양권은 사업계획승인일 현재 기존주택 보유기간 3년 이상과 그 보유기간 중 1년 이상 거주요건을 갖추었으며, 이 사건 신주택 취득 후 1년 이내에 이 사건 분양권을 양도한 이상 위 분양권의 양도는",
+   "class": "lower"
+  },
+  {
+   "id": "s22",
+   "text": "구 시행령 제155조 제1항의 일시적 2주택 비과세대상에 해당한다고 판단하였는바, 이와 같은 원심의 판단은 앞서 본 법리와 관련 규정에 비추어 정당하고, 거기에 상고이유에서 주장하는 바와 같은 양도소득세 비과세대상에 관한 법리오해 등의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s23",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자가 부담하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s24",
+   "text": "대법관 박일환(재판장) 양승태(주심) 박시환 김능환",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2007두10501-1",
+   "set": "calibration",
+   "old_expect": "exempt",
+   "old_note": "분양권 특례는 승인일(2001. 4. 28.) 현재 기존주택이 기간 요건을 갖추면 되고 그날 1주택 세대일 필요는 없다(당시 인천아파트도 보유).",
+   "court_conclusion": "exempt",
+   "conclusion": {
+    "src": "s21",
+    "quote": "이 사건 분양권은 사업계획승인일 현재 기존주택 보유기간 3년 이상과 그 보유기간 중 1년 이상 거주요건을 갖추었으며"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것) 제89조 제3호",
+     "prop": "w.lawBefore = some 7837"
+    },
+    {
+     "name": "f2",
+     "src": "m2",
+     "quote": "구 소득세법 시행령(2003. 6. 30. 대통령령 제18044호로 개정되기 전의 것) 제154조 제1항",
+     "prop": "w.decreeBefore = some 18044"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "위 사업계획에 따라 취득한 이 사건 분양권을 2003. 6. 29. 양도한 사실",
+     "prop": "w.subject = .memberRight",
+     "note": "재건축조합원이 사업계획 승인에 따라 취득한 분양권(입주자로 선정된 지위)이다."
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "원고가 1985. 5. 16. 이 사건 구주택을, 1999. 8. 20. 인천아파트를 각 취득하여",
+     "prop": "w.acquired = some 19850516"
+    },
+    {
+     "name": "f5",
+     "src": "s21",
+     "quote": "2001. 4. 28. 이 사건 구주택에 대한 재건축사업계획이 승인되자",
+     "prop": "w.approval = some 20010428"
+    },
+    {
+     "name": "f6",
+     "src": "s21",
+     "quote": "이 사건 분양권을 2003. 6. 29. 양도한 사실",
+     "prop": "w.transfer = some 20030629"
+    },
+    {
+     "name": "f7",
+     "src": "s21",
+     "quote": "1999. 8. 20. 인천아파트를 각 취득하여 순차 거주하였고, 2001. 4. 28. 이 사건 구주택에 대한 재건축사업계획이 승인되자 2002. 6. 5. 인천아파트를 양도하였다가 2002. 12. 12. 이 사건 신주택을 취득하여 이주한 후 위 사업계획에 따라 취득한 이 사건 분양권을 2003. 6. 29. 양도한 사실",
+     "prop": "∃ m, w.others = [{ acquired := some 19990820, disposed := some 20020605 }, { acquired := some 20021212, movedIn := some m }] ∧ 20021212 ≤ m ∧ m ≤ 20030629",
+     "note": "신주택으로 이주한 날짜는 판결문에 없고 '취득하여 이주한 후 … 2003. 6. 29. 양도'라고만 되어 있어 취득일과 양도일 사이의 어느 날로 열어 두었다. 인천아파트로 주거를 옮긴 날('순차 거주')도 날짜가 없어 적지 않았다(결론에 쓰이지 않음)."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s21",
+     "quote": "그 보유기간 중 1년 이상 거주요건을 갖추었으며",
+     "prop": "∃ r, w.resMonths = some r ∧ 12 ≤ r",
+     "note": "거주기간의 수치는 판결문에 없고 원심의 판단(대법원이 정당하다고 함)만 있어 판단 전제로 받았다. 증명에는 쓰이지 않는다(양도일이 2003. 10. 2. 전이어서 거주요건이 적용되지 않음)."
+    }
+   ],
+   "goal": "PeriodOk w",
+   "doctrines_used": [],
+   "status": "proved",
+   "proof": "refine ⟨20010428, Or.inr ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩, ?_⟩\nsimp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\nexact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
+   "model": "lawBefore := some 7837\ndecreeBefore := some 18044\nsubject := .memberRight\nacquired := some 19850516\napproval := some 20010428\ntransfer := some 20030629\nothers := [{ acquired := some 19990820, disposed := some 20020605 }, { acquired := some 20021212, movedIn := some 20021212 }]\nresMonths := some 12",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "note": "쟁점은 분양권 특례의 기준일(사업계획승인일) 현재 기존주택이 기간 요건을 갖추면 되는지다. 법원이 이 요건만 따로 판단했으므로 약한 목표 PeriodOk를 증명했다. 승인일 2001. 4. 28. 현재 인천아파트(1999. 8. 20. 취득, 2002. 6. 5. 양도)도 보유했다는 사실은 f7에 있으나 기간 요건에는 영향이 없다(그날 1주택일 것은 요건이 아니라는 것이 이 판결의 판시). 보유기간은 1985. 5. 16.~2001. 4. 28.로 계산된다.",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "2007두10501-2",
+   "set": "calibration",
+   "old_expect": "exempt",
+   "old_note": "주택으로 의제되는 분양권을 신주택 취득(2002. 12. 12.) 후 1년 내 양도하면 일시적 2주택 비과세.",
+   "court_conclusion": "exempt",
+   "conclusion": {
+    "src": "s22",
+    "quote": "구 시행령 제155조 제1항의 일시적 2주택 비과세대상에 해당한다고 판단하였는바, 이와 같은 원심의 판단은 앞서 본 법리와 관련 규정에 비추어 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것) 제89조 제3호",
+     "prop": "w.lawBefore = some 7837"
+    },
+    {
+     "name": "f2",
+     "src": "m2",
+     "quote": "구 소득세법 시행령(2003. 6. 30. 대통령령 제18044호로 개정되기 전의 것) 제154조 제1항",
+     "prop": "w.decreeBefore = some 18044"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "위 사업계획에 따라 취득한 이 사건 분양권을 2003. 6. 29. 양도한 사실",
+     "prop": "w.subject = .memberRight",
+     "note": "재건축조합원이 사업계획 승인에 따라 취득한 분양권(입주자로 선정된 지위)이다."
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "원고가 1985. 5. 16. 이 사건 구주택을, 1999. 8. 20. 인천아파트를 각 취득하여",
+     "prop": "w.acquired = some 19850516"
+    },
+    {
+     "name": "f5",
+     "src": "s21",
+     "quote": "2001. 4. 28. 이 사건 구주택에 대한 재건축사업계획이 승인되자",
+     "prop": "w.approval = some 20010428"
+    },
+    {
+     "name": "f6",
+     "src": "s21",
+     "quote": "이 사건 분양권을 2003. 6. 29. 양도한 사실",
+     "prop": "w.transfer = some 20030629"
+    },
+    {
+     "name": "f7",
+     "src": "s21",
+     "quote": "1999. 8. 20. 인천아파트를 각 취득하여 순차 거주하였고, 2001. 4. 28. 이 사건 구주택에 대한 재건축사업계획이 승인되자 2002. 6. 5. 인천아파트를 양도하였다가 2002. 12. 12. 이 사건 신주택을 취득하여 이주한 후 위 사업계획에 따라 취득한 이 사건 분양권을 2003. 6. 29. 양도한 사실",
+     "prop": "∃ m, w.others = [{ acquired := some 19990820, disposed := some 20020605 }, { acquired := some 20021212, movedIn := some m }] ∧ 20021212 ≤ m ∧ m ≤ 20030629",
+     "note": "신주택으로 이주한 날짜는 판결문에 없고 '취득하여 이주한 후 … 2003. 6. 29. 양도'라고만 되어 있어 취득일과 양도일 사이의 어느 날로 열어 두었다. 인천아파트로 주거를 옮긴 날('순차 거주')도 날짜가 없어 적지 않았다(결론에 쓰이지 않음)."
+    }
+   ],
+   "assessments": [],
+   "goal": "OneHouse w",
+   "doctrines_used": [
+    "member_right_temp"
+   ],
+   "status": "proved",
+   "proof": "obtain ⟨m, ho, hm1, hm2⟩ := hf.f7\nrefine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ acquired := some 20021212, movedIn := some m }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20021212, 20030629, rfl, hf.f6, ⟨19850516, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20010428, Or.inr ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩, ?_⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f6]\n· intro o' ho' hc\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    simp [Counts, Holding.heldAt, hf.f6] at hc\n  · exact h\n· intro o' ho'\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    exact Or.inr (by simp [Holding.heldAt])\n  · exact Or.inl h\n· simp [TempWindow, On, Off, plusYears, hf.f2, hf.f6]\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\n  exact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
+   "model": "lawBefore := some 7837\ndecreeBefore := some 18044\nsubject := .memberRight\nacquired := some 19850516\napproval := some 20010428\ntransfer := some 20030629\nothers := [{ acquired := some 19990820, disposed := some 20020605 }, { acquired := some 20021212, movedIn := some 20021212 }]",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "note": "신주택 취득일(2002. 12. 12.)부터 1년 안(2003. 6. 29.)에 분양권을 양도했고, 신주택 취득 당시 인천아파트는 이미 양도(2002. 6. 5.)되어 다른 주택이 없었다. 기간 요건은 사업계획승인일 기준으로 계산된다.",
+   "same_case_doctrine": [
+    "member_right_temp"
+   ]
+  }
+ ]
+}

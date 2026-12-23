@@ -1,0 +1,17 @@
+{
+ "calibration": {
+  "issues": 36,
+  "calibrated": 35,
+  "literal": 34
+ },
+ "holdout": {
+  "issues": 55,
+  "calibrated": 54,
+  "literal": 54
+ },
+ "validation": {
+  "issues": 8,
+  "calibrated": 8,
+  "literal": 8
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "case": "86누146",
+ "area": "nts39",
+ "module": "C86Nu146",
+ "source": "세무/대법원/대법원_1986-07-22_86누146.md",
+ "source_sha256": "c84d5652b84e3545468da5fb22f3077e48a1b8b4e10ca8fb46618a0f182d7044",
+ "court": "대법원",
+ "date": "1986-07-22",
+ "title": "제2차납세의무자납부고지취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "국세기본법 제39조 제2호,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "국세기본법시행령 제20조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 박종홍 외 2인  원고들 소송대리인 변호사 이영수",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 동대전세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1985.12.27 선고 85구633 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고 소송비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "국세기본법 제39조는 법인에게 부과되거나 법인이 납부한 국세등에 대하여 제2차 납세의무를 지는 출자자로서",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "그 제1호에 무한책임사원을,",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "제2호에 과점주주를 각각 따로 규정하고 있고, 과점주주의 정의에 관하여",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "위 제2호는 “주주 또는 유한책임사원 1인과 그외 대통령령이 정하는 친족 기타 특수관계에 있는 자들로서 그들의 소유주식 금액 또는 출자액의 합계액이 당해 법인의 발행주식 총액 또는 출자총액의 100분의 51 이상인 자”로 정의하고 있으며, 위 “대통령령이 정하는 친족 기타 특수관계에 있는 자”의 범위를 규정하고 있는",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "같은법시행령 제20조의 단서 및 그 각호(특히",
+   "class": "law"
+  },
+  {
+   "id": "s14",
+   "text": "제10호 내지",
+   "class": "law"
+  },
+  {
+   "id": "s15",
+   "text": "제13호)의 문언에 의하더라도 “친족 기타 특수관계”에 있는 여부는 “주주 또는 유한책임사원”과의 관계에 의하여 정하도록 규정되어 있는 점에 비추어 보면,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s16",
+   "text": "위",
+   "class": "doctrine"
+  },
+  {
+   "id": "s17",
+   "text": "국세기본법 제39조 제2호에 의하여 제2차 납세의무를 부담하는 이른바 “과점주주”는 “주주 또는 유한책임사원”과 친족 기타 특수관계에 있는 자에 한하고,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s18",
+   "text": "같은조 제1호에 별도로 규정되어 있는 “무한책임사원”과 위와 같은 관계에 있는 자는 포함되지 않는다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s19",
+   "text": "고 해석하여야 할 것인 바, 이와 같은 견해에서 원심은 원고들은 각 소외 합자회사 동산백화점에 각 20퍼센트씩 출자한 유한책임사원으로서 같은 합자회사의 무한책임사원인 소외 유순자와",
+   "class": "lower"
+  },
+  {
+   "id": "s20",
+   "text": "위 시행령 제20조 소정의 특수관계에 있는 것은 사실이나 유한책임사원들인 원고들 상호간에는 원고 이종태와 원고 김수웅 사이에만 위와 같은 특수관계가 있을 뿐 원고 박종홍과 다른 원고들 사이에는 그러한 특수관계가 없으므로 원고들중 어느 누구도 다른 유한책임사원과 친족 기타 특수관계에 있는 자들로서 그들의 출자합산액이 출자총액의 100분의 51이 넘어서는 과점주주에 해당한다고 볼 수 없다고 판시하고 있다.",
+   "class": "lower"
+  },
+  {
+   "id": "s21",
+   "text": "소론은 원고들은 위 합자회사의 무한책임사원인 소외 유순자와",
+   "class": "claim"
+  },
+  {
+   "id": "s22",
+   "text": "위 시행령 제20조 소정의 특수관계에 있는 자들로서 그들의 출자합산액이 같은회사 출자총액의 100분의 60에 이르므로 위 법령 소정의 과점주주에 해당한다는 견해를 전제로 하여 원심판결을 비난하는 것이므로 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s23",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s24",
+   "text": "대법관 윤관(재판장) 오성환 이병후 이준승",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "86누146-1",
+   "set": "holdout",
+   "old_expect": "notLiable",
+   "old_note": "원고들은 각 20% 출자한 유한책임사원으로 무한책임사원 유순자와 특수관계에 있으나, 특수관계는 주주 또는 유한책임사원과의 관계로 정하므로 무한책임사원과의 관계는 합산 근거가 되지 않는다. 유한책임사원 상호간에는 원고 이종태·김수웅 사이에만 특수관계가 있어 누구도 51%를 넘지 못한다는 원심을 지지하고, 무한책임사원 포함 60%를 주장한 피고 상고를 배척했다",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s20",
+    "quote": "원고들중 어느 누구도 다른 유한책임사원과 친족 기타 특수관계에 있는 자들로서 그들의 출자합산액이 출자총액의 100분의 51이 넘어서는 과점주주에 해당한다고 볼 수 없다고 판시하고 있다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s19",
+     "quote": "원고들은 각 소외 합자회사 동산백화점에 각 20퍼센트씩 출자한 유한책임사원으로서",
+     "prop": "w.role = .limitedPartner"
+    },
+    {
+     "name": "f2",
+     "src": "s19",
+     "quote": "원고들은 각 소외 합자회사 동산백화점에 각 20퍼센트씩 출자한 유한책임사원으로서",
+     "prop": "w.holders = [{ rel := .self, bp := 2000 }, { rel := .other, bp := 2000 }, { rel := .other, bp := 2000 }]",
+     "note": "원고 3인(유한책임사원)이 각 20%. 원고 한 사람을 본인으로 하고 나머지 두 원고를 rel := .other(관계의 종류를 판결문이 적지 않음)로 적었다. 무한책임사원 유순자는 주주·유한책임사원이 아니므로 holders에 넣지 않았다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "유한책임사원들인 원고들 상호간에는 원고 이종태와 원고 김수웅 사이에만 위와 같은 특수관계가 있을 뿐 원고 박종홍과 다른 원고들 사이에는 그러한 특수관계가 없으므로",
+     "prop": "∀ hs : List Holder, hs.Sublist w.holders → (∀ h, h ∈ hs → h.rel = .self ∨ w.specialRel h) → hs.length ≤ 2",
+     "note": "본인과 그 특수관계인으로만 이루어진 유한책임사원 묶음은 많아야 두 사람이다(이종태·김수웅 쌍뿐이고 박종홍은 누구와도 특수관계가 없다). Holder에 사람을 가르는 표지가 없어 '누구와 누구 사이'를 직접 적지 못하고 묶음의 크기로 적었다."
+    }
+   ],
+   "goal": "¬ Liable39 w",
+   "doctrines_used": [
+    "limited_partner_basis"
+   ],
+   "status": "proved",
+   "note": "원심 인정·판단(s19, s20)을 대법원이 \"이와 같은 견해에서 원심은 … 판시하고 있다\", \"논지는 이유없다\"(s22)로 수긍했다. 본인과 특수관계인의 출자 합계는 많아야 20% + 20% = 40%라서 51% 이상·50% 초과 어느 기준도 못 채운다(버전과 무관). 무한책임사원 유순자와의 특수관계는 세지 않는다는 법리(limited_partner_basis)는 holders에 유순자를 넣지 않은 것과 a1을 유한책임사원 사이의 관계로만 적은 데 반영됐다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) ?_\nintro ⟨hs, hsub, _, hall, ht⟩\nhave hmem : ∀ h, h ∈ hs → (h.rel = .self ∨ h.rel = .other) ∧ h.bp = 2000 := by\n  intro h hh\n  have hm := hsub.subset hh\n  simp [hf.f2] at hm\n  rcases hm with e | e <;> simp [e]\nhave hlen : hs.length ≤ 2 := ha.a1 hs hsub (fun h hh => by\n  rcases (hall h hh).2 with r | r\n  · rcases (hmem h hh).1 with e | e\n    · exact Or.inl e\n    · rw [e] at r; exact absurd r (by simp [RelOk])\n  · exact Or.inr r)\nhave key : ∀ l : List Holder, (∀ h, h ∈ l → h.bp = 2000) → bpSum l = 2000 * l.length := by\n  intro l\n  induction l with\n  | nil => intro _; simp [bpSum]\n  | cons a t ih =>\n    intro hl\n    have h1 := hl a (by simp)\n    have h2 := ih (fun h hh => hl h (by simp [hh]))\n    simp [bpSum, h1, h2]\n    omega\nhave hsum := key hs (fun h hh => (hmem h hh).2)\nrcases ht with ⟨_, h⟩ | ⟨_, h⟩ <;> omega",
+   "model": "role := .limitedPartner\nholders := [{ rel := .self, bp := 2000 }, { rel := .other, bp := 2000 }, { rel := .other, bp := 2000 }]",
+   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· intro hs hsub hall\n  have hl := hsub.length_le\n  rcases Nat.lt_or_ge hs.length 3 with h | h\n  · omega\n  · have e := hsub.eq_of_length_le (by simpa [model, World.base] using h)\n    subst e\n    simp [model, World.base] at hall",
+   "same_case_doctrine": [
+    "limited_partner_basis"
+   ]
+  }
+ ]
+}

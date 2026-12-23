@@ -1,0 +1,650 @@
+[
+ {
+  "id": "2001도204-1",
+  "case": "2001도204",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20010223, kind := .wage, employer := some true, unpaid := some true",
+  "old_note": "피고인은 대표이사 취임 전부터 회사 재정이 극도로 악화되었고 체불임금 해소를 위해 차량·부동산 처분 등 노력했다고 항소이유에서 주장하며 자료도 제출했다. 원심이 항소이유를 양형부당으로만 보고 불가피한 사정을 심리·판단하지 않은 것은 심리미진·판단유탈이라며 파기환송했다. 결론은 환송심의 심리에 맡겨졌다."
+ },
+ {
+  "id": "2002도3666-1",
+  "case": "2002도3666",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20020924, kind := .wage, employer := some true, unpaid := some true, unavoidable := some true",
+  "old_note": "피고인이 근로자들에게 상여금을 지급하기 위해 최선의 노력을 다했으나 경영부진에 따른 자금사정으로 지급기일 안에 지급할 수 없었던 피할 수 없는 사정이 인정된다고 보아 무죄를 선고한 제1심을 유지한 원심을 지지했다. 검사의 상고를 기각했다. 판결문에 퇴직 여부 등 구체 사실은 나오지 않는다."
+ },
+ {
+  "id": "2002도5044-1",
+  "case": "2002도5044",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19990930, kind := .wage, employer := some false, retired := some true, unpaid := some true",
+  "old_note": "근로자 17명의 퇴직일은 1999. 9. 30.이고 14일이 경과한 1999. 10. 15. 당시 피고인은 이미 1999. 10. 4. 대표이사직에서 해임된 상태였다. 죄는 14일 경과 시 성립하므로 그때 지급권한을 가진 대표자가 죄책을 지고, 피고인은 죄책이 없다. 무죄를 선고한 원심을 지지하고 검사의 상고를 기각했다."
+ },
+ {
+  "id": "2002도649-1",
+  "case": "2002도649",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20021126, kind := .wage, employee := some true, employer := some true, unpaid := some true, unavoidable := some false",
+  "old_note": "소사장 법인들은 독자성·독립성이 없어 형식적 존재에 불과하므로 그 소속 근로자는 공소외 1 회사와 사용종속관계에 있고, 대표이사인 피고인이 사용자라고 본 원심을 수긍했다. 피고인이 지급의무 자체를 부정하는 등 최선의 노력을 다하지 않았으므로 기대가능성 부존재·긴급피난 주장을 배척했다. 공소사실(근로기준법 제36조·제42조)을 모두 유죄로 본 원심을 유지했다"
+ },
+ {
+  "id": "2002도5679-1",
+  "case": "2002도5679",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20010421, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false",
+  "old_note": "피고인 1이 2001. 4. 21.부터 6. 27.까지 퇴직한 선원 39명의 퇴직금을 14일 이내에 지급하지 않았다는 공소사실을 원심은 유죄로 보았다. 대법원은 피고인이 사재를 투입하는 등 모든 노력을 다한 흔적이 있고 2001. 6. 5. 재산보전처분으로 법원 허가 없이 채무를 변제할 수 없었던 점을 들어 불가피한 사정 여부를 더 심리해야 한다며 파기환송"
+ },
+ {
+  "id": "2002도5721-1",
+  "case": "2002도5721",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20000203, kind := .wage, employee := some true, employer := some true, retired := some true, demanded := some true, unpaid := some true, unavoidable := some false",
+  "old_note": "원심은 피고인이 2000. 2. 1.부터 경영에서 배제되었고 부득이한 사정이 있었다며 무죄를 선고했다. 대법원은 피고인 명의로 사업자등록하고 근로계약을 체결했으므로 대외적으로 피고인만 의무를 지고, 근로자들은 2000. 2. 3. 퇴직하여 피고인이 14일 내 지급의무를 진다고 보았다. 220만 원만 주고 잠적하는 등 구체적 노력이 없어 부득이한 사정도 인정"
+ },
+ {
+  "id": "2005도157-1",
+  "case": "2005도157",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20050415, kind := .wage, employer := some true, retired := some true, unpaid := some true, unavoidable := some true",
+  "old_note": "관리비 미납으로 운영위원회 부채가 쌓이고, 피고인이 미납자 176명을 상대로 소송을 제기했으나 운영위원회가 관리단이 아니라는 판결로 징수가 막혔으며, 점포 매도도 어려웠고 휴업 후에도 5개월간 임금을 지급한 사실을 인정했다. 퇴직 후 14일 이내 지급이나 기일연장 합의 등 적법행위를 기대할 수 없었던 불가피한 사정이 있다고 보아 무죄를 선고한 원심을 지지했"
+ },
+ {
+  "id": "2005도4462-1",
+  "case": "2005도4462",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20031211, kind := .severance, employer := some true, retired := some true, unpaid := some true, extension := some false, noPunishWish := some true",
+  "old_note": "2003. 12. 11. 퇴직한 공소외 1~4의 퇴직금 등 미지급에 대해 원심은 불가피한 사정을 이유로 무죄를 유지했다. 대법원은 직권으로, 2005. 7. 1. 시행 개정 근로기준법 제112조 제2항이 제36조 위반죄를 반의사불벌죄로 바꾸었고 피고인에게 유리하므로 적용되며, 피해자들이 공소제기 전 2004. 1. 9. 처벌불원 의사를 표시했으므로 공소기각"
+ },
+ {
+  "id": "2005도4462-2",
+  "case": "2005도4462",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20051028, kind := .severance, employer := some true, retired := some true, unpaid := some true, unavoidable := some true",
+  "old_note": "피고인이 퇴직금 등을 지급하거나 기일연장 합의를 하는 등 적법행위를 기대할 수 없었던 불가피한 사정이 있었다며 무죄를 유지한 원심을 수긍하고 검사의 상고를 기각했다. 공소외 5의 퇴직일은 판결문에 나오지 않는다."
+ },
+ {
+  "id": "2005도9230-1",
+  "case": "2005도9230",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20060209, kind := .wage, employer := some true, retired := some true, unpaid := some true, unavoidable := some false",
+  "old_note": "피고인은 회사 경영이 악화되자 2003. 2.경부터 권고사직 등 인원감축에 치중했을 뿐 퇴직 근로자들의 임금·퇴직금 청산을 위한 변제노력이나 구체적 변제계획 제시, 근로자측과의 성실한 협의가 없었다. 불가피한 사정을 인정하지 않고 유죄로 본 원심을 지지했다."
+ },
+ {
+  "id": "2005도8364-2",
+  "case": "2005도8364",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20020711, kind := .wage, employee := some true, employer := some false, retired := some true, unpaid := some true",
+  "old_note": "공소외 1이 2000. 3. 5. 공소외 3의 업체로 옮긴 뒤에는 피고인을 사업주·사업경영담당자 등 사용자로 볼 수 없어, 피고인 사업장에서의 퇴직일은 2000. 3. 4.경이다. 죄는 그로부터 14일 경과한 2000. 3. 18.경 성립했고 공소는 3년이 지난 2003. 11. 26. 제기되어 공소시효가 완성되었다. 2002. 7. 11.까지 사용자 지위"
+ },
+ {
+  "id": "2006도300-1",
+  "case": "2006도300",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20061207, kind := .severance, employee := some true, employer := some true",
+  "old_note": "농협 직원들이 고소인들의 근무 여부, 보수, 업무내용을 정하고 출퇴근·휴가를 관리했으며, 고소인들은 농협 전체 상품의 진열·재고조사 등을 수행했다. 명시적 근로계약이 없어도 실질적으로 농협에 고용된 근로자이고 농협 대표자인 피고인이 근로기준법 제32조, 제36조의 의무를 지는 사용자라고 본 원심을 지지했다. 납품업체가 준 돈은 임금이 아니라 비용 부담이라고"
+ },
+ {
+  "id": "2007도97-1",
+  "case": "2007도97",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070329, kind := .severance, employee := some true, employer := some true, retired := some true, disputeGround := some true",
+  "old_note": "피고인은 근로자와 임금에 퇴직금을 포함하는 연봉제 약정을 하고 따로 돈을 빌려주었는데, 근로자는 차용금을 갚지 않고 우편으로 사직서를 낸 뒤 연락을 끊었고 상당 기간 퇴직금 이의를 제기하지 않았다. 피고인이 퇴직금 지급의무가 없다고 믿은 데 정당한 이유가 있고 기대가능성도 없다며 무죄로 본 원심을 지지했다."
+ },
+ {
+  "id": "2007도1807-1",
+  "case": "2007도1807",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070510, kind := .wage, employer := some false",
+  "old_note": "근로감독관 작성 피의자신문조서는 피고인이 내용을 인정하지 않아 증거능력이 없고, 나머지 증거로는 피고인이 임금체불에 관한 사용자라는 점이 증명되지 않는다며 제1심 유죄를 파기하고 무죄를 선고한 원심을 지지했다. 검사의 상고를 기각했다."
+ },
+ {
+  "id": "2007도1539-1",
+  "case": "2007도1539",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070628, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, disputeGround := some true",
+  "old_note": "이미 발생한 상여금은 단체협약만으로 포기·유예할 수 없어 상여금 및 퇴직금 차액의 지급의무는 인정된다(원심 지지). 그러나 경영난 속에서 노조 의견을 묻는 공식 절차를 거쳤고 노조가 수긍했으며 피고인이 사재를 출연한 점 등에 비추어 다툴 만한 근거가 있어 고의를 단정하기 어렵다. 고의를 인정한 원심을 파기환송했다(무죄 방향)."
+ },
+ {
+  "id": "2007도3436-1",
+  "case": "2007도3436",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20070629, kind := .wage, employer := some true, unpaid := some true, noPunishWish := some false",
+  "old_note": "임금을 법정기간 내에 지급하지 않은 이상 그 후 인력공급 사업자 등 제3자로부터 대위변제를 받았는지는 범죄 성립과 무관하다. 이 죄는 친고죄가 아니라 반의사불벌죄이므로 고소나 처벌희망 의사가 없었다는 것만으로 소추요건 흠결이 아니다. 유죄로 본 원심을 지지하고 적용법조를 구 근로기준법으로 경정했다. 적용조문(제36조 여부)과 퇴직 사실은 판결문에 명시되지 "
+ },
+ {
+  "id": "2007도4171-1",
+  "case": "2007도4171",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20051001, kind := .severance, employee := some true, employer := some true, retired := some true, demanded := some true, unpaid := some true, extension := some false, disputeGround := some false",
+  "old_note": "2005. 10. 1. 퇴직한 가정의학과장의 퇴직금 미지급에 대해 원심은 연봉제로 퇴직금이 중간정산된 것으로 믿었다며 고의를 부정하고 무죄를 선고했다. 대법원은 퇴직금 포함 약정이 체결되었다고 보기 어렵고, 체결되었더라도 퇴직금 지급의 효력이 없고 사전포기로 무효이므로 이를 내세운 거절은 다툴 만한 근거가 아니라며 파기환송했다(유죄 방향)."
+ },
+ {
+  "id": "2006도7329-1",
+  "case": "2006도7329",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20071130, kind := .wage, employee := some false, employer := some true",
+  "old_note": "운수회사 운영자가 지입제를 직영제로 운영하려고 한 사실만으로 지입차주들이 근로자로 전환된다고 단정할 수 없다고 보아, 지입차주들을 근로자로 볼 수 없다고 한 원심의 무죄 판단을 수긍하고 검사의 상고를 기각하였다."
+ },
+ {
+  "id": "2006도7329-2",
+  "case": "2006도7329",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20071130, kind := .wage, employee := some true, employer := some true, unpaid := some true, unavoidable := some true",
+  "old_note": "피고인이 지입차주 외 근로자들에게 임금 등을 지급하지 않았더라도 지급을 위해 최선의 노력을 다하였으나 채권자들의 압류에 따른 자금사정 등으로 지급기일 내에 지급할 수 없었던 불가피한 사정이 있었다고 보아 책임을 지울 수 없다고 한 원심 판단을 수긍하였다. 원심 무죄 유지."
+ },
+ {
+  "id": "2008도5984-1",
+  "case": "2008도5984",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20060731, kind := .wage, employee := some true, retired := some true, unpaid := some true",
+  "old_note": "원심은 피고인이 사업장을 사실상 운영해 온 이상 사용자에 해당한다며 퇴직 운전기사(2006. 7. 31.경 퇴직)의 9개월분 임금 및 퇴직금 체불을 유죄로 보았다. 대법원은 피고인이 인사·급여·근로조건 결정 등 실질적 사용자 권한을 행사한 자료가 없고 다른 직원과 같은 급여 직원에 불과해 보여 사용자로 단정하기 어렵다며 심리미진을 이유로 파기환송하였다(무죄"
+ },
+ {
+  "id": "2008도5984-2",
+  "case": "2008도5984",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20060731, kind := .wage, employee := some true, retired := some true, unpaid := some true",
+  "old_note": "설령 피고인이 사업장을 운영한 것으로 보더라도 구조적이고 고질적인 경영난으로 피고인 자신을 포함한 전 직원 급여를 지급할 수 없었던 이상 적법행위 기대가능성이 없는 경우에 해당할 여지가 있으므로 원심이 이를 더 심리했어야 한다고 보아 파기환송하였다."
+ },
+ {
+  "id": "2009도7908-1",
+  "case": "2009도7908",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20061227, kind := .severance, employee := some true, employer := some true, retired := some false, extension := some false",
+  "old_note": "조합장인 피고인이 2006. 12. 27. 징계해고한 근로자의 퇴직금을 14일 내 지급하지 않았다는 공소사실에 대해, 원심은 해고 취소는 범죄성립 이후의 사정이라며 유죄로 보았다. 대법원은 해고처분 취소·복직발령으로 해고의 효력과 퇴직금지급의무가 소급 소멸하여 구성요건사실의 증명이 없게 되었다며 원심을 파기환송하였다(무죄 방향)."
+ },
+ {
+  "id": "2009도7722-2",
+  "case": "2009도7722",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080405, kind := .wage, employee := some true, employer := some false, retired := some true, unpaid := some true",
+  "old_note": "근로자들의 퇴사일(2008. 4. 5., 4. 6., 4. 9.)부터 14일이 경과하기 전인 2008. 4. 18. 회사가 파산선고를 받아 대표이사인 피고인이 임금·퇴직금 지급권한을 상실하였으므로 제109조 제1항의 죄책을 물을 수 없다고 한 원심의 무죄 판단을 수긍하고 검사의 상고를 기각하였다. event_date는 퇴사일 중 가장 이른 날."
+ },
+ {
+  "id": "2009도2357-1",
+  "case": "2009도2357",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20070822, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "근로자가 사직하거나 합의해지한 것이 아니라 2007. 8. 22. 근로계약기간 만료로 근로관계가 종료되었고 계속근로연수가 1년 이상이므로 퇴직금 지급의무가 있다는 원심 판단을 수긍하고 피고인 상고를 기각하였다."
+ },
+ {
+  "id": "2009도2357-2",
+  "case": "2009도2357",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20070822, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false",
+  "old_note": "연말정산 환급금은 근로자에게 귀속되어야 하는 금품으로서 근로기준법 제36조의 '일체의 금품'에 해당한다고 본 원심을 수긍하고, 근로자에 대한 부당이득반환채권이 있다는 피고인 주장 배척도 수긍하였다."
+ },
+ {
+  "id": "2009도2357-3",
+  "case": "2009도2357",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070822, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some false",
+  "old_note": "근로계약이 포괄임금계약으로서 포괄임금에 연월차휴가수당이 포함되어 있다고 본 원심 판단을 수긍하여 이 부분에 관한 검사의 상고를 기각하였다."
+ },
+ {
+  "id": "2011도3015-1",
+  "case": "2011도3015",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20060718, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false",
+  "old_note": "2006. 7. 18. 퇴직한 근로자의 2006년도 연말정산환급금 999,166원을 지급기일 연장 합의 없이 지급사유 발생일부터 14일 이내에 지급하지 않은 행위가 구 근로기준법 제112조 제1항, 제36조 위반죄에 해당한다고 본 원심을 수긍하였다. event_date는 퇴직일(환급금의 지급사유 발생일은 판결에 특정되지 않음)."
+ },
+ {
+  "id": "2009도8248-1",
+  "case": "2009도8248",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060531, kind := .severance, employee := some true, employer := some true, retired := some true, demanded := some false, unpaid := some true, disputeGround := some true",
+  "old_note": "퇴직금 분할 약정은 중간정산이 아닌 한 무효여서 퇴직금 지급의 효력이 없다는 원심 판단은 정당하다. 그러나 근로자들 요구로 분할 약정을 맺고 퇴직금 명목 금원을 구분 지급하였고, 근로자들이 퇴직 후 수개월간 이의·지급요구가 없었으며, 퇴직 후 공소 퇴직금 합계를 훨씬 초과하는 금원을 지급한 점 등에 비추어 지급의무 존부에 다툴 만한 근거가 있어 고의를 단정"
+ },
+ {
+  "id": "2010도14693-1",
+  "case": "2010도14693",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080914, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false, disputeGround := some true",
+  "old_note": "민사판결로 법정퇴직금과 중간정산액의 차액 1,620,484원 지급의무가 확정되었으나, 근로자가 중간정산에 이의 없이 수령·독촉하였고 다른 근로자들도 이의가 없었으며 6개월 촉탁 근로기간은 종전 근로관계와 단절된 것으로 볼 여지가 있어 피고인이 지급의무가 없다고 믿을 수 있었으므로 다툴 만한 근거가 있다고 보았다. 유효한 중간정산 약정이 없다는 사정만 중시해"
+ },
+ {
+  "id": "2011도10539-1",
+  "case": "2011도10539",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20111110, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, unavoidable := some false",
+  "old_note": "처벌규정(제36조, 제43조, 제109조)은 위헌이 아니라고 보았다. 대표이사인 피고인이 무리하게 취항했다가 2008. 12. 1.경 운항을 중단하고 직원들에게 '투자유치가 될 것이니 기다려 달라'는 말만 했을 뿐 구체적 지급계획 설명이나 합의가 없었으므로 체불 방지 노력을 다했다고 볼 수 없다며 책임조각 주장을 배척한 원심을 수긍하였다."
+ },
+ {
+  "id": "2011도9077-1",
+  "case": "2011도9077",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20121115, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "요양보호사는 기관을 통해서만 요양대상자를 맡을 수 있고, 근무시간·장소·내용이 회사 계약으로 정해지며, 근무상황일지 보고·대체근무 등 회사의 상당한 지휘·감독을 받고, 시간당 보수를 받을 뿐 손익을 부담하지 않으므로 근로자에 해당한다고 본 원심의 유죄 판단을 수긍하였다."
+ },
+ {
+  "id": "2012도6537-1",
+  "case": "2012도6537",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20101015, kind := .wage, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "레미콘 사업부장으로 영입된 등기이사로서 8% 넘는 주식을 보유하고 사업부 운영에 상당한 재량과 독립적 권한을 행사한 점 등에 비추어 근로자로 쉽게 단정하기 어려운데도, 원심이 형식적·명목적 이사인지 충분히 심리하지 않고 근로자로 보아 유죄를 유지한 것은 임원의 근로자성 법리 오해·심리미진이라며 파기환송하였다(무죄 방향)."
+ },
+ {
+  "id": "2012도10902-1",
+  "case": "2012도10902",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20131226, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "근로기준법 시행령 제7조의2는 퇴직급여법상 상시 근로자 수 산정에 적용되지 않고 해당 근로자의 전체 근무기간을 기준으로 해야 한다고 하면서, 급여대장상 상용·일용근로자 고용 현황과 사업 특성에 비추어 상시 근로자 5인 이상을 인정하여 유죄로 본 원심을 수긍하였다."
+ },
+ {
+  "id": "2012도5875-1",
+  "case": "2012도5875",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20100815, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false",
+  "old_note": "2003. 10. 20.~2010. 8. 15. 근무한 근로자의 퇴직금 10,184,097원 미지급 공소사실에 대해, 원심은 근로기준법 시행령 제7조의2에 따라 퇴직일 전 1개월 기준 상시 근로자 4인 이하로 보아 무죄를 유지하였다. 대법원은 위 시행령은 퇴직급여법 적용에 적용되지 않고 전체 근무기간을 기준으로 산정해야 한다며 검사 상고를 받아들여 파기환송"
+ },
+ {
+  "id": "2011도12114-1",
+  "case": "2011도12114",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20140626, kind := .wage, employee := some true, employer := some true, unpaid := some false",
+  "old_note": "교수들의 업무가 근로시간 산정이 어려운 단속적 업무라고 본 원심 판단은 수긍하기 어렵지만, 포괄임금계약이 근로시간 규제 등 강행법규를 위반하거나 근로자에게 불이익하여 무효라고 볼 증거가 없어 미달 법정수당 지급의무가 인정되지 않으므로, 해당 공소사실을 무죄로 본 원심은 결론에서 정당하다며 검사 상고를 기각하였다."
+ },
+ {
+  "id": "83도1850-1",
+  "case": "83도1850",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19840410, kind := .severance, employer := some true, retired := some true, unpaid := some true, extension := some false, unavoidable := some false",
+  "old_note": "피고인은 정리회사의 공동관리인 또는 상무로서 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행해 온 근로기준법 제15조의 사용자이다. 공익채권인 퇴직금은 수시변제가 가능하므로 청산에 최선을 다하거나 기일연장 합의라도 했어야 하는데 그런 노력 없이 기일을 도과했다. 유죄로 본 원심을 지지했다."
+ },
+ {
+  "id": "86도830-1",
+  "case": "86도830",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19860624, kind := .severance, employer := some false, retired := some true",
+  "old_note": "정리절차개시결정으로 회사 경영과 재산 관리·처분 권한이 관리인에게 전속되었으므로, 대표이사인 피고인은 개시 이후 퇴직한 근로자에 대한 퇴직금 등 청산의무를 지는 사용자가 아니다. 무죄를 선고한 제1심을 유지한 원심을 지지하고 검사의 상고를 기각했다."
+ },
+ {
+  "id": "87도604-1",
+  "case": "87도604",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19870526, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false, unavoidable := some false",
+  "old_note": "사업 부진 등으로 자금압박을 받아 지급할 수 없었다는 것만으로는 제30조 단서의 특별한 사정이 아니므로 연장합의 없이 퇴직금 등을 제때 지급하지 않았다면 범죄가 성립한다. 피고인 사업장에서 지휘감독하에 노무를 제공하고 도급제로 급료를 받은 김태수는 근로자이다. 원심의 유죄 판단을 지지하고, 벌금형에 대한 양형부당 주장은 부적법하다고 했다."
+ },
+ {
+  "id": "89도1191-1",
+  "case": "89도1191",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19890926, kind := .wage, employer := some false",
+  "old_note": "피고인은 회사 퇴근 후 대리점 경리를 도와주다가 경영주가 부도로 잠적하자 약 한 달간 사무를 관리한 것에 불과하여, 업무 보조나 사무관리 범위를 넘어 사용자로 볼 수 없다. 사실상 경영주체로서 재산을 관리처분하고 종업원을 사용했다면 사용자로 볼 수 있으나 그런 사정은 인정되지 않는다. 무죄로 본 원심을 지지하고 검사의 상고를 기각했다."
+ },
+ {
+  "id": "90도2415-1",
+  "case": "90도2415",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19920428, kind := .wage, employer := some true",
+  "old_note": "원심은 지입차주가 독자적으로 영업하며 운전사를 채용했으므로 회사와 운전사 사이에 지배종속관계가 없다며 무죄를 유지했다. 대법원은 회사 명의로 자동차를 소유하고 화물운송업을 경영하는 이상 지입 실태는 내부적 사항에 불과하고 회사가 근로자에 대한 사용자라고 보아 원심을 파기환송했다(사용자성 인정 방향, 나머지 요건은 환송심 판단)."
+ },
+ {
+  "id": "92도2089-1",
+  "case": "92도2089",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930713, kind := .severance, employer := some true, retired := some true, unpaid := some true, unavoidable := some true",
+  "old_note": "보전관리인인 피고인은 체불 없이 갱생에 노력했으나 대표이사 구속, 정리절차개시신청 기각 등으로 경영이 악화되고 단기간에 많은 종업원이 퇴직하여 1991년부터 퇴직금을 지급할 수 없게 되었다. 원심이 불가피한 사정을 인정하여 무죄로 판단한 것을 지지하고 검사의 상고를 기각했다."
+ },
+ {
+  "id": "94도1724-1",
+  "case": "94도1724",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19911202, kind := .severance, employer := some false, retired := some true, unpaid := some true",
+  "old_note": "피고인은 1991. 11. 19.까지 대표이사였는데 공소외 4는 그 이후인 1991. 12. 2. 퇴직했다. 사용자 지위를 떠난 이후 퇴직한 근로자에 대하여는 퇴직금 체불의 죄책을 지지 않으므로 이를 유죄로 본 원심은 법리오해라 하여 파기했다."
+ },
+ {
+  "id": "94도1724-2",
+  "case": "94도1724",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19950414, kind := .severance, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "피고인이 대표이사 재직 중 퇴직한 나머지 근로자들에 대한 퇴직금을 14일 이내 지급하지 않은 점 자체는 다투어지지 않았다. 다만 근로자들의 퇴직일자가 모두 달라 범의 단일성이 인정되지 않는데도 포괄일죄로 의율한 원심은 법리오해라 하여 파기환송했다."
+ },
+ {
+  "id": "94도1477-1",
+  "case": "94도1477",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19951110, kind := .wage, employer := some false, retired := some true, unpaid := some true",
+  "old_note": "죄는 지급사유 발생일부터 14일이 경과하는 때 성립하고 그 당시 지급권한을 가진 대표자가 죄책을 진다. 피고인 A는 1992. 9. 28. 정리절차 개시결정으로 권한을 상실했으므로 그 후 14일이 경과하는 6명 부분은 죄책이 없는데 원심이 유죄로 본 것은 법리오해라 하여 직권 파기했다."
+ },
+ {
+  "id": "94도1477-2",
+  "case": "94도1477",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19951110, kind := .wage, employer := some false, retired := some true, unpaid := some true",
+  "old_note": "피고인 D는 1993. 6. 30.까지만 관리인 업무를 수행하고 사임했으므로 사임일 이후 지급사유가 발생하거나 14일이 경과하는 12명 부분은 죄책이 없다. 원심이 이를 유죄로 본 것은 같은 법리오해라 하여 직권 파기했다."
+ },
+ {
+  "id": "94도1477-3",
+  "case": "94도1477",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19951110, kind := .severance, employer := some true, retired := some true, unpaid := some true, extension := some false",
+  "old_note": "원심은 자금집행계획서에 퇴직금이 계상되었으나 집행하지 않았고 기일연장 합의도 없었다는 이유로 책임조각 주장을 배척했다. 대법원은 계획서 계상만으로 자금 마련이 가능했다고 단정할 수 없고, 불가피한 사정이 있으면 연장합의가 없어도 죄책을 물을 수 없으며, 피고인 주장에 부합하는 증거도 있다며 심리미진으로 파기환송했다(책임조각 가능 방향)."
+ },
+ {
+  "id": "96도133-1",
+  "case": "96도133",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19960312, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, unavoidable := some false",
+  "old_note": "이복례의 사직서 제출과 퇴직금 수령은 양도인과 피고인의 일방적 결정에 따른 형식적 퇴직·재입사에 불과하여 계속근로관계가 단절되지 않으므로, 영업양수인인 피고인이 계속근로연수에 상응하는 퇴직금 중 미지급분을 기간 내 지급하지 않은 것은 제109조 위반이다. 양도인의 경업피지의무 위반은 영업양도를 무효로 하거나 불가피한 사정이 되지 않는다. 원심을 지지했다."
+ },
+ {
+  "id": "97도1091-1",
+  "case": "97도1091",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19950215, kind := .wage, employer := some true, retired := some true, unpaid := some true, extension := some false",
+  "old_note": "근로자들은 1995. 2. 15. 퇴사했고 피고인은 기소 후인 1996. 8.경 및 12.경에야 체불임금을 지급하여 합의했을 뿐 14일 이내 기일연장 합의를 한 것이 아니다. 사후 합의는 정상참작 사유일 뿐 범죄 성립에 영향이 없다며 상고를 기각했다."
+ },
+ {
+  "id": "97도1490-1",
+  "case": "97도1490",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19970930, kind := .severance, employer := some true, retired := some true, unpaid := some true, unavoidable := some false",
+  "old_note": "피고인이 퇴직금 등 지급을 위하여 최선의 노력을 다한 것으로 인정되지 않으므로 유죄로 본 원심을 지지했다. 근로자가 수인이고 범의 단일성을 인정할 증거가 없어, 앞서 확정된 근로기준법위반 약식명령의 기판력이 이 사건에 미친다는 면소 주장도 배척했다."
+ },
+ {
+  "id": "97도813-1",
+  "case": "97도813",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19971111, kind := .wage, employer := some true, retired := some true",
+  "old_note": "원심은 피고인 2, 3, 4가 사주인 피고인 1에 의해 임금 지급업무에서 배제된 전문경영인에 불과하다며 금품청산의무위반(피고인 3은 임금지불의무위반 포함)에 대해 무죄를 선고했다. 대법원은 대표이사로 선임됨으로써 제도적으로 근로기준법 이행 권한과 책임이 부여되었고 현실적 권한 행사가 없어도 사업경영담당자로서 사용자에 해당한다며 원심을 파기환송했다(사용자성 "
+ },
+ {
+  "id": "97도813-2",
+  "case": "97도813",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19971111, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, unavoidable := some false",
+  "old_note": "피고인 1은 등기상 대표이사·이사직을 사임했으나 회장으로서 회사를 직접 경영하며 임금 지급과 인사를 결재했으므로 사용자이다. 회사 부도 전후 모든 성의와 노력을 다해도 체불을 방지할 수 없었던 불가피한 사정이 있었다고 보이지 않고, 이사라는 이유만으로 근로자가 아니라고 할 수 없다. 임금·상여금·퇴직금 미지급을 제109조, 제30조, 제36조로 유죄 처단한"
+ },
+ {
+  "id": "98도1759-2",
+  "case": "98도1759",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19950613, kind := .wage, employer := some true, retired := some true, unpaid := some true, extension := some true",
+  "old_note": "피고인과 근로자들은 1995. 6. 13.경 임금·퇴직금을 경매절차에서 지급받기로 합의했고 1997. 3.경 전액 청산되었다(퇴직일은 1995. 6. 13.로 추정). 기일연장을 3월로 제한한 구 시행령 제12조는 죄형법정주의 위반으로 무효이므로 연장합의를 한 이상 형사처벌 대상에서 제외되는데, 원심이 유죄로 본 것은 법리오해라 하여 직권으로 지적했다."
+ },
+ {
+  "id": "99도2168-1",
+  "case": "99도2168",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990713, kind := .wage, employer := some true, retired := some true, unpaid := some true, disputeGround := some false",
+  "old_note": "임금은 전액 직접 지급하여야 하므로 초과지급 임금 반환채권 외에는 대출금이나 불법행위채권으로 임금채권과 상계할 수 없다. 피고인이 근로자들에 대하여 반대채권을 가진다는 사정은 임금 및 퇴직금 부지급에 따른 근로기준법위반을 정당화할 수 없다며 이 부분 상고를 기각했다."
+ },
+ {
+  "id": "2014도9691-1",
+  "case": "2014도9691",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20150115, kind := .wage, employer := some true, unpaid := some true",
+  "old_note": "원심은 제반 사정을 종합하여 임금 및 연차휴가수당 미지급으로 인한 근로기준법 위반의 점을 유죄로 인정하였고, 대법원은 채증법칙 위반 등이 없다며 이를 수긍하였다. 판결문에 퇴직일 등 구체적 사실은 적혀 있지 않다(금품청산 위반인지 정기지급 위반인지 명시 없음; 참조조문 제36조, 제109조)."
+ },
+ {
+  "id": "2014도9691-2",
+  "case": "2014도9691",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20150115, kind := .severance, employer := some true, retired := some true, unpaid := some true, unavoidable := some false",
+  "old_note": "피고인은 경영부진 등 불가피한 사정에 따른 면책을 주장하였으나, 원심은 퇴직금 미지급으로 인한 근로기준법 위반의 점을 유죄로 인정하였다. 대법원은 면책사유에 관한 법리오해가 없다며 원심을 유지하였다."
+ },
+ {
+  "id": "2014도12753-1",
+  "case": "2014도12753",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20150212, kind := .wage, employer := some true, retired := some true, unpaid := some true, unavoidable := some true",
+  "old_note": "원심은 회사가 2010년경부터 임금 체불 상태였고 피고인이 총괄사장 취임 후 구조조정·개인재산 약 13억 원 출연 등 노력을 하였으며, 2012. 1. 27. 회생절차개시결정으로 관리인으로 선임된 후 회생법원에 지급 허가를 요청하였으나 특별한 경우에만 허가되었고, 5년 분할변제의 회생계획 인가 후 상당 부분 변제한 점 등을 들어 불가피한 사정을 인정하여 무"
+ },
+ {
+  "id": "2014도12753-2",
+  "case": "2014도12753",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20150212, kind := .severance, employer := some true, retired := some true, unpaid := some true, unavoidable := some true",
+  "old_note": "원심은 회사가 2010년경부터 임금 체불 상태였고 피고인이 총괄사장 취임 후 구조조정·개인재산 약 13억 원 출연 등 노력을 하였으며, 2012. 1. 27. 회생절차개시결정으로 관리인으로 선임된 후 회생법원에 지급 허가를 요청하였으나 특별한 경우에만 허가되었고, 5년 분할변제의 회생계획 인가 후 상당 부분 변제한 점 등을 들어 불가피한 사정을 인정하여 무"
+ },
+ {
+  "id": "2014도15915-1",
+  "case": "2014도15915",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20150611, kind := .wage, employee := some true, employer := some false, retired := some true, unpaid := some true",
+  "old_note": "원심은 피고인이 하도급을 받아 목수들의 임금결정·지급·업무지시를 했다며 사용자로 보아 유죄로 판단하였다. 대법원은 퇴직근로자들이 공소외 2 회사를 사용자로 한 근로계약서를 작성했고 미지급 임금은 피고인이 하도급받았다는 증거가 없는 '지상' 공사 기간에 발생하였으며 공소외 2 회사가 2012. 10. 1.경부터 직영했다는 진술 등에 비추어 피고인을 사용자로 "
+ },
+ {
+  "id": "2016도1060-1",
+  "case": "2016도1060",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20161013, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, disputeGround := some false",
+  "old_note": "원심은 근로계약서에 근로시간과 일당만 기재되어 수당 포함 취지가 없고 근로형태상 근로시간 산출이 어렵거나 연장·야간·휴일근로가 당연히 예상되는 경우가 아니어서 포괄임금계약이 체결되었다고 보기 어렵다며, 임금 및 퇴직금 미지급 사실과 임금체불의 고의를 인정하여 유죄로 판단하였다. 대법원은 포괄임금약정 성립 및 기일 내 지급의무 위반죄의 고의에 관한 법리오해가"
+ },
+ {
+  "id": "2016도1060-2",
+  "case": "2016도1060",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20161013, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, disputeGround := some false",
+  "old_note": "원심은 근로계약서에 근로시간과 일당만 기재되어 수당 포함 취지가 없고 근로형태상 근로시간 산출이 어렵거나 연장·야간·휴일근로가 당연히 예상되는 경우가 아니어서 포괄임금계약이 체결되었다고 보기 어렵다며, 임금 및 퇴직금 미지급 사실과 임금체불의 고의를 인정하여 유죄로 판단하였다. 대법원은 포괄임금약정 성립 및 기일 내 지급의무 위반죄의 고의에 관한 법리오해가"
+ },
+ {
+  "id": "2015도13909-2",
+  "case": "2015도13909",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20121031, kind := .wage, retired := some true, unpaid := some false, disputeGround := some true",
+  "old_note": "공소사실은 퇴직근로자 공소외 1의 최저임금 미달액 19,211,520원을 퇴직일부터 14일 내 지급하지 않았다는 것이다. 원심은 포괄임금약정·휴게시간 산입이 인정되지 않아 미달액 존재의 증명이 부족하고, 피고인이 사용자가 여전히 공소외 2 회사라고 인식했을 것으로 보여 고의도 인정하기 어렵다며 무죄로 판단하였고, 대법원은 금품 미지급의 고의를 인정하기 어렵"
+ },
+ {
+  "id": "2015도15317-1",
+  "case": "2015도15317",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130417, kind := .wage, employer := some true, retired := some false",
+  "old_note": "공소사실은 식당 조리실장 공소외 1이 2013. 4. 17. 퇴직하였음에도 임금·퇴직금 일부를 14일 내 지급하지 않았다는 것이나, 공동경영자인 남편이 2013. 4. 16.경 해고사유와 시기를 서면 통지하지 않고 해고하여 근로기준법 제27조에 따라 해고가 무효이므로 근로관계가 적법하게 종료되었다고 볼 수 없다. 따라서 퇴직금지급의무·금품청산의무가 발생하지"
+ },
+ {
+  "id": "2015도15317-2",
+  "case": "2015도15317",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130417, kind := .severance, employer := some true, retired := some false",
+  "old_note": "공소사실은 식당 조리실장 공소외 1이 2013. 4. 17. 퇴직하였음에도 임금·퇴직금 일부를 14일 내 지급하지 않았다는 것이나, 공동경영자인 남편이 2013. 4. 16.경 해고사유와 시기를 서면 통지하지 않고 해고하여 근로기준법 제27조에 따라 해고가 무효이므로 근로관계가 적법하게 종료되었다고 볼 수 없다. 따라서 퇴직금지급의무·금품청산의무가 발생하지"
+ },
+ {
+  "id": "2018도9012-1",
+  "case": "2018도9012",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20191031, kind := .wage, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "예비적 공소사실은 피고인이 건설업자 아닌 공소외인에게 골조공사를 하도급하였고 공소외인에게 고용되어 퇴직한 근로자 15명의 2015. 9.·10.분 임금 23,355,000원을 퇴직일부터 14일 내 지급하지 않았다는 것이다. 원심은 피고인이 약정 도급금액 이상을 지출하였으므로 연대의무가 없다며 무죄로 판단하였으나, 대법원은 직상 수급인은 귀책사유나 대금 지급"
+ },
+ {
+  "id": "2020도17654-1",
+  "case": "2020도17654",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20210225, kind := .wage, employee := some true, employer := some true, unpaid := some true",
+  "old_note": "원심은 웨딩컨설팅 회사가 웨딩플래너의 업무를 지휘·감독하고 근무시간·장소를 엄격히 관리하며 비품을 제공하고 성과와 무관한 고정급과 직급·승진심사를 둔 점 등을 종합하여 피해근로자들이 근로기준법상 근로자라고 판단하였다. 대법원은 근로자성 판단에 관한 법리오해가 없다며 피고인의 상고를 기각하였다."
+ },
+ {
+  "id": "2020도17654-2",
+  "case": "2020도17654",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20210225, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "원심은 웨딩컨설팅 회사가 웨딩플래너의 업무를 지휘·감독하고 근무시간·장소를 엄격히 관리하며 비품을 제공하고 성과와 무관한 고정급과 직급·승진심사를 둔 점 등을 종합하여 피해근로자들이 근로기준법상 근로자라고 판단하였다. 대법원은 근로자성 판단에 관한 법리오해가 없다며 피고인의 상고를 기각하였다."
+ },
+ {
+  "id": "2020노1052-1",
+  "case": "2020노1052",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20180627, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, disputeGround := some false, noPunishWish := some false",
+  "old_note": "제1심은 근로관계 성립의 증명이 없다며 무죄를 선고하였으나, 항소심은 상급단체 규정에 따라 피고인이 교역자 채용·면직의 최종 권한을 가졌고 구체적 지시·감독, 고정 사례금과 근로소득세 원천징수, 직장가입자 가입 등을 종합하여 전도사 공소외 1을 근로자로, 피고인을 사용자로 보고 고의를 인정하였다. 공소장 변경에 따른 직권파기 사유와 함께 검사 항소를 받아들"
+ },
+ {
+  "id": "2020노1052-2",
+  "case": "2020노1052",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20180627, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, disputeGround := some false, noPunishWish := some false",
+  "old_note": "제1심은 근로관계 성립의 증명이 없다며 무죄를 선고하였으나, 항소심은 상급단체 규정에 따라 피고인이 교역자 채용·면직의 최종 권한을 가졌고 구체적 지시·감독, 고정 사례금과 근로소득세 원천징수, 직장가입자 가입 등을 종합하여 전도사 공소외 1을 근로자로, 피고인을 사용자로 보고 고의를 인정하였다. 공소장 변경에 따른 직권파기 사유와 함께 검사 항소를 받아들"
+ },
+ {
+  "id": "2022도2188-1",
+  "case": "2022도2188",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20200531, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false, disputeGround := some false",
+  "old_note": "원심은 강사들이 근로자이기는 하나 비율제 보수, 사업소득세 원천징수 등 독립사업자 징표가 있어 근로자로 인식하기 어려웠고 위약금 조항을 이유로 퇴사월 임금만 거절했다며 고의를 부정하고 무죄로 판단하였다. 대법원은 계약서에 '근로자'로 명시되고 구체적 지시를 한 점, 위약금 약정은 근로기준법 제20조에 반하여 무효이고 임금채권과 상계할 수 없는 점 등에 비추"
+ },
+ {
+  "id": "2022도742-1",
+  "case": "2022도742",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20180627, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, disputeGround := some false",
+  "old_note": "대법원은 전도사 공소외인이 담임목사인 피고인으로부터 구체적 지시·감독을 받는 등 근로자에 해당한다는 원심 판단과 퇴직급여법 위반죄의 고의를 인정한 원심 판단을 정당하다고 하였다. 다만 상상적 경합 관계인 근로기준법 위반 부분의 파기로 원심판결이 전부 파기되었다."
+ },
+ {
+  "id": "2022도742-2",
+  "case": "2022도742",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20180627, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true, disputeGround := some true",
+  "old_note": "공소외인이 2018. 6. 27. 퇴직하였으므로 근로기준법 위반죄는 2018. 7. 12. 성립하는데, 2013. 7.부터 2015. 6.까지의 수당차액(미지급 임금)과 2013. 10. 7.~2014. 10. 6. 연차유급휴가 미사용수당 416,800원은 근로기준법 제49조의 3년 소멸시효가 이미 지난 것으로 보인다. 대법원은 이 부분 지급의무 존부를 다"
+ },
+ {
+  "id": "2018도2720-1",
+  "case": "2018도2720",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20221229, kind := .wage, retired := some true, unpaid := some true, noPunishWish := some true",
+  "old_note": "원심은 근로자 공소외 1 등이 상위 수급인 공소외 2에 대하여 처벌불원 의사를 표시한 데에 하수급인 피고인 1, 직상 수급인 피고인 2에 대한 처벌불원 의사도 포함되어 있다고 보아, 제1심판결 선고 전 처벌불원 의사표시가 있는 경우로서 형사소송법 제327조 제6호에 따라 피고인들의 근로기준법 위반 부분 공소를 기각하였다. 대법원은 처벌불원 의사표시 해석에 "
+ },
+ {
+  "id": "2020도10392-1",
+  "case": "2020도10392",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20230427, kind := .wage, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "피고인은 의료재단을 매입하고 대표권 있는 이사로 취임한 후 산하 요양병원 운영 전반을 관장하며 근로자 채용·급여 지급 등 사업을 경영하였다. 대법원은 사업경영에 관한 책임과 권한을 실질적으로 행사한 피고인은 사업 경영 담당자로서 사용자이고, 사후 이사 선임 결의 무효 확인 판결이 확정되었더라도 달리 볼 수 없다며 유죄로 본 원심을 유지하였다."
+ },
+ {
+  "id": "2020도16431-1",
+  "case": "2020도16431",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20230427, kind := .wage, employer := some true, unpaid := some true, disputeGround := some false",
+  "old_note": "원심은 근로계약서를 취업규칙으로 볼 수 있어 탄력적 근로시간제가 유효하고, 그렇지 않더라도 장기간 적용해 왔고 이의제기가 없었다며 고의를 부정하여 무죄로 판단하였다. 대법원은 탄력적 근로시간제는 취업규칙으로만 도입할 수 있고 별도 취업규칙이 존재하며 근로계약서에 단위기간 등이 기재되지 않았고 회사 규모상 유효한 시행이 가능했으므로 다툴 만한 근거가 없어 고"
+ },
+ {
+  "id": "2023도188-1",
+  "case": "2023도188",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20210528, kind := .severance, employer := some true, retired := some true, unpaid := some true, extension := some true",
+  "old_note": "피고인은 퇴직일인 2021. 5. 28. 근로자와 퇴직금 일부는 2021. 6. 16.까지, 나머지는 그 이후 지급하기로 합의하였으나 2021. 6. 16.까지 전혀 지급하지 않았다. 원심은 연장 합의가 있으면 위반죄가 성립하지 않는다며 무죄로 판단하였으나, 대법원은 단서는 형사책임까지 배제하는 취지가 아니라며 파기환송하였다(유죄 방향)."
+ },
+ {
+  "id": "2023도6323-1",
+  "case": "2023도6323",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20200930, kind := .wage, employee := some true, employer := some true, retired := some true, unpaid := some true",
+  "old_note": "원심은 공소외인이 지휘·감독 없이 위임 사무를 처리하는 임원이어서 근로자가 아니라며 무죄로 판단하였다. 대법원은 정규직 근로계약서 작성, 등기 임원이 아니고 4대 보험 가입, 업무 보고와 지시, 고정급과 근로소득세 원천징수, 취업규칙에 따른 징계해고, 노동위원회에서 근로자성을 전제로 다툰 점 등에 비추어 근로자에 해당한다며 파기환송하였다(유죄 방향)."
+ },
+ {
+  "id": "2021도11675-1",
+  "case": "2021도11675",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20190731, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false",
+  "old_note": "원심은 위탁진료계약서에 근로자가 아니라는 기재가 있고 취업규칙·지시감독·징계가 없으며 대체의사를 구한 점 등을 들어 근로자성을 부정하고 무죄로 판단하였다. 대법원은 정해진 시간 진료와 고정 대가 지급이 계약의 핵심이고, 근무시간·장소가 특정되고 월 실적 보고의무가 있었으며 장비를 피고인이 제공하고 실적과 무관한 고정급을 받은 점, 구체적 지휘·감독 부재는 "
+ },
+ {
+  "id": "2023도5476-1",
+  "case": "2023도5476",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20241212, kind := .wage, employee := some true, employer := some true",
+  "old_note": "원심은 2017년·2018년 각 연도 동안 학원이 계속하여 5명 이상 사용 사업장이라고 인정하기 어려워 연차휴가 미사용수당 청구권이 성립하지 않는다며 무죄로 판단하였다. 대법원은 강사별 근로 개시일부터 기산한 계속근로기간별로 상시 5인 이상 여부를 심리해야 하는데 막연히 역년을 기준으로 삼고 포함될 가능성이 있는 근로자를 제외하였다며 심리미진으로 파기환송하"
+ },
+ {
+  "id": "2023도5476-2",
+  "case": "2023도5476",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20241212, kind := .severance, employee := some true, employer := some true, unpaid := some true, disputeGround := some false",
+  "old_note": "대법원은 원심의 유죄 부분(퇴직급여법 위반죄의 고의와 증명책임, 강사들의 근로자성)에 법리오해가 없다고 하였으나, 무죄 부분과 상상적 경합 관계에 있어 원심판결 전부가 파기되었다."
+ },
+ {
+  "id": "2024도20470-1",
+  "case": "2024도20470",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20260129, kind := .wage, employee := some true, employer := some true",
+  "old_note": "원심은 정비직 직원과 조합원인 승무직 직원 모두 조합의 근로자이고, 형식상 이사에 불과한 피고인이 조합을 사실상 경영하여 사업 경영 담당자로서 사용자에 해당한다고 보아 근로기준법 위반을 유죄로 판단하였다. 대법원은 근로계약서·취업규칙에 따른 복무규율, 업무지시·근태관리, 소정근로시간과 기준금, 업무 대가인 보수 등에 비추어 조합원 지위와 별도로 근로자 지위"
+ },
+ {
+  "id": "2024도14708-1",
+  "case": "2024도14708",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20211231, kind := .severance, employee := some true, employer := some true, retired := some true, unpaid := some true, extension := some false",
+  "old_note": "원심은 용역계약 성격, 근로계약서·취업규칙 부재, 용역대금 안분 지급, 겸업 등을 들어 근로자성을 부정하고 무죄로 판단하였다. 대법원은 피고인이 업무 배정의 최종 결정권을 갖고 출퇴근·근무장소를 지정하며 비품 제공, 고정 보수, 계속성·전속성 등에 비추어 근로자로 볼 소지가 크다며 심리미진으로 파기환송하였다. 환송 후 원심은 퇴직금 지급의무에 관하여 다툴 "
+ }
+]

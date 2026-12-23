@@ -1,0 +1,522 @@
+[
+ {
+  "id": "2000두1294-1",
+  "case": "2000두1294",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19950223, gratuitous := some true, civilGift := some true, excluded := some false",
+  "old_note": "원고 명의 제1·2부동산은 부모가 매수하여 미성년자인 원고 명의로 등기만 해 둔 명의신탁재산이고 대출도 부친이 주도했으므로, 그 처분대금 등으로 변제된 대출금으로 납부한 경락잔대금 중 427,240,000원은 부모로부터 증여받은 것이라고 본 원심의 사실인정을 수긍하였다."
+ },
+ {
+  "id": "2000두9731-1",
+  "case": "2000두9731",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19960327, civilGift := some false, specificRule := some true",
+  "old_note": "피고는 소외 3이 시가 848,191,269원의 대지·주택을 5억 원에 원고에게 이전한 것을 구 상속세법 제34조의2의 저가양수로 보아 차액에 증여세를 부과하였다. 원심은 조정이 상속인 전원이 참여하지 않아 분할협의 효력이 없다고 보았으나, 대법원은 분할협의는 순차적으로도 이루어질 수 있으므로 상속인들 간 분쟁 경위와 종국적 합의 내용을 심리하여 분할협의 "
+ },
+ {
+  "id": "2001두10295-1",
+  "case": "2001두10295",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19960708, gratuitous := some true, civilGift := some true, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원고 3이 1992. 12. 31. 증여받은 임야를 1년 이상 지난 1996. 7. 8. 증여자 소외 1에게 반환한 것은 구 상속세법 제29조의2 제1항, 제4항, 제5항에 따라 증여세 부과대상이므로 소외 1에 대한 증여세 부과가 정당하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2000두4408-2",
+  "case": "2000두4408",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19930901, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원고의 형들이 1993. 9.경 차용금 변제에 갈음하여 토지를 이전한 대물변제로 인정하고, 대물변제 예약에 따른 차액 정산의무가 있다는 원고 주장을 배척한 원심을 지지하여 저가양수를 이유로 한 증여세처분을 유지하였다. 무상양도(민법상 증여)는 아니라는 점은 종전 확정판결에서 인정되었다."
+ },
+ {
+  "id": "2002두950-1",
+  "case": "2002두950",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20031023, gratuitous := some true, civilGift := some true, excluded := some false",
+  "old_note": "소외 1 명의 가등기는 모친 소외 2의 차용금채무 담보가등기로서 1994. 5.경 원고의 대위변제로 피담보채무가 소멸하였는데, 모친이 가등기 본등기를 경료한 후 원고 등에게 이전등기하는 방법으로 증여한 것이고 원고가 소외 1로부터 매수한 것이 아니라고 본 원심을 수긍하였다."
+ },
+ {
+  "id": "2002두950-3",
+  "case": "2002두950",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20031023, gratuitous := some true, civilGift := some true, excluded := some false",
+  "old_note": "소외 1로의 이전에 대한 모친의 양도소득세와 원고의 증여세는 납세의무자를 달리하는 별개 처분이므로 이중과세가 아니라는 원심을 지지하였다. 다른 세목이 증여세 과세를 배제하지 않는다."
+ },
+ {
+  "id": "2002두11288-2",
+  "case": "2002두11288",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19960930, civilGift := some false",
+  "old_note": "원심은 제1처분 확정으로 원고의 납부의무가 확정되었고 소외 5가 증여의사로 대납하였다고 보아 처분을 적법하다고 하였다. 대법원은 소외 5가 원고 명의를 도용해 실권주를 인수한 것이어서 실권주 인수대금 증여 자체가 없었고, 회사가 원고에게 별도 의사표시 없이 대납·기장한 경위상 증여의 의사로 증여세 상당액을 증여하였다고 보기 어려우며 오히려 명의도용자로서의 "
+ },
+ {
+  "id": "2006두6604-1",
+  "case": "2006두6604",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20070222, gratuitous := some true, civilGift := some true, excluded := some false",
+  "old_note": "소외 1이 자기 명의 또는 명의신탁 주식을 원고들에게 증여한 것으로 인정한 원심을 수긍하고, 주권 미발행 주식은 의사표시만으로 양도되므로 명의개서가 없어도 증여세 과세요건이 충족된다고 하였다."
+ },
+ {
+  "id": "2006두6604-2",
+  "case": "2006두6604",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20070222, gratuitous := some true, civilGift := some true, specificRule := some true, specificMet := some false, excluded := some false",
+  "old_note": "주식 이전으로 일단 증여세 과세요건이 충족된 이상 신고기한 경과 후 소외 1이 주주권확인의 소로 주식을 반환받았더라도 과세요건이 소급하여 소멸하지 않는다고 하였다(반환 특례의 기한 요건 불충족)."
+ },
+ {
+  "id": "2008두17882-1",
+  "case": "2008두17882",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20050110, gratuitous := some true, excluded := some false",
+  "old_note": "우선매수청구권은 재산적 가치 있는 권리로 대주주들에게 보유비율대로 부여된 것인데, 다른 대주주들이 이를 포기하는 등으로 원고 혼자 행사하게 한 것은 원고 보유비율 초과 범위에서 시가와 행사가격 차액을 무상으로 이전한 것이라는 원심을 지지하였다. 상증세법 제2조 제3항의 완전포괄주의 증여개념 도입으로 과세범위가 확대된 점을 근거로 들었다."
+ },
+ {
+  "id": "2010두14459-1",
+  "case": "2010두14459",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120614, gratuitous := some false, specificRule := some true, specificMet := some false",
+  "old_note": "제2조의 무상이전 요건과 실질과세원칙에 비추어 제34조 제1항 전단의 보험금수취인은 보험금이 실질적으로 귀속되는 자를 의미하므로, 명목상 수취인인 원고는 납세의무자가 아니라는 원심을 지지하였다. 개정 전 증여의제 규정이 적용되더라도 결론은 같다고 하였다."
+ },
+ {
+  "id": "2010두27189-1",
+  "case": "2010두27189",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20041224, gratuitous := some false, civilGift := some false, specificRule := some true, specificMet := some false",
+  "old_note": "원심은 원고 지분이 소외 3을 거쳐 모에게 이전된 것을 제2조 제4항의 하나의 거래로 보아 무상이전(제44조 증여추정)이라 하였다. 대법원은 소외 3 명의 등기는 명의신탁약정에 의한 무효등기이고, 모가 원고의 진정명의회복청구권을 행사하면서 자기 명의로 이전한 것은 특별대리인 없이 한 이해상반행위로 무효이므로, 증여행위가 무효인 이상 증여세 과세대상이 될 수"
+ },
+ {
+  "id": "2012두14897-1",
+  "case": "2012두14897",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20140424, excluded := some true",
+  "old_note": "개정된 법 제4조 제7항은 국세기본법 제13조 제4항에 따라 법인으로 보는 단체만 비영리법인으로 보아 법을 적용하므로, 이에 해당하지 않는 원고 문중은 증여세 납세의무자가 될 수 없어 처분이 위법하다는 원심을 지지하였다. 2014. 1. 1. 개정법(제7항 제2호)은 부칙상 시행 후 증여분부터 적용되어 이 사건에 적용되지 않는다."
+ },
+ {
+  "id": "96누3272-2",
+  "case": "96누3272",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19970211, gratuitous := some true, specificRule := some false, excluded := some false",
+  "old_note": "소외 2의 예금이 인출되어 원고들 명의 정기예금 예치 및 기명식수익증권 매입에 사용된 이상 증여로 추정되고, 다른 목적이라는 특별한 사정의 입증은 원고들에게 있다. 그 입증이 없어 증여사실을 인정한 원심을 지지하였다."
+ },
+ {
+  "id": "95누18383-1",
+  "case": "95누18383",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19910308, gratuitous := some false, civilGift := some false, specificRule := some false",
+  "old_note": "원고는 1990. 12.경 토지를 매수하였으나 토지거래허가가 나지 않자 1991. 3. 8. 증여를 원인으로 등기하였다. 실질은 매매로서 그 계약과 등기는 확정적으로 무효이고 원고는 증여에 의하여 재산을 취득한 바 없으므로 증여세 납부의무가 없다. 법률 규정 없이 증여를 의제할 수 없다고 하여 원심을 파기하였다."
+ },
+ {
+  "id": "96누5032-1",
+  "case": "96누5032",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19970328, specificRule := some false, civilGift := some false",
+  "old_note": "건축비를 분양대금으로 충당하기로 한 공동사업으로 연립주택을 신축하고 공유 보존등기를 하였으나 처분 당시까지 분양·임대가 계속되어 건축비 실제 출자액이 확정되지 않았으므로 증여 여부도 확정되지 않았다. 원고들(미성년 자녀) 명의 부분을 증여로 볼 수 없다고 한 원심을 지지하고, 원고들이 무자력이라는 등 피고 주장을 배척하였다."
+ },
+ {
+  "id": "97누7493-1",
+  "case": "97누7493",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19911221, gratuitous := some true, specificRule := some false, excluded := some false",
+  "old_note": "증여세 납세의무자는 수증자이고 증여자의 납부의무는 종된 채무이므로, 시행령 제38조에 따라 증여자가 직접 납부책임을 지는 경우가 아닌 한 증여자의 증여세 대납은 수증자에 대한 새로운 증여이다. 망인이 1991. 12. 21. 원고의 증여세를 대납한 것을 과세대상으로 본 원심을 지지하였다."
+ },
+ {
+  "id": "96누4725-1",
+  "case": "96누4725",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19911209, gratuitous := some false, civilGift := some false, specificRule := some true, specificMet := some false",
+  "old_note": "원심은 제1부동산 가액 중 위자료 5억 원을 제외한 재산분할 상당액은 구 상속세법 제29조의2 제1항 제1호에 의해 과세대상이라 하였다. 그러나 헌법재판소가 96헌바14로 위 조항 중 재산분할 초과분 과세 부분을 위헌결정하여 당해 사건에 소급효가 미치므로 처분은 법률상 근거 없는 위법한 처분이 되었다고 직권으로 판단하여 원고 패소 부분을 파기하였다."
+ },
+ {
+  "id": "96누4725-2",
+  "case": "96누4725",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19911209, gratuitous := some false, civilGift := some false, excluded := some true",
+  "old_note": "원심은 5억 원을 위자료로 보아 증여세 부과대상에서 제외하였다. 피고는 위자료 인정이 과다하다고 다투었으나, 그 금액이 재산분할에 해당하더라도 증여세 부과의 법적 근거가 없으므로 피고 상고를 기각하였다."
+ },
+ {
+  "id": "98두2164-1",
+  "case": "98두2164",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19950617, gratuitous := some true, civilGift := some true, specificRule := some false, excluded := some false",
+  "old_note": "원고는 1995. 6. 17. 특별조치법에 의해 모 소유 토지에 증여 원인 등기를 하였고 1996. 2. 16. 증여세가 부과되었다. 이후 모자 사이 의제자백 판결로 등기가 말소되었으나, 증여계약이 유효하게 성립하였음에도 담합으로 원인무효인 것처럼 제소한 것으로 보아(입증책임은 과세관청) 처분은 적법하다고 한 원심 결론을 지지하였다."
+ },
+ {
+  "id": "98두15177-1",
+  "case": "98두15177",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981222, gratuitous := some true, civilGift := some true, specificRule := some false, excluded := some false",
+  "old_note": "원고는 남편 명의 농지가 자신의 돈으로 매수한 명의신탁재산이라 주장하였으나 입증이 부족하여 특유재산 추정이 번복되지 않았다. 따라서 명의신탁해지 형식을 빌린 등기 시 부부간 증여가 이루어진 것으로 본 원심을 지지하고, 재산분할 법리는 혼인 중 특유재산 변경에는 적용되지 않는다고 하였다."
+ },
+ {
+  "id": "97누11263-1",
+  "case": "97누11263",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19990820, gratuitous := some true, civilGift := some true, specificRule := some false, excluded := some true",
+  "old_note": "제8조의2 제1항 제1호 단서 괄호 부분은 증여의제 규정이 아니라 과세가액 산입 규정에 불과하고 과세대상은 주식 외 재산의 출연 그 자체이다. 따라서 법 시행 전 출연으로 과세가액 불산입된 재산은 시행 후 20% 초과 소유가 되어도 여전히 불산입된다. 20% 초과 소유 자체를 과세대상으로 본 원심을 파기하였다."
+ },
+ {
+  "id": "98두11830-1",
+  "case": "98두11830",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990921, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원고는 친족으로부터 현저히 저렴한 가액으로 주식을 양수하였다. 증여세와 양도소득세는 별개로 판단하며, 구 상속세법 제29조의3 제3항은 수증자에게 소득세가 부과되는 경우에 관한 것으로 양도인 양도소득세와의 중복배제 규정이 아니므로 양수인 증여세 과세는 적법하다고 하여, 이유설시는 다소 부적절하나 결론이 정당한 원심을 유지하였다."
+ },
+ {
+  "id": "2013두13266-1",
+  "case": "2013두13266",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060228, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원심은 임대업에 사용하던 부동산을 호봉건업에 증여한 것은 단순한 부동산 증여일 뿐 사업양수도 등에 해당하지 않는다고 판단하였고, 대법원은 이를 수긍하였다. 따라서 법 제42조 제1항 제3호를 근거로 한 과세는 요건을 충족하지 못한다."
+ },
+ {
+  "id": "2013두13266-2",
+  "case": "2013두13266",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060228, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원고의 외조부가 원고가 주주인 호봉건업에 부동산을 증여하여 원고 보유 주식가치가 상승하였더라도, 호봉건업은 결손금이 없거나 과세대상에 이르지 않는 범위였고 자산수증이익에 대한 법인세를 부담하였다. 법 제41조와 시행령 제31조 제6항은 결손법인의 결손금 초과분이나 결손금 없는 법인과의 거래로 인한 이익을 과세대상에서 제외하는 한계를 설정한 것이므로 법 제2"
+ },
+ {
+  "id": "2014두37924-1",
+  "case": "2014두37924",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060209, gratuitous := some true, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "법은 재산의 무상사용에 따른 이익(제37조, 제41조의4, 제42조 제1항 제1호)과 용역의 무상제공에 따른 이익(제42조 제1항 제2호)을 구분하여 규정하므로, 금전 무상대여에 따른 이자 상당 이익은 용역 무상제공 이익에 해당하지 않는다. 같은 취지의 원심을 수긍하였다."
+ },
+ {
+  "id": "2014두37924-2",
+  "case": "2014두37924",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060209, gratuitous := some true, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원고는 2006. 2. 9.부터 2007. 5. 15.까지 특수관계 없는 소외인으로부터 합계 2억 3,900만 원을 무상으로 대여받았다. 법 제41조의4 제1항은 특수관계자 간의 금전 무상대여에 한정하여 과세하므로 특수관계 없는 자 간의 금전 무상대여는 과세대상에서 제외하는 한계를 설정한 것이고, 법 제2조 제3항으로도 과세할 수 없다. 처분이 위법하다는 "
+ },
+ {
+  "id": "2013두15224-1",
+  "case": "2013두15224",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20151029, gratuitous := some true, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원고로부터 주식을 저가로 양수한 소외 1 등에게 실지양도가액과 보충적 평가액의 차액에 대해 증여세를 부과하고 원고에게 양도소득세를 부과한 것은 이중과세가 아니라고 본 원심을 수긍하였다. 법 제2조 제2항은 수증자에게 소득세가 부과되는 경우 증여세를 부과하지 않는다는 뜻일 뿐 양도소득세와 증여세의 중복적용을 배제하는 특별규정이 아니다."
+ },
+ {
+  "id": "2013두15224-4",
+  "case": "2013두15224",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060228, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "부동산 증여는 단순한 부동산 증여일 뿐 법 제42조 제1항 제3호 후단의 사업양수도 등에 해당하지 않는다. 또한 소외 3 회사는 결손금이 없거나 과세대상 범위에 이르지 않았고 자산수증이익에 대한 법인세를 부담하였으므로, 법 제41조가 설정한 과세 한계에 따라 법 제2조 제3항으로도 주주에게 과세할 수 없다. 처분을 위법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2013두25177-1",
+  "case": "2013두25177",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20071019, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원고의 부친이 원고가 주주인 소외 2 회사에 주식을 증여하였고, 소외 2 회사는 결손금이 없었으며 자산수증이익에 대한 법인세를 납부하였다. 주식 증여는 법 제42조 제1항 제3호 후단의 사업양수도·조직변경 등에 해당하지 않고, 법 제41조가 설정한 과세 한계에 따라 법 제2조 제3항으로도 주주에게 과세할 수 없다. 처분을 위법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2014두40722-1",
+  "case": "2014두40722",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070514, gratuitous := some true, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "법은 재산의 무상사용 이익과 용역의 무상제공 이익을 구분하여 규정하므로 금전 무상대여에 따른 이자 상당 이익은 법 제42조 제1항 제2호에 해당하지 않는다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2014두40722-2",
+  "case": "2014두40722",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070514, gratuitous := some true, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "특수관계 없는 소외인이 2007. 5. 14.경부터 2010. 6. 30.경까지 원고 1에게 합계 187억여 원, 2007. 11. 7. 원고 2에게 5억 원을 무상대여하였다. 법 제41조의4 제1항은 특수관계자 간 금전 무상대여만 과세대상으로 하여 한계를 설정한 것이므로 법 제2조 제3항으로도 과세할 수 없다며 처분을 위법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2013두7384-1",
+  "case": "2013두7384",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080325, gratuitous := some true, civilGift := some true, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "친박연대가 2008. 3. 25.부터 4. 9.까지 소외 1 등으로부터 받은 32억 1,000만 원은 후보자 추천과 관련하여 기부받은 정치자금이라는 원심 사실인정을 수긍하고, 차용금이라는 원고 주장을 배척하였다. 구 조세특례제한법 제76조 제3항에 따라 증여받은 것으로 보아야 하고, 선거비용보전금으로 신고기한 내 반환하였더라도 법 제31조 제4항 괄호규정("
+ },
+ {
+  "id": "2014두43516-1",
+  "case": "2014두43516",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20160714, gratuitous := some true, specificRule := some true, specificMet := some true",
+  "old_note": "원고가 주식을 시가보다 현저히 낮은 가액으로 양수하여 차액 상당 이익을 얻었다고 보아 증여세가 부과되었다. 원심은 납부능력 유무를 부과처분 시점 기준으로 판단하여 처분을 위법하다고 보았으나, 대법원은 납세의무 성립 시점(증여 직전)을 기준으로 판단하고 그때 채무초과였다면 채무초과액 한도에서 면제된다고 하여 원심을 파기환송하였다. 면제 해당 여부는 환송 후 "
+ },
+ {
+  "id": "2015두3270-1",
+  "case": "2015두3270",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20081120, gratuitous := some false, civilGift := some false",
+  "old_note": "전환사채 발행은 자금조달이라는 사업상 목적이 있었고, 조기상환권·전환가액은 특수관계 없는 당사자 사이에서 객관적으로 정해졌으며, 전환차익은 주가하락 위험 감수와 경영개선 등에 따른 결과이다. 약 2년 11개월에 걸친 일련의 행위를 원고에게 신주를 저가 인수하게 하여 차액을 증여한 것과 동일한 하나의 거래로 단정할 수 없어 법 제2조 제4항을 적용할 수 없다"
+ },
+ {
+  "id": "2015두3270-2",
+  "case": "2015두3270",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20090914, gratuitous := some false, civilGift := some false",
+  "old_note": "신주인수권부사채 발행은 단기운영자금 조달 목적이 있었고, 원고의 신주인수권증권 50% 매입은 대신증권·아시안 본드의 요구에 따른 것이며, 행사가격은 특수관계 없는 당사자 사이에서 객관적으로 정해졌다. 약 2년 9개월에 걸친 일련의 행위를 증여와 동일한 하나의 거래로 단정할 수 없어 법 제2조 제4항으로 과세할 수 없다며 원심을 파기하였다."
+ },
+ {
+  "id": "2015두3270-3",
+  "case": "2015두3270",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20100420, gratuitous := some false, civilGift := some false",
+  "old_note": "KIKO 손실 등으로 운영자금 조달이 필요한 상황에서 외환은행이 신주인수권증권 매입을 조건으로 대출하여 사업상 목적이 있었고, 인수가격과 행사가격도 객관적으로 정해졌으며 일반인에게도 같은 가격이 적용되었다. 약 2년에 걸친 일련의 행위를 증여와 동일한 하나의 거래로 단정할 수 없어 법 제2조 제4항으로 과세할 수 없다며 원심을 파기하였다."
+ },
+ {
+  "id": "2015두46963-1",
+  "case": "2015두46963",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101230, gratuitous := some true, civilGift := some true, excluded := some false",
+  "old_note": "소외 2와 소외 1·소외 3 부부는 증여세 누진세율 회피를 목적으로 세무사 조언에 따라 상대방 직계후손에게 같은 수의 주식을 교차증여하기로 약정하고 2010. 12. 30. 이를 실행하였다. 대법원은 교차증여가 그 자체로 합당한 이유 없이 조세회피 수단으로 이용된 것이므로 법 제2조 제4항에 따라 각자 직계비속에게 직접 추가 증여한 것으로 재구성하여 과세할"
+ },
+ {
+  "id": "2015두45700-1",
+  "case": "2015두45700",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110420, civilGift := some false, specificRule := some true",
+  "old_note": "원고들과 특수관계 있는 소외인이 2011. 4. 20. 결손법인인 하이메트에 주식을 증여하자, 피고들은 실제 이익과 무관하게 시행령 조항에 따라 주식가액에 지분비율을 곱한 금액을 증여이익으로 간주하여 과세하였다. 전원합의체는 개정 법률 조항도 주주가 보유주식 가액 증가분이라는 이익을 얻었음을 전제로 그 계산방법만 위임한 것이므로, 이익을 간주하는 시행령 조"
+ },
+ {
+  "id": "2015두3096-1",
+  "case": "2015두3096",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20170926, gratuitous := some true, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "합병신주 가액을 액면가액으로 계산하여 의제배당소득이 없어 과세되지 않은 경우는 '소득세가 수증자에게 부과되거나 비과세 또는 감면되는 때'에 해당하지 않으므로 합병상장이익에 대한 증여세 과세가 법 제2조 제2항에 위반되지 않는다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2015두3096-3",
+  "case": "2015두3096",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20170926, gratuitous := some true, civilGift := some true",
+  "old_note": "원고들은 자기 자금으로 주식을 취득하였을 뿐 증여받지 않았다고 다투었으나, 이는 원심의 증거 취사선택과 사실인정을 탓하는 것에 불과하여 적법한 상고이유가 아니라고 하였다. 원심의 증여 인정이 유지되었다."
+ },
+ {
+  "id": "2015두40941-1",
+  "case": "2015두40941",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20181213, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원고는 주식회사 락앤락 설립 시 최대주주로 예정된 소외인으로부터 증여받은 돈으로 발기인으로서 최초 발행주식을 취득하였다. 법 제41조의3은 최대주주 등으로부터 주식을 증여·유상취득하거나 증여받은 재산으로 최대주주 외의 자로부터 취득한 경우만 규율하고, 발기인의 신주 인수 등 그 밖의 주식 취득은 상장이익이 있더라도 과세하지 않도록 한계를 설정한 것이므로 유"
+ },
+ {
+  "id": "2015두41821-1",
+  "case": "2015두41821",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20181213, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원고는 주식회사 락앤락 설립 시 최대주주로 예정된 소외인으로부터 증여받은 돈으로 발기인으로서 최초 발행주식을 취득하였다. 법 제41조의3은 최대주주 등으로부터 주식을 증여·유상취득하거나 증여받은 재산으로 최대주주 외의 자로부터 취득한 경우만 규율하고, 발기인의 신주 인수 등 그 밖의 주식 취득은 상장이익이 있더라도 과세하지 않도록 한계를 설정한 것이므로 유"
+ },
+ {
+  "id": "2016두59546-1",
+  "case": "2016두59546",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20121009, gratuitous := some false, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "신주인수권부사채 발행은 자금조달이라는 사업상 목적이 있었고 원고의 신주인수권 매입은 하나은행의 요구에 따른 것이며, 행사가격과 조정은 특수관계 없는 당사자 사이에서 객관적으로 정해졌고 차익은 주가하락 위험 감수와 녹십자 유상증자 등 외부요인의 결과이다. 약 2년 10개월의 일련의 행위는 하나의 증여 거래로 볼 수 없고 제40조 제1항 제2호와 방법·이익이 "
+ },
+ {
+  "id": "2017두55268-1",
+  "case": "2017두55268",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20100714, civilGift := some false, specificRule := some true, specificMet := some false",
+  "old_note": "신안상호저축은행은 위험부담이나 수수료 없이 이자수익과 매도차익을 얻으려는 투자자로서 사채를 취득하였을 뿐 자본시장법 제9조 제12항의 인수인으로 볼 수 없으므로 제40조 제1항 제2호 (나)목을 과세근거로 삼을 수 없다는 원심 결론을 수긍하였다(경정거부처분 위법)."
+ },
+ {
+  "id": "2017두55268-2",
+  "case": "2017두55268",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20100714, gratuitous := some false, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "회사는 유동성 위기 타개를 위한 사업상 목적으로 사채를 발행하였고, 원고의 신주인수권 매수는 저축은행의 요청에 의한 것이며 행사가격은 객관적으로 정해졌고 이익은 주가하락 위험 감수의 결과이다. 따라서 제2조 제4항으로 재구성할 수 없고, 거래의 관행상 정당한 사유도 있어 제42조 제1항 제3호로도 과세할 수 없다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2017두57899-1",
+  "case": "2017두57899",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110628, civilGift := some false, specificRule := some true, specificMet := some false",
+  "old_note": "산은캐피탈과 신한캐피탈은 제3자에게 취득시킬 목적이 없었고 계약서상 인수가 아님을 명시하였으며 위험부담·수수료도 없어 자본시장법 제9조 제12항의 인수인이 아니라 투자자에 불과하므로 제40조 제1항 제1호 (나)목, 제2호 (나)목을 과세근거로 삼을 수 없다는 원심을 수긍하였다(경정거부처분 위법)."
+ },
+ {
+  "id": "2017두57899-2",
+  "case": "2017두57899",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110628, gratuitous := some false, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "사채 발행은 신규사업 자금 조달이라는 사업상 목적이 있었고, 원고의 신주인수권 매수는 캐피탈회사들의 요구에 따른 것이며, 매입가격(권면가 4.5%)은 시장 프리미엄 기준에 부합하고 행사가격도 객관적으로 정해졌으며, 이익은 주가하락 위험 감수 등 복합 요인의 결과이다. 따라서 제2조 제4항으로 재구성할 수 없고, 거래의 관행상 정당한 사유도 있어 제35조 제"
+ },
+ {
+  "id": "2017두47847-1",
+  "case": "2017두47847",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080918, civilGift := some false, specificRule := some true, specificMet := some false",
+  "old_note": "메리츠증권은 20매 중 16매를 원고에게 곧바로 매도하였을 뿐 50인 이상 투자자를 상대로 한 매출 목적이 없어 구 증권거래법 제2조 제7항의 인수인이 아니므로 제40조 제1항 제2호 (나)목을 과세근거로 삼을 수 없다는 원심을 수긍하였다(경정거부처분 위법)."
+ },
+ {
+  "id": "2017두47847-2",
+  "case": "2017두47847",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080918, gratuitous := some false, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "메리츠증권은 주가하락 위험을 피하려고 신주인수권증권을 곧바로 매도하였고 매수자를 찾지 못한 16매를 최대주주인 원고에게 매수 요구하였으며, 매각차손이 있었으나 수수료로 수익을 얻었고 원고는 회사 자금조달에 기여하였다. 거래의 관행상 정당한 사유가 없다고 볼 수 없어 제42조 제1항 제3호로 과세할 수 없다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2018두33449-1",
+  "case": "2018두33449",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20121130, civilGift := some false, specificRule := some true, specificMet := some false",
+  "old_note": "사모투자전문회사는 인수수수료나 위험부담 없이 웰크론강원 경영권 인수 참여에 따른 투자수익 목적으로 사채를 취득한 투자자일 뿐 인수인이 아니다. 원심은 인수인에 해당한다고 보아 제40조 제1항 제2호 (나)목에 따른 처분 일부를 적법하다고 하였으나, 대법원은 법리오해라며 원고 패소 부분을 파기환송하였다."
+ },
+ {
+  "id": "2018두33449-2",
+  "case": "2018두33449",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20121130, gratuitous := some false, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "사채 발행은 주식 매매자금 조달이라는 사업상 목적이 있었고, 원고는 사모투자전문회사의 요구로 권면 4%(시장 프리미엄 기준 부합)에 신주인수권증권을 매입하였으며, 행사가격은 객관적으로 정해졌고 이익은 주가하락 위험 감수와 경영개선 결과이다. 원심은 우회거래로서 정당한 사유가 없다고 보았으나, 대법원은 제2조 제4항을 적용할 수 없고 거래의 관행상 정당한 사"
+ },
+ {
+  "id": "2018두65538-1",
+  "case": "2018두65538",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20130213, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원고는 2012. 2. 9. 특수관계 없던 코센으로부터 전환사채를 취득하고 신주·구주 취득으로 최대주주이자 대표이사가 된 후 2013. 2. 13. 전환하여 전환이익을 얻었다. 제42조 제1항 제3호는 제40조 제1항과 마찬가지로 제2조 제3항의 포괄적 증여에 관한 가액산정규정이므로 제40조 제1항 요건을 충족하지 않아도 과세할 수 있다는 원심을 수긍하였다"
+ },
+ {
+  "id": "2018두65538-2",
+  "case": "2018두65538",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20130213, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원고는 전환 당시 최대주주이자 대표이사로서 코센 경영에 사실상 영향력을 행사하여 특수관계에 있었으므로 '특수관계인이 아닌 자 간의 거래'가 아니어서 제42조 제3항이 적용되지 않는다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2019두56418-1",
+  "case": "2019두56418",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20151117, gratuitous := some true, civilGift := some true, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "성실공익법인과 일반공익법인이 출연받은 주식을 가중치나 종류별 합산 없이 단순 합산하여 한도 초과 여부를 판단해야 한다는 원심을 수긍하여 원고들의 주장을 배척하였다."
+ },
+ {
+  "id": "2019두56418-2",
+  "case": "2019두56418",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20151117, gratuitous := some true, civilGift := some true, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "출연자가 다른 공익법인에 출연한 동일 내국법인 주식도 합산 대상이므로 1996년경 오뚜기재단에 출연한 170,000주도 합산하여야 한다는 원심을 수긍하였다. 원고 교회의 상고는 기각되었다."
+ },
+ {
+  "id": "2019두56418-3",
+  "case": "2019두56418",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20151117, gratuitous := some true, civilGift := some true, specificRule := some true",
+  "old_note": "원심은 같은 날 출연은 동시 출연으로 보아야 한다며 불산입 한도 내 2,000주를 출연비율로 안분한 처분을 적법하다고 하였다. 대법원은 시간적 선후관계가 있으면 각 출연 시점을 기준으로 개별 판단해야 하므로 원고 미술관이 가장 먼저 출연받았다면 한도 내 주식은 미술관의 과세가액에서 제외되어야 한다며, 출연 순서를 심리하도록 원고 미술관 부분을 파기환송하였다"
+ },
+ {
+  "id": "2022두51567-1",
+  "case": "2022두51567",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20151210, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원고들은 제일은행으로부터 매수한 신주인수권을 2015. 12. 10. 및 12. 17. 주식으로 전환하였고 전환 당시 회사의 임원 또는 최대주주·대표이사로서 특수관계에 있었다. 원심은 다단계 거래이므로 제4조의2 요건을 충족해야 과세할 수 있다고 보아 처분을 위법하다고 하였으나, 대법원은 제42조 제1항 제3호는 전환이라는 단일 거래를 과세대상으로 하는 가"
+ },
+ {
+  "id": "2020두53224-1",
+  "case": "2020두53224",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20160906, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원고(대표이사 소외 2의 외삼촌)는 2014. 3. 4. 신주인수권부사채를 인수하고 2016. 9. 6. 및 2017. 2. 1. 주식으로 전환하였는데, 인수 당시 최대주주(소외 1)의 특수관계인이 아니었다. 제40조 제1항 제2호 (다)목은 최대주주의 특수관계인으로서 주주가 아닐 것을 요구하여 과세 범위와 한계를 설정한 것이고, 제4조 제1항 제6호는 경"
+ },
+ {
+  "id": "2022두62208-1",
+  "case": "2022두62208",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20160307, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원고는 최대주주 소외 2의 장남이자 주주로서 △△△ 및 임원 소외 1로부터 신주인수권증권을 취득하여 2016. 3. 7. 행사하였다. 제40조 제1항 제2호 (나)목은 발행법인 또는 자본시장법상 인수인으로부터 인수·취득할 것 등을 요구하여 과세 범위와 한계를 설정한 것이고, 그 범위에서 제외된 거래에 제4조 제1항 제6호를 근거로 과세할 수 없다. 원심의 "
+ },
+ {
+  "id": "2021두44951-1",
+  "case": "2021두44951",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20171011, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some false, excluded := some true",
+  "old_note": "원고는 최대주주 소외 3 회사의 임원이자 소외 1 회사 주주로서 소외 2 회사(인수인 아님)로부터 신주인수권증권을 양수해 2017. 10. 11. 행사하고 증여세를 신고·납부한 뒤 경정청구하였다. 제40조 제1항 제2호 (나)목은 발행법인 또는 인수인으로부터 취득할 것을 요구하여 과세 한계를 설정하였으므로 이에서 제외된 거래에 제4조 제1항 제6호로 과세할"
+ },
+ {
+  "id": "2022두42228-1",
+  "case": "2022두42228",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20160729, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원고는 2016. 7. 29. 제3자 배정 유상증자에서 시가보다 낮은 가액으로 신주 30만 주를 인수하였다. 대법원은 과세조항의 대상이 기존 주주로부터 신주인수인에게 무상이전되는 증자이익이므로 요건을 충족하여 기존 주주에게 반환되면 비과세조항이 적용될 수 있다고 하여 원심의 '타인의 기여에 의한 재산가치 증가' 설시는 부적절하다고 보았다. 그러나 원고는 신"
+ },
+ {
+  "id": "2025두32962-1",
+  "case": "2025두32962",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20160610, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "원심은 특수관계 없는 자 간 거래이므로 거래의 관행상 정당한 사유를 고려해야 한다고 보아 처분을 위법하다고 하였다. 대법원은 제39조 제1항 제1호 (다)목과 제4조 제1항 제4호에는 그런 요건이 없고 엄격해석 원칙상 제4조 제1항 제2호·제3호 단서를 끌어올 수 없으므로, 특수관계 여부나 정당한 사유와 관계없이 과세요건이 충족되면 과세할 수 있다고 하여 "
+ },
+ {
+  "id": "2025두32962-2",
+  "case": "2025두32962",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20160610, civilGift := some false, specificRule := some true",
+  "old_note": "증자에 따른 이익의 증여는 기존 주주가 신주인수권을 포기하거나 배제됨에 따라 제3자가 이익을 얻는 경우이므로, 회생계획에 따른 유상증자나 이에 준하는 워크아웃 중 유상증자에는 적용되지 않는다. 원심이 이 선결문제를 심리하지 않았으므로 파기환송하였다."
+ },
+ {
+  "id": "2025두35812-1",
+  "case": "2025두35812",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20260430, gratuitous := some true, civilGift := some false, specificRule := some true, specificMet := some true, excluded := some false",
+  "old_note": "소외 1 회사는 2018. 12. 19. 결의된 소외 2 회사의 주주배정 신주발행 당시 소외 2 회사 주식 30% 이상을 출자하고 있었고 원고는 소외 2 회사 이사로서 시행령 제2조의2 제1항 제2호의 특수관계인에 해당한다. 주주 간 계약으로 의결권이 제한되었다거나 경제적 연관관계가 없다는 사정, 신주 인수 포기가 자발적이지 않았다는 사정은 과세요건이 아니"
+ }
+]

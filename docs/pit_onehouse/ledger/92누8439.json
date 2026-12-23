@@ -1,0 +1,143 @@
+{
+ "case": "92누8439",
+ "area": "pit_onehouse",
+ "module": "C92Nu8439",
+ "source": "세무/대법원/대법원_1992-09-14_92누8439.md",
+ "source_sha256": "f6561734631dd00fe7e468f50dad38c0b7da62a8fd25f9925327068c3927945c",
+ "court": "대법원",
+ "date": "1992-09-14",
+ "title": "양도소득세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "소득세법 제5조 제6호 (자)목, 같은법시행령 제15조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 원고  소송대리인 변호사 정현식",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 강동세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1992.4.29. 선고 91구14552 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결 이유에 의하면, 원심은 원고가 서울 성동구 광장동 소재 이 사건 주택의 양도에 있어, 1979.12.28. 소외인들과 함께 24세대의 연립주택을 신축하여 1980.2.경부터 1982.5.경까지 사이에 8세대를 분양하고 나머지 16세대는 분양이 되지 아니하여 이 중 원고 몫에 해당하는 이 사건 연립주택에 관하여 원고 명의로 소유권이전등기를 마친 다음 현재까지 이를 다른 사람에게 임대하고 있는 사실을 인정하고, 위와 같이 신축 후 오랫동안 임대하고 있는 이 사건 연립주택은 주택판매사업의 재고상품이라고 볼 수 없고, 이는 양도소득세과세대상인 주택에 해당하므로 원고의 이 사건 주택의 양도는 소득세법상 비과세대상인 1세대 1주택의 양도에 해당하지 않는다고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "기록에 비추어 보면 원심의 위 인정과 판단은 정당하고 거기에 논지가 지적하는 바와 같은 법리오해나 이유모순의 위법이 있음을 찾아볼 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 박만호(재판장) 박우동 김상원 윤영철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "92누8439-1",
+   "set": "holdout2",
+   "old_expect": "taxable",
+   "old_note": "미분양 연립주택은 주택판매사업의 재고상품이 아니라 주택이므로 이 사건 주택 양도는 1세대1주택 양도가 아니라고 봄. 판결 이유는 양도 대상을 '이 사건 주택', 임대 중인 것을 '이 사건 연립주택'(현재까지 임대)으로 구별하여 적고 있어 연립주택을 세대가 보유한 다른 주택으로 others에 기재함(다만 판결요지는 '연립주택의 양도'라고 표현하여 양도 자산이 연립주택 자체일 가능성도 있음). 양도일·양도 주택 취득일·거주기간은 판결문에 없음. 연립주택 acquired는 신축일 1979-12-28(원고 명의 등기일은 불명), used_as_dwelling은 타인에게 임대 중이라는 기재에 따른 기본값.",
+   "court_conclusion": "taxable",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심의 위 인정과 판단은 정당하고",
+    "note": "원심 판단(s8): '원고의 이 사건 주택의 양도는 소득세법상 비과세대상인 1세대 1주택의 양도에 해당하지 않는다'."
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.transfer = none"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "1979.12.28. 소외인들과 함께 24세대의 연립주택을 신축하여 1980.2.경부터 1982.5.경까지 사이에 8세대를 분양하고 나머지 16세대는 분양이 되지 아니하여 이 중 원고 몫에 해당하는 이 사건 연립주택에 관하여 원고 명의로 소유권이전등기를 마친 다음 현재까지 이를 다른 사람에게 임대하고 있는 사실",
+     "prop": "∃ a, w.others = [{ kind := .building, how := .built, acquired := a }]",
+     "note": "연립주택은 재고상품인지 주택인지가 다투어졌으므로 kind := .building. 원고 명의 등기일이 판결문에 없어 취득일은 ∃로 열어 두었다(1979. 12. 28.은 24세대 신축일). 현재까지 임대 중이므로 처분일·전입일은 없다. 원심 인정을 대법원이 s9에서 정당하다고 했다."
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "원고가 서울 성동구 광장동 소재 이 사건 주택의 양도에 있어",
+     "prop": "w.subject = .house"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "이 사건 연립주택은 주택판매사업의 재고상품이라고 볼 수 없고, 이는 양도소득세과세대상인 주택에 해당하므로",
+     "prop": "∀ a, w.dwelling { kind := .building, how := .built, acquired := a }",
+     "note": "대법원이 s9('원심의 위 인정과 판단은 정당하고')에서 수긍한 판단. 재고상품이 아니라 주택이라는 판단을 dwelling으로 받았다."
+    }
+   ],
+   "goal": "¬ OneHouse w",
+   "doctrines_used": [],
+   "status": "proved",
+   "proof": "obtain ⟨a, ho⟩ := hf.f4\napply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .building, how := .built, acquired := a }\n· refine ⟨by simp [ho], ⟨Or.inl rfl, ?_, ?_⟩, ?_⟩\n  · simpa [IsHouse] using ha.a1 a\n  · intro t ht\n    simp [hf.f3] at ht\n  · intro o' ho' _\n    simpa [ho] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, hf.f3]",
+   "model": "others := [{ kind := .building, how := .built }]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ⟨none, ?_⟩, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "note": "세대(원고 본인)가 양도 주택 말고 주택인 연립주택을 계속 보유하므로 1주택이 아니다. 일시적 2주택 등 특례의 부정은 판결문에 양도일이 없다는 점(w.transfer = none)에 기대어 닫혔다: 판결문은 특례를 다루지 않았다. 검토자가 볼 것. 판결문 이유는 양도 대상을 '이 사건 주택', 임대 중인 것을 '이 사건 연립주택'으로 구별해 적었다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

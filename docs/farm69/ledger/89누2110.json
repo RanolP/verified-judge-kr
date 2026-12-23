@@ -1,0 +1,137 @@
+{
+ "case": "89누2110",
+ "area": "farm69",
+ "module": "C89Nu2110",
+ "source": "세무/대법원/대법원_1990-06-12_89누2110.md",
+ "source_sha256": "2aa9a4e1b703d8a96d1f8d8364e2ce83f9f938f2c50148d5a2b89df747ac826f",
+ "court": "대법원",
+ "date": "1990-06-12",
+ "title": "양도소득세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "소득세법 제5조 제6호 (라)목",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 원고",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 서대구세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 대구고등법원 1989.2.22. 선고 88구354 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결 이유에 의하면 원심은, 그 거시증거에 의하여 원고는 1967.7.13.대구 서구 (주소 생략) 답 2,764평방미터를 취득 경작하던 중 1977.12.27. 대구시의 구획정리사업으로 인하여 이 사건 토지로 환지되면서 지목이 대지로 변경되었으나 원고는 그 후에도 이 사건 토지를 경작하여 1987.2.27. 이를 양도할 때까지 밭농사를 하여 왔으며 1984년까지는 이 사건 토지에 대하여 농지세가 부과된 사실을 각 인정한 후 이 사건 토지는 그 지목에 상관없이 \"양도할 때까지 8년 이상 계속하여 자기가 경작한 토지\"에 해당하여 이 사건 토지의 양도로 인한 소득은 소득세법 제5조 제6호 (라)목 소정의 비과세 소득이므로 위 양도소득에 대하여는 양도소득세 및 이를 전제로 한 방위세를 부과할 수 없다고 판단하였는 바, 기록에 비추어 살펴 보면 원심의 위와 같은 사실인정 및 판단은 이를 수긍할 수 있으며 거기에 채증법칙위반의 위법이나 위 소득세법에 정한 자경농지에 관한 법리오해의 위법이 없다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 배석(재판장) 이회창 김상원 김주한",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "89누2110-1",
+   "set": "holdout",
+   "old_expect": "qualifies",
+   "old_note": "원고가 1967. 7. 13. 답을 취득하여 경작하던 중 1977. 12. 27. 환지로 지목이 대지로 변경되었으나 1987. 2. 27. 양도할 때까지 밭농사를 계속하였고 1984년까지 농지세가 부과되었으므로 지목에 상관없이 비과세 대상이라는 원심을 유지하였다.",
+   "court_conclusion": "qualifies",
+   "conclusion": {
+    "src": "s8",
+    "quote": "기록에 비추어 살펴 보면 원심의 위와 같은 사실인정 및 판단은 이를 수긍할 수 있으며"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "소득세법 제5조 제6호 (라)목",
+     "prop": "w.basis = .pit5d"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "1987.2.27. 이를 양도할 때까지",
+     "prop": "w.transferDate = some 19870227"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "원고는 1967.7.13.대구 서구 (주소 생략) 답 2,764평방미터를 취득 경작하던 중 1977.12.27. 대구시의 구획정리사업으로 인하여 이 사건 토지로 환지되면서 지목이 대지로 변경되었으나 원고는 그 후에도 이 사건 토지를 경작하여 1987.2.27. 이를 양도할 때까지 밭농사를 하여 왔으며",
+     "prop": "{ tiller := .owner, start := 19670713, stop := 19870227 } ∈ w.spells",
+     "note": "원고가 1967.7.13. 취득해 경작했고 환지 뒤에도 1987.2.27. 양도할 때까지 경작했다. 대법원이 이 사실인정을 수긍했다. 거주지는 인정되지 않아 home은 기본값(.unknown)."
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "원고는 그 후에도 이 사건 토지를 경작하여 1987.2.27. 이를 양도할 때까지 밭농사를 하여 왔으며",
+     "prop": "w.tilledAtTransfer = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "1984년까지는 이 사건 토지에 대하여 농지세가 부과된 사실",
+     "prop": "w.farmTaxPaid = true"
+    }
+   ],
+   "assessments": [],
+   "goal": "Exempt w",
+   "doctrines_used": [
+    "actual_use"
+   ],
+   "status": "proved",
+   "proof": "refine ⟨?_, not_excluded_of_before_1990 w hf.f1 ⟨_, hf.f3, by decide⟩⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w _ hf.f4 ⟨trivial, ?_⟩ (by decide), Or.inl hf.f5, Or.inr hf.f6⟩\nsimp only [HomeOk, hf.f1]\nexact Or.inl (by simp only [ResidenceOff, VersionOff, hf.f2]; exact ⟨_, hf.f3, by decide⟩)",
+   "model": "basis := .pit5d\ntransferDate := some 19870227\ntilledAtTransfer := some true\nfarmTaxPaid := true\nspells := [{ tiller := .owner, start := 19670713, stop := 19870227 }]",
+   "note": "환지(1977.12.27.)로 지목이 대지가 되었으나 양도일 현재 실제로 경작되었으므로 replotDate 갈래는 쓰지 않았다.",
+   "same_case_doctrine": [
+    "actual_use"
+   ]
+  }
+ ]
+}

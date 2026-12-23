@@ -1,0 +1,138 @@
+{
+ "case": "86누175",
+ "area": "nts39",
+ "module": "C86Nu175",
+ "source": "세무/대법원/대법원_1986-11-25_86누175.md",
+ "source_sha256": "19451ff1e7b81696d0b91399b12fde1169f9b7eff8e8c60cb0fa3e41acf025d2",
+ "court": "대법원",
+ "date": "1986-11-25",
+ "title": "부가가치세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "국세기본법 제39조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 오수복",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상 고 인】 남산세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1985.12.27 선고 84구1173 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "국세기본법 제39조 제2호에 의하여 법인의 제2차 납세의무를 지는 사람은 주주 또는 유한책임사원 1인과 그외 대통령령(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "국세기본법시행령 제20조)이 정하는 친족 기타 특수관계 있는 자들로서 그들의 소유주식금액 또는 출자액의 합계액이 그 법인의 발행주식 총액 또는 출자총액의 100분의 51 이상이 되는 이른바 과점주주로서 그 법인의 운영을 실질적으로 지배할 수 있는 위치에 있음을 요한다 함은 당원의 일관된 견해이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "원심이 적법하게 확정한 바에 따르면, 소외 김인수가 자기의 계산과 책임아래 소외 주식회사 대웅물산을 설립하면서 주식회사 설립에 필요한 법정발기인수를 채우는 등 상법상의 설립형식을 갖추기 위하여 그 당시 소외 주식회사 조흥은행 청량리지점의 대리로 근무하고 있던 그의 매제되는 원고를 주주인 양 형식적인 주주명부를 작성하였던 것일 뿐 원고가 위 주식회사 대웅물산에 출자 혹은 경영에 참여하거나 주주로서의 권리행사도 한 일이 없어 원고는 위 주식회사 대웅물산의 주주가 아니라고 인정한 다음 원고가 그 과점주주임을 전제로 한 이 사건 부과처분은 위법하다고 판단하고 있다.",
+   "class": "lower"
+  },
+  {
+   "id": "s12",
+   "text": "기록에 의하여 검토하여 보면, 원심의 위와 같은 사실인정과 판단은 정당하고, 거기에 소론과 같은 채증법칙위배나 심리미진의 위법이 있거나 소론과 같은 법리오해의 잘못이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "논지는 그 이유가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "따라서 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 윤일영(재판장) 이명희 최재호 황선당",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "86누175-1",
+   "set": "holdout",
+   "old_expect": "notLiable",
+   "old_note": "소외 김인수가 자기 계산으로 회사를 설립하면서 매제인 원고를 형식상 주주명부에 올렸을 뿐 원고는 출자·경영참여·주주권 행사를 한 일이 없다. 원심은 원고가 주주가 아니라고 보아 부과처분을 위법하다 했고 대법원이 이를 지지했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s12",
+    "quote": "원심의 위와 같은 사실인정과 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "원고를 주주인 양 형식적인 주주명부를 작성하였던 것일 뿐",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "원고를 주주인 양 형식적인 주주명부를 작성하였던 것일 뿐",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "원고를 주주인 양 형식적인 주주명부를 작성하였던 것일 뿐 원고가 위 주식회사 대웅물산에 출자 혹은 경영에 참여하거나 주주로서의 권리행사도 한 일이 없어 원고는 위 주식회사 대웅물산의 주주가 아니라고 인정",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+    }
+   ],
+   "goal": "¬ Liable39 w",
+   "doctrines_used": [
+    "group_member"
+   ],
+   "status": "proved",
+   "note": "원심 인정(s11)을 대법원이 s12에서 \"원심의 위와 같은 사실인정과 판단은 정당하고\"라고 수긍했다. 주주명부에 올라 있다는 것은 인정사실(registered)로, 형식적인 주주명부일 뿐 주주가 아니라는 인정은 평가(nominal)로 받았다. 지분율과 조문 버전(납부고지일)은 판결문에 없으나 증명은 그와 무관하다. 모델의 bp := 0은 임의의 값이다.",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
+   "same_case_doctrine": []
+  }
+ ]
+}

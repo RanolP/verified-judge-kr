@@ -1,0 +1,370 @@
+[
+ {
+  "id": "98두10615-1",
+  "case": "98두10615",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19931231, tax := some .income, byEstimate := some true, writtenReview := some true, obviousError := some false",
+  "old_note": "원고는 1993·1994년 귀속 종합소득세를 세무사 조정계산서를 붙여 신고하였다. 피고가 주장하는 공사원가 과다계상 의혹은 조정계산서가 근거 없이 허위·가공으로 작성되었다거나 신고내용 자체로 탈루·오류가 객관적으로 명백한 경우가 아니므로 추계조사로 과세표준과 세액을 결정할 수 없다고 하여, 부과처분을 위법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "99두11493-1",
+  "case": "99두11493",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "tax := some .income, byEstimate := some true, method := some .standardRate",
+  "old_note": "부동산매매업자의 매매차익은 실지매매가액에서 필요경비를 공제한 금액으로 하되, 과세표준 계산에 필요한 장부와 증빙서류가 없거나 미비한 경우에는 추계의 방법으로 실지매매가액에 표준소득률을 곱하여 계산한 금액으로 하여야 한다는 원심 판단을 지지하였다. 판결문은 이 사건 장부 상태에 관한 구체적 사실을 적지 않았다."
+ },
+ {
+  "id": "98두1581-1",
+  "case": "98두1581",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19931231, tax := some .income, byEstimate := some false, otherEvidence := some true",
+  "old_note": "원심은 피고들이 누락 수입금액을 추계하였고 그 추계방식이 합리성이 없으며 실지조사와 추계조사를 혼합하였다고 보아 처분을 취소하였다. 대법원은 조사공무원이 산출해 제시한 월별 누락 수입금액을 원고가 확인서와 매출누락명세서로 확인해 주었고 피고들이 그 기재 금액을 근거로 과세하였으므로 실지조사방법에 의한 것이라고 하여 원심을 파기환송하였다. 부가가치세 부분도 "
+ },
+ {
+  "id": "99두1861-1",
+  "case": "99두1861",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19891231, tax := some .income, byEstimate := some true, booksMissing := some true, writtenReview := some true, obviousError := some true, reasonable := some true, method := some .standardRate",
+  "old_note": "원고는 1989~1991년 귀속분을 조정계산서를 붙여 신고해 서면조사결정을 받았으나 실지조사에서 수입금액 누락이 확인되었고, 과세표준 결정에 필요한 장부와 증빙서류를 제출하지 않아 피고가 추계조사결정으로 경정하였다. 수입금액 탈루가 명백한 경우로서 서면조사결정의 예외사유에 해당한다는 원심을 지지하였다. 총수입금액에 소득표준율을 곱한 과세표준에 세율을 적용한"
+ },
+ {
+  "id": "2001두4399-1",
+  "case": "2001두4399",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19951231, tax := some .income, byEstimate := some false, writtenReview := some true, obviousError := some true, expenseOnly := some true",
+  "old_note": "1995년 귀속 약정보수금이 서면조사결정된 과세표준에서 누락되어 피고가 이를 가산해 경정하였다. 수입금액이 처음부터 탈루되었음이 명백한 경우 서면조사결정 뒤에도 경정할 수 있고, 신고누락 소득을 밝혀 가산한 처분은 실지조사에 의한 것이어서 적법하다고 본 원심을 지지하였다. 원고가 주장하는 추가 필요경비는 증명되지 않았고, 그 필요경비를 공제하기 위해 소득을"
+ },
+ {
+  "id": "2002두2673-3",
+  "case": "2002두2673",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19941231, tax := some .corporate, byEstimate := some false, expenseOnly := some true",
+  "old_note": "1994 사업연도 매출누락액을 실지조사로 확인해 과세한 처분에 대해 원고가 대응 경비의 공제를 주장하였다. 누락수입에 대응하는 손금은 별도 지출이 장부·증빙으로 밝혀지지 않는 한 총손금에 이미 포함된 것으로 보고, 그 증명책임은 납세의무자에게 있으며, 수입누락 부분에 대응하는 손금만을 추계조사방법으로 산출·공제할 수는 없다고 하여 원고 주장을 배척한 원심을"
+ },
+ {
+  "id": "2002두12786-1",
+  "case": "2002두12786",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19981231, tax := some .income, byEstimate := some false, booksMissing := some true, otherEvidence := some true, expenseOnly := some true",
+  "old_note": "피고는 원고 명의 예금계좌 입금액을 조사해 1998년 총수입금액을 결정하고 계좌로 확인된 수출주선료를 필요경비에 가산하였다. 원심은 필요경비를 인정할 장부·증빙이 없으므로 추계조사에 의해야 한다고 하여 처분을 위법하다고 보았다. 대법원은 계좌 입금액 조사는 객관성 있는 적법한 실지조사방법이고, 실지조사로 누락수입과 대응 경비를 인정한 이상 실지조사결정이 불"
+ },
+ {
+  "id": "2003두14284-2",
+  "case": "2003두14284",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19961231, tax := some .income, byEstimate := some false, otherEvidence := some true",
+  "old_note": "계좌 입금액을 조사해 총수입금액을 결정하는 것은 객관성 있는 적법한 실지조사방법이고, 다른 수입이 없는 이상 출처가 드러나지 않은 입금액은 지관 수입으로 추정된다고 하여 1996~1998년 수입금액을 인정한 원심을 지지하였다. 추계과세 법리오해·추계의 합리성 심리미진이라는 상고이유를 배척하였다."
+ },
+ {
+  "id": "2003두14284-3",
+  "case": "2003두14284",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19961231, tax := some .income, byEstimate := some true, perStatute := some false, method := some .standardRate",
+  "old_note": "표준소득률은 세율과 비슷한 기능을 하고 소득표준심의회 심의를 거쳐 결정되므로 문언 그대로 엄격하게 해석해야 한다. 국세청장이 정한 점술업 표준소득률의 적용 범위는 작명·관상·점술·무당·운명감정원으로 특정되어 있어 지관에게 적용할 수 없고(달리 분류되지 않은 기타 서비스업의 율 적용은 별론), 점술업 표준소득률을 곱해 과세소득을 산정한 원심을 파기환송하였다."
+ },
+ {
+  "id": "2002두11141-2",
+  "case": "2002두11141",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "tax := some .corporate, byEstimate := some true, booksMissing := some true, otherEvidence := some false",
+  "old_note": "원고가 사전조사 무렵 허위의 증빙자료를 만들어 제출하였고 처분과 관련된 많은 증빙자료가 이미 사라져 실지조사가 불가능하다는 사실을 인정한 다음, 이는 구 법인세법 시행령 제93조 제1항 제1호의 추계사유에 해당함이 명백하므로 소득금액을 추계한 것이 적법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2003두14116-2",
+  "case": "2003두14116",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19971231, tax := some .income, byEstimate := some true, booksMissing := some true",
+  "old_note": "원고가 대금업을 하면서 작성하였을 장부 등이 사실심 변론종결 시까지 제출되지 않았고 필요경비를 확인할 증빙의 제출도 없으므로 1997·1998년 귀속분에 대한 추계조사결정은 정당하다고 본 원심을 지지하였다. 회수불능 주장 채권은 대손 요건이 인정되지 않았고, 추계조사방법으로 소득금액을 산정하는 이상 일부 확인되는 필요경비를 추계 과세표준에서 다시 공제할 것"
+ },
+ {
+  "id": "2004두8293-2",
+  "case": "2004두8293",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19981231, tax := some .income, byEstimate := some true, booksMissing := some true, supplementTried := some false, clearlyFutile := some true, reasonable := some true, method := some .standardRate",
+  "old_note": "과세관청은 제출된 장부·증빙이 불성실하면 그 부당성을 지적하고 새 자료를 제출받아 실지조사를 하고 그래도 결정할 수 없을 때 추계해야 하며 이 절차 없는 추계는 위법하지만, 그런 절차를 거쳐도 결정할 수 없음이 명백하면 절차 없이 한 추계도 위법하지 않다. 원고들은 장부를 작성·비치하지 않고 무기장자로 추계 신고하였고 필요경비 증빙을 사실심 변론종결까지 제"
+ },
+ {
+  "id": "2005두14561-1",
+  "case": "2005두14561",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19991231, tax := some .corporate, byEstimate := some true, mixed := some true, method := some .revenueOwnRatio",
+  "old_note": "피고는 1999~2001 사업연도 법인세 과세표준을 경정하면서 누락 매입분에 대응하는 매출누락액은 당해 사업연도 매매총이익률로 추계하고 신고 매출액은 실지조사하였다. 단일한 과세목적물에 실지조사와 추계조사를 혼합해 과세표준을 정하는 것은 법령이 인정하는 과세방법이 아니어서 위법하다고 하여, 처분을 위법하다고 본 원심을 지지하였다. 매입누락 비율이 작다거나 "
+ },
+ {
+  "id": "2006두16137-3",
+  "case": "2006두16137",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "tax := some .income, byEstimate := some false, booksMissing := some true, otherEvidence := some true, expenseOnly := some true",
+  "old_note": "추계조사는 장부·증빙이 없거나 중요 부분이 미비·허위여서 신뢰성이 없고 달리 소득 실액을 밝힐 방법이 없는 때에만 예외적으로 허용되므로, 장부를 비치·기장하지 않았더라도 다른 증빙으로 과세표준을 계산할 수 있으면 실지조사에 의해야 하고, 납세자가 추계를 원한다는 사유만으로 추계 요건이 갖추어지지 않는다. 이 사건 어음할인 소득에 직접적인 장부나 증빙서류는 "
+ },
+ {
+  "id": "2006두9535-2",
+  "case": "2006두9535",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 20021231, tax := some .income, byEstimate := some false, expenseOnly := some true",
+  "old_note": "2002년 수령한 보상금을 실지조사로 총수입금액에 가산한 것은 적법하고 누락수입에 대응하는 필요경비가 있다고 인정하기 어렵다고 하여, 추계조사방법에 의해야 한다는 원고 주장을 배척한 원심을 지지하였다. 다른 사업장의 소득이 추계로 결정되었더라도 사업장별로 반드시 같은 방법으로 결정해야 하는 것은 아니라고 하였다."
+ },
+ {
+  "id": "2006두11576-2",
+  "case": "2006두11576",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "tax := some .corporate, byEstimate := some true, perStatute := some false, reasonable := some false, method := some .standardRate",
+  "old_note": "추계사유가 있어도 추계는 합리적이고 타당한 방법에 의해야 하고 그 증명책임은 과세관청에 있다. 법인세법 시행령의 표준소득률 방법은 사업수입금액에 표준소득률을 곱한 금액에서 대표자 급료를 공제하도록 할 뿐 외환차익·외화환산이익을 가산하는 근거규정이 없고 기본통칙은 법규가 아니며, 표준소득률은 외환차손익을 모두 반영한 평균소득률이어서 가산하면 영업외수익이 이중"
+ },
+ {
+  "id": "2007두3107-1",
+  "case": "2007두3107",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "tax := some .income, byEstimate := some true, perStatute := some false, method := some .baseExpenseRate",
+  "old_note": "시행령 제143조 제3항 제1호의 매입비용에는 매입부대비용인 취득세·등록세가 포함된다고 하여, 국세청 고시에 규정이 없다는 이유로 이를 매입비용에서 제외한 처분을 정당하다고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2008두7687-1",
+  "case": "2008두7687",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := some 20011231, tax := some .income, byEstimate := some true, booksMissing := some true, otherEvidence := some false, mixed := some false, perStatute := some true, reasonable := some true, method := some .revenueOwnRatio",
+  "old_note": "수입금액 추계는 요건을 갖춘 것만으로 부족하고 방법이 합리적이고 타당해야 하며 증명책임은 과세관청에 있지만, 관계 규정이 정한 방법과 절차에 따라 추계하였다면 합리성과 타당성은 일단 증명되고 현저한 불합리는 납세자가 증명해야 한다. POS 입력 매출액은 신빙성이 높고 달리 실제 매출액을 확인할 자료가 제출되지 않았으며 비용관계비율이 합리적으로 산정되었다고 "
+ },
+ {
+  "id": "78누222-2",
+  "case": "78누222",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19741231, tax := some .corporate, byEstimate := some true, booksMissing := some true, method := some .revenueStatutory",
+  "old_note": "원심은 영업세 과세표준이 동업자권형으로 추계되었더라도 실제 손금(차입금 이자)이 그 추계액을 초과하면 소득이 없어 법인세를 부과할 수 없다고 하여 처분을 위법하다고 하였다. 대법원은 영업세 과세표준을 동업자권형 등으로 결정한 경우 법인세 과세표준도 시행령 제93조 제2항(영업세 과세표준에 소득표준율을 곱하고 대표자 급료를 공제)에 따라 추계결정하도록 되어 "
+ },
+ {
+  "id": "79누408-1",
+  "case": "79누408",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19771231, tax := some .income, byEstimate := some true, supplementTried := some false",
+  "old_note": "피고는 원고의 1977년도 종합소득세 자진신고가 무기장·증빙서류 불비로 정당하지 않다는 이유로 총수입금액을 700만 원으로 추계결정하였다. 원심은 제시된 증빙의 부당성을 지적하고 새 자료를 제시받아 실지조사를 한 뒤에도 결정할 수 없을 때 비로소 추계할 수 있는데 피고가 아무런 자료조사 없이 막연한 이유만으로 추계하였으므로 위법하다고 판단하였고, 대법원은 "
+ },
+ {
+  "id": "80누29-1",
+  "case": "80누29",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19771231, tax := some .income, byEstimate := some true, booksMissing := some true, perStatute := some false, method := some .peer",
+  "old_note": "원고는 임대계약서 10통만 제출하였고 피고는 장부가 없는 때에 해당한다고 보아 동일 업종 다른 사업자와 권형하는 방법으로 부동산임대소득을 추계하였다. 원심은 허위로 볼 수 없는 임대계약서의 보증금·임료를 기초로 총수입금액을 산출하였어야 하는데 동업자권형을 택한 것은 추계방법의 선택을 그르친 위법이라고 하였고, 대법원은 시행령 제169조 제2항상 실지조사된 "
+ },
+ {
+  "id": "82누39-1",
+  "case": "82누39",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19781231, tax := some .income, byEstimate := some true, mixed := some false, perStatute := some true, reasonable := some false, method := some .standardRate, curRevenue := some 69524454",
+  "old_note": "원고는 총수입금액 69,524,454원에 기본율 11%를 적용하여 신고·납부하였고, 피고는 수입금액은 그대로 인정하되 위장소득자에 대한 높은 율 22%를 적용하여 추가 부과하였다. 원심은 차등율 규정이 무효라고 하였으나 대법원은 그 부분은 법령해석을 잘못한 것이라고 하면서도, 위장소득 사실만으로 소득실액이 표준 소득수준의 배액이라고 추계하는 것이 합리적·타"
+ },
+ {
+  "id": "81누244-1",
+  "case": "81누244",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19781231, tax := some .corporate, byEstimate := some true, booksMissing := some true, mixed := some false, perStatute := some true, reasonable := some false, method := some .standardRate, curRevenue := some 30297325",
+  "old_note": "피고는 손금 인정에 필요한 지출장부·증빙서류의 중요부분이 미비되어 실지조사결정을 할 수 없다는 이유로 추계하면서, 사업수익금액은 신고대로 30,297,325원으로 인정하고 3년간 계속 추계결정을 받은 실사기피자라 하여 높은 율 46.5%를 적용한 뒤 대표자 급료 400만 원을 공제하였다. 원심은 원고가 높은 율 적용대상자에 해당하므로 적법하다고 하였으나, "
+ },
+ {
+  "id": "83누71-1",
+  "case": "83누71",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "tax := some .income, byEstimate := some true, reasonable := some false, method := some .peer",
+  "old_note": "원심은 원고와 대비한 동업자의 소득금액이 실지조사에 의하여 제대로 산정되었다거나 그 밖에 합리적이고 타당성 있는 근거에 의하여 산정되었다는 주장·입증이 없으므로 동업자권형의 방법으로 과세소득을 추계한 것은 합리성과 타당성을 결여하여 위법하다고 판단하였고, 대법원은 이를 정당하다고 하였다. 귀속 연도, 추계 사유, 장부 유무는 판결문에 나오지 않는다."
+ },
+ {
+  "id": "82누471-2",
+  "case": "82누471",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19771231, tax := some .corporate, byEstimate := some true, method := some .standardRate",
+  "old_note": "원고는 추계사유가 없는데도 원심이 심리 없이 총수입금액에 소득표준율을 적용하여 과세표준과 세액을 산출할 것이라고 한 것이 위법하다고 주장하였다. 대법원은 원고가 매출누락이 없다는 점만 다투다가 원심 변론에서 추계결정한 점은 다투지 않는다고 하여 추계사유가 있음을 스스로 자인하였으므로 추계조사방법으로 결정할 것이라고 한 원심은 결과적으로 정당하다고 하였다. "
+ },
+ {
+  "id": "83누444-1",
+  "case": "83누444",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19781231, tax := some .income, byEstimate := some true, booksMissing := some false, mixed := some false, method := some .standardRate",
+  "old_note": "피고는 부가가치세 확정신고에 터잡아 총수입금액을 조사 확정한 뒤 비용 실액 파악이 불가능하다며 소득표준율로 소득금액을 추계하였고, 원심은 신고서류 사이의 기재 불일치 5가지를 들어 실사가 불가능하다며 적법하다고 하였다. 대법원은 일부 모순·불일치만으로 과세자료 전부의 신뢰성을 부인하고 실액조사가 불가능하다고 단정할 수 없고, 신빙성 있는 자료를 가려낼 수 "
+ },
+ {
+  "id": "83누502-1",
+  "case": "83누502",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19791231, tax := some .income, byEstimate := some true, booksMissing := some true",
+  "old_note": "원고는 현금출납부, 수금장, 경비장 등을 구비하였다고 주장하였다. 대법원은 임대차보증금 255,500,000원으로 어떤 수입·소득이 있었는지 계산할 장부와 증빙서류가 없는 이상 총수입금액 계산에 필요한 장부와 증빙서류의 중요한 부분이 미비인 때에 해당하여 총수입금액은 추계조사결정할 수밖에 없고, 보증금에 의한 수입금액을 소득세법 제29조에 따라 정기예금 이"
+ },
+ {
+  "id": "81누48-2",
+  "case": "81누48",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "tax := some .income, byEstimate := some true, booksMissing := some true, mixed := some false, reasonable := some false, method := some .standardRate",
+  "old_note": "피고는 복식부기의무자인 원고가 수입금액은 실지조사결정 받았으나 소득금액을 계산할 장부와 증빙서류를 기장·비치하지 않아 추계받는 경우라는 이유만으로 높은 율(기본율의 150%)을 적용하였다. 대법원은 수입금액을 실지조사 받은 경우 높은 율을 적용할 수 없다는 원심 판시는 근거가 없다고 하면서도, 높은 율이 소득실액을 반영한 것이라거나 그에 의한 추계방법이 합"
+ },
+ {
+  "id": "84누686-1",
+  "case": "84누686",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "tax := some .income, byEstimate := some true, booksMissing := some true, otherEvidence := some true",
+  "old_note": "피고는 원고가 장부를 비치·기장하지 않았다 하여 건축사협회에 납부한 협회비를 기준으로 역산해 총수입금액을 산출했다. 원심은 소득이 설계수입으로 사안이 간단해 원고가 제시한 설계비대장·금전출납부와 증언으로 쉽게 총수입금액을 계산할 수 있어 추계조사결정을 할 명백한 객관적 사유가 없다고 보아 처분을 위법하다고 했고, 대법원은 이를 정당하다고 했다. 귀속 연도는"
+ },
+ {
+  "id": "84누788-1",
+  "case": "84누788",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19811231, tax := some .income, byEstimate := some true, booksMissing := some true, otherEvidence := some true, supplementTried := some false",
+  "old_note": "원고는 금전출납부와 설계대장만 기장하고 과세표준 계산에 필요한 장부는 비치·기장하지 않았다. 그러나 피고가 제시자료의 부당성을 지적하고 새 자료 제시를 요구했다는 주장·입증이 없고, 수입이 건축설계 보수뿐이라 설계비대장과 금전출납부로 총수입금액을 쉽게 산출할 수 있다는 원심 인정을 대법원이 수긍했다. 추계조사결정은 요건을 갖추지 못해 위법하다고 한 원심을 "
+ },
+ {
+  "id": "83누400-1",
+  "case": "83누400",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19781231, tax := some .income, booksMissing := some true, otherEvidence := some false",
+  "old_note": "원고는 보증금에 의한 수입·소득 계산에 필요한 장부와 증빙서류를 갖추지 않았고, 금전출납부 등을 갖추었더라도 일부 임차인의 보증금과 임료 기장이 누락되고 보증금을 즉시 인출·사용한 것으로 적혀 있으면서 인출 명세도 없었다. 대법원은 이는 총수입금액 계산에 필요한 장부와 증빙서류가 없거나 중요한 부분이 미비 또는 허위인 때에 해당해 추계조사결정할 수밖에 없다"
+ },
+ {
+  "id": "84누49-1",
+  "case": "84누49",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19761231, tax := some .corporate, byEstimate := some true, booksMissing := some false",
+  "old_note": "법인이 1976 사업연도의 총계정원장 등 장부를 작성·비치하고 있었는데도 관할 세무서장이 실지조사하지 않고 소득금액을 추계조사결정했고, 피고는 그 소득금액을 대표자인 원고의 상여로 인정해 과세했다. 대법원은 추계조사결정의 필요성에 관한 입증책임은 과세관청에 있는데 기록상 그 필요성을 인정할 자료가 없다고 하여, 추계 요건이 결여되어 위법하다고 한 원심을 지"
+ },
+ {
+  "id": "84누216-3",
+  "case": "84누216",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19800630, tax := some .corporate, byEstimate := some true, booksMissing := some false, mixed := some true, method := some .standardRate",
+  "old_note": "원고회사는 총계정원장 등 법인세법 소정의 장부와 증빙서류를 비치·기장했고 결정 전에 피고 요청에 따라 모두 제출했으며, 그 장부·증빙이 미비 또는 허위라는 주장·입증이 없었다. 그런데도 피고는 사업소득을 소득표준율로 추계결정했고 단일 과세대상에 추계조사와 실지조사를 혼합해 과세표준을 결정했다. 대법원은 추계 요건을 갖추지 못했고 혼합도 허용되지 않는다고 하"
+ },
+ {
+  "id": "86누364-1",
+  "case": "86누364",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19831231, tax := some .income, byEstimate := some true, reasonable := some false",
+  "old_note": "원고는 1983.9.20 아파트 당첨권을 프레미엄 100만원에 양도했는데, 피고는 전산정보를 근거로 프레미엄 가액을 1,800만원으로 추계했다. 원심은 그 전산정보는 조사주체나 작성 경위가 밝혀져 있지 않아 신빙성이 없고 1984.6.21 기준 자료여서 합리성과 타당성이 없는 부당한 추계방법이라고 보았고, 대법원은 이를 정당하다고 했다. 세목은 양도소득세("
+ },
+ {
+  "id": "86누721-1",
+  "case": "86누721",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19821231, tax := some .income, byEstimate := some true, booksMissing := some false, supplementTried := some false, reasonable := some false, method := some .revenueStatutory",
+  "old_note": "원고는 일기장의무자로서 총계정원장, 금전출납부, 보조장, 진료기록부, 세금계산서, 전표 등을 비치·기장했고 그 일부가 미비 또는 허위라고 볼 증거가 없으며, 피고가 제시 서류의 부당성을 지적하고 새 자료를 요구하는 등 실지조사 노력을 한 흔적도 없었다. 또 비교 대상으로 든 인근 두 의원의 수입금액과 권형을 이룬다고 볼 자료가 없어 동업자권형 방식도 합리성"
+ },
+ {
+  "id": "86누663-2",
+  "case": "86누663",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19811231, tax := some .corporate, byEstimate := some true, booksMissing := some false, otherEvidence := some true, method := some .standardRate",
+  "old_note": "원심은 원고 법인이 제출한 장부와 증빙서류로 실지조사에 의한 세액 산출이 가능한 이상 소득표준율로 추계과세한 처분은 위법하다고 보고 실지조사방법으로 각 사업연도 세액을 산출했다. 대법원은 이를 정당하다고 하고, 실지조사에 의한 결과가 추계과세보다 납세자에게 불리하다고 하여 결론이 달라지지 않는다고 하며 원고의 상고를 기각했다."
+ },
+ {
+  "id": "85누1004-2",
+  "case": "85누1004",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19811231, tax := some .corporate, byEstimate := some false, otherEvidence := some true, expenseOnly := some true",
+  "old_note": "원심은 운송수입누락분을 포함한 각 사업연도 소득의 과세표준과 세액을 원고가 비치한 장부와 기타 증빙서류로 실지조사할 수 있는 경우라고 확정했다. 대법원은 누락수입에 대응하는 손금은 별도 지출이 장부·증빙으로 밝혀지는 등 특단의 사정이 없는 한 총손금에 포함된 것으로 보아야 하고 그 부분만 추계로 따로 결정할 수 없다고 하여, 추계로라도 손금을 결정해야 한다"
+ },
+ {
+  "id": "87누537-1",
+  "case": "87누537",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19831231, tax := some .income, byEstimate := some true, booksMissing := some false, supplementTried := some false",
+  "old_note": "원심은 상품수불부 미기록, 수입금액 327,099,603원 기장 누락, 가지급금·차입금 장부의 내용 없는 기재를 들어 장부·증빙의 중요부분이 미비 또는 허위인 때에 해당한다고 보아 추계과세를 적법하다고 했다. 대법원은 원고가 세법상 제반 장부와 증빙서류를 비치·기장해 직전 3년간 실지조사결정을 받아 왔고 피고가 그 장부로 총매출액을 산출해 냈으므로, 그 장"
+ },
+ {
+  "id": "90누4655-1",
+  "case": "90누4655",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "tax := some .income, byEstimate := some true, booksMissing := some true, otherEvidence := some true",
+  "old_note": "원고는 소득세법 제184조가 정하는 장부를 비치·기장하지 않았으나 아파트 전부에 대해 분양계약서, 전세계약서, 공과금영수증을 빠짐없이 갖고 있었고 이들로 과세표준이 되는 소득을 계산할 수 있었다. 대법원은 그런데도 추계조사방법으로 결정한 것은 위법하다고 한 원심을 지지했고, 현금출납장이 소급 작성되어 내용이 다소 사실과 맞지 않더라도 결론이 달라지지 않는다"
+ },
+ {
+  "id": "92누1353-2",
+  "case": "92누1353",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 19871231, tax := some .income, byEstimate := some true, booksMissing := some true, mixed := some true, reasonable := some false, method := some .revenueStatutory",
+  "old_note": "피고는 1986.12.~1987.3.은 금전출납부 등으로 실지조사하고 1987.4.~6.은 같은 명동에 있고 면적·종업원수·탁자수가 같은 다른 다방의 매출신고액을 원고 수입으로 추계했으며, 원심은 장부·증빙이 없는 기간은 추계할 수밖에 없고 그 추계가 불합리하지 않다고 했다. 대법원은 비교 사업장이 상당한 거리를 두고 떨어져 있고 중심대로변과 골목이라는 차"
+ },
+ {
+  "id": "95누2777-1",
+  "case": "95누2777",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "tax := some .income, byEstimate := some true, booksMissing := some true",
+  "old_note": "원심은 장부와 증빙서류가 제3자에 의해 버려져 멸실되었고 원고에게 귀책사유가 없으므로 추계사유에 해당하지 않는다고 했다. 대법원은 그런 경위로 멸실되었더라도 실지조사결정 등을 할 수 없는 이상 추계사유에 해당하고, 멸실 원인이 불가항력인지에 따라 추계 방법(소득표준율 또는 동업자권형)만 달라질 뿐이라고 하여 원심을 파기환송했다. 파기환송이므로 처분의 최종 "
+ },
+ {
+  "id": "97누10192-2",
+  "case": "97누10192",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19901231, tax := some .income, byEstimate := some true, booksMissing := some true, otherEvidence := some false, supplementTried := some false, clearlyFutile := some true, mixed := some false, perStatute := some true, reasonable := some true, method := some .standardRate",
+  "old_note": "피고들은 장부나 증빙 제출을 요구하지 않고 추계사유에 해당한다고 보아 매도대금에서 건물분 부가가치세를 뺀 금액에 소득표준율을 곱해 과세했다. 대법원은 자료 제시를 요구하지 않고 곧바로 추계한 것은 잘못이나, 원고들이 소송에서 낸 건축비 자료(비망록과 일부 영수증)만으로는 지출내역을 합리적으로 따질 수 없고 보완 자료도 없으며 건축비용이 복잡해 다른 증빙으로"
+ },
+ {
+  "id": "96누14418-2",
+  "case": "96누14418",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := some 19911231, tax := some .income, byEstimate := some false, otherEvidence := some true, expenseOnly := some true",
+  "old_note": "피고는 실지조사로 수입금액누락분을 밝혀낸 뒤 그에 대응하는 필요경비도 실지조사로 인정해 과세했다. 대법원은 실지조사결정이 불가능하다고 할 수 없으므로 소득을 추계조사결정할 수 없고, 인정되지 않은 필요경비는 납세의무자가 주장·입증해야 하며 그 공제를 위해 추계할 수는 없다고 한 원심을 지지했다. 당초 신고 수입금액 비율이 56.8%·67.1%에 불과하다거나"
+ },
+ {
+  "id": "2024두49469-1",
+  "case": "2024두49469",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "tax := some .corporate, byEstimate := some true, mixed := some true, reasonable := some false",
+  "old_note": "원심은 시술 횟수에 시술단가표 금액을 적용한 부분이 추계조사방법에 해당하는데, 피고가 실지조사와 추계조사를 혼합하여 수입금액 누락액을 산정하면서 같은 항목을 중복하여 과다 산정하였고 단가표로 확인되지 않는 시술에 임의의 가격을 적용한 경우가 다수여서 합리적이고 타당하다고 보기 어렵다고 판단하였다. 대법원은 추계방법의 합리성·타당성의 증명책임이 과세관청에 있"
+ },
+ {
+  "id": "2024두42963-1",
+  "case": "2024두42963",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 20151231, tax := some .income, byEstimate := some true, perStatute := some false",
+  "old_note": "원고들은 오피스텔 분양분을 ‘주거용 건물 개발 및 공급업’(451102) 경비율로 추계신고하였고 피고는 ‘비주거용 건물 개발 및 공급업’(703023) 경비율을 적용하여 증액경정하였다. 원심은 이 사건 오피스텔이 ‘주거용 건물’이므로 피고가 업종별 경비율을 잘못 적용하여 사업소득을 추계한 처분은 위법하다고 판단하였고, 대법원은 이를 정당하다고 하였다. 적용"
+ },
+ {
+  "id": "2025두34945-1",
+  "case": "2025두34945",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := some 20171231, tax := some .income, byEstimate := some true, perStatute := some false, method := some .baseExpenseRate",
+  "old_note": "원고는 신축분양 수입금액에 ‘주거용 건물 개발 및 공급업’(451102) 기준경비율을 적용한 추계소득으로 신고하였고, 피고는 오피스텔·소매점 부분을 ‘비주거용 건물신축판매’(703021)로 보아 그 기준경비율로 추계소득금액을 재산정하여 경정하였다. 원심은 오피스텔이 ‘주거용 건물’에 해당하므로 다른 업종 경비율을 적용하여 추계한 처분은 세액을 과다 산출하여"
+ }
+]

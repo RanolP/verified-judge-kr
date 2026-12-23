@@ -1,0 +1,152 @@
+{
+ "case": "82누418",
+ "area": "metro13",
+ "module": "C82Nu418",
+ "source": "세무/대법원/대법원_1983-11-22_82누418.md",
+ "source_sha256": "42621220137b5fa97e4b4ddd726b1a4948d1c59fcd5ec115bd1ad5853020d322",
+ "court": "대법원",
+ "date": "1983-11-22",
+ "title": "등록세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "지방세법 제138조 제1항 제3호, 지방세법시행령 제102조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 주식회사대양상호신용금고(구상호;주식회사부민상호신용금고)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 서울특별시 종로구청장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1982.7.13. 선고 82구169 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고 소송비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결 이유에 의하면, 원심은 지방세법 제138조 제1항 제3호, 동시행령 제102조 제2항에 의하여 등록세중과세대상이 되는 부동산등기는 법인이 그 업무수행을 위하여 필요적으로 소요되는 사무소 또는 공장, 창고, 하치장등 시설물로서 계속적이고 고정적으로 직접 그 업무에 사용되는 고정재산적 성질을 가지는 부동산 취득에 관한 등기를 말한다고 할 것인데, 이 사건의 경우에는 그 거시증거를 종합하면 원고는 소외 강 송자에게 금원을 대여하면서 소외 김신웅 소유인 이 사건 부동산에 관하여 근저당설정등기를 경료하였다가 위 소외인이 위 차용금을 변제하지 아니하자 그 담보권의 실행을 위하여 1981.1.5. 서울민사지방법원으로 부터 경매개시결정을 얻어 원고가 이를 경락취득하여 같은해 5.22. 그 소유권이전등기를 마친 다음 같은해 7.30. 소외 이근희에게 이를 매도한 사실이 인정되므로 이러한 사실관계 아래서는 원고의 이 사건 부동산의 취득은 원고의 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 행하여 진 것이지 원고의 업무에 직접 사용하기 위한 부동산취득에 관한 등기로는 볼 수 없고, 따라서 피고의 이 사건 등록세 중과세처분은 위법하다고 판시하고 있다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "기록에 비추어 이를 검토하여 보니 원심판결은 정당하고, 거기에 소론이 지적하는 바와 같은 지방세법에 관한 법리오해나 판단유탈의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 신정철(재판장) 김중서 강우영 이정우",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "82누418-1",
+   "set": "holdout",
+   "old_expect": "notHeavy",
+   "old_note": "상호신용금고인 원고가 근저당권 실행 경매에서 부동산을 경락하여 1981. 5. 22. 이전등기를 하고 같은 해 7. 30. 제3자에게 매도했다. 불량채권 회수 방편으로 일시 취득한 것이지 업무에 직접 사용하기 위한 취득등기가 아니므로 중과처분이 위법하다는 원심을 지지했다. 설립 일자는 판결문에 없다.",
+   "court_conclusion": "notHeavy",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심판결은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.decreeAsOf = none"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "지방세법 제138조 제1항 제3호, 동시행령 제102조 제2항에 의하여 등록세중과세대상이 되는 부동산등기는",
+     "prop": "w.basis = .metroCorp"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "피고의 이 사건 등록세 중과세처분은 위법하다",
+     "prop": "w.tax = .registration"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "1981.1.5. 서울민사지방법원으로 부터 경매개시결정을 얻어 원고가 이를 경락취득하여 같은해 5.22. 그 소유권이전등기를 마친",
+     "prop": "w.regDate = some 19810522",
+     "note": "'같은해'는 같은 구절의 1981년이다"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "원고의 업무에 직접 사용하기 위한 부동산취득에 관한 등기로는 볼 수 없고",
+     "prop": "¬ w.ownUse",
+     "note": "원심의 판단이고 대법원이 s9에서 정당하다고 했다"
+    },
+    {
+     "name": "a2",
+     "src": "s8",
+     "quote": "원고의 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 행하여 진 것",
+     "prop": "w.creditPurpose",
+     "note": "원심의 판단이고 대법원이 s9에서 수긍했다. 채권 보전·행사 목적 제외 규정은 2001. 1. 1. 이후의 것이라 증명에는 쓰지 않았다"
+    }
+   ],
+   "doctrines_used": [
+    "fixed_asset_use"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 법인의 설립·지점 설치·전입이 무엇이고 언제였는지, 부동산 취득일이 언제인지 말하는 구절이 없다. 그래서 설립 등 이전 취득분의 범위(`BeforeScope`) 가운데 설립 등의 날짜로 버전이 정해지는 갈래(`OnB`)를 배제하지 못해 `¬ Scope w`, `¬ Heavy w`를 끌어낼 수 없다.",
+   "note": "설립 등 이후 취득분의 범위(`AfterScope`)에 들지 않는다는 것만 부분 증명했다(등록세, 등기일 1981. 5. 22., 직접 업무 사용이 아니라는 판단).",
+   "partial": {
+    "goal": "¬ AfterScope w",
+    "proof": "have hreg : taxDate w = some 19810522 := by simp [taxDate, hf.f5, hf.f6]\nintro h\nrcases h with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, hu⟩ | ⟨_, _, _, hu⟩\n· rw [hf.f5] at ht\n  cases ht\n· obtain ⟨_, hd⟩ := hon\n  rcases hd with ⟨t, ht, hle⟩ | ⟨a, hq, _⟩\n  · rw [hreg] at ht\n    cases ht\n    exact absurd hle (by decide)\n  · rw [hf.f3] at hq\n    cases hq\n· exact ha.a1 hu\n· exact ha.a1 hu"
+   },
+   "model": "regDate := some 19810522\ncreditPurpose := True",
+   "same_case_doctrine": []
+  }
+ ]
+}

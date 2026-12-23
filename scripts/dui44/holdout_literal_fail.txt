@@ -1,5 +1,0 @@
-# literal가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-89도2014-1 # 기대 unlawful; date := 19900309, kind := .refusal, bacProven := some false — 당시 법문상 음주측정불응죄의 주체는 시행령 제31조의 한계수치(혈중알코올 0.05%) 이상의 알코올을 체내에 보유한 자이고, 피고인이 한계수치를 초과한 상태였다는 증거가 없다며 무죄를 선고한 원심을
-90도720-2 # 기대 unlawful; date := 19900727, kind := .refusal, bacMilli := some 21, bacProven := some false — 위드마크 공식으로 추산해도 범행 당시 혈중알코올농도는 0.021%에 불과하여 술에 취한 상태(0.05% 이상)였다는 수사보고서는 믿을 수 없고 달리 증거가 없다고 본 원심을 지지하여 검사 상고를 기
-92도3402-1 # 기대 unlawful; date := 19930527, kind := .refusal, driving := some true, refused := some true, lawfulRequ — 피고인은 음주 후 운전하여 자기 집 앞에 주차하고 걸어오다가 연행되어 파출소에서 측정 요구에 불응했으나, 이미 운전을 종료하여 교통안전과 위험방지의 필요성이 없고 측정 요구는 증거확보 목적으로 부적
-94도2172-1 # 기대 unlawful; date := 19941007, kind := .refusal, driving := some true, onRoad := some true, refused :=  — 소주를 마시고 약 500m 운전 후 도로가에 주차했다가 시비 끝에 신고되어 경찰서에서 측정 요구를 받고 불응한 사안에서, 이미 운전을 종료했고 다시 운전할 사정이 없어 측정 요구는 증거확보 목적의 

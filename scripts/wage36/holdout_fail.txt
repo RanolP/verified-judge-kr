@@ -1,2 +1,0 @@
-# calibrated가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-94도1477-3 # 기대 undetermined; date := 19951110, kind := .severance, employer := some true, retired := some true, unpaid  — 원심은 자금집행계획서에 퇴직금이 계상되었으나 집행하지 않았고 기일연장 합의도 없었다는 이유로 책임조각 주장을 배척했다. 대법원은 계획서 계상만으로 자금 마련이 가능했다고 단정할 수 없고, 불가피한 

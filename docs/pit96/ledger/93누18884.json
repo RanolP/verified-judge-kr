@@ -1,0 +1,230 @@
+{
+ "case": "93누18884",
+ "area": "pit96",
+ "module": "C93Nu18884",
+ "source": "세무/대법원/대법원_1994-03-22_93누18884.md",
+ "source_sha256": "cc3ddcfd55532ed612688d84ad29fab58e62535d3a5dc2c62d23743f43031826",
+ "court": "대법원",
+ "date": "1994-03-22",
+ "title": "양도소득세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것)  제23조 제4항, 제45조 제1항 제1호, 같은법시행령(1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제3호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 관악세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1993.7.20. 선고 93구663 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유(기간경과 후에 제출된 상고이유보충서는 상고이유를 보충하는 범위 내에서)를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "소득세법(1990.12.31.법률 제4281호로 개정되기 전의 것) 제23조 제4항, 제45조 제1항 제1호, 같은법시행령(1990.12.31.대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제3호의 각 규정은 자산을 양도한 경우에 그 양도차익을 산정함에 있어서 종래의 실지거래가액원칙으로부터 기준시가원칙으로 전환하였음을 선언한 것이므로 자산을 양도한 경우에 자산의 양도차익예정신고나 과세표준확정신고가 없거나 그 신고시 실지거래가액을 증명하는 증빙서류의 제출이 없었던 경우에는 실지거래가액이 확인되더라도 기준시가에 의하여 양도차익을 산정하여야 하고 실지거래가액에 의할 것은 아니다(당원 1993.3.23.선고 92누18498 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "같은 취지에서 원고가 이 사건 토지의 양도에 따른 양도차익예정신고나 과세표준확정신고를 한 바 없으므로 기준시가에 의하여 그 양도차익을 산정한 이 사건 과세처분이 정당하다고 본 원심의 판단은 옳고 거기에 소론과 같은 실질과세의 원칙을 위반한 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "위 소득세법 제23조 제4항 단서, 제45조 제1항 제1호 단서, 같은법시행령 제170조 제4항 제2호 (다)목에 의하면 부동산을 취득한 후 1년 이내에 양도한 경우라도 부동산의 취득, 양도경위와 이용실태 등에 비추어 투기성이 없는 것으로 인정되는 경우에는 위 시행령 제170조 제9항의 규정에 의한 자문을 거쳐 실지거래가액의 적용대상에서 제외할 수 있다고 규정하고 있는 바, 기록에 의하면 피고는 원고의 이 사건 토지거래가 그 양도경위 등으로 보아 투기성이 없다고 인정하고 위 법령 소정의 자문절차를 거쳐 이를 실지거래가액의 적용대상에서 제외하였음을 알 수 있으므로, 이 사건 토지의 양도가 그 취득 후 1년 이내에 이루어졌으므로 실지거래가액에 의하여 양도차익을 산정하여야 한다거나 피고가 기준시가에 의하여 양도차익을 산정한 조치에 중대한 절차상의 하자가 있다는 논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "또 부동산가액의 급격한 상승이 있거나 예상되는 지역을 특정지역으로 구별하고 그에 관한 기준시가의 결정방법을 달리하였다 하여 이를 과세공평의 원칙에 반하는 것이라고 할 수 없으므로(당원 1991.7.26. 선고 90누9629 판결 참조), 이와 다른 견해에서 원심판결을 비난하는 것에 불과한 논지와 양도차익을 실지거래가액에 의하여 산정할 것을 전제로 원심판결에 채증법칙 위배의 위법이 있음을 주장하는 논지 역시 모두 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 정귀호(재판장) 배만운 김주한(주심) 김석수",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "93누18884-1",
+   "set": "holdout",
+   "old_expect": "lawful",
+   "old_note": "원고가 예정·확정신고를 하지 않았으므로 기준시가로 산정한 과세처분이 정당하다는 원심을 지지함.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "기준시가에 의하여 그 양도차익을 산정한 이 사건 과세처분이 정당하다고 본 원심의 판단은 옳고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "원고가 이 사건 토지의 양도에 따른 양도차익예정신고나 과세표준확정신고를 한 바 없으므로",
+     "prop": "w.prelim = .none"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고가 이 사건 토지의 양도에 따른 양도차익예정신고나 과세표준확정신고를 한 바 없으므로",
+     "prop": "w.final = .none"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "기준시가에 의하여 그 양도차익을 산정한 이 사건 과세처분",
+     "prop": "w.assessed = .standard"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "이 사건 토지의 양도",
+     "prop": "w.asset = .realty"
+    },
+    {
+     "name": "f5",
+     "src": "m1",
+     "quote": "구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것) 제23조 제4항",
+     "prop": "w.lawBefore = some 4281"
+    },
+    {
+     "name": "f6",
+     "src": "m1",
+     "quote": "같은법시행령(1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제3호",
+     "prop": "w.decreeBefore = some 13194"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.transferDate = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeAsOf = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "규칙의 Lawful w(기준시가)는 신고 사유가 없어야 한다(¬ FilingGround w). 구 시행령 제170조 제4항 제3호는 규칙에서 확정신고기한까지 증빙서류를 제출했으면 신고가 없어도 성립하는데(90누5429), 판결문에는 예정신고·확정신고를 하지 않았다는 구절만 있고 기한까지 증빙서류를 제출하지 않았다는 구절(docsByFinalDeadline)이나 증빙으로 실지거래가액이 확인되지 않는다는 판단 구절이 없다. 이 판결은 신고가 없으면 실지거래가액이 확인되더라도 기준시가에 의한다고 했다(s8). 기준시가 원칙 시기, 법인 등 거래 사유 없음(1989.8.1. 이후의 영 표기), 무신고는 부분 증명했다. 양도일이 없어 시기는 법률·시행령 표기로 세웠다.",
+   "partial": {
+    "goal": "StdEra w ∧ ¬ PublicGround w ∧ NoFiling w",
+    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f7, hf.f5], by simp [LawLacks, Lacks, hf.f7, hf.f5], Or.inl hf.f4⟩\nrefine ⟨hS, ?_, hf.f1, hf.f2⟩\nintro hp\nhave h := hp.2.1\nsimp [DecLacks, Lacks, hf.f7, hf.f6, hf.f8] at h"
+   },
+   "model": "lawBefore := some 4281\ndecreeBefore := some 13194",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "93누18884-2",
+   "set": "holdout",
+   "old_expect": "lawful",
+   "old_note": "피고가 양도경위 등으로 투기성이 없다고 인정하고 자문절차를 거쳐 실가 적용대상에서 제외하였으므로 1년 이내 양도라 실가로 산정해야 한다거나 절차상 하자가 있다는 주장을 배척함.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s10",
+    "quote": "이 사건 토지의 양도가 그 취득 후 1년 이내에 이루어졌으므로 실지거래가액에 의하여 양도차익을 산정하여야 한다거나 피고가 기준시가에 의하여 양도차익을 산정한 조치에 중대한 절차상의 하자가 있다는 논지는 이유 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "원고가 이 사건 토지의 양도에 따른 양도차익예정신고나 과세표준확정신고를 한 바 없으므로",
+     "prop": "w.prelim = .none"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고가 이 사건 토지의 양도에 따른 양도차익예정신고나 과세표준확정신고를 한 바 없으므로",
+     "prop": "w.final = .none"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "기준시가에 의하여 그 양도차익을 산정한 이 사건 과세처분",
+     "prop": "w.assessed = .standard"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "이 사건 토지의 양도",
+     "prop": "w.asset = .realty"
+    },
+    {
+     "name": "f5",
+     "src": "m1",
+     "quote": "구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것) 제23조 제4항",
+     "prop": "w.lawBefore = some 4281"
+    },
+    {
+     "name": "f6",
+     "src": "m1",
+     "quote": "같은법시행령(1990.12.31. 대통령령 제13194호로 개정되기 전의 것) 제170조 제4항 제3호",
+     "prop": "w.decreeBefore = some 13194"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.transferDate = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeAsOf = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "쟁점 1과 같이 ¬ FilingGround w에 필요한 구절(기한까지 증빙서류를 제출하지 않았다는 사실)이 없어 Lawful w를 증명하지 못했다. 법원이 든 이유는 '피고가 투기성이 없다고 인정하고 자문절차를 거쳐 실지거래가액 적용대상에서 제외했다'는 것인데, 이는 과세관청의 평가와 조치여서 법원의 판단 전제(w.nonSpeculative)로 받지 않았고, 과세관청의 제외 조치를 담는 어휘도 없다. 취득 후 1년 이내 양도라는 점은 상고 논지 안에만 있어 인정사실로 옮기지 않았다.",
+   "partial": {
+    "goal": "StdEra w ∧ ¬ PublicGround w ∧ NoFiling w",
+    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f7, hf.f5], by simp [LawLacks, Lacks, hf.f7, hf.f5], Or.inl hf.f4⟩\nrefine ⟨hS, ?_, hf.f1, hf.f2⟩\nintro hp\nhave h := hp.2.1\nsimp [DecLacks, Lacks, hf.f7, hf.f6, hf.f8] at h"
+   },
+   "model": "lawBefore := some 4281\ndecreeBefore := some 13194",
+   "same_case_doctrine": []
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "case": "89누8118",
+ "area": "nts39",
+ "module": "C89Nu8118",
+ "source": "세무/대법원/대법원_1990-03-09_89누8118.md",
+ "source_sha256": "38de9244f15d9ef7086942aebc0c5ee7015d63d036a05af964392b872252161b",
+ "court": "대법원",
+ "date": "1990-03-09",
+ "title": "제2차납세의무자지정처분등취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "국세기본법 제39조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 원고",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 홍성세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 판 결】 서울고등법원 1989.11.15. 선고 89구3450 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피고 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  원심판결 이유에 의하면, 원심은 원고가 1977.9.15.부터 1983.12.31.까지 주식회사 진양아케이트의 감사로 등재되어 있었고 그 회사의 주주명부 및 주식이동상황명세서상 발행주식 62,000주중 7,500주를 소유한 주주로 등재되어 있는 사실은 인정되지만 그것은 원고의 아버지 소외인이 그 회사의 대표이사로 취임한 후에 원고가 감사에 취임한 것 같이 등기하고 주식도 원고를 포함한 친척들이 나누어 가지고 있는 것처럼 꾸며 그렇게 만든 것일 뿐 원고가 실제로 주권을 행사하거나 회사의 경영에 참여한 사실은 없다는 사실을 인정하고 원고는 그 회사의 운영을 실질적으로 지배할 수 있는 주주가 아니었으니 피고의 원고에 대한 제2차 납세의무자지정처분은 위법하다하여 취소하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결의 이유설시를 기록과 대조하여 살펴보면, 그 사실인정과 법률적 판단을 수긍할 수 있고 거기에 소론과 같은 채증법칙위반으로 인한 사실오인의 위법이 있다 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "상고논지는 받아들일 수 없는 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "이에 상고를 기각하고, 상고비용은 패소자에게 부담시키기로 관여 법관의 의견의 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 김용준(재판장) 박우동 이재성 윤영철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "89누8118-1",
+   "set": "holdout",
+   "old_expect": "notLiable",
+   "old_note": "원고는 주식회사 진양아케이트의 감사로 등재되고 발행주식 62,000주 중 7,500주의 주주로 기재되었으나, 대표이사인 아버지가 친척들이 주식을 나눠 가진 것처럼 꾸민 것일 뿐 원고는 주주권 행사·경영 참여가 없었다. 대법원은 지정처분을 위법하다 한 원심을 지지했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s8",
+    "quote": "그 사실인정과 법률적 판단을 수긍할 수 있고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s7",
+     "quote": "그 회사의 주주명부 및 주식이동상황명세서상 발행주식 62,000주중 7,500주를 소유한 주주로 등재되어 있는 사실",
+     "prop": "w.role = .shareholder",
+     "note": "주식회사의 주주명부·주식이동상황명세서에 주주로 올라 있다는 사실만 옮겼다. 원심 인정이고 대법원이 s8에서 수긍했다."
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "그 회사의 주주명부 및 주식이동상황명세서상 발행주식 62,000주중 7,500주를 소유한 주주로 등재되어 있는 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered",
+     "note": "원고의 보유는 자료에 올라 있는 것으로만 인정됐다. 7,500/62,000은 만분율로 나누어떨어지지 않아 bp는 적지 않았다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s7",
+     "quote": "주식도 원고를 포함한 친척들이 나누어 가지고 있는 것처럼 꾸며 그렇게 만든 것일 뿐 원고가 실제로 주권을 행사하거나 회사의 경영에 참여한 사실은 없다는 사실을 인정하고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
+     "note": "원고 명의 주식은 아버지가 꾸며 만든 것일 뿐이라는 원심 인정(대법원 s8 수긍)을 명의만의 주주라는 평가(nominal)로 받았다."
+    }
+   ],
+   "goal": "¬ Liable39 w",
+   "doctrines_used": [
+    "group_member",
+    "register_proof"
+   ],
+   "status": "proved",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
+   "note": "s7은 원심의 인정·판단 소개(lower)이고 s8에서 대법원이 '그 사실인정과 법률적 판단을 수긍할 수 있고'라고 받아들였다. 결론(지정처분 위법)은 s7 끝의 원심 판단을 s8이 수긍한 것이다. 감사로 등재된 사실(1977.9.15.~1983.12.31.)은 1993년 전 조문에서 쓰이는 필드가 없어 옮기지 않았다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 임의의 값이다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

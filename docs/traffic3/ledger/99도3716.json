@@ -1,0 +1,133 @@
+{
+ "case": "99도3716",
+ "area": "traffic3",
+ "module": "C99Do3716",
+ "source": "형사/대법원/대법원_2000-02-22_99도3716.md",
+ "source_sha256": "70c98fb2eb1397efeefbed320a32b4bffb53f1091f4873e690734207a93724a1",
+ "court": "대법원",
+ "date": "2000-02-22",
+ "title": "교통사고처리특례법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1] 교통사고처리특례법 제3조 제2항 제10호, 도로교통법 제35조 제2항 / [2] 교통사고처리특례법 제3조 제2항 제10호, 도로교통법 제35조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 수원지법 1999. 7. 29. 선고 99노7 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  검사의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "교통사고처리특례법 제3조 제2항 단서 제10호는 \"도로교통법 제35조 제2항의 규정에 의한 승객의 추락방지의무를 위반하여 운전한 경우\"라고 규정함으로써 그 대상을 \"승객\"이라고 명시하고 있고, 도로교통법 제35조 제2항 역시 \"모든 차의 운전자는 '운전중' 타고 있는 사람 또는 타고 내리는 사람이 떨어지지 아니하도록 하기 위하여 문을 정확히 여닫는 등 필요한 조치를 취하여야 한다.\"고 규정하고 있는 점에 비추어 보면, 위 특례법 제3조 제2항 단서 제10호 소정의 의무는 그것이 주된 것이든 부수적인 것이든 사람의 운송에 공하는 차의 운전자가 그 승객에 대하여 부담하는 의무라고 보는 것이 상당하다 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "기록에 의하면 피고인은 15t 화물차의 운전자로서 적재함에서 철근 적재 작업하던 피해자 공소외인이 미처 차에서 내린 것을 확인하지 않은 채 출발함으로써 피해자를 추락케 하여 요치 16주의 상해를 입게 한 사실을 인정할 수 있고 사정이 이와 같다면 이러한 사고는 위 특례법 제3조 제2항 단서 제10호 소정의 의무를 위반함으로써 일어난 사고에 해당하지 않는다고 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "같은 취지의 원심 판단은 옳고 거기에 상고이유에서 지적하는 바와 같은 법리오해의 위법이 없으므로 논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 서성(재판장) 지창권(주심) 신성택 유지담",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "99도3716-1",
+   "set": "calibration",
+   "old_expect": "unlawful",
+   "old_note": "15t 화물차 적재함에서 철근 적재작업을 하던 피해자가 내린 것을 확인하지 않고 출발해 요치 16주 상해를 입힌 사안. 제10호 의무는 사람의 운송에 공하는 차의 운전자가 승객에 대해 부담하는 의무이므로 이 사고는 단서 제10호에 해당하지 않는다고 본 원심을 지지하고 검사의 상고를 기각하였다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s8",
+    "quote": "이러한 사고는 위 특례법 제3조 제2항 단서 제10호 소정의 의무를 위반함으로써 일어난 사고에 해당하지 않는다고 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "피해자를 추락케 하여 요치 16주의 상해를 입게 한 사실",
+     "prop": "w.charge = .injury",
+     "note": "법원이 인정한 사고 결과. 공소사실 요지 문장은 판결문에 없다."
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고인은 15t 화물차의 운전자로서",
+     "prop": "w.accusedDrove = true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "미처 차에서 내린 것을 확인하지 않은 채 출발함으로써 피해자를 추락케 하여",
+     "prop": "w.whileDriving = true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "적재함에서 철근 적재 작업하던 피해자 공소외인",
+     "prop": "w.victimRole = .cargoWorker"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "위 특례법 제3조 제2항 단서 제10호 소정의 의무를 위반함으로써 일어난 사고에 해당하지 않는다",
+     "prop": "w.raised = some [.clause .passenger]",
+     "note": "법원이 해당 여부를 판단한 단서 사유는 제10호 하나다."
+    }
+   ],
+   "assessments": [],
+   "goal": "RaisedGroundsFail w",
+   "doctrines_used": [
+    "passenger_duty"
+   ],
+   "status": "proved",
+   "proof": "refine ⟨[.clause .passenger], hf.f5, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nhave h : w.victimRole = .passenger := hm.2.1.2.1\nsimp [hf.f4] at h",
+   "model": "raised := some [.clause .passenger]\nvictimRole := .cargoWorker",
+   "note": "판결문에 처벌불원 의사나 보험 가입을 말하는 구절이 없어 Barred는 쓸 수 없다(원심의 주문도 적혀 있지 않다). 문제 된 단서 제10호 불해당만 증명했다. 증명은 원자 사실(피해자는 적재 작업자)과 규칙(99도3716의 법리)만 쓴다. 대상 범죄(Covered)는 f1~f3으로 끌어낼 수 있다.",
+   "same_case_doctrine": [
+    "passenger_duty"
+   ]
+  }
+ ]
+}

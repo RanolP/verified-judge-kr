@@ -1,0 +1,136 @@
+{
+ "case": "90누5023",
+ "area": "gift45",
+ "module": "C90Nu5023",
+ "source": "세무/대법원/대법원_1990-10-10_90누5023.md",
+ "source_sha256": "b6fd770cc95d61c9d90d0aefff517f56fc6d72392bca2d0bf224c621a987c03f",
+ "court": "대법원",
+ "date": "1990-10-10",
+ "title": "증여세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "상속세법 제32조의2, 행정소송법 제26조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 원고",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 남대구세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 대구고등법원 1990.5.23. 선고 89구788 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "상속세법 제32조의2 제1항이 규정하는 권리의 이전이나 행사에 등기, 등록, 명의개서 등을 요하는 재산에 있어서 실질소유자와 그 명의자가 다른 경우에 그 명의자에로의 등기 등이 명의자의 의사와는 관계없이 실질소유자의 일방적인 행위로 이루어졌다는 입증은 이를 주장하는 명의자가 하여야 할 것인데(당원 1986.10.14. 선고 86누290 판결 참조) 원심판결 이유에 의하면, 원심은 소외인으로부터 원고에로의 이 사건 부동산에 대한 소유권이전등기가 원고와의 의사소통없이 위 소외인에 의하여 일방적으로 이루어진 것이라는 증거들을 믿지 아니하고 달리 이를 입증할 증거없다 하여 원고의 주장을 배척하였는 바, 기록에 비추어 살펴보면 원심의 위와 같은 사실인정이나 판단과정에 소론의 심리미진, 채증법칙위반이나 법리오해의 위법이 있다고는 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "논지는 결국 사실심의 전권사항인 원심의 채증을 비난함에 지나지 아니하여 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 이회창(재판장) 배석 김상원 김주한",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "90누5023-1",
+   "set": "holdout",
+   "old_expect": "deemed",
+   "old_note": "원심은 소외인이 원고와 의사소통 없이 일방적으로 등기했다는 증거를 믿지 않고 원고 주장을 배척했다. 대법원은 일방적 등기라는 입증책임은 명의자에게 있다며 원심을 지지하고 원고 상고를 기각했다. trust_agreement=true는 합의 부재가 입증되지 않았다는 의미.",
+   "court_conclusion": "deemed",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 위와 같은 사실인정이나 판단과정에 소론의 심리미진, 채증법칙위반이나 법리오해의 위법이 있다고는 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.lawAs = none"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "이 사건 부동산에 대한 소유권이전등기",
+     "prop": "w.asset = .land ∨ w.asset = .building",
+     "note": "판결문은 '부동산'이라고만 해 토지인지 건물인지 가르지 않았다."
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "소외인으로부터 원고에로의 이 사건 부동산에 대한 소유권이전등기",
+     "prop": "w.record = .landRegistry"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "일방적으로 이루어진 것이라는 증거들을 믿지 아니하고 달리 이를 입증할 증거없다 하여 원고의 주장을 배척하였는 바",
+     "prop": "w.consent = none",
+     "note": "일방적 등기라는 주장을 증거 부족으로 배척했을 뿐 합의가 있었다고 인정한 것도 아니다(World.consent의 none 설명과 같다)."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "unilateral",
+    "unilateral_burden"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문은 일방적 등기라는 원고 주장의 배척만 다루었다. 실질소유자가 명의자와 다르다고 법원이 판단한 구절이 없고(s8 앞부분은 일반 법리이고 소외인이 실질소유자라는 것은 주장 소개 안에만 있다), 소유권이전등기를 한 날이나 적용 법률의 공포번호 표기도 없다. 그래서 NameLent w의 ownerDiffers와 버전 요건(Has w 3474), 1997년 전 부동산이라는 Target w를 끌어낼 수 없어 Deemed w가 증명되지 않는다. 법원이 실제로 판단한 '일방적 등기가 아니다(증명되지 않았다)'는 허용 목표에 없다.",
+   "partial": {
+    "goal": "Recorded w ∧ ¬ Unilateral w",
+    "proof": "refine ⟨?_, ?_⟩\n· simp [Recorded, hf.f4]\n· simp [Unilateral, hf.f5]"
+   },
+   "model": "asset := .land\nrecord := .landRegistry",
+   "note": "옛 값(deemed)과 결론은 같다(원고 상고 기각, 과세 유지). 약한 목표 Recorded w만으로 '증명됨'으로 두지 않았다. 이 판결의 판단은 등기 여부가 아니라 일방적 등기 주장의 증명책임과 배척이기 때문이다. 부분 증명으로 Recorded w ∧ ¬ Unilateral w를 두었다.",
+   "same_case_doctrine": [
+    "unilateral_burden"
+   ]
+  }
+ ]
+}

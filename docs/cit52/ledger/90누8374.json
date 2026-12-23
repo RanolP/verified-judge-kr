@@ -1,0 +1,204 @@
+{
+ "case": "90누8374",
+ "area": "cit52",
+ "module": "C90Nu8374",
+ "source": "세무/대법원/대법원_1991-05-28_90누8374.md",
+ "source_sha256": "9f0706a41178cafe398783852fedf54d77e2559c28271974a5f40b69eef75a27",
+ "court": "대법원",
+ "date": "1991-05-28",
+ "title": "법인세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "법인세법 제20조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "법인세법시행령 제46조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 주식회사 삼보상호신용금고  소송대리인 변호사 오장희",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 부산진세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 부산고등법원 1990.9.12. 선고 89구2431 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "제1점에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "원심판결 이유에 의하면, 원심은 그 증거에 의하여 원고가 원고의 전 대표이사인 소외",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "1에게 판시 퇴직금을 실제로 지급하지 아니한 사실을 확정하였는바, 기록에 비추어 원심의 사실인정은 정당하고 거기에 지적하는 바와 같은 채증법칙을 어긴 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "제2점에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "법인세법 제20조,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s13",
+   "text": "같은법시행령 제46조 제2항에 말하는 법인의 소득에 대한 조세의 부담을 부당히 감소시킨 것으로 인정되는 경우라 함은 당해 법인이 행한 거래형태가 객관적으로 보아 경제적 합리성을 무시하였다고 인정되는 경우를 뜻한다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": "할 것인데(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s15",
+   "text": "당원 1986.11.11. 선고 85누986 판결;",
+   "class": "doctrine"
+  },
+  {
+   "id": "s16",
+   "text": "1990.5.11. 선고 89누8095 판결 등 참조) 원심이 확정한 바와 같이",
+   "class": "doctrine"
+  },
+  {
+   "id": "s17",
+   "text": "원고의 전 대표이사이던 소외",
+   "class": "fact"
+  },
+  {
+   "id": "s18",
+   "text": "김응종 등이 원고의 차입금을 횡령한 대행금융사고가 발생하자 원고의 주주 및 전임이사인 소외",
+   "class": "fact"
+  },
+  {
+   "id": "s19",
+   "text": "유용주,",
+   "class": "fact"
+  },
+  {
+   "id": "s20",
+   "text": "김규태 등 4인이 판시 각 금액을 판시 기일까지 출연하여 그 돈으로 위 사고를 수습하기로 원고와 약정하였고",
+   "class": "fact"
+  },
+  {
+   "id": "s21",
+   "text": "위 유용주,",
+   "class": "fact"
+  },
+  {
+   "id": "s22",
+   "text": "김규태등은 충분한 자력이 있어 피해고객들에게 배상하여 줄 금액정도는 그 약정기일까지 쉽게 납입할 수 있었는데도 원고가 그 이행을 방치하면서 그 지체에 따른 배상금도 징수하지 아니하였다면 이는 법인의 소득에 대한 조세의 부담을 부당히 감소시킨 때에 해당한다",
+   "class": "judgment"
+  },
+  {
+   "id": "s23",
+   "text": "할 것이므로 같은 취지의 원심판결은 정당하고 거기에 지적하는 바와 같은 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s24",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s25",
+   "text": "대법관 윤관(재판장) 최재호 김용준",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "90누8374-1",
+   "set": "holdout",
+   "old_expect": "deny",
+   "old_note": "자력 있는 주주·전임이사의 출연약정 이행 방치, 지체배상금 미징수.",
+   "court_conclusion": "deny",
+   "conclusion": {
+    "src": "s22",
+    "quote": "이는 법인의 소득에 대한 조세의 부담을 부당히 감소시킨 때에 해당한다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "s22",
+     "quote": "원고가 그 이행을 방치하면서 그 지체에 따른 배상금도 징수하지 아니하였다면",
+     "prop": "w.form = .nonCollection"
+    },
+    {
+     "name": "f4",
+     "src": "s18",
+     "quote": "원고의 주주 및 전임이사인 소외",
+     "prop": "∃ h, Tie.shareholder h ∈ w.tiesFromTaxpayer"
+    },
+    {
+     "name": "f5",
+     "src": "s22",
+     "quote": "그 지체에 따른 배상금도 징수하지 아니하였다면",
+     "prop": "w.price = 0"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "rationality"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "출연을 약정한 주주들이 소액주주가 아니라는 것을 끌어낼 사실(지분율, 원고가 상장법인인지)이 없어 특수관계를 증명할 수 없다. 지체된 약정금에 적용할 시가 이자율(당좌대월이자율 등)과 그 채권을 원고가 계속 보유했다는 구절도 없어 유형(제9호, 회수 지연)도 끌어낼 수 없다. 경제적 합리성 결여는 법리 문장(s13)과 결론 문장에만 있고, 이 사건 거래에 대한 별도의 판단 구절이 없어 assessments에 넣지 않았다.",
+   "model": "form := .nonCollection\nprice := 0\ntiesFromTaxpayer := [.shareholder {}]",
+   "consistent_proof": "refine ⟨rfl, rfl, rfl, ⟨{}, ?_⟩, rfl⟩\nsimp [model, World.base]",
+   "same_case_doctrine": []
+  }
+ ]
+}

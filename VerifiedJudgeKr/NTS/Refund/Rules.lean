@@ -1,0 +1,606 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 국세기본법 제45조의2, 시행령 제25조의2: 경정 등의 청구 (명제 규칙)
+
+조문 원문은 싣지 않는다. 참조(경로·조문·sha256·시행일)는 `data/statutes/국세기본법/법률/제45조의2/index.tsv`,
+`data/statutes/국세기본법/시행령/제25조의2/index.tsv`와 `docs/nts45/rules.json`에 있다.
+버전 표는 `docs/nts45/versions.md`(부칙 적용례 포함)를 legalize-kr `kr/국세기본법/법률.md`·`시행령.md`와 대조해 썼다.
+
+이 파일은 세 가지를 구분한다.
+
+1. **원자 사실**(`World`의 값 필드): 누가 청구했는지, 신고·결정 여부, 날짜, 사유로 든 사건의 종류 등.
+2. **평가적 원시 술어**(`World`의 `Prop` 필드와 `docs/nts45/rules.json`의 `evaluative` 목록):
+   원자 사실로 풀지 못한 판단. 판례 파일에서는 `Assessments`(법원의 판단을 전제로 받음)에만 쓸 수 있다.
+3. **법령 규칙**(이 파일의 `def`): 조문을 옮긴 명제. 판례 법리에서 온 부분은 `[법리]`로 표시하고
+   출처 판결을 `docs/nts45/rules.json`의 `doctrines`에 적는다.
+
+다루는 것은 경정청구의 **적법 요건**(청구권자, 청구 대상, 청구기간, 후발적 사유)이다.
+제1항 각 호의 "초과할 때", "미치지 못할 때"(세액의 당부)는 본안 문제라 여기에 없다.
+사람 검토 전이다.
+-/
+
+namespace VJK.NTS.Refund
+
+/-! ## 날짜 계산
+
+기간은 초일을 넣지 않고 세므로(국세기본법 제4조, 민법 제157조·제160조) "기한이 지난 후 n년 이내",
+"안 날부터 n개월 이내"의 말일은 같은 월·일의 n년·n개월 뒤다. 말일이 공휴일일 때의 연장(제5조)과
+해당 월에 그 날이 없을 때의 처리(민법 제160조 제3항)는 계산하지 않는다(뒤의 경우 실제 말일보다 늦지 않은 날은
+모두 이 값보다 작으므로 대소 비교 결과는 같다). -/
+
+/-- `d`의 `y`년 뒤 같은 월·일. -/
+def addYears (d : Date) (y : Nat) : Date := d + 10000 * y
+
+/-- `d`의 `m`개월 뒤 같은 일. -/
+def addMonths (d : Date) (m : Nat) : Date :=
+  let t := d / 100 % 100 - 1 + m
+  (d / 10000 + t / 12) * 10000 + (t % 12 + 1) * 100 + d % 100
+
+/-! ## 원자 사실의 어휘 -/
+
+/-- 경정청구를 한 사람(사실). -/
+inductive Claimant
+  /-- 그 국세의 납세의무자 본인(신고·결정·경정의 상대방). -/
+  | taxpayer
+  /-- 원천징수의무자. -/
+  | withholdingAgent
+  /-- 원천징수대상자(원천징수된 소득의 소득자). -/
+  | withholdee
+  /-- 납세의무자의 채권자(국세환급금채권의 전부채권자 등). -/
+  | creditor
+  /-- 그 밖의 사람. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 과세표준신고(사실). -/
+inductive Filing
+  /-- 과세표준신고서를 법정신고기한까지 제출했다. -/
+  | onTime
+  /-- 기한후과세표준신고서를 제출했다(제45조의3 제1항). -/
+  | late
+  /-- 신고하지 않았다. -/
+  | notFiled
+  deriving Repr, DecidableEq
+
+/-- 경정청구로 구하는 것(제1항 각 호가 가르는 대상, 사실). -/
+inductive Subject
+  /-- 과세표준 및 세액의 감액(제1항 제1호). -/
+  | tax
+  /-- 결손금액의 증액(제1항 제2호). -/
+  | loss
+  /-- 환급세액의 증액(제1항 제2호). -/
+  | refund
+  /-- 세액공제액의 증액(제1항 제2호, 법률 제20611호). -/
+  | credit
+  /-- 결손금 소급공제에 따른 직전 사업연도 법인세액의 환급(구 법인세법 제38조의2, 현행 제72조). -/
+  | lossCarryback
+  deriving Repr, DecidableEq
+
+/-- 판결 등의 종류(사실). -/
+inductive Ruling
+  /-- 소송에 대한 판결. -/
+  | judgment
+  /-- 판결과 같은 효력을 가지는 화해 그 밖의 행위(재판상 화해, 조정, 화해권고결정 등). -/
+  | settlement
+  /-- 사해행위취소 판결(채권자취소권 행사). -/
+  | fraudRevocation
+  /-- 국세기본법 제7장의 심사청구·심판청구, 감사원법의 심사청구에 대한 결정. -/
+  | reviewDecision
+  deriving Repr, DecidableEq
+
+/-- 청구인이 후발적 사유로 든 사건(사실: 무슨 일이 있었는가). 각 호에 해당하는지는 `Ground`가 정한다. -/
+inductive Event
+  /-- 판결 등이 확정되었다. -/
+  | ruling (k : Ruling)
+  /-- 소득 그 밖의 과세물건의 귀속을 제3자에게로 변경시키는 결정·경정이 있었다(제2항 제2호). -/
+  | attributionChange
+  /-- 조세조약에 따른 상호합의가 최초의 신고·결정·경정의 내용과 다르게 이루어졌다(제2항 제3호). -/
+  | mutualAgreement
+  /-- 다른 과세기간(같은 세목)의 과세표준·세액에 대한 결정·경정이 있었다(제2항 제4호). -/
+  | linkedPeriod
+  /-- 같은 과세기간의 다른 세목의 과세표준·세액에 대한 결정·경정이 있었다
+  (제2항 제4호 가운데 법률 제19189호로 더해진 부분). -/
+  | linkedLevy
+  /-- 관청의 허가 그 밖의 처분이 취소되었다(시행령 제25조의2 제1호). -/
+  | permitRevoked
+  /-- 계약이 해제권의 행사로 해제되었다(시행령 제25조의2 제2호 전단). -/
+  | rescissionByRight
+  /-- 계약이 성립 후 해제권 행사 아닌 방법(합의해제 등)으로 해제되거나 취소되었다(시행령 제25조의2 제2호 후단). -/
+  | rescissionLater
+  /-- 장부·증거서류의 압수 등으로 과세표준·세액을 계산할 수 없었다가 그 사유가 소멸했다(시행령 제25조의2 제3호). -/
+  | recordsRestored
+  /-- 뇌물·알선수재·배임수재로 얻은 금품에 대한 몰수·추징이 집행되었다. -/
+  | forfeiture
+  /-- 법인의 실질적 경영자와 공모해 횡령하고 사외유출로 소득처분된 돈을 피해법인에 지급했거나,
+  그 횡령금이 부패재산몰수법 제6조에 따라 몰수·추징되어 피해법인에 환부되었다. -/
+  | embezzlementRepaid
+  /-- 소득의 원인이 된 채권의 채무자가 도산(부도, 회생계획에 따른 면제, 파산 등)했다. -/
+  | debtorInsolvent
+  /-- 법령에 대한 해석이 최초의 신고·결정·경정 당시와 달라졌다(다른 사건의 판결, 판례 변경 등). -/
+  | interpretationChange
+  /-- 그 밖의 사건. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 세목 가운데 판례 법리가 따로 가르는 것(사실). -/
+inductive Levy
+  /-- 명의신탁재산의 증여의제에 따른 증여세(구 상속세 및 증여세법 제45조의2). -/
+  | nominalTrustGift
+  /-- 증여받은 재산을 상속재산으로 하여 수증자의 사망으로 개시된 상속의 상속세. -/
+  | inheritanceOfGift
+  /-- 법인세. -/
+  | corporate
+  /-- 그 밖의 세목. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
+판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
+structure World where
+  -- ── 청구인과 신고
+  -- 경정청구를 한 사람.
+  claimant : Claimant
+  -- 청구 대상 국세의 과세표준신고. 판결문에 기한 내 제출인지 적혀 있지 않으면 `none`.
+  filing : Option Filing
+  -- 청구 대상 국세의 과세표준 및 세액의 결정을 받았다(제2항의 "결정을 받은 자").
+  determined : Bool
+  -- 판결문이 "YYYY 사업연도", "YYYY년 귀속", "YYYY년 제n기"라고 적은 연도.
+  taxYear : Option Nat
+  -- 과세기간 종료일.
+  periodEnd : Option Date
+  -- 법정신고기한. 제4항(현행 제5항) 준용 청구에서는 연말정산세액·원천징수세액의 납부기한,
+  -- 제6항 준용 청구에서는 종합부동산세의 납부기한(조문이 그렇게 바꾸어 읽는다).
+  due : Option Date
+  -- 청구 대상이 소득처분(소득금액변동통지)에 따른 추가신고·자진납부분 또는 재연말정산분일 때
+  -- 그 추가신고·자진납부 기한 또는 원천징수세액 납부기한. 해당 없으면 `none`.
+  addlDue : Option Date
+  -- 경정청구로 구하는 것.
+  subject : Subject
+  -- 경정청구일.
+  claimDate : Option Date
+  -- 당초 신고 뒤 증액경정처분(과세표준·세액을 증가시키는 결정·경정)이 있었으면 그 처분일.
+  -- 판결문 전체에 그런 처분이 없으면 `none`.
+  increaseDate : Option Date
+  -- 청구 대상이 그 결정·경정으로 증가된 과세표준·세액 부분뿐이다(제1항 단서).
+  increasedOnly : Bool
+  -- ── 원천징수(제4항, 현행 제5항)
+  -- 연말정산 또는 원천징수하여 소득세·법인세를 납부했다.
+  whPaid : Bool
+  -- 지급명세서(지급조서)를 제출기한까지 제출했다.
+  payStatementOnTime : Bool
+  -- 청구인인 원천징수대상자가 비거주자 또는 외국법인이다.
+  whForeign : Bool
+  -- 원천징수대상 소득의 지급일.
+  whPayDate : Option Date
+  -- ── 종합부동산세(제6항)
+  -- 과세기준일이 속한 연도에 종합부동산세를 부과·고지받았다.
+  cptBilled : Bool
+  -- ── 후발적 사유(제2항)
+  -- 청구인이 후발적 사유로 든 사건.
+  event : Event
+  -- 그 사건이 발생한 날(판결 확정일, 해제일, 추징 집행일 등).
+  eventDate : Option Date
+  -- 청구인이 그 사건이 발생한 것을 안 날.
+  knownDate : Option Date
+  -- 세목.
+  levy : Levy
+  -- 최초의 신고·결정·경정이 계산 근거로 삼은 거래가액.
+  basisAmount : Option Int
+  -- 판결 등이 그 거래에 관하여 확정한 가액.
+  ruledAmount : Option Int
+  -- ── 평가적 원시 술어
+  -- [평가] 사유로 든 판결·처분·계약이 최초의 신고·결정·경정에서 과세표준 및 세액의 계산 근거가 된
+  -- 거래·행위 등에 관한(그 효력과 관계되는) 것이다(제2항 제1호 "그에 관한 소송", 시행령 제1호·제2호).
+  aboutBasis : Prop
+  -- [평가][법리] 판결 등이 그 거래·행위 등의 존부나 법률효과를 다른 내용의 것으로 확정했다
+  -- (제2항 제1호 "다른 것으로 확정", 2005두7006, 2009두22379).
+  fixedOtherwise : Prop
+  -- [평가] 계약의 해제·취소가 계약 성립 후 발생한 부득이한 사유에 따른 것이다(시행령 제2호 후단).
+  unavoidable : Prop
+  -- [평가][법리] 소득의 원인이 된 채권이 회수불능이 되어 장래 그 소득이 실현될 가능성이 전혀 없게 된 것이
+  -- 객관적으로 명백하다(2013두18810).
+  unrealizable : Prop
+  -- [평가] 시행령 제25조의2 제1호부터 제3호까지에 준하는(유사한) 사유다(시행령 제4호).
+  similar : Prop
+  -- [평가] 연동된 다른 세목·과세기간의 과세표준·세액이 세법에 따라 신고하여야 할 것을 초과한다(제2항 제4호).
+  linkedExcess : Prop
+  -- [미환원] 원천징수된 소득이 그때 적용되는 제4항(현행 제5항)이 열거한 소득이다.
+  -- 열거(소득세법 제73조 제1항, 제119조, 법인세법 제93조의 호)를 버전별로 확인하지 못해 판단 전제로 둔다.
+  whListed : Prop
+  -- [미환원] 청구가 그 증액 결정·경정 처분이 있음을 안 날(통지를 받았으면 받은 날)부터 90일
+  -- (법률 제8830호: 이의신청·심사청구·심판청구 기간, 제10405호: 90일, 제20611호: 3개월) 이내다.
+  -- `Date`가 `YYYYMMDD` 수라서 일수 계산을 옮기지 못해 판단 전제로 둔다.
+  inNoticePeriod : Prop
+  -- [평가] 원천징수의무자의 폐업 등 대통령령으로 정하는 사유가 발생하여 원천징수의무자가 경정을 청구하기
+  -- 어렵다고 인정된다(제4항·현행 제5항 후단 괄호 단서, 법률 제16841호).
+  whAgentUnable : Prop
+  -- [평가][법리] 해제로 실현되지 않은 소득을 해제일이 속하는 사업연도의 소득에서 차감하도록 한 규정이 있거나
+  -- 납세의무자가 그렇게 신고해 왔다는 등의 특별한 사정이 있다(2012두10611).
+  laterYearOffset : Prop
+
+/-! ## 청구권자와 청구 대상: 제1항·제2항 각 호 외의 부분, 제4항(현행 제5항), 제6항 -/
+
+/-- 제1항의 청구권자: 과세표준신고서를 법정신고기한까지 제출한 자.
+기한후과세표준신고서를 제출한 자는 법률 제16841호(2020. 1. 1. 시행)로 더해졌고, 부칙 제5조에 따라
+시행 전에 기한후신고를 했더라도 시행 이후 청구하면 적용한다.
+[법리] 청구권은 납세의무자만 행사할 수 있다(전부채권자는 행사할 수 없다, 2012두27183). -/
+def Filer1 (w : World) : Prop :=
+  w.claimant = .taxpayer ∧
+    (w.filing = some .onTime ∨
+      (w.filing = some .late ∧ ∃ c, w.claimDate = some c ∧ 20200101 ≤ c))
+
+/-- 제2항의 청구권자: 과세표준신고서를 법정신고기한까지 제출한 자 또는 과세표준 및 세액의 결정을 받은 자. -/
+def Filer2 (w : World) : Prop :=
+  w.claimant = .taxpayer ∧ (w.filing = some .onTime ∨ w.determined = true)
+
+/-- 제4항(현행 제5항) 후단 괄호의 제외: 원천징수대상자가 비거주자·외국법인이다(법률 제16841호).
+부칙 제19조: 시행(2020. 1. 1.) 전에 지급한 소득분은 종전 규정에 따른다. -/
+def WhForeignBar (w : World) : Prop :=
+  w.claimant = .withholdee ∧ w.whForeign = true ∧ ∃ p, w.whPayDate = some p ∧ 20200101 ≤ p
+
+/-- 제4항(법률 제7008호 신설, 현행 제5항)의 청구권자: 연말정산 또는 원천징수하여 세액을 납부하고
+지급명세서를 제출기한까지 제출한 원천징수의무자 또는 원천징수대상자.
+부칙(제7008호) 제4조: 시행일(2003. 12. 30.)이 속하는 과세연도분부터 적용한다.
+대상 소득의 범위(제8139호, 제9263호, 제16097호로 넓어짐)는 `whListed`로 받는다.
+후단 괄호: 비거주자·외국법인인 원천징수대상자는 빠진다(`WhForeignBar`). 다만 원천징수의무자의 폐업 등으로
+원천징수의무자가 청구하기 어렵다고 인정되면 그렇지 않다(`whAgentUnable`). -/
+def WhFiler (w : World) : Prop :=
+  (w.claimant = .withholdingAgent ∨ w.claimant = .withholdee) ∧
+    w.whPaid = true ∧ w.payStatementOnTime = true ∧ w.whListed ∧
+    (∃ y, w.taxYear = some y ∧ 2003 ≤ y) ∧
+    (¬ WhForeignBar w ∨ w.whAgentUnable)
+
+/-- 제6항(법률 제19189호 신설)의 청구권자: 종합부동산세를 부과·고지받은 자.
+부칙 제5조 제3항 제1호: 시행(2023. 1. 1.) 당시 납부기한이 지난 날부터 5년이 지나지 않은 경우. -/
+def CptFiler (w : World) : Prop :=
+  w.claimant = .taxpayer ∧ w.cptBilled = true ∧ ∃ d, w.due = some d ∧ 20230101 ≤ addYears d 5
+
+/-- 제1항에 따라 청구할 수 있는 사람이다. [법리] 명문 규정이 없으면 조리상의 경정청구권은 없다
+(2003두7651, 2004두7993, 2007두18284). 그래서 여기 적힌 경우가 전부다. -/
+def Standing1 (w : World) : Prop := Filer1 w ∨ WhFiler w ∨ CptFiler w
+
+/-- 제2항에 따라 청구할 수 있는 사람이다. 제6항이 제2항을 준용하는 경우는 부칙 제5조 제3항 제2호에 따라
+시행 이후 사유가 발생한 경우다. -/
+def Standing2 (w : World) : Prop :=
+  Filer2 w ∨ WhFiler w ∨ (CptFiler w ∧ ∃ e, w.eventDate = some e ∧ 20230101 ≤ e)
+
+/-- 제1항 각 호가 정한 청구 대상이다. 제1호: 과세표준 및 세액. 제2호: 결손금액·환급세액.
+세액공제액은 법률 제20611호 부칙 제6조 제2항에 따라 2025. 1. 1. 이후 청구분부터다.
+[법리] 결손금 소급공제에 따른 환급은 그 환급신청 절차에 따르는 것이고 제45조의2 경정청구의 대상이 아니다
+(2001두10721). -/
+def SubjectCovered (w : World) : Prop :=
+  match w.subject with
+  | .tax | .loss | .refund => True
+  | .credit => ∃ c, w.claimDate = some c ∧ 20250101 ≤ c
+  | .lossCarryback => False
+
+/-! ## 제1항 본문의 청구기간
+
+법정신고기한이 지난 후 1년(법률 제4810호) → 2년(제6303호) → 3년(제7582호) → 5년(제12848호). -/
+
+/-- 기간의 기산 기준일. 원칙은 법정신고기한이다.
+[법리] 소득처분에 따라 추가신고·자진납부한 경우 그 기한(구 소득세법 시행령 제134조 제1항)도 법정신고기한에
+포함되어 그 다음 날부터 기산한다(2009두20274). 소득금액변동통지를 받은 법인이 다시 연말정산해 납부하고
+지급조서를 낸 경우에는 그 납부기한 다음 날부터 기산한다(2009두23587). -/
+def BaseDue (w : World) (d : Date) : Prop :=
+  w.addlDue = some d ∨ (w.addlDue = none ∧ w.due = some d)
+
+/-- 2년 이상의 기간이 적용되는 과세기간이다. 법률 제6303호 부칙 제2항: 시행일(2000. 12. 29.)이 속하는
+과세기간분부터. 과세기간 종료일이 2000. 12. 29. 이후이거나, 판결문이 적은 연도가 2001 이상이다
+(연도만 2000이면 과세기간 종료일이 있어야 한다). -/
+def From2000 (w : World) : Prop :=
+  (∃ e, w.periodEnd = some e ∧ 20001229 ≤ e) ∨ (∃ y, w.taxYear = some y ∧ 2001 ≤ y)
+
+/-- 1년의 기간(법률 제4810호)이 적용되는 과세기간이다. 과세기간 종료일이 2000. 12. 29. 전이거나,
+판결문이 적은 연도가 1998 이하다. -/
+def Before2000 (w : World) : Prop :=
+  (∃ e, w.periodEnd = some e ∧ e < 20001229) ∨ (∃ y, w.taxYear = some y ∧ y ≤ 1998)
+
+/-- 2000. 12. 29.이 속하는 과세기간 이후분의 청구기간 말일.
+* 2년(제6303호).
+* 제7582호 부칙 제2항: 시행(2005. 7. 13.) 당시 종전 기간이 지나지 않았으면 3년.
+* 제12848호 부칙 제7조: 시행(2015. 1. 1.) 전에 종전 기간이 지난 분은 종전대로, 아니면 5년. -/
+def limit2000 (b : Date) : Date :=
+  if 20150101 ≤ addYears b 3 then addYears b 5
+  else if 20050713 ≤ addYears b 2 then addYears b 3
+  else addYears b 2
+
+/-- 기준일 `b`에서 센 제1항 본문의 기간 안에 날 `c`가 있다.
+1년 안이면 어느 버전에서나 기간 안이다(가장 짧은 기간이 1년이다). 그보다 뒤면 2년 이상 체계여야 한다. -/
+def Within (w : World) (b c : Date) : Prop :=
+  c ≤ addYears b 1 ∨ (From2000 w ∧ c ≤ limit2000 b)
+
+/-- 날 `c`가 제1항 본문의 기간이 지난 뒤다.
+2년 이상 체계의 말일(`limit2000`)보다 뒤면 어느 버전에서나 기간이 지났다. 그 전이면 1년 체계가 적용되고
+2년 이상 체계가 적용되지 않는 과세기간이어야 한다. -/
+def Past (w : World) (b c : Date) : Prop :=
+  limit2000 b < c ∨ (Before2000 w ∧ ¬ From2000 w ∧ addYears b 1 < c)
+
+/-- 기간을 따로 정한 청구다: 결정·경정으로 증가된 과세표준·세액 부분만 다투는 청구로서 청구일이
+2008. 1. 1. 이후다.
+* 법률 제8830호(2008. 1. 1. 시행, 적용례 없음: 청구일로 가른다) 본문 괄호: 결정 또는 경정이 있는 경우에는
+  3년 대신 이의신청·심사청구·심판청구 기간. [법리] 이 괄호가 가리키는 것은 결정·경정으로 증가된 과세표준·세액
+  부분뿐이고, 당초 신고한 부분은 그대로 3년이다(2012두12822).
+* 법률 제10405호(2011. 1. 1. 시행, 적용례 없음) 단서: 증가된 부분은 처분이 있음을 안 날부터 90일
+  (제20611호: 3개월) 이내, 그리고 법정신고기한이 지난 후 3년(제12848호: 5년) 이내. -/
+def ProvisoApplies (w : World) : Prop :=
+  (∃ i, w.increaseDate = some i) ∧ w.increasedOnly = true ∧ ∃ c, w.claimDate = some c ∧ 20080101 ≤ c
+
+/-- 제1항의 기간 안에 청구했다.
+* 본문: 기준일에서 센 기간 안(`Within`).
+* 증가된 부분만 다투는 2008. 1. 1. 이후 청구(`ProvisoApplies`): 안 날부터 90일(3개월) 안(`inNoticePeriod`)이고,
+  2011. 1. 1. 이후 청구면 본문의 기간 안이기도 해야 한다(단서의 "…이내로 한정한다"). -/
+def OrdinaryTimely (w : World) : Prop :=
+  ∃ b c, BaseDue w b ∧ w.claimDate = some c ∧
+    ((¬ ProvisoApplies w ∧ Within w b c) ∨
+     (ProvisoApplies w ∧ w.inNoticePeriod ∧ (c < 20110101 ∨ Within w b c)))
+
+/-- 제1항의 요건(청구권자, 청구 대상, 기간)을 갖춘 경정청구다. -/
+def OrdinaryOk (w : World) : Prop :=
+  Standing1 w ∧ SubjectCovered w ∧ OrdinaryTimely w
+
+/-- [법리] 증액경정처분이 있던 날에 당초 신고분의 경정청구기간(제1항 본문의 기간)이 아직 지나지 않았다.
+그러면 증액경정처분 취소소송에서 당초 신고한 세액도 다툴 수 있고, 기간이 지난 뒤였으면 증액된 세액의
+범위에서만 다툴 수 있다(국세기본법 제22조의2 제1항, 2011두4855, 2011두16971, 2012두12822). -/
+def OriginalOpen (w : World) : Prop :=
+  ∃ b i, BaseDue w b ∧ w.increaseDate = some i ∧ Within w b i
+
+/-! ## 제2항의 후발적 사유: 제2항 각 호, 시행령 제25조의2 -/
+
+/-- 제2항 제5호: 사유가 해당 국세의 법정신고기한이 지난 후에 발생했다. -/
+def AfterDue (w : World) : Prop :=
+  ∃ d e, w.due = some d ∧ w.eventDate = some e ∧ d < e
+
+/-- 제2항 제1호 "다른 것으로 확정": 판결 등이 확정한 거래가액이 최초의 신고·결정·경정이 계산 근거로 삼은
+거래가액과 다르거나, 법원이 그렇게 판단했다(`fixedOtherwise`). -/
+def FixedOtherwise (w : World) : Prop :=
+  w.fixedOtherwise ∨ ∃ a r, w.basisAmount = some a ∧ w.ruledAmount = some r ∧ a ≠ r
+
+/-- 제2항 제1호: 계산 근거가 된 거래·행위 등이 그에 관한 소송에 대한 판결(판결과 같은 효력을 가지는 화해
+그 밖의 행위 포함)에 의하여 다른 것으로 확정되었다.
+* 심사청구·심판청구·감사원 심사청구에 대한 결정은 법률 제19189호 부칙 제5조 제1항에 따라
+  2023. 1. 1. 이후 결정이 확정되는 경우부터다.
+* [법리] 사해행위취소 판결은 소급효가 없고 일탈재산이 채무자의 책임재산으로 소급해 회복되는 것도 아니어서,
+  명의신탁 증여의제 증여세(2012두8151)와 증여받은 재산을 상속재산으로 한 수증자 사망 상속의 상속세(2014두46485)에서는
+  후발적 사유가 되지 않는다. 다른 세목에 관해서는 이 영역 판결이 말한 바가 없어 일반 요건으로 본다. -/
+def Ground1 (w : World) (k : Ruling) : Prop :=
+  match k with
+  | .judgment | .settlement => w.aboutBasis ∧ FixedOtherwise w
+  | .reviewDecision =>
+    w.aboutBasis ∧ FixedOtherwise w ∧ ∃ e, w.eventDate = some e ∧ 20230101 ≤ e
+  | .fraudRevocation =>
+    match w.levy with
+    | .nominalTrustGift | .inheritanceOfGift => False
+    | .corporate | .other => w.aboutBasis ∧ FixedOtherwise w
+
+/-- 시행령 제25조의2 제4호(2017. 2. 7.~2019. 2. 11.에는 제5호): 앞의 각 호에 준하는(유사한) 사유.
+법 제2항 제5호에 따라 법정신고기한이 지난 후에 발생해야 한다. -/
+def Decree4 (w : World) : Prop := w.similar ∧ AfterDue w
+
+/-- [법리] 계약 해제가 후발적 사유가 되지 못하는 특별한 사정: 법인세에서, 해제로 실현되지 않은 소득을
+해제일이 속하는 사업연도의 소득에서 차감하도록 한 규정이 있거나 납세의무자가 그렇게 신고해 왔다는 등의
+사정이 있으면 그 해제는 당초 성립한 납세의무에 영향을 미칠 수 없어 후발적 사유가 될 수 없다
+(2012두10611, 2016두59188, 2016두60201, 2017두38119). 판결들이 법인세에 관하여 말한 법리라 법인세로 한정한다. -/
+def GroundBarred (w : World) : Prop :=
+  w.levy = .corporate ∧ w.laterYearOffset
+
+/-- 청구인이 든 사건이 제2항 각 호(시행령 제25조의2 포함)의 사유에 해당한다. -/
+def Ground (w : World) : Prop :=
+  match w.event with
+  /- 제1호. 제1호에 해당하지 않아도 시행령 제4호에 해당할 수 있다(2006두10023은 둘 다 살폈다). -/
+  | .ruling .fraudRevocation =>
+    match w.levy with
+    | .nominalTrustGift | .inheritanceOfGift => False
+    | .corporate | .other => Ground1 w .fraudRevocation ∨ Decree4 w
+  | .ruling k => Ground1 w k ∨ Decree4 w
+  /- 제2호 -/
+  | .attributionChange => True
+  /- 제3호 -/
+  | .mutualAgreement => True
+  /- 제4호 -/
+  | .linkedPeriod => w.linkedExcess
+  /- 제4호 가운데 "연동된 다른 세목". 법률 제19189호 부칙 제5조 제2항: 시행(2023. 1. 1.) 이후
+     과세표준 또는 세액이 결정 또는 경정되는 경우부터. -/
+  | .linkedLevy => w.linkedExcess ∧ ∃ e, w.eventDate = some e ∧ 20230101 ≤ e
+  /- 제5호, 시행령 제1호 -/
+  | .permitRevoked => w.aboutBasis ∧ AfterDue w
+  /- 제5호, 시행령 제2호 전단. [법리] 해제 여부가 판결로 확정될 필요는 없다(2016두59188). -/
+  | .rescissionByRight => w.aboutBasis ∧ AfterDue w ∧ ¬ GroundBarred w
+  /- 제5호, 시행령 제2호 후단 -/
+  | .rescissionLater => w.aboutBasis ∧ w.unavoidable ∧ AfterDue w ∧ ¬ GroundBarred w
+  /- 제5호, 시행령 제3호 -/
+  | .recordsRestored => AfterDue w
+  /- [법리] 뇌물 등 위법소득에 대한 몰수·추징은 소득이 실현되지 않는 것으로 확정되는 후발적 사유다
+     (2014두5514 전원합의체, 2017두38812). 판결이 호를 특정하지 않아 제5호의 시점 요건은 붙이지 않았다. -/
+  | .forfeiture => True
+  /- [법리] 실질적 경영자와 공모한 횡령금을 피해법인에 지급한 것(2021두35346), 부패재산몰수법에 따라
+     몰수·추징되어 피해법인에 환부된 것(2025두34152)은 후발적 사유가 아니다. -/
+  | .embezzlementRepaid => False
+  /- [법리] 채권이 채무자의 도산 등으로 회수불능이 되어 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로
+     명백하면 시행령 제2호에 준하는 사유로서 제4호에 해당한다(2013두18810). -/
+  | .debtorInsolvent => (w.unrealizable ∨ w.similar) ∧ AfterDue w
+  /- [법리] 법령 해석이 달라졌다는 사유는 후발적 사유가 아니다(2012두28254, 2017두38812). -/
+  | .interpretationChange => False
+  | .other => Decree4 w
+
+/-! ## 제2항의 청구기간
+
+사유가 발생한 날부터 2월(법률 제4810호) → 발생한 것을 안 날부터 2월(제6303호, 2000. 12. 29. 시행, 적용례 없음)
+→ 3개월(제13552호, 2016. 1. 1. 시행). -/
+
+/-- 기준일 `k`에서 센 제2항 기간의 말일. 제13552호 부칙 제2조: 시행 이후 청구분부터 3개월,
+다만 시행 전에 종전 기간(2개월)이 지난 분은 종전대로. -/
+def subsequentLimit (k : Date) : Date :=
+  if 20160101 ≤ addMonths k 2 then addMonths k 3 else addMonths k 2
+
+/-- 제2항의 기간 안에 청구했다.
+* 안 날이 있으면 안 날부터 센다(제6303호 이후. 적용례가 없어 청구일로 가른다).
+* 사유가 발생한 날부터 센 기간 안이면 어느 버전에서나 기간 안이다(제4810호는 발생일부터 세고,
+  그 뒤 버전에서 안 날은 발생한 날보다 앞설 수 없다).
+[법리] 안 날은 해당 사유가 발생했다는 사실을 안 날이고, 그 사유가 후발적 사유에 해당한다는 판례 변경을
+안 날이 아니다(2017두38812). -/
+def SubsequentTimely (w : World) : Prop :=
+  ∃ c, w.claimDate = some c ∧
+    ((∃ k, w.knownDate = some k ∧ 20001229 ≤ c ∧ c ≤ subsequentLimit k) ∨
+     (∃ e, w.eventDate = some e ∧ c ≤ subsequentLimit e))
+
+/-- 제2항의 요건(청구권자, 사유, 기간)을 갖춘 경정청구다. -/
+def SubsequentOk (w : World) : Prop :=
+  Standing2 w ∧ Ground w ∧ SubsequentTimely w
+
+/-- 제45조의2에 따른 적법한 경정청구다(제1항 또는 제2항). 제2항은 "제1항에서 규정하는 기간에도 불구하고"
+청구할 수 있다고 하므로 둘 중 하나면 된다. -/
+def Lawful (w : World) : Prop := OrdinaryOk w ∨ SubsequentOk w
+
+/-! ## 규칙에 관한 일반 정리 -/
+
+/-- 1년은 어느 버전의 기간보다 길지 않다. -/
+theorem oneYear_le_limit2000 (b : Date) : addYears b 1 ≤ limit2000 b := by
+  unfold limit2000 addYears
+  split
+  · exact Nat.add_le_add_left (by decide) b
+  · split <;> exact Nat.add_le_add_left (by decide) b
+
+/-- 기간이 지난 날은 기간 안의 날이 아니다. -/
+theorem not_within_of_past (w : World) (b c : Date) (h : Past w b c) : ¬ Within w b c := by
+  intro hw
+  have h1 := oneYear_le_limit2000 b
+  rcases h with hl | ⟨_, hnf, hl⟩ <;> rcases hw with hl' | ⟨hf', hl'⟩
+  · exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hl (Nat.le_trans hl' h1))
+  · exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hl hl')
+  · exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hl hl')
+  · exact hnf hf'
+
+/-- 기준일은 하나다. -/
+theorem baseDue_unique (w : World) (b b' : Date) (h : BaseDue w b) (h' : BaseDue w b') : b = b' := by
+  rcases h with h | ⟨hn, h⟩ <;> rcases h' with h' | ⟨hn', h'⟩
+  · rw [h] at h'; exact Option.some.inj h'
+  · rw [h] at hn'; cases hn'
+  · rw [h'] at hn; cases hn
+  · rw [h] at h'; exact Option.some.inj h'
+
+/-- 기준일과 청구일이 있고 청구일이 기간 뒤면 제1항의 기간을 지키지 못했다.
+다만 증가된 부분만 다투는 2008. 1. 1.~2010. 12. 31. 청구는 본문의 기간과 무관하므로 뺀다. -/
+theorem not_ordinaryTimely_of_past (w : World) (b c : Date) (hb : BaseDue w b)
+    (hc : w.claimDate = some c) (hp : Past w b c) (hn : 20110101 ≤ c ∨ ¬ ProvisoApplies w) :
+    ¬ OrdinaryTimely w := by
+  intro ⟨b', c', hb', hc', hw⟩
+  have e1 := baseDue_unique w b b' hb hb'
+  rw [hc] at hc'
+  have e2 := Option.some.inj hc'
+  subst e1; subst e2
+  have nw := not_within_of_past w b c hp
+  rcases hw with ⟨_, hw⟩ | ⟨hpr, _, hlt | hw⟩
+  · exact nw hw
+  · rcases hn with hn | hn
+    · exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt hn)
+    · exact hn hpr
+  · exact nw hw
+
+/-- 증액 결정·경정이 없으면 기간을 따로 정한 청구가 아니다. -/
+theorem not_proviso_of_no_increase (w : World) (h : w.increaseDate = none) : ¬ ProvisoApplies w := by
+  intro ⟨⟨i, hi⟩, _⟩
+  rw [h] at hi; cases hi
+
+/-- 법인세가 아니면 해제의 특별한 사정 법리는 적용되지 않는다. -/
+theorem not_barred_of_levy (w : World) (h : w.levy ≠ .corporate) : ¬ GroundBarred w :=
+  fun g => h g.1
+
+/-- 특별한 사정이 있는 법인세의 계약 해제는 후발적 사유가 아니다. -/
+theorem not_ground_of_barred (w : World)
+    (he : w.event = .rescissionByRight ∨ w.event = .rescissionLater) (hb : GroundBarred w) :
+    ¬ Ground w := by
+  intro hg
+  rcases he with he | he <;> simp only [Ground, he] at hg
+  · exact hg.2.2 hb
+  · exact hg.2.2.2 hb
+
+/-- 증액경정처분일이 기간 뒤면 당초 신고분은 더 다툴 수 없다. -/
+theorem not_originalOpen_of_past (w : World) (b i : Date) (hb : BaseDue w b)
+    (hi : w.increaseDate = some i) (hp : Past w b i) : ¬ OriginalOpen w := by
+  intro ⟨b', i', hb', hi', hw⟩
+  have e1 := baseDue_unique w b b' hb hb'
+  rw [hi] at hi'
+  have e2 := Option.some.inj hi'
+  subst e1; subst e2
+  exact not_within_of_past w b i hp hw
+
+/-- 청구권자가 아니면 제1항의 청구는 적법하지 않다. -/
+theorem not_ordinary_of_not_standing (w : World) (h : ¬ Standing1 w) : ¬ OrdinaryOk w :=
+  fun o => h o.1
+
+/-- 청구 대상이 아니면 제1항의 청구는 적법하지 않다. -/
+theorem not_ordinary_of_not_subject (w : World) (h : ¬ SubjectCovered w) : ¬ OrdinaryOk w :=
+  fun o => h o.2.1
+
+/-- 기간을 지키지 못했으면 제1항의 청구는 적법하지 않다. -/
+theorem not_ordinary_of_not_timely (w : World) (h : ¬ OrdinaryTimely w) : ¬ OrdinaryOk w :=
+  fun o => h o.2.2
+
+/-- 청구권자가 아니면 제2항의 청구는 적법하지 않다. -/
+theorem not_subsequent_of_not_standing (w : World) (h : ¬ Standing2 w) : ¬ SubsequentOk w :=
+  fun o => h o.1
+
+/-- 후발적 사유가 없으면 제2항의 청구는 적법하지 않다. -/
+theorem not_subsequent_of_not_ground (w : World) (h : ¬ Ground w) : ¬ SubsequentOk w :=
+  fun o => h o.2.1
+
+/-- 기간을 지키지 못했으면 제2항의 청구는 적법하지 않다. -/
+theorem not_subsequent_of_not_timely (w : World) (h : ¬ SubsequentTimely w) : ¬ SubsequentOk w :=
+  fun o => h o.2.2
+
+/-- 제1항으로도 제2항으로도 적법하지 않으면 적법한 경정청구가 아니다. -/
+theorem not_lawful (w : World) (h1 : ¬ OrdinaryOk w) (h2 : ¬ SubsequentOk w) : ¬ Lawful w :=
+  fun l => l.elim h1 h2
+
+/-- 납세의무자 본인도 원천징수의무자·원천징수대상자도 아닌 사람은 어느 항으로도 청구권자가 아니다. -/
+theorem no_standing_of_outsider (w : World)
+    (h : w.claimant = .creditor ∨ w.claimant = .other) : ¬ Standing1 w ∧ ¬ Standing2 w := by
+  refine ⟨?_, ?_⟩ <;> intro hs <;>
+    rcases h with h | h <;>
+    simp [Standing1, Standing2, Filer1, Filer2, WhFiler, CptFiler, h] at hs
+
+/-- 기간표 점검(법정신고기한별 제1항 본문 말일). -/
+example : limit2000 20030331 = 20050331 := by decide   -- 2005. 7. 13. 전에 2년이 지남
+example : limit2000 20050331 = 20080331 := by decide   -- 3년
+example : limit2000 20120331 = 20170331 := by decide   -- 2015. 1. 1. 당시 3년이 남아 5년
+example : subsequentLimit 20140826 = 20141026 := by decide
+example : subsequentLimit 20151201 = 20160301 := by decide
+
+/-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
+def World.base : World where
+  claimant := .taxpayer
+  filing := none
+  determined := false
+  taxYear := none
+  periodEnd := none
+  due := none
+  addlDue := none
+  subject := .tax
+  claimDate := none
+  increaseDate := none
+  increasedOnly := false
+  whPaid := false
+  payStatementOnTime := false
+  whForeign := false
+  whPayDate := none
+  cptBilled := false
+  event := .other
+  eventDate := none
+  knownDate := none
+  levy := .other
+  basisAmount := none
+  ruledAmount := none
+  aboutBasis := False
+  fixedOtherwise := False
+  unavoidable := False
+  unrealizable := False
+  similar := False
+  linkedExcess := False
+  whListed := False
+  inNoticePeriod := False
+  whAgentUnable := False
+  laterYearOffset := False
+
+end VJK.NTS.Refund

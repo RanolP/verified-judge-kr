@@ -1,0 +1,434 @@
+[
+ {
+  "id": "2001두10721-1",
+  "case": "2001두10721",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent (.other none) none, otherProcedure := true",
+  "old_note": "결손금 소급공제 환급은 별도 환급신청 절차에 따르고 제45조의2 경정청구 대상이 아님."
+ },
+ {
+  "id": "2002두9261-1",
+  "case": "2002두9261",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none",
+  "old_note": "신고납세자의 감액경정청구. 쟁점은 심판대상 범위, 청구 적격·기간 다툼 없음."
+ },
+ {
+  "id": "2004두7993-1",
+  "case": "2004두7993",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .ordinary none none, withholdingCovered := some false",
+  "old_note": "원천징수의무자(소득금액변동통지 후 자진납부)의 조리상 경정청구권 부정."
+ },
+ {
+  "id": "2006두10023-1",
+  "case": "2006두10023",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .judgmentNotOnTransaction none",
+  "old_note": "확정판결이 신고 당시 거래에 대한 분쟁 판결이 아님(제2항 제1호 아님)."
+ },
+ {
+  "id": "2007두1781-1",
+  "case": "2007두1781",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none",
+  "old_note": "결손금액 증액 경정청구 가능, 거부는 처분."
+ },
+ {
+  "id": "2007두1781-2",
+  "case": "2007두1781",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none",
+  "old_note": "자사주처분손실준비금 손금산입 경정청구. 기간 다툼 없음."
+ },
+ {
+  "id": "2007두10792-1",
+  "case": "2007두10792",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none",
+  "old_note": "증액경정처분 불복기간과 무관하게 법정신고기한 후 2년 내 감액경정청구 가능."
+ },
+ {
+  "id": "2008두10133-1",
+  "case": "2008두10133",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .transactionJudgment (some 20040913)",
+  "old_note": "승소확정판결로 연대보증채무가 종국적 부담 채무로 확정. 청구일 미기재, 기간 다툼 없음."
+ },
+ {
+  "id": "2009두20274-1",
+  "case": "2009두20274",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary (some 20020531) (some 20060831), claimDate := some 20070802",
+  "old_note": "2001년 귀속 종합소득 확정신고기한 2002.5.31.(소득세 다음 해 5.31.). 소득처분에 따른 추가신고·자진납부 2006.8.31. 기준 3년 내 청구."
+ },
+ {
+  "id": "2011두4855-1",
+  "case": "2011두4855",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .ordinary (some 20030331) none, claimDate := some 20061205",
+  "old_note": "2002 사업연도 법정신고기한 2003.3.31. 2년 경과 후 2006.12.5. 증액경정 → 당초 신고분 다툴 수 없음."
+ },
+ {
+  "id": "2011두4855-2",
+  "case": "2011두4855",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary (some 20050331) none, claimDate := some 20061205",
+  "old_note": "2004 사업연도, 부칙으로 3년 연장된 기간 안에 증액경정."
+ },
+ {
+  "id": "2012두8151-1",
+  "case": "2012두8151",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .relativeJudgment (some 20090529), claimDate := some 20090727",
+  "old_note": "사해행위취소 판결은 상대적 효력뿐이라 후발적 사유 아님. 판결 확정일을 안 날로 근사."
+ },
+ {
+  "id": "2011두16971-1",
+  "case": "2011두16971",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .ordinary (some 20010331) none, claimDate := some 20060310",
+  "old_note": "2000 사업연도 법정신고기한 2001.3.31. 2년 경과 후 2006.3.10. 증액경정."
+ },
+ {
+  "id": "2011두16971-2",
+  "case": "2011두16971",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .prospectiveOnly none",
+  "old_note": "분식결산 과다신고 후 다음 연도 가공비용 상쇄 시도: 과다신고 연도 산정기초의 후발적 변동 아님."
+ },
+ {
+  "id": "2013두18810-1",
+  "case": "2013두18810",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .incomeUnrealized none",
+  "old_note": "미수령 배당금이 회사 도산으로 회수불능 확정 → 소득 미실현 확정, 후발적 경정청구 가능."
+ },
+ {
+  "id": "2012두12822-1",
+  "case": "2012두12822",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none, claimDate := some 20090408",
+  "old_note": "법정신고기한부터 3년 전 증액경정 → 당초 처분 세액도 다툴 수 있음. 날짜 일부만 기재, 기간 내 다툼 없음."
+ },
+ {
+  "id": "2012두28254-1",
+  "case": "2012두28254",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .interpretationChange none",
+  "old_note": "다른 회사 판결에서 다른 판단: 법령 해석 변경에 불과."
+ },
+ {
+  "id": "2004두2332-1",
+  "case": "2004두2332",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .prospectiveOnly (some 20000430)",
+  "old_note": "합의는 장래효 새 약정, 거래시로 소급하지 않음."
+ },
+ {
+  "id": "2005두7006-1",
+  "case": "2005두7006",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .transactionJudgment none",
+  "old_note": "판결로 저작권 양도계약 무효 확정. 제척기간 경과 후에도 청구 가능. 2개월 준수 다툼 없음."
+ },
+ {
+  "id": "2003두7651-1",
+  "case": "2003두7651",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .ordinary none none, withholdingCovered := some false",
+  "old_note": "원천징수의무자 조리상 경정청구권 부정(파기자판 각하)."
+ },
+ {
+  "id": "2006두13855-1",
+  "case": "2006두13855",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .prospectiveOnly none",
+  "old_note": "정리계획인가 결정 지연으로 대손 확정이 늦어진 사정은 후발적 사유 아님(심리불속행 수준 수긍)."
+ },
+ {
+  "id": "2006두13497-1",
+  "case": "2006두13497",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none",
+  "old_note": "가산세 합산액이 신고 본세액을 넘는다는 사유만으로 거부 불가."
+ },
+ {
+  "id": "2007두21297-1",
+  "case": "2007두21297",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none",
+  "old_note": "결손금액 증액 경정청구, 거부는 처분."
+ },
+ {
+  "id": "2007두18284-1",
+  "case": "2007두18284",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .ordinary none none, withholdingCovered := some false",
+  "old_note": "원천징수의무자(직장공제회) 조리상 경정청구권 부정."
+ },
+ {
+  "id": "2009두22379-1",
+  "case": "2009두22379",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .judgmentNotOnTransaction (some 20061214), claimDate := some 20070205",
+  "old_note": "민사판결이 세금계산서상 용역 제공을 확정하지 않음."
+ },
+ {
+  "id": "2009두23587-1",
+  "case": "2009두23587",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary (some 20040210) (some 20060410), claimDate := some 20070420, withholdingCovered := some true",
+  "old_note": "원천징수의무자 재연말정산(근로소득, 제4항 준용). 당초 연말정산 납부기한 2004.2.10., 재연말정산 납부 2006.4.10. 기준 3년 내."
+ },
+ {
+  "id": "2010두13425-1",
+  "case": "2010두13425",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none",
+  "old_note": "청구 당시 주장하지 않은 사유도 소송에서 주장 가능."
+ },
+ {
+  "id": "2012두10611-1",
+  "case": "2012두10611",
+  "set": "calibration",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .rescission none, claimDate := some 20090508",
+  "old_note": "계약 해제 후 경정청구. 해제일 미기재, 기간 다툼 없음."
+ },
+ {
+  "id": "2012두27183-1",
+  "case": "2012두27183",
+  "set": "calibration",
+  "old_expect": "denied",
+  "old_facts": "claim := .ordinary none none, standing := false",
+  "old_note": "납세의무자의 채권자(환급금반환채권 전부채권자)는 경정청구권자 아님."
+ },
+ {
+  "id": "2014두44830-1",
+  "case": "2014두44830",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .ordinary none none, claimDate := some 20110311, timely := some false",
+  "old_note": "수입 주류 주세는 관세법상 2년 경정청구기간. 납세신고일 미기재, 법원이 기간 도과 판단."
+ },
+ {
+  "id": "2014두5514-1",
+  "case": "2014두5514",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .incomeUnrealized (some 20110216)",
+  "old_note": "뇌물 추징 확정·집행 → 소득 미실현 확정(전원합의체)."
+ },
+ {
+  "id": "2012두8885-1",
+  "case": "2012두8885",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .incomeUnrealized none",
+  "old_note": "몰수된 부분 소득 미실현 확정."
+ },
+ {
+  "id": "2013두12652-1",
+  "case": "2013두12652",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .prospectiveOnly none",
+  "old_note": "환매는 원상회복이 아니라 별개 매매."
+ },
+ {
+  "id": "2014두45246-1",
+  "case": "2014두45246",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none, claimDate := some 20121031",
+  "old_note": "원천납세의무자(추가신고 대상)의 통상 경정청구. 기간 다툼 없음."
+ },
+ {
+  "id": "2015두55134-1",
+  "case": "2015두55134",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none, claimDate := some 20120509, withholdingCovered := some true",
+  "old_note": "지급명세서상 소득자(도관회사)가 제4항 원천징수대상자로 청구."
+ },
+ {
+  "id": "2017두38812-1",
+  "case": "2017두38812",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .incomeUnrealized (some 20140826), claimDate := some 20150819",
+  "old_note": "추징금 납부는 후발적 사유이나 안 날부터 2개월 도과."
+ },
+ {
+  "id": "2017두38812-2",
+  "case": "2017두38812",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .interpretationChange (some 20150716), claimDate := some 20150819",
+  "old_note": "판례 변경(법령 해석 변경)은 후발적 사유 아님."
+ },
+ {
+  "id": "2017두41740-1",
+  "case": "2017두41740",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .transactionJudgment (some 20150516), claimDate := some 20150522",
+  "old_note": "양도가액 분쟁이 민사판결로 확정."
+ },
+ {
+  "id": "2017두38119-1",
+  "case": "2017두38119",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .rescission none, claimDate := some 20140203",
+  "old_note": "계약 해제. 해제일 사업연도 반영 조항은 2012년 이후 개시 사업연도에만 적용."
+ },
+ {
+  "id": "2016두60201-1",
+  "case": "2016두60201",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .rescission none, claimDate := some 20130329",
+  "old_note": "아파트 분양계약 해제."
+ },
+ {
+  "id": "2015두52296-1",
+  "case": "2015두52296",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .judgmentNotOnTransaction none",
+  "old_note": "화해권고결정이 상속 토지 소유권 법률효과를 달리 확정하지 않음."
+ },
+ {
+  "id": "2018두30471-1",
+  "case": "2018두30471",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .incomeUnrealized (some 20140318), claimDate := some 20140516, withholdingCovered := some true",
+  "old_note": "원천징수의무자. 급여채권이 회생계획 인가로 면제 → 소득 실현가능성 없음 확정(시행령 제25조의2 제4호)."
+ },
+ {
+  "id": "2015두36003-1",
+  "case": "2015두36003",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none, claimDate := some 20110923",
+  "old_note": "사후 매매대금 감액 → 통상 경정청구 가능."
+ },
+ {
+  "id": "2017두73068-1",
+  "case": "2017두73068",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary (some 20120930) none, claimDate := some 20151102",
+  "old_note": "종부세 합산배제신고서 제출자. 신고기한 2012.9.30., 5년 내 청구."
+ },
+ {
+  "id": "2016두59188-1",
+  "case": "2016두59188",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .subsequent .rescission none",
+  "old_note": "해제권 행사로 해제(판결 불요)."
+ },
+ {
+  "id": "2017두58991-2",
+  "case": "2017두58991",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "claim := .subsequent .rescission (some 20150521), claimDate := some 20150612",
+  "old_note": "대여계약 취소 후 이자 반환 여부 미심리로 파기환송. 모형에 '이익 보유' 요소 없음."
+ },
+ {
+  "id": "2014두46485-1",
+  "case": "2014두46485",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .relativeJudgment none",
+  "old_note": "사해행위취소·원상회복은 상대적 효력."
+ },
+ {
+  "id": "2020두53699-1",
+  "case": "2020두53699",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent (.other (some false)) (some 20200630)",
+  "old_note": "[법원판단입력] 채무자 파산으로 구상권 행사불능: 구상권은 경매 대가가 아니어서 양도소득 산정 근거 불변."
+ },
+ {
+  "id": "2019두50946-1",
+  "case": "2019두50946",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none, claimDate := some 20160629, withholdingCovered := some true",
+  "old_note": "소득의 실질귀속자가 제4항 제3호로 청구."
+ },
+ {
+  "id": "2017두31347-1",
+  "case": "2017두31347",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent (.other (some false)) (some 20130708), claimDate := some 20130910",
+  "old_note": "[법원판단입력] 부과처분이 현물출자의 사법상 효력에 영향 없음, 제2항 제2호 사유 없음."
+ },
+ {
+  "id": "2021두35346-1",
+  "case": "2021두35346",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .incomeUnrealized none",
+  "old_note": "횡령금을 형사재판 중 피해법인에 지급: 소득 상실로 주장. 대법원은 후발적 사유 아님(뇌물 몰수와 구별)."
+ },
+ {
+  "id": "2025두34152-1",
+  "case": "2025두34152",
+  "set": "validation",
+  "old_expect": "denied",
+  "old_facts": "claim := .subsequent .incomeUnrealized none",
+  "old_note": "횡령금이 부패재산몰수법으로 몰수·추징되어 피해법인에 환부. 2021두35346 법리 적용."
+ },
+ {
+  "id": "2021두39997-1",
+  "case": "2021두39997",
+  "set": "validation",
+  "old_expect": "allowed",
+  "old_facts": "claim := .ordinary none none, claimDate := some 20160720",
+  "old_note": "결정·경정에 불복하지 않았어도 5년 내 경정청구 가능. 기간 준수 판단."
+ },
+ {
+  "id": "2026두30077-1",
+  "case": "2026두30077",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "claim := .subsequent (.other none) (some 20130701)",
+  "old_note": "계약 해제의 적법 여부·연부이자 약정 실효 여부 미심리로 파기환송(일부)."
+ }
+]

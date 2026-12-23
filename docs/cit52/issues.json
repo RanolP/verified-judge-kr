@@ -1,0 +1,1129 @@
+[
+ {
+  "id": "97누13184-1",
+  "case": "97누13184",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "외국법인이 국내지점 영업을 자회사에 양도하며 오퍼수수료 채권 대가를 받지 않음. 불가피한 사정 없어 경제적 합리성 결여."
+ },
+ {
+  "id": "98두12055-1",
+  "case": "98두12055",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "분양 실패한 계열사 골프회원권 매입은 무수익자산 매입."
+ },
+ {
+  "id": "2000두5494-2",
+  "case": "2000두5494",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "공사미수금 추심 지연에 경제적 합리성 있음."
+ },
+ {
+  "id": "99두3423-1",
+  "case": "99두3423",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "국외 특수관계자에 정상사용료율을 넘는 영화 사용료 지급."
+ },
+ {
+  "id": "99두3423-2",
+  "case": "99두3423",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "정상가격 범위를 넘는 사용료. 시가 입증됨."
+ },
+ {
+  "id": "99두10131-2",
+  "case": "99두10131",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "합작투자회사에 영업권을 대가 없이 넘긴 것에 경제적 합리성 있음."
+ },
+ {
+  "id": "2001두6715-1",
+  "case": "2001두6715",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "특수관계자로부터 상장주식 고가매입."
+ },
+ {
+  "id": "2002두2581-1",
+  "case": "2002두2581",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "모회사가 자회사로부터 시세보다 높게 주식 매수. 구법 사건."
+ },
+ {
+  "id": "2001두7268-1",
+  "case": "2001두7268",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "시가 19억여 원 광업권을 540억 원에 매입."
+ },
+ {
+  "id": "2001두7268-2",
+  "case": "2001두7268",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "고율 차입하면서 특수관계자에 당좌대월이자율로 대여."
+ },
+ {
+  "id": "2001두9394-1",
+  "case": "2001두9394",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "경영권 프리미엄이 붙은 거래가격은 시가가 아님(저가양도 판단은 잘못)."
+ },
+ {
+  "id": "2001두9394-2",
+  "case": "2001두9394",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "매각 예정 구단 주식을 특수관계자에 액면가로 넘긴 일련의 행위는 이익분여."
+ },
+ {
+  "id": "2002두1922-1",
+  "case": "2002두1922",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "특수관계자에 급유용역 약 10% 할인. 경제적 합리성 있음."
+ },
+ {
+  "id": "2002두9995-1",
+  "case": "2002두9995",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "자회사 주식·사채를 1원에 양도. 보증채무 고려 시 합리적."
+ },
+ {
+  "id": "2002두11479-2",
+  "case": "2002두11479",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "특수관계법인에 저리 대여, 수출대금 무상 부담."
+ },
+ {
+  "id": "2002두7005-1",
+  "case": "2002두7005",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "구법: 신주 인수도 고가매입으로 부인 대상."
+ },
+ {
+  "id": "2002두7005-2",
+  "case": "2002두7005",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "자본잠식 특수관계법인 신주를 액면가로 인수. 경제적 합리성 결여."
+ },
+ {
+  "id": "2003두1059-2",
+  "case": "2003두1059",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "주주들로부터 골프장 토지 고가매입(감정가 기초 시가)."
+ },
+ {
+  "id": "2002두1588-1",
+  "case": "2002두1588",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "계열사·현지법인에 PX제품 저가 공급."
+ },
+ {
+  "id": "2002두1588-2",
+  "case": "2002두1588",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "1996. 5. 공급거래는 시가보다 현저히 낮다고 볼 수 없음."
+ },
+ {
+  "id": "2003두5235-1",
+  "case": "2003두5235",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "무상대여라는 증명책임은 과세관청에 있고 증명 부족."
+ },
+ {
+  "id": "2003두9893-1",
+  "case": "2003두9893",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "현지법인 감자액을 장기차입금으로 전환하고 이자 미수취."
+ },
+ {
+  "id": "2003두12493-1",
+  "case": "2003두12493",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "과세관청이 든 거래사례는 시가가 아님(시가 증명 실패)."
+ },
+ {
+  "id": "2003두15249-1",
+  "case": "2003두15249",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "합병하며 회수불능 채권을 장부가로 인수. 경제적 합리성 있음."
+ },
+ {
+  "id": "2003두13267-1",
+  "case": "2003두13267",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "목적사업과 무관해도 경제적 이익이 있으면 무수익자산 아님."
+ },
+ {
+  "id": "2003두13267-2-가",
+  "case": "2003두13267",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "매입가가 제3자 간 거래가격보다 낮음."
+ },
+ {
+  "id": "2003두13267-2-나",
+  "case": "2003두13267",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "주식 매입·담보제공이 이익분여 아님."
+ },
+ {
+  "id": "2004두5904-1",
+  "case": "2004두5904",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "파산이 예견된 특수관계 회사 어음에 배서."
+ },
+ {
+  "id": "2004두14397-1",
+  "case": "2004두14397",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "사용인 주택자금 저리 대출이 무주택 사용인 예외에 해당하지 않음."
+ },
+ {
+  "id": "2005두10163-1",
+  "case": "2005두10163",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "[검토 정정] 담보대출 원칙 때문에 주택을 먼저 취득한 뒤 대부받아 취득자금을 갚았으면 무주택 사용인 예외에 해당(원심 수긍)."
+ },
+ {
+  "id": "2005두10163-2",
+  "case": "2005두10163",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "[검토 정정] 주택 취득 후 대출신청한 사용인은 대출금이 취득자금 상환에 쓰였음을 법인이 증명해야 함. 증명 없이 예외를 인정한 원심 파기."
+ },
+ {
+  "id": "2004두7993-1",
+  "case": "2004두7993",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "무연고지 근무자 사택보조금 무상대여는 사택 제공 예외에 준함."
+ },
+ {
+  "id": "2004두6211-2",
+  "case": "2004두6211",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "곧 받을 손실보상금을 뺀 저가로 대주주에게 주식 양도."
+ },
+ {
+  "id": "2004두3724-2",
+  "case": "2004두3724",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "구입대행 용역 대가가 경제적 합리성 있음."
+ },
+ {
+  "id": "2004두8170-1",
+  "case": "2004두8170",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "주주들의 주금을 회사 차입금으로 대납."
+ },
+ {
+  "id": "2006두125-1",
+  "case": "2006두125",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "계열사 무상 채무보증과 대위변제 등 일련의 행위."
+ },
+ {
+  "id": "2005두4731-1",
+  "case": "2005두4731",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "분할 전 회사 보증채무 대위변제는 원고 자신의 책임 이행."
+ },
+ {
+  "id": "2005두4731-2",
+  "case": "2005두4731",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "구상권 불행사가 부당행위 아님."
+ },
+ {
+  "id": "2005두5611-1",
+  "case": "2005두5611",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "특수관계 소멸 시까지 미회수 대여금이라는 사정만으로 부당행위 아님."
+ },
+ {
+  "id": "2005두10545-1",
+  "case": "2005두10545",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "감정가의 약 95%로 부동산 매도."
+ },
+ {
+  "id": "2006두8648-2",
+  "case": "2006두8648",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "유상증자 발행가액은 시가가 아님(시가 증명 실패)."
+ },
+ {
+  "id": "2006두18522-1",
+  "case": "2006두18522",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "특수관계자 매체사용료 채권을 평균회수기간 넘게 미회수."
+ },
+ {
+  "id": "2005두9415-2",
+  "case": "2005두9415",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "당좌대월이자율 이상 수익률 약정은 시가 범위(구 시행령 제47조 제2항 단서)."
+ },
+ {
+  "id": "2006두1647-2",
+  "case": "2006두1647",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "약정 당시 당좌대월이자율 이상(13%)이면 시가 범위."
+ },
+ {
+  "id": "2005두10767-1",
+  "case": "2005두10767",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "임대차보증금을 주고도 통상 연수비용을 지급."
+ },
+ {
+  "id": "2005두9552-1",
+  "case": "2005두9552",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "계약 해제 후 위약금·사용이익을 공제하지 않고 대금 반환."
+ },
+ {
+  "id": "2005두9552-2",
+  "case": "2005두9552",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "계약 해제 자체는 부당행위 아님."
+ },
+ {
+  "id": "2005두14257-3",
+  "case": "2005두14257",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "권리회복을 위한 신주인수권 반환."
+ },
+ {
+  "id": "2006두13831-1",
+  "case": "2006두13831",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "공유 특허권 사용료를 대주주에게 과다 지급."
+ },
+ {
+  "id": "2006두15530-2",
+  "case": "2006두15530",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "당좌대월이자율보다 낮은 후순위사채 인수."
+ },
+ {
+  "id": "2006두19013-1",
+  "case": "2006두19013",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "특수관계 새마을금고 파견 임직원 인건비 부담."
+ },
+ {
+  "id": "2006두19013-2",
+  "case": "2006두19013",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "무연고지 직원 전세보증금 무이자 대여는 사택 예외."
+ },
+ {
+  "id": "2006두19013-3",
+  "case": "2006두19013",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "협찬금 2개월 어음 수령은 부당행위 아님."
+ },
+ {
+  "id": "2006두11620-1",
+  "case": "2006두11620",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "특수관계 임차인에 인테리어 시설 무상 양도."
+ },
+ {
+  "id": "2006두11620-2",
+  "case": "2006두11620",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "점포 저가 임대(감정가 기준 적정 임료)."
+ },
+ {
+  "id": "2006두19037-2",
+  "case": "2006두19037",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "고금리 차입하며 저리 예금을 특수관계법인 대출 담보로 제공."
+ },
+ {
+  "id": "2006두11224-1",
+  "case": "2006두11224",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "자본잠식 회사가 예금을 특수관계법인 대출 담보로 제공."
+ },
+ {
+  "id": "2007두4049-2",
+  "case": "2007두4049",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "리스료 총액 일시 지급 매수는 금전 무상대여."
+ },
+ {
+  "id": "2007두16561-1",
+  "case": "2007두16561",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "구상금채권을 포기했으면 보유를 전제로 한 인정이자 불가."
+ },
+ {
+  "id": "2007두5363-1",
+  "case": "2007두5363",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "구법: 실권주 액면가 고가인수."
+ },
+ {
+  "id": "2007두15872-1",
+  "case": "2007두15872",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "자회사 정리절차·파산으로 특수관계가 소멸하지 않음."
+ },
+ {
+  "id": "2007두15872-3",
+  "case": "2007두15872",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "정리절차·파산 후에도 무상대여금 인정이자 익금산입."
+ },
+ {
+  "id": "2007두5646-1",
+  "case": "2007두5646",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "미국 특수관계법인 물품대금을 정당한 사유 없이 4년간 미회수."
+ },
+ {
+  "id": "2009두12822-1",
+  "case": "2009두12822",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "대여금 출자전환 방식의 실권주 인수는 경제적 합리성 있음."
+ },
+ {
+  "id": "2007두17892-1",
+  "case": "2007두17892",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "순자산가액 과대평가로 과세관청 시가 증명 실패."
+ },
+ {
+  "id": "2007두18017-5-1",
+  "case": "2007두18017",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "임차가보다 훨씬 낮게 특수관계 회사에 전대."
+ },
+ {
+  "id": "2007두18017-5-2",
+  "case": "2007두18017",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "파견 직원 인건비 부담은 부당행위 아님."
+ },
+ {
+  "id": "2007두14978-1",
+  "case": "2007두14978",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "법인 비용으로 조성한 대표이사 토지를 조성 후 감정가로 매입."
+ },
+ {
+  "id": "2007두23309-1",
+  "case": "2007두23309",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "특수관계 시행사 공사대금 회수 지연."
+ },
+ {
+  "id": "2007두26711-2-①",
+  "case": "2007두26711",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "거래보증금 100억 원 지급은 부당행위 아님."
+ },
+ {
+  "id": "2007두26711-2-②",
+  "case": "2007두26711",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "특수관계 회사가 간접 혜택을 받은 것만으로 부당행위 아님."
+ },
+ {
+  "id": "2010두1484-2",
+  "case": "2010두1484",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "부여 당시 시가(6,238원)보다 높은 행사가격(6,300원)의 주식매수선택권은 저가양도 아님."
+ },
+ {
+  "id": "2008두15541-1",
+  "case": "2008두15541",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "완전자본잠식 자회사 회사채 취득은 업무무관 가지급금·저리 대여."
+ },
+ {
+  "id": "2008두15541-3",
+  "case": "2008두15541",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_note": "회수 지연의 정당한 사유·경제적 합리성 미심리로 파기환송."
+ },
+ {
+  "id": "2008두8994-1",
+  "case": "2008두8994",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "특수관계 법인 신주를 액면가로 고가인수, 실권주주에 이익분여."
+ },
+ {
+  "id": "2008두8994-2",
+  "case": "2008두8994",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "증자 전후 1주당 가액이 모두 음수라 분여이익 없음."
+ },
+ {
+  "id": "2008두9577-1-가",
+  "case": "2008두9577",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "비상장주식을 시가 45,100원보다 높은 56,300원에 매수."
+ },
+ {
+  "id": "2008두150-1",
+  "case": "2008두150",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "전원합의체: 특수관계는 납세의무자 기준. 상대방 기준 관계로는 부족."
+ },
+ {
+  "id": "2010두19294-1-(2)",
+  "case": "2010두19294",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "당좌대출이자율보다 낮은 8% 교환사채 인수가 부당행위 아님."
+ },
+ {
+  "id": "2012두27091-1",
+  "case": "2012두27091",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_note": "감자 목적 자기주식 매매일 여지. 거래 경위 미심리로 파기환송."
+ },
+ {
+  "id": "2013두10335-1",
+  "case": "2013두10335",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "사업 포괄양수는 전체 시가로 봐야 하고 그 증명 부족."
+ },
+ {
+  "id": "2010두4599-2-가",
+  "case": "2010두4599",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "소멸시효 완성 후에는 채권 보유 전제가 없어 인정이자 불가."
+ },
+ {
+  "id": "2010두4599-원고5",
+  "case": "2010두4599",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "[검토 추가] 특수관계 학교법인에 연구개발비 명목으로 준 1억 원은 기부금이 아니라 대여금이고 인정이자 익금산입 적법."
+ },
+ {
+  "id": "2013두12645-2",
+  "case": "2013두12645",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "비영리법인 고유목적사업 거래에는 부당행위계산 부인 불가."
+ },
+ {
+  "id": "2011두1832-1",
+  "case": "2011두1832",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "주주라는 사정만으로 자회사가 특수관계인 아님(납세의무자 기준)."
+ },
+ {
+  "id": "2013두20127-2",
+  "case": "2013두20127",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "특수관계 없는 시행사로부터 분양받음."
+ },
+ {
+  "id": "2012두23488-1",
+  "case": "2012두23488",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "신주 고가인수는 제1호·제9호가 아니라 제8호 나목으로만 부인."
+ },
+ {
+  "id": "2014두4719-2",
+  "case": "2014두4719",
+  "set": "calibration",
+  "old_expect": "deny",
+  "old_note": "특수관계자 공사미수금을 정당한 사유 없이 회수 지연."
+ },
+ {
+  "id": "2014두4719-3",
+  "case": "2014두4719",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "가중평균차입이자율로 이자율을 낮춘 것은 부당행위 아님."
+ },
+ {
+  "id": "2014두40517-1",
+  "case": "2014두40517",
+  "set": "calibration",
+  "old_expect": "noDeny",
+  "old_note": "과세관청 시가 산정 전제 증명 부족."
+ },
+ {
+  "id": "2013두6206-1",
+  "case": "2013두6206",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "신주 고가인수는 제1호·제9호로 부인할 수 없음(2012두23488 법리 반복)."
+ },
+ {
+  "id": "2013두6206-2",
+  "case": "2013두6206",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "신주 인수대금으로 채무를 갚게 해 보증인의 보증채무를 해소한 일련의 행위는 제9호 이익분여."
+ },
+ {
+  "id": "2014두335-2",
+  "case": "2014두335",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "콜옵션 포기(제7호의2). 모델에 파생상품 유형이 없어 제9호로 적음. 국제거래여도 부인 대상."
+ },
+ {
+  "id": "2014두14228-1",
+  "case": "2014두14228",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "분여이익 산정 시가(순손익가치 평가) 증명 실패."
+ },
+ {
+  "id": "2014두43301-1",
+  "case": "2014두43301",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "사택 무상 제공을 금전 대여(인정이자)로 볼 수 없음. 금전 무상대여 사실 증명 없음으로 적음."
+ },
+ {
+  "id": "2017두56827-1",
+  "case": "2017두56827",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "2014두43301과 같은 원고·같은 쟁점(사업연도만 다름)."
+ },
+ {
+  "id": "2017두63887-1",
+  "case": "2017두63887",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "지자체 기부를 우회 자금지원으로 묶어 볼 수 없음."
+ },
+ {
+  "id": "2015두39842-1",
+  "case": "2015두39842",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "연 16% 약정이 비정상이라 보기 어렵고 13.41% 시가 증명 부족."
+ },
+ {
+  "id": "2015두45298-1",
+  "case": "2015두45298",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "연 13.9%가 비정상 아님, 11.27% 시가 전제 위법."
+ },
+ {
+  "id": "2016두32848-1",
+  "case": "2016두32848",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "연 20%가 비정상 아님, 13.15% 시가 전제 위법."
+ },
+ {
+  "id": "2016두40375-1",
+  "case": "2016두40375",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "연 20%가 비정상 아님, 13.21% 시가 증명 부족."
+ },
+ {
+  "id": "2015두56458-1",
+  "case": "2015두56458",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "연 20%가 비정상 아님, 11.35% 시가 전제 위법."
+ },
+ {
+  "id": "2016두39573-1",
+  "case": "2016두39573",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "장기 차입은 이자 지급 당시 기준. 2009~2012년 13.06%가 시가 당좌대출이자율 8.5%보다 높음(금액은 bp)."
+ },
+ {
+  "id": "2017두47519-1",
+  "case": "2017두47519",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "주식양수도가 경제적 합리성 없는 비정상 거래라 보기 어려움."
+ },
+ {
+  "id": "2016두54213-1",
+  "case": "2016두54213",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "주식·경영권 일괄 매도 대금을 주식 수로 나눠 경영권 프리미엄을 특수관계 이사들에게 분여."
+ },
+ {
+  "id": "2017두44084-1",
+  "case": "2017두44084",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "경제적 합리성 없는 수익 없는 자산 매입(부인 금액 산정 방식은 별도 쟁점)."
+ },
+ {
+  "id": "2017두35165-1",
+  "case": "2017두35165",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "대표이사 대신 주식 매수가 비정상 거래라 보기 어려움."
+ },
+ {
+  "id": "2017두66244-2",
+  "case": "2017두66244",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "합병신주 과소배정 이익은 부인 대상(주주의 법인 자산 지분은 주주 소유 아님)."
+ },
+ {
+  "id": "2017두66244-3",
+  "case": "2017두66244",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "불공정 합병비율로 특수관계 주주에 이익 분여(제8호 가목)."
+ },
+ {
+  "id": "2017두36045-1",
+  "case": "2017두36045",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "원고가 건설비 채권을 보유하지 않아 인정이자 불가."
+ },
+ {
+  "id": "2018두59182-1",
+  "case": "2018두59182",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_note": "분여한 손실과 분여받은 이익을 통산해 실질 분여이익을 가린 뒤 한쪽만 적용해야 함. 심리미진 파기환송."
+ },
+ {
+  "id": "2018두33005-1",
+  "case": "2018두33005",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "상표권 사용료 미수취. 감정가 15억여 원을 시가로 봄."
+ },
+ {
+  "id": "2022두31570-4",
+  "case": "2022두31570",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "상표권 사용료 미수취. 72억여 원이 시가."
+ },
+ {
+  "id": "2019두38472-1",
+  "case": "2019두38472",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "장외거래라 상증법 평가액이 시가. 저가양도."
+ },
+ {
+  "id": "2019두38472-2",
+  "case": "2019두38472",
+  "set": "validation",
+  "old_expect": "deny",
+  "old_note": "특수관계자에 시가보다 낮게 양도한 것은 경제적 합리성 결여."
+ },
+ {
+  "id": "2021두30679-1",
+  "case": "2021두30679",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "제1상표 사용료 미수취는 비정상 거래 아님."
+ },
+ {
+  "id": "2021두30679-2",
+  "case": "2021두30679",
+  "set": "validation",
+  "old_expect": "noDeny",
+  "old_note": "경영관리수수료에 상표 사용료가 포함됨."
+ },
+ {
+  "id": "2002구합40514-1",
+  "case": "2002구합40514",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[서울행정법원] 계열사 후순위사채·기업어음 매입은 업무무관 가지급금, 인정이자 익금산입 적법. 금리 비교 없이 인정이자 처분을 유지해 괴리 인정으로 적음."
+ },
+ {
+  "id": "87누332-1",
+  "case": "87누332",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_note": "[파기환송] 모회사 출연금 상환은 부당행위 대상이 될 여지. 원심이 약정·보수수준을 전혀 심리하지 않음(심리미진)."
+ },
+ {
+  "id": "90누5504-1",
+  "case": "90누5504",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[파기환송] 국가 기탁 형식으로 98% 대주주에게 교부된 기부금은 부당행위로 보기 어렵지 않음. 원심 판단 누락."
+ },
+ {
+  "id": "90누8374-1",
+  "case": "90누8374",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "자력 있는 주주·전임이사의 출연약정 이행 방치, 지체배상금 미징수."
+ },
+ {
+  "id": "91누8555-1",
+  "case": "91누8555",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "특수관계 판매회사 상호가 들어간 광고비 전액 부담은 경제적 합리성 있음."
+ },
+ {
+  "id": "92누114-1",
+  "case": "92누114",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "차입금을 출자자 회사에 재대여하며 변제금을 원금에 우선 충당하기로 약정."
+ },
+ {
+  "id": "92누6211-1",
+  "case": "92누6211",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "대주주 처가 운영하는 대리점에서 제조사 직구입가보다 약 5% 높게 시멘트 매입(구 46②4)."
+ },
+ {
+  "id": "94누1913-1",
+  "case": "94누1913",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "대표이사 개인 차용으로 가장한 보증금 2억 5천만 원은 실질상 대표이사 무상대여."
+ },
+ {
+  "id": "96누9966-1",
+  "case": "96누9966",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "특수관계자 거래이나 신주인수권 포기에 경제적 합리성 있음."
+ },
+ {
+  "id": "95누5301-1",
+  "case": "95누5301",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "합병 시점 기준·형식상 사옥 포함 과세관청 평가 배척. 저가양도 아니면 양도 후 합병과 묶어 9호 이익분여로 볼 수 없음."
+ },
+ {
+  "id": "95누5301-2",
+  "case": "95누5301",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "1년 뒤 공모가는 양도 당시 시가 아님. 보충적 평가액을 넘는 가액으로 양도."
+ },
+ {
+  "id": "95누5301-3",
+  "case": "95누5301",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "순자산가액 평가에 상속세법 제9조 제4항 적용한 과세관청 평가 배척."
+ },
+ {
+  "id": "95누15476-3",
+  "case": "95누15476",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "외국은행 지점이 본점·런던지점과 커버거래로 스왑 이익률이 독립기업 평균(0.11%)보다 현저히 낮음."
+ },
+ {
+  "id": "97누15821-1",
+  "case": "97누15821",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "특별부가세 부당행위(구 시행령 124조의2 ⑦). 거래 당시 배율방법 평가액보다 현저한 저가로 토지 양도."
+ },
+ {
+  "id": "2024두34641-3",
+  "case": "2024두34641",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "상호취득한 소외 회사 주식은 기업가치가 없다고 볼 수 없어 무수익 자산 아님."
+ },
+ {
+  "id": "2000구4667-1",
+  "case": "2000구4667",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[서울행정법원] 매각 예상 프로야구단 주식을 결손 계열사에 액면가로 양도. 경제적 합리성 결여."
+ },
+ {
+  "id": "2000구4667-2",
+  "case": "2000구4667",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[서울행정법원] 2~4개월 뒤 제3자 일괄매각가(주당 375,000원)를 시가로 인정."
+ },
+ {
+  "id": "2008구합41335-1",
+  "case": "2008구합41335",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[서울행정법원] 담보목적 감정가는 시가 아님. 개별공시지가 기준 시가보다 낮게 특수관계 회사에 토지 양도."
+ },
+ {
+  "id": "90누1014-2",
+  "case": "90누1014",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "[파기환송] 세무공무원 조사서 가격을 시가로 인정한 것은 위법. 시가 증명 부족 방향."
+ },
+ {
+  "id": "90누646-1-2",
+  "case": "90누646",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "차관 중개수수료를 원금 기준으로 신고한 것은 부당한 조세 감소 아님. 약정 수수료 증명책임은 과세관청."
+ },
+ {
+  "id": "91누87-1",
+  "case": "91누87",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "시세가 있는 전기공사업면허를 사업주가 같은 회사에 대가 없이 양도."
+ },
+ {
+  "id": "92누1971-1",
+  "case": "92누1971",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "비상장주식을 주주에게 주당 4,985원에 양도. 2주 뒤 제3자 거래가(약 15,000원)가 시가."
+ },
+ {
+  "id": "92누9012-1",
+  "case": "92누9012",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "차등배당으로 주식을 특수관계 개인주주에게 현저한 저가(주당 약 618원, 평가액 27,540원)로 넘김."
+ },
+ {
+  "id": "95누3589-1",
+  "case": "95누3589",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "이자 약정이 있으면 인정이자 불가. 약정이율이 현저히 낮다는 증명 없음."
+ },
+ {
+  "id": "95누7260-1",
+  "case": "95누7260",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "출자자에게 토지를 취득가액으로 양도. 개별공시지가가 시가. 조세회피 의도는 요건 아님."
+ },
+ {
+  "id": "95누18697-1",
+  "case": "95누18697",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "영업권 대가 없이 합작법인에 영업 이전, 주주들은 주식발행초과금 납입 면제."
+ },
+ {
+  "id": "2001구419-1",
+  "case": "2001구419",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[서울행정법원] 자본잠식(평가액 0원) 특수관계 계열사 신주를 액면가로 인수. 구법에서는 고가매입."
+ },
+ {
+  "id": "2010구합26056-1",
+  "case": "2010구합26056",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "[서울행정법원] 74% 자회사 흡수합병 시 채권 장부가 승계는 불량채권 양수·고가매입 아님. 분여이익 증명도 없음."
+ },
+ {
+  "id": "89누8095-1",
+  "case": "89누8095",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "특수관계 거래처 외상매출금 회수지연은 9호에 일응 해당하나 경제적 합리성 있음."
+ },
+ {
+  "id": "90누7432-1",
+  "case": "90누7432",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "출자회사에 필요 없는 선급금을 계속 제공. 금전 무상제공으로 인정이자."
+ },
+ {
+  "id": "91누13205-1",
+  "case": "91누13205",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "보충적 평가로 영업권 가액이 없어 공인회계사 평가액 기준 양도가액이 정당한 가액."
+ },
+ {
+  "id": "91누13205-2",
+  "case": "91누13205",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[파기환송] 과세관청의 고가매입 주장에 대한 판단 유탈. 특수관계 여부와 초과액 범위를 심리하라."
+ },
+ {
+  "id": "95누8751-1",
+  "case": "95누8751",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "감정가보다 낮은 현물출자이나 경제적 합리성 있음."
+ },
+ {
+  "id": "97누19229-1",
+  "case": "97누19229",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "외국계 자회사가 국외 출자자로부터 담배를 시가 초과 매입. 이익분할 방식 소득 산정 적법."
+ },
+ {
+  "id": "2022두42020-4",
+  "case": "2022두42020",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "특수관계 회사 설계용역비. 사외협력사 단가가 시가라는 증명 부족."
+ },
+ {
+  "id": "89누152-2-(3)",
+  "case": "89누152",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "특수관계자 채무 변제 방편으로 그 형제에 대한 채권 양도는 이익분여 아님."
+ },
+ {
+  "id": "89누4772-1",
+  "case": "89누4772",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "특수관계 회사 대여금을 우회·다단계 방식으로 회수된 것처럼 처리."
+ },
+ {
+  "id": "88누7248-1",
+  "case": "88누7248",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[파기환송] 납세의무자가 출자자로서 피출자법인과 거래해도 특수관계 성립. 조세부담 부당감소는 환송심 심리."
+ },
+ {
+  "id": "91누5440-1",
+  "case": "91누5440",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "공동연대보증인인 이사의 부담부분을 구상하지 않고 대손처리."
+ },
+ {
+  "id": "91누13571-3",
+  "case": "91누13571",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "무상감자·증자는 9호 요건(1~8호에 준하는 이익분여)을 갖춰야 하는데 과세관청 증명 부족."
+ },
+ {
+  "id": "94누8013-1",
+  "case": "94누8013",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "[파기환송] 분양계약서상 토지가액을 시가로 단정한 것은 위법. 시가 증명 부족 방향."
+ },
+ {
+  "id": "97누195-1",
+  "case": "97누195",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "보충적 평가액(주당 1,412원)보다 높은 주당 1,495원에 양도."
+ },
+ {
+  "id": "2002구합28095-1",
+  "case": "2002구합28095",
+  "set": "holdout",
+  "old_expect": "noDeny",
+  "old_note": "[서울행정법원] 실권주를 대표이사 아들이 인수했으나 신주인수권 포기에 경제적 합리성 있음."
+ },
+ {
+  "id": "2004누2804-1",
+  "case": "2004누2804",
+  "set": "holdout",
+  "old_expect": "deny",
+  "old_note": "[대전고법] 법인 비용으로 조성한 대표이사 토지를 조성 후 가격으로 매입. 지가상승분은 시가 초과."
+ }
+]

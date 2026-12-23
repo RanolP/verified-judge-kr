@@ -1,0 +1,37 @@
+{
+ "area": "nts45",
+ "pending_cases": [],
+ "sets": {
+  "calibration": {
+   "issues": 29,
+   "sentences_used": 77,
+   "lower_court_premises": 0,
+   "unproved": 16,
+   "unproved:rule_gap": 8,
+   "partial": 4,
+   "unproved:no_facts": 8,
+   "proved": 13,
+   "assessments": 9,
+   "with_assess": 6,
+   "proved_weak": 4,
+   "proved_pure": 7,
+   "same_case": 8
+  },
+  "validation": {
+   "issues": 25,
+   "sentences_used": 83,
+   "lower_court_premises": 0,
+   "proved": 9,
+   "assessments": 3,
+   "proved_pure": 6,
+   "proved_weak": 4,
+   "unproved": 16,
+   "unproved:rule_gap": 7,
+   "same_case": 6,
+   "partial": 9,
+   "unproved:no_facts": 6,
+   "with_assess": 3,
+   "unproved:court_undetermined": 3
+  }
+ }
+}

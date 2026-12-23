@@ -1,7 +1,0 @@
-# 1세대1주택 검증용 판례(2015년 이후 선고 대법원). 규칙(8844c55)을 고정한 뒤 열었다. 열: id, date, facts, expect, note
-# 원자료: docs/pit_onehouse/validation_extract.json. 비과세 요건이 아닌 쟁점은 뺐다:
-#   2015두37235(고가 겸용주택 양도차익 계산), 2017두52504(조합원입주권 장기보유특별공제 범위).
-# 2023두53799(공동상속주택 특례)는 모형에 상속 특례가 없고 판결문에 양도일·주택 수가 없어 입력할 수 없으므로 뺐다.
-2016두35083-1	20170907	transfer := some 20080908, subjectAcquired := some 20030521, holdingMonths := some 63	exempt	협의이혼한 종전 배우자는 법률상 배우자가 아니므로 별도 세대. 종전 배우자 주택은 세대의 다른 주택이 아님.
-2024두55426-1	20250213	transfer := some 20211126, subjectAcquired := some 20170420, others := [{ acquired := some 20190419 }], special := .temporaryTwo 20190419 20190419, holdingMonths := some 55	taxable	2주택→3주택→2주택 경로에는 일시적 2주택 특례 불적용. 모형은 '종전 1주택 세대' 전제를 검사하지 않는다.
-2026두30078-1	20260605	transfer := some 20201223, subjectAcquired := some 19991227, others := [{ acquired := some 20201102 }], special := .temporaryTwo 20201102 20201102, holdingMonths := some 251	taxable	조정대상지역 일시적 2주택 특례의 신규 주택 전입요건(기존 임대차 종료일) 미충족. 모형은 조정대상지역 기간·전입요건이 없다.

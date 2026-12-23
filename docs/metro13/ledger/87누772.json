@@ -1,0 +1,223 @@
+{
+ "case": "87누772",
+ "area": "metro13",
+ "module": "C87Nu772",
+ "source": "세무/대법원/대법원_1988-03-22_87누772.md",
+ "source_sha256": "7a02f51c7b94ca7f2f899c295645e1e63e6f28c880bcf83265e751aeb3a15724",
+ "court": "대법원",
+ "date": "1988-03-22",
+ "title": "등록세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "가.",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "지방세법 제138조 제1항 제3호,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "동법시행령(1985.8.26.대통령령 제11751호) 제102조 제2항 / 나.",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "지방세법 제138조 제3항,",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "동법시행령 (1985.8.26.대통령령 제11751호)제102조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 경일투자금융주식회사  소송대리인 변호사 서윤홍",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 대구직할시 남구청장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "대구고등법원 1987.7.1 선고, 87구72 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  원고 소송대리인의 상고이유에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "원심이 확정한 바에 의하면, 원고는 1983.5.2 설립되어 대구 중구 덕산동 126에 본점을 설치한 후 1985.11.7 이 사건 부동산에 대하여 경락을 원인으로 소유권이전등기를 마쳤다는 것인 바,",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "지방세법 제138조 제1항 제3호의 규정에 의하면 대도시내에서의 법인의 설립이후의 부동산등기를 하는 때에는 그 세율을",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "동법 제131조에 규정한 당해 세율의 5배로 한다고 하고",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "동법시행령(1985.8.26 대통령령 제11751호로 개정된 이후의 것) 제102조 제2항은 그 전문 후단에서",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "위 법 제3호에서 말하는 법인의 설립이후의 부동산등기라 함은 법인의 설립이후 5년이내에 취득하는 업무용, 비업무용, 또는 사업용, 비사업용을 불문한 일체의 부동산등기를 말한다고 규정하고 있으므로",
+   "class": "law"
+  },
+  {
+   "id": "s14",
+   "text": "원고법인이 설립된 후 5년 이내에 그 앞으로 위 부동산에 관한 소유권이전등기를 마친 이상 비록 그 등기가 원고의 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 행하여진 것이었다 하여 등록세의 중과세대상에서 제외될 수 없는 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "또한",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "지방세법시행령 제102조 제2항의 위와 같은 규정은",
+   "class": "law"
+  },
+  {
+   "id": "s17",
+   "text": "지방세법 제138조 제3항의 위임규정에 의하여 마련된 것으로써 모법에 배치되거나 그 위임범위를 벗어난 무효의 규정이라고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "같은 취지에서 원고의 주장을 배척한 원심판결은 정당하고 소론과 같은 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s19",
+   "text": "논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "이에 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s21",
+   "text": "대법관 윤관(재판장) 김형기 박우동",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "87누772-1",
+   "set": "holdout",
+   "old_expect": "heavy",
+   "old_note": "원고는 1983.5.2 설립되어 대구에 본점을 두고 1985.11.7 경락을 원인으로 소유권이전등기를 마쳤다. 개정 시행령(1985.8.26) 아래에서는 설립 후 5년 내 용도 불문 일체의 부동산등기가 중과대상이므로 일시적 채권회수 목적이어도 제외되지 않는다는 원심을 지지했다. 대구가 대도시라는 명시적 판시는 없어 in_metro null.",
+   "court_conclusion": "heavy",
+   "conclusion": {
+    "src": "s14",
+    "quote": "원고법인이 설립된 후 5년 이내에 그 앞으로 위 부동산에 관한 소유권이전등기를 마친 이상"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "원고법인이 설립된 후 5년 이내에 그 앞으로 위 부동산에 관한 소유권이전등기를 마친 이상",
+     "prop": "w.basis = .metroCorp",
+     "note": "검토에서 고침: 처분의 근거를 참조조문(m2, 편집자가 붙인 것)이 아니라 법원의 판단 문장에서 집었다. 법인 설립 이후의 부동산등기라는 사유로 중과를 인정한 구절이다."
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "등록세의 중과세대상에서 제외될 수 없는 것이다",
+     "prop": "w.tax = .registration"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고는 1983.5.2 설립되어 대구 중구 덕산동 126에 본점을 설치한 후",
+     "prop": "w.eventKind = .establishment"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원고는 1983.5.2 설립되어 대구 중구 덕산동 126에 본점을 설치한 후",
+     "prop": "w.eventDate = some 19830502"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "원고는 1983.5.2 설립되어 대구 중구 덕산동 126에 본점을 설치한 후",
+     "prop": "w.eventPlace = some .daegu"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "1985.11.7 이 사건 부동산에 대하여 경락을 원인으로 소유권이전등기를 마쳤다",
+     "prop": "w.regDate = some 19851107"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f8",
+     "src": "m3",
+     "quote": "동법시행령(1985.8.26.대통령령 제11751호) 제102조 제2항",
+     "prop": "w.decreeAsOf = some 11751"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법원이 판단한 것은 범위 요건(설립 후 5년 이내의 일체의 부동산등기)이다. 규칙의 Scope(대통령령 제11751호 이후분)는 (1) 설립 후 5년 이내의 취득(Within5y, 취득일 기준)과 (2) 당해 법인과 관계되어 취득했다는 판단(related, 2003두7620의 법리)을 요구하는데, 판결문에는 취득일이 없고 등기일(1985. 11. 7.)만 있으며 '5년 이내에 소유권이전등기를 마친'이라고만 했다. 관계 여부를 말하는 판단 구절도 없다(법원은 용도를 불문한다고 했고, 채권 회수 방편이라는 사정은 '비록 … 이었다 하여'라는 가정 속에 있다). 부동산 소재지 문장도 없다.",
+   "partial": {
+    "goal": "TriggerMet w ∧ On w 11751 19850826",
+    "proof": "have ht : taxDate w = some 19851107 := by simp [taxDate, hf.f2, hf.f6]\nrefine ⟨?_, by simp [decreeHas, hf.f7], Or.inl ⟨19851107, ht, by decide⟩⟩\nsimp only [TriggerMet, hf.f3]\nrefine ⟨.daegu, hf.f5, ?_⟩\nsimp only [InMetro]\nrefine ⟨fun hn => ?_, Or.inr ⟨19851107, ht, by decide⟩⟩\nhave h2 := hn.2\nsimp [hf.f2] at h2"
+   },
+   "note": "부분 증명: 대구에서의 설립은 등기일(1985. 11. 7.) 기준으로 대도시 안 설립이고(부산·대구는 1995. 8. 20.까지), 대통령령 제11751호가 적용된다.",
+   "model": "eventDate := some 19830502\neventPlace := some .daegu\nregDate := some 19851107\ndecreeAsOf := some 11751",
+   "same_case_doctrine": []
+  }
+ ]
+}

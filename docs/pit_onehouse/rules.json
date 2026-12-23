@@ -1,0 +1,252 @@
+{
+ "area": "pit_onehouse",
+ "title": "1세대1주택 양도소득세 비과세 (소득세법 제89조 제1항 제3호, 시행령 제154조·제155조·제156조, 구 시행령 제15조)",
+ "lean_ns": "VJK.PIT.OneHouse",
+ "lean_dir": "VerifiedJudgeKr/PIT/OneHouse",
+ "rules_module": "VerifiedJudgeKr.PIT.OneHouse.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "exempt": [
+   "OneHouse w",
+   "OneHouseExcused w",
+   "Single w",
+   "PeriodOk w",
+   "Single w ∧ PeriodOk w",
+   "WholeHouse w"
+  ],
+  "taxable": [
+   "¬ OneHouse w",
+   "¬ OneHouse w ∧ ¬ OneHouseExcused w",
+   "Luxury w",
+   "MixedExcluded w"
+  ],
+  "excessOnly": [
+   "ExcessOnly w",
+   "HighPrice w",
+   "WholeHouse w ∧ HighPrice w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Single w",
+  "PeriodOk w",
+  "Single w ∧ PeriodOk w",
+  "WholeHouse w",
+  "HighPrice w",
+  "WholeHouse w ∧ HighPrice w"
+ ],
+ "conclusion_ko": {
+  "exempt": "1세대1주택으로 비과세한다",
+  "taxable": "비과세하지 않는다(과세)",
+  "excessOnly": "1세대1주택이나 고가주택이어서 기준금액 초과분만 과세한다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore",
+  "decreeBefore",
+  "transfer"
+ ],
+ "evaluative": [
+  "unavoidable",
+  "ministryCase",
+  "transitional",
+  "recountMet",
+  "dwelling",
+  "coLiving",
+  "specialApplies",
+  "supportMerge",
+  "otherPurpose",
+  "appurtenant"
+ ],
+ "rule_predicates": [
+  "plusYears",
+  "plusMonths",
+  "heldAt",
+  "On",
+  "Off",
+  "LawOn",
+  "LawOff",
+  "InHousehold",
+  "IsHouse",
+  "Counts",
+  "Alone",
+  "OnlyOther",
+  "SoleAt",
+  "MovedBy",
+  "BeforeCut",
+  "AfterCut",
+  "Gap",
+  "TempWindow",
+  "TempOk",
+  "MarriageOk",
+  "MergeOk",
+  "SpecialOk",
+  "Single",
+  "HoldBy",
+  "HoldByMonths",
+  "Earlier",
+  "Res",
+  "Emigrated",
+  "Excused",
+  "ResArea",
+  "ResAdj",
+  "Recount",
+  "PeriodBy",
+  "RefDate",
+  "PeriodOk",
+  "RemnantOk",
+  "SubjectOk",
+  "OneHouse",
+  "WholeHouse",
+  "MixedExcluded",
+  "LuxPrice",
+  "Luxury",
+  "HighPrice",
+  "ExcessOnly",
+  "OneHouseExcused"
+ ],
+ "doctrines": {
+  "temp_move_in": {
+   "text": "구 시행규칙 제6조 제1항의 일시적 2주택은 그 기간 안에 실제로 다른 주택으로 주거를 이전해야 한다",
+   "sources": [
+    "91누9817",
+    "94누7911",
+    "95누10723",
+    "96누9935"
+   ]
+  },
+  "temp_apartment_one_year": {
+   "text": "다른 주택이 아파트여도 구 시행규칙 제6조 제1항의 기간은 1년이다",
+   "sources": [
+    "95누10723"
+   ]
+  },
+  "temp_one_house_text": {
+   "text": "일시적 2주택·혼인 합가 특례는 1주택 세대가 2주택이 된 경우에만 문언대로 적용한다",
+   "sources": [
+    "2007두26544",
+    "2024두55426"
+   ]
+  },
+  "rebuild_not_other": {
+   "text": "재건축조합에 제공한 기존 주택·대지로 받은 신축 주택, 기존 주택을 헐고 그 자리에 지은 주택은 다른 주택의 취득이 아니다",
+   "sources": [
+    "2007두8973",
+    "98두13508"
+   ]
+  },
+  "rebuild_aggregate": {
+   "text": "헐고 다시 지은 주택은 신·구주택의 거주기간을 통산한다(구 시행령 제15조 제11항 신설 전 양도분 포함). 종전 주택에서 거주요건을 채웠으면 신축 주택에서 채우지 못해도 된다",
+   "sources": [
+    "92누5713",
+    "92누8781",
+    "93누12718"
+   ]
+  },
+  "member_right_house": {
+   "text": "재개발·재건축 조합원이 받은 분양권·조합원 지위는 1세대1주택과 부수토지로 보고, 구 시행령 시기에는 양도 시까지의 기간으로 요건을 본다",
+   "sources": [
+    "90누10346",
+    "93누17324",
+    "98두3051"
+   ]
+  },
+  "member_right_temp": {
+   "text": "주택으로 보는 조합원 분양권의 양도에도 일시적 2주택 특례를 적용한다",
+   "sources": [
+    "2004두9456",
+    "2007두10501"
+   ]
+  },
+  "member_right_excuse": {
+   "text": "조합원 분양권은 인가일 현재 기간을 채우지 못해도 양도 당시 제154조 제1항 단서 사유가 있으면 비과세한다",
+   "sources": [
+    "2006두16397"
+   ]
+  },
+  "unavoidable_no_residence": {
+   "text": "구 시행령의 부득이한 사유가 있으면 그 주택에 거주한 사실이 있는지 묻지 않는다",
+   "sources": [
+    "92누16546",
+    "96누9935",
+    "96누12559"
+   ]
+  },
+  "hold5_only_house": {
+   "text": "구 시행령 제15조 제1항 제2호의 5년 보유는 양도 당시 세대의 유일한 주택이면 충분하다",
+   "sources": [
+    "93누3011"
+   ]
+  },
+  "residence_while_owned": {
+   "text": "구 시행령 제15조 제1항의 거주기간은 그 주택의 취득일 이후의 거주만 센다. 취득일부터 양도일까지가 그 기간에 못 미치면 거주 여부를 따질 것 없이 요건을 갖추지 못한다",
+   "sources": [
+    "95누10150"
+   ]
+  },
+  "legal_spouse": {
+   "text": "1세대를 구성하는 배우자는 법률상 배우자만을 말한다",
+   "sources": [
+    "2016두35083"
+   ]
+  },
+  "dwelling_structure": {
+   "text": "주택인지는 공부상 용도와 관계없이 실제 용도로 보되, 일시적으로 다른 용도로 쓰여도 구조·기능이 주거용에 적합하고 언제든지 주택으로 쓸 수 있으면 주택이다",
+   "sources": [
+    "2004두14960",
+    "2005두4304",
+    "2008두11310"
+   ]
+  },
+  "other_purpose_rent": {
+   "text": "겸용주택이 실질상 공동주택이면 타인에게 임대하는 독립 부분은 다른 목적의 건물이다",
+   "sources": [
+    "97누3712"
+   ]
+  },
+  "residence_at_transfer": {
+   "text": "거주요건은 도입 전에 취득한 주택에도 양도일 기준으로 적용한다",
+   "sources": [
+    "2008두2736"
+   ]
+  },
+  "luxury_at_transfer": {
+   "text": "고급주택인지는 양도 당시 법령을 기준으로 판단한다",
+   "sources": [
+    "2000두10465"
+   ]
+  },
+  "high_price_right": {
+   "text": "주택으로 보는 조합원 분양권도 실지거래가액이 기준을 넘으면 고가주택이다",
+   "sources": [
+    "2006두16854"
+   ]
+  },
+  "right_not_house": {
+   "text": "이주자택지 분양권 등 부동산을 취득할 수 있는 권리는 1세대1주택이 아니다",
+   "sources": [
+    "95누17007"
+   ]
+  },
+  "remnant_deadline": {
+   "text": "수용 뒤 남은 부수토지는 기한이 지나면 기한 안에 양도하지 못한 부득이한 사유(처분 제한)가 있어도 비과세 대상이 아니다",
+   "sources": [
+    "2013두12782"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/소득세법/법률/제89조/index.tsv",
+  "data/statutes/소득세법/법률/제5조/index.tsv",
+  "data/statutes/소득세법/법률/제88조/index.tsv",
+  "data/statutes/소득세법/법률/제94조/index.tsv",
+  "data/statutes/소득세법/법률/제95조/index.tsv",
+  "data/statutes/소득세법/시행령/제15조/index.tsv",
+  "data/statutes/소득세법/시행령/제154조/index.tsv",
+  "data/statutes/소득세법/시행령/제155조/index.tsv",
+  "data/statutes/소득세법/시행령/제156조/index.tsv",
+  "data/statutes/소득세법/시행규칙/제6조/index.tsv"
+ ],
+ "statute_notes": "조문 원문은 싣지 않는다. 각 index.tsv에 공포일·공포번호·시행일·sha256이 있고, 부칙 적용례 대조는 docs/pit_onehouse/versions.md에 있다. 시행령 제156조의2·제156조의3, 시행규칙 제71조·제72조는 data/statutes에 없다."
+}

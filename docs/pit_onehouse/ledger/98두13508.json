@@ -1,0 +1,142 @@
+{
+ "case": "98두13508",
+ "area": "pit_onehouse",
+ "module": "C98Du13508",
+ "source": "세무/대법원/대법원_1998-12-08_98두13508.md",
+ "source_sha256": "d8d25206702b4edbca1031a34492212e424ffdad8a2cf672e9b3cf4320524782",
+ "court": "대법원",
+ "date": "1998-12-08",
+ "title": "양도소득세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1] 소득세법 제89조 제3호, 소득세법시행령 제154조, 제155조 제1항 / [2] 소득세법 제89조 제3호, 제98조, 소득세법시행령 제154조, 제155조 제1항, 제162조 제1항 제4호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 원고 (소송대리인 변호사 김충원)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 삼성세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고법  1998. 7. 8. 선고 97구47486 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】소득세법시행령 제155조 제1항의 취지는 국내에 1주택을 소유한 1세대가 그 주택을 양도하기 전에 다른 주택을 취득함으로써 일시적으로 2주택이 된 경우, 다른 주택을 취득한 날로부터 1년 이내에 종전의 주택을 양도하면 1세대 1주택의 양도로 보아 양도소득세를 부과하지 않으려는 데 있다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "그런데 원심이 확정한 사실에 의하면, 원고는 1976. 8. 6. 서울 강남구 (주소 1 생략) 소재 단독주택을 취득하여 소유하다가 1995. 9. 27. 이를 헐고 그 곳에 다가구주택을 신축하여 1996. 2. 6. 사용검사를 마쳤고, 1989. 11. 1. 같은 구 (주소 2 생략) 소재 상아아파트 2동 902호를 취득하였다가 다가구주택에 대한 사용검사 후인 1996. 2. 28. 이를 양도하였다는 것인바, 사실관계가 이와 같다면 원고가 기존의 주택을 헐고 그 곳에 새 주택을 신축하였다 하더라도 기존의 주택과 별개의 주택을 취득한 것으로 볼 것은 아니므로(이 법원 1998. 6. 9. 선고 97누10918 판결 참조), 이를 두고 '국내에 1주택을 소유한 1세대가 그 주택을 양도하기 전에 다른 주택을 취득함으로써 일시적으로 2주택이 된 경우'에 해당한다고 볼 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "결국 이와 같은 취지에서 원고의 위 아파트 양도에 대하여 소득세법시행령 제155조 제1항이 정한 양도소득세 비과세의 요건에 해당하지 아니한다고 본 원심의 조치는 정당하고, 거기에 상고이유의 주장과 같은 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "따라서 상고이유는 받아들이지 아니한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 이돈희(재판장) 박준서 이임수 서성(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "98두13508-1",
+   "set": "post_holdout",
+   "old_expect": "taxable",
+   "old_note": "기존 주택을 헐고 신축한 것은 별개 주택의 취득이 아니므로 일시적 2주택에 해당하지 않음(상고기각). 구 법 표기 없음(현행 소득세법 89조 3호, 시행령 155조 1항 적용). others의 acquired는 법원이 본 취득시기인 단독주택 취득일 1976-08-06, special.new_acquired는 납세자가 신규 취득으로 주장한 다가구주택 사용검사일 1996-02-06(철거 1995-09-27). 판시사항이 '국내에 2주택을 소유하던 1세대'라고 하여 one_house_before=false. 보유기간은 1989-11-01~1996-02-28로 75개월 계산.",
+   "court_conclusion": "taxable",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원고의 위 아파트 양도에 대하여 소득세법시행령 제155조 제1항이 정한 양도소득세 비과세의 요건에 해당하지 아니한다고 본 원심의 조치는 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "다가구주택에 대한 사용검사 후인 1996. 2. 28. 이를 양도하였다는 것인바",
+     "prop": "w.transfer = some 19960228"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "1989. 11. 1. 같은 구 (주소 2 생략) 소재 상아아파트 2동 902호를 취득하였다가",
+     "prop": "w.acquired = some 19891101"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "1989. 11. 1. 같은 구 (주소 2 생략) 소재 상아아파트 2동 902호를 취득하였다가",
+     "prop": "w.subject = .house ∧ w.apartment = true"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "원고는 1976. 8. 6. 서울 강남구 (주소 1 생략) 소재 단독주택을 취득하여 소유하다가 1995. 9. 27. 이를 헐고 그 곳에 다가구주택을 신축하여 1996. 2. 6. 사용검사를 마쳤고",
+     "prop": "∃ a, a ≤ 19960206 ∧ w.others = [{ how := .rebuiltOwn, acquired := some a }]",
+     "note": "판결문이 인정한 다른 주택은 기존 단독주택을 헐고 그 자리에 지은 다가구주택 하나다(how := .rebuiltOwn은 그 경위 사실). 그 주택의 취득일을 기존 주택 취득일(1976. 8. 6.)로 볼지 사용검사일(1996. 2. 6.)로 볼지는 법원의 법적 평가에 달려 있어 날짜를 정하지 않고 '사용검사일 이전'으로만 열어 두었다. 어느 쪽이든 양도일(1996. 2. 28.) 현재 보유한다."
+    }
+   ],
+   "assessments": [],
+   "goal": "¬ OneHouse w",
+   "doctrines_used": [
+    "rebuild_not_other"
+   ],
+   "status": "proved",
+   "proof": "obtain ⟨a, hle, ho⟩ := hf.f6\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .rebuiltOwn, acquired := some a }\n· refine ⟨by simp [ho], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n    exact Nat.le_trans hle (by decide)\n  · intro o' ho' _\n    simpa [ho] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk]",
+   "model": "transfer := some 19960228\nacquired := some 19891101\napartment := true\nothers := [{ how := .rebuiltOwn, acquired := some 19760806 }]",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "note": "양도일 현재 세대의 다른 주택(다가구주택)이 있고, 그 주택은 기존 주택을 헐고 그 자리에 지은 것이어서 '다른 주택의 취득'이 아니므로 일시적 2주택 특례가 적용되지 않는다(이 판결의 법리). 판결문에 구 법령 표기는 없다(참조조문은 소득세법 제89조 제3호, 시행령 제155조 제1항). 증명은 조문 버전에 기대지 않는다.",
+   "same_case_doctrine": [
+    "rebuild_not_other"
+   ]
+  }
+ ]
+}

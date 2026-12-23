@@ -1,0 +1,177 @@
+{
+ "case": "89도2014",
+ "area": "dui44",
+ "module": "C89Do2014",
+ "source": "형사/대법원/대법원_1990-03-09_89도2014.md",
+ "source_sha256": "83579052c04278b6d5f7ffb9b61124dc657d6abdda319c125eb002faa30790c7",
+ "court": "대법원",
+ "date": "1990-03-09",
+ "title": "도로교통법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "도로교통법 제41조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제109조 제3호,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "도로교통법시행령 제31조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 강봉제",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "광주지방법원 1989.5.11. 선고 88노775 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "도로교통법 제109조 제3호에는 \"제41조 제1항에 해당하는 술에 취한 상태에 있는 자로서",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "동조 제2항의 규정에 의한 경찰공무원의 술취한 상태의 측정에 응하지 아니한 사람\"을 처벌하도록 규정하고 있는데,",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "동법 제41조 제1항은 \"운전면허를 받은 사람이라고 할지라도 술에 취한 상태에서는 자동차 등을 운전하여서는 아니된다\"고 규정하고,",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "동법 제41조 제3항은 \"제1항의 규정에 의하여 운전이 금지되는 술에 취한 상태의 기준은 대통령령으로 정한다\"고 규정하고 있으며,",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "같은법시행령 제31조에는 \"법 제41조의 규정에 의한 술에 취한 상태의 기준은 혈액 1미리리터에 대하여 알콜이 0.5밀리그램 이상 또는 호흡 1리터에 대하여 알콜이 0.25밀리그램 이상으로 한다\"고 규정하고 있다.",
+   "class": "law"
+  },
+  {
+   "id": "s14",
+   "text": "그러므로",
+   "class": "other"
+  },
+  {
+   "id": "s15",
+   "text": "\"제41조 제1항에 해당하는 술에 취한 상태에 있는 자\"라 함은 대통령령에서 정하는 한계수치 이상의 알콜을 체내에 보유하고 있는 상태에 있는 자로 보아야 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s16",
+   "text": "위와 같은 취지에서 피고인이 대통령령에서 정한 한계수치를 초과한 알콜을 체내에 보유하고 있는 상태에 있음을 인정할 증거가 없다고 하여 피고인에게 무죄를 선고한 원심의 조치는 정당하고 소론과 같은 법리오해의 위법은 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s19",
+   "text": "대법관 박우동(재판장) 이재성 윤영철 김용준",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "89도2014-1",
+   "set": "holdout",
+   "old_expect": "unlawful",
+   "old_note": "당시 법문상 음주측정불응죄의 주체는 시행령 제31조의 한계수치(혈중알코올 0.05%) 이상의 알코올을 체내에 보유한 자이고, 피고인이 한계수치를 초과한 상태였다는 증거가 없다며 무죄를 선고한 원심을 지지했다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s16",
+    "quote": "피고인에게 무죄를 선고한 원심의 조치는 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.actDate = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "m2",
+     "quote": "제109조 제3호",
+     "prop": "w.penalty = some .art109"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "피고인이 대통령령에서 정한 한계수치를 초과한 알콜을 체내에 보유하고 있는 상태에 있음을 인정할 증거가 없다고 하여",
+     "prop": "¬ OverLimit w",
+     "note": "원심의 판단이고 대법원이 같은 문장에서 정당하다고 했다."
+    }
+   ],
+   "goal": "¬ Refusal w",
+   "doctrines_used": [
+    "art109_subject"
+   ],
+   "status": "proved",
+   "proof": "refine not_refusal_of_not_subject w ?_\nintro h\ncases h with\n| inl h => exact ha.a1 h.2\n| inr h => simp [SuspicionEra, byVersion, hf.f1, hf.f2, hf.f3] at h",
+   "model": "penalty := some .art109",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
+   "same_case_doctrine": [
+    "art109_subject"
+   ]
+  }
+ ]
+}

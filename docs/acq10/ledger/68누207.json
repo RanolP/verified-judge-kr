@@ -1,0 +1,114 @@
+{
+ "case": "68누207",
+ "area": "acq10",
+ "module": "C68Nu207",
+ "source": "세무/대법원/대법원_1969-12-09_68누207.md",
+ "source_sha256": "e570b8c5a20587393c5b0d27152bdeb6814afeb2d234698f1507e28e2577d1bd",
+ "court": "대법원",
+ "date": "1969-12-09",
+ "title": "소득세부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "지방세법 제111조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 효성물산주식회사",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 서울중구청장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 판 결】 서울고등법원 1968. 10. 29. 선고 68구197 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  피고 소송대리인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원판결이 적법하게 확정한바에 의하면, 원고는 1965.3에 이사건토지의 소유권을 취득하고, 같은 해 3.30에 위 토지 위의 이 사건 건물을 신축하여 그 소유권을 취득하였으나, 피고에게 위 건물과 토지의 취득신고를 하지 아니한 사실을 알 수 있는바, 이와 같이 건물이나 토지를 취득한 자의 취득신고가 없는 경우에 있어 취득세의 과세는, 지방세법 제111조의 해석상 등록세법에 규정된 등록세 과세표준액 산정의 예에 의한 산정액을 그 과세표준액으로 하여 이를 과하여야 하는 것이며, 사실상의 취득가격이 위의 과세표준액을 초과하는 것임이 당국에 의하여 조사, 확인되었다고 하더라도, 그 초과부분에 대하여는 과세할 수 없는 것이라 할 것인바(당원 1969.7.8. 선고 68누208 사건 판결 참조), 같은 견해를 전제로 한 원판결판단은 정당하고, 거기에는 논지가 공격하는 바와같은 지방세법의 해석을 그릇한 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "논지 이유없어 이 상고를 기각하기로 하고, 소송비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "대법원판사 민문기(재판장) 홍순엽 양회경 이영섭 주재황",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "68누207-1",
+   "set": "holdout",
+   "old_expect": "unlawful",
+   "old_note": "원고는 1965. 3.에 토지 소유권을 취득하고 1965. 3. 30. 그 위에 건물을 신축하여 취득하였으나 취득신고를 하지 않았다. 대법원은 신고가 없는 경우 등록세 과세표준액 산정의 예에 의한 산정액을 과세표준으로 하여야 하고, 사실상의 취득가격이 이를 초과함이 당국에 의하여 조사·확인되었더라도 초과 부분은 과세할 수 없다고 하여 같은 견해의 원심을 정",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s8",
+    "quote": "같은 견해를 전제로 한 원판결판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "원고는 1965.3에 이사건토지의 소유권을 취득하고, 같은 해 3.30에 위 토지 위의 이 사건 건물을 신축하여 그 소유권을 취득하였으나",
+     "prop": "19650301 ≤ w.acqDate ∧ w.acqDate ≤ 19650331",
+     "note": "토지는 1965. 3., 건물은 1965. 3. 30. 취득. 둘 다 1965년 3월 안이다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "피고에게 위 건물과 토지의 취득신고를 하지 아니한 사실",
+     "prop": "w.filed = some false"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 이 사건 처분이 과세표준으로 삼은 가액의 종류를 말하는 인정사실 문장이 없다(사실상의 취득가격이 조사·확인되었더라도 초과 부분에 과세할 수 없다는 일반론만 있다). 국가 등으로부터의 취득·수입·공매가 아니라는 구절도 없어 제5항 사유가 없다는 것도 끌어낼 수 없다. 신고가 없어 제2항으로는 시가표준액에 의한다는 점과, 취득일로 보아 1966. 8. 3. 이후에 생긴 사유들은 적용되지 않는다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "OldRegime w ∧ Para2Base w .standard ∧ ¬ GroundMet w .corpAcquirer ∧ ¬ GroundMet w .judgment ∧ ¬ GroundMet w .corpBooks ∧ ¬ GroundMet w .deed ∧ ¬ GroundMet w .report",
+    "proof": "have hd := hf.f2\nhave key : ∀ a d, 19660803 ≤ d → ¬ lawOn w a d := by\n  intro a d hle h\n  simp only [lawOn, hf.f1] at h\n  exact absurd (Nat.le_trans (Nat.le_trans hle h) hd.2) (by decide)\nrefine ⟨?_, Or.inl hf.f3, ?_, ?_, ?_, ?_, ?_⟩\n· simp only [OldRegime, lawOff, hf.f1]\n  exact Nat.lt_of_le_of_lt hd.2 (by decide)\n· exact fun h => key _ _ (by decide) h.1\n· exact fun h => key _ _ (by decide) h.1\n· exact fun h => key _ _ (by decide) h.1\n· intro h\n  rcases h with h | h | h <;> exact key _ _ (by decide) h.1\n· exact fun h => key _ _ (by decide) h.1"
+   },
+   "note": "토지(취득 원인 불명)와 건물(신축) 두 물건이 한 쟁점에 있어 cause는 옮기지 않았다. 판결문의 '등록세 과세표준액 산정의 예에 의한 산정액'은 규칙의 시가표준액(Para2Base .standard)으로 읽었다.",
+   "model": "acqDate := 19650330\nfiled := some false",
+   "same_case_doctrine": []
+  }
+ ]
+}

@@ -1,0 +1,794 @@
+[
+ {
+  "id": "98두2119-1",
+  "case": "98두2119",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 19940630, category := some .personalService, licensed := some false",
+  "old_note": "원고 주장의 학력·경력자는 과세기간 종료일 당시 법령상 기술사 또는 그와 동급 이상의 자격이 인정되지 않아 (다)목의 자에 해당하지 않는다. 특급기술자 인정 규정은 과세기간 이후인 1997. 7. 21. 시행이라 적용되지 않는다. 원심 판단 지지."
+ },
+ {
+  "id": "98두2119-2",
+  "case": "98두2119",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 19940630, category := some .personalService, inScope := some false",
+  "old_note": "이 사건 용역은 고도의 과학기술을 응용한 용역이라고 인정되지 않아 기술용역 또는 기술지도용역에 해당하지 않는다는 원심 판단을 지지했다."
+ },
+ {
+  "id": "98두2119-3",
+  "case": "98두2119",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 19940630, category := some .personalService, inScope := some false",
+  "old_note": "상고심에서 처음 한 새로운 주장이라 적법한 상고이유가 아니고, 이 사건 용역은 학술·기술의 연구결과를 단순히 이용하는 것에 지나지 않아 학술연구용역 또는 기술연구용역에 해당하지 않는다."
+ },
+ {
+  "id": "98두9301-2",
+  "case": "98두9301",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "date := 19951231, category := some .public, inScope := some true",
+  "old_note": "원고는 공영주차장 관리운영, 불법 주·정차 차량 견인·관리를 통해 사회 일반의 복리증진을 고유의 직접목적으로 하는 단체이고, 이 사건 용역은 고유의 목적사업을 위하여 실비로 공급한 것이므로 법 제12조 제1항 제16호, 구 시행령 제37조 제1호의 면세 대상이다. 같은 취지의 원심 판단 지지."
+ },
+ {
+  "id": "98두2713-1",
+  "case": "98두2713",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20000818, category := some .personalService, inScope := some false",
+  "old_note": "이 사건 용역은 과세대상인 재화의 공급에 부수되는 업무지원에 불과하여, 기술사업 또는 프로그램개발용역을 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 경우에 해당하지 않는다. 과세사업에 부수된 공급이라 면세되지 않는다는 원심 판단 지지."
+ },
+ {
+  "id": "99두6460-1",
+  "case": "99두6460",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20001128, category := some .education, licensed := some false, incidental := some true",
+  "old_note": "원고는 시행령 제30조 소정의 교육시설에 대한 정부의 허가·인가를 받은 적이 없다. 월회비는 주로 PC통신 교육의 대가이고 문제지 제공은 이에 부수한 재화 공급이므로, 전체적으로 교육서비스업 용역의 공급으로서 과세대상이라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "98두1192-1",
+  "case": "98두1192",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 19941231, category := some .finance, inScope := some false, incidental := some false",
+  "old_note": "면세 대상 '보험업'은 보험의 본질적 요소가 포함된 본래 의미의 보험업만을 지칭한다. 그 관련업무인 조사업무를 주된 사업으로 하는 원고는 보험업을 하는 자가 아니고, 부수 업무를 제3자가 독립적으로 영위하는 경우라 제33조 제2항의 면세 대상도 아니다. 면세로 본 원심을 파기환송했다."
+ },
+ {
+  "id": "98두10158-2",
+  "case": "98두10158",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20010119, category := some .public, inScope := some false",
+  "old_note": "법 제12조 제2항 제5호는 외국으로부터 국가·지방자치단체 등에 기증되는 재화의 수입만 면제하므로, 외국에서 유상으로 구입하여 도착한 물품을 수입 전에 기증받아 수입한 것은 면제대상이 아니라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "99두10810-1",
+  "case": "99두10810",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "date := 20010209, category := some .food, inScope := some true",
+  "old_note": "쌀겨는 농업에 의하여 생산된 식용에 공하지 아니하는 농산물이고, 벼에서 쌀·왕겨·쌀겨를 분리하는 정도의 가공은 본래의 성상이 변하지 아니하는 원시가공이므로 국내산 쌀겨의 공급은 면세된다. 이를 부정한 원심을 파기환송했다."
+ },
+ {
+  "id": "2000두7131-1",
+  "case": "2000두7131",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20010315, category := some .food, incidental := some false",
+  "old_note": "법 제12조 제3항의 면세 부수재화 범위는 주된 면세 재화를 공급하면서 부수 재화를 공급하는 사업자 자신의 거래로 국한된다. 밀기울 공급은 곡물가공업체의 공급 단계에서만 면세이고 중간수집판매상의 전매 단계에서는 면세되지 않는다. 원심 판단 지지, 85누954 등 종전 판결은 저촉 범위에서 변경(전원합의체)."
+ },
+ {
+  "id": "99두10131-1",
+  "case": "99두10131",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20011127, category := some .personalService, inScope := some false",
+  "old_note": "각 용역은 빌딩전산화시스템 구축과 관련한 과세대상 재화의 공급에 부수되는 공급에 불과하여, 기술사업 또는 프로그램개발용역을 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 용역을 공급하는 경우가 아니므로 면세되지 않는다는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2000두4330-1",
+  "case": "2000두4330",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20020517, category := some .culture, inScope := some false",
+  "old_note": "대실료를 받고 책상 등 가구가 비치된 방을 제공하여 숙박하게 하고 부수하여 식사 편의도 제공하는 고시원 영업은 전체로서 숙박업이고 도서관 입장 용역이 아니라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2001두9370-1",
+  "case": "2001두9370",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20020904, category := some .finance, inScope := some false, incidental := some false",
+  "old_note": "환송판결 취지대로, 보험의 본질적 요소가 포함된 본래 의미의 보험업만 면세 대상이고 그 부수 업무를 제3자가 독립적으로 영위하는 보험조사용역은 시행령 제33조 제1항 제10호·제2항의 면세 대상이 아니라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2001두4849-2",
+  "case": "2001두4849",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20021108, category := some .medical, incidental := some false, separate := some true",
+  "old_note": "부수 재화·용역 면세 범위는 주된 면세 공급을 하는 사업자 자신의 거래에 국한된다. 원고는 의료원과 독립하여 자신의 계산하에 상당한 대가를 받고 급식을 제공했고 식대 수입 대부분을 차지했으므로, 의료원의 용역과 별개의 독립된 공급이어서 의료보건용역에 필수적으로 부수되는 공급이 아니라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2001두9745-1",
+  "case": "2001두9745",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20030311, category := some .personalService, inScope := some false",
+  "old_note": "계약 체결 경위, 계약서 기재, 위임관계 증빙 부재, 사용료 액수 차이 등에 비추어 번역출판계약은 원고와 일본 출판법인 사이에 체결되었고 사용료도 그 법인에 귀속되었으므로, 저작권 사용이 순수하게 저작권자 개인으로부터 제공된 인적용역이 아니다. 면세로 본 원심을 채증법칙 위배·법리오해로 파기환송했다."
+ },
+ {
+  "id": "2001두10011-1",
+  "case": "2001두10011",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "date := 20030408, category := some .other, inScope := some true",
+  "old_note": "면세 제외사유의 자동차운송겸용여객선은 카페리선 형태의 선박을 가리키고, 차량 탑재구역이 상시 개방되고 가까운 섬 주민의 육지 왕래 수단인 차도선형여객선은 이에 해당하지 않으므로 이 사건 여객운송용역은 면세된다. 1998. 12. 31. 개정 시행령 제31조 제3호는 이 법리를 확인한 것에 불과하다. 같은 취지의 원심 지지."
+ },
+ {
+  "id": "2001두4795-1",
+  "case": "2001두4795",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20030530, category := some .personalService, inScope := some false",
+  "old_note": "대법원은 이 용역이 면세되는 인적용역에 해당하지 않는다는 원심의 전제를 수긍했다(판시사항에도 명시). 면세 여부 자체에 대한 별도 상고이유 판단은 없고 비과세관행 판단의 전제로 다루어졌다."
+ },
+ {
+  "id": "2002두10391-1",
+  "case": "2002두10391",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20040129, category := some .other, inScope := some false",
+  "old_note": "복권판매 관련 사항에 재단의 협의·승인이 필요하고, 담보 제공이 없으며, 미판매복권 반품이 사실상 무제한 허용되어 판매책임을 지지 않는 점 등에 비추어 실질적으로 원고는 과세대상인 복권판매대행용역을 공급하고 액면가와 인수가액의 차액을 수수료로 받은 것이라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2002두10384-1",
+  "case": "2002두10384",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20040213, category := some .finance, inScope := some false, incidental := some false",
+  "old_note": "면세 대상 은행업에는 예금 수입·자금 대출·환업무 등 본래 의미의 은행업무와 그에 필수적으로 부수되는 업무만 포함되고, 복권판매대행용역은 그 성질상 이에 해당하지 않는다는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2002두12144-1",
+  "case": "2002두12144",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20040213, category := some .other, inScope := some false",
+  "old_note": "기술금융이 판매업무를 주도하고, 원고는 계약서 문언과 달리 미판매복권을 반품하여 판매 위험을 전혀 부담하지 않았으며, 판매량에 비례한 대가는 대행수수료와 다르지 않고, 원고가 기술금융의 자회사로서 소매인 관리 등 업무도 수행한 점 등에 비추어 과세대상인 복권판매대행용역을 공급하고 매매차익 형식으로 수수료를 받은 것이라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2003두13632-2",
+  "case": "2003두13632",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20050127, category := some .finance, inScope := some false",
+  "old_note": "국민주택기금 조성·관리 업무는 금융용역이므로 주택은행이 스스로 주체가 되어 주택복권을 발행했다면 면세대상이지만, 법 개정 후의 업무는 건교부장관을 위한 발행 대행에 불과하여 면세 금융용역에 포함되지 않는다는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2003두13632-3",
+  "case": "2003두13632",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20050127, category := some .other, inScope := some false",
+  "old_note": "발행 대행 업무는 위탁받은 복권발행업무 수행이라는 용역의 공급이지 복권이라는 재화의 공급이 아니므로 '복권의 공급'에 해당하지 않는다는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2007두23255-1",
+  "case": "2007두23255",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20080612, category := some .education, licensed := some false",
+  "old_note": "원고가 민법 제32조에 따라 주무관청의 허가를 받아 설립된 비영리법인이더라도 교육시설관련법에 따른 허가나 인가를 받지 않은 이상 이 사건 용역은 면세 교육용역이 아니라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2007두23255-2",
+  "case": "2007두23255",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20080612, category := some .public, inScope := some false",
+  "old_note": "분사무소가 일반인 준회원에게 용역을 제공하고 회비·교재비·교육비 등을 받은 점에 비추어 원고가 공익 목적 단체라거나 고유 사업목적을 위하여 실비로 제공했다고 볼 수 없다는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2008두11594-1",
+  "case": "2008두11594",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20041231, category := some .medical, inScope := some false, licensed := some false, incidental := some false",
+  "old_note": "피부관리사는 의료법상 의료인이 아니고, 의사의 지도·감독하에 이루어졌더라도 주된 목적이 미용적 효과에 있으며, 일반 피부관리실에서도 행해지는 것으로 의료보건용역에 반드시 부수되어야 하는 것도 아니므로 면세 의료보건용역이나 필수 부수용역이 아니라는 원심 판단을 지지했다. 처분은 진료부분을 제외한 피부관리사 용역 대가 부분에 국한된 것으로 보았다."
+ },
+ {
+  "id": "2007두15926-1",
+  "case": "2007두15926",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "date := 20090820, category := some .finance, inScope := some true, licensed := some true",
+  "old_note": "영업인가 취소 시 해산하므로 청산 목적범위 내 업무는 인가 당시부터 예정되어 있고, 여신전문금융업법 제60조의 취지 등을 종합하면 취소 전 체결된 계약에 따른 시설대여 용역 공급·리스료 수령은 당초 등록의 효력범위 내로서 면세 여신전문금융업에 해당한다. 같은 취지의 원심 지지(피고 상고 기각)."
+ },
+ {
+  "id": "2007두24333-1",
+  "case": "2007두24333",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20091015, category := some .finance, inScope := some false",
+  "old_note": "이 사건 용역은 은행이 본래 고객에게 제공하는 서비스를 보조하고 수수료를 받은 것에 불과하여 수납·지급대행용역과 동일 또는 유사한 용역(시행령 제33조 제2항)이 아니라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2007두14190-2",
+  "case": "2007두14190",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20011231, category := some .education, inScope := some false, incidental := some false",
+  "old_note": "시험 용역은 학원 수강생의 성취도 평가용 모의시험 등과 구별되는 것으로 '지식·기술 등을 가르치는 것'이 아니고, 원고가 개설한 IT 교육과정에 필수적으로 부수되는 용역도 아니므로 과세대상이다."
+ },
+ {
+  "id": "2008두12986-2",
+  "case": "2008두12986",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20110513, category := some .other, inScope := some false",
+  "old_note": "대법원은 사업장폐기물 처리용역의 제공은 부가가치세 면제대상이 아니라는 원심 판단을 가산세 쟁점의 전제로 수긍했으나, 면세 여부에 대한 독자적 이유는 판결에 적혀 있지 않다(참조조문: 구법 제12조 제1항 제4호·제17호, 구 시행령 제29조 제11호, 제38조)."
+ },
+ {
+  "id": "2010두3527-1",
+  "case": "2010두3527",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20121025, category := some .public, inScope := some false",
+  "old_note": "원고는 국가로부터 국립공원시설 관리 등을 위탁받아 자신의 명의와 계산으로 용역을 공급한 것이고 국가의 명의와 계산으로 공급한 것이 아니므로 면제 대상이 아니라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2010두3527-2",
+  "case": "2010두3527",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20121025, category := some .public, inScope := some false",
+  "old_note": "시행규칙 조항([별표 10] 제25호)이 상위법령에 위배되어 무효라는 원심 이유는 부적절하나, 해당 업무는 시행령 본문·시행규칙에 따라 일단 면세사업 범위에 포함되었다가 시행령 단서 제7호(주차장운영업)로 제외되어 면세사업이 아니라는 결론은 정당하다. 단서의 '주차장운영업'은 영리 목적인 경우에 한정되지 않는다."
+ },
+ {
+  "id": "2011두3913-1",
+  "case": "2011두3913",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20051231, category := some .public, inScope := some false",
+  "old_note": "면세 범위를 '새로운 학술·기술 개발을 위한 연구용역'에 한정한 원심 법리는 잘못이나, 이 사건 용역은 원고의 기존 연구결과(개발된 검사기법)를 단순히 응용·이용하여 공급한 용역에 불과하여 면세 대상이 아니라는 결론은 정당하다."
+ },
+ {
+  "id": "2011두5834-1",
+  "case": "2011두5834",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20130509, category := some .medical, licensed := some false",
+  "old_note": "원고 1은 의료법상 안마사가 아니고, 안마사가 아닌 자는 안마사와 공동으로도 안마시술소를 개설할 수 없으므로, 안마사를 고용하여 제공했더라도 면세 대상이 아니다. 공급사업자와 무관하게 안마사가 수행한 안마용역은 면세라고 본 원심을 법리오해로 파기환송했다."
+ },
+ {
+  "id": "2013두1225-1",
+  "case": "2013두1225",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20130613, category := some .housing, inScope := some false",
+  "old_note": "최종 소비자의 실제 용도를 기준으로 보면, 7일 이하 투숙객 비율이 가장 높고 대부분 1년 미만 사용, 침구·청소 등 생활편의서비스와 부대시설 제공으로 숙박업에 가깝고, 대가도 통상의 주택 임대료로 보기 어려워 원고가 공급받은 용역은 면세 주택임대용역이 아니라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "2013두932-3",
+  "case": "2013두932",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "date := 20091231, category := some .medical, inScope := some false, incidental := some true",
+  "old_note": "음식물 제공용역이 장의용역 자체는 아니지만, 부수성의 핵심은 거래 관행상 장의용역 공급 과정에서 누구에 의해서건 음식물 제공이 부수되어 이루어지는지에 있고, 다수 장례식장의 관행과 특정 조문객 대상·빈소 옆 제한된 장소라는 점에 비추어 장의용역에 통상적으로 부수된다는 원심 판단을 지지했다(피고 상고 기각)."
+ },
+ {
+  "id": "2014두2089-1",
+  "case": "2014두2089",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "date := 20061231, category := some .personalService, inScope := some false",
+  "old_note": "사업자등록 종목이 인력공급이었고, 계산서 공급가액에 수수료와 임금 전체를 기재했으며, 임금을 포함한 금액을 받아 근로자에게 지급한 점, 다른 거래에서 인력공급 세금계산서를 발행한 점 등에 비추어 면세 직업소개용역이 아니라 과세 인력공급용역이라는 원심 판단을 지지했다."
+ },
+ {
+  "id": "80누597-1",
+  "case": "80누597",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19820209, category := some .food, inScope := some true",
+  "old_note": "타피오카는 식용작물인 서류의 지하경근으로, 원고는 절간·포장 등 1차 가공만 거친 상태로 수입하였고 시행규칙 별표 1의 관세율표 0706호에 해당하므로 제12조 제2항 제1호의 가공되지 아니한 식료품으로서 면세라는 원심을 지지했다. 통관 후 전분 제조 등 용도는 고려하지 않는다."
+ },
+ {
+  "id": "82누400-1",
+  "case": "82누400",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19821123, category := some .food, inScope := some true",
+  "old_note": "수증기로 3~4분 찌는 것은 껍질을 쉽게 벗기기 위한 방법에 지나지 않아 속껍질의 본래 성상에 변화가 없으므로, 삼아피는 제12조 제1항 제1호의 '우리나라에서 생산된 식용에 공하지 아니하는 임산물'이자 시행령 제28조 제2항의 원시가공을 거친 임산물로서 면세라는 원심을 지지했다."
+ },
+ {
+  "id": "82누103-1",
+  "case": "82누103",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19830614, category := some .personalService, inScope := some true",
+  "old_note": "원고는 교역사를 위해 타인으로부터 상품 구매신청을 받아주고 일의 성과에 따라 일시적 대가를 지급받은 자유직업에 종사한 것이므로 그 수입은 구 영업세법 시행령 제2조 제3호 (아) 및 부가가치세법 제12조 제1항 제13호, 시행령 제35조 제1호 (타)의 면세대상이라는 원심을 지지하고 피고 상고를 기각했다."
+ },
+ {
+  "id": "82누108-1",
+  "case": "82누108",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19830628, category := some .personalService, inScope := some true",
+  "old_note": "허리우드 다이아먼드 교역사 한국지사와 업무계약을 맺고 주문성과에 따라 매월 수당을 받은 원고는 일의 성과에 따라 일시적 대가를 계속 지급받는 자유직업에 종사한 것이므로 영업세·부가가치세 면세대상이라는 원심을 지지했다(82누103 참조)."
+ },
+ {
+  "id": "82누312-1",
+  "case": "82누312",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19830628, category := some .personalService, inScope := some false",
+  "old_note": "시행령 제35조 제1호 (타)목의 용역은 개인이 독립된 자격으로 공급하는, 기계시설 등 물적 용역과 관계없는 순수한 노동용역이다. 원고가 1977년부터 1980년까지 자기 계산·책임으로 양수시설을 갖추고 기술과 인력을 동원해 농업용수를 공급한 것은 순수한 노동용역이 아니므로, 이를 면세 용역으로 본 원심을 법리오해로 파기환송했다."
+ },
+ {
+  "id": "82누139-1",
+  "case": "82누139",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19830726, category := some .personalService, inScope := some true",
+  "old_note": "원고는 한국지사 경영자가 대여한 활동장비와 견본책자를 사용해 자기 경비로 기지촌을 돌며 구입주문서를 받아오고, 교역사가 송금한 계약금액의 17~23% 중 3~6%를 공제한 나머지를 지급받았다. 이는 일의 성과에 따라 일시적 대가를 받는 자유직업이므로 면세대상이라는 원심을 지지했다(개인영업세 부과처분 사건)."
+ },
+ {
+  "id": "82누111-1",
+  "case": "82누111",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19830823, category := some .personalService, inScope := some true",
+  "old_note": "허리우드 다이아먼드교역사 한국지사와 업무계약을 맺고 주한미군 등에게 장신구 매수를 권유해 주문성과에 상응한 수당을 받은 원고는 자유직업에 종사한 것이므로, 그 수입은 발생 당시 시행되던 구 영업세법 시행령 제2조 제3호 (아), 부가가치세법 제12조 제1항 제13호, 시행령(1976. 12. 31. 대통령령 제8409호) 제35조 등의 면세대상이라는 원심을"
+ },
+ {
+  "id": "82누310-1",
+  "case": "82누310",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19830823, category := some .food, inScope := some false",
+  "old_note": "세척·분쇄·삶기·여과·압착을 거친 앙금 원료는 원생산물의 본래 성질이 변경된 것이어서 시행령 제28조 제1항의 미가공식료품이 아니고, 시행규칙 별표 1 분류표상 두분 또는 전분으로 볼 근거도 없다는 원심을 지지했다."
+ },
+ {
+  "id": "83누297-1",
+  "case": "83누297",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19831227, category := some .other, inScope := some false, incidental := some false, separate := some true",
+  "old_note": "원고가 면세사업인 묘지임대업과 별도로 묘지관리업을 경영하며 그 대가(관리비)를 받아 왔으므로, 묘지관리업은 묘지임대업의 부수용역이 아니어서 면세되지 않는다는 원심을 지지하고 부수공급 법리오해 주장을 배척했다."
+ },
+ {
+  "id": "83누590-1",
+  "case": "83누590",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19831227, category := some .public, inScope := some false",
+  "old_note": "시행령 제38조 제5호는 정부업무 대행단체로 인삼경작조합과 그 연합회만 열거하는데, 원고는 인삼사업법 제19조 제3항에 의한 제조업자 동업자조합으로서 이와 별개 단체이다. 검사업무가 정부업무 성질을 띠거나 연합회의 검사업무와 동일하더라도 면세 대상이 아니며 달리 보는 것은 금지된 유추해석이라는 원심을 지지했다."
+ },
+ {
+  "id": "84누100-1",
+  "case": "84누100",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19811231, category := some .public, inScope := some true, licensed := some true",
+  "old_note": "원고는 농수산부장관 허가로 설립된 특수공법인으로, 예산 수립·집행이 정부 승인하에 이루어지고 정부 보조금 등을 재원으로 이익 없이 국가가 정한 실비기준으로 사업을 수행하며 1981년 상·하반기에 실비 상당 수수료를 받았다. 이는 공익단체가 고유 목적사업을 위해 실비로 공급한 용역으로서 제12조 제1항 제16호, 구 시행령 제37조에 따라 면세라는 원심을 지"
+ },
+ {
+  "id": "84누478-1",
+  "case": "84누478",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19850226, category := some .food, inScope := some true",
+  "old_note": "원고가 국내무역업자에게 납품하면서 한 포장은 운반을 위한 것이고, 구입 회사들이 수입국에서 소분해 완전포장 후 소비자에게 판매하므로, 원생산물 성질이 변하지 않는 1차 가공에 불과하여 면세라는 원심을 지지했다. 면세범위 확장해석이라는 피고 주장을 배척했다."
+ },
+ {
+  "id": "83누399-2",
+  "case": "83누399",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19780424, category := some .public, inScope := some true, licensed := some true",
+  "old_note": "사단법인은 농수산부장관 허가로 설립되어 환지업무 정부업무 대행자로 지정받고, 정부 직접·간접 보조금을 재원으로 이익 없이 실비로 환지사업을 수행하며 예산이 정부 승인하에 집행되었으므로, 그 환지용역은 공익단체가 고유 목적사업을 위해 실비로 공급한 용역으로서 제12조 제1항 제16호, 구 시행령 제37조에 따라 면세라는 원심을 지지했다."
+ },
+ {
+  "id": "84누391-1",
+  "case": "84누391",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19850910, category := some .education, inScope := some true, licensed := some true",
+  "old_note": "원고는 5~8명의 강사를 채용해 수강생에게 하루 2시간씩 6개월간 유연성 운동·에어로빅댄싱 등의 이론과 실습을 교습하므로 주된 사업은 교육용역이다. 개정 사설강습소법(1981. 4. 13. 법률 제3433호) 제3조의2 제2호상 체육 강습소는 등록만으로 설립 가능하므로 1981. 11. 18. 등록을 마친 원고의 교육용역은 제12조 제1항 제5호, 시행령 "
+ },
+ {
+  "id": "84누391-2",
+  "case": "84누391",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19850910, category := some .education, incidental := some true, separate := some false",
+  "old_note": "30여 종의 운동기구와 샤워시설은 수강생들에게 미용체조 교육과 관련하여 부수적으로 이용하게 한 것이므로 주된 교육용역의 부수용역으로서 제12조 제3항에 따라 면세된다. 이를 독립된 시설이용 사업으로 본 원심을 배척했다."
+ },
+ {
+  "id": "83누616-1",
+  "case": "83누616",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19811231, category := some .other, inScope := some false, incidental := some false, separate := some true",
+  "old_note": "제12조 제1항 제8호의 공중전화 용역은 체신부가 이용자에게 직접 공급하는 사용(통화)용역만을 뜻하고, 그 전단계에서 체신부가 제3자로부터 공급받는 관리용역은 포함되지 않는다. 관리용역은 통화용역과 내용과 공급주체가 달라 시행령 제3조의 어느 부수용역에도 해당하지 않는다. 관리용역도 면세이거나 부수용역이라고 본 원심을 파기환송했다(1980년 제1기~1981"
+ },
+ {
+  "id": "83누172-1",
+  "case": "83누172",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19801231, category := some .culture, inScope := some true, separate := some false",
+  "old_note": "도서는 재화로 공급하는 경우에만 면세되고 인쇄제책 노무 제공은 과세되나, 인쇄·제책하여 판매하는 출판은 출판업 사업자등록 유무와 관계없이 면세된다. 대동보편찬위원회는 형식적 존재이고 위원장인 원고 개인이 대동보를 편집·인쇄·제책해 문중에 판매했으므로 1980년 제2기 매출 375,644,620원은 도서 공급가액으로 면세라고 보아, 원고가 인쇄·제책만 했다고"
+ },
+ {
+  "id": "84누614-1",
+  "case": "84누614",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19851112, category := some .other, inScope := some false, incidental := some false, separate := some true",
+  "old_note": "면세 '공중전화'는 이용자가 요금을 지급하고 공급받는 통화용역 자체를 의미하고, 원고의 전화기·통화실 설치·유지·보수·순회점검·집금 등 관리용역은 체신관서가 최종소비자로서 공급받는 용역이며 그 대가는 통화용역 원가에 계상될 필요경비이므로 공중전화 용역에 포함되지 않는다. 내용과 공급주체가 달라 시행령 제3조의 부수용역에도 해당하지 않는다. 면세라고 본 원심"
+ },
+ {
+  "id": "85누757-3",
+  "case": "85누757",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19860923, category := some .other, inScope := some false, incidental := some false, separate := some true",
+  "old_note": "면세 공중전화 용역은 체신부가 이용자에게 직접 공급하는 사용용역만을 뜻하고, 체신부가 전단계에서 제3자로부터 공급받는 관리용역은 포함되지 않으며 제12조 제3항의 부수용역에도 해당하지 않아 과세대상이라고 하여, 면세를 전제로 한 원고 주장을 배척했다(83누616 참조)."
+ },
+ {
+  "id": "86누707-1",
+  "case": "86누707",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19850630, category := some .finance, inScope := some true, separate := some false",
+  "old_note": "원고(축산업협동조합중앙회)는 배합사료 제조판매에 부수하여 신용사업을 겸하면서, 외상판매대금이 어음 지급기일에 지급되지 않으면 이를 대여한 것으로 하여 연 13.5%의 이자를 받기로 약정하고 이자를 받았다. 이는 준소비대차에 기한 이자로서 제12조 제1항 제10호에 의해 면세되므로, 이를 재화 공급가액에 합산한 처분(1984년 제1기~1985년 제1기)이 위"
+ },
+ {
+  "id": "85누998-1",
+  "case": "85누998",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19840220, category := some .personalService, inScope := some true",
+  "old_note": "미국 텍사스주법에 따라 설립된 연구소가 검사계획 검토, 초음파탐상 시험편 제작, 원자로 배관·용기 결함 검사 판정, 최종보고서 검토 등을 제공한 것은 고도의 과학기술을 응용하여 시설물을 검사하는 기술용역육성법상 기술용역으로서 제12조 제1항 제13호, 시행령 제35조 제2호 (다)목, 시행규칙 제11조의3에 따라 과세대상이 아니므로 대리납부 처분이 위법하다"
+ },
+ {
+  "id": "87누617-1",
+  "case": "87누617",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19870929, category := some .personalService, inScope := some true",
+  "old_note": "원고는 광고대행업자로 사업자등록을 하고 주식회사 국전에 광고를 모집하고 광고료를 수금·납부해 주는 일을 하며 실적에 따른 약정비율의 수수료를 그때그때 받아 왔다. 이는 일의 성과에 따라 일시적으로 수당 또는 유사한 대가를 받는 용역으로서 면세라는 원심을 지지했다(82누103 참조)."
+ },
+ {
+  "id": "87누307-1",
+  "case": "87누307",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19871208, category := some .personalService, inScope := some true",
+  "old_note": "원고는 광고모집업자로 사업자등록을 하고 주식회사 국전에 광고를 모집하며 광고료를 수금·납부하고 실적에 따른 광고유치 수수료를 그때그때 받아 왔다. 이는 일의 성과에 따라 일시적으로 수당 또는 유사한 대가를 받는 용역으로서 면세라는 원심을 지지했다."
+ },
+ {
+  "id": "87누416-1",
+  "case": "87누416",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19880322, category := some .personalService, inScope := some true",
+  "old_note": "원고가 주식회사 국전에 광고를 모집해 주거나 광고료를 수금·납부해 주고 실적에 따른 약정비율의 수수료를 그때그때 받아 온 것은 일의 성과에 따라 일시적으로 수당 또는 유사한 대가를 받는 용역으로서 면세라는 원심을 지지했다(87누617 참조)."
+ },
+ {
+  "id": "89누4123-1",
+  "case": "89누4123",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19891212, category := some .personalService, inScope := some true, licensed := some true",
+  "old_note": "외국법인들이 각 해당국가 법률로 설립된 기술분야 법인이고 원고가 과학기술처장관 승인을 얻어 기술용역을 제공받았다면 기술사업 또는 유사한 업을 영위하는 자의 인적용역으로서 면세다. 개정 전 시행규칙 제11조의3은 기술사 및 그 단체를 예시한 것일 뿐 다른 자를 배제하지 않으므로 유사한 외국단체도 포함되며, 이는 개정 규칙의 소급적용이 아닌 합리적 해석이라는 "
+ },
+ {
+  "id": "89누4123-2",
+  "case": "89누4123",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19891212, category := some .personalService, inScope := some true",
+  "old_note": "외국인 정윤이 원고와 고용관계가 없다면 그 용역은 시행령 제35조 제1호 (차)목의 고용관계 없는 자가 다수인에게 강연을 하고 강연료·강사료 등을 받는 인적용역에 해당한다는 원심을 지지했다."
+ },
+ {
+  "id": "89누1612-1",
+  "case": "89누1612",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19900125, category := some .culture, inScope := some true",
+  "old_note": "시시력표·색각검사표는 원고의 다년간 연구에 따른 학문적 성과를 기초로 하고 도서의 일반적 형식을 갖추었으며 출판사및인쇄소의등록에관한법률과 저작권법상 규제와 보장을 받으므로 제12조 제1항 제7호의 도서에 해당하고, 약사법상 의료용구 기능을 가졌다고 도서가 아니라 할 수 없다는 원심을 지지했다."
+ },
+ {
+  "id": "89누7863-1",
+  "case": "89누7863",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19900410, category := some .public, inScope := some false",
+  "old_note": "원고가 1986년과 1987년 김포 등 비행장에 여객청사 등을 신축해 기부채납하고 관리청이 매년 기부재산가액 5% 상당 사용료를 그 합계가 기부재산가액에 달할 때까지 면제하는 사용수익허가를 하였다. 기부와 무상사용수익권 취득은 경제적 대가관계에 있고, 일부분만 사용허가를 받았더라도 재화 전체 공급의 대가이므로 유상공급으로서 제12조 제1항 제18호의 면세 "
+ },
+ {
+  "id": "89누3496-1",
+  "case": "89누3496",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19870528, category := some .public, inScope := some false",
+  "old_note": "원심은 소유권이 도시계획법 제83조에 따라 마산시에 원시귀속되어 재화의 공급이 아니고, 재화의 공급이라도 지자체에 대한 무상공급으로 면세라고 보아 처분을 취소하였다. 대법원은 원시귀속이라도 건설자재를 부담한 건설용역의 공급에 해당하고 기부채납과 무상사용권 취득은 경제적 대가관계에 있어 과세대상이라며 원심을 파기환송하였다(대법원 법리 방향은 과세)."
+ },
+ {
+  "id": "89누596-1",
+  "case": "89누596",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19831229, category := some .public, inScope := some false",
+  "old_note": "원심은 기부채납을 건설용역의 공급으로 보고 무상사용허가와 경제적 대가관계가 있어 과세처분이 적법하다고 판단하였다. 대법원은 무상사용이 별개 법령·처분으로 허가되고 취소될 수 있다는 사정만으로 대가관계를 부정할 수 없다며 원심을 지지하였다."
+ },
+ {
+  "id": "89누5201-1",
+  "case": "89누5201",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19900608, category := some .personalService, inScope := some true",
+  "old_note": "원심은 시행령 제35조 제2호가 면세대상을 내국인·내국법인으로 한정하지 않고, 개정 전 시행규칙 제11조의3은 예시규정에 불과하므로 원고의 기술용역이 같은 호 다목의 기술용역에 해당하는 한 과세대상이 아니라고 보아 처분을 위법하다고 하였다. 대법원은 이를 정당하다고 지지하였다. 용역 제공은 1982.12.1.부터 계속된 것으로 특정 공급일은 없다."
+ },
+ {
+  "id": "90누6842-1",
+  "case": "90누6842",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19871019, category := some .public, inScope := some false",
+  "old_note": "원심은 재화의 공급으로 보아 과세처분을 적법하다고 판단하였다. 대법원은 용역의 공급에 해당하고 무상사용권 취득과 경제적 대가관계가 있어 지자체에 대한 무상공급 면세에 해당하지 않는다며 결론을 지지하였다."
+ },
+ {
+  "id": "90누6972-1",
+  "case": "90누6972",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19910312, category := some .public, inScope := some false",
+  "old_note": "원고는 지자체 무상공급 면세를 이유로 환급을 구하는 수정신고를 하였으나 거부되었다. 원심은 재화의 공급으로 보아 거부처분을 적법하다고 하였고, 대법원은 원시귀속된 공공시설이므로 용역의 공급이라는 점에서 원심 이유는 잘못이나 결론에 영향이 없으며 면세 대상이 아니라고 하였다. 기부채납은 1989.3.(일자 불명)이다."
+ },
+ {
+  "id": "90누7227-1",
+  "case": "90누7227",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19850824, category := some .public, inScope := some false",
+  "old_note": "원심은 원시귀속이라도 원고 비용으로 축조·기부한 이상 건설용역의 공급이고, 무상사용권과 경제적 대가관계가 있으며 도로점용허가라는 별도 처분에 수반된다고 대가성이 부정되지 않아 면세 대상이 아니라고 하였다. 대법원은 이를 정당하다고 지지하였다."
+ },
+ {
+  "id": "90누7357-1",
+  "case": "90누7357",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19850930, category := some .public, inScope := some false",
+  "old_note": "원심은 보수공사 시행·공급을 과세대상 용역의 공급으로 보고, 재화의 공급으로 본 처분의 잘못은 취소사유가 아니며, 보수공사부분 기부채납과 도로점용료·시설사용료 면제는 경제적 대가관계에 있다고 판단하였다. 대법원은 법률상 무상귀속이나 선급금 성질 주장으로 달리 볼 수 없다며 원심을 지지하였다."
+ },
+ {
+  "id": "90누7272-2",
+  "case": "90누7272",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19860130, category := some .public, inScope := some false",
+  "old_note": "국가가 편의상 국유재산법 제9조의 재화 기부채납 절차를 밟았더라도 거래의 실질이 무상공급으로 바뀌지 않고, 축조·기부채납과 무상사용권 취득은 경제적·실질적 대가관계에 있다는 원심을 지지하였다."
+ },
+ {
+  "id": "90누7272-3",
+  "case": "90누7272",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19860130, category := some .land, inScope := some false, separate := some true",
+  "old_note": "항만시설 축조·기부채납을 용역의 공급으로 보는 이상 면세되는 토지의 공급으로 볼 수 없다는 원심 판단을 정당하다고 하였다."
+ },
+ {
+  "id": "90누9247-1",
+  "case": "90누9247",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19910827, category := some .public, inScope := some false",
+  "old_note": "원심은 시설물 설치를 무상사용권을 대가로 하는 용역의 공급으로 보아 지자체에 대한 무상공급이므로 면세라는 원고 주장 등을 배척하였고, 대법원은 이를 정당하다고 하여 원고 상고를 기각하였다. 준공은 1983.3.경(일자 불명), 무상사용은 1983.4.15.부터이다."
+ },
+ {
+  "id": "90누9247-3",
+  "case": "90누9247",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19910827, category := some .personalService, inScope := some true",
+  "old_note": "원심은 설계용역료에 부가가치세 포함 여부가 불명하다고 보았으나, 대법원은 그 설계용역이 면세용역이라는 법리를 간과한 것이라고 하여 파기하였다. 과세표준 산정 맥락에서 원고가 제공받은 설계용역의 면세성을 판단한 것이다."
+ },
+ {
+  "id": "91누2786-3",
+  "case": "91누2786",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19911108, category := some .culture, inScope := some true",
+  "old_note": "원심은 대회 주관 등이 면세 문화행사에 해당하지 않는다고 배척하였으나, 대법원은 원고가 문화공보부장관 허가 아래 설립된 비영리 문화단체로서 바둑대회 개최·후원을 고유사업으로 하므로 대회 주관은 영리를 목적으로 하지 않는 문화행사라며 원심을 파기환송하였다. 급수인허(인적용역 주장)·특별대국실 이용의 면세 여부는 따로 판단하지 않았다."
+ },
+ {
+  "id": "91누12707-1",
+  "case": "91누12707",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19920724, category := some .housing, inScope := some false",
+  "old_note": "원심은 등기부상 용도가 공동주택이고 원고가 주거용으로 믿고 임대하였다는 이유로 면세 주택임대로 보아 처분을 취소하였다. 대법원은 임차인의 실제 사용 용도를 기준으로 상시주거용 여부를 판단해야 하고 임차인이 사업용으로 사용했다면 사업용 건물 임대라며 원심을 파기환송하였다(대법원 법리 방향은 과세)."
+ },
+ {
+  "id": "93누12503-1",
+  "case": "93누12503",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19931210, category := some .public, inScope := some false",
+  "old_note": "원심은 가설역사 기부채납도 철도용지 점용권 부여와 대가관계에 있어 과세거래이고 국가에 대한 무상공급 면세에 해당하지 않는다고 하였다. 대법원은 일반요율 점용료를 납부하더라도 점용권의 경제적 가치를 파악하여 기부채납한 것이고, 가설역사 공사비를 민자역사 공사비에 계상했거나 가설역사가 철거되었다 하여 달리 볼 것이 아니라며 원심을 지지하였다. 기부채납일은 판결"
+ },
+ {
+  "id": "93누17744-1",
+  "case": "93누17744",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19931224, category := some .culture, inScope := some false, incidental := some false",
+  "old_note": "원심은 테이프에 부수하여 해설도서를 공급한 것이지 면세대상인 '도서에 부수하여 음반 또는 녹음테이프를 첨부한 도서의 공급'이 아니라고 보아 면세주장을 배척하였고, 대법원은 이를 지지하였다. 주된 재화 판단에서 구성재화의 가격을 참작한 것도 정당하며, 모든 음반·테이프가 항상 도서의 부수공급이라는 주장은 독자적 주장이라 하였다."
+ },
+ {
+  "id": "93누22258-1",
+  "case": "93누22258",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19941025, category := some .culture, inScope := some false, incidental := some false",
+  "old_note": "원심은 테이프에 부수하여 해설도서를 공급한 것이지 면세대상인 '도서에 부수하여 음반 또는 녹음테이프를 첨부한 도서의 공급'이 아니라고 보아 면세주장을 배척하였고, 대법원은 이를 지지하였다. 주된 재화 판단에서 구성재화의 가격을 참작한 것도 정당하며, 모든 음반·테이프가 항상 도서의 부수공급이라는 주장은 독자적 주장이라 하였다."
+ },
+ {
+  "id": "94누11750-1",
+  "case": "94누11750",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19950203, category := some .culture, inScope := some false, incidental := some false",
+  "old_note": "원심은 음반에 부수하여 해설도서 등을 판매한 것이지 면세대상 도서의 공급이 아니라고 보았고, 해설서 등은 주된 거래재화인 음반 공급에 부수하여 그에 포함된다고 판단하였다. 대법원은 이를 정당하다고 지지하였다."
+ },
+ {
+  "id": "94누13381-1",
+  "case": "94누13381",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19950214, category := some .food, inScope := some false, incidental := some false, separate := some true",
+  "old_note": "원심은 김치 가공용역이 면세재화인 김치에 흡수되고 형평·입법취지에 비추어 면세대상이라며 처분을 취소하였다. 대법원은 면세 규정은 제한적 열거이고 김치 가공용역을 면세로 하는 규정이 없으며, 면세재화에 부수하여 동시에 공급되는 경우가 아니라 별도로 공급되는 용역이므로 면세로 해석할 수 없다며 원심을 파기환송하였다(대법원 법리 방향은 과세). 공급기간은 199"
+ },
+ {
+  "id": "95누7376-1",
+  "case": "95누7376",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19950929, category := some .personalService, inScope := some false, licensed := some false",
+  "old_note": "원심은 제35조 제2호 다목은 법률상 요구되는 자격·기능을 적법하게 취득한 자(또는 그들이 설립한 단체)가 그 자격에 기해 전문 인적용역을 독립된 사업으로 공급하는 경우에 한하므로 무자격으로 공급한 토목설계용역은 면세대상이 아니라고 판단하였다. 대법원은 이를 정당하다고 지지하였다."
+ },
+ {
+  "id": "95누9815-1",
+  "case": "95누9815",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19951012, category := some .personalService, inScope := some false, licensed := some false",
+  "old_note": "원심은 자격 없이 건축설계업무 일부를 하도급받아 수행한 것에 불과하여 제35조 제2호 다목의 면세 인적용역이 아니라고 하였다. 대법원은 '독립된 용역이 아니다'라는 표현은 부적절하나 면세 설계용역이 아니라 자격 없이 제공한 일종의 보조용역이라는 취지로서 정당하고, 같은 이유로 제1호 다목에도 해당하지 않는다고 하였다(제1호 다목 주장은 상고심의 새로운 주장"
+ },
+ {
+  "id": "95누9877-1",
+  "case": "95누9877",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19951013, category := some .personalService, inScope := some true",
+  "old_note": "원심은 법률상 자격이 있어야 한다는 특별한 사정이 없는 이상 다른 사업에 부수되거나 타인에 종속되지 않은 기계설계용역은 자격이 없어도 제35조 제1호 다목의 기술용역 등에 해당하여 면세라고 판단하였고, 대법원은 이를 정당하다고 지지하였다. 원고는 자격이 없었으나 해당 용역에 법률상 자격 요건이 요구되지 않아 면세가 인정되었다."
+ },
+ {
+  "id": "95누15575-1",
+  "case": "95누15575",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19960126, category := some .personalService, inScope := some false, licensed := some false",
+  "old_note": "원심은 원고가 설계 자격 없이 전문기술업체로부터 하도급을 받아 금형설계용역을 제공하였으므로 제35조 제2호 다목의 면세 인적용역에 해당하지 않는다고 판단하였고, 대법원은 관계 법령과 면세제도 취지에 비추어 옳다고 하였다."
+ },
+ {
+  "id": "95누14428-2",
+  "case": "95누14428",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19960614, category := some .public, inScope := some false",
+  "old_note": "공익단체는 사회일반의 복리증진을 고유의 직접목적으로 하는 단체를 말하고, 음악저작권자의 권익 보호를 위해 신탁관리를 목적으로 설립된 협회는 이에 해당하지 않으며, 주무부장관 승인 요율에 따른 실비정산 방식이라도 달리 볼 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "95누17793-1",
+  "case": "95누17793",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19960823, category := some .personalService",
+  "old_note": "원심은 용역을 제35조 제2호 다목의 인적용역으로 단정하고 원고에게 자격이 없으므로 면세가 아니라고 하였다. 대법원은 제2호 다목은 자격을 요하나 제1호 다목 설계용역은 특별한 사정이 없는 한 자격을 요하지 않으므로, 원고 주장대로 제1호 다목 용역에 해당하는지 심리하지 않은 것은 심리미진·판단유탈이라며 파기환송하였다."
+ },
+ {
+  "id": "95누1071-4",
+  "case": "95누1071",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19961122, category := some .personalService, inScope := some false, incidental := some false",
+  "old_note": "법인의 인적용역은 독립된 사업(과세사업에 필수적으로 부수되지 아니하는 용역의 독립 공급 포함)으로 공급하는 경우에만 면세되는데, 원고가 플랜트공급계약에 따라 기자재를 공급하면서 기술감독 등을 함께 공급한 것은 독립 사업으로서 과세사업에 부수되지 않는 용역을 공급한 경우가 아니므로 제35조 각 호 요건을 더 볼 필요 없이 면세가 아니라는 원심을 지지하였다. "
+ },
+ {
+  "id": "96누17769-2",
+  "case": "96누17769",
+  "set": "holdout",
+  "old_expect": "exempt",
+  "old_facts": "date := 19941231, category := some .public, inScope := some true",
+  "old_note": "원심은 원고가 1964.7.6. 보사부장관 허가로 설립된 비영리사단법인으로 1992.7.20. 작업환경측정기관 지정을 받아 인건비·감가상각비·관리비를 고려한 수수료로 용역을 공급한 것은 공익단체가 고유 사업목적으로 실비로 공급하는 용역이어서 면세라고 판단하였고, 대법원은 이를 정당하다고 하여 피고 상고를 기각하였다. 과세처분은 1992년부터 1994년까지 "
+ },
+ {
+  "id": "96누3463-1",
+  "case": "96누3463",
+  "set": "holdout",
+  "old_expect": "taxable",
+  "old_facts": "date := 19921231, category := some .culture, inScope := some false",
+  "old_note": "원심은 원고가 협찬품 전달을 매개할 뿐이고 대가성 있는 유상 광고방송이라고 단정하기 부족하다며 처분을 취소하였다. 대법원은 협찬품 고지방송에 광고효과가 있고 협찬업체가 그 반대급부로 협찬품을 제공하며 원고가 제작비 절감·전용 가능 등 이익을 얻으므로 실질적·경제적 대가관계가 있는 유상 광고용역이고, 방송법상 광고방송에 해당하지 않아도 부가가치세법상 실질에 "
+ },
+ {
+  "id": "2012두28636-1",
+  "case": "2012두28636",
+  "set": "validation",
+  "old_expect": "exempt",
+  "old_facts": "date := 20091231, category := some .food, inScope := some true, separate := some false",
+  "old_note": "쇠고기는 시행령 제28조 제1항 제7호·시행규칙 별표 1의 수육류로서 미가공식료품이다. 고객이 1층 정육매장에서 쇠고기를 구입·계산함으로써 재화 공급은 종료되었고 원고가 2층 식당에서 쇠고기 자체를 조리하여 제공하지도 않았으므로, 단일 사업자가 함께 운영했다는 사정만으로 음식점 용역을 제공한 것으로 볼 수 없다고 한 원심을 지지하고 실질과세 원칙 위반 주장"
+ },
+ {
+  "id": "2016두57472-1",
+  "case": "2016두57472",
+  "set": "validation",
+  "old_expect": "exempt",
+  "old_facts": "date := 20121231, category := some .education, inScope := some true, licensed := some true",
+  "old_note": "제2종 박물관으로 등록된 사립박물관은 평생교육법 제2조 제2호 (다)목의 평생교육기관이고 도지사 등의 지도·감독을 받으므로 시행령 제30조의 '그 밖의 비영리단체'에 해당하며, 유리만들기 체험학습은 문화예술교육 내지 시민참여교육으로서 면세 교육용역이다. 교육시설관련법에 따라 등록·설립된 것이 아니라는 이유만으로 면세를 부정한 원심을 파기환송했다(2012년 "
+ },
+ {
+  "id": "2015두48754-2",
+  "case": "2015두48754",
+  "set": "validation",
+  "old_expect": "taxable",
+  "old_facts": "date := 20100630, category := some .public, inScope := some false",
+  "old_note": "지자체가 시설 관리를 위탁하고 단체가 자기 명의·계산으로 제3자에게 공급하는 경우 지자체는 제12조 제1항 제17호의 면세사업이 아니라 그 단체에 부동산임대용역을 공급한 것이고, 시행령 제38조 제3호는 지자체의 부동산임대업을 면세범위에서 제외한다. 의료재단의 신축비 부담과 이익금 30% 납부는 사용·수익과 실질적·경제적 대가관계에 있고 계속·반복성도 있어"
+ },
+ {
+  "id": "2024두66181-1",
+  "case": "2024두66181",
+  "set": "validation",
+  "old_expect": "taxable",
+  "old_facts": "date := 20250612, category := some .culture, inScope := some false, incidental := some false, separate := some false",
+  "old_note": "계약은 예술창작품을 관계 법령에 맞게 선정하고 관계관청 심의를 통과하여 제작·설치까지 마쳐 건물 준공이 이루어지게 하는 종합적인 용역 공급으로서, 예술창작품 부분과 심의통과 부분이 각기 구분되는 독자성을 가진다고 보기 어려우므로 부가가치세법 제14조 제1항, 제26조 제2항에 따른 면세 거래가 아니라는 원심을 지지했다. 면세 대상 및 부수 용역 법리오해 주"
+ },
+ {
+  "id": "2023두45507-1",
+  "case": "2023두45507",
+  "set": "validation",
+  "old_expect": "taxable",
+  "old_facts": "date := 20260115, category := some .finance, inScope := some false",
+  "old_note": "원고가 외국인관광객에게 세액에서 수수료를 공제한 금액을 환급하고 다음 달 25일경 면세판매자로부터 정산받은 것은 신용 제공이 아니라 수임인으로서 필요비를 먼저 지출했다가 정산받는 과정에 불과하고, 당사자 의사도 금전 대부가 아니며 수수료는 사무처리 대가이다. 금전대부의 필수적 개념요소가 결여되어 금전대부업 및 유사 용역이 아니므로, 고시상 '이자비용' 문언"
+ },
+ {
+  "id": "2025두35626-1",
+  "case": "2025두35626",
+  "set": "validation",
+  "old_expect": "taxable",
+  "old_facts": "date := 20181231, category := some .food, inScope := some false",
+  "old_note": "당사자 의사는 꽃의 소유권 이전보다 꽃 장식이 설치된 예식장을 이용하게 하는 데 있었고, 생화는 재사용할 수 없어 설치 인력·비용을 고객이 부담하는 것이며 가공계약도 아니므로, 꽃 장식 공급은 '화초 및 식물 소매업'이 아닌 '예식장업' 또는 유사 사업의 용역 공급이다. 재화 공급을 전제로 한 제26조 제1항 제1호, 구 시행령 제34조 제3항은 적용될 여"
+ },
+ {
+  "id": "2025두35626-2",
+  "case": "2025두35626",
+  "set": "validation",
+  "old_expect": "taxable",
+  "old_facts": "date := 20181231, category := some .food, incidental := some false, separate := some false, inScope := some false",
+  "old_note": "설령 꽃의 소유권이 고객에게 이전된다고 보더라도, 별개 사업장의 꽃 장식 공급은 본점 사업장의 결혼예식용역 공급과 독립적으로 이루어진 것이 아니고 계약 내용에 실제 편입되어 계약 체결·대금 수수가 일괄적으로 이루어졌으므로 결혼예식용역 공급에 부수하여 그에 포함된다는 원심을 지지했다. 원고가 원용한 2001두4849 판결은 사안이 달라 적절하지 않다고 했다."
+ },
+ {
+  "id": "2026두30111-1",
+  "case": "2026두30111",
+  "set": "validation",
+  "old_expect": "taxable",
+  "old_facts": "date := 20180630, category := some .medical, inScope := some false, licensed := some false",
+  "old_note": "면세 의료보건 용역은 의료법에 따른 의사 등이 공급의 주체가 되어 의료법 규정에 따라 제공하는 용역을 의미한다. 비의료인 소외인이 2008. 6.경부터 운영권을 양수해 의사를 고용하여 실질적으로 개설·운영한 요양병원의 용역은 면세 대상이 아니라는 원심을 지지하고, 요양급여비용 지급결정의 공정력 주장도 배척했다(2011년 제1기~2018년 제1기)."
+ }
+]

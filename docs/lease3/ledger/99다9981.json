@@ -1,0 +1,135 @@
+{
+ "case": "99다9981",
+ "area": "lease3",
+ "module": "C99Da9981",
+ "source": "민사/대법원/대법원_1999-05-25_99다9981.md",
+ "source_sha256": "7b0d862a2487bc6c8a7e030afb456ee0eb2b1d4e14c69ce9ca18fe38c4f1e7c8",
+ "court": "대법원",
+ "date": "1999-05-25",
+ "title": "건물명도",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "주택임대차보호법 제3조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 원고 (소송대리인 법무법인 한결 담당변호사 박성민 외 7인)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인(선정당사자)】 피고",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울지법 1999. 1. 14. 선고 98나45521 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "주택임대차보호법 제3조의 임차인이 주택의 인도와 주민등록을 마친 때에는 그 '익일부터' 제3자에 대하여 효력이 생긴다고 함은 익일 오전 영시부터 대항력이 생긴다는 취지이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "원심이 적법히 확정한 사실에 의하면 피고 선정자 소외인이 1996. 8. 16. 이 사건 부동산을 보증금 51,000,000원에 임차하여 1996. 8. 27. 주민등록상 전입신고를 마쳤으므로 위에서 본 법리에 따라 익일인 1996. 8. 28. 00:00시부터 대항력이 있어 그 후 1996. 8. 28. 자로 주간에 경료된 이 사건 저당권에 기한 경낙인인 원고에게 대항할 수 있다고 할 것이므로 같은 취지의 원심 판단은 정당하고, 이를 다투는 논지는 모두 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 이임수(재판장) 박준서(주심) 신성택 서성",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "99다9981-1",
+   "set": "holdout",
+   "old_expect": "lawful",
+   "old_note": "선정자(임차인)는 1996.8.16 보증금 5,100만원에 임차하고 8.27 전입신고를 마쳤으며 저당권은 8.28 주간에 설정되었다. 대법원은 대항력이 익일인 8.28 오전 0시부터 생기므로 같은 날 주간에 설정된 저당권에 기한 경락인에게 대항할 수 있다는 원심을 지지했다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "익일인 1996. 8. 28. 00:00시부터 대항력이 있어 그 후 1996. 8. 28. 자로 주간에 경료된 이 사건 저당권에 기한 경낙인인 원고에게 대항할 수 있다고 할 것이므로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "피고 선정자 소외인이 1996. 8. 16. 이 사건 부동산을 보증금 51,000,000원에 임차하여",
+     "prop": "w.leased = true"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "이 사건 부동산을 보증금 51,000,000원에 임차하여",
+     "prop": "w.deposit = some 51000000"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "1996. 8. 27. 주민등록상 전입신고를 마쳤으므로",
+     "prop": "w.registered = some 19960827"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "이 사건 저당권에 기한 경낙인인 원고",
+     "prop": "w.rival = .auctionBuyer"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "1996. 8. 28. 자로 주간에 경료된 이 사건 저당권",
+     "prop": "w.seniorDate = some 19960828"
+    }
+   ],
+   "doctrines_used": [
+    "next_day_midnight",
+    "auction_senior"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "Opposable w에는 인도일(delivered)과 주거용 건물(Housing)이 필요하다. 판결문에는 임차(1996. 8. 16.)와 전입신고(1996. 8. 27.)만 있고, 임차인이 주택을 인도받은 날을 말하는 구절이 없다. 목적물도 '이 사건 부동산'으로만 적혀 있어 주택인지 말하는 구절이 없다. '1996. 8. 28. 00:00시부터 대항력이 있어'는 결론이어서 전제로 받지 않았다.",
+   "partial": {
+    "goal": "refDate w = some 19960828 ∧ ∃ y : Nat, w.registered = some y ∧ y < 19960828",
+    "proof": "exact ⟨by simp [refDate, hf.f4, hf.f5], 19960827, hf.f3, by decide⟩"
+   },
+   "model": "deposit := some 51000000\nregistered := some 19960827\nrival := .auctionBuyer\nseniorDate := some 19960828",
+   "note": "기준일(f5)은 경매의 원인이 된 저당권의 등기일이다. 판결문이 그 저당권을 기준으로 대항력을 견주었으므로 소멸하는 최선순위 권리의 등기일로 옮겼다. 부분 증명: 주민등록일(1996. 8. 27.)이 기준일(1996. 8. 28.)보다 하루 앞선다(다음 날 0시부터 효력이 생긴다는 법리가 EffectiveBefore의 d < r에 담겨 있다). 인도일만 있으면 effective_intro로 이어진다.",
+   "same_case_doctrine": [
+    "next_day_midnight"
+   ]
+  }
+ ]
+}

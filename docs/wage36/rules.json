@@ -1,0 +1,458 @@
+{
+ "area": "wage36",
+ "title": "금품 청산 (근로기준법 제36조, 구 근로기준법 제30조, 근로자퇴직급여 보장법 제9조)",
+ "lean_ns": "VJK.Labor.WageSettlement",
+ "lean_dir": "VerifiedJudgeKr/Labor/WageSettlement",
+ "rules_module": "VerifiedJudgeKr.Labor.WageSettlement.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Offense w",
+   "Offense w ∧ ¬ Exempt w",
+   "Offense w ∧ ¬ NoIntent w",
+   "Offense w ∧ ¬ Excused w",
+   "Offense w ∧ ¬ Extended w",
+   "Offense w ∧ ¬ Barred w",
+   "Employer w",
+   "Terminated w",
+   "Terminated w ∧ NonPayment w ∧ ¬ Extended w",
+   "¬ Extended w",
+   "¬ Barred w"
+  ],
+  "unlawful": [
+   "¬ Offense w",
+   "Exempt w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Employer w",
+  "Terminated w",
+  "Terminated w ∧ NonPayment w ∧ ¬ Extended w",
+  "¬ Extended w",
+  "¬ Barred w"
+ ],
+ "conclusion_ko": {
+  "lawful": "금품 청산 의무 위반죄가 성립하고 처벌할 수 있다",
+  "unlawful": "죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "listed"
+ ],
+ "evaluative": [
+  "worker",
+  "owed",
+  "dismissalEffective",
+  "manages",
+  "actsForOwner",
+  "disputable",
+  "bestEfforts",
+  "impossible",
+  "wishCovers"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "WithinPeriod",
+  "PeriodEndedBy",
+  "AccruedOnOrAfter",
+  "BusinessManager",
+  "Employer",
+  "Terminated",
+  "NonPayment",
+  "Offense",
+  "LostAuthority",
+  "NoIntent",
+  "Excused",
+  "AgreedInTime",
+  "Extended",
+  "BarRegime",
+  "WishMade",
+  "Barred",
+  "ListedException",
+  "Exempt"
+ ],
+ "doctrines": {
+  "accrual": {
+   "text": "죄는 지급사유 발생일부터 14일이 경과하는 때에 성립한다",
+   "sources": [
+    "94도1477",
+    "2002도5044",
+    "2009도7722",
+    "2022도742"
+   ]
+  },
+  "authority_at_due": {
+   "text": "14일이 경과할 당시 지급권한을 가진 대표자가 죄책을 지고, 그 전에 해임·사임·정리절차 개시·파산선고 등으로 지급권한을 잃은 대표자는 특별한 사정이 없으면 죄책을 지지 않는다",
+   "sources": [
+    "94도1477",
+    "2002도5044",
+    "2009도7722"
+   ]
+  },
+  "left_before_retirement": {
+   "text": "사용자 지위(지급권한)를 잃은 뒤에 퇴직한 근로자에 대해서는 죄책을 지지 않는다",
+   "sources": [
+    "94도1724",
+    "86도830"
+   ]
+  },
+  "rep_is_manager": {
+   "text": "대표이사는 선임됨으로써 제도적으로 권한과 책임이 부여되므로 현실적으로 권한을 행사하지 않았어도 사업경영담당자다. 사업경영담당자는 사업경영 일반에 관하여 책임을 지고 포괄적 위임을 받아 대외적으로 사업을 대표·대리하는 자다",
+   "sources": [
+    "97도813"
+   ]
+  },
+  "lawful_termination": {
+   "text": "퇴직은 근로관계의 적법한 종료를 뜻한다. 해고가 효력이 없거나 취소되어 근로계약이 존속하면 죄가 성립하지 않는다",
+   "sources": [
+    "2009도7908",
+    "2015도15317"
+   ]
+  },
+  "extension_within14": {
+   "text": "기일 연장 합의는 지급사유 발생일부터 14일 이내에 해야 하고, 그 뒤의 합의는 죄의 성립에 영향이 없다",
+   "sources": [
+    "97도1091"
+   ]
+  },
+  "extension_no_limit": {
+   "text": "연장 합의를 한 이상 연장 기간이 3월을 넘는지와 관계없이 처벌 대상에서 제외된다(3월로 제한한 구 시행령 제12조는 무효)",
+   "sources": [
+    "98도1759"
+   ]
+  },
+  "extension_default": {
+   "text": "연장한 지급기일까지 지급하지 않으면 죄가 성립한다",
+   "sources": [
+    "2023도188"
+   ]
+  },
+  "dispute_ground": {
+   "text": "지급의무의 존부·범위에 관하여 다툴 만한 근거가 있으면 고의를 인정하기 어렵다",
+   "sources": [
+    "2007도1539",
+    "2022도742"
+   ]
+  },
+  "unavoidable": {
+   "text": "모든 성의와 노력을 다했어도 체불을 막을 수 없었던 불가피한 사정이 있으면 책임이 조각된다. 불황이라는 사유만으로는 안 된다",
+   "sources": [
+    "2001도204",
+    "2005도157",
+    "94도1477"
+   ]
+  },
+  "bar_retroactive": {
+   "text": "반의사불벌 조항은 시행 전의 행위에도 형법 제1조 제2항에 따라 적용한다",
+   "sources": [
+    "2005도4462"
+   ]
+  },
+  "wish_covers": {
+   "text": "상위 수급인에 대한 처벌불원 의사표시에 하수급인·직상 수급인에 대한 것이 포함되는지는 여러 사정을 참작해 본다",
+   "sources": [
+    "2018도2720"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/근로기준법/법률/제36조/index.tsv",
+   "article": "제36조",
+   "note": "금품 청산(본문·단서). 1997. 3. 13. 법률 제5309호부터",
+   "versions": [
+    {
+     "promulgation": "05309",
+     "effective": "1997-03-13",
+     "sha256": "82c65de27fc50a21a818468a6cbd9725fca493a3ea3b112c4e8586cafa3add0b"
+    },
+    {
+     "promulgation": "08372",
+     "effective": "2007-04-11",
+     "sha256": "0e5370e13bf33307ebc7e382e2e6cddfcc1fd6b5456dcca4023e021e07722f21"
+    },
+    {
+     "promulgation": "17326",
+     "effective": "2020-05-26",
+     "sha256": "a8511987b7700392d270022d7d1f12615d2f0096d7ada0e28cc934931a83717a"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/근로기준법/구법_1953/제30조/index.tsv",
+   "article": "제30조",
+   "note": "구 근로기준법 제30조. 원문은 legalize-kr에 없어 확인하지 못함(sha256만 있음)",
+   "versions": [
+    {
+     "promulgation": "00286",
+     "effective": "1953-08-09",
+     "sha256": "aad917bfed45911b720be4e1563cccef223a2731901fd82e3006ec5e0e01716d"
+    },
+    {
+     "promulgation": "00791",
+     "effective": "1961-12-04",
+     "sha256": "14bc9beab417fa02a729278fd9623e08885e89be2c881e32e0d1360c76b4f5eb"
+    },
+    {
+     "promulgation": "02708",
+     "effective": "1975-01-01",
+     "sha256": "915b2d68621dec750037f9f3d15cc2c2813c61cf470ef22e09dc18e28db05d09"
+    },
+    {
+     "promulgation": "03349",
+     "effective": "1980-12-31",
+     "sha256": "3e827f0fd40c8e9ed9bf2fce07ad7d167154a092fa48021f0b4e38125a8eb1ef"
+    },
+    {
+     "promulgation": "05305",
+     "effective": "1997-03-13",
+     "sha256": null
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/근로기준법/법률/제2조/index.tsv",
+   "article": "제2조",
+   "note": "근로자·사용자 정의(2007. 4. 11. 전에는 제14조·제15조)",
+   "versions": [
+    {
+     "promulgation": "05309",
+     "effective": "1997-03-13",
+     "sha256": "d658788d7bdf64cc9a2d1e50c169e202f26a72b8fbf7fac66c80a67d403d103d"
+    },
+    {
+     "promulgation": "08372",
+     "effective": "2007-04-11",
+     "sha256": "ecd4f82b9f91a69468486fd863fdc4d25a28c3c3dd7e1f8045cb24b5d794174c"
+    },
+    {
+     "promulgation": "15513",
+     "effective": "2018-07-01",
+     "sha256": "9b1343ccda0214c49b7b789c2d961fc72d34df1cca8d857c58e6b57e336339e5"
+    },
+    {
+     "promulgation": "16272",
+     "effective": "2020-01-16",
+     "sha256": "bddb534681f85f3fff5005b4088c1df78eb9e1be959afbbe121516d7a269463c"
+    },
+    {
+     "promulgation": "17326",
+     "effective": "2020-05-26",
+     "sha256": "eef9c1395b0e4cb725e53c82c81a179c43b3e1229ea2ea3d66c34bfee2aedd95"
+    },
+    {
+     "promulgation": "18037",
+     "effective": "2021-10-14",
+     "sha256": "a1efa874802f28481b84f9d0c21c15bfd57f3d4210ff69913c730765eaa880d5"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/근로기준법/법률/제112조/index.tsv",
+   "article": "제112조",
+   "note": "2007. 4. 11. 전 벌칙. 제2항 반의사불벌은 2005. 7. 1. 시행 법률 제7465호",
+   "versions": [
+    {
+     "promulgation": "05309",
+     "effective": "1997-03-13",
+     "sha256": "45ec0b91390b76ba60f792a9c17eea94816212f7fdb86475c172b0a5743d192e"
+    },
+    {
+     "promulgation": "07465",
+     "effective": "2005-07-01",
+     "sha256": "518622dd6a93e3584f0b648cb870f872c5c5f811f384a96afc1e8ed3ab838e5b"
+    },
+    {
+     "promulgation": "08372",
+     "effective": "2007-04-11",
+     "sha256": "ffd3c77d2a5d770f663e2de8be3102a9e60d3754dd33d24a1a11a61aaf377c5e"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/근로기준법/법률/제109조/index.tsv",
+   "article": "제109조",
+   "note": "2007. 4. 11.부터 벌칙·반의사불벌(제2항). 2026. 10. 8. 시행 법률 제21533호로 제36조 부분이 제107조로 옮겨짐",
+   "versions": [
+    {
+     "promulgation": "05309",
+     "effective": "1997-03-13",
+     "sha256": "50b759db30b4d7f758ce9b8cd54c4ab433d8d2f1ad32dcb4af5f2913a891dfe6"
+    },
+    {
+     "promulgation": "08372",
+     "effective": "2007-04-11",
+     "sha256": "89612fd85bbee7f248268ec87468d604985775b83a31da6792ba9bba72cdd214"
+    },
+    {
+     "promulgation": "08561",
+     "effective": "2008-01-28",
+     "sha256": "f0c31dfc7298d474228b31a701c1352fab63ac94388def641c539bc93b3b41ef"
+    },
+    {
+     "promulgation": "15108",
+     "effective": "2018-05-29",
+     "sha256": "863dd125059b66934d05e3d0bc064d3e2c00a9237c8bd0218d5ace9dfb8c6ee5"
+    },
+    {
+     "promulgation": "16270",
+     "effective": "2019-07-16",
+     "sha256": "f210e5e46836e3b3d089efae5ef7e49d84f3a5341c30dbdd3038b8c9856fab9f"
+    },
+    {
+     "promulgation": "17862",
+     "effective": "2021-01-05",
+     "sha256": "8d04816180eedd104b57f27b371a39930b9acadb0e90c0dd7af96fe15cd84de2"
+    },
+    {
+     "promulgation": "18037",
+     "effective": "2021-10-14",
+     "sha256": "01af6da274d4fb799b9627f99cc196bb56c9863b85888e6cab816674c2dd4f79"
+    },
+    {
+     "promulgation": "20520",
+     "effective": "2025-10-23",
+     "sha256": "36db082b516120e8589d48bc2726009c79adc7a5c4e60efacd8f39b668177472"
+    },
+    {
+     "promulgation": "21533",
+     "effective": "2026-10-08",
+     "sha256": "65758a6c8b38a0102bccfb21eafe66aee38fb9dd966adb2d87c43368e10b09a1"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/근로기준법/구법_1953/제109조/index.tsv",
+   "article": "제109조",
+   "note": "구 근로기준법 벌칙. 원문 확인하지 못함",
+   "versions": [
+    {
+     "promulgation": "00286",
+     "effective": "1953-08-09",
+     "sha256": "0202a398f044a0ac2da1b10ef17a0575124ef083c78db8b3e02ff27f5c30c5d9"
+    },
+    {
+     "promulgation": "00791",
+     "effective": "1961-12-04",
+     "sha256": "7c6e382855971becd8b8e53a41bbfe54a10a11334fa4400ffa791b491acab550"
+    },
+    {
+     "promulgation": "02708",
+     "effective": "1975-01-01",
+     "sha256": "c391b7ef1da1f4b8c6d2984b4863a4c4e183296d38fc7e307e3f0c16d06e4a6c"
+    },
+    {
+     "promulgation": "03349",
+     "effective": "1980-12-31",
+     "sha256": "5a392455e89b18e4629612782d91c7e2b9acb3cd4e34327cfda3410a7d5822ec"
+    },
+    {
+     "promulgation": "04099",
+     "effective": "1989-03-29",
+     "sha256": "80343fc55f1d8b340f7925a3fe5170b3c3d5ce60a94dc0fcec6b9c32b1a989a7"
+    },
+    {
+     "promulgation": "04220",
+     "effective": "1990-07-14",
+     "sha256": "c0c8fed88e633a30b3116458f1283b553ce9dd2554bc74d993adfbc7ccac0c3d"
+    },
+    {
+     "promulgation": "05305",
+     "effective": "1997-03-13",
+     "sha256": null
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/근로자퇴직급여보장법/법률/제9조/index.tsv",
+   "article": "제9조",
+   "note": "퇴직금의 지급(본문·단서). 2005. 12. 1. 법률 제7379호부터",
+   "versions": [
+    {
+     "promulgation": "07379",
+     "effective": "2005-12-01",
+     "sha256": "3f0c22c786c338dfd4760c8d36a3f20e2b4af11a52249b9e636c33eb19ecdac7"
+    },
+    {
+     "promulgation": "10967",
+     "effective": "2012-07-26",
+     "sha256": "4e45df495243f968c504198877979bee5d9aa1f060fd309a759ab3241e83ab00"
+    },
+    {
+     "promulgation": "18038",
+     "effective": "2022-04-14",
+     "sha256": "343526d0ad7a4cb368c1bc884995592238ccc31a97f6032a1acc76e96371df24"
+    },
+    {
+     "promulgation": "21475",
+     "effective": "2026-07-01",
+     "sha256": "36c41713233f86dd657c1f7b2e293b96a30dd211a129c1476ce7beb797fbb6d1"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/근로자퇴직급여보장법/법률/제44조/index.tsv",
+   "article": "제44조",
+   "note": "벌칙. 반의사불벌 단서는 2012. 7. 26. 시행 법률 제10967호부터(그때의 원문은 확인하지 못함). 2026. 9. 17.부터 제43조",
+   "versions": [
+    {
+     "promulgation": "07379",
+     "effective": "2005-12-01",
+     "sha256": null
+    },
+    {
+     "promulgation": "10967",
+     "effective": "2012-07-26",
+     "sha256": "5e86a4f240cdceeba279314e0413248275b03b154dfeec85990c30c7c767ffc4"
+    },
+    {
+     "promulgation": "18038",
+     "effective": "2022-04-14",
+     "sha256": "50de53f0ecbab321b8343ea62adb904c814260f4467db81f895c6625b0265d7b"
+    },
+    {
+     "promulgation": "21135",
+     "effective": "2025-11-11",
+     "sha256": "3374d741015e331201ebf5b73d0905b78a08b49c258127c6b308093f921a5acf"
+    },
+    {
+     "promulgation": "21475",
+     "effective": "2026-07-01",
+     "sha256": "01de4683a902f4da10ee5d75e2dfb88423a32842b5933973cc13f6e7746d0558"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/근로기준법/법률(법률).md",
+   "article": "제107조",
+   "note": "현행 벌칙(제1항)·반의사불벌과 명단 공개 체불사업주 단서(제2항). 법률 제21533호(2026. 4. 7. 공포, 2026. 10. 8. 시행). data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/근로자퇴직급여보장법/법률.md",
+   "article": "제43조",
+   "note": "현행 벌칙·반의사불벌 단서. 법률 제21475호(2026. 3. 17. 공포, 벌칙은 공포 후 6개월). data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민법/법률.md",
+   "article": "제157조, 제159조",
+   "note": "기간의 기산점(초일 불산입)·만료점. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/형법/법률.md",
+   "article": "제1조 제2항, 제13조",
+   "note": "신법 적용, 고의. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/형사소송법/법률.md",
+   "article": "제232조, 제327조",
+   "note": "처벌불원 의사표시의 시한, 공소기각. data/statutes에 없음",
+   "versions": []
+  }
+ ]
+}

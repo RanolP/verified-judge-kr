@@ -1,0 +1,136 @@
+{
+ "case": "86누105",
+ "area": "nts39",
+ "module": "C86Nu105",
+ "source": "세무/대법원/대법원_1986-07-08_86누105.md",
+ "source_sha256": "ab2359dbe9171f1ded2f4ec9f93429e58d46e01fcf829b92d88ce6f0bb639b0f",
+ "court": "대법원",
+ "date": "1986-07-08",
+ "title": "제2차납세의무자지정통지서등처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "국세기본법 제39조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 이대성 외 2인  원고들  소송대리인 변호사 곽창욱",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 반포세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1985.12.19 선고 84구1072 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고 소송비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "국세기본법 제39조 제2호에 의하여 법인의 주주에 대하여 제2차 납세의무를 부담시키기 위하여서는 과점주주로서 그 법인의 운영을 실질적으로 지배할 수 있는 위치에 있음을 요하며 형식상 법인의 주주명부에 주주로 등재되어 있는 사유만으로 곧 과점주주라고 하여 납세의무를 부담시킬 수는 없다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "고 할 것이다(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "당원 1985.6.11 선고 85누63 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "원심판결에 의하면 원심은 거시증거에 의하여 소외 영동개발진흥주식회사에게 부과된 원심판시 국세의 납세의무가 성립될 당시 원고들은 그 회사의 주주명부에 형식상 주주로서 등재되어 있었으나 사실은 원고들은 주금을 납입하거나 회사운영에 관여하는등 주주로서의 권리를 행사한 사실이 없었고, 따라서 위 법인의 운영을 실질적으로 지배할 수 있는 위치에 있지 않았다고 인정한 다음 원고들이 위 회사의 과점주주였음을 전제로 한 이 사건 부과처분은 위법하다고 판시하였는바 기록에 비추어 살펴볼 때 원심의 위 사실인정과 판단은 정당하고 거기에 소론과 같은 사실오인이나 법률위반의 위법이 있다고 할 수 없으므로 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "따라서 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법관 박우동(재판장) 김형기 정기승 김달식",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "86누105-1",
+   "set": "holdout",
+   "old_expect": "notLiable",
+   "old_note": "원고들은 주금을 납입하거나 회사운영에 관여하는 등 주주권을 행사한 사실이 없어 법인 운영을 실질 지배할 위치에 있지 않았다는 원심을 지지했다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s12",
+    "quote": "원고들이 위 회사의 과점주주였음을 전제로 한 이 사건 부과처분은 위법하다고 판시하였는바 기록에 비추어 살펴볼 때 원심의 위 사실인정과 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "원고들은 그 회사의 주주명부에 형식상 주주로서 등재되어 있었으나",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "원고들은 그 회사의 주주명부에 형식상 주주로서 등재되어 있었으나",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "원고들은 그 회사의 주주명부에 형식상 주주로서 등재되어 있었으나 사실은 원고들은 주금을 납입하거나 회사운영에 관여하는등 주주로서의 권리를 행사한 사실이 없었고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+    }
+   ],
+   "goal": "¬ Liable39 w",
+   "doctrines_used": [
+    "group_member",
+    "register_proof"
+   ],
+   "status": "proved",
+   "note": "원심 인정을 대법원이 \"원심의 위 사실인정과 판단은 정당하고\"라고 수긍했다. 주주명부에 올라 있다는 것은 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 판결문에 지분율이 없어 넣은 임의의 값이다.",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
+   "same_case_doctrine": [
+    "group_member"
+   ]
+  }
+ ]
+}

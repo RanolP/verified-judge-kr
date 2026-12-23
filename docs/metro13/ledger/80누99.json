@@ -1,0 +1,166 @@
+{
+ "case": "80누99",
+ "area": "metro13",
+ "module": "C80Nu99",
+ "source": "세무/대법원/대법원_1981-12-22_80누99.md",
+ "source_sha256": "a79ad3f2905f58926ef622fdc5dacc57744ad5fb07152f77938c8d45c790b67b",
+ "court": "대법원",
+ "date": "1981-12-22",
+ "title": "등록세등부과처분무효확인",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "헌법 제50조, 지방세법 제138조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 대한수출산업주식회사  소송대리인 변호사 박승서",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 동대문 구청장  소송대리인 변호사 황성수",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1980.2.12. 선고 79구182 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고 소송비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  원고 소송대리인의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "지방세법(1976.12.31 법률 제2945호) 제138조 제1항 제3호는 대도시내에서의 법인의 설립과 지점 또는 분사무소의 설치 및 대도시내로의 법인의 본점, 주사무소, 지점 또는 분사무소의 전입에 따른 부동산등기와 그 설립, 설치, 전입 이후의 부동산등기에 관하여 등록세를 일반등록세율의 5배로 중과하도록 규정하고, 동법 부칙 제5항은 1972.1.1 이후 서울특별시와 부산시에서 설립되거나 지점 또는 분사무소를 설치한 법인과 서울특별시 및 부산시내로 본점 또는 주사무소를 전입한 법인은 제138조의 법인으로 보아 동조의 등록세율을 적용한다고 규정하고, 동법 제138조의 제3항은 제1항의 규정에 의한 등록세 중과세의 범위와 적용기준 기타 필요한 사항은 대통령령으로 정하도록 되어 있는바, 본건 원고 법인의 본건 소유권이전등기 시인 1977.4.25 당시에 시행된 지방세법시행령 제105조 제2항은 법인의 설립, 설치, 전입에 따른 부동산등기에 대하여만 당해 법인이 직접 그 업무에 사용하기 위하여 취득한 부동산등기를 말한다라고 규정하고 전입 이후의 부동산등기에 대하여는 아무런 규정이 없다 하더라도 위 시행령의 규정과 위의 지방세법 제138조제1항 제3호 후단의 규정 및 동법 부칙 제5항을 함께 검토하면 1972.1.1 이후 서울특별시나 부산시로 전입한 법인이 전입 이후 취득한 부동산등기에 대하여는 등록세를 일반등록세율의 5배로 중과세 할 수 있는 것으로 해석할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "따라서 원고가 1975.5.15 그 본점을 수원시에서 서울특별시내로 전입한 이후 1977.4.25 취득한 본건 부동산 소유권이전등기에 대하여 등록세를 중과한 처분은 위의 법령에 근거한 적법한 처분이라 할 것인바, 이와 같은 취지의 원심판단은 정당하고, 반대되는 견해에서 원심판결을 비난하는 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로, 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하여, 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 김덕주(재판장) 김중서 정태균 윤일영",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "80누99-1",
+   "set": "holdout",
+   "old_expect": "heavy",
+   "old_note": "원고는 1975. 5. 15. 본점을 수원시에서 서울특별시로 전입하고 1977. 4. 25. 부동산 소유권이전등기를 했다. 당시 시행령이 전입 이후 등기에 관하여 규정하지 않았더라도 법 제138조 제1항 제3호 후단과 부칙 제5항에 의해 중과할 수 있다고 보아 중과처분을 적법하다고 한 원심을 지지했다.",
+   "court_conclusion": "heavy",
+   "conclusion": {
+    "src": "s9",
+    "quote": "등록세를 중과한 처분은 위의 법령에 근거한 적법한 처분이라 할 것인바"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "전입한 이후 1977.4.25 취득한 본건 부동산 소유권이전등기에 대하여 등록세를 중과한 처분",
+     "prop": "w.basis = .metroCorp",
+     "note": "전입 이후의 부동산등기에 대한 중과(제138조 제1항 제3호 후단, s8)"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "등록세를 중과한 처분",
+     "prop": "w.tax = .registration"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고가 1975.5.15 그 본점을 수원시에서 서울특별시내로 전입한",
+     "prop": "w.eventKind = .relocation"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원고가 1975.5.15 그 본점을 수원시에서 서울특별시내로 전입한",
+     "prop": "w.eventDate = some 19750515"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "원고가 1975.5.15 그 본점을 수원시에서 서울특별시내로 전입한",
+     "prop": "w.fromPlace = some .capital ∨ w.fromPlace = some .outside",
+     "note": "판결문은 수원시가 대도시(수도권)에 드는지 적지 않았다. Place의 다섯 값 가운데 서울·부산·대구가 아니라는 것만 옮겼다(수원시는 capital 아니면 outside다)"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "원고가 1975.5.15 그 본점을 수원시에서 서울특별시내로 전입한",
+     "prop": "w.eventPlace = some .seoul"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "원고가 1975.5.15 그 본점을 수원시에서 서울특별시내로 전입한",
+     "prop": "w.moved = some true"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "1977.4.25 취득한 본건 부동산 소유권이전등기",
+     "prop": "w.regDate = some 19770425",
+     "note": "s8이 '본건 소유권이전등기 시인 1977.4.25'라고 적어 이 날짜가 등기일임을 확인했다. 취득일(acqDate)로는 옮기지 않았다"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.decreeAsOf = none"
+    },
+    {
+     "name": "f11",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "(1) 부동산 소재지를 적은 문장이 없다(PropOk). (2) 1977. 9. 20. 전 시행령에서 규칙(AfterScope 넷째 갈래, 79누73)은 '직접 그 업무에 사용하기 위하여 취득'(ownUse)을 요구하는데 이 판결문에는 그 판단 구절이 없다. 법원은 당시 시행령이 전입 이후의 등기에 관해 아무 규정을 두지 않았더라도 법 제138조 제1항 제3호 후단과 부칙 제5항으로 중과할 수 있다고 했을 뿐 용도를 따지지 않았다(이 점에서 규칙이 이 판결의 법리보다 요건을 하나 더 둔다). 부분 증명: 전입 요건(TriggerMet), 전입 이후의 등기(AfterEvent), 1977. 9. 20. 개정 전 시행령 적용(Off).",
+   "partial": {
+    "goal": "TriggerMet w ∧ AfterEvent w ∧ Off w 8697 19770920",
+    "proof": "have ht : taxDate w = some 19770425 := by simp [taxDate, hf.f2, hf.f8]\nrefine ⟨?_, ⟨19750515, 19770425, hf.f4, hf.f8, by decide⟩, Or.inr ⟨19770425, ht, by decide⟩⟩\nsimp only [TriggerMet, hf.f3]\nrefine ⟨?_, Or.inl hf.f7⟩\nhave hno : ¬ InMetro w .capital := by\n  intro h\n  rcases h with ⟨_, h2⟩ | ⟨_, ⟨t, h2, hle⟩ | ⟨a, h2, _⟩⟩\n  · rw [hf.f2] at h2\n    cases h2\n  · rw [ht] at h2\n    cases h2\n    exact absurd hle (by decide)\n  · rw [hf.f10] at h2\n    cases h2\nrcases hf.f5 with h | h\n· exact ⟨.capital, .seoul, h, hf.f6, trivial, Or.inl ⟨Or.inl hno, Or.inl (by decide)⟩⟩\n· exact ⟨.outside, .seoul, h, hf.f6, trivial, Or.inl ⟨Or.inl (fun h => h), Or.inl (by decide)⟩⟩"
+   },
+   "model": "eventKind := .relocation\neventDate := some 19750515\nfromPlace := some .outside\neventPlace := some .seoul\nmoved := some true\nregDate := some 19770425",
+   "same_case_doctrine": []
+  }
+ ]
+}

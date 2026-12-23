@@ -1,0 +1,165 @@
+{
+ "case": "88누3031",
+ "area": "metro13",
+ "module": "C88Nu3031",
+ "source": "세무/대법원/대법원_1988-06-14_88누3031.md",
+ "source_sha256": "2d51d85301442ae89164477838da2f80cbdefc383516c8387af2afb5930678ae",
+ "court": "대법원",
+ "date": "1988-06-14",
+ "title": "등록세등부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "지방세법 제138조 제1항 제3호,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "같은법시행령 제102조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 주식회사 중앙제공  소송대리인 변호사 임동진, 정성철, 서예교, 하민호",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 인천직할시 북구청장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1988.2.5. 선고 87구1133 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "지방세법 제138조 제1항 제3호,",
+   "class": "law"
+  },
+  {
+   "id": "s9",
+   "text": "같은법시행령 제102조 제2항의 규정에 의하면, 법인이 대도시내에서의 지점의 설치이후 5년이내에 취득하는 일체의 부동산등기는 등록세등의 중과세대상이 된다고 함이 당원의 견해이다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "당원 1987.9.8. 선고 87누531 판결;",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "1987.7.7. 선고 87누191 판결 등 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s13",
+   "text": "그리고 이와같은 견해는 대도시의 인구집중을 막기 위한 입법취지에도 부합하는 것이어서 이를 변경할 필요가 없다고 본다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": "같은취지의 원심판결은 정당하고, 거기에 주장하는 바와 같은 법리 오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "또한 위와 같은 견해에 미루어",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "지방세법시행령 제102조 제2항이 모법인",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "지방세법 제138조 제1항 제2호에 위반된다고 볼 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "주장은 결국 이와 다른 견해에서 원심판결을 탓하고 있음에 불과하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s19",
+   "text": "주장은 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "그러므로 상고를 기각하고, 상고비용은 원고의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s21",
+   "text": "대법관 김형기(재판장) 박우동 윤관",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "88누3031-1",
+   "set": "holdout",
+   "old_expect": "heavy",
+   "old_note": "법인이 대도시 내 지점 설치 후 5년 내 취득하는 일체의 부동산등기는 중과대상이라는 종전 견해(87누531, 87누191)를 유지하고 변경할 필요가 없다며 원심을 지지했다. 구체적 사실관계·날짜는 판결문에 없다.",
+   "court_conclusion": "heavy",
+   "conclusion": {
+    "src": "s14",
+    "quote": "같은취지의 원심판결은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.decreeAsOf = none"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 인정사실 문장이 하나도 없다. 법리(지점 설치 이후 5년 이내에 취득하는 일체의 부동산등기는 중과 대상)와 원심이 같은 취지라 정당하다는 문장뿐이어서, 지점 설치일·소재지, 취득일·등기일, 부동산 소재지, 지점의 실질·사업자등록, 관계 여부 어느 것도 옮길 구절이 없다. 세목(등록세)과 지점 설치라는 계기도 법리 문장(s9)에만 나온다. 검토에서 고침: 처분의 근거(basis)를 참조조문(m1, 편집자가 붙인 것)에서 옮기던 f1을 지웠다. 근거 조항은 법령·법리 문장(s8~s9)에만 나와 인정사실의 출처가 될 수 없다.",
+   "model": "",
+   "same_case_doctrine": []
+  }
+ ]
+}

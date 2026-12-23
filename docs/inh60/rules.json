@@ -1,0 +1,183 @@
+{
+ "area": "inh60",
+ "title": "상속·증여재산의 평가: 시가와 보충적 평가방법 (상속세 및 증여세법 제60조, 시행령 제49조; 구 상속세법 제9조)",
+ "lean_ns": "VJK.Gift.Valuation",
+ "lean_dir": "VerifiedJudgeKr/Gift/Valuation",
+ "rules_module": "VerifiedJudgeKr.Gift.Valuation.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Lawful w",
+   "HardToAssess w"
+  ],
+  "unlawful": [
+   "¬ Lawful w",
+   "Excluded w",
+   "¬ HardToAssess w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "HardToAssess w",
+  "¬ HardToAssess w"
+ ],
+ "conclusion_ko": {
+  "lawful": "과세관청의 평가방법이 적법하다",
+  "unlawful": "과세관청의 평가방법이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "act"
+ ],
+ "evaluative": [
+  "sound",
+  "stable",
+  "similar",
+  "suppApplied",
+  "unfit",
+  "notAsIs",
+  "insiderBuyer"
+ ],
+ "rule_predicates": [
+  "OldLaw",
+  "NewLaw",
+  "Rule2014Off",
+  "inPeriodOf",
+  "InPeriod",
+  "outWindowOf",
+  "OutWindow",
+  "DatesIn",
+  "KindOk",
+  "Stable",
+  "Similar",
+  "FiledOk",
+  "MarketValue",
+  "ExcludedValue",
+  "HardToAssess",
+  "DeemedMarket",
+  "Lawful",
+  "Excluded",
+  "isShare",
+  "SmallLot",
+  "monthsAfter",
+  "monthsBefore",
+  "monthsBack",
+  "monthsFwd",
+  "deadlineOf"
+ ],
+ "doctrines": {
+  "objective_value": {
+   "text": "시가는 일반적이고 정상적인 거래로 형성된 객관적 교환가격이다. 거래 실례가 있어도 그 가액이 객관적 교환가치를 적정하게 반영하지 않으면 시가가 아니다",
+   "sources": [
+    "2003두5723",
+    "2007두23200",
+    "97누10765"
+   ]
+  },
+  "illustrative": {
+   "text": "시행령 제49조 제1항 각 호는 시가로 볼 수 있는 대표적인 경우의 예시이고, 객관적이고 합리적인 방법으로 평가한 가액(공신력 있는 감정기관의 감정가액)도 시가에 포함된다",
+   "sources": [
+    "2000두5098",
+    "2007두23200",
+    "2013두13723",
+    "93누2025",
+    "2024두54348"
+   ]
+  },
+  "retrospective": {
+   "text": "소급감정에 의한 감정가액도 시가로 볼 수 있다",
+   "sources": [
+    "2004두2356",
+    "2010두8751",
+    "2004두1834"
+   ]
+  },
+  "price_stable": {
+   "text": "평가기준일과 다른 날의 매매가액을 시가로 보려면 그 사이에 가격변동이 없어야 한다",
+   "sources": [
+    "97누10765",
+    "2000두2976"
+   ]
+  },
+  "special_change": {
+   "text": "시행령 제49조 제1항 단서의 '가격변동의 특별한 사정이 없을 것'에는 시간의 경과에 따른 일반적 가격변동도 고려하고, 감정가액은 가격산정기준일과 감정가액평가서 작성일까지의 기간에 대해 모두 충족되어야 한다",
+   "sources": [
+    "2025두30615",
+    "2024두61780",
+    "2024두31963",
+    "2024두54348"
+   ]
+  },
+  "supplementary_only_if_hard": {
+   "text": "보충적 평가방법은 시가를 산정하기 어려운 경우에 한하여 쓸 수 있다",
+   "sources": [
+    "2003두5723",
+    "2000두406"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/상속세및증여세법/법률/제60조/index.tsv",
+   "note": "법 제60조(평가의 원칙 등). 법률 제5193호(1997. 1. 1. 시행)부터의 버전·시행일·sha256",
+   "sha256": "8bfddfa985061825d5a6438dce247d450b2ba2b090ddb403722a06b77080105c"
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/법률/제61조/index.tsv",
+   "note": "법 제61조(부동산 등의 평가). 규칙으로 옮기지 않고 suppApplied로 받는다",
+   "sha256": "05200d87b27b8fbd6ad688410fb5f0e1d16f8915c29db44978f40cf2bee2870a"
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/법률/제62조/index.tsv",
+   "note": "법 제62조. 규칙으로 옮기지 않았다",
+   "sha256": "e6c4d2655b54e3b8a7e31941fb45611c8706efb6fc76834a0f075cb84cd8ef5a"
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/법률/제63조/index.tsv",
+   "note": "법 제63조 제1항 제1호 가목(상장주식 평가액, 법 제60조 제1항 후단이 시가로 봄)",
+   "sha256": "baf10ce0b349497809eaab7ad9e987a3f7984d0c7f404b4b1b11c5b99572cf06"
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/법률/제67조/index.tsv",
+   "note": "법 제67조(상속세 신고기한: 법정결정기한 계산)",
+   "sha256": "2d268c687a60d6c7958a923cf0e2c958c873512051724d79c5d06de1519092ff"
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/시행령/제49조/index.tsv",
+   "note": "시행령 제49조(평가기간, 매매등 가액, 단서, 유사 재산). 대통령령 제15193호부터의 버전",
+   "sha256": "494e8fc67592c5f5ac514b365f7b5ce4b734777efda312883508e0a97a5377bd"
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/시행령/제49조의2/index.tsv",
+   "note": "시행령 제49조의2(평가심의위원회)",
+   "sha256": "6f6294a25e503539454eae4de04350281777c8ef601d747a651be87ae6c11334"
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/시행령/제54조/index.tsv",
+   "note": "시행령 제54조(비상장주식). 규칙으로 옮기지 않았다",
+   "sha256": "9233d9c3dd91e7b4afe3a67de51242ac103ee3f88acb745a7f519e4e98b9e2d4"
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/시행령/제56조의2/index.tsv",
+   "note": "시행령 제56조의2(구 평가심의위원회 근거)",
+   "sha256": "903d0a3e8f8c1df2567c83c55ad9c8cc96a4de074134ead94ee49058331ce92f"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/상속세및증여세법/시행령.md",
+   "note": "제78조 제1항(법정결정기한), 부칙 제18177호 제1조 단서, 제25195호 제12조"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/상속세및증여세법/시행규칙.md",
+   "note": "제15조 제3항(유사 재산, 2017. 3. 10. 신설)"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/상속세및증여세법/법률.md",
+   "note": "제68조(증여세 신고기한)"
+  },
+  {
+   "path": "docs/inh60/versions.md",
+   "note": "개정 이력·부칙 적용례 정리. 구 상속세법(1996년 이전) 원문은 법령 저장소에 없다"
+  }
+ ]
+}

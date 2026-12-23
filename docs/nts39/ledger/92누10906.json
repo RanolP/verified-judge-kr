@@ -1,0 +1,168 @@
+{
+ "case": "92누10906",
+ "area": "nts39",
+ "module": "C92Nu10906",
+ "source": "세무/대법원/대법원_1992-12-11_92누10906.md",
+ "source_sha256": "40c5d364940c985b5cd0d45dab0c3afacdce78e8eed092dfdb943ec0a48c362b",
+ "court": "대법원",
+ "date": "1992-12-11",
+ "title": "제2차납세의무자지정처분등취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "국세기본법 제39조 제2호, 같은법시행령 제20조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인 겸 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인 겸 상고인】 강남세무서장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1992.5.20. 선고 90구11556 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 상고인 각자의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  쌍방의 상고이유를 함께 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "국세기본법 제39조 제2호 소정의 제2차납세의무를 지우는 경우에 있어서 같은 2호와 같은법시행령 제20조의 요건을 갖춘 과점주주에 해당한다는 사실은 과세관청이 주장·입증하여야 하나, 과세관청으로서는 주주명부나 법인이 과세관청에 제출하는 주식이동상황명세서 또는 법인등기부등본 등에 의하여 과점주주라고 볼 수 있는 자료를 제출하면 일응의 그 입증을 하였다고 보아야 할 것이고, 제2차납세의무자로서의 책임을 면하고자 하는 자가 그 주주명의를 도용당하였다거나 실질적 주주가 아니고 형식상의 주주에 불과하다는 등 제2차납세의무자가 될 수 없는 사실을 입증하여야 한다는 것 이 당원의 견해이다( 당원 1991.7.23. 선고 91누1721 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "원심은 거시증거에 의하여 원고 1, 원고 2가 이 사건 각 국세납부의무성립일 현재 주주명부상 소외 회사의 주주로 등재되어 있을 뿐 아니라 회사등기부상 원고 1은 수차에 걸쳐 이사 및 감사에, 원고 2는 이사에 각 취임한 것으로 되어 있다는 점 등을 인정하고, 위 원고들이 형식적으로 주주명부나 법인등기부상에 주주 또는 이사나 감사로 등재되었을 뿐 회사의 운영에 관여한 사실이 없다는 소외 회사의 대표이사이자 위 원고들의 친척인 증인 소외 1 및 그의 친구인 증인 소외 2의 증언은 그들과 위 원고들과의 관계 등에 비추어 믿을 수 없다는 이유로 이를 배척하여 원고들이 위 법 소정의 제2차납세의무자인 과점주주에 해당한다고 판시하는 한편, 원고 3은 주주명부상 주주로 등재되어 있는 사실이 인정될 뿐 그 밖에 위 원고가 소외 회사의 운영에 참가하는 등 위 회사를 실질적으로 지배할 위치에 있었다고 볼 증거가 없어 위 법조 소정의 과점주주에 해당한다고 볼 수 없다고 판시하였는바, 이러한 원심의 사실인정과 판단은 기록과 앞서 본 판례의 취지에 비추어 수긍이 가고 거기에 소론들이 각 지적하는 바와 같은 채증법칙 위반 등의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "이에 쌍방의 상고를 모두 기각하고 상고비용은 패소한 상고인 각자의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "92누10906-1",
+   "set": "holdout",
+   "old_expect": "liable",
+   "old_note": "원고 1, 2는 납세의무성립일 현재 주주명부상 주주이고 법인등기부상 이사·감사로 취임해 있었으며, 운영에 관여한 바 없다는 친척 등 증인의 증언은 믿기 어렵다고 보아 과점주주라고 한 원심을 지지하였다. 과점주주 입증책임에 관한 91누1721 법리를 재확인하였다.",
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원고들이 위 법 소정의 제2차납세의무자인 과점주주에 해당한다고 판시하는 한편"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고 1, 원고 2가 이 사건 각 국세납부의무성립일 현재 주주명부상 소외 회사의 주주로 등재되어 있을 뿐 아니라",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고 1, 원고 2가 이 사건 각 국세납부의무성립일 현재 주주명부상 소외 회사의 주주로 등재되어 있을 뿐 아니라",
+     "prop": "∃ h, h ∈ w.holders ∧ h.rel = .self ∧ h.status = .registered"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "위 원고들이 형식적으로 주주명부나 법인등기부상에 주주 또는 이사나 감사로 등재되었을 뿐 회사의 운영에 관여한 사실이 없다는 소외 회사의 대표이사이자 위 원고들의 친척인 증인 소외 1 및 그의 친구인 증인 소외 2의 증언은 그들과 위 원고들과의 관계 등에 비추어 믿을 수 없다는 이유로 이를 배척하여",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ¬ w.nominal h"
+    }
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "원고 1, 원고 2와 그 특수관계인의 지분율, 특수관계의 내용을 말하는 구절이 없어 Majority w를 끌어낼 수 없다. 제2차 납세의무 납부고지일이나 '개정되기 전의 것' 표기도 없어 Pre1993 w도 끌어낼 수 없다. '과점주주에 해당한다'는 판단 자체를 전제로 받는 것은 순환이라 하지 않았다.",
+   "partial": {
+    "goal": "EligibleRole w ∧ ∃ h, h ∈ w.holders ∧ h.rel = .self ∧ h.status = .registered ∧ ¬ w.nominal h",
+    "proof": "obtain ⟨h, hm, hs, hr⟩ := hf.f3\nexact ⟨Or.inl hf.f2, h, hm, hs, hr, ha.a1 h hm hs⟩"
+   },
+   "doctrines_used": [
+    "register_proof"
+   ],
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]",
+   "note": "원심의 인정·판단을 대법원이 같은 문장 끝에서 '이러한 원심의 사실인정과 판단은 … 수긍이 가고'라고 받아들였다. 주주명부 등재는 인정사실(registered)로 옮겼다. a1은 형식상 주주라는 주장에 맞는 증언을 믿을 수 없다고 배척한 판단을, 입증책임 법리(s8: 형식상 주주라는 사정은 명의자가 증명)에 따라 '명의만의 주주가 아니다'로 받은 것이다. 검토자가 이 옮김이 지나치지 않은지 볼 필요가 있다. 회사등기부상 이사·감사 취임(원고 1), 이사 취임(원고 2)은 officerPost가 1994~1998년 라목의 사실이라 옮기지 않았다. 모델의 bp := 0은 판결문에 지분율이 없어 넣은 임의의 값이다. 부분 증명은 제2호의 주주이고 명의만의 것이 아닌 등재 보유가 있다는 데까지다.",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "92누10906-2",
+   "set": "holdout",
+   "old_expect": "notLiable",
+   "old_note": "원고 3은 주주명부에 등재된 사실만 인정될 뿐 회사 운영에 참가하는 등 실질적으로 지배할 위치에 있었다고 볼 증거가 없어 과점주주가 아니라는 원심을 지지하고 피고 상고를 기각하였다.",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s9",
+    "quote": "위 법조 소정의 과점주주에 해당한다고 볼 수 없다고 판시하였는바, 이러한 원심의 사실인정과 판단은 기록과 앞서 본 판례의 취지에 비추어 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고 3은 주주명부상 주주로 등재되어 있는 사실이 인정될 뿐",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고 3은 주주명부상 주주로 등재되어 있는 사실이 인정될 뿐",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원이 책임을 부정한 이유는 '회사의 운영에 참가하는 등 회사를 실질적으로 지배할 위치에 있었다고 볼 증거가 없다'는 것이다. 규칙의 1993년 전 제39조 제2호에는 '실질적으로 지배할 수 있는 위치' 요건이 없고(과반수 주식 소유집단의 일원인지와 형식상 주주인지만 본다), 판결문은 원고 3이 명의를 도용당했거나 차명으로 등재된 형식상 주주라고 말하지 않아 w.nominal을 판단 전제로 받을 수 없다. 지분율도 판결문에 없다.",
+   "partial": {
+    "goal": "(∀ h, h ∈ w.holders → h.rel = .self → w.nominal h) → ¬ Liable39 w",
+    "proof": "intro hn\napply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f2]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f3 x hx hs, hn x hx hs⟩))"
+   },
+   "doctrines_used": [
+    "group_member"
+   ],
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]",
+   "note": "원고 3은 '주주명부상 주주로 등재되어 있는 사실이 인정될 뿐'이라고 해서 본인의 보유는 등재(registered)로만 옮겼다(f3). '실질적으로 지배할 위치에 있었다고 볼 증거가 없다'는 판단은 World에 맞는 술어가 없다(exercises·controlsMgmt는 1993년 뒤 조문의 요건이다). 부분 증명은 '원고 3의 등재가 명의만의 것이라면 책임이 없다'는 조건문이다. 모델의 bp := 0은 임의의 값이다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

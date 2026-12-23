@@ -1,0 +1,474 @@
+[
+ {
+  "id": "98두19193-1",
+  "case": "98두19193",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19970930, kind := .method, acqType := some .gratuitous, corp := some true, basis := some .actual, proof := some .corpBooks",
+  "old_note": "합병으로 인한 취득은 무상취득으로 보아야 하므로 법인장부에 기재된 토지 가격을 사실상의 취득가격으로 보아 과세표준으로 삼을 수 없고, 시가표준액에 의하여야 한다는 원심을 지지하여 피고의 상고를 기각하였다. 처분이 장부가격을 썼다는 점은 판시사항과 피고의 상고이유에서 드러난다."
+ },
+ {
+  "id": "99두9919-1",
+  "case": "99두9919",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941231, kind := .scope, acqType := some .deemedChange, corp := some true, item := some .landscape, relation := some .object, beforeAcq := some true, included := some true",
+  "old_note": "골프장 조성공사가 준공되어 체육용지로 지목변경되는 때가 간주취득 시기이므로 토목공사비는 물론 잔디 파종·식재, 임목 이식비용 등 골프장 조성에 들인 비용은 모두 지목변경으로 인한 가액증가에 소요된 비용으로 과세표준에 포함된다. 입목에 명인방법을 취한 것으로 볼 수 없어 토지와 별개의 물건이라는 원고 주장을 배척한 원심을 지지하였다."
+ },
+ {
+  "id": "99두9919-2",
+  "case": "99두9919",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941231, kind := .scope, acqType := some .deemedChange, corp := some true, item := some .other, relation := some .object, included := some true",
+  "old_note": "도로 및 주차장 조성비용, 체육시설금, 개업비용 일부는 골프장 조성에 들인 비용으로 간주취득에 따른 중과대상이고, 카펫 등 비품은 골프장용 건축물에 부합된 것으로 중과대상이라는 원심을 지지하였다."
+ },
+ {
+  "id": "2001두5316-1",
+  "case": "2001두5316",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20011109, kind := .method, basis := some .standard, proof := some .noProof, noticedAtAcq := some false, priceYear := some .prior",
+  "old_note": "취득일(등기일)에 당해 연도 개별공시지가가 고시되지 않았던 이상 납부기한 안에(1999. 6. 30.) 더 낮은 당해 연도 가격이 고시되었더라도 직전 연도(1998년) 개별공시지가를 적용한 처분은 적법하다. 지방세법은 시가주의를 취하지 않으므로 감정평가액을 과세표준의 기준으로 삼을 수 없고, 무단점유로 사용수익이 제한되어도 과세표준을 감경할 수 없다는 원심"
+ },
+ {
+  "id": "2000두7018-1",
+  "case": "2000두7018",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20001231, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .otherObject, included := some true",
+  "old_note": "법인장부로 공사비가 구분되어 부지매립공사비를 알 수 있으면 그 부지매립공사비가 사실상의 취득가격이다. 호안제방·연료하역부두가 매립지의 조성·유실방지에 필요불가결하거나 편익에 제공되더라도 그 부지가 준공과 동시에 국가에 귀속되는 이상 총 공사비를 면적 비율로 안분한 금액을 취득가격으로 볼 수 없다는 원심을 지지하여 피고의 상고를 기각하였다."
+ },
+ {
+  "id": "2000두6404-1",
+  "case": "2000두6404",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19941231, kind := .scope, acqType := some .original, corp := some true, item := some .landscape, relation := some .otherObject, included := some true",
+  "old_note": "호텔 주변의 조경은 건축물의 부대설비가 아니라 토지의 구성부분이 되는 데 불과하고, 조형물은 호텔 외부 토지에 설치되어 거래상 독립한 권리의 객체성을 유지하며, 모두 과세대상인 건물·구축물·특수한 부대설비가 아니므로 이를 건축물 과세표준에 포함한 처분은 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2001두5521-1",
+  "case": "2001두5521",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20020726, kind := .method, basis := some .nonActual, proof := some .settlement",
+  "old_note": "시행령 제82조의2 제1항 제1호가 판결문을 확정판결문으로 한정하고 화해 등에 의한 것을 제외하므로 재판상 화해의 경우에는 법 제111조 제5항 제3호가 적용되지 않는다. 화해로 취득가액이 밝혀졌으니 그 가액을 과세표준으로 삼아야 한다는 원고 주장을 배척한 원심을 지지하였다. 취득은 2000. 5.경이다."
+ },
+ {
+  "id": "2002두240-1",
+  "case": "2002두240",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20000202, kind := .method, acqType := some .gratuitous, corp := some true, basis := some .actual, proof := some .corpBooks",
+  "old_note": "사실상의 취득가액이 없는 무상취득은 시가표준액으로 과세표준을 산정하여야 하고 법인장부에 기재된 가격을 과세표준으로 삼을 수 없다. 감면신청서에 기재한 가액(장부가액)은 신고가액이 될 수 없으므로 처분 중 시가표준액에 의한 세액을 초과하는 부분은 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2005두11128-1",
+  "case": "2005두11128",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20050104, kind := .method, acqType := some .gratuitous, corp := some false, basis := some .actual, proof := some .otherEvidence, reported := some 1089962175, standard := some 1089962175, actual := some 1312779000",
+  "old_note": "제111조 제5항에 열거된 사유는 사실상의 취득가격에 의할 수 있는 제한적·한정적 요건이므로 그 요건에 해당하지 않는 이상 과세관청이 계약서 등으로 사실상의 취득가격을 입증하여 과세할 수 없다. 신고가액이 시가표준액에 미달하지 않고 제5항 각 호에도 해당하지 않는데 승계 채무 합계액을 과세표준으로 한 처분은 위법하다고 보아 처분을 적법하다고 한 원심을 파기"
+ },
+ {
+  "id": "2007두11399-1",
+  "case": "2007두11399",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20050104, kind := .method, acqType := some .deemedShareholder, basis := some .corpBookTotal",
+  "old_note": "과점주주는 과점주주가 된 때에 법인의 자산을 취득한 것으로 의제되고 과세표준은 취득의제 당시 법인의 자산총액을 기준으로 하며, 결산서 기타 장부에 의할 때에는 취득의제 당시의 장부가액을 기준으로 한다. 감가상각비가 반영되지 않은 재무제표상 취득가액으로 차량의 과세표준을 산정한 처분이 적법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2009두5343-1",
+  "case": "2009두5343",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20061231, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .necessary, included := some true",
+  "old_note": "취득가격에는 물건 자체의 가격은 물론 실제로 그 물건 자체의 가격으로 지급되었다고 볼 수 있거나 그에 준하는 취득절차비용도 간접비용으로 포함된다. 진입도로 공사비 등은 송전철탑 설치공사의 특성상 반드시 설치하거나 지출해야 하는 비용으로 송전철탑 취득에 필요불가결한 준비행위·수반행위에 소요된 것이어서 취득비용에 포함된다는 원심을 지지하였다."
+ },
+ {
+  "id": "2007두17373-1",
+  "case": "2007두17373",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20051231, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .object, beforeAcq := some true, included := some true",
+  "old_note": "건물 신축의 과세표준은 건축공사비와 부대비용의 합계액이고 도급계약에 의한 경우 도급계약상 공사대금이 원칙이다. 원고가 지급한 공사대금 전액이 아파트 취득에 소요된 비용이고 시공사가 내부적으로 충당금을 설정한 것은 공사대금 지급액에 영향이 없으므로 충당금 상당액도 취득가격에 포함된다는 원심을 지지하였다."
+ },
+ {
+  "id": "2007두15643-3",
+  "case": "2007두15643",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20091231, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .otherObject, beforeAcq := some true, included := some true",
+  "old_note": "취득의 대상이 아닌 물건이나 권리에 관한 것이어서 당해 물건 자체의 가격이라고 볼 수 없는 것은 취득시기 이전에 지급원인이 발생·확정된 것이라도 취득가격에 포함되지 않는다. 임시시설물 설치비용은 건물 자체를 취득하기 위하여 지급한 비용으로 볼 수 없어 취득가격에 포함되지 않는다는 원심을 지지하여 피고의 상고를 기각하였다. 신고납부(처분으로 간주)에 그 비용"
+ },
+ {
+  "id": "2009두12150-1",
+  "case": "2009두12150",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20051231, kind := .scope, acqType := some .original, corp := some true, item := some .advertisingSales, relation := some .sale, beforeAcq := some true, included := some true",
+  "old_note": "주택분양보증은 사업주체의 신축건물 취득을 보증하는 제도가 아니라 수분양자에 대한 분양계약 이행을 보증하는 제도이고, 보증을 받지 못해도 건물을 취득할 수 없는 것이 아니며, 수수료는 본질상 분양을 위한 비용으로 기업회계상 판매비와 관리비로 처리된다. 건축물 자체의 가격이나 그에 준하는 취득절차비용 등 간접비용이 아니므로 이를 취득가격에 산입한 처분은 위법하"
+ },
+ {
+  "id": "2009두22034-1",
+  "case": "2009두22034",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20081231, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .sale, included := some true",
+  "old_note": "대리사무보수와 신탁보수는 토지·건축물을 신탁받아 보전·관리하고 분양수입금 등 사업자금을 관리·집행하며 분양현황을 관리하는 업무의 대가이므로 건축에 관한 비용이라기보다 분양에 관한 비용이어서 취득가격에 포함되지 않는다는 원심 판단 부분을 수긍하였다."
+ },
+ {
+  "id": "2009두22034-2",
+  "case": "2009두22034",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20081231, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .unclear, included := some true",
+  "old_note": "용역이 건축물 신축에 필요한 인·허가나 신축 자금 대출에 관한 자문이거나 신축 여부를 결정하기 위한 사업성 검토 등을 포함한다면 신축에 필요불가결한 준비행위로서 취득 전에 이루어진 직·간접 부대비용에 해당할 여지가 있다. 용역의 구체적 내용을 심리하지 않고 전부 취득가격에 포함될 수 없다고 한 원심을 파기환송하였다."
+ },
+ {
+  "id": "2008두17783-1",
+  "case": "2008두17783",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20071231, kind := .method, acqType := some .onerous, basis := some .actual, proof := some .taxNoticeOrInvestigation, reportFiled := some true, reported := some 30000000, actual := some 630000000",
+  "old_note": "부동산거래신고법의 검증은 신고가액이 적정한지만 판정하는 절차이지 신고가액과 다른 실제 거래가격을 밝혀내는 절차가 아니므로, 제5항 제5호는 검증체계에 의하여 적정하다고 판정된 신고가액을 사실상의 취득가격으로 본다는 뜻이다. 실제 거래가격 6억 3천만 원은 신고되거나 검증된 바 없고 실지조사로 밝혀낸 것에 불과하므로 이를 과세표준으로 한 처분은 위법하다고 보"
+ },
+ {
+  "id": "2009두23570-1",
+  "case": "2009두23570",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20081231, kind := .method, acqType := some .onerous, basis := some .reported, proof := some .transactionReport, reportFiled := some true, reportVerified := some false, reported := some 2318177720, standard := some 2318177720, actual := some 400000000",
+  "old_note": "제111조 제5항에 열거된 사유는 제한적·한정적 요건이므로 거래신고를 하였더라도 검증체계에 의한 적정성 검증이 이루어지지 않은 경우는 제5호에 해당하지 않는다. 신고필증을 교부받았다는 사정만으로 검증이 이루어졌다고 볼 수 없어 시가표준액을 과세표준으로 한 신고가 무효가 아니라는 원심을 지지하였다. 매매대금은 4억 원, 원고가 신고한 과세표준은 시가표준액이다"
+ },
+ {
+  "id": "2012두1600-1",
+  "case": "2012두1600",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080320, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .attached, included := some true",
+  "old_note": "건축물을 신축하면서 그에 부합되거나 부수되는 시설물을 함께 설치하면 그 설치비용도 건축물의 취득가격에 포함된다. 터널들은 지하발전소와 분리할 수 없을 정도로 부착·합체되어 일체로서 효용가치를 이루고 독립한 거래 객체가 될 수 없어 부합·부수 시설물이므로 터널 공사비를 포함한 처분이 위법하다고 본 원심을 파기환송하였다(대법원 법리상 적법)."
+ },
+ {
+  "id": "2013두5517-1",
+  "case": "2013두5517",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20091231, kind := .scope, acqType := some .original, corp := some true, item := some .constructionInterest, relation := some .necessary, beforeAcq := some true, included := some true",
+  "old_note": "취득세 과세표준에 산입되는 건설자금이자는 특정차입금의 차입일부터 취득일까지 발생한 이자에서 일시예금 수입이자를 차감하여 산정하고, 특정차입금을 실제 사용하기 전에 미리 차입하였더라도 그 이자는 취득에 소요된 비용이므로 제외할 것이 아니라고 보아 원고의 상고이유를 배척하였다."
+ },
+ {
+  "id": "2013두5517-2",
+  "case": "2013두5517",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20091231, kind := .scope, acqType := some .original, corp := some true, item := some .constructionInterest, beforeAcq := some true, included := some true",
+  "old_note": "수입이자를 차감하지 않아야 한다는 피고 주장은 배척하였으나, 자본화는 이자 발생일(2005. 11. 3.)부터 개시되므로 2006. 1. 24.부터 개시된다고 단정한 원심에는 법리오해가 있다고 하여 피고 패소 부분을 파기환송하였다. 다만 2006. 1. 23. 이전 발생 이자를 산입하지 않는 비과세 관행이 있었는지 심리할 필요가 있다고 하였다. 정당한 산입"
+ },
+ {
+  "id": "2013두5517-3",
+  "case": "2013두5517",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20091231, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .necessary, beforeAcq := some true, included := some true",
+  "old_note": "급여, 상여금, 보험료, 복리후생비, 여비교통비, 차량유지비, 통신비, 수도광열비, 운반비, 도서인쇄비 중 취득일(2007. 9. 6.) 이전에 지출된 금액은 골프장의 취득에 관한 비용이어서 과세표준에 산입되어야 한다는 원심을 지지하였다."
+ },
+ {
+  "id": "2013두11680-1",
+  "case": "2013두11680",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20081231, kind := .method, acqType := some .exchange, corp := some false, basis := some .actual, proof := some .judgment, simpleExchange := some true, unverifiable := some true, reported := some 1193293017, standard := some 1193293017, actual := some 2223134087",
+  "old_note": "판결문·법인장부에 의하여 입증되는 가격이라도 그것이 당해 물건의 사실상의 취득가격이 아니면 과세표준으로 삼을 수 없다. 지분참여약정은 대지지분과 신축상가를 교환하고 차액을 정산하는 교환계약인데 시가감정 없이 가액 차이만 정산하였으므로 사실상의 취득가격이 확인되지 않고, 쟁점금액 15억 원은 등기를 보장받기 위해 받아 두었다가 반환하는 돈일 뿐 취득 대가가 "
+ },
+ {
+  "id": "68누208-1",
+  "case": "68누208",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19730331, kind := .method, acqType := some .onerous, corp := some true, basis := some .actual, standard := some 8094000, actual := some 27970000",
+  "old_note": "원고는 1964. 11.경 부동산을 매수하고 취득신고를 하지 않았고, 피고는 같은 해 12월경 지방세법 제111조 제2항 단서에 따라 과세표준 8,094,000원으로 취득세 178,068원을 부과하였다가 완납 후 1967. 12. 1. 실취득가격 2,797만 원을 기준으로 초과 부분 397,520원을 다시 부과하였다. 대법원은 등록세 과세표준액 산정의 예에"
+ },
+ {
+  "id": "68누207-1",
+  "case": "68누207",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19730331, kind := .method, corp := some true, basis := some .actual, proof := some .taxNoticeOrInvestigation",
+  "old_note": "원고는 1965. 3.에 토지 소유권을 취득하고 1965. 3. 30. 그 위에 건물을 신축하여 취득하였으나 취득신고를 하지 않았다. 대법원은 신고가 없는 경우 등록세 과세표준액 산정의 예에 의한 산정액을 과세표준으로 하여야 하고, 사실상의 취득가격이 이를 초과함이 당국에 의하여 조사·확인되었더라도 초과 부분은 과세할 수 없다고 하여 같은 견해의 원심을 정"
+ },
+ {
+  "id": "77누172-2",
+  "case": "77누172",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19741230, kind := .method, acqType := some .onerous, corp := some true, installment := some true, basis := some .installmentAmount, actual := some 102830000",
+  "old_note": "원고 법인은 1974. 12. 30. 토지를 대금 102,830,000원에 연부로 매수하여 같은 날 제1회 연부금 1,000만 원을 지급하고 잔대금은 1976. 3. 31.부터 1979. 3. 31.까지 4회에 걸쳐 2,320만 원씩 지급하기로 약정하였다. 원심은 1976. 1. 10. 취득세 부과 시 이미 지급된 제1회 연부금 1,000만 원만을 과세표준"
+ },
+ {
+  "id": "80누67-1",
+  "case": "80누67",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19781231, kind := .method, acqType := some .onerous, corp := some false, basis := some .actual",
+  "old_note": "대법원은 당시 지방세법 제130조 제1항, 제111조 제2항에 의한 부동산등록세 과세표준은 과세시가표준액 이상으로서 등기신청인이 신고한 가액이라고 본 원심이 정당하다고 하였다. 실지 취득가액이 시가표준액을 웃돌더라도 시가표준액을 과세표준으로 신고하여 등록세를 납부하였다면 위법이 없고 구 지방세법 제151조에 의한 추징의 여지가 없으며, 실질과세·신의성실·근"
+ },
+ {
+  "id": "82누72-2",
+  "case": "82누72",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19770716, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .otherObject, included := some true",
+  "old_note": "원고는 총도급금액 3,097,055,201원으로 석고처리장 설치공사를 하여 1977. 7. 16. 준공인가를 받았고, 호안제방 등 15,223평은 승인조건에 따라 준공과 동시에 국유로 귀속되었으며 나머지 162,656평을 잡종지로 신규등록하여 취득하였다. 원심은 공사비가 법인장부 등으로 알 수 있고 호안제방이 162,656평 취득에 필요불가결하다고 하더라도"
+ },
+ {
+  "id": "82누151-1",
+  "case": "82누151",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19810122, kind := .scope, acqType := some .onerous, corp := some true, item := some .lateFeeInstallmentInterest, relation := some .object, beforeAcq := some true, included := some true",
+  "old_note": "원고는 1978. 9. 18. 서울특별시로부터 토지를 매수하면서 기한 내 미지급 시 연 2할의 연체료를 가산 지급하기로 약정하였고, 1981. 1. 22. 대지 대금 상당액 7,304,208,258원과 연체료 상당액 1,066,491,543원을 지급하고 소유권이전등기를 하면서 대금 상당액만을 사실상의 취득가격으로 신고하였다. 피고는 연체료를 합산한 금액을 "
+ },
+ {
+  "id": "83누316-1",
+  "case": "83누316",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19840710, kind := .method, corp := some true, basis := some .actual, proof := some .corpBooks",
+  "old_note": "원고가 상가 및 지하주차장 건물의 취득에 따른 신고를 하지 않았더라도 원고 작성의 건설가계정장부에 의하여 취득가액이 입증된 이상 과세표준은 사실상의 취득가액에 의하여야 한다고 판단한 원심이 정당하다고 하였다. 원고의 법리오해·공평과세 원칙 위배 주장을 배척하였다. 취득원인(신축 여부)·취득일·금액은 판결문에 명시되어 있지 않다."
+ },
+ {
+  "id": "83누245-2",
+  "case": "83누245",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19791231, kind := .scope, acqType := some .onerous, corp := some false, item := some .lateFeeInstallmentInterest, relation := some .object, included := some true",
+  "old_note": "원심은 국가나 시 등으로부터 취득한 경우의 사실상의 취득가격은 매매계약서상 매각대금을 의미하고 연체료는 위약벌로서의 지연손해금이어서 포함되지 않는다고 판시하였다. 대법원은 연체료도 취득자가 실질적으로 그 부동산의 취득을 위하여 지급한 금액이므로 사실상의 취득가격의 일부를 이룬다고 하여(82누94, 82누151 참조) 피고의 상고를 받아들여 파기환송하였다. "
+ },
+ {
+  "id": "85누23-1",
+  "case": "85누23",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19850326, kind := .scope, acqType := some .onerous, corp := some true, item := some .lateFeeInstallmentInterest, relation := some .object, included := some true",
+  "old_note": "환송판결의 취지에 따라 연체료는 명목은 연체료이나 취득자인 원고가 실질적으로 토지의 취득을 위하여 지급한 금액으로서 사실상의 취득가격의 일부를 이룬다고 판단한 원심이 정당하다고 하여 원고의 상고를 기각하였다. 등록세 등 추징과세처분 사건이며, 매도인·금액·일자 등 사실관계는 이 판결문에 적혀 있지 않다."
+ },
+ {
+  "id": "85누421-2",
+  "case": "85누421",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19851224, kind := .scope, acqType := some .onerous, corp := some false, item := some .discount, included := some true",
+  "old_note": "대법원은 지방세법 제111조 제1항의 '취득당시의 가액', 제5항의 '사실상의 취득가격'이란 국유재산법 제53조의2 소정의 7할을 공제하지 아니한 원래의 매각가격을 가리킨다고 보아 같은 견해의 원심을 정당하다고 하였다. 나라로부터의 매수(1984. 4. 30. 매수, 1984. 6. 29. 등기)이며 취득시기(잔금지급일)와 금액은 판결문에 없다. cost_"
+ },
+ {
+  "id": "85누430-1",
+  "case": "85누430",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19851224, kind := .scope, corp := some true, item := some .constructionInterest, relation := some .unclear, included := some true",
+  "old_note": "대법원은 제111조 제5항의 취지가 취득을 위하여 실질적으로 투자한 직접·간접의 소요금액 자체를 과세표준으로 삼는 것이므로 취득을 위한 차입금의 이자인 건설자금이자는 간접적으로 투자된 것으로서 과세표준에 합산하여야 한다고 하였다. 원심은 자료 없이 방론으로 이 사건 건설자금이자가 구체적 차입·이자지급 없이 장부상으로만 계상된 것이라 하고, 사실상의 취득가액"
+ },
+ {
+  "id": "87누953-1",
+  "case": "87누953",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19840807, kind := .method, acqType := some .original, corp := some false, basis := some .actual, proof := some .corpBooks, actual := some 374000000",
+  "old_note": "원고는 건물을 신축 취득하고 1984. 2. 28. 과세시가표준액에 의하여 산출한 취득세·등록세·방위세를 자진납부하였는데, 피고는 원고와 홍진종합건설 주식회사 사이 건물공사도급계약의 도급금액이 3억 7,400만 원임이 그 법인장부에 의하여 밝혀졌다 하여 이를 사실상의 취득가액으로 보아 추가 부과하였다. 대법원은 제111조 제2항에 의한 신고를 하였더라도 법"
+ },
+ {
+  "id": "86누703-1",
+  "case": "86누703",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19841211, kind := .method, acqType := some .onerous, corp := some false, installment := some true, basis := some .installmentAmount, actual := some 160300000",
+  "old_note": "원고는 1984. 12. 11. 자기 이름으로 성업공사로부터 주식회사 신탁은행 소유 부동산을 대금 1,603,000,000원에 매수하면서 계약보증금 160,300,000원을 당일 지급하고 나머지는 6개월마다 144,270,000원씩 10회 불입하기로 하는 연부 매매계약을 체결하였고, 피고는 원고가 계약보증금액 상당만큼 연부취득한 것으로 보아 취득세를 부과하"
+ },
+ {
+  "id": "87누836-1",
+  "case": "87누836",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19881220, kind := .method, acqType := some .original, corp := some false, basis := some .actual, proof := some .otherEvidence",
+  "old_note": "피고는 원고의 취득세·방위세 자진신고납부를 부인하고 원고와 현대건설 사이의 도급계약금액에서 비과세대상을 제외한 금액을 과세표준으로 하여 취득세·등록세·방위세를 추가 부과하였다. 원심은 법 제111조 제5항 제3호의 '계약서 및 기타 증서'는 시행령 제82조의2 제4호의 매도증서를 포함하는 매매계약서와 취득신고서에 한하고 공사도급계약서는 포함되지 않는다고 보"
+ },
+ {
+  "id": "86누811-1",
+  "case": "86누811",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19841231, kind := .scope, acqType := some .onerous, corp := some true, item := some .constructionInterest, included := some true",
+  "old_note": "대법원은 부동산 취득을 위한 차입금이 있으면 그 이자(건설자금이자)는 취득을 위하여 간접적으로 투자된 것이어서 과세표준에 합산하여야 한다고 하면서도, 차입금이 있음이 명백히 인정되지 않고 법인의 차입금이 그 부동산 취득에 소요되었는지 분명하지 않은 경우에는 법인세법 제16조 제11호, 시행령 제33조 제6항, 시행규칙 제12조 제3항을 준용하여 계산한 건설"
+ },
+ {
+  "id": "88누2809-1",
+  "case": "88누2809",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19900710, kind := .scope, acqType := some .original, item := some .other, included := some true",
+  "old_note": "소외 회사는 건물 중 자기 지분은 건축주로서, 원고 지분은 수급인으로서 신축공사를 하였고, 소외 회사 장부상 신축공사비는 1,598,534,820원이나 원고로부터는 약정도급금액 602,700,000원과 부가가치세 60,270,000원 합계 662,970,000원만 수령하였다. 원심은 실제 소요공사비를 절반씩 부담하기로 한 약정이나 도급금액 증감합의가 없으므"
+ },
+ {
+  "id": "91누12660-1",
+  "case": "91누12660",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19881231, kind := .scope, acqType := some .onerous, corp := some true, item := some .other, relation := some .attached, included := some true",
+  "old_note": "원심은 집합건물의 구조상 공용부분은 전유부분에 대한 부가물 또는 종물의 성질을 가지므로 공용부분 공유지분 취득 비용을 별도로 산정할 수 있더라도 전유부분을 취득하기 위하여 지급하여야 할 일체의 비용에 포함되고, 분양한 건설회사의 법인장부에 나타난 분양가격 전부가 사실상의 취득가격으로서 등록세 과세표준이 된다고 하여 원고의 주장을 배척하였다. 대법원은 원심이"
+ },
+ {
+  "id": "91누9701-1",
+  "case": "91누9701",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19920508, kind := .method, acqType := some .onerous, corp := some true, basis := some .actual, proof := some .corpBooks, actual := some 650000000",
+  "old_note": "원심은 소외인 1인이 지배하는 원고 회사에 부동산을 현물출자하면서 매매 형식을 빌린 것이어서 장부상 가액 650,000,000원에 의한 거래가 이루어지지 않았으므로 이를 사실상 취득가액이라 할 수 없고 '그 과세표준액인 금 309,660,600원'에 의하여 취득세 등을 계산하여야 한다고 판단하였다. 대법원은 특별히 취득가액을 조작하였다고 인정되지 않는 한 "
+ },
+ {
+  "id": "93누6690-1",
+  "case": "93누6690",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930713, kind := .scope, acqType := some .original, corp := some true, item := some .other, relation := some .object, beforeAcq := some false, included := some true",
+  "old_note": "대법원은 가사용 승인을 받은 경우 가사용 승인일이 취득일이고 사실상의 취득가격은 취득시기 이전에 지급하였거나 지급하여야 할 일체의 비용이므로, 가사용 승인을 받아 사용한 건물 부분의 과세표준에는 가사용 승인일 이전에 지급한 비용만 포함시켜야 하고 그 후 준공검사일까지 그 건물 부분에 추가로 소요된 비용을 포함시켜서는 안 된다고 하였다. 같은 취지의 원심(원"
+ },
+ {
+  "id": "95누4155-1",
+  "case": "95누4155",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19931231, kind := .scope, acqType := some .onerous, corp := some true, item := some .relocationCompensation, relation := some .otherObject, beforeAcq := some true, included := some true",
+  "old_note": "대법원은 취득가격에는 당해 물건 자체의 가격(직접비용)과 실제로 당해 물건 자체의 가격으로 지급되었다고 볼 수 있거나 그에 준하는 취득절차비용(간접비용)이 포함되나, 취득의 대상이 아닌 물건이나 권리에 관한 것은 취득시기 이전에 지급원인이 발생·확정되었더라도 포함되지 않는다고 하였다. 토지보상금은 직접비용으로 취득가격에 포함되나 지장물보상금 및 이주비 등 "
+ },
+ {
+  "id": "95누1491-1",
+  "case": "95누1491",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19951231, kind := .method, acqType := some .onerous, corp := some false, basis := some .actual, proof := some .certifiedContract",
+  "old_note": "대법원은 법 제111조 제5항 및 제6항의 취득은 취득자의 신고에 관계없이 사실상의 취득가액을 과세표준으로 정한다는 규정이므로, 제2항에 의한 신고를 하였더라도 그 후 제5항·제6항 소정의 문서 등에 의하여 사실상의 취득가액이 입증되면 그 가액으로 과세표준이 정하여진다고 하였다. 제6항이 신고가 없거나 신고가액이 과세시가표준액에 미달한 경우에 한하여 적용된"
+ },
+ {
+  "id": "97누10178-2",
+  "case": "97누10178",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19950820, kind := .method, acqType := some .onerous, corp := some true, basis := some .actual, proof := some .corpBooks",
+  "old_note": "대법원은 법 제111조 제5항 제3호, 시행령 제82조의2 제1항 제2호에 의하면 법인장부에 의하여 사실상의 취득가격이 입증되는 경우 취득자의 신고와 관계없이 그 사실상의 취득가격을 과세표준으로 정하도록 되어 있고, 원심이 확정한 바에 의하면 이 사건 부동산은 원고 법인의 원장에 의하여 사실상의 취득가격이 입증되므로 과세시가표준액을 과세표준으로 정할 수 없"
+ },
+ {
+  "id": "97누10178-3",
+  "case": "97누10178",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19950820, kind := .scope, acqType := some .onerous, corp := some true, item := some .other, relation := some .object, included := some true",
+  "old_note": "대법원은 취득가격에는 취득시기 이전에 지급원인이 발생·확정된 것으로서 당해 물건 자체의 가격과 그에 준하는 취득절차비용이 포함되고 다른 물건이나 권리에 관하여 지급된 것은 포함되지 않는다고 한 다음, 담합입찰비는 낙찰가격을 저감시키는 데 지급 목적이 있어 실질적으로 부동산 취득 대가의 일부이고 다른 물건이나 권리에 관하여 지급된 것이 아니므로 사실상의 취득"
+ },
+ {
+  "id": "2014두46935-1",
+  "case": "2014두46935",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20101231, kind := .scope, acqType := some .onerous, corp := some true, item := some .constructionInterest, relation := some .unclear, included := some true",
+  "old_note": "대법원은 취득에 사용할 목적으로 직접 차입한 자금의 이자는 과세표준에 포함되지만, 그 밖의 목적으로 차입한 자금의 이자는 자본화하여 취득가격에 반영하는 등 특별한 사정이 없는 한 취득을 위하여 간접적으로 소요되어 실질적으로 투자된 것으로 볼 수 있어야 합산할 수 있고 그 증명책임은 과세관청에 있다고 하였다. 원고는 이자를 자본화한 바 없고 피고 제출 증거로"
+ },
+ {
+  "id": "2016두61907-1",
+  "case": "2016두61907",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101231, kind := .scope, acqType := some .original, corp := some true, item := some .mandatoryCharge, relation := some .necessary, included := some true",
+  "old_note": "원심은 이 부담금들이 도시개발사업으로 조성된 대지에 건축물을 신축하기 위한 준비행위 또는 수반행위에 필수적으로 소요된 비용이고, 조합이 납부하였으나 원고들이 체비지 제공으로 부담한 것이므로 원고들 소유 부지 면적에 해당하는 부분은 필수불가결하게 지급된 간접비용이라고 보아 건축물 신축 과세표준에 포함시킨 처분이 적법하다고 판단하였다. 대법원은 이유 설시에 일"
+ },
+ {
+  "id": "2016두61907-2",
+  "case": "2016두61907",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101231, kind := .scope, acqType := some .deemedChange, corp := some true, item := some .mandatoryCharge, relation := some .necessary, included := some true",
+  "old_note": "원심은 이 부담금들이 부지의 지목을 변경하기 위해 의무적으로 부담해야 할 비용이고 원고들이 체비지 제공으로 부담한 것이므로 지목변경을 위하여 필수불가결하게 지급된 간접비용이라고 보아 지목변경 과세표준에 포함시킨 처분이 적법하다고 판단하였고, 대법원은 그 결론을 수긍하였다. 원고는 주식회사 외 1인이고 나머지 1인이 법인인지는 판결문에 없다."
+ },
+ {
+  "id": "2017두35844-1",
+  "case": "2017두35844",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101231, kind := .scope, acqType := some .original, corp := some true, item := some .mandatoryCharge, relation := some .necessary, included := some true",
+  "old_note": "원심은 이 부담금들이 도시개발사업으로 조성된 대지에 건축물을 신축하기 위한 수반행위에 소요된 필수적 간접비용이고, 조합이 납부하였으나 원고가 체비지 제공으로 부담한 것이므로 아파트 신축 과세표준에 포함시킨 처분이 적법하다고 판단하였다. 대법원은 간접비용의 범위 및 도시개발사업에 관한 법리오해가 없다고 수긍하였다. 취득일·금액은 판결문에 없다."
+ },
+ {
+  "id": "2017두35844-2",
+  "case": "2017두35844",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101231, kind := .scope, acqType := some .deemedChange, corp := some true, item := some .mandatoryCharge, relation := some .necessary, included := some true",
+  "old_note": "원심은 이 부담금들이 토지의 지목을 변경하기 위해 의무적으로 부담해야 하는 간접비용이고 원고가 체비지 제공으로 부담한 것이므로 지목변경 과세표준에 포함시킨 처분이 적법하다고 판단하였고, 대법원은 이를 수긍하였다."
+ },
+ {
+  "id": "2017두35844-4",
+  "case": "2017두35844",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101231, kind := .scope, acqType := some .deemedChange, corp := some true, item := some .landscape, beforeAcq := some true, included := some true",
+  "old_note": "원심은 토지 지상에 건축물 공사가 수반되는 경우 해당 토지가 건축물 부속토지로서의 기능을 갖추게 되는 시점에 비로소 지목이 사실상 변경되고, 이 사건 토지는 아파트가 완공됨으로써 주된 용도가 사실상 대지로 변경되었으므로 그 전에 이미 지급되거나 지급원인이 발생한 조경공사비는 지목변경 과세표준에 포함되어야 한다고 판단하였다. 대법원은 지목의 사실상 변경에 관"
+ },
+ {
+  "id": "2019두45074-1",
+  "case": "2019두45074",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170725, kind := .scope, acqType := some .exchange, item := some .other, beforeAcq := some true, included := some true",
+  "old_note": "원고는 교환으로 내준 부동산의 감정평가액 5,743,407,000원을 과세표준으로 신고·납부한 뒤, 취득한 부동산의 감정평가액 3,097,556,000원이 과세표준이라며 경정청구를 하였고 피고가 거부하였다. 대법원은 감정평가 차액은 원고가 상대방에게 증여한 것으로 취득 부동산을 취득하는 데 들었다고 할 수 없어 과세표준은 취득 부동산의 감정평가액 상당이고,"
+ },
+ {
+  "id": "2022두42402-1",
+  "case": "2022두42402",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20181231, kind := .scope, acqType := some .onerous, item := some .other, included := some true",
+  "old_note": "대법원은 시행령 제18조 제1항 제5호의 ‘취득자 조건 부담액과 채무인수액’은 당사자의 약정에 따른 것만을 의미하는데 체납관리비는 법률의 규정에 따라 승계된 것이어서 제5호에 해당하지 않고, 경매 구분건물과 대가관계에 있다고 보기 어려우며 취득하기 위하여 인수한 채무가 아니라 취득함에 따라 비로소 부담하게 된 채무에 불과하여 제7호의 준하는 비용에도 해당하"
+ },
+ {
+  "id": "2025두34052-1",
+  "case": "2025두34052",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20191231, kind := .scope, acqType := some .original, item := some .other, relation := some .sale, included := some true",
+  "old_note": "원심은 이 부분이 시행령 제18조 제2항 제1호·제5호의 ‘취득하는 물건의 판매를 위한 광고선전비 등의 판매비용과 그와 관련한 부대비용’ 또는 ‘그에 준하는 비용’으로 봄이 타당하다는 등의 이유로 취득가격에서 제외되어야 한다고 판단하였고, 대법원은 이를 정당하다고 수긍하였다. 총회 관련 비용과 대의원회의비에 관한 판단 내용은 대법원 판결문에 나타나 있지 않"
+ },
+ {
+  "id": "2025두34052-2",
+  "case": "2025두34052",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20191231, kind := .scope, acqType := some .original, item := some .advertisingSales, relation := some .sale, included := some true",
+  "old_note": "원심은 원고가 아파트 분양을 위해 신문광고를 하고 광고대행업자를 선정하는 과정에서 지출한 판매비가 시행령 제18조 제2항 제1호·제5호에 따라 취득가격에 포함된다고 볼 수 없다고 판단하였고, 대법원은 이를 수긍하였다. 경정거부처분 취소 사건으로, 원고가 과세표준에서 제외를 구한 항목이다. 재건축 건축물의 취득일·금액은 판결문에 없고, 조합이 법인이라는 기재"
+ },
+ {
+  "id": "2025두34052-3",
+  "case": "2025두34052",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20191231, kind := .scope, acqType := some .original, item := some .attachedFixture, relation := some .otherObject, included := some true",
+  "old_note": "원심은 음향시설 및 주방시설이 건축물과 분리할 수 없을 정도로 부착·합체되어 일체로서 효용가치를 이루고 있다고 볼 수 없는 이상 그 설치 비용은 취득가격에 포함되어서는 안 된다고 판단하였고, 대법원은 구 지방세법 제7조 제3항 등에 관한 법리오해가 없다고 수긍하였다. 법원이 건축물과 일체를 이루지 않는 시설이라고 인정하였으므로 cost_relation을 o"
+ },
+ {
+  "id": "2025두34052-4",
+  "case": "2025두34052",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20191231, kind := .scope, acqType := some .original, item := some .other, relation := some .necessary, included := some true",
+  "old_note": "원심은 종전 부동산 취득비용은 재건축 건축물을 취득하기 위해 필수적으로 발생하는 비용으로 봄이 타당하다는 등의 이유로 과세표준에서 제외되어야 한다는 원고 주장을 배척하였고, 대법원은 이를 정당하다고 수긍하였다. 경정거부처분 취소 사건으로, 원고가 과세표준에서 제외를 구한 항목이다. 재건축 건축물의 취득일·금액은 판결문에 없고, 조합이 법인이라는 기재도 없다"
+ },
+ {
+  "id": "2026두30758-1",
+  "case": "2026두30758",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20211231, kind := .method, acqType := some .deemedShareholder, corp := some true, basis := some .corpBookTotal, proof := some .corpBooks",
+  "old_note": "원심은 피고가 간주취득세 과세표준을 부동산의 취득원가를 기준으로 산정한 것이 타당하고, 원고가 차감을 주장하는 평가충당금은 산정의 적정성을 뒷받침할 객관적 자료가 없어 신빙할 수 없다고 판단하였다. 대법원은 '신고가액이 장부가액보다 우선함이 원칙'이라는 원심의 전제는 적절하지 않다고 하면서도, 신고가액이 과다하게 신고되었다는 주장으로 선해하더라도 평가충당금"
+ }
+]

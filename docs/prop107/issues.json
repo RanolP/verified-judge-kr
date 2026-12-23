@@ -1,0 +1,266 @@
+[
+ {
+  "id": "2004두8767-1",
+  "case": "2004두8767",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20010501, role := some .trustee, registeredOwner := some true, trust := some true",
+  "old_note": "과세기준일 현재 신탁등기 없이 수탁자인 파산자 회사 명의로 보존등기되었거나 건축물관리대장에 그 소유로 등재된 구분점포에는 위탁자 납세의무 특례(제182조 제5항)가 적용되지 않으므로, 원칙 규정(제1항)에 따라 과세대장상 소유자인 파산자 회사가 납세의무자라고 본 원심을 수긍하였다. 실질과세원칙 위반 주장도 배척하였다."
+ },
+ {
+  "id": "2004두8767-2",
+  "case": "2004두8767",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20010501, role := some .trustee, registeredOwner := some true, trust := some true",
+  "old_note": "249개 구분점포는 과세기준일보다 1년 이상 지난 2002. 10. 17. 보존등기되고 2003. 5. 19. 신탁 취지 경정등기가 되었으므로, 과세기준일에는 미등기 상태였고 경정등기의 소급효가 없는 한 부과처분에 영향이 없다고 본 원심을 수긍하였다."
+ },
+ {
+  "id": "2005두15045-1",
+  "case": "2005두15045",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20030601, role := some .other, registeredOwner := some false, actualOwner := some true",
+  "old_note": "토지 매수인인 원고가 지상 건물에 관하여 무상양여계약을 체결하고 소유권이전청구권 가등기를 마쳤다면, 과세기준일 현재 철거되지 않은 건물의 사용·수익·처분권은 원고에게 있어 사실상 소유자이고 담보 목적이라도 달리 볼 수 없다. 증여의 실질이 없다며 사실상 소유자가 아니라고 본 원심을 법리오해로 파기하였다."
+ },
+ {
+  "id": "2005두2261-2",
+  "case": "2005두2261",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20061109, role := some .other, registeredOwner := some false, actualOwner := some false",
+  "old_note": "각 과세기준일 현재 재산세과세대장에 원고가 1/2 지분 소유자로 등재되어 있지 않고, 원시취득자는 종전 건축주이며 건축주명의변경·사용승인신청만으로 지분을 승계취득하였다고 볼 수 없어 사실상 소유자가 아니므로 재산세 부과처분이 위법하다고 본 원심을 수긍하였다."
+ },
+ {
+  "id": "2007두160-3",
+  "case": "2007두160",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20081113, role := some .registeredOwner",
+  "old_note": "제182조 제1항 본문은 보유재산의 가치를 담세력으로 보는 재산세 본질에 맞추고 징수 효율을 높이기 위한 입법형성권 범위 내의 조항이므로 위헌·위법이 아니며, 이에 따른 부과처분이 위법하다는 주장을 배척하였다. 원고의 구체적 소유관계 사실은 판결문에 나타나지 않는다."
+ },
+ {
+  "id": "2009두8045-1",
+  "case": "2009두8045",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20070601, role := some .registeredOwner, registeredOwner := some true",
+  "old_note": "철도자산은 철도건설사업 완공 또는 단위사업 종료로 공용이 개시되면 등기·대장상 명의와 무관하게 소유권이 국가에 귀속되어 공단은 납세의무를 지지 않는다. 공용개시 시점을 심리하지 않고 공단이 소유자로 등재되어 있다는 이유만으로 처분이 적법하다고 본 원심을 심리미진·법리오해로 파기환송하였다."
+ },
+ {
+  "id": "2010두26223-1",
+  "case": "2010두26223",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20120510, role := some .truster, registeredOwner := some false, actualOwner := some false, trust := some true",
+  "old_note": "신탁법에 의하여 수탁자 명의로 등기된 신탁재산은 제183조 제2항 제5호에 따라 위탁자가 납세의무자이고, 실질적 관리처분권과 수익이 수익자에게 귀속되는 특약이 있어도 수익자에게 납세의무가 있다고 할 수 없다. 실질은 매도라며 위탁자에 대한 처분을 위법하다고 본 원심을 법리오해로 파기환송하였다."
+ },
+ {
+  "id": "2010두4964-1",
+  "case": "2010두4964",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20121213, role := some .heir, actualOwner := some true",
+  "old_note": "국가 명의 원인무효 보존등기 상태에서 국가가 도로로 사용해 왔더라도, 사정명의인의 상속인인 원고가 말소등기청구소송에서 진정한 소유자로 확정된 이상 판결 확정 전 과세기간에 대하여도 사용·수익·처분권능을 행사할 수 있는 지위에 있어 사실상 소유자에 해당한다. 원고를 납세의무자로 본 원심을 수긍하였다. 과세기준일별 등기 명의는 명시되지 않아 registered"
+ },
+ {
+  "id": "2010두9105-1",
+  "case": "2010두9105",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20121213, role := some .heir, actualOwner := some true",
+  "old_note": "국가 명의 원인무효 보존등기 상태에서 국가가 도로로 사용해 왔더라도, 사정명의인의 상속인인 원고가 말소등기청구소송에서 진정한 소유자로 확정된 이상 판결 확정 전 과세기간에 대하여도 사용·수익·처분권능을 행사할 수 있는 지위에 있어 사실상 소유자에 해당한다. 토지분 재산세 납세의무자로서 종합부동산세 납세의무가 있다고 본 원심을 수긍하였다. 과세기준일별 등기 "
+ },
+ {
+  "id": "2013두15675-1",
+  "case": "2013두15675",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20140424, role := some .buyer, registeredOwner := some false, actualOwner := some false, paid := some false",
+  "old_note": "제183조 제2항 제4호는 연부매수자가 재산을 무상으로 독자적으로 사용·수익할 권리를 부여받은 경우에 한하여 사실상 소유자와 유사한 담세력을 인정하는 규정이다. 원고가 받은 토지사용승인은 건축허가에 필요한 범위의 제한적 이용 승낙에 불과하여 사용권을 무상으로 부여받은 것이 아니므로 2010년분 재산세 부과가 위법하다고 본 원심을 수긍하였다."
+ },
+ {
+  "id": "2012두26852-1",
+  "case": "2012두26852",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20050601, role := some .trustee, actualOwner := some true, trust := some true",
+  "old_note": "신탁등기가 없으면 위탁자 특례(제183조 제2항 제5호)가 적용되지 않아 제183조 제1항의 사실상 소유자가 납세의무자인데, 수탁자 앞으로 소유권이전등기가 되면 소유권이 수탁자에게 완전히 이전되므로 사실상 소유자는 수탁자다. 위탁자(조합원)를 사실상 소유자로 본 원심은 법리오해이나, 위탁자별 과세표준 산정 없이 부과한 처분이 정당세액 산출 불가로 전부 위법"
+ },
+ {
+  "id": "81누199-2",
+  "case": "81누199",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19820323, role := some .registeredOwner, registeredOwner := some true",
+  "old_note": "구 지방세법 제182조 제1호·제2호는 납기개시일 현재 토지·건축물 과세대장에 등재된 소유자를 납세의무자로 하므로, 임차인이 공장을 신설한 경우에도 공장화된 건물부분과 그 비율의 대지부분에 대해 소유자인 원고들에게 재산세를 중과할 수 있다고 본 원심을 수긍하였다. 쟁점의 중심은 중과세율(제188조 제2항) 적용이며, 납세의무자는 과세대장상 소유자로 전제되었"
+ },
+ {
+  "id": "87누878-1",
+  "case": "87누878",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19860516, role := some .other, registeredOwner := some false",
+  "old_note": "구 지방세법 제182조 제2호는 납기개시일 현재 건축물 과세대장에 등재된 소유자를 납세의무자로 규정한 취지이므로, 납기개시일(1986.5.16.) 당시 과세대장에 등재된 자료가 없는(1986.7.1. 대장 작성) 건물에 대해서는 준공 여부를 따질 필요 없이 건축자에게 재산세를 부과할 수 없다고 하여 처분이 위법하다는 원심을 유지하였다. 당시 법은 사실상 소"
+ },
+ {
+  "id": "92누8163-1",
+  "case": "92누8163",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19930427, role := some .trustee, registeredOwner := some true, actualOwner := some true, trust := some true",
+  "old_note": "원심은 신탁원부에 위탁자가 공시되어 있으므로 사실상 소유자는 위탁자인 조합원들이라며 부과처분을 취소하였으나, 대법원은 신탁법상 신탁관계가 설정되면 신탁재산은 수탁자에게 귀속되므로 종합토지세는 수탁자를 상대로 부과하여야 하고, 원고 조합(1989.7.31. 신탁 등기)이 사실상 소유자로서 납세의무가 있다며 원심을 파기환송하였다."
+ },
+ {
+  "id": "93누22043-1",
+  "case": "93누22043",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19910501, role := some .seller, registeredOwner := some true, actualOwner := some true, paid := some false",
+  "old_note": "제182조 제1항 단서는 양수인이 잔대금을 지급해 사실상 취득한 시점에 권리변동이 생긴 것으로 보는 취지인데, 피분양자의 사실상 잔금지급일은 융자금 대환일(1991.5.29.부터)이므로 과세기준일 현재 잔금이 완납되었다고 볼 수 없어 과세대장상 소유자인 분양회사(원고)가 납세의무를 진다고 한 원심을 수긍하였다. 입주·임대·취득세 자진신고납부만으로 피분양자가"
+ },
+ {
+  "id": "94누13831-2",
+  "case": "94누13831",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19950523, role := some .buyer, actualOwner := some true, paid := some true",
+  "old_note": "제234조의9의 사실상 소유자가 되는 취득시기는 취득세의 취득시기 규정(시행령 제73조)을 준용하여 유상승계취득의 경우 계약상 잔금지급일로 보므로, 대금을 완불한 원고는 사후 면적 증가분 정산금 지급과 무관하게 잔금지급일인 1991.9.25. 토지를 취득하였다는 원심을 수긍하였다. 과세기준일 자체는 판결문에 명시되지 않았다."
+ },
+ {
+  "id": "93누1022-1",
+  "case": "93누1022",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19910601, role := some .other, actualOwner := some false",
+  "old_note": "[전원합의체] '사실상 소유자'란 공부상 등재 여부를 불문하고 실질적인 소유권을 가진 자인데, 시행자는 환지처분 공고일까지 사업 시행을 위해 체비지예정지를 일시 관리하는 지위에 있을 뿐이어서 사실상 소유자가 아니라고 하여, 결론에서 같은 원심을 유지하였다. 반대의견(5인)은 시행자가 사용수익·처분권을 가진 경제적 소유자로서 사실상 소유자라고 보았다."
+ },
+ {
+  "id": "93누1022-2",
+  "case": "93누1022",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19910601, role := some .user, actualOwner := some false, ownerUnknown := some false",
+  "old_note": "사용자 과세는 소유권 귀속 자체에 분쟁이 생겨 소송 중이거나 공부상 소유자가 생사불명·행방불명되어 오랫동안 관리되지 않는 토지 등 '소유권의 귀속이 분명하지 아니하여 사실상 소유자를 확인할 수 없는 경우'에 한하는데, 시행자가 처분하지 않고 관리 중이고 환지처분 공고 전인 이 사건 토지는 이에 해당하지 않고 시행자는 일시 관리자에 불과하여 '사용자'도 아니"
+ },
+ {
+  "id": "97누4203-1",
+  "case": "97누4203",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19971010, role := some .registeredOwner, registeredOwner := some true, actualOwner := some true",
+  "old_note": "원심은 밀양향교가 독자적으로 토지를 사용·임대하며 실질적 소유권능을 행사하므로 사실상 소유자는 향교이고 원고재단은 형식적 명의자에 불과하다고 하였으나, 대법원은 향교재산법상 향교재산은 향교재단에 귀속되어 재단이 사용·수익·처분의 실질적 소유권능을 가지므로 사실상 소유자는 향교재단이라며 원심을 파기환송하였다."
+ },
+ {
+  "id": "98두14549-2",
+  "case": "98두14549",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19960601, role := some .other, actualOwner := some true",
+  "old_note": "사실상 소유자가 되는 취득시기는 시행령 제73조를 준용하며, 매립 원시취득도 같으므로 준공인가 전 사용허가를 받은 경우 그 허가일(1996.5.16.)이 취득시기이다. 따라서 과세기준일(1996.6.1.) 현재 원고는 사실상 소유자로서 납세의무자라는 원심을 수긍하였다."
+ },
+ {
+  "id": "98두13140-1",
+  "case": "98두13140",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19991012, role := some .other, registeredOwner := some false, reported := some false, actualOwner := some false",
+  "old_note": "원심은 원고를 사실상 소유자로 오신할 객관적 사정이 있어 하자가 명백하지 않다며 무효가 아니라고 했으나, 대법원은 소유권 변동 신고나 직권등재·통지 자료가 없어 피고가 원고를 사실상 소유자로 인정한 것이 아니라 소유자로 오인한 것이고, 과세기준일 현재 등기부상 소유자가 원고가 아니므로 하자가 외관상 명백하다며 원심을 파기환송하였다(예비적 청구 부분도 함께 "
+ },
+ {
+  "id": "98두11458-2",
+  "case": "98두11458",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19970501, role := some .buyer, registeredOwner := some true, actualOwner := some true",
+  "old_note": "제182조 제1항은 원칙적으로 과세대장상 소유자에게, 대금 완납 등 실질적 소유권 변동이 있으면 사실상 소유자에게 과세하는 취지인데, 사해행위취소와 원상회복은 채권자와 수익자 사이에서만 효력이 있고 채무자가 직접 권리를 취득하지 않으므로, 매매계약 취소·등기말소 판결이 1997.4.18. 확정되었더라도(근저당권 때문에 말소등기도 되지 않음) 1997년 과세"
+ },
+ {
+  "id": "99두5580-1",
+  "case": "99두5580",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20010209, role := some .user, actualOwner := some false, paid := some false, ownerUnknown := some false",
+  "old_note": "공사 중단 당시 공정(약 90%)에 비추어 아파트는 건축주인 분양회사가 원시취득한 소유이고, 과세기준일 전에 분양대금 정산으로 잔금지급의무가 소멸했음이 입증되어야 수분양자가 제182조 제1항 단서의 사실상 소유자가 될 수 있을 뿐, 회사가 도산해 유명무실하거나 수분양자가 입주·점유하며 권리자 행세를 한다는 사정만으로 제2항의 '소유권 귀속이 분명하지 아니하"
+ },
+ {
+  "id": "2002두6361-1",
+  "case": "2002두6361",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20031128, role := some .seller, registeredOwner := some false, actualOwner := some false",
+  "old_note": "사실상 소유자는 공부상 등재 여부를 불문하고 실질적 소유권을 가진 자이고, 체비지 매수인은 인도 또는 체비지대장 등재 중 하나를 갖추면 물권유사의 사용수익권과 처분권능을 취득한다. 원고가 1996.11.9. 체비지대장 명의를 매수인들로 변경하였고, 잔대금 미지급으로 1998.11.26.경 해제하였으나 매수인들이 원상회복을 거절하여 1999.10.14. 판결"
+ },
+ {
+  "id": "2014두2980-1",
+  "case": "2014두2980",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20161229, role := some .other, registeredOwner := some false, actualOwner := some false",
+  "old_note": "피고는 2007~2012년분 재산세를 재건축조합(원고)에 부과하였다. 조합원들은 분양대금을 모두 납부하고 가처분결정에 따라 입주한 뒤 보존등기를 마쳤다. 대법원은 주택조합은 조합원에게 소유권을 취득시킬 의무를 부담하고 건축물대장상 최초 소유자인 조합원의 보존등기를 막을 수 없으며 취득세 법리와 재산세의 수익세적 성격에 비추어 특별한 사정이 없는 한 사실상 "
+ },
+ {
+  "id": "2014두2980-2",
+  "case": "2014두2980",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20161229, role := some .other, registeredOwner := some false, actualOwner := some false",
+  "old_note": "원심은 원고가 조합원들이 분양받기로 확정될 때까지 아파트를 잠정적으로 관리하고 있을 따름이어서 제107조 제3항의 사용자가 아니라고 판단하였고, 대법원은 재산을 일시 관리하는 자는 사용자에 해당하지 않는다는 법리에 따라 이를 수긍하였다. 소유권 귀속 불분명 요건 충족 여부는 따로 판단하지 않았다."
+ },
+ {
+  "id": "2016두56790-1",
+  "case": "2016두56790",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20170309, role := some .other, actualOwner := some true",
+  "old_note": "원심은 도시개발법 제36조 제1항·제3항에 따라 종전 토지 소유자가 환지예정지에 종전과 같은 권리를 행사하고 이를 사실상 처분할 수 있다는 점 등을 들어 원고들이 과세기준일 현재 환지예정지를 사실상 소유하고 있는 자라고 판단하였고, 대법원은 이 부분 상고이유를 배척하였다. 파기 사유는 재처분금지(쟁점 2)이다."
+ },
+ {
+  "id": "2016두50846-1",
+  "case": "2016두50846",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20130601, role := some .truster, registeredOwner := some false, trust := some true",
+  "old_note": "토지는 하나다올신탁 명의로 신탁등기되어 있었고, 원심은 원고(미인가 지역주택조합)를 제107조 제2항 제5호의 실질적 위탁자로서 납세의무자로 보아 원고 단위로 합산한 처분을 적법하다고 하였다. 대법원은 과세기준일 현재 원고 앞으로 소유권이전등기가 된 적이 없으므로 원고와 조합원들 사이에서 신탁재산으로 편입되지 않았다며, 이유설시는 부적절하나 결론을 수긍하였"
+ },
+ {
+  "id": "2017두32142-1",
+  "case": "2017두32142",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20130601, role := some .truster, registeredOwner := some false, trust := some true",
+  "old_note": "종합부동산세 사건이나 합산 단위가 재산세 납세의무자이다. 원심은 원고를 제107조 제2항 제5호의 실질적 위탁자인 납세의무자로 보아 원고 단위 하나의 과세표준으로 산정한 처분이 적법하다고 하였다. 대법원은 과세기준일 현재 원고 앞으로 소유권이전등기가 없어 원고·조합원 사이 신탁재산으로 편입되지 않았다며 원심 결론을 수긍하였다(이유설시 부적절 지적). 201"
+ },
+ {
+  "id": "2023두30529-1",
+  "case": "2023두30529",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20230427, role := some .other, actualOwner := some true",
+  "old_note": "대법원은 2016두56790을 인용하여 종전 토지 소유자가 과세기준일 당시 환지예정지를 사실상 소유하는 자로서 재산세 납세의무를 진다고 밝혔다. 이는 다툼의 전제로 설시된 것이고, 실제 쟁점은 과세대상 구분(쟁점 2)이다."
+ },
+ {
+  "id": "2023두37315-1",
+  "case": "2023두37315",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20230818, role := some .other, actualOwner := some true",
+  "old_note": "원고는 매립지의 실질적 소유자는 국가라고 주장하였다. 원심은 토지가 농업생산기반시설 등이 아니어서 원고가 사업시행자·매립면허취득자로서 소유권을 취득하였고, 국가의 관여는 공공성의 징표일 뿐이라며 원고가 법률상·실질상 소유자로서 납세의무자라고 판단하였으며 대법원은 이를 수긍하였다."
+ },
+ {
+  "id": "2022두67630-1",
+  "case": "2022두67630",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20210601, role := some .truster, registeredOwner := some false, trust := some true",
+  "old_note": "원고들은 부동산을 대표자·배우자 등에게 신탁한 직후 10만 원에 위탁자 지위를 친인척 등에게 이전하였고, 수탁자들은 최종 양수인이 납세의무자라고 신고하였다. 원심은 이전이 과세기준일 직전 오로지 조세회피 목적의 가장행위라 보아 원고들이 여전히 위탁자로서 납세의무를 진다고 하였고 대법원은 이를 수긍하였다. 수탁자들의 납세의무자 신고는 있었으나 결론에 영향이 "
+ },
+ {
+  "id": "2022두67630-2",
+  "case": "2022두67630",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20210601, role := some .registeredOwner, registeredOwner := some true, actualOwner := some true, trust := some false",
+  "old_note": "2021. 5. 24. 신탁계약 해지 후 2021. 5. 31. 원고 명의 소유권이전등기가 되어 과세기준일 현재 소유자이므로 납세의무자라는 원심 판단에 대해, 위 원고들이 상고장·상고이유서에 불복 이유를 기재하지 않아 상고가 기각되었다."
+ }
+]
