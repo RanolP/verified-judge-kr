@@ -1,0 +1,55 @@
+{
+ "area": "gift45",
+ "title": "명의신탁재산의 증여의제 (상속세 및 증여세법 제45조의2, 구 제41조의2·제43조, 구 상속세법 제32조의2)",
+ "lean_ns": "VJK.Gift.NomineeTrust",
+ "lean_dir": "VerifiedJudgeKr/Gift/NomineeTrust",
+ "rules_module": "VerifiedJudgeKr.Gift.NomineeTrust.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "deemed": ["Deemed w", "Recorded w", "¬ NoAvoidance w", "NewTrust w"],
+  "notDeemed": ["¬ Deemed w", "Excepted w", "Unilateral w", "Repeated w", "Returned w", "¬ NameLent w", "¬ Neglect w"],
+  "undetermined": []
+ },
+ "weak_goals": ["Recorded w", "¬ NoAvoidance w", "NewTrust w", "¬ NameLent w", "¬ Neglect w"],
+ "conclusion_ko": {
+  "deemed": "증여의제가 성립한다(과세 적법)",
+  "notDeemed": "증여의제가 성립하지 않는다(과세 위법)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": ["lawBefore", "lawAs"],
+ "evaluative": ["ownerDiffers", "avoidance", "giftTaxAvoidance", "priorDeemable", "severed", "legallyRegistrable",
+  "statutoryTrust", "financialTrust"],
+ "rule_predicates": ["Has", "Lacks", "citeHas", "Target", "StatementCounts", "Recorded", "NameLent", "NeglectDeadline",
+  "NeglectCovers", "Neglect", "OldTrust", "Deemed", "NoAvoidance", "Excepted", "Converted", "Unilateral",
+  "PriorCovered", "Repeated", "NewTrust", "plus3Months", "Returned"],
+ "doctrines": {
+  "target_legal_registry": {"text": "등기등을 요하는 재산은 등기등이 효력발생요건·대항요건으로 법률상 요구되는 재산만이고 계약상 장부 기재 채권은 아니다. 기명주식·기명식 전환사채는 명의개서를 요하는 재산이다", "sources": ["86누341", "88누2755", "87누500", "2016두1165"]},
+  "share_register": {"text": "주식은 주주명부(실질주주명부 포함)에 명의개서가 되어야 하고 증권회사 고객계좌부·예탁자계좌부 기재만으로는 부족하다", "sources": ["2005두10200"]},
+  "no_registration": {"text": "명의를 빌려 매수했어도 명의자 앞으로 등기를 하지 않았으면 적용할 수 없다", "sources": ["87누1052"]},
+  "statement_only_without_register": {"text": "주주명부가 작성되어 있으면 주식등변동상황명세서 기재만으로는 과세할 수 없다", "sources": ["2011두11099"]},
+  "statement_date": {"text": "주주명부가 없어 명세서로 판정하는 경우 증여의제일은 명세서 제출일이다", "sources": ["2018두36172"]},
+  "simple_trust_1982": {"text": "1981. 12. 31. 개정 전 구 상속세법 제32조의2는 신탁법상 신탁에만 적용되고, 개정 후에는 단순한 명의신탁에도 적용된다", "sources": ["87누512", "85누363", "84누363"]},
+  "unilateral": {"text": "명의자와의 합의·의사소통 없이 일방적으로 한 등기등에는 적용하지 않는다", "sources": ["87누512", "85누363", "86누82", "91누1943", "95누13531"]},
+  "unilateral_burden": {"text": "일방적으로 등기되었다는 점은 이를 주장하는 명의자가 증명한다", "sources": ["87누1052", "88누27", "90누5023", "2007두15780"]},
+  "avoidance_any_tax": {"text": "1990. 12. 31. 개정 후 단서의 조세는 증여세에 한정하지 않고, 대통령령에 정함이 없어도 조세회피 목적이 없으면 증여로 보지 않는다", "sources": ["94누11729", "2004두7733", "2003두4300", "2007두17175"]},
+  "avoidance_gift_tax_old": {"text": "1990. 12. 31. 개정 전에는 증여를 숨겨 증여세를 회피할 목적이 없으면 적용하지 않는다", "sources": ["2004두7733", "90누3942", "90누4143", "91누6429"]},
+  "avoidance_old_general": {"text": "1990. 12. 31. 개정 전에도 부득이한 사정 때문이었을 뿐 조세회피를 꾀할 목적이 아니었음이 증명되면 적용하지 않는다", "sources": ["88누4997", "89누8224"]},
+  "reuse_existing_register": {"text": "명의자와 명의신탁 합의를 해 종전에 그 명의자 앞으로 된 명의개서를 그대로 쓰기로 했으면 새로운 명의신탁관계가 성립하고, 합의가 인정되지 않으면 타인 명의 등기형을 적용할 수 없다", "sources": ["2020두53378", "2014두43653"]},
+  "avoidance_burden": {"text": "조세회피 목적이 없었다는 증명책임은 명의자에게 있다", "sources": ["2004두7733", "2004두11220", "2004두13936", "88누4997", "89누8224"]},
+  "avoidance_incidental": {"text": "다른 이유로 명의신탁을 했고 부수하여 사소한 조세경감이 생길 뿐이면 조세회피 목적이 없고, 다른 목적과 함께 조세회피 의도도 있으면 목적이 없다고 할 수 없다", "sources": ["2004두7733", "2004두13936", "2007두17175", "2011두10232"]},
+  "conversion_to_trustor": {"text": "유예기간 중 실제소유자 명의로 전환한다는 것은 명의신탁자 본인에게 명의를 돌리는 것이고 제3자에게 매도하는 것은 포함하지 않는다", "sources": ["2003두4300"]},
+  "bonus_issue": {"text": "기존 명의신탁 주식에 지분비율대로 배정된 무상주는 증여의제 대상이 아니다", "sources": ["2004두11220", "2009두21352"]},
+  "reacquired_with_proceeds": {"text": "최초 명의신탁 주식의 매도대금으로 취득해 같은 사람 이름으로 명의개서한 주식에는 특별한 사정이 없는 한 다시 과세할 수 없다", "sources": ["2011두10232", "2012두5848", "2014두2331", "2018두37755"]},
+  "merger_exchange_conversion": {"text": "합병신주, 포괄적 교환으로 받은 신주, 전환사채를 전환한 주식에는 최초 명의신탁재산이 과세되었거나 과세될 수 있는 한 다시 과세할 수 없다", "sources": ["2016두30644", "2012두27787", "2016두1165"]},
+  "new_trust": {"text": "유상증자로 명의자 이름으로 인수한 신주, 기존 주식 담보 대출금으로 취득한 주식은 별개의 새로운 명의신탁이다", "sources": ["2004두11220", "2010두24968", "2018두37755"]},
+  "neglect_scope": {"text": "명의개서 해태 규정은 명의개서를 할 특별한 의무가 명확한 경우에만 적용되고 상속으로 취득한 경우에는 적용되지 않는다. 명의신탁 증여의제로 과세될 수 있는 주식에는 다시 적용하지 않는다", "sources": ["2014두43653", "2020두53378"]},
+  "return_within_period": {"text": "신고기한 안에 명의신탁을 해지하고 재산을 반환하면(제3자 명의로 옮기는 경우 포함) 처음부터 증여가 없었던 것으로 본다. 처분대금의 반환은 해당하지 않는다", "sources": ["2011두8765", "2005두10200"]}
+ },
+ "statutes": [
+  "data/statutes/상속세및증여세법/법률/제45조의2/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제43조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제4조/index.tsv",
+  "docs/gift45/versions.md"
+ ]
+}

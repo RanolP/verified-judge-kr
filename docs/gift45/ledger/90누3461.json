@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 남양주세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1990.4.11. 선고 89구9045 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  원심판결 이유에 의하면 원심은, 증여의제에 관한 상속세법 제32조의2 제1항의 규정은 조세회피의 목적이 없이 실정법상의 제약 등의 사정으로 인하여 실질소유자와 명의자를 다르게 한 것이 명백한 경우에는 적용되지 않는다고 전제한 다음 소외 1이 농지인 이 사건 토지를 매수하여 아들들인 소외 2, 소외 3에게 증여하려 하였는데 매도인으로부터 소유권등기명의를 넘겨받을 당시에는 위 소외 2, 소외 3이 위 토지소재지에 주민등록을 이전한지 6개월이 경과되지 아니하여 농지매매증명을 받을 수 없는 사정이 있어 부득이 위 소외 1의 6촌형인 원고에게 그 명의를 신탁해두었다가 위 소외 2, 소외 3이 주민등록을 이전한지 6개월이 경과하자 농지매매증명을 받아 그들 명의로 소유권이전등기를 마친 다음 그들이 자진하여 이 사건 토지를 위 소외 1로부터 증여받았음을 신고하고 증여세까지 납부한 사실을 인정하고, 원고 명의의 소유권이전등기는 위 소외 2, 소외 3이 농지매매증명을 받을 수 없어 일시 명의신탁된 것일뿐 조세회피목적이 없이 이루어진 것이 명백하므로 위 증여의제규정은 적용될 수 없다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "원심판결의 이유설시를 기록과 대조하여 살펴보면 그 사실인정과 법률적 판단을 수긍할 수 있고, 거기에 소론과 같은 조세회피 목적유무의 사실인정에 대한 심리미진의 위법이 있다 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "이에 상고를 기각하고, 상고비용은 패소자에게 부담시키기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 김용준(재판장) 박우동 이재성 윤영철",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,65 @@
    "id": "90누3461-1",
    "set": "holdout",
    "old_expect": "notDeemed",
-   "old_facts": "property := .realEstate, avoidance := some false",
-   "old_note": "원심은 실정법상 제약으로 일시 명의신탁된 것일 뿐 조세회피목적이 없음이 명백하다며 증여의제를 부정했다. 대법원은 원심의 사실인정과 판단을 수긍하고 피고 상고를 기각했다."
+   "old_note": "원심은 실정법상 제약으로 일시 명의신탁된 것일 뿐 조세회피목적이 없음이 명백하다며 증여의제를 부정했다. 대법원은 원심의 사실인정과 판단을 수긍하고 피고 상고를 기각했다.",
+   "court_conclusion": "notDeemed",
+   "conclusion": {
+    "src": "s8",
+    "quote": "그 사실인정과 법률적 판단을 수긍할 수 있고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.lawAs = none"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "농지인 이 사건 토지를 매수하여",
+     "prop": "w.asset = .land"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "원고 명의의 소유권이전등기는",
+     "prop": "w.record = .landRegistry"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s7",
+     "quote": "부득이 위 소외 1의 6촌형인 원고에게 그 명의를 신탁해두었다가",
+     "prop": "w.ownerDiffers",
+     "note": "소외 1이 매수한 토지의 명의를 원고에게 신탁했다는 원심 인정(s8에서 수긍)을 실제소유자가 명의자와 다르다는 판단으로 받았다."
+    },
+    {
+     "name": "a2",
+     "src": "s7",
+     "quote": "조세회피목적이 없이 이루어진 것이 명백하므로",
+     "prop": "¬ w.avoidance",
+     "note": "원심 판단이고 s8에서 대법원이 '그 사실인정과 법률적 판단을 수긍할 수 있고'라고 했다."
+    }
+   ],
+   "doctrines_used": [
+    "avoidance_old_general"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 원고 앞으로 소유권이전등기를 한 날을 말하는 구절이 없고 적용 법률의 공포번호 표기도 없다. 그래서 1982년 시행법(제3474호) 이후이고 1990. 12. 31. 개정(제4283호) 전이라는 버전 요건(Has·Lacks)을 끌어낼 수 없어 NoAvoidance w, Excepted w가 증명되지 않는다. 조세회피 목적이 없다는 판단(a2)은 있다. 선고일·원심 선고일로 등기 시기를 짐작하지 않았다.",
+   "partial": {
+    "goal": "∀ d, w.regDate = some d → 19820101 ≤ d → d < 19910101 → Excepted w",
+    "proof": "intro d hd h1 h2\nrefine Or.inl (Or.inr ⟨?_, ?_, Or.inr ha.a2⟩)\n· simp only [Has, hf.f1, hf.f2, hd]\n  exact Or.inr h1\n· simp only [Lacks, hf.f1, hd]\n  exact h2"
+   },
+   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "note": "옛 값(notDeemed)과 결론은 같다. s7은 원심 인정·판단 소개이고 s8에서 수긍했다. 부분 증명은 '등기일이 1982. 1. 1. 이후 1991. 1. 1. 전이면 Excepted w'라는 조건부 명제로, 모자란 전제가 등기일뿐임을 보인다(등기일을 전제로 넣은 것이 아니다). 소외 2·3 앞으로 소유권이전등기를 마친 사실은 '명의신탁자의 지시에 따라'라는 구절이 없어 returnKind로 옮기지 않았다(구 상속세법 사건이라 Returned도 적용되지 않는다).",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -23,102 +23,102 @@
   {
    "id": "s1",
    "text": "【원고, 상 고 인】 손차헌",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】  서대구세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 대구고등법원 1987.2.6. 선고 86구332 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  원고의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결 이유에 의하면, 원심은 그 거시증거를 종합하여, 원고가 소외 김옥란 명의로 건축허가를 받아 이 사건 건물을 신축한 후 위 건물에 관하여 1984.10.29 위 김옥란 명의로 소유권보존등기를 하였다가 같은 해 11.1 다시 원고명의로 소유권이전등기를 경료한 사실을 확정한 다음,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "상속세법 제32조의 2 제1항에",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "의하면, 권리의 이전이나 그 행사에 등기 등을 요하는 재산에 있어서 실질소유자와 명의자가 다른 경우에는",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "국세기본법 제14조의 규정에 불구하고 그 명의로 등기 등을 한 날에 실질소유자가 그 명의자에게 증여를 한 것으로 본다고 규정하고 있는 바,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s12",
    "text": "이 증여의 제규정은 실질소유자와 명의자 사이에 실질적인 증여가 있건 없건 또는 신탁이 설정되거나 그렇지 아니하고 단순히 명의신탁에 불과하거나 간에 그 등기 등을 한 때에 증여가 있은 것으로 본다는 규정이라고 해석할 것이므로(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s13",
    "text": "당원 1986.10.14. 선고 86누290 판결 참조) 이 사건 건물의 실질소유자인 원고가 이에 관하여 위 김옥란 명의로 소유권보존등기를 경료하므로써 그 실질소유자와 명의자가 달라지게 된 이상 그 실질관계가 증여이든 아니든 간에 위",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s14",
    "text": "상속세법 제32조의2 제1항의 규정에 의하여 증여된 것이라고 보아야 한다고 판단하고, 나아가 원고가 이 사건 건물에 관하여 위 김옥란 명의로 소유권보존등기를 하였다가 3일만에 다시 소유명의를 되돌려 받았으므로",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s15",
    "text": "상속세법 제29조의2 제4항의 규정에 의하여 이를 증여로 볼 수 없는데도 이 사건 증여의제 되는 경우에 해당한다 함을 전제로 한 이 사건 과세처분은 위법하다는 주장에 대하여,",
-   "class": null
+   "class": "claim"
   },
   {
    "id": "s16",
    "text": "상속세법 제29조의2 제4항의 \"증여를 받은 자가 증여받은 재산(금전을 제외한다)을 1년이내에 증여자에게 반환 또는 다시 증여한 때에는 이를 증여로 보지 아니한다\"는 규정의 취지는 당초의 수증자에 대하여 증여세의 납세의무를 면제하거나 비과세처리한다는 뜻이 아니고 수증자가 재산을 증여받은 후 다시 증여자에게 증여재산을 반환 또는 다시 증여한 때는 그 반환 또는 증여에 대하여 거듭 증여세를 과세하지 아니한다는 뜻으로 풀이하여야 할 것이므로",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s17",
    "text": "이와 다른 견해의 원고 주장은 받아들일 수 없다고 판시하고 있다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s18",
    "text": "기록에 비추어 보건대 원심의 사실인정과 판단은 수긍이 가고 거기에 소론과 같은 위법이 있다고 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "따라서 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "대법관 윤관(재판장) 정기승 이명희",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -126,8 +126,73 @@
    "id": "87누193-1",
    "set": "holdout",
    "old_expect": "deemed",
-   "old_facts": "property := .realEstate, date := some 19841029, returnedInTime := true",
-   "old_note": "원고가 김옥란 명의로 건축허가 받아 신축 후 1984.10.29 김옥란 명의 보존등기, 11.1 원고 명의 이전등기. 원심은 실질관계 불문 증여의제되고, 제29조의2 제4항은 반환에 대한 재과세 배제 취지일 뿐 당초 증여의제 과세를 면제하는 것이 아니라고 판단, 대법원 지지. 보존등기이므로 registration_kind other. 합의 여부 사실인정은 "
+   "old_note": "원고가 김옥란 명의로 건축허가 받아 신축 후 1984.10.29 김옥란 명의 보존등기, 11.1 원고 명의 이전등기. 원심은 실질관계 불문 증여의제되고, 제29조의2 제4항은 반환에 대한 재과세 배제 취지일 뿐 당초 증여의제 과세를 면제하는 것이 아니라고 판단, 대법원 지지. 보존등기이므로 registration_kind other. 합의 여부 사실인정은 ",
+   "court_conclusion": "deemed",
+   "conclusion": {
+    "src": "s18",
+    "quote": "원심의 사실인정과 판단은 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.lawAs = none"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "이 사건 건물을 신축한 후 위 건물에 관하여",
+     "prop": "w.asset = .building"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "1984.10.29 위 김옥란 명의로 소유권보존등기를 하였다가",
+     "prop": "w.record = .landRegistry"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "1984.10.29 위 김옥란 명의로 소유권보존등기를 하였다가",
+     "prop": "w.regDate = some 19841029"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "같은 해 11.1 다시 원고명의로 소유권이전등기를 경료한 사실",
+     "prop": "w.returnKind = .assetToTrustor"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "1984.10.29 위 김옥란 명의로 소유권보존등기를 하였다가 같은 해 11.1 다시 원고명의로 소유권이전등기를 경료한 사실",
+     "prop": "w.returnDate = some 19841101",
+     "note": "1984. '같은 해 11.1'."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "이 사건 건물의 실질소유자인 원고가 이에 관하여 위 김옥란 명의로 소유권보존등기를 경료하므로써 그 실질소유자와 명의자가 달라지게 된",
+     "prop": "w.ownerDiffers",
+     "note": "원심 판단이고 s18에서 대법원이 수긍했다."
+    }
+   ],
+   "goal": "Deemed w",
+   "doctrines_used": [
+    "simple_trust_1982"
+   ],
+   "status": "proved",
+   "proof": "have _ := hf.f6\nhave _ := hf.f7\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1, hf.f2, hf.f5]\n· simp [Target, hf.f3, Lacks, hf.f1, hf.f5]\n· simp [Recorded, hf.f4]",
+   "model": "asset := .building\nrecord := .landRegistry\nregDate := some 19841029\nreturnKind := .assetToTrustor\nreturnDate := some 19841101\nownerDiffers := True",
+   "note": "s8·s13은 원심의 인정·판단을 소개한 문장이고 s18에서 대법원이 '원심의 사실인정과 판단은 수긍이 가고'라고 했다. 사흘 만에 명의를 되돌린 사실은 옮겼으나, 구 상속세법 제29조의2 제4항은 뜻이 달라(s16) 규칙의 Returned(제5193호 이후)에 해당하지 않는다. 판결문에 원고와 명의자(김옥란)·실질소유자의 관계가 '실질소유자인 원고'로 적혀 있어 누구에게 과세했는지는 옮기지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }

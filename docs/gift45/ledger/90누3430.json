@@ -18,92 +18,92 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고  소송대리인 변호사 안명기",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 서대문세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1990.4.12. 선고 89구8035 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "제1점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심판결 이유를 기록에 비추어 보면 원심이 원심증인 소외인의 증언을 배척한 조처나 원심의 사실인정은 수긍이 되고 소론의 사정만 가지고서 이 사건 임야에 대한 원고 명의의 소유권이전등기가 원고와의 합의 또는 의사소통 없이 그의 남편인 소외인에 의하여 일방적으로 이루어진 것이라고 인정할 수는 없는 것일 것이므로 거기에 소론과 같은 채증법칙을 어긴 위법이 있다고 할 수는 없을 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "그리고 사실이 그와 같다면 위 소외인이 이 사건에서 문제가 된 임야를 매수하여 그의 처인 원고 명의로 소유권이전등기를 한 것을 증여로 의제하여 한 피고의 이사건 과세처분이 적법하다고 판단한 원심의 조처에 증여의제에 관한 상속세법의 해석과 적용을 잘못한 위법이 있다고 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "소론의 판례는 이 사건에 적절하지 아니하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "따라서 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "제2점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "상속세법 제32조의2 제1항의 규정에 의하여 등기 등을 요하는 재산에 있어서 실질소유자와 명의자가 다른 경우는 그 명의자로 그 등기 등을 한 날에 실질소유자가 명의자에게 증여한 것으로 보되 조세회피의 목적없이 실정법상의 제약이나 제3자의 협력거부 등 다른 어떤 사정으로 인하여 실질소유자와 명의자를 다르게 한 경우에는 증여의제에 관한 위상속세법의 규정은 적용되지 아니하는 것으로 해석되고 그 주장 입증책임은 그 명의자가 진다는 것이 당원의 견해이다(1990.3.27. 선고 88누4997 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s15",
    "text": "그러므로 위와 같은 예외사정이 입증되지 아니하면 당연히 당해 재산을 증여한 것으로 의제되어 증여세의 과세대상이 되는 것이고 이 경우 따로 어떤 구체적인 조세의 회피목적이 있었다는 사실이 추정되는 것이 있어야 한다거나 그 구체적인 조세회피의 사실이 밝혀져야 하는 것은 아닐 것이며 조세회피의 목적이 없다는 사실이 소극적 사실이라고 하여 반드시 입증책임의 법리에 어긋난다고 할 수 없다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s16",
    "text": "따라서 반대의 입장에서 원심판결을 비난하는 소론의 주장은 받아들일 수 없고 논지는 이유가 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s18",
    "text": "대법관 김덕주(재판장) 윤관 배만운 안우만",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -111,8 +111,60 @@
    "id": "90누3430-1",
    "set": "holdout",
    "old_expect": "deemed",
-   "old_facts": "property := .realEstate, avoidance := some true",
-   "old_note": "원고 명의 등기가 원고와의 합의·의사소통 없이 남편에 의해 일방적으로 이루어졌다고 인정할 수 없다는 원심의 사실인정을 수긍했다. 예외사정(조세회피목적 없음)이 입증되지 않았으므로 증여의제가 성립한다며 원고 상고를 기각했다."
+   "old_note": "원고 명의 등기가 원고와의 합의·의사소통 없이 남편에 의해 일방적으로 이루어졌다고 인정할 수 없다는 원심의 사실인정을 수긍했다. 예외사정(조세회피목적 없음)이 입증되지 않았으므로 증여의제가 성립한다며 원고 상고를 기각했다.",
+   "court_conclusion": "deemed",
+   "conclusion": {
+    "src": "s10",
+    "quote": "증여로 의제하여 한 피고의 이사건 과세처분이 적법하다고 판단한 원심의 조처에 증여의제에 관한 상속세법의 해석과 적용을 잘못한 위법이 있다고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.lawAs = none"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "이 사건에서 문제가 된 임야를 매수하여 그의 처인 원고 명의로 소유권이전등기를 한 것",
+     "prop": "w.asset = .land"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "그의 처인 원고 명의로 소유권이전등기를 한 것",
+     "prop": "w.record = .landRegistry"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "원고와의 합의 또는 의사소통 없이 그의 남편인 소외인에 의하여 일방적으로 이루어진 것이라고 인정할 수는 없는 것일 것이므로",
+     "prop": "w.consent ≠ some false",
+     "note": "법원은 일방적 등기라는 주장을 받아들이지 않았을 뿐 합의가 있었다고 적극적으로 인정하지는 않았다. 그래서 some true가 아니라 'some false가 아니다'로만 옮겼다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "unilateral_burden",
+    "avoidance_old_general",
+    "avoidance_burden"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "Deemed w(NameLent)에는 1982년 시행법(제3474호) 이후라는 것, 토지가 대상 재산이라는 것(1997년 전 법), 실제소유자가 명의자와 다르다는 판단이 필요하다. 판결문에는 상속세법의 공포번호 표기가 없고(lawBefore·lawAs = none) 명의자 앞으로 등기한 날도 적혀 있지 않다. 규칙은 적용 법률의 버전(제3474호 시행 1982. 1. 1. 이후, 제4283호 시행 1991. 1. 1. 전)을 공포번호 표기나 등기일로만 고르므로(선고일은 쓰지 않는다) Has w 3474 19820101과 Target w(Lacks w 5193 19970101)을 끌어낼 수 없다. 실제소유자에 관해서도 '남편이 임야를 매수하여 처인 원고 명의로 등기했다'는 구절(s10)만 있고 실질소유자가 남편이라거나 명의신탁이라는 판단 구절이 없어 w.ownerDiffers를 받지 않았다. 조세회피 목적은 법원이 증명책임 법리만 말했다(s14-s15).",
+   "partial": {
+    "goal": "Recorded w ∧ ¬ Unilateral w",
+    "proof": "exact ⟨by simp [Recorded, hf.f4], hf.f5⟩"
+   },
+   "model": "asset := .land\nrecord := .landRegistry",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, by simp [model, World.base]⟩",
+   "note": "s9·s10은 원심의 사실인정을 수긍한 대법원 판단이다. 원심이 인정한 구체적 사실(등기일 등)은 대법원 판결문에 옮겨져 있지 않다.",
+   "same_case_doctrine": []
   }
  ]
 }

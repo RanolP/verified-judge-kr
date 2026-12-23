@@ -18,62 +18,62 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 원고 1 외 1인 원고들 소송대리인 변호사 강현태",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 울산세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 대구고등법원 1985.3.22. 선고 84구381 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심은 원고들은 이 사건 토지의 실질소유자도 아니고 이 사건 토지에 대한 원고들 명의의 등기는 농지개혁법에 위배되는 것으로서 원인무효의 등기라는 사실을 확정하고 있다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "이와 같이 부동산의 실질소유자 아닌 제3자명의로 된 등기가 원인무효의 등기인 경우에는 부동산의 실질소유자와 등기명의자가 다른 경우에 실질소유자가 그 명의자에게 증여한 것으로 본다는 상속세법 제32조의 2의 규정은 적용할 수 없다 할 것이므로 그 원인무효의 등기만에 의하여 그 실질소유자가 그 등기명의자에게 그 부동산을 증여한 것으로 볼 수는 없다 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "원심이 같은 취지에서 원인무효인 원고들 명의의 등기만에 의하여 이 사건 부동산의 실질소유자가 원고들에게 이 사건 부동산을 증여한 것으로 볼 수 없다고 판시한 것은 정당하고 거기에 소론과 같은 상속세법 제32조의 2에 관한 법리오해의 위법이 없으므로 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "따라서 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "대법관 강우영(재판장) 윤일영 김덕주 오성환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -81,8 +81,52 @@
    "id": "85누313-1",
    "set": "holdout",
    "old_expect": "notDeemed",
-   "old_facts": "property := .realEstate",
-   "old_note": "원심은 원고들 명의 토지 등기가 농지개혁법 위반으로 원인무효이고 원고들은 실질소유자도 아니라고 확정. 대법원은 원인무효 등기만으로 실질소유자가 명의자에게 증여한 것으로 볼 수 없다며 원심 지지."
+   "old_note": "원심은 원고들 명의 토지 등기가 농지개혁법 위반으로 원인무효이고 원고들은 실질소유자도 아니라고 확정. 대법원은 원인무효 등기만으로 실질소유자가 명의자에게 증여한 것으로 볼 수 없다며 원심 지지.",
+   "court_conclusion": "notDeemed",
+   "conclusion": {
+    "src": "s10",
+    "quote": "원인무효인 원고들 명의의 등기만에 의하여 이 사건 부동산의 실질소유자가 원고들에게 이 사건 부동산을 증여한 것으로 볼 수 없다고 판시한 것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.lawAs = none"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "이 사건 토지",
+     "prop": "w.asset = .land"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "이 사건 토지에 대한 원고들 명의의 등기",
+     "prop": "w.record = .landRegistry",
+     "note": "등기가 원인무효라는 판단은 World에 옮길 필드가 없다. 명의자 이름으로 등기부에 올랐다는 사실만 옮겼다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "원고들은 이 사건 토지의 실질소유자도 아니고",
+     "prop": "w.ownerDiffers"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원은 원고들 명의의 등기가 농지개혁법에 위배되는 원인무효의 등기라는 이유로 제32조의2를 적용할 수 없다고 했다(s9, s10). 규칙에는 원인무효 등기를 적용에서 빼는 법리가 없고(rules_notes.md '가져오지 않은 것'), World에 등기의 효력을 적는 필드도 없다. 옮길 수 있는 전제(토지, 명의자 앞 등기, 실질소유자 아님)는 오히려 본문 요건 쪽이며 등기일도 판결문에 없다.",
+   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "note": "s8은 원심이 확정한 사실의 소개이고 s10에서 대법원이 원심 판시를 정당하다고 했다.",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -19,11 +19,6 @@ import VerifiedJudgeKr.VAT.InputTax
 import VerifiedJudgeKr.VAT.InputTaxLaws
 import VerifiedJudgeKr.VAT.InputTaxCalibration
 import VerifiedJudgeKr.VAT.InputTaxValidation
-import VerifiedJudgeKr.Gift.NomineeTrust
-import VerifiedJudgeKr.Gift.NomineeTrustLaws
-import VerifiedJudgeKr.Gift.NomineeTrustCalibration
-import VerifiedJudgeKr.Gift.NomineeTrustValidation
-import VerifiedJudgeKr.Gift.NomineeTrustHoldout
 import VerifiedJudgeKr.NTS.GoodFaith
 import VerifiedJudgeKr.NTS.GoodFaithLaws
 import VerifiedJudgeKr.NTS.GoodFaithCalibration
@@ -237,3 +232,5 @@ import VerifiedJudgeKr.Gift.EstateBase.Rules
 import VerifiedJudgeKr.Gift.EstateBase.Cases
 import VerifiedJudgeKr.NTS.SecondaryLiability.Rules
 import VerifiedJudgeKr.NTS.SecondaryLiability.Cases
+import VerifiedJudgeKr.Gift.NomineeTrust.Rules
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases
