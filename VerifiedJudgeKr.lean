@@ -24,11 +24,6 @@ import VerifiedJudgeKr.Gift.NomineeTrustLaws
 import VerifiedJudgeKr.Gift.NomineeTrustCalibration
 import VerifiedJudgeKr.Gift.NomineeTrustValidation
 import VerifiedJudgeKr.Gift.NomineeTrustHoldout
-import VerifiedJudgeKr.Gift.LowHigh
-import VerifiedJudgeKr.Gift.LowHighLaws
-import VerifiedJudgeKr.Gift.LowHighCalibration
-import VerifiedJudgeKr.Gift.LowHighValidation
-import VerifiedJudgeKr.Gift.LowHighHoldout
 import VerifiedJudgeKr.NTS.GoodFaith
 import VerifiedJudgeKr.NTS.GoodFaithLaws
 import VerifiedJudgeKr.NTS.GoodFaithCalibration
@@ -246,3 +241,5 @@ import VerifiedJudgeKr.LocalTax.AcqBase.Rules
 import VerifiedJudgeKr.LocalTax.AcqBase.Cases
 import VerifiedJudgeKr.Gift.Presumption.Rules
 import VerifiedJudgeKr.Gift.Presumption.Cases
+import VerifiedJudgeKr.Gift.LowHigh.Rules
+import VerifiedJudgeKr.Gift.LowHigh.Cases
