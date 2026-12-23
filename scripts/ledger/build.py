@@ -43,7 +43,9 @@ from common import *
 
 BANNED = ['sorry', 'axiom', 'admit', 'native_decide', 'unsafe', 'implemented_by', 'opaque', 'ofReduceBool',
           'set_option', 'macro', 'elab', 'open ', 'import ', 'theorem ', 'instance ', 'end ', 'namespace ']
-SET_KO = {'calibration': '보정용', 'validation': '검증용(사후 검증)', 'holdout': 'hold-out(사후 검증)'}
+SET_KO = {'calibration': '보정용', 'validation': '검증용(사후 검증)', 'holdout': 'hold-out(사후 검증)',
+          'holdout2': '두 번째 hold-out(사후 검증)', 'post_holdout': '옛 hold-out(사후 검증)',
+          'post_validation': '옛 검증용(사후 검증)', 'transfer': '이전 시험(사후 검증)'}
 
 
 UNPROVED_KINDS = {

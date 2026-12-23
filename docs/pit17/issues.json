@@ -1,0 +1,202 @@
+[
+ {
+  "id": "2000두3924-1",
+  "case": "2000두3924",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19951231, event := some .reduction, holder := some true, formSale := some false, gain := some true",
+  "old_note": "외국법인 주주의 감자 의제배당소득을 산정할 때 감자로 취득하는 금전, 출자에 소요된 금액, 그 차액을 모두 원화 기준으로 계산해야 하고 그것이 실질과세나 투자원본 불가침에 반하지 않는다는 원심을 지지하였다. 원화 기준으로는 취득 금전이 출자에 소요된 금액을 넘는다는 것이 전제이다."
+ },
+ {
+  "id": "2001두6227-1",
+  "case": "2001두6227",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, event := some .reduction, holder := some true, formSale := some true, cancelled := some true, cancelPurpose := some true, gain := some true",
+  "old_note": "원고 회사가 주식 매수에 앞서 주주총회에서 감자결의를 하고, 취득 후 곧바로 액면금 상당 자본금을 감소시키며 차액을 감자차손으로 회계처리한 점 등 거래 전체 과정을 보면 주식소각 방법에 의한 자본감소 절차의 일환으로서 자본의 환급이므로 주주가 얻은 이득은 의제배당이라는 원심을 지지하였다. 매매대금은 주당 100만 원으로 액면금액과의 차액이 의제배당소득으로 "
+ },
+ {
+  "id": "2002두4587-1",
+  "case": "2002두4587",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19981231, event := some .merger, holder := some true, gain := some true, stockValuation := some .par",
+  "old_note": "합병신주는 소멸법인 순자산가액 상당의 자본 증가를 전제로 발행되므로 교부 주식을 액면금액으로 계산하도록 한 시행령 규정은 모법에 부합하고 조세법률주의·실질과세원칙·재산권 보장에 반하지 않는다는 원심을 지지하였다. 2000. 12. 29. 개정으로 시가가 액면가액보다 낮으면 시가로 평가하게 되었다고 하여 달리 볼 것이 아니라고 하였다."
+ },
+ {
+  "id": "2003두1059-2",
+  "case": "2003두1059",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19921231, event := some .profit, holder := some true, formal := some false, attributed := some true",
+  "old_note": "원고 회사가 주주들로부터 골프장 부지를 정상시가보다 높은 가격에 매입하고 대금을 직접 지급하였으므로 고가매입액 상당의 이익이 주주들에게 확정적으로 현실귀속되었고, 이러한 소득은 주주총회 결의 여부, 배당가능이익의 존부, 출자비율에 따른 지급인지와 관계없이 구 소득세법 제18조 제1항 제1호의 배당소득으로 추인할 수 있다는 원심을 지지하였다. 주주총회의 배당"
+ },
+ {
+  "id": "2003두7224-1",
+  "case": "2003두7224",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990331, event := some .treasuryAllot, holder := some true, treasuryHeld := some true, excess := some true, received := some 1484976000, allotted := some 6612211, proRata := some 3652926, source := some .revalUnspec",
+  "old_note": "대상 주식회사가 1999. 3. 31.경 자산재평가적립금을 자본전입하면서 자기주식에는 신주를 교부하지 않고 일반 주주에게만 교부하여 원고가 지분비율보다 보통주 2,959,285주, 우선주 10,667주를 더 받았고, 그 초과분의 가액은 구 소득세법 제17조 제2항 제5호의 의제배당이라는 이유로 경정청구 거부처분이 정당하다고 본 원심을 지지하였다. 주식 수는"
+ },
+ {
+  "id": "2003두9596-1",
+  "case": "2003두9596",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19991231, event := some .capitalization, source := some .revalMixed",
+  "old_note": "재평가적립금에는 일정토지분과 기타자산분 재평가차액이 구분 없이 혼재하므로 소득세법령에 안분 규정이 없더라도 법인이 임의로 기타자산분만 전입한 것으로 구분할 수 없고, 전입액을 재평가차액 비율로 안분한 토지분 상당액은 의제배당이라고 하여, 전입분이 기타자산분만으로 이루어졌다고 본 원심을 파기환송하였다. 대법원 법리 방향은 토지분 상당액에 대한 배당소득세 원천"
+ },
+ {
+  "id": "2005두8924-2",
+  "case": "2005두8924",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20000526, event := some .treasuryAllot, holder := some true, treasuryHeld := some true, excess := some true, source := some .capitalReserve",
+  "old_note": "동원증권이 2000. 5. 26. 주식발행초과금의 50%를 자본전입하면서 자기주식에는 배정하지 못하고 다른 주주들에게만 배정하여 주주들이 소유주식 비율을 초과하여 받은 무상주는 의제배당이고, 구 법인세법 제16조 제1항 제3호와 구 소득세법 제17조 제2항 제5호는 법인의 임의적 의사에 의한 경우뿐 아니라 자기주식 취득금지라는 법령상 제한으로 인한 경우에도"
+ },
+ {
+  "id": "2006두3711-1",
+  "case": "2006두3711",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20000722, event := some .reduction, holder := some true, formSale := some false, gain := some true, stockValuation := some .market",
+  "old_note": "아시아넷이 2000. 7. 22. 주식을 소각하면서 대가로 리타워테크 주식을 교부하였고, 이는 법인세법 제16조 제1항 제1호의 주식 소각으로 취득한 재산이며 처분제한 약정이 있더라도 취득 당시(시가 1주당 108,500원)를 기준으로 가액을 평가한 것이 타당하다는 원심을 지지하였다. APAI 명의 주식의 실질 귀속자도 원고라고 보았다."
+ },
+ {
+  "id": "2007두10211-1",
+  "case": "2007두10211",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20061231, event := some .division, holder := some true, bonusUntaxed := some true, bonusParInCost := some false, bonusSource := some .revalLand",
+  "old_note": "소각된 무상주는 토지 재평가차액 상당액을 의제배당 제외 대상에서 빼는 괄호 규정이 시행되기 전에 자본전입으로 취득하여 취득 당시 의제배당에서 제외되었으므로 구 소득세법 제17조 제2항 제2호 단서 (나)목에 해당하고, 따라서 분할 의제배당액을 정할 때 그 액면가액을 소각 주식의 취득에 소요된 금액에서 제외한 처분이 적법하다는 원심을 지지하였다. 소급과세금지"
+ },
+ {
+  "id": "2008두19628-1",
+  "case": "2008두19628",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20021115, event := some .reduction, holder := some true, formSale := some true, cancelled := some true, cancelPurpose := some true, gain := some true",
+  "old_note": "망인이 2002. 10. 8. 원고 회사와 주식 매매계약을 체결하였으나, 회사는 임의소각으로 출자금을 환급할 수밖에 없음을 알고 계약을 체결하였고 1개월여 만인 2002. 11. 14.·15. 이사회와 임시주주총회에서 소각에 의한 자본감소를 결의한 점 등에 비추어, 회사의 취득은 자본감소 절차의 일환으로 상법 제341조 제1호에 따라 주식을 소각하여 출자금"
+ },
+ {
+  "id": "90누2154-1",
+  "case": "90누2154",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19851223, event := some .reduction, holder := some true, formSale := some true, cancelled := some true, cancelPurpose := some true, bonusUntaxed := some true, bonusParInCost := some false, received := some 450000000, bonusSource := some .revalUnspec",
+  "old_note": "파기환송(피고 상고 인용). 원심은 '소요된 금액'이 무상주를 포함한 총 주식의 가액이어서 교부받은 가액과 차액이 없으므로 의제배당소득이 없다고 보아 처분을 취소했으나, 대법원은 '소요된 금액'은 실제로 지출된 금액이고 재평가적립금 자본전입 무상주의 액면가액은 이에 포함되지 않는다고 하여 원심을 파기했다. 사실: 원고의 처가 1974.4.13.까지 6,40"
+ },
+ {
+  "id": "91누9886-1",
+  "case": "91누9886",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19850330, event := some .merger, holder := some true, bonusParInCost := some false, received := some 550000000, cost := some 220000000, stockValuation := some .par, bonusSource := some .revalUnspec, bonusDate := some 19821116",
+  "old_note": "파기환송(피고 상고 인용). 원심은 '소요된 금액'이 무상주를 포함한 총주식의 가액이어서 차액이 없다고 보아 처분을 취소했으나, 대법원은 실제로 지출된 금액만을 뜻하고 재평가적립금 자본전입 무상주의 액면가액은 포함되지 않는다(90누2154 참조)고 하여 파기했다. 사실: 원고법인이 1985.3.30. 피합병회사를 흡수합병하며 주주 소외인의 피합병회사 주식 "
+ },
+ {
+  "id": "91누9916-1",
+  "case": "91누9916",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19880930, event := some .merger, holder := some true, bonusUntaxed := some true, bonusParInCost := some false, received := some 2800000000, cost := some 1400000000, stockValuation := some .par, bonusSource := some .other, bonusDate := some 19880722",
+  "old_note": "파기환송(피고 상고 인용). 원심은 '소요된 금액'이 무상주를 포함한 총주식의 가액이어서 차액이 없다고 보아 처분을 취소했으나, 대법원은 실제로 지출된 금액을 뜻하고 재평가적립금 자본전입 무상주의 액면가액은 포함되지 않는다고 하여 파기했다. 사실: 원고법인이 1988.9.30. 소외 회사를 흡수합병하며 주주 15명의 주식 560,000주(액면 5,000원)"
+ },
+ {
+  "id": "91누9824-1",
+  "case": "91누9824",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, event := some .merger, holder := some true, bonusParInCost := some false, bonusSource := some .revalUnspec",
+  "old_note": "상고기각(원고 패소 확정). '소요된 금액'은 실제로 지출된 금액만을 의미하고 재평가적립금 자본전입 무상주의 액면가액은 이에 해당하지 않는다는 원심 판단을 정당하다고 했다. 또 합병으로 소멸회사의 법인격이 소멸하고 무상주의 대가로 존속회사의 신주가 교부됨으로써 소득이 실현되어 주주에게 귀속된다는 원심 판단을 수긍하고, 흡수합병은 상호 변경에 불과하다는 원고"
+ },
+ {
+  "id": "92누4116-1",
+  "case": "92누4116",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19861231, event := some .merger, holder := some true, bonusParInCost := some false, stockValuation := some .par, bonusSource := some .capitalReserve",
+  "old_note": "파기환송(피고 상고 인용). 원심은 '소요된 금액'이 무상주를 포함한 총주식의 액면금액이라고 보아 처분을 위법하다고 했으나, 대법원은 실제로 지출한 금액을 뜻하고 자본준비금이나 재평가적립금 자본전입 무상주의 액면가액은 포함되지 않는다고 하여 이 부분 원심을 파기했다. 판결은 자본준비금분과 재평가적립금분을 함께 판단했고, 여기서는 재원별로 쟁점 1(자본준비금"
+ },
+ {
+  "id": "92누4116-2",
+  "case": "92누4116",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19861231, event := some .merger, holder := some true, bonusParInCost := some false, stockValuation := some .par, bonusSource := some .revalUnspec",
+  "old_note": "파기환송(피고 상고 인용). 쟁점 1과 같은 판단이다. 재평가적립금 자본전입 무상주의 액면금액까지 취득비용으로 인정한 원심은 법인합병 시 의제배당소득금액 산정에 관한 법리를 오해한 것이라고 했다. 사실: 합병회사가 1986.12.31. 피합병회사를 흡수합병하며 구주(액면 500원) 1주에 합병신주(액면 500원) 1주씩을 교부했고, 원고는 구주 320,00"
+ },
+ {
+  "id": "92누4116-3",
+  "case": "92누4116",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19861231, event := some .merger, holder := some true, bonusUntaxed := some false, bonusParInCost := some false, stockValuation := some .par, bonusSource := some .earned",
+  "old_note": "이익준비금 자본전입 무상주는 자본전입을 결정한 날에 이미 액면금액이 의제배당소득으로 확정되어 과세대상이 되므로, 합병 의제배당소득금액을 계산할 때 그 액면금액을 구주의 취득비용으로 공제해야 하고, 과세관청이 그 무상주 가액에 별도로 의제배당 과세를 하지 않았더라도 달라지지 않는다고 했다. 이 부분에 관한 한 액면금액을 취득비용으로 인정한 원심의 판단 결과는"
+ },
+ {
+  "id": "93누12961-1",
+  "case": "93누12961",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941104, event := some .merger, stockValuation := some .par",
+  "old_note": "상고기각(원고 패소 확정). 합병법인이 발행하는 신주는 피합병법인의 순자산가액 상당의 자본액 증가를 전제로 발행되는 것이 원칙이어서 교부되는 신주의 가액은 순자산가액을 나타내는 액면금액에 의한 가액임이 명백하므로, 주식 가액을 액면금액으로 계산하도록 한 시행령 제50조 제1항 제1호는 소득세법 제7조, 국세기본법 제14조 제2항의 실질과세원칙에 위반되지 않"
+ },
+ {
+  "id": "2012두8977-1",
+  "case": "2012두8977",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20040205, event := some .reduction, holder := some false, formSale := some false, received := some 5865400000, cost := some 5351750000",
+  "old_note": "원심은 탈퇴로 얻은 소득이 탈퇴·출자감소 의제배당과 유사한 소득으로서 수익분배 성격이 있다고 보아 처분(분양예정가액 5,865,400,000원 - 출자금액 5,351,750,000원 = 513,650,000원을 배당소득으로 과세)이 적법하다고 했다. 대법원은 탈퇴 조합원이 지분의 계산으로 얻는 소득은 배당소득이 아니고, 재고자산인 부동산을 받았으므로 사업소"
+ },
+ {
+  "id": "2013두21038-2",
+  "case": "2013두21038",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20040430, event := some .reduction, holder := some false, formSale := some false, cost := some 160000000",
+  "old_note": "원심은 수용보상금 708,542,041원에서 출자금 160,000,000원을 뺀 금액을 탈퇴에 따른 2009년 귀속 배당소득으로 본 처분이 적법하다고 했다. 대법원은 탈퇴 조합원이 지분의 계산으로 얻는 소득은 배당소득이 아니고, 잔존 조합재산(재고자산)의 탈퇴 당시 양도가액에서 취득가액을 뺀 가액만 2004년 귀속 사업소득이 될 수 있을 뿐이며, 2004."
+ },
+ {
+  "id": "2018두128-2",
+  "case": "2018두128",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20011231, event := some .profit, holder := some true, formal := some false, attributed := some true",
+  "old_note": "원심은 원고가 홍콩법인의 실질적 1인 주주이고, 매출액 중 11%·4%를 '판매·검사 수수료'·'감사료' 명목으로 원고가 지배·관리하는 BVI 법인 계좌로 송금했으며, 그에 상응하는 거래 관계나 반환·홍콩법인을 위한 사용 자료가 없다는 이유로 배당소득에 해당한다고 판단했고, 대법원은 이를 수긍하여 원고의 상고이유 제2점을 배척했다. 다만 같은 2001·20"
+ },
+ {
+  "id": "2016두49525-1",
+  "case": "2016두49525",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20120405, event := some .reduction, holder := some true, formSale := some true, cancelled := some true, cancelPurpose := some true, gain := some true, received := some 5695128000",
+  "old_note": "원심은 원고가 2011. 1. 12. 임시주주총회 결의를 거쳐 주주 5명에게서 자기주식 4,980주(49.8%)를 5,695,128,000원(주당 1,143,600원)에 매수하고 2012. 4. 5. 소각 결의, 2012. 5. 10. 감자 변경등기를 한 사실을 인정하고, 토지 매각대금으로 같은 날 취득하면서 처분 대책이 없었던 점, 처분 노력이 없었던 점"
+ },
+ {
+  "id": "2017두31347-1",
+  "case": "2017두31347",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20090914, event := some .reduction, holder := some true, formSale := some false, received := some 93020000000, cost := some 10211600000",
+  "old_note": "원심은 감자대가의 실질귀속자가 명의 주주인 네덜란드 법인(원고 다우코닝코리아)이 아니라 DCC이고, 의제배당소득도 현물출자가액이 아니라 DCC의 감자 대상 주식 취득가액(102억 1,160만 원)을 기준으로 산정해야 하며, 이는 주식양도소득 과세가 아니어서 한미조세협약 제16조에 위배되지 않는다고 판단했고 대법원은 이를 수긍했다. 유상감자는 2009. 9."
+ },
+ {
+  "id": "2026두30733-1",
+  "case": "2026두30733",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20151001, event := some .capitalization, holder := some true, source := some .other",
+  "old_note": "원고 법인은 2010. 10.경 주식교환으로 생긴 주식양도차익 27,789,292,268원을 구 조세특례제한법 제38조에 따라 법인세 과세이연받고 자본잉여금으로 계상하였다가 2015. 10.경 그중 24,039,071,206원 등을 자본에 전입하여 주주들이 무상주를 취득하였다. 원심은 제17조 제2항 제2호 본문의 ‘잉여금’은 세무조정 전의 회계·상법상 잉"
+ },
+ {
+  "id": "2026두31230-1",
+  "case": "2026두31230",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20210701, event := some .division, holder := some true, gain := some true, cost := some 2037838552, stockValuation := some .market",
+  "old_note": "원고는 2021. 6. 분할법인 주식 217,312주를 3,347,413,766원에 매수하고 분할합병(등기일 2021. 7. 1.)으로 상대방 법인 주식 102,569주를 취득하였다. 매수액에 등기일 기준 자기자본비율 0.60878을 곱한 2,037,838,552원을 취득에 사용한 금액으로 하여 의제배당액이 원천징수·신고되었고, 원고는 분할비율 0.6895"
+ }
+]

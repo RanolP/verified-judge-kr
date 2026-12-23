@@ -1,0 +1,938 @@
+[
+ {
+  "id": "98두11731-2",
+  "case": "98두11731",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19970930, branch := .oligopoly, atEstablishment := some true, acquisitionAct := some true",
+  "old_note": "구 지방세법 제105조 제6항은 주주로부터의 주식취득으로 과점주주가 된 때로 간주취득을 한정하는데, 시행령 제78조 제1항은 설립 시부터 이미 보유하던 주식분까지 소급 과세하여 과세대상을 위임 없이 확장하므로 무효이다. 시행령을 유효로 보아 과세처분을 적법하다고 한 원심을 파기환송하였다(설립 시 보유분에 대한 과세 부정 방향)."
+ },
+ {
+  "id": "99두6897-1",
+  "case": "99두6897",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 19970930, branch := .oligopoly, propertyExcluded := some false",
+  "old_note": "단서의 '비과세 또는 감면되는 경우'는 과점주주의 간주취득 자체가 비과세·감면 요건에 해당하는 경우를 말하므로, 법인이 취득세를 면제받았다고 하여 과점주주의 납세의무가 면제되지 않는다. 원고가 충청남도 도세감면조례의 면제대상이 아니라며 부과처분을 적법하다고 한 원심을 수긍하였다."
+ },
+ {
+  "id": "2000두2204-1",
+  "case": "2000두2204",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19980226, branch := .acquire, kind := some .purchase, rescinded := some true, role := some .buyer",
+  "old_note": "1998. 2. 11. 매매계약(계약금·중도금은 대여금채권으로 갈음, 잔금은 조합 대출금채무 인수로 갈음) 후 1998. 3. 25. 합의해제된 사안에서, 원심은 계약상 잔금지급일(1998. 2. 26.)에 사실상 취득하였고 이후 합의해제는 영향 없다고 보았다. 대법원은 채무인수 시 사실상 취득시점은 잔대금 지급과 동시할 수 있는 상황이 도래한 때이고 채권"
+ },
+ {
+  "id": "99두5955-2",
+  "case": "99두5955",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19971210, branch := .acquire, kind := some .purchase, paid := some false, rescinded := some true, rescindedBefore := some true, role := some .buyer",
+  "old_note": "1997. 11. 18. 매매계약(대금 1억 6,800만 원), 계약금 2,000만 원만 지급, 잔금 7,800만 원은 1997. 12. 10. 대출로 지급 예정이었으나 대출 불발로 같은 날 합의해제하고 계약금을 반환받았다. 계약금만 지급한 상태에서 해제되어 사실상 취득하지 못하였다는 원심을 수긍하였고, 취득신고 후 해제를 이유로 다투는 것이 신의칙 위반도"
+ },
+ {
+  "id": "2000두499-1",
+  "case": "2000두499",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20010612, branch := .acquire, kind := some .other, registered := some false, role := some .other, titleDeferred := some true",
+  "old_note": "원고는 대여금채권 담보로 1997. 1. 16. 가등기를 하고 본등기서류를 받았으며 연기된 변제기 1998. 3. 17. 본등기 신청을 위임하고 다음 날 취득신고를 하였으나 본등기 신청은 보류되었고, 이후 다른 아파트를 대물변제받고 가등기를 말소하였다. 청산절차를 거치지 않았으므로 사실상 취득이 아니라는 원심 결론을 수긍하였고, 합의해제 관련 상고이유는 취"
+ },
+ {
+  "id": "2001두2638-1",
+  "case": "2001두2638",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 19990719, branch := .acquire, kind := some .original, registered := some true, role := some .other",
+  "old_note": "원고가 자금으로 건물을 완공하였으나 건축허가 명의가 소외 회사여서 1998. 12. 3. 소외 회사 명의로 신고납부하였고, 소유권확인 승소 후 1999. 7. 19. 자기 명의 보존등기, 같은 달 22일 자기 명의로 신고납부하였다. 원심은 제1차 신고납부로 이미 납부되었다며 제2차를 위법하다고 했으나, 대법원은 제3자 명의 신고로 확정된 것은 제3자의 납세"
+ },
+ {
+  "id": "2002두2079-1",
+  "case": "2002두2079",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 19991231, branch := .acquire, kind := some .other, registered := some true, nominee := some .twoParty, role := some .nomineeTruster, nontaxable := some false",
+  "old_note": "상속으로 공유등기된 토지에서 분할된 토지 일부의 다른 상속인 지분을 명의신탁해지를 원인으로 원고 명의로 이전등기한 것은 소유권이전 형식의 취득으로 과세대상이고, 제110조 제4호 '공유권의 분할로 인한 취득'에 해당하지 않는다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2000두7896-1",
+  "case": "2000두7896",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 19990128, branch := .acquire, kind := some .other, registered := some true, role := some .other",
+  "old_note": "주택보증회사인 원고가 1998. 12. 31. 사용검사를 받고 1999. 1. 28. 자기 명의로 소유권보존등기를 한 이상 실질적 소유권 취득 여부와 관계없이 제105조 제1항의 취득에 해당한다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2000두9311-2",
+  "case": "2000두9311",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19941231, branch := .acquire, kind := some .other, registered := some false, role := some .nomineeTruster",
+  "old_note": "원심은 승소확정으로 언제든 이전등기가 가능하므로 사실상 취득이라고 보았으나, 대법원은 명의신탁 해지 단계나 승소판결만 받고 등기하지 않은 경우는 제105조 제1항의 취득도, 제2항의 사실상 취득도 아니라며 파기환송하였다."
+ },
+ {
+  "id": "2001두11090-1",
+  "case": "2001두11090",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20030819, branch := .acquire, kind := some .other, paid := some true, role := some .buyer, titleDeferred := some true",
+  "old_note": "재개발조합원의 권리는 분양처분으로 비로소 새 대지·건축시설에 대한 권리로 변환되므로 분양처분 전에는 아파트 자체가 취득대상이 될 수 없고, 청산금 완납만으로 취득하였다고 볼 수 없어 부과처분이 위법하다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2003두4331-1",
+  "case": "2003두4331",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20030819, branch := .acquire, kind := some .other, role := some .other, nontaxable := some false, registered := some true",
+  "old_note": "재산분할로 부동산 소유권을 취득한 것은 제105조 제1항의 부동산 취득이고 제110조 제4호의 공유권 분할 비과세에 해당하지 않는다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2002두12762-1",
+  "case": "2002두12762",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20000517, branch := .acquire, kind := some .other, paid := some true, role := some .buyer, titleDeferred := some true",
+  "old_note": "2000. 4. 29. 임시사용승인, 원고 등은 2000. 5. 17. 징수금 완납 후 같은 해 6. 9. 취득세를 자진 신고납부하였으나 분양처분 고시는 없었다. 원심은 사실상 취득이라고 보았으나, 대법원은 구 도시재개발법상 분양처분 고시 다음날 소유권을 취득하고 그 전에는 아파트 자체가 취득대상이 될 수 없다며 파기환송하였다."
+ },
+ {
+  "id": "2002두5115-1",
+  "case": "2002두5115",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20031023, branch := .acquire, kind := some .purchase, paid := some false, registered := some false, role := some .buyer",
+  "old_note": "대금의 지급 등 실질적 요건 또는 소유권이전 형식을 갖추지 않은 이상 구 지방세법시행령 제73조 제1항의 잔금지급일이 도래하였다고 하여도 납세의무가 성립하지 않는다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2002두1144-1",
+  "case": "2002두1144",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20001231, branch := .oligopoly, ratioBefore := some 10000, ratioAfter := some 10000, atEstablishment := some false, acquisitionAct := some true",
+  "old_note": "소외 1 및 특수관계인들이 소외 2 회사 주식 100%를 소유하고 있었고, 소외 1의 특수관계인인 원고가 유상증자로 신주를 인수하였으나 최초 과점주주가 된 것도 아니고 과점주주 지분율이 전후 모두 100%로 변동이 없으므로 간주취득세 부과처분은 위법하다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2003두13342-1",
+  "case": "2003두13342",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19910609, branch := .acquire, kind := some .other, role := some .other, earlierAcquisition := some true",
+  "old_note": "점유취득시효가 완성되면 잔금 청산된 유상승계취득과 같이 등기청구권을 가지므로 그 자체로 사실상 취득행위가 존재한다. 취득시기는 결정 확정일(2002. 7. 28.)이 아니라 시효완성일(1991. 6. 9.)이고, 신고납부기한 다음날(1991. 7. 9.)부터 5년 제척기간이 진행되어 처분일(2002. 8. 2.)에는 제척기간이 만료되었다는 원심을 수긍하였다"
+ },
+ {
+  "id": "2003두7453-1",
+  "case": "2003두7453",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20001231, branch := .acquire, kind := some .other, role := some .other, titleDeferred := some false",
+  "old_note": "체비지 양수인은 인도 또는 체비지대장 등재로 물권 유사의 사용수익권과 처분권능을 가지므로, 원고가 조합으로부터 공사대금으로 토지를 인도받아 체비지대장에 등재된 1996. 7. 5.과 1997. 1. 8.경에 각 취득하였다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2003두10343-2",
+  "case": "2003두10343",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20050113, branch := .acquire, kind := some .purchase, paid := some true, role := some .buyer",
+  "old_note": "공동매수인들이 지하 1층과 지상 1~3층을 원고가 특정하여 구분소유하기로 합의하고 원고가 해당 매매대금을 모두 지급하고 집합건축물대장에 구분소유자로 등재된 이상 구분소유등기 여부와 상관없이 원고가 납세의무자라는 원심을 수긍하였다."
+ },
+ {
+  "id": "2004두6426-1",
+  "case": "2004두6426",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20050609, branch := .acquire, kind := some .purchase, role := some .buyer, nontaxable := some false",
+  "old_note": "원고가 1996. 11. 1.부터 2000. 11. 14.까지 외국 차량 36대를 수입하여 시험용으로 사용하였다. 위 규정은 제조회사의 제조 취득이나 판매회사의 판매용 취득을 제외하는 취지이고 판매 목적이 아닌 이상 '실수요자'에 해당하므로 과세객체에서 제외되지 않는다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2004두6136-1",
+  "case": "2004두6136",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20031231, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, role := some .buyer",
+  "old_note": "원고가 소외 회사에 매입자금을 대여하고 채권 확보를 위해 공동매수인이 되었고 농지취득자격 문제로 이전등기를 못한 채 토지소유자들로부터 하남시도시개발공사 앞으로 직접 등기가 마쳐졌더라도, 공동매수인으로서 매매잔금이 모두 지급된 이상 공동으로 취득하였다는 원심을 수긍하여 원고 상고를 기각하였다."
+ },
+ {
+  "id": "2004두6761-1",
+  "case": "2004두6761",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 19980915, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, role := some .buyer",
+  "old_note": "원고 2주택조합원들은 채무승계 방식으로 토지대금을 지급한 후 1998. 9. 15.자 신탁등기의 신탁원부에 위탁자 겸 수익자로, 원고 3주택조합원들은 1998. 10. 30.자 신탁등기의 신탁원부에 공동 위탁자 겸 수익자로 등재되었으므로 적어도 각 신탁등기 시점에 사실상 취득하였다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2005두2261-1",
+  "case": "2005두2261",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20050104, branch := .acquire, kind := some .original, role := some .seller",
+  "old_note": "건축주 명의변경 당시 공정률이 98%였으므로 원시취득자는 종전 건축주인 소외 1 회사이고, 명의변경·사용승인신청만으로 원고가 1/2 지분을 승계하여 사실상 취득한 것으로 보기도 어려워 취득세 부과처분이 위법하다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2005두9491-1",
+  "case": "2005두9491",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20070412, branch := .acquire, kind := some .gift, role := some .other, nontaxable := some false",
+  "old_note": "제1순위 공동상속인들이 상속포기하고 차순위상속인인 원고가 법정대리인을 통해 한정승인을 하여 부동산을 상속으로 취득하였고, 1가구 1주택·자경농지 비과세에도 해당하지 않으므로 납세의무가 있다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2005두13360-1",
+  "case": "2005두13360",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20001231, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, nominee := some .threeParty, role := some .nomineeTruster",
+  "old_note": "원고는 부동산을 매수하고 3자간 등기명의신탁으로 수탁자 명의 등기를 하였으나 매도인들에게 매매대금 전부를 지급하였으므로 사실상 취득하였다고 본 원심을 지지하였다. 신탁자가 자기 명의로 등기하지 않았다고 달리 볼 것은 아니라고 하여 상고기각."
+ },
+ {
+  "id": "2007두10297-1",
+  "case": "2007두10297",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20051231, branch := .oligopoly, ratioBefore := some 7000, ratioAfter := some 7000, atEstablishment := some false, acquisitionAct := some true",
+  "old_note": "원고의 남편 소외 1이 소외 2 회사 주식 전부를 원고에게 증여했으나 원고와 소외 1의 주식소유비율이 증여 전후 70%로 변동이 없으므로 간주취득세 부과처분이 위법하다고 본 원심을 지지하여 피고 상고기각."
+ },
+ {
+  "id": "2006두15929-1",
+  "case": "2006두15929",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20031129, branch := .acquire, kind := some .trust, registered := some true, role := some .other, nontaxable := some true",
+  "old_note": "조합원 50세대가 2003. 7.경 토지지분을 원고 조합에 신탁등기하였고 원고는 일반분양용 토지 640.226㎡ 지분에 대해 취득세를 신고납부하였다. 1997년 개정 지방세법 제110조 제1호 단서는 제105조 제10항에 의해 조합원 취득으로 간주되는 신탁재산 이전만을 의미하므로 조합원용 아닌 부분은 제110조 제1호 본문의 비과세 대상이라 하여, 과세처분"
+ },
+ {
+  "id": "2006두9320-1",
+  "case": "2006두9320",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20031129, branch := .acquire, kind := some .trust, role := some .other, nontaxable := some true",
+  "old_note": "원고 조합은 2000. 9.경 조합원 토지를 신탁을 원인으로 이전받았고 일반분양분 부속토지 중 제3자 매입분 제외 1,562.79㎡를 신탁재산처분으로 신고하여 2004. 9. 24. 취득세를 납부하였다. 그 부분은 제110조 제1호 본문에 의해 비과세이므로 처분이 위법하고, 원심은 이유는 달리했으나 결론이 정당하다고 하여 피고 상고기각."
+ },
+ {
+  "id": "2006두19501-1",
+  "case": "2006두19501",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20051231, branch := .oligopoly, actualControl := some true, acquisitionAct := some true",
+  "old_note": "실질적 지배 지위는 실제 경영지배로 재산을 사용·처분하였을 것을 요하지 않고 의결권 행사 등 주주권을 실질적으로 행사할 수 있으면 족하다고 한 원심을 지지하였다. 주식이동상황명세서상 원고들이 주식을 취득한 것으로 기재되어 있고 명의신탁·명의도용 증명이 없어 실질주주가 아니라는 주장을 배척한 원심도 정당하다고 하여 상고기각."
+ },
+ {
+  "id": "2007두20195-1",
+  "case": "2007두20195",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20100225, branch := .acquire, kind := some .other, role := some .other",
+  "old_note": "원고들은 시설투자예치금 2~3천만 원을 납부하여 이용료 등이 조정되고 새 회원번호를 받았으나 회원자격이 유지된 채 이용료만 조정되었을 뿐 새로운 회원권을 취득한 것이 아니라고 본 원심을 지지하여 피고 상고기각."
+ },
+ {
+  "id": "2010두8669-1",
+  "case": "2010두8669",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20071231, branch := .oligopoly, ratioBefore := some 5000, atEstablishment := some false, acquisitionAct := some false",
+  "old_note": "원고 1(38.70%), 원고 2·3(각 5.65%)이 지분을 보유하던 중 소외 1 회사가 2006. 5. 30. 이사회 결의로 소각 목적으로 소외 2 회사 보유 50% 주식을 취득하였다. 원고들이 주식을 취득하는 행위가 없으므로 '주식을 취득함으로써 과점주주가 된 때'에 해당하지 않는다고 본 원심과, 당해 법인을 특수관계인에 포함시킨 피고 주장을 배척한 "
+ },
+ {
+  "id": "2008두19468-1",
+  "case": "2008두19468",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20031129, branch := .acquire, kind := some .original, role := some .other",
+  "old_note": "원고 협동조합이 시공사와 도급계약을 체결하고 2003. 3. 12. 사용승인을 받은 건물 중 조합원 분양분에 대해 조합원들이 신축자금 일부를 제공하였다는 사정만으로 조합원이 원시취득한 것이 아니고, 제105조 제10항은 주택조합에만 적용되어 유추적용할 수 없으므로 원고가 원시취득하였다고 본 원심을 지지하여 상고기각."
+ },
+ {
+  "id": "2009두20816-1",
+  "case": "2009두20816",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20051231, branch := .oligopoly, ratioAfter := some 8480, atEstablishment := some false, nontaxable := some true, propertyExcluded := some true",
+  "old_note": "원고가 2008. 8. 14. 한국물류 발행주식 9,897,352주 중 8,392,622주(약 84.8%)를 보유하여 과점주주가 되었으나, 한국물류가 국가에 기부채납 조건으로 신축하여 비과세된 부동산이므로 과점주주가 기부채납 효력을 부인할 수 없는 이상 간주취득도 제106조 제2항의 비과세 대상이라고 본 원심을 지지하여 피고들 상고기각. 간주취득 요건 자체"
+ },
+ {
+  "id": "2010두2395-1",
+  "case": "2010두2395",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20051231, branch := .acquire, kind := some .trust, registered := some true, role := some .other",
+  "old_note": "신탁등기로 소유권이 수탁자에게 이전되므로 지목변경(제105조 제5항)으로 인한 취득세 납세의무자는 수탁자(원고)이고 위탁자가 지목을 변경했어도 같다. 위탁자를 납세의무자로 보아 수탁자에 대한 처분을 위법하다고 한 원심을 파기환송(과세 적법 방향)."
+ },
+ {
+  "id": "2012두19229-1",
+  "case": "2012두19229",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20101231, branch := .oligopoly, ratioBefore := some 5100, ratioAfter := some 8108, atEstablishment := some false, titleDeferred := some false, acquisitionAct := some true, propertyExcluded := some false",
+  "old_note": "소외 회사는 2006. 12. 29.부터 2007. 4. 19.까지 잔금을 지급하였고 허가(2009. 1. 8., 2009. 1. 30.) 또는 허가구역 해제(2009. 1. 30.)로 매매계약이 소급 유효하게 되었으므로 취득시기는 잔금지급일이다. 따라서 원고가 51%에서 81.08%로 주식을 추가 취득할 당시 회사는 이미 토지를 취득한 상태였는데, 허가 "
+ },
+ {
+  "id": "2011두532-1",
+  "case": "2011두532",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20081231, branch := .acquire, kind := some .purchase, paid := some true, registered := some true, role := some .buyer, titleDeferred := some false, earlierAcquisition := some true, nontaxable := some false",
+  "old_note": "원고는 2004. 2. 24.경부터 2006. 3. 9.경까지 비조합원용 토지를 매수하여 원고 명의 등기를 마쳤으므로 그때 취득한 것이고, 사용검사일인 2009. 3. 31. 취득하였다는 전제의 이 사건 처분(2009. 4. 23.)은 위법하다. 원심은 이유 설시가 미흡하나 결론이 정당하다고 하여 피고 상고기각. 원고의 취득 자체는 인정되나 처분이 전제한 "
+ },
+ {
+  "id": "2010두28151-1",
+  "case": "2010두28151",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19841231, branch := .acquire, kind := some .purchase, paid := some true, registered := some true, nominee := some .threeParty, role := some .nomineeTruster, earlierAcquisition := some true",
+  "old_note": "원고는 1981. 5. 8. 매수하고 늦어도 수탁자 소외 2 명의 등기일인 1981. 6. 23. 대금을 모두 지급하여 사실상 취득함으로써 그때 납세의무가 성립하였고, 2007. 1. 2. 자기 명의로 등기한 것은 형식적 요건을 추가로 갖춘 것에 불과하여 새 납세의무가 성립하지 않는다고 본 원심을 지지하여 피고 상고기각. (명의신탁자의 잔금지급일 기준 사실"
+ },
+ {
+  "id": "2013두2778-1",
+  "case": "2013두2778",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .gift, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "원고(종교단체)는 2007. 4. 5. 주지로부터 토지를 증여받아 2007. 4. 18. 등기하였고, 피고의 2011. 2. 10. 처분 후 증여자가 2011. 5. 3. 착오 취소를 주장하며 소를 제기해 2012. 9. 5. 등기가 말소되었다. 그 취소는 실질상 과세처분 후 합의해제에 불과하여 증여계약 시 성립한 조세채권에 영향이 없다고 하여, 취소로 원"
+ },
+ {
+  "id": "2011두27551-1",
+  "case": "2011두27551",
+  "set": "calibration",
+  "old_expect": "liable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "원고들이 2008. 9. 10. 경기도에 매매대금 지급을 완료하여 사실상 취득함으로써 납세의무가 성립한 이상 그 후 합의해제하였어도 조세채권에 영향이 없다고 본 원심을 지지하여 상고기각. 등기는 마치지 않았다."
+ },
+ {
+  "id": "2013두18018-1",
+  "case": "2013두18018",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .purchase, paid := some false, registered := some false, role := some .buyer",
+  "old_note": "원고는 2006. 7. 12.부터 2006. 12. 28.까지 현장인수대금 378억 원 중 37,023,030,236원을 지급하였는데, 그 금원이 사업권 양수 대가도 포함하고, 토지대금으로만 보더라도 차액 약 8억 원은 적은 금액이 아니어서 2006. 12. 28. 사실상 취득하였다고 볼 수 없다고 한 원심을 지지하여 피고 상고기각."
+ },
+ {
+  "id": "2014두36266-1",
+  "case": "2014두36266",
+  "set": "calibration",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20101231, branch := .oligopoly, atEstablishment := some false, propertyExcluded := some true",
+  "old_note": "다인종합건설 주식회사의 과점주주인 원고의 보유주식 비율이 10% 증가하였으나, 그 전에 이미 신탁등기된 부동산은 대내외적으로 수탁자 소유이고 과점주주가 사실상 임의처분·관리운용할 수 있는 지위에 있다고 보기 어려워 법인 보유 부동산으로 볼 수 없다. 간주취득세 부과를 적법하다고 본 원심을 파기환송(불성립 방향). 지분율 전후 수치는 판결문에 없고 증가폭 1"
+ },
+ {
+  "id": "64누84-1",
+  "case": "64누84",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19630810, branch := .acquire, kind := some .purchase, paid := some true, registered := some true, rescinded := some false, role := some .buyer",
+  "old_note": "원고는 무권리자(소외 2)로부터 위조서류로 매수하여 등기를 마쳤으나 실체법상 소유권을 취득하지 못하였다. 등기부상 명의만 있을 뿐인 원인무효 등기명의자는 취득세 납세의무자가 아니라는 원심 판단을 지지하고 피고의 상고를 기각하였다."
+ },
+ {
+  "id": "75누233-1",
+  "case": "75누233",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19770524, branch := .oligopoly, acquisitionAct := some true",
+  "old_note": "원고는 제105조 제6항이 비로소 과점주주가 된 경우만 규율한다고 주장하였으나, 대법원은 문리상 그렇게 볼 수 없고 제2차 납세의무와의 균형상 추가취득분에도 과세할 수 있다고 보아 원심 판단을 지지하였다. 시행령 제78조 제2항도 무효가 아니라고 하였다."
+ },
+ {
+  "id": "78누204-1",
+  "case": "78누204",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19751227, branch := .acquire, kind := some .original",
+  "old_note": "원심은 납기개시 전 과세객체 소멸을 이유로 도세조례에 따라 부과처분을 취소해야 한다고 보았다. 대법원은 취득세는 취득행위를 과세객체로 하는 행위세로서 취득으로 조세채권이 성립하고 이후 물건 소멸은 영향이 없다고 하여 원심을 파기환송하였다(과세 적법 방향)."
+ },
+ {
+  "id": "75누253-1",
+  "case": "75누253",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19790227, branch := .oligopoly, acquisitionAct := some true",
+  "old_note": "제105조 제6항, 제111조 제4항은 최초 취득과 추가 취득을 모두 과세요건으로 규정한 취지이고 시행령 제78조 제2항은 이를 명백히 한 것에 불과하다는 원심 판단을 정당하다고 하였다(75누233 참조)."
+ },
+ {
+  "id": "78누288-1",
+  "case": "78누288",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19730829, branch := .oligopoly, atEstablishment := some true, acquisitionAct := some true",
+  "old_note": "원심은 설립 당시부터 과점주주였고 부동산은 그 후 취득된 것이라며 처분을 위법하다고 보았다. 대법원은 주식 취득에는 원시주주의 자본금 납입에 의한 취득도 포함되므로 설립 시 과점주주도 과점주주가 된 때 현재의 법인 기존재산을 취득한 것으로 보아야 하는데, 부동산 취득이 설립과 동시인지 그 후인지 불분명하다며 법리오해·이유불비로 파기환송하였다. 결론은 사실관"
+ },
+ {
+  "id": "78누333-1",
+  "case": "78누333",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19791226, branch := .oligopoly, actualControl := some false, acquisitionAct := some false",
+  "old_note": "원고는 수임변호사로서 타인 채권 담보조로 형식상 주권을 배서받았을 뿐 주주명부 명의변경도 없었고 실질상 주식 소유권을 취득하지 않았다. 과점주주로서 법인 운영을 실질적으로 지배할 위치에 있어야 한다는 원심 판단을 지지하고 피고 상고를 기각하였다."
+ },
+ {
+  "id": "79누305-1",
+  "case": "79누305",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19800129, branch := .acquire, kind := some .other, registered := some true, role := some .other",
+  "old_note": "원고가 대여금 채권의 양도담보조로 채무자 소유 부동산의 소유권이전등기를 받은 경우도 제105조의 부동산 취득에 해당한다는 원심 판단을 지지하였다."
+ },
+ {
+  "id": "79누257-1",
+  "case": "79누257",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19730922, branch := .oligopoly, ratioAfter := some 8196, atEstablishment := some false, acquisitionAct := some true",
+  "old_note": "원고는 증자 신주 81.96%를 인수하여 과점주주가 되었다. 당시 법령상 주식 취득에는 신주 인수취득도 포함되고, 이후 개정된 시행령 제78조 제1항(주주로부터의 취득으로 한정)은 그 이전 사안의 해석기준이 될 수 없다는 원심 판단을 지지하였다."
+ },
+ {
+  "id": "79누136-1",
+  "case": "79누136",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19740101, branch := .acquire, kind := some .purchase, role := some .buyer, titleDeferred := some false",
+  "old_note": "현대조선중공업이 1974.1.1. 자산을 양수하여 현실 인도받고 사실상 소유자로 관리운영하였으므로 그날 사실상 취득하였고, 양도허가(1974.6.10.)는 사후 조건 성취에 불과하다는 원심 결론을 지지하였다. 시행령 제73조 제1항은 취득시기가 불분명한 경우의 의제규정으로 이 사건에 적용되지 않는다고 하였다."
+ },
+ {
+  "id": "79누136-2",
+  "case": "79누136",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19740107, branch := .oligopoly, atEstablishment := some false, acquisitionAct := some true",
+  "old_note": "원고가 증자 신주를 인수하여 과점주주가 된 것도 주식 취득에 해당하고, 정관변경 결의 하자가 있어도 신주발행무효의 소가 없으므로 과점주주로 인정된다. 제105조 제6항은 사실상 법인 지배를 요건으로 하지 않으므로 단 하루 과점주주라도 과점주주라는 원심 판단을 지지하였다."
+ },
+ {
+  "id": "81누242-1",
+  "case": "81누242",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19780225, branch := .acquire, kind := some .purchase, paid := some true, role := some .buyer",
+  "old_note": "원고가 1976.1.15.까지 지급한 5,000만원은 대금 일부이고 정산 분담금 완납일인 1978.2.25.이 취득일이라고 보았다. 원심이 취득일을 1976.1.15.로 본 것은 잘못이나 결론에 영향이 없다고 하였다."
+ },
+ {
+  "id": "82누215-1",
+  "case": "82누215",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19830628, branch := .acquire, kind := some .original, role := some .other",
+  "old_note": "지하도 시설공사의 사업주체는 광주시장이고 원고는 공사비 투자자에 불과하여 시설물 소유권은 준공과 동시에 광주시에 직접 귀속되며, 기부채납 약정은 소유권 불주장을 확인하는 의미에 불과하다. 원고의 원시취득을 전제로 한 처분이 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "82누515-1",
+  "case": "82누515",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19831011, branch := .acquire, kind := some .purchase, role := some .buyer",
+  "old_note": "원고가 1980.8.1.과 12.26. 두 차례 매수한 나무 28,407본이 전체의 70~80%로 밀집된 하나의 숲을 이루므로 입목에 해당한다는 원심을 지지하였다."
+ },
+ {
+  "id": "84누188-1",
+  "case": "84누188",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19840821, branch := .acquire, kind := some .original, role := some .other",
+  "old_note": "원심의 사실인정(시 주관 시공)에 채증법칙 위반이 있으나, 원고가 시공업자를 선정해 공사했더라도 시설물이 준공과 동시에 부산직할시에 직접 귀속되기로 한 이상 원고가 소유권을 취득한 바 없다는 결론은 같다고 보아 상고를 기각하였다(82누215 참조)."
+ },
+ {
+  "id": "84누52-1",
+  "case": "84누52",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19790927, branch := .acquire, kind := some .purchase, paid := some true, registered := some true, nominee := some .contract, role := some .nomineeHolder, nontaxable := some false",
+  "old_note": "원심은 원고가 명목상 취득자일 뿐 실질 취득자는 조합이라며 실질과세원칙상 처분이 위법하다고 보았다. 대법원은 취득세는 유통세로서 소유권이전 형식에 의한 모든 취득을 포함하고, 명의수탁자도 대외적으로 완전한 소유권을 취득하며 제110조의 신탁 비과세는 명의신탁에 확대 적용되지 않는다며 원심을 파기환송하였다."
+ },
+ {
+  "id": "84누131-1",
+  "case": "84누131",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19841211, branch := .acquire, kind := some .original, role := some .other",
+  "old_note": "도시계획법 제83조 제2항, 제5항상 행정청이 아닌 시행자가 설치한 공공시설은 관리청에 직접 귀속되고, 점포부분도 지하통로와 불가분 일체인 공공시설이다. 기부채납 약정은 소유권 불주장의 확인일 뿐이므로 원고의 원시취득을 전제로 한 처분은 위법하다는 원심 결론을 지지하였다."
+ },
+ {
+  "id": "85누1008-1",
+  "case": "85누1008",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19840901, branch := .acquire, kind := some .purchase, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .seller",
+  "old_note": "원고(매도인)는 매수인에게 소유권이전등기를 선이행(1984.1.31.)한 뒤 매수인의 의무 불이행으로 합의해제하고, 후순위 등기 때문에 말소 대신 매매형식의 이전등기(1984.9.1.)로 원상회복하였다. 합의해제가 계약의 소급적 소멸을 목적으로 한 이상 소유권은 당연히 매도인에게 복귀하므로 이는 매도인의 새로운 취득이 아니라는 원심을 지지하였다."
+ },
+ {
+  "id": "85누10-1",
+  "case": "85누10",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19841231, branch := .acquire, kind := some .purchase, paid := some false, role := some .seller",
+  "old_note": "원고(경락취득자)는 토지를 연부매도하였고 매수인이 최초 연부금 지급일에 전부 취득하였다고 주장하였으나, 연부취득은 계약상·사실상 연부금 지급일에 지급 비율만큼 취득하는 것이므로 원고가 나머지 지분의 취득자로서 추징 대상이라는 원심을 지지하였다."
+ },
+ {
+  "id": "87누22-1",
+  "case": "87누22",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19841012, branch := .acquire, kind := some .purchase, paid := some true, nominee := some .contract, role := some .nomineeHolder, nontaxable := some false",
+  "old_note": "원심은 ⑥토지를 신탁자 엄진우가 취득한 것이라고 보았으나, 대법원은 원고가 명의신탁을 받아 자기 명의로 계약하고 대금을 납부하였으면 특단의 사정이 없는 한 원고가 사실상 취득한 것이고 중간생략등기로 신탁자 앞으로 직접 등기된 경우도 같다며 원심 중 피고 패소부분을 파기환송하였다."
+ },
+ {
+  "id": "87누581-1",
+  "case": "87누581",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19871013, branch := .acquire, kind := some .other, registered := some true, rescinded := some true, role := some .other",
+  "old_note": "원고가 양도담보로 제공해 채권자 명의로 이전등기하였다가 담보대체약정으로 양도담보계약을 해제하고 다시 원고 명의로 이전등기를 받은 것은 취득세 과세대상인 부동산 취득에 해당한다는 원심을 지지하였다(84누52 참조)."
+ },
+ {
+  "id": "87누917-1",
+  "case": "87누917",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19871222, branch := .acquire, role := some .nomineeHolder, nontaxable := some false",
+  "old_note": "명의수탁자는 대외적으로 완전한 권리를 취득하고 유효한 처분행위도 할 수 있으므로 명의신탁에 의한 취득도 제110조에 불구하고 과세대상이라는 원심을 지지하였다. 판결문에 구체적 사실관계는 거의 없다."
+ },
+ {
+  "id": "88누919-1",
+  "case": "88누919",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19880425, branch := .acquire, registered := some true, role := some .nomineeHolder, nontaxable := some false",
+  "old_note": "원고가 명의신탁에 의하여 소유권이전등기를 경료한 것도 부동산 취득이고, 신탁 비과세 조항은 신탁법상 신탁에만 적용되어 명의신탁에 확대할 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "87누377-1",
+  "case": "87누377",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19861231, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "원고는 1983.3.6. 잔금까지 지급한 뒤 1983.5.4. 등기 없이 합의해제하고 반환하였다. 취득세는 행위세로서 취득행위로 등기 여부와 상관없이 조세채권이 성립하고 이후 합의해제는 영향이 없다며 이 부분 상고이유를 배척하였다(사건 전체는 감면 추징 쟁점으로 파기환송)."
+ },
+ {
+  "id": "89누3489-1",
+  "case": "89누3489",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19900309, branch := .acquire, kind := some .other, registered := some true, nominee := some .twoParty, role := some .nomineeTruster, nontaxable := some false",
+  "old_note": "원고가 소외인들 명의의 토지 지분과 건물에 관하여 신탁해지를 원인으로 자기 앞으로 이전등기를 마친 것은 제110조 제1항 제4호의 비과세 취득이 아니라 새로운 부동산 취득이라는 원심을 지지하였다. 명의신탁 유형은 판결문에 명시되지 않았으나 수탁자 명의에서 신탁자로 직접 환원된 형태다."
+ },
+ {
+  "id": "89누6853-1",
+  "case": "89누6853",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19861231, branch := .acquire, kind := some .other, role := some .other",
+  "old_note": "개축은 주요구조부를 개축하거나 특수한 부대설비 공사로 가액이 증가한 경우에만 취득이고, 화단·소방·위생·전기설비, 공기구·비품 등 그 밖의 부대설비 공사는 과세대상 개축이 아니므로 그 부분 처분은 위법하다는 원심을 지지하였다(주요구조부 개축분 350,043,732원은 과세대상)."
+ },
+ {
+  "id": "90누5016-1",
+  "case": "90누5016",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19901109, branch := .acquire, kind := some .purchase, registered := some true, role := some .buyer, nontaxable := some false",
+  "old_note": "원고가 경락인으로부터 부동산을 양수하여 자기 명의로 소유권이전등기를 마친 이상, 원래 원고 소유였다가 채무 변제로 소유권을 환원받는 방법이었더라도 취득세 과세대상인 취득에 해당한다는 원심을 지지하였다."
+ },
+ {
+  "id": "90누7906-1",
+  "case": "90누7906",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19910514, branch := .acquire, kind := some .gift, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "취득세는 취득행위를 과세객체로 하는 행위세이므로 증여를 원인으로 소유권이전등기를 하여 취득한 후 합의해제로 등기를 말소하더라도 이미 성립한 조세채권에 영향이 없다는 원심을 지지하였다. 증여세 판례는 이 사건에 적절하지 않다고 하였다."
+ },
+ {
+  "id": "91누6399-1",
+  "case": "91누6399",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19901231, branch := .oligopoly, ratioAfter := some 7733, atEstablishment := some false, acquisitionAct := some true",
+  "old_note": "발행회사 직원은 원고와 특수관계자가 아니므로 원고가 1988. 8. 31. 비로소 과점주주가 되어 그 당시 법인 부동산 등에 대한 과점비율 77.33% 상당을 취득한 것으로 보아 한 부과처분이 적법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "91누10411-1",
+  "case": "91누10411",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19901231, branch := .acquire, kind := some .other, registered := some true, nominee := some .twoParty, role := some .nomineeTruster, nontaxable := some false",
+  "old_note": "원심은 구분소유적 공유관계 해소를 위한 명의신탁해지 지분이전등기가 실질상 공유물분할로 비과세라 보았으나, 대법원은 명의신탁해지로 인한 소유권이전등기도 취득에 해당하고 제110조는 비과세를 한정적으로 열거한 것이므로 지분이전등기 형식으로 취득한 이상 공유권 분할로 인한 취득이 아니라며 파기환송하였다."
+ },
+ {
+  "id": "92누16843-1",
+  "case": "92누16843",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19930928, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, role := some .buyer",
+  "old_note": "원심은 금융리스라 하여 사실상 취득자는 대여시설 이용자라고 보아 처분을 취소했으나, 대법원은 원고(시설대여회사)가 제조자와 매매계약을 체결하고 대금을 지급하여 중기를 유상승계취득하였으므로 자기 명의 등록이 없어도 사실상 취득자로서 납세의무가 있다며 파기환송하였다. 이용자는 대여기간 종료 후 약정대금 지급시 비로소 실질적 요건을 갖춘다."
+ },
+ {
+  "id": "92누11138-1",
+  "case": "92누11138",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19901231, branch := .oligopoly, atEstablishment := some false, actualControl := some false, acquisitionAct := some true",
+  "old_note": "정리절차개시(1989. 7. 19.) 후 1989. 9. 11. 주식 추가취득으로 과점주주가 된 원고들은 경영·재산관리처분권이 관리인에게 전속되어 주주권을 행사할 수 없어 법인 운영을 실질적으로 지배할 지위에 있지 않으므로 과점주주 요건에 해당하지 않는다. 사실상 지배가능성은 과세요건이 아니라고 본 원심을 배척하고 파기환송하였다."
+ },
+ {
+  "id": "94누10627-1",
+  "case": "94누10627",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19890225, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, role := some .buyer",
+  "old_note": "원심은 실질적 취득자가 계열회사(주)부영이라 원고의 취득을 부인했으나, 대법원은 원고가 스스로 매매본계약을 체결하고 잔금을 지급했으며 매수인 명의변경은 잔금지급일 이후이므로 내부약정·실질 출연자와 관계없이 원고가 잔금지급일인 1989. 2. 25. 취득하였다고 보아 원심의 이 부분 판단을 법리오해로 지적하였다. 다만 중과 부분에서 결론이 정당하여 상고기각."
+ },
+ {
+  "id": "94누910-2",
+  "case": "94누910",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19950203, branch := .acquire, kind := some .other, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "부동산을 이혼 위자료조로 취득한 이상 조세채권은 당연히 발생하고, 이후 반환을 약정하고 원인무효 말소소송 형식으로 등기를 말소하였더라도 이미 성립한 조세채권에 영향이 없다며 가산세 처분 부분에 대한 원고 상고를 기각하였다."
+ },
+ {
+  "id": "94누12241-1",
+  "case": "94누12241",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19931231, branch := .acquire, kind := some .other, paid := some false, registered := some true, role := some .other",
+  "old_note": "원심은 원고(대여시설이용자) 명의 등기만으로 소유권이전 형식의 취득이라 보았으나, 대법원은 매매계약을 체결하고 대금을 지급한 시설대여회사가 등기 없이도 소유권을 취득하여 납세의무를 지고, 편의상 이용자 명의로 한 등기는 취득에 해당하지 않으며 이용자는 대여기간 종료 후 약정 취득금액 지급시 비로소 취득한다며 파기환송하였다."
+ },
+ {
+  "id": "94누4356-1",
+  "case": "94누4356",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19901231, branch := .oligopoly, ratioAfter := some 8710, atEstablishment := some false, acquisitionAct := some true",
+  "old_note": "원심은 신주 인수도 주식 취득에 포함된다며 과점주주가 된 당시 보유비율 전체(88.28%)를 과세표준으로 한 처분을 적법하다 했으나, 대법원은 증자 신주 인수는 '주주 또는 사원으로부터 취득'한 것이 아니어서 그로써 과점주주가 되었더라도 제105조 제6항이 적용되지 않는다며 파기환송하였다."
+ },
+ {
+  "id": "94누4356-2",
+  "case": "94누4356",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19901231, branch := .oligopoly, ratioBefore := some 8710, ratioAfter := some 8828, atEstablishment := some false, acquisitionAct := some true",
+  "old_note": "원고 1이 1989. 10. 17. 소외 3으로부터 4,000주를 취득한 것은 주주로부터의 취득에 해당하므로 과세대상이나, 과세표준은 법인 부동산 등 총가액을 주식총수로 나눈 가액에 그때 취득한 주식수를 곱한 금액에 한정된다고 하였다."
+ },
+ {
+  "id": "95누7970-1",
+  "case": "95누7970",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19940127, branch := .acquire, kind := some .purchase, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "원고가 1994. 1. 3. 매매계약을 체결하고 같은 달 27. 소유권이전등기를 마쳐 적법하게 취득한 이상 이후 합의해제와 등기말소는 이미 성립한 조세채권 행사에 영향이 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "95누12750-1",
+  "case": "95누12750",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19890628, branch := .acquire, kind := some .purchase, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "원고가 1989. 5. 29. 토지를 매수하고 같은 해 6. 28. 소유권이전등기를 마쳐 적법하게 취득하였으므로 이후 합의해제 형식으로 등기를 말소하였어도 이미 성립한 조세채권에 영향이 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "96누17486-1",
+  "case": "96누17486",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19941231, branch := .acquire, kind := some .purchase, paid := some true, role := some .buyer, nontaxable := some false",
+  "old_note": "원고(시설대여회사)가 제조자와 매매계약을 체결하고 대금을 지급한 후 인도받아 철도차량을 승계취득하였으므로 납세의무자이고, 금융리스라는 사실만으로 철도청이 사실상 취득자가 되지 않으며, 원고가 국의 지위를 승계한 것도 아니어서 국 취득 비과세도 적용되지 않는다는 원심을 지지하였다."
+ },
+ {
+  "id": "97누7097-1",
+  "case": "97누7097",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19940729, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, role := some .buyer, titleDeferred := some false",
+  "old_note": "위치·경계가 특정된 토지를 면적 증감시 정산 약정하에 매수하고 당초 매매대금을 1994. 7. 29.까지 모두 지급하였다면 그때가 사실상 잔금지급일로서 취득시기이고, 이후 면적증가로 1995. 9. 30. 청산금을 지급했다고 취득시기가 늦춰지지 않는다는 원심 결론을 지지하였다. 환지절차 미완료는 취득시기에 영향이 없었다."
+ },
+ {
+  "id": "98두14228-1",
+  "case": "98두14228",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19970120, branch := .acquire, kind := some .gift, registered := some false, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "무상승계취득은 계약일에 취득한 것으로 보므로 원고들은 증여계약일인 1997. 1. 20. 토지를 취득하여 납세의무가 성립하였고, 농지취득자격증명은 법률행위의 효력요건이 아니어서 이후 등기신청 반려와 취득 포기 약정은 이미 성립한 조세채권에 영향이 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "98두11496-1",
+  "case": "98두11496",
+  "set": "holdout",
+  "old_expect": "liable",
+  "old_facts": "date := 19941231, branch := .acquire, kind := some .other, registered := some true, role := some .other, nontaxable := some false",
+  "old_note": "채무자인 원고가 양도담보로 채권자들 명의로 매매 원인 소유권이전등기를 하였다가 차용금을 변제하고 말소등기를 경료받은 것은 취득세 과세대상인 부동산 취득에 해당한다는 원심을 지지하였다."
+ },
+ {
+  "id": "98두17067-1",
+  "case": "98두17067",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19970930, branch := .acquire, kind := some .other, paid := some false, registered := some false, rescinded := some true, rescindedBefore := some true, role := some .buyer",
+  "old_note": "매매계약서는 편의상 작성된 것이고 실제로는 대여금 변제에 갈음한 대물변제 약정이었는데, 대물변제는 요물계약으로 소유권이전등기를 완료해야 성립하므로 등기 전 합의해제한 원고는 사실상 취득의 실질적 요건을 갖추지 못하여 납세의무가 성립하지 않는다는 원심을 지지하였다. 토지거래계약신고도 소유권이전 형식의 취득이 아니라고 하였다."
+ },
+ {
+  "id": "98두7619-1",
+  "case": "98두7619",
+  "set": "holdout",
+  "old_expect": "notLiable",
+  "old_facts": "date := 19970930, branch := .oligopoly, atEstablishment := some false, actualControl := some true, acquisitionAct := some false",
+  "old_note": "원고들은 설립 및 증자 시 주금 전액을 납입한 실질주주이고 차명인들은 명의상 주주에 불과하므로, 1995. 3. 23. 주주명부 명의를 원고 1로 개서한 것은 명의 회복에 불과하여 주주로부터 주식을 취득한 경우가 아니다. 부동산 명의신탁해지가 과세대상 취득이라는 법리를 주식 명의개서에 그대로 적용할 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2011두28714-1",
+  "case": "2011두28714",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20071231, branch := .oligopoly, ratioAfter := some 10000, atEstablishment := some false, acquisitionAct := some true, propertyExcluded := some true",
+  "old_note": "신탁등기로 소유권이 대내외적으로 수탁자에게 완전히 이전되므로, 법인 부동산이 신탁된 후 과점주주가 되거나 지분이 증가한 경우 특별한 사정이 없는 한 신탁 부동산을 법인 보유 부동산으로 보아 간주취득세를 부과할 수 없다고 하였다. 신탁 부동산에도 과세할 수 있다고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2011두28714-2",
+  "case": "2011두28714",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20071231, branch := .oligopoly, ratioAfter := some 10000, atEstablishment := some false, acquisitionAct := some true, propertyExcluded := some true",
+  "old_note": "간주취득세는 과점주주가 될 당시 법인이 부동산을 소유할 것을 요건으로 하는데, 법인(푸룸시티)과 매도인이 2007. 3. 23. 소급적 소멸을 목적으로 매매계약을 합의해제하여 소유권이 매도인에게 당연 복귀되었으므로 원고가 발행주식 전부를 취득한 2007. 6. 26. 당시 법인 소유가 아니었다고 보았다. 말소등기가 없다는 이유로 과세를 적법하다고 본 원심을"
+ },
+ {
+  "id": "2010두1804-1",
+  "case": "2010두1804",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20081231, branch := .acquire, kind := some .purchase, registered := some true, role := some .other, earlierAcquisition := some true",
+  "old_note": "원심은 제3자로부터 매입하며 이미 취득세를 납부한 토지에 대해 대지권등기를 이유로 다시 한 신고는 이중납세로서 당연무효라고 전제하였고, 대법원은 비조합원용 토지 중 제3자 매입 토지 면적은 실지귀속을 구분할 수 없으면 제3자 매입 토지 면적으로 우선 산정해야 한다고 하여 면적 비율로 안분한 원심을 파기환송하였다."
+ },
+ {
+  "id": "2016두44391-1",
+  "case": "2016두44391",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20120229, branch := .acquire, kind := some .purchase, paid := some true, role := some .buyer",
+  "old_note": "토지 잔대금·연부금 일부를 2012. 2. 29.자 상계합의로 처리하고 차액을 지급한 이상 그 범위에서 대금지급은 확정적 효력이 있고, 건물 완공 시까지 효력이 유보된 지급기한 연장으로 볼 수 없어 그 시점에 사실상 취득이 이루어졌다고 보았다. 원심을 지지하였다."
+ },
+ {
+  "id": "2014두13706-1",
+  "case": "2014두13706",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20071231, branch := .oligopoly, ratioBefore := some 10000, ratioAfter := some 7967, atEstablishment := some false, actualControl := some true, acquisitionAct := some false",
+  "old_note": "원고는 설립 시부터 2005. 5. 30.까지 명의신탁 형태로 발행주식 전부를 보유한 실질 1인 주주였고, 소외 5 등에의 이전은 투자금 보전을 위한 양도담보여서 그 반환에 따른 명의개서는 '주식을 취득하여 과점주주가 된 경우'가 아니며, 설령 취득이더라도 5년 내 최고비율보다 증가하지 않아 비과세라는 원심을 지지하였다. 과점주주 해당 및 지분율 증가는 주"
+ },
+ {
+  "id": "2014두43554-1",
+  "case": "2014두43554",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .trust, registered := some true, role := some .other, earlierAcquisition := some true",
+  "old_note": "분양보증회사가 신탁계약을 원인으로 토지를 이전받은 것 자체가 '부동산 취득'에 해당하고, 이후 분양대금 환급이나 제3자 매각으로 같은 토지를 재차 취득한 것으로 볼 수 없으며, 당초 신탁 취득이 비과세되었다고 달리 볼 것이 아니라고 보았다. 새로운 취득으로 보아 한 부과처분을 위법하다고 한 원심을 지지하였다."
+ },
+ {
+  "id": "2015두49696-2",
+  "case": "2015두49696",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .trust, registered := some true, role := some .other, earlierAcquisition := some true",
+  "old_note": "분양보증회사가 신탁계약을 원인으로 토지를 이전받은 것이 이미 '부동산 취득'이므로 이후 분양대금 대부분을 환급했더라도 다시 취득한 것이 아니고, 신탁 취득이 비과세되었다고 달리 볼 것이 아니라며 처분을 위법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2015두60808-1",
+  "case": "2015두60808",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .trust, registered := some true, role := some .other, earlierAcquisition := some true",
+  "old_note": "원고는 2007. 11. 19. 신탁을 원인으로 토지 소유권이전등기를 받아 이미 '부동산 취득'을 하였으므로, 2009. 11. 26.경까지 보증사고로 분양대금을 환급했더라도 이미 취득한 토지를 다시 취득한 것이 아니며, 신탁 취득이 비과세되었다고 달리 볼 것도 아니라고 보았다. 처분을 위법하다고 한 원심을 지지하였다."
+ },
+ {
+  "id": "2015두44363-1",
+  "case": "2015두44363",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .trust, registered := some true, role := some .other, earlierAcquisition := some true",
+  "old_note": "분양보증회사가 신탁계약을 원인으로 토지를 이전받는 것이 '부동산 취득'이고 다만 비과세될 뿐이므로, 분양대금을 환급했다는 사정만으로 별도의 취득행위가 있다고 볼 수 없다는 원심을 지지하여 피고들의 상고를 기각하였다."
+ },
+ {
+  "id": "2012두28414-1",
+  "case": "2012두28414",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20060804, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, nominee := some .contract, role := some .nomineeTruster",
+  "old_note": "임원들이 업무약정(명의신탁약정)에 따라 직접 계약당사자로 매매계약을 체결하였고 원고에게 법률효과를 귀속시킬 특별한 사정이 없어 계약명의신탁이므로, 원고가 대금을 사실상 부담했더라도 사실상 취득이 아니어서 납세의무가 없다고 보았다. 원심이 3자간 등기명의신탁으로 본 것은 잘못이나 처분이 위법하다는 결론은 정당하다고 하였다."
+ },
+ {
+  "id": "2017두38058-1",
+  "case": "2017두38058",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20131231, branch := .oligopoly, ratioBefore := some 7800, ratioAfter := some 10000, atEstablishment := some false, actualControl := some true, acquisitionAct := some true",
+  "old_note": "원고가 인수대금을 지급했다는 객관적 자료가 없고 명의신탁계약서는 소급 작성되었으며 명의인 소외 2가 회사 의사결정에 실질 관여한 점 등에 비추어, 원고가 2012. 7. 23. 이전부터 이 사건 주식의 실질주주였다고 보기 어렵다고 하였다. 명의회복에 불과하다며 처분을 위법하다고 본 원심을 파기환송하였다(과세 적법 방향)."
+ },
+ {
+  "id": "2015두39026-1",
+  "case": "2015두39026",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20051231, branch := .acquire, kind := some .purchase, paid := some true, registered := some false, nominee := some .contract, role := some .nomineeHolder",
+  "old_note": "원고는 회사와의 계약명의신탁약정에 따라 자기 명의로 매매계약을 체결하고 대금을 전부 지급하였으므로, 소유권이전등기 없이 제3자에게 전매되어 매도인으로부터 제3자에게 직접 등기되었더라도 사실상 취득자로서 취득세 납세의무가 있다는 원심을 지지하였다."
+ },
+ {
+  "id": "2015두52296-1",
+  "case": "2015두52296",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20171213, branch := .acquire, kind := some .gift, role := some .other",
+  "old_note": "피상속인(목사)이 토지의 완전한 소유권을 취득하였고 원고 등 상속인이 이를 상속한 이상, 사용·수익하지 못했더라도 상속인에게 취득세 납세의무가 성립한다는 원심을 지지하였다(실질과세원칙 위배 아님)."
+ },
+ {
+  "id": "2015두52296-3",
+  "case": "2015두52296",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20171213, branch := .acquire, kind := some .gift, registered := some false, nominee := some .twoParty, role := some .nomineeHolder",
+  "old_note": "유치원 건물은 교회가 목사에게 소유권보존등기 명의를 신탁한 것으로 부동산실명법상 보존등기가 무효이므로 상속인들은 말소등기의무를 승계한 것에 불과하고 상속등기도 마치지 않아 취득세 납부의무가 없다는 원심을 지지하고 피고 상고를 기각하였다."
+ },
+ {
+  "id": "2017두67810-1",
+  "case": "2017두67810",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20121231, branch := .acquire, kind := some .purchase, paid := some false, registered := some false, role := some .buyer",
+  "old_note": "신탁등기로 소유권은 대내외적으로 수탁자에게 완전히 이전되므로 위탁자 지위 이전은 '부동산의 취득'이 아니어서 새 위탁자가 신탁재산을 사실상 취득한 것으로 볼 수 없고(2015. 12. 29. 신설 제7조 제15항은 창설적 규정), 계약일에 대금의 거의 전부가 지급되었다고 보기도 어려워 사실상 취득이 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두64897-1",
+  "case": "2017두64897",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .purchase, paid := some false, registered := some false, role := some .buyer",
+  "old_note": "원고들은 잔금 미지급 상태에서 신탁계약과 승계계약으로 매수인 지위를 코람코자산신탁에 넘기고 매매계약에서 탈퇴하였고, 잔금은 신탁회사가 자기 명의로 지급하였으므로 잔금지급일 기준 사실상 취득자는 신탁회사이며, 내부적으로 원고들이 잔금을 부담했더라도 달리 볼 수 없고 3자간 등기명의신탁도 아니라는 원심을 지지하였다."
+ },
+ {
+  "id": "2014두43110-1",
+  "case": "2014두43110",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20091231, branch := .acquire, kind := some .purchase, paid := some true, registered := some true, nominee := some .threeParty, role := some .nomineeTruster, earlierAcquisition := some true",
+  "old_note": "[다수의견] 3자간 등기명의신탁에서도 매매계약은 유효하고 명의신탁자가 매수인이므로 대금을 모두 지급한 잔금지급일에 명의신탁자에게 사실상 취득에 따른 납세의무가 성립하고, 이후 자기 명의로 이전등기를 마친 것은 형식적 요건을 추가로 갖춘 것에 불과하여 등기일(2012. 5. 10.)에 새로운 납세의무가 성립하지 않는다고 하였다. 경정거부처분이 위법하다는 원심"
+ },
+ {
+  "id": "2017두35844-2",
+  "case": "2017두35844",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20101231, branch := .acquire, kind := some .other, role := some .other, nontaxable := some false",
+  "old_note": "비과세는 환지로 인한 토지취득이나 지목변경을 전제로 하는데 이 사건 지목변경은 환지계획이 아니라 아파트 신축을 위한 대지조성 과정에서 이루어져 적용 여지가 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두74672-1",
+  "case": "2017두74672",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20131231, branch := .acquire, kind := some .gift, registered := some false, role := some .other",
+  "old_note": "농지 외 부동산을 상속한 경우 상속등기를 마쳤는지를 따질 것 없이 취득세 납세의무가 성립한다고 하였다. 상속인들이 피상속인으로부터 매수인에게 직접 이전등기를 해주었어도 상속에 따른 납세의무가 성립함을 전제로 하였다."
+ },
+ {
+  "id": "2015두57345-1",
+  "case": "2015두57345",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20180913, branch := .acquire, kind := some .purchase, registered := some true, rescinded := some false, role := some .buyer",
+  "old_note": "등기 이후 계약 조건이 성취되어 대금이 감액되었더라도 당초 취득가액 기준의 적법한 취득행위가 존재하는 이상 이미 성립한 조세채권에 영향이 없어 통상·후발적 경정청구 사유가 아니라고 보아, 경정거부처분이 적법하다는 원심 결론을 지지하였다."
+ },
+ {
+  "id": "2018두38345-1",
+  "case": "2018두38345",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20130225, branch := .acquire, kind := some .purchase, paid := some false, registered := some true, rescinded := some true, rescindedBefore := some false, role := some .buyer",
+  "old_note": "원고는 잔금을 다 지급하지 않았으나 2013. 2. 25. 소유권이전등기를 마쳐 취득하였고, 이후 잔금지체로 계약 해제를 확인하는 조정갈음결정(2015. 12. 12.)이 확정되었더라도 이미 성립한 조세채권에 영향이 없어 경정청구 사유가 아니라는 원심을 지지하였다."
+ },
+ {
+  "id": "2018두44753-1",
+  "case": "2018두44753",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20131231, branch := .oligopoly, ratioBefore := some 5996, ratioAfter := some 7620, atEstablishment := some false, actualControl := some false, acquisitionAct := some true",
+  "old_note": "주식 취득 경위·목적(워크아웃 무상감자 이행), 취득 직후 채권은행에 처분권 일임과 경영권포기·의결권 위임으로 회사가 채권단 공동관리에 들어간 점 등을 종합하면 지분 증가분만큼 지배권이 실질적으로 증가했다고 보기 어렵다고 하였다. 취득 시점만을 기준으로 지배력 증가를 인정하고 이후 포기각서 제출은 영향이 없다고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2018두49376-1",
+  "case": "2018두49376",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20151231, branch := .oligopoly, ratioBefore := some 9697, ratioAfter := some 9697, atEstablishment := some false, actualControl := some true, acquisitionAct := some false",
+  "old_note": "명의수탁자 소외인은 명의 대여자에 불과하고 주주권을 실질적으로 행사한 것은 원고이므로 명의개서 전후 원고의 실질 소유비율은 동일하여 지분율 증가에 해당하지 않는다고 보았다. 실질 지배가 없었다며 처분이 적법하다고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2016두42487-1",
+  "case": "2016두42487",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20131231, branch := .acquire, kind := some .other, role := some .other",
+  "old_note": "신탁으로 수탁자 명의로 이전된 토지의 지목이 사실상 변경되어 가액이 증가한 경우 위탁자가 지목을 변경했더라도 간주취득세 납세의무자는 수탁자(원고)라고 보았다. 원심의 판단을 지지하였다."
+ },
+ {
+  "id": "2019두53075-1",
+  "case": "2019두53075",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20170329, branch := .acquire, kind := some .gift, role := some .other, titleDeferred := some true",
+  "old_note": "용도폐지 정비기반시설의 무상양도는 무상승계취득이나 계약일을 상정할 수 없고 소유권변동시기가 법률(구 도시정비법 제65조 제4항)에 정해져 있어 그 전에는 사실상 취득이 없으므로, 취득시기는 준공인가 통지 시(2015. 8. 28.)라고 보았다. 사업시행인가일을 취득시기로 보아 제척기간이 도과했다는 원고 주장을 배척한 원심을 지지하였다."
+ },
+ {
+  "id": "2019두53075-2",
+  "case": "2019두53075",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20170329, branch := .acquire, kind := some .gift, role := some .other",
+  "old_note": "이 사건 토지는 조합원에게 귀속되지 않는 비조합원용 토지로서 주택재건축조합인 원고가 납세의무자라는 원심을 지지하였다."
+ },
+ {
+  "id": "2020두49324-2",
+  "case": "2020두49324",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20170327, branch := .oligopoly, ratioBefore := some 10000, ratioAfter := some 10000, atEstablishment := some false, acquisitionAct := some true",
+  "old_note": "간주취득세 과점주주 해당 여부는 과점주주 집단의 총주식 비율 증가를 기준으로 하므로, 소외 1 등이 원고 임원과 생계를 함께하는 친족이어서 원고와 특수관계에 있다면 원고가 그들로부터 주식 전부를 양수해 새로 과점주주가 되었어도 집단 비율 변동이 없어 과세대상이 아닐 수 있다고 하였다. 소외 2가 주주가 아니라는 이유로 특수관계 판단을 하지 않은 원심을 심리"
+ },
+ {
+  "id": "2020두49997-1",
+  "case": "2020두49997",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20171231, branch := .acquire, kind := some .original, registered := some true, role := some .other, titleDeferred := some true",
+  "old_note": "건축물 신축 시 취득일은 사용승인일과 사실상 사용일 중 빠른 날이고 그 당시 소유자가 납세의무자이므로, 그 전에 독립 건물 요건을 갖추고 사용승인 신청·보존등기를 했더라도 납세의무가 성립하지 않는다. 사용승인(2017. 6. 26.) 당시 소유자인 수탁자(원고)가 납세의무자인데 원심이 건물 요건 구비 시점을 기준으로 위탁자(소외 회사)를 납세의무자로 본 것"
+ },
+ {
+  "id": "2025두33790-1",
+  "case": "2025두33790",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20250925, branch := .acquire, kind := some .gift, registered := some false, role := some .other",
+  "old_note": "신탁등기로 소유권은 수탁자에게 완전히 이전되어 위탁자 사망 시 민사상 상속재산이 아니고, 수익권이 소유권이전등기청구권처럼 신탁 부동산을 취득할 수 있는 내용이면 상속 개시 시 사실상 취득이 되지만 처분대금 등 금전지급청구권에 불과하면 부동산을 취득한 것으로 볼 수 없다고 하였다. 원고는 처분대금 수익권만 취득하여 사실상 취득이 없다며 처분을 위법하다고 본 "
+ },
+ {
+  "id": "2025두33508-1",
+  "case": "2025두33508",
+  "set": "validation",
+  "old_expect": "liable",
+  "old_facts": "date := 20200812, branch := .acquire, kind := some .purchase, paid := some true, registered := some true, role := some .buyer",
+  "old_note": "발기설립 시 현물출자는 주주 지위 취득을 반대급부로 하므로 설립등기 시에 반대급부 전부 이행이 이루어지고, 발기인이 2020. 4. 14. 주식을 교부받은 것만으로는 사실상 취득이 아니며 설립등기일인 2020. 8. 12.에 납세의무가 성립한다고 하였다. 주식 인수일에 취득했다고 보아 개정 전 감면규정을 적용한 원심을 파기환송하였다(과세처분 적법 방향)."
+ },
+ {
+  "id": "2025두34929-1",
+  "case": "2025두34929",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20220127, branch := .acquire, kind := some .purchase, nominee := some .twoParty, role := some .other, registered := some false, paid := some true",
+  "old_note": "각 신탁계약은 소유권을 최초 위탁자에게 실질적으로 유보시키고 수탁자의 관리·처분권을 확정적으로 박탈하여 신탁법상 신탁이 아니고, 조세회피 목적의 명의신탁으로서 부동산실명법상 무효라고 본 원심을 지지하였다. 이에 따라 원고들이 위탁자 지위를 이전받아 취득한 것으로 본 처분은 위법하다는 결론을 유지하였다."
+ },
+ {
+  "id": "2025두35008-1",
+  "case": "2025두35008",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20210428, branch := .acquire, kind := some .gift, nominee := some .twoParty, role := some .other",
+  "old_note": "신탁계약이 수탁자의 관리·처분권을 전부 박탈하고 위탁자가 언제든 회수할 수 있어 신탁의 본질에 반하므로 신탁법상 신탁이 아니라 부동산실명법상 무효인 명의신탁에 불과하고, 원고도 위탁자 지위를 유효하게 이전받지 못했다고 볼 여지가 크다고 하였다. 제7조 제15항에 따른 취득으로 보아 처분을 적법하다고 한 원심을 법리오해·심리미진으로 파기환송하였다."
+ },
+ {
+  "id": "2025두35070-1",
+  "case": "2025두35070",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20210503, branch := .acquire, kind := some .gift, nominee := some .twoParty, role := some .other",
+  "old_note": "신탁계약은 수탁자의 관리·처분권을 전부 박탈하고 최초 위탁자가 자유로이 회수·매도할 수 있어 신탁의 본질에 반하므로 신탁법상 신탁이 아닌 부동산실명법상 무효인 명의신탁에 불과하고, 원고는 위탁자 지위를 유효하게 이전받지 못했다고 볼 여지가 크다고 하였다. 제7조 제15항에 따른 (무상)취득으로 보아 처분이 적법하다고 한 원심을 파기환송하였다."
+ },
+ {
+  "id": "2025두35801-1",
+  "case": "2025두35801",
+  "set": "validation",
+  "old_expect": "notLiable",
+  "old_facts": "date := 20210503, branch := .acquire, kind := some .gift, nominee := some .twoParty, role := some .other",
+  "old_note": "신탁계약이 수탁자의 관리·처분권을 박탈하고 최초 위탁자(소외 1)가 언제든 회수·매도할 수 있어 신탁의 본질에 반하므로 부동산실명법상 무효인 명의신탁에 불과하고, 원고는 각 변경계약에 기해 위탁자 지위를 유효하게 이전받지 못했다고 볼 여지가 크다고 하였다. 제7조 제15항에 따른 무상취득으로 보아 처분이 적법하다고 한 원심을 파기환송하였다."
+ }
+]

@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "98두13102-1",
+  "case": "98두13102",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901231, type := some .attribution, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "원고가 소외 회사 주식을 타인 명의로 취득하였으나 과세관청은 원고의 보유로 보아 차입금 지급이자를 손금불산입하였다. 대법원은 실질과세 원칙상 주식 보유 여부는 명의에 불구하고 실질내용에 따라야 한다며 원심의 처분 적법 판단을 유지하였다."
+ },
+ {
+  "id": "97누18462-1",
+  "case": "97누18462",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19930413, type := some .attribution, bySubstance := some false, gap := some false, specificRule := some false",
+  "old_note": "과세관청은 사채 명의 발행자인 원고를 채무자로 보고 사채자금을 특수관계자인 영풍산업에 대여한 것으로 보아 지급이자 손금불산입·인정이자 익금산입을 하였고, 원고는 실질 발행자가 영풍산업이라고 다투었다. 대법원은 사채 발행에 요구되는 회사법상 절차와 지위에 비추어 영풍산업이 사용·주도하였더라도 원고의 사채발행행위의 사법상 효과를 무시할 수 없다며 원심을 지지하"
+ },
+ {
+  "id": "98두17937-1",
+  "case": "98두17937",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20001128, type := some .attribution, bySubstance := some false, gap := some false, specificRule := some false",
+  "old_note": "원고들은 부동산이 망 소외 2의 소유로서 피상속인에게 명의신탁되었다고 주장하였으나, 원심은 피상속인 소유로 인정하였다. 대법원은 원심의 사실인정에 채증법칙 위배 등이 없다며 원고들의 주장을 배척하였다."
+ },
+ {
+  "id": "98두17937-2",
+  "case": "98두17937",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20001128, type := some .content, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "상속인들이 상속세를 회피하기 위하여 명의신탁해지 형식으로 제3자 앞으로 등기를 넘겼고 제3자에게는 증여의제 증여세가 확정되었다. 대법원은 증여세와 상속세는 과세물건을 달리하여 중복과세가 아니고 상속세는 재산상속을 과세요건으로 하므로 실질과세 원칙에 반하지 않는다며 원심을 지지하였다."
+ },
+ {
+  "id": "2001두7855-1",
+  "case": "2001두7855",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941231, type := some .attribution, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "원고들은 변리사업무 소득을 주식회사에 귀속시켜 법인세를 신고하고 근로소득세를 원천징수해 왔으나, 과세관청은 회사 수입을 원고들의 사업수입으로 보아 종합소득세를 부과하였다. 대법원은 구 변리사법상 법인 형태의 변리사업무 수행 근거가 없고 국세기본법 제14조 제1항에 비추어 그 소득은 변리사 개인에게 귀속된다며 원심을 지지하였다."
+ },
+ {
+  "id": "2006두18522-4",
+  "case": "2006두18522",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19970630, type := some .content, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "과세관청은 원고 명의 세금계산서에도 불구하고 실제 광고용역 제공자는 디지틀조선애드이고 원고는 매체사용료를 받은 것으로 보아 누락 매체사용료 매출을 과세표준에 가산하였다. 대법원은 원고가 직접 광고용역을 제공하였다는 것과 매체사용료를 받았다는 것은 양립할 수 없으므로 매체사용료 매출을 가산하는 이상 원고가 신고한 광고용역 매출액은 감액되어야 하는데, 원심이 "
+ },
+ {
+  "id": "2005두8030-1",
+  "case": "2005두8030",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20001231, type := some .attribution, bySubstance := some false, gap := some false, specificRule := some false",
+  "old_note": "원고는 지배주주가 따로 있으므로 자신은 명목상 대표이사라고 주장하였다. 대법원은 원고가 이해관계 조정과 준공검사 업무를 실제 수행하고 보수를 받는 등 대표이사 권한을 일부 실제 행사하여 경영에 실질적으로 관여하였다는 원심 판단에 위법이 없다고 보았다."
+ },
+ {
+  "id": "2005두8030-2",
+  "case": "2005두8030",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20001231, type := some .attribution, bySubstance := some false, specificRule := some true",
+  "old_note": "원고는 상여처분 금액이 실제로는 지배주주들에게 귀속되었다고 주장하였다. 대법원은 대표자 인정상여는 그 실질에 관계없이 대표자 상여로 간주하는 제도이고, 추계결정의 경우 사외유출 여부나 실제 귀속자를 묻지 않으므로 실제 귀속 여부는 처분의 위법 여부와 무관하다며 주장을 배척하였다."
+ },
+ {
+  "id": "2008두19628-1",
+  "case": "2008두19628",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20021008, type := some .content, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "형식상 매매계약으로 회사가 망인의 주식을 취득하였으나, 과세관청은 이를 자본감소 절차의 일환인 주식 소각·출자금 환급으로 보아 의제배당 원천징수분 배당소득세를 고지하였다. 대법원은 계약 경위, 명의개서·감자결의·재단 출연의 시간적 근접성 등 거래 전체 과정을 실질적으로 파악하면 자본환급 목적이라고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2009두19564-1",
+  "case": "2009두19564",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20021204, type := some .attribution, bySubstance := some false, specificRule := some false",
+  "old_note": "과세관청은 경매 매수인 명의자인 원고에게 양도소득세를 부과하였고, 원고는 소외 1의 자금으로 그와의 합의에 따라 낙찰받아 매도대금을 나누었다고 주장하였다. 원심은 원고 명의로 낙찰받은 이상 원고에게 귀속된다고 하였으나, 대법원은 매수대금 부담자가 자신의 의사로 양도하고 대금을 수령한 경우 그가 '사실상 소득을 얻은 자'로서 납세의무를 진다며 실질 귀속을 심"
+ },
+ {
+  "id": "2008두10591-1",
+  "case": "2008두10591",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110414, type := some .attribution, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "과세관청은 자본금 1달러의 인적·물적 시설 없는 해외 명목회사가 아니라 대한해운을 나용선계약의 실질 당사자로 보아 용선료를 과세표준으로 취득세 등을 부과하였다. 원심은 명목회사가 실질 당사자라며 처분을 위법하다고 하였으나, 대법원은 실질과세 원칙(지방세법 제82조로 준용)상 대한해운이 실질 당사자라며 원심을 파기하였다."
+ },
+ {
+  "id": "2008두9959-1",
+  "case": "2008두9959",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19991231, type := some .content, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "원고는 해외수출자로부터 재화를 수입하여 제3국에 수출하는 중계무역 형식을 취하였으나, 과세관청은 이를 자금차입 거래로 보아 유산스 이자를 국내원천 이자소득으로 원천징수 대상이라 하였다. 대법원은 매매조건이 미리 정해진 상태에서 원고가 개입하고 이자 부담만 발생하며 허위 선적서류가 사용된 점 등에 비추어 중계무역의 외관을 띤 자금차입거래라는 원심을 지지하였다"
+ },
+ {
+  "id": "2009두21352-1",
+  "case": "2009두21352",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110714, type := some .attribution, bySubstance := some false, gap := some true, avoidance := some false, specificRule := some true",
+  "old_note": "과세관청은 명의수탁자인 원고들에게 배정된 무상주에 대해서도 명의신탁 증여의제로 증여세를 부과하였다. 대법원은 위 규정이 실질과세원칙의 예외로서 조세회피 방지 한도에서 제한적으로 적용되고, 무상주 배정으로 순자산·지분비율에 변화가 없어 추가적 조세회피 목적이 없으므로 적용대상이 아니라며 처분을 위법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2010두11948-1",
+  "case": "2010두11948",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20040909, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "원고들(영국 LP)은 한·벨 조세조약 제13조 제3항을 적용받기 위하여 룩셈부르크 법인을 거쳐 벨기에 법인을 설립하고 그 명의로 부동산 보유 유동화회사 주식을 매매하였다. 대법원은 벨기에 법인들이 형식상 거래당사자에 불과하고 그 괴리가 오로지 조세회피 목적에서 비롯되었으므로 원고들이 실질 귀속자이고 실질과세 원칙은 조세조약에도 적용된다는 원심을 지지하였다."
+ },
+ {
+  "id": "2008두8499-1",
+  "case": "2008두8499",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20030515, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "인적·물적 시설 없는 네덜란드 자회사 2곳이 칠봉산업 지분을 50%씩, 아이엔지 주식 잔여 25%를 취득하자 과세관청은 모회사인 원고를 과점주주로 보아 간주취득세를 부과하였다. 원심은 원고가 주주가 아니고 명문 규정 없이 실질과세 원칙만으로 과세할 수 없다고 하였으나, 전원합의체 다수의견은 취득자금 제공·관장 등에 비추어 분산 취득은 오로지 간주취득세 회피"
+ },
+ {
+  "id": "2010두14459-1",
+  "case": "2010두14459",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120614, type := some .attribution, bySubstance := some false, gap := some true, specificRule := some false",
+  "old_note": "과세관청은 보험계약상 보험금수취인인 원고에게 보험금 상당액 증여세를 부과하였다. 대법원은 증여세 과세대상 규정과 국세기본법 제14조 제1항 취지에 비추어 보험금수취인은 보험금이 실질적으로 귀속되는 자를 의미하므로 명목상 수취인을 납세의무자로 볼 수 없다며 처분을 위법하다고 본 원심을 지지하였고, 개정 전 법률이 적용되더라도 결론은 같다고 하였다."
+ },
+ {
+  "id": "2010두25466-1",
+  "case": "2010두25466",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20041231, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "CVC 아시아는 조세 감면을 위해 케이만·룩셈부르크·벨기에 법인을 순차 설립하고 벨기에 법인 명의로 원고 주식을 보유하였으며, 원고는 조약상 제한세율로 원천징수하였다. 과세관청은 CVC 아시아를 실질 귀속자로 보아 원천징수의무자인 원고에게 추가 고지하였고, 대법원은 형식과 실질의 괴리가 오로지 조세회피 목적에서 비롯되었다는 원심을 지지하였다."
+ },
+ {
+  "id": "2011두3159-1",
+  "case": "2011두3159",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20030325, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "네덜란드 법인은 투자준비 완료 직후 설립되어 주식 매각 후 곧바로 청산되었고 직원·독자 사업장이 없었다. 대법원은 형식상 거래당사자에 불과하고 실질 주체는 CVC 아시아 등이며 그 괴리가 조세회피 목적에서 비롯되었다는 원심을 지지하였다."
+ },
+ {
+  "id": "2011두3159-3",
+  "case": "2011두3159",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20030325, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "대법원은 실질과세 원칙이 원천징수에도 적용되어 지급자는 실질 귀속자를 기준으로 원천징수할 의무가 있으나, 성실히 조사하여도 실질 귀속자를 알 수 없었던 경우까지 의무를 지지는 않는다고 하였다. 원고는 실사 주체, 계약 서명자, 이메일, 배당결의 참가자 등에 비추어 실질 귀속자가 CVC 아시아 등임을 알고 있었다며 원천징수의무 부과가 비례원칙에 반하지 않는다"
+ },
+ {
+  "id": "2010두20966-2",
+  "case": "2010두20966",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20050415, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "자본금 1달러, 사무실·직원 없이 위탁관리회사가 업무를 대행한 라부안 법인과 케이만 홀딩스는 형식상 거래당사자에 불과하다고 보아, 이들을 양도소득의 실질 귀속자로 볼 수 없다는 원심 판단을 정당하다고 하였다."
+ },
+ {
+  "id": "2010두20966-3",
+  "case": "2010두20966",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20050415, type := some .attribution, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "과세관청과 원심은 투자자 281명을 실질 귀속자로 보았으나, 대법원은 케이에프비 엘피가 제일은행 경영 참가를 통한 수익이라는 뚜렷한 사업목적을 가진 영리단체로서 오로지 조세회피 목적으로 설립되었다고 볼 수 없어 명목상 단체가 아니라고 하였다. 따라서 엘피가 구 법인세법상 외국법인인지 심리하여 법인세 또는 구성원 소득세 과세 여부를 판단하여야 한다며 본세 및"
+ },
+ {
+  "id": "2011두4411-1",
+  "case": "2011두4411",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20000726, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "AIG 라부안법인은 별도 사무실·직원이 없고 이사·대리인이 AIGIC 임원을 겸하며 자산이 해당 주식뿐이었다. 대법원은 이를 양도소득의 실질 귀속자가 아니라고 본 원심 부분에 실질과세 원칙, 조세조약 해석, 무차별원칙에 관한 법리오해가 없다고 하였다."
+ },
+ {
+  "id": "2011두4411-2",
+  "case": "2011두4411",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20000726, type := some .attribution, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "과세관청과 원심은 AIG 모펀드의 출자자들을 실질 귀속자로 보았으나, 대법원은 모펀드가 고유한 사업활동과 뚜렷한 사업목적을 가진 영리단체로서 오로지 조세회피 목적으로 설립되었다고 볼 수 없어 명목상 단체가 아니라고 하였다. 모펀드가 구 법인세법상 외국법인인지 심리하여 징수 대상을 판단하라며 파기환송하였다."
+ },
+ {
+  "id": "2011두22747-1",
+  "case": "2011두22747",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20131024, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "WP 사모펀드들이 라부안에 설립한 소외 회사를 통해 원고 전환사채를 취득하였는데, 원심은 소외 회사가 형식상 거래당사자에 불과하고 그 괴리가 오로지 조세회피 목적에서 비롯되었다고 보아 WPEP와 WPVI를 원천납세의무자로 보았다. 대법원은 한·말 조세조약 해석 등에 관한 법리오해가 없다며 원심을 지지하였다."
+ },
+ {
+  "id": "2011두22747-2",
+  "case": "2011두22747",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20131024, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "원고는 WP와 협의하여 전환사채 취득을 결정하였고 과세전적부심사청구에서 소외 회사가 명목회사임을 스스로 인정하였으므로 실질 귀속자를 알고 있었다고 보아, 원천징수의무 부과가 비례원칙에 반하지 않는다는 원심을 지지하였다."
+ },
+ {
+  "id": "2011두9935-1",
+  "case": "2011두9935",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20140516, type := some .attribution, bySubstance := some false, gap := some true, specificRule := some false",
+  "old_note": "과세관청은 소외 1이 독자 관리한 원고 명의 계좌의 무자료 거래 매출누락 등을 명의자인 원고의 거래로 보아 법인세·부가가치세를 부과하였다. 대법원은 소외 1이 원고로부터 정제유를 공급받아 자기 책임과 계산으로 독립하여 판매하였으므로 그 거래와 소득은 소외 1에게 귀속되어 처분이 실질과세 원칙에 위배된다는 원심을 지지하였다."
+ },
+ {
+  "id": "2011두9935-2",
+  "case": "2011두9935",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20140516, type := some .attribution, bySubstance := some false, gap := some true, specificRule := some false",
+  "old_note": "원심이 사업명의자에게 증명책임이 전환된다는 종전 판례를 원용한 것은 잘못이나, 원심이 실질 귀속을 적극 인정하였으므로 판결 결과에 영향이 없다고 하였다. 종전 84누68 판결 등은 1996. 1. 1. 폐지된 명의자 과세 제도 시행 당시의 소득세 사건에만 적용된다고 하였다."
+ },
+ {
+  "id": "2012두16466-1",
+  "case": "2012두16466",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060926, type := some .attribution, bySubstance := some true, gap := some false, specificRule := some false",
+  "old_note": "과세관청은 CNBV를 명의자에 불과하다고 보고 CSA를 실질 귀속자로 하여 한·불 조세조약 제한세율로 원천징수분 법인세를 고지하였다. 대법원은 CNBV의 설립 경위, 사업활동, 임직원·사무소, 의사결정과정, 매각자금 이동 등에 비추어 CSA로부터 구조적으로 독립된 지주회사로서 실질 귀속자이므로 한·네 조세조약상 과세할 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2012두10710-1",
+  "case": "2012두10710",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20040721, type := some .attribution, bySubstance := some true, gap := some false, specificRule := some false",
+  "old_note": "과세관청은 명의수탁자 소외 3이 임의로 매도한 토지의 양도소득이 이후 조정 성립으로 명의신탁자인 원고들에게 환원되었다고 보아 원고들에게 양도소득세를 부과하였고 원심도 적법하다고 하였다. 대법원은 소송을 통해 상당한 시간 경과 후 대가 상당액을 회수한 것은 소득의 환원이 아니어서 원고들이 양도소득을 사실상 지배·관리·처분할 지위에 있지 않으므로 납세의무자가 "
+ },
+ {
+  "id": "78누389-1",
+  "case": "78누389",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19781213, type := some .attribution, bySubstance := some false, gap := some true, specificRule := some true",
+  "old_note": "소외 오태환이 영업장을 실제 경영하였고 원고는 형식상 허가명의자에 불과하다. 구 입장세법 제5조의 경영자는 실질적 경영자를 뜻하는 것이 국세기본법 제14조 실질과세 원칙에 부합하므로 명의자인 원고에 대한 입장세 부과는 위법하다는 원심을 지지하고 피고 상고를 기각하였다."
+ },
+ {
+  "id": "79누383-1",
+  "case": "79누383",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19800311, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "원고는 주주가 아님에도 소외인이 임의로 주주로 꾸민 것이라는 원심 인정사실에 따라, 진정한 주주가 아닌 원고에게 주주로서의 부담을 지울 수 없으므로 부과처분이 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "80누545-1",
+  "case": "80누545",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19770905, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "임야는 종중 소유로 원고에게 명의신탁된 것이고 종중 결의로 매각되었으므로 양도 주체 및 납세의무자는 종중이다. 대외적으로 원고 소유라는 전제에서 원고에 대한 과세를 정당하다고 본 원심은 실질과세 법리를 오해하였다며 파기환송하였다."
+ },
+ {
+  "id": "82누232-1",
+  "case": "82누232",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19761206, type := some .content, bySubstance := some false, gap := some true",
+  "old_note": "명의수탁자들 지분의 매매는 대가나 이익 없이 종중 결의에 따라 등기명의만 옮긴 형식상 거래명목에 불과하고 실질은 자산양도도 양도수익도 아니므로 과세처분이 위법하다는 원심을 지지하였다. 명의신탁은 신탁법상 신탁이 아니라며 이를 전제로 한 피고 상고논지도 배척하였다."
+ },
+ {
+  "id": "83누91-1",
+  "case": "83누91",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19800413, type := some .content, bySubstance := some false, gap := some true",
+  "old_note": "원고 명의 등기는 매도인 유상현의 건축허가 편의를 위한 것이고 매매는 계약금만 지급된 상태에서 합의해제되었으므로 원고가 대지와 건물을 취득·양도한 것으로 볼 수 없다는 원심을 지지하고 피고 상고를 기각하였다."
+ },
+ {
+  "id": "82누319-1",
+  "case": "82누319",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19761231, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "원고는 교환계약에 따라 공유지분을 소외인들에게 이전하기로 하였고, 실질적 소유자인 소외인들이 이를 제3자에게 양도하면서 원고 명의에서 직접 이전등기한 것이므로 원고는 등기부상 명의자에 불과하다. 원고에 대한 양도소득세 부과는 실질과세 원칙에 위배된다는 원심을 지지하였다."
+ },
+ {
+  "id": "82누33-1",
+  "case": "82누33",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19781231, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "사업자등록은 원고 명의였으나 원고와 소외 2인이 각 1,500만원씩 출자하여 공동경영한 사업이라는 원심 사실인정을 지지하였다. 이에 따라 원고 몫으로 안분한 소득에 대해서만 과세할 수 있다는 원심의 전제는 유지되었다."
+ },
+ {
+  "id": "82누33-2",
+  "case": "82누33",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19781231, type := some .attribution, bySubstance := some true, gap := some true",
+  "old_note": "원고 명의 확정신고·납부에 의한 기납부세액은 특단의 사정이 없는 한 3인이 공동으로 부담할 세액이므로 원고 세액에서 공제할 것은 원고 몫으로 안분된 기납부세액뿐이다. 기납부세액 전액을 공제한 원심은 이유불비의 위법이 있다며 피고 패소부분을 파기환송하였다."
+ },
+ {
+  "id": "83누244-1",
+  "case": "83누244",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19831227, type := some .attribution, bySubstance := some true, gap := some true",
+  "old_note": "토지는 4인 공동명의이나 원고가 자금을 차용하여 건축·분양하였고 나머지 3인은 군복무·대학재학 중으로 사업수행능력이 없었으므로 원고의 단독사업이며 원고가 실질적 소득자라는 원심을 지지하였다. 공동사업을 전제로 한 소득세법 제56조 제3항 해석 위반 주장도 배척하였다."
+ },
+ {
+  "id": "83누106-2",
+  "case": "83누106",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19801231, type := some .content, bySubstance := some false",
+  "old_note": "실질과세 원칙상 기준시가에 의한 양도차액은 실지양도가액 범위를 넘을 수 없으므로, 원고가 실지양도가액이 훨씬 적다고 주장하는 이상 이를 심리하지 않은 원심은 법리오해·심리미진이라며 파기환송하였다."
+ },
+ {
+  "id": "83누531-1",
+  "case": "83누531",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19840327, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "부동산은 조기현이 담보 목적으로 원고 등 3인 명의로 신탁등기했다가 처분한 것이고 원고는 아무런 대가나 이익을 받지 않았으므로 실제 소유자이자 양도주체는 조기현이다. 원고에 대한 양도소득세 부과는 실질과세 원칙에 위배된다는 원심을 지지하였다."
+ },
+ {
+  "id": "83누633-1",
+  "case": "83누633",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19790605, type := some .attribution, bySubstance := some true, gap := some false",
+  "old_note": "과세관청은 매매대금을 원고가 사용할 것이 확실하다는 사정을 들어 원고를 실질적 귀속자로 보았으나, 실질과세 원칙은 소유명의자와 사실상 소유자가 다른 경우에 적용되는 것이고 부재자 재산관리인은 어떠한 경우에도 소유자가 될 수 없다. 원고에 대한 과세가 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "83누693-1",
+  "case": "83누693",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19840424, type := some .content, bySubstance := some false, gap := some false, specificRule := some true",
+  "old_note": "원고가 예정신고·확정신고를 하지 않았음을 자인하므로 구 소득세법 규정에 따라 기준시가로 양도차익을 계산한 처분은 적법하다. 기준시가는 실지거래가액 원칙의 보충으로서 실지거래상황을 토대로 산출된 것이어서 실질과세 원칙에 반하지 않는다며 원심을 지지하였다."
+ },
+ {
+  "id": "84누2-1",
+  "case": "84누2",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19840925, type := some .content, bySubstance := some false",
+  "old_note": "과세처분 위법 여부는 정당세액 초과 여부로 판단하고 당사자는 변론종결시까지 자료를 제출할 수 있으므로, 취소소송에서 실지거래가액이 판명되면 그에 따라 세액을 산출해야 하며 이는 실질과세 원칙에도 합당하다. 신고기간 후의 매매계약서 등을 심리하지 않고 기준시가 과세를 적법하다고 한 원심을 법리오해·심리미진으로 파기환송하였다."
+ },
+ {
+  "id": "84누457-1",
+  "case": "84누457",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19840925, type := some .content, bySubstance := some false, gap := some true",
+  "old_note": "기준시가에 의한 양도차익 48,553,772원이 확정된 실제 양도가액 35,373,000원을 초과하므로 실제 양도가액을 넘는 금액을 기초로 한 처분은 그 한도에서 실질과세 원칙에 반하여 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "84누468-1",
+  "case": "84누468",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19841023, type := some .content, bySubstance := some false, gap := some true",
+  "old_note": "시가표준액에 의한 양도차익 1,836,000원이 확정된 실지양도가액 335,500원을 초과하므로 실지양도가액을 넘는 금액을 기초로 한 부과처분은 그 한도에서 실질과세 원칙에 반하여 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "84누339-1",
+  "case": "84누339",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19841211, type := some .content, bySubstance := some false",
+  "old_note": "원고가 매매계약서·판결 등 실지거래가액 증빙을 제출했음에도 그 신빙성을 심리하지 않고 기준시가 과세를 적법하다고 한 원심은 법리오해·심리미진이라며 파기환송하였다. 취소소송에서 실지거래가액이 판명되면 실질과세 원칙상 그에 따라 세액을 산정해야 한다."
+ },
+ {
+  "id": "84누505-1",
+  "case": "84누505",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19841211, type := some .attribution, bySubstance := some false, gap := some false",
+  "old_note": "소득 귀속이 명목뿐이고 사실상 소득을 얻은 자가 따로 있다는 점은 이를 주장하는 자에게 입증책임이 있는데, 명의신탁 주장을 인정할 증거가 없다는 원심 판단을 지지하였다."
+ },
+ {
+  "id": "84누505-2",
+  "case": "84누505",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19841211, type := some .attribution, bySubstance := some false, gap := some false",
+  "old_note": "원고와 소외인은 균등지분으로 공유하기로 하고 지분등기를 마쳤으므로 출자금 부담비율이 달라도 원고는 그 지분 범위 내에서 명의상·실질상 소득 귀속자라며 원고 주장을 배척하였다."
+ },
+ {
+  "id": "86누161-1",
+  "case": "86누161",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19830130, type := some .content, bySubstance := some false, gap := some true",
+  "old_note": "원고가 1982.12.30 매도하고 1983.1.30 잔금을 받은 사실이 인정되므로 실질과세 원칙상 잔금지급일을 양도시기로 하여 그 당시 기준시가로 양도가액을 산정한 원심을 지지하였다. 등기원인일 기준의 피고 처분은 그 한도에서 위법하다."
+ },
+ {
+  "id": "85누415-1",
+  "case": "85누415",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19860819, type := some .attribution, bySubstance := some false, gap := some true, avoidance := some true",
+  "old_note": "부동산소개소를 경영하던 권태균 등이 투기 전매를 하면서 종업원인 원고 명의를 빌려 등기해 두었다가 전매한 것이므로 실질적 양도인은 권태균 등이다. 명목상 거래귀속자인 원고에 대한 양도소득세 부과는 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "86누711-1",
+  "case": "86누711",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19870324, type := some .attribution, bySubstance := some false, gap := some false",
+  "old_note": "임의경매는 양도에 해당하고 양도소득의 대상인 경락대금은 물건 소유자에게 귀속되므로 물상보증인은 국세기본법 제14조 제1항의 명의자에 불과하지 않다. 구상권 행사가 사실상 불능이라도 양도소득 성립에 영향이 없다며 과세를 적법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "86누602-1",
+  "case": "86누602",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19870512, type := some .attribution, bySubstance := some true, gap := some true",
+  "old_note": "원고가 동생 고수웅 명의를 빌려 또순이식당을 개점하고 자기 책임과 계산으로 경영하였다는 원심 사실인정을 지지하고, 명의자인 동생이 경영하였다는 원고 주장을 배척하였다. 사실상 귀속자인 원고에 대한 부가가치세 부과는 적법하다."
+ },
+ {
+  "id": "87누476-1",
+  "case": "87누476",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19870922, type := some .attribution, bySubstance := some false, gap := some false",
+  "old_note": "임의경매는 양도에 해당하고 양도인은 물상보증인이며 경락대금은 소유자인 물상보증인의 양도소득으로 귀속되므로 국세기본법 제14조 제1항의 명의자에 불과하다고 할 수 없다는 종전 판례를 유지하고 과세를 적법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "87누362-1",
+  "case": "87누362",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19871110, type := some .attribution, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "석공사는 서울합성 명의로 시공되었으나 원고가 명의만 빌려 자기 책임과 계산으로 시공하였으므로 실질상 거래주체인 원고에 대한 부가가치세 부과는 적법하다. 소득세법 제7조 제1항 단서 및 시행령 제21조 제1호는 면허 건설업에서 명의자에게도 과세할 수 있다는 취지일 뿐 실질귀속자 과세를 금지하는 것이 아니라며 원고 주장을 배척하였다."
+ },
+ {
+  "id": "87누554-1",
+  "case": "87누554",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19850117, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "원고와 최관용은 대지의 일부씩을 특정 매수하고 분필 제한 때문에 편의상 공유등기를 한 것이어서 상호명의신탁 관계이다. 최관용 특정부분을 김종남에게 양도하여 소득을 얻은 자는 최관용이므로 명의수탁자에 불과한 원고에 대한 양도소득세 부과는 실질과세 원칙에 위배된다는 원심을 지지하였다."
+ },
+ {
+  "id": "88누25-1",
+  "case": "88누25",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19850630, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true",
+  "old_note": "원고가 처 이중춘 명의로 사업자등록을 하고 동계수력을 실질 경영하면서 매출을 누락하고 허위 세금계산서로 매입세액을 부당공제받았다는 원심 사실인정을 지지하였다. 거래의 사실상 귀속자인 원고에 대한 부가가치세 부과는 실질과세 원칙상 적법하다."
+ },
+ {
+  "id": "89누992-1",
+  "case": "89누992",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19900410, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "원고는 실제 사업자인 소외인에게 자금을 대여하면서 담보로 원고 명의로 임대차계약과 사업자등록을 하게 한 것이므로 명의상 귀속자에 불과하다. 원고가 실제 사업자임을 전제로 한 부가가치세 부과처분을 취소한 원심을 지지하였다."
+ },
+ {
+  "id": "89누7641-1",
+  "case": "89누7641",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19841020, type := some .content, bySubstance := some false, gap := some true",
+  "old_note": "원고가 1984.6.15 매도하고 1984.10.20 잔금을 받은 사실이 인정되므로 잔금지급일을 양도시기로 하여 그 당시 기준시가로 양도가액을 산정한 원심을 지지하였다. 등기원인일 기준 처분은 그 한도에서 실질과세 원칙상 위법하다."
+ },
+ {
+  "id": "89누657-2",
+  "case": "89누657",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19901023, type := some .attribution, bySubstance := some false, gap := some true, specificRule := some true",
+  "old_note": "실질소유자와 등기명의자가 다른 경우 증여로 의제하되 조세회피 목적이 아닌 부득이한 사정이 있으면 예외인데, 그러한 사정에 관한 주장·입증이 없으므로 증여의제 적용은 정당하고 헌법 제23조나 실질과세 원칙에 위반되지 않는다며 원심을 지지하였다."
+ },
+ {
+  "id": "88누10329-1",
+  "case": "88누10329",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19910327, type := some .attribution, bySubstance := some true, gap := some false",
+  "old_note": "토지 지분은 망 소외 1이 실질 소유자로 조합대표 명의로 명의신탁된 것이나, 수탁자의 상속인이 신탁자의 위임·승낙 없이 임의로 양도하였으므로 양도주체는 수탁자 측이고 신탁자는 사실상 소득을 얻은 자가 아니다. 신탁자를 실질귀속자로 본 과세처분을 위법하다고 한 원심을 지지하였다."
+ },
+ {
+  "id": "90누7838-1",
+  "case": "90누7838",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19910625, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "피상속인이 사망 1년 9개월 전 부동산을 매도하고 매수인이 원고 1과의 형식상 공동명의로 사업자등록·건축허가를 받아 단독으로 아파트를 지었으며 잔금도 사망 전 지급되었으므로, 등기 명의가 남아 있어도 상속재산에 포함할 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "91누13571-3",
+  "case": "91누13571",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19870907, type := some .multistep, bySubstance := some true, specificRule := some false",
+  "old_note": "가장행위·조세회피행위의 요건에 대한 주장·입증책임은 피고에게 있는데 이를 다하지 못하였다. 또한 실질과세 원칙에 의해 거래의 법형식을 부인하려면 법률에 개별·구체적 부인규정이 있어야 하므로 법인세법 제20조 및 시행령 제46조 제2항의 요건에 해당해야만 부인할 수 있다며 피고의 심리미진 주장을 배척하였다."
+ },
+ {
+  "id": "92누11886-2",
+  "case": "92누11886",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19890627, type := some .content, bySubstance := some false",
+  "old_note": "기준시가에 의한 양도차익이 실지양도가액을 넘으면 실질과세 원칙상 실지양도가액을 한도로 하여야 하는데, 원고가 실지양도가액이 1,890만원 또는 1,700만원에 불과하다고 주장함에도 이를 심리하지 않은 원심은 법리오해·심리미진이라며 파기환송하였다."
+ },
+ {
+  "id": "93누517-2",
+  "case": "93누517",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19850925, type := some .attribution, bySubstance := some true, gap := some true",
+  "old_note": "원심은 피고가 형 소외 4에게 증여세를 부과·징수한 이상 원고에게 양도소득세를 부과하는 것은 신의칙·금반언 위배라고 보았으나, 대법원은 증여세와 양도소득세는 과세요건별로 실질에 따라 독립적으로 납세의무자를 판단해야 하므로 실질 양도인인 명의신탁자 원고에 대한 과세가 당연하다며 피고 패소부분을 파기환송하였다."
+ },
+ {
+  "id": "93누13667-1",
+  "case": "93누13667",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19940308, type := some .content, bySubstance := some false",
+  "old_note": "건축허가 형식이 단독주택이라도 구조·용도 등 객관적 현황이 다세대주택과 실질내용이 같다면 공동주택으로 보아 세대당 85㎡ 이하인 경우 국민주택으로 부가가치세를 면제해야 한다. 실질을 심리하지 않고 연면적 기준으로 국민주택이 아니라고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "94누6840-1",
+  "case": "94누6840",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941209, type := some .content, bySubstance := some false, gap := some false",
+  "old_note": "교환은 유상이전으로서 양도에 해당하고, 원고 주장과 같은 점거자 소유권 행사 약정이나 은행의 시효취득을 인정할 증거가 없으며 원고는 은행에 시효취득을 주장할 수 없으므로 실질적 유상양도가 아니라는 원고 주장을 배척한 원심을 지지하였다."
+ },
+ {
+  "id": "94누6840-3",
+  "case": "94누6840",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19941209, type := some .content, bySubstance := some false, gap := some false",
+  "old_note": "기준시가 양도차익은 실질과세 원칙상 실지양도가액을 넘을 수 없으나, 실지양도가액은 계약서 등으로 객관적으로 인식되는 대가를 말하고 소급감정가액이 아니다. 시가감정·정산이 없는 단순 교환은 실지거래가액을 파악할 수 없으므로 교환취득 토지 시가를 심리하지 않은 원심에 위법이 없다고 보았다."
+ },
+ {
+  "id": "94누1234-1",
+  "case": "94누1234",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19881104, type := some .attribution, bySubstance := some false, gap := some true",
+  "old_note": "경락대금 완납 전 영업양도계약이 합의해제되어 부동산 소유권은 등기와 관계없이 소외 1에게 복귀하였고, 경매로 인한 소득은 소외 1에게 사실상 귀속되므로 원고에 대한 양도소득세 부과는 실질과세 원칙에 위반된다는 원심 결론을 지지하였다. 다만 경락대금이 소외 1의 채권자에게 배당되었다는 원심 이유는 적절하지 않다고 지적하였다."
+ },
+ {
+  "id": "94누13152-1",
+  "case": "94누13152",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19950411, type := some .attribution, bySubstance := some false",
+  "old_note": "원심은 원고 명의 등기와 대금 절반 이상이 원고측에 입금된 점을 들어 명의대여 주장을 배척하였으나, 대금을 원고측과 소외 3측이 엇비슷하게 나눈 이상 경위를 더 심리하여 납세의무자가 누구인지 또는 분담이 타당한지를 확정했어야 한다며 채증법칙 위배·실질과세 법리오해로 파기환송하였다."
+ },
+ {
+  "id": "94누8884-1",
+  "case": "94누8884",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19900501, type := some .content, bySubstance := some false, gap := some true",
+  "old_note": "원고 등 4인이 출자·이익분배비율을 정해 공동경영하고 편의상 원고 명의로 사업자등록한 것이므로 공동사업이며, 소외 1에게 사업을 양도한 형식은 실질상 원고의 공동사업 탈퇴에 불과하다. 탈퇴시 받은 재산 중 출자금 초과액만 과세대상인데, 대외적 효과가 원고에게 귀속된다는 이유만으로 사업양도 전체를 원고 사업소득으로 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "95누13838-1",
+  "case": "95누13838",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19900326, type := some .attribution, bySubstance := some false, gap := some false",
+  "old_note": "원심은 주식 처분 대신 회사 영업재산을 매각하고 잔여재산을 학교법인이 받아 교육사업에 충당한 일련의 행위를 학교법인의 기본재산 양도와 같다고 보았으나, 대법원은 영업재산 양도소득은 청산 중인 주식회사에 귀속되고 주식 전부 소유나 수익사업체라는 사정만으로 학교법인에 귀속되지 않는다며 원심을 파기환송하였다."
+ },
+ {
+  "id": "96누617-1",
+  "case": "96누617",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19900325, type := some .attribution, bySubstance := some true, gap := some true, specificRule := some true",
+  "old_note": "원심은 도급계약서·합의서 등을 근거로 수급인을 동산으로 보아 처분을 위법하다고 했으나, 대법원은 사실상 수급인·시공자로서 공사대금을 수령한 경남이 실제 공급자이고, 원고는 세금계산서 교부 당시 이를 알았거나 알지 못한 데 과실이 있으므로 매입세액을 공제할 수 없다며 원심을 파기환송하였다."
+ },
+ {
+  "id": "96누860-2",
+  "case": "96누860",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19911119, type := some .content, bySubstance := some false, specificRule := some true",
+  "old_note": "구 소득세법 규정은 기준시가 과세원칙으로 전환한 것으로 실질과세원칙의 예외이나, 헌법상 실질적 조세법률주의·과잉금지원칙상 기준시가 양도차익은 실지양도가액을 넘을 수 없다. 감정차액을 기부한 교환은 저가양도로서 취득 토지 감정가액이 실지양도가액이 되므로 이를 심리하지 않고 처분을 적법하다고 한 원심을 파기환송하였다."
+ },
+ {
+  "id": "96누6387-1",
+  "case": "96누6387",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19921130, type := some .attribution, bySubstance := some true, gap := some true",
+  "old_note": "원고가 1/3 지분을 소외 1에게 명의신탁하였다가 2/3 지분을 모두 양도하고 각자 명의로 분리 신고·납부하였으나, 피고가 명의신탁을 확인하여 양도차익 전부를 원고에게 귀속시키고 수탁자 명의 신고분에 대한 예정신고납부세액공제를 배제하고 가산세를 부과한 처분이 적법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "98두7084-1",
+  "case": "98두7084",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19911030, type := some .attribution, bySubstance := some true, gap := some false",
+  "old_note": "원심은 원고 종중이 경락대금 일부를 회수하였으므로 양도소득이 신탁자에게 환원되었다고 보아 원고를 납세의무자로 판단하였다. 대법원은 회수금이 양도대가가 아니라 불법행위 손해배상으로서 가압류·소송·강제집행 등 강제적 방법으로 2년 이상 지나 추심한 것에 불과하여 양도소득이 환원된 것으로 볼 수 없다며 원심을 파기환송하였다."
+ },
+ {
+  "id": "2012두28636-1",
+  "case": "2012두28636",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20091231, type := some .content, bySubstance := some true, gap := some false, specificRule := some false",
+  "old_note": "고객이 1층에서 쇠고기를 구입·계산함으로써 재화 공급은 종료되었고 원고가 2층에서 쇠고기를 조리하여 제공하지도 않았으므로, 단일 사업자가 양 매장을 함께 운영했다는 사정만으로 음식점 용역 공급으로 볼 수 없다. 과세처분이 위법하다고 본 원심을 지지하고 실질과세 원칙 법리오해 주장을 배척하였다."
+ },
+ {
+  "id": "2013두21373-1",
+  "case": "2013두21373",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20060209, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "Hanocal은 주식 취득·양도에 관하여 형식상 거래당사자 역할만 수행하였고 실질적 주체는 IPIC이며, 형식과 실질의 괴리는 오직 한·네 조세조약을 적용받아 조세를 회피할 목적에서 비롯되었다고 본 원심을 지지하였다. 실질과세 원칙은 조세조약 해석에도 적용된다."
+ },
+ {
+  "id": "2013두21373-2",
+  "case": "2013두21373",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20060209, type := some .attribution, bySubstance := some false, gap := some true, avoidance := some false, specificRule := some false",
+  "old_note": "양도인을 내세운 것만 조세회피 목적에서 비롯되었고 양수인(원고)을 내세운 것에는 조세회피 목적이 없으므로 양도의 사법상 효과를 양수인에게 귀속시키는 것까지 부인할 수 없고, IPIC와 원고 간 직접 양도거래로 보아 과세할 수 있다. 원고가 이후 현대중공업에 양도한 거래의 실질귀속자가 IPIC라 하더라도 당초 양도가 명목상 양도로 되는 것은 아니라는 원심을 "
+ },
+ {
+  "id": "2014두40166-1",
+  "case": "2014두40166",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20100812, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "원고는 주식양도에 관하여 형식상 거래당사자 역할만 수행했고 실질적 주체는 IPIC이며, 형식과 실질의 괴리는 한·네 조세조약을 적용받아 조세를 회피할 목적에서 비롯되었다고 본 원심을 지지하였다. 실질과세 원칙은 조세조약 해석에도 적용되므로 경정거부처분은 적법하다."
+ },
+ {
+  "id": "2010두1385-1",
+  "case": "2010두1385",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 19991217, type := some .multistep, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "2단계 매매계약은 가장행위에 불과하고 실질은 원고와 대유리젠트증권·한누리투자증권 사이의 직접 매매이므로 양도자인 원고가 실지 약정된 양도가액 173억 원을 과세표준으로 증권거래세 납세의무를 부담한다는 원심을 지지하였다(증권거래세 부분 상고기각)."
+ },
+ {
+  "id": "2013두25399-1",
+  "case": "2013두25399",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20091231, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "소외 3 회사는 조세피난처에 설립되어 재산 지배·관리 및 사업활동 능력이 없고 원고들이 지배권을 통해 의사결정과 자산관리를 하였으며 명의와 실질의 괴리는 소득을 유보하려는 조세회피 목적에서 비롯되었으므로 기지회사에 해당하고 그 소득은 원고들에게 직접 귀속된다. 이를 부정하여 처분을 위법하다고 본 원심을 파기하되, 원고 1의 거주자 여부와 소득금액 존재 등 "
+ },
+ {
+  "id": "2014두335-1",
+  "case": "2014두335",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20080201, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "PGC는 조세피난처에 설립되어 재산 지배·관리 및 사업활동 능력이 없고 소외 1, 2가 지배권을 통하여 의사결정과 자산관리를 하였으며 명의와 실질의 괴리는 소득 유보를 위한 조세회피 목적에서 비롯되었으므로 기지회사에 해당하고, 분여이익은 소외 1, 2에게 직접 귀속되었다. 이를 부정하고 국제거래로 단정한 원심을 파기하고, 소외 1, 2의 거주자 여부와 국내"
+ },
+ {
+  "id": "2011두26046-1",
+  "case": "2011두26046",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070330, type := some .attribution, bySubstance := some false, gap := some true, specificRule := some false",
+  "old_note": "소외 1은 주식 인수 과정에서 명의를 대여한 자에 불과하고 주주권을 실질적으로 행사한 것은 원고 1이므로, 설립 당시와 재취득 당시 원고들의 주식 비율은 모두 100%로 동일하여 증가분이 없다. 명의신탁약정이 무효이고 명의대여자가 주주라는 전제에서 5% 증가로 보아 처분을 적법하다고 한 원심을 파기환송하였다."
+ },
+ {
+  "id": "2015두2451-1",
+  "case": "2015두2451",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20101231, type := some .attribution, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "THUK는 설립 경위, 사업활동, 주식 취득 의사결정·비용부담·자금원천, 주주활동, 배당소득 사용 내역 등에 비추어 독립된 실체와 사업목적을 가진 중간지주회사로서 실질귀속자 또는 수익적 소유자에 해당할 여지가 충분하다. 자체 영업부서가 없거나 그룹 차원의 관여, 일부 조세부담 경감 가능성만으로 이를 부정한 원심을 파기환송하였다."
+ },
+ {
+  "id": "2015두52098-1",
+  "case": "2015두52098",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20160830, type := some .content, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "국제마케팅비는 수입물품의 개별 광고가 아니라 독일 아디다스가 보유한 상표를 대중에 노출시켜 상표권 가치를 높이는 데 쓰인 비용이고, 지출 결정·정산 구조상 비용분담으로 보기 어려워 명목에도 불구하고 실질은 권리사용료에 해당한다. 계약상 권리사용료와 구분되었다는 사정만으로 실질을 달리 볼 수 없으므로, 처분을 위법하다고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2013두23317-1",
+  "case": "2013두23317",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20161109, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "소외 1 회사의 설립 목적, 이사·직원 현황과 의사결정 과정, 유동화사채 거래구조와 위험부담 등에 비추어 이자소득을 실질적으로 지배·관리하는 자는 소외 2 회사이고 형식과 실질의 괴리는 조세회피 목적에서 비롯되었다는 원심을 지지하였다."
+ },
+ {
+  "id": "2013두23317-2",
+  "case": "2013두23317",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20161109, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "소외 2 회사 이사들이 소외 1 회사 이사를 겸직하고 원고들 대표이사이기도 했으며 자산관리회사가 원고들 재무상태를 소외 2 회사에 보고한 점 등에 비추어 원고들이 실질귀속자를 알 수 없었던 경우가 아니므로 정당한 사유가 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2015두2611-1",
+  "case": "2015두2611",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20041217, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "SH와 상위 지주회사는 론스타펀드III가 지배하며 조세회피를 위해 설계된 투자구조에 이용된 것으로 별개의 사업목적·활동이나 독립적 경제적 이익이 없고, 자금과 의사결정이 펀드에 의해 이루어졌으며 양도대금도 곧바로 분배되었으므로 오로지 한·벨 조세조약을 적용받아 양도소득세를 회피하기 위한 도관회사이다. 원고들은 구성원과 독립된 권리·의무 주체로서 외국법인에 "
+ },
+ {
+  "id": "2015두46963-1",
+  "case": "2015두46963",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101230, type := some .multistep, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some true",
+  "old_note": "교차증여는 상대방이 자기 직계후손에게 증여하지 않으면 자신도 하지 않았을 약정에 따른 것으로, 직접 증여와 동일한 효과를 얻으면서 합산과세·누진세율을 회피하려는 목적 외에 합당한 이유가 없으므로 구 상증세법 제2조 제4항에 따라 직접 증여로 재구성할 수 있다. 원심이 가장행위로 본 이유설시는 부적절하나 처분이 적법하다는 결론은 정당하다."
+ },
+ {
+  "id": "2016두51511-2",
+  "case": "2016두51511",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170322, type := some .content, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "외국증권업자인 원고가 ELW를 직접 발행할 수 없어 유동성공급자 방식을 택한 것이고, 발행사는 확정 수수료를 받고 위험을 이전하므로 비합리적 거래로 단정할 수 없으며, 최저발행가액 규제 등으로 시가에 근접한 인수도 어려웠다. 원고가 조세회피 목적으로 실질과 괴리되는 비합리적 형식을 취했다고 볼 수 없어 처분이 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2015두49320-1",
+  "case": "2015두49320",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170407, type := some .attribution, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "원고는 자기 명의로 낙찰받아 DDP 조건으로 판매계약을 체결하고 소유권·멸실위험·대금채권을 보유하였으며, 모회사의 지시나 위험 미부담은 모자회사 간 통상의 협력관계 등에 불과하고 관세회피 의도로 비정상적 이윤을 개재시킨 사정도 없으므로 수출입거래의 당사자는 원고이다. 원고를 판매대리인으로 보아 처분을 적법하다고 한 원심을 파기환송하였다."
+ },
+ {
+  "id": "2014두13706-1",
+  "case": "2014두13706",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20061031, type := some .attribution, bySubstance := some false, gap := some true, specificRule := some false",
+  "old_note": "원고는 설립 시부터 실질적 1인 주주로서 주식 80%를 명의신탁하였고, 소외 5 등에게 이전한 것은 투자금 보전을 위한 양도담보에 불과하므로 담보 반환에 따른 명의개서는 주식 취득으로 과점주주가 된 경우가 아니며, 설령 그렇더라도 이전 5년 내 최고비율보다 증가하지 않아 비과세 대상이다. 처분이 위법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2015두55134-1",
+  "case": "2015두55134",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20120209, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "원고 SCA는 한·벨 조세조약상 면제를 받을 목적으로 인수 직전 설립되었고 직원·사업활동·독립적 경제적 이익이 없으며 자금과 의사결정은 상위투자자 및 론스타 관계자가 주도하였으므로 과세회피를 위한 도관회사로서 실질귀속자가 아니다. 원고에게 증명책임이 있다고 전제한 부분은 부적절하나 결론은 정당하다."
+ },
+ {
+  "id": "2015두55134-2",
+  "case": "2015두55134",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20120209, type := some .attribution, bySubstance := some false, gap := some false, specificRule := some false",
+  "old_note": "6개 상위투자자는 고유한 투자목적을 가진 영리단체로서 설립국 법령과 실질에 비추어 구성원과 독립된 권리·의무 귀속주체이므로 외국법인에 해당하고, 그 귀속분에 대하여 최종투자자를 실질귀속자로 볼 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두44879-1",
+  "case": "2017두44879",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20171012, type := some .content, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "WWP 분담금은 주로 미국 본사의 상표 명칭과 로고를 대중에 노출시키는 데 쓰인 비용으로 원칙적으로 상표권자가 수행할 활동에 관한 것이고 상표권 가치 상승 시 추가 사용료를 요구할 이유가 있으므로, 명목에도 불구하고 실질은 권리사용 대가라는 원심을 지지하였다."
+ },
+ {
+  "id": "2015두53084-1",
+  "case": "2015두53084",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20101231, type := some .attribution, bySubstance := some false, gap := some true, specificRule := some false",
+  "old_note": "원고는 소외 2의 지배하에 있던 페이퍼컴퍼니이고 원고 계좌에 입금된 돈은 즉시 다른 계좌로 이체되어 원고와 무관한 용도로 사용되었으며 주식도 소외 2가 원고 명의로 제3자에게 양도하였으므로, 143억 5,000만 원이 실질적으로 원고에게 귀속되었다고 보기 어렵다는 원심을 지지하였다. 피고가 든 2008두8499 등은 사안을 달리한다고 하였다."
+ },
+ {
+  "id": "2017두57516-1",
+  "case": "2017두57516",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20171222, type := some .multistep, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some true",
+  "old_note": "모회사와 티엔티 파이낸스는 독자적 실체를 가진 중간지주회사 내지 금융회사로서 도관으로 볼 수 없고, 원고는 유상증자 자금으로 재무구조를 개선하려는 뚜렷한 목적이 있었으며 조세회피 목적으로 채무를 계상했다는 증거도 부족하므로, 개별 행위가 독자적 의미 없는 중간행위로서 실질이 출자전환이라고 보기 어렵다. 처분을 위법하다고 본 원심을 지지하였다."
+ },
+ {
+  "id": "2017두59253-1",
+  "case": "2017두59253",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110720, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "SCA는 한·벨 조세조약상 혜택을 받을 목적으로 설립되어 직원·사업활동이 없고 배당소득을 상위투자자에게 배분하는 중간 역할만 하였으므로 과세회피를 위한 도관회사로서 배당소득의 실질귀속자가 아니라는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두59253-2",
+  "case": "2017두59253",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110720, type := some .attribution, bySubstance := some false, gap := some false, specificRule := some false",
+  "old_note": "상위투자자들은 고유한 사업목적을 가진 영리단체로서 구성원과 독립된 권리·의무 귀속주체이므로 외국법인에 해당하고 배당소득은 이들에게 귀속되며 최종투자자를 실질귀속자로 볼 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두59253-4",
+  "case": "2017두59253",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110720, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "원고가 성실하게 조사하였음에도 실질귀속자가 SCA가 아니라는 사실을 알 수 없었다고 보기 어려우므로 실질귀속자 기준 원천징수의무가 있고 가산세 부과도 정당하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두58236-1",
+  "case": "2017두58236",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20101231, type := some .multistep, bySubstance := some true, gap := some false, specificRule := some false",
+  "old_note": "부동산 취득은 직접 취득과 주식 양수 방식 모두 가능하므로 분양권 이전 목적만으로 주식 양도를 부인할 수 없고, 프리미엄은 주식가치에 반영될 수 있으며 쟁점 금액이 씨티스타로부터 원고 등에게 직접 지급되었으므로 회사에 귀속된 후 사외유출되었다고 보기 어렵다. 설령 여러 단계 거래가 조세회피 수단이어도 그 금액이 회사에 귀속되는 것은 아니다. 이와 달리 본 "
+ },
+ {
+  "id": "2018두35025-1",
+  "case": "2018두35025",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20101231, type := some .attribution, bySubstance := some true, gap := some false, specificRule := some false",
+  "old_note": "원고가 세지 경영에 일부 관여한 사정은 있으나 설립자금 납입이나 소득 유용을 인정할 자료가 없고 제3자가 실질주주일 가능성도 배제할 수 없어 원고가 실질주주라는 과세요건 사실이 증명되지 않았다는 원심을 지지하였다."
+ },
+ {
+  "id": "2015두46239-1",
+  "case": "2015두46239",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080829, type := some .content, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "전환사채도 현물출자 목적물이 될 수 있고, 특수관계 없는 당사자 간에 엔화 환율 급등에 따른 손실 확대를 막기 위해 상법상 절차를 모두 거쳐 이루어진 합리적 거래로서 실질과 괴리되는 비합리적 형식이라 볼 사정이 없으므로 현물출자로 보아 차액 전부를 손금으로 인정해야 한다. 실질이 전환권 행사라고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2016두51696-2",
+  "case": "2016두51696",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20180830, type := some .content, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "외국증권업자로서 ELW를 직접 발행할 수 없어 유동성공급자 방식을 택하였고 발행사도 확정 수수료를 받고 위험을 이전하므로 비합리적 거래라 할 수 없으며, 최저발행가액 규제로 시가 인수도 어려웠으므로 조세회피 목적으로 합리적 이유 없이 실질과 괴리된 형식을 취했다고 볼 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두33008-1",
+  "case": "2017두33008",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20131231, type := some .attribution, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "VIH는 사용료를 타인에게 이전할 의무 없이 사용·수익권을 향유하여 수익적 소유자에 해당할 여지가 충분하고, 헝가리에서 뚜렷한 사업목적으로 상당한 규모의 실체를 갖추고 배포권과 사용료를 실질적으로 지배·관리하였으므로 명의와 실질의 괴리가 없다. 모회사에 대한 배당이나 조약국 구성 등 조세절감 측면만으로 VGN을 실질귀속자로 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2018두38376-1",
+  "case": "2018두38376",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20090330, type := some .attribution, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "CHDS는 배당소득을 타인에게 이전할 의무 없이 자회사 증자·투자 등에 사용하고 배당을 실시한 적도 없어 수익적 소유자에 해당할 여지가 충분하며, 그룹 구조개편이라는 독립된 사업목적으로 설립되어 상당한 인적·물적 실체를 갖추고 주주권을 스스로 행사하는 등 배당소득을 실질적으로 지배·관리하였으므로 명의와 실질의 괴리가 없다. 조세절감 측면만으로 CI를 실질귀"
+ },
+ {
+  "id": "2018두128-1",
+  "case": "2018두128",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20021231, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "원고가 BVI 법인 주식을 직접·간접 전부 소유하고 계좌 인출서명권을 보유하며 법인 소재지에서 아무런 경영활동이 없었으므로 명의자는 지배·관리 능력이 없고 원고가 실질적으로 지배·관리하였으며 그 괴리는 국내 소득세 회피 목적에서 비롯되었다는 원심을 지지하였다(다만 해당 부분은 별도로 부과제척기간 도과로 무효)."
+ },
+ {
+  "id": "2018두128-4",
+  "case": "2018두128",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20081231, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "Crest와 Core Capital은 배당금을 지배·관리할 능력이 없고 원고가 다층 지배구조를 통해 실질적으로 지배·관리하였으며 그 괴리는 국내 소득세 회피 목적에서 비롯되었으므로 원고에게 귀속된다. Core Capital 관련 원심 이유 일부는 부적절하나(주식은 Core Capital이 취득) 결론은 정당하다."
+ },
+ {
+  "id": "2018두128-6",
+  "case": "2018두128",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20081231, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "명의 법인들은 지배·관리 능력이 없고 원고가 지배권을 통하여 실질적으로 지배·관리하였으며, 투자·상속 목적이 포함되었더라도 그 괴리는 국내 소득세 회피 목적에서 비롯되었으므로 원고에게 귀속된다(Halcyon은 지분비율 70%). 투자목적을 이유로 법인 귀속으로 본 원심의 2005~2008년 부분을 파기환송하였다."
+ },
+ {
+  "id": "2016두42883-1",
+  "case": "2016두42883",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20101231, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "IV IL의 설립목적과 운영현황, 인적·물적 설비, 의사결정 과정, 사용료 소득의 지배·관리 등에 비추어 IV IL은 형식상 거래당사자일 뿐 실질귀속자는 IV US이고, 그 괴리는 오로지 한·아일랜드 조세조약을 적용받아 조세를 회피할 목적에서 비롯되었다는 원심 결론을 지지하였다(이유설시 일부 부적절)."
+ },
+ {
+  "id": "2016두59546-1",
+  "case": "2016두59546",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20121030, type := some .multistep, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some true",
+  "old_note": "사채 발행은 자금조달이라는 사업상 목적이 있고, 원고의 인수 예정은 하나은행의 요구에 따른 것이며 각 참여자가 자기 사업목적에 따라 거래하였고, 행사가격은 특수관계 없는 자 사이에서 객관적으로 결정되었으며 원고는 장기간 주가하락 위험을 감수하였으므로 조세회피 목적의 우회거래로 볼 수 없다. 이와 달리 처분을 적법하다고 본 원심을 파기환송하였다."
+ },
+ {
+  "id": "2017두55268-2",
+  "case": "2017두55268",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20100714, type := some .multistep, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some true",
+  "old_note": "회사가 유동성 위기 타개를 위해 유리한 조건으로 사채를 발행한 사업상 목적이 있고, 원고의 매수는 저축은행의 요청에 따른 것이며, 행사가격은 특수관계 없는 자와 객관적으로 정해졌고 원고는 주가하락 위험을 감수하였으므로 조세회피 목적의 비정상적 거래로 볼 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두57899-2",
+  "case": "2017두57899",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110628, type := some .multistep, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some true",
+  "old_note": "회사는 신규사업 자금조달이라는 사업상 목적이 있었고 원고의 매수는 캐피탈회사들의 요구에 따른 것이며, 매수가격은 시장 프리미엄 기준에 부합하고 행사가격도 객관적으로 결정되었으며 원고는 주가하락 위험을 감수하였으므로 증여세를 부당하게 회피하기 위한 비정상적 거래로 볼 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2016두841-2",
+  "case": "2016두841",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20190627, type := some .attribution, bySubstance := some true, gap := some true, specificRule := some false",
+  "old_note": "GmbH 1, 2는 주식 보유 외 사업활동이 없고 TMW와 소재지·이사가 동일하며 독립된 인적 구성이 없고 자금을 모두 TMW로부터 받았으며 배당금을 곧바로 TMW에 지급하였으므로 귀속명의자에 불과하고 실질귀속자는 TMW이다. GmbH 1, 2에 대한 5% 제한세율 주장을 배척한 원심을 지지하였다."
+ },
+ {
+  "id": "2016두841-3",
+  "case": "2016두841",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20190627, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some false, specificRule := some true",
+  "old_note": "TMW는 아시아 부동산 투자를 목적으로 다수 투자를 수행한 실체가 있고, GmbH 1, 2를 설립해 주식을 취득했더라도 적정한 경제적 이유 없이 15% 제한세율 적용을 주요 목적으로 삼았다고 보기 어려우므로 제27조 제2항으로 15% 제한세율을 배제할 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2016두865-2",
+  "case": "2016두865",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20190711, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some false, specificRule := some true",
+  "old_note": "TMW Hansol은 사업활동·인적 구성이 없는 귀속명의자에 불과하여 5% 제한세율 주장은 제27조 제2항에 의해 허용되지 않으나, 아시아 부동산 투자 실체가 있는 TMW가 적정한 경제적 이유 없이 15% 제한세율 적용을 주요 목적으로 삼았다고 보기 어려우므로 TMW에 대한 15% 제한세율 배제는 할 수 없다고 하여 피고 상고를 기각하였다."
+ },
+ {
+  "id": "2018두33449-2",
+  "case": "2018두33449",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20121130, type := some .multistep, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some true",
+  "old_note": "사채 발행은 인수자금 조달이라는 사업상 목적이 있고, 원고의 신주인수권증권 매수는 투자자 요구에 따른 것으로 시장 프리미엄 수준의 가격이었으며 행사가격도 객관적으로 정해졌고 행사이익은 주가 하락 위험을 감수한 결과이므로, 일련의 행위가 증여세를 부당하게 감소시키기 위해 비정상적으로 이루어졌다고 볼 수 없어 제2조 제4항을 적용할 수 없다."
+ },
+ {
+  "id": "2016두30132-1",
+  "case": "2016두30132",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20191224, type := some .attribution, bySubstance := some true, gap := some false, specificRule := some false",
+  "old_note": "데카임모빌리언은 독일 투자법에 따라 펀드 자산을 자기 명의로 소유·처분하고 배당을 받은 회사의 경영상 의사결정을 하는 등 펀드와 함께 하나의 집합투자기구로 기능하였고, 배당소득을 타인에게 이전할 법적·계약상 의무 없이 사용·수익권을 향유하였으므로 수익적 소유자로서 5% 제한세율이 적용되어야 한다. 15% 제한세율을 적용한 처분을 위법하다고 본 원심을 유지하"
+ },
+ {
+  "id": "2016두35212-1",
+  "case": "2016두35212",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20191224, type := some .attribution, bySubstance := some true, gap := some false, specificRule := some false",
+  "old_note": "원고는 독일 투자법에 따라 펀드 자산을 자기 명의로 소유·처분하고 배당 지급 회사의 경영상 의사결정을 하는 등 펀드와 함께 하나의 집합투자기구로 기능하였고, 배당소득을 타인에게 이전할 법적·계약상 의무 없이 사용·수익권을 향유한 수익적 소유자이므로 5% 제한세율이 적용되어야 한다. 원심의 이유 설시(펀드가 외국법인이 아님)는 적절하지 않으나 처분이 위법하다"
+ },
+ {
+  "id": "2017두41313-1",
+  "case": "2017두41313",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20081008, type := some .multistep, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some true",
+  "old_note": "주주들이 부동산 양도에 따른 법인세를 줄이려고 사업 목적이 다른 원고를 인수하여 분할과 합병을 하였고, 법인세 회피 외 사업상 필요 등 합리적 이유가 없으며 양도와 분할·합병의 시간적 간격도 짧으므로 제14조 제3항을 적용하여 거래를 재구성할 수 있다고 본 원심을 수긍하였다."
+ },
+ {
+  "id": "2017두41313-2",
+  "case": "2017두41313",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20081028, type := some .attribution, bySubstance := some false, specificRule := some false, gap := some false",
+  "old_note": "상고심에서 처음 제기된 새로운 주장이어서 적법한 상고이유가 되지 못하고, 나아가 보더라도 납세의무자가 원고라는 원심 판단에 잘못이 없다고 하였다."
+ },
+ {
+  "id": "2020두37857-1",
+  "case": "2020두37857",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20231130, type := some .content, bySubstance := some true, gap := some false, avoidance := some false, specificRule := some false",
+  "old_note": "우선주약정은 출자계약과 별도로 체결되어 사업양도대금에 영향이 없고, 특수관계 없는 Nortel이 원고의 사업 협력 유인을 위해 체결한 것으로 사업목적이 뚜렷하며, 사업양도대가는 가치평가액을 상회하여 적정하고, 감자는 상법상 절차를 갖추어 이익잉여금으로 지급되었으므로 쟁점 금원은 수입배당금이다. 실질이 사업양도대금이라고 본 원심을 실질과세원칙 법리오해로 파기"
+ },
+ {
+  "id": "2023두37896-1",
+  "case": "2023두37896",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20250327, type := some .multistep, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some true",
+  "old_note": "원고가 매수자금을 조달하고 매매대금을 수령하였으며 수수료가 분양가의 약 65%에 이르는 등 수수료의 실질은 토지 양도차익으로 원고가 실질귀속자라고 볼 여지가 충분하고, 우회거래로 비사업용 토지 양도소득 법인세를 회피하였으며 사업상 필요가 있더라도 농지법 위반의 불법적 목적에서 비롯된 이상 조세회피목적이 부인되지 않는다. 가장행위가 아니라는 이유만으로 처분을"
+ },
+ {
+  "id": "2022두67630-1",
+  "case": "2022두67630",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20210601, type := some .attribution, bySubstance := some true, gap := some true, avoidance := some true, specificRule := some false",
+  "old_note": "신탁계약 다음 날 이전계약을 체결하고 대가가 10만 원에 불과하며 원고들이 언제든 위탁자 지위를 회복할 수 있고, 양수인들은 취득세를 내지 않았으며 원고들은 종합부동산세 등 부담을 면한 반면 양수인들에게 경제적 실질이나 유인이 없으므로, 위탁자 지위 양도는 오로지 조세회피 목적의 외관만 작출한 가장행위라고 본 원심을 수긍하였다."
+ },
+ {
+  "id": "2026두30111-3",
+  "case": "2026두30111",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20260716, type := some .attribution, bySubstance := some false, gap := some false, specificRule := some false",
+  "old_note": "소외인이 상당 기간 원고의 운영수익 등을 부당하게 유출하였다는 사정만으로는 원고의 소득·수익·거래 등 과세대상이 소외인에게 실질적으로 귀속되었다고 볼 수 없다는 원심을 수긍하였다."
+ }
+]

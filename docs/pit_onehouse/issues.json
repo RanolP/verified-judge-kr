@@ -1,0 +1,970 @@
+[
+ {
+  "id": "98두1123-1",
+  "case": "98두1123",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, subjectIsHouse := false",
+  "old_note": "한 필지 위 상가건물과 겸용건물의 부수토지가 구분되지 않으면 두 건물 전체로 주택·주택 외 면적을 비교한다. 주택 외 면적이 커서 쟁점 부분은 과세."
+ },
+ {
+  "id": "98두16095-1",
+  "case": "98두16095",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, subjectIsHouse := false",
+  "old_note": "겸용주택 1·2층은 양도 당시 주택으로 쓰이지 않은 다른 목적 건물. 주택이라는 점은 납세자가 증명한다."
+ },
+ {
+  "id": "2000두1263-1",
+  "case": "2000두1263",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 5580, decreeBefore := some 16664 }, transfer := some 19970802, special := .marriage 19960520 true, others := [{}]",
+  "old_note": "혼인 합가 특례 기간 계산의 양도일은 철거일이 아니라 대금청산일(1997. 8. 2.). 혼인(1996. 5. 20.)부터 1년 경과(파기환송, 과세 방향)."
+ },
+ {
+  "id": "2000두10465-1",
+  "case": "2000두10465",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 5580, decreeBefore := some 15191 }, highValue := true",
+  "old_note": "고급주택 해당 여부는 양도 당시 기준. 양도 당시 고급주택이면 비과세 제외."
+ },
+ {
+  "id": "2000두10465-2",
+  "case": "2000두10465",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 5580, decreeBefore := some 15191 }, highValue := true",
+  "old_note": "개정으로 기준을 넘게 된 면적만 떼어 과세할 근거 없음."
+ },
+ {
+  "id": "2001두1994-2",
+  "case": "2001두1994",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19930901, others := [{}]",
+  "old_note": "양도 당시 다른 주택(원포리 주택)도 소유. 양도일은 '1993. 9.'의 첫날로 적었다."
+ },
+ {
+  "id": "2004두9456-1",
+  "case": "2004두9456",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 6781, decreeBefore := some 17456 }, transfer := some 20010130, subjectAcquired := some 19940503, entitlement := some { baseMet := some true }, others := [{ acquired := some 19990426 }], special := .temporaryTwo { newAcquired := 19990426 }",
+  "old_note": "재건축 분양권은 승인일(1999. 7. 29.) 현재 기존주택이 3년 이상 보유 요건을 갖추면 주택으로 보고, 신주택 취득(1999. 4. 26.) 후 2년 내 양도이므로 제155조 제1항도 적용."
+ },
+ {
+  "id": "2004두14960-1",
+  "case": "2004두14960",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 6781, decreeBefore := some 17456 }, others := [{ usedAsDwelling := false }]",
+  "old_note": "취득 후 놀이방(가정보육시설)으로만 쓴 처 소유 아파트도 주택. 다른 주택이 있어 과세."
+ },
+ {
+  "id": "2004두10869-1",
+  "case": "2004두10869",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 6781, decreeBefore := some 18173 }, special := .rural true false, others := [{}]",
+  "old_note": "귀농주택과 일반주택 각 1개. 앞서 3주택 상태에서 비과세 없이 양도한 일반주택이 있어도 이번 양도가 '귀농 후 최초로 양도하는 일반주택'."
+ },
+ {
+  "id": "2005두4304-1",
+  "case": "2005두4304",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 6781, decreeBefore := some 17825 }, others := [{}, {}, {}]",
+  "old_note": "사업용 고정자산으로 올린 종업원 숙소 아파트 3채도 주택(파기환송, 과세 방향). 종업원이 실제 거주하므로 실제 용도도 주거."
+ },
+ {
+  "id": "2006두16397-1",
+  "case": "2006두16397",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 18173 }, entitlement := some { baseMet := some false }, periodException := true",
+  "old_note": "재건축 분양권. 사업시행인가일 현재 보유·거주기간을 못 채웠어도 양도 당시 질병 치료·요양 사유(단서 제3호)가 있으면 비과세."
+ },
+ {
+  "id": "2006두16397-2",
+  "case": "2006두16397",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 18173 }, entitlement := some { baseMet := some false }, periodException := true",
+  "old_note": "단서 제3호의 '1년 이상 거주'는 세대 전원의 거주를 요구하지 않는다(사유 해당은 법원 판단을 입력)."
+ },
+ {
+  "id": "2006두798-1",
+  "case": "2006두798",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 18127 }, periodException := true, others := [{ held := none }]",
+  "old_note": "해외이주 예외는 이주 당시가 아니라 양도일 현재 1주택이면 적용. 두 주택을 같이 양도했고 어느 쪽이 나중인지 심리되지 않아 파기환송(방향 미정)."
+ },
+ {
+  "id": "2006두16854-1",
+  "case": "2006두16854",
+  "set": "calibration",
+  "old_expect": "excessOnly",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 18705 }, transfer := some 20040420, subjectAcquired := some 19921008, entitlement := some { baseMet := some true }, highValue := true",
+  "old_note": "1세대1주택으로 의제되는 분양권이지만 실지거래가액 6억 원 초과 고가주택이라 과세. 판결문의 '대통령령 제8705호'는 2005. 2. 19. 공포 제18705호로 적었다."
+ },
+ {
+  "id": "2007두10501-1",
+  "case": "2007두10501",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 18044 }, transfer := some 20030629, subjectAcquired := some 19850516, entitlement := some { baseMet := some true }, others := [{ acquired := some 20021212 }], special := .temporaryTwo { newAcquired := 20021212 }",
+  "old_note": "분양권 특례는 승인일(2001. 4. 28.) 현재 기존주택이 기간 요건을 갖추면 되고 그날 1주택 세대일 필요는 없다(당시 인천아파트도 보유)."
+ },
+ {
+  "id": "2007두10501-2",
+  "case": "2007두10501",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 18044 }, transfer := some 20030629, subjectAcquired := some 19850516, entitlement := some { baseMet := some true }, others := [{ acquired := some 20021212 }], special := .temporaryTwo { newAcquired := 20021212 }",
+  "old_note": "주택으로 의제되는 분양권을 신주택 취득(2002. 12. 12.) 후 1년 내 양도하면 일시적 2주택 비과세."
+ },
+ {
+  "id": "2007두8973-1",
+  "case": "2007두8973",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 19254 }, transfer := some 20050315, subjectAcquired := some 20020924, others := [{ acquired := some 20040930 }], special := .temporaryTwo { newAcquired := 20040930, rebuildOfOwn := true }",
+  "old_note": "재건축으로 받은 신축아파트(2004. 9. 30.)는 1987년부터 가진 주택의 연장이라 '다른 주택의 취득'이 아님."
+ },
+ {
+  "id": "2007두8973-2",
+  "case": "2007두8973",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 19254 }, transfer := some 20050315, subjectAcquired := some 20020924, others := [{ acquired := some 20040930 }], periodException := true",
+  "old_note": "재건축 이사 사유(단서 제2호 다목)로 기간 제한을 안 받더라도 양도일 현재 1주택이어야 한다. 신축아파트를 같이 가져 2주택."
+ },
+ {
+  "id": "2008두2736-1",
+  "case": "2008두2736",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 19254 }, transfer := some 20051229, subjectAcquired := some 19930521, holdingMonths := some 151, residenceArea := true, residenceMonths := some 0, others := [{ acquired := some 19990202 }], special := .parentSupport 20051202 true",
+  "old_note": "거주요건 도입(2002. 10. 1.) 전에 취득한 주택에도 양도일 기준으로 거주요건을 적용한다(소급과세 아님)."
+ },
+ {
+  "id": "2008두2736-2",
+  "case": "2008두2736",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 19254 }, transfer := some 20051229, subjectAcquired := some 19930521, holdingMonths := some 151, residenceArea := true, residenceMonths := some 0, others := [{ acquired := some 19990202 }], special := .parentSupport 20051202 true",
+  "old_note": "세대를 달리하는 아들 가족의 거주는 납세자의 거주가 아니다. 거주기간 0."
+ },
+ {
+  "id": "2008두2736-3",
+  "case": "2008두2736",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 19254 }, transfer := some 20051229, subjectAcquired := some 19930521, holdingMonths := some 151, residenceArea := true, residenceMonths := some 0, others := [{ acquired := some 19990202 }], special := .parentSupport 20051202 true",
+  "old_note": "동거봉양 합가(2005. 12. 2.)에도 먼저 양도하는 주택이 제154조 제1항 기간 요건을 갖추어야 한다. 부칙 경과규정은 개정 당시 이미 합가한 세대에만 적용."
+ },
+ {
+  "id": "2008두11310-1",
+  "case": "2008두11310",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 20060320, others := [{ usedAsDwelling := false }]",
+  "old_note": "철거를 앞두고 퇴거·단전·단수된 재건축아파트도 주택(파기환송, 과세 방향)."
+ },
+ {
+  "id": "2009두13702-1",
+  "case": "2009두13702",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "others := [{ kind := .entitlement, approval := some 20060101 }]",
+  "old_note": "2006. 1. 1. 이후 관리처분계획이 인가된 조합원입주권을 가진 채 주택을 양도하면 1세대1주택이 아니다. 인가일은 '2006. 1. 1. 이후'라고만 나와 그 첫날로 적었다."
+ },
+ {
+  "id": "2007두26544-1",
+  "case": "2007두26544",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 6781, decreeBefore := some 17751 }, transfer := some 20021127, others := [{ acquired := some 20020822 }, {}, {}], special := .marriage 20021019 false",
+  "old_note": "일시적 2주택자가 2주택자와 혼인해 4주택이 된 뒤 양도. 제155조 제1항·제5항 어느 것도 적용 안 됨(파기환송, 과세 방향)."
+ },
+ {
+  "id": "2009두6537-1",
+  "case": "2009두6537",
+  "set": "calibration",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 9897, decreeBefore := some 19890 }, transfer := some 20060918, subjectAcquired := some 19971206, holdingMonths := some 105, residenceArea := true, residenceMonths := some 24, others := [{ kind := .entitlement, approval := some 20030630, acquired := some 20051129 }]",
+  "old_note": "상속받은 재건축 입주자 지위(2005. 11. 29. 상속)는 잔금 지급(2006. 11. 15.) 전까지 권리일 뿐이라 양도 당시 다른 주택이 없다. 승인일은 판결문에 없어 상속일을 상한으로 적었다. 거주는 '2년 이상'."
+ },
+ {
+  "id": "2010두13807-1",
+  "case": "2010두13807",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 8144, decreeBefore := some 18850 }, transfer := some 20061228, subjectAcquired := some 19961203, entitlement := some { baseMet := none }, others := [{ kind := .entitlement, approval := some 20061228, acquired := some 20000928 }]",
+  "old_note": "조합원입주권 2개 중 1개를 양도. 다른 입주권이 있으면 '양도일 현재 다른 주택이 없는 경우'가 아니다."
+ },
+ {
+  "id": "2013두12782-1",
+  "case": "2013두12782",
+  "set": "calibration",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 9346, decreeBefore := some 21301 }, landAfterExpropriation := some 25",
+  "old_note": "주택 수용일부터 2년이 지난 뒤 양도한 잔존 부수토지는 처분 제한 사정이 있어도 비과세 대상이 아니다. 기간은 '2년 이상 경과'라고만 나와 25개월로 적었다."
+ },
+ {
+  "id": "91누5938-1",
+  "case": "91누5938",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "subjectAcquired := some 19851129, residenceMonths := some 12, residenceArea := true",
+  "old_note": "개정 전 요건(1년 거주)은 갖추었으나 개정령 공포일부터 6개월 내 처분·이전등기를 마친 경우가 아니어서 개정령이 적용되어 1세대1주택에 해당하지 않는다고 봄. 양도일은 판결문에 없음(transfer null, 보유기간 null). residence_months 12는 1988-08-25 개정 당시 '이미 1년 이상 거주'의 최솟값이며 양도일까지의 거주기간은 적혀 있지 않음. 참조조문 표기는 '1988.8.25. 대통령령 제12509호로 개정되기 전후의 것'이고 법원이 적용한 것은 개정 후 시행령이므로 decree_before_no는 null."
+ },
+ {
+  "id": "91누5693-1",
+  "case": "91누5693",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4019, decreeBefore := some 12509 }, transfer := some 19871223, holdingMonths := some 1, residenceMonths := some 12, residenceArea := true",
+  "old_note": "쟁점 부분은 토지. 주택과 부수토지를 각 1년 이상 소유하여야 하므로 1년 이내 양도한 토지 소득은 비과세가 아니라고 봄(건물 자체는 1년 이상 소유·거주로 비과세라는 원심 전제). 토지 취득시기는 판결문에 특정되지 않음(1987-10-26 서울시와 매수계약·계약금 지급, 1987-12-23 잔대금 지급)이라 subject_acquired는 null, holding_months 1은 계약일~양도일 기준 어림값(법원은 '1년 이내'라고만 판단). residence_months 12는 건물 '1년 이상 거주'의 최솟값."
+ },
+ {
+  "id": "91누9817-1",
+  "case": "91누9817",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { decreeBefore := some 12767 }, transfer := some 19890516, subjectAcquired := some 19840928, others := [{ acquired := some 19890401 }], holdingMonths := some 55, residenceMonths := some 0, residenceArea := true, periodException := true, special := .temporaryTwo { newAcquired := 19890401, movedIn := some true }",
+  "old_note": "파기환송이나 원심 확정 사실대로라면 소득세를 부과할 수 없다고 판시하여 방향은 비과세. 양도 주택은 1973-04-27 취득한 대지·구주택을 1984-04-30 헐고 1984-09-28 신축한 단독주택으로, subject_acquired·holding_months는 신축일 기준(대지는 1973-04-27 취득). 신축 주택에는 거주한 적 없어 residence_months 0(구주택에는 1973-04-27~1975-03-27, 1975-06-02~1978-02-23 거주). '단독주택을 신축하여 양도하는 경우'로 거주기간 제한을 받지 않는다고 보아 period_exception true. 신규 아파트는 1989-04-01 취득, 1989-03-30 주거 이전."
+ },
+ {
+  "id": "91누12523-1",
+  "case": "91누12523",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4019, decreeBefore := some 12509 }, others := [{ held := some false }], holdingMonths := some 36, residenceArea := true, residenceMonths := some 0",
+  "old_note": "1세대로서 1년 이상 거주한 사실이 인정되지 않았고(거주기간 수치는 판결문에 없어 residence_months null), 3년 이상 보유 특례는 취득일 이후 다른 주택을 취득한 사실이 없을 때만 적용되므로 양도 당시 유일한 주택이었더라도 비과세가 아니라고 봄. 다른 주택은 '다른 주택들'(복수, 수·취득일 불명)이며 양도 전 처분되어 held false로 1건만 기재. holding_months 36은 '3년 이상'의 최솟값. 양도시기(대금청산일)가 1988-09-19인지 그 후인지는 파기환송으로 미확정이라 transfer null. 이 쟁점 상고이유는 배척(원심 파기는 쟁점 2 때문)."
+ },
+ {
+  "id": "92누886-1",
+  "case": "92누886",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 19900308, subjectAcquired := some 19830503, others := [{ acquired := some 19820201 }], holdingMonths := some 82, residenceMonths := some 82, residenceArea := true, special := .other false",
+  "old_note": "상속받은 것이 주택의 1/18 지분에 불과하여도(상속포기도 인정 안 됨) 그 지분을 보유한 상태에서 양도하였으므로 1세대1주택이 아니라고 봄. 상속 지분은 1982-02-01 상속등기, 1990-04-16자 매매로 1990-04-19 이전등기되어 양도일 현재 보유. 거주기간은 '1983.5.3. 취득하여 그 무렵 입주하여 거주하다가 1990.3.8. 양도'에서 계산. 판결은 '공동상속주택'이라는 용어를 쓰지 않으며(참조조문에 시행령 제15조 제6항), 상속 지분을 주택으로 보지 않아야 한다는 주장을 special other로 옮김."
+ },
+ {
+  "id": "92누1889-1",
+  "case": "92누1889",
+  "set": "holdout2",
+  "old_expect": "undetermined",
+  "old_facts": "citation := { decreeBefore := some 12767 }, transfer := some 19890418, subjectAcquired := some 19790912, holdingMonths := some 115, residenceMonths := some 32, residenceArea := true, periodException := true, landAfterExpropriation := some 77",
+  "old_note": "파기환송. 철거 당시 종전 주택이 1세대1주택 비과세요건을 갖추었다면 나대지 상태로 양도되었다는 이유만으로 과세할 수 없다는 법리를 판시하였으나, 신축 단독주택(거주기간 제한 없음)·다른 주택 무소유 등은 '원고가 주장하고 있는 바와 같이 … 라면'이라는 가정으로만 판단하여 expect는 undetermined(주장 사실이 인정되면 비과세 방향). 주택 신축(1980-03경)·거주·철거(1982-11경, 토지 일부 수용)와 period_exception true(신축 단독주택), others 없음은 원고 주장 사실 기준. subject_is_house true는 나대지라는 이유만으로 부수토지가 아니라고 볼 수 없다는 대법원 판단에 따른 것(양도 당시 지상에 주택 없음). residence_months 32는 1980-03~1982-11 계산값(판결문 표현은 '2년여'), land_after_expropriation_months 77은 1982-11~1989-04-18."
+ },
+ {
+  "id": "92누5713-1",
+  "case": "92누5713",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { decreeBefore := some 13194 }, transfer := some 19890930, subjectAcquired := some 19720306, holdingMonths := some 210, residenceMonths := some 210, residenceArea := true",
+  "old_note": "파기환송이나 (주소 1) 대지와 지상 건물은 신·구주택 거주기간을 통산하면 3년 이상임이 명백하여 비과세하여야 한다고 판시. 1972-03-06 대지·구주택 취득·거주, 1987-12-24 신축, 신주택 거주 1년 9개월, 1989-09-30 양도. holding·residence_months는 1972-03-06~1989-09-30 계산값(구주택 거주 종료·공사기간은 판결문에 따로 없음, 법원은 '3년 이상'이라고만 판단)."
+ },
+ {
+  "id": "92누5713-2",
+  "case": "92누5713",
+  "set": "holdout2",
+  "old_expect": "undetermined",
+  "old_facts": "citation := { decreeBefore := some 13194 }, transfer := some 19890930, subjectAcquired := some 19870402, holdingMonths := some 29, residenceArea := true, residenceMonths := some 21",
+  "old_note": "대법원은 (주소 1) 대지와 건물 부분만 1세대1주택 요건에 해당한다고 명시하고 (주소 2) 대지에 대하여는 판단하지 않음. 이 쟁점은 판결문이 비과세 범위를 '이 부분'으로 한정한 데서 나눈 것이며 법원의 명시적 판단은 없음. holding_months는 1987-04-02~1989-09-30 계산값, 이 부분에 대한 거주기간 판단은 없어 residence_months null."
+ },
+ {
+  "id": "92누8439-1",
+  "case": "92누8439",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "others := [{ acquired := some 19791228 }], residenceArea := true",
+  "old_note": "미분양 연립주택은 주택판매사업의 재고상품이 아니라 주택이므로 이 사건 주택 양도는 1세대1주택 양도가 아니라고 봄. 판결 이유는 양도 대상을 '이 사건 주택', 임대 중인 것을 '이 사건 연립주택'(현재까지 임대)으로 구별하여 적고 있어 연립주택을 세대가 보유한 다른 주택으로 others에 기재함(다만 판결요지는 '연립주택의 양도'라고 표현하여 양도 자산이 연립주택 자체일 가능성도 있음). 양도일·양도 주택 취득일·거주기간은 판결문에 없음. 연립주택 acquired는 신축일 1979-12-28(원고 명의 등기일은 불명), used_as_dwelling은 타인에게 임대 중이라는 기재에 따른 기본값."
+ },
+ {
+  "id": "92누8781-1",
+  "case": "92누8781",
+  "set": "holdout2",
+  "old_expect": "undetermined",
+  "old_facts": "transfer := some 19891031, subjectAcquired := some 19780520, holdingMonths := some 137, residenceMonths := some 137, residenceArea := true",
+  "old_note": "파기환송. 주택이 낡아 헐고 신축한 경우 제15조 제11항(1990.12.31. 대통령령 제13194호로 신설) 유무와 상관없이 거주기간을 통산한다는 법리를 판시하였으나, 신축 경위를 살피지 않은 심리미진을 이유로 '이 범위 안에서' 파기하여 expect는 undetermined(노후로 인한 재건축이 인정되면 비과세 방향). 1978-05-20 토지·종전주택 취득·거주, 1988-08-24 헐고 신축하여 계속 거주, 1989-10-31 양도. holding·residence_months는 1978-05-20~1989-10-31 통산 계산값(신주택만의 거주는 약 14개월). 적용 시행령의 '개정되기 전의 것' 표기는 없음."
+ },
+ {
+  "id": "90누10346-1",
+  "case": "90누10346",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 19880502, entitlement := some { baseMet := some true }, subjectAcquired := some 19830329, holdingMonths := some 61, residenceMonths := some 43, residenceArea := true",
+  "old_note": "대법원은 분양권을 1세대1주택인 무허가건물과 부수토지로 간주한 원심을 수긍(상고기각). 취득일은 무허가건물 소유 시작일 1983-03-29로 적음(대지는 1987-02-28 매수, 아파트 분양 1988-02-22, 분양처분고시 1988-09-13). 거주기간은 1983-03-29~1986-10-30(이사일)로 계산, 보유기간은 1983-03-29~양도일로 계산. 원심은 '1년 이상 거주하다가 재개발사업 시행으로 부득이 이사'라고 설시하였으나 대법원은 시행규칙 제6조 제4항 제2호 적용 여부와 무관하게 결론을 유지하여 period_exception은 기본값. base_met은 종전 무허가건물을 1세대1주택으로 본 판단에 따라 true로 적음(관리처분계획 인가일 기준 판단은 명시 없음)."
+ },
+ {
+  "id": "93누562-1",
+  "case": "93누562",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4281, decreeBefore := some 13194 }, residenceArea := true",
+  "old_note": "신·구주택 거주기간을 통산해야 한다는 원심을 수긍하여 과세관청 상고기각. 판결문에 양도일·취득일·거주기간 등 구체적 사실은 없음. 시행령 표기는 본문 '1991. 12. 31. 대통령령 제13194호', 판시사항 '1990.12.31. 대통령령 제13194호'(참조조문에는 '제3194호' 오기)로 되어 있음."
+ },
+ {
+  "id": "93누3011-1",
+  "case": "93누3011",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 19900830, subjectAcquired := some 19831212, others := [{ acquired := some 19860430, held := some false }], holdingMonths := some 80, residenceArea := true",
+  "old_note": "파기환송. 대법원은 5년 이상 보유하고 양도 당시 세대가 소유한 유일한 주택이면 충분하다고 판시(시행령 제15조 제1항 제2호). 원심 인정 사실상 배우자 주택(1986-04-30 취득)은 1990-04-27 처분되어 양도 당시 유일한 주택이었으므로 방향은 비과세. 거주기간은 판결문에 없음; 5년 이상 보유로 거주기간 제한을 받지 않는 경우이나 period_exception 열거 사유가 아니어서 기본값으로 둠. 구법 표기는 시행규칙(1992.2.29. 재무부령 제1875호 개정 전)뿐."
+ },
+ {
+  "id": "92누14601-1",
+  "case": "92누14601",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 19891023, subjectAcquired := some 19871120, holdingMonths := some 23, residenceArea := true, residenceMonths := some 23",
+  "old_note": "재개발사업 시행에 의한 취득이 아니므로 취득시기 소급·거주기간 통산 불가, 취득일(1987-11-20)부터 3년 이상 거주하지 않고 양도하여 비과세 요건 미충족(상고기각). 실제 거주 개월 수는 판결문에 없어 null(보유 23개월 이내). 협의매수된 것은 종전 주택이고 양도 자산은 특별분양 아파트임."
+ },
+ {
+  "id": "92누16546-1",
+  "case": "92누16546",
+  "set": "holdout2",
+  "old_expect": "undetermined",
+  "old_facts": "residenceMonths := some 0, residenceArea := true",
+  "old_note": "파기환송. 부득이한 사유가 있으면 거주 사실 유무를 묻지 않는다고 판시하고, 부득이한 사유 해당 여부는 원심이 심리하지 않았다고 하여 환송(방향 미정). period_exception은 법원 판단이 없어 기본값 false. 원심 인정: 거주 사실 없음, 보유기간 5년 미달(개월 수·양도일·취득일은 판결문에 없음)."
+ },
+ {
+  "id": "93누10163-1",
+  "case": "93누10163",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { decreeBefore := some 13194 }, transfer := some 19900514, residenceMonths := some 144, residenceArea := true",
+  "old_note": "신·구주택 거주기간 통산을 인정하여 과세처분을 위법하다고 한 원심 수긍(상고기각). 양도 당시 이 사건 주택만 소유. 대지 취득 1977-12-30, 종전주택 신축 1978-02-22, 1987-11 철거 후 신축(신주택 완공일 없음); 법원이 취득시기를 특정하지 않아 subject_acquired는 null. 거주기간은 판결문 기재 1977-11-25~1980-07-14(31), 1980-09-13~1982-07-19(22), 1982-10-07~1990-05-14(91)의 만 개월 합계."
+ },
+ {
+  "id": "93누3202-1",
+  "case": "93누3202",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "residenceArea := true",
+  "old_note": "1주택을 2 이상의 주택으로 분할 양도한 것이 아니라 1주택의 일부(지분)를 양도한 것에 불과하여 비과세 대상이라고 한 원심 수긍(상고기각). 양도일·취득일·기간 등 구체적 사실은 판결문에 없고, 원심이 비과세 요건을 갖춘 1세대1주택이라고 확정함."
+ },
+ {
+  "id": "93누12718-1",
+  "case": "93누12718",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 19900312, residenceMonths := some 180, residenceArea := true",
+  "old_note": "토지 1967-11-27 취득, 구 목조주택 1975-11-18 건축·거주, 철거 후 1990-02-26 신축, 1990-03-12 양도. 구주택에서 거주요건을 갖춘 뒤 철거·신축한 경우 신축주택에서 요건을 못 갖추어도 비과세라는 원심 판단을 정당하다고 함. 거주기간은 '주민등록상 15년 가량'을 180개월로 적음. 취득시기는 법원이 특정하지 않아 null. 같은 해 처분한 분할 대지들은 주택이 아니어서 others에 넣지 않음. 파기환송은 취소범위(쟁점 2) 때문임."
+ },
+ {
+  "id": "93누5772-1",
+  "case": "93누5772",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 19900810, subjectAcquired := some 19850417, others := [{ acquired := some 19891001 }], holdingMonths := some 63, residenceMonths := some 0, residenceArea := true, special := .temporaryTwo { newAcquired := 19891001, movedIn := some true }",
+  "old_note": "종전주택 1985-04-17 취득, 거주하지 않음. 1989-10-01 다른 주택 취득, 1990-04-17 그곳으로 주거이전, 1990-08-10 종전주택 양도. 양도 당시 5년 이상 보유(시행령 제15조 제1항 제2호)로 거주기간 제한을 받지 않고 다른 주택 취득일부터 1년 이내 양도이므로 비과세. 보유기간 이후에 다른 주택을 취득해야 한다는 제한 없음. 5년 보유에 따른 거주요건 배제는 period_exception 열거 사유가 아니어서 false로 두고 holding_months에 반영. 시행규칙 제6조 제3항 제2호는 위임 한계를 벗어나 무효. 구 법·시행령 '개정되기 전의 것' 표기는 없음(시행규칙만 1992.2.29. 재무부령 제1875호 개정 전)."
+ },
+ {
+  "id": "92누18191-1",
+  "case": "92누18191",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 19890508, subjectAcquired := some 19880720, holdingMonths := some 9, residenceMonths := some 9, residenceArea := true",
+  "old_note": "1984-02-24 혼인하여 전 남편 소유 주택에 거주, 1988-07-19 이혼, 1988-07-20 위자료로 원고 명의 이전등기, 1989-05-08 양도. 위자료 대물변제는 유상양도이므로 1세대1주택 여부는 원고만을 기준으로 판단, 원고는 1988-07-20 취득 후 1989-05-08 양도하여 요건 불비가 명백. 거주기간은 법원이 기준으로 삼은 원고 취득 이후 기간(9개월)을 적음(혼인일부터는 62개월이나 통산 부정). household는 세대 구성 자체가 부정된 것이 아니어서 true로 둠. 파기환송이나 방향이 과세로 정해짐."
+ },
+ {
+  "id": "93누11425-1",
+  "case": "93누11425",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 12564 }, transfer := some 19881228, subjectIsHouse := false, residenceArea := true",
+  "old_note": "양도 당시 건물 본체 전부와 별채 상당부분이 병원 용도 상태로 빈집으로 방치되어 주거용 면적이 비주거용보다 작으므로 시행령 제15조 제3항 단서에 따라 주거용 부분 이외의 건물은 주택으로 볼 수 없다고 함. 먼저 분할 양도하고 남은 부분은 면적비율을 따지지 않고 비과세라는 원심 법리를 배척. 파기환송이나 비주거 부분은 방향이 정해졌다고 보아 taxable. 시행령 호수는 원심 판단 인용 부분의 표기(1988.12.31. 대통령령 제12564호로 개정되기 전의 것)."
+ },
+ {
+  "id": "93누11425-2",
+  "case": "93누11425",
+  "set": "holdout2",
+  "old_expect": "undetermined",
+  "old_facts": "citation := { decreeBefore := some 12564 }, transfer := some 19881228, residenceArea := true",
+  "old_note": "원고는 1974-07-29 처와 출국, 아버지·차남 가족은 남아 세대를 달리하게 되었을 뿐이어서 세대전원 해외이주로 비거주자가 된 경우로 보기 어렵다고 함(period_exception false). 1세대1주택 여부는 비거주자가 된 때가 아니라 양도 당시(1988-12-28) 기준으로 판단해야 하고, 양도 당시 이용실태를 심리하여 판단하라고 파기환송. 건물은 1978~1985.1. 임대되어 대부분 병원으로 사용, 이후 빈집. 주거용 부분의 비과세 여부는 정해지지 않음. 취득일·거주기간은 판결문에 없음."
+ },
+ {
+  "id": "93누13841-1",
+  "case": "93누13841",
+  "set": "holdout2",
+  "old_expect": "undetermined",
+  "old_facts": "transfer := some 19910711, residenceMonths := some 0, residenceArea := true",
+  "old_note": "원고는 아파트에 거주한 사실이 없고 등기부상 1989-12-29 원고 앞 이전등기, 1991-07-11 양도. 원고는 그 전부터 동생 명의로 신탁하여 5년 이상 보유했다고 주장. 대법원: 5년 넘게 보유하면 거주하지 않아도 비과세 대상이고, 5년 보유는 등기부등본 외의 자료로도 입증 가능(시행규칙 제6조 제3항 제1호는 예시). 명의신탁 사실과 5년 보유 여부를 심리하라고 파기환송하여 취득시기·보유기간 미확정(null). 5년 보유에 따른 거주요건 배제는 period_exception 열거 사유가 아니어서 false로 둠."
+ },
+ {
+  "id": "93누17324-1",
+  "case": "93누17324",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4019, decreeBefore := some 12509 }, transfer := some 19880317, entitlement := some { baseMet := none }, subjectAcquired := some 19850101, others := [{ acquired := some 19870901 }], holdingMonths := some 37, residenceArea := true, special := .temporaryTwo { newAcquired := 19870901, movedIn := some true }",
+  "old_note": "1985.1. 초순 재개발지구 내 토지·무허가주택 매수(1985-01-23 이전등기; 법원은 '1985.1.23. 이전에 취득'이라 함), 조합에 출자, 관리처분계획 인가고시 1987-11-21, 1988-02-09 아파트 배정, 1987.9.말 다른 아파트 취득·이사, 분양처분고시 전인 1988-03-17 분양권 양도. 분양권을 종전 주택·부수토지로 간주하고 양도시까지 보유기간을 따져 '양도 당시 1주택을 3년 이상 보유'로 판단(1985-01-23~1988-03-17 기준 37개월로 적음). 관리처분계획 인가일 현재 요건 충족 여부에 관한 판단은 없어 base_met null. 다른 주택 취득 후 2년 이내 양도(구 시행규칙 제6조 제1항, 1988.8.25. 재무부령 제1760호 개정 전). 종전 주택 거주기간은 판결문에 없음."
+ },
+ {
+  "id": "93누20764-1",
+  "case": "93누20764",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { decreeBefore := some 13194 }, transfer := some 19900601, subjectAcquired := some 19830406, holdingMonths := some 85, residenceMonths := some 76, residenceArea := true",
+  "old_note": "1983-04-06 대지·주택 취득·거주, 1988-04-20 노후로 철거, 1989-01-27 주상복합 신축·거주, 1990-05-01 2층을 주택으로 용도변경, 1990-06-01 양도(1990-06-29 이전등기). 공용부분(보일러실·창고)을 안분하면 주택 219.93㎡ > 근린생활시설 146.69㎡이므로 전체가 주택으로 간주되고 신·구주택 거주기간을 통산하면 3년 이상이어서 건물·부수토지 전부 비과세 대상. 원고 패소부분 파기환송(방향은 비과세), 피고 상고 기각. 거주기간은 구주택(1983-04-06~1988-04-20, 60개월)+신주택(1989-01-27~1990-06-01, 16개월)으로 계산한 값이며 법원은 '3년 이상이 역수상 명백'이라고만 함. 보유기간은 취득일~양도일. 시행령 표기는 이유 본문의 '1990.12.31. 대통령령 제13194호로 개정되기 전의 것'을 따름(판결요지·참조조문은 1993.12.31. 대통령령 제14083호로 표기)."
+ },
+ {
+  "id": "94누4820-1",
+  "case": "94누4820",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 19900510, others := [{ acquired := some 19890128 }], residenceArea := true, special := .temporaryTwo { newAcquired := 19890128, movedIn := some true }",
+  "old_note": "원고는 단독주택 잔금 수령일이 1988-12-29(아파트 취득 전)라고 주장했으나 원심이 인정하지 않아 양도시기는 1990-05-10(이전등기일). 아파트는 1989-01-28 입주·주민등록 이전, 1989-10-04 이전등기. 아파트 취득일이 등기일(1989-10-04)이어서 1년 이내 양도라는 주장은 원심에서 한 바 없고, 피고의 취득일 1989-01-28 주장을 원고가 자백한 것으로 보아야 하며 아파트는 입주일을 취득시기로 봄이 온당하다고 하여 배척. 상고기각(과세 유지). 단독주택의 취득일·거주기간은 판결문에 없음."
+ },
+ {
+  "id": "94누7911-1",
+  "case": "94누7911",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803 }, transfer := some 19910524, subjectAcquired := some 19851218, others := [{ acquired := some 19901219 }], holdingMonths := some 65, residenceMonths := some 50, residenceArea := true, special := .temporaryTwo { newAcquired := 19901219, movedIn := some false }",
+  "old_note": "종전주택 1985-12-18 취득, 1987-03-19부터 가족과 거주, 1990-12-19 신주택(43평형) 취득, 1991-05-24 종전주택 양도 후 타인 주택을 임차해 거주하다 1993-01-12 신주택으로 이전. 종전주택에 3년 이상 거주했고 신주택 취득일부터 1년 이내 양도했으나 시행규칙 제6조 제1항 소정 기간 내에 신주택으로 주거를 이전하지 않아 비과세 요건 불비. 자녀 학교·매수인 잔금 미지급 사정도 결론에 영향 없음. 구 법 표기는 참조조문(1994.12.22. 법률 제4803호로 전문 개정되기 전)에만 있음. 보유·거주기간은 날짜로 계산(거주는 1987-03-19~양도일). 신주택의 양도일 당시 사용 현황은 판결문에 없어 기본값."
+ },
+ {
+  "id": "94누15165-1",
+  "case": "94누15165",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803 }, transfer := some 19920228, subjectAcquired := some 19880919, others := [{ acquired := some 19910927 }], holdingMonths := some 41, residenceArea := true, periodException := true, special := .temporaryTwo { newAcquired := 19910927, movedIn := some false }",
+  "old_note": "종전주택 1988-09-19 취득·거주, 1991-03-19부터 해외근무, 1991-09-27 신주택 매수(판결은 이를 취득으로 전제하여 6월 내 양도 인정), 1992-02-28 종전주택 양도, 1993-06-29 신주택 입주. 대법원은 시행령 15조 1항 3호 부득이한 사유로 3년 거주요건은 충족으로 보았으나(거주기간은 3년 미만이라고만 판시, 개월 수 없음) 기간 내 신주택 주거이전이 없어 비과세 불가라며 파기환송. 방향은 과세."
+ },
+ {
+  "id": "94누15530-1",
+  "case": "94누15530",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 19891110, subjectAcquired := some 19760603, others := [{ acquired := some 19810718, held := some false }], holdingMonths := some 161, residenceMonths := some 161, residenceArea := true",
+  "old_note": "모가 1976-06-03 주택 건립·보존등기 후 원고와 1세대로 계속 거주, 원고가 1987-08-13 증여받아 1989-11-10 매도(이전등기 1990-01-05). 판결은 양도시기를 따로 특정하지 않아 transfer는 매도일을 적음. 소유·거주요건을 세대 단위로 보므로 subject_acquired·기간은 세대 기준(1976-06-03~1989-11-10)으로 적음(원고 개인 취득은 1987-08-13). 모의 다른 공동주택은 1981-07-18 취득, 1983-12-30 양도로 양도 당시 미보유."
+ },
+ {
+  "id": "95누7383-1",
+  "case": "95누7383",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4019 }, transfer := some 19880928, subjectIsHouse := false, residenceArea := true",
+  "old_note": "1988-09-28경 주택과 그 대지 및 인접 대지 451.6㎡를 양도. 인접 대지는 울타리로 구분되고 지반이 연속되지 않으며 비닐하우스 화원으로 사용되어 주택 부수토지가 아니라고 판단(양도 시점 기준). 쟁점 부분은 인접 대지뿐이며 과세."
+ },
+ {
+  "id": "95누10723-1",
+  "case": "95누10723",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 19921123, others := [{ acquired := some 19920106 }], residenceArea := true, special := .temporaryTwo { newAcquired := 19920106, movedIn := some false }",
+  "old_note": "대금청산일 불분명으로 양도시기는 등기접수일 1992-11-23. 신규 아파트 취득 1992-01-06. 시행규칙 6조 1항의 기간은 1년이어서 기간 내 양도는 했으나(원심의 6개월 판단은 잘못) 같은 기간 내 신규 아파트로 주거를 이전하지 않아 비과세 불가. 종전 주택의 취득일·거주기간은 판결문에 없음."
+ },
+ {
+  "id": "95누4599-2",
+  "case": "95누4599",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 19920124, subjectAcquired := some 19910311, holdingMonths := some 10, residenceMonths := some 10, residenceArea := true",
+  "old_note": "원고(처)가 1991-03-11 남편으로부터 위자료에 갈음하여 취득해 거주하다 1992-01-24 양도. 남편과 관계없이 원고만을 기준으로 판단하여 비과세 부정. 거주기간은 취득일~양도일로 계산한 값(취득 전 거주 여부는 판결문에 없음)."
+ },
+ {
+  "id": "95누17007-1",
+  "case": "95누17007",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4281, decreeBefore := some 13194 }, transfer := some 19900731, subjectIsHouse := false, others := [{ acquired := some 19870515 }], residenceArea := true",
+  "old_note": "양도 자산은 이주자택지분양권(부동산을 취득할 수 있는 권리)으로 주택·부수토지가 아님. 1990-07-10 매도, 잔금 1990-07-31 수령(양도시기 명시 없어 잔금수령일을 적음). 취득시기는 이주대책대상자 확인·결정시이나 날짜 없음. 판결문상 종전 주택(1987-05-15경 매수)은 1990-12-28 공사에 매도·1991-01-09 대금 수령으로 적혀 있어 분양권 양도일 무렵 보유 중인 것으로 others에 넣음. 재개발·재건축 입주자 지위가 아니어서 entitlement는 null."
+ },
+ {
+  "id": "95누14039-1",
+  "case": "95누14039",
+  "set": "holdout2",
+  "old_expect": "undetermined",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19940105, subjectAcquired := some 19840629, others := [{ held := some false }], holdingMonths := some 114, residenceArea := true",
+  "old_note": "원고 부부 1983-09-05 미국 이민, 1984-06-29 대금청산·취득, 아들들이 거주하다 1985-06·1985-12 이민, 1994-01-05 양도. 대법원은 취득 당시(1985-12까지)는 거주자였다고 보고, 양도 시 비거주자라도 비과세하는 관행(기본통칙 1-2-39…5)의 존부를 심리하라며 파기환송. 비과세 여부 방향 미정. 종전 아파트는 이 사건 아파트 취득 직전 매각(날짜 없음)되어 held=false. 원고 세대의 거주기간은 판결문상 특정되지 않음(아들들 거주만 언급). 해외이주에 따른 기간 예외 해당 여부도 판단 없음(기본값)."
+ },
+ {
+  "id": "96누9935-1",
+  "case": "96누9935",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19931013, others := [{ acquired := some 19930916 }], residenceMonths := some 0, residenceArea := true, special := .temporaryTwo { newAcquired := 19930916, movedIn := some false }",
+  "old_note": "제2주택 대금청산(취득) 1993-09-16, 이 사건 주택 대금청산(양도) 1993-10-13으로 양도 당시 일시적 2주택. 제2주택으로 주거이전하지 않아 비과세 불가. 원고는 이 사건 주택에 전혀 거주하지 않음(원심 인정). 대법원은 부득이한 사유가 있으면 거주 사실을 묻지 않는다고 하면서도 그 사유 존부는 판단하지 않아 period_exception은 기본값. 매매계약일은 날짜 없음."
+ },
+ {
+  "id": "96누11440-1",
+  "case": "96누11440",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, residenceMonths := some 24, residenceArea := true",
+  "old_note": "거주기간은 '2년 남짓'이라고만 나와 최솟값 24로 적음. 양도일·취득일은 판결문에 없음. 이혼 위자료 지급을 위한 양도는 시행규칙 6조 4항 1호의 부득이한 사유에 해당하지 않아 3년 거주요건 미충족으로 과세."
+ },
+ {
+  "id": "97누19199-1",
+  "case": "97누19199",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19950127, residenceArea := true",
+  "old_note": "건물 235.04㎡ 중 주택 약 39평·그 외 약 32평이라 전부가 1세대1주택 비과세 요건을 갖추었으나, 건물을 세로로 반분해 주거 부분 중 117.52㎡와 토지 330.58㎡를 분할양도했고 남은 부분에 주택이 있어 구 시행규칙(총리령 제505호로 전문 개정되기 전) 제6조 제2항 후단(1주택을 분할양도하면 먼저 양도하는 부분은 1세대1주택으로 보지 않음)에 따라 과세. 과세 사유가 이 분할양도 규정뿐이어서 다른 필드로는 드러나지 않음(special은 납세자에게 유리한 특례가 아니라 none으로 둠). transfer는 판결이 '양도하였다'고 한 1995-01-27(대금청산일 별도 언급 없음). 보유·거주기간과 취득일은 판결에 없음. residence_area는 판결이 인용한 구 시행령 제15조 제1항(3년 이상 거주)에 따름."
+ },
+ {
+  "id": "2004누662-1",
+  "case": "2004누662",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 20020204, subjectAcquired := some 19930427, others := [{ acquired := some 19950911 }, { acquired := some 19990312, held := some false }], holdingMonths := some 105, special := .other false",
+  "old_note": "배우자는 그 사실만으로 1세대를 구성하므로 원고는 남편 사망 전 이미 1세대 3주택이었고, 1세대1주택이 상속으로 2주택이 된 경우가 아니어서 제155조 제2항 특례 불해당. expect는 이 쟁점(상속주택 특례)만의 결론이며, 판결의 최종 결론은 쟁점 2(귀농주택 특례)로 비과세·처분 취소. 필드 메모: subject_acquired·holding_months는 같은 세대인 남편의 ①주택 취득일(1993-04-27)부터 양도일(2002-02-04)까지로 적음(원고의 상속 취득일은 1999-08-14, 혼인일 1999-03-22; 법원은 취득시기·보유기간을 따로 판단하지 않았고 '귀농 전부터 보유'라고만 함). others: ②주택(아산 농촌주택, 남편 1995-09-11 취득, 원고 1999-08-14 상속, 보유 중), ③주택(원고 1999-03-12 취득, 2002-01-03 양도로 held=false). 거주기간 요건은 판결에 언급이 없어 residence_area=false(양도 주택은 서울 목동, 2002년 양도). 판결은 '구 소득세법시행령'이라고만 하고 개정 번호 표기 없음(별지 관계법령 미수록)."
+ },
+ {
+  "id": "2004누662-2",
+  "case": "2004누662",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 20020204, subjectAcquired := some 19930427, others := [{ acquired := some 19950911 }, { acquired := some 19990312, held := some false }], holdingMonths := some 105, special := .rural true false",
+  "old_note": "③주택은 귀농 후 취득한 일반주택이고 양도 당시 1세대 3주택이어서 제7항이 적용되지 않는 과세대상 양도였고(양도차익이 없어 세액 없음) 비과세 혜택을 받은 바 없으므로, 그 뒤 ①주택 양도는 농촌주택과 일반주택 각 1개를 가진 1세대의 일반주택 양도로서 제7항에 따라 비과세. 피고 항소 기각. 필드 메모: subject_acquired·holding_months는 같은 세대인 남편의 ①주택 취득일(1993-04-27)부터 양도일(2002-02-04)까지로 적음(원고의 상속 취득일은 1999-08-14, 혼인일 1999-03-22; 법원은 취득시기·보유기간을 따로 판단하지 않았고 '귀농 전부터 보유'라고만 함). others: ②주택(아산 농촌주택, 남편 1995-09-11 취득, 원고 1999-08-14 상속, 보유 중), ③주택(원고 1999-03-12 취득, 2002-01-03 양도로 held=false). 거주기간 요건은 판결에 언급이 없어 residence_area=false(양도 주택은 서울 목동, 2002년 양도). 판결은 '구 소득세법시행령'이라고만 하고 개정 번호 표기 없음(별지 관계법령 미수록)."
+ },
+ {
+  "id": "2024누20314-1",
+  "case": "2024누20314",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 32654 }, transfer := some 20211126, subjectAcquired := some 20170420, others := [{ acquired := some 20190419 }, { acquired := some 20151207, held := some false }], holdingMonths := some 55, special := .temporaryTwo { newAcquired := 20190419, oneHouseBefore := false }",
+  "old_note": "㉡주택(2017-04-20 등기, 2019-04-26 배우자에게 1/2 증여) 양도. ㉢주택 취득(2019-04-19) 당시 ㉠·㉡ 2주택 보유였으므로 one_house_before=false. ㉠주택은 2021-01-13 이전등기로 처분(held=false). 법원은 3주택-1주택=2주택은 일시적 2주택 특례 대상이 아니라고 보았고, 가정적으로 유추하더라도 보유기간 기산일은 ㉠주택 처분 시점(그 기준으로는 약 10개월)이라고 판시. holding_months 55는 취득등기일~양도등기일의 단순 계산. 양도일·취득일은 법원이 따로 확정하지 않아 소유권이전등기일을 적음. 조정대상지역 여부는 판결문에 없음."
+ },
+ {
+  "id": "90구6905-1",
+  "case": "90구6905",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4019, decreeBefore := some 12509 }, transfer := some 19880502, entitlement := some { baseMet := some true }, subjectAcquired := some 19830329, holdingMonths := some 61, residenceMonths := some 43, residenceArea := true, periodException := true",
+  "old_note": "양도 자산은 재개발 아파트 분양권(1988-02-22 관리처분계획에 따라 분양, 분양처분 고시 1988-09-13). 무허가건물은 1983-03-29부터 소유·거주, 1986-07-30 사업시행인가 고시 후 1986-10-30 이사(거주 43개월), 대지는 1987-02-28 서울시로부터 매수. 법원은 건물 5년 이상·대지 1년 이상 소유, 재개발로 거주하지 못한 것은 시행령 15조 1항 3호의 부득이한 사유라고 판단. subject_acquired·holding_months는 무허가건물 기준(1983-03-29~1988-05-02). 관리처분계획 인가일은 판결문에 없음."
+ },
+ {
+  "id": "90구18076-1",
+  "case": "90구18076",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 19890430, subjectAcquired := some 19781015, others := [{ acquired := some 19880625 }, { acquired := some 19890430, held := some false }], holdingMonths := some 126, residenceArea := true, special := .temporaryTwo { newAcquired := 19880625 }",
+  "old_note": "종전 주택(중화동) 1978-10-15 취득·거주, 우성연립 1988-06-25 취득, 종전 주택 1989-04-30 잔대금 수령(양도). 같은 날 처 명의 신동아아파트(1989-04-01 계약) 잔대금을 종전 주택 잔대금으로 지급. 법원은 같은 날이라도 실제 선후에 따라야 하고 양도 당시에는 아파트를 아직 취득하지 않았다고 판단 → others 두 번째 항목은 held=false로 적음(양도 직후 같은 날 취득). 거주기간은 판결문에 수치 없음. 구법 표기 없음."
+ },
+ {
+  "id": "92구27821-1",
+  "case": "92구27821",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 19901208, subjectAcquired := some 19770101, holdingMonths := some 167, residenceArea := true",
+  "old_note": "쟁점 부분은 제2건물 부지인 (주소 2) 대지 331㎡. 법원은 제2건물이 본건물(제1건물)과 하나의 주거생활단위를 이루는 부대시설로서 하나의 주거용 건물의 일부이고 그 부지는 1세대1주택 부수토지라고 판단. 제2건물을 별도 주택으로 보지 않았으므로 others는 비움. 양도일은 서울특별시 앞 협의취득 원인 소유권이전등기일(1990-12-08)을 적음(대금청산일 불명). 취득은 '1977.1.1.경부터 소유'. 제2건물은 1985-06경 신축. 협의취득에 따른 기간 특례 판단은 없음. 거주기간 수치 없음. 부수토지 면적 한도는 다투어지지 않음."
+ },
+ {
+  "id": "94구20398-1",
+  "case": "94구20398",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 12509 }, transfer := some 19890210, subjectAcquired := some 19850308, others := [{ acquired := some 19871129 }, { acquired := some 19870120, held := some false }], holdingMonths := some 47, residenceMonths := some 19, residenceArea := true, special := .temporaryTwo { newAcquired := 19871129, newContract := some 19871005, movedIn := some true }",
+  "old_note": "아파트 1985-03-08 취득, 1985-03-13~1986-10-30 거주(1년 7개월여), 1989-01-05 매도·1989-02-10 등기로 양도. 상속주택 1987-01-20 상속, 1987-11-29 잔금 수령으로 양도(등기 1987-12-08, held=false; 시행령 15조 6항으로 1세대1주택 양도 간주). 신주택 1987-10-05 매수, 1987-11-29 잔금 지급으로 취득(전입신고 1987-11-27). 법원은 상속주택 양도와 '동시에' 신주택을 취득했다고 보아 one_house_before=true로 적음. 1988-08-25 개정 시행령·시행규칙 부칙 경과규정에 따라 개정 전 규정(거주 1년, 대체취득 2년; 경과기한 1989-02-25) 적용. 피고의 '양도 시까지 계속 거주하다 이전해야 한다'는 주장 배척(moved_in=true). 법률 표기는 참조조문의 제4803호(본문에는 '제4019호로 개정되기 전의 것이나 개정 후나 내용 같다'는 표기도 있음)."
+ },
+ {
+  "id": "96구25427-1",
+  "case": "96구25427",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14083 }, transfer := some 19890602, subjectAcquired := some 19770502, holdingMonths := some 145, residenceArea := true",
+  "old_note": "토지·1층 1977-05-02 매입, 2층 1977-08 증축, 3층 1988년 증축, 1989-06-02 양도(등기 1989-06-15). 피고는 1층 일부 29.88㎡와 2층 133.42㎡만 주택으로 인정. 법원은 실제 구조·사용형태로 판정하여 3층 중 49.33㎡도 주택으로 사용되었다고 보아 주택 212.63㎡가 주택 외 면적보다 크므로 시행령 15조 3항 본문에 따라 전체를 주택으로 판단(쟁점 부분=주택 외로 과세된 부분, subject_is_house=true). 1977년부터 가족과 거주했으나 거주기간은 다투어지지 않아 null."
+ },
+ {
+  "id": "2007누12851-2",
+  "case": "2007누12851",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 6781, decreeBefore := some 17751 }, transfer := some 20021127, subjectAcquired := some 19990930, others := [{ acquired := some 20020822 }, { acquired := some 20000915 }, { acquired := some 20011227 }], holdingMonths := some 37, special := .marriage 20021019 true",
+  "old_note": "원고: 1주택(강동구 아파트) 1999-09-30 취득·2002-11-27 양도, 2주택(용인) 2002-08-22 취득. 2002-10-19 혼인. 배우자: 3주택(광주시) 2000-09-15 취득·2003-03-06 양도, 4주택(용인) 2001-12-27 취득. 법원은 155조 1항의 일시적 2주택 보유자도 5항의 '1주택을 보유하는 자'에 포함된다고 보아 혼인 당시 각자 1주택 보유자(each_had_one=true)로 판단하고, 원고가 배우자보다 먼저, 2주택 취득일부터 1년 내에 양도했으므로 비과세라고 판단. 개정 전 시행령·부칙 3조에 따라 보유기간 3년만 요건으로 설시(거주요건 미적용으로 보아 residence_area=false). others는 양도일 현재 세대 보유 3채(2·3·4주택)."
+ },
+ {
+  "id": "2008누20743-2",
+  "case": "2008누20743",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 21301 }, transfer := some 20051213, subjectAcquired := some 20010804, others := [{ acquired := some 20030604 }, {}], holdingMonths := some 52, residenceArea := true, special := .temporaryTwo { newAcquired := 20030604 }",
+  "old_note": "항소심은 처분 경위를 제1심(서울행정법원 2006구단9439) 기재대로 인용하였고, 날짜는 그 인용 사실에 따름. 제1주택(서울 서초구, 2001-08-04 매수)이 임의경매로 2005-12-13 매각됨(대금납부일은 판결문에 없어 매각일을 양도일로 적음). 제2주택 2003-06-04 취득 후 1년 내 양도하지 못했고 처분금지가처분(2004-02-26)은 경매신청과 같이 볼 수 없다고 하여 특례 부정. others 둘째는 2005-02-04 혼인한 배우자의 제3주택(취득일 미기재). 실제 다툼은 1세대 3주택 중과세율(60%) 적용에 대한 감액경정거부. 원고 거주 여부·기간은 판결문에 없음. residence_area는 지침의 2002~2011 서울 기준으로 true(판결은 거주요건을 논하지 않음)."
+ },
+ {
+  "id": "2008누20743-3",
+  "case": "2008누20743",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 21301 }, transfer := some 20051213, subjectAcquired := some 20010804, others := [{ acquired := some 20030604 }, {}], holdingMonths := some 52, residenceArea := true, special := .marriage 20050204 false",
+  "old_note": "항소심은 처분 경위를 제1심(서울행정법원 2006구단9439) 기재대로 인용하였고, 날짜는 그 인용 사실에 따름. 원고는 제1·제2주택 2채 보유 상태에서 제3주택을 가진 배우자와 2005-02-04 혼인·합가. 155조 5항은 1주택자끼리의 혼인만 규정하고 2주택자의 혼인에는 특례가 없으며 이는 위헌이 아니라고 판단. 양도일은 경매 매각일로 적음. residence_area는 지침의 2002~2011 서울 기준으로 true. 법원은 방론으로 2주택자가 된 때부터 1년이 지나 양도하여 155조 1항 예외에도 해당하지 않는다고 덧붙임."
+ },
+ {
+  "id": "2006구단968-1",
+  "case": "2006구단968",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 19254 }, transfer := some 20050315, subjectAcquired := some 20020924, others := [{ acquired := some 20040930 }, { acquired := some 19951031, held := some false }], holdingMonths := some 29, residenceArea := true, highValue := true, special := .temporaryTwo { newAcquired := 20040930, rebuildOfOwn := true }",
+  "old_note": "양도 주택은 분당 양지마을아파트(2002-09-24 취득, 2005-03-15 양도, 보유 약 2년 6개월). 다른 주택은 1987-11-26 취득한 재건축아파트를 조합에 출자하고 받은 신축아파트(사업계획승인 2000-09-06, 준공인가 2004-09-30을 취득일로 적음). 법원은 신축아파트를 기존 주택과 별개의 주택 취득으로 볼 수 없어 '1주택 세대가 다른 주택을 취득하여 일시적 2주택이 된 경우'가 아니라고 판단. 보유기간 특례(시행규칙 71조 2항 4호) 주장은 판단하지 않음(period_exception 기본값). 까치마을아파트(1995-10-31 취득)는 2002-07-15 양도하여 held=false. high_value는 양도가액 6억 4,500만 원이고 원고가 6억 원 초과분만 신고하였다는 기재에 따른 것으로 법원의 명시적 고가주택 판단은 없음. one_house_before는 기본값. 거주기간은 '거주하다가'로만 나와 null. residence_area는 지침의 2002~2011 분당 기준."
+ },
+ {
+  "id": "2006구단9439-1",
+  "case": "2006구단9439",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 20051213, subjectAcquired := some 20010804, others := [{ acquired := some 20030604 }, {}], holdingMonths := some 52, residenceArea := true, special := .temporaryTwo { newAcquired := 20030604 }",
+  "old_note": "제1주택(서울 서초구, 2001-08-04 매수)이 임의경매로 2005-12-13 매각됨(대금납부일은 판결문에 없어 매각일을 양도일로 적음). 제2주택 2003-06-04 취득 후 1년 내 양도하지 못했고 처분금지가처분(2004-02-26)은 경매신청과 같이 볼 수 없다고 하여 특례 부정. others 둘째는 2005-02-04 혼인한 배우자의 제3주택(취득일 미기재). 실제 다툼은 1세대 3주택 중과세율(60%) 적용에 대한 감액경정거부. 원고 거주 여부·기간은 판결문에 없음. residence_area는 지침의 2002~2011 서울 기준으로 true(판결은 거주요건을 논하지 않음). 판결은 시행령에 '구' 표기를 하지 않음(시행규칙만 2005. 12. 31. 재정경제부령 제476호 개정 전)."
+ },
+ {
+  "id": "2006구단9439-2",
+  "case": "2006구단9439",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 20051213, subjectAcquired := some 20010804, others := [{ acquired := some 20030604 }, {}], holdingMonths := some 52, residenceArea := true, special := .marriage 20050204 false",
+  "old_note": "원고는 제1·제2주택 2채 보유 상태에서 제3주택을 가진 배우자와 2005-02-04 혼인·합가. 155조 5항은 1주택자끼리의 혼인만 규정하고 2주택자의 혼인에는 특례가 없으며 이는 위헌이 아니라고 판단. 양도일은 경매 매각일로 적음. residence_area는 지침의 2002~2011 서울 기준으로 true."
+ },
+ {
+  "id": "2008구단7062-1",
+  "case": "2008구단7062",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 20061211, subjectAcquired := some 19991218, others := [{ kind := .entitlement, approval := some 20060125, acquired := some 20060125 }], holdingMonths := some 83, residenceArea := true, special := .other false",
+  "old_note": "처가 2002-09-16 취득한 아파트가 2006-01-25 관리처분계획 인가되어 조합원입주권이 됨(입주권 취득일은 판결 표현대로 인가일로 기재). 법률 제7837호로 신설된 소득세법 제89조 제2항과 부칙 제12조 제1항에 따라 주택으로 간주되어 비과세 불가. 원고가 주장한 대통령령 제18850호 개정 전 시행령 제155조 제16항은 입주권 양도에 관한 규정이라 적용 없다고 판단(법원이 적용한 구법 표기는 없음). 양도일은 판결의 '2006. 12. 11. 양도'. 원고는 취득 후 거주하였으나 기간 미기재. 서울 관악구 소재."
+ },
+ {
+  "id": "2009구단16551-1",
+  "case": "2009구단16551",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 20720 }, transfer := some 20071220, subjectAcquired := some 20020326, others := [{ acquired := some 20070829 }, { acquired := some 20060908 }, { acquired := some 20060101 }, { acquired := some 20060101 }, { acquired := some 20060101 }, { acquired := some 20060101 }], holdingMonths := some 68, residenceArea := true, special := .temporaryTwo { newAcquired := 20070829, oneHouseBefore := false }",
+  "old_note": "자양동 아파트(2007-08-29 취득) 외에 임대아파트 5채(2006-09-08부터 2006-11-10까지 취득, 첫 채 외 개별 취득일 미기재라 '2006')를 양도 당시 소유. 임대아파트를 주택 수에서 제외할 법적 근거가 없어 특례 불해당. one_house_before=false는 신규주택 취득 당시 이미 임대아파트들을 보유한 사실에 따른 기재(법원은 양도 당시 보유를 근거로 판단). 서울 동대문구 소재, 거주기간 미기재."
+ },
+ {
+  "id": "2014구단4217-1",
+  "case": "2014구단4217",
+  "set": "holdout2",
+  "old_expect": "excessOnly",
+  "old_facts": "transfer := some 20110221, subjectAcquired := some 19880928, holdingMonths := some 268, residenceArea := true, highValue := true",
+  "old_note": "1세대1주택 비과세 적용 자체는 피고도 인정(과세전적부심사 결과). 쟁점은 공부상 1층 상가·2층 주택인 건물을 전부 주택으로 볼지이고, 주택 부분 실제 면적이 주택 외 부분보다 크다는 점을 피고가 자인하여 전체를 주택으로 봄. 양도가액 16억 원으로 고가주택 기준 9억 원 초과분 과세. 처분 취소. 서울 관악구 소재, 거주기간 미기재(residence_area는 지침의 2002~2011년 서울 기준에 따른 기재이며 판결은 거주요건을 언급하지 않음)."
+ },
+ {
+  "id": "2014구단55505-1",
+  "case": "2014구단55505",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 9270, decreeBefore := some 210682 }, transfer := some 20080908, household := false, subjectAcquired := some 20030521, others := [{ acquired := some 20080507 }, { acquired := some 20080601 }, { acquired := some 20080601 }, { acquired := some 20080601 }, { acquired := some 20080601 }, { acquired := some 20080601 }, { acquired := some 20080601 }, { acquired := some 20080601 }], holdingMonths := some 63, residenceArea := true",
+  "old_note": "2008-01-11 협의이혼, 2009-01-02 재혼인신고. 위장이혼으로 실제 혼인관계가 지속되어 원고와 전 배우자를 1세대로 봄. 전 배우자 소유 아파트 8채(관악구 아파트 1채 외 7채: 분양권 2006-12-28 취득·2008-05-07 보존등기한 아파트 1채와 2008-06경 취득한 부산 임대주택 7채로 읽음; 첫 채 취득일은 보존등기일로 기재)를 others에 기재. 구법 표기는 중과세율 조항(법 제104조, 시행령 제167조의3)에 붙은 것이고, 시행령 번호는 판결문에 '제210682호'로 적혀 있어 그대로 옮김(제21068호의 오기로 보임). 이 사건 부동산은 서울특별시에 협의취득으로 양도되었으나 보유·거주기간 특례에 관한 판단은 없음. 서울 종로구 소재, 거주기간 미기재."
+ },
+ {
+  "id": "2024구단60339-1",
+  "case": "2024구단60339",
+  "set": "holdout2",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 18578, decreeBefore := some 31380 }, transfer := some 20201223, subjectAcquired := some 19991229, others := [{ acquired := some 20201102 }], holdingMonths := some 251, residenceMonths := some 49, special := .temporaryTwo { newAcquired := 20201102, bothAdjusted := true, newContract := some 20200907, movedIn := some true }",
+  "old_note": "종전 주택(1999. 12. 27. 매수, 12. 29. 등기)을 2020. 9. 3. 매도계약, 2020. 12. 23. 잔금·등기. 신규 주택(원고·배우자 각 1/2)은 2020. 9. 7. 계약, 2020. 11. 2. 잔금·등기로 약 52일간 2주택. 신규 주택 기존 임대차는 2021. 10. 9.까지였으나 임차인과 약정으로 2022. 6. 7. 명도받아 같은 날 전입. 법원은 임대차 종료일을 2022. 6. 7.로 해석하여 전입요건 충족, 비과세로 보아 처분 전부 취소. 취득일은 판결문 표의 소유일자(등기일) 기준. 거주기간은 소유 후 전입신고 내역(1999-12-29~2004-02-13)으로 어림한 것(취득 전 1993. 11. 18.부터 거주). 거주요건은 쟁점 아님. 양도가액 14억 5,000만 원이나 고가주택 여부에 관한 법원 판단은 없어 high_value는 기본값. 신규 주택은 양도일 당시 임차인이 거주."
+ },
+ {
+  "id": "2021구단7055-1",
+  "case": "2021구단7055",
+  "set": "holdout2",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 20191115, subjectAcquired := some 20130223, others := [{ acquired := some 20130223 }, { acquired := some 20130223, held := some false }], holdingMonths := some 80, special := .other false",
+  "old_note": "배우자 2013. 2. 23. 사망. 원고는 양도주택(배우자가 2008. 9. 19. 원고 명의로 취득, 법원은 실질적으로 피상속인 소유였다가 상속받은 주택으로 봄)을 2019. 11. 15. 양도. 공동상속주택(원고 1/2, 아들 1/2, 아들 거주)은 보유 중. 법원은 상속개시 당시 상속인과 피상속인이 동일세대이면 제155조 제2항·제3항 특례가 적용되지 않는다고 보아 과세 적법. 취득일·보유기간은 법원이 상속주택으로 본 데 따라 상속개시일 기준으로 적은 것(명의상 취득일은 2008-09-19, 그 기준이면 133개월). others 둘째는 2014. 6. 30. 이미 양도한 상속주택(○○동 주택). 구 시행령의 개정 호수 표기는 본문에 없음(별지 생략). 판결문에 세대 구성 다툼은 없음."
+ },
+ {
+  "id": "95누6670-1",
+  "case": "95누6670",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, residenceMonths := some 0, residenceArea := true",
+  "old_note": "퇴거하리라는 사정을 예상하면서 취득한 것은 부득이한 사유가 아니라고 보아 비과세로 본 원심을 파기환송(방향은 과세). 입주하지 못했다고 하여 거주기간 0으로 적음. 취득일·양도일은 판결문에 없음."
+ },
+ {
+  "id": "95누10112-1",
+  "case": "95누10112",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, residenceMonths := some 0, residenceArea := true",
+  "old_note": "대지만 취득한 상태에서의 주거이전은 부득이한 사유가 아니라고 보아 비과세로 본 원심을 파기환송(방향은 과세). 구 법·시행령 표기는 참조조문에만 있고 본문은 구 시행규칙(총리령 제505호)만 표기. 판시사항의 '비거주'에 따라 거주기간 0으로 적음. 취득일·양도일 없음."
+ },
+ {
+  "id": "96누16391-1",
+  "case": "96누16391",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19920423, subjectAcquired := some 19891119, holdingMonths := some 29, residenceArea := true, periodException := true",
+  "old_note": "근무상의 형편으로 세대 전원이 다른 시로 퇴거하는 경우에 해당한다고 보아 과세로 본 원심을 파기환송(방향은 비과세). 보유기간은 1989-11-19~1992-04-23로 계산. 거주기간은 3년 미만이라고만 나와 null."
+ },
+ {
+  "id": "96누16254-1",
+  "case": "96누16254",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, residenceArea := true, highValue := true",
+  "old_note": "공용 창고를 안분 산입하여 주택 연면적 264㎡ 이상인 고급주택으로 본 원심을 수긍, 상고기각. 취득일·양도일·보유·거주기간은 판결문에 없음."
+ },
+ {
+  "id": "95누10150-1",
+  "case": "95누10150",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14083 }, transfer := some 19921110, subjectAcquired := some 19911014, holdingMonths := some 12, residenceArea := true, residenceMonths := some 12",
+  "old_note": "취득일은 대금청산일(1991-11-07) 전의 소유권이전등기 접수일 1991-10-14. 양도일 1992-11-10까지 3년 미달이어서 거주 여부를 따질 것 없이 과세, 상고기각. 보유기간은 두 날짜로 계산(12개월). 취득일 이후 거주기간은 법원이 따지지 않아 null(입주는 1989-05-23)."
+ },
+ {
+  "id": "96누12559-1",
+  "case": "96누12559",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4661, decreeBefore := some 13802 }, transfer := some 19921229, subjectAcquired := some 19880929, holdingMonths := some 51, residenceMonths := some 0, residenceArea := true, periodException := true",
+  "old_note": "취득 후 미거주 중 새로 발생한 해외근무 사유는 거주사실 여부를 묻지 않고 부득이한 사유에 해당한다고 보아 과세로 본 원심을 파기환송(방향은 비과세). 보유기간은 1988-09-29~1992-12-29로 계산. 입주한 적이 없어 거주기간 0으로 적음."
+ },
+ {
+  "id": "97누3712-1",
+  "case": "97누3712",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4661, decreeBefore := some 13896 }, transfer := some 19930311, subjectIsHouse := false, subjectAcquired := some 19890306, holdingMonths := some 48, residenceArea := true",
+  "old_note": "임대한 2층은 영 제15조 제3항의 '다른 목적의 건물'이어서 과세대상이라고 본 원심 수긍, 상고기각. 쟁점 부분은 2층. 취득시기는 신 건물 건축일(1989. 3. 6.경)로 적고 보유기간은 그날부터 양도일까지로 계산함(대지 취득은 1988-04-25). 거주기간은 날짜가 없어 null."
+ },
+ {
+  "id": "97누4746-1",
+  "case": "97누4746",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19940702, subjectIsHouse := false, subjectAcquired := some 19861222, holdingMonths := some 90, residenceArea := true",
+  "old_note": "신 주택은 겸용주택이고 거주 부분이 나머지보다 작으므로 대지 중 임대 부분 비율 상당은 과세대상이라고 보아 전부 비과세로 본 원심을 파기환송(방향은 과세). 쟁점 부분은 임대 부분에 상응하는 대지. 보유기간은 대지·구 주택 취득일 1986-12-22부터 양도일까지로 계산. 거주기간은 구체적 날짜가 없어 null."
+ },
+ {
+  "id": "97누11171-1",
+  "case": "97누11171",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19940530, subjectIsHouse := false, subjectAcquired := some 19781109, holdingMonths := some 186, residenceArea := true",
+  "old_note": "신주택은 겸용주택이고 거주 부분이 나머지보다 작아 거주 면적 외 비율 상당 대지는 과세대상, 상고기각. 쟁점 부분은 임대 부분에 상응하는 대지. 양도일은 원심이 든 1994-05-30으로 적음(매매계약 1994-03-16, 이전등기 1994-05-31). 보유기간은 1978-11-09 취득일부터 계산. 거주기간은 날짜가 없어 null."
+ },
+ {
+  "id": "97누16404-1",
+  "case": "97누16404",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19921022, subjectAcquired := some 19871217, others := [{ acquired := some 19910629 }], holdingMonths := some 58, residenceArea := true, special := .temporaryTwo { newAcquired := 19910629 }",
+  "old_note": "제2부동산 취득일 1991-06-29(등기접수일), 제1부동산 양도일 1992-10-22(등기접수일)로 약 1년 4개월이 지나 1년 이내 양도에 해당하지 않아 과세, 상고기각. 보유기간은 1987-12-17~1992-10-22로 계산. 거주기간과 신규 주택 이전 여부는 판결문에 없음."
+ },
+ {
+  "id": "97누7479-1",
+  "case": "97누7479",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14083 }, transfer := some 19920629, residenceMonths := some 36, residenceArea := true",
+  "old_note": "세대원 전원이 3년 이상 거주할 필요는 없고 원고와 자녀 1인이 3년 이상 거주했으면 1세대1주택이라고 보아 파기환송. 방향은 비과세. 거주기간은 1989-06-01(취득할 무렵 입주)~1992-06-29(양도)로 36개월 계산. 취득일은 '취득할 무렵'으로만 나와 null."
+ },
+ {
+  "id": "97누13856-1",
+  "case": "97누13856",
+  "set": "post_holdout",
+  "old_expect": "undetermined",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19901217, subjectAcquired := some 19781222, holdingMonths := some 143, residenceArea := true",
+  "old_note": "환지 전체(권리면적+증평면적)가 1세대1주택 부수토지의 양도이고 시행령 15조 9항 면적 범위 내에서는 비과세되어야 한다고 보아 파기환송. 면적 한도 초과 여부는 심리되지 않아 증평 부분의 비과세 여부는 확정되지 않음. 보유기간은 종전 토지 취득 1978-12-22~양도 1990-12-17로 143개월 계산."
+ },
+ {
+  "id": "97누19465-1",
+  "case": "97누19465",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, household := false, others := [{}], residenceArea := true",
+  "old_note": "배우자는 동거·생계 여부와 무관하게 배우자라는 사실만으로 1세대를 구성한다고 보아, 배우자를 별도 세대로 본 원심을 파기환송. 원고가 주장한 세대 구성(배우자 제외)이 부정되어 household=false, 배우자 소유 아파트를 others에 넣음. 방향은 과세. 양도일·취득일은 판결문에 없음."
+ },
+ {
+  "id": "97누13306-1",
+  "case": "97누13306",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19941223, subjectAcquired := some 19840404, others := [{ acquired := some 19930810 }], holdingMonths := some 128, residenceArea := true, special := .other true",
+  "old_note": "지분이 같은 공동상속인 중 그 주택에 거주한 모친만을 소유자로 보므로 원고가 1세대 2주택임을 전제로 한 과세는 위법(상고기각, 처분 취소 유지). 양도 자산이 공동상속주택 자체이고 others는 원고가 1993-08-10 취득한 다른 주택. transfer는 매도일 1994-12-23. 보유기간은 상속개시 1984-04-04~1994-12-23로 128개월 계산. 원고 세대의 거주기간은 판결문에 없음(모친이 거주)."
+ },
+ {
+  "id": "97누20816-1",
+  "case": "97누20816",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, residenceArea := true",
+  "old_note": "양도 당시 고급주택이 아니면 족하고 고급주택이었던 기간도 거주·보유기간에 포함된다고 보아, 그 기간을 제외해 비과세를 부정한 원심을 파기환송. 원심이 든 유일한 부정 사유가 배척되어 방향은 비과세로 적었으나, 판결문에 양도일·취득일·구체적 기간은 없음."
+ },
+ {
+  "id": "98두7404-1",
+  "case": "98두7404",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19930312, others := [{ acquired := some 19890205 }], residenceArea := true, special := .other false",
+  "old_note": "1세대를 구성하던 자가 상속으로 주택을 취득한 것이 아니므로 비과세 아님(상고기각). 모친의 상속주택(1989-02-05 상속개시)을 같은 세대의 다른 주택으로 others에 넣음. transfer는 매도일 1993-03-12. 양도 주택의 취득일·거주기간은 판결문에 없음."
+ },
+ {
+  "id": "98두13508-1",
+  "case": "98두13508",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "transfer := some 19960228, subjectAcquired := some 19891101, others := [{ acquired := some 19760806 }], holdingMonths := some 75, special := .temporaryTwo { newAcquired := 19960206, rebuildOfOwn := true, oneHouseBefore := false }",
+  "old_note": "기존 주택을 헐고 신축한 것은 별개 주택의 취득이 아니므로 일시적 2주택에 해당하지 않음(상고기각). 구 법 표기 없음(현행 소득세법 89조 3호, 시행령 155조 1항 적용). others의 acquired는 법원이 본 취득시기인 단독주택 취득일 1976-08-06, special.new_acquired는 납세자가 신규 취득으로 주장한 다가구주택 사용검사일 1996-02-06(철거 1995-09-27). 판시사항이 '국내에 2주택을 소유하던 1세대'라고 하여 one_house_before=false. 보유기간은 1989-11-01~1996-02-28로 75개월 계산."
+ },
+ {
+  "id": "98두17463-1",
+  "case": "98두17463",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, household := false, residenceArea := true",
+  "old_note": "법률상 배우자가 있으면 파탄 상태라도 15조 2항이 적용되지 않아 부부 일방만으로 1세대를 구성할 수 없다고 보아 1세대1주택 주장 배척(상고기각). 원고 주장 세대 구성이 부정되어 household=false. 이 판결문 자체에는 배우자 소유 주택에 관한 사실 설시가 없어 others는 비움(환송판결 97누19465에는 배우자가 양도 당시 아파트를 소유했다고 나옴). 양도일 등 날짜 없음."
+ },
+ {
+  "id": "98두19155-1",
+  "case": "98두19155",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19931105, others := [{ acquired := some 19720101 }], residenceArea := true",
+  "old_note": "증여를 받는 날은 등기일이므로 등기가 없는 이상 이 사건 건물(주택)은 양도 당시 여전히 원고 소유라고 보아, 유일한 주택이라고 본 원심을 파기환송. 방향은 과세. others의 acquired는 '1972.경 건축'에 따라 1972. 양도 주택(○○동 주택)의 취득일·거주기간은 판결문에 없음."
+ },
+ {
+  "id": "98두3051-1",
+  "case": "98두3051",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 4803, decreeBefore := some 14467 }, transfer := some 19950210, entitlement := some { baseMet := none }, subjectAcquired := some 19880930, holdingMonths := some 76, residenceArea := true",
+  "old_note": "관리처분계획 인가 전 양도라도 양도 대상은 1세대1주택 및 부수토지로 간주되고, 양도시까지 보유기간 5년 이상이며 다른 주택이 없어 비과세(상고기각). 법원은 보유기간을 양도시 기준으로 판단하였고 인가일·철거일(1991-07-22) 현재 요건 충족 여부는 판단하지 않아 base_met=null. 관리처분계획 인가는 양도 후인 1996-08-23. 보유기간은 1988-09-30~1995-02-10로 76개월 계산. 거주기간은 판결문에 없음(5년 이상 보유 시 거주기간 제한 없음)."
+ },
+ {
+  "id": "2005구합4436-1",
+  "case": "2005구합4436",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 18173 }, transfer := some 20030729, entitlement := some { baseMet := some true }, subjectAcquired := some 20030311, others := [{ acquired := some 19911216, held := some false }], holdingMonths := some 146",
+  "old_note": "양도 자산은 재건축 입주자 지위(구 시행령 155조 16항 특례). 판결은 시행령을 둘로 인용함: 155조 16항은 대통령령 제18173호 개정 전, 154조 1항은 부칙 3조 1항에 따라 대통령령 제17751호 개정 전(보유 3년, 거주요건 없음)의 것. decree_before_no에는 18173을 적음. subject_acquired는 법원이 분양권 취득일로 본 사업계획승인일(2003-03-11)이고 기존주택 취득일은 1990-12-15. holding_months는 기존주택 취득일부터 사업계획승인일까지(양도일까지는 151개월). 다른 주택(대덕맨션)은 2003-07-01 양도하여 양도일 현재 미보유. 처분 취소."
+ },
+ {
+  "id": "2007누19630-1",
+  "case": "2007누19630",
+  "set": "post_holdout",
+  "old_expect": "excessOnly",
+  "old_facts": "citation := { lawBefore := some 7837 }, transfer := some 20041029, subjectAcquired := some 19830623, others := [{ usedAsDwelling := false, acquired := some 19760714 }], holdingMonths := some 256, residenceMonths := some 24, residenceArea := true, highValue := true, special := .other true",
+  "old_note": "법원은 계쟁주택이 구조·기능상 언제든 주택으로 쓸 수 있어 소득세법상 주택으로 봄이 상당하다고 하면서도, 별장은 주택으로 보지 않는다는 비과세 관행이 형성되어 있고 계쟁주택은 상시 주거용이 아닌 별장이라고 보아 1세대1주택 양도로 인정, 처분 취소. 원고는 고가주택인 1세대1주택으로 신고(초과분 과세)하였고 그 신고가 유지되므로 excess_only. 양도일·취득일은 '경'으로 적힌 날짜. 거주기간은 '2년 이상 거주'의 최솟값. 서울 성동구 소재 2004년 양도라 residence_area true로 적었으나 판결이 거주요건 적용 여부를 직접 판시하지는 않음. 계쟁주택 취득일은 신축일."
+ },
+ {
+  "id": "2022누49221-1",
+  "case": "2022누49221",
+  "set": "post_holdout",
+  "old_expect": "excessOnly",
+  "old_facts": "citation := { lawBefore := some 16104, decreeBefore := some 28637 }, transfer := some 20180312, subjectAcquired := some 19840915, others := [{ usedAsDwelling := false, acquired := some 20130731 }, { usedAsDwelling := false, acquired := some 20010615 }, { usedAsDwelling := false }], holdingMonths := some 401, highValue := true",
+  "old_note": "others는 배우자(원고) 소유 오피스텔 3채(제1·제2오피스텔과, 피고도 주택이 아니라고 본 같은 구조의 다른 호수 1채)로, 공부상 업무시설(오피스텔)임. 법원은 오피스텔이 주거에 적합한 구조·설비를 갖추었더라도 2004두14960 법리(구조·기능상 언제든 주택으로 사용 가능하면 주택)를 오피스텔에는 그대로 적용할 수 없고, 사실상 주거용 사용의 입증책임은 과세관청에 있는데 양도 당시 주거용 사용을 단정할 수 없다고 보아 주택이 아니라고 판단. dwelling_structure는 주방·욕실 등 주거 가능한 구조를 갖춘 사실에 따라 true로 적었으나 법원은 이를 '언제든 주택으로 사용할 수 있는 건물'로 보지 않음. 양도일은 소유권이전등기일(매매계약 2018-01-10), 취득일은 소유권이전등기일(매매 1982-02-27)로 적음. 양도가액 20억 원의 고가주택으로 9억 원 초과분만 과세하는 신고가 유지됨. 시행령 제28637호 표기는 참조조문의 제167조의3(중과)에 붙은 것이고 판결 본문 별지는 생략됨."
+ },
+ {
+  "id": "2003구단8961-1",
+  "case": "2003구단8961",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { decreeBefore := some 17555 }, transfer := some 20021127, subjectAcquired := some 19900707, others := [{ acquired := some 19990714 }], holdingMonths := some 148, special := .temporaryTwo { newAcquired := 19990714, rebuildOfOwn := true }",
+  "old_note": "다른 주택은 1999-07-14 경매로 취득한 주택을 2000년 초 철거하고 신축하여 2001-01-18 사용검사를 받은 건물(6층 근린생활시설 및 주택, 주택 부분 195.1㎡). 법원은 철거 전 주택과 신축 주택을 별개의 주택으로 볼 수 없다고 하여 취득일을 1999-07-14로 보고, 그로부터 2년(부칙 3항, 대통령령 제17555호 개정 전 155조 1항)이 지난 3년 4개월 뒤의 양도라 일시적 2주택 특례 부정, 청구 기각. 양도 주택 취득일은 '1990. 7. 7. 무렵'. 서울 소재 2002-11 양도이나 판결에 거주요건 언급이 없어 residence_area는 기본값 false. 법률은 구법 표기 없이 '소득세법 제89조 제3호'로 인용."
+ },
+ {
+  "id": "2004구단5945-1",
+  "case": "2004구단5945",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 6781, decreeBefore := some 17555 }, transfer := some 20020214, entitlement := some { baseMet := some false }, subjectAcquired := some 19991009, holdingMonths := some 28, special := .other true",
+  "old_note": "입주권(입주자로 선정된 지위) 양도. 법원은 기준시점을 최초 사업계획승인일 2000-09-06으로 보고, 1999-09-02 계약으로 보유기간 3년이 1년으로 단축되나 취득일 1999-10-09부터 승인일까지 1년 미만(약 10개월)이라 요건 불비로 과세. holding_months 28은 기존 아파트 취득일(1999-10-09)부터 입주권 양도일(2002-02-14)까지의 만 개월 수이고, 승인일 기준 보유는 만 10개월. 사업계획변경승인일 2001-04-07, 2002-09-06은 기준이 아니라고 판단. 양도일 현재 다른 주택 유무는 판결에 언급 없음."
+ },
+ {
+  "id": "2004구단5150-1",
+  "case": "2004구단5150",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 6852, decreeBefore := some 18044 }, transfer := some 20030618, subjectAcquired := some 19980114, others := [{ kind := .entitlement, approval := some 20030208, acquired := some 19911224 }], holdingMonths := some 65",
+  "old_note": "법원은 사업계획승인(2003-02-08) 후의 재건축아파트는 건물이 멸실되지 않았어도 분양권(부동산을 취득할 수 있는 권리)만 보유한 것으로 보고, 구 시행령 제155조 제16항은 분양권을 양도할 때에만 주택으로 간주하므로 다른 주택 양도 시에는 주택 수에 넣지 않는다고 하여 비과세. 재건축아파트 건물은 양도일 당시 존속하였고 임차인이 2003-09-26까지 거주(철거 2004-05-18)하여 dwelling_structure·used_as_dwelling은 true로 적음. others.acquired는 종전 아파트 취득일(법원은 권리의 취득시기를 사업계획승인 시로 봄). 법 표기: 판결 본문은 '소득세법(2002.12.30. 법률 제6852호로 개정되기 전의 것)'(제94조 관련), 판결요지는 제7006호, 참조조문 [2]는 제89조에 관하여 제7837호로 서로 다름 - 본문 표기를 적음. 판결은 보유기간 3년 요건만 언급하고 거주요건은 언급하지 않아 residence_area false. 판결문 (4)항의 '2003. 2. 8.에 이르러 양도'는 처분 경위의 양도일 2003-06-18과 달라 처분 경위를 따름."
+ },
+ {
+  "id": "2006구단5703-1",
+  "case": "2006구단5703",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 7837 }, transfer := some 20041029, subjectAcquired := some 19830623, others := [{ acquired := some 19760714 }], holdingMonths := some 256, residenceMonths := some 24, residenceArea := true, highValue := true, special := .other false",
+  "old_note": "법원은 농장주택이 구조·기능상 주거용에 적합하고 주거기능이 유지·관리되어 언제든지 주택으로 사용할 수 있는 상태이므로 주택이고, 예규에 따르더라도 별장으로 인정하기 부족하다고 하여 1세대1주택 부정. 양도일은 '2004. 10. 29.경 매도'를 그대로 적음. 거주는 '2년 이상 거주'의 최솟값 24. high_value는 원고가 고가주택인 1세대1주택(양도가액 8억 원)으로 신고한 전제를 따른 것으로 법원이 따로 다투어 판단한 것은 아님. 농장주택 used_as_dwelling은 원고 세대가 상주한 적은 없으나 관리인 가족·회사 직원이 전부 또는 일부를 주거용으로 사용하고 있었다는 인정에 따름. 시행령은 '구' 표기 없음."
+ },
+ {
+  "id": "2007구단8273-1",
+  "case": "2007구단8273",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "transfer := some 20060320, subjectAcquired := some 20010813, others := [{ dwellingStructure := false, usedAsDwelling := false }], holdingMonths := some 55, residenceArea := true",
+  "old_note": "법원은 다른 아파트(재건축 대상)가 2005-03-19경 퇴거 후 전기·수도·도시가스 시설이 철거된 채 1년 이상 지속되어 주거용 사용이 불가능하므로 주택이 아니고, 관리처분계획인가 전이라 조합원입주권도 아니라고 보아 1세대1주택 인정(경정거부처분 취소). 재건축 대상 아파트 취득일은 '양도시기 이전부터 소유'라고만 나와 null. '구 법' 표기 없음(관계 법령은 별지로 판결문에 없음). 양도 아파트의 거주기간·거주요건에 관한 판시는 없고, residence_area는 2006년 양도 서울(송파구) 주택이라는 지침 기준에 따라 true로 적음."
+ },
+ {
+  "id": "2007구단8082-1",
+  "case": "2007구단8082",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 7837, decreeBefore := some 19254 }, transfer := some 20050502, subjectAcquired := some 20010423, others := [{ acquired := some 20040823 }], holdingMonths := some 48, residenceMonths := some 36, residenceArea := true, special := .temporaryTwo { newAcquired := 20040823, rebuildOfOwn := true }",
+  "old_note": "원고는 1998-06-09 취득한 아파트가 1999-09-09 사업계획승인으로 입주자로 선정된 지위로 전환된 뒤 2001-04-23 쟁점아파트를 취득, 재건축아파트는 2004-08-23 준공. 법원은 준공일에 비로소 2주택이 되었고 그로부터 1년 내 양도하였으므로 일시적 2주택(시행령 제155조 제1항)으로 비과세. rebuild_of_own은 신규 주택이 원고가 종전에 가졌던 아파트의 재건축분이라는 사실에 따라 true로 적었으나, 법원은 2주택 중 하나를 헐고 신축한 경우에 관한 대법원 98두13508 법리는 이 사건(쟁점아파트 취득 전에 이미 권리로 변환)에는 적용되지 않는다고 판단. one_house_before는 준공 당시 쟁점아파트 1채만 보유하였다는 판단에 따름. 거주는 '3년 이상 보유·거주'의 최솟값 36, 판결은 요건을 '3년 보유, 2년 거주'로 적음. 원고는 재건축아파트로 이사하지 않았으나 법원은 이사가 요건이 아니라고 봄(시행규칙 제71조 제2항 제4호 관련). 재건축아파트의 실제 주거 사용 여부는 언급 없어 기본값."
+ },
+ {
+  "id": "2007구단10689-1",
+  "case": "2007구단10689",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 6781, decreeBefore := some 17751 }, transfer := some 20021230, subjectAcquired := some 20020409, holdingMonths := some 8, highValue := true",
+  "old_note": "법원은 창고 부분이 주택의 효용과 편익을 위한 부대시설로서 주거전용 지하실 부분이므로 연면적에 포함되어 268.17㎡로 264㎡ 이상인 고급주택(실지거래가액 10억 3,000만 원)에 해당한다고 보아 비과세 배제, 본세 유지. 취득은 2002-04-09 남편으로부터의 증여이고 holding_months 8은 그 날부터 양도일까지의 만 개월 수이며, 보유·거주기간은 다투어지지 않았고 판결에 판단 없음. 적용 시행령이 제17751호 개정 전의 것이고 거주요건 언급이 없어 residence_area false."
+ },
+ {
+  "id": "2008구단17182-1",
+  "case": "2008구단17182",
+  "set": "post_holdout",
+  "old_expect": "exempt",
+  "old_facts": "citation := { decreeBefore := some 20618 }, transfer := some 20060517, subjectAcquired := some 19991129, holdingMonths := some 77, residenceArea := true",
+  "old_note": "원고(1968년생)와 함께 거주한 동생(1972년생, 2000-06부터 다른 아파트 보유)은 시행령 154조 2항 1호에 따라, 또 생계를 달리하므로 각각 독립 세대라고 보아 1세대 2주택 전제의 과세처분을 취소. 동생 주택은 별도 세대 소유로 보아 others에 넣지 않음. 보유기간은 1999-11-29~2006-05-17로 계산(77개월). 서울 서초구 소재라 residence_area true로 적었으나 판결은 거주기간을 다투거나 명시하지 않음(양도 당시 거주 사실만 나옴)."
+ },
+ {
+  "id": "2023구단55644-1",
+  "case": "2023구단55644",
+  "set": "post_holdout",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 17477, decreeBefore := some 31442 }, transfer := some 20200730, subjectAcquired := some 20170118, others := [{ acquired := some 20200623 }], holdingMonths := some 42, special := .temporaryTwo { newAcquired := 20200623, bothAdjusted := true, movedIn := some false }",
+  "old_note": "원고 2인(각 1/2 지분)이 종전주택 취득(2017-01-18) 후 신규주택 취득(2020-06-23), 종전주택 양도(2020-07-30). 신규주택에 전 소유자와 임차인 간 임대차(2019-07-30~2021-07-29)가 있어 전입기한은 2021-07-29까지 연장되나, 원고들이 그때까지 이사·전입하지 못함(임차인이 원고들에게 계약갱신요구권 행사, 이는 연장 사유 아님). 시행령 조항은 유효하고 특례 배제는 적법. 보유기간은 두 날짜로 계산(42개월). 판결은 종전주택을 조정대상지역 소재라고만 하고 거주기간 요건 적용 여부·거주기간은 판단하지 않아 residence_area는 기본값 false, residence_months는 null('거주하던 중'이라고만 나옴). 시행령은 '2020. 2. 11. 대통령령 제30395호로 개정되어 2021. 2. 17. 대통령령 제31442호로 개정되기 전의 것'. 신규주택이 양도일 현재 임차인 거주 중이었으나 주택으로 사용 중이므로 used_as_dwelling true."
+ },
+ {
+  "id": "2015두37235-1",
+  "case": "2015두37235",
+  "set": "post_validation",
+  "old_expect": "excessOnly",
+  "old_facts": "citation := { lawBefore := some 12169, decreeBefore := some 25193 }, transfer := some 20110221, subjectAcquired := some 19880928, holdingMonths := some 268, residenceArea := true, highValue := true",
+  "old_note": "직접 쟁점은 고가주택 환산취득가액 계산방법(양도차익 계산)이나, 대법원이 154조 3항 본문으로 상가 부분 포함 전체를 주택으로 보고 1세대1주택·고가주택(16억 원)임을 전제로 시행령 160조 1항 1호의 초과분 계산을 적용한다고 판시하여 비과세 범위 쟁점으로 적음. 파기환송. residence_area는 지침의 '2002~2011년 서울 주택' 기준에 따른 것이고 판결은 거주요건·거주기간을 언급하지 않음. 양도일 2011.2.21.은 판결이 '양도'한 날로 적은 날."
+ },
+ {
+  "id": "2016두35083-1",
+  "case": "2016두35083",
+  "set": "post_validation",
+  "old_expect": "exempt",
+  "old_facts": "citation := { lawBefore := some 9897, decreeBefore := some 22034 }, transfer := some 20080908, subjectAcquired := some 20030521, holdingMonths := some 63",
+  "old_note": "대법원은 1세대를 구성하는 배우자는 법률상 배우자만이고 조세회피 목적 이혼·사실혼 유지만으로 이혼이 무효가 아니므로 종전 배우자는 별도 세대라고 보아, 이 사건 아파트가 비과세 대상 1세대1주택에 해당한다고 판시(파기환송). 종전 배우자의 아파트 8채는 별도 세대 소유여서 others에 넣지 않음. 처분은 1세대 3주택 이상 60% 중과세율 적용이었음. 양도는 서울특별시 협의취득이나 기간 예외에 관한 판단은 없음. 아파트 소재지·거주요건 언급 없어 residence_area는 기본값(판결은 보유 3년 요건만 인용)."
+ },
+ {
+  "id": "2023두53799-1",
+  "case": "2023두53799",
+  "set": "post_validation",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 17477, decreeBefore := some 30395 }, others := [{}], special := .other false",
+  "old_note": "155조 3항은 상속개시 당시 상속인과 피상속인이 별도 세대임을 전제로 하므로 동일 세대 상속인이 공동상속한 주택은 공동상속주택이 아니라고 보아 과세처분 적법(상고기각). 판결문에 양도일·취득일·소재지 등 구체적 사실이 없어 날짜·기간은 null. others의 1건은 공동상속받은 주택이며 취득일·실제 사용 여부는 판결문에 없음(기본값)."
+ },
+ {
+  "id": "2024두55426-1",
+  "case": "2024두55426",
+  "set": "post_validation",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 18578, decreeBefore := some 32654 }, transfer := some 20211126, subjectAcquired := some 20170420, others := [{ acquired := some 20190419 }, { acquired := some 20151207, held := some false }], holdingMonths := some 55, special := .temporaryTwo { newAcquired := 20190419, oneHouseBefore := false }",
+  "old_note": "부부인 원고들이 ㉠주택(2015.12.7. 취득, 2021.1.13. 처분), ㉡주택(2017.4.20. 취득, 2021.11.26. 양도, 쟁점 자산), ㉢주택(2019.4.19. 취득)을 보유. 155조 1항 1호는 1주택 세대가 신규 주택 취득으로 일시적 2주택이 된 경우를 전제하므로 적용 불가, 과세 적법(상고기각). 양도일은 판결이 '양도한' 날로 적은 날. 소재지·조정대상지역 여부·거주 여부는 판결문에 없음(기본값)."
+ },
+ {
+  "id": "2026두30078-1",
+  "case": "2026두30078",
+  "set": "post_validation",
+  "old_expect": "taxable",
+  "old_facts": "citation := { lawBefore := some 18578, decreeBefore := some 31380 }, transfer := some 20201223, subjectAcquired := some 19991229, others := [{ acquired := some 20201102 }], holdingMonths := some 251, special := .temporaryTwo { newAcquired := 20201102, bothAdjusted := true, newContract := some 20200907, movedIn := some false }",
+  "old_note": "종전 주택(목동) 1999.12.27. 매수·12.29. 등기, 2020.9.3. 매도·2020.12.23. 잔금 및 이전등기. 신규 주택(공덕동) 2020.9.7. 매수·2020.11.2. 잔금 및 등기, 기존 임대차 2019.10.10.~2021.10.9., 2021.3.13. 약정으로 2022.6.7. 명도·전입. 두 주택 모두 조정대상지역. 대법원은 취득 후 연장 약정에 따른 종료일(2022.6.7.)은 단서의 '임대차기간이 끝나는 날'이 아니라고 보아 전입요건 충족을 인정한 원심을 파기환송. 파기환송이나 판시 법리와 인정 사실상 전입요건 불충족 방향이어서 taxable·moved_in=false로 적음. 취득시기는 판결이 명시하지 않아 등기일(종전)·잔금일(신규)로 적음. 종전 주택 매매대금 14억 5,000만 원이나 고가주택 판단은 없어 high_value 기본값. 신규 주택은 양도일 당시 임차인 거주."
+ }
+]

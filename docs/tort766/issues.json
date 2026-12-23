@@ -1,0 +1,1898 @@
+[
+ {
+  "id": "2000다11836-1",
+  "case": "2000다11836",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20010119, decided := 20010119, know := some 19980101, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "사고 당시 만 2세 유아인 피해자의 좌족부 변형이 고정되어 후유장해가 판명된 1998년 1월경(추정: 연·월만 기재) 비로소 법정대리인이 현실화된 손해를 알았다고 보아 그때를 기산점으로 한 원심을 수긍. 보험사의 채무부존재확인(시효소멸 전제) 청구를 기각한 원심 유지."
+ },
+ {
+  "id": "2000다57856-1",
+  "case": "2000다57856",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20010424, decided := 20010424, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "목포 침수피해에 대한 국가·목포시의 배상책임에서 예산회계법 제96조의 5년 시효가 적용된다고 보아 1990. 7. 28. 이전 손해는 시효완성, 그 이후 1996년 1월경까지의 손해만 인정한 원심을 유지. 민법 제766조 제2항 10년 시효 적용 주장 배척."
+ },
+ {
+  "id": "2001다9496-1",
+  "case": "2001다9496",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19920312, decided := 20010904, act := some 19920312, know := some 19980430, claim := some 19990415, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "1992. 3. 12. 교통사고로 식물인간 상태가 된 원고가 전소 감정상 여명(1998. 4. 30.)을 넘어 생존하자 1999. 4. 15. 후발손해 배상 소를 제기. 후발손해는 합의 당시 예상할 수 없었으므로 종전 예측 여명기간 경과 시부터 시효가 진행하고 3년 내 제소되었다는 원심을 수긍."
+ },
+ {
+  "id": "99다42797-1",
+  "case": "99다42797",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19920924, decided := 20010914, act := some 19920924, claim := some 19970927, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "후발손해의 시효는 원고의 증상이 호전되기 시작한 시점(사고 후 4년 여 경과 후, 구체적 날짜 미특정)부터 진행하고 그로부터 3년 내인 1997. 9. 27. 제소되어 시효 미완성. 원심이 종전 여명기간 경과 시점에 알았다고 단정한 설시는 부적절하나 결론은 정당하다고 하여 피고 상고 기각."
+ },
+ {
+  "id": "2000다16893-1",
+  "case": "2000다16893",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19871012, decided := 20010925, act := some 19871012, claim := some 19930506, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "관행어장은 1987. 10. 12. 탄도방조제 착공으로 피해가 시작되어 1994년 1월경 기능을 완전히 상실하였고, 원고 등은 소 제기일 1993. 5. 6. 이전까지 손해를 현실적·구체적으로 인식하지 못하였다고 보아 시효항변을 배척한 원심을 수긍. 단기시효는 사전보상 없는 사업 착수를 안 때가 아니라 권리 소멸을 인식한 때부터 진행."
+ },
+ {
+  "id": "2000다16893-2",
+  "case": "2000다16893",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19871012, decided := 20010925, act := some 19871012, claim := some 19930506, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "민법 제766조 제2항의 10년은 소멸시효기간이므로 제척기간임을 전제로 시효중단 법리가 적용되지 않는다는 피고 주장 배척."
+ },
+ {
+  "id": "2002다11441-1",
+  "case": "2002다11441",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20020614, decided := 20020614, know := some 19961220, claim := some 20000223, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "주식·경영권 양수인과 새 경영진이 실사로 부실채권액을 확인한 1996. 12. 20. 금고가 손해 및 가해자를 알았고, 불법행위 청구를 선택적으로 추가한 2000. 2. 23.에는 3년이 경과하여 시효완성. 상법 제399조에 기한 소 제기는 불법행위 청구권의 시효를 중단하지 않는다는 원심 유지."
+ },
+ {
+  "id": "2000다22249-1",
+  "case": "2000다22249",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19920422, decided := 20020628, act := some 19920422, know := some 19920422, knowUnknown := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "1992. 4. 22. 긴급구속 당시 원고는 범죄사실·구속이유 미고지 및 변호인 조력권 침해를 알았으므로 그때부터 시효가 진행하고, 형사재판 확정 시까지 진행하지 않는다고 볼 사정이 없음. 그로부터 3년 경과 후 제소(제소일 미기재)되어 시효완성이라는 원심 유지."
+ },
+ {
+  "id": "2001다60392-1",
+  "case": "2001다60392",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20030725, decided := 20030725, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "원고의 권리행사가 피고 소속 교도관들에 의해 사실상 불가능 또는 현저히 곤란하게 되었다는 이유로 피고(대한민국)의 소멸시효 주장을 신의칙 위반의 권리남용으로 배척한 원심을 수긍. 불법행위일은 명시되지 않음(지연손해금 기산일 1992. 8. 17.)."
+ },
+ {
+  "id": "2002다72156-1",
+  "case": "2002다72156",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19930224, decided := 20031128, act := some 19930224, claim := some 20010915, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "대통령 담화(1988. 11. 26.)에 따른 신뢰는 그 대통령이 후속조치 없이 퇴임한 1993. 2. 24. 상실되어 손해배상청구권이 발생하였고, 1993. 2. 25.부터 5년이 지난 2001. 9. 15. 제소되어 시효소멸. 제16대 국회 개원 후 1년여 경과 시점에 청구권이 발생했다고 본 원심을 파기환송."
+ },
+ {
+  "id": "2004다71881-1",
+  "case": "2004다71881",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19590801, decided := 20050513, act := some 19590801, know := some 19990311, claim := some 20021212, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "장기시효 기산점은 만기 전역으로 손해가 현실화된 1959. 8. 1.이지 참전사실 확인일(1999. 3. 11.)이 아니며, 국가의 시효 주장을 권리남용으로 볼 특별한 사정도 없음. 확인일을 기산점으로 보더라도 3년 경과 후인 2002. 12. 12. 제소되었으므로 단기시효 완성 여부도 심리했어야 한다며 원심 파기환송. 판결은 민법 제766조 제2항을 언급"
+ },
+ {
+  "id": "2003다6774-1",
+  "case": "2003다6774",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20051007, decided := 20051007, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 자배법 제33조를 적용해 보험금 전액이 시효소멸했다고 판단했으나, 대법원은 자배법 제9조 직접청구권은 강제보험금 범위에 한하고, 상법 제724조 제2항 직접청구권은 손해배상채무의 병존적 인수로서 민법 제766조 제1항의 3년 시효가 적용된다며 파기환송. 3년 시효 완성 여부는 환송심에서 판단."
+ },
+ {
+  "id": "2005다32913-1",
+  "case": "2005다32913",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19940203, decided := 20061027, act := some 19940203, know := some 20030820, claim := some 20030820, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고가 1994. 2. 3. 맡긴 자기앞수표의 행방을 은행 직원들이 부인하여 알 수 없었고, 2002. 10. 2. 소 제기 후 은행이 제출한 대출서류로 비로소 유용을 짐작하여 2003. 8. 20.자 준비서면으로 사용자책임을 주장하였으므로 그때 손해 및 가해자를 안 것으로 봄. 시효항변을 배척한 원심 결론 유지."
+ },
+ {
+  "id": "2004다63354-1",
+  "case": "2004다63354",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20061222, decided := 20061222, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "상법 제401조 책임은 제3자 보호를 위한 특수한 법정책임이므로 민법 제766조 제1항이 적용되지 않고 민법 제162조 제1항의 10년 시효가 적용된다며 단기시효 항변을 배척한 원심 유지."
+ },
+ {
+  "id": "2005다28082-1",
+  "case": "2005다28082",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20070111, decided := 20070111, know := some 20000918, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 실사 결과 구조조정방안 발표(1999. 11. 2.) 또는 실사결과 공식발표(1999. 11. 4.) 이전에 알았다고 보아 시효완성 판단. 대법원은 원고가 손해배상청구 가능성을 안 시점은 적어도 증권선물위원회 징계건의(2000. 9. 18.경) 내지 재경부장관 징계처분(2001. 1. 2.경) 이후라며 파기환송. 제소일은 판결문에 기재 없음."
+ },
+ {
+  "id": "2005다55312-1",
+  "case": "2005다55312",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20000908, decided := 20071116, act := some 20000908, know := some 20000908, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "1987. 5.경 위조서류로 원고 명의 이전등기가 되었으나, 피고(경기도)가 제기한 말소등기 소송의 판결이 확정된 2000. 9. 8.에 비로소 손해가 현실화되었으므로 그날이 '불법행위를 한 날'이고 손해 및 가해자를 안 날도 그 무렵이라는 원심을 수긍하여 시효항변 배척. 제소일은 판결문에 기재 없음."
+ },
+ {
+  "id": "2005다65579-1",
+  "case": "2005다65579",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080118, decided := 20080118, claim := some 20021207, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "1999. 11. 4. 실사결과 발표 및 다음날 언론보도만으로는 분식회계에 누가 관여했는지 알았다고 보기 어렵고, 소 제기일 2002. 12. 7.부터 역산한 1999. 12. 7. 이전에 원고가 피고 1, 4의 분식회계 가담을 알았다는 자료가 없다며 시효항변을 배척한 원심 유지."
+ },
+ {
+  "id": "2005다65579-2",
+  "case": "2005다65579",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080118, decided := 20080118, claim := some 20021207, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "상법 제401조 책임에는 민법 제766조 제1항이 적용되지 않고 10년 시효가 적용된다며 피고 2, 3, 5의 단기시효 주장 배척."
+ },
+ {
+  "id": "2006다82601-1",
+  "case": "2006다82601",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080214, decided := 20080214, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "상법 제401조 책임은 10년 시효이고 민법 제766조 제1항이나 주식회사의 외부감사에 관한 법률 제17조 제7항의 단기시효가 적용되지 않는다는 원심 판단 정당. 다만 다른 쟁점(감사의 중과실, 차환사채 손해)으로 원심 파기."
+ },
+ {
+  "id": "2005다60369-1",
+  "case": "2005다60369",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080228, decided := 20080228, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "상법 제401조 책임에는 민법 제766조 제1항 및 외부감사법 제17조 제7항의 단기시효가 적용되지 않고 10년 시효가 적용된다는 원심 판단 정당."
+ },
+ {
+  "id": "2005다60369-2",
+  "case": "2005다60369",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080228, decided := 20080228, know := some 20000920, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고 직원이 검찰 조사를 받을 무렵인 2000. 9. 20.경 비로소 원고가 손해 및 가해자를 현실적·구체적으로 인식했다는 원심 사실인정을 정당하다고 하여 피고 9, 10의 상고 기각(시효 미완성 결론 유지). 제소일은 판결문에 기재 없음."
+ },
+ {
+  "id": "2006다36905-1",
+  "case": "2006다36905",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20080228, decided := 20080228, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 중앙회 검사(1996. 3. 4.)·은행감독원 검사(1997. 6.) 결과 통지로 사고가 발각되었다고 보고 변상지침 시행일 2000. 1. 10.부터 3년 경과로 변상책임이 소멸했다고 판단. 대법원은 이사장이 공동불법행위자인 이상 다른 임원 등이 안 때부터 진행한다며 심리미진으로 파기환송."
+ },
+ {
+  "id": "2006다70929-1",
+  "case": "2006다70929",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19870109, decided := 20080327, act := some 19870109, stateMoney := some true, minorSexual := some false, abuse := some false",
+  "old_note": "① 1987. 1. 9.부터 1987. 4. 1.까지 감금·가혹행위, ② 협박·세뇌, ③ 1998. 12.경까지 감시·관리, ④ 출국금지 중 반소제기일로부터 역산 5년 전 부분은 구 예산회계법 제96조의 5년 시효 완성. 각 행위는 별개의 불법행위로 시효도 각각 진행. 피고 1은 석방 후 비교적 자유롭게 활동했으므로 권리남용 주장 배척. 반소제기일은 판결문"
+ },
+ {
+  "id": "2006다70929-2",
+  "case": "2006다70929",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080327, decided := 20080327, stateMoney := some true, minorSexual := some false",
+  "old_note": "출국금지 중 반소제기 시점부터 역산하여 5년 이후에 속하는 부분은 시효 미완성이라는 원심 유지."
+ },
+ {
+  "id": "2006다35865-1",
+  "case": "2006다35865",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19951120, decided := 20080417, act := some 19951120, know := some 19951120, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "가해 아파트가 1995. 11. 20. 사용승인을 받았고 철거의무를 부과할 정도의 위법성은 아니므로, 원고들은 그 무렵 일조방해로 인한 재산상·정신적 손해를 모두 알았고 그로부터 3년 경과로 시효완성이라는 원심 유지(다수의견). 반대의견은 정신적 손해의 위자료청구권은 가해 건물 존속 중 날마다 개별 진행한다고 봄."
+ },
+ {
+  "id": "2006다30440-1",
+  "case": "2006다30440",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19991211, decided := 20080424, act := some 19991211, knowUnknown := some true, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 불법구금이 구속영장 집행 시(1999. 12. 11.) 종료되고 형사 제1심이 긴급체포 위법을 판단한 2000. 5. 23.에는 알았다며 시효완성으로 판단. 대법원은 긴급체포 적법성은 법적 평가가 불확실하고 형사재판에서 계속 다투어졌으므로 관련 형사판결 확정 시 비로소 알았다고 보아 파기환송(확정일 미기재). act_date는 불법상태 종료일."
+ },
+ {
+  "id": "2007다76221-1",
+  "case": "2007다76221",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080424, decided := 20080424, know := some 20010823, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "변상규정의 감축된 시효기간은 민사상 손해배상청구에도 적용되고, 원고 농협은 징계처분일인 2001. 8. 23.경 이미 손해 발생을 알았으므로 그때부터 3년 시효가 진행하여 완성되었다는 원심 유지. 제소일 미기재."
+ },
+ {
+  "id": "2004다33469-1",
+  "case": "2004다33469",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19510209, decided := 20080529, act := some 19510209, know := some 19511216, claim := some 20010217, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "1951. 2. 9.~11. 국군이 주민 수백 명을 사살한 거창사건에 대해, 원고들은 적어도 중앙고등군법회의 유죄판결 선고 시(1951. 12. 16.) 손해와 가해자를 알았고 그로부터 3년 경과로 단기시효 완성. 국가가 권리행사를 곤란하게 하거나 시효 불원용 태도를 보인 특별한 사정이 없어 시효항변이 권리남용이 아니라는 원심 유지. 소 제기일 2001. "
+ },
+ {
+  "id": "2004다33469-2",
+  "case": "2004다33469",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19610518, decided := 20080529, claim := some 20010217, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false, act := some 19610518",
+  "old_note": "1960년대 초부터 1970년대 말까지의 불법행위(위령비 훼손, 임용 배제, 감시 등)에 대한 배상청구권은 구 예산회계법 제96조의 5년 시효가 완성되었고, 소 제기일 2001. 2. 17.부터 역산 5년 내 가해행위나 법률상 장애사유도 없다는 원심 유지."
+ },
+ {
+  "id": "2007다36445-1",
+  "case": "2007다36445",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20040227, decided := 20080612, act := some 20040227, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "1970. 11. 26. 위법한 보존등기가 되었으나, 소유권 상실 손해는 제3자에 대한 말소청구 소송이 패소 확정된 2004. 2. 27. 현실화되었으므로 그날이 시효 기산점이라는 원심 결론 유지. 등기부 취득시효 완성 시에 손해가 현실화된 것이 아니다."
+ },
+ {
+  "id": "2008다21518-1",
+  "case": "2008다21518",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20020422, decided := 20080710, act := some 20020422, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 2차 수술일 2002. 5. 20.경 손해를 알 수 있었다며 시효완성으로 보았으나, 대법원은 같은 부위 재발 사정만으로 그 당시 재발과 손해를 현실적·구체적으로 인식했다고 단정할 수 없고 증명책임은 시효이익 주장자에게 있다며 파기환송. 제소일 미기재."
+ },
+ {
+  "id": "2005다51471-1",
+  "case": "2005다51471",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20081211, decided := 20081211, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "이사·감사의 회사에 대한 임무해태 책임은 위임관계로 인한 채무불이행책임이므로 민법 제766조 제1항이 적용되지 않는다며 피고들의 단기시효 주장을 배척한 원심 유지."
+ },
+ {
+  "id": "2007다65245-1",
+  "case": "2007다65245",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20090130, decided := 20090130, know := some 20050128, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고가 경고장 발송·가처분신청을 했더라도 피고들이 자신의 등록 실용신안권에 기한 실시라고 다투어 가처분이 기각되었고, 피고 1의 실용신안등록 무효 특허법원 판결이 확정된 2005. 1. 28.에야 손해배상청구 가능성을 알았다고 보아 시효항변을 배척한 원심 유지."
+ },
+ {
+  "id": "2009다2545-1",
+  "case": "2009다2545",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19990801, decided := 20090514, know := some 20030801, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, act := some 19990801",
+  "old_note": "원고는 피고 회사가 제기한 요양승인처분 취소소송이 피고 회사 패소로 확정된 2003. 8.경(일자 추정)에야 불법행위 요건사실을 현실적·구체적으로 인식하여 손해배상청구가 사실상 가능하게 되었다는 원심 판단을 수긍하여 피고 회사 상고 기각. 부당처우는 1999. 8.경."
+ },
+ {
+  "id": "2008다88832-1",
+  "case": "2008다88832",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20010717, decided := 20091015, act := some 20010717, know := some 20031119, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "2001. 7. 17.부터 2002. 10. 14.까지 6억 원을 갈취당한 피해자는 수사기관에 갈취 사실을 밝힌 2003. 11. 19.에는 손해 및 가해자를 알았고, 그로부터 3년이 지난 후 소가 제기되어 시효소멸(형사판결 확정 시부터 진행한다는 주장 배척). 시효항변이 권리남용이라고 볼 사정도 없음. 제소일 미기재(채권양도 2007. 8. 28.)."
+ },
+ {
+  "id": "2009다79897-1",
+  "case": "2009다79897",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20000725, decided := 20100211, act := some 20000725, majority := some 20050425, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some true",
+  "old_note": "2000. 7. 25. 청소년수련원 숙소에서 만 15세 원고가 간음당한 사건에서, 법정대리인이 피해사실과 가해자를 알았다는 증거가 없으므로 원고가 성년이 된 2005. 4. 25.경까지 단기시효가 진행하지 않았다는 원심 판단을 수긍. 제소일 미기재."
+ },
+ {
+  "id": "2009다86147-1",
+  "case": "2009다86147",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19880110, decided := 20100311, act := some 19880110, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "1988. 1. 10. 선임병 구타 후 자살한 사건에서 원심은 군 수사대가 자살 동기를 애인 변심으로 단정·통보해 권리행사를 곤란하게 했다며 시효항변을 권리남용으로 배척. 대법원은 부실수사나 수사방향 의혹 정도로는 은폐·방해로 볼 수 없다며 파기환송(시효완성 방향). 기간 계산의 구체적 판단은 판결문에 없음."
+ },
+ {
+  "id": "2009다99105-1",
+  "case": "2009다99105",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20020826, decided := 20100429, act := some 20020826, know := some 20020904, claim := some 20030125, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "2002. 8. 26. 사고, 2002. 9. 4. 추간판탈출증 진단 시 손해를 알았다는 기산점 판단은 수긍. 그러나 피고 보험자가 시효 완성 전 2003. 1. 25., 2003. 2. 28., 2005. 9. 23., 2005. 9. 26. 치료비를 의료기관에 직접 지급한 것은 손해배상채무 전체의 승인이므로 일실수입·위자료에도 시효중단 효력이 미친다며 "
+ },
+ {
+  "id": "2010다7577-1",
+  "case": "2010다7577",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20020901, decided := 20100527, act := some 20020901, know := some 20060726, claim := some 20080707, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "배임 공모가담(2002년 9월~2003년 2월, act_date는 시작월 1일로 추정)에 대해 피고가 혐의를 극력 부인하고 형사 1심(2005. 7. 15.)에서 무죄였으므로 원고는 빨라도 항소심 유죄판결 선고일 2006. 7. 26.에 가해자를 알았고, 그로부터 3년 내인 2008. 7. 7. 제소되어 시효 미완성. 원심은 기소일 2004. 4. 22.을"
+ },
+ {
+  "id": "2008다15865-1",
+  "case": "2008다15865",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20100909, decided := 20100909, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "재임용거부처분을 다툴 수 없다는 종전 대법원 견해(2004. 4. 22. 전원합의체로 변경)는 손해배상청구의 법률상 장애사유가 아니므로 시효가 개정 교육공무원법 시행일 2005. 1. 27.부터 진행한다는 주장을 배척하고, 종전 견해의 존재를 이유로 국가의 시효 주장이 신의칙에 반한다는 주장도 배척한 원심 유지. 재임용거부일·제소일·적용 시효기간은 판결문에"
+ },
+ {
+  "id": "2010다48561-1",
+  "case": "2010다48561",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20020815, decided := 20101014, act := some 20020815, know := some 20060414, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "주범의 편취행위가 인정되지 않는 한 방조자인 피고에게 손해배상을 구하기 어려운 특수한 사정이 있으므로, 관련 형사판결이 확정된 2006. 4. 14. 비로소 손해 등을 현실적·구체적으로 인식하였다는 원심 판단을 수긍. 보증금 지급은 2002. 8. 15.~9. 5. 제소일 미기재."
+ },
+ {
+  "id": "2010다71592-1",
+  "case": "2010다71592",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20050222, decided := 20101209, act := some 20050222, know := some 20071011, claim := some 20080312, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 폭행 다음날 2005. 2. 23. 손해를 알았다며 3년 경과 후 2008. 3. 12. 제소로 시효완성 판단. 대법원은 무고죄가 유죄가 되면 손해배상청구가 사실상 불가능하므로 무고죄 무죄판결이 확정된 때(상고기각 2007. 10. 11.)부터 시효가 진행한다며 파기환송."
+ },
+ {
+  "id": "2010다67500-1",
+  "case": "2010다67500",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20041119, decided := 20110113, act := some 20041119, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고 보험사가 공동불법행위자 간 구상권을 대위취득했다며 10년 시효를 적용해 항변을 배척. 대법원은 피보험자가 공동불법행위자가 아니므로 원고는 피보험자의 손해배상채권 자체를 취득하고, 피보험자가 손해 및 가해자를 안 때부터 민법 제766조 제1항의 3년 시효가 진행하므로 그 시점을 심리하라며 파기환송. 사고일 2004. 11. 19."
+ },
+ {
+  "id": "2010다13282-1",
+  "case": "2010다13282",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20040101, decided := 20110310, act := some 20040101, claim := some 20091012, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 신설회사 설립일 2004. 1. 2.경 손해 및 가해자를 알았다며 3년 경과 후 2009. 10. 12. 추가된 위자료청구가 시효소멸했다고 판단. 대법원은 신설회사 설립만으로 위장폐업과 실질적 사주의 가해를 알았다고 단정할 수 없고, 2007. 3. 21. 고발, 피고의 부인, 2008. 2. 22. 유죄판결 확정 등을 고려해 인식 시점을 더 심리하"
+ },
+ {
+  "id": "2007다83991-2",
+  "case": "2007다83991",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110526, decided := 20110526, claim := some 20070201, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 태풍으로 크레인이 전파된 사고일에 원고가 손해 및 가해자를 알았다고 보고, 사고일로부터 3년이 넘은 2007. 2. 1. 제기된 공작물책임 예비적 청구는 단기시효 완성으로 판단했고 대법원은 이를 지지. 사고일의 구체적 날짜는 판결문에 기재되지 않아 act_date·know_date는 null(둘 다 사고일)."
+ },
+ {
+  "id": "2009다72599-1",
+  "case": "2009다72599",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19500805, decided := 20110630, act := some 19500805, claim := some 20080617, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "1950. 8. 5.경부터 8. 26.경까지 집단 총살(act_date는 시작일 '경'). 과거사정리위원회 진실규명결정일 2007. 11. 27.까지는 객관적으로 권리를 행사할 수 없는 장애사유가 있었고, 처형자 명부를 3급 비밀로 지정해 진상을 은폐한 국가의 시효 항변은 신의칙 위반. 시효항변을 받아들여 청구를 기각한 원심을 파기환송."
+ },
+ {
+  "id": "2009다66969-1",
+  "case": "2009다66969",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19491224, decided := 20110908, act := some 19491224, claim := some 20080710, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "원심은 사건 발생 후 5년이 지난 1954. 12. 24.경 장기시효 완성, 헌법소원 청구일 2000. 3. 18.부터 3년 경과로 단기시효도 완성되었다고 보고 권리남용 주장을 배척. 대법원은 과거사정리위원회 진실규명결정일 2007. 6. 26.까지 객관적 장애사유가 있었고 진상을 은폐·조작한 국가의 시효항변은 신의칙 위반이라며 이 부분을 파기환송."
+ },
+ {
+  "id": "2009다66969-2",
+  "case": "2009다66969",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19600101, decided := 20110908, act := some 19600101, claim := some 20080710, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "은폐·체포 행위는 사건 직후나 1960년 무렵(act_date는 '추정')에 이루어져 그로 인한 손해배상청구권은 시효로 소멸했고, 그 후의 계속적 불법행위는 인정되지 않는다는 원심 판단을 정당하다고 하여 이 부분 상고기각."
+ },
+ {
+  "id": "2008다16776-2",
+  "case": "2008다16776",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20110929, decided := 20110929, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "파기환송하면서 부가 판단: AIDS 잠복기는 약 10년으로 길고 HIV 감염과 AIDS 발병은 구별되므로 AIDS 환자가 되었다는 손해는 실제 AIDS 환자가 되었을 때 현실적으로 발생하였다고 볼 여지가 있다며, 환송심이 이를 살펴 소멸시효 완성 여부를 심리하도록 지적."
+ },
+ {
+  "id": "2011다36091-1",
+  "case": "2011다36091",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19910203, decided := 20111013, act := some 19910203, know := some 20090316, claim := some 20091210, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "망인 사망일 1991. 2. 3.부터 5년이 훨씬 지난 2009. 12. 10. 소 제기. 함구명령·부실 조사로 유족은 군의문사진상규명위원회 2009. 3. 16. 진상규명결정으로 비로소 불법행위를 알았거나 알 수 있었으므로 그 전까지 객관적 장애가 있었고, 국가의 시효항변은 권리남용이라는 원심 판단을 지지."
+ },
+ {
+  "id": "2011다54709-1",
+  "case": "2011다54709",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19801126, decided := 20111027, act := some 19801126, claim := some 20090605, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "1980년 10~11월 불법구금·고문, 시효는 불법구금에서 벗어난 1980. 11. 26.부터 기산되어 5년이 훨씬 지난 2009. 6. 5. 소 제기로 완성. 정치적 상황은 사실상 장애에 불과하고, 국무총리 사과·국방부 과거사위 보고서·특별법 제정은 시효이익 포기가 아니며, 적어도 5공특위 국정조사결과보고서 채택일 1990. 7. 12.부터는 객관적 장애"
+ },
+ {
+  "id": "2011다54686-2",
+  "case": "2011다54686",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20000221, decided := 20111110, act := some 20000221, know := some 20040924, claim := some 20070921, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고가 무고·간통으로 기소되어 있는 동안에는 강간으로 인한 손해배상청구가 사실상 불가능하므로 무죄판결 확정일 2004. 9. 24.부터 단기시효 진행. 2007. 9. 21. 지급명령 신청이 2007. 11. 13. 각하되었으나 6개월 내 2008. 3. 18. 소를 제기했으므로 민법 170조 2항에 따라 2007. 9. 21. 시효중단. 피고 시효항변 배"
+ },
+ {
+  "id": "2011다83189-1",
+  "case": "2011다83189",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120329, decided := 20120329, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고들이 각 다세대주택 소유권을 취득할 당시 이미 소외인이 가해자라는 사실을 알았다고 보기 어렵다며 피고들의 소멸시효 완성 주장을 배척한 원심을 지지. 판결문에 구체적 날짜는 기재되지 않음."
+ },
+ {
+  "id": "2009다33754-1",
+  "case": "2009다33754",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19771012, decided := 20120413, act := some 19771012, know := some 19771012, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "군무원의 직무상 불법행위로 1977. 10. 12. 납북. 본인이 그날 손해·가해자를 알았더라도 납북상태에서는 권리행사가 객관적으로 불가능하므로 민법 166조 1항에 따라 시효가 진행하지 않는다(실종선고 확정 2005. 8. 23. 후 상속인 행사 가능). 불법행위일부터 시효가 진행한다고 보아 완성을 인정한 원심을 파기. 소 제기일은 판결문에 없음."
+ },
+ {
+  "id": "2009다33754-2",
+  "case": "2009다33754",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19771012, decided := 20120413, act := some 19771012, know := some 19771013, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "처이자 자녀들의 법정대리인인 원고 1이 1977. 10. 13.경 손해 및 가해자를 알았으므로 다음날부터 3년이 지난 1980. 10. 14. 단기시효 완성. 시효완성 전 국가가 권리행사를 곤란하게 했다거나 객관적 장애가 있었다고 보기 어려워 시효항변은 권리남용이 아니라는 원심 결론 지지."
+ },
+ {
+  "id": "2012다20475-1",
+  "case": "2012다20475",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20061222, decided := 20120712, act := some 20061222, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "대표이사가 2006. 12. 22. 이사회결의 없이 채무면제. 동석한 감사는 부작위에 의한 방조로 공동불법행위자이므로 감사가 안 때부터 시효가 진행한다고 볼 수 없고, 다른 각자 대표이사 등 회사의 이익을 정당하게 보전할 권한 있는 자가 안 때를 기산점으로 다시 판단하라며, 감사가 안 때부터 시효완성을 인정한 원심을 파기환송."
+ },
+ {
+  "id": "2010다54566-1",
+  "case": "2010다54566",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20040830, decided := 20120830, act := some 20040830, claim := some 20060831, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 물품 공급 시(1999. 9. 7.~11. 4.)를 기산점으로 5년 경과를 이유로 시효완성 판단. 대법원은 부가가치세를 부과·징수할 수 없는 손해는 부과처분 취소판결 확정일 2004. 8. 30.에 현실화되었으므로 그때가 기산점이라며 파기. 2006. 8. 31. 소 제기. 원고가 국가인 사건이라 state_money(피고 국가) 해당 없음."
+ },
+ {
+  "id": "2010다54566-2",
+  "case": "2010다54566",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20050218, decided := 20120830, act := some 20050218, claim := some 20060831, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 물품 공급 시(1999. 6.~9.)를 기산점으로 시효완성 판단. 대법원은 진도에 대한 부과처분 취소판결 확정일 2005. 2. 18.에 손해가 현실화되었으므로 그때가 기산점이라며 파기."
+ },
+ {
+  "id": "2012다202819-2",
+  "case": "2012다202819",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19501024, decided := 20130516, act := some 19501024, know := some 20090406, claim := some 20120214, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "망 소외 2는 1950. 10. 24., 망 소외 1은 1950. 11. 10. 경찰에 사살되었다는 원고 주장(act_date는 앞선 날). 국가에 대한 손해배상청구권은 구 회계법상 불법행위일부터 5년으로 이미 완성되었으나, 과거사정리법 제정과 진실규명결정(2009. 4. 6.)으로 국가가 시효를 원용하지 않을 것 같은 태도를 보였고, 결정 후 2년 10개"
+ },
+ {
+  "id": "2013다23211-2",
+  "case": "2013다23211",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19561215, decided := 20130627, act := some 19561215, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "국가에 대한 청구권은 구 재정법상 사망일 1956. 12. 15.부터 5년 경과로 이미 완성. 국방부가 2009. 12. 7.경 조사결과를 통보해 시효를 원용하지 않을 것이라는 신뢰를 부여했으므로 상당한 기간 내 권리행사 시 시효항변은 권리남용이라는 원심 판단은 정당하나, 그때부터 3년의 시효가 새로 진행한다고 본 것은 잘못. 상당한 기간을 6개월로 제한할"
+ },
+ {
+  "id": "2012다204747-2",
+  "case": "2012다204747",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130711, decided := 20130711, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "한국전쟁 전후 희생(일자는 판결문에 없음). 정리위원회 진실규명결정일 2010. 6. 29.부터 약 1년 10개월 후 소 제기(정확한 일자 미기재로 claim_date null). 국가 입법 조치를 기대할 사정이 있어 상당한 기간 내 권리행사로 보아 시효항변은 권리남용이라며 원심 결론 지지."
+ },
+ {
+  "id": "2006다17539-3",
+  "case": "2006다17539",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130712, decided := 20130712, claim := some 19990504, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 고엽제후유증환자 등록 무렵 비로소 손해를 현실적·구체적으로 인식했다고 보고, 등록일부터 3년 내에 특허권 가압류(1999. 5. 4.) 또는 소 제기(1999. 9. 30.)한 선정자들에 대해 단기시효 항변을, 발병시기 증명이 없는 경우 장기시효 항변을 배척. 대법원 지지. 선정자별 등록일·발병일은 판결문에 개별 기재 없음."
+ },
+ {
+  "id": "2006다17539-4",
+  "case": "2006다17539",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130712, decided := 20130712, claim := some 19990504, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "1990년대 초에야 고엽제 후유증 논의가 시작되었고 염소성여드름은 진단·고지 전에는 인식이 극히 곤란하여, 고엽제후유증환자 등록 전까지 객관적 장애사유가 있었음. 등록 후 시효정지에 준하는 단기간 내 권리행사는 어려웠으나 국제재판관할·준거법 검토, 증거의 미국 소재 등 매우 특수한 사정이 있어 상당한 기간(3년 이내) 내 권리행사로 보아 시효항변은 권리남용"
+ },
+ {
+  "id": "2006다17539-5",
+  "case": "2006다17539",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20130712, decided := 20130712, claim := some 19990504, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "등록으로 장애사유가 소멸했는데 그때부터 3년이 지난 후에야 가압류·소 제기하였으므로 시효항변은 권리남용이 아니라며, 권리남용을 인정한 원심 부분을 파기."
+ },
+ {
+  "id": "2006다17553-3",
+  "case": "2006다17553",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130712, decided := 20130712, claim := some 19990504, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 고엽제후유증환자 등록 무렵 비로소 손해를 현실적·구체적으로 인식했다고 보고, 등록일부터 3년 내에 특허권 가압류(1999. 5. 4.) 또는 소 제기(1999. 9. 30.)한 선정자들에 대해 단기시효 항변을, 발병시기 증명이 없는 경우 장기시효 항변을 배척. 대법원 지지. 선정자별 등록일·발병일은 판결문에 개별 기재 없음."
+ },
+ {
+  "id": "2006다17553-4",
+  "case": "2006다17553",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130712, decided := 20130712, claim := some 19990504, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "1990년대 초에야 고엽제 후유증 논의가 시작되었고 염소성여드름은 진단·고지 전에는 인식이 극히 곤란하여, 고엽제후유증환자 등록 전까지 객관적 장애사유가 있었음. 등록 후 시효정지에 준하는 단기간 내 권리행사는 어려웠으나 국제재판관할·준거법 검토, 증거의 미국 소재 등 매우 특수한 사정이 있어 상당한 기간(3년 이내) 내 권리행사로 보아 시효항변은 권리남용"
+ },
+ {
+  "id": "2006다17553-5",
+  "case": "2006다17553",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20130712, decided := 20130712, claim := some 19990504, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "등록으로 장애사유가 소멸했는데 그때부터 3년이 지난 후에야 가압류·소 제기하였으므로 시효항변은 권리남용이 아니라며, 권리남용을 인정한 원심 부분을 파기."
+ },
+ {
+  "id": "2006다17553-6",
+  "case": "2006다17553",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20130712, decided := 20130712, claim := some 19990504, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 등록일을 1988. 3. 18., 1972. 6. 1., 1972. 1. 1.로 인정했으나 고엽제법은 1993. 5. 11. 시행되어 명백한 오인. 보훈병원 검진결과 통보일(1994. 1. 11., 1995. 3. 9., 1993년 8월경) 무렵 등록되었을 여지가 있으므로 등록일과 그로부터 3년 내 권리행사 여부를 다시 심리하라며 파기."
+ },
+ {
+  "id": "2012다203911-2",
+  "case": "2012다203911",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19500723, decided := 20130725, act := some 19500723, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "망인은 1950. 7. 23. 3차 집단총살로 희생. 국가에 대한 청구권은 피해일부터 5년으로 완성되었으나, 진실규명신청과 희생자 확인결정으로 국가가 시효를 원용하지 않으리라는 신뢰를 부여했고, 결정일부터 약 2년 7개월 후 소 제기도 입법조치 기대라는 특수사정상 상당한 기간 내. 원심이 든 객관적 장애·현저한 부당 사유는 잘못이나 결론 정당. 진실규명결정"
+ },
+ {
+  "id": "2013다16602-2",
+  "case": "2013다16602",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19500701, decided := 20130725, act := some 19500701, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "1950. 7. 초순경~중순경 집단 총살(act_date는 '추정'). 2008. 11. 26. 진실규명결정(망 소외 4, 5는 직권조사, 나머지는 신청) 후 약 7개월 뒤 소 제기는 상당한 기간 내이므로 시효항변은 권리남용. 직권조사에 의한 진실규명결정도 신청에 의한 경우와 달리 볼 이유가 없음. 소 제기일 정확한 날짜는 판결문에 없음."
+ },
+ {
+  "id": "2013다203529-2",
+  "case": "2013다203529",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19501001, decided := 20130725, act := some 19501001, claim := some 20120307, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "망인들은 1950. 10.경 희생(act_date '추정'), 사망일부터 5년 경과로 시효 완성. 진실규명결정 2009. 2. 16.부터 3년을 넘긴 2012. 3. 7. 소 제기이므로 시효항변은 권리남용이 아님. 진실규명결정 무렵까지 권리행사 불가·손해를 알지 못했다며 항변을 배척한 원심 파기."
+ },
+ {
+  "id": "2012다204693-2",
+  "case": "2012다204693",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130822, decided := 20130822, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "진실규명결정 2009. 4. 6. 후 약 2년 11개월 만에 소 제기(정확한 일자·희생일은 판결문에 없음). 입법조치 기대 사정이 있어 상당한 기간 내 권리행사이므로 시효항변은 권리남용이라며 원심 결론 지지."
+ },
+ {
+  "id": "2013다200568-1",
+  "case": "2013다200568",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130822, decided := 20130822, claim := some 20111121, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "진실규명결정 2008. 11. 25.부터 약 2년 11개월 후인 2011. 11. 21. 소 제기로 망인 본인 위자료를 청구한 것은 상당한 기간 내이므로 시효항변은 권리남용. 원심 결론 지지(희생일은 판결문에 없음)."
+ },
+ {
+  "id": "2013다200568-2",
+  "case": "2013다200568",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20130822, decided := 20130822, claim := some 20120613, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "고유 위자료 청구권은 본인 위자료와 별개 권리로, 진실규명결정일 2008. 11. 25.부터 3년이 지난 2012. 6. 13.자 또는 2012. 7. 16.자 청구취지 변경으로 비로소 청구되었으므로 상당한 기간 내 권리행사가 아니어서 시효항변은 권리남용이 아님. 이를 배척한 원심 부분(원고 14, 15 부분 포함) 파기."
+ },
+ {
+  "id": "2012다203652-1",
+  "case": "2012다203652",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130823, decided := 20130823, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "정리위원회가 2008. 12. 30. 직권으로 희생자 확인 진실규명결정, 약 2년 11개월 후 소 제기는 상당한 기간 내이므로 시효항변은 권리남용이라는 원심 결론 지지(희생일·소 제기일 정확한 날짜는 판결문에 없음)."
+ },
+ {
+  "id": "2012다204273-1",
+  "case": "2012다204273",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130823, decided := 20130823, claim := some 20120314, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "진실규명결정 2009. 8. 18.부터 약 2년 6개월 후인 2012. 3. 14. 소 제기는 상당한 기간 내이므로 시효항변은 권리남용이라는 원심 결론 지지(희생일은 판결문에 없음)."
+ },
+ {
+  "id": "2012다204273-2",
+  "case": "2012다204273",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20130823, decided := 20130823, claim := some 20121030, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "원고 4 등은 진실규명결정일 2009. 8. 18.부터 3년이 지난 2012. 10. 30. 청구취지 변경으로 망 소외 1의 고유 위자료를 추가했으므로 상당한 기간 내 권리행사가 아니어서 시효항변이 정당. 원심 해당 부분 파기."
+ },
+ {
+  "id": "2013다23464-3",
+  "case": "2013다23464",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19501206, decided := 20130913, act := some 19501206, claim := some 20100628, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "국군에 의한 1950. 12. 6. 장교마을 주민 총살 등. 진실규명결정 2007. 7. 3.부터 3년 내인 2010. 6. 28. 소 제기한 부분은 상당한 기간 내 권리행사로 시효항변이 권리남용이라는 원심 결론 지지."
+ },
+ {
+  "id": "2013다23464-4",
+  "case": "2013다23464",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19501206, decided := 20130913, act := some 19501206, claim := some 20120629, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "진실규명결정일 2007. 7. 3.부터 3년을 훨씬 지난 2012. 6. 29. 항소이유서로 별개 청구를 추가했으므로 상당한 기간 내 권리행사가 아니어서 시효항변은 권리남용 아님. 원심 파기. act_date는 장교마을 사건일로 각 망인의 희생일은 판결문상 개별 확인되지 않음."
+ },
+ {
+  "id": "2013다23464-5",
+  "case": "2013다23464",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19501206, decided := 20130913, act := some 19501206, claim := some 20111014, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "2011. 10. 14. 준비서면(2011. 12. 1. 청구취지 확장)으로 비로소 추가되어 진실규명결정일 2007. 7. 3.부터 3년 경과 후이므로 시효항변은 권리남용 아님. 원심 파기."
+ },
+ {
+  "id": "2013다23464-6",
+  "case": "2013다23464",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19501206, decided := 20130913, act := some 19501206, claim := some 20100628, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고 5는 소장에서 호적 미기재 누이 1명을 청구했다가 2011. 10. 14.~12. 1. 누나 소외 3, 4로 변경. 적어도 1명에 관하여는 상당한 기간 내 권리행사가 아니나, 소장에서 누구를 청구했는지 특정할 수 없으므로 이를 가려 판단하라며 파기환송."
+ },
+ {
+  "id": "2013다205624-1",
+  "case": "2013다205624",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20130926, decided := 20130926, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고는 2000. 8. 19. 탄원서 제출 또는 2000. 11. 30. 부대 회신 이후에는 객관적 장애가 없었다는 원심 판단은 정당. 그러나 과거사위원회가 2009. 12. 15. 원고를 위법한 공권력 행사에 의한 인권침해 피해자로 확인한 진실규명결정은 국가가 시효를 원용하지 않을 태도를 보인 경우에 해당하므로, 결정 후 1년 6개월여 만의 소 제기가 상"
+ },
+ {
+  "id": "2013다206429-1",
+  "case": "2013다206429",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20130926, decided := 20130926, know := some 20090821, claim := some 20120110, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "군 의문사 진상조사위원회 2009. 8. 21. 진상규명결정 전까지 객관적 장애가 있었다는 원심 판단은 정당. 그러나 그로부터 3년 내인 2012. 1. 10. 소 제기했으므로 당연히 시효항변이 권리남용이라고 본 원심은 잘못이며, 상당한 기간을 시효정지에 준하는 단기간으로 할지 3년 범위에서 연장할지 심리하라며 파기환송. 사망일은 판결문에 없음."
+ },
+ {
+  "id": "2013다201844-2",
+  "case": "2013다201844",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19830719, decided := 20131212, act := some 19830719, claim := some 20120201, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "1983. 7. 19. 보안부대의 불법 체포·고문, 1984. 6. 8. 유죄 확정. 2009. 1. 19. 진실·화해위원회 진실규명결정, 2011. 1. 27. 재심판결(대부분 무죄) 확정까지 사실상 장애. 그로부터 6개월 내인 2011. 2. 15. 형사보상청구, 2011. 12. 19. 형사보상결정 확정 후 6개월 내인 2012. 2. 1. 소 제기하"
+ },
+ {
+  "id": "2013다202526-1",
+  "case": "2013다202526",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19730730, decided := 20131212, act := some 19730730, know := some 19730730, claim := some 20111206, knowUnknown := some false, stateMoney := some true, minorSexual := some false, abuse := some true",
+  "old_note": "불법구금·고문 후 1973. 7. 30.경 육군고등군법회의 유죄판결(act_date·know_date는 원심이 '그 당시 손해 및 가해자를 알았다'고 본 유죄판결일 '경'). 법률상 장애가 없어 단기 3년·장기 5년 시효가 완성되었다는 원심 판단은 정당. 그러나 2011. 6. 3. 재심무죄 확정 전까지 객관적 장애가 있었고 그 후 2011. 12. 6. "
+ },
+ {
+  "id": "2013다210220-1",
+  "case": "2013다210220",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20131212, decided := 20131212, claim := some 20120116, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "진실규명결정 2009. 1. 5.부터 3년을 넘긴 2012. 1. 16. 소 제기이므로 시효항변은 권리남용이 아님. 결정이 신청인에게 2009. 1. 21.경 통지되었더라도 달리 볼 것 아님. 상당한 기간 내 권리행사로 본 원심 파기(희생일은 판결문에 없음)."
+ },
+ {
+  "id": "2013다212646-1",
+  "case": "2013다212646",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20131226, decided := 20131226, know := some 20091021, claim := some 20121019, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "군의문사 진상규명위원회 2009. 10. 21. 진상규명결정으로 유족이 사망원인을 비로소 알았거나 알 수 있었고 그때까지 객관적 장애가 있었다는 판단은 정당. 그러나 3년 내인 2012. 10. 19. 소 제기면 당연히 상당한 기간 내라고 본 원심은 잘못이므로, 시효정지에 준하는 단기간으로 제한할지 3년 범위에서 연장할지 심리하라며 파기환송. 사망일은 판결"
+ },
+ {
+  "id": "2013다205341-1",
+  "case": "2013다205341",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19850916, decided := 20140116, act := some 19850916, claim := some 20120223, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "1985. 9. 16. 불법 체포·구금·고문, 1986. 7. 22.경 유죄 확정. 2008. 11. 18. 진실·화해위원회 진실규명결정, 재심무죄 확정 2011. 4. 14.까지 사실상 장애. 6개월 내 2011. 4. 27. 형사보상청구, 2011. 10. 10. 형사보상결정 후 6개월 내 2012. 2. 23. 소 제기로 상당한 기간 내 권리행사이므로"
+ },
+ {
+  "id": "2013다59081-2",
+  "case": "2013다59081",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20140213, decided := 20140213, know := some 20040426, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고는 2004. 4. 26.경 추간판탈출증 진단을 받을 때 그 발생과 교통사고와의 인과관계까지 인식하였다고 볼 여지가 충분하므로 그때부터 시효가 진행한다. 병원 상대 소송의 조정갈음결정 확정일에 비로소 알았다고 본 원심을 파기환송(시효완성 방향). 사고일·소 제기일은 판결문에 없음."
+ },
+ {
+  "id": "2012다67061-2",
+  "case": "2012다67061",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20140227, decided := 20140227, claim := some 20091222, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고들이 비용 지출 시 손해를 알았다고 보아 소 제기일 2009. 12. 22.부터 3년 전 이전 발생분의 시효 완성을 인정. 대법원은 불공정거래행위 해당 여부는 일반인이 쉽게 알 수 없어 비용 지출 당시 손해배상을 소구할 수 있다는 사실을 현실적·구체적으로 인식했다고 단정할 수 없다며 파기. 개별 비용 지출일은 판결문에 없음."
+ },
+ {
+  "id": "2013다209831-1",
+  "case": "2013다209831",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19800814, decided := 20140227, act := some 19800814, claim := some 20120215, stateMoney := some true, minorSexual := some false, abuse := some true",
+  "old_note": "1980. 8. 14.경 중앙정보부 불법 체포·고문, 1982. 5. 25. 사형 확정, 1985. 10. 31. 집행. 재심무죄 확정 2011. 2. 24.까지 사실상 장애. 6개월 내 2011. 3. 14. 형사보상청구, 2011. 9. 27. 형사보상결정 확정 후 6개월 내 2012. 2. 15. 소 제기로 상당한 기간 내 권리행사이므로 시효항변은 권"
+ },
+ {
+  "id": "2013다217467-3",
+  "case": "2013다217467",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19500808, decided := 20140529, act := some 19500808, claim := some 20120726, stateMoney := some true, pastHistory := some true, minorSexual := some false, abuse := some true",
+  "old_note": "망 소외 4는 음력 1950. 6. 25.(양력 1950. 8. 8.) 연행 후 총살(제적부 사망일 1950. 9. 8.; act_date는 연행일). 2009. 11. 3. 진실규명결정 후 약 2년 8~10개월 뒤인 2012. 7. 26. 또는 2012. 9. 10. 소 제기는 상당한 기간 내이므로 시효항변은 권리남용이라는 원심 지지."
+ },
+ {
+  "id": "2012다6035-3",
+  "case": "2012다6035",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20140820, decided := 20140820, claim := some 20091208, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "피고는 2000. 5. 31.경부터 계속 침해. 소 제기일 2009. 12. 8.부터 3년 전(2006. 12. 8. 이전)에 발생한 침해로 인한 손해배상청구권은 3년 단기시효로 소멸하고, 그 이후 발생분은 소멸하지 않았다는 원심 판단을 지지(계속적 불법행위는 각 손해를 안 때부터 각별로 진행). 이후 발생분은 시효 미완성."
+ },
+ {
+  "id": "2012다37343-2",
+  "case": "2012다37343",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20140904, decided := 20140904, claim := some 20091230, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 보건복지부장관의 급여중지 지시 공문을 받은 2006. 9. 29.경 손해 및 가해자를 알았다고 보아 그로부터 3년이 넘은 2009. 12. 30. 소 제기로 시효 완성 판단. 대법원은 식약청 발표와 일시적 급여중지 공문만으로는 가담자·위법행위 내용·손해의 확정적 발생을 현실적·구체적으로 인식했다고 볼 수 없다며 파기."
+ },
+ {
+  "id": "2013다215843-2",
+  "case": "2013다215843",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20050301, decided := 20140904, act := some 20050301, know := some 20090326, claim := some 20110909, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "공정위 처분의 취소소송이 다투어지는 동안은 인식 부족, 공동행위자 1인의 행정소송 판결 확정시 인식. 신용카드사들은 2009. 3. 26., VAN사들은 2009. 8. 27.부터 3년 진행, 2011. 9. 9. 소 제기로 시효 미완성. act_date는 인하 수수료 지급 개시 2005. 3.(일자 추정)."
+ },
+ {
+  "id": "2007나4288-3",
+  "case": "2007나4288",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19440901, decided := 20090203, act := some 19440901, claim := some 20000501, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "반인도적 전쟁범죄 관련 채권이라는 사정만으로 시효 적용을 배제할 수 없고, 불법행위일은 물론 국교정상화일(1965. 6. 22.)이나 1974. 8.경부터 기산해도 10년이 지나 2000. 5. 1. 소 제기 전에 시효 완성. 청구권협정·일본 국내법은 법률상 장애사유가 아니어서 2005. 8. 26. 기산 주장 배척, 피고 태도만으로 권리남용 아님. act"
+ },
+ {
+  "id": "63다626-1",
+  "case": "63다626",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19590613, decided := 19631107, act := some 19590613, know := some 19591210, claim := some 19621210, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "가처분집행(1959.6.13.)으로 인한 손해는 피보전권리 부존재가 재판상 확정된 것을 안 때부터 시효가 진행한다. 이의소송 승소판결(1959.12.10.)이 즉일 확정되었다고 가정하더라도 1959.12.11.부터 3년이 진행하고, 1962.12.10. 소 제기로 시효 완성 전 청구가 있었으므로 시효항변은 이유 없다. 원심의 판단유탈은 결과에 영향이 없다고"
+ },
+ {
+  "id": "64다1696-1",
+  "case": "64다1696",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19590903, decided := 19650504, act := some 19590903, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 구속일(1959.9.3.)에 손해 및 가해자를 알았다고 보아 시효 완성을 인정했으나, 대법원은 '손해를 안 날'은 가해행위가 불법행위임을 안 때로서 무죄판결 확정시로 봄이 타당하다며, 원고 대리인의 진술 취지를 밝혀 기산일을 확정하지 않은 심리미진을 이유로 파기하였다."
+ },
+ {
+  "id": "65다924-1",
+  "case": "65다924",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19580202, decided := 19650907, act := some 19580202, know := some 19580202, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고들이 1963.4.경 군법회의 기록을 보고서야 군인의 직무상 과실임을 알았다고 보아 시효항변을 배척했으나, 대법원은 운전사가 사람을 치어 사망케 한 경우 특단의 사정이 없는 한 사고 당일 손해 발생을 알았고, 가해자가 해병대 군인으로 군용차 운전 중 사고를 낸 사실을 안 이상 국가를 상대로 한다는 법률을 몰랐더라도 그날 가해자를 알았다고 하여 피"
+ },
+ {
+  "id": "66다615-1",
+  "case": "66다615",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19450501, decided := 19660609, act := some 19450501, know := some 19470501, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고가 1947.5.1. 손해 및 가해자를 알았고 불법행위시(1945.5.1.)부터 기산해도 시효가 완성되었다고 보았다. 대법원은 소유권이 상실되었다면 최초에 안 때부터 전부에 대해 시효가 진행하나, 소유권이 상실되지 않았다면 불법점거는 계속적 불법행위로서 나날이 발생하는 손해마다 별개로 시효가 진행한다며, 소유권 상실 여부 심리와 석명을 하지 않은"
+ },
+ {
+  "id": "66다1051-2",
+  "case": "66다1051",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19580501, decided := 19660920, act := some 19580501, know := some 19580501, claim := some 19621127, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고가 1961.7.경 고소를 제기한 때 가해자를 알았다고 보아 시효항변을 배척했으나, 대법원은 특별한 사정이 없는 한 피고가 지분권을 침해하기 시작한 당시(청구 기간 시작 1958.5.1.) 이미 가해자를 알았다고 봄이 상당하다며 원심을 파기하였다. 1962.11.27. 제소 기준 3년이 지난 부분은 시효 소멸 방향이다(전부가 아닌 일부 기간 손해"
+ },
+ {
+  "id": "68다1896-2",
+  "case": "68다1896",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19681203, decided := 19681203, know := some 19620718, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고는 1962.7.18. 법원 통지를 받음으로써 손해 발생과 가해자를 알았다. 법무부장관의 배상청구 기각결정은 법률적 의견에 불과하여 손해 인식에 영향이 없고, 결정 송달일(1963.7.2.)부터 대법원 판결 선고(1966.2.22.)까지 시효가 정지되었다는 주장도 민법상 시효정지사유가 아니어서 배척하였다. 법무부장관 결정이 별도 불법행위라는 예비적 주장"
+ },
+ {
+  "id": "69다597-1",
+  "case": "69다597",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19700414, decided := 19700414, know := some 19641210, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고가 늦어도 1964.12.10. 손해와 가해자(피고 회사)를 알았다고 인정하고 1965.6.12.에 알았다는 원고 주장을 배척하였다. 대법원은 단기시효는 형사판결 확정시가 아니라 손해 및 가해자를 안 날부터 진행하고, 재판상 일부청구는 나머지 부분의 시효를 중단하지 않아 나머지 청구 시에 비로소 중단된다며 원심을 수긍하였다(나머지 청구 부분 시효"
+ },
+ {
+  "id": "70다452-2",
+  "case": "70다452",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19641124, decided := 19700526, act := some 19641124, know := some 19650402, claim := some 19680305, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "피해자가 1964.11.24. 갱내 일산화탄소 중독으로 1965.4.2. 사망하였으므로 사망일이 손해를 안 날이고, 1968.3.5. 소 제기는 3년 내이어서 단기시효가 완성되지 않았다는 원심 판단을 수긍하였다."
+ },
+ {
+  "id": "70다269-1",
+  "case": "70다269",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19650925, decided := 19710406, act := some 19650925, claim := some 19681109, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심이 산재보험 심사청구 인용일을 안 날로 본 것은 잘못이나, 손해를 안다는 것은 가해행위가 불법행위임을 아는 것이고 사인이 판명되지 않는 한 사망일에 알았다고 볼 수 없으며, 안 시기는 시효를 주장하는 피고가 입증해야 하는데 입증이 없고, 원고 주장 1965.11.10.(사인 규명)부터 보더라도 1968.11.9. 소 제기는 3년 내이므로 시효항변 배척 "
+ },
+ {
+  "id": "73다1501-2",
+  "case": "73다1501",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19670920, decided := 19740115, act := some 19670920, know := some 19670920, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고가 골절상을 입은 1967.9.20.(늦어도 재골절된 1968.6.12.)에 손해를 알았다고 인정했고 대법원은 이를 정당하다고 보아 신체감정일(1971.6.10.) 기산 주장, 치료기간 중 불법행위 계속 주장을 배척하였다. 1967.9.22.자 각서를 채무승인으로 보더라도 시효 소멸 판단에 영향이 없다. '가해자'는 손해배상청구의 상대방이 될 자"
+ },
+ {
+  "id": "74다3-2",
+  "case": "74다3",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19610506, decided := 19740726, act := some 19610506, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고들이 부동산을 매수한 때부터 기산하여 시효 미완성으로 보았으나, 대법원은 불법행위가 있은 날부터 기산해야 하고 적어도 상환완료를 원인으로 한 소유권이전등기일(1961.5.6., 다른 부동산은 1963.1.21.)을 기준으로 하더라도 예산회계법상 5년 경과 후 소가 제기되었다며 파기하였다. act_date는 가장 이른 등기완료일이다."
+ },
+ {
+  "id": "74다647-1",
+  "case": "74다647",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19620122, decided := 19741022, act := some 19620122, claim := some 19720817, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고가 농지를 매수한 1967.12.5.부터 기산하였으나, 대법원은 위법 농지분배처분은 상환완료(1962.1.22.)로 종료되었고 그로부터 10년이 지난 1972.8.17. 소가 제기되어 민법 제766조 제2항으로 소멸하였으며, 원심 취지가 1967.12.5.에 손해와 가해자를 알았다는 것이라면 예산회계법 5년을 기다릴 것 없이 3년 단기시효로 소멸"
+ },
+ {
+  "id": "76다2520-1",
+  "case": "76다2520",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19740226, decided := 19770222, act := some 19740226, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 공매에 의한 최초 소유권이전등기일(1970.1.15.)부터 예산회계법상 5년이 지나 시효 소멸했다고 보았으나, 대법원은 행정처분의 공정력 때문에 손해는 공매처분 취소 행정소송 판결이 확정된 때(1974.2.26.) 비로소 발생하므로 그때가 기산점이라며 파기하였다."
+ },
+ {
+  "id": "76다1356-2",
+  "case": "76다1356",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19720314, decided := 19770308, act := some 19720314, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 퇴직일(1974.11.18.)부터 시효가 진행한다고 보았으나, 대법원은 '손해를 안다'는 것은 손해발생을 예견할 수 있을 때를 포함하고 원고가 평생불구로 퇴직을 예견할 수 있었던 것으로 보이므로 그 시점을 심리해야 한다며 파기하였다."
+ },
+ {
+  "id": "76다256-1",
+  "case": "76다256",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19681217, decided := 19770322, act := some 19681217, know := some 19750422, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 환지공고일(1968.12.17.)에 손해를 알았다고 보아 단기시효 완성을 인정했으나, 대법원은 어떤 법률적 원인으로 청구할 수 있는지 판례가 귀일되지 않은 경우 이를 불법행위로 본 대법원 전원합의체 판결 선고일(1975.4.22.)에 알았다고 해야 한다며, 그날을 기준으로 시효 완성 여부를 다시 판단하라고 파기환송하였다."
+ },
+ {
+  "id": "76다2008-1",
+  "case": "76다2008",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19691218, decided := 19770607, act := some 19691218, claim := some 19730108, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 환지처분공고일(1969.12.18.)에 손해를 알았다고 보아 1973.1.8. 제소는 3년 경과 후라며 청구를 배척했으나, 대법원은 손해를 안 날은 불법행위로 인한 손해임까지 현실적·구체적으로 안 때이고, 이러한 경우 불법행위 책임을 인정한 1975.4.22. 판례변경 전에는 위법성을 인식하기 어려우며 안 시기는 시효이익 주장자가 입증해야 한다며, "
+ },
+ {
+  "id": "76다1778-1",
+  "case": "76다1778",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19770928, decided := 19770928, know := some 19711021, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고(대한민국, 철도청)는 형사사건 공소제기일(1971.10.21.)에 비로소 가해자와 손해를 알았다는 원심 인정을 수긍하였다. 피고들은 시효를 주장만 하고 입증하지 않았고, 수사권한이 없는 원고 공무원이 불법행위 종료 즉시나 수사 착수 시에 알았다고 볼 근거가 없다고 하여 시효항변 배척을 유지하였다. 소 제기일은 판결문에 나타나지 않는다."
+ },
+ {
+  "id": "79다586-2",
+  "case": "79다586",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19790626, decided := 19790626, claim := some 19760621, knowUnknown := some true, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "피고는 1971.11.10. 또는 1973.6.1.경 원고가 손해를 알았다고 주장했으나, 원심은 말소소송 판결 확정(1973.6.22. 이후) 때 손해를 확실히 알았다고 보아 1976.6.21. 제소는 3년 내라고 하였다. 대법원은 안 날은 불법행위로 인한 손해임을 현실적·구체적으로 안 때이고 시효이익 주장자가 입증해야 하는데 제소일부터 역산 3년 이전에 "
+ },
+ {
+  "id": "80다1713-2",
+  "case": "80다1713",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19720119, decided := 19810113, act := some 19720119, know := some 19760622, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 파면처분 무효확인 소송이 대법원에서 원고 승소로 확정된 1976.6.22.에 비로소 손해를 알았다고 보아, 1972.5. 효력정지가처분 신청 시에 알았음을 전제로 한 피고의 시효항변을 배척했고 대법원은 이를 수긍하였다."
+ },
+ {
+  "id": "80다2150-1",
+  "case": "80다2150",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19760624, decided := 19810707, act := some 19760624, know := some 19790221, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고 1은 사고(1976.6.24.) 후 완치 판정을 받고 재취업했으나 통증이 악화되어 1979.2.21. 진단으로 고관절 운동제한이 영구적으로 악화된 것이 판명되었다. 부상 당시 이를 예견할 수 없었으므로 그날 확대된 손해를 알았다고 본 원심을 수긍하여 피고의 상고를 기각하였다. 소 제기일은 판결문에 나타나지 않는다."
+ },
+ {
+  "id": "81다1071-1",
+  "case": "81다1071",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19770731, decided := 19811124, act := some 19770731, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "공무원이 서류를 위조해 1960.12.23. 상환완료 등기를 마친 뒤 원고가 순차 취득했고, 국가가 1973.7.23. 말소등기 소송을 제기해 1977.7.31. 승소 확정되었다. 대법원은 소멸시효는 말소소송 제기시가 아니라 국가 승소 판결 확정시부터 진행한다는 원심을 수긍하였다. 상환완료일 기준 10년 경과 주장은 적법한 상고이유가 아니라고 하였다."
+ },
+ {
+  "id": "84다552-2",
+  "case": "84다552",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19850409, decided := 19850409, know := some 19820920, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고는 1981.1.21. 퇴원 후 예상치 못한 후유증으로 1982.9.20. 재입원하였고, 재입원 치료비와 향후 성형수술비는 예견할 수 없던 새로운 손해로서 재입원시에 비로소 알게 되어 그때부터 시효가 진행한다는 원심을 수긍하였다. 사고일과 소 제기일은 판결문에 명시되지 않았다."
+ },
+ {
+  "id": "85다402-1",
+  "case": "85다402",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19851008, decided := 19851008, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고는 가해자에 대한 형사판결 확정시부터 시효가 진행한다고 주장했으나, 대법원은 단기시효는 손해 및 가해자를 안 날부터 진행하고 형사판결 확정 여부와 무관하다며 상고를 기각하였다(원심의 시효 완성 판단 유지로 보이나 구체적 날짜는 판결문에 없다). 소액사건심판법상 적법한 상고이유도 아니라고 하였다."
+ },
+ {
+  "id": "83다카2022-1",
+  "case": "83다카2022",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19860819, decided := 19860819, know := some 19770913, claim := some 19800801, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 말소청구 소장부본 송달시(늦어도 1976.10.28. 이전)에 손해를 알았다고 보아 1980.8.경 배상신청 전에 3년이 지났다고 했으나, 대법원은 취소판결 자체로 원고 등기가 당연히 말소되는 것이 아니므로 말소청구소송에서 원고 패소가 확정된 1977.9.13.에 비로소 손해를 알았고, 그로부터 3년 내인 1980.8.경 배상신청 후 이 사건 청구에"
+ },
+ {
+  "id": "86다카536-1",
+  "case": "86다카536",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19861223, decided := 19861223, know := some 19820120, claim := some 19850202, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "1차 신체감정서(1982.1.20.)로 두개골 성형수술과 일정 기간 항경련제 투여 필요가 이미 밝혀졌으므로 특단의 사정이 없는 한 그 손해는 1982.1.20.경 알았고 1985.2.2. 제소 시 3년이 지났다. 피고가 1981.9.4.만 기산일로 주장했다고 단정하고 이를 심리하지 않은 원심은 법리오해·심리미진으로 파기되었다."
+ },
+ {
+  "id": "86다카536-2",
+  "case": "86다카536",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19861223, decided := 19861223, know := some 19821115, claim := some 19850202, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "1차 감정 후 상당 기간이 지나 시행한 2차 감정(1982.11.15.)에서 1차 감정으로는 도저히 예견할 수 없을 정도로 중한 후유증이 밝혀졌으므로 추가 손해는 그때 비로소 안 새로운 손해이고, 이 부분 시효항변을 배척한 원심 결론은 정당하다고 하였다."
+ },
+ {
+  "id": "85다카693-3",
+  "case": "85다카693",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19801027, decided := 19881011, act := some 19801027, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "시효 기산일은 피해자의 등기가 현실적으로 말소될 것이 확실시되어 손해의 결과 발생이 현실화된 때, 즉 국가가 제기한 말소등기소송이 국가 승소로 확정된 때(1980.10.27. 및 1981.11.6.)이므로 피고의 시효항변을 배척한 원심이 정당하다고 하였다. 소장 송달 익일이 1981.3.29.로서 그 직전에 소가 제기되었다. 말소등기 미경료·계속 사용 중이"
+ },
+ {
+  "id": "87다카2005-1",
+  "case": "87다카2005",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19830911, decided := 19881227, act := some 19830911, know := some 19860331, claim := some 19861117, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 사고일(1983.9.11.)부터 시효가 진행한다고 보아 1986.8.6. 소 제기시 청구한 300만 원을 넘는 1986.11.17. 확장 부분이 시효 소멸했다고 했으나, 대법원은 노동능력상실 원인이 된 후유증은 사고 당시는 물론 1984.1.12. 중간치료 당시에도 판명하기 어려웠고 1986.3.31. 치료종결 당시 판명되었으므로 그때 손해를 알았다"
+ },
+ {
+  "id": "89다카2285-3",
+  "case": "89다카2285",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19890912, decided := 19890912, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 손해를 안 날은 그 행위가 불법행위를 구성한다는 사실까지 안 날이라고 하고, 환송판결이 원고에게 송달된 날 비로소 지점장의 행위가 불법행위임을 알았다고 인정하여 시효항변을 배척했으며 대법원은 이를 수긍하였다. 송달일·소 제기일은 판결문에 나타나지 않는다."
+ },
+ {
+  "id": "88다카32371-3",
+  "case": "88다카32371",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19890926, decided := 19890926, know := some 19870707, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "담당대리의 진의 아닌 행위는 이례적이고 형사판결도 예금계약 유효를 전제했으며, 대법원 1987.7.7. 선고 86다카1004 판결로 비로소 예금계약 성립이 부정되었으므로, 원고들은 그 판결이 있은 때 위법성과 손해 발생을 인식했다고 보아 수기통장 신고일(1983.8.25.경)부터 시효가 진행한다는 피고 항변을 배척한 원심을 수긍하였다."
+ },
+ {
+  "id": "89다카6584-1",
+  "case": "89다카6584",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19830921, decided := 19890926, act := some 19830921, claim := some 19870502, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 사고 직후 또는 늦어도 증거보전 현장검증이 있은 1983.12.경 손해와 가해자를 알았다고 보아 1987.5.2. 제소 전 시효가 완성되었다고 했으나, 대법원은 피해자 원고 박보순이 도리어 가해자로 형사소추를 받고 있었으므로 그에 대한 무죄(본건은 1986.12.5. 항소심 공소기각 판결, 그 후 확정)판결이 확정된 때가 '가해자를 안 날'이라며 파"
+ },
+ {
+  "id": "88다카32500-2",
+  "case": "88다카32500",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19891114, decided := 19891114, know := some 19870313, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "국가배상법 제2조 제1항 전단 사건에는 같은 법 제8조로 민법 제766조 단기시효가 적용되고, 가해자를 안다는 것은 가해 공무원과 국가·지자체 사이의 공법상 근무관계와 직무집행 관련성을 인식하는 것이다. 원고가 피고가 배상청구 상대방이라는 사실을 구체적으로 안 것은 허가취소 관련 항소심판결을 송달받은 1987.3.13.경이고 그로부터 3년 내 제소되어 시효"
+ },
+ {
+  "id": "88다카25168-1",
+  "case": "88다카25168",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19860801, decided := 19900112, act := some 19860801, know := some 19860801, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "피고는 동일인 증명 발급(1976.1.20.) 또는 경정등기(1976.1.22.)부터 10년이 지났다고 항변했으나, 가해행위와 현실적 손해 발생 사이에 시간적 간격이 있는 경우 '불법행위를 한 날'은 손해의 결과 발생이 현실화된 때로서 근저당권설정등기 말소판결이 확정된 때(1986.8.경)이고, 단기시효의 손해를 안 날도 그 확정시라며 시효항변 배척을 수긍"
+ },
+ {
+  "id": "90다카17153-2",
+  "case": "90다카17153",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19840531, decided := 19901113, act := some 19840531, know := some 19840718, claim := some 19880725, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 불법행위일(1984.5.31.)부터 3년으로 소멸했다고 했으나, 대법원은 원고가 다른 토지 가등기 말소소송을 제기한 1984.7.18.경 강박상태에서 벗어나 강박행위의 위법성을 알고 소를 제기할 수 있었으므로 그날이 기산일이라고 하면서도, 그로부터 3년이 지난 1988.7.25. 제소로 청구권이 소멸했다는 결론은 정당하다고 하였다."
+ },
+ {
+  "id": "90다16474-2",
+  "case": "90다16474",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19730704, decided := 19910222, act := some 19730704, claim := some 19880903, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "손해는 환지처분 공고일(1973.7.4.)이 종료한 때 발생하므로 그 다음날부터 민법 제766조 제2항의 10년 시효가 진행하고, 1988.9.3. 제소는 10년 경과 후여서 청구권이 소멸했다. 원심이 공고일부터 기산한 것은 잘못이나 결과에 영향이 없다. 시효항변 수용이 헌법위반이라는 주장도 배척하였다."
+ },
+ {
+  "id": "90다8152-2",
+  "case": "90다8152",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19790811, decided := 19910322, act := some 19790811, know := some 19860819, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "인감명의인이 1984.12.25. 배서·근저당설정 사실이 없다고 통보한 것만으로는 공무원의 부정발급을 알았다고 볼 수 없고, 원고가 명의인을 상대로 한 물품대금 소송에서 패소가 확정된 1986.8.19. 비로소 불법행위를 확정적으로 알았다는 원심을 수긍하였다. 소 제기일은 판결문에 나타나지 않는다."
+ },
+ {
+  "id": "90다11554-2",
+  "case": "90다11554",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19800808, decided := 19910712, act := some 19800808, know := some 19800901, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 1988.12.경 국회 청문회 때 비로소 불법행위임을 알았다며 시효항변을 배척했으나, 대법원은 원고 1이 불법행위 요건사실을 의원면직처분 시(1980.8.8.)에 이미 알았고 손해 발생은 각 일실급료·퇴직금 지급일(1980.9.1.~1982.9.26. 정년)에 알았으며 청문회로 안 것은 이면사정에 불과하다고 하여, 시효는 각 지급일부터 진행한다고 보"
+ },
+ {
+  "id": "92다2011-1",
+  "case": "92다2011",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19820610, decided := 19920414, act := some 19820610, know := some 19860120, claim := some 19890519, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고는 1982.6.10. 부상, 이후 골수염 치료를 계속했는데, 늦어도 1986.1.20.(백병원 통원치료 종료)에는 손해 발생을 알았고 청구한 손해(1986.1.31.까지 일실수입)도 예상 못한 새로운 손해가 아니므로, 3년 경과 후인 1989.5.19. 제기된 소의 청구권은 시효소멸하였다는 원심을 수긍하였다. 피고의 시효이익 포기도 인정하지 않았다."
+ },
+ {
+  "id": "91다40146-2",
+  "case": "91다40146",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19840508, decided := 19920612, act := some 19840508, know := some 19851001, claim := some 19900820, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 발행인 상대 어음금청구 패소판결 확정일(1990.3.27.)에 비로소 손해를 알았다며 시효항변을 배척했으나, 대법원은 어음금소송에서 원고가 1985.10.경 피고의 사용자책임을 주장한 점 등에 비추어 늦어도 1985.10.경 손해 및 가해자를 알았다고 보아, 1990.8.20. 소 제기 시 3년이 지났다는 취지로 파기환송하였다. 안 날은 '1985."
+ },
+ {
+  "id": "92다28365-2",
+  "case": "92다28365",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19891221, decided := 19921113, act := some 19891221, know := some 19891221, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "공무원의 사무착오(1968.10.28.경)로 손해가 생겼으나, 원고는 소유권이전등기 등 청구소송(87가단2448)의 패소판결이 확정된 1989.12.21.에 비로소 토지 소유권을 확정적으로 취득할 수 없게 되었으므로 소멸시효는 그 판결확정일부터 진행한다는 원심을 수긍하고 피고 국가의 상고를 기각하였다. 소 제기일은 판결문에 나타나지 않으며, 국가 상대 금전"
+ },
+ {
+  "id": "92다29924-2",
+  "case": "92다29924",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19850920, decided := 19921208, act := some 19850920, claim := some 19860805, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 1990.3.27.자 신체감정결과 고지 시 손해 전부를 알았다며 항변을 배척하였고, 대법원은 그 기산점 판단(감정회보 취지 미심리)은 잘못이라 하면서도, 1986.8.5. 소장이 신체감정 후 확장을 전제로 한 일부청구여서 소 제기로 인한 시효중단 효력이 손해배상채권 전부에 미치므로 1991.8.29. 확장 부분도 시효완성되지 않았다고 보아 결론을 유"
+ },
+ {
+  "id": "92다42583-1",
+  "case": "92다42583",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19860928, decided := 19921208, act := some 19860928, know := some 19860928, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고 1이 1986.9.28. 사고로 중상을 입은 이상 비뇨기과적 후유증 외의 장해로 인한 손해는 사고 당시 알았으므로 그때부터 시효가 진행하여 소멸하였다는 원심을 수긍하였다(1987.3.5.부터 기산될 수 있는 듯한 원심 설시는 결과에 영향 없음). 소 제기일은 판결문에 없음."
+ },
+ {
+  "id": "92다42583-2",
+  "case": "92다42583",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19860928, decided := 19921208, act := some 19860928, know := some 19871024, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "비뇨기과적 후유증은 사고 당시 예상할 수 없었고 1987.10.24.경 판명되었으므로 그때 비로소 손해를 알았고 시효는 그때부터 진행한다는 원심을 수긍하여 피고 상고를 기각하였다."
+ },
+ {
+  "id": "93다1770-2",
+  "case": "93다1770",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19850320, decided := 19930629, act := some 19850320, know := some 19850320, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "피보험자 강진용달은 특별한 사정이 없는 한 사고 당시(1985.3.20.) 손해 및 가해자를 알았으므로 그 손해배상청구권은 사고 다음날부터 3년이 경과한 1988.3.21. 시효로 소멸하였고, 보험자는 이를 대위할 수 없다는 원심을 수긍하였다. 보험자대위로 취득한 권리는 보험금 지급 시부터 10년 시효의 특별한 권리라는 상고논지를 배척하였다. 소 제기일은 "
+ },
+ {
+  "id": "93다357-1",
+  "case": "93다357",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19810529, decided := 19930727, act := some 19810529, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "1981.5.29. 사고로 입은 요추 추간판탈출증의 후유장해는 상해 부위·정도, 치료 경과, 후유증이 대부분 생기는 점 등에 비추어 사고일 당시 현실화되었다고 보아 제766조 제2항의 10년 시효가 1981.5.29.부터 진행하여 완성되었다는 원심을 수긍하였다. 장기시효는 피해자가 후유장해 발생을 예상할 수 있었는지와 무관하게 진행한다. 소 제기일은 판결문"
+ },
+ {
+  "id": "93다357-2",
+  "case": "93다357",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19810529, decided := 19930727, act := some 19810529, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "피고 회사가 1990.1.29.경 재요양신청서, 1990.6.경 평균임금개정신청서, 1990.9.14. 장해보상청구서에 사업주 증명을 해 준 것은 산재보험법 시행령에 따른 증명·조력에 불과하여 손해배상채무 승인으로 볼 수 없어 시효중단이 없다는 원심을 수긍하였다."
+ },
+ {
+  "id": "92다3298-2",
+  "case": "92다3298",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19930824, decided := 19930824, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "원고들은 불법행위 요건사실을 해임발령 시 이미 알았고 손해발생은 각 일실급료·퇴직금 지급일에 알았으므로 시효는 그 지급일부터 진행한다는 원심(시효완성 취지)을 수긍하였다(90다11554 참조). 피고공사가 직원에게만 보상하고 임원인 원고들에게 보상하지 않았어도 신의칙 위반이 아니라고 하였다. 해임발령일·소 제기일은 판결문에 없음."
+ },
+ {
+  "id": "93다23879-1",
+  "case": "93다23879",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19880912, decided := 19930827, act := some 19880912, know := some 19880912, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "사고가 피고 회사 시공 작업 중 발생하고 감독자·원인 제공 근로자·피해자 모두 피고 회사 근로자였으므로 피해자는 사고 당시(1988.9.12.) 손해와 가해자를 구체적으로 인식하였고, 도급인 상대 소송 패소판결 선고일(1991.4.26.)에 비로소 알았다는 주장은 배척되었다. 소는 사고일부터 3년이 지난 후 제기되어 시효소멸하였다는 원심을 수긍하였다(소 제"
+ },
+ {
+  "id": "93다55845-1",
+  "case": "93다55845",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19940125, decided := 19940125, know := some 19880628, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "대법원이 1988.6.28. 명패 고안이 원고 실용신안권의 권리범위에 속한다며 특허청 심결을 파기환송한 때 원고가 침해 사실과 손해 및 가해자를 현실적·구체적으로 알았다고 본 원심(시효소멸 취지)을 수긍하였다. 피고 1의 5,000만 원 배상 약정 주장도 배척되었다. 침해행위일·소 제기일은 판결문에 없음."
+ },
+ {
+  "id": "93다59304-2",
+  "case": "93다59304",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19861201, decided := 19940426, act := some 19861201, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고 1(1986.11.28. 출생)은 1986.12.1. 호흡중단 후 1987.12. 뇌성마비로 판명되었다. 모가 1988.6.17. 의사를 업무상과실치상죄로 고소한 사실만으로는 인과관계와 과실을 알았다고 할 수 없으므로(고소는 불기소처분), 그때부터 3년 경과 후 제기된 소의 청구권이 시효소멸하였다는 피고들의 항변을 배척한 원심을 수긍하였다. 소 제기일"
+ },
+ {
+  "id": "92다22831-1",
+  "case": "92다22831",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19940729, decided := 19940729, know := some 19900209, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고들은 면직처분무효확인 판결이 확정된 1990.2.9.에 손해를 알았다고 보아 피고 은행의 소멸시효항변을 배척한 원심을 수긍하였다. 면직처분일·소 제기일은 판결문에 없음."
+ },
+ {
+  "id": "94다16359-1",
+  "case": "94다16359",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19880904, decided := 19950203, act := some 19880904, claim := some 19921202, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 사고일(1988.9.4.)에 손해와 가해자를 알았고 예견 불가능한 새 손해의 증거가 없다며 1992.12.2. 제기된 소의 청구를 시효소멸로 모두 기각했으나, 대법원은 척골 신경지연마비 후유증이 1990.12.에야 판명되었고 1988.10.22. 진단 시에는 증세가 없었으므로 사고 당시 예상할 수 없었을 여지가 있다며 증세 발현 시기·원인을 더 심리"
+ },
+ {
+  "id": "94다30263-1",
+  "case": "94다30263",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19950210, decided := 19950210, claim := some 19910724, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "소 제기(1991.7.24.) 약 9년 전 교통사고로 뇌를 심하게 다친 원고는 1989.경까지 인식·판단능력이 정상인에 훨씬 못 미쳐 부상 사실을 알았더라도 손해 및 가해자를 현실적·구체적으로 인식하였다고 할 수 없으므로, 소 제기 3년 전에 이미 알았음을 전제로 한 피고의 시효항변을 배척한 원심을 수긍하였다. 사고일은 '약 9년 전'으로만 기재되어 act"
+ },
+ {
+  "id": "94다13435-2",
+  "case": "94다13435",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19870119, decided := 19950630, act := some 19870119, claim := some 19891023, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "피고는 학교설립 불승인일(1979.7.23.)부터 10년이 지나 1989.10.23. 소가 제기되었다고 주장했으나, 불법행위 시점은 토지를 제3자에게 매도·이전등기하여 환매권을 상실시킨 때(1987.1.19.)이므로 주장은 이유 없고, 원심의 판단누락은 결과에 영향이 없다고 하였다."
+ },
+ {
+  "id": "94다13435-3",
+  "case": "94다13435",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19870119, decided := 19950630, act := some 19870119, claim := some 19891023, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고들이 매도 당시 토지를 돌려달라고 요구한 것만으로 손해발생을 알았다고 보기 어렵고(입증책임은 시효이익 주장자), 나아가 1989.10.23. 환매권에 기한 소유권이전등기청구 소 제기가 기본적 권리관계에 관한 재판상 청구로서 시효를 중단시켰으므로, 1990.11.15. 예비적으로 추가된 손해배상청구는 시효완성되지 않았다는 원심을 수긍하였다."
+ },
+ {
+  "id": "95다32228-1",
+  "case": "95다32228",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19910702, decided := 19951110, act := some 19910702, know := some 19911114, claim := some 19941109, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 사고일(1991.7.2.)을 기산점으로 보고 1994.11.9. 제기된 소의 청구권이 시효소멸하였다고 했으나, 대법원은 초진 시 의사로부터 사고와 무관하다는 진단을 받은 흉추부 압박골절 손해는 정밀검사 결과가 나온 1991.11.14.에 비로소 알았다고 보아야 하므로 3년이 경과하지 않았다며 파기환송하였다."
+ },
+ {
+  "id": "95다30352-1",
+  "case": "95다30352",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19951114, decided := 19951114, claim := some 19911205, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "회계서류 조작에 의한 횡령은 상당한 조사를 해야 밝혀지므로, 1988.가을 교사 농성, 1988.10.말 교육위 감사반 파견, 1988.11.7. 검찰 고발, 1988.11.8. 이사장 사임 등만으로는 원고 법인 이사장이 소 제기 시부터 역산 3년이 되는 1988.12.5.까지 횡령 사실을 구체적·현실적으로 인식하였다고 볼 수 없다는 원심을 수긍하였다. c"
+ },
+ {
+  "id": "95다33450-1",
+  "case": "95다33450",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19910528, decided := 19960823, act := some 19910528, know := some 19940622, claim := some 19940806, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 사고일(1991.5.28.)에 손해 및 가해자를 알았다며 1994.8.6. 제기된 소의 청구권이 시효소멸하였다고 했으나, 대법원은 가해자의 허위진술로 원고 측 운전자가 과실이 더 크다며 기소되고 가해자가 위증까지 한 상황에서는 손해배상청구가 사실상 불가능하였으므로 위증 유죄판결이 확정된 때(1994.6.22. 선고, 그 무렵 확정)부터 시효가 진행한"
+ },
+ {
+  "id": "94다22927-3",
+  "case": "94다22927",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19961219, decided := 19961219, stateMoney := some true, minorSexual := some false, abuse := none",
+  "old_note": "원심은 대통령·국방부장관 담화와 원고의 피해신고(1989.1.5.)가 채무승인·시효이익 포기라며 피고의 시효항변을 배척했으나, 다수의견은 담화는 정치적 시정방침의 표명에 불과하여 사법상 채무승인·시효이익 포기가 아니라며 파기환송하였다(시효완성 방향). 반대의견(4인)은 담화와 신고 접수로 신뢰가 생겨 국가의 시효항변은 신의칙에 반하는 권리남용이라 하였으나 "
+ },
+ {
+  "id": "94다23692-1",
+  "case": "94다23692",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19800820, decided := 19970211, act := some 19800820, know := some 19800820, knowUnknown := some false, stateMoney := some true, minorSexual := some false, abuse := some false",
+  "old_note": "원고는 삼청교육 중 병사들의 구타로 상해를 입은 1980.8.20.경 손해 및 가해자를 알았으므로 3년 경과로, 그렇지 않더라도 불법행위 종료일부터 예산회계법상 5년 경과로 시효소멸하였다는 원심을 수긍하고, 1988.12.3. 국방부장관 담화로 비로소 권리행사가 가능해졌다는 주장을 배척하였다. 소 제기일은 판결문에 없음. 과거사정리법 해당 여부는 판결문에 "
+ },
+ {
+  "id": "94다23692-2",
+  "case": "94다23692",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19800820, decided := 19970211, act := some 19800820, know := some 19800820, knowUnknown := some false, stateMoney := some true, minorSexual := some false, abuse := some false",
+  "old_note": "대통령(1988.11.26.)·국방부장관(1988.12.3.) 담화는 정치적 시정방침 표명에 불과하여 채무승인이나 시효이익 포기가 아니고(94다22927 전원합의체 판결 참조), 대통령이 정치·도의적 책임을 지는 것은 별론으로 하고 국가의 소멸시효 주장이 금반언이나 신의칙에 반하는 권리남용이라 할 수 없다고 하였다."
+ },
+ {
+  "id": "96다1733-2",
+  "case": "96다1733",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19970211, decided := 19970211, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "공동광업권자는 손해배상청구권을 준합유하므로, 기존 공동광업권자(원고들)가 시효완성 전에 소를 제기하여 청구권 전부의 시효가 중단되었고, 그 후 지분을 양수한 공동소송참가인들도 시효가 중단된 청구권을 준합유하므로 그 지분 부분만 따로 시효가 진행하지 않는다며 피고의 시효항변을 배척한 원심을 수긍하였다. 사고일·소 제기일은 판결문에 없음."
+ },
+ {
+  "id": "96다36159-2",
+  "case": "96다36159",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19970214, decided := 19970214, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고의 중지요청에 대해 피고와 소외 회사가 침해가 아니라며 특허청에 소극적 권리범위확인심판과 등록무효심판을 청구한 상황에서는 원고가 대법원에서 그 심판이 확정된 때 비로소 불법행위를 알았다고 보아 그날부터 단기시효가 진행한다는 원심(시효항변 배척)을 수긍하였다. 심판 확정일·소 제기일은 판결문에 없어 know_date는 null."
+ },
+ {
+  "id": "95다29895-3",
+  "case": "95다29895",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19810401, decided := 19971212, act := some 19810401, know := some 19810401, claim := some 19900123, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "원고는 세금을 부담한 1981.4.경 손해 및 가해자를 알아 1984.4.경 단기시효기간이 완료될 것이나, 피고가 분쟁해결약정에 따른 행정적 구제절차(1983.3.30. 청구, 1983.5.10. 소청 이의, 1986.8.25. 인용결정, 1989.9.29. 오류 있는 재심 기각결정)로 원고가 시효중단 조치를 미루도록 유인하였고 원고는 절차 종료 후 상당 "
+ },
+ {
+  "id": "95다37421-1",
+  "case": "95다37421",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19910408, decided := 19971216, act := some 19910408, know := some 19910408, claim := some 19940502, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "노동부장관이 보험급여로 대위 취득한 손해배상청구권은 동일성이 유지되므로 시효 기산점과 기간도 그 청구권 자체를 기준으로 하고(92다10968 판결 변경), 피재근로자는 상해를 입은 1991.4.8. 손해 및 가해자를 알았으므로 3년이 경과한 1994.5.2. 제기된 소의 대위청구권은 시효완성되었다는 원심을 수긍하였다(전원합의체)."
+ },
+ {
+  "id": "97다28780-1",
+  "case": "97다28780",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19971226, decided := 19971226, know := some 19930430, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고 1은 1987.3.경 퇴사 후 1989.경 진폐증 의심, 1990.4.28. 무장해 판정을 받았으나, 1993.1. 재검진에서 병형 2형 소견을 받고 1993.4.30. 노동부로부터 진폐요양급여대상자 결정 통지를 받은 때 비로소 중증 진폐증 이환 사실을 현실적·구체적으로 인식하였다고 보아 단기시효 기산일을 1993.4.30.로 본 원심을 수긍하였다. "
+ },
+ {
+  "id": "97다44539-1",
+  "case": "97다44539",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19760928, decided := 19980123, act := some 19760928, claim := some 19941122, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "피고 의정부시가 환지를 정하지 않고 청산금도 교부하지 않은 채 환지처분 확정공고(1976.9.28.)를 하여 원고가 소유권을 상실한 데 따른 손해배상청구권은 공고일 다음날부터 민법 제766조 제2항의 시효가 진행하여, 10년이 지난 1994.11.22. 제기된 소의 청구권은 소멸하였다는 원심을 수긍하였다. 상고심에서 처음 주장한 최고·승인 등 시효중단 주장"
+ },
+ {
+  "id": "97다36613-1",
+  "case": "97다36613",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930107, decided := 19980508, act := some 19930107, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "가해행위(부실시공)와 현실적 손해 발생 사이에 시간적 간격이 있는 경우 '불법행위를 한 날'은 손해가 현실화된 때로서, 부실시공으로 인한 손해는 사고 발생일인 1993.1.7.에 현실화되었고 소 제기일까지 10년이 경과하지 않았다며 피고(망 소외 1의 소송수계인들)의 시효항변을 배척한 원심을 수긍하였다. 소 제기일은 판결문에 없음."
+ },
+ {
+  "id": "98다7001-2",
+  "case": "98다7001",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19920118, decided := 19980710, act := some 19920118, know := some 19960307, claim := some 19960918, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고 1은 1992.1.18.경~2.17.경 신병교육 중 구타로 상해를 입고 1992.12.15. 의병제대, 1993.6.7. 제기한 전소는 국가배상법 제2조 제1항 단서로 패소확정되었다. 1996.3.7.경 보훈수혜 대상이 아니라는 통지를 받기 전까지는 손해배상청구권 행사에 법률상 장애가 있었으므로 그 무렵부터 시효가 진행하여 1996.9.18. 제기된 "
+ },
+ {
+  "id": "98다34126-2",
+  "case": "98다34126",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19900520, decided := 19981110, act := some 19900520, know := some 19931130, claim := some 19950509, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 조합장이 1990.5.20.경~1991.8.24. 부당출고를 알았으므로 조합도 그때 알았다며 1995.5.9. 제기된 소의 청구가 시효소멸하였다고 했으나, 대법원은 대표자가 가담한 경우 법인의 이익을 정당하게 보전할 다른 임원 등이 안 때부터 진행한다며, 감사들의 자체 감사가 종료된 1993.11.30.부터 시효가 진행한다고 보아 해당 원고 패소부분"
+ },
+ {
+  "id": "98다30285-1",
+  "case": "98다30285",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990323, decided := 19990323, know := some 19911125, claim := some 19950420, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고 1은 감사원에 진정서를 제출한 1991.11.25.경 부당한 설계변경으로 인한 손해 및 가해자를 알았고, 설계변경이 계속적 준공지연의 일환이더라도 그 손해에 관하여는 별개로 시효가 진행하므로, 3년이 지난 1995.4.20. 제기된 소의 이 부분 청구는 시효소멸하였다는 원심을 수긍하였다. 설계변경 일자는 판결문에 특정되지 않음."
+ },
+ {
+  "id": "98다30285-2",
+  "case": "98다30285",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19910301, decided := 19990323, act := some 19910301, know := some 19911125, claim := some 19950420, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 준공검사 완료일(1994.5.4.)부터 시효가 기산된다며 항변을 배척했으나, 대법원은 계속적 불법행위의 손해는 날마다 새로운 불법행위로서 각 손해를 안 때부터 별도로 시효가 진행하고, 1991.11.25. 진정 이후에는 손해 발생 시마다 알았으므로 1995.4.20.부터 소급 3년인 1992.4.20. 이전 손해는 시효완성되었다며 피고 대한민국 패소"
+ },
+ {
+  "id": "98다30285-3",
+  "case": "98다30285",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19920420, decided := 19990323, act := some 19920420, know := some 19920420, claim := some 19950420, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "1992.4.20. 이후 1994.5.4. 준공검사 시까지 날마다 발생한 손해는 각 발생·인지일부터 3년 내인 1995.4.20. 소가 제기되어 시효가 완성되지 않았다(대법원 법리에 따른 결과). 날짜는 소급 3년 기준일로 기재."
+ },
+ {
+  "id": "99다3143-2",
+  "case": "99다3143",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19920716, decided := 19990611, act := some 19920716, claim := some 19970809, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "피해차량 소유자 소외 1에게 지급한 물적 손해 보험금(1992.8.14.)에 관하여 원고는 구상권이 아니라 소외 1의 피고들에 대한 손해배상채권 자체를 대위 취득하므로, 소외 1이 손해 및 가해자를 안 때부터 민법 제766조 제1항의 3년 시효가 진행한다. 이를 10년 시효의 구상권으로 본 원심은 위법하다며 소외 1이 안 때를 심리하여 시효완성 여부를 판단"
+ },
+ {
+  "id": "98다11529-3",
+  "case": "98다11529",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19991123, decided := 19991123, know := some 19911214, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "허가어업 피해는 장기간 계속적·누적적으로 확대된 손해로서 공사 착수 당시에는 현실적으로 확정되었거나 구체적으로 인식되었다고 보기 어렵고, 방조제 물막이공사가 끝난 1991.12.14.경에야 피해를 통일적으로 인식할 수 있었다며 피고 당진군의 시효항변을 배척한 원심을 수긍하였다. 공사 착수일·소 제기일은 판결문에 없음. 피고가 지방자치단체여서 state_mo"
+ },
+ {
+  "id": "98다42929-3",
+  "case": "98다42929",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19991207, decided := 19991207, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "지점장 소외 1이 1983. 이전 환매채예수금을 횡령한 뒤 입출금확인서 발행 등 일련의 행위로 원고들의 권리행사나 시효중단을 불가능하거나 현저히 곤란하게 하였으므로, 사용자인 파산회사가 횡령행위 시부터 10년 경과만을 내세워 소멸시효를 주장하는 것은 신의칙에 반하는 권리남용이라 하였다. 원심이 기산점을 횡령 발각 시(1994.11.경)로 본 점은 판단할 필"
+ },
+ {
+  "id": "2013다50435-1",
+  "case": "2013다50435",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20150115, decided := 20150115, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "부곡레저의 공동대표이사 피고 1, 3이 공모하여 회사 자금을 횡령한 사안. 원심은 원고(감사로 업무수행 안 함)나 부동산개발팀장은 법인의 이익을 정당하게 보전할 권한을 가진 임직원이 아니어서 이들이 안 것으로 단기시효가 진행하지 않는다며 시효항변을 배척했고, 대법원은 이를 지지했다. 구체적 날짜는 판결문에 없다."
+ },
+ {
+  "id": "2013다73957-3",
+  "case": "2013다73957",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19840402, decided := 20150910, act := some 19840402, claim := some 20070416, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "1984. 4. 2. 사고 후 헌병대가 자살로 발표했고, 의문사위(2002. 9. 10. 타살 발표)와 국방부 특별조사단(2002. 11. 28. 자살 발표)의 상반된 발표를 거쳐 2004. 6. 28. 의문사위가 타살이라는 최종 조사결과를 발표할 때까지 권리행사를 기대할 수 없는 객관적 장애가 있었다. 원고들은 그로부터 약 2년 10개월 뒤인 2007. "
+ },
+ {
+  "id": "2014다14627-1",
+  "case": "2014다14627",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20151223, decided := 20151223, know := some 20091207, claim := some 20110401, knowUnknown := some false, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "불법행위일(사고일, 약 52년 전, 날짜 미기재)부터 5년의 시효는 완성되었다. 국방부가 2009. 12. 7.경 재조사 결과로 사망원인을 알려 신뢰를 부여했더라도, 원고들은 그로부터 6개월을 넘겨 약 1년 4개월 뒤 소를 제기했고(소 제기일은 '1년 4개월 정도 지난 시점'에서 추정) 6월 이상 지연될 특별한 사정이 없으므로, 시효항변을 권리남용으로 배척"
+ },
+ {
+  "id": "2014다230535-2",
+  "case": "2014다230535",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170215, decided := 20170215, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "수술은 1950년경부터 1978년경 사이에 행해졌다. 한센인피해사건법에 따른 피해자 결정(2010. 6. 24.~2012. 6. 27.) 시까지 객관적 장애사유가 있었고, 보상입법 개정안 발의 등으로 입법적 피해보상을 기대할 특수한 사정이 있어 피해자 결정일부터 3년 내 소를 제기한 원고들은 상당한 기간 내 권리를 행사했다는 원심을 수긍했다. 소 제기일은 "
+ },
+ {
+  "id": "2013다26708-3",
+  "case": "2013다26708",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20171109, decided := 20171109, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "원심은 위 원고들의 채권이 시효로 소멸했다고 보고, 한국혈우재단의 치료비 지원은 별개 법인의 지원이라 채무 승인·변제가 아니어서 시효중단·시효이익 포기가 아니며, 녹십자의 고소나 인과관계 증명 곤란 등 사정만으로는 시효항변이 권리남용이 아니라고 했다. 대법원은 이를 수긍했다. 기산점·시효의 종류와 날짜는 판결문에 없다."
+ },
+ {
+  "id": "2013다26708-4",
+  "case": "2013다26708",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20171109, decided := 20171109, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 급성간염 환자(원고 2, 14)는 최초 발견일부터 최대 잠복기 160일이 지난 때, 항바이러스치료를 받은 원고 3, 31, 36은 치료를 받은 때, 만성간염 환자 원고 15, 23, 44는 실제 간 손상 증상 발현 시를 기산점으로 보고, 모두 10년 내 소가 제기되었거나 소 제기 10년 이전 증상 발현 증거가 없다며 시효항변을 배척했다. 대법원은 이"
+ },
+ {
+  "id": "2017다252987-2",
+  "case": "2017다252987",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20171205, decided := 20171205, know := some 20070115, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "피고가 2006. 12. 6. 공정위 시정명령을 받고 2007. 1. 15.경 대리점주들에게 이를 통지하여, 원고들은 그 무렵부터 각 구입강제 행위가 있을 때마다 불법행위임을 인식했다. 그러나 대리점 영업을 계속한 기간에는 권리행사를 기대할 수 없는 객관적인 사실상 장애사유가 있었고 그 장애는 거래관계 종료일에 해소되었으므로 소멸시효는 거래종료일부터 진행한"
+ },
+ {
+  "id": "2018다241403-1",
+  "case": "2018다241403",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20180913, decided := 20180913, claim := some 20160126, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 금융위 조사결과 발표(2011. 2. 23.) 내지 영업정지 확정(2011. 5. 31.)경 원고들이 손해 및 가해자를 알았다고 보아 2016. 1. 26. 접수된 소는 시효 완성이라 했다. 대법원은 피고들의 혐의 부인, 형사 1심 유죄판결(2016. 1. 25.), 민사 1심 사용자책임 인정 판결(2015. 11. 26.경부터), 도이치은행이 제재"
+ },
+ {
+  "id": "2013다67587-4",
+  "case": "2013다67587",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20181129, decided := 20181129, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "청구권협정 관련 문서 비공개와 개인청구권까지 해결되었다는 견해의 확산 등으로 소 제기 당시까지 대한민국에서 객관적으로 권리를 행사할 수 없는 장애사유가 있었으므로, 피고의 시효완성 주장은 권리남용이라는 환송 후 원심을 수긍했다. 강제노동 일자·소 제기일은 판결문에 없다."
+ },
+ {
+  "id": "2015다45420-4",
+  "case": "2015다45420",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20181129, decided := 20181129, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "피고의 소멸시효 완성 주장은 현저히 부당하여 신의칙에 반하는 권리남용이라는 원심 결론을 수긍했다. 날짜는 판결문에 없다."
+ },
+ {
+  "id": "2016다43872-1",
+  "case": "2016다43872",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20041230, decided := 20181227, act := some 20041230, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "채권자인 원고가 지방자치단체여서 지방재정법 제82조 제1항의 5년 시효가 적용된다. 원심은 1차 계약 및 총괄계약 체결일인 2004. 12. 30. 총공사금액 전부에 관한 손해가 현실화되었다며 5년 경과 후 제기된 소의 채권 전부가 시효로 소멸했다고 보았다. 대법원은 총괄계약만으로 총공사대금이 확정되지 않으므로 연차별 계약마다 공사대금 확정 여부를 심리해 "
+ },
+ {
+  "id": "2018다255105-1",
+  "case": "2018다255105",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 19800124, decided := 20190131, act := some 19800124, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "위법한 환지처분이 1980. 1. 23. 인가·고시되어 종전 소유자 소외 1이 다음 날 소유권을 잃었고, 그의 손해배상청구권은 1980. 1. 24.부터 민법 제766조 제2항의 시효가 진행되어 늦어도 1990. 1. 24. 완성되었다. 원고는 1992년에 토지를 매수했을 뿐 소유권이나 손해배상청구권을 취득하지 못했다. 원심의 이유는 잘못이나 청구기각 결론"
+ },
+ {
+  "id": "2016다1687-1",
+  "case": "2016다1687",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20060301, decided := 20190725, act := some 20060301, claim := some 20120321, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 사고일(2006. 3.경, 날짜는 추정) 손해 및 가해자를 알았다며 3년이 지난 2012. 3. 21.경 청구는 시효 완성이라 했다. 대법원은 사고 직후에는 언어장애·치매 등으로 인한 손해가 현실화되었다고 단정하기 어렵고, 2011. 11.경 첫 장애진단, 2014. 1.경 신체감정에서 치매 진단이 나온 경과 등을 고려하면 원고 측이 손해를 확실히 "
+ },
+ {
+  "id": "2017다276679-2",
+  "case": "2017다276679",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20100324, decided := 20190829, act := some 20100324, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "채권자인 원고가 국가여서 국가재정법 제96조 제1항의 5년 시효가 적용된다. 원심은 1차 계약·총괄계약 체결일인 2010. 3. 24. 총공사금액 전부의 손해가 현실화되었다며 5년 경과 후 제기된 소의 채권 전부가 시효로 소멸했다고 보았다. 대법원은 총괄계약만으로 총공사대금이 확정되지 않으므로 차수별 계약(2010. 3. 30.~2012. 1. 13.) 시"
+ },
+ {
+  "id": "2018다233686-3",
+  "case": "2018다233686",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19990101, decided := 20191114, act := some 19990101, claim := some 20130522, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원심은 구 농지법 부칙에 따라 1998. 12. 31.이 지나 손해가 현실화되었고(기산점 늦어도 1999. 1. 1.) 2013. 5. 22. 소 제기 시 5년이 지났지만 시효항변은 권리남용이라고 했다. 대법원은 2018. 8. 30. 헌법재판소 위헌결정의 효력이 계속 중인 이 사건에도 미쳐 민법 제766조 제2항과 구 예산회계법 제96조의 장기시효가 적용"
+ },
+ {
+  "id": "2019다259371-1",
+  "case": "2019다259371",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20191213, decided := 20191213, know := some 20160415, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 관련사건 1심판결 선고(2014. 12. 11.) 무렵 원고가 요건사실을 인식했다며 3년 경과 후 접수된 소를 시효 완성으로 기각했다. 대법원은 화재 원인 판단에 전문지식이 필요하고 피고가 상급심에서 계속 다툰 점, 원고 대표이사에 대한 구상금 소송 경과 등에 비추어, 관련사건 판결 확정일(2016. 4. 15.)에 비로소 인식했다고 볼 여지가 있다"
+ },
+ {
+  "id": "2019다231625-1",
+  "case": "2019다231625",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20191224, decided := 20191224, know := some 20110113, claim := some 20120322, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "헌법소원 당해 사건이라 위헌결정 효력이 미쳐 장기시효와 국가재정법 제96조 제2항의 5년 시효는 배제되고 단기시효만 적용된다. 유죄확정판결이 있는 경우 재심 무죄판결 확정일(2011. 1. 13.)에 비로소 요건사실을 인식했다고 보아야 하고, 그로부터 3년 내인 2012. 3. 22. 소를 제기했으므로 시효항변을 배척한 재심 원심을 수긍했다."
+ },
+ {
+  "id": "2019다220526-4",
+  "case": "2019다220526",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19500716, decided := 20200326, act := some 19500716, know := some 20090911, claim := some 20120822, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "망인은 1950. 7. 16.경 총살되었고, 과거사정리위원회는 2009. 8. 18. 진실규명결정을 했으며 그 통지서는 2009. 9. 11. 원고에게 도달했다. 손해 및 가해자를 안 날은 결정일이 아니라 통지서 송달일인 2009. 9. 11.이고, 2012. 8. 22. 소 제기는 그로부터 3년 내여서 단기시효가 완성되지 않았다는 원심을 수긍했다. 위헌결"
+ },
+ {
+  "id": "2018다238865-3",
+  "case": "2018다238865",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19990101, decided := 20200409, act := some 19990101, claim := some 20130704, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원심은 손해가 1999. 1. 1. 현실화되고 5년 후 소가 제기되었으나 시효항변이 권리남용이라 했다. 대법원은 위헌결정 효력에 따라 민법 제766조 제2항과 구 예산회계법 제96조 제2항이 적용되지 않으므로 원심 이유는 잘못이나 결론은 정당하다고 했다. claim_date는 원고 13의 소 제기일(2013. 7. 4.)이며, 다른 원고들의 소 제기일은 판"
+ },
+ {
+  "id": "2019다246573-1",
+  "case": "2019다246573",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19501227, decided := 20200409, act := some 19501227, know := some 20161201, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "망인은 1950. 12. 27. 경찰에 사살되었고, 과거사정리위원회는 2008. 6. 24. 진실규명결정을 했으나 원고들에게 통지되었거나 원고들이 그 내용을 알았다는 증거가 없다. 원고들은 2016. 12. 국가기록원에서 자료철을 열람·등사한 때 비로소 결정을 알게 되었고(know_date는 그 달 1일로 추정) 그로부터 3년 내 소를 제기했으므로 단기시효"
+ },
+ {
+  "id": "2018다239455-1",
+  "case": "2018다239455",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19501018, decided := 20200429, act := some 19501018, claim := some 20161115, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "망인은 1950. 10. 18.경 해군·경찰에 사살되었고, 2008. 12. 30. 진실규명결정(다른 자녀의 신청)이 있었으며, 원고는 2016. 11. 15. 소를 제기했다. 원심은 장기시효 완성으로 청구를 기각했으나, 대법원은 위헌결정에 따라 장기시효와 구 회계법 제32조는 적용되지 않고 단기시효만 적용된다며 파기했다. 단기시효 기산점은 진실규명결정통지"
+ },
+ {
+  "id": "2018다286925-1",
+  "case": "2018다286925",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19500701, decided := 20200429, act := some 19500701, claim := some 20170515, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "망인은 1950. 7.경~8.경 헌병대·경찰에 사살되었고(act_date는 1950. 7. 1.로 추정), 2009. 11. 17. 진실규명결정이 있었으며, 원고들은 2017. 5. 15. 소를 제기했다. 원심은 장기시효 완성으로 기각했으나, 대법원은 위헌결정에 따라 장기시효는 적용되지 않고 단기시효만 적용된다며 파기했다. 단기시효 기산점은 진실규명결정통지"
+ },
+ {
+  "id": "2019다220380-1",
+  "case": "2019다220380",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19990101, decided := 20200514, act := some 19990101, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원심은 손해가 1999. 1. 1. 현실화되었고 그로부터 5년 후 소가 제기되었으나 시효항변은 권리남용이라 했다. 대법원은 위헌결정 효력에 따라 민법 제766조 제2항과 구 예산회계법 제96조 제2항이 적용되지 않으므로 원심 이유는 잘못이나 시효항변 배척 결론은 정당하다고 했다. 소 제기일은 판결문에 없다."
+ },
+ {
+  "id": "2019다276307-2",
+  "case": "2019다276307",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20201126, decided := 20201126, know := some 20130801, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "위헌결정 효력에 따라 장기시효와 구 예산회계법 제71조 제2항은 적용되지 않고 단기시효만 적용된다. 원고들은 재심 무죄판결이 확정된 2013. 8.과 9.(know_date는 2013. 8. 1.로 추정) 이후에야 요건사실을 인식할 수 있었고 그로부터 3년 내 소를 제기했으므로 단기시효는 완성되지 않았다며 원심 결론을 수긍했다. 소 제기일은 판결문에 없다."
+ },
+ {
+  "id": "2020다205455-2",
+  "case": "2020다205455",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19801201, decided := 20201210, act := some 19801201, claim := some 20130618, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고들은 1980. 12.경 강제 해고되었고(act_date는 그 달 1일로 추정) 1987. 8. 블랙리스트가 발견되었다. 과거사정리위원회는 2010. 6. 30. 진실규명결정을 했고 소는 2013. 6. 18. 제기되었다. 단기시효 기산점은 통지서 송달일인데, 송달일이 불명확하더라도 결정일부터 3년 내 소가 제기되었으므로 단기시효는 완성되지 않았다며 시"
+ },
+ {
+  "id": "2016다211606-2",
+  "case": "2016다211606",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19791201, decided := 20210114, act := some 19791201, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원심은 1979. 12. 석방 시(act_date는 그 달 1일로 추정)부터 5년이 지나 구 예산회계법상 시효가 완성되었으나, 2013. 4. 18. 대법원 결정 시까지 객관적 장애가 있었고 그로부터 6개월 내 소를 제기했으므로 시효항변은 권리남용이라 했다. 대법원은 위헌결정 효력으로 민법 제766조 제2항과 구 예산회계법 제71조 제2항이 적용되지 않으므"
+ },
+ {
+  "id": "2020다206564-2",
+  "case": "2020다206564",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19870706, decided := 20210429, act := some 19870706, know := some 20171208, claim := some 20180530, knowUnknown := some false, stateMoney := some true, minorSexual := some false",
+  "old_note": "원심은 원고 2, 3이 불법구금이 해소된 1987. 7.경 손해와 가해자를 알 수 있었다며 단기시효 완성을 인정했다. 대법원은 원고 2, 3에 대한 조서가 원고 1의 국가보안법 위반 유죄 증거로 쓰였고 수사 목적이 동일하므로, 원고 1의 재심 무죄판결이 확정된 2017. 12. 8.에야 요건사실을 인식했다고 봄이 합리적이고 그로부터 3년 내인 2018. 5"
+ },
+ {
+  "id": "2016다11257-1",
+  "case": "2016다11257",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20020416, decided := 20210729, act := some 20020416, know := some 20070410, claim := some 20120716, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "2002. 4. 16. 사고 후 종전 소송의 신체감정에서 사고일부터 4.982년의 여명이 예측되어 2004. 1. 15. 일시금 화해권고결정이 확정되었다. 원심은 추가 손해가 날마다 발생해 소 제기일부터 역산 3년 이내 부분은 시효 미완성이라 했으나, 대법원은 추가 손해 배상청구권은 늦어도 예측된 여명기간이 지난 때(know_date는 사고일+4.982년으"
+ },
+ {
+  "id": "2016다259363-2",
+  "case": "2016다259363",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19800603, decided := 20210729, act := some 19800603, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고는 1980. 6. 3.경 영장 없이 연행되어 불법구금·가혹행위를 당하고 유죄판결이 1981. 6. 9. 확정되었으나 재심 무죄판결이 2012. 6. 8. 확정되었다. 원심은 장기시효 완성으로 청구를 기각했으나, 대법원은 위헌결정 효력에 따라 민법 제766조 제2항과 구 예산회계법 제71조 제2항이 적용되지 않고 단기시효만 적용된다며 파기했다. 단기시효"
+ },
+ {
+  "id": "2019다297137-1",
+  "case": "2019다297137",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20160607, decided := 20210819, act := some 20160607, stateMoney := some false, pastHistory := some false, minorSexual := some true",
+  "old_note": "피고는 2001. 7. 하순경부터 2002. 8. 초순경까지 만 10~11세 원고를 4회 강간했다. 원고는 2016. 5.경 피고와 우연히 마주친 뒤 증상이 악화되어 2016. 6. 7.경 처음 외상 후 스트레스 장애 진단을 받았다. 대법원은 그 진단 시에 손해가 현실화되어 그때부터 민법 제766조 제2항의 시효가 진행한다며 시효항변을 배척한 원심을 수긍했"
+ },
+ {
+  "id": "2021다220642-1",
+  "case": "2021다220642",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20211111, decided := 20211111, claim := some 20181203, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "피고는 2008. 1. 15.부터 2012. 4. 16.까지 19회 형식적으로 입원해 보험금을 편취했다. 각 보험금 지급 시마다 손해가 현실화되어 개별적으로 시효가 진행하므로, 2018. 12. 3. 소 제기일부터 역산해 10년 이전에 지급된 제1~6 보험금 부분은 민법 제766조 제2항의 10년이 지나 소멸했는데, 원심은 이 장기시효 주장을 판단하지 않았"
+ },
+ {
+  "id": "2021다220642-2",
+  "case": "2021다220642",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20211111, decided := 20211111, claim := some 20181203, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "제1심은 단기시효 주장을 배척했고, 대법원은 나머지 부분에 대한 피고의 상고를 기각했다. 상법상 5년 단기시효는 불법행위 손해배상채권에 적용되지 않아 판단 누락이 결과에 영향이 없다고 했다."
+ },
+ {
+  "id": "2019다282197-2",
+  "case": "2019다282197",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20150521, decided := 20220114, act := some 20150521, claim := some 20180516, stateMoney := some true, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 폐기처분일(2013. 3. 25.)부터 5년이 지난 2018. 5. 16. 소가 제기되어 장기시효가 완성되었다고 했다. 대법원은 위법한 폐기로 인한 손해는 형사재판 확정 전에는 잠재적일 뿐이고 무죄판결이 확정된 2015. 5. 21.에 현실화되므로 그때부터 장기시효가 진행하며, 그로부터 5년 내 소가 제기되어 시효가 완성되지 않았다며 파기했다."
+ },
+ {
+  "id": "2020다255375-1",
+  "case": "2020다255375",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20220512, decided := 20220512, know := some 20130822, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고 경영진의 배임 혐의에 대한 형사 1심 무죄판결 선고(2012. 10. 5.)경 원고가 피고를 가해자로 인식했다며 3년 경과로 시효 완성이라 했다. 대법원은 배임 공소사실이 '대표이사 불법행위에 대한 가담·인식'을 핵심으로 해 손해배상청구권 발생과 직접 관련되므로, 그 무죄판결이 확정된 2013. 8. 22.에야 요건사실을 현실적·구체적으로 인식"
+ },
+ {
+  "id": "2022다206384-1",
+  "case": "2022다206384",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20220630, decided := 20220630, know := some 20180920, majority := some 20130402, knowUnknown := some false, stateMoney := some false, pastHistory := some false, minorSexual := some true",
+  "old_note": "피고는 원고가 성년에 이른 2013. 4. 2.부터 단기시효가 진행해 완성되었다고 항변했다. 원심은 위력에 의한 행위의 위법성 인식이 어려웠던 점, 2018년 미투 운동을 계기로 피해를 진술한 경위, 피고가 형사절차에서 극구 다툰 점 등을 들어 형사 1심 유죄판결 선고일(2018. 9. 20.)부터 단기시효가 진행한다며 항변을 배척했고, 대법원은 이를 수긍"
+ },
+ {
+  "id": "2019다241455-1",
+  "case": "2019다241455",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19730403, decided := 20220907, act := some 19730403, know := some 20170923, claim := some 20180313, knowUnknown := some false, stateMoney := some true, minorSexual := some false",
+  "old_note": "원고 1은 1973. 4. 3. 불법체포되어 고문을 당하고 강박 상태에서 낸 전역지원서에 따라 1973. 4. 20.부로 전역처분을 받았다. 원심은 1973. 4.경 손해와 가해자를 알았다며 단기시효 완성을 인정했다. 대법원은 외관상 유효한 전역처분이 있었으므로 전역처분 무효확인 승소판결이 확정된 2017. 9. 23.에야 요건사실을 인식하고 소로써 청구할"
+ },
+ {
+  "id": "2018다224408-4",
+  "case": "2018다224408",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20220929, decided := 20220929, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원심은 늦어도 1980년대까지 종료된 가해행위 이후 5년이 지나 소가 제기되었으나 시효항변이 권리남용이라 했다. 대법원은 위헌결정 효력이 미쳐 민법 제766조 제2항과 구 예산회계법 제71조 제2항이 적용되지 않으므로, 이유는 잘못이나 장기시효 항변 배척의 결론은 정당하다고 했다. 구체적 날짜는 판결문에 없다."
+ },
+ {
+  "id": "2018다247715-2",
+  "case": "2018다247715",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19910624, decided := 20221130, act := some 19910624, claim := some 20151103, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고 1은 1991. 6. 24. 구속되어 위법한 조사와 접견교통권 침해를 당했고, 2007. 11. 13. 진실규명결정, 2015. 5. 14. 재심 무죄 확정을 거쳐 2015. 11. 3. 소를 제기했다. 원심은 수사과정 개별 불법행위 부분에 장기시효 완성을 인정했으나, 대법원은 위헌결정 효력에 따라 민법 제766조 제2항과 구 예산회계법 제96조 제2"
+ },
+ {
+  "id": "2018다247715-3",
+  "case": "2018다247715",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20221130, decided := 20221130, claim := some 20151103, stateMoney := some false, pastHistory := some true, minorSexual := some false, abuse := some false",
+  "old_note": "원심은 피고 2, 3, 4 개인의 소멸시효 항변이 권리남용이 아니라며 원고들의 청구를 배척했고, 대법원은 이유 설시에 일부 부적절한 부분이 있으나 결론을 수긍했다. 위헌결정의 효력은 국가배상청구에 관한 것이며, 개인에 대한 시효의 종류와 기산점은 판결문에 구체적으로 나오지 않는다."
+ },
+ {
+  "id": "2019다216879-1",
+  "case": "2019다216879",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19510209, decided := 20221130, act := some 19510209, claim := some 20170210, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "1951. 2. 9.~11. 국군이 거창 주민 수백 명을 사살했고, 1998. 2. 17. 거창사건법에 따른 사망자·유족결정이 있었으며, 원고들은 2017. 2. 10. 소를 제기했다. 원심은 구 회계법 제32조의 5년 시효가 완성되고 권리남용 재항변도 이유 없다고 했다. 대법원은 과거사정리위원회의 진실규명결정이 없어도 거창사건은 과거사정리법 제2조 제1항"
+ },
+ {
+  "id": "2020다210976-2",
+  "case": "2020다210976",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19771111, decided := 20230112, act := some 19771111, claim := some 20130917, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고는 1977. 11. 11. 체포·구속되었다가 1978. 5. 15. 석방되고 1980. 1. 19. 면소판결이 확정되었으며, 2013. 9. 17. 국가배상 소를 제기했다(재심을 거쳐 위자료 청구 부분이 다시 심리됨). 긴급조치 사건은 과거사정리법 제2조 제1항 제4호에 해당해 장기시효가 적용되지 않고 단기시효만 문제된다. 단기시효는 손해 및 가해자를"
+ },
+ {
+  "id": "2021다201184-2",
+  "case": "2021다201184",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19740423, decided := 20230112, act := some 19740423, claim := some 20190510, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고는 1974. 4. 23. 구속되었다가 1974. 8. 8. 기소 없이 석방되었고, 2007~2008년 민주화보상금 지급결정에 동의했으며, 2019. 5. 10. 소를 제기했다. 원심은 석방 시 손해와 가해자를 알았다며 단기시효 완성을 인정했다. 대법원은 장기시효는 적용되지 않고 단기시효는 '권리를 행사할 수 있는 때'가 도래해야 진행하는데, 형사재심이"
+ },
+ {
+  "id": "2020다270633-3",
+  "case": "2020다270633",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19760310, decided := 20230202, act := some 19760310, know := none, claim := some 20190222, knowUnknown := some false, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고는 1976. 3. 10.경 연행되어 유죄판결 후 1977. 3. 10. 석방되었고, 재심 무죄판결이 2013. 8. 3. 확정되었다. 2013. 9. 13. 선행소송을 제기했으나 민주화보상법상 재판상 화해를 이유로 각하판결이 2018. 5. 15. 확정되었고, 2018. 8. 30. 위헌결정 후 2019. 2. 22. 다시 소를 제기했다. 장기시효는 "
+ },
+ {
+  "id": "2021다202903-2",
+  "case": "2021다202903",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19980514, decided := 20230309, act := some 19980514, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "원고 1은 1998. 5. 14. 귀국 직후 임의동행 형식으로 연행되어 1998. 5. 16.까지 불법구금 상태에서 조사받았다. 원심은 불법구금만 따로 떼어 과거사정리법상 중대한 인권침해사건에 해당하지 않는다며 시효 완성을 인정했다. 대법원은 수사발표·보도자료 배포·지명수배·불법구금이 모두 중대한 인권침해·조작의혹사건을 구성하는 일부이므로 장기시효가 적용되"
+ },
+ {
+  "id": "2019다279788-2",
+  "case": "2019다279788",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19791017, decided := 20230316, act := some 19791017, claim := some 20170921, stateMoney := some true, minorSexual := some false, pastHistory := some true",
+  "old_note": "원고 1은 1979. 10. 17. 시위 참여로 체포되어 영장 없이 구금되고 가혹행위를 당했으며, 2015. 11. 9. 부마항쟁 관련자로 인정받고 2017. 9. 21. 가족들과 함께 소를 제기했다. 원심은 가족들이 가혹행위 당시 요건사실을 알았다며 단기시효 완성을 인정했다. 대법원은 단기시효는 '권리를 행사할 수 있는 때'가 도래해야 진행하는데, 긴급조"
+ },
+ {
+  "id": "2021다213477-4",
+  "case": "2021다213477",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20230427, decided := 20230427, claim := some 20180118, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 원고가 노조 위원장의 진정서 제출일(2014. 6. 14.)이나 소 제기일에서 역산한 3년 시점(2015. 1. 18.)에 차별적 처우의 불법행위를 인식했다고 보기 어렵다며 시효항변을 배척했고, 대법원은 이를 수긍했다. claim_date는 역산일에서 추정했다."
+ },
+ {
+  "id": "2021다229588-5",
+  "case": "2021다229588",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20230427, decided := 20230427, claim := some 20180226, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 진정서 제출일(2014. 6. 14.)이나 소 제기일에서 역산한 3년 시점(2015. 2. 26.)에 원고들이 차별적 처우의 불법행위를 현실적·구체적으로 인식했다고 보기 어렵다며 시효항변을 배척했고, 대법원은 이를 수긍했다. claim_date는 역산일에서 추정했다."
+ },
+ {
+  "id": "2021다229618-3",
+  "case": "2021다229618",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20230427, decided := 20230427, knowUnknown := some true, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 노조 지부장의 진정서 제출일인 2014. 6. 24. 당시 원고가 차별적 처우의 불법행위를 현실적·구체적으로 인식했다고 인정하기 어렵다며 시효항변을 배척했고, 대법원은 이를 수긍했다. 소 제기일은 판결문에 없다."
+ },
+ {
+  "id": "2020다236848-1",
+  "case": "2020다236848",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20231026, decided := 20231026, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "이사·감사의 임무해태책임은 위임관계로 인한 채무불이행책임이므로 단기시효가 적용되지 않는다며 피고 2, 3의 단기시효 항변을 배척한 원심을 수긍했다. 횡령 유죄판결은 2016. 5. 24. 확정되었다. 행위일과 소 제기일은 판결문에 특정되어 있지 않다."
+ },
+ {
+  "id": "2020다236848-2",
+  "case": "2020다236848",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20231026, decided := 20231026, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "상법 401조의2 1항의 책임은 이사로 의제되는 데 따른 책임이므로 단기시효가 적용되지 않는다며 피고 1(회장)의 시효항변을 배척한 원심을 수긍했다."
+ },
+ {
+  "id": "2018다303653-4",
+  "case": "2018다303653",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20231221, decided := 20231221, claim := some 20140227, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "일제강점기 강제동원 피해자와 상속인들이 2014. 2. 27. 소를 제기했다. 2012년 대법원 판결 이후에도 논란이 계속되었으므로 2018. 10. 30. 전원합의체 판결 선고 때까지는 객관적으로 권리를 사실상 행사할 수 없는 장애사유가 있었다고 보고, 피고의 시효 항변을 권리남용으로 배척한 원심을 수긍했다. 강제동원 일시는 판결문에 특정되어 있지 않다."
+ },
+ {
+  "id": "2019다17485-4",
+  "case": "2019다17485",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20231221, decided := 20231221, claim := some 20130311, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "망인들은 2013. 3. 11. 소를 제기했다. 2018. 10. 30. 전원합의체 판결 선고 때까지는 객관적 장애사유가 있었다고 보고, 피고의 시효 항변을 권리남용으로 배척한 원심을 수긍했다. 강제동원 일시는 판결문에 특정되어 있지 않다."
+ },
+ {
+  "id": "2019다208021-2",
+  "case": "2019다208021",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20231228, decided := 20231228, claim := some 20141114, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "망인은 2014. 11. 14. 소를 제기했다. 2018. 10. 30. 전원합의체 판결 선고 때까지는 객관적 장애사유가 있었다고 보고, 피고의 시효 항변을 권리남용으로 배척한 원심을 수긍했다. 강제동원 일시는 판결문에 특정되어 있지 않다."
+ },
+ {
+  "id": "2018다47533-4",
+  "case": "2018다47533",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20240111, decided := 20240111, claim := some 20150512, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "피해자의 상속인들이 2015. 5. 12. 소를 제기했다. 2018. 10. 30. 전원합의체 판결 선고 때까지 상속인들에게 객관적 장애사유가 있었다며, 원심 이유에 일부 부적절한 점이 있으나 시효 항변을 배척한 결론은 정당하다고 했다. 강제동원 일시는 판결문에 특정되어 있지 않다."
+ },
+ {
+  "id": "2019다3226-4",
+  "case": "2019다3226",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20240125, decided := 20240125, claim := some 20130214, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some true",
+  "old_note": "근로정신대 피해자와 상속인들이 2013. 2. 14. 소를 제기했다. 2018. 10. 30. 전원합의체 판결 선고 때까지 객관적 장애사유가 있었다며 시효 항변을 배척한 결론을 수긍했다. 강제동원 일시는 판결문에 특정되어 있지 않다."
+ },
+ {
+  "id": "2023다249456-2",
+  "case": "2023다249456",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20240530, decided := 20240530, know := some 20170223, claim := some 20190304, stateMoney := some true, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "전사확인서를 받은 2017. 2. 23.까지 통지의무 위반의 계속적 불법행위가 있었다. 소 제기일(2019. 3. 4.)에서 역산해 5년이 되는 2014. 3. 4. 이전에 발생한 부분과 그 전에 사망한 부모들의 청구권은 국가에 대한 5년 시효로 소멸했다. 장애사유 해소일(2017. 2. 23.)부터 6개월이 지나 소를 제기했으므로 시효 항변이 권리남용이 "
+ },
+ {
+  "id": "2024다296213-2",
+  "case": "2024다296213",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20130423, decided := 20250814, act := some 20130423, know := some 20200427, claim := some 20201126, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "담합 입찰은 2013. 4. 23.부터 2015. 7. 21.까지 있었고, 공정위 처분일인 2020. 4. 27.에 인식했다. 2020. 11. 26. 소를 제기했다. 원심은 2023. 11. 24. 불법행위 청구를 예비적으로 추가했으므로 시효가 완성됐다고 보았다. 대법원은 소장에서부터 불법행위 손해배상청구를 하면서 손해액 산정 근거만 달리한 것이므로 소 "
+ },
+ {
+  "id": "2025다213347-1",
+  "case": "2025다213347",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20200330, decided := 20250925, act := some 20200330, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "사고는 2020. 3. 30.이었고 보험금은 2020. 4. 28.까지 지급했다. 원심은 보험자가 별도의 구상금채권을 취득했다고 보아 5년 상사시효를 적용하고 시효 항변을 배척했다. 대법원은 보험자대위로 피보험자의 손해배상채권 자체를 취득하므로 민법 766조 1항의 3년 시효가 적용된다며 파기환송했다. 소 제기일이 판결문에 없어 시효 완성 여부는 환송심에서"
+ },
+ {
+  "id": "2020다225848-3",
+  "case": "2020다225848",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20251016, decided := 20251016, claim := some 20161122, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원심은 각 결제일마다 손해가 확정된다고 보고, 최고 시점에서 3년을 소급한 2013. 11. 22. 이전 결제일 손실분은 시효로 소멸했다고 판단했다. 대법원은 계약 전체의 거래손실이 손해이므로 중도 해지되지 않은 잔여 부분은 계약기간 만료로 총거래손실이 확정된 때 손해가 발생하고 원고도 그때 인식했다며 파기했다. claim_date는 최고일로, 2013. "
+ },
+ {
+  "id": "2025다216025-2",
+  "case": "2025다216025",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20251211, decided := 20251211, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "업무집행지시자 등의 책임은 법률 규정에 따라 생기는 것이므로 단기시효가 적용되지 않는다는 법리에 따라 시효완성 주장을 배척한 원심 결론을 수긍했다. 송금일과 소 제기일은 판결문에 특정되어 있지 않다."
+ },
+ {
+  "id": "2025다211537-1",
+  "case": "2025다211537",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110117, decided := 20260108, act := some 20110117, claim := some 20211013, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "원고들은 2011. 1. 17. 인수대금을 납입했다. 거래정지는 2011. 3. 22., 상장폐지는 2013. 10. 4.이었다. 손해는 인수대금 지급일에 곧바로 현실적으로 발생했으므로 그때부터 10년이 지난 2021. 10. 13.에 제기한 소는 장기시효가 완성되었다는 원심을 수긍했다. 은행조회서 허위 작성은 2010년(추정)이고, act_date는 손해"
+ },
+ {
+  "id": "2025다211537-2",
+  "case": "2025다211537",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20110117, decided := 20260108, act := some 20110117, claim := some 20211013, stateMoney := some false, pastHistory := some false, minorSexual := some false, abuse := some false",
+  "old_note": "피고들이 권리행사를 곤란하게 하거나 객관적 장애사유가 있었다고 보기 어렵고, 시효 완성 후 시효를 원용하지 않을 듯한 태도를 보인 사정도 없다며 권리남용 주장을 배척한 원심을 수긍했다."
+ },
+ {
+  "id": "2023다285162-1",
+  "case": "2023다285162",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19800518, decided := 20260122, act := some 19800518, know := some 20210527, claim := some 20211125, knowUnknown := some false, stateMoney := some true, minorSexual := some false",
+  "old_note": "불법행위는 1980. 5. 18. 전후(구금·고문은 1980. 5. 20., 1980. 6. 12., 1980. 6. 20. 등)에 있었다. 보상금 지급결정일(1990. 12. 6.; 소외 3 관련은 1994. 5. 2.)에 손해와 가해자를 알았더라도, 2021. 5. 27. 헌재의 화해간주조항 위헌결정 때까지 가족 고유의 위자료청구권을 행사할 객관적·합리"
+ },
+ {
+  "id": "2024다203655-1",
+  "case": "2024다203655",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20150324, decided := 20260129, act := some 20150324, know := some 20150324, claim := some 20210716, stateMoney := some false, pastHistory := some false, minorSexual := some false",
+  "old_note": "사고는 2015. 3. 24.이었다. 원심은 공제회의 권리를 10년 시효의 고유 구상권으로 보아 시효항변을 배척했다. 대법원은 공제회가 수급권자의 손해배상청구권(보험금직접청구권)을 대위취득하므로 민법 766조 1항의 3년 시효가 적용되고, 사고일에서 3년이 지난 2021. 7. 16. 제기된 소는 시효가 완성되었을 가능성이 있다며 파기환송했다. know_d"
+ },
+ {
+  "id": "2024다202935-3",
+  "case": "2024다202935",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19830922, decided := 20260923, act := some 19830922, know := some 20191009, claim := some 20200818, stateMoney := some true, pastHistory := some true, minorSexual := some false",
+  "old_note": "1983. 9. 22. 대구 미문화원 폭파 사건 이후 불법구금과 고문이 있었다(act_date는 사건 발생일로 추정). 1984. 3. 2. 석방되었고, 2010. 6. 30. 과거사정리위원회 진실규명결정, 2019. 10. 9. 재심판결 확정, 2020. 8. 18. 소 제기 순이다. 원심은 늦어도 2010. 6. 30. 손해와 가해자를 알았다며 단기시효"
+ }
+]

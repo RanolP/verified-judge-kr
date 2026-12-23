@@ -34,7 +34,7 @@ def main():
             'translated_by': 'agent', 'human_reviewed': False,
             'sentences': sents,
             'issues': [{'id': it['id'], 'set': it['set'], 'old_expect': it.get('old_expect'),
-                        'old_note': it.get('old_note')} for it in its],
+                        'old_facts': it.get('old_facts'), 'old_note': it.get('old_note')} for it in its],
         })
     print(f'{len(by_case)} 판결, 원문 없음 {len(missing)}: {missing}')
 

@@ -1,0 +1,594 @@
+[
+ {
+  "id": "98두9363-1",
+  "case": "98두9363",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20010508, expense := some .other, disallowed := some true",
+  "old_note": "법인세의 손금불산입에 관한 구 법인세법 제16조 제3호를 준용하는 제43조 제7항의 취지상 미지급법인세는 청산소득 계산에서 자산총액에서 공제되지 않으며, 특별부가세도 성질상 법인세와 구별할 필요가 없어 공제할 수 없다고 보았다. 특별부가세를 공제해야 한다는 원고 주장을 배척한 원심을 지지하였다."
+ },
+ {
+  "id": "2001두489-1",
+  "case": "2001두489",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19961231, expense := some .loss, spent := some false",
+  "old_note": "채무자 부도 3일 만에 사업연도가 종료되어 잔존재산 정리도 시작되지 않았고 대위변제 상당부분이 1997년에 이루어지는 등 1996 사업연도에는 회수불능이 객관적으로 확정되지 않았다는 원심 판단을 지지하였다. 회수불능 확정 시기는 1997 사업연도 이후라고 보았다."
+ },
+ {
+  "id": "2001두489-2",
+  "case": "2001두489",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19961231, expense := some .loss, spent := some false",
+  "old_note": "대표이사의 부동산 증여는 회사가 자산수증이익으로 익금산입한 것으로서 공동연대보증인 부담부분의 이행으로 볼 수 없으므로, 해당 대위변제금 12억여 원이 구상불능 손실로 확정되었다는 원고 주장을 배척한 원심을 지지하였다."
+ },
+ {
+  "id": "2002두2673-1",
+  "case": "2002두2673",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20031127, expense := some .other, spent := some false",
+  "old_note": "종업원들은 무보수로 근로하였고 가공계상 인건비는 경리책임자가 일괄 수령하여 종교공동체 운영비 등으로 사용하였으므로 임금 지급도 임금채무 부담도 없다고 보아, 가공 인건비와 퇴직급여충당금 전액을 손금불산입한 처분을 정당하다고 한 원심을 지지하였다. 도시근로자 평균 가계지출 상당 임금의 손금 산입 주장도 배척되었다."
+ },
+ {
+  "id": "2002두2673-3",
+  "case": "2002두2673",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20031127, expense := some .other, spent := some false",
+  "old_note": "원고가 대응 필요경비 지출에 관한 장부·증빙을 전혀 제출하지 않아 누락 비용의 존재를 인정할 증거가 없으므로 총손금에 이미 포함된 것으로 보아야 한다는 원심을 지지하였다."
+ },
+ {
+  "id": "2003두6559-1",
+  "case": "2003두6559",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20031212, expense := some .other, business := some true, ordinary := some true, spent := some true, disallowed := some false",
+  "old_note": "판매촉진비 예산을 미리 편성하고 대리점 매출·판매목표 등을 분석하여 판매촉진 목적으로 정품을 지원한 경위에 비추어 접대비가 아니라 제품 판매에 직접 관련된 판매부대비용으로서 손금산입되어야 한다고 보아 접대비 한도 손금불산입 처분을 위법하다고 한 원심 결론을 지지하였다. 1993 사업연도 지출이다."
+ },
+ {
+  "id": "2001두1949-1",
+  "case": "2001두1949",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20040318, expense := some .other, business := some true, disallowed := some false",
+  "old_note": "공과금은 사업경비 성격이어서 손금산입이 원칙이고 법률이 정한 경우에만 예외적으로 부정되므로, 열거된 공과금만 손금산입하도록 한 시행령 제25조 제1항은 모법의 위임범위를 벗어나 무효라고 보았다. 무효인 시행령에 따라 택지초과소유부담금을 손금불산입하여 과다신고한 경우 감액경정청구를 받아들여야 한다는 원심을 지지하였다(대법관 전원 일치)."
+ },
+ {
+  "id": "2003두6870-1",
+  "case": "2003두6870",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20040923, expense := some .loss, spent := some false",
+  "old_note": "가지급금 채권은 회사정리개시 당시 부외부채에 상응하여 특수관계자에 대해 허위로 계상한 가공채권이므로, 이를 기업회계상 바로잡는다고 하여 손금산입이 허용되는 대손금이 될 수 없다는 원심을 지지하였다. 1998 사업연도 손금불산입은 정당하다."
+ },
+ {
+  "id": "2004두14168-1",
+  "case": "2004두14168",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20050610, expense := some .other, spent := some false",
+  "old_note": "세금계산서 발행자가 실물거래 없는 자료상으로 판명되었고, 원고가 불특정 다수 주유소로부터 경유를 구입하였다는 주장을 인정할 증거가 없으므로 해당 공급가액을 손금부인한 처분이 적법하다는 원심을 지지하였다. 1997 사업연도 신고분이다."
+ },
+ {
+  "id": "2005두3851-2",
+  "case": "2005두3851",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20060928, expense := some .other, spent := some true",
+  "old_note": "판매확장 조직 운영, 수당 지급절차 등에 비추어 판매확장수당이 가공경비라는 증거는 믿기 어렵고 오히려 실제 판매확장요원에게 지급되었다고 보아, 가공경비를 전제로 한 제2처분을 위법하다고 한 원심을 지지하여 피고 상고를 기각하였다."
+ },
+ {
+  "id": "2005두4731-3",
+  "case": "2005두4731",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20061123, expense := some .loss, spent := some true",
+  "old_note": "대위변제 당시 주채무자가 이미 부도로 국세결손처분을 받아 구상권을 행사할 수 없었고 다른 연대보증인에 대한 구상채권도 발생할 여지가 없으므로 당해 사업연도 대손금으로 손금산입함이 상당하다고 보았다. 다만 원심이 구상채권의 손금산입 여부를 심리하지 않고 처분 전부를 취소하여 2000 사업연도 부분을 파기환송하였다."
+ },
+ {
+  "id": "2005두4731-4",
+  "case": "2005두4731",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20061123, expense := some .loss, spent := some false",
+  "old_note": "주채무자가 화의인가결정을 받아 2004년 이후 구상권 행사가 가능한 상태였으므로 대위변제 당시 대손요건을 충족하지 못하여 곧바로 당해 사업연도 손금으로 산입할 수 없다고 보았다. 이를 심리하지 않고 처분을 전부 취소한 원심을 대손요건 법리오해·심리미진으로 파기환송하였다."
+ },
+ {
+  "id": "2005두12251-1",
+  "case": "2005두12251",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20070614, expense := some .interest, business := some true",
+  "old_note": "지연이자 중 불량품으로 인하여 발생한 부분은 수출상이 부담하여야 할 비용으로서 손금산입 대상이라는 원심을 지지하여 피고 상고를 기각하였다."
+ },
+ {
+  "id": "2005두12251-2",
+  "case": "2005두12251",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20070614, expense := some .interest, business := some false",
+  "old_note": "현지법인이 수입물품 판매 즉시 대금을 지급하기로 약정하였으므로 지연이자는 수출상이 당연히 부담할 수출부대비용이라는 원고 주장을 증거 부족으로 배척하고 손금산입 대상이 아니라고 한 원심을 지지하였다. 법원은 수출상이 부담할 비용임이 입증되지 않았다고만 하였으므로 business_related는 null로 둔다."
+ },
+ {
+  "id": "2005두12251-3",
+  "case": "2005두12251",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20070614, expense := some .other, business := some false, ordinary := some false",
+  "old_note": "보증신용장 발급 수수료는 해외현지법인들이 부담할 비용을 대신 지급한 것으로서 특별한 사정이 없는 한 원고의 사업과 관련하여 발생한 통상적이거나 수익과 직접 관련된 비용이 아니어서 손금산입 대상이 아니라는 원심을 지지하였다."
+ },
+ {
+  "id": "2005두11234-1",
+  "case": "2005두11234",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20070628, expense := some .other, business := some true, ordinary := some true, spent := some true",
+  "old_note": "1998 사업연도에 지급한 일반공제권유비 103억여 원은 원고의 사업과 관련하여 지출된 비용으로서 일반적으로 용인되는 통상적인 것이거나 수익과 직접 관련된 것으로 손금산입 대상이라는 원심을 지지하였다."
+ },
+ {
+  "id": "2005두11234-2",
+  "case": "2005두11234",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19981231, expense := some .other, ordinary := some false, spent := some true",
+  "old_note": "원고 소유 물건의 공제 가입은 회사 방침에 따른 것일 뿐 담당 직원의 노력에 의한 성과라 할 수 없으므로 물건공제권유비 2억여 원은 손금산입 대상이 아니라는 원심을 지지하였다. 판결은 일반공제권유비와 대비하여 통상성·수익관련성을 부정한 취지로 읽히나 명시적 요건 언급은 없다."
+ },
+ {
+  "id": "2005두8924-1",
+  "case": "2005두8924",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20071025, expense := some .entertainment, disallowed := some true",
+  "old_note": "주가지수는 유가증권이 아니고 선물거래는 정산차액만 결제하므로 주가지수선물 매각대금은 접대비 한도 기준 수입금액에 포함되지 않는다는 원심을 지지하였다. 이에 따라 한도가 늘지 않아 한도 초과 접대비 손금불산입이 유지되는 방향이다(직접 쟁점은 한도 기준금액 산정)."
+ },
+ {
+  "id": "2005두8924-3",
+  "case": "2005두8924",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20071025, expense := some .entertainment, disallowed := some false",
+  "old_note": "유가증권 매각대금은 매매수익 목적 거래 대금만을 의미하지 않으므로 당일 동일가격 채권 매각대금도 포함된다는 원심을 지지하여 피고 상고를 기각하였다. 한도 기준금액이 늘어나 그 범위에서 접대비가 손금 인정되는 방향이다(직접 쟁점은 한도 기준금액 산정)."
+ },
+ {
+  "id": "2005두8924-4",
+  "case": "2005두8924",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20071025, expense := some .other, business := some true, ordinary := some true, disallowed := some false",
+  "old_note": "투자자문 수수료는 실질적 투자자문 대가와 투자자문회사들이 고객 자금을 원고 계좌로 운용하여 거래수수료 수입을 올려준 대가로 이루어져 판매부대비용이고 접대비에 포함시켜서는 안 된다는 원심을 지지하였다."
+ },
+ {
+  "id": "2005두4755-2",
+  "case": "2005두4755",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20071115, expense := some .other, business := some false",
+  "old_note": "중도해지 후 임차인이 렌탈자산을 반환하지 않아 대여업체가 반환청구권에 갈음하는 손해배상채권을 취득하였으므로 그 렌탈자산은 더 이상 사업에 공하여지지 않는 자산으로서 감가상각 대상이 아니라는 원심을 지지하였다."
+ },
+ {
+  "id": "2005두9552-1",
+  "case": "2005두9552",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20071129, expense := some .loss, disallowed := some false",
+  "old_note": "조기 초과인수가 합리화기준 위반은 아니므로 손금산입할 수 있되, 초과액은 즉시가 아니라 합리화기준의 시기·인수예정액에 따라 차후 순차로 손금산입하여야 한다고 보았다. 손금산입하지 못한 실제인수액을 손금에 산입할 수 있다고 한 원심을 지지하여 피고 상고를 배척하였다(1998 사업연도)."
+ },
+ {
+  "id": "2005두9552-3",
+  "case": "2005두9552",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20071129, expense := some .interest, disallowed := some true",
+  "old_note": "재평가적립금 자본전입 무상주는 장부가액이 0이나 이를 다시 자산재평가법에 의해 재평가하면 재평가차액이 장부가액이 되므로 구 법인세법 제18조의3 제2항 제1호의 '다른 법인의 주식'에 해당한다고 보아, 이를 부정한 원심을 차입금과다법인 지급이자 손금불산입 법리오해로 파기하였다."
+ },
+ {
+  "id": "2006두1098-1",
+  "case": "2006두1098",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20080710, expense := some .entertainment, business := some true, disallowed := some true",
+  "old_note": "지급 상대방이 사업자가 아닌 지국 직원들이고 거래수량·금액과 무관하게 모든 지국에 지급되었으며 노고 치하와 친목으로 거래관계를 원활히 하려는 의도였으므로 접대비라는 원심을 지지하였다. 접대비로 분류되어 접대비 손금산입 한도 규정의 적용을 받는다는 의미이며, 한도초과 금액은 판결문에 명시되지 않았다."
+ },
+ {
+  "id": "2006두1098-2",
+  "case": "2006두1098",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20080710, expense := some .interest, business := some false, disallowed := some true",
+  "old_note": "인쇄비로 대체하지 않고 장기간 회수하지 않은 선급금 5억 원은 실질적으로 장기 무상대여로서 업무무관 가지급금이고 부당행위계산(무상대부)에도 해당하므로, 지급이자 상당액 손금불산입과 인정이자 익금산입이 적법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2006두1098-3",
+  "case": "2006두1098",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20080710, expense := some .loss, spent := some true",
+  "old_note": "채무자가 1995. 1.경 부도 후 사실상 폐업 상태로 집행 가능한 자산이 없고 가압류 부동산에서도 배당 여지가 없었으므로 대손 계상한 1995 사업연도 당시 회수가 객관적으로 불가능하여 그 사업연도 대손금에 해당한다는 원심을 지지하여 피고 상고를 기각하였다."
+ },
+ {
+  "id": "2008두7779-1",
+  "case": "2008두7779",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20090623, expense := some .illegal, business := some true, ordinary := some true, spent := some true, antiSocial := some false",
+  "old_note": "수탁고 격감과 대규모 해지·인출사태를 방지하기 위해 다른 시중은행들과 협의하여 지출하였고 다른 은행들도 같은 방식으로 지출한 점 등에 비추어 사업상 필요하고 통상적인 것이라는 원심을 지지하였다. 지출 자체의 위법성(구 신탁업법 위반) 주장에도 위법비용 손금 법리에 따라 손금산입을 인정하였다. against_social_order=false는 판결이 '특별한"
+ },
+ {
+  "id": "2008두7779-2",
+  "case": "2008두7779",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20090623, expense := some .other, business := some true, disallowed := some false",
+  "old_note": "보전금은 접대·향응 등의 방식이 아니고 외환위기 하 불가피한 방편으로 지출된 것이어서 접대비가 아니므로, 원심의 판단누락은 결과에 영향이 없다고 하였다. 기부금 주장은 상고심에서 처음 제기되어 적법한 상고이유가 아니라고 하였다."
+ },
+ {
+  "id": "2007두10389-3",
+  "case": "2007두10389",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20090709, expense := some .other, business := some true, ordinary := some true, disallowed := some false",
+  "old_note": "판촉물제작비 1억 9,600여만 원은 원고 발행 월간지 등의 판매와 관련한 사은품·답례품 증정 지출로서 판매부대비용이라는 원심을 지지하였다."
+ },
+ {
+  "id": "2007두10389-4",
+  "case": "2007두10389",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20090709, expense := some .entertainment, business := some true, disallowed := some true",
+  "old_note": "판촉물제작비와 경조화환비를 제외한 나머지는 지출대상이 거래처 등 특정인에게 한정되고 내용이 주로 식비·숙박비 등이므로 접대비라는 원심을 지지하였다. 접대비로 분류되어 한도 규정 적용 대상이 된다는 의미이며 한도초과 금액은 판결문에 명시되지 않았다."
+ },
+ {
+  "id": "2007두10389-5",
+  "case": "2007두10389",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20090709, expense := some .loss, spent := some true",
+  "old_note": "1998·1999 사업연도에 받은 어음채권이 모두 부도발생일부터 6월 이상 경과하였으므로 구 법인세법 제34조 제2항의 대손금으로 손금산입할 수 있다는 원심을 지지하여 피고 상고를 배척하였다."
+ },
+ {
+  "id": "2007두4049-1",
+  "case": "2007두4049",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20090709, expense := some .other, business := some true, spent := some true",
+  "old_note": "원고가 대가를 지급하고 리스물건을 구입하여 실제로 제품생산 등에 사용하며 현실적으로 지배하였으므로, 원인행위에 하자가 있더라도 반환될 때까지는 사업에 실질적으로 제공한 자산으로서 감가상각 대상이라는 원심 결론을 지지하였다(1997·1998 사업연도 계상분)."
+ },
+ {
+  "id": "2007두12422-1",
+  "case": "2007두12422",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20091112, expense := some .other, business := some true, ordinary := some true, spent := some true, disallowed := some false, antiSocial := some false",
+  "old_note": "영업부진 지역 신규시장 개척과 판매촉진 목적으로 사전약정에 따라 제한적으로 지급되었고 매출 대비 비중이 크지 않으며 담배사업법 취지상 법률상 허용되지 않거나 사회질서에 위반된다고 할 수 없으므로, 일반적으로 용인되는 통상적인 판매부대비용이라는 원심을 지지하였다. 이를 접대비 한도초과액으로 전부 손금불산입한 처분은 위법하다(1999~2002 사업연도)."
+ },
+ {
+  "id": "2007두11955-1",
+  "case": "2007두11955",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20091210, expense := some .other, business := some true",
+  "old_note": "적어도 전 판매점 발행 어음채무액은 사업 개시를 위해 면책적으로 인수하면서 구상권을 포기한 것으로서 시행규칙 제12조 제1항 제2호의 '기부금 등'에 해당하는 영업권이고 사업개시일(2001. 10. 4.경)에 취득한 것이므로 그 감가상각비를 손금에 산입할 수 있다고 보았다. 쟁점채무액 전액이 영업권이 아니라고 하여 감가상각비 전액 손금부인을 유지한 원심을 "
+ },
+ {
+  "id": "2008두12320-1",
+  "case": "2008두12320",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20110127, expense := some .entertainment, ordinary := some false, disallowed := some true",
+  "old_note": "쟁점 1 판매수수료는 구 방문판매법의 지급한도를 위반하거나 '방판마케팅 플랜'의 약정을 초과하여 임의로 지급한 것으로서 상품판매에 직접 관련하여 정상적으로 소요되는 비용이라 할 수 없고, 특별보너스 포함 여부도 확인할 수 없어 전액을 고정거래처인 판매원들에 대한 접대비로 보아야 한다는 원심을 지지하였다. 접대비로 보아 한 부과처분이 적법하다는 취지이며, 위"
+ },
+ {
+  "id": "2008두2330-1",
+  "case": "2008두2330",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20110210, expense := some .loss, spent := some false",
+  "old_note": "합병에 따른 구주의 신주로의 교체는 자산의 대체에 불과하여 그 차액 약 179억 원은 자산의 평가차손이고, 주식 교체를 손실 실현으로 보는 명문 규정도 없으므로 1998 사업연도 손금에 산입할 수 없다는 원심을 지지하였다. 그와 같은 회계처리가 공정·타당한 기업회계기준이나 관행에 따른 것이라고 볼 수도 없다는 원심 판단도 수긍하였다."
+ },
+ {
+  "id": "2007두21587-2",
+  "case": "2007두21587",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20110224, expense := some .other, spent := some true",
+  "old_note": "1995년 지급한 위성방송사업단 인건비 2억여 원은 사업권을 취득하지 못하여 구 법인세법 시행규칙 [별표 4]의 무형고정자산에 해당하지 않으므로 당기비용으로 손금산입되어야 하고, 이를 자산 취득가액으로 보아 손금불산입한 부분은 위법하다는 원심을 지지하여 피고 상고를 배척하였다."
+ },
+ {
+  "id": "2010두14329-1",
+  "case": "2010두14329",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20120927, expense := some .other, spent := some false",
+  "old_note": "세무조사 당시 원고 대표이사 명의로 추가 노무비가 없다는 확인서를 제출한 점 등에 비추어 2003·2005 사업연도 계상 노무비 중 일부를 가공노무비로 보아 손금불산입하고, 추가 지급 주장 특별상여금 등은 실제 지출 증거가 없어 손금산입할 수 없다는 원심을 지지하였다."
+ },
+ {
+  "id": "2010두14329-4",
+  "case": "2010두14329",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20120927, expense := some .other, business := some true, ordinary := some true, spent := some true, disallowed := some false",
+  "old_note": "원고는 공사 수주를 위해 어쩔 수 없이 공상처리비 약정에 동의하였고 그 지급은 하도급 공사대금과 대가관계에 있어 수익과 직접 관련된 비용이므로 접대비가 아니라고 보았다. 지급의무 없는 비용 지급으로서 채권 포기에 해당한다며 전부를 접대비 한도초과액으로 손금불산입한 처분을 적법하다 한 원심의 2005 사업연도 부분을 파기환송하였다."
+ },
+ {
+  "id": "2010두17847-1",
+  "case": "2010두17847",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "date := 20130411, expense := some .other, spent := some true",
+  "old_note": "부동산이 상품으로 판매되는 경우 매입가액은 현금 지급이든 매입채무 부담이든 가액이 확정되면 양도금액이 익금으로 귀속되는 사업연도의 손금에 산입되어야 하고 현실 지출을 요하지 않으므로, 미지급 잔금은 매입채무로서 2002 사업연도 손금이라고 보았다. 실질적으로 소요된 비용이 아니라며 손금불산입을 적법하다 한 원심을 파기환송하였다. actually_spent="
+ },
+ {
+  "id": "2010두17847-2",
+  "case": "2010두17847",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20130411, expense := some .other, spent := some false",
+  "old_note": "13억 원 별도 채무 부담 주장은 원심의 사실인정을 다투는 것에 불과하다고 하였다. 계약금 18억 5,000만 원은 나중에 지급하도록 확정되었더라도 그 채무가 확정된 때의 손금으로 볼 수 있을지언정 2002 사업연도 손금은 아니라고 하였다."
+ },
+ {
+  "id": "2013두673-1",
+  "case": "2013두673",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20130523, expense := some .other, spent := some true, disallowed := some true",
+  "old_note": "쟁점금액은 주식 취득의 대가로서 자본감소절차의 일환인 주식 유상소각에 의한 자본의 환급에 해당하므로, 손해배상 약정을 이유로 한 별도 비용이라거나 일부가 출자전환 대출금 이자비용이라는 원고 주장을 배척한 원심을 지지하였다. 자본거래라는 이유이므로 holding_reason은 other이다."
+ },
+ {
+  "id": "2012두23341-1",
+  "case": "2012두23341",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20140820, expense := some .other, business := some false, ordinary := some false",
+  "old_note": "2001~2004 사업연도 지급 경영자문료 중 14개 항목 67억여 원은 원고의 사업과 관련하여 발생하였거나 수익과 직접 관련된 것으로 보이지 않고, 상응하는 용역이 실제 제공되었다거나 수익발생과 합리적 관련이 있다는 원고의 증명이 부족하다는 원심을 지지하였다."
+ },
+ {
+  "id": "66누100-1",
+  "case": "66누100",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19640930, expense := some .loss, disallowed := some false",
+  "old_note": "법 부칙 제3항상 1962. 1. 1. 이후 종료 사업연도부터 신법이 적용되고 법 제9조 제5항은 개시일 전 2년 내 개시 사업연도의 이월결손금을 손금에 산입하도록 하므로, 이월결손금 8,755,031원을 1963 사업연도 손금에 산입해야 하며 이에 저촉되는 시행령 부칙 제6항 단서는 적용할 수 없다고 하여, 이유는 다르나 결론이 같은 원심을 유지하였다."
+ },
+ {
+  "id": "71누13-1",
+  "case": "71누13",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19710622, expense := some .other, spent := some false",
+  "old_note": "원심은 매립하지 않으면 순자산 감소 손실이 있다는 입증이 없고, 설령 그렇더라도 매립비는 미확정금액이어서 손금 처리할 수 없다고 판단하였고, 대법원은 이를 정당하다고 보아 원고 상고를 기각하였다."
+ },
+ {
+  "id": "76누114-2",
+  "case": "76누114",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19720831, expense := some .other, spent := some true, disallowed := some true",
+  "old_note": "긴급명령 제25조 제7항 후단은 면책된 사채의 변제액을 손금으로 보지 않는다고 규정하므로, 원고가 이를 실질상 영업외비용으로 처리한 이상 손금을 부인하고 익금에 가산한 처분은 정당하며, 이는 이월익금이나 잉여금 처분에도 해당하지 않는다고 하여 원심을 유지하였다(사업연도 1971. 9. 1.~1972. 8. 31.)."
+ },
+ {
+  "id": "83누4-1",
+  "case": "83누4",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19830426, expense := some .donation, spent := some true",
+  "old_note": "금원은 원고 자신이 주최한 대회의 경비로 지급되고 지급사무만 교육청·학교에 위임한 것이어서 무상 증여가 아니므로 구 법인세법 제18조 제1항 제3호의 지정기부금에 해당하지 않는다는 원심을 수긍하였다(지정기부금으로서의 손금 산입 주장 배척)."
+ },
+ {
+  "id": "83누4-2",
+  "case": "83누4",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19830426, expense := some .other, business := some false, spent := some true",
+  "old_note": "독서평가비는 고유목적사업인 대회 개최 경비로 지급된 것이어서 수익사업인 고전·양서 출판·판매를 위한 광고선전비 내지 영업비용이 아니라는 원심 판단을 정당하다고 보았다."
+ },
+ {
+  "id": "83누84-3",
+  "case": "83누84",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19840410, expense := some .interest, spent := some false",
+  "old_note": "할인수수료를 초과하여 비용을 지출하였다고 볼 자료가 없다고 한 원심의 사실인정을 수긍하였다(초과 비용 주장 배척)."
+ },
+ {
+  "id": "84누27-2",
+  "case": "84누27",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19840612, expense := some .other, business := some true",
+  "old_note": "손금은 순자산을 감소시키는 거래로 인한 손비이고 인건비는 이에 해당하므로, 운전기사 일당 합계 83,979,150원을 운송수익으로 보아 바로 소득표준율을 적용해 과세한 처분은 잘못이라는 원심을 정당하다고 보아 피고 상고를 기각하였다."
+ },
+ {
+  "id": "84누34-1",
+  "case": "84누34",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19840724, expense := some .other, spent := some true",
+  "old_note": "원고는 1977 사업연도 기부금 손금부인 처분이 위법하므로 그에 따라 납부한 세액 33,130,845원을 1981 사업연도 손금으로 처리해야 한다고 주장하였으나, 대법원은 과세처분이 위법했더라도 납부세액을 손금계산할 이유가 되지 않고, 위 처분은 이미 확정판결로 적법하다고 판단되었다며 원심을 유지하였다."
+ },
+ {
+  "id": "85누937-1",
+  "case": "85누937",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19870428, expense := some .interest, business := some true, spent := some true",
+  "old_note": "원심은 약정이자가 자본적 지출로서 주식 취득원가를 구성한다며 손금부인 처분을 정당하다고 보았으나, 대법원은 매입자의 자금사정 때문에 지출된 간접비용인 금융비용이므로 특별한 제한규정이 없는 한 당해 연도 영업외비용으로 손금경리할 수 있고 이는 기업회계의 안전성 원칙에도 합치한다며 파기환송하였다."
+ },
+ {
+  "id": "86누292-1",
+  "case": "86누292",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19870707, expense := some .interest, business := some true, spent := some true",
+  "old_note": "원심은 약정이자가 주식 취득원가를 구성한다며 손금산입 부인을 정당하다고 보았으나, 대법원은 85누937 판결을 인용하여 매입자의 자금사정 때문에 지출된 금융비용으로서 특별한 제한규정이 없는 한 당해 연도 비용으로 손금경리할 수 있다며 파기환송하였다."
+ },
+ {
+  "id": "85누821-1",
+  "case": "85누821",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19870908, expense := some .loss, spent := some true, disallowed := some false",
+  "old_note": "제2차 납세의무 이행만으로는 구상권을 취득하므로 곧바로 손비가 생기지 않지만, 주된 납세의무자(잔여재산 없이 청산 중)에 대한 구상권을 행사할 수 없는 상태였으므로 구상채권은 회수불능 채권으로 손금 산입된다. 피고의 손금부인·익금산입 처분이 위법하다는 원심을 지지했다."
+ },
+ {
+  "id": "85누821-2",
+  "case": "85누821",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19870908, expense := some .loss, disallowed := some false",
+  "old_note": "제16조 제3호의 법인세는 당해 법인 자체의 법인세를 뜻하므로 제2차 납세의무 이행으로 납부한 다른 법인의 법인세는 이에 해당하지 않는다. 이를 손금불산입하도록 한 기본통칙은 법규가 아니어서 구속력이 없다며 피고 주장을 배척했다."
+ },
+ {
+  "id": "87누737-1",
+  "case": "87누737",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19880322, expense := some .loss, business := some true, spent := some true",
+  "old_note": "주채무자와 다른 연대보증인들이 도산·행방불명·무자력이어서 구상권을 행사할 수 없었으므로 구상채권은 회수불능 채권으로 손금 산입된다. 보증은 영업상 상호보증의 일환이어서 업무무관이라는 주장과, 무자력을 알고 이행했다는 주장을 모두 배척하고 원심을 지지했다."
+ },
+ {
+  "id": "86누121-2",
+  "case": "86누121",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19791231, expense := some .salary, spent := some false",
+  "old_note": "대표자 급료는 특별한 사정이 없는 한 손금이지만, 노력에도 지급을 인정할 증거자료를 발견할 수 없었고 납세자가 사실심까지 입증하지 않았으므로 부존재가 추정된다. 대표자 급료를 공제하지 않은 처분을 정당하다고 본 원심을 지지했다."
+ },
+ {
+  "id": "86누499-2",
+  "case": "86누499",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19881227, expense := some .other, spent := some false",
+  "old_note": "원고가 장부·증빙을 제시하지 못했고 현금출납부 등의 경비는 이미 공식장부에 기장되어 손금 신고되었다는 원심 인정을 수긍하여 상고이유 제2점을 배척했다."
+ },
+ {
+  "id": "88누6320-2",
+  "case": "88누6320",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19890711, expense := some .other, business := some true",
+  "old_note": "광고는 건축허가 전이지만 구체적 계획과 준비작업이 진행 중이던 때의 것이고, 명성그룹이라는 기업상 창출과 콘도 사업 전체에 대한 것으로서 명성관광의 사업과도 직접 관련이 있다. 직접 관련이 없다며 손금부인을 정당하다고 본 원심을 광고선전비 법리오해로 파기했다."
+ },
+ {
+  "id": "88누6412-1",
+  "case": "88누6412",
+  "set": "holdout",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 19891114, expense := some .interest, spent := some true",
+  "old_note": "지연이자는 특단의 사정이 없는 한 수입상이 부담할 것을 대신 지급한 것이어서 지급과 동시에 동액의 구상권이 생긴다. 구상권 대손은 대손금 회계처리 시의 문제일 뿐이므로 비용지출만으로 손금이라 본 원심을 파기했다."
+ },
+ {
+  "id": "88누3123-2",
+  "case": "88누3123",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19900313, expense := some .loss, spent := some true",
+  "old_note": "승소판결 후 강제집행이 채무자 사업폐지·무재산으로 불능이 되었고, 어음은 1985년에 시효가 완성되어 1985 사업연도에 회수불능이 확정되었다. 시행령 제21조 각 호 요건은 중첩 충족이 필요 없고 강제집행불능조서 등 서류도 요건이 아니라며 손금 인정한 원심을 지지했다."
+ },
+ {
+  "id": "90누2680-1",
+  "case": "90누2680",
+  "set": "holdout",
+  "old_expect": "deductible",
+  "old_facts": "date := 19900626, expense := some .other, business := some true",
+  "old_note": "건축허가 전이지만 구체적 계획과 준비작업이 진행 중인 상태에서 그룹 계열사들과 공동명의 또는 그룹 이름으로 낸 광고는 기업상 창출과 콘도 사업 전체에 대한 것으로 명성관광 사업과 직접 관련이 있으므로 손금부인 처분은 위법하다는 원심을 지지했다."
+ },
+ {
+  "id": "90누10179-1",
+  "case": "90누10179",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "date := 19910712, expense := some .other",
+  "old_note": "누락수입에 대응하는 별도 비용지출의 증거가 없는 한 수입 전액이 소득에 가산되고 대응비용의 신고누락은 공제를 구하는 납세의무자가 입증해야 하며, 실지조사가 가능하면 추계할 수 없다. 증빙이 없어도 비용공제가 되어야 함을 전제로 추계사유를 인정한 원심을 손금산입·추계과세 법리오해로 파기했다."
+ },
+ {
+  "id": "2012두7608-1",
+  "case": "2012두7608",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20150115, expense := some .illegal, business := some true, ordinary := some false, spent := some true, disallowed := some false, antiSocial := some true",
+  "old_note": "원심은 2008. 12. 14. 전에는 약사법령상 금전 제공이 금지되지 않았다는 등의 이유로 판매부대비용으로 손금 산입을 인정했으나, 대법원은 관계 법령이 명시적으로 금지하지 않더라도 약국 등에 대한 리베이트는 사회질서에 위반하여 지출된 비용이고 통상적 비용으로 보기도 어렵다며 원심을 파기환송하였다. 부외비용이 실제 지출되었다는 원심 사실인정은 유지되었다."
+ },
+ {
+  "id": "2012두7608-2",
+  "case": "2012두7608",
+  "set": "validation",
+  "old_expect": "deductible",
+  "old_facts": "date := 20150115, expense := some .other, business := some true, ordinary := some true, spent := some true, antiSocial := some false",
+  "old_note": "원심은 제약회사와 도매상 또는 도매상 상호 간 사례금 수수는 법령상 금지되지 않았고 종합병원 납품에 협력을 받기 위한 판매부대비용으로서 통상적 비용이며 사회질서 위반이 아니라고 보았고, 대법원은 이 부분 판단을 정당하다고 수긍하였다."
+ },
+ {
+  "id": "2015두60884-1",
+  "case": "2015두60884",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20090331, expense := some .salary, disallowed := some true",
+  "old_note": "원심은 보수가 주주총회 이익잉여금 처분으로 지급되지 않았고 이익처분 상여 금액을 인정할 증거가 없다며 전부 손금 산입을 인정했으나, 대법원은 영업이익 대비 비중, 타 임원·동종업계와의 현격한 격차, 무배당, 조세회피 의도 등에 비추어 실질적 이익처분으로서 법인세법 시행령 제43조에 따라 보수 전체가 손금불산입 대상이라며 파기환송하였다. 사업연도는 4. 1."
+ },
+ {
+  "id": "2017두51310-1",
+  "case": "2017두51310",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20171026, expense := some .illegal, business := some true, ordinary := some false, spent := some true, antiSocial := some true",
+  "old_note": "원고가 2009~2013 사업연도에 동종 업체들에게 지급한 담합사례금 1,312,600,000원은 공정거래법을 위반하여 입찰 경쟁을 제한하기 위한 담합금으로서 지출 자체가 사회질서에 반하므로 통상적 비용이나 수익과 직접 관련된 비용이 아니라고 보았다. 원심 이유 설시에 일부 부적절한 부분이 있으나 손금불산입 결론은 정당하다며 상고를 기각하였다."
+ },
+ {
+  "id": "2017두68813-3",
+  "case": "2017두68813",
+  "set": "validation",
+  "old_expect": "deductible",
+  "old_facts": "date := 20210916, expense := some .other, business := some true, ordinary := some true, spent := some true",
+  "old_note": "원심은 용역비가 사업 관련 통상적 비용이 아니라며 처분을 적법하다고 보았으나, 대법원은 국내 금융시장 파악을 위해 전문가 도움이 필요했고 퇴직자들이 실제 업무를 수행했으며 특수관계 없는 당사자 간 자유로운 협상으로 정해진 금액이어서 과도하다고 단정하기 어렵다며 손금에 해당한다고 보아 파기환송하였다."
+ },
+ {
+  "id": "2019두53235-1",
+  "case": "2019두53235",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20220728, expense := some .other, ordinary := some false, spent := some true, disallowed := some true",
+  "old_note": "원심은 재공제이익수수료가 전체 공제사업 이익 발생 시에만 출자자인 회원조합에 지급되고, 이용고배당과 실질이 같으며, 재보험이익수수료와 성격이 다르고 재공제사업 수익과 직접 관련된 것으로 볼 수 없다는 등의 이유로 실질이 잉여금의 처분이어서 구 법인세법 제20조 제1호에 따라 손금불산입된다고 보았고, 대법원은 이를 수긍하여 상고를 기각하였다(2009~2011"
+ },
+ {
+  "id": "2021두35308-1",
+  "case": "2021두35308",
+  "set": "validation",
+  "old_expect": "deductible",
+  "old_facts": "date := 20240912, expense := some .other, business := some true, ordinary := some true, spent := some true, disallowed := some false, antiSocial := some false",
+  "old_note": "원심은 사회질서 위반 행위에 대한 손해배상금이어서 사업관련성·통상성·수익관련성이 없다고 보았으나, 대법원은 확정판결에 따라 실제 손해를 배상한 것으로 지출 자체가 사회질서 위반이 아니고 액수도 과도하다고 단정하기 어려우며 동종 법인도 지출하였을 것이고, 손해배상금은 손금불산입 항목으로 열거되어 있지 않다며 파기환송하였다. 담합사례금 판결(2017두51310"
+ },
+ {
+  "id": "2025두36013-1",
+  "case": "2025두36013",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20260430, expense := some .illegal, business := some true, ordinary := some false, spent := some true, antiSocial := some true",
+  "old_note": "원심은 원고가 2015~2019년 타사 소속 보험설계사 등에게 지급한 2,658,021,870원이 보험 모집 비용으로 지출되었더라도 보험업법상 모집질서를 위반한 사회질서 위반 지출이어서 손금이 아니라고 보았고, 대법원은 이를 수긍하여 상고를 기각하였다."
+ },
+ {
+  "id": "2026두30158-1",
+  "case": "2026두30158",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20260514, expense := some .illegal, ordinary := some false, spent := some true, antiSocial := some true",
+  "old_note": "원심은 대부중개업자에게 지급한 재고금융수수료 중 일정 비율 초과분이 대부중개수수료 상한을 초과한 중개수수료로서 사회질서 위반 비용이므로 손금에 산입할 수 없다고 보았고, 대법원은 이를 수긍하여 상고를 기각하였다."
+ },
+ {
+  "id": "2022두42020-1",
+  "case": "2022두42020",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20260812, expense := some .salary, ordinary := some false, spent := some true, antiSocial := some true",
+  "old_note": "원심은 MOU상 당기순이익 달성 시에만 지급되는 성과급을 2012~2014 사업연도 당기순손실에도 분식회계로 가장하여 지급하였고 대표이사 등이 배임죄로 처벌받았으므로 사회질서 위반 지출이며 동종 조선업 법인이라면 지급하지 않았을 것이어서 통상성도 없다고 보았고, 대법원은 이를 정당하다고 하여 원고 상고를 기각하였다."
+ },
+ {
+  "id": "2022두42020-4",
+  "case": "2022두42020",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "date := 20260812, expense := some .other, ordinary := some false",
+  "old_note": "근거 규정 없이 대표이사 임의로 고문을 위촉하고 구체적 보수기준 없이 거액의 고문료를 정기 지급했으나 고문들의 업무 활동 내용이 확인되지 않아, 사업상 필요에 따라 통상적 범위 내에서 지출된 돈으로 볼 합리적 근거가 없다는 원심 판단을 수긍하였다."
+ }
+]

@@ -1,0 +1,610 @@
+[
+ {
+  "id": "99두11615-1",
+  "case": "99두11615",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "category := .exemptBusiness",
+  "old_note": "의료업(면세)·주차장업(과세) 공통매입세액 중 면세 안분분."
+ },
+ {
+  "id": "2000두8097-1",
+  "case": "2000두8097",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 19950131, invoice := some (.defective (.falseDate false)), confirmed := some true",
+  "old_note": "작성일자가 다른 과세기간이나 거래사실 확인·합계표 제출로 공제(2002두5771 전원합의체로 변경된 판례)."
+ },
+ {
+  "id": "2000두79-1",
+  "case": "2000두79",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 19951031",
+  "old_note": "공동매수인 각자 지분 공급받음, 공급시기 전 교부."
+ },
+ {
+  "id": "2002두1328-1",
+  "case": "2002두1328",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "vatCharged := false",
+  "old_note": "경락대금에 부가가치세 거래징수분 없음."
+ },
+ {
+  "id": "2002두2277-1",
+  "case": "2002두2277",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 19960331, invoice := some (.defective .falseSupplier), goodFaith := some false",
+  "old_note": "명의위장, 의심할 사정 있어 무과실 아님(파기환송, 법리 방향)."
+ },
+ {
+  "id": "2001두4849-1",
+  "case": "2001두4849",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some .missing",
+  "old_note": "의제매입세액 증명서류 미제출."
+ },
+ {
+  "id": "2001두3105-1",
+  "case": "2001두3105",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some (.defective .other)",
+  "old_note": "사실과 다른 세금계산서(유형 미기재)."
+ },
+ {
+  "id": "2001두8964-1",
+  "case": "2001두8964",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "invoice := some (.defective .missingItem), confirmed := some true",
+  "old_note": "공급받는 자 등록번호 착오, 다른 기재사항으로 거래사실 확인."
+ },
+ {
+  "id": "2002두318-1",
+  "case": "2002두318",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "registration := .applied",
+  "old_note": "적법한 등록신청 후 매입(면세사업자등록증 교부와 무관). 공급일 미기재."
+ },
+ {
+  "id": "2002두4761-1",
+  "case": "2002두4761",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 19931102, invoice := some (.defective (.falseDate false))",
+  "old_note": "작성일자가 실제 거래시기와 다른 과세기간."
+ },
+ {
+  "id": "2002두5146-1",
+  "case": "2002두5146",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "registration := .exemptOnly",
+  "old_note": "면세사업자 등록증만 교부: 등록 전 매입세액."
+ },
+ {
+  "id": "2002두1717-1",
+  "case": "2002두1717",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some (.defective .other)",
+  "old_note": "수정세금계산서 요건 없는 이중발행 세금계산서(파기환송, 법리 방향)."
+ },
+ {
+  "id": "2002두5771-1",
+  "case": "2002두5771",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 19980101, invoice := some (.defective (.falseDate false)), confirmed := some true",
+  "old_note": "전원합의체: 다른 과세기간 소급 작성은 거래사실 확인돼도 불공제. 과세기간 시작일로 공급일 근사. 원심이 거래사실 확인."
+ },
+ {
+  "id": "2003두1905-1",
+  "case": "2003두1905",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 19980101, invoice := some (.defective (.falseDate false)), confirmed := some true",
+  "old_note": "2002두5771에 따름. 원심이 거래사실 확인."
+ },
+ {
+  "id": "2003두5853-1",
+  "case": "2003두5853",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some (.defective (.falseDate false))",
+  "old_note": "소급 작성(다른 과세기간). 시행령 제60조 제2항 제3호 유효."
+ },
+ {
+  "id": "2004두10425-1",
+  "case": "2004두10425",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20000121, invoice := some (.defective (.falseDate false)), confirmed := some true",
+  "old_note": "특별한 사정 있어도 다른 과세기간이면 불공제."
+ },
+ {
+  "id": "2004두9197-1",
+  "case": "2004두9197",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "supply := some 19970701, invoice := none",
+  "old_note": "사실과 다른 세금계산서인지 더 심리하라는 파기환송."
+ },
+ {
+  "id": "2005두14608-1",
+  "case": "2005두14608",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some (.defective .other), recipientMatches := false",
+  "old_note": "신규사업장 재화에 기존사업장 등록번호 기재(사업자도 다름)."
+ },
+ {
+  "id": "2004두13844-1",
+  "case": "2004두13844",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "category := .land",
+  "old_note": "골프장 잔디·그린 조성은 토지 조성 자본적 지출."
+ },
+ {
+  "id": "2004두13288-1",
+  "case": "2004두13288",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "category := .exemptBusiness",
+  "old_note": "카지노(비과세사업) 관련분 안분 불공제."
+ },
+ {
+  "id": "2006두18522-1",
+  "case": "2006두18522",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "businessRelated := some false",
+  "old_note": "리스이용자가 부담할 유지보수비."
+ },
+ {
+  "id": "2006두18522-2",
+  "case": "2006두18522",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 19981001",
+  "old_note": "전광판 운영 임료·전력비."
+ },
+ {
+  "id": "2006두18522-3",
+  "case": "2006두18522",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 19980401, invoice := some (.defective (.falseDate false))",
+  "old_note": "작성일자가 공급시기와 다른 과세기간."
+ },
+ {
+  "id": "2006두18522-4",
+  "case": "2006두18522",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some (.defective .noSupply)",
+  "old_note": "가공 매입세금계산서."
+ },
+ {
+  "id": "2005두11036-1",
+  "case": "2005두11036",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "businessRelated := some false",
+  "old_note": "리스이용자가 운영하는 전광판 전력비."
+ },
+ {
+  "id": "2005두11036-2",
+  "case": "2005두11036",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "businessRelated := some false",
+  "old_note": "임차인 부담분을 대신 부담."
+ },
+ {
+  "id": "2007두15049-1",
+  "case": "2007두15049",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some .missing",
+  "old_note": "과세기간 내 세금계산서 미교부."
+ },
+ {
+  "id": "2007두2524-1",
+  "case": "2007두2524",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "category := .land",
+  "old_note": "신축 부지용 기존 건물 취득·철거 비용."
+ },
+ {
+  "id": "2006두9900-1",
+  "case": "2006두9900",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20031101, invoice := some (.defective (.falseDate true)), confirmed := some true",
+  "old_note": "같은 과세기간, 거래사실 분명."
+ },
+ {
+  "id": "2006두11620-1",
+  "case": "2006두11620",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "businessRelated := some false",
+  "old_note": "임차인에게 무상 양도할 인테리어."
+ },
+ {
+  "id": "2008두9737-1",
+  "case": "2008두9737",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20040213, zeroRated := true, upstreamFraud := true",
+  "old_note": "금지금 수출, 폭탄업체 존재만으로 명목상 거래 단정 불가(파기환송, 2011 전원합의체 신의칙 법리 이전)."
+ },
+ {
+  "id": "2007두4896-1",
+  "case": "2007두4896",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "vatCharged := true",
+  "old_note": "계약·대금 지급한 서울사무소가 공급받는 자."
+ },
+ {
+  "id": "2007두4896-2",
+  "case": "2007두4896",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "category := .commonSmallExempt",
+  "old_note": "공통매입세액, 면세비율 5% 미만 전액 공제."
+ },
+ {
+  "id": "2009두1808-1",
+  "case": "2009두1808",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some (.defective .falseSupplier), goodFaith := some false",
+  "old_note": "명의위장, 선의·무과실 인정 안 됨."
+ },
+ {
+  "id": "2009두1808-2",
+  "case": "2009두1808",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20050101",
+  "old_note": "실질적 폐업일 전 매입(파기환송, 법리 방향)."
+ },
+ {
+  "id": "2008두13446-1",
+  "case": "2008두13446",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20030930, zeroRated := true, upstreamFraud := true",
+  "old_note": "2008두9737과 같음."
+ },
+ {
+  "id": "2007두15469-1",
+  "case": "2007두15469",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "invoice := none",
+  "old_note": "공급자가 사실과 다른 세금계산서일 수 있다며 심리미진 파기환송."
+ },
+ {
+  "id": "2007두10389-1",
+  "case": "2007두10389",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "category := .exemptBusiness",
+  "old_note": "면세사업(월간지) 전용 매입."
+ },
+ {
+  "id": "2007두20744-1",
+  "case": "2007두20744",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "supply := some 20030701, businessRelated := none",
+  "old_note": "토지 소유자 아닌 사업자의 조성비는 토지관련 아님, 사업 관련성 심리하라는 파기환송."
+ },
+ {
+  "id": "2007두18017-1",
+  "case": "2007두18017",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "category := .exemptBusiness",
+  "old_note": "공통매입세액 면세 안분분."
+ },
+ {
+  "id": "2008두5520-1",
+  "case": "2008두5520",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20050621, invoice := some (.defective .withinIssueSpecial)",
+  "old_note": "교부특례로 다음 달 10일 내 발급."
+ },
+ {
+  "id": "2010두11108-1",
+  "case": "2010두11108",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "invoice := some (.defective .other)",
+  "old_note": "허위 세금계산서(유형 미기재)."
+ },
+ {
+  "id": "2009두13474-3",
+  "case": "2009두13474",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "supply := some 20040101, zeroRated := true, upstreamFraud := true",
+  "old_note": "전원합의체: 악의·중과실이면 신의칙상 공제 불가, 인식 여부 심리하라는 파기환송."
+ },
+ {
+  "id": "2010두6083-1",
+  "case": "2010두6083",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20030101, category := .exemptBusiness",
+  "old_note": "겸영사업자 공통매입세액 면세분."
+ },
+ {
+  "id": "2007두21587-1",
+  "case": "2007두21587",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "vatCharged := true",
+  "old_note": "계약 당사자가 공급받는 자."
+ },
+ {
+  "id": "2009두15791-2",
+  "case": "2009두15791",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "supply := some 20040916, zeroRated := true, upstreamFraud := true",
+  "old_note": "2009두13474에 따라 인식 여부 심리."
+ },
+ {
+  "id": "2009두22317-1",
+  "case": "2009두22317",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "vatCharged := true",
+  "old_note": "사실과 다른 세금계산서 아님."
+ },
+ {
+  "id": "2009두22317-2",
+  "case": "2009두22317",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "upstreamFraud := true",
+  "old_note": "국내 과세거래(영세율 아님)에는 신의칙 제한 없음."
+ },
+ {
+  "id": "2010두7758-2",
+  "case": "2010두7758",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "supply := some 20030101, zeroRated := true, upstreamFraud := true",
+  "old_note": "구매확인서 국내 영세율 매출도 신의칙 제한, 인식 여부 심리."
+ },
+ {
+  "id": "2010두7758-3",
+  "case": "2010두7758",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20030101, upstreamFraud := true",
+  "old_note": "국내 과세거래 부분은 신의칙 제한 없음."
+ },
+ {
+  "id": "2009두17070-2",
+  "case": "2009두17070",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "supply := some 20040214, zeroRated := true, upstreamFraud := true",
+  "old_note": "2009두13474에 따라 인식 여부 심리."
+ },
+ {
+  "id": "2010두12552-1",
+  "case": "2010두12552",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20070105",
+  "old_note": "주식 인수 컨설팅은 사업 관련성 있음(대법원 판단)."
+ },
+ {
+  "id": "2010두12552-2",
+  "case": "2010두12552",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "vatCharged := true",
+  "old_note": "토지관련 매입세액 아님."
+ },
+ {
+  "id": "2010두4810-1",
+  "case": "2010두4810",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "category := .exemptBusiness",
+  "old_note": "면세 안분분."
+ },
+ {
+  "id": "2010두15902-1",
+  "case": "2010두15902",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20061228",
+  "old_note": "사업 관련성 있음(대법원 판단)."
+ },
+ {
+  "id": "2013두6527-1",
+  "case": "2013두6527",
+  "set": "calibration",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20090101, invoice := some (.defective .falseSupplier), goodFaith := some true",
+  "old_note": "명의위장 선의·무과실."
+ },
+ {
+  "id": "2011두12917-1",
+  "case": "2011두12917",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "businessRelated := none",
+  "old_note": "설립 전 용역의 사업 관련성 \"볼 여지가 크다\"며 파기환송."
+ },
+ {
+  "id": "2013두11796-1",
+  "case": "2013두11796",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20070701, invoice := some (.defective .missingItem), recipientMatches := false",
+  "old_note": "실질 수입자(본점) 아닌 지점 등록번호 기재."
+ },
+ {
+  "id": "2013두14887-1",
+  "case": "2013두14887",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20090129, category := .entertainment",
+  "old_note": "접대 목적 골프회원권."
+ },
+ {
+  "id": "2013두17336-1",
+  "case": "2013두17336",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20060701, category := .exemptBusiness",
+  "old_note": "여객운송업(면세)에만 관련."
+ },
+ {
+  "id": "2012두20618-2",
+  "case": "2012두20618",
+  "set": "calibration",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20070101, invoice := some (.defective .falseSupplier), goodFaith := some false",
+  "old_note": "위장거래, 선의·무과실 증명 부족."
+ },
+ {
+  "id": "2012두28056-1",
+  "case": "2012두28056",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20060701, category := .exemptBusiness",
+  "old_note": "토지(면세재화) 공급사업자의 토지취득 부대비용."
+ },
+ {
+  "id": "2012두22447-2",
+  "case": "2012두22447",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "supply := some 20080701",
+  "old_note": "토지관련 매입세액인지 비용별로 다시 판단하라는 파기환송. 모형의 category는 미정을 표현하지 못해 ordinary로 둔다."
+ },
+ {
+  "id": "2014두35706-1",
+  "case": "2014두35706",
+  "set": "validation",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20111031, invoice := some (.defective (.falseDate true)), confirmed := some true",
+  "old_note": "같은 과세기간 대금 지급·용역 제공, 거래사실 확인."
+ },
+ {
+  "id": "2013두19875-1",
+  "case": "2013두19875",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20050101, category := .exemptBusiness",
+  "old_note": "국고보조금 재활용 처리 용역(비과세사업) 관련."
+ },
+ {
+  "id": "2016두39849-2",
+  "case": "2016두39849",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20110701, invoice := some (.defective (.falseDate false))",
+  "old_note": "수입세금계산서 납부 연월일이 다른 과세기간."
+ },
+ {
+  "id": "2016두43077-1",
+  "case": "2016두43077",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20080701, invoice := some (.defective .falseSupplier), confirmed := some false",
+  "old_note": "공급하는 사업자 성명이 사실과 다름, 착오 단서 부적용. 선의·무과실은 판단되지 않음(실제 운영자가 원고 대표이사)."
+ },
+ {
+  "id": "2016두52606-1",
+  "case": "2016두52606",
+  "set": "validation",
+  "old_expect": "deductible",
+  "old_facts": "vatCharged := true",
+  "old_note": "물류용역비용은 과세사업(물류대행업)에 실지귀속, 공통매입세액 아님."
+ },
+ {
+  "id": "2016두55605-1",
+  "case": "2016두55605",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20060401, businessRelated := some false",
+  "old_note": "분담비율 초과 공동경비."
+ },
+ {
+  "id": "2016두57175-1",
+  "case": "2016두57175",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "businessRelated := some false",
+  "old_note": "분담금액 초과 연구비."
+ },
+ {
+  "id": "2016두40986-2",
+  "case": "2016두40986",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20080101, category := .land",
+  "old_note": "폐석회처리공사는 부지 자본적 지출."
+ },
+ {
+  "id": "2016두40986-3",
+  "case": "2016두40986",
+  "set": "validation",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20090701",
+  "old_note": "호수재정비공사는 토지 자본적 지출 아님."
+ },
+ {
+  "id": "2016두62726-2",
+  "case": "2016두62726",
+  "set": "validation",
+  "old_expect": "deductible",
+  "old_facts": "supply := some 20080101",
+  "old_note": "직원 명의 등록이나 원고가 자기 계산으로 운영: 공급받는 자 기재가 사실과 다르지 않음."
+ },
+ {
+  "id": "2022두31570-1",
+  "case": "2022두31570",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20100101, businessRelated := some false",
+  "old_note": "들러리 입찰 설계용역비."
+ },
+ {
+  "id": "2020두56384-1",
+  "case": "2020두56384",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20120701, category := .exemptBusiness",
+  "old_note": "비과세사업(철도건널목 관리 등)에 실지귀속."
+ },
+ {
+  "id": "2023두41314-1",
+  "case": "2023두41314",
+  "set": "validation",
+  "old_expect": "notDeductible",
+  "old_facts": "supply := some 20110101, invoice := some (.defective .other), recipientMatches := false",
+  "old_note": "자회사 거래를 나타내는 세금계산서를 모회사가 수수."
+ }
+]

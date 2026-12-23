@@ -1,0 +1,1186 @@
+{
+ "order": [
+  "pit104",
+  "nts26",
+  "nts45",
+  "nts55",
+  "pit98",
+  "dui44",
+  "tort766",
+  "wage36",
+  "lease3",
+  "traffic3",
+  "metro13",
+  "lux13",
+  "farm69",
+  "pit_onehouse",
+  "nts39",
+  "gift45",
+  "acq10",
+  "pit96",
+  "inh60",
+  "inh13",
+  "gift35",
+  "gift38",
+  "gift44",
+  "gift48",
+  "pit17",
+  "pit80",
+  "pit101",
+  "pit88",
+  "pit94",
+  "cit40",
+  "pit39",
+  "cit19",
+  "cit25",
+  "cit28",
+  "cit34",
+  "cit41",
+  "cit67",
+  "cit93",
+  "pit127",
+  "pit20",
+  "vat17",
+  "vat21",
+  "vat26",
+  "vat29",
+  "vat3",
+  "vat6",
+  "acq7",
+  "ltx106",
+  "prop107",
+  "ntc9",
+  "nts22",
+  "nts47",
+  "nts48",
+  "nts81",
+  "adm19",
+  "nts14",
+  "nts15",
+  "gift2",
+  "defamation",
+  "copyright"
+ ],
+ "areas": {
+  "acq10": {
+   "lean_dir": "VerifiedJudgeKr/LocalTax/AcqBase",
+   "rules_module": "VerifiedJudgeKr.LocalTax.AcqBase.Rules",
+   "lean_ns": "VJK.LocalTax.AcqBase",
+   "legacy_lean": [
+    "VerifiedJudgeKr/LocalTax/AcqBase.lean",
+    "VerifiedJudgeKr/LocalTax/AcqBaseCalibration.lean",
+    "VerifiedJudgeKr/LocalTax/AcqBaseHoldout.lean",
+    "VerifiedJudgeKr/LocalTax/AcqBaseLaws.lean",
+    "VerifiedJudgeKr/LocalTax/AcqBaseValidation.lean"
+   ],
+   "legacy_scripts": "scripts/acq10",
+   "rows": 592,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "law_dates.tsv",
+    "validation.tsv"
+   ]
+  },
+  "acq7": {
+   "lean_dir": "VerifiedJudgeKr/LocalTax/Acquisition",
+   "rules_module": "VerifiedJudgeKr.LocalTax.Acquisition.Rules",
+   "lean_ns": "VJK.LocalTax.Acquisition",
+   "legacy_lean": [
+    "VerifiedJudgeKr/LocalTax/Acquisition.lean",
+    "VerifiedJudgeKr/LocalTax/AcquisitionCalibration.lean",
+    "VerifiedJudgeKr/LocalTax/AcquisitionHoldout.lean",
+    "VerifiedJudgeKr/LocalTax/AcquisitionLaws.lean",
+    "VerifiedJudgeKr/LocalTax/AcquisitionValidation.lean"
+   ],
+   "legacy_scripts": "scripts/acq7",
+   "rows": 117,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "adm19": {
+   "lean_dir": "VerifiedJudgeKr/Admin/TaxAction",
+   "rules_module": "VerifiedJudgeKr.Admin.TaxAction.Rules",
+   "lean_ns": "VJK.Admin.TaxAction",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Admin/TaxAction.lean",
+    "VerifiedJudgeKr/Admin/TaxActionCalibration.lean",
+    "VerifiedJudgeKr/Admin/TaxActionHoldout.lean",
+    "VerifiedJudgeKr/Admin/TaxActionLaws.lean",
+    "VerifiedJudgeKr/Admin/TaxActionValidation.lean"
+   ],
+   "legacy_scripts": "scripts/adm19",
+   "rows": 44,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "cit19": {
+   "lean_dir": "VerifiedJudgeKr/CIT/Deduction",
+   "rules_module": "VerifiedJudgeKr.CIT.Deduction.Rules",
+   "lean_ns": "VJK.CIT.Deduction",
+   "legacy_lean": [
+    "VerifiedJudgeKr/CIT/Deduction.lean",
+    "VerifiedJudgeKr/CIT/DeductionCalibration.lean",
+    "VerifiedJudgeKr/CIT/DeductionHoldout.lean",
+    "VerifiedJudgeKr/CIT/DeductionLaws.lean",
+    "VerifiedJudgeKr/CIT/DeductionValidation.lean"
+   ],
+   "legacy_scripts": "scripts/cit19",
+   "rows": 74,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "cit25": {
+   "lean_dir": "VerifiedJudgeKr/CIT/Donation",
+   "rules_module": "VerifiedJudgeKr.CIT.Donation.Rules",
+   "lean_ns": "VJK.CIT.Donation",
+   "legacy_lean": [
+    "VerifiedJudgeKr/CIT/Donation.lean",
+    "VerifiedJudgeKr/CIT/DonationCalibration.lean",
+    "VerifiedJudgeKr/CIT/DonationHoldout.lean",
+    "VerifiedJudgeKr/CIT/DonationLaws.lean",
+    "VerifiedJudgeKr/CIT/DonationValidation.lean"
+   ],
+   "legacy_scripts": "scripts/cit25",
+   "rows": 49,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "cit28": {
+   "lean_dir": "VerifiedJudgeKr/CIT/Interest",
+   "rules_module": "VerifiedJudgeKr.CIT.Interest.Rules",
+   "lean_ns": "VJK.CIT.Interest",
+   "legacy_lean": [
+    "VerifiedJudgeKr/CIT/Interest.lean",
+    "VerifiedJudgeKr/CIT/InterestCalibration.lean",
+    "VerifiedJudgeKr/CIT/InterestHoldout.lean",
+    "VerifiedJudgeKr/CIT/InterestLaws.lean",
+    "VerifiedJudgeKr/CIT/InterestValidation.lean"
+   ],
+   "legacy_scripts": "scripts/cit28",
+   "rows": 81,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "cit34": {
+   "lean_dir": "VerifiedJudgeKr/CIT/BadDebt",
+   "rules_module": "VerifiedJudgeKr.CIT.BadDebt.Rules",
+   "lean_ns": "VJK.CIT.BadDebt",
+   "legacy_lean": [
+    "VerifiedJudgeKr/CIT/BadDebt.lean",
+    "VerifiedJudgeKr/CIT/BadDebtCalibration.lean",
+    "VerifiedJudgeKr/CIT/BadDebtLaws.lean",
+    "VerifiedJudgeKr/CIT/BadDebtValidation.lean"
+   ],
+   "legacy_scripts": "scripts/cit34",
+   "rows": 20,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "cit40": {
+   "lean_dir": "VerifiedJudgeKr/CIT/Timing",
+   "rules_module": "VerifiedJudgeKr.CIT.Timing.Rules",
+   "lean_ns": "VJK.CIT.Timing",
+   "legacy_lean": [
+    "VerifiedJudgeKr/CIT/Timing.lean",
+    "VerifiedJudgeKr/CIT/TimingCalibration.lean",
+    "VerifiedJudgeKr/CIT/TimingHoldout.lean",
+    "VerifiedJudgeKr/CIT/TimingLaws.lean",
+    "VerifiedJudgeKr/CIT/TimingValidation.lean"
+   ],
+   "legacy_scripts": "scripts/cit40",
+   "rows": 88,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "cit41": {
+   "lean_dir": "VerifiedJudgeKr/CIT/AssetCost",
+   "rules_module": "VerifiedJudgeKr.CIT.AssetCost.Rules",
+   "lean_ns": "VJK.CIT.AssetCost",
+   "legacy_lean": [
+    "VerifiedJudgeKr/CIT/AssetCost.lean",
+    "VerifiedJudgeKr/CIT/AssetCostCalibration.lean",
+    "VerifiedJudgeKr/CIT/AssetCostLaws.lean",
+    "VerifiedJudgeKr/CIT/AssetCostValidation.lean"
+   ],
+   "legacy_scripts": "scripts/cit41",
+   "rows": 31,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "cit67": {
+   "lean_dir": "VerifiedJudgeKr/CIT/Disposition",
+   "rules_module": "VerifiedJudgeKr.CIT.Disposition.Rules",
+   "lean_ns": "VJK.CIT.Disposition",
+   "legacy_lean": [
+    "VerifiedJudgeKr/CIT/Disposition.lean",
+    "VerifiedJudgeKr/CIT/DispositionCalibration.lean",
+    "VerifiedJudgeKr/CIT/DispositionHoldout.lean",
+    "VerifiedJudgeKr/CIT/DispositionLaws.lean",
+    "VerifiedJudgeKr/CIT/DispositionValidation.lean"
+   ],
+   "legacy_scripts": "scripts/cit67",
+   "rows": 77,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "cit93": {
+   "lean_dir": "VerifiedJudgeKr/CIT/DomesticSource",
+   "rules_module": "VerifiedJudgeKr.CIT.DomesticSource.Rules",
+   "lean_ns": "VJK.CIT.DomesticSource",
+   "legacy_lean": [
+    "VerifiedJudgeKr/CIT/DomesticSource.lean",
+    "VerifiedJudgeKr/CIT/DomesticSourceCalibration.lean",
+    "VerifiedJudgeKr/CIT/DomesticSourceHoldout.lean",
+    "VerifiedJudgeKr/CIT/DomesticSourceLaws.lean",
+    "VerifiedJudgeKr/CIT/DomesticSourceValidation.lean"
+   ],
+   "legacy_scripts": "scripts/cit93",
+   "rows": 83,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "copyright": {
+   "lean_dir": "VerifiedJudgeKr/Copyright",
+   "rules_module": "VerifiedJudgeKr.Copyright.Rules",
+   "lean_ns": "VJK.Copyright",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Copyright/Calibration.lean",
+    "VerifiedJudgeKr/Copyright/Infringement.lean",
+    "VerifiedJudgeKr/Copyright/Laws.lean",
+    "VerifiedJudgeKr/Copyright/Validation.lean"
+   ],
+   "legacy_scripts": "scripts/copyright",
+   "rows": 215,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "defamation": {
+   "lean_dir": "VerifiedJudgeKr/Crim/Defamation",
+   "rules_module": "VerifiedJudgeKr.Crim.Defamation.Rules",
+   "lean_ns": "VJK.Crim.Defamation",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Crim/Defamation.lean",
+    "VerifiedJudgeKr/Crim/DefamationCalibration.lean",
+    "VerifiedJudgeKr/Crim/DefamationLaws.lean",
+    "VerifiedJudgeKr/Crim/DefamationValidation.lean"
+   ],
+   "legacy_scripts": "scripts/defamation",
+   "rows": 165,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "dui44": {
+   "lean_dir": "VerifiedJudgeKr/Crim/DrunkDriving",
+   "rules_module": "VerifiedJudgeKr.Crim.DrunkDriving.Rules",
+   "lean_ns": "VJK.Crim.DrunkDriving",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Crim/DrunkDriving.lean",
+    "VerifiedJudgeKr/Crim/DrunkDrivingCalibration.lean",
+    "VerifiedJudgeKr/Crim/DrunkDrivingHoldout.lean",
+    "VerifiedJudgeKr/Crim/DrunkDrivingLaws.lean",
+    "VerifiedJudgeKr/Crim/DrunkDrivingValidation.lean"
+   ],
+   "legacy_scripts": "scripts/dui44",
+   "rows": 84,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "farm69": {
+   "lean_dir": "VerifiedJudgeKr/PIT/Farm",
+   "rules_module": "VerifiedJudgeKr.PIT.Farm.Rules",
+   "lean_ns": "VJK.PIT.Farm",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/Farm.lean",
+    "VerifiedJudgeKr/PIT/FarmCalibration.lean",
+    "VerifiedJudgeKr/PIT/FarmHoldout.lean",
+    "VerifiedJudgeKr/PIT/FarmLaws.lean",
+    "VerifiedJudgeKr/PIT/FarmValidation.lean"
+   ],
+   "legacy_scripts": "scripts/farm69",
+   "rows": 34,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "gift2": {
+   "lean_dir": "VerifiedJudgeKr/Gift/Scope",
+   "rules_module": "VerifiedJudgeKr.Gift.Scope.Rules",
+   "lean_ns": "VJK.Gift.Scope",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Gift/Scope.lean",
+    "VerifiedJudgeKr/Gift/ScopeCalibration.lean",
+    "VerifiedJudgeKr/Gift/ScopeHoldout.lean",
+    "VerifiedJudgeKr/Gift/ScopeLaws.lean",
+    "VerifiedJudgeKr/Gift/ScopeValidation.lean"
+   ],
+   "legacy_scripts": "scripts/gift2",
+   "rows": 65,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "gift35": {
+   "lean_dir": "VerifiedJudgeKr/Gift/LowHigh",
+   "rules_module": "VerifiedJudgeKr.Gift.LowHigh.Rules",
+   "lean_ns": "VJK.Gift.LowHigh",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Gift/LowHigh.lean",
+    "VerifiedJudgeKr/Gift/LowHighCalibration.lean",
+    "VerifiedJudgeKr/Gift/LowHighHoldout.lean",
+    "VerifiedJudgeKr/Gift/LowHighLaws.lean",
+    "VerifiedJudgeKr/Gift/LowHighValidation.lean"
+   ],
+   "legacy_scripts": "scripts/gift35",
+   "rows": 27,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "gift38": {
+   "lean_dir": "VerifiedJudgeKr/Gift/CapitalDeal",
+   "rules_module": "VerifiedJudgeKr.Gift.CapitalDeal.Rules",
+   "lean_ns": "VJK.Gift.CapitalDeal",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Gift/CapitalDeal.lean",
+    "VerifiedJudgeKr/Gift/CapitalDealCalibration.lean",
+    "VerifiedJudgeKr/Gift/CapitalDealLaws.lean",
+    "VerifiedJudgeKr/Gift/CapitalDealValidation.lean"
+   ],
+   "legacy_scripts": "scripts/gift38",
+   "rows": 80,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "gift44": {
+   "lean_dir": "VerifiedJudgeKr/Gift/Presumption",
+   "rules_module": "VerifiedJudgeKr.Gift.Presumption.Rules",
+   "lean_ns": "VJK.Gift.Presumption",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Gift/Presumption.lean",
+    "VerifiedJudgeKr/Gift/PresumptionCalibration.lean",
+    "VerifiedJudgeKr/Gift/PresumptionHoldout.lean",
+    "VerifiedJudgeKr/Gift/PresumptionLaws.lean",
+    "VerifiedJudgeKr/Gift/PresumptionValidation.lean"
+   ],
+   "legacy_scripts": "scripts/gift44",
+   "rows": 14,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "gift45": {
+   "lean_dir": "VerifiedJudgeKr/Gift/NomineeTrust",
+   "rules_module": "VerifiedJudgeKr.Gift.NomineeTrust.Rules",
+   "lean_ns": "VJK.Gift.NomineeTrust",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Gift/NomineeTrust.lean",
+    "VerifiedJudgeKr/Gift/NomineeTrustCalibration.lean",
+    "VerifiedJudgeKr/Gift/NomineeTrustHoldout.lean",
+    "VerifiedJudgeKr/Gift/NomineeTrustLaws.lean",
+    "VerifiedJudgeKr/Gift/NomineeTrustValidation.lean"
+   ],
+   "legacy_scripts": "scripts/gift45",
+   "rows": 138,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "gift48": {
+   "lean_dir": "VerifiedJudgeKr/Gift/PublicInterest",
+   "rules_module": "VerifiedJudgeKr.Gift.PublicInterest.Rules",
+   "lean_ns": "VJK.Gift.PublicInterest",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Gift/PublicInterest.lean",
+    "VerifiedJudgeKr/Gift/PublicInterestCalibration.lean",
+    "VerifiedJudgeKr/Gift/PublicInterestHoldout.lean",
+    "VerifiedJudgeKr/Gift/PublicInterestLaws.lean",
+    "VerifiedJudgeKr/Gift/PublicInterestValidation.lean"
+   ],
+   "legacy_scripts": "scripts/gift48",
+   "rows": 23,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "inh13": {
+   "lean_dir": "VerifiedJudgeKr/Gift/EstateBase",
+   "rules_module": "VerifiedJudgeKr.Gift.EstateBase.Rules",
+   "lean_ns": "VJK.Gift.EstateBase",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Gift/EstateBase.lean",
+    "VerifiedJudgeKr/Gift/EstateBaseCalibration.lean",
+    "VerifiedJudgeKr/Gift/EstateBaseHoldout.lean",
+    "VerifiedJudgeKr/Gift/EstateBaseLaws.lean",
+    "VerifiedJudgeKr/Gift/EstateBaseValidation.lean"
+   ],
+   "legacy_scripts": "scripts/inh13",
+   "rows": 52,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "inh60": {
+   "lean_dir": "VerifiedJudgeKr/Gift/Valuation",
+   "rules_module": "VerifiedJudgeKr.Gift.Valuation.Rules",
+   "lean_ns": "VJK.Gift.Valuation",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Gift/Valuation.lean",
+    "VerifiedJudgeKr/Gift/ValuationCalibration.lean",
+    "VerifiedJudgeKr/Gift/ValuationHoldout.lean",
+    "VerifiedJudgeKr/Gift/ValuationLaws.lean",
+    "VerifiedJudgeKr/Gift/ValuationValidation.lean"
+   ],
+   "legacy_scripts": "scripts/inh60",
+   "rows": 172,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "lease3": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Lease",
+   "rules_module": "VerifiedJudgeKr.Civil.Lease.Rules",
+   "lean_ns": "VJK.Civil.Lease",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Civil/Lease.lean",
+    "VerifiedJudgeKr/Civil/LeaseCalibration.lean",
+    "VerifiedJudgeKr/Civil/LeaseHoldout.lean",
+    "VerifiedJudgeKr/Civil/LeaseLaws.lean",
+    "VerifiedJudgeKr/Civil/LeaseValidation.lean"
+   ],
+   "legacy_scripts": "scripts/lease3",
+   "rows": 156,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "ltx106": {
+   "lean_dir": "VerifiedJudgeKr/LocalTax/PropertyClass",
+   "rules_module": "VerifiedJudgeKr.LocalTax.PropertyClass.Rules",
+   "lean_ns": "VJK.LocalTax.PropertyClass",
+   "legacy_lean": [
+    "VerifiedJudgeKr/LocalTax/PropertyClass.lean",
+    "VerifiedJudgeKr/LocalTax/PropertyClassCalibration.lean",
+    "VerifiedJudgeKr/LocalTax/PropertyClassHoldout.lean",
+    "VerifiedJudgeKr/LocalTax/PropertyClassLaws.lean",
+    "VerifiedJudgeKr/LocalTax/PropertyClassValidation.lean"
+   ],
+   "legacy_scripts": "scripts/ltx106",
+   "rows": 27,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "lux13": {
+   "lean_dir": "VerifiedJudgeKr/LocalTax/Luxury",
+   "rules_module": "VerifiedJudgeKr.LocalTax.Luxury.Rules",
+   "lean_ns": "VJK.LocalTax.Luxury",
+   "legacy_lean": [
+    "VerifiedJudgeKr/LocalTax/Luxury.lean",
+    "VerifiedJudgeKr/LocalTax/LuxuryCalibration.lean",
+    "VerifiedJudgeKr/LocalTax/LuxuryHoldout.lean",
+    "VerifiedJudgeKr/LocalTax/LuxuryLaws.lean",
+    "VerifiedJudgeKr/LocalTax/LuxuryValidation.lean"
+   ],
+   "legacy_scripts": "scripts/lux13",
+   "rows": 43,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "metro13": {
+   "lean_dir": "VerifiedJudgeKr/LocalTax/Metro",
+   "rules_module": "VerifiedJudgeKr.LocalTax.Metro.Rules",
+   "lean_ns": "VJK.LocalTax.Metro",
+   "legacy_lean": [
+    "VerifiedJudgeKr/LocalTax/Metro.lean",
+    "VerifiedJudgeKr/LocalTax/MetroCalibration.lean",
+    "VerifiedJudgeKr/LocalTax/MetroHoldout.lean",
+    "VerifiedJudgeKr/LocalTax/MetroLaws.lean",
+    "VerifiedJudgeKr/LocalTax/MetroValidation.lean"
+   ],
+   "legacy_scripts": "scripts/metro13",
+   "rows": 110,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "ntc9": {
+   "lean_dir": "VerifiedJudgeKr/NTS/Notice",
+   "rules_module": "VerifiedJudgeKr.NTS.Notice.Rules",
+   "lean_ns": "VJK.NTS.Notice",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/Notice.lean",
+    "VerifiedJudgeKr/NTS/NoticeCalibration.lean",
+    "VerifiedJudgeKr/NTS/NoticeHoldout.lean",
+    "VerifiedJudgeKr/NTS/NoticeLaws.lean",
+    "VerifiedJudgeKr/NTS/NoticeValidation.lean"
+   ],
+   "legacy_scripts": "scripts/ntc9",
+   "rows": 52,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts14": {
+   "lean_dir": "VerifiedJudgeKr/NTS/Substance",
+   "rules_module": "VerifiedJudgeKr.NTS.Substance.Rules",
+   "lean_ns": "VJK.NTS.Substance",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/Substance.lean",
+    "VerifiedJudgeKr/NTS/SubstanceCalibration.lean",
+    "VerifiedJudgeKr/NTS/SubstanceHoldout.lean",
+    "VerifiedJudgeKr/NTS/SubstanceLaws.lean",
+    "VerifiedJudgeKr/NTS/SubstanceValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts14",
+   "rows": 125,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts15": {
+   "lean_dir": "VerifiedJudgeKr/NTS/GoodFaith",
+   "rules_module": "VerifiedJudgeKr.NTS.GoodFaith.Rules",
+   "lean_ns": "VJK.NTS.GoodFaith",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/GoodFaith.lean",
+    "VerifiedJudgeKr/NTS/GoodFaithCalibration.lean",
+    "VerifiedJudgeKr/NTS/GoodFaithHoldout.lean",
+    "VerifiedJudgeKr/NTS/GoodFaithLaws.lean",
+    "VerifiedJudgeKr/NTS/GoodFaithValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts15",
+   "rows": 120,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts22": {
+   "lean_dir": "VerifiedJudgeKr/NTS/Correction",
+   "rules_module": "VerifiedJudgeKr.NTS.Correction.Rules",
+   "lean_ns": "VJK.NTS.Correction",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/Correction.lean",
+    "VerifiedJudgeKr/NTS/CorrectionCalibration.lean",
+    "VerifiedJudgeKr/NTS/CorrectionHoldout.lean",
+    "VerifiedJudgeKr/NTS/CorrectionLaws.lean",
+    "VerifiedJudgeKr/NTS/CorrectionValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts22",
+   "rows": 42,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts26": {
+   "lean_dir": "VerifiedJudgeKr/NTS/Limitation",
+   "rules_module": "VerifiedJudgeKr.NTS.Limitation.Rules",
+   "lean_ns": "VJK.NTS.Limitation",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/Limitation.lean",
+    "VerifiedJudgeKr/NTS/LimitationCalibration.lean",
+    "VerifiedJudgeKr/NTS/LimitationLaws.lean",
+    "VerifiedJudgeKr/NTS/LimitationValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts26",
+   "rows": 84,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts39": {
+   "lean_dir": "VerifiedJudgeKr/NTS/SecondaryLiability",
+   "rules_module": "VerifiedJudgeKr.NTS.SecondaryLiability.Rules",
+   "lean_ns": "VJK.NTS.SecondaryLiability",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/SecondaryLiability.lean",
+    "VerifiedJudgeKr/NTS/SecondaryLiabilityCalibration.lean",
+    "VerifiedJudgeKr/NTS/SecondaryLiabilityHoldout.lean",
+    "VerifiedJudgeKr/NTS/SecondaryLiabilityLaws.lean",
+    "VerifiedJudgeKr/NTS/SecondaryLiabilityValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts39",
+   "rows": 125,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts45": {
+   "lean_dir": "VerifiedJudgeKr/NTS/Refund",
+   "rules_module": "VerifiedJudgeKr.NTS.Refund.Rules",
+   "lean_ns": "VJK.NTS.Refund",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/Refund.lean",
+    "VerifiedJudgeKr/NTS/RefundCalibration.lean",
+    "VerifiedJudgeKr/NTS/RefundLaws.lean",
+    "VerifiedJudgeKr/NTS/RefundValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts45",
+   "rows": 54,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts47": {
+   "lean_dir": "VerifiedJudgeKr/NTS/PenaltyKind",
+   "rules_module": "VerifiedJudgeKr.NTS.PenaltyKind.Rules",
+   "lean_ns": "VJK.NTS.PenaltyKind",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/PenaltyKind.lean",
+    "VerifiedJudgeKr/NTS/PenaltyKindCalibration.lean",
+    "VerifiedJudgeKr/NTS/PenaltyKindHoldout.lean",
+    "VerifiedJudgeKr/NTS/PenaltyKindLaws.lean",
+    "VerifiedJudgeKr/NTS/PenaltyKindValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts47",
+   "rows": 70,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts48": {
+   "lean_dir": "VerifiedJudgeKr/NTS/Penalty",
+   "rules_module": "VerifiedJudgeKr.NTS.Penalty.Rules",
+   "lean_ns": "VJK.NTS.Penalty",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/Penalty.lean",
+    "VerifiedJudgeKr/NTS/PenaltyCalibration.lean",
+    "VerifiedJudgeKr/NTS/PenaltyHoldout.lean",
+    "VerifiedJudgeKr/NTS/PenaltyLaws.lean",
+    "VerifiedJudgeKr/NTS/PenaltyValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts48",
+   "rows": 59,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts55": {
+   "lean_dir": "VerifiedJudgeKr/NTS/Appeal",
+   "rules_module": "VerifiedJudgeKr.NTS.Appeal.Rules",
+   "lean_ns": "VJK.NTS.Appeal",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/Appeal.lean",
+    "VerifiedJudgeKr/NTS/AppealCalibration.lean",
+    "VerifiedJudgeKr/NTS/AppealHoldout.lean",
+    "VerifiedJudgeKr/NTS/AppealLaws.lean",
+    "VerifiedJudgeKr/NTS/AppealValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts55",
+   "rows": 50,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "nts81": {
+   "lean_dir": "VerifiedJudgeKr/NTS/Audit",
+   "rules_module": "VerifiedJudgeKr.NTS.Audit.Rules",
+   "lean_ns": "VJK.NTS.Audit",
+   "legacy_lean": [
+    "VerifiedJudgeKr/NTS/Audit.lean",
+    "VerifiedJudgeKr/NTS/AuditCalibration.lean",
+    "VerifiedJudgeKr/NTS/AuditLaws.lean",
+    "VerifiedJudgeKr/NTS/AuditValidation.lean"
+   ],
+   "legacy_scripts": "scripts/nts81",
+   "rows": 42,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit101": {
+   "lean_dir": "VerifiedJudgeKr/PIT/Unfair",
+   "rules_module": "VerifiedJudgeKr.PIT.Unfair.Rules",
+   "lean_ns": "VJK.PIT.Unfair",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/Unfair.lean",
+    "VerifiedJudgeKr/PIT/UnfairCalibration.lean",
+    "VerifiedJudgeKr/PIT/UnfairHoldout.lean",
+    "VerifiedJudgeKr/PIT/UnfairLaws.lean",
+    "VerifiedJudgeKr/PIT/UnfairValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit101",
+   "rows": 43,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit104": {
+   "lean_dir": "VerifiedJudgeKr/PIT/Rate",
+   "rules_module": "VerifiedJudgeKr.PIT.Rate.Rules",
+   "lean_ns": "VJK.PIT.Rate",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/Rate.lean",
+    "VerifiedJudgeKr/PIT/RateCalibration.lean",
+    "VerifiedJudgeKr/PIT/RateHoldout.lean",
+    "VerifiedJudgeKr/PIT/RateLaws.lean",
+    "VerifiedJudgeKr/PIT/RateValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit104",
+   "rows": 33,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit127": {
+   "lean_dir": "VerifiedJudgeKr/PIT/Withholding",
+   "rules_module": "VerifiedJudgeKr.PIT.Withholding.Rules",
+   "lean_ns": "VJK.PIT.Withholding",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/Withholding.lean",
+    "VerifiedJudgeKr/PIT/WithholdingCalibration.lean",
+    "VerifiedJudgeKr/PIT/WithholdingHoldout.lean",
+    "VerifiedJudgeKr/PIT/WithholdingLaws.lean",
+    "VerifiedJudgeKr/PIT/WithholdingValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit127",
+   "rows": 86,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit17": {
+   "lean_dir": "VerifiedJudgeKr/PIT/Dividend",
+   "rules_module": "VerifiedJudgeKr.PIT.Dividend.Rules",
+   "lean_ns": "VJK.PIT.Dividend",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/Dividend.lean",
+    "VerifiedJudgeKr/PIT/DividendCalibration.lean",
+    "VerifiedJudgeKr/PIT/DividendHoldout.lean",
+    "VerifiedJudgeKr/PIT/DividendLaws.lean",
+    "VerifiedJudgeKr/PIT/DividendValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit17",
+   "rows": 323,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "law_dates.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit20": {
+   "lean_dir": "VerifiedJudgeKr/PIT/IncomeClass",
+   "rules_module": "VerifiedJudgeKr.PIT.IncomeClass.Rules",
+   "lean_ns": "VJK.PIT.IncomeClass",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/IncomeClass.lean",
+    "VerifiedJudgeKr/PIT/IncomeClassCalibration.lean",
+    "VerifiedJudgeKr/PIT/IncomeClassHoldout.lean",
+    "VerifiedJudgeKr/PIT/IncomeClassLaws.lean",
+    "VerifiedJudgeKr/PIT/IncomeClassValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit20",
+   "rows": 64,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit39": {
+   "lean_dir": "VerifiedJudgeKr/PIT/TimingTransfer",
+   "rules_module": "VerifiedJudgeKr.PIT.TimingTransfer.Rules",
+   "lean_ns": "VJK.PIT.TimingTransfer",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/TimingTransfer.lean"
+   ],
+   "legacy_scripts": "scripts/pit39",
+   "rows": 27,
+   "tsv": [
+    "transfer.tsv"
+   ]
+  },
+  "pit80": {
+   "lean_dir": "VerifiedJudgeKr/PIT/Estimate",
+   "rules_module": "VerifiedJudgeKr.PIT.Estimate.Rules",
+   "lean_ns": "VJK.PIT.Estimate",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/Estimate.lean",
+    "VerifiedJudgeKr/PIT/EstimateCalibration.lean",
+    "VerifiedJudgeKr/PIT/EstimateHoldout.lean",
+    "VerifiedJudgeKr/PIT/EstimateLaws.lean",
+    "VerifiedJudgeKr/PIT/EstimateValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit80",
+   "rows": 46,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit88": {
+   "lean_dir": "VerifiedJudgeKr/PIT/Transfer",
+   "rules_module": "VerifiedJudgeKr.PIT.Transfer.Rules",
+   "lean_ns": "VJK.PIT.Transfer",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/Transfer.lean",
+    "VerifiedJudgeKr/PIT/TransferCalibration.lean",
+    "VerifiedJudgeKr/PIT/TransferHoldout.lean",
+    "VerifiedJudgeKr/PIT/TransferLaws.lean",
+    "VerifiedJudgeKr/PIT/TransferValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit88",
+   "rows": 87,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit94": {
+   "lean_dir": "VerifiedJudgeKr/PIT/CapitalAsset",
+   "rules_module": "VerifiedJudgeKr.PIT.CapitalAsset.Rules",
+   "lean_ns": "VJK.PIT.CapitalAsset",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/CapitalAsset.lean",
+    "VerifiedJudgeKr/PIT/CapitalAssetCalibration.lean",
+    "VerifiedJudgeKr/PIT/CapitalAssetHoldout.lean",
+    "VerifiedJudgeKr/PIT/CapitalAssetLaws.lean",
+    "VerifiedJudgeKr/PIT/CapitalAssetValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit94",
+   "rows": 18,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit96": {
+   "lean_dir": "VerifiedJudgeKr/PIT/Basis",
+   "rules_module": "VerifiedJudgeKr.PIT.Basis.Rules",
+   "lean_ns": "VJK.PIT.Basis",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/Basis.lean",
+    "VerifiedJudgeKr/PIT/BasisCalibration.lean",
+    "VerifiedJudgeKr/PIT/BasisHoldout.lean",
+    "VerifiedJudgeKr/PIT/BasisLaws.lean",
+    "VerifiedJudgeKr/PIT/BasisValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit96",
+   "rows": 146,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit98": {
+   "lean_dir": "VerifiedJudgeKr/PIT/TransferDate",
+   "rules_module": "VerifiedJudgeKr.PIT.TransferDate.Rules",
+   "lean_ns": "VJK.PIT.TransferDate",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/TransferDate.lean",
+    "VerifiedJudgeKr/PIT/TransferDateCalibration.lean",
+    "VerifiedJudgeKr/PIT/TransferDateHoldout.lean",
+    "VerifiedJudgeKr/PIT/TransferDateLaws.lean",
+    "VerifiedJudgeKr/PIT/TransferDateValidation.lean"
+   ],
+   "legacy_scripts": "scripts/pit98",
+   "rows": 51,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "pit_onehouse": {
+   "lean_dir": "VerifiedJudgeKr/PIT/OneHouse",
+   "rules_module": "VerifiedJudgeKr.PIT.OneHouse.Rules",
+   "lean_ns": "VJK.PIT.OneHouse",
+   "legacy_lean": [
+    "VerifiedJudgeKr/PIT/OneHouse/Calibration.lean",
+    "VerifiedJudgeKr/PIT/OneHouse/Holdout.lean",
+    "VerifiedJudgeKr/PIT/OneHouse/Laws.lean",
+    "VerifiedJudgeKr/PIT/OneHouse/PostHoldout.lean",
+    "VerifiedJudgeKr/PIT/OneHouse/Statute.lean",
+    "VerifiedJudgeKr/PIT/OneHouse/Validation.lean"
+   ],
+   "legacy_scripts": "scripts/pit_onehouse",
+   "rows": 121,
+   "tsv": [
+    "calibration.tsv",
+    "holdout2.tsv",
+    "post_holdout.tsv",
+    "post_validation.tsv"
+   ]
+  },
+  "prop107": {
+   "lean_dir": "VerifiedJudgeKr/LocalTax/PropertyTaxpayer",
+   "rules_module": "VerifiedJudgeKr.LocalTax.PropertyTaxpayer.Rules",
+   "lean_ns": "VJK.LocalTax.PropertyTaxpayer",
+   "legacy_lean": [
+    "VerifiedJudgeKr/LocalTax/PropertyTaxpayer.lean",
+    "VerifiedJudgeKr/LocalTax/PropertyTaxpayerCalibration.lean",
+    "VerifiedJudgeKr/LocalTax/PropertyTaxpayerHoldout.lean",
+    "VerifiedJudgeKr/LocalTax/PropertyTaxpayerLaws.lean",
+    "VerifiedJudgeKr/LocalTax/PropertyTaxpayerValidation.lean"
+   ],
+   "legacy_scripts": "scripts/prop107",
+   "rows": 33,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "tort766": {
+   "lean_dir": "VerifiedJudgeKr/Civil/TortLimitation",
+   "rules_module": "VerifiedJudgeKr.Civil.TortLimitation.Rules",
+   "lean_ns": "VJK.Civil.TortLimitation",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Civil/TortLimitation.lean",
+    "VerifiedJudgeKr/Civil/TortLimitationCalibration.lean",
+    "VerifiedJudgeKr/Civil/TortLimitationHoldout.lean",
+    "VerifiedJudgeKr/Civil/TortLimitationLaws.lean",
+    "VerifiedJudgeKr/Civil/TortLimitationValidation.lean"
+   ],
+   "legacy_scripts": "scripts/tort766",
+   "rows": 237,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "traffic3": {
+   "lean_dir": "VerifiedJudgeKr/Crim/TrafficAccident",
+   "rules_module": "VerifiedJudgeKr.Crim.TrafficAccident.Rules",
+   "lean_ns": "VJK.Crim.TrafficAccident",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Crim/TrafficAccident.lean",
+    "VerifiedJudgeKr/Crim/TrafficAccidentCalibration.lean",
+    "VerifiedJudgeKr/Crim/TrafficAccidentHoldout.lean",
+    "VerifiedJudgeKr/Crim/TrafficAccidentLaws.lean",
+    "VerifiedJudgeKr/Crim/TrafficAccidentValidation.lean"
+   ],
+   "legacy_scripts": "scripts/traffic3",
+   "rows": 65,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "vat17": {
+   "lean_dir": "VerifiedJudgeKr/VAT/InputTax",
+   "rules_module": "VerifiedJudgeKr.VAT.InputTax.Rules",
+   "lean_ns": "VJK.VAT.InputTax",
+   "legacy_lean": [
+    "VerifiedJudgeKr/VAT/InputTax.lean",
+    "VerifiedJudgeKr/VAT/InputTaxCalibration.lean",
+    "VerifiedJudgeKr/VAT/InputTaxLaws.lean",
+    "VerifiedJudgeKr/VAT/InputTaxValidation.lean"
+   ],
+   "legacy_scripts": "scripts/vat17",
+   "rows": 76,
+   "tsv": [
+    "calibration.tsv",
+    "validation.tsv"
+   ]
+  },
+  "vat21": {
+   "lean_dir": "VerifiedJudgeKr/VAT/ZeroRate",
+   "rules_module": "VerifiedJudgeKr.VAT.ZeroRate.Rules",
+   "lean_ns": "VJK.VAT.ZeroRate",
+   "legacy_lean": [
+    "VerifiedJudgeKr/VAT/ZeroRate.lean",
+    "VerifiedJudgeKr/VAT/ZeroRateCalibration.lean",
+    "VerifiedJudgeKr/VAT/ZeroRateHoldout.lean",
+    "VerifiedJudgeKr/VAT/ZeroRateLaws.lean",
+    "VerifiedJudgeKr/VAT/ZeroRateValidation.lean"
+   ],
+   "legacy_scripts": "scripts/vat21",
+   "rows": 27,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "vat26": {
+   "lean_dir": "VerifiedJudgeKr/VAT/Exempt",
+   "rules_module": "VerifiedJudgeKr.VAT.Exempt.Rules",
+   "lean_ns": "VJK.VAT.Exempt",
+   "legacy_lean": [
+    "VerifiedJudgeKr/VAT/Exempt.lean",
+    "VerifiedJudgeKr/VAT/ExemptCalibration.lean",
+    "VerifiedJudgeKr/VAT/ExemptHoldout.lean",
+    "VerifiedJudgeKr/VAT/ExemptLaws.lean",
+    "VerifiedJudgeKr/VAT/ExemptValidation.lean"
+   ],
+   "legacy_scripts": "scripts/vat26",
+   "rows": 99,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "vat29": {
+   "lean_dir": "VerifiedJudgeKr/VAT/TaxBase",
+   "rules_module": "VerifiedJudgeKr.VAT.TaxBase.Rules",
+   "lean_ns": "VJK.VAT.TaxBase",
+   "legacy_lean": [
+    "VerifiedJudgeKr/VAT/TaxBase.lean",
+    "VerifiedJudgeKr/VAT/TaxBaseCalibration.lean",
+    "VerifiedJudgeKr/VAT/TaxBaseHoldout.lean",
+    "VerifiedJudgeKr/VAT/TaxBaseLaws.lean",
+    "VerifiedJudgeKr/VAT/TaxBaseValidation.lean"
+   ],
+   "legacy_scripts": "scripts/vat29",
+   "rows": 95,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "vat3": {
+   "lean_dir": "VerifiedJudgeKr/VAT/Taxpayer",
+   "rules_module": "VerifiedJudgeKr.VAT.Taxpayer.Rules",
+   "lean_ns": "VJK.VAT.Taxpayer",
+   "legacy_lean": [
+    "VerifiedJudgeKr/VAT/Taxpayer.lean",
+    "VerifiedJudgeKr/VAT/TaxpayerCalibration.lean",
+    "VerifiedJudgeKr/VAT/TaxpayerHoldout.lean",
+    "VerifiedJudgeKr/VAT/TaxpayerLaws.lean",
+    "VerifiedJudgeKr/VAT/TaxpayerValidation.lean"
+   ],
+   "legacy_scripts": "scripts/vat3",
+   "rows": 36,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "vat6": {
+   "lean_dir": "VerifiedJudgeKr/VAT/Supply",
+   "rules_module": "VerifiedJudgeKr.VAT.Supply.Rules",
+   "lean_ns": "VJK.VAT.Supply",
+   "legacy_lean": [
+    "VerifiedJudgeKr/VAT/Supply.lean",
+    "VerifiedJudgeKr/VAT/SupplyCalibration.lean",
+    "VerifiedJudgeKr/VAT/SupplyHoldout.lean",
+    "VerifiedJudgeKr/VAT/SupplyLaws.lean",
+    "VerifiedJudgeKr/VAT/SupplyValidation.lean"
+   ],
+   "legacy_scripts": "scripts/vat6",
+   "rows": 119,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  },
+  "wage36": {
+   "lean_dir": "VerifiedJudgeKr/Labor/WageSettlement",
+   "rules_module": "VerifiedJudgeKr.Labor.WageSettlement.Rules",
+   "lean_ns": "VJK.Labor.WageSettlement",
+   "legacy_lean": [
+    "VerifiedJudgeKr/Labor/WageSettlement.lean",
+    "VerifiedJudgeKr/Labor/WageSettlementCalibration.lean",
+    "VerifiedJudgeKr/Labor/WageSettlementHoldout.lean",
+    "VerifiedJudgeKr/Labor/WageSettlementLaws.lean",
+    "VerifiedJudgeKr/Labor/WageSettlementValidation.lean"
+   ],
+   "legacy_scripts": "scripts/wage36",
+   "rows": 81,
+   "tsv": [
+    "calibration.tsv",
+    "holdout.tsv",
+    "validation.tsv"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1106 @@
+[
+ {
+  "id": "2003두5723-1",
+  "case": "2003두5723",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "date := some 19991226",
+  "old_note": "원고 동의로 명의개서. 조세회피목적 다툼 없음(추정 유지). 날짜는 원심 인정 '경'."
+ },
+ {
+  "id": "2003두13649-1",
+  "case": "2003두13649",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20000214",
+  "old_note": "코스닥 등록 등 사정이 있어도 종합소득세 경감 목적 없다고 단정 불가(파기환송, 성립 방향): 목적 부존재 증명 안 됨."
+ },
+ {
+  "id": "2003두4300-1",
+  "case": "2003두4300",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "실명전환 유예기간에 신탁자 명의로 전환하지 않고 제3자에게 매도: 특례 부적용."
+ },
+ {
+  "id": "2003두4300-2",
+  "case": "2003두4300",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "재무구조 개선 압력만으로 목적 부존재 증명 부족."
+ },
+ {
+  "id": "2004두7733-1",
+  "case": "2004두7733",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "avoidance := some false",
+  "old_note": "다른 목적에 사소한 조세경감 부수(파기환송, 불성립 방향). 1990년경 증자."
+ },
+ {
+  "id": "2004두7733-2",
+  "case": "2004두7733",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 19680220, avoidance := some false",
+  "old_note": "1990. 12. 31. 개정 전 법: 증여 은폐로 증여세 회피 목적 없음. 날짜는 회사 설립일."
+ },
+ {
+  "id": "2004두13936-1",
+  "case": "2004두13936",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "avoidance := some false",
+  "old_note": "업무 절차 번거로움 회피, 과점주주 아님, 배당 없음."
+ },
+ {
+  "id": "2005두14714-1",
+  "case": "2005두14714",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "avoidance := some false",
+  "old_note": "방송국 인수자격 요건 충족 목적, 과점주주 아님(파기환송, 불성립 방향)."
+ },
+ {
+  "id": "2004두11220-1",
+  "case": "2004두11220",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "강제집행 모면 목적 증명 안 됨."
+ },
+ {
+  "id": "2004두11220-2",
+  "case": "2004두11220",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "통상적 명의신탁 입증만으로 추정 번복 안 됨."
+ },
+ {
+  "id": "2004두11220-3",
+  "case": "2004두11220",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "유상증자분 신주는 새 명의신탁."
+ },
+ {
+  "id": "2004두11220-5",
+  "case": "2004두11220",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "기존 명의신탁 주식에 대한 무상주."
+ },
+ {
+  "id": "2005두10200-1",
+  "case": "2005두10200",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20001231",
+  "old_note": "실질주주명부에 명의개서."
+ },
+ {
+  "id": "2005두10200-2",
+  "case": "2005두10200",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "registered := some false",
+  "old_note": "증권계좌부·예탁자계좌부 기재만 있고 명의개서 없음."
+ },
+ {
+  "id": "2005두10200-3",
+  "case": "2005두10200",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "처분대금 반환은 증여재산 반환 아님."
+ },
+ {
+  "id": "2007두15780-1",
+  "case": "2007두15780",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "agreement := none",
+  "old_note": "명의도용(일방적 계좌 개설) 볼 여지 충분, 심리미진 파기환송."
+ },
+ {
+  "id": "2007두19331-1",
+  "case": "2007두19331",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "대출한도 회피가 주목적이나 종합소득세 경감 의도도 있음."
+ },
+ {
+  "id": "2009두5404-1",
+  "case": "2009두5404",
+  "set": "calibration",
+  "old_expect": "undetermined",
+  "old_facts": "ownerDiffers := none",
+  "old_note": "실제소유자 증명책임은 과세관청, 명의신탁 주장에 상당한 근거(파기환송)."
+ },
+ {
+  "id": "2010두24104-1",
+  "case": "2010두24104",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "avoidance := some false",
+  "old_note": "명의 회복 절차 번잡 회피, 회피 조세 미미."
+ },
+ {
+  "id": "2009두21352-1",
+  "case": "2009두21352",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "이익잉여금 자본전입 무상주."
+ },
+ {
+  "id": "2007두17175-1",
+  "case": "2007두17175",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20001231",
+  "old_note": "자기주식 타인명의 취득이 무효여도 적용(파기환송, 성립 방향)."
+ },
+ {
+  "id": "2007두17175-2",
+  "case": "2007두17175",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20001231, avoidance := some true",
+  "old_note": "주가관리 주목적과 함께 법인세 회피 의도(파기환송, 성립 방향)."
+ },
+ {
+  "id": "2011두8765-1",
+  "case": "2011두8765",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "목적 부존재 증거 없음."
+ },
+ {
+  "id": "2011두8765-2",
+  "case": "2011두8765",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "returnedInTime := true",
+  "old_note": "3개월 신고기한 내 다른 명의수탁자로 변경(반환)(파기환송, 불성립 방향)."
+ },
+ {
+  "id": "2012두8151-1",
+  "case": "2012두8151",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20070416",
+  "old_note": "사해행위취소로 명의 회복되어도 증여의제 유지. 날짜는 취득일."
+ },
+ {
+  "id": "2010두24968-1",
+  "case": "2010두24968",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "유상증자분 신주는 명의신탁."
+ },
+ {
+  "id": "2010두24968-2",
+  "case": "2010두24968",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "다른 뚜렷한 목적 입증 없음."
+ },
+ {
+  "id": "2011두181-1",
+  "case": "2011두181",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 20051231, avoidance := some false",
+  "old_note": "제1주식: 과점주주 아님, 배당 없음(파기환송, 불성립 방향)."
+ },
+ {
+  "id": "2011두181-2",
+  "case": "2011두181",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "제2주식: 별도 명의신탁, 상장주식 양도소득세 회피 현실화(파기환송, 성립 방향)."
+ },
+ {
+  "id": "2011두181-3",
+  "case": "2011두181",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "제3주식: 양도소득세 회피 가능."
+ },
+ {
+  "id": "2013두9779-1",
+  "case": "2013두9779",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "경업금지 회피 주목적, 제2차 납세의무 회피 의도도 있음."
+ },
+ {
+  "id": "2013두16982-1",
+  "case": "2013두16982",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "명의신탁 사실인정 다툼 배척."
+ },
+ {
+  "id": "2013두16982-2",
+  "case": "2013두16982",
+  "set": "calibration",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "추정 번복 증명 부족."
+ },
+ {
+  "id": "2011두11099-1",
+  "case": "2011두11099",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "registered := some false",
+  "old_note": "주식등변동상황명세서 기재만, 주주명부 명의개서 없음."
+ },
+ {
+  "id": "2014두786-1",
+  "case": "2014두786",
+  "set": "calibration",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 20080718, avoidance := some false",
+  "old_note": "상장규정 처분제한 회피 목적, 배당 없음·결손(파기환송, 불성립 방향)."
+ },
+ {
+  "id": "78누396-1",
+  "case": "78누396",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "한용범이 동생들을 각성시킬 의도로 토지 명의를 원고와 합의하여 원고 앞으로 이전(1976.6.4 경작권 회수 후)했다가 1977.4.15 환원. 원심은 단순 명의신탁(수동신탁)은 신탁법상 신탁이 아니므로 신탁등기 없음을 이유로 구 상속세법 제32조의2 증여로 볼 수 없다고 판단했고 대법원이 지지. 원고에게 실질 이익이 없어 제34조의4 증여로도 볼 수 없다"
+ },
+ {
+  "id": "85누313-1",
+  "case": "85누313",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "원심은 원고들 명의 토지 등기가 농지개혁법 위반으로 원인무효이고 원고들은 실질소유자도 아니라고 확정. 대법원은 원인무효 등기만으로 실질소유자가 명의자에게 증여한 것으로 볼 수 없다며 원심 지지."
+ },
+ {
+  "id": "84누510-1",
+  "case": "84누510",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "부(소외인)가 공무원 신분 때문에 1978.9.경부터 연립주택 건축허가·보존등기·분양계약 명의만 원고들(아들)에게 신탁한 것이므로 대지 증여가 아님. 1981.12.31 개정 제32조의2는 1982.1.1부터 시행되어 소급적용 불가. 원심 지지, 신의칙 위배 주장도 배척."
+ },
+ {
+  "id": "85누934-1",
+  "case": "85누934",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, date := some 19830506, ownerDiffers := some false",
+  "old_note": "원고 등 21인이 부일청과시장에 대여, 1982.7.1 원고 명의 가등기 후 1983.5.6 본등기. 피고는 다른 채권자 20인을 실질소유자로 보아 증여의제 과세. 대법원은 채권자들은 담보권을 보유할 뿐 소유권자가 아니므로 증여의제 규정이 적용될 여지가 없다며 원심 지지. registration_date는 본등기일."
+ },
+ {
+  "id": "85누677-1",
+  "case": "85누677",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "property := .realEstate, date := some 19830530, ownerDiffers := none",
+  "old_note": "원고가 1983.3.24 주택 매수, 5.30 원고 명의 등기, 매수자금 중 2,450만원은 처 소유 가옥 매각대금. 원심은 부부간 자금제공은 증여로 단정할 수 없다며 과세 취소. 대법원은 개정 조문은 단순 명의신탁에도 적용되므로 처의 지분 명의신탁이 인정되면 등기일에 증여의제되어야 하는데 원심이 명의신탁 여부를 심리하지 않았다며 파기환송(증여의제 방향, "
+ },
+ {
+  "id": "86누382-2",
+  "case": "86누382",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "법리: 제32조의2 제1항은 합의·의사연락에 의한 등기에만 적용되고 일방적 행위에 의한 경우엔 적용 불가(원심 법리 지지). 그러나 원고들이 전심절차와 소장에서 명의를 빌려주었다고 자인했고 제소전화해조서도 명의신탁을 전제로 하며 농지 등기에 원고들 협력이 필요했을 것이므로, 일방적 등기라는 원심 사실인정은 경험칙 위배라며 파기환송. 등기일은 1983.7.2"
+ },
+ {
+  "id": "84누363-1",
+  "case": "84누363",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, date := some 19820108",
+  "old_note": "원심은 1982.1.8 강명심에서 원고 앞 이전등기가 합의에 의한 명의신탁에 불과해 증여가 아니라며 과세 취소. 대법원은 직권으로 개정 조항이 단순 명의신탁에도 적용된다며 원심이 조항을 간과·오해했다고 파기환송."
+ },
+ {
+  "id": "86누82-1",
+  "case": "86누82",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .otherRegistered, agreement := some false",
+  "old_note": "김형목이 아들들 토지 매각대금으로 대한투자신탁 기명식 수익증권을 매입하여 아들들의 생모인 원고와 상의 없이 원고 이름으로 수익증권원부에 등록. 일방적 행위이므로 증여의제 불적용, 원심 지지."
+ },
+ {
+  "id": "85누1001-1",
+  "case": "85누1001",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "원고회사가 1982.3.8~1983.2.16 사이 간부사원 3인 명의로 13필지 등기 후 각 2개월 내 회사 명의로 이전. 원심은 입법취지·일시적 수탁·과세원인 해소·자유의사 억압 등을 이유로 적용 배제. 대법원은 합의·의사소통하 등기인 이상 내부관계 불문 증여의제된다며 파기환송."
+ },
+ {
+  "id": "86누341-1",
+  "case": "86누341",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .unregistered",
+  "old_note": "대법원은 등기 등을 요하는 재산은 부동산·자동차·선박·중기·주권·사채권 등 법률상 효력발생요건 내지 대항요건으로 등기 등이 요구되는 경우만이고, 계약상 장부 기재 약정에 불과한 골프회원권은 포함되지 않는다고 판단. 원심의 강제집행 기준 설시는 부적절하나 결론 정당."
+ },
+ {
+  "id": "85누363-1",
+  "case": "85누363",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "agreement := some false",
+  "old_note": "원고는 1981.1.29 명성엔지니어링 주식 100주, 1982.2.12 명성식품 주식 15,000주의 주주명부상 소유자로 등재되었으나, 실질소유자 김철호가 사전통지·승낙 없이 임의로 등재한 것(명의 도용). 구법 제32조의2는 단순 명의신탁에 적용되지 않고, 현행법은 합의·승낙하 등기에만 적용되므로 증여의제 불가, 원심 지지. 등재일이 두 개(1981.1"
+ },
+ {
+  "id": "86누486-1",
+  "case": "86누486",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .otherRegistered, date := some 19831008",
+  "old_note": "한국산업리스가 1983.10.7 골프회원권 취득, 같은 달 8일 부사장인 원고 명의로 회원명부 등재, 1985.5.24 회사 명의 환원. 원심은 부득이한 조치이고 환원으로 과세요건 소멸했다며 과세 취소. 대법원은 승낙하 등재인 이상 내부사정으로 적용 배제 불가, 과세요건은 과세당시 기준이므로 과세 후 환원은 무관하다며 파기환송. 골프회원권의 대상재산 여부는"
+ },
+ {
+  "id": "87누193-1",
+  "case": "87누193",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, date := some 19841029, returnedInTime := true",
+  "old_note": "원고가 김옥란 명의로 건축허가 받아 신축 후 1984.10.29 김옥란 명의 보존등기, 11.1 원고 명의 이전등기. 원심은 실질관계 불문 증여의제되고, 제29조의2 제4항은 반환에 대한 재과세 배제 취지일 뿐 당초 증여의제 과세를 면제하는 것이 아니라고 판단, 대법원 지지. 보존등기이므로 registration_kind other. 합의 여부 사실인정은 "
+ },
+ {
+  "id": "87누118-1",
+  "case": "87누118",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .unregistered",
+  "old_note": "부 허찬이 1983. 원고 명의 청약예금으로 원고 명의 당첨·분양계약(1983.11.25) 후 1984.11.20 자기 명의로 변경, 1985.1.23 자기 명의 이전등기. 원심은 증여의제 과세 일부 인정(과세표준 일부만). 대법원은 분양자명부·분양계약서 명의변경이 법률상 효력발생·대항요건이 아니므로 당첨권은 대상재산이 아니어서 과세처분 전부 위법이라며 원"
+ },
+ {
+  "id": "87누500-1",
+  "case": "87누500",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "박해선이 대웅건설(1983.8.29 설립)을 인수하여 원고들과의 합의 아래 주주명부에 원고들을 주주로 등재. 기명주식은 명의개서를 요하는 재산이고 주권 미발행·양도절차 부존재와 무관하게 증여의제된다며 원심 판단 지지. 등재일은 판결문에 없음."
+ },
+ {
+  "id": "87누512-1",
+  "case": "87누512",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "agreement := some false",
+  "old_note": "금강개발 주식은 법 개정 전 원고 명의로 등재. 구법상 증여의제는 신탁법상 신탁의 공시 해태에 관한 것이어서 단순 명의신탁에는 적용 불가. 신탁법상 신탁이나 합의를 인정할 증거도 없음. 원심 지지."
+ },
+ {
+  "id": "87누512-2",
+  "case": "87누512",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "agreement := some false",
+  "old_note": "김철호가 원고 승낙 없이 일방적으로 주주명부에 원고 명의로 등재하고 알리지도 않았으며 원고는 주주권 행사 사실 없음. 명의 도용으로 개정법 제32조의2 적용 불가, 원심 지지."
+ },
+ {
+  "id": "87누512-3",
+  "case": "87누512",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "ownerDiffers := some false",
+  "old_note": "원고가 대금을 납입하여 적법하게 취득한 실질주주이므로 증여세 부과 여지가 없다는 원심 판단 지지."
+ },
+ {
+  "id": "87누1052-1",
+  "case": "87누1052",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "원심은 원고 명의 등기가 실질소유자 권태균에 의해 일방적으로 경료되었다는 원고 주장을 증거 없다고 배척하고 증여의제 인정. 대법원은 일방적 경료 사실은 주장자에게 입증책임이 있다며 지지. 합의 자체가 적극 인정된 것은 아니어서 trust_agreement는 null(입증 실패)."
+ },
+ {
+  "id": "87누1052-2",
+  "case": "87누1052",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, registered := some false",
+  "old_note": "원심은 원고 명의 등기 없이 권태균이 원고 명의를 빌려 매수 후 전매한 일부 토지까지 증여의제 대상으로 봄. 대법원은 명의자 앞으로 이전등기를 하지 않은 이상 증여의제 규정 적용 여지가 없다며 원고 패소부분 파기환송(등기 요건 불충족)."
+ },
+ {
+  "id": "88누2755-1",
+  "case": "88누2755",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .unregistered",
+  "old_note": "분양자명부·분양계약서상 명의변경은 권리변동이나 대항요건 등 법적 효력이 없으므로 아파트당첨권은 대상재산이 아님. 원고가 부 허찬으로부터 계약금 등을 증여받지 않았다는 원심 확정 사실도 지지, 제34조 제1항 적용 여지도 없음."
+ },
+ {
+  "id": "88누1033-1",
+  "case": "88누1033",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "김기영 1983.12.24 사망, 처 정씨와 원고 공동상속. 상속등기 없이 정씨가 상속분 2분의 1 지분을 원고에게 명의신탁하기로 하여 1983.12.31 또는 1984.1.16 매매 형식으로 원고 단독명의 이전등기. 합의·의사소통하 등기면 실질 증여 여부 불문 증여의제, 원심 지지. 등기일이 두 개라 registration_date null."
+ },
+ {
+  "id": "88누27-1",
+  "case": "88누27",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "원고 명의 토지 등기가 실질소유자 조정환에 의해 일방적으로 이루어졌다는 원고 주장은 증거 없어 배척, 증여의제 인정한 원심 지지. 일방적 경료는 주장자가 입증. 과세처분 후 신탁해제 원인 이전등기를 해도 과세원인은 소멸하지 않고, 이런 해석이 헌법 제22조에 배치되지 않음."
+ },
+ {
+  "id": "88누10060-1",
+  "case": "88누10060",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "ownerDiffers := some false, agreement := some false",
+  "old_note": "평창기업이 1986.5.27~6.28 4차례 증자, 원고들이 혼합관리된 금융자산에서 자금이동으로 주식 인수. 기명식예금은 실질 지배자를 예금주로 보므로 예금명의자를 곧 실질 예금주로 볼 수 없고, 인출액과 인수대금 불일치는 관리 결과일 뿐 상호 증여나 타인 명의 취득으로 볼 수 없으며 명의신탁 합의도 단정 불가. 원심(과세 위법) 지지."
+ },
+ {
+  "id": "88누2632-2",
+  "case": "88누2632",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "대명종합건설 대표이사 백제곤이 원고와 의사연락 없이 임의로 원고 이름으로 증자 주식을 인수·주주명부 등재했다는 원고 주장을 증거 없다며 배척한 원심 지지(과세 유지). 합의가 적극 인정된 것은 아니어서 trust_agreement null."
+ },
+ {
+  "id": "88누3925-1",
+  "case": "88누3925",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, date := some 19851221, avoidance := some false",
+  "old_note": "파주운동용구협동소조합이 원고 명의 건축허가로 1985.12.18경 신축, 조합 명의 허가변경 불가로 원고와 합의하에 1985.12.21 원고 명의 보존등기 후 즉일 연번으로 조합 명의 이전등기. 대법원은 입법취지(가장행위에 의한 조세회피 방지, 명의자의 법률상 지위에 대한 담세)에 비추어 적용 배제한 원심 지지."
+ },
+ {
+  "id": "88누5464-1",
+  "case": "88누5464",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "서울석유가 LPG충전소 부지로 매수했으나 매도인이 법인 명의 이전을 거절하여 대표이사인 원고에게 명의신탁 등기 후 회사 앞 이전. 원심은 내부관계 불문 증여의제라며 청구기각. 대법원은 조세회피목적 없이 다른 사정으로 명의를 달리한 것이 명백하면 과세 위법이라며 파기환송."
+ },
+ {
+  "id": "88누1028-1",
+  "case": "88누1028",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, date := some 19820520, avoidance := some false",
+  "old_note": "환송 후 상고심(환송판결 85누633). 원고가 교회 창시자 소외 1의 지시로 부지를 매수, 원고 승낙 아래 1982.5.20 원고 명의 이전등기, 신탁증서 교부, 1985.4.29 신탁해지 이전등기. 매도인이 실질소유자 앞 이전을 하지 않아 이루어진 등기는 조세회피목적이 없어 토지·입목 모두 증여의제 불가, 원심 지지. 입목의 대상재산 여부·가액 쟁점은 "
+ },
+ {
+  "id": "89누3465-1",
+  "case": "89누3465",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "피고는 원고 명의 아파트의 실질소유자를 원고의 형 소외 1로 보아 증여의제 과세. 실질소유자와 명의자가 다르다는 입증책임은 과세관청에 있고 원심이 입증책임을 뒤바꾼 흠은 있으나 피고 반대증거로 적극 인정(분양대금 84%가 형 가족 통장에서 출금)했으므로 결과 정당, 과세 유지. 합의·조세회피목적은 개별 판단 없음."
+ },
+ {
+  "id": "89누4857-1",
+  "case": "89누4857",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "property := .realEstate",
+  "old_note": "원심은 명의신탁 약정에 터잡은 등기라는 사실만으로 증여의제를 인정하여 청구기각. 대법원은 명의신탁 사실인정은 지지하되, 조세회피목적 없는 경우 적용되지 않으므로 그 유무를 석명·심리했어야 한다며 파기환송. 조세회피목적 유무 자체는 미확정이어서 tax_avoidance_purpose null; holding은 법리 방향(목적 없으면 불성립)으로 표기."
+ },
+ {
+  "id": "90누424-1",
+  "case": "90누424",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "avoidance := some false",
+  "old_note": "한호항공 주식에 관하여 실질소유자 소외 1 및 망 소외 2로부터 원고 앞으로 양도를 원인으로 명의개서. 원심은 조세회피목적 없는 진정한 명의신탁으로 원고는 명의만 보유할 뿐이므로 증여의제 불적용이라 판단, 대법원 지지. 명의개서일은 판결문에 없음."
+ },
+ {
+  "id": "88누4997-1",
+  "case": "88누4997",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "property := .realEstate",
+  "old_note": "원심은 실질소유자((주)우성건설)와 명의자(원고)가 다르다는 이유만으로 증여의제를 인정했다. 대법원은 실정법상 제약이나 제3자의 협력거부 등 부득이한 사정으로 조세회피목적이 없었음이 증명되면 증여의제가 적용되지 않는다며, 목적 유무를 심리하지 않은 원심을 파기환송했다. 불성립이 확정된 것은 아니고 심리미진 파기환송임."
+ },
+ {
+  "id": "89누7832-1",
+  "case": "89누7832",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, agreement := some false",
+  "old_note": "원고가 소외 1의 돈으로 경락받은 부동산을 임의로 자기 명의로 등기했다가 소외 1의 시정요구로 다시 이전해 주었다. 원심은 실질소유자와 명의자가 다르다는 사정만으로 과세 적법이라 했으나, 대법원은 합의·의사소통 없는 일방적 등기에는 제32조의2가 적용되지 않는다며 파기환송했다."
+ },
+ {
+  "id": "89누7443-1",
+  "case": "89누7443",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, date := some 19840716, avoidance := some false",
+  "old_note": "원심은 조세회피목적이 없었으므로 증여의제할 수 없다고 판단했고, 대법원은 이를 정당하다며 피고 상고를 기각했다."
+ },
+ {
+  "id": "90누2062-1",
+  "case": "90누2062",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, avoidance := some true",
+  "old_note": "원고는 명의자일 뿐 실질소유자는 소외인이라는 원심 판단을 지지했다. 조세회피목적 부존재의 입증책임은 명의자에게 있는데 그 증거가 없다며 원고 주장을 배척한 원심을 수긍했다."
+ },
+ {
+  "id": "90누3461-1",
+  "case": "90누3461",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "원심은 실정법상 제약으로 일시 명의신탁된 것일 뿐 조세회피목적이 없음이 명백하다며 증여의제를 부정했다. 대법원은 원심의 사실인정과 판단을 수긍하고 피고 상고를 기각했다."
+ },
+ {
+  "id": "89누8224-1",
+  "case": "89누8224",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, date := some 19870520",
+  "old_note": "원인무효 등기에는 원칙적으로 제32조의2가 적용되지 않지만, 원고가 소외 1과 의논해 자경의사를 가장하여 등기를 마치고 이제 증여세를 면하려 등기무효를 주장하는 것은 신의칙·금반언에 반한다는 원심을 지지했다. 등기일은 판결이 1987.5.20.로 바로잡음(원심은 1987.5.19.로 오기)."
+ },
+ {
+  "id": "89누8224-2",
+  "case": "89누8224",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, date := some 19870520, avoidance := some true",
+  "old_note": "조세회피목적이 없었다는 입증책임은 명의자에게 있는데 그 증거가 없다는 원심 판단을 옳다고 보아 원고 상고를 기각했다."
+ },
+ {
+  "id": "90누3430-1",
+  "case": "90누3430",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, avoidance := some true",
+  "old_note": "원고 명의 등기가 원고와의 합의·의사소통 없이 남편에 의해 일방적으로 이루어졌다고 인정할 수 없다는 원심의 사실인정을 수긍했다. 예외사정(조세회피목적 없음)이 입증되지 않았으므로 증여의제가 성립한다며 원고 상고를 기각했다."
+ },
+ {
+  "id": "90누530-1",
+  "case": "90누530",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, date := some 19870127",
+  "old_note": "원심은 원고 명의 지분이전등기(1986.9.1. 가등기, 1987.1.27. 본등기)가 공사대금채권 31,000,000원의 담보목적이므로 제32조의2가 적용되지 않는다고 했다. 대법원은 본등기 전날 대금 수령 영수증, 원고가 소외 1의 운전수로 시공능력이 없는 점, 등기 후에도 소외 1이 토지를 처분한 점 등에 비추어 담보목적 인정이 어렵다며 심리미진·채증"
+ },
+ {
+  "id": "90누4143-1",
+  "case": "90누4143",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "환송 후 원심은 소외 서울석유주식회사의 명의신탁이 증여를 은폐하여 증여세를 회피할 목적이 아니었다며 증여의제를 부정했다. 대법원은 원심의 사실인정과 판단을 정당하다고 보아 피고 상고를 기각했다."
+ },
+ {
+  "id": "90누5023-1",
+  "case": "90누5023",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate",
+  "old_note": "원심은 소외인이 원고와 의사소통 없이 일방적으로 등기했다는 증거를 믿지 않고 원고 주장을 배척했다. 대법원은 일방적 등기라는 입증책임은 명의자에게 있다며 원심을 지지하고 원고 상고를 기각했다. trust_agreement=true는 합의 부재가 입증되지 않았다는 의미."
+ },
+ {
+  "id": "90누1403-1",
+  "case": "90누1403",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "원심은 원고 승낙 없이 일방적으로 등기되었다며(합의 부재) 과세를 위법으로 보았으나, 대법원은 그 사실인정이 채증법칙 위반이라고 배척했다. 다만 부외자금 때문에 금고 명의로 등기할 수 없어 명의신탁한 것이므로 조세회피목적이 없음이 명백하다며 결론은 정당하다고 상고를 기각했다. trust_agreement=true는 승낙 없는 등기라는 원심 인정이 배척되었다"
+ },
+ {
+  "id": "90누2291-1",
+  "case": "90누2291",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "원심은 매도인들의 법인 명의 등기 거절로 대표이사인 원고에게 명의신탁했고 곧 법인 명의로 환원되었다고 인정했다. 대법원은 조세회피목적 없이 이루어진 명의신탁임이 명백하다며 피고 상고를 기각했고, 제3자의 다른 세금 회피가능성 주장은 배척했다."
+ },
+ {
+  "id": "90누5320-2",
+  "case": "90누5320",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, date := some 19830307, avoidance := some true",
+  "old_note": "원심은 원고 2, 3이 1983.3.7. 원고 1에게 대지의 소유명의를 신탁하여 등기했다고 인정하고, 담보목적이라 조세회피목적이 없다는 주장의 증거를 배척했다. 대법원은 부득이한 사정에 관한 주장·입증책임이 명의자에게 있다며 원심의 증거 취사를 수긍하고 원고들 상고를 기각했다."
+ },
+ {
+  "id": "90누1489-1",
+  "case": "90누1489",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "원심은 소외 서울석유주식회사가 1982.2.9.경 매입한 토지를 원고 등 공동명의로 등기한 것에 조세회피목적이 없다는 증거가 없다며 과세를 유지했다. 대법원은 증거상 증여를 은폐하여 증여세를 회피할 목적이라 할 수 없다며 심리미진·채증법칙 위반으로 파기환송했다. 등기일은 '그시경'으로만 적혀 있어 null."
+ },
+ {
+  "id": "90누240-1",
+  "case": "90누240",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "원심은 실질매수인들이 농지매매증명을 얻기 힘들어 중개인인 원고 명의로 일단 명의신탁했다고 인정했다. 대법원은 실정법적 제약 때문에 증여세 회피 목적 없이 이루어진 명의신탁임이 명백하다며 피고 상고를 기각했다."
+ },
+ {
+  "id": "90누5450-1",
+  "case": "90누5450",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "원심은 서울칸트리 구락부가 골프장 확장용으로 매수한 농지를 실정법상 제약 때문에 자회사 직원인 원고들 명의로 등기한 것으로 증여세 회피목적이 없다고 판단했다. 대법원은 이를 정당하다며 피고 상고를 기각했다."
+ },
+ {
+  "id": "90누1441-1",
+  "case": "90누1441",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, date := some 19850604, avoidance := some false",
+  "old_note": "원심은 원고 명의로 된 소외 1, 2 지분에 대해 조세회피목적이 없다고 할 수 없다며 증여의제 과세를 정당하다고 했다. 대법원은 건축허가 명의 때문에 단독 보존등기를 하고 곧 제3자에게 이전한 것이므로 조세회피목적이 있었다고 단정할 수 없다며 법리오해로 파기환송했다. registration_kind 'other'는 소유권보존등기."
+ },
+ {
+  "id": "90누2321-1",
+  "case": "90누2321",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "원심은 소외 제일특수화물합자회사가 주차장용 농지를 매수했으나 위 사정으로 무한책임사원인 원고에게 명의신탁했다고 인정했다. 대법원은 조세회피목적 없는 명의신탁이라며 피고 상고(입증책임 전도 주장 등)를 기각했다."
+ },
+ {
+  "id": "90누3942-1",
+  "case": "90누3942",
+  "set": "holdout",
+  "old_expect": "undetermined",
+  "old_facts": "property := .realEstate",
+  "old_note": "원고가 1987.6월경부터 1988.2월경까지 토지 50필지를 매수해 소외인들과 명의신탁 합의 후 그들 명의로 등기한 사안. 원심은 회피대상 조세가 모든 세목이라는 전제에서 조세회피목적 부존재 입증이 없다며 과세를 유지했다. 대법원은 증여세 회피목적 없이 다른 사정으로 명의를 달리한 경우 과세가 위법하다며 원심이 제32조의2 해석을 그르쳤다고 증여의제 부분"
+ },
+ {
+  "id": "90누8329-1",
+  "case": "90누8329",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "avoidance := some false",
+  "old_note": "원심은 한호항공 주식의 원고 앞 명의개서가 계열사 처분압력 모면 목적의 증여세 회피목적 없는 진정한 명의신탁이라 증여의제할 수 없다고 판단했다. 대법원은 이를 정당하다며 피고 상고를 기각했다."
+ },
+ {
+  "id": "90누9322-1",
+  "case": "90누9322",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, avoidance := some false",
+  "old_note": "원심은 주식회사 화신전선이 매수한 대지·건물을 매도인의 거절로 경리직원인 원고 명의로 등기한 것은 증여세 회피목적이 아니라며 과세를 취소했다. 대법원은 이를 옳다고 보아 피고 상고를 기각했다."
+ },
+ {
+  "id": "91누1868-1",
+  "case": "91누1868",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, date := some 19840816, avoidance := some true",
+  "old_note": "원심은 소외 1이 1981.7.31. 매수해 교회 명의로 등기한 부동산을 은행융자를 위해 1984.8.16. 며느리인 원고 명의로 이전한 것에 증여세 회피목적이 없다며 과세를 취소했다. 대법원은 그 인정이 경험법칙에 어긋난 채증법칙 위반이라며 파기환송했다. 성립이 확정된 것은 아니고 조세회피목적 부존재 입증이 없다는 방향."
+ },
+ {
+  "id": "91누1943-1",
+  "case": "91누1943",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, agreement := some false",
+  "old_note": "원심은 소외인 소유 부동산의 원고 명의 등기가 원고의 의사와 관계없이 원고가 모르는 사이에 된 것이라 인정하고 제32조의2 적용을 부정했다. 대법원은 이를 정당하다며 피고 상고를 기각했다."
+ },
+ {
+  "id": "91누6429-1",
+  "case": "91누6429",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .realEstate, date := some 19850216, avoidance := some false",
+  "old_note": "피고는 1985.2.16. 딸로부터 원고(아버지) 앞 매매 등기를 직계존비속 간 양도(제34조 제1항)로 보아 과세했다. 원심은 증여 시인 확인서의 증명력을 배척하고, 일시 명의신탁이므로 제34조도 적용되지 않으며 재산보전 목적이라 조세회피목적이 없어 제32조의2 증여의제도 할 수 없다고 판단했고, 대법원은 이를 옳다고 보아 피고 상고를 기각했다."
+ },
+ {
+  "id": "94누11729-1",
+  "case": "94누11729",
+  "set": "holdout",
+  "old_expect": "deemed",
+  "old_facts": "property := .realEstate, avoidance := some true",
+  "old_note": "원심은 실질소유자 소외 1, 2가 원고 명의를 빌려 토지를 등기한 데 조세회피목적이 없었음을 인정할 증거가 없다며 개정 제32조의2로 증여의제했다. 대법원은 부동산등기특별조치법 제7조 제2항에 의하지 않은 명의신탁도 조세회피목적이 없으면 제외되나 입증책임은 명의자에게 있고, 단서의 조세는 증여세에 한정되지 않는다며 원심을 지지했다. real_name_act"
+ },
+ {
+  "id": "95누13531-1",
+  "case": "95누13531",
+  "set": "holdout",
+  "old_expect": "notDeemed",
+  "old_facts": "agreement := some false",
+  "old_note": "원심은 주식회사 한영건축 공동대표이사인 소외인이 원고들(운전기사, 현장관리자, 자재부장)의 동의·승낙 없이 주주명부에 원고들 명의로 등재했으므로 증여의제 규정을 적용할 수 없다고 판단했다. 대법원은 이를 옳다고 보고 원심의 가정적 판단에 대한 상고이유는 결과에 영향이 없다며 피고들 상고를 기각했다. 명의개서 경위(양도/신주)는 판결에 기재 없음."
+ },
+ {
+  "id": "2014두43653-1",
+  "case": "2014두43653",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "agreement := some false",
+  "old_note": "소외 1이 1975. 12. 27.경부터 소외 2 등 23명에게 ○○산업 주식을 명의신탁하였고 1996. 11. 2. 사망하여 원고가 상속한 뒤 2004. 12. 31.까지 명의개서하지 않았다. 원심은 상속인(원고)과 기존 명의수탁자 사이 명의신탁 합의를 인정할 증거가 없다며 명의신탁 증여의제 규정 적용을 배척하였고, 대법원은 상속인이 명의개서 없이 주주권"
+ },
+ {
+  "id": "2014두43653-2",
+  "case": "2014두43653",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "agreement := some false",
+  "old_note": "명의개서해태 증여의제 규정은 주식 양수인이 장기간 명의개서를 하지 않은 경우를 전형적 대상으로 하는 예외 규정이고, 상속의 경우 명의수탁자는 새로운 행위를 한 바 없고 명의개서를 강제할 수단이나 배제 규정도 없어 적용 대상이 아니라고 보았다. 원심 이유설시에 다소 부적절한 점이 있으나 처분이 위법하다는 결론은 정당하다고 하였다. 처분은 명의수탁자 23명에게"
+ },
+ {
+  "id": "2011두10232-1",
+  "case": "2011두10232",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20051231",
+  "old_note": "원고는 부 소외인이 일방적으로 계좌를 개설했다고 주장했으나, 원심이 명의신탁이 원고와 소외인 사이 합의 또는 의사소통으로 이루어졌다고 본 것은 사실심 전권에 속하는 사실인정으로 자유심증주의 한계를 벗어나지 않았다며 상고이유를 배척하였다."
+ },
+ {
+  "id": "2011두10232-2",
+  "case": "2011두10232",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20051231, avoidance := some true",
+  "old_note": "명의신탁이 다른 목적에서 이루어지고 부수적으로 사소한 조세경감만 생기면 증여의제할 수 없지만, 다른 목적과 함께 조세회피목적도 있으면 증여의제된다는 법리를 확인하고, 조세회피목적이 없었다고 볼 수 없다는 원심 판단을 지지하였다."
+ },
+ {
+  "id": "2011두10232-3",
+  "case": "2011두10232",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20051231, avoidance := some true",
+  "old_note": "2005. 12. 31. 원고 명의로 명의개서된 부분은 소외인이 원고 앞으로 명의개서한 최초의 명의신탁 주식이므로 이 사건 법률조항을 적용하여 증여로 의제하여 과세할 수 있다고 보았다(이 부분 상고 기각)."
+ },
+ {
+  "id": "2011두10232-4",
+  "case": "2011두10232",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "명의개서일은 2006. 3. 31., 2006. 12. 31., 2007. 3. 31.의 세 차례(registration_date는 복수라 null). 이 사건 2차 주식은 최초 명의신탁 주식의 매도대금으로 동일인 명의로 재취득된 주식에 해당할 여지가 있어 원칙적으로 다시 과세할 수 없게 될 수 있는데도, 원심이 이를 심리하지 않고 처분 전부를 적법하다고 "
+ },
+ {
+  "id": "2014두42117-1",
+  "case": "2014두42117",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "원고의 배우자 소외인이 원고 명의 차명 증권계좌로 2002~2009년 주식투자를 하여 2002. 12. 31., 2003. 12. 31., 2004. 12. 31., 2005. 12. 31., 2006. 12. 31., 2007. 12. 31., 2009. 12. 31. 원고 명의로 명의개서되었고, 피고는 2002년분은 배우자 공제로 세액이 없어 제외하고 "
+ },
+ {
+  "id": "2012두13207-1",
+  "case": "2012두13207",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "원심은 원고 2가 원고 1에게 이 사건 주식을 명의신탁하였고 조세회피와 상관없는 뚜렷한 목적이 없으며 회피 조세가 없거나 사소하다고 보기 어렵다며 처분이 적법하다고 판단하였고, 대법원은 이를 정당하다고 보았다."
+ },
+ {
+  "id": "2012두13207-2",
+  "case": "2012두13207",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "증여의제 규정으로 명의신탁재산의 귀속이 달라지지 않으므로 소외인 명의 주식이 증여의제 대상이 되었더라도 소외인에게 귀속되지 않고, 원고 2가 그 매각대금으로 이 사건 주식을 취득해 원고 1 명의로 명의개서한 것은 증여의제 과세 대상이라는 원심을 지지하였다. 2011두10232 판결은 동일인 명의로 다시 명의개서한 경우로서 사안이 다르다고 구별하였다."
+ },
+ {
+  "id": "2012두5848-1",
+  "case": "2012두5848",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "원고는 소외 1로부터 취득자금을 차용하여 주식을 매수했을 뿐이라고 주장했으나, 이는 사실심 전권인 증거 취사선택·사실인정을 다투는 것에 불과하여 적법한 상고이유가 아니라고 보았다."
+ },
+ {
+  "id": "2012두5848-2",
+  "case": "2012두5848",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20041231",
+  "old_note": "소외 1이 2004. 7. 9. 원고 명의 차명계좌를 개설해 주식투자를 하였고 2004. 12. 31. 소외 2 회사 주식 82,690주가 원고 명의로 명의개서되었다. 이는 최초의 명의신탁 주식이므로 과세대상이 될 수 있다고 보았다(이 부분 상고 기각)."
+ },
+ {
+  "id": "2012두5848-3",
+  "case": "2012두5848",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 20061231, sameTrustRelation := true",
+  "old_note": "소외 1은 2005. 2. 17.부터 2005. 4. 8.까지 1차 주식 양도대금을 출금해 원고 명의 주식 매수대금 등에 사용하였다. 2차 주식(소외 2 회사 주식 8,130주)이 1차 주식 매도대금으로 재취득된 것인지 심리하지 않고 과세를 적법하다고 본 원심은 법리오해·심리미진이라며 이 부분을 파기환송하였다(법리 방향으로 not_deemed 기재). 20"
+ },
+ {
+  "id": "2016두55049-1",
+  "case": "2016두55049",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "원고들은 2003. 12.경 대주주 소외 1로부터 소외 5 회사 주식을 소외 2, 3, 4 명의로 매수했고, 회사는 2004. 3. 30. 이를 기재한 주식등변동상황명세서를 제출했다. 피고들이 증여일로 주장한 날은 2005. 1. 1.이다. 원심은 제45조의2 제3항(주위적 사유)은 소급적용할 수 없고, 2005. 1. 1.까지 주주명부가 존재했다는 증거가"
+ },
+ {
+  "id": "2017두31460-1",
+  "case": "2017두31460",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "ownerDiffers := some false",
+  "old_note": "인포테크는 2009. 12. 30. 기륭전자 주식 4,984,436주를 양수하면서 원고로부터 양수대금 93억 원을 차용해 단기차입금으로 계상했고, 주식을 담보로 제공하거나 2010. 11. 25. 매도하여 자신의 대출금 상환 등에 사용하였다. 대법원은 실제소유자는 원고가 아닌 인포테크라고 보아, 원고가 명의신탁하였다고 본 원심을 법리오해로 파기환송하였다. "
+ },
+ {
+  "id": "2016두51689-1",
+  "case": "2016두51689",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 20080526, avoidance := some false",
+  "old_note": "원심은 미처분 이익잉여금의 배당가능성에 따른 종합소득세 경감 가능성과 명의신탁 당시 체납세액 등을 들어 조세회피목적이 없었다고 보기 어렵다고 했으나, 대법원은 명의신탁이 경영상 어려움 타개를 위한 조치이고 누진세율 회피목적이 없었다고 볼 여지가 크다며 법리오해·심리미진으로 파기환송하였다."
+ },
+ {
+  "id": "2017두39419-1",
+  "case": "2017두39419",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "소외 1은 2006. 4. 18.경 다른 주주들로부터 3,000주를 원고(배우자) 명의로 양수했다(양수일이 '경'으로 기재되어 registration_date는 null). 체납 상태에서 조세채권 확보를 곤란하게 할 의도로 명의신탁한 것으로 보여 조세회피목적이 없었다고 보기 어렵다며 2006년 귀속 증여세 부분이 적법하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2017두39419-2",
+  "case": "2017두39419",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "avoidance := some false",
+  "old_note": "소외 1은 2009. 12. 28. 유상증자 과정에서 15,000주를 원고 명의로 취득했다(취득일이며 명의개서일은 별도 기재 없음). 대법원은 이 취득이 체납 조세채무 회피와 무관하게 이루어졌다고 볼 수 있는데도 원심이 조세회피목적이 없었다고 인정하기 부족하다고 단정한 것은 법리오해·심리미진이라며 2009년 귀속 부분을 파기환송하였다."
+ },
+ {
+  "id": "2012두27787-2",
+  "case": "2012두27787",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "소외인은 스타엠이 2005. 11. 24. 실시한 유상증자에서 원고 1, 3, 4 명의로 각 5,000주를 배정받았다(유상증자 실시일이며 명의개서일은 따로 기재 없음). 대법원은 이를 최초의 명의신탁 주식으로서 증여의제 과세할 수 있다고 하였다(쟁점 3의 전제 판단)."
+ },
+ {
+  "id": "2012두27787-3",
+  "case": "2012두27787",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "반포텍은 2006. 2. 27. 스타엠 주식 인수 대가로 원고들에게 신주를 발행했다. 포괄적 교환으로 받은 신주는 새로운 명의신탁관계로서 그 자체로는 증여의제 대상이 될 수 있으나, 최초 명의신탁 주식의 이전대가로 받은 동일인 명의 주식이므로 재과세할 수 없다고 보았다. 원심이 신주를 스타엠 주식의 변형물에 불과해 재차 명의수탁한 것이 아니라고 본 이유는 "
+ },
+ {
+  "id": "2018두35025-2",
+  "case": "2018두35025",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "property := .stock",
+  "old_note": "구 국제조세조정법(2010. 1. 1. 법률 제9914호로 개정되기 전의 것) 제21조 제3항은 명의신탁 증여의제 규정을 준용하지 않으므로, 상증세법에 따라 비로소 증여로 의제되는 명의신탁은 국외 증여에 포함되지 않고 같은 조 제1항으로 명의신탁에 대한 증여세를 부과할 수 없다는 원심을 지지하였다. 적용 법률이 국조법이어서 law_version은 null로"
+ },
+ {
+  "id": "2018두36172-1",
+  "case": "2018두36172",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20040331",
+  "old_note": "원고들은 2003. 12.경 소외 회사 주식을 소외 2, 3, 4 명의로 매수했고, 회사는 2004. 3. 31. 주식등변동상황명세서를 제출했다(환송 전 판결 2016두55049에는 2004. 3. 30.로 기재). 원심은 명의개서일을 2003년으로 볼 수 있을 뿐이라며 제3항을 전제로 한 주위적 처분사유를 위법하다고 했으나, 대법원은 2004. 1. 1."
+ },
+ {
+  "id": "2013두13655-2",
+  "case": "2013두13655",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 20071221, avoidance := some false",
+  "old_note": "C.C.C.는 2007. 12. 21.경 열림기술 주식 300만 주를 원고 1 명의로 명의개서하였다. 원심은 배당소득 종합소득세와 외국인투자기업 조세감면 추징 회피 등 조세회피목적을 인정했으나, 대법원은 상장심사 통과라는 뚜렷한 이유에서 이루어졌고 사소한 조세경감만 부수했다며 법리오해로 파기환송하였다."
+ },
+ {
+  "id": "2016두30644-1",
+  "case": "2016두30644",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "디에스디부림은 2007. 12. 20. 디에스디삼호를 흡수합병했고, 소외인으로부터 피합병회사 주식을 명의신탁받은 원고들은 합병신주를 배정받아 자기 명의로 주주명부에 등재했다(등재일은 판결문에 없음). 합병구주에 대해서는 증여세가 신고·납부 또는 부과되었다. 합병신주에 새로운 명의신탁관계가 형성되기는 하나, 최초 증여의제 대상인 합병구주에 상응하여 배정받은 "
+ },
+ {
+  "id": "2016두50792-2",
+  "case": "2016두50792",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "원심은 소외 1과 원고 사이에 2000년, 2001년, 2003년, 2004년경 최소한 묵시적 명의신탁 약정이 있었다고 보았고, 대법원은 이를 다투는 것은 사실인정을 다투는 것에 불과하다며 배척하였다. 1998. 12. 31. 명의개서분은 명시적 명의신탁 약정이 판결문에 기재되어 있다."
+ },
+ {
+  "id": "2016두50792-3",
+  "case": "2016두50792",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "명의개서일은 1998. 12. 31.(188,000주), 2000. 12. 31.(5,000주), 2001. 12. 31.(110,000주), 2003. 12. 31.(118,000주), 2004. 12. 31.(51,392주)로 복수라 registration_date는 null. 각각 새로운 명의신탁에 해당하는 각 명의신탁에 조세회피목적이 없었다는 증명이"
+ },
+ {
+  "id": "2016두50792-5",
+  "case": "2016두50792",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20031231, avoidance := some true",
+  "old_note": "원고가 소외 13 외 4인에게 코리막스 주식을 명의신탁했음을 사유로 부과된 증여세는 실질적으로 소외 1의 명의신탁에 대한 증여세이므로, 소외 1이 2003년경 원고에게 명의신탁했음을 이유로 한 2003년 증여분 부과처분은 이중과세가 아니라는 원심을 지지하였다."
+ },
+ {
+  "id": "2018두47974-1",
+  "case": "2018두47974",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "비앤테크는 2003. 10. 10. 설립 시 30,000주, 2004. 3. 31.·2004. 12. 29.·2005. 12. 30. 유상증자 시 주식을 발행했고 원고 1은 그때마다 명의신탁 약정을 체결해 '그즈음' 명의개서되었다(명의개서일 복수·불명확하여 registration_date는 null). 조세회피목적이 없었다고 볼 수 없다는 원심을 지지하였다"
+ },
+ {
+  "id": "2016두46380-1",
+  "case": "2016두46380",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20051228, avoidance := some true",
+  "old_note": "대표이사 소외 1은 2004년경 회사 주식 전부를 양수하면서 41,465주를 원고에게 명의신탁했고, 2005. 12. 28. 유상증자에서 원고 명의로 18,000주가 배정되었다(2005. 12. 28. 증여분으로 과세). 소외 1이 원고 명의로 신주인수대금을 납입해 명의신탁했다는 전제에서 조세회피목적이 없었다는 증명이 부족하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2016두1165-2",
+  "case": "2016두1165",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "property := .otherRegistered",
+  "old_note": "하이세스는 2006. 1. 10.과 2006. 1. 26. 기명식 전환사채를 발행해 2006. 1. 16.과 2006. 2. 1. 발행등기를 했고 그 무렵 사채원부에 등재되었다(원고 명의 6억 3,000만 원). 원고 명의로 인수한 전환사채는 소외 2가 최초로 명의신탁한 기명식 전환사채이므로 조세회피목적이 부정되지 않는 한 증여의제 과세할 수 있다고 보았다"
+ },
+ {
+  "id": "2016두1165-3",
+  "case": "2016두1165",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 20060208, sameTrustRelation := true",
+  "old_note": "전환청구에 따라 2006. 2. 8. 명의개서가 이루어졌고 피고는 원고가 2006. 2. 8. 소외 2(부)로부터 이 사건 주식 1,984,000주를 증여받은 것으로 의제하여 과세했다. 전환된 주식은 새로운 명의신탁관계이지만 최초 명의신탁 전환사채에 상응하여 배정된 것이므로 전환사채를 과세할 수 있다면 다시 과세할 수 없다며, 전환 주식이 당연히 별개 증여"
+ },
+ {
+  "id": "2014두2331-1",
+  "case": "2014두2331",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "원고들은 실제소유자가 소외인이 아니거나 거래 규모·종류·수량 등에 관한 구체적 합의가 없었다고 주장했으나, 사실인정을 다투는 것에 불과하다며 명의신탁 성립을 인정한 원심을 유지하였다."
+ },
+ {
+  "id": "2014두2331-2",
+  "case": "2014두2331",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "코스닥상장법인 영남제분 대표이사 소외인이 2000~2005년 원고 1, 원고 2 명의 차명계좌로 주식을 매수·인수했다. 조세회피목적이 없었다는 점에 관한 원고들의 증명이 부족하다는 원심을 지지하였다."
+ },
+ {
+  "id": "2014두2331-4",
+  "case": "2014두2331",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true",
+  "old_note": "3차 주식 30,800주는 2001. 12. 31., 4차 주식 10,837주는 2004. 12. 31. 명의개서되었다(복수라 registration_date는 null). 이들은 1차 주식을 매도하기 전에 다른 증권계좌(우리투자증권)로 매수한 별개의 새로운 명의신탁 주식이므로 과세대상이 될 수 있다며, 원심 이유 설시에 미흡한 점이 있으나 적법하다는 결론"
+ },
+ {
+  "id": "2014두2331-5",
+  "case": "2014두2331",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 20051231, sameTrustRelation := true",
+  "old_note": "1차 주식(25,000주, 2000. 12. 31. 명의개서)은 2005. 5. 26. 전부 매도되었고 매도대금은 2005. 6. 2. 원고 1 명의 다른 계좌로 송금되어 예수금이 0원이 된 뒤, 2005. 9. 9. 125,000,000원이 입금되어 주식을 매수했다. 소외인이 1차 주식 매도대금을 그대로 보관했다가 2차 주식 매수에 사용했는지 심리하지 않"
+ },
+ {
+  "id": "2014두2331-7",
+  "case": "2014두2331",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "date := some 20001231, sameTrustRelation := true",
+  "old_note": "원심은 2차 주식(85,094주)이 2000. 11. 3.~11. 21. 매도분에 포함되었을 수 있어 명의개서된 주식이라 단정할 수 없다고 했으나, 신주인수인은 납입기일 다음 날부터 주주가 되므로(상법 제423조 제1항) 2000. 12. 7. 납입 전 매도분에 포함될 여지가 없고 2000. 12. 19. 계좌 입고 후 2000. 12. 31. 원고 2 명"
+ },
+ {
+  "id": "2019두36971-2",
+  "case": "2019두36971",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "원고와 소외인의 연인·동거 관계, 원고의 적은 소득, 매수자금이 소외인 전액 출자 회사의 가지급금인 점, 소외인 체류 외국에서 거래 주문이 이루어진 점 등에 비추어 명의신탁을 인정한 원심을 지지하였다."
+ },
+ {
+  "id": "2019두36971-3",
+  "case": "2019두36971",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "피고는 각 주주명부 폐쇄일(2007. 11. 09., 2007. 12. 28., 2008. 12. 28., 2009. 07. 10., 2009. 12. 28., 2010. 12. 28., 2011. 07. 10., 2011. 12. 28.)을 증여의제일로 과세했다. 대법원은 2009. 7. 10.분 중 2,117주, 2009. 12. 28.분 중 14,82"
+ },
+ {
+  "id": "2019두36971-4",
+  "case": "2019두36971",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 20090710, sameTrustRelation := true",
+  "old_note": "3차 주식 중 5,683주의 매도대금 75,606,200원이 2009. 5. 11. 매수한 6,000주의 매수대금으로 사용되었으므로 그 6,000주는 재취득 주식으로서 과세할 수 없다고 보았다(registration_date는 해당 주주명부 폐쇄일). 다른 폐쇄일분도 새로 증여의제된 주식이 남으면 기존 주식 매도대금으로 재취득했는지 심리하라고 하였다."
+ },
+ {
+  "id": "2019두36971-5",
+  "case": "2019두36971",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "property := .stock",
+  "old_note": "대법원은 2009. 7. 10.분은 145,913주, 2009. 12. 28.분은 2,938주, 2011. 7. 10.분은 129,858주에 대해서만 과세할 수 있다고 특정하였다(복수 일자라 registration_date는 null). 조세회피목적은 쟁점으로 판단되지 않았다."
+ },
+ {
+  "id": "2020두32227-1",
+  "case": "2020두32227",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "ownerDiffers := some false, agreement := some false",
+  "old_note": "원심은 피고 제출 증거만으로 원고가 주식의 실제소유자인 사실 및 원고와 SPC 내지 해외 금융기관 사이 명의신탁 합의를 인정하기 부족하다며 증여세와 부당무신고 가산세 부과처분을 취소했고, 대법원은 증명책임이 과세관청에 있다는 법리에 따라 이를 지지하였다. owner_differs·trust_agreement의 false는 '증명 부족'을 뜻한다."
+ },
+ {
+  "id": "2018두37755-1",
+  "case": "2018두37755",
+  "set": "validation",
+  "old_expect": "deemed",
+  "old_facts": "avoidance := some true, sameTrustRelation := true",
+  "old_note": "원고는 효성 등 상장주식을 계열사 임직원·친인척 명의로 보유했다. 원심은 기존 명의신탁 주식 담보 대출금으로 취득한 새 주식도 별개의 새로운 명의신탁으로 증여세가 부과되어야 한다고 보았고, 대법원은 이 판단을 정당하다고 하여 원고 상고를 기각하였다."
+ },
+ {
+  "id": "2018두37755-2",
+  "case": "2018두37755",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "명의개서 전에 기존 명의신탁 주식을 매도하여 그 대금으로 대출금을 변제했다면 기존 주식 매도대금으로 새 주식을 취득한 경우와 실질이 다르지 않으므로 다시 증여세를 부과할 수 없다는 원심을 지지하고 피고들 상고를 기각하였다."
+ },
+ {
+  "id": "2018두37755-6",
+  "case": "2018두37755",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "ownerDiffers := some false",
+  "old_note": "원심이 해당 주식을 원고의 차명주식으로 인정하지 않은 데 대해 피고들이 다투었으나, 사실인정을 다투는 것에 불과하다며 배척하였다. owner_differs false는 원심이 명의신탁을 인정하지 않았다는 의미이다."
+ },
+ {
+  "id": "2020두53378-1",
+  "case": "2020두53378",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "date := some 19920512, sameTrustRelation := true",
+  "old_note": "원고는 1992. 5. 12. 소외 1과 길진실업 주식 46,000주 양수도 계약을 체결하고 그중 소외 1 등 명의 26,450주를 2017. 3. 31.까지 명의개서하지 않았다. 피고들은 명의개서해태 증여의제 규정과 부칙 제9조에 따라 2004. 12. 31.까지 명의개서하지 않았다며 과세했다. 원심은 1992. 5. 12. 소외 1 명의 주식에 대한 명"
+ },
+ {
+  "id": "2020두53378-2",
+  "case": "2020두53378",
+  "set": "validation",
+  "old_expect": "notDeemed",
+  "old_facts": "sameTrustRelation := true",
+  "old_note": "늦어도 1995. 5. 31. 무렵까지 기존 명의신탁 합의를 종료하고 원고와 소외 2, 3 사이에 새로운 명의신탁 합의를 하였다(날짜가 '무렵'이라 registration_date는 null). 그 무렵 새로운 양자간 명의신탁관계가 성립하여 명의신탁 증여의제 규정이 적용되므로 명의개서해태 규정은 다시 적용될 수 없고, 처분은 15년 부과제척기간 경과 후라 "
+ }
+]

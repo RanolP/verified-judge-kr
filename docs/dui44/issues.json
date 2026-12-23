@@ -1,0 +1,674 @@
+[
+ {
+  "id": "99도5210-1",
+  "case": "99도5210",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20000421, kind := .refusal, driving := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "피고인은 음주운전 상당한 이유가 있는 상태에서 40여 분간 여러 차례 빨대를 물고 숨을 부는 시늉만 하여 측정수치가 나타나지 않게 하였다. 이는 실질적 측정불응으로 음주측정불응죄가 성립하고, 그 후 혈액채취를 요구하였더라도 이미 성립한 죄에 영향이 없다. 유죄로 본 원심을 지지."
+ },
+ {
+  "id": "99도5541-1",
+  "case": "99도5541",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990627, kind := .drunk, bacMilli := some 118, driving := some true, bacProven := some true",
+  "old_note": "원심은 위드마크 공식이 개인차를 무시한 통계자료에 불과하다며 무죄로 판단하였다. 대법원은 음주량(소주 900ml)·음주시각·체중(54kg)이 엄격히 증명되었고, 위드마크 상수 0.86, 흡수율 70%, 분해율 0.03%/h 등 피고인에게 가장 유리한 수치를 대입해도 0.1177%로 0.05%를 상당히 초과하므로 증명에 이르렀다고 볼 여지가 있다며 원심의 무"
+ },
+ {
+  "id": "99도5393-1",
+  "case": "99도5393",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 19990527, kind := .drunk, bacMilli := some 84, driving := some true, bacProven := some true",
+  "old_note": "사고 9시간 50분 후 측정치 0.005%에 평균 분해량 0.015%를 적용한 0.152%는 근거가 없으나, 가장 유리한 0.008%를 적용하면 0.0836%로 0.05% 이상임이 인정될 여지가 있다. 근거 없이 체중 60kg을 가정해 측정치를 배척하고 무죄로 본 원심을 채증법칙 위반·법리오해로 파기환송."
+ },
+ {
+  "id": "2001도1929-1",
+  "case": "2001도1929",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19990217, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "사고 68분 후 측정치 0.045%에 가장 유리한 0.008%/h를 가산해도 0.054%로 근소하게 초과할 뿐이고, 음주시각(00:00경)과 사고시각(01:30) 간격만으로는 상승기인지 하강기인지 확정할 수 없다. 처벌기준치 초과를 단정할 수 없어 무죄로 본 원심 결론을 지지하고 검사 상고 기각."
+ },
+ {
+  "id": "2001도2823-1",
+  "case": "2001도2823",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20000719, kind := .drunk, bacMilli := some 64, driving := some true, bacProven := some true",
+  "old_note": "원심은 근거 없이 시간당 0.012%를 적용한 0.09%로 음주운전을 인정하였으나, 측정치 0.012%(09:47)에 가장 유리한 0.008%를 적용해도 03:20 운전 당시 0.0636%로 처벌기준을 넘으므로 음주운전 유죄 결론은 정당하다. 다만 경합범인 도주차량 부분 파기로 원심판결 전부 파기환송."
+ },
+ {
+  "id": "2000도6026-1",
+  "case": "2000도6026",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20000406, kind := .refusal, driving := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "원심은 운전 종료부터 측정 요구까지 시간적·장소적 근접성이 부족하다며 무죄로 보았다. 대법원은 식당 주인·종업원이 음주와 음주 후 화물차 운전을 목격하였고 경찰관도 취기를 느낀 점 등에 비추어 상당한 이유가 있으며, 5시간 경과·귀가 후 음주 진술만으로 사후측정으로 확인할 수 없음이 명백하다고 할 수 없으므로 음주측정불응죄가 성립한다며 파기환송하였다."
+ },
+ {
+  "id": "2001도7121-1",
+  "case": "2001도7121",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20000706, kind := .drunk, bacMilli := some 175, driving := some true, onRoad := some true, bacProven := some true, lawfulRequest := some true",
+  "old_note": "피고인은 호흡측정 결과 0.175%를 확인받고도 이의 없이 면허취소만 면하게 해 달라고 하다가 약 1시간 후에야 혈액채취를 요구하였다. 이는 정당한 요구시기를 도과한 것이어서 경찰관의 거부는 정당하고, 호흡측정 결과만으로 음주운전을 인정한 원심을 지지하였다."
+ },
+ {
+  "id": "2001도5987-1",
+  "case": "2001도5987",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20020614, kind := .refusal, driving := some true, suspicion := some false, refused := some true",
+  "old_note": "음주감지기에서 반응이 나왔으나 감지기는 0.02%부터 반응하고, 피고인은 낮에 소주 2잔 정도를 마셨다고 하였으며 단속경찰관도 별로 취해 보이지 않았다고 진술하고 정황보고서상 언행·보행·혈색이 정상이었다. 술에 취한 상태라고 인정할 상당한 이유가 없어 음주측정불응죄 불성립으로 본 원심을 지지."
+ },
+ {
+  "id": "2002도4220-1",
+  "case": "2002도4220",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20021025, kind := .refusal, driving := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "피고인은 음주운전 상당한 이유가 있는 상태에서 약 21분간 불대에 입을 대고 부는 시늉만 하다 떼기를 반복하였고, 호흡장애로 불 수 없었다고 볼 자료가 없다. 신체 이상이나 처음부터 혈액채취를 요구하는 등 특별한 사정이 없고 경찰관에게 혈액측정 방법 고지의무도 없으므로 음주측정불응죄가 성립한다고 본 원심을 지지."
+ },
+ {
+  "id": "2002도6632-1",
+  "case": "2002도6632",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20010815, kind := .refusal, driving := some true, suspicion := some false, refused := some true",
+  "old_note": "음주감지기 반응이 있었으나 단속경찰관도 술냄새나 걸음걸이 이상은 없었다고 진술하였고, 약 25분 후 측정 결과도 0.032%로 기준 미달이었다. 0.05% 이상 상태라고 인정할 상당한 이유가 없어 음주측정불응죄가 성립하지 않는다며 무죄 원심을 지지하였다."
+ },
+ {
+  "id": "2002도6762-1",
+  "case": "2002도6762",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20020515, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "운전 5시간 25분 후 측정치 0.007%에 가장 유리한 0.008%/h를 적용하면 0.0503%로 기준치를 0.0003% 넘을 뿐이고, 이는 약 2분 30초간의 감소치에 불과하여 사건발생시각 특정 오차만으로도 기준 초과를 단정할 수 없다. 무죄로 본 원심 결론을 지지."
+ },
+ {
+  "id": "2003도6905-1",
+  "case": "2003도6905",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20040213, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "원심은 호흡측정치를 배척하고 혈액채취 검사결과를 채택하여 무죄를 선고하였다(구체 수치는 판결문에 없음). 혈액검사 결과를 믿지 못할 특별한 사정이 없는 한 혈액검사치가 더 근접한 수치라는 경험칙에 따른 것으로 정당하다며 검사 상고를 기각."
+ },
+ {
+  "id": "2004도4408-1",
+  "case": "2004도4408",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20040924, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "원심은 위드마크 공식을 적용해도 운전 당시 0.05%를 넘는다는 결과가 산출되지 않고, 운전 당시 술을 마신 것 같지 않았다는 증인 진술도 이를 뒷받침한다며 무죄를 유지하였다. 대법원은 이를 정당하다고 보아 검사 상고를 기각."
+ },
+ {
+  "id": "2004도5249-1",
+  "case": "2004도5249",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20041014, kind := .refusal, driving := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "피고인은 소주 3잔 음주를 인정하고 얼굴이 붉고 술냄새를 풍겼으며, 수회 요청에도 측정기 작동에 필요한 숨을 불어넣지 않고 혈액채취 요구도 거부한 뒤 말을 바꾸었다. 심장질환이나 측정기 이상을 인정할 자료도 없어 상당한 이유 있는 상태에서 정당한 사유 없이 불응하였다고 본 원심 유죄를 지지."
+ },
+ {
+  "id": "2004도4789-1",
+  "case": "2004도4789",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20041015, kind := .refusal, driving := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "음주감지기 반응, 술 냄새, 붉은 혈색, 약간 흔들리는 보행, 전투복으로 갈아입고 군인이니 봐 달라고 부탁한 점 등에 비추어 상당한 이유가 있었다. 일단 불응한 이상 이후 스스로 혈액채취를 요구하여 처벌기준 미달 수치가 나왔더라도 음주측정불응죄 성립에 영향이 없다며 유죄 원심(고등군사법원)을 지지."
+ },
+ {
+  "id": "2004도5257-1",
+  "case": "2004도5257",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20030703, kind := .drunk, driving := some true, onRoad := some true",
+  "old_note": "피고인은 3차례 측정을 거부한 뒤 스스로 채혈을 요구하여 23:02 채혈 결과 0.130%로 판명되었다(운전 당시 수치는 따로 산정되지 않음). 원심은 측정거부죄로만 처벌해야 한다며 주취운전 부분을 무죄로 보았으나, 대법원은 주취운전과 음주측정거부는 보호법익과 행위주체가 달라 실체적 경합관계라며 무죄 부분을 파기환송하였다(주취운전 성립 방향)."
+ },
+ {
+  "id": "2004도5257-2",
+  "case": "2004도5257",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20030703, kind := .refusal, driving := some true, onRoad := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "음주감지기 반응, 붉은 혈색, 술 냄새가 있는 상태에서 21:35, 21:47, 21:57 세 차례 측정을 거부하여 원심이 음주측정거부죄를 유죄로 인정하였고, 대법원도 이를 전제로 주취운전과의 실체적 경합을 판단하였다(이 부분은 상고 대상이 아님)."
+ },
+ {
+  "id": "2004도8387-1",
+  "case": "2004도8387",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20050225, kind := .drunk, bacMilli := some 52, driving := some true, bacProven := some true, lawfulRequest := some true",
+  "old_note": "호흡측정에 불복해 실시한 혈액채취 결과 0.046%에 가장 유리한 시간당 0.008%를 최종 운전시점 기준으로 적용하여 운전 당시 0.0517%로 인정하고 0.051% 공소사실을 유죄로 본 원심을 지지. 위드마크 공식은 경험법칙에 의한 채증방법에 불과하므로 사전 고지나 피측정자 귀책 지연 요건이 필요하다는 주장은 배척."
+ },
+ {
+  "id": "2005도3298-1",
+  "case": "2005도3298",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20040406, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "음주 종료 25분 후 사고, 사고 1시간 41분 후 측정치 0.047%. 가장 유리하게 음주 90분 후 최고치, 0.008%/h 감소를 적용하면 최고치 시점 0.0518%이나 근소 초과이고, 사고시점은 최고치 65분 전 상승기여서 시간당 0.002%만 증가한다 해도 0.05% 미만이 된다. 무죄 원심을 지지."
+ },
+ {
+  "id": "2005도3904-1",
+  "case": "2005도3904",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20031211, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "원심은 혈액채취 측정치 0.047%(15:37)에 0.008%/h를 가산한 0.051%로 유죄를 선고하였다. 대법원은 초과 정도 0.001%가 약 7분 30초간의 감소치에 불과하여 사건발생시각 특정 오차와 위드마크 공식의 불확실성을 고려하면 기준 초과를 단정할 수 없다며 유죄 원심을 파기환송(무죄 방향)."
+ },
+ {
+  "id": "2005도7125-1",
+  "case": "2005도7125",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060113, kind := .refusal, driving := some true, refused := some false, lawfulRequest := some false",
+  "old_note": "피고인은 사고로 좌쇄골 분쇄골절, 다발성 늑골·흉골 골절을 입어 깊은 호흡 시 심한 통증이 있었고, 3시간 동안 20여 회 불었으나 측정되지 않았다. 신체 이상으로 호흡측정이 심히 곤란한 경우이므로 측정 불응으로 볼 수 없다는 무죄 원심을 지지."
+ },
+ {
+  "id": "2005도7528-1",
+  "case": "2005도7528",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20060526, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "입을 헹구게 하는 등 잔류 알코올 방지 조치가 없었고, 불대 교체 없이 약 5분 사이 5회 연속 측정하였으며, 두 측정치 사이 0.021%의 현저한 차이가 있었음에도 낮은 수치를 음주수치로 간주하였다. 0.058% 측정치만으로 0.05% 이상 운전을 단정할 수 없다는 무죄 원심(고등군사법원)을 지지."
+ },
+ {
+  "id": "2006도5683-1",
+  "case": "2006도5683",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20050829, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "호흡측정 0.053%(23:26), 혈액채취 0.046%(23:57)이고 혈액치로 역산하면 0.05%에 불과하다. 음주시각과 채혈시각 간격이 87분에 불과하여 상승기·하강기를 알 수 없고 역산치가 유죄 증거가 될 수 없다면, 기준치를 겨우 0.003% 넘는 호흡측정치만으로는 증명이 부족하다며 유죄 원심을 파기환송(무죄 방향)."
+ },
+ {
+  "id": "2004도8404-1",
+  "case": "2004도8404",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20061109, kind := .refusal, driving := some true, refused := some true, lawfulRequest := some false",
+  "old_note": "피고인은 오토바이를 운전하여 집에 도착한 상태에서 파출소 동행을 명백히 거절하였음에도 위법하게 체포·감금된 상태에서 측정요구를 받았다. 위법한 체포와 이어진 측정요구는 전체적으로 위법한 측정요구이므로 불응해도 음주측정거부죄로 처벌할 수 없다는 무죄 원심을 지지."
+ },
+ {
+  "id": "2005도6368-1",
+  "case": "2005도6368",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20061123, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "음주시점(23:30경)으로부터 80분 후 운전(00:50경)으로 운전 전에 이미 최고치에 이르렀다고 확정할 수 없다. 혈액치 0.050%에 감소치를 단순 가산한 0.052%로는 기준 초과를 단정할 수 없고, 호흡측정 0.065%도 정확성 문제가 있을 수 있어 달리 볼 것이 아니다. 운전 당시 0.0499%로 계산될 수 있다며 무죄로 본 원심을 지지."
+ },
+ {
+  "id": "2005도7034-1",
+  "case": "2005도7034",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20061123, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "물로 입 안을 헹굴 기회를 달라는 피고인의 요구를 무시한 채 측정한 호흡측정 결과(0.05%)만으로는 0.05% 이상 상태에서 운전하였다고 단정할 수 없고 달리 증거가 없다며 무죄 원심을 지지."
+ },
+ {
+  "id": "2007도678-1",
+  "case": "2007도678",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20070330, kind := .drunk, bacMilli := some 134, driving := some true, onRoad := some true, bacProven := some true",
+  "old_note": "피고인이 0.134% 주취상태로 주상복합건물 1층 주차장에서 승용차를 운전해 나와 입구와 연결된 횡단보도에 앞부분이 30cm가량 걸치도록 진입하였다. 자동차의 일부라도 주차장을 벗어나 도로에 진입하면 도로에서의 주취운전에 해당한다며 유죄 원심을 지지."
+ },
+ {
+  "id": "2008도2170-1",
+  "case": "2008도2170",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20080508, kind := .drunk, driving := some true, bacProven := some true, lawfulRequest := some true",
+  "old_note": "피고인이 호흡측정 결과에 불복하면서 상당한 시간 내에 명시적으로 2차 호흡측정이나 혈액채취를 요구한 자료가 없고 측정 결과가 실제보다 높게 나왔다고 볼 객관적 사정도 없으므로, 1차 호흡측정 결과 등으로 음주운전을 인정한 원심을 지지."
+ },
+ {
+  "id": "2008도5531-1",
+  "case": "2008도5531",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20071013, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "피고인은 사고 직후 소주 약 260ml를 마셨고, 경찰은 그 후 10분도 안 되어 입 헹굼 없이 측정(0.109%)한 뒤 위드마크인수 0.86으로 후발음주분 0.047%를 공제해 0.062%를 산출하였다. 측정은 잔류 알코올로 과다측정 가능성이 있어 유죄 증거로 쓸 수 없고, 가장 유리한 인수 0.52를 적용하면 사고 당시 0.032%에 불과하여 0.05%"
+ },
+ {
+  "id": "2008도7143-1",
+  "case": "2008도7143",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20081113, kind := .drunk, driving := some true",
+  "old_note": "원심은 위험운전치사상죄가 음주운전죄를 기본범죄로 하는 결과적 가중범이므로 음주운전죄가 흡수된다고 보았다. 대법원은 두 죄가 입법 취지·보호법익·적용영역을 달리하는 별개의 범죄로 실체적 경합관계이므로 음주운전죄도 별도로 성립한다며 파기환송."
+ },
+ {
+  "id": "2009도7924-1",
+  "case": "2009도7924",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20090924, kind := .refusal, driving := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "호흡측정은 신체의 물리적·사실적 상태를 드러내는 행위에 불과하여 '진술'이 아니므로, 측정 불응을 처벌하는 도로교통법 제150조 제2호, 제44조 제2항은 헌법 제12조 제2항에 위반되지 않는다며 유죄 원심에 대한 피고인 상고를 기각."
+ },
+ {
+  "id": "2009도8376-1",
+  "case": "2009도8376",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20100114, kind := .drunk, bacProven := some false, lawfulRequest := some false",
+  "old_note": "원심(고등군사법원)은 음주측정 결과를 기재한 음주운전자 적발보고서가 적법절차에 의하지 아니하고 수집된 증거로서 증거능력이 없다고 보고 범죄의 증명이 없다며 무죄를 유지하였다. 대법원은 이를 정당하다며 검찰관 상고를 기각(구체 사정은 판결문에 기재 없음)."
+ },
+ {
+  "id": "2009도1856-1",
+  "case": "2009도1856",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20100624, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "원심(고등군사법원)은 음주 4시간 후 측정이므로 잔존 알코올 가능성이 없다며 유죄로 보았다. 대법원은 4시간 경과는 위장 잔존이 없다는 의미일 뿐이고, 타액 내 알코올, 만성 치주염과 치아보철물로 인한 구강 잔존 가능성, 입 헹굼 미실시, 측정치가 한계치 0.05%에 불과한 점, 언행·보행 정상 등을 들어 증명 부족이라며 파기환송(무죄 방향)."
+ },
+ {
+  "id": "2010도2935-1",
+  "case": "2010도2935",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20100715, kind := .refusal, driving := some true, refused := some false, lawfulRequest := some false",
+  "old_note": "피고인은 지체장애 3급으로 폐활량 0.71ℓ(정상인의 약 26.9%)여서 측정기 작동에 필요한 최소 1.251ℓ를 충족하지 못하므로 숨을 불다 끊은 것을 불응으로 볼 수 없다. 또 처벌대상 측정은 호흡조사에 한정되므로 혈액채취 측정 요구에 불응한 것도 음주측정불응이 아니라며 무죄 원심을 지지."
+ },
+ {
+  "id": "2010도6579-1",
+  "case": "2010도6579",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20090929, kind := .refusal, driving := some true, onRoad := some true, refused := some true",
+  "old_note": "원심은 출입구가 1개이고 옹벽·울타리로 외부와 차단되어 주민 등 특정인만 사용하는 통로라며 도로가 아니라고 보아 무죄를 선고하였다. 대법원은 통행로가 왕복 4차선 외부도로와 직접 연결되고 경비초소·차단기·출입금지 표지가 없어 외부차량 통행에 제한이 없으며 주차관리인도 없는 점에 비추어 도로에 해당한다며 파기환송."
+ },
+ {
+  "id": "2009도2109-1",
+  "case": "2009도2109",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080625, kind := .drunk, driving := some true, bacProven := some false, lawfulRequest := some false, onRoad := some true",
+  "old_note": "피고인이 사고로 의식을 잃고 응급실에 호송되자 경찰관이 영장 없이 피고인의 동서로부터 채혈동의를 받아 의사로 하여금 채혈하게 하였고 사후 영장도 받지 않았다. 혈액 감정서와 이에 기초한 주취운전자적발보고서는 위법수집증거로 증거능력이 없어 음주운전 무죄로 본 원심을 지지."
+ },
+ {
+  "id": "2009도10871-1",
+  "case": "2009도10871",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20080711, kind := .drunk, driving := some true, bacProven := some false, lawfulRequest := some false, onRoad := some true",
+  "old_note": "피고인이 사고로 의식을 잃고 응급실에 호송되자 경찰관이 영장이나 감정처분허가장 없이 피고인의 처로부터 동의를 받아 간호사로 하여금 채혈하게 하였고 사후 영장도 받지 않았다. 감정의뢰회보, 수사보고, 주취운전자적발보고서는 위법수집증거로 증거능력이 없고 동승자 진술만으로는 부족하다며 주위적 공소사실 무죄인 원심을 지지(예비적 공소사실은 상고이유 기재 없음)."
+ },
+ {
+  "id": "2011도4328-1",
+  "case": "2011도4328",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20091103, kind := .refusal, onRoad := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "피고인은 도로 1차로에 시동을 켠 채 정차하여 잠들어 있다가 깨우는 경찰관을 폭행하였고, 술냄새·붉은 혈색·꼬인 혀·비틀거림으로 보호조치되어 지구대에 온 직후 3회 측정요구에 불응하였다. 원심은 보호조치 종결 후 위법 체포 상태의 요구라며 무죄로 보았으나, 대법원은 보호조치된 운전자에 대한 측정요구도 적법하고 위법한 보호조치 이용 등 특별한 사정이 없는 한"
+ },
+ {
+  "id": "2011도10012-1",
+  "case": "2011도10012",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20100827, kind := .refusal, onRoad := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "피고인은 도로 갓길에 시동을 켠 채 차량을 정차하고 횡단보도 위에 누워 있다가 만취 상태(대화 곤란, 실금, 보행 불능)로 보호조치되어 파출소에 온 직후 3회 측정요구에 불응하였다. 보호조치 종료를 전제로 위법 체포 상태의 요구라며 무죄로 본 원심을 법리오해·심리미진으로 파기환송."
+ },
+ {
+  "id": "2012도10269-1",
+  "case": "2012도10269",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20121129, kind := .drunk, driving := some true",
+  "old_note": "개정법 시행(2011. 12. 9.) 이전의 구 도로교통법 제44조 제1항 위반 전과를 포함하는 해석은 형벌불소급·일사부재리·비례원칙에 위배되지 않고, 형이 실효되거나 사면으로 형 선고의 효력이 상실된 전과도 포함된다며 가중처벌한 원심을 지지."
+ },
+ {
+  "id": "2012도11162-1",
+  "case": "2012도11162",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20121213, kind := .refusal, driving := some true, onRoad := some true, suspicion := some true, refused := some true, lawfulRequest := some false",
+  "old_note": "피고인은 음주단속에 불응해 화물차로 약 3km 도주하다 막히자 내려 도주하려다 검거되었고, 처가 옆에 있었음에도 의사에 반해 지구대로 데려가져 2회 측정요구를 거부하였다. 만취로 판단·의사능력을 상실한 상태가 아니어서 보호조치 요건이 없고 실제 목적은 음주측정 수사였으므로 위법한 체포이며, 그 상태의 측정요구도 위법하여 음주측정거부죄로 처벌할 수 없다며 유"
+ },
+ {
+  "id": "2013도6285-1",
+  "case": "2013도6285",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120708, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "운전 시점이 상승기인지 하강기인지 확정하기 어렵고 혈액측정치가 0.2% 기준을 불과 0.001% 초과하므로, 운전 당시 0.2% 이상을 단정할 수 없다는 원심의 무죄 결론은 정당하다(다만 예비적 공소사실과 동일체로 함께 파기)."
+ },
+ {
+  "id": "2013도6285-2",
+  "case": "2013도6285",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20120708, kind := .drunk, driving := some true, bacProven := some true",
+  "old_note": "운전 종료와 호흡측정 간격이 23분에 불과하고 0.08%로 기준을 크게 상회하며, 언행 더듬거림·보행 비틀거림 등 외관상 상당히 취했고, 2시간 이상 음주하여 반드시 상승기라 단정하기 어려우며, 12분 후 혈액측정 0.201%를 믿지 못할 특별한 사정도 없다. 0.05% 이상 증명이 없다고 본 원심을 법리오해·경험칙 위반으로 파기환송."
+ },
+ {
+  "id": "2013도10436-1",
+  "case": "2013도10436",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20111111, kind := .drunk, driving := some true, bacProven := some true",
+  "old_note": "피고인은 약 6시간 음주 후 04:00경까지 운전하다 전신주를 들이받아 부러뜨리는 이례적 사고를 냈고, 04:56 측정치 0.09%로 기준을 크게 상회하며 술 냄새가 많이 났다. 처음 음주 시각 기준 6시간 뒤 운전이어서 상승기라 단정하기 어렵다. 적어도 0.05% 이상이었다고 봄이 상당한데 무죄로 본 원심을 파기환송."
+ },
+ {
+  "id": "2013도8649-1",
+  "case": "2013도8649",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20121214, kind := .drunk, driving := some true, onRoad := some true, bacProven := some true",
+  "old_note": "전날 밤 상당량 음주 후 아침에 다시 소주 1병을 마시고 11:45~11:55 운전하며 역주행하다 버스를 충격하였고, 12:54 측정치 0.255%로 가중기준 0.2%를 크게 상회하며 발음 부정확·비틀거림·안면홍조였다. 측정 당시 반드시 상승기라 단정하기 어렵고 피고인도 수치를 다투지 않았다. 적어도 0.2% 이상이었다고 봄이 상당한데 무죄로 본 원심을 파"
+ },
+ {
+  "id": "2014도3360-1",
+  "case": "2014도3360",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20120922, kind := .drunk, driving := some true, onRoad := some true, bacProven := some true",
+  "old_note": "최종 음주시각(08:10경 주장)으로부터 약 98분 후 측정치 0.158%로 기준 0.1%를 크게 상회하고, 06:40경부터 음주하여 운전 당시 반드시 상승기라 단정하기 어려우며, 주차차량 충돌 후 인식하지 못하고 진행했고 만취 상태로 보였다. 적어도 0.1% 이상이었다고 봄이 상당한데 무죄로 본 원심을 파기환송(음주 종료 시점에 관한 원심 판단은 수긍)."
+ },
+ {
+  "id": "2014도5868-1",
+  "case": "2014도5868",
+  "set": "calibration",
+  "old_expect": "lawful",
+  "old_facts": "date := 20140710, kind := .drunk, driving := some true",
+  "old_note": "반복 음주운전 가중조항은 독자적 구성요건을 규정한 것이고 누범가중은 기왕의 경고를 무시한 데 대한 책임 가중이므로, 위 조항 적용 후 누범가중을 하여도 일사부재리·이중처벌금지에 반하지 않는다며 유죄 원심을 지지."
+ },
+ {
+  "id": "2013도1228-1",
+  "case": "2013도1228",
+  "set": "calibration",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20110224, kind := .drunk, driving := some true, bacProven := some false, lawfulRequest := some false",
+  "old_note": "피고인(미성년자)이 오토바이 사고로 의식을 잃고 응급실에 후송되자 경찰관이 영장 없이 아버지의 동의만 받아 채혈하고 사후 영장도 받지 않았다. 법정대리인은 명문 규정 없이 채혈 동의를 대리할 수 없어 감정의뢰회보 등은 위법수집증거이고 자백 보강증거도 없으므로 음주운전 무죄인 원심을 지지."
+ },
+ {
+  "id": "89도2014-1",
+  "case": "89도2014",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19900309, kind := .refusal, bacProven := some false",
+  "old_note": "당시 법문상 음주측정불응죄의 주체는 시행령 제31조의 한계수치(혈중알코올 0.05%) 이상의 알코올을 체내에 보유한 자이고, 피고인이 한계수치를 초과한 상태였다는 증거가 없다며 무죄를 선고한 원심을 지지했다."
+ },
+ {
+  "id": "90도720-1",
+  "case": "90도720",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19900727, kind := .drunk, bacMilli := some 21, driving := some true, bacProven := some false",
+  "old_note": "위드마크 공식으로 추산해도 범행 당시 혈중알코올농도는 0.021%에 불과하여 술에 취한 상태(0.05% 이상)였다는 수사보고서는 믿을 수 없고 달리 증거가 없다고 본 원심을 지지하여 검사 상고를 기각했다."
+ },
+ {
+  "id": "90도720-2",
+  "case": "90도720",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19900727, kind := .refusal, bacMilli := some 21, bacProven := some false, driving := some true",
+  "old_note": "위드마크 공식으로 추산해도 범행 당시 혈중알코올농도는 0.021%에 불과하여 술에 취한 상태(0.05% 이상)였다는 수사보고서는 믿을 수 없고 달리 증거가 없다고 본 원심을 지지하여 검사 상고를 기각했다. 당시 법리상 음주측정불응죄도 기준치 이상 주취 상태를 요건으로 하였으므로 함께 무죄가 유지되었다."
+ },
+ {
+  "id": "92도2901-1",
+  "case": "92도2901",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930119, kind := .drunk, bacMilli := some 310, driving := some true, onRoad := some false",
+  "old_note": "혈중알코올 0.31% 상태로 노상주차장에서 시동을 걸고 약 1m 운전했으나 차량 일부도 도로에 진입하지 않았으므로 도로에서의 주취운전이 아니라는 원심 결론을 지지했다. 다만 '도로에 완전히 진입하지 않은 이상 도로 운행이 아니다'라는 원심 설시는 잘못이고, 일부라도 도로에 진입하면 도로에서의 주취운전이라고 밝혔다."
+ },
+ {
+  "id": "92도3402-1",
+  "case": "92도3402",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19930527, kind := .refusal, driving := some true, refused := some true, lawfulRequest := some false",
+  "old_note": "피고인은 음주 후 운전하여 자기 집 앞에 주차하고 걸어오다가 연행되어 파출소에서 측정 요구에 불응했으나, 이미 운전을 종료하여 교통안전과 위험방지의 필요성이 없고 측정 요구는 증거확보 목적으로 부적법하다며 무죄를 선고한 원심을 지지했다."
+ },
+ {
+  "id": "94도1562-1",
+  "case": "94도1562",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19940927, kind := .refusal, driving := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "캔맥주 반 통을 마시고 운전하다 단속지점 앞 공사장 주차장에 정차한 피고인은 잠시 운전을 중단한 상태에 불과하여 측정 요구에 교통안전과 위험방지의 필요성이 있었고, 얼굴빛이 붉어 음주 의심의 상당한 이유도 있었으며, 측정기를 제대로 불지 않아 불응했다고 본 원심을 지지했다."
+ },
+ {
+  "id": "94도2172-1",
+  "case": "94도2172",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19941007, kind := .refusal, driving := some true, onRoad := some true, refused := some true, lawfulRequest := some false",
+  "old_note": "소주를 마시고 약 500m 운전 후 도로가에 주차했다가 시비 끝에 신고되어 경찰서에서 측정 요구를 받고 불응한 사안에서, 이미 운전을 종료했고 다시 운전할 사정이 없어 측정 요구는 증거확보 목적의 부적법한 것이라며 무죄를 선고한 원심을 지지했다."
+ },
+ {
+  "id": "94도1519-1",
+  "case": "94도1519",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19951222, kind := .drunk, driving := some true",
+  "old_note": "군수품관리법에 의한 차량이라 자동차관리법 적용이 배제되더라도 원동기를 사용하는 일반형 승용자동차이므로 도로교통법 제2조 제14호의 자동차에 해당한다며 무죄로 본 원심을 법리오해로 파기했다. 다만 이 도로교통법위반죄는 1995.12.2. 일반사면되어 환송 후 면소판결을 하여야 한다고 했다."
+ },
+ {
+  "id": "96도1848-1",
+  "case": "96도1848",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19961025, kind := .drunk, driving := some true, onRoad := some false",
+  "old_note": "성균관대 구내 길은 수위 등이 차량·보행 출입을 엄격히 통제하며 자주적으로 관리하는 곳으로 불특정 다수에게 공개된 장소가 아니어서 도로가 아니므로, 그곳에서 술에 취해 운전했어도 제41조 제1항 위반이 아니라는 원심을 지지했다."
+ },
+ {
+  "id": "96도3069-1",
+  "case": "96도3069",
+  "set": "holdout",
+  "old_expect": "lawful",
+  "old_facts": "date := 19960327, kind := .refusal, driving := some true, onRoad := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "피고인은 음주 무면허 운전 중 사고를 내고 도주·귀가한 뒤 경찰서에서 약 2시간 후 측정 요구를 받고 불응했다. 사고 당시와 측정 요구 당시 상당히 취해 보였으므로 술에 취한 상태에서 운전했다고 인정할 상당한 이유가 있고 사후 측정으로 확인이 불가능한 경우도 아니어서, 시간적 근접성 부족을 이유로 무죄로 본 원심을 파기환송했다."
+ },
+ {
+  "id": "97도1841-1",
+  "case": "97도1841",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19971111, kind := .drunk, driving := some true, onRoad := some false",
+  "old_note": "술에 취해 노상주차장 위를 약 1m 전·후진한 것은 도로상의 주취중운전이 아니라는 원심을 지지했다. 노상주차장에는 주차장법이 우선 적용된다."
+ },
+ {
+  "id": "97도1841-2",
+  "case": "97도1841",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19971111, kind := .refusal, driving := some true, onRoad := some false, refused := some true, lawfulRequest := some false",
+  "old_note": "주민과 시비하던 중 신고로 출동한 경찰관의 측정 요구에 운전한 사실이 없다며 불응했으나, 그 상황의 측정 요구는 교통안전과 위험방지를 위하여 필요한 경우가 아니어서 음주측정거부에 해당하지 않는다는 원심을 지지했다."
+ },
+ {
+  "id": "99도2127-1",
+  "case": "99도2127",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19991210, kind := .refusal, driving := some true, onRoad := some false, refused := some true",
+  "old_note": "아파트 구내는 주민 등 특정인만 사용하고 주민들이 자주적으로 관리하는 장소로 도로가 아니므로, 그곳에서 40~50m 주취운전했더라도 제41조 제1항 위반으로 볼 여지가 없어 측정 불응도 음주측정불응죄에 해당하지 않는다는 원심을 지지했다."
+ },
+ {
+  "id": "98도138-1",
+  "case": "98도138",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19991228, kind := .drunk, driving := some true, bacProven := some false",
+  "old_note": "주취운전은 혈중알코올농도 0.05% 이상 상태의 운전이므로 농도가 특정되어야 처벌할 수 있는데, 0.18% 상태였다는 증거는 믿기 어렵고 달리 증명이 없다며 무죄로 본 원심을 지지하여 이 부분 검사 상고를 기각했다."
+ },
+ {
+  "id": "99도2899-1",
+  "case": "99도2899",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19991228, kind := .refusal, bacProven := some false, suspicion := some false",
+  "old_note": "피고인이 음주상태에서 운전하였다고 인정하기에 부족할 뿐 아니라 측정거부 당시 상황에 비추어 술에 취한 상태에서 운전하였다고 인정할 상당한 이유도 없다며 무죄를 선고한 제1심을 유지한 원심을 지지했다."
+ },
+ {
+  "id": "2014도16051-1",
+  "case": "2014도16051",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20130602, kind := .drunk, bacMilli := some 239, driving := some true, onRoad := some true, lawfulRequest := some true",
+  "old_note": "원심은 운전자가 호흡측정 결과에 불복한 경우에만 혈액채취 재측정이 허용된다고 보아 혈액감정 결과 등을 위법수집증거로 배제하고 음주운전 부분을 무죄로 보았다. 대법원은 호흡측정 결과에 오류가 있다고 인정할 객관적·합리적 사정이 있고 운전자의 자발적 동의로 채혈한 경우 적법하다고 보아, 이 사건 채혈과 혈액측정 결과(0.239%)의 증거능력을 인정하고 원심을 "
+ },
+ {
+  "id": "2013도8481-1",
+  "case": "2013도8481",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120529, kind := .refusal, refused := some true, lawfulRequest := some false",
+  "old_note": "경찰관들이 동행을 거절하는 피고인의 팔을 잡아끌고 교통조사계로 데려간 것은 위법한 강제연행이므로 그 상태에서의 음주측정요구도 위법하다. 따라서 이에 불응하였다고 음주측정불응죄로 처벌할 수 없다는 원심을 수긍하였다."
+ },
+ {
+  "id": "2013도8481-2",
+  "case": "2013도8481",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20120529, kind := .refusal, refused := some false, lawfulRequest := some true",
+  "old_note": "파출소 동행은 자발적이어서 측정요구가 위법한 체포 상태에서 이루어진 것은 아니나, 갑작스러운 측정요구에 운전 사실을 다투며 1회 불응하였고 경찰관이 더 이상 측정을 요구하지 않았으며 불이익 고지나 적발보고서 작성도 없었다. 이 1회 불응만으로는 측정불응의사가 객관적으로 명백하다고 할 수 없어 무죄로 본 원심을 수긍하였다."
+ },
+ {
+  "id": "2015도2798-1",
+  "case": "2015도2798",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20160928, kind := .drunk, driving := some true, lawfulRequest := some true",
+  "old_note": "피고인이 자발적으로 순찰차에 탑승하였고 이동 중 하차를 요구했으나 설명을 듣고 빨리 가자고 요구하였으므로 임의동행이 적법하고 그 후의 음주측정 결과는 증거능력이 있다고 본 원심을 수긍하였다. 경찰관 증언 중 피고인 진술 부분의 증거능력도 인정하여 음주운전 유죄를 유지하였다."
+ },
+ {
+  "id": "2016도16121-1",
+  "case": "2016도16121",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20170608, kind := .refusal, driving := some true, suspicion := some false",
+  "old_note": "원심이 면전에서 음주측정기에 의한 측정을 요구하였는지만을 기준으로 불응이 아니라고 본 부분은 법리오해라고 지적하였다(음주감지기 시험 거부도 측정불응이 될 수 있음). 그러나 운전 종료 후 약 2시간이 지났고 현장에서 술을 마셨을 가능성이 있어 술에 취한 상태에서 운전하였다고 인정할 상당한 이유가 부족하므로 무죄 결론은 정당하다고 하였다."
+ },
+ {
+  "id": "2017도5115-1",
+  "case": "2017도5115",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20160611, kind := .refusal, driving := some true, onRoad := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "원심은 음주측정기에 의한 측정 요구에 불응한 사실이 없고 음주감지기는 음주측정기와 동일하지 않다는 이유로 무죄로 보았다. 대법원은 음주감지기 시험도 측정의 사전절차로 요구할 수 있고, 목격자 신고·도주 시도·술냄새·붉은 얼굴 등으로 상당한 이유가 있었으며 감지기 시험을 명시적으로 거부하여 측정불응의사가 객관적으로 명백하다고 보아, 음주측정기 측정을 명시적으"
+ },
+ {
+  "id": "2017도661-1",
+  "case": "2017도661",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20150607, kind := .drunk, bacMilli := some 47, driving := some true, bacProven := some true, lawfulRequest := some true",
+  "old_note": "원심은 경찰관이 혈액채취 재측정 가능성을 고지하지 않고 귀가시켜 채혈 기회를 박탈하였다는 등의 이유로 호흡측정 결과(0.047%, 위드마크 역추산 0.053%)의 증명력을 부정하여 무죄로 보았다. 대법원은 불복이 없는 한 재측정은 원칙적으로 허용되지 않고, 경찰관에게 재측정 가능성이나 위드마크 공식 적용 가능성을 고지할 의무가 없으므로 미고지만으로 증명력을"
+ },
+ {
+  "id": "2018도11378-1",
+  "case": "2018도11378",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20170227, kind := .drunk, bacMilli := some 177, driving := some true, onRoad := some true",
+  "old_note": "원심은 '2회 이상 위반한 사람'을 유죄판결이 확정된 경우로 보아, 확정되지 않은 2017. 2. 2.자 음주운전을 제외하고 가중처벌 조항 적용 부분을 무죄로 판단하였다. 대법원은 형의 선고나 확정판결이 없어도 2회 이상 음주운전 사실이 인정되면 족하다고 보아 가중처벌 조항을 적용해야 한다며 원심을 파기환송하였다."
+ },
+ {
+  "id": "2017도12949-1",
+  "case": "2017도12949",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20160502, kind := .refusal, driving := some true, suspicion := some true",
+  "old_note": "원심은 경찰관이 피고인을 약 5분간 붙잡아 둔 것이 위법한 체포이고 그 상태의 측정요구도 위법하다며 무죄로 보았다. 대법원은 피고인에게 음주운전의 상당한 이유가 있었고 감지기 반응 후 측정을 위한 일련의 요구에 불응하면 측정거부가 될 수 있으므로, 현장 이탈 시도 시점에 이미 측정거부죄가 성립하고 이후 제지는 성립 후의 사정에 불과한지, 아니면 여전히 불법"
+ },
+ {
+  "id": "2018도6870-1",
+  "case": "2018도6870",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20161009, kind := .drunk, bacMilli := some 134, driving := some true, onRoad := some true",
+  "old_note": "원심은 소년보호사건 송치처분 사실만으로는 위반 전력에 포함되지 않는다고 보아 가중처벌 조항 적용 부분을 무죄로 판단하였다. 대법원은 음주운전 사실 자체가 인정되면 보호처분 전력도 위반 전력에 포함되므로 특별한 사정이 없는 한 2회 위반 전력이 인정되어 가중처벌 조항을 적용해야 한다며 원심을 파기환송하였다."
+ },
+ {
+  "id": "2018도6477-1",
+  "case": "2018도6477",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20170307, kind := .drunk, bacMilli := some 59, driving := some true, onRoad := some true, bacProven := some true",
+  "old_note": "원심은 상승기 가능성을 들어 운전 당시 0.05% 이상이 합리적 의심 없이 증명되지 않았다며 무죄를 유지하였다. 대법원은 운전 종료 후 5~10분 만에 통상 절차로 측정되었고, 최종 음주 후 20분 경과와 입 헹굼 조치가 있었으며 피고인이 이의하지 않은 점, 감정관 진술은 추측성에 불과한 점 등을 종합하면 상승기 가능성을 감안해도 운전 당시 0.05% 이상"
+ },
+ {
+  "id": "2020도7154-1",
+  "case": "2020도7154",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20190804, kind := .refusal, driving := some true, suspicion := some true, refused := some true, lawfulRequest := some true",
+  "old_note": "원심은 피고인이 음주운전의 상당한 이유가 있는 상태에서 3회에 걸친 측정요구에 부는 시늉만 하여 불응하였고 음주운전 전과 2회가 있다며 개정 제148조의2 제1항을 적용하여 유죄로 판단하였다. 대법원은 개정법 시행 이전의 위반 전과도 '2회 이상 위반'에 포함되고 이는 형벌불소급이나 일사부재리 원칙에 위배되지 않는다며 원심을 수긍하였다."
+ },
+ {
+  "id": "2017도10815-1",
+  "case": "2017도10815",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20210114, kind := .drunk, driving := some false",
+  "old_note": "'운전'에 해당하려면 엔진 시동만으로는 부족하고 발진조작의 완료가 필요하며, 자동차가 고장이나 결함 등으로 애초에 객관적으로 발진할 수 없었던 상태라면 발진조작을 완료하였다고 볼 수 없다. 이에 따라 공소사실을 무죄로 본 제1심을 유지한 원심을 수긍하고 검사의 상고를 기각하였다."
+ },
+ {
+  "id": "2021도12856-1",
+  "case": "2021도12856",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20200326, kind := .drunk, driving := some true",
+  "old_note": "원심은 0.03% 이상 상태 운전이 합리적 의심 없이 증명되지 않았다며 형사소송법 제325조 후단으로 무죄를 선고하였다. 대법원은 위헌결정으로 적용 조항이 소급 실효되어 제325조 전단('범죄로 되지 아니하는 때')에 따라 무죄를 선고하여야 하므로 후단 적용은 부적절하나 무죄 결론은 정당하다며 검사의 상고를 기각하였다. 혈중알코올농도 증명 문제는 판단하지 "
+ },
+ {
+  "id": "2021도17110-1",
+  "case": "2021도17110",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20210505, kind := .drunk, driving := some true, onRoad := some true",
+  "old_note": "원심이 적용한 개정 도로교통법 제148조의2 제1항 중 '제44조 제1항을 2회 이상 위반한 사람' 부분은 헌법재판소 2021. 11. 25. 위헌결정의 심판대상은 아니었지만 같은 이유로 비례원칙에 어긋날 수 있으므로, 원심은 위헌 여부나 공소장 변경 필요성 등을 심리했어야 한다며 음주운전 유죄 부분을 파기하였다."
+ },
+ {
+  "id": "2022도32-1",
+  "case": "2022도32",
+  "set": "validation",
+  "old_expect": "undetermined",
+  "old_facts": "date := 20200519, kind := .drunk, driving := some true",
+  "old_note": "원심은 개정 도로교통법 제148조의2 제1항, 제44조 제1항을 적용해 유죄를 유지했으나, 그중 제44조 제1항 위반만을 구성요건으로 하는 부분은 2022. 5. 26. 위헌결정으로 소급 실효되었다. 이 사건은 구법 제148조의2 제1항 중 '제44조 제2항을 위반한 사람으로서 다시 같은 조 제1항을 위반한 사람' 부분이 적용될 사안인데 이는 심판대상은 아"
+ },
+ {
+  "id": "2020도6417-1",
+  "case": "2020도6417",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20190720, kind := .drunk, bacMilli := some 28, driving := some true, bacProven := some false",
+  "old_note": "원심은 사고 후 측정치 0.169%에서 피고인에게 가장 유리한 체내흡수율 0.9·위드마크 상수 0.52로 계산한 후행음주 증가분 0.141%를 공제하여 운전 당시 0.028%로 추정하고, 처벌기준치 0.03%에 미달하여 무죄로 판단하였다. 대법원은 이를 수긍하여 검사의 상고를 기각하면서, 의도적 추가음주 문제는 입법적 조치가 필요하나 현재로서는 죄형법정주의"
+ },
+ {
+  "id": "2024도11906-1",
+  "case": "2024도11906",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20230618, kind := .drunk, driving := some true, onRoad := some true, bacProven := some false",
+  "old_note": "원심은 추가음주분을 위드마크 공식으로 공제하면 운전 당시 0.031~0.044%로 처벌기준치를 넘고 상승기도 종료되었다며 유죄로 보았다. 대법원은 검사가 1차 음주 종료시점과 음주량을 증명하지 못해 운전 시점이 상승기일 가능성을 배제할 수 없고, 역추산치 0.031%는 기준치를 근소하게 초과할 뿐이므로 0.03% 이상 상태가 합리적 의심 없이 증명되지 않았"
+ },
+ {
+  "id": "2025도6752-1",
+  "case": "2025도6752",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20240128, kind := .drunk, driving := some true, onRoad := some true, lawfulRequest := some true",
+  "old_note": "원심은 경찰관의 식당 출입을 위법한 수색으로 보아 그 상태의 음주측정과 정황진술보고서 등을 위법수집증거로 배제하고 무죄로 판단하였다. 대법원은 불특정 다수가 출입 가능한 24시간 식당에 물리력 없이 통상적 방법으로 출입하여 피고인을 찾은 것은 임의수사로 허용되고 이어진 음주측정도 적법하다며 원심을 파기환송하였다(유죄 방향)."
+ },
+ {
+  "id": "2025도8137-1",
+  "case": "2025도8137",
+  "set": "validation",
+  "old_expect": "lawful",
+  "old_facts": "date := 20231009, kind := .drunk, bacMilli := some 37, driving := some true, onRoad := some true, bacProven := some true",
+  "old_note": "원심은 상승기 가능성을 이유로 운전 당시 0.03% 이상이 증명되지 않았다며 음주운전 무죄, 교특법위반(치상) 공소기각을 선고하였다. 대법원은 통상적 단속 절차로 운전 종료 약 12분 후 측정되었고 입 헹굼 후 이의 없이 측정한 점, 말 더듬거림·비틀거림 및 사고 경위 등을 종합하면 상승기 가능성을 감안해도 0.03% 이상으로 보는 것이 경험칙에 부합한다며"
+ },
+ {
+  "id": "2025도16613-1",
+  "case": "2025도16613",
+  "set": "validation",
+  "old_expect": "unlawful",
+  "old_facts": "date := 20231209, kind := .drunk, driving := some true, onRoad := some true, lawfulRequest := some false, bacProven := some false",
+  "old_note": "원심은 입헹굼물 미제공은 피고인 귀책이고 신빙성 문제에 불과하며 상승기를 감안해도 0.03% 이상이 인정된다며 유죄를 유지하였다. 대법원은 시행규칙 조항이 법규명령이고 입헹굼물 제공 절차는 형사소송법 제308조의2의 적법절차에 해당하는데, 잠들어 있다는 이유로 이를 이행하지 않고 얻은 호흡측정 결과(0.081%)는 위법수집증거이며 예외에도 해당하지 않아 유"
+ }
+]
