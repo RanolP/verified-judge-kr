@@ -1,0 +1,504 @@
+{
+ "area": "gift44",
+ "title": "배우자 등 양도 증여추정·재산취득자금 등 증여추정 (상속세 및 증여세법 제44조·제45조, 시행령 제33조·제34조, 구 상속세법 제34조)",
+ "lean_ns": "VJK.Gift.Presumption",
+ "lean_dir": "VerifiedJudgeKr/Gift/Presumption",
+ "rules_module": "VerifiedJudgeKr.Gift.Presumption.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Presumed44 w",
+   "FundPresumed w"
+  ],
+  "unlawful": [
+   "¬ Presumed44 w",
+   "NoTransfer w",
+   "Excluded44 w",
+   "¬ FundPresumed w",
+   "FundOut w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "lawful": "증여로 추정된다(추정 요건을 갖췄다)",
+  "unlawful": "증여로 추정할 수 없다(요건이 없거나 양도가 없거나 적용 제외에 해당한다)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore",
+  "decreeBefore"
+ ],
+ "evaluative": [
+  "transferVoid",
+  "conflictAct",
+  "trustReturn",
+  "fairConsideration",
+  "intermediaryRelated",
+  "closeAtTransfer",
+  "ownMeans",
+  "sourceExplained",
+  "donorWealth"
+ ],
+ "rule_predicates": [
+  "OldAct",
+  "NewAct",
+  "lawHas",
+  "lawLacks",
+  "decreeHas",
+  "SpouseOrLineal",
+  "Direct",
+  "Within3y",
+  "IntermediaryRelated",
+  "Relay",
+  "Presumed44",
+  "RescindedBefore",
+  "SelfDealingVoid",
+  "Void",
+  "TrustReturned",
+  "NoTransfer",
+  "DisposalExempt",
+  "ConsiderationShown",
+  "IncomeTaxExceeds",
+  "Excluded44",
+  "Law1999On",
+  "ntsItemOn",
+  "counts",
+  "provenSum",
+  "FundCovered",
+  "DecreeShortfall",
+  "FullyProven",
+  "SafeHarbor",
+  "BelowAmount",
+  "ExplainedOut",
+  "FundOut",
+  "FundPresumed"
+ ],
+ "doctrines": {
+  "fund_presumption": {
+   "text": "일정한 직업·소득이 없는 사람이 납득할 만한 자금출처를 대지 못하고 직계존속·배우자 등에게 증여할 만한 재력이 있으면 그 재력 있는 자로부터 증여받았다고 추정한다",
+   "sources": [
+    "96누1900",
+    "2004두8958",
+    "2008두20598",
+    "91누6115"
+   ]
+  },
+  "own_means": {
+   "text": "일정한 직업과 상당한 재력·소득이 있는 사람은 자금 출처를 일일이 대지 못해도 증여받았다고 추정할 수 없다",
+   "sources": [
+    "89누3168",
+    "90누738",
+    "95누10969",
+    "96누1900",
+    "2008두20598"
+   ]
+  },
+  "donor_wealth_burden": {
+   "text": "증여자에게 증여할 만한 재력이 있다는 점은 과세관청이 증명해야 하고, 2003. 12. 30. 개정('다른 자로부터' 삭제) 뒤에도 같다",
+   "sources": [
+    "2008두20598"
+   ]
+  },
+  "rescission_before_assessment": {
+   "text": "부과처분 전에 양도계약이 해제되고 그 해제에 의한 말소등기가 되면 구 상속세법 제34조 제1항의 양도는 처음부터 없었던 것이 된다",
+   "sources": [
+    "88누10916"
+   ]
+  },
+  "void_cause": {
+   "text": "원인행위가 부존재·무효이면 소유권 이전의 효력이 없어 증여세 과세대상이 아니다. 무효인 등기에 터잡은 이전등기로는 양도가 있었다고 볼 수 없다",
+   "sources": [
+    "2010두27189",
+    "87누95"
+   ]
+  },
+  "self_dealing": {
+   "text": "친권자가 미성년 자녀와 이해상반되는 행위를 특별대리인에 의하지 않고 하면 무효다(민법 제921조 제1항)",
+   "sources": [
+    "2010두27189"
+   ]
+  },
+  "trust_return": {
+   "text": "명의신탁을 해지하고 소유 명의를 환원받은 것은 구 상속세법 제34조 제1항의 재산의 양도가 아니다",
+   "sources": [
+    "92누10784",
+    "87누95"
+   ]
+  },
+  "deemed_rebuttable": {
+   "text": "구 상속세법 제34조 제1항의 '본다'는 대가 지급의 반증을 배제하지 않고, 시행령 제41조 제3항의 교환은 예시다. 상당한 반대급여를 지급하고 양도된 사실이 명백히 인정되면 증여로 보지 않는다",
+   "sources": [
+    "89누4949"
+   ]
+  },
+  "acquaintance_at_transfer": {
+   "text": "구 상속세법 시행령 제41조 제2항 제6호 '양도자의 친지'라는 특수관계는 과세원인 발생 당시에 있어야 하고 증명책임은 과세관청에 있다",
+   "sources": [
+    "88누7132",
+    "89누7382"
+   ]
+  },
+  "old_relay_text": {
+   "text": "구 상속세법 제34조 제2항의 문언: 대통령령이 정하는 특수관계 있는 자에게 양도한 재산을 그 자가 양수일로부터 3년 이내에 당초 양도자의 배우자 또는 직계존비속에게 다시 양도한 경우 당초 양도자가 직접 증여한 것으로 본다(법리가 아니라 판결문이 적은 조문. 구법 원문이 자료에 없어 출처로 적는다)",
+   "sources": [
+    "86누836",
+    "92누3175"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/상속세및증여세법/법률/제44조/index.tsv",
+   "law": "상속세 및 증여세법",
+   "article": "제44조",
+   "about": "배우자 등에게 양도한 재산의 증여추정",
+   "source": "kr/상속세및증여세법/법률.md",
+   "versions": [
+    {
+     "promulgated": "1996-12-30",
+     "no": "05193",
+     "effective": "1997-01-01",
+     "sha256": "72e48f659014539f1096dfe0819bcadfc1961968bf121ec42487906d4a6ea2e7"
+    },
+    {
+     "promulgated": "1998-12-28",
+     "no": "05582",
+     "effective": "1999-01-01",
+     "sha256": "c0d3b911693665fe1fa782df22e12099c65145326b70072ce088ab81783c75af"
+    },
+    {
+     "promulgated": "1999-12-28",
+     "no": "06048",
+     "effective": "2000-01-01",
+     "sha256": "8e2685eb658800e98908abf9194c5207a90f7f4944263bcf0de40ff715d0375a"
+    },
+    {
+     "promulgated": "2000-12-29",
+     "no": "06301",
+     "effective": "2001-01-01",
+     "sha256": "578da24a0e7dc1a481cb8b5a7cdb5cafbf2664aff231a8e2ac92afa2f44a8598"
+    },
+    {
+     "promulgated": "2003-12-30",
+     "no": "07010",
+     "effective": "2004-01-01",
+     "sha256": "1b3967d0c51989633c8d3e8f280808e400508c7b6b2e6ac4b37c540bb1902a09"
+    },
+    {
+     "promulgated": "2007-12-31",
+     "no": "08828",
+     "effective": "2008-01-01",
+     "sha256": "dbb8dbb523dbf0068bda6327122ec3ed0ad0d3823e03ca6beb85e192d11e2881"
+    },
+    {
+     "promulgated": "2010-01-01",
+     "no": "09916",
+     "effective": "2010-01-01",
+     "sha256": "fa34a71e0bbfdff94ee61712430db1591474cbf6dcbef53c5a13f05f0fde5006"
+    },
+    {
+     "promulgated": "2011-12-31",
+     "no": "11130",
+     "effective": "2012-01-01",
+     "sha256": "bbd2b2018c6bb6d99d9e5688d302e01fbe8734598c9c4ae3049f1792d0a1a448"
+    },
+    {
+     "promulgated": "2013-05-28",
+     "no": "11845",
+     "effective": "2013-08-29",
+     "sha256": "aa60d2cd0917a911b705192405500863bd804d4c8a18416d9adf491e01f17a7e"
+    },
+    {
+     "promulgated": "2015-12-15",
+     "no": "13557",
+     "effective": "2016-01-01",
+     "sha256": "33a621057f0fd842c0464774b33fe0df246631392124c6feb47c1cea0d09e853"
+    },
+    {
+     "promulgated": "2025-12-23",
+     "no": "21219",
+     "effective": "2026-01-01",
+     "sha256": "15d0c113e29d2c38c9ae76d4d25b9f8b8dfeede37a122566f820b49f1348493b"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/법률/제45조/index.tsv",
+   "law": "상속세 및 증여세법",
+   "article": "제45조",
+   "about": "재산취득자금 등의 증여추정",
+   "source": "kr/상속세및증여세법/법률.md",
+   "versions": [
+    {
+     "promulgated": "1996-12-30",
+     "no": "05193",
+     "effective": "1997-01-01",
+     "sha256": "69ed3e372c60fa2e78f99a87be6c57e7a4ab028d9e3036af688292ebcd56d125"
+    },
+    {
+     "promulgated": "1998-12-28",
+     "no": "05582",
+     "effective": "1999-01-01",
+     "sha256": "db09986d2ac92a33c9818a5eba3cab91b02a7ed24962a6991736fbaeea1e69b4"
+    },
+    {
+     "promulgated": "1999-12-28",
+     "no": "06048",
+     "effective": "2000-01-01",
+     "sha256": "7a63511fea3fd71a87b5df3bf2b6c6a8a8e5b4081b1f6fb6121ccbc2744efa4e"
+    },
+    {
+     "promulgated": "2000-12-29",
+     "no": "06301",
+     "effective": "2001-01-01",
+     "sha256": "956f40ecaed12867f0cc5aca14d685018c6ed304be09e766a7b63ad6fb045317"
+    },
+    {
+     "promulgated": "2003-12-30",
+     "no": "07010",
+     "effective": "2004-01-01",
+     "sha256": "2765653fb47db08e1edcf08f5eff85bdf4bdc9b23ce908c7bc70c6cfc9064dba"
+    },
+    {
+     "promulgated": "2010-01-01",
+     "no": "09916",
+     "effective": "2010-01-01",
+     "sha256": "5ef382eeff361dcd8fc127bd6aafef1430e7753300b208d9aec5e8d5282f0604"
+    },
+    {
+     "promulgated": "2013-01-01",
+     "no": "11609",
+     "effective": "2013-01-01",
+     "sha256": "7abec9178943f40263dbe8bcb7b6ceed46698cc22fe82893cdf3c64bb579f584"
+    },
+    {
+     "promulgated": "2015-12-15",
+     "no": "13557",
+     "effective": "2016-01-01",
+     "sha256": "7ef4078f753446a00dc9a819c08590a8b010db3815181fa0db34d0c3ffe31f7b"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/시행령/제33조/index.tsv",
+   "law": "상속세 및 증여세법 시행령",
+   "article": "제33조",
+   "about": "법 제44조 제3항 제4호 단서·제5호의 경우",
+   "source": "kr/상속세및증여세법/시행령.md",
+   "versions": [
+    {
+     "promulgated": "1996-12-31",
+     "no": "15193",
+     "effective": "1997-01-01",
+     "sha256": "306a44430287530967a7eecd4dcc4e49a6c67da94abb61ef42c57252d231e0c6"
+    },
+    {
+     "promulgated": "1998-12-31",
+     "no": "15971",
+     "effective": "1999-01-01",
+     "sha256": "06c088b24e4375c0d2eac86b0493904fa794de0c26ba164454f49484114f172f"
+    },
+    {
+     "promulgated": "2000-12-29",
+     "no": "17039",
+     "effective": "2001-01-01",
+     "sha256": "9d36ec289102a5634de89a290d077af7e4df8c64f3a8b8d8ab5d527ccbd9e09c"
+    },
+    {
+     "promulgated": "2003-12-30",
+     "no": "18177",
+     "effective": "2004-01-01",
+     "sha256": "3df89cbe0dd1b7319842574ecd2e618f4a56e70d8b53c6a240ef50550de681bb"
+    },
+    {
+     "promulgated": "2004-12-31",
+     "no": "18627",
+     "effective": "2005-01-01",
+     "sha256": "771ee875ea86ba14723d112bb56494925ab5a456ba695464ea2cf957deeddb0a"
+    },
+    {
+     "promulgated": "2008-02-22",
+     "no": "20621",
+     "effective": "2008-02-22",
+     "sha256": "ad9933f1fb4b78c2030d3cbd0445a4b8a546e97f51ce045ac90bd48c227e06c0"
+    },
+    {
+     "promulgated": "2008-02-29",
+     "no": "20720",
+     "effective": "2008-02-29",
+     "sha256": "f1fe6c5bd3ff1e20c0f9717802f95b02f36c993976a345e5fce90a4be2ee6e53"
+    },
+    {
+     "promulgated": "2010-02-18",
+     "no": "22042",
+     "effective": "2010-02-18",
+     "sha256": "ed43714dd476077e93efaebeee3e1100c7b39cdebce0df866c9495a8e4c5043e"
+    },
+    {
+     "promulgated": "2010-05-04",
+     "no": "22151",
+     "effective": "2010-05-05",
+     "sha256": "d5ede750a187d48317a20a845585487e2783b0d238ab5b4334468f702d9dc589"
+    },
+    {
+     "promulgated": "2010-12-30",
+     "no": "22579",
+     "effective": "2011-01-01",
+     "sha256": "ed43714dd476077e93efaebeee3e1100c7b39cdebce0df866c9495a8e4c5043e"
+    },
+    {
+     "promulgated": "2012-02-02",
+     "no": "23591",
+     "effective": "2012-02-02",
+     "sha256": "4eeaa2df593246a3588104423c5c5f5a18504e78835d7a39725886c1d16ed6c0"
+    },
+    {
+     "promulgated": "2016-02-05",
+     "no": "26960",
+     "effective": "2016-02-05",
+     "sha256": "02ae260a2a045609b0958f98545241a7c74f307c9a1b6da752d631bbadf7c1e5"
+    },
+    {
+     "promulgated": "2019-02-12",
+     "no": "29533",
+     "effective": "2019-02-12",
+     "sha256": "989bf3d186f384412fa8e5a995750d4b1a642e51af7d40561e784b183c768b71"
+    },
+    {
+     "promulgated": "2019-12-31",
+     "no": "30285",
+     "effective": "2019-12-31",
+     "sha256": "02ae260a2a045609b0958f98545241a7c74f307c9a1b6da752d631bbadf7c1e5"
+    },
+    {
+     "promulgated": "2023-02-28",
+     "no": "33278",
+     "effective": "2023-02-28",
+     "sha256": "556cb9cf9a1d4de0d11eddf896c2c13f7e86e89142c6a8903a737aeb8ef86122"
+    },
+    {
+     "promulgated": "2025-12-30",
+     "no": "35947",
+     "effective": "2026-01-02",
+     "sha256": "a04ee16f0637fd6509c7764a19ea363f9a8bd5ee4befd86b314bca3724b829ad"
+    },
+    {
+     "promulgated": "2026-02-27",
+     "no": "36131",
+     "effective": "2026-02-27",
+     "sha256": "3a256859034de309be7ef8f3f8d842e73771ec4a4946d1ae97e53a304e21912e"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상속세및증여세법/시행령/제34조/index.tsv",
+   "law": "상속세 및 증여세법 시행령",
+   "article": "제34조",
+   "about": "법 제45조의 대통령령이 정하는 경우·금액",
+   "source": "kr/상속세및증여세법/시행령.md",
+   "versions": [
+    {
+     "promulgated": "1996-12-31",
+     "no": "15193",
+     "effective": "1997-01-01",
+     "sha256": "657d646035bc02cbd427289639dcdb34627e815d2388f3776dfbfc6de9b3a354"
+    },
+    {
+     "promulgated": "1997-11-10",
+     "no": "15509",
+     "effective": "1997-11-10",
+     "sha256": "3dfd53731f6790a76b234723215a4499d8b8566f8d7a68077af4522c67b0f0a3"
+    },
+    {
+     "promulgated": "1998-12-31",
+     "no": "15971",
+     "effective": "1999-01-01",
+     "sha256": "b94947051006c08ea18101b60f3fcec54e56dc5f40af7c3b8daaf660ff8dbb78"
+    },
+    {
+     "promulgated": "2000-12-29",
+     "no": "17039",
+     "effective": "2001-01-01",
+     "sha256": "1c3484cebc7a34695b871a9c5b08c3c699e65bb3f300ac83d142bb3083c127dd"
+    },
+    {
+     "promulgated": "2003-12-30",
+     "no": "18177",
+     "effective": "2004-01-01",
+     "sha256": "2a40517af9f19b3f55d2c850c7845a15add63e09c8d0d2b7c21fd8406143747b"
+    },
+    {
+     "promulgated": "2010-02-18",
+     "no": "22042",
+     "effective": "2010-02-18",
+     "sha256": "febedabb8a8fbfd80c8f2841b669017d9d118197027fbe4ce2e66eee45f5f4d2"
+    },
+    {
+     "promulgated": "2010-05-04",
+     "no": "22151",
+     "effective": "2010-05-05",
+     "sha256": "e0d0aa5fc97e35ed2586cb81bd7485056a7035bf356bfb3fb8d06debbf99e6e2"
+    },
+    {
+     "promulgated": "2010-12-30",
+     "no": "22579",
+     "effective": "2011-01-01",
+     "sha256": "febedabb8a8fbfd80c8f2841b669017d9d118197027fbe4ce2e66eee45f5f4d2"
+    },
+    {
+     "promulgated": "2012-02-02",
+     "no": "23591",
+     "effective": "2012-02-02",
+     "sha256": "3ab1204bf42bb41ba024e0469eb6c2153796f7cee21ba7b824d2cb46e51c3757"
+    },
+    {
+     "promulgated": "2014-02-21",
+     "no": "25195",
+     "effective": "2014-02-21",
+     "sha256": "77de8358ca8000b5824987baf2f3bab5e9a9b46c31a6caeb0144fb3e6222c365"
+    },
+    {
+     "promulgated": "2019-02-12",
+     "no": "29533",
+     "effective": "2019-02-12",
+     "sha256": "e4f8272e6cccfa10a643211d9d5f702938d8680b2716a5615f3dadaa54583dfd"
+    },
+    {
+     "promulgated": "2019-12-31",
+     "no": "30285",
+     "effective": "2019-12-31",
+     "sha256": "77de8358ca8000b5824987baf2f3bab5e9a9b46c31a6caeb0144fb3e6222c365"
+    },
+    {
+     "promulgated": "2020-02-11",
+     "no": "30391",
+     "effective": "2020-02-11",
+     "sha256": "46186173aba6f363cb798e7a909f395f3a78dda50b397385d44a156438c9c819"
+    }
+   ]
+  },
+  {
+   "path": null,
+   "law": "구 상속세법(법률 제5193호로 전부개정되기 전) 제34조, 제29조의2, 같은 법 시행령 제41조",
+   "article": "제34조 제1항·제2항·제3항 제5호, 시행령 제41조 제2항 제6호·제3항",
+   "about": "원문이 저장소와 legalize-kr에 없다. 판결문(87누95, 88누7132, 88누10916, 89누4949, 89누7382, 92누10784)이 적은 내용만 옮겼다.",
+   "versions": []
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/상속세및증여세법/법률.md",
+   "law": "상속세 및 증여세법 부칙",
+   "article": "제5193호 부칙 제2조, 제5582호 부칙 제2항, 제6301호 부칙 제2조, 제7010호 부칙 제2조·제9조, 제21219호 부칙 제3조",
+   "about": "적용례(현행 파일의 부칙 절에서 확인)",
+   "versions": []
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/상속세및증여세법/시행령.md",
+   "law": "상속세 및 증여세법 시행령 부칙",
+   "article": "제15509호 부칙 제2항, 제15971호 부칙 제2조, 제25195호 부칙 제2조",
+   "about": "적용례(현행 파일의 부칙 절에서 확인)",
+   "versions": []
+  }
+ ]
+}

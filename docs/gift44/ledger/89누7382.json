@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고  소송대리인 변호사 신정철",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 강남세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1989.10.19. 선고 89구3504 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결 이유에 의하면, 원심은 원고가 1987.4.24. 소외 1로부터 이 사건 부동산을 매수한 사실, 이 사건 부동산은 원래 원고의 남편인 소외 2의 소유이던 것을 소외인이 1986.7.3. 위 소외 1에게 매도한 사실 및 위 소외 1과 소외 2는 1968년 위 소외 1이 ○○사 영업과장, 위 소외 2가 그 영업사원의 관계로 7개월간 함께 근무한 일이 있는데 1985.11.경부터 3차에 걸쳐 위 소외 1이 위 소외 2에게 합계금 73,400,000원을 대여한 다음 그 채권확보조로 이 사건 부동산을 취득하였다가 1987.4.경까지 사이에 위 소외 2부터 위 채권 중 금 15,000,000원을 제한 나머지 금원을 변제받고 금 15,000,000원에 대하여는 원고와 위 소외 2가 공동명의의 약속어음을 받고서 이 사건 부동산을 원고에게 양도한 사실, 위 소외 1은 대여금의 이자를 받지 못함은 물론이고 매수가격대로 매도하는 바람에 등기비용과 취득세 등 손해만 입은 사실을 인정한 다음, 위 소외 1과 소외 2는 동일직장관계에 있었을 뿐 아니라 그 등기이전의 경위에 비추어 두 사람이 친한 사실이 객관적으로 명백한 때에 해당한다고 보기에 충분하다고 판시하고 있는 바 기록에 의하여 살펴보면, 원심의 사실인정과 판단은 정당하고 거기에 소론과 같은 채증법칙위반이나 \"양도자의 친지\"에 관한 법리오해의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 배만운(재판장) 김덕주 윤관 안우만",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,58 @@
    "id": "89누7382-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19870424, ground := some .viaRelated, firstTransferDate := some 19860703, disposal := some .ordinary, spouseOrLineal := some true, intermediaryRelated := some true, registeredExchange := some false",
-   "old_note": "원고의 남편이 1986. 7. 3. 소외 1에게 매도한 부동산을 원고가 1987. 4. 24. 소외 1로부터 매수하였다. 원심은 두 사람이 1968년 같은 직장에서 7개월간 근무하였고 대여금 채권확보조로 취득했다가 매수가격대로 되판 등기이전 경위에 비추어 친한 사실이 객관적으로 명백한 때에 해당한다고 보았고, 대법원은 이를 정당하다고 하여 원고의 상고를 기"
+   "old_note": "원고의 남편이 1986. 7. 3. 소외 1에게 매도한 부동산을 원고가 1987. 4. 24. 소외 1로부터 매수하였다. 원심은 두 사람이 1968년 같은 직장에서 7개월간 근무하였고 대여금 채권확보조로 취득했다가 매수가격대로 되판 등기이전 경위에 비추어 친한 사실이 객관적으로 명백한 때에 해당한다고 보았고, 대법원은 이를 정당하다고 하여 원고의 상고를 기",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 사실인정과 판단은 정당하고 거기에 소론과 같은 채증법칙위반이나 \"양도자의 친지\"에 관한 법리오해의 위법이 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "상속세법 제34조 제2항",
+     "prop": "w.statute = .inheritanceTaxAct"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "원고가 1987.4.24. 소외 1로부터 이 사건 부동산을 매수한 사실",
+     "prop": "w.transferDate = 19870424"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "소외인이 1986.7.3. 위 소외 1에게 매도한 사실",
+     "prop": "w.firstTransferDate = 19860703"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "이 사건 부동산은 원래 원고의 남편인 소외 2의 소유이던 것",
+     "prop": "w.transferee = .spouse"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "위 소외 1과 소외 2는 동일직장관계에 있었을 뿐 아니라 그 등기이전의 경위에 비추어 두 사람이 친한 사실이 객관적으로 명백한 때에 해당한다고 보기에 충분하다",
+     "prop": "w.closeAtTransfer"
+    }
+   ],
+   "doctrines_used": [
+    "acquaintance_at_transfer",
+    "old_relay_text"
+   ],
+   "status": "proved",
+   "model": "statute := .inheritanceTaxAct\ntransferDate := 19870424\nfirstTransferDate := 19860703\ntransferee := .spouse\ncloseAtTransfer := True",
+   "same_case_doctrine": [
+    "acquaintance_at_transfer"
+   ],
+   "goal": "Presumed44 w",
+   "proof": "exact Or.inr ⟨Or.inr ⟨hf.f1, ha.a1⟩, by simp [hf.f4, SpouseOrLineal], by simp [Within3y, hf.f2, hf.f3]⟩",
+   "note": "검토자 수정: (1) 원고는 남편이 아니라 소외 1에게서 매수했으므로 '당초 양도자가 배우자등에게 직접 양도'를 뜻하는 conveyed = true(옛 f5)를 지웠다(그대로 두면 제1항 요건 Direct로 결론이 닫힌다). (2) 구 상속세법 제34조 제2항의 문언(양수일로부터 3년 이내 재양도)은 86누836, 92누3175가 조문을 그대로 적고 있어 Relay를 구법에도 쓰게 했다. 그래서 제2항 요건(친지인 중간 양수자, 배우자, 3년 이내)으로 증명했다. 이 판결문 자체는 재양도 기간 조문을 적지 않았고 법원이 판단한 것은 '양도자의 친지' 해당 여부 하나다. 그 판단(a1)은 전제로 받았다. 판결문에 원고 남편의 표기가 '소외 2'와 '소외인'으로 섞여 있어 f3은 같은 사람으로 읽었다."
   }
  ]
 }

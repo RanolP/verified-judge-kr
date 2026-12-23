@@ -216,11 +216,6 @@ import VerifiedJudgeKr.Gift.PublicInterestLaws
 import VerifiedJudgeKr.Gift.PublicInterestCalibration
 import VerifiedJudgeKr.Gift.PublicInterestValidation
 import VerifiedJudgeKr.Gift.PublicInterestHoldout
-import VerifiedJudgeKr.Gift.Presumption
-import VerifiedJudgeKr.Gift.PresumptionLaws
-import VerifiedJudgeKr.Gift.PresumptionCalibration
-import VerifiedJudgeKr.Gift.PresumptionValidation
-import VerifiedJudgeKr.Gift.PresumptionHoldout
 import VerifiedJudgeKr.NTS.Refund.Rules
 import VerifiedJudgeKr.NTS.Refund.Cases
 import VerifiedJudgeKr.NTS.Limitation.Rules
@@ -249,3 +244,5 @@ import VerifiedJudgeKr.LocalTax.Luxury.Rules
 import VerifiedJudgeKr.LocalTax.Luxury.Cases
 import VerifiedJudgeKr.LocalTax.AcqBase.Rules
 import VerifiedJudgeKr.LocalTax.AcqBase.Cases
+import VerifiedJudgeKr.Gift.Presumption.Rules
+import VerifiedJudgeKr.Gift.Presumption.Cases
