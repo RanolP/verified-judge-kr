@@ -1,12 +1,6 @@
 import VerifiedJudgeKr.Basic
 import VerifiedJudgeKr.CIT52.Rules
 import VerifiedJudgeKr.CIT52.Cases
-import VerifiedJudgeKr.PIT.OneHouse.Statute
-import VerifiedJudgeKr.PIT.OneHouse.Laws
-import VerifiedJudgeKr.PIT.OneHouse.Calibration
-import VerifiedJudgeKr.PIT.OneHouse.Validation
-import VerifiedJudgeKr.PIT.OneHouse.PostHoldout
-import VerifiedJudgeKr.PIT.OneHouse.Holdout
 import VerifiedJudgeKr.Crim.Defamation
 import VerifiedJudgeKr.Crim.DefamationLaws
 import VerifiedJudgeKr.Crim.DefamationCalibration
@@ -234,3 +228,5 @@ import VerifiedJudgeKr.NTS.SecondaryLiability.Rules
 import VerifiedJudgeKr.NTS.SecondaryLiability.Cases
 import VerifiedJudgeKr.Gift.NomineeTrust.Rules
 import VerifiedJudgeKr.Gift.NomineeTrust.Cases
+import VerifiedJudgeKr.PIT.OneHouse.Rules
+import VerifiedJudgeKr.PIT.OneHouse.Cases
