@@ -34,17 +34,14 @@ namespace I2
 
 법원의 결론: 과세대상인 양도가 아니다
 [s6] 원문: "나머지 상고를 기각한다"
+
+**미증명** (other): 건물 지분 부분은 원심이 "재산분할임을 피고가 자인"한다는 이유로 양도가 아니라고 했고 대법원은 따로 이유를 적지 않고 상고를 기각했다. 같은 조정에서 상대방이 "투자금에 대한 정산조로 1억 3,000만 원"을 지급하기로 했는데(s13) 그것이 분할 차액 정산인지 판단이 없어, "정산이 없으면"이라는 조건부 목표는 이 사정을 가정으로 비켜 간다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "그 소유권이 소외 1에게 이전된 것은 재산분할에 의한 것" -/
   f1 : w.form = some .propertyDivision
-
-theorem holding (w : World) (hf : Findings w) : w.excessSettled = false → ¬ Transfer w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

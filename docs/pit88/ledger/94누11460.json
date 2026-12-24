@@ -88,27 +88,16 @@
    "old_expect": "notTransfer",
    "old_note": "원고 등과 소외 1 사이의 상호 지분이전등기는 공유물분할로 인한 것으로 유상양도가 아니고, 시가 차액 정산 등 특단의 사정이 없는 한 위치에 따른 시가 차이만으로 달리 볼 수 없다는 원심을 지지했다.",
    "court_conclusion": "notTransfer",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
-     "quote": "공유물분할로 인하여 이루어진 것에 불과",
-     "prop": "w.form = some .coOwnedPartition"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "doctrines_used": [
-    "division"
-   ],
-   "model": "form := some .coOwnedPartition",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 위와 같은 조치는 정당"
    },
    "note": "정산이 없었다는 사실을 따로 적은 구절이 없어 조건부.",
-   "status": "proved",
-   "goal": "w.excessSettled = false → ¬ Transfer w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "다툼은 상호 지분이전등기가 교환(유상양도)인지 공유물분할인지였다. 판결문은 \"공유물분할로 인하여 이루어진 것에 불과\"라는 성격 규정만 적고 공유 관계·분할 약정의 사실을 적지 않았다(s10).",
    "same_case_doctrine": []
   }
  ]

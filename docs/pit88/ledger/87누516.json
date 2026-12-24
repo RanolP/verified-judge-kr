@@ -108,27 +108,16 @@
    "old_expect": "notTransfer",
    "old_note": "(라)부분 토지가 변성금 앞으로 이전된 것은 공유물분할에 따른 것이다. 대법원은 공유물분할은 지분권을 특정부분에 집중시키는 소유형태의 변경일 뿐 유상양도가 아니라는 원심을 지지하였다.",
    "court_conclusion": "notTransfer",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
-     "quote": "공유물분할에 따른 것",
-     "prop": "w.form = some .coOwnedPartition"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "doctrines_used": [
-    "division"
-   ],
-   "model": "form := some .coOwnedPartition",
    "conclusion": {
     "src": "s10",
     "quote": "볼 수 없다고 판시한 것은 정당"
    },
    "note": "정산 여부가 판결문에 없어 조건부.",
-   "status": "proved",
-   "goal": "w.excessSettled = false → ¬ Transfer w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "다툼은 (라)부분 토지의 명의 이전이 공유물분할인지 유상양도인지였다. 판결문은 \"공유물분할에 따른 것에 불과\"라는 성격 규정만 적고 공유 관계·분할 약정·대가의 사실을 적지 않았다(s10).",
    "same_case_doctrine": []
   },
   {

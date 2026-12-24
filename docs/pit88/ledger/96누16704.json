@@ -109,24 +109,21 @@
      "src": "s9",
      "quote": "이 사건 토지 지분",
      "prop": "w.asset = some .realEstate"
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "이 사건 토지 지분의 교환",
-     "prop": "w.form = some .exchange"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "asset := some .realEstate\nform := some .exchange",
    "conclusion": {
     "src": "s9",
     "quote": "원심이 같은 취지에서"
    },
-   "status": "proved",
-   "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 토지 합필을 위한 교환이 실질적 교환인지였다(s8, s9, 85누756과 같은 쟁점). 규칙은 교환의 목적을 읽지 않아 form = exchange만으로는 그 판단 없이 성립한다.",
+   "model": "asset := some .realEstate",
+   "partial": {
+    "goal": "InScope w",
+    "proof": "simp [InScope, hf.f1]"
+   },
    "same_case_doctrine": []
   }
  ]

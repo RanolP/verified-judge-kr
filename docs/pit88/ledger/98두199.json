@@ -92,35 +92,21 @@
      "prop": "w.form = some .settlement"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "명의신탁하였다는 점",
-     "prop": "¬ w.nameRecoveryOnly"
-    },
-    {
-     "name": "a2",
-     "src": "s9",
-     "quote": "무상으로 증여하였다는 점에 관하여는",
-     "prop": "¬ w.substantivelyGratuitous"
-    }
-   ],
-   "doctrines_used": [
-    "settlement"
-   ],
-   "model": "asset := some .realEstate\nform := some .settlement\nnameRecoveryOnly := False\nsubstantivelyGratuitous := False",
+   "assessments": [],
    "conclusion": {
     "src": "s9",
     "quote": "원심의 사실인정 및 판단은 앞서 본 법리에 따른 것으로서 정당"
    },
    "note": "두 판단 전제는 \"인정할 증거가 없다\"는 배척 판단이다.",
-   "status": "proved",
-   "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, ha.a2]",
-   "same_case_doctrine": [
-    "settlement"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 소송상 화해에 의한 이전이 명의 회복이나 무상 증여인지뿐이었다(s8, s9). 두 예외가 없다는 판단을 전제로 받으면 결론(유상양도)을 나눠 받는 것이다. 화해의 기초 관계를 원자 사실로 가르는 규칙이 없다.",
+   "model": "asset := some .realEstate\nform := some .settlement",
+   "partial": {
+    "goal": "InScope w",
+    "proof": "simp [InScope, hf.f1]"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

@@ -21,28 +21,28 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 있다
 [s9] 원문: "원심의 사실 인정과 판단은 정당"
+
+**미증명** (rule_gap): 다툼은 이 교환이 사실상 소유관계에 등기를 맞춘 것인지 실질적 유상양도인지였다(s9). form = exchange를 받으면 그 다툼을 전제로 정하게 된다. 등기를 사실상 소유관계에 일치시키는 이전을 나타낼 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "토지부분" -/
   f1 : w.asset = some .realEstate
-  /-- [s9] 원문: "분할하여 교환에 의하여 양도한 사실을 인정" -/
-  f2 : w.form = some .exchange
 
-theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : InScope w := by
+  simp [InScope, hf.f1]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asset := some .realEstate
-    form := some .exchange }
+    asset := some .realEstate }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

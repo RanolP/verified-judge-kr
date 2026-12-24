@@ -83,27 +83,16 @@
    "old_expect": "notTransfer",
    "old_note": "공유자 소외 1이 자기 몫으로 특정한 이 사건 토지를 1989.1.18. 제3자에게 양도하면서 원고 지분 명의도 이전되었으나, 이는 공유물분할 합의와 소외 1의 양도가 결합된 외관일 뿐 원고가 양도소득을 얻은 것이 아니라는 원심을 지지했다. 공유물분할은 소유형태 변경에 불과하여 유상양도가 아니라는 법리에 따랐다. taxpayer_is_owner는 실질적으로",
    "court_conclusion": "notTransfer",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s9",
-     "quote": "공유물분할에 관한 합의",
-     "prop": "w.form = some .coOwnedPartition"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "doctrines_used": [
-    "division"
-   ],
-   "model": "form := some .coOwnedPartition",
    "conclusion": {
     "src": "s9",
     "quote": "그 판단도 위와 같은 취지에서 한 것으로 정당"
    },
    "note": "정산 여부를 말하는 구절이 없어 조건부. 공유물분할과 소외 1의 양도가 결합된 사안이다.",
-   "status": "proved",
-   "goal": "w.excessSettled = false → ¬ Transfer w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 제3자 앞으로 매매를 원인으로 넘어간 원고 명의 지분이 원고의 양도인지, 공유물분할과 다른 공유자의 양도가 합쳐진 외관인지였다(s9, 실질과세). form = coOwnedPartition을 받으면 그 판단을 전제로 정하게 된다. 외관상 양도의 실질 귀속을 나타낼 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

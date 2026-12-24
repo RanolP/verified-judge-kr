@@ -191,18 +191,15 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "division"
-   ],
-   "model": "form := some .propertyDivision",
    "conclusion": {
     "src": "s6",
     "quote": "나머지 상고를 기각한다"
    },
    "note": "정산이 있었는지는 판결문에 없어 조건부 목표로 둠.",
-   "status": "proved",
-   "goal": "w.excessSettled = false → ¬ Transfer w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "건물 지분 부분은 원심이 \"재산분할임을 피고가 자인\"한다는 이유로 양도가 아니라고 했고 대법원은 따로 이유를 적지 않고 상고를 기각했다. 같은 조정에서 상대방이 \"투자금에 대한 정산조로 1억 3,000만 원\"을 지급하기로 했는데(s13) 그것이 분할 차액 정산인지 판단이 없어, \"정산이 없으면\"이라는 조건부 목표는 이 사정을 가정으로 비켜 간다.",
+   "model": "form := some .propertyDivision",
    "same_case_doctrine": []
   }
  ]

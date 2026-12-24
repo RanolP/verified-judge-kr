@@ -21,27 +21,9 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s9] 원문: "그 판단도 위와 같은 취지에서 한 것으로 정당"
+
+**미증명** (rule_gap): 다툼은 제3자 앞으로 매매를 원인으로 넘어간 원고 명의 지분이 원고의 양도인지, 공유물분할과 다른 공유자의 양도가 합쳐진 외관인지였다(s9, 실질과세). form = coOwnedPartition을 받으면 그 판단을 전제로 정하게 된다. 외관상 양도의 실질 귀속을 나타낼 규칙이 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "공유물분할에 관한 합의" -/
-  f1 : w.form = some .coOwnedPartition
-
-theorem holding (w : World) (hf : Findings w) : w.excessSettled = false → ¬ Transfer w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    form := some .coOwnedPartition }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

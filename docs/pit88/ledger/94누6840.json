@@ -139,25 +139,22 @@
      "src": "s9",
      "quote": "토지부분",
      "prop": "w.asset = some .realEstate"
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "분할하여 교환에 의하여 양도한 사실을 인정",
-     "prop": "w.form = some .exchange"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "asset := some .realEstate\nform := some .exchange",
    "conclusion": {
     "src": "s9",
     "quote": "원심의 사실 인정과 판단은 정당"
    },
    "note": "실질적 교환이 아니라는 주장을 배척한 판단과 함께다.",
-   "status": "proved",
-   "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 이 교환이 사실상 소유관계에 등기를 맞춘 것인지 실질적 유상양도인지였다(s9). form = exchange를 받으면 그 다툼을 전제로 정하게 된다. 등기를 사실상 소유관계에 일치시키는 이전을 나타낼 규칙이 없다.",
+   "model": "asset := some .realEstate",
+   "partial": {
+    "goal": "InScope w",
+    "proof": "simp [InScope, hf.f1]"
+   },
    "same_case_doctrine": []
   }
  ]

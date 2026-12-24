@@ -21,27 +21,9 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s10] 원문: "볼 수 없다고 판시한 것은 정당"
+
+**미증명** (no_facts): 다툼은 (라)부분 토지의 명의 이전이 공유물분할인지 유상양도인지였다. 판결문은 "공유물분할에 따른 것에 불과"라는 성격 규정만 적고 공유 관계·분할 약정·대가의 사실을 적지 않았다(s10).
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "공유물분할에 따른 것" -/
-  f1 : w.form = some .coOwnedPartition
-
-theorem holding (w : World) (hf : Findings w) : w.excessSettled = false → ¬ Transfer w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    form := some .coOwnedPartition }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 
