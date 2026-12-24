@@ -87,19 +87,24 @@
      "name": "f1",
      "src": "s7",
      "quote": "스스로 그 급여액을 줄여 허위기장하고",
-     "prop": "w.betrayalGrounds = [.laterContest]"
+     "prop": "w.betrayalGrounds = [.other, .laterContest]"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "later_contest"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "신의성실의 원칙이나 금반언의 원칙에 위배되는 것이라고 볼 수는 없다",
+     "prop": "¬ w.severe .other"
+    }
    ],
-   "note": "92누12483(1993. 6.)의 판단을 법리로 씀. 이 판결은 그것을 인용하지 않는다.",
-   "status": "proved",
-   "goal": "¬ TaxpayerBreach w",
-   "proof": "exact no_taxpayer_of_laterContest w (by simp [hf.f1])",
-   "model": "betrayalGrounds := [.laterContest]",
-   "same_case_doctrine": []
+   "doctrines_used": [],
+   "note": "허위기장 등 인정사실은 파기된 원심(s7)의 것이지만 상고심이 \"원심이 확정한 사정\"(s8)으로 그대로 두었다. 95누10525-1과 같은 처리.",
+   "status": "unproved",
+   "model": "betrayalGrounds := [.other, .laterContest]",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "[순환-B] 원천징수세액을 줄이려는 허위기장과 수입 누락(s7)이 뒤늦은 다툼과 함께 살펴졌다(s8). 뒤늦은 다툼은 법리로 배제되지만 고의의 허위기장이 심한 배신행위인지는 판단 하나가 곧 결론이다."
   }
  ]
 }

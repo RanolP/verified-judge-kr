@@ -21,25 +21,27 @@ namespace I1
 
 법원의 결론: 원칙 위반이 아니다
 [s8] 원문: "위배되는 것이라고 볼 수는 없다"
+
+**미증명** (other): [순환-B] 원천징수세액을 줄이려는 허위기장과 수입 누락(s7)이 뒤늦은 다툼과 함께 살펴졌다(s8). 뒤늦은 다툼은 법리로 배제되지만 고의의 허위기장이 심한 배신행위인지는 판단 하나가 곧 결론이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "스스로 그 급여액을 줄여 허위기장하고" -/
-  f1 : w.betrayalGrounds = [.laterContest]
+  f1 : w.betrayalGrounds = [.other, .laterContest]
 
-theorem holding (w : World) (hf : Findings w) : ¬ TaxpayerBreach w := by
-  exact no_taxpayer_of_laterContest w (by simp [hf.f1])
-
-#assert_no_extra_axioms holding
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "신의성실의 원칙이나 금반언의 원칙에 위배되는 것이라고 볼 수는 없다" -/
+  a1 : ¬ w.severe .other
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    betrayalGrounds := [.laterContest] }
+    betrayalGrounds := [.other, .laterContest] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

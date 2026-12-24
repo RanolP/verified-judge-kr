@@ -247,23 +247,25 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s28",
-     "quote": "행정자치부는 2007. 3. 8.경 위 질의에 대하여",
-     "prop": "w.practiceGrounds = [.statement]"
+     "src": "s30",
+     "quote": "행정자치부 산하 기관이 발행한 공무원 교육용 교재나 행정자치부의 지방세 종합정보시스템에 수록되었다고",
+     "prop": "w.practiceGrounds = [.statement, .other]"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "statement_not_practice"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s30",
+     "quote": "비과세 관행이 존재한다고 볼 것도 아니라고",
+     "prop": "¬ w.acceptedBy .other"
+    }
    ],
-   "note": "교재·정보시스템 수록(s30)은 같은 회신의 전재라 근거 사정을 견해표명 하나로 옮김.",
-   "status": "proved",
-   "goal": "¬ PracticeBreach w",
-   "proof": "exact no_practice_of_statement_only w (by simp [hf.f1])",
-   "model": "practiceGrounds := [.statement]",
-   "same_case_doctrine": [
-    "statement_not_practice"
-   ]
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "practiceGrounds := [.statement, .other]",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "[순환-B] 회신이 공무원 교재와 지방세 종합정보시스템에 수록된 것(s30)으로 관행이 되었는지가 따로 다툼이다. 견해표명 자체는 법리로 배제되지만 수록 사정은 \"관행이 존재한다고 볼 것도 아니\"라는 판단 하나에 기댄다."
   }
  ]
 }

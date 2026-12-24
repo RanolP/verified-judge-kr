@@ -163,17 +163,13 @@
      "prop": "¬ w.showsIntent .statement"
     }
    ],
-   "doctrines_used": [
-    "omission_not_intent"
-   ],
+   "doctrines_used": [],
    "note": "원고가 든 통칙·예규(s17)는 .statement, 장기간 거래를 문제삼지 않은 것(원심 인정, s18)은 .nonTaxation. 통칙·예규가 이 쟁점에 관한 것이 아니라는 판단을 전제로 받고, 과세누락 부분은 법리가 처리한다.",
-   "status": "proved",
-   "goal": "¬ PracticeBreach w",
-   "proof": "intro ⟨_, ⟨g, hg, h1, _, h3⟩, _⟩\nrw [hf.f1] at hg\nsimp at hg\nrcases hg with rfl | rfl\n· exact h1 rfl\n· exact ha.a1 h3",
+   "status": "unproved",
    "model": "practiceGrounds := [.nonTaxation, .statement]",
-   "same_case_doctrine": [
-    "omission_not_intent"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "[순환-B] 과세누락은 법리로 배제되지만, 기본통칙·예규가 이 사건 쟁점에 관한 의사표시인지(a1)는 비과세 의사 요건의 판단 하나가 곧 결론이다."
   }
  ]
 }

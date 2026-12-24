@@ -56,25 +56,27 @@ namespace I2
 
 법원의 결론: 원칙 위반이 아니다
 [s40] 원문: "비과세 관행이 성립되어 있었다고 볼 수 없고"
+
+**미증명** (other): [순환-B] 지침이 리스산업협회를 거쳐 시설대여회사들에 알려진 것(s37)까지 살피고, 등록대상이 아닌 차량에 관한 관행이 성립했는지(s40)를 판단 하나로 부정했다. 견해표명만으로 옮기면 다툼이 된 적용 범위와 전파를 비켜 간다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s35] 원문: "유권해석을 하였으나" -/
-  f1 : w.practiceGrounds = [.statement]
+  /-- [s37] 원문: "리스산업협회에서도 위 지시문서를 입수하여 원고 등 소속 시설대여회사에 이를 알린 사실" -/
+  f1 : w.practiceGrounds = [.statement, .other]
 
-theorem holding (w : World) (hf : Findings w) : ¬ PracticeBreach w := by
-  exact no_practice_of_statement_only w (by simp [hf.f1])
-
-#assert_no_extra_axioms holding
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s40] 원문: "비과세 관행이 성립되어 있었다고 볼 수 없고" -/
+  a1 : ¬ w.acceptedBy .other
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    practiceGrounds := [.statement] }
+    practiceGrounds := [.statement, .other] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

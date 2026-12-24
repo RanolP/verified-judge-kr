@@ -253,17 +253,13 @@
      "prop": "w.circumstancesChanged"
     }
    ],
-   "doctrines_used": [
-    "changed_circumstances"
-   ],
+   "doctrines_used": [],
    "note": "사정변경(기술이 감면 대상에서 벗어남)은 사실 상태에 관한 판단이고, 그 뒤 견해가 신뢰 대상이 아니라는 결론은 s25의 법리가 낸다. 검토자 확인 대상.",
-   "status": "proved",
-   "goal": "¬ AuthorityBreach w",
-   "proof": "intro ⟨_, _, _, _, h, _⟩\nexact h ha.a1",
+   "status": "unproved",
    "model": "statementDate := some 20001228\ncircumstancesChanged := True",
-   "same_case_doctrine": [
-    "changed_circumstances"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "[순환-B] 견해표명 뒤 사정이 바뀌었는지가 다툼이고 그 판단 하나(a1)가 곧 결론이다. 사정변경 법리는 이 판결에 적혀 있지만 적용에 필요한 \"사정이 바뀌었다\"는 낮은 단계의 사실만으로는 정해지지 않는다."
   }
  ]
 }

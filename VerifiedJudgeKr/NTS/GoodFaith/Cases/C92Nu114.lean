@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 원칙 위반이 아니다
 [s18] 원문: "비과세관행에 위배된 것이라고 할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: omission_not_intent
+**미증명** (other): [순환-B] 과세누락은 법리로 배제되지만, 기본통칙·예규가 이 사건 쟁점에 관한 의사표시인지(a1)는 비과세 의사 요건의 판단 하나가 곧 결론이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,16 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "이 사건에서 문제된 부당행위계산부인에 관한 것이 아니고" -/
   a1 : ¬ w.showsIntent .statement
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ PracticeBreach w := by
-  intro ⟨_, ⟨g, hg, h1, _, h3⟩, _⟩
-  rw [hf.f1] at hg
-  simp at hg
-  rcases hg with rfl | rfl
-  · exact h1 rfl
-  · exact ha.a1 h3
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -333,21 +333,26 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s35",
-     "quote": "유권해석을 하였으나",
-     "prop": "w.practiceGrounds = [.statement]"
+     "src": "s37",
+     "quote": "리스산업협회에서도 위 지시문서를 입수하여 원고 등 소속 시설대여회사에 이를 알린 사실",
+     "prop": "w.practiceGrounds = [.statement, .other]"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "statement_not_practice"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s40",
+     "quote": "비과세 관행이 성립되어 있었다고 볼 수 없고",
+     "prop": "¬ w.acceptedBy .other"
+    }
    ],
-   "note": "[뒤 판결 법리] doctrines_used의 출처 판결은 모두 이 판결보다 뒤다. 근거 사정은 유권해석·지침·답변(모두 견해표명). 법원은 적용 범위로 답했으나 견해표명만으로는 관행이 아니라는 법리(91누13670 계열)로 결론이 난다.",
-   "status": "proved",
-   "goal": "¬ PracticeBreach w",
-   "proof": "exact no_practice_of_statement_only w (by simp [hf.f1])",
-   "model": "practiceGrounds := [.statement]",
-   "same_case_doctrine": []
+   "doctrines_used": [],
+   "note": "판단 전제의 s40는 원심 판단이고 수긍 구절은 s40이다.",
+   "status": "unproved",
+   "model": "practiceGrounds := [.statement, .other]",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "[순환-B] 지침이 리스산업협회를 거쳐 시설대여회사들에 알려진 것(s37)까지 살피고, 등록대상이 아닌 차량에 관한 관행이 성립했는지(s40)를 판단 하나로 부정했다. 견해표명만으로 옮기면 다툼이 된 적용 범위와 전파를 비켜 간다."
   }
  ]
 }

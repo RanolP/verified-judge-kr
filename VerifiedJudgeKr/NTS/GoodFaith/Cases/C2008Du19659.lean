@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 원칙 위반이 아니다
 [s31] 원문: "신의성실의 원칙에 위반된다고 할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: changed_circumstances
+**미증명** (other): [순환-B] 견해표명 뒤 사정이 바뀌었는지가 다툼이고 그 판단 하나(a1)가 곧 결론이다. 사정변경 법리는 이 판결에 적혀 있지만 적용에 필요한 "사정이 바뀌었다"는 낮은 단계의 사실만으로는 정해지지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,12 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "해당하지 않게 된 이후에 이루어진 이 사건 투자" -/
   a1 : w.circumstancesChanged
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ AuthorityBreach w := by
-  intro ⟨_, _, _, _, h, _⟩
-  exact h ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
