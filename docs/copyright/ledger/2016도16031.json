@@ -18,107 +18,107 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인들",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【변 호 인】 법무법인 청현 외 2인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【원심판결】 의정부지법 2016. 9. 8. 선고 2016노1620 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "1. 저작권법위반죄에 관한 상고이유에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "가. 저작권법 제137조 제1항 제1호는 저작자 아닌 자를 저작자로 하여 실명·이명을 표시하여 저작물을 공표한 자를 형사처벌한다고 규정하고 있다.",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "위 규정은 자신의 의사에 반하여 타인의 저작물에 저작자로 표시된 저작자 아닌 자와 자신의 의사에 반하여 자신의 저작물에 저작자 아닌 자가 저작자로 표시된 실제 저작자의 인격적 권리뿐만 아니라 저작자 명의에 관한 사회 일반의 신뢰도 보호하려는 데 그 목적이 있다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "이와 같은 입법 취지 등을 고려하면, 저작자 아닌 자를 저작자로 표시하여 저작물을 공표한 이상 위 규정에 따른 범죄는 성립하고, 사회 통념에 비추어 사회 일반의 신뢰가 손상되지 않는다고 인정되는 특별한 사정이 있는 경우가 아닌 한 그러한 공표에 저작자 아닌 자와 실제 저작자의 동의가 있었다 하더라도 달리 볼 것은 아니다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "그리고 저작권법상 공표는 저작물을 공연, 공중송신 또는 전시 그 밖의 방법으로 공중에게 공개하는 것과 저작물을 발행하는 것을 뜻한다(저작권법 제2조 제25호). 이러한 공표의 문언적 의미와 앞서 본 저작권법 제137조 제1항 제1호의 입법 취지 등에 비추어 보면, 저작자를 허위로 표시하는 대상이 되는 저작물이 이전에 공표된 적이 있다고 하더라도 위 규정에 따른 범죄의 성립에는 영향이 없다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s13",
    "text": "나. 원심이 피고인들에 대하여 저작권법위반죄가 성립한다고 판단한 것은 위 법리에 따른 것으로서, 거기에 상고이유 주장과 같이 저작권법위반죄에 관한 법리를 오해하는 등으로 판결에 영향을 미친 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "한편 공모 여부에 관하여 다투는 피고인 1, 피고인 3의 상고이유 주장은 사실심인 원심의 전권에 속하는 증거의 취사선택과 사실인정을 탓하는 취지의 것으로서 받아들일 수 없다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "2. 업무방해죄에 관한 상고이유에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "원심은, 피고인 1이 자신이 저작자가 아님에도 공저자로 표시되어 발행된 서적을 마치 자신의 저서인 것처럼 업적보고서에 연구업적으로 기재하여 ○○대학교 교원업적평가 담당자에게 제출함으로써 교원업적평가 결과를 왜곡한 이상 위계에 의한 업무방해죄가 성립하고, 피고인 1이 교원재계약을 위한 기준 점수를 월등히 초과하고 있었다 하더라도 달리 볼 것은 아니라고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s17",
    "text": "또한 원심은, 교원업적평가와 관련하여 방대한 자료가 제출되는 현실을 감안할 때 담당자들로서는 정상적으로 업무를 처리하는 과정에서 저작권법위반 여부를 밝혀내는 것이 현실적으로 불가능해 보이는 점 등에 비추어 보면 ○○대학교의 교원업적평가가 방해된 것이 ○○대학교 측의 불충분한 심사에 기인한 것이라고 볼 수 없다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s18",
    "text": "관련 법리와 원심이 적법하게 채택한 증거들에 비추어 살펴보면, 원심의 위와 같은 판단에 상고이유 주장과 같이 업무방해죄의 성립에 관한 법리를 오해하거나 논리와 경험의 법칙에 위반하여 자유심증주의의 한계를 벗어나는 등으로 판결에 영향을 미친 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "3. 결론",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "그러므로 상고를 모두 기각하기로 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s21",
    "text": "대법관 조희대(재판장) 고영한 권순일 조재연(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -126,8 +126,38 @@
    "id": "2016도16031-1",
    "set": "validation",
    "old_expect": "infringe",
-   "old_facts": "criminal := true, act := .moral",
-   "old_note": "저작자 아닌 자(교수)를 공저자로 표시하여 서적을 발행한 사안에서, 실제 저작자와 표시된 자의 동의가 있었거나 저작물이 이전에 공표되었더라도 죄가 성립한다고 보아 유죄 원심을 유지하였다."
+   "old_note": "저작자 아닌 자(교수)를 공저자로 표시하여 서적을 발행한 사안에서, 실제 저작자와 표시된 자의 동의가 있었거나 저작물이 이전에 공표되었더라도 죄가 성립한다고 보아 유죄 원심을 유지하였다.",
+   "court_conclusion": "falseAttribution",
+   "conclusion": {
+    "src": "s13",
+    "quote": "저작권법위반죄가 성립한다고 판단한 것은 위 법리에 따른 것으로서"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s16",
+     "quote": "자신이 저작자가 아님에도 공저자로 표시되어",
+     "prop": "w.nonAuthorListedAsAuthor",
+     "note": "업무방해 부분에 적힌 원심 인정. [s18]에서 수긍."
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "공저자로 표시되어 발행된 서적",
+     "prop": "w.publishedAsBook",
+     "note": "위와 같다."
+    }
+   ],
+   "model": "nonAuthorListedAsAuthor := True\npublishedAsBook := True",
+   "status": "proved",
+   "goal": "FalseAttributionPublication w",
+   "proof": "exact .listed hf.f1 hf.f2",
+   "doctrines_used": [
+    "false_attribution"
+   ],
+   "same_case_doctrine": [
+    "false_attribution"
+   ]
   }
  ]
 }
