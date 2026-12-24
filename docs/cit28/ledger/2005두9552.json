@@ -190,7 +190,7 @@
    },
    "status": "proved",
    "goal": "CountedShare w",
-   "proof": "exact ⟨ha.a1, 5790000000, hf.f1, by omega⟩",
+   "proof": "exact ⟨ha.a1, Or.inl ⟨5790000000, hf.f1, by omega⟩⟩",
    "model": "bookValue := some 5790000000\nbeneficialOwner := True",
    "note": "당초 장부가액 0인 무상주의 재평가차액이 장부가액이 된다는 판단(s17, s20)에 따라 재평가액을 장부가액으로 옮겼다.",
    "doctrines_used": [

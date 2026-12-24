@@ -36,7 +36,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.beneficialOwner
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CountedShare w := by
-  exact ⟨ha.a1, 5790000000, hf.f1, by omega⟩
+  exact ⟨ha.a1, Or.inl ⟨5790000000, hf.f1, by omega⟩⟩
 
 #assert_no_extra_axioms holding
 

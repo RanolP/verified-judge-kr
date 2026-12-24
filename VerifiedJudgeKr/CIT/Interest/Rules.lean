@@ -74,6 +74,8 @@ inductive Restriction
 structure World where
   /-- 문제된 사업연도(여럿이면 마지막 해). 결산일을 적은 판결이 드물어 연도로 담는다. -/
   fiscalYear : Option Nat
+  /-- 문제된 (마지막) 사업연도의 종료일. 판결이 그 해를 특정해 적은 때만 둔다. -/
+  fiscalEnd : Option Date
   -- 가지급금
   pay : Pay
   nonprofit : Bool
@@ -104,6 +106,8 @@ structure World where
   -- 주식
   /-- 주식의 세무상 장부가액. -/
   bookValue : Option Int
+  /-- 이익잉여금 자본전입에 따른 무상주로, 액면금액이 의제배당으로 익금에 산입되어 장부가액이 된다. -/
+  taxedBonusShare : Bool
   /-- 주식을 무상으로(대가 지급 없이) 취득했다. -/
   freeShare : Bool
   -- 차입금
@@ -218,7 +222,8 @@ def Held (w : World) : Prop := w.titleValid
 
 /-- 문제된 사업연도가 모두 끝난 뒤에야 취득했다. -/
 def NotYetAcquired (w : World) : Prop :=
-  ∃ a y, w.acquired = some a ∧ w.fiscalYear = some y ∧ (y + 1) * 10000 + 1231 < a
+  ∃ a, w.acquired = some a ∧
+    ((∃ e, w.fiscalEnd = some e ∧ e < a) ∨ ∃ y, w.fiscalYear = some y ∧ (y + 1) * 10000 + 1231 < a)
 
 /-- '정당한 사유'는 미사용 부동산(제3항 제1호)에만 제외사유가 된다(1994. 3. 12. 재무부령 제1968호부터). -/
 def JustifiedExcuse (w : World) : Prop :=
@@ -236,9 +241,10 @@ def RealtyTarget (w : World) : Prop :=
 /-! ## 다른 법인의 주식: 구 법 제18조의3 제1항 제1호(~1990), 제2항 제1호(1991~1998) -/
 
 /-- [법리] 명의와 관계없이 실질적으로 취득·보유한 주식이어야 한다(98두13102).
-[법리] 장부가액이 0인 무상주는 계산할 금액이 없어 대상이 아니다(2005두9552). -/
+[법리] 장부가액이 0인 무상주는 계산할 금액이 없어 대상이 아니다(2005두9552).
+[법리] 이익잉여금 자본전입 무상주는 액면금액이 익금에 산입되어 장부가액이 된다(96누17011). -/
 def CountedShare (w : World) : Prop :=
-  w.beneficialOwner ∧ ∃ v, w.bookValue = some v ∧ 0 < v
+  w.beneficialOwner ∧ ((∃ v, w.bookValue = some v ∧ 0 < v) ∨ w.taxedBonusShare = true)
 
 /-- [법리] 1989. 12. 30. 영 개정(장부가액 규정) 전의 사업연도에는 주식가액이 실제 지급한 금액이므로
 이익준비금 자본전입에 따른 무상주는 대상이 아니다(92누12131). -/
@@ -255,10 +261,10 @@ def CountedBorrowing (w : World) : Prop := w.fromSpecificLender = true ∨ ¬ w.
 /-! ## 기본값 -/
 
 def World.base : World :=
-  { fiscalYear := none, pay := .other, nonprofit := false, ground := .unused, acquired := none, disposed := none,
+  { fiscalYear := none, fiscalEnd := none, pay := .other, nonprofit := false, ground := .unused, acquired := none, disposed := none,
     useStart := none, graceMonths := none, area := none, baseArea := none, landSales3y := none,
     buildingSales3y := none, totalRevenue3y := none, restriction := none, restrictedFrom := none,
-    restrictedUntil := none, bookValue := none, fromSpecificLender := false, freeShare := false, related := True,
+    restrictedUntil := none, bookValue := none, fromSpecificLender := false, freeShare := false, taxedBonusShare := false, related := True,
     loanSubstance := True, businessRelated := False, delayJustified := False, claimAbsent := False,
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
     mainLine := False, noMinimumAreaRule := false, officerHousing := false, revenueMet := False,
