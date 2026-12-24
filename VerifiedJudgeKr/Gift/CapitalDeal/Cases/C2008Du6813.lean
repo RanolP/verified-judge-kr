@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.yearLoss = true
   /-- [s11] 원문: "2003. 12. 29. 오성제지에게" -/
   f3 : w.giftDate = some 20031229
-  /-- [s16] 원문: "특정법인에 해당한다고 할 것임에도 원심은" -/
+  /-- [s11] 원문: "법 제41조 제1항 등의 규정에 따라" -/
   f4 : w.basis = some .specificCorp
 
 theorem holding (w : World) (hf : Findings w) : SpecificLossCorp w := by

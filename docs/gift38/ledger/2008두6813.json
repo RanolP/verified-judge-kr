@@ -151,8 +151,8 @@
     },
     {
      "name": "f4",
-     "src": "s16",
-     "quote": "특정법인에 해당한다고 할 것임에도 원심은",
+     "src": "s11",
+     "quote": "법 제41조 제1항 등의 규정에 따라",
      "prop": "w.basis = some .specificCorp"
     }
    ],
