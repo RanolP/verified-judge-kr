@@ -16,7 +16,9 @@
    "ActiveRep w",
    "ReceiverRep w",
    "AmendmentRetentionBarred w",
-   "EstimateAmountProper w"
+   "EstimateAmountProper w",
+   "Outflowed w",
+   "Chargeable w ∧ ¬ RecoveryPremised w"
   ],
   "unlawful": [
    "¬ Chargeable w",
@@ -44,7 +46,8 @@
   "ActiveRep w",
   "ReceiverRep w",
   "AmendmentRetentionBarred w",
-  "EstimateAmountProper w"
+  "EstimateAmountProper w",
+  "Outflowed w"
  ],
  "conclusion_ko": {
   "lawful": "처분(과세)을 적법하다고 보았다",
@@ -249,6 +252,12 @@
     "95누9365",
     "99두3324",
     "98두7350"
+   ]
+  },
+  "fake_input_vat": {
+   "text": "사외유출된 가공의 부가가치세 매입세액 상당액도 소득처분 대상이다",
+   "sources": [
+    "2007두1439"
    ]
   }
  },
