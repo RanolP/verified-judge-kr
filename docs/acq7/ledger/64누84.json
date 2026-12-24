@@ -18,72 +18,72 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 종로구청장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 1964. 4. 8. 선고 63구271",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "이 상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】 피고대리인 신세범의 상고이류를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심이 적법하게 확정한 사실에 의하면 다음과 같다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원고는 1963.8.10 본건 부동산을 사서 원고 앞으로 소유권이전등기를 경유하였는데 나중에 전 소유자인 소외 1로부터 고소를 당하여 알고보니 원고가 본건 부동산의 소유자라고 믿은 것은 소유자 아닌 소외 2라는 자이었고 이 소외 2는 남의 토지를 제것이라고 사칭하여 원고에게 팔고 원고로부터 대금 60만원을 편취하고 원고에게는 소유권이전등기에 필요한 서류들을 위조하여 교부하였던 것이다.",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s10",
    "text": "그 뒤에 본건 토지의 소유자이었던 소외 1은 이토지를 소외 3에게 양도하였는데 그 등기명의를 소외 3에게 옮겨주는 한 방도로서 원고명의의 원인없는 위의 소유권이전등기를 말소하지 아니하고 편의상 원고로부터 소외 3에게 매도된 양으로하여 1963.10.8 소외 3 앞으로 등기된 사실을 알 수 있다 그렇다면 위와 같은 경우에 있어서 원고는 위의 토지를 취득한 양으로 등기부에만 기재되어 있을 뿐이고 실체적인 법률관계에 있어서 그 소유권을 취득한 것이라고는 볼 수 없다 할 것이므로 원고는 지방세법 제105조 제1항에 의한 취득세의 납세의무자가 될 수 없다 할 것이다 원심판결 이유를 보면 그 설명에 있어서 논지가 말하는 바와 같은 오해를 살만한 대목이 없는 것은 아니나 그 전후문맥을 종합하여 본다면 그 취지는 요컨대 원피고 사이의 소유권이전등기가 원인없는 무효의 등기가 분명한 이상 그것이 말소되지 않은 채 남아있다 하여 이것을 부동산 취득행위로는 보기어렵다는 취지임을 엿보지 못 할바 아니다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "원심이 지방세법 제105조 제2항을 내세워서 여러모로 설명하고 있는 점에 관하여 다소 납득이 가지 않는 곳이 있기는 하나 이미 위에서 본바와 같이 이러한 허물이 원심판결에 어떠한 영향을 줄 것은 못된다 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "이리하여 이 상고는 이유없다고 보아 기각하기로 하고 상고비용은 패소자의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "이 판결에는 관여법관들의 견해가 일치되다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법원판사 방준경(재판장) 홍순엽 양회경 이영섭",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -91,8 +91,39 @@
    "id": "64누84-1",
    "set": "holdout",
    "old_expect": "notLiable",
-   "old_facts": "date := 19630810, branch := .acquire, kind := some .purchase, paid := some true, registered := some true, rescinded := some false, role := some .buyer",
-   "old_note": "원고는 무권리자(소외 2)로부터 위조서류로 매수하여 등기를 마쳤으나 실체법상 소유권을 취득하지 못하였다. 등기부상 명의만 있을 뿐인 원인무효 등기명의자는 취득세 납세의무자가 아니라는 원심 판단을 지지하고 피고의 상고를 기각하였다."
+   "old_note": "원고는 무권리자(소외 2)로부터 위조서류로 매수하여 등기를 마쳤으나 실체법상 소유권을 취득하지 못하였다. 등기부상 명의만 있을 뿐인 원인무효 등기명의자는 취득세 납세의무자가 아니라는 원심 판단을 지지하고 피고의 상고를 기각하였다.",
+   "status": "proved",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s10",
+    "quote": "원고는 지방세법 제105조 제1항에 의한 취득세의 납세의무자가 될 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "본건 부동산을 사서",
+     "prop": "w.subject = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고는 1963.8.10 본건 부동산을 사서",
+     "prop": "w.cause = .sale"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "소유자 아닌 소외 2라는 자이었고",
+     "prop": "w.sellerNoTitle"
+    }
+   ],
+   "assessments": [],
+   "goal": "¬ Liable w",
+   "doctrines_used": [],
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "model": "subject := .property\ncause := .sale\nsellerNoTitle := True",
+   "same_case_doctrine": []
   }
  ]
 }
