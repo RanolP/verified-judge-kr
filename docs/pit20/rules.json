@@ -1,0 +1,54 @@
+{
+ "area": "pit20",
+ "title": "소득 구분: 사업·근로·기타·이자·배당·양도 (소득세법 제16조~제21조)",
+ "lean_ns": "VJK.PIT.IncomeClass",
+ "lean_dir": "VerifiedJudgeKr/PIT/IncomeClass",
+ "rules_module": "VerifiedJudgeKr.PIT.IncomeClass.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": ["BusinessIncome w", "EmploymentIncome w", "DividendIncome w", "CapitalGain w", "GamblingGain w", "ContractDamages w"],
+  "unlawful": ["¬ EmploymentIncome w", "BusinessIncome w ∧ ¬ InterestIncome w", "InterestIncome w ∧ ¬ ContractDamages w", "¬ ContractDamages w", "¬ RelatedPartyBenefit w"],
+  "undetermined": []
+ },
+ "weak_goals": ["GamblingGain w", "ContractDamages w", "¬ ContractDamages w", "¬ RelatedPartyBenefit w"],
+ "conclusion_ko": {
+  "lawful": "과세(원천징수)의 소득 구분이 적법하다",
+  "unlawful": "과세(원천징수)의 소득 구분이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": ["disposition"],
+ "evaluative": ["laborConsideration", "closelyTied", "profitPurpose", "continuity", "silvicultureBusiness", "separateTradeObject", "fixedAssetTransfer", "providedByCounterparty", "beyondPerformanceLoss", "rootedInPropertyContract", "clearlyForBusiness", "specialCircumstance"],
+ "rule_predicates": ["PaidForLabor", "BonusDisposed", "UnaccountedExpense", "DivertedByInsider", "InServiceOption", "EmploymentIncome", "Trade", "BusinessActivity", "FinanceInterest", "ClosureIncome", "CounterpartyIncentive", "CopySaleReceipt", "BusinessIncome", "InterestIncome", "DividendIncome", "CapitalGain", "PropertyContract", "ReturnedWithinPaid", "BeyondPerformance", "ContractDamages", "StockOptionOther", "GamblingGain", "RelatedPartyBenefit"],
+ "doctrines": {
+  "labor_scope": {"text": "근로소득은 근로와 대가관계 있는 경제적 이익과 근로를 전제로 밀접히 관련된 급여를 포함한다", "sources": ["2024두34122", "2023두59391", "2024두37459", "2024두37879", "2024두44631", "2007두1415", "2007두1941", "2007두5172", "2014두7992", "2016두39726", "2017두56575", "2003두4089", "2006두4967"]},
+  "diverted_salary": {"text": "대표이사·실질적 경영자가 사외유출해 귀속시킨 금원 중 법인 사업 사용이 분명하지 않은 것은 근로소득이다", "sources": ["99두3324", "97누19151"]},
+  "business_test": {"text": "사업소득인지는 영리 목적과 계속성·반복성을 사회통념에 따라 판단한다", "sources": ["2000두5203", "2003두14505", "2008두21768", "2010두29192", "2010두8430", "2017두36885", "90누6682", "94누4523", "94누14025", "99두5412", "97누17674", "2012두7370", "88누8753", "94누11170"]},
+  "buyer_position": {"text": "대금 청산 전 매수인 지위의 양도도 부동산공급업에 포함된다", "sources": ["2010두29192"]},
+  "finance_interest": {"text": "금융업을 영위하는 법인이 받는 채권·예금 이자는 사업소득이다", "sources": ["90누9773", "91누384"]},
+  "closure_compensation": {"text": "사업장 수용·폐업의 손실보상금은 그 사업의 사업소득이다", "sources": ["2006두9535", "2012두29172"]},
+  "indirect_incentive": {"text": "제3자를 통해 간접으로 받는 장려금도 사업 관련이면 총수입금액이다", "sources": ["2014두205"]},
+  "agreed_interest": {"text": "이자부 소비대차의 변제기 이내 약정이율에 의한 돈은 이자다", "sources": ["99두11936"]},
+  "outflow_dividend": {"text": "출자자가 사외유출 소득을 확정적으로 귀속시켰으면 배당소득으로 추인할 수 있다", "sources": ["2003두1059"]},
+  "timber_with_land": {"text": "사업성 있는 육림활동이 없고 임목이 별도 거래대상이 아니면 전부 양도소득이다", "sources": ["2011두6493", "2012두23853"]},
+  "money_delay": {"text": "금전채무의 지연손해금은 본래 계약의 내용이 되는 지급 자체에 대한 손해가 아니다", "sources": ["2004두3984"]},
+  "property_claim": {"text": "제한의 취지는 비재산적 이익 배상을 빼려는 것이고, 과세대상 금전채권의 지연손해금은 재산권에 관한 계약의 위약에 든다", "sources": ["2004두3984"]},
+  "litigation_settlement": {"text": "소송상 화해는 재산권에 관한 계약을 원인으로 한 특별한 사정이 없으면 '계약'이 아니다", "sources": ["2012두3446"]},
+  "statutory_interest": {"text": "법정이자는 이자의 일종이며 채무불이행 손해배상이 아니다", "sources": ["96누16315"]},
+  "slot_machine": {"text": "슬롯머신 이용은 외국·카지노라도 사행행위법이 규정하는 행위다", "sources": ["99두5368"]}
+ },
+ "statutes": [
+  "data/statutes/소득세법/법률/제4조/index.tsv",
+  "data/statutes/소득세법/법률/제17조/index.tsv",
+  "data/statutes/소득세법/법률/제18조/index.tsv",
+  "data/statutes/소득세법/법률/제19조/index.tsv",
+  "data/statutes/소득세법/법률/제20조/index.tsv",
+  "data/statutes/소득세법/법률/제21조/index.tsv",
+  "data/statutes/소득세법/법률/제25조/index.tsv",
+  "data/statutes/소득세법/시행령/제37조/index.tsv",
+  "data/statutes/소득세법/시행령/제38조/index.tsv",
+  "data/statutes/소득세법/시행령/제41조/index.tsv",
+  "data/statutes/소득세법/시행령/제43조/index.tsv",
+  "data/statutes/소득세법/시행령/제49조의2/index.tsv"
+ ]
+}
