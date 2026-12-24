@@ -19,7 +19,6 @@ inductive Ground where
   | reconstructed  -- 법 §2④(2004~2012), §4의2(2013~2015)
   | relativeCheap  -- 구 상속세법 §34의2(저가·고가 양도 의제)
   | divisionExcess -- 구 상속세법 §29의2①1호 중 재산분할 초과부분
-  | deemedDecree31_6 -- 구 시행령 §31⑥
   | newSharesForfeit   -- 법 §39①1호 나목
   | newSharesDirect    -- 법 §39①1호 다목
   | cbOverAllot        -- 법 §40①1호 나목·2호 나목
@@ -190,7 +189,6 @@ def Holds (w : World) : Ground → Prop
   | .reconstructed => w.multiStep ∧ w.onlyTaxPurpose   -- "부당하게 감소"
   | .relativeCheap => w.fromRelative ∧ w.muchLower
   | .divisionExcess => False      -- [법리] 헌재 1997. 10. 30. 96헌바14 위헌(96누4725)
-  | .deemedDecree31_6 => False    -- [법리] 시행령 §31⑥ 무효(2015두45700)
   | .newSharesForfeit =>          -- 시행령 §2의2①2호: 지분 30% 이상 법인의 사용인
       w.forfeitedNotReallocated ∧ 30 ≤ w.forfeiterHeldPct ∧ w.employeeOfThatCorp ∧
       w.subscribedShares ∧ CheapIssue w
