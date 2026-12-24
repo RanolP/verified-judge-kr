@@ -21,27 +21,9 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s14] 원문: "상품권의 액면가액 또는 그 취득가액을 공제할 수는 없다고 봄이 타당하다"
+
+**미증명** (rule_gap): "약정한 값을 냈다"(agreedPrice)로 적으면 다툼이 된 배제가 없다는 답이 항목 선택에 숨어, 다툼이 된 판단 없이 성립한다. 경품 상품권 값 같은 비용을 공제할지(법 제13조 제3항, 비용 공제 없음)를 담은 갈래가 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "게임기 이용자들이 게임기에 투입한 총금액" -/
-  f1 : w.item = .agreedPrice
-
-theorem holding (w : World) (hf : Findings w) : Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    item := .agreedPrice }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

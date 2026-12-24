@@ -122,20 +122,12 @@
     "src": "s14",
     "quote": "위 수금수수료도 원고의 부가가치세과세표준에 포함된다고 판단한 것은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s14",
-     "quote": "출고가격과 대리점 이익을 합한 소비자 가격에 수금수수료를 가산한 금액으로 판매하고",
-     "prop": "w.item = .agreedPrice"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega",
-   "goal": "Included w",
-   "model": "item := .agreedPrice",
+   "status": "unproved",
    "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "\"약정한 값을 냈다\"(agreedPrice)로 적으면 다툼이 된 배제가 없다는 답이 항목 선택에 숨어, 다툼이 된 판단 없이 성립한다. 본사가 직접 걷어 가져간 수금수수료가 대리점의 대가인지를 가르는 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

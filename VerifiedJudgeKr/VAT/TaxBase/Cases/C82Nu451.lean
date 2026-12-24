@@ -21,27 +21,9 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함되지 않는다
 [s11] 원문: "과세표준인 공급가액은 원고들이 수령한 1상자당 판매가격 2,260원을 기초로 산출함이 마땅하며"
+
+**미증명** (rule_gap): 이 사실 형태에 대한 일반 법리가 판결문에 따로 없고, 규칙 갈래를 만들면 이 판결의 결론을 그대로 옮긴 것이 되어(한 판결에 맞춘 규칙) 순환이다. 사용인이 공급자 모르게 더 받아 쓴 돈이 공급자의 대가인지를 정한 조문 규칙이 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "원고들 모르게 수요자로부터 팁 또는 수수료라는 명목으로 위 판매대금에 웃돈을 붙여" -/
-  f1 : w.item = .pocketedWithoutSupplier
-
-theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    item := .pocketedWithoutSupplier }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

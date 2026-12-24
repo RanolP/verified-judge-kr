@@ -107,20 +107,12 @@
     "src": "s11",
     "quote": "과세표준인 공급가액은 원고들이 수령한 1상자당 판매가격 2,260원을 기초로 산출함이 마땅하며"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s9",
-     "quote": "원고들 모르게 수요자로부터 팁 또는 수수료라는 명목으로 위 판매대금에 웃돈을 붙여",
-     "prop": "w.item = .pocketedWithoutSupplier"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega",
-   "goal": "¬ Included w",
-   "model": "item := .pocketedWithoutSupplier",
+   "status": "unproved",
    "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 사실 형태에 대한 일반 법리가 판결문에 따로 없고, 규칙 갈래를 만들면 이 판결의 결론을 그대로 옮긴 것이 되어(한 판결에 맞춘 규칙) 순환이다. 사용인이 공급자 모르게 더 받아 쓴 돈이 공급자의 대가인지를 정한 조문 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

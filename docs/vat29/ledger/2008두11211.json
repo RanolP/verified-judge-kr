@@ -137,20 +137,12 @@
     "src": "s14",
     "quote": "상품권의 액면가액 또는 그 취득가액을 공제할 수는 없다고 봄이 타당하다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s14",
-     "quote": "게임기 이용자들이 게임기에 투입한 총금액",
-     "prop": "w.item = .agreedPrice"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega",
-   "goal": "Included w",
-   "model": "item := .agreedPrice",
+   "status": "unproved",
    "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "\"약정한 값을 냈다\"(agreedPrice)로 적으면 다툼이 된 배제가 없다는 답이 항목 선택에 숨어, 다툼이 된 판단 없이 성립한다. 경품 상품권 값 같은 비용을 공제할지(법 제13조 제3항, 비용 공제 없음)를 담은 갈래가 없다.",
    "same_case_doctrine": []
   }
  ]

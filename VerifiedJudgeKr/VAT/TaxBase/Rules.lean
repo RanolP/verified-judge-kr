@@ -28,26 +28,18 @@ inductive Item
   | agreedPrice
   /-- 공급받는 자가 대금을 제때 내지 않아 덧붙여 낸 돈. -/
   | latePaymentCharge
-  /-- 공급자의 사용인 등이 공급자 모르게 더 받아 스스로 쓴 돈. -/
-  | pocketedWithoutSupplier
-  /-- 값이 정해지기 전의 가격 협의에서 공급자가 양보해 뺀 금액. -/
-  | concededBeforePriceFixed
   /-- 공급자와 상대방 사이의 약정에 따라 대금에서 뺀 금액. -/
   | deductedUnderTerms
   /-- 공급 뒤에 생긴 사유(공급 불이행에 따른 감면 합의 등)로 당초 공급가액에서 뺀 금액. -/
   | reducedByLaterEvent
   /-- 약정 기간을 채우지 않은 상대방에게서, 앞서 깎아 준 금액만큼 받은 돈. -/
   | discountClawback
-  /-- 상대방이 계약을 어겨 공급자가 돌려주지 않고 차지한 보증금. -/
-  | forfeitedDeposit
   /-- 상대방의 의무(원상회복 등) 이행에 갈음해 받은 돈. -/
   | inLieuOfObligation
   /-- 상대방이 넘겨준 원자재를 써서 공급했고, 그 원자재 가액을 총 계약대금에서 빼기로 한 금액. -/
   | materialFromCounterparty
   /-- 공급자가 상대방에게서 공공요금 등을 걷은 돈. -/
   | utilityCharge
-  /-- 법령이 공급자에게 지운 부담금을 판매대금에 덧붙여 받은 돈. -/
-  | suppliersOwnLevy
   /-- 국가·지방자치단체가 준 보조금. -/
   | publicGrant
   /-- 대금과 함께 받은 종업원 몫의 돈(봉사료). -/
@@ -143,8 +135,6 @@ structure World where
   noComparable : Prop
   /-- [평가] 그 구분 기재가 허위이거나 누락이 있다고 과세관청이 밝혔다. -/
   recordShownFalse : Prop
-  /-- [평가] 보증금 몰취의 모습을 띠었을 뿐 실질은 물품대금을 더 받은 것이다. -/
-  disguisedPrice : Prop
   /-- [평가] 조세 부담을 부당하게 감소시킬 것으로 인정되는, 시가보다 현저하게 낮은 대가다(영 제52조 제1항). -/
   unfairlyLow : Prop
 
@@ -187,8 +177,7 @@ def MileageRuleInForce (w : World) : Prop :=
   공제한 금액은 제휴사 사이의 정산금이 있어도 에누리액이다. 마일리지 상당액을 과세표준에 넣는다는 영 제48조
   제13항(→ 제61조 제4항)은 법률의 에누리 범위를 바꾸지 못한다.
 * 연체료: 위 `LateChargeInBase`.
-* 공급자 모르게 쓴 돈, 가격 확정 전에 양보한 금액: 공급자가 대가로 받는 금액이 아니다(제13조 제1항 제1호).
-* 상대방이 넘긴 원자재 [법리 `suppliedMaterial`], 의무 이행에 갈음한 돈·몰취 보증금 [법리 `notConsideration`].
+* 상대방이 넘긴 원자재 [법리 `suppliedMaterial`], 의무 이행에 갈음한 돈 [법리 `notConsideration`].
 * 할인 회수 [법리 `clawback`], 공공요금 [법리 `passThrough`].
 * 수입 과세표준: 영 제48조 제7항(→ 제8항). 2001-01-01 시행 대통령령 17041호부터 세관장의 징수를 요건으로 한다.
 * 특수관계 저가 공급의 차액: 부당하게 낮은 대가면 시가가 과세표준이다(법 제13조 제1항 제3호).
@@ -197,16 +186,12 @@ def Included (w : World) : Prop :=
   match w.item with
   | .agreedPrice => True
   | .latePaymentCharge => LateChargeInBase w
-  | .pocketedWithoutSupplier => False
-  | .concededBeforePriceFixed => False
   | .deductedUnderTerms => ¬ DiscountExcluded w
   | .reducedByLaterEvent => ¬ (DiscountExcluded w ∧ w.reasonPeriod ≤ w.taxPeriod)
   | .discountClawback => w.claimantSuppliedDiscounted = some true
-  | .forfeitedDeposit => w.disguisedPrice ∨ w.renderedForIt = some true
   | .inLieuOfObligation => w.renderedForIt = some true
   | .materialFromCounterparty => False
   | .utilityCharge => ¬ PassThrough w
-  | .suppliersOwnLevy => True
   | .publicGrant => ¬ GrantExcluded w
   | .tip => ¬ TipExcluded w
   | .paidByThirdPartyForCustomer => True
@@ -258,7 +243,6 @@ def World.base : World where
   appraisalUsedLocalFactors := none
   noComparable := False
   recordShownFalse := False
-  disguisedPrice := False
   unfairlyLow := False
 
 end VJK.VAT.TaxBase

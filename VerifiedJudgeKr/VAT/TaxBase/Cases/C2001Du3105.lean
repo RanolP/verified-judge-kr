@@ -21,27 +21,9 @@ namespace I2
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s12] 원문: "원심의 위와 같은 판단은 정당하고"
+
+**미증명** (rule_gap): 이 사실 형태에 대한 일반 법리가 판결문에 따로 없고, 규칙 갈래를 만들면 이 판결의 결론을 그대로 옮긴 것이 되어(한 판결에 맞춘 규칙) 순환이다. 공급자에게 지운 부담금을 덧붙여 받은 것이 대가인지를 정한 조문 규칙이 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "원고가 거래처인 도·소매상들에게 먹는샘물을 제조하여 공급하면서 그들로부터 수질개선부담금 상당액을 판매대금에 덧붙여 지급받은 것" -/
-  f1 : w.item = .suppliersOwnLevy
-
-theorem holding (w : World) (hf : Findings w) : Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    item := .suppliersOwnLevy }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

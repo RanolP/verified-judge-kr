@@ -142,20 +142,12 @@
     "src": "s16",
     "quote": "양도대금 전액을 과세표준으로 보아 산정한 이 사건 부과처분이 적법하다고 판단한 것은 정당"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s16",
-     "quote": "이 사건 골프회원권의 양도대금 전액",
-     "prop": "w.item = .agreedPrice"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega",
-   "goal": "Included w",
-   "model": "item := .agreedPrice",
+   "status": "unproved",
    "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "\"약정한 값을 냈다\"(agreedPrice)로 적으면 다툼이 된 배제가 없다는 답이 항목 선택에 숨어, 다툼이 된 판단 없이 성립한다. 양도대금 속 입회보증금 상당액을 가르는 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

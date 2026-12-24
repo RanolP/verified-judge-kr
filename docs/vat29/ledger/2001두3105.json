@@ -97,20 +97,12 @@
     "src": "s12",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s11",
-     "quote": "원고가 거래처인 도·소매상들에게 먹는샘물을 제조하여 공급하면서 그들로부터 수질개선부담금 상당액을 판매대금에 덧붙여 지급받은 것",
-     "prop": "w.item = .suppliersOwnLevy"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega",
-   "goal": "Included w",
-   "model": "item := .suppliersOwnLevy",
+   "status": "unproved",
    "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 사실 형태에 대한 일반 법리가 판결문에 따로 없고, 규칙 갈래를 만들면 이 판결의 결론을 그대로 옮긴 것이 되어(한 판결에 맞춘 규칙) 순환이다. 공급자에게 지운 부담금을 덧붙여 받은 것이 대가인지를 정한 조문 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]
