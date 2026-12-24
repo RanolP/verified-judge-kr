@@ -142,17 +142,17 @@
     "src": "s12",
     "quote": "원고들에게 증여한 것이라 할 수 없다고 한 원심의 판단은 옳고"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "s11",
      "quote": "이 사건 건축비의 실제 출자액은 확정되지 않았다",
      "prop": "w.contributionUnsettled"
     }
    ],
-   "assessments": [],
    "goal": "NotChargeable w",
-   "proof": "exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr hf.f1))))",
+   "proof": "exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr ha.a1))))",
    "model": "contributionUnsettled := True",
    "doctrines_used": [
     "unsettled_contribution"

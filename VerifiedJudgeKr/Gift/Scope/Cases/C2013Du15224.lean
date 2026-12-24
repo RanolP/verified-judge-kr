@@ -26,7 +26,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고로부터 이 사건 주식을 저가로 양수한 소외 1 등에게 그 주식의 실지양도가액과 그 주식을 보충적 평가방법으로 평가한 가액과의 차액에 대하여 증여세를 부과하는 한편 원고에게 그 평가가액을 양도가액으로 하여 양도소득세를 부과한 것" -/
-  f1 : w.otherTaxOn = some .otherPerson
+  f1 : w.reliedTaxPayer = some .otherPerson
 
 theorem holding (w : World) (hf : Findings w) : ¬ IncomeTaxBar w := by
   simp [IncomeTaxBar, hf.f1]
@@ -36,7 +36,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ IncomeTaxBar w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    otherTaxOn := some .otherPerson }
+    reliedTaxPayer := some .otherPerson }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
@@ -52,25 +52,26 @@ namespace I4
 
 법원의 결론: 과세할 수 없다
 [s34] 원문: "법 제2조 제3항 등에 의하여 증여세를 부과할 수 없다"
-
-이 판결이 스스로 세운 법리로 증명함: limit_specific_corp
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s33] 원문: "원고의 조부인 소외 2는 2006. 2. 28. 소외 3 회사에 이 사건 부동산을 증여하고" -/
   f1 : w.deal = .assetToCompany
   /-- [s33] 원문: "결손금이 7,896,809원에 그치는" -/
   f2 : w.deficit = some 7896809
-  /-- [s33] 원문: "시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는 사실" -/
-  f3 : ¬ w.closed
 
-theorem holding (w : World) (hf : Findings w) : ¬ Holds w .comprehensive := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s33] 원문: "시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는 사실" -/
+  a1 : ¬ w.closed
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .comprehensive := by
   intro h
   apply h.2
   refine Or.inr (Or.inl ⟨hf.f1, ?_⟩)
   rintro (hc | ⟨d, hd, hle⟩)
-  · exact hf.f3 hc
+  · exact ha.a1 hc
   · rw [hf.f2] at hd
     cases hd
     exact absurd hle (by decide)
@@ -82,8 +83,8 @@ def model : World :=
   { World.base with
     deal := .assetToCompany, deficit := some 7896809 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

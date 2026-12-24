@@ -96,20 +96,14 @@
     {
      "name": "f1",
      "src": "s11",
-     "quote": "구 상속증여세법 제41조의3 규정을 적용하거나 유추적용할 수 없다",
-     "prop": "w.grounds = [.listing]"
-    },
-    {
-     "name": "f2",
-     "src": "s11",
      "quote": "소외인으로부터 증여받은 돈으로 발기인의 지위에서 취득한 최초 발행주식",
      "prop": "w.founderSubscription"
     }
    ],
    "assessments": [],
-   "goal": "NotChargeable w",
-   "proof": "refine Or.inr (Or.inr ⟨by simp [hf.f1], ?_⟩)\nintro g hg\nsimp [hf.f1] at hg\nintro h\nsubst hg\nexact h.2 hf.f2",
-   "model": "grounds := [.listing], founderSubscription := True",
+   "goal": "¬ Holds w .listing",
+   "proof": "exact fun h => h.2 hf.f1",
+   "model": "founderSubscription := True",
    "doctrines_used": [
     "limit_listing"
    ],

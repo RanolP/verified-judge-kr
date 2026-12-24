@@ -25,13 +25,13 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: unsettled_contribution
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "이 사건 건축비의 실제 출자액은 확정되지 않았다" -/
-  f1 : w.contributionUnsettled
+  a1 : w.contributionUnsettled
 
-theorem holding (w : World) (hf : Findings w) : NotChargeable w := by
-  exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr hf.f1))))
+theorem holding (w : World) (ha : Assessments w) : NotChargeable w := by
+  exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr ha.a1))))
 
 #assert_no_extra_axioms holding
 
@@ -40,7 +40,7 @@ def model : World :=
   { World.base with
     contributionUnsettled := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

@@ -65,7 +65,6 @@ structure World where
   othersMoneyDeposited : Prop -- 타인의 자금이 수증자 명의 예금계좌로 입금됨
   spousePropertyMoved : Prop -- 배우자 일방의 특유재산(혼인 중 그 명의로 취득)이 상대방에게 대가 없이 이전됨
   presumptionRebutted : Prop -- 증여 추정·특유재산 추정을 뒤집을 사정(판단)
-  giftContractOnly : Prop    -- 증여계약이 체결됨(명의개서 전)
   fromCoheirDivision : Prop  -- 상속재산 협의분할로 취득한 것임
   parentIsCounterparty : Prop -- 친권자가 미성년 자녀의 지분을 자기 앞으로 옮기는 행위(자녀와 이해상반)
   specialRepresentative : Prop -- 특별대리인이 선임됨
@@ -75,8 +74,7 @@ structure World where
   returnedToDonor : Prop     -- 증여자에게 돌려줌(제3자 양도가 아님)
   receivedDate : Date
   returnedDate : Option Date
-  filingDeadline : Option Date  -- 증여세 과세표준 신고기한
-  otherTaxOn : Option Party     -- 같은 재산에 소득세·법인세를 부과받은 자
+  reliedTaxPayer : Option Party -- 이중과세라며 내세운 소득세·법인세를 부과받은(부과될) 자
   -- 저가 거래
   price : Option Won
   marketValue : Option Won
@@ -117,13 +115,11 @@ structure World where
 /-! ## 증여 -/
 
 /-- 타인의 재산을 대가 없이 취득함. 둘째 갈래는 [법리] 타인 자금의 예금 입금은 증여 추정(96누3272),
-셋째는 [법리] 부부 일방 특유재산의 이전(98두15177, 민법 §830①), 넷째는 [법리] 증여계약이 있으면
-명의개서 전이라도 증여(2006두6604). -/
+셋째는 [법리] 부부 일방 특유재산의 이전(98두15177, 민법 §830①). -/
 def CivilGift (w : World) : Prop :=
   w.freeTitle ∨
   (w.othersMoneyDeposited ∧ ¬ w.presumptionRebutted) ∨
-  (w.spousePropertyMoved ∧ ¬ w.presumptionRebutted) ∨
-  w.giftContractOnly
+  (w.spousePropertyMoved ∧ ¬ w.presumptionRebutted)
 
 /-- [법리] 증여가 무효이거나 애초에 증여가 아닌 취득. -/
 def NoEffectiveGift (w : World) : Prop :=
@@ -140,16 +136,12 @@ def NotTaxpayer (w : World) : Prop :=
 /-! ## 반환·이중과세 -/
 
 /-- 법 §31④⑤(구 상속세법 §29의2④⑤): 금전이 아닌 재산을 신고기한부터 3월(구법은 6월) 안에 돌려주면
-증여세를 물리지 않는다. 여기서는 필요조건만 적는다: 금전이 아니고 신고기한 무렵(1년) 안에 반환. -/
+증여세를 물리지 않는다. 여기서는 필요조건만 적는다: 금전이 아니고, 증여자에게, 늦어도 1년 안에 반환. 1년이라는 위쪽 한계는 [법리](2001두10295)다. -/
 def ReturnReliefPossible (w : World) : Prop :=
   ¬ w.isMoney ∧ w.returnedToDonor ∧ ∃ d, w.returnedDate = some d ∧ d ≤ w.receivedDate + 10000
 
-/-- 법 §31④ 본문: 금전이 아닌 재산을 신고기한 안에 반환하면 처음부터 증여가 없다. -/
-def ReturnedWithinDeadline (w : World) : Prop :=
-  ¬ w.isMoney ∧ w.returnedToDonor ∧ ∃ d dl, w.returnedDate = some d ∧ w.filingDeadline = some dl ∧ d ≤ dl
-
 /-- 법 §2②(§4의2②, 구법 §29의3③): 수증자에게 소득세·법인세가 부과되는 때에는 증여세를 물리지 않는다. -/
-def IncomeTaxBar (w : World) : Prop := w.otherTaxOn = some .recipient
+def IncomeTaxBar (w : World) : Prop := w.reliedTaxPayer = some .recipient
 
 /-! ## 개별 규정 -/
 
@@ -222,10 +214,10 @@ def NotChargeable (w : World) : Prop :=
 def World.base : World :=
   { illegalPoliticalMoney := False, graveBetrayal := False, contributionUnsettled := False, taxDate := 0, grounds := [], deal := .other, recipient := .individual,
     freeTitle := False, othersMoneyDeposited := False, spousePropertyMoved := False,
-    presumptionRebutted := False, giftContractOnly := False, fromCoheirDivision := False,
+    presumptionRebutted := False, fromCoheirDivision := False,
     parentIsCounterparty := False, specialRepresentative := False, saleWithoutPermit := False,
-    isMoney := False, returnedToDonor := False, receivedDate := 0, returnedDate := none, filingDeadline := none,
-    otherTaxOn := none, price := none, marketValue := none, fromRelative := False,
+    isMoney := False, returnedToDonor := False, receivedDate := 0, returnedDate := none,
+    reliedTaxPayer := none, price := none, marketValue := none, fromRelative := False,
     muchLower := False, multiStep := False, onlyTaxPurpose := False,
     forfeitedNotReallocated := False, forfeiterHeldPct := 0, employeeOfThatCorp := False,
     subscribedShares := False, isShareholder := False, directFromIssuer := False,

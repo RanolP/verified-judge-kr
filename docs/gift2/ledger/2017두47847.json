@@ -210,9 +210,8 @@
     {
      "name": "a1",
      "src": "s14",
-     "quote": "50인 이상의 투자자를 상대로 매도의 청약을 하거나 매수의 청약을 권유하려는",
-     "prop": "¬ w.resellPurpose",
-     "note": "수긍 s17"
+     "quote": "50인 이상의 투자자를 상대로 매도의 청약을 하거나 매수의 청약을 권유하려는 ‘매출’ 목적을 가졌다고 보기 어렵다",
+     "prop": "¬ w.resellPurpose"
     }
    ],
    "goal": "¬ Holds w .cbOverAllot",

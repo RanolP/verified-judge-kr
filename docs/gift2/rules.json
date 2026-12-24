@@ -19,7 +19,8 @@
    "NotChargeable w",
    "¬ Holds w .comprehensive",
    "¬ Holds w .useOfService",
-   "¬ Holds w .cbOverAllot"
+   "¬ Holds w .cbOverAllot",
+   "¬ Holds w .listing"
   ],
   "undetermined": []
  },
@@ -29,7 +30,8 @@
   "¬ Holds w .comprehensive",
   "¬ Holds w .useOfService",
   "¬ Holds w .cbOverAllot",
-  "¬ PracticeException w"
+  "¬ PracticeException w",
+  "¬ Holds w .listing"
  ],
  "conclusion_ko": {
   "lawful": "과세할 수 있다(처분을 받아들인다)",
@@ -44,14 +46,14 @@
   "resellPurpose",
   "justifiedByPractice",
   "freeBenefit",
-  "graveBetrayal"
+  "graveBetrayal",
+  "contributionUnsettled"
  ],
  "rule_predicates": [
   "CivilGift",
   "NoEffectiveGift",
   "NotTaxpayer",
   "ReturnReliefPossible",
-  "ReturnedWithinDeadline",
   "IncomeTaxBar",
   "AcquiredFromIssuer",
   "CheapIssue",
@@ -76,12 +78,6 @@
     "98두15177"
    ]
   },
-  "unregistered_share": {
-   "text": "주식 증여는 명의개서 전에도 증여계약으로 성립한다",
-   "sources": [
-    "2006두6604"
-   ]
-  },
   "void_gift": {
    "text": "무효이거나 증여가 아닌 취득에는 증여세를 물릴 수 없다",
    "sources": [
@@ -104,16 +100,13 @@
   "limit_loan": {
    "text": "특수관계 없는 자 사이의 금전 대부 이익은 §2③으로 과세할 수 없다",
    "sources": [
-    "2014두37924",
-    "2014두40722"
+    "2014두37924"
    ]
   },
   "limit_specific_corp": {
    "text": "결손금 없는 법인과의 거래로 주주가 얻은 이익은 §2③으로 과세할 수 없다",
    "sources": [
-    "2013두13266",
-    "2013두15224",
-    "2013두25177"
+    "2013두13266"
    ]
   },
   "limit_listing": {
@@ -162,14 +155,13 @@
   "unconstitutional_division": {
    "text": "재산분할 초과부분에 증여세를 물리는 구 상속세법 §29의2①1호 부분은 위헌이다(헌재 96헌바14)",
    "sources": [
-    "96누4725"
+    "헌재 96헌바14"
    ]
   },
   "loan_not_service": {
    "text": "금전 무상대여 이익은 용역의 무상제공 이익(§42①2)이 아니다",
    "sources": [
-    "2014두37924",
-    "2014두40722"
+    "2014두37924"
    ]
   },
   "good_faith": {
@@ -182,6 +174,18 @@
    "text": "건축비 실제 출자액을 확정할 수 없는 단계에서는 증여 여부도 단정할 수 없다",
    "sources": [
     "96누5032"
+   ]
+  },
+  "return_after_year": {
+   "text": "증여받은 재산을 증여일부터 1년 뒤에 반환하면 증여세 부과대상이다(구 상속세법 §29의2)",
+   "sources": [
+    "2001두10295"
+   ]
+  },
+  "income_tax_recipient_only": {
+   "text": "수증자가 아닌 자에게 물리는 양도소득세는 증여세와의 중복 적용을 막지 않는다",
+   "sources": [
+    "98두11830"
    ]
   }
  },

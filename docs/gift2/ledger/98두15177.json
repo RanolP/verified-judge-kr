@@ -130,7 +130,7 @@
     }
    ],
    "goal": "Charged w",
-   "proof": "refine ⟨.civil, by simp [hf.f1], ?_⟩\nexact Or.inr (Or.inr (Or.inl ⟨hf.f2, ha.a1⟩))",
+   "proof": "refine ⟨.civil, by simp [hf.f1], ?_⟩\nexact Or.inr (Or.inr ⟨hf.f2, ha.a1⟩)",
    "model": "grounds := [.civil], spousePropertyMoved := True",
    "doctrines_used": [
     "separate_property"

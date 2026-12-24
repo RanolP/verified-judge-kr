@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "50인 이상의 투자자를 상대로 매도의 청약을 하거나 매수의 청약을 권유하려는" -/
+  /-- [s14] 원문: "50인 이상의 투자자를 상대로 매도의 청약을 하거나 매수의 청약을 권유하려는 ‘매출’ 목적을 가졌다고 보기 어렵다" -/
   a1 : ¬ w.resellPurpose
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .cbOverAllot := by

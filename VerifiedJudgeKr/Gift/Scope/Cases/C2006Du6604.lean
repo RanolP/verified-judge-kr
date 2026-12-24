@@ -22,31 +22,8 @@ namespace I1
 법원의 결론: 과세할 수 있다(처분을 받아들인다)
 [s10] 원문: "명의개서 절차를 경료하지 않았다 하여 증여세의 과세요건이 충족되지 않은 것으로 볼 수는 없다"
 
-이 판결이 스스로 세운 법리로 증명함: unregistered_share
+**미증명** (other): 다툰 점은 명의개서 없이도 과세되는지인데, 명의개서를 하지 않았다는 사실은 판결에 없고(가정형) 쓸 수 있는 전제가 "증여한 것으로 인정"뿐이라 그 하나가 곧 결론이다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "주식(이하 ‘이 사건 주식’이라 한다)을 원고들에게 증여한 것으로 인정한 원심의 판단은 수긍할 수 있고" -/
-  f1 : w.giftContractOnly
-  /-- [s9] 원문: "원고들에게 증여한 것으로 인정한 원심의 판단" -/
-  f2 : w.grounds = [.civil]
-
-theorem holding (w : World) (hf : Findings w) : Charged w := by
-  refine ⟨.civil, by simp [hf.f2], ?_⟩
-  exact Or.inr (Or.inr (Or.inr hf.f1))
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    grounds := [.civil], giftContractOnly := True }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

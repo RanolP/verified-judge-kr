@@ -243,17 +243,18 @@
      "src": "s32",
      "quote": "결손금이 7,896,809원에 그치는",
      "prop": "w.deficit = some 7896809"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f3",
+     "name": "a1",
      "src": "s32",
      "quote": "시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는 사실",
      "prop": "¬ w.closed"
     }
    ],
-   "assessments": [],
    "goal": "¬ Holds w .comprehensive",
-   "proof": "intro h\napply h.2\nrefine Or.inr (Or.inl ⟨hf.f1, ?_⟩)\nrintro (hc | ⟨d, hd, hle⟩)\n· exact hf.f3 hc\n· rw [hf.f2] at hd\n  cases hd\n  exact absurd hle (by decide)",
+   "proof": "intro h\napply h.2\nrefine Or.inr (Or.inl ⟨hf.f1, ?_⟩)\nrintro (hc | ⟨d, hd, hle⟩)\n· exact ha.a1 hc\n· rw [hf.f2] at hd\n  cases hd\n  exact absurd hle (by decide)",
    "model": "deal := .assetToCompany, deficit := some 7896809",
    "doctrines_used": [
     "limit_specific_corp"

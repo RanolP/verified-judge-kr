@@ -121,14 +121,16 @@
      "name": "f1",
      "src": "s12",
      "quote": "소외 2에게 양도소득세를 부과하였다가",
-     "prop": "w.otherTaxOn = some .otherPerson"
+     "prop": "w.reliedTaxPayer = some .otherPerson"
     }
    ],
    "assessments": [],
    "goal": "¬ IncomeTaxBar w",
    "proof": "simp [IncomeTaxBar, hf.f1]",
-   "model": "otherTaxOn := some .otherPerson",
-   "doctrines_used": [],
+   "model": "reliedTaxPayer := some .otherPerson",
+   "doctrines_used": [
+    "income_tax_recipient_only"
+   ],
    "status": "proved",
    "same_case_doctrine": []
   }

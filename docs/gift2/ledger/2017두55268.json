@@ -252,12 +252,25 @@
     "quote": "원심의 이러한 판단은 정당하고"
    },
    "findings": [],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s29",
+     "quote": "그 자체로 사업상 목적이 있는 거래에 해당한다",
+     "prop": "¬ w.onlyTaxPurpose"
+    }
+   ],
    "model": "",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "recon_requirement"
+   ],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "§42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다. 원심은 \"단정하기 어렵다\"고만 했다.",
+   "partial": {
+    "goal": "¬ Holds w .reconstructed",
+    "proof": "exact fun h => ha.a1 h.2"
+   },
    "same_case_doctrine": []
   }
  ]

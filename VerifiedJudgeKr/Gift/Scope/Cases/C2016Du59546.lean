@@ -25,6 +25,26 @@ namespace I1
 **미증명** (other): 처분 근거 §2④·§40①2·3호·§42①3 중 §40①을 배척한 개별 이유가 없고, §42③ 예외에 필요한 특수관계 없음이 원고와 거래 상대방 사이의 사실로 적혀 있지 않다(이노셀과 하나은행 사이만 있다). 결론 문장에서 요건을 쪼개 받지 않았다.
 -/
 
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s42] 원문: "이는 그 자체로 사업상 목적이 있다" -/
+  a1 : ¬ w.onlyTaxPurpose
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (ha : Assessments w) : ¬ Holds w .reconstructed := by
+  exact fun h => ha.a1 h.2
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  World.base
+
+theorem consistent : Assessments model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 end VJK.Gift.ScopeLedger.Cases.C2016Du59546

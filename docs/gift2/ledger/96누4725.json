@@ -168,9 +168,7 @@
     "unconstitutional_division"
    ],
    "status": "proved",
-   "same_case_doctrine": [
-    "unconstitutional_division"
-   ]
+   "same_case_doctrine": []
   },
   {
    "id": "96누4725-2",
@@ -198,9 +196,7 @@
     "unconstitutional_division"
    ],
    "status": "proved",
-   "same_case_doctrine": [
-    "unconstitutional_division"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

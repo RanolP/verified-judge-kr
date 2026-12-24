@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세할 수 없다
 [s37] 원문: "제4조 제1항 제6호에 따라 증여세를 과세할 수 없다고 본 결론은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: limit_cb_source
+**미증명** (other): §4①6호를 막는 한계 법리는 "발행법인·인수인에게서 취득한 것이 아닌" 경우에만 걸리는데, 인수인이 아니라는 점은 목적·행위 같은 요소 판단 없이 호칭(s31)으로만 적혀 있어 전제로 받지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,31 +36,28 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소외 2 회사는 2014. 2. 11. 원고" -/
   f4 : ¬ w.directFromIssuer
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s31] 원문: "인수인으로부터 신주인수권증권을 취득한 것이 아닌 거래" -/
-  a1 : ¬ w.resellPurpose
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotChargeable w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ w.resellPurpose → NotChargeable w := by
+  intro hr0
   have nf : ¬ AcquiredFromIssuer w := by
     rintro (hd | ⟨_, hr⟩)
     · exact hf.f4 hd
-    · exact ha.a1 hr
+    · exact hr0 hr
   refine Or.inr (Or.inr ⟨by simp [hf.f1], ?_⟩)
   intro g hg h
   simp [hf.f1] at hg
   subst hg
   exact h.2 (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f2, nf⟩))))
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     grounds := [.similar], deal := .convertibleBond, viaIntermediary := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

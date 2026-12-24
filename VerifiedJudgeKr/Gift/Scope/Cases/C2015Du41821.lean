@@ -25,30 +25,23 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: limit_listing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "구 상속증여세법 제41조의3 규정을 적용하거나 유추적용할 수 없다" -/
-  f1 : w.grounds = [.listing]
   /-- [s11] 원문: "소외인으로부터 증여받은 돈으로 발기인의 지위에서 취득한 최초 발행주식" -/
-  f2 : w.founderSubscription
+  f1 : w.founderSubscription
 
-theorem holding (w : World) (hf : Findings w) : NotChargeable w := by
-  refine Or.inr (Or.inr ⟨by simp [hf.f1], ?_⟩)
-  intro g hg
-  simp [hf.f1] at hg
-  intro h
-  subst hg
-  exact h.2 hf.f2
+theorem holding (w : World) (hf : Findings w) : ¬ Holds w .listing := by
+  exact fun h => h.2 hf.f1
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    grounds := [.listing], founderSubscription := True }
+    founderSubscription := True }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

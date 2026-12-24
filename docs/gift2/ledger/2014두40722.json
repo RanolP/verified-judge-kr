@@ -148,9 +148,7 @@
     "loan_not_service"
    ],
    "status": "proved",
-   "same_case_doctrine": [
-    "loan_not_service"
-   ]
+   "same_case_doctrine": []
   },
   {
    "id": "2014두40722-2",
@@ -197,10 +195,7 @@
     "loan_not_service"
    ],
    "status": "proved",
-   "same_case_doctrine": [
-    "limit_loan",
-    "loan_not_service"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

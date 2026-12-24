@@ -38,21 +38,24 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: limit_specific_corp
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "원고의 외조부인 소외인은 2006. 2. 28. 호봉건업에 이 사건 부동산을 증여하고" -/
   f1 : w.deal = .assetToCompany
   /-- [s32] 원문: "결손금이 7,896,809원에 그치는" -/
   f2 : w.deficit = some 7896809
-  /-- [s32] 원문: "시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는 사실" -/
-  f3 : ¬ w.closed
 
-theorem holding (w : World) (hf : Findings w) : ¬ Holds w .comprehensive := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s32] 원문: "시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는 사실" -/
+  a1 : ¬ w.closed
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .comprehensive := by
   intro h
   apply h.2
   refine Or.inr (Or.inl ⟨hf.f1, ?_⟩)
   rintro (hc | ⟨d, hd, hle⟩)
-  · exact hf.f3 hc
+  · exact ha.a1 hc
   · rw [hf.f2] at hd
     cases hd
     exact absurd hle (by decide)
@@ -64,8 +67,8 @@ def model : World :=
   { World.base with
     deal := .assetToCompany, deficit := some 7896809 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

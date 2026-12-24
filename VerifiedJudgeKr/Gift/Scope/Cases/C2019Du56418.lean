@@ -40,7 +40,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "증여세를 결정·고지하였는데" -/
   f1 : w.grounds = [.publicCharity]
-  /-- [s14] 원문: "100분의 5를 초과하는 경우" -/
+  /-- [s47] 원문: "과세가액 불산입 한도 내에 있는 주식 2,000주(지분율 0.06%)" -/
   f2 : w.charityLimitBp = 500
   /-- [s12] 원문: "17,000주(지분율 0.49%)" -/
   f3 : w.contributedBp = 49

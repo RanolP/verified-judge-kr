@@ -253,21 +253,18 @@
      "prop": "¬ w.directFromIssuer"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s31",
-     "quote": "인수인으로부터 신주인수권증권을 취득한 것이 아닌 거래",
-     "prop": "¬ w.resellPurpose"
-    }
-   ],
-   "goal": "NotChargeable w",
-   "proof": "have nf : ¬ AcquiredFromIssuer w := by\n  rintro (hd | ⟨_, hr⟩)\n  · exact hf.f4 hd\n  · exact ha.a1 hr\nrefine Or.inr (Or.inr ⟨by simp [hf.f1], ?_⟩)\nintro g hg h\nsimp [hf.f1] at hg\nsubst hg\nexact h.2 (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f2, nf⟩))))",
+   "assessments": [],
    "model": "grounds := [.similar], deal := .convertibleBond, viaIntermediary := True",
    "doctrines_used": [
     "limit_cb_source"
    ],
-   "status": "proved",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "§4①6호를 막는 한계 법리는 \"발행법인·인수인에게서 취득한 것이 아닌\" 경우에만 걸리는데, 인수인이 아니라는 점은 목적·행위 같은 요소 판단 없이 호칭(s31)으로만 적혀 있어 전제로 받지 않았다.",
+   "partial": {
+    "goal": "¬ w.resellPurpose → NotChargeable w",
+    "proof": "intro hr0\nhave nf : ¬ AcquiredFromIssuer w := by\n  rintro (hd | ⟨_, hr⟩)\n  · exact hf.f4 hd\n  · exact hr0 hr\nrefine Or.inr (Or.inr ⟨by simp [hf.f1], ?_⟩)\nintro g hg h\nsimp [hf.f1] at hg\nsubst hg\nexact h.2 (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f2, nf⟩))))"
+   },
    "same_case_doctrine": [
     "limit_cb_source"
    ]

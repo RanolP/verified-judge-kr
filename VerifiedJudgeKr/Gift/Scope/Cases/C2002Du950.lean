@@ -39,7 +39,7 @@ namespace I3
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소외 2에게 양도소득세를 부과하였다가" -/
-  f1 : w.otherTaxOn = some .otherPerson
+  f1 : w.reliedTaxPayer = some .otherPerson
 
 theorem holding (w : World) (hf : Findings w) : ¬ IncomeTaxBar w := by
   simp [IncomeTaxBar, hf.f1]
@@ -49,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ IncomeTaxBar w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    otherTaxOn := some .otherPerson }
+    reliedTaxPayer := some .otherPerson }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

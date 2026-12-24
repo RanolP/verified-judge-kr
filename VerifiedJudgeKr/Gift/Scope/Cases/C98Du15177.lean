@@ -39,7 +39,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w := by
   refine ⟨.civil, by simp [hf.f1], ?_⟩
-  exact Or.inr (Or.inr (Or.inl ⟨hf.f2, ha.a1⟩))
+  exact Or.inr (Or.inr ⟨hf.f2, ha.a1⟩)
 
 #assert_no_extra_axioms holding
 

@@ -65,7 +65,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s24] 원문: "코센의 특수관계인이 된 이후인 2013. 2. 13." -/
+  /-- [s20] 원문: "코센의 최대주주가 되었고, 2012. 3. 16. 코센의 대표이사로 취임하였다" -/
   f1 : w.relatedToCounterparty
 
 theorem holding (w : World) (hf : Findings w) : ¬ PracticeException w := by

@@ -21,25 +21,26 @@ namespace I1
 
 법원의 결론: 과세할 수 없다
 [s15] 원문: "법 제2조 제3항 등에 의하여 증여세를 부과할 수 없고"
-
-이 판결이 스스로 세운 법리로 증명함: limit_specific_corp
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고의 아버지인 소외 1은 2007. 10. 19. 소외 2 회사에 이 사건 주식을 증여하였고" -/
   f1 : w.deal = .assetToCompany
   /-- [s14] 원문: "소외 2 회사는 이 사건 주식 증여일 당시 결손금이 없는 법인인 사실" -/
   f2 : w.deficit = none
-  /-- [s15] 원문: "이 사건 주식 증여는 결손금 없는 법인에 재산을 증여한 경우에 해당하고" -/
-  f3 : ¬ w.closed
 
-theorem holding (w : World) (hf : Findings w) : ¬ Holds w .comprehensive := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s15] 원문: "이 사건 주식 증여는 결손금 없는 법인에 재산을 증여한 경우에 해당하고" -/
+  a1 : ¬ w.closed
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .comprehensive := by
   intro h
   apply h.2
   refine Or.inr (Or.inl ⟨hf.f1, ?_⟩)
   rintro (hc | ⟨d, hd, hle⟩)
-  · exact hf.f3 hc
+  · exact ha.a1 hc
   · rw [hf.f2] at hd
     cases hd
 
@@ -50,8 +51,8 @@ def model : World :=
   { World.base with
     deal := .assetToCompany }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
