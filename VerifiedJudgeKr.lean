@@ -1,11 +1,6 @@
 import VerifiedJudgeKr.Basic
 import VerifiedJudgeKr.CIT52.Rules
 import VerifiedJudgeKr.CIT52.Cases
-import VerifiedJudgeKr.Gift.Scope
-import VerifiedJudgeKr.Gift.ScopeLaws
-import VerifiedJudgeKr.Gift.ScopeCalibration
-import VerifiedJudgeKr.Gift.ScopeValidation
-import VerifiedJudgeKr.Gift.ScopeHoldout
 import VerifiedJudgeKr.NTS.Refund.Rules
 import VerifiedJudgeKr.NTS.Refund.Cases
 import VerifiedJudgeKr.NTS.Limitation.Rules
@@ -124,3 +119,5 @@ import VerifiedJudgeKr.NTS.Substance.Rules
 import VerifiedJudgeKr.NTS.Substance.Cases
 import VerifiedJudgeKr.Copyright.Rules
 import VerifiedJudgeKr.Copyright.Cases
+import VerifiedJudgeKr.Gift.Scope.Rules
+import VerifiedJudgeKr.Gift.Scope.Cases
