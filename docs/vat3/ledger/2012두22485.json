@@ -178,6 +178,12 @@
      "src": "s22",
      "quote": "2009. 2. 23. 피고보조참가인에게 공급됨에 따라",
      "prop": "w.supplyYear = some 2009"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "원고는 위 대출금채무를 담보하기 위하여 2008. 6. 30. 수탁자인 케이비부동산신탁 주식회사",
+     "prop": "w.xIsSettlor = true"
     }
    ],
    "assessments": [
@@ -188,7 +194,7 @@
      "prop": "w.supplier = some .trustee"
     }
    ],
-   "model": "supplyYear := some 2009\nsupplier := some .trustee",
+   "model": "supplyYear := some 2009\nxIsSettlor := true\nsupplier := some .trustee",
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",

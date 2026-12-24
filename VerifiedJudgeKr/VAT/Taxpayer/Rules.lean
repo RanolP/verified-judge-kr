@@ -26,7 +26,7 @@ inductive Party
   | underOtherName
   /-- X와 따로 적힌 다른 사람·법인. -/
   | another
-  /-- X가 위탁자·수익자인 신탁의 수탁자. -/
+  /-- 신탁재산을 처분한 수탁자(X가 아니다). -/
   | trustee
   /-- X가 구성원인 단체(그 단체의 명의·계산). -/
   | organization
@@ -37,6 +37,8 @@ inductive Party
 structure World where
   -- 거래의 사실
   supplier : Option Party
+  /-- X가 그 공급된 재산을 맡긴 신탁의 위탁자다. -/
+  xIsSettlor : Bool
   /-- 처분이 과세한 과세기간의 연도 또는 공급 연도. 신탁 조문의 버전을 가른다. -/
   supplyYear : Option Nat
   /-- X가 공급한 재화·용역의 판매·제공 자체를 업으로 경영한다(예: 그 물품의 도매·소매업). -/
@@ -81,6 +83,7 @@ structure World where
 
 def World.base : World where
   supplier := none
+  xIsSettlor := false
   supplyYear := none
   runsSameLine := false
   runsBusiness := false
@@ -129,10 +132,11 @@ inductive Supplies (w : World) : Prop
   /-- 단체가 별개의 주체가 아니면 구성원의 공동사업이다. -/
   | joint : w.supplier = some .organization → ¬ SeparateEntity w → Supplies w
   /-- 구 제10조 제8항(법률 제15223호, 2018. 1. 1.~2021. 12. 31. 공급분): 위탁자. -/
-  | trust2018 (y : Nat) : w.supplier = some .trustee → w.supplyYear = some y → 2018 ≤ y → y < 2022 →
+  | trust2018 (y : Nat) : w.supplier = some .trustee → w.xIsSettlor = true → w.supplyYear = some y → 2018 ≤ y → y < 2022 →
       ¬ w.securityDisposal → Supplies w
   /-- 제3조 제2항·제3항(법률 제17653호, 2022. 1. 1. 이후): 위탁자가 납세의무자인 사유가 있는 경우. -/
-  | trust2022 (y : Nat) : w.supplier = some .trustee → w.supplyYear = some y → 2022 ≤ y →
+  | trust2022 (y : Nat) : w.supplier = some .trustee → w.xIsSettlor = true → w.supplyYear = some y →
+      2022 ≤ y →
       w.settlorPaysUnderSec3 → Supplies w
 
 /-! ## 사업자인가 -/

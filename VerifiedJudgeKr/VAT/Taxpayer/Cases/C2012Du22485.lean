@@ -25,10 +25,12 @@ namespace I1
 **미증명** (no_facts): 원심 인정사실(s20)에는 피고보조참가인이 누구의 처분으로 수의계약 취득을 했는지(거래행위의 주체)가 없다. 주체가 수탁자라는 것은 다툼(과세관청은 위탁자의 공급으로 봄)에 대한 s22의 판단이고, 이를 전제로 받으면 법리 한 걸음으로 결론이 되어 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "2009. 2. 23. 피고보조참가인에게 공급됨에 따라" -/
   f1 : w.supplyYear = some 2009
+  /-- [s20] 원문: "원고는 위 대출금채무를 담보하기 위하여 2008. 6. 30. 수탁자인 케이비부동산신탁 주식회사" -/
+  f2 : w.xIsSettlor = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -39,10 +41,11 @@ structure Assessments (w : World) : Prop where
 def model : World :=
   { World.base with
     supplyYear := some 2009
+    xIsSettlor := true
     supplier := some .trustee }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

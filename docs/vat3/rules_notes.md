@@ -23,7 +23,7 @@
 | `actor` | `supplier : Option Party`(누가 거래행위를 했는가)와 `Supplies`의 길 |
 | `groupEntity` | `DeemedCorporation`(인가·설립일 + 미등기 판단) 또는 평가적 `separateGroup` |
 | `premise` | 없앴다. 목표가 `Liable`/`¬ Liable`로 방향을 말한다 |
-| `trust*`, `securityDisposal` | `Supplies`의 `trust2018`·`trust2022` 길 |
+| `trust*`, `securityDisposal` | `Supplies`의 `trust2018`·`trust2022` 길. 위탁자 지위는 원자 사실 `xIsSettlor` |
 | `profit`, `registered` | 조문 요건이 아니라 필드를 두지 않았다 |
 
 가져오지 않은 옛 보정: 요건이 하나라도 인정되면 나머지를 "다툼 없음"으로 보던 것, `actor = self`만으로 사업자로 보던 것.

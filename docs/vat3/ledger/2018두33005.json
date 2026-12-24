@@ -309,17 +309,23 @@
      "src": "s44",
      "quote": "원고에게 2009년 제1기 부가가치세를 경정·고지하였다",
      "prop": "w.supplyYear = some 2009"
+    },
+    {
+     "name": "f3",
+     "src": "s41",
+     "quote": "원고를 위탁자 겸 수익자, 한국토지신탁을 수탁자로 하여",
+     "prop": "w.xIsSettlor = true"
     }
    ],
    "assessments": [],
-   "model": "supplier := some .trustee\nsupplyYear := some 2009",
+   "model": "supplier := some .trustee\nsupplyYear := some 2009\nxIsSettlor := true",
    "doctrines_used": [
     "trust_supplier"
    ],
    "status": "proved",
    "goal": "¬ Liable w",
    "proof": "refine not_liable_of_not_supplies (fun h => ?_) (by simp [hf.f1])\ncases h <;> simp_all [hf.f1, hf.f2] <;> omega",
-   "note": "f1의 `.trustee`는 X(원고)가 위탁자인 신탁의 수탁자라는 뜻이다. 그 관계는 s41의 인정사실(\"원고를 위탁자 겸 수익자, 한국토지신탁을 수탁자로 하여\")이다. f2는 처분이 과세한 과세기간이고 판결에 공급일 자체는 없다.",
+   "note": "f1의 한국토지신탁이 수탁자라는 것은 f3의 구절(s41)에 있다. f2는 처분이 과세한 과세기간이고 판결에 공급일 자체는 없다.",
    "same_case_doctrine": [
     "trust_supplier"
    ]

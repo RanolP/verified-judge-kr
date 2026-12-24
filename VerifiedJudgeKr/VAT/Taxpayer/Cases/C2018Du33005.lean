@@ -25,12 +25,14 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: trust_supplier
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s43] 원문: "한국토지신탁은 민주산업개발 주식회사(이하 ‘민주산업개발’이라 한다)에 이 사건 상업시설을 일괄매각하였고" -/
   f1 : w.supplier = some .trustee
   /-- [s44] 원문: "원고에게 2009년 제1기 부가가치세를 경정·고지하였다" -/
   f2 : w.supplyYear = some 2009
+  /-- [s41] 원문: "원고를 위탁자 겸 수익자, 한국토지신탁을 수탁자로 하여" -/
+  f3 : w.xIsSettlor = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
   refine not_liable_of_not_supplies (fun h => ?_) (by simp [hf.f1])
@@ -42,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
 def model : World :=
   { World.base with
     supplier := some .trustee
-    supplyYear := some 2009 }
+    supplyYear := some 2009
+    xIsSettlor := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
