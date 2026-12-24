@@ -241,24 +241,13 @@
     "quote": "원심의 이러한 판단은 정당하고"
    },
    "findings": [],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s31",
-     "quote": "원고는 이 사건 배당소득의 실질적인 귀속자가 CVC 아시아 등임을 알고 있었다고 보이므로",
-     "prop": "w.payerKnewRealOwner"
-    }
-   ],
-   "goal": "¬ Excused w",
-   "doctrines_used": [
-    "real_owner_diligence"
-   ],
-   "status": "proved",
-   "proof": "intro h\nexact h.1 ha.a1",
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
    "model": "",
-   "same_case_doctrine": [
-    "real_owner_diligence"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 지급자가 실질귀속자를 알았는지다. 법원의 \"알고 있었다고 보이므로\"를 전제로 받으면 순환이고, 사정에서 앎을 끌어내는 규칙이 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

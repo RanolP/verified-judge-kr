@@ -35,28 +35,8 @@ namespace I2
 법원의 결론: 처분(또는 그 쟁점 부분)은 적법하다
 [s20] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍이 가고"
 
-이 판결이 스스로 세운 법리로 증명함: real_owner_diligence
+**미증명** (rule_gap): 다툼은 지급자가 실질귀속자를 알았거나 알 수 있었는지다. 법원은 협의 경위·회사 설립 시점·원고의 자인을 종합해 알고 있었다고 본다. 사정에서 앎을 끌어내는 규칙이 없고, "알고 있었다"를 전제로 받으면 순환이다.
 -/
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s18] 원문: "원고는 이 사건 배당소득을 지급할 당시 그 실질적 귀속자가 WPEP와 WPVI라는 사실을 알고 있었다고 봄이 상당" -/
-  a1 : w.payerKnewRealOwner
-
-theorem holding (w : World) (ha : Assessments w) : ¬ Excused w := by
-  intro h
-  exact h.1 ha.a1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  World.base
-
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

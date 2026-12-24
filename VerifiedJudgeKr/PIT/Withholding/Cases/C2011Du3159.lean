@@ -48,28 +48,8 @@ namespace I3
 법원의 결론: 처분(또는 그 쟁점 부분)은 적법하다
 [s32] 원문: "원심의 이러한 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: real_owner_diligence
+**미증명** (rule_gap): 다툼은 지급자가 실질귀속자를 알았는지다. 법원의 "알고 있었다고 보이므로"를 전제로 받으면 순환이고, 사정에서 앎을 끌어내는 규칙이 없다.
 -/
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s31] 원문: "원고는 이 사건 배당소득의 실질적인 귀속자가 CVC 아시아 등임을 알고 있었다고 보이므로" -/
-  a1 : w.payerKnewRealOwner
-
-theorem holding (w : World) (ha : Assessments w) : ¬ Excused w := by
-  intro h
-  exact h.1 ha.a1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  World.base
-
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I3
 

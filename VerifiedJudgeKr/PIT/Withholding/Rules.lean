@@ -157,10 +157,6 @@ structure World where
   noticeVoid : Prop
   /-- [평가] 원천징수세액을 뺀 잔액을 지급했다는 것이 증명되었다. -/
   netPaymentProven : Prop
-  /-- [평가] 지급자가 실질귀속자가 따로 있음을 알고 있었다. -/
-  payerKnewRealOwner : Prop
-  /-- [평가] 성실하게 조사해 확보한 자료로 실질귀속자를 알 수 있었다. -/
-  realOwnerDiscoverable : Prop
   /-- [평가] 구성원이 거주지국에서 포괄적 납세의무를 진다. -/
   membersComprehensivelyLiable : Prop
   /-- [평가] 지급이 임의변제다. -/
@@ -173,8 +169,6 @@ def World.base : World where
   realManager := True
   noticeVoid := False
   netPaymentProven := False
-  payerKnewRealOwner := True
-  realOwnerDiscoverable := True
   membersComprehensivelyLiable := True
   voluntaryPayment := False
   contingentConsideration := False
@@ -273,10 +267,7 @@ def HarmlessRateError (w : World) : Prop :=
   ∃ b t s p r, w.noticeBase = some b ∧ w.noticeTax = some t ∧ w.noticeRate = some s ∧
     w.noticePriorRate = some p ∧ b * s ≠ t * 100 ∧ b * r = t * 100 ∧ p < r
 
-/-! ## 위임, 연대, 실질귀속을 몰랐던 지급자 -/
-
-/-- [법리: real_owner_diligence] 지급자는 성실히 조사해도 알 수 없었던 경우에만 실질귀속자 기준의 의무를 면한다. -/
-def Excused (w : World) : Prop := ¬ w.payerKnewRealOwner ∧ ¬ w.realOwnerDiscoverable
+/-! ## 연대 -/
 
 /-- 국세기본법 제25조 제1항: 공동사업에 관계되는 국세는 공동사업자가 연대해 납부한다. -/
 def JointLiability (w : World) : Prop := w.jointlyConducted = true

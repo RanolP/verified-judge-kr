@@ -16,7 +16,6 @@
    "JointLiability w",
    "PayerOfIncome w",
    "NoticeDefectNotInherited w",
-   "¬ Excused w",
    "GuarantorInterestDomestic w ∧ PayerOfIncome w",
    "SellerMustWithhold w",
    "ThinCapDutyArisen w",
@@ -57,7 +56,6 @@
   "JointLiability w",
   "PayerOfIncome w",
   "NoticeDefectNotInherited w",
-  "¬ Excused w",
   "SellerMustWithhold w",
   "ThinCapDutyArisen w",
   "ForfeitureIsPayment w",
@@ -94,8 +92,6 @@
   "realManager",
   "noticeVoid",
   "netPaymentProven",
-  "payerKnewRealOwner",
-  "realOwnerDiscoverable",
   "membersComprehensivelyLiable",
   "voluntaryPayment",
   "contingentConsideration"
@@ -110,7 +106,6 @@
   "DeemedDividendMain",
   "DeemedPaidOn",
   "EmbezzledSalary",
-  "Excused",
   "ExemptCapitalGain",
   "ExtinguishedBeforeDisposition",
   "ForfeitureIsPayment",
@@ -169,13 +164,6 @@
    "text": "소득금액변동통지의 하자는 당연무효가 아닌 한 징수처분에 승계되지 않는다",
    "sources": [
     "2009두14439"
-   ]
-  },
-  "real_owner_diligence": {
-   "text": "지급자가 성실히 조사해도 실질귀속자를 알 수 없었던 경우에는 그에 대한 원천징수의무를 지우지 않는다",
-   "sources": [
-    "2011두22747",
-    "2011두3159"
    ]
   },
   "unknown_creditor": {
