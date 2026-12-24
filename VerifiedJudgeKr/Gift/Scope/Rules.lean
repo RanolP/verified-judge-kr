@@ -70,6 +70,7 @@ structure World where
   saleWithoutPermit : Prop   -- 실제는 토지거래허가를 받지 않은 매매이고 등기원인만 증여
   -- 반환·이중과세·귀속
   isMoney : Prop
+  returnedToDonor : Prop     -- 증여자에게 돌려줌(제3자 양도가 아님)
   receivedDate : Date
   returnedDate : Option Date
   filingDeadline : Option Date  -- 증여세 과세표준 신고기한
@@ -138,11 +139,11 @@ def NotTaxpayer (w : World) : Prop :=
 /-- 법 §31④⑤(구 상속세법 §29의2④⑤): 금전이 아닌 재산을 신고기한부터 3월(구법은 6월) 안에 돌려주면
 증여세를 물리지 않는다. 여기서는 필요조건만 적는다: 금전이 아니고 신고기한 무렵(1년) 안에 반환. -/
 def ReturnReliefPossible (w : World) : Prop :=
-  ¬ w.isMoney ∧ ∃ d, w.returnedDate = some d ∧ d ≤ w.receivedDate + 10000
+  ¬ w.isMoney ∧ w.returnedToDonor ∧ ∃ d, w.returnedDate = some d ∧ d ≤ w.receivedDate + 10000
 
 /-- 법 §31④ 본문: 금전이 아닌 재산을 신고기한 안에 반환하면 처음부터 증여가 없다. -/
 def ReturnedWithinDeadline (w : World) : Prop :=
-  ¬ w.isMoney ∧ ∃ d dl, w.returnedDate = some d ∧ w.filingDeadline = some dl ∧ d ≤ dl
+  ¬ w.isMoney ∧ w.returnedToDonor ∧ ∃ d dl, w.returnedDate = some d ∧ w.filingDeadline = some dl ∧ d ≤ dl
 
 /-- 법 §2②(§4의2②, 구법 §29의3③): 수증자에게 소득세·법인세가 부과되는 때에는 증여세를 물리지 않는다. -/
 def IncomeTaxBar (w : World) : Prop := w.otherTaxOn = some .recipient
@@ -177,8 +178,8 @@ def OutsideIndividualLimit (w : World) : Prop :=
   (w.deal = .moneyLoan ∧ ¬ w.lenderRelated) ∨          -- §41의4 (2014두37924, 2014두40722)
   (w.deal = .assetToCompany ∧ ¬ SpecificCorpOk w) ∨      -- §41 (2013두13266 등)
   (w.deal = .listingGain ∧ w.founderSubscription) ∨    -- §41의3 (2015두40941, 2015두41821)
-  (w.deal = .convertibleBond ∧ ¬ w.relatedToMajor ∧ ¬ w.relatedToCounterparty) ∨ -- §40 (2020두53224)
-  (w.deal = .convertibleBond ∧ ¬ AcquiredFromIssuer w ∧ ¬ w.relatedToCounterparty) -- §40 (2021두44951, 2022두62208)
+  (w.deal = .convertibleBond ∧ ¬ w.relatedToMajor ∧ w.directFromIssuer) ∨ -- §40 (2020두53224)
+  (w.deal = .convertibleBond ∧ ¬ AcquiredFromIssuer w)      -- §40 (2021두44951, 2022두62208)
 
 /-! ## 근거 규정별 요건 -/
 
@@ -220,7 +221,7 @@ def World.base : World :=
     freeTitle := False, othersMoneyDeposited := False, spousePropertyMoved := False,
     presumptionRebutted := False, giftContractOnly := False, fromCoheirDivision := False,
     parentIsCounterparty := False, specialRepresentative := False, saleWithoutPermit := False,
-    isMoney := False, receivedDate := 0, returnedDate := none, filingDeadline := none,
+    isMoney := False, returnedToDonor := False, receivedDate := 0, returnedDate := none, filingDeadline := none,
     otherTaxOn := none, price := none, marketValue := none, fromRelative := False,
     muchLower := False, multiStep := False, onlyTaxPurpose := False,
     forfeitedNotReallocated := False, forfeiterHeldPct := 0, employeeOfThatCorp := False,

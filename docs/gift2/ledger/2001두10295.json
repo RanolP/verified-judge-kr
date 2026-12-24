@@ -115,7 +115,7 @@
    ],
    "assessments": [],
    "goal": "Charged w ∧ ¬ ReturnReliefPossible w",
-   "proof": "refine ⟨⟨.civil, by simp [hf.f1], Or.inl hf.f2⟩, ?_⟩\nrintro ⟨_, d, hd, hle⟩\nrw [hf.f4] at hd\ncases hd\nrw [hf.f3] at hle\nexact absurd hle (by decide)",
+   "proof": "refine ⟨⟨.civil, by simp [hf.f1], Or.inl hf.f2⟩, ?_⟩\nrintro ⟨_, _, d, hd, hle⟩\nrw [hf.f4] at hd\ncases hd\nrw [hf.f3] at hle\nexact absurd hle (by decide)",
    "model": "grounds := [.civil], freeTitle := True, receivedDate := 19921231, returnedDate := some 19960708",
    "doctrines_used": [],
    "status": "proved",

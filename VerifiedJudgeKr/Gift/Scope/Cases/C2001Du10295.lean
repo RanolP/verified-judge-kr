@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Charged w ∧ ¬ ReturnReliefPossible w := by
   refine ⟨⟨.civil, by simp [hf.f1], Or.inl hf.f2⟩, ?_⟩
-  rintro ⟨_, d, hd, hle⟩
+  rintro ⟨_, _, d, hd, hle⟩
   rw [hf.f4] at hd
   cases hd
   rw [hf.f3] at hle

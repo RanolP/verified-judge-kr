@@ -12,7 +12,8 @@
    "¬ IncomeTaxBar w",
    "¬ ReturnReliefPossible w",
    "Charged w ∧ ¬ IncomeTaxBar w",
-   "Charged w ∧ ¬ ReturnReliefPossible w"
+   "Charged w ∧ ¬ ReturnReliefPossible w",
+   "¬ PracticeException w"
   ],
   "unlawful": [
    "NotChargeable w",
@@ -27,7 +28,8 @@
   "¬ ReturnReliefPossible w",
   "¬ Holds w .comprehensive",
   "¬ Holds w .useOfService",
-  "¬ Holds w .cbOverAllot"
+  "¬ Holds w .cbOverAllot",
+  "¬ PracticeException w"
  ],
  "conclusion_ko": {
   "lawful": "과세할 수 있다(처분을 받아들인다)",
