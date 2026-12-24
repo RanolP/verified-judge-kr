@@ -42,11 +42,6 @@ import VerifiedJudgeKr.CIT.BadDebt
 import VerifiedJudgeKr.CIT.BadDebtLaws
 import VerifiedJudgeKr.CIT.BadDebtCalibration
 import VerifiedJudgeKr.CIT.BadDebtValidation
-import VerifiedJudgeKr.Gift.PublicInterest
-import VerifiedJudgeKr.Gift.PublicInterestLaws
-import VerifiedJudgeKr.Gift.PublicInterestCalibration
-import VerifiedJudgeKr.Gift.PublicInterestValidation
-import VerifiedJudgeKr.Gift.PublicInterestHoldout
 import VerifiedJudgeKr.NTS.Refund.Rules
 import VerifiedJudgeKr.NTS.Refund.Cases
 import VerifiedJudgeKr.NTS.Limitation.Rules
@@ -147,3 +142,5 @@ import VerifiedJudgeKr.CIT.Timing.Rules
 import VerifiedJudgeKr.CIT.Timing.Cases
 import VerifiedJudgeKr.Gift.CapitalDeal.Rules
 import VerifiedJudgeKr.Gift.CapitalDeal.Cases
+import VerifiedJudgeKr.Gift.PublicInterest.Rules
+import VerifiedJudgeKr.Gift.PublicInterest.Cases
