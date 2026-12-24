@@ -22,32 +22,24 @@ namespace I4
 법원의 결론: 가산세 부과가 적법하다(면제할 정당한 사유가 없다)
 [s16] 원문: "원심의 조처는 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: no_notice
+**미증명** (no_facts): 다툼: 과세유형 전환통지가 없었다는 것이 가산세를 면할 정당한 사유인가. 빠진 것: 원고에게 전환사실이 통지되지 않았다는 인정사실. s14는 "통지하지 아니하고 … 하였다 하더라도"라는 가정형이고 s15는 통지 미수령을 일반화해 말할 뿐이어서, 통지가 없었다는 전제를 두지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고가 과세특례자로 변경된 후" -/
   f1 : w.convertedToSimplified = true
-  /-- [s14] 원문: "피고가 원고에게 과세유형의 전환사실을 통지하지 아니하고" -/
-  f2 : w.transitionNoticed = some false
   /-- [s16] 원문: "신고 납부하여야 할 의무를 이행하지 아니하였다" -/
-  f3 : w.reportedShort = true
-
-theorem holding (w : World) (hf : Findings w) : NotExcusing w .noTransitionNotice := by
-  exact .noNotice hf.f1 hf.f2
-
-#assert_no_extra_axioms holding
+  f2 : w.reportedShort = true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     convertedToSimplified := true
-    transitionNoticed := some false
     reportedShort := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

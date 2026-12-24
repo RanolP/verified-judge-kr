@@ -141,29 +141,17 @@
     },
     {
      "name": "f2",
-     "src": "s14",
-     "quote": "피고가 원고에게 과세유형의 전환사실을 통지하지 아니하고",
-     "prop": "w.transitionNoticed = some false"
-    },
-    {
-     "name": "f3",
      "src": "s16",
      "quote": "신고 납부하여야 할 의무를 이행하지 아니하였다",
      "prop": "w.reportedShort = true"
     }
    ],
    "assessments": [],
-   "goal": "NotExcusing w .noTransitionNotice",
-   "proof": "exact .noNotice hf.f1 hf.f2",
-   "model": "convertedToSimplified := true\ntransitionNoticed := some false\nreportedShort := true",
-   "doctrines_used": [
-    "no_notice"
-   ],
-   "status": "proved",
-   "note": "약한 목표. 법리는 선행 판결 90누6149(1991.6.25)에도 있고 이 판결 s15도 같은 말을 한다. 처분 전체의 적법은 말하지 않는다.",
-   "same_case_doctrine": [
-    "no_notice"
-   ]
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "다툼: 과세유형 전환통지가 없었다는 것이 가산세를 면할 정당한 사유인가. 빠진 것: 원고에게 전환사실이 통지되지 않았다는 인정사실. s14는 \"통지하지 아니하고 … 하였다 하더라도\"라는 가정형이고 s15는 통지 미수령을 일반화해 말할 뿐이어서, 통지가 없었다는 전제를 두지 않았다.",
+   "model": "convertedToSimplified := true\nreportedShort := true",
+   "same_case_doctrine": []
   }
  ]
 }

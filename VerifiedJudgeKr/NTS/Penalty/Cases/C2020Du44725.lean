@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 가산세 부과가 적법하다(면제할 정당한 사유가 없다)
 [s42] 원문: "그 의무 위반을 탓할 수 없는 정당한 사유가 있다고 보기 어렵다"
 
-이 판결이 스스로 세운 법리로 증명함: own_reading
+**미증명** (rule_gap): 다툼: 조세심판원 결정이 일관되지 않았는데 면세로 스스로 해석한 것이 정당한 사유인가. 결론을 가르는 것은 "견해의 대립이 있었다고 인정할 수 있는 정도에 이르렀다고 보기는 어렵다"(s45)는 판단 하나다. 이를 전제로 받으면 목표(NotExcusing .ownInterpretation)가 그 전제를 그대로 옮긴 모양이 되어 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,24 +32,14 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이에 대한 부가가치세 신고를 하지 않았다" -/
   f2 : w.reportedShort = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s45] 원문: "세법해석상 의의로 인한 견해의 대립이 있었다고 인정할 수 있는 정도에 이르렀다고 보기는 어렵다" -/
-  a1 : ¬ w.viewConflict
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotExcusing w .ownInterpretation := by
-  exact .ownReading hf.f1 ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reportedShort := true
-    selfReadExempt := true }
+    selfReadExempt := true
+    reportedShort := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -63,7 +53,7 @@ namespace I3
 법원의 결론: 가산세 부과가 적법하다(면제할 정당한 사유가 없다)
 [s42] 원문: "그 의무 위반을 탓할 수 없는 정당한 사유가 있다고 보기 어렵다"
 
-이 판결이 스스로 세운 법리로 증명함: own_reading
+**미증명** (rule_gap): 다툼: 조세심판원 결정이 일관되지 않았는데 면세로 스스로 해석한 것이 정당한 사유인가. 결론을 가르는 것은 "견해의 대립이 있었다고 인정할 수 있는 정도에 이르렀다고 보기는 어렵다"(s45)는 판단 하나다. 이를 전제로 받으면 목표(NotExcusing .ownInterpretation)가 그 전제를 그대로 옮긴 모양이 되어 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -73,24 +63,14 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이에 대한 부가가치세 신고를 하지 않았다" -/
   f2 : w.reportedShort = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s45] 원문: "세법해석상 의의로 인한 견해의 대립이 있었다고 인정할 수 있는 정도에 이르렀다고 보기는 어렵다" -/
-  a1 : ¬ w.viewConflict
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotExcusing w .ownInterpretation := by
-  exact .ownReading hf.f1 ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reportedShort := true
-    selfReadExempt := true }
+    selfReadExempt := true
+    reportedShort := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

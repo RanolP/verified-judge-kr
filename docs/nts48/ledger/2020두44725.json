@@ -346,26 +346,12 @@
      "prop": "w.reportedShort = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s45",
-     "quote": "세법해석상 의의로 인한 견해의 대립이 있었다고 인정할 수 있는 정도에 이르렀다고 보기는 어렵다",
-     "prop": "¬ w.viewConflict",
-     "note": "s43(달리 해석할 여지가 있다고 보기 어렵다)과 같은 판단이다."
-    }
-   ],
-   "goal": "NotExcusing w .ownInterpretation",
-   "proof": "exact .ownReading hf.f1 ha.a1",
-   "model": "reportedShort := true\nselfReadExempt := true",
-   "doctrines_used": [
-    "own_reading"
-   ],
-   "status": "proved",
-   "note": "약한 목표. 판단 전제 a1 하나가 갈림을 정한다. 처분 전체의 적법은 말하지 않는다.",
-   "same_case_doctrine": [
-    "own_reading"
-   ]
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼: 조세심판원 결정이 일관되지 않았는데 면세로 스스로 해석한 것이 정당한 사유인가. 결론을 가르는 것은 \"견해의 대립이 있었다고 인정할 수 있는 정도에 이르렀다고 보기는 어렵다\"(s45)는 판단 하나다. 이를 전제로 받으면 목표(NotExcusing .ownInterpretation)가 그 전제를 그대로 옮긴 모양이 되어 순환이다.",
+   "model": "selfReadExempt := true\nreportedShort := true",
+   "same_case_doctrine": []
   },
   {
    "id": "2020두44725-3",
@@ -391,26 +377,12 @@
      "prop": "w.reportedShort = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s45",
-     "quote": "세법해석상 의의로 인한 견해의 대립이 있었다고 인정할 수 있는 정도에 이르렀다고 보기는 어렵다",
-     "prop": "¬ w.viewConflict",
-     "note": "s43(달리 해석할 여지가 있다고 보기 어렵다)과 같은 판단이다."
-    }
-   ],
-   "goal": "NotExcusing w .ownInterpretation",
-   "proof": "exact .ownReading hf.f1 ha.a1",
-   "model": "reportedShort := true\nselfReadExempt := true",
-   "doctrines_used": [
-    "own_reading"
-   ],
-   "status": "proved",
-   "note": "약한 목표. 판단 전제 a1 하나가 갈림을 정한다. 처분 전체의 적법은 말하지 않는다.",
-   "same_case_doctrine": [
-    "own_reading"
-   ]
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼: 조세심판원 결정이 일관되지 않았는데 면세로 스스로 해석한 것이 정당한 사유인가. 결론을 가르는 것은 \"견해의 대립이 있었다고 인정할 수 있는 정도에 이르렀다고 보기는 어렵다\"(s45)는 판단 하나다. 이를 전제로 받으면 목표(NotExcusing .ownInterpretation)가 그 전제를 그대로 옮긴 모양이 되어 순환이다.",
+   "model": "selfReadExempt := true\nreportedShort := true",
+   "same_case_doctrine": []
   }
  ]
 }
