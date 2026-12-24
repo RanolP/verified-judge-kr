@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: absorb, whole_year
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고의 이 사건 소 중 양도차익예정결정의 취소를 구하는 부분" -/
   f1 : w.act = some (.determination .first)
@@ -35,9 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.first.objects = [1]
   /-- [s11] 원문: "위 토지 모두에 대한 양도소득세의 과세표준 및 세액을 산출하여 1996년 귀속 양도소득세를 증액결정하여 부과·고지" -/
   f4 : w.second.objects = [1, 2]
+  /-- [s11] 원문: "원고가 1996. 4. 4. 부산 강서구" -/
+  f5 : w.first.year = some 1996
+  /-- [s11] 원문: "1996년 귀속 양도소득세를 증액결정" -/
+  f6 : w.second.year = some 1996
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact .absorbed hf.f1 (.wholeYear hf.f2 (by simp [hf.f3]) (by simp [hf.f3, hf.f4]))
+  exact .absorbed hf.f1 (.wholeYear 1996 hf.f2 hf.f5 hf.f6 (by simp [hf.f3]) (by simp [hf.f3, hf.f4]))
 
 #assert_no_extra_axioms holding
 
@@ -46,11 +50,11 @@ def model : World :=
   { World.base with
     act := some (.determination .first)
     firstProvisional := some true
-    first := { objects := [1] }
-    second := { objects := [1, 2] } }
+    first := { objects := [1], year := some 1996 }
+    second := { objects := [1, 2], year := some 1996 } }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

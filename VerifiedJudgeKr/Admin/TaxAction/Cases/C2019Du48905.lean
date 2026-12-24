@@ -32,8 +32,13 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "일본에서 공기압 전송용 밸브를 생산하여 우리나라에 수출하고 있다" -/
   f2 : w.plaintiffExporter = some true
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact .noDirectEffect (.tariffRateRule hf.f1 hf.f2)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s24] 원문: "이 사건 시행규칙은 덤핑물품의 수출 또는 수입행위를 규제하거나 외국 수출자와 국내 수입자 사이의 덤핑물품에 관한 법률관계를 규율하지 않는다" -/
+  a1 : ¬ w.regulatesTrade
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
+  exact .noDirectEffect (.tariffRateRule hf.f1 hf.f2 ha.a1)
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +48,8 @@ def model : World :=
     act := some .dutyRateRule
     plaintiffExporter := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

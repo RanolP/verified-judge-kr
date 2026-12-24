@@ -136,6 +136,19 @@
      "quote": "위 토지 모두에 대한 양도소득세의 과세표준 및 세액을 산출하여 1996년 귀속 양도소득세를 증액결정하여 부과·고지",
      "prop": "w.second.objects = [1, 2]",
      "name": "f4"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "원고가 1996. 4. 4. 부산 강서구",
+     "prop": "w.first.year = some 1996",
+     "note": "양도일 1996. 4. 4.의 연도를 귀속연도로 읽었다(양도소득세는 양도한 해의 과세기간에 귀속)."
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "1996년 귀속 양도소득세를 증액결정",
+     "prop": "w.second.year = some 1996"
     }
    ],
    "assessments": [],
@@ -143,10 +156,10 @@
     "absorb",
     "whole_year"
    ],
-   "model": "act := some (.determination .first)\nfirstProvisional := some true\nfirst := { objects := [1] }\nsecond := { objects := [1, 2] }",
+   "model": "act := some (.determination .first)\nfirstProvisional := some true\nfirst := { objects := [1], year := some 1996 }\nsecond := { objects := [1, 2], year := some 1996 }",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "exact .absorbed hf.f1 (.wholeYear hf.f2 (by simp [hf.f3]) (by simp [hf.f3, hf.f4]))",
+   "proof": "exact .absorbed hf.f1 (.wholeYear 1996 hf.f2 hf.f5 hf.f6 (by simp [hf.f3]) (by simp [hf.f3, hf.f4]))",
    "note": "과세대상 식별번호 1은 1996. 4. 4. 양도분(10필지), 2는 1996. 7. 5. 양도분. s11의 \"위 토지 모두\"가 둘을 가리킨다.",
    "same_case_doctrine": [
     "absorb",

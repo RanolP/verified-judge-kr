@@ -87,8 +87,10 @@ structure Det where
   amount : Option Nat := none
   /-- 납세고지서 등으로 납세자에게 통지했는가. -/
   noticed : Option Bool := none
-  /-- 과세대상의 식별번호(양도 물건, 지분 부분, 귀속연도 등). -/
+  /-- 과세대상의 식별번호(양도 물건, 지분 부분 등). -/
   objects : List Nat := []
+  /-- 귀속 과세연도. -/
+  year : Option Nat := none
   deriving Repr, DecidableEq
 
 structure World where
@@ -148,6 +150,8 @@ structure World where
   plaintiffExporter : Option Bool := none
   -- [평가] 재결 자체에 고유한 위법이 있다.
   ownDefect : Prop := False
+  -- [평가] 다투는 법령이 덤핑물품의 수출·수입행위를 규제하거나 수출자와 수입자 사이의 법률관계를 규율한다.
+  regulatesTrade : Prop := False
 
 def World.base : World := {}
 
@@ -158,7 +162,8 @@ inductive Raises (w : World) : Prop where
   /-- 세액을 늘려 다시 결정했다. -/
   | stated (h : w.secondRaises = some true)
   /-- [법리 2000두10083] 예정결정의 과세대상을 포함한 같은 과세연도 전체에 대한 부과는 증액경정이다. -/
-  | wholeYear (hp : w.firstProvisional = some true) (hn : w.first.objects ≠ [])
+  | wholeYear (y : Nat) (hp : w.firstProvisional = some true)
+      (h1 : w.first.year = some y) (h2 : w.second.year = some y) (hn : w.first.objects ≠ [])
       (hc : ∀ o ∈ w.first.objects, o ∈ w.second.objects)
   /-- [법리 97누16329] 차액만 고지해도 증액경정이고, 고지서의 객관적 의미대로 효력이 난다.
   통지되지 않은 중간 결정은 처분이 아니므로 고지한 추가분은 먼저 결정에 더해진다. -/
@@ -180,9 +185,12 @@ def SeparateUnits (w : World) : Prop :=
 
 /-- 그 행위만으로는 원고의 권리의무가 바뀌지 않는다. -/
 inductive NoDirectEffect (w : World) : Prop where
-  /-- 관세는 수입물품에 부과하고(관세법 제14조) 납세의무자는 수입한 화주다(제19조 제1항). [법리 2019두48905]
-  덤핑방지관세의 물품·공급자·세율을 정한 부령(제51조)은 과세요건을 정할 뿐이어서 수출자에게는 직접 변동이 없다. -/
+  /-- [법리 2019두48905] 다른 집행행위 없이 그 자체로 권리의무를 바꾸지 않는 법령(2005두15168)을 덤핑방지관세율
+  부령에 맞춘 것이다. 관세는 수입물품에 부과하고(관세법 제14조) 납세의무자는 수입한 화주이며(제19조 제1항) 신고 또는
+  부과고지로 확정되므로(제38조·제39조), 물품·공급자·세율을 정한 부령(제51조)은 수출자에게 납세의무를 지우지 않는다.
+  그 부령이 수출·수입행위나 수출자와 수입자 사이의 법률관계를 따로 규율하지 않아야 한다. -/
   | tariffRateRule (ha : w.act = some .dutyRateRule) (hp : w.plaintiffExporter = some true)
+      (hr : ¬ w.regulatesTrade)
 
 /-! ## 대상이 될 수 없는 근거 -/
 
@@ -197,7 +205,8 @@ inductive Barred (w : World) : Prop where
   /-- [법리 95누8904] 증액과 감액을 함께 해 전체 세액이 줄었으면 증액된 부분만 떼어 다툴 소의 이익이 없다. -/
   | raisedItemOfDecrease (ha : w.act = some (.determination .second)) (hf : w.secondForm = some .correction)
       (hl : Lowers w) (ho : w.onlyRaisedItem = some true)
-  /-- 통지되지 않은 결정은 처분으로 존재하지 않는다(국세징수법 제9조의 납세고지, [법리] 84누134·90누6903). -/
+  /-- 통지되지 않은 결정은 처분으로 존재하지 않는다(송달해야 효력이 생긴다: 국세기본법 제12조 제1항, 납세고지:
+  국세징수법 제9조. [법리] 84누134·90누6903). -/
   | unnotified (which : Which) (ha : w.act = some (.determination which))
       (hn : (match which with | .first => w.first.noticed | .second => w.second.noticed) = some false)
   /-- [법리 93누10316 전합] 연대납세의무자별 명세서를 붙인 납세고지서의 총세액은 징수세액의 표시일 뿐이고
@@ -256,7 +265,7 @@ inductive Reviewable (w : World) : Prop where
   /-- 국세징수법 제81조 제1항 제3호, 시행령 제79조: 담보권자에게 배분할 공법상 의무. [법리 92누7580] -/
   | distribution (ha : w.act = some .refusalReply) (hq : w.request = some .distribution)
       (hs : w.securedCreditor = some true) (hr : w.refused = some true)
-  /-- 구 국세기본법(법률 3471호, 1981. 12. 31. 개정) 제45조 제1항·제2항: 환급세액을 늘리는 수정신고는 조사해
+  /-- 구 국세기본법 제45조 제1항·제2항(법률 3199호와 3471호의 문언이 같다): 환급세액을 늘리는 수정신고는 조사해
   60일 안에 통지해야 한다. [법리 83누112] 그 거부는 소로 다툴 수 있다. -/
   | refundAmendedReturn (ha : w.act = some .refusalReply) (hq : w.request = some .refundAmendedReturn)
       (hp : w.withinAmendPeriod = some true) (hr : w.refused = some true)

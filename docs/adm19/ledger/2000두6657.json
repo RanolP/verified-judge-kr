@@ -221,9 +221,7 @@
    "goal": "RemainderReviewable w",
    "proof": "exact ⟨hf.f1, hf.f2, .amounts 6461460 2844810 hf.f3 hf.f4 (by decide), 2844810, hf.f4, by decide⟩",
    "note": "s7의 인정사실은 원심 것이고 대법원은 감액경정의 효력 판단만 달리했다(금액·날짜는 다투지 않음).",
-   "same_case_doctrine": [
-    "decrease_not_target"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

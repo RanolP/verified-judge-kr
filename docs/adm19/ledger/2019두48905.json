@@ -191,17 +191,25 @@
      "name": "f2"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s24",
+     "quote": "이 사건 시행규칙은 덤핑물품의 수출 또는 수입행위를 규제하거나 외국 수출자와 국내 수입자 사이의 덤핑물품에 관한 법률관계를 규율하지 않는다",
+     "prop": "¬ w.regulatesTrade"
+    }
+   ],
    "doctrines_used": [
     "rate_rule"
    ],
    "model": "act := some .dutyRateRule\nplaintiffExporter := some true",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "exact .noDirectEffect (.tariffRateRule hf.f1 hf.f2)",
+   "proof": "exact .noDirectEffect (.tariffRateRule hf.f1 hf.f2 ha.a1)",
    "same_case_doctrine": [
     "rate_rule"
-   ]
+   ],
+   "note": "일반 법리(s10)는 '다른 집행행위의 매개 없이 직접 변동을 초래하지 않는 법령'까지다. 집행행위가 필요하다는 것(s21)은 관세법 제38조·제39조에서, 납세의무자가 수출자가 아니라는 것(s23)은 제19조에서 규칙에 담고, 부령의 내용에 대한 이 법원의 판단(s24)은 전제로 받는다."
   }
  ]
 }

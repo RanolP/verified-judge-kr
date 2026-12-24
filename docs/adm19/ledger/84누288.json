@@ -145,9 +145,7 @@
    "goal": "Reviewable w ∧ Barred { w with act := some (.determination .first) }",
    "proof": "exact ⟨.increase hf.f1 (.stated hf.f2), .absorbed rfl (.stated hf.f2)⟩",
    "note": "목표의 뒤 절반은 다투는 행위를 당초 처분(first)으로 바꾸면 부적법하다는 것이다. 증액경정처분이 대상이라는 것만으로는 어느 견해에서도 성립해 약한 목표가 된다.",
-   "same_case_doctrine": [
-    "absorb"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

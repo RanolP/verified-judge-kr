@@ -167,9 +167,7 @@
    "goal": "Barred w",
    "proof": "exact .totalOnSlip 8080326326 hf.f1 hf.f2 hf.f3 hf.f4",
    "note": "상고이유가 아니라 직권 판단이다. s8은 93누10316 전합을 따른다.",
-   "same_case_doctrine": [
-    "total_on_slip"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }
