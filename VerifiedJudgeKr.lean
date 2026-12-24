@@ -44,11 +44,6 @@ import VerifiedJudgeKr.NTS.SubstanceLaws
 import VerifiedJudgeKr.NTS.SubstanceCalibration
 import VerifiedJudgeKr.NTS.SubstanceValidation
 import VerifiedJudgeKr.NTS.SubstanceHoldout
-import VerifiedJudgeKr.LocalTax.PropertyTaxpayer
-import VerifiedJudgeKr.LocalTax.PropertyTaxpayerLaws
-import VerifiedJudgeKr.LocalTax.PropertyTaxpayerCalibration
-import VerifiedJudgeKr.LocalTax.PropertyTaxpayerValidation
-import VerifiedJudgeKr.LocalTax.PropertyTaxpayerHoldout
 import VerifiedJudgeKr.CIT.Disposition
 import VerifiedJudgeKr.CIT.DispositionLaws
 import VerifiedJudgeKr.CIT.DispositionCalibration
@@ -193,3 +188,5 @@ import VerifiedJudgeKr.NTS.Audit.Rules
 import VerifiedJudgeKr.NTS.Audit.Cases
 import VerifiedJudgeKr.LocalTax.PropertyClass.Rules
 import VerifiedJudgeKr.LocalTax.PropertyClass.Cases
+import VerifiedJudgeKr.LocalTax.PropertyTaxpayer.Rules
+import VerifiedJudgeKr.LocalTax.PropertyTaxpayer.Cases
