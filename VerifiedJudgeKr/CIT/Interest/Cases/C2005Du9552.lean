@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s20] 원문: "제18조의3 제2항 제1호에서 정한 ‘다른 법인의 주식’에 해당한다"
 
-이 판결이 스스로 세운 법리로 증명함: bonus_share
+**미증명** (rule_gap): 다툼은 재평가한 무상주에 장부가액이 있는지인데 bookValue := 재평가액이 그 판단 자체다(결론이 필드 값에 숨음). 재평가차액을 장부가액으로 보는 자산재평가 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,11 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "원고가 보유하던 엘지칼텍스 주식회사의 위 무상주" -/
   a1 : w.beneficialOwner
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CountedShare w := by
-  exact ⟨ha.a1, Or.inl ⟨5790000000, hf.f1, by omega⟩⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -118,13 +118,10 @@
     "src": "s10",
     "quote": "비업무용 부동산에 해당하지 아니한다고 판단하였는바, 원심의 위와 같은 판단은 앞서 본 법리에 비추어 정당하다"
    },
-   "status": "proved",
-   "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact h.2.2.2.2.2.1 ⟨hf.f1, ha.a1⟩",
+   "status": "unproved",
    "model": "noMinimumAreaRule := false\nmandatoryHolding := True",
-   "doctrines_used": [
-    "substantive_holding"
-   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "'의무적으로 확보하지 않으면 안 되는 범위'라는 법원의 결론을 mandatoryHolding으로, 그 문장의 일부를 noMinimumAreaRule = false로 받아야 성립한다(순환). 인가 조건에 따른 의무 보유를 끌어내는 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

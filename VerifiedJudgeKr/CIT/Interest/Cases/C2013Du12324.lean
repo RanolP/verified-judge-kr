@@ -36,16 +36,19 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "이 사건 각 토지를 업무에 사용한 것으로 볼 수 없다" -/
   f4 : w.ground = .unused
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "변경된 도시계획조례나 이 사건 변경고시에 의하여 건축이 금지되는 규모의 사옥을 신축할 목적이 있었다거나 이 사건 각 토지를 업무에 사용하기 위한 진지한 노력을 다하였다고 볼 수 없으므로" -/
-  a1 : ¬ w.blocksPurpose
   /-- [s17] 원문: "이 사건 각 토지를 업무에 사용한 것으로 볼 수 없다" -/
   a2 : ¬ w.directlyUsed
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.directlyUsed ∧ ¬ Restricted w := by
-  exact ⟨ha.a2, fun h => ha.a1 h.2.1⟩
+  exact ⟨ha.a2, by
+    rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩
+    rw [hf.f1, Option.some.injEq] at h1
+    rw [hf.f2, Option.some.injEq] at h2
+    subst h1 h2
+    exact absurd h4 (by decide)⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -60,7 +63,7 @@ def model : World :=
     directlyUsed := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

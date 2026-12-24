@@ -188,17 +188,12 @@
     "src": "s20",
     "quote": "제18조의3 제2항 제1호에서 정한 ‘다른 법인의 주식’에 해당한다"
    },
-   "status": "proved",
-   "goal": "CountedShare w",
-   "proof": "exact ⟨ha.a1, Or.inl ⟨5790000000, hf.f1, by omega⟩⟩",
+   "status": "unproved",
    "model": "bookValue := some 5790000000\nbeneficialOwner := True",
    "note": "당초 장부가액 0인 무상주의 재평가차액이 장부가액이 된다는 판단(s17, s20)에 따라 재평가액을 장부가액으로 옮겼다.",
-   "doctrines_used": [
-    "bonus_share"
-   ],
-   "same_case_doctrine": [
-    "bonus_share"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 재평가한 무상주에 장부가액이 있는지인데 bookValue := 재평가액이 그 판단 자체다(결론이 필드 값에 숨음). 재평가차액을 장부가액으로 보는 자산재평가 규칙이 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

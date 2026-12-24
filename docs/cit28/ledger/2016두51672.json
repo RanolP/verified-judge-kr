@@ -148,10 +148,6 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "업무 미사용·사용 제한 없음·정당한 사유 없음의 판단은 있으나, 유예기간이 지났다는 인정·판단 구절도, 취득일과 사업연도도 없다(s1-s18 전부 확인).",
-   "partial": {
-    "goal": "¬ w.directlyUsed ∧ ¬ Restricted w ∧ ¬ w.justified",
-    "proof": "exact ⟨ha.a1, fun h => by have := h.1; simp [ha.a2] at this, ha.a3⟩"
-   },
    "model": "ground := .unused\ndirectlyUsed := False\nrestriction := none\njustified := False",
    "same_case_doctrine": []
   }

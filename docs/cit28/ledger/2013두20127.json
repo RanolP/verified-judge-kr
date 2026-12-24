@@ -183,16 +183,11 @@
     "src": "s19",
     "quote": "지급이자를 손금에 불산입한 부분이 위법하다고 판단한 것은 정당하고"
    },
-   "status": "proved",
-   "goal": "¬ LoanTarget w",
-   "proof": "intro h\nexact ha.a1 (by have := h.1.2.1; simpa [LendingLike, hf.f1] using this)",
+   "status": "unproved",
    "model": "pay := .price\nloanSubstance := False",
-   "doctrines_used": [
-    "direct_loan_only"
-   ],
-   "same_case_doctrine": [
-    "direct_loan_only"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼인 '자금의 대여가 아니다'를 ¬loanSubstance 전제로 받아야 성립한다(순환). 자기주식 매매대금의 실질을 사실에서 끌어내는 규칙이 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

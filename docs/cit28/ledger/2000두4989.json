@@ -184,23 +184,16 @@
      "prop": "w.ground = .excessLand"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "그 명의로 소유권이전등기를 경료하여 실질적으로 이를 사용·수익할 수 있었던",
-     "prop": "w.titleValid"
-    }
-   ],
+   "assessments": [],
    "conclusion": {
     "src": "s14",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
    "status": "proved",
-   "goal": "Held w ∧ RealtyBody w",
-   "proof": "exact ⟨ha.a1, by simp [RealtyBody, hf.f4]; exact ⟨66116, hf.f2, 27671, hf.f3, by omega⟩⟩",
+   "goal": "RealtyBody w",
+   "proof": "simp [RealtyBody, hf.f4]\nexact ⟨66116, hf.f2, 27671, hf.f3, by omega⟩",
    "model": "acquired := some 19930820\narea := some 66116\nbaseArea := some 27671\nground := .excessLand\ntitleValid := True",
-   "note": "면적은 ㎡ 소수점 아래를 버렸다.",
+   "note": "면적은 ㎡ 소수점 아래를 버렸다. 다툼 가운데 기준면적 초과만 본다. 매매계약 합의해제 뒤에도 반환 전까지 보유한 것인지는 Held(titleValid)의 판단을 전제로 받지 않고 목표에서 뺐다.",
    "same_case_doctrine": []
   },
   {
@@ -235,10 +228,10 @@
     "src": "s24",
     "quote": "원심의 위와 같은 사실인정과 판단은 정당하고"
    },
-   "status": "proved",
-   "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact h.2.2.2.2.1 ⟨hf.f1, ha.a1, 1995, hf.f2, by omega⟩",
+   "status": "unproved",
    "model": "ground := .unused\nfiscalYear := some 1995\njustified := True",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼인 '정당한 사유'를 전제로 받아야 성립한다(순환). 토지 일부 반환·착공 노력에서 정당한 사유를 끌어내는 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

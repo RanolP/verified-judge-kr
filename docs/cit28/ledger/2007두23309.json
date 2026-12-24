@@ -323,14 +323,11 @@
     "src": "s32",
     "quote": "원고가 정당한 사유 없이 공사대금 등의 회수를 지연하였다고 보기 어렵다"
    },
-   "status": "proved",
-   "goal": "¬ LoanTarget w",
-   "proof": "intro h\nexact (by simp [LendingLike, hf.f1, ha.a1] : ¬ LendingLike w) h.1.2.1",
+   "status": "unproved",
    "model": "pay := .uncollected\ndelayJustified := True",
    "note": "결론의 범위는 시행사의 변제자력(분양수입)을 넘는 부분에 한한다.",
-   "doctrines_used": [
-    "delayed_collection"
-   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "'변제자력 초과분까지 지연했다고 보기 어렵다'는 일부 금액에 관한 판단을 delayJustified 전체로 바꿔 받아야 성립한다(순환). 채무자의 변제자력에 따른 범위를 담는 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s15] 원문: "원심의 판단 잘못은 판결 결과에 아무런 영향이 없다"
+
+**미증명** (rule_gap): 두 다툼(주업 간주, 의무보유 최소면적)의 법원 결론을 그대로 ¬mainLine, noMinimumAreaRule 전제로 받아야 성립한다(순환). 구분경리와 체육시설법령의 면적 규정을 담는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,11 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "원고는 골프장업을 주업으로 보는 데 필요한 구분경리의 요건을 갖추지 못하였다" -/
   a1 : ¬ w.mainLine
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w ∧ ¬ MandatoryArea w := by
-  exact ⟨by simp [RealtyBody, hf.f1, ha.a1], by simp [MandatoryArea, hf.f2]⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

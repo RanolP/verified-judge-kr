@@ -169,11 +169,11 @@
     "src": "s15",
     "quote": "원심의 판단 잘못은 판결 결과에 아무런 영향이 없다"
    },
-   "status": "proved",
-   "goal": "RealtyBody w ∧ ¬ MandatoryArea w",
-   "proof": "exact ⟨by simp [RealtyBody, hf.f1, ha.a1], by simp [MandatoryArea, hf.f2]⟩",
+   "status": "unproved",
    "model": "ground := .golf\nnoMinimumAreaRule := true\nmainLine := False",
    "note": "주업 판단은 부칙 제6조의 주업 간주(구분경리) 배척 문장에서 받았다. 최소면적 규정 부존재는 상급심이 수긍한(s20) 원심의 법령 해석이다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "두 다툼(주업 간주, 의무보유 최소면적)의 법원 결론을 그대로 ¬mainLine, noMinimumAreaRule 전제로 받아야 성립한다(순환). 구분경리와 체육시설법령의 면적 규정을 담는 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

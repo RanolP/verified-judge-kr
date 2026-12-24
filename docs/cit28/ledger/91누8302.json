@@ -136,10 +136,6 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "조선견직이 특수관계 있는 자라는 인정·판단 구절이 없다(s7은 \"계열회사\"라고만 한다).",
-   "partial": {
-    "goal": "LendingLike w ∧ ¬ w.businessRelated",
-    "proof": "exact ⟨by simp [LendingLike, hf.f1], ha.a1⟩"
-   },
    "model": "pay := .lending\nbusinessRelated := False",
    "doctrines_used": [
     "quasi_loan"
@@ -178,8 +174,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "조선견직이 특수관계 있는 자라는 인정·판단 구절이 없다(s7은 \"계열회사\"라고만 한다).",
    "partial": {
-    "goal": "LendingLike w ∧ ¬ w.businessRelated",
-    "proof": "exact ⟨by simp [LendingLike, hf.f1], ha.a1⟩"
+    "goal": "LendingLike w",
+    "proof": "simp [LendingLike, hf.f1]"
    },
    "model": "pay := .paidForAnother\nbusinessRelated := False",
    "doctrines_used": [

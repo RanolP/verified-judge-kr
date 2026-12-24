@@ -35,12 +35,6 @@ structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "원고의 목적사업 내지 영업내용에 비추어 볼 때 이러한 채권들은 모두 업무와 관련없이" -/
   a1 : ¬ w.businessRelated
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LendingLike w ∧ ¬ w.businessRelated := by
-  exact ⟨by simp [LendingLike, hf.f1], ha.a1⟩
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
@@ -76,8 +70,8 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.businessRelated
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LendingLike w ∧ ¬ w.businessRelated := by
-  exact ⟨by simp [LendingLike, hf.f1], ha.a1⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LendingLike w := by
+  simp [LendingLike, hf.f1]
 
 #assert_no_extra_axioms partial_holding
 

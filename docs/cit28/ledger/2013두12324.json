@@ -156,12 +156,6 @@
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s12",
-     "quote": "변경된 도시계획조례나 이 사건 변경고시에 의하여 건축이 금지되는 규모의 사옥을 신축할 목적이 있었다거나 이 사건 각 토지를 업무에 사용하기 위한 진지한 노력을 다하였다고 볼 수 없으므로",
-     "prop": "¬ w.blocksPurpose"
-    },
-    {
      "name": "a2",
      "src": "s17",
      "quote": "이 사건 각 토지를 업무에 사용한 것으로 볼 수 없다",
@@ -177,7 +171,7 @@
    "unproved_reason": "유예기간(취득일부터 5년)이 문제된 사업연도 전에 지났음을 정하려면 사업연도가 필요한데 판결문 어디에도 문제된 사업연도가 없고, \"유예기간이 지났다\"는 판단 구절도 없다. 제한 제외사유 배척(취득 전 조례 변경, 목적 불인정)과 미사용은 부분 증명했다.",
    "partial": {
     "goal": "¬ w.directlyUsed ∧ ¬ Restricted w",
-    "proof": "exact ⟨ha.a2, fun h => ha.a1 h.2.1⟩"
+    "proof": "exact ⟨ha.a2, by\n  rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f2, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)⟩"
    },
    "model": "acquired := some 20030902\nrestrictedFrom := some 20030725\ndisposed := some 20090107\nground := .unused\nblocksPurpose := False\ndirectlyUsed := False",
    "doctrines_used": [

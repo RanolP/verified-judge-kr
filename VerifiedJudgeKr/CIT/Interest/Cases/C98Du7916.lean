@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s12] 원문: "원심의 위와 같은 판단은 앞서 본 법리에 따른 것으로서 정당하고"
+
+**미증명** (rule_gap): 휴양시설업용 토지의 본문 요건이 ¬mainLine뿐이라 다툼인 주업 판정을 전제로 받으면 결론이 그대로 나온다(순환). 수입금액이 없어 주업 기준(구 규칙 제18조 제10항)을 계산하지 못한다. 건설 중 사용이 있어도 해당한다는 점은 규칙이 담는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -32,12 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "전문휴양업·종합휴양업 등의 사업을 주업으로 하는 법인이라고 할 수 없으므로" -/
   a1 : ¬ w.mainLine
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w := by
-  simp only [RealtyBody, hf.f1]
-  exact ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -410,16 +410,11 @@
     "src": "s27",
     "quote": "위와 같은 원심의 판단은 정당하고"
    },
-   "status": "proved",
-   "goal": "ProvisionalPayment w",
-   "proof": "exact ⟨ha.a1, by simp [LendingLike, hf.f1, ha.a2], ha.a3⟩",
+   "status": "unproved",
    "model": "pay := .prepayment\nrelated := True\nloanSubstance := True\nbusinessRelated := False",
-   "doctrines_used": [
-    "quasi_loan"
-   ],
-   "same_case_doctrine": [
-    "quasi_loan"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "가지급금 요건(특수관계·대여 실질·업무무관)을 법원의 결론 문장에서 그대로 전제로 받아야 성립한다(순환). 업무관련성을 거래 경위에서 끌어내는 규칙과 어휘가 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

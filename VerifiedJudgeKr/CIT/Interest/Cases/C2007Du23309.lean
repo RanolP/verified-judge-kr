@@ -49,6 +49,8 @@ namespace I2
 
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s32] 원문: "원고가 정당한 사유 없이 공사대금 등의 회수를 지연하였다고 보기 어렵다"
+
+**미증명** (rule_gap): '변제자력 초과분까지 지연했다고 보기 어렵다'는 일부 금액에 관한 판단을 delayJustified 전체로 바꿔 받아야 성립한다(순환). 채무자의 변제자력에 따른 범위를 담는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -60,12 +62,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s32] 원문: "화양건업의 변제자력을 넘는 부분에 대해서까지 원고가 정당한 사유 없이 공사대금 등의 회수를 지연하였다고 보기 어렵다" -/
   a1 : w.delayJustified
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LoanTarget w := by
-  intro h
-  exact (by simp [LendingLike, hf.f1, ha.a1] : ¬ LendingLike w) h.1.2.1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

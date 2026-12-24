@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s42] 원문: "건설비 상당의 채권을 보유하고 있음을 전제로 지급이자를 손금불산입하고 인정이자를 익금산입한 부분은 위법하다"
 
-이 판결이 스스로 세운 법리로 증명함: claim_held
+**미증명** (rule_gap): 다툼인 '채권을 보유한다고 볼 수 없다'를 claimAbsent 전제로 받아야 성립한다(순환). 채권 귀속을 사실에서 끌어내는 규칙이 없다. 채권 보유가 전제라는 법리는 NoClaim에 있다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,12 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s41] 원문: "원고가 국가에 대하여 이 사건 철도역사에 관한 건설비 상당의 채권을 보유하고 있다고 볼 수 없다" -/
   a1 : w.claimAbsent
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LoanTarget w := by
-  intro h
-  exact h.2.2 ⟨hf.f1, ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

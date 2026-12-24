@@ -107,10 +107,6 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "예치가 자금의 대여(또는 그에 준하는 것)인지를 정하는 규칙이 없고, 판결문은 예치를 대여로 보는 별도 판단 없이 \"가지급금에 해당\"(결론)만 말한다. 결론 구절을 판단 전제로 받으면 순환이라 받지 않았다.",
-   "partial": {
-    "goal": "w.related ∧ ¬ w.businessRelated",
-    "proof": "exact ⟨ha.a1, ha.a2⟩"
-   },
    "model": "pay := .deposit\nrelated := True\nbusinessRelated := False",
    "same_case_doctrine": []
   }

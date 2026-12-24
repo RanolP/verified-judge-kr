@@ -143,11 +143,11 @@
     "src": "s12",
     "quote": "원심의 위와 같은 판단은 앞서 본 법리에 따른 것으로서 정당하고"
    },
-   "status": "proved",
-   "goal": "RealtyBody w",
-   "proof": "simp only [RealtyBody, hf.f1]\nexact ha.a1",
+   "status": "unproved",
    "model": "ground := .resort\nmainLine := False",
    "note": "건설 중이라 사용하고 있어도 해당한다는 점은 resort 호의 본문 요건이 직접 사용을 묻지 않는 것으로 담겼다. 주업 판정(s17, 민속촌은 별개 사업)은 수입금액이 없어 판단 전제로 받았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "휴양시설업용 토지의 본문 요건이 ¬mainLine뿐이라 다툼인 주업 판정을 전제로 받으면 결론이 그대로 나온다(순환). 수입금액이 없어 주업 기준(구 규칙 제18조 제10항)을 계산하지 못한다. 건설 중 사용이 있어도 해당한다는 점은 규칙이 담는다.",
    "same_case_doctrine": []
   }
  ]

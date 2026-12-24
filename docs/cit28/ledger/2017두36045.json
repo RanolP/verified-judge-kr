@@ -278,17 +278,12 @@
     "src": "s42",
     "quote": "건설비 상당의 채권을 보유하고 있음을 전제로 지급이자를 손금불산입하고 인정이자를 익금산입한 부분은 위법하다"
    },
-   "status": "proved",
-   "goal": "¬ LoanTarget w",
-   "proof": "intro h\nexact h.2.2 ⟨hf.f1, ha.a1⟩",
+   "status": "unproved",
    "model": "pay := .uncollected\nclaimAbsent := True",
    "note": "f1은 피고가 문제삼은 거래 형태(처분사유, s14)를 옮긴 것이고 회수 지연이 인정되었다는 뜻이 아니다.",
-   "doctrines_used": [
-    "claim_held"
-   ],
-   "same_case_doctrine": [
-    "claim_held"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼인 '채권을 보유한다고 볼 수 없다'를 claimAbsent 전제로 받아야 성립한다(순환). 채권 귀속을 사실에서 끌어내는 규칙이 없다. 채권 보유가 전제라는 법리는 NoClaim에 있다.",
+   "same_case_doctrine": []
   }
  ]
 }
