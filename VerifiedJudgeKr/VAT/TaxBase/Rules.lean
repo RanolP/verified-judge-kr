@@ -118,6 +118,11 @@ structure World where
   statedSeparately : Option Bool
   /-- 공급자가 자기 수입금액으로 계상했다. -/
   bookedAsRevenue : Option Bool
+  /-- 봉사료를 종업원에게 지급한 사실이 확인된다. -/
+  paidToStaffConfirmed : Option Bool
+  -- 연체료
+  /-- 연체료가 공급가액 × 1만분의 5 × 지연일수 이내다. -/
+  lateChargeWithinLimit : Option Bool
   -- 보세구역
   /-- 공급받는 자가 그 재화를 수입했다. -/
   recipientImports : Option Bool
@@ -135,7 +140,7 @@ structure World where
   noComparable : Prop
   /-- [평가] 그 구분 기재가 허위이거나 누락이 있다고 과세관청이 밝혔다. -/
   recordShownFalse : Prop
-  /-- [평가] 조세 부담을 부당하게 감소시킬 것으로 인정되는, 시가보다 현저하게 낮은 대가다(영 제52조 제1항). -/
+  /-- [평가] 조세 부담을 부당하게 감소시킬 것으로 인정되는, 시가보다 낮은 대가다(영 제52조 제1항, 2002-01-01 전에는 "현저하게 낮은"; 현행 법 제29조 제4항). -/
   unfairlyLow : Prop
 
 /-! ## 과세표준에 넣는가 (구 법 제13조 제1항·제2항, 영 제48조; 현행 법 제29조) -/
@@ -150,19 +155,23 @@ def PassThrough (w : World) : Prop :=
 def DiscountExcluded (w : World) : Prop :=
   w.directlyDeducted = some true ∧ w.tiedToSupplyTerms = some true
 
-/-- 연체이자 제외(법 제13조 제2항 제5호, 1999-01-01 신설; 2000-01-01부터 한도 없음).
-1999년의 한도(영 제48조 제9항 계열)는 옮기지 않았다. 1999년 전에는 [법리 `notConsideration`]. -/
+/-- 연체료를 과세표준에 넣는 유일한 구간: 1999년 공급분의 한도 초과액.
+법 제13조 제2항 제5호(법률 5585호, 1999-01-01 시행)는 "대통령령이 정하는" 연체이자를 빼고, 영 제48조 제9항
+(대통령령 15973호)은 공급가액 × 1만분의 5 × 지연일수 이내로 정했다. 2000-01-01부터는(법률 6049호,
+대통령령 16661호) 한도가 없다. 1999년 전에는 [법리 `notConsideration`]으로 넣지 않는다. -/
 def LateChargeInBase (w : World) : Prop :=
-  19990101 ≤ w.date ∧ w.date < 20000101
+  19990101 ≤ w.date ∧ w.date < 20000101 ∧ w.lateChargeWithinLimit = some false
 
 /-- 국고보조금 제외(법 제13조 제2항 제4호). [법리 `grantNeedsPerformer`] 공급자가 보조사업의 수행자여야 한다.
 2013-07-01부터는 "공급과 직접 관련되지 아니하는" 것만 뺀다(법 제29조 제5항 제4호). -/
 def GrantExcluded (w : World) : Prop :=
   w.supplierRunsSubsidizedProject = some true ∧ (w.date < 20130701 ∨ w.notTiedToSupply = some true)
 
-/-- 봉사료 제외(영 제48조 제9항 계열, 1984-10-05 대통령령 11522부터): 구분 기재하고 수입에 넣지 않았다. -/
+/-- 봉사료 제외(영 제48조의 봉사료 항, 1984-10-05 대통령령 11522호부터): 구분 기재하고 수입에 넣지 않았다.
+2001-01-01부터(대통령령 17041호)는 종업원에게 지급한 사실이 확인되어야 한다. -/
 def TipExcluded (w : World) : Prop :=
-  19841005 ≤ w.date ∧ w.statedSeparately = some true ∧ w.bookedAsRevenue = some false
+  19841005 ≤ w.date ∧ w.statedSeparately = some true ∧ w.bookedAsRevenue = some false ∧
+    (w.date < 20010101 ∨ w.paidToStaffConfirmed = some true)
 
 /-- 제3자적립 점수의 보전금액을 넣는 영 제61조 제1항 제9호 나목(2017-04-01 시행)의 위임 근거.
 [법리 `mileageDelegation`] 2018-01-01 시행 법률 15223호의 제29조 제3항 제6호부터 있다. -/
@@ -236,6 +245,8 @@ def World.base : World where
   notTiedToSupply := none
   statedSeparately := none
   bookedAsRevenue := none
+  paidToStaffConfirmed := none
+  lateChargeWithinLimit := none
   recipientImports := none
   setting := .nonMoneyConsideration
   basis := .suppliedValue
