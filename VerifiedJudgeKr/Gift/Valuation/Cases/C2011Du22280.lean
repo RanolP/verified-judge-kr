@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s14] 원문: "이 사건 처분이 위법하다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: reserve_not_income
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것) 제60조 제1항" -/
   f1 : w.act = some .ietga
@@ -31,14 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.asset = .unlistedShare
   /-- [s14] 원문: "피고가 비상장법인인 오덱 주식회사가 조특법 제4조 및 제9조에 따라 설정하였다가 균등하게 환입한 이 사건 준비금의 환입액을 가산하여 위 회사 주식의 1주당 순손익가치를 산정한 다음, 그에 기초하여 계산한 위 회사 주식의 1주당 가액을 기준으로" -/
   f3 : w.method = .supplementary
+  /-- [s14] 원문: "조특법 제4조 및 제9조에 따라 설정하였다가 균등하게 환입한 이 사건 준비금의 환입액을 가산하여 위 회사 주식의 1주당 순손익가치를 산정한" -/
+  f4 : w.reserveAddedBack = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "조특법 제4조 및 제9조의 준비금 환입액을 각 사업연도 소득에 가산하여 1주당 순손익가치 산정의 기초가 되는 ‘순손익액’을 산정하는 것은 허용되지 않는다" -/
-  a1 : ¬ w.suppApplied
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  exact not_lawful_supp_of_misapplied hf.f3 ha.a1
+theorem holding (w : World) (hf : Findings w) : Misapplied w := by
+  exact ⟨hf.f3, Or.inl ⟨hf.f2, hf.f4⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,12 +46,11 @@ def model : World :=
   { World.base with
     act := some .ietga
     asset := .unlistedShare
-    method := .supplementary }
+    method := .supplementary
+    reserveAddedBack := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro h
-  exact h
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
