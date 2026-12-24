@@ -375,10 +375,9 @@
     "src": "s25",
     "quote": "발급사분담금 전액이 사용료소득이라고 본 부분은 정당하다"
    },
-   "status": "proved",
-   "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f1, RoyaltySource, RoyaltyObject, hf.f2]\nexact ⟨trivial, Or.inl ⟨hf.f3, Or.inl (by simp [hf.f2])⟩⟩",
-   "note": "발급사분담금 부분이다. 상표의 국내 사용에서 원천을 끌어냈다. 부가가치세·가산세 쟁점은 영역 밖이다.",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 발급사분담금이 상표권 사용의 대가인지 여부다. 규칙에는 대가성을 원자 사실에서 정하는 술어가 없어, 사용료 주장과 국내 사용만으로 원천을 증명하면 그 판단 없이 성립한다.",
    "same_case_doctrine": []
   },
   {

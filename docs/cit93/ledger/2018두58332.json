@@ -169,10 +169,9 @@
     "src": "s17",
     "quote": "법리 등을 오해하여 판결에 영향을 미친 잘못이 없다"
    },
-   "status": "proved",
-   "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f1, DividendSource]\nexact Or.inr hf.f2",
-   "note": "theorem은 배수 초과 이자의 배당 간주만 다룬다. 지점에 과소자본세제가 적용되는지(s16-17)와 한·호주 협약 제11조 제6항의 원천 판정(s19-22)은 규칙에 없다.",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 지점에 과소자본세제가 적용되는지와 한·호주 조약 제11조 제6항의 원천 판정이다. 규칙에 둘 다 없어, 배수 초과 이자의 배당 간주만으로 원천을 증명하면 다툼 없이 성립한다.",
    "same_case_doctrine": []
   }
  ]

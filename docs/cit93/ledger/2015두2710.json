@@ -234,10 +234,9 @@
     "src": "s24",
     "quote": "원심의 판단에는 과소자본세제의 적용효과"
    },
-   "status": "proved",
-   "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f1, DividendSource]\nexact Or.inr hf.f2",
-   "note": "theorem은 국내원천 배당소득 해당만 다룬다. 한·싱가포르 조약에서 이자로 분류되어 제한세율이 정해진다는 판단(s21-22)과 원천징수의무 성립 시기(s29-31)는 규칙에 없다. 처분의 최종 적법 여부는 환송심 몫이다.",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 과소자본세제로 배당 간주된 금액이 한·싱가포르 조약에서 어느 소득으로 분류되는지와 원천징수의무 성립 시기다. 규칙에는 이를 담을 술어가 없어, 배수 초과 이자의 배당 간주만으로 원천을 증명하면 다툼 없이 성립한다.",
    "same_case_doctrine": []
   }
  ]

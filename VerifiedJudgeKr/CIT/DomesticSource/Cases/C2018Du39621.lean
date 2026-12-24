@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세(원천징수 포함)가 적법하다
 [s25] 원문: "발급사분담금 전액이 사용료소득이라고 본 부분은 정당하다"
+
+**미증명** (rule_gap): 다툼은 발급사분담금이 상표권 사용의 대가인지 여부다. 규칙에는 대가성을 원자 사실에서 정하는 술어가 없어, 사용료 주장과 국내 사용만으로 원천을 증명하면 그 판단 없이 성립한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -31,12 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.object = .right
   /-- [s31] 원문: "국내에서 참가인의 상표권을 사용한다" -/
   f3 : w.usedInKR = true
-
-theorem holding (w : World) (hf : Findings w) : Source .territorial w := by
-  simp only [Source, hf.f1, RoyaltySource, RoyaltyObject, hf.f2]
-  exact ⟨trivial, Or.inl ⟨hf.f3, Or.inl (by simp [hf.f2])⟩⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

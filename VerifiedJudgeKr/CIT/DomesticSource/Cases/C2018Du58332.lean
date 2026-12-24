@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세(원천징수 포함)가 적법하다
 [s17] 원문: "법리 등을 오해하여 판결에 영향을 미친 잘못이 없다"
+
+**미증명** (rule_gap): 다툼은 지점에 과소자본세제가 적용되는지와 한·호주 조약 제11조 제6항의 원천 판정이다. 규칙에 둘 다 없어, 배수 초과 이자의 배당 간주만으로 원천을 증명하면 다툼 없이 성립한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -29,12 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.asserted = .dividend
   /-- [s11] 원문: "원고 본점의 출자지분의 6배를 초과한 부분에 대한 각 지급이자" -/
   f2 : w.excessShareholderDebtInterest = true
-
-theorem holding (w : World) (hf : Findings w) : Source .territorial w := by
-  simp only [Source, hf.f1, DividendSource]
-  exact Or.inr hf.f2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
