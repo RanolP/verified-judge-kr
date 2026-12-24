@@ -139,23 +139,24 @@
      "src": "s10",
      "quote": "광고물제작 및 그에 따른 광고업무일체를 대행토록 하고 대행수수료로서 광고료의 8%를 지급",
      "prop": "w.paidForServices = true"
-    },
-    {
-     "name": "f2",
-     "src": "s10",
-     "quote": "총비용보다 현저히 고가로 인정되지도 아니한다",
-     "prop": "w.priceNotExcessive = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "총비용보다 현저히 고가로 인정되지도 아니한다",
+     "prop": "w.priceNotExcessive"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s16",
     "quote": "조처는 정당하고"
    },
    "goal": "NotDonation w",
-   "proof": "exact .services hf.f1 hf.f2\n",
-   "model": "paidForServices := true\npriceNotExcessive := true",
+   "proof": "exact .services hf.f1 ha.a1\n",
+   "model": "paidForServices := true\npriceNotExcessive := True",
    "same_case_doctrine": []
   }
  ]

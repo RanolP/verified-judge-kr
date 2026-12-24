@@ -40,7 +40,8 @@
   "aimGoodwill",
   "aimPromotion",
   "comparableNormal",
-  "unjustified"
+  "unjustified",
+  "priceNotExcessive"
  ],
  "rule_predicates": [
   "IsEntertainment",
@@ -95,7 +96,7 @@
    ]
   },
   "approval_condition": {
-   "text": "사업 승인 조건에 따른 기부채납액은 필요경비이고 법정기부금이 아니다",
+   "text": "주택건설사업 승인조건에 따라 분양토지 이용편의를 위한 도로를 기부채납한 비용은 필요경비이고 법정기부금이 아니다",
    "sources": [
     "2001두1918"
    ]

@@ -9,7 +9,6 @@
  "goals": {
   "deductible": [
    "Deductible w",
-   "Incurred w",
    "InRevenueBase w",
    "OtherCorpShare w",
    "NotOwnCorporateTax w"
@@ -18,8 +17,7 @@
    "NotDeductible w",
    "Entertainment w",
    "OutsideRevenueBase w",
-   "OtherCorpShare w",
-   "NotGift w"
+   "OtherCorpShare w"
   ],
   "undetermined": []
  },
@@ -29,13 +27,11 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "weak_goals": [
-  "Incurred w",
   "InRevenueBase w",
   "Entertainment w",
   "OutsideRevenueBase w",
   "OtherCorpShare w",
-  "NotOwnCorporateTax w",
-  "NotGift w"
+  "NotOwnCorporateTax w"
  ],
  "whole_text_fields": [],
  "evaluative": [
@@ -44,17 +40,16 @@
   "related",
   "businessUnrelated",
   "recourseWaived",
-  "overCapBrokerFee"
+  "overCapBrokerFee",
+  "paidAsBuybackPrice"
  ],
  "rule_predicates": [
   "Deductible",
   "NotDeductible",
-  "Incurred",
   "Entertainment",
   "InRevenueBase",
   "OutsideRevenueBase",
   "OtherCorpShare",
-  "NotGift",
   "NotOwnCorporateTax"
  ],
  "doctrines": {
@@ -180,20 +175,8 @@
     "2026두30158"
    ]
   },
-  "own_event": {
-   "text": "자기 행사 경비는 기부금이 아니다",
-   "sources": [
-    "83누4"
-   ]
-  },
   "own_tax": {
    "text": "손금불산입 법인세는 당해 법인 자체의 법인세다",
-   "sources": [
-    "85누821"
-   ]
-  },
-  "secondary": {
-   "text": "제2차 납세의무 구상채권은 구상할 수 없으면 대손금이다",
    "sources": [
     "85누821"
    ]

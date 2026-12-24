@@ -25,23 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: approval_condition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 위 승인조건에 따라 도로를 개설하고, 1995. 12. 15. 도로관리청인 부산광역시 부산진구청장에게 부산 부산진구 (주소 2 생략) 외 6필지 1,420㎡(이하 '이 사건 도로'라고 한다)를 기부채납한 다음" -/
   f1 : w.contributionAsApprovalCondition = true
+  /-- [s10] 원문: "이 사건 아파트 분양자들의 이용편의에 제공하기 위하여 이 사건 도로를 기부채납하였다" -/
+  f2 : w.roadForSoldLots = true
 
 theorem holding (w : World) (hf : Findings w) : NotDonation w := by
-  exact .approvalCondition hf.f1
+  exact .approvalCondition hf.f1 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    contributionAsApprovalCondition := true }
+    contributionAsApprovalCondition := true
+    roadForSoldLots := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

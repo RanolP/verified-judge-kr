@@ -52,10 +52,12 @@ structure World where
   sameAssetRelayed : Option Bool := none
   /-- 사업의 승인·면허에 붙은 조건에 따라 국가·지방자치단체에 기부채납했다. -/
   contributionAsApprovalCondition : Bool := false
+  /-- 그 기부채납이 주택건설사업의 분양토지 이용편의에 제공할 도로다. -/
+  roadForSoldLots : Bool := false
   /-- 용역을 제공받고 그 대가로 지급했다. -/
   paidForServices : Bool := false
-  /-- 그 대가를 포함한 총비용이 다른 거래보다 현저히 높지 않다. -/
-  priceNotExcessive : Bool := false
+  /-- [평가] 그 대가를 포함한 총비용이 다른 거래보다 현저히 높지 않다. -/
+  priceNotExcessive : Prop := False
   -- 저가양도·고가매입
   /-- 자산을 양도한 가액, 그 정상가액의 아래 끝(원의 10분의 1 단위). -/
   salePrice : Option Nat := none
@@ -108,10 +110,11 @@ inductive IsDonation (w : World) : Prop
 
 /-- 기부금(의제기부금 포함)이 아닌 근거. -/
 inductive NotDonation (w : World) : Prop
-  /-- [법리] 사업 승인·면허의 조건에 따른 기부채납액은 수익에 직접 관련된 필요경비다. -/
-  | approvalCondition : w.contributionAsApprovalCondition = true → NotDonation w
+  /-- [법리] 주택건설사업 승인조건에 따라 분양토지 이용편의를 위한 도로를 기부채납한 비용은 수익에 직접 관련된
+  필요경비다(2001두1918). 다른 사업의 인가·면허 조건에는 넓혀 쓰지 않는다. -/
+  | approvalCondition : w.contributionAsApprovalCondition = true → w.roadForSoldLots = true → NotDonation w
   /-- 용역의 대가는 무상 지출이 아니고, 현저히 비싸지 않으면 고가매입도 아니다(구 시행령 제40조 제1항). -/
-  | services : w.paidForServices = true → w.priceNotExcessive = true → NotDonation w
+  | services : w.paidForServices = true → w.priceNotExcessive → NotDonation w
   /-- 매입가액이 시가의 130% 이하면 고가매입이 아니다(같은 호).
   [법리] 정상적인 매매실례가 있으면 그 가액이 시가다. -/
   | withinNormal (p m : Nat) : w.purchasePrice = some p → w.comparablePrice = some m → w.comparableNormal →
@@ -125,7 +128,7 @@ def IsStatutory (w : World) : Prop := w.recipientIsGov = some true ∧ w.gratuit
 inductive NotStatutory (w : World) : Prop
   /-- 받은 자가 국가·지방자치단체가 아니고 그 금품을 다시 넘기지도 않았다(구 시행령 제41조의2 제1항). -/
   | notRelayed : w.recipientIsGov = some false → w.sameAssetRelayed = some false → NotStatutory w
-  /-- [법리] 사업 승인·면허 조건의 기부채납은 '무상 기증'이 아니다. -/
-  | approvalCondition : w.contributionAsApprovalCondition = true → NotStatutory w
+  /-- [법리] 주택건설사업 승인조건의 분양토지 도로 기부채납은 '무상 기증'이 아니다(2001두1918). -/
+  | approvalCondition : w.contributionAsApprovalCondition = true → w.roadForSoldLots = true → NotStatutory w
 
 end VJK.CIT.Donation

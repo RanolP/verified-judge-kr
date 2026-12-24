@@ -92,6 +92,8 @@ structure World where
   -- 자본거래, 리베이트, 매입채무
   /-- 주식소각에 의한 감자를 위하여 자기주식을 취득하고 그 대가를 지급했다. -/
   buybackForCancellation : Bool := false
+  /-- [평가] 다툼이 된 지급액이 그 자기주식 취득의 대가다(손해배상 따위의 별개 명목이 아니다). -/
+  paidAsBuybackPrice : Prop := False
   /-- 의약품 도매상이 약국 등 개설자에게 의약품 판매 촉진의 목적으로 금전을 지급했다. -/
   pharmacyRebate : Bool := false
   /-- 판매할 상품·제품(분양할 부동산 포함)을 만들려고 매입한 것의 대금이다. -/
@@ -143,9 +145,6 @@ structure World where
 
 def World.base : World := {}
 
-/-- 가공경비가 아니다(실제로 지급한 비용이다). 손금 요건 하나만 말한다. -/
-def Incurred (w : World) : Prop := w.paid = some true
-
 /-- 접대비에 해당한다(구 법 제18조의2 제3항, 법 제25조 제4항 및 [법리]). 해당하면 한도 안에서만 손금이다.
 한도를 넘었는지는 이 술어가 말하지 않는다. -/
 def Entertainment (w : World) : Prop := w.toBusinessContacts = true ∧ w.aimGoodwill
@@ -160,10 +159,6 @@ def OutsideRevenueBase (w : World) : Prop := w.indexFutures = true
 /-- [법리] 다시 재평가한 무상주는 차입금과다법인 지급이자 손금불산입의 '다른 법인의 주식'이다
 (구 법 제18조의3 제2항 제1호). -/
 def OtherCorpShare (w : World) : Prop := w.bonusShareRevalued = true
-
-/-- [법리] 자기 행사의 경비를 남에게 맡겨 지급한 것은 무상 증여가 아니어서 기부금이 아니다
-(구 법 제18조). -/
-def NotGift (w : World) : Prop := w.ownEventCost = true
 
 /-- 손금불산입되는 '법인세'는 그 법인 자신의 법인세다. 제2차 납세의무로 낸 다른 법인의 법인세는 아니다
 (구 법 제16조 제3호, [법리]). 손금 요건 하나만 말한다. -/
@@ -192,7 +187,7 @@ inductive NotDeductible (w : World) : Prop
   자산의 평가차손은 손금이 아니다(구 법 제16조 제6호, 법 제22조). -/
   | mergerLoss : w.mergerShareSwap = true → NotDeductible w
   /-- 자본감소절차의 일환인 자기주식 취득 대가는 자본의 환급이다(법 제19조 제1항, 구 법 제9조 제3항). -/
-  | capitalReturn : w.buybackForCancellation = true → NotDeductible w
+  | capitalReturn : w.buybackForCancellation = true → w.paidAsBuybackPrice → NotDeductible w
   /-- [법리] 의약품 도매상이 약국 등에 판매촉진 목적으로 준 금전은 법령이 명시적으로 금지하지 않아도
   사회질서에 위반하여 지출한 비용이어서 손금이 아니다(법 제19조 제2항). -/
   | pharmacyRebate : w.pharmacyRebate = true → NotDeductible w
@@ -248,8 +243,6 @@ inductive Deductible (w : World) : Prop
       w.lossRemaining = true → l < s → s ≤ l + 20000 → 19620101 ≤ e → Deductible w
   /-- 인건비는 손비다(구 시행령 제12조 제2항, 시행령 제19조 제3호). -/
   | wages : w.wages = true → Deductible w
-  /-- [법리] 제2차 납세의무를 이행해 얻은 구상채권을 주된 납세의무자에게 행사할 수 없으면 대손금이다. -/
-  | secondaryLoss : w.secondaryTaxPaid = true → w.principalNoRecourse = true → Deductible w
   /-- [법리] 연불조건의 대가로 준 이자는 매입자의 자금사정 때문에 든 금융비용이어서 그 해의 손금이다. -/
   | deferredInterest : w.deferredPaymentInterest = true → w.paid = some true → Deductible w
   /-- 강제집행·사업폐지로 회수할 수 없는 채권은 대손금이다(구 시행령 제21조 제1호). -/

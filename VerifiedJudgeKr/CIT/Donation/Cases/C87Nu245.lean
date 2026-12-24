@@ -23,15 +23,18 @@ namespace I1
 [s16] 원문: "조처는 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "광고물제작 및 그에 따른 광고업무일체를 대행토록 하고 대행수수료로서 광고료의 8%를 지급" -/
   f1 : w.paidForServices = true
-  /-- [s10] 원문: "총비용보다 현저히 고가로 인정되지도 아니한다" -/
-  f2 : w.priceNotExcessive = true
 
-theorem holding (w : World) (hf : Findings w) : NotDonation w := by
-  exact .services hf.f1 hf.f2
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "총비용보다 현저히 고가로 인정되지도 아니한다" -/
+  a1 : w.priceNotExcessive
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDonation w := by
+  exact .services hf.f1 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +42,10 @@ theorem holding (w : World) (hf : Findings w) : NotDonation w := by
 def model : World :=
   { World.base with
     paidForServices := true
-    priceNotExcessive := true }
+    priceNotExcessive := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
