@@ -121,6 +121,8 @@ structure World where
   corpPropertyInTrust : Prop
   /-- 과점주주의 간주취득 자체가 비과세·감면 요건에 해당한다 -/
   holderExempt : Prop
+  /-- 법인의 대상 부동산이 국가 등 기부채납 조건 취득이어서 비과세되었다 -/
+  corpPropertyDonation : Prop
   -- 지목변경
   /-- 지목이 사실상 변경되어 가액이 증가했다 -/
   valueIncreased : Prop
@@ -223,10 +225,11 @@ def CountedProperty (w : World) : Prop :=
 def ShareEvent (w : World) : Prop :=
   w.sharesAcquired ∧ Majority w.date w.ratioAfter ∧ Increased w ∧ SourceOk w ∧ ¬ IncorporationExcluded w
 
-/-- [법리] 주주권을 실질적으로 행사할 지위가 있어야 한다(78누333, 92누11138). -/
+/-- [법리] 주주권을 실질적으로 행사할 지위가 있어야 한다(78누333, 92누11138).
+    [법리] 기부채납 조건으로 비과세된 법인 부동산은 간주취득도 비과세다(2009두20816). -/
 def ShareLiable (w : World) : Prop :=
   w.sharesAcquired ∧ ¬ w.nameRecoveryOnly ∧ w.canExercise ∧ Majority w.date w.ratioAfter ∧
-    Increased w ∧ SourceOk w ∧ ¬ IncorporationExcluded w ∧ CountedProperty w ∧ ¬ w.holderExempt
+    Increased w ∧ SourceOk w ∧ ¬ IncorporationExcluded w ∧ CountedProperty w ∧ ¬ w.holderExempt ∧ ¬ w.corpPropertyDonation
 
 /-! ## 지목변경 -/
 
@@ -284,6 +287,7 @@ def World.base : World where
   corpHasProperty := False
   corpPropertyInTrust := False
   holderExempt := False
+  corpPropertyDonation := False
   valueIncreased := False
   ownsLand := False
   byReplotting := False
