@@ -1,0 +1,170 @@
+{
+ "area": "acq7",
+ "title": "취득세 납세의무의 성립 (구 지방세법 제105조·제110조, 현행 제7조·제9조)",
+ "lean_ns": "VJK.LocalTax.Acquisition",
+ "lean_dir": "VerifiedJudgeKr/LocalTax/Acquisition",
+ "rules_module": "VerifiedJudgeKr.LocalTax.Acquisition.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "liable": [
+   "Liable w",
+   "Acquired w",
+   "Acquired w ∧ ¬ NonTaxed w",
+   "Acquired w ∧ ¬ Undone w",
+   "ShareEvent w",
+   "ShareEvent w ∧ w.canExercise",
+   "w.valueIncreased ∧ w.ownsLand",
+   "w.builder ∧ w.usable"
+  ],
+  "notLiable": [
+   "¬ Liable w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Acquired w",
+  "Acquired w ∧ ¬ NonTaxed w",
+  "Acquired w ∧ ¬ Undone w",
+  "ShareEvent w",
+  "ShareEvent w ∧ w.canExercise",
+  "w.valueIncreased ∧ w.ownsLand",
+  "w.builder ∧ w.usable"
+ ],
+ "conclusion_ko": {
+  "liable": "다툼이 된 행위로 취득세 납세의무가 성립한다",
+  "notLiable": "성립하지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "almostAllPaid",
+  "contractVoid",
+  "nameRecoveryOnly",
+  "canExercise"
+ ],
+ "rule_predicates": [
+  "Liable",
+  "PropertyLiable",
+  "BuildingLiable",
+  "RedevelopmentLiable",
+  "ShareLiable",
+  "CategoryLiable",
+  "TrustorLiable",
+  "Acquired",
+  "ByTitle",
+  "ByPayment",
+  "Undone",
+  "NonTaxed",
+  "Void",
+  "Majority",
+  "Increased",
+  "SourceOk",
+  "IncorporationExcluded",
+  "CountedProperty",
+  "AlreadyAcquired",
+  "ShareEvent"
+ ],
+ "doctrines": {
+  "form": {
+   "text": "부동산의 취득은 소유권이전 형식에 의한 모든 취득을 포함하고 실질적·완전한 소유권 취득 여부를 묻지 않는다",
+   "sources": [
+    "84누52",
+    "87누22",
+    "2000두7896"
+   ]
+  },
+  "substance": {
+   "text": "등기 없는 사실상 취득은 대금 지급 등 실질적 요건을 갖추어야 한다",
+   "sources": [
+    "99두5955",
+    "2002두5115",
+    "2013두18018"
+   ]
+  },
+  "restore": {
+   "text": "소급적 합의해제에 따른 원상회복 등기는 새 취득이 아니다",
+   "sources": [
+    "85누1008"
+   ]
+  },
+  "later_registration": {
+   "text": "이미 사실상 취득한 자가 뒤에 마친 등기는 새 취득이 아니다",
+   "sources": [
+    "2010두28151",
+    "2014두43110"
+   ]
+  },
+  "lease_name": {
+   "text": "시설대여에서 편의상 이용자 명의로 한 등록은 이용자의 취득이 아니다",
+   "sources": [
+    "94누12241"
+   ]
+  },
+  "registration_needed": {
+   "text": "대물변제·담보·명의신탁 해지 등은 등기 전에는 취득이 아니다",
+   "sources": [
+    "98두17067",
+    "2000두499",
+    "2000두9311"
+   ]
+  },
+  "exempt_limited": {
+   "text": "비과세는 열거된 것에 한정하며 신탁 비과세를 명의신탁에 넓히지 않는다",
+   "sources": [
+    "84누52",
+    "88누919",
+    "91누10411"
+   ]
+  },
+  "redevelopment": {
+   "text": "재개발 아파트는 분양처분 고시 전에는 취득 대상이 아니다",
+   "sources": [
+    "2001두11090",
+    "2002두12762"
+   ]
+  },
+  "group_ratio": {
+   "text": "과점주주 간주취득은 집단 전체의 주식 비율 증가로 판단한다",
+   "sources": [
+    "2002두1144",
+    "2007두10297"
+   ]
+  },
+  "control": {
+   "text": "과점주주는 주주권을 실질적으로 행사할 수 있는 지위에 있어야 한다",
+   "sources": [
+    "78누333",
+    "92누11138",
+    "2006두19501"
+   ]
+  },
+  "trust_property": {
+   "text": "신탁한 부동산은 과점주주 간주취득의 법인 보유 부동산이 아니다",
+   "sources": [
+    "2014두36266",
+    "2011두28714"
+   ]
+  },
+  "trustor_before2016": {
+   "text": "제7조 제15항 신설 전에는 위탁자 지위 이전은 부동산 취득이 아니다",
+   "sources": [
+    "2017두67810"
+   ]
+  },
+  "sham_trust": {
+   "text": "수탁자의 관리·처분권이 박탈되고 위탁자가 언제든 회수할 수 있으면 신탁이 아니라 무효인 명의신탁이다",
+   "sources": [
+    "2025두34929",
+    "2025두35008",
+    "2025두35070",
+    "2025두35801"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/지방세법/법률/제105조/index.tsv",
+  "data/statutes/지방세법/법률/제7조/index.tsv",
+  "docs/acq7/versions.md"
+ ]
+}
