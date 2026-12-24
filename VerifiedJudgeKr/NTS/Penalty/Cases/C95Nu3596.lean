@@ -39,10 +39,7 @@ def model : World :=
     deadline := some 19930922 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, rfl⟩
-  intro n h
-  cases h
-  exact Nat.le_refl _
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
