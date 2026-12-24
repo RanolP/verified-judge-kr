@@ -22,7 +22,6 @@ inductive Tax
   | inheritance     -- 상속세
   | gift            -- 증여세
   | business        -- 영업세(폐지)
-  | speculation     -- 부동산투기억제세(폐지)
   deriving Repr, DecidableEq
 
 /-- 소득처분에서의 지위. -/
@@ -74,7 +73,6 @@ structure World where
   -- 예정신고·확정신고와 징수
   preliminaryReturnOn : Option Date
   unpaidByPreliminaryDue : Option Bool
-  collectionBeforeFinalDeadline : Option Bool
   preliminaryBase : Option Nat
   preliminaryTax : Option Nat
   finalBase : Option Nat
@@ -109,7 +107,6 @@ structure World where
   objectedOn : Option Date             -- 이의신청일
   -- 그 밖의 과세요건
   exclusionLapsed : Option Bool        -- 건축금지 해제 뒤 1년 6월이 지났다
-  taxpayerUnaware : Option Bool        -- 납세의무자가 해제 사실을 몰랐다
   interimPaidOn : Option Date          -- 계약금 외 중도금을 받은 날
   acquiredOn : Option Date             -- 증여 부동산의 소유권이전등기일
   rescindedOn : Option Date            -- 증여계약의 합의해제일
@@ -147,7 +144,6 @@ def World.base : World where
   addedAmount := none
   preliminaryReturnOn := none
   unpaidByPreliminaryDue := none
-  collectionBeforeFinalDeadline := none
   preliminaryBase := none
   preliminaryTax := none
   finalBase := none
@@ -178,7 +174,6 @@ def World.base : World where
   decidedOn := none
   objectedOn := none
   exclusionLapsed := none
-  taxpayerUnaware := none
   interimPaidOn := none
   acquiredOn := none
   rescindedOn := none
