@@ -17,6 +17,13 @@ namespace VJK.VAT.Exempt
 
 /-! ## 원자 사실의 어휘 -/
 
+/-- 공급하는 자의 형태. -/
+inductive Form
+  | individual
+  | corporation
+  | unincorporatedBody
+  deriving Repr, DecidableEq
+
 /-- 공급자가 실제로 한 일(사실). 어느 호에 해당하는지는 아래 규칙이 정한다. -/
 inductive Activity
   /-- 대가를 받고 일정 기간 숙박할 방을 빌려주었다. -/
@@ -31,6 +38,20 @@ inductive Activity
   | insuranceInvestigation
   /-- 예금을 받거나 자금을 대출하거나 환업무를 하였다. -/
   | coreBanking
+  /-- 저작권 사용을 허락하고 사용료를 받았다. -/
+  | copyrightRoyalty
+  /-- 남이 발행한 복권을 대신 팔아 수수료를 받았다. -/
+  | lotterySalesAgency
+  /-- 복권을 사서 되팔거나 자기 복권을 팔았다. -/
+  | lotterySale
+  /-- 국민주택기금 조성을 위해 스스로 발행 주체가 되어 주택복권을 발행하였다. -/
+  | housingFundLotteryIssue
+  /-- 발행권자의 위탁을 받아 복권 발행업무를 대행하고 수수료를 받았다. -/
+  | lotteryIssueAgency
+  /-- 국제공인자격시험을 교육과정과 별개로 시행하였다. -/
+  | certificationExam
+  /-- 학술연구·기술연구 용역을 하였다. -/
+  | academicResearch
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -52,6 +73,10 @@ structure World where
   vehicleDeckRestricted : Option Bool := none
   /-- 비교적 원거리를 운항한다. `none`은 판결문에 없음. -/
   longDistance : Option Bool := none
+  /-- 그 용역을 공급하고 대가가 귀속되는 자. `none`은 판결문에 없음. -/
+  supplierForm : Option Form := none
+  /-- 팔리지 않은 물건의 위험을 공급자가 진다. `none`은 판결문에 없음. -/
+  bearsSalesRisk : Option Bool := none
 
 def World.base : World := {}
 
@@ -67,7 +92,9 @@ def TransportExempt (w : World) : Prop := w.activity = .passengerTransport ∧ �
 /-! ## 법 제12조 제1항 제10호: 금융·보험용역 -/
 
 /-- [법리] 면세 금융·보험업은 본질적 요소가 있는 본래의 업무를 말한다. 조사 같은 관련 업무는 들지 않는다. -/
-def CoreFinance (w : World) : Prop := w.activity = .insuranceUnderwriting ∨ w.activity = .coreBanking
+def CoreFinance (w : World) : Prop :=
+  w.activity = .insuranceUnderwriting ∨ w.activity = .coreBanking ∨
+    w.activity = .housingFundLotteryIssue -- [법리 2003두13632] 스스로 주체가 된 주택복권 발행
 
 /-! ## 법 제12조 제1항 제15호: 도서관 등 입장 -/
 
@@ -81,10 +108,23 @@ def AdmissionService (w : World) : Prop := w.activity = .admission
 def Incidental (w : World) : Prop :=
   w.suppliesMain = true ∧ (w.necessarilyIncidental ∨ w.customarilyIncidental ∨ w.byproductOfMain)
 
+/-! ## 법 제12조 제1항 제8호: 복권 -/
+
+/-- 복권이라는 재화의 공급. 발행·판매의 대행은 용역이라 들지 않는다. -/
+def LotterySupply (w : World) : Prop := w.activity = .lotterySale ∨ w.activity = .housingFundLotteryIssue
+
+/-! ## 법 제12조 제1항 제13호: 인적용역 (시행령 제35조) -/
+
+/-- 제1호(개인이 독립된 자격으로 공급)와 제2호(법인 등도 가능) 가운데 옮긴 것.
+제1호는 [법리] 개인이 자기 노동력을 제공하고 대가가 개인에게 귀속되어야 한다. -/
+def PersonalService (w : World) : Prop :=
+  (w.supplierForm = some .individual ∧ w.activity = .copyrightRoyalty) ∨
+  w.activity = .academicResearch
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w

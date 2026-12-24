@@ -13,14 +13,22 @@
   "taxable": [
    "¬ AdmissionService w",
    "¬ IncidentalExempt w",
-   "¬ CoreFinance w ∧ ¬ Incidental w"
+   "¬ CoreFinance w ∧ ¬ Incidental w",
+   "¬ CoreFinance w ∧ ¬ w.necessarilyIncidental",
+   "¬ CoreFinance w",
+   "¬ LotterySupply w",
+   "¬ PersonalService w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "¬ AdmissionService w",
   "¬ IncidentalExempt w",
-  "¬ CoreFinance w ∧ ¬ Incidental w"
+  "¬ CoreFinance w ∧ ¬ Incidental w",
+  "¬ CoreFinance w ∧ ¬ w.necessarilyIncidental",
+  "¬ CoreFinance w",
+  "¬ LotterySupply w",
+  "¬ PersonalService w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -41,7 +49,9 @@
   "Incidental",
   "MainExempt",
   "IncidentalExempt",
-  "Exempt"
+  "Exempt",
+  "LotterySupply",
+  "PersonalService"
  ],
  "doctrines": {
   "incidentalOwnMain": {
@@ -63,12 +73,31 @@
     "98두1192",
     "2001두9370"
    ]
+  },
+  "coreBank": {
+   "text": "면세 은행업은 예금의 수입·자금 대출·환업무 등 본질적 요소가 있는 본래의 은행업무와 그 필수적 부수업무만이다",
+   "sources": [
+    "2002두10384"
+   ]
+  },
+  "personalOwnLabor": {
+   "text": "개인 인적용역 면제는 개인이 자기 노동력을 제공하는 경우이고 대가가 법인에 귀속되면 아니다",
+   "sources": [
+    "2001두9745"
+   ]
+  },
+  "housingLotteryFinance": {
+   "text": "은행이 스스로 주체가 되어 국민주택기금 조성의 일환으로 주택복권을 발행하는 업무는 금융용역이고 발행 대행은 아니다",
+   "sources": [
+    "2003두13632"
+   ]
   }
  },
  "statutes": [
   "data/statutes/부가가치세법/법률/제12조/index.tsv",
   "data/statutes/부가가치세법/시행령/제3조/index.tsv",
   "data/statutes/부가가치세법/시행령/제31조/index.tsv",
-  "data/statutes/부가가치세법/시행령/제33조/index.tsv"
+  "data/statutes/부가가치세법/시행령/제33조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제35조/index.tsv"
  ]
 }
