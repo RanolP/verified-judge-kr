@@ -216,6 +216,12 @@
      "src": "s7",
      "quote": "그 중 16세대는 일반분양을 하였고",
      "prop": "¬ w.memberShare"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "2003. 7.경 각자 소유한 토지지분을 원고 조합에게 신탁등기하였으며",
+     "prop": "w.date < 20090101"
     }
    ],
    "assessments": [],
@@ -224,7 +230,7 @@
     "exempt_limited",
     "union_trust"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4, Nat.not_le.mpr hf.f4]",
    "model": "subject := .property\ncause := .statutoryTrust",
    "same_case_doctrine": [
     "union_trust"

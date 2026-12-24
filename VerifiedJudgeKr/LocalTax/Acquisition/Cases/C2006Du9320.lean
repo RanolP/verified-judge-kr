@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: union_trust
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "일반분양용 토지의 취득을 과세대상으로" -/
   f1 : w.subject = .property
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.cause = .statutoryTrust
   /-- [s13] 원문: "조합원 아닌 자에게 처분되는 일반분양용 토지" -/
   f3 : ¬ w.memberShare
+  /-- [s13] 원문: "2000. 8. 7. 피고로부터 사업계획승인을 받은 다음 같은 해 9.경" -/
+  f4 : w.date < 20090101
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4, Nat.not_le.mpr hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -46,7 +48,7 @@ def model : World :=
     cause := .statutoryTrust }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

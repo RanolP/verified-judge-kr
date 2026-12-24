@@ -126,6 +126,12 @@
      "src": "s13",
      "quote": "조합원 아닌 자에게 처분되는 일반분양용 토지",
      "prop": "¬ w.memberShare"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "2000. 8. 7. 피고로부터 사업계획승인을 받은 다음 같은 해 9.경",
+     "prop": "w.date < 20090101"
     }
    ],
    "assessments": [],
@@ -133,7 +139,7 @@
    "doctrines_used": [
     "union_trust"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4, Nat.not_le.mpr hf.f4]",
    "model": "subject := .property\ncause := .statutoryTrust",
    "same_case_doctrine": [
     "union_trust"

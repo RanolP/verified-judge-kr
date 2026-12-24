@@ -99,12 +99,12 @@
      "name": "f2",
      "src": "s8",
      "quote": "이혼에 따른 재산분할로서",
-     "prop": "w.cause = .divorce"
+     "prop": "w.cause = .propertyDivision"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "subject := .property\ncause := .divorce",
+   "model": "subject := .property\ncause := .propertyDivision",
    "unproved_kind": "no_facts",
    "unproved_reason": "원고 명의 소유권이전등기를 마쳤다는 사실을 인정사실 문장이 직접 말하지 않는다(\"소유권을 취득한 것\"은 판단이다). 비과세(공유권 분할) 비해당은 cause로 닫히지만 취득 경로가 열리지 않는다.",
    "same_case_doctrine": []

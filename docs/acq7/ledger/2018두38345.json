@@ -131,7 +131,8 @@
    "assessments": [],
    "goal": "Acquired w ∧ ¬ Undone w",
    "doctrines_used": [
-    "form"
+    "form",
+    "rescission_after"
    ],
    "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
    "model": "subject := .property\ncause := .sale\nregisteredOwn := True",

@@ -41,7 +41,7 @@ inductive Cause
   | inheritance
   /-- 점유취득시효 -/
   | prescription
-  /-- 대물변제 -/
+  /-- 대물변제 (이혼 위자료 명목의 이전 포함) -/
   | paymentInKind
   /-- 채권 담보(가등기·양도담보) -/
   | security
@@ -51,11 +51,11 @@ inductive Cause
   | nomineeReceipt
   /-- 명의신탁 해지 -/
   | nomineeRecovery
-  /-- 이혼 재산분할·위자료 -/
-  | divorce
+  /-- 「민법」 제839조의2 이혼 재산분할 -/
+  | propertyDivision
   /-- 공유물 분할 -/
   | partition
-  /-- 「신탁법」에 따른 신탁 -/
+  /-- 「신탁법」에 따른 신탁(신탁등기 병행) -/
   | statutoryTrust
   /-- 매매계약의 소급적 합의해제에 따른 원상회복 -/
   | rescissionRestore
@@ -152,6 +152,8 @@ structure World where
   -- 비과세
   /-- 원고가 주택조합이고 대상이 조합원용 부동산(조합원이 취득한 것으로 보는 부분)이다 -/
   memberShare : Prop
+  /-- 원고가 주택조합 등이고 대상이 비조합원용 부동산이다 -/
+  nonMemberShare : Prop
   /-- 국가 등에 귀속 또는 기부채납을 조건으로 취득한 부동산이다 -/
   donationConditioned : Prop
 
@@ -197,11 +199,19 @@ def Acquired (w : World) : Prop :=
   | .installment => ByTitle w ∨ w.installmentPaid
   | _ => ByTitle w
 
-/-- 비과세 (구 제110조, 현행 제9조). 조문에 열거된 것만이다(91누10411).
-    신탁 비과세는 「신탁법」 신탁에만 적용하고 명의신탁에는 넓히지 않는다(84누52, 88누919).
-    주택조합의 조합원 취득 간주분은 신탁 비과세에서 빠진다(제110조 제1호 단서, 2006두15929). -/
+/-- 비과세 (구 제110조, 현행 제9조). 조문에 열거된 것만이다(91누10411). `Cause`로 가를 수 있는 것만 담는다.
+    * 신탁: 「신탁법」 신탁에만 적용하고 명의신탁에는 넓히지 않는다(84누52, 88누919). 주택조합의 조합원 취득 간주분은
+      빠진다(제110조 제1호 단서, 2006두15929). 2009. 1. 1. 이후 성립분은 비조합원용 부동산 취득도 빠진다
+      (제9302호 부칙 제3조).
+    * 상속: 1994. 12. 31.까지 전부 비과세. 1995년부터의 1가구 1주택·자경농지 한정 비과세는 담지 않았다.
+    * 공유물 분할: 2010. 12. 31.까지. 2011년부터는 세율특례(제15조)라 과세다.
+    * 재산분할: 2008. 1. 1.(제8835호)부터 2010. 12. 31.까지. 2011년부터는 세율특례다.
+    환매·합병·건축물 이전·토지 환매권 비과세는 해당 `Cause`가 없어 담지 않았다. -/
 def NonTaxed (w : World) : Prop :=
-  w.cause = .statutoryTrust ∧ ¬ w.memberShare ∨ w.cause = .partition
+  (w.cause = .statutoryTrust ∧ ¬ w.memberShare ∧ ¬ (20090101 ≤ w.date ∧ w.nonMemberShare))
+    ∨ (w.cause = .inheritance ∧ w.date < 19950101)
+    ∨ (w.cause = .partition ∧ w.date < 20110101)
+    ∨ (w.cause = .propertyDivision ∧ 20080101 ≤ w.date ∧ w.date < 20110101)
 
 /-- 주택조합의 조합원용 부동산은 조합원이 취득한 것으로 본다(제105조 제10항, 제7조 제8항). -/
 def PropertyLiable (w : World) : Prop :=
@@ -319,6 +329,7 @@ def World.base : World where
   trusteeStripped := False
   trustorFreeRecall := False
   memberShare := False
+  nonMemberShare := False
   donationConditioned := False
 
 end VJK.LocalTax.Acquisition

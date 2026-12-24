@@ -30,13 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 부동산의 소유권을 취득한 것" -/
   f1 : w.subject = .property
   /-- [s8] 원문: "이혼에 따른 재산분할로서" -/
-  f2 : w.cause = .divorce
+  f2 : w.cause = .propertyDivision
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     subject := .property
-    cause := .divorce }
+    cause := .propertyDivision }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
