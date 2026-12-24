@@ -149,7 +149,7 @@ structure World where
   priorScope : List (Tax × Nat)
   /-- 다투는 조사의 대상(세목, 과세기간). -/
   laterScope : List (Tax × Nat)
-  /-- 처분이 다투는 조사의 결과에 따라 이루어졌다. -/
+  /-- 다투는 조사 뒤에 그 조사를 계기로(그 통보·결과에 따라) 처분이 이루어졌다. -/
   basedOnAudit : Bool
   /-- 이 판결에서 다툰 재조사 예외 사유. -/
   reauditRaised : Option (List ReauditGround)
@@ -258,7 +258,8 @@ def ReauditExcepted (w : World) : Prop :=
 def ReauditProhibited (w : World) : Prop :=
   ReauditBanInForce w ∧ PriorAudit w ∧ SameScope w ∧ ¬ ReauditExcepted w
 
-/-- 금지되는 재조사에 기한 처분. [법리] 위법하다(2004두12070, 2016두55421: 자료를 썼는지 따지지 않는다). -/
+/-- 금지되는 재조사에 기한 처분. [법리] 위법하다(2004두12070). [법리] 재조사로 얻은 자료를 처분의 근거로 삼았는지,
+그 자료를 빼고도 처분할 수 있는지는 따지지 않는다(2016두55421). 그래서 자료 사용을 요건으로 두지 않는다. -/
 def ReauditDefect (w : World) : Prop :=
   ReauditProhibited w ∧ LaterAudit w ∧ w.basedOnAudit = true
 
