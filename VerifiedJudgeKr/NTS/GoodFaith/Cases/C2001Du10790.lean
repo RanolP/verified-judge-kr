@@ -23,27 +23,32 @@ namespace I1
 [s12] 원문: "소급과세금지의 원칙에 위배된다는 원고의 상고이유 주장은 받아들일 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고 법인의 1992 내지 1993 사업연도의 각 법인세" -/
   f1 : w.taxKind = some .period
   /-- [s12] 원문: "1992. 1. 1.부터는 개정된 제18조 제4항의 규정을 적용한다는 것" -/
-  f2 : ∀ c e : Date, w.periodEnd = some c → w.effectiveFrom = some e → e ≤ c
+  f2 : w.effectiveFrom = some 19920101
+  /-- [s12] 원문: "1992 내지 1993 사업연도" -/
+  f3 : ∀ c : Date, w.periodEnd = some c → 19920101 ≤ c
 
 theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
   refine no_retro_of_order w (fun c e hc he => ?_)
   simp [completion, hf.f1] at hc
-  exact hf.f2 c e hc he
+  rw [hf.f2] at he
+  cases he
+  exact hf.f3 c hc
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxKind := some .period }
+    taxKind := some .period
+    effectiveFrom := some 19920101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

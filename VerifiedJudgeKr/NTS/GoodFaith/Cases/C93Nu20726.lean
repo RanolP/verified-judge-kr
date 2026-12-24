@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "위 특별부가세의 50퍼센트 면제" -/
+  /-- [s9] 원문: "이 사건 토지를 양도한 이상, 그에 대한 특별부가세" -/
   f1 : w.taxKind = some .event
   /-- [s9] 원문: "시행된 이후인 1990년경 이 사건 토지를 양도한" -/
   f2 : ∀ c e : Date, w.eventDate = some c → w.effectiveFrom = some e → e ≤ c

@@ -101,7 +101,7 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "위 특별부가세의 50퍼센트 면제",
+     "quote": "이 사건 토지를 양도한 이상, 그에 대한 특별부가세",
      "prop": "w.taxKind = some .event"
     },
     {
