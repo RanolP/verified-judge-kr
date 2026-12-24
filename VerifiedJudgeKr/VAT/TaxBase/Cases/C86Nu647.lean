@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 산정 방법은 위법하다
 [s18] 원문: "과세표준의 산정방법을 그르친 것으로서 위법하다고 하여 이를 취소한 조처는 정당하고"
+
+**미증명** (other): 장부 기재가 허위가 아니라는 판단(분양가액은 실지거래가액)의 근거 구절이 원심 설명 문장(s12)뿐이다. 대법원은 원심의 조처가 정당하다고만 해서 옮길 자기 판단 문장이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,11 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "그 기재의 각 가액은 실지거래가액으로 인정된다" -/
   a1 : ¬ w.recordShownFalse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

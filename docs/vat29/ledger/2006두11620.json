@@ -433,13 +433,13 @@
      "prop": "w.noComparable"
     }
    ],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega",
-   "goal": "MethodAllowed w",
+   "status": "unproved",
    "model": "setting := .relatedLease\nbasis := .appraisal\nappraisalUsedLocalFactors := some true\nnoComparable := True",
    "same_case_doctrine": [
     "appraisalFallback"
-   ]
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "거래 실례가 없어 시가가 불분명하다는 판단(noComparable)의 근거 구절이 원심 설명 문장(s53)뿐이다. 대법원은 \"원심의 판단은 정당\"이라고만 해서 옮길 자기 판단 문장이 없다."
   }
  ]
 }

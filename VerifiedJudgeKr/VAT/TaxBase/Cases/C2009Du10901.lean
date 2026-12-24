@@ -23,7 +23,7 @@ namespace I1
 [s12] 원문: "공급가액 합계액은 0원이라 할 것임에도"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "공급을 받은 마이크로파이어스의 이 사건 재화의 수입에 대한 부가가치세의 과세표준에 해당하는 금액" -/
   f1 : w.item = .bondedImportBase
@@ -31,9 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : w.recipientImports = some true
   /-- [s11] 원문: "그 부가가치세를 징수당한 사실" -/
   f3 : w.customsCollected = some true
+  /-- [s11] 원문: "2003년 제1기분 부가가치세 과세기간" -/
+  f4 : w.date = 20030101
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
+  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4] <;> omega
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ def model : World :=
   { World.base with
     item := .bondedImportBase
     recipientImports := some true
-    customsCollected := some true }
+    customsCollected := some true
+    date := 20030101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

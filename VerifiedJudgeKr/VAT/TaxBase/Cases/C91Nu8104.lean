@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s11] 원문: "파기를 면할 수 없다"
+
+**미증명** (rule_gap): 빠진 규칙: 공급자와 독립된 사업자(캐디)의 대가를 대신 받아 전달한 돈의 배제. 그것이 다툼이었고(원심은 전달이라고 봄) 대법원은 원고의 용역 대가라고 판단했는데, 봉사료 항목에 구분 기재만 따지면 그 판단 없이 성립한다. 그 판단 자체는 곧 결론이라 전제로 받지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -29,11 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.item = .tip
   /-- [s9] 원문: "그 영수증에는 봉사료를 별도로 기재하지 않는 사실이 인정되는바" -/
   f2 : w.statedSeparately = some false
-
-theorem holding (w : World) (hf : Findings w) : Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

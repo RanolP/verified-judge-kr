@@ -141,20 +141,14 @@
      "src": "s14",
      "quote": "원고는 위 건설용역제공의 대가로 금전을 받은 것이 아니라",
      "prop": "w.setting = .nonMoneyConsideration"
-    },
-    {
-     "name": "f2",
-     "src": "s15",
-     "quote": "공사비 총액",
-     "prop": "w.basis = .constructionCostOfSupplied"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
-   "goal": "MethodAllowed w",
-   "model": "setting := .nonMoneyConsideration\nbasis := .constructionCostOfSupplied",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "setting := .nonMoneyConsideration",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "빠진 사실: 과세관청이 용역의 시가를 어떤 금액·방법으로 산정했는지. 판결문의 \"공사비 총액\"은 \"과세표준은 용역의 시가, 즉 공사비 총액이 된다\"는 법원의 법 해석뿐이어서, basis로 적으면 결론을 사실로 받는다(90누2017-2와 같다)."
   }
  ]
 }

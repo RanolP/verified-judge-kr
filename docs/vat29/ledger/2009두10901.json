@@ -125,13 +125,19 @@
      "src": "s11",
      "quote": "그 부가가치세를 징수당한 사실",
      "prop": "w.customsCollected = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "2003년 제1기분 부가가치세 과세기간",
+     "prop": "w.date = 20030101"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
+   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4] <;> omega",
    "goal": "¬ Included w",
-   "model": "item := .bondedImportBase\nrecipientImports := some true\ncustomsCollected := some true",
+   "model": "item := .bondedImportBase\nrecipientImports := some true\ncustomsCollected := some true\ndate := 20030101",
    "doctrines_used": [],
    "same_case_doctrine": []
   }

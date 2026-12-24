@@ -22,7 +22,7 @@ namespace I7
 법원의 결론: 그 산정 방법은 적법하다
 [s59] 원문: "원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: appraisalFallback
+**미증명** (other): 거래 실례가 없어 시가가 불분명하다는 판단(noComparable)의 근거 구절이 원심 설명 문장(s53)뿐이다. 대법원은 "원심의 판단은 정당"이라고만 해서 옮길 자기 판단 문장이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -38,11 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s53] 원문: "기업은행에 대한 신관 1층의 임대 사례가 제3자와 사이에 일반적으로 거래된 시가(적정 임료)라고 단정할 수 없어 이 사건 점포들의 시가는 불분명한 경우" -/
   a1 : w.noComparable
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

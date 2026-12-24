@@ -21,28 +21,22 @@ namespace I2
 
 법원의 결론: 그 산정 방법은 적법하다
 [s17] 원문: "같은 취지의 원심판단은정당하고"
+
+**미증명** (no_facts): 빠진 사실: 과세관청이 용역의 시가를 어떤 금액·방법으로 산정했는지. 판결문의 "공사비 총액"은 "과세표준은 용역의 시가, 즉 공사비 총액이 된다"는 법원의 법 해석뿐이어서, basis로 적으면 결론을 사실로 받는다(90누2017-2와 같다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고는 위 건설용역제공의 대가로 금전을 받은 것이 아니라" -/
   f1 : w.setting = .nonMoneyConsideration
-  /-- [s15] 원문: "공사비 총액" -/
-  f2 : w.basis = .constructionCostOfSupplied
-
-theorem holding (w : World) (hf : Findings w) : MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    setting := .nonMoneyConsideration
-    basis := .constructionCostOfSupplied }
+    setting := .nonMoneyConsideration }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

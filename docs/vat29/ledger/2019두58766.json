@@ -251,11 +251,11 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
-   "goal": "¬ Included w",
+   "status": "unproved",
    "model": "item := .deductedUnderTerms\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "빠진 규칙: 1차 거래에서 적립해 준 점수의 할인과 제휴사가 고객 대신 낸 대금(복지포인트)을 가르는 요건. 같은 \"대금에서 공제\" 사실이 복지포인트에도 성립하는데 법원은 그쪽을 반대로 판단했다(쟁점 3). 구별이 항목 선택에 숨으면 공허한 증명이다."
   },
   {
    "id": "2019두58766-3",

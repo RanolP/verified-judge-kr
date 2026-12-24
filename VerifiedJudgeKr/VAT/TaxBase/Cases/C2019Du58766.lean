@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함되지 않는다
 [s28] 원문: "원심의 이러한 판단은 정당하고"
+
+**미증명** (rule_gap): 빠진 규칙: 1차 거래에서 적립해 준 점수의 할인과 제휴사가 고객 대신 낸 대금(복지포인트)을 가르는 요건. 같은 "대금에서 공제" 사실이 복지포인트에도 성립하는데 법원은 그쪽을 반대로 판단했다(쟁점 3). 구별이 항목 선택에 숨으면 공허한 증명이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -31,11 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.directlyDeducted = some true
   /-- [s14] 원문: "적립한 포인트를 1포인트당 1원으로 환산하여 사용할 수 있다" -/
   f3 : w.tiedToSupplyTerms = some true
-
-theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

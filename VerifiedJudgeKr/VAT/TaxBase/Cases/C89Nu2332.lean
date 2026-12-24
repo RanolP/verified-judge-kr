@@ -66,7 +66,7 @@ namespace I4
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s25] 원문: "한진상운이 수입하여 공급하는 외자재를 사용하고" -/
+  /-- [s25] 원문: "한진상운이 수입하여 공급하는 외자재를 사용하고 또 원고와 한진상운 사이에 위 외자재 가액상당의 금액인 323,535,962원을 총선박건조계약대금에서 공제하기로 합의되었던 사실" -/
   f1 : w.item = .materialFromCounterparty
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by

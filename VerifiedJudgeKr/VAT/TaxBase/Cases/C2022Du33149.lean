@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함되지 않는다
 [s26] 원문: "단말기 공급가액에서 각각 직접 공제되는 에누리액에 해당한다"
+
+**미증명** (rule_gap): 빠진 규칙: 고객 몫 대금을 깎아 준 것과 포인트를 부여한 제3자(케이티)가 대신 낸 것을 가르는 요건. 원고가 케이티에 감액해 지급한 사정 등을 종합한 약정 해석(직접 공제)이 그 답인데, "대금에서 공제" 사실만으로는 대신 낸 경우에도 성립한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -31,11 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.directlyDeducted = some true
   /-- [s12] 원문: "가입을 유지하면서 단말기만 변경하는 경우" -/
   f3 : w.tiedToSupplyTerms = some true
-
-theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
