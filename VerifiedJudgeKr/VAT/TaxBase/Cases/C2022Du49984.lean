@@ -27,7 +27,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "위 보조금 또는 할인금 범위 내에서 일정 금액의 위약금 또는 할인반환금을 원고가 직접 받기로" -/
   f1 : w.item = .discountClawback
-  /-- [s14] 원문: "원고가 제조사로부터 단말기를 공급받아 대리점에 출고가격으로 판매하되" -/
+  /-- [s14] 원문: "대리점이 이용자로부터 받는 대금 액수만을 원고에게 지급하거나 단말기 할부금 채권을 원고에게 양도하면 원고에 대한 단말기 대금은 모두 결제된 것으로 처리하였다" -/
   f2 : w.claimantSuppliedDiscounted = some true
 
 theorem holding (w : World) (hf : Findings w) : Included w := by
