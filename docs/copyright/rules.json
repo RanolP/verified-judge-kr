@@ -29,13 +29,17 @@
   "aiding": [
    "AidingOffense w"
   ],
+  "exemptionFails": [
+   "NonProfitExemptionInapplicable w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
   "UnlawfulAct w",
   "Protected w",
   "IsReproduction w",
-  "NotDistribution w"
+  "NotDistribution w",
+  "NonProfitExemptionInapplicable w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
@@ -46,6 +50,7 @@
   "isReproduction": "복제에 해당",
   "notDistribution": "배포에 해당하지 않음",
   "aiding": "방조 성립",
+  "exemptionFails": "비영리 공연·방송 면책 대상이 아님",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -55,7 +60,9 @@
   "restCommonplace",
   "specialGrantRecognized",
   "shownAfter20000701",
-  "compilationRightTransferred"
+  "compilationRightTransferred",
+  "sharedPartsCommonplace",
+  "distinctivePartsDiffer"
  ],
  "rule_predicates": [
   "AidingOffense",
@@ -67,8 +74,10 @@
   "IsReproduction",
   "NoReproduction",
   "NoRight",
+  "NonProfitExemptionInapplicable",
   "NotDistribution",
   "NotInfringes",
+  "NotSimilar",
   "Protected",
   "UnlawfulAct",
   "Unpermitted",
@@ -144,6 +153,12 @@
    "text": "장래의 침해를 예상하고 용이하게 한 것도 방조이며 미필적 고의로 충분하다",
    "sources": [
     "2005도872"
+   ]
+  },
+  "compare_creative_only": {
+   "text": "실질적 유사성은 창작적 표현만 대비한다",
+   "sources": [
+    "2007다63409"
    ]
   }
  },

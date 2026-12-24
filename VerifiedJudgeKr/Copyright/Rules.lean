@@ -71,6 +71,12 @@ structure World where
   foresawInfringingUse : Prop
   -- 권리를 주장하는 쪽이 편집저작물 작성권 침해를 주장한다
   claimsCompilationRight : Prop
+  -- 원고 저작물의 핵심 표현 부분을 그대로 옮겨 실었다
+  copiedCoreVerbatim : Prop
+  -- 저작권자가 누구인지는 몰라도 저작권자가 있다는 것은 알고 있었다
+  knewRightHolderExists : Prop
+  -- 암호 해독 패치프로그램을 만들어 수신기에 장착했다(그것 없이는 시청할 수 없다)
+  installedDecryptionPatch : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -84,6 +90,10 @@ structure World where
   shownAfter20000701 : Prop
   -- 편집저작물 작성권까지 이전하였다는 특약·자료가 인정된다
   compilationRightTransferred : Prop
+  -- 두 저작물의 닮은 점은 먼저부터 흔히 쓰였거나 소재의 특성상 같아질 수밖에 없는 것이다
+  sharedPartsCommonplace : Prop
+  -- 원저작자의 개성이 드러난 부분은 서로 다르다
+  distinctivePartsDiffer : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -119,6 +129,11 @@ def World.base : World where
   claimsCompilationRight := False
   shownAfter20000701 := False
   compilationRightTransferred := False
+  copiedCoreVerbatim := False
+  knewRightHolderExists := False
+  installedDecryptionPatch := False
+  sharedPartsCommonplace := False
+  distinctivePartsDiffer := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -163,6 +178,8 @@ inductive Uses (w : World) : Prop
   | importToDistribute : w.importedToDistribute → Uses w
   /-- 인터넷 게시(전송). -/
   | posted : w.postedOnline → Uses w
+  /-- 핵심 표현을 그대로 옮겨 싣는 것은 복제다(제2조, 제16조). -/
+  | verbatim : w.copiedCoreVerbatim → Uses w
 
 /-! ## 허락 -/
 
@@ -212,6 +229,20 @@ inductive NotDistribution (w : World) : Prop
 def AidingOffense (w : World) : Prop :=
   Facilitates w ∧ w.foresawInfringingUse ∧ IsReproduction w ∧ ¬ w.holderLicense
 
+/-! ## 제한 사유가 적용되지 않음 -/
+
+/-- 영리를 목적으로 하지 않는 공연·방송의 자유이용(구법 제26조 제1항, 현행 제29조 제1항)이 적용되지 않음. -/
+inductive NonProfitExemptionInapplicable (w : World) : Prop
+  /-- 조문은 '공연 또는 방송'만 허용한다. 홈페이지 게시는 전송(구법 제2조 제9호의2)이라 들어가지 않는다. -/
+  | transmission : w.postedOnline → NonProfitExemptionInapplicable w
+
+/-! ## 실질적 유사성의 부정 -/
+
+inductive NotSimilar (w : World) : Prop
+  /-- [법리] 실질적 유사성은 창작적 표현만 대비한다(2007다63409, 98다46259). 닮은 점은 흔하거나 불가피한 표현이고
+  개성이 드러난 부분은 다르면 실질적으로 유사하지 않다. -/
+  | onlyCommonShared : w.sharedPartsCommonplace → w.distinctivePartsDiffer → NotSimilar w
+
 /-! ## 결론 -/
 
 /-- 침해의 본문 요건: 보호 대상, 권리, 이용행위, 무권한. -/
@@ -225,6 +256,7 @@ inductive NotInfringes (w : World) : Prop
   | noWork : Unprotected w → NotInfringes w
   | noRight : NoRight w → NotInfringes w
   | noReproduction : NoReproduction w → NotInfringes w
+  | notSimilar : NotSimilar w → NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop
