@@ -189,6 +189,8 @@ structure World where
   soldIntoKoreaDirectly : Prop
   -- 아직 만들지 않았거나 공표하지 않은 저작물의 모든 권리를 상대방에게 귀속시키기로 약정했다
   rightsAssignedBeforePublication : Prop
+  -- 저작자의 동의 없이 저작물의 내용을 더하거나 구성을 바꾸었다
+  changedContentWithoutConsent : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -368,6 +370,7 @@ def World.base : World where
   designFeeLargelyPaid := False
   stoppingCausesGreatLoss := False
   completedPartBenefitsOwner := False
+  changedContentWithoutConsent := False
 
 /-! ## 대상: 저작물인가 -/
 
