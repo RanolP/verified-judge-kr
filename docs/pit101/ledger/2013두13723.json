@@ -203,32 +203,19 @@
      "src": "s13",
      "quote": "피고는 상증세법의 보충적 평가방법에 따라",
      "prop": "w.usedMethod = some .supplementary"
-    },
-    {
-     "name": "f6",
-     "src": "s14",
-     "quote": "양도 직전 매매사례가액(소외 3 회사 주식 20,000원",
-     "prop": "w.comparables = [20000]"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "quote": "객관적인 교환가치를 적정하게 반영한 시가에 해당",
-     "prop": "w.comparableFit 20000"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
-   "model": "basis := .art101\ndeal := .sale\nprice := 7500\nasset := .unlistedShare\nusedMethod := some .supplementary\ncomparables := [20000]",
+   "model": "basis := .art101\ndeal := .sale\nprice := 7500\nasset := .unlistedShare\nusedMethod := some .supplementary",
    "conclusion": {
     "src": "s16",
     "quote": "원심의 이러한 사실인정 및 판단은 정당"
    },
    "note": "소외 3 회사 주식분. 결론은 정당세액 초과분의 위법(일부). 산정 방법의 위법만 말하는 약한 목표.",
-   "status": "proved",
-   "goal": "ValuationDefective w",
-   "proof": "exact Or.inr (Or.inr ⟨hf.f5, 20000, by simp [hf.f6], ha.a1⟩)",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼이 매매사례가액이 시가인지(평가기간 밖의 거래 포함) 그 자체다. 그 판단을 빼면 거래 가격이 객관적 교환가치를 반영하는지 사실에서 가르는 요건이 규칙에 없다.",
    "same_case_doctrine": []
   }
  ]

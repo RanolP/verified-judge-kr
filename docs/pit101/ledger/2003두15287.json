@@ -189,20 +189,16 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "burden"
-   ],
+   "doctrines_used": [],
    "model": "basis := .art41\ndeal := .provide\nmarketNotAsserted := true",
    "conclusion": {
     "src": "s19",
     "quote": "결국 원심의 인정과 판단은 정당"
    },
-   "status": "proved",
-   "goal": "Excepted w",
-   "proof": "exact Or.inr (Or.inr (Or.inr hf.f3))",
-   "same_case_doctrine": [
-    "burden"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "과세관청은 골프장 개발 후 상태의 기준시가를 시가라고 주장했다. \"시가를 주장·입증하지 않았다\"는 것은 개발 전 상태가 기준이라는 판단(개발이익을 회사에 귀속시킨 약정에 경제적 합리성이 있다)을 거쳐야 성립한다. 그 합리성 판단을 담는 요건이 규칙에 없다.",
+   "same_case_doctrine": []
   },
   {
    "id": "2003두15287-2",
@@ -231,20 +227,16 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "burden"
-   ],
+   "doctrines_used": [],
    "model": "basis := .art101\ndeal := .sale\nmarketNotAsserted := true",
    "conclusion": {
     "src": "s19",
     "quote": "결국 원심의 인정과 판단은 정당"
    },
-   "status": "proved",
-   "goal": "Excepted w",
-   "proof": "exact Or.inr (Or.inr (Or.inr hf.f3))",
-   "same_case_doctrine": [
-    "burden"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "과세관청은 골프장 개발 후 상태의 기준시가를 시가라고 주장했다. \"시가를 주장·입증하지 않았다\"는 것은 개발 전 상태가 기준이라는 판단(개발이익을 회사에 귀속시킨 약정에 경제적 합리성이 있다)을 거쳐야 성립한다. 그 합리성 판단을 담는 요건이 규칙에 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

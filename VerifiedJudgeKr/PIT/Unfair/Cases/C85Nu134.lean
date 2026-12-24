@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = .art55
   /-- [s8] 원문: "공장건설부지로 사용하게 하였음" -/
   f2 : w.deal = .provide
-  /-- [s9] 원문: "결국 무상으로 임대한 셈" -/
+  /-- [s8] 원문: "1980.6.30에 이르러 비로소 지급받은 사실" -/
   f3 : w.price = 0
   /-- [s9] 원문: "무상으로 임대" -/
   f4 : w.income = .realEstateRent

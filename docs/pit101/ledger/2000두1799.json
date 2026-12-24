@@ -168,32 +168,23 @@
      "src": "s19",
      "quote": "임대보증금 20,000,000원",
      "prop": "w.price = 20000000"
-    },
-    {
-     "name": "f6",
-     "src": "s19",
-     "quote": "216,000,000원이 간주임대료 계산대상이 되는 정상적인 임대보증금",
-     "prop": "w.comparables = [216000000]"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s19",
-     "quote": "216,000,000원이 간주임대료 계산대상이 되는 정상적인 임대보증금이라고 본 것은 적법",
-     "prop": "w.comparableFit 216000000"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
-   "model": "basis := .art55\nincome := .realEstateRent\nkin := some .sibling\ndeal := .provide\nprice := 20000000\ncomparables := [216000000]",
+   "model": "basis := .art55\nincome := .realEstateRent\nkin := some .sibling\ndeal := .provide\nprice := 20000000",
    "conclusion": {
     "src": "s19",
     "quote": "원심의 위와 같은 조치는 수긍할 수 있고"
    },
    "note": "m1의 조문 표기로 구 제55조 체계를 정함(1994·1995년분). 216,000,000원은 월 차임을 월 2%로 역환산해 공제한 정상 보증금으로, 역환산 자체는 규칙에 없고 시가 판단으로 받음.",
-   "status": "proved",
-   "goal": "Denied w",
-   "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f2], Or.inl ⟨.sibling, hf.f3, trivial⟩, ?_⟩\nsimp only [TypeMet, hf.f4]\nexact Or.inr ⟨216000000, .comparable 216000000 (by simp [hf.f6]) ha.a1, by rw [hf.f5]; decide, Or.inl (Or.inl hf.f1)⟩",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 정상 임대보증금(216,000,000원)의 산정, 곧 월 차임을 월 2%로 역환산한 방식이다. 그 금액을 전제로 받으면 다툰 판단을 받는 것이 되고, 역환산 방식의 적법 요건은 규칙에 없다.",
+   "partial": {
+    "goal": "IncomeCovered w ∧ Related w",
+    "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f2], Or.inl ⟨.sibling, hf.f3, trivial⟩⟩"
+   },
    "same_case_doctrine": []
   }
  ]

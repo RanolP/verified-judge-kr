@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = .art55
   /-- [s9] 원문: "아들인 원고 3에게" -/
   f2 : w.kin = some .child
-  /-- [s9] 원문: "원고 3에게 양도하고" -/
-  f3 : w.deal = .sale
+  /-- [s9] 원문: "상속세법 제34조 제1항에 의하여 증여로 의제" -/
+  f3 : w.deal = .saleDeemedGift
 
 theorem holding (w : World) (hf : Findings w) : ¬ GiftDenied w := by
   intro h
@@ -47,7 +47,7 @@ def model : World :=
   { World.base with
     basis := .art55
     kin := some .child
-    deal := .sale }
+    deal := .saleDeemedGift }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

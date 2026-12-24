@@ -21,9 +21,11 @@ namespace I2
 
 법원의 결론: 부당행위계산 부인 처분이 적법하다
 [s19] 원문: "원심의 위와 같은 조치는 수긍할 수 있고"
+
+**미증명** (rule_gap): 다툼은 정상 임대보증금(216,000,000원)의 산정, 곧 월 차임을 월 2%로 역환산한 방식이다. 그 금액을 전제로 받으면 다툰 판단을 받는 것이 되고, 역환산 방식의 적법 요건은 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것) 제55조 제1항" -/
   f1 : w.basis = .art55
@@ -35,20 +37,12 @@ structure Findings (w : World) : Prop where
   f4 : w.deal = .provide
   /-- [s19] 원문: "임대보증금 20,000,000원" -/
   f5 : w.price = 20000000
-  /-- [s19] 원문: "216,000,000원이 간주임대료 계산대상이 되는 정상적인 임대보증금" -/
-  f6 : w.comparables = [216000000]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "216,000,000원이 간주임대료 계산대상이 되는 정상적인 임대보증금이라고 본 것은 적법" -/
-  a1 : w.comparableFit 216000000
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : IncomeCovered w ∧ Related w := by
+  exact ⟨by simp [IncomeCovered, hf.f1, hf.f2], Or.inl ⟨.sibling, hf.f3, trivial⟩⟩
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
-  refine ⟨by simp [IncomeCovered, hf.f1, hf.f2], Or.inl ⟨.sibling, hf.f3, trivial⟩, ?_⟩
-  simp only [TypeMet, hf.f4]
-  exact Or.inr ⟨216000000, .comparable 216000000 (by simp [hf.f6]) ha.a1, by rw [hf.f5]; decide, Or.inl (Or.inl hf.f1)⟩
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -57,11 +51,10 @@ def model : World :=
     income := .realEstateRent
     kin := some .sibling
     deal := .provide
-    price := 20000000
-    comparables := [216000000] }
+    price := 20000000 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

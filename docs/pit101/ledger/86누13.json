@@ -135,12 +135,6 @@
      "prop": "w.income = .transfer"
     },
     {
-     "name": "f6",
-     "src": "s10",
-     "quote": "시가가 금 100,000원으로 감정평가되었음은 원고 스스로 인정",
-     "prop": "w.appraisals = [100000]"
-    },
-    {
      "name": "f7",
      "src": "s11",
      "quote": "이 사건 토지",
@@ -148,18 +142,20 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "appraisal_market"
-   ],
-   "model": "basis := .art55\ntaxpayerRepresents := true\ndeal := .sale\nprice := 1350\nincome := .transfer\nappraisals := [100000]\nasset := .realEstate",
+   "doctrines_used": [],
+   "model": "basis := .art55\ntaxpayerRepresents := true\ndeal := .sale\nprice := 1350\nincome := .transfer\nasset := .realEstate",
    "conclusion": {
     "src": "s12",
     "quote": "조세의 부담을 부당하게 감소시킨 거래행위에 해당된다"
    },
    "note": "평당 가액. 대지화된 598.18평분.",
-   "status": "proved",
-   "goal": "Denied w",
-   "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inl (Or.inl hf.f2))), ?_⟩\nsimp only [TypeMet, hf.f3]\nexact ⟨100000, .appraisal 100000 (by simp [hf.f6]) (by simp [hf.f7]), by rw [hf.f4]; decide, Or.inl (Or.inl hf.f1)⟩",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 시가를 어느 시점·현황(약정 당시 임야, 계약 체결 당시 대지)으로 보는지다. 감정가액을 시가로 보는 규칙에 평가 기준시점이 없어 그 판단 없이 성립한다.",
+   "partial": {
+    "goal": "IncomeCovered w ∧ Related w",
+    "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inl (Or.inl hf.f2)))⟩"
+   },
    "same_case_doctrine": []
   }
  ]

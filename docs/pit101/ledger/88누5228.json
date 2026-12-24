@@ -119,15 +119,15 @@
     {
      "name": "f3",
      "src": "s9",
-     "quote": "원고 3에게 양도하고",
-     "prop": "w.deal = .sale"
+     "quote": "상속세법 제34조 제1항에 의하여 증여로 의제",
+     "prop": "w.deal = .saleDeemedGift"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "actual_gift"
    ],
-   "model": "basis := .art55\nkin := some .child\ndeal := .sale",
+   "model": "basis := .art55\nkin := some .child\ndeal := .saleDeemedGift",
    "conclusion": {
     "src": "s12",
     "quote": "증여로 인정할 만한 자료도 없다고 한 원심판단은 정당"

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분이 위법하다(부인 요건 불충족 또는 시가 산정 위법)
 [s19] 원문: "결국 원심의 인정과 판단은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: burden
+**미증명** (rule_gap): 과세관청은 골프장 개발 후 상태의 기준시가를 시가라고 주장했다. "시가를 주장·입증하지 않았다"는 것은 개발 전 상태가 기준이라는 판단(개발이익을 회사에 귀속시킨 약정에 경제적 합리성이 있다)을 거쳐야 성립한다. 그 합리성 판단을 담는 요건이 규칙에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,11 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.deal = .provide
   /-- [s19] 원문: "'시가'와 '적정 임대료'에 관하여는 아무런 주장·입증을 하지 않고 있으므로" -/
   f3 : w.marketNotAsserted = true
-
-theorem holding (w : World) (hf : Findings w) : Excepted w := by
-  exact Or.inr (Or.inr (Or.inr hf.f3))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -61,7 +56,7 @@ namespace I2
 법원의 결론: 처분이 위법하다(부인 요건 불충족 또는 시가 산정 위법)
 [s19] 원문: "결국 원심의 인정과 판단은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: burden
+**미증명** (rule_gap): 과세관청은 골프장 개발 후 상태의 기준시가를 시가라고 주장했다. "시가를 주장·입증하지 않았다"는 것은 개발 전 상태가 기준이라는 판단(개발이익을 회사에 귀속시킨 약정에 경제적 합리성이 있다)을 거쳐야 성립한다. 그 합리성 판단을 담는 요건이 규칙에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -72,11 +67,6 @@ structure Findings (w : World) : Prop where
   f2 : w.deal = .sale
   /-- [s19] 원문: "'시가'와 '적정 임대료'에 관하여는 아무런 주장·입증을 하지 않고 있으므로" -/
   f3 : w.marketNotAsserted = true
-
-theorem holding (w : World) (hf : Findings w) : Excepted w := by
-  exact Or.inr (Or.inr (Or.inr hf.f3))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
