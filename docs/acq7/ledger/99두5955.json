@@ -137,10 +137,14 @@
     }
    ],
    "goal": "¬ ByPayment w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "substance"
+   ],
    "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, ha.a1]",
    "model": "subject := .property\ncause := .sale",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "substance"
+   ]
   }
  ]
 }

@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고가 2008. 8. 14." -/
   f1 : w.subject = .shares
-  /-- [s19] 원문: "30년 후에 국가에 기부채납하는 조건으로" -/
+  /-- [s20] 원문: "지방세법 제106조 제2항에 따라 취득세가 부과되지 아니한 사실" -/
   f2 : w.corpPropertyDonation
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by

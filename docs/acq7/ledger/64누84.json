@@ -120,10 +120,14 @@
    ],
    "assessments": [],
    "goal": "¬ Liable w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "void_title"
+   ],
    "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
    "model": "subject := .property\ncause := .sale\nsellerNoTitle := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "void_title"
+   ]
   }
  ]
 }

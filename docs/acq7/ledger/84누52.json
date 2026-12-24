@@ -156,11 +156,13 @@
    "assessments": [],
    "goal": "Acquired w ∧ ¬ NonTaxed w",
    "doctrines_used": [
-    "form"
+    "form",
+    "exempt_limited"
    ],
    "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
    "model": "subject := .property\ncause := .nomineeReceipt\nregisteredOwn := True",
    "same_case_doctrine": [
+    "exempt_limited",
     "form"
    ]
   }

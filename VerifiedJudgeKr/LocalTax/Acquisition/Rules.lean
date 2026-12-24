@@ -80,7 +80,7 @@ structure World where
   almostAllPaid : Prop
   /-- 원고가 다툼이 된 행위 전에 대금 지급으로 이미 같은 물건을 사실상 취득했다 -/
   paidEarlier : Prop
-  /-- 원고가 그 전의 이전등기로 이미 같은 물건의 소유자가 되었다 -/
+  /-- 원고가 다툼이 된 시점 전에 다른 원인(신탁 이전 등)으로 이미 같은 물건을 넘겨받아 취득했다 -/
   registeredEarlier : Prop
   /-- 상대방(전 등기명의자)이 무권리자여서 등기가 원인 없이 마쳐졌다 -/
   sellerNoTitle : Prop
