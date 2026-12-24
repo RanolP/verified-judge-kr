@@ -24,7 +24,6 @@ import VerifiedJudgeKr.CIT.TimingLaws
 import VerifiedJudgeKr.CIT.TimingCalibration
 import VerifiedJudgeKr.CIT.TimingValidation
 import VerifiedJudgeKr.CIT.TimingHoldout
-import VerifiedJudgeKr.PIT.TimingTransfer
 import VerifiedJudgeKr.Gift.Scope
 import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
@@ -151,3 +150,5 @@ import VerifiedJudgeKr.CIT.Disposition.Rules
 import VerifiedJudgeKr.CIT.Disposition.Cases
 import VerifiedJudgeKr.CIT.DomesticSource.Rules
 import VerifiedJudgeKr.CIT.DomesticSource.Cases
+import VerifiedJudgeKr.PIT.TimingTransfer.Rules
+import VerifiedJudgeKr.PIT.TimingTransfer.Cases
