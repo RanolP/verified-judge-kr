@@ -9,10 +9,6 @@ import VerifiedJudgeKr.Copyright.Infringement
 import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
 import VerifiedJudgeKr.Copyright.Validation
-import VerifiedJudgeKr.VAT.InputTax
-import VerifiedJudgeKr.VAT.InputTaxLaws
-import VerifiedJudgeKr.VAT.InputTaxCalibration
-import VerifiedJudgeKr.VAT.InputTaxValidation
 import VerifiedJudgeKr.NTS.GoodFaith
 import VerifiedJudgeKr.NTS.GoodFaithLaws
 import VerifiedJudgeKr.NTS.GoodFaithCalibration
@@ -224,3 +220,5 @@ import VerifiedJudgeKr.Gift.Valuation.Rules
 import VerifiedJudgeKr.Gift.Valuation.Cases
 import VerifiedJudgeKr.PIT.Basis.Rules
 import VerifiedJudgeKr.PIT.Basis.Cases
+import VerifiedJudgeKr.VAT.InputTax.Rules
+import VerifiedJudgeKr.VAT.InputTax.Cases
