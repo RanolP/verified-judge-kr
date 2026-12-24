@@ -21,12 +21,14 @@ namespace I1
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s14] 원문: "이는 위 판례에 따른 것으로 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: settlement_acquisition
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "1990. 5. 7.부터 1992. 2. 12.까지 사이에" -/
-  f1 : w.acquired = some 19900507
+  /-- [s9] 원문: "잔금을 청산하고" -/
+  f1 : w.settled = some 19900507
   /-- [s9] 원문: "부동산을 취득한 후 1년이 경과된 부동산" -/
   f2 : w.graceMonths = some 12
   /-- [s9] 원문: "1993 사업연도" -/
@@ -41,14 +43,14 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w := by
   simp only [RealtyBody, hf.f4]
-  exact ⟨ha.a1, Or.inr ⟨19900507, 12, 1993, hf.f1, hf.f2, hf.f3, by decide⟩⟩
+  exact ⟨ha.a1, Or.inr ⟨19900507, 12, 1993, Or.inr hf.f1, hf.f2, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    acquired := some 19900507
+    settled := some 19900507
     graceMonths := some 12
     fiscalYear := some 1993
     ground := .unused

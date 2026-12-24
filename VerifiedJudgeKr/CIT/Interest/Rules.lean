@@ -83,6 +83,8 @@ structure World where
   ground : Ground
   /-- 취득일(대금청산일 등). -/
   acquired : Option Date
+  /-- 유상승계취득의 매매대금을 청산한(잔금을 모두 지급한) 날. -/
+  settled : Option Date
   /-- 처분(양도·반환)일. -/
   disposed : Option Date
   /-- 업무에 사용하기 시작한 날(착공일 등). -/
@@ -186,11 +188,16 @@ def LoanTarget (w : World) : Prop := ProvisionalPayment w ∧ ¬ NonprofitExempt
 
 /-! ## 부동산: 법 제27조 제1호·영 제49조 제1항 제1호·규칙 제26조; 구 법 제18조의3·구 규칙 제18조 -/
 
+/-- 유예기간 기산과 취득 전후의 판정에 쓰는 취득일: 판결이 취득일로 적은 날이거나 대금청산일.
+[법리] 유상승계취득의 취득시기는 원칙적으로 대금을 청산한 날이다(99두4310). 토지거래허가를 받기 전이라도 잔금을 청산해
+업무에 사용할 수 있게 된 때가 취득시점이다(97누7219). 특별부가세의 취득시기 규정은 쓰지 않는다(94누3889). -/
+def AcquiredOn (w : World) (d : Date) : Prop := w.acquired = some d ∨ w.settled = some d
+
 /-- 유예기간이 지나도록 업무에 쓰지 않았다. 법원의 판단이 있거나, 취득일·유예기간·사업연도로 계산된다
 (문제된 해가 시작하기 전에 유예기간이 끝났으면 지난 것이 분명하다). -/
 def GraceOver (w : World) : Prop :=
   w.gracePassed ∨
-  ∃ a m y, w.acquired = some a ∧ w.graceMonths = some m ∧ w.fiscalYear = some y ∧ addMonths a m < y * 10000 + 101
+  ∃ a m y, AcquiredOn w a ∧ w.graceMonths = some m ∧ w.fiscalYear = some y ∧ addMonths a m < y * 10000 + 101
 
 /-- 부동산매매업이 주업이다: 3개 사업연도 부동산매출액이 총수입금액의 50% 초과(구 규칙 제18조 제10항 제1호).
 [법리] 부동산매출액에는 신축 주택 등 건물의 분양매출액도 들어간다(2000두4873). 적히지 않은 매출은 0 이상으로만 본다. -/
@@ -199,7 +206,7 @@ def MainDealer (w : World) : Prop :=
 
 /-- 매매용 부동산의 제외(구 규칙 제18조 제3항 제12호 단서 가목): 주업 법인이 취득 후 2년이 지나지 않은 것. -/
 def TradingWithinTwoYears (w : World) : Prop :=
-  MainDealer w ∧ ∃ a y, w.acquired = some a ∧ w.fiscalYear = some y ∧ y * 10000 + 1231 ≤ addMonths a 24
+  MainDealer w ∧ ∃ a y, AcquiredOn w a ∧ w.fiscalYear = some y ∧ y * 10000 + 1231 ≤ addMonths a 24
 
 /-- 업무용 건설에 착공한 토지는 업무에 직접 사용한 것으로 본다(구 규칙 제18조 제6항, 1990. 4. 4. 신설, 시행 후 최초 종료
 사업연도부터). 정당한 사유 없이 중단한 기간은 빠지므로 중단 없이 계속한 때만 인정한다. 그 해가 시작하기 전의 착공만 본다. -/
@@ -218,22 +225,24 @@ def RealtyBody (w : World) : Prop :=
   | .otherListed => False
 
 /-- 사용 금지·제한(구 규칙 제18조 제4항 제1호, 규칙 제26조 제5항)이 문제된 사업연도에 미친다.
-취득 후에 생긴 것이어야 한다. 1995. 3. 30.(총리령 제492호) 전에는 제한된 날부터 3년, 그 뒤에는 제한 기간에 한한다.
-사업연도는 연도만 알므로, 그 해의 어느 날에도 기간 안인 경우에만 인정한다.
+취득 후에 생긴 것이어야 한다. 1990. 4. 4.(재무부령 제1818호) 전에는 제한 기간과 해제 후 2년, 그 뒤 1995. 3. 30.(총리령
+제492호) 전에는 제한된 날부터 3년, 그 뒤에는 제한 기간에 한한다.
+사업연도는 연도만 알므로, 그 해의 마지막 날까지 기간 안인 경우에만 인정한다.
 [법리] 행정작용에 의한 현실적 제한도 포함한다(95누1026). 취득 당시의 사용 목적을 막은 것이어야 한다(2013두12324). -/
 def Restricted (w : World) : Prop :=
   w.restriction.isSome = true ∧ w.blocksPurpose ∧
   ∃ a f y, w.acquired = some a ∧ w.restrictedFrom = some f ∧ w.fiscalYear = some y ∧ a ≤ f ∧
     f ≤ y * 10000 + 1231 ∧
-    ((y < 1995 ∧ y * 10000 + 101 < f + 30000) ∨
-     (1995 ≤ y ∧ ∀ u, w.restrictedUntil = some u → y * 10000 + 101 ≤ u))
+    ((y < 1990 ∧ ∀ u, w.restrictedUntil = some u → y * 10000 + 1231 < u + 20000) ∨
+     (1990 ≤ y ∧ y < 1995 ∧ y * 10000 + 1231 < f + 30000) ∨
+     (1995 ≤ y ∧ ∀ u, w.restrictedUntil = some u → y * 10000 + 1231 ≤ u))
 
 /-- [법리] 유효하게 소유권을 취득하지 못한 부동산은 등기가 있어도 보유 자산이 아니다(99두8107). -/
 def Held (w : World) : Prop := w.titleValid
 
 /-- 문제된 사업연도가 모두 끝난 뒤에야 취득했다. -/
 def NotYetAcquired (w : World) : Prop :=
-  ∃ a, w.acquired = some a ∧
+  ∃ a, AcquiredOn w a ∧
     ((∃ e, w.fiscalEnd = some e ∧ e < a) ∨ ∃ y, w.fiscalYear = some y ∧ (y + 1) * 10000 + 1231 < a)
 
 /-- '정당한 사유'는 미사용 부동산(제3항 제1호)에만 제외사유가 된다(1994. 3. 12. 재무부령 제1968호부터). -/
@@ -276,7 +285,7 @@ def CountedBorrowing (w : World) : Prop := w.fromSpecificLender = true ∨ ¬ w.
 
 def World.base : World :=
   { fiscalYear := none, fiscalEnd := none, pay := .other, nonprofit := false, ground := .unused, acquired := none, disposed := none,
-    useStart := none, graceMonths := none, area := none, baseArea := none, landSales3y := none,
+    useStart := none, settled := none, graceMonths := none, area := none, baseArea := none, landSales3y := none,
     buildingSales3y := none, totalRevenue3y := none, restriction := none, restrictedFrom := none,
     restrictedUntil := none, constructionStart := none,
     constructionContinued := false, bookValue := none, fromSpecificLender := false, freeShare := false, taxedBonusShare := false, related := True,

@@ -21,25 +21,27 @@ namespace I1
 
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s9] 원문: "이 사건 과세처분을 위법하다고 한 원심의 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: settlement_acquisition
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "1990.7.11.(원심판결 이유 중 1991.4.11.이라고 한 부분은 오기로 보인다) 매도인에게 최종잔금을 미리 지급하고" -/
-  f1 : w.acquired = some 19900711
+  /-- [s9] 원문: "최종잔금을 미리 지급하고" -/
+  f1 : w.settled = some 19900711
   /-- [s9] 원문: "이 사건 과세연도인 1989년" -/
   f2 : w.fiscalEnd = some 19891231
 
 theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.1 ⟨19900711, hf.f1, Or.inl ⟨19891231, hf.f2, by decide⟩⟩
+  exact h.2.1 ⟨19900711, Or.inr hf.f1, Or.inl ⟨19891231, hf.f2, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    acquired := some 19900711
+    settled := some 19900711
     fiscalEnd := some 19891231 }
 
 theorem consistent : Findings model := by

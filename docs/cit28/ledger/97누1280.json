@@ -83,7 +83,7 @@
   {
    "id": "s14",
    "text": "나. 위와 같은 사실관계를 바탕으로 원심은, 원고가 이 사건 토지를 취득하기 이전부터 시흥군수의 건설사업계획의 승인을 보류한다는 방침이 공고되고 계획도로가 예정되어 있어서 사업승인을 하려면 도시계획의 변경이 필요한데 구획도로율 및 우회교통 부적합 등으로 도시계획변경도 어려웠던 만큼 이 사건 토지에 대하여는 취득 전부터 이미 행정작용으로 인한 토지사용의 금지나 제한이 있었다 할 것이어서, 취득 후 법령의 규정 등에 의하여 사용이 금지되거나 제한된 토지로서 비업무용 부동산의 예외에 해당한다고 할 수 없다고 판단하였다.",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s15",
@@ -157,6 +157,12 @@
      "src": "s10",
      "quote": "주택건축분양업자인 원고가 주택을 건축하여 공급할 목적으로",
      "prop": "w.ground = .unused"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "1986. 9. 11. 시흥군수는",
+     "prop": "w.restrictedFrom = some 19860911"
     }
    ],
    "assessments": [
@@ -172,10 +178,10 @@
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
    "status": "proved",
-   "goal": "RealtyBody w",
-   "proof": "simp only [RealtyBody, hf.f4]\nexact ⟨ha.a1, Or.inr ⟨19880302, 24, 1991, hf.f1, hf.f2, hf.f3, by decide⟩⟩",
-   "model": "acquired := some 19880302\ngraceMonths := some 24\nfiscalYear := some 1991\nground := .unused\ndirectlyUsed := False",
-   "note": "착공하지 못한 채 협의양도된 토지라는 사실에서 직접 사용하지 않았다고 보았다. 취득 전 행정작용 제한이라서 예외가 아니라는 판단은 제외사유 배척이라 목표에 넣지 않았다. 유예기간은 뒤의 사업연도(1991) 기준.",
+   "goal": "RealtyBody w ∧ ¬ Restricted w",
+   "proof": "constructor\n· simp only [RealtyBody, hf.f4]\n  exact ⟨ha.a1, Or.inr ⟨19880302, 24, 1991, Or.inl hf.f1, hf.f2, hf.f3, by decide⟩⟩\n· rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f5, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)",
+   "model": "acquired := some 19880302\ngraceMonths := some 24\nfiscalYear := some 1991\nground := .unused\ndirectlyUsed := False\nrestrictedFrom := some 19860911",
+   "note": "착공하지 못한 채 협의양도된 토지라는 사실에서 직접 사용하지 않았다고 보았다. 다툼인 사용제한 예외는 취득(1988. 3. 2.) 전인 1986. 9. 11.의 승인 보류 공고로 배척된다(취득 후의 제한이 아니다). 유예기간은 뒤의 사업연도(1991) 기준.",
    "same_case_doctrine": []
   }
  ]

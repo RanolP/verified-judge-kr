@@ -87,8 +87,8 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "1990.7.11.(원심판결 이유 중 1991.4.11.이라고 한 부분은 오기로 보인다) 매도인에게 최종잔금을 미리 지급하고",
-     "prop": "w.acquired = some 19900711"
+     "quote": "최종잔금을 미리 지급하고",
+     "prop": "w.settled = some 19900711"
     },
     {
      "name": "f2",
@@ -104,10 +104,15 @@
    },
    "status": "proved",
    "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact h.2.1 ⟨19900711, hf.f1, Or.inl ⟨19891231, hf.f2, by decide⟩⟩",
-   "model": "acquired := some 19900711\nfiscalEnd := some 19891231",
+   "proof": "intro h\nexact h.2.1 ⟨19900711, Or.inr hf.f1, Or.inl ⟨19891231, hf.f2, by decide⟩⟩",
+   "model": "settled := some 19900711\nfiscalEnd := some 19891231",
    "note": "과세연도 1989년의 종료일을 1989. 12. 31.로 보았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "settlement_acquisition"
+   ],
+   "doctrines_used": [
+    "settlement_acquisition"
+   ]
   }
  ]
 }

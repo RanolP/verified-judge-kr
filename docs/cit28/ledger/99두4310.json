@@ -219,8 +219,8 @@
     {
      "name": "f1",
      "src": "s27",
-     "quote": "1996. 5. 9. 그 대금을 완납한",
-     "prop": "w.acquired = some 19960509"
+     "quote": "1996. 5. 9. 그 대금을 완납",
+     "prop": "w.settled = some 19960509"
     },
     {
      "name": "f2",
@@ -236,9 +236,14 @@
    },
    "status": "proved",
    "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact h.2.1 ⟨19960509, hf.f1, Or.inr ⟨1992, hf.f2, by decide⟩⟩",
-   "model": "acquired := some 19960509\nfiscalYear := some 1992",
-   "same_case_doctrine": []
+   "proof": "intro h\nexact h.2.1 ⟨19960509, Or.inr hf.f1, Or.inr ⟨1992, hf.f2, by decide⟩⟩",
+   "model": "settled := some 19960509\nfiscalYear := some 1992",
+   "same_case_doctrine": [
+    "settlement_acquisition"
+   ],
+   "doctrines_used": [
+    "settlement_acquisition"
+   ]
   },
   {
    "id": "99두4310-3",

@@ -34,25 +34,27 @@ namespace I2
 
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s28] 원문: "원고의 비업무용 부동산에 해당하지 아니한다고 본 조치는 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: settlement_acquisition
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s27] 원문: "1996. 5. 9. 그 대금을 완납한" -/
-  f1 : w.acquired = some 19960509
+  /-- [s27] 원문: "1996. 5. 9. 그 대금을 완납" -/
+  f1 : w.settled = some 19960509
   /-- [s27] 원문: "1991년 및 1992년 사업연도" -/
   f2 : w.fiscalYear = some 1992
 
 theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.1 ⟨19960509, hf.f1, Or.inr ⟨1992, hf.f2, by decide⟩⟩
+  exact h.2.1 ⟨19960509, Or.inr hf.f1, Or.inr ⟨1992, hf.f2, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    acquired := some 19960509
+    settled := some 19960509
     fiscalYear := some 1992 }
 
 theorem consistent : Findings model := by

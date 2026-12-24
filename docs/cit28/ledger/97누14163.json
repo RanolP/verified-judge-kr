@@ -136,11 +136,11 @@
     "src": "s13",
     "quote": "이와 결론을 같이 한 원심 판단은 정당하고"
    },
-   "status": "proved",
-   "goal": "RealtyBody w",
-   "proof": "simp only [RealtyBody, hf.f4]\nexact ⟨ha.a1, Or.inr ⟨19921229, 6, 1994, hf.f1, hf.f2, hf.f3, by decide⟩⟩",
+   "status": "unproved",
    "model": "acquired := some 19921229\ngraceMonths := some 6\nfiscalYear := some 1994\nground := .unused\ndirectlyUsed := False",
    "note": "유예기간 6월은 \"건물이 있는 부동산이라 구 규칙 제18조 제3항 제1호의 원칙 기간\"이라는 포섭이다. 판결은 6월을 이 부동산에 붙여 적지 않았다. 성업공사 위임 뒤 기간 제외(제4항 제11호)는 규칙에 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼인 저당권 실행 취득의 제외 기간(구 규칙 제18조 제4항 제11호 (가)·(나)목)과 사업연도 중간의 판정이 규칙에 없다. 본문 요건만으로는 다툼을 가르지 못한다.",
    "same_case_doctrine": []
   }
  ]

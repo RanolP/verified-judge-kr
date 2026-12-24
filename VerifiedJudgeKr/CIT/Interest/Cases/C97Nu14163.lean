@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s13] 원문: "이와 결론을 같이 한 원심 판단은 정당하고"
+
+**미증명** (rule_gap): 다툼인 저당권 실행 취득의 제외 기간(구 규칙 제18조 제4항 제11호 (가)·(나)목)과 사업연도 중간의 판정이 규칙에 없다. 본문 요건만으로는 다툼을 가르지 못한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -38,12 +40,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고 법인의 업무에 직접 사용하지 아니하다가" -/
   a1 : ¬ w.directlyUsed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w := by
-  simp only [RealtyBody, hf.f4]
-  exact ⟨ha.a1, Or.inr ⟨19921229, 6, 1994, hf.f1, hf.f2, hf.f3, by decide⟩⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

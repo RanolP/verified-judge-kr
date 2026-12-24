@@ -43,7 +43,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.2.2.1 ⟨by simp [hf.f3], ha.a1, 19900718, 19901110, 1992, hf.f1, hf.f2, hf.f4, by decide, by decide, Or.inl ⟨by decide, by decide⟩⟩
+  exact h.2.2.2.1 ⟨by simp [hf.f3], ha.a1, 19900718, 19901110, 1992, hf.f1, hf.f2, hf.f4, by decide, by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
