@@ -152,22 +152,21 @@
      "name": "f3"
     },
     {
-     "src": "s9",
-     "quote": "피고가 이를 거부한",
+     "src": "s10",
+     "quote": "피고의 환급거부결정",
      "prop": "w.refused = some true",
      "name": "f4"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "amended_return",
-    "refusal_needs_application"
+    "amended_return"
    ],
    "model": "act := some .refusalReply\nrequest := some .refundAmendedReturn\nwithinAmendPeriod := some true\nrefused := some true",
    "status": "proved",
    "goal": "Reviewable w",
    "proof": "exact .refundAmendedReturn hf.f1 hf.f2 hf.f3 hf.f4",
-   "note": "s9는 \"거부한 경우에는 … 제기할 수 있다\"는 꼴로 이 사건 사실과 법리를 한 문장에 적었다. 뒤의 s10·s15가 환급신청과 거부를 이 사건 사실로 말한다.",
+   "note": "f2·f3은 s9에만 있고 s9는 \"거부한 경우에는 … 제기할 수 있다\"는 꼴로 이 사건 사실과 법리를 한 문장에 적었다(사람 확인 필요). f4는 조건 꼴이 아닌 s10에서 집었다.",
    "same_case_doctrine": [
     "amended_return"
    ]

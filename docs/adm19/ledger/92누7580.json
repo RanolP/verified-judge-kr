@@ -145,8 +145,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "distribution_duty",
-    "refusal_needs_application"
+    "distribution_duty"
    ],
    "model": "act := some .refusalReply\nrequest := some .distribution\nsecuredCreditor := some true\nrefused := some true",
    "status": "proved",

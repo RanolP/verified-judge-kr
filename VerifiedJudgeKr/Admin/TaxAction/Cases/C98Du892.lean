@@ -25,13 +25,13 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "80억 80,326,326원의 상속세를 일괄 부과한" -/
+  /-- [s9] 원문: "80억 80,326,326원의 상속세를 일괄 부과한 납세고지절차상의 위법이 있다고 하여 그 처분의 취소를 구하고" -/
   f1 : w.act = some (.determination .first)
   /-- [s8] 원문: "상속세 총액(80억 80,326,326원)" -/
   f2 : w.noticeTotal = some 8080326326
   /-- [s8] 원문: "연대납세의무자별 고지세액 명세서를 첨부" -/
   f3 : w.shareSchedule = some true
-  /-- [s9] 원문: "80억 80,326,326원의 상속세를 일괄 부과" -/
+  /-- [s9] 원문: "80억 80,326,326원의 상속세를 일괄 부과한 납세고지절차상의 위법이 있다고 하여 그 처분의 취소를 구하고" -/
   f4 : w.claimed = some 8080326326
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by

@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.request = some .refundAmendedReturn
   /-- [s9] 원문: "그 수정신고기간내에" -/
   f3 : w.withinAmendPeriod = some true
-  /-- [s9] 원문: "피고가 이를 거부한" -/
+  /-- [s10] 원문: "피고의 환급거부결정" -/
   f4 : w.refused = some true
 
 theorem holding (w : World) (hf : Findings w) : Reviewable w := by

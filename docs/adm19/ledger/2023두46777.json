@@ -231,10 +231,6 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "재결 고유의 하자가 있다고 \"볼 여지\"만 말하고 심리하라며 파기환송했다(s31-s33, s37). 옛 값 lawful은 법리 방향을 결론으로 적은 것이다. 빠진 판단: 과세예고통지 생략이 정당화되는 특별한 사정과 처분의 무효 여부.",
-   "partial": {
-    "goal": "w.ownDefect → Reviewable w",
-    "proof": "exact fun h => .ruling hf.f1 h"
-   },
    "same_case_doctrine": []
   }
  ]

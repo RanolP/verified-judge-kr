@@ -27,7 +27,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s24] 원문: "받아들이지 아니하는 회신" -/
+  /-- [s24] 원문: "위 회신이 거부처분에 해당함을 전제로 하는 원고의 이 사건 경정청구거부처분 취소청구" -/
   f1 : w.act = some .refusalReply
   /-- [s24] 원문: "조리상의 경정청구권에 기초한 원고의 이 사건 경정청구" -/
   f2 : w.request = some .correctionClaim

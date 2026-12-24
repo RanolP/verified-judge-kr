@@ -195,7 +195,7 @@
    "findings": [
     {
      "src": "s24",
-     "quote": "받아들이지 아니하는 회신",
+     "quote": "위 회신이 거부처분에 해당함을 전제로 하는 원고의 이 사건 경정청구거부처분 취소청구",
      "prop": "w.act = some .refusalReply",
      "name": "f1"
     },
@@ -222,7 +222,8 @@
    "proof": "exact .noClaimRight .reasonOnly hf.f1 hf.f2 hf.f3",
    "same_case_doctrine": [
     "no_reason_claim"
-   ]
+   ],
+   "note": "f1은 \"회신을 하였다고 하더라도\" 꼴의 구절 대신 청구를 특정한 구절에서 집었다."
   }
  ]
 }
