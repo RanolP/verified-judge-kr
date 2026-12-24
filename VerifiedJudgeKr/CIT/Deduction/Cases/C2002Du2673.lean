@@ -23,15 +23,18 @@ namespace I1
 [s10] 원문: "기록상의 증거들과 대조하여 살펴보니, 원심의 인정과 판단은 모두 정당하고, 거기에 채증법칙을 위반하여 사실을 잘못 인정하였다거나 인건비의 손금산입에 관한 법리를 오해하였다는 등의 위법이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고 회사도 ○○○○ 소속 종업원들에게는 개별적으로 임금을 지급하지 아니하고" -/
   f1 : w.paid = some false
-  /-- [s9] 원문: "원고 회사가 임금 약정 없이 무보수로 근로를 제공한 ○○○○ 소속 종업원들에 대하여 임금지급채무를 부담하고 있다고 볼 수도 없어" -/
-  f2 : w.owes = some false
 
-theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .noOutlay hf.f1 hf.f2
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "원고 회사가 임금 약정 없이 무보수로 근로를 제공한 ○○○○ 소속 종업원들에 대하여 임금지급채무를 부담하고 있다고 볼 수도 없어" -/
+  a1 : w.owes = some false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDeductible w := by
+  exact .noOutlay hf.f1 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -41,8 +44,8 @@ def model : World :=
     paid := some false
     owes := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
