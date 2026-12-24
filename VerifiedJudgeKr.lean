@@ -1,10 +1,6 @@
 import VerifiedJudgeKr.Basic
 import VerifiedJudgeKr.CIT52.Rules
 import VerifiedJudgeKr.CIT52.Cases
-import VerifiedJudgeKr.Crim.Defamation
-import VerifiedJudgeKr.Crim.DefamationLaws
-import VerifiedJudgeKr.Crim.DefamationCalibration
-import VerifiedJudgeKr.Crim.DefamationValidation
 import VerifiedJudgeKr.Copyright.Infringement
 import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
@@ -131,3 +127,5 @@ import VerifiedJudgeKr.CIT.Deduction.Rules
 import VerifiedJudgeKr.CIT.Deduction.Cases
 import VerifiedJudgeKr.CIT.Donation.Rules
 import VerifiedJudgeKr.CIT.Donation.Cases
+import VerifiedJudgeKr.Crim.Defamation.Rules
+import VerifiedJudgeKr.Crim.Defamation.Cases
