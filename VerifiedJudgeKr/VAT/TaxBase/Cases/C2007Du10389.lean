@@ -45,8 +45,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ MethodAl
   rcases h with h | h | ⟨_, h, _⟩
   · simp [hf.f2] at h
   · simp [hf.f2] at h
-  · have := hf.f1
-    omega
+  · exact absurd (Nat.le_trans h hf.f1) (by decide)
 
 #assert_no_extra_axioms holding
 

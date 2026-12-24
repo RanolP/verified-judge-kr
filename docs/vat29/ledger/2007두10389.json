@@ -1181,7 +1181,7 @@
    "doctrines_used": [],
    "same_case_doctrine": [],
    "goal": "¬ MethodAllowed w",
-   "proof": "unfold MethodAllowed\nrw [ha.a1]\nintro h\nrcases h with h | h | ⟨_, h, _⟩\n· simp [hf.f2] at h\n· simp [hf.f2] at h\n· have := hf.f1\n  omega",
+   "proof": "unfold MethodAllowed\nrw [ha.a1]\nintro h\nrcases h with h | h | ⟨_, h, _⟩\n· simp [hf.f2] at h\n· simp [hf.f2] at h\n· exact absurd (Nat.le_trans h hf.f1) (by decide)",
    "model": "date := 19991231\nbasis := .receivedValue\nsetting := .nonMoneyConsideration"
   }
  ],
