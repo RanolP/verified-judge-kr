@@ -93,21 +93,17 @@
      "name": "f2",
      "src": "s9",
      "quote": "그 귀속자는 위 금강개발임이 명백히 드러나고 있어",
-     "prop": "w.position = some .outsider"
+     "prop": "w.attributee = some .outsider"
     }
    ],
    "assessments": [],
    "goal": "DeemingBarred w",
-   "doctrines_used": [
-    "third_party_attribution"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "model": "disposed := some .bonus\nposition := some .outsider",
-   "note": "position은 금액의 귀속자(제3의 법인)를 가리킨다. 얇은 증명이다: 귀속자 특정 사실에 단서 조항을 적용한 것뿐이다.",
-   "same_case_doctrine": [
-    "third_party_attribution"
-   ]
+   "model": "disposed := some .bonus\nattributee := some .outsider",
+   "note": "attributee는 금액의 귀속자(제3의 법인)다. 얇은 증명이다: 귀속자가 특정된 사실에 귀속불분명 단서를 적용하지 않는 것뿐이고, 귀속자 특정(원심의 증거판단)은 사실로 받았다.",
+   "same_case_doctrine": []
   }
  ]
 }

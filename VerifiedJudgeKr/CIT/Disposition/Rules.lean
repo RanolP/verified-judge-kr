@@ -117,6 +117,12 @@ structure World where
   rateIncome : Option Won := none
   /-- 상여로 처분한 금액. -/
   disposedAmount : Option Won := none
+  /-- 추계: 그 법인이 대표자에게 지급한 급료(지급한 급료가 없으면 0). -/
+  repSalary : Option Won := none
+  /-- 추계: 대차대조표상 당기순이익(결손이면 0). -/
+  netIncome : Option Won := none
+  /-- 사외유출된 금액의 귀속자로 밝혀진 사람의 지위. 처분 대상자의 `position`과 다를 수 있다. -/
+  attributee : Option Position := none
   -- 평가적 원시 술어. 판례 파일에서는 Assessments에만 쓴다.
   /-- 귀속이 분명하지 않다. -/
   unattributed : Prop := False
@@ -196,7 +202,9 @@ def InKindRetention (w : World) : Prop :=
 
 /-- 시행령 제106조 제1항 제1호 단서의 대표자(귀속 불분명·추계에서 귀속자로 보는 사람).
 괄호의 '지분 30% 이상 임원' 경로는 구 시행령 제13195호(1991. 1. 1. 시행)부터다.
-[법리] 법인등기부상 대표자가 아니고 괄호 요건도 못 갖추면 대표자가 아니다 (representative_strict). -/
+[법리] 법인등기부상 대표자가 아니고 괄호 요건도 못 갖추면 대표자가 아니다 (representative_strict).
+담지 않은 것: 대표자가 2인 이상이면 '사실상의 대표자'로 한다는 부분(제10119호부터)과, 괄호 요건의
+임원을 대표자로 '한다'는 문언이 등기 대표자를 배제하는지. `docs/cit67/rules_notes.md` 참조. -/
 def Representative (w : World) : Prop :=
   w.position = some .registeredRep ∨ (w.position = some .unregisteredManager ∧ w.stakeQualified)
 
@@ -232,9 +240,9 @@ def Chargeable (w : World) : Prop :=
 
 /-- 제106조 제1항 제1호 단서(구 제94조의2 제1항 제1호 단서)는 귀속이 불분명할 때만 대표자 귀속으로 본다.
 [법리] 귀속자가 법인 밖의 제3자로 밝혀지면 상여로 처분할 수 없다 (third_party_attribution).
-여기서 `position`은 금액의 귀속자의 지위다. -/
+귀속자의 지위는 처분 대상자의 `position`이 아니라 `attributee`다. -/
 def DeemingBarred (w : World) : Prop :=
-  w.disposed = some .bonus ∧ w.position = some .outsider
+  w.disposed = some .bonus ∧ w.attributee = some .outsider
 
 /-- [법리] 법인의 사업·채무에 쓴 금액은 귀속자에게 과세하지 않는다 (company_use). `Chargeable`의 예외다. -/
 def CompanyUse (w : World) : Prop := w.fundUse ≠ none
@@ -245,8 +253,14 @@ def CompanyUse (w : World) : Prop := w.fundUse ≠ none
 def ActualChargeable (w : World) : Prop :=
   Insider w ∧ (w.gain = some .personalUse ∨ w.gain = some .misappropriated)
 
+/-- [법리] 현실귀속 과세(배당): 출자자가 사외유출된 법인의 소득을 자신에게 귀속시켰으면 배당소득이다
+(actual_dividend). 소득처분이 아니므로 `disposed`를 묻지 않는다. -/
+def ActualDividend (w : World) : Prop :=
+  w.position = some .shareholder ∧ Received w ∧ Outflowed w
+
 /-- 헌법재판소 1995. 11. 30. 93헌바32 결정: 구 법 제32조 제5항(1994. 12. 22. 개정 전)에 근거한
-의제소득 과세는 효력이 없다. [법리] (unconstitutional). 1995. 1. 1. 전에 개시한 사업연도. -/
+의제소득 과세는 효력이 없다. [법리] (unconstitutional). 1995. 1. 1. 전에 개시한 사업연도
+(법률 제4804호 부칙 제2조). -/
 def Voided (w : World) : Prop :=
   w.deemedByDisposition = some true ∧ ∃ y, w.fiscalYear = some y ∧ y < 1995
 
@@ -255,10 +269,12 @@ def Voided (w : World) : Prop :=
 def AmendmentRetentionBarred (w : World) : Prop :=
   w.amendedWithRecovery = some true ∧ w.foreknew
 
-/-- [법리] 추계 소득처분 대상금액은 소득표준율로 계산한 소득금액이다. 특별손익은 가감하지 않는다
-(estimate_amount). -/
+/-- 구 시행령 제93조 제2항 제1호, 제94조의2 제2항·제3항: 추계 소득처분 대상금액은
+(수입금액 × 소득표준율 − 대표자 급료)인 과세표준에서 당기순이익(결손은 0)을 뺀 금액이다.
+[법리] 특별손익은 가감하지 않는다 (estimate_amount). 급료가 소득금액을 넘는 경우는 다루지 않는다. -/
 def EstimateAmountProper (w : World) : Prop :=
-  w.estimated = some true ∧ ∃ a, w.rateIncome = some a ∧ w.disposedAmount = some a
+  w.estimated = some true ∧ ∃ r s n a, w.rateIncome = some r ∧ w.repSalary = some s ∧
+    w.netIncome = some n ∧ w.disposedAmount = some a ∧ a + s + n = r
 
 /-- [법리] 관리명령이 있은 뒤에는 주주에 대한 인정배당을 할 수 없다 (no_dividend_under_management). -/
 def DividendAllowed (w : World) : Prop := w.managementOrder ≠ some true

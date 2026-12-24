@@ -130,6 +130,18 @@
      "src": "s9",
      "quote": "위 금 84,504,674원 전부를 원고에 대한 이익처분에 의한 상여로 처분",
      "prop": "w.disposedAmount = some 84504674"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "대표자에게 지급한 급료는 없는 것으로",
+     "prop": "w.repSalary = some 0"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "결손이 없는 것",
+     "prop": "w.netIncome = some 0"
     }
    ],
    "assessments": [],
@@ -138,9 +150,9 @@
     "estimate_amount"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, _, hf.f2, hf.f3⟩",
-   "model": "estimated := some true\nrateIncome := some 84504674\ndisposedAmount := some 84504674",
-   "note": "당기순이익은 결손이 없는 것(0)으로 되어 차액이 소득금액과 같다. 당기순이익 공제는 규칙에 넣지 않았다.",
+   "proof": "exact ⟨hf.f1, 84504674, 0, 0, 84504674, hf.f2, hf.f4, hf.f5, hf.f3, by decide⟩",
+   "model": "estimated := some true\nrateIncome := some 84504674\ndisposedAmount := some 84504674\nrepSalary := some 0\nnetIncome := some 0",
+   "note": "규칙 검토에서 조문의 산식(소득 − 대표자 급료 − 당기순이익)을 넣었다. 다툼인 특별손실 미차감은 산식에 특별손익 항이 없다는 것으로만 표현된다. 급료 0·당기순이익 0은 원심이 적은 처분청의 계산 전제로, 다툼이 없다.",
    "same_case_doctrine": [
     "estimate_amount"
    ]

@@ -524,28 +524,27 @@
      "src": "s46",
      "quote": "나머지 대금을 원고 회사로부터 직접 지급받았을 뿐만 아니라",
      "prop": "w.gain = some .salePrice"
-    },
-    {
-     "name": "f3",
-     "src": "s25",
-     "quote": "배당소득에 해당하게 된 것으로 보고",
-     "prop": "w.disposed = some .dividend"
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s41",
-     "quote": "고가로 이 사건 토지를 매입한 것이라고 판단하였다",
+     "src": "s50",
+     "quote": "정상시가보다 높은 가격으로 매입함으로써",
      "prop": "w.overpriced"
     }
    ],
-   "goal": "Chargeable w",
-   "doctrines_used": [],
+   "goal": "ActualDividend w",
+   "doctrines_used": [
+    "actual_dividend"
+   ],
    "status": "proved",
-   "proof": "refine Or.inr ⟨?_, Or.inr (Or.inl ⟨hf.f3, hf.f1, ?_⟩)⟩\n· simp [Outflowed, hf.f2, ha.a1]\n· simp [Received, hf.f2]",
-   "model": "position := some .shareholder\ngain := some .salePrice\ndisposed := some .dividend\noverpriced := True",
-   "same_case_doctrine": []
+   "proof": "refine ⟨hf.f1, ?_, ?_⟩\n· simp [Received, hf.f2]\n· simp [Outflowed, hf.f2, ha.a1]",
+   "model": "position := some .shareholder\ngain := some .salePrice\noverpriced := True",
+   "same_case_doctrine": [
+    "actual_dividend"
+   ],
+   "note": "처분청의 배당소득 원천징수처분은 현실귀속을 이유로 한 과세라 소득처분(disposed)으로 읽지 않는다. 정상시가(감정평가)는 판단 전제다. 약한 목표: 처분의 절차·금액은 말하지 않는다."
   }
  ]
 }

@@ -16,7 +16,8 @@
    "AmendmentRetentionBarred w",
    "EstimateAmountProper w",
    "Outflowed w",
-   "Chargeable w ∧ ¬ RecoveryPremised w"
+   "Chargeable w ∧ ¬ RecoveryPremised w",
+   "ActualDividend w"
   ],
   "unlawful": [
    "NominalDebtRetention w",
@@ -46,7 +47,8 @@
   "Excluded w",
   "¬ DividendAllowed w",
   "DeemingBarred w",
-  "¬ PersonalDisposalAllowed w"
+  "¬ PersonalDisposalAllowed w",
+  "ActualDividend w"
  ],
  "conclusion_ko": {
   "lawful": "처분(과세)을 적법하다고 보았다",
@@ -85,6 +87,7 @@
   "Chargeable",
   "CompanyUse",
   "ActualChargeable",
+  "ActualDividend",
   "Voided",
   "AmendmentRetentionBarred",
   "EstimateAmountProper",
@@ -173,10 +176,7 @@
    "text": "직무를 실제로 수행할 수 없었던 명목상 대표자·임원은 귀속자로 보지 않는다",
    "sources": [
     "79누322",
-    "84누81",
-    "87누1238",
-    "93누1176",
-    "90누7289"
+    "87누1238"
    ]
   },
   "receiver_exception": {
@@ -209,6 +209,12 @@
     "97누4456",
     "97누9666",
     "98두7350"
+   ]
+  },
+  "actual_dividend": {
+   "text": "출자자가 사외유출된 법인의 소득을 확정적으로 자신에게 귀속시켰으면 특별한 사정이 없는 한 배당소득으로 추인한다",
+   "sources": [
+    "2003두1059"
    ]
   },
   "estimate_amount": {
@@ -247,7 +253,6 @@
   "third_party_attribution": {
    "text": "사외유출액의 귀속자가 제3자로 밝혀지면 귀속불분명이 아니므로 대표자 상여로 할 수 없다",
    "sources": [
-    "90누6163",
     "91누4133"
    ]
   }

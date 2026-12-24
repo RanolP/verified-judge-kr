@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 처분(과세)을 위법하다고 보았다
 [s9] 원문: "이를 바로 귀속불분명의 경우라 하여 원고에 대한 상여로 인정할 수는 없다"
-
-이 판결이 스스로 세운 법리로 증명함: third_party_attribution
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고에 대한 상여로 인정할 수는" -/
   f1 : w.disposed = some .bonus
   /-- [s9] 원문: "그 귀속자는 위 금강개발임이 명백히 드러나고 있어" -/
-  f2 : w.position = some .outsider
+  f2 : w.attributee = some .outsider
 
 theorem holding (w : World) (hf : Findings w) : DeemingBarred w := by
   exact ⟨hf.f1, hf.f2⟩
@@ -41,7 +39,7 @@ theorem holding (w : World) (hf : Findings w) : DeemingBarred w := by
 def model : World :=
   { World.base with
     disposed := some .bonus
-    position := some .outsider }
+    attributee := some .outsider }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

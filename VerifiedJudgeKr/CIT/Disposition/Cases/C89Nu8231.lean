@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: estimate_amount
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소득표준율에 의한 추계조사방법에 의하여" -/
   f1 : w.estimated = some true
@@ -33,9 +33,13 @@ structure Findings (w : World) : Prop where
   f2 : w.rateIncome = some 84504674
   /-- [s9] 원문: "위 금 84,504,674원 전부를 원고에 대한 이익처분에 의한 상여로 처분" -/
   f3 : w.disposedAmount = some 84504674
+  /-- [s9] 원문: "대표자에게 지급한 급료는 없는 것으로" -/
+  f4 : w.repSalary = some 0
+  /-- [s9] 원문: "결손이 없는 것" -/
+  f5 : w.netIncome = some 0
 
 theorem holding (w : World) (hf : Findings w) : EstimateAmountProper w := by
-  exact ⟨hf.f1, _, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, 84504674, 0, 0, 84504674, hf.f2, hf.f4, hf.f5, hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +48,12 @@ def model : World :=
   { World.base with
     estimated := some true
     rateIncome := some 84504674
-    disposedAmount := some 84504674 }
+    disposedAmount := some 84504674
+    repSalary := some 0
+    netIncome := some 0 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

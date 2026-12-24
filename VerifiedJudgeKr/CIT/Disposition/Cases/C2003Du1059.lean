@@ -67,26 +67,26 @@ namespace I3
 
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s51] 원문: "배당소득에 해당하는 것으로 추인할 수 있다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: actual_dividend
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "주주들이다" -/
   f1 : w.position = some .shareholder
   /-- [s46] 원문: "나머지 대금을 원고 회사로부터 직접 지급받았을 뿐만 아니라" -/
   f2 : w.gain = some .salePrice
-  /-- [s25] 원문: "배당소득에 해당하게 된 것으로 보고" -/
-  f3 : w.disposed = some .dividend
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s41] 원문: "고가로 이 사건 토지를 매입한 것이라고 판단하였다" -/
+  /-- [s50] 원문: "정상시가보다 높은 가격으로 매입함으로써" -/
   a1 : w.overpriced
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Chargeable w := by
-  refine Or.inr ⟨?_, Or.inr (Or.inl ⟨hf.f3, hf.f1, ?_⟩)⟩
-  · simp [Outflowed, hf.f2, ha.a1]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualDividend w := by
+  refine ⟨hf.f1, ?_, ?_⟩
   · simp [Received, hf.f2]
+  · simp [Outflowed, hf.f2, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -95,11 +95,10 @@ def model : World :=
   { World.base with
     position := some .shareholder
     gain := some .salePrice
-    disposed := some .dividend
     overpriced := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
