@@ -103,7 +103,7 @@
    "doctrines_used": [
     "group_ratio"
    ],
-   "proof": "intro h; unfold Liable at h; rw [hf.f1] at h; obtain ⟨-, -, -, -, hi, -⟩ := h\nunfold Increased Majority at hi; rw [hf.f2, hf.f3] at hi\nrcases hi with hi | hi\n· split at hi <;> omega\n· omega",
+   "proof": "intro h; unfold Liable at h; rw [hf.f1] at h; obtain ⟨-, -, -, -, hi, -⟩ := h\nunfold Increased Majority at hi; rw [hf.f2, hf.f3] at hi\nrcases hi.2 with hi | hi\n· split at hi <;> omega\n· omega",
    "model": "subject := .shares\nratioBefore := 10000\nratioAfter := 10000",
    "same_case_doctrine": [
     "group_ratio"

@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
   intro h; unfold Liable at h; rw [hf.f1] at h; obtain ⟨-, -, -, -, hi, -⟩ := h
   unfold Increased Majority at hi; rw [hf.f2, hf.f3] at hi
-  rcases hi with hi | hi
+  rcases hi.2 with hi | hi
   · split at hi <;> omega
   · omega
 

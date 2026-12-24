@@ -21,22 +21,31 @@ namespace I1
 
 법원의 결론: 성립하지 않는다
 [s18] 원문: "원심의 이러한 판단은 정당하고"
-
-**미증명** (no_facts): 명의개서 직전 과점주주 집단의 실질 지분율이 인정사실에 없어 5년 최고비율 요건을 적용할 수 없다. 양도담보 반환이 "주식 취득"이 아니라는 판단은 곧 결론이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고에게 취득세 등을 부과하는 이 사건 처분" -/
   f1 : w.subject = .shares
+  /-- [s14] 원문: "총 발행주식의 79.67%" -/
+  f2 : w.ratioAfter = 7967
+  /-- [s17] 원문: "2005. 5. 30.까지 본인 또는 제3자 명의로 소외 7 회사의 발행주식 전부를 보유한 1인 주주였으므로" -/
+  f3 : w.priorMax = 10000
+
+theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
+  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    subject := .shares }
+    subject := .shares
+    ratioAfter := 7967
+    priorMax := 10000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

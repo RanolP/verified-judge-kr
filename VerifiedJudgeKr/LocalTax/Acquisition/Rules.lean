@@ -223,10 +223,11 @@ def RedevelopmentLiable (w : World) : Prop := w.allotmentNotified
 def Majority (d : Date) (r : Nat) : Prop :=
   if d < 20080101 then 5100 ≤ r else 5000 < r
 
-/-- 새로 과점주주가 되었거나, 과점주주의 비율이 이전 최고비율보다 늘었다
-    (시행령 제78조 제2항, 현행 제11조; [법리] 집단 전체 비율로 판단한다, 2002두1144·2007두10297). -/
+/-- 새로 과점주주가 되었거나 비율이 늘었고, 어느 쪽이든 이전 최고비율을 넘는다
+    (시행령 제78조 제2항·제3항, 현행 제11조; [법리] 집단 전체 비율로 판단한다, 2002두1144·2007두10297).
+    제3항(다시 과점주주가 된 경우) 때문에 새로 과점주주가 된 쪽에도 `priorMax` 요건이 붙는다. -/
 def Increased (w : World) : Prop :=
-  ¬ Majority w.date w.ratioBefore ∨ w.ratioBefore < w.ratioAfter ∧ w.priorMax < w.ratioAfter
+  w.priorMax < w.ratioAfter ∧ (¬ Majority w.date w.ratioBefore ∨ w.ratioBefore < w.ratioAfter)
 
 /-- 1977. 1. 1.~1997. 9. 30.의 "주주 또는 사원으로부터" 요건(94누4356). -/
 def SourceOk (w : World) : Prop :=

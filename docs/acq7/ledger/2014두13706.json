@@ -122,7 +122,7 @@
    "set": "validation",
    "old_expect": "notLiable",
    "old_note": "원고는 설립 시부터 2005. 5. 30.까지 명의신탁 형태로 발행주식 전부를 보유한 실질 1인 주주였고, 소외 5 등에의 이전은 투자금 보전을 위한 양도담보여서 그 반환에 따른 명의개서는 '주식을 취득하여 과점주주가 된 경우'가 아니며, 설령 취득이더라도 5년 내 최고비율보다 증가하지 않아 비과세라는 원심을 지지하였다. 과점주주 해당 및 지분율 증가는 주",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s18",
@@ -134,13 +134,25 @@
      "src": "s14",
      "quote": "원고에게 취득세 등을 부과하는 이 사건 처분",
      "prop": "w.subject = .shares"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "총 발행주식의 79.67%",
+     "prop": "w.ratioAfter = 7967"
+    },
+    {
+     "name": "f3",
+     "src": "s17",
+     "quote": "2005. 5. 30.까지 본인 또는 제3자 명의로 소외 7 회사의 발행주식 전부를 보유한 1인 주주였으므로",
+     "prop": "w.priorMax = 10000"
     }
    ],
    "assessments": [],
+   "goal": "¬ Liable w",
    "doctrines_used": [],
-   "model": "subject := .shares",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "명의개서 직전 과점주주 집단의 실질 지분율이 인정사실에 없어 5년 최고비율 요건을 적용할 수 없다. 양도담보 반환이 \"주식 취득\"이 아니라는 판단은 곧 결론이다.",
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "model": "subject := .shares\nratioAfter := 7967\npriorMax := 10000",
    "same_case_doctrine": []
   }
  ]
