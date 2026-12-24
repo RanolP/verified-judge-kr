@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ WaitDefect w := by
   intro h
-  exact h.2.2.2 .earlyCollection (by simp [hf.f3]) (Or.inl ⟨_, _, hf.f1, hf.f2, by decide⟩)
+  exact h.2.2 .earlyCollection (by simp [hf.f3]) (Or.inl ⟨_, _, hf.f1, hf.f2, by decide⟩)
 
 #assert_no_extra_axioms holding
 

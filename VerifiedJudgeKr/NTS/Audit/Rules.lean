@@ -98,6 +98,18 @@ inductive WaitGround
   | other
   deriving Repr, DecidableEq
 
+/-- 처분 당시 과세전적부심사의 단계. -/
+inductive ReviewStage
+  /-- 청구기간이 지나지 않았고 청구도 없었다. -/
+  | beforeClaimDeadline
+  /-- 청구에 대한 심리가 계속 중이었다. -/
+  | claimPending
+  /-- 청구나 그에 대한 결정 전이었다. -/
+  | beforeClaimOrDecision
+  /-- 청구에 대한 결정이 있은 뒤였다. -/
+  | decided
+  deriving Repr, DecidableEq
+
 /-- 과세예고통지를 하지 않은 것을 두고 내세우는 사유. -/
 inductive NoticeGround
   /-- 감사원의 시정요구·처분지시에 따른 과세라는 사정. -/
@@ -147,8 +159,8 @@ structure World where
   errorPeriods : List Nat
   /-- 이 판결에서 다툰 선정사유. -/
   selectionRaised : Option (List SelectionGround)
-  /-- 세무공무원이 사적 분쟁의 상대방을 위해 납세자를 압박하려고 조사를 시작하게 했다. -/
-  pressureForPrivate : Bool
+  /-- 과세 목적이 아니라 사적 이해관계를 위해 조사가 시작되었다(그 목적으로 한 행위를 인정한 사실). -/
+  privatePurpose : Bool
   -- 과세전 절차
   /-- 과세예고통지 없이 처분했다. -/
   noPreNotice : Bool
@@ -156,14 +168,7 @@ structure World where
   noticeAmount : Option Won
   /-- 과세예고통지·세무조사결과통지일. -/
   noticeDate : Option Date
-  /-- 처분 당시 과세전적부심사 청구기간이 지나지 않았고 청구도 없었다. -/
-  beforeClaimDeadline : Bool
-  /-- 처분 당시 과세전적부심사 청구에 대한 심리가 계속 중이었다. -/
-  claimPendingAtDisposal : Bool
-  /-- 처분이 과세전적부심사 청구나 그에 대한 결정 전에 이루어졌다. -/
-  beforeClaimOrDecision : Bool
-  /-- 과세전적부심사 결정일. -/
-  decisionDate : Option Date
+  reviewStage : Option ReviewStage
   /-- 처분 전에 납세자의 국세 체납으로 그 재산이 압류되었다(구 국세징수법 §14① 제1호). -/
   seizedForDelinquency : Option Date
   /-- 부과제척기간 만료일. -/
@@ -272,7 +277,7 @@ def SelectionDefect (w : World) : Prop :=
 
 /-- 다른 목적을 위한 조사권 남용(법 §81의4①). [법리] 그 자료에 기한 처분은 위법하다(2016두47659). -/
 def AbuseDefect (w : World) : Prop :=
-  AuditRulesInForce w ∧ (w.pressureForPrivate = true ∨ w.otherPurposeHeld) ∧ w.basedOnAudit = true
+  AuditRulesInForce w ∧ (w.privatePurpose = true ∨ w.otherPurposeHeld) ∧ w.basedOnAudit = true
 
 /-- [법리] 상속세·증여세 조사는 개별 세법의 질문·조사권 상대방에게만 할 수 있다(2021두32088). -/
 def CounterpartyDefect (w : World) : Prop :=
@@ -303,19 +308,14 @@ def WaitExcuse (w : World) : WaitGround → Prop
   | .limitation => WithinThreeMonths w ∧ w.noFaultReason
   | .other => w.waitHeld .other
 
-/-- 처분 시점이 심사 기회를 앞질렀다. -/
-def BeforeReview (w : World) : Prop :=
-  w.beforeClaimDeadline = true ∨ w.claimPendingAtDisposal = true ∨ w.beforeClaimOrDecision = true
-
-/-- 청구에 대한 결정이 있은 뒤의 처분이다. 영은 "결정이 있을 때까지" 유보하라고 한다. -/
-def DecidedBeforeDisposal (w : World) : Prop :=
-  ∃ c d, w.decisionDate = some c ∧ w.dispDate = some d ∧ c ≤ d
+/-- 처분 시점이 심사 결정을 앞질렀다. 영은 "결정이 있을 때까지" 유보하라고 한다. -/
+def BeforeReview (w : World) : Prop := ∃ s, w.reviewStage = some s ∧ s ≠ .decided
 
 def ReviewInForce (w : World) : Prop := (∃ d, w.dispDate = some d ∧ 20000101 ≤ d) ∨ w.citesArt81_15 = true
 
 /-- 심사 청구나 결정 전에 한 처분. [법리] 위법(무효)하다(2016두49228, 2015두52326). -/
 def WaitDefect (w : World) : Prop :=
-  ReviewInForce w ∧ BeforeReview w ∧ ¬ DecidedBeforeDisposal w ∧
+  ReviewInForce w ∧ BeforeReview w ∧
   ∀ g ∈ w.waitRaised.getD [], ¬ WaitExcuse w g
 
 /-- 세액 기준 통지 대상의 하한(원). 2006. 4. 28.부터 500만, 2009. 2. 6.부터 300만, 2015. 2. 3.부터 100만. -/
@@ -353,8 +353,12 @@ theorem not_reaudit_of_scope (w : World) (h : ¬ SameScope w) : ¬ ReauditDefect
 theorem not_reaudit_of_excepted (w : World) (h : ReauditExcepted w) : ¬ ReauditDefect w :=
   fun d => d.1.2.2.2 h
 
-theorem not_wait_of_decided (w : World) (h : DecidedBeforeDisposal w) : ¬ WaitDefect w :=
-  fun d => d.2.2.1 h
+theorem not_wait_of_decided (w : World) (h : w.reviewStage = some .decided) : ¬ WaitDefect w := by
+  intro d
+  obtain ⟨s, hs, hne⟩ := d.2.1
+  rw [h] at hs
+  cases hs
+  exact hne rfl
 
 /-- 모델을 적을 때 쓰는 기본값. -/
 def World.base : World where
@@ -375,14 +379,11 @@ def World.base : World where
   materialFromPriorAudit := false
   errorPeriods := []
   selectionRaised := none
-  pressureForPrivate := false
+  privatePurpose := false
   noPreNotice := false
   noticeAmount := none
   noticeDate := none
-  beforeClaimDeadline := false
-  claimPendingAtDisposal := false
-  beforeClaimOrDecision := false
-  decisionDate := none
+  reviewStage := none
   seizedForDelinquency := none
   limitationEnd := none
   accusedScope := []

@@ -153,7 +153,7 @@
     "early_collection_after"
    ],
    "status": "proved",
-   "proof": "intro h\nexact h.2.2.2 .earlyCollection (by simp [hf.f3]) (Or.inl ⟨_, _, hf.f1, hf.f2, by decide⟩)",
+   "proof": "intro h\nexact h.2.2 .earlyCollection (by simp [hf.f3]) (Or.inl ⟨_, _, hf.f1, hf.f2, by decide⟩)",
    "model": "seizedForDelinquency := some 20060929\ndispDate := some 20070103\nwaitRaised := some [.earlyCollection]",
    "same_case_doctrine": [
     "early_collection_after"
