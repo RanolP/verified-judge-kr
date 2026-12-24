@@ -33,6 +33,7 @@ inductive Ground where
   | capitalTxn         -- 법 §42①3호 전단(자본거래)
   | businessTransfer   -- 법 §42①3호 후단(사업양수도·조직변경)
   | publicCharity      -- 법 §48① 단서
+  | politicalMoney     -- 구 조세특례제한법 §76③
 
 /-- 문제 된 거래의 종류. 개별 규정의 과세 한계를 가릴 때만 쓴다. -/
 inductive Deal where
@@ -58,6 +59,7 @@ structure World where
   deal : Deal
   recipient : Recipient
   -- 증여·귀속
+  illegalPoliticalMoney : Prop -- 정치자금법에 따르지 않은 정치자금을 기부받음
   freeTitle : Prop           -- 타인의 재산이 대가 없이 수증자 명의로 이전됨(증여 원인 등기·명의개서 등)
   othersMoneyDeposited : Prop -- 타인의 자금이 수증자 명의 예금계좌로 입금됨
   spousePropertyMoved : Prop -- 배우자 일방의 특유재산(혼인 중 그 명의로 취득)이 상대방에게 대가 없이 이전됨
@@ -206,6 +208,7 @@ def Holds (w : World) : Ground → Prop
       w.capitalChange ∧ (∃ g, w.gain = some g ∧ 100000000 ≤ g) ∧ ¬ PracticeException w
   | .businessTransfer => w.ownershipRestructure ∧ ¬ PracticeException w
   | .publicCharity => OverCharityLimit w
+  | .politicalMoney => w.illegalPoliticalMoney   -- 기부받은 자가 증여받은 것으로 본다
 
 /-- 처분 근거 중 하나의 과세요건이 갖추어짐. -/
 def Charged (w : World) : Prop := ∃ g, g ∈ w.grounds ∧ Holds w g
@@ -215,7 +218,7 @@ def NotChargeable (w : World) : Prop :=
   NotTaxpayer w ∨ NoEffectiveGift w ∨ (w.grounds ≠ [] ∧ ∀ g, g ∈ w.grounds → ¬ Holds w g)
 
 def World.base : World :=
-  { taxDate := 0, grounds := [], deal := .other, recipient := .individual,
+  { illegalPoliticalMoney := False, taxDate := 0, grounds := [], deal := .other, recipient := .individual,
     freeTitle := False, othersMoneyDeposited := False, spousePropertyMoved := False,
     presumptionRebutted := False, giftContractOnly := False, fromCoheirDivision := False,
     parentIsCounterparty := False, specialRepresentative := False, saleWithoutPermit := False,

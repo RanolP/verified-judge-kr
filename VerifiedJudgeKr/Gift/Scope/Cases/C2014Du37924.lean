@@ -1,0 +1,96 @@
+import VerifiedJudgeKr.Gift.Scope.Rules
+
+/-!
+# 대법원 2015-10-15 선고 2014두37924 (증여세부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_2015-10-15_2014두37924.md` (sha256 `6f252a995d7ca3a4…`).
+문장 대장: `docs/gift2/ledger/2014두37924.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Gift.ScopeLedger.Cases.C2014Du37924
+
+namespace I1
+
+/-!
+## 쟁점 2014두37924-1 — 검증용(사후 검증)
+
+법원의 결론: 과세할 수 없다
+[s12] 원문: "해당하지 아니한다는 취지로 판단한 것은 앞서 본 법리에 따른 것으로서"
+
+이 판결이 스스로 세운 법리로 증명함: loan_not_service
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s22] 원문: "특수관계에 있지 아니한 소외인으로부터 합계 239,000,000원을 무상으로 대여받은 사실" -/
+  f1 : w.deal = .moneyLoan
+
+theorem holding (w : World) (hf : Findings w) : ¬ Holds w .useOfService := by
+  intro h
+  exact h.1 hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    deal := .moneyLoan }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+namespace I2
+
+/-!
+## 쟁점 2014두37924-2 — 검증용(사후 검증)
+
+법원의 결론: 과세할 수 없다
+[s23] 원문: "법 제2조 제3항 등에 의하여 증여세를 부과할 수 없고"
+
+이 판결이 스스로 세운 법리로 증명함: limit_loan, loan_not_service
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s22] 원문: "특수관계에 있지 아니한 소외인으로부터 합계 239,000,000원을 무상으로 대여받은 사실" -/
+  f1 : w.deal = .moneyLoan
+  /-- [s22] 원문: "특수관계에 있지 아니한 소외인" -/
+  f2 : ¬ w.lenderRelated
+  /-- [s22] 원문: "특수관계에 있지 아니한 소외인" -/
+  f3 : ¬ w.relatedToCounterparty
+  /-- [s22] 원문: "법 제2조 제3항, 제41조의4 제1항 제1호, 제42조 제1항 제2호 등을 적용하여" -/
+  f4 : w.grounds = [.comprehensive, .loan, .useOfService]
+
+theorem holding (w : World) (hf : Findings w) : NotChargeable w := by
+  refine Or.inr (Or.inr ⟨by simp [hf.f4], ?_⟩)
+  intro g hg h
+  simp [hf.f4] at hg
+  rcases hg with rfl | rfl | rfl
+  · exact h.2 (Or.inl ⟨hf.f1, hf.f2⟩)
+  · exact hf.f2 h
+  · exact h.1 hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    deal := .moneyLoan, grounds := [.comprehensive, .loan, .useOfService] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
+
+end VJK.Gift.ScopeLedger.Cases.C2014Du37924
