@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 그 고지 하자를 이유로는 처분이 취소·무효가 되지 않는다
 [s11] 원문: "당연무효하다고는 볼 수 없다고 한 원심판단은 정당하고"
-
-**미증명** (other): 산출근거 누락이 당연무효 사유인지가 쟁점이다. 이 판결의 문장(s10)은 "이 사건 양도소득세를 …누락시킨 경우라면"이라는 이 사건에 대한 판단이라 일반 법리로 쓰면 순환이다. 87누545의 법리는 공동상속인 상속세 고지에 관한 것이라 넓혀 쓰지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,6 +29,11 @@ structure Findings (w : World) : Prop where
   f1 : w.tax = some .income
   /-- [s11] 원문: "세액산출근거가 누락된 납세고지서에 의한 이 사건 부과처분" -/
   f2 : .basis ∈ w.missing
+
+theorem holding (w : World) (hf : Findings w) : OmissionNotVoid w .basis := by
+  exact ⟨hf.f2, Or.inr rfl⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

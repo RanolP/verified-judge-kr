@@ -134,24 +134,26 @@
      "src": "s10",
      "quote": "법률 제5193호로 전문 개정되기 전의 것",
      "prop": "w.lawBefore = some 5193"
-    },
-    {
-     "name": "f3",
-     "src": "s10",
-     "quote": "이 사건 납세고지서에는 이러한 과세표준과 세액의 계산명세가 기재되거나 그 계산명세서가 첨부되어 있다고 볼 수 없을",
-     "prop": ".statement ∈ w.missing"
     }
    ],
    "status": "proved",
    "goal": "Defective w",
-   "proof": "exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inr hf.f2), hf.f3⟩",
+   "proof": "exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inr hf.f2), ha.a1⟩",
    "model": "tax := some .gift\nlawBefore := some 5193\nmissing := [.statement]",
    "doctrines_used": [
     "gift_statement"
    ],
-   "note": "f3은 \"볼 수 없다\"는 기록 판단을 고지서 내용의 인정으로 옮겼다. 검토가 필요하다.",
+   "note": "s10의 \"이러한 … 계산명세가 기재되거나 그 계산명세서가 첨부되어 있다고 볼 수 없다\"는 적힌 산출근거가 계산명세에 해당하는지를 따진 법원의 판단이라 판단 전제로 받았다(원심 s9는 산출근거 기재로 충분하다고 봤다). \"치유되었다고 인정할 자료도 없다\"는 옮기지 않았다.",
    "same_case_doctrine": [
     "gift_statement"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이 사건 납세고지서에는 이러한 과세표준과 세액의 계산명세가 기재되거나 그 계산명세서가 첨부되어 있다고 볼 수 없을",
+     "prop": ".statement ∈ w.missing"
+    }
    ]
   }
  ]
