@@ -255,7 +255,7 @@ def ActualChargeable (w : World) : Prop :=
 def Voided (w : World) : Prop :=
   w.deemedByDisposition = some true ∧ ∃ y, w.fiscalYear = some y ∧ y < 1995
 
-/-- 제106조 제4항(제18706호, 2005. 2. 19. 이후 수정신고분) 단서: 회수해 수정신고해도 경정을 미리 알았으면
+/-- 제106조 제4항 단서(원문 확인 버전: 대통령령 제17033호, 제22035호): 회수해 수정신고해도 경정을 미리 알았으면
 사내유보가 아니다. -/
 def AmendmentRetentionBarred (w : World) : Prop :=
   w.amendedWithRecovery = some true ∧ w.foreknew
