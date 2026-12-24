@@ -1,0 +1,215 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 양도소득 과세대상 자산 (소득세법 제94조, 구 소득세법 제23조): 명제 규칙
+
+조문 원문은 싣지 않는다. 참조(경로·sha256·시행일)는 `data/statutes/소득세법/법률/제94조/index.tsv`,
+`제23조/index.tsv`와 `docs/pit94/rules.json`, 버전 정리는 `docs/pit94/versions.md`에 있다.
+
+1. **원자 사실**(`World`의 값 필드): 판결문의 문장이 직접 말하는 것.
+2. **평가적 원시 술어**(`World`의 `Prop` 필드): 원자 사실로 풀지 못한 판단. `Assessments`에만 쓴다.
+3. **규칙**(`def`): 조문을 옮긴 명제. 판결 법리에서 온 요건은 `[법리]`로 표시한다.
+
+`Taxable`은 "열거된 과세대상 자산인가"만 말한다. 사업소득 제외(`BusinessExcluded`), 비과세, 양도 해당
+여부는 따로다. 사람 검토 전이다.
+-/
+
+namespace VJK.PIT.CapitalAsset
+
+/-! ## 원자 사실의 어휘 -/
+
+/-- 판결이 말하는 양도 대상(법적 분류 전의 것). -/
+inductive Asset
+  | land
+  | building
+  /-- 토지에 축조한 구축물. -/
+  | structureOnLand
+  /-- 잔금을 청산하기 전에 매수인이 그 토지를 다시 매도한 것. -/
+  | unpaidPurchase
+  /-- 재건축조합원이 조합에 제공한 기존 주택·대지. -/
+  | reconstructionHome
+  /-- 이축권. -/
+  | relocationRight
+  /-- 주식·출자지분. -/
+  | shares
+  /-- 신주인수권. -/
+  | preemptiveRight
+  /-- 주식예탁증서. -/
+  | depositaryReceipt
+  deriving Repr, DecidableEq
+
+/-- 발행법인 주식의 상장 상태. -/
+inductive Listing
+  /-- 한국증권거래소(유가증권시장) 상장. -/
+  | exchange
+  /-- 협회등록(코스닥). -/
+  | kosdaq
+  /-- 비상장·비등록. -/
+  | unlisted
+  /-- 국외 시장 상장. -/
+  | foreign
+  deriving Repr, DecidableEq
+
+structure World where
+  -- 양도일. 판결이 적지 않으면 none.
+  transferDate : Option Date := none
+  -- "…법률 제N호로 개정되기 전의 것"의 N(소득세법).
+  lawBefore : Option Nat := none
+  asset : Option Asset := none
+  -- 재건축: 조합에 제공했다, 사업계획승인이 있었다.
+  providedToReconstruction : Bool := false
+  planApproved : Bool := false
+  -- 양도한 고정자산에 건물 부속설비, 건설가계정(신축 중 건물)이 들어 있다.
+  fixtureIncluded : Bool := false
+  constructionInProgress : Bool := false
+  -- 구축물을 토지와 함께 양도했다.
+  soldWithLand : Bool := false
+  listing : Option Listing := none
+  issuerDomestic : Option Bool := none
+  -- 직전 사업연도 종료일 지분율, 그 후 취득으로 이른 지분율(천분율).
+  priorPermille : Option Nat := none
+  acquiredPermille : Option Nat := none
+  -- 주주 1인·기타주주의 시가총액(원).
+  marketCap : Option Won := none
+  offMarket : Option Bool := none
+  -- 양도일이 정확히 없고 "d 전에 양도"/"d 이후에 양도"만 있을 때.
+  transferredBefore : Option Date := none
+  transferredFrom : Option Date := none
+  -- 주식대차: 차주에게 이전된 기간.
+  lentFrom : Option Date := none
+  lentTo : Option Date := none
+  -- 법인세: 양도인이 외국법인, 발행법인의 부동산 등 자산비율(천분율).
+  transferorForeign : Bool := false
+  realtyPermille : Option Nat := none
+  -- 아래는 평가적 원시 술어.
+  -- 부속설비가 건물의 일부를 이룬다.
+  fixtureIsPartOfBuilding : Prop := False
+  -- 신축 중 건물이 사회관념상 건물이라고 볼 수 있는 단계에 이르렀다.
+  reachedBuildingStage : Prop := False
+  -- 구축물이 토지와 일체화되어 독립한 권리의 객체성을 잃었다.
+  integratedWithLand : Prop := False
+  -- 매수인이 매매계약상 지위를 그대로 유지했다.
+  keptBuyerPosition : Prop := False
+  -- 그 권리가 부동산 자체의 취득을 목적으로 한다.
+  aimsAtRealty : Prop := False
+  -- 신주인수권을 주식과 동일한 것으로 볼 수 있다.
+  sameAsShare : Prop := False
+  -- 부동산매매업(사업)에 해당한다.
+  realEstateBusiness : Prop := False
+  -- 판결이 다툰 시행령 조항이 유효하다.
+  decreeValid : Prop := False
+
+def World.base : World := {}
+
+/-! ## 적용 법령의 시기 -/
+
+/-- 개정법률 제`n`호(시행일 `d`)가 넣은 내용이 적용된다: 양도일이 `d` 이후이거나,
+적용 법령이 `n`보다 뒤의 개정 전 법령이다. -/
+def Since (w : World) (d : Date) (n : Nat) : Prop :=
+  (∃ t, w.transferDate = some t ∧ d ≤ t) ∨ (∃ m, w.lawBefore = some m ∧ n < m)
+
+/-- 적용 법령이 제`n`호 개정 전의 것이다. -/
+def OldArticle (w : World) (n : Nat) : Prop :=
+  ∃ m, w.lawBefore = some m ∧ m ≤ n
+
+/-! ## 토지·건물 (구 제23조① 1호, 제94조① 1호) -/
+
+/-- 1975. 1. 1.(법률 제2705호)부터. 구축물 갈래는 [법리 2011두23016], 잔금 청산 전 전매 갈래는
+[법리 2013두10519]. -/
+def LandCharge (w : World) : Prop :=
+  Since w 19750101 2705 ∧
+    (w.asset = some .land ∨ w.asset = some .building ∨
+     (w.asset = some .structureOnLand ∧ w.soldWithLand = true ∧ w.integratedWithLand) ∨
+     (w.asset = some .unpaidPurchase ∧ w.keptBuyerPosition))
+
+/-- 건물 부속설비와 건설가계정이 모두 토지·건물 자산가액에 든다. 건설가계정 갈래는 [법리 98두20018]. -/
+def AccessoriesTaxable (w : World) : Prop :=
+  Since w 19750101 2705 ∧
+    (w.fixtureIncluded = true ∧ w.fixtureIsPartOfBuilding) ∧
+    (w.constructionInProgress = true ∧ ¬ w.reachedBuildingStage)
+
+/-! ## 부동산에 관한 권리 (구 제23조① 2호, 제94조① 2호) -/
+
+/-- 1979. 1. 1.(법률 제3098호)부터 부동산을 취득할 수 있는 권리. 재건축 갈래는 [법리 2005두5369]
+(입주자로 선정된 지위, 사업계획승인 때 취득). 이축권 갈래의 "부동산 자체의 취득 목적" 요건은 [법리 98두205]. -/
+def RightCharge (w : World) : Prop :=
+  Since w 19790101 3098 ∧
+    ((w.asset = some .reconstructionHome ∧ w.providedToReconstruction = true ∧ w.planApproved = true) ∨
+     (w.asset = some .relocationRight ∧ w.aimsAtRealty))
+
+/-- 제94조① 4호 마목(법률 제16834호, 2020. 1. 1.): 토지·건물과 함께 양도하는 이축권. -/
+def RelocationCharge (w : World) : Prop :=
+  w.asset = some .relocationRight ∧ w.soldWithLand = true ∧ Since w 20200101 16834 ∧
+    ¬ OldArticle w 16834
+
+/-! ## 주식 -/
+
+/-- 상장주식 조항의 '주식 등'에 드는 것. 신주인수권은 2001. 1. 1.(법률 제6292호)부터 법률이 명시하고,
+그 전에는 주식과 동일하다고 볼 수 있어야 한다. [법리 2007두4490] 열거주의. -/
+def ShareItem (w : World) : Prop :=
+  w.asset = some .shares ∨
+    (w.asset = some .preemptiveRight ∧
+      (w.sameAsShare ∨ (Since w 20010101 6292 ∧ ¬ OldArticle w 6292)))
+
+/-- 대주주 판정의 지분율 기준(천분율). 시행령 제157조: 2005. 8. 5. 전 3%, 그 뒤 코스닥 5%.
+[법리 2012두7400] 부칙 적용례. 2000년 전(1999년 5%·1%)은 옮기지 않았다. -/
+def Threshold (w : World) (t : Nat) : Prop :=
+  (t = 30 ∧ ∃ d, w.transferredBefore = some d ∧ d ≤ 20050805) ∨
+  (t = 30 ∧ ∃ d, w.transferDate = some d ∧ 20000101 ≤ d ∧ d < 20050805) ∨
+  (t = 50 ∧ w.listing = some .kosdaq ∧ ∃ d, w.transferredFrom = some d ∧ 20050805 ≤ d)
+
+/-- 대주주: 직전 사업연도 말 지분율, 또는 그 뒤 취득으로 이른 지분율이 기준 이상([법리 2012두7400]:
+한번 이르면 그 사업연도 말까지), 또는 시가총액 100억 원 이상(2000년 이후 2013년 6월까지 양도). -/
+def MajorShareholder (w : World) : Prop :=
+  (∃ t p, Threshold w t ∧ (w.priorPermille = some p ∨ w.acquiredPermille = some p) ∧ t ≤ p) ∨
+  (∃ c, w.marketCap = some c ∧ 10000000000 ≤ c ∧
+    ((∃ d, w.transferDate = some d ∧ 20000101 ≤ d ∧ d ≤ 20130630) ∨
+     (∃ m, w.lawBefore = some m ∧ 6292 ≤ m ∧ m ≤ 10408)))
+
+/-- [법리 2007두11092] 기준일(1999. 12. 31.)에 주식대차로 차주에게 이전되어 있던 주식은 대주의 소유
+주식에 넣지 않는다. 이 술어는 "넣는다"이다. -/
+def LentSharesCounted (w : World) : Prop :=
+  ¬ ∃ f t, w.lentFrom = some f ∧ w.lentTo = some t ∧ f ≤ 19991231 ∧ 19991231 ≤ t
+
+/-- 상장주식. 1999~2000 유가증권시장 상장법인 대주주(제94조 3호, 법률 제5580호). 2001. 1. 1.부터
+상장·코스닥의 대주주 양도분 또는 시장 밖 양도분(제94조① 3호 가·나, 법률 제6292호). -/
+def ListedShareCharge (w : World) : Prop :=
+  ShareItem w ∧
+    ((w.listing = some .exchange ∧ Since w 19990101 5580 ∧ MajorShareholder w) ∨
+     ((w.listing = some .exchange ∨ w.listing = some .kosdaq) ∧ Since w 20010101 6292 ∧
+        (MajorShareholder w ∨ w.offMarket = some true)))
+
+/-- 2000년 이전 코스닥 주식: 비상장주식으로서 대주주 양도분 또는 협회중개시장 밖 양도분
+(구 제94조 4호, 시행령 제157조⑤). 시행령의 다른 제외 사유는 옮기지 않았다. -/
+def OldKosdaqCharge (w : World) : Prop :=
+  w.asset = some .shares ∧ w.listing = some .kosdaq ∧ Since w 19910101 4281 ∧ OldArticle w 6292 ∧
+    (MajorShareholder w ∨ w.offMarket = some true)
+
+/-- 비상장주식: 1991. 1. 1.(법률 제4281호)부터. 신주인수권은 2001. 1. 1.부터 법률이 명시한다.
+(그 전 시행령의 신주인수권 포함은 옮기지 않았다.) -/
+def UnlistedShareCharge (w : World) : Prop :=
+  w.listing = some .unlisted ∧
+    ((w.asset = some .shares ∧ Since w 19910101 4281) ∨
+     (w.asset = some .preemptiveRight ∧ Since w 20010101 6292 ∧ ¬ OldArticle w 6292))
+
+/-! ## 결론 술어 -/
+
+/-- 열거된 과세대상 자산의 양도다. -/
+def Taxable (w : World) : Prop :=
+  LandCharge w ∨ RightCharge w ∨ RelocationCharge w ∨ ListedShareCharge w ∨ OldKosdaqCharge w ∨
+    UnlistedShareCharge w
+
+/-- 사업소득이면 양도소득이 아니다. [법리 97누17674] 수익 목적과 계속성·반복성을 사회통념으로 판단한다. -/
+def BusinessExcluded (w : World) : Prop := w.realEstateBusiness
+
+/-- 국외자산 주식의 양도(제118조의2 3호, 시행령 제178조의2②): 외국법인 발행이거나 국외 시장 상장. -/
+def ForeignShareCharge (w : World) : Prop :=
+  w.asset = some .shares ∧ (w.issuerDomestic = some false ∨ w.listing = some .foreign)
+
+/-- 외국법인의 국내원천 기타자산 주식(구 법인세법 제93조 7호, 시행령 제132조⑩ 2호): 비상장 법인의
+부동산 등 자산비율 50% 이상. [법리 2010두20164] 그 시행령 조항은 유효하다(유효 판단을 요건으로 둔다). -/
+def ForeignCorpCharge (w : World) : Prop :=
+  w.transferorForeign = true ∧ w.asset = some .shares ∧ w.listing = some .unlisted ∧ w.decreeValid ∧
+    ∃ r, w.realtyPermille = some r ∧ 500 ≤ r
+
+end VJK.PIT.CapitalAsset
