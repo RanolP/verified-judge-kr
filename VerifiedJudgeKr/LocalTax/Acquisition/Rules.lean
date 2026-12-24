@@ -170,7 +170,7 @@ def Undone (w : World) : Prop :=
   20010101 ≤ w.date ∧ ¬ w.registeredOwn ∧ w.timelyRescissionProven
 
 /-- [법리] 전에 이미 취득한 물건은 다시 취득하지 않는다(2010두28151, 2014두43110, 2014두43554). -/
-def AlreadyAcquired (w : World) : Prop := w.paidEarlier ∨ w.registeredEarlier ∧ ¬ w.memberShare
+def AlreadyAcquired (w : World) : Prop := w.paidEarlier ∨ w.registeredEarlier
 
 /-- 원인별 취득 경로. 유상승계 밖의 등기 필요 원인은 등기로만 취득한다.
     [법리] 대물변제는 등기를 마쳐야 한다(98두17067). 담보 목적은 청산 전 등기 없이는 취득이 아니다(2000두499).

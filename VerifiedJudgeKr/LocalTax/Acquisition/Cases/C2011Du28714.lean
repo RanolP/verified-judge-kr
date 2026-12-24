@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고가 푸룸시티 주식회사" -/
   f1 : w.subject = .shares
-  /-- [s17] 원문: "2005. 5. 27. KB신탁 앞으로" -/
+  /-- [s11] 원문: "과점주주가 될 당시 푸룸시티가 케이비부동산신탁 주식회사(이하 ‘KB신탁’이라고 한다)에 신탁하여 KB신탁 앞으로 소유권이전등기가 경료되어 있던" -/
   f2 : w.corpPropertyInTrust
   /-- [s19] 원문: "2007. 6. 26." -/
   f3 : w.date = 20070626
