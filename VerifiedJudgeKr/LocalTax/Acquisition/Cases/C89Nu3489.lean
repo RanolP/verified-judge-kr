@@ -27,7 +27,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 토지에 대한 지분" -/
   f1 : w.subject = .property
-  /-- [s8] 원문: "신탁해지를 원인으로" -/
+  /-- [s8] 원문: "명의신탁에 의한 부동산의 취득도 이에 해당한다고 전제하고, 원고가 소외 1 명의의 이 사건 토지에 대한 지분과 소외 2 명의의 이 사건 건물에 관하여 신탁해지를 원인으로" -/
   f2 : w.cause = .nomineeRecovery
   /-- [s8] 원문: "원고 앞으로 소유권이전등기를 마쳤다면" -/
   f3 : w.registeredOwn

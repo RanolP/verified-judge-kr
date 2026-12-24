@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.cause = .beneficiary
   /-- [s20] 원문: "이들은 이 사건 아파트에 관하여 소유권은 물론 소유권이전등기청구권도 취득하지 않았고" -/
   f3 : ¬ w.registeredOwn
-  /-- [s20] 원문: "이 사건 아파트의 처분대금에 관한 수익권을 취득" -/
+  /-- [s20] 원문: "소유권이전등기청구권도 취득하지 않았고" -/
   f4 : ¬ w.canClaimConveyance
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by

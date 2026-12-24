@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.subject = .property
   /-- [s10] 원문: "공동주택용지 매매계약" -/
   f2 : w.cause = .sale
-  /-- [s18] 원문: "이 사건 승계계약을 체결하여 이 사건 매매계약에서 탈퇴하였으므로" -/
+  /-- [s14] 원문: "코람코자산신탁이 이 사건 매매계약상 매수인의 지위를 그대로 승계하는 내용의 권리의무승계계약" -/
   f3 : ¬ w.buyerParty
 
 theorem holding (w : World) (hf : Findings w) : ¬ ByPayment w := by

@@ -105,7 +105,7 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "subject := .shares\nsharesAcquired := True",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 정리절차 개시 뒤 과점주주가 된 자가 지배할 지위에 있는지이다. ¬canExercise는 그 판단이 곧 결론이고, 정리절차에서 지배 지위를 배제하는 규칙은 없다.",
    "same_case_doctrine": []
   }

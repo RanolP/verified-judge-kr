@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 부동산을 편의상 원고명의로" -/
   f1 : w.subject = .property
-  /-- [s8] 원문: "이 사건 부동산은 원고에게 명의신탁하여 매수 취득하였는데" -/
+  /-- [s13] 원문: "원고 앞으로의 명의신탁은" -/
   f2 : w.cause = .nomineeReceipt
   /-- [s8] 원문: "같은 해 9.1 원고 명의를 거쳐" -/
   f3 : w.registeredOwn

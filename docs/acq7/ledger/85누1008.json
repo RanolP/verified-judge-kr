@@ -94,20 +94,22 @@
      "src": "s8",
      "quote": "이 사건 부동산을 소외 1에게",
      "prop": "w.subject = .property"
-    },
-    {
-     "name": "f2",
-     "src": "s8",
-     "quote": "그 매매계약을 합의해제하고 원상회복하기로",
-     "prop": "w.cause = .rescissionRestore"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "그 합의해제가 계약의 소급적 소멸을 목적으로 한 이상",
+     "prop": "w.cause = .rescissionRestore",
+     "note": "합의해제의 소급효는 원심 인정 사실(s8)에 대한 대법원의 평가다."
+    }
+   ],
    "goal": "¬ Liable w",
    "doctrines_used": [
     "restore"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, ha.a1]",
    "model": "subject := .property\ncause := .rescissionRestore",
    "same_case_doctrine": [
     "restore"

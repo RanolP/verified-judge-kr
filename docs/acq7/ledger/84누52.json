@@ -142,8 +142,8 @@
     },
     {
      "name": "f2",
-     "src": "s8",
-     "quote": "이 사건 부동산은 원고에게 명의신탁하여 매수 취득하였는데",
+     "src": "s13",
+     "quote": "원고 앞으로의 명의신탁은",
      "prop": "w.cause = .nomineeReceipt"
     },
     {

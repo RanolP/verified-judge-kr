@@ -25,15 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: restore
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 부동산을 소외 1에게" -/
   f1 : w.subject = .property
-  /-- [s8] 원문: "그 매매계약을 합의해제하고 원상회복하기로" -/
-  f2 : w.cause = .rescissionRestore
 
-theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "그 합의해제가 계약의 소급적 소멸을 목적으로 한 이상" -/
+  a1 : w.cause = .rescissionRestore
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w := by
+  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +46,8 @@ def model : World :=
     subject := .property
     cause := .rescissionRestore }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
