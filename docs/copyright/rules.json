@@ -74,6 +74,7 @@
   "IsReproduction",
   "NoReproduction",
   "NoRight",
+  "NoUse",
   "NonProfitExemptionInapplicable",
   "NotDistribution",
   "NotInfringes",
@@ -159,6 +160,16 @@
    "text": "실질적 유사성은 창작적 표현만 대비한다",
    "sources": [
     "2007다63409"
+   ]
+  },
+  "link_no_use": {
+   "text": "심층링크·직접링크는 복제·전송이 아니다",
+   "sources": [
+    "2008다77405",
+    "2009다4343",
+    "2009다5643",
+    "2009다80637",
+    "2010다57497"
    ]
   }
  },

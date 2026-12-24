@@ -77,6 +77,8 @@ structure World where
   knewRightHolderExists : Prop
   -- 암호 해독 패치프로그램을 만들어 수신기에 장착했다(그것 없이는 시청할 수 없다)
   installedDecryptionPatch : Prop
+  -- 저작물이 있는 곳의 인터넷 링크(URL·태그)를 걸거나 제공했을 뿐이다
+  providedLinkOnly : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -134,6 +136,7 @@ def World.base : World where
   installedDecryptionPatch := False
   sharedPartsCommonplace := False
   distinctivePartsDiffer := False
+  providedLinkOnly := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -243,6 +246,13 @@ inductive NotSimilar (w : World) : Prop
   개성이 드러난 부분은 다르면 실질적으로 유사하지 않다. -/
   | onlyCommonShared : w.sharedPartsCommonplace → w.distinctivePartsDiffer → NotSimilar w
 
+/-! ## 이용행위가 아닌 것 -/
+
+inductive NoUse (w : World) : Prop
+  /-- [법리] 심층링크·직접링크는 웹 위치 정보나 경로를 나타낸 것에 불과해 복제·전송이 아니다
+  (2008다77405, 2009다4343). -/
+  | link : w.providedLinkOnly → NoUse w
+
 /-! ## 결론 -/
 
 /-- 침해의 본문 요건: 보호 대상, 권리, 이용행위, 무권한. -/
@@ -257,6 +267,7 @@ inductive NotInfringes (w : World) : Prop
   | noRight : NoRight w → NotInfringes w
   | noReproduction : NoReproduction w → NotInfringes w
   | notSimilar : NotSimilar w → NotInfringes w
+  | noUse : NoUse w → NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop

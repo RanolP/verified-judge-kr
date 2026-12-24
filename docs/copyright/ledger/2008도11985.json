@@ -38,57 +38,57 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울중앙지법 2008. 12. 11. 선고 2008노2485 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "편집물이 저작물로서 보호를 받으려면 일정한 방침 혹은 목적을 가지고 소재를 수집·분류·선택하고 배열하여 편집물을 작성하는 행위에 창작성이 있어야 하는바, 그 창작성은 작품이 저자 자신의 작품으로서 남의 것을 복제한 것이 아니라는 것과 최소한도의 창작성이 있는 것을 의미하므로, 누가 하더라도 같거나 비슷할 수밖에 없는 성질의 것이라면 거기에 창작성이 있다고 할 수 없으나, 반드시 작품의 수준이 높아야 하는 것은 아니고 저작권법에 의한 보호를 받을 가치가 있는 정도의 최소한의 창작성이 있다면 족한 것이며(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s8",
    "text": "대법원 2003. 11. 28. 선고 2001다9359 판결), 한편 증거의 취사와 사실의 인정은 논리와 경험칙에 반하지 않는 한 사실심의 전권에 속한다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "원심판결의 이유를 기록과 위 법리에 비추어 살펴보면, 원심이 그 판시와 같은 이유에서 피고인이 피해자가 제작한 편집음악씨디(CD)를 그대로 복제하여 판매함으로써 피해자의 편집저작권을 침해하였다고 보아 이 사건 공소사실을 유죄로 판단한 조치는 정당하고, 거기에 편집저작물에 있어서의 창작성에 관한 법리오해, 채증법칙 위반으로 인한 사실오인 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "그러므로 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 김영란(재판장) 이홍훈 김능환(주심) 차한성",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -96,8 +96,31 @@
    "id": "2008도11985-1",
    "set": "calibration",
    "old_expect": "infringe",
-   "old_facts": "criminal := true",
-   "old_note": "피해자가 제작한 편집음악CD를 그대로 복제하여 판매한 것은 편집저작권 침해로 저작권법 제136조 제1항 위반이라는 원심을 지지."
+   "old_note": "피해자가 제작한 편집음악CD를 그대로 복제하여 판매한 것은 편집저작권 침해로 저작권법 제136조 제1항 위반이라는 원심을 지지.",
+   "court_conclusion": "infringe",
+   "conclusion": {
+    "src": "s9",
+    "quote": "유죄로 판단한 조치는 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "피해자가 제작한 편집음악씨디(CD)를 그대로 복제하여 판매",
+     "prop": "w.copiedAndDistributed",
+     "note": "원심 인정. [s9]에서 수긍."
+    }
+   ],
+   "model": "copiedAndDistributed := True",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "다툼은 편집음악CD의 편집저작물 창작성이다. 소재의 선택·배열이 어떠했는지의 사실이 없고 \"편집저작권을 침해\"라는 결론 판단뿐이다.",
+   "doctrines_used": [],
+   "partial": {
+    "goal": "Uses w",
+    "proof": "exact .copyDistribute hf.f1"
+   },
+   "same_case_doctrine": []
   }
  ]
 }
