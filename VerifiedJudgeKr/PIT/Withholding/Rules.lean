@@ -297,7 +297,7 @@ def AdvanceNoticeDoesNotInterrupt (w : World) : Prop := w.limitationAdvanceNotic
 /-! ## 위임, 연대, 실질귀속을 몰랐던 지급자 -/
 
 /-- [법리: real_owner_diligence] 지급자는 성실히 조사해도 알 수 없었던 경우에만 실질귀속자 기준의 의무를 면한다. -/
-def Excused (w : World) : Prop := ¬ w.realOwnerDiscoverable
+def Excused (w : World) : Prop := ¬ w.payerKnewRealOwner ∧ ¬ w.realOwnerDiscoverable
 
 /-- 국세기본법 제25조 제1항: 공동사업에 관계되는 국세는 공동사업자가 연대해 납부한다. -/
 def JointLiability (w : World) : Prop := w.jointlyConducted = true
