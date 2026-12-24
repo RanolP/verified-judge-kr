@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.asset = some .realEstate
   /-- [s6] 원문: "수용을 위한 재결을 신청" -/
   f2 : w.form = some .expropriation
-  /-- [s6] 원문: "이 사건 약정" -/
+  /-- [s6] 원문: "수용보상금조로 공탁된 금원을 재개발조합측에 반환하는 대신" -/
   f3 : w.undo = .laterAgreement
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ¬ Undone w := by

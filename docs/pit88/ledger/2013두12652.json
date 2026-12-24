@@ -131,29 +131,22 @@
      "src": "s8",
      "quote": "주식양수도 계약을 체결",
      "prop": "w.form = some .sale"
-    },
-    {
-     "name": "f4",
-     "src": "s8",
-     "quote": "원고는 이 사건 주식에 대한 이익소각 또는 유상감자에 갈음하여 이 사건 주식을 다시 매수하기로 한 사실",
-     "prop": "w.undo = .repurchase"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "repurchase_new"
-   ],
-   "model": "date := some 20070320\nasset := some .taxableShare\nform := some .sale\nundo := .repurchase",
    "conclusion": {
     "src": "s13",
     "quote": "주식의 양도가 위와 같은 환매로 인하여 없어진 것처럼 취급할 수 없다"
    },
-   "status": "proved",
-   "goal": "TransferMet w ∧ ¬ Undone w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]",
-   "same_case_doctrine": [
-    "repurchase_new"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 약정에 따른 주식 재매수가 당초 매매의 해제·대금조정(원상회복)인지 새로운 매매(환매)인지였다(s9, s13). undo = repurchase를 사실로 받으면 그 성격 판단을 전제로 정한다. 당초 매매의 요건만 증명한다.",
+   "model": "date := some 20070320\nasset := some .taxableShare\nform := some .sale",
+   "partial": {
+    "goal": "InScope w ∧ Onerous w",
+    "proof": "simp [InScope, Onerous, hf.f1, hf.f2, hf.f3]"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

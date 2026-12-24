@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세대상인 양도가 있다
 [s31] 원문: "상고를 기각"
 
-이 판결이 스스로 세운 법리로 증명함: alimony
+**미증명** (rule_gap): 다툼은 원고(아내)가 남편에게서 받은 주택을 판 것이 1세대1주택 비과세인지였다(s16~s22). 규칙에 비과세가 없다. 남편→아내의 위자료 이전이 양도라는 전제 부분만 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,10 +32,11 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "남편이 아내에 대한 위자료를 지급하기 위한 방법으로" -/
   f2 : w.form = some .alimony
 
-theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : InScope w ∧ Onerous w := by
+  simp [InScope, Onerous, hf.f1, hf.f2]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

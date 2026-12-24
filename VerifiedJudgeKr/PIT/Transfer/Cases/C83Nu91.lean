@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s10] 원문: "원심의 위 인정판단은 정당"
+
+**미증명** (vocab_gap): 과세된 거래는 원고 명의를 거쳐 제3자에게 넘어간 등기인데, 옮긴 명제(sale, 합의해제)는 원고가 취득하려던 매수계약에 관한 것이다. 명의만 거친 등기를 나타낼 어휘가 없다. 매수계약이 합의해제되었다는 부분만 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,10 +32,11 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "위 매매계약을 합의 해제한 사실" -/
   f2 : w.undo = .agreedRescission
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Undone w := by
+  simp [Undone, hf.f2]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -108,16 +108,19 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "asset := some .realEstate\nform := some .sale",
    "conclusion": {
     "src": "s13",
     "quote": "상고를 기각"
    },
    "note": "원심 확정 사실은 매도다. 현물출자 가정(s11)은 쓰지 않았다.",
-   "status": "proved",
-   "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 종합소득세(공동사업)를 낸 토지에 양도소득세를 다시 부과하는 것이 이중과세인지였다(s11, s12). 규칙에 사업소득과의 관계가 없어 매도 사실만으로는 그 판단 없이 성립한다.",
+   "model": "asset := some .realEstate\nform := some .sale",
+   "partial": {
+    "goal": "Onerous w",
+    "proof": "simp [Onerous, hf.f2]"
+   },
    "same_case_doctrine": []
   }
  ]

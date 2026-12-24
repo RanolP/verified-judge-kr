@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 있다
 [s13] 원문: "상고를 기각"
+
+**미증명** (rule_gap): 다툼은 종합소득세(공동사업)를 낸 토지에 양도소득세를 다시 부과하는 것이 이중과세인지였다(s11, s12). 규칙에 사업소득과의 관계가 없어 매도 사실만으로는 그 판단 없이 성립한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,10 +32,11 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소외 보민건설주식회사에게 매도하여" -/
   f2 : w.form = some .sale
 
-theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Onerous w := by
+  simp [Onerous, hf.f2]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

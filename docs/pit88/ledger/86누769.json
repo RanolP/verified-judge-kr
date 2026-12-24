@@ -109,6 +109,12 @@
      "src": "s9",
      "quote": "원고는 1979.3.21 소외 조남석에게 본건 부동산을 대금 37,000,000원에 매각하여",
      "prop": "w.form = some .securityLiquidation"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "담보의 목적으로 위 가등기에 기한 본등기를 경료받기로 한 사실",
+     "prop": "w.form = some .securityLiquidation"
     }
    ],
    "assessments": [],

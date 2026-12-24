@@ -23,10 +23,12 @@ namespace I1
 [s12] 원문: "원심의 판단은 정당"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고는 1979.3.21 소외 조남석에게 본건 부동산을 대금 37,000,000원에 매각하여" -/
   f1 : w.form = some .securityLiquidation
+  /-- [s9] 원문: "담보의 목적으로 위 가등기에 기한 본등기를 경료받기로 한 사실" -/
+  f2 : w.form = some .securityLiquidation
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
   simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
@@ -39,7 +41,7 @@ def model : World :=
     form := some .securityLiquidation }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

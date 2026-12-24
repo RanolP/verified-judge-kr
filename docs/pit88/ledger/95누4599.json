@@ -253,20 +253,19 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "alimony"
-   ],
-   "model": "asset := some .realEstate\nform := some .alimony",
    "conclusion": {
     "src": "s31",
     "quote": "상고를 기각"
    },
-   "status": "proved",
-   "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
-   "same_case_doctrine": [
-    "alimony"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 원고(아내)가 남편에게서 받은 주택을 판 것이 1세대1주택 비과세인지였다(s16~s22). 규칙에 비과세가 없다. 남편→아내의 위자료 이전이 양도라는 전제 부분만 증명한다.",
+   "model": "asset := some .realEstate\nform := some .alimony",
+   "partial": {
+    "goal": "InScope w ∧ Onerous w",
+    "proof": "simp [InScope, Onerous, hf.f1, hf.f2]"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

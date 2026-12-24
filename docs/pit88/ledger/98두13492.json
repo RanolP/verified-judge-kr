@@ -100,27 +100,21 @@
      "src": "s6",
      "quote": "매도한다는 계약",
      "prop": "w.form = some .sale"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "제1차 계약을 합의해제하고",
-     "prop": "w.undo = .agreedRescission"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "rescission",
-    "void_contract"
-   ],
-   "model": "asset := some .realEstate\nform := some .sale\nundo := .agreedRescission",
    "conclusion": {
     "src": "s11",
     "quote": "법리를 오해하여 판결 결과에 영향을 미친 위법"
    },
-   "status": "proved",
-   "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 제1차 계약의 합의해제가 실제 해제인지 매수인 지위를 바꾸기 위한 방편인지, 그 계약이 허가 없이 무효인지였다(s7, s8, s10). undo = agreedRescission을 받으면 앞의 판단을 전제로 정한다.",
+   "model": "asset := some .realEstate\nform := some .sale",
+   "partial": {
+    "goal": "InScope w",
+    "proof": "simp [InScope, hf.f1]"
+   },
    "same_case_doctrine": []
   }
  ]

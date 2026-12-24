@@ -152,8 +152,8 @@
    ],
    "model": "form := some .trustReturn",
    "conclusion": {
-    "src": "s21",
-    "quote": "상고이유에서 주장하는 바와 같이"
+    "src": "s16",
+    "quote": "재심에서의 심리범위를 벗어난 것이라고 할 수 없을 것"
    },
    "status": "proved",
    "goal": "¬ Transfer w",

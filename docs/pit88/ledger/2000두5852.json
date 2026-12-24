@@ -94,26 +94,21 @@
      "src": "s10",
      "quote": "원고 소유인 이 사건 대지지분",
      "prop": "w.asset = some .realEstate"
-    },
-    {
-     "name": "f2",
-     "src": "s10",
-     "quote": "대지지분을 출자한 것으로 인정",
-     "prop": "w.form = some .partnershipContribution"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "partnership"
-   ],
-   "model": "asset := some .realEstate\nform := some .partnershipContribution",
    "conclusion": {
     "src": "s10",
     "quote": "원심이, 원고가 소외인과 동업계약을 체결하여"
    },
-   "status": "proved",
-   "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 토지 소유자들과 공사업자의 계약이 동업계약(조합 출자)인지였고 양도시기(제척기간)가 거기에 달려 있었다(s7, s10). form = partnershipContribution을 받으면 그 성격 판단을 전제로 정한다. 조합계약을 원자 사실로 가르는 규칙이 없다.",
+   "model": "asset := some .realEstate",
+   "partial": {
+    "goal": "InScope w",
+    "proof": "simp [InScope, hf.f1]"
+   },
    "same_case_doctrine": []
   }
  ]
