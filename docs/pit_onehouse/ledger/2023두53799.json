@@ -490,6 +490,16 @@
       "note": "처분 경위의 다툼 없는 사실(b17)"
      },
      "note": "그 가운데 양천구 주택은 원고와 아들이 1/2씩 상속해 '보유 중'인 이 사건 공동상속주택이다(b11)"
+    },
+    {
+     "name": "f5",
+     "src": "a12",
+     "quote": "피상속인과 상속인이 상속 개시 당시 1세대이었던 원고",
+     "prop": "∃ o, o ∈ w.others ∧ o.how = .inherited ∧ o.acquired = some 20130223 ∧ o.decedentSameHousehold = true",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심의 판단이고 b36도 동일세대라고 한다. 상고 기각(s19)"
+     }
     }
    ],
    "assessments": [
@@ -497,15 +507,15 @@
      "name": "a1",
      "src": "s16",
      "quote": "이 사건 특례조항은 원칙적으로 상속개시 당시 상속인과 피상속인이 1세대인 경우에는 적용되지 않는다고 보아, 이와 같은 전제에서 이루어진 이 사건 처분이 적법하다고 판단하였다",
-     "prop": "∀ o, o ∈ w.others → o.how = .inherited → ¬ w.specialApplies o",
-     "note": "원심의 판단이고 대법원이 s17에서 정당하다고 수긍했다. 공동상속주택 특례(구 시행령 제155조 제3항)가 이 사건 상속주택에 적용되지 않는다는 판단을 specialApplies의 부정으로 받았다. 상속주택이 others에 있다는 사실 자체는 인정사실 구절이 없어 옮기지 않았다."
+     "prop": "∀ o, o ∈ w.others → o.how = .inherited → o.decedentSameHousehold = true → ¬ w.specialApplies o",
+     "note": "원심의 판단이고 대법원이 s17에서 정당하다고 수긍했다. 상속개시 당시 피상속인과 1세대였던 상속인에게는 공동상속주택 특례(구 시행령 제155조 제3항)가 적용되지 않는다는 판단을 specialApplies의 부정으로 받았다. 그 1세대 사실은 f5다."
     }
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "제1심에서 양도일과 공동상속주택(2013. 2. 23. 상속, 보유 중)을 가져와 그 주택이 주택 수에 들어간다는 것(¬ Alone w)까지 부분 증명했다. 남은 다툼은 상속개시 당시 피상속인과 1세대였던 상속인에게 공동상속주택 특례(시행령 제155조 제3항)가 적용되는지인데 그 요건을 옮긴 규칙이 없다. 기존 평가 전제(상속 주택에는 특례가 적용되지 않는다, s16)는 다툼에 대한 답 그 자체라서 ¬ OneHouse w까지 올리지 않았다.",
-   "model": "lawBefore := some 17477\ndecreeBefore := some 30395\nothers := [{ how := .inherited, acquired := some 20130223 }]\ntransfer := some 20191115",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "model": "lawBefore := some 17477\ndecreeBefore := some 30395\nothers := [{ how := .inherited, acquired := some 20130223, decedentSameHousehold := true }]\ntransfer := some 20191115",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
    "note": "판결문 전체에 양도일이 없다. 공동상속주택 특례 자체(상속지분, 상속개시 당시 세대)는 World에 specialApplies(평가)로만 있다.",
    "same_case_doctrine": [],
    "partial": {

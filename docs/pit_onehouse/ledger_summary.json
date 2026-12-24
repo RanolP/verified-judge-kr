@@ -55,8 +55,8 @@
   },
   "post_validation": {
    "issues": 5,
-   "sentences_used": 32,
-   "lower_court_premises": 2,
+   "sentences_used": 33,
+   "lower_court_premises": 3,
    "proved": 3,
    "assessments": 0,
    "proved_pure": 3,

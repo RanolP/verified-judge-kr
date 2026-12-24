@@ -119,6 +119,8 @@ structure Holding where
   제155조 제1항 제1호 괄호(조정대상지역 공고일 이전에 취득했거나 계약하고 계약금을 낸 경우 제외)는 옮기지 않았다.
   판결문이 그 괄호에 해당한다고 인정한 경우에는 이 값으로 2년 기간의 불충족을 증명하지 않는다. -/
   bothAdjusted : Bool := false
+  /-- 상속받은 주택이면, 상속개시 당시 상속인과 피상속인이 1세대였다. -/
+  decedentSameHousehold : Bool := false
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
