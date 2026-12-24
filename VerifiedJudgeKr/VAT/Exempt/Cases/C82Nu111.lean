@@ -35,10 +35,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "자유직업에 종사한 것이라고 볼 것이어서" -/
-  a1 : w.supplierForm = some .individual ∧ w.independentCapacity
+  a1 : w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.usesPhysicalFacilities = false
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
-  have h : OccasionalService w := ⟨ha.a1.1, ha.a1.2, hf.f1, fun ⟨d, hd, _⟩ => by rw [hf.f2] at hd; cases hd⟩
+  have h : OccasionalService w := ⟨ha.a1.1, ha.a1.2.1, hf.f1, ha.a1.2.2, fun ⟨d, hd, _⟩ => by rw [hf.f2] at hd; cases hd⟩
   have hp : PersonalService w := by simp [PersonalService, h]
   simp [Exempt, MainExempt, hp]
 

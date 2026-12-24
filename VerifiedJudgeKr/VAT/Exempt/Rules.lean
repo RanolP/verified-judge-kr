@@ -29,6 +29,14 @@ inductive Processing
   | other
   deriving Repr, DecidableEq
 
+/-- 정부업무를 한다고 주장하는 단체의 종류. -/
+inductive OrgKind
+  /-- 인삼경작조합과 그 연합회. -/
+  | ginsengGrowersCoop
+  /-- 인삼제품 제조업자의 동업자조합. -/
+  | ginsengMakersAssociation
+  deriving Repr, DecidableEq
+
 /-- 누구의 명의와 계산으로 공급하는가. -/
 inductive Account
   | state
@@ -106,6 +114,16 @@ inductive Activity
   | flowerDecoration
   /-- 정육매장에서 고기를 팔고, 같은 사업자의 식당에서 산 사람이 그것을 조리해 먹게 하였다. -/
   | butcherSaleWithRestaurant
+  /-- 양수시설을 갖추고 농업용수를 퍼 올려 공급하였다. -/
+  | irrigation
+  /-- 도서를 편집·인쇄·제책하여 팔았다(출판). -/
+  | bookPublishing
+  /-- 묘지를 관리하고 관리비를 받았다. -/
+  | graveManagement
+  /-- 농지 환지업무를 수행하였다. -/
+  | landReallocation
+  /-- 인삼제품 검사업무를 하였다. -/
+  | productInspection
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -181,6 +199,22 @@ structure World where
   payPerResult : Bool := false
   /-- [평가] 독립된 자격(자유직업)으로 용역을 공급한다. -/
   independentCapacity : Prop := False
+  /-- 용역에 기계·시설 같은 물적 설비가 쓰인다. -/
+  usesPhysicalFacilities : Bool := false
+  /-- 단체의 종류. `none`은 판결문에 없음. -/
+  orgKind : Option OrgKind := none
+  /-- 주무관청의 허가·인가를 받아 설립되었거나 주무관청에 등록되었다. -/
+  authorityApproved : Bool := false
+  /-- [평가] 사회 일반의 이익(공익)을 목적으로 하는 단체다. -/
+  publicInterest : Prop := False
+  /-- 그 단체의 고유 사업목적으로 공급한다. -/
+  forOwnPurpose : Bool := false
+  /-- 이익을 남기지 않고 실비로 공급한다. -/
+  atCost : Bool := false
+  /-- 무상으로 공급한다. -/
+  freeOfCharge : Bool := false
+  /-- 일시적으로 공급한다. -/
+  temporarily : Bool := false
 
 def World.base : World := {}
 
@@ -221,12 +255,14 @@ def LotterySupply (w : World) : Prop := w.activity = .lotterySale ∨ w.activity
 
 제1호 (타)목(일의 성과에 따라 일시적으로 수당을 받는 용역)은 1990. 12. 31. 삭제되었다.
 판결문에 공급일이 없는 사건이 많아, 공급일이 1991년 이후로 알려진 경우만 뺀다.
+[법리 82누312] (타)목은 기계시설 등 물적용역과 관계없는 순수한 노동용역이다.
 [법리] '일시적'은 한 가지 일의 성과에 대응한 일회적 대가라는 뜻이고 계속 받아도 된다. -/
 
 /-- 제1호(개인이 독립된 자격으로 공급)와 제2호(법인 등도 가능) 가운데 옮긴 것.
 제1호는 [법리] 개인이 자기 노동력을 제공하고 대가가 개인에게 귀속되어야 한다. -/
 def OccasionalService (w : World) : Prop :=
-  w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.payPerResult = true ∧ ¬ (∃ d, w.supplyDate = some d ∧ 19910101 ≤ d)
+  w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.payPerResult = true ∧
+    w.usesPhysicalFacilities = false ∧ ¬ (∃ d, w.supplyDate = some d ∧ 19910101 ≤ d)
 
 def PersonalService (w : World) : Prop :=
   (w.supplierForm = some .individual ∧ w.activity = .copyrightRoyalty) ∨
@@ -288,10 +324,26 @@ def FoodExempt (w : World) : Prop :=
       (w.activity = .butcherSaleWithRestaurant ∧ w.cookedBySupplier = some false)) ∧ PrimaryOnly w ∧
     ((w.edible = some true ∧ w.listedFood = some true) ∨ (w.edible = some false ∧ w.domestic = some true))
 
+/-! ## 법 제12조 제1항 제7호: 도서 -/
+
+/-- [법리 83누172] 도서를 인쇄·제책해 판매하는 출판은 도서의 공급이다(인쇄만 해 주는 용역은 아니다). -/
+def BookExempt (w : World) : Prop := w.activity = .bookPublishing
+
+/-! ## 법 제12조 제1항 제16호(1991년 이후 배열은 rules_notes.md): 공익단체 (시행령 제37조) -/
+
+def PublicOrgExempt (w : World) : Prop :=
+  w.authorityApproved = true ∧ w.publicInterest ∧ w.forOwnPurpose = true ∧
+    (w.temporarily = true ∨ w.atCost = true ∨ w.freeOfCharge = true)
+
+/-! ## 구 시행령 제38조: 정부업무를 대행하는 단체(열거) -/
+
+/-- 열거된 단체 가운데 이 영역의 판결에서 다툰 것만 옮겼다. -/
+def ListedGovAgent (w : World) : Prop := w.orgKind = some .ginsengGrowersCoop
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w

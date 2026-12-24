@@ -21,7 +21,8 @@
    "¬ EducationExempt w",
    "¬ GovernmentSupply w",
    "¬ MedicalExempt w ∧ ¬ Incidental w",
-   "¬ MedicalExempt w"
+   "¬ MedicalExempt w",
+   "¬ ListedGovAgent w"
   ],
   "undetermined": []
  },
@@ -36,7 +37,8 @@
   "¬ EducationExempt w",
   "¬ GovernmentSupply w",
   "¬ MedicalExempt w ∧ ¬ Incidental w",
-  "¬ MedicalExempt w"
+  "¬ MedicalExempt w",
+  "¬ ListedGovAgent w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -53,7 +55,8 @@
   "treatsOrPrevents",
   "hazardousWithoutExpert",
   "natureUnchanged",
-  "independentCapacity"
+  "independentCapacity",
+  "publicInterest"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -76,7 +79,10 @@
   "FuneralExempt",
   "PrimaryOnly",
   "FoodExempt",
-  "OccasionalService"
+  "OccasionalService",
+  "BookExempt",
+  "PublicOrgExempt",
+  "ListedGovAgent"
  ],
  "doctrines": {
   "incidentalOwnMain": {
@@ -166,6 +172,18 @@
     "82누108",
     "82누111",
     "82누139"
+   ]
+  },
+  "pureLabor": {
+   "text": "(타)목 용역은 개인이 독립하여 공급하는, 기계시설 등 물적용역과 관계없는 순수한 노동용역이다",
+   "sources": [
+    "82누312"
+   ]
+  },
+  "publishing": {
+   "text": "도서를 인쇄·제책하고 판매하는 출판은 사업자등록 유무와 관계없이 면세다",
+   "sources": [
+    "83누172"
    ]
   }
  },

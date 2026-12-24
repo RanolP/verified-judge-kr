@@ -163,7 +163,7 @@
    "assessments": [
     {
      "name": "a1",
-     "prop": "w.supplierForm = some .individual ∧ w.independentCapacity",
+     "prop": "w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.usesPhysicalFacilities = false",
      "src": "s17",
      "quote": "자유직업에 종사한 것이라고 봄이 타당하므로"
     }
@@ -174,7 +174,7 @@
    "model": "payPerResult := true\nsupplierForm := some .individual\nindependentCapacity := True",
    "status": "proved",
    "goal": "Exempt w",
-   "proof": "have h : OccasionalService w := ⟨ha.a1.1, ha.a1.2, hf.f1, fun ⟨d, hd, _⟩ => by rw [hf.f2] at hd; cases hd⟩\nhave hp : PersonalService w := by simp [PersonalService, h]\nsimp [Exempt, MainExempt, hp]",
+   "proof": "have h : OccasionalService w := ⟨ha.a1.1, ha.a1.2.1, hf.f1, ha.a1.2.2, fun ⟨d, hd, _⟩ => by rw [hf.f2] at hd; cases hd⟩\nhave hp : PersonalService w := by simp [PersonalService, h]\nsimp [Exempt, MainExempt, hp]",
    "same_case_doctrine": [
     "occasionalPerResult"
    ]
