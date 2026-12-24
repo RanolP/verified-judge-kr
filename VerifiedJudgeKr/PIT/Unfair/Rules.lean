@@ -1,0 +1,304 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 소득세법 부당행위계산 부인 (구 제55조, 제41조, 제101조) 명제 규칙
+
+조문 원문은 싣지 않는다. 참조(경로·공포번호·sha256)는 `docs/pit101/rules.json`의 `statutes`에 있다.
+
+1. **원자 사실**(`World`의 값 필드): 판결문의 인정사실 문장이 직접 말하는 것.
+2. **평가적 원시 술어**(`World`의 `Prop` 필드): 원자 사실로 풀지 못한 판단. `Assessments`에만 쓴다.
+3. **법령 규칙**(`def`·`inductive`): 조문을 옮긴 명제. 판례에서 온 요건은 `[법리]`로 표시한다.
+
+사람 검토 전이다.
+-/
+
+namespace VJK.PIT.Unfair
+
+/-! ## 원자 사실의 어휘 -/
+
+/-- 판결이 적용한 부당행위계산 조문 체계. -/
+inductive Basis
+  /-- 구 소득세법 제55조(1995. 12. 31.까지). 시행령 제111조. -/
+  | art55
+  /-- 소득세법 제41조(종합소득, 1996. 1. 1.부터). 시행령 제98조. -/
+  | art41
+  /-- 소득세법 제101조(양도소득, 1996. 1. 1.부터). 시행령 제98조, 제167조. -/
+  | art101
+  deriving Repr, DecidableEq
+
+/-- 문제된 소득의 종류(사실). -/
+inductive Income
+  | realEstateRent
+  | business
+  | temporaryAsset
+  | otherIncome
+  | forestry
+  | transfer
+  /-- 지상권을 설정하고 받기로 약정한 지료. -/
+  | superficiesRent
+  /-- 소비대차의 변제기까지의 약정이율에 의한 돈. -/
+  | agreedRateBeforeMaturity
+  /-- 금전채무 이행지체의 약정 지연손해금(변제기 후의 약정이율에 의한 돈 포함). -/
+  | delayDamages
+  deriving Repr, DecidableEq
+
+/-- 거래의 형태(사실). -/
+inductive Deal
+  /-- 자산을 양도했다. -/
+  | sale
+  /-- 자산을 매입했다. -/
+  | purchase
+  /-- 금전·자산·용역을 대부하거나 제공했다(임대, 무상사용, 이자 면제 포함). -/
+  | provide
+  /-- 금전·자산·용역을 차용하거나 제공받았다. -/
+  | borrow
+  /-- 자산을 증여했고 수증자가 다시 타인에게 양도했다. -/
+  | giftThenResale
+  /-- 그 밖의 거래(수수료 지급 등). -/
+  | otherDeal
+  deriving Repr, DecidableEq
+
+/-- 상대방이 납세자의 친족인 경우의 촌수 관계(사실). -/
+inductive Kin
+  /-- 직계비속(아들·딸, 차남 등). -/
+  | child
+  /-- 형제자매(형, 동생, 여동생). -/
+  | sibling
+  /-- 부계혈족. `degree`는 촌수. -/
+  | paternal (degree : Nat)
+  deriving Repr, DecidableEq
+
+/-- 문제된 자산의 종류. -/
+inductive Asset
+  | realEstate
+  | listedShare
+  | unlistedShare
+  | other
+  deriving Repr, DecidableEq
+
+/-- 과세관청이 시가(또는 임대료)를 산정한 방법(사실). -/
+inductive Method
+  /-- 국세청 업무지시·예규의 산식. -/
+  | instructionFormula
+  /-- 지상건물 임대료를 시가표준액 비율로 안분. -/
+  | buildingApportion
+  /-- 과거 경락가격에 지가상승지수를 곱한 금액을 기초로 산정. -/
+  | indexedAuctionPrice
+  /-- 상속세및증여세법의 보충적 평가방법. -/
+  | supplementary
+  deriving Repr, DecidableEq
+
+/-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
+structure World where
+  basis : Basis
+  /-- 판결문이 "구 소득세법(… 법률 제n호로 개정되기 전의 것)"이라고 적은 n. -/
+  lawBefore : Option Nat
+  /-- 문제된 거래일(종합소득은 과세기간 안의 날). 판결문에 없으면 `none`. -/
+  actDate : Option Date
+  income : Income
+  deal : Deal
+  /-- 거래가액(대가). 무상이면 0. 단가일 수 있다. -/
+  price : Int
+  -- 특수관계의 사실
+  kin : Option Kin
+  /-- 납세자가 상대방 법인의 대표자(대표이사)다. -/
+  taxpayerRepresents : Bool
+  /-- 납세자 본인이 상대방 법인의 주식·출자지분을 가지고 있다(명의신탁분 포함). -/
+  taxpayerHolds : Bool
+  /-- 납세자와 친족 등의 상대방 법인 지분 합계(만분율). -/
+  groupBp : Option Nat
+  -- 예외의 사실
+  /-- 직계존비속에게 주택을 무상 사용하게 했고 그 직계존비속이 실제 거주한다. -/
+  familyHome : Bool
+  /-- 상대방과 공동으로 경영하는 사업장(1거주자로 보는 공동사업장)에 자산을 제공했다. -/
+  jointBusiness : Bool
+  -- 시가의 근거 자료
+  asset : Asset
+  /-- 특수관계 없는 자 사이의 거래 실례 가액. -/
+  comparables : List Int
+  /-- 공신력 있는 감정기관의 감정가액(임대료 감정 포함). -/
+  appraisals : List Int
+  /-- 상속세및증여세법 제63조 제1항 제1호·제3항의 상장주식 평가액(2월 평균에 할증 가산). -/
+  listedValuation : Option Int
+  /-- 과세관청의 산정 방법. -/
+  usedMethod : Option Method
+  -- 증여 후 양도
+  /-- 증여일부터 수증자의 양도일까지의 개월 수(판결문이 말하는 상한). -/
+  resaleMonths : Option Nat
+  -- 평가적 원시 술어
+  /-- [평가][법리] 거래에 경제적 합리성이 있다(건전한 사회통념·상관행에 비추어 비정상적이지 않다). -/
+  rational : Prop
+  /-- [평가] 상대방이 특수관계 있는 자라고 법원이 인정했으나 그 관계를 이루는 사실은 적지 않았다. -/
+  relatedFound : Prop
+  /-- [평가] 거래 실례가 정상적인 거래로 형성된 객관적 교환가격이다. -/
+  comparableFit : Int → Prop
+  /-- [평가] 과세관청의 산정 방법이 합리적이다. -/
+  methodReasonable : Prop
+  /-- [평가] 과세관청이 시가를 증명하지 못했다. -/
+  marketUnproven : Prop
+  /-- [평가] 증여가 실제로 있었다(증여의제만으로는 부족). -/
+  actualGift : Prop
+  /-- [평가] 양도소득세를 부당하게 감소시키기 위한 증여다. -/
+  giftToAvoid : Prop
+
+/-! ## 대상 소득: 구 법 제55조 제1항, 법 제41조 제1항, 제101조 제1항 -/
+
+/-- 거래일이 `d` 전이라고 알려져 있다. -/
+def Before (w : World) (d : Date) : Prop :=
+  match w.actDate with
+  | some a => a < d
+  | none => False
+
+/-- 지료는 기타소득이다. [법리 2007두7505] 지상권을 설정하고 받는 지료는 법 제21조 제1항 제9호의 기타소득.
+금전채무의 지연손해금도 기타소득이다. [법리 95누7406·99두11936]
+변제기 안의 약정이율에 의한 돈은 이자소득이라 어느 시기에도 열거되지 않는다. [법리 99두11936] -/
+def IncomeCovered (w : World) : Prop :=
+  match w.basis, w.income with
+  -- 법 제55조 제1항(법률 제3175호 판으로 대조): 부동산·사업·기타·양도·산림소득
+  | .art55, .realEstateRent | .art55, .business | .art55, .otherIncome | .art55, .superficiesRent
+  | .art55, .delayDamages | .art55, .transfer | .art55, .forestry => True
+  -- 제41조 제1항: 사업·기타는 전 기간
+  | .art41, .business | .art41, .otherIncome | .art41, .superficiesRent | .art41, .delayDamages => True
+  -- 부동산임대소득은 2009. 12. 31.까지(법률 제9897호로 사업소득에 통합)
+  | .art41, .realEstateRent => Before w 20100101
+  -- 일시재산·산림소득은 2006. 12. 31.까지(법률 제8144호)
+  | .art41, .temporaryAsset | .art41, .forestry => Before w 20070101
+  | .art101, .transfer => True
+  | _, _ => False
+
+/-! ## 특수관계: 구 시행령 제111조 제1항, 시행령 제98조 제1항 -/
+
+/-- 친족. 직계비속·형제자매는 어느 시기의 친족 범위에도 든다.
+부계혈족은 6촌까지(국세기본법 시행령 구 제20조 제1호, 대통령령 제18849호 판). -/
+def IsKin : Kin → Prop
+  | .child | .sibling => True
+  | .paternal d => d ≤ 6
+
+/-- 출자관계에 의한 특수관계. 구 시행령 제111조 제1항 제5호, 시행령 제98조 제1항 제4호:
+대표자이거나, 본인이 주식을 가지고 친족 등과 합해 50%(2003. 1. 1.부터 30%, 대통령령 제17825호) 이상.
+[법리 2009두4746] 본인이 주식을 가지지 않으면 친족 등의 지분만으로는 해당하지 않는다.
+2012. 2. 2. 이후(국세기본법 시행령 제1조의2의 지배적 영향력)는 담지 않는다. -/
+def CorpRelated (w : World) : Prop :=
+  w.taxpayerRepresents = true ∨
+    (w.taxpayerHolds = true ∧
+      match w.groupBp with
+      | some p => 5000 ≤ p ∨ (3000 ≤ p ∧ ∃ d, w.actDate = some d ∧ 20030101 ≤ d ∧ d < 20120202)
+      | none => False)
+
+def Related (w : World) : Prop :=
+  (∃ k, w.kin = some k ∧ IsKin k) ∨ CorpRelated w ∨ w.relatedFound
+
+/-! ## 시가: 구 시행령 제170조 제8항, 시행령 제98조 제3항, 제167조 제5항 -/
+
+/-- `m`이 시가(적정 대가)다. -/
+inductive Market (w : World) : Int → Prop
+  /-- [법리 87누136·91누7637] 특수관계 없는 자와의 정상적인 거래의 가격. -/
+  | comparable (m : Int) : m ∈ w.comparables → w.comparableFit m → Market w m
+  /-- [법리 99두1731] 공신력 있는 감정기관의 감정가격. 비상장주식은 제외한다
+  (상속세및증여세법 시행령 제49조 제1항 제2호, 2008두1849). -/
+  | appraisal (m : Int) : m ∈ w.appraisals → w.asset ≠ .unlistedShare → Market w m
+  /-- 상장주식: 시행령 제167조 제5항이 준용하는 상속세및증여세법 제60조 제1항 후문, 제63조. -/
+  | listed (m : Int) : w.asset = .listedShare → w.listedValuation = some m → Market w m
+
+def Below (w : World) : Prop := ∃ m, Market w m ∧ w.price < m
+
+def Above (w : World) : Prop := ∃ m, Market w m ∧ m < w.price
+
+/-! ## 차액 기준: 시행령 제98조 제2항 단서, 제167조 제3항 단서(대통령령 제19890호) -/
+
+/-- 차액 기준이 없는 시기. 구 제55조, 종합소득은 2007 과세기간 전, 양도는 2007. 2. 28. 전. -/
+def NoThreshold (w : World) : Prop :=
+  w.basis = .art55 ∨ (w.basis = .art41 ∧ Before w 20070101) ∨ Before w 20070228
+
+/-- 시가와 거래가액의 차액이 3억원 이상이거나 시가의 5% 이상이다. -/
+def GapOk (w : World) (m : Int) : Prop :=
+  NoThreshold w ∨ 300000000 ≤ (w.price - m).natAbs ∨ m ≤ 20 * ((w.price - m).natAbs : Int)
+
+/-! ## 거래 유형: 구 시행령 제111조 제2항, 시행령 제98조 제2항, 제167조 제3항 -/
+
+def TypeMet (w : World) : Prop :=
+  match w.deal with
+  | .sale => ∃ m, Market w m ∧ w.price < m ∧ GapOk w m
+  | .purchase => ∃ m, Market w m ∧ m < w.price ∧ GapOk w m
+  | .provide => w.price = 0 ∨ ∃ m, Market w m ∧ w.price < m ∧ GapOk w m
+  | .borrow => ∃ m, Market w m ∧ m < w.price ∧ GapOk w m
+  -- 제5호(그 밖의 거래): 부당성 자체가 요건이라 `Unfair`가 판단한다.
+  | .otherDeal => True
+  -- 증여 후 양도는 법 제101조 제2항(`GiftDenied`).
+  | .giftThenResale => False
+
+/-- 조세의 부담을 부당하게 감소시켰다.
+[법리 95누8751·99두10131·2016두50686] 경제적 합리성을 무시한 비정상적 거래여야 한다.
+[법리 85누134·91누7637·95누7406] 특수관계자에게 무상으로 사용하게 하거나 이자·지연손해금을 면제하는 것은
+합리적인 경제인의 정상적인 거래가 아니다. 조세회피 목적이나 경제적 손실은 요건이 아니다. -/
+def Unfair (w : World) : Prop := ¬ w.rational ∨ (w.deal = .provide ∧ w.price = 0)
+
+/-- 부당행위계산 부인(법 제55조 제1항, 제41조 제1항, 제101조 제1항)의 요건. 예외는 `Excepted`. -/
+def Denied (w : World) : Prop := IncomeCovered w ∧ Related w ∧ TypeMet w ∧ Unfair w
+
+/-- 부인하지 못하는 사유. 본문 요건과 따로 둔다('없음'을 전제로 삼지 않는다). -/
+def Excepted (w : World) : Prop :=
+  -- 시행령 제98조 제2항 제2호 단서
+  w.familyHome = true ∨
+  -- [법리 2004두1261] 공동사업장은 1거주자로 소득금액을 계산해 분배한다(법 제43조, 제87조)
+  w.jointBusiness = true ∨
+  -- [법리 2003두15287] 시가의 증명책임은 과세관청에 있다
+  w.marketUnproven
+
+/-! ## 증여 후 양도: 구 법 제55조 제2항, 법 제101조 제2항 (법률 제9897호 전) -/
+
+/-- 증여일부터 재양도까지의 기간 요건(개월). 구 제55조 제2항·제101조 제2항: 2년(법률 제5191호 전),
+3년(제5191호부터), 5년(제7837호, 2007. 1. 1. 이후 양도분). -/
+def Window (w : World) (months : Nat) : Prop :=
+  if w.basis = .art55 then months ≤ 24
+  else match w.lawBefore with
+    | some n => (n ≤ 5191 ∧ months ≤ 24) ∨
+        (5191 < n ∧ n ≤ 9897 ∧ ¬ Before w 20070101 ∧ w.actDate ≠ none ∧ months ≤ 60)
+    | none => False
+
+def GiftDenied (w : World) : Prop :=
+  w.deal = .giftThenResale ∧ w.actualGift ∧ Related w ∧
+    (∃ n, w.resaleMonths = some n ∧ Window w n) ∧ w.giftToAvoid
+
+/-! ## 산정 방법의 위법 -/
+
+/-- 과세관청의 시가(임대료) 산정이 위법하다. -/
+def ValuationDefective (w : World) : Prop :=
+  -- [법리 87누136·87누499] 실제·적정 거래가격에 의하지 않고 곧바로 업무지시 산식으로 산출할 수 없다
+  w.usedMethod = some .instructionFormula ∨
+  -- [법리 85누353·86누863] 추계는 합리적인 방법에 따라야 한다
+  ((w.usedMethod = some .buildingApportion ∨ w.usedMethod = some .indexedAuctionPrice) ∧
+    ¬ w.methodReasonable) ∨
+  -- 시행령 제167조 제5항 → 상속세및증여세법 제60조 제3항: 보충적 평가는 시가를 산정하기 어려울 때만
+  (w.usedMethod = some .supplementary ∧ ∃ m ∈ w.comparables, w.comparableFit m)
+
+/-! ## 기본값 -/
+
+def World.base : World where
+  basis := .art41
+  lawBefore := none
+  actDate := none
+  income := .business
+  deal := .otherDeal
+  price := 0
+  kin := none
+  taxpayerRepresents := false
+  taxpayerHolds := false
+  groupBp := none
+  familyHome := false
+  jointBusiness := false
+  asset := .realEstate
+  comparables := []
+  appraisals := []
+  listedValuation := none
+  usedMethod := none
+  resaleMonths := none
+  rational := True
+  relatedFound := False
+  comparableFit := fun _ => True
+  methodReasonable := True
+  marketUnproven := False
+  actualGift := True
+  giftToAvoid := False
+
+end VJK.PIT.Unfair

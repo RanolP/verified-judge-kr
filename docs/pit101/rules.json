@@ -1,0 +1,180 @@
+{
+ "area": "pit101",
+ "title": "부당행위계산의 부인 (구 소득세법 제55조, 제41조, 제101조)",
+ "lean_ns": "VJK.PIT.Unfair",
+ "lean_dir": "VerifiedJudgeKr/PIT/Unfair",
+ "rules_module": "VerifiedJudgeKr.PIT.Unfair.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Denied w",
+   "GiftDenied w"
+  ],
+  "unlawful": [
+   "¬ Denied w",
+   "Excepted w",
+   "¬ GiftDenied w",
+   "ValuationDefective w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "lawful": "부당행위계산 부인 처분이 적법하다",
+  "unlawful": "처분이 위법하다(부인 요건 불충족 또는 시가 산정 위법)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "lawBefore"
+ ],
+ "evaluative": [
+  "rational",
+  "relatedFound",
+  "comparableFit",
+  "methodReasonable",
+  "marketUnproven",
+  "actualGift",
+  "giftToAvoid"
+ ],
+ "rule_predicates": [
+  "Before",
+  "IncomeCovered",
+  "IsKin",
+  "CorpRelated",
+  "Related",
+  "Market",
+  "Below",
+  "Above",
+  "NoThreshold",
+  "GapOk",
+  "TypeMet",
+  "Unfair",
+  "Denied",
+  "Excepted",
+  "Window",
+  "GiftDenied",
+  "ValuationDefective"
+ ],
+ "doctrines": {
+  "rationality": {
+   "text": "경제적 합리성을 무시한 비정상적 거래여야 부인한다",
+   "sources": [
+    "2003두15287",
+    "2016두50686",
+    "2010두4421",
+    "91누7637"
+   ]
+  },
+  "free_use": {
+   "text": "특수관계자에게 무상으로 사용하게 하거나 이자·지연손해금을 면제한 것은 정상적인 거래가 아니다",
+   "sources": [
+    "85누134",
+    "91누7637",
+    "95누7406"
+   ]
+  },
+  "no_purpose_needed": {
+   "text": "조세회피 목적이나 경제적 손실은 요건이 아니다",
+   "sources": [
+    "91누7637",
+    "2000두1799"
+   ]
+  },
+  "income_kind": {
+   "text": "지료·지연손해금은 기타소득, 변제기 안의 약정이자는 이자소득이다",
+   "sources": [
+    "2007두7505",
+    "95누7406",
+    "99두11936"
+   ]
+  },
+  "own_shares": {
+   "text": "본인이 주식을 가지지 않은 법인은 친족 지분만으로 특수관계자가 아니다",
+   "sources": [
+    "2009두4746"
+   ]
+  },
+  "appraisal_market": {
+   "text": "공신력 있는 감정기관의 감정가격은 소급감정이라도 시가다. 비상장주식의 감정가액은 제외한다",
+   "sources": [
+    "99두1731",
+    "2010두28328",
+    "2008두1849"
+   ]
+  },
+  "comparable_market": {
+   "text": "시가는 특수관계 없는 자와의 정상적인 거래에서 형성되는 가격을 기준으로 한다",
+   "sources": [
+    "87누136",
+    "87누499",
+    "91누7637"
+   ]
+  },
+  "listed_market": {
+   "text": "상장·협회등록주식의 시가는 상증법의 2월 평균액(최대주주 할증)이다",
+   "sources": [
+    "2008두4770",
+    "2008두9140",
+    "2010두4421"
+   ]
+  },
+  "formula_rejected": {
+   "text": "정상거래가격에 의하지 않고 곧바로 업무지시 산식으로 산출할 수 없다",
+   "sources": [
+    "87누136",
+    "87누499",
+    "87누819"
+   ]
+  },
+  "reasonable_estimate": {
+   "text": "임대료상당액 추계는 합리적인 방법에 의해야 한다",
+   "sources": [
+    "85누353",
+    "86누863"
+   ]
+  },
+  "burden": {
+   "text": "시가의 증명책임은 과세관청에 있다",
+   "sources": [
+    "2003두15287"
+   ]
+  },
+  "joint_business": {
+   "text": "공동사업장은 1거주자로 소득을 계산해 분배하므로 공동사업자에게의 토지 제공은 부인 대상이 아니다",
+   "sources": [
+    "2004두1261"
+   ]
+  },
+  "actual_gift": {
+   "text": "증여 후 양도 부인의 증여는 실지로 존재해야 한다",
+   "sources": [
+    "88누5228"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/소득세법/법률/제55조/index.tsv: 공포번호 03098, 시행 1978-12-05, kr/소득세법/법률.md 제55조, sha256 3123256c7a04c93d",
+  "data/statutes/소득세법/법률/제41조/index.tsv: 공포번호 04803, 시행 1996-01-01, kr/소득세법/법률.md 제41조, sha256 03f34ac9eb295fa1",
+  "data/statutes/소득세법/법률/제41조/index.tsv: 공포번호 05031, 시행 1996-01-01, kr/소득세법/법률.md 제41조, sha256 ae824ef3424bd7ec",
+  "data/statutes/소득세법/법률/제41조/index.tsv: 공포번호 09897, 시행 2010-01-01, kr/소득세법/법률.md 제41조, sha256 1444d7115f908ac1",
+  "data/statutes/소득세법/법률/제101조/index.tsv: 공포번호 05031, 시행 1996-01-01, kr/소득세법/법률.md 제101조, sha256 32618a6f21202da9",
+  "data/statutes/소득세법/법률/제101조/index.tsv: 공포번호 05191, 시행 1997-01-01, kr/소득세법/법률.md 제101조, sha256 ae511589336a6704",
+  "data/statutes/소득세법/법률/제101조/index.tsv: 공포번호 07837, 시행 2006-01-01, kr/소득세법/법률.md 제101조, sha256 26996b5961469df0",
+  "data/statutes/소득세법/법률/제101조/index.tsv: 공포번호 09897, 시행 2010-01-01, kr/소득세법/법률.md 제101조, sha256 f2d168d075b14088",
+  "data/statutes/소득세법/시행령/제111조/index.tsv: 공포번호 07458, 시행 1975-01-01, kr/소득세법/시행령.md 제111조, sha256 73d83e8a36874bd8",
+  "data/statutes/소득세법/시행령/제111조/index.tsv: 공포번호 10665, 시행 1982-01-01, kr/소득세법/시행령.md 제111조, sha256 3f0109f0656b88fd",
+  "data/statutes/소득세법/시행령/제111조/index.tsv: 공포번호 13540, 시행 1992-01-01, kr/소득세법/시행령.md 제111조, sha256 cdb456d11a820f76",
+  "data/statutes/소득세법/시행령/제98조/index.tsv: 공포번호 14467, 시행 1996-01-01, kr/소득세법/시행령.md 제98조, sha256 b3dfee44277f37d5",
+  "data/statutes/소득세법/시행령/제98조/index.tsv: 공포번호 17825, 시행 2003-01-01, kr/소득세법/시행령.md 제98조, sha256 6523278866587948",
+  "data/statutes/소득세법/시행령/제98조/index.tsv: 공포번호 19890, 시행 2007-02-28, kr/소득세법/시행령.md 제98조, sha256 bef4a466409aa952",
+  "data/statutes/소득세법/시행령/제98조/index.tsv: 공포번호 22034, 시행 2010-02-18, kr/소득세법/시행령.md 제98조, sha256 e7307955153d5425",
+  "data/statutes/소득세법/시행령/제98조/index.tsv: 공포번호 23588, 시행 2012-02-02, kr/소득세법/시행령.md 제98조, sha256 1d2362ba4298fd5b",
+  "data/statutes/소득세법/시행령/제167조/index.tsv: 공포번호 14467, 시행 1996-01-01, kr/소득세법/시행령.md 제167조, sha256 2f5f8818197bb2f3",
+  "data/statutes/소득세법/시행령/제167조/index.tsv: 공포번호 16664, 시행 2000-01-01, kr/소득세법/시행령.md 제167조, sha256 8af212178ad6332b",
+  "data/statutes/소득세법/시행령/제167조/index.tsv: 공포번호 19890, 시행 2007-02-28, kr/소득세법/시행령.md 제167조, sha256 af9aa2febc9dd180",
+  "data/statutes/소득세법/시행령/제167조/index.tsv: 공포번호 23588, 시행 2012-02-02, kr/소득세법/시행령.md 제167조, sha256 4b9f6a3d09e6217d",
+  "data/statutes/소득세법/시행령/제170조/index.tsv: 공포번호 10977, 시행 1983-01-01, kr/소득세법/시행령.md 제170조, sha256 bb1a4737111e13d1",
+  "data/statutes/소득세법/시행령/제170조/index.tsv: 공포번호 13540, 시행 1992-01-01, kr/소득세법/시행령.md 제170조, sha256 70830cbe6e706ad8"
+ ]
+}
