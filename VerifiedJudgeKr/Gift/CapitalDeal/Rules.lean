@@ -119,7 +119,17 @@ structure World where
   nonexistenceJudgment : Bool := false
   /-- 특수관계에 있는 자가 법인의 채무를 면제했거나 법인에 재산을 증여·무상대부했다. -/
   gaveToCorp : Bool := false
+  /-- 주주가 아닌 자가 발행법인으로부터 신주를 직접 배정받았다(제3자 배정). -/
+  thirdPartyAllot : Bool := false
   -- 평가적 원시 술어
+  /-- [평가] 신주를 시가보다 낮은 가액으로 배정받았다. -/
+  issuedBelowValue : Prop := False
+  /-- [평가] 거래의 관행상 정당한 사유가 있다(법 제42조 제3항). -/
+  justCause : Prop := False
+  /-- [평가] 합리적 경제인이라면 그 조건으로 거래하지 않았을 객관적 사정이 상당한 정도로 증명되었다. -/
+  objectivelyAbnormal : Prop := False
+  /-- [평가] 정상적인 거래로 볼 특별한 사정이 증명되었다. -/
+  specialCircumstance : Prop := False
   /-- [평가] 상대방(증여자 쪽)이 특수관계에 있다. -/
   related : Prop := False
   /-- [평가] 그 부존재확인판결은 실제로는 유효한 증자를 두고 담합하여 제소해 받은 것이다. -/
@@ -227,6 +237,19 @@ def ListingNewShare (w : World) : Prop :=
   w.basis = some .listing ∧ w.shareOrigin = some .newOnAcquired ∧ w.related ∧
     ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ l ≤ a + 50000
 
+/-- 법 제39조 제1항 제1호 다목: 주주 아닌 자가 신주를 시가보다 낮은 가액으로 직접 배정받았다.
+모집방법 배정 제외 괄호는 따로 본다. -/
+def DirectLowAllot (w : World) : Prop :=
+  w.basis = some .capIncrease ∧ w.thirdPartyAllot = true ∧ w.issuedBelowValue
+
+/-- 구 법 제42조 제3항: 특수관계가 없는 자 사이에 거래의 관행상 정당한 사유가 있으면 적용하지 않는다. -/
+def CauseOk (w : World) : Prop :=
+  w.basis = some .reorg ∨ w.basis = some .useService → ¬ (¬ w.related ∧ w.justCause)
+
+/-- [법리: cause_burden] 객관적 비정상 사정이 증명되고 이를 뒤집을 특별한 사정이 증명되지 않으면
+거래의 관행상 정당한 사유가 있다고 보지 않는다. -/
+def CauseAbsent (w : World) : Prop := w.objectivelyAbnormal ∧ ¬ w.specialCircumstance
+
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
 
@@ -248,6 +271,7 @@ structure Lawful (w : World) : Prop where
   lossCorp : LossCorpOk w
   exchangeForm : ExchangeFormOk w
   reorgForm : ReorgFormOk w
+  cause : CauseOk w
   listingOrigin : ListingOriginOk w
   mergerThreshold : MergerThresholdOk w
   serviceValuation : ServiceValuationOk w

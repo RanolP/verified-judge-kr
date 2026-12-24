@@ -12,6 +12,8 @@
    "SpecificCorpObject w",
    "SpecificLossCorp w",
    "ListingNewShare w",
+   "DirectLowAllot w",
+   "CauseAbsent w",
    "PaymentDateBase w",
    "¬ JudgmentDefeatsTax w"
   ],
@@ -24,10 +26,14 @@
  },
  "weak_goals": [
   "SpecificCorpObject w",
+  "DirectLowAllot w",
+  "CauseAbsent w",
   "ListingNewShare w",
   "SpecificLossCorp w",
   "SpecificLossCorp w",
   "ListingNewShare w",
+  "DirectLowAllot w",
+  "CauseAbsent w",
   "PaymentDateBase w",
   "¬ JudgmentDefeatsTax w",
   "NegativePartExcluded w"
@@ -39,6 +45,10 @@
  },
  "whole_text_fields": [],
  "evaluative": [
+  "issuedBelowValue",
+  "justCause",
+  "objectivelyAbnormal",
+  "specialCircumstance",
   "related",
   "collusiveSuit",
   "holderBenefited"
@@ -63,6 +73,9 @@
   "GeneralClauseOk",
   "ListingOriginOk",
   "ListingNewShare",
+  "DirectLowAllot",
+  "CauseOk",
+  "CauseAbsent",
   "VoidDecree",
   "DecreeOk",
   "SpecificCorpObject",
@@ -178,6 +191,12 @@
    "sources": [
     "2013두14559",
     "2020두52405"
+   ]
+  },
+  "cause_burden": {
+   "text": "합리적 경제인이라면 그 조건으로 거래하지 않았을 객관적 사정이 증명되면, 특별한 사정이 증명되지 않는 한 정당한 사유가 없다",
+   "sources": [
+    "2013두24495"
    ]
   },
   "intent_irrelevant": {
