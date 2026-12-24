@@ -117,9 +117,6 @@ structure World where
   exemptionDecidedPct : Option Nat := none
   laterAcquiredFromDomesticPct : Option Nat := none
   separateDecisionForLater : Option Bool := none
-  /-- 감면 적용 후 과세분에 국내세율을 곱한 세액, 총배당액에 조약 제한세율을 곱한 세액. -/
-  reducedDomesticTax : Nat := 0
-  treatyCeiling : Nat := 0
   -- 채권 이자
   soldBondDuringInterestPeriod : Bool := false
   bondIssuedByDomesticCorp : Bool := false
@@ -296,10 +293,6 @@ def LaterSharesNotExempt (w : World) : Prop :=
   (∃ a, w.exemptionDecidedPct = some a) ∧ (∃ b, w.laterAcquiredFromDomesticPct = some b) ∧
   w.separateDecisionForLater = some false
 
-/-- 조세조약의 제한세율은 총배당액에 대한 세액의 상한이다. 국내법에 따른 감면 후 세액이 상한 이하면 그 세액을
-징수한다. 국제조세조정에 관한 법률 제29조 제1항(2013. 1. 1. 개정 전). -/
-def TaxDue (w : World) : Nat := min w.reducedDomesticTax w.treatyCeiling
-
 /-! ## 채권 이자, 국내원천소득 -/
 
 /-- 구 법인세법 제73조 제1항·제8항, 구 소득세법 제46조 제1항, 시행령 제113조: 이자 계산기간 중에 채권을 판
@@ -315,7 +308,9 @@ def GuarantorInterestDomestic (w : World) : Prop :=
   w.lenderIsForeign = true
 
 /-- [법리: us_patent] 미국법인이 국내에 등록하지 않은 특허권의 대가는, 국내 제조·판매에 쓰였어도 국내원천소득이 아니다.
-한·미 조세조약 제6조 제3항, 제14조 제4항, 국제조세조정에 관한 법률 제28조. -/
+한·미 조세조약 제6조 제3항, 제14조 제4항, 국제조세조정에 관한 법률 제28조.
+**주의**: 2022두33507의 방론은 대법원 2025. 9. 18. 선고 2021두59908 전원합의체 판결이 국내 미등록 상표에 관한 종전 판례
+법리를 바꾸었다고 적는다. 이 규칙은 선고 당시의 법리이고, 지금도 유효한지는 확인하지 못했다. -/
 def UnregisteredPatentNotDomestic (w : World) : Prop :=
   w.payeeUsLaw = true ∧ w.patentUnregisteredInKorea = true
 

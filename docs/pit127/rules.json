@@ -23,7 +23,6 @@
    "ThinCapDutyArisen w",
    "ForfeitureIsPayment w",
    "HarmlessRateError w",
-   "TaxDue w = w.reducedDomesticTax",
    "LaterSharesNotExempt w",
    "DeemedDividendMain w",
    "ArisesAfterReorganization w",
@@ -66,7 +65,6 @@
   "ThinCapDutyArisen w",
   "ForfeitureIsPayment w",
   "HarmlessRateError w",
-  "TaxDue w = w.reducedDomesticTax",
   "LaterSharesNotExempt w",
   "DeemedDividendMain w",
   "ArisesAfterReorganization w",
@@ -139,7 +137,6 @@
   "PenaltyStands",
   "RecipientDeadBeforeDeemedPayment",
   "SellerMustWithhold",
-  "TaxDue",
   "ThinCapDutyArisen",
   "TransferRoyaltyB",
   "UnregisteredPatentNotDomestic",
@@ -312,12 +309,6 @@
    "text": "의제배당의 잉여금은 기업회계상 잉여금이다",
    "sources": [
     "2026두30733"
-   ]
-  },
-  "treaty_ceiling": {
-   "text": "제한세율은 상한이므로 국내법에 따른 감면 후 세액이 상한 이하면 그 세액을 낸다",
-   "sources": [
-    "2021두36202"
    ]
   }
  },
