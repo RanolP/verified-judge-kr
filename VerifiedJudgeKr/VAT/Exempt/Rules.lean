@@ -43,6 +43,14 @@ inductive Use
   | businessOffice
   deriving Repr, DecidableEq
 
+/-- 단체의 고유 목적이 향하는 대상. -/
+inductive Purpose
+  /-- 사회 일반의 복리 증진(공익). -/
+  | generalPublic
+  /-- 특정 계층·자격자·업종 종사자의 이익 증진이나 권리 보호. -/
+  | specificGroup
+  deriving Repr, DecidableEq
+
 /-- 누구의 명의와 계산으로 공급하는가. -/
 inductive Account
   | state
@@ -152,6 +160,16 @@ inductive Activity
   | buildingLease
   /-- 토지를 공급하였다. -/
   | landSupply
+  /-- 바둑대회의 집행을 위임받아 주관하였다. -/
+  | tournamentHosting
+  /-- 상대방의 주요 자재를 받아 가공해 납품하였다(시행령 제18조 제2항: 주요 자재를 부담하지 않는 가공은 용역). -/
+  | materialsProcessing
+  /-- 신탁받은 음악저작권을 관리하고 수수료를 받았다. -/
+  | copyrightTrust
+  /-- 테이프·음반과 해설도서를 한 단위로 팔았다. -/
+  | recordingBookSet
+  /-- 기자재를 공급하면서 기술감독도 함께 하였다. -/
+  | supervisionWithPlant
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -233,8 +251,8 @@ structure World where
   orgKind : Option OrgKind := none
   /-- 주무관청의 허가·인가를 받아 설립되었거나 주무관청에 등록되었다. -/
   authorityApproved : Bool := false
-  /-- [평가] 사회 일반의 이익(공익)을 목적으로 하는 단체다. -/
-  publicInterest : Prop := False
+  /-- 단체의 고유 목적의 대상. `none`은 판결문에 없음. -/
+  purpose : Option Purpose := none
   /-- 그 단체의 고유 사업목적으로 공급한다. -/
   forOwnPurpose : Bool := false
   /-- 이익을 남기지 않고 실비로 공급한다. -/
@@ -377,10 +395,12 @@ def FoodExempt (w : World) : Prop :=
 /-- [법리 83누172] 도서를 인쇄·제책해 판매하는 출판은 도서의 공급이다(인쇄만 해 주는 용역은 아니다). -/
 def BookExempt (w : World) : Prop := w.activity = .bookPublishing
 
-/-! ## 법 제12조 제1항 제16호(1991년 이후 배열은 rules_notes.md): 공익단체 (시행령 제37조) -/
+/-! ## 법 제12조 제1항 제16호: 공익단체 (시행령 제37조)
+
+[법리 95누14428] 공익 목적 단체는 사회 일반의 복리 증진을 고유의 직접 목적으로 하는 단체다. -/
 
 def PublicOrgExempt (w : World) : Prop :=
-  w.authorityApproved = true ∧ w.publicInterest ∧ w.forOwnPurpose = true ∧
+  w.authorityApproved = true ∧ w.purpose = some .generalPublic ∧ w.forOwnPurpose = true ∧
     (w.temporarily = true ∨ w.atCost = true ∨ w.freeOfCharge = true)
 
 /-! ## 구 시행령 제38조: 정부업무를 대행하는 단체(열거) -/

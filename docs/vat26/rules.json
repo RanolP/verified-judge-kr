@@ -26,7 +26,9 @@
    "¬ PublicPhoneExempt w ∧ ¬ Incidental w",
    "¬ GratisToStateExempt w",
    "¬ LandExempt w",
-   "¬ HousingExempt w"
+   "¬ HousingExempt w",
+   "¬ PublicOrgExempt w",
+   "¬ FoodExempt w"
   ],
   "undetermined": []
  },
@@ -46,7 +48,9 @@
   "¬ PublicPhoneExempt w ∧ ¬ Incidental w",
   "¬ GratisToStateExempt w",
   "¬ LandExempt w",
-  "¬ HousingExempt w"
+  "¬ HousingExempt w",
+  "¬ PublicOrgExempt w",
+  "¬ FoodExempt w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -64,7 +68,6 @@
   "hazardousWithoutExpert",
   "natureUnchanged",
   "independentCapacity",
-  "publicInterest",
   "transportPackagingOnly",
   "highTechApplied"
  ],
@@ -244,10 +247,17 @@
     "91누12707",
     "2013두1225"
    ]
+  },
+  "publicPurpose": {
+   "text": "공익을 목적으로 하는 단체는 사회일반의 복리증진을 고유의 직접목적으로 하는 단체이고 특정 업종·자격자의 이익증진·권리보호가 목적인 단체는 아니다",
+   "sources": [
+    "95누14428"
+   ]
   }
  },
  "statutes": [
   "data/statutes/부가가치세법/법률/제12조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제18조/index.tsv",
   "data/statutes/부가가치세법/시행령/제28조/index.tsv",
   "data/statutes/부가가치세법/시행령/제29조/index.tsv",
   "data/statutes/부가가치세법/시행령/제30조/index.tsv",

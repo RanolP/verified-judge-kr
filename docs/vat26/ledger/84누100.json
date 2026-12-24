@@ -180,13 +180,13 @@
    "assessments": [
     {
      "name": "a1",
-     "prop": "w.publicInterest",
+     "prop": "w.purpose = some .generalPublic",
      "src": "s13",
      "quote": "농지개량이라는 공익을 목적으로 하는 원고 법인"
     }
    ],
    "doctrines_used": [],
-   "model": "authorityApproved := true\nforOwnPurpose := true\natCost := true\npublicInterest := True",
+   "model": "authorityApproved := true\nforOwnPurpose := true\natCost := true\npurpose := some .generalPublic",
    "status": "proved",
    "goal": "Exempt w",
    "proof": "have h : PublicOrgExempt w := ⟨hf.f1, ha.a1, hf.f2, Or.inr (Or.inl hf.f3)⟩\nsimp [Exempt, MainExempt, h]",

@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "농지개량사업이라는 공익을 목적으로 하는 단체" -/
-  a1 : w.publicInterest
+  a1 : w.purpose = some .generalPublic
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
   have h : PublicOrgExempt w := ⟨hf.f1, ha.a1, hf.f2, Or.inr (Or.inl hf.f3)⟩
@@ -49,7 +49,7 @@ def model : World :=
     authorityApproved := true
     forOwnPurpose := true
     atCost := true
-    publicInterest := True }
+    purpose := some .generalPublic }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
