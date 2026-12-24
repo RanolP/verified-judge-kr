@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: unincorporated
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고와 같이 법인으로 보는 단체에 해당하지 않는 법인격이 없는 사단·재단 기타 단체" -/
   f1 : w.recipient = .otherBody
   /-- [s10] 원문: "그 법 시행 후 증여받는 분부터 이를 적용하도록 규정하여 이 사건 처분에 관하여는 적용할 수 없는" -/
   f2 : w.taxDate < 20140101
+  /-- [s9] 원문: "이 사건 처분 당시에 시행되고 있던 개정된 법 제4조 제7항에 의하면" -/
+  f3 : 20040101 ≤ w.taxDate
 
 theorem holding (w : World) (hf : Findings w) : NotChargeable w := by
-  exact Or.inl ⟨hf.f1, hf.f2⟩
+  exact Or.inl ⟨hf.f1, hf.f3, hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,7 +45,7 @@ def model : World :=
     recipient := .otherBody, taxDate := 20100101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

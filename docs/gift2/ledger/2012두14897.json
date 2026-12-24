@@ -104,11 +104,17 @@
      "src": "s10",
      "quote": "그 법 시행 후 증여받는 분부터 이를 적용하도록 규정하여 이 사건 처분에 관하여는 적용할 수 없는",
      "prop": "w.taxDate < 20140101"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "이 사건 처분 당시에 시행되고 있던 개정된 법 제4조 제7항에 의하면",
+     "prop": "20040101 ≤ w.taxDate"
     }
    ],
    "assessments": [],
    "goal": "NotChargeable w",
-   "proof": "exact Or.inl ⟨hf.f1, hf.f2⟩",
+   "proof": "exact Or.inl ⟨hf.f1, hf.f3, hf.f2⟩",
    "model": "recipient := .otherBody, taxDate := 20100101",
    "doctrines_used": [
     "unincorporated"
