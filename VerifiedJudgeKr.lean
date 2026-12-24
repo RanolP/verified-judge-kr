@@ -1,10 +1,6 @@
 import VerifiedJudgeKr.Basic
 import VerifiedJudgeKr.CIT52.Rules
 import VerifiedJudgeKr.CIT52.Cases
-import VerifiedJudgeKr.Copyright.Infringement
-import VerifiedJudgeKr.Copyright.Laws
-import VerifiedJudgeKr.Copyright.Calibration
-import VerifiedJudgeKr.Copyright.Validation
 import VerifiedJudgeKr.Gift.Scope
 import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
@@ -126,3 +122,5 @@ import VerifiedJudgeKr.Crim.Defamation.Rules
 import VerifiedJudgeKr.Crim.Defamation.Cases
 import VerifiedJudgeKr.NTS.Substance.Rules
 import VerifiedJudgeKr.NTS.Substance.Cases
+import VerifiedJudgeKr.Copyright.Rules
+import VerifiedJudgeKr.Copyright.Cases
