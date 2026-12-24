@@ -77,6 +77,8 @@ structure World where
   /-- 종전 증여가액을 이번 신고의 과세가액에 가산했다 -/
   priorGiftAdded : Option Bool
   payment : Payment
+  /-- 수정신고에 따른 감액경정이 이루어졌다 -/
+  correctionGranted : Option Bool
   -- 본세
   /-- 가산세의 바탕인 본세가 부과 취소되었거나, 감면·환급으로 낼 것이 없게 확정되었다 -/
   baseCancelled : Option Bool
@@ -111,8 +113,8 @@ structure World where
   baseExempted : Option Bool
   computedTax : Option Won
   -- 제2차 납세의무
-  penaltyNotifiedOn : Option Date
-  businessTransferredOn : Option Date
+  /-- 가산세의 부과·고지가 사업 양도·양수보다 뒤였다 -/
+  penaltyNotifiedAfterTransfer : Option Bool
   -- 부과제척기간: 가산세가 바탕 본세와 같은 세목·과세기간의 것이다
   penaltyOnSameBase : Option Bool
   -- 평가적 판단
@@ -146,6 +148,7 @@ def World.base : World where
   priorGiftTaxPaid := none
   priorGiftAdded := none
   payment := .unknown
+  correctionGranted := none
   baseCancelled := none
   inheritanceOrGift := none
   supplementaryValuationDiff := none
@@ -160,8 +163,7 @@ def World.base : World where
   counterpartColluded := none
   baseExempted := none
   computedTax := none
-  penaltyNotifiedOn := none
-  businessTransferredOn := none
+  penaltyNotifiedAfterTransfer := none
   penaltyOnSameBase := none
   justified := False
   baseTaxAbsent := False
@@ -206,9 +208,11 @@ def UnderBreach (w : World) : Prop :=
   w.shortReported = some true ∨ w.lawAddedAmountOmitted = some true ∨
     ∃ c, w.giftOn = some c ∧ PriorGiftOmitted w c
 
+/-- 신고로 확정된 납부의무는 수정신고만으로는 달라지지 않고, 경정이 있어야 달라진다
+(91누13113, 국세기본법 제45조). -/
 def UnpaidBreach (w : World) : Prop :=
   match w.payment with
-  | .short => True
+  | .short => w.correctionGranted ≠ some true
   | .falseInvoiceCredit => True
   | .periods ps => ∃ p, p ∈ ps ∧ p.paid < p.computed - p.deducted
   | .unknown => False
@@ -269,8 +273,7 @@ def ReportPenaltyAt (w : World) (d : Date) : Prop :=
 
 /-- 구 국세기본법 제41조: 사업양수인의 제2차 납세의무는 양도일 전에 확정된 세액에 미친다.
 납부(불성실)가산세는 부과·고지로 확정된다. -/
-def SecondaryLiable (w : World) : Prop :=
-  ∃ n t, w.penaltyNotifiedOn = some n ∧ w.businessTransferredOn = some t ∧ n ≤ t
+def SecondaryLiable (w : World) : Prop := w.penaltyNotifiedAfterTransfer = some false
 
 /-- 본세에 부정행위의 10년 제척기간이 적용되면 그 가산세에도 10년이 적용된다. -/
 def PenaltyPeriodTen (w : World) : Prop :=
