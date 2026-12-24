@@ -1,5 +1,21 @@
 # 납세의무의 성립·확정과 경정의 효력 (국세기본법 §21, §22, §22의3 / 구 §22의2)
 
+## 대장 구조
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/NTS/Correction/Rules.lean`, `rules.json` | 규칙, 결론별 목표, 법리, 조문 참조 |
+| `ledger/<사건번호>.json` | 판결문의 문장 분류와 쟁점(37건, 42쟁점) |
+| `VerifiedJudgeKr/NTS/Correction/Cases/C*.lean` | `scripts/ledger/build.py`가 대장에서 만든 판결 파일 |
+| `rules_notes.md`, `ledger_gaps.txt` | 설계 이유, 사람이 정할 것, 규칙 공백 |
+| `review_notes.md` | 판결별·증명별 검토 판정 |
+
+에이전트가 옮기고 다른 에이전트가 판결문과 대조해 검토했다(`review_notes.md`). 사람의 검토는 거치지 않았다.
+
+## 이전 구조
+
+아래는 대장 구조 이전의 규칙(`VerifiedJudgeKr/NTS/Correction.lean` 등)과 그 채점 기록이다. 위 규칙은 이것을 가져다 쓰지 않는다.
+
 | 파일 | 내용 |
 |---|---|
 | `VerifiedJudgeKr/NTS/Correction.lean` | 규칙(`accrual`, `fixing`, `literal`, `calibrated`) |

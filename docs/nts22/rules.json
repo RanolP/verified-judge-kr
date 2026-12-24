@@ -1,0 +1,267 @@
+{
+ "area": "nts22",
+ "title": "납세의무의 성립·확정과 경정의 효력 (국세기본법 제21조·제22조·제22조의2·제41조·제45조의2)",
+ "lean_ns": "VJK.NTS.Correction",
+ "lean_dir": "VerifiedJudgeKr/NTS/Correction",
+ "rules_module": "VerifiedJudgeKr.NTS.Correction.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "NotRetroactive w",
+   "NotRetroactiveRuling w",
+   "RecipientAccruesAtPeriodEnd w",
+   "PreliminaryCollectible w",
+   "PreliminarySurvives w",
+   "NoInterestInReducedNotice w",
+   "InTransfereeScope w .vatPrincipal",
+   "¬ NoticeIsDisposition w",
+   "NothingLeftToCancel w",
+   "OriginalClosed w",
+   "ExcessOverNetBarred w",
+   "OriginalSuitMisdirected w",
+   "PropertySurchargeArises w",
+   "GiftClaimSurvivesRescission w",
+   "RemainingOriginalStands w",
+   "NoticeDefectNotInherited w"
+  ],
+  "unlawful": [
+   "NoticeIsDisposition w",
+   "ClaimExtinguished w",
+   "MayRaiseOriginalDefects w",
+   "CollectionWithoutNotice w",
+   "¬ ImposedOnPlaintiff w",
+   "AssessmentChallengeTimely w",
+   "¬ TransfereeLiable w .unpaidPenalty",
+   "¬ TransfereeLiable w .surcharge",
+   "CapitalGainsTaxInapplicable w",
+   "OriginalCancellable w",
+   "¬ ProvisionallyAccrued w"
+  ],
+  "undetermined": [],
+  "notAbsorbed": []
+ },
+ "weak_goals": [
+  "NotRetroactive w",
+  "NotRetroactiveRuling w",
+  "RecipientAccruesAtPeriodEnd w",
+  "PreliminaryCollectible w",
+  "PreliminarySurvives w",
+  "InTransfereeScope w .vatPrincipal",
+  "OriginalClosed w",
+  "ExcessOverNetBarred w",
+  "OriginalSuitMisdirected w",
+  "PropertySurchargeArises w",
+  "GiftClaimSurvivesRescission w",
+  "RemainingOriginalStands w",
+  "MayRaiseOriginalDefects w",
+  "AssessmentChallengeTimely w",
+  "OriginalCancellable w",
+  "NoticeDefectNotInherited w"
+ ],
+ "conclusion_ko": {
+  "lawful": "납세자의 주장을 배척한다",
+  "unlawful": "납세자의 주장을 받아들인다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "notAbsorbed": "두 처분은 별개라 앞 처분이 뒤 처분에 흡수되지 않는다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "newContract",
+  "restatesPriorRulings",
+  "withinProperTax",
+  "assetsInsufficient",
+  "noticeVoid",
+  "noticeRevoked"
+ ],
+ "rule_predicates": [
+  "Accrues",
+  "NotRetroactive",
+  "NotRetroactiveRuling",
+  "PrePetitionClaim",
+  "PlanApproved",
+  "ClaimExtinguished",
+  "accrualEvent",
+  "NoticeIsDisposition",
+  "RecipientAccruesAtPeriodEnd",
+  "CollectionWithoutNotice",
+  "NoInterestInReducedNotice",
+  "FixedByNotice",
+  "PreliminaryCollectible",
+  "PreliminarySurvives",
+  "FixedByTransfer",
+  "InTransfereeScope",
+  "TransfereeLiable",
+  "Absorbed",
+  "MayRaiseOriginalDefects",
+  "OriginalSuitMisdirected",
+  "claimDeadline",
+  "ClaimOpen",
+  "AppealOpen",
+  "OriginalCancellable",
+  "OriginalClosed",
+  "NothingLeftToCancel",
+  "ExcessOverNetBarred",
+  "NoticedToPlaintiff",
+  "ImposedOnPlaintiff",
+  "AssessmentChallengeTimely",
+  "RemainingOriginalStands",
+  "PropertySurchargeArises",
+  "GiftClaimSurvivesRescission",
+  "CapitalGainsTaxInapplicable",
+  "ProvisionallyAccrued",
+  "NoticeDefectNotInherited"
+ ],
+ "doctrines": {
+  "law_at_period_end": {
+   "text": "과세기간 도중 개정되면 과세기간 종료시의 법령이 납세의무의 범위를 정한다",
+   "sources": [
+    "2000두8608",
+    "2005두50"
+   ]
+  },
+  "ruling_before_accrual": {
+   "text": "성립 전에 표명한 해석을 그 과세기간에 적용하는 것은 소급과세가 아니다",
+   "sources": [
+    "91누13670"
+   ]
+  },
+  "prepetition": {
+   "text": "개시 전의 원인은 개시 전 과세요건 충족이고, 공익채권 판정의 납부기한은 법정납부기한이다",
+   "sources": [
+    "2003두8814",
+    "2010두27523"
+   ]
+  },
+  "notice_disposition": {
+   "text": "납세의무를 성립·확정시키는 소득금액변동통지만 처분이다",
+   "sources": [
+    "2002두1878",
+    "2011두14227"
+   ]
+  },
+  "recipient_period_end": {
+   "text": "귀속자의 납세의무는 통지와 상관없이 과세기간 종료시에 성립한다",
+   "sources": [
+    "2004두4604",
+    "2004두9944",
+    "2006두187",
+    "2011두14227"
+   ]
+  },
+  "notice_required": {
+   "text": "통지를 취소하거나 철회한 뒤 새 통지 없이는 소득처분 원천세를 징수할 수 없다",
+   "sources": [
+    "2006두3803"
+   ]
+  },
+  "reduced_disposal": {
+   "text": "스스로 한 소득처분보다 줄인 통지는 취소를 구할 이익이 없다",
+   "sources": [
+    "2009두5510"
+   ]
+  },
+  "prelim_collect": {
+   "text": "예정신고납부세액 미납분은 확정신고기한 전에도 징수하고, 같은 내용의 확정신고는 그 징수처분에 영향이 없다",
+   "sources": [
+    "2009두22850"
+   ]
+  },
+  "vat_prelim_fixes": {
+   "text": "부가가치세 예정신고로 확정되고 납부불성실가산세는 부과로 확정된다",
+   "sources": [
+    "2010두3428"
+   ]
+  },
+  "absorption": {
+   "text": "증액경정은 당초 신고·결정을 흡수한다",
+   "sources": [
+    "2006두17390",
+    "2008두17134",
+    "2010두4599"
+   ]
+  },
+  "closed_original": {
+   "text": "불복기간과 경정청구기간이 모두 지난 당초 세액은 증액경정 소송에서 취소를 구할 수 없다",
+   "sources": [
+    "2008두22280",
+    "2011두4855",
+    "2012두12822",
+    "2018두57490"
+   ]
+  },
+  "taxpayer_notice": {
+   "text": "부과과세 국세는 납세의무자에 대한 고지가 있어야 처분이 있다",
+   "sources": [
+    "78누143"
+   ]
+  },
+  "assessed_business_tax": {
+   "text": "영업세는 정부의 부과결정으로 확정된다",
+   "sources": [
+    "79누145"
+   ]
+  },
+  "accrual_automatic": {
+   "text": "조세채무는 과세요건 충족으로 당연히 성립하며 납세의무자의 인식은 요건이 아니다",
+   "sources": [
+    "83누279",
+    "83누43"
+   ]
+  },
+  "accrual_law": {
+   "text": "부과는 성립 당시의 법률에 의한다",
+   "sources": [
+    "86누369"
+   ]
+  },
+  "rescission_no_effect": {
+   "text": "성립한 증여세는 뒤의 합의해제에 영향받지 않는다",
+   "sources": [
+    "87누607",
+    "88누8715"
+   ]
+  },
+  "special_surtax_settlement": {
+   "text": "특별부가세는 대금청산으로 소득이 확정되어야 성립한다",
+   "sources": [
+    "92누848"
+   ]
+  },
+  "full_notice_then_reduction": {
+   "text": "당초 고지가 완전하면 감액경정 통지에 산출근거를 다시 적지 않아도 된다",
+   "sources": [
+    "97누18479"
+   ]
+  },
+  "no_succession": {
+   "text": "당연무효가 아닌 통지의 하자는 징수처분에 승계되지 않는다",
+   "sources": [
+    "2009두14439"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/국세기본법/법률/제21조/index.tsv",
+  "data/statutes/국세기본법/법률/제22조/index.tsv",
+  "data/statutes/국세기본법/법률/제22조의2/index.tsv",
+  "data/statutes/국세기본법/법률/제45조의2/index.tsv",
+  "data/statutes/국세기본법/법률/제61조/index.tsv",
+  "data/statutes/국세기본법/시행령/제10조의2/index.tsv",
+  "data/statutes/소득세법/법률/제135조/index.tsv",
+  "data/statutes/소득세법/시행령/제192조/index.tsv"
+ ],
+ "statutes_external": [
+  "legalize-kr kr/국세기본법/법률.md 제41조",
+  "legalize-kr kr/국세징수법/법률.md 제21조",
+  "legalize-kr kr/국세징수법/법률.md 제22조",
+  "legalize-kr kr/소득세법/법률.md 제8조",
+  "legalize-kr kr/소득세법/법률.md 제116조",
+  "legalize-kr kr/부가가치세법/법률.md 제19조",
+  "legalize-kr kr/지방세법/법률.md 제71조",
+  "legalize-kr kr/지방세법/법률.md 제72조",
+  "legalize-kr kr/지방세법/법률.md 제73조",
+  "legalize-kr kr/지방세법/시행령.md 제179조의3",
+  "legalize-kr kr/상속세및증여세법/법률.md 제25조의2"
+ ]
+}
