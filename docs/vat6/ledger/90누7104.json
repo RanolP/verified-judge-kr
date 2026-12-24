@@ -18,62 +18,62 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 해운대세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 부산고등법원 1990.7.13. 선고 89구2240 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결 이유에 의하면 원심은, 그 거시증거를 종합하여 원고가 1976.2.경 분양목적으로 아파트 및 점포용건물 1동을 신축하고 건설업과 부동산임대업으로 사업자등록을 마친 뒤 그 무렵부터 1980년경까지 사이에 위 건물 중 5개 점포를 제외한 나머지 아파트와 점포를 모두 분양하고 건설업의 사업자등록을 말소하였으며 그 이후에는 그 미분양점포를 타에 임대하여 오다가 1987.7.13. 그 가운데 2개 점포를 임차인인 소외 ○○○동 새마을금고에게 양도한 사실 및 원고가 위 건물 외에 다른 건물을 신축하여 분양하는 등 부동산매매업을 영위하지 아니한 사실을 인정한 다음, 이 사건 점포는 원고가 부동산매매사업을 폐지하고 그 사업자등록을 말소한 후 7년 이상 임대하다가 양도한 것으로서 그 양도행위는 계속성, 반복성이 있다고 볼 수 없을 뿐만 아니라 부가가치세법시행규칙 제1조 제1항 소정의 부동산의 매매를 사업목적으로 나타내어 판매하거나 그와 같은 목적으로 1과세기간 중 1회 이상 부동산을 취득하고 2회 이상 판매하는 경우에 해당하지 아니하여 원고를 부가가치세의 과세대상이 되는 부동산매매업자라고 할 수는 없다 할 것이므로 원고에 대한 이 사건부과처분은 위법한 것이라고 판단하였는바, 기록에 대조하여 살펴보면 원심의 위와 같은 사실인정과 판단은 옳다고 여겨진다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "그리고 기록에 의하면 원고는 이 사건 점포양도 이후에도 나머지 미분양점포들로 부동산임대업을 계속 영위하는 사업자의 지위에 있다는 것이고 또 이 사건 점포에 관하여 원고가 최종소비자의 지위에 있는 것이 아니므로 위 점포양도를 사업폐지시 잔존재화의 자가공급으로 의제할 수는 없는 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "논지는 모두 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "대법관 최재호(재판장) 윤관 김주한 김용준",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -81,15 +81,69 @@
    "id": "90누7104-1",
    "set": "holdout",
    "old_expect": "notSupply",
-   "old_facts": "date := 19870713, cause := some .sale, business := some false, consideration := some true",
-   "old_note": "양도행위에 계속성·반복성이 없고 시행규칙 제1조 제1항의 부동산매매업 요건에 해당하지 않아 원고를 부동산매매업자로 볼 수 없으므로 부과처분이 위법하다는 원심을 지지했다. (부동산임대업자로서 임대업 제공 자산 양도 여부는 쟁점으로 다루어지지 않았다.)"
+   "old_note": "양도행위에 계속성·반복성이 없고 시행규칙 제1조 제1항의 부동산매매업 요건에 해당하지 않아 원고를 부동산매매업자로 볼 수 없으므로 부과처분이 위법하다는 원심을 지지했다. (부동산임대업자로서 임대업 제공 자산 양도 여부는 쟁점으로 다루어지지 않았다.)",
+   "court_conclusion": "notSupply",
+   "conclusion": {
+    "src": "s8",
+    "quote": "부가가치세의 과세대상이 되는 부동산매매업자라고 할 수는 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "분양목적으로 아파트 및 점포용건물 1동을 신축하고",
+     "prop": "w.object = some .building"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "그 가운데 2개 점포를 임차인인",
+     "prop": "w.cause = some .transfer"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "미분양점포를 타에 임대하여 오다가",
+     "prop": "w.business = some .rental"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 부동산매매업자의 공급인지다. 횟수 기준은 충분조건이라 그 부정으로 공급이 아니라고 할 수 없고, Supplied는 임대업에 쓰던 점포의 양도를 공급으로 보아 매매업이 아니라는 이유만의 결론을 표현하지 못한다.",
+   "model": "object := some .building\ncause := some .transfer\nbusiness := some .rental",
+   "same_case_doctrine": []
   },
   {
    "id": "90누7104-2",
    "set": "holdout",
    "old_expect": "notSupply",
-   "old_facts": "date := 19870713, cause := some .closureRemaining, business := some true",
-   "old_note": "원고는 점포양도 후에도 나머지 점포로 부동산임대업을 계속하는 사업자이고 양도 점포에 관하여 최종소비자 지위에 있지 않으므로 폐업 시 잔존재화의 자가공급으로 의제할 수 없다고 보았다."
+   "old_note": "원고는 점포양도 후에도 나머지 점포로 부동산임대업을 계속하는 사업자이고 양도 점포에 관하여 최종소비자 지위에 있지 않으므로 폐업 시 잔존재화의 자가공급으로 의제할 수 없다고 보았다.",
+   "court_conclusion": "notSupply",
+   "conclusion": {
+    "src": "s9",
+    "quote": "사업폐지시 잔존재화의 자가공급으로 의제할 수는 없는 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "분양목적으로 아파트 및 점포용건물 1동을 신축하고",
+     "prop": "w.object = some .building"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "부동산임대업을 계속 영위하는",
+     "prop": "w.business = some .rental"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "건설업 등록을 말소했어도 임대업을 계속하므로 폐업이 아니라는 판단이 곧 결론이다. 업종 일부 폐지가 폐업인지 정하는 규칙이 없고, closedOn을 비우는 것을 그 판단의 대용으로 쓰지 않는다.",
+   "model": "object := some .building\nbusiness := some .rental",
+   "same_case_doctrine": []
   }
  ]
 }
