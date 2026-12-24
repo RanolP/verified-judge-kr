@@ -20,7 +20,8 @@
    "¬ PersonalService w",
    "¬ EducationExempt w",
    "¬ GovernmentSupply w",
-   "¬ MedicalExempt w ∧ ¬ Incidental w"
+   "¬ MedicalExempt w ∧ ¬ Incidental w",
+   "¬ MedicalExempt w"
   ],
   "undetermined": []
  },
@@ -34,7 +35,8 @@
   "¬ PersonalService w",
   "¬ EducationExempt w",
   "¬ GovernmentSupply w",
-  "¬ MedicalExempt w ∧ ¬ Incidental w"
+  "¬ MedicalExempt w ∧ ¬ Incidental w",
+  "¬ MedicalExempt w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -47,7 +49,8 @@
   "necessarilyIncidental",
   "byproductOfMain",
   "treatsOrPrevents",
-  "hazardousWithoutExpert"
+  "hazardousWithoutExpert",
+  "natureUnchanged"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -65,7 +68,11 @@
   "EducationExempt",
   "LeaseFinance",
   "GovernmentSupply",
-  "AgentBodyExempt"
+  "AgentBodyExempt",
+  "QualifiedSupplier",
+  "FuneralExempt",
+  "PrimaryOnly",
+  "FoodExempt"
  ],
  "doctrines": {
   "incidentalOwnMain": {
@@ -129,10 +136,17 @@
    "sources": [
     "2010두3527"
    ]
+  },
+  "qualifiedSubject": {
+   "text": "면세 의료보건용역은 의료법 등의 자격자(개설자 포함)가 공급의 주체가 되어 제공하는 것이고, 자격 없는 사람은 자격자와 공동으로도 개설할 수 없다",
+   "sources": [
+    "2011두5834"
+   ]
   }
  },
  "statutes": [
   "data/statutes/부가가치세법/법률/제12조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제28조/index.tsv",
   "data/statutes/부가가치세법/시행령/제29조/index.tsv",
   "data/statutes/부가가치세법/시행령/제30조/index.tsv",
   "data/statutes/부가가치세법/시행령/제31조/index.tsv",

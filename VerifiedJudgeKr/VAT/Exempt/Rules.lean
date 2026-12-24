@@ -17,6 +17,18 @@ namespace VJK.VAT.Exempt
 
 /-! ## 원자 사실의 어휘 -/
 
+/-- 식료품 등에 한 가공. 시행령 제28조 제1항이 1차 가공의 예로 든 것과 그 밖. -/
+inductive Processing
+  | unprocessed
+  | threshingOrMilling
+  | butchering
+  | drying
+  | freezing
+  | salting
+  | cutting
+  | other
+  deriving Repr, DecidableEq
+
 /-- 누구의 명의와 계산으로 공급하는가. -/
 inductive Account
   | state
@@ -70,6 +82,22 @@ inductive Activity
   | atmAssistance
   /-- 폐기물을 처리하였다. -/
   | wasteTreatment
+  /-- 재화를 팔았다. -/
+  | goodsSale
+  /-- 재화를 수입하였다. -/
+  | goodsImport
+  /-- 안마를 하였다. -/
+  | massage
+  /-- 장의용역(시신 보관·염습·빈소·장례식장 임대 등)을 하였다. -/
+  | funeral
+  /-- 장례식장에서 음식물을 제공하였다. -/
+  | funeralFood
+  /-- 의뢰를 받아 직원의 인성·적성검사를 하였다. -/
+  | aptitudeTesting
+  /-- 빌린 객실을 투숙객에게 다시 빌려주었다. -/
+  | residenceSublet
+  /-- 일할 사람을 다른 사업체에 보냈다(직업소개인지 인력공급인지 정해지지 않음). -/
+  | manpowerProvision
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -115,6 +143,28 @@ structure World where
   account : Option Account := none
   /-- 조세특례제한법의 정부업무대행단체다. -/
   govAgentBody : Bool := false
+  /-- 식용에 공하는 것이다. `none`은 판결문에 없음. -/
+  edible : Option Bool := none
+  /-- 시행규칙 별표의 미가공식료품 분류표에 있는 품목이다. `none`은 판결문에 없음. -/
+  listedFood : Option Bool := none
+  /-- 국내에서 생산되었다. `none`은 판결문에 없음. -/
+  domestic : Option Bool := none
+  /-- 한 가공. `none`은 판결문에 없음. -/
+  processing : Option Processing := none
+  /-- [평가] 원생산물의 본래의 성질이 변하지 아니하는 정도의 1차 가공이다. -/
+  natureUnchanged : Prop := False
+  /-- 공급자가 조리해서 음식으로 제공하였다. `none`은 판결문에 없음. -/
+  cookedBySupplier : Option Bool := none
+  /-- 자격 없는 사람이 시설을 (공동) 개설하였다. -/
+  unqualifiedOpener : Bool := false
+  /-- 7일 이하 일회성 투숙객이 가장 많고 나머지도 대부분 1년 미만 묵었다. -/
+  mostlyShortStay : Bool := false
+  /-- 침구·가구·세탁·청소 등 생활편의서비스를 함께 제공하였다. -/
+  lodgingServices : Bool := false
+  /-- 다수의 같은 업종 사업장이 주된 용역과 함께 그것을 공급하고 있다. -/
+  widespreadPractice : Bool := false
+  /-- 보낸 사람들의 임금과 수수료를 합친 금액을 받았다. -/
+  receivesWagesAndFee : Bool := false
 
 def World.base : World := {}
 
@@ -164,7 +214,14 @@ def PersonalService (w : World) : Prop :=
 /-- [법리] 의료인이 제공하는 모든 용역이 아니라 의료행위만이다. -/
 def MedicalAct (w : World) : Prop := w.treatsOrPrevents ∨ w.hazardousWithoutExpert
 
-def MedicalExempt (w : World) : Prop := w.medicalSupplier = some true ∧ MedicalAct w
+/-- [법리 2011두5834] 자격자가 공급의 주체여야 하고, 자격 없는 사람이 공동 개설한 곳은 아니다. -/
+def QualifiedSupplier (w : World) : Prop := w.medicalSupplier = some true ∧ w.unqualifiedOpener = false
+
+/-- 시행령 제29조 제1호(의료행위)·제2호(안마사 등). -/
+def MedicalExempt (w : World) : Prop := QualifiedSupplier w ∧ (MedicalAct w ∨ w.activity = .massage)
+
+/-- 시행령 제29조의 장의업자가 제공하는 장의용역. -/
+def FuneralExempt (w : World) : Prop := w.activity = .funeral
 
 /-! ## 법 제12조 제1항 제5호: 교육용역 (시행령 제30조) -/
 
@@ -190,10 +247,23 @@ def GovernmentSupply (w : World) : Prop := w.account = some .state
 def AgentBodyExempt (w : World) : Prop :=
   w.govAgentBody = true ∧ (w.activity = .parkingOperation → ∃ d, w.supplyDate = some d ∧ d < 20060701)
 
+/-! ## 법 제12조 제1항 제1호: 미가공식료품과 비식용 국산 농·축·수·임산물 (시행령 제28조) -/
+
+/-- 가공되지 않았거나 시행령이 예로 든 1차 가공이거나, 본래의 성질이 변하지 않는 1차 가공이다. -/
+def PrimaryOnly (w : World) : Prop :=
+  w.processing = some .unprocessed ∨ w.processing = some .threshingOrMilling ∨
+    w.processing = some .butchering ∨ w.processing = some .drying ∨ w.processing = some .freezing ∨
+    w.processing = some .salting ∨ w.natureUnchanged
+
+/-- 조리하여 음식으로 내면 음식점업(한국표준산업분류)의 용역이지 식료품의 공급이 아니다. -/
+def FoodExempt (w : World) : Prop :=
+  (w.activity = .goodsSale ∨ w.activity = .goodsImport) ∧ PrimaryOnly w ∧ w.cookedBySupplier ≠ some true ∧
+    ((w.edible = some true ∧ w.listedFood = some true) ∨ (w.edible = some false ∧ w.domestic = some true))
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w
