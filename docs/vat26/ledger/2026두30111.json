@@ -267,15 +267,15 @@
     "src": "s26",
     "quote": "원심의 판단에 상고이유 주장과 같이 부가가치세 면제 대상인 의료보건 용역의 범위"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "prop": "w.unqualifiedOpener = true",
-     "src": "s11",
-     "quote": "소외인은 의료인이 아니었음에도 불구하고"
+     "src": "s25",
+     "quote": "의료법인인 원고 명의로 개설된 의료기관이 실질적으로 비의료인인 소외인에 의해 개설ㆍ운영되었으므로"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "qualifiedSubject",
     "unqualifiedOperator"
@@ -283,8 +283,8 @@
    "model": "unqualifiedOpener := true",
    "status": "proved",
    "goal": "¬ MedicalExempt w",
-   "proof": "simp [MedicalExempt, QualifiedSupplier, hf.f1]",
-   "note": "s11: 비의료인 소외인이 이 사건 요양병원의 운영권을 양수해 실질적으로 운영했다. s13: 의사를 고용해 진료하게 했다.",
+   "proof": "simp [MedicalExempt, QualifiedSupplier, ha.a1]",
+   "note": "a1은 원심(s25)의 평가를 s26이 수긍한 것이다. 밑의 사실은 s11(비의료인 소외인이 운영권을 양수해 실질적으로 운영), s13(의사를 고용해 진료).",
    "same_case_doctrine": [
     "unqualifiedOperator"
    ]

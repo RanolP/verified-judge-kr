@@ -218,25 +218,27 @@
      "prop": "w.facilityEntrusted = true",
      "src": "s25",
      "quote": "이 사건 노인복지시설’이라 한다)의 수탁운영자로 결정하였다"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f2",
+     "name": "a1",
      "prop": "w.operatorOwnAccount = true",
      "src": "s32",
      "quote": "이 사건 의료재단은 자기의 책임과 계산으로 이 사건 노인복지시설을 독립적으로 운영하여 왔고"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "entrustmentIsLease"
    ],
    "model": "facilityEntrusted := true\noperatorOwnAccount := true",
    "status": "proved",
    "goal": "¬ GovernmentSupply w",
-   "proof": "simp [GovernmentSupply, hf.f1, hf.f2]",
+   "proof": "simp [GovernmentSupply, hf.f1, ha.a1]",
    "same_case_doctrine": [
     "entrustmentIsLease"
-   ]
+   ],
+   "note": "a1은 원심(s32)의 평가를 s34가 수긍한 것이다. 밑의 사실은 s26(의료재단이 신축비 일부를 부담하고 이익금의 30%를 납부)."
   }
  ]
 }

@@ -25,13 +25,13 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: unqualifiedOperator
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "소외인은 의료인이 아니었음에도 불구하고" -/
-  f1 : w.unqualifiedOpener = true
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s25] 원문: "의료법인인 원고 명의로 개설된 의료기관이 실질적으로 비의료인인 소외인에 의해 개설ㆍ운영되었으므로" -/
+  a1 : w.unqualifiedOpener = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ MedicalExempt w := by
-  simp [MedicalExempt, QualifiedSupplier, hf.f1]
+theorem holding (w : World) (ha : Assessments w) : ¬ MedicalExempt w := by
+  simp [MedicalExempt, QualifiedSupplier, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -40,7 +40,7 @@ def model : World :=
   { World.base with
     unqualifiedOpener := true }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

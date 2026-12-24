@@ -25,15 +25,18 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: entrustmentIsLease
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "이 사건 노인복지시설’이라 한다)의 수탁운영자로 결정하였다" -/
   f1 : w.facilityEntrusted = true
-  /-- [s32] 원문: "이 사건 의료재단은 자기의 책임과 계산으로 이 사건 노인복지시설을 독립적으로 운영하여 왔고" -/
-  f2 : w.operatorOwnAccount = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ GovernmentSupply w := by
-  simp [GovernmentSupply, hf.f1, hf.f2]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s32] 원문: "이 사건 의료재단은 자기의 책임과 계산으로 이 사건 노인복지시설을 독립적으로 운영하여 왔고" -/
+  a1 : w.operatorOwnAccount = true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ GovernmentSupply w := by
+  simp [GovernmentSupply, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +46,8 @@ def model : World :=
     facilityEntrusted := true
     operatorOwnAccount := true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
