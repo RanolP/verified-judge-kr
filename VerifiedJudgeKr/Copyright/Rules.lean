@@ -133,6 +133,12 @@ structure World where
   copiedForCorporateBusiness : Prop
   -- 원저작물이 원래 모습을 온전히 또는 대부분 알아볼 크기로 사진 중심부에 찍혀 있다
   workProminentInPhoto : Prop
+  -- 문제 된 것은 이용자가 건 링크와, 그 공간을 제공하고 링크를 지우지 않은 것뿐이다
+  onlyLinksOnOperatedSite : Prop
+  -- 두 사람이 따로 만들 생각이 아니라 하나의 글을 함께 완성하려고 작업했다
+  jointIntentOneWork : Prop
+  -- 두 저작물의 주제·주변인물의 특성·일부 명칭 표현에 유사성이 있다
+  similarThemeNamesToPrior : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -172,6 +178,12 @@ structure World where
   governedByLawBeforeFairUseClause : Prop
   -- 원저작물은 우연한 배경처럼 부수적으로 들어갔을 뿐이어서 비중·중요성이 경미하다
   onlyIncidentalInclusion : Prop
+  -- 두 사람 모두 창작적인 표현형식 자체에 기여했다
+  bothContributedExpression : Prop
+  -- 각자의 이바지한 부분을 분리하여 이용할 수 없다
+  contributionsInseparable : Prop
+  -- 상대 저작물에 접하였을 구체적 가능성이 있다
+  accessOpportunity : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -251,6 +263,12 @@ def World.base : World where
   governedByLawBeforeFairUseClause := False
   workProminentInPhoto := False
   onlyIncidentalInclusion := False
+  onlyLinksOnOperatedSite := False
+  jointIntentOneWork := False
+  similarThemeNamesToPrior := False
+  bothContributedExpression := False
+  contributionsInseparable := False
+  accessOpportunity := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -473,6 +491,23 @@ inductive SimilarByPhotographing (w : World) : Prop
   실질적으로 유사하다(2012도10777). -/
   | prominent : w.workProminentInPhoto → ¬ w.onlyIncidentalInclusion → SimilarByPhotographing w
 
+/-! ## 링크와 방조, 공동저작물, 의거관계 -/
+
+inductive NotAidingByLink (w : World) : Prop
+  /-- [법리] 링크 행위만으로는 침해의 방조가 아니다(2012도13748). **뒤에 2017도19025 전원합의체가 바꾼 법리다**
+  (`docs/copyright/rules_notes.md`). -/
+  | linkOnly : w.onlyLinksOnOperatedSite → NotAidingByLink w
+
+inductive JointAuthors (w : World) : Prop
+  /-- [법리] 공동창작의 의사로 창작적 표현형식에 함께 기여해 분리 이용할 수 없는 하나의 저작물을 만들면
+  공동저작자다(2012도16066, 제2조 제21호). -/
+  | jointCreation : w.jointIntentOneWork → w.bothContributedExpression → w.contributionsInseparable →
+      JointAuthors w
+
+inductive Reliance (w : World) : Prop
+  /-- [법리] 접근가능성과 유사성이 인정되면 의거관계가 추정된다(2013다14378, 2012다55068). 반증은 다루지 않는다. -/
+  | presumed : w.accessOpportunity → w.similarThemeNamesToPrior → Reliance w
+
 /-! ## 결론 -/
 
 /-- 침해의 본문 요건: 보호 대상, 권리, 이용행위, 무권한. -/
@@ -490,6 +525,9 @@ inductive NotInfringes (w : World) : Prop
   | noUse : NoUse w → NotInfringes w
   /-- 직접 이용도 없고 방조의 전제인 삭제·차단의무도 없다. -/
   | noUseNoDuty : NoUse w → NoTakedownDuty w → NotInfringes w
+  /-- [법리] 공동저작자가 합의 없이 공동저작물을 이용해도 행사방법 위반일 뿐 저작재산권 침해가 아니다
+  (2012도16066, 구 저작권법 제48조 제1항). -/
+  | jointAuthor : JointAuthors w → NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop

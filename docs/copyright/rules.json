@@ -74,6 +74,12 @@
   "similarByPhoto": [
    "SimilarByPhotographing w"
   ],
+  "noAidingByLink": [
+   "NotAidingByLink w"
+  ],
+  "reliance": [
+   "Reliance w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -86,7 +92,8 @@
   "RecordExemptionInapplicable w",
   "QuotationInapplicable w",
   "PrivateCopyInapplicable w",
-  "NoGeneralFairUse w"
+  "NoGeneralFairUse w",
+  "Reliance w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
@@ -112,6 +119,8 @@
   "privateCopyFails": "사적 복제가 아님",
   "noGeneralFairUse": "일반 공정이용 항변 불가",
   "similarByPhoto": "촬영물과 원저작물의 실질적 유사성 인정",
+  "noAidingByLink": "링크에 의한 방조 불성립",
+  "reliance": "의거관계 인정",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -134,7 +143,10 @@
   "riskOfMisperception",
   "creativityUndisputed",
   "governedByLawBeforeFairUseClause",
-  "onlyIncidentalInclusion"
+  "onlyIncidentalInclusion",
+  "bothContributedExpression",
+  "contributionsInseparable",
+  "accessOpportunity"
  ],
  "rule_predicates": [
   "AidingOffense",
@@ -148,6 +160,7 @@
   "HasRight",
   "Infringes",
   "IsReproduction",
+  "JointAuthors",
   "LacksStanding",
   "NoExhibitionInfringement",
   "NoFalseAttributionPublication",
@@ -158,6 +171,7 @@
   "NoTakedownDuty",
   "NoUse",
   "NonProfitExemptionInapplicable",
+  "NotAidingByLink",
   "NotDistribution",
   "NotInfringes",
   "NotSimilar",
@@ -166,6 +180,7 @@
   "Protected",
   "QuotationInapplicable",
   "RecordExemptionInapplicable",
+  "Reliance",
   "SimilarByPhotographing",
   "UnlawfulAct",
   "Unpermitted",
@@ -349,6 +364,24 @@
    "text": "부수적 이용이 아니고 원저작물이 그대로 느껴지면 실질적으로 유사하다",
    "sources": [
     "2012도10777"
+   ]
+  },
+  "link_not_aiding": {
+   "text": "링크 행위만으로는 방조가 아니다(2017도19025로 변경된 법리)",
+   "sources": [
+    "2012도13748"
+   ]
+  },
+  "joint_author_use": {
+   "text": "공동저작자의 무합의 이용은 저작재산권 침해가 아니다",
+   "sources": [
+    "2012도16066"
+   ]
+  },
+  "reliance_presumption": {
+   "text": "접근가능성과 유사성이 있으면 의거관계가 추정된다",
+   "sources": [
+    "2013다14378"
    ]
   }
  },
