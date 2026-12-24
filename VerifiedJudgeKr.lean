@@ -19,11 +19,6 @@ import VerifiedJudgeKr.CIT.DeductionLaws
 import VerifiedJudgeKr.CIT.DeductionCalibration
 import VerifiedJudgeKr.CIT.DeductionValidation
 import VerifiedJudgeKr.CIT.DeductionHoldout
-import VerifiedJudgeKr.CIT.Timing
-import VerifiedJudgeKr.CIT.TimingLaws
-import VerifiedJudgeKr.CIT.TimingCalibration
-import VerifiedJudgeKr.CIT.TimingValidation
-import VerifiedJudgeKr.CIT.TimingHoldout
 import VerifiedJudgeKr.Gift.Scope
 import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
@@ -152,3 +147,5 @@ import VerifiedJudgeKr.CIT.DomesticSource.Rules
 import VerifiedJudgeKr.CIT.DomesticSource.Cases
 import VerifiedJudgeKr.PIT.TimingTransfer.Rules
 import VerifiedJudgeKr.PIT.TimingTransfer.Cases
+import VerifiedJudgeKr.CIT.Timing.Rules
+import VerifiedJudgeKr.CIT.Timing.Cases
