@@ -1,0 +1,298 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 지급이자 손금불산입: 업무무관 자산·업무무관 가지급금 (법인세법 제27조·제28조, 구 법 제18조의3)
+
+조문 원문은 싣지 않는다. 참조는 `data/statutes/법인세법/` 아래 index.tsv와 `docs/cit28/rules.json`,
+부칙과 적용 시기는 `docs/cit28/versions.md`, 설계 판단은 `docs/cit28/rules_notes.md`.
+
+묻는 것은 "그 자산(차입금)이 손금불산입의 대상 자산(차입금)에 해당하는가"다. 손금불산입액 계산과
+차입금 과다 법인 요건(구 법 제18조의3 제2항)은 다투어진 쟁점이 아니면 목표에 넣지 않는다.
+
+* 긍정 목표(`…Body`, `ProvisionalPayment`, `CountedShare`, `CountedBorrowing`)는 본문 요건이다.
+  단서·제외사유는 "없음"을 전제로 삼을 수 없으므로 본문과 따로 두고, 법원이 배척한 제외사유는 목표에 `∧ ¬ …`로 붙인다.
+* 부정 목표는 본문 요건에 취득·제외사유를 합친 술어(`LoanTarget`, `RealtyTarget`, `ShareTarget`)의 부정이다.
+-/
+
+namespace VJK.CIT.Interest
+
+/-- YYYYMMDD에 개월 수를 더한다(일은 그대로 둔다). -/
+def addMonths (d m : Nat) : Nat :=
+  let t := (d / 10000) * 12 + ((d / 100) % 100 - 1) + m
+  (t / 12) * 10000 + (t % 12 + 1) * 100 + d % 100
+
+/-! ## 원자 사실의 어휘 -/
+
+/-- 가지급금으로 문제된 자금 제공의 형태(사실). -/
+inductive Pay
+  /-- 금전을 대여했다. -/
+  | lending
+  /-- 상대방의 채무·대금을 대신 냈다(대납, 대위변제). -/
+  | paidForAnother
+  /-- 받을 채권(공사대금·매매대금 등)을 약정기일이 지나도록 받지 않았다. -/
+  | uncollected
+  /-- 상대방이 대출받도록 담보만 제공했다. -/
+  | collateral
+  /-- 상대방에게 자금을 예치했다. -/
+  | deposit
+  /-- 상대방이 발행한 사채·어음 등 증권을 샀다. -/
+  | securities
+  /-- 선급금 명목으로 돈을 건넸다. -/
+  | prepayment
+  /-- 자산(자기주식 등)의 대가로 돈을 건넸다. -/
+  | price
+  /-- 그 밖의 거래. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 과세관청이 부동산을 업무무관(비업무용)으로 본 근거 호(처분 사유). -/
+inductive Ground
+  /-- 업무에 직접 사용하지 않음(구 규칙 제18조 제3항 제1호, 영 제49조 제1항 제1호 가목). -/
+  | unused
+  /-- 매매용 부동산(구 규칙 제18조 제3항 제12호). -/
+  | trading
+  /-- 건축물 부속토지의 기준면적 초과(같은 항 제2호). -/
+  | excessLand
+  /-- 임야(같은 항 제4호). -/
+  | forest
+  /-- 휴양시설업용 토지(같은 항 제9호). -/
+  | resort
+  /-- 골프장용 토지(같은 항 제6호). -/
+  | golf
+  /-- 그 밖의 열거 유형(임대용 수입금액 미달, 임대전용 등). 요건 규칙이 없다. -/
+  | otherListed
+  deriving Repr, DecidableEq
+
+/-- 사용 금지·제한의 형태. -/
+inductive Restriction
+  /-- 법령 규정 자체에 의한 금지·제한. -/
+  | statute
+  /-- 행정청의 행정작용(건축허가 제한, 승인 거부 등)에 의한 현실적 금지·제한. -/
+  | administrative
+  deriving Repr, DecidableEq
+
+structure World where
+  /-- 문제된 사업연도(여럿이면 마지막 해). 결산일을 적은 판결이 드물어 연도로 담는다. -/
+  fiscalYear : Option Nat
+  /-- 문제된 (마지막) 사업연도의 종료일. 판결이 그 해를 특정해 적은 때만 둔다. -/
+  fiscalEnd : Option Date
+  -- 가지급금
+  pay : Pay
+  nonprofit : Bool
+  -- 부동산
+  ground : Ground
+  /-- 취득일(대금청산일 등). -/
+  acquired : Option Date
+  /-- 유상승계취득의 매매대금을 청산한(잔금을 모두 지급한) 날. -/
+  settled : Option Date
+  /-- 처분(양도·반환)일. -/
+  disposed : Option Date
+  /-- 업무에 사용하기 시작한 날(착공일 등). -/
+  useStart : Option Date
+  /-- 판결문이 그 부동산에 적용된다고 적은 유예기간(개월). -/
+  graceMonths : Option Nat
+  /-- 토지 면적(㎡, 소수점 아래 버림)과 기준면적. -/
+  area : Option Nat
+  baseArea : Option Nat
+  /-- 당해·직전 2개 사업연도의 부동산매출액(건물 분양매출 포함 여부와 관계없이 판결이 적은 값)과 총수입금액. -/
+  landSales3y : Option Nat
+  buildingSales3y : Option Nat
+  totalRevenue3y : Option Nat
+  restriction : Option Restriction
+  restrictedFrom : Option Date
+  restrictedUntil : Option Date
+  /-- 업무용 건축물의 신축공사에 착공한 날. -/
+  constructionStart : Option Date
+  /-- 착공한 공사를 중단 없이 계속했다. -/
+  constructionContinued : Bool
+  /-- 사업의 인가 등에 관한 법령에 그 사업에 필요한 최소 면적 규정이 없다. -/
+  noMinimumAreaRule : Bool
+  /-- 주주인 임원에게 거주용 주택(사택)을 사용하게 한 부동산이다. -/
+  officerHousing : Bool
+  /-- 보험사업자가 보험업법령의 한도(총자산의 15%) 안에서 재산운용으로 보유한 부동산이다. -/
+  insurerHolding : Bool
+  -- 주식
+  /-- 주식의 세무상 장부가액. -/
+  bookValue : Option Int
+  /-- 이익잉여금 자본전입에 따른 무상주로, 액면금액이 의제배당으로 익금에 산입되어 장부가액이 된다. -/
+  taxedBonusShare : Bool
+  /-- 주식을 무상으로(대가 지급 없이) 취득했다. -/
+  freeShare : Bool
+  -- 차입금
+  /-- 특정 금융기관 등 특정인으로부터 차용하거나 특정인에게 사모 발행해 조달했다. -/
+  fromSpecificLender : Bool
+  -- 평가적 원시 술어
+  /-- [평가] 상대방이 특수관계 있는 자다. -/
+  related : Prop
+  /-- [평가] 그 자금 제공이 실질적으로 자금의 대여(또는 대여금에 준하는 것)다. -/
+  loanSubstance : Prop
+  /-- [평가] 그 자금 제공이 법인의 업무(목적사업·영업)와 관련 있다. -/
+  businessRelated : Prop
+  /-- [평가] 채권 회수를 늦춘 데 정당한 사유가 있다. -/
+  delayJustified : Prop
+  /-- [평가] 회수를 늦췄다는 그 채권을 법인이 보유하고 있다고 볼 수 없다. -/
+  claimAbsent : Prop
+  /-- [평가] 비영리법인의 고유목적사업(수익사업 아님)을 위한 것이다. -/
+  ownPurpose : Prop
+  /-- [평가] 법인이 그 부동산을 업무에 직접 사용했다. -/
+  directlyUsed : Prop
+  /-- [평가] 유예기간 안에 업무에 직접 사용하지 않은 채 유예기간이 지났다. -/
+  gracePassed : Prop
+  /-- [평가] 업무에 사용하지 못한 데 정당한 사유가 있다. -/
+  justified : Prop
+  /-- [평가] 법인이 소유권을 유효하게 취득했다(취득 원인이 무효가 아니다). -/
+  titleValid : Prop
+  /-- [평가] 그 자산에 대응하는 업종(임업·휴양시설업 등)이 법인의 주업이다. -/
+  mainLine : Prop
+  /-- [평가] 골프장용 부동산의 연간 수입금액이 부동산가액의 7% 이상이다. -/
+  revenueMet : Prop
+  /-- [평가] 사업의 인가 등에 관한 법령에 따라 의무적으로 보유해야 하는 면적(의 1.1배) 안의 부동산이다. -/
+  mandatoryHolding : Prop
+  /-- [평가] 사용 금지·제한이 취득 당시의 사용 목적을 실제로 막았다. -/
+  blocksPurpose : Prop
+  /-- [평가] 법인이 그 주식을 (명의와 관계없이) 실질적으로 취득·보유한다. -/
+  beneficialOwner : Prop
+  /-- [평가] 시행령이 손금불산입 대상에서 빼는 주식이다. -/
+  excludedShare : Prop
+  /-- [평가] 불특정 다수인으로부터 채무를 부담해 조달한 자금(수신자금)이다. -/
+  publicFunds : Prop
+
+/-! ## 가지급금: 법 제28조 제1항 제4호 나목·영 제53조 제1항; 구 법 제18조의3 제1항 제3호(1994~1998)·
+구 영 제43조의2 제2항 제2호("명칭여하에 불구하고 당해 법인의 업무와 관련이 없는 자금의 대여액") -/
+
+/-- 자금의 대여(또는 대여금에 준하는 것)다.
+[법리] 구상금 채권처럼 성질상 대여금에 준하는 것도 포함한다(2002두4068, 2002두11479).
+[법리] 정당한 사유 없이 회수를 늦춘 채권은 가지급한 것과 같다(2003두7651).
+[법리] 대가 지급·증권 매입·예치·선급은 실질이 자금의 대여일 때에만 해당한다(2010두19294, 2013두20127).
+[법리] 담보 제공은 대여도 그에 준하는 것도 아니다(2006두19037). -/
+def LendingLike (w : World) : Prop :=
+  match w.pay with
+  | .lending => True
+  | .paidForAnother => True
+  | .uncollected => ¬ w.delayJustified
+  | .collateral => False
+  | .price | .deposit | .securities | .prepayment | .other => w.loanSubstance
+
+/-- 업무무관 가지급금(본문): 특수관계자에게 업무와 관련 없이 지급한 가지급금. -/
+def ProvisionalPayment (w : World) : Prop :=
+  w.related ∧ LendingLike w ∧ ¬ w.businessRelated
+
+/-- [법리] 비영리법인의 고유목적사업을 위한 대여에는 적용하지 않는다(2013두12645). -/
+def NonprofitExempt (w : World) : Prop := w.nonprofit = true ∧ w.ownPurpose
+
+/-- [법리] 회수 지연을 가지급금으로 보려면 채권을 보유하고 있어야 한다(2017두36045). -/
+def NoClaim (w : World) : Prop := w.pay = .uncollected ∧ w.claimAbsent
+
+/-- 손금불산입 대상 가지급금. -/
+def LoanTarget (w : World) : Prop := ProvisionalPayment w ∧ ¬ NonprofitExempt w ∧ ¬ NoClaim w
+
+/-! ## 부동산: 법 제27조 제1호·영 제49조 제1항 제1호·규칙 제26조; 구 법 제18조의3·구 규칙 제18조 -/
+
+/-- 유예기간 기산과 취득 전후의 판정에 쓰는 취득일: 판결이 취득일로 적은 날이거나 대금청산일.
+[법리] 유상승계취득의 취득시기는 원칙적으로 대금을 청산한 날이다(99두4310). 토지거래허가를 받기 전이라도 잔금을 청산해
+업무에 사용할 수 있게 된 때가 취득시점이다(97누7219). 특별부가세의 취득시기 규정은 쓰지 않는다(94누3889). -/
+def AcquiredOn (w : World) (d : Date) : Prop := w.acquired = some d ∨ w.settled = some d
+
+/-- 유예기간이 지나도록 업무에 쓰지 않았다. 법원의 판단이 있거나, 취득일·유예기간·사업연도로 계산된다
+(문제된 해가 시작하기 전에 유예기간이 끝났으면 지난 것이 분명하다). -/
+def GraceOver (w : World) : Prop :=
+  w.gracePassed ∨
+  ∃ a m y, AcquiredOn w a ∧ w.graceMonths = some m ∧ w.fiscalYear = some y ∧ addMonths a m < y * 10000 + 101
+
+/-- 부동산매매업이 주업이다: 3개 사업연도 부동산매출액이 총수입금액의 50% 초과(구 규칙 제18조 제10항 제1호).
+[법리] 부동산매출액에는 신축 주택 등 건물의 분양매출액도 들어간다(2000두4873). 적히지 않은 매출은 0 이상으로만 본다. -/
+def MainDealer (w : World) : Prop :=
+  ∃ t, w.totalRevenue3y = some t ∧ t < 2 * (w.landSales3y.getD 0 + w.buildingSales3y.getD 0)
+
+/-- 매매용 부동산의 제외(구 규칙 제18조 제3항 제12호 단서 가목): 주업 법인이 취득 후 2년이 지나지 않은 것. -/
+def TradingWithinTwoYears (w : World) : Prop :=
+  MainDealer w ∧ ∃ a y, AcquiredOn w a ∧ w.fiscalYear = some y ∧ y * 10000 + 1231 ≤ addMonths a 24
+
+/-- 업무용 건설에 착공한 토지는 업무에 직접 사용한 것으로 본다(구 규칙 제18조. 1990. 4. 4. 재무부령 제1818호에서는 제5항,
+1990. 10. 22.부터 제6항. 제1818호 부칙 제2조: 시행 후 최초 종료 사업연도부터). 정당한 사유 없이 중단한 기간은 빠지므로 중단 없이 계속한 때만 인정한다. 그 해가 시작하기 전의 착공만 본다. -/
+def ConstructionAsUse (w : World) : Prop :=
+  w.constructionContinued = true ∧ ∃ s y, w.constructionStart = some s ∧ w.fiscalYear = some y ∧ 1990 ≤ y ∧ s < y * 10000 + 101
+
+/-- 처분 사유가 된 호의 본문 요건. 구 규칙 제18조 제3항 제2호 이하는 업무에 직접 사용해도 해당한다
+(휴양시설업용 토지·임야는 그 업종이 주업이 아니면 해당). -/
+def RealtyBody (w : World) : Prop :=
+  match w.ground with
+  | .unused => ¬ w.directlyUsed ∧ GraceOver w
+  | .trading => ¬ TradingWithinTwoYears w
+  | .excessLand => ∃ a b, w.area = some a ∧ w.baseArea = some b ∧ b < a
+  | .forest | .resort => ¬ w.mainLine
+  | .golf => ¬ (w.mainLine ∧ w.revenueMet)
+  | .otherListed => False
+
+/-- 사용 금지·제한(구 규칙 제18조 제4항 제1호, 규칙 제26조 제5항)이 문제된 사업연도에 미친다.
+취득 후에 생긴 것이어야 한다. 1990. 4. 4.(재무부령 제1818호) 전에는 제한 기간과 해제 후 2년, 그 뒤 1995. 3. 30.(총리령
+제492호) 전에는 제한된 날부터 3년, 그 뒤에는 제한 기간에 한한다.
+사업연도는 연도만 알므로, 그 해의 마지막 날까지 기간 안인 경우에만 인정한다.
+[법리] 행정작용에 의한 현실적 제한도 포함한다(95누1026). 취득 당시의 사용 목적을 막은 것이어야 한다(2013두12324). -/
+def Restricted (w : World) : Prop :=
+  w.restriction.isSome = true ∧ w.blocksPurpose ∧
+  ∃ a f y, w.acquired = some a ∧ w.restrictedFrom = some f ∧ w.fiscalYear = some y ∧ a ≤ f ∧
+    f ≤ y * 10000 + 1231 ∧
+    ((y < 1990 ∧ ∀ u, w.restrictedUntil = some u → y * 10000 + 1231 < u + 20000) ∨
+     (1990 ≤ y ∧ y < 1995 ∧ y * 10000 + 1231 < f + 30000) ∨
+     (1995 ≤ y ∧ ∀ u, w.restrictedUntil = some u → y * 10000 + 1231 ≤ u))
+
+/-- [법리] 유효하게 소유권을 취득하지 못한 부동산은 등기가 있어도 보유 자산이 아니다(99두8107). -/
+def Held (w : World) : Prop := w.titleValid
+
+/-- 문제된 사업연도가 모두 끝난 뒤에야 취득했다. -/
+def NotYetAcquired (w : World) : Prop :=
+  ∃ a, AcquiredOn w a ∧
+    ((∃ e, w.fiscalEnd = some e ∧ e < a) ∨ ∃ y, w.fiscalYear = some y ∧ (y + 1) * 10000 + 1231 < a)
+
+/-- '정당한 사유'는 미사용 부동산(제3항 제1호)에만 제외사유가 된다(1994. 3. 12. 재무부령 제1968호부터). -/
+def JustifiedExcuse (w : World) : Prop :=
+  w.ground = .unused ∧ w.justified ∧ ∃ y, w.fiscalYear = some y ∧ 1994 ≤ y
+
+/-- 법령에 따라 의무적으로 보유하는 최소 면적 안의 부동산(구 규칙 제18조 제4항 제14호). -/
+def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandatoryHolding
+
+/-- 손금불산입 대상 부동산.
+[법리] 보험사업자가 보험업법령의 한도 안에서 보유한 부동산은 업무에 직접 사용하는 것이다(99두11738). 제1호(미사용)에만 미친다.
+[법리] 주주인 임원에게 사용하게 한 사택은 업무무관지출(법 제27조 제2호, 영 제50조 제1항 제2호)의 문제이고
+업무무관 부동산(제27조 제1호)이 아니다(2014두43301, 2017두56827). -/
+def RealtyTarget (w : World) : Prop :=
+  Held w ∧ ¬ NotYetAcquired w ∧ RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w ∧ ¬ MandatoryArea w ∧ w.officerHousing = false ∧
+  ¬ (w.ground = .unused ∧ ConstructionAsUse w) ∧
+  ¬ (w.ground = .unused ∧ w.insurerHolding = true)
+
+/-! ## 다른 법인의 주식: 구 법 제18조의3 제1항 제1호(~1990), 제2항 제1호(1991~1998) -/
+
+/-- [법리] 명의와 관계없이 실질적으로 취득·보유한 주식이어야 한다(98두13102).
+[법리] 장부가액이 0인 무상주는 계산할 금액이 없어 대상이 아니다(2005두9552).
+[법리] 이익잉여금 자본전입 무상주는 액면금액이 익금에 산입되어 장부가액이 된다(96누17011). -/
+def CountedShare (w : World) : Prop :=
+  w.beneficialOwner ∧ ((∃ v, w.bookValue = some v ∧ 0 < v) ∨ w.taxedBonusShare = true)
+
+/-- [법리] 1989. 12. 30. 영 개정(장부가액 규정) 전의 사업연도에는 주식가액이 실제 지급한 금액이므로
+이익준비금 자본전입에 따른 무상주는 대상이 아니다(92누12131). -/
+def FreeShareExcluded (w : World) : Prop := w.freeShare = true ∧ ∃ y, w.fiscalYear = some y ∧ y < 1990
+
+def ShareTarget (w : World) : Prop := CountedShare w ∧ ¬ w.excludedShare ∧ ¬ FreeShareExcluded w
+
+/-! ## 차입금의 범위: 영 제53조 제4항, 구 영 제43조의2 -/
+
+/-- 금융회사 등의 수신자금은 차입금에서 뺀다. [법리] 수신자금은 불특정 다수인으로부터 조달한 자금이고,
+특정 금융기관에 사모 발행한 사채 자금은 이에 해당하지 않는다(2007두20867). -/
+def CountedBorrowing (w : World) : Prop := w.fromSpecificLender = true ∨ ¬ w.publicFunds
+
+/-! ## 기본값 -/
+
+def World.base : World :=
+  { fiscalYear := none, fiscalEnd := none, pay := .other, nonprofit := false, ground := .unused, acquired := none, disposed := none,
+    useStart := none, settled := none, graceMonths := none, area := none, baseArea := none, landSales3y := none,
+    buildingSales3y := none, totalRevenue3y := none, restriction := none, restrictedFrom := none,
+    restrictedUntil := none, constructionStart := none,
+    constructionContinued := false, bookValue := none, fromSpecificLender := false, freeShare := false, taxedBonusShare := false, related := True,
+    loanSubstance := True, businessRelated := False, delayJustified := False, claimAbsent := False,
+    ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
+    mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, revenueMet := False,
+    mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
+    publicFunds := False }
+
+end VJK.CIT.Interest
