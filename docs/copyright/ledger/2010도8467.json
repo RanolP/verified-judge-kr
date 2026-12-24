@@ -283,7 +283,7 @@
    "model": "copiedAndDistributed := True",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "사용 기능이 없어도 복제·배포가 침해라는 점은 부분 증명된다. 허락이 없었다는 사실이 판결문 문장에 따로 없고 다툼 없음으로도 적혀 있지 않다. 고소권(권리자) 문제는 별도 쟁점이다.",
+   "unproved_reason": "사용 기능이 없어도 복제·배포가 침해라는 점은 부분 증명된다. 허락이 없었다는 사실이 판결문 문장에 따로 없고 다툼 없음으로도 적혀 있지 않다. 고소권(권리자) 문제는 별도 쟁점이다. 빠진 사실: 해당 복제·배포에 허락이 없었다는 사실 구절.",
    "doctrines_used": [],
    "partial": {
     "goal": "Uses w",

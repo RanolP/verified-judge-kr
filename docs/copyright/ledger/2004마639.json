@@ -130,7 +130,7 @@
    "model": "makerNotEmployee := True\nmakerGaveConcreteForm := True",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "대본·악곡의 저작자가 아니라는 점은 아래 부분 증명이 된다. 신청인들이 일부 대본 수정·가사 작성·연출에 관여한 것이 창작적 기여인지(다툼)는 \"창작적으로 기여한 바 없는\"이라는 결론 판단만 있다.",
+   "unproved_reason": "대본·악곡의 저작자가 아니라는 점은 아래 부분 증명이 된다. 신청인들이 일부 대본 수정·가사 작성·연출에 관여한 것이 창작적 기여인지(다툼)는 \"창작적으로 기여한 바 없는\"이라는 결론 판단만 있다. 빠진 사실: 신청인들이 수정·작성한 대본·가사·연출의 내용.",
    "doctrines_used": [],
    "partial": {
     "goal": "NoRight w",

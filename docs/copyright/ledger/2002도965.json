@@ -334,7 +334,7 @@
    "model": "makerNotEmployee := True\nmakerGaveConcreteForm := True",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "KJVTS-001·003·029·031·032·038은 아래 부분 증명이 된다. 같은 쟁점의 KJVTS-002·023~028(실장도)은 \"동일성이 있다고 할 수 없을 정도로 차이가 많으므로 … 공소외 3이 작성한 것으로 봄이 상당\"이라는 평가만 있고 누가 구체화했는지의 원자 사실이 없다.",
+   "unproved_reason": "KJVTS-001·003·029·031·032·038은 아래 부분 증명이 된다. 같은 쟁점의 KJVTS-002·023~028(실장도)은 \"동일성이 있다고 할 수 없을 정도로 차이가 많으므로 … 공소외 3이 작성한 것으로 봄이 상당\"이라는 평가만 있고 누가 구체화했는지의 원자 사실이 없다. 빠진 사실: KJVTS-002·023~028(실장도)의 구체적 모양을 실제로 누가 정했는지(직원인지 외부인인지).",
    "doctrines_used": [],
    "partial": {
     "goal": "NoRight w",

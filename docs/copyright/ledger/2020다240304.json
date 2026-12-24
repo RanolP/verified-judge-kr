@@ -140,7 +140,7 @@
    "model": "designsDelivered := True\nconstructionAdvanced := True",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "이용권 유보 법리(s9)의 요건 가운데 설계비 상당 부분의 지급, 공사 중단 시의 중대한 사회적·경제적 손실, 완성 부분이 건축주에게 이익이라는 점이 이 판결문에 없다. s12의 \"유보되어 있다\"는 결론 자체다.",
+   "unproved_reason": "이용권 유보 법리(s9)의 요건 가운데 설계비 상당 부분의 지급, 공사 중단 시의 중대한 사회적·경제적 손실, 완성 부분이 건축주에게 이익이라는 점이 이 판결문에 없다. s12의 \"유보되어 있다\"는 결론 자체다. 빠진 사실: 설계비 상당 부분의 지급, 공사 중단 시의 중대한 사회적·경제적 손실, 완성 부분이 건축주에게 이익이라는 사정.",
    "doctrines_used": [
     "retained_design_license"
    ],

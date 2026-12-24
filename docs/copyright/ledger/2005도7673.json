@@ -146,7 +146,7 @@
    "model": "postedOnline := True\nusedWithoutAsking := True\nholderLicense := False",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "이용행위·무허락·인식은 부분 증명된다. 사진의 저작물성도 다투어졌는데 판결문에는 \"촬영방법 … 과정에서 촬영자의 개성과 창조성이 뚜렷이 반영\"이라는 결론 판단만 있고 어떤 촬영 사정인지의 원자 사실이 없다.",
+   "unproved_reason": "이용행위·무허락·인식은 부분 증명된다. 사진의 저작물성도 다투어졌는데 판결문에는 \"촬영방법 … 과정에서 촬영자의 개성과 창조성이 뚜렷이 반영\"이라는 결론 판단만 있고 어떤 촬영 사정인지의 원자 사실이 없다. 빠진 사실: 사진의 촬영방법·구도·조명·보정의 내용.",
    "doctrines_used": [],
    "partial": {
     "goal": "Uses w ∧ Unpermitted w",
