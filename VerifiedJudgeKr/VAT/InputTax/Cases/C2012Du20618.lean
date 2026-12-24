@@ -25,18 +25,15 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: good_faith_supplier
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "이 사건 세금계산서는 위장거래 또는 가공거래에 기인한 것으로 보아야 하므로" -/
-  f1 : Item.supplier ∈ w.differs ∨ w.supplied = some false
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "알지 못한 데에 과실이 없다거나 가공거래에 따른 매입가액 상당액이 실지비용으로 지출되었다는 점에 관한 원고 회사의 증명이 부족하다" -/
   a1 : ¬ w.noFaultRecognized
+  /-- [s17] 원문: "이 사건 세금계산서는 위장거래 또는 가공거래에 기인한 것으로 보아야 하므로" -/
+  a2 : Item.supplier ∈ w.differs ∨ w.supplied = some false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
-  cases hf.f1 with
+theorem holding (w : World) (ha : Assessments w) : Barred w := by
+  cases ha.a2 with
   | inl h => have h2 : FalseSupplier w := ⟨h, ha.a1⟩; simp [Barred, h2]
   | inr h => have h2 : NoSupply w := h; simp [Barred, h2]
 
@@ -47,8 +44,8 @@ def model : World :=
   { World.base with
     supplied := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨Or.inr rfl⟩, ⟨by simp [model, World.base]⟩⟩
+theorem consistent : Assessments model := by
+  exact ⟨by simp [model, World.base], Or.inr rfl⟩
 
 #assert_no_extra_axioms consistent
 
