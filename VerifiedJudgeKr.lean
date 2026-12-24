@@ -14,11 +14,6 @@ import VerifiedJudgeKr.NTS.GoodFaithLaws
 import VerifiedJudgeKr.NTS.GoodFaithCalibration
 import VerifiedJudgeKr.NTS.GoodFaithValidation
 import VerifiedJudgeKr.NTS.GoodFaithHoldout
-import VerifiedJudgeKr.LocalTax.Acquisition
-import VerifiedJudgeKr.LocalTax.AcquisitionLaws
-import VerifiedJudgeKr.LocalTax.AcquisitionCalibration
-import VerifiedJudgeKr.LocalTax.AcquisitionValidation
-import VerifiedJudgeKr.LocalTax.AcquisitionHoldout
 import VerifiedJudgeKr.PIT.Transfer
 import VerifiedJudgeKr.PIT.TransferLaws
 import VerifiedJudgeKr.PIT.TransferCalibration
@@ -204,3 +199,5 @@ import VerifiedJudgeKr.VAT.Taxpayer.Rules
 import VerifiedJudgeKr.VAT.Taxpayer.Cases
 import VerifiedJudgeKr.VAT.Exempt.Rules
 import VerifiedJudgeKr.VAT.Exempt.Cases
+import VerifiedJudgeKr.LocalTax.Acquisition.Rules
+import VerifiedJudgeKr.LocalTax.Acquisition.Cases
