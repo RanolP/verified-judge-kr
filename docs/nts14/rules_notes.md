@@ -23,7 +23,8 @@
 ## 구별과 우선순위
 
 - `taxed`(다툰 처분이 과세한 사람): `BorrowedNameOperatorTaxable`과 `NameLenderNotTaxpayer`는 나머지 본문이 같다. 과세받은 사람이 배후자면 적법, 명의자면 위법이다. `TitledNonSellerNotTransferor`와 `TrusterOwnSaleTaxable`도 같은 방식으로 가른다.
-- 나머지 규칙은 과세받은 사람이 `holder`라고 전제하고 읽는다. `Actor`를 어떻게 배정했는지는 판결 파일의 findings에 있다.
+- 특정인의 납세의무를 말하는 규칙은 `taxed`를 요구한다(검토에서 추가). `holder`: `EstimatedBonusToCEO`, `ForgedShareholderNotLiable`, `JointBusinessTaxedByShare`, `OwnerAuctionIsTransfer`, `RevertedBeforePaymentNotTransferor`, `BondIssuerLentToRelated`. `behind`: `PatentIncomeToIndividual`, `TrusterNotTransferor`. 같은 사실에서 과세 상대가 바뀌면 결론이 달라지는 곳이 여기다(예: 합의해제 뒤 소득을 돌려받은 상대방에게 과세하면 적법이다).
+- 넣지 않은 규칙: 결론이 과세 상대와 무관한 것(`NoConsiderationNotTransfer`, `BonusShareNotDeemedGift`, `NoOligopolyIncrease`, `GainExceedsActualPrice`, `PaidSaleNotInEstate`, `SubsidiaryAssetSaleNotExempt`, `InheritanceNotDoubleTaxed`, `FalseSupplierNotDeductible`)과, 과세 상대를 적은 구절이 없는 `PropertyManagerNotTransferor`(83누633은 재산관리인인 원고의 취소소송이라고 읽는다).
 - `OwnerAuctionIsTransfer`(소유자 `owned`)와 `RevertedBeforePaymentNotTransferor`(명의자 `titled`, 대금 완납 전 합의해제): 소유자인지 명의만 있는지로 갈린다. 두 사실이 함께 주어지면 결론이 충돌하며 조문상 우선순위는 없다.
 - `GainExceedsActualPrice`(실지가액이 상한)와 기준시가 결정 사유(소득세법 시행령 §170④)의 관계: 시행령 §170④의 기준시가 결정 사유를 따지는 쟁점(83누693, 미증명)과, 소송에서 판명된 실지거래가액을 따르라는 법리(84누2)의 관계를 조문으로 정하지 못했다. `GainExceedsActualPrice`는 상한을 넘는 한도만 말하는 약한 목표다.
 
@@ -32,19 +33,43 @@
 - 91누13571은 법률의 개별 부인규정 없이는 거래를 부인할 수 없다고 했다. 2008. 1. 1. 국세기본법 §14③ 신설로 범위가 달라졌다. 이 법리로 증명한 쟁점은 없다.
 - 실질 귀속 법리는 2012. 1. 19. 2008두8499 전원합의체 이후 구체화됐다. 이 법리로 증명한 쟁점은 없다.
 
-## 조문 대조
+## 조문 대조 (검토에서 다시 함)
 
-legalize-kr에서 공포일자 기준으로 본문을 읽었다. 시행일과 부칙 적용례까지 대조한 것은 국세기본법 §14(versions.md)뿐이다.
+legalize-kr에서 사건 시점에 **시행 중인** 버전(파일 머리의 시행일자)을 읽고, 그 공포번호의 부칙에 해당 조문의 적용례가 따로 없는지 보았다(일반 적용례의 해석까지 따지지는 않았다). 국세기본법 §14는 versions.md.
 
-| 조문 | 읽은 버전(공포일, 번호, commit) | 쓰는 규칙 |
-|---|---|---|
-| 지방세법 §105⑥ | 2007-01-19 제8260호 0ebf7053 | NoOligopolyIncrease |
-| 지방세법 시행령 §78②③ | 2007-03-27 제19963호 5d0a4eb6 | NoOligopolyIncrease |
-| 상속세및증여세법 §45조의2 | 2005-07-13 제7580호 064e9324 | BonusShareNotDeemedGift |
-| 법인세법 시행령 §106② | 2000-12-29 제17033호 08436164 | EstimatedBonusToCEO |
-| 변리사법 §3 | 1997-12-13 제5454호 3f688739 | PatentIncomeToIndividual (법인 형태 근거가 없다는 것 자체는 판결문에 기댔다) |
-| 부가가치세법 §17② | 1989-12-30 제4164호 779e94fa | FalseSupplierNotDeductible |
-| 상법 §469 | 1995-12-29 제5053호 f4e869ae | BondIssuerLentToRelated |
-| 소득세법 §95 | 1992-12-08 제4520호 87b39649 | TrusteeFilingNotCounted |
+| 조문 | 기준일 | 버전(법령번호, 시행일, commit) | 쓰는 규칙 |
+|---|---|---|---|
+| 소득세법 §4③ | 1976-12-06 / 1982 | 제2796호 1976-01-01 cae39569 / 제3472호 1982-01-01 8c7e9dd1 | NoConsiderationNotTransfer, OwnerAuctionIsTransfer |
+| 소득세법 §56 | 1977·1978 | 제2933호 1977-01-01 877a3b44 / 제3098호 1978-12-05 2b9a8836 (같은 문언) | JointBusinessTaxedByShare |
+| 소득세법 §7 | 1981-06-09 | 제3274호 1981-01-01 9dc68a72 | TitledNonSellerNotTransferor |
+| 소득세법 §95·§96·§98 | 1992-11-30 | 제4281호 1991-01-01 696974e1 | TrusteeFilingNotCounted |
+| 변리사법 §3 | 1997-12-31 | 제4541호 1993-03-06 f29aaf4d. 개정 제6225호는 2000-07-01 시행(§3은 2001-01-01) | PatentIncomeToIndividual |
+| 지방세법 §105⑥ | 2007-03-30 | 제8147호 2007-01-01 35f47c4d | NoOligopolyIncrease |
+| 지방세법 시행령 §78②③ | 2007-03-30 | 제19958호 2007-03-28 | NoOligopolyIncrease |
+| 상속세및증여세법 §45조의2 | 2007-12-30 | 제8347호 2007-04-11 20a93295 | BonusShareNotDeemedGift |
+| 법인세법 시행령 §106②(①1 포함) | 2001-12-31 | 제17338호 2001-08-14 1232dc28 | EstimatedBonusToCEO |
+| 부가가치세법 §17②1 | 1990-03-25 | 제4164호 1990-01-01 779e94fa | FalseSupplierNotDeductible |
+| 상법 §469·§478·§491 | 1993-04-13 | 제4470호 1993-01-01 703a8e2c | BondIssuerLentToRelated |
+| 법인세법 §59의2 | 1990-03-26 | 제4165호 1990-01-01 80e126e2 | (95누13838 판결의 전제) |
 
-소득세법 §4③·§7①·§56, 시행령 §170은 rules.json의 `statutes`에 적었다. 구 상속세법 §7의2(PaidSaleNotInEstate)와 구 조세감면규제법 §67의3(SubsidiaryAssetSaleNotExempt)은 확인하지 못했다.
+앞 표에 있던 지방세법 제8260호(2008-01-20 시행), 상법 제5053호, 소득세법 제4520호(1993-01-01 시행)는 사건 뒤에 시행된 버전이라 바꿨다.
+
+확인 못 함: 구 상속세법 §7의2(90누7838)·§32의2(98두17937), 구 조세감면규제법 §67의3(95누13838). `kr/`에 상속세법·조세감면규제법 폴더가 없고, `상속세및증여세법` 이력은 1996-12-30, `조세특례제한법` 이력은 1998-12-28부터다. 82누138·82누139 원문의 기준시가 상한 법리는 인용 판결의 설명으로만 보았다. 조세조약 원문은 보지 않았다.
+
+## 한 쟁점에만 쓰는 목표 규칙 (16개, 모두 유지)
+
+| 근거 | 규칙 |
+|---|---|
+| 조문 | JointBusinessTaxedByShare(§56), NoConsiderationNotTransfer(§4③) |
+| 조문 + 판결의 일반 법리 | EstimatedBonusToCEO, NoOligopolyIncrease, FalseSupplierNotDeductible, PatentIncomeToIndividual, BondIssuerLentToRelated, NameLenderNotTaxpayer |
+| 판결의 일반 법리 | ForgedShareholderNotLiable, BonusShareNotDeemedGift, PropertyManagerNotTransferor, TrusteeFilingNotCounted, RevertedBeforePaymentNotTransferor, PaidSaleNotInEstate |
+| 그 판결의 사안에 가깝게 맞춤 | InheritanceNotDoubleTaxed(`deemedGiftToThirdTaxed`), SubsidiaryAssetSaleNotExempt(가정형 적용 문장, 93누12275 인용) |
+
+`TrusterOwnSaleTaxable`은 `TrusteeFilingNotCounted`의 일부로만 쓴다.
+
+## 검토에서 적어 둔 좁은 곳
+
+- `PaidSaleNotInEstate`: 90누3393은 "상속개시일 1년 이전에 실질적으로 처분"을 말하고, 중도금까지 치른 사례를 제외 대상으로 든다. 규칙은 그보다 강한 "잔금 완납"을 충분조건으로만 쓰고 1년 요건은 담지 않았다. 90누7838 s8은 "상속개시 이전"이라고만 한다.
+- `JointBusinessTaxedByShare`: §56의 공유·합유 갈래가 없고 출자까지 요구한다.
+- `TrusterNotTransferor`: 법리는 "환원되지 않으면"인데 소송 뒤 회수라는 한 모양만 담는다.
+- `JointPrepaidApportioned`(82누33-2)는 지웠다. 근거 문장이 이 사건 사실과 세액을 넣은 결론 문장이었다.
