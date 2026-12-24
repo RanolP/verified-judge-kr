@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
-  exact h.gain hf.f1 ⟨hf.f3, _, hf.f2, by decide⟩
+  exact (h.gain (Or.inl hf.f1)).2 ⟨hf.f3, _, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 

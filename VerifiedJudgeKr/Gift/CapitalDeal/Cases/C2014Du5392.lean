@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s33] 원문: "위와 같은 원고의 이익에 대하여는 법 제2조 제3항 등에 의하여 증여세를 부과할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: complete_limit, loss_until_gift
+**미증명** (rule_gap): 이월결손금이 없는 법인이 증여일까지의 손익으로 결손법인인지가 쟁점인데, ‘결손금이 없는 법인’을 판단 전제로 받고 있었다. 손금·익금 산정에서 이를 끌어내는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,27 +34,15 @@ structure Findings (w : World) : Prop where
   /-- [s32] 원문: "익금에 산입하여 2006 사업연도 법인세 1,567,990,230원을 신고·납부" -/
   f3 : w.corpTaxPaid = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s32] 원문: "호봉건업이 ‘결손금이 없는 법인’이었던 사실" -/
-  a1 : w.outsideSpecificCorp
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  intro h
-  exact (h.generalLimit hf.f1).1 ⟨hf.f2, hf.f3, ha.a1⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .general
     assetGiftToCorp := true
-    corpTaxPaid := true
-    outsideSpecificCorp := True }
+    corpTaxPaid := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

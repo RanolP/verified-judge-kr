@@ -213,10 +213,7 @@
    "old_expect": "unlawful",
    "old_note": "대법원은 이월결손금이 없는 법인은 사업연도 개시일부터 증여일까지의 손금이 익금을 초과하여야 '결손금이 있는 법인'에 해당한다고 보고, 법인이 2006 사업연도 종료일 기준 익금산입 전 결손금 7,896,809원이 있었으나 2006. 1. 1.~2006. 3. 3. 손금이 익금을 초과하였다고 볼 수 없어 특정법인이 아니라는 원심을 수긍하였다(current_y",
    "court_conclusion": "unlawful",
-   "doctrines_used": [
-    "complete_limit",
-    "loss_until_gift"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s33",
     "quote": "위와 같은 원고의 이익에 대하여는 법 제2조 제3항 등에 의하여 증여세를 부과할 수 없다"
@@ -241,22 +238,12 @@
      "prop": "w.corpTaxPaid = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s32",
-     "quote": "호봉건업이 ‘결손금이 없는 법인’이었던 사실",
-     "prop": "w.outsideSpecificCorp"
-    }
-   ],
-   "status": "proved",
-   "goal": "¬ Lawful w",
-   "proof": "intro h\nexact (h.generalLimit hf.f1).1 ⟨hf.f2, hf.f3, ha.a1⟩",
-   "model": "basis := some .general\nassetGiftToCorp := true\ncorpTaxPaid := true\noutsideSpecificCorp := True",
-   "same_case_doctrine": [
-    "complete_limit",
-    "loss_until_gift"
-   ]
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이월결손금이 없는 법인이 증여일까지의 손익으로 결손법인인지가 쟁점인데, ‘결손금이 없는 법인’을 판단 전제로 받고 있었다. 손금·익금 산정에서 이를 끌어내는 규칙이 없다.",
+   "model": "basis := some .general\nassetGiftToCorp := true\ncorpTaxPaid := true",
+   "same_case_doctrine": []
   }
  ]
 }

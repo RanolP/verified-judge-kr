@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s23] 원문: "(나)목과 같은 항 제3호에 관한 법리를 오해하는 등의 잘못이 없다"
+
+**미증명** (rule_gap): 인수인 해당 여부(구 증권거래법·자본시장법의 정의)가 쟁점인데 그 정의를 규칙에 담지 않았다. ‘인수인이 아니다’를 판단 전제로 받으면 법원의 결론을 반복하는 것이다. 발행법인으로부터 직접 취득하지 않은 사실만 사실인정에 남긴다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,26 +34,15 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "십칠차유동화도 이 사건 사채의 발행 당일에 이 사건 신주인수권을 분리하여 원고에게 매도" -/
   f3 : w.acquiredFromIssuer = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "50인 이상의 개인투자자를 상대로 매도의 청약을 하거나 매수의 청약을 권유할 목적으로 이 사건 사채 또는 이 사건 신주인수권을 취득하였다고 볼 수 없으므로" -/
-  a1 : ¬ w.sellerUnderwriter
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ UnderwriterRoute w := by
-  exact not_underwriterRoute_of hf.f3 ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .convertible
     cbItemNa := true
-    acquiredFromIssuer := some false
-    sellerUnderwriter := False }
+    acquiredFromIssuer := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

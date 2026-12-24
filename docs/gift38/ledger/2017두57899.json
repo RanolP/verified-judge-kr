@@ -283,18 +283,11 @@
      "prop": "w.acquiredFromIssuer = some false"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "구 자본시장법 제9조 제12항에 따른 인수인이 아니라",
-     "prop": "¬ w.sellerUnderwriter"
-    }
-   ],
-   "status": "proved",
-   "goal": "¬ Lawful w",
-   "proof": "intro h\nexact not_underwriterRoute_of hf.f3 ha.a1 (h.route hf.f1 hf.f2)",
-   "model": "basis := some .convertible\ncbItemNa := true\nacquiredFromIssuer := some false\nsellerUnderwriter := False",
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "인수인 해당 여부(구 증권거래법·자본시장법의 정의)가 쟁점인데 그 정의를 규칙에 담지 않았다. ‘인수인이 아니다’를 판단 전제로 받으면 법원의 결론을 반복하는 것이다. 발행법인으로부터 직접 취득하지 않은 사실만 사실인정에 남긴다.",
+   "model": "basis := some .convertible\ncbItemNa := true\nacquiredFromIssuer := some false",
    "same_case_doctrine": []
   },
   {

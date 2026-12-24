@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s12] 원문: "같은 취지의 원심 판단은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: intent_irrelevant
+**미증명** (rule_gap): 증여의사·조세회피 목적이 요건인지가 쟁점인데 증명은 그 판단을 쓰지 않았고, ‘이익을 얻었다’·특수관계를 전제로 받아 과세대상 정의를 그대로 옮긴 것이었다. 증가한 가액을 산정해 이익 유무를 끌어내는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,28 +32,14 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 채무를 면제해 줌" -/
   f2 : w.gaveToCorp = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "원고와 특수관계에 있는 소외 1, 소외 2" -/
-  a1 : w.related
-  /-- [s11] 원문: "원고가 이익을 얻었다" -/
-  a2 : w.holderBenefited
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SpecificCorpObject w := by
-  exact ⟨hf.f1, hf.f2, ha.a1, ha.a2⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .specificCorp
-    gaveToCorp := true
-    related := True
-    holderBenefited := True }
+    gaveToCorp := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -248,9 +248,7 @@
    "old_expect": "unlawful",
    "old_note": "대법원은 2014년 개정 전 상증세법 시행령 제31조 제6항이 모법의 규정 취지에 반하고 위임범위를 벗어나 무효라는 종전 전원합의체 판결의 법리를 그대로 확인하였다. 다만 이 사건은 무효확인 등 사건으로, 무효인 시행령에 근거한 처분의 하자는 취소사유에 해당할 뿐 당연무효는 아니라고 하여 원심을 파기환송하였다(쟁점 3 참조). 즉 holding은 과세요건(",
    "court_conclusion": "unlawful",
-   "doctrines_used": [
-    "void_decree"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s17",
     "quote": "결국 위 조항은 모법의 규정 취지에 반할 뿐만 아니라 그 위임범위를 벗어난 것으로서 여전히 무효"
@@ -270,13 +268,11 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "goal": "¬ Lawful w",
-   "proof": "intro h\nexact h.decree hf.f1 18177 hf.f2 (Or.inl rfl)",
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "상고심의 다툼은 무효인 시행령에 따른 처분이 당연무효인지이다. 당연무효(하자의 명백성)를 나타내는 어휘가 없고, ¬Lawful은 어느 쪽이 이겨도 성립해 다툼을 가르지 못한다.",
    "model": "basis := some .specificCorp\ndecree316 := some 18177",
-   "same_case_doctrine": [
-    "void_decree"
-   ]
+   "same_case_doctrine": []
   },
   {
    "id": "2019두56319-2",
@@ -284,9 +280,7 @@
    "old_expect": "unlawful",
    "old_note": "대법원은 2014년 개정 상증세법 시행령 제31조 제6항도 모법인 제41조 제1항의 규정 취지에 반하고 위임범위를 벗어나 무효라고 확인하였다. 다만 그 하자가 객관적으로 명백하지 않아 당연무효는 아니라고 하여 원심을 파기환송하였다(쟁점 3 참조). holding은 과세요건(시행령 효력) 측면의 방향이고, 판결의 결론은 원고들에게 불리한 파기환송이다.",
    "court_conclusion": "unlawful",
-   "doctrines_used": [
-    "void_decree"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s22",
     "quote": "그 위임범위를 벗어난 것으로서 무효"
@@ -306,13 +300,11 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "goal": "¬ Lawful w",
-   "proof": "intro h\nexact h.decree hf.f1 25195 hf.f2 (Or.inr rfl)",
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "상고심의 다툼은 무효인 시행령에 따른 처분이 당연무효인지이다. 당연무효(하자의 명백성)를 나타내는 어휘가 없고, ¬Lawful은 어느 쪽이 이겨도 성립해 다툼을 가르지 못한다.",
    "model": "basis := some .specificCorp\ndecree316 := some 25195",
-   "same_case_doctrine": [
-    "void_decree"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

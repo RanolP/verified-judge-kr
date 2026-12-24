@@ -123,7 +123,7 @@
    "assessments": [],
    "status": "proved",
    "goal": "¬ Lawful w",
-   "proof": "intro h\nexact h.gain hf.f1 ⟨hf.f3, _, hf.f2, by decide⟩",
+   "proof": "intro h\nexact (h.gain (Or.inl hf.f1)).2 ⟨hf.f3, _, hf.f2, by decide⟩",
    "model": "basis := some .capIncrease\nvalueBefore := some (-22849077801)\nafterStillNegative := true",
    "same_case_doctrine": [
     "zero_floor"

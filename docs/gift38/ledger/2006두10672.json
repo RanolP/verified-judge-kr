@@ -268,9 +268,7 @@
    "old_expect": "lawful",
    "old_note": "파기환송. 원심은 증자가 처음부터 부존재하여 처분이 위법하다고 보았으나, 대법원은 증자가 외관상 정상적으로 이루어졌고 결의부존재확인소송은 증자가 유효함에도 처분 직후 조세부담을 회피하고자 담합하여 제기한 것으로 보기에 충분하다고 하여 원심을 파기하였다. 원고들은 균등한 조건으로 배정받을 수 있는 수를 초과하여 신주를 인수하였다.",
    "court_conclusion": "lawful",
-   "doctrines_used": [
-    "sham_judgment"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s45",
     "quote": "담합하여 제기한 것으로 보기에 충분"
@@ -283,21 +281,12 @@
      "prop": "w.nonexistenceJudgment = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s45",
-     "quote": "소외 2가 원고들 또는 소외 회사와 담합하여 제기한 것",
-     "prop": "w.collusiveSuit"
-    }
-   ],
-   "status": "proved",
-   "goal": "¬ JudgmentDefeatsTax w",
-   "proof": "intro h\nexact h.2 ha.a1",
-   "model": "nonexistenceJudgment := true\ncollusiveSuit := True",
-   "same_case_doctrine": [
-    "sham_judgment"
-   ]
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "확정판결이 담합 제소로 받은 것인지가 다툼의 핵심이고, ‘담합’을 판단 전제로 받으면 결론을 정의로 반복한다. 담합을 원자 사실에서 끌어내는 규칙이 없다.",
+   "model": "nonexistenceJudgment := true",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s45] 원문: "담합하여 제기한 것으로 보기에 충분"
 
-이 판결이 스스로 세운 법리로 증명함: sham_judgment
+**미증명** (rule_gap): 확정판결이 담합 제소로 받은 것인지가 다툼의 핵심이고, ‘담합’을 판단 전제로 받으면 결론을 정의로 반복한다. 담합을 원자 사실에서 끌어내는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,25 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s23] 원문: "원고 승소판결이 선고되어 확정" -/
   f1 : w.nonexistenceJudgment = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s45] 원문: "소외 2가 원고들 또는 소외 회사와 담합하여 제기한 것" -/
-  a1 : w.collusiveSuit
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ JudgmentDefeatsTax w := by
-  intro h
-  exact h.2 ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    nonexistenceJudgment := true
-    collusiveSuit := True }
+    nonexistenceJudgment := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

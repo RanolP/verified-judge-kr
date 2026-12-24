@@ -8,30 +8,21 @@
  "base": "World.base",
  "goals": {
   "lawful": [
-   "SpecificCorpObject w",
-   "SpecificLossCorp w",
    "ListingNewShare w",
-   "NotExemptOffering w",
-   "¬ JudgmentDefeatsTax w"
+   "SpecificLossCorp w",
+   "NotExemptOffering w"
   ],
   "unlawful": [
    "¬ Lawful w",
-   "¬ UnderwriterRoute w",
    "¬ Lawful w ∧ ¬ GeneralClauseOk w",
    "NegativePartExcluded w"
   ],
   "undetermined": []
  },
  "weak_goals": [
-  "¬ UnderwriterRoute w",
-  "SpecificCorpObject w",
-  "NotExemptOffering w",
   "ListingNewShare w",
   "SpecificLossCorp w",
-  "SpecificLossCorp w",
-  "ListingNewShare w",
   "NotExemptOffering w",
-  "¬ JudgmentDefeatsTax w",
   "NegativePartExcluded w"
  ],
  "conclusion_ko": {

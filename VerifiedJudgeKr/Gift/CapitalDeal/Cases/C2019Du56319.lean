@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s17] 원문: "결국 위 조항은 모법의 규정 취지에 반할 뿐만 아니라 그 위임범위를 벗어난 것으로서 여전히 무효"
 
-이 판결이 스스로 세운 법리로 증명함: void_decree
+**미증명** (vocab_gap): 상고심의 다툼은 무효인 시행령에 따른 처분이 당연무효인지이다. 당연무효(하자의 명백성)를 나타내는 어휘가 없고, ¬Lawful은 어느 쪽이 이겨도 성립해 다툼을 가르지 못한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,12 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = some .specificCorp
   /-- [s10] 원문: "2003. 12. 30. 대통령령 제18177호로 개정되어 2014. 2. 21. 대통령령 제25195호로 개정되기 전의 것" -/
   f2 : w.decree316 = some 18177
-
-theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
-  intro h
-  exact h.decree hf.f1 18177 hf.f2 (Or.inl rfl)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -59,7 +53,7 @@ namespace I2
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s22] 원문: "그 위임범위를 벗어난 것으로서 무효"
 
-이 판결이 스스로 세운 법리로 증명함: void_decree
+**미증명** (vocab_gap): 상고심의 다툼은 무효인 시행령에 따른 처분이 당연무효인지이다. 당연무효(하자의 명백성)를 나타내는 어휘가 없고, ¬Lawful은 어느 쪽이 이겨도 성립해 다툼을 가르지 못한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -68,12 +62,6 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = some .specificCorp
   /-- [s10] 원문: "2014. 2. 21. 대통령령 제25195호로 개정되어 2016. 2. 5. 대통령령 제26960호로 개정되기 전의 것" -/
   f2 : w.decree316 = some 25195
-
-theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
-  intro h
-  exact h.decree hf.f1 25195 hf.f2 (Or.inr rfl)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
