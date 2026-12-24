@@ -315,28 +315,30 @@
    "court_conclusion": "unlawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "s30",
-     "quote": "2005. 5. 10. 에어미디어의 발행주식 49.99%를 매도함으로써 원고가 이 사건 전환사채를 매도할 당시에는 원고와 에어미디어의 특수관계가 이미 소멸하였으므로",
-     "prop": "w.relationEnded = some 20050510"
-    },
-    {
      "name": "f2",
      "src": "s19",
      "quote": "2008. 3. 14. 이 사건 전환사채를 디아이 등에게",
      "prop": "w.eventDate = some 20080314"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s30",
+     "quote": "2005. 5. 10. 에어미디어의 발행주식 49.99%를 매도함으로써 원고가 이 사건 전환사채를 매도할 당시에는 원고와 에어미디어의 특수관계가 이미 소멸하였으므로",
+     "prop": "w.relationEnded = some 20050510",
+     "note": "특수관계 소멸은 이 법원이 사실관계에 법리를 적용한 판단(s30)이다. 주식 매도 사실은 s14·s15."
+    }
+   ],
    "conclusion": {
     "src": "s30",
     "quote": "이 사건 전환사채의 매도에 따른 처분손실은 손금에 산입할 수 있다고 보아야 한다"
    },
    "status": "proved",
    "goal": "¬ AdvanceExcluded w",
-   "proof": "intro h\nexact h.1.2 ⟨20050510, 20080314, hf.f1, hf.f2, by decide⟩",
+   "proof": "intro h\nexact h.1.2 ⟨20050510, 20080314, ha.a1, hf.f2, by decide⟩\n",
    "model": "relationEnded := some 20050510\neventDate := some 20080314",
-   "note": "특수관계 소멸일은 s30(이 법원 판단 문장 안의 사실 구절)에서 옮겼다. 매도 사실 자체는 s14. 이자소득·가산세 부분은 이 쟁점이 아니다.",
+   "note": "특수관계 소멸(일자 포함)은 판단 전제로 받는다. 이자소득·가산세 부분은 이 쟁점이 아니다.",
    "doctrines_used": [
     "relation_time"
    ],
