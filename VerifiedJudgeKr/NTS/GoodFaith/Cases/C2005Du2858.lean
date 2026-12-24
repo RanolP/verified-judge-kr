@@ -25,11 +25,6 @@ namespace I1
 **미증명** (other): [순환-B] 환급이 원고에 대한 견해표명인지가 다툼이고 그 판단 하나가 결론이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s32] 원문: "품목분류결정을 받고, 그 결정에 따라 이미 납부한 관세와 부가가치세를 환급하여 주었" -/
-  f1 : w.reliedActs = [.other]
-
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s32] 원문: "위와 같은 사정만으로는" -/
@@ -40,8 +35,8 @@ def model : World :=
   { World.base with
     reliedActs := [.other] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -58,11 +53,6 @@ namespace I2
 **미증명** (other): [순환-B] 환급 한 번은 견해표명 자체가 아니라 statement_not_practice를 그대로 쓰지 않았다. 일반적 수용 여부는 판단에 기댄다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s32] 원문: "품목분류결정을 받고, 그 결정에 따라 이미 납부한 관세와 부가가치세를 환급하여 주었" -/
-  f1 : w.practiceGrounds = [.other]
-
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s32] 원문: "위와 같은 사정만으로는" -/
@@ -73,8 +63,8 @@ def model : World :=
   { World.base with
     practiceGrounds := [.other] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

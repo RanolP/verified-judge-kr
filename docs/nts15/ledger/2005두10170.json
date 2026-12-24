@@ -305,16 +305,17 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s31",
-     "quote": "원고의 장부상 누락된 비용과 가공매출을 기초로 한 이 사건 부과처분",
-     "prop": "w.betrayalGrounds = [.laterContest]"
+     "src": "s20",
+     "quote": "원고의 1998년도, 1999년도 및 2001년도 분식결산내역뿐만 아니라 2000년도 분식결산내역",
+     "prop": "w.betrayalGrounds = [.laterContest]",
+     "note": "종전 장부가 분식이었다는 인정사실. 뒤늦은 다툼은 이 소송이다(s40). 분식 신고 뒤 다투는 것만으로는 배신행위가 아니라는 일반 설시가 s39에 있다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "later_contest"
    ],
-   "note": "분식결산에 따른 신고와 다른 주장을 쟁송에서 한 것이다(s31, s39).",
+   "note": "분식결산에 따른 신고와 다른 주장을 쟁송에서 한 것이다(s20, s39).",
    "status": "proved",
    "goal": "¬ TaxpayerBreach w",
    "proof": "exact no_taxpayer_of_laterContest w (by simp [hf.f1])",

@@ -25,7 +25,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "원고가 대림동 토지에 대하여 증여세를 신고납부하면서 소외 1 등 2인 앞으로 증여를 원인으로 한 소유권이전등기를 경료하였고" -/
+  /-- [s9] 원문: "대림동 토지에 관하여 원고의 아들들인 소외 1과 소외 2(이하 '소외 1 등 2인'이라 한다) 앞으로 증여를 원인으로 한 소유권이전등기가 마쳐진" -/
   f1 : w.betrayalGrounds = [.laterContest]
 
 theorem holding (w : World) (hf : Findings w) : ¬ TaxpayerBreach w := by

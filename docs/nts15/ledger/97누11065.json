@@ -131,8 +131,9 @@
     {
      "name": "f1",
      "src": "s17",
-     "quote": "과세가 누락된 사례가 적지 않았던 것일 뿐",
-     "prop": "w.practiceGrounds = [.nonTaxation]"
+     "quote": "과세대상확인에 어려운 점이 있어 과세가 누락된 사례가 적지 않았던 것일 뿐",
+     "prop": "w.practiceGrounds = [.nonTaxation]",
+     "note": "원심이 인정한 누락 원인(과세대상 확인의 어려움)까지 인용한다. s17에서 대법원이 수긍함."
     }
    ],
    "assessments": [],

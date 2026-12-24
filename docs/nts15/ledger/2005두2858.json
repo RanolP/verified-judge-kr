@@ -242,14 +242,7 @@
     "src": "s32",
     "quote": "원심의 이러한 사실인정과 판단은 정당하다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s32",
-     "quote": "품목분류결정을 받고, 그 결정에 따라 이미 납부한 관세와 부가가치세를 환급하여 주었",
-     "prop": "w.reliedActs = [.other]"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -262,7 +255,8 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 환급이 원고에 대한 견해표명인지가 다툼이고 그 판단 하나가 결론이다.",
    "model": "reliedActs := [.other]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "환급은 s32의 \"환급하여 주었다고 하더라도\"라는 가정절에만 나온다. 가정은 사실로 받지 않는다. \"위와 같은 사정\"은 이 환급을 가리킨다."
   },
   {
    "id": "2005두2858-2",
@@ -274,14 +268,7 @@
     "src": "s32",
     "quote": "원심의 이러한 사실인정과 판단은 정당하다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s32",
-     "quote": "품목분류결정을 받고, 그 결정에 따라 이미 납부한 관세와 부가가치세를 환급하여 주었",
-     "prop": "w.practiceGrounds = [.other]"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -294,7 +281,8 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 환급 한 번은 견해표명 자체가 아니라 statement_not_practice를 그대로 쓰지 않았다. 일반적 수용 여부는 판단에 기댄다.",
    "model": "practiceGrounds := [.other]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "환급은 s32의 \"환급하여 주었다고 하더라도\"라는 가정절에만 나온다. 가정은 사실로 받지 않는다. \"위와 같은 사정\"은 이 환급을 가리킨다."
   }
  ]
 }

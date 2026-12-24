@@ -27,7 +27,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "이와 같은 과세자료에 기초하여 광주지방국세청이 감사 과정에서 실시한 재조사" -/
+  /-- [s14] 원문: "피고가 종전 세무조사에서 작성 또는 취득한 과세자료는 구 국세기본법 시행령 제63조의2 제2호 전단에 정한 ‘각종 과세자료의 처리를 위한 재조사’에서의 ‘과세자료’에 해당하지 아니하므로, 이와 같은 과세자료에 기초하여 광주지방국세청이 감사 과정에서 실시한 재조사" -/
   f1 : w.materialFromPriorAudit = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ ReauditEstablished w .taxData := by

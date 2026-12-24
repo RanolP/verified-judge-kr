@@ -194,16 +194,17 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s20",
-     "quote": "피고들이 이 사건 처분시까지 원고들에게 종합소득세를 부과하지 아니하였다",
-     "prop": "w.practiceGrounds = [.nonTaxation]"
+     "src": "s9",
+     "quote": "피고들은 1999. 6. 8.부터 같은 해 7. 14.까지 사이에, 이 사건 회사의 수입으로 계상한 변리사업무 수입금액을 원고들의 사업수입으로 보아, 원고들에게 1994.분부터 1997.분까지의 종합소득세를 부과(이하 ‘이 사건 처분’이라 한다)",
+     "prop": "w.practiceGrounds = [.nonTaxation]",
+     "note": "s20의 \"부과하지 아니하였다 하더라도\"는 가정문이라 부과 사실을 인용한다. 1994~1997년분을 1999년에 처음 부과했으므로 그때까지 과세하지 않았다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "omission_not_intent"
    ],
-   "note": "\"하였다 하더라도\" 꼴이나, 1994~1997년분을 1999년에 처음 부과했다는 인정사실(s9)을 가리키므로 사실로 받았다.",
+   "note": "f1은 s9의 부과 사실(1994~1997년분을 1999년에 부과)을 인용한다.",
    "status": "proved",
    "goal": "¬ PracticeBreach w",
    "proof": "exact no_practice_of_omission w (by simp [hf.f1])",
