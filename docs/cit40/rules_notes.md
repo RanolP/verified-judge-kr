@@ -22,4 +22,12 @@
 - 1995~1998 시행령 §36① 위임 부령, 금융기관 범위, 장기할부 회수기준(결산 계상 요건)은 규칙에 넣지 않았다.
 - 조문 대조는 `versions.md`(legalize-kr 이력에서 추출)를 따랐고 law.go.kr와는 대조하지 않았다.
 - `acquired`·`lossExtinct`·`lossClaim`은 판례 법리 규칙이다.
-- `recovery` 유형은 2013두21076 한 판결에서 온 규칙이다(한 판결에 맞춘 술어). 검토자가 먼저 봐야 한다.
+
+## 옮기면서 고친 것 (설계 뒤)
+- `recovery` 유형과 규칙은 뺐다. 2013두21076 한 판결에 맞춘 것이고 결론을 규칙에 넣은 꼴이었다. 그 두 쟁점은 미증명이다.
+- `provisional`(가수령일, 법리 provisionalReceipt)은 2022두47629 한 판결에서 온 규칙이다(한 판결에 맞춘 술어).
+- `lossExtinct`는 몰수처럼 권리를 잃은 경우까지 넓혔다(89누6426).
+- 조문 갈래를 더했다: `goodsReady`, `interestAccrued`, `dividend`, `leaseReceived`, `leaseAccrued`.
+- 기간 경계를 더했다: `assetPaid83`·`assetReg83`의 위쪽 경계, `service`의 2010. 12. 30. 앞 경계.
+- `lossClaim`은 `uncollectible`을 요구한다(다툼이 된 판단 없이 닫히지 않게).
+- 더한 갈래와 경계는 `versions.md`와 옮길 때의 확인에 따른 것이고, 시점별 조문 전문을 다시 읽어 대조한 것은 아니다. 가정으로 본다.
