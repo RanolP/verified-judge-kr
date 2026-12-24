@@ -98,6 +98,12 @@ inductive Activity
   | residenceSublet
   /-- 일할 사람을 다른 사업체에 보냈다(직업소개인지 인력공급인지 정해지지 않음). -/
   | manpowerProvision
+  /-- 면세판매자를 대신해 외국인관광객에게 세액을 환급하고 나중에 정산받았다. -/
+  | taxRefundAgency
+  /-- 예술창작품의 선정·심의통과·제작·설치를 한 계약으로 맡았다. -/
+  | artworkPackage
+  /-- 생화 꽃 장식을 예식장에 설치해 공급하였다. -/
+  | flowerDecoration
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -165,6 +171,10 @@ structure World where
   widespreadPractice : Bool := false
   /-- 보낸 사람들의 임금과 수수료를 합친 금액을 받았다. -/
   receivesWagesAndFee : Bool := false
+  /-- 시설의 관리를 다른 단체에 위탁하였다. -/
+  facilityEntrusted : Bool := false
+  /-- 수탁 단체가 자기 책임과 계산으로 운영한다. -/
+  operatorOwnAccount : Bool := false
 
 def World.base : World := {}
 
@@ -237,8 +247,11 @@ def LeaseFinance (w : World) : Prop :=
 
 /-! ## 법 제12조 제1항 제17호·제18호: 국가 등이 공급하는 재화·용역 -/
 
-/-- [법리] 국가 등이 공급주체가 되어 그 명의와 계산으로 공급하는 것이다. 시행령의 제외 업종은 옮기지 않았다. -/
-def GovernmentSupply (w : World) : Prop := w.account = some .state
+/-- [법리] 국가 등이 공급주체가 되어 그 명의와 계산으로 공급하는 것이다. 시설을 위탁해 수탁 단체가
+자기 계산으로 운영하면 그 단체에 부동산임대를 한 것이고, 국가 등의 부동산임대업은 시행령이 면세에서 뺀다.
+그 밖의 제외 업종은 옮기지 않았다. -/
+def GovernmentSupply (w : World) : Prop :=
+  w.account = some .state ∧ ¬ (w.facilityEntrusted = true ∧ w.operatorOwnAccount = true)
 
 /-! ## 조세특례제한법 제106조 제1항 제6호: 정부업무대행단체 -/
 
