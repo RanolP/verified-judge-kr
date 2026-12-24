@@ -29,7 +29,7 @@
   ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": ["ProvisionalPayment w", "RealtyBody w", "RealtyBody w ∧ ¬ w.justified", "RealtyBody w ∧ ¬ JustifiedExcuse w", "RealtyBody w ∧ ¬ Restricted w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified", "Held w ∧ RealtyBody w", "CountedShare w", "CountedShare w ∧ ¬ w.excludedShare", "CountedBorrowing w", "RealtyBody w ∧ ¬ MandatoryArea w"],
  "conclusion_ko": {
   "lawful": "손금불산입 대상 자산(차입금)에 해당한다",
   "unlawful": "손금불산입 대상에 해당하지 않는다",

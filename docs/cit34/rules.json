@@ -20,7 +20,7 @@
   ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": ["GroundMet w", "LossBody w", "¬ AdvanceExcluded w", "¬ WaiverByWriteOff w", "LimitComputationDefective w", "SuccessorMayReserve w"],
  "conclusion_ko": {
   "lawful": "과세처분(대손 부인·익금산입·충당금 부인)이 적법하다",
   "unlawful": "과세처분이 위법하다",

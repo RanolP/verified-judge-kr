@@ -30,7 +30,7 @@
   ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": ["basis w = some .bookedContribution", "basis w = some .priorBookPlusDividend", "ValuationNotAtAgreement w", "SuccessorCarriesAndReserves w"],
  "conclusion_ko": {
   "lawful": "과세처분(처분이 쓴 취득가액·익금 산정)이 적법하다",
   "unlawful": "과세처분이 위법하다",
