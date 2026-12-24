@@ -66,7 +66,8 @@ inductive RuleKind
 
 /-- 비과세 관행의 근거로 내세운 사정. -/
 inductive Ground
-  /-- 과세하지 않았다는 사실(과세누락) -/
+  /-- 과세하지 않았다는 사실(단순 과세누락). 불과세를 과세하지 않겠다는 뜻으로 볼 사정이 더 있으면
+      그 사정은 `other`로 적는다. -/
   | nonTaxation
   | bizRegistration
   /-- 공적 견해표명(회신·예규) -/
