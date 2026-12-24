@@ -133,6 +133,25 @@ structure World where
   dischargedPrivateLoan : Bool := false
   /-- 면책 뒤 그 사채를 사채권자에게 변제했다. -/
   repaidAfterDischarge : Bool := false
+  -- 비영리법인, 인건비, 제2차 납세의무, 연불이자, 강제집행
+  /-- 자신이 주최한 행사의 경비로 지급했다(지급 사무만 남에게 맡겼다). -/
+  ownEventCost : Bool := false
+  /-- 비영리법인의 수익사업이 아닌 고유목적사업의 경비로 지급했다. -/
+  purposeBusinessCost : Bool := false
+  /-- 사용인(운전기사 등)에게 지급한 일당·급료 등 인건비다. -/
+  wages : Bool := false
+  /-- 그 비용을 납세의무자가 사실심까지 증명하지 않았다. -/
+  taxpayerNoProof : Bool := false
+  /-- 그 법인 자신의 소득에 대한 법인세를 납부했다. -/
+  ownCorpTax : Bool := false
+  /-- 제2차 납세의무를 이행해 다른 법인의 법인세를 납부했다. -/
+  secondaryTaxPaid : Bool := false
+  /-- 매매대금을 뒤에 치르기로 하면서 그 대금과 별도로 이자를 주었다. -/
+  deferredPaymentInterest : Bool := false
+  /-- 확정판결에 기한 강제집행이 불능이 되었다. -/
+  executionFailed : Bool := false
+  /-- 어음채권의 소멸시효가 완성되었다. -/
+  billLimitationExpired : Bool := false
 
 def World.base : World := {}
 
@@ -159,6 +178,14 @@ def NotEntertainment (w : World) : Prop := w.notByHospitality = true
 
 /-- [법리] 계약의 일부로 약정하여 그 계약 대금과 대가관계에 있는 지출은 접대비가 아니다. -/
 def ContractConsideration (w : World) : Prop := w.partOfContract = true ∧ w.quidProQuo
+
+/-- [법리] 자기 행사의 경비를 남에게 맡겨 지급한 것은 무상 증여가 아니어서 기부금이 아니다
+(구 법 제18조). -/
+def NotGift (w : World) : Prop := w.ownEventCost = true
+
+/-- 손금불산입되는 '법인세'는 그 법인 자신의 법인세다. 제2차 납세의무로 낸 다른 법인의 법인세는 아니다
+(구 법 제16조 제3호, [법리]). 손금 요건 하나만 말한다. -/
+def NotOwnCorporateTax (w : World) : Prop := w.secondaryTaxPaid = true
 
 /-- 손금에 넣지 않는 근거. -/
 inductive NotDeductible (w : World) : Prop
@@ -200,6 +227,10 @@ inductive NotDeductible (w : World) : Prop
   | unfixed : w.unfixedAmount → NotDeductible w
   /-- 면책된 사채를 변제한 금액은 손금으로 보지 않는다(긴급명령 제25조 제7항 후단). -/
   | dischargedLoan : w.dischargedPrivateLoan = true → w.repaidAfterDischarge = true → NotDeductible w
+  /-- 수익사업의 소득을 계산할 때 고유목적사업의 경비는 손금이 아니다. -/
+  | purposeCost : w.purposeBusinessCost = true → NotDeductible w
+  /-- [법리] 증거가 없고 납세의무자가 증명하지 않는 필요경비는 없는 것으로 추정한다. -/
+  | absentCost : w.noEvidence = true → w.taxpayerNoProof = true → NotDeductible w
 
 /-- 손금에 넣는 근거. -/
 inductive Deductible (w : World) : Prop
@@ -236,5 +267,17 @@ inductive Deductible (w : World) : Prop
   법인세법 제9조 제5항, 1962. 1. 1. 이후 종료하는 사업연도에서 생긴 것: 부칙 제3항, 시행령 부칙 제2조). -/
   | carryover (s l e : Date) : w.fyStart = some s → w.lossFyStart = some l → w.lossFyEnd = some e →
       w.lossRemaining = true → l < s → s ≤ l + 20000 → 19620101 ≤ e → Deductible w
+  /-- 인건비는 손비다(구 시행령 제12조 제2항, 시행령 제19조 제3호). -/
+  | wages : w.wages = true → Deductible w
+  /-- [법리] 제2차 납세의무를 이행해 얻은 구상채권을 주된 납세의무자에게 행사할 수 없으면 대손금이다. -/
+  | secondaryLoss : w.secondaryTaxPaid = true → w.principalNoRecourse = true → Deductible w
+  /-- [법리] 연불조건의 대가로 준 이자는 매입자의 자금사정 때문에 든 금융비용이어서 그 해의 손금이다. -/
+  | deferredInterest : w.deferredPaymentInterest = true → w.paid = some true → Deductible w
+  /-- 강제집행·사업폐지로 회수할 수 없는 채권은 대손금이다(구 시행령 제21조 제1호). -/
+  | executionLoss : w.executionFailed = true → w.debtorClosed = true → w.debtorNoAssets = true →
+      Deductible w
+  /-- [법리] 소멸시효가 완성된 어음채권은 대손금이다(구 시행규칙 제9조 제2항 제2호). 다른 호의 요건을
+  겹쳐 갖출 필요는 없다. -/
+  | limitationLoss : w.billLimitationExpired = true → Deductible w
 
 end VJK.CIT.Deduction

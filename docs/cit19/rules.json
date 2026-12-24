@@ -13,13 +13,15 @@
    "InRevenueBase w",
    "OtherCorpShare w",
    "NotEntertainment w",
-   "ContractConsideration w"
+   "ContractConsideration w",
+   "NotOwnCorporateTax w"
   ],
   "notDeductible": [
    "NotDeductible w",
    "Entertainment w",
    "OutsideRevenueBase w",
-   "OtherCorpShare w"
+   "OtherCorpShare w",
+   "NotGift w"
   ],
   "undetermined": []
  },
@@ -35,7 +37,9 @@
   "OutsideRevenueBase w",
   "OtherCorpShare w",
   "NotEntertainment w",
-  "ContractConsideration w"
+  "ContractConsideration w",
+  "NotOwnCorporateTax w",
+  "NotGift w"
  ],
  "whole_text_fields": [],
  "evaluative": [
@@ -57,7 +61,9 @@
   "OutsideRevenueBase",
   "OtherCorpShare",
   "NotEntertainment",
-  "ContractConsideration"
+  "ContractConsideration",
+  "NotGift",
+  "NotOwnCorporateTax"
  ],
  "doctrines": {
   "public_charge": {
@@ -210,6 +216,43 @@
    "text": "미확정 금액은 손금이 아니다",
    "sources": [
     "71누13"
+   ]
+  },
+  "own_event": {
+   "text": "자기 행사 경비는 기부금이 아니다",
+   "sources": [
+    "83누4"
+   ]
+  },
+  "own_tax": {
+   "text": "손금불산입 법인세는 당해 법인 자체의 법인세다",
+   "sources": [
+    "85누821"
+   ]
+  },
+  "secondary": {
+   "text": "제2차 납세의무 구상채권은 구상할 수 없으면 대손금이다",
+   "sources": [
+    "85누821"
+   ]
+  },
+  "deferred_interest": {
+   "text": "연불이자는 금융비용으로 당해 연도 손금이다",
+   "sources": [
+    "85누937",
+    "86누292"
+   ]
+  },
+  "absent_cost": {
+   "text": "납세의무자가 증명하지 않는 필요경비는 부존재를 추정한다",
+   "sources": [
+    "86누121"
+   ]
+  },
+  "any_ground": {
+   "text": "대손 사유는 하나만 갖추면 된다",
+   "sources": [
+    "88누3123"
    ]
   }
  },
