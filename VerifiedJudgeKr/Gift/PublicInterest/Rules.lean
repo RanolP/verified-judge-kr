@@ -32,6 +32,13 @@ inductive Excuse
   | legalObstacle
   deriving Repr, DecidableEq
 
+/-- 공익법인의 소득 하나와 그중 직접 공익목적사업에 사용한 비율(%). -/
+structure IncomeUse where
+  /-- 출연재산에서 생겼는가(출연재산으로 영위하는 수익사업 포함). -/
+  fromContributed : Bool
+  usedPct : Nat
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. -/
 structure World where
   -- 상속세 과세가액 불산입
@@ -56,14 +63,16 @@ structure World where
   -- 증여세 사후관리
   /-- 출연받은 재산을 직접 공익목적사업에 사용했다. -/
   used : Option Bool := none
+  /-- 3년 이내에 사용하지 못한 것이 출연받을 때 있던 그 법령상 장애 때문이다. -/
+  unusedForSameObstacle : Option Bool := none
   /-- 설립허가가 취소되었다. -/
   licenseRevoked : Bool := false
   /-- 사용에 장기간이 걸린다는 주무부장관의 인정(연장 승인)이 있었다. -/
   ministerRecognized : Option Bool := none
   /-- 인정받은 기간 안에 출연재산을 전부 출연목적에 사용했다. -/
   usedWithinRecognized : Option Bool := none
-  /-- 출연재산에서 생긴 소득 가운데 직접 공익목적사업에 사용한 비율(%). 출연재산과 무관한 사업의 소득은 넣지 않는다. -/
-  contributedIncomeUsedPct : Option Nat := none
+  /-- 판결문이 말하는 소득들과 각 사용 비율. -/
+  incomes : List IncomeUse := []
   /-- 매각한 재산이 증여를 직접 원인으로 받은 재산이다. -/
   soldDirectlyDonated : Option Bool := none
   -- 주식 보유 한도 (만분율)
@@ -134,7 +143,7 @@ def RevokedBreach (w : World) : Prop :=
 /-- 출연받을 때 알았거나 알 수 있었던 법령상 장애 때문에 사용하지 못한 것은 부득이한 사유가 아니다. 장애가 해소될
 가능성이 충분했던 경우는 다르다. [법리: known_obstacle] -/
 def KnownObstacleBreach (w : World) : Prop :=
-  w.used = some false ∧ w.knewObstacle ∧ ¬ w.obstacleResolvable
+  w.used = some false ∧ w.unusedForSameObstacle = some true ∧ w.knewObstacle ∧ ¬ w.obstacleResolvable
 
 /-- 주무부장관이 인정한 기간 안에 전부 사용하면 과세대상에서 빠진다. 세무서장에게 보고했는지는 요건이 아니다.
 [법리: recognition_suffices] -/
@@ -147,14 +156,15 @@ def LongTermExempt (w : World) : Prop :=
 def incomeStandardPct (fiscalEnd : Date) : Nat :=
   if fiscalEnd < 20001231 then 50 else if fiscalEnd < 20221231 then 70 else 80
 
-/-- 어느 사업연도의 기준으로든 운용소득 사용실적이 미달한다. 기준이 되는 소득은 출연재산에서 생긴 것뿐이다.
-[법리: contributed_income_only] -/
+/-- 출연재산에서 생긴 소득 가운데 어느 사업연도의 기준으로든 사용실적이 미달하는 것이 있다. 출연재산과 무관한 소득은
+보지 않는다. 사업연도를 `World`에 두지 않았으므로 필요조건이고, 부정할 때에만 쓴다. [법리: contributed_income_only] -/
 def IncomeShortfall (w : World) : Prop :=
-  ∃ p d, w.contributedIncomeUsedPct = some p ∧ p < incomeStandardPct d
+  ∃ u ∈ w.incomes, u.fromContributed = true ∧ ∃ d, u.usedPct < incomeStandardPct d
 
-theorem not_incomeShortfall_of_all {w : World} (h : w.contributedIncomeUsedPct = some 100) : ¬ IncomeShortfall w := by
-  rintro ⟨p, d, hp, hlt⟩
-  rw [h] at hp; cases hp
+theorem not_incomeShortfall_of_all {w : World}
+    (h : ∀ u ∈ w.incomes, u.fromContributed = true → u.usedPct = 100) : ¬ IncomeShortfall w := by
+  rintro ⟨u, hu, hc, d, hlt⟩
+  rw [h u hu hc] at hlt
   unfold incomeStandardPct at hlt
   split at hlt
   · omega

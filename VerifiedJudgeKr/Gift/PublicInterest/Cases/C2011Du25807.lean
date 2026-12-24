@@ -25,10 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: known_obstacle
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "이 사건 임야를 직접 공익목적사업 등에 사용하지 아니한" -/
   f1 : w.used = some false
+  /-- [s13] 원문: "제11조의 행위제한규정으로 말미암아 이 사건 임야에 사찰이나 수련장 등의 종교시설을 건축하는 것이 불가능하였던 사실" -/
+  f2 : w.unusedForSameObstacle = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -38,7 +40,7 @@ structure Assessments (w : World) : Prop where
   a2 : ¬ w.obstacleResolvable
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : KnownObstacleBreach w := by
-  exact ⟨hf.f1, ha.a1, ha.a2⟩
+  exact ⟨hf.f1, hf.f2, ha.a1, ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,11 +48,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : KnownObstac
 def model : World :=
   { World.base with
     used := some false
+    unusedForSameObstacle := some true
     knewObstacle := True
     obstacleResolvable := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

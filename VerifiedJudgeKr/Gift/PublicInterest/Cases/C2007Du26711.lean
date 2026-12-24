@@ -27,18 +27,25 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "그 수입의 전부를 공익목적사업에 사용" -/
-  f1 : w.contributedIncomeUsedPct = some 100
+  /-- [s13] 원문: "토익시험 등을 시행·관리하면서 얻은 소득의 일부와 출연재산에서 나온 소득(임대료와 이자수입) 전부를 공익목적사업에 사용" -/
+  f1 : ∃ q, w.incomes = [⟨false, q⟩, ⟨true, 100⟩] ∧ q < 100
 
 theorem holding (w : World) (hf : Findings w) : ¬ IncomeShortfall w := by
-  exact not_incomeShortfall_of_all hf.f1
+  obtain ⟨q, hq, _⟩ := hf.f1
+  apply not_incomeShortfall_of_all
+  intro u hu hc
+  rw [hq] at hu
+  simp at hu
+  rcases hu with rfl | rfl
+  · cases hc
+  · rfl
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    contributedIncomeUsedPct := some 100 }
+    incomes := [⟨false, 10⟩, ⟨true, 100⟩] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
