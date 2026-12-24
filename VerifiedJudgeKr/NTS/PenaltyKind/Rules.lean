@@ -70,6 +70,8 @@ structure World where
   priorGiftOn : Option Date
   priorGiftRescindedOn : Option Date
   priorGiftValue : Option Won
+  /-- 종전 증여에 대해 낸 증여세액 -/
+  priorGiftTaxPaid : Option Won
   /-- 종전 증여가액을 이번 신고의 과세가액에 가산했다 -/
   priorGiftAdded : Option Bool
   payment : Payment
@@ -118,7 +120,7 @@ structure World where
   noticeDefectCured : Prop
   /-- 조세의 부과·징수를 못 하게 하거나 현저히 곤란하게 하는 적극적 행위가 인정된다 -/
   unjustActShown : Prop
-  /-- 명의를 남에게 둔 것이 조세포탈 목적에서 비롯되었다고 인정된다 -/
+  /-- 그 행위(명의위장 등)가 조세포탈 목적에서 비롯되었다고 인정된다 -/
   evasionPurposeShown : Prop
   /-- 발급자의 세액 면탈로 국가 조세수입이 준다는 인식이 인정된다 -/
   revenueLossAwarenessShown : Prop
@@ -137,6 +139,7 @@ def World.base : World where
   priorGiftOn := none
   priorGiftRescindedOn := none
   priorGiftValue := none
+  priorGiftTaxPaid := none
   priorGiftAdded := none
   payment := .unknown
   baseCancelled := none
@@ -182,8 +185,10 @@ def NoReturnBreach (w : World) : Prop :=
 /-- 상속세및증여세법 제31조④·제47조②: 신고기한(3월) 뒤에 합의해제한 종전 증여는 증여로 남고,
 10년 안에 동일인에게서 받은 1천만원 이상은 이번 과세가액에 더한다. 더하지 않았으면 미달신고다. -/
 def PriorGiftOmitted (w : World) (current : Date) : Prop :=
-  ∃ p r v, w.priorGiftOn = some p ∧ w.priorGiftRescindedOn = some r ∧ w.priorGiftValue = some v ∧
-    addMonths p 3 < r ∧ current ≤ addMonths p 120 ∧ 10000000 ≤ v ∧ w.priorGiftAdded = some false
+  ∃ p r, w.priorGiftOn = some p ∧ w.priorGiftRescindedOn = some r ∧
+    addMonths p 3 < r ∧ current ≤ addMonths p 120 ∧ w.priorGiftAdded = some false ∧
+    -- 증여세율은 100% 미만이므로 증여가액은 그 증여세액보다 작을 수 없다.
+    ((∃ v, w.priorGiftValue = some v ∧ 10000000 ≤ v) ∨ (∃ t, w.priorGiftTaxPaid = some t ∧ 10000000 ≤ t))
 
 /-- 국세기본법 시행령 제27조의2②2다목(2009-02-06 대통령령 제21316호~2012 개정 전): 상속·증여재산을 신고했는데 평가방법 차이로 적게 된 과표.
 과소신고가산세만의 예외다. -/
@@ -238,8 +243,7 @@ def EmployeeExcuse (w : World) : Prop :=
 
 /-- 부당(부정)한 방법의 높은 세율을 적용하기 위한 요건. -/
 def HeavyLawful (w : World) : Prop :=
-  Imposable w ∧ w.unjustActShown ∧
-    (w.nomineeUse = some true → w.evasionPurposeShown) ∧
+  Imposable w ∧ w.unjustActShown ∧ w.evasionPurposeShown ∧
     (w.falseInvoice = some true → w.revenueLossAwarenessShown) ∧
     ¬ EmployeeExcuse w
 
