@@ -203,7 +203,7 @@
    "model": "titled := [.holder],\noperated := [.behind],\nfunded := [.behind],\nmanaged := [.behind],\nholderNoStaff := true",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "명목회사·자금·업무 관장 사실은 있으나 이 사실에서 실질 당사자를 끌어내는 일반 법리가 없다. 법원의 \"명의상의 당사자일 뿐 ... 실질적인 당사자\" 판단은 결론 자체다. 2008두8499 법리는 조세회피 목적까지 요구하는데 이 판결은 그 말을 하지 않는다.",
+   "unproved_reason": "명목회사·자금·업무 관장 사실은 있으나 이 사실에서 실질 당사자를 끌어내는 일반 법리가 없다. 법원의 \"명의상의 당사자일 뿐 ... 실질적인 당사자\" 판단은 결론 자체다. 2008두8499 법리는 조세회피 목적까지 요구하는데 이 판결은 그 말을 하지 않는다(2012. 1. 19.의 뒤 법리이기도 하다).",
    "same_case_doctrine": []
   }
  ]
