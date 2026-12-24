@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "과세가 누락된 사례가 적지 않았던 것일 뿐" -/
+  /-- [s17] 원문: "과세대상확인에 어려운 점이 있어 과세가 누락된 사례가 적지 않았던 것일 뿐" -/
   f1 : w.practiceGrounds = [.nonTaxation]
 
 theorem holding (w : World) (hf : Findings w) : ¬ PracticeBreach w := by

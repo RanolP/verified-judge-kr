@@ -60,7 +60,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "피고들이 이 사건 처분시까지 원고들에게 종합소득세를 부과하지 아니하였다" -/
+  /-- [s9] 원문: "피고들은 1999. 6. 8.부터 같은 해 7. 14.까지 사이에, 이 사건 회사의 수입으로 계상한 변리사업무 수입금액을 원고들의 사업수입으로 보아, 원고들에게 1994.분부터 1997.분까지의 종합소득세를 부과(이하 ‘이 사건 처분’이라 한다)" -/
   f1 : w.practiceGrounds = [.nonTaxation]
 
 theorem holding (w : World) (hf : Findings w) : ¬ PracticeBreach w := by

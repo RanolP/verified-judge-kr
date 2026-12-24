@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s31] 원문: "원고의 장부상 누락된 비용과 가공매출을 기초로 한 이 사건 부과처분" -/
+  /-- [s20] 원문: "원고의 1998년도, 1999년도 및 2001년도 분식결산내역뿐만 아니라 2000년도 분식결산내역" -/
   f1 : w.betrayalGrounds = [.laterContest]
 
 theorem holding (w : World) (hf : Findings w) : ¬ TaxpayerBreach w := by
