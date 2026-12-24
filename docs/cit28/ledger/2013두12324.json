@@ -851,12 +851,6 @@
       "src": "s18",
       "quote": "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
      }
-    },
-    {
-     "name": "a4",
-     "src": "s17",
-     "quote": "정당한 사유로 인하여 업무에 사용하지 아니하는 부동산’에 해당하지도 아니한다",
-     "prop": "¬ w.justified"
     }
    ],
    "conclusion": {
@@ -864,7 +858,7 @@
     "quote": "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
    },
    "status": "proved",
-   "model": "acquired := some 20030902\nrestrictedFrom := some 20030725\ndisposed := some 20090107\nground := .unused\nblocksPurpose := False\ndirectlyUsed := False\ngracePassed := True\njustified := False",
+   "model": "acquired := some 20030902\nrestrictedFrom := some 20030725\ndisposed := some 20090107\nground := .unused\nblocksPurpose := False\ndirectlyUsed := False\ngracePassed := True",
    "doctrines_used": [
     "purpose_restriction",
     "admin_restriction"
@@ -872,7 +866,7 @@
    "same_case_doctrine": [
     "purpose_restriction"
    ],
-   "note": "판단 전제 a2(원심 s17)와 a4(s17)는 s18이 수긍했다. a3은 원심이 인용한 제1심(b87)의 판단이며, 원심은 이 부분을 고치지 않았다(a11~a41). a3의 '5년 경과'는 World가 담는 제1토지(2003. 9. 2. 취득, 2009. 1. 7. 양도)에 맞는다. 제4토지(2004. 12. 31. 취득)는 양도일까지 5년이 되지 않아 b87의 '각 부동산'이라는 문장과 날짜가 맞지 않는다. 사업연도(원심 a9: 2008 사업연도)는 증명에 쓰지 않았다.",
+   "note": "판단 전제 a2(원심 s17)는 s18이 수긍했다. a3은 원심이 인용한 제1심(b87)의 판단이며, 원심은 이 부분을 고치지 않았다(a11~a41). a3의 '5년 경과'는 World가 담는 제1토지(2003. 9. 2. 취득, 2009. 1. 7. 양도)에 맞는다. 제4토지(2004. 12. 31. 취득)는 양도일까지 5년이 되지 않아 b87의 '각 부동산'이라는 문장과 날짜가 맞지 않는다. 사업연도(원심 a9: 2008 사업연도)는 증명에 쓰지 않았다.",
    "goal": "RealtyBody w ∧ ¬ Restricted w",
    "proof": "refine ⟨?_, ?_⟩\n· simp only [RealtyBody, hf.f4]\n  exact ⟨ha.a2, Or.inl ha.a3⟩\n· rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f2, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)"
   }

@@ -38,15 +38,13 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "이 사건 각 토지를 업무에 사용한 것으로 볼 수 없다" -/
   f4 : w.ground = .unused
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "이 사건 각 토지를 업무에 사용한 것으로 볼 수 없다" -/
   a2 : ¬ w.directlyUsed
   /-- [제1심 서울행정법원 2012-06-08 선고 2011구합10973 · b87] 원문: "유예기간 5년이 경과하도록 업무에 사용하지 아니하다가 그대로 양도하였으므로"
   상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
   a3 : w.gracePassed
-  /-- [s17] 원문: "정당한 사유로 인하여 업무에 사용하지 아니하는 부동산’에 해당하지도 아니한다" -/
-  a4 : ¬ w.justified
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w ∧ ¬ Restricted w := by
   refine ⟨?_, ?_⟩
@@ -69,11 +67,10 @@ def model : World :=
     ground := .unused
     blocksPurpose := False
     directlyUsed := False
-    gracePassed := True
-    justified := False }
+    gracePassed := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
