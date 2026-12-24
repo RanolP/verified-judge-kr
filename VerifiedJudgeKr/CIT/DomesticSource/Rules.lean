@@ -79,7 +79,7 @@ structure World where
   -- 이자·배당
   payerIsKorean : Bool          -- 지급자가 국가·거주자·내국법인·국내사업장
   ownForeignBranchLoan : Option Bool  -- 거주자·내국법인의 국외사업장이 직접 차용한 차입금
-  thinCapDividend : Bool        -- 국제조세조정법 제14조에 따라 배당으로 처분된 금액
+  excessShareholderDebtInterest : Bool -- 국외지배주주 차입금이 출자지분의 법정 배수를 넘는 부분의 지급이자다
   -- 사용료
   object : Object
   usedInKR : Bool               -- 대상(특허는 그 특허기술)을 국내에서 사용했다
@@ -135,7 +135,7 @@ structure World where
 
 def World.base : World :=
   { lawBefore := none, payDate := none, asserted := .other, hasKRPE := none,
-    payerIsKorean := false, ownForeignBranchLoan := none, thinCapDividend := false,
+    payerIsKorean := false, ownForeignBranchLoan := none, excessShareholderDebtInterest := false,
     object := .right, usedInKR := false, paidInKR := false, patentUnregisteredInKR := false,
     swSourceCode := none, swCustomMade := none, swUsageBasedFee := none, swOwnCopiesAsIs := false,
     leasedAndUsed := false,
@@ -213,8 +213,8 @@ def RoyaltySource (v : PatentView) (w : World) : Prop :=
 def InterestSource (w : World) : Prop :=
   w.payerIsKorean = true ∧ (w.ownForeignBranchLoan = some false ∨ w.loanInSubstance)
 
-/-- §93 2호(구 §55① 2호): 내국법인 배당, 국제조세조정법 제14조 배당 처분액. -/
-def DividendSource (w : World) : Prop := w.payerIsKorean = true ∨ w.thinCapDividend = true
+/-- §93 2호(구 §55① 2호): 내국법인 배당. 국제조세조정법 제14조: 국외지배주주 차입금의 배수 초과분 이자는 배당으로 본다. -/
+def DividendSource (w : World) : Prop := w.payerIsKorean = true ∨ w.excessShareholderDebtInterest = true
 
 /-- §93 5호, 시행령 §132① 4호(국외 계약·국내 작업). [법리] 용역의 중요하고 본질적인 부분이 국내에서
 이루어지면 국내원천이다(95누8904). -/
@@ -287,8 +287,10 @@ def Relief (s : State) (w : World) : Prop :=
   match w.asserted with
   -- 한·미 협약 제16조 제1항
   | .intangibleSale => s = .us ∧ w.contingentPrice = some false ∧ CapitalAssetUS w
-  -- 주식 양도소득은 거주지국 과세(한·벨 제13조 제3항: 2010두11948 등)
-  | .securities | .realEstateShare => s = .belgium ∨ s = .malaysia
+  -- 주식 양도소득은 거주지국 과세(한·벨 제13조 제3항: 2010두11948 등, 한·미 제16조 제1항: 2015두55134)
+  | .securities => s = .belgium ∨ s = .malaysia ∨ s = .us
+  -- 부동산주식. 한·미는 1999년 상호합의로 소재지국이 과세하므로 넣지 않는다(2015두2611)
+  | .realEstateShare => s = .belgium ∨ s = .malaysia
   -- 배당 제한세율
   | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us ∨ s = .malaysia
   -- 이자 제한세율. [법리] 지연손해금은 조약의 이자가 아니다(2014두39784)
