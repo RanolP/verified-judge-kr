@@ -39,8 +39,6 @@
   "objectivelyAbnormal",
   "specialCircumstance",
   "related",
-  "collusiveSuit",
-  "holderBenefited",
   "majorHolderRelated",
   "claimExtinct"
  ],
@@ -52,7 +50,6 @@
   "CalcOk",
   "GainExists",
   "BeforeValueOk",
-  "JudgmentDefeatsTax",
   "LossCorp",
   "LossCorpOk",
   "SpecificLossCorp",
@@ -72,7 +69,6 @@
   "VoidDecree",
   "DecreeOk",
   "DeemedDecreeOk",
-  "SpecificCorpObject",
   "Lawful"
  ],
  "doctrines": {
@@ -108,12 +104,6 @@
    "text": "증자 전 1주당 평가가액은 증자 전 시점을 기준으로 하며 증자 후 매매거래가액을 쓸 수 없다",
    "sources": [
     "2007두5110"
-   ]
-  },
-  "sham_judgment": {
-   "text": "담합 제소로 받은 결의부존재확인 확정판결은 증여세 부과처분에 영향이 없다",
-   "sources": [
-    "2006두10672"
    ]
   },
   "year_loss": {
@@ -198,13 +188,6 @@
    "text": "특수관계인의 특정법인에 대한 대여금 채권이 소멸시효 완성으로 소멸한 뒤에는 금전 무상대부에 의한 증여의제 과세를 할 수 없다",
    "sources": [
     "2025두34494"
-   ]
-  },
-  "intent_irrelevant": {
-   "text": "구 법 제41조 증여의제는 증여의사·조세회피 목적과 관계없이 적용된다",
-   "sources": [
-    "2004두4727",
-    "2004두4734"
    ]
   }
  },

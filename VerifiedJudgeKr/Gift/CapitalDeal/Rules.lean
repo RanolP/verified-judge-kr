@@ -154,10 +154,6 @@ structure World where
   specialCircumstance : Prop := False
   /-- [평가] 상대방(증여자 쪽)이 특수관계에 있다. -/
   related : Prop := False
-  /-- [평가] 그 부존재확인판결은 실제로는 유효한 증자를 두고 담합하여 제소해 받은 것이다. -/
-  collusiveSuit : Prop := False
-  /-- [평가] 주주 등이 그 거래로 이익을 얻었다. -/
-  holderBenefited : Prop := False
   /-- [평가] 전환사채등을 인수·취득한 자가 발행법인 최대주주의 특수관계인이다. -/
   majorHolderRelated : Prop := False
   /-- [평가] 과세하는 기간 전에 특수관계인의 특정법인에 대한 대여금 채권이 소멸시효 완성으로 소멸했다. -/
@@ -206,11 +202,6 @@ def GainExists (w : World) : Prop :=
 [법리: before_value] 증자 뒤의 거래가액을 쓸 수 없다. -/
 def BeforeValueOk (w : World) : Prop :=
   w.basis = some .capIncrease → w.valBase ≠ some .afterIncreaseTrade
-
-/-- 부존재확인 확정판결로 증자가 처음부터 없었던 것이 되어 과세를 다툴 수 있다.
-[법리: sham_judgment] 담합으로 받은 판결은 증여세 부과처분에 영향이 없다. -/
-def JudgmentDefeatsTax (w : World) : Prop :=
-  w.nonexistenceJudgment = true ∧ ¬ w.collusiveSuit
 
 /-- 구 법 제41조·영 제31조 제1항 제1호의 '결손금이 있는 법인': 이월결손금이 있거나, 증여일이 속하는 사업연도의
 결손금이 있다. [법리: year_loss] 증여일까지의 손익으로 따지는 배제([법리: loss_until_gift])는 `LossCorpOk`에 둔다. -/
@@ -306,11 +297,6 @@ def DecreeOk (w : World) : Prop :=
 (제26960호) 시행 뒤의 증여분부터 적용된다. 그 전의 증여분은 위임받은 시행령 없이 과세한 것이다. -/
 def DeemedDecreeOk (w : World) : Prop :=
   w.basis = some .specificCorpDeemed → ∀ d, w.giftDate = some d → 20160205 ≤ d
-
-/-- 구 법 제41조: 특수관계에 있는 자가 특정법인에 재산을 증여하거나 채무를 면제해 주주가 이익을 얻었다.
-증여의사·조세회피 목적은 요건이 아니다. [법리: intent_irrelevant] -/
-def SpecificCorpObject (w : World) : Prop :=
-  w.basis = some .specificCorp ∧ w.gaveToCorp = true ∧ w.related ∧ w.holderBenefited
 
 /-- 그 규정을 근거로 한 과세가 적법하다. -/
 structure Lawful (w : World) : Prop where
