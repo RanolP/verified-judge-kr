@@ -49,6 +49,7 @@ structure World where
   daysToApplication : Option Nat  -- 공급일부터 등록신청일까지의 일수
   exemptRegistrationOnly : Option Bool -- 매입이 '면세사업자용' 등록만 되어 있던 기간에 있었는가
   lawBefore : Option Nat          -- 적용 법률이 '법률 제N호로 개정되기 전의 것'이면 N
+  issuedByNext10th : Option Bool  -- 공급일이 속하는 달의 다음 달 10일까지, 거래일자를 발행일자로 교부했는가
   usedFor : List Use
   landWork : List LandWork
   landValueRaised : Option Bool  -- 지출한 공사로 토지의 가격이 올랐는가
@@ -64,7 +65,7 @@ structure World where
 def World.base : World :=
   { supplyYear := none, supplyPeriod := none, issuedPeriod := none, writtenPeriod := none, issuedAfterPeriod := none,
     supplied := none, invoiceReceived := none, differs := [], byMistake := none, vatCharged := none,
-    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, usedFor := [], landWork := [], landValueRaised := none, usesOtherMainlyUses := none, spenderOwnsLand := none,
+    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, issuedByNext10th := none, usedFor := [], landWork := [], landValueRaised := none, usesOtherMainlyUses := none, spenderOwnsLand := none,
     zeroRatedSales := none, upstreamFraud := none,
     confirmed := False, unawareNoFault := False, knewOrGross := False }
 
@@ -146,7 +147,13 @@ def SamePeriodConfirmed (w : World) : Prop :=
 /-- [법리] 2007두20744: 토지 소유자가 아닌 사업자의 지출은 토지 관련 매입세액이 아니다. `LandCost`의 예외로 따로 둔다. -/
 def NonOwnerLand (w : World) : Prop := w.spenderOwnsLand = some false ∧ w.landWork ≠ []
 
+/-- 구 시행령 제54조 제3호(구법 제16조 제1항 단서의 교부특례): 증빙서류로 실제 거래가 확인되면 공급일이 속하는 달의
+다음 달 10일까지 거래일자를 발행일자로 교부할 수 있다. [법리] 2008두5520: 과세기간이 지나 교부했어도 같다.
+`WrongPeriod`와 함께 성립하면 법 제16조 제1항 단서에 따라 이 특례가 앞선다. -/
+def IssueSpecialExcused (w : World) : Prop := w.issuedByNext10th = some true ∧ w.confirmed
+
 def Excused (w : World) : Prop :=
+  IssueSpecialExcused w ∨
   MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w ∨ NonOwnerLand w
 
 end VJK.VAT.InputTax

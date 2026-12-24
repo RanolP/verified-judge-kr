@@ -51,7 +51,8 @@
   "SamePeriodConfirmed",
   "Excused",
   "OtherUsersExpense",
-  "NonOwnerLand"
+  "NonOwnerLand",
+  "IssueSpecialExcused"
  ],
  "doctrines": {
   "wrong_period": {
@@ -110,6 +111,12 @@
    "text": "토지 소유자 아닌 사업자의 지출은 토지관련 매입세액이 아니다",
    "sources": [
     "2007두20744"
+   ]
+  },
+  "issue_special": {
+   "text": "교부특례에 따라 교부한 세금계산서는 과세기간이 지났어도 사실과 다른 세금계산서가 아니다",
+   "sources": [
+    "2008두5520"
    ]
   }
  },

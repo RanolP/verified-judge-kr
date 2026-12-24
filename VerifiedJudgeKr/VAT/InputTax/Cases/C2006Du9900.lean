@@ -40,7 +40,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.confirmed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excused w := by
-  exact Or.inr (Or.inl ⟨⟨_, hf.f2, by decide⟩, ⟨_, ha.a1, hf.f1⟩, ha.a2⟩)
+  exact Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f2, by decide⟩, ⟨_, ha.a1, hf.f1⟩, ha.a2⟩))
 
 #assert_no_extra_axioms holding
 
