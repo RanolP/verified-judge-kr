@@ -1,0 +1,158 @@
+{
+ "area": "cit25",
+ "title": "접대비·기부금",
+ "lean_ns": "VJK.CIT.Donation",
+ "lean_dir": "VerifiedJudgeKr/CIT/Donation",
+ "rules_module": "VerifiedJudgeKr.CIT.Donation.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "IsEntertainment w",
+   "IsDonation w",
+   "NotDonation w",
+   "NotStatutory w",
+   "OutsideRevenueBase w"
+  ],
+  "unlawful": [
+   "NotEntertainment w",
+   "NotDonation w",
+   "IsStatutory w",
+   "IsDesignated w",
+   "WithinLimit w",
+   "InRevenueBase w"
+  ],
+  "undetermined": []
+ },
+ "conclusion_ko": {
+  "lawful": "처분이 옳다(쟁점 부분)",
+  "unlawful": "처분이 그르다(쟁점 부분)",
+  "undetermined": "대법원이 가리지 않음"
+ },
+ "whole_text_fields": [],
+ "weak_goals": [
+  "IsEntertainment w",
+  "IsDonation w",
+  "InRevenueBase w",
+  "OutsideRevenueBase w",
+  "NotStatutory w"
+ ],
+ "evaluative": [
+  "aimGoodwill",
+  "aimPromotion",
+  "comparableNormal",
+  "justified",
+  "unjustified",
+  "researchByCharter"
+ ],
+ "rule_predicates": [
+  "IsEntertainment",
+  "NotEntertainment",
+  "WithinLimit",
+  "InRevenueBase",
+  "OutsideRevenueBase",
+  "IsDonation",
+  "NotDonation",
+  "IsStatutory",
+  "NotStatutory",
+  "IsDesignated"
+ ],
+ "doctrines": {
+  "entertainment": {
+   "text": "상대방이 사업 관련자이고 목적이 친목을 통한 거래관계의 원활한 진행이면 접대비다",
+   "sources": [
+    "2000두2990",
+    "2003두6559",
+    "2005두8924",
+    "2006두1098",
+    "2007두18000",
+    "92누16249",
+    "97누14194"
+   ]
+  },
+  "advertising": {
+   "text": "상대방이 불특정다수인이고 목적이 구매의욕 자극이면 광고선전비다",
+   "sources": [
+    "2000두2990",
+    "92누16249",
+    "86누378",
+    "2007두18000"
+   ]
+  },
+  "gratuitous_ent": {
+   "text": "접대비는 무상으로 지출한 것이다",
+   "sources": [
+    "97누14194"
+   ]
+  },
+  "sales_allowance": {
+   "text": "매출에누리는 익금에서 빠지는 것이다",
+   "sources": [
+    "2025두34772"
+   ]
+  },
+  "sublimit_void": {
+   "text": "법률의 접대비 한도 안의 금액을 시행령의 비목 한도로 부인할 수 없다",
+   "sources": [
+    "79누403",
+    "82누361"
+   ]
+  },
+  "revenue_base": {
+   "text": "유가증권매각대금은 매매수익 목적 거래에 한하지 않고, 지수선물 대금은 아니다",
+   "sources": [
+    "2005두8924"
+   ]
+  },
+  "donation_def": {
+   "text": "기부금은 사업과 직접 관계없이 무상으로 지출하는 재산적 증여다",
+   "sources": [
+    "87누108",
+    "91누11285",
+    "96누9164",
+    "2001두1918"
+   ]
+  },
+  "approval_condition": {
+   "text": "사업 승인 조건에 따른 기부채납액은 필요경비이고 법정기부금이 아니다",
+   "sources": [
+    "2001두1918"
+   ]
+  },
+  "low_sale": {
+   "text": "정당한 사유 없는 저가양도의 차액은 기부금이다",
+   "sources": [
+    "92누18320",
+    "2000두8127"
+   ]
+  },
+  "market_price": {
+   "text": "정상적인 매매실례가 있으면 그 가액이 시가다",
+   "sources": [
+    "2005두937"
+   ]
+  },
+  "gov_relay": {
+   "text": "국가에 실질적으로 기증한 것만 국가 기부금이다",
+   "sources": [
+    "80누289"
+   ]
+  },
+  "research_body": {
+   "text": "정부 허가를 받은 학술연구 목적 단체면 구체적 연구실적은 요건이 아니다",
+   "sources": [
+    "2008두15541"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/법인세법/법률/제18조/index.tsv",
+  "data/statutes/법인세법/법률/제18조의2/index.tsv",
+  "data/statutes/법인세법/법률/제24조/index.tsv",
+  "data/statutes/법인세법/법률/제25조/index.tsv",
+  "data/statutes/법인세법/시행령/제35조/index.tsv",
+  "data/statutes/법인세법/시행령/제36조/index.tsv",
+  "data/statutes/법인세법/시행령/제40조/index.tsv",
+  "data/statutes/법인세법/시행령/제42조/index.tsv"
+ ]
+}
