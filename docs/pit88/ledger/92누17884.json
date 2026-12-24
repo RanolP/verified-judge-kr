@@ -18,62 +18,62 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 양천세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1992.10.9. 선고 91구1741 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  피고소송수행자의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결 이유에 의하면, 원심은 거시증거를 종합하여, 원고는 소외 1과 공동소유인 이 사건 토지를 1989.10.6. 소외 2에게 대금 190,000,000원에 매도하고 같은 달 12. 그 소유권이전등기를 경료하여 주었으나 당사자간에 위 토지에 대한 형질변경 등의 문제 때문에 위 매매계약을 합의해제하기로 하여 1990.11.14.(원심이 1990.11.13.이라고 적은 것은 명백한 착오임) 그 이전등기의 말소등기절차까지 경료한 사실을 인정한 다음, 따라서 당초의 양도계약을 합의해제하여 그 해제로 인한 말소등기까지 경료함으로써 위 계약의 이행으로 인한 물권변동의 효과는 소급적으로 소멸되고 양도소득세의 과세대상이 되는 양도는 처음부터 없었던 것으로 보아야 할 것이므로, 이 사건 부과처분은 취소되어야 한다고 판시하였는바, 기록에 비추어 원심이 취사한 증거관계를 살펴보면 원심의 이와 같은 사실인정은 정당하여 수긍이 가고 거기에 논지가 지적하는 심리미진 및 채증법칙의 위배가 없고, 위 판단 또한 정당하다 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그리고 기록과 원심판결에 의하면 원심은 위 토지에 대한 형질변경 등의 문제 때문에 위 매매계약의 이행이 완결되지 아니한 상태에서 위 계약이 합의해제되었다는 취지이므로 거기에 지적하는 바와 같은 법리오해도 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "논지는 모두 이유 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "대법관 김주한(재판장) 윤관 김용준 천경송(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -81,8 +81,41 @@
    "id": "92누17884-1",
    "set": "holdout",
    "old_expect": "notTransfer",
-   "old_facts": "date := 19891012, cause := some .sale, forValue := some true, transferred := some true, void := some false, rescinded := some true, ownerTaxed := some true",
-   "old_note": "원고가 1989.10.6. 공유토지를 매도하고 10.12. 이전등기했으나 형질변경 문제로 합의해제하여 1990.11.14. 말소등기까지 마쳤다. 물권변동 효과가 소급 소멸하여 양도가 처음부터 없었다고 본 원심을 지지했고, 계약 이행이 완결되지 않은 상태에서 해제된 취지라 법리오해도 없다고 했다."
+   "old_note": "원고가 1989.10.6. 공유토지를 매도하고 10.12. 이전등기했으나 형질변경 문제로 합의해제하여 1990.11.14. 말소등기까지 마쳤다. 물권변동 효과가 소급 소멸하여 양도가 처음부터 없었다고 본 원심을 지지했고, 계약 이행이 완결되지 않은 상태에서 해제된 취지라 법리오해도 없다고 했다.",
+   "court_conclusion": "notTransfer",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "이 사건 토지",
+     "prop": "w.asset = some .realEstate"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "대금 190,000,000원에 매도",
+     "prop": "w.form = some .sale"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "위 매매계약을 합의해제하기로 하여",
+     "prop": "w.undo = .agreedRescission"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "rescission"
+   ],
+   "model": "asset := some .realEstate\nform := some .sale\nundo := .agreedRescission",
+   "conclusion": {
+    "src": "s8",
+    "quote": "위 판단 또한 정당"
+   },
+   "status": "proved",
+   "goal": "¬ Transfer w",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -18,62 +18,62 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고 소송대리인 변호사  정태류",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 강남세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1990.4.12. 선고 89구12898 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심이 확정한 사실에 의하면, 원고는 공공용지의취득및보상에관한특례법에 정한 절차에 따라 소외 산업기지개발공사(이하 공사라 한다)와 손실보상에 관한 협의를 거쳐 이 사건 토지에 관하여 손실보상금을 받고 공사명의의 소유권이전등기를 하여 주었다는 것인바, 그렇다면 이는 소득세법 제4조제3항이 규정하는 바의 자산이 유상으로 사실상 이전되는 것에 해당하는 것이라고 할 것이고, 원고와 공사간에 위와 같은 협의를 함에 있어 공사는 사업완료후 분양가능지역(공공시설지역 제외)을 원토지소유자에게 분양하며 분양가격은 당초 매수가격으로 하기로 약정한 바 있다고 하여도 양도소득세의 과세대상인 자산의 유상이전에 해당하지 아니한다고 할 수 없고, 원고가 위와 같은 약정에 따라 장차(공사의 사업완료 후) 당초의 매매가격으로 다시 분양받기로 한 바 있었다고 하여 원고가 분양받지 아니하기로 확정될 때까지 자산의 양도가 없었다거나 양도소득이 발생하지 아니하였다고 볼 수는 없는 것이라 할 것이므로 이와 같은 취지의 원심판단은 정당하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "소론의 관례들은 이 사건에 적절한 것이 아니다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "따라서 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "대법관 김덕주(재판장) 윤관 배만운 안우만",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -81,8 +81,39 @@
    "id": "90누3713-1",
    "set": "holdout",
    "old_expect": "transfer",
-   "old_facts": "date := 19901113, cause := some .sale, forValue := some true, transferred := some true, void := some false, rescinded := some false, ownerTaxed := some true",
-   "old_note": "공공용지의취득및보상에관한특례법 절차에 따른 협의취득(손실보상금 수령·공사 명의 이전등기)은 자산의 유상 사실상 이전이고, 사업완료 후 당초 가격으로 재분양받기로 한 약정이 있어도 양도가 없었다고 볼 수 없다는 원심을 지지했다. cause는 협의취득을 매매로 분류했다(수용으로 볼 여지 있음)."
+   "old_note": "공공용지의취득및보상에관한특례법 절차에 따른 협의취득(손실보상금 수령·공사 명의 이전등기)은 자산의 유상 사실상 이전이고, 사업완료 후 당초 가격으로 재분양받기로 한 약정이 있어도 양도가 없었다고 볼 수 없다는 원심을 지지했다. cause는 협의취득을 매매로 분류했다(수용으로 볼 여지 있음).",
+   "court_conclusion": "transfer",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "이 사건 토지",
+     "prop": "w.asset = some .realEstate"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "손실보상에 관한 협의를 거쳐 이 사건 토지에 관하여 손실보상금을 받고",
+     "prop": "w.form = some .expropriation"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "원토지소유자에게 분양하며 분양가격은 당초 매수가격으로 하기로 약정",
+     "prop": "w.undo = .futureBuybackOption"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "asset := some .realEstate\nform := some .expropriation\nundo := .futureBuybackOption",
+   "conclusion": {
+    "src": "s8",
+    "quote": "이와 같은 취지의 원심판단은 정당"
+   },
+   "status": "proved",
+   "goal": "TransferMet w ∧ ¬ Undone w",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "same_case_doctrine": []
   }
  ]
 }
