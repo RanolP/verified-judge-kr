@@ -332,8 +332,9 @@ def ThinCapDutyArisen (w : World) : Prop :=
 
 /-! ## 위약금 몰취 -/
 
-/-- [법리: forfeited_deposit] 국내에서 준 계약금이 위약금으로 몰취되는 것도 제98조의 "지급"이다.
-구 법인세법 제93조 제11호 (나)목, 시행령 제132조 제10항. -/
+/-- [법리: forfeited_deposit] 계약금이 위약금으로 몰취되는 것도 제98조의 "지급"이다. 구 법인세법 제93조 제11호 (나)목,
+시행령 제132조 제10항. 쟁점이 된 "지급" 해당성만 본다. 제93조의 "국내에서 지급" 장소 요건과 시행령의
+"본래 지급에 대한 손해를 넘는 배상" 요건은 담지 않았다(다투어지지 않았고 인정 문장이 없다). -/
 def ForfeitureIsPayment (w : World) : Prop :=
   w.sellerIsForeignCorp = true ∧ w.forfeitureClause = true ∧ w.depositForfeited = true
 
