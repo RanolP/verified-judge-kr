@@ -29,10 +29,6 @@ import VerifiedJudgeKr.CIT.InterestLaws
 import VerifiedJudgeKr.CIT.InterestCalibration
 import VerifiedJudgeKr.CIT.InterestValidation
 import VerifiedJudgeKr.CIT.InterestHoldout
-import VerifiedJudgeKr.Gift.CapitalDeal
-import VerifiedJudgeKr.Gift.CapitalDealLaws
-import VerifiedJudgeKr.Gift.CapitalDealCalibration
-import VerifiedJudgeKr.Gift.CapitalDealValidation
 import VerifiedJudgeKr.CIT.Donation
 import VerifiedJudgeKr.CIT.DonationLaws
 import VerifiedJudgeKr.CIT.DonationCalibration
@@ -149,3 +145,5 @@ import VerifiedJudgeKr.PIT.TimingTransfer.Rules
 import VerifiedJudgeKr.PIT.TimingTransfer.Cases
 import VerifiedJudgeKr.CIT.Timing.Rules
 import VerifiedJudgeKr.CIT.Timing.Cases
+import VerifiedJudgeKr.Gift.CapitalDeal.Rules
+import VerifiedJudgeKr.Gift.CapitalDeal.Cases
