@@ -64,7 +64,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "원천징수의무자의 실체상 납세의무의 존부나 범위에 어떠한 변동을 가져오는 것이 아니므로 항고소송의 대상이 되는 독립된 행정처분이라고 할 수 없다는 이유로, 같은 취지에서 이 사건 소득금액변동통지의 취소를 구하는" -/
+  /-- [s9] 원문: "원고가 이 사건 소득금액변동통지에 불복하여" -/
   f1 : w.act = some .incomeNotice
 
 theorem holding (w : World) (hf : Findings w) : Reviewable w := by
