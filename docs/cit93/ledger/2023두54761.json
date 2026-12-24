@@ -387,12 +387,6 @@
      "prop": "w.claimed = some .us"
     },
     {
-     "name": "f3",
-     "src": "s28",
-     "quote": "확정적인 고정대가일 뿐",
-     "prop": "w.contingentPrice = some false"
-    },
-    {
      "name": "f4",
      "src": "s9",
      "quote": "간암 표적치료용 화합물에 대한 기술 및 노하우",
@@ -405,7 +399,15 @@
      "prop": "w.usedInBusiness = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s28",
+     "quote": "확정적인 고정대가일 뿐",
+     "prop": "w.contingentPrice = some false",
+     "note": "조건부 변동대가가 아니라는 것은 원심의 판단이고 s29이 수긍했다."
+    }
+   ],
    "doctrines_used": [
     "capital_asset_us"
    ],

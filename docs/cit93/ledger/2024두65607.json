@@ -467,12 +467,6 @@
      "prop": "w.claimed = some .us"
     },
     {
-     "name": "f3",
-     "src": "s60",
-     "quote": "확정적인 고정대가일 뿐",
-     "prop": "w.contingentPrice = some false"
-    },
-    {
      "name": "f4",
      "src": "s14",
      "quote": "반도체 기술",
@@ -485,7 +479,15 @@
      "prop": "w.usedInBusiness = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s60",
+     "quote": "확정적인 고정대가일 뿐",
+     "prop": "w.contingentPrice = some false",
+     "note": "조건부 변동대가가 아니라는 것은 원심의 판단이고 s61이 수긍했다."
+    }
+   ],
    "doctrines_used": [
     "capital_asset_us"
    ],

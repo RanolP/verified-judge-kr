@@ -24,21 +24,24 @@ namespace I1
 **미증명** (court_undetermined): 구성원들의 미국 거주자성과 제6조 제7항의 원천 판정을 환송심이 더 심리하도록 해 처분의 적법 여부를 정하지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s60] 원문: "이 사건 특허의 매각대가로 수취한 확정적인 고정대가" -/
   f1 : w.asserted = .intangibleSale
   /-- [s15] 원문: "「대한민국과 미합중국간의" -/
   f2 : w.claimed = some .us
-  /-- [s60] 원문: "확정적인 고정대가일 뿐" -/
-  f3 : w.contingentPrice = some false
   /-- [s14] 원문: "반도체 기술" -/
   f4 : w.trademarkSold = false
   /-- [s79] 원문: "사업에 사용하는 재산" -/
   f5 : w.usedInBusiness = true
 
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s60] 원문: "확정적인 고정대가일 뿐" -/
+  a1 : w.contingentPrice = some false
+
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ Relief .us w := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Relief .us w := by
   intro hr
   simp [Relief, CapitalAssetUS, hf.f1, hf.f4, hf.f5] at hr
 
@@ -53,8 +56,8 @@ def model : World :=
     trademarkSold := false
     usedInBusiness := true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

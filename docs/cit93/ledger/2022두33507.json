@@ -335,19 +335,21 @@
      "prop": "w.trademarkSold = true"
     },
     {
-     "name": "f6",
-     "src": "s10",
-     "quote": "상표(이하 ‘이 사건 상표’라 한다)를 미화 210만 달러에 양수",
-     "prop": "w.contingentPrice = some false"
-    },
-    {
      "name": "f7",
      "src": "m1",
      "quote": "제14조",
      "prop": "w.asserted = .intangibleSale"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s26",
+     "quote": "‘조건부 변동대가’에 해당한다고 볼 수 없음",
+     "prop": "w.contingentPrice = some false",
+     "note": "조건부 변동대가가 아니라는 것은 원심의 판단이고 s27이 수긍했다."
+    }
+   ],
    "doctrines_used": [
     "contingent_royalty",
     "capital_asset_us"
@@ -359,8 +361,8 @@
    },
    "status": "proved",
    "goal": "¬ Taxable .factualUse w",
-   "proof": "refine not_taxable_of_shield ⟨.us, hf.f4, ⟨Or.inl ⟨Or.inr hf.f1, hf.f3, ?_⟩, Or.inr ⟨rfl, hf.f2⟩⟩, ?_⟩\n· intro h\n  simp [PassiveIncome, hf.f7] at h\n· simp [Relief, TreatyExcluded, CapitalAssetUS, hf.f7, hf.f6, hf.f5]",
-   "note": "확정 금액 210만 달러의 매매라 조건부 변동대가가 아니라고 옮겼다(원심 판단도 같다, s26). 국내법상 사용료 해당 여부는 조약이 막으므로 결론에 영향이 없다.",
+   "proof": "refine not_taxable_of_shield ⟨.us, hf.f4, ⟨Or.inl ⟨Or.inr hf.f1, hf.f3, ?_⟩, Or.inr ⟨rfl, hf.f2⟩⟩, ?_⟩\n· intro h\n  simp [PassiveIncome, hf.f7] at h\n· simp [Relief, TreatyExcluded, CapitalAssetUS, hf.f7, ha.a1, hf.f5]",
+   "note": "국내법상 사용료 해당 여부는 조약이 막으므로 결론에 영향이 없다.",
    "same_case_doctrine": [
     "capital_asset_us",
     "contingent_royalty"
