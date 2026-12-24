@@ -112,7 +112,7 @@
     {
      "name": "f2",
      "src": "s11",
-     "quote": "연부로 지급하기로 하는 이 사건 매매계약",
+     "quote": "계약체결일부터 5년 동안 6개월마다 균등하게 10회에 걸쳐 연부로 지급하기로 하는 이 사건 매매계약",
      "prop": "w.holding = some .installmentBuyer"
     },
     {

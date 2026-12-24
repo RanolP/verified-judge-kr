@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2010년분 재산세" -/
   f1 : 20100101 ≤ w.taxDate ∧ w.taxDate ≤ 20101231
-  /-- [s11] 원문: "연부로 지급하기로 하는 이 사건 매매계약" -/
+  /-- [s11] 원문: "계약체결일부터 5년 동안 6개월마다 균등하게 10회에 걸쳐 연부로 지급하기로 하는 이 사건 매매계약" -/
   f2 : w.holding = some .installmentBuyer
   /-- [s11] 원문: "건축 인·허가 업무 진행을 위한 토지사용승인" -/
   f3 : w.useGrant = some .limitedPurpose
