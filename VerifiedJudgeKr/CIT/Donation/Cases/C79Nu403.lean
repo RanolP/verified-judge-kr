@@ -25,15 +25,17 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: sublimit_void
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s38] 원문: "접대비 등의 용인 한도액은 금 277,051,718원" -/
   f1 : w.statutoryLimit = some 277051718
   /-- [s38] 원문: "실제로 지출한 접대비등 총액은 위 한도금액에 미달되는 금197,767,869원" -/
   f2 : w.entertainmentTotal = some 197767869
+  /-- [s39] 원문: "위 시행령 제44조의 2 소정의 기밀비 한도액을 초과하는 금액이라 하여 이를 손금 부인" -/
+  f3 : w.disallowedUnderDecreeSublimit = true
 
-theorem holding (w : World) (hf : Findings w) : WithinLimit w := by
-  exact ⟨_, _, hf.f2, hf.f1, by decide⟩
+theorem holding (w : World) (hf : Findings w) : SublimitDisallowanceUnlawful w := by
+  exact .withinStatutory 197767869 277051718 hf.f3 hf.f2 hf.f1 (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : WithinLimit w := by
 def model : World :=
   { World.base with
     statutoryLimit := some 277051718
-    entertainmentTotal := some 197767869 }
+    entertainmentTotal := some 197767869
+    disallowedUnderDecreeSublimit := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

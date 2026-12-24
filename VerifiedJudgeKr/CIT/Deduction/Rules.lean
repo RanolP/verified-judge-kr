@@ -115,8 +115,6 @@ structure World where
   lossFyEnd : Option Date := none
   /-- 그 결손금 가운데 손금에 넣지 않고 남은 금액이다. -/
   lossRemaining : Bool := false
-  /-- [평가] 아직 확정되지 않은 금액(장래 지출의 추산액)이다. -/
-  unfixedAmount : Prop := False
   /-- 경제의안정과성장에관한긴급명령 제18조로 변제의무가 면책된 사채다. -/
   dischargedPrivateLoan : Bool := false
   /-- 면책 뒤 그 사채를 사채권자에게 변제했다. -/
@@ -205,8 +203,6 @@ inductive NotDeductible (w : World) : Prop
   | insuranceFee : w.unlawfulRecruiterFee = true → NotDeductible w
   /-- [법리] 대부중개수수료 상한을 넘긴 중개수수료는 사회질서에 위반한 지출이다(대부업법 제11조의2). -/
   | brokerFee : w.overCapBrokerFee → NotDeductible w
-  /-- [법리] 확정되지 않은 금액은 손금으로 처리할 수 없다(구 법인세법 제9조 제3항). -/
-  | unfixed : w.unfixedAmount → NotDeductible w
   /-- 면책된 사채를 변제한 금액은 손금으로 보지 않는다(긴급명령 제25조 제7항 후단). -/
   | dischargedLoan : w.dischargedPrivateLoan = true → w.repaidAfterDischarge = true → NotDeductible w
   /-- 수익사업의 소득을 계산할 때 고유목적사업의 경비는 손금이 아니다. -/

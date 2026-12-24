@@ -18,7 +18,7 @@
    "NotEntertainment w",
    "NotDonation w",
    "IsStatutory w",
-   "WithinLimit w",
+   "SublimitDisallowanceUnlawful w",
    "InRevenueBase w"
   ],
   "undetermined": []
@@ -40,13 +40,12 @@
   "aimGoodwill",
   "aimPromotion",
   "comparableNormal",
-  "justified",
   "unjustified"
  ],
  "rule_predicates": [
   "IsEntertainment",
   "NotEntertainment",
-  "WithinLimit",
+  "SublimitDisallowanceUnlawful",
   "InRevenueBase",
   "OutsideRevenueBase",
   "IsDonation",

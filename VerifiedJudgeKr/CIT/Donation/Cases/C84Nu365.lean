@@ -21,27 +21,9 @@ namespace I1
 
 법원의 결론: 처분이 그르다(쟁점 부분)
 [s24] 원문: "원심판결중 원고 패소부분을 파기하고"
+
+**미증명** (other): 다툼은 낮거나 높은 가액의 거래에 '정당한 사유'가 있는가 하나다. 그 판단을 받으면 의제기부금 정의의 요건을 부정해 결론을 되풀이하는 것이고, 인정 사정을 정당한 사유로 잇는 조문·법리 규칙이 없다.
 -/
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "법인세법시행령 제40조 제1항 제2호 소정의 정당한 사유가 있다" -/
-  a1 : w.justified
-
-theorem holding (w : World) (ha : Assessments w) : NotDonation w := by
-  exact .justified ha.a1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    justified := True }
-
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

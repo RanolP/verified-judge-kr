@@ -44,8 +44,7 @@
   "related",
   "businessUnrelated",
   "recourseWaived",
-  "overCapBrokerFee",
-  "unfixedAmount"
+  "overCapBrokerFee"
  ],
  "rule_predicates": [
   "Deductible",
@@ -179,12 +178,6 @@
    "text": "상한 초과 대부중개수수료는 사회질서 위반 지출이다",
    "sources": [
     "2026두30158"
-   ]
-  },
-  "unfixed": {
-   "text": "미확정 금액은 손금이 아니다",
-   "sources": [
-    "71누13"
    ]
   },
   "own_event": {

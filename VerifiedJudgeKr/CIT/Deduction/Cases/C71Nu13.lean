@@ -22,28 +22,8 @@ namespace I1
 법원의 결론: 손금에 산입하지 않는다
 [s9] 원문: "원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: unfixed
+**미증명** (rule_gap): 다툼은 장래 매립비 추산액이 손금인가이다. 원심의 '미확정금액'이라는 판단만 받으면 결론의 이유를 되풀이하고, 앞으로 매립한다는 전제로 산출했다는 사정을 손금 불산입으로 잇는 당시 조문 규칙을 두지 않았다.
 -/
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고가 손금으로 계상한 위 매립비는 미확정금액" -/
-  a1 : w.unfixedAmount
-
-theorem holding (w : World) (ha : Assessments w) : NotDeductible w := by
-  exact .unfixed ha.a1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    unfixedAmount := True }
-
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

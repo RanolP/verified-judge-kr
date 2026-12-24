@@ -10,7 +10,8 @@ import VerifiedJudgeKr.Basic
 3. **규칙**: 결론마다 근거를 하나씩 든 귀납 술어다. `IsX`와 `NotX`는 서로의 부정이 아니다. `[법리]`는 판례 법리다.
 
 "접대비 아님", "기부금 아님", "통상적 비용"처럼 결론을 되풀이하는 말은 평가적 술어로 두지 않는다.
-한도액의 계산은 다루지 않는다(판결이 한도액을 숫자로 적은 79누403만 비교한다). 사람 검토 전이다.
+한도액의 계산은 다루지 않는다(판결이 한도액을 숫자로 적은 79누403만 비교한다).
+'정당한 사유가 있다'만으로 '기부금 아님'을 내는 규칙은 정의를 부정해 되풀이하는 것이어서 두지 않는다. 사람 검토 전이다.
 -/
 
 namespace VJK.CIT.Donation
@@ -29,6 +30,8 @@ structure World where
   /-- 일의 실적에 따라 주기로 미리 약정하고 그 실적에 따라 지급했다. -/
   paidByAgreedPerformance : Bool := false
   -- 접대비 한도
+  /-- 과세관청이 시행령의 비목별 한도(기밀비 한도)를 넘었다는 이유로 손금불산입했다. -/
+  disallowedUnderDecreeSublimit : Bool := false
   /-- 그 사업연도에 실제 지출한 접대비와 이와 유사한 금액의 총액(원). -/
   entertainmentTotal : Option Nat := none
   /-- 법률이 정한 그 사업연도의 접대비 한도액(원). -/
@@ -64,8 +67,6 @@ structure World where
   comparablePrice : Option Nat := none
   /-- [평가] 그 매매실례는 일반적이고 정상적인 거래여서 객관적 교환가치를 반영한다. -/
   comparableNormal : Prop := False
-  /-- [평가] 그 가액으로 거래한 데에 정당한 사유가 있다. -/
-  justified : Prop := False
   /-- [평가] 그 가액으로 거래한 데에 정당한 사유가 없다. -/
   unjustified : Prop := False
 
@@ -82,10 +83,12 @@ inductive NotEntertainment (w : World) : Prop
   /-- [법리] 접대비는 무상으로 지출한 것이다. 실적에 따른 약정 대가는 접대비가 아니다. -/
   | performancePay : w.paidByAgreedPerformance = true → NotEntertainment w
 
-/-- 접대비 지출 총액이 법률의 한도 안이어서 손금불산입할 초과액이 없다(구 법 제18조의2 제1항).
-[법리] 법률이 위임하지 않은 시행령의 비목별 한도는 법률 한도 안의 금액을 부인하지 못한다. -/
-def WithinLimit (w : World) : Prop :=
-  ∃ t l, w.entertainmentTotal = some t ∧ w.statutoryLimit = some l ∧ t ≤ l
+/-- 시행령의 비목별 한도를 넘었다는 이유의 손금불산입이 위법하다(구 법 제18조의2 제1항, 구 시행령 제44조의2). -/
+inductive SublimitDisallowanceUnlawful (w : World) : Prop
+  /-- [법리] 법률은 접대비와 유사한 금액의 합계에만 한도를 둔다. 합계가 그 한도 안이면, 위임 없는 시행령의
+  비목별 한도로는 부인하지 못한다. -/
+  | withinStatutory (t l : Nat) : w.disallowedUnderDecreeSublimit = true → w.entertainmentTotal = some t →
+      w.statutoryLimit = some l → t ≤ l → SublimitDisallowanceUnlawful w
 
 /-- 접대비 한도의 기준이 되는 '유가증권매각대금'에 든다(법 제25조 제1항 제2호, 구 시행령 제40조 제1항). -/
 inductive InRevenueBase (w : World) : Prop
@@ -109,8 +112,6 @@ inductive NotDonation (w : World) : Prop
   | approvalCondition : w.contributionAsApprovalCondition = true → NotDonation w
   /-- 용역의 대가는 무상 지출이 아니고, 현저히 비싸지 않으면 고가매입도 아니다(구 시행령 제40조 제1항). -/
   | services : w.paidForServices = true → w.priceNotExcessive = true → NotDonation w
-  /-- 정당한 사유가 있으면 의제기부금이 아니다(구 시행령 제40조 제1항 제2호, 시행령 제35조 제2호). -/
-  | justified : w.justified → NotDonation w
   /-- 매입가액이 시가의 130% 이하면 고가매입이 아니다(같은 호).
   [법리] 정상적인 매매실례가 있으면 그 가액이 시가다. -/
   | withinNormal (p m : Nat) : w.purchasePrice = some p → w.comparablePrice = some m → w.comparableNormal →

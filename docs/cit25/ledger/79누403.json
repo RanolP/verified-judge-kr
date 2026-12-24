@@ -265,6 +265,12 @@
      "src": "s38",
      "quote": "실제로 지출한 접대비등 총액은 위 한도금액에 미달되는 금197,767,869원",
      "prop": "w.entertainmentTotal = some 197767869"
+    },
+    {
+     "name": "f3",
+     "src": "s39",
+     "quote": "위 시행령 제44조의 2 소정의 기밀비 한도액을 초과하는 금액이라 하여 이를 손금 부인",
+     "prop": "w.disallowedUnderDecreeSublimit = true"
     }
    ],
    "assessments": [],
@@ -276,9 +282,9 @@
    "doctrines_used": [
     "sublimit_void"
    ],
-   "goal": "WithinLimit w",
-   "proof": "exact ⟨_, _, hf.f2, hf.f1, by decide⟩\n",
-   "model": "statutoryLimit := some 277051718\nentertainmentTotal := some 197767869",
+   "goal": "SublimitDisallowanceUnlawful w",
+   "proof": "exact .withinStatutory 197767869 277051718 hf.f3 hf.f2 hf.f1 (by decide)\n",
+   "model": "statutoryLimit := some 277051718\nentertainmentTotal := some 197767869\ndisallowedUnderDecreeSublimit := true",
    "same_case_doctrine": [
     "sublimit_void"
    ]

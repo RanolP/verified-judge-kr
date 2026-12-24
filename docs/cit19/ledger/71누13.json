@@ -79,28 +79,16 @@
    "old_note": "원심은 매립하지 않으면 순자산 감소 손실이 있다는 입증이 없고, 설령 그렇더라도 매립비는 미확정금액이어서 손금 처리할 수 없다고 판단하였고, 대법원은 이를 정당하다고 보아 원고 상고를 기각하였다.",
    "court_conclusion": "notDeductible",
    "findings": [],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "원고가 손금으로 계상한 위 매립비는 미확정금액",
-     "prop": "w.unfixedAmount"
-    }
-   ],
-   "status": "proved",
+   "assessments": [],
+   "status": "unproved",
    "conclusion": {
     "src": "s9",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "doctrines_used": [
-    "unfixed"
-   ],
-   "goal": "NotDeductible w",
-   "proof": "exact .unfixed ha.a1\n",
-   "model": "unfixedAmount := True",
-   "same_case_doctrine": [
-    "unfixed"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 장래 매립비 추산액이 손금인가이다. 원심의 '미확정금액'이라는 판단만 받으면 결론의 이유를 되풀이하고, 앞으로 매립한다는 전제로 산출했다는 사정을 손금 불산입으로 잇는 당시 조문 규칙을 두지 않았다.",
+   "model": "",
+   "same_case_doctrine": []
   }
  ]
 }
