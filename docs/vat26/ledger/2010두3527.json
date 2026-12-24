@@ -192,22 +192,19 @@
     "src": "s12",
     "quote": "부가가치세 면제 대상에 해당한다고 볼 수 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "prop": "w.account = some .own",
-     "src": "s12",
-     "quote": "국가로부터 국립공원시설의 관리 등을 위탁받아 자신의 명의와 계산으로 용역을 공급하는 것"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [
     "stateNameAccount"
    ],
-   "model": "account := some .own",
-   "status": "proved",
-   "goal": "¬ GovernmentSupply w",
-   "proof": "simp [GovernmentSupply, hf.f1]",
+   "model": "",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "국가의 명의·계산으로 공급했는지가 곧 다툼이다. '자신의 명의와 계산으로 공급하는 것일 뿐'은 자연공원법 규정에서 이끈 이 법원의 적용 결론이라 전제로 받으면 결론과 같다. 위탁관리 수익의 귀속을 명의·계산 주체로 옮기는 규칙이 없다.",
+   "partial": {
+    "goal": "w.account = some .own → ¬ GovernmentSupply w",
+    "proof": "intro h hg\nrw [hg.1] at h\ncases h"
+   },
    "same_case_doctrine": [
     "stateNameAccount"
    ]

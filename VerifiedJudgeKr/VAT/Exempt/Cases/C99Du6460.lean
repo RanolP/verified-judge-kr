@@ -21,17 +21,14 @@ namespace I1
 
 법원의 결론: 면세 대상이 아니다
 [s8] 원문: "원심의 위와 같은 인정 및 판단은 정당하고"
+
+**미증명** (rule_gap): 다툼은 주된 공급이 도서(면세)인지 교육용역인지다. ¬ EducationExempt는 어느 쪽이 맞아도 성립해 다툼을 가르지 못한다. 문제지와 PC통신 지도 가운데 무엇이 주된 거래인지 정하는 기준이 조문·법리에 없고, '주된 거래는 교육용역'은 다툼이 된 판단이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "교육시설에 대한 정부의 허가 또는 인가 등을 받은 적은 없는" -/
   f1 : w.facilityLawApproval = some false
-
-theorem holding (w : World) (hf : Findings w) : ¬ EducationExempt w := by
-  simp [EducationExempt, hf.f1]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

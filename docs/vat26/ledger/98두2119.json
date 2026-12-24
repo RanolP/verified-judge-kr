@@ -142,23 +142,19 @@
     "src": "s10",
     "quote": "기술사업 또는 이와 유사한 업을 영위하는 자에 해당한다고 할 수 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "prop": "w.technicalQualification = some false",
-     "src": "s10",
-     "quote": "원고 주장의 학력·경력자는 기술사에 미치지 못하는 특급기술자에 지나지 아니하여"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [
     "designQualification"
    ],
-   "model": "technicalQualification := some false",
-   "status": "proved",
-   "goal": "¬ QualifiedTechBusiness w",
-   "proof": "simp [QualifiedTechBusiness, hf.f1]",
-   "note": "원고가 주장한 학력·경력을 전제로 한 법령상 자격 판단이다. 검토 대상: 이 판단이 '동급 이상의 자격' 다툼의 전부다.",
+   "model": "",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "원고의 학력·경력이 '동급 이상의 자격'인지가 곧 다툼이고, '특급기술자는 기술사에 미치지 못한다'는 건설기술관리법령·엔지니어링기술진흥법령 해석 판단 하나가 결론이다. 자격 등급을 비교하는 규칙이 없다.",
+   "partial": {
+    "goal": "w.technicalQualification = some false → ¬ QualifiedTechBusiness w",
+    "proof": "intro h hq\nrw [hq.2.1] at h\ncases h"
+   },
    "same_case_doctrine": [
     "designQualification"
    ]

@@ -22,28 +22,16 @@ namespace I1
 법원의 결론: 면세 대상이 아니다
 [s10] 원문: "기술사업 또는 이와 유사한 업을 영위하는 자에 해당한다고 할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: designQualification
+**미증명** (rule_gap): 원고의 학력·경력이 '동급 이상의 자격'인지가 곧 다툼이고, '특급기술자는 기술사에 미치지 못한다'는 건설기술관리법령·엔지니어링기술진흥법령 해석 판단 하나가 결론이다. 자격 등급을 비교하는 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "원고 주장의 학력·경력자는 기술사에 미치지 못하는 특급기술자에 지나지 아니하여" -/
-  f1 : w.technicalQualification = some false
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World)  : w.technicalQualification = some false → ¬ QualifiedTechBusiness w := by
+  intro h hq
+  rw [hq.2.1] at h
+  cases h
 
-theorem holding (w : World) (hf : Findings w) : ¬ QualifiedTechBusiness w := by
-  simp [QualifiedTechBusiness, hf.f1]
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    technicalQualification := some false }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
+#assert_no_extra_axioms partial_holding
 
 end I1
 

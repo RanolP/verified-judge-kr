@@ -95,22 +95,18 @@
      "quote": "주무관청인 대구직할시 교육위원회에 등록을 마치고"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "prop": "w.activity = .teaching",
-     "src": "s8",
-     "quote": "원고의 주된 사업내용은 수강생들에게 미용체조 등을 가르치는 교육용역이고"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "registrationSuffices"
    ],
-   "model": "facilityLawApproval := some true\nactivity := .teaching",
-   "status": "proved",
-   "goal": "Exempt w",
-   "proof": "have h : EducationExempt w := ⟨ha.a1, hf.f1⟩\nsimp [Exempt, MainExempt, h]",
-   "note": "강사 채용과 하루 2시간 6개월 교습 사실(s8 앞부분)이 a1의 바탕이다. 시행령 문언은 허가·인가만 말하고, 등록으로 충분하다는 것은 이 판결의 해석이다.",
+   "model": "facilityLawApproval := some true",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "주된 사업이 교육용역인지 시설이용인지가 곧 다툼(원심은 시설이용으로 보았다)인데, 강사 채용·교습시간 같은 사실(s8)에서 주된 사업을 정하는 기준이 조문·법리에 없다. '주된 사업내용은 교육용역'이라는 판단은 다툼이 된 성격 규정이라 전제로 받지 않는다.",
+   "partial": {
+    "goal": "w.activity = .teaching → Exempt w",
+    "proof": "intro h\nhave he : EducationExempt w := ⟨h, hf.f1⟩\nsimp [Exempt, MainExempt, he]"
+   },
    "same_case_doctrine": [
     "registrationSuffices"
    ]

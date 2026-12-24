@@ -22,28 +22,16 @@ namespace I1
 법원의 결론: 면세 대상이 아니다
 [s12] 원문: "부가가치세 면제 대상에 해당한다고 볼 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: stateNameAccount
+**미증명** (rule_gap): 국가의 명의·계산으로 공급했는지가 곧 다툼이다. '자신의 명의와 계산으로 공급하는 것일 뿐'은 자연공원법 규정에서 이끈 이 법원의 적용 결론이라 전제로 받으면 결론과 같다. 위탁관리 수익의 귀속을 명의·계산 주체로 옮기는 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "국가로부터 국립공원시설의 관리 등을 위탁받아 자신의 명의와 계산으로 용역을 공급하는 것" -/
-  f1 : w.account = some .own
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World)  : w.account = some .own → ¬ GovernmentSupply w := by
+  intro h hg
+  rw [hg.1] at h
+  cases h
 
-theorem holding (w : World) (hf : Findings w) : ¬ GovernmentSupply w := by
-  simp [GovernmentSupply, hf.f1]
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    account := some .own }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
+#assert_no_extra_axioms partial_holding
 
 end I1
 

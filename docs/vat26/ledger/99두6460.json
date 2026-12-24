@@ -93,10 +93,9 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "facilityLawApproval := some false",
-   "status": "proved",
-   "goal": "¬ EducationExempt w",
-   "proof": "simp [EducationExempt, hf.f1]",
-   "note": "교육용역을 주된 거래로 본 뒤의 결론이다. 도서 공급이 주된 거래라는 주장은 따로 부정하지 않는다(약한 목표).",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 주된 공급이 도서(면세)인지 교육용역인지다. ¬ EducationExempt는 어느 쪽이 맞아도 성립해 다툼을 가르지 못한다. 문제지와 PC통신 지도 가운데 무엇이 주된 거래인지 정하는 기준이 조문·법리에 없고, '주된 거래는 교육용역'은 다툼이 된 판단이다.",
    "same_case_doctrine": []
   }
  ]

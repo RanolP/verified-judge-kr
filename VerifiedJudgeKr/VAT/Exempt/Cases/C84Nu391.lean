@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 면세 대상이다
 [s9] 원문: "면세대상인 교육용역이라고 보아야 할 것이고"
 
-이 판결이 스스로 세운 법리로 증명함: registrationSuffices
+**미증명** (rule_gap): 주된 사업이 교육용역인지 시설이용인지가 곧 다툼(원심은 시설이용으로 보았다)인데, 강사 채용·교습시간 같은 사실(s8)에서 주된 사업을 정하는 기준이 조문·법리에 없다. '주된 사업내용은 교육용역'이라는 판단은 다툼이 된 성격 규정이라 전제로 받지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,25 +30,21 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "주무관청인 대구직할시 교육위원회에 등록을 마치고" -/
   f1 : w.facilityLawApproval = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "원고의 주된 사업내용은 수강생들에게 미용체조 등을 가르치는 교육용역이고" -/
-  a1 : w.activity = .teaching
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.activity = .teaching → Exempt w := by
+  intro h
+  have he : EducationExempt w := ⟨h, hf.f1⟩
+  simp [Exempt, MainExempt, he]
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
-  have h : EducationExempt w := ⟨ha.a1, hf.f1⟩
-  simp [Exempt, MainExempt, h]
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    facilityLawApproval := some true
-    activity := .teaching }
+    facilityLawApproval := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
