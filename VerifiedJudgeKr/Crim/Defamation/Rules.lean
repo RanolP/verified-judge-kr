@@ -20,6 +20,8 @@ inductive Reach
   | public
   /-- 특정한 한 사람 또는 소수. -/
   | few
+  /-- 귀엣말 등 그 말의 대상인 본인만 들을 수 있는 방법. -/
+  | subjectOnly
   deriving DecidableEq, Repr
 
 /-- 표현 수단. -/
@@ -78,8 +80,9 @@ def World.base : World :=
     specialMalice := False, circulable := False, insulting := False, socialNormOk := False }
 
 /-- 공연성(제307조·제311조 "공연히", 정보통신망법 제70조 "공공연하게").
-[법리] 불특정 또는 다수인이 인식할 수 있는 상태. 특정 소수에게 했어도 전파가능성이 있으면 된다. -/
-def Public (w : World) : Prop := w.reach = some .public ∨ w.spreadLikely
+[법리] 불특정 또는 다수인이 인식할 수 있는 상태. 특정 소수에게 했어도 전파가능성이 있으면 된다.
+[법리] 본인만 들을 수 있게 그 사람에 관한 말을 했으면 전파가능성이 있다고 볼 수 없다(2004도2880). -/
+def Public (w : World) : Prop := w.reach = some .public ∨ (w.spreadLikely ∧ w.reach ≠ some .subjectOnly)
 
 /-- [법리] 국가나 지방자치단체는 명예훼손죄·모욕죄의 피해자가 될 수 없다. -/
 def Eligible (w : World) : Prop := w.victim ≠ some .stateOrLocal
