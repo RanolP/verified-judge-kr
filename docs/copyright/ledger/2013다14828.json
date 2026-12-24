@@ -149,6 +149,12 @@
      "quote": "두 부분의 가락은 현저히 유사하고, 리듬도 유사하다",
      "prop": "w.partsInEarlierWorks",
      "note": "비교대상1이 원고 곡보다 먼저 공표된 것은 [s15]."
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "두 부분의 가락은 현저히 유사하고, 리듬도 유사하다",
+     "prop": "w.similarityShownForReliance"
     }
    ],
    "assessments": [
@@ -158,16 +164,31 @@
      "quote": "음악저작물에서 일반적으로 사용되는 정도의 것",
      "prop": "w.restCommonplace",
      "note": "겹치지 않는 화성 부분이 통상적이라는 판단."
+    },
+    {
+     "name": "a2",
+     "src": "s18",
+     "quote": "비교대상1 저작물에 대한 원고의 접근가능성",
+     "prop": "w.accessOpportunity",
+     "note": "이 법원의 판단. 근거는 [s15]."
+    },
+    {
+     "name": "a3",
+     "src": "s18",
+     "quote": "새로운 창작성을 더한 정도에는 이르지 아니한 것으로 보인다",
+     "prop": "w.negligibleAddedExpression",
+     "note": "이 법원의 판단. 창작성 결론([s19]) 한 단계 아래다."
     }
    ],
-   "model": "partsInEarlierWorks := True\nrestCommonplace := True",
+   "model": "partsInEarlierWorks := True\nsimilarityShownForReliance := True\naccessOpportunity := True\nnegligibleAddedExpression := True\nrestCommonplace := True",
    "status": "proved",
    "goal": "NotInfringes w",
-   "proof": "exact .noWork (.priorAndCommonplace hf.f1 ha.a1)",
+   "proof": "exact .noWork (.copiedAndCommonplace ha.a2 hf.f2 hf.f1 ha.a3 ha.a1)",
    "doctrines_used": [
-    "prior_and_common"
+    "prior_copy",
+    "reliance_presumption"
    ],
-   "note": "이 법원의 판단([s18]·[s19])과 같은 방향이나, 의거관계와 \"새로운 창작성 없음\"을 규칙 요건으로 두지 않은 규칙으로 증명했다. 주문은 원심 심리미진 파기환송이다.",
+   "note": "의거관계(접근가능성과 유사성)와 새로운 창작성 없음까지 요건으로 둔다. 주문은 원심 심리미진 파기환송이다.",
    "same_case_doctrine": []
   }
  ]

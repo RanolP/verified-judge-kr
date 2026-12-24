@@ -60,9 +60,7 @@
   "noFalseAttribution": [
    "NoFalseAttributionPublication w"
   ],
-  "complaintInvalid": [
-   "ComplaintInvalid w"
-  ],
+  "complaintInvalid": [],
   "noIdentityBreach": [
    "NoIdentityBreach w"
   ],
@@ -206,7 +204,6 @@
   "AttributionBreach",
   "CanAssert",
   "CommunicationToPublic",
-  "ComplaintInvalid",
   "ConsentNotRevocable",
   "ExcludedFromComparison",
   "Facilitates",
@@ -374,12 +371,6 @@
    "text": "전시권은 미술·건축·사진저작물에만 있다",
    "sources": [
     "2010도4468"
-   ]
-  },
-  "complaint_form": {
-   "text": "고소는 서면 또는 구술로 해야 한다",
-   "sources": [
-    "2010도9524"
    ]
   },
   "partial_use_identity": {

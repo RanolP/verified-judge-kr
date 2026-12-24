@@ -238,7 +238,7 @@ structure World where
   infringementEasilyKnown : Prop
   -- 게시 사정을 구체적으로 인식했거나 존재를 인식할 수 있었음이 외관상 명백하다
   postingAwarenessApparent : Prop
-  -- 발췌한 원저작물에 새로 가미하거나 고친 구체적 표현이 거의 없다
+  -- 가져다 쓴 원저작물에 새로 가미하거나 고친 구체적 표현이 거의 없다
   negligibleAddedExpression : Prop
   -- 권리자가 아닌 자에게 소송을 맡길 합리적 필요가 있다
   litigationTrustNeeded : Prop
@@ -423,6 +423,10 @@ inductive Unprotected (w : World) : Prop
   /-- [법리] 먼저 있던 것과 겹치는 부분을 빼면 통상적인 표현뿐인 것은 작성자의 개성이 없다
   (2002도965 기능적 저작물, 2001다50586 지도). -/
   | priorAndCommonplace : w.partsInEarlierWorks → w.restCommonplace → Unprotected w
+  /-- [법리] 선행 저작물에 의거해(접근가능성과 유사성으로 추정) 만들고 새로운 창작성을 더하지 않은 부분은 남의 것을
+  모방한 것이다. 겹치지 않는 나머지도 통상적이어야 한다(2002도965, 2013다14828). -/
+  | copiedAndCommonplace : w.accessOpportunity → w.similarityShownForReliance → w.partsInEarlierWorks →
+      w.negligibleAddedExpression → w.restCommonplace → Unprotected w
   /-- [법리] 사실·정보 자체는 보호대상이 아니다. 객관적 사실을 통상의 표현으로 적은 부분은 창작성이 없다(2009도291). -/
   | factsInCommonForm : w.contentIsObjectiveFacts → w.restCommonplace → Unprotected w
   /-- [법리] 원저작물에 다소의 수정·증감을 가한 것에 불과하면 2차적저작물이 아니다(제5조, 2010다66637). -/
@@ -527,9 +531,6 @@ inductive IsReproduction (w : World) : Prop
 
 /-- 복제가 아님. -/
 inductive NoReproduction (w : World) : Prop
-  /-- 구법 제2조 제14호의 복제는 '유형물로 다시 제작'이어서 디지털 저장만으로는 아니다. 개정법 시행 뒤의
-  행위라고 단정되지 않으면 복제로 볼 수 없다(2005도872). -/
-  | digitalSaveNotShownLater : w.savedDigitalFile → ¬ w.shownAfter20000701 → NoReproduction w
 
 inductive NotDistribution (w : World) : Prop
   /-- [법리] 배포는 유형물의 양도·대여다(제2조). 파일을 공유폴더에 담아 둔 것은 배포가 아니다(2005도872). -/
@@ -622,10 +623,6 @@ inductive NoFalseAttributionPublication (w : World) : Prop
   | othersPublished : w.publishedByOthersWithoutDefendant → NoFalseAttributionPublication w
   /-- [법리] 발행은 '복제하여 배포'하는 것이어서 복제만으로는 공표가 아니다(2017도18230, 제2조 제24호·제25호). -/
   | copyOnly : w.copiedButNeverReleased → NoFalseAttributionPublication w
-
-inductive ComplaintInvalid (w : World) : Prop
-  /-- [법리] 고소는 서면 또는 구술로 해야 한다(형사소송법 제237조 제1항, 2010도9524). -/
-  | webPortal : w.complaintOnlyByWebPortal → ComplaintInvalid w
 
 inductive NoIdentityBreach (w : World) : Prop
   /-- [법리] 일부를 그대로 통상의 방법으로 이용하고, 일부임을 쉽게 알 수 있으며 왜곡·오인 우려가 없으면

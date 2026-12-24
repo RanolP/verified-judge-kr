@@ -55,6 +55,8 @@ namespace I2
 
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s16] 원문: "피고인들이 복제권 침해행위의 방조범이 될 수 없다"
+
+**미증명** (rule_gap): 형사 사건에서 2000. 7. 1. 이후의 다운로드라고 "단정하기 어려운" 것은 증명이 없다는 판단이다. 이를 그 뒤의 복제가 아니라는 요건 없음으로 바꾸는 규칙은 두지 않았다(사람이 정할 일). 개정 전 디지털 저장이 복제가 아니라는 법리에는 행위일이 개정 전이라는 사실이 필요한데 판결문에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -66,11 +68,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "2000. 7. 1. 이후에 MP3 파일을 다운로드 받았다고 단정하기 어려운 공소외 4, 공소외 5" -/
   a1 : ¬ w.shownAfter20000701
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
-  exact .noReproduction (.digitalSaveNotShownLater hf.f1 ha.a1)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

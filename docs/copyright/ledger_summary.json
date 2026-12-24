@@ -1,0 +1,38 @@
+{
+ "area": "copyright",
+ "pending_cases": [],
+ "sets": {
+  "calibration": {
+   "issues": 140,
+   "sentences_used": 167,
+   "lower_court_premises": 0,
+   "unproved": 89,
+   "unproved:no_facts": 36,
+   "proved": 51,
+   "assessments": 45,
+   "with_assess": 29,
+   "same_case": 33,
+   "unproved:court_undetermined": 13,
+   "proved_weak": 14,
+   "unproved:rule_gap": 40,
+   "partial": 11,
+   "proved_pure": 22
+  },
+  "validation": {
+   "issues": 100,
+   "sentences_used": 110,
+   "lower_court_premises": 0,
+   "proved": 32,
+   "assessments": 37,
+   "with_assess": 22,
+   "same_case": 22,
+   "unproved": 68,
+   "unproved:no_facts": 30,
+   "proved_pure": 10,
+   "proved_weak": 9,
+   "unproved:rule_gap": 33,
+   "unproved:court_undetermined": 5,
+   "partial": 4
+  }
+ }
+}

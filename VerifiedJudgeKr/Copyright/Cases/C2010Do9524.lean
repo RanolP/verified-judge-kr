@@ -22,18 +22,13 @@ namespace I1
 법원의 결론: 적법한 고소 없음(공소기각)
 [s10] 원문: "공소기각을 선고한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: complaint_form
+**미증명** (rule_gap): 다툼은 경찰청 홈페이지 민원 접수가 적법한 고소인가다. [s8]·[s9]는 고소의 뜻, 절차의 확실성, 형사소송법 제237조 제1항의 서면·구술 형식을 "고려하여야 한다"고만 하고, 인터넷 민원이 서면이 아니라는 일반 법리를 적지 않았다. 그 결론을 규칙으로 옮기면 이 사건 결론을 법리로 받는 것이 된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피해자가 경찰청 인터넷 홈페이지를 통해 이 사건 신고민원을 접수한 것" -/
   f1 : w.complaintOnlyByWebPortal
-
-theorem holding (w : World) (hf : Findings w) : ComplaintInvalid w := by
-  exact .webPortal hf.f1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
