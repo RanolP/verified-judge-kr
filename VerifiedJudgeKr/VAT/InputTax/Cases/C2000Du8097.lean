@@ -22,15 +22,15 @@ namespace I1
 법원의 결론: 매입세액을 공제한다
 [s9] 원문: "원심의 위와 같은 판단은 수긍할 수 있고"
 
-**미증명** (rule_conflict): 과세기간이 지난 뒤 교부받은 세금계산서도 거래사실이 확인되면 공제한다는 법리(s8, 85누398)로 결론을 냈다. 이 법리는 2002두5771 전원합의체가 변경했고 규칙에 넣지 않았다. 규칙의 NoInvoice(과세기간 안 미교부)를 적용하면 반대 결론이 된다.
+**미증명** (rule_conflict): 과세기간이 지난 뒤 교부받은 세금계산서도 거래사실이 확인되면 공제한다는 법리(s8, 85누398)로 결론을 냈다. 이 법리는 2002두5771 전원합의체가 변경했고 규칙에 넣지 않았다. 규칙의 WrongPeriod(과세기간 경과 후 작성)를 적용하면 반대 결론이 된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1995. 1. 31. 금 54,900,000원" -/
   f1 : w.supplyPeriod = some 19951
-  /-- [s9] 원문: "그 작성일자를 실제의 물품공급일자로 소급하여 기재한" -/
-  f2 : w.writtenPeriod = some 19951
+  /-- [s9] 원문: "그 과세기간이 경과한 후인 1997년 6월경에 비로소" -/
+  f2 : w.issuedAfterPeriod = some true
   /-- [s9] 원문: "1997년 6월경에" -/
   f3 : w.issuedPeriod = some 19971
   /-- [s9] 원문: "실제로 이 사건 각 세금계산서 기재 내용과 같은 거래 및 그에 따른 부가가치세액의 거래징수가 있었을" -/
@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 def model : World :=
   { World.base with
     supplyPeriod := some 19951
-    writtenPeriod := some 19951
+    issuedAfterPeriod := some true
     issuedPeriod := some 19971
     supplied := some true
     confirmed := True }

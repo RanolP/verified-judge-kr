@@ -92,8 +92,8 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "그 작성일자를 실제의 물품공급일자로 소급하여 기재한",
-     "prop": "w.writtenPeriod = some 19951"
+     "quote": "그 과세기간이 경과한 후인 1997년 6월경에 비로소",
+     "prop": "w.issuedAfterPeriod = some true"
     },
     {
      "name": "f3",
@@ -116,10 +116,10 @@
      "prop": "w.confirmed"
     }
    ],
-   "model": "supplyPeriod := some 19951\nwrittenPeriod := some 19951\nissuedPeriod := some 19971\nsupplied := some true\nconfirmed := True",
+   "model": "supplyPeriod := some 19951\nissuedAfterPeriod := some true\nissuedPeriod := some 19971\nsupplied := some true\nconfirmed := True",
    "status": "unproved",
    "unproved_kind": "rule_conflict",
-   "unproved_reason": "과세기간이 지난 뒤 교부받은 세금계산서도 거래사실이 확인되면 공제한다는 법리(s8, 85누398)로 결론을 냈다. 이 법리는 2002두5771 전원합의체가 변경했고 규칙에 넣지 않았다. 규칙의 NoInvoice(과세기간 안 미교부)를 적용하면 반대 결론이 된다.",
+   "unproved_reason": "과세기간이 지난 뒤 교부받은 세금계산서도 거래사실이 확인되면 공제한다는 법리(s8, 85누398)로 결론을 냈다. 이 법리는 2002두5771 전원합의체가 변경했고 규칙에 넣지 않았다. 규칙의 WrongPeriod(과세기간 경과 후 작성)를 적용하면 반대 결론이 된다.",
    "same_case_doctrine": []
   }
  ]

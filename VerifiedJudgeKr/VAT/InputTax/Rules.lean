@@ -36,8 +36,8 @@ inductive LandWork
 structure World where
   supplyYear : Option Nat        -- 공급시기가 속하는 연도
   supplyPeriod : Option Nat      -- 공급시기가 속하는 과세기간
-  writtenPeriod : Option Nat     -- 세금계산서 작성일자가 속하는 과세기간
-  issuedPeriod : Option Nat      -- 세금계산서를 실제로 교부받은 때가 속하는 과세기간
+  issuedPeriod : Option Nat      -- 세금계산서가 실제로 작성·교부된 때가 속하는 과세기간(소급 기재한 작성일자가 아니다)
+  issuedAfterPeriod : Option Bool -- 공급시기의 과세기간이 지난 뒤에 실제로 작성·교부되었는가
   supplied : Option Bool         -- 세금계산서가 가리키는 재화·용역이 실제로 오갔는가
   invoiceReceived : Option Bool  -- 세금계산서를 (과세기간 안에) 교부받았는가
   differs : List Item
@@ -46,6 +46,8 @@ structure World where
   deemedProof : Option Bool      -- 의제매입세액 공제 증명서류를 제출했는가
   beforeApplication : Option Bool -- 매입이 과세사업자 등록신청 전이었는가
   daysToApplication : Option Nat  -- 공급일부터 등록신청일까지의 일수
+  exemptRegistrationOnly : Option Bool -- 매입이 '면세사업자용' 등록만 되어 있던 기간에 있었는가
+  lawBefore : Option Nat          -- 적용 법률이 '법률 제N호로 개정되기 전의 것'이면 N
   usedFor : List Use
   landWork : List LandWork
   zeroRatedSales : Option Bool   -- 매입한 것을 영세율 매출(수출 등)에 썼는가
@@ -56,9 +58,9 @@ structure World where
   knewOrGross : Prop      -- 앞 단계 부정거래를 알았거나 중대한 과실로 알지 못했다
 
 def World.base : World :=
-  { supplyYear := none, supplyPeriod := none, writtenPeriod := none, issuedPeriod := none,
+  { supplyYear := none, supplyPeriod := none, issuedPeriod := none, issuedAfterPeriod := none,
     supplied := none, invoiceReceived := none, differs := [], byMistake := none, vatCharged := none,
-    deemedProof := none, beforeApplication := none, daysToApplication := none, usedFor := [], landWork := [],
+    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, usedFor := [], landWork := [],
     zeroRatedSales := none, upstreamFraud := none,
     confirmed := False, unawareNoFault := False, knewOrGross := False }
 
@@ -67,10 +69,10 @@ def World.base : World :=
 /-- 착오 기재 예외(구 시행령 제60조 제2항 제2호)가 적용될 수 없다: 착오가 아니거나 거래사실이 확인되지 않는다. -/
 def MistakeRefuted (w : World) : Prop := w.byMistake = some false ∨ ¬ w.confirmed
 
-/-- [법리] 2002두5771 전원합의체: 작성일자의 과세기간이 공급시기의 과세기간과 다른 세금계산서의 매입세액은
-거래사실이 확인되어도 공제하지 않는다. -/
+/-- [법리] 2002두5771 전원합의체: 실제 작성일이 속하는 과세기간이 거래시기의 과세기간과 다른 세금계산서의
+매입세액은, 작성일자를 공급시기로 소급해 적고 거래사실이 확인되어도 공제하지 않는다. -/
 def WrongPeriod (w : World) : Prop :=
-  ∃ s v, w.supplyPeriod = some s ∧ w.writtenPeriod = some v ∧ s ≠ v
+  w.issuedAfterPeriod = some true ∨ ∃ s v, w.supplyPeriod = some s ∧ w.issuedPeriod = some v ∧ s ≠ v
 
 /-- 실물거래 없는 세금계산서: 구법 제17조 제1항의 매입세액이 아니고 제2항의 '사실과 다른' 기재다. -/
 def NoSupply (w : World) : Prop := w.supplied = some false
@@ -92,10 +94,11 @@ def NoVat (w : World) : Prop := w.vatCharged = some false
 def NoDeemedProof (w : World) : Prop := w.deemedProof = some false
 
 /-- 구법 제17조 제2항 제5호(등록 전 매입세액). 1999. 1. 1.부터 등록신청일부터 역산 20일 이내는 제외
-(법률 제5585호, 구 시행령 제60조). -/
+(법률 제5585호, 구 시행령 제60조). [법리] 2002두5146: '면세사업자용' 등록만 있던 기간은 등록 전이다. -/
 def PreRegistration (w : World) : Prop :=
-  w.beforeApplication = some true ∧
-    ((∃ y, w.supplyYear = some y ∧ y < 1999) ∨ (∃ d, w.daysToApplication = some d ∧ 20 < d))
+  (w.beforeApplication = some true ∨ w.exemptRegistrationOnly = some true) ∧
+    ((∃ n, w.lawBefore = some n ∧ n ≤ 5585) ∨ (∃ y, w.supplyYear = some y ∧ y < 1999) ∨
+      (∃ d, w.daysToApplication = some d ∧ 20 < d))
 
 /-- 구법 제17조 제2항 제4호(면세사업 관련). 2012. 1. 1.부터 비과세사업 포함(법률 제11129호).
 그 전의 비과세사업은 [법리] 2004두13288. -/
@@ -125,9 +128,9 @@ def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed
 def LateIssueExcused (w : World) : Prop :=
   (∃ y, w.supplyYear = some y ∧ 2000 ≤ y) ∧ ∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p
 
-/-- [법리] 작성일자가 공급시기와 달라도 같은 과세기간이고 거래사실이 확인되면 공제한다(2002두5771, 2000두8097). -/
+/-- [법리] 작성일자가 공급시기와 달라도 실제 작성이 같은 과세기간이고 거래사실이 확인되면 공제한다(2002두5771). -/
 def SamePeriodConfirmed (w : World) : Prop :=
-  (∃ p, w.supplyPeriod = some p ∧ w.writtenPeriod = some p) ∧ w.confirmed
+  (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed
 
 def Excused (w : World) : Prop := MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w
 
