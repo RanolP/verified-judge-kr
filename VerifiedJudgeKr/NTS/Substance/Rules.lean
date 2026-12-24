@@ -49,6 +49,7 @@ structure World where
   owned : List Actor := []               -- 법원이 소유자라고 한 사람(명의와 구별)
   rescissionDate : Option Date := none    -- 취득 원인 계약이 합의해제된 날
   auctionPaidDate : Option Date := none   -- 경락대금이 완납된 날
+  exchanged : Bool := false               -- 교환으로 넘겼다
   issuedBonds : List Actor := []          -- 자기 명의로 사채를 발행하고 원리금 지급을 약정한 사람
   lentToRelated : List Actor := []        -- 특수관계인에게 자금을 대여한 사람
   inherited : Bool := false               -- 상속인이 그 재산을 상속했다

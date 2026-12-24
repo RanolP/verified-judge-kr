@@ -44,7 +44,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TitledNonSe
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    titled := [.holder],
+    disposed := [.behind],
+    received := [.behind],
+    date := some 19760901 }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

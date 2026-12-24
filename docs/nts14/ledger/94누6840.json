@@ -174,7 +174,8 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "\"가치적 교환이 아닌 단순한 교환\"이라는 판단 하나가 곧 상한을 적용하지 않는 결론이다.",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "model": "exchanged := True"
   }
  ]
 }

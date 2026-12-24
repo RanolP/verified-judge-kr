@@ -147,7 +147,8 @@
     "nominal_transfer"
    ],
    "note": "앞 판결(80누545, 1981) 법리로 증명. 누가 양도소득을 얻었는지는 원심의 판단(s12)이라 판단 전제로 받았다. 대법원 수긍 구절은 s14.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19850117"
   }
  ]
 }
