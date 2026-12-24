@@ -175,7 +175,10 @@ def NotBusinessTransfer (w : World) : Prop :=
   -- 법 제6조⑥ 제2호 단서(법률 제5585호~제8142호 전)
   (19990101 ≤ w.date ∧ w.date < 20070101 ∧ w.vatCollectedAndPaid = some true) ∨
   -- [법리] 동일성을 유지하며 경영주체만 바꾸는 것이어야 한다. 2006. 2. 9. 전에는 업종 변경 허용 조문이 없다.
-  (w.date < 20060209 ∧ w.transfereeSameBusiness = some false)
+  (w.date < 20060209 ∧ w.transfereeSameBusiness = some false) ∨
+  -- [법리] 임대업 등록 뒤 일시 임대한 건물이라도 부동산매매업자의 사업활동으로 양도하면 사업양도가 아니다
+  -- (95누92, 2010두29192). 부동산매매업은 횟수 기준(시행규칙 제1조①)으로만 끌어낸다.
+  (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .realEstate))
 
 /-- 공급으로 보지 않는 것(법 제6조⑥ 각호). -/
 def Excluded (w : World) : Prop :=
