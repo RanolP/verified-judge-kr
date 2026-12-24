@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 406" width="620" height="406" role="img" aria-labelledby="title desc">
 <title id="title">verified-judge-kr 진행 현황</title>
-<desc id="desc">59개 영역. 쟁점 4,447개 중 1,692개 증명(38.0%), 판단 전제 없이 882개(19.8%). 쟁점을 모두 증명한 판결 1,174건. 사후 검증, 사람 검토 전.</desc>
+<desc id="desc">60개 영역. 쟁점 4,687개 중 1,775개 증명(37.9%), 판단 전제 없이 914개(19.5%). 쟁점을 모두 증명한 판결 1,208건. 사후 검증, 사람 검토 전.</desc>
 <style>
   :root {
     --bg: #ffffff;
@@ -38,9 +38,9 @@
 </style>
 <rect x="0.5" y="0.5" width="619" height="405" rx="10" fill="var(--bg)" stroke="var(--border)" />
 <rect x="20" y="21" width="3.5" height="82" rx="1.75" fill="var(--accent)" />
-<text x="34" y="39" class="hero-line num">쟁점 증명 <tspan class="hero-accent">38.0%</tspan> <tspan class="hero-pct">(쟁점 4,447개 중 1,692개)</tspan></text>
-<text x="34" y="68" class="hero-line num">판단 전제 없이 <tspan class="hero-strong">882개</tspan> <tspan class="hero-pct">(19.8%)</tspan> · 모두 증명한 판결 <tspan class="hero-strong">1,174건</tspan></text>
-<text x="34" y="97" class="hero-line num">59개 영역 · 판결 3,347건 <tspan class="hero-pct">(전체 판례 125,684건) · 사후 검증, 사람 검토 전</tspan></text>
+<text x="34" y="39" class="hero-line num">쟁점 증명 <tspan class="hero-accent">37.9%</tspan> <tspan class="hero-pct">(쟁점 4,687개 중 1,775개)</tspan></text>
+<text x="34" y="68" class="hero-line num">판단 전제 없이 <tspan class="hero-strong">914개</tspan> <tspan class="hero-pct">(19.5%)</tspan> · 모두 증명한 판결 <tspan class="hero-strong">1,208건</tspan></text>
+<text x="34" y="97" class="hero-line num">60개 영역 · 판결 3,495건 <tspan class="hero-pct">(전체 판례 125,684건) · 사후 검증, 사람 검토 전</tspan></text>
 <circle cx="522" cy="35" r="3.5" fill="var(--accent)" />
 <text x="530" y="39" class="leg">증명</text>
 <circle cx="562" cy="35" r="3.5" fill="var(--track)" />
@@ -67,10 +67,10 @@
 <text x="380" y="222" class="c-title">상속·증여세</text>
 <text x="380" y="240" class="c-sub num">쟁점 506개 중 201개 증명</text>
 <rect x="18" y="264" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
-<circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="43.33 119.38" transform="rotate(-90 52.0 293.0)" />
-<text x="52.0" y="296.8" text-anchor="middle" class="c-pct num">36.3%</text>
+<circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="42.85 119.38" transform="rotate(-90 52.0 293.0)" />
+<text x="52.0" y="296.8" text-anchor="middle" class="c-pct num">35.9%</text>
 <text x="83" y="288" class="c-title">비세법</text>
-<text x="83" y="306" class="c-sub num">쟁점 788개 중 286개 증명</text>
+<text x="83" y="306" class="c-sub num">쟁점 1,028개 중 369개 증명</text>
 <rect x="315" y="264" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
 <circle cx="349.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="39.55 119.38" transform="rotate(-90 349.0 293.0)" />
 <text x="349.0" y="296.8" text-anchor="middle" class="c-pct num">33.1%</text>
