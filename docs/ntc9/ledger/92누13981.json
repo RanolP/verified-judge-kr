@@ -118,7 +118,7 @@
      "name": "f2",
      "src": "s9",
      "quote": "과세대상 물건과 세목 및 세액만이 기재되고 과세표준이나 세율은 기재되지 아니한 납세고지서를 발부하였으나",
-     "prop": "w.missing = [.base, .rate]"
+     "prop": ".base ∈ w.missing ∧ .rate ∈ w.missing"
     },
     {
      "name": "f3",
@@ -128,13 +128,14 @@
     }
    ],
    "status": "proved",
-   "goal": "AllCured w",
-   "proof": "refine ⟨by simp [hf.f2], fun i hi => ⟨_, hf.f3, Or.inl rfl, ?_⟩⟩\nrw [hf.f2] at hi\nsimp at hi\nrcases hi with rfl | rfl <;> simp",
+   "goal": "PriorCured w .base ∧ PriorCured w .rate",
+   "proof": "exact ⟨⟨_, hf.f3, Or.inl rfl, by simp⟩, ⟨_, hf.f3, Or.inl rfl, by simp⟩⟩",
    "model": "tax := some .local\nmissing := [.base, .rate]\npriorDocs := [(⟨.preNotice, [.base, .rate, .basis]⟩ : Doc)]",
    "doctrines_used": [
     "prior_doc_cure"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "\"세목 및 세액만이 기재되고\"는 빠진 것이 과세표준·세율뿐이라는 인정이 아니어서, 빠진 것 전부의 치유(옛 AllCured)를 말하지 않고 다툼이 된 두 사항의 치유만 말한다. 치유 법리는 이 판결 s9가 이 사건 적용형으로 말한 것이고, 일반형 문장은 뒤의 판결(94누11156 s20 등)에 있다."
   }
  ]
 }

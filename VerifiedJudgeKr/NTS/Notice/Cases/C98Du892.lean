@@ -23,7 +23,7 @@ namespace I2
 [s14] 원문: "위와 같은 방식에 의한 부과고지가 적법하다고 본 것은 옳고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고들이 납부할 상속세 총액" -/
   f1 : w.tax = some .inheritance
@@ -31,9 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : w.coHeirs = true
   /-- [s8] 원문: "연대납세의무자별 고지세액 명세서를 첨부하여" -/
   f3 : w.heirListAttached = true
+  /-- [s8] 원문: "원고들 각자에게 납세고지를 하였음" -/
+  f4 : w.deliveredToEach = true
 
 theorem holding (w : World) (hf : Findings w) : PerPersonSpecified w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ def model : World :=
   { World.base with
     tax := some .inheritance
     coHeirs := true
-    heirListAttached := true }
+    heirListAttached := true
+    deliveredToEach := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

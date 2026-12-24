@@ -94,12 +94,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s8",
-     "quote": "그 과세단위가 2가지이므로",
-     "prop": "w.combined = some 2"
-    },
-    {
      "name": "f2",
      "src": "s9",
      "quote": "과세단위가 별개인 위 각 농특세의 과세표준 및 과세단위별 산출세액과 그 합산내역이 기재되어 있지 아니하고",
@@ -108,12 +102,21 @@
    ],
    "status": "proved",
    "goal": "Defective w",
-   "proof": "exact ⟨.separation, .separate 2 hf.f1 (by decide), hf.f2⟩",
+   "proof": "exact ⟨.separation, .separate 2 ha.a1 (by omega), hf.f2⟩",
    "model": "combined := some 2\nmissing := [.separation]",
    "doctrines_used": [
     "separate"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "그 과세단위가 2가지이므로",
+     "prop": "w.combined = some 2"
+    }
+   ],
+   "note": "과세단위가 2가지라는 것은 법원의 법적 성격 판단(s8)이라 판단 전제로 받았다. 처분별 구분 법리(separate)는 이 판결보다 뒤에 선고된 2001두1543·2010두12347이 일반형으로 적은 것이다."
   }
  ]
 }

@@ -53,27 +53,27 @@ namespace I2
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s31] 원문: "가산세의 납세고지에 관한 법리 등을 오해하여 판결에 영향을 미친 위법이 있고"
 
-이 판결이 스스로 세운 법리로 증명함: prior_doc_cure
+이 판결이 스스로 세운 법리로 증명함: prior_doc_cure, separate
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "이 사건 신고불성실가산세와 납부불성실가산세를 부과한 이 사건 납세고지서" -/
-  f1 : w.combined = some 2
+  f1 : .underReport ∈ w.penalties ∧ .underPayment ∈ w.penalties
   /-- [s29] 원문: "위 각 가산세가 종류별로 구분되지 아니한 채 그 합계액인 73,790,939원이 기재되어 있을 뿐" -/
   f2 : .separation ∈ w.missing
   /-- [s30] 원문: "과세예고통지서 등에 의하더라도 이 사건 신고불성실가산세와 납부불성실가산세가 종류별로 구분기재되어 있지 아니하므로" -/
   f3 : .separation ∈ w.priorLacks
 
 theorem holding (w : World) (hf : Findings w) : Defective w ∧ NotInPrior w .separation := by
-  exact ⟨⟨.separation, .separate 2 hf.f1 (by decide), hf.f2⟩, hf.f3⟩
+  exact ⟨⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2⟩, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    combined := some 2
+    penalties := [.underReport, .underPayment]
     missing := [.separation]
     priorLacks := [.separation] }
 

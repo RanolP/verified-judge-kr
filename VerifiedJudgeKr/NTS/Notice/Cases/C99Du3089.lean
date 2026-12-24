@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : .perPerson ∈ w.missing
 
 theorem holding (w : World) (hf : Findings w) : EffectiveToAll w ∧ OmissionNotVoid w .perPerson := by
-  exact ⟨⟨hf.f1, Or.inl ⟨_, hf.f2, by decide, by decide⟩, _, hf.f3⟩, hf.f4, by simp [Grave]⟩
+  exact ⟨⟨hf.f1, Or.inl ⟨19950104, hf.f2, by decide, by decide⟩, _, hf.f3⟩, hf.f4, Or.inl rfl⟩
 
 #assert_no_extra_axioms holding
 

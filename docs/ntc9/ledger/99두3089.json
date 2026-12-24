@@ -110,7 +110,7 @@
    ],
    "status": "proved",
    "goal": "EffectiveToAll w ∧ OmissionNotVoid w .perPerson",
-   "proof": "exact ⟨⟨hf.f1, Or.inl ⟨_, hf.f2, by decide, by decide⟩, _, hf.f3⟩, hf.f4, by simp [Grave]⟩",
+   "proof": "exact ⟨⟨hf.f1, Or.inl ⟨19950104, hf.f2, by decide, by decide⟩, _, hf.f3⟩, hf.f4, Or.inl rfl⟩",
    "model": "tax := some .inheritance\nnoticeDate := some 19950104\nservedRep := some .headSuccessor\nmissing := [.perPerson]",
    "doctrines_used": [
     "omission_voidable"

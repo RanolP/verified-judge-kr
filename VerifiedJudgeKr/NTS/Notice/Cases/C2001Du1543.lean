@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s17] 원문: "이 사건 납세고지는 위법함을 면치 못한다"
 
-이 판결이 스스로 세운 법리로 증명함: separate
+이 판결이 스스로 세운 법리로 증명함: separate, separate_surtax
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -30,14 +30,14 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "법인세와 특별부가세의 세액과 과세표준을" -/
   f1 : w.tax = some .corporate
   /-- [s17] 원문: "법인세와 특별부가세의 세액과 과세표준을" -/
-  f2 : w.combined = some 2
+  f2 : w.surtaxTogether = true
   /-- [s17] 원문: "세목별 구분없이 일괄하여 기재하고" -/
   f3 : .separation ∈ w.missing
   /-- [s17] 원문: "그 세율도 기재하지 아니한" -/
   f4 : .rate ∈ w.missing
 
 theorem holding (w : World) (hf : Findings w) : Defective w := by
-  exact ⟨.separation, .separate 2 hf.f2 (by decide), hf.f3⟩
+  exact ⟨.separation, .separateSurtax hf.f1 hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,7 +45,7 @@ theorem holding (w : World) (hf : Findings w) : Defective w := by
 def model : World :=
   { World.base with
     tax := some .corporate
-    combined := some 2
+    surtaxTogether := true
     missing := [.separation, .rate] }
 
 theorem consistent : Findings model := by

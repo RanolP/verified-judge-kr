@@ -28,15 +28,12 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "지방세 과세예고를 한 사실" -/
   f1 : w.tax = some .local
   /-- [s9] 원문: "과세대상 물건과 세목 및 세액만이 기재되고 과세표준이나 세율은 기재되지 아니한 납세고지서를 발부하였으나" -/
-  f2 : w.missing = [.base, .rate]
+  f2 : .base ∈ w.missing ∧ .rate ∈ w.missing
   /-- [s9] 원문: "과세대상 물건과 과세표준액, 세율, 세액산출근거, 과세근거법령 등을 기재한 서면에 의하여 지방세 과세예고를 한 사실" -/
   f3 : (⟨.preNotice, [.base, .rate, .basis]⟩ : Doc) ∈ w.priorDocs
 
-theorem holding (w : World) (hf : Findings w) : AllCured w := by
-  refine ⟨by simp [hf.f2], fun i hi => ⟨_, hf.f3, Or.inl rfl, ?_⟩⟩
-  rw [hf.f2] at hi
-  simp at hi
-  rcases hi with rfl | rfl <;> simp
+theorem holding (w : World) (hf : Findings w) : PriorCured w .base ∧ PriorCured w .rate := by
+  exact ⟨⟨_, hf.f3, Or.inl rfl, by simp⟩, ⟨_, hf.f3, Or.inl rfl, by simp⟩⟩
 
 #assert_no_extra_axioms holding
 

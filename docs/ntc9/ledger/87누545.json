@@ -198,7 +198,7 @@
    ],
    "status": "proved",
    "goal": "OmissionNotVoid w .perPerson",
-   "proof": "exact ⟨hf.f1, by simp [Grave]⟩",
+   "proof": "exact ⟨hf.f1, Or.inl rfl⟩",
    "model": "missing := [.perPerson]",
    "doctrines_used": [
     "omission_voidable"

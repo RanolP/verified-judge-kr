@@ -61,10 +61,10 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "제1차 부과처분에 대한 증액경정처분의 형식으로 이 사건 부과처분을 한 사실" -/
   f1 : w.isIncrease = true
   /-- [s15] 원문: "위 납세고지서에는 상속세총액과 그 산출근거만을 기재하였을 뿐 원고들의 각 상속지분에 따른 납부세액과 계산의 명세서가 첨부되어 있지 아니한 사실" -/
-  f2 : w.defectInOriginal = true
+  f2 : .perPerson ∈ w.originalMissing
 
 theorem holding (w : World) (hf : Findings w) : NotInherited w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨hf.f1, List.ne_nil_of_mem hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -72,7 +72,7 @@ theorem holding (w : World) (hf : Findings w) : NotInherited w := by
 def model : World :=
   { World.base with
     isIncrease := true
-    defectInOriginal := true }
+    originalMissing := [.perPerson] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

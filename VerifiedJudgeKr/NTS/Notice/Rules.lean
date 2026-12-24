@@ -49,6 +49,12 @@ structure Doc where
   kind : DocKind
   has : List Item
 
+/-- 한 고지서에 함께 적은 가산세의 종류. -/
+inductive Penalty where
+  | underReport   -- 신고불성실가산세
+  | underPayment  -- 납부불성실가산세
+  deriving DecidableEq, Repr
+
 /-- 상속세 통지를 1인에게 해도 되는 자(구 상속세법 시행령 제19조 제2항 각 호). -/
 inductive RepRole where
   | filer           -- 상속세 신고서를 제출한 자
@@ -67,7 +73,9 @@ structure World where
   -- 요건을 일으키는 사실
   coHeirs : Bool                  -- 상속인이 2인 이상(공동상속)
   succeeded : Bool                -- 피상속인의 소득세를 상속인에게 부과
-  combined : Option Nat           -- 한 고지서에 함께 고지한 과세처분(세목·과세단위·가산세 종류)의 수
+  combined : Option Nat           -- 한 고지서의 과세처분 수. 과세단위 판단이므로 판단 전제로만 받는다
+  surtaxTogether : Bool           -- 법인세와 특별부가세를 한 고지서로 고지
+  penalties : List Penalty        -- 한 고지서에 적은 가산세의 종류
   aggregated : Bool               -- 자산합산대상가족의 자산소득을 주된 소득자에게 합산
   -- 첨부·사전 서면·추완
   heirListAttached : Bool         -- 상속인별 고지세액 명세서가 첨부됨
@@ -75,26 +83,28 @@ structure World where
   priorLacks : List Item          -- 사전에 보낸 서면에도 적혀 있지 않다고 인정된 사항
   -- 보완 통지의 기한("상당한 기간")을 정하는 규칙은 없다. 사실만 옮긴다.
   suppliedDuringSuit : Bool       -- 빠진 사항을 소송 계속 중에야 보완 통지
+  deliveredToEach : Bool          -- 공동상속인 각자에게 납세고지를 함
   -- 송달 상대방
   servedRep : Option RepRole      -- 고지서를 받은 1인의 지위
   -- 증액경정과 당초 처분
   expiry : Option Date            -- 부과제척기간 만료일
   increaseDate : Option Date      -- 당초 처분 뒤의 증액경정처분일
   originalDate : Option Date      -- 당초 처분일
-  defectInOriginal : Bool         -- 당초 처분의 고지에 하자가 있음
+  originalMissing : List Item     -- 당초 처분의 고지서에서 빠졌다고 인정된 사항
   isIncrease : Bool               -- 다투는 처분이 그 당초 처분의 증액경정처분
 
 def World.base : World :=
   { tax := none, noticeDate := none, lawBefore := none, written := [], missing := [], coHeirs := false,
-    succeeded := false, combined := none, aggregated := false, heirListAttached := false, priorDocs := [],
+    succeeded := false, combined := none, surtaxTogether := false, penalties := [],
+    deliveredToEach := false, aggregated := false, heirListAttached := false, priorDocs := [],
     priorLacks := [], suppliedDuringSuit := false, servedRep := none, originalDate := none, expiry := none, increaseDate := none,
-    defectInOriginal := false, isIncrease := false }
+    originalMissing := [], isIncrease := false }
 
 /-! ## 기재사항 -/
 
 /-- 구 국세징수법 제9조 제1항(1975-01-01 ~ 2020-12-31), 현행 국세징수법 제6조 제1항이 공통으로 정한 사항.
-지방세법 시행령 제8조(1982-01-01 시행본)의 고지서 기재사항도 이 목록에 든다.
-지방세의 과세표준·세율 기재는 시행 시기를 확인하지 못해 규칙에 넣지 않았다.
+지방세법 시행령 제8조(1962-01-01 시행본부터)의 고지서 기재사항도 이 목록에 든다.
+지방세의 과세표준·세율은 `Required.localBase`.
 고지일을 따지지 않는다(1975-01-01 전 고지분은 이 규칙의 범위 밖). -/
 def coreItems : List Item := [.year, .taxKind, .amount, .basis, .dueDate, .place]
 
@@ -108,17 +118,23 @@ def OldInheritance (w : World) : Prop :=
 inductive Required (w : World) : Item → Prop where
   /-- 국세는 국세징수법 제9조 제1항, 지방세는 지방세법 제25조 제1항·시행령 제8조. -/
   | core (i : Item) : i ∈ coreItems → Required w i
-  /-- 소득세: 과세표준과 세율 (구 소득세법 제128조, 시행령 제183조 제1항 1994-01-01 시행본; 시행령 제177조 제1항). -/
+  /-- 소득세: 과세표준과 세율 (구 소득세법 제128조, 시행령 제183조 제1항 1975-01-01 ~ 1995-12-31; 1996-01-01부터 제177조). -/
   | incomeBase (i : Item) : w.tax = some .income → i = .base ∨ i = .rate → Required w i
   /-- 구 상속세법 제25조의2·제34조의7, 시행령 제19조 제1항·제42조 제1항: 계산명세서. [법리] gift_statement -/
   | statement : w.tax = some .gift ∨ w.tax = some .inheritance → OldInheritance w → Required w .statement
+  /-- 지방세: 과세표준액과 세율 (구 지방세법 제1조 제1항 제5호, 1962-01-01 ~ 2010-12-31). -/
+  | localBase (i : Item) : w.tax = some .local → i = .base ∨ i = .rate → Required w i
   /-- [법리] per_person_heirs: 공동상속인에게는 상속인별 세액을 특정한다. -/
   | heirs : w.tax = some .inheritance → w.coHeirs = true → Required w .perPerson
-  /-- 구 소득세법 시행령 제183조 제3항(1994-01-01 시행본): 상속인별 각각 통지. [법리] per_person_heirs -/
+  /-- 구 소득세법 시행령 제183조 제3항(1975-01-01 ~ 1995-12-31): 상속인별 각각 통지. [법리] per_person_heirs -/
   | heirsIncome : w.tax = some .income → w.succeeded = true → w.coHeirs = true → Required w .perPerson
   /-- [법리] separate: 한 고지서로 여러 과세처분을 고지하면 처분별로 세액과 산출근거를 구분한다. -/
   | separate (n : Nat) : w.combined = some n → 2 ≤ n → Required w .separation
-  /-- 구 소득세법 시행령 제183조 제4항(1994-01-01 시행본): 자산합산대상가족별 내용 부기. [법리] aggregation_both -/
+  /-- [법리] separate: 본세와 가산세, 종류가 다른 가산세는 각각 별개의 과세처분이다. -/
+  | separatePenalties (p q : Penalty) : p ∈ w.penalties → q ∈ w.penalties → p ≠ q → Required w .separation
+  /-- [법리] separate_surtax: 법인세와 특별부가세는 별개의 과세처분이다. -/
+  | separateSurtax : w.tax = some .corporate → w.surtaxTogether = true → Required w .separation
+  /-- 구 소득세법 시행령 제183조 제4항(1975-01-01 ~ 1995-12-31): 자산합산대상가족별 내용 부기. [법리] aggregation_both -/
   | aggregation : w.tax = some .income → w.aggregated = true → Required w .aggregation
 
 /-- 있어야 하는 사항이 빠진 고지. 치유가 없으면 그 과세처분은 위법(취소사유)이다. -/
@@ -138,25 +154,17 @@ def Qualifies (k : DocKind) : Prop := k = .preNotice ∨ k = .auditResult
 /-- [법리] prior_doc_cure: 앞서 보낸 서면에 그 사항이 적혀 있으면 그 누락은 치유된다. -/
 def PriorCured (w : World) (i : Item) : Prop := ∃ d ∈ w.priorDocs, Qualifies d.kind ∧ i ∈ d.has
 
-/-- 빠진 사항이 있고 그 전부가 치유되었다. -/
-def AllCured (w : World) : Prop := w.missing ≠ [] ∧ ∀ i ∈ w.missing, PriorCured w i
-
 /-- [법리] prior_doc_cure: 앞서 보낸 서면에도 없는 사항은 그 서면으로 치유되지 않는다. -/
 def NotInPrior (w : World) (i : Item) : Prop := i ∈ w.priorLacks
 
 /-! ## 무효 -/
 
-/-- 고지의 하자로 내세우는 것. -/
-inductive Ground where
-  | omitted (i : Item)  -- 기재·첨부 누락
-  | notServed           -- 납세의무자에게 고지가 없음
-  | unidentified        -- 납세의무자를 식별할 수 없음
-
-/-- [법리] omission_voidable: 당연무효가 되는 것은 고지 자체의 흠이고, 기재 누락은 취소사유에 그친다. -/
-def Grave (g : Ground) : Prop := g = .notServed ∨ g = .unidentified
+/-- [법리] omission_voidable: 누락이 취소사유에 그치고 당연무효 사유가 아니라고 판결이 말한 사항.
+상속인별 세액(87누545, 2007두16493)과 세액의 산출근거(83누22)뿐이다. 다른 사항의 누락은 말하지 않는다. -/
+def VoidableOnly (i : Item) : Prop := i = .perPerson ∨ i = .basis
 
 /-- 누락이 있고, 그 누락은 당연무효 사유가 아니다. 처분에 다른 무효 사유가 없다는 말은 아니다. -/
-def OmissionNotVoid (w : World) (i : Item) : Prop := i ∈ w.missing ∧ ¬ Grave (.omitted i)
+def OmissionNotVoid (w : World) (i : Item) : Prop := i ∈ w.missing ∧ VoidableOnly i
 
 /-! ## 송달 상대방 -/
 
@@ -171,9 +179,9 @@ def EffectiveToAll (w : World) : Prop :=
 def BasisByTotals (w : World) : Prop :=
   (w.tax = some .income ∨ w.tax = some .corporate) ∧ .year ∈ w.written ∧ .base ∈ w.written
 
-/-- [법리] heir_list: 상속인별 세액은 첨부한 고지세액 명세서로 특정해도 부과고지의 효력이 있다. -/
+/-- [법리] heir_list: 상속인별 세액은 첨부한 고지세액 명세서로 특정해 상속인들에게 보내면 부과고지의 효력이 있다. -/
 def PerPersonSpecified (w : World) : Prop :=
-  w.tax = some .inheritance ∧ w.coHeirs = true ∧ w.heirListAttached = true
+  w.tax = some .inheritance ∧ w.coHeirs = true ∧ w.heirListAttached = true ∧ w.deliveredToEach = true
 
 /-- [법리] after_expiry: 제척기간이 지난 증액경정은 증액분만 무효이고, 기간 안의 당초 처분으로 확정된 부분은
 다시 다툴 수 없다(그 부분의 고지 하자를 포함). -/
@@ -181,6 +189,6 @@ def NotDisputable (w : World) : Prop :=
   ∃ o e d, w.originalDate = some o ∧ w.expiry = some e ∧ w.increaseDate = some d ∧ o < e ∧ e < d
 
 /-- [법리] absorbed: 당초 처분은 증액경정처분에 흡수되어 소멸하고 그 절차적 하자는 승계되지 않는다. -/
-def NotInherited (w : World) : Prop := w.isIncrease = true ∧ w.defectInOriginal = true
+def NotInherited (w : World) : Prop := w.isIncrease = true ∧ w.originalMissing ≠ []
 
 end VJK.NTS.Notice

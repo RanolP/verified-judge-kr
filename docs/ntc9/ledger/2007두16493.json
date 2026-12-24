@@ -308,13 +308,13 @@
      "name": "f2",
      "src": "s15",
      "quote": "위 납세고지서에는 상속세총액과 그 산출근거만을 기재하였을 뿐 원고들의 각 상속지분에 따른 납부세액과 계산의 명세서가 첨부되어 있지 아니한 사실",
-     "prop": "w.defectInOriginal = true"
+     "prop": ".perPerson ∈ w.originalMissing"
     }
    ],
    "status": "proved",
    "goal": "NotInherited w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "model": "isIncrease := true\ndefectInOriginal := true",
+   "proof": "exact ⟨hf.f1, List.ne_nil_of_mem hf.f2⟩",
+   "model": "isIncrease := true\noriginalMissing := [.perPerson]",
    "doctrines_used": [
     "absorbed"
    ],

@@ -13,11 +13,12 @@
   ],
   "lawful": [
    "Stated w",
-   "AllCured w",
+   "PriorCured w .base ∧ PriorCured w .rate",
    "PriorCured w .rate",
    "PriorCured w .auditorNote",
    "EffectiveToAll w ∧ OmissionNotVoid w .perPerson",
    "OmissionNotVoid w .perPerson",
+   "OmissionNotVoid w .basis",
    "BasisByTotals w",
    "PerPersonSpecified w",
    "NotDisputable w",
@@ -26,6 +27,7 @@
   "undetermined": []
  },
  "weak_goals": [
+  "PriorCured w .base ∧ PriorCured w .rate",
   "PriorCured w .rate",
   "PriorCured w .auditorNote",
   "EffectiveToAll w ∧ OmissionNotVoid w .perPerson",
@@ -33,7 +35,8 @@
   "BasisByTotals w",
   "PerPersonSpecified w",
   "NotDisputable w",
-  "NotInherited w"
+  "NotInherited w",
+  "OmissionNotVoid w .basis"
  ],
  "conclusion_ko": {
   "unlawful": "고지의 하자 때문에 처분이 위법하다",
@@ -50,9 +53,8 @@
   "Stated",
   "Qualifies",
   "PriorCured",
-  "AllCured",
   "NotInPrior",
-  "Grave",
+  "VoidableOnly",
   "OmissionNotVoid",
   "EffectiveToAll",
   "BasisByTotals",
@@ -80,10 +82,11 @@
    ]
   },
   "separate": {
-   "text": "한 고지서로 여러 과세처분을 하면 처분별로 세액·산출근거를 구분해야 한다",
+   "text": "한 고지서로 여러 과세처분(본세·가산세 종류별 포함)을 하면 처분별로 세액·산출근거를 구분해야 한다",
    "sources": [
     "2001두1543",
-    "2010두12347"
+    "2010두12347",
+    "2014두44434"
    ]
   },
   "aggregation_both": {
@@ -105,8 +108,9 @@
    ]
   },
   "omission_voidable": {
-   "text": "기재 누락은 취소사유이고 당연무효 사유가 아니다",
+   "text": "상속인별 세액·산출근거의 기재 누락은 취소사유이고 당연무효 사유가 아니다",
    "sources": [
+    "83누22",
     "87누545",
     "2007두16493"
    ]
@@ -119,7 +123,7 @@
    ]
   },
   "heir_list": {
-   "text": "첨부한 연대납세의무자별 고지세액 명세서로 상속인별 세액을 특정할 수 있다",
+   "text": "첨부한 연대납세의무자별 고지세액 명세서로 상속인별 세액을 특정해 상속인들에게 보내면 부과고지의 효력이 있다",
    "sources": [
     "2002두9971"
    ]
@@ -135,14 +139,21 @@
    "sources": [
     "2007두16493"
    ]
+  },
+  "separate_surtax": {
+   "text": "사업연도 소득에 대한 법인세와 특별부가세는 별개의 과세처분이다",
+   "sources": [
+    "2001두1543"
+   ]
   }
  },
  "statutes": [
   "data/statutes/국세징수법/법률/제9조/ (1975-01-01 ~ 2020-12-31)",
   "data/statutes/국세징수법/법률/제6조/ (2021-01-01 ~)",
-  "legalize-kr kr/소득세법/시행령.md 제183조 (1994-01-01 시행, 대통령령 14083)",
-  "legalize-kr kr/소득세법/시행령.md 제177조 (2001-01-01 시행, 대통령령 17032)",
-  "legalize-kr kr/지방세법/시행령.md 제8조 (1982-01-01 시행, 대통령령 10663)",
+  "legalize-kr kr/소득세법/시행령.md 제183조 (1975-01-01 시행, 대통령령 7458, 1995-12-31까지 같은 문언)",
+  "legalize-kr kr/소득세법/시행령.md 제177조 (1996-01-01 시행, 대통령령 14467부터)",
+  "legalize-kr kr/지방세법/시행령.md 제8조 (1962-01-01 시행본부터)",
+  "legalize-kr kr/지방세법/법률.md 제1조 제1항 제5호 (1962-01-01 시행, 법률 827 ~ 2010-12-31)",
   "legalize-kr kr/상속세및증여세법/법률.md (법률 5193, 1997-01-01 시행: 구 상속세법 적용의 끝)",
   "구 상속세법·시행령 제19조·제42조: legalize-kr에서 확인 못 함. 판결 본문(86누673 등)의 인용에 따름"
  ]

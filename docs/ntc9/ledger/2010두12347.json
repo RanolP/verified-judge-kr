@@ -416,7 +416,7 @@
      "name": "f1",
      "src": "s64",
      "quote": "이 사건 신고불성실가산세와 납부불성실가산세를 부과한 이 사건 납세고지서",
-     "prop": "w.combined = some 2"
+     "prop": ".underReport ∈ w.penalties ∧ .underPayment ∈ w.penalties"
     },
     {
      "name": "f2",
@@ -427,8 +427,8 @@
    ],
    "status": "proved",
    "goal": "Defective w",
-   "proof": "exact ⟨.separation, .separate 2 hf.f1 (by decide), hf.f2⟩",
-   "model": "combined := some 2\nmissing := [.separation]",
+   "proof": "exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2⟩",
+   "model": "penalties := [.underReport, .underPayment]\nmissing := [.separation]",
    "doctrines_used": [
     "separate"
    ],

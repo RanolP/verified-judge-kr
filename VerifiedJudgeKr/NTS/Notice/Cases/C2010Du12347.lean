@@ -56,19 +56,19 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s64] 원문: "이 사건 신고불성실가산세와 납부불성실가산세를 부과한 이 사건 납세고지서" -/
-  f1 : w.combined = some 2
+  f1 : .underReport ∈ w.penalties ∧ .underPayment ∈ w.penalties
   /-- [s64] 원문: "위 각 가산세가 종류별로 구분되지 아니한 채 그 합계액이 본세액과 별도로 기재되어 있을 뿐이고" -/
   f2 : .separation ∈ w.missing
 
 theorem holding (w : World) (hf : Findings w) : Defective w := by
-  exact ⟨.separation, .separate 2 hf.f1 (by decide), hf.f2⟩
+  exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    combined := some 2
+    penalties := [.underReport, .underPayment]
     missing := [.separation] }
 
 theorem consistent : Findings model := by

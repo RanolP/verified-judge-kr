@@ -150,12 +150,18 @@
      "src": "s8",
      "quote": "연대납세의무자별 고지세액 명세서를 첨부하여",
      "prop": "w.heirListAttached = true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "원고들 각자에게 납세고지를 하였음",
+     "prop": "w.deliveredToEach = true"
     }
    ],
    "status": "proved",
    "goal": "PerPersonSpecified w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
-   "model": "tax := some .inheritance\ncoHeirs := true\nheirListAttached := true",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "model": "tax := some .inheritance\ncoHeirs := true\nheirListAttached := true\ndeliveredToEach := true",
    "doctrines_used": [
     "heir_list"
    ],

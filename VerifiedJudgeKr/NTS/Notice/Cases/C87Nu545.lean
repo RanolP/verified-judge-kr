@@ -70,7 +70,7 @@ structure Findings (w : World) : Prop where
   f1 : .perPerson ∈ w.missing
 
 theorem holding (w : World) (hf : Findings w) : OmissionNotVoid w .perPerson := by
-  exact ⟨hf.f1, by simp [Grave]⟩
+  exact ⟨hf.f1, Or.inl rfl⟩
 
 #assert_no_extra_axioms holding
 

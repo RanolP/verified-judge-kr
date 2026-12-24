@@ -23,15 +23,18 @@ namespace I1
 [s10] 원문: "필요한 사항의 기재가 누락된 납세고지서에 의한 과세처분으로서 위법하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "그 과세단위가 2가지이므로" -/
-  f1 : w.combined = some 2
   /-- [s9] 원문: "과세단위가 별개인 위 각 농특세의 과세표준 및 과세단위별 산출세액과 그 합산내역이 기재되어 있지 아니하고" -/
   f2 : .separation ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
-  exact ⟨.separation, .separate 2 hf.f1 (by decide), hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "그 과세단위가 2가지이므로" -/
+  a1 : w.combined = some 2
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w := by
+  exact ⟨.separation, .separate 2 ha.a1 (by omega), hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,8 +44,8 @@ def model : World :=
     combined := some 2
     missing := [.separation] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

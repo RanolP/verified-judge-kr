@@ -143,7 +143,7 @@
      "name": "f2",
      "src": "s17",
      "quote": "법인세와 특별부가세의 세액과 과세표준을",
-     "prop": "w.combined = some 2"
+     "prop": "w.surtaxTogether = true"
     },
     {
      "name": "f3",
@@ -160,14 +160,16 @@
    ],
    "status": "proved",
    "goal": "Defective w",
-   "proof": "exact ⟨.separation, .separate 2 hf.f2 (by decide), hf.f3⟩",
-   "model": "tax := some .corporate\ncombined := some 2\nmissing := [.separation, .rate]",
+   "proof": "exact ⟨.separation, .separateSurtax hf.f1 hf.f2, hf.f3⟩",
+   "model": "tax := some .corporate\nsurtaxTogether := true\nmissing := [.separation, .rate]",
    "doctrines_used": [
+    "separate_surtax",
     "separate"
    ],
-   "note": "원심의 \"원고가 세율을 알고 있었다\"는 사정은 치유 사유가 아니라는 법리(s15)가 있어 규칙에 그 치유 경로가 없다.",
+   "note": "원심의 \"원고가 세율을 알고 있었다\"는 사정은 치유 사유가 아니라는 법리(s15)가 있어 규칙에 그 치유 경로가 없다. 법인세와 특별부가세가 별개의 과세처분인지가 다툼(원심은 부정)이었고, 이 판결이 s16에 일반 법리로 적었다. 세율 누락(f4)은 법인세에는 규칙의 요건이 아니어서 증명에 쓰지 않는다.",
    "same_case_doctrine": [
-    "separate"
+    "separate",
+    "separate_surtax"
    ]
   }
  ]
