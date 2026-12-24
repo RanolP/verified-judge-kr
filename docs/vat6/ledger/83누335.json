@@ -133,7 +133,7 @@
    "old_expect": "notSupply",
    "old_note": "제1차 공급자(이상돈)가 엔진을 통관하지 않고 도피하여 수입허가가 실효되고 세관이 매각함으로써 원고는 엔진을 인도·양수받지 못하였다. 재화의 이동이 필요한 공급에서 인도가 없으면 과세요건이 충족되지 않아 세금계산서가 발행되었어도 징수 효력이 없다며 매입세액 공제를 부인한 원심을 지지하였다.",
    "goal": "¬ Supplied w",
-   "proof": "exact not_supplied_of_actor hf.f1 (by decide)",
+   "proof": "exact not_supplied_of_actor hf.f1 (by decide) (fun h => by cases h)",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s16",

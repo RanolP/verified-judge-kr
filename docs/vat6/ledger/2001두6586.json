@@ -102,9 +102,7 @@
    "set": "calibration",
    "old_expect": "notSupply",
    "old_note": "자기를 위하여 직접 사용·소비한다는 것은 재화의 형태를 유지하면서 쓰거나 형태를 없애면서 쓰는 것을 말하므로, 할인 판매만으로 할인액 상당 재화가치를 면세사업을 위해 직접 사용·소비하였다고 할 수 없다는 원심을 지지하였다.",
-   "goal": "¬ SelfSupply w",
-   "proof": "simp [SelfSupply, hf.f1]",
-   "model": "use := some .sold",
+   "model": "object := some .movable\ncause := some .sale",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s13",
@@ -114,18 +112,21 @@
     {
      "name": "f1",
      "src": "s9",
+     "quote": "이 사건 단말기",
+     "prop": "w.object = some .movable"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
      "quote": "이 사건 대리점과 이동전화제품 공급계약을 체결하여 이 사건 단말기를 공급하여 오다가",
-     "prop": "w.use = some .sold"
+     "prop": "w.cause = some .sale"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "same_case_doctrine": [
-    "sale_not_use"
-   ],
-   "doctrines_used": [
-    "sale_not_use"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 할인 판매한 할인액 상당의 재화 가치를 면세사업에 직접 사용·소비한 것인지다. '판매는 직접 사용·소비가 아니다'를 용도 값에 담으면 답이 값의 정의에 숨는다. 할인 판매가 자가공급이 아님을 사실에서 끌어내는 조문·규칙이 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

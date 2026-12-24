@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.actor = some .other
 
 theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
-  exact not_supplied_of_actor hf.f1 (by decide)
+  exact not_supplied_of_actor hf.f1 (by decide) (fun h => by cases h)
 
 #assert_no_extra_axioms holding
 

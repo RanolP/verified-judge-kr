@@ -27,8 +27,8 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "부동산처분신탁계약(이하 ‘이 사건 신탁계약’이라 한다)을 체결" -/
-  f1 : w.cause = some .trustSettlement
+  /-- [s14] 원문: "매각대금을 우선수익자로 지정된 롯데건설에 지급하기로 약정" -/
+  f1 : w.cause = some .trustForCreditor
 
 theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
   exact not_supplied_of_cause hf.f1 (by simp [TransferCause])
@@ -38,7 +38,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    cause := some .trustSettlement }
+    cause := some .trustForCreditor }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

@@ -29,10 +29,11 @@ inductive Cause
   | materialsToProcessor       -- 임가공을 맡기며 원자재를 내줌
   | securityProvision          -- 질권·저당권·양도담보 목적의 제공
   | taxInKind                  -- 조세 물납
-  | trustSettlement            -- 신탁 설정(수익자 지정 포함). 위탁자와 수익자 사이의 공급이 문제된다
+  | trustForCreditor           -- 채무의 담보·변제를 위해 채권자를 수익자로 지정한 신탁 설정
   deriving DecidableEq, Repr
 
-/-- 그 인도·양도(처분)를 한 사람. `supplier`는 쟁점에서 공급자로 지목된 사람이다(원고가 양수인일 수도 있다). -/
+/-- 그 인도·양도(처분)를 한 사람. `supplier`는 쟁점에서 공급자로 지목된 사람이다(원고가 양수인일 수도 있다).
+`trustee`는 2017. 12. 31.까지의 신탁재산 처분에만 쓴다(`Transferred` 참조). -/
 inductive Actor
   | supplier | trustee | other
   deriving DecidableEq, Repr
@@ -51,7 +52,6 @@ inductive Use
   | employeePersonal   -- 사업자·사용인 등이 개인 목적으로 사용
   | giftToCustomers    -- 고객·불특정다수인에게 무상 제공
   | sampleToBusiness   -- 다른 사업자에게 견본품 무상 인도
-  | sold               -- 직접 쓰지 않고 남에게 판매
   deriving DecidableEq, Repr
 
 /-- 사업양도에서 승계하지 않은 것. -/
@@ -69,7 +69,7 @@ structure World where
   acquisitionsInPeriod : Option Nat -- 한 과세기간의 부동산 취득 횟수(이상)
   salesInPeriod : Option Nat        -- 같은 과세기간의 부동산 판매 횟수(이상)
   closedOn : Option Date            -- 사업 폐지일
-  contractedOn : Option Date        -- 공급의 원인인 계약 등이 성립한 날
+  contractedOn : Option Date        -- 공급의 상대방·시기·가액을 확정할 수 있는 계약 등이 성립한 날
   heldAtClosure : Option Bool       -- 폐업 때 남아 있던 재화인가
   inputDeducted : Option Bool       -- 취득 때 매입세액이 공제되었는가
   use : Option Use
@@ -134,13 +134,15 @@ def AsBusiness (w : World) : Prop :=
 /-! ## 공급 (법 제6조①·제9조①, 시행령 제14조①·제18조①) -/
 
 /-- 인도·양도가 되는 원인. 임가공(시행령 제14조① 제2호의 반대해석)·원자재 반출·담보·물납은 뺀다.
-[법리] 신탁을 설정하며 채권자를 수익자로 지정해도 위탁자의 수익자에 대한 별도의 공급은 없다(2014두6111, 2014두47099). -/
+[법리] 채무의 담보·변제를 위해 신탁을 설정하며 채권자를 수익자로 지정해도 위탁자의 수익자에 대한 별도의 공급은
+없다(2014두6111, 2014두47099). -/
 def TransferCause : Cause → Prop
   | .sale | .transfer | .exchange | .inKind | .auction | .expropriation | .loanReturn | .processingOwnMaterial => True
-  | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind | .trustSettlement => False
+  | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind | .trustForCreditor => False
 
 /-- 지목된 공급자가 인도·양도했다. 수탁자가 처분한 신탁재산은 위탁자·수익자의 양도가 아니다
-([법리] 신탁재산 처분의 공급자는 수탁자). -/
+([법리] 신탁재산 처분의 공급자는 수탁자, 2012두22485). 이 법리는 2017. 12. 31.까지의 거래에만 맞다. 2018. 1. 1.부터는
+법 제10조⑧(법률 제15223호)이 원칙적으로 위탁자를 공급자로 본다. 그 뒤 거래는 이 어휘의 범위 밖이다. -/
 def Transferred (w : World) : Prop :=
   w.actor = some .supplier ∧ ∃ c, w.cause = some c ∧ TransferCause c
 
@@ -233,8 +235,9 @@ theorem not_supplied_of_cause {w : World} {c : Cause} (h : w.cause = some c) (hc
   cases h'
   exact hc hc'
 
-theorem not_supplied_of_actor {w : World} {a : Actor} (h : w.actor = some a) (ha : a ≠ .supplier) :
-    ¬ Supplied w := by
+/-- 수탁자 처분(`a = .trustee`)은 법 제10조⑧ 시행(2018. 1. 1.) 전이어야 한다. -/
+theorem not_supplied_of_actor {w : World} {a : Actor} (h : w.actor = some a) (ha : a ≠ .supplier)
+    (_hd : a = .trustee → w.date < 20180101) : ¬ Supplied w := by
   intro ⟨_, _, h', _⟩
   rw [h] at h'
   exact ha (Option.some.inj h')

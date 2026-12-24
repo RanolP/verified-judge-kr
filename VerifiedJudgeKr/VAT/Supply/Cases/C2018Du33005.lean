@@ -68,23 +68,26 @@ namespace I4
 이 판결이 스스로 세운 법리로 증명함: trustee_supplier
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s43] 원문: "한국토지신탁은 민주산업개발 주식회사(이하 ‘민주산업개발’이라 한다)에 이 사건 상업시설을 일괄매각하였고" -/
   f1 : w.actor = some .trustee
+  /-- [s46] 원문: "2009년 제1기" -/
+  f2 : w.date < 20180101
 
 theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
-  exact not_supplied_of_actor hf.f1 (by decide)
+  exact not_supplied_of_actor hf.f1 (by decide) (fun _ => hf.f2)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    actor := some .trustee }
+    actor := some .trustee
+    date := 20090101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

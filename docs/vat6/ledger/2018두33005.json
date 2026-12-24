@@ -343,7 +343,7 @@
    "doctrines_used": [
     "trustee_supplier"
    ],
-   "proof": "exact not_supplied_of_actor hf.f1 (by decide)",
+   "proof": "exact not_supplied_of_actor hf.f1 (by decide) (fun _ => hf.f2)",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s46",
@@ -355,11 +355,18 @@
      "src": "s43",
      "quote": "한국토지신탁은 민주산업개발 주식회사(이하 ‘민주산업개발’이라 한다)에 이 사건 상업시설을 일괄매각하였고",
      "prop": "w.actor = some .trustee"
+    },
+    {
+     "name": "f2",
+     "src": "s46",
+     "quote": "2009년 제1기",
+     "prop": "w.date < 20180101",
+     "note": "2009년 제1기 과세기간의 거래"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "actor := some .trustee",
+   "model": "actor := some .trustee\ndate := 20090101",
    "same_case_doctrine": [
     "trustee_supplier"
    ]

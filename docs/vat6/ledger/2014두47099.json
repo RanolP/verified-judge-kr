@@ -176,13 +176,13 @@
     {
      "name": "f1",
      "src": "s16",
-     "quote": "이 사건 신탁계약을 체결하고",
-     "prop": "w.cause = some .trustSettlement"
+     "quote": "채권의 보전 등을 목적으로 원고를 우선수익자, 한국자산신탁 주식회사를 수탁자로 하여",
+     "prop": "w.cause = some .trustForCreditor"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "cause := some .trustSettlement",
+   "model": "cause := some .trustForCreditor",
    "same_case_doctrine": [
     "beneficiary_no_supply"
    ]

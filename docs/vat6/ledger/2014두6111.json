@@ -141,13 +141,13 @@
     {
      "name": "f1",
      "src": "s14",
-     "quote": "부동산처분신탁계약(이하 ‘이 사건 신탁계약’이라 한다)을 체결",
-     "prop": "w.cause = some .trustSettlement"
+     "quote": "매각대금을 우선수익자로 지정된 롯데건설에 지급하기로 약정",
+     "prop": "w.cause = some .trustForCreditor"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "cause := some .trustSettlement",
+   "model": "cause := some .trustForCreditor",
    "same_case_doctrine": [
     "beneficiary_no_supply"
    ]
