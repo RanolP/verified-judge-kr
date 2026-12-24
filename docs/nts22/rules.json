@@ -23,7 +23,8 @@
    "OriginalSuitMisdirected w",
    "PropertySurchargeArises w",
    "GiftClaimSurvivesRescission w",
-   "RemainingOriginalStands w"
+   "RemainingOriginalStands w",
+   "NoticeDefectNotInherited w"
   ],
   "unlawful": [
    "NoticeIsDisposition w",
@@ -58,7 +59,8 @@
   "MayRaiseOriginalDefects w",
   "AssessmentChallengeTimely w",
   "OriginalCancellable w",
-  "SeparateUnits w"
+  "SeparateUnits w",
+  "NoticeDefectNotInherited w"
  ],
  "conclusion_ko": {
   "lawful": "납세자의 주장을 배척한다",
@@ -70,7 +72,8 @@
   "newContract",
   "restatesPriorRulings",
   "withinProperTax",
-  "assetsInsufficient"
+  "assetsInsufficient",
+  "noticeVoid"
  ],
  "rule_predicates": [
   "Accrues",
@@ -109,7 +112,8 @@
   "PropertySurchargeArises",
   "GiftClaimSurvivesRescission",
   "CapitalGainsTaxInapplicable",
-  "ProvisionallyAccrued"
+  "ProvisionallyAccrued",
+  "NoticeDefectNotInherited"
  ],
  "doctrines": {
   "law_at_period_end": {
@@ -237,6 +241,12 @@
    "text": "당초 고지가 완전하면 감액경정 통지에 산출근거를 다시 적지 않아도 된다",
    "sources": [
     "97누18479"
+   ]
+  },
+  "no_succession": {
+   "text": "당연무효가 아닌 통지의 하자는 징수처분에 승계되지 않는다",
+   "sources": [
+    "2009두14439"
    ]
   }
  },

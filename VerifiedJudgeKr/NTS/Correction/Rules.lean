@@ -120,6 +120,7 @@ structure World where
   restatesPriorRulings : Prop          -- 뒤에 제정한 통칙은 이미 표명한 예규를 종합·정리한 것이다
   withinProperTax : Prop               -- 앞서 고지한 세액이 정당한 세액 범위를 넘지 않는다
   assetsInsufficient : Prop            -- 양도인의 재산으로 충당해도 부족이 있다
+  noticeVoid : Prop                    -- 소득금액변동통지에 당연무효 사유가 있다
 
 def World.base : World where
   tax := none
@@ -187,6 +188,7 @@ def World.base : World where
   restatesPriorRulings := False
   withinProperTax := False
   assetsInsufficient := False
+  noticeVoid := False
 
 /-- 날짜의 일련번호(그레고리력). 기간의 일수 계산에 쓴다. -/
 def dayNumber (d : Date) : Nat :=
@@ -278,6 +280,10 @@ def NoInterestInReducedNotice (w : World) : Prop :=
 def FixedByNotice (w : World) : Prop :=
   w.disposedAsIncome = some true ∧ w.noticeTo = some .withholder ∧ ∃ n c, w.noticedOn = some n ∧
     w.collectionOn = some c ∧ n < c
+
+/-- [법리] 통지에 당연무효 사유가 없으면 그 하자는 징수처분에 승계되지 않아, 징수처분 소송에서 통지로 확정된
+    납세의무를 다툴 수 없다(2009두14439). -/
+def NoticeDefectNotInherited (w : World) : Prop := FixedByNotice w ∧ ¬ w.noticeVoid
 
 /-! ## 신고와 징수 (소득세법 제116조 제1항) -/
 
