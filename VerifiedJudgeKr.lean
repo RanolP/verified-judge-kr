@@ -19,11 +19,6 @@ import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
 import VerifiedJudgeKr.Gift.ScopeValidation
 import VerifiedJudgeKr.Gift.ScopeHoldout
-import VerifiedJudgeKr.CIT.Donation
-import VerifiedJudgeKr.CIT.DonationLaws
-import VerifiedJudgeKr.CIT.DonationCalibration
-import VerifiedJudgeKr.CIT.DonationValidation
-import VerifiedJudgeKr.CIT.DonationHoldout
 import VerifiedJudgeKr.NTS.Refund.Rules
 import VerifiedJudgeKr.NTS.Refund.Cases
 import VerifiedJudgeKr.NTS.Limitation.Rules
@@ -134,3 +129,5 @@ import VerifiedJudgeKr.CIT.AssetCost.Rules
 import VerifiedJudgeKr.CIT.AssetCost.Cases
 import VerifiedJudgeKr.CIT.Deduction.Rules
 import VerifiedJudgeKr.CIT.Deduction.Cases
+import VerifiedJudgeKr.CIT.Donation.Rules
+import VerifiedJudgeKr.CIT.Donation.Cases
