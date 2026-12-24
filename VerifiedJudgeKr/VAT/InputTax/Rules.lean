@@ -52,6 +52,7 @@ structure World where
   usedFor : List Use
   landWork : List LandWork
   landValueRaised : Option Bool  -- 지출한 공사로 토지의 가격이 올랐는가
+  spenderOwnsLand : Option Bool  -- 토지에 관한 지출을 한 사업자가 그 토지의 소유자인가
   usesOtherMainlyUses : Option Bool -- 법인이 직접 쓰지 않고 다른 사람이 주로 쓰는 물건의 유지·관리·사용 지출인가
   zeroRatedSales : Option Bool   -- 매입한 것을 영세율 매출(수출 등)에 썼는가
   upstreamFraud : Option Bool    -- 앞 단계에 매출세액을 내지 않고 폐업한 부정거래가 있었는가
@@ -63,7 +64,7 @@ structure World where
 def World.base : World :=
   { supplyYear := none, supplyPeriod := none, issuedPeriod := none, writtenPeriod := none, issuedAfterPeriod := none,
     supplied := none, invoiceReceived := none, differs := [], byMistake := none, vatCharged := none,
-    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, usedFor := [], landWork := [], landValueRaised := none, usesOtherMainlyUses := none,
+    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, usedFor := [], landWork := [], landValueRaised := none, usesOtherMainlyUses := none, spenderOwnsLand := none,
     zeroRatedSales := none, upstreamFraud := none,
     confirmed := False, unawareNoFault := False, knewOrGross := False }
 
@@ -108,7 +109,8 @@ def ExemptUse (w : World) : Prop := Use.exempt ∈ w.usedFor ∨ Use.nonTaxable 
 
 /-- 구법 제17조 제2항 제4호 후단(토지 관련 매입세액). 1994. 1. 1.부터(법률 제4663호).
 `lawBefore = 5585`(1998. 12. 28. 개정 전의 법)는 판결이 그 버전의 제4호를 적용한 경우다.
-[법리] 98두15290: 자본적 지출은 토지의 가치를 현실적으로 증가시키는 비용이다. -/
+[법리] 98두15290: 자본적 지출은 토지의 가치를 현실적으로 증가시키는 비용이다.
+[법리] 2007두20744: 토지 소유자가 아닌 사업자의 지출은 특별한 사정이 없는 한 해당하지 않는다. -/
 def LandCost (w : World) : Prop :=
   ((∃ y, w.supplyYear = some y ∧ 1994 ≤ y) ∨ w.lawBefore = some 5585) ∧
     (LandWork.formation ∈ w.landWork ∨ LandWork.demolishForLand ∈ w.landWork ∨ w.landValueRaised = some true)
@@ -141,6 +143,10 @@ def LateIssueExcused (w : World) : Prop :=
 def SamePeriodConfirmed (w : World) : Prop :=
   (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed
 
-def Excused (w : World) : Prop := MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w
+/-- [법리] 2007두20744: 토지 소유자가 아닌 사업자의 지출은 토지 관련 매입세액이 아니다. `LandCost`의 예외로 따로 둔다. -/
+def NonOwnerLand (w : World) : Prop := w.spenderOwnsLand = some false ∧ w.landWork ≠ []
+
+def Excused (w : World) : Prop :=
+  MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w ∨ NonOwnerLand w
 
 end VJK.VAT.InputTax

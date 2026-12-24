@@ -50,7 +50,8 @@
   "LateIssueExcused",
   "SamePeriodConfirmed",
   "Excused",
-  "OtherUsersExpense"
+  "OtherUsersExpense",
+  "NonOwnerLand"
  ],
  "doctrines": {
   "wrong_period": {
@@ -103,6 +104,12 @@
    "text": "과세기간 안에 교부받은 세금계산서의 공제는 거래사실이 확인되어야 한다",
    "sources": [
     "2006두9900"
+   ]
+  },
+  "land_owner": {
+   "text": "토지 소유자 아닌 사업자의 지출은 토지관련 매입세액이 아니다",
+   "sources": [
+    "2007두20744"
    ]
   }
  },
