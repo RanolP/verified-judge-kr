@@ -9,11 +9,6 @@ import VerifiedJudgeKr.Copyright.Infringement
 import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
 import VerifiedJudgeKr.Copyright.Validation
-import VerifiedJudgeKr.PIT.Transfer
-import VerifiedJudgeKr.PIT.TransferLaws
-import VerifiedJudgeKr.PIT.TransferCalibration
-import VerifiedJudgeKr.PIT.TransferValidation
-import VerifiedJudgeKr.PIT.TransferHoldout
 import VerifiedJudgeKr.PIT.IncomeClass
 import VerifiedJudgeKr.PIT.IncomeClassLaws
 import VerifiedJudgeKr.PIT.IncomeClassCalibration
@@ -172,3 +167,5 @@ import VerifiedJudgeKr.PIT.CapitalAsset.Rules
 import VerifiedJudgeKr.PIT.CapitalAsset.Cases
 import VerifiedJudgeKr.PIT.Unfair.Rules
 import VerifiedJudgeKr.PIT.Unfair.Cases
+import VerifiedJudgeKr.PIT.Transfer.Rules
+import VerifiedJudgeKr.PIT.Transfer.Cases
