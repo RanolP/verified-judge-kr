@@ -90,7 +90,7 @@
      "name": "a1",
      "src": "s7",
      "quote": "소외 회사가 위장사업자라는 사실을 알지 못한 데 과실이 없었다고 보기는 어렵다",
-     "prop": "¬ w.unawareNoFault"
+     "prop": "¬ w.noFaultRecognized"
     }
    ],
    "model": "differs := [Item.supplier]",

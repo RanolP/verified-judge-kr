@@ -59,7 +59,7 @@ structure World where
   upstreamFraud : Option Bool    -- 앞 단계에 매출세액을 내지 않고 폐업한 부정거래가 있었는가
   -- 평가적 원시 술어(법원의 판단으로만 정해진다)
   confirmed : Prop        -- 그 밖의 기재사항 등으로 거래사실이 확인된다
-  unawareNoFault : Prop   -- 명의위장 사실을 알지 못했고 알지 못한 데 과실이 없다
+  noFaultRecognized : Prop -- 명의위장 사실을 몰랐고 모른 데 과실이 없다는 특별한 사정이 인정된다
   knewOrGross : Prop      -- 앞 단계 부정거래를 알았거나 중대한 과실로 알지 못했다
 
 def World.base : World :=
@@ -67,7 +67,7 @@ def World.base : World :=
     supplied := none, invoiceReceived := none, differs := [], byMistake := none, vatCharged := none,
     deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, issuedByNext10th := none, usedFor := [], landWork := [], landValueRaised := none, usesOtherMainlyUses := none, spenderOwnsLand := none,
     zeroRatedSales := none, upstreamFraud := none,
-    confirmed := False, unawareNoFault := False, knewOrGross := False }
+    confirmed := False, noFaultRecognized := False, knewOrGross := False }
 
 /-! ## 불공제 사유 -/
 
@@ -83,8 +83,9 @@ def NoSupply (w : World) : Prop := w.supplied = some false
 /-- 구법 제17조 제2항 제1호의2: 세금계산서를 교부받지 않음. -/
 def NoInvoice (w : World) : Prop := w.invoiceReceived = some false
 
-/-- [법리] 명의위장: 공급받는 자가 선의·무과실이라는 특별한 사정이 없으면 공제하지 않는다(2002두2277). -/
-def FalseSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ ¬ w.unawareNoFault
+/-- [법리] 명의위장: 공급받는 자가 선의·무과실이라는 특별한 사정이 없으면 공제하지 않는다. 그 사정은 공제를
+주장하는 자가 증명해야 하므로(2002두2277), 전제는 '그 사정이 인정되지 않는다'이다. -/
+def FalseSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ ¬ w.noFaultRecognized
 
 /-- 구법 제17조 제2항 제1호의2 본문: 공급받는 자·공급가액·등록번호가 사실과 다름. 단서(착오 기재 등)는
 `Excused`로 따로 둔다. 단서가 다툼인 쟁점에서는 이 본문만으로 증명하지 않는다. -/

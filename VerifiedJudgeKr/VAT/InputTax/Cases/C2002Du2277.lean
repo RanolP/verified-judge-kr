@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s7] 원문: "소외 회사가 위장사업자라는 사실을 알지 못한 데 과실이 없었다고 보기는 어렵다" -/
-  a1 : ¬ w.unawareNoFault
+  a1 : ¬ w.noFaultRecognized
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
   have h : FalseSupplier w := ⟨hf.f1, ha.a1⟩

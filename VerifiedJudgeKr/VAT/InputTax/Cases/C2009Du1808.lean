@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 매입세액을 공제하지 않는다
 [s10] 원문: "원고가 이 사건 명의위장매입과 관련한 세금계산서상의 명의자가 실제공급자가 아님을 알지 못했거나, 알지 못한 데에 과실이 없다고 인정되지 아니한다고 하여 그 매입세액을 공제 내지 환급 받을 수 없다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: good_faith_supplier
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -31,7 +33,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "알지 못한 데에 과실이 없다고 인정되지 아니한다" -/
-  a1 : ¬ w.unawareNoFault
+  a1 : ¬ w.noFaultRecognized
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
   have h : FalseSupplier w := ⟨hf.f1, ha.a1⟩

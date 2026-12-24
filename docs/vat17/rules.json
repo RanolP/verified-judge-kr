@@ -30,7 +30,7 @@
  "whole_text_fields": [],
  "evaluative": [
   "confirmed",
-  "unawareNoFault",
+  "noFaultRecognized",
   "knewOrGross"
  ],
  "rule_predicates": [
@@ -68,7 +68,9 @@
   "good_faith_supplier": {
    "text": "명의위장 세금계산서는 선의·무과실이 없으면 공제하지 않는다",
    "sources": [
-    "2002두2277"
+    "2002두2277",
+    "2009두1808",
+    "2012두20618"
    ]
   },
   "same_period": {
