@@ -139,17 +139,22 @@ def BonusExcluded (w : World) : Prop :=
   w.bonusSource = some .capitalReserve ∨
     (w.bonusSource = some .revaluation ∧ (Before w 19990101 ∨ w.bonusBeforeLandClause = true))
 
-/-- [법리] 이익준비금 전입 무상주는 전입 때 이미 과세되었으므로 액면가액이 취득가액에 든다(92누4116). -/
-def BonusIncluded (w : World) : Prop := w.bonusSource = some .earnedReserve
+/-- [법리] 이익준비금 전입 무상주는 그 자본전입이 당시의 의제배당(제2호 본문)이라 이미 과세대상이 되었으므로
+    액면가액이 취득가액에 든다(92누4116). `w.event`는 지금 문제 된 사건(합병 등)이므로, 앞선 자본전입은 사건을
+    바꿔 끼워 판정한다. -/
+def BonusIncluded (w : World) : Prop :=
+  w.bonusSource = some .earnedReserve ∧
+    DeemedDividend { w with event := some .capitalization, source := w.bonusSource }
 
 /-- 합병으로 받은 주식은 액면가액으로 평가한다. 소득세법 시행령 제27조 제1항 제1호(대통령령 제14467호,
-    1996. 1. 1.~1998. 12. 31.), 구 시행령 제50조 제1항 제1호(1994년까지). -/
+    1996. 1. 1.~1998. 12. 31.), 구 시행령 제50조 제1항 제1호(대통령령 제7458호~제14447호 판 문언 동일, 1994년까지). -/
 def ParValued (w : World) : Prop :=
   w.event = some .merger ∧ w.stockReceived = true ∧
     ((Since w 19960101 ∧ Before w 19990101) ∨ (w.oldSection26 = true ∧ Before w 19960101))
 
 /-- 법인 주주가 소각 대가로 받은 주식은 취득 당시 시가로 평가한다. 법인세법 시행령 제14조 제1항 제1호 다목
-    (1999. 1. 1.~2006. 2. 8.). -/
+    (1999. 1. 1.~2006. 2. 8.). 끝 경계는 2006두3711의 "개정되기 전의 것" 표기를 따른 것이다. 제19328호(2006. 2. 9.)
+    판의 제14조 문언은 앞 판과 같아, 그 뒤에도 같을 수 있으나 넓히지 않았다. -/
 def MarketValued (w : World) : Prop :=
   w.holderIsCorp = true ∧ w.event = some .reduction ∧ w.stockReceived = true ∧
     Since w 19990101 ∧ Before w 20060209
