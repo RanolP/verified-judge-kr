@@ -14,11 +14,6 @@ import VerifiedJudgeKr.NTS.SubstanceLaws
 import VerifiedJudgeKr.NTS.SubstanceCalibration
 import VerifiedJudgeKr.NTS.SubstanceValidation
 import VerifiedJudgeKr.NTS.SubstanceHoldout
-import VerifiedJudgeKr.CIT.Disposition
-import VerifiedJudgeKr.CIT.DispositionLaws
-import VerifiedJudgeKr.CIT.DispositionCalibration
-import VerifiedJudgeKr.CIT.DispositionValidation
-import VerifiedJudgeKr.CIT.DispositionHoldout
 import VerifiedJudgeKr.CIT.Deduction
 import VerifiedJudgeKr.CIT.DeductionLaws
 import VerifiedJudgeKr.CIT.DeductionCalibration
@@ -157,3 +152,5 @@ import VerifiedJudgeKr.PIT.Withholding.Rules
 import VerifiedJudgeKr.PIT.Withholding.Cases
 import VerifiedJudgeKr.PIT.IncomeClass.Rules
 import VerifiedJudgeKr.PIT.IncomeClass.Cases
+import VerifiedJudgeKr.CIT.Disposition.Rules
+import VerifiedJudgeKr.CIT.Disposition.Cases
