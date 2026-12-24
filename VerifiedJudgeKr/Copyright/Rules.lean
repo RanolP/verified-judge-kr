@@ -191,6 +191,18 @@ structure World where
   rightsAssignedBeforePublication : Prop
   -- 저작자의 동의 없이 저작물의 내용을 더하거나 구성을 바꾸었다
   changedContentWithoutConsent : Prop
+  -- 이용자들이 라이선스 구입 없이 제품키만 사서 그 키로 프로그램을 인증받았다
+  usersBoughtOnlyKeys : Prop
+  -- 이용자들이 프로그램을 내려받아 복제·사용했다
+  usersDownloadedProgram : Prop
+  -- 문제 된 사람이 그 제품키를 판매했다
+  soldProductKeys : Prop
+  -- 신탁계약이 위탁자의 제3자 이용허락을 금지한다
+  trusterCannotLicense : Prop
+  -- 그 이용에 대해 허락을 받고 사용료를 내는 시장이 이미 있었다
+  licenseMarketExists : Prop
+  -- 관련 기관에 질의하거나 법률전문가의 자문을 받지 않았다
+  noInquiryOrLegalAdvice : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -371,6 +383,12 @@ def World.base : World where
   stoppingCausesGreatLoss := False
   completedPartBenefitsOwner := False
   changedContentWithoutConsent := False
+  usersBoughtOnlyKeys := False
+  usersDownloadedProgram := False
+  soldProductKeys := False
+  trusterCannotLicense := False
+  licenseMarketExists := False
+  noInquiryOrLegalAdvice := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -443,6 +461,7 @@ inductive Uses (w : World) : Prop
   /-- 도안·도면의 저작물을 입체 조형물로 다시 제작하는 것은 복제다(제2조 제22호, 2016도15974). -/
   | sculpture : w.madeSculptureFromDrawing → Uses w
   | downloaded : w.downloadedRecording → Uses w
+  | downloadedProgram : w.usersDownloadedProgram → Uses w
 
 /-! ## 허락 -/
 
@@ -465,6 +484,8 @@ inductive Unpermitted (w : World) : Prop
   | circumvented : w.licensePremisedOnProtection → w.usedCircumventionDevice → Unpermitted w
   /-- 허락받은 범위(최대 동시사용자 수)를 넘는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916). -/
   | beyondCount : w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess → Unpermitted w
+  /-- 이용허락에 의한 이용권은 저작재산권자의 동의 없이 양도할 수 없다(제46조). 제품키만 산 사람은 허락이 없다. -/
+  | keyOnly : w.usersBoughtOnlyKeys → Unpermitted w
 
 /-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
 
@@ -472,6 +493,8 @@ inductive Facilitates (w : World) : Prop
   /-- [법리] 방조는 타인의 침해를 용이하게 하는 직접·간접의 모든 행위다(2005다11626).
   책임이 서려면 고의·과실이 따로 있어야 한다. -/
   | sharingService : w.providedSharingService → Facilitates w
+  /-- 복제를 용이하게 하는 제품키의 배포(2001도2900, 2021다303134). -/
+  | productKeySale : w.soldProductKeys → Facilitates w
 
 /-! ## 유사성 판단의 대비 대상에서 빠지는 부분 -/
 
