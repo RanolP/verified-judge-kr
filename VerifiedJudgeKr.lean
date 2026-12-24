@@ -64,11 +64,6 @@ import VerifiedJudgeKr.VAT.SupplyLaws
 import VerifiedJudgeKr.VAT.SupplyCalibration
 import VerifiedJudgeKr.VAT.SupplyValidation
 import VerifiedJudgeKr.VAT.SupplyHoldout
-import VerifiedJudgeKr.VAT.ZeroRate
-import VerifiedJudgeKr.VAT.ZeroRateLaws
-import VerifiedJudgeKr.VAT.ZeroRateCalibration
-import VerifiedJudgeKr.VAT.ZeroRateValidation
-import VerifiedJudgeKr.VAT.ZeroRateHoldout
 import VerifiedJudgeKr.VAT.Exempt
 import VerifiedJudgeKr.VAT.ExemptLaws
 import VerifiedJudgeKr.VAT.ExemptCalibration
@@ -222,3 +217,5 @@ import VerifiedJudgeKr.PIT.Basis.Rules
 import VerifiedJudgeKr.PIT.Basis.Cases
 import VerifiedJudgeKr.VAT.InputTax.Rules
 import VerifiedJudgeKr.VAT.InputTax.Cases
+import VerifiedJudgeKr.VAT.ZeroRate.Rules
+import VerifiedJudgeKr.VAT.ZeroRate.Cases
