@@ -9,6 +9,7 @@
  "goals": {
   "lawful": [
    "Upheld w",
+   "Imposable w ∧ ¬ HeavyLawful w",
    "Imposable w",
    "PenaltyPeriodTen w",
    "NoFilingAmount w 41587371",
@@ -18,11 +19,14 @@
    "¬ Lawful w",
    "¬ HeavyLawful w",
    "¬ SecondaryLiable w",
+   "¬ MethodCorrect w",
    "∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d"
   ],
   "undetermined": []
  },
  "weak_goals": [
+  "¬ MethodCorrect w",
+  "Imposable w ∧ ¬ HeavyLawful w",
   "Imposable w",
   "PenaltyPeriodTen w",
   "NoFilingAmount w 41587371",

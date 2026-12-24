@@ -22,6 +22,8 @@ inductive Kind
   | filingDefault
   /-- 납부(불성실)가산세 -/
   | unpaid
+  /-- 관세법 제42조①의 부족세액 가산세 -/
+  | customsShortfall
   /-- 지급보고서 제출 불성실 가산세 -/
   | paymentReport
   deriving DecidableEq
@@ -76,15 +78,17 @@ structure World where
   priorGiftAdded : Option Bool
   payment : Payment
   -- 본세
-  /-- 가산세의 바탕인 본세 부과처분이 취소되었다 -/
+  /-- 가산세의 바탕인 본세가 부과 취소되었거나, 감면·환급으로 낼 것이 없게 확정되었다 -/
   baseCancelled : Option Bool
   -- 과소신고의 예외(상속·증여 평가방법 차이)
   /-- 상속세·증여세 사건이다 -/
   inheritanceOrGift : Option Bool
   /-- 과세관청이 상증법 제60조②③·제66조의 평가방법으로 평가한 차액을 과세표준에 더했다 -/
   supplementaryValuationDiff : Option Bool
-  /-- 그 재산(또는 그 대가)을 상속·증여재산으로 신고했다 -/
+  /-- 그 재산을 상속·증여재산으로 신고했다 -/
   assetReported : Option Bool
+  /-- 피상속인이 그 재산을 넘기고 받을 대금채권을 상속재산에 넣어 신고했다 -/
+  saleProceedsReported : Option Bool
   -- 고지
   /-- 납세고지서에 가산세가 종류별 구분과 산출근거 없이 합계액만 적혔다 -/
   noticeTotalOnly : Option Bool
@@ -146,6 +150,7 @@ def World.base : World where
   inheritanceOrGift := none
   supplementaryValuationDiff := none
   assetReported := none
+  saleProceedsReported := none
   noticeTotalOnly := none
   splitFormula := none
   nomineeUse := none
@@ -194,7 +199,8 @@ def PriorGiftOmitted (w : World) (current : Date) : Prop :=
 과소신고가산세만의 예외다. -/
 def ValuationException (w : World) : Prop :=
   w.inheritanceOrGift = some true ∧ w.supplementaryValuationDiff = some true ∧
-    w.assetReported = some true
+    -- 2015두59259: 대금채권으로 신고한 것도 "일단 상속재산으로 신고"한 것으로 본다.
+    (w.assetReported = some true ∨ w.saleProceedsReported = some true)
 
 def UnderBreach (w : World) : Prop :=
   w.shortReported = some true ∨ w.lawAddedAmountOmitted = some true ∨
@@ -214,6 +220,7 @@ def Imposable (w : World) : Prop :=
   | some .underReport => UnderBreach w
   | some .filingDefault => NoReturnBreach w ∨ UnderBreach w
   | some .unpaid => UnpaidBreach w
+  | some .customsShortfall => w.shortReported = some true
   | some .paymentReport => False
   | none => False
 
