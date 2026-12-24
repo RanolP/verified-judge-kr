@@ -171,6 +171,10 @@ structure World where
   knewInfringementWhileLinking : Prop
   -- 침해 게시물로 가는 링크를 광고 수익 사이트에 계속적으로 분류해 게시했다
   postedInfringingLinksForProfit : Prop
+  -- 개정판은 출판사 직원들이 피고인과 무관하게 발행했다
+  publishedByOthersWithoutDefendant : Prop
+  -- 인쇄해 창고에 넣은 직후 압수되어 시중에 출고되지 않았다
+  copiedButNeverReleased : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -332,6 +336,8 @@ def World.base : World where
   principalInfringementOngoing := False
   knewInfringementWhileLinking := False
   postedInfringingLinksForProfit := False
+  publishedByOthersWithoutDefendant := False
+  copiedButNeverReleased := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -534,6 +540,10 @@ inductive NoExhibitionInfringement (w : World) : Prop
 inductive NoFalseAttributionPublication (w : World) : Prop
   /-- 죄의 요건은 저작자 아닌 자를 저작자로 표시해 '저작물'을 공표하는 것이다. 저작물 자체를 싣지 않았다. -/
   | introOnly : w.postedOnlyCoverAndIntro → NoFalseAttributionPublication w
+  /-- 피고인과 무관하게 남이 발행한 것은 피고인의 공표행위가 아니다. -/
+  | othersPublished : w.publishedByOthersWithoutDefendant → NoFalseAttributionPublication w
+  /-- [법리] 발행은 '복제하여 배포'하는 것이어서 복제만으로는 공표가 아니다(2017도18230, 제2조 제24호·제25호). -/
+  | copyOnly : w.copiedButNeverReleased → NoFalseAttributionPublication w
 
 inductive ComplaintInvalid (w : World) : Prop
   /-- [법리] 고소는 서면 또는 구술로 해야 한다(형사소송법 제237조 제1항, 2010도9524). -/
