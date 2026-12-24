@@ -25,21 +25,6 @@ namespace I1
 **미증명** (rule_gap): 다툼: 가공순환거래를 알지 못한 위탁자에게 확인의무 위반이 있어 정당한 사유가 없는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. 원심의 확인의무 게을리(s22)는 정당한 사유 없음의 판단 자체다. 인식이 요건이 아니라는 법리(s10)는 부과요건에 관한 것이다. 법원은 월 합계 세금계산서 부분은 파기했으므로(s46~s49) 이 쟁점의 penalty는 처분 전체의 적법이 아니다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "실물거래 없이 공급가액 합계 232,728,167,591원의 가공세금계산서 233장을 수취하고" -/
-  f1 : w.reportedShort = true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    reportedShort := true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 end VJK.NTS.Penalty.Cases.C2016Du31920

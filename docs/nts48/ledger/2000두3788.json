@@ -142,14 +142,7 @@
     "src": "s21",
     "quote": "정당한 사유가 있는 경우에 해당하지 않는다고 판단한 것은 정당"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s17",
-     "quote": "이미 납부한 세액을 공제한 취득세로",
-     "prop": "w.reportedShort = true"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",

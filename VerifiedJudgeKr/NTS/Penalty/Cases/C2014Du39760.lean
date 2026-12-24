@@ -25,21 +25,6 @@ namespace I1
 **미증명** (rule_gap): 다툼: 사기적 가공거래에 속아 세금계산서를 수수한 납세자에게 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. 원심의 "알지 못하였고 의심할 수 있는 상황에 있지도 않았다"(s24)를 정당한 사유로 잇는 것은 이 사건 판단이다. 2014두9912의 법리는 알지 못한 사정만으로는 부족하다고 할 뿐 의심할 수 없으면 면제된다고 하지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "세금계산서불성실가산세 75,379,588원" -/
-  f1 : w.reportedShort = true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    reportedShort := true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 namespace I2

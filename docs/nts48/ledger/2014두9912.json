@@ -152,14 +152,7 @@
     "src": "s20",
     "quote": "정당한 사유가 있는 경우에 해당한다고 보기 어렵고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s15",
-     "quote": "물품의 공급 없이 수수된 것이었다",
-     "prop": "w.reportedShort = true"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",

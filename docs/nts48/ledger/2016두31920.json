@@ -352,14 +352,7 @@
     "src": "s36",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s19",
-     "quote": "실물거래 없이 공급가액 합계 232,728,167,591원의 가공세금계산서 233장을 수취하고",
-     "prop": "w.reportedShort = true"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",

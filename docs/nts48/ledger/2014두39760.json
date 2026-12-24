@@ -167,15 +167,7 @@
     "src": "s25",
     "quote": "원심의 위와 같은 판단은 정당한 것으로 수긍이 된다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s22",
-     "quote": "세금계산서불성실가산세 75,379,588원",
-     "prop": "w.reportedShort = true",
-     "note": "공급 없이 세금계산서를 수수했다고 본 처분. 수수에 실물이 없었던 것은 s16·s24."
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
