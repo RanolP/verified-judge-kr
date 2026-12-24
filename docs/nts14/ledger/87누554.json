@@ -126,27 +126,27 @@
      "prop": ".behind ∈ w.disposed"
     },
     {
-     "name": "f3",
-     "src": "s12",
-     "quote": "이를 소외 김종남에게 양도하여 양도소득을 얻은 사람은",
-     "prop": ".behind ∈ w.received"
-    },
-    {
      "name": "f4",
      "src": "s11",
      "quote": "1985.1.17",
      "prop": "w.date = some 19850117"
     }
    ],
-   "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19850117",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "이를 소외 김종남에게 양도하여 양도소득을 얻은 사람은",
+     "prop": ".behind ∈ w.received"
+    }
+   ],
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
    "doctrines_used": [
     "nominal_transfer"
    ],
-   "note": "앞 판결(80누545) 법리. 수령 사실은 원심 판단 문장(s12)에서 받았고 수긍 구절은 s14다.",
+   "note": "앞 판결(80누545, 1981) 법리로 증명. 누가 양도소득을 얻었는지는 원심의 판단(s12)이라 판단 전제로 받았다. 대법원 수긍 구절은 s14.",
    "same_case_doctrine": []
   }
  ]

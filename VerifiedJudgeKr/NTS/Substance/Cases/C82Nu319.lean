@@ -23,32 +23,31 @@ namespace I1
 [s8] 원문: "원고에 대한 피고의 양도소득세 등 부과처분은 실질과세의 원칙에 위배된다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고 명의의 공유지분 4/11에 관하여" -/
   f1 : .holder ∈ w.titled
   /-- [s8] 원문: "소외 1, 소외 6에게 각각 일부씩 양도한 후" -/
   f2 : .behind ∈ w.disposed
-  /-- [s8] 원문: "그 양도소득을 얻은 사람은 실질적 소유자인" -/
-  f3 : .behind ∈ w.received
   /-- [s8] 원문: "1976.9월" -/
   f4 : w.date = some 19760901
 
-theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "그 양도소득을 얻은 사람은 실질적 소유자인" -/
+  a1 : .behind ∈ w.received
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TitledNonSellerNotTransferor w := by
+  exact ⟨hf.f1, hf.f2, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  { World.base with
-    titled := [.holder],
-    disposed := [.behind],
-    received := [.behind],
-    date := some 19760901 }
+  World.base
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

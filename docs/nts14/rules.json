@@ -15,7 +15,6 @@
    "OwnerAuctionIsTransfer w",
    "TrusterOwnSaleTaxable w",
    "TrusteeFilingNotCounted w",
-   "SimpleExchangeNoCap w",
    "SubsidiaryAssetSaleNotExempt w",
    "BondIssuerLentToRelated w",
    "InheritanceNotDoubleTaxed w",
@@ -25,7 +24,6 @@
    "BonusShareNotDeemedGift w",
    "NoOligopolyIncrease w",
    "TrusterNotTransferor w",
-   "NoIncreaseOverPeak w",
    "ForgedShareholderNotLiable w",
    "TitledNonSellerNotTransferor w",
    "NoConsiderationNotTransfer w",
@@ -41,7 +39,6 @@
  "weak_goals": [
   "EstimatedBonusToCEO w",
   "GainExceedsActualPrice w",
-  "SimpleExchangeNoCap w",
   "SubsidiaryAssetSaleNotExempt w",
   "BondIssuerLentToRelated w"
  ],
@@ -66,7 +63,6 @@
   "BonusShareNotDeemedGift",
   "NoOligopolyIncrease",
   "TrusterNotTransferor",
-  "NoIncreaseOverPeak",
   "ForgedShareholderNotLiable",
   "TitledNonSellerNotTransferor",
   "NoConsiderationNotTransfer",
@@ -81,7 +77,6 @@
   "TrusterOwnSaleTaxable",
   "TrusteeFilingNotCounted",
   "RevertedBeforePaymentNotTransferor",
-  "SimpleExchangeNoCap",
   "SubsidiaryAssetSaleNotExempt",
   "BondIssuerLentToRelated",
   "InheritanceNotDoubleTaxed",
@@ -198,13 +193,6 @@
     "94누1234"
    ]
   },
-  "simple_exchange": {
-   "text": "단순 교환은 실지거래가액을 파악할 수 없다",
-   "sources": [
-    "94누6840",
-    "92누14472"
-   ]
-  },
   "subsidiary_income": {
    "text": "법인의 영업재산 양도 소득은 그 법인에 귀속되고 100% 주주에게 귀속되지 않는다",
    "sources": [
@@ -241,12 +229,6 @@
   {
    "law": "지방세법 시행령",
    "article": "제78조 제3항",
-   "path": "legalize-kr kr/지방세법/시행령.md",
-   "note": "2010. 1. 1. 대통령령 제21975호 개정 전"
-  },
-  {
-   "law": "지방세법 시행령",
-   "article": "제78조 제2항 단서",
    "path": "legalize-kr kr/지방세법/시행령.md",
    "note": "2010. 1. 1. 대통령령 제21975호 개정 전"
   },

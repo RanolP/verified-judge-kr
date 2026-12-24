@@ -129,40 +129,16 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s17",
-     "quote": "발행주식 전부를 보유한 1인 주주였으므로",
-     "prop": "w.peakPct100 = some 10000"
-    },
-    {
-     "name": "f2",
-     "src": "s14",
-     "quote": "총 발행주식의 79.67%",
-     "prop": "w.increasedPct100 = some 7967"
-    },
-    {
      "name": "f3",
      "src": "s14",
      "quote": "2006. 10. 31.",
      "prop": "w.date = some 20061031"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "quote": "원고는 소외 7 회사의 실질적인 1인 주주로서",
-     "prop": "w.behindControls"
-    }
-   ],
-   "model": "peakPct100 := some 10000,\nincreasedPct100 := some 7967,\ndate := some 20061031,\nbehindControls := True",
-   "status": "proved",
-   "goal": "NoIncreaseOverPeak w",
-   "proof": "exact ⟨ha.a1, 10000, 7967, hf.f1, hf.f2, by decide⟩",
-   "doctrines_used": [
-    "oligopoly_real"
-   ],
-   "note": "최고 지분율 100%(1999. 5. 28.~2005. 5. 30., 직전 5년 안)는 원심의 예비적 이유에 있고 대법원이 원심 판단을 수긍했다(s18). 명의주식을 원고의 것으로 보는 부분만 판단 전제다.",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 원고가 실질 1인 주주였는지다. 그 판단을 받으면 직전 최고비율이 100%가 되어 비교가 공허하므로, 판단 하나가 곧 결론이다. 양도담보 반환은 주식 취득이 아니라는 선택적 이유도 성격 판단이다.",
+   "assessments": [],
    "same_case_doctrine": []
   }
  ]

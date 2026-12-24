@@ -37,8 +37,6 @@ structure World where
   earlierDate : Option Date := none          -- 먼저 과점주주가 된 날
   disposedWithoutConsent : Bool := false     -- 명의수탁자가 신탁자의 위임·승낙 없이 임의로 처분했다
   recoveredByLitigationLater : Bool := false -- 신탁자가 수탁자 상대 소송을 거쳐 상당한 시간 뒤에야 대가 상당액을 받았다
-  peakPct100 : Option Nat := none            -- 직전 5년 안 최고 지분율(0.01% 단위)
-  increasedPct100 : Option Nat := none       -- 증가한 뒤 지분율(0.01% 단위)
   disposed : List Actor := []            -- 처분(매각·양도)을 실제 한 사람
   listedWithoutConsent : List Actor := [] -- 남이 승낙 없이 임의로 명부에 올린 사람
   noConsideration : Bool := false         -- 이전하면서 대가·이익을 받은 바 없다
@@ -51,8 +49,6 @@ structure World where
   owned : List Actor := []               -- 법원이 소유자라고 한 사람(명의와 구별)
   rescissionDate : Option Date := none    -- 취득 원인 계약이 합의해제된 날
   auctionPaidDate : Option Date := none   -- 경락대금이 완납된 날
-  exchanged : Bool := false               -- 교환으로 넘겼다
-  appraisalSettled : Option Bool := none  -- 교환에서 시가감정과 차액 정산을 했다
   issuedBonds : List Actor := []          -- 자기 명의로 사채를 발행하고 원리금 지급을 약정한 사람
   lentToRelated : List Actor := []        -- 특수관계인에게 자금을 대여한 사람
   inherited : Bool := false               -- 상속인이 그 재산을 상속했다
@@ -97,11 +93,6 @@ def NoOligopolyIncrease (w : World) : Prop :=
     사실상 소득을 얻은 자가 아니다. 신탁자가 소송을 거쳐 상당한 시간 뒤에 회수한 것은 환원이 아니다(특별한 사정의 예외는 넣지 않았다). -/
 def TrusterNotTransferor (w : World) : Prop :=
   w.nameAgreement = true ∧ w.disposedWithoutConsent = true ∧ w.recoveredByLitigationLater = true
-
-/-- 구 지방세법 시행령 §78② 단서(2010. 1. 1. 대통령령 제21975호 개정 전): 과점주주의 지분율이 늘어도 직전 5년 안 최고 지분율보다
-    늘지 않으면 과세하지 않는다. 지분율은 실질 주주권 행사 기준([법리] 2011두26046, `behindControls`). -/
-def NoIncreaseOverPeak (w : World) : Prop :=
-  w.behindControls ∧ ∃ peak after, w.peakPct100 = some peak ∧ w.increasedPct100 = some after ∧ after ≤ peak
 
 /-- [법리] 79누383: 주주의 세법상 부담은 진정한 주주이기 때문이므로, 남이 몰래 주주로 꾸민 사람은 그 부담을 지지 않는다. -/
 def ForgedShareholderNotLiable (w : World) : Prop :=
@@ -165,11 +156,6 @@ def TrusteeFilingNotCounted (w : World) : Prop :=
 def RevertedBeforePaymentNotTransferor (w : World) : Prop :=
   w.auctioned = true ∧ .holder ∈ w.titled ∧
     ∃ r p, w.rescissionDate = some r ∧ w.auctionPaidDate = some p ∧ r < p
-
-/-- [법리] 94누6840: 시가감정과 정산이 없는 단순 교환은 실지양도가액을 파악할 수 없어 양도차익 상한을 적용할 수 없다.
-    상한 주장 하나에 대한 결론이고 처분 전부의 적법은 말하지 않는다. -/
-def SimpleExchangeNoCap (w : World) : Prop :=
-  w.exchanged = true ∧ w.appraisalSettled = some false
 
 /-- 구 조세감면규제법 §67의3① · [법리] 93누12275: 자회사가 소유한 재산을 판 소득은 100% 주주에게 귀속되지 않으므로
     학교법인의 기본재산 양도 면제에 해당하지 않는다. 면제 주장 하나에 대한 결론이다. -/

@@ -21,37 +21,21 @@ namespace I1
 
 법원의 결론: 과세처분이 위법하다
 [s18] 원문: "원심의 이러한 판단은 정당하고"
+
+**미증명** (rule_gap): 다툼은 원고가 실질 1인 주주였는지다. 그 판단을 받으면 직전 최고비율이 100%가 되어 비교가 공허하므로, 판단 하나가 곧 결론이다. 양도담보 반환은 주식 취득이 아니라는 선택적 이유도 성격 판단이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "발행주식 전부를 보유한 1인 주주였으므로" -/
-  f1 : w.peakPct100 = some 10000
-  /-- [s14] 원문: "총 발행주식의 79.67%" -/
-  f2 : w.increasedPct100 = some 7967
   /-- [s14] 원문: "2006. 10. 31." -/
   f3 : w.date = some 20061031
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원고는 소외 7 회사의 실질적인 1인 주주로서" -/
-  a1 : w.behindControls
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoIncreaseOverPeak w := by
-  exact ⟨ha.a1, 10000, 7967, hf.f1, hf.f2, by decide⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  { World.base with
-    peakPct100 := some 10000,
-    increasedPct100 := some 7967,
-    date := some 20061031,
-    behindControls := True }
+  World.base
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

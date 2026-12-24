@@ -50,29 +50,20 @@ namespace I3
 법원의 결론: 과세처분(또는 과세관청의 처리)이 적법하다
 [s16] 원문: "법리를 오해한 위법이 있다고 할 수 없으므로"
 
-이 판결이 스스로 세운 법리로 증명함: simple_exchange
+**미증명** (rule_gap): "가치적 교환이 아닌 단순한 교환"이라는 판단 하나가 곧 상한을 적용하지 않는 결론이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "교환 양도한 것으로서" -/
   f1 : w.exchanged
-  /-- [s16] 원문: "가치적 교환이 아닌 단순한 교환임이 명백" -/
-  f2 : w.appraisalSettled = some false
-
-theorem holding (w : World) (hf : Findings w) : SimpleExchangeNoCap w := by
-  exact ⟨hf.f1, hf.f2⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  { World.base with
-    exchanged := True,
-    appraisalSettled := some false }
+  World.base
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

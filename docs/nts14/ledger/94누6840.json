@@ -168,26 +168,13 @@
      "src": "s16",
      "quote": "교환 양도한 것으로서",
      "prop": "w.exchanged"
-    },
-    {
-     "name": "f2",
-     "src": "s16",
-     "quote": "가치적 교환이 아닌 단순한 교환임이 명백",
-     "prop": "w.appraisalSettled = some false"
     }
    ],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "\"가치적 교환이 아닌 단순한 교환\"이라는 판단 하나가 곧 상한을 적용하지 않는 결론이다.",
    "assessments": [],
-   "model": "exchanged := True,\nappraisalSettled := some false",
-   "status": "proved",
-   "goal": "SimpleExchangeNoCap w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "doctrines_used": [
-    "simple_exchange"
-   ],
-   "note": "같은 사건 법리(s15, 92누14472 인용)로 증명. 상한 주장에 대한 결론(약한 목표).",
-   "same_case_doctrine": [
-    "simple_exchange"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

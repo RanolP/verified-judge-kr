@@ -91,27 +91,27 @@
      "prop": ".behind ∈ w.disposed"
     },
     {
-     "name": "f3",
-     "src": "s8",
-     "quote": "그 양도소득을 얻은 사람은 실질적 소유자인",
-     "prop": ".behind ∈ w.received"
-    },
-    {
      "name": "f4",
      "src": "s8",
      "quote": "1976.9월",
      "prop": "w.date = some 19760901"
     }
    ],
-   "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19760901",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "그 양도소득을 얻은 사람은 실질적 소유자인",
+     "prop": ".behind ∈ w.received"
+    }
+   ],
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
    "doctrines_used": [
     "nominal_transfer"
    ],
-   "note": "앞 판결(80누545, 1981) 법리로 1983년 판결을 증명했다. 원심 판단을 수긍한 구절은 s8 끝(\"정당하고\")이다. \"양도소득을 얻은 사람\"은 원심 인정을 사실로 받았으니 검토 대상.",
+   "note": "앞 판결(80누545, 1981) 법리로 증명. 누가 양도소득을 얻었는지는 원심의 판단 문장이라 판단 전제로 받았다. 수긍 구절은 s8 끝 \"정당하고\".",
    "same_case_doctrine": []
   }
  ]
