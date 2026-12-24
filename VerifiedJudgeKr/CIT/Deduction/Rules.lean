@@ -36,8 +36,22 @@ structure World where
   publicCharge : Bool := false
   /-- 구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것)이 적용된다. -/
   oldLaw : Bool := false
+  -- 보증채무 이행(대위변제)
+  /-- 보증인으로서 보증채무를 대신 갚아 구상채권을 얻었다. -/
+  guaranteePaid : Bool := false
+  /-- 대위변제 당시 주채무자에게 구상권을 행사할 수 없는 상태였다(부도, 결손처분, 무자력, 행방불명 등). -/
+  principalNoRecourse : Bool := false
+  /-- 다른 연대보증인에 대해서도 구상할 수 없다(부담부분 미달, 도산·무자력 등). -/
+  noCosuretyClaim : Bool := false
+  /-- 그 구상권은 행사할 수 있는 상태다(화의·정리계획에 따른 장래 행사 포함). -/
+  recourseAvailable : Bool := false
+  /-- [평가] 남이 부담할 비용을 대신 지급했다. -/
+  othersBurden : Prop := False
 
 def World.base : World := {}
+
+/-- 가공경비가 아니다(실제로 지급한 비용이다). 손금 요건 하나만 말한다. -/
+def Incurred (w : World) : Prop := w.paid = some true
 
 /-- 손금에 넣지 않는 근거. -/
 inductive NotDeductible (w : World) : Prop
@@ -51,11 +65,19 @@ inductive NotDeductible (w : World) : Prop
   /-- [법리] 대손금은 법인의 채권을 전제한다. 처음부터 없는 가공의 채권은 대손금이 아니다
   (구 시행령 제12조 제2항 제8호, 제21조). -/
   | noClaim : w.writeOff = true → w.claimExisted = some false → NotDeductible w
+  /-- [법리] 남이 부담할 비용을 대신 지급하면 특별한 사정이 없는 한 손비가 아니다(구상채권이 생길 뿐이다). -/
+  | paidForOthers : w.paid = some true → w.othersBurden → NotDeductible w
+  /-- [법리] 보증채무 이행은 구상채권을 생기게 할 뿐이다. 구상권을 행사할 수 있으면 대손이 아니다. -/
+  | recourseLeft : w.guaranteePaid = true → w.recourseAvailable = true → NotDeductible w
 
 /-- 손금에 넣는 근거. -/
 inductive Deductible (w : World) : Prop
   /-- [법리] 구법의 공과금은 법률이 정한 경우가 아니면 손금이다. 손금 산입 공과금을 열거한
   구 시행령 제25조 제1항은 위임 범위를 벗어나 무효다(구 법 제9조 제3항, 제16조 제5호). -/
   | publicCharge : w.oldLaw = true → w.publicCharge = true → w.paid = some true → Deductible w
+  /-- [법리] 대위변제 당시 주채무자와 다른 연대보증인에게 구상할 수 없으면 구상채권은 대손금이다.
+  1999년 이후 법 제34조 제3항 제1호(채무보증 구상채권의 대손 배제)는 이 규칙에 담지 않은 별도의 예외다. -/
+  | guaranteeLoss : w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
+      Deductible w
 
 end VJK.CIT.Deduction

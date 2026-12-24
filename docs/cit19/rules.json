@@ -6,17 +6,69 @@
  "rules_module": "VerifiedJudgeKr.CIT.Deduction.Rules",
  "world": "World",
  "base": "World.base",
- "goals": {"deductible": ["Deductible w"], "notDeductible": ["NotDeductible w"], "undetermined": []},
- "conclusion_ko": {"deductible": "손금에 산입한다", "notDeductible": "손금에 산입하지 않는다",
-  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"},
- "weak_goals": [],
+ "goals": {
+  "deductible": [
+   "Deductible w",
+   "Incurred w"
+  ],
+  "notDeductible": [
+   "NotDeductible w"
+  ],
+  "undetermined": []
+ },
+ "conclusion_ko": {
+  "deductible": "손금에 산입한다",
+  "notDeductible": "손금에 산입하지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "weak_goals": [
+  "Incurred w"
+ ],
  "whole_text_fields": [],
- "evaluative": [],
- "rule_predicates": ["Deductible", "NotDeductible"],
+ "evaluative": [
+  "othersBurden"
+ ],
+ "rule_predicates": [
+  "Deductible",
+  "NotDeductible",
+  "Incurred"
+ ],
  "doctrines": {
-  "public_charge": {"text": "공과금은 법률이 정한 경우가 아니면 손금이고, 구 시행령 제25조 제1항은 무효다", "sources": ["2001두1949"]},
-  "extra_cost_burden": {"text": "누락수입에 대응하는 별도 비용은 납세의무자가 증명한다", "sources": ["2002두2673", "2004두14168"]},
-  "claim_needed": {"text": "대손금은 법인의 채권이 있어야 한다", "sources": ["2003두6870"]}
+  "public_charge": {
+   "text": "공과금은 법률이 정한 경우가 아니면 손금이고, 구 시행령 제25조 제1항은 무효다",
+   "sources": [
+    "2001두1949"
+   ]
+  },
+  "extra_cost_burden": {
+   "text": "누락수입에 대응하는 별도 비용은 납세의무자가 증명한다",
+   "sources": [
+    "2002두2673",
+    "2004두14168"
+   ]
+  },
+  "claim_needed": {
+   "text": "대손금은 법인의 채권이 있어야 한다",
+   "sources": [
+    "2003두6870"
+   ]
+  },
+  "others_burden": {
+   "text": "남이 부담할 비용의 대신 지급은 구상채권을 생기게 할 뿐 손비가 아니다",
+   "sources": [
+    "88누6412",
+    "2005두12251"
+   ]
+  },
+  "guarantee": {
+   "text": "보증채무 이행은 구상채권을 낳고, 구상할 수 없는 상태일 때만 대손금이다",
+   "sources": [
+    "2001두489",
+    "2005두4731",
+    "87누737",
+    "85누821"
+   ]
+  }
  },
  "statutes": [
   "data/statutes/법인세법/법률/제9조/index.tsv",
