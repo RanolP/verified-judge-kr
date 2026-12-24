@@ -25,6 +25,8 @@ inductive Act
   | guidance
   /-- 공고·약속·안내 -/
   | announcement
+  /-- 법령의 규정내용이나 행정규칙(서식 작성요령 등) 자체 -/
+  | ruleText
   | other
   deriving DecidableEq, Repr
 
@@ -32,6 +34,7 @@ inductive Act
 def Act.ministerial : Act → Bool
   | .bizRegistration => true
   | .unawareAssessment => true
+  | .ruleText => true
   | _ => false
 
 /-- 납세자가 그 행위를 한 동기. -/

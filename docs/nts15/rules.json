@@ -25,6 +25,7 @@
   "RetroBreach", "IntentShown", "GenerallyAccepted", "PracticeBreach", "SeriousBetrayal", "TaxpayerBreach"],
  "doctrines": {
   "registration_not_statement": {"text": "사업자등록증 교부·검열·신고수리·고유번호 부여만으로는 공적 견해표명이 아니다", "sources": ["98두2119", "2001두4795", "2001두9370", "2007두23255"]},
+  "rule_text": {"text": "조세법령의 규정내용 및 행정규칙 자체는 공적 견해표명이 아니다", "sources": ["2001두403"]},
   "unaware_assessment": {"text": "사업성을 모르고 한 양도소득세 결정은 종합소득세를 부과하지 않겠다는 견해표명이 아니다", "sources": ["94누4523"]},
   "reliance_act": {"text": "견해표명을 신뢰하고 이에 따라 행위하였어야 한다", "sources": ["94누3629", "97누18097"]},
   "omission_not_intent": {"text": "묵시적 의사표시에는 단순한 과세누락과 다른 사정이 있어야 한다", "sources": ["92누12919", "92누114", "2007두23255", "2016두43077", "95누10181", "97누11065"]},
