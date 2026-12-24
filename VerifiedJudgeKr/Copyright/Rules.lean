@@ -213,6 +213,8 @@ structure World where
   drawingFittedToClientSpace : Prop
   -- 다른 사람의 데이터베이스를 그대로 복제해 자기 프로그램에 썼다
   copiedDatabaseAsIs : Prop
+  -- 판매 제품만을 흰 상자에 넣어 충실하게 촬영한 광고용 제품사진이다
+  photographedProductOnly : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -404,6 +406,7 @@ def World.base : World where
   playedMusicInStore := False
   drawingFittedToClientSpace := False
   copiedDatabaseAsIs := False
+  photographedProductOnly := False
 
 /-! ## 대상: 저작물인가 -/
 
