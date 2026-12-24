@@ -107,11 +107,6 @@ import VerifiedJudgeKr.CIT.BadDebt
 import VerifiedJudgeKr.CIT.BadDebtLaws
 import VerifiedJudgeKr.CIT.BadDebtCalibration
 import VerifiedJudgeKr.CIT.BadDebtValidation
-import VerifiedJudgeKr.NTS.Correction
-import VerifiedJudgeKr.NTS.CorrectionLaws
-import VerifiedJudgeKr.NTS.CorrectionCalibration
-import VerifiedJudgeKr.NTS.CorrectionValidation
-import VerifiedJudgeKr.NTS.CorrectionHoldout
 import VerifiedJudgeKr.Gift.PublicInterest
 import VerifiedJudgeKr.Gift.PublicInterestLaws
 import VerifiedJudgeKr.Gift.PublicInterestCalibration
@@ -187,3 +182,5 @@ import VerifiedJudgeKr.LocalTax.PropertyTaxpayer.Rules
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayer.Cases
 import VerifiedJudgeKr.Admin.TaxAction.Rules
 import VerifiedJudgeKr.Admin.TaxAction.Cases
+import VerifiedJudgeKr.NTS.Correction.Rules
+import VerifiedJudgeKr.NTS.Correction.Cases
