@@ -743,23 +743,20 @@
      "src": "s9",
      "quote": "원고가 이 사건 소득금액변동통지에 불복하여",
      "prop": "w.disposedAsIncome = some true"
-    },
-    {
-     "name": "f2",
-     "src": "s12",
-     "quote": "원천징수의무자의 실체상 납세의무의 존부나 범위에 어떠한 변동을 가져오는 것이 아니므로",
-     "prop": "w.noticeTo = some .withholder",
-     "note": "원고 법인이 원천징수의무자로서 통지를 받았다는 것은 원심 설명의 문맥에서 읽었다. 판결문에 \"원고가 통지를 받았다\"는 독립 문장은 없다. 검토 대상."
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "goal": "NoticeIsDisposition w",
-   "proof": "exact ⟨hf.f1, .withholder, hf.f2, rfl⟩",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "빠진 사실: 원고 법인이 원천징수의무자로서 이 소득금액변동통지를 받았다는 사실. 판결문의 사실·판단 문장은 \"원고가 이 사건 소득금액변동통지에 불복하여\"(s9)까지만 적는다. 원고가 원천징수의무자라는 것은 파기된 원심의 법리 설명(s12)과 일반 법리(s14)의 문맥에서만 읽힌다.",
+   "partial": {
+    "goal": "w.noticeTo = some .withholder → NoticeIsDisposition w",
+    "proof": "exact fun h => ⟨hf.f1, .withholder, h, rfl⟩"
+   },
    "doctrines_used": [
     "notice_disposition"
    ],
-   "model": "disposedAsIncome := some true\nnoticeTo := some .withholder",
+   "model": "disposedAsIncome := some true",
    "same_case_doctrine": [
     "notice_disposition"
    ]
