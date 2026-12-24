@@ -77,6 +77,7 @@ structure World where
   excluded : Option (List Item)     -- 사업양도에서 승계하지 않은 것의 전부
   transfereeSimplified : Option Bool     -- 양수인이 간이과세자(과세특례자)
   transfereeSameBusiness : Option Bool   -- 양수인이 양도인의 사업을 이어서 했는가
+  sellingExpenseDeducted : Option Bool    -- 구입비를 판매부대비용으로 전액 손금산입
   vatCollectedAndPaid : Option Bool      -- 양도인이 세액을 거래징수해 신고·납부
   -- 평가적 원시 술어
   businessPurpose : Prop            -- 사업상의 목적(시행규칙 제1조①)
@@ -102,6 +103,7 @@ def World.base : World where
   excluded := none
   transfereeSimplified := none
   transfereeSameBusiness := none
+  sellingExpenseDeducted := none
   vatCollectedAndPaid := none
   businessPurpose := True
   unrelatedToBusiness := True
@@ -216,9 +218,11 @@ def SelfSupply (w : World) : Prop :=
 def PersonalSupply (w : World) : Prop :=
   OwnBusinessGoods w ∧ w.use = some .employeePersonal ∧ w.unrelatedToBusiness ∧ w.paid = some false ∧ InputOk 20020101 w
 
-/-- 사업상 증여(시행령 제16조②). 주된 대가에 포함된 것과 견본품은 아니다. 공제 요건은 1983. 1. 1.부터. -/
+/-- 사업상 증여(시행령 제16조②). 주된 대가에 포함된 것과 견본품은 아니다. 공제 요건은 1983. 1. 1.부터.
+[법리] 법인의 손금에 전액 산입되는 판매부대비용은 공급대가에 포함된다(96누5063). -/
 def BusinessGift (w : World) : Prop :=
-  OwnBusinessGoods w ∧ w.use = some .giftToCustomers ∧ ¬ w.priceInMainSupply ∧ InputOk 19830101 w
+  OwnBusinessGoods w ∧ w.use = some .giftToCustomers ∧ ¬ w.priceInMainSupply ∧
+  w.sellingExpenseDeducted ≠ some true ∧ InputOk 19830101 w
 
 /-! ## 부정 결론에 쓰는 보조 정리 -/
 
