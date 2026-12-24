@@ -28,107 +28,107 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 검사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【변 호 인】 변호사 박기준",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【원심판결】 서울지법 2003. 12. 16. 선고 2003노7378 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】1.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "형사재판에서 공소가 제기된 범죄의 구성요건을 이루는 사실은 그것이 주관적 요건이든 객관적 요건이든 그 입증책임이 검사에게 있으므로",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "형법 제309조 제2항의 출판물에 의한 명예훼손죄로 기소된 사건에서, 사람의 사회적 평가를 떨어뜨리는 사실이 적시되었다는 점, 그 적시된 사실이 객관적으로 진실에 부합하지 아니하여 허위일 뿐만 아니라 그 적시된 사실이 허위라는 것을 피고인이 인식하고서 이를 적시하였다는 점은 모두 검사가 입증하여야 하고, 이 경우 적시된 사실이 허위의 사실인지 여부를 판단함에 있어서는 적시된 사실의 내용 전체의 취지를 살펴보아 중요한 부분이 객관적 사실과 합치되는 경우에는 그 세부(細部)에 있어서 진실과 약간 차이가 나거나 다소 과장된 표현이 있다고 하더라도 이를 허위의 사실이라고 볼 수는 없다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "대법원 1997. 2. 14. 선고 96도2234 판결,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "2000. 2. 25. 선고 99도4757 판결 등 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s13",
    "text": "원심은, 피고인이 이 사건 책자에서 적시한 사실의 대부분이 허위라고 단정할 증거가 없고, 그 중 일부 표현이 정확하지 못하거나 다소 과장된 부분이 있다고 하더라도 이를 이유로 이 사건 책자의 기재사실이 허위라고 볼 수 없다는 이유로 피고인에 대하여 무죄를 선고하였는바, 앞서 본 법리와 기록에 비추어 살펴보면, 원심의 위와 같은 판단은 정당한 것으로 수긍되고 거기에 상고이유 제1점에서 주장하는 바와 같은, 채증법칙을 위배하여 사실을 오인한 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "2.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "형법 제309조 제2항에서 출판물에 의한 명예훼손죄의 요건으로 정하고 있는 ‘사람을 비방할 목적’이란 가해의 의사 내지 목적을 요하는 것으로서 사람을 비방할 목적이 있는지 여부는 당해 적시 사실의 내용과 성질, 당해 사실의 공표가 이루어진 상대방의 범위, 그 표현의 방법 등 그 표현 자체에 관한 제반 사정을 감안함과 동시에 그 표현에 의하여 훼손되거나 훼손될 수 있는 명예의 침해 정도 등을 비교·형량하여 판단하여야 할 것이다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s16",
    "text": "(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s17",
    "text": "대법원 1998. 10. 9. 선고 97도158 판결,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s18",
    "text": "2003. 12. 26. 선고 2003도6036 판결 등 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s19",
    "text": "원심이 그 판시와 같은 사정을 들어 피고인에게 원심 판시의 이 사건 종교단체를 비방할 목적이 있었다고 보기 어렵다고 판단한 것은, 앞서 본 법리와 기록에 비추어 정당하고, 거기에 상고이유 제2점의 주장과 같은, 출판물에 의한 명예훼손죄의 법리를 오해한 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s20",
    "text": "3. 그러므로 상고를 기각하기로 하여 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s21",
    "text": "대법관 김황식(재판장) 이규홍 박재윤(주심) 김영란",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -136,15 +136,58 @@
    "id": "2004도207-1",
    "set": "calibration",
    "old_expect": "notGuilty",
-   "old_facts": "charge := .pressFalse, truth := some .mainlyTrue",
-   "old_note": "책자 기재사실 대부분이 허위라고 단정할 증거가 없고 일부 부정확하거나 과장된 표현이 있어도 허위로 볼 수 없다며 무죄를 선고한 원심을 지지했다."
+   "old_note": "책자 기재사실 대부분이 허위라고 단정할 증거가 없고 일부 부정확하거나 과장된 표현이 있어도 허위로 볼 수 없다며 무죄를 선고한 원심을 지지했다.",
+   "court_conclusion": "notGuilty",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "이 사건 책자",
+     "prop": "w.medium = some .printed"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "허위라고 단정할 증거가 없고",
+     "prop": "¬ w.falsityProven"
+    }
+   ],
+   "conclusion": {
+    "src": "s13",
+    "quote": "원심의 위와 같은 판단은 정당한 것으로 수긍되고 거기에 상고이유 제1점에서 주장하는 바와 같은, 채증법칙을 위배하여 사실을 오인한 잘못이 없다."
+   },
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[판단만으로 닫힘] 허위 증명 부족이라는 판단 하나로 닫힌다. 책자의 유통성을 말하지 않아 수단 사실로 제309조를 배척할 수도 없다.",
+   "model": "medium := some .printed\nfalsityProven := False",
+   "same_case_doctrine": []
   },
   {
    "id": "2004도207-2",
    "set": "calibration",
    "old_expect": "notGuilty",
-   "old_facts": "charge := .pressFalse, slanderPurpose := false",
-   "old_note": "원심이 판시 사정을 들어 종교단체를 비방할 목적이 있었다고 보기 어렵다고 한 판단을 정당하다고 보았다."
+   "old_note": "원심이 판시 사정을 들어 종교단체를 비방할 목적이 있었다고 보기 어렵다고 한 판단을 정당하다고 보았다.",
+   "court_conclusion": "notGuilty",
+   "findings": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s19",
+     "quote": "비방할 목적이 있었다고 보기 어렵다",
+     "prop": "¬ w.slanderPurpose"
+    }
+   ],
+   "conclusion": {
+    "src": "s19",
+    "quote": "원심이 그 판시와 같은 사정을 들어 피고인에게 원심 판시의 이 사건 종교단체를 비방할 목적이 있었다고 보기 어렵다고 판단한 것은, 앞서 본 법리와 기록에 비추어 정당하고, 거기에 상고이유 제2점의 주장과 같은, 출판물에 의한 명예훼손죄의 법리를 오해한 잘못이 없다."
+   },
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[판단만으로 닫힘] 비방 목적이 다툼이고 그 이름 그대로의 판단만 있다. 원심의 사정은 판결문에 적혀 있지 않다.",
+   "model": "slanderPurpose := False",
+   "same_case_doctrine": []
   }
  ]
 }
