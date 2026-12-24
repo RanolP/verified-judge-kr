@@ -87,6 +87,12 @@
   "notAcquirer": [
    "NotAcquiredCopyUse w"
   ],
+  "falseAttribution": [
+   "FalseAttributionPublication w"
+  ],
+  "aidingByLink": [
+   "AidingByLink w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -130,6 +136,8 @@
   "reliance": "의거관계 인정",
   "jointDefenseFails": "공동저작 항변 배척",
   "notAcquirer": "취득 복제물 업무상 사용 간주침해 불성립",
+  "falseAttribution": "저작자 허위표시 공표죄 성립",
+  "aidingByLink": "링크에 의한 방조 성립",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -163,6 +171,7 @@
   "manageControlFeasible"
  ],
  "rule_predicates": [
+  "AidingByLink",
   "AidingOffense",
   "AidingSharing",
   "AttributionBreach",
@@ -171,6 +180,7 @@
   "ComplaintInvalid",
   "ExcludedFromComparison",
   "Facilitates",
+  "FalseAttributionPublication",
   "HasRight",
   "Infringes",
   "IsReproduction",
@@ -447,6 +457,18 @@
    "text": "구체적 삭제 요구·관리통제 가능성이 없으면 삭제의무가 없다",
    "sources": [
     "2016다271608"
+   ]
+  },
+  "false_attribution": {
+   "text": "동의·이전 공표가 있어도 저작자 허위표시 공표죄가 된다",
+   "sources": [
+    "2016도16031"
+   ]
+  },
+  "link_aiding": {
+   "text": "영리적·계속적 침해 링크 게시는 방조다(전원합의체)",
+   "sources": [
+    "2016도8040"
    ]
   }
  },

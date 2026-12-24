@@ -161,6 +161,16 @@ structure World where
   onlyHostedMemberPosts : Prop
   -- 삭제 요청에 게시물의 주소(URL)나 제목이 특정되지 않았다
   takedownRequestUnspecific : Prop
+  -- 저작자가 아닌 사람을 저작자(공저자)로 표시했다
+  nonAuthorListedAsAuthor : Prop
+  -- 그 표시를 한 저작물을 발행·공표했다
+  publishedAsBook : Prop
+  -- 정범이 허락 없이 저작물을 올려 공중송신권을 침해하는 중이었다
+  principalInfringementOngoing : Prop
+  -- 그 침해를 알면서 링크했다
+  knewInfringementWhileLinking : Prop
+  -- 침해 게시물로 가는 링크를 광고 수익 사이트에 계속적으로 분류해 게시했다
+  postedInfringingLinksForProfit : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -317,6 +327,11 @@ def World.base : World where
   takedownRequestUnspecific := False
   ramCopyHasIndependentValueHere := False
   manageControlFeasible := False
+  nonAuthorListedAsAuthor := False
+  publishedAsBook := False
+  principalInfringementOngoing := False
+  knewInfringementWhileLinking := False
+  postedInfringingLinksForProfit := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -584,6 +599,19 @@ inductive NotAcquiredCopyUse (w : World) : Prop
 inductive TemporaryCopyExemptionInapplicable (w : World) : Prop
   /-- [법리] 일시적 복제 자체가 독립한 경제적 가치를 가지면 제35조의2의 면책 범위 밖이다(2015다1017, 2016다20916). -/
   | independentValue : w.ramCopyHasIndependentValueHere → TemporaryCopyExemptionInapplicable w
+
+/-! ## 저작자 허위표시 공표, 링크에 의한 방조(변경 법리) -/
+
+inductive FalseAttributionPublication (w : World) : Prop
+  /-- 저작자 아닌 자를 저작자로 표시해 저작물을 공표한 죄(제137조 제1항 제1호). [법리] 동의나 이전 공표는
+  영향이 없다(2016도16031). 사회 일반의 신뢰가 손상되지 않는 특별한 사정의 예외는 두지 않았다. -/
+  | listed : w.nonAuthorListedAsAuthor → w.publishedAsBook → FalseAttributionPublication w
+
+inductive AidingByLink (w : World) : Prop
+  /-- [법리] 침해를 충분히 알면서 침해 게시물 링크를 영리적·계속적으로 게시하면 공중송신권 침해의 방조다
+  (2017도19025 전원합의체, 2016도8040). -/
+  | commercialLinking : w.principalInfringementOngoing → w.knewInfringementWhileLinking →
+      w.postedInfringingLinksForProfit → AidingByLink w
 
 /-! ## 결론 -/
 
