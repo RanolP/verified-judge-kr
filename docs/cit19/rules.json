@@ -11,7 +11,8 @@
    "Deductible w",
    "Incurred w",
    "InRevenueBase w",
-   "OtherCorpShare w"
+   "OtherCorpShare w",
+   "NotEntertainment w"
   ],
   "notDeductible": [
    "NotDeductible w",
@@ -31,14 +32,16 @@
   "InRevenueBase w",
   "Entertainment w",
   "OutsideRevenueBase w",
-  "OtherCorpShare w"
+  "OtherCorpShare w",
+  "NotEntertainment w"
  ],
  "whole_text_fields": [],
  "evaluative": [
   "othersBurden",
   "aimGoodwill",
   "related",
-  "businessUnrelated"
+  "businessUnrelated",
+  "recourseWaived"
  ],
  "rule_predicates": [
   "Deductible",
@@ -47,7 +50,8 @@
   "Entertainment",
   "InRevenueBase",
   "OutsideRevenueBase",
-  "OtherCorpShare"
+  "OtherCorpShare",
+  "NotEntertainment"
  ],
  "doctrines": {
   "public_charge": {
@@ -116,6 +120,36 @@
    "text": "다시 재평가한 무상주는 다른 법인의 주식이다",
    "sources": [
     "2005두9552"
+   ]
+  },
+  "goodwill": {
+   "text": "사업 개시 조건의 면책적 채무인수·구상권 포기액은 영업권이다",
+   "sources": [
+    "2007두11955"
+   ]
+  },
+  "depreciable": {
+   "text": "사업에 실질적으로 제공한 자산은 감가상각 대상이다",
+   "sources": [
+    "2007두4049"
+   ]
+  },
+  "bid_wage": {
+   "text": "취득하지 못한 사업권의 인건비는 당기 비용이다",
+   "sources": [
+    "2007두21587"
+   ]
+  },
+  "merger_swap": {
+   "text": "합병에 따른 주식 교체의 차액은 평가차손이다",
+   "sources": [
+    "2008두2330"
+   ]
+  },
+  "not_hospitality": {
+   "text": "접대 방식이 아닌 지출은 접대비가 아니다",
+   "sources": [
+    "2008두7779"
    ]
   }
  },

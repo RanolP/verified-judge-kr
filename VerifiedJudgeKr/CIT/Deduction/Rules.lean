@@ -77,6 +77,24 @@ structure World where
   bonusShareRevalued : Bool := false
   /-- 산업합리화기준에 따라 합리화대상기업의 보증채무를 인수했다(예정 시기보다 일찍 인수한 것 포함). -/
   assumedPerRationalization : Bool := false
+  -- 자산과 감가상각
+  /-- 다른 회사의 채무를 인수하는 조건으로 사업(판매점 등)을 개시했다. -/
+  assumedDebtToStart : Bool := false
+  /-- [평가] 그 채무를 인수하면서 구상권 등을 포기한 것으로 볼 수 있다. -/
+  recourseWaived : Prop := False
+  /-- 대가를 지급하고 물건을 구입했다. -/
+  boughtForPrice : Bool := false
+  /-- 그 물건을 인도받아 제품생산 등 사업에 실제로 사용했다. -/
+  usedInBusiness : Bool := false
+  /-- 사업권 취득 등 특정 사업을 추진하는 조직의 인건비를 지급했다. -/
+  projectWages : Bool := false
+  /-- 그 사업권은 끝내 취득하지 못했다. -/
+  licenseNotAcquired : Bool := false
+  -- 합병, 접대 방식
+  /-- 보유하던 피합병회사 주식에 갈음하여 합병으로 존속·신설회사 주식을 받았다(그 시가가 취득가액에 못 미친다). -/
+  mergerShareSwap : Bool := false
+  /-- 접대·향응·오락·답례 등의 방식으로 지출한 것이 아니다(사실심의 인정). -/
+  notByHospitality : Bool := false
 
 def World.base : World := {}
 
@@ -98,6 +116,9 @@ def OutsideRevenueBase (w : World) : Prop := w.indexFutures = true
 (구 법 제18조의3 제2항 제1호). -/
 def OtherCorpShare (w : World) : Prop := w.bonusShareRevalued = true
 
+/-- [법리] 접대비는 접대 등의 행위로 지출한 것이다. 그런 방식이 아니면 접대비가 아니다. -/
+def NotEntertainment (w : World) : Prop := w.notByHospitality = true
+
 /-- 손금에 넣지 않는 근거. -/
 inductive NotDeductible (w : World) : Prop
   /-- 순자산을 감소시키는 손비가 없다: 지급하지도 않았고 지급채무도 없다
@@ -117,6 +138,9 @@ inductive NotDeductible (w : World) : Prop
   /-- 특수관계자에게 업무와 관련 없이 지급한 가지급금 상당의 지급이자는 손금에 넣지 않는다
   (구 법 제18조의3 제1항 제3호, 법 제28조 제1항 제4호 나목). -/
   | unrelatedAdvance : w.advanceOutstanding = true → w.related → w.businessUnrelated → NotDeductible w
+  /-- [법리] 합병구주가 합병신주로 바뀌는 것은 자산의 대체일 뿐이고 그 차액은 평가차손이다.
+  자산의 평가차손은 손금이 아니다(구 법 제16조 제6호, 법 제22조). -/
+  | mergerLoss : w.mergerShareSwap = true → NotDeductible w
 
 /-- 손금에 넣는 근거. -/
 inductive Deductible (w : World) : Prop
@@ -137,5 +161,14 @@ inductive Deductible (w : World) : Prop
   /-- [법리] 합리화기준에 따른 보증채무 인수액은 손금이다. 일찍 초과 인수한 금액은 기준의 시기와
   인수예정액에 따라 차례로 넣는다(구 조세감면규제법 제36조 제1항). -/
   | rationalization : w.assumedPerRationalization = true → Deductible w
+  /-- [법리] 사업 개시의 조건으로 타인의 채무를 면책적으로 인수하며 구상권을 포기한 금액은 영업권이고
+  감가상각비가 손금이다(법 제23조, 시행령 제24조 제1항 제2호 가목, 시행규칙 제12조 제1항 제2호). -/
+  | goodwill : w.assumedDebtToStart = true → w.recourseWaived → Deductible w
+  /-- [법리] 사업에 실질적으로 제공한 자산은 취득 원인에 흠이 있어도 감가상각 대상이다
+  (구 시행령 제12조 제2항 제5호). -/
+  | depreciation : w.boughtForPrice = true → w.usedInBusiness = true → Deductible w
+  /-- [법리] 취득하지 못한 사업권을 위한 인건비는 무형고정자산의 취득가액이 아니라 당기 비용이다
+  (구 시행규칙 제27조 제1항 제2호 별표 4). -/
+  | projectWage : w.projectWages = true → w.licenseNotAcquired = true → Deductible w
 
 end VJK.CIT.Deduction
