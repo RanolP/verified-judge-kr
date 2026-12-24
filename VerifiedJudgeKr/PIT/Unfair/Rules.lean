@@ -54,6 +54,8 @@ inductive Deal
   | borrow
   /-- 자산을 증여했고 수증자가 다시 타인에게 양도했다. -/
   | giftThenResale
+  /-- 자산을 양도했고 상대방이 다시 타인에게 양도했는데, 앞의 양도는 상속세법 제34조 제1항으로 증여가 의제될 뿐이다. -/
+  | saleDeemedGift
   /-- 그 밖의 거래(수수료 지급 등). -/
   | otherDeal
   deriving Repr, DecidableEq
@@ -237,6 +239,8 @@ def TypeMet (w : World) : Prop :=
   | .otherDeal => ¬ w.rational
   -- 증여 후 양도는 법 제101조 제2항(`GiftDenied`).
   | .giftThenResale => False
+  -- 앞의 거래는 양도다. 저가양도 여부가 다툼이면 `.sale`로 적는다.
+  | .saleDeemedGift => False
 
 /-- 부당행위계산 부인(법 제55조 제1항, 제41조 제1항, 제101조 제1항)의 요건.
 시행령(구 제111조 제2항, 제98조 제2항, 제167조 제3항)은 `TypeMet`의 거래에 해당하는 때를 곧
