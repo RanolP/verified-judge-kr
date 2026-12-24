@@ -9,10 +9,15 @@
  "goals": {
   "deductible": [
    "Deductible w",
-   "Incurred w"
+   "Incurred w",
+   "InRevenueBase w",
+   "OtherCorpShare w"
   ],
   "notDeductible": [
-   "NotDeductible w"
+   "NotDeductible w",
+   "Entertainment w",
+   "OutsideRevenueBase w",
+   "OtherCorpShare w"
   ],
   "undetermined": []
  },
@@ -22,16 +27,27 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "weak_goals": [
-  "Incurred w"
+  "Incurred w",
+  "InRevenueBase w",
+  "Entertainment w",
+  "OutsideRevenueBase w",
+  "OtherCorpShare w"
  ],
  "whole_text_fields": [],
  "evaluative": [
-  "othersBurden"
+  "othersBurden",
+  "aimGoodwill",
+  "related",
+  "businessUnrelated"
  ],
  "rule_predicates": [
   "Deductible",
   "NotDeductible",
-  "Incurred"
+  "Incurred",
+  "Entertainment",
+  "InRevenueBase",
+  "OutsideRevenueBase",
+  "OtherCorpShare"
  ],
  "doctrines": {
   "public_charge": {
@@ -67,6 +83,39 @@
     "2005두4731",
     "87누737",
     "85누821"
+   ]
+  },
+  "entertainment": {
+   "text": "상대방이 사업 관련자이고 목적이 친목을 통한 거래관계의 원활한 진행이면 접대비다",
+   "sources": [
+    "2003두6559",
+    "2005두8924",
+    "2006두1098",
+    "2007두10389"
+   ]
+  },
+  "revenue_base": {
+   "text": "유가증권매각대금은 매매수익 목적 거래에 한하지 않고, 지수선물 대금은 아니다",
+   "sources": [
+    "2005두8924"
+   ]
+  },
+  "closed_debtor": {
+   "text": "사업폐지 대손은 채권 전부의 회수불능이 객관적으로 확정되어야 한다",
+   "sources": [
+    "2006두1098"
+   ]
+  },
+  "rationalization": {
+   "text": "합리화기준의 조기 초과인수는 위반이 아니고 차례로 손금산입한다",
+   "sources": [
+    "2005두9552"
+   ]
+  },
+  "revalued_share": {
+   "text": "다시 재평가한 무상주는 다른 법인의 주식이다",
+   "sources": [
+    "2005두9552"
    ]
   }
  },

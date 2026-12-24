@@ -47,11 +47,56 @@ structure World where
   recourseAvailable : Bool := false
   /-- [평가] 남이 부담할 비용을 대신 지급했다. -/
   othersBurden : Prop := False
+  -- 접대비와 판매부대비용
+  /-- 지출의 상대방이 사업에 관련이 있는 자들이다. -/
+  toBusinessContacts : Bool := false
+  /-- [평가] 지출 목적이 접대 등으로 친목을 두텁게 하여 거래관계를 원활히 하는 데 있다. -/
+  aimGoodwill : Prop := False
+  -- 대손 사유
+  /-- 수표·어음상의 채권이 부도발생일부터 6월 이상 지났다. -/
+  billDishonoredSixMonths : Bool := false
+  /-- 채무자가 사업을 폐지했거나 폐업 상태다. -/
+  debtorClosed : Bool := false
+  /-- 채무자에게 채권집행의 목적이 될 자산이 없다. -/
+  debtorNoAssets : Bool := false
+  /-- 가압류 등 담보에서도 배당받을 수 없다. -/
+  noRecoveryFromSeizure : Bool := false
+  -- 가지급금
+  /-- 선급금·대여금 등 자금을 상대방에게 지급하고 회수하지 않았다. -/
+  advanceOutstanding : Bool := false
+  /-- [평가] 상대방이 특수관계에 있는 자다. -/
+  related : Prop := False
+  /-- [평가] 그 자금은 업무와 관련 없이 지급한 것이다. -/
+  businessUnrelated : Prop := False
+  -- 접대비 한도의 기준 수입금액, 차입금과다법인 지급이자
+  /-- 유가증권(채권 등)을 매입하여 매각한 대금이다. -/
+  securitiesSale : Bool := false
+  /-- 주가지수선물 등 유가증권지수 선물거래의 대금이다. -/
+  indexFutures : Bool := false
+  /-- 재평가적립금 자본전입 무상주를 보유하던 중 다시 재평가했다. -/
+  bonusShareRevalued : Bool := false
+  /-- 산업합리화기준에 따라 합리화대상기업의 보증채무를 인수했다(예정 시기보다 일찍 인수한 것 포함). -/
+  assumedPerRationalization : Bool := false
 
 def World.base : World := {}
 
 /-- 가공경비가 아니다(실제로 지급한 비용이다). 손금 요건 하나만 말한다. -/
 def Incurred (w : World) : Prop := w.paid = some true
+
+/-- 접대비에 해당한다(구 법 제18조의2 제3항, 법 제25조 제4항 및 [법리]). 해당하면 한도 안에서만 손금이다.
+한도를 넘었는지는 이 술어가 말하지 않는다. -/
+def Entertainment (w : World) : Prop := w.toBusinessContacts = true ∧ w.aimGoodwill
+
+/-- 접대비 한도의 기준이 되는 '유가증권매각대금'이다(법 제25조 제1항 제2호, 구 시행령 제40조 제1항).
+[법리] 매매수익 목적이 아닌 매매의 대금도 든다. -/
+def InRevenueBase (w : World) : Prop := w.securitiesSale = true
+
+/-- [법리] 유가증권지수 선물거래의 대금은 '유가증권매각대금'이 아니다. -/
+def OutsideRevenueBase (w : World) : Prop := w.indexFutures = true
+
+/-- [법리] 다시 재평가한 무상주는 차입금과다법인 지급이자 손금불산입의 '다른 법인의 주식'이다
+(구 법 제18조의3 제2항 제1호). -/
+def OtherCorpShare (w : World) : Prop := w.bonusShareRevalued = true
 
 /-- 손금에 넣지 않는 근거. -/
 inductive NotDeductible (w : World) : Prop
@@ -69,6 +114,9 @@ inductive NotDeductible (w : World) : Prop
   | paidForOthers : w.paid = some true → w.othersBurden → NotDeductible w
   /-- [법리] 보증채무 이행은 구상채권을 생기게 할 뿐이다. 구상권을 행사할 수 있으면 대손이 아니다. -/
   | recourseLeft : w.guaranteePaid = true → w.recourseAvailable = true → NotDeductible w
+  /-- 특수관계자에게 업무와 관련 없이 지급한 가지급금 상당의 지급이자는 손금에 넣지 않는다
+  (구 법 제18조의3 제1항 제3호, 법 제28조 제1항 제4호 나목). -/
+  | unrelatedAdvance : w.advanceOutstanding = true → w.related → w.businessUnrelated → NotDeductible w
 
 /-- 손금에 넣는 근거. -/
 inductive Deductible (w : World) : Prop
@@ -79,5 +127,15 @@ inductive Deductible (w : World) : Prop
   1999년 이후 법 제34조 제3항 제1호(채무보증 구상채권의 대손 배제)는 이 규칙에 담지 않은 별도의 예외다. -/
   | guaranteeLoss : w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
       Deductible w
+  /-- 부도발생일부터 6월 이상 지난 수표·어음상의 채권은 대손금이다(법 제34조 제2항, 시행령 제62조 제1항 제9호;
+  구 시행령 제21조 제3호, 구 시행규칙 제9조 제2항 제8호). 저당권을 설정한 경우의 제외는 별도 예외다. 손금으로 계상해야 한다는 시기 요건은 담지 않는다. -/
+  | dishonoredBill : w.billDishonoredSixMonths = true → Deductible w
+  /-- 채무자의 사업 폐지로 회수할 수 없는 채권은 대손금이다(구 시행령 제21조 제1호).
+  [법리] 그 사업연도에 채권 전부의 회수불능이 객관적으로 확정되어야 한다. -/
+  | closedDebtor : w.writeOff = true → w.debtorClosed = true → w.debtorNoAssets = true →
+      w.noRecoveryFromSeizure = true → Deductible w
+  /-- [법리] 합리화기준에 따른 보증채무 인수액은 손금이다. 일찍 초과 인수한 금액은 기준의 시기와
+  인수예정액에 따라 차례로 넣는다(구 조세감면규제법 제36조 제1항). -/
+  | rationalization : w.assumedPerRationalization = true → Deductible w
 
 end VJK.CIT.Deduction
