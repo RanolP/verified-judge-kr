@@ -23,67 +23,67 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 용마화성주식회사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 강남세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1986.3.4 선고 85구455 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심판결 이유에 의하면, 원심은 그 거시증거에 의하여 소외 대동화학주식회사가 1983.3.경부터 개발생산한 아트륨장판지의 총판매대리점인 원고회사는 1983. 사업연도에 위 소외 회사로부터 광고선전용 아트륨장판지 18,453미터를 무상공급받아 그 중 1,066미터는 자가소비함과 아울러 4,800미터는 전시장에 전시용으로 진열하여 두고 11,570미터는 광고선전용으로 각 거래처등에 무상으로 공급하였으며 그 나머지 1,017미터는 같은해 연말 현재 재고상태로 보관하고 있었던 사실을 인정한 후 위 인정사실에 의하면",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "재화의 공급으로 볼 수 없는 광고선전용 재화의 무상배포행위를 부가가치세 과세대상으로삼고 아울러 재화의 무상공급으로 그 부분에 대한 법인소득이 없는데도 이를 매출누락으로 보아 그 추정환산매출액을 소득금액계산상 익금계산하여 부과한 피고의 이 사건 과세처분은 위법하여 취소를 면할 수 없다고 판단하고 있는 바, 기록에 의하여 살펴보면 원심의 조치는 정당하여 소론과 같은 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "대법관 김달식(재판장) 김형기 정기승 박우동",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -91,8 +91,26 @@
    "id": "86누286-1",
    "set": "holdout",
    "old_expect": "notSupply",
-   "old_facts": "date := 19860708, cause := some .selfSupply, business := some true, consideration := some false",
-   "old_note": "원심은 광고선전용 재화의 무상배포는 재화의 공급으로 볼 수 없어 과세대상이 아니고, 이를 매출누락으로 보아 익금산입한 처분도 위법하다고 판단하였으며 대법원은 이를 지지하였다. 원고가 해당 제품을 무상공급받았다는 점이 인정되었다."
+   "old_note": "원심은 광고선전용 재화의 무상배포는 재화의 공급으로 볼 수 없어 과세대상이 아니고, 이를 매출누락으로 보아 익금산입한 처분도 위법하다고 판단하였으며 대법원은 이를 지지하였다. 원고가 해당 제품을 무상공급받았다는 점이 인정되었다.",
+   "court_conclusion": "notSupply",
+   "conclusion": {
+    "src": "s10",
+    "quote": "재화의 공급으로 볼 수 없는 광고선전용 재화의 무상배포행위"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "아트륨장판지",
+     "prop": "w.object = some .movable"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "광고선전용 재화의 무상배포가 사업상 증여가 아니라는 근거를 판결이 따로 말하지 않는다. 광고선전물을 빼는 조문이 규칙에 없고, 제조사에서 무상으로 받았다는 사실만으로 매입세액 불공제를 적을 수 없다.",
+   "model": "object := some .movable",
+   "same_case_doctrine": []
   }
  ]
 }
