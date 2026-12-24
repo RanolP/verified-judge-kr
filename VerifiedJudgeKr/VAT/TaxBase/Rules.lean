@@ -52,7 +52,8 @@ inductive Item
   | publicGrant
   /-- 대금과 함께 받은 종업원 몫의 돈(봉사료). -/
   | tip
-  /-- 제3자가 고객에게 나누어 준 포인트를 고객이 쓰고, 그 금액을 제3자가 공급자에게 냈다. -/
+  /-- 제3자가 자기 부담으로 고객에게 준 포인트를 고객이 쓰고, 그 금액을 제3자가 공급자에게 냈다.
+  공급자가 앞선 거래에서 적립해 주고 비용을 댄 점수는 `deductedUnderTerms`다. -/
   | paidByThirdPartyForCustomer
   /-- 다른 사업자가 적립해 준 점수를 고객이 쓰고, 공급자가 그 금액을 제3자에게서 보전받았다. -/
   | reimbursedThirdPartyPoints
