@@ -99,6 +99,10 @@ structure World where
   restriction : Option Restriction
   restrictedFrom : Option Date
   restrictedUntil : Option Date
+  /-- 업무용 건축물의 신축공사에 착공한 날. -/
+  constructionStart : Option Date
+  /-- 착공한 공사를 중단 없이 계속했다. -/
+  constructionContinued : Bool
   /-- 사업의 인가 등에 관한 법령에 그 사업에 필요한 최소 면적 규정이 없다. -/
   noMinimumAreaRule : Bool
   /-- 주주인 임원에게 거주용 주택(사택)을 사용하게 한 부동산이다. -/
@@ -195,6 +199,11 @@ def MainDealer (w : World) : Prop :=
 def TradingWithinTwoYears (w : World) : Prop :=
   MainDealer w ∧ ∃ a y, w.acquired = some a ∧ w.fiscalYear = some y ∧ y * 10000 + 1231 ≤ addMonths a 24
 
+/-- 업무용 건설에 착공한 토지는 업무에 직접 사용한 것으로 본다(구 규칙 제18조 제6항, 1990. 4. 4. 신설, 시행 후 최초 종료
+사업연도부터). 정당한 사유 없이 중단한 기간은 빠지므로 중단 없이 계속한 때만 인정한다. 그 해가 시작하기 전의 착공만 본다. -/
+def ConstructionAsUse (w : World) : Prop :=
+  w.constructionContinued = true ∧ ∃ s y, w.constructionStart = some s ∧ w.fiscalYear = some y ∧ 1990 ≤ y ∧ s < y * 10000 + 101
+
 /-- 처분 사유가 된 호의 본문 요건. 구 규칙 제18조 제3항 제2호 이하는 업무에 직접 사용해도 해당한다
 (휴양시설업용 토지·임야는 그 업종이 주업이 아니면 해당). -/
 def RealtyBody (w : World) : Prop :=
@@ -236,7 +245,8 @@ def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandat
 [법리] 주주인 임원에게 사용하게 한 사택은 업무무관지출(법 제27조 제2호, 영 제50조 제1항 제2호)의 문제이고
 업무무관 부동산(제27조 제1호)이 아니다(2014두43301, 2017두56827). -/
 def RealtyTarget (w : World) : Prop :=
-  Held w ∧ ¬ NotYetAcquired w ∧ RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w ∧ ¬ MandatoryArea w ∧ w.officerHousing = false
+  Held w ∧ ¬ NotYetAcquired w ∧ RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w ∧ ¬ MandatoryArea w ∧ w.officerHousing = false ∧
+  ¬ (w.ground = .unused ∧ ConstructionAsUse w)
 
 /-! ## 다른 법인의 주식: 구 법 제18조의3 제1항 제1호(~1990), 제2항 제1호(1991~1998) -/
 
@@ -264,7 +274,8 @@ def World.base : World :=
   { fiscalYear := none, fiscalEnd := none, pay := .other, nonprofit := false, ground := .unused, acquired := none, disposed := none,
     useStart := none, graceMonths := none, area := none, baseArea := none, landSales3y := none,
     buildingSales3y := none, totalRevenue3y := none, restriction := none, restrictedFrom := none,
-    restrictedUntil := none, bookValue := none, fromSpecificLender := false, freeShare := false, taxedBonusShare := false, related := True,
+    restrictedUntil := none, constructionStart := none,
+    constructionContinued := false, bookValue := none, fromSpecificLender := false, freeShare := false, taxedBonusShare := false, related := True,
     loanSubstance := True, businessRelated := False, delayJustified := False, claimAbsent := False,
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
     mainLine := False, noMinimumAreaRule := false, officerHousing := false, revenueMet := False,
