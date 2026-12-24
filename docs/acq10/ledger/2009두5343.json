@@ -733,7 +733,7 @@
     "necessary_prep"
    ],
    "status": "proved",
-   "note": "원심의 판단(s10)을 대법원이 s11에서 수긍했다. 문제된 비용은 진입도로 공사비, 삭도장·헬기장 공사비, 훼손지복구비, 대체산림조성비 등 여러 항목의 묶음이라 costKind 하나로 옮기지 않았다. 판결문에 구 지방세법의 '법률 제n호로 개정되기 전의 것' 표기는 없다(m1의 법률 제8135호는 전기사업법이다).",
+   "note": "원심의 판단(s10)을 대법원이 s11에서 수긍했다. 문제된 비용은 진입도로 공사비, 삭도장·헬기장 공사비, 훼손지복구비, 대체산림조성비 등 여러 항목의 묶음이라 costKind 하나로 옮기지 않았다. 판결문에 구 지방세법의 '법률 제n호로 개정되기 전의 것' 표기는 없다(m1의 법률 제8135호는 전기사업법이다). 증명한 것은 포함 근거(CostGrounded)라는 요건 하나이고, 지급원인이 취득시기 이전인지는 증명하지 않았다(약한 목표).",
    "model": "decreeBefore := some 19817\ncause := some .construction\nnecessaryPrep := True\ncostInBase := some true",
    "same_case_doctrine": [
     "necessary_prep"

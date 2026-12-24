@@ -292,14 +292,14 @@
     {
      "name": "f8",
      "src": "a26",
-     "quote": "2002. 1. 1.부터 2004. 6. 29.까지 사이에 공사수급자인 롯데건설에 위 아파트에 대한 공사대금 134,887,010,016원 전액을 지급한 것으로 기재되어 있는 사실",
+     "quote": "위 공사대금을 지급함에 따라 롯데건설이 위 아파트 및 부속 시설등을 건설하여 원고에게 인도하였고 그에 따라 원고가 위 아파트를 취득하여",
      "prop": "w.costBeforeAcq = some true",
      "accepted": {
       "how": "affirmed",
       "src": "s10",
       "quote": "원심의 위와 같은 판단은 정당하고"
      },
-     "note": "충당금 상당액은 이 공사대금의 일부이고 지급일(~2004. 6. 29.)이 취득일인 사용검사일 2004. 12. 18.(s9, a13; 구 시행령 제73조 제4항 a25)보다 앞선다"
+     "note": "충당금 상당액은 이 공사대금의 일부다(s9). 법원이 대금 지급에 따라 원고가 아파트를 취득했다고 인정했으므로 지급은 취득 전이다. 사용검사일로 계산하지 않는다."
     }
    ],
    "assessments": [
@@ -321,7 +321,7 @@
    ],
    "status": "proved",
    "model": "lawBefore := some 7843\ndecreeBefore := some 21975\nacquirerCorp := some true\ncause := some .construction\ncorpBooks := some true\ncostKind := some .price\ncostInBase := some true\ncostBeforeAcq := some true\npaidAsPrice := True",
-   "note": "원심의 인정·판단(s9)을 대법원이 s10에서 수긍했다. f6은 문제된 충당금 상당액이 원고가 지급한 도급 공사대금의 일부라는 구절이다. 사용검사일(2004. 12. 18.)은 적혀 있으나 법원이 그것을 취득시기라고 하지는 않았으므로 acqDate·costBeforeAcq로 옮기지 않았다. '취득과 직접 또는 간접으로 관련된 비용으로서 취득가격에 포함되어야 한다'는 판단은 결론 자체에 가까워 판단 전제로 받지 않았다.",
+   "note": "원심의 인정·판단(s9)을 대법원이 s10에서 수긍했다. f6은 문제된 충당금 상당액이 원고가 지급한 도급 공사대금의 일부라는 구절이다. 사용검사일(2004. 12. 18.)은 적혀 있으나 법원이 그것을 취득시기라고 하지는 않았으므로 acqDate로 옮기지 않았다. 직접비용(f6) 경로로도 증명되지만 그러면 원고가 다툰 '취득을 위한 비용인가'가 드러나지 않아 판단 전제(paidAsPrice)로 증명한다. '취득과 직접 또는 간접으로 관련된 비용으로서 취득가격에 포함되어야 한다'는 판단은 결론 자체에 가까워 판단 전제로 받지 않았다.",
    "same_case_doctrine": [],
    "goal": "CostLawful w",
    "proof": "exact Or.inl ⟨hf.f7, hf.f8, .asPrice, ha.a1⟩"
