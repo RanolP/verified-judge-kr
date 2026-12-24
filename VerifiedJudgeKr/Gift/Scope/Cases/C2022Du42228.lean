@@ -25,7 +25,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s29] 원문: "2016. 12. 31. 이 사건 주식을 이 사건 회사의 기존 주주가 아닌 소외 4, 소외 5에게" -/
+  /-- [s29] 원문: "기존 주주가 아닌 소외 4, 소외 5에게 인수가액의 1/10에 해당하는 가액으로 양도한 사실이 인정되므로" -/
   f1 : ¬ w.returnedToDonor
 
 theorem holding (w : World) (hf : Findings w) : ¬ ReturnReliefPossible w := by

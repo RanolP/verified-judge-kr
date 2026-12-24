@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "재산의 증여사실" -/
+  /-- [s13] 원문: "이 사건 증여세의 부과요건인 재산의 증여사실이 입증된 것으로 인정한 조치는 수긍이 가고" -/
   f1 : w.grounds = [.civil]
   /-- [s10] 원문: "위 소외인의 명의로 취득한 합계 면적 5,477㎡의 이 사건 농지" -/
   f2 : w.spousePropertyMoved

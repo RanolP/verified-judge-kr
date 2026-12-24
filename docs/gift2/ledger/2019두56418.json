@@ -334,15 +334,9 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s15",
-     "quote": "증여세를 결정·고지하였는데",
+     "src": "s14",
+     "quote": "공익법인 등이 내국법인의 주식을 출연받은 경우로서",
      "prop": "w.grounds = [.publicCharity]"
-    },
-    {
-     "name": "f2",
-     "src": "s47",
-     "quote": "과세가액 불산입 한도 내에 있는 주식 2,000주(지분율 0.06%)",
-     "prop": "w.charityLimitBp = 500"
     },
     {
      "name": "f3",
@@ -357,9 +351,16 @@
      "prop": "w.otherCharityBp = 494"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s47",
+     "quote": "과세가액 불산입 한도 내에 있는 주식 2,000주(지분율 0.06%)",
+     "prop": "w.charityLimitBp = 500"
+    }
+   ],
    "goal": "Charged w",
-   "proof": "refine ⟨.publicCharity, by simp [hf.f1], ?_⟩\nshow w.charityLimitBp < w.contributedBp + w.heldBeforeBp + w.otherCharityBp\nrw [hf.f2, hf.f3, hf.f4]\nomega",
+   "proof": "refine ⟨.publicCharity, by simp [hf.f1], ?_⟩\nshow w.charityLimitBp < w.contributedBp + w.heldBeforeBp + w.otherCharityBp\nrw [ha.a1, hf.f3, hf.f4]\nomega",
    "model": "grounds := [.publicCharity], contributedBp := 49, otherCharityBp := 494",
    "doctrines_used": [],
    "status": "proved",

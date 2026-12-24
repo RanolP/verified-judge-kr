@@ -36,21 +36,24 @@ namespace I2
 [s29] 원문: "원심의 이러한 판단에 상고이유 주장과 같이"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "증여세를 결정·고지하였는데" -/
+  /-- [s14] 원문: "공익법인 등이 내국법인의 주식을 출연받은 경우로서" -/
   f1 : w.grounds = [.publicCharity]
-  /-- [s47] 원문: "과세가액 불산입 한도 내에 있는 주식 2,000주(지분율 0.06%)" -/
-  f2 : w.charityLimitBp = 500
   /-- [s12] 원문: "17,000주(지분율 0.49%)" -/
   f3 : w.contributedBp = 49
   /-- [s12] 원문: "오뚜기재단에 주식회사 오뚜기의 의결권 있는 발행주식(이하 ‘오뚜기 주식’이라 한다) 170,000주(지분율 4.94%)를 출연" -/
   f4 : w.otherCharityBp = 494
 
-theorem holding (w : World) (hf : Findings w) : Charged w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s47] 원문: "과세가액 불산입 한도 내에 있는 주식 2,000주(지분율 0.06%)" -/
+  a1 : w.charityLimitBp = 500
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w := by
   refine ⟨.publicCharity, by simp [hf.f1], ?_⟩
   show w.charityLimitBp < w.contributedBp + w.heldBeforeBp + w.otherCharityBp
-  rw [hf.f2, hf.f3, hf.f4]
+  rw [ha.a1, hf.f3, hf.f4]
   omega
 
 #assert_no_extra_axioms holding
@@ -60,8 +63,8 @@ def model : World :=
   { World.base with
     grounds := [.publicCharity], contributedBp := 49, otherCharityBp := 494 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

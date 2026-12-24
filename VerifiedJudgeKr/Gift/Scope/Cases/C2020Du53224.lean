@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.grounds = [.similar, .cbOutsider]
   /-- [s9] 원문: "분리형 신주인수권부사채를 발행하였고" -/
   f2 : w.deal = .convertibleBond
-  /-- [s9] 원문: "원고는 각각 그중" -/
+  /-- [s9] 원문: "원고는 각각 그중 70억 원, 160억 원, 70억 원, 50억 원 상당의 신주인수권부사채를 인수하였다" -/
   f3 : w.directFromIssuer
   /-- [s26] 원문: "발행 법인 최대주주의 특수관계인이 아닌 자가" -/
   f4 : ¬ w.relatedToMajor

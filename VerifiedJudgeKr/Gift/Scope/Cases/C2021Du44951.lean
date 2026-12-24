@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.grounds = [.similar]
   /-- [s11] 원문: "분리형 신주인수권부사채" -/
   f2 : w.deal = .convertibleBond
-  /-- [s11] 원문: "소외 2 회사에 이 사건 신주인" -/
+  /-- [s11] 원문: "소외 2 회사에 이 사건 신주인수권부사채를 발행하였다" -/
   f3 : w.viaIntermediary
   /-- [s12] 원문: "소외 2 회사는 2014. 2. 11. 원고" -/
   f4 : ¬ w.directFromIssuer
