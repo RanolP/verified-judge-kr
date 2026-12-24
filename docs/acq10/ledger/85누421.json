@@ -478,7 +478,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "원심에서 처분이 공제 전 매각가액을 과세표준으로 삼았다는 사실(a36)을 가져왔다. 다툼은 7할 공제액이 사실상의 취득가격에 들어가는지인데, 이를 말하는 것은 대법원의 결론(s11)뿐이고 그 결론을 국유재산법의 공제와 연결해 끌어내는 규칙이 없다. 기존 평가 전제 ownPrice는 그 결론 자체라서 CostGrounded w까지 올리지 않았다. 공제액은 실제로 지급하지 않았으므로 지급원인 발생 시점(costBeforeAcq)을 말하는 구절도 없다.",
+   "unproved_reason": "원심에서 처분이 공제 전 매각가액을 과세표준으로 삼았다는 사실(a36)을 가져왔다. 다툼은 7할 공제액이 사실상의 취득가격에 들어가는지인데, 이를 말하는 것은 원심과 대법원(s11)의 법 해석 결론뿐이고 그 결론을 국유재산법의 공제와 연결해 끌어내는 규칙이 없다. 기존 평가 전제 ownPrice는 그 결론 자체라서 CostGrounded w까지 올리지 않았다. 공제액은 실제로 지급하지 않았으므로 지급원인 발생 시점(costBeforeAcq)을 말하는 구절도 없다.",
    "partial": {
     "goal": "∃ g, CostGroundMet w g",
     "proof": "exact ⟨.direct, Or.inr ha.a1⟩"
