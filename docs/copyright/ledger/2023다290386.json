@@ -285,12 +285,6 @@
      "prop": "w.managedByClaimant"
     },
     {
-     "name": "f2",
-     "src": "s15",
-     "quote": "△△△ 매장의 재생장치에서만 재생될 수 있도록 암호화 등의 조치를 통해",
-     "prop": "w.fixedOnlyForStoreService"
-    },
-    {
      "name": "f3",
      "src": "s16",
      "quote": "매장의 재생장치를 통해 배경음악으로 재생하였다",
@@ -310,12 +304,19 @@
      "quote": "음악저작물을",
      "prop": "w.workUndisputed",
      "note": "음악저작물의 저작물성은 다투어지지 않았다."
+    },
+    {
+     "name": "a2",
+     "src": "s44",
+     "quote": "시중에 판매할 목적이 아니라 매장 배경음악으로 재생하여 공연하려는 자에게 웹캐스팅 방식으로 제공할 목적",
+     "prop": "w.fixedOnlyForStoreService",
+     "note": "고정 목적에 관한 이 법원의 판단. 암호화 등의 조치 사실([s14]·[s15] 참조)만으로는 고정 목적이 정해지지 않아 판단 전제로 받는다."
     }
    ],
    "model": "managedByClaimant := True\nfixedOnlyForStoreService := True\nplayedMusicInStore := True\nholderLicense := False\nworkUndisputed := True",
    "status": "proved",
    "goal": "Infringes w ∧ RecordExemptionInapplicable w",
-   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService hf.f2⟩",
+   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService ha.a2⟩",
    "doctrines_used": [
     "record_for_sale_meaning"
    ],

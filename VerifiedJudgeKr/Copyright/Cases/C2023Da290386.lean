@@ -25,24 +25,24 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: record_for_sale_meaning
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고가 신탁관리하는 음악저작물" -/
   f1 : w.managedByClaimant
-  /-- [s15] 원문: "△△△ 매장의 재생장치에서만 재생될 수 있도록 암호화 등의 조치를 통해" -/
-  f2 : w.fixedOnlyForStoreService
   /-- [s16] 원문: "매장의 재생장치를 통해 배경음악으로 재생하였다" -/
   f3 : w.playedMusicInStore
   /-- [s41] 원문: "공연권에 대한 이용허락을 받지는 않았다" -/
   f4 : ¬ w.holderLicense
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "음악저작물을" -/
   a1 : w.workUndisputed
+  /-- [s44] 원문: "시중에 판매할 목적이 아니라 매장 배경음악으로 재생하여 공연하려는 자에게 웹캐스팅 방식으로 제공할 목적" -/
+  a2 : w.fixedOnlyForStoreService
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ RecordExemptionInapplicable w := by
-  exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService hf.f2⟩
+  exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -56,7 +56,7 @@ def model : World :=
     workUndisputed := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

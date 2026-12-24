@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "램(RAM)에 일시적으로 복제된 상태로 남게" -/
   f1 : w.ramCopyMadeByRunning
-  /-- [s33] 원문: "‘최대 라이선스의 수’가 증가되는 효과가 발생하게 된다" -/
+  /-- [s26] 원문: "이용허락된 최대 동시사용자 수를 초과하는 피고 소프트웨어가 램(RAM)에 일시적으로 복제되게 된다" -/
   f2 : w.copiesExceedLicensedMaximum
   /-- [s29] 원문: "약정한 최대 수를 초과하는 일시적 복제를 허락한다는 취지의 내용은 포함하고 있지 않다" -/
   f3 : w.licenseSilentOnExcess

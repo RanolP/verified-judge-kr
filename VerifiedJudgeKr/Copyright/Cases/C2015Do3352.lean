@@ -27,7 +27,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "이 사건 보호조치를 변경하거나 우회하였으며" -/
+  /-- [s24] 원문: "무력화 장치가 사용된 사정을 모르는 노래방 영업주들로 하여금" -/
   f1 : w.usedCircumventionDevice
   /-- [s23] 원문: "실제로 공연행위를 한 사람은 공소외 노래방 영업주들" -/
   f2 : w.karaokeRoomPlayed

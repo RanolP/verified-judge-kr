@@ -22,30 +22,21 @@ namespace I1
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s8] 원문: "저작권이나 저작인접권을 주장하여 피신청인들의 공연의 금지를 구할 수 없다"
 
-**미증명** (no_facts): 대본·악곡의 저작자가 아니라는 점은 아래 부분 증명이 된다. 신청인들이 일부 대본 수정·가사 작성·연출에 관여한 것이 창작적 기여인지(다툼)는 "창작적으로 기여한 바 없는"이라는 결론 판단만 있다. 빠진 사실: 신청인들이 수정·작성한 대본·가사·연출의 내용.
+**미증명** (no_facts): 신청인들이 일부 대본 수정·가사 작성·연출에 관여한 것이 창작적 기여인지(다툼)는 "창작적으로 기여한 바 없는"이라는 결론 판단만 있다. 대본·악곡을 완성한 사람이 따로 있다는 사정은 신청인들의 기여가 창작적이지 않다는 사실이 아니다(s8은 신청인들의 기본설정 제공과 배해일의 대본 수정·가사 작성을 적는다). 빠진 사실: 신청인들이 수정·작성한 대본·가사·연출의 내용.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "신청인들의 피용자가 아니라 독자적인 활동을 하면서" -/
   f1 : w.makerNotEmployee
-  /-- [s8] 원문: "대본을 실제로 완성한 오은희나 그 대본에 따라 곡을 붙인 최귀섭" -/
-  f2 : w.makerGaveConcreteForm
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : NoRight w := by
-  exact .outsiderMade hf.f1 hf.f2
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    makerNotEmployee := True
-    makerGaveConcreteForm := True }
+    makerNotEmployee := True }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

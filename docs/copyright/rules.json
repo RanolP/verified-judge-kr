@@ -194,7 +194,10 @@
   "manageControlFeasible",
   "designFeeLargelyPaid",
   "stoppingCausesGreatLoss",
-  "completedPartBenefitsOwner"
+  "completedPartBenefitsOwner",
+  "priorAuthorMeantOwnCompleteWork",
+  "madeInfringingCopyHimself",
+  "fixedOnlyForStoreService"
  ],
  "rule_predicates": [
   "AidingByLink",
@@ -326,8 +329,7 @@
     "2008다77405",
     "2009다4343",
     "2009다5643",
-    "2009다80637",
-    "2010다57497"
+    "2009다80637"
    ]
   },
   "osp_duty": {

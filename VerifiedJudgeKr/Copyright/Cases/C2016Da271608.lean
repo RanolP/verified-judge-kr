@@ -64,7 +64,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "피고 사이트의 회원들은" -/
+  /-- [s9] 원문: "피고 사이트의 회원들은 원고의 허락 없이 이 사건 동영상을 피고 사이트에 개설된 카페에 업로드하여" -/
   f1 : w.onlyHostedMemberPosts
   /-- [s15] 원문: "게시물의 제목 등을 구체적·개별적으로 특정하지는 않았다" -/
   f2 : w.takedownRequestUnspecific

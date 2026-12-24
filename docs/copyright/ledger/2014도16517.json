@@ -192,25 +192,26 @@
     "src": "s26",
     "quote": "피해자와 위 작가들의 공동저작물로 볼 수 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s25",
-     "quote": "자신의 창작으로 하나의 완결된 저작물을 만들려는 의사가 있을 뿐이어서",
-     "prop": "w.priorAuthorMeantOwnCompleteWork",
-     "note": "집필계약 내용과 해지 뒤 이용금지 통보([s24])에서 인정한 의사."
-    }
-   ],
+   "findings": [],
    "model": "priorAuthorMeantOwnCompleteWork := True",
    "status": "proved",
    "goal": "NotJointWork w",
-   "proof": "exact .noJointIntent hf.f1",
+   "proof": "exact .noJointIntent ha.a1",
    "doctrines_used": [
     "prior_author_intent"
    ],
-   "note": "의사에 관한 이 법원의 인정을 사실로 받았다. 법리 요건 하나를 그대로 받는 한 단계 증명이라 검토가 필요하다. 유죄 전체가 아니라 공동저작 항변의 배척만 말한다.",
+   "note": "법리([s12]) 요건에 대한 이 법원의 판단 하나를 받는 한 단계 증명이다. 유죄 전체가 아니라 공동저작 항변의 배척만 말한다.",
    "same_case_doctrine": [
     "prior_author_intent"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s25",
+     "quote": "자신의 창작으로 하나의 완결된 저작물을 만들려는 의사가 있을 뿐이어서",
+     "prop": "w.priorAuthorMeantOwnCompleteWork",
+     "note": "공동창작 의사에 관한 이 법원의 판단([s25]). 집필계약 내용과 해지 뒤 이용금지 통보([s24])에서 끌어냈다."
+    }
    ]
   },
   {

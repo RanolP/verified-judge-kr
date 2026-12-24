@@ -25,13 +25,13 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: maker_not_acquirer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "피고인들이 원심 판시 이 사건 프로그램을 개작한 사람들로서" -/
-  f1 : w.madeInfringingCopyHimself
+  a1 : w.madeInfringingCopyHimself
 
-theorem holding (w : World) (hf : Findings w) : NotAcquiredCopyUse w := by
-  exact .maker hf.f1
+theorem holding (w : World) (ha : Assessments w) : NotAcquiredCopyUse w := by
+  exact .maker ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -40,7 +40,7 @@ def model : World :=
   { World.base with
     madeInfringingCopyHimself := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

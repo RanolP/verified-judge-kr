@@ -147,24 +147,25 @@
     "src": "s14",
     "quote": "법리를 오해하는 등의 사유로 판결에 영향을 미친 위법이 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s13",
-     "quote": "피고인들이 원심 판시 이 사건 프로그램을 개작한 사람들로서",
-     "prop": "w.madeInfringingCopyHimself",
-     "note": "원심 판단 안의 지위. 개작 인정은 [s20]·[s21]."
-    }
-   ],
+   "findings": [],
    "model": "madeInfringingCopyHimself := True",
    "status": "proved",
    "goal": "NotAcquiredCopyUse w",
-   "proof": "exact .maker hf.f1",
+   "proof": "exact .maker ha.a1",
    "doctrines_used": [
     "maker_not_acquirer"
    ],
    "same_case_doctrine": [
     "maker_not_acquirer"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "피고인들이 원심 판시 이 사건 프로그램을 개작한 사람들로서",
+     "prop": "w.madeInfringingCopyHimself",
+     "note": "원심의 개작 판단([s20])을 전제한 지위. 대법원이 [s21]에서 수긍."
+    }
    ]
   },
   {
