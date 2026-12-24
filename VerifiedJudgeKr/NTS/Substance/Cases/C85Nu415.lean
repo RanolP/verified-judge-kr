@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "이 사건 처분은 위법한 것이라고 판단"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고의 명의를 빌려 이 사건 임야에 관한 소유권이전등기를 경료" -/
   f1 : .holder ∈ w.titled
@@ -31,9 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : .behind ∈ w.disposed
   /-- [s9] 원문: "비싼값에 전매하는" -/
   f3 : .behind ∈ w.received
+  /-- [s9] 원문: "원고에 대하여 양도소득세등을 부과한 피고의 이 사건 처분" -/
+  f4 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ def model : World :=
   { World.base with
     titled := [.holder],
     disposed := [.behind],
-    received := [.behind] }
+    received := [.behind],
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: borrowed_name
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "동생되는 소외 고수웅의 명의를 빌어" -/
   f1 : w.nameAgreement
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : .holder ∈ w.titled
   /-- [s10] 원문: "원고의 책임과 계산아래 두 음식점을 경영" -/
   f3 : .behind ∈ w.operated
+  /-- [s10] 원문: "고수웅이가 경영한 것이라는 원고의 주장을 배척" -/
+  f4 : w.taxed = some .behind
 
 theorem holding (w : World) (hf : Findings w) : BorrowedNameOperatorTaxable w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     titled := [.holder],
     operated := [.behind],
-    nameAgreement := True }
+    nameAgreement := True,
+    taxed := some .behind }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

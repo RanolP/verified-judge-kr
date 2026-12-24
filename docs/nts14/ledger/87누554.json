@@ -130,6 +130,12 @@
      "src": "s11",
      "quote": "1985.1.17",
      "prop": "w.date = some 19850117"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "원고에 대하여 양도소득세 등을 부과한 피고의 이 사건 과세처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [
@@ -142,13 +148,13 @@
    ],
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, hf.f5⟩",
    "doctrines_used": [
     "nominal_transfer"
    ],
    "note": "앞 판결(80누545, 1981) 법리로 증명. 누가 양도소득을 얻었는지는 원심의 판단(s12)이라 판단 전제로 받았다. 대법원 수긍 구절은 s14.",
    "same_case_doctrine": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19850117"
+   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19850117,\ntaxed := some .holder"
   }
  ]
 }

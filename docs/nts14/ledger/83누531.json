@@ -115,13 +115,19 @@
      "src": "s9",
      "quote": "353,040,000원에 처분한 것",
      "prop": ".behind ∈ w.received"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원고에게 양도소득세 등을 부과한 피고의 과세처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind]",
+   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ntaxed := some .holder",
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
    "doctrines_used": [
     "nominal_transfer"
    ],

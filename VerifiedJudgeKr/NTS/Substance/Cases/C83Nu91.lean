@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "양도소득세 부과처분은 위법하다고 판단"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고 명의의 소유권이 전등기를 경료" -/
   f1 : .holder ∈ w.titled
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f3 : .behind ∈ w.received
   /-- [s9] 원문: "1980.4.13" -/
   f4 : w.date = some 19800413
+  /-- [s9] 원문: "이 사건 양도소득세 부과처분은 위법" -/
+  f5 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
     titled := [.holder],
     disposed := [.behind],
     received := [.behind],
-    date := some 19800413 }
+    date := some 19800413,
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

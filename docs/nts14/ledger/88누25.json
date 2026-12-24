@@ -110,13 +110,19 @@
      "src": "s10",
      "quote": "실질적으로 경영하는 사업자",
      "prop": ".behind ∈ w.operated"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원고에게 부과한 피고의 이사건 과세처분",
+     "prop": "w.taxed = some .behind"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True",
+   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True,\ntaxed := some .behind",
    "status": "proved",
    "goal": "BorrowedNameOperatorTaxable w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
    "doctrines_used": [
     "borrowed_name"
    ],

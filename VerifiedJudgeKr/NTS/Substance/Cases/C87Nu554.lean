@@ -23,7 +23,7 @@ namespace I1
 [s12] 원문: "실질과세의 원칙에 위배되는 위법한 처분"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고와 소외 최관용 공동명의로" -/
   f1 : .holder ∈ w.titled
@@ -31,6 +31,8 @@ structure Findings (w : World) : Prop where
   f2 : .behind ∈ w.disposed
   /-- [s11] 원문: "1985.1.17" -/
   f4 : w.date = some 19850117
+  /-- [s12] 원문: "원고에 대하여 양도소득세 등을 부과한 피고의 이 사건 과세처분" -/
+  f5 : w.taxed = some .holder
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,7 +40,7 @@ structure Assessments (w : World) : Prop where
   a1 : .behind ∈ w.received
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, ha.a1⟩
+  exact ⟨hf.f1, hf.f2, ha.a1, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +50,11 @@ def model : World :=
     titled := [.holder],
     disposed := [.behind],
     received := [.behind],
-    date := some 19850117 }
+    date := some 19850117,
+    taxed := some .holder }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

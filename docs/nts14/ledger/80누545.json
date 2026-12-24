@@ -216,13 +216,19 @@
      "src": "s8",
      "quote": "1977.9.5",
      "prop": "w.date = some 19770905"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "양도소득세를 원고에 부과한 피고의 본건 처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19770905",
+   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19770905,\ntaxed := some .holder",
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩",
    "doctrines_used": [
     "nominal_transfer"
    ],

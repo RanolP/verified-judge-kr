@@ -100,13 +100,19 @@
      "src": "s8",
      "quote": "고철도·소매업을 실제 영위하고 있던 소외인",
      "prop": ".behind ∈ w.operated"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "원고가 실제사업자임을 전제로 한 이 사건 부과처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True",
+   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True,\ntaxed := some .holder",
    "status": "proved",
    "goal": "NameLenderNotTaxpayer w",
-   "proof": "exact ⟨hf.f2, hf.f1, hf.f3⟩",
+   "proof": "exact ⟨hf.f2, hf.f1, hf.f3, hf.f4⟩",
    "doctrines_used": [
     "borrowed_name"
    ],

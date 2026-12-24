@@ -126,13 +126,19 @@
      "src": "s9",
      "quote": "1980.4.13",
      "prop": "w.date = some 19800413"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "이 사건 양도소득세 부과처분은 위법",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19800413",
+   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19800413,\ntaxed := some .holder",
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩",
    "doctrines_used": [
     "nominal_transfer"
    ],

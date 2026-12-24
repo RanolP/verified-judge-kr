@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: nominal_transfer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고 명의로 등기부상 등재되었던" -/
   f1 : .holder ∈ w.titled
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : .behind ∈ w.received
   /-- [s8] 원문: "1977.9.5" -/
   f4 : w.date = some 19770905
+  /-- [s15] 원문: "양도소득세를 원고에 부과한 피고의 본건 처분" -/
+  f5 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
     titled := [.holder],
     disposed := [.behind],
     received := [.behind],
-    date := some 19770905 }
+    date := some 19770905,
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

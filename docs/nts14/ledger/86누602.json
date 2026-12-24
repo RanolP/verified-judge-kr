@@ -115,13 +115,19 @@
      "src": "s10",
      "quote": "원고의 책임과 계산아래 두 음식점을 경영",
      "prop": ".behind ∈ w.operated"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "고수웅이가 경영한 것이라는 원고의 주장을 배척",
+     "prop": "w.taxed = some .behind"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True",
+   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True,\ntaxed := some .behind",
    "status": "proved",
    "goal": "BorrowedNameOperatorTaxable w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
    "doctrines_used": [
     "borrowed_name"
    ],

@@ -165,13 +165,19 @@
      "src": "s11",
      "quote": "원고의 책임과 계산하에 시공",
      "prop": ".behind ∈ w.operated"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "원고를 위 공사에 대한 부가가치세의 납세의무자로 보아 한 이 사건 과세처분",
+     "prop": "w.taxed = some .behind"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True",
+   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True,\ntaxed := some .behind",
    "status": "proved",
    "goal": "BorrowedNameOperatorTaxable w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
    "doctrines_used": [
     "borrowed_name"
    ],

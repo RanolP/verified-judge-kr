@@ -23,7 +23,7 @@ namespace I1
 [s11] 원문: "위 사실인정과 판단은 정당한 것으로 수긍"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "위 소외회사의 명의만을 빌려" -/
   f1 : w.nameAgreement
@@ -31,9 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : .holder ∈ w.titled
   /-- [s11] 원문: "원고의 책임과 계산하에 시공" -/
   f3 : .behind ∈ w.operated
+  /-- [s11] 원문: "원고를 위 공사에 대한 부가가치세의 납세의무자로 보아 한 이 사건 과세처분" -/
+  f4 : w.taxed = some .behind
 
 theorem holding (w : World) (hf : Findings w) : BorrowedNameOperatorTaxable w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ def model : World :=
   { World.base with
     titled := [.holder],
     operated := [.behind],
-    nameAgreement := True }
+    nameAgreement := True,
+    taxed := some .behind }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

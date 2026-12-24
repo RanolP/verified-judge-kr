@@ -122,13 +122,19 @@
      "src": "s10",
      "quote": "1992. 11. 30.",
      "prop": "w.date = some 19921130"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "신고·납부불성실가산세를 부과한 이 사건 부과처분",
+     "prop": "w.taxed = some .behind"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nnameAgreement := True,\nfiledInHolderName := True,\ndate := some 19921130",
+   "model": "titled := [.holder],\ndisposed := [.behind],\nnameAgreement := True,\nfiledInHolderName := True,\ndate := some 19921130,\ntaxed := some .behind",
    "status": "proved",
    "goal": "TrusteeFilingNotCounted w",
-   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3⟩, hf.f4⟩",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f6⟩, hf.f4⟩",
    "doctrines_used": [
     "truster_own_sale"
    ],

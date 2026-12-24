@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: truster_own_sale
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "소외 1에게 등기명의를 신탁하였다" -/
   f1 : w.nameAgreement
@@ -37,9 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.filedInHolderName
   /-- [s10] 원문: "1992. 11. 30." -/
   f5 : w.date = some 19921130
+  /-- [s10] 원문: "신고·납부불성실가산세를 부과한 이 사건 부과처분" -/
+  f6 : w.taxed = some .behind
 
 theorem holding (w : World) (hf : Findings w) : TrusteeFilingNotCounted w := by
-  exact ⟨⟨hf.f1, hf.f2, hf.f3⟩, hf.f4⟩
+  exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f6⟩, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +52,11 @@ def model : World :=
     disposed := [.behind],
     nameAgreement := True,
     filedInHolderName := True,
-    date := some 19921130 }
+    date := some 19921130,
+    taxed := some .behind }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

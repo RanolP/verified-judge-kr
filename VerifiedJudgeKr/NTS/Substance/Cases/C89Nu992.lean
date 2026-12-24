@@ -23,7 +23,7 @@ namespace I1
 [s8] 원문: "이 사건 부과처분을 취소하였는"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "사업자등록도 위 소외인 명의가 아닌 원고 명의로" -/
   f1 : .holder ∈ w.titled
@@ -31,9 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : w.nameAgreement
   /-- [s8] 원문: "고철도·소매업을 실제 영위하고 있던 소외인" -/
   f3 : .behind ∈ w.operated
+  /-- [s8] 원문: "원고가 실제사업자임을 전제로 한 이 사건 부과처분" -/
+  f4 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : NameLenderNotTaxpayer w := by
-  exact ⟨hf.f2, hf.f1, hf.f3⟩
+  exact ⟨hf.f2, hf.f1, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ def model : World :=
   { World.base with
     titled := [.holder],
     operated := [.behind],
-    nameAgreement := True }
+    nameAgreement := True,
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
