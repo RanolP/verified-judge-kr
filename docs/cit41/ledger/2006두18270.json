@@ -110,12 +110,6 @@
    "court_conclusion": "lawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "s10",
-     "quote": "이 사건 선박에 관한 국적취득조건부 나용선계약",
-     "prop": "w.method = .purchase"
-    },
-    {
      "name": "f2",
      "src": "s10",
      "quote": "매월 72회에 걸쳐 분할하여 지급하되",
@@ -128,16 +122,23 @@
      "prop": "w.pvDiscountBooked = false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이 사건 선박에 관한 국적취득조건부 나용선계약",
+     "prop": "w.method = .purchase"
+    }
+   ],
    "conclusion": {
     "src": "s11",
     "quote": "이러한 원심의 판단은 옳고"
    },
    "status": "proved",
    "goal": "InterestIncluded w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨ha.a1, hf.f2, hf.f3⟩",
    "model": "method := .purchase\ndeferredPayment := true\npvDiscountBooked := false",
-   "note": "국적취득조건부 용선을 매매로 보는 것은 법리(82누328)로 받았다. 변동금리로 실제 이자가 달라지는 점은 목표에 없다.",
+   "note": "국적취득조건부 용선을 매매로 보는 것은 법률 성격 판단이라 전제 a1(원심의 판단, 법리 s8, s11에서 수긍)로 받았다. 변동금리로 실제 이자가 달라지는 점은 목표에 없다.",
    "doctrines_used": [
     "installment_nominal"
    ],

@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: installment_nominal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 선박에 관한 국적취득조건부 나용선계약" -/
-  f1 : w.method = .purchase
   /-- [s10] 원문: "매월 72회에 걸쳐 분할하여 지급하되" -/
   f2 : w.deferredPayment = true
   /-- [s10] 원문: "현재가치할인차금을 계상하지 아니한" -/
   f3 : w.pvDiscountBooked = false
 
-theorem holding (w : World) (hf : Findings w) : InterestIncluded w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 선박에 관한 국적취득조건부 나용선계약" -/
+  a1 : w.method = .purchase
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : InterestIncluded w := by
+  exact ⟨ha.a1, hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +49,8 @@ def model : World :=
     deferredPayment := true
     pvDiscountBooked := false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

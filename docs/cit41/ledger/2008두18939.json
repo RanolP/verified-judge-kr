@@ -228,7 +228,7 @@
    "goal": "OfficeWrong w",
    "proof": "exact ⟨fun _ => ha.a1, .constructionCost, .expiryValue, hf.f2, by simp [basis, hf.f1], by decide⟩",
    "model": "method := .deferredRent\nofficeBasis := some .constructionCost\ntransferIsRent := True",
-   "note": "법인세 부분만. 부가가치세 과세표준은 목표에 없다. 무상이전이 임대의 대가라는 것은 전제 a1이다(부가가치세 부분의 판단 문장).",
+   "note": "법인세 부분만. 부가가치세 과세표준은 목표에 없다. 무상이전이 임대의 대가라는 것은 전제 a1이다(이 법원의 부가가치세 부분 판단 문장 s25).",
    "same_case_doctrine": []
   }
  ]

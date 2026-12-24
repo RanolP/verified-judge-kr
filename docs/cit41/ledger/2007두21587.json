@@ -298,14 +298,7 @@
    "old_expect": "unlawful",
    "old_note": "원고가 위성방송사업권 취득을 위해 사업단을 구성하여 인건비를 지출하였으나 사업권을 취득하지 못하였다. 그 인건비는 무형고정자산에 해당하지 않으므로 이를 당기비용이 아닌 자산의 취득가액으로 보아 손금불산입한 처분 부분은 위법하다는 원심을 지지하였다.",
    "court_conclusion": "unlawful",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s19",
-     "quote": "원고는 위성방송사업권을 취득하지 못한",
-     "prop": "w.method = .other"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "conclusion": {
     "src": "s20",

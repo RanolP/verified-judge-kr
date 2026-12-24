@@ -208,15 +208,15 @@
    "old_expect": "undetermined",
    "old_note": "사업부 양도와 주식 취득을 교환거래로 본 것은 정당하나, 교환으로 취득한 주식의 취득가액은 취득 당시의 시가로 해야 한다고 보았다. 과세관청은 주식의 취득가액이 양도한 사업부의 장부가액과 같다는 전제에서 처분손실을 부인하였는데, 원심이 주식의 시가가 액면가액인지 사업부 장부가액과 같은지를 심리하지 않았다는 이유로 파기환송하였다.",
    "court_conclusion": "undetermined",
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "s14",
      "quote": "원고의 캐치원 사업부 양도 및 이 사건 시네마네트워크 주식 취득을 교환거래로 본 것은 정당",
      "prop": "w.method = .exchange"
     }
    ],
-   "assessments": [],
    "conclusion": {
     "src": "s18",
     "quote": "원고가 취득한 주식의 시가에 대한 심리를 다하지 아니하여"
@@ -226,10 +226,11 @@
    "unproved_reason": "교환 취득 주식의 시가가 얼마인지(액면가액인지 사업부 장부가액인지) 원심이 심리하지 않았다고 하여 파기환송했다.",
    "partial": {
     "goal": "basis w = some .marketValue",
-    "proof": "simp [basis, hf.f1]"
+    "proof": "simp [basis, ha.a1]"
    },
    "model": "method := .exchange",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "교환거래라는 성격은 다툼의 대상이어서 원심의 판단(s14에서 수긍)을 판단 전제 a1로 받았다."
   }
  ]
 }

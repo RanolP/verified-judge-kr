@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "임대차기간 내의 각 사업연도에 임대료의 일부로 받은 것으로 볼 수 있는 금액" -/
+  /-- [s19] 원문: "이 사건과 같이 임대료로 임대차기간 만료 시에 건물의 소유권을 이전받기로 하는 경우" -/
   a1 : w.transferIsRent
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OfficeRight w := by

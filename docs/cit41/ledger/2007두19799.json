@@ -126,15 +126,16 @@
      "src": "m3",
      "quote": "구 법인세법 시행령(2008. 2. 29. 대통령령 제20720호로 개정되기 전의 것) 제72조 제1항 제3호",
      "prop": "w.era = some .r1999"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f4",
+     "name": "a1",
      "src": "s11",
      "quote": "법인세법상 시가의 범위 내에 있으므로",
      "prop": "w.bookAboveMarket = false"
     }
    ],
-   "assessments": [],
    "conclusion": {
     "src": "s12",
     "quote": "원심이 조합원분 아파트의"
@@ -147,8 +148,9 @@
    "same_case_doctrine": [],
    "partial": {
     "goal": "basis w = some .bookedContribution",
-    "proof": "simp [basis, hf.f1, hf.f3, hf.f4]"
-   }
+    "proof": "simp [basis, hf.f1, hf.f3, ha.a1]"
+   },
+   "note": "장부가액이 시가의 범위 안이라는 것은 평가라 판단 전제 a1(원심 s11, 결론을 s12에서 수긍)로 받았다."
   }
  ]
 }

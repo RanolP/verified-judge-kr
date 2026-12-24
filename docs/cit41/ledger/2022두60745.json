@@ -261,10 +261,6 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "취득가액(금액)을 정하지 않고 파기환송했다. 재조사 결정의 기속력 판단은 규칙에 없다.",
-   "partial": {
-    "goal": "SupplementaryAllowed w",
-    "proof": "exact ha.a1"
-   },
    "model": "method := .contributedAsset\nnoReliableMarketValue := True",
    "same_case_doctrine": []
   }

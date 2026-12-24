@@ -257,10 +257,6 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 채권단 약정에 따른 처분 제한이 있는데도 거래소 종가를 시가로 볼 수 있는가다. 처분 제한이 종가를 배제하는 특별한 사정인지 가르는 조문·일반 법리를 옮기지 못했다. 거래량·거래정지만으로 증명하면 다툼을 건너뛴다.",
-   "partial": {
-    "goal": "ClosingIsPresumptive w",
-    "proof": "exact ⟨ha.a2, ha.a1⟩"
-   },
    "model": "method := .debtSwap\nthinlyTraded := False\ntradingSuspended := False",
    "same_case_doctrine": []
   }

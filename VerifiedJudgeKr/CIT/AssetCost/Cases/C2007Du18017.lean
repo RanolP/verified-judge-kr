@@ -25,14 +25,14 @@ namespace I2
 **미증명** (court_undetermined): 교환 취득 주식의 시가가 얼마인지(액면가액인지 사업부 장부가액인지) 원심이 심리하지 않았다고 하여 파기환송했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "원고의 캐치원 사업부 양도 및 이 사건 시네마네트워크 주식 취득을 교환거래로 본 것은 정당" -/
-  f1 : w.method = .exchange
+  a1 : w.method = .exchange
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : basis w = some .marketValue := by
-  simp [basis, hf.f1]
+theorem partial_holding (w : World) (ha : Assessments w) : basis w = some .marketValue := by
+  simp [basis, ha.a1]
 
 #assert_no_extra_axioms partial_holding
 
@@ -41,7 +41,7 @@ def model : World :=
   { World.base with
     method := .exchange }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

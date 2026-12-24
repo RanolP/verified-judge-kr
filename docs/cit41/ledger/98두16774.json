@@ -118,8 +118,8 @@
    "unproved_kind": "court_undetermined",
    "unproved_reason": "감정가액은 배척했지만 정당한 세액은 확정하지 않고 \"초과하지 않을 개연성\"을 들어 파기환송했다.",
    "partial": {
-    "goal": "SupplementaryAllowed w ∧ NotOverSupplementary w",
-    "proof": "exact ⟨ha.a1, 333000, 400000, hf.f1, hf.f2, by decide⟩"
+    "goal": "NotOverSupplementary w",
+    "proof": "exact ⟨333000, 400000, hf.f1, hf.f2, by decide⟩"
    },
    "model": "officeUnitValue := some 333000\nofficialUnitValue := some 400000\nnoReliableMarketValue := True",
    "same_case_doctrine": []

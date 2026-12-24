@@ -38,8 +38,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.noReliableMarketValue
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : SupplementaryAllowed w ∧ NotOverSupplementary w := by
-  exact ⟨ha.a1, 333000, 400000, hf.f1, hf.f2, by decide⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : NotOverSupplementary w := by
+  exact ⟨333000, 400000, hf.f1, hf.f2, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 
