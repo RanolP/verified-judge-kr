@@ -285,6 +285,11 @@ def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
 def DecreeOk (w : World) : Prop :=
   w.basis = some .specificCorp → ∀ n, w.decree316 = some n → ¬ VoidDecree n
 
+/-- 법 제45조의5(2015. 12. 15. 신설)의 증여일 판단·특정법인 이익 계산을 정한 영 제34조의4는 2016. 2. 5. 시행되었고
+(제26960호) 시행 뒤의 증여분부터 적용된다. 그 전의 증여분은 위임받은 시행령 없이 과세한 것이다. -/
+def DeemedDecreeOk (w : World) : Prop :=
+  w.basis = some .specificCorpDeemed → ∀ d, w.giftDate = some d → 20160205 ≤ d
+
 /-- 구 법 제41조: 특수관계에 있는 자가 특정법인에 재산을 증여하거나 채무를 면제해 주주가 이익을 얻었다.
 증여의사·조세회피 목적은 요건이 아니다. [법리: intent_irrelevant] -/
 def SpecificCorpObject (w : World) : Prop :=
@@ -296,6 +301,7 @@ structure Lawful (w : World) : Prop where
   gain : GainExists w
   beforeValue : BeforeValueOk w
   decree : DecreeOk w
+  deemedDecree : DeemedDecreeOk w
   lossCorp : LossCorpOk w
   exchangeForm : ExchangeFormOk w
   reorgForm : ReorgFormOk w
