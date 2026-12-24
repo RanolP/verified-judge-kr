@@ -1,0 +1,142 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 저작권 침해: 어휘와 규칙 (저작권법)
+
+결론 술어는 **충분조건의 모음**(귀납 술어)이다. 조문이나 판결문에 적힌 일반 법리마다 생성자 하나를 둔다.
+생성자에 없는 길로는 결론이 나오지 않는다. 설계 이유와 전제를 받는 기준은 `docs/copyright/rules_notes.md`.
+
+`World`의 필드는 둘로 나뉜다.
+* 원자 사실: 판결문의 인정사실 구절만 근거로 쓴다(`findings`).
+* 평가적 원시 술어(`rules.json`의 `evaluative`): 법원의 판단을 전제로 받는 것(`assessments`)으로만 쓴다.
+
+조문 위치의 "구법"은 2006. 12. 28. 법률 제8101호(2007. 6. 29. 시행)로 전부개정되기 전, "현행"은 그 뒤의 번호다.
+-/
+
+namespace VJK.Copyright.Ledger
+
+structure World where
+  -- ## 대상(저작물)에 관한 원자 사실
+  -- 권리를 주장하는 대상(도면·곡·글)이 먼저 있던 다른 것과 실제로 같은 것이다
+  identicalToPrior : Prop
+  -- 대비되는 표현의 일부가 먼저 발행·공표된 것들과 동일·유사하다
+  partsInEarlierWorks : Prop
+  -- 사용한 프로그램이 제공하는 정형화된 그림 가운데 하나를 고른 것이다
+  stockShapesFromSoftware : Prop
+  -- ## 권리 귀속에 관한 원자 사실
+  -- 권리를 주장하는 쪽에 저작재산권을 신탁·관리하게 하는 계약이 있다(또는 그쪽이 관리한다)
+  managedByClaimant : Prop
+  -- 문제된 저작물을 구체적으로 작성한 사람은 권리를 주장하는 법인 등의 직원이 아니다
+  makerNotEmployee : Prop
+  -- 그 사람이 받은 것은 간략한 그림·지시뿐이고 구체적 모양은 그 사람이 만들었다
+  makerGaveConcreteForm : Prop
+  -- ## 이용행위에 관한 원자 사실
+  copiedAndDistributed : Prop
+  -- 자기가 경영하는 노래방에서 고객에게 노래반주기로 부르게·재생하게 했다
+  karaokeRoomPlayed : Prop
+  -- 저작물을 녹화해 인터넷방송으로 송신했다
+  sentByInternetBroadcast : Prop
+  -- ## 허락에 관한 원자 사실
+  -- 이용한 사람 자신이 권리자(저작권자·신탁관리자)의 허락을 받았다
+  holderLicense : Prop
+  -- 음반제작자에게서 원반(저작인접물) 이용허락만 받았다
+  producerLicenseOnly : Prop
+  -- ## 평가적 원시 술어
+  -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
+  workUndisputed : Prop
+  -- 다툼 없는 요건: 권리를 주장하는 쪽이 권리자임은 다투어지지 않았다
+  holderUndisputed : Prop
+  -- 대비되는 것 가운데 먼저 있던 것과 겹치지 않는 나머지도 통상적으로 쓰는 표현·작도법이거나 통용 기호의 약간 변형이다
+  restCommonplace : Prop
+  -- 저작권자가 음반제작자에게 처분권한·제3자 이용허락 권한을 주었다는 특별한 사정이 인정된다
+  specialGrantRecognized : Prop
+
+/-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
+def World.base : World where
+  identicalToPrior := False
+  partsInEarlierWorks := False
+  stockShapesFromSoftware := False
+  managedByClaimant := False
+  makerNotEmployee := False
+  makerGaveConcreteForm := False
+  copiedAndDistributed := False
+  karaokeRoomPlayed := False
+  sentByInternetBroadcast := False
+  holderLicense := False
+  producerLicenseOnly := False
+  workUndisputed := False
+  holderUndisputed := False
+  restCommonplace := False
+  specialGrantRecognized := False
+
+/-! ## 대상: 저작물인가 -/
+
+/-- 보호 대상임. 저작권법 제2조 제1호. 창작성에 다툼이 있는 사건을 원자 사실에서 끌어내는 생성자는 아직 없다. -/
+inductive Protected (w : World) : Prop
+  | undisputed : w.workUndisputed → Protected w
+
+/-- 창작적 표현이 아님(보호 대상이 아님). -/
+inductive Unprotected (w : World) : Prop
+  /-- [법리] 남의 것을 단순히 모방한 것은 창작물이 아니다(2002도965, 2002도446). 먼저 있던 것과 같은 것. -/
+  | sameAsPrior : w.identicalToPrior → Unprotected w
+  /-- [법리] 먼저 있던 것과 겹치는 부분을 빼면 통상적인 표현뿐인 것은 작성자의 개성이 없다
+  (2002도965 기능적 저작물, 2001다50586 지도). -/
+  | priorAndCommonplace : w.partsInEarlierWorks → w.restCommonplace → Unprotected w
+
+/-! ## 권리 귀속 -/
+
+inductive HasRight (w : World) : Prop
+  /-- 신탁·관리(구법 제78조, 현행 제105조). -/
+  | managed : w.managedByClaimant → HasRight w
+  | undisputed : w.holderUndisputed → HasRight w
+
+inductive NoRight (w : World) : Prop
+  /-- 저작자는 창작한 자(제2조 제2호), 업무상저작물은 법인 등의 업무에 종사하는 자가 작성해야 한다
+  (구법 제9조, 현행 제2조 제31호·제9조). 양도받았다는 사정은 별도의 예외다. -/
+  | outsiderMade : w.makerNotEmployee → w.makerGaveConcreteForm → NoRight w
+
+/-! ## 이용행위 -/
+
+inductive Uses (w : World) : Prop
+  /-- 복제·배포(제2조, 제16조·제20조). -/
+  | copyDistribute : w.copiedAndDistributed → Uses w
+  /-- [법리] 누구나 요금을 내면 이용하는 노래방에서 기기의 음악을 재생해 이용하게 한 것은 공연이다
+  (2001도4100, 95도1288). -/
+  | karaoke : w.karaokeRoomPlayed → Uses w
+  /-- [법리] 구법의 방송에는 인터넷방송과 같은 전송도 포함된다(2002다66946). -/
+  | internetBroadcast : w.sentByInternetBroadcast → Uses w
+
+/-! ## 허락 -/
+
+inductive Unpermitted (w : World) : Prop
+  /-- 권리자의 허락이 없다(제46조, 구법 제42조). -/
+  | noLicense : ¬ w.holderLicense → Unpermitted w
+  /-- [법리] 음반제작자에 대한 이용허락은 원반 제작과 보통 음반의 복제·판매에 한정되어, 편집음반을 만드는 자는
+  저작권자의 허락도 받아야 한다. 특별한 사정이 인정되면 다르다(2001다60682, 2004다10756). -/
+  | producerOnly : w.producerLicenseOnly → ¬ w.holderLicense → Unpermitted w
+  /-- 같은 법리에서 특별한 사정이 다투어진 경우: 그 사정이 인정되지 않는다는 판단까지 요구한다(2004다10756). -/
+  | producerOnlyNoSpecial : w.producerLicenseOnly → ¬ w.specialGrantRecognized → ¬ w.holderLicense → Unpermitted w
+  /-- [법리] 기기 제작업자에 대한 허락의 효력은 노래방 영업자의 공중 재생에 미치지 않는다(2001도4100).
+  그래서 영업자 자신의 허락이 없으면, 기기가 허락받아 만든 것인지와 무관하게 무권한이다. -/
+  | karaokeOperator : w.karaokeRoomPlayed → ¬ w.holderLicense → Unpermitted w
+
+/-! ## 결론 -/
+
+/-- 침해의 본문 요건: 보호 대상, 권리, 이용행위, 무권한. -/
+def Infringes (w : World) : Prop := Protected w ∧ HasRight w ∧ Uses w ∧ Unpermitted w
+
+/-- 형사 사건의 침해행위(범의·고소 요건은 말하지 않는다). `Infringes`와 같다. 약한 목표. -/
+def UnlawfulAct (w : World) : Prop := Infringes w
+
+/-- 침해가 아니라고 볼 적극적 근거. -/
+inductive NotInfringes (w : World) : Prop
+  | noWork : Unprotected w → NotInfringes w
+  | noRight : NoRight w → NotInfringes w
+
+/-- 권리를 침해자에게 주장할 수 있다. -/
+inductive CanAssert (w : World) : Prop
+  /-- [법리] 저작재산권 침해자는 양도등록 흠결을 주장할 정당한 이익이 있는 제3자가 아니다
+  (구법 제52조, 2002도4849·2004다10756). -/
+  | againstInfringer : Infringes w → CanAssert w
+
+end VJK.Copyright.Ledger

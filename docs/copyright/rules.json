@@ -1,0 +1,155 @@
+{
+ "area": "copyright",
+ "title": "저작권 침해 (저작권법)",
+ "lean_ns": "VJK.Copyright.Ledger",
+ "lean_dir": "VerifiedJudgeKr/Copyright",
+ "rules_module": "VerifiedJudgeKr.Copyright.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "infringe": [
+   "Infringes w",
+   "UnlawfulAct w",
+   "Infringes w ∧ CanAssert w"
+  ],
+  "noInfringe": [
+   "NotInfringes w"
+  ],
+  "complaintValid": [],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "UnlawfulAct w"
+ ],
+ "conclusion_ko": {
+  "infringe": "침해(유죄·책임 인정 방향)",
+  "noInfringe": "침해 아님(무죄·책임 부정 방향)",
+  "complaintValid": "고소 있음(공소제기 유효)",
+  "undetermined": "결론 없음"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "workUndisputed",
+  "holderUndisputed",
+  "restCommonplace",
+  "specialGrantRecognized"
+ ],
+ "rule_predicates": [
+  "CanAssert",
+  "HasRight",
+  "Infringes",
+  "NoRight",
+  "NotInfringes",
+  "Protected",
+  "UnlawfulAct",
+  "Unpermitted",
+  "Unprotected",
+  "Uses",
+  "World"
+ ],
+ "doctrines": {
+  "prior_copy": {
+   "text": "남의 것을 단순히 모방한 것은 창작물이 아니다",
+   "sources": [
+    "2002도965",
+    "2002도446"
+   ]
+  },
+  "prior_and_common": {
+   "text": "먼저 있던 것과 겹치는 부분을 빼면 통상적인 표현뿐이면 창작성이 없다",
+   "sources": [
+    "2002도965",
+    "2001다50586"
+   ]
+  },
+  "karaoke_perf": {
+   "text": "공개된 장소인 노래방에서 고객에게 음악을 재생해 이용하게 한 것은 공연이다",
+   "sources": [
+    "2001도4100"
+   ]
+  },
+  "net_broadcast": {
+   "text": "구법의 방송에는 인터넷방송과 같은 전송도 포함된다",
+   "sources": [
+    "2002다66946"
+   ]
+  },
+  "producer_scope": {
+   "text": "음반제작자에 대한 이용허락은 원반 제작·보통 음반 복제·판매에 한정된다(특별한 사정이 없는 한)",
+   "sources": [
+    "2001다60682",
+    "2004다10756"
+   ]
+  },
+  "machine_scope": {
+   "text": "노래방 기기 제작업자에 대한 이용허락은 영업자의 공중 재생에 미치지 않는다",
+   "sources": [
+    "2001도4100"
+   ]
+  },
+  "registration_third": {
+   "text": "저작재산권 침해자는 양도등록 흠결을 주장할 수 있는 제3자가 아니다",
+   "sources": [
+    "2004다10756"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "law": "저작권법",
+   "path": "legalize-kr kr/저작권법/법률.md",
+   "versions": [
+    {
+     "법률": "제3916호",
+     "시행": "1987-07-01",
+     "sha256_16": "c34630233a471d2a"
+    },
+    {
+     "법률": "제4717호",
+     "시행": "1994-07-01",
+     "sha256_16": "714cb13c44337698"
+    },
+    {
+     "법률": "제5015호",
+     "시행": "1996-07-01",
+     "sha256_16": "edd5b1c2f2517de2"
+    },
+    {
+     "법률": "제6134호",
+     "시행": "2000-07-01",
+     "sha256_16": "8c77ae44c715dee2"
+    },
+    {
+     "법률": "제6881호",
+     "시행": "2003-07-01",
+     "sha256_16": "205d78575503ef0b"
+    },
+    {
+     "법률": "제7233호",
+     "시행": "2005-01-17",
+     "sha256_16": "0e09f57abd6b31b0"
+    },
+    {
+     "법률": "제8101호",
+     "시행": "2007-06-29",
+     "sha256_16": "bf5a6eba7150b077"
+    },
+    {
+     "법률": "제9625호",
+     "시행": "2009-07-23",
+     "sha256_16": "e00ede15c08e46aa"
+    },
+    {
+     "법률": "제10807호",
+     "시행": "2011-07-01",
+     "sha256_16": "11b8fc600844d169"
+    },
+    {
+     "법률": "제11110호",
+     "시행": "2012-03-15",
+     "sha256_16": "26332e4a476d422a"
+    }
+   ]
+  }
+ ]
+}
