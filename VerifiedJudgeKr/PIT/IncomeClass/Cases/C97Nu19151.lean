@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 결론을 내지 않았다(심리 미진 등으로 파기환송)
 [s9] 원문: "심리를 다하지 아니함으로써 판결에 영향을 미친 위법"
 
-**미증명** (court_undetermined): 대법원은 특별한 사정이 없으면 전액이 대표이사에게 귀속된다고 하면서, 특별한 사정을 심리하지 않은 원심을 파기환송했다. 주된 요건만 partial로 증명한다.
+**미증명** (court_undetermined): 대법원은 특별한 사정이 없으면 전액이 대표이사에게 귀속된다고 하면서, 특별한 사정(대응경비 지출)을 심리하지 않은 원심을 파기환송했다. 사업 사용이 분명하지 않은지도 판단되지 않아 부분 증명을 두지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,12 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.insider = some true
   /-- [s8] 원문: "원고의 대표이사 소외 1에게 지급되었으므로" -/
   f2 : w.divertedToSelf = some true
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : DivertedByInsider w := by
-  exact ⟨hf.f1, hf.f2⟩
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

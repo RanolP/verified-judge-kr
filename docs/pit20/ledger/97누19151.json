@@ -108,12 +108,7 @@
    "model": "insider := some true\ndivertedToSelf := some true",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "대법원은 특별한 사정이 없으면 전액이 대표이사에게 귀속된다고 하면서, 특별한 사정을 심리하지 않은 원심을 파기환송했다. 주된 요건만 partial로 증명한다.",
-   "partial": {
-    "goal": "DivertedByInsider w",
-    "proof": "exact ⟨hf.f1, hf.f2⟩"
-   },
-   "note": "예전 추출은 lawful. 파기환송이라 결론 없음으로 적었다.",
+   "unproved_reason": "대법원은 특별한 사정이 없으면 전액이 대표이사에게 귀속된다고 하면서, 특별한 사정(대응경비 지출)을 심리하지 않은 원심을 파기환송했다. 사업 사용이 분명하지 않은지도 판단되지 않아 부분 증명을 두지 않았다.",
    "same_case_doctrine": [
     "diverted_salary"
    ]

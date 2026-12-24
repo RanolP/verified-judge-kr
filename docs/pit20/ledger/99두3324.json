@@ -206,12 +206,12 @@
     "diverted_salary"
    ],
    "model": "insider := some true\ndivertedToSelf := some true",
-   "status": "proved",
-   "goal": "EmploymentIncome w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)))",
+   "status": "unproved",
    "same_case_doctrine": [
     "diverted_salary"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법리(s14)의 요건인 \"법인의 사업을 위하여 사용된 것이 분명하지 아니한 것\"을 말하는 이 사건 판단 문장이 없다. s15는 횡령해 귀속시킨 사실만 말한다. 사업 사용에 관한 전제를 만들지 않았다."
   }
  ]
 }
