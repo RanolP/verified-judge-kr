@@ -104,8 +104,6 @@ structure World where
   disposed : Option Kind := none
   /-- 추계조사결정으로 과세표준을 정했다. -/
   estimated : Option Bool := none
-  /-- 매출누락에 대응하는 원가·경비가 밝혀졌다. -/
-  costShown : Option Bool := none
   /-- 소득처분 대상 사업연도. -/
   fiscalYear : Option Nat := none
   /-- 소득처분으로 의제한 소득을 과세했다(현실귀속을 이유로 한 것이 아니다). -/
@@ -175,10 +173,6 @@ def Outflowed (w : World) : Prop :=
   -- [법리] 법인 안 사람이 개인적으로 쓰거나 대가 없이 취득한 것, 고가매입 대금을 받은 것
   (w.gain = some .personalUse ∧ Insider w) ∨ (w.gain = some .freeAsset ∧ Insider w) ∨
   (w.gain = some .salePrice ∧ w.overpriced)
-
-/-- [법리] 매출누락은 대응 원가·경비가 밝혀져도 전액이 사외유출 대상이다 (gross_sales). -/
-def GrossOutflow (w : World) : Prop :=
-  w.booking = some .omittedSales ∧ w.costShown = some true
 
 /-- [법리] 가수금 채무가 명목만의 가공채무면 가수금 계상만으로 사외유출로 보지 않는다. -/
 def NominalDebtRetention (w : World) : Prop :=

@@ -11,7 +11,6 @@
    "Chargeable w",
    "ActualChargeable w",
    "Outflowed w ∧ ¬ w.retained",
-   "GrossOutflow w ∧ ¬ w.retained",
    "Representative w ∧ ¬ Excluded w",
    "ActiveRep w",
    "ReceiverRep w",
@@ -41,7 +40,6 @@
  },
  "weak_goals": [
   "Outflowed w ∧ ¬ w.retained",
-  "GrossOutflow w ∧ ¬ w.retained",
   "Representative w ∧ ¬ Excluded w",
   "ActiveRep w",
   "ReceiverRep w",
@@ -73,7 +71,6 @@
  "rule_predicates": [
   "Insider",
   "Outflowed",
-  "GrossOutflow",
   "NominalDebtRetention",
   "RecoveryPremised",
   "EmployeeRetention",
@@ -97,7 +94,7 @@
  ],
  "doctrines": {
   "omitted_sales": {
-   "text": "매출누락액은 특별한 사정이 없으면 사외에 유출된 것으로 보고, 특별한 사정은 법인이 증명한다",
+   "text": "매출누락액은 특별한 사정이 없으면 사외에 유출된 것으로 보고, 특별한 사정은 법인이 증명한다 (원가상당액을 포함한 누락액 전액)",
    "sources": [
     "85누556",
     "86누732",
@@ -108,13 +105,6 @@
     "98두16347",
     "2000두3726",
     "2001두2560"
-   ]
-  },
-  "gross_sales": {
-   "text": "매출누락은 대응 원가를 손금산입하더라도 누락액 전액이 사외유출 대상이다",
-   "sources": [
-    "86누897",
-    "2000두3726"
    ]
   },
   "fake_expense": {
