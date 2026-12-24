@@ -12,7 +12,8 @@
    "Incurred w",
    "InRevenueBase w",
    "OtherCorpShare w",
-   "NotEntertainment w"
+   "NotEntertainment w",
+   "ContractConsideration w"
   ],
   "notDeductible": [
    "NotDeductible w",
@@ -33,7 +34,8 @@
   "Entertainment w",
   "OutsideRevenueBase w",
   "OtherCorpShare w",
-  "NotEntertainment w"
+  "NotEntertainment w",
+  "ContractConsideration w"
  ],
  "whole_text_fields": [],
  "evaluative": [
@@ -41,7 +43,8 @@
   "aimGoodwill",
   "related",
   "businessUnrelated",
-  "recourseWaived"
+  "recourseWaived",
+  "quidProQuo"
  ],
  "rule_predicates": [
   "Deductible",
@@ -51,7 +54,8 @@
   "InRevenueBase",
   "OutsideRevenueBase",
   "OtherCorpShare",
-  "NotEntertainment"
+  "NotEntertainment",
+  "ContractConsideration"
  ],
  "doctrines": {
   "public_charge": {
@@ -150,6 +154,30 @@
    "text": "접대 방식이 아닌 지출은 접대비가 아니다",
    "sources": [
     "2008두7779"
+   ]
+  },
+  "capital_return": {
+   "text": "감자를 위한 자기주식 취득 대가는 자본의 환급이다",
+   "sources": [
+    "2013두673"
+   ]
+  },
+  "rebate": {
+   "text": "의약품 도매상의 약국 리베이트는 사회질서에 위반한 지출이다",
+   "sources": [
+    "2012두7608"
+   ]
+  },
+  "goods_payable": {
+   "text": "상품 매입가액은 확정되면 현실 지출 없이도 손금이다",
+   "sources": [
+    "2010두17847"
+   ]
+  },
+  "contract_pay": {
+   "text": "수익과 직접 관련된 계약상 대가 지출은 접대비로 단정하지 않는다",
+   "sources": [
+    "2010두14329"
    ]
   }
  },

@@ -95,6 +95,17 @@ structure World where
   mergerShareSwap : Bool := false
   /-- 접대·향응·오락·답례 등의 방식으로 지출한 것이 아니다(사실심의 인정). -/
   notByHospitality : Bool := false
+  -- 자본거래, 리베이트, 매입채무, 계약상 지출
+  /-- 주식소각에 의한 감자를 위하여 자기주식을 취득하고 그 대가를 지급했다. -/
+  buybackForCancellation : Bool := false
+  /-- 의약품 도매상이 약국 등 개설자에게 의약품 판매 촉진의 목적으로 금전을 지급했다. -/
+  pharmacyRebate : Bool := false
+  /-- 판매할 상품·제품(분양할 부동산 포함)을 만들려고 매입한 것의 대금이다. -/
+  goodsPurchase : Bool := false
+  /-- 지급 약정이 상대방과의 도급 등 계약의 일부를 이룬다. -/
+  partOfContract : Bool := false
+  /-- [평가] 그 지출은 그 계약의 대금과 대가관계에 있다. -/
+  quidProQuo : Prop := False
 
 def World.base : World := {}
 
@@ -119,6 +130,9 @@ def OtherCorpShare (w : World) : Prop := w.bonusShareRevalued = true
 /-- [법리] 접대비는 접대 등의 행위로 지출한 것이다. 그런 방식이 아니면 접대비가 아니다. -/
 def NotEntertainment (w : World) : Prop := w.notByHospitality = true
 
+/-- [법리] 계약의 일부로 약정하여 그 계약 대금과 대가관계에 있는 지출은 접대비가 아니다. -/
+def ContractConsideration (w : World) : Prop := w.partOfContract = true ∧ w.quidProQuo
+
 /-- 손금에 넣지 않는 근거. -/
 inductive NotDeductible (w : World) : Prop
   /-- 순자산을 감소시키는 손비가 없다: 지급하지도 않았고 지급채무도 없다
@@ -141,6 +155,11 @@ inductive NotDeductible (w : World) : Prop
   /-- [법리] 합병구주가 합병신주로 바뀌는 것은 자산의 대체일 뿐이고 그 차액은 평가차손이다.
   자산의 평가차손은 손금이 아니다(구 법 제16조 제6호, 법 제22조). -/
   | mergerLoss : w.mergerShareSwap = true → NotDeductible w
+  /-- 자본감소절차의 일환인 자기주식 취득 대가는 자본의 환급이다(법 제19조 제1항, 구 법 제9조 제3항). -/
+  | capitalReturn : w.buybackForCancellation = true → NotDeductible w
+  /-- [법리] 의약품 도매상이 약국 등에 판매촉진 목적으로 준 금전은 법령이 명시적으로 금지하지 않아도
+  사회질서에 위반하여 지출한 비용이어서 손금이 아니다(법 제19조 제2항). -/
+  | pharmacyRebate : w.pharmacyRebate = true → NotDeductible w
 
 /-- 손금에 넣는 근거. -/
 inductive Deductible (w : World) : Prop
@@ -170,5 +189,8 @@ inductive Deductible (w : World) : Prop
   /-- [법리] 취득하지 못한 사업권을 위한 인건비는 무형고정자산의 취득가액이 아니라 당기 비용이다
   (구 시행규칙 제27조 제1항 제2호 별표 4). -/
   | projectWage : w.projectWages = true → w.licenseNotAcquired = true → Deductible w
+  /-- [법리] 판매하는 상품의 매입가액은 확정되면 현실로 지급하지 않았어도 그 양도금액이 익금인
+  사업연도의 손금이다(시행령 제19조 제1호). -/
+  | goodsPayable : w.goodsPurchase = true → w.owes = some true → Deductible w
 
 end VJK.CIT.Deduction
