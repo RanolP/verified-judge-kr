@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분이 위법하다
 [s15] 원문: "대손충당금의 한도에 관한 법리를 오해하여"
 
-이 판결이 스스로 세운 법리로 증명함: limit_choice
+**미증명** (rule_gap): 다툼은 결산 때 쓴 적립방법에 한도 선택이 묶이는지였다(s13). 규칙에 한도액 계산이 없다. 이전의 목표는 인정사실 두 개의 논리곱으로 정의한 술어라 다툼 없이 성립했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,11 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.financial = true
   /-- [s12] 원문: "국가 등에 대한 채권을 제외한 채권만을 대상으로 금융감독위원회 기준에 따라 산정한 한도액을 초과하는 금액을 손금불산입" -/
   f2 : w.officeBoundToBookingMethod = true
-
-theorem holding (w : World) (hf : Findings w) : LimitComputationDefective w := by
-  exact ⟨hf.f1, hf.f2⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

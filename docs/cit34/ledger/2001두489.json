@@ -138,13 +138,13 @@
     "src": "s11",
     "quote": "이와 같은 원심의 사실인정과 판단은 정당하고"
    },
-   "status": "proved",
-   "goal": "¬ LossDeductible w",
-   "proof": "intro h\nhave hg := h.2.2.2.2.2.1\nsimp [GroundMet, hf.f1] at hg\nexact ha.a1 hg",
+   "status": "unproved",
    "model": "ground := .insolvency\nconfirmedUncollectible := False",
    "doctrines_used": [
     "booking"
    ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 1996 사업연도에 회수불능이 객관적으로 확정되었는지였다. 규칙에는 사실(사업연도 종료 3일 전 부도, 경매 미개시, 대위변제 상당 부분이 1997년, 채무자 자산 확인 없는 결손처리 — s10)에서 확정 여부를 판정하는 단계가 없다. 그 판단을 전제로 받으면 결론과 같은 말이 된다(순환).",
    "same_case_doctrine": [
     "booking"
    ]

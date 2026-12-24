@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분(대손 부인·익금산입·충당금 부인)이 적법하다
 [s11] 원문: "이와 같은 원심의 사실인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: booking
+**미증명** (rule_gap): 다툼은 1996 사업연도에 회수불능이 객관적으로 확정되었는지였다. 규칙에는 사실(사업연도 종료 3일 전 부도, 경매 미개시, 대위변제 상당 부분이 1997년, 채무자 자산 확인 없는 결손처리 — s10)에서 확정 여부를 판정하는 단계가 없다. 그 판단을 전제로 받으면 결론과 같은 말이 된다(순환).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,14 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "1996 사업연도에 이 사건 채권의 회수불능 사실이 객관적으로 확정되었다고 보기는 어려워" -/
   a1 : ¬ w.confirmedUncollectible
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LossDeductible w := by
-  intro h
-  have hg := h.2.2.2.2.2.1
-  simp [GroundMet, hf.f1] at hg
-  exact ha.a1 hg
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

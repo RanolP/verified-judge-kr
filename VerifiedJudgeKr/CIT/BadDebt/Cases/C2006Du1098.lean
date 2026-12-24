@@ -21,6 +21,8 @@ namespace I3
 
 법원의 결론: 과세처분이 위법하다
 [s36] 원문: "원고의 이 사건 채권은 1995 사업연도의 대손금에 해당한다고 할 것이다"
+
+**미증명** (rule_gap): 다툼은 1995 사업연도에 사업폐지로 회수불능이 객관적으로 확정되었는지였다. "회수가 객관적으로 불가능하였다"를 전제로 받으면 남는 것은 계상 연도뿐이라 순환이다. 폐업 상태·자산 없음·선순위 근저당(s34~s36)에서 확정을 판정하는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,13 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s36] 원문: "사업폐지로 인하여 그 회수가 객관적으로 불가능하였다" -/
   a1 : w.confirmedUncollectible
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LossBody w := by
-  refine ⟨?_, Or.inr hf.f2⟩
-  simp only [GroundMet, hf.f1]
-  exact ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

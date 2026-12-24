@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세처분(대손 부인·익금산입·충당금 부인)이 적법하다
 [s12] 원문: "권리의무확정주의 및 대손금에 관한 법리를 오해하였거나"
+
+**미증명** (rule_gap): 다툼은 근저당권으로 담보되지 않는 지연이자가 익금으로 확정되었는지였다. 원심은 대손을 근거로 삼지 않았고, 규칙에 익금의 확정 규칙이 없다. "대손으로 계상하지 않았다"에서 나오는 공제 부정은 이 다툼을 가르지 못한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -29,14 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.ground = .insolvency
   /-- [s11] 원문: "대손처리를 하지 않았던 사실" -/
   f2 : w.booked = false
-
-theorem holding (w : World) (hf : Findings w) : ¬ LossDeductible w := by
-  intro h
-  rcases h.2.2.2.2.2.2 with h | h
-  · rw [hf.f1] at h; cases h
-  · rw [hf.f2] at h; cases h
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

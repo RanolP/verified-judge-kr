@@ -27,12 +27,12 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "채무자의 무자력으로" -/
+  /-- [s9] 원문: "회수불능이라는 이유만으로" -/
   f1 : w.ground = .insolvency
   /-- [s9] 원문: "대손금으로 회계처리되지 아니하였음에도" -/
   f2 : w.booked = false
 
-theorem holding (w : World) (hf : Findings w) : ¬ LossDeductible w := by
+theorem holding (w : World) (hf : Findings w) : NoLossOffset w := by
   intro h
   rcases h.2.2.2.2.2.2 with h | h
   · rw [hf.f1] at h; cases h

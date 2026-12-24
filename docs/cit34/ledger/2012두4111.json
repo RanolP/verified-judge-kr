@@ -188,11 +188,11 @@
     "src": "s20",
     "quote": "이러한 원심의 판단은 정당하고"
    },
-   "status": "proved",
-   "goal": "SuccessorMayReserve w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "status": "unproved",
    "model": "succeededByMerger := true\npredecessorReserved := false\nreserveBooked := true",
    "note": "부당행위계산 부인·신의칙 주장 배척과 충당금 한도는 목표에 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 합병으로 승계한 채권에 합병법인이 충당금을 설정해 손금산입하는 것이 허용되는지(실질과세·신의칙·부당행위 주장 포함)였다. 규칙에 이를 가르는 단계가 없다. 이전의 목표는 인정사실 세 개의 논리곱으로 정의한 술어라 다툼 없이 성립했다.",
    "same_case_doctrine": []
   }
  ]

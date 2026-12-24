@@ -22,20 +22,13 @@ namespace I2
 법원의 결론: 과세처분이 위법하다
 [s14] 원문: "소득처분에 관한 법리를 오해함으로써 필요한 심리를 다하지 못한 위법"
 
-이 판결이 스스로 세운 법리로 증명함: reserve_not_waiver
+**미증명** (rule_gap): 다툼은 대손충당금 설정이 채권 포기(채무면제)인지였다. 채권 포기·채무면제이익의 규칙이 없다. 이전의 목표(대손처리를 하지 않았다는 사실을 그대로 되풀이)는 다툼 없이 성립하는 공허한 것이었다. 다른 사정에 의한 포기의 부존재는 판결이 인정하지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 가지급금 채권을 대손처리한 것이 아니라" -/
   f1 : w.writtenOff = false
-
-theorem holding (w : World) (hf : Findings w) : ¬ WaiverByWriteOff w := by
-  intro h
-  rw [WaiverByWriteOff, hf.f1] at h
-  cases h
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

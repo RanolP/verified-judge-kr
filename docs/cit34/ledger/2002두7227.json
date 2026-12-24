@@ -81,8 +81,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s7",
-     "quote": "채무자의 무자력으로",
+     "src": "s9",
+     "quote": "회수불능이라는 이유만으로",
      "prop": "w.ground = .insolvency"
     },
     {
@@ -98,10 +98,10 @@
     "quote": "대손금과 회수불능에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
    },
    "status": "proved",
-   "goal": "¬ LossDeductible w",
+   "goal": "NoLossOffset w",
    "proof": "intro h\nrcases h.2.2.2.2.2.2 with h | h\n· rw [hf.f1] at h; cases h\n· rw [hf.f2] at h; cases h",
    "model": "ground := .insolvency\nbooked := false",
-   "note": "회수불능이라도(원심 인정) 대손으로 계상하지 않으면 손금이 아니라는 법리를 그대로 썼다. 회수불능 여부는 전제로 받지 않았다. 인정이자의 익금산입 자체는 목표에 없다.",
+   "note": "회수불능이라도(원심 인정) 대손으로 계상하지 않으면 손금이 아니라는 법리(2001두489)를 적용했다. 회수불능 여부는 전제로 받지 않았다. 인정이자의 익금산입 자체는 목표에 없다(약한 목표).",
    "doctrines_used": [
     "booking"
    ],

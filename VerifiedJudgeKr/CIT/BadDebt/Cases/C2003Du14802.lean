@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세처분(대손 부인·익금산입·충당금 부인)이 적법하다
 [s16] 원문: "대손금에 관한 법리를 오해하여 판결에 영향을 미친 위법"
+
+**미증명** (rule_gap): 다툼은 1998. 3. 31. 결산 당시 리스료가 익금으로 성숙·확정되었는지였다. 규칙에 익금의 확정 규칙이 없다. 법원 판단의 핵심인 "객관적으로 회수불능이 아니다"를 전제로 받아 대손 불인정을 끌면 순환이고, 익금 귀속은 가르지 못한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -32,14 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "이 사건 리스료가 객관적으로 회수불능이 되었다고 할 수 없으므로" -/
   a1 : ¬ w.confirmedUncollectible
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LossDeductible w := by
-  intro h
-  have hg := h.2.2.2.2.2.1
-  simp [GroundMet, hf.f1] at hg
-  exact ha.a1 hg
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

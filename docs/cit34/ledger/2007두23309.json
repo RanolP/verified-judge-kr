@@ -248,12 +248,12 @@
   {
    "id": "s31",
    "text": "그리고 원심이 적법하게 채택한 증거에 의하면, 화양건업은",
-   "class": "lower"
+   "class": "fact"
   },
   {
    "id": "s32",
    "text": "소외인이 오로지 이 사건 공사의 추진을 위하여 인수한 회사로서, 이 사건 건물 등의 분양 외에는 달리 수익사업이 없었는데, 이 사건 건물은 완공된 후에도 상당 기간 분양이 제대로 이루어지지 않아 그 분양수입으로는 변제기가 지난 위 공사대금채무도 그 전부를 변제하기 어려웠던 사실을 알 수 있고, 이러한 사정에 비추어 보면 화양건업의 변제자력을 넘는 부분에 대해서까지 원고가 정당한 사유 없이 공사대금 등의 회수를 지연하였다고 보기 어렵다.",
-   "class": "lower"
+   "class": "judgment"
   },
   {
    "id": "s33",
@@ -291,14 +291,14 @@
     "src": "s33",
     "quote": "업무무관 가지급금에 관한 법리를 오해하여 필요한 심리를 다하지 아니함으로써"
    },
-   "status": "proved",
-   "goal": "¬ AdvanceExcluded w",
-   "proof": "intro h\nexact h.2.2 ha.a1",
+   "status": "unproved",
    "model": "delayJustified := True",
    "note": "결론은 화양건업의 변제자력을 넘는 부분에 한한다. 변제자력 안의 부분은 대법원이 판단하지 않았다.",
    "doctrines_used": [
     "delayed_collection"
    ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 변제자력을 넘는 부분의 회수지연에 정당한 사유가 있는지였다. 그 판단(\"정당한 사유 없이 지연하였다고 보기 어렵다\")을 전제로 받으면 목표 ¬AdvanceExcluded와 같은 말이 된다(순환). 변제자력 사실에서 정당한 사유를 판정하는 규칙이 없다.",
    "same_case_doctrine": [
     "delayed_collection"
    ]

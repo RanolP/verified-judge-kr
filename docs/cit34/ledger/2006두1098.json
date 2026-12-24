@@ -404,10 +404,10 @@
     "src": "s36",
     "quote": "원고의 이 사건 채권은 1995 사업연도의 대손금에 해당한다고 할 것이다"
    },
-   "status": "proved",
-   "goal": "LossBody w",
-   "proof": "refine ⟨?_, Or.inr hf.f2⟩\nsimp only [GroundMet, hf.f1]\nexact ha.a1",
+   "status": "unproved",
    "model": "ground := .insolvency\nbooked := true\nconfirmedUncollectible := True",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 1995 사업연도에 사업폐지로 회수불능이 객관적으로 확정되었는지였다. \"회수가 객관적으로 불가능하였다\"를 전제로 받으면 남는 것은 계상 연도뿐이라 순환이다. 폐업 상태·자산 없음·선순위 근저당(s34~s36)에서 확정을 판정하는 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

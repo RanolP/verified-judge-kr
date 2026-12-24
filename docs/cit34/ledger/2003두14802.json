@@ -228,11 +228,11 @@
     "src": "s16",
     "quote": "대손금에 관한 법리를 오해하여 판결에 영향을 미친 위법"
    },
-   "status": "proved",
-   "goal": "¬ LossDeductible w",
-   "proof": "intro h\nhave hg := h.2.2.2.2.2.1\nsimp [GroundMet, hf.f1] at hg\nexact ha.a1 hg",
+   "status": "unproved",
    "model": "ground := .insolvency\nconfirmedUncollectible := False",
    "note": "익금산입(권리 확정) 쟁점이라 대손금으로 공제할 수 없다는 것까지를 목표로 했다. 정리계획인가결정 유형(청구권 소멸형)은 s15가 분할상환을 말할 뿐이라 ground로 삼지 않았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 1998. 3. 31. 결산 당시 리스료가 익금으로 성숙·확정되었는지였다. 규칙에 익금의 확정 규칙이 없다. 법원 판단의 핵심인 \"객관적으로 회수불능이 아니다\"를 전제로 받아 대손 불인정을 끌면 순환이고, 익금 귀속은 가르지 못한다.",
    "same_case_doctrine": []
   }
  ]

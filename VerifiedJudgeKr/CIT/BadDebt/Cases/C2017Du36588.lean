@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세처분(대손 부인·익금산입·충당금 부인)이 적법하다
 [s14] 원문: "피합병법인의 합병등기일이 속하는 사업연도의 손금으로 산입하여야 한다는 취지로 판단한 것은 정당하고"
+
+**미증명** (no_facts): 영 제62조 제4항·제19조의2 제4항은 2007. 2. 28. 이후 합병분에 적용되는데 판결문에 합병일(합병등기일)을 적은 문장이 없다. 합병 당시 회수불능이 확정되었다는 판단과 승계 사실은 옮겼다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -28,25 +30,22 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "씨앤우방으로부터 이를 인수하여 대손금으로 손금에 산입하였다" -/
   f1 : w.succeededByMerger = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "이 사건 합병 당시 이미 객관적으로 확정되었으므로" -/
   a1 : w.confirmedBeforeMerger
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LossDeductible w := by
-  intro h
-  exact h.2.2.2.1 ⟨hf.f1, ha.a1⟩
-
-#assert_no_extra_axioms holding
+  /-- [s14] 원문: "법인세법 시행령 제19조의2 제1항 제8호" -/
+  a2 : w.ground = .insolvency
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     succeededByMerger := true
-    confirmedBeforeMerger := True }
+    confirmedBeforeMerger := True
+    ground := .insolvency }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
