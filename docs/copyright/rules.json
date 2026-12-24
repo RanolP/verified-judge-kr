@@ -11,7 +11,8 @@
    "Infringes w",
    "UnlawfulAct w",
    "Infringes w ∧ CanAssert w",
-   "Infringes w ∧ TemporaryCopyExemptionInapplicable w"
+   "Infringes w ∧ TemporaryCopyExemptionInapplicable w",
+   "Infringes w ∧ NotExhausted w"
   ],
   "noInfringe": [
    "NotInfringes w"
@@ -93,6 +94,9 @@
   "aidingByLink": [
    "AidingByLink w"
   ],
+  "consentIrrevocable": [
+   "ConsentNotRevocable w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -138,6 +142,7 @@
   "notAcquirer": "취득 복제물 업무상 사용 간주침해 불성립",
   "falseAttribution": "저작자 허위표시 공표죄 성립",
   "aidingByLink": "링크에 의한 방조 성립",
+  "consentIrrevocable": "공표 동의 철회 불가",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -168,7 +173,10 @@
   "ramCopyHasOwnEconomicValue",
   "licensePremisedOnProtection",
   "ramCopyHasIndependentValueHere",
-  "manageControlFeasible"
+  "manageControlFeasible",
+  "designFeeLargelyPaid",
+  "stoppingCausesGreatLoss",
+  "completedPartBenefitsOwner"
  ],
  "rule_predicates": [
   "AidingByLink",
@@ -178,6 +186,7 @@
   "CanAssert",
   "CommunicationToPublic",
   "ComplaintInvalid",
+  "ConsentNotRevocable",
   "ExcludedFromComparison",
   "Facilitates",
   "FalseAttributionPublication",
@@ -186,6 +195,7 @@
   "IsReproduction",
   "JointAuthors",
   "LacksStanding",
+  "LicenseRetained",
   "NoExhibitionInfringement",
   "NoFalseAttributionPublication",
   "NoGeneralFairUse",
@@ -198,6 +208,7 @@
   "NotAcquiredCopyUse",
   "NotAidingByLink",
   "NotDistribution",
+  "NotExhausted",
   "NotInfringes",
   "NotJointWork",
   "NotSimilar",
@@ -470,6 +481,25 @@
    "sources": [
     "2017도19025",
     "2016도8040"
+   ]
+  },
+  "retained_design_license": {
+   "text": "설계계약이 해소되어도 일정 요건에서 설계도서 이용권은 건축주에게 유보된다",
+   "sources": [
+    "99마7466",
+    "2020다240304"
+   ]
+  },
+  "exhaustion_direct_import": {
+   "text": "외국에서 거래에 제공되지 않고 곧바로 수입되면 제20조 단서로 소진을 판단한다",
+   "sources": [
+    "2020도17863"
+   ]
+  },
+  "publish_consent_irrevocable": {
+   "text": "공표에 동의한 것으로 추정되면 동의를 철회할 수 없다",
+   "sources": [
+    "99마7466"
    ]
   },
   "publication_needs_distribution": {

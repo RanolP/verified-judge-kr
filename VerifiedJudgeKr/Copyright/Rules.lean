@@ -175,6 +175,20 @@ structure World where
   publishedByOthersWithoutDefendant : Prop
   -- 인쇄해 창고에 넣은 직후 압수되어 시중에 출고되지 않았다
   copiedButNeverReleased : Prop
+  -- 권리를 주장하는 쪽이 자기 기획과 비용부담으로 음반을 제작했다
+  claimantProducedRecording : Prop
+  -- 음원 파일을 외장 저장장치에 내려받았다
+  downloadedRecording : Prop
+  -- 설계도서가 완성되어 건축주에게 교부(작성·제공)되었다
+  designsDelivered : Prop
+  -- 설계도서에 따른 건축공사가 상당한 정도로 진척되었다(진척 정도를 수치로 인정한 경우)
+  constructionAdvanced : Prop
+  -- 국내 수입자에게 판 사람은 외국 안에서만 판매할 수 있는 이용허락을 받았다
+  sellerLicensedOnlyAbroad : Prop
+  -- 그 물건은 외국에서 거래에 제공되지 않고 곧바로 국내로 수입되어 처분권이 넘어갔다
+  soldIntoKoreaDirectly : Prop
+  -- 아직 만들지 않았거나 공표하지 않은 저작물의 모든 권리를 상대방에게 귀속시키기로 약정했다
+  rightsAssignedBeforePublication : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -230,6 +244,12 @@ structure World where
   ramCopyHasIndependentValueHere : Prop
   -- 그 게시물을 기술적·경제적으로 관리·통제할 수 있었다
   manageControlFeasible : Prop
+  -- 설계비 중 상당 부분이 지급되었다
+  designFeeLargelyPaid : Prop
+  -- 공사를 중단하면 중대한 사회적·경제적 손실이 생긴다
+  stoppingCausesGreatLoss : Prop
+  -- 완성된 부분이 건축주에게 이익이 된다
+  completedPartBenefitsOwner : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -338,6 +358,16 @@ def World.base : World where
   postedInfringingLinksForProfit := False
   publishedByOthersWithoutDefendant := False
   copiedButNeverReleased := False
+  claimantProducedRecording := False
+  downloadedRecording := False
+  designsDelivered := False
+  constructionAdvanced := False
+  sellerLicensedOnlyAbroad := False
+  soldIntoKoreaDirectly := False
+  rightsAssignedBeforePublication := False
+  designFeeLargelyPaid := False
+  stoppingCausesGreatLoss := False
+  completedPartBenefitsOwner := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -367,6 +397,8 @@ inductive HasRight (w : World) : Prop
   | undisputed : w.holderUndisputed → HasRight w
   /-- 신탁이 끝나 권리가 위탁자에게 돌아왔다(2011다101148). -/
   | reverted : w.trustTerminated → HasRight w
+  /-- 음반을 최초로 전체적으로 기획하고 책임지고 제작한 사람은 음반제작자의 저작인접권을 가진다. -/
+  | phonogramProducer : w.claimantProducedRecording → HasRight w
 
 inductive NoRight (w : World) : Prop
   /-- 저작자는 창작한 자(제2조 제2호), 업무상저작물은 법인 등의 업무에 종사하는 자가 작성해야 한다
@@ -407,6 +439,7 @@ inductive Uses (w : World) : Prop
   | temporaryRam : w.ramCopyMadeByRunning → Uses w
   /-- 도안·도면의 저작물을 입체 조형물로 다시 제작하는 것은 복제다(제2조 제22호, 2016도15974). -/
   | sculpture : w.madeSculptureFromDrawing → Uses w
+  | downloaded : w.downloadedRecording → Uses w
 
 /-! ## 허락 -/
 
@@ -623,6 +656,20 @@ inductive AidingByLink (w : World) : Prop
   | commercialLinking : w.principalInfringementOngoing → w.knewInfringementWhileLinking →
       w.postedInfringingLinksForProfit → AidingByLink w
 
+/-- 설계계약이 해소되어도 건축주에게 설계도서 이용권이 남는 경우(99마7466). 다섯 요건이 모두 필요하다. -/
+inductive LicenseRetained (w : World) : Prop
+  | buildingDesign : w.designsDelivered → w.designFeeLargelyPaid → w.constructionAdvanced →
+      w.stoppingCausesGreatLoss → w.completedPartBenefitsOwner → LicenseRetained w
+
+/-- 배포권이 소진되지 않은 경우. 외국에서 거래에 제공되지 않고 곧바로 수입되었고, 판 사람의 허락 범위가 외국에 한정된다
+    (저작권법 제20조 단서, 2020도17863). -/
+inductive NotExhausted (w : World) : Prop
+  | beyondTerritory : w.sellerLicensedOnlyAbroad → w.soldIntoKoreaDirectly → NotExhausted w
+
+/-- 공표 동의를 철회할 수 없는 경우(저작권법 제11조 제2항의 추정, 99마7466). -/
+inductive ConsentNotRevocable (w : World) : Prop
+  | assignedUnpublished : w.rightsAssignedBeforePublication → ConsentNotRevocable w
+
 /-! ## 결론 -/
 
 /-- 침해의 본문 요건: 보호 대상, 권리, 이용행위, 무권한. -/
@@ -649,6 +696,7 @@ inductive NotInfringes (w : World) : Prop
   침해이면 그렇지 않다(2015다1017, 제35조의2). -/
   | temporaryCopy : w.ramCopyInNormalRun → ¬ w.ramCopyHasOwnEconomicValue → w.copyMadeWithHolderPermission →
       NotInfringes w
+  | retainedLicense : LicenseRetained w → NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop
