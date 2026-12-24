@@ -167,7 +167,8 @@
      "name": "f1",
      "src": "s20",
      "quote": "과세예고통지가 있은 시점은 2022. 5. 2.이었는데",
-     "prop": "∃ d, w.dispDate = some d ∧ 20220502 ≤ d"
+     "prop": "∃ d, w.dispDate = some d ∧ 20220502 ≤ d",
+     "note": "처분일은 '과세예고통지를 하고 1주일 만에'(s20)라 통지일 이후라는 하한만 적었다"
     },
     {
      "name": "f2",
@@ -187,7 +188,8 @@
      "name": "a1",
      "src": "s20",
      "quote": "별다른 이유 없이 후속 절차를 지연시킨 것으로 보일 뿐 과세예고통지가 늦어질 수밖에 없었던 정당한 사유가 증명되었다고 볼 수 없다",
-     "prop": "¬ w.noFaultReason"
+     "prop": "¬ w.noFaultReason",
+     "note": "원심 판단. 수긍: s21"
     }
    ],
    "goal": "WaitDefect w",

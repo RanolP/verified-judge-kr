@@ -203,25 +203,29 @@
      "name": "a1",
      "src": "s23",
      "quote": "원고가 세법이 정하는 신고 등 각종 납세협력의무를 이행하지 아니하였다고 인정할 아무런 증거가 없고",
-     "prop": "¬ w.selHeld .cooperationBreach"
+     "prop": "¬ w.selHeld .cooperationBreach",
+     "note": "원심 판단. 수긍: s24, s20"
     },
     {
      "name": "a2",
      "src": "s23",
      "quote": "원고의 신고내용 자체에 탈루나 오류의 혐의를 인정할 만한 명백한 자료를 갖고 있지 아니하였으며",
-     "prop": "¬ w.selHeld .clearMaterial"
+     "prop": "¬ w.selHeld .clearMaterial",
+     "note": "원심 판단. 수긍: s24, s20"
     },
     {
      "name": "a3",
      "src": "s23",
      "quote": "원고의 신고내용에 대한 성실도 분석결과 불성실혐의가 있다고 볼 수도 없고",
-     "prop": "¬ w.selHeld .diligenceAnalysis"
+     "prop": "¬ w.selHeld .diligenceAnalysis",
+     "note": "원심 판단. 수긍: s24, s20"
     },
     {
      "name": "a4",
      "src": "s23",
      "quote": "과세관청의 조사결정에 의하여 과세표준과 세액이 확정되는 세목이 아니라는 등의 이유로",
-     "prop": "¬ w.selHeld .decidedTax"
+     "prop": "¬ w.selHeld .decidedTax",
+     "note": "원심 판단. 수긍: s24, s20"
     }
    ],
    "goal": "SelectionDefect w",

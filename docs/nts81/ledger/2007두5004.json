@@ -347,13 +347,15 @@
      "name": "f1",
      "src": "s47",
      "quote": "직접·간접의 자료를 수집하는 행위에는 이르지 아니한 채",
-     "prop": "w.priorCollected = some false"
+     "prop": "w.priorCollected = some false",
+     "note": "1999. 6.의 세액 없음 결정. 수긍: s48"
     },
     {
      "name": "f2",
      "src": "s47",
-     "quote": "세무조사에까지는 나아가지 않았으므로",
-     "prop": "w.priorFormalAudit = false"
+     "quote": "세무조사의 사전통지만 한 채",
+     "prop": "w.priorCollected = some false",
+     "note": "2000. 10.의 앞선 행위. f1은 1999. 6.의 행위다. 수긍: s48"
     }
    ],
    "assessments": [],

@@ -27,8 +27,8 @@ namespace I3
 structure Findings (w : World) : Prop where
   /-- [s47] 원문: "직접·간접의 자료를 수집하는 행위에는 이르지 아니한 채" -/
   f1 : w.priorCollected = some false
-  /-- [s47] 원문: "세무조사에까지는 나아가지 않았으므로" -/
-  f2 : w.priorFormalAudit = false
+  /-- [s47] 원문: "세무조사의 사전통지만 한 채" -/
+  f2 : w.priorCollected = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ ReauditDefect w := by
   refine not_reaudit_of_not_prior w (fun h => ?_)
