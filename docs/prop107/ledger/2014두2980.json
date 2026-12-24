@@ -221,12 +221,26 @@
     "src": "s26",
     "quote": "원심의 이러한 판단은 정당하고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s18",
+     "quote": "2007년분부터 2012년분까지의 재산세",
+     "prop": "20070101 ≤ w.taxDate ∧ w.taxDate ≤ 20121231"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "재건축조합인 원고",
+     "prop": "w.holding = some .unionForMemberUnits"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 조합이 \"일시 관리하는 자\"인지다. 원심의 \"잠정적으로 관리하고 있을 따름\"을 전제로 받으면 결론과 같고, 일시 관리를 원자 사실로 가르는 법리가 없다.",
+   "model": "taxDate := 20080601\nholding := some .unionForMemberUnits",
    "same_case_doctrine": []
   }
  ]

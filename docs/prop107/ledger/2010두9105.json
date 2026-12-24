@@ -147,12 +147,26 @@
     "src": "s13",
     "quote": "사실상 소유자에 해당한다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "2005년도 내지 2007년도 각 종합부동산세",
+     "prop": "20050101 ≤ w.taxDate ∧ w.taxDate ≤ 20071231"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "이 사건 토지는",
+     "prop": "w.kind = some .land"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "원인무효 등기 명의자가 점유·사용하는 동안에도 소유자로서 권능 행사 여부와 관계없이 진정 소유자가 사실상 소유자라는 명제가 이 사건 적용 문단에만 있고 일반 법리로 적혀 있지 않다. 진정 소유자 확정을 곧 사실상 소유로 받는 규칙을 만들지 않았다.",
+   "model": "taxDate := 20060601\nkind := some .land",
    "same_case_doctrine": []
   }
  ]

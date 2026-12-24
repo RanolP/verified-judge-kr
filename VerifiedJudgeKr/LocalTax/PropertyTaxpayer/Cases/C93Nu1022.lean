@@ -63,6 +63,24 @@ namespace I2
 **미증명** (rule_gap): 체비지예정지를 일시 관리하는 시행자가 "사용자"가 아니라는 것은 이 사건 적용 문장에만 있다. 일반 법리(소유 귀속 분쟁·소유자 행방불명)를 쓰려면 분쟁·행방불명이 없다는 사실이 있어야 하는데 판결문에 없다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s34] 원문: "과세기준일인 1991. 6. 1." -/
+  f1 : w.taxDate = 19910601
+  /-- [s34] 원문: "이 사건 토지는 시행자가 제3자에게 이를 처분하지 아니한 상태에서 관리하고 있고" -/
+  f2 : w.holding = some .reservedLandOperator
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    taxDate := 19910601
+    holding := some .reservedLandOperator }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I2
 
 end VJK.LocalTax.PropertyTaxpayer.Cases.C93Nu1022

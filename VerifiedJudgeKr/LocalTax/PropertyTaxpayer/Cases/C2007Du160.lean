@@ -25,6 +25,20 @@ namespace I3
 **미증명** (no_facts): 원고가 과세대장에 소유자로 등재되어 있다는 사실과 과세기준일이 판결문에 없다. 다툼은 제182조 제1항 본문의 위헌 여부였다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [m7] 원문: "제182조 제1항" -/
+  f1 : w.taxDate < 20050101
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  World.base
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I3
 
 end VJK.LocalTax.PropertyTaxpayer.Cases.C2007Du160

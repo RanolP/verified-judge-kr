@@ -25,6 +25,31 @@ namespace I2
 **미증명** (no_facts): 원고가 지분을 승계취득하지 않았다는 적극적 사실(대금 미지급, 승계 약정 부존재 등)이 없다. 판결은 "인정할 만한 자료가 발견되지 아니하므로"라고 했고 이를 반대 사실로 바꾸지 않는다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [m6] 원문: "제182조" -/
+  f1 : w.taxDate < 20050101
+  /-- [s22] 원문: "1/2지분의 소유자로 등재되어 있지 않았음" -/
+  f2 : w.inLedger = some false
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ LedgerTaxable w := by
+  intro h
+  have g := h.2.1
+  rw [hf.f2] at g; simp at g
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    inLedger := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I2
 
 end VJK.LocalTax.PropertyTaxpayer.Cases.C2005Du2261

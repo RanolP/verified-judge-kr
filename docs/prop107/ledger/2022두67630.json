@@ -187,12 +187,26 @@
     "src": "s26",
     "quote": "원고들이 이 사건 각 부동산에 관하여 실질적인 위탁자 지위에서 재산세 등 납세의무를 부담한다고 본 원심의 판단이 정당한 이상"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "과세기준일인 2021. 6. 1.",
+     "prop": "w.taxDate = 20210601"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "소유권이전등기 및 신탁등기를 마쳐 주었다",
+     "prop": "w.trustRegistered = some true"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "위탁자 지위 이전이 가장행위인지가 다툼이다. 판결의 법리는 \"가장행위로 볼 특별한 사정\"의 요건을 적지 않아, 원심의 \"가장행위에 해당한다\"를 전제로 받으면 결론과 같다.",
+   "model": "taxDate := 20210601\ntrustRegistered := some true",
    "same_case_doctrine": []
   },
   {

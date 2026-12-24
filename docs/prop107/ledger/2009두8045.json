@@ -112,12 +112,20 @@
     "src": "s12",
     "quote": "원심으로서는 이 사건 각 부동산과 관련된 철도건설사업이 2007. 6. 1. 이전에 완공되었거나 단위사업이 끝나 공용이 개시되었는지 여부를 심리하여"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "과세기준일인 2007. 6. 1.",
+     "prop": "w.taxDate = 20070601"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "완공 또는 단위사업 종료로 공용이 개시되었는지를 원심이 심리하지 않았다고 하여 파기환송했다. 납세의무자를 정하지 않았다.",
+   "model": "taxDate := 20070601",
    "same_case_doctrine": []
   }
  ]

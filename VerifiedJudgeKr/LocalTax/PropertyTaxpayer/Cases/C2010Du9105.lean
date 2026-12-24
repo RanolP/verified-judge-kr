@@ -25,6 +25,24 @@ namespace I1
 **미증명** (rule_gap): 원인무효 등기 명의자가 점유·사용하는 동안에도 소유자로서 권능 행사 여부와 관계없이 진정 소유자가 사실상 소유자라는 명제가 이 사건 적용 문단에만 있고 일반 법리로 적혀 있지 않다. 진정 소유자 확정을 곧 사실상 소유로 받는 규칙을 만들지 않았다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "2005년도 내지 2007년도 각 종합부동산세" -/
+  f1 : 20050101 ≤ w.taxDate ∧ w.taxDate ≤ 20071231
+  /-- [s12] 원문: "이 사건 토지는" -/
+  f2 : w.kind = some .land
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    taxDate := 20060601
+    kind := some .land }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 end VJK.LocalTax.PropertyTaxpayer.Cases.C2010Du9105

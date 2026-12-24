@@ -202,12 +202,30 @@
     "src": "s25",
     "quote": "원고가 이 사건 각 과세기준일 현재 위 지분에 대한 사실상의 소유자라고 할 수는 없다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m6",
+     "quote": "제182조",
+     "prop": "w.taxDate < 20050101"
+    },
+    {
+     "name": "f2",
+     "src": "s22",
+     "quote": "1/2지분의 소유자로 등재되어 있지 않았음",
+     "prop": "w.inLedger = some false"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "원고가 지분을 승계취득하지 않았다는 적극적 사실(대금 미지급, 승계 약정 부존재 등)이 없다. 판결은 \"인정할 만한 자료가 발견되지 아니하므로\"라고 했고 이를 반대 사실로 바꾸지 않는다.",
+   "model": "inLedger := some false",
+   "partial": {
+    "goal": "¬ LedgerTaxable w",
+    "proof": "intro h\nhave g := h.2.1\nrw [hf.f2] at g; simp at g"
+   },
    "same_case_doctrine": []
   }
  ]

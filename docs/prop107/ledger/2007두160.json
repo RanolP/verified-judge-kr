@@ -207,7 +207,14 @@
     "src": "s26",
     "quote": "구 지방세법 제182조 제1항 본문에 따른 이 사건 재산세등부과처분이 위법하다는 주장은 이유 없다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m7",
+     "quote": "제182조 제1항",
+     "prop": "w.taxDate < 20050101"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",

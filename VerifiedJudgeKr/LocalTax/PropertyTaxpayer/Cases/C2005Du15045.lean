@@ -25,6 +25,21 @@ namespace I1
 **미증명** (rule_gap): 무상양여계약을 체결하고 소유권이전청구권 가등기를 마친 사람이 사실상 소유자가 되는 일반 규칙이 판결문에 없다. 판결은 사실 적용 문장에서 사용·수익·처분권이 원고에게 있다고 판단했고, 그 판단을 전제로 받으면 결론과 같다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s8] 원문: "납세기준일인 2003. 6. 1." -/
+  f1 : w.taxDate = 20030601
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    taxDate := 20030601 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 end VJK.LocalTax.PropertyTaxpayer.Cases.C2005Du15045

@@ -25,6 +25,21 @@ namespace I1
 **미증명** (no_facts): 소유권 귀속 자체의 분쟁이나 공부상 소유자의 행방불명이 없다는 사실이 판결문에 없다. 분양회사의 원시취득은 이 사건 적용 판단이고, 그것만 전제로 받으면 결론과 거의 같다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 각 아파트에 입주하였다" -/
+  f1 : w.uses = some true
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    uses := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 end VJK.LocalTax.PropertyTaxpayer.Cases.C99Du5580

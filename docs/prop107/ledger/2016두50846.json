@@ -232,12 +232,26 @@
     "src": "s36",
     "quote": "신탁관계가"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s30",
+     "quote": "과세기준일인 2013. 6. 1.",
+     "prop": "w.taxDate = 20130601"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "각 소유권이전등기와 신탁등기를 마쳤다",
+     "prop": "w.trustRegistered = some true"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "판결은 원고 앞 소유권이전등기가 없어 원고와 조합원 사이에 신탁관계가 없다고만 했고(합산 단위 다툼), 원고가 어떤 갈래로 납세의무자인지는 원심의 \"실질적 위탁자\"에 기댄다. 실질적 위탁자를 납세의무자로 하는 규칙이 조문에도 판결문 일반 법리에도 없다.",
+   "model": "taxDate := 20130601\ntrustRegistered := some true",
    "same_case_doctrine": []
   }
  ]

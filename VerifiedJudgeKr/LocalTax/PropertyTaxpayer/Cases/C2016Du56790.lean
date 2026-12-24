@@ -25,6 +25,21 @@ namespace I1
 **미증명** (rule_gap): 환지예정지의 종전 토지 소유자가 사실상 소유자라는 명제가 원심 판단과 "오해한 잘못이 없다"는 적용 문장에만 있다. 이 판결 자체의 일반 법리로 적혀 있지 않고, 뒤 판결(2023두30529)의 정리를 당겨 쓰지 않았다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s16] 원문: "2014년도 재산세와 지방교육세를 부과" -/
+  f1 : 20140101 ≤ w.taxDate ∧ w.taxDate ≤ 20141231
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    taxDate := 20140601 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 end VJK.LocalTax.PropertyTaxpayer.Cases.C2016Du56790

@@ -166,7 +166,8 @@
      "name": "a1",
      "src": "s15",
      "quote": "이 사건 토지는 농업생산기반시설 등에 해당하지 아니하여",
-     "prop": "¬ w.publicFacility"
+     "prop": "¬ w.publicFacility",
+     "note": "원심 평가. 대법원이 s20에서 수긍함"
     }
    ],
    "doctrines_used": [

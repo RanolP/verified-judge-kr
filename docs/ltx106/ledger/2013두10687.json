@@ -121,7 +121,8 @@
      "name": "a1",
      "src": "s12",
      "quote": "한국토지공사가 이 사건 토지를 임대한 후 매각할 예정이었다고 할 수 없어",
-     "prop": "¬ w.saleAfterLease"
+     "prop": "¬ w.saleAfterLease",
+     "note": "원심 평가. 대법원이 s13에서 수긍함"
     }
    ],
    "doctrines_used": [

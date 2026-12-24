@@ -61,6 +61,24 @@ namespace I2
 **미증명** (rule_gap): 다툼은 조합이 "일시 관리하는 자"인지다. 원심의 "잠정적으로 관리하고 있을 따름"을 전제로 받으면 결론과 같고, 일시 관리를 원자 사실로 가르는 법리가 없다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s18] 원문: "2007년분부터 2012년분까지의 재산세" -/
+  f1 : 20070101 ≤ w.taxDate ∧ w.taxDate ≤ 20121231
+  /-- [s15] 원문: "재건축조합인 원고" -/
+  f2 : w.holding = some .unionForMemberUnits
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    taxDate := 20080601
+    holding := some .unionForMemberUnits }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I2
 
 end VJK.LocalTax.PropertyTaxpayer.Cases.C2014Du2980
