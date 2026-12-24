@@ -124,6 +124,12 @@ inductive Activity
   | landReallocation
   /-- 인삼제품 검사업무를 하였다. -/
   | productInspection
+  /-- 공중전화 이용자에게 통화용역을 직접 공급하였다(체신부). -/
+  | publicPhoneCall
+  /-- 공중전화기·통화실을 설치·보수하고 요금을 거두어 체신관서에 관리용역을 공급하였다. -/
+  | publicPhoneMaintenance
+  /-- 운동기구·샤워시설을 이용하게 하였다. -/
+  | facilityUse
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -215,6 +221,10 @@ structure World where
   freeOfCharge : Bool := false
   /-- 일시적으로 공급한다. -/
   temporarily : Bool := false
+  /-- 시행규칙 별표 1 구분 12의 품목(김치·젓갈류 등)이다. -/
+  brinedListItem : Bool := false
+  /-- [평가] 소비자가 바로 먹을 수 있는 포장이 아니라 운반·보관만을 위한 포장이다. -/
+  transportPackagingOnly : Prop := False
 
 def World.base : World := {}
 
@@ -340,10 +350,21 @@ def PublicOrgExempt (w : World) : Prop :=
 /-- 열거된 단체 가운데 이 영역의 판결에서 다툰 것만 옮겼다. -/
 def ListedGovAgent (w : World) : Prop := w.orgKind = some .ginsengGrowersCoop
 
+/-! ## 법 제12조 제1항 제8호: 공중전화 -/
+
+/-- [법리 83누616] 체신부가 이용자에게 직접 공급하는 사용(통화)용역만이다. -/
+def PublicPhoneExempt (w : World) : Prop := w.activity = .publicPhoneCall
+
+/-! ## 별표 1 구분 12: 김치·젓갈류 등 -/
+
+/-- 관입·병입 등으로 포장한 것은 제외한다. [법리 84누478] 제외되는 것은 소비자가 바로 먹을 수 있게 한 포장이다. -/
+def BrinedFoodExempt (w : World) : Prop :=
+  w.activity = .goodsSale ∧ w.brinedListItem = true ∧ w.transportPackagingOnly
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w

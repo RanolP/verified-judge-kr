@@ -22,7 +22,8 @@
    "¬ GovernmentSupply w",
    "¬ MedicalExempt w ∧ ¬ Incidental w",
    "¬ MedicalExempt w",
-   "¬ ListedGovAgent w"
+   "¬ ListedGovAgent w",
+   "¬ PublicPhoneExempt w ∧ ¬ Incidental w"
   ],
   "undetermined": []
  },
@@ -38,7 +39,8 @@
   "¬ GovernmentSupply w",
   "¬ MedicalExempt w ∧ ¬ Incidental w",
   "¬ MedicalExempt w",
-  "¬ ListedGovAgent w"
+  "¬ ListedGovAgent w",
+  "¬ PublicPhoneExempt w ∧ ¬ Incidental w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -56,7 +58,8 @@
   "hazardousWithoutExpert",
   "natureUnchanged",
   "independentCapacity",
-  "publicInterest"
+  "publicInterest",
+  "transportPackagingOnly"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -82,7 +85,9 @@
   "OccasionalService",
   "BookExempt",
   "PublicOrgExempt",
-  "ListedGovAgent"
+  "ListedGovAgent",
+  "PublicPhoneExempt",
+  "BrinedFoodExempt"
  ],
  "doctrines": {
   "incidentalOwnMain": {
@@ -184,6 +189,26 @@
    "text": "도서를 인쇄·제책하고 판매하는 출판은 사업자등록 유무와 관계없이 면세다",
    "sources": [
     "83누172"
+   ]
+  },
+  "phoneCallOnly": {
+   "text": "면세 공중전화용역은 체신부가 이용자에게 직접 공급하는 사용용역만이고 전 단계의 관리용역은 아니며, 내용과 공급주체가 다르면 부수용역도 아니다",
+   "sources": [
+    "83누616",
+    "84누614",
+    "85누757"
+   ]
+  },
+  "registrationSuffices": {
+   "text": "교육시설관련법이 등록만 요구하는 강습소는 등록으로 시행령 제30조의 요건을 갖춘다",
+   "sources": [
+    "84누391"
+   ]
+  },
+  "transportPacking": {
+   "text": "시행령의 포장은 소비자가 바로 식용에 공할 수 있는 정도에 이르지 않는 운반·보관용 포장을 말한다",
+   "sources": [
+    "84누478"
    ]
   }
  },
