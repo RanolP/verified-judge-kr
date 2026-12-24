@@ -162,14 +162,14 @@
      "name": "f5",
      "src": "s12",
      "quote": "국내에는 등록되지 아니하고 국외에서만 등록된 특허권의 사용대가",
-     "prop": "w.object = .right"
+     "prop": "w.object = .patent"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "territorial_patent"
    ],
-   "model": "lawBefore := some 10423\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .right",
+   "model": "lawBefore := some 10423\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s18",
     "quote": "원고의 경정청구를 거부한 이 사건 처분이 위법하다고 본 것은 결과적으로 정당"

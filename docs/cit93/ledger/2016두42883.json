@@ -236,14 +236,14 @@
      "name": "f5",
      "src": "s22",
      "quote": "특허권의 사용료",
-     "prop": "w.object = .right"
+     "prop": "w.object = .patent"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "territorial_patent"
    ],
-   "model": "lawBefore := some 10423\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .right",
+   "model": "lawBefore := some 10423\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s22",
     "quote": "나머지 사용료에 대응하는 부분은 위법하다고 판단한 것은 정당"

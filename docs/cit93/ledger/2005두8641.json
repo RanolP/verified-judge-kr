@@ -112,14 +112,14 @@
      "name": "f5",
      "src": "s10",
      "quote": "I.P. Global이 특허실시권을 보유하고 있는 이 사건 특허기술",
-     "prop": "w.object = .right"
+     "prop": "w.object = .patent"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "territorial_patent"
    ],
-   "model": "lawBefore := some 7005\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .right",
+   "model": "lawBefore := some 7005\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 사실인정 및 판단은 정당하고"

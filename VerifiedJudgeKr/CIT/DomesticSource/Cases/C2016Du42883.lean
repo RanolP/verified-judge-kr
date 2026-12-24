@@ -86,7 +86,7 @@ structure Findings (w : World) : Prop where
   /-- [s22] 원문: "이 사건 사용료" -/
   f4 : w.asserted = .royalty
   /-- [s22] 원문: "특허권의 사용료" -/
-  f5 : w.object = .right
+  f5 : w.object = .patent
 
 theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
   apply not_taxable_of_source
@@ -101,7 +101,7 @@ def model : World :=
     patentUnregisteredInKR := true
     claimed := some .us
     asserted := .royalty
-    object := .right }
+    object := .patent }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

@@ -21,7 +21,8 @@ inductive Category
 
 /-- 사용료의 대상(구 §55① 9호 가·나·다목, §93 8호(구 9호)). -/
 inductive Object
-  | right        -- 가목: 저작권·특허권·상표권 등
+  | right        -- 가목: 저작권·상표권 등(특허권 제외)
+  | patent       -- 가목: 특허권 등 특허기술
   | knowhow      -- 나목: 지식·경험에 관한 정보, 노하우
   | equipment    -- 다목: 기계·설비·장치·용구
   | software     -- 소프트웨어(상품인지 노하우인지가 다투어진다)
@@ -181,7 +182,7 @@ def UsePlaceTreaty (w : World) : Prop := w.claimed = some .us
 사용지 조약 아래에서 어떻게 읽는지가 바로 `PatentView`다. -/
 def UsedInKorea (v : PatentView) (w : World) : Prop :=
   w.usedInKR = true ∧
-    (w.object ≠ .right ∨ v = .factualUse ∨ w.patentUnregisteredInKR = false ∨ ¬ UsePlaceTreaty w)
+    (w.object ≠ .patent ∨ v = .factualUse ∨ w.patentUnregisteredInKR = false ∨ ¬ UsePlaceTreaty w)
 
 /-- [법리] 외국 공급자가 스스로 복제한 소프트웨어를 그대로 수입한 것은, 원시코드 제공·개별 주문 제작·
 사용 기준 대가가 없으면 상품 수입이다(97누4005가 수긍한 원심 기준). -/
@@ -192,7 +193,7 @@ def MerchandiseSoftware (w : World) : Prop :=
 /-- 사용료의 대상이 된다. -/
 def RoyaltyObject (w : World) : Prop :=
   match w.object with
-  | .right => True
+  | .right | .patent => True
   -- 나목. [법리] 노하우는 비공개 기술정보다(94누15653, 97누11065)
   | .knowhow => w.secretInfo ∧ ¬ w.ordinaryService
   -- 다목. 2004. 1. 1.(법률 제7005호)부터 삭제. 삭제는 그 개정을 포함한 판이라고 확인될 때만 적용한다.
@@ -299,7 +300,8 @@ def Relief (s : State) (w : World) : Prop :=
   -- 부동산주식. 한·미는 1999년 상호합의로 소재지국이 과세하므로 넣지 않는다(2015두2611)
   | .realEstateShare => s = .belgium ∨ s = .malaysia
   -- 배당 제한세율
-  | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us ∨ s = .malaysia ∨ s = .luxembourg
+  | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us ∨ s = .malaysia ∨ s = .luxembourg ∨
+      s = .hungary
   -- 이자 제한세율. [법리] 지연손해금은 조약의 이자가 아니다(2014두39784)
   | .interest => w.delayDamages = false
   -- 사용료 면제·제한세율(한·아일랜드 제12조, 한·헝가리 제12조 등)

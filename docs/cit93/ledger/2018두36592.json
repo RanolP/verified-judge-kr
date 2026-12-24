@@ -252,14 +252,14 @@
      "name": "f5",
      "src": "s26",
      "quote": "특허권에 대한 사용료",
-     "prop": "w.object = .right"
+     "prop": "w.object = .patent"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "territorial_patent"
    ],
-   "model": "lawBefore := some 13555\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .right",
+   "model": "lawBefore := some 13555\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s26",
     "quote": "국내원천소득에 해당하지 않는다고 판단한 것은 정당하다"
