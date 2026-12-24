@@ -1,0 +1,123 @@
+{
+ "area": "vat29",
+ "title": "부가가치세 과세표준(공급가액)",
+ "lean_ns": "VJK.VAT.TaxBase",
+ "lean_dir": "VerifiedJudgeKr/VAT/TaxBase",
+ "rules_module": "VerifiedJudgeKr.VAT.TaxBase.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "include": [
+   "Included w"
+  ],
+  "exclude": [
+   "¬ Included w"
+  ],
+  "methodOk": [
+   "MethodAllowed w"
+  ],
+  "methodWrong": [
+   "¬ MethodAllowed w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "MethodAllowed w"
+ ],
+ "conclusion_ko": {
+  "include": "그 금액은 과세표준에 포함된다",
+  "exclude": "그 금액은 과세표준에 포함되지 않는다",
+  "methodOk": "그 산정 방법은 적법하다",
+  "methodWrong": "그 산정 방법은 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "recordShownFalse",
+  "disguisedPrice",
+  "unfairlyLow"
+ ],
+ "rule_predicates": [
+  "Included",
+  "MethodAllowed",
+  "PassThrough",
+  "DiscountExcluded",
+  "LateChargeInBase",
+  "GrantExcluded",
+  "TipExcluded",
+  "MileageRuleInForce"
+ ],
+ "doctrines": {
+  "notConsideration": {
+   "text": "재화·용역의 공급대가가 아닌 위약금·손해배상금은 공급가액이 될 수 없고, 지급 지체에 대한 연체료도 공급과 대가관계가 없다.",
+   "sources": [
+    "81누412",
+    "88누1417"
+   ]
+  },
+  "passThrough": {
+   "text": "사업자가 거래상대방이 부담하는 공공요금 등을 대가와 구분하여 편의상 함께 받아 납부를 대행한 것에 불과하면 과세표준에 포함되지 않는다.",
+   "sources": [
+    "96누13",
+    "2007두9778"
+   ]
+  },
+  "discountAnyTime": {
+   "text": "에누리액은 공급조건에 따라 정해지면 충분하고 발생 시기가 공급시기 전으로 한정되지 않으며, 공급 뒤에 차감되는 금액은 그 사유가 생긴 과세기간의 공급가액에서 뺀다. 공제·차감의 방법에 특별한 제한이 없다.",
+   "sources": [
+    "2001두6586",
+    "2011두8178"
+   ]
+  },
+  "grantNeedsPerformer": {
+   "text": "국고보조금 제외는 사업자가 보조사업의 수행자로서 재화·용역을 공급하고 국고보조금을 받은 경우에 적용된다.",
+   "sources": [
+    "2000두369"
+   ]
+  },
+  "suppliedMaterial": {
+   "text": "거래상대방으로부터 인도받은 원자재 등을 사용하고 제조·가공한 재화를 공급하는 경우 그 원자재 등의 가액은 과세표준에 포함되지 않는다.",
+   "sources": [
+    "89누2332"
+   ]
+  },
+  "clawback": {
+   "text": "약정기간 유지를 조건으로 깎아 준 금액을 중도해지 때 받기로 한 돈은 실질이 공급대가이면 과세표준에 포함된다(그 할인 공급을 한 사업자가 받는 경우).",
+   "sources": [
+    "2017두61119"
+   ]
+  },
+  "mileageDelegation": {
+   "text": "제3자적립 마일리지 보전금액을 공급가액에 넣는 시행령 조항은 2017년 개정 전 법 제29조 제3항 제6호에 근거한 것은 무효이고, 2018. 1. 1. 시행 개정 법에 근거한 것은 유효하다.",
+   "sources": [
+    "2025두33035",
+    "2025두34707"
+   ]
+  },
+  "constructionValue": {
+   "text": "건설용역을 공급하고 금전 외의 대가(사용권 등)를 받은 경우 그 용역의 시가는 공사비 총액이다.",
+   "sources": [
+    "84누465"
+   ]
+  },
+  "separateRecord": {
+   "text": "장부·증빙에 건물 공급가액이 토지 가액과 구분 기재되어 있으면 그 기재에 허위·누락이 인정되지 않는 한 안분계산 규정의 적용대상이 아니다.",
+   "sources": [
+    "86누229",
+    "89누169"
+   ]
+  },
+  "rentFormula": {
+   "text": "토지 임대료를 지상 건물 임대료에 시가표준액 비율을 곱해 계산하는 방식은 합리적인 방법이 아니다.",
+   "sources": [
+    "86누863"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/부가가치세법/법률/제13조/index.tsv",
+  "data/statutes/부가가치세법/법률/제29조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제50조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제62조/index.tsv"
+ ]
+}
