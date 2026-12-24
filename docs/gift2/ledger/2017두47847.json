@@ -211,7 +211,8 @@
      "name": "a1",
      "src": "s14",
      "quote": "50인 이상의 투자자를 상대로 매도의 청약을 하거나 매수의 청약을 권유하려는 ‘매출’ 목적을 가졌다고 보기 어렵다",
-     "prop": "¬ w.resellPurpose"
+     "prop": "¬ w.resellPurpose",
+     "note": "원심 판단. 수긍: s17"
     }
    ],
    "goal": "¬ Holds w .cbOverAllot",
@@ -239,7 +240,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "원심과 상고심은 \"정당한 사유가 없다고 볼 수 없다\"(증명 부족)고만 했다. 이를 정당한 사유가 있다는 사실로 바꾸지 않았고, 특수관계 없음도 따로 적혀 있지 않다.",
+   "unproved_reason": "[전제 불수용] 원심과 상고심은 \"정당한 사유가 없다고 볼 수 없다\"(증명 부족)고만 했다. 이를 정당한 사유가 있다는 사실로 바꾸지 않았고, 특수관계 없음도 따로 적혀 있지 않다.",
    "same_case_doctrine": []
   }
  ]

@@ -238,11 +238,13 @@
    "proof": "refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩\nexact ⟨hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 hf.f4⟩",
    "model": "grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, relatedToCounterparty := True",
    "doctrines_used": [
-    "art42_independent"
+    "art42_independent",
+    "relatedness_at_conversion"
    ],
    "status": "proved",
    "same_case_doctrine": [
-    "art42_independent"
+    "art42_independent",
+    "relatedness_at_conversion"
    ]
   },
   {
@@ -267,9 +269,13 @@
    "goal": "¬ PracticeException w",
    "proof": "exact fun h => h.1 hf.f1",
    "model": "relatedToCounterparty := True",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "relatedness_at_conversion"
+   ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "relatedness_at_conversion"
+   ]
   }
  ]
 }

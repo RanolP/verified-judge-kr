@@ -25,23 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: return_after_year
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "1992. 12. 31. 증여받은 이 사건 임야" -/
-  f1 : w.grounds = [.civil]
-  /-- [s7] 원문: "원고 3이 소외 1로부터 1992. 12. 31. 증여받은 이 사건 임야" -/
-  f2 : w.freeTitle
   /-- [s7] 원문: "1992. 12. 31. 증여받은" -/
-  f3 : w.receivedDate = 19921231
+  f1 : w.receivedDate = 19921231
   /-- [s7] 원문: "1996. 7. 8. 반환하였고" -/
-  f4 : w.returnedDate = some 19960708
+  f2 : w.returnedDate = some 19960708
 
-theorem holding (w : World) (hf : Findings w) : Charged w ∧ ¬ ReturnReliefPossible w := by
-  refine ⟨⟨.civil, by simp [hf.f1], Or.inl hf.f2⟩, ?_⟩
+theorem holding (w : World) (hf : Findings w) : ¬ ReturnReliefPossible w := by
   rintro ⟨_, _, d, hd, hle⟩
-  rw [hf.f4] at hd
+  rw [hf.f2] at hd
   cases hd
-  rw [hf.f3] at hle
+  rw [hf.f1] at hle
   exact absurd hle (by decide)
 
 #assert_no_extra_axioms holding
@@ -49,10 +44,10 @@ theorem holding (w : World) (hf : Findings w) : Charged w ∧ ¬ ReturnReliefPos
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    grounds := [.civil], freeTitle := True, receivedDate := 19921231, returnedDate := some 19960708 }
+    receivedDate := 19921231, returnedDate := some 19960708 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

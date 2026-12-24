@@ -98,6 +98,18 @@
      "src": "s11",
      "quote": "원고가 그 친족으로부터",
      "prop": "w.fromRelative"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "현저히 저렴한 가액의 대가로써 주식을 양수한 이 사건의 경우에는",
+     "prop": "w.grounds = [.relativeCheap]"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "양도인에게 양도소득세가 과세되는지 여부에 관계없이",
+     "prop": "w.reliedTaxPayer = some .otherPerson"
     }
    ],
    "assessments": [
@@ -108,16 +120,16 @@
      "prop": "w.muchLower"
     }
    ],
-   "model": "fromRelative := True, muchLower := True",
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "다툼은 이중과세인데 원고(수증자)에게 소득세가 부과되지 않았다는 사실이 적혀 있지 않다. 저가양수 과세요건만 부분 증명했다.",
-   "partial": {
-    "goal": "Holds w .relativeCheap",
-    "proof": "exact ⟨hf.f1, ha.a1⟩"
-   },
-   "same_case_doctrine": []
+   "model": "grounds := [.relativeCheap], fromRelative := True, muchLower := True, reliedTaxPayer := some .otherPerson",
+   "doctrines_used": [
+    "income_tax_recipient_only"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [
+    "income_tax_recipient_only"
+   ],
+   "goal": "Charged w ∧ ¬ IncomeTaxBar w",
+   "proof": "refine ⟨⟨.relativeCheap, by simp [hf.f2], hf.f1, ha.a1⟩, ?_⟩\nsimp [IncomeTaxBar, hf.f3]"
   }
  ]
 }

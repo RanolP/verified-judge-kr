@@ -48,7 +48,8 @@
   "justifiedByPractice",
   "freeBenefit",
   "graveBetrayal",
-  "contributionUnsettled"
+  "contributionUnsettled",
+  "illegalPoliticalMoney"
  ],
  "rule_predicates": [
   "CivilGift",
@@ -192,6 +193,12 @@
    "text": "전환사채를 주식으로 전환할 당시 특수관계가 있으면 '특수관계인이 아닌 자 간의 거래'가 아니어서 §42③을 적용하지 않는다",
    "sources": [
     "2018두65538"
+   ]
+  },
+  "money_return_political": {
+   "text": "불법정치자금에 증여세를 물리는 때에도 상증세법 §31④의 '금전 제외' 괄호가 적용되어 반환해도 과세한다",
+   "sources": [
+    "2013두7384"
    ]
   }
  },

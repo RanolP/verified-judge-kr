@@ -87,8 +87,8 @@
    "model": "",
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "자녀의 경락잔대금이 부모가 실제 소유한 부동산의 처분대금 등으로 갚은 대출금에서 나왔다는 사실은 있으나, 이를 증여로 보는 일반 추정 법리가 판결문에 없고 \"증여받은 것으로 인정\"은 결론 판단 자체다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[규칙 공백] 자녀의 경락잔대금이 부모가 실제 소유한 부동산의 처분대금 등으로 갚은 대출금에서 나왔다는 사실은 있으나, 이를 증여로 보는 일반 추정 법리가 판결문에 없고 \"증여받은 것으로 인정\"은 결론 판단 자체다.",
    "same_case_doctrine": []
   }
  ]

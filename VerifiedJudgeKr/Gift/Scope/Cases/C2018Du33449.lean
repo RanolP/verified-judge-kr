@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s18] 원문: "투자수익을 얻을 목적으로 이 사건 신주인수권부사채를 취득하였고" -/
+  /-- [s21] 원문: "투자수익을 얻으려는 투자자 지위에서 이 사건 신주인수권부사채를 취득하였다" -/
   a1 : ¬ w.resellPurpose
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .cbOverAllot := by
@@ -65,7 +65,7 @@ namespace I2
 법원의 결론: 과세할 수 없다
 [s40] 원문: "거래의 관행상 정당한 사유가 있으므로"
 
-**미증명** (other): §42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다.
+**미증명** (other): [전제 불수용] §42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다.
 -/
 
 end I2

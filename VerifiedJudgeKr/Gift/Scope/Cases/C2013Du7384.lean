@@ -21,19 +21,24 @@ namespace I1
 
 법원의 결론: 과세할 수 있다(처분을 받아들인다)
 [s25] 원문: "증여세를 부과한 이 사건 처분이 적법하다고 판단한 것은"
+
+이 판결이 스스로 세운 법리로 증명함: money_return_political
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "구 조세특례제한법 제76조 제3항을 적용하여" -/
   f1 : w.grounds = [.politicalMoney]
-  /-- [s23] 원문: "정치자금법 제32조 제1호를 위반하여 정치자금으로 기부받은" -/
-  f2 : w.illegalPoliticalMoney
   /-- [s22] 원문: "합계 32억 1,000만 원의 이 사건 금전을 정치자금으로 기부받은 사실" -/
-  f3 : w.isMoney
+  f2 : w.isMoney
 
-theorem holding (w : World) (hf : Findings w) : Charged w ∧ ¬ ReturnReliefPossible w := by
-  exact ⟨⟨.politicalMoney, by simp [hf.f1], hf.f2⟩, fun h => h.1 hf.f3⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s23] 원문: "정치자금법 제32조 제1호를 위반하여 정치자금으로 기부받은" -/
+  a1 : w.illegalPoliticalMoney
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w ∧ ¬ ReturnReliefPossible w := by
+  exact ⟨⟨.politicalMoney, by simp [hf.f1], ha.a1⟩, fun h => h.1 hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,8 +47,8 @@ def model : World :=
   { World.base with
     grounds := [.politicalMoney], illegalPoliticalMoney := True, isMoney := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

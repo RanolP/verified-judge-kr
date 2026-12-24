@@ -91,32 +91,20 @@
     {
      "name": "f1",
      "src": "s7",
-     "quote": "1992. 12. 31. 증여받은 이 사건 임야",
-     "prop": "w.grounds = [.civil]"
-    },
-    {
-     "name": "f2",
-     "src": "s7",
-     "quote": "원고 3이 소외 1로부터 1992. 12. 31. 증여받은 이 사건 임야",
-     "prop": "w.freeTitle"
-    },
-    {
-     "name": "f3",
-     "src": "s7",
      "quote": "1992. 12. 31. 증여받은",
      "prop": "w.receivedDate = 19921231"
     },
     {
-     "name": "f4",
+     "name": "f2",
      "src": "s7",
      "quote": "1996. 7. 8. 반환하였고",
      "prop": "w.returnedDate = some 19960708"
     }
    ],
    "assessments": [],
-   "goal": "Charged w ∧ ¬ ReturnReliefPossible w",
-   "proof": "refine ⟨⟨.civil, by simp [hf.f1], Or.inl hf.f2⟩, ?_⟩\nrintro ⟨_, _, d, hd, hle⟩\nrw [hf.f4] at hd\ncases hd\nrw [hf.f3] at hle\nexact absurd hle (by decide)",
-   "model": "grounds := [.civil], freeTitle := True, receivedDate := 19921231, returnedDate := some 19960708",
+   "goal": "¬ ReturnReliefPossible w",
+   "proof": "rintro ⟨_, _, d, hd, hle⟩\nrw [hf.f2] at hd\ncases hd\nrw [hf.f1] at hle\nexact absurd hle (by decide)",
+   "model": "receivedDate := 19921231, returnedDate := some 19960708",
    "doctrines_used": [
     "return_after_year"
    ],

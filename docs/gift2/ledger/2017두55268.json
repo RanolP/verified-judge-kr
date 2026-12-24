@@ -238,7 +238,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "상고심이 원심 이유 설시 일부가 적절하지 않다며 결론만 수긍했다. 인수인이 아니라는 원심의 목적 판단을 전제로 쓸 수 없고, 상고심의 자체 판단 이유는 없다.",
+   "unproved_reason": "[전제 불수용] 상고심이 원심 이유 설시 일부가 적절하지 않다며 결론만 수긍했다. 인수인이 아니라는 원심의 목적 판단을 전제로 쓸 수 없고, 상고심의 자체 판단 이유는 없다.",
    "same_case_doctrine": []
   },
   {
@@ -257,7 +257,8 @@
      "name": "a1",
      "src": "s29",
      "quote": "그 자체로 사업상 목적이 있는 거래에 해당한다",
-     "prop": "¬ w.onlyTaxPurpose"
+     "prop": "¬ w.onlyTaxPurpose",
+     "note": "원심 판단. 수긍: s38"
     }
    ],
    "model": "",
@@ -266,7 +267,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "§42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다. 원심은 \"단정하기 어렵다\"고만 했다.",
+   "unproved_reason": "[전제 불수용] §42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다. 원심은 \"단정하기 어렵다\"고만 했다.",
    "partial": {
     "goal": "¬ Holds w .reconstructed",
     "proof": "exact fun h => ha.a1 h.2.1"

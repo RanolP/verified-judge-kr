@@ -282,7 +282,7 @@
      "src": "s16",
      "quote": "단지 이자수익 및 매도차익을 얻기 위한 투자자의 지위에서 신주인수권부사채를 취득하였다",
      "prop": "¬ w.resellPurpose",
-     "note": "수긍 s18"
+     "note": "원심 판단. 수긍: s18"
     }
    ],
    "goal": "¬ Holds w .cbOverAllot",
@@ -310,7 +310,8 @@
      "name": "a1",
      "src": "s35",
      "quote": "사업상 목적이 있는 거래에 해당한다",
-     "prop": "¬ w.onlyTaxPurpose"
+     "prop": "¬ w.onlyTaxPurpose",
+     "note": "원심 판단. 수긍: s44"
     }
    ],
    "model": "",
@@ -319,7 +320,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "§42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다.",
+   "unproved_reason": "[전제 불수용] §42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다.",
    "partial": {
     "goal": "¬ Holds w .reconstructed",
     "proof": "exact fun h => ha.a1 h.2.1"

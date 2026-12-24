@@ -177,8 +177,8 @@
    "model": "",
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "시행령 §31⑥이 무효인지가 쟁점 전부다. 무효를 규칙에 넣으면 이 판결의 결론을 법리 모양으로 옮긴 것이 되고, 실제 주식가치 증가가 없었다는 사실은 환송 뒤 판단이라 판결문에 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[규칙 공백] 시행령 §31⑥이 무효인지가 쟁점 전부다. 무효를 규칙에 넣으면 이 판결의 결론을 법리 모양으로 옮긴 것이 되고, 실제 주식가치 증가가 없었다는 사실은 환송 뒤 판단이라 판결문에 없다.",
    "same_case_doctrine": []
   }
  ]

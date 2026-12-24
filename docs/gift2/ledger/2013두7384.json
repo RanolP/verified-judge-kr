@@ -176,24 +176,29 @@
     },
     {
      "name": "f2",
-     "src": "s23",
-     "quote": "정치자금법 제32조 제1호를 위반하여 정치자금으로 기부받은",
-     "prop": "w.illegalPoliticalMoney"
-    },
-    {
-     "name": "f3",
      "src": "s22",
      "quote": "합계 32억 1,000만 원의 이 사건 금전을 정치자금으로 기부받은 사실",
      "prop": "w.isMoney"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s23",
+     "quote": "정치자금법 제32조 제1호를 위반하여 정치자금으로 기부받은",
+     "prop": "w.illegalPoliticalMoney"
+    }
+   ],
    "goal": "Charged w ∧ ¬ ReturnReliefPossible w",
-   "proof": "exact ⟨⟨.politicalMoney, by simp [hf.f1], hf.f2⟩, fun h => h.1 hf.f3⟩",
+   "proof": "exact ⟨⟨.politicalMoney, by simp [hf.f1], ha.a1⟩, fun h => h.1 hf.f2⟩",
    "model": "grounds := [.politicalMoney], illegalPoliticalMoney := True, isMoney := True",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "money_return_political"
+   ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "money_return_political"
+   ]
   }
  ]
 }
