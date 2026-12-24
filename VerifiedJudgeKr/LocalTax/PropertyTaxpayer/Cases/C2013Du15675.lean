@@ -1,0 +1,60 @@
+import VerifiedJudgeKr.LocalTax.PropertyTaxpayer.Rules
+
+/-!
+# 대법원 2014-04-24 선고 2013두15675 (재산세등부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_2014-04-24_2013두15675.md` (sha256 `0530a629cc3d89b1…`).
+문장 대장: `docs/prop107/ledger/2013두15675.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.LocalTax.PropertyTaxpayer.Cases.C2013Du15675
+
+namespace I1
+
+/-!
+## 쟁점 2013두15675-1 — 보정용
+
+법원의 결론: 지목된 사람은 납세의무자가 아니다(파기환송은 그 방향)
+[s12] 원문: "원고가 이 사건 토지의 사용권을 무상으로 부여받았음을 전제로 원고에게 2010년분 재산세 등을 부과한 이 사건 처분은 위법하다고 판단하였다"
+
+이 판결이 스스로 세운 법리로 증명함: installment_use
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "2010년분 재산세" -/
+  f1 : 20100101 ≤ w.taxDate ∧ w.taxDate ≤ 20101231
+  /-- [s11] 원문: "연부로 지급하기로 하는 이 사건 매매계약" -/
+  f2 : w.holding = some .installmentBuyer
+  /-- [s11] 원문: "건축 인·허가 업무 진행을 위한 토지사용승인" -/
+  f3 : w.useGrant = some .limitedPurpose
+
+theorem holding (w : World) (hf : Findings w) : ¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w := by
+  have e2 := hf.f2
+  have e3 := hf.f3
+  refine ⟨fun h => by cases h <;> simp_all, fun h => ?_⟩
+  have g := h.2.1
+  rw [e3] at g; simp at g
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    taxDate := 20100601
+    holding := some .installmentBuyer
+    useGrant := some .limitedPurpose }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.LocalTax.PropertyTaxpayer.Cases.C2013Du15675
