@@ -89,12 +89,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "m1",
-     "quote": "국세기본법 제81조의15 제1항 제2호",
-     "prop": "w.citesArt81_15 = true"
-    },
-    {
      "name": "f2",
      "src": "s10",
      "quote": "과세전적부심사를 청구할 수 있는 기간이 경과하지 아니하여 원고가 과세전적부심사 청구를 하기도 전에 이루어진",
@@ -113,8 +107,8 @@
     "wait_void"
    ],
    "status": "proved",
-   "proof": "refine ⟨Or.inr hf.f1, ⟨_, hf.f2, by decide⟩, fun g hg => ?_⟩\nrw [hf.f3] at hg\ncases hg",
-   "model": "citesArt81_15 := true\nreviewStage := some .beforeClaimDeadline",
+   "proof": "refine ⟨Or.inr hf.f2, ⟨_, hf.f2, by decide⟩, fun g hg => ?_⟩\nrw [hf.f3] at hg\ncases hg",
+   "model": "reviewStage := some .beforeClaimDeadline",
    "same_case_doctrine": [
     "wait_void"
    ]

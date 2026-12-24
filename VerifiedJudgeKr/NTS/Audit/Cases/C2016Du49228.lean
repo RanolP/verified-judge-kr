@@ -25,17 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: wait_void
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "국세기본법 제81조의15 제1항 제2호" -/
-  f1 : w.citesArt81_15 = true
   /-- [s10] 원문: "과세전적부심사를 청구할 수 있는 기간이 경과하지 아니하여 원고가 과세전적부심사 청구를 하기도 전에 이루어진" -/
   f2 : w.reviewStage = some .beforeClaimDeadline
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.waitRaised = none
 
 theorem holding (w : World) (hf : Findings w) : WaitDefect w := by
-  refine ⟨Or.inr hf.f1, ⟨_, hf.f2, by decide⟩, fun g hg => ?_⟩
+  refine ⟨Or.inr hf.f2, ⟨_, hf.f2, by decide⟩, fun g hg => ?_⟩
   rw [hf.f3] at hg
   cases hg
 
@@ -44,11 +42,10 @@ theorem holding (w : World) (hf : Findings w) : WaitDefect w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    citesArt81_15 := true
     reviewStage := some .beforeClaimDeadline }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

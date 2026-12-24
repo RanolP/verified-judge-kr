@@ -130,8 +130,6 @@ structure World where
   dispTax : Tax
   /-- 처분일. -/
   dispDate : Option Date
-  /-- 참조조문이 과세전적부심사 조문을 제81조의15(2010. 1. 1.부터의 번호)로 든다. 처분일이 판결문에 없을 때 쓴다. -/
-  citesArt81_15 : Bool
   -- 세무조사
   /-- 다투는(나중) 조사의 개시일 또는 조사결정일. -/
   auditStart : Option Date
@@ -141,7 +139,7 @@ structure World where
   priorFormalAudit : Bool
   /-- 앞선 행위: 사업장 등에서 납세자를 직접 접촉했다. -/
   priorDirectContact : Bool
-  /-- 앞선 행위: 장부·서류·물건을 검사·조사했다. -/
+  /-- 앞선 행위: 일정한 기간 동안의 장부·서류·물건을 검사·조사했다. -/
   priorInspected : Bool
   /-- 다투는 조사를 세무조사로 실시했다. -/
   laterFormalAudit : Bool
@@ -220,10 +218,10 @@ structure World where
 /-- 재조사 금지는 1996. 12. 30.(법률 제5189호)부터다. -/
 def ReauditBanInForce (w : World) : Prop := ∃ d, w.auditStart = some d ∧ 19961230 ≤ d
 
-/-- [법리] 사업장 등에서 직접 접촉해 상당한 시일 질문하거나 장부 등을 검사하며 실질적으로 세액을 결정·경정하려는
-조사는 절차 명칭과 관계없이 세무조사다(2014두8360). -/
+/-- [법리] 사업장 등에서 직접 접촉해 상당한 시일에 걸쳐 질문하거나 일정한 기간 동안의 장부 등을 검사하며
+실질적으로 세액을 결정·경정하려는 조사는 절차 명칭과 관계없이 세무조사다(2014두8360). -/
 def AuditByConduct (w : World) : Prop :=
-  w.priorDirectContact = true ∧ w.priorInspected = true ∧ w.priorSubstantialDuration ∧ w.priorAimedAtAssessment
+  w.priorDirectContact = true ∧ (w.priorSubstantialDuration ∨ w.priorInspected = true) ∧ w.priorAimedAtAssessment
 
 /-- 앞선 세무조사가 있었다. 질문·검사·수집 행위가 없으면 세무조사가 아니다(법 §81의2② 제1호의 정의). -/
 def PriorAudit (w : World) : Prop :=
@@ -316,7 +314,10 @@ def WaitExcuse (w : World) : WaitGround → Prop
 [법리] 결정이 있은 뒤면 되고, 결정이 청구인에게 통지·송달될 때까지 유보할 필요는 없다(2026두30542). -/
 def BeforeReview (w : World) : Prop := ∃ s, w.reviewStage = some s ∧ s ≠ .decided
 
-def ReviewInForce (w : World) : Prop := (∃ d, w.dispDate = some d ∧ 20000101 ≤ d) ∨ w.citesArt81_15 = true
+/-- 과세전적부심사는 2000. 1. 1.(법률 제5993호)부터의 법정 절차다. 처분일이 판결문에 없어도, 법원이 청구기간이
+지나기 전의 처분이라고 인정했으면 그 절차가 적용된 것으로 본다(모델링 가정, 2000년 전 훈령상 심사는 따지지 않는다). -/
+def ReviewInForce (w : World) : Prop :=
+  (∃ d, w.dispDate = some d ∧ 20000101 ≤ d) ∨ w.reviewStage = some .beforeClaimDeadline
 
 /-- 심사 청구나 결정 전에 한 처분. [법리] 위법(무효)하다(2016두49228, 2015두52326). -/
 def WaitDefect (w : World) : Prop :=
@@ -370,7 +371,6 @@ def World.base : World where
   disposition := .other
   dispTax := .income
   dispDate := none
-  citesArt81_15 := false
   auditStart := none
   priorCollected := none
   priorFormalAudit := false

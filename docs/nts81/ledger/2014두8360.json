@@ -157,12 +157,6 @@
      "prop": "w.priorDirectContact = true"
     },
     {
-     "name": "f4",
-     "src": "s9",
-     "quote": "컴퓨터 하드디스크를 임의로 제출받고 노트와 메모를 점검하여",
-     "prop": "w.priorInspected = true"
-    },
-    {
      "name": "f5",
      "src": "s9",
      "quote": "한 세무조사(이하 ‘이 사건 2차 조사’라 한다)에 착수하였다가",
@@ -219,8 +213,8 @@
     "reaudit_void"
    ],
    "status": "proved",
-   "proof": "refine ⟨⟨?_, ⟨hf.f2, Or.inr ⟨hf.f3, hf.f4, ha.a1, ha.a2⟩⟩, ?_, ?_⟩, Or.inl hf.f5, hf.f6⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· exact Or.inl ⟨20051, by rw [hf.f7]; exact hf.f8, by rw [hf.f7]; exact hf.f9⟩\n· rintro ⟨l, hl, _⟩\n  rw [hf.f10] at hl\n  cases hl",
-   "model": "dispTax := .vat\nauditStart := some 20090202\npriorCollected := some true\npriorDirectContact := true\npriorInspected := true\nlaterFormalAudit := true\nbasedOnAudit := true\npriorScope := [(.vat, 20051)]\nlaterScope := [(.vat, 20051)]\npriorSubstantialDuration := True\npriorAimedAtAssessment := True",
+   "proof": "refine ⟨⟨?_, ⟨hf.f2, Or.inr ⟨hf.f3, Or.inl ha.a1, ha.a2⟩⟩, ?_, ?_⟩, Or.inl hf.f5, hf.f6⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· exact Or.inl ⟨20051, by rw [hf.f7]; exact hf.f8, by rw [hf.f7]; exact hf.f9⟩\n· rintro ⟨l, hl, _⟩\n  rw [hf.f10] at hl\n  cases hl",
+   "model": "dispTax := .vat\nauditStart := some 20090202\npriorCollected := some true\npriorDirectContact := true\nlaterFormalAudit := true\nbasedOnAudit := true\npriorScope := [(.vat, 20051)]\nlaterScope := [(.vat, 20051)]\npriorSubstantialDuration := True\npriorAimedAtAssessment := True",
    "same_case_doctrine": [
     "conduct"
    ]

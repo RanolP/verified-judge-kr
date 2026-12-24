@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: conduct
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "조사기간: 2009. 2. 2.~2009. 2. 13." -/
   f1 : ∃ d, w.auditStart = some d ∧ 20090202 ≤ d
@@ -33,8 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.priorCollected = some true
   /-- [s9] 원문: "원고의 사업장을 방문하여 원고의 직원들로부터" -/
   f3 : w.priorDirectContact = true
-  /-- [s9] 원문: "컴퓨터 하드디스크를 임의로 제출받고 노트와 메모를 점검하여" -/
-  f4 : w.priorInspected = true
   /-- [s9] 원문: "한 세무조사(이하 ‘이 사건 2차 조사’라 한다)에 착수하였다가" -/
   f5 : w.laterFormalAudit = true
   /-- [s9] 원문: "조사유형을 조세범칙조사로 전환한 후, 2009. 6. 1. 원고에게" -/
@@ -56,7 +54,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.priorAimedAtAssessment
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ReauditDefect w := by
-  refine ⟨⟨?_, ⟨hf.f2, Or.inr ⟨hf.f3, hf.f4, ha.a1, ha.a2⟩⟩, ?_, ?_⟩, Or.inl hf.f5, hf.f6⟩
+  refine ⟨⟨?_, ⟨hf.f2, Or.inr ⟨hf.f3, Or.inl ha.a1, ha.a2⟩⟩, ?_, ?_⟩, Or.inl hf.f5, hf.f6⟩
   · obtain ⟨d, hd, h⟩ := hf.f1
     exact ⟨d, hd, Nat.le_trans (by decide) h⟩
   · exact Or.inl ⟨20051, by rw [hf.f7]; exact hf.f8, by rw [hf.f7]; exact hf.f9⟩
@@ -73,7 +71,6 @@ def model : World :=
     auditStart := some 20090202
     priorCollected := some true
     priorDirectContact := true
-    priorInspected := true
     laterFormalAudit := true
     basedOnAudit := true
     priorScope := [(.vat, 20051)]
@@ -82,7 +79,7 @@ def model : World :=
     priorAimedAtAssessment := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
