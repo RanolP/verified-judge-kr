@@ -15,6 +15,7 @@ namespace VJK.VAT.Supply
 
 /-- 목적물의 종류. -/
 inductive Obj
+  | realEstate          -- 토지·건물을 나누지 않은 '부동산'
   | building | land | movable | electricity | facilityRight | intangible
   deriving DecidableEq, Repr
 
@@ -110,7 +111,8 @@ def World.base : World where
 
 /-- 유체물과 동력은 재화다. 시설이용권·무체물은 재산적 가치가 있어야 한다. -/
 def Goods (w : World) : Prop :=
-  w.object = some .building ∨ w.object = some .land ∨ w.object = some .movable ∨
+  w.object = some .building ∨ w.object = some .land ∨ w.object = some .realEstate ∨
+  w.object = some .movable ∨
   w.object = some .electricity ∨
   ((w.object = some .facilityRight ∨ w.object = some .intangible) ∧ w.propertyValue)
 
@@ -124,7 +126,7 @@ def DealerByCount (w : World) : Prop :=
 /-- 사업자로서 그 목적물을 공급: 영위하던 과세사업의 재화이거나, 횟수 기준의 부동산매매업. -/
 def AsBusiness (w : World) : Prop :=
   ((∃ b, w.business = some b) ∧ w.usedInBusiness = some true) ∨
-  (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .land))
+  (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .land ∨ w.object = some .realEstate))
 
 /-! ## 공급 (법 제6조①·제9조①, 시행령 제14조①·제18조①) -/
 
