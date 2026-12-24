@@ -199,13 +199,8 @@ def ClosureIncome : Prop := w.industry.isSome = true ∧ w.payment = some .closu
 def CounterpartyIncentive : Prop :=
   w.industry.isSome = true ∧ w.payment = some .purchaseReward ∧ w.providedByCounterparty
 
-/-- 사업에 관련된 수입금액(시행령 제51조 제3항 제5호, 구 시행령 제54조 제2항 제5호 상당).
-사업에 제공하던 물건을 복제해 판 대금으로서 고정자산(권리) 양도가 아닌 것. -/
-def CopySaleReceipt : Prop :=
-  w.industry.isSome = true ∧ w.payment = some .copySale ∧ w.usedInBusiness = some true ∧ ¬ w.fixedAssetTransfer
-
 def BusinessIncome : Prop :=
-  BusinessActivity w ∨ FinanceInterest w ∨ ClosureIncome w ∨ CounterpartyIncentive w ∨ CopySaleReceipt w
+  BusinessActivity w ∨ FinanceInterest w ∨ ClosureIncome w ∨ CounterpartyIncentive w
 
 /-! ## 이자·배당·양도 -/
 
@@ -220,7 +215,7 @@ def InterestIncome : Prop :=
 def DividendIncome : Prop :=
   (w.shareholder = some true ∧ w.outflowAttributed = some true) ∨ w.disposition = some .dividend
 
-/-- 임지와 임목의 양도 전부가 양도소득인 경우. 법 제19조 제1항(임업), 시행령 제51조 제8항, 제94조 제1항.
+/-- 임지와 임목의 양도 전부가 양도소득인 경우. 법 제19조 제1항(임업), 시행령 제51조 제8항, 법 제94조 제1항.
 [법리] 사업성 있는 육림활동이 없고 임목이 별도 거래대상이 아니면 전부 양도소득이다. -/
 def CapitalGain : Prop :=
   w.transferred = some .landWithTimber ∧ ¬ w.silvicultureBusiness ∧ ¬ w.separateTradeObject
