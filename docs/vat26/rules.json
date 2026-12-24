@@ -24,7 +24,9 @@
    "¬ MedicalExempt w",
    "¬ ListedGovAgent w",
    "¬ PublicPhoneExempt w ∧ ¬ Incidental w",
-   "¬ GratisToStateExempt w"
+   "¬ GratisToStateExempt w",
+   "¬ LandExempt w",
+   "¬ HousingExempt w"
   ],
   "undetermined": []
  },
@@ -42,7 +44,9 @@
   "¬ MedicalExempt w",
   "¬ ListedGovAgent w",
   "¬ PublicPhoneExempt w ∧ ¬ Incidental w",
-  "¬ GratisToStateExempt w"
+  "¬ GratisToStateExempt w",
+  "¬ LandExempt w",
+  "¬ HousingExempt w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -95,7 +99,9 @@
   "TechServiceExempt",
   "ForeignTechExempt",
   "ReturnBenefit",
-  "GratisToStateExempt"
+  "GratisToStateExempt",
+  "LandExempt",
+  "HousingExempt"
  ],
  "doctrines": {
   "incidentalOwnMain": {
@@ -231,6 +237,13 @@
    "sources": [
     "89누7863"
    ]
+  },
+  "actualUse": {
+   "text": "주택 임대 면세는 임차인이 실제로 사용한 객관적 용도가 상시주거용인지에 따라 판단한다",
+   "sources": [
+    "91누12707",
+    "2013두1225"
+   ]
   }
  },
  "statutes": [
@@ -240,6 +253,7 @@
   "data/statutes/부가가치세법/시행령/제30조/index.tsv",
   "data/statutes/부가가치세법/시행령/제31조/index.tsv",
   "data/statutes/부가가치세법/시행령/제33조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제34조/index.tsv",
   "data/statutes/부가가치세법/시행령/제35조/index.tsv",
   "data/statutes/부가가치세법/시행령/제3조/index.tsv"
  ]

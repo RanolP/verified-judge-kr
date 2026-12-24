@@ -37,6 +37,12 @@ inductive OrgKind
   | ginsengMakersAssociation
   deriving Repr, DecidableEq
 
+/-- 임차인이 건물을 실제로 쓴 용도. -/
+inductive Use
+  | residence
+  | businessOffice
+  deriving Repr, DecidableEq
+
 /-- 누구의 명의와 계산으로 공급하는가. -/
 inductive Account
   | state
@@ -142,6 +148,10 @@ inductive Activity
   | technicalService
   /-- 시설물을 만들어 국가·지방자치단체에 기부채납하였다. -/
   | facilityDonation
+  /-- 건물을 임대하였다. -/
+  | buildingLease
+  /-- 토지를 공급하였다. -/
+  | landSupply
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -247,10 +257,12 @@ structure World where
   scienceMinisterApproval : Bool := false
   /-- 무상으로 받았다고 하는 상대방이 국가·지방자치단체다. -/
   recipientIsState : Bool := false
-  /-- 기부채납하면 무상사용(점용)하게 하기로 하는 협약·계약이 있다. -/
+  /-- 기부채납하면 무상사용(점용)하게 하기로 하는 협약·계약·허가조건이 있다. -/
   useRightByAgreement : Bool := false
   /-- 사용료를 기부재산 가액에 이를 때까지 면제받았다. -/
   feeWaivedUpToValue : Bool := false
+  /-- 임차인의 실제 사용 용도. `none`은 판결문에 없음. -/
+  actualUse : Option Use := none
 
 def World.base : World := {}
 
@@ -412,10 +424,20 @@ def ReturnBenefit (w : World) : Prop := w.useRightByAgreement = true ∨ w.feeWa
 
 def GratisToStateExempt (w : World) : Prop := w.recipientIsState = true ∧ ¬ ReturnBenefit w
 
+/-! ## 법 제12조 제1항: 토지의 공급 -/
+
+/-- 토지라는 재화의 공급. 시설을 지어 바치는 것은 건설용역이다. -/
+def LandExempt (w : World) : Prop := w.activity = .landSupply
+
+/-! ## 법 제12조 제1항: 주택 임대 (시행령 제34조) -/
+
+/-- [법리 91누12707] 임차인이 실제로 상시주거용으로 쓰는지로 판단한다. 부수토지 면적 한도는 옮기지 않았다. -/
+def HousingExempt (w : World) : Prop := w.activity = .buildingLease ∧ w.actualUse = some .residence
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := GratisToStateExempt w ∨ ForeignTechExempt w ∨ TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := HousingExempt w ∨ LandExempt w ∨ GratisToStateExempt w ∨ ForeignTechExempt w ∨ TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w
