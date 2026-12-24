@@ -165,11 +165,11 @@
    ],
    "model": "supplier := some .another",
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "¬ Liable w",
-   "proof": "refine not_liable_of_not_supplies (fun h => ?_) (by simp [hf.f1])\ncases h <;> simp_all [hf.f1, ha.a1]",
+   "status": "unproved",
    "note": "법원은 1977. 7. 1.~1978. 5. 12. 거래 부분에 관하여 판단했다. 합병 등에 의한 납세의무 승계(국세기본법 제23조)는 다투어지지 않았고 규칙에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "다툼은 원고 특수공법인과 해산한 사단법인의 법인격이 같은지이고, s11의 \"별개의 법인\"이 그 답이다. 이를 전제로 받으면 \"다른 법인의 공급은 원고의 공급이 아니다\" 한 걸음으로 결론이 되어 순환이다. 원고의 설립일(1978. 5. 13.)과 사단법인의 설립·해산일에서 별개 법인격을 끌어내는 규칙이 없고, 원고의 설립일을 담는 필드도 없다."
   }
  ]
 }

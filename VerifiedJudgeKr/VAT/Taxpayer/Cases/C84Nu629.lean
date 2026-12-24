@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "어떠한 사업조직을 갖추고" -/
+  /-- [s12] 원문: "어떠한 사업조직을 갖추고 계속 반복할 의사없이" -/
   a1 : ¬ w.bizForm
   /-- [s12] 원문: "계속 반복할 의사없이" -/
   a2 : ¬ w.continuingIntent

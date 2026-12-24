@@ -94,17 +94,17 @@
      "src": "s9",
      "quote": "이 사건 시장건물의 분양",
      "prop": "w.realEstate = true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고가 영위하는 사업",
+     "prop": "w.runsBusiness = true"
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s9",
-     "quote": "원고가 영위하는 사업",
-     "prop": "w.runsBusiness = true"
-    },
-    {
-     "name": "a2",
      "src": "s9",
      "quote": "사업의 범위내에서 이와 관련 또는 부수하여 이루어진 재화의 공급행위",
      "prop": "w.incidental"
