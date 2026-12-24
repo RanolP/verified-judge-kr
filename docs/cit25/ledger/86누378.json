@@ -247,7 +247,7 @@
     {
      "name": "f1",
      "src": "s23",
-     "quote": "불특정 다수의 예상고객에게",
+     "quote": "초청대상자에 아무런 제한을 두지 않고 불특정 다수의 예상고객에게",
      "prop": "w.toPublicAtLarge = true"
     }
    ],

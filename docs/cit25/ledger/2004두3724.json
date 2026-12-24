@@ -279,7 +279,15 @@
    "old_expect": "lawful",
    "old_note": "접대비로 시부인한 부분은 프로그램 제작 작업일지 등에 기재하지 않고 한식당·일식당·호텔 등 음식점과 주점에서 지출된 금액이고, 연간 건수와 건당 지출액 규모에 비추어 접대비로 과세한 것이 적법하다는 원심을 지지하였다.",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s26",
+     "quote": "업무와 관련하여 출연자, 작가, 번역자 등에게 지출한 식사비 및 술값",
+     "prop": "w.toBusinessContacts = true",
+     "note": "원심 인정. 같은 s26에서 수긍"
+    }
+   ],
    "assessments": [],
    "status": "unproved",
    "conclusion": {
@@ -287,9 +295,13 @@
     "quote": "원심의 이러한 사실인정 및 판단은 정당하고"
    },
    "unproved_kind": "no_facts",
-   "unproved_reason": "접대비의 요건인 상대방(사업 관련자)과 지출 목적(친목)에 관한 인정 문장이 없다. s26은 작업일지 미기재, 음식점·주점 지출, 건수·건당 규모만 말한다(전문 확인).",
-   "model": "",
-   "same_case_doctrine": []
+   "unproved_reason": "상대방(출연자·작가·번역자 등, 업무 관련)은 s26에 인정되어 있다. 접대비의 나머지 요건인 지출 목적(친목)에 관한 인정 문장이 없다. s26의 작업일지 미기재, 음식점·주점 지출, 건수·건당 규모에서 그 목적을 끌어내는 규칙도 없다.",
+   "model": "toBusinessContacts := true",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "w.toBusinessContacts = true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

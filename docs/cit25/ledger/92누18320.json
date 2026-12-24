@@ -162,7 +162,7 @@
    "model": "soldBelowNormal := true\nunjustified := True",
    "same_case_doctrine": [],
    "unproved_kind": "other",
-   "unproved_reason": "다툼은 저가양도에 '정당한 사유'가 있는가 하나다. '정당한 사유 없다'는 판단을 전제로 받으면 의제기부금 정의의 요건을 받아 결론을 되풀이하는 것이고, 인정 사정에서 그 판단을 끌어내는 규칙이 없다.",
+   "unproved_reason": "저가양도 사실은 인정된다(partial). 처분 결론까지 남는 다툼 가운데 '정당한 사유'는 그 판단을 전제로 받으면 의제기부금 정의의 요건을 받아 결론을 되풀이하는 것이고, 인정 사정에서 끌어내는 규칙이 없다. 법원은 이 밖에 시가(감정가액), 시행령 제40조 제1항 제2호의 효력, 손비로 계상하지 않은 차액도 기부금인지도 판단했다.",
    "partial": {
     "goal": "w.soldBelowNormal = true",
     "proof": "exact hf.f1\n"

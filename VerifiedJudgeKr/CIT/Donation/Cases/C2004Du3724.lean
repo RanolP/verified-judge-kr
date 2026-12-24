@@ -62,8 +62,29 @@ namespace I3
 법원의 결론: 처분이 옳다(쟁점 부분)
 [s26] 원문: "원심의 이러한 사실인정 및 판단은 정당하고"
 
-**미증명** (no_facts): 접대비의 요건인 상대방(사업 관련자)과 지출 목적(친목)에 관한 인정 문장이 없다. s26은 작업일지 미기재, 음식점·주점 지출, 건수·건당 규모만 말한다(전문 확인).
+**미증명** (no_facts): 상대방(출연자·작가·번역자 등, 업무 관련)은 s26에 인정되어 있다. 접대비의 나머지 요건인 지출 목적(친목)에 관한 인정 문장이 없다. s26의 작업일지 미기재, 음식점·주점 지출, 건수·건당 규모에서 그 목적을 끌어내는 규칙도 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s26] 원문: "업무와 관련하여 출연자, 작가, 번역자 등에게 지출한 식사비 및 술값" -/
+  f1 : w.toBusinessContacts = true
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.toBusinessContacts = true := by
+  exact hf.f1
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    toBusinessContacts := true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I3
 

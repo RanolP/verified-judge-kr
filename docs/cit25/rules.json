@@ -41,7 +41,8 @@
   "aimPromotion",
   "comparableNormal",
   "unjustified",
-  "priceNotExcessive"
+  "priceNotExcessive",
+  "roadForSoldLots"
  ],
  "rule_predicates": [
   "IsEntertainment",

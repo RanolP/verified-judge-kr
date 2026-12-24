@@ -129,15 +129,17 @@
      "src": "s10",
      "quote": "원고는 위 승인조건에 따라 도로를 개설하고, 1995. 12. 15. 도로관리청인 부산광역시 부산진구청장에게 부산 부산진구 (주소 2 생략) 외 6필지 1,420㎡(이하 '이 사건 도로'라고 한다)를 기부채납한 다음",
      "prop": "w.contributionAsApprovalCondition = true"
-    },
-    {
-     "name": "f2",
-     "src": "s10",
-     "quote": "이 사건 아파트 분양자들의 이용편의에 제공하기 위하여 이 사건 도로를 기부채납하였다",
-     "prop": "w.roadForSoldLots = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이 사건 아파트 분양자들의 이용편의에 제공하기 위하여 이 사건 도로를 기부채납하였다",
+     "prop": "w.roadForSoldLots",
+     "note": "원심이 인정사실에서 끌어낸 평가. s11이 수긍"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s11",
@@ -147,8 +149,8 @@
     "approval_condition"
    ],
    "goal": "NotDonation w",
-   "proof": "exact .approvalCondition hf.f1 hf.f2\n",
-   "model": "contributionAsApprovalCondition := true\nroadForSoldLots := true",
+   "proof": "exact .approvalCondition hf.f1 ha.a1\n",
+   "model": "contributionAsApprovalCondition := true\nroadForSoldLots := True",
    "same_case_doctrine": [
     "approval_condition"
    ]

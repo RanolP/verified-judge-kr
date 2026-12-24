@@ -17,6 +17,8 @@
 - `NotEntertainment.performancePay`: '접대비는 무상 지출'이라는 일반 설명(97누14194 s16)에 기댄다.
 - `NotDonation.approvalCondition`, `NotStatutory.approvalCondition`: 2001두1918 s9의 범위(주택건설 승인조건의 분양토지
   이용 도로, `roadForSoldLots`)로 좁혔다. 매립면허 조건(87누108)에는 쓰지 않는다.
+- `roadForSoldLots`는 평가(`Prop`)다. 2001두1918의 '분양자들의 이용편의에 제공하기 위하여'는 원심이 인정사실에서
+  끌어낸 판단(s10)이고 이 법원이 수긍했다(s11). 사실이 아니라 판단 전제로 받는다.
 - `NotDonation.services`의 `priceNotExcessive`는 사실(`Bool`)이 아니라 평가(`Prop`)다.
 - `IsEntertainment`는 목적 `aimGoodwill`을 인정사실에서 끌어내지 못한다. 그 판단이 다툼인 사건은 모두 미증명이라
   지금 이 규칙을 쓰는 증명은 없다. `IsDonation`도 '정당한 사유'가 다툼이어서 쓰는 증명이 없다.

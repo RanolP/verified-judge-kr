@@ -25,15 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: approval_condition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 위 승인조건에 따라 도로를 개설하고, 1995. 12. 15. 도로관리청인 부산광역시 부산진구청장에게 부산 부산진구 (주소 2 생략) 외 6필지 1,420㎡(이하 '이 사건 도로'라고 한다)를 기부채납한 다음" -/
   f1 : w.contributionAsApprovalCondition = true
-  /-- [s10] 원문: "이 사건 아파트 분양자들의 이용편의에 제공하기 위하여 이 사건 도로를 기부채납하였다" -/
-  f2 : w.roadForSoldLots = true
 
-theorem holding (w : World) (hf : Findings w) : NotDonation w := by
-  exact .approvalCondition hf.f1 hf.f2
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 아파트 분양자들의 이용편의에 제공하기 위하여 이 사건 도로를 기부채납하였다" -/
+  a1 : w.roadForSoldLots
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDonation w := by
+  exact .approvalCondition hf.f1 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +44,10 @@ theorem holding (w : World) (hf : Findings w) : NotDonation w := by
 def model : World :=
   { World.base with
     contributionAsApprovalCondition := true
-    roadForSoldLots := true }
+    roadForSoldLots := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
