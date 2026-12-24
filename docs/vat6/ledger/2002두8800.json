@@ -121,7 +121,7 @@
    "doctrines_used": [
     "business_identity"
    ],
-   "proof": "refine ⟨⟨Or.inl hf.f3, Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, Or.inr (Or.inr ⟨by simp [hf.f6], hf.f7⟩)⟩",
+   "proof": "refine ⟨⟨Or.inl hf.f3, Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, Or.inr (Or.inr (Or.inl ⟨by simp [hf.f6], hf.f7⟩))⟩",
    "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ndate := 19990727\ntransfereeSameBusiness := some false",
    "court_conclusion": "supply",
    "conclusion": {

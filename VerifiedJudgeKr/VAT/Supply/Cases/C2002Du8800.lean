@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f7 : w.transfereeSameBusiness = some false
 
 theorem holding (w : World) (hf : Findings w) : Supplied w ∧ NotBusinessTransfer w := by
-  refine ⟨⟨Or.inl hf.f3, Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, Or.inr (Or.inr ⟨by simp [hf.f6], hf.f7⟩)⟩
+  refine ⟨⟨Or.inl hf.f3, Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, Or.inr (Or.inr (Or.inl ⟨by simp [hf.f6], hf.f7⟩))⟩
 
 #assert_no_extra_axioms holding
 
