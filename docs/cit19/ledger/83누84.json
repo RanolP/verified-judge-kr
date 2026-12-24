@@ -115,12 +115,6 @@
    "court_conclusion": "notDeductible",
    "findings": [
     {
-     "name": "f1",
-     "src": "s14",
-     "quote": "할인수수료 금 52,146,560원을 초과하여 비용을 지출하였다고",
-     "prop": "w.claimsExtraCost = true"
-    },
-    {
      "name": "f2",
      "src": "s14",
      "quote": "볼 자료가 없다고 한 원심의 조치",
@@ -133,13 +127,13 @@
     "src": "s14",
     "quote": "할인수수료 금 52,146,560원을 초과하여 비용을 지출하였다고 볼 자료가 없다고 한 원심의 조치에 수긍이 가며"
    },
-   "model": "claimsExtraCost := true\nnoEvidence := true",
+   "model": "noEvidence := true",
    "same_case_doctrine": [],
    "unproved_kind": "rule_gap",
    "unproved_reason": "근거 문장은 원고가 별도 비용을 주장했다는 사실을 말하지 않는다. 별도 비용의 증명책임 법리는 이 판결에 없고, 규칙의 출처 법리는 누락수입에 대응하는 비용에 관한 것이다.",
    "partial": {
-    "goal": "w.claimsExtraCost = true ∧ w.noEvidence = true",
-    "proof": "exact ⟨hf.f1, hf.f2⟩\n"
+    "goal": "w.noEvidence = true",
+    "proof": "exact hf.f2\n"
    }
   }
  ]

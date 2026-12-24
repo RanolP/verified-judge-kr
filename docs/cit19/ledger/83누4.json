@@ -132,8 +132,9 @@
     {
      "name": "f1",
      "src": "s12",
-     "quote": "원고 자신이 주최한 자유교양대회의 경비로서 지급된 것",
-     "prop": "w.ownEventCost = true"
+     "quote": "경비로서 소론 7,736,250원을 해당지구 교육청이나 학교측에 맡겨 지급케 하였다",
+     "prop": "w.ownEventCost = true",
+     "note": "원심이 확정한 사실(s12 앞부분). 뒤의 평가 구절은 받지 않는다"
     }
    ],
    "assessments": [],
