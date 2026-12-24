@@ -49,11 +49,13 @@ structure World where
   directNotViaPE : Option Bool  -- 상대방과 직접 계약하고 그 국내사업장을 거치지 않고 공급했는가
   payment : Option Payment
   listed : Option Bool          -- 시행령이 열거한 재화·업종인가
+  creditWithinAmendDeadline : Option Bool -- 뒤에 개설된 내국신용장·구매승인서가 국세기본법 수정신고기한 안에 개설되었는가
+  suppliedFrom20090326 : Option Bool -- 2009년 공급이면, 공급시기가 2009. 3. 26. 이후인가
   serviceAbroad : Option Bool   -- 용역을 국외에서 제공했는가
   exporterDirect : Option Bool  -- 임가공 도급의 상대방이 내국물품을 외국으로 직접 반출하는 수출업자인가
   processingByCredit : Option Bool -- 임가공용역을 내국신용장에 의하여 공급했는가
   -- 평가적 원시 술어(법원의 판단으로만 정해진다)
-  exportConfirmed : Prop        -- 첨부서류가 없어도 영세율 적용대상임이 확인된다
+  exportConfirmed : Prop        -- 첨부서류 없이도 재화를 수출한 사실이 확인된다
   orderHarmRecognized : Prop    -- 부가가치세 징수질서를 해하는 특별한 사정이 인정된다
   coreAbroad : Prop             -- 용역의 중요하고 본질적인 부분이 국외에서 이루어졌다
   quasiAgent : Prop             -- 대금을 받은 대행사가 공급자의 준위탁매매인이다
@@ -63,7 +65,7 @@ structure World where
 
 def World.base : World :=
   { supplyYear := none, decreeBefore := none, outbound := none, documentsSubmitted := none, localCredit := none,
-    recipient := none, hasPE := none, directNotViaPE := none, payment := none, listed := none, serviceAbroad := none,
+    recipient := none, hasPE := none, directNotViaPE := none, payment := none, listed := none, creditWithinAmendDeadline := none, suppliedFrom20090326 := none, serviceAbroad := none,
     exporterDirect := none, processingByCredit := none,
     exportConfirmed := False, orderHarmRecognized := False, coreAbroad := False, quasiAgent := False,
     longNonTax := False, intentShown := False, generallyAccepted := False }
@@ -77,10 +79,12 @@ def ExportSupply (w : World) : Prop :=
 
 /-- 구 시행령 제24조 제2항: 내국신용장·구매승인서에 의한 공급.
 [법리] 84누148: 개설을 전제로 먼저 공급하고 뒤에 개설된 것도 포함한다(1986년 과세기간 내 개설 요건이 생기기 전).
+1983. 1. 1.(대통령령 제10981호)부터 1985년까지는 시행령 제24조 제2항 후단에 따라 수정신고기한 안에 개설되어야 한다.
 [법리] 2003두3642: 징수질서를 해하는 특별한 사정이 있으면 적용하지 않는다. -/
 def LocalCreditSupply (w : World) : Prop :=
   (w.localCredit = some .byDocument ∨
-      (w.localCredit = some .openedAfter ∧ ∃ y, w.supplyYear = some y ∧ y < 1986)) ∧
+      (w.localCredit = some .openedAfter ∧ ∃ y, w.supplyYear = some y ∧
+        (y < 1983 ∨ (y < 1986 ∧ w.creditWithinAmendDeadline = some true)))) ∧
     ¬ w.orderHarmRecognized
 
 /-- 구법 제11조 제1항 제2호: 국외에서 제공하는 용역. [법리] 2004두7528: 단일한 용역의 중요하고 본질적인 부분이
@@ -92,11 +96,14 @@ def OverseasService (w : World) : Prop := w.serviceAbroad = some true ∨ w.core
 def RecipientQualifies (w : World) : Prop :=
   w.recipient = some .foreign ∧ (w.hasPE = some false ∨ w.directNotViaPE = some true)
 
-/-- 대금 수령 방법. [법리] 83누409·2005두12718: 훈시규정이 아니라 엄격히 해석한다. 상계는 2009년부터 규칙이 인정한다.
+/-- 대금 수령 방법. [법리] 83누409·2005두12718: 훈시규정이 아니라 엄격히 해석한다. 상계는
+2009. 3. 26.(기획재정부령 제62호 시행규칙 제9조의3 제2호)부터 국내사업장이 없는 상대방에게 공급한 경우에 인정한다.
+국내사업장이 있는 상대방에게 2010년 뒤 넓혀진 범위는 규칙에 없다.
 [법리] 2004두12117: 준위탁매매인이 받은 것은 위탁자가 받은 것이다. -/
 def ReceiptByBank (w : World) : Prop :=
   w.payment = some .fxBank ∨ (w.payment = some .agentFxBank ∧ w.quasiAgent) ∨
-    (w.payment = some .offset ∧ ∃ y, w.supplyYear = some y ∧ 2009 ≤ y)
+    (w.payment = some .offset ∧ w.hasPE = some false ∧
+      ((∃ y, w.supplyYear = some y ∧ 2010 ≤ y) ∨ (w.supplyYear = some 2009 ∧ w.suppliedFrom20090326 = some true)))
 
 /-- 2002. 1. 1.(대통령령 제17460호)부터 열거한 재화·업종만이다. -/
 def ListedOk (w : World) : Prop :=
