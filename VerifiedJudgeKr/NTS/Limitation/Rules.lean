@@ -122,6 +122,10 @@ structure World where
   -- 시행령 제12조의3 제2항 제2호·제3호 사유가 있으면 그에 따른 날(연장된 기한의 다음 날, 공제세액 등을
   -- 징수할 수 있는 사유가 발생한 날). 판결문 전체에 그런 사유의 언급이 없으면 none.
   startShift : Option Date
+  -- 토지거래허가구역 안 토지의 거래계약이 지정 해제 등으로 확정적으로 유효가 된 해(양도소득세).
+  permitValidYear : Option Nat
+  -- 그 소득세가 종업원 등의 주식매수선택권 행사이익에 대한 것이다.
+  optionGain : Bool
   -- 처분
   -- 부과처분(납세고지)일. 원천납세의무자의 소득세가 소멸했는지를 따지는 쟁점에서는 소득금액변동통지일.
   assessed : Date
@@ -168,6 +172,8 @@ structure World where
   -- [평가] 이 처분이 그 결정·판결에 따른 경정결정이나 그 밖에 필요한 처분이다
   -- (그 결정·판결에 따르지 않는 새로운 결정이나 증액경정이 아니다).
   followsRuling : Prop
+  -- [평가] 그 소득이 을종에 속하는 근로소득이다(구 소득세법 제20조 제1항 제2호).
+  classBWage : Prop
 
 /-! ## 날짜 계산 -/
 
@@ -216,6 +222,10 @@ inductive StartsOn (w : World) : Date → Prop
   | shifted (d : Date) : w.startShift = some d → StartsOn w d
   /-- [법리] 제2차 납세의무는 주된 납세의무와 별도로 그 성립일부터 기간이 진행한다(2006두11750, 2010두13234). -/
   | secondary : w.liable = .secondary → StartsOn w w.secondaryArose
+  /-- [법리] 토지거래허가구역 안의 거래계약은 허가를 받지 않아 무효인 동안에는 양도소득이 없고, 지정 해제 등으로
+  확정적으로 유효가 된 다음 해 5. 1.~5. 31.이 확정신고기간이다. 기간은 그 다음 날(6. 1.)부터다(2001두9776). -/
+  | permit (y : Nat) : w.liable = .taxpayer → Main w → w.tax = .income → w.startShift = none →
+      w.permitValidYear = some y → StartsOn w ((y + 1) * 10000 + 601)
 
 /-! ## 기간의 길이를 정하는 요건 -/
 
@@ -294,6 +304,12 @@ inductive Period (w : World) (d : Date) : Nat → Prop
   /-- 같은 항 제2호(현 제2항 제1호): 무신고 7년. 부정행위 요건을 함께 갖추면 10년으로 본다. -/
   | nonFiling : w.liable = .taxpayer → Main w → ¬ IG w → 19950101 ≤ d → Plain w d 20190101 →
       ¬ Long w → NonFiling w → Period w d 7
+  /-- [법리] 주식매수선택권 행사이익은 소득세 신고기간 안에 신고해야 하고, 신고하지 않으면 제2호의 7년이다
+  (2007두1415). 그 판결이 다룬 을종근로소득에 한정한다: 을종근로소득이 있으면 근로소득만 있어도 확정신고를
+  생략할 수 없다(구 소득세법 제73조 제3항. 납세조합의 원천징수로 납부한 경우는 제외되는데, 그런 사실은 이
+  생성자가 묻지 않는다). -/
+  | optionUnfiled : w.liable = .taxpayer → Main w → w.tax = .income → 19950101 ≤ d → Plain w d 20190101 →
+      ¬ Long w → w.optionGain = true → w.classBWage → w.filedInTime = false → Period w d 7
   /-- 같은 항 제3호(현 제1항 본문): 제1호·제2호에 해당하지 않으면 5년. -/
   | base : w.liable = .taxpayer → Main w → ¬ IG w → 19950101 ≤ d → Plain w d 20190101 →
       ¬ Long w → ¬ NonFiling w → LateDisposalOff w → Period w d 5
@@ -432,6 +448,17 @@ theorem within_of_seven (w : World) (d : Date) (hs : StartsOn w d) (hl : w.liabl
       Nat.lt_of_lt_of_le ha (Nat.add_le_add_left (by decide) d)⟩
   | inr hnl => exact ⟨d, 7, hs, .nonFiling hl hm hg h95 (plain_mono w d hp) hnl hn, ha⟩
 
+/-- 을종근로소득인 주식매수선택권 행사이익을 신고하지 않았으면 기산일부터 7년 안의 처분은 기간 안이다. -/
+theorem within_of_option (w : World) (d : Date) (hs : StartsOn w d) (hl : w.liable = .taxpayer)
+    (hm : Main w) (ht : w.tax = .income) (h95 : 19950101 ≤ d) (hp : Plain w d 20150101)
+    (ho : w.optionGain = true) (hc : w.classBWage) (hf : w.filedInTime = false)
+    (ha : w.assessed < d + 70000) : Within w := by
+  have hg : ¬ IG w := by simp [IG, ht]
+  cases Classical.em (Long w) with
+  | inl hlong => exact ⟨d, 10, hs, .fraud hl hm hg h95 hp hlong,
+      Nat.lt_of_lt_of_le ha (Nat.add_le_add_left (by decide) d)⟩
+  | inr hnl => exact ⟨d, 7, hs, .optionUnfiled hl hm ht h95 (plain_mono w d hp) hnl ho hc hf, ha⟩
+
 /-- 확정된 결정·판결이 없으면 쟁송 특례가 없다. -/
 theorem not_rulingSpecial_of_none (w : World) (h : w.rulingFinal = none) : ¬ RulingSpecial w := by
   intro ⟨r, hr, _⟩
@@ -471,6 +498,9 @@ theorem not_rulingSpecial_of_late (w : World) (r : Date) (h : w.rulingFinal = so
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
+  permitValidYear := none
+  optionGain := false
+  classBWage := False
   tax := .income
   levy := .principal
   liable := .taxpayer
