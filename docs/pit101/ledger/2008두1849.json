@@ -193,7 +193,7 @@
     "quote": "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
    },
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
+   "unproved_kind": "no_facts",
    "unproved_reason": "시가가 보충적 평가액이라는 판단은 있으나 평가액·거래가액의 금액이 판결문에 없어 저가 요건을 사실에서 끌어낼 수 없다.",
    "partial": {
     "goal": "IncomeCovered w ∧ Related w",
