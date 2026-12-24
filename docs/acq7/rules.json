@@ -15,7 +15,7 @@
    "ShareEvent w",
    "ShareEvent w ∧ w.canExercise",
    "w.valueIncreased ∧ w.ownsLand",
-   "w.builder ∧ w.usable"
+   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable"
   ],
   "notLiable": [
    "¬ Liable w",
@@ -31,7 +31,7 @@
   "ShareEvent w",
   "ShareEvent w ∧ w.canExercise",
   "w.valueIncreased ∧ w.ownsLand",
-  "w.builder ∧ w.usable",
+  "(w.builder ∨ w.ownerAtUsable) ∧ w.usable",
   "¬ ByPayment w",
   "¬ TrustorLiable w"
  ],
@@ -183,6 +183,18 @@
    "text": "기부채납 조건 취득으로 비과세된 부동산을 가진 법인의 과점주주가 되어 간주취득하는 것도 비과세다",
    "sources": [
     "2009두20816"
+   ]
+  },
+  "beneficiary": {
+   "text": "수익권이 신탁 부동산의 이전을 청구할 수 있는 것이 아니라 금전청구권에 불과하면 수익자는 부동산을 취득한 것이 아니다",
+   "sources": [
+    "2025두33790"
+   ]
+  },
+  "building_owner": {
+   "text": "건축 취득은 사용승인일과 사실상 사용일 중 빠른 날에 그때의 건축물 소유자에게 성립한다",
+   "sources": [
+    "2020두49997"
    ]
   }
  },

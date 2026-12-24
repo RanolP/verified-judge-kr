@@ -59,6 +59,10 @@ inductive Cause
   | statutoryTrust
   /-- 매매계약의 소급적 합의해제에 따른 원상회복 -/
   | rescissionRestore
+  /-- 신탁 수익권의 승계(위탁자 사망 등) -/
+  | beneficiary
+  /-- 연부 취득 -/
+  | installment
 
 structure World where
   subject : Subject
@@ -90,7 +94,13 @@ structure World where
   replotLandDelivered : Prop
   /-- 점유취득시효가 완성되었다 -/
   prescriptionDone : Prop
+  /-- 수익권의 내용이 신탁 부동산의 이전을 청구할 수 있는 것이다 -/
+  canClaimConveyance : Prop
+  /-- 연부금을 지급했다 -/
+  installmentPaid : Prop
   -- 건축·재개발
+  /-- 건축물의 취득일 당시 원고가 소유자이다 -/
+  ownerAtUsable : Prop
   /-- 원고가 자기 비용과 재료로 건축한 원시취득자이다 -/
   builder : Prop
   /-- 사용승인·임시사용승인 또는 사실상 사용 -/
@@ -181,6 +191,10 @@ def Acquired (w : World) : Prop :=
   | .gift => ByTitle w ∨ w.buyerParty
   | .inheritance => True
   | .prescription => ByTitle w ∨ w.prescriptionDone
+  -- [법리] 2025두33790: 수익권이 부동산 이전청구권이 아니라 금전청구권이면 부동산을 취득한 것이 아니다.
+  | .beneficiary => ByTitle w ∨ w.canClaimConveyance
+  -- 연부 취득은 연부금 지급일에 지급분만큼 취득한다(시행령 제73조 제5항, 85누10).
+  | .installment => ByTitle w ∨ w.installmentPaid
   | _ => ByTitle w
 
 /-- 비과세 (구 제110조, 현행 제9조). 조문에 열거된 것만이다(91누10411).
@@ -195,9 +209,10 @@ def PropertyLiable (w : World) : Prop :=
 
 /-! ## 건축·재개발 -/
 
-/-- 건축에 의한 원시취득 (시행령 제73조 제4항, 제20조 제6항). -/
+/-- 건축에 의한 취득 (시행령 제73조 제4항, 제20조 제6항).
+    [법리] 취득일은 사용승인일과 사실상 사용일 중 빠른 날이고 그때의 소유자가 납세의무자다(2020두49997). -/
 def BuildingLiable (w : World) : Prop :=
-  w.builder ∧ w.usable ∧ ¬ w.vestsInState ∧ ¬ w.donationConditioned
+  (w.builder ∨ w.ownerAtUsable) ∧ w.usable ∧ ¬ w.vestsInState ∧ ¬ w.donationConditioned
 
 /-- [법리] 재개발 아파트는 분양처분 고시 전에는 취득 대상이 아니다(2001두11090, 2002두12762). -/
 def RedevelopmentLiable (w : World) : Prop := w.allotmentNotified
@@ -276,6 +291,9 @@ def World.base : World where
   timelyRescissionProven := False
   replotLandDelivered := False
   prescriptionDone := False
+  canClaimConveyance := False
+  installmentPaid := False
+  ownerAtUsable := False
   builder := False
   usable := False
   vestsInState := False
