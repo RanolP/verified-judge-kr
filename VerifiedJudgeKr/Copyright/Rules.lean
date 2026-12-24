@@ -677,6 +677,9 @@ inductive Reliance (w : World) : Prop
 inductive NotJointWork (w : World) : Prop
   /-- [법리] 선행 저작자에게 자기 창작으로 완결된 저작물을 만들려는 의사만 있으면 공동창작의 의사가 없다(2014도16517). -/
   | noJointIntent : w.priorAuthorMeantOwnCompleteWork → NotJointWork w
+  /-- 각자의 이바지한 부분을 분리하여 이용할 수 있으면 공동저작물이 아니라 결합저작물이다
+  (구법 제2조 제13호, 현행 제2조 제21호의 정의, 2013다58460). -/
+  | separable : ¬ w.contributionsInseparable → NotJointWork w
 
 inductive NotAcquiredCopyUse (w : World) : Prop
   /-- [법리] 침해 프로그램을 만든 사람은 그 복제물을 '취득한 자'가 아니다(2015도1877, 구 컴퓨터프로그램 보호법 제29조 제4항 제2호). -/

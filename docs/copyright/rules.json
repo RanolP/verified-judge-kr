@@ -104,6 +104,10 @@
   "consentIrrevocable": [
    "ConsentNotRevocable w"
   ],
+  "notJointWork": [
+   "NotJointWork w"
+  ],
+  "other": [],
   "undetermined": []
  },
  "weak_goals": [
@@ -155,7 +159,9 @@
   "falseAttribution": "저작자 허위표시 공표죄 성립",
   "aidingByLink": "링크에 의한 방조 성립",
   "consentIrrevocable": "공표 동의 철회 불가",
-  "undetermined": "결론 없음"
+  "undetermined": "결론 없음",
+  "notJointWork": "공동저작물이 아님(결합저작물)",
+  "other": "저작권 침해 성립 여부가 아닌 쟁점(손해액·계약 해석·절차·다른 법령)"
  },
  "whole_text_fields": [],
  "evaluative": [
@@ -534,6 +540,13 @@
    "sources": [
     "2017도18230",
     "2017도18746"
+   ]
+  },
+  "separable_contributions": {
+   "text": "각자의 이바지한 부분을 분리하여 이용할 수 있으면 공동저작물이 아니라 결합저작물이다(공동저작물의 정의 규정)",
+   "sources": [
+    "2004마639",
+    "2013다58460"
    ]
   }
  },
