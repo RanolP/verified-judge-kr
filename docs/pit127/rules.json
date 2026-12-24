@@ -37,7 +37,6 @@
    "UnregisteredPatentNotDomestic w",
    "¬ TransferRoyaltyB w",
    "ExemptCapitalGain w",
-   "NoProvenPayment w",
    "CollectionNoticeDefective w",
    "ClassBWage w",
    "ExtinguishedBeforeDisposition w",
@@ -77,7 +76,6 @@
   "UnregisteredPatentNotDomestic w",
   "¬ TransferRoyaltyB w",
   "ExemptCapitalGain w",
-  "NoProvenPayment w",
   "CollectionNoticeDefective w",
   "ClassBWage w",
   "ExtinguishedBeforeDisposition w",
@@ -125,7 +123,6 @@
   "LaterSharesNotExempt",
   "LuxResident",
   "NewActBasis",
-  "NoProvenPayment",
   "NoSeparateInterestWithholding",
   "NonMemberShareAtDomesticRate",
   "NotAssetUseBenefit",
@@ -141,7 +138,8 @@
   "TransferRoyaltyB",
   "UnregisteredPatentNotDomestic",
   "UsResidentToMembersExtent",
-  "thinCapMultiple"
+  "thinCapMultiple",
+  "listedKinds"
  ],
  "doctrines": {
   "own_obligation": {

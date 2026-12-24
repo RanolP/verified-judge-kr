@@ -64,8 +64,6 @@ structure World where
   /-- 원고가 그 소득을 지급했다(`some false`: 지급하지 않았다). -/
   paid : Option Bool := none
   basis : Basis := .principal
-  /-- 소득 지급 사실이 법원에서 증명되었다(`some false`: 인정할 증거가 없다고 했다). -/
-  paymentProven : Option Bool := none
   /-- 원천징수업무를 명시적으로 위임받았다. -/
   explicitDelegation : Option Bool := none
   -- 급여
@@ -187,9 +185,6 @@ def World.base : World where
 법인세법 제73조 제1항, 제98조 제1항(구 제59조 제1항). -/
 def PayerOfIncome (w : World) : Prop := w.paid = some true ∧ (w.basis = .principal ∨ w.basis = .guarantee)
 
-/-- 지급 사실이 없으면(증명되지 않으면) 지급자의 원천징수의무가 없다. 구 소득세법 제142조 제1항("지급하는 자"). -/
-def NoProvenPayment (w : World) : Prop := w.paymentProven = some false
-
 /-! ## 급여 -/
 
 /-- 을종 근로소득: 국외의 외국법인이 지급한 급여. 구 소득세법 제21조 제1항 제2호 (나)목(1995. 12. 31.까지).
@@ -251,8 +246,12 @@ def NotIncomePayment (w : World) : Prop :=
 금전 자체를 받은 것은 여기에 들지 않는다. -/
 def NotAssetUseBenefit (w : World) : Prop := w.receivedMoneyItself = true
 
-/-- 구 소득세법 제142조 제1항이 열거하지 않은 소득(부동산소득)이 원천징수세액의 과세표준에 들어갔다. -/
-def BaseHasUnlistedIncome (w : World) : Prop := Kind.realEstate ∈ w.baseIncludes
+/-- 구 소득세법 제142조 제1항이 원천징수 대상으로 든 소득의 종류(사업소득은 대통령령이 정하는 것만이지만 구별하지 않는다).
+부동산소득은 없다. -/
+def listedKinds : List Kind := [.interest, .dividend, .business, .wageA, .otherIncome, .retirement]
+
+/-- 열거되지 않은 소득이 원천징수세액의 과세표준에 들어갔다. -/
+def BaseHasUnlistedIncome (w : World) : Prop := ∃ k ∈ w.baseIncludes, k ∉ listedKinds
 
 /-- 법인세법 제98조 제1항: 원천징수는 지급액을 기준으로 한다. 세액을 빼고 지급한 것이 증명되지 않았는데
 세액 상당액을 더하면 지급액을 넘는다. -/
