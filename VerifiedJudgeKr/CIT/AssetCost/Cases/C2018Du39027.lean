@@ -30,8 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 각 건축물의 토지사용기간 만료 시 가액을 토지사용기간으로 안분한 금액을 기초로" -/
   f2 : w.officeBasis = some .expiryValue
 
-theorem holding (w : World) (hf : Findings w) : OfficeRight w := by
-  exact ⟨_, hf.f2, by simp [basis, hf.f1]⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s37] 원문: "실질적으로 이 사건 토지의 임대료의 일부를 후불로 지급받는 것에 해당한다고 보고" -/
+  a1 : w.transferIsRent
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OfficeRight w := by
+  exact ⟨fun _ => ha.a1, _, hf.f2, by simp [basis, hf.f1]⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : OfficeRight w := by
 def model : World :=
   { World.base with
     method := .deferredRent
-    officeBasis := some .expiryValue }
+    officeBasis := some .expiryValue
+    transferIsRent := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

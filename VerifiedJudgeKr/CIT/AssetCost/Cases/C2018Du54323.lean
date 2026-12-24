@@ -35,8 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.officeBasis = some .predecessorBook
 
 theorem holding (w : World) (hf : Findings w) : OfficeRight w := by
-  refine ⟨_, hf.f4, ?_⟩
-  simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]
+  refine ⟨fun h => by simp [hf.f1] at h, _, hf.f4, ?_⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 

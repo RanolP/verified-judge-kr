@@ -234,11 +234,11 @@
     "src": "s27",
     "quote": "원심의 판단에 상고이유 주장과 같이 구 국세기본법 제14조 제3항의 해석 및 적용에 관한 법리를 오해한 잘못이 없다"
    },
-   "status": "proved",
-   "goal": "ReconstitutedPriorBook w",
-   "proof": "exact ⟨ha.a1, hf.f2⟩",
+   "status": "unproved",
    "model": "method := .mergedAsset\nofficeBasis := some .priorBook\navoidancePurposeOnly := True",
-   "note": "국세기본법 제14조 제3항의 요건 중 \"직접 거래와 같이 평가될 수 있다\"(시간 간격·위험부담)는 전제 a1에 묶여 있고 따로 옮기지 않았다. 원문 대조도 못 했다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 국세기본법 제14조 제3항으로 분할·합병을 재구성할 수 있는가다. \"조세 회피 외의 합리적 이유가 없다\"는 원심 판단 하나를 전제로 받으면 재구성 결론을 받는 것과 같다. 법리가 든 제반 사정(목적·경위·시간 간격·손실 위험)에서 요건을 도출하는 규칙이 없다.",
+   "doctrines_used": [],
    "same_case_doctrine": []
   }
  ]

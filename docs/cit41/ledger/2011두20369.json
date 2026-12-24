@@ -109,7 +109,7 @@
    },
    "status": "proved",
    "goal": "OfficeWrong w",
-   "proof": "exact ⟨.givenMarketValue, .marketValue, hf.f2, by simp [basis, hf.f1], by decide⟩",
+   "proof": "exact ⟨fun h => by simp [hf.f1] at h, .givenMarketValue, .marketValue, hf.f2, by simp [basis, hf.f1], by decide⟩",
    "model": "method := .exchange\nofficeBasis := some .givenMarketValue",
    "note": "officeBasis는 처분을 지탱하려는 피고의 주장이다.",
    "same_case_doctrine": []

@@ -30,8 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s23] 원문: "그 신축원가 중 2002 내지 2004 사업연도에 대응하는 부분을 해당 사업연도의 익금에 산입" -/
   f2 : w.officeBasis = some .constructionCost
 
-theorem holding (w : World) (hf : Findings w) : OfficeWrong w := by
-  exact ⟨.constructionCost, .expiryValue, hf.f2, by simp [basis, hf.f1], by decide⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s25] 원문: "휴게소 등과 대가관계가 있는 부분" -/
+  a1 : w.transferIsRent
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OfficeWrong w := by
+  exact ⟨fun _ => ha.a1, .constructionCost, .expiryValue, hf.f2, by simp [basis, hf.f1], by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : OfficeWrong w := by
 def model : World :=
   { World.base with
     method := .deferredRent
-    officeBasis := some .constructionCost }
+    officeBasis := some .constructionCost
+    transferIsRent := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

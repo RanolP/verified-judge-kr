@@ -212,11 +212,11 @@
     "src": "s16",
     "quote": "그와 같이 한 원심의 결론은 결국 정당하고"
    },
-   "status": "proved",
-   "goal": "basis w = some .bookedContribution",
-   "proof": "simp [basis, hf.f1, hf.f2]",
+   "status": "unproved",
    "model": "method := .contributedAsset\nera := some .r1999",
-   "note": "원가 측정치만 증명했다. 일반 분양 소득이 조합에 생기고 조합원에게 분배되는지, 과세처분의 소득 계산이 이 측정치를 썼는지는 목표에 없다(판결에 처분청의 원가 계산이 적혀 있지 않다).",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 재건축조합에 일반 분양 소득이 생겨 귀속·분배되는가다. 원가 측정치는 다투지 않아 증명해도 다툼을 가르지 못한다. 판결문은 장부가액이 시가를 넘는지(영 제72조 제1항 제3호 단서)도 적지 않았다.",
+   "doctrines_used": [],
    "same_case_doctrine": []
   }
  ]

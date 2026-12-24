@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 과세처분(처분이 쓴 취득가액·익금 산정)이 적법하다
 [s16] 원문: "그와 같이 한 원심의 결론은 결국 정당하고"
+
+**미증명** (rule_gap): 다툼은 재건축조합에 일반 분양 소득이 생겨 귀속·분배되는가다. 원가 측정치는 다투지 않아 증명해도 다툼을 가르지 못한다. 판결문은 장부가액이 시가를 넘는지(영 제72조 제1항 제3호 단서)도 적지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -29,11 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.method = .contributedAsset
   /-- [m1] 원문: "구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것) 제11조 제2호, 제72조 제1항 제3호" -/
   f2 : w.era = some .r1999
-
-theorem holding (w : World) (hf : Findings w) : basis w = some .bookedContribution := by
-  simp [basis, hf.f1, hf.f2]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

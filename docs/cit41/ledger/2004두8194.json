@@ -92,29 +92,17 @@
      "prop": "w.officeAreaApportion = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s7",
-     "quote": "이 사건 집합건물의 층별 시가 차이",
-     "prop": "w.unitValuesDiffer"
-    }
-   ],
+   "assessments": [],
    "conclusion": {
     "src": "s8",
     "quote": "원심의 위와 같은 판단은 정당한 것으로 수긍이 가고"
    },
-   "status": "proved",
-   "goal": "AllocationDefective w",
-   "proof": "exact ⟨hf.f1, ha.a1, hf.f2⟩",
+   "status": "unproved",
    "model": "bulkSplitSale := true\nofficeAreaApportion := true\nunitValuesDiffer := True",
-   "note": "층별 감정가액 비례 안분이 옳은 방법이라는 부분과 감정 시점의 적정성(s9)은 목표에 없다.",
-   "doctrines_used": [
-    "apportion_by_value"
-   ],
-   "same_case_doctrine": [
-    "apportion_by_value"
-   ]
+   "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "일괄취득 자산의 분할 양도분 원가를 나누는 방법을 정한 당시 조문이 없고, 판결문에도 일반 법리 문장이 없다(원심의 안분 방법을 수긍할 뿐이다). \"시가 차이를 무시한 일률 안분은 불합리하다\"를 법리 규칙으로 세우면 이 사건 결론을 옮긴 것이 된다. 토지·건물 시가 비례 안분 문언은 대통령령 제23589호(2012)부터다.",
+   "same_case_doctrine": []
   }
  ]
 }

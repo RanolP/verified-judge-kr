@@ -282,16 +282,23 @@
      "prop": "w.officeBasis = some .expiryValue"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s37",
+     "quote": "실질적으로 이 사건 토지의 임대료의 일부를 후불로 지급받는 것에 해당한다고 보고",
+     "prop": "w.transferIsRent"
+    }
+   ],
    "conclusion": {
     "src": "s26",
     "quote": "안분한 금액을 임대료로 보아 익금에 산입해야 한다"
    },
    "status": "proved",
    "goal": "OfficeRight w",
-   "proof": "exact ⟨_, hf.f2, by simp [basis, hf.f1]⟩",
-   "model": "method := .deferredRent\nofficeBasis := some .expiryValue",
-   "note": "법인세 부분만. 금전 사용료 합산과 감정평가의 당부, 부가가치세는 목표에 없다.",
+   "proof": "exact ⟨fun _ => ha.a1, _, hf.f2, by simp [basis, hf.f1]⟩",
+   "model": "method := .deferredRent\nofficeBasis := some .expiryValue\ntransferIsRent := True",
+   "note": "법인세의 측정치만이다. 안분 비율·감정의 당부는 목표에 없다. 무상이전이 임대의 대가라는 것은 전제 a1(원심의 판단)이다.",
    "doctrines_used": [
     "no_implicit_pv"
    ],

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분이 위법하다
 [s20] 원문: "이러한 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: reserve_elective
+**미증명** (rule_gap): 다툼은 피합병법인이 대손충당금을 설정하지 않게 한 것을 실질과세·신의칙·부당행위계산부인으로 다시 볼 수 있는가다. 장부가액 승계와 미설정 사실은 다투지 않았고 증명해도 다툼을 가르지 못한다. 그 배제 사유를 판단하는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -38,11 +38,11 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "국민카드는 위 의제사업연도에 대손충당금을 설정하지 아니하였고" -/
   f5 : w.predecessorReserved = false
 
-theorem holding (w : World) (hf : Findings w) : SuccessorCarriesAndReserves w := by
-  refine ⟨?_, hf.f5⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : basis w = some .predecessorBook := by
   simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3, hf.f4]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -147,12 +147,16 @@
     "src": "s17",
     "quote": "시가로 볼 수 없다고 판단한 것은 정당하고"
    },
-   "status": "proved",
-   "goal": "OfficeWrong w",
-   "proof": "exact ⟨.givenBookValue, .marketValue, hf.f2, by simp [basis, hf.f1], by decide⟩",
+   "status": "unproved",
    "model": "method := .exchange\nofficeBasis := some .givenBookValue",
-   "note": "피고가 시가를 증명하지 못해 처분손실 부인 전부가 위법하다는 결론과 보충적 평가방법 부분(s16, s18)은 목표에 없다.",
-   "same_case_doctrine": []
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 주식의 시가가 양도 사업부의 장부가액과 같은가다. 과세관청의 전제를 \"장부가액\"이라는 별도 측정치로 옮기면 시가와 다르다는 답이 입력에서 정해진다. 법원은 증명 부족으로 판단했고, 이를 전제로 받으면 결론을 받는 것이 된다.",
+   "doctrines_used": [],
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "basis w = some .marketValue",
+    "proof": "simp [basis, hf.f1]"
+   }
   }
  ]
 }

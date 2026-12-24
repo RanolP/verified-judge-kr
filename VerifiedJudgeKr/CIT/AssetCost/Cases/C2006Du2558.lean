@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분(처분이 쓴 취득가액·익금 산정)이 적법하다
 [s14] 원문: "같은 취지의 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: goodwill_excess
+**미증명** (rule_gap): 다툼은 원고가 계상한 영업권이 초과수익력의 대가인가다. "객관적 평가를 거쳐 영업권으로 산정하였다고 보기 어렵다"는 판단 하나를 전제로 받으면 영업권 부정이라는 결론을 받는 것과 같다. 결손 지속·동종업체 수익·명목 변경 같은 사정에서 초과수익력 부존재를 도출하는 조문·일반 법리가 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,12 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "객관적이고 공정한 평가를 거쳐 영업권으로 산정하였다고 보기 어려울" -/
   a1 : ¬ w.excessPowerEvaluated
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ GoodwillAcquired w := by
-  intro h
-  exact ha.a1 h.2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

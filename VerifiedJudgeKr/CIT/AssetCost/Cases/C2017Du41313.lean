@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세처분(처분이 쓴 취득가액·익금 산정)이 적법하다
 [s27] 원문: "원심의 판단에 상고이유 주장과 같이 구 국세기본법 제14조 제3항의 해석 및 적용에 관한 법리를 오해한 잘못이 없다"
+
+**미증명** (rule_gap): 다툼은 국세기본법 제14조 제3항으로 분할·합병을 재구성할 수 있는가다. "조세 회피 외의 합리적 이유가 없다"는 원심 판단 하나를 전제로 받으면 재구성 결론을 받는 것과 같다. 법리가 든 제반 사정(목적·경위·시간 간격·손실 위험)에서 요건을 도출하는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,11 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s26] 원문: "법인세 회피의 목적 외 사업상의 필요 등 다른 합리적인 이유가 있다고 보기 어렵고" -/
   a1 : w.avoidancePurposeOnly
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ReconstitutedPriorBook w := by
-  exact ⟨ha.a1, hf.f2⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

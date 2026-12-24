@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분이 위법하다
 [s16] 원문: "2000. 7. 26.의 시가를 합산하여 산정하여야 한다고 한 결론에 있어서는 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: exchange_control
+**미증명** (rule_gap): 판결이 가른 것은 교환 취득 주식의 평가기준일이 처분권 취득일(7. 26.)인가 감액 합의일(7. 25.)인가다. 두 날짜가 다르다는 명제는 날짜만으로 성립해 다툼을 가르지 않고, 처분이 쓴 측정치·기준일은 판결문에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,10 +34,11 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2000. 7. 25. 케이티의 한솔엠닷컴에 대한 자산실사결과를 반영하여 양도대가를 일부 감액하면서" -/
   f3 : w.agreementDate = some 20000725
 
-theorem holding (w : World) (hf : Findings w) : ValuationNotAtAgreement w := by
-  exact ⟨hf.f1, 20000726, 20000725, hf.f2, hf.f3, by decide⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : basis w = some .marketValue := by
+  simp [basis, hf.f1]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

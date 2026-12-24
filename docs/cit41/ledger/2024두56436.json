@@ -231,7 +231,7 @@
    },
    "status": "proved",
    "goal": "OfficeWrong w",
-   "proof": "refine ⟨.givenBookValue, .marketValue, hf.f4, ?_, by decide⟩\nsimp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]",
+   "proof": "refine ⟨fun h => by simp [hf.f1] at h, .givenBookValue, .marketValue, hf.f4, ?_, by decide⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]",
    "model": "method := .contributionShare\nera := some (eraOfDate 20161124)\nacqDate := some 20161124\nofficeBasis := some .givenBookValue",
    "note": "예비적 처분사유만. 국제조세조정법상 정상가격(주위적 처분사유)은 목표에 없다. 756억 원이 장부가액과 같다는 것은 s11.",
    "same_case_doctrine": []

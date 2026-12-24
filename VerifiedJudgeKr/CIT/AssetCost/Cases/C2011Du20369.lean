@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : w.officeBasis = some .givenMarketValue
 
 theorem holding (w : World) (hf : Findings w) : OfficeWrong w := by
-  exact ⟨.givenMarketValue, .marketValue, hf.f2, by simp [basis, hf.f1], by decide⟩
+  exact ⟨fun h => by simp [hf.f1] at h, .givenMarketValue, .marketValue, hf.f2, by simp [basis, hf.f1], by decide⟩
 
 #assert_no_extra_axioms holding
 

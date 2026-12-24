@@ -163,17 +163,16 @@
     "src": "s16",
     "quote": "2000. 7. 26.의 시가를 합산하여 산정하여야 한다고 한 결론에 있어서는 정당하고"
    },
-   "status": "proved",
-   "goal": "ValuationNotAtAgreement w",
-   "proof": "exact ⟨hf.f1, 20000726, 20000725, hf.f2, hf.f3, by decide⟩",
+   "status": "unproved",
    "model": "method := .exchange\ncontrolDate := some 20000726\nagreementDate := some 20000725",
-   "note": "주권 교부일을 실질적 처분권 취득일로 옮겼다. 원고 패소·승소 금액과 증권거래세 부분은 목표에 없다.",
-   "doctrines_used": [
-    "exchange_control"
-   ],
-   "same_case_doctrine": [
-    "exchange_control"
-   ]
+   "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "판결이 가른 것은 교환 취득 주식의 평가기준일이 처분권 취득일(7. 26.)인가 감액 합의일(7. 25.)인가다. 두 날짜가 다르다는 명제는 날짜만으로 성립해 다툼을 가르지 않고, 처분이 쓴 측정치·기준일은 판결문에 없다.",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "basis w = some .marketValue",
+    "proof": "simp [basis, hf.f1]"
+   }
   }
  ]
 }

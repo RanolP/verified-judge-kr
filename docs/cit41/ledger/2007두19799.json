@@ -126,6 +126,12 @@
      "src": "m3",
      "quote": "구 법인세법 시행령(2008. 2. 29. 대통령령 제20720호로 개정되기 전의 것) 제72조 제1항 제3호",
      "prop": "w.era = some .r1999"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "법인세법상 시가의 범위 내에 있으므로",
+     "prop": "w.bookAboveMarket = false"
     }
    ],
    "assessments": [],
@@ -133,12 +139,16 @@
     "src": "s12",
     "quote": "원심이 조합원분 아파트의"
    },
-   "status": "proved",
-   "goal": "OfficeRight w",
-   "proof": "refine ⟨_, hf.f2, ?_⟩\nsimp [basis, hf.f1, hf.f3]",
-   "model": "method := .contributedAsset\nofficeBasis := some .bookedContribution\nera := some .r1999",
-   "note": "officeBasis는 경정거부로 유지된 당초 신고의 원가다. 일반 분양 소득이 발생했는지(조합원분을 합쳐 볼지)는 목표에 없다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "method := .contributedAsset\nofficeBasis := some .bookedContribution\nera := some .r1999\nbookAboveMarket := false",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 지분제 재건축조합에 일반 분양 소득이 생겨 귀속·분배되는가다. 원가 측정치(장부상 출자가액)는 다투지 않아, 이를 증명해도 다툼을 가르지 못한다. 조합의 소득 귀속·분배를 정하는 규칙이 없다.",
+   "doctrines_used": [],
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "basis w = some .bookedContribution",
+    "proof": "simp [basis, hf.f1, hf.f3, hf.f4]"
+   }
   }
  ]
 }

@@ -123,17 +123,12 @@
     "src": "s14",
     "quote": "같은 취지의 원심의 판단은 정당하고"
    },
-   "status": "proved",
-   "goal": "¬ GoodwillAcquired w",
-   "proof": "intro h\nexact ha.a1 h.2",
+   "status": "unproved",
    "model": "businessTransfer := true\nexcessPowerEvaluated := False",
-   "note": "환율조정계정이 양도대상 자산이 아니라는 점과 명목 변경(s13)은 목표에 쓰지 않았다.",
-   "doctrines_used": [
-    "goodwill_excess"
-   ],
-   "same_case_doctrine": [
-    "goodwill_excess"
-   ]
+   "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 원고가 계상한 영업권이 초과수익력의 대가인가다. \"객관적 평가를 거쳐 영업권으로 산정하였다고 보기 어렵다\"는 판단 하나를 전제로 받으면 영업권 부정이라는 결론을 받는 것과 같다. 결손 지속·동종업체 수익·명목 변경 같은 사정에서 초과수익력 부존재를 도출하는 조문·일반 법리가 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

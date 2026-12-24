@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분이 위법하다
 [s16] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍이 간다"
 
-이 판결이 스스로 세운 법리로 증명함: incidental
+**미증명** (rule_gap): 다툼은 합병 취득 주식에 분담금을 부대비용으로 더할 수 있는가다. 취득 방법을 가리지 않는다는 법리를 규칙으로 두어도 "그 분담금은 주식을 취득하기 위한 비용"이라는 원심의 판단을 전제로 받아야 하고, 그 판단이 곧 결론이다. 취득을 위한 지출인지 가르는 조문·일반 법리가 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,11 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "이 사건 농어촌특별세 분담금은 이 사건 주식을 취득하기 위하여 지급된 비용" -/
   a1 : w.spentToAcquire
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : IncidentalInCost w := by
-  exact ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

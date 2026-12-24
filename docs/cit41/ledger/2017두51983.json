@@ -622,16 +622,23 @@
      "prop": "w.officeBasis = some .expiryValue"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s17",
+     "quote": "실질적으로 이 사건 토지에 대한 임대료의 일부를 후불로 지급받는 것에 해당한다고 보고",
+     "prop": "w.transferIsRent"
+    }
+   ],
    "conclusion": {
     "src": "s32",
     "quote": "안분한 금액을 임대료로 보아 익금에 산입하여야 한다"
    },
    "status": "proved",
    "goal": "OfficeRight w",
-   "proof": "exact ⟨_, hf.f2, by simp [basis, hf.f1]⟩",
-   "model": "method := .deferredRent\nofficeBasis := some .expiryValue",
-   "note": "법인세 부분만. 안분 비율과 감정의 당부는 목표에 없다.",
+   "proof": "exact ⟨fun _ => ha.a1, _, hf.f2, by simp [basis, hf.f1]⟩",
+   "model": "method := .deferredRent\nofficeBasis := some .expiryValue\ntransferIsRent := True",
+   "note": "법인세의 측정치만이다. 안분 비율·감정의 당부는 목표에 없다. 무상이전이 임대의 대가라는 것은 전제 a1(원심의 판단)이다.",
    "doctrines_used": [
     "no_implicit_pv"
    ],
@@ -658,10 +665,11 @@
     "src": "s43",
     "quote": "취득가액 산정에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
    },
-   "status": "proved",
-   "goal": "¬ BorneCost w",
-   "proof": "intro h\nrw [BorneCost, hf.f1] at h\ncases h",
+   "status": "unproved",
    "model": "reimbursed := true",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 협약에 따라 정산받기로 한 사업비가 수도시설이용권의 취득가액인가다. 판결문은 원심 결론을 수긍할 뿐 일반 법리를 적지 않았고, 조문에도 정산분을 원가에서 뺀다는 문언이 없다. 결론을 [법리] 규칙으로 옮긴 증명은 순환이다.",
+   "doctrines_used": [],
    "same_case_doctrine": []
   },
   {
@@ -683,10 +691,11 @@
     "src": "s46",
     "quote": "자산의 취득가액에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
    },
-   "status": "proved",
-   "goal": "PartOfMainAsset w",
-   "proof": "exact hf.f1",
+   "status": "unproved",
    "model": "builtForOtherAsset := true",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 가설건축물이 독립된 감가상각 자산인가다. \"다른 자산의 건설을 위한 것\"이라는 원심 판단을 사실로 받으면 목표가 그 사실과 같다. 판결문에 일반 법리가 없다.",
+   "doctrines_used": [],
    "same_case_doctrine": []
   },
   {
@@ -720,17 +729,12 @@
     "src": "s91",
     "quote": "취득가액에 포함된다고 보아야 하고"
    },
-   "status": "proved",
-   "goal": "LaborCostOfConstruction w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "status": "unproved",
    "model": "method := .selfMade\nregularRetirementPay := true\nservedOnConstruction := true",
-   "note": "공항을 원고가 건설했다는 점(method)은 \"건설본부\" 표현에서 옮겼다. 지급대상이 일시 확대되었다는 반론은 규칙에서 따지지 않는다(상시 제도 전제).",
-   "doctrines_used": [
-    "retirement_labor"
-   ],
-   "same_case_doctrine": [
-    "retirement_labor"
-   ]
+   "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 명예퇴직금이 근로의 대가(노무비)인가 위로금인가다. 영 제72조 제1항 제2호의 노무비에 드는지를 가르는 일반 법리가 판결문에 없고, \"상시 명예퇴직금은 근로의 대가\"라는 규칙은 이 사건 판단(s91)을 법리 모양으로 옮긴 것이다.",
+   "same_case_doctrine": []
   },
   {
    "id": "2017두51983-9",
@@ -757,17 +761,12 @@
     "src": "s111",
     "quote": "그 개설비용은 원고의 공항부지의 자본적 지출에 해당한다고 봄이 타당하고"
    },
-   "status": "proved",
-   "goal": "LandCapex w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "status": "unproved",
    "model": "accessRoadToOwnLand := true\nroadForPublicDonation := true",
-   "note": "기부채납이 사실상 불가능해졌다는 원심의 반론은 규칙에서 따지지 않는다.",
-   "doctrines_used": [
-    "road_capex"
-   ],
-   "same_case_doctrine": [
-    "road_capex"
-   ]
+   "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 기부채납이 끝나지 않은 진입도로의 개설비용이 토지의 자본적 지출인가다. 판결이 든 법리(2006두5502)는 무상 공여한 경우인데, 귀속하기로 한 것만으로 충분하다고 넓힌 부분이 이 판결의 판단(s111)이다. 이를 규칙의 필드 뜻에 넣으면 다툼이 정의에 숨는다.",
+   "same_case_doctrine": []
   }
  ]
 }

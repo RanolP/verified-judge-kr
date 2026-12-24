@@ -35,8 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.officeBasis = some .givenBookValue
 
 theorem holding (w : World) (hf : Findings w) : OfficeWrong w := by
-  refine ⟨.givenBookValue, .marketValue, hf.f4, ?_, by decide⟩
-  simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]
+  refine ⟨fun h => by simp [hf.f1] at h, .givenBookValue, .marketValue, hf.f4, ?_, by decide⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
