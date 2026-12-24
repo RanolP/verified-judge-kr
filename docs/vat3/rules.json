@@ -1,0 +1,100 @@
+{
+ "area": "vat3",
+ "title": "부가가치세 납세의무자(사업자) (구 부가가치세법 제2조)",
+ "lean_ns": "VJK.VAT.Taxpayer",
+ "lean_dir": "VerifiedJudgeKr/VAT/Taxpayer",
+ "rules_module": "VerifiedJudgeKr.VAT.Taxpayer.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Liable w"
+  ],
+  "unlawful": [
+   "¬ Liable w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Liable w"
+ ],
+ "conclusion_ko": {
+  "lawful": "납세의무자(사업자) 해당 여부에 관한 처분의 전제가 맞다",
+  "unlawful": "그 전제가 틀려 처분(의 그 부분)이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "unincorporated",
+  "separateGroup",
+  "bizForm",
+  "continuingIntent",
+  "incidental",
+  "declaredSaleBusiness",
+  "businessPurpose",
+  "substantivelyOwn",
+  "samePerson",
+  "coOwnerIsBusiness",
+  "settlorPaysUnderSec3",
+  "securityDisposal"
+ ],
+ "rule_predicates": [
+  "DeemedCorporation",
+  "SeparateEntity",
+  "Supplies",
+  "DeemedRealEstateDealer",
+  "InBusiness",
+  "JointForCoOwner",
+  "Liable"
+ ],
+ "doctrines": {
+  "business_form": {
+   "text": "사업상 독립적으로 공급하는 자는 부가가치를 창출할 정도의 사업형태를 갖추고 계속적·반복적 의사로 공급하는 자다",
+   "sources": [
+    "2003두5754",
+    "2010두8430",
+    "84누629",
+    "86누216",
+    "86누489",
+    "86누876",
+    "88누11339",
+    "88누5754",
+    "89누2646",
+    "89누6952",
+    "90누8442",
+    "92누5225",
+    "93누1053"
+   ]
+  },
+  "self_supply": {
+   "text": "당해 공급 자체를 사업으로 하는 자는 사업자다",
+   "sources": [
+    "86누622",
+    "88누11339"
+   ]
+  },
+  "incidental_supply": {
+   "text": "자기 사업의 범위 내에서 관련·부수하여 공급하는 자도 사업자다",
+   "sources": [
+    "86누622",
+    "88누11339"
+   ]
+  },
+  "trust_supplier": {
+   "text": "수탁자가 신탁재산을 처분하는 공급의 납세의무자는 수탁자이고, 이익·비용이 위탁자·수익자에게 귀속되어도 달리 보지 않는다",
+   "sources": [
+    "2012두22485",
+    "2018두33005"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/부가가치세법/법률/제2조/index.tsv",
+  "data/statutes/부가가치세법/법률/제3조/index.tsv",
+  "data/statutes/부가가치세법/법률/제6조/index.tsv",
+  "data/statutes/부가가치세법/법률/제10조/index.tsv",
+  "legalize-kr kr/부가가치세법/시행규칙.md 제1조 제1항 (재무부령 제1266호, 1977-07-01 시행; sha256(조문 블록) d6b635e91e9f8a67…)",
+  "legalize-kr kr/국세기본법/법률.md 제13조 제1항 (법률 제4810호, 1995-01-01 시행; e19c5004be4a9eb7…)",
+  "legalize-kr kr/국세기본법/법률.md 제14조 제1항, 제25조 제1항 (법률 제2679호, 1975-01-01 시행; 384bdd1dbf828551…, ce14ed3b6fdc9185…)"
+ ]
+}
