@@ -28,107 +28,107 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인 겸 상고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인 겸 피상고인】 용산세무서장 (소송대리인 법무법인 두레 담당변호사 김재구외 8인)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2006. 2. 16. 선고 2005누12932 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 각자가 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "1. 피고의 상고이유에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "소득세법 제20조 제1항 제1호는 갑종근로소득의 하나로",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "그 (가)목에서 ‘근로의 제공으로 인하여 받는 봉급·급료·보수·세비·임금·상여·수당과 이와 유사한 성질의 급여’를 규정하고 있는바, 이러한 근로소득은 지급형태나 명칭을 불문하고 성질상 근로의 제공과 대가관계에 있는 일체의 경제적 이익을 포함할 뿐만 아니라, 직접적인 근로의 대가 외에도 근로를 전제로 그와 밀접히 관련되어 근로조건의 내용을 이루고 있는 급여도 포함된다 할 것이다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "대법원 1972. 4. 28. 선고 71누222 판결,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s13",
    "text": "대법원 2007. 10. 25. 선고 2007두1934 판결 등 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s14",
    "text": "원심판결 이유에 의하면, 원심은 그 채용 증거를 종합하여 판시와 같은 사실을 인정한 다음, 주식회사 대선산업, 주식회사 대선건설 및 주식회사 대선씨엔디(이하 ‘이 사건 3개 법인’이라 한다)가 이 사건 3개 법인의 주주에 불과한 원고에 대하여 가지고 있는 대여금 및 가지급금 채권과 원고의 이 사건 3개 법인에 대한 이 사건 주식 양도대금 채권을 상계함으로써 원고가 얻은 경제적 이익은",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s15",
    "text": "소득세법 제20조 제1항 제1호 (가)목 소정의 근로소득에 해당하지 않는다고 판단하였는바, 앞서 본 법리와 기록에 비추어 살펴보면, 원심의 위와 같은 판단은 정당하고, 거기에 상고이유의 주장과 같은 근로소득에 관한 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "상고이유에서 지적하고 있는 대법원판결들은 이 사건과는 사안을 달리하는 것이어서 이 사건에 원용하기에 적절하지 않다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "2. 원고의 상고에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s18",
    "text": "원고가 제출한 상고장에 상고이유의 기재가 없고 또 법정기간 내에 상고이유서를 제출하지 아니하였다(원고가 제출한 상고이유서는 기간 경과 후인 2006. 4. 12.에 접수되었다).",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "3. 결 론",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "그러므로 상고를 모두 기각하고, 상고비용은 각자가 부담하도록 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s21",
    "text": "대법관 양창수(재판장) 김영란 이홍훈(주심) 안대희",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -136,8 +136,40 @@
    "id": "2006두4967-1",
    "set": "calibration",
    "old_expect": "unlawful",
-   "old_facts": "date := 20081224, assessed := .employment, employmentRel := some false",
-   "old_note": "[법원 구분 None] 근로소득은 근로 제공과 대가관계에 있는 일체의 경제적 이익과 근로를 전제로 밀접히 관련되어 근로조건의 내용을 이루는 급여를 포함하나, 3개 법인의 주주에 불과한 원고가 상계로 얻은 경제적 이익은 근로소득에 해당하지 않는다는 원심을 지지(피고 상고 기각, 원고 상고는 상고이유서 미제출로 기각). 정당한 소득 구분은 판단하지 않음."
+   "old_note": "[법원 구분 None] 근로소득은 근로 제공과 대가관계에 있는 일체의 경제적 이익과 근로를 전제로 밀접히 관련되어 근로조건의 내용을 이루는 급여를 포함하나, 3개 법인의 주주에 불과한 원고가 상계로 얻은 경제적 이익은 근로소득에 해당하지 않는다는 원심을 지지(피고 상고 기각, 원고 상고는 상고이유서 미제출로 기각). 정당한 소득 구분은 판단하지 않음.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s15",
+    "quote": "소득세법 제20조 제1항 제1호 (가)목 소정의 근로소득에 해당하지 않는다고 판단하였는바"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "이 사건 3개 법인의 주주에 불과한 원고",
+     "prop": "w.laborProvided = some false"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "이 사건 3개 법인의 주주에 불과한 원고",
+     "prop": "w.insider = some false"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.disposition = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "laborProvided := some false\ninsider := some false\ndisposition := none",
+   "status": "proved",
+   "goal": "¬ EmploymentIncome w",
+   "proof": "intro h\nrcases h with h | h | h | h | h\n· exact absurd (hf.f1.symm.trans h.1) (by decide)\n· exact absurd (hf.f3.symm.trans h) (by decide)\n· exact absurd (hf.f1.symm.trans h.2.1) (by decide)\n· exact absurd (hf.f2.symm.trans h.1) (by decide)\n· exact absurd (hf.f1.symm.trans h.1) (by decide)",
+   "note": "\"주주에 불과한\"을 근로 제공·경영자 지위가 없다는 사실로 읽었다. 검토자가 볼 것.",
+   "same_case_doctrine": []
   }
  ]
 }

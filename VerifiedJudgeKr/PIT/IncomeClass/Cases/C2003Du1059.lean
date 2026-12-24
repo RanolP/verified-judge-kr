@@ -1,0 +1,53 @@
+import VerifiedJudgeKr.PIT.IncomeClass.Rules
+
+/-!
+# 대법원 2004-07-09 선고 2003두1059 (종합소득세등부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_2004-07-09_2003두1059.md` (sha256 `34ffad90d23f6ed0…`).
+문장 대장: `docs/pit20/ledger/2003두1059.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.PIT.IncomeClass.Cases.C2003Du1059
+
+namespace I4
+
+/-!
+## 쟁점 2003두1059-4 — 보정용
+
+법원의 결론: 과세(원천징수)의 소득 구분이 적법하다
+[s51] 원문: "배당소득에 해당하는 것으로 추인할 수 있다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: outflow_dividend
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "원고 박성철은 원고 회사 발행주식 총수의 28%를 소유한 최대주주" -/
+  f1 : w.shareholder = some true
+  /-- [s46] 원문: "이 사건 고가매입액 상당의 경제적 이익이 원고 주주들에게 현실적으로 귀속된 것으로 추인할 수 있다고 판단" -/
+  f2 : w.outflowAttributed = some true
+
+theorem holding (w : World) (hf : Findings w) : DividendIncome w := by
+  exact Or.inl ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    shareholder := some true
+    outflowAttributed := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I4
+
+end VJK.PIT.IncomeClass.Cases.C2003Du1059
