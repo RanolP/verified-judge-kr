@@ -59,11 +59,6 @@ import VerifiedJudgeKr.LocalTax.PropertyTaxpayerLaws
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerCalibration
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerValidation
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerHoldout
-import VerifiedJudgeKr.VAT.Supply
-import VerifiedJudgeKr.VAT.SupplyLaws
-import VerifiedJudgeKr.VAT.SupplyCalibration
-import VerifiedJudgeKr.VAT.SupplyValidation
-import VerifiedJudgeKr.VAT.SupplyHoldout
 import VerifiedJudgeKr.VAT.Exempt
 import VerifiedJudgeKr.VAT.ExemptLaws
 import VerifiedJudgeKr.VAT.ExemptCalibration
@@ -216,3 +211,5 @@ import VerifiedJudgeKr.VAT.ZeroRate.Rules
 import VerifiedJudgeKr.VAT.ZeroRate.Cases
 import VerifiedJudgeKr.VAT.TaxBase.Rules
 import VerifiedJudgeKr.VAT.TaxBase.Cases
+import VerifiedJudgeKr.VAT.Supply.Rules
+import VerifiedJudgeKr.VAT.Supply.Cases
