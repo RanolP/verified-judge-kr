@@ -113,7 +113,7 @@
    "assessments": [],
    "model": "date := some 19890304",
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "court_undetermined",
    "unproved_reason": "원고의 출자액과 탈퇴하며 받은 재산의 가액이 확정되지 않아 과세할 부분을 정할 수 없다. 옛 값(unlawful)과 다르게 결론 없음으로 적었다.",
    "same_case_doctrine": []
   }

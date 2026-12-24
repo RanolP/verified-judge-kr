@@ -138,7 +138,7 @@
    "assessments": [],
    "model": "titled := [.holder]",
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "court_undetermined",
    "unproved_reason": "형 앞 등기가 명의신탁인지(증여인지)가 확정되지 않았다. 대법원은 \"명의신탁등기로서 밝혀졌다면\"이라고 가정하고 신의칙 위반만 부정해 파기환송했다. 옛 값(lawful)과 다르게 결론 없음으로 적었다.",
    "same_case_doctrine": []
   }

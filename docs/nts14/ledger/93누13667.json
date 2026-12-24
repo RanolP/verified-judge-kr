@@ -85,7 +85,7 @@
    "findings": [],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "court_undetermined",
    "unproved_reason": "이 사건 건물의 구조·용도 등 객관적 현황이 다세대주택과 같은지가 확정되지 않았다.",
    "same_case_doctrine": []
   }

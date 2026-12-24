@@ -85,7 +85,7 @@
    "findings": [],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "court_undetermined",
    "unproved_reason": "원고가 낸 증빙의 신빙성과 실지거래가액이 확정되지 않았다. 파기환송했다.",
    "same_case_doctrine": []
   }

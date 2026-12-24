@@ -233,7 +233,7 @@
    "assessments": [],
    "model": "date := some 19790101",
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "court_undetermined",
    "unproved_reason": "실지양도가액이 확정되지 않았다(원고의 주장만 있다). 심리하라고 파기환송했다.",
    "same_case_doctrine": []
   }

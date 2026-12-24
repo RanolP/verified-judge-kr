@@ -180,7 +180,7 @@
    "findings": [],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "court_undetermined",
    "unproved_reason": "제출된 증빙으로 실지거래가액이 확인되는지와 그 금액이 정해지지 않았다. 파기환송했다.",
    "same_case_doctrine": []
   }

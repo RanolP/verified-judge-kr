@@ -125,7 +125,7 @@
    "findings": [],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "court_undetermined",
    "unproved_reason": "양도소득세를 낼 사람이 원고와 소외 3 중 누구인지(또는 분담 비율)가 확정되지 않았다.",
    "same_case_doctrine": []
   }

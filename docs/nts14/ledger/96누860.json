@@ -109,7 +109,7 @@
    "assessments": [],
    "model": "actualTransferPrice := some 113375000,\ndate := some 19910918",
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "court_undetermined",
    "unproved_reason": "기준시가에 의한 양도차익(또는 세액) 금액이 판결문에 없어 실지양도가액을 넘는지 비교할 수 없다.",
    "same_case_doctrine": []
   }
