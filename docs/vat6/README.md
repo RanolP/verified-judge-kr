@@ -1,13 +1,36 @@
 # 부가가치세 재화의 공급 해당 여부 형식화 (구 부가가치세법 제6조, 2013. 7. 1. 이후 제9조·제10조)
 
-## 문장 대장
+## 구조: 판결문 문장 → 명제 → theorem
 
-`ledger/<사건번호>.json`은 판결의 모든 문장 분류와 쟁점별 사실·목표·증명을 담는다. 쟁점 목록은 `issues.json`, 규칙 설계는
-`rules_notes.md`, 미증명 사유는 `ledger_gaps.txt`다. 규칙은 `VerifiedJudgeKr/VAT/Supply/Rules.lean`, 판결별 Lean 파일은
-`VerifiedJudgeKr/VAT/Supply/Cases/`에 있고 `scripts/ledger/build.py vat6 <사건번호>`가 만든다. 루트 `VerifiedJudgeKr.lean`은
-이 파일들을 import하지 않는다.
+옛 구조(`by decide`로 규칙 출력과 판결을 비교)의 Lean 파일과 `scripts/vat6/`를 지우고 다음으로 바꿨다. 옮기는 규칙은 `docs/ledger_guide.md`.
 
-아래 절들은 `VerifiedJudgeKr/VAT/Supply*.lean` 다섯 파일의 모형(`literal`·`calibrated`)을 설명한다.
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/VAT/Supply/Rules.lean` | 원자 사실의 어휘(`World`)와 규칙 |
+| `VerifiedJudgeKr/VAT/Supply/Cases/C*.lean` | 판결 하나에 파일 하나(102개). `scripts/ledger/build.py`가 대장에서 만든다 |
+| `VerifiedJudgeKr/VAT/Supply/Cases.lean` | 판결 파일 전부를 import한다. 루트 `VerifiedJudgeKr.lean`에 연결돼 `lake build`가 확인한다 |
+| `docs/vat6/ledger/<사건번호>.json` | 문장 대장(102건): 판결문의 문장과 분류, 쟁점별 명제 |
+| `docs/vat6/rules.json` | 허용 목표, 평가적 술어, 판례 법리와 출처 판결 |
+| `docs/vat6/ledger_summary.json` | 집계 |
+| `docs/vat6/rules_notes.md` | 규칙 설계 기록 |
+| `docs/vat6/ledger_gaps.txt` | 어휘·규칙 공백 |
+| `docs/vat6/review_notes.md` | 검토 기록 |
+
+**명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+### 결과 (사후 검증)
+
+판결을 이미 본 뒤의 수치다. "옛 재현"은 입력한 판단값에 옛 규칙을 적용한 출력이 판결과 같은 쟁점 수이고, "증명됨"은 판결문 구절에서 옮긴 전제로 결론을 증명한 쟁점 수여서 재는 것이 다르다.
+
+| 세트 | 쟁점 | 옛 재현 | 증명됨 | 판단 전제 없이 | 받은 판단 전제 수 | 미증명 | 그중 부분 증명 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 보정용 | 29 | 25/29 | 7 | 7 | 0 | 22 | 11 |
+| 검증용 | 13 | 7/13 | 5 | 5 | 0 | 8 | 2 |
+| hold-out | 77 | 61/77 | 15 | 15 | 0 | 62 | 13 |
+
+## 이전 구조의 기록
+
+아래는 지운 파일(옛 `Supply*.lean`, `scripts/vat6/` 등)에 관한 기록이다. 거기 적힌 파일 경로와 수치는 현재 코드의 것이 아니다.
 
 Lean 코드는 `VerifiedJudgeKr/VAT/`에 있다.
 
@@ -18,14 +41,14 @@ Lean 코드는 `VerifiedJudgeKr/VAT/`에 있다.
 | `SupplyCalibration.lean` | 보정용 판례 (`scripts/vat6/calibration.tsv`, `scripts/vat6/gen.sh`) |
 | `SupplyValidation.lean`, `SupplyHoldout.lean` | 검증용·hold-out 판례 (규칙 고정 후) |
 
-## 판례 집합
+### 판례 집합
 
 참조조문에 부가가치세법 제6조·제9조·제10조를 든 세무 대법원 판결 178건. 보정용 2000~2014년 47건, 검증용 2015년 이후 25건,
 hold-out 2000년 전 106건(규칙 고정 후 추출). 2013년 전 제9조·제10조는 거래시기·거래장소라 공급 쟁점이 없는 판결도 섞인다.
 공급시기·과세표준·영세율·용역만 다룬 쟁점은 넣지 않는다. 보정용 공급 쟁점 중 29개를 입력했다.
 추출 지침 `extract_prompt.md`, 원자료 `calibration_extract.json`. 변환은 `scripts/vat6/tsv_from_extract.py`(기계 변환).
 
-## 조문 버전
+### 조문 버전
 
 `versions.md` 참조. 모형에 넣은 시점:
 - 경매·공매: 2006. 2. 9.부터 국세징수법 공매·강제경매, 2008. 2. 22.부터 담보권 실행 경매 등까지 공급이 아님. 그 전에는 일반 원칙.
@@ -33,7 +56,7 @@ hold-out 2000년 전 106건(규칙 고정 후 추출). 2013년 전 제9조·제1
 - 의제 공급의 매입세액 공제 요건: `literal`은 폐업 잔존재화 2007. 1. 1., 자가공급류 1983. 1. 1.부터 요구.
 - 일반과세자→간이과세자 양도(2000. 1. 1.~2006. 2. 8.)는 사업양도가 아님: 양수인 과세사업자 입력으로 받는다.
 
-## 규칙
+### 규칙
 
 | | `literal` | `calibrated` |
 |---|---|---|
@@ -44,7 +67,7 @@ hold-out 2000년 전 106건(규칙 고정 후 추출). 2013년 전 제9조·제1
 | 자가공급·개인적 공급·사업상 증여 | 공제 여부(적지 않으면 미정) | 공제받은 재화를 사용·소비했다는 판단이 있어야(할인 판매·판촉 무상 제공·원료 반출은 아님) |
 | 폐업 잔존재화 | 2007년 전 무조건, 그 뒤 공제 여부 | 공제 판단이 없으면 다툼 없음 |
 
-## 결과
+### 결과
 
 | 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
 |---|---|---|---|
@@ -55,7 +78,7 @@ hold-out 2000년 전 106건(규칙 고정 후 추출). 2013년 전 제9조·제1
 검증 실패 6건 중 5건은 신탁 사안이다. 모형은 공급자가 위탁자인지 수탁자인지를 묻지 않는다(2017두237 이후 수탁자 귀속 법리).
 hold-out 실패는 처분권 이전·폐업 시점·용역 성질 등 입력이 없는 사정과 사업상 증여의 판매촉진 예외에 몰린다. 목록은 `scripts/vat6/*_fail.txt`.
 
-## 한계
+### 한계
 
 - 처분권 이전 여부(임가공, 가장거래), 재화성(무가치 구축물), 용역과의 경합은 입력으로 받지 않는다(보정 실패 4건).
 - 신탁(2018, 2022 개정), 수용(2007, 2013), 물납은 모형에 없다.
