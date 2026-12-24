@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 각 부동산을 매수한 후" -/
   f1 : w.subject = .property
-  /-- [s12] 원문: "3자간 등기명의신탁 약정에 따라" -/
+  /-- [s12] 원문: "이 사건 각 부동산을 매수한 후" -/
   f2 : w.cause = .sale
   /-- [s12] 원문: "그 매매대금을 모두 지급하여" -/
   f3 : w.paidEarlier

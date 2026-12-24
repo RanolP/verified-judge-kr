@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "원고가 2008. 8. 14." -/
+  /-- [s20] 원문: "이 사건 각 부동산에 대한 간주취득도" -/
   f1 : w.subject = .shares
   /-- [s20] 원문: "지방세법 제106조 제2항에 따라 취득세가 부과되지 아니한 사실" -/
   f2 : w.corpPropertyDonation

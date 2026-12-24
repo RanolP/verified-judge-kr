@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 토지를 각 인도받아" -/
   f1 : w.subject = .property
-  /-- [s15] 원문: "그 공사대금으로" -/
+  /-- [s15] 원문: "그 공사대금으로 이 사건 토지를 각 인도받아" -/
   f2 : w.cause = .sale
   /-- [s15] 원문: "이 사건 토지를 각 인도받아 체비지대장에 등재된 때" -/
   f3 : w.replotLandDelivered
