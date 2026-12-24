@@ -122,13 +122,19 @@
      "src": "s9",
      "quote": "이 사건 할인액을 공급가액에서 공제해 주기로 약정",
      "prop": "w.directlyDeducted = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "017 서비스 망에 가입하여 1년 이상 사용할 것을 조건으로",
+     "prop": "w.tiedToSupplyTerms = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
    "goal": "¬ Included w",
-   "model": "item := .deductedUnderTerms\ndirectlyDeducted := some true",
+   "model": "item := .deductedUnderTerms\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true",
    "same_case_doctrine": [
     "discountAnyTime"
    ]

@@ -48,8 +48,6 @@ inductive Item
   | utilityCharge
   /-- 법령이 공급자에게 지운 부담금을 판매대금에 덧붙여 받은 돈. -/
   | suppliersOwnLevy
-  /-- 공급자 자신의 비용(자기 직원의 인건비 등)까지 포함해 일괄해 받은 돈. -/
-  | lumpSumCoveringOwnCost
   /-- 국가·지방자치단체가 준 보조금. -/
   | publicGrant
   /-- 대금과 함께 받은 종업원 몫의 돈(봉사료). -/
@@ -101,6 +99,8 @@ structure World where
   -- 약정 차감
   /-- 공급가액에서 직접 빼고 나머지만 받았다. -/
   directlyDeducted : Option Bool
+  /-- 그 공급의 조건(가입·이용 약정, 결제 방법, 약정대로 공급하지 못한 사정 등)을 이유로 뺐다. -/
+  tiedToSupplyTerms : Option Bool
   /-- 차감 사유(감면 합의 등)가 생긴 과세기간. `연도 * 10 + 기`. -/
   reasonPeriod : Nat
   /-- 다투는 처분의 과세기간. -/
@@ -128,6 +128,8 @@ structure World where
   -- 보세구역
   /-- 공급받는 자가 그 재화를 수입했다. -/
   recipientImports : Option Bool
+  /-- 세관장이 그 수입에 대해 부가가치세를 징수했다. -/
+  customsCollected : Option Bool
   -- 산정 방법
   setting : Setting
   basis : Basis
@@ -155,7 +157,7 @@ def PassThrough (w : World) : Prop :=
 공급조건에 따라 통상의 대가에서 직접 깎은 금액. [법리 `discountAnyTime`] 깎는 사유가 공급 뒤에 생겨도 같고,
 사유가 생긴 과세기간의 공급가액에서 뺀다(`Included`의 `reducedByLaterEvent`). -/
 def DiscountExcluded (w : World) : Prop :=
-  w.directlyDeducted = some true
+  w.directlyDeducted = some true ∧ w.tiedToSupplyTerms = some true
 
 /-- 연체이자 제외(법 제13조 제2항 제5호, 1999-01-01 신설; 2000-01-01부터 한도 없음).
 1999년의 한도(영 제48조 제9항 계열)는 옮기지 않았다. 1999년 전에는 [법리 `notConsideration`]. -/
@@ -183,7 +185,8 @@ def MileageRuleInForce (w : World) : Prop :=
 * 연체료: 위 `LateChargeInBase`.
 * 공급자 모르게 쓴 돈, 가격 확정 전에 양보한 금액: 공급자가 대가로 받는 금액이 아니다(제13조 제1항 제1호).
 * 상대방이 넘긴 원자재 [법리 `suppliedMaterial`], 의무 이행에 갈음한 돈·몰취 보증금 [법리 `notConsideration`].
-* 할인 회수 [법리 `clawback`], 공공요금 [법리 `passThrough`], 수입 과세표준(영 제48조 제7항).
+* 할인 회수 [법리 `clawback`], 공공요금 [법리 `passThrough`].
+* 수입 과세표준: 영 제48조 제7항(→ 제8항). 2001-01-01 시행 대통령령 17041호부터 세관장의 징수를 요건으로 한다.
 * 특수관계 저가 공급의 차액: 부당하게 낮은 대가면 시가가 과세표준이다(법 제13조 제1항 제3호).
 * 제3자가 고객 대신 낸 돈: 공급의 대가로 받은 금전이다(제13조 제1항 제1호). -/
 def Included (w : World) : Prop :=
@@ -200,12 +203,12 @@ def Included (w : World) : Prop :=
   | .materialFromCounterparty => False
   | .utilityCharge => ¬ PassThrough w
   | .suppliersOwnLevy => True
-  | .lumpSumCoveringOwnCost => True
   | .publicGrant => ¬ GrantExcluded w
   | .tip => ¬ TipExcluded w
   | .paidByThirdPartyForCustomer => True
   | .reimbursedThirdPartyPoints => MileageRuleInForce w
-  | .bondedImportBase => ¬ w.recipientImports = some true
+  | .bondedImportBase =>
+      ¬ (w.recipientImports = some true ∧ (w.date < 20010101 ∨ w.customsCollected = some true))
   | .gapToRelatedParty => w.unfairlyLow
 
 /-! ## 산정 방법이 허용되는가 -/
@@ -235,6 +238,8 @@ def World.base : World where
   reasonPeriod := 0
   taxPeriod := 0
   claimantSuppliedDiscounted := none
+  tiedToSupplyTerms := none
+  customsCollected := none
   renderedForIt := none
   billedApartFromPrice := none
   collectedIsActualCharge := none
