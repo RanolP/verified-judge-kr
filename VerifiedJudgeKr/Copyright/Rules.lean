@@ -83,6 +83,14 @@ structure World where
   storedThumbAndAddressOnly : Prop
   -- 기존 프로그램의 소스코드를 일정한 규칙에 따라 다른 언어로 옮겨 작성했다
   translatedFromSource : Prop
+  -- 대비되는 부분의 내용은 역사·교통·위치·전화번호·가격 같은 객관적 사실·정보다
+  contentIsObjectiveFacts : Prop
+  -- 업무용 컴퓨터에 프로그램을 복제해 사용했다
+  copiedProgramToWorkComputer : Prop
+  -- 침해 복제물을 직접 설치해 업무에 쓴 사람은 법인의 직원이다
+  employeesUsedCopy : Prop
+  -- 처벌 대상으로 된 대표자가 직접 설치하거나 업무상 사용했다
+  accusedUsedDirectly : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -152,6 +160,10 @@ def World.base : World where
   serverStorageProven := False
   infringementEasilyKnown := False
   postingAwarenessApparent := False
+  contentIsObjectiveFacts := False
+  copiedProgramToWorkComputer := False
+  employeesUsedCopy := False
+  accusedUsedDirectly := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -166,6 +178,8 @@ inductive Unprotected (w : World) : Prop
   /-- [법리] 먼저 있던 것과 겹치는 부분을 빼면 통상적인 표현뿐인 것은 작성자의 개성이 없다
   (2002도965 기능적 저작물, 2001다50586 지도). -/
   | priorAndCommonplace : w.partsInEarlierWorks → w.restCommonplace → Unprotected w
+  /-- [법리] 사실·정보 자체는 보호대상이 아니다. 객관적 사실을 통상의 표현으로 적은 부분은 창작성이 없다(2009도291). -/
+  | factsInCommonForm : w.contentIsObjectiveFacts → w.restCommonplace → Unprotected w
 
 /-! ## 권리 귀속 -/
 
@@ -201,6 +215,8 @@ inductive Uses (w : World) : Prop
   /-- 원프로그램의 지시·명령을 이용해 새 프로그램을 만드는 것은 개작이다(구 컴퓨터프로그램 보호법 제2조).
   소스코드를 다른 언어로 옮겨 작성한 것이 여기에 든다. -/
   | translatedSource : w.translatedFromSource → Uses w
+  /-- 업무용 컴퓨터에 복제해 쓰는 것(복제, 구 컴퓨터프로그램 보호법 제2조). -/
+  | programCopy : w.copiedProgramToWorkComputer → Uses w
 
 /-! ## 허락 -/
 
@@ -280,6 +296,13 @@ inductive NoTakedownDuty (w : World) : Prop
   /-- [법리] 삭제·차단의무는 게시물의 불법성이 명백하고, 삭제 요구를 받았거나 게시 사정을 인식했거나 인식할 수 있었음이
   외관상 명백하며, 관리·통제가 가능해야 생긴다(2008다53812 전원합의체, 2009다4343). 앞의 두 요건이 없는 경우. -/
   | notApparent : ¬ w.infringementEasilyKnown → ¬ w.postingAwarenessApparent → NoTakedownDuty w
+
+/-! ## 형사: 행위자가 누구인가 -/
+
+inductive NotSolePrincipal (w : World) : Prop
+  /-- [법리] 침해 복제물을 직접 취득해 업무상 사용한 사람만 그 죄의 행위자다. 대표자가 알고 방치했다는 것으로는
+  단독정범이 되지 않는다(2009도6256, 구 컴퓨터프로그램 보호법 제46조 제1항 제2호). -/
+  | employeeActed : w.employeesUsedCopy → ¬ w.accusedUsedDirectly → NotSolePrincipal w
 
 /-! ## 결론 -/
 

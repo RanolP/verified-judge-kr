@@ -32,6 +32,9 @@
   "exemptionFails": [
    "NonProfitExemptionInapplicable w"
   ],
+  "notSolePrincipal": [
+   "NotSolePrincipal w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -51,6 +54,7 @@
   "notDistribution": "배포에 해당하지 않음",
   "aiding": "방조 성립",
   "exemptionFails": "비영리 공연·방송 면책 대상이 아님",
+  "notSolePrincipal": "그 죄의 단독정범이 아님",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -83,6 +87,7 @@
   "NotDistribution",
   "NotInfringes",
   "NotSimilar",
+  "NotSolePrincipal",
   "Protected",
   "UnlawfulAct",
   "Unpermitted",
@@ -182,6 +187,18 @@
     "2009다4343",
     "2009다5643",
     "2009다80637"
+   ]
+  },
+  "facts_not_protected": {
+   "text": "사실·정보 자체는 보호대상이 아니다",
+   "sources": [
+    "2009도291"
+   ]
+  },
+  "actual_user_only": {
+   "text": "직접 취득해 업무상 사용한 사람만 그 죄의 행위자다",
+   "sources": [
+    "2009도6256"
    ]
   }
  },
