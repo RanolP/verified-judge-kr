@@ -131,6 +131,8 @@ structure World where
   discountPct : Option Nat := none
   /-- 유가증권 발행규정이 제3자 배정에 둔 할인율 상한(%). -/
   discountLimitPct : Option Nat := none
+  /-- 전환사채등을 발행법인으로부터 직접 인수·취득했다. -/
+  acquiredFromIssuer : Option Bool := none
   -- 평가적 원시 술어
   /-- [평가] 결손금이 없거나, 있더라도 주주가 얻은 이익이 특정법인 과세대상에 이르지 않는다. -/
   outsideSpecificCorp : Prop := False
