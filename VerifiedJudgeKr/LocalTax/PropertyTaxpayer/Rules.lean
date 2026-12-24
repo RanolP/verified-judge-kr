@@ -1,0 +1,172 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 재산세(구 종합토지세 포함) 납세의무자 (명제 규칙)
+
+대상 조문: 구 지방세법 제182조(1962~2004 재산세), 제234조의9(1990~2004 종합토지세), 제183조(2005~2010),
+지방세법 제107조(2011~), 시행령 제73조(취득의 시기). 조문 원문은 싣지 않는다. 연혁표는 `docs/prop107/versions.md`.
+
+* 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
+* 납세의무는 여러 갈래의 선언이다. 갈래 하나를 부정하는 결론은 `rules.json`의 `weak_goals`에 든다.
+* `[법리]`는 판결문이 일반 명제로 적은 해석이다. 출처는 `rules.json`의 `doctrines`에 있다.
+* `ActualOwner`의 갈래는 이 영역 판결에 나온 취득·보유 관계 가운데 근거 규칙이 있는 것만 든다.
+  갈래가 없다는 것은 사실상 소유자가 아니라는 뜻이 아니라 이 모형이 말하지 못한다는 뜻이다. 예외는 매수인의 미완납처럼
+  갈래 안에 조건으로 적은 것뿐이다.
+* 예외: `reservedLandOperator`와 `installmentBuyer`, `truster`는 일부러 `ActualOwner` 갈래를 두지 않았다.
+  [법리 operator_not_owner], [법리 installment_use], [법리 trust_vests_in_trustee]가 소유자가 아니라고 말하는 관계다.
+* 상속(주된 상속자), 종중, 신고하지 않은 공부상 소유자 특칙은 이 영역에 쟁점이 없어 넣지 않았다.
+  그래서 `¬ Liable`은 처분 전체가 위법하다는 뜻으로 쓰지 않는다.
+-/
+
+namespace VJK.LocalTax.PropertyTaxpayer
+
+/-- 과세대상 재산의 종류. 1990~2004년에는 토지(종합토지세)와 그 밖의 재산(재산세)의 조문이 다르다. -/
+inductive Kind
+  | land
+  | structure_
+  deriving Repr, DecidableEq
+
+/-- 과세기준일 현재 납세의무자로 지목된 사람과 그 재산의 관계. 취득·처분 행위와 등기 상태를 적는다. -/
+inductive Holding
+  /-- 유상으로 사서 대금을 다 치르고 자기 앞으로 소유권이전등기를 마쳤다. -/
+  | purchasedRegistered
+  /-- 건축주로서 자기 비용으로 건물을 완공했다. -/
+  | builtAsOwner
+  /-- 공유수면 매립으로 원시취득하는 토지의 매립자. -/
+  | reclaimer
+  /-- 조성이 끝난 매립지를 사업시행자·매립면허취득자로서 보유한다. -/
+  | completedReclamation
+  /-- 신탁을 원인으로 수탁자가 되어 자기 명의로 보유한다(위탁자가 아니다). -/
+  | trustee
+  /-- 신탁등기가 된 재산의 위탁자다. -/
+  | truster
+  /-- 신탁이 해지되어 신탁등기가 말소되고 자기 명의로 다시 소유권이전등기를 마쳤다. -/
+  | reRegisteredAfterTrust
+  /-- 자기 소유 향교재산을 관리하는 도 단위 향교재단 명의의 재산. -/
+  | hyanggyoFoundation
+  /-- 재산을 분양(매도)하고 분양대금을 받는 중인 매도인. -/
+  | seller
+  /-- 국가·지방자치단체(조합)와 연부로 매매계약을 맺은 매수인. -/
+  | installmentBuyer
+  /-- 환지처분 공고 전 체비지예정지를 관리하는 토지구획정리사업 시행자. -/
+  | reservedLandOperator
+  /-- 조합원용 주택을 신축한 주택조합(재건축조합 포함). -/
+  | unionForMemberUnits
+  deriving Repr, DecidableEq
+
+/-- 연부 매수인이 받은 토지 사용 승낙의 범위. -/
+inductive UseGrant
+  /-- 건축 인·허가 업무 진행 같은 정해진 목적에 한한 승낙. -/
+  | limitedPurpose
+  /-- 독자적으로 사용·수익할 권리. -/
+  | independent
+  deriving Repr, DecidableEq
+
+structure World where
+  /-- 과세기준일(1986년 이전은 납기개시일). -/
+  taxDate : Date
+  kind : Option Kind
+  holding : Option Holding
+  /-- 신탁법에 따른 신탁등기가 마쳐져 있다. -/
+  trustRegistered : Option Bool
+  /-- 이 재산이 과세대장에 처음 오른 날(누구 명의든). -/
+  ledgerFirstEntry : Option Date
+  /-- 납세의무자로 지목된 사람이 과세대장에 소유자로 올라 있다. -/
+  inLedger : Option Bool
+  /-- 매립 준공인가 전에 사용승낙·허가를 받은 날. -/
+  usePermitDate : Option Date
+  /-- 연부 매수인이 받은 사용 승낙. -/
+  useGrant : Option UseGrant
+  /-- 연부 매매대금의 사용권이 무상이다. -/
+  useFree : Option Bool
+  /-- 소유권의 귀속이 분명하지 않아 사실상 소유자를 확인할 수 없다. -/
+  ownerUnascertainable : Option Bool
+  /-- 납세의무자로 지목된 사람이 그 재산을 사용한다. -/
+  uses : Option Bool
+  -- 평가적 원시 술어
+  /-- 분양받은 사람이 과세기준일 현재 잔금을 다 치렀다. -/
+  buyerPaidInFull : Prop
+  /-- 매립지가 국가에 귀속되는 농업생산기반시설 등이다. -/
+  publicFacility : Prop
+  /-- 주택조합이 조합원용 주택을 사실상 소유한다고 볼 특별한 사정. -/
+  unionSpecialCircumstance : Prop
+
+/-- 신탁등기가 된 재산의 위탁자 과세 시기: 1994. 1. 1.~2013. 12. 31.(제4611호), 2021. 1. 1. 이후(제17769호). -/
+def TrusterPeriod (d : Date) : Prop := (19940101 ≤ d ∧ d < 20140101) ∨ 20210101 ≤ d
+
+/-- 신탁재산 수탁자 과세 시기: 2014. 1. 1.~2020. 12. 31.(제12153호). -/
+def TrusteePeriod (d : Date) : Prop := 20140101 ≤ d ∧ d < 20210101
+
+/-- 사실상 소유자(실질적 소유권을 가진 자). 근거 규칙이 있는 갈래만 든다. -/
+inductive ActualOwner (w : World) : Prop
+  /-- [법리 cancel_relative] 사서 등기한 사람. 사해행위취소·말소 판결은 채무자에게 권리를 돌려주지 않는다. -/
+  | purchased (h : w.holding = some .purchasedRegistered)
+  | built (h : w.holding = some .builtAsOwner)
+  /-- [법리 acquisition_time] 시행령 제73조 제10항 단서: 준공 전 사용허가일이 취득일. -/
+  | reclaimed (h : w.holding = some .reclaimer) (d : Date) (hp : w.usePermitDate = some d) (hd : d ≤ w.taxDate)
+  /-- [법리 reclaimed_land_owner] -/
+  | completedReclamation (h : w.holding = some .completedReclamation) (hn : ¬ w.publicFacility)
+  /-- [법리 trust_vests_in_trustee] 신탁등기가 없거나 위탁자 특칙 전(1994년 전)이면 수탁자가 소유자다. -/
+  | trustee (h : w.holding = some .trustee)
+      (ht : w.trustRegistered = some false ∨ w.taxDate < 19940101)
+  /-- 소유권이 등기로 돌아왔다. -/
+  | reRegistered (h : w.holding = some .reRegisteredAfterTrust)
+  /-- [법리 hyanggyo_property] -/
+  | hyanggyo (h : w.holding = some .hyanggyoFoundation)
+  /-- [법리 paid_means_transfer] 잔금을 다 받기 전의 매도인. -/
+  | unpaidSeller (h : w.holding = some .seller) (hn : ¬ w.buyerPaidInFull)
+  /-- [법리 union_not_owner] 조합원용 주택의 조합은 특별한 사정이 있어야 소유자다. -/
+  | union (h : w.holding = some .unionForMemberUnits) (hs : w.unionSpecialCircumstance)
+
+/-- 과세대장과 무관하게 사실상 소유만으로 납세의무가 생기는 갈래. 1987년 전 재산세는 대장에 오른 재산이어야 한다
+(구 제182조 각호 단서는 대장 등재자의 권리 변동만 말한다). -/
+def ActualRoute (w : World) : Prop :=
+  (19870101 ≤ w.taxDate ∨ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate) ∧ ActualOwner w
+
+/-- 2004년까지의 재산세: 과세대장에 소유자로 올라 있는 사람. 권리 변동이 있으면 사실상 소유자 갈래로 간다.
+[법리 ledger_required] -/
+def LedgerTaxable (w : World) : Prop :=
+  w.taxDate < 20050101 ∧ w.inLedger = some true ∧ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate
+
+/-- 신탁등기된 재산의 위탁자(구 제182조 ⑤, 제234조의9 ② 5호, 제183조 ② 5호, 제107조 ② 5호).
+[법리 trust_registered_only] 신탁계약의 특약은 묻지 않는다[법리 covenant_irrelevant]. -/
+def TrusterLiable (w : World) : Prop :=
+  w.holding = some .truster ∧ w.trustRegistered = some true ∧ TrusterPeriod w.taxDate
+
+/-- 2014~2020년 신탁재산의 수탁자(제107조 ① 3호). -/
+def TrusteeLiable (w : World) : Prop :=
+  w.holding = some .trustee ∧ w.trustRegistered = some true ∧ TrusteePeriod w.taxDate
+
+/-- 연부 매수인 특칙: 사용권을 무상으로 받은 경우. [법리 installment_use] 정해진 목적에 한한 승낙은 사용권이 아니다. -/
+def InstallmentBuyerLiable (w : World) : Prop :=
+  w.holding = some .installmentBuyer ∧ w.useGrant = some .independent ∧ w.useFree = some true
+
+/-- 1997. 10. 1.부터 체비지·보류지의 사업시행자(제234조의9 ② 6호, 제183조 ② 6호, 제107조 ② 6호). -/
+def OperatorLiable (w : World) : Prop :=
+  w.holding = some .reservedLandOperator ∧ 19971001 ≤ w.taxDate
+
+/-- 사용자 납세의무. -/
+def UserLiable (w : World) : Prop :=
+  w.ownerUnascertainable = some true ∧ w.uses = some true
+
+def Liable (w : World) : Prop :=
+  ActualRoute w ∨ LedgerTaxable w ∨ TrusterLiable w ∨ TrusteeLiable w ∨ InstallmentBuyerLiable w ∨ OperatorLiable w ∨
+    UserLiable w
+
+def World.base : World where
+  taxDate := 0
+  kind := none
+  holding := none
+  trustRegistered := none
+  ledgerFirstEntry := none
+  inLedger := none
+  usePermitDate := none
+  useGrant := none
+  useFree := none
+  ownerUnascertainable := none
+  uses := none
+  buyerPaidInFull := False
+  publicFacility := False
+  unionSpecialCircumstance := False
+
+end VJK.LocalTax.PropertyTaxpayer

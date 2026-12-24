@@ -1,0 +1,106 @@
+{
+ "area": "prop107",
+ "title": "재산세(구 종합토지세) 납세의무자",
+ "lean_ns": "VJK.LocalTax.PropertyTaxpayer",
+ "lean_dir": "VerifiedJudgeKr/LocalTax/PropertyTaxpayer",
+ "rules_module": "VerifiedJudgeKr.LocalTax.PropertyTaxpayer.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "liable": [
+   "Liable w"
+  ],
+  "notLiable": [
+   "¬ Liable w",
+   "¬ ActualOwner w",
+   "¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w",
+   "¬ LedgerTaxable w ∧ ¬ ActualRoute w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ ActualOwner w",
+  "¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w",
+  "¬ LedgerTaxable w ∧ ¬ ActualRoute w"
+ ],
+ "conclusion_ko": {
+  "liable": "지목된 사람이 납세의무자다(파기환송은 그 방향)",
+  "notLiable": "지목된 사람은 납세의무자가 아니다(파기환송은 그 방향)",
+  "undetermined": "결론을 내지 않았다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "buyerPaidInFull",
+  "publicFacility",
+  "unionSpecialCircumstance"
+ ],
+ "rule_predicates": [
+  "TrusterPeriod",
+  "TrusteePeriod",
+  "ActualOwner",
+  "ActualRoute",
+  "LedgerTaxable",
+  "TrusterLiable",
+  "TrusteeLiable",
+  "InstallmentBuyerLiable",
+  "OperatorLiable",
+  "UserLiable",
+  "Liable"
+ ],
+ "doctrines": {
+  "cancel_relative": {
+   "text": "사해행위취소와 원상회복은 채권자와 수익자 사이에서만 효력이 있어 말소판결이 확정되어도 사실상 소유자는 수익자다",
+   "sources": ["98두11458"]
+  },
+  "acquisition_time": {
+   "text": "사실상 소유자가 되는 취득시기는 시행령 제73조를 준용하며 매립 원시취득도 같다",
+   "sources": ["94누13831", "98두14549"]
+  },
+  "reclaimed_land_owner": {
+   "text": "공사가 매립지 소유권을 취득한 경우 국고 지원과 국가 감독이 있어도 소유권은 공사에 귀속되어 공사가 납세의무자다",
+   "sources": ["2023두37315"]
+  },
+  "trust_vests_in_trustee": {
+   "text": "신탁으로 수탁자 앞으로 이전된 재산은 대내외적으로 수탁자에게 귀속된다",
+   "sources": ["92누8163", "2004두8767", "2010두26223", "2012두26852"]
+  },
+  "hyanggyo_property": {
+   "text": "향교재산은 향교재단에 귀속되어 향교재단이 실질적인 소유권능을 가진다",
+   "sources": ["97누4203"]
+  },
+  "paid_means_transfer": {
+   "text": "양수인이 잔대금을 지급해 사실상 취득한 때 권리변동이 생긴 것으로 보며 그 전에는 매도인이 납세의무자다",
+   "sources": ["93누22043", "98두11458"]
+  },
+  "union_not_owner": {
+   "text": "주택조합은 특별한 사정이 없는 한 조합원용 주택의 사실상 소유자가 아니다",
+   "sources": ["2014두2980"]
+  },
+  "ledger_required": {
+   "text": "1987년 전에는 납기개시일 현재 과세대장에 등재되지 않은 건축물의 건축자에게 재산세를 부과할 수 없다",
+   "sources": ["87누878"]
+  },
+  "trust_registered_only": {
+   "text": "위탁자 과세 특칙은 신탁등기가 마쳐진 재산에만 적용된다",
+   "sources": ["2004두8767", "2012두26852"]
+  },
+  "covenant_irrelevant": {
+   "text": "신탁등기된 재산은 실질적 관리처분권과 수익이 수익자에게 귀속되는 약정이 있어도 납세의무자는 위탁자다",
+   "sources": ["2010두26223"]
+  },
+  "installment_use": {
+   "text": "연부 매수인이 잠정적 관리나 제한적 목적의 일시 이용 승낙만 받은 것은 사용권을 부여받은 것이 아니다",
+   "sources": ["2013두15675"]
+  },
+  "operator_not_owner": {
+   "text": "환지처분 공고 전 체비지예정지를 일시 관리하는 시행자는 사실상 소유자가 아니다",
+   "sources": ["93누1022"]
+  }
+ },
+ "statutes": [
+  "data/statutes/지방세법/법률/제182조/index.tsv",
+  "data/statutes/지방세법/법률/제234조의9/index.tsv",
+  "data/statutes/지방세법/법률/제183조/index.tsv",
+  "data/statutes/지방세법/법률/제107조/index.tsv"
+ ]
+}
