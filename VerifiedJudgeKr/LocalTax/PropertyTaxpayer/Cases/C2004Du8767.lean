@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: trust_registered_only, trust_vests_in_trustee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 재산세의 과세기준일인 2001. 5. 1." -/
   f1 : w.taxDate = 20010501
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.holding = some .trustee
   /-- [s9] 원문: "신탁등기는 마쳐지지 않았고" -/
   f3 : w.trustRegistered = some false
+  /-- [s9] 원문: "파산자 회사 명의의 소유권보존등기가 마쳐져 있을 뿐" -/
+  f4 : w.titleRegistered = some true
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by
-  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3)⟩
+  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inl hf.f4)⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     taxDate := 20010501
     holding := some .trustee
-    trustRegistered := some false }
+    trustRegistered := some false
+    titleRegistered := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -64,7 +67,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: trust_registered_only, trust_vests_in_trustee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 재산세 등의 과세기준일인 2001. 5. 1." -/
   f1 : w.taxDate = 20010501
@@ -72,9 +75,11 @@ structure Findings (w : World) : Prop where
   f2 : w.holding = some .trustee
   /-- [s15] 원문: "이 사건 과세기준일에는 이 사건 건물은 여전히 미등기 상태였던 것" -/
   f3 : w.trustRegistered = some false
+  /-- [s12] 원문: "파산자 회사가 건축주명의변경절차를 거치고 직접 건축비용을 부담하여 이 사건 건물을 완공함으로써 이 사건 건물을 원시취득" -/
+  f4 : w.builtByHolder = some true
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by
-  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3)⟩
+  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inr hf.f4)⟩
 
 #assert_no_extra_axioms holding
 
@@ -83,10 +88,11 @@ def model : World :=
   { World.base with
     taxDate := 20010501
     holding := some .trustee
-    trustRegistered := some false }
+    trustRegistered := some false
+    builtByHolder := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

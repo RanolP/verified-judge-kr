@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: trust_registered_only, trust_vests_in_trustee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "2005년도 종합부동산세" -/
   f1 : 20050101 ≤ w.taxDate ∧ w.taxDate ≤ 20051231
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.holding = some .trustee
   /-- [s11] 원문: "신탁법에 의한 신탁등기가 마쳐지지는 않았던" -/
   f3 : w.trustRegistered = some false
+  /-- [s11] 원문: "대표조합인 134제일지역주택조합 명의로 소유권이전등기를 하였으나" -/
+  f4 : w.titleRegistered = some true
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by
-  exact Or.inl ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), ActualOwner.trustee hf.f2 (Or.inl hf.f3)⟩
+  exact Or.inl ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inl hf.f4)⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     taxDate := 20050601
     holding := some .trustee
-    trustRegistered := some false }
+    trustRegistered := some false
+    titleRegistered := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

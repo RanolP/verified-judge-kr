@@ -35,11 +35,9 @@ structure Findings (w : World) : Prop where
   f3 : w.useGrant = some .limitedPurpose
 
 theorem holding (w : World) (hf : Findings w) : ¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w := by
-  have e2 := hf.f2
-  have e3 := hf.f3
-  refine ⟨fun h => by cases h <;> simp_all, fun h => ?_⟩
+  refine ⟨not_owner_of_installmentBuyer w hf.f2, fun h => ?_⟩
   have g := h.2.1
-  rw [e3] at g; simp at g
+  rw [hf.f3] at g; simp at g
 
 #assert_no_extra_axioms holding
 

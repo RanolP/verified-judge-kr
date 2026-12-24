@@ -29,13 +29,11 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "과세기준일인 1991. 6. 1." -/
   f1 : w.taxDate = 19910601
-  /-- [s26] 원문: "원고는 토지구획정리조합으로서 토지구획정리사업의 시행자이고, 이 사건 토지는 모두 체비지예정지로 지정된 토지" -/
+  /-- [s26] 원문: "원고는 토지구획정리조합으로서 토지구획정리사업의 시행자이고, 이 사건 토지는 모두 체비지예정지로 지정된 토지이며, 이 사건 토지에 대하여 이 사건 종합토지세 과세기준일인 1991. 6. 1. 현재 환지처분의 공고가 있지 아니하였다" -/
   f2 : w.holding = some .reservedLandOperator
 
 theorem holding (w : World) (hf : Findings w) : ¬ ActualOwner w := by
-  intro h
-  have e := hf.f2
-  cases h <;> simp_all
+  exact not_owner_of_reservedLandOperator w hf.f2
 
 #assert_no_extra_axioms holding
 

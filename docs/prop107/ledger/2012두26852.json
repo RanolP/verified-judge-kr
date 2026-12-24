@@ -185,6 +185,12 @@
      "src": "s11",
      "quote": "신탁법에 의한 신탁등기가 마쳐지지는 않았던",
      "prop": "w.trustRegistered = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "대표조합인 134제일지역주택조합 명의로 소유권이전등기를 하였으나",
+     "prop": "w.titleRegistered = some true"
     }
    ],
    "assessments": [],
@@ -194,8 +200,8 @@
    ],
    "status": "proved",
    "goal": "Liable w",
-   "proof": "exact Or.inl ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), ActualOwner.trustee hf.f2 (Or.inl hf.f3)⟩",
-   "model": "taxDate := 20050601\nholding := some .trustee\ntrustRegistered := some false",
+   "proof": "exact Or.inl ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inl hf.f4)⟩",
+   "model": "taxDate := 20050601\nholding := some .trustee\ntrustRegistered := some false\ntitleRegistered := some true",
    "same_case_doctrine": [
     "trust_registered_only",
     "trust_vests_in_trustee"

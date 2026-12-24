@@ -29,11 +29,11 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "1997년도 재산세 과세기준일인 1997. 5. 1." -/
   f1 : w.taxDate = 19970501
-  /-- [s15] 원문: "매수하고서 1993. 11. 19. 원고 명의로 소유권이전등기를 경료하였는데" -/
-  f2 : w.holding = some .purchasedRegistered
+  /-- [s15] 원문: "1993. 11. 19. 원고 명의로 소유권이전등기를 경료하였는데, 위 소외 1의 채권자인 소외 2가 원고와 소외 1을 상대로 하여 전주지방법원 94가합3772호로 원고와 위 소외 1 사이의 매매계약이 사해행위임을 이유로 위 매매계약의 취소와 함께 이 사건 토지와 건물에 관한 소유권이전등기의 말소를 구하는 소송을 제기한 결과 1996. 2. 14. 위 매매계약의 취소와 동시에 이 사건 토지와 건물에 관한 소유권이전등기를 말소하라는 판결이 선고되었고, 이에 대하여 원고가 항소하였다가 1997. 4. 18. 이를 취하함으로써 위 판결이 확정되었다" -/
+  f2 : w.holding = some .purchasedThenRevoked
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by
-  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.purchased hf.f2⟩
+  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.revoked hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,7 +41,7 @@ theorem holding (w : World) (hf : Findings w) : Liable w := by
 def model : World :=
   { World.base with
     taxDate := 19970501
-    holding := some .purchasedRegistered }
+    holding := some .purchasedThenRevoked }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

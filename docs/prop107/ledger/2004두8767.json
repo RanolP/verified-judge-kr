@@ -155,6 +155,12 @@
      "src": "s9",
      "quote": "신탁등기는 마쳐지지 않았고",
      "prop": "w.trustRegistered = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "파산자 회사 명의의 소유권보존등기가 마쳐져 있을 뿐",
+     "prop": "w.titleRegistered = some true"
     }
    ],
    "assessments": [],
@@ -164,12 +170,13 @@
    ],
    "status": "proved",
    "goal": "Liable w",
-   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3)⟩",
-   "model": "taxDate := 20010501\nholding := some .trustee\ntrustRegistered := some false",
+   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inl hf.f4)⟩",
+   "model": "taxDate := 20010501\nholding := some .trustee\ntrustRegistered := some false\ntitleRegistered := some true",
    "same_case_doctrine": [
     "trust_registered_only",
     "trust_vests_in_trustee"
-   ]
+   ],
+   "note": "법원의 결론 문장(s9)은 과세대장 소유자 갈래(제182조 ①)로 말한다. 여기서는 신탁등기 없는 수탁자의 사실상 소유로 증명한다."
   },
   {
    "id": "2004두8767-2",
@@ -199,6 +206,12 @@
      "src": "s15",
      "quote": "이 사건 과세기준일에는 이 사건 건물은 여전히 미등기 상태였던 것",
      "prop": "w.trustRegistered = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "파산자 회사가 건축주명의변경절차를 거치고 직접 건축비용을 부담하여 이 사건 건물을 완공함으로써 이 사건 건물을 원시취득",
+     "prop": "w.builtByHolder = some true"
     }
    ],
    "assessments": [],
@@ -208,12 +221,13 @@
    ],
    "status": "proved",
    "goal": "Liable w",
-   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3)⟩",
-   "model": "taxDate := 20010501\nholding := some .trustee\ntrustRegistered := some false",
+   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inr hf.f4)⟩",
+   "model": "taxDate := 20010501\nholding := some .trustee\ntrustRegistered := some false\nbuiltByHolder := some true",
    "same_case_doctrine": [
     "trust_registered_only",
     "trust_vests_in_trustee"
-   ]
+   ],
+   "note": "미등기 점포라 \"이전등기를 마치면\"이라는 법리로는 닿지 않는다. 원심의 원시취득 판단(s12가 다투는 주장을 배척)을 근거로 한다."
   }
  ]
 }

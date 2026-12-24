@@ -30,6 +30,8 @@ inductive Kind
 inductive Holding
   /-- 유상으로 사서 대금을 다 치르고 자기 앞으로 소유권이전등기를 마쳤다. -/
   | purchasedRegistered
+  /-- 사서 자기 앞으로 등기한 뒤 매도인의 채권자가 낸 소송에서 사해행위취소·등기말소 판결이 확정되었다. -/
+  | purchasedThenRevoked
   /-- 유상으로 사서 잔금을 다 치렀다(등기 전이라도). -/
   | paidBuyer
   /-- 건축주로서 자기 비용으로 건물을 완공했다. -/
@@ -72,6 +74,12 @@ structure World where
   holding : Option Holding
   /-- 신탁법에 따른 신탁등기가 마쳐져 있다. -/
   trustRegistered : Option Bool
+  /-- 납세의무자로 지목된 사람 명의의 소유권보존·이전등기가 마쳐져 있다. -/
+  titleRegistered : Option Bool
+  /-- 납세의무자로 지목된 사람이 그 건물을 원시취득하였다. -/
+  builtByHolder : Option Bool
+  /-- 지역·직장주택조합이 조합원이 낸 금전으로 매수해 신탁등기한 재산이다. -/
+  unionMemberMoney : Option Bool
   /-- 이 재산이 과세대장에 처음 오른 날(누구 명의든). -/
   ledgerFirstEntry : Option Date
   /-- 납세의무자로 지목된 사람이 과세대장에 소유자로 올라 있다. -/
@@ -106,8 +114,10 @@ def TrusteePeriod (d : Date) : Prop := 20140101 ≤ d ∧ d < 20210101
 
 /-- 사실상 소유자(실질적 소유권을 가진 자). 근거 규칙이 있는 갈래만 든다. -/
 inductive ActualOwner (w : World) : Prop
-  /-- [법리 cancel_relative] 사서 등기한 사람. 사해행위취소·말소 판결은 채무자에게 권리를 돌려주지 않는다. -/
+  /-- 사서 대금을 치르고 등기한 사람. -/
   | purchased (h : w.holding = some .purchasedRegistered)
+  /-- [법리 cancel_relative] 사해행위취소·말소 판결은 채무자에게 권리를 돌려주지 않으므로 수익자가 그대로 소유자다. -/
+  | revoked (h : w.holding = some .purchasedThenRevoked)
   /-- [법리 acquisition_time] 시행령 제73조 제1항: 유상승계취득은 잔금지급일. -/
   | paidBuyer (h : w.holding = some .paidBuyer) (d : Date) (hp : w.balancePaidDate = some d) (hd : d ≤ w.taxDate)
   | built (h : w.holding = some .builtAsOwner)
@@ -115,9 +125,12 @@ inductive ActualOwner (w : World) : Prop
   | reclaimed (h : w.holding = some .reclaimer) (d : Date) (hp : w.usePermitDate = some d) (hd : d ≤ w.taxDate)
   /-- [법리 reclaimed_land_owner] -/
   | completedReclamation (h : w.holding = some .completedReclamation) (hn : ¬ w.publicFacility)
-  /-- [법리 trust_vests_in_trustee] 신탁등기가 없거나 위탁자 특칙 전(1994년 전)이면 수탁자가 소유자다. -/
+  /-- [법리 trust_vests_in_trustee] 신탁등기가 없거나 위탁자 특칙 전(1994년 전)이면 수탁자가 소유자다.
+  법리는 수탁자 앞으로 소유권이전등기를 마친 경우를 말하므로 등기를 요구한다. 수탁자가 건물을 원시취득한 경우는
+  등기 없이도 든다(2004두8767이 수긍한 원심의 원시취득 판단). -/
   | trustee (h : w.holding = some .trustee)
       (ht : w.trustRegistered = some false ∨ w.taxDate < 19940101)
+      (hr : w.titleRegistered = some true ∨ w.builtByHolder = some true)
   /-- 소유권이 등기로 돌아왔다. -/
   | reRegistered (h : w.holding = some .reRegisteredAfterTrust)
   /-- [법리 hyanggyo_property] -/
@@ -132,16 +145,23 @@ inductive ActualOwner (w : World) : Prop
 def ActualRoute (w : World) : Prop :=
   (19870101 ≤ w.taxDate ∨ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate) ∧ ActualOwner w
 
-/-- 2004년까지의 재산세(구 제182조): 과세대장에 소유자로 올라 있고 그 권리에 변동이 없는 사람. 변동이 있으면 사실상
+/-- 2004년까지의 재산세(구 제182조, 1990년부터 토지는 종합토지세라 빠진다): 과세대장에 소유자로 올라 있고 그 권리에 변동이 없는 사람. 변동이 있으면 사실상
 소유자 갈래로 간다. 위탁자 과세 시기의 신탁등기 재산은 위탁자가 납세의무자이므로 뺀다. [법리 ledger_required] -/
 def LedgerTaxable (w : World) : Prop :=
   w.taxDate < 20050101 ∧ w.inLedger = some true ∧ w.ledgerRightsChanged = some false ∧
-    (w.trustRegistered = some false ∨ w.taxDate < 19940101) ∧ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate
+    (w.trustRegistered = some false ∨ w.taxDate < 19940101) ∧ (∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate) ∧
+    (w.taxDate < 19900101 ∨ w.kind = some .structure_)
 
 /-- 신탁등기된 재산의 위탁자(구 제182조 ⑤, 제234조의9 ② 5호, 제183조 ② 5호, 제107조 ② 5호).
+2013. 1. 1.(법 제11617호)부터 주택조합이 조합원 금전으로 매수해 신탁등기한 재산은 조합이 납세의무자이므로 뺀다.
 [법리 trust_registered_only] 신탁계약의 특약은 묻지 않는다[법리 covenant_irrelevant]. -/
 def TrusterLiable (w : World) : Prop :=
-  w.holding = some .truster ∧ w.trustRegistered = some true ∧ TrusterPeriod w.taxDate
+  w.holding = some .truster ∧ w.trustRegistered = some true ∧ TrusterPeriod w.taxDate ∧
+    ¬ (w.unionMemberMoney = some true ∧ 20130101 ≤ w.taxDate)
+
+/-- 위 단서의 주택조합(수탁자). 2014~2020년은 `TrusteeLiable`로도 된다. -/
+def UnionTrusteeLiable (w : World) : Prop :=
+  w.holding = some .trustee ∧ w.trustRegistered = some true ∧ w.unionMemberMoney = some true ∧ 20130101 ≤ w.taxDate
 
 /-- 2014~2020년 신탁재산의 수탁자(제107조 ① 3호). -/
 def TrusteeLiable (w : World) : Prop :=
@@ -161,13 +181,16 @@ def UserLiable (w : World) : Prop :=
 
 def Liable (w : World) : Prop :=
   ActualRoute w ∨ LedgerTaxable w ∨ TrusterLiable w ∨ TrusteeLiable w ∨ InstallmentBuyerLiable w ∨ OperatorLiable w ∨
-    UserLiable w
+    UserLiable w ∨ UnionTrusteeLiable w
 
 def World.base : World where
   taxDate := 0
   kind := none
   holding := none
   trustRegistered := none
+  titleRegistered := none
+  builtByHolder := none
+  unionMemberMoney := none
   ledgerFirstEntry := none
   inLedger := none
   ledgerRightsChanged := none
@@ -180,5 +203,14 @@ def World.base : World where
   buyerPaidInFull := False
   publicFacility := False
   unionSpecialCircumstance := False
+
+/-- [법리 installment_use] 연부 매수인은 대금 완납 전에는 사실상 소유자가 아니다(해당 관계에 소유자 갈래를 두지 않는다). -/
+theorem not_owner_of_installmentBuyer (w : World) (h : w.holding = some .installmentBuyer) : ¬ ActualOwner w := by
+  intro o; cases o <;> simp_all
+
+/-- [법리 operator_not_owner] 환지처분 공고 전 체비지예정지의 시행자는 사실상 소유자가 아니다. -/
+theorem not_owner_of_reservedLandOperator (w : World) (h : w.holding = some .reservedLandOperator) :
+    ¬ ActualOwner w := by
+  intro o; cases o <;> simp_all
 
 end VJK.LocalTax.PropertyTaxpayer

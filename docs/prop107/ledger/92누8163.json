@@ -148,6 +148,12 @@
      "src": "s8",
      "quote": "원고 조합을 수탁자로 하여 1989.7.31. 원고 조합 명의로 소유권이전등기를 경료",
      "prop": "w.holding = some .trustee"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "원고 조합 명의로 소유권이전등기를 경료",
+     "prop": "w.titleRegistered = some true"
     }
    ],
    "assessments": [],
@@ -159,9 +165,9 @@
    "unproved_reason": "과세기준일(부과연도)이 판결 이유 문장에 없다. 수탁자 갈래는 1994년 전 또는 신탁등기 없음을 요구한다. 원심 선고일(1992. 4. 23.)로 보아 1994년 전임은 분명하지만, 절차 문장을 인정사실로 바꾸지 않았다.",
    "partial": {
     "goal": "w.taxDate < 19940101 → ActualOwner w",
-    "proof": "intro h\nexact ActualOwner.trustee hf.f1 (Or.inr h)"
+    "proof": "intro h\nexact ActualOwner.trustee hf.f1 (Or.inr h) (Or.inl hf.f2)"
    },
-   "model": "holding := some .trustee",
+   "model": "holding := some .trustee\ntitleRegistered := some true",
    "same_case_doctrine": [
     "trust_vests_in_trustee"
    ]

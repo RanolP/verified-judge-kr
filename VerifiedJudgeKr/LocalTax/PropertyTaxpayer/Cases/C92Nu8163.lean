@@ -25,25 +25,28 @@ namespace I1
 **미증명** (no_facts): 과세기준일(부과연도)이 판결 이유 문장에 없다. 수탁자 갈래는 1994년 전 또는 신탁등기 없음을 요구한다. 원심 선고일(1992. 4. 23.)로 보아 1994년 전임은 분명하지만, 절차 문장을 인정사실로 바꾸지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고 조합을 수탁자로 하여 1989.7.31. 원고 조합 명의로 소유권이전등기를 경료" -/
   f1 : w.holding = some .trustee
+  /-- [s8] 원문: "원고 조합 명의로 소유권이전등기를 경료" -/
+  f2 : w.titleRegistered = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.taxDate < 19940101 → ActualOwner w := by
   intro h
-  exact ActualOwner.trustee hf.f1 (Or.inr h)
+  exact ActualOwner.trustee hf.f1 (Or.inr h) (Or.inl hf.f2)
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    holding := some .trustee }
+    holding := some .trustee
+    titleRegistered := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

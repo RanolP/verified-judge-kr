@@ -37,7 +37,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ LedgerTaxable w ∧ ¬ Actual
     intro d hd hle
     rw [hf.f2] at hd; injection hd with hd; subst hd
     rw [hf.f1] at hle; exact absurd hle (by decide)
-  refine ⟨fun ⟨_, _, _, _, d, hd, hle⟩ => late d hd hle, fun ⟨h, _⟩ => ?_⟩
+  refine ⟨fun ⟨_, _, _, _, ⟨d, hd, hle⟩, _⟩ => late d hd hle, fun ⟨h, _⟩ => ?_⟩
   rcases h with h | ⟨d, hd, hle⟩
   · rw [hf.f1] at h; exact absurd h (by decide)
   · exact late d hd hle

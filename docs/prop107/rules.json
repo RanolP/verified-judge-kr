@@ -45,6 +45,7 @@
   "InstallmentBuyerLiable",
   "OperatorLiable",
   "UserLiable",
+  "UnionTrusteeLiable",
   "Liable"
  ],
  "doctrines": {
@@ -61,7 +62,7 @@
    "sources": ["2023두37315"]
   },
   "trust_vests_in_trustee": {
-   "text": "신탁으로 수탁자 앞으로 이전된 재산은 대내외적으로 수탁자에게 귀속된다",
+   "text": "부동산의 신탁에서 수탁자 앞으로 소유권이전등기를 마치면 대내외적으로 소유권이 수탁자에게 완전히 이전된다",
    "sources": ["92누8163", "2004두8767", "2010두26223", "2012두26852"]
   },
   "hyanggyo_property": {

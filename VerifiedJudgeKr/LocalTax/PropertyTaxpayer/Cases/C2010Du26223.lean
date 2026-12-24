@@ -38,7 +38,8 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by
   exact Or.inr (Or.inr (Or.inl ⟨hf.f3, hf.f4, Or.inl
-    ⟨Nat.le_trans (by decide) hf.f1, Nat.lt_of_le_of_lt hf.f2 (by decide)⟩⟩))
+    ⟨Nat.le_trans (by decide) hf.f1, Nat.lt_of_le_of_lt hf.f2 (by decide)⟩,
+    fun g => absurd (Nat.le_trans g.2 hf.f2) (by decide)⟩))
 
 #assert_no_extra_axioms holding
 
