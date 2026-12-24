@@ -43,7 +43,7 @@ structure World where
   holderLicense : Prop
   -- 음반제작자에게서 원반(저작인접물) 이용허락만 받았다
   producerLicenseOnly : Prop
-  -- 파일 공유 프로그램을 배포하고 서버를 운영하며 이용자에게 접속정보 등을 제공했다
+  -- 파일 공유(올리기·내려받기) 서비스를 운영·제공했다
   providedSharingService : Prop
   -- 국내에 배포할 목적으로 물건을 수입했다
   importedToDistribute : Prop
@@ -125,6 +125,12 @@ structure World where
   usedPartUnchanged : Prop
   -- 그 이용방법은 널리 행해지는 통상의 방법(미리듣기)이다
   customaryPreviewUse : Prop
+  -- 대상의 내용에 음란·부도덕한 부분이 있다
+  obsceneContent : Prop
+  -- 저작물 전체를 그대로 복사해 관청 제출 서류에 붙였다
+  copiedWholeAsAttachment : Prop
+  -- 기업 안에서 업무에 쓰려고 복제했다
+  copiedForCorporateBusiness : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -158,6 +164,10 @@ structure World where
   partRecognizableAsPart : Prop
   -- 부분 이용으로 저작자의 사상·감정이 왜곡되거나 저작물의 내용·형식이 오인될 우려가 있다
   riskOfMisperception : Prop
+  -- 창작적 표현형식을 담고 있다는 점은 다투어지지 않았다(내용을 이유로 한 보호 부정만 다투었다)
+  creativityUndisputed : Prop
+  -- 그 행위에는 공정이용 일반조항이 신설되기 전의 저작권법이 적용된다
+  governedByLawBeforeFairUseClause : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -230,12 +240,19 @@ def World.base : World where
   trusteeLicenseSucceeded := False
   partRecognizableAsPart := False
   riskOfMisperception := False
+  obsceneContent := False
+  copiedWholeAsAttachment := False
+  copiedForCorporateBusiness := False
+  creativityUndisputed := False
+  governedByLawBeforeFairUseClause := False
 
 /-! ## 대상: 저작물인가 -/
 
 /-- 보호 대상임. 저작권법 제2조 제1호. 창작성에 다툼이 있는 사건을 원자 사실에서 끌어내는 생성자는 아직 없다. -/
 inductive Protected (w : World) : Prop
   | undisputed : w.workUndisputed → Protected w
+  /-- [법리] 창작적 표현형식이면 족하고 내용의 윤리성은 묻지 않는다(2011도10872, 90다카8845). -/
+  | despiteContent : w.obsceneContent → w.creativityUndisputed → Protected w
 
 /-- 창작적 표현이 아님(보호 대상이 아님). -/
 inductive Unprotected (w : World) : Prop
@@ -427,6 +444,21 @@ inductive NoIdentityBreach (w : World) : Prop
   동일성유지권 침해가 아니다(2011다101148). -/
   | partialUse : w.usedPartUnchanged → w.customaryPreviewUse → w.partRecognizableAsPart →
       ¬ w.riskOfMisperception → NoIdentityBreach w
+
+/-! ## 저작재산권 제한 사유(인용, 사적 복제, 일반 공정이용)의 배제 -/
+
+inductive QuotationInapplicable (w : World) : Prop
+  /-- [법리] 인용은 인용저작물이 주이고 피인용저작물이 종이어야 한다(97다34839, 2011도5835).
+  전체를 복사해 서류에 붙인 것은 인용저작물 안에 넣은 것이 아니다. -/
+  | wholeAttachment : w.copiedWholeAsAttachment → QuotationInapplicable w
+
+inductive PrivateCopyInapplicable (w : World) : Prop
+  /-- [법리] 기업 내부의 업무상 복제는 사적 이용을 위한 복제가 아니다(2011도5835). -/
+  | corporate : w.copiedForCorporateBusiness → PrivateCopyInapplicable w
+
+inductive NoGeneralFairUse (w : World) : Prop
+  /-- [법리] 일반조항 신설 전의 저작권법에서는 일반적 공정이용 법리가 인정되지 않는다(2011도5835). -/
+  | oldLaw : w.governedByLawBeforeFairUseClause → NoGeneralFairUse w
 
 /-! ## 결론 -/
 
