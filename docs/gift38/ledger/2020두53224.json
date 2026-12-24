@@ -240,7 +240,7 @@
    ],
    "status": "proved",
    "goal": "¬ Lawful w",
-   "proof": "intro h\nexact (h.generalLimit hf.f1).2.2 ⟨hf.f2, ⟨_, hf.f3, by decide⟩, ha.a1⟩",
+   "proof": "intro h\nexact (h.generalLimit hf.f1).2.2.1 ⟨hf.f2, ⟨_, hf.f3, by decide⟩, ha.a1⟩",
    "model": "basis := some .general\ncbItemDa := true\ngiftDate := some 20160906\nmajorHolderRelated := False",
    "same_case_doctrine": [
     "complete_limit"

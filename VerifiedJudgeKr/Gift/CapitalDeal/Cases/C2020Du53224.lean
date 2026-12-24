@@ -41,7 +41,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
   intro h
-  exact (h.generalLimit hf.f1).2.2 ⟨hf.f2, ⟨_, hf.f3, by decide⟩, ha.a1⟩
+  exact (h.generalLimit hf.f1).2.2.1 ⟨hf.f2, ⟨_, hf.f3, by decide⟩, ha.a1⟩
 
 #assert_no_extra_axioms holding
 

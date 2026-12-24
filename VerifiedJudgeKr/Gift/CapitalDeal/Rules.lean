@@ -241,14 +241,6 @@ def ExchangeFormOk (w : World) : Prop :=
 def ReorgFormOk (w : World) : Prop :=
   w.basis = some .reorg → w.assetGiftToCorp = false
 
-/-- 법 제2조 제3항(완전포괄주의)만으로의 과세 한계: 법인세를 부담한 법인에 대한 재산 증여로 주주가 얻은 이익에는
-과세할 수 없다. [법리: complete_limit] -/
-def GeneralClauseOk (w : World) : Prop :=
-  ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true ∧ w.outsideSpecificCorp) ∧
-  ¬ (w.moneyLoanFree = true ∧ ¬ w.related) ∧
-  -- 2016. 1. 1. 이후(법률 제13557호) 제4조 제1항 제6호: 제40조 제1항 제2호 (다)목이 설정한 한계 밖의 전환이익
-  ¬ (w.cbItemDa = true ∧ (∃ d, w.giftDate = some d ∧ 20160101 ≤ d) ∧ ¬ w.majorHolderRelated)
-
 /-- 구 법 제42조 제1항 제2호의 용역 무상제공에는 금전 무상대여가 들지 않는다. [법리: loan_not_service] -/
 def ServiceNotLoan (w : World) : Prop := w.basis = some .useService → w.moneyLoanFree = false
 
@@ -286,6 +278,16 @@ theorem not_underwriterRoute_of {w : World} (h : w.acquiredFromIssuer = some fal
   rintro (h' | h')
   · rw [h] at h'; cases h'
   · exact hu h'
+
+/-- 법 제2조 제3항(완전포괄주의)만으로의 과세 한계: 법인세를 부담한 법인에 대한 재산 증여로 주주가 얻은 이익에는
+과세할 수 없다. [법리: complete_limit] -/
+def GeneralClauseOk (w : World) : Prop :=
+  ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true ∧ w.outsideSpecificCorp) ∧
+  ¬ (w.moneyLoanFree = true ∧ ¬ w.related) ∧
+  -- 2016. 1. 1. 이후(법률 제13557호) 제4조 제1항 제6호: 제40조 제1항 제2호 (다)목이 설정한 한계 밖의 전환이익
+  ¬ (w.cbItemDa = true ∧ (∃ d, w.giftDate = some d ∧ 20160101 ≤ d) ∧ ¬ w.majorHolderRelated) ∧
+  -- 같은 법리: (나)목은 발행법인·인수인으로부터의 인수·취득으로 한계를 설정했다
+  ¬ (w.cbItemNa = true ∧ (∃ d, w.giftDate = some d ∧ 20160101 ≤ d) ∧ ¬ UnderwriterRoute w)
 
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195

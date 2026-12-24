@@ -68,7 +68,6 @@
   "ServiceValuationOk",
   "ExchangeFormOk",
   "ReorgFormOk",
-  "GeneralClauseOk",
   "ServiceNotLoan",
   "NotExemptOffering",
   "ListingOriginOk",
@@ -76,6 +75,7 @@
   "CauseOk",
   "UnderwriterRoute",
   "ConvertibleRouteOk",
+  "GeneralClauseOk",
   "VoidDecree",
   "DecreeOk",
   "DeemedDecreeOk",
@@ -170,7 +170,8 @@
     "2013두15224",
     "2013두25177",
     "2014두5392",
-    "2020두53224"
+    "2020두53224",
+    "2021두44951"
    ]
   },
   "listing_origin": {
