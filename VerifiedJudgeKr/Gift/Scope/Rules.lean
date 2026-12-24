@@ -93,7 +93,9 @@ structure World where
   relatedToMajor : Prop           -- 수증자가 발행법인 최대주주의 특수관계인
   relatedToCounterparty : Prop    -- 거래 상대방과 특수관계
   -- 특정법인·상장·대부·기타이익
-  lossOrClosed : Prop             -- 결손금이 있거나 휴업·폐업 중인 법인
+  closed : Prop                   -- 휴업·폐업 중인 법인
+  deficit : Option Won            -- 결손금
+  freeBenefit : Prop              -- 재산·이익의 무상(현저히 저렴한 대가) 이전 또는 가치증가(판단)
   sharesFromMajor : Prop          -- 최대주주등에게서 증여·유상취득했거나, 증여받은 재산으로 최대주주등 외의 자에게서 취득
   founderSubscription : Prop      -- 증여받은 돈으로 발기인으로서 설립 시 주식을 인수
   lenderRelated : Prop
@@ -162,13 +164,17 @@ def PracticeException (w : World) : Prop :=
 def OverCharityLimit (w : World) : Prop :=
   w.charityLimitBp < w.contributedBp + w.heldBeforeBp + w.otherCharityBp
 
+/-- 법 §41①과 시행령 §31⑥: 휴업·폐업 법인이거나, 과세대상 이익 1억 원을 결손금 한도 안에서 채울 수 있는 결손법인. -/
+def SpecificCorpOk (w : World) : Prop :=
+  w.closed ∨ ∃ d, w.deficit = some d ∧ 100000000 ≤ d
+
 /-! ## 개별 규정이 정한 과세 한계([법리]) -/
 
 /-- 개별 가액산정규정이 일정한 거래만 과세대상으로 정했으면 그 밖의 것은 포괄 정의(§2③)나
 §4①6호로 과세할 수 없다. -/
 def OutsideIndividualLimit (w : World) : Prop :=
   (w.deal = .moneyLoan ∧ ¬ w.lenderRelated) ∨          -- §41의4 (2014두37924, 2014두40722)
-  (w.deal = .assetToCompany ∧ ¬ w.lossOrClosed) ∨      -- §41 (2013두13266 등)
+  (w.deal = .assetToCompany ∧ ¬ SpecificCorpOk w) ∨      -- §41 (2013두13266 등)
   (w.deal = .listingGain ∧ w.founderSubscription) ∨    -- §41의3 (2015두40941, 2015두41821)
   (w.deal = .convertibleBond ∧ ¬ w.relatedToMajor ∧ ¬ w.relatedToCounterparty) ∨ -- §40 (2020두53224)
   (w.deal = .convertibleBond ∧ ¬ AcquiredFromIssuer w ∧ ¬ w.relatedToCounterparty) -- §40 (2021두44951, 2022두62208)
@@ -177,8 +183,8 @@ def OutsideIndividualLimit (w : World) : Prop :=
 
 def Holds (w : World) : Ground → Prop
   | .civil => CivilGift w
-  | .comprehensive => ¬ OutsideIndividualLimit w
-  | .similar => ¬ OutsideIndividualLimit w
+  | .comprehensive => w.freeBenefit ∧ ¬ OutsideIndividualLimit w
+  | .similar => w.freeBenefit ∧ ¬ OutsideIndividualLimit w
   | .reconstructed => w.multiStep ∧ w.onlyTaxPurpose   -- "부당하게 감소"
   | .relativeCheap => w.fromRelative ∧ w.muchLower
   | .divisionExcess => False      -- [법리] 헌재 1997. 10. 30. 96헌바14 위헌(96누4725)
@@ -191,10 +197,11 @@ def Holds (w : World) : Ground → Prop
   | .cbOutsider => ¬ w.isShareholder ∧ w.relatedToMajor ∧ AcquiredFromIssuer w
   | .cbFromRelated => w.relatedToCounterparty
   | .cbSimilar => w.relatedToCounterparty
-  | .specificCorp => w.lossOrClosed
+  | .specificCorp => SpecificCorpOk w
   | .listing => w.sharesFromMajor ∧ ¬ w.founderSubscription
   | .loan => w.lenderRelated
-  | .useOfService => w.serviceProvided ∧ ¬ PracticeException w
+  | .useOfService =>   -- [법리] 금전 대여는 재산의 사용이지 용역 제공이 아니다(2014두37924, 2014두40722)
+      w.deal ≠ .moneyLoan ∧ w.serviceProvided ∧ ¬ PracticeException w
   | .capitalTxn =>     -- 시행령 §31의9②4호: 전환이익 1억원 이상
       w.capitalChange ∧ (∃ g, w.gain = some g ∧ 100000000 ≤ g) ∧ ¬ PracticeException w
   | .businessTransfer => w.ownershipRestructure ∧ ¬ PracticeException w
@@ -203,9 +210,9 @@ def Holds (w : World) : Ground → Prop
 /-- 처분 근거 중 하나의 과세요건이 갖추어짐. -/
 def Charged (w : World) : Prop := ∃ g, g ∈ w.grounds ∧ Holds w g
 
-/-- 처분 근거가 있고, 납세의무·증여의 효력이 없거나 어느 근거의 요건도 갖추어지지 않음. -/
+/-- 납세의무나 증여의 효력이 없거나, 처분이 든 근거 어느 것의 요건도 갖추어지지 않음. -/
 def NotChargeable (w : World) : Prop :=
-  w.grounds ≠ [] ∧ (NotTaxpayer w ∨ NoEffectiveGift w ∨ ∀ g, g ∈ w.grounds → ¬ Holds w g)
+  NotTaxpayer w ∨ NoEffectiveGift w ∨ (w.grounds ≠ [] ∧ ∀ g, g ∈ w.grounds → ¬ Holds w g)
 
 def World.base : World :=
   { taxDate := 0, grounds := [], deal := .other, recipient := .individual,
@@ -218,7 +225,7 @@ def World.base : World :=
     forfeitedNotReallocated := False, forfeiterHeldPct := 0, employeeOfThatCorp := False,
     subscribedShares := False, isShareholder := False, directFromIssuer := False,
     viaIntermediary := False, resellPurpose := False, relatedToMajor := False,
-    relatedToCounterparty := False, lossOrClosed := False, sharesFromMajor := False,
+    relatedToCounterparty := False, closed := False, deficit := none, freeBenefit := False, sharesFromMajor := False,
     founderSubscription := False, lenderRelated := False, serviceProvided := False,
     capitalChange := False, ownershipRestructure := False, gain := none,
     justifiedByPractice := False, contributedBp := 0, heldBeforeBp := 0, otherCharityBp := 0,

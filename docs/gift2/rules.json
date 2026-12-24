@@ -15,13 +15,17 @@
    "Charged w ∧ ¬ ReturnReliefPossible w"
   ],
   "unlawful": [
-   "NotChargeable w"
+   "NotChargeable w",
+   "¬ Holds w .comprehensive",
+   "¬ Holds w .useOfService"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "¬ IncomeTaxBar w",
-  "¬ ReturnReliefPossible w"
+  "¬ ReturnReliefPossible w",
+  "¬ Holds w .comprehensive",
+  "¬ Holds w .useOfService"
  ],
  "conclusion_ko": {
   "lawful": "과세할 수 있다(처분을 받아들인다)",
@@ -34,7 +38,8 @@
   "muchLower",
   "onlyTaxPurpose",
   "resellPurpose",
-  "justifiedByPractice"
+  "justifiedByPractice",
+  "freeBenefit"
  ],
  "rule_predicates": [
   "CivilGift",
@@ -50,7 +55,8 @@
   "OutsideIndividualLimit",
   "Holds",
   "Charged",
-  "NotChargeable"
+  "NotChargeable",
+  "SpecificCorpOk"
  ],
  "doctrines": {
   "deposit_presumption": {
@@ -159,6 +165,13 @@
    "text": "구 시행령 §31⑥은 무효다",
    "sources": [
     "2015두45700"
+   ]
+  },
+  "loan_not_service": {
+   "text": "금전 무상대여 이익은 용역의 무상제공 이익(§42①2)이 아니다",
+   "sources": [
+    "2014두37924",
+    "2014두40722"
    ]
   }
  },
