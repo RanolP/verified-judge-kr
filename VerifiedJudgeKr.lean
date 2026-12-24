@@ -75,11 +75,6 @@ import VerifiedJudgeKr.CIT.DomesticSourceLaws
 import VerifiedJudgeKr.CIT.DomesticSourceCalibration
 import VerifiedJudgeKr.CIT.DomesticSourceValidation
 import VerifiedJudgeKr.CIT.DomesticSourceHoldout
-import VerifiedJudgeKr.LocalTax.PropertyClass
-import VerifiedJudgeKr.LocalTax.PropertyClassLaws
-import VerifiedJudgeKr.LocalTax.PropertyClassCalibration
-import VerifiedJudgeKr.LocalTax.PropertyClassValidation
-import VerifiedJudgeKr.LocalTax.PropertyClassHoldout
 import VerifiedJudgeKr.CIT.Interest
 import VerifiedJudgeKr.CIT.InterestLaws
 import VerifiedJudgeKr.CIT.InterestCalibration
@@ -196,3 +191,5 @@ import VerifiedJudgeKr.NTS.Penalty.Rules
 import VerifiedJudgeKr.NTS.Penalty.Cases
 import VerifiedJudgeKr.NTS.Audit.Rules
 import VerifiedJudgeKr.NTS.Audit.Cases
+import VerifiedJudgeKr.LocalTax.PropertyClass.Rules
+import VerifiedJudgeKr.LocalTax.PropertyClass.Cases
