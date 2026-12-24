@@ -408,14 +408,7 @@
    "old_expect": "unlawful",
    "old_note": "내방객 등이 누구인지 특정할 자료가 없어 거래관계를 맺고 있는 특정인들이라고 보기 어렵고, 선물 지급은 거래관계를 원활하게 하기 위한 것이라기보다 대외적으로 원고를 홍보하여 이미지를 개선하기 위한 것이므로 광고선전비라고 하여, 접대비로 본 원심을 파기하였다.",
    "court_conclusion": "unlawful",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s20",
-     "quote": "그 내방객 등이 누구인지를 특정할 자료가 없어",
-     "prop": "w.toPublicAtLarge = true"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -429,14 +422,10 @@
     "src": "s20",
     "quote": "그 선물비는 접대비가 아니라 광고선전비에 해당한다고 보아야 한다"
    },
-   "model": "toPublicAtLarge := true\naimPromotion := True",
+   "model": "aimPromotion := True",
    "same_case_doctrine": [],
    "unproved_kind": "rule_gap",
-   "unproved_reason": "'원고를 홍보하여 이미지를 개선하기 위한 것'은 광고선전비 법리의 요건을 이 사건에 추론해 적용한 말이고, 그것이 접대비인가의 다툼 자체다.",
-   "partial": {
-    "goal": "w.toPublicAtLarge = true",
-    "proof": "exact hf.f1\n"
-   }
+   "unproved_reason": "'원고를 홍보하여 이미지를 개선하기 위한 것'은 광고선전비 법리의 요건을 이 사건에 추론해 적용한 말이고, 그것이 접대비인가의 다툼 자체다. 상대방이 '불특정다수인'이라는 것도 s20의 '특정할 자료가 없어'에서 추론한 판단이라 사실로 받지 않는다."
   },
   {
    "id": "2007두18000-6",

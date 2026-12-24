@@ -193,14 +193,7 @@
    "old_expect": "unlawful",
    "old_note": "상고기각. 원심은 이 사건 할인혜택이 원고 직원, 추천인(연예인·운동선수) 등에게도 제공되는 등 공통된 사업상 이해관계로 묶기 어려운 불특정 집단을 대상으로 판매촉진 등의 목적으로 시행되어 특정인과 친목을 두텁게 하여 거래관계의 원활한 진행을 도모하려는 접대 목적이 있었다고 단정하기 어렵고, 일방적 손실을 일으키는 소비적·출혈적 지출이 아닌 통상의 할인판매",
    "court_conclusion": "unlawful",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s24",
-     "quote": "공통된 사업상 이해관계로 묶기 어려운 불특정 집단을 대상으로",
-     "prop": "w.toPublicAtLarge = true"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -214,14 +207,10 @@
     "src": "s30",
     "quote": "원심판단은 정당하다"
    },
-   "model": "toPublicAtLarge := true\naimPromotion := True",
+   "model": "aimPromotion := True",
    "same_case_doctrine": [],
    "unproved_kind": "rule_gap",
-   "unproved_reason": "'불특정 집단'과 '판매촉진 목적'은 협력업체 직원 등에 대한 할인이 접대인가의 다툼 자체다. 대법원 결론의 다른 근거(당초부터 익금에서 제외되는 매출에누리)와 접대비 엄격해석을 담은 규칙이 없다.",
-   "partial": {
-    "goal": "w.toPublicAtLarge = true",
-    "proof": "exact hf.f1\n"
-   }
+   "unproved_reason": "'불특정 집단'과 '판매촉진 목적'은 협력업체 직원 등에 대한 할인이 접대인가의 다툼 자체다. 대법원 결론의 다른 근거(당초부터 익금에서 제외되는 매출에누리)와 접대비 엄격해석을 담은 규칙이 없다."
   }
  ]
 }

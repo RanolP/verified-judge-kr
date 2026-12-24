@@ -101,33 +101,21 @@ namespace I5
 법원의 결론: 처분이 그르다(쟁점 부분)
 [s20] 원문: "그 선물비는 접대비가 아니라 광고선전비에 해당한다고 보아야 한다"
 
-**미증명** (rule_gap): '원고를 홍보하여 이미지를 개선하기 위한 것'은 광고선전비 법리의 요건을 이 사건에 추론해 적용한 말이고, 그것이 접대비인가의 다툼 자체다.
+**미증명** (rule_gap): '원고를 홍보하여 이미지를 개선하기 위한 것'은 광고선전비 법리의 요건을 이 사건에 추론해 적용한 말이고, 그것이 접대비인가의 다툼 자체다. 상대방이 '불특정다수인'이라는 것도 s20의 '특정할 자료가 없어'에서 추론한 판단이라 사실로 받지 않는다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "그 내방객 등이 누구인지를 특정할 자료가 없어" -/
-  f1 : w.toPublicAtLarge = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "대외적으로 원고를 홍보하여 원고의 이미지를 개선하기 위한 것" -/
   a1 : w.aimPromotion
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.toPublicAtLarge = true := by
-  exact hf.f1
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    toPublicAtLarge := true
     aimPromotion := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

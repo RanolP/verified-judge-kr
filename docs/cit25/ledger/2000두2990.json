@@ -78,14 +78,7 @@
    "old_expect": "unlawful",
    "old_note": "원고 백화점은 거래실적이 우수한 회원에게 선물을 증정한다고 입회안내문 등으로 사전에 홍보하고 일정 금액 이상 구매한 회원에게 명절마다 사은품을 지급하였다. 불특정 고객을 상대로 구매의욕을 자극하여 판매를 촉진하기 위한 것이므로 광고선전비라고 본 원심을 지지하여 피고 상고를 기각하였다.",
    "court_conclusion": "unlawful",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s8",
-     "quote": "거래실적이 우수한 불특정 고객",
-     "prop": "w.toPublicAtLarge = true"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -99,14 +92,10 @@
     "src": "s9",
     "quote": "원심의 위와 같은 인정 및 판단은 정당하고"
    },
-   "model": "toPublicAtLarge := true\naimPromotion := True",
+   "model": "aimPromotion := True",
    "same_case_doctrine": [],
    "unproved_kind": "rule_gap",
-   "unproved_reason": "'불특정 고객'과 '판매촉진 목적'이 바로 접대비인가 광고선전비·판매부대비용인가의 다툼이다. 일정 거래실적이 있는 카드회원이 불특정 다수인지를 정하는 규칙이 없다.",
-   "partial": {
-    "goal": "w.toPublicAtLarge = true",
-    "proof": "exact hf.f1\n"
-   }
+   "unproved_reason": "'불특정 고객'과 '판매촉진 목적'이 바로 접대비인가 광고선전비·판매부대비용인가의 다툼이다. 일정 거래실적이 있는 카드회원이 불특정 다수인지를 정하는 규칙이 없다."
   }
  ]
 }
