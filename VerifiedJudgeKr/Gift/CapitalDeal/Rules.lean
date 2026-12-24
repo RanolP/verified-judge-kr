@@ -61,6 +61,16 @@ inductive ValBase
   | resolutionDate
   deriving Repr, DecidableEq
 
+/-- 상장 이익(법 제41조의3·제41조의5)에서 문제된 주식이 어떻게 취득되었는지(사실). -/
+inductive ShareOrigin
+  /-- 최대주주등으로부터 증여·유상취득한 주식에 기초해 유·무상으로 받은 신주. -/
+  | newOnAcquired
+  /-- 최대주주등으로부터 증여·유상취득한 주식 또는 증여받은 재산에 기초하지 않고 직접 인수한 신주. -/
+  | ownFundsDirect
+  /-- 법인 설립 단계에서 발기인으로 인수했다. -/
+  | atIncorporation
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. -/
 structure World where
   basis : Option Basis := none
@@ -76,6 +86,19 @@ structure World where
   gainCalc : Option Calc := none
   /-- 과세관청이 근거로 삼은 영 제31조 제6항의 개정 대통령령 번호. -/
   decree316 : Option Nat := none
+  /-- 상법상 주식의 포괄적 교환으로 얻은 이익이다. -/
+  comprehensiveExchange : Bool := false
+  -- 재산 증여
+  /-- 법인에 재산(부동산·주식)을 증여한 것이다. -/
+  assetGiftToCorp : Bool := false
+  /-- 법인이 그 자산수증이익을 익금에 산입해 법인세를 부담했다. -/
+  corpTaxPaid : Bool := false
+  -- 상장
+  shareOrigin : Option ShareOrigin := none
+  /-- 주식을 증여받거나 취득한 날. -/
+  acquireDate : Option Date := none
+  /-- 상장일. -/
+  listDate : Option Date := none
   -- 합병
   /-- 과세요건으로 삼은 영 제28조 제3항의 호(1: 가액 비율 30%, 2: 대주주 합병차익 3억원). -/
   mergerItem : Option Nat := none
@@ -178,6 +201,32 @@ def MergerThresholdOk (w : World) : Prop :=
 def ServiceValuationOk (w : World) : Prop :=
   w.basis = some .useService → w.valuedByLoanAnalogy = false
 
+/-- 주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에는 법 제35조·제39조를 적용할 수 없고
+제42조 제1항 제3호를 적용한다. [법리: exchange_reorg] -/
+def ExchangeFormOk (w : World) : Prop :=
+  w.comprehensiveExchange = true → w.basis ≠ some .capIncrease ∧ w.basis ≠ some .lowPrice
+
+/-- 구 법 제42조 제1항 제3호 후단 '사업양수도·사업교환·조직변경 등': 법인에 대한 단순한 재산 증여는 들지 않는다.
+[법리: gift_not_reorg] -/
+def ReorgFormOk (w : World) : Prop :=
+  w.basis = some .reorg → w.assetGiftToCorp = false
+
+/-- 법 제2조 제3항(완전포괄주의)만으로의 과세 한계: 법인세를 부담한 법인에 대한 재산 증여로 주주가 얻은 이익에는
+과세할 수 없다. [법리: complete_limit] -/
+def GeneralClauseOk (w : World) : Prop :=
+  ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true)
+
+/-- 법 제41조의3 제1항·제6항, 제41조의5: 설립 단계에서 인수한 주식과, 최대주주등으로부터 받은 주식·재산에
+기초하지 않고 인수한 신주는 과세대상이 아니다. [법리: listing_origin] -/
+def ListingOriginOk (w : World) : Prop :=
+  w.basis = some .listing → w.shareOrigin ≠ some .atIncorporation ∧ w.shareOrigin ≠ some .ownFundsDirect
+
+/-- 법 제41조의3 제6항의 신주: 최대주주등으로부터 취득한 주식에 기초한 유·무상신주는 과세대상이고, 취득일부터
+5년 이내에 상장되었다(2003. 1. 1. 이후 취득분, 법률 제6780호 부칙 제6조). [법리: new_share_included] -/
+def ListingNewShare (w : World) : Prop :=
+  w.basis = some .listing ∧ w.shareOrigin = some .newOnAcquired ∧ w.related ∧
+    ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ l ≤ a + 50000
+
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
 
@@ -197,6 +246,9 @@ structure Lawful (w : World) : Prop where
   beforeValue : BeforeValueOk w
   decree : DecreeOk w
   lossCorp : LossCorpOk w
+  exchangeForm : ExchangeFormOk w
+  reorgForm : ReorgFormOk w
+  listingOrigin : ListingOriginOk w
   mergerThreshold : MergerThresholdOk w
   serviceValuation : ServiceValuationOk w
 

@@ -11,19 +11,23 @@
    "Lawful w",
    "SpecificCorpObject w",
    "SpecificLossCorp w",
+   "ListingNewShare w",
    "PaymentDateBase w",
    "¬ JudgmentDefeatsTax w"
   ],
   "unlawful": [
    "¬ Lawful w",
+   "¬ Lawful w ∧ ¬ GeneralClauseOk w",
    "NegativePartExcluded w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "SpecificCorpObject w",
+  "ListingNewShare w",
   "SpecificLossCorp w",
   "SpecificLossCorp w",
+  "ListingNewShare w",
   "PaymentDateBase w",
   "¬ JudgmentDefeatsTax w",
   "NegativePartExcluded w"
@@ -54,6 +58,11 @@
   "SpecificLossCorp",
   "MergerThresholdOk",
   "ServiceValuationOk",
+  "ExchangeFormOk",
+  "ReorgFormOk",
+  "GeneralClauseOk",
+  "ListingOriginOk",
+  "ListingNewShare",
   "VoidDecree",
   "DecreeOk",
   "SpecificCorpObject",
@@ -130,6 +139,45 @@
    "text": "용역 무상제공의 증여재산가액은 시가로 산정하며 금전 저리대부 규정을 유추적용할 수 없다",
    "sources": [
     "2011두18458"
+   ]
+  },
+  "exchange_reorg": {
+   "text": "주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에는 법 제35조나 제39조가 아니라 제42조 제1항 제3호를 적용해야 한다",
+   "sources": [
+    "2011두23047",
+    "2012두6797",
+    "2012두27787"
+   ]
+  },
+  "gift_not_reorg": {
+   "text": "법인에 대한 단순한 재산 증여는 제42조 제1항 제3호의 사업양수도·조직변경 등에 해당하지 않는다",
+   "sources": [
+    "2013두13266",
+    "2013두15224",
+    "2013두25177"
+   ]
+  },
+  "complete_limit": {
+   "text": "개별 가액산정규정이 과세의 한계를 설정한 경우 제외된 이익은 제2조 제3항으로 과세할 수 없다(법인세를 부담한 법인에 대한 재산 증여)",
+   "sources": [
+    "2013두13266",
+    "2013두15224",
+    "2013두25177"
+   ]
+  },
+  "listing_origin": {
+   "text": "설립 단계 인수 주식, 증여·취득 주식이나 증여재산에 기초하지 않은 신주는 상장이익 과세대상이 아니다",
+   "sources": [
+    "2015두40941",
+    "2015두41821",
+    "2016두55926"
+   ]
+  },
+  "new_share_included": {
+   "text": "제41조의3 제6항의 신주에는 당초 취득 주식에 기초한 유상신주·무상신주가 포함된다",
+   "sources": [
+    "2013두14559",
+    "2020두52405"
    ]
   },
   "intent_irrelevant": {
