@@ -126,8 +126,8 @@ def PeerUnverified (w : World) : Prop := w.usedPeer = true ∧ w.peerBasisUnprov
 def PeerWhenDocumented (w : World) : Prop := w.usedPeer = true ∧ w.revenueDocumented = true
 
 /-- 법인 표준소득률 방법에는 외환차익 등을 더할 근거가 없다(1999~2001 사업연도의 구 법인세법 시행령
-    제104조 제2항 제1호). 뒤에 사업외수익 가산 규정이 생겼으므로 그 뒤 사업연도에는 쓰지 않는다
-    (이 기간 경계는 입력으로 검사하지 않는다). -/
+    제104조 제2항 제1호). 사업외수익을 더하는 제③항은 대통령령 제23589호(2012. 2. 2.)부터다. 표준소득률
+    방법은 2001년까지 개시한 사업연도에만 있으므로 `usedStandardRate`가 곧 그 전이라는 경계다. -/
 def UnauthorizedAddition (w : World) : Prop := w.usedStandardRate = true ∧ w.fxGainsAdded = true
 
 /-- [법리] 기준경비율 방법의 매입비용에는 취득세·등록세가 든다(2007두3107, 시행령 제143조 제3항 제1호). -/
