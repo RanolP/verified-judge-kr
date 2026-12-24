@@ -31,7 +31,7 @@ inductive Item
   | service
   /-- 장기도급 등 작업진행률이 문제 되는 건설·용역. -/
   | progress
-  /-- 법률상 소멸한 채권의 대손금. -/
+  /-- 법률상 소멸한 채권의 대손금, 몰수 확정 등으로 권리를 잃은 자산의 손실. -/
   | lossExtinct
   /-- 법률상 소멸하지 않은 채권의 대손금(결산상 대손처리). -/
   | lossClaim
@@ -74,7 +74,7 @@ structure World where
   completed : Option Date
   /-- 작업진행률의 대상인 공사·용역을 수행한 날. -/
   worked : Option Date
-  /-- 채권이 법률상 소멸한 날(소멸시효 완성 등). -/
+  /-- 채권·자산에 대한 권리가 법률상 소멸한 날(소멸시효 완성, 몰수 확정 등). -/
   extinct : Option Date
   /-- 법인이 대손으로 회계처리한 날. -/
   writtenOff : Option Date
@@ -188,7 +188,8 @@ inductive Ref (w : World) : Date → Prop
   | progress (d) (hi : w.item = .progress) (h : w.worked = some d) : Ref w d
   /-- 위 조항 단서: 작업진행률을 계산할 수 없으면 인도일. -/
   | progressDelivered (d) (hi : w.item = .progress) (h : w.completed = some d) (hu : w.progressUnknown) : Ref w d
-  /-- [법리 extinctLoss] 법률상 소멸한 채권의 대손은 소멸한 사업연도의 손금. -/
+  /-- [법리 extinctLoss] 법률상 소멸한 채권의 대손은 소멸한 사업연도의 손금. 몰수로 잃은 자산도 구법 제17조①의
+  "손금이 확정된 날"로 같이 다룬다. -/
   | lossExtinct (d) (hi : w.item = .lossExtinct) (h : w.extinct = some d) : Ref w d
   /-- [법리 writeOffLoss] 소멸하지 않은 채권의 대손은 대손처리한 사업연도의 손금. -/
   | lossClaim (d) (hi : w.item = .lossClaim) (h : w.writtenOff = some d) : Ref w d
