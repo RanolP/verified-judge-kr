@@ -41,6 +41,8 @@ inductive Victim
   | person
   /-- 국가 또는 지방자치단체. -/
   | stateOrLocal
+  /-- 사망한 사람(제308조의 객체). -/
+  | deceased
   deriving DecidableEq, Repr
 
 /-- 기사 재료를 직접 건넨 상대방(제보형 출판물 명예훼손). -/
@@ -57,12 +59,12 @@ structure World where
   /-- 말을 들은 기자가 기사화하여 보도하지 않았다(원자 사실). -/
   notReported : Prop
   -- 이하 평가적 원시 술어
-  spreadLikely : Prop      -- 전파가능성
+  spreadLikely : Prop      -- 전파가능성(객관)
   reportExpected : Prop    -- 기사화를 특별히 부탁하였거나 기사화가 고도로 예상되는 특별한 사정
   factStated : Prop        -- 증명 가능한 구체적 사실의 적시(의견·가치판단이 아님)
   identified : Prop        -- 피해자 특정
   defames : Prop           -- 사회적 평가를 저하시킬 만한 내용
-  intent : Prop            -- 고의(훼손·모욕의 인식)
+  intent : Prop            -- 고의(훼손·모욕의 인식. 전파가능성에 기댈 때는 그 위험의 인식·용인을 포함)
   falsityProven : Prop     -- 적시 사실이 허위라는 점의 증명
   mainPartTrue : Prop      -- 중요한 부분이 객관적 사실과 합치
   knewFalse : Prop         -- 허위라는 인식
@@ -115,7 +117,7 @@ def G307Fact (w : World) : Prop := Base w ∧ ¬ Justified w
 def G307False (w : World) : Prop := Base w ∧ False_ w ∧ w.knewFalse
 
 /-- 제308조 사자의 명예훼손. "공연히 허위의 사실을 적시하여". 요건 구조는 제307조 제2항과 같고 피해자가 사망자다. -/
-def G308 (w : World) : Prop := Base w ∧ False_ w ∧ w.knewFalse
+def G308 (w : World) : Prop := Base w ∧ False_ w ∧ w.knewFalse ∧ w.victim = some .deceased
 
 /-- "신문, 잡지 또는 라디오 기타 출판물"(제309조 제1항).
 [법리] 기타 출판물은 등록·출판된 제본인쇄물에 준하는 유통성·통용성이 있어야 한다. -/
