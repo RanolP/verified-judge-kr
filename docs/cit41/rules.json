@@ -12,29 +12,17 @@
    "InterestIncluded w",
    "¬ GoodwillAcquired w",
    "¬ LossRealized w",
-   "¬ BorneCost w",
-   "PartOfMainAsset w",
-   "LaborCostOfConstruction w",
-   "LandCapex w",
-   "ReconstitutedPriorBook w",
-   "basis w = some .bookedContribution",
    "RevaluationIgnored w"
   ],
   "unlawful": [
    "OfficeWrong w",
-   "AllocationDefective w",
-   "ValuationNotAtAgreement w",
-   "IncidentalInCost w",
-   "SuccessorCarriesAndReserves w",
    "basis w = some .priorBookPlusDividend"
   ],
   "undetermined": []
  },
  "weak_goals": [
-  "basis w = some .bookedContribution",
-  "basis w = some .priorBookPlusDividend",
-  "ValuationNotAtAgreement w",
-  "SuccessorCarriesAndReserves w"
+  "OfficeRight w",
+  "basis w = some .priorBookPlusDividend"
  ],
  "conclusion_ko": {
   "lawful": "과세처분(처분이 쓴 취득가액·익금 산정)이 적법하다",
@@ -50,7 +38,8 @@
   "tradingSuspended",
   "interestForThisAsset",
   "noReliableMarketValue",
-  "excessPowerEvaluated"
+  "excessPowerEvaluated",
+  "transferIsRent"
  ],
  "rule_predicates": [
   "basis",
@@ -59,28 +48,14 @@
   "InterestIncluded",
   "GoodwillAcquired",
   "LossRealized",
-  "BorneCost",
-  "PartOfMainAsset",
-  "LaborCostOfConstruction",
-  "LandCapex",
-  "AllocationDefective",
-  "ValuationNotAtAgreement",
-  "IncidentalInCost",
-  "SuccessorCarriesAndReserves",
-  "ReconstitutedPriorBook",
   "ClosingIsPresumptive",
   "SurtaxInterestIncluded",
   "SupplementaryAllowed",
   "NotOverSupplementary",
-  "RevaluationIgnored"
+  "RevaluationIgnored",
+  "RentSettled"
  ],
  "doctrines": {
-  "apportion_by_value": {
-   "text": "일괄취득 자산의 분할 양도분 취득가액은 시가에 비례해 안분한다",
-   "sources": [
-    "2004두8194"
-   ]
-  },
   "installment_nominal": {
    "text": "장기할부 취득의 취득가액은 현재가치할인차금을 계상하지 않는 한 할부금 총액이다",
    "sources": [
@@ -99,41 +74,10 @@
     "2008두2330"
    ]
   },
-  "exchange_control": {
-   "text": "교환 취득의 시기는 실질적 처분권 취득 시다",
-   "sources": [
-    "2008두5650"
-   ]
-  },
-  "incidental": {
-   "text": "취득 부대비용은 취득 방법과 관계없이 취득가액이다",
-   "sources": [
-    "2011두1719"
-   ]
-  },
   "no_implicit_pv": {
    "text": "현재가치 평가는 명문 규정이 있을 때만 한다",
    "sources": [
     "2017두51983"
-   ]
-  },
-  "retirement_labor": {
-   "text": "상시 명예퇴직금은 근로의 대가다",
-   "sources": [
-    "2017두51983"
-   ]
-  },
-  "road_capex": {
-   "text": "토지 이용을 위한 진입도로 개설비용은 토지의 자본적 지출이다",
-   "sources": [
-    "2006두5502",
-    "2017두51983"
-   ]
-  },
-  "reserve_elective": {
-   "text": "대손충당금은 결산조정사항이다",
-   "sources": [
-    "2012두4111"
    ]
   },
   "surtax_interest": {
@@ -149,6 +93,7 @@
   "data/statutes/법인세법/법률/제41조/index.tsv",
   "data/statutes/법인세법/시행령/제37조/index.tsv",
   "data/statutes/법인세법/시행령/제72조/index.tsv",
-  "data/statutes/법인세법/시행령/제89조/index.tsv"
+  "data/statutes/법인세법/시행령/제89조/index.tsv",
+  "data/statutes/법인세법/시행령/제71조/index.tsv"
  ]
 }

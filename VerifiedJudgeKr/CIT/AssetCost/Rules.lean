@@ -37,7 +37,8 @@ inductive Method
   | contributionShare
   | exchange
   | debtSwap
-  /-- 임대료를 기간 만료 때 건물 소유권으로 받기로 한 후불 임대료. -/
+  /-- 임대 기간이 끝나면 임차인이 지은 건물의 소유권을 무상으로 이전받기로 한 약정. 임대의 대가인지는
+  `World.transferIsRent`가 따로 정한다. -/
   | deferredRent
   | gift
   | other
@@ -69,6 +70,8 @@ structure World where
   officeBasis : Option Measure
   /-- 적격합병·적격분할·적격현물출자 요건을 갖추었다. -/
   qualified : Bool
+  /-- 장부에 계상한 출자가액·승계가액이 시가를 넘는다. -/
+  bookAboveMarket : Bool
   /-- 영 제61조 제2항 금융기관의 금전채권 등이다. -/
   financialClaims : Bool
   -- 장기할부·영업권
@@ -80,7 +83,7 @@ structure World where
   -- 원가의 범위
   /-- 그 지출액을 협약에 따라 상대방이 정산해 돌려준다. -/
   reimbursed : Bool
-  /-- 취득 후 회계 전입 등으로 장부에 평가차익을 얹었다. -/
+  /-- 법률에 따른 평가(법 제42조 제1항 단서)가 아닌 회계 전입 등으로 장부에 평가차익을 얹었다. -/
   revalued : Bool
   /-- 다른 자산의 건설을 위해서만 지은 시설이다. -/
   builtForOtherAsset : Bool
@@ -113,6 +116,8 @@ structure World where
   /-- 증여한 해의 개별공시지가(㎡당, 원). -/
   officialUnitValue : Option Nat
   -- 평가적 원시 술어
+  /-- [평가] 기간 만료 때의 무상 소유권 이전이 임대의 대가(후불 임대료)다. -/
+  transferIsRent : Prop
   /-- [평가] 영업권 대가를 정하면서 초과수익력을 객관적으로 평가했다. -/
   excessPowerEvaluated : Prop
   /-- [평가] 분할 양도한 부분들의 단위 시가가 서로 다르다. -/
@@ -136,7 +141,7 @@ def eraOfDate (d : Date) : Era :=
 
 /-- 법령이 정한 취득가액의 측정치. 정할 수 없으면 `none`. 방법별 근거:
 * 매입·제조: 법 제41조 제1항 제1호·제2호, 영 제72조 제1항(②) 제1호·제2호, 구 영 제37조 제1항 제1호·제2호.
-* 현물출자·합병·분할 자산: 1999~2010.6. 장부에 계상한 출자가액·승계가액(시가 초과분 제외),
+* 현물출자·합병·분할 자산: 1999~2010.6. 장부에 계상한 출자가액·승계가액(시가를 넘으면 초과분을 뺀 시가),
   2002. 1. 1.부터 금융기관 금전채권 등은 피합병법인 장부가액, 2010.7.부터 적격이면 장부가액, 아니면 시가.
 * 합병·분할로 받은 주식: 종전 장부가액 + 의제배당 + 분여이익.
 * 현물출자 대가 주식: 시가(2010.7.~ 적격이면 출자 자산 장부가액; 2014. 2. 21. 삭제 전).
@@ -148,7 +153,7 @@ def basis (w : World) : Option Measure :=
   | .selfMade => some .productionCost
   | .contributedAsset =>
     match w.era with
-    | some .r1999 => some .bookedContribution
+    | some .r1999 => some (if w.bookAboveMarket then .marketValue else .bookedContribution)
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
     | some .old => some .marketValue
     | none => none
@@ -157,9 +162,10 @@ def basis (w : World) : Option Measure :=
     | some .r1999 =>
       if w.financialClaims then
         (match w.acqDate with
-         | some d => if 20020101 ≤ d then some .predecessorBook else some .bookedContribution
+         | some d => if 20020101 ≤ d then some .predecessorBook
+             else some (if w.bookAboveMarket then .marketValue else .bookedContribution)
          | none => none)
-      else some .bookedContribution
+      else some (if w.bookAboveMarket then .marketValue else .bookedContribution)
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
     | some .old => some .marketValue
     | none => none
@@ -182,12 +188,16 @@ def basis (w : World) : Option Measure :=
   | .other => some .marketValue
   | .deferredRent => some .expiryValue
 
+/-- 무상이전 약정은 임대의 대가일 때에만 후불 임대료로 익금을 잰다. -/
+def RentSettled (w : World) : Prop := w.method = .deferredRent → w.transferIsRent
+
 /-- 처분이 쓴 측정치가 법령의 측정치와 같다. -/
-def OfficeRight (w : World) : Prop := ∃ m, w.officeBasis = some m ∧ basis w = some m
+def OfficeRight (w : World) : Prop :=
+  RentSettled w ∧ ∃ m, w.officeBasis = some m ∧ basis w = some m
 
 /-- 처분이 쓴 측정치가 법령의 측정치와 다르다. -/
 def OfficeWrong (w : World) : Prop :=
-  ∃ m m', w.officeBasis = some m ∧ basis w = some m' ∧ m ≠ m'
+  RentSettled w ∧ ∃ m m', w.officeBasis = some m ∧ basis w = some m' ∧ m ≠ m'
 
 /-- 장기할부 조건의 매입에서 현재가치할인차금을 계상하지 않았으면 이자 상당액도 취득가액이다(영 제72조 ③1의 반대해석). -/
 def InterestIncluded (w : World) : Prop :=
@@ -201,42 +211,6 @@ def LossRealized (w : World) : Prop := w.replacedByMerger = false
 
 /-- 법 제42조 제1항: 자산의 장부가액을 늘려도 소득 계산에서는 평가 전 가액(매입가액)을 쓴다. -/
 def RevaluationIgnored (w : World) : Prop := w.revalued = true ∧ basis w = some .price
-
-/-- [법리] 상대방이 정산해 돌려주는 부분은 법인이 부담한 원가가 아니다. -/
-def BorneCost (w : World) : Prop := w.reimbursed = false
-
-/-- [법리] 다른 자산의 건설을 위해서만 지은 시설의 비용은 그 자산의 부대비용이다(영 제72조 제1항 제2호). -/
-def PartOfMainAsset (w : World) : Prop := w.builtForOtherAsset = true
-
-/-- [법리] 상시 퇴직급여는 근로의 대가이고, 건설 업무 복무분은 건설 원가의 노무비다(영 제72조 제1항 제2호). -/
-def LaborCostOfConstruction (w : World) : Prop :=
-  w.method = .selfMade ∧ w.regularRetirementPay = true ∧ w.servedOnConstruction = true
-
-/-- [법리] 자기 토지의 이용을 위해 열어 국가 등에 귀속시키는 진입도로의 비용은 토지의 자본적 지출이다
-(2006두5502). -/
-def LandCapex (w : World) : Prop := w.accessRoadToOwnLand = true ∧ w.roadForPublicDonation = true
-
-/-- [법리] 일괄취득 자산의 분할 양도분 원가는 시가에 비례해 나눈다. 단위 시가가 다른데 면적·기준시가로
-일률 안분하면 잘못이다. -/
-def AllocationDefective (w : World) : Prop :=
-  w.bulkSplitSale = true ∧ w.unitValuesDiffer ∧ w.officeAreaApportion = true
-
-/-- [법리] 교환으로 받는 자산의 취득시기는 실질적 처분권을 얻은 때이고, 약정 변경일이 아니다. -/
-def ValuationNotAtAgreement (w : World) : Prop :=
-  w.method = .exchange ∧ ∃ c a, w.controlDate = some c ∧ w.agreementDate = some a ∧ c ≠ a
-
-/-- [법리] 자산 취득에 든 부대비용은 취득 방법을 가리지 않고 취득가액에 든다(법 제41조 제1항 제1호·제2호의 취지). -/
-def IncidentalInCost (w : World) : Prop := w.spentToAcquire
-
-/-- 승계 채권의 장부가액 승계. 대손충당금은 결산조정사항(법 제34조 제1항 "손금으로 계상한 경우")이라
-피합병법인이 설정하지 않았으면 합병법인은 장부가액 그대로 받아 자기 판단으로 설정할 수 있다. -/
-def SuccessorCarriesAndReserves (w : World) : Prop :=
-  basis w = some .predecessorBook ∧ w.predecessorReserved = false
-
-/-- 구 국세기본법 제14조 제3항: 단계 거래가 조세 회피의 수단일 뿐이면 직접 거래로 보아
-원래 장부가액을 쓴다. -/
-def ReconstitutedPriorBook (w : World) : Prop :=
-  w.avoidancePurposeOnly ∧ w.officeBasis = some .priorBook
 
 /-- 상장주식의 거래소 종가를 시가로 볼 수 있다: 정지·거래 희소가 없다. -/
 def ClosingIsPresumptive (w : World) : Prop := ¬ w.tradingSuspended ∧ ¬ w.thinlyTraded
@@ -252,7 +226,7 @@ def NotOverSupplementary (w : World) : Prop :=
   ∃ a b, w.officeUnitValue = some a ∧ w.officialUnitValue = some b ∧ a ≤ b
 
 def World.base : World :=
-  { acqDate := none, era := none, method := .other, officeBasis := none, qualified := false,
+  { acqDate := none, era := none, method := .other, officeBasis := none, qualified := false, bookAboveMarket := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
     reimbursed := false, revalued := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,
@@ -261,6 +235,6 @@ def World.base : World :=
     transferDate := none, constructionInterest := false, inventory := false, officeUnitValue := none,
     officialUnitValue := none, unitValuesDiffer := False, spentToAcquire := False,
     avoidancePurposeOnly := False, thinlyTraded := False, tradingSuspended := False,
-    interestForThisAsset := False, excessPowerEvaluated := False, noReliableMarketValue := False }
+    interestForThisAsset := False, transferIsRent := False, excessPowerEvaluated := False, noReliableMarketValue := False }
 
 end VJK.CIT.AssetCost
