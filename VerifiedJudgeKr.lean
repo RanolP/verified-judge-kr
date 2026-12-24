@@ -55,11 +55,6 @@ import VerifiedJudgeKr.CIT.InterestLaws
 import VerifiedJudgeKr.CIT.InterestCalibration
 import VerifiedJudgeKr.CIT.InterestValidation
 import VerifiedJudgeKr.CIT.InterestHoldout
-import VerifiedJudgeKr.PIT.Dividend
-import VerifiedJudgeKr.PIT.DividendLaws
-import VerifiedJudgeKr.PIT.DividendCalibration
-import VerifiedJudgeKr.PIT.DividendValidation
-import VerifiedJudgeKr.PIT.DividendHoldout
 import VerifiedJudgeKr.PIT.Estimate
 import VerifiedJudgeKr.PIT.EstimateLaws
 import VerifiedJudgeKr.PIT.EstimateCalibration
@@ -169,3 +164,5 @@ import VerifiedJudgeKr.PIT.Unfair.Rules
 import VerifiedJudgeKr.PIT.Unfair.Cases
 import VerifiedJudgeKr.PIT.Transfer.Rules
 import VerifiedJudgeKr.PIT.Transfer.Cases
+import VerifiedJudgeKr.PIT.Dividend.Rules
+import VerifiedJudgeKr.PIT.Dividend.Cases
