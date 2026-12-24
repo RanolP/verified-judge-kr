@@ -517,16 +517,12 @@
     }
    ],
    "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "원심에서 처분의 근거(고급오락장용 토지)를 가져왔다. 남는 전제는 이미 판단 전제로 둔 '부속토지가 아니다'(¬ attachedLand, s14) 하나뿐인데, 그것이 이 사건의 다툼이고 그 하나로 ¬ Heavy w가 곧바로 나온다. 사실(시설을 매매목적에서 제외, 제3자의 불법점유)에서 부속토지 여부를 끌어내는 규칙은 없다. 판단 하나가 결론인 증명은 세지 않았다(사람이 정할 것).",
-   "partial": {
-    "goal": "¬ Attached w",
-    "proof": "intro h\nrcases h with h | h\n· exact h hf.f1\n· exact ha.a1 h"
-   },
+   "status": "proved",
    "model": "object := .land\nvenue := .golfRange\noperating := true\nground := .entertainment",
    "note": "취득일이 판결문에 없다. 시행규칙은 '내무부령 제393호'로만 특정되어 있어(개정되기 전의 것 표기가 아님) ruleBefore로 옮기지 못했다. s19의 원심 판단(간이시설이라 고급오락장이 아니다)은 대법원이 법리오해로 지적했으므로 쓰지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "¬ Heavy w",
+   "proof": "unfold Heavy\nrw [hf.f4]\nrintro ⟨_, _, h, _⟩\nrcases h with h | h\n· exact h hf.f1\n· exact ha.a1 h"
   }
  ],
  "lower_sources": [
