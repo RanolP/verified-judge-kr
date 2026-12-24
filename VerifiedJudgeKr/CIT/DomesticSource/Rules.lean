@@ -48,7 +48,7 @@ inductive CapitalTx
 
 /-- 조세조약 상대국(또는 거주지국). -/
 inductive State
-  | us | uk | japan | germany | belgium | netherlands | ireland | italy | luxembourg | other
+  | us | uk | japan | germany | belgium | netherlands | ireland | italy | luxembourg | malaysia | other
   deriving Repr, DecidableEq
 
 /-- 과세관청이 누구를 납세의무자로 삼았는가. -/
@@ -90,8 +90,6 @@ structure World where
   swUsageBasedFee : Option Bool -- 대가가 사용형태·재생산량에 따라 정해진다
   swOwnCopiesAsIs : Bool        -- 외국 공급자가 스스로 복제한 것을 그대로 수입했다
   leasedAndUsed : Bool          -- 장비·용구를 빌려 지급자가 썼다
-  usedForCargoInKR : Bool       -- 빌린 용구를 국내 화물 수송에 썼다
-  markShownInKR : Bool          -- 상표를 국내의 간판·광고 등에 표시했다
   -- 사업·해운
   workDoneInKR : Bool           -- 계약은 국외, 건설·설치·조립 작업은 국내에서 했다
   shipsForeignCargo : Bool      -- 국외에서 선적한 화물·탑승객도 운송한다
@@ -140,7 +138,7 @@ def World.base : World :=
     payerIsKorean := false, ownForeignBranchLoan := none, thinCapDividend := false,
     object := .right, usedInKR := false, paidInKR := false, patentUnregisteredInKR := false,
     swSourceCode := none, swCustomMade := none, swUsageBasedFee := none, swOwnCopiesAsIs := false,
-    leasedAndUsed := false, usedForCargoInKR := false, markShownInKR := false,
+    leasedAndUsed := false,
     workDoneInKR := false, shipsForeignCargo := false, allDomesticProven := false,
     relatedAsset := .unknown, contractBreachDamages := false, relatedHolder := false, capitalTx := .none,
     krShares := false, transfer := .none, marketTrade := none, holdingPct := none,
@@ -283,15 +281,16 @@ def Disregarded (w : World) : Prop := w.nominalLacksControl ∧ w.otherControls 
 사업에 쓰는 감가상각 대상 재산(특허·노하우)은 아니고, 상표는 감가상각 대상이 아니어서 맞다(2022두33507 등). -/
 def CapitalAssetUS (w : World) : Prop := w.trademarkSold = true ∨ w.usedInBusiness = false
 
-/-- 조약이 그 소득 구분에 혜택(면제·제한세율)을 주는 것. 조약 문언은 저장소에 없어 판결이 적은 것만 옮겼다. -/
+/-- 조약이 그 소득 구분에 혜택(면제·제한세율)을 주는 것. 조약 문언은 저장소에 없어 판결이 적거나 그 사건에서
+혜택이 다투어진 (나라, 구분)만 옮겼다. 목록에서 빠진 조합은 `¬ Shielded`가 공허해지므로, 다투어진 조합은 넣는다. -/
 def Relief (s : State) (w : World) : Prop :=
   match w.asserted with
   -- 한·미 협약 제16조 제1항
   | .intangibleSale => s = .us ∧ w.contingentPrice = some false ∧ CapitalAssetUS w
   -- 주식 양도소득은 거주지국 과세(한·벨 제13조 제3항: 2010두11948 등)
-  | .securities | .realEstateShare => s = .belgium
+  | .securities | .realEstateShare => s = .belgium ∨ s = .malaysia
   -- 배당 제한세율
-  | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us
+  | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us ∨ s = .malaysia
   -- 이자 제한세율. [법리] 지연손해금은 조약의 이자가 아니다(2014두39784)
   | .interest => w.delayDamages = false
   -- 사용료 면제·제한세율(한·아일랜드 제12조 등)
@@ -300,12 +299,18 @@ def Relief (s : State) (w : World) : Prop :=
   | .business => w.hasKRPE = some false
   | _ => False
 
-/-- `s`국과의 조약 혜택을 받을 자가 있다: 귀속자가 그 나라 거주자이고, 타인에게 넘길 의무가 없다.
+/-- 수익적 소유자 요건이 붙는 소득(배당·이자·사용료). -/
+def PassiveIncome (w : World) : Prop :=
+  w.asserted = .dividend ∨ w.asserted = .interest ∨ w.asserted = .royalty
+
+/-- `s`국과의 조약 혜택을 받을 자가 있다. 소득은 명의대로 귀속되고, 과세관청이 다른 자를 납세의무자로 삼아
+실질과세가 인정될 때만 그 자에게 옮아간다(과세관청 스스로 명의자에게 과세했으면 명의자가 귀속자다).
 [법리] 거주자는 포괄적 납세의무자(2013두7711), 미국법인은 거주자(한·미 제3조), 수익적 소유자는 이전 의무가
 없는 자(2016두30132 등). -/
 def Entitled (s : State) (w : World) : Prop :=
-  ((¬ Disregarded w ∧ w.recipientState = some s) ∨ (Disregarded w ∧ w.ownerState = some s)) ∧
-    (w.liable ∨ (s = .us ∧ w.usCorporation = true)) ∧ ¬ w.obligedToPass
+  (((¬ Disregarded w ∨ w.taxedAs = .recipient) ∧ w.recipientState = some s) ∨
+      (Disregarded w ∧ w.ownerState = some s)) ∧
+    (w.liable ∨ (s = .us ∧ w.usCorporation = true)) ∧ (PassiveIncome w → ¬ w.obligedToPass)
 
 /-- 다투어지는 조약이 과세를 (그만큼) 막는다. -/
 def Shielded (w : World) : Prop := ∃ s, w.claimed = some s ∧ Entitled s w ∧ Relief s w
@@ -336,13 +341,13 @@ theorem not_taxable_of_taxpayer {v : PatentView} {w : World} (h : ¬ ProperTaxpa
 
 /-- 조약 혜택을 주장하는 나라가 명의자의 나라도 실질귀속자의 나라도 아니면 혜택이 없다. -/
 theorem not_shielded_of_states {w : World} {s : State} (hc : w.claimed = some s)
-    (hr : w.recipientState ≠ some s ∨ Disregarded w) (ho : w.ownerState ≠ some s ∨ ¬ Disregarded w) :
+    (hr : w.recipientState ≠ some s ∨ (Disregarded w ∧ w.taxedAs ≠ .recipient)) (ho : w.ownerState ≠ some s ∨ ¬ Disregarded w) :
     ¬ Shielded w := by
   intro ⟨s', hc', ⟨he, _, _⟩, _⟩
   have hs : s' = s := Option.some.inj (hc'.symm.trans hc)
   subst hs
   cases he with
-  | inl h => exact hr.elim (fun a => a h.2) (fun d => h.1 d)
+  | inl h => exact hr.elim (fun a => a h.2) (fun d => h.1.elim (fun n => n d.1) d.2)
   | inr h => exact ho.elim (fun a => a h.2) (fun d => d h.1)
 
 end VJK.CIT.DomesticSource

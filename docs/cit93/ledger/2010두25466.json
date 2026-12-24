@@ -205,6 +205,12 @@
      "src": "s11",
      "quote": "케이만군도의 유한 파트너십(limited partnership)인 CVC Capital Partners Asia Pacific L.P.",
      "prop": "w.ownerState = some .other"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "CVC 아시아가 그 실질적인 귀속자이므로",
+     "prop": "w.taxedAs = .owner"
     }
    ],
    "assessments": [
@@ -231,14 +237,14 @@
     "substance",
     "entity"
    ],
-   "model": "claimed := some .belgium\nownerState := some .other\nnominalLacksControl := True\notherControls := True\navoidancePurpose := True",
+   "model": "claimed := some .belgium\nownerState := some .other\ntaxedAs := .owner\nnominalLacksControl := True\notherControls := True\navoidancePurpose := True",
    "conclusion": {
     "src": "s24",
     "quote": "원심의 이러한 판단은 정당한 것으로 수긍이 가고"
    },
    "status": "proved",
    "goal": "¬ Shielded w",
-   "proof": "refine not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨ha.a1, ha.a2, ha.a3⟩) (Or.inl ?_)\nsimp [hf.f2]",
+   "proof": "refine not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)\nsimp [hf.f2]",
    "note": "케이만군도는 State에 따로 두지 않아 .other다. theorem은 한·벨 조약 배제만 다룬다. CVC 아시아가 외국법인이라는 판단(s30)은 담지 않았다.",
    "same_case_doctrine": [
     "substance"
