@@ -9,11 +9,6 @@ import VerifiedJudgeKr.Copyright.Infringement
 import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
 import VerifiedJudgeKr.Copyright.Validation
-import VerifiedJudgeKr.NTS.GoodFaith
-import VerifiedJudgeKr.NTS.GoodFaithLaws
-import VerifiedJudgeKr.NTS.GoodFaithCalibration
-import VerifiedJudgeKr.NTS.GoodFaithValidation
-import VerifiedJudgeKr.NTS.GoodFaithHoldout
 import VerifiedJudgeKr.PIT.Transfer
 import VerifiedJudgeKr.PIT.TransferLaws
 import VerifiedJudgeKr.PIT.TransferCalibration
@@ -184,3 +179,5 @@ import VerifiedJudgeKr.Admin.TaxAction.Rules
 import VerifiedJudgeKr.Admin.TaxAction.Cases
 import VerifiedJudgeKr.NTS.Correction.Rules
 import VerifiedJudgeKr.NTS.Correction.Cases
+import VerifiedJudgeKr.NTS.GoodFaith.Rules
+import VerifiedJudgeKr.NTS.GoodFaith.Cases
