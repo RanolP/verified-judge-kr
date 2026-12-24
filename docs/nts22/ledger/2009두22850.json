@@ -154,16 +154,22 @@
      "src": "s11",
      "quote": "원고가 예정신고납부세액을 그 납부기한인 예정신고기한까지 납부하지 아니함에 따라",
      "prop": "w.unpaidByPreliminaryDue = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게",
+     "prop": "w.tax = some .capitalGains"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "PreliminaryCollectible w",
-   "proof": "exact ⟨⟨20080131, hf.f1⟩, hf.f2⟩",
+   "proof": "exact ⟨hf.f3, ⟨20080131, hf.f1⟩, hf.f2⟩",
    "doctrines_used": [
     "prelim_collect"
    ],
-   "model": "preliminaryReturnOn := some 20080131\nunpaidByPreliminaryDue := some true",
+   "model": "preliminaryReturnOn := some 20080131\nunpaidByPreliminaryDue := some true\ntax := some .capitalGains",
    "same_case_doctrine": [
     "prelim_collect"
    ]
@@ -202,16 +208,22 @@
      "src": "s15",
      "quote": "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게 하면서",
      "prop": "w.finalTax = some 112572000"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게",
+     "prop": "w.tax = some .capitalGains"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "PreliminarySurvives w",
-   "proof": "exact ⟨345200000, 112572000, hf.f1, hf.f3, hf.f2, hf.f4⟩",
+   "proof": "exact ⟨hf.f5, 345200000, 112572000, hf.f1, hf.f3, hf.f2, hf.f4⟩",
    "doctrines_used": [
     "prelim_collect"
    ],
-   "model": "preliminaryBase := some 345200000\npreliminaryTax := some 112572000\nfinalBase := some 345200000\nfinalTax := some 112572000",
+   "model": "preliminaryBase := some 345200000\npreliminaryTax := some 112572000\nfinalBase := some 345200000\nfinalTax := some 112572000\ntax := some .capitalGains",
    "same_case_doctrine": [
     "prelim_collect"
    ]

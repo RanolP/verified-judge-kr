@@ -25,15 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: special_surtax_settlement
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "같은 해 12. 20. 위 법인세분 방위세 금 7,379,810원을 수시부과처분" -/
   f1 : w.provisionalOn = some 19891220
   /-- [s21] 원문: "이 사건 방위세 수시부과처분 당시 양도대금의 청산이 이루어지지 아니하였음" -/
   f2 : w.balanceUnpaid = some true
+  /-- [s21] 원문: "특별부가세를 수시부과처분하고, 위 법인세 부가시 동 방위세" -/
+  f3 : w.specialSurtax = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ ProvisionallyAccrued w := by
   rintro ⟨_, h⟩
+  have h := h hf.f3
   rw [hf.f2] at h
   injection h with h
   cases h
@@ -44,10 +47,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ ProvisionallyAccrued w := by
 def model : World :=
   { World.base with
     provisionalOn := some 19891220
-    balanceUnpaid := some true }
+    balanceUnpaid := some true
+    specialSurtax := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

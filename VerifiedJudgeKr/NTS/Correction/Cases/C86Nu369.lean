@@ -25,10 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: accrual_law
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고가 1974.3.11. 이 사건 토지에 관한 중도금 일부를 영수한" -/
   f1 : w.interimPaidOn = some 19740311
+  /-- [s7] 원문: "이에 따라 위 금원을 수령하고" -/
+  f2 : w.paidInFull = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -36,17 +38,18 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.newContract
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CapitalGainsTaxInapplicable w := by
-  exact ⟨19740311, hf.f1, by decide, ha.a1⟩
+  exact ⟨19740311, hf.f1, by decide, hf.f2, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    interimPaidOn := some 19740311 }
+    interimPaidOn := some 19740311
+    paidInFull := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

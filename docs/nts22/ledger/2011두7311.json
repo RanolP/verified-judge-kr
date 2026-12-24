@@ -277,16 +277,12 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "goal": "SeparateUnits w",
-   "proof": "refine ⟨?_, ?_, ?_⟩\n· rw [hf.f1]; decide\n· rw [hf.f2]; decide\n· rw [hf.f1, hf.f2]; decide",
-   "doctrines_used": [
-    "separate_units"
-   ],
+   "status": "unproved",
+   "doctrines_used": [],
    "model": "firstShares := [\"소외 10 회사 귀속 21.32%\", \"AOF 귀속 5.24%\"]\nsecondShares := [\"소외 13 회사 귀속 6.38%\"]",
-   "same_case_doctrine": [
-    "separate_units"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "일반 법리(s10)는 납세의무 단위를 달리하는 두 징수처분은 별개라는 것까지다. 양도 주식 부분이 다르면 단위가 다르다는 것은 s18의 이 사건 판단에만 있고 조문 규칙이 없다. s36은 수령자가 누구인지는 단위를 가르는 본질 요소가 아니라고 하므로, 귀속자별 지분 표기가 다르다는 것만으로 끌어낼 수도 없다."
   }
  ]
 }

@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 납세자의 주장을 배척한다
 [s37] 원문: "2002. 3. 25.자 부과처분을 이유로 위 253,890,994원의 세액 부분을 징수할 수 없다는 취지의 원고의 예비적 주장은 받아들일 수 없음이 분명하다"
 
-이 판결이 스스로 세운 법리로 증명함: absorption
+**미증명** (rule_gap): 앞선 증액고지분이 뒤 처분에 흡수된 뒤에도 정당한 세액 범위에서 징수할 수 있다는 것은 일반 법리로 적혀 있지 않고 s37의 이 사건 판단이다. 흡수 법리(s29, s30)만으로는 징수 가능 여부가 나오지 않는다. 앞선 규칙은 판단 전제 a1에 날짜를 붙인 것이어서 지웠다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -36,11 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s37] 원문: "위 253,890,994원 부분이 2000 사업연도 법인세 등의 정당한 세액 범위를 넘는 부분에 해당하지 아니하는" -/
   a1 : w.withinProperTax
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EarlierIncreaseStillCollectable w := by
-  exact ⟨⟨20010801, 20020325, hf.f1, hf.f2, by decide⟩, ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

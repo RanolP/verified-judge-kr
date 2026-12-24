@@ -103,6 +103,13 @@
      "src": "s10",
      "quote": "원고가 1974.3.11. 이 사건 토지에 관한 중도금 일부를 영수한",
      "prop": "w.interimPaidOn = some 19740311"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "이에 따라 위 금원을 수령하고",
+     "prop": "w.paidInFull = some true",
+     "note": "재판상 화해에서 정한 대금을 받았다. s9가 \"원심이 확정한 바와 같이\"로 받는다."
     }
    ],
    "assessments": [
@@ -116,11 +123,11 @@
    ],
    "status": "proved",
    "goal": "CapitalGainsTaxInapplicable w",
-   "proof": "exact ⟨19740311, hf.f1, by decide, ha.a1⟩",
+   "proof": "exact ⟨19740311, hf.f1, by decide, hf.f2, ha.a1⟩",
    "doctrines_used": [
     "accrual_law"
    ],
-   "model": "interimPaidOn := some 19740311",
+   "model": "interimPaidOn := some 19740311\npaidInFull := some true",
    "same_case_doctrine": [
     "accrual_law"
    ]

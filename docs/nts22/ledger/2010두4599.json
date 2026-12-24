@@ -350,16 +350,12 @@
      "note": "이 법원의 판단 문장이다. 징수할 수 있다는 결론과 별개로, 그 요건인 정당세액 범위를 말한다."
     }
    ],
-   "status": "proved",
-   "goal": "EarlierIncreaseStillCollectable w",
-   "proof": "exact ⟨⟨20010801, 20020325, hf.f1, hf.f2, by decide⟩, ha.a1⟩",
-   "doctrines_used": [
-    "absorption"
-   ],
+   "status": "unproved",
+   "doctrines_used": [],
    "model": "increaseOn := some 20010801\nlaterIncreaseOn := some 20020325\nwithinProperTax := True",
-   "same_case_doctrine": [
-    "absorption"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "앞선 증액고지분이 뒤 처분에 흡수된 뒤에도 정당한 세액 범위에서 징수할 수 있다는 것은 일반 법리로 적혀 있지 않고 s37의 이 사건 판단이다. 흡수 법리(s29, s30)만으로는 징수 가능 여부가 나오지 않는다. 앞선 규칙은 판단 전제 a1에 날짜를 붙인 것이어서 지웠다."
   }
  ]
 }

@@ -7,9 +7,10 @@
 | `VerifiedJudgeKr/NTS/Correction/Rules.lean`, `rules.json` | 규칙, 결론별 목표, 법리, 조문 참조 |
 | `ledger/<사건번호>.json` | 판결문의 문장 분류와 쟁점(37건, 42쟁점) |
 | `VerifiedJudgeKr/NTS/Correction/Cases/C*.lean` | `scripts/ledger/build.py`가 대장에서 만든 판결 파일 |
-| `rules_notes.md`, `ledger_gaps.txt` | 설계 이유와 검토할 곳, 규칙 공백 |
+| `rules_notes.md`, `ledger_gaps.txt` | 설계 이유, 사람이 정할 것, 규칙 공백 |
+| `review_notes.md` | 판결별·증명별 검토 판정 |
 
-에이전트가 옮긴 것이고 검토를 거치지 않았다.
+에이전트가 옮기고 다른 에이전트가 판결문과 대조해 검토했다(`review_notes.md`). 사람의 검토는 거치지 않았다.
 
 ## 이전 구조
 

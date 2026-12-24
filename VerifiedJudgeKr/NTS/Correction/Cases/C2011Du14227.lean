@@ -29,7 +29,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s35] 원문: "위 소득처분에 따라 원고에게" -/
   f1 : w.disposedAsIncome = some true
-  /-- [s35] 원문: "원고에게 소득금액변동통지를 하였다가, 2007. 10. 8. 소득금액을 220,011,000원으로 감액하여 통지" -/
+  /-- [s35] 원문: "당초 소득금액변동통지와 같은 이유로 원고에게 소득금액변동통지를 하였다가" -/
   f2 : w.noticeTo = some .recipient
 
 theorem holding (w : World) (hf : Findings w) : ¬ NoticeIsDisposition w := by

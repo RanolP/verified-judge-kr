@@ -119,16 +119,20 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "goal": "CollectionWithoutNotice w",
-   "proof": "exact ⟨hf.f1, 20011226, 20030602, hf.f2, hf.f3, by decide, hf.f4⟩",
+   "status": "unproved",
    "doctrines_used": [
     "notice_required"
    ],
    "model": "disposedAsIncome := some true\nnoticeZeroedOn := some 20011226\ncollectionOn := some 20030602\nrenoticedBeforeCollection := some false",
    "same_case_doctrine": [
     "notice_required"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "통지를 취소·철회했다는 이 법원의 판단이나 수긍한 평가가 없다. 사실은 금액을 모두 0으로 정정한 통지(s8)까지다. 원심은 \"철회하였거나 적어도 …뜻을 통지한 것\"이라고 선택적으로 평가했고(s8), 대법원은 이유 설시가 다소 미흡하다며 결론만 수긍했다(s9). s9의 \"적법한 소득금액변동통지가 없는 상태\"는 결론 문장이라 전제로 받지 않는다. 0원 정정이 취소·철회에 해당하는지는 사람이 정할 법 해석이다.",
+   "partial": {
+    "goal": "w.noticeRevoked → CollectionWithoutNotice w",
+    "proof": "exact fun h => ⟨hf.f1, h, ⟨20030602, hf.f3⟩, hf.f4⟩"
+   }
   }
  ]
 }

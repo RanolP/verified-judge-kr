@@ -120,16 +120,23 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s9",
-     "quote": "1987.2. 부터 같은 해 12. 까지 사이에 매각",
-     "prop": "w.eventInPeriodOn = some 19871201",
-     "note": "매각이 1987년 12월까지 있었으므로 1987 사업연도는 12월 1일 이후에 끝난다. 종료일(12. 31.)은 s15가 가정(\"이라면\")으로만 적어 쓰지 않는다."
+     "src": "s15",
+     "quote": "원심이 확정한 바와 같이 이 사건 자기주식의 양도차익에 대한 법인세 납세의무의 성립일이 1987.12.31.",
+     "prop": "w.periodEnd = some 19871231",
+     "note": "법인세 납세의무의 성립일은 사업연도 종료일이다(s14). s15는 원심이 확정한 날을 \"이라면\"의 꼴로 받았고 다투어지지 않았다."
     },
     {
      "name": "f2",
      "src": "s12",
      "quote": "1987.11.10. 자 법인 22601-3002 예규",
-     "prop": "w.rulingOn = some 19871110"
+     "prop": "w.rulingOn = some 19871110",
+     "note": "s12은 이 예규가 매각차손익은 익금 또는 손금이라고 회신했다고 적는다. 과세에 적용한 해석과 같은 내용이다."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "1987 사업연도의 법인세",
+     "prop": "w.tax = some .corp"
     }
    ],
    "assessments": [
@@ -143,11 +150,11 @@
    ],
    "status": "proved",
    "goal": "NotRetroactiveRuling w",
-   "proof": "exact ⟨19871110, 19871201, hf.f2, hf.f1, by decide, ha.a1⟩",
+   "proof": "exact ⟨19871110, 19871231, hf.f2, Accrues.periodEnd 19871231 (Or.inl hf.f3) hf.f1, by decide, ha.a1⟩",
    "doctrines_used": [
     "ruling_before_accrual"
    ],
-   "model": "eventInPeriodOn := some 19871201\nrulingOn := some 19871110\nrestatesPriorRulings := True",
+   "model": "periodEnd := some 19871231\nrulingOn := some 19871110\ntax := some .corp\nrestatesPriorRulings := True",
    "same_case_doctrine": [
     "ruling_before_accrual"
    ]

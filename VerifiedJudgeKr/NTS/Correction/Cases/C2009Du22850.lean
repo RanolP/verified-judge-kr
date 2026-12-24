@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: prelim_collect
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2008. 1. 31. 피고 강남세무서장에게" -/
   f1 : w.preliminaryReturnOn = some 20080131
   /-- [s11] 원문: "원고가 예정신고납부세액을 그 납부기한인 예정신고기한까지 납부하지 아니함에 따라" -/
   f2 : w.unpaidByPreliminaryDue = some true
+  /-- [s15] 원문: "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게" -/
+  f3 : w.tax = some .capitalGains
 
 theorem holding (w : World) (hf : Findings w) : PreliminaryCollectible w := by
-  exact ⟨⟨20080131, hf.f1⟩, hf.f2⟩
+  exact ⟨hf.f3, ⟨20080131, hf.f1⟩, hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : PreliminaryCollectible w := by
 def model : World :=
   { World.base with
     preliminaryReturnOn := some 20080131
-    unpaidByPreliminaryDue := some true }
+    unpaidByPreliminaryDue := some true
+    tax := some .capitalGains }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -61,7 +64,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: prelim_collect
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "과세표준을 345,200,000원" -/
   f1 : w.preliminaryBase = some 345200000
@@ -71,9 +74,11 @@ structure Findings (w : World) : Prop where
   f3 : w.finalBase = some 345200000
   /-- [s15] 원문: "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게 하면서" -/
   f4 : w.finalTax = some 112572000
+  /-- [s15] 원문: "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게" -/
+  f5 : w.tax = some .capitalGains
 
 theorem holding (w : World) (hf : Findings w) : PreliminarySurvives w := by
-  exact ⟨345200000, 112572000, hf.f1, hf.f3, hf.f2, hf.f4⟩
+  exact ⟨hf.f5, 345200000, 112572000, hf.f1, hf.f3, hf.f2, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -83,10 +88,11 @@ def model : World :=
     preliminaryBase := some 345200000
     preliminaryTax := some 112572000
     finalBase := some 345200000
-    finalTax := some 112572000 }
+    finalTax := some 112572000
+    tax := some .capitalGains }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

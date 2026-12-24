@@ -194,16 +194,22 @@
      "src": "s21",
      "quote": "이 사건 방위세 수시부과처분 당시 양도대금의 청산이 이루어지지 아니하였음",
      "prop": "w.balanceUnpaid = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "특별부가세를 수시부과처분하고, 위 법인세 부가시 동 방위세",
+     "prop": "w.specialSurtax = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "¬ ProvisionallyAccrued w",
-   "proof": "rintro ⟨_, h⟩\nrw [hf.f2] at h\ninjection h with h\ncases h",
+   "proof": "rintro ⟨_, h⟩\nhave h := h hf.f3\nrw [hf.f2] at h\ninjection h with h\ncases h",
    "doctrines_used": [
     "special_surtax_settlement"
    ],
-   "model": "provisionalOn := some 19891220\nbalanceUnpaid := some true",
+   "model": "provisionalOn := some 19891220\nbalanceUnpaid := some true\nspecialSurtax := some true",
    "same_case_doctrine": [
     "special_surtax_settlement"
    ]

@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.increaseOn = some 20061205
   /-- [s10] 원문: "2002 사업연도 법인세 4,019,324,090원, 2003 사업연도 법인세 357,344,570원, 2004 사업연도 법인세 83,562,320원을 각 증액경정" -/
   f4 : w.increaseAmount = some 4019324090
-  /-- [s10] 원문: "이 사건 각 증액경정처분 중 2002 사업연도 법인세 4,019,324,090원" -/
+  /-- [s10] 원문: "이 사건 각 증액경정처분 중 2002 사업연도 법인세 4,019,324,090원, 2003 사업연도 법인세 357,344,570원, 2004사업연도 법인세 83,562,320원을 각 감액경정한 사실" -/
   f5 : w.reductionAmount = some 4019324090
 
 theorem holding (w : World) (hf : Findings w) : NothingLeftToCancel w := by

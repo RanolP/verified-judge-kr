@@ -25,12 +25,14 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: ruling_before_accrual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "1987.2. 부터 같은 해 12. 까지 사이에 매각" -/
-  f1 : w.eventInPeriodOn = some 19871201
+  /-- [s15] 원문: "원심이 확정한 바와 같이 이 사건 자기주식의 양도차익에 대한 법인세 납세의무의 성립일이 1987.12.31." -/
+  f1 : w.periodEnd = some 19871231
   /-- [s12] 원문: "1987.11.10. 자 법인 22601-3002 예규" -/
   f2 : w.rulingOn = some 19871110
+  /-- [s9] 원문: "1987 사업연도의 법인세" -/
+  f3 : w.tax = some .corp
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,19 +40,20 @@ structure Assessments (w : World) : Prop where
   a1 : w.restatesPriorRulings
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotRetroactiveRuling w := by
-  exact ⟨19871110, 19871201, hf.f2, hf.f1, by decide, ha.a1⟩
+  exact ⟨19871110, 19871231, hf.f2, Accrues.periodEnd 19871231 (Or.inl hf.f3) hf.f1, by decide, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    eventInPeriodOn := some 19871201
+    periodEnd := some 19871231
     rulingOn := some 19871110
+    tax := some .corp
     restatesPriorRulings := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
