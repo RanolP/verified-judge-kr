@@ -165,20 +165,26 @@
      "src": "s15",
      "quote": "대금 58,289,760원에 경락",
      "prop": "w.form = some .auction"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "원심은 원고 소유의 판시 부동산",
+     "prop": "w.taxpayerOwned = true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "auction"
    ],
-   "model": "asset := some .realEstate\nform := some .auction",
+   "model": "asset := some .realEstate\nform := some .auction\ntaxpayerOwned := true",
    "conclusion": {
     "src": "s17",
     "quote": "원심판결은 정당"
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
    "same_case_doctrine": []
   }
  ]

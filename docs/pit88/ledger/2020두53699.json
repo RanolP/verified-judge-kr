@@ -180,20 +180,26 @@
      "src": "s19",
      "quote": "근저당권을 실행하기 위한 경매절차에서 매각",
      "prop": "w.form = some .auction"
+    },
+    {
+     "name": "f3",
+     "src": "s17",
+     "quote": "이 사건 토지에 관하여 채권최고액 20억 8,000만 원",
+     "prop": "w.taxpayerOwned = true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "auction"
    ],
-   "model": "asset := some .realEstate\nform := some .auction",
+   "model": "asset := some .realEstate\nform := some .auction\ntaxpayerOwned := true",
    "conclusion": {
     "src": "s26",
     "quote": "법리 등을 오해하여 판결 결과에 영향을 미친 잘못"
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
    "same_case_doctrine": [
     "auction"
    ]

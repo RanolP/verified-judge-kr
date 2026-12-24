@@ -110,20 +110,26 @@
      "src": "s9",
      "quote": "임의경매절차가 진행되어",
      "prop": "w.form = some .auction"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "그 피상속인으로부터 상속받은 이 사건 각 부동산",
+     "prop": "w.taxpayerOwned = true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "auction"
    ],
-   "model": "asset := some .realEstate\nform := some .auction",
+   "model": "asset := some .realEstate\nform := some .auction\ntaxpayerOwned := true",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 위와 같은 판단은 정당"
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
    "same_case_doctrine": []
   }
  ]

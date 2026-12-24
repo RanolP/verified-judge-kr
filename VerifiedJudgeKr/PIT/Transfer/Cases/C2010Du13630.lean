@@ -23,15 +23,17 @@ namespace I1
 [s10] 원문: "원심의 위와 같은 판단은 정당"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 각 부동산" -/
   f1 : w.asset = some .realEstate
   /-- [s9] 원문: "임의경매절차가 진행되어" -/
   f2 : w.form = some .auction
+  /-- [s9] 원문: "그 피상속인으로부터 상속받은 이 사건 각 부동산" -/
+  f3 : w.taxpayerOwned = true
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : TransferMet w := by
 def model : World :=
   { World.base with
     asset := some .realEstate
-    form := some .auction }
+    form := some .auction
+    taxpayerOwned := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

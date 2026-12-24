@@ -105,20 +105,26 @@
      "src": "s7",
      "quote": "부동산의 임의경매절차",
      "prop": "w.form = some .auction"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "그 소유권을 상실한 원고",
+     "prop": "w.taxpayerOwned = true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "auction"
    ],
-   "model": "asset := some .realEstate\nform := some .auction",
+   "model": "asset := some .realEstate\nform := some .auction\ntaxpayerOwned := true",
    "conclusion": {
     "src": "s7",
     "quote": "원고에게 양도소득이 있다고 판단한 것은 정당"
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
    "same_case_doctrine": []
   }
  ]

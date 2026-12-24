@@ -25,17 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: repurchase_new
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이 사건 부동산" -/
   f1 : w.asset = some .realEstate
   /-- [s7] 원문: "경락대금 30,000,000원에 경락" -/
   f2 : w.form = some .auction
+  /-- [s7] 원문: "이 사건 부동산이라 한다)을 소유하던중" -/
+  f3 : w.taxpayerOwned = true
   /-- [s7] 원문: "법정화해를 하였고" -/
-  f3 : w.undo = .laterAgreement
+  f4 : w.undo = .laterAgreement
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ¬ Undone w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     asset := some .realEstate
     form := some .auction
+    taxpayerOwned := true
     undo := .laterAgreement }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

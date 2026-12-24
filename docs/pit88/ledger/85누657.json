@@ -104,6 +104,12 @@
     {
      "name": "f3",
      "src": "s7",
+     "quote": "이 사건 부동산이라 한다)을 소유하던중",
+     "prop": "w.taxpayerOwned = true"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
      "quote": "법정화해를 하였고",
      "prop": "w.undo = .laterAgreement"
     }
@@ -113,14 +119,14 @@
     "auction",
     "repurchase_new"
    ],
-   "model": "asset := some .realEstate\nform := some .auction\nundo := .laterAgreement",
+   "model": "asset := some .realEstate\nform := some .auction\ntaxpayerOwned := true\nundo := .laterAgreement",
    "conclusion": {
     "src": "s12",
     "quote": "법리를 오해한 위법을 저질러"
    },
    "status": "proved",
    "goal": "TransferMet w ∧ ¬ Undone w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]",
    "same_case_doctrine": [
     "repurchase_new"
    ]

@@ -112,34 +112,6 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "그 명의만을 원고앞으로 하여 두었다가 다시 위 변성금의 소유로 환원시킨 것",
-     "prop": "w.form = some .trustReturn"
-    }
-   ],
-   "assessments": [],
-   "doctrines_used": [
-    "trust_return"
-   ],
-   "model": "form := some .trustReturn",
-   "conclusion": {
-    "src": "s10",
-    "quote": "볼 수 없다고 판시한 것은 정당"
-   },
-   "status": "proved",
-   "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
-   "same_case_doctrine": []
-  },
-  {
-   "id": "87누516-2",
-   "set": "holdout",
-   "old_expect": "notTransfer",
-   "old_note": "(나)부분 토지는 원래 변성금 소유인데 명의만 원고 앞으로 두었다가 환원한 것에 불과하여 유상양도가 아니라는 원심을 지지하였다.",
-   "court_conclusion": "notTransfer",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
      "quote": "공유물분할에 따른 것",
      "prop": "w.form = some .coOwnedPartition"
     }
@@ -157,6 +129,34 @@
    "status": "proved",
    "goal": "w.excessSettled = false → ¬ Transfer w",
    "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "87누516-2",
+   "set": "holdout",
+   "old_expect": "notTransfer",
+   "old_note": "(나)부분 토지는 원래 변성금 소유인데 명의만 원고 앞으로 두었다가 환원한 것에 불과하여 유상양도가 아니라는 원심을 지지하였다.",
+   "court_conclusion": "notTransfer",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "그 명의만을 원고앞으로 하여 두었다가 다시 위 변성금의 소유로 환원시킨 것",
+     "prop": "w.form = some .trustReturn"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "trust_return"
+   ],
+   "model": "form := some .trustReturn",
+   "conclusion": {
+    "src": "s10",
+    "quote": "볼 수 없다고 판시한 것은 정당"
+   },
+   "status": "proved",
+   "goal": "¬ Transfer w",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
    "same_case_doctrine": []
   }
  ]

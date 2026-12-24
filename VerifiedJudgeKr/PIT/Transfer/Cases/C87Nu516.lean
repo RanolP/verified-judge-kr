@@ -25,18 +25,18 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "그 명의만을 원고앞으로 하여 두었다가 다시 위 변성금의 소유로 환원시킨 것" -/
-  f1 : w.form = some .trustReturn
+  /-- [s10] 원문: "공유물분할에 따른 것" -/
+  f1 : w.form = some .coOwnedPartition
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+theorem holding (w : World) (hf : Findings w) : w.excessSettled = false → ¬ Transfer w := by
+  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    form := some .trustReturn }
+    form := some .coOwnedPartition }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
@@ -56,18 +56,18 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "공유물분할에 따른 것" -/
-  f1 : w.form = some .coOwnedPartition
+  /-- [s10] 원문: "그 명의만을 원고앞으로 하여 두었다가 다시 위 변성금의 소유로 환원시킨 것" -/
+  f1 : w.form = some .trustReturn
 
-theorem holding (w : World) (hf : Findings w) : w.excessSettled = false → ¬ Transfer w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
+  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    form := some .coOwnedPartition }
+    form := some .trustReturn }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

@@ -62,6 +62,8 @@ inductive Form
   | securityReturn
   /-- 담보권자가 담보물을 처분해 채권에 충당함(환가정산). -/
   | securityLiquidation
+  /-- 담보로 넘긴 자산이 채무불이행 등으로 변제에 충당되어 채무자가 잃음. -/
+  | securityAppropriation
   /-- 명의신탁 해지에 따른 환원. -/
   | trustReturn
   | burdenedGift
@@ -105,6 +107,8 @@ inductive Disposer
 
 structure World where
   date : Option Nat
+  /-- 경매된 물건이 납세의무자의 소유였음(물상보증·상속 포함). -/
+  taxpayerOwned : Bool
   asset : Option Asset
   form : Option Form
   recipient : Option Recipient
@@ -163,7 +167,11 @@ def Onerous (w : World) : Prop :=
   match w.form with
   | some .sale | some .exchange | some .corpContribution => True
   | some .partnershipContribution | some .partnershipWithdrawal => True
-  | some .auction | some .expropriation | some .obstacleCompensation => True
+  | some .expropriation | some .obstacleCompensation => True
+  /- [법리] 경매대금은 물건 소유자의 양도소득이다. 배당 잔액이 없거나 구상권 행사가 불가능해도 같다. -/
+  | some .auction => w.taxpayerOwned = true
+  /- 시행령 제45조 제2항(현행 제151조 제2항): 변제에 충당한 때에는 양도한 것으로 본다. -/
+  | some .securityAppropriation => True
   | some .dacion | some .alimony => True
   /- [법리] 재개발 청산금은 환지처분(체비지 충당)이 아닌 유상 이전이다. -/
   | some .redevelopmentCash => True
@@ -204,6 +212,7 @@ def TransferPre2011 (w : World) : Prop :=
 /-- 모델을 만들 때의 바탕값. 사실이 아니다. -/
 def World.base : World where
   date := Option.none
+  taxpayerOwned := false
   asset := Option.none
   form := Option.none
   recipient := Option.none
