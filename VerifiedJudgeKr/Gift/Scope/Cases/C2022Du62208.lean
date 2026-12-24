@@ -47,7 +47,7 @@ theorem partial_holding (w : World) (hf : Findings w) : ¬ w.resellPurpose → N
   intro g hg h
   simp [hf.f1] at hg
   rcases hg with rfl | rfl
-  · exact nf h.2
+  · exact nf h.2.2.2.1
   · exact h.2 (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f2, nf⟩))))
 
 #assert_no_extra_axioms partial_holding

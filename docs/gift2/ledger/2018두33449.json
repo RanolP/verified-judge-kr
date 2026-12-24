@@ -280,7 +280,7 @@
     }
    ],
    "goal": "¬ Holds w .cbOverAllot",
-   "proof": "intro h\nrcases h.2 with hd | ⟨_, hr⟩\n· exact hf.f2 hd\n· exact ha.a1 hr",
+   "proof": "intro h\nrcases h.2.2.2.1 with hd | ⟨_, hr⟩\n· exact hf.f2 hd\n· exact ha.a1 hr",
    "model": "viaIntermediary := True",
    "doctrines_used": [
     "underwriter_meaning"

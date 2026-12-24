@@ -32,24 +32,26 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "위 약정에 따라 소외 2와 소외 3, 소외 1은 각 16,000주의 단암산업 주식을 상호 교차증여하였다" -/
   f2 : w.multiStep
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s29] 원문: "증여세 부담을 줄이려는 목적 아래 그 자체로는 합당한 이유를 찾을 수 없는 이 사건 교차증여" -/
   a1 : w.onlyTaxPurpose
+  /-- [s28] 원문: "직계후손에게 단암산업 주식을 직접 증여하는 것과 동일한 효과를 얻으면서도" -/
+  a2 : w.sameAsDirectGift
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w := by
   refine ⟨.reconstructed, by simp [hf.f1], ?_⟩
-  exact ⟨hf.f2, ha.a1⟩
+  exact ⟨hf.f2, ha.a1, ha.a2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    grounds := [.reconstructed], multiStep := True, onlyTaxPurpose := True }
+    grounds := [.reconstructed], multiStep := True, onlyTaxPurpose := True, sameAsDirectGift := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

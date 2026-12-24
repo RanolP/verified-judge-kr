@@ -39,7 +39,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .cbOverAllot := by
   intro h
-  rcases h.2 with hd | ⟨_, hr⟩
+  rcases h.2.2.2.1 with hd | ⟨_, hr⟩
   · exact hf.f2 hd
   · exact ha.a1 hr
 

@@ -312,11 +312,17 @@
      "src": "s29",
      "quote": "증여세 부담을 줄이려는 목적 아래 그 자체로는 합당한 이유를 찾을 수 없는 이 사건 교차증여",
      "prop": "w.onlyTaxPurpose"
+    },
+    {
+     "name": "a2",
+     "src": "s28",
+     "quote": "직계후손에게 단암산업 주식을 직접 증여하는 것과 동일한 효과를 얻으면서도",
+     "prop": "w.sameAsDirectGift"
     }
    ],
    "goal": "Charged w",
-   "proof": "refine ⟨.reconstructed, by simp [hf.f1], ?_⟩\nexact ⟨hf.f2, ha.a1⟩",
-   "model": "grounds := [.reconstructed], multiStep := True, onlyTaxPurpose := True",
+   "proof": "refine ⟨.reconstructed, by simp [hf.f1], ?_⟩\nexact ⟨hf.f2, ha.a1, ha.a2⟩",
+   "model": "grounds := [.reconstructed], multiStep := True, onlyTaxPurpose := True, sameAsDirectGift := True",
    "doctrines_used": [
     "recon_requirement"
    ],

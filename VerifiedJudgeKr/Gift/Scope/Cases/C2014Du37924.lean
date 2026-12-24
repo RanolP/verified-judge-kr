@@ -76,7 +76,7 @@ theorem holding (w : World) (hf : Findings w) : NotChargeable w := by
   simp [hf.f4] at hg
   rcases hg with rfl | rfl | rfl
   · exact h.2 (Or.inl ⟨hf.f1, hf.f2⟩)
-  · exact hf.f2 h
+  · exact hf.f2 h.1
   · exact h.1 hf.f1
 
 #assert_no_extra_axioms holding

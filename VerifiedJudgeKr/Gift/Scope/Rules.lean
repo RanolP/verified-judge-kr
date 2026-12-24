@@ -74,7 +74,7 @@ structure World where
   returnedToDonor : Prop     -- 증여자에게 돌려줌(제3자 양도가 아님)
   receivedDate : Date
   returnedDate : Option Date
-  reliedTaxPayer : Option Party -- 이중과세라며 내세운 소득세·법인세를 부과받은(부과될) 자
+  reliedTaxPayer : Option Party -- 이중과세라며 내세운 소득세·법인세의 납세의무자(부과, 2004년부터는 비과세·감면 포함)
   -- 저가 거래
   price : Option Won
   marketValue : Option Won
@@ -83,6 +83,7 @@ structure World where
   -- 우회거래
   multiStep : Prop           -- 제3자를 통하거나 2 이상의 거래를 거침
   onlyTaxPurpose : Prop      -- 조세 감소 말고는 그 거래형식을 택할 합당한 이유가 없음(판단)
+  sameAsDirectGift : Prop    -- 재산이전의 실질·효과가 직접 증여와 같음(판단)
   -- 신주·사채
   forfeitedNotReallocated : Prop  -- 실권주를 배정하지 않음
   forfeiterHeldPct : Nat          -- 신주인수 포기자가 특수관계 판정 법인에 가진 지분(%)
@@ -93,7 +94,9 @@ structure World where
   viaIntermediary : Prop          -- 금융회사 등 중간 취득자를 거쳐 취득
   resellPurpose : Prop            -- 중간 취득자가 발행법인을 위해 제3자에게 취득시킬 목적(모집·매출)으로 취득(판단)
   relatedToMajor : Prop           -- 수증자가 발행법인 최대주주의 특수관계인
-  relatedToCounterparty : Prop    -- 거래 상대방과 특수관계
+  isMajorShareholder : Prop       -- 수증자가 발행법인의 최대주주
+  overAllotted : Prop             -- 소유주식수에 비례해 균등하게 배정받을 수 있는 수를 초과해 인수·취득
+  relatedToCounterparty : Prop    -- 과세하는 거래(취득·전환 등) 당시 거래 상대방과 특수관계
   -- 특정법인·상장·대부·기타이익
   closed : Prop                   -- 휴업·폐업 중인 법인
   deficit : Option Won            -- 결손금
@@ -101,6 +104,7 @@ structure World where
   sharesFromMajor : Prop          -- 최대주주등에게서 증여·유상취득했거나, 증여받은 재산으로 최대주주등 외의 자에게서 취득
   founderSubscription : Prop      -- 증여받은 돈으로 발기인으로서 설립 시 주식을 인수
   lenderRelated : Prop
+  loanAmount : Option Won         -- 대부받은 금액
   serviceProvided : Prop          -- 용역의 제공(금전 대부는 재산의 사용)
   capitalChange : Prop            -- 법인의 자본을 늘리거나 줄이는 거래(주식전환 포함)
   ownershipRestructure : Prop     -- 사업양수도·사업교환·조직변경
@@ -146,13 +150,21 @@ def IncomeTaxBar (w : World) : Prop := w.reliedTaxPayer = some .recipient
 
 /-! ## 개별 규정 -/
 
-/-- [법리] 인수인: 발행법인을 위해 제3자에게 청약을 권유해 취득시킬 목적(모집·사모·매출)으로 취득한 자(2017두47847, 2018두33449 등).
-§40① 괄호의 "인수인으로부터 인수·취득"이 여기에 걸린다. -/
+/-- §40① 괄호의 "인수인으로부터 인수·취득". 인수인은 발행법인을 위해 제3자에게 청약을 권유해 취득시킬 목적(모집·사모·매출)으로
+취득한 자다(구 증권거래법 §2⑥⑦, 자본시장법 §9⑪⑫의 정의. 대법원이 일반 법리로 적은 것은 2018두33449). -/
 def AcquiredFromIssuer (w : World) : Prop :=
   w.directFromIssuer ∨ (w.viaIntermediary ∧ w.resellPurpose)
 
 def CheapIssue (w : World) : Prop :=
   ∃ p m, w.price = some p ∧ w.marketValue = some m ∧ p < m
+
+/-- 법 §40①의 이익: 시가보다 싸게 인수·취득(1호)했거나 전환 주식가액이 전환가액을 넘음(2호). -/
+def CbBenefit (w : World) : Prop :=
+  CheapIssue w ∨ ∃ g, w.gain = some g ∧ 0 < g
+
+/-- 법 §41의4①: 2015.12.31. 이전 증여는 1억원 이상 대부받은 경우만 대상이다. -/
+def LoanLargeEnough (w : World) : Prop :=
+  w.taxDate < 20160101 → ∃ a, w.loanAmount = some a ∧ 100000000 ≤ a
 
 /-- 법 §42③: 특수관계 없는 자 사이의 관행상 정당한 거래는 §42① 제외. -/
 def PracticeException (w : World) : Prop :=
@@ -174,7 +186,7 @@ def OutsideIndividualLimit (w : World) : Prop :=
   (w.deal = .moneyLoan ∧ ¬ w.lenderRelated) ∨          -- §41의4 (2014두37924, 2014두40722)
   (w.deal = .assetToCompany ∧ ¬ SpecificCorpOk w) ∨      -- §41 (2013두13266 등)
   (w.deal = .listingGain ∧ w.founderSubscription) ∨    -- §41의3 (2015두40941, 2015두41821)
-  (w.deal = .convertibleBond ∧ ¬ w.relatedToMajor ∧ w.directFromIssuer) ∨ -- §40 (2020두53224)
+  (w.deal = .convertibleBond ∧ ¬ w.isMajorShareholder ∧ ¬ w.relatedToMajor ∧ w.directFromIssuer) ∨ -- §40 (2020두53224)
   (w.deal = .convertibleBond ∧ ¬ AcquiredFromIssuer w)      -- §40 (2021두44951, 2022두62208)
 
 /-! ## 근거 규정별 요건 -/
@@ -183,20 +195,23 @@ def Holds (w : World) : Ground → Prop
   | .civil => CivilGift w
   | .comprehensive => w.freeBenefit ∧ ¬ OutsideIndividualLimit w
   | .similar => w.freeBenefit ∧ ¬ OutsideIndividualLimit w
-  | .reconstructed => w.multiStep ∧ w.onlyTaxPurpose   -- "부당하게 감소"
+  | .reconstructed =>  -- "부당하게 감소". [법리] 실질이 직접 증여와 같이 평가되어야 한다(2015두3270, 2015두46963)
+      w.multiStep ∧ w.onlyTaxPurpose ∧ w.sameAsDirectGift
   | .relativeCheap => w.fromRelative ∧ w.muchLower
   | .divisionExcess => False      -- [법리] 헌재 1997. 10. 30. 96헌바14 위헌(96누4725)
   | .newSharesForfeit =>          -- 시행령 §2의2①2호: 지분 30% 이상 법인의 사용인
       w.forfeitedNotReallocated ∧ 30 ≤ w.forfeiterHeldPct ∧ w.employeeOfThatCorp ∧
       w.subscribedShares ∧ CheapIssue w
   | .newSharesDirect => ¬ w.isShareholder ∧ AcquiredFromIssuer w ∧ CheapIssue w
-  | .cbOverAllot => w.isShareholder ∧ AcquiredFromIssuer w
-  | .cbOutsider => ¬ w.isShareholder ∧ w.relatedToMajor ∧ AcquiredFromIssuer w
-  | .cbFromRelated => w.relatedToCounterparty
+  | .cbOverAllot =>  -- 최대주주나 그 특수관계인인 주주의 초과 인수
+      w.isShareholder ∧ (w.isMajorShareholder ∨ w.relatedToMajor) ∧ w.overAllotted ∧
+      AcquiredFromIssuer w ∧ CbBenefit w
+  | .cbOutsider => ¬ w.isShareholder ∧ w.relatedToMajor ∧ AcquiredFromIssuer w ∧ CbBenefit w
+  | .cbFromRelated => w.relatedToCounterparty ∧ CbBenefit w
   | .cbSimilar => w.relatedToCounterparty
   | .specificCorp => SpecificCorpOk w
   | .listing => w.sharesFromMajor ∧ ¬ w.founderSubscription
-  | .loan => w.lenderRelated
+  | .loan => w.lenderRelated ∧ LoanLargeEnough w
   | .useOfService =>   -- [법리] 금전 대여는 재산의 사용이지 용역 제공이 아니다(2014두37924, 2014두40722)
       w.deal ≠ .moneyLoan ∧ w.serviceProvided ∧ ¬ PracticeException w
   | .capitalTxn =>     -- 시행령 §31의9②4호: 전환이익 1억원 이상
@@ -219,7 +234,8 @@ def World.base : World :=
     parentIsCounterparty := False, specialRepresentative := False, saleWithoutPermit := False,
     isMoney := False, returnedToDonor := False, receivedDate := 0, returnedDate := none,
     reliedTaxPayer := none, price := none, marketValue := none, fromRelative := False,
-    muchLower := False, multiStep := False, onlyTaxPurpose := False,
+    muchLower := False, multiStep := False, onlyTaxPurpose := False, sameAsDirectGift := False,
+    isMajorShareholder := False, overAllotted := False, loanAmount := none,
     forfeitedNotReallocated := False, forfeiterHeldPct := 0, employeeOfThatCorp := False,
     subscribedShares := False, isShareholder := False, directFromIssuer := False,
     viaIntermediary := False, resellPurpose := False, relatedToMajor := False,

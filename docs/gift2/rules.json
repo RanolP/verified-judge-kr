@@ -43,6 +43,7 @@
   "presumptionRebutted",
   "muchLower",
   "onlyTaxPurpose",
+  "sameAsDirectGift",
   "resellPurpose",
   "justifiedByPractice",
   "freeBenefit",
@@ -63,7 +64,9 @@
   "Holds",
   "Charged",
   "NotChargeable",
-  "SpecificCorpOk"
+  "SpecificCorpOk",
+  "CbBenefit",
+  "LoanLargeEnough"
  ],
  "doctrines": {
   "deposit_presumption": {
@@ -132,9 +135,6 @@
   "underwriter_meaning": {
    "text": "인수인은 발행법인을 위해 제3자에게 청약을 권유해 취득시킬 목적으로 증권을 취득하는 자다",
    "sources": [
-    "2017두47847",
-    "2017두55268",
-    "2017두57899",
     "2018두33449"
    ]
   },
@@ -186,6 +186,12 @@
    "text": "수증자가 아닌 자에게 물리는 양도소득세는 증여세와의 중복 적용을 막지 않는다",
    "sources": [
     "98두11830"
+   ]
+  },
+  "relatedness_at_conversion": {
+   "text": "전환사채를 주식으로 전환할 당시 특수관계가 있으면 '특수관계인이 아닌 자 간의 거래'가 아니어서 §42③을 적용하지 않는다",
+   "sources": [
+    "2018두65538"
    ]
   }
  },

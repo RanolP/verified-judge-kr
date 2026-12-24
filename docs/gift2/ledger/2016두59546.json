@@ -350,7 +350,7 @@
    "unproved_reason": "처분 근거 §2④·§40①2·3호·§42①3 중 §40①을 배척한 개별 이유가 없고, §42③ 예외에 필요한 특수관계 없음이 원고와 거래 상대방 사이의 사실로 적혀 있지 않다(이노셀과 하나은행 사이만 있다). 결론 문장에서 요건을 쪼개 받지 않았다.",
    "partial": {
     "goal": "¬ Holds w .reconstructed",
-    "proof": "exact fun h => ha.a1 h.2"
+    "proof": "exact fun h => ha.a1 h.2.1"
    },
    "same_case_doctrine": []
   }

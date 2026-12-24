@@ -220,7 +220,7 @@
    ],
    "assessments": [],
    "goal": "NotChargeable w",
-   "proof": "refine Or.inr (Or.inr ⟨by simp [hf.f4], ?_⟩)\nintro g hg h\nsimp [hf.f4] at hg\nrcases hg with rfl | rfl | rfl\n· exact h.2 (Or.inl ⟨hf.f1, hf.f2⟩)\n· exact hf.f2 h\n· exact h.1 hf.f1",
+   "proof": "refine Or.inr (Or.inr ⟨by simp [hf.f4], ?_⟩)\nintro g hg h\nsimp [hf.f4] at hg\nrcases hg with rfl | rfl | rfl\n· exact h.2 (Or.inl ⟨hf.f1, hf.f2⟩)\n· exact hf.f2 h.1\n· exact h.1 hf.f1",
    "model": "deal := .moneyLoan, grounds := [.comprehensive, .loan, .useOfService]",
    "doctrines_used": [
     "limit_loan",

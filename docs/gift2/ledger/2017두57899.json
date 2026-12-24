@@ -286,15 +286,13 @@
     }
    ],
    "goal": "¬ Holds w .cbOverAllot",
-   "proof": "intro h\nrcases h.2 with hd | ⟨_, hr⟩\n· exact hf.f2 hd\n· exact ha.a1 hr",
+   "proof": "intro h\nrcases h.2.2.2.1 with hd | ⟨_, hr⟩\n· exact hf.f2 hd\n· exact ha.a1 hr",
    "model": "viaIntermediary := True",
    "doctrines_used": [
     "underwriter_meaning"
    ],
    "status": "proved",
-   "same_case_doctrine": [
-    "underwriter_meaning"
-   ]
+   "same_case_doctrine": []
   },
   {
    "id": "2017두57899-2",
@@ -324,7 +322,7 @@
    "unproved_reason": "§42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다.",
    "partial": {
     "goal": "¬ Holds w .reconstructed",
-    "proof": "exact fun h => ha.a1 h.2"
+    "proof": "exact fun h => ha.a1 h.2.1"
    },
    "same_case_doctrine": []
   }

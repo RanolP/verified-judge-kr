@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 과세할 수 없다
 [s18] 원문: "원심의 위와 같은 판단에"
-
-이 판결이 스스로 세운 법리로 증명함: underwriter_meaning
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -39,7 +37,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .cbOverAllot := by
   intro h
-  rcases h.2 with hd | ⟨_, hr⟩
+  rcases h.2.2.2.1 with hd | ⟨_, hr⟩
   · exact hf.f2 hd
   · exact ha.a1 hr
 
@@ -75,7 +73,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (ha : Assessments w) : ¬ Holds w .reconstructed := by
-  exact fun h => ha.a1 h.2
+  exact fun h => ha.a1 h.2.1
 
 #assert_no_extra_axioms partial_holding
 
