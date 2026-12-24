@@ -94,23 +94,29 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: earned_bonus
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고가 소유하던 구주인 위 무상주 중 이익준비금의 자본전입에 따라 취득한 무상주" -/
   f1 : w.bonusSource = some .earnedReserve
+  /-- [s7] 원문: "원고도 구주 320,000주를 소유하고 있다가" -/
+  f2 : w.holder = true
+  /-- [s12] 원문: "이익준비금의 자본전입에 따라 취득한 무상주" -/
+  f3 : w.bonusShares = true
 
 theorem holding (w : World) (hf : Findings w) : BonusIncluded w := by
-  exact hf.f1
+  exact ⟨hf.f1, .capitalization .earnedReserve hf.f2 rfl hf.f1 (Or.inl rfl) hf.f3⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    bonusSource := some .earnedReserve }
+    bonusSource := some .earnedReserve
+    holder := true
+    bonusShares := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

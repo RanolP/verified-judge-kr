@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.nothingSubmitted = true
 
 theorem holding (w : World) (hf : Findings w) : EstimateAfterReview w := by
-  exact ⟨hf.f1, hf.f2, Or.inr (Or.inl hf.f3)⟩
+  exact ⟨hf.f1, hf.f2, Or.inr hf.f3⟩
 
 #assert_no_extra_axioms holding
 

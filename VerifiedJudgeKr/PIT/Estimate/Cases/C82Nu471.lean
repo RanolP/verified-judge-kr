@@ -22,18 +22,13 @@ namespace I2
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지한다
 [s13] 원문: "추계조사의 방법으로 결정할 것이라고 한 것은 결과적으로 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: ground_admitted
+**미증명** (other): 쟁점의 답은 "추계사유를 다투지 않았다"는 인정 문장 그대로다. 자인이 심리를 필요 없게 하는 효과를 담는 절차 규칙이 없어, 전제를 되풀이하는 목표밖에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "추계결정한 점에 대하여는 다투지 아니한다고 하여" -/
   f1 : w.groundUndisputed = true
-
-theorem holding (w : World) (hf : Findings w) : GroundAdmitted w := by
-  exact hf.f1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -22,18 +22,13 @@ namespace I1
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지하지 않는다
 [s25] 원문: "높은 율에 의한 피고의 이건 부과처분은 합리성과 타당성을 결여한 추계과세처분으로서 위법하다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: punitive
+**미증명** (other): 남는 목표가 인정 문장 하나("응징 목적으로 정한 비율")와 같은 말이다. 그 비율이 소득 실액을 반영하지 못한다는 판단을 전제 하나에서 되풀이할 뿐이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "오로지 위장소득자를 응징한다는 정책적 고려에서 정해진 비율이라는 사실이 인정" -/
   f1 : w.rateOnlyToPunish = true
-
-theorem holding (w : World) (hf : Findings w) : PunitiveRate w := by
-  exact hf.f1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

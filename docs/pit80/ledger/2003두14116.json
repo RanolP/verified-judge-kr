@@ -114,7 +114,7 @@
    "doctrines_used": [],
    "status": "proved",
    "goal": "NoBooks w",
-   "proof": "exact Or.inr (Or.inl hf.f1)",
+   "proof": "exact Or.inr hf.f1",
    "note": "장부 미제출이라는 사실로 제1호 사유만 증명했다. 대손금과 추계 뒤 경비 공제 부분은 다루지 않는다.",
    "model": "nothingSubmitted := true",
    "same_case_doctrine": []

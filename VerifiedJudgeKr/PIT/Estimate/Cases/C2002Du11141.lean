@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지한다
 [s13] 원문: "원심의 위와 같은 인정과 판단은 수긍할 수 있고"
+
+**미증명** (rule_gap): 조문은 장부·증빙이 "없거나 중요한 부분이 미비 또는 허위"인 때를 요구한다. 인정사실은 일부 증빙의 조작과 멸실이고, 그것이 중요한 부분의 미비·허위에 이르는지를 가르는 일반 법리가 판결에 없다. "실지조사 불가능"은 결론의 정의라 전제로 받지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -29,11 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.evidenceFabricated = true
   /-- [s12] 원문: "이 사건 처분과 관련된 많은 증빙자료가 이미 사라지고 없어서" -/
   f2 : w.evidenceLost = true
-
-theorem holding (w : World) (hf : Findings w) : NoBooks w := by
-  exact Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -171,16 +171,12 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "ground_admitted"
-   ],
-   "status": "proved",
-   "goal": "GroundAdmitted w",
-   "proof": "exact hf.f1",
+   "doctrines_used": [],
+   "status": "unproved",
    "model": "groundUndisputed := true",
-   "same_case_doctrine": [
-    "ground_admitted"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "쟁점의 답은 \"추계사유를 다투지 않았다\"는 인정 문장 그대로다. 자인이 심리를 필요 없게 하는 효과를 담는 절차 규칙이 없어, 전제를 되풀이하는 목표밖에 없다."
   }
  ]
 }

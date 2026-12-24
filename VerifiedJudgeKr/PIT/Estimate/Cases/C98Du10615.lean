@@ -25,21 +25,6 @@ namespace I1
 **미증명** (other): 다툼은 서면조사결정의 예외에 해당하는지이고, 법원의 답은 예외 사유(허위·가공, 객관적 명백한 탈루)가 없다는 것이다. 그 부정을 전제로 받으면 결론을 되풀이한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "세무사가 그 기재 내용이 정당하다고 확인한 조정계산서를 첨부" -/
-  f1 : w.writtenReview = true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    writtenReview := true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 end VJK.PIT.Estimate.Cases.C98Du10615

@@ -476,13 +476,25 @@
      "prop": "w.payer = some .domesticCorp"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "same_case_doctrine": [],
-   "unproved_kind": "other",
-   "unproved_reason": "같은 뜻의 말을 판단 전제로 받으면 법원의 결론(또는 그 정의)을 되풀이하게 된다. 쟁점은 고가매입액이 배당소득인지인데, 법원의 배당 정의(사외유출 소득의 출자자 확정 귀속)를 그대로 전제로 받아야만 성립한다.",
-   "model": "holder := true\npayer := some .domesticCorp\nattributed := True"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s50",
+     "quote": "원고 주주들에게 확정적으로 현실귀속된 것으로 인정되는",
+     "prop": "w.attributed"
+    }
+   ],
+   "doctrines_used": [
+    "attribution"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [
+    "attribution"
+   ],
+   "model": "holder := true\npayer := some .domesticCorp\nattributed := True",
+   "goal": "Dividend w",
+   "proof": "exact ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, ha.a1⟩⟩",
+   "note": "귀속은 사실인정 상고이유에서 가린 별도 판단이고, 배당소득 구분은 거기에 일반 법리(s49)를 적용한 것이다."
   }
  ]
 }

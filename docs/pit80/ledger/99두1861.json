@@ -193,7 +193,7 @@
    ],
    "status": "proved",
    "goal": "EstimateAfterReview w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inl hf.f3)⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3⟩",
    "note": "원심 인정은 s11이 수긍했다. 표준소득률 적용 방식, 신의칙, 가산세는 다루지 않는다.",
    "model": "writtenReview := true\nomittedNeverReported := true\nnothingSubmitted := true",
    "same_case_doctrine": [

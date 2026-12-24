@@ -148,7 +148,7 @@
    "unproved_reason": "다툼은 새 자료를 요구하지 않고 추계한 것이 위법한지인데, 법원의 답은 \"실지조사를 하였더라도 결정할 수 없었을 것임이 명백\"이라는 예외 요건 그 자체다. 그 말을 전제로 받으면 결론을 되풀이한다.",
    "partial": {
     "goal": "NoBooks w ∧ w.nothingSubmitted = true",
-    "proof": "exact ⟨Or.inr (Or.inl hf.f1), hf.f1⟩"
+    "proof": "exact ⟨Or.inr hf.f1, hf.f1⟩"
    },
    "same_case_doctrine": []
   }

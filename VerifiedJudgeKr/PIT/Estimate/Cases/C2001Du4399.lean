@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.writtenReview = true
   /-- [s11] 원문: "그 신고를 하지 아니함으로써 그 금액이" -/
   f2 : w.omittedNeverReported = true
-  /-- [s11] 원문: "신고누락된 소득금액이 있음을 밝혀 그 금액을 가산하여 과세표준과 세액을 경정한 이 사건 처분은 실지조사의 방법에 의한 것" -/
+  /-- [s11] 원문: "신고누락된 소득금액이 있음을 밝혀 그 금액을 가산하여 과세표준과 세액을 경정" -/
   f3 : w.revenueByAudit = true
   /-- [s11] 원문: "원고가 제출하는 장부 등은 어느 것이나 믿기 어렵거나 이를 인정하기에 부족하다" -/
   f4 : w.extraExpenseUnproven = true

@@ -123,12 +123,11 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "NoBooks w",
-   "proof": "exact Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)",
-   "note": "증빙 조작과 멸실이라는 사실로 제1호 사유만 증명했다. \"실지조사가 불가능\"이라는 원심 말은 결론의 정의라 전제로 받지 않았다. 다른 자료로 계산할 수 있는지는 규칙이 묻지 않는다.",
+   "status": "unproved",
    "model": "evidenceFabricated := true\nevidenceLost := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "조문은 장부·증빙이 \"없거나 중요한 부분이 미비 또는 허위\"인 때를 요구한다. 인정사실은 일부 증빙의 조작과 멸실이고, 그것이 중요한 부분의 미비·허위에 이르는지를 가르는 일반 법리가 판결에 없다. \"실지조사 불가능\"은 결론의 정의라 전제로 받지 않는다."
   }
  ]
 }

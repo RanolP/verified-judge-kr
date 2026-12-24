@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.nothingSubmitted = true
 
 theorem holding (w : World) (hf : Findings w) : NoBooks w := by
-  exact Or.inr (Or.inl hf.f1)
+  exact Or.inr hf.f1
 
 #assert_no_extra_axioms holding
 

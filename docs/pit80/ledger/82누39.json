@@ -186,17 +186,12 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "punitive"
-   ],
-   "status": "proved",
-   "goal": "PunitiveRate w",
-   "proof": "exact hf.f1",
-   "note": "법원이 기록으로 인정한 율의 제정 목적을 전제로 받았다. 차등율 규정 자체는 유효하다는 판단(s18)은 다루지 않는다.",
+   "doctrines_used": [],
+   "status": "unproved",
    "model": "rateOnlyToPunish := true",
-   "same_case_doctrine": [
-    "punitive"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "남는 목표가 인정 문장 하나(\"응징 목적으로 정한 비율\")와 같은 말이다. 그 비율이 소득 실액을 반영하지 못한다는 판단을 전제 하나에서 되풀이할 뿐이다."
   }
  ]
 }

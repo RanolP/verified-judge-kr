@@ -169,6 +169,18 @@
      "src": "s12",
      "quote": "원고가 소유하던 구주인 위 무상주 중 이익준비금의 자본전입에 따라 취득한 무상주",
      "prop": "w.bonusSource = some .earnedReserve"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "원고도 구주 320,000주를 소유하고 있다가",
+     "prop": "w.holder = true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "이익준비금의 자본전입에 따라 취득한 무상주",
+     "prop": "w.bonusShares = true"
     }
    ],
    "assessments": [],
@@ -177,8 +189,8 @@
    ],
    "status": "proved",
    "goal": "BonusIncluded w",
-   "proof": "exact hf.f1",
-   "model": "bonusSource := some .earnedReserve",
+   "proof": "exact ⟨hf.f1, .capitalization .earnedReserve hf.f2 rfl hf.f1 (Or.inl rfl) hf.f3⟩",
+   "model": "bonusSource := some .earnedReserve\nholder := true\nbonusShares := true",
    "same_case_doctrine": [
     "earned_bonus"
    ]
