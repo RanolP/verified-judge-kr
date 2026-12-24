@@ -13,7 +13,8 @@
    "Infringes w ∧ CanAssert w",
    "Infringes w ∧ TemporaryCopyExemptionInapplicable w",
    "Infringes w ∧ NotExhausted w",
-   "Infringes w ∧ Facilitates w"
+   "Infringes w ∧ Facilitates w",
+   "Infringes w ∧ RecordExemptionInapplicable w"
   ],
   "noInfringe": [
    "NotInfringes w"
@@ -507,6 +508,21 @@
    "text": "라이선스 없이 제품키만으로는 이용권이 생기지 않고, 그 키의 배포는 방조가 될 수 있다",
    "sources": [
     "2021다303134"
+   ]
+  },
+  "record_for_sale_meaning": {
+   "text": "판매용 음반은 시중에 판매할 목적으로 제작된 음반이며 고정한 때를 기준으로 판단한다",
+   "sources": [
+    "2010다87474",
+    "2016다204653",
+    "2023다290386",
+    "2023다300443"
+   ]
+  },
+  "foreign_term_expiry": {
+   "text": "국적국에서 보호기간이 만료된 외국인 실연은 국내에서도 보호기간이 인정되지 않는다",
+   "sources": [
+    "2022도2827"
    ]
   },
   "publication_needs_distribution": {

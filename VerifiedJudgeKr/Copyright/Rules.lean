@@ -203,6 +203,16 @@ structure World where
   licenseMarketExists : Prop
   -- 관련 기관에 질의하거나 법률전문가의 자문을 받지 않았다
   noInquiryOrLegalAdvice : Prop
+  -- 실연자의 국적국에서 그 실연의 보호기간이 행위 당시 이미 만료되어 있었다
+  protectionExpiredInPerformerCountry : Prop
+  -- 음원은 매장음악서비스 업체가 서비스 대상 매장의 재생장치에서만 재생되도록 서버에 고정해 제공한 것이다
+  fixedOnlyForStoreService : Prop
+  -- 매장에서 재생장치로 음악을 틀었다
+  playedMusicInStore : Prop
+  -- 도면은 특정 사무실의 실내 공간을 실측하고 요청을 반영해 작성한 것이다
+  drawingFittedToClientSpace : Prop
+  -- 다른 사람의 데이터베이스를 그대로 복제해 자기 프로그램에 썼다
+  copiedDatabaseAsIs : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -389,6 +399,11 @@ def World.base : World where
   trusterCannotLicense := False
   licenseMarketExists := False
   noInquiryOrLegalAdvice := False
+  protectionExpiredInPerformerCountry := False
+  fixedOnlyForStoreService := False
+  playedMusicInStore := False
+  drawingFittedToClientSpace := False
+  copiedDatabaseAsIs := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -462,6 +477,7 @@ inductive Uses (w : World) : Prop
   | sculpture : w.madeSculptureFromDrawing → Uses w
   | downloaded : w.downloadedRecording → Uses w
   | downloadedProgram : w.usersDownloadedProgram → Uses w
+  | storeMusic : w.playedMusicInStore → Uses w
 
 /-! ## 허락 -/
 
@@ -585,6 +601,8 @@ inductive LacksStanding (w : World) : Prop
 inductive RecordExemptionInapplicable (w : World) : Prop
   /-- [법리] 제29조 제2항의 '판매용 음반'은 시중에 판매할 목적으로 제작된 음반이다(2010다87474). -/
   | notForMarket : w.recordMadeOnlyForOrderer → RecordExemptionInapplicable w
+  /-- 시중 판매 목적 없이 공연하려는 자에게 제공하려고 고정한 음반은 판매용 음반이 아니다(2023다290386, 2023다300443). -/
+  | storeService : w.fixedOnlyForStoreService → RecordExemptionInapplicable w
 
 /-- [법리] 침해를 예상하면서 용이하게 한 것은 방조다(2005도872). 공유 서비스 회원의 침해가 정범이다. -/
 def AidingSharing (w : World) : Prop :=
@@ -723,6 +741,8 @@ inductive NotInfringes (w : World) : Prop
   | temporaryCopy : w.ramCopyInNormalRun → ¬ w.ramCopyHasOwnEconomicValue → w.copyMadeWithHolderPermission →
       NotInfringes w
   | retainedLicense : LicenseRetained w → NotInfringes w
+  /-- 외국인 실연자의 국적국에서 보호기간이 만료되면 국내 보호를 인정하지 않는다(저작권법 제64조 제2항). -/
+  | expiredAbroad : w.protectionExpiredInPerformerCountry → NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop
