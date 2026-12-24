@@ -645,28 +645,17 @@
      "prop": "w.reach = some .few"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s75",
-     "quote": "타인에게 전파할 개연성이 있다고 보기에 부족",
-     "prop": "¬ w.spreadLikely"
-    }
-   ],
+   "assessments": [],
    "conclusion": {
     "src": "s75",
     "quote": "이와 같은 원심의 사실인정과 판단은 옳은 것으로 수긍이 가고, 거기에 채증법칙을 위배하여 사실을 오인하거나 전문진술을 기재한 조서의 증거능력 또는 명예훼손죄에서의 공연성에 관한 법리를 오해한 위법이 있다고 할 수 없다."
    },
-   "goal": "¬ G307Fact w",
-   "status": "proved",
-   "proof": "simp [G307Fact, Base, Core, Public, Eligible, Justified, hf.f1, ha.a1]",
-   "doctrines_used": [
-    "publicity_spread"
-   ],
-   "model": "reach := some .few\nspreadLikely := False",
-   "same_case_doctrine": [
-    "publicity_spread"
-   ]
+   "status": "unproved",
+   "doctrines_used": [],
+   "model": "reach := some .few",
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "s75의 판단은 '전파할 개연성이 있다고 보기에 부족하고 … 아무런 증거가 없다'는 증명의 부재다. 전파가능성의 증명 여부를 적는 술어가 없어 ¬spreadLikely로 바꾸지 않았다."
   }
  ]
 }

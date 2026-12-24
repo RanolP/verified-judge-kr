@@ -189,25 +189,21 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s25",
-     "quote": "전파가능성에 대한 인식과 그 위험을 용인하는 내심의 의사가 있었다고 보기도 어렵다",
-     "prop": "¬ w.spreadLikely"
+     "src": "s23",
+     "quote": "피고인에게 명예훼손의 고의를 인정하기 어렵다",
+     "prop": "¬ w.intent"
     }
    ],
    "conclusion": {
     "src": "s28",
     "quote": "따라서 원심판단에는 명예훼손죄에서의 고의와 공연성 또는 전파가능성에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다."
    },
-   "goal": "¬ G307Fact w ∧ ¬ G307False w",
-   "status": "proved",
-   "proof": "simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1, ha.a1]",
-   "doctrines_used": [
-    "publicity_spread"
-   ],
-   "model": "reach := some .few\nspreadLikely := False",
-   "same_case_doctrine": [
-    "publicity_spread"
-   ]
+   "status": "unproved",
+   "doctrines_used": [],
+   "model": "reach := some .few\nintent := False",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[판단만으로 닫힘] 명예훼손의 고의 부정(s23) 하나가 곧 결론이다. s25는 전파위험의 인식·용인(주관)에 관한 판단이라 객관 요건 ¬spreadLikely로 옮기지 않았다."
   }
  ]
 }

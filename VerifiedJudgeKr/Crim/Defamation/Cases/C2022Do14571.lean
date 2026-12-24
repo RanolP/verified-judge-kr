@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 죄가 성립하지 않는다
 [s34] 원문: "그럼에도 원심은 판시와 같은 이유만으로, 피고인의 카카오톡 메시지 발송행위가 공연성을 비롯한 모욕죄의 범죄구성요건을 충족한다고 단정하였는바, 이러한 원심의 판단에는 모욕죄에 관한 법리를 오해함으로써 판결에 영향을 미친 잘못이 있다."
 
-이 판결이 스스로 세운 법리로 증명함: publicity_spread
+**미증명** (vocab_gap): s26은 전파할 이유·가능성이 '객관적으로 증명되었다고 보기 어렵다', s30은 인식·용인을 '단정하기 어렵다'는 증명의 부재다. 이를 적는 술어가 없어 ¬spreadLikely로 바꾸지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,24 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s25] 원문: "상대방에게만 이 사건 카카오톡 메시지를 전송하였는데" -/
   f1 : w.reach = some .few
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s26] 원문: "전파할 이유나 가능성이 객관적으로 증명되었다고 보기 어렵다" -/
-  a1 : ¬ w.spreadLikely
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G311 w := by
-  simp [G311, Public, Eligible, hf.f1, ha.a1]
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reach := some .few
-    spreadLikely := False }
+    reach := some .few }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

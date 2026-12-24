@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 죄가 성립하지 않는다
 [s40] 원문: "원심판결에는 명예훼손죄와 모욕죄의 공연성에 관한 법리를 오해하여 필요한 심리를 다하지 않아 판결에 영향을 미친 잘못이 있다."
 
-이 판결이 스스로 세운 법리로 증명함: publicity_spread
+**미증명** (vocab_gap): s31은 전파가능성의 인식·용인(주관)을 '단정하기 어렵다'고 한 판단이고, s38의 객관적 전파가능성은 증거 부족과 '높지 않다고 볼 여지'에 그친다. 둘 다 적는 술어가 없어 ¬spreadLikely로 옮기지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,24 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s30] 원문: "공소외 1 한 사람에게만 한 것이다" -/
   f1 : w.reach = some .few
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s31] 원문: "전파가능성에 대한 인식과 위험을 용인하는 내심의 의사에 기하여 이 사건 각 발언을 하였다고 단정하기 어렵다" -/
-  a1 : ¬ w.spreadLikely
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G307Fact w ∧ ¬ G307False w := by
-  simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1, ha.a1]
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reach := some .few
-    spreadLikely := False }
+    reach := some .few }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -61,7 +50,7 @@ namespace I2
 법원의 결론: 그 죄가 성립하지 않는다
 [s40] 원문: "원심판결에는 명예훼손죄와 모욕죄의 공연성에 관한 법리를 오해하여 필요한 심리를 다하지 않아 판결에 영향을 미친 잘못이 있다."
 
-이 판결이 스스로 세운 법리로 증명함: publicity_spread
+**미증명** (vocab_gap): -1과 같다. s31은 주관 요건에 관한 '단정하기 어렵다'이고 s38은 증거 부족이라 ¬spreadLikely로 옮기지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -69,24 +58,13 @@ structure Findings (w : World) : Prop where
   /-- [s30] 원문: "공소외 1 한 사람에게만 한 것이다" -/
   f1 : w.reach = some .few
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s31] 원문: "전파가능성에 대한 인식과 위험을 용인하는 내심의 의사에 기하여 이 사건 각 발언을 하였다고 단정하기 어렵다" -/
-  a1 : ¬ w.spreadLikely
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G311 w := by
-  simp [G311, Public, Eligible, hf.f1, ha.a1]
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reach := some .few
-    spreadLikely := False }
+    reach := some .few }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

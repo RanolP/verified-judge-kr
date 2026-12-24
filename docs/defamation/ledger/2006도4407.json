@@ -131,14 +131,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s12",
-     "quote": "공소외 1과",
-     "prop": "w.reach = some .few"
-    },
-    {
-     "name": "f2",
-     "src": "s19",
-     "quote": "공소외 1이 피해자에게 위와 같은 사실을 알림으로써",
+     "src": "s13",
+     "quote": "공소외 2에게 그 판시와 같이 피해자의 명예를 훼손하는 취지의 말을 한 사실",
      "prop": "w.reach = some .few"
     }
    ],
@@ -156,14 +150,15 @@
    },
    "goal": "¬ G307Fact w ∧ ¬ G307False w",
    "status": "proved",
-   "proof": "simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1, hf.f2, ha.a1]",
+   "proof": "simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1, ha.a1]",
    "doctrines_used": [
     "publicity_spread"
    ],
    "model": "reach := some .few\nspreadLikely := False",
    "same_case_doctrine": [
     "publicity_spread"
-   ]
+   ],
+   "note": "상대방은 s12·s13에 걸친 '공소외 1과 공소외 2'다(문장 분리). 원심 인정(s13)을 s19에서 수긍."
   }
  ]
 }

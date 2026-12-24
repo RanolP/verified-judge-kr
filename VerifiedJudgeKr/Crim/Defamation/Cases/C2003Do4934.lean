@@ -90,7 +90,7 @@ namespace I4
 법원의 결론: 그 죄가 성립하지 않는다
 [s75] 원문: "이와 같은 원심의 사실인정과 판단은 옳은 것으로 수긍이 가고, 거기에 채증법칙을 위배하여 사실을 오인하거나 전문진술을 기재한 조서의 증거능력 또는 명예훼손죄에서의 공연성에 관한 법리를 오해한 위법이 있다고 할 수 없다."
 
-이 판결이 스스로 세운 법리로 증명함: publicity_spread
+**미증명** (vocab_gap): s75의 판단은 '전파할 개연성이 있다고 보기에 부족하고 … 아무런 증거가 없다'는 증명의 부재다. 전파가능성의 증명 여부를 적는 술어가 없어 ¬spreadLikely로 바꾸지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -98,24 +98,13 @@ structure Findings (w : World) : Prop where
   /-- [s75] 원문: "공소외 7가 피고인으로부터 들은 말" -/
   f1 : w.reach = some .few
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s75] 원문: "타인에게 전파할 개연성이 있다고 보기에 부족" -/
-  a1 : ¬ w.spreadLikely
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G307Fact w := by
-  simp [G307Fact, Base, Core, Public, Eligible, Justified, hf.f1, ha.a1]
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reach := some .few
-    spreadLikely := False }
+    reach := some .few }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

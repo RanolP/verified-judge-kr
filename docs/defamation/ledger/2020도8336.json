@@ -251,28 +251,17 @@
      "prop": "w.reach = some .few"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s31",
-     "quote": "전파가능성에 대한 인식과 위험을 용인하는 내심의 의사에 기하여 이 사건 각 발언을 하였다고 단정하기 어렵다",
-     "prop": "¬ w.spreadLikely"
-    }
-   ],
+   "assessments": [],
    "conclusion": {
     "src": "s40",
     "quote": "원심판결에는 명예훼손죄와 모욕죄의 공연성에 관한 법리를 오해하여 필요한 심리를 다하지 않아 판결에 영향을 미친 잘못이 있다."
    },
-   "goal": "¬ G307Fact w ∧ ¬ G307False w",
-   "status": "proved",
-   "proof": "simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1, ha.a1]",
-   "doctrines_used": [
-    "publicity_spread"
-   ],
-   "model": "reach := some .few\nspreadLikely := False",
-   "same_case_doctrine": [
-    "publicity_spread"
-   ]
+   "status": "unproved",
+   "doctrines_used": [],
+   "model": "reach := some .few",
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "s31은 전파가능성의 인식·용인(주관)을 '단정하기 어렵다'고 한 판단이고, s38의 객관적 전파가능성은 증거 부족과 '높지 않다고 볼 여지'에 그친다. 둘 다 적는 술어가 없어 ¬spreadLikely로 옮기지 않았다."
   },
   {
    "id": "2020도8336-2",
@@ -288,28 +277,17 @@
      "prop": "w.reach = some .few"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s31",
-     "quote": "전파가능성에 대한 인식과 위험을 용인하는 내심의 의사에 기하여 이 사건 각 발언을 하였다고 단정하기 어렵다",
-     "prop": "¬ w.spreadLikely"
-    }
-   ],
+   "assessments": [],
    "conclusion": {
     "src": "s40",
     "quote": "원심판결에는 명예훼손죄와 모욕죄의 공연성에 관한 법리를 오해하여 필요한 심리를 다하지 않아 판결에 영향을 미친 잘못이 있다."
    },
-   "goal": "¬ G311 w",
-   "status": "proved",
-   "proof": "simp [G311, Public, Eligible, hf.f1, ha.a1]",
-   "doctrines_used": [
-    "publicity_spread"
-   ],
-   "model": "reach := some .few\nspreadLikely := False",
-   "same_case_doctrine": [
-    "publicity_spread"
-   ]
+   "status": "unproved",
+   "doctrines_used": [],
+   "model": "reach := some .few",
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "-1과 같다. s31은 주관 요건에 관한 '단정하기 어렵다'이고 s38은 증거 부족이라 ¬spreadLikely로 옮기지 않았다."
   }
  ]
 }

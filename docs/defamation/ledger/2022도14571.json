@@ -216,28 +216,17 @@
      "prop": "w.reach = some .few"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s26",
-     "quote": "전파할 이유나 가능성이 객관적으로 증명되었다고 보기 어렵다",
-     "prop": "¬ w.spreadLikely"
-    }
-   ],
+   "assessments": [],
    "conclusion": {
     "src": "s34",
     "quote": "그럼에도 원심은 판시와 같은 이유만으로, 피고인의 카카오톡 메시지 발송행위가 공연성을 비롯한 모욕죄의 범죄구성요건을 충족한다고 단정하였는바, 이러한 원심의 판단에는 모욕죄에 관한 법리를 오해함으로써 판결에 영향을 미친 잘못이 있다."
    },
-   "goal": "¬ G311 w",
-   "status": "proved",
-   "proof": "simp [G311, Public, Eligible, hf.f1, ha.a1]",
-   "doctrines_used": [
-    "publicity_spread"
-   ],
-   "model": "reach := some .few\nspreadLikely := False",
-   "same_case_doctrine": [
-    "publicity_spread"
-   ]
+   "status": "unproved",
+   "doctrines_used": [],
+   "model": "reach := some .few",
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "s26은 전파할 이유·가능성이 '객관적으로 증명되었다고 보기 어렵다', s30은 인식·용인을 '단정하기 어렵다'는 증명의 부재다. 이를 적는 술어가 없어 ¬spreadLikely로 바꾸지 않았다."
   }
  ]
 }

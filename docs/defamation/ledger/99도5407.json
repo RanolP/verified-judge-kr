@@ -150,6 +150,18 @@
      "src": "s14",
      "quote": "피해자의 명예 역시 훼손되었다고 보아야 할 것",
      "prop": "w.identified"
+    },
+    {
+     "name": "a4",
+     "src": "s14",
+     "quote": "3.19 동지회 소속 교사들에 대한 허위의 사실을 적시함으로써",
+     "prop": "w.factStated"
+    },
+    {
+     "name": "a5",
+     "src": "s14",
+     "quote": "3.19 동지회 소속 교사들 모두에 대한 명예가 훼손되었다",
+     "prop": "w.defames"
     }
    ],
    "conclusion": {
@@ -158,8 +170,8 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "'사실의 적시'와 '사회적 평가를 저하시킬 내용'을 말하는 구절이 없다(상고이유가 허위·인식, 공연성, 특정, 위법성뿐이다).",
-   "model": "reach := some .public\ntoldTo := some .journalist\nfalsityProven := True\nknewFalse := True\nidentified := True",
+   "unproved_reason": "유죄 목표에 필요한 고의(intent)와 사회상규 위배(¬socialNormOk)를 말하는 구절이 없다. s16은 지시를 받았다는 사정만으로 위법성이 없다고 할 수 없다고만 한다. 비방 목적·매체(제309조)도 없다.",
+   "model": "reach := some .public\ntoldTo := some .journalist\nfalsityProven := True\nknewFalse := True\nidentified := True\nfactStated := True\ndefames := True",
    "same_case_doctrine": []
   }
  ]

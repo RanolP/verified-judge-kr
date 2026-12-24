@@ -25,12 +25,10 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: publicity_spread
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "공소외 1과" -/
+  /-- [s13] 원문: "공소외 2에게 그 판시와 같이 피해자의 명예를 훼손하는 취지의 말을 한 사실" -/
   f1 : w.reach = some .few
-  /-- [s19] 원문: "공소외 1이 피해자에게 위와 같은 사실을 알림으로써" -/
-  f2 : w.reach = some .few
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,7 +36,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.spreadLikely
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G307Fact w ∧ ¬ G307False w := by
-  simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1, hf.f2, ha.a1]
+  simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -49,7 +47,7 @@ def model : World :=
     spreadLikely := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

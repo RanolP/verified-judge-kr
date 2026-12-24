@@ -212,7 +212,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "출판물 이용(신문·잡지·라디오 기타 출판물)과 표현이 직접 닿은 범위를 법원이 인정한 사실로 적은 구절이 없다(공소사실의 요지뿐이다).",
+   "unproved_reason": "제309조 목표에 필요한 매체(신문·잡지·라디오·기타 출판물)를 적은 인정 구절이 없다. s26은 '기자회견'에서 '공표'했다고만 한다. 제307조 목표에는 공연성 사실·특정·고의·사회상규 판단이, 제309조에는 특정·고의·공공의 이익(또는 특별한 악의)·사회상규 판단이 따로 필요한데 없다.",
    "model": "falsityProven := True\nmainPartTrue := False\nknewFalse := True\ndefames := True\nslanderPurpose := True",
    "same_case_doctrine": []
   }
