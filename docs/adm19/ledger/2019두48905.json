@@ -198,7 +198,7 @@
    "model": "act := some .dutyRateRule\nplaintiffExporter := some true",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "exact .dutyRateRule hf.f1 hf.f2",
+   "proof": "exact .noDirectEffect (.tariffRateRule hf.f1 hf.f2)",
    "same_case_doctrine": [
     "rate_rule"
    ]

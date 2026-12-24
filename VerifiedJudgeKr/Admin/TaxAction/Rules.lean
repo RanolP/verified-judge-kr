@@ -176,6 +176,14 @@ def SeparateUnits (w : World) : Prop :=
   w.withholdingCollection = some true ∧ w.first.objects ≠ [] ∧ w.second.objects ≠ [] ∧
     ∀ o ∈ w.first.objects, o ∉ w.second.objects
 
+/-! ## 그 자체로는 권리의무를 바꾸지 않는가 -/
+
+/-- 그 행위만으로는 원고의 권리의무가 바뀌지 않는다. -/
+inductive NoDirectEffect (w : World) : Prop where
+  /-- 관세는 수입물품에 부과하고(관세법 제14조) 납세의무자는 수입한 화주다(제19조 제1항). [법리 2019두48905]
+  덤핑방지관세의 물품·공급자·세율을 정한 부령(제51조)은 과세요건을 정할 뿐이어서 수출자에게는 직접 변동이 없다. -/
+  | tariffRateRule (ha : w.act = some .dutyRateRule) (hp : w.plaintiffExporter = some true)
+
 /-! ## 대상이 될 수 없는 근거 -/
 
 /-- 다투는 행위(청구 전부)가 항고소송의 대상이 될 수 없다. -/
@@ -211,9 +219,9 @@ inductive Barred (w : World) : Prop where
       (hd : ∀ d ∈ w.writeoffDates, 20000101 ≤ d)
   /-- [법리 2006두8464] 공매통지는 공매의 절차적 요건일 뿐 그 자체는 처분이 아니다. -/
   | auctionNotice (ha : w.act = some .auctionNotice)
-  /-- [법리 2005두15168] 다른 집행행위 없이 권리의무를 바꾸지 않는 일반적·추상적 법령은 대상이 아니다.
-  덤핑방지관세(관세법 제51조)는 수입 화주에 대한 부과처분으로 실현된다. -/
-  | dutyRateRule (ha : w.act = some .dutyRateRule) (hp : w.plaintiffExporter = some true)
+  /-- [법리 2005두15168] 다른 집행행위 없이 그 자체로 원고의 권리의무를 바꾸지 않는 일반적·추상적 법령은
+  대상이 아니다. 어떤 법령이 그런지는 `NoDirectEffect`가 따로 말한다. -/
+  | noDirectEffect (h : NoDirectEffect w)
 
 /-! ## 행위가 의무를 지우는가 -/
 

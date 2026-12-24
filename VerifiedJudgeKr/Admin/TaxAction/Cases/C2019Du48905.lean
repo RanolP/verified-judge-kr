@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.plaintiffExporter = some true
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact .dutyRateRule hf.f1 hf.f2
+  exact .noDirectEffect (.tariffRateRule hf.f1 hf.f2)
 
 #assert_no_extra_axioms holding
 

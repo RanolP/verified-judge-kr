@@ -765,9 +765,7 @@
    "status": "proved",
    "goal": "Barred w",
    "proof": "exact .noApplication hf.f1 hf.f2 hf.f3",
-   "same_case_doctrine": [
-    "refusal_needs_application"
-   ]
+   "same_case_doctrine": []
   },
   {
    "id": "2002두1878-2",

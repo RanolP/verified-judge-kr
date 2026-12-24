@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "증액갱정 결정" -/
   f2 : w.secondRaises = some true
 
-theorem holding (w : World) (hf : Findings w) : Reviewable w ∧ Raises w := by
-  exact ⟨.increase hf.f1 (.stated hf.f2), .stated hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : Reviewable w ∧ Barred { w with act := some (.determination .first) } := by
+  exact ⟨.increase hf.f1 (.stated hf.f2), .absorbed rfl (.stated hf.f2)⟩
 
 #assert_no_extra_axioms holding
 
