@@ -9,11 +9,6 @@ import VerifiedJudgeKr.Copyright.Infringement
 import VerifiedJudgeKr.Copyright.Laws
 import VerifiedJudgeKr.Copyright.Calibration
 import VerifiedJudgeKr.Copyright.Validation
-import VerifiedJudgeKr.PIT.IncomeClass
-import VerifiedJudgeKr.PIT.IncomeClassLaws
-import VerifiedJudgeKr.PIT.IncomeClassCalibration
-import VerifiedJudgeKr.PIT.IncomeClassValidation
-import VerifiedJudgeKr.PIT.IncomeClassHoldout
 import VerifiedJudgeKr.NTS.Substance
 import VerifiedJudgeKr.NTS.SubstanceLaws
 import VerifiedJudgeKr.NTS.SubstanceCalibration
@@ -160,3 +155,5 @@ import VerifiedJudgeKr.PIT.Estimate.Rules
 import VerifiedJudgeKr.PIT.Estimate.Cases
 import VerifiedJudgeKr.PIT.Withholding.Rules
 import VerifiedJudgeKr.PIT.Withholding.Cases
+import VerifiedJudgeKr.PIT.IncomeClass.Rules
+import VerifiedJudgeKr.PIT.IncomeClass.Cases
