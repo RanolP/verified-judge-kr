@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = .art55
   /-- [s8] 원문: "공장건설부지로 사용하게 하였음" -/
   f2 : w.deal = .provide
-  /-- [s9] 원문: "무상으로 임대" -/
+  /-- [s8] 원문: "임대차계약을 체결" -/
   f4 : w.income = .realEstateRent
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/

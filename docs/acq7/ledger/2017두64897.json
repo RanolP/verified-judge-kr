@@ -147,7 +147,7 @@
    "set": "validation",
    "old_expect": "notLiable",
    "old_note": "원고들은 잔금 미지급 상태에서 신탁계약과 승계계약으로 매수인 지위를 코람코자산신탁에 넘기고 매매계약에서 탈퇴하였고, 잔금은 신탁회사가 자기 명의로 지급하였으므로 잔금지급일 기준 사실상 취득자는 신탁회사이며, 내부적으로 원고들이 잔금을 부담했더라도 달리 볼 수 없고 3자간 등기명의신탁도 아니라는 원심을 지지하였다.",
-   "status": "proved",
+   "status": "unproved",
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s22",
@@ -165,20 +165,22 @@
      "src": "s10",
      "quote": "공동주택용지 매매계약",
      "prop": "w.cause = .sale"
-    },
-    {
-     "name": "f3",
-     "src": "s14",
-     "quote": "코람코자산신탁이 이 사건 매매계약상 매수인의 지위를 그대로 승계하는 내용의 권리의무승계계약",
-     "prop": "¬ w.buyerParty"
     }
    ],
-   "assessments": [],
-   "goal": "¬ ByPayment w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s18",
+     "quote": "원고들이 이 사건 토지에 관한 이 사건 매매계약상의 매수인 지위를 그대로 유지하고 있었다고 보기 어렵다",
+     "prop": "¬ w.buyerParty",
+     "note": "원심 판단. 대법원이 s22에서 수긍함. 3자간 등기명의신탁이라는 반론의 배척(s21)과 맞물려 있다."
+    }
+   ],
    "doctrines_used": [],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
    "model": "subject := .property\ncause := .sale",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "[순환] 다툼은 승계계약 뒤에도 원고들이 매수인 지위를 유지해 사실상 취득자인지이다(s18·s19·s21). ¬buyerParty는 그 판단이고 그것 하나로 ¬ByPayment가 정해진다. 2012두28414-1과 같은 기준."
   }
  ]
 }

@@ -127,14 +127,7 @@
     "src": "s17",
     "quote": "원심의 이러한 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s17",
-     "quote": "소외 4가 원고 1 농업회사법인의 법인등기부상 대표이사로 등재된 바 있다거나",
-     "prop": "w.position = some .unregisteredManager"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -143,17 +136,16 @@
      "prop": "¬ w.stakeQualified"
     }
    ],
-   "goal": "¬ Representative w",
    "doctrines_used": [
     "representative_strict"
    ],
-   "status": "proved",
-   "proof": "simp [Representative, hf.f1, ha.a1]",
-   "model": "position := some .unregisteredManager",
-   "note": "f1은 '등재되었다고 볼 증거가 없다'를 미등기로 옮긴 것이다.",
+   "status": "unproved",
+   "model": "",
    "same_case_doctrine": [
     "representative_strict"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "소외 4가 법인등기부상 대표이사가 아니라고 인정한 문장이 없다. s17은 \"등재된 바 있다거나 … 볼 증거가 없으므로\"라는 판단이고, 증거가 없다는 말을 미등기 사실로 바꾸지 않는다. 경영을 맡았다는 인정도 없다."
   }
  ]
 }

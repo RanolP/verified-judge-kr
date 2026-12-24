@@ -137,14 +137,7 @@
     "src": "s19",
     "quote": "원심의 이러한 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s17",
-     "quote": "이 사건 세금계산서는 위장거래 또는 가공거래에 기인한 것으로 보아야 하므로",
-     "prop": "Item.supplier ∈ w.differs ∨ w.supplied = some false"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -152,13 +145,20 @@
      "quote": "알지 못한 데에 과실이 없다거나 가공거래에 따른 매입가액 상당액이 실지비용으로 지출되었다는 점에 관한 원고 회사의 증명이 부족하다",
      "prop": "¬ w.noFaultRecognized",
      "note": "s17은 원심 판단이다. 대법원이 s19에서 그 판단을 수긍했다."
+    },
+    {
+     "name": "a2",
+     "src": "s17",
+     "quote": "이 사건 세금계산서는 위장거래 또는 가공거래에 기인한 것으로 보아야 하므로",
+     "prop": "Item.supplier ∈ w.differs ∨ w.supplied = some false",
+     "note": "원심이 \"그 판시와 같은 사정에 비추어 … 보아야 하므로\"라고 한 평가다(원자 사실은 판결문에 없음). 대법원이 s19에서 수긍함. 어느 쪽인지 가르지 않았으므로 둘 중 하나로 받는다."
     }
    ],
    "model": "supplied := some false",
-   "consistent_proof": "exact ⟨⟨Or.inr rfl⟩, ⟨by simp [model, World.base]⟩⟩",
+   "consistent_proof": "exact ⟨by simp [model, World.base], Or.inr rfl⟩",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "cases hf.f1 with\n| inl h => have h2 : FalseSupplier w := ⟨h, ha.a1⟩; simp [Barred, h2]\n| inr h => have h2 : NoSupply w := h; simp [Barred, h2]",
+   "proof": "cases ha.a2 with\n| inl h => have h2 : FalseSupplier w := ⟨h, ha.a1⟩; simp [Barred, h2]\n| inr h => have h2 : NoSupply w := h; simp [Barred, h2]",
    "doctrines_used": [
     "good_faith_supplier"
    ],

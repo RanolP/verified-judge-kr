@@ -1,0 +1,206 @@
+{
+ "area": "gift2",
+ "title": "증여세 과세대상: 포괄 정의와 개별 가액산정규정 (상속세및증여세법 제2조·제4조, 제39조~제42조 등)",
+ "lean_ns": "VJK.Gift.ScopeLedger",
+ "lean_dir": "VerifiedJudgeKr/Gift/Scope",
+ "rules_module": "VerifiedJudgeKr.Gift.Scope.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Charged w",
+   "¬ IncomeTaxBar w",
+   "¬ ReturnReliefPossible w",
+   "Charged w ∧ ¬ IncomeTaxBar w",
+   "Charged w ∧ ¬ ReturnReliefPossible w",
+   "¬ PracticeException w"
+  ],
+  "unlawful": [
+   "NotChargeable w",
+   "¬ Holds w .comprehensive",
+   "¬ Holds w .useOfService",
+   "¬ Holds w .cbOverAllot",
+   "¬ Holds w .listing"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ IncomeTaxBar w",
+  "¬ ReturnReliefPossible w",
+  "¬ Holds w .comprehensive",
+  "¬ Holds w .useOfService",
+  "¬ Holds w .cbOverAllot",
+  "¬ PracticeException w",
+  "¬ Holds w .listing"
+ ],
+ "conclusion_ko": {
+  "lawful": "과세할 수 있다(처분을 받아들인다)",
+  "unlawful": "과세할 수 없다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "presumptionRebutted",
+  "muchLower",
+  "onlyTaxPurpose",
+  "sameAsDirectGift",
+  "resellPurpose",
+  "justifiedByPractice",
+  "freeBenefit",
+  "graveBetrayal",
+  "contributionUnsettled",
+  "illegalPoliticalMoney"
+ ],
+ "rule_predicates": [
+  "CivilGift",
+  "NoEffectiveGift",
+  "NotTaxpayer",
+  "ReturnReliefPossible",
+  "IncomeTaxBar",
+  "AcquiredFromIssuer",
+  "CheapIssue",
+  "PracticeException",
+  "OverCharityLimit",
+  "OutsideIndividualLimit",
+  "Holds",
+  "Charged",
+  "NotChargeable",
+  "SpecificCorpOk",
+  "CbBenefit",
+  "LoanLargeEnough"
+ ],
+ "doctrines": {
+  "deposit_presumption": {
+   "text": "타인의 자금이 명의자 예금계좌에 입금되면 특별한 사정이 없는 한 증여로 추정한다",
+   "sources": [
+    "96누3272"
+   ]
+  },
+  "separate_property": {
+   "text": "부부 일방의 특유재산을 상대방에게 대가 없이 넘기면 특유재산 추정이 번복되지 않는 한 증여다",
+   "sources": [
+    "98두15177"
+   ]
+  },
+  "void_gift": {
+   "text": "무효이거나 증여가 아닌 취득에는 증여세를 물릴 수 없다",
+   "sources": [
+    "2010두27189",
+    "95누18383"
+   ]
+  },
+  "coheir_division": {
+   "text": "상속재산 협의분할로 취득한 재산은 다른 상속인의 증여가 아니다",
+   "sources": [
+    "2000두9731"
+   ]
+  },
+  "unincorporated": {
+   "text": "법인으로 보는 단체가 아닌 단체는 증여세 납세의무자가 아니다",
+   "sources": [
+    "2012두14897"
+   ]
+  },
+  "limit_loan": {
+   "text": "특수관계 없는 자 사이의 금전 대부 이익은 §2③으로 과세할 수 없다",
+   "sources": [
+    "2014두37924"
+   ]
+  },
+  "limit_specific_corp": {
+   "text": "결손금 없는 법인과의 거래로 주주가 얻은 이익은 §2③으로 과세할 수 없다",
+   "sources": [
+    "2013두13266"
+   ]
+  },
+  "limit_listing": {
+   "text": "발기인으로 인수한 주식의 상장이익은 §41의3의 한계 밖이라 §2③으로 과세할 수 없다",
+   "sources": [
+    "2015두40941",
+    "2015두41821"
+   ]
+  },
+  "limit_cb_unrelated": {
+   "text": "최대주주의 특수관계인이 아닌 자의 전환사채 이익은 §4①6호로 과세할 수 없다",
+   "sources": [
+    "2020두53224"
+   ]
+  },
+  "limit_cb_source": {
+   "text": "발행법인·인수인이 아닌 자에게서 취득한 신주인수권의 이익은 특수관계 없으면 §4①6호로 과세할 수 없다",
+   "sources": [
+    "2021두44951",
+    "2022두62208"
+   ]
+  },
+  "underwriter_meaning": {
+   "text": "인수인은 발행법인을 위해 제3자에게 청약을 권유해 취득시킬 목적으로 증권을 취득하는 자다",
+   "sources": [
+    "2018두33449"
+   ]
+  },
+  "recon_requirement": {
+   "text": "§2④(§4의2) 재구성은 거래형식이 처음부터 조세회피 수단에 불과해 직접 증여와 같이 평가될 때 한다(목적·경위·다른 합리적 이유·시간 간격·위험부담을 종합)",
+   "sources": [
+    "2015두3270",
+    "2015두46963"
+   ]
+  },
+  "art42_independent": {
+   "text": "§42①3은 §40①의 요건을 갖추지 못해도 적용할 수 있다",
+   "sources": [
+    "2018두65538",
+    "2022두51567"
+   ]
+  },
+  "unconstitutional_division": {
+   "text": "재산분할 초과부분에 증여세를 물리는 구 상속세법 §29의2①1호 부분은 위헌이다(헌재 96헌바14)",
+   "sources": [
+    "헌재 96헌바14"
+   ]
+  },
+  "loan_not_service": {
+   "text": "금전 무상대여 이익은 용역의 무상제공 이익(§42①2)이 아니다",
+   "sources": [
+    "2014두37924"
+   ]
+  },
+  "good_faith": {
+   "text": "납세자의 신의칙 위반은 심한 배신행위에 기인한 때에만 인정한다",
+   "sources": [
+    "95누18383"
+   ]
+  },
+  "unsettled_contribution": {
+   "text": "건축비 실제 출자액을 확정할 수 없는 단계에서는 증여 여부도 단정할 수 없다",
+   "sources": [
+    "96누5032"
+   ]
+  },
+  "return_after_year": {
+   "text": "증여받은 재산을 증여일부터 1년 뒤에 반환하면 증여세 부과대상이다(구 상속세법 §29의2)",
+   "sources": [
+    "2001두10295"
+   ]
+  },
+  "income_tax_recipient_only": {
+   "text": "수증자가 아닌 자에게 물리는 양도소득세는 증여세와의 중복 적용을 막지 않는다",
+   "sources": [
+    "98두11830"
+   ]
+  },
+  "relatedness_at_conversion": {
+   "text": "전환사채를 주식으로 전환할 당시 특수관계가 있으면 '특수관계인이 아닌 자 간의 거래'가 아니어서 §42③을 적용하지 않는다",
+   "sources": [
+    "2018두65538"
+   ]
+  },
+  "money_return_political": {
+   "text": "불법정치자금에 증여세를 물리는 때에도 상증세법 §31④의 '금전 제외' 괄호가 적용되어 반환해도 과세한다",
+   "sources": [
+    "2013두7384"
+   ]
+  }
+ },
+ "statutes": []
+}

@@ -271,7 +271,7 @@
   "copyright": {
    "lean_dir": "VerifiedJudgeKr/Copyright",
    "rules_module": "VerifiedJudgeKr.Copyright.Rules",
-   "lean_ns": "VJK.Copyright",
+   "lean_ns": "VJK.Copyright.Ledger",
    "legacy_lean": [
     "VerifiedJudgeKr/Copyright/Calibration.lean",
     "VerifiedJudgeKr/Copyright/Infringement.lean",
@@ -343,7 +343,7 @@
   "gift2": {
    "lean_dir": "VerifiedJudgeKr/Gift/Scope",
    "rules_module": "VerifiedJudgeKr.Gift.Scope.Rules",
-   "lean_ns": "VJK.Gift.Scope",
+   "lean_ns": "VJK.Gift.ScopeLedger",
    "legacy_lean": [
     "VerifiedJudgeKr/Gift/Scope.lean",
     "VerifiedJudgeKr/Gift/ScopeCalibration.lean",

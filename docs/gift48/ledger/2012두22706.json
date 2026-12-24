@@ -213,22 +213,20 @@
      "src": "s12",
      "quote": "원고들이 이 사건 주식의 존재를 몰랐다는 사정",
      "prop": "w.excuse = some .unawareOfAsset"
-    },
-    {
-     "name": "f4",
-     "src": "s12",
-     "quote": "공익신탁을 인수하였다고 볼 만한 자료가 없",
-     "prop": "w.trustPermit = some false"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "goal": "¬ (TimelyRoute w ∨ TrustRoute w)",
-   "proof": "intro h\nrcases h with ⟨i, p, hi, hp, hd⟩ | h\n· rw [hf.f1] at hi; cases hi\n  rw [hf.f2] at hp; cases hp\n  rcases hd with hd | hd\n  · exact absurd hd (by decide)\n  · rw [hf.f3] at hd; cases hd\n· unfold TrustRoute at h; rw [hf.f4] at h; cases h",
-   "model": "inheritanceDate := some 20090422\nperformDate := some 20100227\nexcuse := some .unawareOfAsset\ntrustPermit := some false",
+   "status": "unproved",
+   "model": "inheritanceDate := some 20090422\nperformDate := some 20100227\nexcuse := some .unawareOfAsset",
    "same_case_doctrine": [
     "unawareness_no_excuse"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "공익신탁이 아니라는 인정 사실이 없다. s12는 \"허가를 얻어 공익신탁을 인수하였다고 볼 만한 자료가 없\"다는 판단이다. 법원의 다른 근거는 s15(절차 이행만 위임한 법률관계는 공익신탁이 아니다)와 s11의 위임 사실인데, 규칙의 TrustRoute는 주무관청 허가만 요건으로 하고 위임만 한 관계를 담지 않는다.",
+   "partial": {
+    "goal": "¬ TimelyRoute w",
+    "proof": "intro h\nrcases h with ⟨i, p, hi, hp, hd⟩\nrw [hf.f1] at hi; cases hi\nrw [hf.f2] at hp; cases hp\nrcases hd with hd | hd\n· exact absurd hd (by decide)\n· rw [hf.f3] at hd; cases hd\n"
+   }
   }
  ]
 }
