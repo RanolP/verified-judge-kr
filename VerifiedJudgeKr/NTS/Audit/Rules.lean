@@ -67,6 +67,8 @@ inductive ReauditGround
   | taxData
   /-- [법리] 당초 과세처분의 오류를 경정하는 데 불과하다는 특별한 사정(2016두55421). -/
   | mereCorrection
+  /-- [법리] 당초 조사 때 모든 항목을 조사하는 것이 무리였다는 특별한 사정(2014두12062). -/
+  | partialFirst
   /-- 판결이 "각 호의 예외"를 묶어 말한 경우. -/
   | anyStatutory
   deriving Repr, DecidableEq
