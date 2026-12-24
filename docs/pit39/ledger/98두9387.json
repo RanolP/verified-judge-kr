@@ -136,10 +136,13 @@
     "proof": "exact Ref.penalty _ hf.f1 hf.f2"
    },
    "doctrines_used": [
-    "uncollectible"
+    "uncollectible",
+    "penaltyConfirmed"
    ],
    "model": "item := Item.penalty\nbreach := some 19911205",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "penaltyConfirmed"
+   ]
   }
  ]
 }

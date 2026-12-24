@@ -114,13 +114,19 @@ inductive Ref (w : World) : Date → Prop
   | goods (d) (hi : w.item = .goods) (h : w.delivered = some d) : Ref w d
   /-- 시행령 제48조 11호: 자산 매매는 청산일, 청산 전 등기·사용수익하면 그 날. -/
   | bizPaid (d) (hi : w.item = .bizAsset) (h : w.paid = some d) : Ref w d
-  | bizFirst (d) (hi : w.item = .bizAsset) (h : w.registered = some d ∨ w.used = some d) (hf : w.firstEvent d) :
+  | bizFirst (d) (hi : w.item = .bizAsset) (h : w.registered = some d) (hf : w.firstEvent d) : Ref w d
+  /-- 구 시행령 제57조④10호(1995년까지): 청산 전 인도일. -/
+  | bizDelivered (d) (hi : w.item = .bizAsset) (h : w.delivered = some d) (hf : w.firstEvent d)
+      (hv : d < 19960101) : Ref w d
+  /-- 대통령령 제14467호(1996)부터: 청산 전 사용수익일. -/
+  | bizUsed (d) (hi : w.item = .bizAsset) (h : w.used = some d) (hf : w.firstEvent d) (hv : 19960101 ≤ d) :
       Ref w d
   /-- 시행령 제48조 10호의4 가: 지급일이 정해진 임대료는 그 날. -/
   | rent (d) (hi : w.item = .rent) (h : w.dueDate = some d) : Ref w d
   /-- 시행령 제48조 10호의4 나: 지급일이 정해지지 않은 임대료는 지급을 받은 날. -/
   | rentReceived (d) (hi : w.item = .rent) (hq : w.dueDate = none) (h : w.received = some d) : Ref w d
-  /-- 시행령 제45조 9의2호: 비영업대금 이익은 약정 이자지급일. -/
+  /-- 시행령 제45조 9의2호(대통령령 제15191호, 1997 신설): 비영업대금 이익은 약정 이자지급일.
+  1996년까지의 조문 근거는 확인하지 못해 가정으로 본다. -/
   | interestDue (d) (hi : w.item = .loanInterest) (h : w.dueDate = some d) : Ref w d
   /-- 같은 호 단서: 약정이 없거나 약정일 전에 받으면 지급일. 여기서는 받은 날이 약정일 전인 경우. -/
   | interestEarly (d q) (hi : w.item = .loanInterest) (h : w.received = some d) (hq : w.dueDate = some q)
@@ -131,17 +137,24 @@ inductive Ref (w : World) : Date → Prop
   | discount (d) (hi : w.item = .discount) (h : w.noteDue = some d) : Ref w d
   /-- 시행령 제48조 5호: 용역 완료일·인도일. -/
   | service (d) (hi : w.item = .service) (h : w.completed = some d) : Ref w d
-  /-- 시행령 제48조 8호: 인적용역 대가를 받기로 한 날 또는 완료일 중 빠른 날. -/
+  -- 인적용역은 문언이 세 번 바뀌었다. 과세기간 대신 기준일 `d`로 판을 고른다(`rules_notes.md`).
+  /-- 구 시행령 제57조④7호, 구 시행령 제48조 8호(1998년까지): 약정에 의한 대가 지급일.
+  약정이 없을 때의 완료일은 `personalDone`이며 약정의 부존재는 요구하지 않는다. -/
+  | personalAgreed (d) (hi : w.item = .personal) (h : w.dueDate = some d) (hv : d < 19990101) : Ref w d
+  /-- 시행령 제48조 8호(대통령령 제17825호, 2003부터): 지급받기로 한 날과 완료일 중 빠른 날이 지급일. -/
   | personalDue (d c) (hi : w.item = .personal) (h : w.dueDate = some d) (hc : w.completed = some c)
-      (hle : d ≤ c) : Ref w d
-  | personalDone (d) (hi : w.item = .personal) (h : w.completed = some d) (hf : w.firstEvent d) : Ref w d
+      (hle : d ≤ c) (hv : 20030101 ≤ d) : Ref w d
+  /-- 완료일. 2002년까지는 그대로, 2003년부터는 지급받기로 한 날보다 이르다는 판단이 필요하다. -/
+  | personalDone (d) (hi : w.item = .personal) (h : w.completed = some d)
+      (hf : d < 20030101 ∨ w.firstEvent d) : Ref w d
   /-- 시행령 제49조①3호: 인정상여는 해당 사업연도 중 근로를 제공한 날. -/
   | deemedBonus (d) (hi : w.item = .deemedBonus) (h : w.worked = some d) : Ref w d
   /-- 시행령 제46조 4호: 의제배당은 주식 소각 등 결정일. -/
   | deemedDividend (d) (hi : w.item = .deemedDividend) (h : w.resolved = some d) : Ref w d
   /-- [법리 optionExercise] 주식매수선택권은 행사한 때 소득이 확정. -/
   | stockOption (d) (hi : w.item = .stockOption) (h : w.exercised = some d) : Ref w d
-  /-- 시행령 제50조①1의2호: 위약·해약이 확정된 날. -/
+  /-- 시행령 제50조①1의2호(대통령령 제23588호, 2012 신설): 위약·해약이 확정된 날.
+  그 전의 과세기간은 [법리 penaltyConfirmed]. -/
   | penalty (d) (hi : w.item = .penalty) (h : w.breach = some d) : Ref w d
   /-- 법 제39조① 권리확정주의, [법리 exercisable]. -/
   | claim (d) (hi : w.item = .claim) (h : w.claimDate = some d) (hb : ¬ w.legalBar) : Ref w d

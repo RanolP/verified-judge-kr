@@ -170,10 +170,13 @@ def FyBefore (w : World) (d : Date) : Prop := ∃ s, w.yStart = some s ∧ s < d
 inductive Ref (w : World) : Date → Prop
   /-- 구법 제17조②(~1998 개정 전 시행령 제36조①1호), 시행령 제68조①1호: 상품 등은 인도한 날. -/
   | goods (d) (hi : w.item = .goods) (h : w.delivered = some d) : Ref w d
-  /-- 구법 제17조② 단서(1993년 이전 판매분), 시행규칙 제14조: 인도 전이라도 인도할 수 있는 상태가 된 날. -/
-  | goodsReady (d) (hi : w.item = .goods) (h : w.deliverable = some d) (hv : FyBefore w 19940101) : Ref w d
-  /-- 구법 제17조③(1982. 12. 21. 개정 전), 1982년 이전 개시 사업연도: 계약금 외 대금 일부 영수일. -/
-  | assetPart (d) (hi : w.item = .asset) (h : w.partPaid = some d) (hv : FyBefore w 19830101) : Ref w d
+  /-- 구법 제17조② 단서: 인도 전이라도 인도할 수 있는 상태가 된 날. 단서를 지운 법률 제4664호는 부칙 제3조로
+  1994. 1. 1. 이후 판매분부터 적용하므로, 사업연도가 아니라 거래 날짜(여기서는 `d`)로 끊는다. -/
+  | goodsReady (d) (hi : w.item = .goods) (h : w.deliverable = some d) (hv : d < 19940101) : Ref w d
+  /-- 구법 제17조③(법률 제1964호~제3473호): 1968. 1. 1. 이후 종료하고 1983. 1. 1. 전에 개시한 사업연도는
+  계약금 외 대금 일부 영수일. -/
+  | assetPart (d) (hi : w.item = .asset) (h : w.partPaid = some d) (he : ∃ e, w.yEnd = some e ∧ 19680101 ≤ e)
+      (hv : FyBefore w 19830101) : Ref w d
   /-- 구법 제17조③(법률 제3577호, 1983~1985)과 [법리 earlierOfTwo]: 청산일과 이전등기일 중 먼저 이행된 날. -/
   | assetPaid83 (d r) (hi : w.item = .asset) (h : w.paid = some d) (hr : w.registered = some r) (hle : d ≤ r)
       (hv : FyFrom w 19830101) (hu : FyBefore w 19860101) : Ref w d
@@ -182,10 +185,15 @@ inductive Ref (w : World) : Date → Prop
   /-- 구법 제17조③(1986~1994), 구 시행령 제36조①2호(1995~1998), 시행령 제68조①(3호): 대금 청산일.
   청산 전 등기·인도 단서의 부존재는 요구하지 않는다. -/
   | assetPaid (d) (hi : w.item = .asset) (h : w.paid = some d) (hv : FyFrom w 19860101) : Ref w d
-  /-- 같은 조항 단서: 청산 전에 이전등기·인도·사용수익한 날(가장 먼저라는 판단). -/
-  | assetFirst (d) (hi : w.item = .asset)
-      (h : w.registered = some d ∨ w.delivered = some d ∨ w.used = some d)
-      (hf : w.firstEvent d) (hv : FyFrom w 19830101) : Ref w d
+  /-- 청산 전 이전등기(가장 먼저라는 판단). 구법 제17조③(1983~1994), 구 시행령 제36조①2호, 시행령 제68조①. -/
+  | assetFirst (d) (hi : w.item = .asset) (h : w.registered = some d) (hf : w.firstEvent d)
+      (hv : FyFrom w 19830101) : Ref w d
+  /-- 청산 전 인도. 인도 단서는 법률 제3794호(1986. 1. 1. 이후 개시 사업연도)부터다. -/
+  | assetDelivered (d) (hi : w.item = .asset) (h : w.delivered = some d) (hf : w.firstEvent d)
+      (hv : FyFrom w 19860101) : Ref w d
+  /-- 청산 전 사용수익. 시행령 제68조①(대통령령 제15970호, 1999. 1. 1.)부터다. -/
+  | assetUsed (d) (hi : w.item = .asset) (h : w.used = some d) (hf : w.firstEvent d)
+      (hv : FyFrom w 19990101) : Ref w d
   /-- 구법 제17조④(~1994), 구 시행령 제36조①3호, 시행령 제68조①(4호): 수탁자의 매매일. -/
   | consign (d) (hi : w.item = .consign) (h : w.consignSold = some d) : Ref w d
   /-- 구법 제17조⑤(~1994), 구 시행령 제36조①4호, 시행령 제71조①1호: 계약상 지급일. -/
@@ -204,14 +212,15 @@ inductive Ref (w : World) : Date → Prop
   /-- 구법 제17조⑨(~1994), 시행령 제70조①1호 단서·③(1999~): 금융기관은 실제 수입일. -/
   | finInterest (d) (hi : w.item = .finInterest) (h : w.received = some d) : Ref w d
   /-- 법 제40조①, 시행령 제69조①(1999~2010 원칙): 용역 완료일·인도일. -/
-  -- 2010. 12. 30.이 속하는 사업연도부터는 진행률 원칙이므로, 그 뒤까지 이어지는 사업연도는 제외한다.
+  -- 2010. 12. 30.이 속하는 사업연도부터는 진행률 원칙이므로, 종료일이 그 전인 사업연도에만 쓴다.
   | service (d) (hi : w.item = .service) (h : w.completed = some d)
-      (hu : ¬ ∃ e, w.yEnd = some e ∧ 20101230 ≤ e) : Ref w d
+      (hu : ∃ e, w.yEnd = some e ∧ e < 20101230) : Ref w d
   /-- 구법 제17조⑧, 구 시행령 제36조①7호, 시행령 제69조: 작업진행률 기준(수행한 사업연도).
   계약기간 요건은 `progress` 유형 선택에 담는다. -/
   | progress (d) (hi : w.item = .progress) (h : w.worked = some d) : Ref w d
-  /-- 위 조항 단서: 작업진행률을 계산할 수 없으면 인도일. -/
-  | progressDelivered (d) (hi : w.item = .progress) (h : w.completed = some d) (hu : w.progressUnknown) : Ref w d
+  /-- 작업진행률을 계산할 수 없으면 인도일. 구 시행령 제36조①7호 단서(대통령령 제15192호, 1997)부터다. -/
+  | progressDelivered (d) (hi : w.item = .progress) (h : w.completed = some d) (hu : w.progressUnknown)
+      (hv : FyFrom w 19970101) : Ref w d
   /-- [법리 extinctLoss] 법률상 소멸한 채권의 대손은 소멸한 사업연도의 손금. 몰수로 잃은 자산도 구법 제17조①의
   "손금이 확정된 날"로 같이 다룬다. -/
   | lossExtinct (d) (hi : w.item = .lossExtinct) (h : w.extinct = some d) : Ref w d

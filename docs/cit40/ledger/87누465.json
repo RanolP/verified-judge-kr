@@ -194,7 +194,9 @@
     "writeOffLoss"
    ],
    "model": "item := Item.lossClaim\nyStart := some 19830701\nyEnd := some 19840630\ndisp := false\nwrittenOff := some 19840630",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "writeOffLoss"
+   ]
   }
  ]
 }
