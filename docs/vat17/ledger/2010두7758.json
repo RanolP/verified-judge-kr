@@ -207,7 +207,9 @@
    "doctrines_used": [
     "chain_bar"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "chain_bar"
+   ]
   },
   {
    "id": "2010두7758-3",
@@ -234,7 +236,9 @@
    "doctrines_used": [
     "chain_bar"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "chain_bar"
+   ]
   }
  ]
 }
