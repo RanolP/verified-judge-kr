@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세(원천징수 포함)가 적법하다
 [s13] 원문: "원심의 이러한 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: interest_substance
+**미증명** (other): 법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 유산스 이자가 차입금 이자인지 물품 대가의 일부인지가 쟁점이고, "거래의 실질이 자금차입"이라는 판단을 받으면 그것만으로 이자소득이 된다. 그 판단을 원자 사실에서 끌어내는 법리는 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -36,12 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "형식상 중계무역의 외관을 띤 자금차입 거래행위에 불과하다" -/
   a1 : w.loanInSubstance
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Source .territorial w := by
-  simp only [Source, hf.f2, InterestSource]
-  exact ⟨hf.f1, Or.inr ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

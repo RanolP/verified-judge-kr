@@ -345,10 +345,13 @@
     "src": "s35",
     "quote": "원심판단에는 구 법인세법 제91조 제1항, 제93조의 국내원천소득의 구분"
    },
-   "status": "proved",
-   "goal": "¬ Taxable .factualUse w",
-   "proof": "refine not_taxable_of_source ?_\nsimp [Source, hf.f3, TransportSource, hf.f1, hf.f2]",
-   "note": "매출 전부를 국내원천으로 본 과세가 대상이다. (차)목 기타소득으로도 전부를 원천으로 볼 수 없다는 법리(s26)는 asserted가 선박운송이라 theorem에 담지 않았다.",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "원심은 매출 전부를 (차)목 기타소득으로 보았고 대법원은 그 근거로도 전부를 국내원천으로 볼 수 없다고 했다. 규칙에는 국제운송업 소득이 (차)목에 들지 않는다는 법리가 없어, 선박운송 구분만으로 증명하면 그 다툼 없이 성립한다. partial은 제5호 경로만 부정한다.",
+   "partial": {
+    "goal": "¬ TransportSource w",
+    "proof": "simp [TransportSource, hf.f1, hf.f2]"
+   },
    "same_case_doctrine": []
   }
  ]
