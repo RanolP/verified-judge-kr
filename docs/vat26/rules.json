@@ -1,0 +1,74 @@
+{
+ "area": "vat26",
+ "title": "부가가치세 면세 (구 부가가치세법 제12조, 현행 제26조·제27조)",
+ "lean_ns": "VJK.VAT.Exempt",
+ "lean_dir": "VerifiedJudgeKr/VAT/Exempt",
+ "rules_module": "VerifiedJudgeKr.VAT.Exempt.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "exempt": [
+   "Exempt w"
+  ],
+  "taxable": [
+   "¬ AdmissionService w",
+   "¬ IncidentalExempt w",
+   "¬ CoreFinance w ∧ ¬ Incidental w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ AdmissionService w",
+  "¬ IncidentalExempt w",
+  "¬ CoreFinance w ∧ ¬ Incidental w"
+ ],
+ "conclusion_ko": {
+  "exempt": "면세 대상이다",
+  "taxable": "면세 대상이 아니다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "customarilyIncidental",
+  "necessarilyIncidental",
+  "byproductOfMain"
+ ],
+ "rule_predicates": [
+  "CarFerry",
+  "TransportExempt",
+  "CoreFinance",
+  "AdmissionService",
+  "Incidental",
+  "MainExempt",
+  "IncidentalExempt",
+  "Exempt"
+ ],
+ "doctrines": {
+  "incidentalOwnMain": {
+   "text": "부수 재화·용역의 면세는 주된 면세 재화·용역을 공급하는 사업자 자신의 거래에 한한다",
+   "sources": [
+    "2000두7131",
+    "2001두4849"
+   ]
+  },
+  "carFerry": {
+   "text": "'자동차운송겸용여객선'은 차량 탑재구역이 구분되어 승객 출입이 제한되고 원거리를 대량수송 목적으로 운항하는 카페리선 형태를 말한다",
+   "sources": [
+    "2001두10011"
+   ]
+  },
+  "coreInsurance": {
+   "text": "면세 보험업은 보험의 본질적 요소가 포함된 본래의 의미의 보험업이고, 관련·부수 업무를 제3자가 독립하여 하는 것은 들지 않는다",
+   "sources": [
+    "98두1192",
+    "2001두9370"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/부가가치세법/법률/제12조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제3조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제31조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제33조/index.tsv"
+ ]
+}
