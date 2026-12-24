@@ -353,10 +353,6 @@ def ForfeitureIsPayment (w : World) : Prop :=
 
 /-! ## 조세조약 -/
 
-/-- 한·미 조세조약은 법인(corporation)과 파트너십을 구분한다. 제12조 제2항 (b)의 법인은 법형식이 법인이어야 한다
-(미국 조세목적상 법인으로 취급되는 단체라는 예외는 별도이며 여기서 부정하지 않는다). -/
-def NotCorporationByForm (w : World) : Prop := w.payeeForm = some .limitedPartnership
-
 /-- [법리: transparent_resident] 구성원이 납세의무를 지는 단체는 그 범위에서 그 나라 거주자다. 한·미 조세조약
 제3조 제1항 (b)호 (ii)목. 과세가 실제로 되었는지는 보지 않는다. -/
 def UsResidentToMembersExtent (w : World) : Prop :=

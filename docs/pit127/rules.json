@@ -18,7 +18,6 @@
    "PayerOfIncome w",
    "NoticeDefectNotInherited w",
    "¬ Excused w",
-   "NotCorporationByForm w",
    "GuarantorInterestDomestic w ∧ PayerOfIncome w",
    "SellerMustWithhold w",
    "ThinCapDutyArisen w",
@@ -63,7 +62,6 @@
   "PayerOfIncome w",
   "NoticeDefectNotInherited w",
   "¬ Excused w",
-  "NotCorporationByForm w",
   "SellerMustWithhold w",
   "ThinCapDutyArisen w",
   "ForfeitureIsPayment w",
@@ -135,7 +133,6 @@
   "NoSeparateInterestWithholding",
   "NonMemberShareAtDomesticRate",
   "NotAssetUseBenefit",
-  "NotCorporationByForm",
   "NotIncomePayment",
   "NotVoidedByLaterPayment",
   "NoticeDefectNotInherited",
@@ -156,7 +153,8 @@
   "own_obligation": {
    "text": "원천징수의무자인 지급자는 계약 등에 의하여 자신의 채무이행으로 소득금액을 실제 지급하는 자다",
    "sources": [
-    "2006두7904"
+    "2006두7904",
+    "2011두8246"
    ]
   },
   "omitted_sales": {
