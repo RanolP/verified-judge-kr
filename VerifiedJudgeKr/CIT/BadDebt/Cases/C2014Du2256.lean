@@ -25,16 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: relation_time
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s30] 원문: "2005. 5. 10. 에어미디어의 발행주식 49.99%를 매도함으로써 원고가 이 사건 전환사채를 매도할 당시에는 원고와 에어미디어의 특수관계가 이미 소멸하였으므로" -/
-  f1 : w.relationEnded = some 20050510
   /-- [s19] 원문: "2008. 3. 14. 이 사건 전환사채를 디아이 등에게" -/
   f2 : w.eventDate = some 20080314
 
-theorem holding (w : World) (hf : Findings w) : ¬ AdvanceExcluded w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s30] 원문: "2005. 5. 10. 에어미디어의 발행주식 49.99%를 매도함으로써 원고가 이 사건 전환사채를 매도할 당시에는 원고와 에어미디어의 특수관계가 이미 소멸하였으므로" -/
+  a1 : w.relationEnded = some 20050510
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ AdvanceExcluded w := by
   intro h
-  exact h.1.2 ⟨20050510, 20080314, hf.f1, hf.f2, by decide⟩
+  exact h.1.2 ⟨20050510, 20080314, ha.a1, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,8 +47,8 @@ def model : World :=
     relationEnded := some 20050510
     eventDate := some 20080314 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

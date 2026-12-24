@@ -22,31 +22,20 @@ namespace I2
 법원의 결론: 처분(과세)을 위법하다고 보았다
 [s17] 원문: "원심의 이러한 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: representative_strict
+**미증명** (no_facts): 소외 4가 법인등기부상 대표이사가 아니라고 인정한 문장이 없다. s17은 "등재된 바 있다거나 … 볼 증거가 없으므로"라는 판단이고, 증거가 없다는 말을 미등기 사실로 바꾸지 않는다. 경영을 맡았다는 인정도 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "소외 4가 원고 1 농업회사법인의 법인등기부상 대표이사로 등재된 바 있다거나" -/
-  f1 : w.position = some .unregisteredManager
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "주주 등인 임원으로서의 요건을 구비하였다고 볼 증거가 없으므로" -/
   a1 : ¬ w.stakeQualified
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Representative w := by
-  simp [Representative, hf.f1, ha.a1]
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  { World.base with
-    position := some .unregisteredManager }
+  World.base
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

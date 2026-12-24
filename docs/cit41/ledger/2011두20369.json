@@ -94,12 +94,6 @@
      "src": "s11",
      "quote": "포괄적 주식교환을 통하여 취득한 이 사건 포합주식",
      "prop": "w.method = .exchange"
-    },
-    {
-     "name": "f2",
-     "src": "s11",
-     "quote": "원고 주식의 시가에 의하여 합병대가에 가산할 이 사건 포합주식의 취득가액을 산정하여야 한다는 피고의 주장",
-     "prop": "w.officeBasis = some .givenMarketValue"
     }
    ],
    "assessments": [],
@@ -107,12 +101,15 @@
     "src": "s11",
     "quote": "피고의 주장을 배척한 것은 정당한 것으로 수긍이 가고"
    },
-   "status": "proved",
-   "goal": "OfficeWrong w",
-   "proof": "exact ⟨fun h => by simp [hf.f1] at h, .givenMarketValue, .marketValue, hf.f2, by simp [basis, hf.f1], by decide⟩",
-   "model": "method := .exchange\nofficeBasis := some .givenMarketValue",
-   "note": "officeBasis는 처분을 지탱하려는 피고의 주장이다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "method := .exchange",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "처분이 어떤 측정치를 썼는지 인정한 문장이 없다. s11의 \"원고 주식의 시가에 의하여\"는 원심이 배척한 피고의 주장이다.",
+   "partial": {
+    "goal": "basis w = some .marketValue",
+    "proof": "simp [basis, hf.f1]\n"
+   }
   }
  ]
 }

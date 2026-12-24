@@ -97,15 +97,9 @@
      "prop": "w.deal = .provide"
     },
     {
-     "name": "f3",
-     "src": "s8",
-     "quote": "1980.6.30에 이르러 비로소 지급받은 사실",
-     "prop": "w.price = 0"
-    },
-    {
      "name": "f4",
-     "src": "s9",
-     "quote": "무상으로 임대",
+     "src": "s8",
+     "quote": "임대차계약을 체결",
      "prop": "w.income = .realEstateRent"
     }
    ],
@@ -115,6 +109,13 @@
      "src": "s8",
      "quote": "특수관계에 있는 소외 고려산업주식회사",
      "prop": "w.relatedFound"
+    },
+    {
+     "name": "a2",
+     "src": "s9",
+     "quote": "결국 무상으로 임대한 셈",
+     "prop": "w.price = 0",
+     "note": "임차보증금 1억 원을 받기로 한 임대차(s8)를 지급받을 때까지 무상으로 본 것은 이 법원의 평가다."
     }
    ],
    "doctrines_used": [],
@@ -125,7 +126,7 @@
    },
    "status": "proved",
    "goal": "Denied w",
-   "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1)), by simp [TypeMet, hf.f2, hf.f3]⟩",
+   "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1)), by simp [TypeMet, hf.f2, ha.a2]⟩",
    "same_case_doctrine": []
   }
  ]
