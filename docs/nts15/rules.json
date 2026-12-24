@@ -16,7 +16,7 @@
   "notViolated": "원칙 위반이 아니다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
- "weak_goals": [],
+ "weak_goals": ["¬ AuthorityBreach w", "¬ PracticeBreach w", "¬ RetroBreach w", "¬ TaxpayerBreach w"],
  "whole_text_fields": [],
  "evaluative": ["expressesView", "noFault", "contraryDisposition", "circumstancesChanged", "showsIntent",
   "acceptedBy", "longNonTaxation", "correctedBefore", "contraryToPractice", "contradictory", "severe",
