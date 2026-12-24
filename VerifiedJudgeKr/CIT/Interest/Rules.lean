@@ -104,9 +104,11 @@ structure World where
   -- 주식
   /-- 주식의 세무상 장부가액. -/
   bookValue : Option Int
+  /-- 주식을 무상으로(대가 지급 없이) 취득했다. -/
+  freeShare : Bool
   -- 차입금
-  /-- 특정 금융기관 등 특정인을 상대로 발행(사모)해 조달했다. -/
-  privatePlacement : Bool
+  /-- 특정 금융기관 등 특정인으로부터 차용하거나 특정인에게 사모 발행해 조달했다. -/
+  fromSpecificLender : Bool
   -- 평가적 원시 술어
   /-- [평가] 상대방이 특수관계 있는 자다. -/
   related : Prop
@@ -238,13 +240,17 @@ def RealtyTarget (w : World) : Prop :=
 def CountedShare (w : World) : Prop :=
   w.beneficialOwner ∧ ∃ v, w.bookValue = some v ∧ 0 < v
 
-def ShareTarget (w : World) : Prop := CountedShare w ∧ ¬ w.excludedShare
+/-- [법리] 1989. 12. 30. 영 개정(장부가액 규정) 전의 사업연도에는 주식가액이 실제 지급한 금액이므로
+이익준비금 자본전입에 따른 무상주는 대상이 아니다(92누12131). -/
+def FreeShareExcluded (w : World) : Prop := w.freeShare = true ∧ ∃ y, w.fiscalYear = some y ∧ y < 1990
+
+def ShareTarget (w : World) : Prop := CountedShare w ∧ ¬ w.excludedShare ∧ ¬ FreeShareExcluded w
 
 /-! ## 차입금의 범위: 영 제53조 제4항, 구 영 제43조의2 -/
 
 /-- 금융회사 등의 수신자금은 차입금에서 뺀다. [법리] 수신자금은 불특정 다수인으로부터 조달한 자금이고,
 특정 금융기관에 사모 발행한 사채 자금은 이에 해당하지 않는다(2007두20867). -/
-def CountedBorrowing (w : World) : Prop := w.privatePlacement = true ∨ ¬ w.publicFunds
+def CountedBorrowing (w : World) : Prop := w.fromSpecificLender = true ∨ ¬ w.publicFunds
 
 /-! ## 기본값 -/
 
@@ -252,7 +258,7 @@ def World.base : World :=
   { fiscalYear := none, pay := .other, nonprofit := false, ground := .unused, acquired := none, disposed := none,
     useStart := none, graceMonths := none, area := none, baseArea := none, landSales3y := none,
     buildingSales3y := none, totalRevenue3y := none, restriction := none, restrictedFrom := none,
-    restrictedUntil := none, bookValue := none, privatePlacement := false, related := True,
+    restrictedUntil := none, bookValue := none, fromSpecificLender := false, freeShare := false, related := True,
     loanSubstance := True, businessRelated := False, delayJustified := False, claimAbsent := False,
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
     mainLine := False, noMinimumAreaRule := false, officerHousing := false, revenueMet := False,

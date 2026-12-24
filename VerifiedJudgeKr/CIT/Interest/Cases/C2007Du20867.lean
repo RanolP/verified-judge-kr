@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "특정금융기관인 동부증권을 상대로 하여 총액인수방식으로 사모발행한 것" -/
-  f1 : w.privatePlacement = true
+  f1 : w.fromSpecificLender = true
 
 theorem holding (w : World) (hf : Findings w) : CountedBorrowing w := by
   exact Or.inl hf.f1
@@ -38,7 +38,7 @@ theorem holding (w : World) (hf : Findings w) : CountedBorrowing w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    privatePlacement := true }
+    fromSpecificLender := true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

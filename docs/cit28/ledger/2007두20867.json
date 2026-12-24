@@ -158,7 +158,7 @@
      "name": "f1",
      "src": "s14",
      "quote": "특정금융기관인 동부증권을 상대로 하여 총액인수방식으로 사모발행한 것",
-     "prop": "w.privatePlacement = true"
+     "prop": "w.fromSpecificLender = true"
     }
    ],
    "assessments": [],
@@ -169,7 +169,7 @@
    "status": "proved",
    "goal": "CountedBorrowing w",
    "proof": "exact Or.inl hf.f1",
-   "model": "privatePlacement := true",
+   "model": "fromSpecificLender := true",
    "note": "원심 판단 문장의 발행 방식(총액인수 사모) 사실을 옮겼고 대법원이 s15에서 청약권유 절차가 없었던 점 등을 더해 수긍했다.",
    "doctrines_used": [
     "private_placement"

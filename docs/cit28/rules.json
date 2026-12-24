@@ -73,7 +73,8 @@
   "CountedBorrowing",
   "MandatoryArea",
   "NotYetAcquired",
-  "NoClaim"
+  "NoClaim",
+  "FreeShareExcluded"
  ],
  "doctrines": {
   "quasi_loan": {
@@ -137,9 +138,10 @@
    ]
   },
   "private_placement": {
-   "text": "특정 금융기관에 사모 발행한 사채 자금은 수신자금이 아니다",
+   "text": "수신자금은 불특정 다수인으로부터 조달한 자금이다. 특정 금융기관에 대한 사모 발행이나 타금융기관 일반차입금은 이에 해당하지 않는다",
    "sources": [
-    "2007두20867"
+    "2007두20867",
+    "92누5416"
    ]
   },
   "bonus_share": {
