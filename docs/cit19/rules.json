@@ -1,0 +1,27 @@
+{
+ "area": "cit19",
+ "title": "법인세 손금 (법인세법 제19조, 구 법인세법 제9조 제3항, 손금불산입 규정)",
+ "lean_ns": "VJK.CIT.Deduction",
+ "lean_dir": "VerifiedJudgeKr/CIT/Deduction",
+ "rules_module": "VerifiedJudgeKr.CIT.Deduction.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {"deductible": ["Deductible w"], "notDeductible": ["NotDeductible w"], "undetermined": []},
+ "conclusion_ko": {"deductible": "손금에 산입한다", "notDeductible": "손금에 산입하지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"},
+ "weak_goals": [],
+ "whole_text_fields": [],
+ "evaluative": [],
+ "rule_predicates": ["Deductible", "NotDeductible"],
+ "doctrines": {
+  "public_charge": {"text": "공과금은 법률이 정한 경우가 아니면 손금이고, 구 시행령 제25조 제1항은 무효다", "sources": ["2001두1949"]},
+  "extra_cost_burden": {"text": "누락수입에 대응하는 별도 비용은 납세의무자가 증명한다", "sources": ["2002두2673", "2004두14168"]},
+  "claim_needed": {"text": "대손금은 법인의 채권이 있어야 한다", "sources": ["2003두6870"]}
+ },
+ "statutes": [
+  "data/statutes/법인세법/법률/제9조/index.tsv",
+  "data/statutes/법인세법/법률/제16조/index.tsv",
+  "data/statutes/법인세법/법률/제19조/index.tsv",
+  "data/statutes/법인세법/시행령/제12조/index.tsv"
+ ]
+}
