@@ -17,7 +17,10 @@
    "¬ CoreFinance w ∧ ¬ w.necessarilyIncidental",
    "¬ CoreFinance w",
    "¬ LotterySupply w",
-   "¬ PersonalService w"
+   "¬ PersonalService w",
+   "¬ EducationExempt w",
+   "¬ GovernmentSupply w",
+   "¬ MedicalExempt w ∧ ¬ Incidental w"
   ],
   "undetermined": []
  },
@@ -28,7 +31,10 @@
   "¬ CoreFinance w ∧ ¬ w.necessarilyIncidental",
   "¬ CoreFinance w",
   "¬ LotterySupply w",
-  "¬ PersonalService w"
+  "¬ PersonalService w",
+  "¬ EducationExempt w",
+  "¬ GovernmentSupply w",
+  "¬ MedicalExempt w ∧ ¬ Incidental w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -39,7 +45,9 @@
  "evaluative": [
   "customarilyIncidental",
   "necessarilyIncidental",
-  "byproductOfMain"
+  "byproductOfMain",
+  "treatsOrPrevents",
+  "hazardousWithoutExpert"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -51,7 +59,13 @@
   "IncidentalExempt",
   "Exempt",
   "LotterySupply",
-  "PersonalService"
+  "PersonalService",
+  "MedicalAct",
+  "MedicalExempt",
+  "EducationExempt",
+  "LeaseFinance",
+  "GovernmentSupply",
+  "AgentBodyExempt"
  ],
  "doctrines": {
   "incidentalOwnMain": {
@@ -91,13 +105,39 @@
    "sources": [
     "2003두13632"
    ]
+  },
+  "medicalAct": {
+   "text": "면세 의료보건용역은 의료인의 모든 용역이 아니라 의료행위와 그에 필수적으로 부수되는 용역이다",
+   "sources": [
+    "2008두11594"
+   ]
+  },
+  "facilityApproval": {
+   "text": "'기타 비영리단체'는 교육시설관련법에 따른 허가나 인가를 받아 설립된 곳이다",
+   "sources": [
+    "2007두23255"
+   ]
+  },
+  "leaseAfterRevocation": {
+   "text": "등록취소 전 체결한 시설대여계약을 청산 범위에서 이행하는 것은 당초 등록의 효력범위 안이다",
+   "sources": [
+    "2007두15926"
+   ]
+  },
+  "stateNameAccount": {
+   "text": "국가 등이 공급하는 용역은 국가 등의 명의와 계산으로 공급하는 것이고 위탁받은 단체가 자기 명의·계산으로 공급하면 아니다",
+   "sources": [
+    "2010두3527"
+   ]
   }
  },
  "statutes": [
   "data/statutes/부가가치세법/법률/제12조/index.tsv",
-  "data/statutes/부가가치세법/시행령/제3조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제29조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제30조/index.tsv",
   "data/statutes/부가가치세법/시행령/제31조/index.tsv",
   "data/statutes/부가가치세법/시행령/제33조/index.tsv",
-  "data/statutes/부가가치세법/시행령/제35조/index.tsv"
+  "data/statutes/부가가치세법/시행령/제35조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제3조/index.tsv"
  ]
 }

@@ -17,6 +17,12 @@ namespace VJK.VAT.Exempt
 
 /-! ## 원자 사실의 어휘 -/
 
+/-- 누구의 명의와 계산으로 공급하는가. -/
+inductive Account
+  | state
+  | own
+  deriving Repr, DecidableEq
+
 /-- 공급하는 자의 형태. -/
 inductive Form
   | individual
@@ -52,6 +58,18 @@ inductive Activity
   | certificationExam
   /-- 학술연구·기술연구 용역을 하였다. -/
   | academicResearch
+  /-- 학생·수강생에게 지식·기술을 가르쳤다. -/
+  | teaching
+  /-- 시설대여(리스) 용역을 공급하였다. -/
+  | facilityLeasing
+  /-- 주차장을 운영하였다. -/
+  | parkingOperation
+  /-- 피부관리를 하였다. -/
+  | skinCare
+  /-- 현금자동지급기를 설치·관리하며 은행의 현금인출 등 서비스를 보조하였다. -/
+  | atmAssistance
+  /-- 폐기물을 처리하였다. -/
+  | wasteTreatment
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -77,6 +95,26 @@ structure World where
   supplierForm : Option Form := none
   /-- 팔리지 않은 물건의 위험을 공급자가 진다. `none`은 판결문에 없음. -/
   bearsSalesRisk : Option Bool := none
+  /-- 공급일. `none`은 판결문에 없음. -/
+  supplyDate : Option Date := none
+  /-- 교육시설의 기준을 정한 법률에 따른 허가·인가·등록·신고를 받았다. `none`은 판결문에 없음. -/
+  facilityLawApproval : Option Bool := none
+  /-- 여신전문금융업(시설대여업) 등록을 하였었다. -/
+  creditRegistered : Bool := false
+  /-- 그 등록이 취소되었다. -/
+  registrationCancelled : Bool := false
+  /-- 공급의 바탕이 된 계약이 등록 취소 전에 체결되었다. -/
+  contractBeforeCancellation : Bool := false
+  /-- 공급자가 의료인이거나 의료기관을 개설한 의료인이다. `none`은 판결문에 없음. -/
+  medicalSupplier : Option Bool := none
+  /-- [평가] 질병의 예방·치료행위다. -/
+  treatsOrPrevents : Prop := False
+  /-- [평가] 의료인이 하지 않으면 생명·신체나 공중위생에 위해가 생길 우려가 있다. -/
+  hazardousWithoutExpert : Prop := False
+  /-- 공급의 명의·계산 주체. `none`은 판결문에 없음. -/
+  account : Option Account := none
+  /-- 조세특례제한법의 정부업무대행단체다. -/
+  govAgentBody : Bool := false
 
 def World.base : World := {}
 
@@ -121,10 +159,41 @@ def PersonalService (w : World) : Prop :=
   (w.supplierForm = some .individual ∧ w.activity = .copyrightRoyalty) ∨
   w.activity = .academicResearch
 
+/-! ## 법 제12조 제1항 제4호: 의료보건용역 -/
+
+/-- [법리] 의료인이 제공하는 모든 용역이 아니라 의료행위만이다. -/
+def MedicalAct (w : World) : Prop := w.treatsOrPrevents ∨ w.hazardousWithoutExpert
+
+def MedicalExempt (w : World) : Prop := w.medicalSupplier = some true ∧ MedicalAct w
+
+/-! ## 법 제12조 제1항 제5호: 교육용역 (시행령 제30조) -/
+
+/-- [법리] '그 밖의 비영리단체'도 교육시설관련법의 허가·인가 등을 받은 곳이어야 한다. 청소년수련시설은 옮기지 않았다. -/
+def EducationExempt (w : World) : Prop := w.activity = .teaching ∧ w.facilityLawApproval = some true
+
+/-! ## 시행령 제33조 제1항 제11호: 여신전문금융업 -/
+
+/-- [법리 2007두15926] 등록이 취소된 뒤에도 취소 전 계약의 이행은 당초 등록의 효력범위 안이다. -/
+def LeaseFinance (w : World) : Prop :=
+  w.activity = .facilityLeasing ∧ w.creditRegistered = true ∧
+    (w.registrationCancelled = true → w.contractBeforeCancellation = true)
+
+/-! ## 법 제12조 제1항 제17호·제18호: 국가 등이 공급하는 재화·용역 -/
+
+/-- [법리] 국가 등이 공급주체가 되어 그 명의와 계산으로 공급하는 것이다. 시행령의 제외 업종은 옮기지 않았다. -/
+def GovernmentSupply (w : World) : Prop := w.account = some .state
+
+/-! ## 조세특례제한법 제106조 제1항 제6호: 정부업무대행단체 -/
+
+/-- 시행령 제106조 제8항 단서 제7호(대통령령 제19329호): 주차장운영업은 2006. 7. 1.부터 제외
+(같은 영 부칙 제1조 단서). 고유목적사업 요건과 다른 제외 업종은 옮기지 않았다. -/
+def AgentBodyExempt (w : World) : Prop :=
+  w.govAgentBody = true ∧ (w.activity = .parkingOperation → ∃ d, w.supplyDate = some d ∧ d < 20060701)
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w
