@@ -23,10 +23,8 @@ namespace I1
 [s11] 원문: "이들 주장을 배척한 결론은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 토지의 양도는 그 실지양도가액을 파악할 수 없는 경우에 해당한다고 보아야 할 것이다" -/
-  f1 : w.transferPrice = none
   /-- [s15] 원문: "기준시가에 의하여 양도소득세를 부과한 것으로서" -/
   f2 : w.assessed = .standard
   /-- [s10] 원문: "원고 소유의 이 사건 토지" -/
@@ -34,11 +32,16 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1993. 12. 31. 법률 제4661호로 개정되기 전의 것) 제23조 제4항 제1호" -/
   f4 : w.lawBefore = some 4661
 
-theorem holding (w : World) (hf : Findings w) : ¬ CeilingExceeded w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 토지의 양도는 그 실지양도가액을 파악할 수 없는 경우에 해당한다고 보아야 할 것이다" -/
+  a1 : w.transferPrice = none
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ CeilingExceeded w := by
   intro h
   rcases h with ⟨g, p, _, hp, _⟩ | ⟨t, p, a, _, hp, _, _⟩
-  · simp [hf.f1] at hp
-  · simp [hf.f1] at hp
+  · simp [ha.a1] at hp
+  · simp [ha.a1] at hp
 
 #assert_no_extra_axioms holding
 
@@ -47,8 +50,8 @@ def model : World :=
   { World.base with
     lawBefore := some 4661 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
