@@ -1,0 +1,166 @@
+{
+ "area": "gift2",
+ "title": "증여세 과세대상: 포괄 정의와 개별 가액산정규정 (상속세및증여세법 제2조·제4조, 제39조~제42조 등)",
+ "lean_ns": "VJK.Gift.ScopeLedger",
+ "lean_dir": "VerifiedJudgeKr/Gift/Scope",
+ "rules_module": "VerifiedJudgeKr.Gift.Scope.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Charged w",
+   "¬ IncomeTaxBar w",
+   "¬ ReturnReliefPossible w",
+   "Charged w ∧ ¬ IncomeTaxBar w",
+   "Charged w ∧ ¬ ReturnReliefPossible w"
+  ],
+  "unlawful": [
+   "NotChargeable w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ IncomeTaxBar w",
+  "¬ ReturnReliefPossible w"
+ ],
+ "conclusion_ko": {
+  "lawful": "과세할 수 있다(처분을 받아들인다)",
+  "unlawful": "과세할 수 없다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "presumptionRebutted",
+  "muchLower",
+  "onlyTaxPurpose",
+  "resellPurpose",
+  "justifiedByPractice"
+ ],
+ "rule_predicates": [
+  "CivilGift",
+  "NoEffectiveGift",
+  "NotTaxpayer",
+  "ReturnReliefPossible",
+  "ReturnedWithinDeadline",
+  "IncomeTaxBar",
+  "AcquiredFromIssuer",
+  "CheapIssue",
+  "PracticeException",
+  "OverCharityLimit",
+  "OutsideIndividualLimit",
+  "Holds",
+  "Charged",
+  "NotChargeable"
+ ],
+ "doctrines": {
+  "deposit_presumption": {
+   "text": "타인의 자금이 명의자 예금계좌에 입금되면 특별한 사정이 없는 한 증여로 추정한다",
+   "sources": [
+    "96누3272"
+   ]
+  },
+  "separate_property": {
+   "text": "부부 일방의 특유재산을 상대방에게 대가 없이 넘기면 특유재산 추정이 번복되지 않는 한 증여다",
+   "sources": [
+    "98두15177"
+   ]
+  },
+  "unregistered_share": {
+   "text": "주식 증여는 명의개서 전에도 증여계약으로 성립한다",
+   "sources": [
+    "2006두6604"
+   ]
+  },
+  "void_gift": {
+   "text": "무효이거나 증여가 아닌 취득에는 증여세를 물릴 수 없다",
+   "sources": [
+    "2010두27189",
+    "95누18383"
+   ]
+  },
+  "coheir_division": {
+   "text": "상속재산 협의분할로 취득한 재산은 다른 상속인의 증여가 아니다",
+   "sources": [
+    "2000두9731"
+   ]
+  },
+  "unincorporated": {
+   "text": "법인으로 보는 단체가 아닌 단체는 증여세 납세의무자가 아니다",
+   "sources": [
+    "2012두14897"
+   ]
+  },
+  "limit_loan": {
+   "text": "특수관계 없는 자 사이의 금전 대부 이익은 §2③으로 과세할 수 없다",
+   "sources": [
+    "2014두37924",
+    "2014두40722"
+   ]
+  },
+  "limit_specific_corp": {
+   "text": "결손금 없는 법인과의 거래로 주주가 얻은 이익은 §2③으로 과세할 수 없다",
+   "sources": [
+    "2013두13266",
+    "2013두15224",
+    "2013두25177"
+   ]
+  },
+  "limit_listing": {
+   "text": "발기인으로 인수한 주식의 상장이익은 §41의3의 한계 밖이라 §2③으로 과세할 수 없다",
+   "sources": [
+    "2015두40941",
+    "2015두41821"
+   ]
+  },
+  "limit_cb_unrelated": {
+   "text": "최대주주의 특수관계인이 아닌 자의 전환사채 이익은 §4①6호로 과세할 수 없다",
+   "sources": [
+    "2020두53224"
+   ]
+  },
+  "limit_cb_source": {
+   "text": "발행법인·인수인이 아닌 자에게서 취득한 신주인수권의 이익은 특수관계 없으면 §4①6호로 과세할 수 없다",
+   "sources": [
+    "2021두44951",
+    "2022두62208"
+   ]
+  },
+  "underwriter_meaning": {
+   "text": "인수인은 제3자에게 취득시킬 목적으로 증권을 취득하는 자다",
+   "sources": [
+    "2017두47847",
+    "2017두55268",
+    "2017두57899",
+    "2018두33449"
+   ]
+  },
+  "recon_requirement": {
+   "text": "§2④(§4의2) 재구성은 조세를 부당하게 감소시킨 경우에만 하며, 그 거래형식을 택할 합당한 이유가 있으면 부당하다고 할 수 없다",
+   "sources": [
+    "2015두46963",
+    "2015두3270",
+    "2016두59546"
+   ]
+  },
+  "art42_independent": {
+   "text": "§42①3은 §40①의 요건을 갖추지 못해도 적용할 수 있다",
+   "sources": [
+    "2018두65538",
+    "2022두51567"
+   ]
+  },
+  "unconstitutional_division": {
+   "text": "재산분할 초과부분에 증여세를 물리는 구 상속세법 §29의2①1호 부분은 위헌이다(헌재 96헌바14)",
+   "sources": [
+    "96누4725"
+   ]
+  },
+  "decree31_6_void": {
+   "text": "구 시행령 §31⑥은 무효다",
+   "sources": [
+    "2015두45700"
+   ]
+  }
+ },
+ "statutes": []
+}

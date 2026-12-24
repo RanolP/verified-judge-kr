@@ -1,0 +1,227 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 증여세 과세대상(포괄주의와 개별 가액산정규정) 규칙
+
+처분이 든 근거 규정(`grounds`)마다 요건을 `Holds` 로 적는다. 판결의 결론은
+`Charged`(근거 중 하나의 과세요건이 갖추어짐)나 `NotChargeable`(어느 근거도 안 됨)이다.
+`Charged` 는 비과세·반환 같은 예외가 없다는 것까지는 말하지 않는다. 다툰 예외는 목표에 따로 쓴다.
+[법리] 는 조문에 없고 판결이 선언한 규칙이다(괄호는 근거 사건).
+-/
+
+namespace VJK.Gift.ScopeLedger
+
+/-- 처분이 과세근거로 든 규정. -/
+inductive Ground where
+  | civil          -- 증여받은 재산(법 §2①, 구 상속세법 §29의2①)
+  | comprehensive  -- 법 §2③(2004~2012), §2 6호·§4①1호(2013~)
+  | similar        -- 법 §4①6호(2016~)
+  | reconstructed  -- 법 §2④(2004~2012), §4의2(2013~2015)
+  | relativeCheap  -- 구 상속세법 §34의2(저가·고가 양도 의제)
+  | divisionExcess -- 구 상속세법 §29의2①1호 중 재산분할 초과부분
+  | deemedDecree31_6 -- 구 시행령 §31⑥
+  | newSharesForfeit   -- 법 §39①1호 나목
+  | newSharesDirect    -- 법 §39①1호 다목
+  | cbOverAllot        -- 법 §40①1호 나목·2호 나목
+  | cbOutsider         -- 법 §40①1호 다목·2호 다목
+  | cbFromRelated      -- 법 §40①1호 가목·2호 가목
+  | cbSimilar          -- 법 §40①3호
+  | specificCorp       -- 법 §41
+  | listing            -- 법 §41의3
+  | loan               -- 법 §41의4
+  | useOfService       -- 법 §42①2호
+  | capitalTxn         -- 법 §42①3호 전단(자본거래)
+  | businessTransfer   -- 법 §42①3호 후단(사업양수도·조직변경)
+  | publicCharity      -- 법 §48① 단서
+
+/-- 문제 된 거래의 종류. 개별 규정의 과세 한계를 가릴 때만 쓴다. -/
+inductive Deal where
+  | moneyLoan        -- 금전 무상·저리 대부
+  | assetToCompany   -- 법인에 대한 재산 증여 등 법인과의 거래로 주주가 얻는 이익
+  | listingGain      -- 비상장주식 상장이익
+  | convertibleBond  -- 전환사채·신주인수권부사채의 취득·전환
+  | other
+
+inductive Recipient where
+  | individual
+  | corporation
+  | deemedCorpBody   -- 국세기본법 §13④ 법인으로 보는 단체
+  | otherBody        -- 그 밖의 법인격 없는 단체
+
+inductive Party where
+  | recipient        -- 수증자
+  | otherPerson      -- 수증자가 아닌 자
+
+structure World where
+  taxDate : Date
+  grounds : List Ground
+  deal : Deal
+  recipient : Recipient
+  -- 증여·귀속
+  freeTitle : Prop           -- 타인의 재산이 대가 없이 수증자 명의로 이전됨(증여 원인 등기·명의개서 등)
+  othersMoneyDeposited : Prop -- 타인의 자금이 수증자 명의 예금계좌로 입금됨
+  spousePropertyMoved : Prop -- 배우자 일방의 특유재산(혼인 중 그 명의로 취득)이 상대방에게 대가 없이 이전됨
+  presumptionRebutted : Prop -- 증여 추정·특유재산 추정을 뒤집을 사정(판단)
+  giftContractOnly : Prop    -- 증여계약이 체결됨(명의개서 전)
+  fromCoheirDivision : Prop  -- 상속재산 협의분할로 취득한 것임
+  parentIsCounterparty : Prop -- 친권자가 미성년 자녀의 지분을 자기 앞으로 옮기는 행위(자녀와 이해상반)
+  specialRepresentative : Prop -- 특별대리인이 선임됨
+  saleWithoutPermit : Prop   -- 실제는 토지거래허가를 받지 않은 매매이고 등기원인만 증여
+  -- 반환·이중과세·귀속
+  isMoney : Prop
+  receivedDate : Date
+  returnedDate : Option Date
+  filingDeadline : Option Date  -- 증여세 과세표준 신고기한
+  otherTaxOn : Option Party     -- 같은 재산에 소득세·법인세를 부과받은 자
+  -- 저가 거래
+  price : Option Won
+  marketValue : Option Won
+  fromRelative : Prop        -- 친족 등 특수관계인으로부터 양수
+  muchLower : Prop           -- 현저히 낮은 대가(판단)
+  -- 우회거래
+  multiStep : Prop           -- 제3자를 통하거나 2 이상의 거래를 거침
+  onlyTaxPurpose : Prop      -- 조세 감소 말고는 그 거래형식을 택할 합당한 이유가 없음(판단)
+  -- 신주·사채
+  forfeitedNotReallocated : Prop  -- 실권주를 배정하지 않음
+  forfeiterHeldPct : Nat          -- 신주인수 포기자가 특수관계 판정 법인에 가진 지분(%)
+  employeeOfThatCorp : Prop       -- 수증자가 그 법인의 사용인
+  subscribedShares : Prop         -- 수증자가 신주를 인수함
+  isShareholder : Prop            -- 발행법인의 주주임
+  directFromIssuer : Prop         -- 발행법인에서 직접 배정·인수·취득
+  viaIntermediary : Prop          -- 금융회사 등 중간 취득자를 거쳐 취득
+  resellPurpose : Prop            -- 중간 취득자가 제3자에게 취득시킬 목적으로 발행법인에서 취득(인수, 판단)
+  relatedToMajor : Prop           -- 수증자가 발행법인 최대주주의 특수관계인
+  relatedToCounterparty : Prop    -- 거래 상대방과 특수관계
+  -- 특정법인·상장·대부·기타이익
+  lossOrClosed : Prop             -- 결손금이 있거나 휴업·폐업 중인 법인
+  sharesFromMajor : Prop          -- 최대주주등에게서 증여·유상취득했거나, 증여받은 재산으로 최대주주등 외의 자에게서 취득
+  founderSubscription : Prop      -- 증여받은 돈으로 발기인으로서 설립 시 주식을 인수
+  lenderRelated : Prop
+  serviceProvided : Prop          -- 용역의 제공(금전 대부는 재산의 사용)
+  capitalChange : Prop            -- 법인의 자본을 늘리거나 줄이는 거래(주식전환 포함)
+  ownershipRestructure : Prop     -- 사업양수도·사업교환·조직변경
+  gain : Option Won               -- 주식전환 등의 이익
+  justifiedByPractice : Prop      -- 거래의 관행상 정당한 사유(판단)
+  -- 공익법인(발행주식총수 대비, 1/100 %)
+  contributedBp : Nat
+  heldBeforeBp : Nat
+  otherCharityBp : Nat
+  charityLimitBp : Nat
+
+/-! ## 증여 -/
+
+/-- 타인의 재산을 대가 없이 취득함. 둘째 갈래는 [법리] 타인 자금의 예금 입금은 증여 추정(96누3272),
+셋째는 [법리] 부부 일방 특유재산의 이전(98두15177, 민법 §830①), 넷째는 [법리] 증여계약이 있으면
+명의개서 전이라도 증여(2006두6604). -/
+def CivilGift (w : World) : Prop :=
+  w.freeTitle ∨
+  (w.othersMoneyDeposited ∧ ¬ w.presumptionRebutted) ∨
+  (w.spousePropertyMoved ∧ ¬ w.presumptionRebutted) ∨
+  w.giftContractOnly
+
+/-- [법리] 증여가 무효이거나 애초에 증여가 아닌 취득. -/
+def NoEffectiveGift (w : World) : Prop :=
+  (w.parentIsCounterparty ∧ ¬ w.specialRepresentative) ∨  -- 민법 §921 위반 무효(2010두27189)
+  w.saleWithoutPermit ∨                                    -- 95누18383
+  w.fromCoheirDivision                                     -- 2000두9731
+
+/-- 법 §4⑦(2013 이전): 법인으로 보는 단체만 비영리법인으로 본다. 그 밖의 단체는 납세의무자가 아니다
+([법리] 2012두14897). 2014.1.1. 이후는 §4의2⑦이 거주자·비거주자로 본다. -/
+def NotTaxpayer (w : World) : Prop :=
+  w.recipient = .otherBody ∧ w.taxDate < 20140101
+
+/-! ## 반환·이중과세 -/
+
+/-- 법 §31④⑤(구 상속세법 §29의2④⑤): 금전이 아닌 재산을 신고기한부터 3월(구법은 6월) 안에 돌려주면
+증여세를 물리지 않는다. 여기서는 필요조건만 적는다: 금전이 아니고 신고기한 무렵(1년) 안에 반환. -/
+def ReturnReliefPossible (w : World) : Prop :=
+  ¬ w.isMoney ∧ ∃ d, w.returnedDate = some d ∧ d ≤ w.receivedDate + 10000
+
+/-- 법 §31④ 본문: 금전이 아닌 재산을 신고기한 안에 반환하면 처음부터 증여가 없다. -/
+def ReturnedWithinDeadline (w : World) : Prop :=
+  ¬ w.isMoney ∧ ∃ d dl, w.returnedDate = some d ∧ w.filingDeadline = some dl ∧ d ≤ dl
+
+/-- 법 §2②(§4의2②, 구법 §29의3③): 수증자에게 소득세·법인세가 부과되는 때에는 증여세를 물리지 않는다. -/
+def IncomeTaxBar (w : World) : Prop := w.otherTaxOn = some .recipient
+
+/-! ## 개별 규정 -/
+
+/-- [법리] 증권거래법상 인수인: 제3자에게 취득시킬 목적으로 발행법인에서 취득한 자(2017두47847 등).
+§40① 괄호의 "인수인으로부터 인수·취득"이 여기에 걸린다. -/
+def AcquiredFromIssuer (w : World) : Prop :=
+  w.directFromIssuer ∨ (w.viaIntermediary ∧ w.resellPurpose)
+
+def CheapIssue (w : World) : Prop :=
+  ∃ p m, w.price = some p ∧ w.marketValue = some m ∧ p < m
+
+/-- 법 §42③: 특수관계 없는 자 사이의 관행상 정당한 거래는 §42① 제외. -/
+def PracticeException (w : World) : Prop :=
+  ¬ w.relatedToCounterparty ∧ w.justifiedByPractice
+
+/-- 법 §48① 단서: 출연 주식과 기보유분·다른 공익법인 출연분의 합계가 한도를 넘음. -/
+def OverCharityLimit (w : World) : Prop :=
+  w.charityLimitBp < w.contributedBp + w.heldBeforeBp + w.otherCharityBp
+
+/-! ## 개별 규정이 정한 과세 한계([법리]) -/
+
+/-- 개별 가액산정규정이 일정한 거래만 과세대상으로 정했으면 그 밖의 것은 포괄 정의(§2③)나
+§4①6호로 과세할 수 없다. -/
+def OutsideIndividualLimit (w : World) : Prop :=
+  (w.deal = .moneyLoan ∧ ¬ w.lenderRelated) ∨          -- §41의4 (2014두37924, 2014두40722)
+  (w.deal = .assetToCompany ∧ ¬ w.lossOrClosed) ∨      -- §41 (2013두13266 등)
+  (w.deal = .listingGain ∧ w.founderSubscription) ∨    -- §41의3 (2015두40941, 2015두41821)
+  (w.deal = .convertibleBond ∧ ¬ w.relatedToMajor ∧ ¬ w.relatedToCounterparty) ∨ -- §40 (2020두53224)
+  (w.deal = .convertibleBond ∧ ¬ AcquiredFromIssuer w ∧ ¬ w.relatedToCounterparty) -- §40 (2021두44951, 2022두62208)
+
+/-! ## 근거 규정별 요건 -/
+
+def Holds (w : World) : Ground → Prop
+  | .civil => CivilGift w
+  | .comprehensive => ¬ OutsideIndividualLimit w
+  | .similar => ¬ OutsideIndividualLimit w
+  | .reconstructed => w.multiStep ∧ w.onlyTaxPurpose   -- "부당하게 감소"
+  | .relativeCheap => w.fromRelative ∧ w.muchLower
+  | .divisionExcess => False      -- [법리] 헌재 1997. 10. 30. 96헌바14 위헌(96누4725)
+  | .deemedDecree31_6 => False    -- [법리] 시행령 §31⑥ 무효(2015두45700)
+  | .newSharesForfeit =>          -- 시행령 §2의2①2호: 지분 30% 이상 법인의 사용인
+      w.forfeitedNotReallocated ∧ 30 ≤ w.forfeiterHeldPct ∧ w.employeeOfThatCorp ∧
+      w.subscribedShares ∧ CheapIssue w
+  | .newSharesDirect => ¬ w.isShareholder ∧ AcquiredFromIssuer w ∧ CheapIssue w
+  | .cbOverAllot => w.isShareholder ∧ AcquiredFromIssuer w
+  | .cbOutsider => ¬ w.isShareholder ∧ w.relatedToMajor ∧ AcquiredFromIssuer w
+  | .cbFromRelated => w.relatedToCounterparty
+  | .cbSimilar => w.relatedToCounterparty
+  | .specificCorp => w.lossOrClosed
+  | .listing => w.sharesFromMajor ∧ ¬ w.founderSubscription
+  | .loan => w.lenderRelated
+  | .useOfService => w.serviceProvided ∧ ¬ PracticeException w
+  | .capitalTxn =>     -- 시행령 §31의9②4호: 전환이익 1억원 이상
+      w.capitalChange ∧ (∃ g, w.gain = some g ∧ 100000000 ≤ g) ∧ ¬ PracticeException w
+  | .businessTransfer => w.ownershipRestructure ∧ ¬ PracticeException w
+  | .publicCharity => OverCharityLimit w
+
+/-- 처분 근거 중 하나의 과세요건이 갖추어짐. -/
+def Charged (w : World) : Prop := ∃ g, g ∈ w.grounds ∧ Holds w g
+
+/-- 처분 근거가 있고, 납세의무·증여의 효력이 없거나 어느 근거의 요건도 갖추어지지 않음. -/
+def NotChargeable (w : World) : Prop :=
+  w.grounds ≠ [] ∧ (NotTaxpayer w ∨ NoEffectiveGift w ∨ ∀ g, g ∈ w.grounds → ¬ Holds w g)
+
+def World.base : World :=
+  { taxDate := 0, grounds := [], deal := .other, recipient := .individual,
+    freeTitle := False, othersMoneyDeposited := False, spousePropertyMoved := False,
+    presumptionRebutted := False, giftContractOnly := False, fromCoheirDivision := False,
+    parentIsCounterparty := False, specialRepresentative := False, saleWithoutPermit := False,
+    isMoney := False, receivedDate := 0, returnedDate := none, filingDeadline := none,
+    otherTaxOn := none, price := none, marketValue := none, fromRelative := False,
+    muchLower := False, multiStep := False, onlyTaxPurpose := False,
+    forfeitedNotReallocated := False, forfeiterHeldPct := 0, employeeOfThatCorp := False,
+    subscribedShares := False, isShareholder := False, directFromIssuer := False,
+    viaIntermediary := False, resellPurpose := False, relatedToMajor := False,
+    relatedToCounterparty := False, lossOrClosed := False, sharesFromMajor := False,
+    founderSubscription := False, lenderRelated := False, serviceProvided := False,
+    capitalChange := False, ownershipRestructure := False, gain := none,
+    justifiedByPractice := False, contributedBp := 0, heldBeforeBp := 0, otherCharityBp := 0,
+    charityLimitBp := 500 }
+
+end VJK.Gift.ScopeLedger
