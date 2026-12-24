@@ -77,8 +77,6 @@ structure World where
   /-- 현재가치할인차금을 계상했다. -/
   pvDiscountBooked : Bool
   businessTransfer : Bool
-  /-- 영업권 대가를 정하면서 초과수익력을 평가했다. -/
-  excessPowerEvaluated : Bool
   -- 취득 대상의 존부와 원가의 범위
   assetAcquired : Bool
   /-- 그 지출액을 협약에 따라 상대방이 정산해 돌려준다. -/
@@ -114,6 +112,8 @@ structure World where
   /-- 증여한 해의 개별공시지가(㎡당, 원). -/
   officialUnitValue : Option Nat
   -- 평가적 원시 술어
+  /-- [평가] 영업권 대가를 정하면서 초과수익력을 객관적으로 평가했다. -/
+  excessPowerEvaluated : Prop
   /-- [평가] 분할 양도한 부분들의 단위 시가가 서로 다르다. -/
   unitValuesDiffer : Prop
   /-- [평가] 그 지출은 그 자산을 취득하기 위하여 한 것이다. -/
@@ -199,7 +199,7 @@ def InterestIncluded (w : World) : Prop :=
   w.method = .purchase ∧ w.deferredPayment = true ∧ w.pvDiscountBooked = false
 
 /-- [법리] 영업권은 영업을 넘겨받으며 초과수익력을 평가하여 대가를 준 때에 자산이 된다. -/
-def GoodwillAcquired (w : World) : Prop := w.businessTransfer = true ∧ w.excessPowerEvaluated = true
+def GoodwillAcquired (w : World) : Prop := w.businessTransfer = true ∧ w.excessPowerEvaluated
 
 /-- [법리] 취득가액은 취득한 자산의 것이다(법 제41조 제1항). 취득하지 못한 자산의 원가로 쌓을 수 없다. -/
 def Capitalizable (w : World) : Prop := w.assetAcquired = true
@@ -259,13 +259,13 @@ def NotOverSupplementary (w : World) : Prop :=
 def World.base : World :=
   { acqDate := none, citedEra := none, method := .other, officeBasis := none, qualified := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
-    excessPowerEvaluated := false, assetAcquired := true, reimbursed := false, builtForOtherAsset := false,
+    assetAcquired := true, reimbursed := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,
     roadForPublicDonation := false, bulkSplitSale := false, officeAreaApportion := false,
     agreementDate := none, controlDate := none, replacedByMerger := false, predecessorReserved := false,
     transferDate := none, constructionInterest := false, inventory := false, officeUnitValue := none,
     officialUnitValue := none, unitValuesDiffer := False, spentToAcquire := False,
     avoidancePurposeOnly := False, thinlyTraded := False, tradingSuspended := False,
-    interestForThisAsset := False, noReliableMarketValue := False }
+    interestForThisAsset := False, excessPowerEvaluated := False, noReliableMarketValue := False }
 
 end VJK.CIT.AssetCost

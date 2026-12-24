@@ -24,7 +24,8 @@
    "¬ Capitalizable w",
    "ValuationNotAtAgreement w",
    "IncidentalInCost w",
-   "SuccessorCarriesAndReserves w"
+   "SuccessorCarriesAndReserves w",
+   "basis w = some .priorBookPlusDividend"
   ],
   "undetermined": []
  },
@@ -42,7 +43,8 @@
   "thinlyTraded",
   "tradingSuspended",
   "interestForThisAsset",
-  "noReliableMarketValue"
+  "noReliableMarketValue",
+  "excessPowerEvaluated"
  ],
  "rule_predicates": [
   "basis",
