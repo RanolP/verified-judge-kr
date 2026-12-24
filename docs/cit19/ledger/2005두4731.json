@@ -123,41 +123,17 @@
    "old_expect": "deductible",
    "old_note": "대위변제 당시 주채무자가 이미 부도로 국세결손처분을 받아 구상권을 행사할 수 없었고 다른 연대보증인에 대한 구상채권도 발생할 여지가 없으므로 당해 사업연도 대손금으로 손금산입함이 상당하다고 보았다. 다만 원심이 구상채권의 손금산입 여부를 심리하지 않고 처분 전부를 취소하여 2000 사업연도 부분을 파기환송하였다.",
    "court_conclusion": "deductible",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s14",
-     "quote": "원고가 위 분할 전 덕일건설의 보증채무를 대위변제할 당시",
-     "prop": "w.guaranteePaid = true"
-    },
-    {
-     "name": "f2",
-     "src": "s14",
-     "quote": "국세결손처분을 받아 그에 대한 구상채권을 행사할 수 없는 상태였고",
-     "prop": "w.principalNoRecourse = true"
-    },
-    {
-     "name": "f3",
-     "src": "s14",
-     "quote": "다른 공동연대보증인들에 대한 구상채권은 발생할 여지가 없다",
-     "prop": "w.noCosuretyClaim = true"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s15",
     "quote": "경희종합건설에 대한 보증채무변제로 인한 구상채권은 위 대위변제 당시 이미 회수할 수 없는 채권으로서 당해 사업연도에 귀속된 대손금으로 보아 손금에 산입함이 상당할 것이나"
    },
-   "doctrines_used": [
-    "guarantee"
-   ],
-   "goal": "Deductible w",
-   "proof": "exact .guaranteeLoss hf.f1 hf.f2 hf.f3\n",
-   "model": "guaranteePaid := true\nprincipalNoRecourse := true\nnoCosuretyClaim := true",
-   "same_case_doctrine": [
-    "guarantee"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "2000 사업연도 사건이다. 당시 법 제34조 제3항 제1호는 채무보증으로 생긴 구상채권(시행령이 정하는 보증 제외)의 대손금 산입을 배제했고, 법률 제5581호 부칙은 1999년(일부 법인은 1998년) 이후의 보증부터 적용한다. 보증한 때, 법인의 종류, 제외 보증 해당 여부가 판결문에 없고 판결도 이 조항을 다루지 않아, 배제되지 않는다는 전제 없이는 증명할 수 없다.",
+   "model": "",
+   "same_case_doctrine": []
   },
   {
    "id": "2005두4731-4",

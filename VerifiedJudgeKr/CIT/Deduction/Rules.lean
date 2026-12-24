@@ -223,7 +223,8 @@ inductive Deductible (w : World) : Prop
   구 시행령 제25조 제1항은 위임 범위를 벗어나 무효다(구 법 제9조 제3항, 제16조 제5호). -/
   | publicCharge : w.oldLaw = true → w.publicCharge = true → w.paid = some true → Deductible w
   /-- [법리] 대위변제 당시 주채무자와 다른 연대보증인에게 구상할 수 없으면 구상채권은 대손금이다.
-  1999년 이후 법 제34조 제3항 제1호(채무보증 구상채권의 대손 배제)는 이 규칙에 담지 않은 별도의 예외다. -/
+  법 제34조 제3항 제1호(채무보증 구상채권의 대손 배제, 법률 제5581호)가 적용되는
+  1999년 이후의 사건에는 쓰지 않는다. -/
   | guaranteeLoss : w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
       Deductible w
   /-- 부도발생일부터 6월 이상 지난 수표·어음상의 채권은 대손금이다(법 제34조 제2항, 시행령 제62조 제1항 제9호;

@@ -22,34 +22,8 @@ namespace I3
 법원의 결론: 손금에 산입한다
 [s15] 원문: "경희종합건설에 대한 보증채무변제로 인한 구상채권은 위 대위변제 당시 이미 회수할 수 없는 채권으로서 당해 사업연도에 귀속된 대손금으로 보아 손금에 산입함이 상당할 것이나"
 
-이 판결이 스스로 세운 법리로 증명함: guarantee
+**미증명** (rule_gap): 2000 사업연도 사건이다. 당시 법 제34조 제3항 제1호는 채무보증으로 생긴 구상채권(시행령이 정하는 보증 제외)의 대손금 산입을 배제했고, 법률 제5581호 부칙은 1999년(일부 법인은 1998년) 이후의 보증부터 적용한다. 보증한 때, 법인의 종류, 제외 보증 해당 여부가 판결문에 없고 판결도 이 조항을 다루지 않아, 배제되지 않는다는 전제 없이는 증명할 수 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
-structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "원고가 위 분할 전 덕일건설의 보증채무를 대위변제할 당시" -/
-  f1 : w.guaranteePaid = true
-  /-- [s14] 원문: "국세결손처분을 받아 그에 대한 구상채권을 행사할 수 없는 상태였고" -/
-  f2 : w.principalNoRecourse = true
-  /-- [s14] 원문: "다른 공동연대보증인들에 대한 구상채권은 발생할 여지가 없다" -/
-  f3 : w.noCosuretyClaim = true
-
-theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .guaranteeLoss hf.f1 hf.f2 hf.f3
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    guaranteePaid := true
-    principalNoRecourse := true
-    noCosuretyClaim := true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I3
 
