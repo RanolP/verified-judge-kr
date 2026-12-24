@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "이 사건 보호조치를 통한 인증을 당연한 전제로 하고 있는 것" -/
   a1 : w.licensePremisedOnProtection
-  /-- [s17] 원문: "음악저작물의 내용에 대한 접근을 방지하거나 억제" -/
+  /-- [s13] 원문: "음악저작물의 복제·배포에 관한 이용허락" -/
   a2 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by

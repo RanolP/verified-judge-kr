@@ -217,15 +217,7 @@
     "src": "s15",
     "quote": "프로그램저작권을 침해하였다고 판단한 것은 정당하므로"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s14",
-     "quote": "그러한 리습 파일을 복제·배포함으로써",
-     "prop": "w.copiedAndDistributed",
-     "note": "파일별 판단. 문장 앞의 유사도 인정과 함께."
-    }
-   ],
+   "findings": [],
    "model": "copiedAndDistributed := True",
    "status": "unproved",
    "unproved_kind": "rule_gap",
@@ -233,9 +225,18 @@
    "doctrines_used": [],
    "partial": {
     "goal": "Uses w",
-    "proof": "exact .copyDistribute hf.f1"
+    "proof": "exact .copyDistribute ha.a1"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "그러한 리습 파일을 복제·배포함으로써",
+     "prop": "w.copiedAndDistributed",
+     "note": "다른 프로그램의 심볼파일과 견준 비교 판단([s19])."
+    }
+   ]
   },
   {
    "id": "2010도8467-2",

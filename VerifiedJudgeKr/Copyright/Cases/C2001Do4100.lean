@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "대중가요" -/
+  /-- [s9] 원문: "사단법인 한국음악저작권협회가 관리하는 대중가요" -/
   a1 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by
@@ -81,7 +81,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "대중가요" -/
+  /-- [s9] 원문: "사단법인 한국음악저작권협회가 관리하는 대중가요" -/
   a1 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by

@@ -25,14 +25,14 @@ namespace I1
 **미증명** (rule_gap): 리습 파일의 창작성·실질적 유사성 판단이 필요하다. "유사도가 매우 높"다는 사정만으로 침해를 끌어내는 일반 법리가 판결문에 없다([s10]은 창작적 표현만 대비하라는 법리).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "그러한 리습 파일을 복제·배포함으로써" -/
-  f1 : w.copiedAndDistributed
+  a1 : w.copiedAndDistributed
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Uses w := by
-  exact .copyDistribute hf.f1
+theorem partial_holding (w : World) (ha : Assessments w) : Uses w := by
+  exact .copyDistribute ha.a1
 
 #assert_no_extra_axioms partial_holding
 
@@ -41,7 +41,7 @@ def model : World :=
   { World.base with
     copiedAndDistributed := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
