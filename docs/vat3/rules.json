@@ -93,8 +93,9 @@
   "data/statutes/부가가치세법/법률/제3조/index.tsv",
   "data/statutes/부가가치세법/법률/제6조/index.tsv",
   "data/statutes/부가가치세법/법률/제10조/index.tsv",
-  "legalize-kr kr/부가가치세법/시행규칙.md 제1조 제1항 (재무부령 제1266호, 1977-07-01 시행; sha256(조문 블록) d6b635e91e9f8a67…)",
-  "legalize-kr kr/국세기본법/법률.md 제13조 제1항 (법률 제4810호, 1995-01-01 시행; e19c5004be4a9eb7…)",
-  "legalize-kr kr/국세기본법/법률.md 제14조 제1항, 제25조 제1항 (법률 제2679호, 1975-01-01 시행; 384bdd1dbf828551…, ce14ed3b6fdc9185…)"
+  "legalize-kr kr/부가가치세법/시행규칙.md 제1조 (재무부령 제1266호, 1977-07-01 시행; 조문 블록 sha256 d6b635e91e9f8a6788e4e940479cb8e2bb1b84b2ab5e5c467bcb17e8163ec327)",
+  "legalize-kr kr/국세기본법/법률.md 제13조 (법률 제4810호, 1995-01-01 시행; e19c5004be4a9eb77644dd3c30b1b240cc0bd6d7d64d2546f847112e0369d22d)",
+  "legalize-kr kr/국세기본법/법률.md 제14조 (법률 제2679호, 1975-01-01 시행; 384bdd1dbf828551ac76bde4991fe932129f480383617b0eef0e754abeac654f)",
+  "legalize-kr kr/국세기본법/법률.md 제25조 (법률 제2679호, 1975-01-01 시행; ce14ed3b6fdc918594966c0993fae910ae2a1134dbc2129c0835a98f7f70d16e)"
  ]
 }
