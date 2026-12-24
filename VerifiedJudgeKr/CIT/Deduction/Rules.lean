@@ -152,6 +152,8 @@ structure World where
   executionFailed : Bool := false
   /-- 어음채권의 소멸시효가 완성되었다. -/
   billLimitationExpired : Bool := false
+  /-- 청산기간 중 자산 양도에 대한 자기의 특별부가세다. -/
+  liquidationSurtax : Bool := false
 
 def World.base : World := {}
 
@@ -231,6 +233,9 @@ inductive NotDeductible (w : World) : Prop
   | purposeCost : w.purposeBusinessCost = true → NotDeductible w
   /-- [법리] 증거가 없고 납세의무자가 증명하지 않는 필요경비는 없는 것으로 추정한다. -/
   | absentCost : w.noEvidence = true → w.taxpayerNoProof = true → NotDeductible w
+  /-- [법리] 청산소득을 계산할 때 특별부가세는 법인세와 구별할 필요가 없어 자산총액에서 공제하지 않는다
+  (구 법 제43조 제7항, 제16조 제3호). -/
+  | liquidationTax : w.liquidationSurtax = true → NotDeductible w
 
 /-- 손금에 넣는 근거. -/
 inductive Deductible (w : World) : Prop
