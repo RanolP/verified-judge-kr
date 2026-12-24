@@ -34,7 +34,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.reportExpected
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G309False w := by
-  simp [G309False, PressMedium, PressLink, Aim, Base, Public, Eligible, False_, hf.f1, ha.a1]
+  simp [G309False, PressMedium, PressLink, Aim, Core, Eligible, False_, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 

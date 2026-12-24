@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.victim = some .stateOrLocal
 
 theorem holding (w : World) (hf : Findings w) : ¬ G311 w ∧ ¬ G70Fact w := by
-  simp [G311, Public, Eligible, G70Fact, Aim, Base, hf.f1]
+  simp [G311, Public, Eligible, G70Fact, Aim, Base, Core, hf.f1]
 
 #assert_no_extra_axioms holding
 

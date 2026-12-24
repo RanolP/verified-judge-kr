@@ -165,7 +165,7 @@
    },
    "goal": "¬ G309False w",
    "status": "proved",
-   "proof": "simp [G309False, PressMedium, PressLink, Aim, Base, Public, Eligible, False_, hf.f1, ha.a1]",
+   "proof": "simp [G309False, PressMedium, PressLink, Aim, Core, Eligible, False_, hf.f1, ha.a1]",
    "doctrines_used": [
     "press_indirect"
    ],

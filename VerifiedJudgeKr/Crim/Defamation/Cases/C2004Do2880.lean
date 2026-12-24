@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.reach = some .subjectOnly
 
 theorem holding (w : World) (hf : Findings w) : ¬ G307Fact w ∧ ¬ G307False w := by
-  simp [G307Fact, Base, Public, Eligible, Justified, G307False, False_, hf.f1]
+  simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1]
 
 #assert_no_extra_axioms holding
 

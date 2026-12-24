@@ -102,7 +102,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.spreadLikely
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G307Fact w := by
-  simp [G307Fact, Base, Public, Eligible, Justified, hf.f1, ha.a1]
+  simp [G307Fact, Base, Core, Public, Eligible, Justified, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 

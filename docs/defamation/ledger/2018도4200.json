@@ -200,7 +200,7 @@
    },
    "goal": "¬ G307Fact w ∧ ¬ G307False w",
    "status": "proved",
-   "proof": "simp [G307Fact, Base, Public, Eligible, Justified, G307False, False_, hf.f1, ha.a1]",
+   "proof": "simp [G307Fact, Base, Core, Public, Eligible, Justified, G307False, False_, hf.f1, ha.a1]",
    "doctrines_used": [
     "publicity_spread"
    ],

@@ -113,7 +113,7 @@
    },
    "goal": "¬ G311 w ∧ ¬ G70Fact w",
    "status": "proved",
-   "proof": "simp [G311, Public, Eligible, G70Fact, Aim, Base, hf.f1]",
+   "proof": "simp [G311, Public, Eligible, G70Fact, Aim, Base, Core, hf.f1]",
    "doctrines_used": [
     "gov_not_victim"
    ],

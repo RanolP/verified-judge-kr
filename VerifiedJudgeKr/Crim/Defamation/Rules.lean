@@ -94,9 +94,12 @@ def False_ (w : World) : Prop := w.falsityProven ∧ ¬ w.mainPartTrue
 [법리] 진실의 증명이 없어도 진실이라고 믿을 상당한 이유가 있으면 된다. -/
 def Justified (w : World) : Prop := w.publicInterest ∧ (w.mainPartTrue ∨ w.beliefReason)
 
-/-- 사람의 명예를 훼손하는 사실 적시의 공통 요건(제307조, 제20조). -/
-def Base (w : World) : Prop :=
-  Public w ∧ w.identified ∧ Eligible w ∧ w.factStated ∧ w.defames ∧ w.intent ∧ ¬ w.socialNormOk
+/-- 사실 적시 명예훼손에서 공연성을 뺀 공통 요건(제307조, 제20조). -/
+def Core (w : World) : Prop :=
+  w.identified ∧ Eligible w ∧ w.factStated ∧ w.defames ∧ w.intent ∧ ¬ w.socialNormOk
+
+/-- 제307조와 정보통신망법 제70조의 공통 요건. -/
+def Base (w : World) : Prop := Public w ∧ Core w
 
 /-- 제307조 제1항. 제310조는 이 항에만 적용된다. -/
 def G307Fact (w : World) : Prop := Base w ∧ ¬ Justified w
@@ -117,11 +120,11 @@ def PressLink (w : World) : Prop := w.toldTo ≠ some .nonJournalist ∨ w.repor
 [법리] 적시한 사실이 공공의 이익에 관한 것이면 특별한 사정이 없는 한 비방할 목적은 부인된다. -/
 def Aim (w : World) : Prop := w.slanderPurpose ∧ (¬ w.publicInterest ∨ w.specialMalice)
 
-/-- 제309조 제1항. -/
-def G309Fact (w : World) : Prop := PressMedium w ∧ PressLink w ∧ Aim w ∧ Base w
+/-- 제309조 제1항. [법리] 출판물 등에 의한 명예훼손에는 공연성이 필요하지 않다(2020도5813). -/
+def G309Fact (w : World) : Prop := PressMedium w ∧ PressLink w ∧ Aim w ∧ Core w
 
 /-- 제309조 제2항. -/
-def G309False (w : World) : Prop := PressMedium w ∧ PressLink w ∧ Aim w ∧ Base w ∧ False_ w ∧ w.knewFalse
+def G309False (w : World) : Prop := PressMedium w ∧ PressLink w ∧ Aim w ∧ Core w ∧ False_ w ∧ w.knewFalse
 
 /-- 정보통신망법 제70조 제1항(구 제61조 제1항). -/
 def G70Fact (w : World) : Prop := w.medium = some .internet ∧ Aim w ∧ Base w
