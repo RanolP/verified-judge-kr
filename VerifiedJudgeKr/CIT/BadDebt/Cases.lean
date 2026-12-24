@@ -1,0 +1,17 @@
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2001Du489
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2002Du7227
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2002Du9254
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2003Du14802
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2003Du6870
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2003Du797
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2005Du4731
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2006Du1098
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2007Du10389
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2007Du23309
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2008Du2156
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2009Du14965
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2012Du4111
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2012Du6247
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2013Du17534
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2014Du2256
+import VerifiedJudgeKr.CIT.BadDebt.Cases.C2017Du36588
