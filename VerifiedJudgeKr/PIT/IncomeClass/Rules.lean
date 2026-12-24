@@ -164,8 +164,9 @@ def UnaccountedExpense : Prop :=
   w.era.isSome = true ∧ w.laborProvided = some true ∧ w.expenseNamed = some true ∧ w.workUseShown = some false
 
 /-- [법리] 대표이사·실질적 경영자가 사외유출해 자신에게 귀속시킨 금원 중 법인 사업에 쓴 것이 분명하지
-아니한 것은 상여 내지 임시적 급여다. 단서(사업 사용이 분명함)는 `clearlyForBusiness`로 따로 둔다. -/
-def DivertedByInsider : Prop := w.insider = some true ∧ w.divertedToSelf = some true
+아니한 것은 상여 내지 임시적 급여다. "특별한 사정이 없는 한"은 담지 않는다. -/
+def DivertedByInsider : Prop :=
+  w.insider = some true ∧ w.divertedToSelf = some true ∧ ¬ w.clearlyForBusiness
 
 /-- 임원등의 재직 중 주식매수선택권 행사이익. 시행령 제38조 제1항 제17호(대통령령 제17825호, 2003. 1. 1.). -/
 def InServiceOption : Prop :=
