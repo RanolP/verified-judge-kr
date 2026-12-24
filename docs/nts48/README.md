@@ -38,3 +38,9 @@ literal은 2007년 전 문언에 정당한 사유가 없어 hold-out 3건을 놓
 - 입력이 판결의 평가 범주(견해 대립이 '무리가 아닌가', 신뢰 대상이 '공적 견해'인가)라서 결론에 가깝다.
   이 영역의 재현은 사실에서 결론을 계산했다기보다, 판례가 쓰는 범주와 결론의 대응이 일관되는지를 확인한 것이다.
 - 2019. 2. 12. 시행령 제28조①(질의회신 신뢰, 법령상 장애)은 범주에 흡수되어 따로 모형화하지 않았다.
+
+## 새 대장 구조
+
+문장 대장 `ledger/`, 규칙 `VerifiedJudgeKr/NTS/Penalty/Rules.lean`·`rules.json`, 판결 파일 `VerifiedJudgeKr/NTS/Penalty/Cases/`.
+결과와 설계 이유는 `rules_notes.md`, 공백은 `ledger_gaps.txt`. 위 표는 옛 파일의 수치다.
+새 모듈은 루트 `VerifiedJudgeKr.lean`에 넣지 않아 `lake build`가 확인하지 않는다. 파일마다 `lake env lean`으로 확인한다.
