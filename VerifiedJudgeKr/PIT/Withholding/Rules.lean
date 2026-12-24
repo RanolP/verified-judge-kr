@@ -212,9 +212,6 @@ def NoSeparateInterestWithholding (w : World) : Prop := w.unknownCreditorInteres
 구 소득세법 시행령 제198조(1975~1995), 시행령 제192조 제2항(1996~2010). -/
 def DeemedPaidOn (w : World) (d : Date) : Prop := w.noticeReceived = some d
 
-/-- 1996. 1. 1. 이후에 지급한 것으로 보는 소득에는 전부개정 소득세법(법률 제4803호)이 근거가 된다. [법리: deemed_date_law] -/
-def NewActBasis (w : World) : Prop := ∃ d, DeemedPaidOn w d ∧ 19960101 ≤ d
-
 /-- [법리: recipient_alive] 지급 의제일에 소득자가 이미 죽었으면 원천납세의무가 없고 원천징수의무도 없다. -/
 def RecipientDeadBeforeDeemedPayment (w : World) : Prop :=
   ∃ d n, w.recipientDied = some d ∧ DeemedPaidOn w n ∧ d < n

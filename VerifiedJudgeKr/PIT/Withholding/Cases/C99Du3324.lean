@@ -60,28 +60,8 @@ namespace I3
 법원의 결론: 처분(또는 그 쟁점 부분)은 적법하다
 [s19] 원문: "위헌여부에 관한 법리오해의 위법이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: deemed_date_law
+**미증명** (rule_gap): 다툼은 구 소득세법 제21조 제5항·신법 제20조 제4항의 위헌 주장이 처분에 영향을 주는지(각 처분의 근거 조문이 무엇인지)다. 판결은 이를 일반 법리로 적지 않고 이 사건의 결론으로만 적었다. 그 문장을 규칙으로 옮기면 순환이다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "그 소득금액 변동통지일인 1997. 6. 10." -/
-  f1 : w.noticeReceived = some 19970610
-
-theorem holding (w : World) (hf : Findings w) : NewActBasis w := by
-  exact ⟨19970610, hf.f1, by decide⟩
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    noticeReceived := some 19970610 }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I3
 

@@ -10,7 +10,6 @@
   "lawful": [
    "OutflowToRepresentative w",
    "EmbezzledSalary w",
-   "NewActBasis w",
    "GroundChangeAllowed w",
    "PenaltyStands w",
    "NotVoidedByLaterPayment w",
@@ -52,7 +51,6 @@
  "weak_goals": [
   "OutflowToRepresentative w",
   "EmbezzledSalary w",
-  "NewActBasis w",
   "GroundChangeAllowed w",
   "PenaltyStands w",
   "NotVoidedByLaterPayment w",
@@ -122,7 +120,6 @@
   "JointLiability",
   "LaterSharesNotExempt",
   "LuxResident",
-  "NewActBasis",
   "NoSeparateInterestWithholding",
   "NonMemberShareAtDomesticRate",
   "NotAssetUseBenefit",
@@ -158,12 +155,6 @@
   },
   "embezzled_salary": {
    "text": "대표이사·실질적 경영자가 횡령해 귀속시킨 법인 자금은 근로소득이고 사후 반환은 영향이 없다",
-   "sources": [
-    "99두3324"
-   ]
-  },
-  "deemed_date_law": {
-   "text": "인정상여는 지급 의제일에 시행 중인 법령을 근거로 한다",
    "sources": [
     "99두3324"
    ]
