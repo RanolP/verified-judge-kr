@@ -33,97 +33,97 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울중앙지법 2008. 7. 11. 선고 2008노717 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "원심이 인용한 제1심판결의 채용 증거들을 기록에 비추어 살펴보면, 원심이 그 판시와 같이 피고인에게는 제1심 범죄사실 기재와 같은 글을 게시함으로써 피해자를 비방할 목적과 명예훼손의 범의가 있다는 이유로 이 사건 공소사실을 유죄로 인정한 조치는 수긍이 가고, 거기에 상고이유에서 주장하는 바와 같이 공연성에 관한 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s8",
    "text": "그리고",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "구 정보통신망이용촉진 및 정보보호 등에 관한 법률(2007. 12. 21. 법률 제8778호로 개정되기 전의 것) 제61조 제2항 소정의 ‘사람을 비방할 목적’이란 가해의 의사 내지 목적을 요하는 것으로서, 공공의 이익을 위한 것과는 행위자의 주관적 의도의 방향에 있어 서로 상반되는 관계에 있다고 할 것이므로,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "형법 제310조의 공공의 이익에 관한 때에는 처벌하지 아니한다는 규정은 사람을 비방할 목적이 있어야 하는",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "구 정보통신망이용촉진 및 정보보호 등에 관한 법률 제61조 제2항 소정의 행위에 대하여는 적용되지 아니한다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "고 할 것인바, 앞서 본 바와 같이 피고인에게 피해자를 비방하고자 하는 목적이 있었다는 원심의 판단이 정당한 이상, 이 부분에 관한 상고이유의 주장은 받아들일 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "한편,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "형법 제20조 소정의 ‘사회상규에 위배되지 아니하는 행위’라 함은 법질서 전체의 정신이나 그 배후에 놓여 있는 사회윤리 내지 사회통념에 비추어 용인될 수 있는 행위를 말하고, 어떠한 행위가 사회상규에 위배되지 아니하는 정당한 행위로서 위법성이 조각되는 것인지는 구체적인 사정 아래서 합목적적, 합리적으로 고찰하여 개별적으로 판단되어야 하므로, 이와 같은 정당행위를 인정하려면 첫째 그 행위의 동기나 목적의 정당성, 둘째 행위의 수단이나 방법의 상당성, 셋째 보호이익과 침해이익과의 법익 균형성, 넷째 긴급성, 다섯째 그 행위 외에 다른 수단이나 방법이 없다는 보충성 등의 요건을 갖추어야 하는바",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s15",
    "text": "(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s16",
    "text": "대법원 2003. 9. 26. 선고 2003도3000 판결 참조), 기록에 의하면, 피고인이 제1심 범죄사실 기재와 같은 글에는 피해자가 주민을 기만하고, 또 주민에 거짓말을 하였다는 등으로 피해자를 비방하는 내용으로 일관하고 있어 행위의 목적이나 수단이 정당하다고 할 수 없다 할 것이므로, 이 부분에 관한 상고이유의 주장도 받아들일 수 없다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s17",
    "text": "또한, 벌금형이 선고된 이 사건에서 형이 너무 무겁다는 취지의 주장은 적법한 상고이유가 될 수 없다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s18",
    "text": "그러므로 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s19",
    "text": "대법관 박일환(재판장) 양승태(주심) 박시환 김능환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -131,8 +131,38 @@
    "id": "2008도6999-1",
    "set": "calibration",
    "old_expect": "guilty",
-   "old_facts": "charge := .netFalse, truth := some .falsehood",
-   "old_note": "[허위성은 다툼 없음(원심 인정, 상고이유는 비방 목적·제310조): truth := falsehood] 비방 목적과 명예훼손 범의를 인정해 유죄로 본 원심을 수긍했다. 비방 목적이 필요한 구법 제61조 제2항에는 제310조가 적용되지 않고, 글이 비방으로 일관해 정당행위도 아니라며 상고를 기각했다."
+   "old_note": "[허위성은 다툼 없음(원심 인정, 상고이유는 비방 목적·제310조): truth := falsehood] 비방 목적과 명예훼손 범의를 인정해 유죄로 본 원심을 수긍했다. 비방 목적이 필요한 구법 제61조 제2항에는 제310조가 적용되지 않고, 글이 비방으로 일관해 정당행위도 아니라며 상고를 기각했다.",
+   "court_conclusion": "guilty",
+   "findings": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s7",
+     "quote": "피해자를 비방할 목적과 명예훼손의 범의가 있다",
+     "prop": "w.slanderPurpose"
+    },
+    {
+     "name": "a2",
+     "src": "s7",
+     "quote": "피해자를 비방할 목적과 명예훼손의 범의가 있다",
+     "prop": "w.intent"
+    },
+    {
+     "name": "a3",
+     "src": "s16",
+     "quote": "행위의 목적이나 수단이 정당하다고 할 수 없다",
+     "prop": "¬ w.socialNormOk"
+    }
+   ],
+   "conclusion": {
+    "src": "s7",
+    "quote": "유죄로 인정한 조치는 수긍이 가고"
+   },
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "게시 매체·공개 범위·적시 사실·특정을 말하는 구절이 이 판결문에 없다(원심 범죄사실을 인용만 한다).",
+   "model": "slanderPurpose := True\nintent := True\nsocialNormOk := False",
+   "same_case_doctrine": []
   }
  ]
 }
