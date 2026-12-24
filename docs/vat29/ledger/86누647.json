@@ -165,14 +165,15 @@
      "name": "a1",
      "src": "s12",
      "quote": "그 기재의 각 가액은 실지거래가액으로 인정된다",
-     "prop": "¬ w.recordShownFalse"
+     "prop": "¬ w.recordShownFalse",
+     "note": "원심 평가의 수긍: s18 \"원심이 위와 같은 취지에서 … 취소한 조처는 정당하고\"(s17에서 이어지는 문장)"
     }
    ],
-   "status": "unproved",
+   "status": "proved",
    "model": "recordedSeparately := some true\nsetting := .landWithBuilding\nbasis := .apportionByStandardValue",
    "same_case_doctrine": [],
-   "unproved_kind": "other",
-   "unproved_reason": "장부 기재가 허위가 아니라는 판단(분양가액은 실지거래가액)의 근거 구절이 원심 설명 문장(s12)뿐이다. 대법원은 원심의 조처가 정당하다고만 해서 옮길 자기 판단 문장이 없다."
+   "goal": "¬ MethodAllowed w",
+   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega"
   }
  ]
 }

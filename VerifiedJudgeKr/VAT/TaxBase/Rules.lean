@@ -137,6 +137,8 @@ structure World where
   recordedSeparately : Option Bool
   /-- 그 감정이 부동산의 위치·주위환경·이용상황·인접 지역의 사례 등을 참작해 산정되었다. -/
   appraisalUsedLocalFactors : Option Bool
+  /-- [평가] 그 감정가액이 객관적이고 합리적인 방법으로 산정되었다. -/
+  appraisalReasonable : Prop
   -- 평가적 원시 술어
   /-- [평가] 특수관계 없는 자 사이의 정상적인 거래 실례가 없다. -/
   noComparable : Prop
@@ -223,7 +225,8 @@ def Included (w : World) : Prop :=
   [법리 `separateRecord`] 구분해 적었으면 허위·누락이 밝혀지지 않는 한 불분명하지 않다.
   2019-01-01부터의 예외(구분 가액이 안분액과 30% 이상 차이 나면 안분, 법률 16101호)는 옮기지 않았다.
 * 특수관계 임대: 시가는 정상거래에서 형성되는 가격이다(영 제50조 제1항, 제52조).
-  [법리 `appraisalFallback`] 그런 거래 실례가 없으면 위치·환경 등을 참작한 감정가액도 시가로 볼 수 있다.
+  [법리 `appraisalFallback`] 그런 거래 실례가 없으면 위치·환경 등을 참작해 객관적이고 합리적인 방법으로 산정한
+  감정가액도 시가로 볼 수 있다.
   [법리 `rentFormula`] 건물 임대료에 비례하는 산식은 그 가격을 구하는 합리적 방법이 아니다. -/
 def MethodAllowed (w : World) : Prop :=
   match w.setting with
@@ -234,7 +237,8 @@ def MethodAllowed (w : World) : Prop :=
       w.basis = .apportionByStandardValue ∧ (w.recordedSeparately = some false ∨ w.recordShownFalse)
   | .relatedLease =>
       w.basis = .suppliedValue ∨
-      (w.basis = .appraisal ∧ w.noComparable ∧ w.appraisalUsedLocalFactors = some true)
+      (w.basis = .appraisal ∧ w.noComparable ∧ w.appraisalUsedLocalFactors = some true ∧
+        w.appraisalReasonable)
 
 /-- 가정의 무모순 확인에 쓰는 바탕 모델. -/
 def World.base : World where
@@ -264,5 +268,6 @@ def World.base : World where
   noComparable := False
   recordShownFalse := False
   unfairlyLow := False
+  appraisalReasonable := False
 
 end VJK.VAT.TaxBase
