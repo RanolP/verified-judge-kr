@@ -173,7 +173,32 @@
    "old_expect": "unlawful",
    "old_note": "피고는 감사원 감사결과 시정요구에 따라 2012. 8. 10. 2007~2010 사업연도 법인세를 부과하면서 과세예고 통지를 하지 않았다. 대법원은 법령상 과세예고 통지 대상이 아니거나 과세전적부심사를 거치지 않아도 되는 예외사유가 없는 한 과세예고 통지를 하지 않아 과세전적부심사 기회를 주지 않은 과세처분은 중대한 절차적 하자가 있어 위법하고, 감사원의 ",
    "court_conclusion": "unlawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s16",
+     "quote": "2012. 8. 10. 원고에게",
+     "prop": "w.dispDate = some 20120810"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "법인세를 부과하는 이 사건 처분",
+     "prop": "w.disposition = .assessment"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "2007 내지 2010 사업연도 법인세",
+     "prop": "w.dispTax = .corp"
+    },
+    {
+     "name": "f4",
+     "src": "s16",
+     "quote": "감사원의 감사결과 시정요구에 따르기 위해",
+     "prop": "w.noticeRaised = some [.auditBoardDirective]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "auditboard_no_excuse",
@@ -182,7 +207,7 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "다툼(감사원 처분지시가 예외 사유인지)은 규칙 NoticeExcuse에 옮겼다. 빠진 사실: (1) 과세예고통지를 하지 않았다는 인정사실(s16·s25는 '하지 않았더라도'라는 가정 표현뿐이다), (2) 통지 대상임을 정할 납세고지 세액(2012. 8. 10. 당시 300만 원 이상).",
-   "model": "",
+   "model": "dispDate := some 20120810\ndisposition := .assessment\ndispTax := .corp\nnoticeRaised := some [.auditBoardDirective]",
    "conclusion": {
     "src": "s23",
     "quote": "그 과세처분은 위법하다고 보아야 할 것이다"

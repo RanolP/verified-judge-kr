@@ -25,6 +25,30 @@ namespace I1
 **미증명** (court_undetermined): 쟁점은 각하 재결의 고유한 위법이다. 법원은 과세예고통지 생략 처분이 특별한 사정이 없는 한 위법하고, 무효로 인정되면 납세고지 효력이 없다고 하면서(s31) '여지가 있다'고만 하고(s32) 심리하라며 파기환송했다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s31] 원문: "부가가치세 부과처분" -/
+  f1 : w.dispTax = .vat
+  /-- [s31] 원문: "부가가치세 부과처분" -/
+  f2 : w.disposition = .assessment
+  /-- [s31] 원문: "과세예고통지를 생략한 채 이루어진" -/
+  f3 : w.noPreNotice = true
+  /-- [s31] 원문: "3개월 이하임을 이유로" -/
+  f4 : w.noticeRaised = some [.limitation]
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    dispTax := .vat
+    disposition := .assessment
+    noPreNotice := true
+    noticeRaised := some [.limitation] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 end VJK.NTS81.Cases.C2023Du46777

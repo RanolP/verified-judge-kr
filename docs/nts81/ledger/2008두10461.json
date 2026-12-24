@@ -128,13 +128,32 @@
    "old_expect": "lawful",
    "old_note": "'조세탈루의 혐의를 인정할 만한 명백한 자료가 있는 경우'는 탈루사실이 확인될 상당한 정도의 개연성이 객관성과 합리성이 뒷받침되는 자료에 의하여 인정되는 경우로 엄격히 제한되어야 한다고 하였다. 제보자가 탈세 기간 중 법인등기부상 대표이사였고, 제보에 허위 세금계산서 수취 방법과 통장사본·계좌번호가 구체적으로 적시되고 관련 서류가 첨부되었으며, 조사 결과 ",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "이 사건 1차 세무조사",
+     "prop": "w.priorFormalAudit = true"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "이 사건 2차 세무조사는",
+     "prop": "w.laterFormalAudit = true"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "조세탈루의 혐의를 인정할 만한 명백한 자료에 기하여",
+     "prop": "w.reauditRaised = some [.clearMaterial]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 탈세제보가 '명백한 자료'(객관성과 합리성이 뒷받침되는 자료에 의한 탈루의 상당한 개연성)인지다. 법원의 판단 문장(s14)은 제보의 구체성·첨부서류·사후 확인을 종합해 그 결론 자체를 말한다. 규칙은 '명백한 자료'를 평가적 원시 술어로만 두므로 그 문장을 전제로 받으면 순환이다.",
-   "model": "",
+   "model": "priorFormalAudit := true\nlaterFormalAudit := true\nreauditRaised := some [.clearMaterial]",
    "conclusion": {
     "src": "s14",
     "quote": "원심의 이와 같은 사실인정과 판단은 정당하고"

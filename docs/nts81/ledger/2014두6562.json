@@ -178,7 +178,56 @@
    "old_expect": "undetermined",
    "old_note": "서울지방국세청장은 2008. 7. 14.~8. 8. 제1차 세무조사(2005 사업연도 통합조사, 결과통지에서 2003~2007 사업연도 법인세 항목 적출)를 한 뒤 2011. 11. 8. 2007~2010 사업연도 통합조사를 개시하고 2012. 2. 14. 2006 사업연도 일부로 범위를 확대하여 성과상여금을 손금불산입하였다. 대법원은 제2차 세무조사가 재",
    "court_conclusion": "undetermined",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s18",
+     "quote": "법인세를 각 증액경정",
+     "prop": "w.dispTax = .corp"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "법인사업자통합조사",
+     "prop": "w.priorFormalAudit = true"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "2003 내지 2007 사업연도 법인세 항목이 적출된",
+     "prop": "(Tax.corp, 2006) ∈ w.priorScope"
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "2011. 11. 8. 원고에 대한 2007 내지 2010 사업연도 법인제세 통합조사를 개시",
+     "prop": "∃ d, w.auditStart = some d ∧ 20111108 ≤ d"
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "법인제세 통합조사를 개시한",
+     "prop": "w.laterFormalAudit = true"
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "2006 사업연도 법인제세 부분조사를 개시하였다",
+     "prop": "(Tax.corp, 2006) ∈ w.laterScope"
+    },
+    {
+     "name": "f7",
+     "src": "s18",
+     "quote": "그 조사결과에 따른 내용을 반영하여",
+     "prop": "w.basedOnAudit = true"
+    },
+    {
+     "name": "f8",
+     "src": "s20",
+     "quote": "재조사의 예외적 허용사유가 있다는 피고의 주장",
+     "prop": "w.reauditRaised = some [.multiPeriod]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "multi_period"
@@ -186,7 +235,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "법원은 하나의 원인(2005. 11. 8. 이사회결의)에 해당해 예외일 '여지가 있다'고만 하고(s25), 구체적 자료에 의해 조사를 개시했는지 심리하라며 파기환송했다(s27). 규칙의 concreteAtStart가 확정되지 않았다.",
-   "model": "",
+   "model": "dispTax := .corp\npriorFormalAudit := true\nauditStart := some 20111108\nlaterFormalAudit := true\nbasedOnAudit := true\nreauditRaised := some [.multiPeriod]\npriorScope := [(.corp, 2006)]\nlaterScope := [(.corp, 2006)]",
    "conclusion": {
     "src": "s27",
     "quote": "제2차 세무조사가 위법한지 여부를 판단하였어야 했다"

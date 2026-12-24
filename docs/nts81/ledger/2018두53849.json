@@ -178,13 +178,26 @@
    "old_expect": "lawful",
    "old_note": "원심은 피고가 원고가 제출한 법인세 신고서, 매입처별세금계산서합계표, 부가가치세신고서, 지급명세서, 사업자등록, 법인등기부 등 객관성과 합리성이 뒷받침되는 자료에 의하여 신고내용에 탈루나 오류가 있다고 보아 비정기조사 대상자로 선정하였으므로 선정이 위법하지 않다고 판단하였고, 대법원은 이를 수긍하여 상고를 기각하였다. 세무조사 개시일 등 날짜는 판결문에 나",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s26",
+     "quote": "세무조사기간 중",
+     "prop": "w.laterFormalAudit = true"
+    },
+    {
+     "name": "f2",
+     "src": "s24",
+     "quote": "객관성과 합리성이 충분히 뒷받침되는 자료에 의해",
+     "prop": "w.selectionRaised = some [.clearMaterial]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "다툼은 비정기조사 선정사유('명백한 자료')가 있었는지다. 근거는 그 사유가 인정된다는 원심 판단 하나(s24)뿐이어서 전제(selHeld .clearMaterial)로 받으면 결론과 같아진다.",
-   "model": "",
+   "model": "laterFormalAudit := true\nselectionRaised := some [.clearMaterial]",
    "conclusion": {
     "src": "s28",
     "quote": "원심의 위와 같은 판단에 세무조사의 절차상 하자 등에 대한 심리를 다하지 아니하거나 법리를 오해한 잘못이 없다"
@@ -197,13 +210,20 @@
    "old_expect": "lawful",
    "old_note": "원심은 세무조사의 착수·진행 경위에 비추어 피고가 사전통지 절차를 생략한 것은 신고내용에 탈루나 오류의 혐의가 있었고 증거인멸이 우려되는 상황에서 이루어진 것이어서 현저히 합리성을 잃어 위법하다고 볼 수 없다고 판단하였고(조사 중지신청 수용, 소명기회 부여 사정도 설시), 대법원은 이를 수긍하였다. 조사 개시일은 판결문에 나오지 않는다. 적용 조문은 구 국",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s26",
+     "quote": "세무조사기간 중",
+     "prop": "w.laterFormalAudit = true"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "사전통지 생략(법 제81조의7① 단서)의 적법 요건을 규칙에 두지 않았다. 판단 근거도 '증거인멸이 우려되는 상황'이라는 원심 판단(s25)이 곧 단서 요건이다.",
-   "model": "",
+   "model": "laterFormalAudit := true",
    "conclusion": {
     "src": "s28",
     "quote": "원심의 위와 같은 판단에 세무조사의 절차상 하자 등에 대한 심리를 다하지 아니하거나 법리를 오해한 잘못이 없다"

@@ -148,7 +148,32 @@
    "old_expect": "unlawful",
    "old_note": "원심은 과세관청이 과세행정을 장기간 해태하여 스스로 제척기간 만료일까지 3개월 이하에 이르는 사정을 초래하고 이를 이유로 과세예고통지를 생략한 채 과세전적부심사 기회를 주지 않은 것은 제3호 규정 예외사유에 해당하지 않는다고 보아 처분을 취소하였다. 대법원은 과세예고통지를 생략한 처분이 위법하다는 원심 판단이 정당하다고 하였다. 처분일, 제척기간 만료일, ",
    "court_conclusion": "unlawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s20",
+     "quote": "법인세 부과처분",
+     "prop": "w.dispTax = .corp"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "법인세 부과처분",
+     "prop": "w.disposition = .assessment"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "과세예고통지를 생략한 채 이루어진 위 처분",
+     "prop": "w.noPreNotice = true"
+    },
+    {
+     "name": "f4",
+     "src": "s20",
+     "quote": "3개월 이하의 기간에 이르는 사정을 초래하고, 이를 이유로",
+     "prop": "w.noticeRaised = some [.limitation]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "limitation_not_notice",
@@ -157,7 +182,7 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "빠진 사실: 납세고지 세액(100만 원 이상)과 처분일. 둘 다 NoticeTarget에 필요한데 판결문에 없다(2014 사업연도 법인세 부과처분이라는 것만 있다).",
-   "model": "",
+   "model": "dispTax := .corp\ndisposition := .assessment\nnoPreNotice := true\nnoticeRaised := some [.limitation]",
    "conclusion": {
     "src": "s21",
     "quote": "과세예고통지를 생략한 채 이루어진 위 처분이 위법하다는 원심의 판단은 정당하다"

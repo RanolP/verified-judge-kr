@@ -138,7 +138,20 @@
    "old_expect": "unlawful",
    "old_note": "원심은 각 처분이 원고의 과세전적부심사 청구나 그 결정 전에 이루어져 무효이고, 피고가 든 사정만으로는 긴급한 과세처분의 필요가 있어 예외사유가 있었다고 보기 어렵다고 판단하였고, 대법원은 이를 정당하다고 하였다. 고발·통고처분 대상이나 공소시효 만료로 고발·통고처분이 이루어지지 않은 경우도 예외라는 피고 주장은 상고심의 새로운 주장이라 판단하지 않았다(고",
    "court_conclusion": "unlawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s16",
+     "quote": "과세전적부심사 청구나 그에 대한 결정이 있기 전에 이루어져",
+     "prop": "w.reviewStage = some .beforeClaimOrDecision"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "긴급하게 과세처분을 할 필요가 있어",
+     "prop": "w.waitRaised = some [.earlyCollection]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "wait_void"
@@ -146,7 +159,7 @@
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "다툼은 납기전징수(국세 포탈 행위) 예외가 있었는지다. 법리(s14)는 '적극적 행위'와 '긴급한 과세처분의 필요'를 요구하는데, 판단은 '예외사유가 있었다고 보기 어렵다'는 원심 판단(s16) 하나다. 이를 ¬waitHeld .earlyCollection으로 받으면 결론과 같아진다.",
-   "model": "",
+   "model": "reviewStage := some .beforeClaimOrDecision\nwaitRaised := some [.earlyCollection]",
    "conclusion": {
     "src": "s17",
     "quote": "과세전적부심사의 예외사유에 관한 법리를 오해하거나 판단을 누락하여 판결 결과에 영향을 미친 잘못이 없다"

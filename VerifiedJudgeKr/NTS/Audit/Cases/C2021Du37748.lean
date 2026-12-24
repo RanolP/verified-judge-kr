@@ -25,6 +25,24 @@ namespace I1
 **미증명** (other): 다툼은 납기전징수(국세 포탈 행위) 예외가 있었는지다. 법리(s14)는 '적극적 행위'와 '긴급한 과세처분의 필요'를 요구하는데, 판단은 '예외사유가 있었다고 보기 어렵다'는 원심 판단(s16) 하나다. 이를 ¬waitHeld .earlyCollection으로 받으면 결론과 같아진다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s16] 원문: "과세전적부심사 청구나 그에 대한 결정이 있기 전에 이루어져" -/
+  f1 : w.reviewStage = some .beforeClaimOrDecision
+  /-- [s16] 원문: "긴급하게 과세처분을 할 필요가 있어" -/
+  f2 : w.waitRaised = some [.earlyCollection]
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    reviewStage := some .beforeClaimOrDecision
+    waitRaised := some [.earlyCollection] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 end VJK.NTS81.Cases.C2021Du37748

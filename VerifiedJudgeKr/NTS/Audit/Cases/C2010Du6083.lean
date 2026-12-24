@@ -25,6 +25,39 @@ namespace I1
 **미증명** (other): 이 부분(공통매입세액 불공제)이 적법한 근거는 '2차 세무조사와는 무관하게 당초 경정처분의 오류를 경정한 것뿐'이라는 판단 하나다(s11). 이를 basedOnAudit = false로 받으면 전제 하나가 곧 결론이 되어 증명으로 세지 않았다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "2006. 9. 4.부터 9. 13.까지" -/
+  f1 : ∃ d, w.auditStart = some d ∧ 20060904 ≤ d
+  /-- [s10] 원문: "최초 세무조사" -/
+  f2 : w.priorFormalAudit = true
+  /-- [s10] 원문: "분양수입금액 732,280,000원의 신고를 누락하고" -/
+  f3 : w.priorCollected = some true
+  /-- [s10] 원문: "이하 ‘2차 세무조사’라 한다" -/
+  f4 : w.laterFormalAudit = true
+  /-- [s10] 원문: "2003년 제1기분 부가가치세 27,268,580원" -/
+  f5 : w.dispTax = .vat
+  /-- [s10] 원문: "2003년 제1기분 부가가치세 27,907,290원" -/
+  f6 : (Tax.vat, 20031) ∈ w.priorScope
+  /-- [s10] 원문: "공제받았고(2003년 제1, 2기)" -/
+  f7 : (Tax.vat, 20031) ∈ w.laterScope
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    auditStart := some 20060904
+    priorFormalAudit := true
+    priorCollected := some true
+    laterFormalAudit := true
+    dispTax := .vat
+    priorScope := [(.vat, 20031)]
+    laterScope := [(.vat, 20031)] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 namespace I2

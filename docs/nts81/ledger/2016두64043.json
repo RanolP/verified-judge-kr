@@ -143,7 +143,26 @@
    "old_expect": "lawful",
    "old_note": "원심은 감사 과정에서 피고 담당 공무원의 요청으로 원고 회계팀장과 세무자문 회계사가 당초 신고 시 제출한 자료를 중심으로 약 30분~1시간 계산근거 등을 단순 설명한 사정만으로는 재조사가 금지되는 세무조사에 해당하지 않아 그 후의 법인세 통합조사가 위법한 재조사가 아니라고 판단하였다. 대법원은 제1심 이유 설시에 일부 부적절한 부분이 있으나 재조사에 해당하",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "원고 회계팀장과 세무자문 회계사는 피고 담당 공무원을 대신하여 감사담당 공무원에게",
+     "prop": "w.priorDirectContact = true"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "2007 내지 2011 사업연도 법인세 통합조사",
+     "prop": "w.laterFormalAudit = true"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "2007 내지 2011 사업연도 법인세",
+     "prop": "w.dispTax = .corp"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "conduct"
@@ -151,7 +170,7 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 감사 중 30분~1시간의 설명이 '세무조사'인지다. 법리(s9)는 여러 사정의 종합판단이고, 대법원은 원심 이유 일부가 부적절하다면서 결론만 유지한다(s11). 어느 요건(직접 접촉·상당한 시일·검사·결정 목적)이 빠졌다는 판단이 없어 규칙의 요건을 부정할 전제를 고를 수 없다.",
-   "model": "",
+   "model": "priorDirectContact := true\nlaterFormalAudit := true\ndispTax := .corp",
    "conclusion": {
     "src": "s11",
     "quote": "위 법인세 통합조사가 금지되는 재조사에 해당하지 아니한다고 본 결론은 앞서 본 법리에 기초한 것으로서"

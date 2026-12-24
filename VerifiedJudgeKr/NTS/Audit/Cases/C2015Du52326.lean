@@ -25,6 +25,30 @@ namespace I2
 **미증명** (no_facts): 다툼(감사원 처분지시가 예외 사유인지)은 규칙 NoticeExcuse에 옮겼다. 빠진 사실: (1) 과세예고통지를 하지 않았다는 인정사실(s16·s25는 '하지 않았더라도'라는 가정 표현뿐이다), (2) 통지 대상임을 정할 납세고지 세액(2012. 8. 10. 당시 300만 원 이상).
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s16] 원문: "2012. 8. 10. 원고에게" -/
+  f1 : w.dispDate = some 20120810
+  /-- [s16] 원문: "법인세를 부과하는 이 사건 처분" -/
+  f2 : w.disposition = .assessment
+  /-- [s16] 원문: "2007 내지 2010 사업연도 법인세" -/
+  f3 : w.dispTax = .corp
+  /-- [s16] 원문: "감사원의 감사결과 시정요구에 따르기 위해" -/
+  f4 : w.noticeRaised = some [.auditBoardDirective]
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    dispDate := some 20120810
+    disposition := .assessment
+    dispTax := .corp
+    noticeRaised := some [.auditBoardDirective] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I2
 
 end VJK.NTS81.Cases.C2015Du52326

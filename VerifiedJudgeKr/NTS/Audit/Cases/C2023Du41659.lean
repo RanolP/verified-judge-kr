@@ -25,6 +25,27 @@ namespace I1
 **미증명** (no_facts): 다툼(제척기간 3개월 이하가 과세예고통지의 예외인지)은 규칙 NoticeExcuse에 옮겼다. 빠진 사실: 납세고지 세액(100만 원 이상)과 처분일. 둘 다 NoticeTarget에 필요한데 판결문에 없다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s27] 원문: "2013년 귀속 양도소득세" -/
+  f1 : w.dispTax = .income
+  /-- [s28] 원문: "과세예고통지를 생략한 이 사건 처분" -/
+  f2 : w.noPreNotice = true
+  /-- [s28] 원문: "제3호 규정의 예외사유" -/
+  f3 : w.noticeRaised = some [.limitation]
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    dispTax := .income
+    noPreNotice := true
+    noticeRaised := some [.limitation] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 end VJK.NTS81.Cases.C2023Du41659

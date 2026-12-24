@@ -148,7 +148,39 @@
    "old_expect": "unlawful",
    "old_note": "현행 국세기본법 제81조의15를 적용하였다(구 법 표기는 구 국세기본법 시행령 제12조의3과 구 조세특례제한법뿐). 원심은 지방이전 감면세액 추징 법인세의 부과제척기간 기산일이 본점을 수도권으로 이전한 2017. 7. 5.이 아니라 2017 사업연도 법인세 신고기한 다음 날인 2018. 4. 1.이고 만료일은 2023. 3. 31.이어서, 과세예고통지일인 ",
    "court_conclusion": "unlawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s20",
+     "quote": "과세예고통지가 이루어진 2022. 6. 21.",
+     "prop": "w.noticeDate = some 20220621"
+    },
+    {
+     "name": "f2",
+     "src": "s21",
+     "quote": "위 과세예고통지일과 같은 날 이 사건 처분",
+     "prop": "w.dispDate = some 20220621",
+     "note": "처분일은 s20의 과세예고통지일 2022. 6. 21.과 '같은 날'"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "청구기간이 도과하기 전에",
+     "prop": "w.reviewStage = some .beforeClaimDeadline"
+    },
+    {
+     "name": "f4",
+     "src": "s19",
+     "quote": "법인세 납부의무",
+     "prop": "w.dispTax = .corp"
+    },
+    {
+     "name": "f5",
+     "src": "s20",
+     "quote": "국세기본법 제81조의15 제3항 제3호에 따라",
+     "prop": "w.waitRaised = some [.limitation]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "wait_void"
@@ -156,7 +188,7 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 부과제척기간 기산일(영 제12조의3②3)이고, 규칙에는 제척기간 계산이 없다. 만료일 2023. 3. 31.(s20)을 사실로 받으면 3개월 예외 부정은 날짜 계산만 남아 다툼의 답을 전제로 받는 것이 된다.",
-   "model": "",
+   "model": "noticeDate := some 20220621\ndispDate := some 20220621\nreviewStage := some .beforeClaimDeadline\ndispTax := .corp\nwaitRaised := some [.limitation]",
    "conclusion": {
     "src": "s22",
     "quote": "이러한 원심의 판단에 상고이유 주장과 같이 구 국세기본법 시행령 제12조의3 제2항 제3호 등에 관한 법리를 오해하는 등으로 판결에 영향을 미친 잘못이 없다"

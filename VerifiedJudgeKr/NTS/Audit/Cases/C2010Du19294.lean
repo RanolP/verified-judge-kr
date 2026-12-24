@@ -25,6 +25,39 @@ namespace I2
 **미증명** (rule_gap): 다툼은 2001 사업연도 재조사에 '명백한 자료'가 있었는지다. 근거 사실(s28: 교환청구권 행사 확인, 같은 구조의 서울도시가스 과세)은 있으나 이를 '명백한 자료'로 이끄는 일반 규칙이 없고, s29의 판단은 예외 해당 자체라 전제로 받으면 순환이다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+structure Findings (w : World) : Prop where
+  /-- [s24] 원문: "1999 사업연도 법인제세 통합조사" -/
+  f1 : w.priorFormalAudit = true
+  /-- [s24] 원문: "비롯한 몇 가지 문제를 조사하였으나" -/
+  f2 : w.priorCollected = some true
+  /-- [s24] 원문: "2001 사업연도 법인세와 관련하여서도 이 사건 교환사채 인수경위 등을 비롯한 몇 가지 문제를 조사하였으나" -/
+  f3 : (Tax.corp, 2001) ∈ w.priorScope
+  /-- [s24] 원문: "2005. 10. 27.부터 2006. 3. 17.까지" -/
+  f4 : ∃ d, w.auditStart = some d ∧ 20051027 ≤ d
+  /-- [s24] 원문: "2001 사업연도 내지 2004 사업연도 법인세와 관련하여서도 세무조사를 한 다음" -/
+  f5 : (Tax.corp, 2001) ∈ w.laterScope
+  /-- [s24] 원문: "법인세와 관련하여서도 세무조사를 한 다음" -/
+  f6 : w.laterFormalAudit = true
+  /-- [s25] 원문: "‘조세탈루의 혐의를 인정할 만한 명백한 자료가 있는 경우’로 볼 수 없으므로" -/
+  f7 : w.reauditRaised = some [.clearMaterial]
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    priorFormalAudit := true
+    priorCollected := some true
+    auditStart := some 20051027
+    laterFormalAudit := true
+    reauditRaised := some [.clearMaterial]
+    priorScope := [(.corp, 2001)]
+    laterScope := [(.corp, 2001)] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I2
 
 namespace I3
@@ -37,6 +70,31 @@ namespace I3
 
 **미증명** (no_facts): 빠진 사실: 2002~2004 사업연도가 제1차 세무조사(또는 그 밖의 종전 조사)의 대상이 아니었다는 문장. s24는 제1차 조사가 1999 사업연도 통합조사와 2001 사업연도 관련 몇 가지 문제를 다뤘다고 할 뿐 다른 연도를 다루지 않았다고 하지 않는다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+structure Findings (w : World) : Prop where
+  /-- [s24] 원문: "2005. 10. 27.부터 2006. 3. 17.까지" -/
+  f1 : ∃ d, w.auditStart = some d ∧ 20051027 ≤ d
+  /-- [s24] 원문: "법인세와 관련하여서도 세무조사를 한 다음" -/
+  f2 : w.laterFormalAudit = true
+  /-- [s24] 원문: "2001 사업연도 내지 2004 사업연도 법인세" -/
+  f3 : (Tax.corp, 2002) ∈ w.laterScope
+  /-- [s24] 원문: "2001 사업연도 내지 2004 사업연도 법인세" -/
+  f4 : (Tax.corp, 2003) ∈ w.laterScope
+  /-- [s24] 원문: "2001 사업연도 내지 2004 사업연도 법인세" -/
+  f5 : (Tax.corp, 2004) ∈ w.laterScope
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    auditStart := some 20051027
+    laterFormalAudit := true
+    laterScope := [(.corp, 2002), (.corp, 2003), (.corp, 2004)] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I3
 

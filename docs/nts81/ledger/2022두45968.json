@@ -213,7 +213,104 @@
    "old_expect": "unlawful",
    "old_note": "파기환송. 원심은 세무조사결과통지 내용 중 통고처분의 대상이 된 부분뿐 아니라 그렇지 않은 부분에도 예외조항(구 국세기본법 제81조의15 제2항 제2호)이 적용되어 과세전적부심사 없이 곧바로 과세할 수 있다고 보았으나, 대법원은 통고처분 대상 범칙행위와 동일성이 인정되지 않는 부분에는 예외사유가 없다고 하여 법리오해로 파기하였다. 이 쟁점은 통고처분 대상과",
    "court_conclusion": "unlawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "2016. 4. 21.부터",
+     "prop": "∃ d, w.auditStart = some d ∧ 20160421 ≤ d"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "법인제세 통합조사",
+     "prop": "w.laterFormalAudit = true"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "2016. 10. 4.",
+     "prop": "w.dispDate = some 20161004"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "30일이 지나기 전인",
+     "prop": "w.reviewStage = some .beforeClaimDeadline"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "법인세(가산세 포함)를 증액경정·고지",
+     "prop": "w.dispTax = .corp"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "2011 내지 2015 사업연도 귀속 법인세",
+     "prop": "2011 ∈ w.dispPeriods"
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "quote": "2011 내지 2015 사업연도 귀속 법인세",
+     "prop": "2012 ∈ w.dispPeriods"
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "quote": "2011 내지 2015 사업연도 귀속 법인세",
+     "prop": "2013 ∈ w.dispPeriods"
+    },
+    {
+     "name": "f9",
+     "src": "s13",
+     "quote": "2011 내지 2015 사업연도 귀속 법인세",
+     "prop": "2014 ∈ w.dispPeriods"
+    },
+    {
+     "name": "f10",
+     "src": "s13",
+     "quote": "2011 내지 2015 사업연도 귀속 법인세",
+     "prop": "2015 ∈ w.dispPeriods"
+    },
+    {
+     "name": "f11",
+     "src": "s14",
+     "quote": "2011 내지 2015 사업연도에 가공의 공사원가를 계상하고 해외공사 수입금액을 누락하여 원고의 법인세를 포탈한 행위",
+     "prop": "(Tax.corp, 2011) ∈ w.accusedScope"
+    },
+    {
+     "name": "f12",
+     "src": "s14",
+     "quote": "2011 내지 2015 사업연도에 가공의 공사원가를 계상하고 해외공사 수입금액을 누락하여 원고의 법인세를 포탈한 행위",
+     "prop": "(Tax.corp, 2012) ∈ w.accusedScope"
+    },
+    {
+     "name": "f13",
+     "src": "s14",
+     "quote": "2011 내지 2015 사업연도에 가공의 공사원가를 계상하고 해외공사 수입금액을 누락하여 원고의 법인세를 포탈한 행위",
+     "prop": "(Tax.corp, 2013) ∈ w.accusedScope"
+    },
+    {
+     "name": "f14",
+     "src": "s14",
+     "quote": "2011 내지 2015 사업연도에 가공의 공사원가를 계상하고 해외공사 수입금액을 누락하여 원고의 법인세를 포탈한 행위",
+     "prop": "(Tax.corp, 2014) ∈ w.accusedScope"
+    },
+    {
+     "name": "f15",
+     "src": "s14",
+     "quote": "2011 내지 2015 사업연도에 가공의 공사원가를 계상하고 해외공사 수입금액을 누락하여 원고의 법인세를 포탈한 행위",
+     "prop": "(Tax.corp, 2015) ∈ w.accusedScope"
+    },
+    {
+     "name": "f16",
+     "src": "s21",
+     "quote": "이 사건 예외조항에 따라 과세전적부심사를 거치지 않고 곧바로 과세처분을 할 수 있다",
+     "prop": "w.waitRaised = some [.criminal]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "accusation_scope"
@@ -221,7 +318,7 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "빠진 사실: 이 사건 부과처분의 어느 항목이 통고처분의 범칙행위와 동일성이 없는지(sameAccusedAct의 부정). s12의 부과 사유에는 유가증권 손상차손이 있고 s14의 통고 사유에는 그것이 열거되지 않았으나 '행위 등'이라 적었고, 법원은 비동일 부분을 특정하지 않은 채 파기환송했다.",
-   "model": "",
+   "model": "auditStart := some 20160421\nlaterFormalAudit := true\ndispDate := some 20161004\nreviewStage := some .beforeClaimDeadline\ndispTax := .corp\nwaitRaised := some [.criminal]\ndispPeriods := [2011, 2012, 2013, 2014, 2015]\naccusedScope := [(.corp, 2011), (.corp, 2012), (.corp, 2013), (.corp, 2014), (.corp, 2015)]",
    "conclusion": {
     "src": "s22",
     "quote": "고발 또는 통고처분의 대상이 된 조세범칙행위와 동일성이 인정되지 않는 부분에 대해서는 이 사건 예외조항에 따른 과세전적부심사의 예외사유가 존재하지 않는다고 봄이 타당하다"

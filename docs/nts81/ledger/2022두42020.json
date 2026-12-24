@@ -273,13 +273,20 @@
    "old_expect": "lawful",
    "old_note": "원심은 향후 기타소득으로 소득처분이 이루어지리라는 점을 원고가 충분히 인식할 수 있었고, 그 세무조사 결과 통지로 소득금액변동통지에 관한 과세전적부심사를 제기하여 다투는 데 별다른 어려움이나 불이익이 없었으며, 세무조사 결과 통지 자체가 이루어지지 않았다고 볼 수 없다는 이유로 절차적 하자 주장을 배척하였고, 대법원은 이를 수긍하였다. 근거 조문은 구 국세",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s39",
+     "quote": "이 사건 소득금액변동통지",
+     "prop": "w.disposition = .incomeNotice"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "다툼은 세무조사 결과통지에 소득종류를 '상여'로 적고 뒤에 '기타소득'으로 통지한 것이 결과통지를 거치지 않은 것과 같은지다. 근거는 그렇게 볼 수 없다는 원심 판단(s39) 하나로 결론과 같고, 규칙에도 결과통지 기재 하자의 요건이 없다.",
-   "model": "",
+   "model": "disposition := .incomeNotice",
    "conclusion": {
     "src": "s42",
     "quote": "세무조사 결과 통지의 절차적 하자 및 손금 요건의 충족 여부"

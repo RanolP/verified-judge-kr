@@ -103,13 +103,56 @@
    "old_expect": "lawful",
    "old_note": "과세·면세 겸영사업자인데 공통매입세액 전액을 공제한 잘못을 바로잡아 면세사업분 매입세액을 불공제한 부분(2003년 제1기분, 제2기분 일부)은 2차 세무조사와 무관하게 당초 경정처분의 오류를 경정한 것뿐이어서 2차 세무조사가 위법한지와 상관없이 적법하다고 하여, 이유는 달리하나 이 부분을 적법하다고 본 원심 결론을 지지하였다(상고기각 부분).",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "2006. 9. 4.부터 9. 13.까지",
+     "prop": "∃ d, w.auditStart = some d ∧ 20060904 ≤ d"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "최초 세무조사",
+     "prop": "w.priorFormalAudit = true"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "분양수입금액 732,280,000원의 신고를 누락하고",
+     "prop": "w.priorCollected = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "이하 ‘2차 세무조사’라 한다",
+     "prop": "w.laterFormalAudit = true"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "2003년 제1기분 부가가치세 27,268,580원",
+     "prop": "w.dispTax = .vat"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "2003년 제1기분 부가가치세 27,907,290원",
+     "prop": "(Tax.vat, 20031) ∈ w.priorScope"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "공제받았고(2003년 제1, 2기)",
+     "prop": "(Tax.vat, 20031) ∈ w.laterScope"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "이 부분(공통매입세액 불공제)이 적법한 근거는 '2차 세무조사와는 무관하게 당초 경정처분의 오류를 경정한 것뿐'이라는 판단 하나다(s11). 이를 basedOnAudit = false로 받으면 전제 하나가 곧 결론이 되어 증명으로 세지 않았다.",
-   "model": "",
+   "model": "auditStart := some 20060904\npriorFormalAudit := true\npriorCollected := some true\nlaterFormalAudit := true\ndispTax := .vat\npriorScope := [(.vat, 20031)]\nlaterScope := [(.vat, 20031)]",
    "conclusion": {
     "src": "s11",
     "quote": "2차 세무조사가 위법한지 여부와 상관없이 적법하다고 할 것이므로"

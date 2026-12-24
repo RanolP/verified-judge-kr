@@ -183,13 +183,32 @@
    "old_expect": "lawful",
    "old_note": "제2차 납세의무자에 대한 납부고지는 실질적으로 확정된 주된 납세의무의 징수절차상 처분이므로 징수 단계에서 제2차 납세의무자에게 별도로 과세예고통지를 할 필요가 없고, 제2차 납세의무자는 구 국세기본법 시행령(2015. 2. 3. 대통령령 제26066호 개정 전) 제63조의14 제2항 제2호·제3호의 과세예고통지 대상이 아니라고 하였다. 과세예고통지 없이 처",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s25",
+     "quote": "제2차 납세의무자인 원고들에게",
+     "prop": "w.disposition = .secondaryCharge"
+    },
+    {
+     "name": "f2",
+     "src": "s25",
+     "quote": "과세예고통지 없이 이 사건 처분을",
+     "prop": "w.noPreNotice = true"
+    },
+    {
+     "name": "f3",
+     "src": "s26",
+     "quote": "과세예고통지의 대상",
+     "prop": "w.noticeRaised = some [.notTarget]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "다툼은 제2차 납세의무자가 과세예고통지 대상인지라는 법 해석이다(s21~s24). 규칙 NoticeTarget은 disposition = assessment를 요구하므로 처분 형식만 넣으면 ¬NoticeDefect가 증명되지만, 그러면 다툼의 답이 규칙 정의에 숨어 증명으로 세지 않았다.",
-   "model": "",
+   "model": "disposition := .secondaryCharge\nnoPreNotice := true\nnoticeRaised := some [.notTarget]",
    "conclusion": {
     "src": "s26",
     "quote": "원심의 이러한 판단은 정당하고"

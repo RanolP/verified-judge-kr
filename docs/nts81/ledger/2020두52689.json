@@ -203,13 +203,38 @@
    "old_expect": "lawful",
    "old_note": "소득금액변동통지는 납세고지에 해당하지 않고, 구 국세기본법 시행령(2017. 2. 7. 대통령령 제27833호 개정 전) 제63조의14 제2항 제3호의 '납세고지'에 납세고지와 유사한 성격의 것까지 포함된다고 해석할 수 없으므로 과세예고통지 대상이 아니라고 본 원심을 수긍하였다. 법정 예외사유(납기전징수, 고발 등)가 아니라 과세예고통지 대상 자체에 해당하",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "소득금액변동통지를 하였다",
+     "prop": "w.disposition = .incomeNotice"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "2016. 5. 12.",
+     "prop": "w.dispDate = some 20160512"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "상여로 소득처분하는 소득금액변동통지",
+     "prop": "w.dispTax = .withholding"
+    },
+    {
+     "name": "f4",
+     "src": "s25",
+     "quote": "과세예고 통지의 대상이 아니라는 이유로",
+     "prop": "w.noticeRaised = some [.notTarget]"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "다툼은 소득금액변동통지가 '납세고지하려는 세액'의 납세고지에 해당하는지라는 법 해석 하나다(s22·s23). 규칙 NoticeTarget은 disposition = assessment를 요구하므로 처분 형식만 넣으면 ¬NoticeDefect가 증명되지만, 그러면 다툼의 답이 규칙 정의에 숨어 증명으로 세지 않았다.",
-   "model": "",
+   "model": "disposition := .incomeNotice\ndispDate := some 20160512\ndispTax := .withholding\nnoticeRaised := some [.notTarget]",
    "conclusion": {
     "src": "s26",
     "quote": "소득금액변동통지 전 과세예고 통지에 관한 법리를 오해한 잘못이 없다"

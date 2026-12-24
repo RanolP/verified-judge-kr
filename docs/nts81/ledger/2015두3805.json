@@ -258,7 +258,50 @@
    "old_expect": "undetermined",
    "old_note": "서울지방국세청장은 2001. 7. 18.~9. 18. 닉스의 주식변동조사를 하면서 원고 등에게 문답서를 받고 자료를 수집하여 명의신탁 사실을 확인하였으나 원고에게는 과세하지 않았고, 피고는 2010. 10. 14.~11. 2. 그 보고서 등을 근거로 원고에 대한 증여세 조사를 한 뒤 2011. 2. 1. 처분하였다. 대법원은 주식변동조사 과정에서 이 사건 ",
    "court_conclusion": "undetermined",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s38",
+     "quote": "원고를 상대로 이 사건 주식의 양수 및 인수 경위에 관하여 질문조사를 실시하고",
+     "prop": "w.priorDirectContact = true"
+    },
+    {
+     "name": "f2",
+     "src": "s38",
+     "quote": "과세에 필요한 직접·간접의 자료를 수집하는 일련의 행위를 하였음",
+     "prop": "w.priorCollected = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "주식변동에 대한 세무조사",
+     "prop": "w.priorFormalAudit = true"
+    },
+    {
+     "name": "f4",
+     "src": "s22",
+     "quote": "2010. 10. 14.부터 2010. 11. 2.까지",
+     "prop": "∃ d, w.auditStart = some d ∧ 20101014 ≤ d"
+    },
+    {
+     "name": "f5",
+     "src": "s22",
+     "quote": "2011. 2. 1. 이 사건 명의신탁에 대하여",
+     "prop": "w.dispDate = some 20110201"
+    },
+    {
+     "name": "f6",
+     "src": "s22",
+     "quote": "원고에게 증여세를 부과하는 이 사건 처분",
+     "prop": "w.dispTax = .gift"
+    },
+    {
+     "name": "f7",
+     "src": "s22",
+     "quote": "증여세 조사를 실시하고",
+     "prop": "w.basedOnAudit = true"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "conduct"
@@ -266,7 +309,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "법원은 2001년 주식변동조사가 원고의 증여세에 대한 세무조사였다고 볼 수 있다고 하나(s40), 2010년 증여세 조사가 실질적인 세무조사였는지는 더 심리하라며 파기환송했다(s40 뒷부분, s41). 규칙의 LaterAudit가 확정되지 않았다.",
-   "model": "",
+   "model": "priorDirectContact := true\npriorCollected := some true\npriorFormalAudit := true\nauditStart := some 20101014\ndispDate := some 20110201\ndispTax := .gift\nbasedOnAudit := true",
    "conclusion": {
     "src": "s41",
     "quote": "이 사건 증여세 조사가 위법한 재조사에 해당하는지를 판단하였어야 했다"
