@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s84] 원문: "법인세 포탈의 목적도 있었으므로" -/
+  /-- [s84] 원문: "일련의 부정행위를 저질러 국가의 조세수입 감소를 초래하였을 뿐만 아니라 법인세 포탈의 목적도 있었으므로" -/
   a1 : w.baseFraud
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PenaltyPeriodTen w := by

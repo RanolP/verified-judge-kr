@@ -160,37 +160,19 @@
      "src": "s17",
      "quote": "부당과소신고가산세",
      "prop": "w.kind = some .underReport"
-    },
-    {
-     "name": "f2",
-     "src": "s17",
-     "quote": "본세에 대하여 10년의 부과제척기간이 적용되었다면 부당과소신고가산세",
-     "prop": "w.penaltyOnSameBase = some true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "원고의 행위가 사기나 그 밖의 부정한 행위",
-     "prop": "w.baseFraud",
-     "note": "별도 쟁점(제3 상고이유)의 원심 판단, 수긍: s13"
-    }
-   ],
-   "doctrines_used": [
-    "penaltyFollowsBasePeriod"
-   ],
+   "assessments": [],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s18",
     "quote": "가산세의 부과제척기간에 관한 법리를 오해하는 등의 잘못이 없다"
    },
-   "model": "kind := some .underReport\npenaltyOnSameBase := some true\nbaseFraud := True",
-   "status": "proved",
-   "goal": "PenaltyPeriodTen w",
-   "proof": "exact ⟨hf.f2, ha.a1⟩",
-   "same_case_doctrine": [
-    "penaltyFollowsBasePeriod"
-   ]
+   "model": "kind := some .underReport",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "본세를 포탈하려는 부정행위로 본세에 10년 제척기간이 적용되었다는 단정 문장이 없다. s17은 \"적용되었다면\"이라는 가정형이고, s12·s13은 \"부정행위\"만 말해 본세 포탈(전제 baseFraud)까지 말하지 않는다."
   }
  ]
 }

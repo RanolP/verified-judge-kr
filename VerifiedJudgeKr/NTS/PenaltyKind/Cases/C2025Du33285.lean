@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "취득세에 관한 과소신고 가산세" -/
   f1 : w.kind = some .underReport
-  /-- [s15] 원문: "제1심은 이 사건 취득세 경정처분 중 본세에 관한 부분" -/
+  /-- [s15] 원문: "제1심은 이 사건 취득세 경정처분 중 본세에 관한 부분 및 납부불성실 가산세 부분과 이 사건 지방교육세 경정처분에 관하여 납세고지서의 필요적 기재사항(산출근거)을 누락한 하자가 있다고 보아, 이 사건 취득세 경정처분 중 과소신고 가산세 102,878,520원을 초과하는 부분(= 1,282,329,430원) 및 이 사건 지방교육세 경정처분을 취소하고" -/
   f2 : w.baseCancelled = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by

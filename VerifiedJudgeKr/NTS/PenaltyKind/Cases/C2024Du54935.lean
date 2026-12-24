@@ -50,35 +50,21 @@ namespace I3
 법원의 결론: 적법
 [s18] 원문: "가산세의 부과제척기간에 관한 법리를 오해하는 등의 잘못이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: penaltyFollowsBasePeriod
+**미증명** (no_facts): 본세를 포탈하려는 부정행위로 본세에 10년 제척기간이 적용되었다는 단정 문장이 없다. s17은 "적용되었다면"이라는 가정형이고, s12·s13은 "부정행위"만 말해 본세 포탈(전제 baseFraud)까지 말하지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "부당과소신고가산세" -/
   f1 : w.kind = some .underReport
-  /-- [s17] 원문: "본세에 대하여 10년의 부과제척기간이 적용되었다면 부당과소신고가산세" -/
-  f2 : w.penaltyOnSameBase = some true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "원고의 행위가 사기나 그 밖의 부정한 행위" -/
-  a1 : w.baseFraud
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PenaltyPeriodTen w := by
-  exact ⟨hf.f2, ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .underReport
-    penaltyOnSameBase := some true
-    baseFraud := True }
+    kind := some .underReport }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
