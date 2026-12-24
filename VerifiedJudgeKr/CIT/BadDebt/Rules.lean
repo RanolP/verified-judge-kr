@@ -21,6 +21,8 @@ inductive Ground
   | insolvency
   /-- 부도발생일부터 6월 이상 지난 수표·어음상 채권. -/
   | dishonor
+  /-- 국세결손처분을 받은 채무자에 대한 채권(영 제62조 제1항 제10호, 대통령령 제15970호부터). 저당권 설정분은 제외. -/
+  | taxDeficit
   /-- 판결문이 유형을 말하지 않는다. -/
   | unspecified
   deriving Repr, DecidableEq
@@ -103,7 +105,7 @@ def AdvanceExcluded (w : World) : Prop :=
 제4항). 합병법인의 손금이 아니다. 청구권 소멸형이 아닌 사유(파산 등·부도)에만 적용하고, 2007. 2. 28. 이후 합병분부터다
 (대통령령 제19891호 부칙 제12조 제2항). -/
 def MergerExcluded (w : World) : Prop :=
-  w.succeededByMerger = true ∧ w.confirmedBeforeMerger ∧ (w.ground = .insolvency ∨ w.ground = .dishonor) ∧
+  w.succeededByMerger = true ∧ w.confirmedBeforeMerger ∧ (w.ground = .insolvency ∨ w.ground = .dishonor ∨ w.ground = .taxDeficit) ∧
   ∃ d, w.mergerDate = some d ∧ 20070228 ≤ d
 
 /-- 대손 사유. -/
@@ -112,6 +114,7 @@ def GroundMet (w : World) : Prop :=
   | .extinct => w.extinguished
   | .insolvency => w.confirmedUncollectible
   | .dishonor => w.dishonorSixMonths = true
+  | .taxDeficit => True
   | .unspecified => w.confirmedUncollectible
 
 /-- 귀속 사업연도. 청구권 소멸형이 아니면 손금으로 계상한 사업연도의 손금이다(영 제62조 제3항, 제19조의2 제3항).
@@ -124,7 +127,7 @@ def LossBody (w : World) : Prop := GroundMet w ∧ TimingOk w
 /-- 그 법인의 그 사업연도 손금에 산입되는 대손금. -/
 def LossDeductible (w : World) : Prop :=
   w.fictitious = false ∧ ¬ GuaranteeExcluded w ∧ ¬ AdvanceExcluded w ∧ ¬ MergerExcluded w ∧
-  ¬ (w.ground = .dishonor ∧ w.mortgage = true) ∧ LossBody w
+  ¬ ((w.ground = .dishonor ∨ w.ground = .taxDeficit) ∧ w.mortgage = true) ∧ LossBody w
 
 /-- 익금산입 쟁점에서 대손금 공제만 부정한다. 익금의 귀속·확정 자체는 말하지 않는다. -/
 def NoLossOffset (w : World) : Prop := ¬ LossDeductible w

@@ -128,27 +128,20 @@
      "name": "f1",
      "src": "s14",
      "quote": "주채무자인 경희종합건설은 부도로 관할 세무서장으로부터 국세결손처분을 받아",
-     "prop": "w.ground = .insolvency"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "quote": "그에 대한 구상채권을 행사할 수 없는 상태였고",
-     "prop": "w.confirmedUncollectible"
+     "prop": "w.ground = .taxDeficit"
     }
    ],
    "conclusion": {
     "src": "s15",
     "quote": "당해 사업연도에 귀속된 대손금으로 보아 손금에 산입함이 상당할 것이나"
    },
-   "status": "unproved",
-   "model": "ground := .insolvency\nconfirmedUncollectible := True",
-   "note": "대손 사유의 성립만 증명했다. 손비 계상 여부(TimingOk)는 판결문에 없고, 채무보증 구상채권 제외(법 제34조 제3항 제1호)는 법원이 다루지 않았다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 대위변제 당시 구상채권이 회수할 수 없는 채권이었는지였다. 규칙에 국세결손처분·행사 불능 사실에서 회수불능 확정을 판정하는 단계가 없다(국세결손처분을 받은 것은 주채무자에 대한 관할 세무서장의 처분). 판단을 전제로 받으면 목표 GroundMet과 같은 말이 된다(순환).",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "ground := .taxDeficit",
+   "note": "영 제62조 제1항 제10호(국세결손처분을 받은 채무자에 대한 채권)는 그 자체가 대손 사유라 법원의 회수불능 판단을 받지 않는다. 같은 호의 저당권 설정분 제외는 판결이 말하지 않아 목표에 넣지 않았다(GroundMet은 사유만). 손비 계상(TimingOk)과 채무보증 구상채권 제외는 판결이 다루지 않았다.",
+   "same_case_doctrine": [],
+   "goal": "GroundMet w",
+   "proof": "simp only [GroundMet, hf.f1]",
+   "doctrines_used": []
   },
   {
    "id": "2005두4731-3",

@@ -21,28 +21,25 @@ namespace I2
 
 법원의 결론: 과세처분이 위법하다
 [s15] 원문: "당해 사업연도에 귀속된 대손금으로 보아 손금에 산입함이 상당할 것이나"
-
-**미증명** (rule_gap): 다툼은 대위변제 당시 구상채권이 회수할 수 없는 채권이었는지였다. 규칙에 국세결손처분·행사 불능 사실에서 회수불능 확정을 판정하는 단계가 없다(국세결손처분을 받은 것은 주채무자에 대한 관할 세무서장의 처분). 판단을 전제로 받으면 목표 GroundMet과 같은 말이 된다(순환).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "주채무자인 경희종합건설은 부도로 관할 세무서장으로부터 국세결손처분을 받아" -/
-  f1 : w.ground = .insolvency
+  f1 : w.ground = .taxDeficit
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "그에 대한 구상채권을 행사할 수 없는 상태였고" -/
-  a1 : w.confirmedUncollectible
+theorem holding (w : World) (hf : Findings w) : GroundMet w := by
+  simp only [GroundMet, hf.f1]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := .insolvency
-    confirmedUncollectible := True }
+    ground := .taxDeficit }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
