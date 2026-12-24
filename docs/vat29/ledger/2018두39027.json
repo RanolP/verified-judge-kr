@@ -284,13 +284,19 @@
      "src": "s14",
      "quote": "이 사건 각 건축물의 토지사용기간 만료 시 가액을 토지사용기간으로 안분한 금액을 기초로 하되",
      "prop": "w.basis = .receivedValue"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "2008년 제2기분",
+     "prop": "w.date = 20080701"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
    "goal": "¬ MethodAllowed w",
-   "model": "setting := .nonMoneyConsideration\nbasis := .receivedValue",
+   "model": "setting := .nonMoneyConsideration\nbasis := .receivedValue\ndate := 20080701",
    "doctrines_used": [],
    "same_case_doctrine": []
   },

@@ -197,26 +197,12 @@
     "src": "s31",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s31",
-     "quote": "이 사건 협찬품 광고게재행위라는 용역",
-     "prop": "w.setting = .nonMoneyConsideration"
-    },
-    {
-     "name": "f2",
-     "src": "s31",
-     "quote": "피고가 이 사건 협찬품의 가액을 기준으로 그 협찬품 광고게재행위라는 용역의 과세표준을 산정한 것",
-     "prop": "w.basis = .receivedValue"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
-   "goal": "¬ MethodAllowed w",
-   "model": "setting := .nonMoneyConsideration\nbasis := .receivedValue",
+   "status": "unproved",
    "doctrines_used": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "빠진 사실: 협찬품 광고게재 용역을 공급한 날짜. 2012-02-02부터는 공급한 것의 시가가 없으면 받은 것의 가격도 시가여서(영 제50조 제1항 제2호) 날짜나 거래가격의 존재를 알아야 하는데 판결문에 이 쟁점의 과세기간이 없다.",
    "same_case_doctrine": []
   }
  ]

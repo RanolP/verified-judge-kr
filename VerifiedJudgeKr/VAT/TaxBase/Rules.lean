@@ -211,17 +211,20 @@ def Included (w : World) : Prop :=
 
 /-! ## 산정 방법이 허용되는가 -/
 
-/-- * 금전 외 대가: 공급한 것의 시가(법 제13조 제1항 제2호). [법리 `constructionValue`] 대가를 금전 외로 받은
+/-- * 금전 외 대가: 공급한 것의 시가(법 제13조 제1항 제2호). 2012-02-02부터(대통령령 23595호, 영 제50조 제1항
+  제2호) 공급한 것의 거래가격이 없으면 대가로 받은 것의 가격도 시가다. 그 다음 순위의 산식·감정가(제3호)는 옮기지 않았다. [법리 `constructionValue`] 대가를 금전 외로 받은
   건설용역의 시가는 공사비 총액이다.
 * 토지·건물: 구분이 불분명할 때만 과세시가표준액으로 안분한다(영 제48조의2 제3항 단서).
   [법리 `separateRecord`] 구분해 적었으면 허위·누락이 밝혀지지 않는 한 불분명하지 않다.
+  2019-01-01부터의 예외(구분 가액이 안분액과 30% 이상 차이 나면 안분, 법률 16101호)는 옮기지 않았다.
 * 특수관계 임대: 시가는 정상거래에서 형성되는 가격이다(영 제50조 제1항, 제52조).
   [법리 `appraisalFallback`] 그런 거래 실례가 없으면 위치·환경 등을 참작한 감정가액도 시가로 볼 수 있다.
   [법리 `rentFormula`] 건물 임대료에 비례하는 산식은 그 가격을 구하는 합리적 방법이 아니다. -/
 def MethodAllowed (w : World) : Prop :=
   match w.setting with
   | .nonMoneyConsideration =>
-      w.basis = .suppliedValue ∨ w.basis = .constructionCostOfSupplied
+      w.basis = .suppliedValue ∨ w.basis = .constructionCostOfSupplied ∨
+      (w.basis = .receivedValue ∧ 20120202 ≤ w.date ∧ w.noComparable)
   | .landWithBuilding =>
       w.basis = .apportionByStandardValue ∧ (w.recordedSeparately = some false ∨ w.recordShownFalse)
   | .relatedLease =>

@@ -214,13 +214,19 @@
      "src": "s23",
      "quote": "휴게소 등의 신축원가도 원고가 제공한 토지의 임대료에 포함된다고 보아",
      "prop": "w.basis = .receivedValue"
+    },
+    {
+     "name": "f3",
+     "src": "s24",
+     "quote": "2001년 제1기 내지 2005년 제1기",
+     "prop": "w.date = 20050101"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
    "goal": "¬ MethodAllowed w",
-   "model": "setting := .nonMoneyConsideration\nbasis := .receivedValue",
+   "model": "setting := .nonMoneyConsideration\nbasis := .receivedValue\ndate := 20050101",
    "doctrines_used": [],
    "same_case_doctrine": []
   }

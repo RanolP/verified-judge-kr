@@ -23,15 +23,17 @@ namespace I2
 [s34] 원문: "후불임대료에 관한 부가가치세 과세표준 산정방법에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "토지사용기간 만료 후에는 원고에게 해당 건축물의 소유권을 무상으로 이전하기로 한 것" -/
   f1 : w.setting = .nonMoneyConsideration
   /-- [s14] 원문: "이 사건 각 건축물의 토지사용기간 만료 시 가액을 토지사용기간으로 안분한 금액을 기초로 하되" -/
   f2 : w.basis = .receivedValue
+  /-- [s11] 원문: "2008년 제2기분" -/
+  f3 : w.date = 20080701
 
 theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
 def model : World :=
   { World.base with
     setting := .nonMoneyConsideration
-    basis := .receivedValue }
+    basis := .receivedValue
+    date := 20080701 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

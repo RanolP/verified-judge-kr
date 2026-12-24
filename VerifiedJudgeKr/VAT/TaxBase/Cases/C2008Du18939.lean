@@ -23,15 +23,17 @@ namespace I1
 [s27] 원문: "이와 다른 취지에서 한 피고의 이 사건 부가가치세 및 법인세 부과처분은 위법하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "사업기간(12년 내지 36년, 이하 ‘이 사건 사업기간’이라 한다)의 만료시점에 원고에게 휴게소 등을 무상으로 이전하기로 하는 내용의 협약" -/
   f1 : w.setting = .nonMoneyConsideration
   /-- [s23] 원문: "휴게소 등의 신축원가도 원고가 제공한 토지의 임대료에 포함된다고 보아" -/
   f2 : w.basis = .receivedValue
+  /-- [s24] 원문: "2001년 제1기 내지 2005년 제1기" -/
+  f3 : w.date = 20050101
 
 theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
 def model : World :=
   { World.base with
     setting := .nonMoneyConsideration
-    basis := .receivedValue }
+    basis := .receivedValue
+    date := 20050101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
