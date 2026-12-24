@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "명의신탁하여" -/
   f1 : w.nameAgreement
-  /-- [s8] 원문: "원고의 동의 없이" -/
+  /-- [s9] 원문: "임의로 처분한 불법행위" -/
   f2 : w.disposedWithoutConsent
   /-- [s9] 원문: "채권가압류, 손해배상청구소송 및 강제집행 등 강제적인 방법" -/
   f3 : w.recoveredByLitigation = true

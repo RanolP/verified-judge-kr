@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f3 : .behind ∈ w.received
   /-- [s9] 원문: "1980.4.13" -/
   f4 : w.date = some 19800413
-  /-- [s9] 원문: "이 사건 양도소득세 부과처분은 위법" -/
+  /-- [s9] 원문: "원고가 이 사건 대지와 건물을 취득하여 양도한 것으로는 볼 수 없다 하여 이 사건 양도소득세 부과처분" -/
   f5 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
