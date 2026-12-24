@@ -1,0 +1,125 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 부가가치세 영세율 (구 부가가치세법 제11조, 구 시행령 제24조·제26조)
+
+조문 원문은 싣지 않는다. 버전표는 `docs/vat21/versions.md`, 설계 이유는 `docs/vat21/rules_notes.md`.
+
+`World`는 한 공급(결론이 같은 공급 묶음)이다. 값 필드는 원자 사실만 담는다.
+같은 폴더 이름의 옛 모듈 `VerifiedJudgeKr.VAT.ZeroRate`와는 다른 정의를 쓴다.
+-/
+
+namespace VJK.VAT.ZeroRate
+
+/-- 재화를 국외로 내보낸 목적. -/
+inductive Outbound
+  | sale        -- 외국의 거래처에 판매
+  | processing  -- 임가공을 맡기려고 원자재를 내보냄
+  deriving DecidableEq, Repr
+
+/-- 내국신용장·구매승인서(구매확인서)와 공급의 관계. -/
+inductive LocalCredit
+  | byDocument       -- 내국신용장·구매승인서에 의하여 공급
+  | openedAfter      -- 개설을 전제로 먼저 공급하고 뒤에 개설
+  | absent           -- 내국신용장·구매확인서가 없음
+  deriving DecidableEq, Repr
+
+/-- 공급받는 자. -/
+inductive Recipient
+  | foreign           -- 국외의 비거주자 또는 외국법인
+  | foreignGov        -- 국내 주재 외국정부기관·국제기구·국제연합군·미국군
+  deriving DecidableEq, Repr
+
+/-- 공급자가 대금을 받은 방법. -/
+inductive Payment
+  | fxBank        -- 외국환은행에서 원화(또는 외환증서)로 받음
+  | agentFxBank   -- 공급자를 대신한 대행사가 외국환은행을 통해 원화로 받음
+  | cash          -- 외국환은행을 거치지 않고 직접 받음
+  | offset        -- 상대방에게 지급할 금액에서 빼는 방법(상계)
+  deriving DecidableEq, Repr
+
+structure World where
+  supplyYear : Option Nat       -- 공급시기(과세기간)의 연도. 여러 해면 가장 이른 해
+  decreeBefore : Option Nat     -- 적용 시행령이 '대통령령 제N호로 개정되기 전의 것'이면 N
+  outbound : Option Outbound
+  documentsSubmitted : Option Bool  -- 영세율 첨부서류를 제출했는가
+  localCredit : Option LocalCredit
+  recipient : Option Recipient
+  hasPE : Option Bool           -- 상대방에게 국내사업장이 있는가
+  directNotViaPE : Option Bool  -- 상대방과 직접 계약하고 그 국내사업장을 거치지 않고 공급했는가
+  payment : Option Payment
+  listed : Option Bool          -- 시행령이 열거한 재화·업종인가
+  serviceAbroad : Option Bool   -- 용역을 국외에서 제공했는가
+  exporterDirect : Option Bool  -- 임가공 도급의 상대방이 내국물품을 외국으로 직접 반출하는 수출업자인가
+  processingByCredit : Option Bool -- 임가공용역을 내국신용장에 의하여 공급했는가
+  -- 평가적 원시 술어(법원의 판단으로만 정해진다)
+  exportConfirmed : Prop        -- 첨부서류가 없어도 영세율 적용대상임이 확인된다
+  orderHarmRecognized : Prop    -- 부가가치세 징수질서를 해하는 특별한 사정이 인정된다
+  coreAbroad : Prop             -- 용역의 중요하고 본질적인 부분이 국외에서 이루어졌다
+  quasiAgent : Prop             -- 대금을 받은 대행사가 공급자의 준위탁매매인이다
+  longNonTax : Prop             -- 장기간 과세하지 않은 객관적 사실이 인정된다
+  intentShown : Prop            -- 과세관청이 과세하지 않는다는 의사를 대외에 표시했다
+  generallyAccepted : Prop      -- 그 해석·관행이 일반 납세자에게 이의 없이 받아들여졌다
+
+def World.base : World :=
+  { supplyYear := none, decreeBefore := none, outbound := none, documentsSubmitted := none, localCredit := none,
+    recipient := none, hasPE := none, directNotViaPE := none, payment := none, listed := none, serviceAbroad := none,
+    exporterDirect := none, processingByCredit := none,
+    exportConfirmed := False, orderHarmRecognized := False, coreAbroad := False, quasiAgent := False,
+    longNonTax := False, intentShown := False, generallyAccepted := False }
+
+/-! ## 영세율 사유 -/
+
+/-- 구법 제11조 제1항 제1호, 구 시행령 제24조 제1항: 수출. [법리] 99두9247: 임가공을 맡기려고 원자재를 내보내는 것은
+사용·소비 권한이 넘어가지 않아 공급이 아니다. [법리] 2004두8224: 첨부서류를 내지 않아도 영세율 대상임이 확인되면 적용한다. -/
+def ExportSupply (w : World) : Prop :=
+  w.outbound = some .sale ∧ (w.documentsSubmitted = some true ∨ w.exportConfirmed)
+
+/-- 구 시행령 제24조 제2항: 내국신용장·구매승인서에 의한 공급.
+[법리] 84누148: 개설을 전제로 먼저 공급하고 뒤에 개설된 것도 포함한다(1986년 과세기간 내 개설 요건이 생기기 전).
+[법리] 2003두3642: 징수질서를 해하는 특별한 사정이 있으면 적용하지 않는다. -/
+def LocalCreditSupply (w : World) : Prop :=
+  (w.localCredit = some .byDocument ∨
+      (w.localCredit = some .openedAfter ∧ ∃ y, w.supplyYear = some y ∧ y < 1986)) ∧
+    ¬ w.orderHarmRecognized
+
+/-- 구법 제11조 제1항 제2호: 국외에서 제공하는 용역. [법리] 2004두7528: 단일한 용역의 중요하고 본질적인 부분이
+국외에서 이루어지면 국외 제공이다. -/
+def OverseasService (w : World) : Prop := w.serviceAbroad = some true ∨ w.coreAbroad
+
+/-- 구 시행령 제26조 제1항 제1호·제1호의2의 상대방. [법리] 84누571: 국내사업장이 있어도 직접 계약으로 그 사업장을
+거치지 않고 공급하면 같다(1984년부터는 제1호의2가 명문). -/
+def RecipientQualifies (w : World) : Prop :=
+  w.recipient = some .foreign ∧ (w.hasPE = some false ∨ w.directNotViaPE = some true)
+
+/-- 대금 수령 방법. [법리] 83누409·2005두12718: 훈시규정이 아니라 엄격히 해석한다. 상계는 2009년부터 규칙이 인정한다.
+[법리] 2004두12117: 준위탁매매인이 받은 것은 위탁자가 받은 것이다. -/
+def ReceiptByBank (w : World) : Prop :=
+  w.payment = some .fxBank ∨ (w.payment = some .agentFxBank ∧ w.quasiAgent) ∨
+    (w.payment = some .offset ∧ ∃ y, w.supplyYear = some y ∧ 2009 ≤ y)
+
+/-- 2002. 1. 1.(대통령령 제17460호)부터 열거한 재화·업종만이다. -/
+def ListedOk (w : World) : Prop :=
+  w.listed = some true ∨ (∃ y, w.supplyYear = some y ∧ y < 2002) ∨ (∃ n, w.decreeBefore = some n ∧ n ≤ 17460)
+
+/-- 구 시행령 제26조 제1항 제1호·제1호의2: 국내에서 비거주자·외국법인에게 공급. -/
+def ForeignEarning (w : World) : Prop := RecipientQualifies w ∧ ReceiptByBank w ∧ ListedOk w
+
+/-- 구 시행령 제26조 제1항 제4호: 외국정부기관 등에 공급. 대통령령 제10981호(1983. 1. 1.) 개정 전에는 대금을
+외국환은행에서 받아야 한다. -/
+def GovSupply (w : World) : Prop :=
+  w.recipient = some .foreignGov ∧
+    (w.payment = some .fxBank ∨ (w.decreeBefore = none ∧ ∃ y, w.supplyYear = some y ∧ 1983 ≤ y))
+
+/-- 구 시행령 제26조 제1항 제2호의 직접 도급. [법리] 88누2182: 여기의 수출업자는 내국물품을 직접 반출하는 자다. -/
+def DirectProcessing (w : World) : Prop := w.exporterDirect = some true
+
+def ProcessingService (w : World) : Prop := DirectProcessing w ∨ w.processingByCredit = some true
+
+def ZeroRated (w : World) : Prop :=
+  ExportSupply w ∨ LocalCreditSupply w ∨ OverseasService w ∨ ForeignEarning w ∨ GovSupply w ∨ ProcessingService w
+
+/-- 국세기본법 제18조 제3항의 비과세관행. [법리] 90누10384·2005두2858. 영세율 사유가 아니어도 과세할 수 없다. -/
+def PracticeProtected (w : World) : Prop := w.longNonTax ∧ w.intentShown ∧ w.generallyAccepted
+
+end VJK.VAT.ZeroRate
