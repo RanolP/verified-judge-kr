@@ -50,28 +50,8 @@ namespace I2
 법원의 결론: 손금에 산입한다
 [s15] 원문: "결국 이 사건 보전금의 지출은 접대비에 해당하지 않는다고 할 것이어서"
 
-이 판결이 스스로 세운 법리로 증명함: not_hospitality
+**미증명** (rule_gap): 접대비 해당 여부의 다툼이다. '접대·향응 등의 방식이 아니다'는 접대비 정의의 부정이어서 받으면 순환이고, 친목 목적이 주가 아니라 해지·인출 사태 방지라는 사정을 접대비 부정으로 잇는 일반 규칙이 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "이 사건 보전금은 접대, 향응, 오락, 답례 등의 방식으로 지출된 것이 아니고" -/
-  f1 : w.notByHospitality = true
-
-theorem holding (w : World) (hf : Findings w) : NotEntertainment w := by
-  exact hf.f1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    notByHospitality := true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

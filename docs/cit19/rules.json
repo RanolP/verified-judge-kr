@@ -12,8 +12,6 @@
    "Incurred w",
    "InRevenueBase w",
    "OtherCorpShare w",
-   "NotEntertainment w",
-   "ContractConsideration w",
    "NotOwnCorporateTax w"
   ],
   "notDeductible": [
@@ -36,8 +34,6 @@
   "Entertainment w",
   "OutsideRevenueBase w",
   "OtherCorpShare w",
-  "NotEntertainment w",
-  "ContractConsideration w",
   "NotOwnCorporateTax w",
   "NotGift w"
  ],
@@ -48,7 +44,6 @@
   "related",
   "businessUnrelated",
   "recourseWaived",
-  "quidProQuo",
   "overCapBrokerFee",
   "unfixedAmount"
  ],
@@ -60,8 +55,6 @@
   "InRevenueBase",
   "OutsideRevenueBase",
   "OtherCorpShare",
-  "NotEntertainment",
-  "ContractConsideration",
   "NotGift",
   "NotOwnCorporateTax"
  ],
@@ -146,22 +139,10 @@
     "2007두4049"
    ]
   },
-  "bid_wage": {
-   "text": "취득하지 못한 사업권의 인건비는 당기 비용이다",
-   "sources": [
-    "2007두21587"
-   ]
-  },
   "merger_swap": {
    "text": "합병에 따른 주식 교체의 차액은 평가차손이다",
    "sources": [
     "2008두2330"
-   ]
-  },
-  "not_hospitality": {
-   "text": "접대 방식이 아닌 지출은 접대비가 아니다",
-   "sources": [
-    "2008두7779"
    ]
   },
   "capital_return": {
@@ -180,18 +161,6 @@
    "text": "상품 매입가액은 확정되면 현실 지출 없이도 손금이다",
    "sources": [
     "2010두17847"
-   ]
-  },
-  "contract_pay": {
-   "text": "수익과 직접 관련된 계약상 대가 지출은 접대비로 단정하지 않는다",
-   "sources": [
-    "2010두14329"
-   ]
-  },
-  "bid_rigging": {
-   "text": "입찰 담합사례금 지출은 사회질서에 반한다",
-   "sources": [
-    "2017두51310"
    ]
   },
   "fraud_bonus": {
@@ -265,7 +234,18 @@
  "statutes": [
   "data/statutes/법인세법/법률/제9조/index.tsv",
   "data/statutes/법인세법/법률/제16조/index.tsv",
+  "data/statutes/법인세법/법률/제18조의3/index.tsv",
   "data/statutes/법인세법/법률/제19조/index.tsv",
-  "data/statutes/법인세법/시행령/제12조/index.tsv"
+  "data/statutes/법인세법/법률/제19조의2/index.tsv",
+  "data/statutes/법인세법/법률/제21조/index.tsv",
+  "data/statutes/법인세법/법률/제25조/index.tsv",
+  "data/statutes/법인세법/법률/제28조/index.tsv",
+  "data/statutes/법인세법/법률/제34조/index.tsv",
+  "data/statutes/법인세법/시행령/제12조/index.tsv",
+  "data/statutes/법인세법/시행령/제19조/index.tsv",
+  "data/statutes/법인세법/시행령/제21조/index.tsv",
+  "data/statutes/법인세법/시행령/제43조/index.tsv",
+  "data/statutes/법인세법/시행령/제62조/index.tsv",
+  "data/statutes/법인세법/시행규칙/제9조/index.tsv"
  ]
 }

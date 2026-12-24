@@ -148,29 +148,17 @@
    "old_expect": "deductible",
    "old_note": "보전금은 접대·향응 등의 방식이 아니고 외환위기 하 불가피한 방편으로 지출된 것이어서 접대비가 아니므로, 원심의 판단누락은 결과에 영향이 없다고 하였다. 기부금 주장은 상고심에서 처음 제기되어 적법한 상고이유가 아니라고 하였다.",
    "court_conclusion": "deductible",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s15",
-     "quote": "이 사건 보전금은 접대, 향응, 오락, 답례 등의 방식으로 지출된 것이 아니고",
-     "prop": "w.notByHospitality = true"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s15",
     "quote": "결국 이 사건 보전금의 지출은 접대비에 해당하지 않는다고 할 것이어서"
    },
-   "doctrines_used": [
-    "not_hospitality"
-   ],
-   "goal": "NotEntertainment w",
-   "proof": "exact hf.f1\n",
-   "model": "notByHospitality := true",
-   "same_case_doctrine": [
-    "not_hospitality"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "접대비 해당 여부의 다툼이다. '접대·향응 등의 방식이 아니다'는 접대비 정의의 부정이어서 받으면 순환이고, 친목 목적이 주가 아니라 해지·인출 사태 방지라는 사정을 접대비 부정으로 잇는 일반 규칙이 없다.",
+   "model": "",
+   "same_case_doctrine": []
   }
  ]
 }

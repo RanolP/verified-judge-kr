@@ -86,29 +86,17 @@ structure World where
   boughtForPrice : Bool := false
   /-- 그 물건을 인도받아 제품생산 등 사업에 실제로 사용했다. -/
   usedInBusiness : Bool := false
-  /-- 사업권 취득 등 특정 사업을 추진하는 조직의 인건비를 지급했다. -/
-  projectWages : Bool := false
-  /-- 그 사업권은 끝내 취득하지 못했다. -/
-  licenseNotAcquired : Bool := false
-  -- 합병, 접대 방식
+  -- 합병
   /-- 보유하던 피합병회사 주식에 갈음하여 합병으로 존속·신설회사 주식을 받았다(그 시가가 취득가액에 못 미친다). -/
   mergerShareSwap : Bool := false
-  /-- 접대·향응·오락·답례 등의 방식으로 지출한 것이 아니다(사실심의 인정). -/
-  notByHospitality : Bool := false
-  -- 자본거래, 리베이트, 매입채무, 계약상 지출
+  -- 자본거래, 리베이트, 매입채무
   /-- 주식소각에 의한 감자를 위하여 자기주식을 취득하고 그 대가를 지급했다. -/
   buybackForCancellation : Bool := false
   /-- 의약품 도매상이 약국 등 개설자에게 의약품 판매 촉진의 목적으로 금전을 지급했다. -/
   pharmacyRebate : Bool := false
   /-- 판매할 상품·제품(분양할 부동산 포함)을 만들려고 매입한 것의 대금이다. -/
   goodsPurchase : Bool := false
-  /-- 지급 약정이 상대방과의 도급 등 계약의 일부를 이룬다. -/
-  partOfContract : Bool := false
-  /-- [평가] 그 지출은 그 계약의 대금과 대가관계에 있다. -/
-  quidProQuo : Prop := False
   -- 사회질서 위반 지출
-  /-- 동종 업체에 입찰 포기의 대가(담합사례금)를 지급했다. -/
-  bidRiggingPayoff : Bool := false
   /-- 대표자 등의 주도로 분식회계가 이루어졌다. -/
   accountingFraudByHead : Bool := false
   /-- 분식한 당기순이익을 기초로 성과급을 지급했다. -/
@@ -175,12 +163,6 @@ def OutsideRevenueBase (w : World) : Prop := w.indexFutures = true
 (구 법 제18조의3 제2항 제1호). -/
 def OtherCorpShare (w : World) : Prop := w.bonusShareRevalued = true
 
-/-- [법리] 접대비는 접대 등의 행위로 지출한 것이다. 그런 방식이 아니면 접대비가 아니다. -/
-def NotEntertainment (w : World) : Prop := w.notByHospitality = true
-
-/-- [법리] 계약의 일부로 약정하여 그 계약 대금과 대가관계에 있는 지출은 접대비가 아니다. -/
-def ContractConsideration (w : World) : Prop := w.partOfContract = true ∧ w.quidProQuo
-
 /-- [법리] 자기 행사의 경비를 남에게 맡겨 지급한 것은 무상 증여가 아니어서 기부금이 아니다
 (구 법 제18조). -/
 def NotGift (w : World) : Prop := w.ownEventCost = true
@@ -216,8 +198,6 @@ inductive NotDeductible (w : World) : Prop
   /-- [법리] 의약품 도매상이 약국 등에 판매촉진 목적으로 준 금전은 법령이 명시적으로 금지하지 않아도
   사회질서에 위반하여 지출한 비용이어서 손금이 아니다(법 제19조 제2항). -/
   | pharmacyRebate : w.pharmacyRebate = true → NotDeductible w
-  /-- [법리] 입찰 담합사례금은 지출 자체가 사회질서에 반한다(공정거래법 제19조 제1항 제8호 위반). -/
-  | bidRigging : w.bidRiggingPayoff = true → NotDeductible w
   /-- [법리] 대표자 등이 주도한 분식회계를 기초로 한 배임적 성과급은 사회질서에 위반한 지출이다. -/
   | fraudBonus : w.accountingFraudByHead = true → w.bonusOnFraud = true → w.bonusBreachOfTrust = true →
       NotDeductible w
@@ -262,9 +242,6 @@ inductive Deductible (w : World) : Prop
   /-- [법리] 사업에 실질적으로 제공한 자산은 취득 원인에 흠이 있어도 감가상각 대상이다
   (구 시행령 제12조 제2항 제5호). -/
   | depreciation : w.boughtForPrice = true → w.usedInBusiness = true → Deductible w
-  /-- [법리] 취득하지 못한 사업권을 위한 인건비는 무형고정자산의 취득가액이 아니라 당기 비용이다
-  (구 시행규칙 제27조 제1항 제2호 별표 4). -/
-  | projectWage : w.projectWages = true → w.licenseNotAcquired = true → Deductible w
   /-- [법리] 판매하는 상품의 매입가액은 확정되면 현실로 지급하지 않았어도 그 양도금액이 익금인
   사업연도의 손금이다(시행령 제19조 제1호). -/
   | goodsPayable : w.goodsPurchase = true → w.owes = some true → Deductible w

@@ -267,36 +267,17 @@
    "old_expect": "deductible",
    "old_note": "원고는 공사 수주를 위해 어쩔 수 없이 공상처리비 약정에 동의하였고 그 지급은 하도급 공사대금과 대가관계에 있어 수익과 직접 관련된 비용이므로 접대비가 아니라고 보았다. 지급의무 없는 비용 지급으로서 채권 포기에 해당한다며 전부를 접대비 한도초과액으로 손금불산입한 처분을 적법하다 한 원심의 2005 사업연도 부분을 파기환송하였다.",
    "court_conclusion": "deductible",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s32",
-     "quote": "이 사건 하도급계약의 일부를 이루는 것",
-     "prop": "w.partOfContract = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s32",
-     "quote": "이 사건 하도급계약상의 공사대금과 일정한 대가관계에 있다",
-     "prop": "w.quidProQuo"
-    }
-   ],
-   "status": "proved",
+   "findings": [],
+   "assessments": [],
+   "status": "unproved",
    "conclusion": {
     "src": "s33",
     "quote": "이 사건 공상처리비는 이 사건 하도급계약에 따른 원고의 수익과 직접 관련된 비용으로서, 이를 원고가 지에스건설과 사이에 친목을 두텁게 하여 거래관계의 원활한 진행을 도모하기 위하여 지출한 접대비로 볼 수는 없다고 할 것이다"
    },
-   "doctrines_used": [
-    "contract_pay"
-   ],
-   "goal": "ContractConsideration w",
-   "proof": "exact ⟨hf.f1, ha.a1⟩\n",
-   "model": "partOfContract := true\nquidProQuo := True",
-   "same_case_doctrine": [
-    "contract_pay"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 공상처리비가 접대비인가이다. 같은 판결의 일반 법리는 수익 직접 관련 비용을 섣불리 접대비로 단정하지 말라는 데 그치고, 계약의 일부·대가관계인 지출은 접대비가 아니라는 말은 이 사건 적용뿐이다. '수익과 직접 관련'을 받으면 결론을 되풀이한다.",
+   "model": "",
+   "same_case_doctrine": []
   }
  ]
 }

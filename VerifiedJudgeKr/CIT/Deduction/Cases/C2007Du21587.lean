@@ -22,31 +22,8 @@ namespace I2
 법원의 결론: 손금에 산입한다
 [s20] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: bid_wage
+**미증명** (rule_gap): 다툼은 취득하지 못한 사업권을 위한 인건비가 무형고정자산의 취득가액인가 당기 비용인가 하나다. 근거인 구 법인세법 시행규칙 제27조 별표 4를 대조하지 못했고 판결도 일반 법리를 말하지 않는다. 인건비라는 사실만 쓰는 규칙은 이 다툼을 지나친다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "그 인건비로 201,374,458원을 지급하고" -/
-  f1 : w.projectWages = true
-  /-- [s19] 원문: "원고는 위성방송사업권을 취득하지 못한 사실" -/
-  f2 : w.licenseNotAcquired = true
-
-theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .projectWage hf.f1 hf.f2
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    projectWages := true
-    licenseNotAcquired := true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 
