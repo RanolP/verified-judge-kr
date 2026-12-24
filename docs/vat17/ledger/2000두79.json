@@ -87,15 +87,8 @@
     "src": "s9",
     "quote": "원심의 위와 같은 인정 및 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s8",
-     "quote": "1995년 10월경",
-     "prop": "w.supplyYear = some 1995"
-    }
-   ],
-   "model": "supplyYear := some 1995",
+   "findings": [],
+   "model": "supplyYear := none",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 지분을 나눠 산 원고들이 세금계산서상 공급받는 자가 맞는지와 공급 전 교부 시 공급시기(법 제9조 제3항)이다. 규칙에는 공급받는 자 판정과 공급시기 의제가 없고, \"공급받는 자를 사실과 다르게 기재한 것이라고 할 수 없다\"를 전제로 받으면 순환이다.",

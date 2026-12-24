@@ -118,8 +118,8 @@
    ],
    "model": "supplyPeriod := some 20112\nissuedPeriod := some 20112",
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "예외(시행령 제60조 제2항 제2호)가 요구하는 \"거래사실이 확인된다\"는 판단 구절이 없다. 원심은 대금 지급·용역 제공과 부당환급 없음을 들어 곧바로 전부 공제라고 했다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 공급시기 전에 발급받았으나 같은 과세기간에 공급시기가 온 세금계산서가 공제되는지다. 법원의 법리(s10)는 착오 없이도 시행령 제60조 제2항 제2호로 공제된다는 것인데, 규칙의 MistakeExcused는 착오를 요구하고 이 법리는 규칙에 없다. 거래사실이 확인된다는 판단 구절도 따로 없다.",
    "same_case_doctrine": []
   }
  ]

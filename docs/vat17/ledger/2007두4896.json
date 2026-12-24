@@ -131,11 +131,11 @@
     {
      "name": "f1",
      "src": "s11",
-     "quote": "서울사무소’라고 한다)는 이 사건 사업장을 포함한 원고의 모든 사업장들에 대한 경영관리업무를 총괄하는 사업장으로서",
-     "prop": "w.supplied = some true"
+     "quote": "이 사건 세금계산서를 교부받았음",
+     "prop": "w.invoiceReceived = some true"
     }
    ],
-   "model": "supplied := some true",
+   "model": "invoiceReceived := some true",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 용역을 공급받는 사업장이 서울사무소인지다. 규칙에는 계약·대금지급에서 공급받는 사업장을 정하는 요건과 \"사실과 다르지 않다\"는 목표가 없고, 그 판단을 전제로 받으면 순환이다.",
@@ -151,15 +151,8 @@
     "src": "s17",
     "quote": "위와 같은 원심의 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s16",
-     "quote": "이 사건 관리용역은 이 사건 사업장의 물류창고를 유지하고 운영하기 위한 것이므로",
-     "prop": "w.supplied = some true"
-    }
-   ],
-   "model": "supplied := some true",
+   "findings": [],
+   "model": "supplied := none",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 공통매입세액의 면세비율을 그 사업장만으로 계산할지다. 안분 범위와 100분의 5 미만 전액공제 규칙이 없고, \"비율이 100분의 5 미만\"은 다툼이 된 계산 방법의 결과라 전제로 받지 않는다.",

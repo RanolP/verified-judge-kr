@@ -21,29 +21,22 @@ namespace I2
 
 법원의 결론: 매입세액을 공제하지 않는다
 [s47] 원문: "원심의 위와 같은 판단은 앞서 본 법리에 기초한 것으로서"
+
+**미증명** (rule_gap): 다툼은 폐석회처리공사 비용이 토지의 자본적 지출인지다. 원심의 "토지의 가치를 현실적으로 증가시키는 것"은 자본적 지출의 정의를 이 공사에 붙인 판단이라 전제로 받으면 순환이고, 매립·유원지 조성 같은 공사 내용에서 그 판단을 끌어내는 요건이 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2008년 1기 부가가치세" -/
   f1 : w.supplyYear = some 2008
-  /-- [s46] 원문: "폐석회처리공사는 택지 조성 등 토지의 가치를 현실적으로 증가시키는 것으로서" -/
-  f2 : w.landValueRaised = some true
-
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : LandCost w := ⟨Or.inl ⟨2008, hf.f1, by omega⟩, Or.inr (Or.inr hf.f2)⟩
-  simp [Barred, h]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    supplyYear := some 2008
-    landValueRaised := some true }
+    supplyYear := some 2008 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

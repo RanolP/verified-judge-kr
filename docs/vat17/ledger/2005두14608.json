@@ -92,19 +92,12 @@
     "src": "s9",
     "quote": "매입세액 공제를 받을 수 없다고 판단한 것은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s9",
-     "quote": "이 사건 세금계산서는 신규사업장과 관련하여 공급받은 재화에 대하여 기존사업장의 등록번호를 기재하였으므로",
-     "prop": "Item.registrationNo ∈ w.differs"
-    }
-   ],
-   "model": "differs := [Item.registrationNo]",
-   "status": "proved",
-   "goal": "Barred w",
-   "proof": "have h : FalseItem w := Or.inr hf.f1\nsimp [Barred, h]",
-   "same_case_doctrine": []
+   "findings": [],
+   "model": "differs := []",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 신규사업장에서 공급받은 재화에 기존사업장 등록번호를 적은 것이 사실과 다른 기재인지(예규 적용 여부 포함)다. 등록번호는 사업장마다 따로라는 요건과 예외(예규는 사업자가 같을 때)가 규칙에 없어, \"사실과 다르다\"를 전제로 받으면 결론을 되풀이한다."
   }
  ]
 }

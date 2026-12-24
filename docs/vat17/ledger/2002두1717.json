@@ -82,15 +82,8 @@
     "src": "s9",
     "quote": "매입세액을 공제하여야 한다고 판단한 원심판결에는 세금계산서에 관한 법리를 오해하여"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s8",
-     "quote": "1차 세금계산서에 의한 매입세액이 불공제 처분된 후에",
-     "prop": "w.supplied = some true"
-    }
-   ],
-   "model": "supplied := some true",
+   "findings": [],
+   "model": "supplied := none",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "수정세금계산서 요건을 갖추지 못한 이중발행 세금계산서는 효력이 없다는 법리(s8, 시행령 제59조)가 규칙에 없다.",

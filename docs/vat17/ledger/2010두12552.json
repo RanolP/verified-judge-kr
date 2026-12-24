@@ -162,15 +162,8 @@
     "src": "s18",
     "quote": "불공제대상 매입세액에 해당하지 않는다고 봄이 상당하다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s17",
-     "quote": "동부청과는 이 사건 시장정비사업구역 내 토지면적의 약 75%를 소유하고 있어",
-     "prop": "w.supplied = some true"
-    }
-   ],
-   "model": "supplied := some true",
+   "findings": [],
+   "model": "supplied := none",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 주식 인수 컨설팅비의 사업 관련성이다. 관련성은 \"목적과 경위에 비추어 개별 판단\"하는 평가 요건이고 규칙에는 그 긍정을 받는 목표가 없다. 판단을 전제로 받으면 순환이다.",

@@ -22,29 +22,23 @@ namespace I1
 법원의 결론: 매입세액을 공제하지 않는다
 [s10] 원문: "원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: wrong_period
+**미증명** (rule_gap): 다툼은 관리권의 공급시기(법 제9조 제1항: 명의이전등록일 1993. 11. 2.인지 작성연월일로 적은 1994. 7. 26.인지)다. 공급시기를 정하는 조문이 규칙에 없어 법원의 공급시기 판단을 전제로 받았는데, 그 판단 하나가 곧 결론이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고" -/
-  f1 : w.issuedPeriod = some 19942
+  f1 : w.writtenPeriod = some 19942
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이 사건 관리권의 공급시기는 법 제9조 제1항 제2호에 따라 그 명의이전등록을 마친 1993. 11. 2.로 보아야 하고" -/
   a1 : w.supplyPeriod = some 19932
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
-  have h : WrongPeriod w := Or.inr (Or.inl ⟨_, _, ha.a1, hf.f1, by decide⟩)
-  simp [Barred, h]
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    issuedPeriod := some 19942
+    writtenPeriod := some 19942
     supplyPeriod := some 19932 }
 
 theorem consistent : Findings model ∧ Assessments model := by

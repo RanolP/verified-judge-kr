@@ -25,21 +25,6 @@ namespace I1
 **미증명** (rule_gap): 다툼은 지분을 나눠 산 원고들이 세금계산서상 공급받는 자가 맞는지와 공급 전 교부 시 공급시기(법 제9조 제3항)이다. 규칙에는 공급받는 자 판정과 공급시기 의제가 없고, "공급받는 자를 사실과 다르게 기재한 것이라고 할 수 없다"를 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "1995년 10월경" -/
-  f1 : w.supplyYear = some 1995
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    supplyYear := some 1995 }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 end VJK.VAT.InputTax.Cases.C2000Du79

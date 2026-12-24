@@ -27,7 +27,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s29] 원문: "귀금속의 제조, 판매 및 수출입업을 목적으로 설립된 법인" -/
+  /-- [s30] 원문: "금지금을 아무런 가공 없이 그대로 수출한 사실" -/
   f1 : w.zeroRatedSales = some true
   /-- [s33] 원문: "국가에 부가가치세를 납부하지 않은 채 사실상 폐업하였으며" -/
   f2 : w.upstreamFraud = some true

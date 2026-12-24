@@ -27,13 +27,13 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "서울사무소’라고 한다)는 이 사건 사업장을 포함한 원고의 모든 사업장들에 대한 경영관리업무를 총괄하는 사업장으로서" -/
-  f1 : w.supplied = some true
+  /-- [s11] 원문: "이 사건 세금계산서를 교부받았음" -/
+  f1 : w.invoiceReceived = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    supplied := some true }
+    invoiceReceived := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
@@ -52,21 +52,6 @@ namespace I2
 
 **미증명** (rule_gap): 다툼은 공통매입세액의 면세비율을 그 사업장만으로 계산할지다. 안분 범위와 100분의 5 미만 전액공제 규칙이 없고, "비율이 100분의 5 미만"은 다툼이 된 계산 방법의 결과라 전제로 받지 않는다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "이 사건 관리용역은 이 사건 사업장의 물류창고를 유지하고 운영하기 위한 것이므로" -/
-  f1 : w.supplied = some true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    supplied := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

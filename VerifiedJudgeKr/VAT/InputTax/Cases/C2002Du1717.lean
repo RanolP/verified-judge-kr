@@ -25,21 +25,6 @@ namespace I1
 **미증명** (rule_gap): 수정세금계산서 요건을 갖추지 못한 이중발행 세금계산서는 효력이 없다는 법리(s8, 시행령 제59조)가 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "1차 세금계산서에 의한 매입세액이 불공제 처분된 후에" -/
-  f1 : w.supplied = some true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    supplied := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 end VJK.VAT.InputTax.Cases.C2002Du1717

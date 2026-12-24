@@ -25,21 +25,6 @@ namespace I1
 **미증명** (rule_gap): 다툼은 주식 인수 컨설팅비의 사업 관련성이다. 관련성은 "목적과 경위에 비추어 개별 판단"하는 평가 요건이고 규칙에는 그 긍정을 받는 목표가 없다. 판단을 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "동부청과는 이 사건 시장정비사업구역 내 토지면적의 약 75%를 소유하고 있어" -/
-  f1 : w.supplied = some true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    supplied := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 namespace I2

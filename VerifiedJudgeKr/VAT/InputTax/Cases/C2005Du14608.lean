@@ -21,28 +21,9 @@ namespace I1
 
 법원의 결론: 매입세액을 공제하지 않는다
 [s9] 원문: "매입세액 공제를 받을 수 없다고 판단한 것은 정당하고"
+
+**미증명** (rule_gap): 다툼은 신규사업장에서 공급받은 재화에 기존사업장 등록번호를 적은 것이 사실과 다른 기재인지(예규 적용 여부 포함)다. 등록번호는 사업장마다 따로라는 요건과 예외(예규는 사업자가 같을 때)가 규칙에 없어, "사실과 다르다"를 전제로 받으면 결론을 되풀이한다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "이 사건 세금계산서는 신규사업장과 관련하여 공급받은 재화에 대하여 기존사업장의 등록번호를 기재하였으므로" -/
-  f1 : Item.registrationNo ∈ w.differs
-
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : FalseItem w := Or.inr hf.f1
-  simp [Barred, h]
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    differs := [Item.registrationNo] }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

@@ -117,15 +117,8 @@
     "src": "s15",
     "quote": "불공제대상 매입세액에 해당하지 않는다고 봄이 상당하다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s14",
-     "quote": "소외 1 회사는 이 사건 시장정비구역 내 토지면적의 약 75%를 소유하고 있어",
-     "prop": "w.supplied = some true"
-    }
-   ],
-   "model": "supplied := some true",
+   "findings": [],
+   "model": "supplied := none",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 자금조달 자문·실사 용역의 사업 관련성이다. 규칙에는 평가 요건인 사업 관련성의 긍정에서 결론을 끌어내는 목표가 없고, 그 판단을 전제로 받으면 순환이다.",

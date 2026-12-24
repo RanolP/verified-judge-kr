@@ -127,7 +127,7 @@
      "name": "f1",
      "src": "s9",
      "quote": "1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고",
-     "prop": "w.issuedPeriod = some 19942"
+     "prop": "w.writtenPeriod = some 19942"
     }
    ],
    "assessments": [
@@ -138,16 +138,16 @@
      "prop": "w.supplyPeriod = some 19932"
     }
    ],
-   "model": "issuedPeriod := some 19942\nsupplyPeriod := some 19932",
-   "status": "proved",
-   "goal": "Barred w",
-   "proof": "have h : WrongPeriod w := Or.inr (Or.inl ⟨_, _, ha.a1, hf.f1, by decide⟩)\nsimp [Barred, h]",
+   "model": "writtenPeriod := some 19942\nsupplyPeriod := some 19932",
+   "status": "unproved",
    "doctrines_used": [
     "wrong_period"
    ],
    "same_case_doctrine": [
     "wrong_period"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 관리권의 공급시기(법 제9조 제1항: 명의이전등록일 1993. 11. 2.인지 작성연월일로 적은 1994. 7. 26.인지)다. 공급시기를 정하는 조문이 규칙에 없어 법원의 공급시기 판단을 전제로 받았는데, 그 판단 하나가 곧 결론이다."
   }
  ]
 }

@@ -320,8 +320,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s29",
-     "quote": "귀금속의 제조, 판매 및 수출입업을 목적으로 설립된 법인",
+     "src": "s30",
+     "quote": "금지금을 아무런 가공 없이 그대로 수출한 사실",
      "prop": "w.zeroRatedSales = some true"
     },
     {
