@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : w.natureUnchanged → w.domestic = some true → Exempt w := by
   intro h1 h2
   have h : FoodExempt w :=
-    ⟨Or.inl hf.f2, by simp [PrimaryOnly, h1], Or.inr ⟨hf.f1, h2⟩⟩
+    ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, h2, Or.inr h1⟩⟩
   simp [Exempt, MainExempt, h]
 
 #assert_no_extra_axioms partial_holding

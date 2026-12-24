@@ -170,6 +170,10 @@ inductive Activity
   | recordingBookSet
   /-- 기자재를 공급하면서 기술감독도 함께 하였다. -/
   | supervisionWithPlant
+  /-- 기계·건축 등의 설계용역을 하였다. -/
+  | engineeringDesign
+  /-- 방송을 하였다(프로그램 진행 중의 고지 포함). -/
+  | broadcasting
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -281,6 +285,14 @@ structure World where
   feeWaivedUpToValue : Bool := false
   /-- 임차인의 실제 사용 용도. `none`은 판결문에 없음. -/
   actualUse : Option Use := none
+  /-- 법령상 기술사·건축사 등의 자격 또는 그와 동급 이상의 자격이 인정된다. `none`은 판결문에 없음. -/
+  technicalQualification : Option Bool := none
+  /-- 남에게 종속되지 않고 직접 의뢰를 받아 자기 책임으로 용역을 제공하였다. -/
+  orderedDirectly : Bool := false
+  /-- [평가] 광고다. -/
+  isAdvertisement : Prop := False
+  /-- 국외에서 유상으로 구입한 물품이 수입 전에 국가·지방자치단체에 기증되었다. `none`은 판결문에 없음. -/
+  boughtThenDonatedBeforeImport : Option Bool := none
 
 def World.base : World := {}
 
@@ -387,8 +399,9 @@ def PrimaryOnly (w : World) : Prop :=
 /-- 조리하여 음식으로 내면 음식점업(한국표준산업분류)의 용역이지 식료품의 공급이 아니다. -/
 def FoodExempt (w : World) : Prop :=
   (w.activity = .goodsSale ∨ w.activity = .goodsImport ∨
-      (w.activity = .butcherSaleWithRestaurant ∧ w.cookedBySupplier = some false)) ∧ PrimaryOnly w ∧
-    ((w.edible = some true ∧ w.listedFood = some true) ∨ (w.edible = some false ∧ w.domestic = some true))
+      (w.activity = .butcherSaleWithRestaurant ∧ w.cookedBySupplier = some false)) ∧
+    ((w.edible = some true ∧ w.listedFood = some true ∧ PrimaryOnly w) ∨
+      (w.edible = some false ∧ w.domestic = some true ∧ (w.processing = some .unprocessed ∨ w.natureUnchanged)))
 
 /-! ## 법 제12조 제1항 제7호: 도서 -/
 
@@ -454,10 +467,35 @@ def LandExempt (w : World) : Prop := w.activity = .landSupply
 /-- [법리 91누12707] 임차인이 실제로 상시주거용으로 쓰는지로 판단한다. 부수토지 면적 한도는 옮기지 않았다. -/
 def HousingExempt (w : World) : Prop := w.activity = .buildingLease ∧ w.actualUse = some .residence
 
+/-! ## 시행령 제35조 제1호 (다)목·제2호 (다)목: 설계·기술용역 -/
+
+/-- 개인이 독립된 자격으로 하는 설계·기술용역. 자격을 요구하지 않는다[법리 95누9877, 95누17793].
+기술용역은 고도의 과학기술을 응용한 것이어야 한다[법리 98두2119]. 겸영 사업자의 부수 용역 판단은
+옮기지 못해, 주된 재화·용역을 함께 공급하지 않는 경우만 담는다. -/
+def IndividualTechService (w : World) : Prop :=
+  w.supplierForm = some .individual ∧ w.orderedDirectly = true ∧ w.suppliesMain = false ∧
+    (w.activity = .engineeringDesign ∨ (w.activity = .technicalService ∧ w.highTechApplied))
+
+/-- 기술사업·설계제도사업 등. [법리 95누7376, 98두2119] 기술사·건축사 또는 동급 이상의 자격이 있어야 하고,
+[법리 98두2713] 과세사업에 부수되지 않아야 한다. -/
+def QualifiedTechBusiness (w : World) : Prop :=
+  (w.activity = .engineeringDesign ∨ w.activity = .technicalService) ∧
+    w.technicalQualification = some true ∧ ¬ Incidental w
+
+/-! ## 법 제12조 제1항 제7호: 방송 (광고 제외) -/
+
+def BroadcastExempt (w : World) : Prop := w.activity = .broadcasting ∧ ¬ w.isAdvertisement
+
+/-! ## 법 제12조 제2항 제5호: 외국으로부터 국가 등에 기증되는 재화의 수입 -/
+
+/-- [법리 98두10158] 국외에서 유상으로 구입해 들여온 물품을 수입 전에 기증한 것은 외국으로부터의 기증이 아니다. -/
+def DonatedImportExempt (w : World) : Prop :=
+  w.activity = .goodsImport ∧ w.recipientIsState = true ∧ w.boughtThenDonatedBeforeImport = some false
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := HousingExempt w ∨ LandExempt w ∨ GratisToStateExempt w ∨ ForeignTechExempt w ∨ TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := DonatedImportExempt w ∨ BroadcastExempt w ∨ QualifiedTechBusiness w ∨ IndividualTechService w ∨ HousingExempt w ∨ LandExempt w ∨ GratisToStateExempt w ∨ ForeignTechExempt w ∨ TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w

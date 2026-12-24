@@ -41,7 +41,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
   have h : FoodExempt w :=
-    ⟨Or.inr (Or.inl hf.f2), by simp [PrimaryOnly, ha.a1], Or.inl ⟨hf.f1, ha.a2⟩⟩
+    ⟨Or.inr (Or.inl hf.f2), Or.inl ⟨hf.f1, ha.a2, by simp [PrimaryOnly, ha.a1]⟩⟩
   simp [Exempt, MainExempt, h]
 
 #assert_no_extra_axioms holding

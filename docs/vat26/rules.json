@@ -28,7 +28,9 @@
    "¬ LandExempt w",
    "¬ HousingExempt w",
    "¬ PublicOrgExempt w",
-   "¬ FoodExempt w"
+   "¬ FoodExempt w",
+   "¬ QualifiedTechBusiness w",
+   "¬ DonatedImportExempt w"
   ],
   "undetermined": []
  },
@@ -50,7 +52,9 @@
   "¬ LandExempt w",
   "¬ HousingExempt w",
   "¬ PublicOrgExempt w",
-  "¬ FoodExempt w"
+  "¬ FoodExempt w",
+  "¬ QualifiedTechBusiness w",
+  "¬ DonatedImportExempt w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -69,7 +73,8 @@
   "natureUnchanged",
   "independentCapacity",
   "transportPackagingOnly",
-  "highTechApplied"
+  "highTechApplied",
+  "isAdvertisement"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -104,7 +109,11 @@
   "ReturnBenefit",
   "GratisToStateExempt",
   "LandExempt",
-  "HousingExempt"
+  "HousingExempt",
+  "IndividualTechService",
+  "QualifiedTechBusiness",
+  "BroadcastExempt",
+  "DonatedImportExempt"
  ],
  "doctrines": {
   "incidentalOwnMain": {
@@ -252,6 +261,40 @@
    "text": "공익을 목적으로 하는 단체는 사회일반의 복리증진을 고유의 직접목적으로 하는 단체이고 특정 업종·자격자의 이익증진·권리보호가 목적인 단체는 아니다",
    "sources": [
     "95누14428"
+   ]
+  },
+  "designQualification": {
+   "text": "시행령 제35조 제2호 (다)목의 기술사업 또는 유사한 업을 영위하는 자는 기술사·건축사 등의 자격 또는 그와 동급 이상의 자격이 인정된 자이다",
+   "sources": [
+    "95누7376",
+    "95누17793",
+    "98두2119"
+   ]
+  },
+  "soloDesignNoLicense": {
+   "text": "제35조 제1호 (다)목의 용역은 특별한 사정이 없는 한 자격을 요하지 않는다",
+   "sources": [
+    "95누9877",
+    "95누17793"
+   ]
+  },
+  "highTech": {
+   "text": "제35조 제1호 (다)목의 기술용역은 타인의 위탁에 의해 고도의 과학기술을 응용하여 하는 용역이다",
+   "sources": [
+    "98두2119"
+   ]
+  },
+  "notIncidentalPersonal": {
+   "text": "인적용역은 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 경우라야 면세된다",
+   "sources": [
+    "98두2713",
+    "99두10131"
+   ]
+  },
+  "donationFromAbroad": {
+   "text": "국외에서 유상으로 구입해 도착한 물품은 수입 전에 국가 등에 기증되어도 외국으로부터의 기증이 아니다",
+   "sources": [
+    "98두10158"
    ]
   }
  },

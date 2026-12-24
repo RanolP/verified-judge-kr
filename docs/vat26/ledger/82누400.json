@@ -119,7 +119,7 @@
    "unproved_reason": "'본래의 성상이 변하지 아니하는 원시가공'인지가 곧 다툼이다. 수증기로 쪄도 성상이 변하지 않는다는 인정은 그 요건 자체의 말이라 전제로 받으면 결론과 같다. 국내산 여부도 조문 문구를 되풀이한 판단 구절뿐이다.",
    "partial": {
     "goal": "w.natureUnchanged → w.domestic = some true → Exempt w",
-    "proof": "intro h1 h2\nhave h : FoodExempt w :=\n  ⟨Or.inl hf.f2, by simp [PrimaryOnly, h1], Or.inr ⟨hf.f1, h2⟩⟩\nsimp [Exempt, MainExempt, h]"
+    "proof": "intro h1 h2\nhave h : FoodExempt w :=\n  ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, h2, Or.inr h1⟩⟩\nsimp [Exempt, MainExempt, h]"
    },
    "same_case_doctrine": []
   }

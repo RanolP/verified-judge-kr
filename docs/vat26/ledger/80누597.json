@@ -185,7 +185,7 @@
    "model": "edible := some true\nactivity := .goodsImport\nprocessing := some .cutting\nnatureUnchanged := True\nlistedFood := some true",
    "status": "proved",
    "goal": "Exempt w",
-   "proof": "have h : FoodExempt w :=\n  ⟨Or.inr (Or.inl hf.f2), by simp [PrimaryOnly, ha.a1], Or.inl ⟨hf.f1, ha.a2⟩⟩\nsimp [Exempt, MainExempt, h]",
+   "proof": "have h : FoodExempt w :=\n  ⟨Or.inr (Or.inl hf.f2), Or.inl ⟨hf.f1, ha.a2, by simp [PrimaryOnly, ha.a1]⟩⟩\nsimp [Exempt, MainExempt, h]",
    "same_case_doctrine": []
   }
  ]
