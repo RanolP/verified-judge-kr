@@ -96,11 +96,14 @@ def Cancellation (w : World) : Prop :=
 
 /-- 자본전입하면 의제배당이 되는 재원. 구 제26조 제1항 제2호(법률 제2705호 이후 각 판), 제17조 제2항 제2호 본문과
     단서의 제외에서 다시 빠지는 것: 자기주식 소각익의 2년 내 전입(법률 제4803호, 1996. 1. 1.~), 합병·분할 평가차익 등과
-    토지 재평가차액(법률 제5580호, 1999. 1. 1.~). 그 뒤의 개정은 옮기지 않았다.
+    토지 재평가차액(법률 제5580호, 1999. 1. 1.~). 평가차익 갈래는 그 재원을 비과세 자본준비금에서 빼는 문언이
+    없어진 2010. 1. 1.(법률 제9897호) 전까지다. 자기주식 소각익의 2년 내 전입은 2012년부터 시행령 제27조
+    제4항이 같은 요건을 정한다. 그 밖의 뒤 개정(과세를 넓히는 것)은 옮기지 않았다.
     `transferGain`은 [법리] 잉여금은 세무조정 전 기업회계상의 잉여금이다(2026두30733). -/
 def AlwaysTaxable (w : World) (s : Source) : Prop :=
   s = .earnedReserve ∨ s = .transferGain ∨ (s = .treasuryGainEarly ∧ Since w 19960101) ∨
-    ((s = .mergerValuationGain ∨ s = .landRevaluation) ∧ Since w 19990101)
+    (s = .mergerValuationGain ∧ Since w 19990101 ∧ Before w 20100101) ∨
+    (s = .landRevaluation ∧ Since w 19990101)
 
 /-- 자기주식 몫의 초과 배정. -/
 def OverAllotted (w : World) : Prop :=
