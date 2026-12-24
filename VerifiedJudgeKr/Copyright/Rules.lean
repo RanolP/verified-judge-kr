@@ -79,6 +79,10 @@ structure World where
   installedDecryptionPatch : Prop
   -- 저작물이 있는 곳의 인터넷 링크(URL·태그)를 걸거나 제공했을 뿐이다
   providedLinkOnly : Prop
+  -- 썸네일과 원래 이미지의 주소만 자기 서버에 저장하고 원래 이미지를 크게 보여 주었다
+  storedThumbAndAddressOnly : Prop
+  -- 기존 프로그램의 소스코드를 일정한 규칙에 따라 다른 언어로 옮겨 작성했다
+  translatedFromSource : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -96,6 +100,12 @@ structure World where
   sharedPartsCommonplace : Prop
   -- 원저작자의 개성이 드러난 부분은 서로 다르다
   distinctivePartsDiffer : Prop
+  -- 이용자가 직접 관리하는 서버에 저작물을 저장했다고 단정할 수 있다
+  serverStorageProven : Prop
+  -- 게시물이 타인의 저작권을 침해하는지 쉽게 알 수 있었다
+  infringementEasilyKnown : Prop
+  -- 게시 사정을 구체적으로 인식했거나 존재를 인식할 수 있었음이 외관상 명백하다
+  postingAwarenessApparent : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -137,6 +147,11 @@ def World.base : World where
   sharedPartsCommonplace := False
   distinctivePartsDiffer := False
   providedLinkOnly := False
+  storedThumbAndAddressOnly := False
+  translatedFromSource := False
+  serverStorageProven := False
+  infringementEasilyKnown := False
+  postingAwarenessApparent := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -183,6 +198,9 @@ inductive Uses (w : World) : Prop
   | posted : w.postedOnline → Uses w
   /-- 핵심 표현을 그대로 옮겨 싣는 것은 복제다(제2조, 제16조). -/
   | verbatim : w.copiedCoreVerbatim → Uses w
+  /-- 원프로그램의 지시·명령을 이용해 새 프로그램을 만드는 것은 개작이다(구 컴퓨터프로그램 보호법 제2조).
+  소스코드를 다른 언어로 옮겨 작성한 것이 여기에 든다. -/
+  | translatedSource : w.translatedFromSource → Uses w
 
 /-! ## 허락 -/
 
@@ -252,6 +270,16 @@ inductive NoUse (w : World) : Prop
   /-- [법리] 심층링크·직접링크는 웹 위치 정보나 경로를 나타낸 것에 불과해 복제·전송이 아니다
   (2008다77405, 2009다4343). -/
   | link : w.providedLinkOnly → NoUse w
+  /-- 성명표시·출처명시의무의 전제인 '이용'은 복제·전송 등이다(구법 제12조 제2항, 제34조 제1항의 해석).
+  링크로도 보여 줄 수 있어 서버에 저장했다고 단정할 수 없으면 직접 이용으로 인정되지 않는다(2009다4343). -/
+  | notShownStored : w.storedThumbAndAddressOnly → ¬ w.serverStorageProven → NoUse w
+
+/-! ## 온라인서비스제공자의 삭제·차단의무 -/
+
+inductive NoTakedownDuty (w : World) : Prop
+  /-- [법리] 삭제·차단의무는 게시물의 불법성이 명백하고, 삭제 요구를 받았거나 게시 사정을 인식했거나 인식할 수 있었음이
+  외관상 명백하며, 관리·통제가 가능해야 생긴다(2008다53812 전원합의체, 2009다4343). 앞의 두 요건이 없는 경우. -/
+  | notApparent : ¬ w.infringementEasilyKnown → ¬ w.postingAwarenessApparent → NoTakedownDuty w
 
 /-! ## 결론 -/
 
@@ -268,6 +296,8 @@ inductive NotInfringes (w : World) : Prop
   | noReproduction : NoReproduction w → NotInfringes w
   | notSimilar : NotSimilar w → NotInfringes w
   | noUse : NoUse w → NotInfringes w
+  /-- 직접 이용도 없고 방조의 전제인 삭제·차단의무도 없다. -/
+  | noUseNoDuty : NoUse w → NoTakedownDuty w → NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop
