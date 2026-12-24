@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 결론을 내지 않았다(심리 미진 등으로 파기환송)
 [s16] 원문: "심리·판단하지 아니한 채"
 
-**미증명** (court_undetermined): 그 건설자금이자가 이 사건 토지의 매입에 쓴 차입금의 이자인지 원심이 심리하지 않았다고 하여 파기환송했다.
+**미증명** (court_undetermined): 그 건설자금이자가 이 사건 토지의 매입에 쓴 차입금의 이자인지 원심이 심리하지 않았다고 하여 파기환송했다. 남는 명제(재고자산이어도 이 토지의 이자면 산입)는 전제 f1·f2와 가정을 되풀이할 뿐이라 부분 증명을 두지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,12 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.constructionInterest = true
   /-- [s12] 원문: "2000. 3. 7. 한국토지공사에" -/
   f3 : w.transferDate = some 20000307
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.inventory = true ∧ (w.interestForThisAsset → SurtaxInterestIncluded w) := by
-  exact ⟨hf.f1, fun h => ⟨hf.f2, h⟩⟩
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

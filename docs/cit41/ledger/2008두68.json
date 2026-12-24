@@ -150,11 +150,7 @@
    },
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "그 건설자금이자가 이 사건 토지의 매입에 쓴 차입금의 이자인지 원심이 심리하지 않았다고 하여 파기환송했다.",
-   "partial": {
-    "goal": "w.inventory = true ∧ (w.interestForThisAsset → SurtaxInterestIncluded w)",
-    "proof": "exact ⟨hf.f1, fun h => ⟨hf.f2, h⟩⟩"
-   },
+   "unproved_reason": "그 건설자금이자가 이 사건 토지의 매입에 쓴 차입금의 이자인지 원심이 심리하지 않았다고 하여 파기환송했다. 남는 명제(재고자산이어도 이 토지의 이자면 산입)는 전제 f1·f2와 가정을 되풀이할 뿐이라 부분 증명을 두지 않는다.",
    "model": "inventory := true\nconstructionInterest := true\ntransferDate := some 20000307",
    "same_case_doctrine": []
   }
