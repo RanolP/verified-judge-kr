@@ -38,12 +38,12 @@
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "s7",
@@ -88,7 +88,7 @@
   {
    "id": "s15",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "s16",

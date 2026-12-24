@@ -86,7 +86,7 @@ structure World where
   leaseConvenienceName : Prop
   /-- 등기 없이 취득일부터 법정 기간 안에 해제된 사실이 법정 서류로 입증된다 -/
   timelyRescissionProven : Prop
-  /-- 체비지를 인도받았거나 체비지대장에 등재되었다 -/
+  /-- 양수한 체비지를 인도받았거나 체비지대장에 등재되었다([법리] 2003두7453) -/
   replotLandDelivered : Prop
   /-- 점유취득시효가 완성되었다 -/
   prescriptionDone : Prop
@@ -173,7 +173,7 @@ def AlreadyAcquired (w : World) : Prop := w.paidEarlier ∨ w.registeredEarlier
     [법리] 명의신탁 해지는 승소판결만으로는 취득이 아니다(2000두9311). -/
 def Acquired (w : World) : Prop :=
   match w.cause with
-  | .sale => ByTitle w ∨ ByPayment w ∨ w.replotLandDelivered ∧ w.paidInFull
+  | .sale => ByTitle w ∨ ByPayment w ∨ w.replotLandDelivered
   | .gift => ByTitle w ∨ w.buyerParty
   | .inheritance => True
   | .prescription => ByTitle w ∨ w.prescriptionDone

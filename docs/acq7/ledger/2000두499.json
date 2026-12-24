@@ -38,12 +38,12 @@
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "s7",
