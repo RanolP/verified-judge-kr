@@ -76,6 +76,13 @@ structure World where
   gainCalc : Option Calc := none
   /-- 과세관청이 근거로 삼은 영 제31조 제6항의 개정 대통령령 번호. -/
   decree316 : Option Nat := none
+  -- 합병
+  /-- 과세요건으로 삼은 영 제28조 제3항의 호(1: 가액 비율 30%, 2: 대주주 합병차익 3억원). -/
+  mergerItem : Option Nat := none
+  /-- 다투어진 합병당사법인 한 곳에 대하여 계산한 대주주 합병차익(원). -/
+  mergerGain : Option Int := none
+  /-- 용역·신용 제공 이익을 시가가 아니라 금전 저리대부 규정(법 제41조의4)을 유추해 산정했다. -/
+  valuedByLoanAnalogy : Bool := false
   /-- 거래 전후 1주당 가액이 모두 부수다. -/
   bothNegative : Bool := false
   valBase : Option ValBase := none
@@ -162,6 +169,15 @@ def LossCorpOk (w : World) : Prop :=
 /-- 특정법인(결손법인) 요건. -/
 def SpecificLossCorp (w : World) : Prop := w.basis = some .specificCorp ∧ LossCorp w
 
+/-- 구 법 제38조·영 제28조 제3항 제2호(2000년~): 대주주 합병차익 3억원 이상. 요건은 주가가 과대평가된
+합병당사법인별로 판단한다. [법리: per_company] -/
+def MergerThresholdOk (w : World) : Prop :=
+  w.basis = some .merger → w.mergerItem = some 2 → ∀ g, w.mergerGain = some g → 300000000 ≤ g
+
+/-- 구 법 제42조 제1항 제2호: 무상 용역의 이익은 용역의 시가로 산정한다. [법리: service_market_value] -/
+def ServiceValuationOk (w : World) : Prop :=
+  w.basis = some .useService → w.valuedByLoanAnalogy = false
+
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
 
@@ -181,5 +197,7 @@ structure Lawful (w : World) : Prop where
   beforeValue : BeforeValueOk w
   decree : DecreeOk w
   lossCorp : LossCorpOk w
+  mergerThreshold : MergerThresholdOk w
+  serviceValuation : ServiceValuationOk w
 
 end VJK.Gift.CapitalDeal

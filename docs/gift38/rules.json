@@ -52,6 +52,8 @@
   "LossCorp",
   "LossCorpOk",
   "SpecificLossCorp",
+  "MergerThresholdOk",
+  "ServiceValuationOk",
   "VoidDecree",
   "DecreeOk",
   "SpecificCorpObject",
@@ -116,6 +118,18 @@
    "text": "이월결손금이 없는 법인은 사업연도 개시일부터 증여일까지의 손금이 익금을 초과해야 결손금이 있는 법인이다",
    "sources": [
     "2014두5392"
+   ]
+  },
+  "per_company": {
+   "text": "다자간 합병의 대주주 합병차익 3억원 요건은 주가가 과대평가된 합병당사법인별로 판단한다",
+   "sources": [
+    "2011두18427"
+   ]
+  },
+  "service_market_value": {
+   "text": "용역 무상제공의 증여재산가액은 시가로 산정하며 금전 저리대부 규정을 유추적용할 수 없다",
+   "sources": [
+    "2011두18458"
    ]
   },
   "intent_irrelevant": {
