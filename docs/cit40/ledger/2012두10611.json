@@ -130,6 +130,12 @@
      "src": "s15",
      "quote": "2008. 7. 1.부터 2009. 3. 31.까지 3차에 걸쳐",
      "prop": "∃ d, w.cancelled = some d ∧ 20080701 ≤ d ∧ d ≤ 20090331"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "작업진행률과 분양률을 적용하여 분양수입금액 등을 계산",
+     "prop": "w.item = .progress"
     }
    ],
    "assessments": [
@@ -140,17 +146,17 @@
      "prop": "w.unrealized"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s16",
     "quote": "원심의 판단은 정당하다"
    },
-   "goal": "Struck w",
-   "proof": "obtain ⟨c, hc, _⟩ := hf.f2\nexact Or.inl ⟨hf.f1, Or.inr ⟨c, hc, ha.a1⟩⟩",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "2006·2007 사업연도의 기간이 판결문에 없어, 작업진행률 손익의 해제 예외(시행령 제69조③)가 적용되지 않는 사업연도임을 보일 수 없다.",
    "doctrines_used": [
     "postEvent"
    ],
-   "model": "disp := true\ncancelled := some 20081001",
+   "model": "disp := true\nitem := .progress\ncancelled := some 20081001",
    "same_case_doctrine": [
     "postEvent"
    ]

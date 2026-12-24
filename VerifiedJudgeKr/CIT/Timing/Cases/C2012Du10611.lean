@@ -22,35 +22,32 @@ namespace I1
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s16] 원문: "원심의 판단은 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: postEvent
+**미증명** (no_facts): 2006·2007 사업연도의 기간이 판결문에 없어, 작업진행률 손익의 해제 예외(시행령 제69조③)가 적용되지 않는 사업연도임을 보일 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 경정거부처분을 하고" -/
   f1 : w.disp = true
   /-- [s15] 원문: "2008. 7. 1.부터 2009. 3. 31.까지 3차에 걸쳐" -/
   f2 : ∃ d, w.cancelled = some d ∧ 20080701 ≤ d ∧ d ≤ 20090331
+  /-- [s15] 원문: "작업진행률과 분양률을 적용하여 분양수입금액 등을 계산" -/
+  f3 : w.item = .progress
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "후발적 경정청구사유에 해당한다" -/
   a1 : w.unrealized
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w := by
-  obtain ⟨c, hc, _⟩ := hf.f2
-  exact Or.inl ⟨hf.f1, Or.inr ⟨c, hc, ha.a1⟩⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     disp := true
+    item := .progress
     cancelled := some 20081001 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

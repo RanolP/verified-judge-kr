@@ -25,12 +25,14 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: postEvent
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "법인세를 부과하고 소득금액변동통지를 한 것" -/
   f1 : w.disp = true
   /-- [s22] 원문: "수수료의 감액이 용역이 제공된 당해 사업연도에 이루어졌을" -/
   f2 : ∃ d, w.cancelled = some d
+  /-- [s22] 원문: "용역이 제공된 당해 사업연도 중에 사업상 정당한 사유로 용역대금이 감액된" -/
+  f3 : w.item = .service
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -39,7 +41,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w := by
   obtain ⟨c, hc⟩ := hf.f2
-  exact Or.inl ⟨hf.f1, Or.inr ⟨c, hc, ha.a1⟩⟩
+  exact Or.inl ⟨hf.f1, Or.inr ⟨⟨c, hc, ha.a1⟩, Or.inl (by simp [hf.f3])⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w :=
 def model : World :=
   { World.base with
     disp := true
+    item := .service
     cancelled := some 20021231 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

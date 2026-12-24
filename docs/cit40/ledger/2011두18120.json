@@ -200,6 +200,12 @@
      "src": "s22",
      "quote": "수수료의 감액이 용역이 제공된 당해 사업연도에 이루어졌을",
      "prop": "∃ d, w.cancelled = some d"
+    },
+    {
+     "name": "f3",
+     "src": "s22",
+     "quote": "용역이 제공된 당해 사업연도 중에 사업상 정당한 사유로 용역대금이 감액된",
+     "prop": "w.item = .service"
     }
    ],
    "assessments": [
@@ -216,11 +222,11 @@
     "quote": "위법하다고 본 부분은 정당한 것으로 수긍할 수 있고"
    },
    "goal": "Struck w",
-   "proof": "obtain ⟨c, hc⟩ := hf.f2\nexact Or.inl ⟨hf.f1, Or.inr ⟨c, hc, ha.a1⟩⟩",
+   "proof": "obtain ⟨c, hc⟩ := hf.f2\nexact Or.inl ⟨hf.f1, Or.inr ⟨⟨c, hc, ha.a1⟩, Or.inl (by simp [hf.f3])⟩⟩",
    "doctrines_used": [
     "postEvent"
    ],
-   "model": "disp := true\ncancelled := some 20021231",
+   "model": "disp := true\nitem := .service\ncancelled := some 20021231",
    "same_case_doctrine": [
     "postEvent"
    ]

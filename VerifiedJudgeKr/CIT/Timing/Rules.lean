@@ -39,6 +39,8 @@ inductive Item
   | cost
   /-- 그 밖의 익금(채권·권리). -/
   | claim
+  /-- 채권 매도가 무효여서 납세자에게 남은 채권의 회수이익. -/
+  | recovery
   | other
   deriving Repr, DecidableEq
 
@@ -195,13 +197,20 @@ inductive Ref (w : World) : Date → Prop
   | acquired (d) (h : w.acquired = some d) : Ref w d
   /-- [법리 disputedClaim] 상당한 분쟁이 있는 채권은 판결이 확정된 때. -/
   | disputed (d) (h : w.litigationFinal = some d) (hr : w.disputeReasonable) : Ref w d
+  /-- [법리 recovery] 매도가 가장행위 등으로 무효인 채권의 회수이익은 회수한 날. -/
+  | recovery (d) (hi : w.item = .recovery) (h : w.received = some d) : Ref w d
+  /-- 시행령 제69조③(대통령령 제23589호, 2012. 1. 1. 이후 개시 사업연도): 해약 차액은 해약일. -/
+  | cancelYear (d) (hi : w.item = .progress) (h : w.cancelled = some d) (hv : FyFrom w 20120101) : Ref w d
   /-- 구법 제17조③(1995~1998), 법 제43조(1999~): 기업회계기준·관행에 따른 계상. [법리 gaap] -/
   | practice (d) (h : w.booked = some d) (hf : w.fairPractice) (hv : FyFrom w 19950101) : Ref w d
 
 /-! ## 결론 -/
 
-/-- [법리 postEvent] 권리 확정 뒤 후발적 사유로 실현되지 않는 것으로 확정되면 과세할 수 없다. -/
-def Voided (w : World) : Prop := ∃ c, w.cancelled = some c ∧ w.unrealized
+/-- [법리 postEvent] 권리 확정 뒤 후발적 사유로 실현되지 않는 것으로 확정되면 과세할 수 없다.
+예외: 작업진행률 손익은 시행령 제69조③(2012. 1. 1. 이후 개시 사업연도)에 따라 해약일 사업연도에서 조정하므로
+그 전에 개시한 사업연도만 해당한다. -/
+def Voided (w : World) : Prop :=
+  (∃ c, w.cancelled = some c ∧ w.unrealized) ∧ (w.item ≠ .progress ∨ FyBefore w 20120101)
 
 /-- 그 손익은 문제된 사업연도에 속한다. -/
 def Attributed (w : World) : Prop := ∃ d, Ref w d ∧ InYear w d
