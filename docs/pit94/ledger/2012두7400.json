@@ -169,6 +169,12 @@
      "src": "s12",
      "quote": "원고가 2005. 8. 5. 전에 양도한 주식",
      "prop": "w.asset = some .shares"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것) 제4조 제1항 제3호",
+     "prop": "w.lawBefore = some 7837"
     }
    ],
    "assessments": [],
@@ -180,9 +186,9 @@
    "unproved_reason": "원고의 지분율이 3% 이상이었다는 인정사실 문장이 없다(법원은 3% 기준을 적용한 것이 맞다고만 했다). 그 전 주식의 상장 구분 문장도 없다. 적용할 지분율 기준이 3%라는 부분만 증명한다.",
    "partial": {
     "goal": "Threshold w 30",
-    "proof": "exact Or.inl ⟨rfl, 20050805, hf.f1, by decide⟩"
+    "proof": "exact Or.inl ⟨rfl, ⟨7837, hf.f3, by omega, by omega⟩, 20050805, hf.f1, by decide⟩"
    },
-   "model": "transferredBefore := some 20050805\nasset := some .shares",
+   "model": "transferredBefore := some 20050805\nasset := some .shares\nlawBefore := some 7837",
    "same_case_doctrine": [
     "year_of_law"
    ]
@@ -215,6 +221,12 @@
      "src": "s14",
      "quote": "위 주식은 코스닥등록법인의 주식인 이상",
      "prop": "w.asset = some .shares"
+    },
+    {
+     "name": "f4",
+     "src": "m1",
+     "quote": "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것) 제4조 제1항 제3호",
+     "prop": "w.lawBefore = some 7837"
     }
    ],
    "assessments": [],
@@ -226,9 +238,9 @@
    "unproved_reason": "법원은 5% 기준을 적용해야 한다고만 하고 원고가 5% 이상이었는지는 판단하지 않고 파기환송했다. 적용할 기준이 5%라는 부분만 증명한다.",
    "partial": {
     "goal": "Threshold w 50",
-    "proof": "exact Or.inr (Or.inr ⟨rfl, hf.f2, 20050805, hf.f1, by decide⟩)"
+    "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr\n  ⟨rfl, hf.f2, ⟨7837, hf.f4, by omega, by omega⟩, 20050805, hf.f1, by decide⟩)))"
    },
-   "model": "transferredFrom := some 20050805\nlisting := some .kosdaq\nasset := some .shares",
+   "model": "transferredFrom := some 20050805\nlisting := some .kosdaq\nasset := some .shares\nlawBefore := some 7837",
    "same_case_doctrine": [
     "year_of_law"
    ]

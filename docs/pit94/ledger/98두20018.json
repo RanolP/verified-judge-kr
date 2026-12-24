@@ -131,12 +131,6 @@
     {
      "name": "a1",
      "src": "s14",
-     "quote": "건물 부속설비는 건물의 일부를 이루는 것",
-     "prop": "w.fixtureIsPartOfBuilding"
-    },
-    {
-     "name": "a2",
-     "src": "s14",
      "quote": "그 공정이 사회관념상 건물이라고 볼 수 있는 단계에 미치지 못하여",
      "prop": "¬ w.reachedBuildingStage"
     }
@@ -146,9 +140,9 @@
     "under_construction"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl ⟨19930917, hf.f1, by decide⟩, ⟨hf.f2, ha.a1⟩, hf.f3, ha.a2⟩",
-   "model": "transferDate := some 19930917\nfixtureIncluded := true\nconstructionInProgress := true\nfixtureIsPartOfBuilding := True",
-   "note": "양도일은 소유권이전등기일(s12)로 적었다.",
+   "proof": "exact ⟨Or.inl ⟨19930917, hf.f1, by decide⟩, hf.f2, hf.f3, ha.a1⟩",
+   "model": "transferDate := some 19930917\nfixtureIncluded := true\nconstructionInProgress := true",
+   "note": "양도일은 소유권이전등기일(s12)로 적었다. 부속설비가 건물에 드는 것은 판단 전제가 아니라 당시 시행령 제44조③(건물에는 부속 시설물·구축물 포함)에서 온다. 판결문은 그 조항을 인용하지 않았다.",
    "same_case_doctrine": [
     "under_construction"
    ]

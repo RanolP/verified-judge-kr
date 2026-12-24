@@ -55,11 +55,13 @@ structure World where
   transferDate : Option Date := none
   -- "…법률 제N호로 개정되기 전의 것"의 N(소득세법).
   lawBefore : Option Nat := none
+  -- "…대통령령 제N호로 개정되기 전의 것"의 N(소득세법 시행령).
+  decreeBefore : Option Nat := none
   asset : Option Asset := none
   -- 재건축: 조합에 제공했다, 사업계획승인이 있었다.
   providedToReconstruction : Bool := false
   planApproved : Bool := false
-  -- 양도한 고정자산에 건물 부속설비, 건설가계정(신축 중 건물)이 들어 있다.
+  -- 양도한 고정자산에 건물 부속설비(건물에 부속된 시설물), 건설가계정(신축 중 건물)이 들어 있다.
   fixtureIncluded : Bool := false
   constructionInProgress : Bool := false
   -- 구축물을 토지와 함께 양도했다.
@@ -82,8 +84,6 @@ structure World where
   transferorForeign : Bool := false
   realtyPermille : Option Nat := none
   -- 아래는 평가적 원시 술어.
-  -- 부속설비가 건물의 일부를 이룬다.
-  fixtureIsPartOfBuilding : Prop := False
   -- 신축 중 건물이 사회관념상 건물이라고 볼 수 있는 단계에 이르렀다.
   reachedBuildingStage : Prop := False
   -- 구축물이 토지와 일체화되어 독립한 권리의 객체성을 잃었다.
@@ -122,10 +122,12 @@ def LandCharge (w : World) : Prop :=
      (w.asset = some .structureOnLand ∧ w.soldWithLand = true ∧ w.integratedWithLand) ∨
      (w.asset = some .unpaidPurchase ∧ w.keptBuyerPosition))
 
-/-- 건물 부속설비와 건설가계정이 모두 토지·건물 자산가액에 든다. 건설가계정 갈래는 [법리 98두20018]. -/
+/-- 건물 부속설비와 건설가계정이 모두 토지·건물 자산가액에 든다. 부속설비: 건물에는 부속 시설물·구축물이
+포함된다(1979년 이후: 대통령령 제14467호 전 시행령 제44조③, 그 뒤 제157조②, 2001년부터 법 제94조① 1호).
+건설가계정 갈래는 [법리 98두20018]. 98두20018의 쟁점 모양대로 둘을 함께 요구한다. -/
 def AccessoriesTaxable (w : World) : Prop :=
-  Since w 19750101 2705 ∧
-    (w.fixtureIncluded = true ∧ w.fixtureIsPartOfBuilding) ∧
+  Since w 19790101 3098 ∧
+    w.fixtureIncluded = true ∧
     (w.constructionInProgress = true ∧ ¬ w.reachedBuildingStage)
 
 /-! ## 부동산에 관한 권리 (구 제23조① 2호, 제94조① 2호) -/
@@ -144,27 +146,42 @@ def RelocationCharge (w : World) : Prop :=
 
 /-! ## 주식 -/
 
-/-- 상장주식 조항의 '주식 등'에 드는 것. 신주인수권은 2001. 1. 1.(법률 제6292호)부터 법률이 명시하고,
-그 전에는 주식과 동일하다고 볼 수 있어야 한다. [법리 2007두4490] 열거주의. -/
+/-- 상장주식 조항의 '주식 등'에 드는 것. 신주인수권은 2000. 1. 1.부터 시행령 제157조④(대통령령
+제16664호), 2001. 1. 1.부터 법 제94조① 3호(법률 제6292호)가 명시하고, 그 전에는 주식과 동일하다고 볼 수
+있어야 한다. [법리 2007두4490] 열거주의. -/
 def ShareItem (w : World) : Prop :=
   w.asset = some .shares ∨
     (w.asset = some .preemptiveRight ∧
-      (w.sameAsShare ∨ (Since w 20010101 6292 ∧ ¬ OldArticle w 6292)))
+      (w.sameAsShare ∨
+       (((∃ t, w.transferDate = some t ∧ 20000101 ≤ t) ∨ (∃ n, w.decreeBefore = some n ∧ 16664 < n)) ∧
+          ¬ ∃ n, w.decreeBefore = some n ∧ n ≤ 16664) ∨
+       (Since w 20010101 6292 ∧ ¬ OldArticle w 6292)))
 
-/-- 대주주 판정의 지분율 기준(천분율). 시행령 제157조: 2005. 8. 5. 전 3%, 그 뒤 코스닥 5%.
-[법리 2012두7400] 부칙 적용례. 2000년 전(1999년 5%·1%)은 옮기지 않았다. -/
+/-- 적용 법률이 제6292호(2001. 1. 1. 시행) 뒤의 개정 전 법령이고 제10408호 개정 전까지의 것이다.
+"…전 양도", "…이후 양도"만 있는 양도일의 다른 쪽 경계로 쓴다. -/
+def LawOf2001To2010 (w : World) : Prop :=
+  ∃ m, w.lawBefore = some m ∧ 6292 < m ∧ m ≤ 10408
+
+/-- 대주주 판정의 지분율 기준(천분율). 시행령 제157조④ 1호: 2000. 1. 1.(대통령령 제16664호)부터 3%,
+2005. 8. 5.(제18988호, 부칙 ②: 시행 후 양도분)부터 코스닥·벤처기업은 5%. 2013. 7. 1.이 속하는 사업연도
+뒤 양도분은 2%·4%(제24356호 부칙 ②)라 2013. 6. 30.까지만 옮긴다. [법리 2012두7400] 부칙 적용례.
+2000년 전(1999년 5% 소유·1% 양도)과 벤처기업 갈래는 옮기지 않았다. -/
 def Threshold (w : World) (t : Nat) : Prop :=
-  (t = 30 ∧ ∃ d, w.transferredBefore = some d ∧ d ≤ 20050805) ∨
+  (t = 30 ∧ LawOf2001To2010 w ∧ ∃ d, w.transferredBefore = some d ∧ d ≤ 20050805) ∨
   (t = 30 ∧ ∃ d, w.transferDate = some d ∧ 20000101 ≤ d ∧ d < 20050805) ∨
-  (t = 50 ∧ w.listing = some .kosdaq ∧ ∃ d, w.transferredFrom = some d ∧ 20050805 ≤ d)
+  (t = 30 ∧ w.listing = some .exchange ∧ ∃ d, w.transferDate = some d ∧ 20050805 ≤ d ∧ d ≤ 20130630) ∨
+  (t = 50 ∧ w.listing = some .kosdaq ∧ ∃ d, w.transferDate = some d ∧ 20050805 ≤ d ∧ d ≤ 20130630) ∨
+  (t = 50 ∧ w.listing = some .kosdaq ∧ LawOf2001To2010 w ∧
+     ∃ d, w.transferredFrom = some d ∧ 20050805 ≤ d)
 
 /-- 대주주: 직전 사업연도 말 지분율, 또는 그 뒤 취득으로 이른 지분율이 기준 이상([법리 2012두7400]:
-한번 이르면 그 사업연도 말까지), 또는 시가총액 100억 원 이상(2000년 이후 2013년 6월까지 양도). -/
+한번 이르면 그 사업연도 말까지), 또는 시가총액 100억 원 이상(시행령 제157조④ 2호, 2000. 1. 1.부터).
+100억 원 이상은 그 뒤 기준이 낮아져도(코스닥 50억 원, 제18988호; 50억·40억 원, 제24356호) 대주주인
+충분조건이다. 낮아진 기준은 옮기지 않았으므로 `¬ MajorShareholder`는 결론에 쓰지 않는다. -/
 def MajorShareholder (w : World) : Prop :=
   (∃ t p, Threshold w t ∧ (w.priorPermille = some p ∨ w.acquiredPermille = some p) ∧ t ≤ p) ∨
   (∃ c, w.marketCap = some c ∧ 10000000000 ≤ c ∧
-    ((∃ d, w.transferDate = some d ∧ 20000101 ≤ d ∧ d ≤ 20130630) ∨
-     (∃ m, w.lawBefore = some m ∧ 6292 ≤ m ∧ m ≤ 10408)))
+    ((∃ d, w.transferDate = some d ∧ 20000101 ≤ d ∧ d ≤ 20130630) ∨ LawOf2001To2010 w))
 
 /-- [법리 2007두11092] 기준일(1999. 12. 31.)에 주식대차로 차주에게 이전되어 있던 주식은 대주의 소유
 주식에 넣지 않는다. 이 술어는 "넣는다"이다. -/
@@ -202,14 +219,18 @@ def Taxable (w : World) : Prop :=
 /-- 사업소득이면 양도소득이 아니다. [법리 97누17674] 수익 목적과 계속성·반복성을 사회통념으로 판단한다. -/
 def BusinessExcluded (w : World) : Prop := w.realEstateBusiness
 
-/-- 국외자산 주식의 양도(제118조의2 3호, 시행령 제178조의2②): 외국법인 발행이거나 국외 시장 상장. -/
+/-- 국외자산 주식의 양도(제118조의2 3호, 시행령 제178조의2②): 외국법인 발행(국내 시장 상장·등록 제외)이거나
+국외 시장 상장. 주식예탁증서가 여기에 드는지는 옮기지 않았으므로 `¬ ForeignShareCharge`는 결론으로 쓰지
+않는다(`rules.json`의 goals에 없다). -/
 def ForeignShareCharge (w : World) : Prop :=
-  w.asset = some .shares ∧ (w.issuerDomestic = some false ∨ w.listing = some .foreign)
+  w.asset = some .shares ∧
+    ((w.issuerDomestic = some false ∧ w.listing ≠ some .exchange ∧ w.listing ≠ some .kosdaq) ∨
+      w.listing = some .foreign)
 
-/-- 외국법인의 국내원천 기타자산 주식(구 법인세법 제93조 7호, 시행령 제132조⑩ 2호): 비상장 법인의
-부동산 등 자산비율 50% 이상. [법리 2010두20164] 그 시행령 조항은 유효하다(유효 판단을 요건으로 둔다). -/
+/-- 외국법인의 국내원천 기타자산 주식(구 법인세법 제93조 7호, 시행령 제132조⑩): 비상장 법인의
+부동산 등 자산비율 50% 이상. 2001. 1. 1.(대통령령 제17033호, 부칙 제12조①: 시행 후 양도분)부터. [법리 2010두20164] 그 시행령 조항은 유효하다(유효 판단을 요건으로 둔다). -/
 def ForeignCorpCharge (w : World) : Prop :=
-  w.transferorForeign = true ∧ w.asset = some .shares ∧ w.listing = some .unlisted ∧ w.decreeValid ∧
+  (∃ t, w.transferDate = some t ∧ 20010101 ≤ t) ∧ w.transferorForeign = true ∧ w.asset = some .shares ∧ w.listing = some .unlisted ∧ w.decreeValid ∧
     ∃ r, w.realtyPermille = some r ∧ 500 ≤ r
 
 end VJK.PIT.CapitalAsset

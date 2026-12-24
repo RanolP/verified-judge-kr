@@ -99,6 +99,12 @@
      "src": "s10",
      "quote": "이 사건 신주인수권의 각 양도",
      "prop": "w.asset = some .preemptiveRight"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "구 소득세법 시행령(1999. 12. 31. 대통령령 제16664호로 개정되기 전의 것) 제157조 제4항",
+     "prop": "w.decreeBefore = some 16664"
     }
    ],
    "assessments": [
@@ -117,9 +123,9 @@
    "unproved_reason": "신주인수권을 발행한 법인의 상장 여부를 말하는 문장이 없다(s8·s10은 법령과 조문만 말한다). 비상장법인의 신주인수권은 과세대상이므로 상장 여부 없이는 ¬ Taxable을 낼 수 없다. 상장주식 조항의 주식 등에 들지 않는다는 부분만 증명한다.",
    "partial": {
     "goal": "¬ ShareItem w",
-    "proof": "intro h\nrcases h with h | ⟨_, h | ⟨_, h⟩⟩\n· simp [hf.f2] at h\n· exact ha.a1 h\n· exact h ⟨6292, hf.f1, by omega⟩"
+    "proof": "intro h\nrcases h with h | ⟨_, h | ⟨_, h⟩ | ⟨_, h⟩⟩\n· simp [hf.f2] at h\n· exact ha.a1 h\n· exact h ⟨16664, hf.f3, by omega⟩\n· exact h ⟨6292, hf.f1, by omega⟩"
    },
-   "model": "lawBefore := some 6292\nasset := some .preemptiveRight",
+   "model": "lawBefore := some 6292\nasset := some .preemptiveRight\ndecreeBefore := some 16664",
    "same_case_doctrine": [
     "enumeration"
    ]

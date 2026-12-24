@@ -34,15 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "건설가계정은 신축중이던 건물의 가액 상당" -/
   f3 : w.constructionInProgress = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "건물 부속설비는 건물의 일부를 이루는 것" -/
-  a1 : w.fixtureIsPartOfBuilding
   /-- [s14] 원문: "그 공정이 사회관념상 건물이라고 볼 수 있는 단계에 미치지 못하여" -/
-  a2 : ¬ w.reachedBuildingStage
+  a1 : ¬ w.reachedBuildingStage
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AccessoriesTaxable w := by
-  exact ⟨Or.inl ⟨19930917, hf.f1, by decide⟩, ⟨hf.f2, ha.a1⟩, hf.f3, ha.a2⟩
+  exact ⟨Or.inl ⟨19930917, hf.f1, by decide⟩, hf.f2, hf.f3, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,11 +49,10 @@ def model : World :=
   { World.base with
     transferDate := some 19930917
     fixtureIncluded := true
-    constructionInProgress := true
-    fixtureIsPartOfBuilding := True }
+    constructionInProgress := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

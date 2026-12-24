@@ -26,7 +26,6 @@
  },
  "whole_text_fields": [],
  "evaluative": [
-  "fixtureIsPartOfBuilding",
   "reachedBuildingStage",
   "integratedWithLand",
   "keptBuyerPosition",
@@ -43,6 +42,7 @@
   "RightCharge",
   "RelocationCharge",
   "ShareItem",
+  "LawOf2001To2010",
   "Threshold",
   "MajorShareholder",
   "LentSharesCounted",
@@ -173,6 +173,55 @@
    "path": "legalize-kr kr/법인세법/시행령.md 이력",
    "article": "제132조⑩ 2호",
    "note": "저장소에 없음"
+  },
+  {
+   "path": "kr/법인세법/시행령.md",
+   "공포번호": "17033",
+   "시행일자": "2001-01-01",
+   "article": "제132조",
+   "sha256": "7e19c2d00c6c6416df3a6163d64fb2df68aa884b4dc7eb12b54fadb824fdf308"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "15969",
+   "시행일자": "1999-01-01",
+   "article": "제157조",
+   "sha256": "b33252a08d00610efeba3213021bb31525d670bb23233a96339d11db00665753"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "16664",
+   "시행일자": "2000-01-01",
+   "article": "제157조",
+   "sha256": "258370332e69aca216346714d66931d4800da53514a4cabf91da5c0ffe3fda0d"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "17032",
+   "시행일자": "2001-01-01",
+   "article": "제157조",
+   "sha256": "c92b00e14d3a84409c198738966551f0e4cd676c20c473f09f9872ea47781568"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "18988",
+   "시행일자": "2005-08-05",
+   "article": "제157조",
+   "sha256": "3b39e65faf4aa651d731f33e1373596c1e151f99fc97f25ca7b10976ff72ed2e"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "24356",
+   "시행일자": "2013-02-15",
+   "article": "제157조",
+   "sha256": "34bc01e89748f53ca3279a572037e84d7b5c3b03ff9878e05fc6d76b89fb85ff"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "14083",
+   "시행일자": "1994-01-01",
+   "article": "제44조",
+   "sha256": "148bf8d0500b13e751c6ae356d92c6e882705f045e472824f7e91b363d6f8766"
   }
  ]
 }

@@ -25,16 +25,18 @@ namespace I1
 **미증명** (no_facts): 원고의 지분율이 3% 이상이었다는 인정사실 문장이 없다(법원은 3% 기준을 적용한 것이 맞다고만 했다). 그 전 주식의 상장 구분 문장도 없다. 적용할 지분율 기준이 3%라는 부분만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고가 2005. 8. 5. 전에 양도한 주식" -/
   f1 : w.transferredBefore = some 20050805
   /-- [s12] 원문: "원고가 2005. 8. 5. 전에 양도한 주식" -/
   f2 : w.asset = some .shares
+  /-- [m1] 원문: "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것) 제4조 제1항 제3호" -/
+  f3 : w.lawBefore = some 7837
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Threshold w 30 := by
-  exact Or.inl ⟨rfl, 20050805, hf.f1, by decide⟩
+  exact Or.inl ⟨rfl, ⟨7837, hf.f3, by omega, by omega⟩, 20050805, hf.f1, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -42,10 +44,11 @@ theorem partial_holding (w : World) (hf : Findings w) : Threshold w 30 := by
 def model : World :=
   { World.base with
     transferredBefore := some 20050805
-    asset := some .shares }
+    asset := some .shares
+    lawBefore := some 7837 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -62,7 +65,7 @@ namespace I2
 **미증명** (court_undetermined): 법원은 5% 기준을 적용해야 한다고만 하고 원고가 5% 이상이었는지는 판단하지 않고 파기환송했다. 적용할 기준이 5%라는 부분만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고가 2005. 8. 5. 이후에 양도한 주식" -/
   f1 : w.transferredFrom = some 20050805
@@ -70,10 +73,13 @@ structure Findings (w : World) : Prop where
   f2 : w.listing = some .kosdaq
   /-- [s14] 원문: "위 주식은 코스닥등록법인의 주식인 이상" -/
   f3 : w.asset = some .shares
+  /-- [m1] 원문: "구 소득세법(2005. 12. 31. 법률 제7837호로 개정되기 전의 것) 제4조 제1항 제3호" -/
+  f4 : w.lawBefore = some 7837
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Threshold w 50 := by
-  exact Or.inr (Or.inr ⟨rfl, hf.f2, 20050805, hf.f1, by decide⟩)
+  exact Or.inr (Or.inr (Or.inr (Or.inr
+    ⟨rfl, hf.f2, ⟨7837, hf.f4, by omega, by omega⟩, 20050805, hf.f1, by decide⟩)))
 
 #assert_no_extra_axioms partial_holding
 
@@ -82,10 +88,11 @@ def model : World :=
   { World.base with
     transferredFrom := some 20050805
     listing := some .kosdaq
-    asset := some .shares }
+    asset := some .shares
+    lawBefore := some 7837 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
