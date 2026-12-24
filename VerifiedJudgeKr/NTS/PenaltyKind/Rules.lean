@@ -53,6 +53,8 @@ inductive Payment
   | short
   /-- 사실과 다른 세금계산서의 매입세액을 공제해 신고·납부했다(부가가치세법상 공제 불가) -/
   | falseInvoiceCredit
+  /-- 당초 신고한 세액을 내지 않은 채 수정신고를 했다. `corrected`는 그에 따른 감액경정이 있었는지 -/
+  | shortThenAmended (corrected : Bool)
   /-- 과세기간별 세액을 안다 -/
   | periods (ps : List Period)
 
@@ -77,8 +79,6 @@ structure World where
   /-- 종전 증여가액을 이번 신고의 과세가액에 가산했다 -/
   priorGiftAdded : Option Bool
   payment : Payment
-  /-- 수정신고에 따른 감액경정이 이루어졌다 -/
-  correctionGranted : Option Bool
   -- 본세
   /-- 가산세의 바탕인 본세가 부과 취소되었거나, 감면·환급으로 낼 것이 없게 확정되었다 -/
   baseCancelled : Option Bool
@@ -148,7 +148,6 @@ def World.base : World where
   priorGiftTaxPaid := none
   priorGiftAdded := none
   payment := .unknown
-  correctionGranted := none
   baseCancelled := none
   inheritanceOrGift := none
   supplementaryValuationDiff := none
@@ -208,11 +207,11 @@ def UnderBreach (w : World) : Prop :=
   w.shortReported = some true ∨ w.lawAddedAmountOmitted = some true ∨
     ∃ c, w.giftOn = some c ∧ PriorGiftOmitted w c
 
-/-- 신고로 확정된 납부의무는 수정신고만으로는 달라지지 않고, 경정이 있어야 달라진다
-(91누13113, 국세기본법 제45조). -/
 def UnpaidBreach (w : World) : Prop :=
   match w.payment with
-  | .short => w.correctionGranted ≠ some true
+  | .short => True
+  -- 신고로 확정된 납부의무는 수정신고만으로 달라지지 않고 경정이 있어야 달라진다(91누13113, 국세기본법 제45조).
+  | .shortThenAmended corrected => corrected = false
   | .falseInvoiceCredit => True
   | .periods ps => ∃ p, p ∈ ps ∧ p.paid < p.computed - p.deducted
   | .unknown => False
@@ -271,8 +270,9 @@ def NoFilingAmount (w : World) (a : Won) : Prop :=
 def ReportPenaltyAt (w : World) (d : Date) : Prop :=
   w.kind = some .paymentReport ∧ d < 19770701
 
-/-- 구 국세기본법 제41조: 사업양수인의 제2차 납세의무는 양도일 전에 확정된 세액에 미친다.
-납부(불성실)가산세는 부과·고지로 확정된다. -/
+/-- 구 국세기본법 제41조의 사업양수인 제2차 납세의무. 납부(불성실)가산세는 부과·고지로 확정되므로
+양도 뒤에 고지된 것에는 미치지 않는다(95누15704의 법리. "양도 전 확정" 요건의 조문 근거는 1993년 판
+법률 제41조·시행령 제22·23조에서 찾지 못했다). -/
 def SecondaryLiable (w : World) : Prop := w.penaltyNotifiedAfterTransfer = some false
 
 /-- 본세에 부정행위의 10년 제척기간이 적용되면 그 가산세에도 10년이 적용된다. -/

@@ -25,17 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: amendmentKeepsDuty
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "납부불성실가산세액을 합하여 납세고지" -/
   f1 : w.kind = some .unpaid
-  /-- [s19] 원문: "그 납부세액을 납부하지 아니하여" -/
-  f2 : w.payment = .short
-  /-- [s19] 원문: "경정을 거부하는 처분을 하였다" -/
-  f3 : w.correctionGranted = some false
+  /-- [s19] 원문: "그 납부세액을 납부하지 아니하여, 피고가 같은 해 7.19.에 이에 대하여 납부불성실가산세액을 합하여 납세고지를 하는 이 사건 처분을 하였다는 것이고, 한편 원고는 같은 해 8.25. 위의 신고를 수정하는 과세표준 및 납부세액수정신고를 하였는데 피고가 1991.2.5. 원고의 위 수정신고가 부당하다는 이유로 신고된 부가가치세 과세표준 및 세액경정을 거부하는 처분" -/
+  f2 : w.payment = .shortThenAmended false
 
 theorem holding (w : World) (hf : Findings w) : Imposable w := by
-  simp [Imposable, hf.f1, UnpaidBreach, hf.f2, hf.f3]
+  simp [Imposable, hf.f1, UnpaidBreach, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -43,11 +41,10 @@ theorem holding (w : World) (hf : Findings w) : Imposable w := by
 def model : World :=
   { World.base with
     kind := some .unpaid
-    payment := .short
-    correctionGranted := some false }
+    payment := .shortThenAmended false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
