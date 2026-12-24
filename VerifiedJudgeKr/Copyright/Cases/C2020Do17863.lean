@@ -56,7 +56,7 @@ structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "저작권자의 대한민국에서의 배포권" -/
   a3 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ NotExhausted w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w ∧ NotExhausted w := by
   exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .importToDistribute hf.f3, .noLicense ha.a1⟩, .beyondTerritory hf.f1 hf.f2⟩
 
 #assert_no_extra_axioms holding

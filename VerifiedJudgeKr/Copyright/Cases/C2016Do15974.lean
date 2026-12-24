@@ -39,7 +39,7 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "피해자의 원심 판시 이 사건 도안" -/
   a2 : w.holderUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by
   exact ⟨.undisputed ha.a1, .undisputed ha.a2, .sculpture hf.f1, .noLicense hf.f2⟩
 
 #assert_no_extra_axioms holding

@@ -13,6 +13,7 @@
    "Infringes w ∧ CanAssert w",
    "Infringes w ∧ TemporaryCopyExemptionInapplicable w",
    "Infringes w ∧ NotExhausted w",
+   "UnlawfulAct w ∧ NotExhausted w",
    "Infringes w ∧ RecordExemptionInapplicable w"
   ],
   "noInfringe": [
@@ -81,7 +82,12 @@
    "NotAidingByLink w"
   ],
   "reliance": [
-   "Reliance w"
+   "Reliance w",
+   "SimilarByPhotographing w",
+   "NotJointWork w",
+   "NotSolePrincipal w",
+   "FalseAttributionPublication w",
+   "UnlawfulAct w ∧ NotExhausted w"
   ],
   "jointDefenseFails": [
    "NotJointWork w"
@@ -111,7 +117,12 @@
   "QuotationInapplicable w",
   "PrivateCopyInapplicable w",
   "NoGeneralFairUse w",
-  "Reliance w"
+  "Reliance w",
+  "SimilarByPhotographing w",
+  "NotJointWork w",
+  "NotSolePrincipal w",
+  "FalseAttributionPublication w",
+  "UnlawfulAct w ∧ NotExhausted w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",

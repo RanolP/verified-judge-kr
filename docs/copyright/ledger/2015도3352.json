@@ -266,13 +266,13 @@
    ],
    "model": "usedCircumventionDevice := True\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nlicensePremisedOnProtection := True\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w",
+   "goal": "UnlawfulAct w",
    "proof": "exact ⟨.undisputed ha.a2, .managed hf.f3, .karaoke hf.f2, .circumvented ha.a1 hf.f1⟩",
    "doctrines_used": [
     "circumvented_license",
     "karaoke_perf"
    ],
-   "note": "증명하는 것은 영업주의 공연이 침해라는 점이다. 피고인들의 간접정범 성립(영업주의 부지, 고의)은 목표에 없다.",
+   "note": "증명하는 것은 영업주의 공연이 침해라는 점이다. 피고인들의 간접정범 성립(영업주의 부지, 고의)은 목표에 없다. 형사 사건이고 범의는 모델에 넣지 않아 위법행위까지만 보인다(약한 목표).",
    "same_case_doctrine": [
     "circumvented_license"
    ]
