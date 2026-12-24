@@ -265,8 +265,12 @@
    "model": "activity := .wasteTreatment",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "판결문은 면제대상이 아니라는 원심 판단을 가산세 판단의 전제로만 소개하고 이유를 적지 않았다. 빠진 사실: (1) 처리한 폐기물이 폐기물관리법상 생활폐기물·감염성폐기물인지('사업장폐기물'이라고만 적혀 있음), (2) 원고가 같은 법의 폐기물처리업 허가를 받았는지(참조조문 구 시행령 제29조 제11호의 요건). 제29조 제11호는 규칙에도 옮기지 않았다.",
-   "same_case_doctrine": []
+   "unproved_reason": "판결문은 면제대상이 아니라는 원심 판단을 가산세 판단의 전제로만 소개하고 이유를 적지 않았다. 빠진 사실: (1) 처리한 폐기물이 생활폐기물·감염성폐기물인지('사업장폐기물'이라고만 적혀 있다. 폐기물관리법상 사업장폐기물은 생활폐기물이 아니지만 감염성폐기물은 지정폐기물로서 사업장폐기물에 든다), (2) 원고가 폐기물처리업 허가를 받았는지. 둘 다 구 시행령 제29조 제11호의 요건이다.",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "w.wasteLicensed = some false → ¬ WasteExempt w",
+    "proof": "intro h hw\nrw [hw.2.2] at h\ncases h"
+   }
   }
  ]
 }

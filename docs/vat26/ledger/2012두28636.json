@@ -120,7 +120,7 @@
    "findings": [
     {
      "name": "f1",
-     "prop": "w.activity = .butcherSaleWithRestaurant",
+     "prop": "w.activity = .foodSaleWithDining",
      "src": "s13",
      "quote": "1층에서는 쇠고기와 부산물들을 판매하는 정육매장"
     },
@@ -151,7 +151,7 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "activity := .butcherSaleWithRestaurant\nprocessing := some .butchering\nedible := some true\nlistedFood := some true\ncookedBySupplier := some false",
+   "model": "activity := .foodSaleWithDining\nprocessing := some .butchering\nedible := some true\nlistedFood := some true\ncookedBySupplier := some false",
    "status": "proved",
    "goal": "Exempt w",
    "proof": "have h : FoodExempt w := by\n  simp [FoodExempt, PrimaryOnly, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]\nsimp [Exempt, MainExempt, h]",

@@ -74,7 +74,8 @@
   "independentCapacity",
   "transportPackagingOnly",
   "highTechApplied",
-  "isAdvertisement"
+  "isAdvertisement",
+  "withinLiquidationPurpose"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -89,6 +90,7 @@
   "PersonalService",
   "MedicalAct",
   "MedicalExempt",
+  "WasteExempt",
   "EducationExempt",
   "LeaseFinance",
   "GovernmentSupply",
@@ -167,7 +169,7 @@
    ]
   },
   "leaseAfterRevocation": {
-   "text": "등록취소 전 체결한 시설대여계약을 청산 범위에서 이행하는 것은 당초 등록의 효력범위 안이다",
+   "text": "등록취소 전 체결한 시설대여계약을 청산의 목적범위에서 이행하는 것은 당초 등록의 효력범위 안이다",
    "sources": [
     "2007두15926"
    ]

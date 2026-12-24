@@ -113,17 +113,25 @@
      "quote": "위 각 취소처분 전에 체결된 기존의 시설대여계약에 따라"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "prop": "w.withinLiquidationPurpose",
+     "src": "s9",
+     "quote": "청산의 목적범위 내에서 제한적으로 이루어지는"
+    }
+   ],
    "doctrines_used": [
     "leaseAfterRevocation"
    ],
-   "model": "activity := .facilityLeasing\ncreditRegistered := true\nregistrationCancelled := true\ncontractBeforeCancellation := true",
+   "model": "activity := .facilityLeasing\ncreditRegistered := true\nregistrationCancelled := true\ncontractBeforeCancellation := true\nwithinLiquidationPurpose := True",
    "status": "proved",
    "goal": "Exempt w",
-   "proof": "have h : LeaseFinance w := ⟨hf.f1, hf.f2, fun _ => hf.f4⟩\nsimp [Exempt, MainExempt, h]",
+   "proof": "have h : LeaseFinance w := ⟨hf.f1, hf.f2, fun _ => ⟨hf.f4, ha.a1⟩⟩\nsimp [Exempt, MainExempt, h]",
    "same_case_doctrine": [
     "leaseAfterRevocation"
-   ]
+   ],
+   "note": "a1은 원심(s9)의 평가를 s10이 수긍한 것이다. 등록 취소 뒤의 공급이 청산 범위 안이라는 점은 법리의 요건이라 따로 받는다."
   }
  ]
 }

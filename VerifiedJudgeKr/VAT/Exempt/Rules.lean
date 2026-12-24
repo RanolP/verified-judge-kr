@@ -126,8 +126,8 @@ inductive Activity
   | artworkPackage
   /-- 생화 꽃 장식을 예식장에 설치해 공급하였다. -/
   | flowerDecoration
-  /-- 정육매장에서 고기를 팔고, 같은 사업자의 식당에서 산 사람이 그것을 조리해 먹게 하였다. -/
-  | butcherSaleWithRestaurant
+  /-- 식료품을 팔면서, 산 사람이 그것을 먹을 수 있는 접객시설도 함께 운영하였다. -/
+  | foodSaleWithDining
   /-- 양수시설을 갖추고 농업용수를 퍼 올려 공급하였다. -/
   | irrigation
   /-- 도서를 편집·인쇄·제책하여 팔았다(출판). -/
@@ -209,6 +209,8 @@ structure World where
   registrationCancelled : Bool := false
   /-- 공급의 바탕이 된 계약이 등록 취소 전에 체결되었다. -/
   contractBeforeCancellation : Bool := false
+  /-- [평가] 등록 취소 뒤의 공급이 청산의 목적 범위 안에서 제한적으로 이루어진다. -/
+  withinLiquidationPurpose : Prop := False
   /-- 공급자가 의료인이거나 의료기관을 개설한 의료인이다. `none`은 판결문에 없음. -/
   medicalSupplier : Option Bool := none
   /-- [평가] 질병의 예방·치료행위다. -/
@@ -293,6 +295,12 @@ structure World where
   isAdvertisement : Prop := False
   /-- 국외에서 유상으로 구입한 물품이 수입 전에 국가·지방자치단체에 기증되었다. `none`은 판결문에 없음. -/
   boughtThenDonatedBeforeImport : Option Bool := none
+  /-- 처리한 폐기물이 생활폐기물 또는 감염성폐기물이다. `none`은 판결문에 없음. -/
+  domesticOrInfectiousWaste : Option Bool := none
+  /-- 그 폐기물의 처리업 허가를 받았다. `none`은 판결문에 없음. -/
+  wasteLicensed : Option Bool := none
+  /-- 이 공급이 딸렸다고 하는 주된 재화·용역의 공급이 무엇인지. `none`은 판결문에 없음. -/
+  mainActivity : Option Activity := none
 
 def World.base : World := {}
 
@@ -361,6 +369,11 @@ def MedicalExempt (w : World) : Prop := QualifiedSupplier w ∧ (MedicalAct w �
 /-- 시행령 제29조의 장의업자가 제공하는 장의용역. -/
 def FuneralExempt (w : World) : Prop := w.activity = .funeral
 
+/-- 시행령 제29조 제11호: 생활폐기물·감염성폐기물 처리업 허가를 받은 사업자의 처리용역.
+같은 호의 재활용용역(2006. 2. 9. 추가)은 옮기지 않았다. -/
+def WasteExempt (w : World) : Prop :=
+  w.activity = .wasteTreatment ∧ w.domesticOrInfectiousWaste = some true ∧ w.wasteLicensed = some true
+
 /-! ## 법 제12조 제1항 제5호: 교육용역 (시행령 제30조) -/
 
 /-- [법리] '그 밖의 비영리단체'도 교육시설관련법의 허가·인가 등을 받은 곳이어야 한다. 청소년수련시설은 옮기지 않았다. -/
@@ -368,10 +381,11 @@ def EducationExempt (w : World) : Prop := w.activity = .teaching ∧ w.facilityL
 
 /-! ## 시행령 제33조 제1항 제11호: 여신전문금융업 -/
 
-/-- [법리 2007두15926] 등록이 취소된 뒤에도 취소 전 계약의 이행은 당초 등록의 효력범위 안이다. -/
+/-- [법리 2007두15926] 등록이 취소된 뒤에도, 취소 전 계약을 청산의 목적 범위에서 이행하는 것은
+당초 등록의 효력범위 안이다. -/
 def LeaseFinance (w : World) : Prop :=
   w.activity = .facilityLeasing ∧ w.creditRegistered = true ∧
-    (w.registrationCancelled = true → w.contractBeforeCancellation = true)
+    (w.registrationCancelled = true → w.contractBeforeCancellation = true ∧ w.withinLiquidationPurpose)
 
 /-! ## 법 제12조 제1항 제17호·제18호: 국가 등이 공급하는 재화·용역 -/
 
@@ -399,7 +413,7 @@ def PrimaryOnly (w : World) : Prop :=
 /-- 조리하여 음식으로 내면 음식점업(한국표준산업분류)의 용역이지 식료품의 공급이 아니다. -/
 def FoodExempt (w : World) : Prop :=
   (w.activity = .goodsSale ∨ w.activity = .goodsImport ∨
-      (w.activity = .butcherSaleWithRestaurant ∧ w.cookedBySupplier = some false)) ∧
+      (w.activity = .foodSaleWithDining ∧ w.cookedBySupplier = some false)) ∧
     ((w.edible = some true ∧ w.listedFood = some true ∧ PrimaryOnly w) ∨
       (w.edible = some false ∧ w.domestic = some true ∧ (w.processing = some .unprocessed ∨ w.natureUnchanged)))
 
@@ -495,10 +509,11 @@ def DonatedImportExempt (w : World) : Prop :=
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := DonatedImportExempt w ∨ BroadcastExempt w ∨ QualifiedTechBusiness w ∨ IndividualTechService w ∨ HousingExempt w ∨ LandExempt w ∨ GratisToStateExempt w ∨ ForeignTechExempt w ∨ TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := DonatedImportExempt w ∨ BroadcastExempt w ∨ QualifiedTechBusiness w ∨ IndividualTechService w ∨ HousingExempt w ∨ LandExempt w ∨ GratisToStateExempt w ∨ ForeignTechExempt w ∨ TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w ∨ WasteExempt w
 
-/-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
-def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w
+/-- 부수 재화·용역으로서의 면세. 면세 여부는 이 공급이 아니라 주된 공급(`mainActivity`)을 본다. -/
+def IncidentalExempt (w : World) : Prop :=
+  Incidental w ∧ ∃ a, w.mainActivity = some a ∧ MainExempt { w with activity := a }
 
 def Exempt (w : World) : Prop := MainExempt w ∨ IncidentalExempt w
 
