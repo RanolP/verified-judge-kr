@@ -112,7 +112,7 @@
    ],
    "status": "proved",
    "goal": "¬ LedgerTaxable w ∧ ¬ ActualRoute w",
-   "proof": "have late : ∀ d, w.ledgerFirstEntry = some d → ¬ d ≤ w.taxDate := by\n  intro d hd hle\n  rw [hf.f2] at hd; injection hd with hd; subst hd\n  rw [hf.f1] at hle; exact absurd hle (by decide)\nrefine ⟨fun ⟨_, _, d, hd, hle⟩ => late d hd hle, fun ⟨h, _⟩ => ?_⟩\nrcases h with h | ⟨d, hd, hle⟩\n· rw [hf.f1] at h; exact absurd h (by decide)\n· exact late d hd hle",
+   "proof": "have late : ∀ d, w.ledgerFirstEntry = some d → ¬ d ≤ w.taxDate := by\n  intro d hd hle\n  rw [hf.f2] at hd; injection hd with hd; subst hd\n  rw [hf.f1] at hle; exact absurd hle (by decide)\nrefine ⟨fun ⟨_, _, _, _, d, hd, hle⟩ => late d hd hle, fun ⟨h, _⟩ => ?_⟩\nrcases h with h | ⟨d, hd, hle⟩\n· rw [hf.f1] at h; exact absurd h (by decide)\n· exact late d hd hle",
    "model": "taxDate := 19860516\nledgerFirstEntry := some 19860701",
    "same_case_doctrine": [
     "ledger_required"

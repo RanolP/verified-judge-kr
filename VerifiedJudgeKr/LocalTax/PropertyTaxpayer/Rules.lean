@@ -76,6 +76,8 @@ structure World where
   ledgerFirstEntry : Option Date
   /-- 납세의무자로 지목된 사람이 과세대장에 소유자로 올라 있다. -/
   inLedger : Option Bool
+  /-- 과세대장에 오른 사람의 권리에 양도 등의 변동이 생겼다. -/
+  ledgerRightsChanged : Option Bool
   /-- 매수인이 잔금을 지급한 날(시행령 제73조의 취득일). -/
   balancePaidDate : Option Date
   /-- 매립 준공인가 전에 사용승낙·허가를 받은 날. -/
@@ -130,10 +132,11 @@ inductive ActualOwner (w : World) : Prop
 def ActualRoute (w : World) : Prop :=
   (19870101 ≤ w.taxDate ∨ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate) ∧ ActualOwner w
 
-/-- 2004년까지의 재산세: 과세대장에 소유자로 올라 있는 사람. 권리 변동이 있으면 사실상 소유자 갈래로 간다.
-[법리 ledger_required] -/
+/-- 2004년까지의 재산세(구 제182조): 과세대장에 소유자로 올라 있고 그 권리에 변동이 없는 사람. 변동이 있으면 사실상
+소유자 갈래로 간다. 위탁자 과세 시기의 신탁등기 재산은 위탁자가 납세의무자이므로 뺀다. [법리 ledger_required] -/
 def LedgerTaxable (w : World) : Prop :=
-  w.taxDate < 20050101 ∧ w.inLedger = some true ∧ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate
+  w.taxDate < 20050101 ∧ w.inLedger = some true ∧ w.ledgerRightsChanged = some false ∧
+    (w.trustRegistered = some false ∨ w.taxDate < 19940101) ∧ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate
 
 /-- 신탁등기된 재산의 위탁자(구 제182조 ⑤, 제234조의9 ② 5호, 제183조 ② 5호, 제107조 ② 5호).
 [법리 trust_registered_only] 신탁계약의 특약은 묻지 않는다[법리 covenant_irrelevant]. -/
@@ -167,6 +170,7 @@ def World.base : World where
   trustRegistered := none
   ledgerFirstEntry := none
   inLedger := none
+  ledgerRightsChanged := none
   balancePaidDate := none
   usePermitDate := none
   useGrant := none
