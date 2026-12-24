@@ -264,8 +264,8 @@ def ActualDividend (w : World) : Prop :=
 def Voided (w : World) : Prop :=
   w.deemedByDisposition = some true ∧ ∃ y, w.fiscalYear = some y ∧ y < 1995
 
-/-- 제106조 제4항 단서(원문 확인 버전: 대통령령 제17033호, 제22035호): 회수해 수정신고해도 경정을 미리 알았으면
-사내유보가 아니다. -/
+/-- 제106조 제4항 단서(대통령령 제17033호로 신설, 제18174호로 삭제, 제18706호로 다시 신설): 회수해
+수정신고해도 경정을 미리 알았으면 사내유보가 아니다. 제18706호부터는 세무조사 통지·착수 인지를 예로 든다. -/
 def AmendmentRetentionBarred (w : World) : Prop :=
   w.amendedWithRecovery = some true ∧ w.foreknew
 
