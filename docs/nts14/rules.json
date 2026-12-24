@@ -12,7 +12,14 @@
    "EstimatedBonusToCEO w",
    "JointPrepaidApportioned w",
    "BorrowedNameOperatorTaxable w",
-   "OwnerAuctionIsTransfer w"
+   "OwnerAuctionIsTransfer w",
+   "TrusterOwnSaleTaxable w",
+   "TrusteeFilingNotCounted w",
+   "SimpleExchangeNoCap w",
+   "SubsidiaryAssetSaleNotExempt w",
+   "BondIssuerLentToRelated w",
+   "InheritanceNotDoubleTaxed w",
+   "FalseSupplierNotDeductible w"
   ],
   "unlawful": [
    "BonusShareNotDeemedGift w",
@@ -26,13 +33,17 @@
    "PropertyManagerNotTransferor w",
    "GainExceedsActualPrice w",
    "NameLenderNotTaxpayer w",
-   "PaidSaleNotInEstate w"
+   "PaidSaleNotInEstate w",
+   "RevertedBeforePaymentNotTransferor w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "EstimatedBonusToCEO w",
-  "GainExceedsActualPrice w"
+  "GainExceedsActualPrice w",
+  "SimpleExchangeNoCap w",
+  "SubsidiaryAssetSaleNotExempt w",
+  "BondIssuerLentToRelated w"
  ],
  "conclusion_ko": {
   "lawful": "과세처분(또는 과세관청의 처리)이 적법하다",
@@ -45,7 +56,8 @@
   "behindControls",
   "avoidanceGap",
   "sham",
-  "unfairBenefit"
+  "unfairBenefit",
+  "recipientAtFault"
  ],
  "rule_predicates": [
   "ControlDoctrine",
@@ -65,7 +77,15 @@
   "BorrowedNameOperatorTaxable",
   "NameLenderNotTaxpayer",
   "OwnerAuctionIsTransfer",
-  "PaidSaleNotInEstate"
+  "PaidSaleNotInEstate",
+  "TrusterOwnSaleTaxable",
+  "TrusteeFilingNotCounted",
+  "RevertedBeforePaymentNotTransferor",
+  "SimpleExchangeNoCap",
+  "SubsidiaryAssetSaleNotExempt",
+  "BondIssuerLentToRelated",
+  "InheritanceNotDoubleTaxed",
+  "FalseSupplierNotDeductible"
  ],
  "doctrines": {
   "control": {
@@ -162,6 +182,53 @@
    "sources": [
     "90누7838",
     "90누3393"
+   ]
+  },
+  "truster_own_sale": {
+   "text": "신탁자가 자신의 의사로 신탁재산을 양도하면 신탁자가 납세의무자다. 수탁자 명의의 신고·납부는 신탁자의 신고·납부가 아니다",
+   "sources": [
+    "88누10329",
+    "98두7084",
+    "96누6387"
+   ]
+  },
+  "reverted_auction": {
+   "text": "경락대금 완납 전 합의해제로 소유권은 거래상대방에게 복귀하고 경매 소득은 그에게 귀속된다",
+   "sources": [
+    "94누1234"
+   ]
+  },
+  "simple_exchange": {
+   "text": "단순 교환은 실지거래가액을 파악할 수 없다",
+   "sources": [
+    "94누6840",
+    "92누14472"
+   ]
+  },
+  "subsidiary_income": {
+   "text": "법인의 영업재산 양도 소득은 그 법인에 귀속되고 100% 주주에게 귀속되지 않는다",
+   "sources": [
+    "95누13838",
+    "93누12275"
+   ]
+  },
+  "bond_issuer": {
+   "text": "사채를 발행한 회사가 채무자이며 명의신탁·내적조합처럼 볼 수 없다",
+   "sources": [
+    "97누18462"
+   ]
+  },
+  "inheritance_gift": {
+   "text": "명의이전에 대한 증여의제 증여세와 상속세는 과세물건이 달라 중복과세가 아니다",
+   "sources": [
+    "98두17937"
+   ]
+  },
+  "false_invoice": {
+   "text": "사실과 다른 세금계산서의 매입세액은 공급받는 자가 선의·무과실일 때만 공제한다",
+   "sources": [
+    "96누617",
+    "90누73"
    ]
   }
  },

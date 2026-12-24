@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고 소유의 판시 부동산" -/
-  f1 : .holder ∈ w.titled
+  f1 : .holder ∈ w.owned
   /-- [s15] 원문: "경락되고 그 대금이 납부되어" -/
   f2 : w.auctioned
 
@@ -40,7 +40,7 @@ theorem holding (w : World) (hf : Findings w) : OwnerAuctionIsTransfer w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    titled := [.holder],
+    owned := [.holder],
     auctioned := True }
 
 theorem consistent : Findings model := by

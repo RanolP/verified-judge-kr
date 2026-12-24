@@ -74,7 +74,7 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "공동경영한 사업이었다" -/
   f4 : .third ∈ w.operated
   /-- [s8] 원문: "편의상 원고 명의만으로 한 것" -/
-  f5 : w.jointFiledInHolderName
+  f5 : w.filedInHolderName
 
 theorem holding (w : World) (hf : Findings w) : JointPrepaidApportioned w := by
   exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5⟩
@@ -86,7 +86,7 @@ def model : World :=
   { World.base with
     funded := [.holder, .third],
     operated := [.holder, .third],
-    jointFiledInHolderName := True }
+    filedInHolderName := True }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

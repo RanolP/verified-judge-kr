@@ -132,7 +132,7 @@
      "name": "f1",
      "src": "s12",
      "quote": "원고소유의 판시 부동산",
-     "prop": ".holder ∈ w.titled"
+     "prop": ".holder ∈ w.owned"
     },
     {
      "name": "f2",
@@ -142,7 +142,7 @@
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\nauctioned := True",
+   "model": "owned := [.holder],\nauctioned := True",
    "status": "proved",
    "goal": "OwnerAuctionIsTransfer w",
    "proof": "exact ⟨hf.f2, hf.f1⟩",

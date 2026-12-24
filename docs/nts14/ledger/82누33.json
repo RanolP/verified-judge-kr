@@ -161,11 +161,11 @@
      "name": "f5",
      "src": "s8",
      "quote": "편의상 원고 명의만으로 한 것",
-     "prop": "w.jointFiledInHolderName"
+     "prop": "w.filedInHolderName"
     }
    ],
    "assessments": [],
-   "model": "funded := [.holder, .third],\noperated := [.holder, .third],\njointFiledInHolderName := True",
+   "model": "funded := [.holder, .third],\noperated := [.holder, .third],\nfiledInHolderName := True",
    "status": "proved",
    "goal": "JointPrepaidApportioned w",
    "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5⟩",
