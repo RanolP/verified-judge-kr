@@ -48,7 +48,7 @@ inductive CapitalTx
 
 /-- 조세조약 상대국(또는 거주지국). -/
 inductive State
-  | us | uk | japan | germany | belgium | netherlands | ireland | italy | luxembourg | malaysia | other
+  | us | uk | japan | germany | belgium | netherlands | ireland | italy | luxembourg | malaysia | hungary | other
   deriving Repr, DecidableEq
 
 /-- 과세관청이 누구를 납세의무자로 삼았는가. -/
@@ -302,8 +302,8 @@ def Relief (s : State) (w : World) : Prop :=
   | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us ∨ s = .malaysia ∨ s = .luxembourg
   -- 이자 제한세율. [법리] 지연손해금은 조약의 이자가 아니다(2014두39784)
   | .interest => w.delayDamages = false
-  -- 사용료 면제·제한세율(한·아일랜드 제12조 등)
-  | .royalty => s = .ireland ∨ s = .netherlands
+  -- 사용료 면제·제한세율(한·아일랜드 제12조, 한·헝가리 제12조 등)
+  | .royalty => s = .ireland ∨ s = .netherlands ∨ s = .hungary
   -- 국내 고정사업장 없는 사업·용역소득(한·미 제8조)
   | .business => w.hasKRPE = some false
   | _ => False
