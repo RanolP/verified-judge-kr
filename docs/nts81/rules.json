@@ -1,0 +1,220 @@
+{
+ "area": "nts81",
+ "title": "세무조사 재조사 금지·적법 요건과 과세전적부심사·과세예고통지 (국세기본법 제7장의2)",
+ "lean_ns": "VJK.NTS81",
+ "lean_dir": "VerifiedJudgeKr/NTS/Audit",
+ "rules_module": "VerifiedJudgeKr.NTS.Audit.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "unlawful": [
+   "ReauditDefect w",
+   "AuditDecisionDefect w",
+   "AbuseDefect w",
+   "SelectionDefect w",
+   "CounterpartyDefect w",
+   "WaitDefect w",
+   "NoticeDefect w"
+  ],
+  "lawful": [
+   "¬ ReauditDefect w",
+   "¬ WaitDefect w",
+   "¬ SelectionDefect w",
+   "¬ NoticeDefect w"
+  ],
+  "exceptionFails": [
+   "¬ ReauditEstablished w .taxData"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ ReauditDefect w",
+  "¬ WaitDefect w",
+  "¬ SelectionDefect w",
+  "¬ NoticeDefect w",
+  "¬ ReauditEstablished w .taxData"
+ ],
+ "conclusion_ko": {
+  "unlawful": "그 처분(조사결정)은 위법하다",
+  "lawful": "주장된 사유로는 위법하지 않다",
+  "exceptionFails": "과세자료 처리를 위한 재조사 예외에 해당하지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "reauditRaised",
+  "waitRaised"
+ ],
+ "evaluative": [
+  "priorSubstantialDuration",
+  "priorAimedAtAssessment",
+  "laterAuditHeld",
+  "sameTaxableFacts",
+  "reauditHeld",
+  "materialOnlyPrior",
+  "oneCauseDecided",
+  "concreteAtStart",
+  "selHeld",
+  "otherPurposeHeld",
+  "liablePresumed",
+  "otherCounterparty",
+  "waitHeld",
+  "noFaultReason",
+  "noticeHeld",
+  "otherNoticeTarget"
+ ],
+ "rule_predicates": [
+  "ReauditBanInForce",
+  "AuditByConduct",
+  "PriorAudit",
+  "LaterAudit",
+  "SameScope",
+  "MultiPeriod",
+  "ReauditEstablished",
+  "ReauditExcepted",
+  "ReauditProhibited",
+  "ReauditDefect",
+  "AuditDecisionDefect",
+  "AuditRulesInForce",
+  "SelectionDefect",
+  "AbuseDefect",
+  "CounterpartyDefect",
+  "addThreeMonths",
+  "WithinThreeMonths",
+  "AccusationCovers",
+  "WaitExcuse",
+  "BeforeReview",
+  "DecidedBeforeDisposal",
+  "ReviewInForce",
+  "WaitDefect",
+  "noticeThreshold",
+  "NoticeTarget",
+  "NoticeExcuse",
+  "NoticeDefect"
+ ],
+ "doctrines": {
+  "reaudit_void": {
+   "text": "금지된 재조사에 기한 과세처분은 그 자체로 위법하다",
+   "sources": [
+    "2004두12070",
+    "2016두55421"
+   ]
+  },
+  "conduct": {
+   "text": "직접 접촉해 상당한 시일 질문·검사하며 실질적으로 세액을 결정·경정하려는 조사는 세무조사다",
+   "sources": [
+    "2014두8360"
+   ]
+  },
+  "same_items": {
+   "text": "같은 세목·과세기간이면 조사 항목이 달라도 재조사다",
+   "sources": [
+    "2014두12062",
+    "2013두6206"
+   ]
+  },
+  "gift_same_facts": {
+   "text": "증여세는 실질적으로 같은 과세요건사실에 대한 조사면 재조사다",
+   "sources": [
+    "2016두1240"
+   ]
+  },
+  "prior_material": {
+   "text": "종전 조사에서 이미 조사된 자료는 명백한 자료가 아니다",
+   "sources": [
+    "2010두6083"
+   ]
+  },
+  "tax_data": {
+   "text": "재조사 예외의 과세자료는 과세관청 외의 기관이 제공한 것이고 종전 조사의 자료는 포함하지 않는다",
+   "sources": [
+    "2014두43257"
+   ]
+  },
+  "multi_period": {
+   "text": "2개 이상 과세기간 예외는 하나의 원인으로 오류·누락이 발생한 경우로 한정된다",
+   "sources": [
+    "2014두6562",
+    "2017두50492"
+   ]
+  },
+  "selection": {
+   "text": "선정사유 없는 세무조사에 기한 과세처분은 위법하다",
+   "sources": [
+    "2012두911",
+    "2016두47659"
+   ]
+  },
+  "abuse": {
+   "text": "조사권을 남용한 세무조사에 기한 과세처분은 위법하다",
+   "sources": [
+    "2016두47659"
+   ]
+  },
+  "counterparty": {
+   "text": "상속세·증여세 조사는 개별 세법의 질문·조사권 상대방에게만 할 수 있다",
+   "sources": [
+    "2021두32088"
+   ]
+  },
+  "wait_void": {
+   "text": "예외사유 없이 과세전적부심사 청구·결정 전에 한 과세처분은 위법(무효)하다",
+   "sources": [
+    "2016두49228"
+   ]
+  },
+  "early_collection_after": {
+   "text": "청구 뒤에 납기전징수 사유가 생겨도 결정 전에 처분할 수 있다",
+   "sources": [
+    "2010두19713"
+   ]
+  },
+  "accusation_scope": {
+   "text": "고발·통고처분 예외는 그 대상인 범칙행위 부분에만 미친다",
+   "sources": [
+    "2017두51174",
+    "2022두45968"
+   ]
+  },
+  "limitation_nofault": {
+   "text": "제척기간 3개월 이하 예외는 과세관청의 귀책 없는 사정이 있어야 한다",
+   "sources": [
+    "2025두33014"
+   ]
+  },
+  "auditboard_no_excuse": {
+   "text": "감사원 처분지시에 따른 과세도 과세예고통지를 생략할 수 없다",
+   "sources": [
+    "2015두52326"
+   ]
+  },
+  "notice_required": {
+   "text": "과세예고통지를 생략해 과세전적부심사 기회를 주지 않은 처분은 원칙적으로 위법하다",
+   "sources": [
+    "2015두52326",
+    "2023두41659"
+   ]
+  },
+  "limitation_not_notice": {
+   "text": "제척기간 3개월 이하 규정은 과세예고통지의 예외가 아니다",
+   "sources": [
+    "2023두41659"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/국세기본법/법률/제81조의3/index.tsv",
+  "data/statutes/국세기본법/법률/제81조의4/index.tsv",
+  "data/statutes/국세기본법/법률/제81조의5/index.tsv",
+  "data/statutes/국세기본법/법률/제81조의6/index.tsv",
+  "data/statutes/국세기본법/법률/제81조의7/index.tsv",
+  "data/statutes/국세기본법/법률/제81조의10/index.tsv",
+  "data/statutes/국세기본법/법률/제81조의12/index.tsv",
+  "data/statutes/국세기본법/법률/제81조의15/index.tsv",
+  "data/statutes/국세기본법/시행령/제63조의2/index.tsv",
+  "data/statutes/국세기본법/시행령/제63조의3/index.tsv",
+  "data/statutes/국세기본법/시행령/제63조의8/index.tsv",
+  "data/statutes/국세기본법/시행령/제63조의9/index.tsv",
+  "data/statutes/국세기본법/시행령/제63조의14/index.tsv",
+  "data/statutes/국세기본법/시행령/제63조의15/index.tsv"
+ ]
+}
