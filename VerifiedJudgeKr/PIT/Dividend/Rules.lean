@@ -31,10 +31,11 @@ inductive Source
   | revaluation     -- 자산재평가법의 재평가적립금
   deriving Repr, DecidableEq
 
-/-- 지급한 법인. -/
+/-- 소득을 준 쪽. 한 소득에 하나만 해당한다. -/
 inductive Payer
   | domesticCorp
   | foreignCorp
+  | partnershipShare   -- 조합에서 탈퇴하며 지분의 계산으로 받았다
   deriving Repr, DecidableEq
 
 structure World where
@@ -58,7 +59,6 @@ structure World where
   overProRata : Bool            -- 소유비율을 넘게 배정받았다
   bonusSource : Option Source   -- 문제 된 무상주의 재원
   bonusBeforeLandClause : Bool  -- 그 무상주는 토지 재평가차액 과세 괄호 시행 전에 취득했다
-  partnershipSettlement : Bool  -- 조합에서 탈퇴하며 지분의 계산으로 받은 것이다
   purchaseTotal : Option Won    -- 분할법인 주식을 사는 데 쓴 총액
   equityRatio : Option Nat      -- 분할등기일 현재 자기자본 감소비율(10만분율)
   costUsed : Option Won         -- 처분이 취득가액으로 쓴 금액
@@ -72,7 +72,7 @@ def World.base : World :=
     foreignHolder := false, payer := none, event := none, soldToIssuer := false, received := none,
     cost := none, stockReceived := false, source := none, bonusShares := false, treasuryHeld := false,
     allotted := none, proRata := none, overProRata := false, bonusSource := none,
-    bonusBeforeLandClause := false, partnershipSettlement := false, purchaseTotal := none,
+    bonusBeforeLandClause := false, purchaseTotal := none,
     equityRatio := none, costUsed := none, partOfReduction := False, gain := False, attributed := False }
 
 /-- 사유가 `d` 전이다. 날짜가 없으면 귀속연도 전체가 `d` 전이어야 한다. -/
@@ -116,13 +116,13 @@ inductive DeemedDividend (w : World) : Prop
       w.source = some s → (s = .capitalReserve ∨ s = .revaluation) → OverAllotted w → Since w 19910101 →
       DeemedDividend w
 
-/-- 배당소득에 해당한다(제17조 제1항, 구 제18조 제1항).
+/-- 배당소득에 해당한다(제17조 제1항, 구 제18조 제1항). 법인이 준 소득이어야 한다.
     [법리] 조합 탈퇴 지분계산으로 얻은 소득은 배당소득이 아니다(2012두8977).
     [법리] 출자자에게 귀속시킨 법인 소득은 결의·배당가능이익과 무관하게 배당이다(2003두1059).
     "특별한 사정이 없는 한"의 예외는 옮기지 않았다. -/
 def Dividend (w : World) : Prop :=
-  w.partnershipSettlement = false ∧
-    (DeemedDividend w ∨ (w.holder = true ∧ (∃ p, w.payer = some p) ∧ w.attributed))
+  (w.payer = some .domesticCorp ∨ w.payer = some .foreignCorp) ∧
+    (DeemedDividend w ∨ (w.holder = true ∧ w.attributed))
 
 /-- 무상주 액면가액이 '소요된 금액'에 들지 않는다.
     [법리] 자본준비금·재평가적립금 전입 무상주(90누2154, 92누4116). 토지분 괄호(법률 제5580호, 1999. 1. 1.) 전의 것
