@@ -139,6 +139,16 @@ structure World where
   jointIntentOneWork : Prop
   -- 두 저작물의 주제·주변인물의 특성·일부 명칭 표현에 유사성이 있다
   similarThemeNamesToPrior : Prop
+  -- 먼저 쓴 사람에게는 자기 창작으로 하나의 완결된 저작물을 만들려는 의사만 있었다
+  priorAuthorMeantOwnCompleteWork : Prop
+  -- 허락받아 설치한 프로그램을 약관의 사용 방법·조건을 어겨 썼다
+  usedBeyondUseTerms : Prop
+  -- 프로그램을 실행할 때 통상의 작동과정으로 램에 일시 저장되었다
+  ramCopyInNormalRun : Prop
+  -- 침해 프로그램의 복제물을 남에게서 얻은 것이 아니라 스스로 개작해 만들었다
+  madeInfringingCopyHimself : Prop
+  -- 인증 보호조치를 무력화하는 장치를 써서 곡이 재생되게 했다
+  usedCircumventionDevice : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -184,6 +194,12 @@ structure World where
   contributionsInseparable : Prop
   -- 상대 저작물에 접하였을 구체적 가능성이 있다
   accessOpportunity : Prop
+  -- 설치(복제)는 권리자의 허락 아래 이루어졌다
+  copyMadeWithHolderPermission : Prop
+  -- 그 일시적 복제 자체가 독립한 경제적 가치를 가진다
+  ramCopyHasOwnEconomicValue : Prop
+  -- 받은 공연 허락은 보호조치를 통한 인증을 전제로 한 것이다
+  licensePremisedOnProtection : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -269,6 +285,14 @@ def World.base : World where
   bothContributedExpression := False
   contributionsInseparable := False
   accessOpportunity := False
+  priorAuthorMeantOwnCompleteWork := False
+  usedBeyondUseTerms := False
+  ramCopyInNormalRun := False
+  madeInfringingCopyHimself := False
+  usedCircumventionDevice := False
+  copyMadeWithHolderPermission := False
+  ramCopyHasOwnEconomicValue := False
+  licensePremisedOnProtection := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -352,6 +376,8 @@ inductive Unpermitted (w : World) : Prop
   위탁자에게 대항할 수 없다(2011다101148). -/
   | trusteeLicenseEnded : w.licenseOnlyFromTrustee → w.trustTerminated → ¬ w.trusteeLicenseSucceeded →
       Unpermitted w
+  /-- [법리] 보호조치를 통한 인증을 전제로 한 허락은 무력화 장치를 쓴 이용에는 미치지 않는다(2015도3352). -/
+  | circumvented : w.licensePremisedOnProtection → w.usedCircumventionDevice → Unpermitted w
 
 /-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
 
@@ -508,6 +534,16 @@ inductive Reliance (w : World) : Prop
   /-- [법리] 접근가능성과 유사성이 인정되면 의거관계가 추정된다(2013다14378, 2012다55068). 반증은 다루지 않는다. -/
   | presumed : w.accessOpportunity → w.similarThemeNamesToPrior → Reliance w
 
+/-! ## 공동저작 부정, 취득 간주침해의 부정 -/
+
+inductive NotJointWork (w : World) : Prop
+  /-- [법리] 선행 저작자에게 자기 창작으로 완결된 저작물을 만들려는 의사만 있으면 공동창작의 의사가 없다(2014도16517). -/
+  | noJointIntent : w.priorAuthorMeantOwnCompleteWork → NotJointWork w
+
+inductive NotAcquiredCopyUse (w : World) : Prop
+  /-- [법리] 침해 프로그램을 만든 사람은 그 복제물을 '취득한 자'가 아니다(2015도1877, 구 컴퓨터프로그램 보호법 제29조 제4항 제2호). -/
+  | maker : w.madeInfringingCopyHimself → NotAcquiredCopyUse w
+
 /-! ## 결론 -/
 
 /-- 침해의 본문 요건: 보호 대상, 권리, 이용행위, 무권한. -/
@@ -528,6 +564,12 @@ inductive NotInfringes (w : World) : Prop
   /-- [법리] 공동저작자가 합의 없이 공동저작물을 이용해도 행사방법 위반일 뿐 저작재산권 침해가 아니다
   (2012도16066, 구 저작권법 제48조 제1항). -/
   | jointAuthor : JointAuthors w → NotInfringes w
+  /-- [법리] 허락받아 복제한 사람이 사용 방법·조건을 어긴 것은 채무불이행일 뿐 복제권 침해가 아니다(2015다1017, 제46조 제2항). -/
+  | termsBreachOnly : w.copyMadeWithHolderPermission → w.usedBeyondUseTerms → NotInfringes w
+  /-- [법리] 실행에 불가피하게 따르고 독립한 경제적 가치가 없는 일시적 복제는 침해가 아니다. 이용 자체가
+  침해이면 그렇지 않다(2015다1017, 제35조의2). -/
+  | temporaryCopy : w.ramCopyInNormalRun → ¬ w.ramCopyHasOwnEconomicValue → w.copyMadeWithHolderPermission →
+      NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop

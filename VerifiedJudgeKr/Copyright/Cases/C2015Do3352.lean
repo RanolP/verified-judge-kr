@@ -1,0 +1,65 @@
+import VerifiedJudgeKr.Copyright.Rules
+
+/-!
+# 대법원 2015-07-09 선고 2015도3352 (부정경쟁방지및영업비밀보호에관한법률위반(영업비밀누설등)·저작권법위반[저작권법상 기술적 보호조치 사건])
+
+원문: precedent-kr `형사/대법원/대법원_2015-07-09_2015도3352.md` (sha256 `028d56bd1e34b05b…`).
+문장 대장: `docs/copyright/ledger/2015도3352.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Copyright.Ledger.Cases.C2015Do3352
+
+namespace I2
+
+/-!
+## 쟁점 2015도3352-2 — 검증용(사후 검증)
+
+법원의 결론: 침해(유죄·책임 인정 방향)
+[s26] 원문: "공연권 침해에 의한 저작권법위반죄가 성립한다고 본 결론은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: circumvented_license
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s15] 원문: "이 사건 보호조치를 변경하거나 우회하였으며" -/
+  f1 : w.usedCircumventionDevice
+  /-- [s23] 원문: "실제로 공연행위를 한 사람은 공소외 노래방 영업주들" -/
+  f2 : w.karaokeRoomPlayed
+  /-- [s22] 원문: "음악저작권협회의 공연권" -/
+  f3 : w.managedByClaimant
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s19] 원문: "이 사건 보호조치를 통한 인증을 당연한 전제로 하고 있는 것" -/
+  a1 : w.licensePremisedOnProtection
+  /-- [s17] 원문: "음악저작물의 내용에 대한 접근을 방지하거나 억제" -/
+  a2 : w.workUndisputed
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by
+  exact ⟨.undisputed ha.a2, .managed hf.f3, .karaoke hf.f2, .circumvented ha.a1 hf.f1⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    usedCircumventionDevice := True
+    karaokeRoomPlayed := True
+    managedByClaimant := True
+    licensePremisedOnProtection := True
+    workUndisputed := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
+
+end VJK.Copyright.Ledger.Cases.C2015Do3352

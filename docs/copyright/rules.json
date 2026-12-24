@@ -80,6 +80,12 @@
   "reliance": [
    "Reliance w"
   ],
+  "jointDefenseFails": [
+   "NotJointWork w"
+  ],
+  "notAcquirer": [
+   "NotAcquiredCopyUse w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -121,6 +127,8 @@
   "similarByPhoto": "촬영물과 원저작물의 실질적 유사성 인정",
   "noAidingByLink": "링크에 의한 방조 불성립",
   "reliance": "의거관계 인정",
+  "jointDefenseFails": "공동저작 항변 배척",
+  "notAcquirer": "취득 복제물 업무상 사용 간주침해 불성립",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -146,7 +154,10 @@
   "onlyIncidentalInclusion",
   "bothContributedExpression",
   "contributionsInseparable",
-  "accessOpportunity"
+  "accessOpportunity",
+  "copyMadeWithHolderPermission",
+  "ramCopyHasOwnEconomicValue",
+  "licensePremisedOnProtection"
  ],
  "rule_predicates": [
   "AidingOffense",
@@ -171,9 +182,11 @@
   "NoTakedownDuty",
   "NoUse",
   "NonProfitExemptionInapplicable",
+  "NotAcquiredCopyUse",
   "NotAidingByLink",
   "NotDistribution",
   "NotInfringes",
+  "NotJointWork",
   "NotSimilar",
   "NotSolePrincipal",
   "PrivateCopyInapplicable",
@@ -382,6 +395,36 @@
    "text": "접근가능성과 유사성이 있으면 의거관계가 추정된다",
    "sources": [
     "2013다14378"
+   ]
+  },
+  "prior_author_intent": {
+   "text": "선행 저작자에게 자기 완결 의사만 있으면 공동창작 의사가 없다",
+   "sources": [
+    "2014도16517"
+   ]
+  },
+  "terms_breach": {
+   "text": "허락받은 복제 뒤의 사용조건 위반은 복제권 침해가 아니다",
+   "sources": [
+    "2015다1017"
+   ]
+  },
+  "temporary_copy": {
+   "text": "불가피하게 따르고 독립 가치 없는 일시적 복제는 침해가 아니다",
+   "sources": [
+    "2015다1017"
+   ]
+  },
+  "maker_not_acquirer": {
+   "text": "침해 프로그램을 만든 사람은 취득자가 아니다",
+   "sources": [
+    "2015도1877"
+   ]
+  },
+  "circumvented_license": {
+   "text": "인증 전제의 허락은 무력화 장치 이용에 미치지 않는다",
+   "sources": [
+    "2015도3352"
    ]
   }
  },
