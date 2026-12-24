@@ -118,7 +118,9 @@
     "gov_not_victim"
    ],
    "model": "victim := some .stateOrLocal",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "gov_not_victim"
+   ]
   },
   {
    "id": "2014도15290-2",

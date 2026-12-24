@@ -161,7 +161,9 @@
     "publicity_spread"
    ],
    "model": "reach := some .few\nspreadLikely := False",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "publicity_spread"
+   ]
   }
  ]
 }

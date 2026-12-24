@@ -170,7 +170,9 @@
     "press_indirect"
    ],
    "model": "toldTo := some .nonJournalist\nreportExpected := False",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "press_indirect"
+   ]
   },
   {
    "id": "2000도3045-2",

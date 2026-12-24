@@ -137,7 +137,8 @@
    ],
    "model": "reach := some .few\ntoldTo := some .journalist\nnotReported := True",
    "same_case_doctrine": [
-    "journalist_unpublished"
+    "journalist_unpublished",
+    "publicity_spread"
    ]
   }
  ]

@@ -270,7 +270,9 @@
     "publicity_spread"
    ],
    "model": "reach := some .few\nspreadLikely := False",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "publicity_spread"
+   ]
   },
   {
    "id": "2020도8336-2",
@@ -305,7 +307,9 @@
     "publicity_spread"
    ],
    "model": "reach := some .few\nspreadLikely := False",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "publicity_spread"
+   ]
   }
  ]
 }

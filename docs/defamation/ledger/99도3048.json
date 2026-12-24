@@ -125,7 +125,9 @@
     "press_publication"
    ],
    "model": "medium := some .printed\ncirculable := False",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "press_publication"
+   ]
   },
   {
    "id": "99도3048-2",
