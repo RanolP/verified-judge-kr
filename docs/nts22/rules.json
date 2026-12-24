@@ -15,7 +15,6 @@
    "PreliminarySurvives w",
    "NoInterestInReducedNotice w",
    "InTransfereeScope w .vatPrincipal",
-   "EarlierIncreaseStillCollectable w",
    "¬ NoticeIsDisposition w",
    "NothingLeftToCancel w",
    "OriginalClosed w",
@@ -40,9 +39,7 @@
    "¬ ProvisionallyAccrued w"
   ],
   "undetermined": [],
-  "notAbsorbed": [
-   "SeparateUnits w"
-  ]
+  "notAbsorbed": []
  },
  "weak_goals": [
   "NotRetroactive w",
@@ -51,7 +48,6 @@
   "PreliminaryCollectible w",
   "PreliminarySurvives w",
   "InTransfereeScope w .vatPrincipal",
-  "EarlierIncreaseStillCollectable w",
   "OriginalClosed w",
   "ExcessOverNetBarred w",
   "OriginalSuitMisdirected w",
@@ -61,7 +57,6 @@
   "MayRaiseOriginalDefects w",
   "AssessmentChallengeTimely w",
   "OriginalCancellable w",
-  "SeparateUnits w",
   "NoticeDefectNotInherited w"
  ],
  "conclusion_ko": {
@@ -76,7 +71,8 @@
   "restatesPriorRulings",
   "withinProperTax",
   "assetsInsufficient",
-  "noticeVoid"
+  "noticeVoid",
+  "noticeRevoked"
  ],
  "rule_predicates": [
   "Accrues",
@@ -99,8 +95,6 @@
   "Absorbed",
   "MayRaiseOriginalDefects",
   "OriginalSuitMisdirected",
-  "EarlierIncreaseStillCollectable",
-  "SeparateUnits",
   "claimDeadline",
   "ClaimOpen",
   "AppealOpen",
@@ -156,7 +150,7 @@
    ]
   },
   "notice_required": {
-   "text": "효력 있는 통지가 없으면 소득처분 원천세를 징수할 수 없다",
+   "text": "통지를 취소하거나 철회한 뒤 새 통지 없이는 소득처분 원천세를 징수할 수 없다",
    "sources": [
     "2006두3803"
    ]
@@ -185,12 +179,6 @@
     "2006두17390",
     "2008두17134",
     "2010두4599"
-   ]
-  },
-  "separate_units": {
-   "text": "대상이 겹치지 않는 징수처분에는 흡수 법리가 적용되지 않는다",
-   "sources": [
-    "2011두7311"
    ]
   },
   "closed_original": {

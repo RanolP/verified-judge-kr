@@ -22,6 +22,7 @@ inductive Tax
   | inheritance     -- 상속세
   | gift            -- 증여세
   | business        -- 영업세(폐지)
+  | capitalGains    -- 양도소득세
   deriving Repr, DecidableEq
 
 /-- 소득처분에서의 지위. -/
@@ -49,9 +50,8 @@ structure World where
   tax : Option Tax
   periodYear : Option Nat            -- 역년 과세기간(소득세)의 연도
   periodEnd : Option Date            -- 과세기간(사업연도) 종료일
-  eventInPeriodOn : Option Date      -- 그 과세기간에 속하는 거래가 있었던 날
   amendedOn : Option Date            -- 적용한 개정 규정의 공포·시행일
-  rulingOn : Option Date             -- 새 해석(예규)을 표명한 날
+  rulingOn : Option Date             -- 과세에 적용한 해석을 담은 예규를 낸 날
   -- 지급, 회생·정리절차
   paidBy : Option Date               -- 소득 지급이 늦어도 이날까지 이루어졌다
   vatPeriods : List (Nat × Nat)      -- 부과한 부가가치세의 (연도, 기)
@@ -67,7 +67,7 @@ structure World where
   renoticedBeforeCollection : Option Bool
   collectionOn : Option Date         -- 징수처분일
   plaintiffRole : Option Role        -- 다투는 사람의 지위
-  selfDisposed : Option Nat          -- 법인이 스스로 소득처분한 금액
+  selfDisposed : Option Nat          -- 다투는 법인이 스스로 소득처분한 금액
   removedAmount : Option Nat         -- 과세관청이 그 금액에서 뺀 금액
   addedAmount : Option Nat           -- 과세관청이 더한 금액
   -- 예정신고·확정신고와 징수
@@ -86,6 +86,7 @@ structure World where
   suitTargetsOriginal : Option Bool  -- 당초 처분의 취소를 구한다
   appealedOriginal : Option Bool     -- 당초 처분(또는 앞선 경정)에 불복기간 안에 불복했는가
   filingDeadline : Option Date       -- 법정신고기한
+  returnFiled : Option Bool          -- 당초 세액의 과세표준과 세액을 납세의무자가 신고했다
   increaseWithinThreeYears : Option Bool  -- 증액경정이 법정신고기한부터 3년 안에 있었다
   increaseAmount : Option Nat        -- 증액경정이 더한 세액
   reductionAmount : Option Nat       -- 그 증액분에서 감액한 세액
@@ -112,18 +113,20 @@ structure World where
   rescindedOn : Option Date            -- 증여계약의 합의해제일
   provisionalOn : Option Date          -- 수시부과처분일
   balanceUnpaid : Option Bool          -- 그때 양도대금이 청산되지 않았다
+  specialSurtax : Option Bool          -- 법인세 특별부가세나 그에 부가하는 방위세다
+  paidInFull : Option Bool             -- 매매대금이 모두 지급되었다
   -- 평가적 원시 술어(법원의 판단을 전제로 받는다)
   newContract : Prop                   -- 뒤의 화해·지급이 기존계약의 연장·수정을 넘는 새로운 계약이다
   restatesPriorRulings : Prop          -- 뒤에 제정한 통칙은 이미 표명한 예규를 종합·정리한 것이다
   withinProperTax : Prop               -- 앞서 고지한 세액이 정당한 세액 범위를 넘지 않는다
   assetsInsufficient : Prop            -- 양도인의 재산으로 충당해도 부족이 있다
   noticeVoid : Prop                    -- 소득금액변동통지에 당연무효 사유가 있다
+  noticeRevoked : Prop                 -- 과세관청이 소득금액변동통지를 취소하거나 철회했다
 
 def World.base : World where
   tax := none
   periodYear := none
   periodEnd := none
-  eventInPeriodOn := none
   amendedOn := none
   rulingOn := none
   paidBy := none
@@ -156,6 +159,7 @@ def World.base : World where
   suitTargetsOriginal := none
   appealedOriginal := none
   filingDeadline := none
+  returnFiled := none
   increaseWithinThreeYears := none
   increaseAmount := none
   reductionAmount := none
@@ -179,11 +183,14 @@ def World.base : World where
   rescindedOn := none
   provisionalOn := none
   balanceUnpaid := none
+  specialSurtax := none
+  paidInFull := none
   newContract := False
   restatesPriorRulings := False
   withinProperTax := False
   assetsInsufficient := False
   noticeVoid := False
+  noticeRevoked := False
 
 /-- 날짜의 일련번호(그레고리력). 기간의 일수 계산에 쓴다. -/
 def dayNumber (d : Date) : Nat :=
@@ -206,10 +213,10 @@ inductive Accrues (w : World) : Date → Prop
     [법리] 과세기간 도중 개정되면 그 과세기간 종료시의 법령이 납세의무의 범위를 정한다(2000두8608, 2005두50). -/
 def NotRetroactive (w : World) : Prop := ∃ a e, Accrues w a ∧ w.amendedOn = some e ∧ e ≤ a
 
-/-- [법리] 성립일 전에 표명된 해석을 그 과세기간 전체에 적용하는 것은 소급과세가 아니다(91누13670, 제21조 제1항 제1호).
-    과세기간 안의 거래일이 해석 표명일 이후이면 종료일도 그 이후다. 뒤에 제정한 통칙이 그 해석을 정리한 것일 때에 한한다. -/
+/-- [법리] 과세기간 진행 중에 표명된 해석을 그 과세기간 전체에 적용하는 것은 소급과세가 아니다(91누13670, 제21조 제1항 제1호).
+    뒤에 제정한 통칙이 그 해석을 정리한 것일 때에 한한다. -/
 def NotRetroactiveRuling (w : World) : Prop :=
-  ∃ i e, w.rulingOn = some i ∧ w.eventInPeriodOn = some e ∧ i ≤ e ∧ w.restatesPriorRulings
+  ∃ i a, w.rulingOn = some i ∧ Accrues w a ∧ i ≤ a ∧ w.restatesPriorRulings
 
 /-! ## 정리·회생절차 (회사정리법 제102조·제208조 제9호·제241조, 채무자회생법 제118조·제179조 제9호·제251조) -/
 
@@ -261,10 +268,10 @@ def NoticeIsDisposition (w : World) : Prop :=
 def RecipientAccruesAtPeriodEnd (w : World) : Prop :=
   w.disposedAsIncome = some true ∧ ∃ r, w.plaintiffRole = some r ∧ r = .recipient ∧ accrualEvent r = .periodEnd
 
-/-- 징수처분 때 효력 있는 통지가 없다. 통지 금액이 0으로 정정되면 지급한 것으로 의제할 금액이 없다.
-    [법리] 통지가 있어야 원천징수의무가 성립·확정되고, 없거나 취소·철회되면 징수처분을 할 수 없다(2006두3803). -/
+/-- [법리] 통지가 있어야 원천징수의무가 성립·확정되고, 통지를 취소하거나 철회한 뒤 새 통지 없이는 징수처분을 할 수 없다
+    (2006두3803). 금액을 0으로 정정한 통지가 취소·철회인지는 이 규칙이 정하지 않는다. -/
 def CollectionWithoutNotice (w : World) : Prop :=
-  w.disposedAsIncome = some true ∧ ∃ z c, w.noticeZeroedOn = some z ∧ w.collectionOn = some c ∧ z < c ∧
+  w.disposedAsIncome = some true ∧ w.noticeRevoked ∧ (∃ c, w.collectionOn = some c) ∧
     w.renoticedBeforeCollection = some false
 
 /-- [법리] 법인이 스스로 한 소득처분을 과세관청이 경정해 전체 금액이 줄면 그 통지의 취소를 구할 이익이 없다(2009두5510). -/
@@ -285,12 +292,12 @@ def NoticeDefectNotInherited (w : World) : Prop := FixedByNotice w ∧ ¬ w.noti
 /-- 예정신고납부세액을 예정신고기한까지 내지 않으면 징수한다(소득세법(2007. 12. 31. 법률 제8825호) 제116조 제1항 후단).
     [법리] 확정신고기한 전이라도 징수할 수 있다(2009두22850). -/
 def PreliminaryCollectible (w : World) : Prop :=
-  (∃ d, w.preliminaryReturnOn = some d) ∧ w.unpaidByPreliminaryDue = some true
+  w.tax = some .capitalGains ∧ (∃ d, w.preliminaryReturnOn = some d) ∧ w.unpaidByPreliminaryDue = some true
 
 /-- [법리] 예정신고와 과세표준·산출세액이 같은 확정신고는 같은 내용의 신고이고, 예정신고에 기초한 징수처분은
     효력을 잃지 않는다(2009두22850). -/
 def PreliminarySurvives (w : World) : Prop :=
-  ∃ b t, w.preliminaryBase = some b ∧ w.finalBase = some b ∧ w.preliminaryTax = some t ∧ w.finalTax = some t
+  w.tax = some .capitalGains ∧ ∃ b t, w.preliminaryBase = some b ∧ w.finalBase = some b ∧ w.preliminaryTax = some t ∧ w.finalTax = some t
 
 /-! ## 사업양수인의 제2차 납세의무 (국세기본법(2007. 7. 19. 법률 제8521호) 제41조) -/
 
@@ -322,15 +329,6 @@ def MayRaiseOriginalDefects (w : World) : Prop := Absorbed w
 /-- 이미 흡수된 당초 처분의 취소를 구한다. -/
 def OriginalSuitMisdirected (w : World) : Prop := Absorbed w ∧ w.suitTargetsOriginal = some true
 
-/-- [법리] 증액경정이 거듭되면 앞의 증액분은 마지막 처분에 흡수되고, 정당한 세액 범위 안이면 그 징수는 유지된다
-    (2010두4599). -/
-def EarlierIncreaseStillCollectable (w : World) : Prop :=
-  (∃ d₁ d₂, w.increaseOn = some d₁ ∧ w.laterIncreaseOn = some d₂ ∧ d₁ < d₂) ∧ w.withinProperTax
-
-/-- [법리] 대상 지분이 겹치지 않는 징수처분은 납세의무 단위가 다른 별개의 처분이라 흡수 법리가 적용되지 않는다(2011두7311). -/
-def SeparateUnits (w : World) : Prop :=
-  w.firstShares ≠ [] ∧ w.secondShares ≠ [] ∧ ∀ h ∈ w.secondShares, h ∉ w.firstShares
-
 /-! ### 당초 세액을 더 다툴 수 있는가 -/
 
 /-- 신고한 세액의 경정청구기간 만료일(국기법 제45조의2 제1항). 법정신고기한부터 2년, 2005. 7. 13. 개정
@@ -343,7 +341,7 @@ inductive ClaimOpen (w : World) : Prop
       w.increaseOn = some i → i ≤ claimDeadline f → ClaimOpen w
   /-- [법리] 신고 뒤 결정·경정이 있어도 당초 신고분에는 3년의 경정청구기간이 남는다. 구 제45조의2 제1항(2007. 12. 31.
       법률 제8830호)의 '결정·경정이 있는 경우'의 단축은 증액된 부분에만 미친다(2012두12822). -/
-  | withinThreeYears : w.increaseWithinThreeYears = some true → ClaimOpen w
+  | withinThreeYears : w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
 
 /-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). -/
 def AppealOpen (w : World) : Prop :=
@@ -404,7 +402,8 @@ def RemainingOriginalStands (w : World) : Prop :=
 
 /-! ## 그 밖의 성립 -/
 
-/-- [법리] 조세채무는 과세요건이 충족되면 당연히 성립한다. 건축금지 해제 사실을 알았는지는 요건이 아니다(83누43). -/
+/-- [법리] 조세채무는 과세요건이 충족되면 당연히 성립한다. 건축금지 해제 사실을 알았는지는 요건이 아니다(83누43).
+    공한지 중과의 다른 요건(지상정착물 없음, 사실상 미사용)은 담지 않는다. 다툼이 된 제외사유(해제 뒤 1년 6월)만 본다. -/
 def PropertySurchargeArises (w : World) : Prop := w.exclusionLapsed = some true
 
 /-- 증여세는 증여로 재산을 취득하는 때 성립한다(제21조 제1항 제3호). 부동산은 등기일([법리] 88누8715).
@@ -414,13 +413,14 @@ def GiftClaimSurvivesRescission (w : World) : Prop :=
 
 /-- 부동산투기억제세는 중도금을 받은 때 과세요건이 완성되고(특별조치세법 제9조 제4항, 시행령 제19조), 1975. 1. 1.
     폐지 전에 성립한 것은 종전의 예에 따른다(폐지법률 부칙 제2항). 새 계약이 아니면 뒤에 대금이 지급되어도
-    소득세법의 양도소득세를 부과할 수 없다. [법리] 부과는 성립 당시의 법률에 의한다(86누369). -/
+    소득세법의 양도소득세를 부과할 수 없다. 대금이 지급되지 않으면 특별조치세법의 양도가 없었던 것이 된다.
+    [법리] 부과는 성립 당시의 법률에 의한다(86누369). -/
 def CapitalGainsTaxInapplicable (w : World) : Prop :=
-  ∃ d, w.interimPaidOn = some d ∧ d < 19750101 ∧ ¬ w.newContract
+  ∃ d, w.interimPaidOn = some d ∧ d < 19750101 ∧ w.paidInFull = some true ∧ ¬ w.newContract
 
 /-- 수시부과 국세는 수시부과 사유가 생긴 때 성립한다(제21조 제2항 제4호).
     [법리] 다만 양도소득에 대한 특별부가세(와 그 방위세)는 대금이 청산되어 소득이 확정되어야 한다(92누848). -/
 def ProvisionallyAccrued (w : World) : Prop :=
-  (∃ d, w.provisionalOn = some d) ∧ w.balanceUnpaid = some false
+  (∃ d, w.provisionalOn = some d) ∧ (w.specialSurtax = some true → w.balanceUnpaid = some false)
 
 end VJK.NTS.Correction
