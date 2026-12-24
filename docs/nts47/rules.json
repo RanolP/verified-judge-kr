@@ -1,0 +1,317 @@
+{
+ "area": "nts47",
+ "title": "신고·납부 등 가산세",
+ "lean_ns": "VJK.NTS.PenaltyKind",
+ "lean_dir": "VerifiedJudgeKr/NTS/PenaltyKind",
+ "rules_module": "VerifiedJudgeKr.NTS.PenaltyKind.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Upheld w",
+   "Imposable w",
+   "PenaltyPeriodTen w",
+   "NoFilingAmount w 41587371",
+   "SurvivesExemption w"
+  ],
+  "unlawful": [
+   "¬ Lawful w",
+   "¬ HeavyLawful w",
+   "¬ SecondaryLiable w",
+   "∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Imposable w",
+  "PenaltyPeriodTen w",
+  "NoFilingAmount w 41587371",
+  "SurvivesExemption w",
+  "¬ HeavyLawful w",
+  "¬ SecondaryLiable w",
+  "∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d"
+ ],
+ "conclusion_ko": {
+  "lawful": "적법",
+  "unlawful": "위법",
+  "undetermined": "결론 없음"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "justified",
+  "baseTaxAbsent",
+  "noticeDefectCured",
+  "unjustActShown",
+  "evasionPurposeShown",
+  "revenueLossAwarenessShown",
+  "taxpayerCouldForesee",
+  "baseFraud"
+ ],
+ "rule_predicates": [
+  "GiftFiledInTime",
+  "NoReturnBreach",
+  "PriorGiftOmitted",
+  "ValuationException",
+  "UnderBreach",
+  "UnpaidBreach",
+  "Imposable",
+  "Upheld",
+  "BaseDue",
+  "NoticeValid",
+  "MethodCorrect",
+  "Lawful",
+  "EmployeeExcuse",
+  "HeavyLawful",
+  "SurvivesExemption",
+  "NoFilingAmount",
+  "ReportPenaltyAt",
+  "SecondaryLiable",
+  "PenaltyPeriodTen"
+ ],
+ "doctrines": {
+  "prelimNoDischarge": {
+   "text": "예정신고를 했어도 확정신고를 하지 않거나 정당세액에 미달하면 신고·납부 불성실 가산세를 부과할 수 있다",
+   "sources": [
+    "2000두5944"
+   ]
+  },
+  "omittedDeemedDividend": {
+   "text": "의제배당 등 과세대상 소득을 빠뜨려 신고하면 과소신고에 해당한다",
+   "sources": [
+    "2002두10643"
+   ]
+  },
+  "priorReportIrrelevant": {
+   "text": "합산할 종전 증여를 이번 신고에 더하지 않으면 그 증여를 전에 신고했어도 미달신고 가산세 대상이다",
+   "sources": [
+    "2010두12347"
+   ]
+  },
+  "noticeDetail": {
+   "text": "가산세 납세고지서에는 종류별 세액과 산출근거를 적어야 하고, 합계액만 적은 고지는 흠이 치유되지 않으면 위법하다",
+   "sources": [
+    "2010두12347"
+   ]
+  },
+  "purposeAndAct": {
+   "text": "명의를 위장해도 조세포탈 목적에서 비롯되고 적극적 행위가 부가되는 특별한 사정이 없으면 부정한 방법이 아니다",
+   "sources": [
+    "2013두12362",
+    "2015두44158",
+    "2019두58896"
+   ]
+  },
+  "revenueLoss": {
+   "text": "사실과 다른 세금계산서의 매입세액 공제가 부당(부정)한 과소신고가 되려면 발급자의 세액 면탈로 국가 조세수입이 준다는 인식이 있어야 한다",
+   "sources": [
+    "2014두11618",
+    "2019두31730"
+   ]
+  },
+  "noBaseNoPenalty": {
+   "text": "무신고·과소신고·납부불성실 가산세는 본세 납세의무가 인정되지 않으면 따로 부과할 수 없다",
+   "sources": [
+    "2015두56120",
+    "2015두52616",
+    "2016두53180",
+    "2025두33285"
+   ]
+  },
+  "modifiedFormula": {
+   "text": "재차 증여의 과소신고가산세는 종전 증여 합산 누락분을 포함해 하나의 수정 산식으로 계산한다",
+   "sources": [
+    "2015두46963"
+   ]
+  },
+  "valuationException": {
+   "text": "재산을 상속재산에 포함해 신고했으면 평가방법 차이로 적게 된 부분은 과소신고가산세 예외사유다",
+   "sources": [
+    "2015두59259"
+   ]
+  },
+  "heavyIsRate": {
+   "text": "부당과소신고가산세는 별개 처분이 아니라 세율만 가중한 것이므로 부당 요건이 없어도 일반 과소신고 부분은 유지된다",
+   "sources": [
+    "2016두35335"
+   ]
+  },
+  "employeeFraud": {
+   "text": "대표자 아닌 사용인이 거래상대방과 공모해 납세자를 속인 부정행위는 납세자가 알 수 있었던 사정이 없으면 납세자의 부정행위로 보지 않는다",
+   "sources": [
+    "2017두38959"
+   ]
+  },
+  "wrongDonorStillReturn": {
+   "text": "증여자를 잘못 적은 신고도 기한 안에 냈으면 무신고가 아니다",
+   "sources": [
+    "2017두68417",
+    "2017두65159"
+   ]
+  },
+  "wrongIncomeStillReturn": {
+   "text": "소득 종류를 잘못 적은 신고도 기한 안에 냈으면 무신고가 아니다",
+   "sources": [
+    "2018두34848"
+   ]
+  },
+  "ownNamePayment": {
+   "text": "납세자 명의로 납부된 세액은 그 납세의무의 납부로 본다",
+   "sources": [
+    "2018두34848"
+   ]
+  },
+  "amendmentKeepsDuty": {
+   "text": "경정청구·수정신고 절차가 있다고 법정기한의 납부의무가 없어지지 않는다",
+   "sources": [
+    "91누13113"
+   ]
+  },
+  "exemptionKeepsPenalty": {
+   "text": "면제·감면은 가산세에 미치지 않고, 면제소득도 신고대상이다",
+   "sources": [
+    "94누12692"
+   ]
+  },
+  "computedTaxBase": {
+   "text": "신고불성실가산세의 바탕은 감면세액을 빼기 전 산출세액이다",
+   "sources": [
+    "95누14602"
+   ]
+  },
+  "nonFilingPenalty": {
+   "text": "신고·납부를 하지 않은 데에 따른 가산세는 그 의무 위반만으로 부과한다",
+   "sources": [
+    "96누6745"
+   ]
+  },
+  "reportDutyAbolished": {
+   "text": "지급보고서 제출의무가 면제된 뒤에 생긴 불이행에는 가산세를 부과할 수 없다",
+   "sources": [
+    "79누289"
+   ]
+  },
+  "secondTierFixed": {
+   "text": "사업양수인의 제2차 납세의무는 양도 뒤에 부과·고지된 가산세에 미치지 않는다",
+   "sources": [
+    "95누15704"
+   ]
+  },
+  "penaltyFollowsBasePeriod": {
+   "text": "본세에 부정행위의 장기 제척기간이 적용되면 그 가산세에도 같은 기간이 적용된다",
+   "sources": [
+    "2023두41314",
+    "2024두54935"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "kr/국세기본법/법률.md",
+   "article": "47 (구 가산세 총칙)",
+   "as_of": "1995-01-01",
+   "commit": "48c73483edf",
+   "공포번호": "04810",
+   "공포일자": "1994-12-22",
+   "sha256": "74245acf35e5540fedbcdde82e8524481458e33f681e708316aaa03b13ea264e"
+  },
+  {
+   "path": "kr/국세기본법/법률.md",
+   "article": "47의2·47의3·47의5 (2007 신설)",
+   "as_of": "2007-11-10",
+   "commit": "3eaeb4ece3d",
+   "공포번호": "08521",
+   "공포일자": "2007-07-19",
+   "sha256": "a35e24feba1c782e8f81f91cb5fcbcfa6fc5706492ef438097a88de1f8387c28"
+  },
+  {
+   "path": "kr/국세기본법/법률.md",
+   "article": "47의3 (과소신고)",
+   "as_of": "2010-03-31",
+   "commit": "989dd8f52a6",
+   "공포번호": "10219",
+   "공포일자": "2010-03-31",
+   "sha256": "8da43522b88ac04cd47c56c1764673607a2fbdcfaa573168c437233e3712387f"
+  },
+  {
+   "path": "kr/국세기본법/법률.md",
+   "article": "48 (정당한 사유)",
+   "as_of": "2008-03-29",
+   "commit": "07f728dbeac",
+   "공포번호": "08860",
+   "공포일자": "2008-02-29",
+   "sha256": "4fd9524dc7052f9249b3e8a3090ae6a67e0932298a10eb73b1e45920747e3e41"
+  },
+  {
+   "path": "kr/국세기본법/법률.md",
+   "article": "26의2 (제척기간)",
+   "as_of": "2002-09-28",
+   "commit": "a447b017e7f",
+   "공포번호": "06303",
+   "공포일자": "2000-12-29",
+   "sha256": "e3338a8d2a30f0ac16d4f734fbe0d13f01f528bb99d10c076789acac9bed186f"
+  },
+  {
+   "path": "kr/국세기본법/시행령.md",
+   "article": "27 (부당한 방법)",
+   "as_of": "2008-01-01",
+   "commit": "c282b700664",
+   "공포번호": "20516",
+   "공포일자": "2007-12-31",
+   "sha256": "876a94b82501a7e8724d2ea8e703109d18db8eb5269a939a662105b9a53da9d1"
+  },
+  {
+   "path": "kr/국세기본법/시행령.md",
+   "article": "27의2 (과소신고 예외)",
+   "as_of": "2011-02-09",
+   "commit": "1ae20cc6335",
+   "공포번호": "22572",
+   "공포일자": "2010-12-30",
+   "sha256": "ae515f74e7443c782d4529ec7d6b52c66c801badd013ab7afd181fc1153fa665"
+  },
+  {
+   "path": "kr/국세기본법/시행령.md",
+   "article": "12의2 (허위·누락신고)",
+   "as_of": "2002-09-28",
+   "commit": "aa1165e1320",
+   "공포번호": "17047",
+   "공포일자": "2000-12-29",
+   "sha256": "dfa3219ca417f1add6dd494ae4fb486d63beeeccede88eac51eb7c759039614e"
+  },
+  {
+   "path": "kr/상속세및증여세법/법률.md",
+   "article": "68 (증여세 신고기한)",
+   "as_of": "2002-09-28",
+   "commit": "84824834e7d",
+   "공포번호": "06301",
+   "공포일자": "2000-12-29",
+   "sha256": "58c355a21041875cb869b8a93380f5b1f361801913a3c8280c27bc5d630d1ee8"
+  },
+  {
+   "path": "kr/상속세및증여세법/법률.md",
+   "article": "31④ (반환·합의해제)",
+   "as_of": "2005-04-29",
+   "commit": "d6e2dc789a6",
+   "공포번호": "07335",
+   "공포일자": "2005-01-14",
+   "sha256": "4e3aed0961b4e42186494eb0a1c9da075df28911f6671de10d2d72a56037a292"
+  },
+  {
+   "path": "kr/상속세및증여세법/법률.md",
+   "article": "47② (10년 합산)",
+   "as_of": "2006-05-03",
+   "commit": "064e9324430",
+   "공포번호": "07580",
+   "공포일자": "2005-07-13",
+   "sha256": "2ce72a19bc89c7c37b737c936c6fa131dcbf1291433d6c3dc2038abc996cd5d1"
+  },
+  {
+   "path": "kr/조세범처벌법/법률.md",
+   "article": "3⑥ (부정한 행위)",
+   "as_of": "2012-07-01",
+   "commit": "dcfd8242a0b",
+   "공포번호": "11210",
+   "공포일자": "2012-01-26",
+   "sha256": "923c3f2ac9168fc1b2c233768465d9c34ddbbbf651d3205928c60c84df7bf8f6"
+  }
+ ]
+}
