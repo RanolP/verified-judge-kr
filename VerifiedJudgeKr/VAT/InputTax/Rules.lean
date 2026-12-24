@@ -37,6 +37,7 @@ structure World where
   supplyYear : Option Nat        -- 공급시기가 속하는 연도
   supplyPeriod : Option Nat      -- 공급시기가 속하는 과세기간
   issuedPeriod : Option Nat      -- 세금계산서가 실제로 작성·교부된 때가 속하는 과세기간(소급 기재한 작성일자가 아니다)
+  writtenPeriod : Option Nat      -- 세금계산서에 적힌 작성일자가 속하는 과세기간
   issuedAfterPeriod : Option Bool -- 공급시기의 과세기간이 지난 뒤에 실제로 작성·교부되었는가
   supplied : Option Bool         -- 세금계산서가 가리키는 재화·용역이 실제로 오갔는가
   invoiceReceived : Option Bool  -- 세금계산서를 (과세기간 안에) 교부받았는가
@@ -60,7 +61,7 @@ structure World where
   knewOrGross : Prop      -- 앞 단계 부정거래를 알았거나 중대한 과실로 알지 못했다
 
 def World.base : World :=
-  { supplyYear := none, supplyPeriod := none, issuedPeriod := none, issuedAfterPeriod := none,
+  { supplyYear := none, supplyPeriod := none, issuedPeriod := none, writtenPeriod := none, issuedAfterPeriod := none,
     supplied := none, invoiceReceived := none, differs := [], byMistake := none, vatCharged := none,
     deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, usedFor := [], landWork := [], landValueRaised := none, usesOtherMainlyUses := none,
     zeroRatedSales := none, upstreamFraud := none,
@@ -71,7 +72,8 @@ def World.base : World :=
 /-- [법리] 2002두5771 전원합의체: 실제 작성일이 속하는 과세기간이 거래시기의 과세기간과 다른 세금계산서의
 매입세액은, 작성일자를 공급시기로 소급해 적고 거래사실이 확인되어도 공제하지 않는다. -/
 def WrongPeriod (w : World) : Prop :=
-  w.issuedAfterPeriod = some true ∨ ∃ s v, w.supplyPeriod = some s ∧ w.issuedPeriod = some v ∧ s ≠ v
+  w.issuedAfterPeriod = some true ∨ (∃ s v, w.supplyPeriod = some s ∧ w.issuedPeriod = some v ∧ s ≠ v) ∨
+    (∃ s v, w.supplyPeriod = some s ∧ w.writtenPeriod = some v ∧ s ≠ v)
 
 /-- 실물거래 없는 세금계산서: 구법 제17조 제1항의 매입세액이 아니고 제2항의 '사실과 다른' 기재다. -/
 def NoSupply (w : World) : Prop := w.supplied = some false
@@ -130,9 +132,10 @@ def Barred (w : World) : Prop :=
 /-- 구 시행령 제60조 제2항 제2호: 착오 기재이고 거래사실이 확인됨. -/
 def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed
 
-/-- 구 시행령 제60조 제2항 제3호: 공급시기 뒤에 교부받았으나 그 공급시기의 과세기간 안(2000. 1. 1.부터). -/
+/-- 구 시행령 제60조 제2항 제3호: 공급시기 뒤에 교부받았으나 그 공급시기의 과세기간 안(2000. 1. 1.부터).
+[법리] 2006두9900: 세금계산서의 기재사항으로 거래사실이 확인되어야 한다. -/
 def LateIssueExcused (w : World) : Prop :=
-  (∃ y, w.supplyYear = some y ∧ 2000 ≤ y) ∧ ∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p
+  (∃ y, w.supplyYear = some y ∧ 2000 ≤ y) ∧ (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed
 
 /-- [법리] 작성일자가 공급시기와 달라도 실제 작성이 같은 과세기간이고 거래사실이 확인되면 공제한다(2002두5771). -/
 def SamePeriodConfirmed (w : World) : Prop :=

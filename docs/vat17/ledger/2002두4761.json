@@ -141,7 +141,7 @@
    "model": "issuedPeriod := some 19942\nsupplyPeriod := some 19932",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : WrongPeriod w := Or.inr ⟨_, _, ha.a1, hf.f1, by decide⟩\nsimp [Barred, h]",
+   "proof": "have h : WrongPeriod w := Or.inr (Or.inl ⟨_, _, ha.a1, hf.f1, by decide⟩)\nsimp [Barred, h]",
    "doctrines_used": [
     "wrong_period"
    ],

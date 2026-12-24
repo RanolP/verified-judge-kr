@@ -36,7 +36,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.supplyPeriod = some 19932
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
-  have h : WrongPeriod w := Or.inr ⟨_, _, ha.a1, hf.f1, by decide⟩
+  have h : WrongPeriod w := Or.inr (Or.inl ⟨_, _, ha.a1, hf.f1, by decide⟩)
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
