@@ -91,8 +91,8 @@ structure World where
   increaseWithinThreeYears : Option Bool  -- 증액경정이 법정신고기한부터 3년 안에 있었다
   increaseAmount : Option Nat        -- 증액경정이 더한 세액
   reductionAmount : Option Nat       -- 그 증액분에서 감액한 세액
-  firstHolders : List String         -- 앞선 징수처분의 대상 지분(귀속자)
-  secondHolders : List String        -- 뒤의 징수처분의 대상 지분(귀속자)
+  firstShares : List String          -- 양도 주식 가운데 앞선 징수처분이 고지 대상으로 삼은 부분
+  secondShares : List String         -- 뒤의 징수처분이 고지 대상으로 삼은 부분
   -- 사업양수
   comprehensiveTransfer : Option Bool  -- 사업에 관한 권리와 의무를 포괄하여 양수
   transferredOn : Option Date          -- 사업 양도일
@@ -163,8 +163,8 @@ def World.base : World where
   increaseWithinThreeYears := none
   increaseAmount := none
   reductionAmount := none
-  firstHolders := []
-  secondHolders := []
+  firstShares := []
+  secondShares := []
   comprehensiveTransfer := none
   transferredOn := none
   returnFiledOn := none
@@ -334,7 +334,7 @@ def EarlierIncreaseStillCollectable (w : World) : Prop :=
 
 /-- [법리] 대상 지분이 겹치지 않는 징수처분은 납세의무 단위가 다른 별개의 처분이라 흡수 법리가 적용되지 않는다(2011두7311). -/
 def SeparateUnits (w : World) : Prop :=
-  w.firstHolders ≠ [] ∧ w.secondHolders ≠ [] ∧ ∀ h ∈ w.secondHolders, h ∉ w.firstHolders
+  w.firstShares ≠ [] ∧ w.secondShares ≠ [] ∧ ∀ h ∈ w.secondShares, h ∉ w.firstShares
 
 /-! ### 당초 세액을 더 다툴 수 있는가 -/
 

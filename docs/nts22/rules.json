@@ -37,10 +37,12 @@
    "¬ TransfereeLiable w .surcharge",
    "CapitalGainsTaxInapplicable w",
    "OriginalCancellable w",
-   "SeparateUnits w",
    "¬ ProvisionallyAccrued w"
   ],
-  "undetermined": []
+  "undetermined": [],
+  "notAbsorbed": [
+   "SeparateUnits w"
+  ]
  },
  "weak_goals": [
   "NotRetroactive w",
@@ -65,7 +67,8 @@
  "conclusion_ko": {
   "lawful": "납세자의 주장을 배척한다",
   "unlawful": "납세자의 주장을 받아들인다",
-  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "notAbsorbed": "두 처분은 별개라 앞 처분이 뒤 처분에 흡수되지 않는다"
  },
  "whole_text_fields": [],
  "evaluative": [
