@@ -59,6 +59,8 @@ structure World where
   recipient : Recipient
   -- 증여·귀속
   illegalPoliticalMoney : Prop -- 정치자금법에 따르지 않은 정치자금을 기부받음
+  graveBetrayal : Prop        -- 납세자의 심한 배신행위(신의칙 적용 요건, 판단)
+  contributionUnsettled : Prop -- 공동신축 건물의 건축비 실제 출자액이 확정되지 않음
   freeTitle : Prop           -- 타인의 재산이 대가 없이 수증자 명의로 이전됨(증여 원인 등기·명의개서 등)
   othersMoneyDeposited : Prop -- 타인의 자금이 수증자 명의 예금계좌로 입금됨
   spousePropertyMoved : Prop -- 배우자 일방의 특유재산(혼인 중 그 명의로 취득)이 상대방에게 대가 없이 이전됨
@@ -126,8 +128,9 @@ def CivilGift (w : World) : Prop :=
 /-- [법리] 증여가 무효이거나 애초에 증여가 아닌 취득. -/
 def NoEffectiveGift (w : World) : Prop :=
   (w.parentIsCounterparty ∧ ¬ w.specialRepresentative) ∨  -- 민법 §921 위반 무효(2010두27189)
-  w.saleWithoutPermit ∨                                    -- 95누18383
-  w.fromCoheirDivision                                     -- 2000두9731
+  (w.saleWithoutPermit ∧ ¬ w.graveBetrayal) ∨             -- 95누18383: 심한 배신행위면 신의칙으로 주장 불허
+  w.fromCoheirDivision ∨                                   -- 2000두9731
+  w.contributionUnsettled                                  -- 공동신축 건축비 출자액 미확정(96누5032)
 
 /-- 법 §4⑦(2013 이전): 법인으로 보는 단체만 비영리법인으로 본다. 그 밖의 단체는 납세의무자가 아니다
 ([법리] 2012두14897). 2014.1.1. 이후는 §4의2⑦이 거주자·비거주자로 본다. -/
@@ -217,7 +220,7 @@ def NotChargeable (w : World) : Prop :=
   NotTaxpayer w ∨ NoEffectiveGift w ∨ (w.grounds ≠ [] ∧ ∀ g, g ∈ w.grounds → ¬ Holds w g)
 
 def World.base : World :=
-  { illegalPoliticalMoney := False, taxDate := 0, grounds := [], deal := .other, recipient := .individual,
+  { illegalPoliticalMoney := False, graveBetrayal := False, contributionUnsettled := False, taxDate := 0, grounds := [], deal := .other, recipient := .individual,
     freeTitle := False, othersMoneyDeposited := False, spousePropertyMoved := False,
     presumptionRebutted := False, giftContractOnly := False, fromCoheirDivision := False,
     parentIsCounterparty := False, specialRepresentative := False, saleWithoutPermit := False,
