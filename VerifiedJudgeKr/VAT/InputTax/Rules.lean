@@ -50,6 +50,8 @@ structure World where
   lawBefore : Option Nat          -- 적용 법률이 '법률 제N호로 개정되기 전의 것'이면 N
   usedFor : List Use
   landWork : List LandWork
+  landValueRaised : Option Bool  -- 지출한 공사로 토지의 가격이 올랐는가
+  usesOtherMainlyUses : Option Bool -- 법인이 직접 쓰지 않고 다른 사람이 주로 쓰는 물건의 유지·관리·사용 지출인가
   zeroRatedSales : Option Bool   -- 매입한 것을 영세율 매출(수출 등)에 썼는가
   upstreamFraud : Option Bool    -- 앞 단계에 매출세액을 내지 않고 폐업한 부정거래가 있었는가
   -- 평가적 원시 술어(법원의 판단으로만 정해진다)
@@ -60,14 +62,11 @@ structure World where
 def World.base : World :=
   { supplyYear := none, supplyPeriod := none, issuedPeriod := none, issuedAfterPeriod := none,
     supplied := none, invoiceReceived := none, differs := [], byMistake := none, vatCharged := none,
-    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, usedFor := [], landWork := [],
+    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, usedFor := [], landWork := [], landValueRaised := none, usesOtherMainlyUses := none,
     zeroRatedSales := none, upstreamFraud := none,
     confirmed := False, unawareNoFault := False, knewOrGross := False }
 
 /-! ## 불공제 사유 -/
-
-/-- 착오 기재 예외(구 시행령 제60조 제2항 제2호)가 적용될 수 없다: 착오가 아니거나 거래사실이 확인되지 않는다. -/
-def MistakeRefuted (w : World) : Prop := w.byMistake = some false ∨ ¬ w.confirmed
 
 /-- [법리] 2002두5771 전원합의체: 실제 작성일이 속하는 과세기간이 거래시기의 과세기간과 다른 세금계산서의
 매입세액은, 작성일자를 공급시기로 소급해 적고 거래사실이 확인되어도 공제하지 않는다. -/
@@ -83,9 +82,10 @@ def NoInvoice (w : World) : Prop := w.invoiceReceived = some false
 /-- [법리] 명의위장: 공급받는 자가 선의·무과실이라는 특별한 사정이 없으면 공제하지 않는다(2002두2277). -/
 def FalseSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ ¬ w.unawareNoFault
 
-/-- 구법 제17조 제2항 제1호의2: 공급받는 자·공급가액·등록번호가 사실과 다르고 착오 예외가 없음. -/
+/-- 구법 제17조 제2항 제1호의2 본문: 공급받는 자·공급가액·등록번호가 사실과 다름. 단서(착오 기재 등)는
+`Excused`로 따로 둔다. 단서가 다툼인 쟁점에서는 이 본문만으로 증명하지 않는다. -/
 def FalseItem (w : World) : Prop :=
-  (Item.recipient ∈ w.differs ∨ Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs) ∧ MistakeRefuted w
+  Item.recipient ∈ w.differs ∨ Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs
 
 /-- 거래징수된 부가가치세가 없으면 매입세액이 없다(구법 제17조 제1항). -/
 def NoVat (w : World) : Prop := w.vatCharged = some false
@@ -104,10 +104,16 @@ def PreRegistration (w : World) : Prop :=
 그 전의 비과세사업은 [법리] 2004두13288. -/
 def ExemptUse (w : World) : Prop := Use.exempt ∈ w.usedFor ∨ Use.nonTaxable ∈ w.usedFor
 
-/-- 구법 제17조 제2항 제4호 후단(토지 관련 매입세액). 1994. 1. 1.부터(법률 제4663호). -/
+/-- 구법 제17조 제2항 제4호 후단(토지 관련 매입세액). 1994. 1. 1.부터(법률 제4663호).
+`lawBefore = 5585`(1998. 12. 28. 개정 전의 법)는 판결이 그 버전의 제4호를 적용한 경우다.
+[법리] 98두15290: 자본적 지출은 토지의 가치를 현실적으로 증가시키는 비용이다. -/
 def LandCost (w : World) : Prop :=
-  (∃ y, w.supplyYear = some y ∧ 1994 ≤ y) ∧
-    (LandWork.formation ∈ w.landWork ∨ LandWork.demolishForLand ∈ w.landWork)
+  ((∃ y, w.supplyYear = some y ∧ 1994 ≤ y) ∨ w.lawBefore = some 5585) ∧
+    (LandWork.formation ∈ w.landWork ∨ LandWork.demolishForLand ∈ w.landWork ∨ w.landValueRaised = some true)
+
+/-- 구법 제17조 제2항 제2호(사업과 직접 관련이 없는 지출), 구 시행령 제60조 제3항이 따르는
+구 법인세법 시행령 제50조 제1호: 다른 사람이 주로 쓰는 물건의 유지비·관리비·사용료. -/
+def OtherUsersExpense (w : World) : Prop := w.usesOtherMainlyUses = some true
 
 /-- [법리] 2009두13474 전원합의체: 앞 단계 부정거래를 알았거나 중대한 과실로 몰랐던 수출업자는
 신의칙상 매입세액 공제·환급을 구할 수 없다. -/
@@ -117,7 +123,7 @@ def ChainBar (w : World) : Prop :=
 /-- 불공제 사유 가운데 하나가 있다. -/
 def Barred (w : World) : Prop :=
   NoSupply w ∨ NoInvoice w ∨ WrongPeriod w ∨ FalseSupplier w ∨ FalseItem w ∨ NoVat w ∨ NoDeemedProof w ∨
-    PreRegistration w ∨ ExemptUse w ∨ LandCost w ∨ ChainBar w
+    PreRegistration w ∨ ExemptUse w ∨ LandCost w ∨ OtherUsersExpense w ∨ ChainBar w
 
 /-! ## 단서(불공제의 예외) -/
 
