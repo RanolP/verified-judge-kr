@@ -85,24 +85,21 @@
      "quote": "금융기관이 제공하는 복권판매대행용역"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "prop": "¬ w.necessarilyIncidental",
-     "src": "s7",
-     "quote": "그에 필수적으로 부수되는 것으로 볼 수 없어"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "coreBank"
    ],
    "model": "activity := .lotterySalesAgency",
-   "status": "proved",
-   "goal": "¬ CoreFinance w ∧ ¬ w.necessarilyIncidental",
-   "proof": "exact ⟨by simp [CoreFinance, hf.f1], ha.a1⟩",
+   "status": "unproved",
    "same_case_doctrine": [
     "coreBank"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "복권판매대행이 은행업에 필수적으로 부수하는지가 다툼의 절반이고, 그 판단 하나가 목표의 '부수가 아니다' 부분 그대로다. 필수적 부수를 원자 사실에서 정하는 기준이 없다.",
+   "partial": {
+    "goal": "¬ w.necessarilyIncidental → ¬ CoreFinance w ∧ ¬ w.necessarilyIncidental",
+    "proof": "intro h\nexact ⟨by simp [CoreFinance, hf.f1], h⟩"
+   }
   }
  ]
 }

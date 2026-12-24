@@ -177,21 +177,18 @@
      "quote": "아무런 이익을 남기지 않고 국가가 정하여 준 실비기준으로 위 각 공익사업을 수행하여 왔고"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "prop": "w.purpose = some .generalPublic",
-     "src": "s13",
-     "quote": "농지개량이라는 공익을 목적으로 하는 원고 법인"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
-   "model": "authorityApproved := true\nforOwnPurpose := true\natCost := true\npurpose := some .generalPublic",
-   "status": "proved",
-   "goal": "Exempt w",
-   "proof": "have h : PublicOrgExempt w := ⟨hf.f1, ha.a1, hf.f2, Or.inr (Or.inl hf.f3)⟩\nsimp [Exempt, MainExempt, h]",
+   "model": "authorityApproved := true\nforOwnPurpose := true\natCost := true",
+   "status": "unproved",
    "note": "시행령은 '주무관청에 등록된' 단체를 말한다. 판결은 허가·설립등기만 말한다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "공익을 목적으로 하는 단체인지가 평가 요소인데, 그 말을 직접 하는 구절은 '…이라는 공익을 목적으로 하는 단체가 … 면세대상'이라는 결론 문장뿐이다. 정관의 사업목적 사실(회원조합의 이익증진 포함)에서 공익 여부를 정하는 기준이 없다.",
+   "partial": {
+    "goal": "w.purpose = some .generalPublic → Exempt w",
+    "proof": "intro hp\nhave h : PublicOrgExempt w := ⟨hf.f1, hp, hf.f2, Or.inr (Or.inl hf.f3)⟩\nsimp [Exempt, MainExempt, h]"
+   }
   }
  ]
 }

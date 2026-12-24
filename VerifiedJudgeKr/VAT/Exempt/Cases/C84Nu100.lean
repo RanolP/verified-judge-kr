@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 면세 대상이다
 [s16] 원문: "원심조치는 정당하다 할 것이고"
+
+**미증명** (rule_gap): 공익을 목적으로 하는 단체인지가 평가 요소인데, 그 말을 직접 하는 구절은 '…이라는 공익을 목적으로 하는 단체가 … 면세대상'이라는 결론 문장뿐이다. 정관의 사업목적 사실(회원조합의 이익증진 포함)에서 공익 여부를 정하는 기준이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,27 +34,23 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "아무런 이익을 남기지 않고 국가가 정하여 준 실비기준으로 위 각 공익사업을 수행하여 왔고" -/
   f3 : w.atCost = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "농지개량이라는 공익을 목적으로 하는 원고 법인" -/
-  a1 : w.purpose = some .generalPublic
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
-  have h : PublicOrgExempt w := ⟨hf.f1, ha.a1, hf.f2, Or.inr (Or.inl hf.f3)⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.purpose = some .generalPublic → Exempt w := by
+  intro hp
+  have h : PublicOrgExempt w := ⟨hf.f1, hp, hf.f2, Or.inr (Or.inl hf.f3)⟩
   simp [Exempt, MainExempt, h]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     authorityApproved := true
     forOwnPurpose := true
-    atCost := true
-    purpose := some .generalPublic }
+    atCost := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
