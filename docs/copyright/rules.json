@@ -10,7 +10,8 @@
   "infringe": [
    "Infringes w",
    "UnlawfulAct w",
-   "Infringes w ∧ CanAssert w"
+   "Infringes w ∧ CanAssert w",
+   "Infringes w ∧ TemporaryCopyExemptionInapplicable w"
   ],
   "noInfringe": [
    "NotInfringes w"
@@ -157,7 +158,9 @@
   "accessOpportunity",
   "copyMadeWithHolderPermission",
   "ramCopyHasOwnEconomicValue",
-  "licensePremisedOnProtection"
+  "licensePremisedOnProtection",
+  "ramCopyHasIndependentValueHere",
+  "manageControlFeasible"
  ],
  "rule_predicates": [
   "AidingOffense",
@@ -195,6 +198,7 @@
   "RecordExemptionInapplicable",
   "Reliance",
   "SimilarByPhotographing",
+  "TemporaryCopyExemptionInapplicable",
   "UnlawfulAct",
   "Unpermitted",
   "Unprotected",
@@ -425,6 +429,24 @@
    "text": "인증 전제의 허락은 무력화 장치 이용에 미치지 않는다",
    "sources": [
     "2015도3352"
+   ]
+  },
+  "sculpture_copy": {
+   "text": "도안을 입체 조형물로 만드는 것은 복제다",
+   "sources": [
+    "2016도15974"
+   ]
+  },
+  "temp_copy_value": {
+   "text": "일시적 복제가 독립한 경제적 가치를 가지면 면책되지 않는다",
+   "sources": [
+    "2016다20916"
+   ]
+  },
+  "osp_specific_notice": {
+   "text": "구체적 삭제 요구·관리통제 가능성이 없으면 삭제의무가 없다",
+   "sources": [
+    "2016다271608"
    ]
   }
  },

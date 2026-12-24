@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "두 소설의 주제와 주변인물의 특성 및 일부 명칭 등의 표현에 유사성이 있는 점" -/
-  f1 : w.similarThemeNamesToPrior
+  f1 : w.similarityShownForReliance
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -43,7 +43,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Reliance w 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    similarThemeNamesToPrior := True
+    similarityShownForReliance := True
     accessOpportunity := True }
 
 theorem consistent : Findings model ∧ Assessments model := by

@@ -132,7 +132,7 @@
      "name": "f1",
      "src": "s12",
      "quote": "두 소설의 주제와 주변인물의 특성 및 일부 명칭 등의 표현에 유사성이 있는 점",
-     "prop": "w.similarThemeNamesToPrior",
+     "prop": "w.similarityShownForReliance",
      "note": "원심 인정. [s13]에서 수긍. 의거 판단에는 비보호 표현의 유사도 참작된다([s11])."
     }
    ],
@@ -145,7 +145,7 @@
      "note": "원심 판단. [s13]에서 수긍. 근거 사실(작품의 인지도, 같은 사이트 활동, 데뷔작을 읽음)은 같은 문장."
     }
    ],
-   "model": "similarThemeNamesToPrior := True\naccessOpportunity := True",
+   "model": "similarityShownForReliance := True\naccessOpportunity := True",
    "status": "proved",
    "goal": "Reliance w",
    "proof": "exact .presumed ha.a1 hf.f1",

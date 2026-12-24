@@ -137,8 +137,8 @@ structure World where
   onlyLinksOnOperatedSite : Prop
   -- 두 사람이 따로 만들 생각이 아니라 하나의 글을 함께 완성하려고 작업했다
   jointIntentOneWork : Prop
-  -- 두 저작물의 주제·주변인물의 특성·일부 명칭 표현에 유사성이 있다
-  similarThemeNamesToPrior : Prop
+  -- 두 저작물 사이에 유사성이 있다(의거 판단용. 보호받지 못하는 표현의 유사도 든다)
+  similarityShownForReliance : Prop
   -- 먼저 쓴 사람에게는 자기 창작으로 하나의 완결된 저작물을 만들려는 의사만 있었다
   priorAuthorMeantOwnCompleteWork : Prop
   -- 허락받아 설치한 프로그램을 약관의 사용 방법·조건을 어겨 썼다
@@ -149,6 +149,18 @@ structure World where
   madeInfringingCopyHimself : Prop
   -- 인증 보호조치를 무력화하는 장치를 써서 곡이 재생되게 했다
   usedCircumventionDevice : Prop
+  -- 프로그램이 실행되어 램에 일시적으로 복제된다(문제 된 이용이 그 복제다)
+  ramCopyMadeByRunning : Prop
+  -- 약정한 최대 수를 넘는 복제가 생기게 한다
+  copiesExceedLicensedMaximum : Prop
+  -- 라이선스 계약에 최대 수를 넘는 일시적 복제를 허락하는 내용이 없다
+  licenseSilentOnExcess : Prop
+  -- 도안을 따라 입체 조형물을 만들었다
+  madeSculptureFromDrawing : Prop
+  -- 게시물은 회원이 올린 것이고 피고는 게시공간을 제공했다
+  onlyHostedMemberPosts : Prop
+  -- 삭제 요청에 게시물의 주소(URL)나 제목이 특정되지 않았다
+  takedownRequestUnspecific : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -200,6 +212,10 @@ structure World where
   ramCopyHasOwnEconomicValue : Prop
   -- 받은 공연 허락은 보호조치를 통한 인증을 전제로 한 것이다
   licensePremisedOnProtection : Prop
+  -- 추가로 남는 일시적 복제가 불가피하게 따르는 것이 아니고 독립한 경제적 가치를 가진다
+  ramCopyHasIndependentValueHere : Prop
+  -- 그 게시물을 기술적·경제적으로 관리·통제할 수 있었다
+  manageControlFeasible : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -281,7 +297,7 @@ def World.base : World where
   onlyIncidentalInclusion := False
   onlyLinksOnOperatedSite := False
   jointIntentOneWork := False
-  similarThemeNamesToPrior := False
+  similarityShownForReliance := False
   bothContributedExpression := False
   contributionsInseparable := False
   accessOpportunity := False
@@ -293,6 +309,14 @@ def World.base : World where
   copyMadeWithHolderPermission := False
   ramCopyHasOwnEconomicValue := False
   licensePremisedOnProtection := False
+  ramCopyMadeByRunning := False
+  copiesExceedLicensedMaximum := False
+  licenseSilentOnExcess := False
+  madeSculptureFromDrawing := False
+  onlyHostedMemberPosts := False
+  takedownRequestUnspecific := False
+  ramCopyHasIndependentValueHere := False
+  manageControlFeasible := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -358,6 +382,10 @@ inductive Uses (w : World) : Prop
   | shopScreening : w.playedToCustomersInShop → Uses w
   /-- 제품 제조에 저작물을 담는 것은 복제다(제2조, 제16조). -/
   | mediaProducts : w.madeIntoMediaProducts → Uses w
+  /-- 램에 일시적으로 고정하는 것도 복제다(제2조 제22호). -/
+  | temporaryRam : w.ramCopyMadeByRunning → Uses w
+  /-- 도안·도면의 저작물을 입체 조형물로 다시 제작하는 것은 복제다(제2조 제22호, 2016도15974). -/
+  | sculpture : w.madeSculptureFromDrawing → Uses w
 
 /-! ## 허락 -/
 
@@ -378,6 +406,8 @@ inductive Unpermitted (w : World) : Prop
       Unpermitted w
   /-- [법리] 보호조치를 통한 인증을 전제로 한 허락은 무력화 장치를 쓴 이용에는 미치지 않는다(2015도3352). -/
   | circumvented : w.licensePremisedOnProtection → w.usedCircumventionDevice → Unpermitted w
+  /-- 허락받은 범위(최대 동시사용자 수)를 넘는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916). -/
+  | beyondCount : w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess → Unpermitted w
 
 /-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
 
@@ -438,6 +468,8 @@ inductive NoUse (w : World) : Prop
   | notShownStored : w.storedThumbAndAddressOnly → ¬ w.serverStorageProven → NoUse w
   /-- [법리] 링크는 복제·전송이 아니므로(2008다77405), 링크 대상 사이트 운영자에게 별도의 이용행위는 없다. -/
   | linkTarget : w.onlyTargetOfUserLinks → NoUse w
+  /-- 회원이 올린 게시물에 대해 공간을 제공한 사업자는 직접 이용자가 아니다. -/
+  | hostOnly : w.onlyHostedMemberPosts → NoUse w
 
 /-! ## 온라인서비스제공자의 삭제·차단의무 -/
 
@@ -445,6 +477,9 @@ inductive NoTakedownDuty (w : World) : Prop
   /-- [법리] 삭제·차단의무는 게시물의 불법성이 명백하고, 삭제 요구를 받았거나 게시 사정을 인식했거나 인식할 수 있었음이
   외관상 명백하며, 관리·통제가 가능해야 생긴다(2008다53812 전원합의체, 2009다4343). 앞의 두 요건이 없는 경우. -/
   | notApparent : ¬ w.infringementEasilyKnown → ¬ w.postingAwarenessApparent → NoTakedownDuty w
+  /-- [법리] 구체적·개별적 삭제 요구를 받지 않았거나 관리·통제를 할 수 없으면 특별한 사정이 없는 한 삭제·차단의무가
+  없다(2016다271608, 2009다4343). 여기서는 두 사정이 다 있는 경우만 둔다. 특별한 사정의 예외는 두지 않았다. -/
+  | unspecifiedAndUncontrollable : w.takedownRequestUnspecific → ¬ w.manageControlFeasible → NoTakedownDuty w
 
 /-! ## 형사: 행위자가 누구인가 -/
 
@@ -532,7 +567,7 @@ inductive JointAuthors (w : World) : Prop
 
 inductive Reliance (w : World) : Prop
   /-- [법리] 접근가능성과 유사성이 인정되면 의거관계가 추정된다(2013다14378, 2012다55068). 반증은 다루지 않는다. -/
-  | presumed : w.accessOpportunity → w.similarThemeNamesToPrior → Reliance w
+  | presumed : w.accessOpportunity → w.similarityShownForReliance → Reliance w
 
 /-! ## 공동저작 부정, 취득 간주침해의 부정 -/
 
@@ -543,6 +578,12 @@ inductive NotJointWork (w : World) : Prop
 inductive NotAcquiredCopyUse (w : World) : Prop
   /-- [법리] 침해 프로그램을 만든 사람은 그 복제물을 '취득한 자'가 아니다(2015도1877, 구 컴퓨터프로그램 보호법 제29조 제4항 제2호). -/
   | maker : w.madeInfringingCopyHimself → NotAcquiredCopyUse w
+
+/-! ## 일시적 복제 면책의 배제 -/
+
+inductive TemporaryCopyExemptionInapplicable (w : World) : Prop
+  /-- [법리] 일시적 복제 자체가 독립한 경제적 가치를 가지면 제35조의2의 면책 범위 밖이다(2015다1017, 2016다20916). -/
+  | independentValue : w.ramCopyHasIndependentValueHere → TemporaryCopyExemptionInapplicable w
 
 /-! ## 결론 -/
 
