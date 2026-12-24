@@ -320,7 +320,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "7년이 지난 부분이 어느 과세기간분인지, 그 신고기한(기산일)이 언제인지 말하는 인정사실 구절이 없다. '2011년 제1기부터 2018년 제1기까지'는 s16에서 지방국세청장이 통보한 과세자료의 내용으로만 나오고, 과세기간별 신고기한 날짜와 과세기간별 고지일(2021. 7. 22.인지 2021. 9. 6.인지)도 없다. 세법별 신고기한 계산은 규칙에 없다. 기간이 무신고 7년이고, 기산일이 2014. 7. 22. 이전이면 기간이 지난 뒤의 처분이라는 부분만 증명했다.",
+   "unproved_reason": "7년이 지난 부분이 어느 과세기간분인지, 그 신고기한(기산일)이 언제인지 말하는 인정사실 구절이 없다. '2011년 제1기부터 2018년 제1기까지'는 s16에서 지방국세청장이 통보한 과세자료의 내용으로만 나오고, 과세기간별 신고기한 날짜와 과세기간별 고지일(2021. 7. 22.인지 2021. 9. 6.인지)도 없다. 세법별 신고기한 계산은 규칙에 없다. 기간이 무신고 7년이고, 기산일이 2014. 7. 22. 이전이면 기간이 지난 뒤의 처분이라는 부분만 증명했다. (하급심 확인 후, 하급심 문장은 대장에 넣지 않았다) 과세기간별 처분일은 원심 a7·a11에 있고 원심 a134·a135는 7년 경과 여부를 판단하지만, 신고기한이나 기산일 날짜는 원심·제1심에도 없다.",
    "partial": {
     "goal": "∀ d, StartsOn w d → 19950101 ≤ d → d + 70000 ≤ 20210722 → Expired w",
     "proof": "have hnl : ¬ Long w := fun h => h.elim (not_fraudEvasion_of_no_act w ha.a1) (fun ⟨t, _, _, _, ht⟩ => by simp [hf.f1] at ht)\nhave hnf : NonFiling w := ⟨hf.f5, fun ⟨ht, _⟩ => by simp [hf.f1] at ht⟩\nintro d hs h95 hle\nrefine ⟨d, 7, hs, .nonFiling hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 (by simp [Plain, hf.f6]) hnl hnf, ?_⟩\ncases hf.f4 with\n| inl h => rw [h]; exact hle\n| inr h => rw [h]; exact Nat.le_trans hle (by decide)"
@@ -389,7 +389,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "기간 안이라고 본 부분이 어느 과세기간분인지, 그 신고기한(기산일)이 언제인지 말하는 인정사실 구절이 없다(2018년 제1기는 s16의 과세자료 통보 내용으로만 나온다). 법원이 이 부분이 기간 안이라고 직접 말한 문장도 없다. 무신고이므로 기산일부터 7년 안의 처분이면(기산일이 2014. 9. 7. 이후이면) 기간 안이라는 부분만 증명했다.",
+   "unproved_reason": "기간 안이라고 본 부분이 어느 과세기간분인지, 그 신고기한(기산일)이 언제인지 말하는 인정사실 구절이 없다(2018년 제1기는 s16의 과세자료 통보 내용으로만 나온다). 법원이 이 부분이 기간 안이라고 직접 말한 문장도 없다. 무신고이므로 기산일부터 7년 안의 처분이면(기산일이 2014. 9. 7. 이후이면) 기간 안이라는 부분만 증명했다. (하급심 확인 후, 하급심 문장은 대장에 넣지 않았다) 과세기간별 처분일은 원심 a7·a11에 있고 원심 a134·a135는 7년 경과 여부를 판단하지만, 신고기한이나 기산일 날짜는 원심·제1심에도 없다.",
    "partial": {
     "goal": "∀ d, StartsOn w d → 19950101 ≤ d → 20210906 < d + 70000 → Within w",
     "proof": "have hnf : NonFiling w := ⟨hf.f5, fun ⟨ht, _⟩ => by simp [hf.f1] at ht⟩\nintro d hs h95 hlt\nrefine within_of_seven w d hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 (by simp [Plain, hf.f6]) hnf ?_\ncases hf.f4 with\n| inl h => rw [h]; exact Nat.lt_trans (by decide) hlt\n| inr h => rw [h]; exact hlt"
