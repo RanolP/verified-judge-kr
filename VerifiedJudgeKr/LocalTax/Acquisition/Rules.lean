@@ -140,7 +140,7 @@ structure World where
   /-- 위탁자가 언제든 신탁재산을 회수·처분할 수 있다 -/
   trustorFreeRecall : Prop
   -- 비과세
-  /-- 주택조합의 조합원용 신탁재산(조합원이 취득한 것으로 보는 부분)이다 -/
+  /-- 원고가 주택조합이고 대상이 조합원용 부동산(조합원이 취득한 것으로 보는 부분)이다 -/
   memberShare : Prop
   /-- 국가 등에 귀속 또는 기부채납을 조건으로 취득한 부동산이다 -/
   donationConditioned : Prop
@@ -189,8 +189,9 @@ def Acquired (w : World) : Prop :=
 def NonTaxed (w : World) : Prop :=
   w.cause = .statutoryTrust ∧ ¬ w.memberShare ∨ w.cause = .partition
 
+/-- 주택조합의 조합원용 부동산은 조합원이 취득한 것으로 본다(제105조 제10항, 제7조 제8항). -/
 def PropertyLiable (w : World) : Prop :=
-  ¬ AlreadyAcquired w ∧ Acquired w ∧ ¬ Void w ∧ ¬ Undone w ∧ ¬ NonTaxed w ∧ ¬ w.donationConditioned
+  ¬ AlreadyAcquired w ∧ Acquired w ∧ ¬ Void w ∧ ¬ Undone w ∧ ¬ NonTaxed w ∧ ¬ w.donationConditioned ∧ ¬ w.memberShare
 
 /-! ## 건축·재개발 -/
 
