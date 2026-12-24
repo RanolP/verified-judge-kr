@@ -199,7 +199,9 @@
    "status": "proved",
    "goal": "¬ Shielded w",
    "proof": "refine not_shielded_of_states (s := .ireland) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)\nsimp [hf.f2]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "substance"
+   ]
   },
   {
    "id": "2016두42883-2",

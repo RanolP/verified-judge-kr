@@ -454,7 +454,10 @@
      "prop": "¬ w.excludedHolding"
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "beneficial_owner",
+    "treaty_resident"
+   ],
    "model": "asserted := .dividend\nclaimed := some .luxembourg\nrecipientState := some .luxembourg\ntaxedAs := .recipient\nliable := True\nobligedToPass := False\nexcludedHolding := False",
    "conclusion": {
     "src": "s44",
@@ -464,7 +467,10 @@
    "goal": "¬ Taxable .territorial w",
    "proof": "refine not_taxable_of_shield ⟨.luxembourg, hf.f2, ⟨Or.inl ⟨Or.inr hf.f4, hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1, ha.a3]",
    "note": "배당과 이자를 함께 다루는데 theorem은 배당으로 적었다. 거주자·수익적 소유자·지주회사 세 판단을 각각 assessments로 받았다. 지방소득세 부분(s68-74)은 규칙에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "beneficial_owner",
+    "treaty_resident"
+   ]
   }
  ]
 }
