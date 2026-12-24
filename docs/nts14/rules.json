@@ -15,7 +15,10 @@
    "BonusShareNotDeemedGift w",
    "NoOligopolyIncrease w",
    "TrusterNotTransferor w",
-   "NoIncreaseOverPeak w"
+   "NoIncreaseOverPeak w",
+   "ForgedShareholderNotLiable w",
+   "TitledNonSellerNotTransferor w",
+   "NoConsiderationNotTransfer w"
   ],
   "undetermined": []
  },
@@ -42,7 +45,10 @@
   "BonusShareNotDeemedGift",
   "NoOligopolyIncrease",
   "TrusterNotTransferor",
-  "NoIncreaseOverPeak"
+  "NoIncreaseOverPeak",
+  "ForgedShareholderNotLiable",
+  "TitledNonSellerNotTransferor",
+  "NoConsiderationNotTransfer"
  ],
  "doctrines": {
   "control": {
@@ -87,6 +93,18 @@
     "98두7084",
     "2012두10710"
    ]
+  },
+  "forged_shareholder": {
+   "text": "남이 몰래 주주로 꾸민 사람은 진정한 주주가 아니므로 주주로서의 세법상 부담을 지지 않는다",
+   "sources": [
+    "79누383"
+   ]
+  },
+  "nominal_transfer": {
+   "text": "귀속이 명목뿐이고 사실상 귀속자가 따로 있으면 명목상 귀속자에게 과세할 수 없다. 신탁자가 처분한 명의신탁 재산의 양도 주체는 신탁자다",
+   "sources": [
+    "80누545"
+   ]
   }
  },
  "statutes": [
@@ -106,6 +124,8 @@
    "article": "제78조 제2항 단서",
    "path": "legalize-kr kr/지방세법/시행령.md",
    "note": "2010. 1. 1. 대통령령 제21975호 개정 전"
-  }
+  },
+  "구 소득세법 §4③ 양도의 정의: legalize-kr kr/소득세법/법률.md, 1974-12-24 법률 02705 (commit 9ef59f77d0f64e91c1dda96913c34e2683fefe4b, sha256 1923f1454cc29cda239a76d6f5ad4959105bfad152cefecce60fea8ab437f064), 1978-12-05 법률 03098 (commit 2b9a883603bfff5557aa91caf7d9549b7317fd96, sha256 8892170e8a4507adafce86636dbc97105e900907db23d7f2fdfd31e87392c187)",
+  "구 소득세법 §7① 실질과세: 위 두 버전"
  ]
 }

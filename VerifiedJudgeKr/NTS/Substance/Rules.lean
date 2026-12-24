@@ -39,6 +39,9 @@ structure World where
   recoveredByLitigationLater : Bool := false -- 신탁자가 수탁자 상대 소송을 거쳐 상당한 시간 뒤에야 대가 상당액을 받았다
   peakPct100 : Option Nat := none            -- 직전 5년 안 최고 지분율(0.01% 단위)
   increasedPct100 : Option Nat := none       -- 증가한 뒤 지분율(0.01% 단위)
+  disposed : List Actor := []            -- 처분(매각·양도)을 실제 한 사람
+  listedWithoutConsent : List Actor := [] -- 남이 승낙 없이 임의로 명부에 올린 사람
+  noConsideration : Bool := false         -- 이전하면서 대가·이익을 받은 바 없다
   -- 평가적 원시 술어
   holderIncapable : Prop                  -- 명의자가 지배·관리할 능력이 없다
   behindControls : Prop                   -- 배후자가 지배권 등으로 실질적으로 지배·관리한다
@@ -83,5 +86,19 @@ def TrusterNotTransferor (w : World) : Prop :=
     늘지 않으면 과세하지 않는다. 지분율은 실질 주주권 행사 기준([법리] 2011두26046, `behindControls`). -/
 def NoIncreaseOverPeak (w : World) : Prop :=
   w.behindControls ∧ ∃ peak after, w.peakPct100 = some peak ∧ w.increasedPct100 = some after ∧ after ≤ peak
+
+/-- [법리] 79누383: 주주의 세법상 부담은 진정한 주주이기 때문이므로, 남이 몰래 주주로 꾸민 사람은 그 부담을 지지 않는다. -/
+def ForgedShareholderNotLiable (w : World) : Prop :=
+  .holder ∈ w.listedWithoutConsent
+
+/-- 국세기본법 §14① · 구 소득세법 §7① · [법리] 80누545: 명의자 이름의 양도라도 다른 사람이 처분하고 대가를 받았으면
+    명의자는 양도의 주체(납세의무자)가 아니다. -/
+def TitledNonSellerNotTransferor (w : World) : Prop :=
+  .holder ∈ w.titled ∧ .behind ∈ w.disposed ∧ .behind ∈ w.received
+
+/-- 구 소득세법(1974. 12. 24. 법률 제2705호 이후) §4③: "양도"는 자산이 유상으로 사실상 이전되는 것이다.
+    대가 없는 이전은 양도가 아니다. -/
+def NoConsiderationNotTransfer (w : World) : Prop :=
+  w.noConsideration = true
 
 end VJK.NTS.Substance

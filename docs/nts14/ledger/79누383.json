@@ -18,57 +18,57 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 황돈수",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상 고 인】 대구세무서장  소송수행자 이승주, 장용희, 박철우, 진수륭, 조상래",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원 판 결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "대구고등법원 1979.10.30. 선고 78구183 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고 소송수행자의 상고이유를 합쳐 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "어떤 사람이 주주의 자격에서 세법상의 부담을 지는 근거는 진정한 주주이기 까닭에서이니 만일 주주아닌 자가 몰래 딴 사람에 의하여 주주로 꾸며졌다면 진정한 주주라고 할수 없어 이런 사람이 어떤 법률상의 주주로서의 부담을 질 수는 없는 이치이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "이 사건에서 원판결이 적법히 인정한 사실이 원고는 원설시 이유대로 소외인이 바라는 바가 있어 원설시 회사의 주주 아닌 원고를 임의로 주주로 꾸몄다는 것이므로 원판결이 원고에게 한 피고의 본건 부과처분을 위법하여 취소한다고 판단하였음은 짐짓 옳고 거기에 소론 위법사유가 있다고 하기 어려워 논지는 모두 이유없어 일치한 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "대법관 이일규(재판장) 민문기 김용철",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -76,8 +76,32 @@
    "id": "79누383-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19800311, type := some .attribution, bySubstance := some false, gap := some true",
-   "old_note": "원고는 주주가 아님에도 소외인이 임의로 주주로 꾸민 것이라는 원심 인정사실에 따라, 진정한 주주가 아닌 원고에게 주주로서의 부담을 지울 수 없으므로 부과처분이 위법하다는 원심을 지지하였다."
+   "old_note": "원고는 주주가 아님에도 소외인이 임의로 주주로 꾸민 것이라는 원심 인정사실에 따라, 진정한 주주가 아닌 원고에게 주주로서의 부담을 지울 수 없으므로 부과처분이 위법하다는 원심을 지지하였다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s10",
+    "quote": "위법하여 취소한다고 판단하였음은"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "소외인이 바라는 바가 있어 원설시 회사의 주주 아닌 원고를 임의로 주주로 꾸몄다",
+     "prop": ".holder ∈ w.listedWithoutConsent"
+    }
+   ],
+   "assessments": [],
+   "model": "listedWithoutConsent := [.holder]",
+   "status": "proved",
+   "goal": "ForgedShareholderNotLiable w",
+   "proof": "exact hf.f1",
+   "doctrines_used": [
+    "forged_shareholder"
+   ],
+   "note": "같은 사건 법리(s9)로 증명. 인정 사실(임의로 주주로 꾸밈)이 법리의 요건과 거의 같아 내용은 얇다.",
+   "same_case_doctrine": [
+    "forged_shareholder"
+   ]
   }
  ]
 }
