@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "회사정리법에 따라 한일은행이 위 회사의 보전관리인으로 선임" -/
+  /-- [s8] 원문: "보전관리인이 선임된 1987.2.11. 이후로는" -/
   f1 : w.managementOrder = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ DividendAllowed w := by

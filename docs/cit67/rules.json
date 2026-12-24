@@ -11,7 +11,6 @@
    "Chargeable w",
    "ActualChargeable w",
    "Outflowed w ∧ ¬ w.retained",
-   "Representative w ∧ ¬ Excluded w",
    "ActiveRep w",
    "ReceiverRep w",
    "AmendmentRetentionBarred w",
@@ -20,15 +19,12 @@
    "Chargeable w ∧ ¬ RecoveryPremised w"
   ],
   "unlawful": [
-   "¬ Chargeable w",
-   "¬ Outflowed w",
    "NominalDebtRetention w",
    "DebtRetention w",
    "InKindRetention w",
    "RecoveryPremised w",
    "EmployeeRetention w",
    "CompanyUse w",
-   "BonusBarred w",
    "Excluded w",
    "¬ Representative w",
    "Voided w",
@@ -41,12 +37,16 @@
  },
  "weak_goals": [
   "Outflowed w ∧ ¬ w.retained",
-  "Representative w ∧ ¬ Excluded w",
   "ActiveRep w",
   "ReceiverRep w",
   "AmendmentRetentionBarred w",
   "EstimateAmountProper w",
-  "Outflowed w"
+  "Outflowed w",
+  "CompanyUse w",
+  "Excluded w",
+  "¬ DividendAllowed w",
+  "DeemingBarred w",
+  "¬ PersonalDisposalAllowed w"
  ],
  "conclusion_ko": {
   "lawful": "처분(과세)을 적법하다고 보았다",
@@ -84,7 +84,6 @@
   "Received",
   "Chargeable",
   "CompanyUse",
-  "BonusBarred",
   "ActualChargeable",
   "Voided",
   "AmendmentRetentionBarred",
@@ -191,13 +190,6 @@
    "text": "법인의 사업이나 채무 변제에 쓴 금액은 대표자 등에게 귀속된 것으로 과세할 수 없다",
    "sources": [
     "2003두1059"
-   ]
-  },
-  "bonus_officer": {
-   "text": "상여 처분은 임원·사용인에 대해서만 할 수 있다",
-   "sources": [
-    "90누7289",
-    "92누4987"
    ]
   },
   "actual_attribution": {

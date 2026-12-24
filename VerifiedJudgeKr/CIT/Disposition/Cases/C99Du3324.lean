@@ -61,10 +61,10 @@ namespace I3
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s19] 원문: "같은 취지의 원심판결은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: fake_expense, manager_misappropriation
+이 판결이 스스로 세운 법리로 증명함: manager_misappropriation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고들의 대주주이자 실질적인 경영자인 소외인" -/
   f1 : w.position = some .unregisteredManager
@@ -72,14 +72,12 @@ structure Findings (w : World) : Prop where
   f2 : w.performed = some true
   /-- [s15] 원문: "그 판시와 같은 금원을 횡령하여 그에게 귀속시킨 사실" -/
   f3 : w.gain = some .misappropriated
-  /-- [s11] 원문: "각 실물거래 없이 가공경비로 계상하거나 수입을 누락하여 결산하는 방법으로 사외 유출시켰음" -/
-  f4 : w.booking = some .fakeExpense
   /-- [s11] 원문: "소외인에게 상여로 귀속된 것으로 의제" -/
-  f5 : w.disposed = some .bonus
+  f4 : w.disposed = some .bonus
 
 theorem holding (w : World) (hf : Findings w) : Chargeable w := by
-  refine Or.inr ⟨?_, Or.inl ⟨hf.f5, Or.inl ⟨?_, ?_⟩⟩⟩
-  · simp [Outflowed, hf.f4]
+  refine Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩
+  · simp [Outflowed, Insider, hf.f1, hf.f2, hf.f3]
   · simp [Insider, hf.f1, hf.f2]
   · simp [Received, hf.f3]
 
@@ -91,11 +89,10 @@ def model : World :=
     position := some .unregisteredManager
     performed := some true
     gain := some .misappropriated
-    booking := some .fakeExpense
     disposed := some .bonus }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

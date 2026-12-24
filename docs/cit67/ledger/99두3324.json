@@ -253,12 +253,6 @@
     {
      "name": "f4",
      "src": "s11",
-     "quote": "각 실물거래 없이 가공경비로 계상하거나 수입을 누락하여 결산하는 방법으로 사외 유출시켰음",
-     "prop": "w.booking = some .fakeExpense"
-    },
-    {
-     "name": "f5",
-     "src": "s11",
      "quote": "소외인에게 상여로 귀속된 것으로 의제",
      "prop": "w.disposed = some .bonus"
     }
@@ -266,14 +260,12 @@
    "assessments": [],
    "goal": "Chargeable w",
    "doctrines_used": [
-    "manager_misappropriation",
-    "fake_expense"
+    "manager_misappropriation"
    ],
    "status": "proved",
-   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f5, Or.inl ⟨?_, ?_⟩⟩⟩\n· simp [Outflowed, hf.f4]\n· simp [Insider, hf.f1, hf.f2]\n· simp [Received, hf.f3]",
-   "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .misappropriated\nbooking := some .fakeExpense\ndisposed := some .bonus",
+   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩\n· simp [Outflowed, Insider, hf.f1, hf.f2, hf.f3]\n· simp [Insider, hf.f1, hf.f2]\n· simp [Received, hf.f3]",
+   "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .misappropriated\ndisposed := some .bonus",
    "same_case_doctrine": [
-    "fake_expense",
     "manager_misappropriation"
    ]
   }

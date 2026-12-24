@@ -103,44 +103,24 @@
    "old_expect": "lawful",
    "old_note": "원고가 해임 후에도 사실상 대표자로 법인을 경영하였으므로 귀속불분명 소득을 원고에게 상여로 처분한 것이 적법하다고 본 원심을 지지하였다.",
    "court_conclusion": "lawful",
-   "conclusion": {
-    "src": "s8",
-    "quote": "원고에게 상여금으로 지급된 것으로 소득처분한 것은 적법하다고 판단하고 있는바"
-   },
    "findings": [
     {
      "name": "f1",
      "src": "s8",
-     "quote": "매출하고도 장부에 기재하지 아니하여 매출을 누락시킨 것",
-     "prop": "w.booking = some .omittedSales"
-    },
-    {
-     "name": "f2",
-     "src": "s8",
      "quote": "공동대표이사로 취임한 후",
-     "prop": "w.position = some .registeredRep"
-    },
-    {
-     "name": "f3",
-     "src": "s8",
-     "quote": "상여금으로 지급된 것으로 소득처분",
-     "prop": "w.disposed = some .bonus"
+     "prop": "w.performed = some true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "그 귀속이 불분명하다 하여",
-     "prop": "w.unattributed"
-    }
-   ],
-   "goal": "Chargeable w",
+   "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inr ⟨ha.a1, Or.inl hf.f2⟩⟩⟩\nsimp [Outflowed, hf.f1]",
-   "model": "booking := some .omittedSales\nposition := some .registeredRep\ndisposed := some .bonus\nunattributed := True",
-   "note": "해임 뒤 사실상 대표자 부분은 쓰지 않았다. 매출누락 시점이 판결에 없어, 등기 공동대표 재직 중으로 읽은 것이다.",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "빠진 사실: 매출누락(재고 부족)이 일어난 시점과 그때 원고가 등기 대표이사였는지(취임 1985. 7. 10., 해임 1986. 3. 21.). 판결은 '사실상 대표자'라고 하는데 규칙은 사실상 지배만으로 대표자로 보지 않는다(2010두11108).",
+   "model": "performed := some true",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원고에게 상여금으로 지급된 것으로 소득처분한 것은 적법하다고 판단하고 있는바"
+   },
    "same_case_doctrine": []
   }
  ]

@@ -67,8 +67,6 @@ inductive Gain
   | freeAsset
   /-- 법인에 자산을 팔고 대금을 직접 받았다. -/
   | salePrice
-  /-- 가수금 거래의 상대방으로 계상되었다. -/
-  | creditedAsLender
   deriving Repr, DecidableEq
 
 /-- 금액이 쓰인 곳(사실). -/
@@ -159,7 +157,7 @@ def Insider (w : World) : Prop :=
 /-- 시행령 제106조 제1항 제1호(구 시행령 제94조의2 제1항 제1호)의 '사외에 유출된 것이 분명한 경우'.
 예외(`retained`, `NominalDebtRetention`, `RecoveryPremised`, `EmployeeRetention`)는 아래에 따로 둔다. -/
 def Outflowed (w : World) : Prop :=
-  -- [법리] 장부에 기재하지 않은 매출·수익, 가공비용은 사외유출로 본다 (omitted, fake_expense)
+  -- [법리] 장부에 기재하지 않은 매출·수익, 가공비용은 사외유출로 본다 (omitted_sales, omitted_borrowing, fake_expense, fake_input_vat)
   w.booking = some .omittedSales ∨ w.booking = some .omittedBorrowing ∨
   w.booking = some .fakeExpense ∨ w.booking = some .fakeInputVat ∨
   -- [법리] 반제할 가수금으로 계상한 매출누락액 (insider_credit), 내역 불명의 가공자산 (unexplained_asset)
@@ -241,9 +239,6 @@ def DeemingBarred (w : World) : Prop :=
 /-- [법리] 법인의 사업·채무에 쓴 금액은 귀속자에게 과세하지 않는다 (company_use). `Chargeable`의 예외다. -/
 def CompanyUse (w : World) : Prop := w.fundUse ≠ none
 
-/-- [법리] 상여 처분은 임원·사용인에게만 할 수 있다. 임원이 아닌 주주에게는 할 수 없다 (bonus_officer). -/
-def BonusBarred (w : World) : Prop :=
-  w.disposed = some .bonus ∧ w.position = some .shareholder
 
 /-- [법리] 현실귀속 과세: 법인 안 사람이 법인 수익을 자기 개인 용도로 쓰거나 빼돌려 가진 것은 근로소득이다
 (actual_attribution). 소득처분과 별개의 과세 근거다. 예외는 `CompanyUse`, `EmployeeRetention`. -/

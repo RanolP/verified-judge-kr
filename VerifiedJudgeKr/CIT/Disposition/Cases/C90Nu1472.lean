@@ -21,38 +21,22 @@ namespace I1
 
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s8] 원문: "원고에게 상여금으로 지급된 것으로 소득처분한 것은 적법하다고 판단하고 있는바"
+
+**미증명** (no_facts): 빠진 사실: 매출누락(재고 부족)이 일어난 시점과 그때 원고가 등기 대표이사였는지(취임 1985. 7. 10., 해임 1986. 3. 21.). 판결은 '사실상 대표자'라고 하는데 규칙은 사실상 지배만으로 대표자로 보지 않는다(2010두11108).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "매출하고도 장부에 기재하지 아니하여 매출을 누락시킨 것" -/
-  f1 : w.booking = some .omittedSales
   /-- [s8] 원문: "공동대표이사로 취임한 후" -/
-  f2 : w.position = some .registeredRep
-  /-- [s8] 원문: "상여금으로 지급된 것으로 소득처분" -/
-  f3 : w.disposed = some .bonus
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "그 귀속이 불분명하다 하여" -/
-  a1 : w.unattributed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Chargeable w := by
-  refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inr ⟨ha.a1, Or.inl hf.f2⟩⟩⟩
-  simp [Outflowed, hf.f1]
-
-#assert_no_extra_axioms holding
+  f1 : w.performed = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    booking := some .omittedSales
-    position := some .registeredRep
-    disposed := some .bonus
-    unattributed := True }
+    performed := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
