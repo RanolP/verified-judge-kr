@@ -82,10 +82,10 @@
    "set": "calibration",
    "old_expect": "unlawful",
    "old_note": "허위 매입세금계산서 매입액 중 2억 9,722만 원은 대응 미지급금 채무가 명목상 계상되어 있었다. 원심은 가공경비로 손금산입되었다는 사유만으로 사외유출로 보아 그 중 2억 5,575만 원을 대표이사 원고에 대한 인정상여로 처분하고 종합소득세를 부과한 처분을 적법하다 했으나, 대법원은 순자산 변화가 없어 다른 사정이 없는 한 사외유출이 아니라며 파기환송했다",
-   "court_conclusion": "unlawful",
+   "court_conclusion": "undetermined",
    "conclusion": {
-    "src": "s9",
-    "quote": "이 사건 비용 상당액이 사외로 유출된 것으로 볼 수는 없다"
+    "src": "s11",
+    "quote": "사건을 다시 심리·판단하게 하기 위하여"
    },
    "findings": [
     {
@@ -95,25 +95,17 @@
      "prop": "w.booking = some .fakeExpenseWithDebt"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "가공경비로 처리되어 손금산입되었다는 사유만으로 그 상당액이 사외로 유출되었다고 보고",
-     "prop": "¬ w.otherOutflowShown"
-    }
-   ],
-   "goal": "DebtRetention w",
+   "assessments": [],
    "doctrines_used": [
     "matching_debt"
    ],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
+   "status": "unproved",
    "model": "booking := some .fakeExpenseWithDebt",
-   "note": "a1: 처분 근거가 가공경비 처리뿐이었다는 판단. 환송심에서 다른 사정이 나올 수 있다.",
    "same_case_doctrine": [
     "matching_debt"
-   ]
+   ],
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "법리는 \"사외유출을 인정할 만한 다른 사정이 없다면\"이라는 조건부이고, 다른 사정의 유무는 환송심에 남았다. 이전 판단 전제는 원심 판단을 설명한 문장에 붙어 있었다."
   }
  ]
 }

@@ -100,22 +100,15 @@
      "prop": "w.booking = some .insiderCredit"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "이 사건 원천징수 갑종근로소득세 납부의무에 아무런 영향을 미칠 수 없는 것",
-     "prop": "¬ w.retained"
-    }
-   ],
-   "goal": "Outflowed w ∧ ¬ w.retained",
+   "assessments": [],
+   "goal": "Outflowed w",
    "doctrines_used": [
     "insider_credit"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Outflowed, hf.f1]",
+   "proof": "simp [Outflowed, hf.f1]",
    "model": "booking := some .insiderCredit",
-   "note": "a1: 원심이 든 사정(사업 사용·사후 상계)이 특별사정이 못 된다는 판단.",
+   "note": "약한 목표. 가수금 계상 누락액이 유출인지라는 다툼에 insider_credit 법리로 답한다. 이전의 ¬retained 결합은 법원의 결론을 전제로 받은 것이어서 뺐다.",
    "same_case_doctrine": [
     "insider_credit"
    ]

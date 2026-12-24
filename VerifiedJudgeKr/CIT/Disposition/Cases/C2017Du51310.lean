@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s22] 원문: "원심의 이러한 판단은 정당하고"
+
+**미증명** (other): 다툼은 담합사례금 차액이 사외유출이 아닌지(특별한 사정)다. 유일한 판단 전제 ¬retained가 그 결론이고(원심의 증거판단), Outflowed는 예외 없이 매출누락만으로 성립한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -32,12 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "담합사례금 명목으로만 이용하였다는 점을 입증할 객관적 자료가 없는 점" -/
   a1 : ¬ w.retained
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Outflowed w ∧ ¬ w.retained := by
-  refine ⟨?_, ha.a1⟩
-  simp [Outflowed, hf.f1]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

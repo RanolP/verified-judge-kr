@@ -107,10 +107,10 @@
    "set": "holdout",
    "old_expect": "lawful",
    "old_note": "부외부채 원금 상당 현금은 법인에 들어온 수익으로서 장부에 기재되지 않은 이상 사외유출된 것이고 귀속이 불분명하면 대표자 상여로 처분할 수 있다며 원심의 이 부분을 파기하였다.",
-   "court_conclusion": "lawful",
+   "court_conclusion": "undetermined",
    "conclusion": {
-    "src": "s11",
-    "quote": "법인의 수익으로서 장부에 기장되지 아니한 금액은 특별한 사정이 없는 한 사외로 유출된 것으로 보는 것이 타당하므로"
+    "src": "s13",
+    "quote": "익금산입에 관한 법리오해와 심리미진 및 증거가치판단 잘못"
    },
    "findings": [
     {
@@ -120,24 +120,17 @@
      "prop": "w.booking = some .omittedBorrowing"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "위 증인들의 증언내용은 위 사채원금이 위 소외 회사의 시설투자비, 개발비와 운영자금 일부로 쓰여졌다고 막연하게 진술하고 있음에 지나지 않을 뿐 아니라",
-     "prop": "¬ w.retained"
-    }
-   ],
-   "goal": "Outflowed w ∧ ¬ w.retained",
+   "assessments": [],
    "doctrines_used": [
     "omitted_borrowing"
    ],
-   "status": "proved",
-   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Outflowed, hf.f1]",
+   "status": "unproved",
    "model": "booking := some .omittedBorrowing",
    "same_case_doctrine": [
     "omitted_borrowing"
-   ]
+   ],
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "부외차입 현금이 법인 사업(개발비·운영자금)에 쓰였는지를 증거가치판단 잘못·심리미진으로 환송했다. 특별한 사정의 부존재는 확정되지 않았다."
   }
  ]
 }

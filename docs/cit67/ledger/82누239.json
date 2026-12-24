@@ -85,23 +85,15 @@
      "prop": "w.booking = some .insiderCredit"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "상계 대체처리하여 위 가수금 상당의 가공부채가 소멸됨",
-     "prop": "w.nominalDebt"
-    }
-   ],
-   "goal": "NominalDebtRetention w",
+   "assessments": [],
    "doctrines_used": [
     "insider_credit"
    ],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
-   "model": "booking := some .insiderCredit\nnominalDebt := True",
-   "note": "a1: 판결의 '가공부채'·무변제 상계를 2000두3726의 '명목만의 가공채무'로 읽었다. 사람 확인 필요.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "booking := some .insiderCredit",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "그 가수금·무변제 상계가 명목만의 가공채무라는 법원의 판단 문장이 없고, 장부 처리 사실에서 끌어내는 규칙도 없다. 이전 판단 전제는 사실 구절에 붙어 있었고, 목표는 그 전제와 장부 처리의 결합이라 순환이었다."
   }
  ]
 }

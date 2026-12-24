@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s17] 원문: "곧바로 그 인출금 상당액이 사외유출되었다고 보아야 할 것이며"
 
-이 판결이 스스로 세운 법리로 증명함: manager_misappropriation
+**미증명** (rule_gap): 경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이다. 지분율·묵인·고소 같은 원자 사실에서 끌어내는 규칙이 없고, willIdentified를 전제로 받으면 순환이다. 상여 본문 요건(Chargeable)만으로는 다툼 없이 성립한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -39,13 +39,11 @@ structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "소외 1과 원고의 의사를 동일시할 수 있었다고 보여지고" -/
   a1 : w.willIdentified
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Chargeable w ∧ ¬ RecoveryPremised w := by
-  refine ⟨Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inl ⟨?_, ?_⟩⟩⟩, fun h => h.2 ha.a1⟩
-  · simp [Outflowed, Insider, hf.f1, hf.f2]
-  · simp [Insider, hf.f1]
-  · simp [Received, hf.f2]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Outflowed w ∧ Insider w := by
+  refine ⟨?_, ?_⟩ <;> simp [Outflowed, Insider, hf.f1, hf.f2]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

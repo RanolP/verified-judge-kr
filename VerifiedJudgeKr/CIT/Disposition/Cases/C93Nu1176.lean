@@ -21,13 +21,11 @@ namespace I1
 
 법원의 결론: 처분(과세)을 위법하다고 보았다
 [s9] 원문: "원심의 위와 같은 판단도 정당하며"
-
-이 판결이 스스로 세운 법리로 증명함: nominal_representative
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "실질적으로 직무대행자로서의 권한을 행사하지 못하였으므로" -/
+  /-- [s9] 원문: "직무대행자로서의 권한을 행사하지 못하였고" -/
   f1 : w.performed = some false
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by

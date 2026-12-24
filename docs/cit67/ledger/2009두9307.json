@@ -118,12 +118,12 @@
      "prop": "w.foreknew"
     }
    ],
-   "goal": "AmendmentRetentionBarred w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
+   "status": "unproved",
    "model": "amendedWithRecovery := some true\nforeknew := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "과세자료 해명안내문 수령이 조문의 \"세무조사 통지·착수 인지 등 경정이 있을 것을 미리 알고\"에 드는지가 다툼이다. 해명안내문은 열거되어 있지 않아 규칙이 없고, foreknew를 전제로 받으면 순환이다."
   }
  ]
 }

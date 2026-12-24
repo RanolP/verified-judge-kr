@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s12] 원문: "원고의 주장은 배척될 것이 분명하므로"
+
+**미증명** (other): 다툼은 누락액의 실질귀속자가 제3자(소외 1)인지다. 대법원은 분명히 인정되기 어렵다는 증거판단으로 배척했고, unattributed를 전제로 받으면 그 결론을 받는 것이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,12 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "원고의 매출누락액이 소외 1에게 귀속되었음이 분명하다는 사실이 인정되기 어려워" -/
   a1 : w.unattributed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Chargeable w := by
-  refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inr ⟨ha.a1, Or.inl hf.f2⟩⟩⟩
-  simp [Outflowed, hf.f1]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

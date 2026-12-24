@@ -114,8 +114,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "빠진 사실: 귀속불분명이라는 그 금액이 무엇이고 어떤 장부 처리·경위로 사외유출되었는지, 원고가 법인등기부상 대표이사인지.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 대표자 인정상여가 소득세법상 과세할 소득인지다. 규칙에 소득세 과세대상 층이 없다. 사외유출된 금액의 내역과 원고의 등기 지위도 판결문에 없다.",
    "model": "disposed := some .bonus",
    "conclusion": {
     "src": "s11",

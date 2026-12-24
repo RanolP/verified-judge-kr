@@ -188,13 +188,12 @@
     }
    ],
    "assessments": [],
-   "goal": "Chargeable w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact Or.inl ⟨hf.f1, Or.inl hf.f2, hf.f3⟩",
+   "status": "unproved",
    "model": "estimated := some true\nposition := some .registeredRep\ndisposed := some .bonus",
-   "note": "f2는 '대표자로 근무'를 등기 대표자로 읽었다. 재직일수 안분(금액)은 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 원천징수를 거치지 않고 종합소득세를 직접 부과(가산세 포함)할 수 있는지와 근속일수 안분이다. 규칙에 둘 다 없고, Chargeable은 다투지 않은 추계 대표자 상여만 말해 다툼 없이 성립한다."
   }
  ]
 }

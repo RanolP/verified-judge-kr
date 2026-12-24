@@ -101,7 +101,7 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "실질적으로 직무대행자로서의 권한을 행사하지 못하였으므로",
+     "quote": "직무대행자로서의 권한을 행사하지 못하였고",
      "prop": "w.performed = some false"
     }
    ],
@@ -113,9 +113,7 @@
    "status": "proved",
    "proof": "exact Or.inl hf.f1",
    "model": "performed := some false",
-   "same_case_doctrine": [
-    "nominal_representative"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

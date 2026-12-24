@@ -19,10 +19,10 @@ namespace I2
 /-!
 ## 쟁점 89누152-2 — hold-out(사후 검증)
 
-법원의 결론: 처분(과세)을 적법하다고 보았다
-[s11] 원문: "법인의 수익으로서 장부에 기장되지 아니한 금액은 특별한 사정이 없는 한 사외로 유출된 것으로 보는 것이 타당하므로"
+법원의 결론: 결론을 내지 않았다(심리 미진 등으로 파기환송)
+[s13] 원문: "익금산입에 관한 법리오해와 심리미진 및 증거가치판단 잘못"
 
-이 판결이 스스로 세운 법리로 증명함: omitted_borrowing
+**미증명** (court_undetermined): 부외차입 현금이 법인 사업(개발비·운영자금)에 쓰였는지를 증거가치판단 잘못·심리미진으로 환송했다. 특별한 사정의 부존재는 확정되지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,24 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이와 같은 법인의 수익으로서 장부에 기장되지 아니한 금액" -/
   f1 : w.booking = some .omittedBorrowing
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "위 증인들의 증언내용은 위 사채원금이 위 소외 회사의 시설투자비, 개발비와 운영자금 일부로 쓰여졌다고 막연하게 진술하고 있음에 지나지 않을 뿐 아니라" -/
-  a1 : ¬ w.retained
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Outflowed w ∧ ¬ w.retained := by
-  refine ⟨?_, ha.a1⟩
-  simp [Outflowed, hf.f1]
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     booking := some .omittedBorrowing }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -186,16 +186,16 @@
      "prop": "¬ w.willIdentified"
     }
    ],
-   "goal": "RecoveryPremised w",
    "doctrines_used": [
     "manager_misappropriation"
    ],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
+   "status": "unproved",
    "model": "gain := some .misappropriated",
    "same_case_doctrine": [
     "manager_misappropriation"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이다. 지분율·묵인·고소 같은 원자 사실에서 끌어내는 규칙이 없고, willIdentified를 전제로 받으면 순환이다."
   }
  ]
 }

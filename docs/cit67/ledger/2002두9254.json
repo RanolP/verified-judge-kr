@@ -236,16 +236,16 @@
      "prop": "¬ w.waived"
     }
    ],
-   "goal": "EmployeeRetention w",
    "doctrines_used": [
     "employee_embezzlement"
    ],
-   "status": "proved",
-   "proof": "exact ⟨hf.f2, ha.a1, ha.a2⟩",
+   "status": "unproved",
    "model": "position := some .registeredRep\ngain := some .misappropriated\ndisposed := some .bonus\nemployeeInSubstance := True",
    "same_case_doctrine": [
     "employee_embezzlement"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "직함이 대표이사여도 실질상 피용자인지가 다툼인 성격 규정이다. 원자 사실에서 끌어내는 일반 기준이 규칙에 없고, 전제로 받으면 순환이다."
   }
  ]
 }

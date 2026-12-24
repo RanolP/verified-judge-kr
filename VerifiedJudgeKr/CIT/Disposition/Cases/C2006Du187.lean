@@ -34,28 +34,22 @@ namespace I3
 
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s26] 원문: "이러한 원심의 사실인정과 판단은 정당하고"
+
+**미증명** (other): 다툼은 명목상 대표이사인지다. performed 사실의 근거가 "실질적으로 경영하였던 것으로 추단"이라는 그 다툼의 결론이어서 순환이다(증거판단이 곧 결론).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "그 대표이사로서 이 사건 매출누락액 등의 소득금액 귀속자인 원고에게" -/
   f1 : w.position = some .registeredRep
-  /-- [s26] 원문: "함께 소외 회사를 실질적으로 경영하였던 것으로 추단된다" -/
-  f2 : w.performed = some true
-
-theorem holding (w : World) (hf : Findings w) : ActiveRep w := by
-  exact ⟨Or.inl hf.f1, hf.f2⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    position := some .registeredRep
-    performed := some true }
+    position := some .registeredRep }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

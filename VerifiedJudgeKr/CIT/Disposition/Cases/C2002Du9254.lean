@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(과세)을 위법하다고 보았다
 [s18] 원문: "원심의 위와 같은 인정 및 판단은 정당한 것으로 수긍이 가고"
 
-이 판결이 스스로 세운 법리로 증명함: employee_embezzlement
+**미증명** (rule_gap): 직함이 대표이사여도 실질상 피용자인지가 다툼인 성격 규정이다. 원자 사실에서 끌어내는 일반 기준이 규칙에 없고, 전제로 받으면 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -40,11 +40,6 @@ structure Assessments (w : World) : Prop where
   a1 : w.employeeInSubstance
   /-- [s17] 원문: "위 횡령행위를 추인하였다고 볼 수 없는 점" -/
   a2 : ¬ w.waived
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EmployeeRetention w := by
-  exact ⟨hf.f2, ha.a1, ha.a2⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

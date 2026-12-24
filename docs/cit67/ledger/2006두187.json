@@ -262,22 +262,15 @@
      "src": "s23",
      "quote": "그 대표이사로서 이 사건 매출누락액 등의 소득금액 귀속자인 원고에게",
      "prop": "w.position = some .registeredRep"
-    },
-    {
-     "name": "f2",
-     "src": "s26",
-     "quote": "함께 소외 회사를 실질적으로 경영하였던 것으로 추단된다",
-     "prop": "w.performed = some true"
     }
    ],
    "assessments": [],
-   "goal": "ActiveRep w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, hf.f2⟩",
-   "model": "position := some .registeredRep\nperformed := some true",
-   "note": "등기 대표이사의 실질 운영 추정(증명책임)은 쓰지 않고 원심의 경영 인정을 사실로 받았다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "position := some .registeredRep",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "다툼은 명목상 대표이사인지다. performed 사실의 근거가 \"실질적으로 경영하였던 것으로 추단\"이라는 그 다툼의 결론이어서 순환이다(증거판단이 곧 결론)."
   }
  ]
 }

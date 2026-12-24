@@ -303,16 +303,16 @@
      "prop": "w.leftTrusteeRole"
     }
    ],
-   "goal": "ReceiverRep w",
    "doctrines_used": [
     "receiver_exception"
    ],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
+   "status": "unproved",
    "model": "position := some .receiver\nleftTrusteeRole := True",
    "same_case_doctrine": [
     "receiver_exception"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "관리인이 공익적 수탁자의 지위를 벗어났는지(특별한 사정)가 다툼 그 자체인데, 그 평가를 원자 사실에서 끌어낼 규칙이 없다. 전제로 받으면 목표 ReceiverRep의 정의와 같아 순환이다."
   }
  ]
 }

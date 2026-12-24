@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(과세)을 위법하다고 보았다
 [s10] 원문: "횡령금 상당액의 자산이 사외유출되었다고 보기는 어렵다고 보여진다"
 
-이 판결이 스스로 세운 법리로 증명함: manager_misappropriation
+**미증명** (rule_gap): 경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이다. 지분율·묵인·고소 같은 원자 사실에서 끌어내는 규칙이 없고, willIdentified를 전제로 받으면 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,11 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "경제적 이해관계가 사실상 일치하는 것으로 보기는 어려운 점" -/
   a1 : ¬ w.willIdentified
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RecoveryPremised w := by
-  exact ⟨hf.f1, ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

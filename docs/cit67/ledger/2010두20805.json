@@ -180,13 +180,12 @@
      "prop": "w.unattributed"
     }
    ],
-   "goal": "Chargeable w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inr ⟨ha.a1, Or.inl hf.f2⟩⟩⟩\nsimp [Outflowed, hf.f1]",
+   "status": "unproved",
    "model": "booking := some .omittedSales\nposition := some .registeredRep\ndisposed := some .bonus\nunattributed := True",
-   "note": "f2는 판결의 '대표자'를 등기 대표이사로 읽은 것이다. 판결은 등기 여부를 따로 적지 않는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "다툼은 누락액의 실질귀속자가 제3자(소외 1)인지다. 대법원은 분명히 인정되기 어렵다는 증거판단으로 배척했고, unattributed를 전제로 받으면 그 결론을 받는 것이다."
   }
  ]
 }

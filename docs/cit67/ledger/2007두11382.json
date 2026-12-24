@@ -173,8 +173,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "빠진 사실: 소외 3의 주식 지분율(특수관계자 합산)과 임원 지위·등기 여부. 규칙은 등기 대표자 또는 지분 30% 이상 임원의 사실상 지배만 대표자로 본다(2010두11108). 판결은 '실질적으로 소외 3이 운영한 자'라고만 하고 사실상 대표자 법리를 일반 문장으로 적지 않았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "원심이 실질 운영자(소외 3)를 대표자로 본 판단을 지지했다. 규칙은 등기 대표자 또는 지분 30% 이상 임원의 사실상 지배만 대표자로 본다(2010두11108). 소외 3의 지분율·임원 지위도 판결문에 없다.",
    "model": "performed := some true",
    "conclusion": {
     "src": "s15",

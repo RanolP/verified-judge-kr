@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s23] 원문: "변경된 대표자의 재직기간의 일수에 따라 안분계산한 금액을 당해 대표자에 귀속된 것으로 판단한 원심의 조치는 정당하고"
+
+**미증명** (rule_gap): 다툼은 원천징수를 거치지 않고 종합소득세를 직접 부과(가산세 포함)할 수 있는지와 근속일수 안분이다. 규칙에 둘 다 없고, Chargeable은 다투지 않은 추계 대표자 상여만 말해 다툼 없이 성립한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -31,11 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.position = some .registeredRep
   /-- [s9] 원문: "대표자에 대하여 상여처분된 것으로 본 것" -/
   f3 : w.disposed = some .bonus
-
-theorem holding (w : World) (hf : Findings w) : Chargeable w := by
-  exact Or.inl ⟨hf.f1, Or.inl hf.f2, hf.f3⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

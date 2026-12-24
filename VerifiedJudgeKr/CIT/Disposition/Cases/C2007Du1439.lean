@@ -27,7 +27,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s21] 원문: "이에 대한 부가가치세액인 128,729,418원도 소득처분의 대상이 된다" -/
+  /-- [s21] 원문: "에 대한 부가가치세액인 128,729,418원" -/
   f1 : w.booking = some .fakeInputVat
 
 theorem holding (w : World) (hf : Findings w) : Outflowed w := by

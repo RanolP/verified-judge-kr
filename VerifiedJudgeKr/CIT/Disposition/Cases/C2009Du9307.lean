@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s13] 원문: "원심의 이와 같은 판단은 정당하고"
+
+**미증명** (rule_gap): 과세자료 해명안내문 수령이 조문의 "세무조사 통지·착수 인지 등 경정이 있을 것을 미리 알고"에 드는지가 다툼이다. 해명안내문은 열거되어 있지 않아 규칙이 없고, foreknew를 전제로 받으면 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -32,11 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "경정이 있을 것을 미리 알게 됨으로써 이미 자기시정의 기회를 상실한 후에 행한 것" -/
   a1 : w.foreknew
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AmendmentRetentionBarred w := by
-  exact ⟨hf.f1, ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

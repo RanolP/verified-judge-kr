@@ -168,8 +168,8 @@
     "manager_misappropriation"
    ],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "빠진 판단: 특별사정(소외 1의 의사를 회사 의사와 동일시할 수 있는지)에 관한 대법원의 판단 문장이 없다. 대법원은 원심 이유가 부적절하다고 하면서 결론만 지지했다. '1인 주주'에서 동일시를 끌어내면 판결에 없는 전제를 넣는 것이다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "특별사정(소외 1의 의사를 회사 의사와 동일시할 수 있는지)에 관한 대법원의 판단 문장이 없고, \"1인 주주\"라는 원자 사실에서 동일시를 끌어내는 규칙도 없다. 동일시를 전제로 넣으면 판결에 없는 전제가 된다.",
    "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .misappropriated",
    "conclusion": {
     "src": "s11",

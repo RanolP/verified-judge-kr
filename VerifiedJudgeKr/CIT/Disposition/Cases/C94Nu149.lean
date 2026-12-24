@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s23] 원문: "법인의 대표자와 달리 취급하여야 할 아무런 이유가 없다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: receiver_exception
+**미증명** (rule_gap): 관리인이 공익적 수탁자의 지위를 벗어났는지(특별한 사정)가 다툼 그 자체인데, 그 평가를 원자 사실에서 끌어낼 규칙이 없다. 전제로 받으면 목표 ReceiverRep의 정의와 같아 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,11 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s23] 원문: "스스로 공익적 수탁자의 지위에서 벗어나" -/
   a1 : w.leftTrusteeRole
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ReceiverRep w := by
-  exact ⟨hf.f1, ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

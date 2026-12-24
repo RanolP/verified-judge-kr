@@ -153,16 +153,16 @@
      "prop": "¬ w.retained"
     }
    ],
-   "goal": "Outflowed w ∧ ¬ w.retained",
    "doctrines_used": [
     "omitted_sales"
    ],
-   "status": "proved",
-   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Outflowed, hf.f1]",
+   "status": "unproved",
    "model": "booking := some .omittedSales",
    "same_case_doctrine": [
     "omitted_sales"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 누락액 전액이 유출인지(원가 공제 여부, 모델에 금액 없음)와 특별한 사정의 증명 여부다. Outflowed에는 특별한 사정 예외가 없어 매출누락 사실만으로 성립하고, ¬retained 결합 목표는 다툼인 증거판단을 전제로 받아야 한다."
   }
  ]
 }

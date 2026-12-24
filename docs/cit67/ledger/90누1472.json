@@ -114,8 +114,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "빠진 사실: 매출누락(재고 부족)이 일어난 시점과 그때 원고가 등기 대표이사였는지(취임 1985. 7. 10., 해임 1986. 3. 21.). 판결은 '사실상 대표자'라고 하는데 규칙은 사실상 지배만으로 대표자로 보지 않는다(2010두11108).",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "원심은 원고를 \"사실상 대표자\"로 보았다. 구 시행령의 \"대표자가 2인 이상이면 사실상의 대표자\"(공동대표 기간)와 해임 뒤의 사실상 대표자 취급이 규칙에 없다. 매출누락 시점이 공동대표 기간(1985. 7. 10.~1986. 3. 21.)인지도 판결문에 없다.",
    "model": "performed := some true",
    "conclusion": {
     "src": "s8",

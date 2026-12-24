@@ -102,10 +102,10 @@
    "set": "holdout",
    "old_expect": "lawful",
    "old_note": "미결산계정 금액은 사외유출되어 귀속이 불분명한 것으로 대표자 인정상여로 처분할 수 있다는 취지로 원심을 파기하였다.",
-   "court_conclusion": "lawful",
+   "court_conclusion": "undetermined",
    "conclusion": {
-    "src": "s10",
-    "quote": "귀속불명의 소득에 해당하게 될 것임은 분명하다"
+    "src": "s14",
+    "quote": "심리를 다하지 아니하였거나 이유에 모순이 있는 것이 아니면"
    },
    "findings": [
     {
@@ -127,24 +127,17 @@
      "prop": "w.disposed = some .bonus"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "그 사외 유출된 경위와 내역을 알 수 없어 귀속불명의 소득",
-     "prop": "w.unattributed"
-    }
-   ],
-   "goal": "Chargeable w",
+   "assessments": [],
    "doctrines_used": [
     "unexplained_asset"
    ],
-   "status": "proved",
-   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inr ⟨ha.a1, Or.inl hf.f2⟩⟩⟩\nsimp [Outflowed, hf.f1]",
-   "model": "booking := some .unexplainedAsset\nposition := some .registeredRep\ndisposed := some .bonus\nunattributed := True",
+   "status": "unproved",
+   "model": "booking := some .unexplainedAsset\nposition := some .registeredRep\ndisposed := some .bonus",
    "same_case_doctrine": [
     "unexplained_asset"
-   ]
+   ],
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "미결산계정 금액이 토지 취득자금 등으로 쓰였는지(귀속불명인지)를 환송심에 남겼다. 법원의 귀속불명 문장은 \"원고가 명백히 밝히지 못하는 이상\"이라는 조건부다."
   }
  ]
 }

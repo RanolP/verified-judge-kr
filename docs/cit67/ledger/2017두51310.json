@@ -168,15 +168,14 @@
      "prop": "¬ w.retained"
     }
    ],
-   "goal": "Outflowed w ∧ ¬ w.retained",
    "doctrines_used": [
     "omitted_sales"
    ],
-   "status": "proved",
-   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Outflowed, hf.f1]",
+   "status": "unproved",
    "model": "booking := some .omittedSales",
-   "note": "담합사례금 수령·지급 차액(수입금) 무기장을 매출누락과 같은 유형으로 옮겼다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "다툼은 담합사례금 차액이 사외유출이 아닌지(특별한 사정)다. 유일한 판단 전제 ¬retained가 그 결론이고(원심의 증거판단), Outflowed는 예외 없이 매출누락만으로 성립한다."
   }
  ]
 }

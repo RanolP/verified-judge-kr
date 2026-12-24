@@ -96,17 +96,16 @@
     }
    ],
    "assessments": [],
-   "goal": "Outflowed w",
    "doctrines_used": [
     "omitted_borrowing"
    ],
-   "status": "proved",
-   "proof": "simp [Outflowed, hf.f1]",
+   "status": "unproved",
    "model": "booking := some .omittedBorrowing",
-   "note": "다툼은 무효인 차입의 현금이 법인 수익(사외유출 대상)인지다. 특별사정은 환송심에 남는다.",
    "same_case_doctrine": [
     "omitted_borrowing"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 무효인 차입으로 들어온 현금이 법인의 익금(수익)인지다. 규칙에 익금 판단 층이 없고, omittedBorrowing 장부 처리만으로 Outflowed가 성립해 다툼을 건드리지 않는다."
   }
  ]
 }
