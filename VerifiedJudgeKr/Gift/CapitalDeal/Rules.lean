@@ -160,6 +160,8 @@ structure World where
   holderBenefited : Prop := False
   /-- [평가] 전환사채등을 인수·취득한 자가 발행법인 최대주주의 특수관계인이다. -/
   majorHolderRelated : Prop := False
+  /-- [평가] 과세하는 기간 전에 특수관계인의 특정법인에 대한 대여금 채권이 소멸시효 완성으로 소멸했다. -/
+  claimExtinct : Prop := False
 
 /-- 모든 필드가 기본값인 세계. -/
 def World.base : World := {}
@@ -289,6 +291,10 @@ def GeneralClauseOk (w : World) : Prop :=
   -- 같은 법리: (나)목은 발행법인·인수인으로부터의 인수·취득으로 한계를 설정했다
   ¬ (w.cbItemNa = true ∧ (∃ d, w.giftDate = some d ∧ 20160101 ≤ d) ∧ ¬ UnderwriterRoute w)
 
+/-- 금전 무상대부에 의한 특정법인 증여의제(제45조의5)는 대여금 채권의 존속을 전제로 한다. [법리: extinct_claim] -/
+def LoanClaimOk (w : World) : Prop :=
+  w.basis = some .specificCorpDeemed → w.moneyLoanFree = true → ¬ w.claimExtinct
+
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
 
@@ -313,6 +319,7 @@ structure Lawful (w : World) : Prop where
   beforeValue : BeforeValueOk w
   decree : DecreeOk w
   deemedDecree : DeemedDecreeOk w
+  loanClaim : LoanClaimOk w
   lossCorp : LossCorpOk w
   exchangeForm : ExchangeFormOk w
   reorgForm : ReorgFormOk w

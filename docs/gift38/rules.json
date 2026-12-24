@@ -50,7 +50,8 @@
   "related",
   "collusiveSuit",
   "holderBenefited",
-  "majorHolderRelated"
+  "majorHolderRelated",
+  "claimExtinct"
  ],
  "rule_predicates": [
   "posPart",
@@ -76,6 +77,7 @@
   "UnderwriterRoute",
   "ConvertibleRouteOk",
   "GeneralClauseOk",
+  "LoanClaimOk",
   "VoidDecree",
   "DecreeOk",
   "DeemedDecreeOk",
@@ -199,6 +201,12 @@
    "text": "주주배정 증자의 실권주를 발행규정 제한보다 높은 할인율로 제3자에게 배정하면 모집방법 배정 비과세에 해당하지 않는다",
    "sources": [
     "2014두14976"
+   ]
+  },
+  "extinct_claim": {
+   "text": "특수관계인의 특정법인에 대한 대여금 채권이 소멸시효 완성으로 소멸한 뒤에는 금전 무상대부에 의한 증여의제 과세를 할 수 없다",
+   "sources": [
+    "2025두34494"
    ]
   },
   "intent_irrelevant": {
