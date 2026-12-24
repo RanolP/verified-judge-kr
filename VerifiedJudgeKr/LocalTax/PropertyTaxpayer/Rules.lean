@@ -30,6 +30,8 @@ inductive Kind
 inductive Holding
   /-- 유상으로 사서 대금을 다 치르고 자기 앞으로 소유권이전등기를 마쳤다. -/
   | purchasedRegistered
+  /-- 유상으로 사서 잔금을 다 치렀다(등기 전이라도). -/
+  | paidBuyer
   /-- 건축주로서 자기 비용으로 건물을 완공했다. -/
   | builtAsOwner
   /-- 공유수면 매립으로 원시취득하는 토지의 매립자. -/
@@ -73,6 +75,8 @@ structure World where
   ledgerFirstEntry : Option Date
   /-- 납세의무자로 지목된 사람이 과세대장에 소유자로 올라 있다. -/
   inLedger : Option Bool
+  /-- 매수인이 잔금을 지급한 날(시행령 제73조의 취득일). -/
+  balancePaidDate : Option Date
   /-- 매립 준공인가 전에 사용승낙·허가를 받은 날. -/
   usePermitDate : Option Date
   /-- 연부 매수인이 받은 사용 승낙. -/
@@ -101,6 +105,8 @@ def TrusteePeriod (d : Date) : Prop := 20140101 ≤ d ∧ d < 20210101
 inductive ActualOwner (w : World) : Prop
   /-- [법리 cancel_relative] 사서 등기한 사람. 사해행위취소·말소 판결은 채무자에게 권리를 돌려주지 않는다. -/
   | purchased (h : w.holding = some .purchasedRegistered)
+  /-- [법리 acquisition_time] 시행령 제73조 제1항: 유상승계취득은 잔금지급일. -/
+  | paidBuyer (h : w.holding = some .paidBuyer) (d : Date) (hp : w.balancePaidDate = some d) (hd : d ≤ w.taxDate)
   | built (h : w.holding = some .builtAsOwner)
   /-- [법리 acquisition_time] 시행령 제73조 제10항 단서: 준공 전 사용허가일이 취득일. -/
   | reclaimed (h : w.holding = some .reclaimer) (d : Date) (hp : w.usePermitDate = some d) (hd : d ≤ w.taxDate)
@@ -160,6 +166,7 @@ def World.base : World where
   trustRegistered := none
   ledgerFirstEntry := none
   inLedger := none
+  balancePaidDate := none
   usePermitDate := none
   useGrant := none
   useFree := none
