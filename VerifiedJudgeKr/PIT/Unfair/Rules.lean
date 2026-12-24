@@ -101,6 +101,8 @@ structure World where
   price : Int
   -- 특수관계의 사실
   kin : Option Kin
+  /-- 상대방이 납세자의 종업원이거나 납세자의 금전·자산으로 생계를 유지하는 자(또는 그와 생계를 같이하는 친족)다. -/
+  employeeOrDependent : Bool
   /-- 납세자가 상대방 법인의 대표자(대표이사)다. -/
   taxpayerRepresents : Bool
   /-- 납세자 본인이 상대방 법인의 주식·출자지분을 가지고 있다(명의신탁분 포함). -/
@@ -112,6 +114,12 @@ structure World where
   familyHome : Bool
   /-- 상대방과 공동으로 경영하는 사업장(1거주자로 보는 공동사업장)에 자산을 제공했다. -/
   jointBusiness : Bool
+  /-- 사업자가 무주택 사용인에게 국민주택규모 이하 주택의 취득·임차자금을 대부했다. -/
+  employeeHousingLoan : Bool
+  /-- 과세관청이 문제된 거래 당시 상태의 시가를 주장·입증하지 않았다(소송 절차의 사실). -/
+  marketNotAsserted : Bool
+  /-- 상대방 법인에게 적용되는 법인세법 시행령 제89조의 시가(상장주식은 거래일 종가). -/
+  corpMarketPrice : Option Int
   -- 시가의 근거 자료
   asset : Asset
   /-- 특수관계 없는 자 사이의 거래 실례 가액. -/
@@ -120,24 +128,24 @@ structure World where
   appraisals : List Int
   /-- 상속세및증여세법 제63조 제1항 제1호·제3항의 상장주식 평가액(2월 평균에 할증 가산). -/
   listedValuation : Option Int
+  /-- 상속세및증여세법의 보충적 평가액. -/
+  supplementaryValue : Option Int
   /-- 과세관청의 산정 방법. -/
   usedMethod : Option Method
   -- 증여 후 양도
   /-- 증여일부터 수증자의 양도일까지의 개월 수(판결문이 말하는 상한). -/
   resaleMonths : Option Nat
   -- 평가적 원시 술어
-  /-- [평가][법리] 거래에 경제적 합리성이 있다(건전한 사회통념·상관행에 비추어 비정상적이지 않다). -/
+  /-- [평가][법리] 거래에 경제적 합리성이 있다. 시행령 제111조 제2항·제98조 제2항 제5호(그 밖의 거래)에만 쓴다. -/
   rational : Prop
   /-- [평가] 상대방이 특수관계 있는 자라고 법원이 인정했으나 그 관계를 이루는 사실은 적지 않았다. -/
   relatedFound : Prop
   /-- [평가] 거래 실례가 정상적인 거래로 형성된 객관적 교환가격이다. -/
   comparableFit : Int → Prop
+  /-- [평가] 다른 방법으로는 시가를 산정하기 어렵다. -/
+  marketHardToFind : Prop
   /-- [평가] 과세관청의 산정 방법이 합리적이다. -/
   methodReasonable : Prop
-  /-- [평가] 과세관청이 시가를 증명하지 못했다. -/
-  marketUnproven : Prop
-  /-- [평가] 증여가 실제로 있었다(증여의제만으로는 부족). -/
-  actualGift : Prop
   /-- [평가] 양도소득세를 부당하게 감소시키기 위한 증여다. -/
   giftToAvoid : Prop
 
@@ -186,7 +194,7 @@ def CorpRelated (w : World) : Prop :=
       | none => False)
 
 def Related (w : World) : Prop :=
-  (∃ k, w.kin = some k ∧ IsKin k) ∨ CorpRelated w ∨ w.relatedFound
+  (∃ k, w.kin = some k ∧ IsKin k) ∨ w.employeeOrDependent = true ∨ CorpRelated w ∨ w.relatedFound
 
 /-! ## 시가: 구 시행령 제170조 제8항, 시행령 제98조 제3항, 제167조 제5항 -/
 
@@ -199,6 +207,9 @@ inductive Market (w : World) : Int → Prop
   | appraisal (m : Int) : m ∈ w.appraisals → w.asset ≠ .unlistedShare → Market w m
   /-- 상장주식: 시행령 제167조 제5항이 준용하는 상속세및증여세법 제60조 제1항 후문, 제63조. -/
   | listed (m : Int) : w.asset = .listedShare → w.listedValuation = some m → Market w m
+  /-- 비상장주식: 상속세및증여세법 제60조 제3항, 제63조 제1항 제1호 다목의 보충적 평가. 시가를 산정하기 어려울 때만. -/
+  | supplementary (m : Int) : w.asset = .unlistedShare → w.supplementaryValue = some m → w.marketHardToFind →
+      Market w m
 
 def Below (w : World) : Prop := ∃ m, Market w m ∧ w.price < m
 
@@ -222,28 +233,33 @@ def TypeMet (w : World) : Prop :=
   | .purchase => ∃ m, Market w m ∧ m < w.price ∧ GapOk w m
   | .provide => w.price = 0 ∨ ∃ m, Market w m ∧ w.price < m ∧ GapOk w m
   | .borrow => ∃ m, Market w m ∧ m < w.price ∧ GapOk w m
-  -- 제5호(그 밖의 거래): 부당성 자체가 요건이라 `Unfair`가 판단한다.
-  | .otherDeal => True
+  -- 제5호(그 밖의 거래): 조세의 부담을 부당하게 감소시킨 것 자체가 요건이다.
+  | .otherDeal => ¬ w.rational
   -- 증여 후 양도는 법 제101조 제2항(`GiftDenied`).
   | .giftThenResale => False
 
-/-- 조세의 부담을 부당하게 감소시켰다.
-[법리 95누8751·99두10131·2016두50686] 경제적 합리성을 무시한 비정상적 거래여야 한다.
-[법리 85누134·91누7637·95누7406] 특수관계자에게 무상으로 사용하게 하거나 이자·지연손해금을 면제하는 것은
-합리적인 경제인의 정상적인 거래가 아니다. 조세회피 목적이나 경제적 손실은 요건이 아니다. -/
-def Unfair (w : World) : Prop := ¬ w.rational ∨ (w.deal = .provide ∧ w.price = 0)
+/-- 부당행위계산 부인(법 제55조 제1항, 제41조 제1항, 제101조 제1항)의 요건.
+시행령(구 제111조 제2항, 제98조 제2항, 제167조 제3항)은 `TypeMet`의 거래에 해당하는 때를 곧
+"조세의 부담을 부당하게 감소시킨 것으로 인정되는 때"로 정의하므로 부당성을 따로 전제로 받지 않는다.
+조세회피 목적이나 경제적 손실은 요건이 아니다(91누7637, 2000두1799).
+[법리] "경제적 합리성을 무시한 경우에 한한다"는 제한(95누8751, 2016두50686)은 담지 않는다. 합리성 자체가 다툼인
+쟁점은 이 목표로 증명하지 않는다(rules_notes.md). -/
+def Denied (w : World) : Prop := IncomeCovered w ∧ Related w ∧ TypeMet w
 
-/-- 부당행위계산 부인(법 제55조 제1항, 제41조 제1항, 제101조 제1항)의 요건. 예외는 `Excepted`. -/
-def Denied (w : World) : Prop := IncomeCovered w ∧ Related w ∧ TypeMet w ∧ Unfair w
+/-- 시행령 제167조 제6항(대통령령 제18173호부터): 개인과 법인 사이의 양도 대가가 법인세법 시행령 제89조의
+시가이면 법 제101조 제1항을 적용하지 않는다. -/
+def CorpPriceExempt (w : World) : Prop := ∃ c, w.corpMarketPrice = some c ∧ w.price = c
 
 /-- 부인하지 못하는 사유. 본문 요건과 따로 둔다('없음'을 전제로 삼지 않는다). -/
 def Excepted (w : World) : Prop :=
   -- 시행령 제98조 제2항 제2호 단서
   w.familyHome = true ∨
+  -- 구 시행령 제111조 제2항 제2호 단서
+  w.employeeHousingLoan = true ∨
   -- [법리 2004두1261] 공동사업장은 1거주자로 소득금액을 계산해 분배한다(법 제43조, 제87조)
   w.jointBusiness = true ∨
   -- [법리 2003두15287] 시가의 증명책임은 과세관청에 있다
-  w.marketUnproven
+  w.marketNotAsserted = true
 
 /-! ## 증여 후 양도: 구 법 제55조 제2항, 법 제101조 제2항 (법률 제9897호 전) -/
 
@@ -253,11 +269,13 @@ def Window (w : World) (months : Nat) : Prop :=
   if w.basis = .art55 then months ≤ 24
   else match w.lawBefore with
     | some n => (n ≤ 5191 ∧ months ≤ 24) ∨
-        (5191 < n ∧ n ≤ 9897 ∧ ¬ Before w 20070101 ∧ w.actDate ≠ none ∧ months ≤ 60)
+        (5191 < n ∧ n ≤ 9897 ∧ Before w 20070101 ∧ months ≤ 36) ∨
+        (5191 < n ∧ n ≤ 9897 ∧ (∃ d, w.actDate = some d ∧ 20070101 ≤ d) ∧ months ≤ 60)
     | none => False
 
 def GiftDenied (w : World) : Prop :=
-  w.deal = .giftThenResale ∧ w.actualGift ∧ Related w ∧
+  -- `.giftThenResale`은 실제 증여다. 증여의제만으로는 부족하다[법리 88누5228].
+  w.deal = .giftThenResale ∧ Related w ∧
     (∃ n, w.resaleMonths = some n ∧ Window w n) ∧ w.giftToAvoid
 
 /-! ## 산정 방법의 위법 -/
@@ -282,23 +300,27 @@ def World.base : World where
   deal := .otherDeal
   price := 0
   kin := none
+  employeeOrDependent := false
   taxpayerRepresents := false
   taxpayerHolds := false
   groupBp := none
   familyHome := false
   jointBusiness := false
+  employeeHousingLoan := false
+  marketNotAsserted := false
+  corpMarketPrice := none
   asset := .realEstate
   comparables := []
   appraisals := []
   listedValuation := none
+  supplementaryValue := none
   usedMethod := none
   resaleMonths := none
   rational := True
   relatedFound := False
   comparableFit := fun _ => True
+  marketHardToFind := False
   methodReasonable := True
-  marketUnproven := False
-  actualGift := True
   giftToAvoid := False
 
 end VJK.PIT.Unfair

@@ -9,6 +9,7 @@
  "goals": {
   "lawful": [
    "Denied w",
+   "Denied w ∧ ¬ CorpPriceExempt w",
    "GiftDenied w"
   ],
   "unlawful": [
@@ -19,7 +20,9 @@
   ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": [
+  "ValuationDefective w"
+ ],
  "conclusion_ko": {
   "lawful": "부당행위계산 부인 처분이 적법하다",
   "unlawful": "처분이 위법하다(부인 요건 불충족 또는 시가 산정 위법)",
@@ -33,8 +36,7 @@
   "relatedFound",
   "comparableFit",
   "methodReasonable",
-  "marketUnproven",
-  "actualGift",
+  "marketHardToFind",
   "giftToAvoid"
  ],
  "rule_predicates": [
@@ -49,7 +51,7 @@
   "NoThreshold",
   "GapOk",
   "TypeMet",
-  "Unfair",
+  "CorpPriceExempt",
   "Denied",
   "Excepted",
   "Window",
@@ -57,28 +59,12 @@
   "ValuationDefective"
  ],
  "doctrines": {
-  "rationality": {
-   "text": "경제적 합리성을 무시한 비정상적 거래여야 부인한다",
-   "sources": [
-    "2003두15287",
-    "2016두50686",
-    "2010두4421",
-    "91누7637"
-   ]
-  },
-  "free_use": {
-   "text": "특수관계자에게 무상으로 사용하게 하거나 이자·지연손해금을 면제한 것은 정상적인 거래가 아니다",
-   "sources": [
-    "85누134",
-    "91누7637",
-    "95누7406"
-   ]
-  },
   "no_purpose_needed": {
    "text": "조세회피 목적이나 경제적 손실은 요건이 아니다",
    "sources": [
     "91누7637",
-    "2000두1799"
+    "2000두1799",
+    "2010두4421"
    ]
   },
   "income_kind": {
