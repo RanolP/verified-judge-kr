@@ -20,11 +20,22 @@
   "isWork": [
    "Protected w"
   ],
+  "isReproduction": [
+   "IsReproduction w"
+  ],
+  "notDistribution": [
+   "NotDistribution w"
+  ],
+  "aiding": [
+   "AidingOffense w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
   "UnlawfulAct w",
-  "Protected w"
+  "Protected w",
+  "IsReproduction w",
+  "NotDistribution w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
@@ -32,6 +43,9 @@
   "complaintValid": "고소 있음(공소제기 유효)",
   "licenseEffective": "이용허락의 효력을 다툴 수 없음",
   "isWork": "저작물 인정(그 밖의 요건은 판단 안 함)",
+  "isReproduction": "복제에 해당",
+  "notDistribution": "배포에 해당하지 않음",
+  "aiding": "방조 성립",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -39,15 +53,21 @@
   "workUndisputed",
   "holderUndisputed",
   "restCommonplace",
-  "specialGrantRecognized"
+  "specialGrantRecognized",
+  "shownAfter20000701",
+  "compilationRightTransferred"
  ],
  "rule_predicates": [
+  "AidingOffense",
   "CanAssert",
   "ExcludedFromComparison",
   "Facilitates",
   "HasRight",
   "Infringes",
+  "IsReproduction",
+  "NoReproduction",
   "NoRight",
+  "NotDistribution",
   "NotInfringes",
   "Protected",
   "UnlawfulAct",
@@ -112,6 +132,18 @@
    "text": "번역저작권 침해는 번역자가 부가한 창작적 표현만 대비한다",
    "sources": [
     "2005다44138"
+   ]
+  },
+  "sharing_not_distribution": {
+   "text": "공유폴더에 담아 둔 것은 배포가 아니다",
+   "sources": [
+    "2005도872"
+   ]
+  },
+  "aiding_reproduction": {
+   "text": "장래의 침해를 예상하고 용이하게 한 것도 방조이며 미필적 고의로 충분하다",
+   "sources": [
+    "2005도872"
    ]
   }
  },

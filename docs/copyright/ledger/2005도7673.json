@@ -38,77 +38,77 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 수원지법 2005. 9. 21. 선고 2005노2725 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "【이 유】1. 양벌규정에 의한 영업주의 처벌에 관하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "양벌규정에 의한 영업주의 처벌은 금지위반행위자인 종업원의 처벌에 종속하는 것이 아니라 독립하여 그 자신의 종업원에 대한 선임감독상의 과실로 인하여 처벌되는 것이므로 종업원의 범죄성립이나 처벌이 영업주 처벌의 전제조건이 될 필요는 없다(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s8",
    "text": "대법원 1987. 11. 10. 선고 87도1213 판결 참조).",
-   "class": null
+   "class": "other"
   },
   {
    "id": "s9",
    "text": "따라서 영업주인 피고인에 대하여만 공소가 제기된 이 사건 공소사실을 유죄로 인정한 원심판결에는 양벌규정에 관한 법리를 오해하는 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "2. 이 사건 사진의 저작물 여부 및 사실오인 주장에 관하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "저작권은 저작한 때부터 발생하며 어떠한 절차나 형식의 이행을 필요로 하지 아니하며(",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s12",
    "text": "저작권법 제10조 제2항), 기록에 의하면 이 사건 사진은 피사체의 선정, 구도의 설정, 빛의 방향과 양의 조절, 카메라 각도의 설정, 셔터의 속도, 셔터찬스의 포착 등과 같은 촬영방법과 현상 및 인화 등의 과정에서 촬영자의 개성과 창조성이 뚜렷이 반영되어 있음을 알 수 있어 창작성이 있는 저작물로서 저작권법의 보호대상이 된다고 할 것인바, 원심이 채택 증거에 의하여 판시와 같은 사실을 인정한 다음 피고인의 종업원인",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "공소외인이 이 사건 사진을 피고인 운영의 여행사 홈페이지에 게시할 당시 이 사건 사진의 저작권자가 누구인지 몰랐다고 하더라도 타인의 저작물을 영리를 위하여 임의로 게시한다는 인식이 있었으므로 이 사건 사진에 대한 저작권자의 저작권을 침해하였다고 인정한 조치는 옳고, 거기에 채증법칙을 위반하여 사실을 오인하거나 저작권에 관한 법리를 오해하는 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "3. 그러므로 상고를 기각하기로 관여 대법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "대법관 이규홍(재판장) 박재윤 김영란(주심) 김황식",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -116,8 +116,43 @@
    "id": "2005도7673-2",
    "set": "calibration",
    "old_expect": "infringe",
-   "old_facts": "criminal := true, act := .transmit",
-   "old_note": "종업원이 저작권자가 누구인지 몰랐더라도 타인의 저작물을 영리 목적으로 임의 게시한다는 인식이 있었으므로 저작권 침해가 인정된다는 원심을 수긍. 저작권은 무방식주의로 저작한 때 발생한다."
+   "old_note": "종업원이 저작권자가 누구인지 몰랐더라도 타인의 저작물을 영리 목적으로 임의 게시한다는 인식이 있었으므로 저작권 침해가 인정된다는 원심을 수긍. 저작권은 무방식주의로 저작한 때 발생한다.",
+   "court_conclusion": "infringe",
+   "conclusion": {
+    "src": "s13",
+    "quote": "저작권자의 저작권을 침해하였다고 인정한 조치는 옳고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "이 사건 사진을 피고인 운영의 여행사 홈페이지에 게시할 당시",
+     "prop": "w.postedOnline",
+     "note": "원심 인정. [s13]에서 수긍."
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "타인의 저작물을 영리를 위하여 임의로 게시한다는 인식이 있었으므로",
+     "prop": "w.usedWithoutAsking"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "영리를 위하여 임의로 게시",
+     "prop": "¬ w.holderLicense"
+    }
+   ],
+   "model": "postedOnline := True\nusedWithoutAsking := True\nholderLicense := False",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이용행위·무허락·인식은 부분 증명된다. 사진의 저작물성도 다투어졌는데 판결문에는 \"촬영방법 … 과정에서 촬영자의 개성과 창조성이 뚜렷이 반영\"이라는 결론 판단만 있고 어떤 촬영 사정인지의 원자 사실이 없다.",
+   "doctrines_used": [],
+   "partial": {
+    "goal": "Uses w ∧ Unpermitted w",
+    "proof": "exact ⟨.posted hf.f1, .noLicense hf.f3⟩"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

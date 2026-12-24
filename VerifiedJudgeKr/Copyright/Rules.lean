@@ -16,6 +16,8 @@ import VerifiedJudgeKr.Basic
 namespace VJK.Copyright.Ledger
 
 structure World where
+  -- 문제된 이용행위의 날짜
+  actDate : Option Date
   -- ## 대상(저작물)에 관한 원자 사실
   -- 권리를 주장하는 대상(도면·곡·글)이 먼저 있던 다른 것과 실제로 같은 것이다
   identicalToPrior : Prop
@@ -51,6 +53,24 @@ structure World where
   similarPartsFromOriginal : Prop
   -- 촬영자가 원하는 장면이 보이는 시간대와 각도를 골라 촬영했다
   photographerChoseTimeAngle : Prop
+  -- 저작물을 인터넷 홈페이지 등에 게시했다
+  postedOnline : Prop
+  -- 문제된 저작물은 이미 공표된 것이다
+  publishedAlready : Prop
+  -- 원본보다 훨씬 작은 축소 이미지로 게시했다
+  reducedThumbnail : Prop
+  -- 축소 이미지를 누르면 원 저작자의 홈페이지로 이어진다
+  linkedToSource : Prop
+  -- 타인의 저작물을 임의로 쓴다는 것을 알고 있었다
+  usedWithoutAsking : Prop
+  -- MP3 등 디지털 파일을 컴퓨터 하드디스크에 저장했다
+  savedDigitalFile : Prop
+  -- 파일을 다른 이용자가 내려받을 수 있게 공유폴더에 담아 두었다
+  placedInSharedFolder : Prop
+  -- 이용자들의 무단 복제를 예견하면서 그 일을 했다(법원이 사실로 인정)
+  foresawInfringingUse : Prop
+  -- 권리를 주장하는 쪽이 편집저작물 작성권 침해를 주장한다
+  claimsCompilationRight : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -60,9 +80,14 @@ structure World where
   restCommonplace : Prop
   -- 저작권자가 음반제작자에게 처분권한·제3자 이용허락 권한을 주었다는 특별한 사정이 인정된다
   specialGrantRecognized : Prop
+  -- 그 저장이 2000. 7. 1. 이후라고 단정할 수 있다
+  shownAfter20000701 : Prop
+  -- 편집저작물 작성권까지 이전하였다는 특약·자료가 인정된다
+  compilationRightTransferred : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
+  actDate := none
   identicalToPrior := False
   partsInEarlierWorks := False
   stockShapesFromSoftware := False
@@ -83,6 +108,17 @@ def World.base : World where
   claimIsTranslation := False
   similarPartsFromOriginal := False
   photographerChoseTimeAngle := False
+  postedOnline := False
+  publishedAlready := False
+  reducedThumbnail := False
+  linkedToSource := False
+  usedWithoutAsking := False
+  savedDigitalFile := False
+  placedInSharedFolder := False
+  foresawInfringingUse := False
+  claimsCompilationRight := False
+  shownAfter20000701 := False
+  compilationRightTransferred := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -109,6 +145,9 @@ inductive NoRight (w : World) : Prop
   /-- 저작자는 창작한 자(제2조 제2호), 업무상저작물은 법인 등의 업무에 종사하는 자가 작성해야 한다
   (구법 제9조, 현행 제2조 제31호·제9조). 양도받았다는 사정은 별도의 예외다. -/
   | outsiderMade : w.makerNotEmployee → w.makerGaveConcreteForm → NoRight w
+  /-- 저작재산권 전부를 양도해도 특약이 없으면 2차적저작물·편집저작물 작성권은 넘어가지 않은 것으로 추정한다
+  (구법 제41조 제2항, 현행 제45조 제2항). -/
+  | compilationNotTransferred : w.claimsCompilationRight → ¬ w.compilationRightTransferred → NoRight w
 
 /-! ## 이용행위 -/
 
@@ -122,6 +161,8 @@ inductive Uses (w : World) : Prop
   | internetBroadcast : w.sentByInternetBroadcast → Uses w
   /-- 국내 배포 목적의 침해물 수입은 침해로 본다(구법 제92조 제1항 제1호, 현행 제124조 제1항 제1호). -/
   | importToDistribute : w.importedToDistribute → Uses w
+  /-- 인터넷 게시(전송). -/
+  | posted : w.postedOnline → Uses w
 
 /-! ## 허락 -/
 
@@ -150,6 +191,27 @@ inductive ExcludedFromComparison (w : World) : Prop
   /-- [법리] 번역저작권 침해는 번역자가 새로 부가한 창작적 표현만 대비한다(2005다44138). -/
   | originalsExpression : w.claimIsTranslation → w.similarPartsFromOriginal → ExcludedFromComparison w
 
+/-! ## 디지털 저장·공유와 복제·배포·방조 -/
+
+/-- 디지털 저장이 복제인가. 법률 제6134호(2000. 7. 1. 시행) 제2조 제14호의 '유형물에 고정'. -/
+inductive IsReproduction (w : World) : Prop
+  | digitalSave (d : Date) : w.savedDigitalFile → w.actDate = some d → 20000701 ≤ d → IsReproduction w
+
+/-- 복제가 아님. -/
+inductive NoReproduction (w : World) : Prop
+  /-- 구법 제2조 제14호의 복제는 '유형물로 다시 제작'이어서 디지털 저장만으로는 아니다. 개정법 시행 뒤의
+  행위라고 단정되지 않으면 복제로 볼 수 없다(2005도872). -/
+  | digitalSaveNotShownLater : w.savedDigitalFile → ¬ w.shownAfter20000701 → NoReproduction w
+
+inductive NotDistribution (w : World) : Prop
+  /-- [법리] 배포는 유형물의 양도·대여다(제2조). 파일을 공유폴더에 담아 둔 것은 배포가 아니다(2005도872). -/
+  | sharedFolder : w.placedInSharedFolder → NotDistribution w
+
+/-- [법리] 복제권 침해의 방조: 정범의 침해를 용이하게 하고, 장래의 침해를 예상하면서 한 경우도 포함하며
+미필적 고의로 충분하다(2005도872). 정범의 침해는 복제이고 허락이 없어야 한다. -/
+def AidingOffense (w : World) : Prop :=
+  Facilitates w ∧ w.foresawInfringingUse ∧ IsReproduction w ∧ ¬ w.holderLicense
+
 /-! ## 결론 -/
 
 /-- 침해의 본문 요건: 보호 대상, 권리, 이용행위, 무권한. -/
@@ -162,6 +224,7 @@ def UnlawfulAct (w : World) : Prop := Infringes w
 inductive NotInfringes (w : World) : Prop
   | noWork : Unprotected w → NotInfringes w
   | noRight : NoRight w → NotInfringes w
+  | noReproduction : NoReproduction w → NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop
