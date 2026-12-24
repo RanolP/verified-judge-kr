@@ -25,21 +25,21 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "그밖의 위 매출누락액에 대응하는 경비에 관하여는" -/
-  f1 : w.claimsExtraCost = true
-  /-- [s7] 원문: "원고가 장부 및 증빙등을 제시하지 못하고 관계장부상 소요된 경비를 발견할 수 없었고" -/
-  f2 : w.noEvidence = true
+  /-- [s7] 원문: "관계장부상 소요된 경비를 발견할 수 없었고" -/
+  f1 : w.noEvidence = true
+  /-- [s7] 원문: "원고가 장부 및 증빙등을 제시하지 못하고" -/
+  f2 : w.taxpayerNoProof = true
 
 theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .unprovedExtra hf.f1 hf.f2
+  exact .absentCost hf.f1 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claimsExtraCost := true
-    noEvidence := true }
+    noEvidence := true
+    taxpayerNoProof := true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

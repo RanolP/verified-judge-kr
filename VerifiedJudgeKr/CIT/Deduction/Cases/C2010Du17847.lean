@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "상가건물을 신축·분양하기 위하여" -/
+  /-- [s10] 원문: "이 사건 토지 등에 신축한 상가건물의 분양수익" -/
   f1 : w.goodsPurchase = true
   /-- [s13] 원문: "원고가 매입채무로 부담하는 것" -/
   f2 : w.owes = some true

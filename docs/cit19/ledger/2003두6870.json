@@ -113,7 +113,7 @@
     {
      "name": "f2",
      "src": "s8",
-     "quote": "당초부터 존재하지 않았던 가공의 채권",
+     "quote": "채권이 있는 것처럼 허위의 자산을 계상한",
      "prop": "w.claimExisted = some false"
     }
    ],

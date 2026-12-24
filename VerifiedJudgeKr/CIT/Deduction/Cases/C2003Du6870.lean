@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1998 사업연도에 그 채권 상당액을 장부상 소멸시키고 대손금으로 처리한" -/
   f1 : w.writeOff = true
-  /-- [s8] 원문: "당초부터 존재하지 않았던 가공의 채권" -/
+  /-- [s8] 원문: "채권이 있는 것처럼 허위의 자산을 계상한" -/
   f2 : w.claimExisted = some false
 
 theorem holding (w : World) (hf : Findings w) : NotDeductible w := by

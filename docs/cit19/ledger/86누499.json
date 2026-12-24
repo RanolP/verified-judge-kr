@@ -117,14 +117,16 @@
     {
      "name": "f1",
      "src": "s7",
-     "quote": "그밖의 위 매출누락액에 대응하는 경비에 관하여는",
-     "prop": "w.claimsExtraCost = true"
+     "quote": "관계장부상 소요된 경비를 발견할 수 없었고",
+     "prop": "w.noEvidence = true",
+     "note": "원심 인정. s15가 수긍"
     },
     {
      "name": "f2",
      "src": "s7",
-     "quote": "원고가 장부 및 증빙등을 제시하지 못하고 관계장부상 소요된 경비를 발견할 수 없었고",
-     "prop": "w.noEvidence = true"
+     "quote": "원고가 장부 및 증빙등을 제시하지 못하고",
+     "prop": "w.taxpayerNoProof = true",
+     "note": "원심 인정. s15가 수긍"
     }
    ],
    "assessments": [],
@@ -134,9 +136,12 @@
     "quote": "매출누락분과 매출원가를 제외한 나머지 비용에 관한 원심인정에 수긍이 가고"
    },
    "goal": "NotDeductible w",
-   "proof": "exact .unprovedExtra hf.f1 hf.f2\n",
-   "model": "claimsExtraCost := true\nnoEvidence := true",
-   "same_case_doctrine": []
+   "proof": "exact .absentCost hf.f1 hf.f2\n",
+   "model": "noEvidence := true\ntaxpayerNoProof := true",
+   "same_case_doctrine": [],
+   "doctrines_used": [
+    "absent_cost"
+   ]
   }
  ]
 }

@@ -167,9 +167,7 @@
    "goal": "NotDeductible w",
    "proof": "exact .recourseLeft hf.f1 hf.f2\n",
    "model": "guaranteePaid := true\nrecourseAvailable := true",
-   "same_case_doctrine": [
-    "guarantee"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }
