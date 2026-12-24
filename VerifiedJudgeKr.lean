@@ -30,11 +30,6 @@ import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
 import VerifiedJudgeKr.Gift.ScopeValidation
 import VerifiedJudgeKr.Gift.ScopeHoldout
-import VerifiedJudgeKr.CIT.DomesticSource
-import VerifiedJudgeKr.CIT.DomesticSourceLaws
-import VerifiedJudgeKr.CIT.DomesticSourceCalibration
-import VerifiedJudgeKr.CIT.DomesticSourceValidation
-import VerifiedJudgeKr.CIT.DomesticSourceHoldout
 import VerifiedJudgeKr.CIT.Interest
 import VerifiedJudgeKr.CIT.InterestLaws
 import VerifiedJudgeKr.CIT.InterestCalibration
@@ -154,3 +149,5 @@ import VerifiedJudgeKr.PIT.IncomeClass.Rules
 import VerifiedJudgeKr.PIT.IncomeClass.Cases
 import VerifiedJudgeKr.CIT.Disposition.Rules
 import VerifiedJudgeKr.CIT.Disposition.Cases
+import VerifiedJudgeKr.CIT.DomesticSource.Rules
+import VerifiedJudgeKr.CIT.DomesticSource.Cases
