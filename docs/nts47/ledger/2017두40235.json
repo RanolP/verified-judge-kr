@@ -241,10 +241,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s39",
-     "quote": "이와 같은 원심의 판단은 정당하다",
+     "src": "s36",
+     "quote": "개정된 납부불성실가산세율",
      "prop": "w.kind = some .unpaid",
-     "note": "납부불성실가산세율에 관한 다툼: s28-s33"
+     "note": "다툼은 납부불성실가산세율: s28-s33. 수긍: s39"
     }
    ],
    "assessments": [],

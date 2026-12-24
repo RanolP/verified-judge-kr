@@ -123,20 +123,20 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "nonFilingPenalty"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s15",
     "quote": "가산세부과처분이 피고의 귀책사유에 기한 것임을 전제로"
    },
    "model": "kind := some .noReturn\nfiling := .missed",
-   "status": "proved",
-   "goal": "Imposable w",
-   "proof": "simp [Imposable, hf.f2, NoReturnBreach, hf.f1]",
-   "same_case_doctrine": [
-    "nonFilingPenalty"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 가산세가 과세관청의 토지등급 적용 잘못(증액경정)에서 생긴 것이어서 재산권 보장에 반해 무효인지다. 과세관청 귀책이나 위헌을 가르는 규칙이 없어, 무신고라는 다투지 않는 사실만으로 부과요건을 보이는 것은 다툼을 가르지 않는다(부분 증명).",
+   "partial": {
+    "goal": "NoReturnBreach w",
+    "proof": "simp [NoReturnBreach, hf.f1]"
+   }
   }
  ]
 }
