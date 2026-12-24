@@ -24,11 +24,6 @@ import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
 import VerifiedJudgeKr.Gift.ScopeValidation
 import VerifiedJudgeKr.Gift.ScopeHoldout
-import VerifiedJudgeKr.CIT.Interest
-import VerifiedJudgeKr.CIT.InterestLaws
-import VerifiedJudgeKr.CIT.InterestCalibration
-import VerifiedJudgeKr.CIT.InterestValidation
-import VerifiedJudgeKr.CIT.InterestHoldout
 import VerifiedJudgeKr.CIT.Donation
 import VerifiedJudgeKr.CIT.DonationLaws
 import VerifiedJudgeKr.CIT.DonationCalibration
@@ -144,3 +139,5 @@ import VerifiedJudgeKr.Gift.CapitalDeal.Rules
 import VerifiedJudgeKr.Gift.CapitalDeal.Cases
 import VerifiedJudgeKr.Gift.PublicInterest.Rules
 import VerifiedJudgeKr.Gift.PublicInterest.Cases
+import VerifiedJudgeKr.CIT.Interest.Rules
+import VerifiedJudgeKr.CIT.Interest.Cases
