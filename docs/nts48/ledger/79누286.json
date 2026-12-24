@@ -18,87 +18,87 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 금하실업주식회사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상 고 인】 동부세무서장  소송수행자 안동식, 박상록",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원 판 결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1979.8.28 선고 78구343 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  원판결 이유에 의하면 원심은",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원고가",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "부가가치세법 부칙 4조 1항에 따라 원고의 재고상품에 포함된 간접세 공제신고 를 함에 있어서 이 사건에서 문제된 할부판매 미수금의 원가도 포함하여 기재한 것이 사실상",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "같은 법조 3항에 이른 바 허위신고에 해당하지만 그것은 원고가 탈세를 하고저 한 고의에서가 아니라 오히려 담당공무원이 같은 법 시행에 따른 제반 사고를 독려함에 있어 절차를 잘 알지 못하고 원고에 권장 지도함에 따라 그렇게 된 것이고 또 위의 활부판매금의 원가에 대하여는 원고가",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s12",
    "text": "같은 법 제6조와",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s13",
    "text": "시행령 6조에 의하여 간접세의 공제를 받을 수 있는 입장에 있었다는 것을 인정하였는 바 기록에 의하면 위의 판단은 상당하므로 문제된 원고의 허위신고에는 정당한 사유가 있는 때에 해당하여",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s14",
    "text": "같은 법 4조 3항에 의한 가산세를 부과할 수는 없다 할 것이고",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s15",
    "text": "이를 탓하는 논지는 이유 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "이에 상고를 기각하고 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s17",
    "text": "대법관 양병호(재판장) 안병수 유태흥 서윤홍",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -106,8 +106,26 @@
    "id": "79누286-1",
    "set": "holdout",
    "old_expect": "noPenalty",
-   "old_facts": "date := 19791211, penaltyType := some .underreport, reliance := some true",
-   "old_note": "원고는 부가가치세법 부칙 제4조 제1항의 재고상품 간접세 공제신고에 할부판매 미수금 원가까지 포함했는데, 이는 사실상 허위신고이나 탈세 고의가 아니라 법 시행 절차를 잘 알지 못한 담당공무원의 권장·지도에 따른 것이고, 원고는 같은 법 제6조와 시행령 제6조에 의해 그 원가에 대한 간접세 공제를 받을 수 있는 입장이었다. 대법원은 이를 인정한 원심을 수긍해"
+   "old_note": "원고는 부가가치세법 부칙 제4조 제1항의 재고상품 간접세 공제신고에 할부판매 미수금 원가까지 포함했는데, 이는 사실상 허위신고이나 탈세 고의가 아니라 법 시행 절차를 잘 알지 못한 담당공무원의 권장·지도에 따른 것이고, 원고는 같은 법 제6조와 시행령 제6조에 의해 그 원가에 대한 간접세 공제를 받을 수 있는 입장이었다. 대법원은 이를 인정한 원심을 수긍해",
+   "court_conclusion": "noPenalty",
+   "conclusion": {
+    "src": "s14",
+    "quote": "같은 법 4조 3항에 의한 가산세를 부과할 수는 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "담당공무원이 같은 법 시행에 따른 제반 사고를 독려함에 있어 절차를 잘 알지 못하고 원고에 권장 지도함에 따라 그렇게 된 것",
+     "prop": "w.advisedByOfficial = true"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼: 담당공무원의 권장·지도에 따른 허위신고에 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. 원심 인정을 수긍해 정당한 사유가 있다고 한 것이 곧 결론이다. 공무원의 지도를 따르면 정당한 사유라는 법리는 없다.",
+   "model": "advisedByOfficial := true",
+   "same_case_doctrine": []
   }
  ]
 }
