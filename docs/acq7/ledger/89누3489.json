@@ -18,62 +18,62 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 부산직할시 북구청장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 부산고등법원 1989.5.9. 선고 88구1851 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  원고의 상고이유에 대하여,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결 이유에 의하면, 원심은 지방세법 제105조 제1항에서 말하는 부동산의 취득이란 부동산의 취득자가 실직적으로 완전한 내용의 소유권을 취득하는가의 여부에 관계없이 소유권이전의 형식에 의한 부동산취득의 모든 경우를 포함하다고 해석함이 상당하므로, 명의신탁에 의한 부동산의 취득도 이에 해당한다고 전제하고, 원고가 소외 1 명의의 이 사건 토지에 대한 지분과 소외 2 명의의 이 사건 건물에 관하여 신탁해지를 원인으로 원고 앞으로 소유권이전등기를 마쳤다면 이와 같은 부동산의 취득은 지방세법 제110조 제1항 제4호 소정의 취득에 해당한다고 할 수 없고, 새로운 부동산취득으로 보아야한다고 판시하고 이에 대한 취득세부과처분을 지지하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "원심의 위와 같은 판단은 당원의 판례(1983.3.8. 선고 81누212 판결; 1984.11.27. 선고 84누52 판결; 1989.3.28. 선고 88누8098 판결 참조)에 따른 것으로서 정당하고 소론과 같은 법리오해의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "이에 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "대법관 윤영철(재판장) 박우동 이재성 김용준",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -81,8 +81,41 @@
    "id": "89누3489-1",
    "set": "holdout",
    "old_expect": "liable",
-   "old_facts": "date := 19900309, branch := .acquire, kind := some .other, registered := some true, nominee := some .twoParty, role := some .nomineeTruster, nontaxable := some false",
-   "old_note": "원고가 소외인들 명의의 토지 지분과 건물에 관하여 신탁해지를 원인으로 자기 앞으로 이전등기를 마친 것은 제110조 제1항 제4호의 비과세 취득이 아니라 새로운 부동산 취득이라는 원심을 지지하였다. 명의신탁 유형은 판결문에 명시되지 않았으나 수탁자 명의에서 신탁자로 직접 환원된 형태다."
+   "old_note": "원고가 소외인들 명의의 토지 지분과 건물에 관하여 신탁해지를 원인으로 자기 앞으로 이전등기를 마친 것은 제110조 제1항 제4호의 비과세 취득이 아니라 새로운 부동산 취득이라는 원심을 지지하였다. 명의신탁 유형은 판결문에 명시되지 않았으나 수탁자 명의에서 신탁자로 직접 환원된 형태다.",
+   "status": "proved",
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심의 위와 같은 판단은"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "이 사건 토지에 대한 지분",
+     "prop": "w.subject = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "신탁해지를 원인으로",
+     "prop": "w.cause = .nomineeRecovery"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "원고 앞으로 소유권이전등기를 마쳤다면",
+     "prop": "w.registeredOwn"
+    }
+   ],
+   "assessments": [],
+   "goal": "Acquired w ∧ ¬ NonTaxed w",
+   "doctrines_used": [
+    "form"
+   ],
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "model": "subject := .property\ncause := .nomineeRecovery\nregisteredOwn := True",
+   "same_case_doctrine": []
   }
  ]
 }
