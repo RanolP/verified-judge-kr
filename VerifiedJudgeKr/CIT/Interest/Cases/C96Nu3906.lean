@@ -77,7 +77,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.2.2.2.2.2.2 ⟨hf.f1, hf.f3, 19861201, 1991, hf.f2, hf.f4, by decide, by decide⟩
+  exact h.2.2.2.2.2.2.2.1 ⟨hf.f1, hf.f3, 19861201, 1991, hf.f2, hf.f4, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 

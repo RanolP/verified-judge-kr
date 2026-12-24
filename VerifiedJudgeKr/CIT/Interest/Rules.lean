@@ -107,6 +107,8 @@ structure World where
   noMinimumAreaRule : Bool
   /-- 주주인 임원에게 거주용 주택(사택)을 사용하게 한 부동산이다. -/
   officerHousing : Bool
+  /-- 보험사업자가 보험업법령의 한도(총자산의 15%) 안에서 재산운용으로 보유한 부동산이다. -/
+  insurerHolding : Bool
   -- 주식
   /-- 주식의 세무상 장부가액. -/
   bookValue : Option Int
@@ -242,11 +244,13 @@ def JustifiedExcuse (w : World) : Prop :=
 def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandatoryHolding
 
 /-- 손금불산입 대상 부동산.
+[법리] 보험사업자가 보험업법령의 한도 안에서 보유한 부동산은 업무에 직접 사용하는 것이다(99두11738). 제1호(미사용)에만 미친다.
 [법리] 주주인 임원에게 사용하게 한 사택은 업무무관지출(법 제27조 제2호, 영 제50조 제1항 제2호)의 문제이고
 업무무관 부동산(제27조 제1호)이 아니다(2014두43301, 2017두56827). -/
 def RealtyTarget (w : World) : Prop :=
   Held w ∧ ¬ NotYetAcquired w ∧ RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w ∧ ¬ MandatoryArea w ∧ w.officerHousing = false ∧
-  ¬ (w.ground = .unused ∧ ConstructionAsUse w)
+  ¬ (w.ground = .unused ∧ ConstructionAsUse w) ∧
+  ¬ (w.ground = .unused ∧ w.insurerHolding = true)
 
 /-! ## 다른 법인의 주식: 구 법 제18조의3 제1항 제1호(~1990), 제2항 제1호(1991~1998) -/
 
@@ -278,7 +282,7 @@ def World.base : World :=
     constructionContinued := false, bookValue := none, fromSpecificLender := false, freeShare := false, taxedBonusShare := false, related := True,
     loanSubstance := True, businessRelated := False, delayJustified := False, claimAbsent := False,
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
-    mainLine := False, noMinimumAreaRule := false, officerHousing := false, revenueMet := False,
+    mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, revenueMet := False,
     mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
     publicFunds := False }
 

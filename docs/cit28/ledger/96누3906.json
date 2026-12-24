@@ -258,7 +258,7 @@
    },
    "status": "proved",
    "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact h.2.2.2.2.2.2.2 ⟨hf.f1, hf.f3, 19861201, 1991, hf.f2, hf.f4, by decide, by decide⟩",
+   "proof": "intro h\nexact h.2.2.2.2.2.2.2.1 ⟨hf.f1, hf.f3, 19861201, 1991, hf.f2, hf.f4, by decide, by decide⟩",
    "model": "ground := .unused\nconstructionStart := some 19861201\nconstructionContinued := true\nfiscalYear := some 1991",
    "note": "1990·1991 사업연도 가운데 뒤의 해를 담았다. 앞의 해도 같은 규칙으로 성립한다.",
    "same_case_doctrine": []
