@@ -99,7 +99,7 @@ structure World where
   fairPractice : Prop
   /-- 작업진행률을 계산할 수 없다. -/
   progressUnknown : Prop
-  /-- 후발적 사유로 그 소득이 실현되지 않는 것으로 확정되었다. -/
+  /-- 후발적 사유(해제, 사업상 정당한 사유의 감액 등)로 그 소득이 실현되지 않는 것으로 확정되었다. -/
   unrealized : Prop
 
 def World.base : World where
@@ -129,7 +129,7 @@ def World.base : World where
   disputeReasonable := True
   legalBar := False
   fairPractice := True
-  progressUnknown := False
+  progressUnknown := True
   unrealized := True
 
 /-! ## 사업연도 -/
