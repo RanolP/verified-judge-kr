@@ -62,7 +62,8 @@
   "SelfSupply",
   "PersonalSupply",
   "BusinessGift",
-  "CausedBeforeClosure"
+  "CausedBeforeClosure",
+  "OwnBusinessGoods"
  ],
  "doctrines": {
   "trustee_supplier": {

@@ -59,7 +59,7 @@ structure Findings (w : World) : Prop where
   f2 : w.object = some .movable
 
 theorem holding (w : World) (hf : Findings w) : ¬ SelfSupply w := by
-  intro h
+  intro ⟨_, h⟩
   rcases h with ⟨h, _⟩ | ⟨h, _⟩ | h <;> (rw [hf.f1] at h; exact absurd h (by simp))
 
 #assert_no_extra_axioms holding

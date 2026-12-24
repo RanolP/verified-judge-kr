@@ -199,21 +199,26 @@ def ClosureSupply (w : World) : Prop :=
   (∃ b, w.business = some b) ∧ (∃ d, w.closedOn = some d) ∧ w.heldAtClosure = some true ∧
   InputOk 20070101 w
 
+/-- 자기 사업과 관련하여 생산·취득한 재화(법 제6조②③). 자가·개인적 공급과 사업상 증여의 공통 요건. -/
+def OwnBusinessGoods (w : World) : Prop :=
+  (∃ b, w.business = some b) ∧ w.usedInBusiness = some true
+
 /-- 자가공급. 면세사업 사용(시행령 제15조① 제1호, 공제 요건 2008. 2. 22.부터), 비영업용 소형승용차
 (같은 항 제2호, 1979. 1. 1.부터 공제 요건), 판매목적 타사업장 반출(같은 조 ②). -/
 def SelfSupply (w : World) : Prop :=
-  (w.use = some .exemptBusiness ∧ InputOk 20080222 w) ∨
-  (w.use = some .nonBusinessCar ∧ InputOk 19790101 w) ∨
-  w.use = some .otherSiteForSale
+  OwnBusinessGoods w ∧
+  ((w.use = some .exemptBusiness ∧ InputOk 20080222 w) ∨
+   (w.use = some .nonBusinessCar ∧ InputOk 19790101 w) ∨
+   w.use = some .otherSiteForSale)
 
 /-- 개인적 공급(시행령 제16조①). 공제 요건은 2002. 1. 1.(대통령령 제17460호)부터. 대가가 낮은 경우는
 시가를 어휘에 두지 않아 무상만 다룬다. -/
 def PersonalSupply (w : World) : Prop :=
-  w.use = some .employeePersonal ∧ w.unrelatedToBusiness ∧ w.paid = some false ∧ InputOk 20020101 w
+  OwnBusinessGoods w ∧ w.use = some .employeePersonal ∧ w.unrelatedToBusiness ∧ w.paid = some false ∧ InputOk 20020101 w
 
 /-- 사업상 증여(시행령 제16조②). 주된 대가에 포함된 것과 견본품은 아니다. 공제 요건은 1983. 1. 1.부터. -/
 def BusinessGift (w : World) : Prop :=
-  w.use = some .giftToCustomers ∧ ¬ w.priceInMainSupply ∧ InputOk 19830101 w
+  OwnBusinessGoods w ∧ w.use = some .giftToCustomers ∧ ¬ w.priceInMainSupply ∧ InputOk 19830101 w
 
 /-! ## 부정 결론에 쓰는 보조 정리 -/
 

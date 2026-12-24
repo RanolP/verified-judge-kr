@@ -173,7 +173,7 @@
    "old_expect": "notSupply",
    "old_note": "직접 판매 목적의 반출이 아니라 과세사업인 통조림 제조용 원료로 반출한 것이므로 반출 자체는 재화의 공급이 아니고 통조림 판매 시에 과세거래가 된다고 하여 피고 주장을 배척하였다.",
    "goal": "¬ SelfSupply w",
-   "proof": "intro h\nrcases h with ⟨h, _⟩ | ⟨h, _⟩ | h <;> (rw [hf.f1] at h; exact absurd h (by simp))",
+   "proof": "intro ⟨_, h⟩\nrcases h with ⟨h, _⟩ | ⟨h, _⟩ | h <;> (rw [hf.f1] at h; exact absurd h (by simp))",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s17",
