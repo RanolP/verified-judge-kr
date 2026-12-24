@@ -29,15 +29,15 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것) 제94조 제1항 제2호" -/
   f1 : w.lawBefore = some 6781
-  /-- [s9] 원문: "원고가 이 사건 아파트를 양도할 당시" -/
+  /-- [s9] 원문: "이 사건 아파트는 재건축조합에 제공되어" -/
   f2 : w.asset = some .reconstructionHome
   /-- [s9] 원문: "이 사건 아파트는 재건축조합에 제공되어" -/
   f3 : w.providedToReconstruction = true
   /-- [s9] 원문: "구 주택건설촉진법에 의한 주택건설사업계획승인이 있은 이상" -/
   f4 : w.planApproved = true
 
-theorem holding (w : World) (hf : Findings w) : Taxable w := by
-  exact Or.inr (Or.inl ⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩)
+theorem holding (w : World) (hf : Findings w) : RightCharge w := by
+  exact ⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩
 
 #assert_no_extra_axioms holding
 

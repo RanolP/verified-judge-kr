@@ -189,16 +189,17 @@
      "prop": "w.keptBuyerPosition"
     }
    ],
-   "goal": "Taxable w",
+   "goal": "LandCharge w",
    "doctrines_used": [
     "buyer_position"
    ],
    "status": "proved",
-   "proof": "exact Or.inl ⟨Or.inr ⟨7006, hf.f1, by omega⟩, Or.inr (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))⟩",
+   "proof": "exact ⟨Or.inr ⟨7006, hf.f1, by omega⟩, Or.inr (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))⟩",
    "model": "lawBefore := some 7006\nasset := some .unpaidPurchase\nkeptBuyerPosition := True",
    "same_case_doctrine": [
     "buyer_position"
-   ]
+   ],
+   "note": "결론의 분류(권리가 아니라 부동산의 양도)만 증명한다. 권리 양도여도 Taxable은 성립하므로 Taxable은 쟁점을 가르지 못한다. 미등기 중과세율은 이 영역 규칙 밖이다."
   }
  ]
 }

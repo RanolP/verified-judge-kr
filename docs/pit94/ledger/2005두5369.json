@@ -92,7 +92,7 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "원고가 이 사건 아파트를 양도할 당시",
+     "quote": "이 사건 아파트는 재건축조합에 제공되어",
      "prop": "w.asset = some .reconstructionHome"
     },
     {
@@ -109,16 +109,17 @@
     }
    ],
    "assessments": [],
-   "goal": "Taxable w",
+   "goal": "RightCharge w",
    "doctrines_used": [
     "reconstruction_right"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inl ⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩)",
+   "proof": "exact ⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩",
    "model": "lawBefore := some 6781\nasset := some .reconstructionHome\nprovidedToReconstruction := true\nplanApproved := true",
    "same_case_doctrine": [
     "reconstruction_right"
-   ]
+   ],
+   "note": "결론의 분류(부동산을 취득할 수 있는 권리)만 증명한다. 실지거래가액에 의한 산정은 이 영역 규칙 밖이다."
   }
  ]
 }

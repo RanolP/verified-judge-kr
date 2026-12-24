@@ -9,16 +9,20 @@
  "goals": {
   "lawful": [
    "Taxable w",
+   "LandCharge w",
+   "RightCharge w",
    "AccessoriesTaxable w",
    "ForeignCorpCharge w"
   ],
   "unlawful": [
-   "¬ Taxable w",
-   "¬ ForeignShareCharge w"
+   "¬ Taxable w"
   ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": [
+  "LandCharge w",
+  "RightCharge w"
+ ],
  "conclusion_ko": {
   "lawful": "과세대상 자산의 양도로 과세한 것이 적법하다",
   "unlawful": "그 과세는 위법하다",

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세는 위법하다
 [s9] 원문: "그러한 이축권의 양도도 양도소득세 과세대상인 자산의 양도에 해당할 여지가 없다"
 
-이 판결이 스스로 세운 법리로 증명함: acquisition_purpose
+**미증명** (rule_gap): 쟁점이 이축권이 부동산을 취득할 수 있는 권리인지인데, 받을 수 있는 판단은 "부동산 자체의 취득을 목적으로 하는 권리가 아니다"(s8)뿐이다. 이는 그 권리의 정의(s7)를 부정한 말이라 결론을 되풀이한다. 이축권의 내용(s8: 건축허가를 받아 건물을 건축할 수 있는 권리)에서 이를 끌어내는 규칙은 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -36,20 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "부동산 자체의 취득을 목적으로 하는 권리를 의미한다고 볼 수 없으므로" -/
   a1 : ¬ w.aimsAtRealty
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable w := by
-  intro h
-  rcases h with h | h | h | h | h | h
-  · simp [LandCharge, hf.f2] at h
-  · rcases h with ⟨_, h | h⟩
-    · simp [hf.f2] at h
-    · exact ha.a1 h.2
-  · exact h.2.2.2 ⟨4803, hf.f1, by omega⟩
-  · simp [ListedShareCharge, ShareItem, hf.f2] at h
-  · simp [OldKosdaqCharge, hf.f2] at h
-  · simp [UnlistedShareCharge, hf.f2] at h
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

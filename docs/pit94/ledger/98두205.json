@@ -109,16 +109,16 @@
      "prop": "¬ w.aimsAtRealty"
     }
    ],
-   "goal": "¬ Taxable w",
    "doctrines_used": [
     "acquisition_purpose"
    ],
-   "status": "proved",
-   "proof": "intro h\nrcases h with h | h | h | h | h | h\n· simp [LandCharge, hf.f2] at h\n· rcases h with ⟨_, h | h⟩\n  · simp [hf.f2] at h\n  · exact ha.a1 h.2\n· exact h.2.2.2 ⟨4803, hf.f1, by omega⟩\n· simp [ListedShareCharge, ShareItem, hf.f2] at h\n· simp [OldKosdaqCharge, hf.f2] at h\n· simp [UnlistedShareCharge, hf.f2] at h",
+   "status": "unproved",
    "model": "lawBefore := some 4803\nasset := some .relocationRight",
    "same_case_doctrine": [
     "acquisition_purpose"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "쟁점이 이축권이 부동산을 취득할 수 있는 권리인지인데, 받을 수 있는 판단은 \"부동산 자체의 취득을 목적으로 하는 권리가 아니다\"(s8)뿐이다. 이는 그 권리의 정의(s7)를 부정한 말이라 결론을 되풀이한다. 이축권의 내용(s8: 건축허가를 받아 건물을 건축할 수 있는 권리)에서 이를 끌어내는 규칙은 없다."
   }
  ]
 }
