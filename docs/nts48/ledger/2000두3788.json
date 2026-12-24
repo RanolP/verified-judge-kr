@@ -142,7 +142,15 @@
     "src": "s21",
     "quote": "정당한 사유가 있는 경우에 해당하지 않는다고 판단한 것은 정당"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s21",
+     "quote": "원고의 의무해태",
+     "prop": "w.reportedShort = true",
+     "note": "비업무용 토지가 아니라고 보고 신고한 것을 의무해태라고 했다(s21)."
+    }
+   ],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",

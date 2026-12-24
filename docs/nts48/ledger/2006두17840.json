@@ -158,7 +158,8 @@
      "name": "a1",
      "src": "s18",
      "quote": "제1심과 항소심 법원도 견해가 나뉘었던 점",
-     "prop": "w.viewConflict"
+     "prop": "w.viewConflict",
+     "note": "원심(제1심 인용)의 판단. 수긍 구절은 같은 문장 s18(\"원심의 위와 같은 판단은 정당\")."
     }
    ],
    "status": "unproved",

@@ -22,28 +22,21 @@ namespace I1
 법원의 결론: 가산세 부과가 적법하다(면제할 정당한 사유가 없다)
 [s12] 원문: "납부의무불이행에 관하여 정당한 사유가 있다고 할 수는 없다"
 
-**미증명** (rule_gap): 다툼: 기한 전 징수유예 신청 후 결정을 기다리며 납부하지 않은 것에 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. "징수유예사유가 발생하였다고 하여 곧바로 … 볼 수 없을 뿐만 아니라"는 언제 정당한 사유가 아닌지를 정하지 않는다. 기한 당시 징수유예의 효력이 없었다는 것만 부분 증명한다.
+**미증명** (rule_gap): 다툼: 기한 전 징수유예 신청 후 결정을 기다리며 납부하지 않은 것에 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. "징수유예사유가 발생하였다고 하여 곧바로 … 볼 수 없을 뿐만 아니라"는 언제 정당한 사유가 아닌지를 정하지 않는다. 징수유예 통지서 발부일은 판결에 없어(결정일 1993.10.6.만 있다) 기한 당시 효력이 없었다는 부분 증명은 내렸다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "1993. 10. 6. 원고의 징수유예신청을 받아들여" -/
-  f1 : ∀ n, w.deferralNotified = some n → 19931006 ≤ n
+  /-- [s11] 원문: "유예신청한 신고세액을 납부하지 아니한 채 납부기한을 도과" -/
+  f1 : w.reportedShort = true
   /-- [s11] 원문: "자진신고납부기한은 취득일로부터 30일 이내인 같은 해 9. 22." -/
   f2 : w.deadline = some 19930922
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ DeferralEffective w 19930922 := by
-  rintro ⟨n, hn, hle⟩
-  exact absurd (Nat.le_trans (hf.f1 n hn) hle) (by decide)
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    deadline := some 19930922
-    deferralNotified := some 19931006 }
+    reportedShort := true
+    deadline := some 19930922 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, rfl⟩

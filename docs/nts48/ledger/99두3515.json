@@ -125,8 +125,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s14",
-     "quote": "이 사건 부가가치세의 신고·납부의무 등을 해태하게 되었다",
+     "src": "s16",
+     "quote": "신고·납부의무 등을 해태한",
      "prop": "w.reportedShort = true"
     }
    ],

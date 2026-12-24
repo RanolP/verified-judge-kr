@@ -106,9 +106,9 @@
     {
      "name": "f1",
      "src": "s11",
-     "quote": "1993. 10. 6. 원고의 징수유예신청을 받아들여",
-     "prop": "∀ n, w.deferralNotified = some n → 19931006 ≤ n",
-     "note": "통지서 발부는 결정(1993.10.6.) 뒤라는 것을 전제로 옮겼다. 발부일 자체는 판결에 없다."
+     "quote": "유예신청한 신고세액을 납부하지 아니한 채 납부기한을 도과",
+     "prop": "w.reportedShort = true",
+     "note": "원심 사실. 대법원은 기한 전 유예결정이 없었다는 점(s12)을 들어 파기했고 미납 자체는 다투어지지 않았다."
     },
     {
      "name": "f2",
@@ -121,12 +121,8 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼: 기한 전 징수유예 신청 후 결정을 기다리며 납부하지 않은 것에 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. \"징수유예사유가 발생하였다고 하여 곧바로 … 볼 수 없을 뿐만 아니라\"는 언제 정당한 사유가 아닌지를 정하지 않는다. 기한 당시 징수유예의 효력이 없었다는 것만 부분 증명한다.",
-   "model": "deadline := some 19930922\ndeferralNotified := some 19931006",
-   "partial": {
-    "goal": "¬ DeferralEffective w 19930922",
-    "proof": "rintro ⟨n, hn, hle⟩\nexact absurd (Nat.le_trans (hf.f1 n hn) hle) (by decide)"
-   },
+   "unproved_reason": "다툼: 기한 전 징수유예 신청 후 결정을 기다리며 납부하지 않은 것에 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. \"징수유예사유가 발생하였다고 하여 곧바로 … 볼 수 없을 뿐만 아니라\"는 언제 정당한 사유가 아닌지를 정하지 않는다. 징수유예 통지서 발부일은 판결에 없어(결정일 1993.10.6.만 있다) 기한 당시 효력이 없었다는 부분 증명은 내렸다.",
+   "model": "reportedShort := true\ndeadline := some 19930922",
    "consistent_proof": "refine ⟨?_, rfl⟩\nintro n h\ncases h\nexact Nat.le_refl _",
    "same_case_doctrine": []
   }

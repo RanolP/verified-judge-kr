@@ -257,12 +257,8 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "다툼: 횡령 사실을 안 뒤의 가산세도 부과할 수 없는가(정당한 사유 판단의 기준시점). 빠진 것: 법리(s28)의 \"특별한 사정이 없는 한\"에 관해 이 사건에 특별한 사정이 없다고 말한 문장. 없음을 전제로 두지 않았다. 기한 당시의 면제 사유까지만 부분 증명한다.",
+   "unproved_reason": "다툼: 횡령 사실을 안 뒤의 가산세도 부과할 수 없는가(정당한 사유 판단의 기준시점). 빠진 것: 법리(s28)의 \"특별한 사정이 없는 한\"에 관해 이 사건에 특별한 사정이 없다고 말한 문장. 없음을 전제로 두지 않았다. 기한 당시 면제 사유가 있었다는 부분 명제는 전제 a1에 기한을 대입한 것뿐이라 부분 증명으로 두지 않았다.",
    "model": "reportedShort := true\ndeadline := some 20100101\nperformanceUnexpectable := fun _ => True",
-   "partial": {
-    "goal": "∃ d, w.deadline = some d ∧ Excused w d",
-    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f1\nexact ⟨d, hd, Or.inl (ha.a1 d hlt)⟩"
-   },
    "consistent_proof": "refine ⟨⟨⟨20100101, rfl, by decide⟩, rfl⟩, ⟨fun _ _ => Or.inr trivial⟩⟩",
    "same_case_doctrine": []
   },
@@ -301,12 +297,8 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "다툼: 횡령 사실을 안 뒤의 가산세도 부과할 수 없는가(정당한 사유 판단의 기준시점). 빠진 것: 법리(s28)의 \"특별한 사정이 없는 한\"에 관해 이 사건에 특별한 사정이 없다고 말한 문장. 없음을 전제로 두지 않았다. 기한 당시의 면제 사유까지만 부분 증명한다.",
+   "unproved_reason": "다툼: 횡령 사실을 안 뒤의 가산세도 부과할 수 없는가(정당한 사유 판단의 기준시점). 빠진 것: 법리(s28)의 \"특별한 사정이 없는 한\"에 관해 이 사건에 특별한 사정이 없다고 말한 문장. 없음을 전제로 두지 않았다. 기한 당시 면제 사유가 있었다는 부분 명제는 전제 a1에 기한을 대입한 것뿐이라 부분 증명으로 두지 않았다.",
    "model": "reportedShort := true\ndeadline := some 20100101\nperformanceUnexpectable := fun _ => True",
-   "partial": {
-    "goal": "∃ d, w.deadline = some d ∧ Excused w d",
-    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f1\nexact ⟨d, hd, Or.inl (ha.a1 d hlt)⟩"
-   },
    "consistent_proof": "refine ⟨⟨⟨20100101, rfl, by decide⟩, rfl⟩, ⟨fun _ _ => Or.inr trivial⟩⟩",
    "same_case_doctrine": []
   }

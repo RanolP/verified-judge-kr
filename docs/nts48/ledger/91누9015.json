@@ -117,7 +117,14 @@
     "src": "s15",
     "quote": "이 사건 가산세부과가 적법하다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "그 신고 및 납부의무를 해태함",
+     "prop": "w.reportedShort = true"
+    }
+   ],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
