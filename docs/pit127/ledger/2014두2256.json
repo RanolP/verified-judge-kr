@@ -319,12 +319,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s19",
-     "quote": "2008 사업연도 법인세 신고를 하면서",
-     "prop": "w.sellerIsDomesticCorp = true"
-    },
-    {
      "name": "f2",
      "src": "s38",
      "quote": "구 소득세법 제16조 제2호에서 정한 내국법인이 발행한 채권에 해당하는 이상",
@@ -338,12 +332,11 @@
     }
    ],
    "assessments": [],
-   "goal": "SellerMustWithhold w",
-   "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
-   "model": "sellerIsDomesticCorp := true\nbondIssuedByDomesticCorp := true\nsoldBondDuringInterestPeriod := true",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "빠진 사실: 원고가 내국법인이라는 인정. 구 법인세법 제73조 제8항(s47)은 채권을 매도하는 내국법인에 관한 것인데, 판결에는 원고가 법인세를 신고했다는 문장(s19)만 있고 내국법인이라는 문장이 없다. 상호의 \"주식회사\"는 당사자 표시(s1)에만 있다.",
+   "same_case_doctrine": [],
+   "model": "bondIssuedByDomesticCorp := true\nsoldBondDuringInterestPeriod := true"
   }
  ]
 }

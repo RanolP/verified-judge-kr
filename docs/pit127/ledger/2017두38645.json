@@ -321,16 +321,11 @@
     }
    ],
    "assessments": [],
-   "goal": "ForfeitureIsPayment w",
-   "doctrines_used": [
-    "forfeited_deposit"
-   ],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
-   "model": "sellerIsForeignCorp := true\nforfeitureClause := true\ndepositForfeited := true",
-   "same_case_doctrine": [
-    "forfeited_deposit"
-   ]
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "빠진 사실: 몰취된 계약금을 국내에서 지급했다는 인정. 법리(s30, s33)와 제93조 제11호 (나)목(s28)은 국내에서 지급한 계약금·위약금을 말하는데, 인정사실(s8, s9)은 CDL에 지급했다고만 적고 지급 장소를 적지 않았다. s13의 \"국내에서 지급하는 위약금\"은 과세관청의 평가다.",
+   "same_case_doctrine": [],
+   "model": "sellerIsForeignCorp := true\nforfeitureClause := true\ndepositForfeited := true"
   }
  ]
 }

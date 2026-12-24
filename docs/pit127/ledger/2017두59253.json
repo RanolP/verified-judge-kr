@@ -386,7 +386,7 @@
      "name": "f3",
      "src": "s53",
      "quote": "이 사건 최종투자자들은 모두 미국 거주자인 점",
-     "prop": "w.usResidentMembersOnly = true"
+     "prop": "w.shareMembersUsResident = true"
     }
    ],
    "assessments": [
@@ -403,7 +403,7 @@
    ],
    "status": "proved",
    "proof": "exact ⟨hf.f1, hf.f2, hf.f3, ha.a1⟩",
-   "model": "payeeForm := some .limitedPartnership\npayeeUsLaw := true\nusResidentMembersOnly := true",
+   "model": "payeeForm := some .limitedPartnership\npayeeUsLaw := true\nshareMembersUsResident := true",
    "same_case_doctrine": [
     "transparent_resident"
    ]

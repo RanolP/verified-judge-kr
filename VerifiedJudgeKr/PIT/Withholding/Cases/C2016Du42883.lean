@@ -42,7 +42,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "미국법인인 Intellectual Ventures Global Licensing, L.L.C" -/
   f1 : w.payeeUsLaw = true
-  /-- [s22] 원문: "국내에 등록된 특허권의 사용료에 해당하는 부분만" -/
+  /-- [s22] 원문: "국내에 등록된 특허권의 사용료에 해당하는 부분만 구 법인세법 제93조 제9호가 정한 외국법인의 국내원천소득에 해당하고 나머지 사용료는" -/
   f2 : w.patentUnregisteredInKorea = true
 
 theorem holding (w : World) (hf : Findings w) : UnregisteredPatentNotDomestic w := by

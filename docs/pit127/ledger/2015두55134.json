@@ -382,7 +382,7 @@
      "name": "f3",
      "src": "s56",
      "quote": "이 사건 최종투자자들은 모두 미국 거주자인 점",
-     "prop": "w.usResidentMembersOnly = true"
+     "prop": "w.shareMembersUsResident = true"
     },
     {
      "name": "f4",
@@ -405,7 +405,7 @@
    ],
    "status": "proved",
    "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, ha.a1⟩, hf.f2, Or.inr hf.f4⟩",
-   "model": "payeeForm := some .limitedPartnership\npayeeUsLaw := true\nusResidentMembersOnly := true\nasset := some .stock",
+   "model": "payeeForm := some .limitedPartnership\npayeeUsLaw := true\nshareMembersUsResident := true\nasset := some .stock",
    "same_case_doctrine": [
     "transparent_resident"
    ]

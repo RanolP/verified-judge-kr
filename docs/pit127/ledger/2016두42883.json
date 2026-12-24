@@ -181,8 +181,9 @@
     {
      "name": "f2",
      "src": "s22",
-     "quote": "국내에 등록된 특허권의 사용료에 해당하는 부분만",
-     "prop": "w.patentUnregisteredInKorea = true"
+     "quote": "국내에 등록된 특허권의 사용료에 해당하는 부분만 구 법인세법 제93조 제9호가 정한 외국법인의 국내원천소득에 해당하고 나머지 사용료는",
+     "prop": "w.patentUnregisteredInKorea = true",
+     "note": "법원이 사용료를 국내 등록 특허분과 나머지로 나누었다. 이 쟁점이 다루는 것은 나머지(국내 미등록분)다."
     }
    ],
    "assessments": [],

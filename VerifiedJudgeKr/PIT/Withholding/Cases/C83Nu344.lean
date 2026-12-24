@@ -21,28 +21,9 @@ namespace I1
 
 법원의 결론: 처분(또는 그 쟁점 부분)은 위법하다
 [s9] 원문: "원심의 위 인정판단은 정당하고"
+
+**미증명** (rule_gap): 법원은 원고가 이자를 지급했다고 인정할 증거가 없다는 이유(지급 사실의 증명 부족)로 처분을 위법하다고 보았다(s9). 증거 없음을 "지급하지 않았다"로 바꿀 수 없고, 지급 사실의 증명책임을 적은 일반 법리가 판결에 없어 규칙을 두지 않았다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "원고가위 금 120,600,000원의 사채이자를 지급하였다고 인정할 증거가 없다" -/
-  f1 : w.paid ≠ some true
-
-theorem holding (w : World) (hf : Findings w) : ¬ PayerOfIncome w := by
-  intro h
-  exact hf.f1 h.1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    paid := some false }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

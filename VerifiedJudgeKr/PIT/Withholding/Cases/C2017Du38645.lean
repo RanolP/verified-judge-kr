@@ -64,7 +64,7 @@ namespace I2
 법원의 결론: 처분(또는 그 쟁점 부분)은 적법하다
 [s39] 원문: "외국법인인 CDL에 최종적으로 귀속된 위 계약금의 25%에 해당하는 금원을 원천징수하여 납부할 의무가 있다"
 
-이 판결이 스스로 세운 법리로 증명함: forfeited_deposit
+**미증명** (no_facts): 빠진 사실: 몰취된 계약금을 국내에서 지급했다는 인정. 법리(s30, s33)와 제93조 제11호 (나)목(s28)은 국내에서 지급한 계약금·위약금을 말하는데, 인정사실(s8, s9)은 CDL에 지급했다고만 적고 지급 장소를 적지 않았다. s13의 "국내에서 지급하는 위약금"은 과세관청의 평가다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -75,11 +75,6 @@ structure Findings (w : World) : Prop where
   f2 : w.forfeitureClause = true
   /-- [s39] 원문: "약정에 따라 계약금 590억 원이 위약금으로 몰취되었으므로" -/
   f3 : w.depositForfeited = true
-
-theorem holding (w : World) (hf : Findings w) : ForfeitureIsPayment w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

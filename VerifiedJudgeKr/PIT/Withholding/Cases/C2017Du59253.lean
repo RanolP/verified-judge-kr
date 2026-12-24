@@ -71,7 +71,7 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "미국 델라웨어(Delaware)주 법률에 의하여 설립되어" -/
   f2 : w.payeeUsLaw = true
   /-- [s53] 원문: "이 사건 최종투자자들은 모두 미국 거주자인 점" -/
-  f3 : w.usResidentMembersOnly = true
+  f3 : w.shareMembersUsResident = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -88,7 +88,7 @@ def model : World :=
   { World.base with
     payeeForm := some .limitedPartnership
     payeeUsLaw := true
-    usResidentMembersOnly := true }
+    shareMembersUsResident := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
