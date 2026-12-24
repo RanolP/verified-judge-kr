@@ -68,7 +68,7 @@ namespace I2
 **미증명** (rule_gap): 이 쟁점은 실지거래가액으로 한 당초 처분이 취소된 뒤 기준시가로 다시 부과하는 것이 실질과세원칙·금반언의 원칙에 반하는가이고, 법원은 구 소득세법 제127조(결정 후의 경정)에 따라 위법하지 않다고 했다(s15). 규칙에는 재처분·경정의 허용 여부나 금반언에 관한 법리가 없다. 기준(Lawful w)으로 보더라도 신고 내용, 양도일, 취득 상대방·실지취득가액이 판결문에 없어 ¬ FilingGround w와 ¬ PublicGround w를 세울 수 없다('달리 실지거래가액 적용요건에 해당되지 아니한다 하여'는 과세관청이 본 내용이라 전제가 될 수 없다). 기준시가 원칙 시기라는 점만 부분 증명했다(양도일이 없어 '법률 제4661호로 개정되기 전의 것' 표기에 기댄 근사다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "기준시가에 의하여 양도소득세를 부과한 것으로서" -/
   f1 : w.assessed = .standard
@@ -76,13 +76,16 @@ structure Findings (w : World) : Prop where
   f2 : w.asset = .realty
   /-- [m1] 원문: "구 소득세법(1993. 12. 31. 법률 제4661호로 개정되기 전의 것) 제23조 제4항 제1호" -/
   f3 : w.lawBefore = some 4661
-  /-- [s10] 원문: "이 사건 토지의 양도는 그 실지양도가액을 파악할 수 없는 경우에 해당한다고 보아야 할 것이다" -/
-  f4 : w.transferPrice = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.transferDate = none
 
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 토지의 양도는 그 실지양도가액을 파악할 수 없는 경우에 해당한다고 보아야 할 것이다" -/
+  a1 : w.transferPrice = none
+
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : StdEra w := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : StdEra w := by
   exact ⟨by simp [LawHas, Has, hf.f5, hf.f3], by simp [LawLacks, Lacks, hf.f5, hf.f3], Or.inl hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
@@ -92,8 +95,8 @@ def model : World :=
   { World.base with
     lawBefore := some 4661 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

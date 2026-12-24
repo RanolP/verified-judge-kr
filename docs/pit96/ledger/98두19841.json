@@ -185,19 +185,20 @@
      "prop": "w.lawBefore = some 4661"
     },
     {
-     "name": "f4",
-     "src": "s10",
-     "quote": "이 사건 토지의 양도는 그 실지양도가액을 파악할 수 없는 경우에 해당한다고 보아야 할 것이다",
-     "prop": "w.transferPrice = none"
-    },
-    {
      "name": "f5",
      "src": "whole",
      "quote": "",
      "prop": "w.transferDate = none"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이 사건 토지의 양도는 그 실지양도가액을 파악할 수 없는 경우에 해당한다고 보아야 할 것이다",
+     "prop": "w.transferPrice = none"
+    }
+   ],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
@@ -207,7 +208,8 @@
     "proof": "exact ⟨by simp [LawHas, Has, hf.f5, hf.f3], by simp [LawLacks, Lacks, hf.f5, hf.f3], Or.inl hf.f2⟩"
    },
    "model": "lawBefore := some 4661",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "a1(s10)은 실지거래가액을 파악할 수 없는 경우에 해당한다는 법 적용 판단이라 findings에서 옮겼다(98두19841-1과 같다)."
   }
  ]
 }
