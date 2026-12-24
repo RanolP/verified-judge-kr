@@ -34,7 +34,8 @@
    "Voided w",
    "¬ DividendAllowed w",
    "¬ PersonalDisposalAllowed w",
-   "¬ BenefitIncome w"
+   "¬ BenefitIncome w",
+   "DeemingBarred w"
   ],
   "undetermined": []
  },
@@ -90,7 +91,8 @@
   "EstimateAmountProper",
   "DividendAllowed",
   "PersonalDisposalAllowed",
-  "BenefitIncome"
+  "BenefitIncome",
+  "DeemingBarred"
  ],
  "doctrines": {
   "omitted_sales": {
@@ -248,6 +250,13 @@
    "text": "사외유출된 가공의 부가가치세 매입세액 상당액도 소득처분 대상이다",
    "sources": [
     "2007두1439"
+   ]
+  },
+  "third_party_attribution": {
+   "text": "사외유출액의 귀속자가 제3자로 밝혀지면 귀속불분명이 아니므로 대표자 상여로 할 수 없다",
+   "sources": [
+    "90누6163",
+    "91누4133"
    ]
   }
  },

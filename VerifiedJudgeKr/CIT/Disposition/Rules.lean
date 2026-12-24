@@ -232,6 +232,12 @@ def Chargeable (w : World) : Prop :=
       (w.disposed = some .dividend ∧ w.position = some .shareholder ∧ Received w) ∨
       (w.disposed = some .otherIncome ∧ w.position = some .outsider ∧ Received w))))
 
+/-- 제106조 제1항 제1호 단서(구 제94조의2 제1항 제1호 단서)는 귀속이 불분명할 때만 대표자 귀속으로 본다.
+[법리] 귀속자가 법인 밖의 제3자로 밝혀지면 상여로 처분할 수 없다 (third_party_attribution).
+여기서 `position`은 금액의 귀속자의 지위다. -/
+def DeemingBarred (w : World) : Prop :=
+  w.disposed = some .bonus ∧ w.position = some .outsider
+
 /-- [법리] 법인의 사업·채무에 쓴 금액은 귀속자에게 과세하지 않는다 (company_use). `Chargeable`의 예외다. -/
 def CompanyUse (w : World) : Prop := w.fundUse ≠ none
 
