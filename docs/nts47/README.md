@@ -1,5 +1,8 @@
 # 가산세 부과 요건: 의무 위반, 부정행위 중가산세, 고지서 구분 기재 (국세기본법 §47~§47의5, 구 개별세법)
 
+> 새 대장(`ledger/`, `rules.json`, `rules_notes.md`, `ledger_gaps.txt`, `VerifiedJudgeKr/NTS/PenaltyKind/`)이 따로 있다.
+> 아래 설명은 옛 `PenaltyKind*.lean`에 관한 것이다.
+
 | 파일 | 내용 |
 |---|---|
 | `VerifiedJudgeKr/NTS/PenaltyKind.lean` | 규칙(`literal`, `calibrated`; 현재 같음) |
