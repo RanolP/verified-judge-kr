@@ -81,7 +81,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "법률 제10423호로 개정되기 전의 것" -/
   f1 : w.lawBefore = some 10423
-  /-- [s22] 원문: "국내에 등록된 특허권의 사용료에 해당하는 부분만" -/
+  /-- [s22] 원문: "나머지 사용료에 대응하는 부분" -/
   f2 : w.patentUnregisteredInKR = true
   /-- [s22] 원문: "IV US에 실질적으로 귀속된" -/
   f3 : w.claimed = some .us

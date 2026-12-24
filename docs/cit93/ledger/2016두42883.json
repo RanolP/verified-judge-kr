@@ -219,7 +219,7 @@
     {
      "name": "f2",
      "src": "s22",
-     "quote": "국내에 등록된 특허권의 사용료에 해당하는 부분만",
+     "quote": "나머지 사용료에 대응하는 부분",
      "prop": "w.patentUnregisteredInKR = true"
     },
     {
