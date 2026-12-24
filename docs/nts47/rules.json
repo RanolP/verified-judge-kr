@@ -9,6 +9,7 @@
  "goals": {
   "lawful": [
    "Upheld w",
+   "HeavyLawful w",
    "Imposable w ∧ ¬ HeavyLawful w",
    "Imposable w",
    "PenaltyPeriodTen w",
