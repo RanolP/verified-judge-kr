@@ -28,77 +28,77 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 베렌트유한회사  소송대리인 변호사 박성민",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 영도세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "대구고등법원 1983.10.20. 선고 82구190 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심판결 이유에 의하면, 원심은",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "원고는 일본국에 본점을 둔 선박관계 부품의 수입, 수출 및 그 중개업 등을 영위하는 유한회사로서 한국에서 영업을 하기 위하여 1978.8.1 부산 중구 중앙동에 지점을 설치하고",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "부가가치세법 제5조 소정의 사업자등록을 마친 외국법인으로, 독일선박부품 제조업체의 제품을 일본국과 한국에 판매하는 판매권을 확보하고 한국내 조선업체에 물품을 납품함에 있어, 독일업체의 품목별 판매단가는 일정하므로 원고가 판매활동을 통하여 한국내에서 판매하는 가격과의 차액을 수입으로 얻고 또한 독일의 제조업체가 원고 회사를 통하지 아니하고 한국에서 물품을 판매하는 경우에는 그 판매가격의 5퍼센트에 해당하는 수수료를 원고에게 지급하기로 독일업체들과 약정한 사실, 원고는 1979.12.24부터 1981.3.13까지 간에 한국내 조선업체인 소외 현대중공업, 삼성조선, 동해조선, 대동조선 등에게 독일 호프만, 멀 소우(HOPPMANN MUL-SOW)회사 제품의 선박용품을 수입하여 공급하거나 판매를 중개함으로써 위 약정에 따른 최소한 공급가액의 5퍼센트에 해당하는 수수료를 지급받아 그 판시의 사업수입을 얻은 사실을 인정하고 위 수수료수입을 원고 법인의 국내에서 영위하는 사업에서 발생하는 국내 원천소득으로 보아, 이 사건 부과처분은 적법하다",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s12",
    "text": "고 판단하고 있는바, 기록에 의하여 살펴보아도 원심의 위 인정판단은 정당하고 거기에 소론과 같은 심리미진이나 법리오해의 위법이 있다고는 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "대법관 김중서(재판장) 강우영 이정우 신정철",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -106,8 +106,33 @@
    "id": "83누646-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19810313, category := some .business, taxKind := some .corporate, performedInKorea := some true",
-   "old_note": "상고기각(원고 상고). 원고가 1979. 12. 24.부터 1981. 3. 13.까지 한국 내 조선업체들에 독일 회사 제품의 선박용품을 수입하여 공급하거나 판매를 중개하여 독일업체들과의 약정에 따른 최소한 공급가액의 5%에 해당하는 수수료를 받은 사실을 인정하고, 이를 원고 법인의 국내에서 영위하는 사업에서 발생하는 국내원천소득으로 보아 부과처분이 적법하다"
+   "old_note": "상고기각(원고 상고). 원고가 1979. 12. 24.부터 1981. 3. 13.까지 한국 내 조선업체들에 독일 회사 제품의 선박용품을 수입하여 공급하거나 판매를 중개하여 독일업체들과의 약정에 따른 최소한 공급가액의 5%에 해당하는 수수료를 받은 사실을 인정하고, 이를 원고 법인의 국내에서 영위하는 사업에서 발생하는 국내원천소득으로 보아 부과처분이 적법하다",
+   "court_conclusion": "lawful",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "법인세법",
+     "prop": "w.asserted = .business"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "지점을 설치하고",
+     "prop": "w.hasKRPE = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "asserted := .business\nhasKRPE := some true",
+   "conclusion": {
+    "src": "s12",
+    "quote": "원심의 위 인정판단은 정당하고"
+   },
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 판결은 수수료수입이 국내에서 영위하는 사업에서 발생한 소득이라는 원심의 인정판단을 그대로 수긍했을 뿐이고, 국내 사업 해당을 원자 사실에서 끌어내는 법리를 적지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }

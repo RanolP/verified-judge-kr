@@ -1,5 +1,7 @@
 # 소득처분 (법인세법 §67, 시행령 §106; 구 법인세법 §32⑤, 구 시행령 §94의2)
 
+> 아래는 옛 규칙의 문서다. 새 대장 구조의 설계는 `rules_notes.md`, 공백은 `ledger_gaps.txt`에 있다.
+
 | 파일 | 내용 |
 |---|---|
 | `VerifiedJudgeKr/CIT/Disposition.lean` | 규칙(`literal`, `calibrated`) |
