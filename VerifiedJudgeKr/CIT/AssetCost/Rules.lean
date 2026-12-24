@@ -77,8 +77,7 @@ structure World where
   /-- 현재가치할인차금을 계상했다. -/
   pvDiscountBooked : Bool
   businessTransfer : Bool
-  -- 취득 대상의 존부와 원가의 범위
-  assetAcquired : Bool
+  -- 원가의 범위
   /-- 그 지출액을 협약에 따라 상대방이 정산해 돌려준다. -/
   reimbursed : Bool
   /-- 다른 자산의 건설을 위해서만 지은 시설이다. -/
@@ -201,9 +200,6 @@ def InterestIncluded (w : World) : Prop :=
 /-- [법리] 영업권은 영업을 넘겨받으며 초과수익력을 평가하여 대가를 준 때에 자산이 된다. -/
 def GoodwillAcquired (w : World) : Prop := w.businessTransfer = true ∧ w.excessPowerEvaluated
 
-/-- [법리] 취득가액은 취득한 자산의 것이다(법 제41조 제1항). 취득하지 못한 자산의 원가로 쌓을 수 없다. -/
-def Capitalizable (w : World) : Prop := w.assetAcquired = true
-
 /-- [법리] 합병으로 보유 주식이 합병신주로 바뀐 것은 처분이 아니어서 손실이 실현되지 않는다. -/
 def LossRealized (w : World) : Prop := w.replacedByMerger = false
 
@@ -259,7 +255,7 @@ def NotOverSupplementary (w : World) : Prop :=
 def World.base : World :=
   { acqDate := none, citedEra := none, method := .other, officeBasis := none, qualified := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
-    assetAcquired := true, reimbursed := false, builtForOtherAsset := false,
+    reimbursed := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,
     roadForPublicDonation := false, bulkSplitSale := false, officeAreaApportion := false,
     agreementDate := none, controlDate := none, replacedByMerger := false, predecessorReserved := false,

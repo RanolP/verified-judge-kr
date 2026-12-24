@@ -9,7 +9,7 @@
 - 현물출자 대가 주식의 2010.7.~2014.2. 적격 장부가액 갈래는 옮겼으나 이 영역 판결에는 쓰이지 않는다.
   출자전환의 장부가액 갈래(영 제15조 제4항 요건)는 옮기지 않았다(`debtSwap`은 시가).
 - 법리로만 세운 술어(조문 문언에 없음): `IncidentalInCost`(2011두1719 자신이 밝힌 확장 해석),
-  `LaborCostOfConstruction`, `LandCapex`, `LossRealized`, `Capitalizable`, `BorneCost`, `GoodwillAcquired`.
+  `LaborCostOfConstruction`, `LandCapex`, `LossRealized`, `BorneCost`, `GoodwillAcquired`.
   `IncidentalInCost`는 판단 전제 `spentToAcquire` 하나로 성립하므로 가장 얇다.
 - 조문 대조: 영 제72조 15970·16762·16810·17457·17826·18174·19328·19891·20720·21302·22184·26068,
   법 제41조 05581, 구 영 제37조 14468, 영 제89조 23589(②). 그 밖의 판과 부칙은 `versions.md`에 의존했다.

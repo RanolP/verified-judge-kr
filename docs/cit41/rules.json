@@ -16,12 +16,12 @@
    "PartOfMainAsset w",
    "LaborCostOfConstruction w",
    "LandCapex w",
-   "ReconstitutedPriorBook w"
+   "ReconstitutedPriorBook w",
+   "basis w = some .bookedContribution"
   ],
   "unlawful": [
    "OfficeWrong w",
    "AllocationDefective w",
-   "¬ Capitalizable w",
    "ValuationNotAtAgreement w",
    "IncidentalInCost w",
    "SuccessorCarriesAndReserves w",
@@ -53,7 +53,6 @@
   "OfficeWrong",
   "InterestIncluded",
   "GoodwillAcquired",
-  "Capitalizable",
   "LossRealized",
   "BorneCost",
   "PartOfMainAsset",
@@ -86,12 +85,6 @@
    "text": "영업권은 초과수익력을 평가하여 유상으로 취득한 때에 자산이 된다",
    "sources": [
     "2006두2558"
-   ]
-  },
-  "acquired_only": {
-   "text": "취득가액은 취득한 자산에 대해서만 생긴다",
-   "sources": [
-    "2007두21587"
    ]
   },
   "swap_not_disposal": {
