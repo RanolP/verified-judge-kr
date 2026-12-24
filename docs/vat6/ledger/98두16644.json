@@ -127,8 +127,10 @@
    "set": "calibration",
    "old_expect": "supply",
    "old_note": "원고는 영리 목적으로 사업상 독립적으로 항공화물운송주선업을 영위하면서 사업에 필요한 창고시설물이용권을 보유하다 양도하였으므로 1회적 양도라도 주된 사업과 관련한 재화의 공급이다. 1회적 처분에 불과하다며 과세처분을 위법하다고 본 원심을 파기환송하였다.",
-   "goal": "Supplied w",
-   "proof": "exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩",
+   "partial": {
+    "goal": "AsBusiness w ∧ Transferred w",
+    "proof": "exact ⟨Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩"
+   },
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s17",
@@ -167,7 +169,9 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "시설물이용권이 재산 가치 있는 물건인지(propertyValue)를 따로 평가한 문장이 없다. '재화를 공급한 것'이라는 결론 문장만 있다. 사업 관련성과 양도는 사실에서 증명된다.",
    "model": "object := some .facilityRight\nbusiness := some .otherTaxable\nusedInBusiness := some true\ncause := some .transfer\nactor := some .supplier",
    "same_case_doctrine": []
   }

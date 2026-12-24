@@ -21,6 +21,8 @@ namespace I3
 
 법원의 결론: 과세되는 재화의 공급이다
 [s17] 원문: "주된 사업과 관련하여 재화를 공급한 것으로서 부가가치세 과세대상에 해당한다"
+
+**미증명** (no_facts): 시설물이용권이 재산 가치 있는 물건인지(propertyValue)를 따로 평가한 문장이 없다. '재화를 공급한 것'이라는 결론 문장만 있다. 사업 관련성과 양도는 사실에서 증명된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -36,10 +38,11 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "창고시설물이용권을 보유하다가 이를 양도" -/
   f5 : w.actor = some .supplier
 
-theorem holding (w : World) (hf : Findings w) : Supplied w := by
-  exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : AsBusiness w ∧ Transferred w := by
+  exact ⟨Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
