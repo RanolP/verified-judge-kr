@@ -124,7 +124,7 @@
    "doctrines_used": [
     "registration_not_statement"
    ],
-   "note": "등록증 교부 법리를 적은 판결(98두2119 등)은 뒤의 것이나, 그 판결이 드는 87누156(1988)은 이 판결보다 앞선다.",
+   "note": "[뒤 판결 법리] doctrines_used의 출처 판결은 모두 이 판결보다 뒤다. 등록증 교부 법리를 적은 판결(98두2119 등)은 뒤의 것이나, 그 판결이 드는 87누156(1988)은 이 판결보다 앞선다.",
    "status": "proved",
    "goal": "¬ AuthorityBreach w",
    "proof": "exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])",

@@ -140,6 +140,7 @@
    "goal": "¬ RetroBreach w",
    "proof": "exact no_retro_of_dates w 19870723 19810101 (by simp [completion, hf.f1, hf.f2]) hf.f3 (by decide)",
    "model": "taxKind := some .event\neventDate := some 19870723\neffectiveFrom := some 19810101",
+   "note": "[뒤 판결 법리] doctrines_used의 출처 판결은 모두 이 판결보다 뒤다.",
    "same_case_doctrine": []
   }
  ]

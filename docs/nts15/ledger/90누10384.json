@@ -211,7 +211,7 @@
    "doctrines_used": [
     "statement_not_practice"
    ],
-   "note": "견해표명만으로는 관행이 아니라는 법리는 뒤 판결의 문장이다(2001두10837 등). 그 판결들이 드는 선례 91누13670(1992)은 이 판결보다 앞선다.",
+   "note": "[뒤 판결 법리] doctrines_used의 출처 판결은 모두 이 판결보다 뒤다. 견해표명만으로는 관행이 아니라는 법리는 뒤 판결의 문장이다(2001두10837 등). 그 판결들이 드는 선례 91누13670(1992)은 이 판결보다 앞선다.",
    "status": "proved",
    "goal": "¬ PracticeBreach w",
    "proof": "exact no_practice_of_statement_only w (by simp [hf.f1])",

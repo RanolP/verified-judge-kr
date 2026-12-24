@@ -133,6 +133,7 @@
    "goal": "¬ AuthorityBreach w",
    "proof": "exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])",
    "model": "reliedActs := [.bizRegistration]",
+   "note": "[뒤 판결 법리] doctrines_used의 출처 판결은 모두 이 판결보다 뒤다.",
    "same_case_doctrine": []
   }
  ]

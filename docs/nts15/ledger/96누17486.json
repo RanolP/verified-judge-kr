@@ -342,7 +342,7 @@
    "doctrines_used": [
     "statement_not_practice"
    ],
-   "note": "근거 사정은 유권해석·지침·답변(모두 견해표명). 법원은 적용 범위로 답했으나 견해표명만으로는 관행이 아니라는 법리(91누13670 계열)로 결론이 난다.",
+   "note": "[뒤 판결 법리] doctrines_used의 출처 판결은 모두 이 판결보다 뒤다. 근거 사정은 유권해석·지침·답변(모두 견해표명). 법원은 적용 범위로 답했으나 견해표명만으로는 관행이 아니라는 법리(91누13670 계열)로 결론이 난다.",
    "status": "proved",
    "goal": "¬ PracticeBreach w",
    "proof": "exact no_practice_of_statement_only w (by simp [hf.f1])",
