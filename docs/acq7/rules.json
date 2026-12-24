@@ -41,7 +41,8 @@
   "almostAllPaid",
   "contractVoid",
   "nameRecoveryOnly",
-  "canExercise"
+  "canExercise",
+  "corpPropertyRescinded"
  ],
  "rule_predicates": [
   "Liable",

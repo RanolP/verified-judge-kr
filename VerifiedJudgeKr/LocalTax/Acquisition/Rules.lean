@@ -123,6 +123,8 @@ structure World where
   holderExempt : Prop
   /-- 법인의 대상 부동산이 국가 등 기부채납 조건 취득이어서 비과세되었다 -/
   corpPropertyDonation : Prop
+  /-- 법인의 대상 부동산 매수계약이 소급적 소멸을 목적으로 합의해제되었다(평가) -/
+  corpPropertyRescinded : Prop
   -- 지목변경
   /-- 지목이 사실상 변경되어 가액이 증가했다 -/
   valueIncreased : Prop
@@ -168,7 +170,7 @@ def Undone (w : World) : Prop :=
   20010101 ≤ w.date ∧ ¬ w.registeredOwn ∧ w.timelyRescissionProven
 
 /-- [법리] 전에 이미 취득한 물건은 다시 취득하지 않는다(2010두28151, 2014두43110, 2014두43554). -/
-def AlreadyAcquired (w : World) : Prop := w.paidEarlier ∨ w.registeredEarlier
+def AlreadyAcquired (w : World) : Prop := w.paidEarlier ∨ w.registeredEarlier ∧ ¬ w.memberShare
 
 /-- 원인별 취득 경로. 유상승계 밖의 등기 필요 원인은 등기로만 취득한다.
     [법리] 대물변제는 등기를 마쳐야 한다(98두17067). 담보 목적은 청산 전 등기 없이는 취득이 아니다(2000두499).
@@ -217,9 +219,10 @@ def SourceOk (w : World) : Prop :=
 /-- 설립 시 발행 주식 제외(1997. 10. 1.부터). -/
 def IncorporationExcluded (w : World) : Prop := 19971001 ≤ w.date ∧ w.atIncorporation
 
-/-- [법리] 신탁한 부동산은 법인 보유 부동산이 아니다(2014두36266, 2011두28714). 2016. 1. 1.부터는 포함(제13636호). -/
+/-- [법리] 과점주주가 되기 전에 소급 해제된 부동산은 소유권이 매도인에게 돌아가 법인 재산이 아니다(85누1008, 2011두28714).
+    [법리] 신탁한 부동산은 법인 보유 부동산이 아니다(2014두36266, 2011두28714). 2016. 1. 1.부터는 포함(제13636호). -/
 def CountedProperty (w : World) : Prop :=
-  w.corpHasProperty ∧ (w.date < 20160101 → ¬ w.corpPropertyInTrust)
+  w.corpHasProperty ∧ (w.date < 20160101 → ¬ w.corpPropertyInTrust) ∧ ¬ w.corpPropertyRescinded
 
 /-- 과점주주가 되거나 비율이 늘어난 사건 자체. `ShareLiable`에서 실질 행사·명의회복·과세대상 재산·비과세를 뺀 것. -/
 def ShareEvent (w : World) : Prop :=
@@ -288,6 +291,7 @@ def World.base : World where
   corpPropertyInTrust := False
   holderExempt := False
   corpPropertyDonation := False
+  corpPropertyRescinded := False
   valueIncreased := False
   ownsLand := False
   byReplotting := False
