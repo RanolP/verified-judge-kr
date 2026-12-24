@@ -94,6 +94,8 @@ structure World where
   directlyDeducted : Option Bool
   /-- 그 공급의 조건(가입·이용 약정, 결제 방법, 약정대로 공급하지 못한 사정 등)을 이유로 뺐다. -/
   tiedToSupplyTerms : Option Bool
+  /-- 공급 뒤에 외상 대금의 미수금을 결제받거나 약정기일 전에 영수하면서 깎아 준 금액이다. -/
+  settlementDiscount : Option Bool
   /-- 차감 사유(감면 합의 등)가 생긴 과세기간. `연도 * 10 + 기`. -/
   reasonPeriod : Nat
   /-- 다투는 처분의 과세기간. -/
@@ -151,9 +153,12 @@ def PassThrough (w : World) : Prop :=
 
 /-- 에누리액(법 제13조 제2항 제1호, 영 제52조 제2항; 현행 법 제29조 제5항 제1호).
 공급조건에 따라 통상의 대가에서 직접 깎은 금액. [법리 `discountAnyTime`] 깎는 사유가 공급 뒤에 생겨도 같고,
-사유가 생긴 과세기간의 공급가액에서 뺀다(`Included`의 `reducedByLaterEvent`). -/
+사유가 생긴 과세기간의 공급가액에서 뺀다(`Included`의 `reducedByLaterEvent`).
+2006-12-31까지는 공급 후 할인액을 과세표준에서 공제하지 않았다(법 제13조 제3항, 영 제52조 제3항: 미수금 결제나
+약정기일 전 영수에 따른 할인). 2007-01-01부터는(법률 8142호) 그 할인액도 뺀다(법 제13조 제2항 제6호). -/
 def DiscountExcluded (w : World) : Prop :=
-  w.directlyDeducted = some true ∧ w.tiedToSupplyTerms = some true
+  w.directlyDeducted = some true ∧ w.tiedToSupplyTerms = some true ∧
+    (w.settlementDiscount = some false ∨ 20070101 ≤ w.date)
 
 /-- 연체료를 과세표준에 넣는 유일한 구간: 1999년 공급분의 한도 초과액.
 법 제13조 제2항 제5호(법률 5585호, 1999-01-01 시행)는 "대통령령이 정하는" 연체이자를 빼고, 영 제48조 제9항
@@ -240,6 +245,7 @@ def World.base : World where
   taxPeriod := 0
   claimantSuppliedDiscounted := none
   tiedToSupplyTerms := none
+  settlementDiscount := none
   customsCollected := none
   renderedForIt := none
   billedApartFromPrice := none

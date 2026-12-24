@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: discountAnyTime
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "017 서비스 망에 가입하여 1년 이상 사용할 것을 조건으로 이 사건 대리점이 소비자들에게 이 사건 할인판매를 하도록 권장하면서 이 사건 할인액을 공급가액에서 공제해 주기로 약정한 사실" -/
   f1 : w.item = .deductedUnderTerms
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.directlyDeducted = some true
   /-- [s9] 원문: "017 서비스 망에 가입하여 1년 이상 사용할 것을 조건으로" -/
   f3 : w.tiedToSupplyTerms = some true
+  /-- [s9] 원문: "미수금의 결제나 약정기일 전의 결제와 관련하여 할인율이 정해진 것이 아니라 017 서비스 망 가입을 조건으로 한 것" -/
+  f4 : w.settlementDiscount = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
+  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4] <;> omega
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     item := .deductedUnderTerms
     directlyDeducted := some true
-    tiedToSupplyTerms := some true }
+    tiedToSupplyTerms := some true
+    settlementDiscount := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

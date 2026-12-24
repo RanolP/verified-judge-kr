@@ -128,13 +128,19 @@
      "src": "s9",
      "quote": "017 서비스 망에 가입하여 1년 이상 사용할 것을 조건으로",
      "prop": "w.tiedToSupplyTerms = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "미수금의 결제나 약정기일 전의 결제와 관련하여 할인율이 정해진 것이 아니라 017 서비스 망 가입을 조건으로 한 것",
+     "prop": "w.settlementDiscount = some false"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
+   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4] <;> omega",
    "goal": "¬ Included w",
-   "model": "item := .deductedUnderTerms\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true",
+   "model": "item := .deductedUnderTerms\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true\nsettlementDiscount := some false",
    "same_case_doctrine": [
     "discountAnyTime"
    ]

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: discountAnyTime
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "㉮ 2005. 11. 30. 소외 3과 2005. 9. 15.부터 10. 30.까지의 연체 차임 13,350,000원" -/
   f1 : w.item = .reducedByLaterEvent
@@ -37,9 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.reasonPeriod = 20052
   /-- [s19] 원문: "2005년 제2기분" -/
   f5 : w.taxPeriod = 20052
+  /-- [s17] 원문: "유치권 행사로 영업에 지장이 있었던 사정을 고려하여" -/
+  f6 : w.settlementDiscount = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5] <;> omega
+  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6] <;> omega
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +52,11 @@ def model : World :=
     directlyDeducted := some true
     tiedToSupplyTerms := some true
     reasonPeriod := 20052
-    taxPeriod := 20052 }
+    taxPeriod := 20052
+    settlementDiscount := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

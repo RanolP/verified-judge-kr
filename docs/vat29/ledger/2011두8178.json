@@ -220,13 +220,19 @@
      "src": "s19",
      "quote": "2005년 제2기분",
      "prop": "w.taxPeriod = 20052"
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "유치권 행사로 영업에 지장이 있었던 사정을 고려하여",
+     "prop": "w.settlementDiscount = some false"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5] <;> omega",
+   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6] <;> omega",
    "goal": "¬ Included w",
-   "model": "item := .reducedByLaterEvent\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true\nreasonPeriod := 20052\ntaxPeriod := 20052",
+   "model": "item := .reducedByLaterEvent\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true\nreasonPeriod := 20052\ntaxPeriod := 20052\nsettlementDiscount := some false",
    "same_case_doctrine": [
     "discountAnyTime"
    ]
