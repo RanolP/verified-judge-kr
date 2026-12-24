@@ -116,13 +116,15 @@
      "name": "a1",
      "src": "s9",
      "quote": "이 사건 건물의 공급시기는 원고가 이 사건 건물을 명도 받아 실제로 사용할 수 있게 된 2003. 11. 1.",
-     "prop": "w.supplyPeriod = some 20032"
+     "prop": "w.supplyPeriod = some 20032",
+     "note": "s9는 원심 판단이다. 대법원이 s10에서 그 판단을 수긍했다."
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "이 사건 세금계산서에 기재된 것과 같은 내용의 거래사실이 있었음이 분명하고",
-     "prop": "w.confirmed"
+     "prop": "w.confirmed",
+     "note": "원심 판단과 그 수긍이 같은 문장(s12)에 있다."
     }
    ],
    "model": "issuedPeriod := some 20032\nsupplyYear := some 2003\nsupplyPeriod := some 20032\nconfirmed := True",

@@ -100,7 +100,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "재화를 일본으로 수출한 사실이 확인되므로",
-     "prop": "w.exportConfirmed"
+     "prop": "w.exportConfirmed",
+     "note": "s9는 원심 판단이다. 대법원이 s10에서 그 사실인정과 판단을 수긍했다."
     }
    ],
    "model": "outbound := some .sale\nexportConfirmed := True",

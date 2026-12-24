@@ -100,7 +100,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "원고가 폐동의 실제 공급자가 사업자 명의를 위장하였다는 사실을 알지 못하였을 뿐만 아니라 이를 알지 못한 데에 과실이 있다고 보기도 어려워",
-     "prop": "w.noFaultRecognized"
+     "prop": "w.noFaultRecognized",
+     "note": "s9는 원심 판단이다. 대법원이 s10에서 그 사실인정과 판단을 수긍했다."
     }
    ],
    "model": "noFaultRecognized := True\ndiffers := [Item.supplier]",
