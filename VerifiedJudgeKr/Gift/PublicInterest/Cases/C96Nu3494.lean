@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s9] 원문: "원심의 이와 같은 사실인정과 판단은 옳고"
 
-이 판결이 스스로 세운 법리로 증명함: recognition_suffices
+**미증명** (rule_gap): 다툼은 세무서장 보고가 제외의 요건인지와, 기간이 지난 뒤 신청한 소급 연장 승인이 유효한지다. 규칙에 두 개념이 없어 승인과 사용 사실만으로 목표가 서므로 증명을 취소했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,10 +32,11 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "연장승인한 사업추진 기간 내에 출연받은 재산을 전부 출연목적에 사용하였으므로" -/
   f2 : w.usedWithinRecognized = some true
 
-theorem holding (w : World) (hf : Findings w) : LongTermExempt w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : LongTermExempt w := by
   exact ⟨hf.f1, hf.f2⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

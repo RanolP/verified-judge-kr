@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s17] 원문: "같은 취지의 원심의 판단은 옳고"
+
+**미증명** (rule_gap): 다툼은 시행령 제3조의2 제13항이 유효한지와, 이사가 된 상속인의 지분만 빠지는지 전부가 빠지는지다. 규칙에 상속인별 지분과 위임 범위 개념이 없어 이사 취임 사실만으로 목표가 서므로 증명을 취소했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,13 +34,14 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "박영장학재단" -/
   f3 : w.recipient = some .scholarship
 
-theorem holding (w : World) (hf : Findings w) : ¬ OldHeirRoute w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ OldHeirRoute w := by
   intro h
   rcases h.2 with h' | h'
   · rw [hf.f2] at h'; cases h'
   · rw [hf.f3] at h'; cases h'
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

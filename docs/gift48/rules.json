@@ -9,7 +9,6 @@
  "goals": {
   "lawful": [
    "¬ OldDecedentRoute w",
-   "¬ OldHeirRoute w",
    "¬ (TimelyRoute w ∨ TrustRoute w)",
    "RevokedBreach w",
    "KnownObstacleBreach w",
@@ -19,14 +18,12 @@
    "OldDecedentRoute w",
    "¬ IncomeShortfall w",
    "¬ SaleDutyApplies w",
-   "NotInEstate w",
-   "LongTermExempt w"
+   "NotInEstate w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "¬ OldDecedentRoute w",
-  "¬ OldHeirRoute w",
   "¬ (TimelyRoute w ∨ TrustRoute w)",
   "RevokedBreach w",
   "KnownObstacleBreach w",
@@ -34,8 +31,7 @@
   "OldDecedentRoute w",
   "¬ IncomeShortfall w",
   "¬ SaleDutyApplies w",
-  "NotInEstate w",
-  "LongTermExempt w"
+  "NotInEstate w"
  ],
  "conclusion_ko": {
   "lawful": "그 과세(또는 다툼 있는 요건)는 적법하다",

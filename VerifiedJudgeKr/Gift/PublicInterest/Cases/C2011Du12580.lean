@@ -25,12 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: revoked_confirms
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2004. 5. 29.까지 건축공사에 착공하지 못하였다" -/
   f1 : w.used = some false
   /-- [s16] 원문: "2004. 5. 31. 원고에 대한 의료법인 설립허가를 취소" -/
   f2 : w.licenseRevoked = true
+  /-- [s13] 원문: "사용기한 연장’을 인정받았으나" -/
+  f3 : w.ministerRecognized = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -47,10 +49,11 @@ def model : World :=
   { World.base with
     used := some false
     licenseRevoked := true
+    ministerRecognized := some true
     specialCircumstance := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

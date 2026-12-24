@@ -149,10 +149,14 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "goal": "¬ OldHeirRoute w",
-   "proof": "intro h\nrcases h.2 with h' | h'\n· rw [hf.f2] at h'; cases h'\n· rw [hf.f3] at h'; cases h'",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 시행령 제3조의2 제13항이 유효한지와, 이사가 된 상속인의 지분만 빠지는지 전부가 빠지는지다. 규칙에 상속인별 지분과 위임 범위 개념이 없어 이사 취임 사실만으로 목표가 서므로 증명을 취소했다.",
    "model": "heirContributed := true\nheirIsDirector := some true\nrecipient := some .scholarship",
+   "partial": {
+    "goal": "¬ OldHeirRoute w",
+    "proof": "intro h\nrcases h.2 with h' | h'\n· rw [hf.f2] at h'; cases h'\n· rw [hf.f3] at h'; cases h'"
+   },
    "same_case_doctrine": []
   }
  ]

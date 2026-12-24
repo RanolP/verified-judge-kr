@@ -147,6 +147,12 @@
      "src": "s16",
      "quote": "2004. 5. 31. 원고에 대한 의료법인 설립허가를 취소",
      "prop": "w.licenseRevoked = true"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "사용기한 연장’을 인정받았으나",
+     "prop": "w.ministerRecognized = some true"
     }
    ],
    "assessments": [
@@ -160,7 +166,7 @@
    "status": "proved",
    "goal": "RevokedBreach w",
    "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
-   "model": "used := some false\nlicenseRevoked := true\nspecialCircumstance := False",
+   "model": "used := some false\nlicenseRevoked := true\nministerRecognized := some true\nspecialCircumstance := False",
    "same_case_doctrine": [
     "revoked_confirms"
    ]
