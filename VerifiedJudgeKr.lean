@@ -44,11 +44,6 @@ import VerifiedJudgeKr.NTS.SubstanceLaws
 import VerifiedJudgeKr.NTS.SubstanceCalibration
 import VerifiedJudgeKr.NTS.SubstanceValidation
 import VerifiedJudgeKr.NTS.SubstanceHoldout
-import VerifiedJudgeKr.NTS.Penalty
-import VerifiedJudgeKr.NTS.PenaltyLaws
-import VerifiedJudgeKr.NTS.PenaltyCalibration
-import VerifiedJudgeKr.NTS.PenaltyValidation
-import VerifiedJudgeKr.NTS.PenaltyHoldout
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayer
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerLaws
 import VerifiedJudgeKr.LocalTax.PropertyTaxpayerCalibration
@@ -201,3 +196,5 @@ import VerifiedJudgeKr.VAT.Exempt.Rules
 import VerifiedJudgeKr.VAT.Exempt.Cases
 import VerifiedJudgeKr.LocalTax.Acquisition.Rules
 import VerifiedJudgeKr.LocalTax.Acquisition.Cases
+import VerifiedJudgeKr.NTS.Penalty.Rules
+import VerifiedJudgeKr.NTS.Penalty.Cases
