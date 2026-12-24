@@ -150,21 +150,18 @@
      "src": "whole"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "prop": "w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.usesPhysicalFacilities = false",
-     "src": "s13",
-     "quote": "자유직업에 종사한 것이라고 봄이 타당하므로"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "occasionalPerResult"
    ],
-   "model": "payPerResult := true\nsupplierForm := some .individual\nindependentCapacity := True",
-   "status": "proved",
-   "goal": "Exempt w",
-   "proof": "have h : OccasionalService w := ⟨ha.a1.1, ha.a1.2.1, hf.f1, ha.a1.2.2, fun ⟨d, hd, _⟩ => by rw [hf.f2] at hd; cases hd⟩\nhave hp : PersonalService w := by simp [PersonalService, h]\nsimp [Exempt, MainExempt, hp]",
+   "model": "payPerResult := true",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "(타)목은 개인이 독립된 자격으로 물적시설 없이 하는 순수 노동용역(82누312 법리)이어야 한다. 판결은 '자유직업에 종사한 것'이라는 성격 규정만 말하고 개인·독립·물적시설 없음을 따로 인정하지 않는다. 그 이름 하나를 세 요건으로 쪼개 받으면 결론을 받는 것이 된다. 빠진 사실: 물적시설을 쓰지 않았는지.",
+   "partial": {
+    "goal": "w.supplierForm = some .individual → w.independentCapacity → w.usesPhysicalFacilities = false → w.supplyDate = none → Exempt w",
+    "proof": "intro h1 h2 h3 h4\nhave h : OccasionalService w := ⟨h1, h2, hf.f1, h3, fun ⟨d, hd, _⟩ => by rw [h4] at hd; cases hd⟩\nhave hp : PersonalService w := by simp [PersonalService, h]\nsimp [Exempt, MainExempt, hp]"
+   },
    "same_case_doctrine": [
     "occasionalPerResult"
    ]
