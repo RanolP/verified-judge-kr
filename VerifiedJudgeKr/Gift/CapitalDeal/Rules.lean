@@ -71,6 +71,8 @@ inductive ShareOrigin
   | ownFundsDirect
   /-- 법인 설립 단계에서 발기인으로 인수했다. -/
   | atIncorporation
+  /-- 최대주주등의 특수관계인이 증여받은 재산으로 그 법인의 주식(유상신주 포함)을 인수·취득했다. -/
+  | giftFunded
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. -/
@@ -99,7 +101,7 @@ structure World where
   shareOrigin : Option ShareOrigin := none
   /-- 주식을 증여받거나 취득한 날. -/
   acquireDate : Option Date := none
-  /-- 상장일. -/
+  /-- 상장일(합병 상장이면 합병일). -/
   listDate : Option Date := none
   -- 합병
   /-- 과세요건으로 삼은 영 제28조 제3항의 호(1: 가액 비율 30%, 2: 대주주 합병차익 3억원). -/
@@ -135,6 +137,8 @@ structure World where
   acquiredFromIssuer : Option Bool := none
   /-- 과세 근거가 법 제40조 제1항 제1호·제2호의 (나)목이다. -/
   cbItemNa : Bool := false
+  /-- 과세 근거가 법 제40조 제1항 제2호 (다)목(최대주주의 특수관계인인 비주주의 인수)을 준용한 것이다. -/
+  cbItemDa : Bool := false
   -- 평가적 원시 술어
   /-- [평가] 신주인수권 등을 판 자가 증권거래법·자본시장법의 '인수인'이다. -/
   sellerUnderwriter : Prop := False
@@ -154,6 +158,8 @@ structure World where
   collusiveSuit : Prop := False
   /-- [평가] 주주 등이 그 거래로 이익을 얻었다. -/
   holderBenefited : Prop := False
+  /-- [평가] 전환사채등을 인수·취득한 자가 발행법인 최대주주의 특수관계인이다. -/
+  majorHolderRelated : Prop := False
 
 /-- 모든 필드가 기본값인 세계. -/
 def World.base : World := {}
@@ -239,7 +245,9 @@ def ReorgFormOk (w : World) : Prop :=
 과세할 수 없다. [법리: complete_limit] -/
 def GeneralClauseOk (w : World) : Prop :=
   ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true ∧ w.outsideSpecificCorp) ∧
-  ¬ (w.moneyLoanFree = true ∧ ¬ w.related)
+  ¬ (w.moneyLoanFree = true ∧ ¬ w.related) ∧
+  -- 2016. 1. 1. 이후(법률 제13557호) 제4조 제1항 제6호: 제40조 제1항 제2호 (다)목이 설정한 한계 밖의 전환이익
+  ¬ (w.cbItemDa = true ∧ (∃ d, w.giftDate = some d ∧ 20160101 ≤ d) ∧ ¬ w.majorHolderRelated)
 
 /-- 구 법 제42조 제1항 제2호의 용역 무상제공에는 금전 무상대여가 들지 않는다. [법리: loan_not_service] -/
 def ServiceNotLoan (w : World) : Prop := w.basis = some .useService → w.moneyLoanFree = false
@@ -256,10 +264,11 @@ def ListingOriginOk (w : World) : Prop :=
   w.basis = some .listing → w.shareOrigin ≠ some .atIncorporation ∧ w.shareOrigin ≠ some .ownFundsDirect
 
 /-- 법 제41조의3 제6항의 신주: 최대주주등으로부터 취득한 주식에 기초한 유·무상신주는 과세대상이고, 취득일부터
-5년 이내에 상장되었다(2003. 1. 1. 이후 취득분, 법률 제6780호 부칙 제6조). [법리: new_share_included] -/
+5년 이내에 상장(제41조의5는 상장법인과의 합병)되었다. 증여받은 재산으로 인수한 유상신주도 같다
+(2003. 1. 1. 이후 취득분, 법률 제6780호 부칙 제6조). [법리: new_share_included] -/
 def ListingNewShare (w : World) : Prop :=
-  w.basis = some .listing ∧ w.shareOrigin = some .newOnAcquired ∧ w.related ∧
-    ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ l ≤ a + 50000
+  w.basis = some .listing ∧ (w.shareOrigin = some .newOnAcquired ∨ w.shareOrigin = some .giftFunded) ∧ w.related ∧
+    ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ a ≤ l ∧ l ≤ a + 50000
 
 /-- 구 법 제42조 제3항: 특수관계가 없는 자 사이에 거래의 관행상 정당한 사유가 있으면 적용하지 않는다. -/
 def CauseOk (w : World) : Prop :=

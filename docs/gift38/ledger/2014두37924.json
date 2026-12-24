@@ -189,7 +189,7 @@
    ],
    "status": "proved",
    "goal": "¬ Lawful w ∧ ¬ GeneralClauseOk w",
-   "proof": "refine ⟨fun h => ?_, fun h => h.2 ⟨hf.f2, ha.a1⟩⟩\nhave := h.serviceNotLoan hf.f1\nrw [hf.f2] at this\nexact Bool.noConfusion this",
+   "proof": "refine ⟨fun h => ?_, fun h => h.2.1 ⟨hf.f2, ha.a1⟩⟩\nhave := h.serviceNotLoan hf.f1\nrw [hf.f2] at this\nexact Bool.noConfusion this",
    "model": "basis := some .useService\nmoneyLoanFree := true\nrelated := False",
    "same_case_doctrine": [
     "loan_not_service"

@@ -38,7 +38,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.related
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w ∧ ¬ GeneralClauseOk w := by
-  refine ⟨fun h => ?_, fun h => h.2 ⟨hf.f2, ha.a1⟩⟩
+  refine ⟨fun h => ?_, fun h => h.2.1 ⟨hf.f2, ha.a1⟩⟩
   have := h.serviceNotLoan hf.f1
   rw [hf.f2] at this
   exact Bool.noConfusion this

@@ -49,7 +49,8 @@
   "specialCircumstance",
   "related",
   "collusiveSuit",
-  "holderBenefited"
+  "holderBenefited",
+  "majorHolderRelated"
  ],
  "rule_predicates": [
   "posPart",
@@ -168,7 +169,8 @@
     "2013두13266",
     "2013두15224",
     "2013두25177",
-    "2014두5392"
+    "2014두5392",
+    "2020두53224"
    ]
   },
   "listing_origin": {
