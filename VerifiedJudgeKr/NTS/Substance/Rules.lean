@@ -42,6 +42,12 @@ structure World where
   disposed : List Actor := []            -- 처분(매각·양도)을 실제 한 사람
   listedWithoutConsent : List Actor := [] -- 남이 승낙 없이 임의로 명부에 올린 사람
   noConsideration : Bool := false         -- 이전하면서 대가·이익을 받은 바 없다
+  soldAsPropertyManager : List Actor := [] -- 남의 재산의 관리인으로 법원 허가를 받아 판 사람
+  auctioned : Bool := false               -- 재산이 임의경매로 경락되고 대금이 납부됐다
+  paidInFullBeforeDeath : Bool := false   -- 피상속인이 사망 전에 판 재산의 잔금까지 받았다
+  jointFiledInHolderName : Bool := false  -- 공동사업의 확정신고·납부를 명의자 이름으로만 했다
+  assessedGain : Option Won := none       -- 처분이 기준시가·시가표준액으로 산정한 양도차익
+  actualTransferPrice : Option Won := none -- 법원이 확정한 실지양도가액
   -- 평가적 원시 술어
   holderIncapable : Prop                  -- 명의자가 지배·관리할 능력이 없다
   behindControls : Prop                   -- 배후자가 지배권 등으로 실질적으로 지배·관리한다
@@ -100,5 +106,40 @@ def TitledNonSellerNotTransferor (w : World) : Prop :=
     대가 없는 이전은 양도가 아니다. -/
 def NoConsiderationNotTransfer (w : World) : Prop :=
   w.noConsideration = true
+
+/-- 구 소득세법(1976. 12. 22. 법률 제2933호) §56: 공동으로 사업을 경영하면 지분·손익분배 비율에 따라 각자 계산한다.
+    명의자 혼자에게 전체를 과세할 수 없다. -/
+def JointBusinessTaxedByShare (w : World) : Prop :=
+  .holder ∈ w.funded ∧ .third ∈ w.funded ∧ .holder ∈ w.operated ∧ .third ∈ w.operated
+
+/-- 구 소득세법 §56 · [법리] 82누33: 공동사업의 확정신고를 편의상 한 사람 이름으로 했으면, 그 기납부세액은 공동 부담이므로
+    명의자 몫에서는 안분액만 공제한다(특단의 사정 예외는 넣지 않았다). -/
+def JointPrepaidApportioned (w : World) : Prop :=
+  JointBusinessTaxedByShare w ∧ w.jointFiledInHolderName = true
+
+/-- [법리] 83누633: 부재자의 재산관리인은 소유자가 될 수 없어 허가받아 판 재산의 양도소득 귀속자가 아니다. -/
+def PropertyManagerNotTransferor (w : World) : Prop :=
+  .holder ∈ w.soldAsPropertyManager
+
+/-- 국세기본법 §14② · 구 소득세법 §7② · [법리] 82누138, 82누139: 기준시가로 산정한 양도차익은 실지양도가액을 넘을 수 없다.
+    넘는 한도에서만 위법이다(처분 전부의 위법은 말하지 않는다). -/
+def GainExceedsActualPrice (w : World) : Prop :=
+  ∃ g p, w.assessedGain = some g ∧ w.actualTransferPrice = some p ∧ p < g
+
+/-- 국세기본법 §14① · [법리] 86누602: 남의 명의를 빌려 실제 사업을 한 사람이 사실상 귀속자로서 납세의무자다. -/
+def BorrowedNameOperatorTaxable (w : World) : Prop :=
+  w.nameAgreement = true ∧ .holder ∈ w.titled ∧ .behind ∈ w.operated
+
+/-- 국세기본법 §14① · [법리] 86누602: 명의만 있고 사업은 다른 사람이 했으면 명의자는 납세의무자가 아니다. -/
+def NameLenderNotTaxpayer (w : World) : Prop :=
+  w.nameAgreement = true ∧ .holder ∈ w.titled ∧ .behind ∈ w.operated
+
+/-- 구 소득세법 §4③ · [법리] 85누736: 임의경매는 양도이고 경락대금은 소유자(물상보증인 포함)에게 귀속된다. -/
+def OwnerAuctionIsTransfer (w : World) : Prop :=
+  w.auctioned = true ∧ .holder ∈ w.titled
+
+/-- 구 상속세법 §7의2 취지 · [법리] 90누3393: 상속개시 전에 실질적으로 처분(대금 완납)한 부동산은 등기가 남아 있어도 상속재산이 아니다. -/
+def PaidSaleNotInEstate (w : World) : Prop :=
+  w.paidInFullBeforeDeath = true
 
 end VJK.NTS.Substance

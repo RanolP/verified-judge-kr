@@ -9,7 +9,10 @@
  "goals": {
   "lawful": [
    "PatentIncomeToIndividual w",
-   "EstimatedBonusToCEO w"
+   "EstimatedBonusToCEO w",
+   "JointPrepaidApportioned w",
+   "BorrowedNameOperatorTaxable w",
+   "OwnerAuctionIsTransfer w"
   ],
   "unlawful": [
    "BonusShareNotDeemedGift w",
@@ -18,12 +21,18 @@
    "NoIncreaseOverPeak w",
    "ForgedShareholderNotLiable w",
    "TitledNonSellerNotTransferor w",
-   "NoConsiderationNotTransfer w"
+   "NoConsiderationNotTransfer w",
+   "JointBusinessTaxedByShare w",
+   "PropertyManagerNotTransferor w",
+   "GainExceedsActualPrice w",
+   "NameLenderNotTaxpayer w",
+   "PaidSaleNotInEstate w"
   ],
   "undetermined": []
  },
  "weak_goals": [
-  "EstimatedBonusToCEO w"
+  "EstimatedBonusToCEO w",
+  "GainExceedsActualPrice w"
  ],
  "conclusion_ko": {
   "lawful": "과세처분(또는 과세관청의 처리)이 적법하다",
@@ -48,7 +57,15 @@
   "NoIncreaseOverPeak",
   "ForgedShareholderNotLiable",
   "TitledNonSellerNotTransferor",
-  "NoConsiderationNotTransfer"
+  "NoConsiderationNotTransfer",
+  "JointBusinessTaxedByShare",
+  "JointPrepaidApportioned",
+  "PropertyManagerNotTransferor",
+  "GainExceedsActualPrice",
+  "BorrowedNameOperatorTaxable",
+  "NameLenderNotTaxpayer",
+  "OwnerAuctionIsTransfer",
+  "PaidSaleNotInEstate"
  ],
  "doctrines": {
   "control": {
@@ -105,6 +122,47 @@
    "sources": [
     "80누545"
    ]
+  },
+  "joint_prepaid": {
+   "text": "공동사업의 확정신고를 한 사람 이름으로 했으면 기납부세액은 공동 부담이므로 명의자 몫에서는 안분액만 공제한다",
+   "sources": [
+    "82누33"
+   ]
+  },
+  "property_manager": {
+   "text": "부재자의 재산관리인은 소유자가 될 수 없어 양도소득의 납세의무자가 아니다",
+   "sources": [
+    "83누633"
+   ]
+  },
+  "gain_cap": {
+   "text": "기준시가에 의한 양도차익은 실지양도가액의 범위를 넘을 수 없다",
+   "sources": [
+    "83누106",
+    "84누457",
+    "82누139"
+   ]
+  },
+  "borrowed_name": {
+   "text": "귀속이 명의일 뿐이고 사실상 귀속자가 따로 있으면 사실상 귀속자가 납세의무자다",
+   "sources": [
+    "86누602"
+   ]
+  },
+  "owner_auction": {
+   "text": "임의경매는 양도이고 경락대금은 물건 소유자에게 귀속된다",
+   "sources": [
+    "86누711",
+    "87누476",
+    "85누736"
+   ]
+  },
+  "paid_sale_estate": {
+   "text": "상속개시 전에 실질적으로 처분된 부동산은 등기가 남아 있어도 상속재산이 아니다",
+   "sources": [
+    "90누7838",
+    "90누3393"
+   ]
   }
  },
  "statutes": [
@@ -126,6 +184,8 @@
    "note": "2010. 1. 1. 대통령령 제21975호 개정 전"
   },
   "구 소득세법 §4③ 양도의 정의: legalize-kr kr/소득세법/법률.md, 1974-12-24 법률 02705 (commit 9ef59f77d0f64e91c1dda96913c34e2683fefe4b, sha256 1923f1454cc29cda239a76d6f5ad4959105bfad152cefecce60fea8ab437f064), 1978-12-05 법률 03098 (commit 2b9a883603bfff5557aa91caf7d9549b7317fd96, sha256 8892170e8a4507adafce86636dbc97105e900907db23d7f2fdfd31e87392c187)",
-  "구 소득세법 §7① 실질과세: 위 두 버전"
+  "구 소득세법 §7① 실질과세: 위 두 버전",
+  "구 소득세법 §56 공동소유 등의 소득분배: legalize-kr kr/소득세법/법률.md, 1976-12-22 법률 02933 (commit 877a3b44d3315c255efea93cfffc3db6a99d2e09)",
+  "구 소득세법 시행령 §170③④ 기준시가 결정 사유와 예외: kr/소득세법/시행령.md, 1980-12-31 (commit d9641339fbdbe6b8fe6fdf4b2b57dbeec214f8a9, sha256 54425359fa405d72ce1e98415115e4be248bb244dfb4316c20233314a1f0378b)"
  ]
 }

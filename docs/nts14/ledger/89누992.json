@@ -18,57 +18,57 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 부산진세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 부산고등법원 1989.1.20. 선고 88구692 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심은 거시증거를 종합하여 원고가 고철도·소매업을 실제 영위하고 있던 소외인에게 자금을 대여하면서 그 담보로 위 소외인이 임차하는 사업장에 관한 임대차계약을 원고 명의로 체결하게 하였고 그에 따라 사업자등록도 위 소외인 명의가 아닌 원고 명의로 하게 된 사실을 인정하고 이 사건 고철도·소매업체의 거래에 있어서 원고는 실제의 사업자가 아닌 명의상의 귀속자에 불과하다고 판단하여 원고가 실제사업자임을 전제로 한 이 사건 부과처분을 취소하였는 바, 기록에 의하여 살펴보면 원심의 위 인정과 판단은 이를 수긍할 수 있고 거기에 심리미진이나 채증법칙위반의 위법이 발견되지 아니한다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 배석(재판장) 이회창 김상원 김주한",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -76,8 +76,42 @@
    "id": "89누992-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19900410, type := some .attribution, bySubstance := some false, gap := some true",
-   "old_note": "원고는 실제 사업자인 소외인에게 자금을 대여하면서 담보로 원고 명의로 임대차계약과 사업자등록을 하게 한 것이므로 명의상 귀속자에 불과하다. 원고가 실제 사업자임을 전제로 한 부가가치세 부과처분을 취소한 원심을 지지하였다."
+   "old_note": "원고는 실제 사업자인 소외인에게 자금을 대여하면서 담보로 원고 명의로 임대차계약과 사업자등록을 하게 한 것이므로 명의상 귀속자에 불과하다. 원고가 실제 사업자임을 전제로 한 부가가치세 부과처분을 취소한 원심을 지지하였다.",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s8",
+    "quote": "이 사건 부과처분을 취소하였는"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "사업자등록도 위 소외인 명의가 아닌 원고 명의로",
+     "prop": ".holder ∈ w.titled"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "담보로 위 소외인이 임차하는 사업장에 관한 임대차계약을 원고 명의로 체결하게",
+     "prop": "w.nameAgreement"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "고철도·소매업을 실제 영위하고 있던 소외인",
+     "prop": ".behind ∈ w.operated"
+    }
+   ],
+   "assessments": [],
+   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True",
+   "status": "proved",
+   "goal": "NameLenderNotTaxpayer w",
+   "proof": "exact ⟨hf.f2, hf.f1, hf.f3⟩",
+   "doctrines_used": [
+    "borrowed_name"
+   ],
+   "note": "앞 판결(86누602) 법리. 담보 목적 명의 사용을 명의 사용 약정으로 받았다.",
+   "same_case_doctrine": []
   }
  ]
 }
