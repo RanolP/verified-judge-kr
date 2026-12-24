@@ -111,8 +111,6 @@ structure World where
   noticeRate : Option Nat := none
   /-- 납세고지서에 종전 세율과 그보다 늘려 경정한다는 취지가 있다. -/
   noticePriorRate : Option Nat := none
-  limitationReviewFiled : Bool := false
-  limitationAdvanceNotice : Bool := false
   -- 공동사업
   jointlyConducted : Bool := false
   -- 조세특례
@@ -165,8 +163,6 @@ structure World where
   noticeVoid : Prop
   /-- [평가] 원천징수세액을 뺀 잔액을 지급했다는 것이 증명되었다. -/
   netPaymentProven : Prop
-  /-- [평가] 과세예고통지가 채무이행을 구하는 의사의 통지다. -/
-  advanceNoticeDemands : Prop
   /-- [평가] 지급자가 실질귀속자가 따로 있음을 알고 있었다. -/
   payerKnewRealOwner : Prop
   /-- [평가] 성실하게 조사해 확보한 자료로 실질귀속자를 알 수 있었다. -/
@@ -183,7 +179,6 @@ def World.base : World where
   realManager := True
   noticeVoid := False
   netPaymentProven := False
-  advanceNoticeDemands := False
   payerKnewRealOwner := True
   realOwnerDiscoverable := True
   membersComprehensivelyLiable := True
@@ -267,7 +262,7 @@ def BaseHasUnlistedIncome (w : World) : Prop := Kind.realEstate ∈ w.baseInclud
 세액 상당액을 더하면 지급액을 넘는다. -/
 def BaseExceedsPayment (w : World) : Prop := w.baseIncludesTaxGrossUp = true ∧ ¬ w.netPaymentProven
 
-/-! ## 처분사유·고지·시효 -/
+/-! ## 처분사유·고지 -/
 
 /-- [법리: ground_change] 같은 소득금액을 두고 처분의 동일성 안에서 하는 처분사유 변경은 사실심 변론종결까지 허용된다. -/
 def GroundChangeAllowed (w : World) : Prop := w.sameIncomeAmount = true ∧ w.changedBeforeFactClose = true
@@ -285,14 +280,6 @@ def CollectionNoticeDefective (w : World) : Prop := w.noticeOmitsBasis = true
 def HarmlessRateError (w : World) : Prop :=
   ∃ b t s p r, w.noticeBase = some b ∧ w.noticeTax = some t ∧ w.noticeRate = some s ∧
     w.noticePriorRate = some p ∧ b * s ≠ t * 100 ∧ b * r = t * 100 ∧ p < r
-
-/-- 국세기본법 제28조 제3항: 열거된 소멸시효 정지사유(분납·징수유예·체납처분유예·연부연납·사해행위취소소송)에
-과세전 적부심사의 심리기간은 없다. -/
-def ReviewDoesNotSuspend (w : World) : Prop := w.limitationReviewFiled = true
-
-/-- 국세기본법 제28조 제1항과 민법 제174조: 과세예고통지는 열거된 중단사유가 아니고,
-이행을 구하는 통지가 아니면 최고도 아니다. -/
-def AdvanceNoticeDoesNotInterrupt (w : World) : Prop := w.limitationAdvanceNotice = true ∧ ¬ w.advanceNoticeDemands
 
 /-! ## 위임, 연대, 실질귀속을 몰랐던 지급자 -/
 

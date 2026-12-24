@@ -32,7 +32,6 @@
   "unlawful": [
    "¬ PayerOfIncome w",
    "BaseExceedsPayment w",
-   "ReviewDoesNotSuspend w ∧ AdvanceNoticeDoesNotInterrupt w",
    "UsResidentToMembersExtent w",
    "LuxResident w",
    "¬ Art28Holding w",
@@ -47,7 +46,8 @@
    "NoSeparateInterestWithholding w",
    "NotIncomePayment w",
    "NotAssetUseBenefit w",
-   "BaseHasUnlistedIncome w"
+   "BaseHasUnlistedIncome w",
+   "UsResidentToMembersExtent w ∧ ExemptCapitalGain w"
   ],
   "undetermined": []
  },
@@ -100,7 +100,6 @@
   "realManager",
   "noticeVoid",
   "netPaymentProven",
-  "advanceNoticeDemands",
   "payerKnewRealOwner",
   "realOwnerDiscoverable",
   "membersComprehensivelyLiable",
@@ -108,7 +107,6 @@
   "contingentConsideration"
  ],
  "rule_predicates": [
-  "AdvanceNoticeDoesNotInterrupt",
   "ArisesAfterReorganization",
   "Art28Holding",
   "BaseExceedsPayment",
@@ -140,7 +138,6 @@
   "PayerOfIncome",
   "PenaltyStands",
   "RecipientDeadBeforeDeemedPayment",
-  "ReviewDoesNotSuspend",
   "SellerMustWithhold",
   "TaxDue",
   "ThinCapDutyArisen",
