@@ -64,8 +64,6 @@ structure World where
   /-- 원고가 그 소득을 지급했다(`some false`: 지급하지 않았다). -/
   paid : Option Bool := none
   basis : Basis := .principal
-  /-- 원천징수업무를 명시적으로 위임받았다. -/
-  explicitDelegation : Option Bool := none
   -- 급여
   wagePayer : Option WagePayer := none
   wageExpensedAtBranch : Bool := false
