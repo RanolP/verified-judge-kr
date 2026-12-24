@@ -1,0 +1,89 @@
+{
+ "area": "nts48",
+ "title": "가산세 면제의 정당한 사유 (국세기본법 제48조 제1항 등)",
+ "lean_ns": "VJK.NTS.Penalty",
+ "lean_dir": "VerifiedJudgeKr/NTS/Penalty",
+ "rules_module": "VerifiedJudgeKr.NTS.Penalty.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "penalty": [
+   "Upheld w",
+   "NotExcusing w .officialAdvice",
+   "NotExcusing w .noTransitionNotice",
+   "NotExcusing w .ownInterpretation"
+  ],
+  "noPenalty": [
+   "Barred w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "NotExcusing w .officialAdvice",
+  "NotExcusing w .noTransitionNotice",
+  "NotExcusing w .ownInterpretation"
+ ],
+ "conclusion_ko": {
+  "penalty": "가산세 부과가 적법하다(면제할 정당한 사유가 없다)",
+  "noPenalty": "가산세를 부과할 수 없다",
+  "undetermined": "결론을 내지 않았다(심리 미진으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "unawarenessExcusable",
+  "performanceUnexpectable",
+  "viewConflict",
+  "adviceClearlyContrary",
+  "extensionGround",
+  "decreeReason",
+  "specialTiming"
+ ],
+ "rule_predicates": [
+  "JustCause",
+  "Excused",
+  "Breach",
+  "Upheld",
+  "Barred",
+  "NotExcusing",
+  "DeferralEffective",
+  "ValuationExclusionApplies"
+ ],
+ "doctrines": {
+  "advice": {
+   "text": "세무공무원의 잘못된 설명을 믿었더라도 관계 법령에 어긋남이 명백하면 그 사유만으로는 정당한 사유가 없다",
+   "sources": [
+    "96누15404",
+    "93누15939",
+    "2000두5944",
+    "2001두7886",
+    "2003두10350"
+   ]
+  },
+  "no_notice": {
+   "text": "과세특례 적용은 법 규정으로 결정되므로, 변경 통지를 받지 않았다는 사유만으로는 정당한 사유가 없다",
+   "sources": [
+    "90누6149",
+    "91누6415",
+    "2000두5081"
+   ]
+  },
+  "own_reading": {
+   "text": "견해의 대립이 없는데 자기 나름의 해석으로 의무가 면제된다고 본 것은 부지·착오에 불과하다(2011두17776 인용)",
+   "sources": [
+    "2020두44725"
+   ]
+  },
+  "deadline_basis": {
+   "text": "정당한 사유는 특별한 사정이 없으면 신고·납부기한을 기준으로 판단한다",
+   "sources": [
+    "2017두41108"
+   ]
+  }
+ },
+ "statutes": [
+  "legalize-kr kr/국세기본법/법률.md 제48조 (법률 제2679호, 제8139호 시행 2007-01-01, 제16097호 시행 2019-01-01, 제17650호 시행 2021-01-01)",
+  "data/statutes/국세기본법/시행령/제28조/index.tsv",
+  "legalize-kr kr/지방세기본법/법률.md 제54조 (법률 제10219호 시행 2011-01-01, 제11616호), 제57조 (법률 제14474호)",
+  "legalize-kr kr/지방세법/시행령.md 제31조 (대통령령 제13660호)"
+ ]
+}
