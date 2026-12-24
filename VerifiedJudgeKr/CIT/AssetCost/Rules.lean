@@ -80,6 +80,8 @@ structure World where
   -- 원가의 범위
   /-- 그 지출액을 협약에 따라 상대방이 정산해 돌려준다. -/
   reimbursed : Bool
+  /-- 취득 후 회계 전입 등으로 장부에 평가차익을 얹었다. -/
+  revalued : Bool
   /-- 다른 자산의 건설을 위해서만 지은 시설이다. -/
   builtForOtherAsset : Bool
   /-- 상시 시행하는 퇴직급여 제도에 따른 지급이다. -/
@@ -203,6 +205,9 @@ def GoodwillAcquired (w : World) : Prop := w.businessTransfer = true ∧ w.exces
 /-- [법리] 합병으로 보유 주식이 합병신주로 바뀐 것은 처분이 아니어서 손실이 실현되지 않는다. -/
 def LossRealized (w : World) : Prop := w.replacedByMerger = false
 
+/-- 법 제42조 제1항: 자산의 장부가액을 늘려도 소득 계산에서는 평가 전 가액(매입가액)을 쓴다. -/
+def RevaluationIgnored (w : World) : Prop := w.revalued = true ∧ basis w = some .price
+
 /-- [법리] 상대방이 정산해 돌려주는 부분은 법인이 부담한 원가가 아니다. -/
 def BorneCost (w : World) : Prop := w.reimbursed = false
 
@@ -255,7 +260,7 @@ def NotOverSupplementary (w : World) : Prop :=
 def World.base : World :=
   { acqDate := none, citedEra := none, method := .other, officeBasis := none, qualified := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
-    reimbursed := false, builtForOtherAsset := false,
+    reimbursed := false, revalued := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,
     roadForPublicDonation := false, bulkSplitSale := false, officeAreaApportion := false,
     agreementDate := none, controlDate := none, replacedByMerger := false, predecessorReserved := false,

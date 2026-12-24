@@ -17,7 +17,8 @@
    "LaborCostOfConstruction w",
    "LandCapex w",
    "ReconstitutedPriorBook w",
-   "basis w = some .bookedContribution"
+   "basis w = some .bookedContribution",
+   "RevaluationIgnored w"
   ],
   "unlawful": [
    "OfficeWrong w",
@@ -66,7 +67,8 @@
   "ClosingIsPresumptive",
   "SurtaxInterestIncluded",
   "SupplementaryAllowed",
-  "NotOverSupplementary"
+  "NotOverSupplementary",
+  "RevaluationIgnored"
  ],
  "doctrines": {
   "apportion_by_value": {
