@@ -4,6 +4,8 @@ import VerifiedJudgeKr.CIT.Interest.Rules
 # 대법원 2014-02-27 선고 2013두12324 (경정청구거부처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2014-02-27_2013두12324.md` (sha256 `1ea2acd72efa0b69…`).
+원심: 서울고등법원 2013-05-10 선고 2012누21620, precedent-kr `세무/하급심/서울고등법원_2013-05-10_2012누21620.md` (sha256 `92426f534a66d5df…`).
+제1심: 서울행정법원 2012-06-08 선고 2011구합10973, precedent-kr `세무/하급심/서울행정법원_2012-06-08_2011구합10973.md` (sha256 `684a674800c47baf…`).
 문장 대장: `docs/cit28/ledger/2013두12324.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,7 +24,7 @@ namespace I1
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s18] 원문: "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
 
-**미증명** (no_facts): 유예기간(취득일부터 5년)이 문제된 사업연도 전에 지났음을 정하려면 사업연도가 필요한데 판결문 어디에도 문제된 사업연도가 없고, "유예기간이 지났다"는 판단 구절도 없다. 제한 제외사유 배척은 조례 변경이 취득 전이라는 날짜만으로 부분 증명했다. 미사용은 법원 판단을 전제로 받은 것뿐이라 목표에서 뺐다.
+이 판결이 스스로 세운 법리로 증명함: purpose_restriction
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,20 +38,27 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "이 사건 각 토지를 업무에 사용한 것으로 볼 수 없다" -/
   f4 : w.ground = .unused
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "이 사건 각 토지를 업무에 사용한 것으로 볼 수 없다" -/
   a2 : ¬ w.directlyUsed
+  /-- [제1심 서울행정법원 2012-06-08 선고 2011구합10973 · b87] 원문: "유예기간 5년이 경과하도록 업무에 사용하지 아니하다가 그대로 양도하였으므로"
+  상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
+  a3 : w.gracePassed
+  /-- [s17] 원문: "정당한 사유로 인하여 업무에 사용하지 아니하는 부동산’에 해당하지도 아니한다" -/
+  a4 : ¬ w.justified
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Restricted w := by
-  rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩
-  rw [hf.f1, Option.some.injEq] at h1
-  rw [hf.f2, Option.some.injEq] at h2
-  subst h1 h2
-  exact absurd h4 (by decide)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w ∧ ¬ Restricted w := by
+  refine ⟨?_, ?_⟩
+  · simp only [RealtyBody, hf.f4]
+    exact ⟨ha.a2, Or.inl ha.a3⟩
+  · rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩
+    rw [hf.f1, Option.some.injEq] at h1
+    rw [hf.f2, Option.some.injEq] at h2
+    subst h1 h2
+    exact absurd h4 (by decide)
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -59,10 +68,12 @@ def model : World :=
     disposed := some 20090107
     ground := .unused
     blocksPurpose := False
-    directlyUsed := False }
+    directlyUsed := False
+    gracePassed := True
+    justified := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
