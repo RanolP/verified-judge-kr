@@ -17,7 +17,8 @@
   "unlawful": [
    "NotChargeable w",
    "¬ Holds w .comprehensive",
-   "¬ Holds w .useOfService"
+   "¬ Holds w .useOfService",
+   "¬ Holds w .cbOverAllot"
   ],
   "undetermined": []
  },
@@ -25,7 +26,8 @@
   "¬ IncomeTaxBar w",
   "¬ ReturnReliefPossible w",
   "¬ Holds w .comprehensive",
-  "¬ Holds w .useOfService"
+  "¬ Holds w .useOfService",
+  "¬ Holds w .cbOverAllot"
  ],
  "conclusion_ko": {
   "lawful": "과세할 수 있다(처분을 받아들인다)",
@@ -132,7 +134,7 @@
    ]
   },
   "underwriter_meaning": {
-   "text": "인수인은 제3자에게 취득시킬 목적으로 증권을 취득하는 자다",
+   "text": "인수인은 발행법인을 위해 제3자에게 청약을 권유해 취득시킬 목적으로 증권을 취득하는 자다",
    "sources": [
     "2017두47847",
     "2017두55268",

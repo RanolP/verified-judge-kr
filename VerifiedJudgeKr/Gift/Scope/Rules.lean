@@ -90,7 +90,7 @@ structure World where
   isShareholder : Prop            -- 발행법인의 주주임
   directFromIssuer : Prop         -- 발행법인에서 직접 배정·인수·취득
   viaIntermediary : Prop          -- 금융회사 등 중간 취득자를 거쳐 취득
-  resellPurpose : Prop            -- 중간 취득자가 제3자에게 취득시킬 목적으로 발행법인에서 취득(인수, 판단)
+  resellPurpose : Prop            -- 중간 취득자가 발행법인을 위해 제3자에게 취득시킬 목적(모집·매출)으로 취득(판단)
   relatedToMajor : Prop           -- 수증자가 발행법인 최대주주의 특수관계인
   relatedToCounterparty : Prop    -- 거래 상대방과 특수관계
   -- 특정법인·상장·대부·기타이익
@@ -149,7 +149,7 @@ def IncomeTaxBar (w : World) : Prop := w.otherTaxOn = some .recipient
 
 /-! ## 개별 규정 -/
 
-/-- [법리] 증권거래법상 인수인: 제3자에게 취득시킬 목적으로 발행법인에서 취득한 자(2017두47847 등).
+/-- [법리] 인수인: 발행법인을 위해 제3자에게 청약을 권유해 취득시킬 목적(모집·사모·매출)으로 취득한 자(2017두47847, 2018두33449 등).
 §40① 괄호의 "인수인으로부터 인수·취득"이 여기에 걸린다. -/
 def AcquiredFromIssuer (w : World) : Prop :=
   w.directFromIssuer ∨ (w.viaIntermediary ∧ w.resellPurpose)
