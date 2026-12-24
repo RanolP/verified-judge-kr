@@ -15,9 +15,8 @@ namespace VJK.VAT.InputTax
 /-- 세금계산서 기재가 실제와 어긋나는 항목. 법원이 무엇이 실제와 다른지 인정한 경우만 넣는다. -/
 inductive Item
   | supplier        -- 공급자(명의)가 실제 공급자와 다름
-  | recipient       -- 공급받는 자(사업장)가 실제와 다름
   | amount          -- 공급가액이 실제와 다름
-  | registrationNo  -- 공급받는 자의 등록번호가 다름
+  | registrationNo  -- 공급받는 자의 등록번호가 실제 공급받는 자의 것이 아님(상호·성명만 다른 것은 넣지 않는다, 2016두62726)
   deriving DecidableEq, Repr
 
 /-- 매입한 재화·용역이 쓰인 사업. -/
@@ -88,10 +87,10 @@ def NoInvoice (w : World) : Prop := w.invoiceReceived = some false
 주장하는 자가 증명해야 하므로(2002두2277), 전제는 '그 사정이 인정되지 않는다'이다. -/
 def FalseSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ ¬ w.noFaultRecognized
 
-/-- 구법 제17조 제2항 제1호의2 본문: 공급받는 자·공급가액·등록번호가 사실과 다름. 단서(착오 기재 등)는
+/-- 구법 제17조 제2항 제1호의2 본문: 공급가액·공급받는 자의 등록번호가 사실과 다름. 단서(착오 기재 등)는
 `Excused`로 따로 둔다. 단서가 다툼인 쟁점에서는 이 본문만으로 증명하지 않는다. -/
 def FalseItem (w : World) : Prop :=
-  Item.recipient ∈ w.differs ∨ Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs
+  Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs
 
 /-- 거래징수된 부가가치세가 없으면 매입세액이 없다(구법 제17조 제1항). -/
 def NoVat (w : World) : Prop := w.vatCharged = some false
