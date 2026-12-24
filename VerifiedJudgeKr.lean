@@ -24,11 +24,6 @@ import VerifiedJudgeKr.PIT.WithholdingLaws
 import VerifiedJudgeKr.PIT.WithholdingCalibration
 import VerifiedJudgeKr.PIT.WithholdingValidation
 import VerifiedJudgeKr.PIT.WithholdingHoldout
-import VerifiedJudgeKr.PIT.CapitalAsset
-import VerifiedJudgeKr.PIT.CapitalAssetLaws
-import VerifiedJudgeKr.PIT.CapitalAssetCalibration
-import VerifiedJudgeKr.PIT.CapitalAssetValidation
-import VerifiedJudgeKr.PIT.CapitalAssetHoldout
 import VerifiedJudgeKr.NTS.Substance
 import VerifiedJudgeKr.NTS.SubstanceLaws
 import VerifiedJudgeKr.NTS.SubstanceCalibration
@@ -178,3 +173,5 @@ import VerifiedJudgeKr.NTS.GoodFaith.Rules
 import VerifiedJudgeKr.NTS.GoodFaith.Cases
 import VerifiedJudgeKr.NTS.PenaltyKind.Rules
 import VerifiedJudgeKr.NTS.PenaltyKind.Cases
+import VerifiedJudgeKr.PIT.CapitalAsset.Rules
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases
