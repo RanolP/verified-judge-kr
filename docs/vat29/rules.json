@@ -35,7 +35,8 @@
  "evaluative": [
   "recordShownFalse",
   "disguisedPrice",
-  "unfairlyLow"
+  "unfairlyLow",
+  "noComparable"
  ],
  "rule_predicates": [
   "Included",
@@ -111,6 +112,12 @@
    "text": "토지 임대료를 지상 건물 임대료에 시가표준액 비율을 곱해 계산하는 방식은 합리적인 방법이 아니다.",
    "sources": [
     "86누863"
+   ]
+  },
+  "appraisalFallback": {
+   "text": "특수관계 없는 자와의 정상적인 거래 실례가 없는 경우에는 부동산의 위치·주위환경·이용상황·인접 지역의 적정거래가격 등을 참작해 객관적이고 합리적인 방법으로 산정한 감정가액도 임대용역의 시가로 볼 수 있다.",
+   "sources": [
+    "2006두11620"
    ]
   }
  },
