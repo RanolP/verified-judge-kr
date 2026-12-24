@@ -1,0 +1,156 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 소득세 수입시기·귀속연도 (소득세법 제39조·제98조, 시행령 제45~51조·제162조): 명제 규칙
+
+조문 원문은 싣지 않는다. 참조는 `docs/pit39/rules.json`. 조문 번호는 현행 기준이며 옛 조문의 문언은
+대조하지 못한 것이 있다(`rules_notes.md`). 구조는 cit40과 같고, 과세기간은 1. 1.~12. 31.이므로
+(소득세법 제5조) 연도 하나로 적는다. 단서·예외의 부존재는 요구하지 않는다. 사람 검토 전이다.
+-/
+
+namespace VJK.PIT.TimingTransfer
+
+/-- 소득·수입의 종류(사실). -/
+inductive Item
+  /-- 양도소득의 자산 양도. -/
+  | capital
+  /-- 사업소득의 상품·제품 판매. -/
+  | goods
+  /-- 사업소득의 자산(부동산 등) 매매. -/
+  | bizAsset
+  /-- 부동산 임대료. -/
+  | rent
+  /-- 비영업대금의 이익. -/
+  | loanInterest
+  /-- 어음의 할인. -/
+  | discount
+  /-- 건설·용역의 제공(사업소득). -/
+  | service
+  /-- 인적용역. -/
+  | personal
+  /-- 법인의 소득처분에 의한 상여(인정상여). -/
+  | deemedBonus
+  /-- 의제배당. -/
+  | deemedDividend
+  /-- 주식매수선택권. -/
+  | stockOption
+  /-- 계약금이 위약금으로 대체되는 기타소득. -/
+  | penalty
+  /-- 그 밖의 채권·권리. -/
+  | claim
+  | other
+  deriving Repr, DecidableEq
+
+structure World where
+  /-- 문제된 과세기간(연도). -/
+  year : Option Nat
+  /-- 처분이 "이 소득은 이 과세기간에 속한다(과세할 수 있다)"를 전제하면 `true`, 반대면 `false`. -/
+  disp : Bool
+  item : Item
+  delivered : Option Date
+  paid : Option Date
+  registered : Option Date
+  used : Option Date
+  dueDate : Option Date
+  received : Option Date
+  completed : Option Date
+  /-- 어음 만기일. -/
+  noteDue : Option Date
+  /-- 상여처분의 대상 근로를 제공한 날(해당 사업연도 중). -/
+  worked : Option Date
+  /-- 주식 소각·감자 등 결정일. -/
+  resolved : Option Date
+  /-- 선택권 행사일. -/
+  exercised : Option Date
+  /-- 계약의 위약·해약이 확정된 날. -/
+  breach : Option Date
+  claimDate : Option Date
+  litigationFinal : Option Date
+  -- 평가적 원시 술어
+  /-- `d`가 청산·등기·사용수익 가운데 가장 먼저다. -/
+  firstEvent : Date → Prop
+  /-- 채권에 관한 분쟁이 채무자의 명백히 부당한 다툼이 아니다. -/
+  disputeReasonable : Prop
+  legalBar : Prop
+  /-- 채권(대금)의 회수불능이 객관적으로 명백하게 되어 소득의 실현가능성이 전혀 없게 되었다. -/
+  uncollectible : Prop
+
+def World.base : World where
+  year := none
+  disp := true
+  item := .other
+  delivered := none
+  paid := none
+  registered := none
+  used := none
+  dueDate := none
+  received := none
+  completed := none
+  noteDue := none
+  worked := none
+  resolved := none
+  exercised := none
+  breach := none
+  claimDate := none
+  litigationFinal := none
+  firstEvent := fun _ => True
+  disputeReasonable := True
+  legalBar := False
+  uncollectible := True
+
+def InYear (w : World) (d : Date) : Prop := w.year = some (Date.year d)
+
+def OutYear (w : World) (d : Date) : Prop := ∃ y, w.year = some y ∧ Date.year d ≠ y
+
+/-- 조문·법리가 정하는 수입시기. -/
+inductive Ref (w : World) : Date → Prop
+  /-- 법 제98조, 시행령 제162조①: 양도시기는 대금 청산일. -/
+  | capitalPaid (d) (hi : w.item = .capital) (h : w.paid = some d) : Ref w d
+  /-- 시행령 제162조①2호: 청산 전에 소유권이전등기를 하면 등기접수일. -/
+  | capitalReg (d p) (hi : w.item = .capital) (h : w.registered = some d) (hp : w.paid = some p) (hlt : d < p) :
+      Ref w d
+  | capitalFirst (d) (hi : w.item = .capital) (h : w.registered = some d) (hf : w.firstEvent d) : Ref w d
+  /-- 시행령 제48조 1호: 상품 등은 인도한 날. -/
+  | goods (d) (hi : w.item = .goods) (h : w.delivered = some d) : Ref w d
+  /-- 시행령 제48조 11호: 자산 매매는 청산일, 청산 전 등기·사용수익하면 그 날. -/
+  | bizPaid (d) (hi : w.item = .bizAsset) (h : w.paid = some d) : Ref w d
+  | bizFirst (d) (hi : w.item = .bizAsset) (h : w.registered = some d ∨ w.used = some d) (hf : w.firstEvent d) :
+      Ref w d
+  /-- 시행령 제48조 10호의4 가: 지급일이 정해진 임대료는 그 날. -/
+  | rent (d) (hi : w.item = .rent) (h : w.dueDate = some d) : Ref w d
+  /-- 시행령 제45조 9의2호: 비영업대금 이익은 약정 이자지급일. -/
+  | interestDue (d) (hi : w.item = .loanInterest) (h : w.dueDate = some d) : Ref w d
+  /-- 같은 호 단서: 약정이 없거나 약정일 전에 받으면 지급일. 여기서는 받은 날이 약정일 전인 경우. -/
+  | interestEarly (d q) (hi : w.item = .loanInterest) (h : w.received = some d) (hq : w.dueDate = some q)
+      (hlt : d < q) : Ref w d
+  /-- 시행령 제48조 10호: 어음 만기일. -/
+  | discount (d) (hi : w.item = .discount) (h : w.noteDue = some d) : Ref w d
+  /-- 시행령 제48조 5호: 용역 완료일·인도일. -/
+  | service (d) (hi : w.item = .service) (h : w.completed = some d) : Ref w d
+  /-- 시행령 제48조 8호: 인적용역 대가를 받기로 한 날 또는 완료일 중 빠른 날. -/
+  | personalDue (d c) (hi : w.item = .personal) (h : w.dueDate = some d) (hc : w.completed = some c)
+      (hle : d ≤ c) : Ref w d
+  | personalDone (d) (hi : w.item = .personal) (h : w.completed = some d) (hf : w.firstEvent d) : Ref w d
+  /-- 시행령 제49조①3호: 인정상여는 해당 사업연도 중 근로를 제공한 날. -/
+  | deemedBonus (d) (hi : w.item = .deemedBonus) (h : w.worked = some d) : Ref w d
+  /-- 시행령 제46조 4호: 의제배당은 주식 소각 등 결정일. -/
+  | deemedDividend (d) (hi : w.item = .deemedDividend) (h : w.resolved = some d) : Ref w d
+  /-- [법리 optionExercise] 주식매수선택권은 행사한 때 소득이 확정. -/
+  | stockOption (d) (hi : w.item = .stockOption) (h : w.exercised = some d) : Ref w d
+  /-- 시행령 제50조①1의2호: 위약·해약이 확정된 날. -/
+  | penalty (d) (hi : w.item = .penalty) (h : w.breach = some d) : Ref w d
+  /-- 법 제39조① 권리확정주의, [법리 exercisable]. -/
+  | claim (d) (hi : w.item = .claim) (h : w.claimDate = some d) (hb : ¬ w.legalBar) : Ref w d
+  /-- [법리 disputedClaim] 상당한 분쟁이 있는 채권은 판결이 확정된 때. -/
+  | disputed (d) (h : w.litigationFinal = some d) (hr : w.disputeReasonable) : Ref w d
+
+def Attributed (w : World) : Prop := ∃ d, Ref w d ∧ InYear w d
+
+/-- 기준일이 다른 과세기간이거나, [법리 uncollectible](비영업대금은 시행령 제51조⑦)에 따라 과세할 수 없다. -/
+def NotAttributed (w : World) : Prop := (∃ d, Ref w d ∧ OutYear w d) ∨ w.uncollectible
+
+def Upheld (w : World) : Prop := (w.disp = true ∧ Attributed w) ∨ (w.disp = false ∧ NotAttributed w)
+
+def Struck (w : World) : Prop := (w.disp = true ∧ NotAttributed w) ∨ (w.disp = false ∧ Attributed w)
+
+end VJK.PIT.TimingTransfer
