@@ -448,7 +448,8 @@ inductive NoRight (w : World) : Prop
   (구법 제9조, 현행 제2조 제31호·제9조). 양도받았다는 사정은 별도의 예외다. -/
   | outsiderMade : w.makerNotEmployee → w.makerGaveConcreteForm → NoRight w
   /-- 저작재산권 전부를 양도해도 특약이 없으면 2차적저작물·편집저작물 작성권은 넘어가지 않은 것으로 추정한다
-  (구법 제41조 제2항, 현행 제45조 제2항). -/
+  (구법 제41조 제2항). 법률 제8101호(2007. 6. 29. 시행) 뒤의 제45조 제2항에는 '편집저작물'이 없으므로 이 생성자는
+  구법 사건에만 맞다. 행위일 조건은 두지 않았다. -/
   | compilationNotTransferred : w.claimsCompilationRight → ¬ w.compilationRightTransferred → NoRight w
 
 /-! ## 이용행위 -/
@@ -742,8 +743,10 @@ inductive NotInfringes (w : World) : Prop
   | temporaryCopy : w.ramCopyInNormalRun → ¬ w.ramCopyHasOwnEconomicValue → w.copyMadeWithHolderPermission →
       NotInfringes w
   | retainedLicense : LicenseRetained w → NotInfringes w
-  /-- 외국인 실연자의 국적국에서 보호기간이 만료되면 국내 보호를 인정하지 않는다(저작권법 제64조 제2항). -/
-  | expiredAbroad : w.protectionExpiredInPerformerCountry → NotInfringes w
+  /-- 외국인 실연자의 국적국에서 보호기간이 만료되면 국내 보호를 인정하지 않는다(저작권법 제64조 제2항,
+  법률 제11110호 부칙 제1조 단서에 따라 2013. 8. 1. 시행). -/
+  | expiredAbroad (d : Date) : w.protectionExpiredInPerformerCountry → w.actDate = some d → 20130801 ≤ d →
+      NotInfringes w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop
