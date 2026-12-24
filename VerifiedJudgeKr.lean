@@ -14,11 +14,6 @@ import VerifiedJudgeKr.PIT.IncomeClassLaws
 import VerifiedJudgeKr.PIT.IncomeClassCalibration
 import VerifiedJudgeKr.PIT.IncomeClassValidation
 import VerifiedJudgeKr.PIT.IncomeClassHoldout
-import VerifiedJudgeKr.PIT.Withholding
-import VerifiedJudgeKr.PIT.WithholdingLaws
-import VerifiedJudgeKr.PIT.WithholdingCalibration
-import VerifiedJudgeKr.PIT.WithholdingValidation
-import VerifiedJudgeKr.PIT.WithholdingHoldout
 import VerifiedJudgeKr.NTS.Substance
 import VerifiedJudgeKr.NTS.SubstanceLaws
 import VerifiedJudgeKr.NTS.SubstanceCalibration
@@ -163,3 +158,5 @@ import VerifiedJudgeKr.PIT.Dividend.Rules
 import VerifiedJudgeKr.PIT.Dividend.Cases
 import VerifiedJudgeKr.PIT.Estimate.Rules
 import VerifiedJudgeKr.PIT.Estimate.Cases
+import VerifiedJudgeKr.PIT.Withholding.Rules
+import VerifiedJudgeKr.PIT.Withholding.Cases
