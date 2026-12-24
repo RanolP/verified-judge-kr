@@ -130,6 +130,14 @@ inductive Activity
   | publicPhoneMaintenance
   /-- 운동기구·샤워시설을 이용하게 하였다. -/
   | facilityUse
+  /-- 시설물의 결함 유무를 검사·판정하고 검사계획을 검토·감독하였다. -/
+  | facilityInspection
+  /-- 외상 판매대금을 대여한 것으로 하기로 한 약정에 따라 이자를 받았다. -/
+  | quasiLoanInterest
+  /-- 남의 광고를 모집해 주고 광고료를 수금해 주었다. -/
+  | adSolicitation
+  /-- 시시력표·색각검사표를 만들어 팔았다. -/
+  | visionChartSale
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -225,6 +233,10 @@ structure World where
   brinedListItem : Bool := false
   /-- [평가] 소비자가 바로 먹을 수 있는 포장이 아니라 운반·보관만을 위한 포장이다. -/
   transportPackagingOnly : Prop := False
+  /-- 그 사업자가 신용(금융)사업도 하고 있다. -/
+  runsFinanceBusiness : Bool := false
+  /-- [평가] 고도의 과학기술을 응용한다. -/
+  highTechApplied : Prop := False
 
 def World.base : World := {}
 
@@ -361,10 +373,21 @@ def PublicPhoneExempt (w : World) : Prop := w.activity = .publicPhoneCall
 def BrinedFoodExempt (w : World) : Prop :=
   w.activity = .goodsSale ∧ w.brinedListItem = true ∧ w.transportPackagingOnly
 
+/-! ## 시행령 제33조 제2항과 제1항: 금전 대여의 이자 -/
+
+/-- 준소비대차(민법 제605조)는 소비대차이므로 금융업을 하는 자가 받는 이자는 대출의 대가다. -/
+def QuasiLoanInterestExempt (w : World) : Prop :=
+  w.activity = .quasiLoanInterest ∧ w.runsFinanceBusiness = true
+
+/-! ## 시행령 제35조 제2호 (다)목: 기술용역 -/
+
+/-- 구 기술용역육성법의 기술용역(고도의 과학기술을 응용한 검사 등)만 옮겼다. 공급자가 외국법인이어도 된다. -/
+def TechServiceExempt (w : World) : Prop := w.activity = .facilityInspection ∧ w.highTechApplied
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w

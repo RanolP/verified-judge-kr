@@ -59,7 +59,8 @@
   "natureUnchanged",
   "independentCapacity",
   "publicInterest",
-  "transportPackagingOnly"
+  "transportPackagingOnly",
+  "highTechApplied"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -87,7 +88,9 @@
   "PublicOrgExempt",
   "ListedGovAgent",
   "PublicPhoneExempt",
-  "BrinedFoodExempt"
+  "BrinedFoodExempt",
+  "QuasiLoanInterestExempt",
+  "TechServiceExempt"
  ],
  "doctrines": {
   "incidentalOwnMain": {

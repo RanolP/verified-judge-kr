@@ -18,82 +18,82 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 한천석  소송대리인 변호사 박영립",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 종로세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1989.2.22. 선고 87구1485 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고 소송수행자의 상고이유에 대하여 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심은",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "원고가 제조하여 판매한 시시력표나 색각검사표는, 안과의원을 개설하고 있는 의사인 원고의 다년간의 연구끝에 이루어진 학문적 성과를 기초로 하여 만들어진 것으로서, 도서의 일반적인 형식을 갖추고 있고, 출판사 및 인쇄소의등록에관한법률과 저작권법이 정하는 법적인 규제와 보장을 받고 있는 점 등에 비추어 보면,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "부가가치세법 제12조 제1항 제7호 소정의 \"도서\"에 해당한다고 할 것이고, 이들 시시력표나 색각검사표가",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s12",
    "text": "약사법 제2조 제9항 소정의 \"의료용구\"로서의 기능을 가지고 있다 하여 \"도서\"가 아니라고 할 수는 없는 것",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s13",
    "text": "이라고 판단하였는 바, 관계증거 및 기록과 관계법령의 규정내용에 비추어 보면 원심의 위와 같은 판단은 정당한 것으로 수긍이 되고 원심판결에 소론과 같이 심리를 제대로 하지 아니한 채 채증법칙을 위반한 위법이나 판단을 유탈한 위법 또는",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s14",
    "text": "부가가치세법 제12조 제1항 제7호에 관한 법리를 오해한 위법이 있다고 볼 수 없으므로 논지는 이유가 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "그러므로 피고의 상고를 기각하고, 상고비용은 패소자인 피고의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "대법관 이재성(재판장) 박우동 윤영철 김용준",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -101,8 +101,27 @@
    "id": "89누1612-1",
    "set": "holdout",
    "old_expect": "exempt",
-   "old_facts": "date := 19900125, category := some .culture, inScope := some true",
-   "old_note": "시시력표·색각검사표는 원고의 다년간 연구에 따른 학문적 성과를 기초로 하고 도서의 일반적 형식을 갖추었으며 출판사및인쇄소의등록에관한법률과 저작권법상 규제와 보장을 받으므로 제12조 제1항 제7호의 도서에 해당하고, 약사법상 의료용구 기능을 가졌다고 도서가 아니라 할 수 없다는 원심을 지지했다."
+   "old_note": "시시력표·색각검사표는 원고의 다년간 연구에 따른 학문적 성과를 기초로 하고 도서의 일반적 형식을 갖추었으며 출판사및인쇄소의등록에관한법률과 저작권법상 규제와 보장을 받으므로 제12조 제1항 제7호의 도서에 해당하고, 약사법상 의료용구 기능을 가졌다고 도서가 아니라 할 수 없다는 원심을 지지했다.",
+   "court_conclusion": "exempt",
+   "conclusion": {
+    "src": "s14",
+    "quote": "부가가치세법 제12조 제1항 제7호에 관한 법리를 오해한 위법이 있다고 볼 수 없으므로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "prop": "w.activity = .visionChartSale",
+     "src": "s10",
+     "quote": "원고가 제조하여 판매한 시시력표나 색각검사표는"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "activity := .visionChartSale",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "시시력표가 '도서'인지가 곧 다툼이고, 도서의 일반 기준이 조문·법리에 없다(원심의 형식·등록 고려는 이 물건에 대한 판단).",
+   "same_case_doctrine": []
   }
  ]
 }
