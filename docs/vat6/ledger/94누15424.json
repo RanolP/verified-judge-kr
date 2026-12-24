@@ -98,8 +98,8 @@
     },
     {
      "name": "f2",
-     "src": "s9",
-     "quote": "자신들의 사업에 제공되던 이 사건 부동산",
+     "src": "s7",
+     "quote": "임대업을 영위하다가",
      "prop": "w.usedInBusiness = some true"
     },
     {
@@ -116,8 +116,8 @@
     },
     {
      "name": "f5",
-     "src": "s9",
-     "quote": "원고들은 사업자로서 자신들의 사업에 제공되던 이 사건 부동산을 양도한 것이고",
+     "src": "s7",
+     "quote": "원고들이 1990. 7. 9. 이 사건 토지와 그 지상의 건물 1동을 취득",
      "prop": "w.actor = some .supplier"
     }
    ],

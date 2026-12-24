@@ -27,13 +27,13 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "부동산임대업의 사업자등록까지 마친 후 임대업을 영위하다가" -/
   f1 : w.business = some .rental
-  /-- [s9] 원문: "자신들의 사업에 제공되던 이 사건 부동산" -/
+  /-- [s7] 원문: "임대업을 영위하다가" -/
   f2 : w.usedInBusiness = some true
   /-- [s7] 원문: "그 지상의 건물 1동" -/
   f3 : w.object = some .building
   /-- [s7] 원문: "이 사건 부동산이 소외 주식회사 신화에 경락되고" -/
   f4 : w.cause = some .auction
-  /-- [s9] 원문: "원고들은 사업자로서 자신들의 사업에 제공되던 이 사건 부동산을 양도한 것이고" -/
+  /-- [s7] 원문: "원고들이 1990. 7. 9. 이 사건 토지와 그 지상의 건물 1동을 취득" -/
   f5 : w.actor = some .supplier
 
 theorem holding (w : World) (hf : Findings w) : Supplied w := by

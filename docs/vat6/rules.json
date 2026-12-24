@@ -31,7 +31,10 @@
   "¬ SelfSupply w",
   "¬ PersonalSupply w",
   "¬ BusinessGift w",
-  "¬ ClosureSupply w"
+  "¬ ClosureSupply w",
+  "Supplied w",
+  "Supplied w ∧ OpenAtSupply w",
+  "Supplied w ∧ CausedBeforeClosure w"
  ],
  "conclusion_ko": {
   "supply": "과세되는 재화의 공급이다",

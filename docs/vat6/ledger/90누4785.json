@@ -109,7 +109,7 @@
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "rule_conflict",
    "unproved_reason": "다툼은 임대업을 끝내며 한 건물 양도를 주된 사업의 우발적·일시적 공급(법 제1조④)이나 부동산매매업 공급으로 과세할 수 있는지다. Supplied는 영위하던 사업의 재화 매도를 공급으로 보므로 이 결론과 맞서는데, 제1조④의 범위를 정하는 규칙이 없다.",
    "model": "object := some .building\nbusiness := some .rental\ncause := some .sale",
    "same_case_doctrine": []
