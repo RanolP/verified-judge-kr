@@ -18,7 +18,9 @@
    "w.builder ∧ w.usable"
   ],
   "notLiable": [
-   "¬ Liable w"
+   "¬ Liable w",
+   "¬ ByPayment w",
+   "¬ TrustorLiable w"
   ],
   "undetermined": []
  },
@@ -29,7 +31,9 @@
   "ShareEvent w",
   "ShareEvent w ∧ w.canExercise",
   "w.valueIncreased ∧ w.ownsLand",
-  "w.builder ∧ w.usable"
+  "w.builder ∧ w.usable",
+  "¬ ByPayment w",
+  "¬ TrustorLiable w"
  ],
  "conclusion_ko": {
   "liable": "다툼이 된 행위로 취득세 납세의무가 성립한다",
