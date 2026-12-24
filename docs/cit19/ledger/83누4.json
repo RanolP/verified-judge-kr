@@ -137,20 +137,19 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s12",
     "quote": "각 시, 도교육청이나 학교에 위 금원을 무상으로 증여한 것이라고는 볼 수 없으니"
    },
-   "doctrines_used": [
-    "own_event"
-   ],
-   "goal": "NotGift w",
-   "proof": "exact hf.f1\n",
    "model": "ownEventCost := true",
-   "same_case_doctrine": [
-    "own_event"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "'원고 자신의 경비이고 지급 사무만 위임했다'는 말은 이 사건에 적용한 판단이며 일반 법리가 아니다. 목표(기부금이 아니다)는 그 말을 그대로 되풀이한다.",
+   "partial": {
+    "goal": "w.ownEventCost = true",
+    "proof": "exact hf.f1\n"
+   }
   },
   {
    "id": "83누4-2",

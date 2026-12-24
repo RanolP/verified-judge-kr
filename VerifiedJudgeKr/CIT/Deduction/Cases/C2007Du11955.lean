@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 손금에 산입한다
 [s10] 원문: "적어도 소외 1 주식회사 발행 어음채무액은 원고가 포스코의 석도강판 판매점사업을 개시하기 위하여 면책적으로 인수하면서 중복석판에 대한 구상권 등을 포기한 것으로서 이 사건 조항 소정의 ‘기부금 등’에 해당하고, 그 영업권은 사업을 개시한 때인 2001. 10. 4.경에 취득한 것으로 볼 수 있다 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: goodwill
+**미증명** (rule_gap): 다툼은 인수한 채무액이 영업권(사업 개시 관련 기부금 등)인가 접대비인가다. '구상권 등을 포기한 것'은 법리의 요건을 이 사건에 적용한 판단이고, 채무 인수 사실에서 이를 끌어내는 규칙은 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -35,10 +35,11 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "중복석판에 대한 구상권 등을 포기한 것" -/
   a1 : w.recourseWaived
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deductible w := by
-  exact .goodwill hf.f1 ha.a1
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.assumedDebtToStart = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

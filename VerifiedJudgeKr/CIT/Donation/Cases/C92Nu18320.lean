@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분이 옳다(쟁점 부분)
 [s13] 원문: "원심의 위와 같은 인정판단은 정당한 것으로 수긍이 가고"
 
-이 판결이 스스로 세운 법리로 증명함: low_sale
+**미증명** (other): 다툼은 저가양도에 '정당한 사유'가 있는가 하나다. '정당한 사유 없다'는 판단을 전제로 받으면 의제기부금 정의의 요건을 받아 결론을 되풀이하는 것이고, 인정 사정에서 그 판단을 끌어내는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -35,10 +35,11 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "저가양도한 데에 정당한 사유가 있다고 볼 수 없다" -/
   a1 : w.unjustified
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : IsDonation w := by
-  exact .lowSaleFound hf.f1 ha.a1
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.soldBelowNormal = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

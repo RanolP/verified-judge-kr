@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "원고는 이 사건 법인세 신고를 함에 있어" -/
+  /-- [s7] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것" -/
   f1 : w.oldLaw = true
   /-- [s10] 원문: "택지초과소유부담금을 손금에 산입하지 아니함으로써" -/
   f2 : w.publicCharge = true

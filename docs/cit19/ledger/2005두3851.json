@@ -132,15 +132,19 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s11",
     "quote": "원심의 이러한 판단 역시 옳고"
    },
-   "goal": "Incurred w",
-   "proof": "exact hf.f1\n",
    "model": "paid := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "다툼은 실제로 지급했는가 하나이고, 목표(지출이 발생했다)는 '지급했다'는 인정사실의 다른 이름이다. 조문이나 법리를 쓰지 않는 증명이라 내렸다.",
+   "partial": {
+    "goal": "w.paid = some true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

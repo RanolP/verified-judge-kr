@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 처분이 옳다(쟁점 부분)
 [s22] 원문: "원심의 이러한 판단은 정당하고"
+
+**미증명** (rule_gap): 접대비 여부를 가르는 '친목을 두텁게 하여 거래관계를 원활히 한다'는 목적 판단은 접대비 정의의 요건 그대로다. 이를 전제로 받으면 다툼이 된 성격 규정을 받는 것이고, 인정사실에서 그 목적을 끌어내는 규칙은 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -33,10 +35,11 @@ structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "사업관계자들과의 사이에 친목을 두텁게 하여 거래관계의 원활한 진행을 도모하는 데 있는 것" -/
   a1 : w.aimGoodwill
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : IsEntertainment w := by
-  exact ⟨hf.f1, ha.a1⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.toBusinessContacts = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

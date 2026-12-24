@@ -110,20 +110,19 @@
      "prop": "w.comparableNormal"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s9",
     "quote": "원심의 위와 같은 사실인정과 판단은 정당하고"
    },
-   "doctrines_used": [
-    "market_price"
-   ],
-   "goal": "NotDonation w",
-   "proof": "exact .withinNormal 18000 18000 hf.f1 hf.f2 ha.a1 (by decide)\n",
    "model": "purchasePrice := some 18000\ncomparablePrice := some 18000\ncomparableNormal := True",
-   "same_case_doctrine": [
-    "market_price"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "전제 comparableNormal의 근거 문장은 '취득가액 18,000원이 객관적 교환가치를 반영한 적정가격'이라는 시가 결론이다. 시가가 다툼이므로 결론을 받은 셈이다. 매매실례의 정상성을 거래 사정에서 정하는 규칙이 없다.",
+   "partial": {
+    "goal": "w.purchasePrice = some 18000 ∧ w.comparablePrice = some 18000",
+    "proof": "exact ⟨hf.f1, hf.f2⟩\n"
+   }
   }
  ]
 }

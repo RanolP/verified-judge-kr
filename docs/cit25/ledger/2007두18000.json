@@ -370,20 +370,19 @@
      "prop": "w.aimGoodwill"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s19",
     "quote": "접대비에 해당하지 않는다고 판단한 부분은 정당한 것으로 수긍할 수 있으나"
    },
-   "doctrines_used": [
-    "entertainment"
-   ],
-   "goal": "IsEntertainment w",
-   "proof": "exact ⟨hf.f1, ha.a1⟩\n",
    "model": "toBusinessContacts := true\naimGoodwill := True",
-   "same_case_doctrine": [
-    "entertainment"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "접대비 여부를 가르는 '친목을 두텁게 하여 거래관계를 원활히 한다'는 목적 판단은 접대비 정의의 요건 그대로다. 이를 전제로 받으면 다툼이 된 성격 규정을 받는 것이고, 인정사실에서 그 목적을 끌어내는 규칙은 없다. 여러 종류의 지출을 한데 묶은 쟁점이기도 하다.",
+   "partial": {
+    "goal": "w.toBusinessContacts = true",
+    "proof": "exact hf.f1\n"
+   }
   },
   {
    "id": "2007두18000-4",
@@ -425,20 +424,19 @@
      "prop": "w.aimPromotion"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s20",
     "quote": "그 선물비는 접대비가 아니라 광고선전비에 해당한다고 보아야 한다"
    },
-   "doctrines_used": [
-    "advertising"
-   ],
-   "goal": "NotEntertainment w",
-   "proof": "exact .advertising hf.f1 ha.a1\n",
    "model": "toPublicAtLarge := true\naimPromotion := True",
-   "same_case_doctrine": [
-    "advertising"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "'원고를 홍보하여 이미지를 개선하기 위한 것'은 광고선전비 법리의 요건을 이 사건에 추론해 적용한 말이고, 그것이 접대비인가의 다툼 자체다.",
+   "partial": {
+    "goal": "w.toPublicAtLarge = true",
+    "proof": "exact hf.f1\n"
+   }
   },
   {
    "id": "2007두18000-6",
@@ -480,20 +478,19 @@
      "prop": "w.aimGoodwill"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s33",
     "quote": "원심의 위와 같은 판단은"
    },
-   "doctrines_used": [
-    "entertainment"
-   ],
-   "goal": "IsEntertainment w",
-   "proof": "exact ⟨hf.f1, ha.a1⟩\n",
    "model": "toBusinessContacts := true\naimGoodwill := True",
-   "same_case_doctrine": [
-    "entertainment"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "접대비 여부를 가르는 '친목을 두텁게 하여 거래관계를 원활히 한다'는 목적 판단은 접대비 정의의 요건 그대로다. 이를 전제로 받으면 다툼이 된 성격 규정을 받는 것이고, 인정사실에서 그 목적을 끌어내는 규칙은 없다.",
+   "partial": {
+    "goal": "w.toBusinessContacts = true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

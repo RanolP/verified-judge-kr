@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 손금에 산입하지 않는다
 [s12] 원문: "각 시, 도교육청이나 학교에 위 금원을 무상으로 증여한 것이라고는 볼 수 없으니"
 
-이 판결이 스스로 세운 법리로 증명함: own_event
+**미증명** (other): '원고 자신의 경비이고 지급 사무만 위임했다'는 말은 이 사건에 적용한 판단이며 일반 법리가 아니다. 목표(기부금이 아니다)는 그 말을 그대로 되풀이한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,10 +30,11 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고 자신이 주최한 자유교양대회의 경비로서 지급된 것" -/
   f1 : w.ownEventCost = true
 
-theorem holding (w : World) (hf : Findings w) : NotGift w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.ownEventCost = true := by
   exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

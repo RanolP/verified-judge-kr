@@ -154,20 +154,19 @@
      "prop": "w.unjustified"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s13",
     "quote": "원심의 위와 같은 인정판단은 정당한 것으로 수긍이 가고"
    },
-   "doctrines_used": [
-    "low_sale"
-   ],
-   "goal": "IsDonation w",
-   "proof": "exact .lowSaleFound hf.f1 ha.a1\n",
    "model": "soldBelowNormal := true\nunjustified := True",
-   "same_case_doctrine": [
-    "low_sale"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "다툼은 저가양도에 '정당한 사유'가 있는가 하나다. '정당한 사유 없다'는 판단을 전제로 받으면 의제기부금 정의의 요건을 받아 결론을 되풀이하는 것이고, 인정 사정에서 그 판단을 끌어내는 규칙이 없다.",
+   "partial": {
+    "goal": "w.soldBelowNormal = true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

@@ -48,7 +48,7 @@ namespace I3
 법원의 결론: 처분이 옳다(쟁점 부분)
 [s19] 원문: "접대비에 해당하지 않는다고 판단한 부분은 정당한 것으로 수긍할 수 있으나"
 
-이 판결이 스스로 세운 법리로 증명함: entertainment
+**미증명** (rule_gap): 접대비 여부를 가르는 '친목을 두텁게 하여 거래관계를 원활히 한다'는 목적 판단은 접대비 정의의 요건 그대로다. 이를 전제로 받으면 다툼이 된 성격 규정을 받는 것이고, 인정사실에서 그 목적을 끌어내는 규칙은 없다. 여러 종류의 지출을 한데 묶은 쟁점이기도 하다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -61,10 +61,11 @@ structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "친목을 두텁게 하여 그들과의 거래관계의 원활한 진행을 도모하기 위하여 지출된 비용" -/
   a1 : w.aimGoodwill
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : IsEntertainment w := by
-  exact ⟨hf.f1, ha.a1⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.toBusinessContacts = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -100,7 +101,7 @@ namespace I5
 법원의 결론: 처분이 그르다(쟁점 부분)
 [s20] 원문: "그 선물비는 접대비가 아니라 광고선전비에 해당한다고 보아야 한다"
 
-이 판결이 스스로 세운 법리로 증명함: advertising
+**미증명** (rule_gap): '원고를 홍보하여 이미지를 개선하기 위한 것'은 광고선전비 법리의 요건을 이 사건에 추론해 적용한 말이고, 그것이 접대비인가의 다툼 자체다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -113,10 +114,11 @@ structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "대외적으로 원고를 홍보하여 원고의 이미지를 개선하기 위한 것" -/
   a1 : w.aimPromotion
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotEntertainment w := by
-  exact .advertising hf.f1 ha.a1
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.toPublicAtLarge = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -152,7 +154,7 @@ namespace I7
 법원의 결론: 처분이 옳다(쟁점 부분)
 [s33] 원문: "원심의 위와 같은 판단은"
 
-이 판결이 스스로 세운 법리로 증명함: entertainment
+**미증명** (rule_gap): 접대비 여부를 가르는 '친목을 두텁게 하여 거래관계를 원활히 한다'는 목적 판단은 접대비 정의의 요건 그대로다. 이를 전제로 받으면 다툼이 된 성격 규정을 받는 것이고, 인정사실에서 그 목적을 끌어내는 규칙은 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -165,10 +167,11 @@ structure Assessments (w : World) : Prop where
   /-- [s32] 원문: "그들과의 친목을 두텁게 하여 거래관계의 원활한 진행을 도모하기 위하여 무상으로 지출한 비용" -/
   a1 : w.aimGoodwill
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : IsEntertainment w := by
-  exact ⟨hf.f1, ha.a1⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.toBusinessContacts = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

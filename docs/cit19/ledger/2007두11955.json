@@ -119,20 +119,19 @@
      "prop": "w.recourseWaived"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s10",
     "quote": "적어도 소외 1 주식회사 발행 어음채무액은 원고가 포스코의 석도강판 판매점사업을 개시하기 위하여 면책적으로 인수하면서 중복석판에 대한 구상권 등을 포기한 것으로서 이 사건 조항 소정의 ‘기부금 등’에 해당하고, 그 영업권은 사업을 개시한 때인 2001. 10. 4.경에 취득한 것으로 볼 수 있다 할 것이다"
    },
-   "doctrines_used": [
-    "goodwill"
-   ],
-   "goal": "Deductible w",
-   "proof": "exact .goodwill hf.f1 ha.a1\n",
    "model": "assumedDebtToStart := true\nrecourseWaived := True",
-   "same_case_doctrine": [
-    "goodwill"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 인수한 채무액이 영업권(사업 개시 관련 기부금 등)인가 접대비인가다. '구상권 등을 포기한 것'은 법리의 요건을 이 사건에 적용한 판단이고, 채무 인수 사실에서 이를 끌어내는 규칙은 없다.",
+   "partial": {
+    "goal": "w.assumedDebtToStart = true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

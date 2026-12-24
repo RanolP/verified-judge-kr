@@ -394,20 +394,19 @@
      "prop": "w.aimGoodwill"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s17",
     "quote": "위와 같은 원심의 판단은 정당하고"
    },
-   "doctrines_used": [
-    "entertainment"
-   ],
-   "goal": "Entertainment w",
-   "proof": "exact ⟨hf.f1, ha.a1⟩\n",
    "model": "toBusinessContacts := true\naimGoodwill := True",
-   "same_case_doctrine": [
-    "entertainment"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "접대비 여부를 가르는 '친목을 두텁게 하여 거래관계를 원활히 한다'는 목적 판단은 접대비 정의의 요건 그대로다. 이를 전제로 받으면 다툼이 된 성격 규정을 받는 것이고, 인정사실에서 그 목적을 끌어내는 규칙은 없다.",
+   "partial": {
+    "goal": "w.toBusinessContacts = true",
+    "proof": "exact hf.f1\n"
+   }
   },
   {
    "id": "2006두1098-2",
@@ -437,15 +436,19 @@
      "prop": "w.businessUnrelated"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s27",
     "quote": "위와 같은 원심의 판단은 정당하고"
    },
-   "goal": "NotDeductible w",
-   "proof": "exact .unrelatedAdvance hf.f1 ha.a1 ha.a2\n",
    "model": "advanceOutstanding := true\nrelated := True\nbusinessUnrelated := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "'업무와 관련 없이 지급한 가지급금'인지가 다툼 자체인데 그 판단을 전제로 받았다. 선급금 명목·장기 미회수 같은 사정에서 업무무관성을 끌어내는 규칙은 없다.",
+   "partial": {
+    "goal": "w.advanceOutstanding = true",
+    "proof": "exact hf.f1\n"
+   }
   },
   {
    "id": "2006두1098-3",

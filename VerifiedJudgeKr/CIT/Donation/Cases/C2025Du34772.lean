@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 처분이 그르다(쟁점 부분)
 [s30] 원문: "원심판단은 정당하다"
+
+**미증명** (rule_gap): '불특정 집단'과 '판매촉진 목적'은 협력업체 직원 등에 대한 할인이 접대인가의 다툼 자체다. 대법원 결론의 다른 근거(당초부터 익금에서 제외되는 매출에누리)와 접대비 엄격해석을 담은 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -33,10 +35,11 @@ structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "판매촉진 등의 목적으로 시행되었다" -/
   a1 : w.aimPromotion
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotEntertainment w := by
-  exact .advertising hf.f1 ha.a1
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.toPublicAtLarge = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

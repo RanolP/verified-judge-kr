@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분이 그르다(쟁점 부분)
 [s9] 원문: "원심의 위와 같은 사실인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: market_price
+**미증명** (other): 전제 comparableNormal의 근거 문장은 '취득가액 18,000원이 객관적 교환가치를 반영한 적정가격'이라는 시가 결론이다. 시가가 다툼이므로 결론을 받은 셈이다. 매매실례의 정상성을 거래 사정에서 정하는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -37,10 +37,11 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "일반적이고 정상적인 거래에 의하여 형성된 객관적 교환가치를 반영한 적정가격" -/
   a1 : w.comparableNormal
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDonation w := by
-  exact .withinNormal 18000 18000 hf.f1 hf.f2 ha.a1 (by decide)
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.purchasePrice = some 18000 ∧ w.comparablePrice = some 18000 := by
+  exact ⟨hf.f1, hf.f2⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

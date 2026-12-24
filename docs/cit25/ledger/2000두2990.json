@@ -94,20 +94,19 @@
      "prop": "w.aimPromotion"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s9",
     "quote": "원심의 위와 같은 인정 및 판단은 정당하고"
    },
-   "doctrines_used": [
-    "advertising"
-   ],
-   "goal": "NotEntertainment w",
-   "proof": "exact .advertising hf.f1 ha.a1\n",
    "model": "toPublicAtLarge := true\naimPromotion := True",
-   "same_case_doctrine": [
-    "advertising"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "'불특정 고객'과 '판매촉진 목적'이 바로 접대비인가 광고선전비·판매부대비용인가의 다툼이다. 일정 거래실적이 있는 카드회원이 불특정 다수인지를 정하는 규칙이 없다.",
+   "partial": {
+    "goal": "w.toPublicAtLarge = true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

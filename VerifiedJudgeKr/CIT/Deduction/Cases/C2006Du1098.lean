@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 손금에 산입하지 않는다
 [s17] 원문: "위와 같은 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: entertainment
+**미증명** (rule_gap): 접대비 여부를 가르는 '친목을 두텁게 하여 거래관계를 원활히 한다'는 목적 판단은 접대비 정의의 요건 그대로다. 이를 전제로 받으면 다툼이 된 성격 규정을 받는 것이고, 인정사실에서 그 목적을 끌어내는 규칙은 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -35,10 +35,11 @@ structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "비용지출의 의도가 지국 직원들의 노고를 치하하고 사기를 진작하여 친목을 두텁게 함으로써 원고와의 거래관계를 보다 원활하게 진행하기 위한 데에 있는 점" -/
   a1 : w.aimGoodwill
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Entertainment w := by
-  exact ⟨hf.f1, ha.a1⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.toBusinessContacts = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -60,6 +61,8 @@ namespace I2
 
 법원의 결론: 손금에 산입하지 않는다
 [s27] 원문: "위와 같은 원심의 판단은 정당하고"
+
+**미증명** (rule_gap): '업무와 관련 없이 지급한 가지급금'인지가 다툼 자체인데 그 판단을 전제로 받았다. 선급금 명목·장기 미회수 같은 사정에서 업무무관성을 끌어내는 규칙은 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -74,10 +77,11 @@ structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "원고의 업무와 관련 없이 지급한 가지급금" -/
   a2 : w.businessUnrelated
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDeductible w := by
-  exact .unrelatedAdvance hf.f1 ha.a1 ha.a2
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.advanceOutstanding = true := by
+  exact hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

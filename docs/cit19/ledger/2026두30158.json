@@ -177,20 +177,15 @@
      "prop": "w.overCapBrokerFee"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s25",
     "quote": "원심판결 이유를 관련 규정 및 법리에 비추어 살펴보면, 원심의 판단에 재고금융수수료의 범위, 법인세법상 위법비용의 손금산입 등에 관한 법리오해 또는 판례 위반, 이유모순의 잘못이 없다"
    },
-   "doctrines_used": [
-    "broker_fee"
-   ],
-   "goal": "NotDeductible w",
-   "proof": "exact .brokerFee ha.a1\n",
    "model": "overCapBrokerFee := True",
-   "same_case_doctrine": [
-    "broker_fee"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "전제가 '상한을 초과하여 지급된 중개수수료에 해당한다'는 원심 판단 하나뿐이고 인정사실이 없다. 재고금융수수료가 대부중개수수료인지(상고이유의 다툼)를 정하는 규칙이 없다. 해당한다면 손금불산입이라는 법리(s21·s22)만 남는다."
   }
  ]
 }

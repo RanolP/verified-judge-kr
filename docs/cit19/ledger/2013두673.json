@@ -102,20 +102,19 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s12",
     "quote": "원심판결 이유를 적법하게 채택된 증거들에 비추어 살펴보면, 원심의 이러한 판단은 위에서 본 법리에 기초한 것으로서, 거기에 상고이유의 주장과 같이 계약의 해석, 법인세법상 자산의 취득가액 산정, 조세법률주의, 손해배상액의 예정 및 실질과세의 원칙 등에 관한 법리를 오해하거나 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어나 판결에 영향을 미친 위법이 없다"
    },
-   "doctrines_used": [
-    "capital_return"
-   ],
-   "goal": "NotDeductible w",
-   "proof": "exact .capitalReturn hf.f1\n",
    "model": "buybackForCancellation := true",
-   "same_case_doctrine": [
-    "capital_return"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 쟁점금액이 주식 취득의 대가인가 손해배상금·이자비용인가다. 감자 목적 취득 사실만으로는 쟁점금액이 그 대가라는 것이 나오지 않는다(원심의 계약 해석이 필요하다).",
+   "partial": {
+    "goal": "w.buybackForCancellation = true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

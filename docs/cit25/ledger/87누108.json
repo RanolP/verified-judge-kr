@@ -142,18 +142,19 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s15",
     "quote": "피고의 이 사건과 세처분이 적법하다고 판단한 것은 정당하고"
    },
-   "doctrines_used": [
-    "approval_condition"
-   ],
-   "goal": "NotDonation w",
-   "proof": "exact .approvalCondition hf.f1\n",
    "model": "contributionAsApprovalCondition := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "승인조건 법리(2001두1918)는 주택건설사업의 분양토지 이용편의 도로에 관한 것이다. 이를 공유수면매립면허 조건에 넓혀 쓴 규칙을 좁혔고, 매립면허 조건 기부채납을 자본적 지출로 보는 규칙은 없다.",
+   "partial": {
+    "goal": "w.contributionAsApprovalCondition = true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

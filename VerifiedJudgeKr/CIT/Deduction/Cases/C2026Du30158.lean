@@ -22,18 +22,13 @@ namespace I1
 법원의 결론: 손금에 산입하지 않는다
 [s25] 원문: "원심판결 이유를 관련 규정 및 법리에 비추어 살펴보면, 원심의 판단에 재고금융수수료의 범위, 법인세법상 위법비용의 손금산입 등에 관한 법리오해 또는 판례 위반, 이유모순의 잘못이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: broker_fee
+**미증명** (rule_gap): 전제가 '상한을 초과하여 지급된 중개수수료에 해당한다'는 원심 판단 하나뿐이고 인정사실이 없다. 재고금융수수료가 대부중개수수료인지(상고이유의 다툼)를 정하는 규칙이 없다. 해당한다면 손금불산입이라는 법리(s21·s22)만 남는다.
 -/
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "일정 비율을 초과한 부분은 대부중개수수료 상한을 초과하여 지급된 중개수수료에 해당한다" -/
   a1 : w.overCapBrokerFee
-
-theorem holding (w : World) (ha : Assessments w) : NotDeductible w := by
-  exact .brokerFee ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

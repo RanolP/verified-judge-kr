@@ -194,20 +194,19 @@
      "prop": "w.othersBurden"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s12",
     "quote": "원고의 비용지출만을 들어 손금으로 판단한 원판결은 위법하다고 하지 않을 수 없다"
    },
-   "doctrines_used": [
-    "others_burden"
-   ],
-   "goal": "NotDeductible w",
-   "proof": "exact .paidForOthers hf.f1 ha.a1\n",
    "model": "paid := some true\nothersBurden := True",
-   "same_case_doctrine": [
-    "others_burden"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 그 지급이 남이 부담할 비용을 대신한 것인가 원고의 비용인가 하나다. '대신 지급한 것'이라는 판단을 전제로 받아야만 증명되고, 인정사실(약정·지급 경위)에서 부담 주체를 정하는 규칙은 없다.",
+   "partial": {
+    "goal": "w.paid = some true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }
