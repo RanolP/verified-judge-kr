@@ -218,7 +218,8 @@
      "name": "a1",
      "src": "s31",
      "quote": "사업 활동으로 볼 수 있는 정도의 계속성과 반복성이 있는 점",
-     "prop": "w.continuingIntent"
+     "prop": "w.continuingIntent",
+     "note": "원심의 평가를 이 법원이 수긍함: s34"
     }
    ],
    "model": "continuingIntent := True",

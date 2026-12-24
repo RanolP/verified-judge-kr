@@ -121,7 +121,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "수익을 목적으로 한 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있었다고 보는 것이 상당하고",
-     "prop": "w.continuingIntent"
+     "prop": "w.continuingIntent",
+     "note": "원심의 평가를 이 법원이 수긍함: s9"
     }
    ],
    "model": "supplier := some .subject\nrealEstate := true\ncontinuingIntent := True",

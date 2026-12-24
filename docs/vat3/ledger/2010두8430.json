@@ -145,7 +145,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "계속적·반복적으로 수행하는",
-     "prop": "w.continuingIntent"
+     "prop": "w.continuingIntent",
+     "note": "원심의 평가를 이 법원이 수긍함: s10"
     }
    ],
    "model": "supplier := some .subject\ncontinuingIntent := True",

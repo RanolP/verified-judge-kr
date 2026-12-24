@@ -160,7 +160,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "별개의 법인인것이 자명하므로",
-     "prop": "¬ w.samePerson"
+     "prop": "¬ w.samePerson",
+     "note": "원심의 평가를 이 법원이 수긍함: s11"
     }
    ],
    "model": "supplier := some .another",

@@ -120,7 +120,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "부동산임대를 위한 별도의 사업장을 경영하고 있는 등 사업형태를 갖추고 있지는 아니하며",
-     "prop": "¬ w.bizForm"
+     "prop": "¬ w.bizForm",
+     "note": "원심의 평가를 이 법원이 수긍함: s9"
     }
    ],
    "model": "supplier := some .subject",

@@ -125,7 +125,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "사업상의 목적에서가 아니라",
-     "prop": "¬ w.businessPurpose"
+     "prop": "¬ w.businessPurpose",
+     "note": "원심의 평가를 이 법원이 수긍함: s12"
     }
    ],
    "model": "supplier := some .subject",

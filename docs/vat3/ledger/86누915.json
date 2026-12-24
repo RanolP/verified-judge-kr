@@ -101,7 +101,8 @@
      "name": "a1",
      "src": "s8",
      "quote": "부동산의 매매를 사업목적으로 나타내어 부동산을 판매했다고도 볼 수 없으며",
-     "prop": "¬ w.declaredSaleBusiness"
+     "prop": "¬ w.declaredSaleBusiness",
+     "note": "원심의 평가를 이 법원이 수긍함: s8"
     }
    ],
    "model": "supplier := some .subject\nrealEstate := true",

@@ -116,7 +116,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "매수한 부동산대금의 지급방법으로 일시적인 것에 불과하여",
-     "prop": "¬ w.continuingIntent"
+     "prop": "¬ w.continuingIntent",
+     "note": "원심의 평가를 이 법원이 수긍함: s12"
     }
    ],
    "model": "supplier := some .subject\nrealEstate := true",

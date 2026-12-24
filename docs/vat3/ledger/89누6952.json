@@ -106,7 +106,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "사업형태를 갖추고 계속적이고 반복적인 의사로 이 사건 토지 및 건물을 매도한 것이 아니라",
-     "prop": "¬ (w.bizForm ∧ w.continuingIntent)"
+     "prop": "¬ (w.bizForm ∧ w.continuingIntent)",
+     "note": "원심의 평가를 이 법원이 수긍함: s10"
     }
    ],
    "model": "supplier := some .subject\nrealEstate := true",

@@ -141,7 +141,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "수익을 목적으로 하여 계속적, 반복적으로 행하여진",
-     "prop": "w.continuingIntent"
+     "prop": "w.continuingIntent",
+     "note": "원심의 평가를 이 법원이 수긍함: s11"
     }
    ],
    "model": "supplier := some .subject\nrealEstate := true\ncontinuingIntent := True",

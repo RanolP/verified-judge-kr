@@ -107,7 +107,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "사업의 범위내에서 이와 관련 또는 부수하여 이루어진 재화의 공급행위",
-     "prop": "w.incidental"
+     "prop": "w.incidental",
+     "note": "원심의 평가를 이 법원이 수긍함: s9"
     }
    ],
    "model": "supplier := some .subject\nrealEstate := true\nrunsBusiness := true\nincidental := True",

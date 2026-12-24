@@ -100,7 +100,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "위 거래는 실질상 및 사실상 원고에게 귀속된다",
-     "prop": "w.substantivelyOwn"
+     "prop": "w.substantivelyOwn",
+     "note": "원심의 평가를 이 법원이 수긍함: s9"
     }
    ],
    "model": "supplier := some .underOtherName\nsubstantivelyOwn := True",

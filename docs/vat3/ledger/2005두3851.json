@@ -133,7 +133,8 @@
      "name": "a1",
      "src": "s8",
      "quote": "원고는 자기의 계산으로 자동차 생산·판매회사로부터 자동차를 구입하여 자신이 물색한 구매자에게 판매하였다",
-     "prop": "w.supplier = some .subject"
+     "prop": "w.supplier = some .subject",
+     "note": "원심의 평가를 이 법원이 수긍함: s9"
     }
    ],
    "model": "supplier := some .subject",

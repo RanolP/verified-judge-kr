@@ -116,7 +116,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "이 사건 기계의 양도는 그 사업과 관련없이 이루어진 경우",
-     "prop": "¬ w.incidental"
+     "prop": "¬ w.incidental",
+     "note": "원심의 평가를 이 법원이 수긍함: s11"
     }
    ],
    "model": "supplier := some .subject\nrunsBusiness := true",

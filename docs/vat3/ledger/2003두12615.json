@@ -95,13 +95,15 @@
      "name": "a1",
      "src": "s7",
      "quote": "부가가치를 창출해 낼 수 있는 정도의 사업형태를 갖추고",
-     "prop": "w.bizForm"
+     "prop": "w.bizForm",
+     "note": "원심의 평가를 이 법원이 수긍함: s8"
     },
     {
      "name": "a2",
      "src": "s7",
      "quote": "계속적이고 반복적인 의사로 재화 또는 용역을 공급하는",
-     "prop": "w.continuingIntent"
+     "prop": "w.continuingIntent",
+     "note": "원심의 평가를 이 법원이 수긍함: s8"
     }
    ],
    "model": "supplier := some .subject\nbizForm := True\ncontinuingIntent := True",

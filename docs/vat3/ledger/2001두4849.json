@@ -190,13 +190,15 @@
      "name": "a1",
      "src": "s8",
      "quote": "독립된 사업형태를 갖추고",
-     "prop": "w.bizForm"
+     "prop": "w.bizForm",
+     "note": "원심의 평가를 이 법원이 수긍함: s9"
     },
     {
      "name": "a2",
      "src": "s8",
      "quote": "계속적으로 급식을 제공한 점",
-     "prop": "w.continuingIntent"
+     "prop": "w.continuingIntent",
+     "note": "원심의 평가를 이 법원이 수긍함: s9"
     }
    ],
    "model": "supplier := some .subject\nbizForm := True\ncontinuingIntent := True",
