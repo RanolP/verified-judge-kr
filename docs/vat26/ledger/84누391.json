@@ -140,7 +140,7 @@
    "model": "facilityLawApproval := some true\nsuppliesMain := true",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "운동기구·샤워시설 이용이 교육에 '부수'한다는 것이 곧 이 쟁점의 다툼이고 그 판단 하나가 결론이다. 또 World는 공급 하나를 나타내므로 주된 교육용역의 면세와 부수 시설이용을 한 World에서 함께 말할 수 없다(rules_notes.md).",
+   "unproved_reason": "운동기구·샤워시설 이용이 교육에 '부수'한다는 것이 곧 이 쟁점의 다툼이고 그 판단 하나가 결론이다. 주된 공급이 교육용역이라는 것도 다툼이 된 판단이다(84누391-1).",
    "same_case_doctrine": []
   }
  ]
