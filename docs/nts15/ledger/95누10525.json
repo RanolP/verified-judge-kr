@@ -120,20 +120,23 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s11",
-     "quote": "원고가 그 판시와 같은 변칙적 회계처리와 세무신고를 하였다고",
-     "prop": "w.betrayalGrounds = [.laterContest]"
+     "src": "s9",
+     "quote": "이를 회피할 목적으로 소외 회사에게 명의신탁한 것에 불과하여",
+     "prop": "w.betrayalGrounds = [.evasiveRegistration, .laterContest]"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "later_contest"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "신의칙 또는 금반언의 원칙에 비추어 허용될 수 없는 것이라고 말할 수 없다",
+     "prop": "¬ w.severe .evasiveRegistration"
+    }
    ],
-   "note": "92누12483의 판단을 법리로 씀(이 판결은 인용하지 않는다). \"할지라도\"는 원심이 인정한 \"그 판시와 같은\" 회계처리·신고를 가리켜 사실로 받음.",
-   "status": "proved",
-   "goal": "¬ TaxpayerBreach w",
-   "proof": "exact no_taxpayer_of_laterContest w (by simp [hf.f1])",
-   "model": "betrayalGrounds := [.laterContest]",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "[순환-B] 여신운용규정을 피하려 명의신탁 등기를 한 것(s9)과 그 뒤의 다른 주장이 함께 살펴졌다(s11). 뒤늦은 다툼은 법리로 배제되지만 규제를 피한 등기를 다루는 규칙이 없어 판단에 기댄다(95누18383, 2005두2087과 같은 처리).",
+   "model": "betrayalGrounds := [.evasiveRegistration, .laterContest]",
    "same_case_doctrine": []
   }
  ]
