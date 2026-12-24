@@ -28,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "조합 명의로 일반분양하고" -/
   f1 : w.supplier = some .organization
   /-- [s13] 원문: "서울특별시 관악구청장으로부터 인가를 받아 설립된 사실" -/
-  f2 : w.orgApproved = true
+  f2 : w.orgAuthorizedOrRegistered = true
   /-- [s12] 원문: "1995. 3. 7." -/
   f3 : w.orgEstablished = some 19950307
 
@@ -38,7 +38,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.unincorporated
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w := by
-  have hsep : SeparateEntity w := Or.inl ⟨hf.f2, ha.a1, 19950307, hf.f3, by decide⟩
+  have hsep : SeparateEntity w :=
+    Or.inl ⟨ha.a1, Or.inr ⟨hf.f2, Or.inr ⟨19950307, hf.f3, by decide⟩⟩⟩
   refine not_liable_of_not_supplies (fun h => ?_) (by simp [hf.f1])
   cases h <;> simp_all [hf.f1]
 
@@ -48,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w
 def model : World :=
   { World.base with
     supplier := some .organization
-    orgApproved := true
+    orgAuthorizedOrRegistered := true
     orgEstablished := some 19950307
     unincorporated := True }
 

@@ -51,14 +51,16 @@ structure World where
   acquisitionsInPeriod : Option Nat
   salesInPeriod : Option Nat
   -- 단체의 사실
-  /-- 단체가 주무관청의 허가·인가를 받아 설립되었거나 법령에 따라 주무관청에 등록했다. -/
-  orgApproved : Bool
+  /-- 단체가 주무관청의 허가를 받아 설립되었다. -/
+  orgPermitted : Bool
+  /-- 단체가 주무관청의 인가를 받아 설립되었거나 법령에 따라 주무관청에 등록했다. -/
+  orgAuthorizedOrRegistered : Bool
   /-- 단체의 설립일. -/
   orgEstablished : Option Date
   -- 평가적 원시 술어
   /-- 단체가 법인으로 등기되지 않았다(법인격이 없다). -/
   unincorporated : Prop
-  /-- 국세기본법 제13조 제1항 제1호 밖의 이유로, 단체가 구성원과 별개의 납세 주체다. -/
+  /-- `DeemedCorporation` 밖의 이유로, 단체가 구성원과 별개의 납세 주체다. -/
   separateGroup : Prop
   /-- 부가가치를 창출할 정도의 사업형태를 갖추었다. -/
   bizForm : Prop
@@ -90,7 +92,8 @@ def World.base : World where
   realEstate := false
   acquisitionsInPeriod := none
   salesInPeriod := none
-  orgApproved := false
+  orgPermitted := false
+  orgAuthorizedOrRegistered := false
   orgEstablished := none
   unincorporated := False
   separateGroup := False
@@ -107,10 +110,19 @@ def World.base : World where
 
 /-! ## 단체 -/
 
-/-- 국세기본법 제13조 제1항 제1호(법률 제4810호, 1995. 1. 1. 시행): 허가·인가·등록한 미등기 단체는 법인으로 본다.
-시행 전에 설립한 단체의 경과 규정은 옮기지 않았다. -/
+/-- 인가·등록 단체를 법인으로 보는 것은 1994. 1. 1. 이후의 소득·행위부터다(대통령령 제14076호 부칙 ②).
+그 날 이후에 설립한 단체의 공급은 모두 그 뒤의 것이므로 설립일로도 보일 수 있다. -/
+def AuthorizedRuleApplies (w : World) : Prop :=
+  (∃ y, w.supplyYear = some y ∧ 1994 ≤ y) ∨ ∃ d, w.orgEstablished = some d ∧ 19940101 ≤ d
+
+/-- 법인으로 보는 미등기 단체.
+허가: 국세기본법 시행령 제8조 제1호(~1993), 1994. 1. 1.부터 같은 호(대통령령 제14076호), 1995. 1. 1.부터
+법 제13조 제1항 제1호(법률 제4810호). 인가·등록: 1994. 1. 1. 이후.
+2008년부터의 "수익을 구성원에게 분배하지 아니하는 것" 요건(법률 제8830호)과 제13조 제1항 제2호(재단),
+제2항(신청·승인)은 옮기지 않았다. -/
 def DeemedCorporation (w : World) : Prop :=
-  w.orgApproved = true ∧ w.unincorporated ∧ ∃ d, w.orgEstablished = some d ∧ 19950101 ≤ d
+  w.unincorporated ∧
+    (w.orgPermitted = true ∨ (w.orgAuthorizedOrRegistered = true ∧ AuthorizedRuleApplies w))
 
 /-- 단체가 구성원과 별개의 납세 주체다(구 부가가치세법 제2조 제2항). -/
 def SeparateEntity (w : World) : Prop := DeemedCorporation w ∨ w.separateGroup
@@ -141,7 +153,9 @@ inductive Supplies (w : World) : Prop
 
 /-! ## 사업자인가 -/
 
-/-- 부가가치세법 시행규칙 제1조 제1항(재무부령 제1266호, 1977. 7. 1.~): 부동산매매업으로 보는 경우. -/
+/-- 부동산매매업으로 보는 경우. 부가가치세법 시행규칙 제1조 제1항(재무부령 제1266호, 1977. 7. 1.~),
+2001. 4. 3.부터 같은 조 제2항(재정경제부령 제193호), 2013. 7. 1.부터 제2조 제2항(기획재정부령 제355호).
+요건은 같아 시행 기간을 나누지 않는다. -/
 def DeemedRealEstateDealer (w : World) : Prop :=
   w.realEstate = true ∧
     (w.declaredSaleBusiness ∨
