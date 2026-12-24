@@ -187,6 +187,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 처분이 협의(견해표명)에 반하는지가 다툼이고 그 판단 하나가 결론이다.",
    "model": "reliedActs := [.announcement]",
+   "note": "판단 전제의 s15는 원심 판단이고 수긍 구절은 s16이다.",
    "same_case_doctrine": []
   }
  ]

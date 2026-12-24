@@ -354,6 +354,7 @@
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 신뢰에 따른 행위인지가 다툼이고 그 판단이 곧 결론이다. 원고의 행위를 정하는 사실 구절이 없다.",
+   "note": "판단 전제의 s53는 원심 판단이고 수긍 구절은 s54이다.",
    "same_case_doctrine": []
   }
  ]

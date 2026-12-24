@@ -178,6 +178,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 등록신청 수리는 법리로 배제되지만 법인세·근로소득세 수납이 견해표명인지와 귀책사유는 판단 하나가 곧 결론이다.",
    "model": "reliedActs := [.bizRegistration, .other]",
+   "note": "판단 전제의 s16는 원심 판단이고 수긍 구절은 s17이다.",
    "same_case_doctrine": []
   },
   {

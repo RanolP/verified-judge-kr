@@ -137,6 +137,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 수입신고 수리가 견해표명인지가 다툼이고 그 판단 하나가 결론이다.",
    "model": "reliedActs := [.other]",
+   "note": "판단 전제의 s15는 원심 판단이고 수긍 구절은 s15이다.",
    "same_case_doctrine": []
   }
  ]

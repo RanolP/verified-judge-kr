@@ -148,6 +148,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 해설 책자와 기고문이 공적 견해표명인지가 다툼이고 그 판단이 곧 결론이다.",
    "model": "reliedActs := [.announcement, .other]",
+   "note": "판단 전제의 s15는 원심 판단이고 수긍 구절은 s16이다.",
    "same_case_doctrine": []
   },
   {
@@ -180,6 +181,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 일반적으로 받아들여졌는지가 다툼이고 그 판단 하나가 결론이다.",
    "model": "practiceGrounds := [.other]",
+   "note": "판단 전제의 s15는 원심 판단이고 수긍 구절은 s16이다.",
    "same_case_doctrine": []
   }
  ]

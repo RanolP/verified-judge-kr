@@ -244,6 +244,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환] 의사표시와 일반적 수용이라는 관행 성립 요건 판단 자체가 다툼이다. 판단 둘을 받으면 규칙은 묶기만 한다. 관행 시정 전이라는 점을 말하는 구절도 없다.",
    "model": "actMotive := some .reliance\npracticeGrounds := [.other]\nshowsIntent := fun _ => True\nacceptedBy := fun _ => True",
+   "note": "판단 전제의 s20는 원심 판단이고 수긍 구절은 s22이다.",
    "same_case_doctrine": []
   }
  ]

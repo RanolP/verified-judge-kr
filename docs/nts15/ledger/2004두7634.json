@@ -392,6 +392,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 고지서 교부가 견해표명인지가 다툼이고 그 판단 하나가 결론이다. 교부 사실은 \"원고가 주장하는 바와 같은\"(s43)이라 인정사실로 보기도 어렵다.",
    "model": "reliedActs := [.other]",
+   "note": "판단 전제의 s43는 원심 판단이고 수긍 구절은 s44이다.",
    "same_case_doctrine": []
   }
  ]

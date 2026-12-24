@@ -153,6 +153,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환] 의사표시·일반적 수용·관행 소멸시점이 모두 다툼이고 판단 하나씩이 요건이다. 납세자가 관행을 신뢰해 행위했다는 사실 구절도 없다.",
    "model": "practiceGrounds := [.nonTaxation, .other]\nshowsIntent := fun _ => True\nacceptedBy := fun _ => True",
+   "note": "판단 전제의 s17는 원심 판단이고 수긍 구절은 s18이다.",
    "same_case_doctrine": []
   }
  ]

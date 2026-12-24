@@ -125,6 +125,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환] 견해표명·귀책사유가 다툼이고 규칙은 판단을 묶기만 한다.",
    "model": "actMotive := some .reliance\nreliedActs := [.guidance]\nexpressesView := fun _ => True\nnoFault := True\ncontraryDisposition := True",
+   "note": "판단 전제의 s8는 원심 판단이고 수긍 구절은 s9이다.",
    "same_case_doctrine": []
   }
  ]

@@ -184,6 +184,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환-B] 통칙이 신도회에도 미치는 견해표명인지가 다툼이고 그 판단 하나가 결론이다.",
    "model": "reliedActs := [.guidance]",
+   "note": "판단 전제의 s20는 원심 판단이고 수긍 구절은 s21이다.",
    "same_case_doctrine": []
   }
  ]

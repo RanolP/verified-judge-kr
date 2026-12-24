@@ -128,6 +128,7 @@
    "unproved_kind": "other",
    "unproved_reason": "[순환] 의사표시와 일반적 수용이 다툼이고, 수긍은 \"관행에 포섭될 수 있다\"는 결론에 대한 것이다. 시정 전이라는 요건의 구절이 없다.",
    "model": "practiceGrounds := [.statement, .nonTaxation]\nshowsIntent := fun _ => True\nacceptedBy := fun _ => True",
+   "note": "판단 전제의 s11는 원심 판단이고 수긍 구절은 s12이다.",
    "same_case_doctrine": []
   }
  ]

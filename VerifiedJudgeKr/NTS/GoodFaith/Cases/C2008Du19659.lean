@@ -36,7 +36,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.circumstancesChanged
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ AuthorityBreach w := by
-  intro ⟨_, _, _, _, h⟩
+  intro ⟨_, _, _, _, h, _⟩
   exact h ha.a1
 
 #assert_no_extra_axioms holding
