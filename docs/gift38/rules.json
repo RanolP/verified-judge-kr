@@ -9,7 +9,9 @@
  "goals": {
   "lawful": [
    "Lawful w",
-   "SpecificCorpObject w"
+   "SpecificCorpObject w",
+   "PaymentDateBase w",
+   "¬ JudgmentDefeatsTax w"
   ],
   "unlawful": [
    "¬ Lawful w",
@@ -19,6 +21,8 @@
  },
  "weak_goals": [
   "SpecificCorpObject w",
+  "PaymentDateBase w",
+  "¬ JudgmentDefeatsTax w",
   "NegativePartExcluded w"
  ],
  "conclusion_ko": {
@@ -29,6 +33,7 @@
  "whole_text_fields": [],
  "evaluative": [
   "related",
+  "collusiveSuit",
   "holderBenefited"
  ],
  "rule_predicates": [
@@ -38,6 +43,9 @@
   "NegativePartExcluded",
   "CalcOk",
   "GainExists",
+  "BeforeValueOk",
+  "PaymentDateBase",
+  "JudgmentDefeatsTax",
   "VoidDecree",
   "DecreeOk",
   "SpecificCorpObject",
@@ -70,6 +78,26 @@
     "2015두45700",
     "2019두35695",
     "2019두56319"
+   ]
+  },
+  "before_value": {
+   "text": "증자 전 1주당 평가가액은 증자 전 시점을 기준으로 하며 증자 후 매매거래가액을 쓸 수 없다",
+   "sources": [
+    "2007두5110"
+   ]
+  },
+  "payment_date": {
+   "text": "신주 가액의 평가 기준일은 주금납입일(증자 전 가액은 그 전날까지의 기간)이다",
+   "sources": [
+    "2007두7949",
+    "2013두22437",
+    "2014두14976"
+   ]
+  },
+  "sham_judgment": {
+   "text": "담합 제소로 받은 결의부존재확인 확정판결은 증여세 부과처분에 영향이 없다",
+   "sources": [
+    "2006두10672"
    ]
   },
   "intent_irrelevant": {

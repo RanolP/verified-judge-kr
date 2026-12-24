@@ -51,6 +51,16 @@ inductive Calc
   | beforeAfter
   deriving Repr, DecidableEq
 
+/-- 과세관청이 증자·발행 주식의 가액을 잡은 기준 시점(사실). -/
+inductive ValBase
+  /-- 증자 뒤의 매매거래가액·후속 증자 인수가액을 '증자 전' 평가가액으로 썼다. -/
+  | afterIncreaseTrade
+  /-- 주금납입일(그 전날) 기준. -/
+  | paymentDate
+  /-- 이사회 결의일 기준. -/
+  | resolutionDate
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. -/
 structure World where
   basis : Option Basis := none
@@ -66,11 +76,18 @@ structure World where
   gainCalc : Option Calc := none
   /-- 과세관청이 근거로 삼은 영 제31조 제6항의 개정 대통령령 번호. -/
   decree316 : Option Nat := none
+  /-- 거래 전후 1주당 가액이 모두 부수다. -/
+  bothNegative : Bool := false
+  valBase : Option ValBase := none
+  /-- 증자 관련 결의의 부존재확인판결이 확정되고 등기가 회복되었다. -/
+  nonexistenceJudgment : Bool := false
   /-- 특수관계에 있는 자가 법인의 채무를 면제했거나 법인에 재산을 증여·무상대부했다. -/
   gaveToCorp : Bool := false
   -- 평가적 원시 술어
   /-- [평가] 상대방(증여자 쪽)이 특수관계에 있다. -/
   related : Prop := False
+  /-- [평가] 그 부존재확인판결은 실제로는 유효한 증자를 두고 담합하여 제소해 받은 것이다. -/
+  collusiveSuit : Prop := False
   /-- [평가] 주주 등이 그 거래로 이익을 얻었다. -/
   holderBenefited : Prop := False
 
@@ -107,11 +124,25 @@ theorem negativePartExcluded_of {w : World} {a b : Int} (ha : w.valueBefore = so
 /-- 특정법인(구 법 제41조): 이익은 거래 전후의 가액을 비교해 산정해야 한다. [법리: before_after] -/
 def CalcOk (w : World) : Prop := w.basis = some .specificCorp → w.gainCalc ≠ some .amountOverShares
 
-/-- 증자(구 법 제42조·영 제31조의2, 법 제39조): 과세 대상 부분에서 거래 전 순자산가액이 0 이하이고 거래 후에도
-0에 미달하면 이익이 없다. [법리: zero_floor] -/
+/-- 증자(구 법 제42조·영 제31조의2, 법 제39조)와 특정법인(구 법 제41조): 거래 전후 1주당 가액이 모두 부수이거나,
+과세 대상 부분에서 거래 전 순자산가액이 0 이하이고 거래 후에도 0에 미달하면 이익이 없다. [법리: zero_floor] -/
 def GainExists (w : World) : Prop :=
-  w.basis = some .capIncrease →
-    ¬ (w.afterStillNegative = true ∧ ∃ a, w.valueBefore = some a ∧ a ≤ 0)
+  w.basis = some .capIncrease ∨ w.basis = some .specificCorp →
+    w.bothNegative = false ∧ ¬ (w.afterStillNegative = true ∧ ∃ a, w.valueBefore = some a ∧ a ≤ 0)
+
+/-- 증자: '증자 전 1주당 평가가액'은 증자 전 시점을 기준으로 평가한다(구 영 제29조 제2항 제1호 산식).
+[법리: before_value] 증자 뒤의 거래가액을 쓸 수 없다. -/
+def BeforeValueOk (w : World) : Prop :=
+  w.basis = some .capIncrease → w.valBase ≠ some .afterIncreaseTrade
+
+/-- [법리: payment_date] 신주 가액의 평가 기준일은 주금납입일이다(이사회 결의일이 아니다). -/
+def PaymentDateBase (w : World) : Prop :=
+  w.basis = some .capIncrease ∧ w.valBase = some .paymentDate
+
+/-- 부존재확인 확정판결로 증자가 처음부터 없었던 것이 되어 과세를 다툴 수 있다.
+[법리: sham_judgment] 담합으로 받은 판결은 증여세 부과처분에 영향이 없다. -/
+def JudgmentDefeatsTax (w : World) : Prop :=
+  w.nonexistenceJudgment = true ∧ ¬ w.collusiveSuit
 
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
@@ -129,6 +160,7 @@ def SpecificCorpObject (w : World) : Prop :=
 structure Lawful (w : World) : Prop where
   calcOk : CalcOk w
   gain : GainExists w
+  beforeValue : BeforeValueOk w
   decree : DecreeOk w
 
 end VJK.Gift.CapitalDeal
