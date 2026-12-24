@@ -22,21 +22,24 @@ namespace I1
 법원의 결론: 그 죄가 성립하지 않는다
 [s23] 원문: "그리고 원심판결 이유와 기록에 의하여 알 수 있는 사실관계 등을 관련 법리에 비추어 살펴보면, 원심이 이 사건 호소문의 내용은 진실이거나 진실이라고 믿을 만한 상당한 근거가 있고, 이를 배포한 행위가 공공의 이익에 관한 것이라고 하여 형법 제310조에 따라 위법성이 조각된다고 인정한 것은 정당하다."
 
-**미증명** (rule_gap): [판단만으로 닫힘] 제310조 조각 판단(진실 또는 상당한 이유, 공익)만으로 닫힌다. '진실이거나 믿을 상당한 근거'는 선택적이라 어느 하나로 옮기지 않았다.
+**미증명** (rule_gap): [판단만으로 닫힘] 제310조 조각 판단(진실 또는 상당한 이유, 공익)만으로 닫힌다. 선택적 판단은 선언(∨) 그대로 옮겼다.
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
+  /-- [s23] 원문: "진실이거나 진실이라고 믿을 만한 상당한 근거가 있고" -/
+  a2 : w.mainPartTrue ∨ w.beliefReason
   /-- [s23] 원문: "공공의 이익에 관한 것이라고 하여" -/
   a1 : w.publicInterest
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    publicInterest := True }
+    publicInterest := True
+    mainPartTrue := True }
 
 theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

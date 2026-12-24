@@ -132,8 +132,8 @@
     "quote": "피고인이 유포한 사실이 불특정 또는 다수인에게 전파될 가능성이 없다는 이유로 이 사건 명예훼손의 공소사실에 대하여 무죄라고 판단한 것은 정당하고"
    },
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "[판단만으로 닫힘] 누구에게 말했는지 판결문에 없어 '전파가능성 없음' 판단만으로 닫힌다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "누구에게 말했는지(직접 닿은 범위) 적은 구절이 없다. s15의 '전파될 가능성이 없다'만으로는 불특정·다수인에게 직접 말한 경우가 배제되지 않아 목표가 닫히지 않는다.",
    "model": "spreadLikely := False",
    "same_case_doctrine": []
   }

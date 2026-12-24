@@ -11,15 +11,15 @@
    "with_assess": 5,
    "same_case": 7,
    "unproved": 95,
-   "unproved:no_facts": 39,
-   "unproved:rule_gap": 53,
+   "unproved:no_facts": 40,
+   "unproved:rule_gap": 52,
    "unproved:vocab_gap": 1,
    "proved_pure": 2,
    "unproved:court_undetermined": 2
   },
   "validation": {
    "issues": 63,
-   "sentences_used": 89,
+   "sentences_used": 90,
    "lower_court_premises": 0,
    "unproved": 61,
    "unproved:no_facts": 14,
@@ -28,9 +28,9 @@
    "proved_pure": 1,
    "same_case": 2,
    "unproved:court_undetermined": 3,
-   "unproved:rule_gap": 41,
+   "unproved:rule_gap": 40,
    "with_assess": 1,
-   "unproved:vocab_gap": 3
+   "unproved:vocab_gap": 4
   }
  }
 }

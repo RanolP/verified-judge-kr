@@ -161,6 +161,12 @@
    "findings": [],
    "assessments": [
     {
+     "name": "a2",
+     "src": "s23",
+     "quote": "진실이거나 진실이라고 믿을 만한 상당한 근거가 있고",
+     "prop": "w.mainPartTrue ∨ w.beliefReason"
+    },
+    {
      "name": "a1",
      "src": "s23",
      "quote": "공공의 이익에 관한 것이라고 하여",
@@ -173,8 +179,8 @@
    },
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "[판단만으로 닫힘] 제310조 조각 판단(진실 또는 상당한 이유, 공익)만으로 닫힌다. '진실이거나 믿을 상당한 근거'는 선택적이라 어느 하나로 옮기지 않았다.",
-   "model": "publicInterest := True",
+   "unproved_reason": "[판단만으로 닫힘] 제310조 조각 판단(진실 또는 상당한 이유, 공익)만으로 닫힌다. 선택적 판단은 선언(∨) 그대로 옮겼다.",
+   "model": "publicInterest := True\nmainPartTrue := True",
    "same_case_doctrine": []
   }
  ]
