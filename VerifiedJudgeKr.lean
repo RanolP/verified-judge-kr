@@ -74,11 +74,6 @@ import VerifiedJudgeKr.Gift.CapitalDeal
 import VerifiedJudgeKr.Gift.CapitalDealLaws
 import VerifiedJudgeKr.Gift.CapitalDealCalibration
 import VerifiedJudgeKr.Gift.CapitalDealValidation
-import VerifiedJudgeKr.PIT.Unfair
-import VerifiedJudgeKr.PIT.UnfairLaws
-import VerifiedJudgeKr.PIT.UnfairCalibration
-import VerifiedJudgeKr.PIT.UnfairValidation
-import VerifiedJudgeKr.PIT.UnfairHoldout
 import VerifiedJudgeKr.CIT.Donation
 import VerifiedJudgeKr.CIT.DonationLaws
 import VerifiedJudgeKr.CIT.DonationCalibration
@@ -175,3 +170,5 @@ import VerifiedJudgeKr.NTS.PenaltyKind.Rules
 import VerifiedJudgeKr.NTS.PenaltyKind.Cases
 import VerifiedJudgeKr.PIT.CapitalAsset.Rules
 import VerifiedJudgeKr.PIT.CapitalAsset.Cases
+import VerifiedJudgeKr.PIT.Unfair.Rules
+import VerifiedJudgeKr.PIT.Unfair.Cases
