@@ -148,14 +148,14 @@
      "name": "f2",
      "src": "s9",
      "quote": "1994년도 종합토지세 과세분",
-     "prop": "w.taxDate = 19940601"
+     "prop": "19940101 ≤ w.taxDate ∧ w.taxDate ≤ 19941231"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "proved",
    "goal": "¬ AggBuilding w",
-   "proof": "intro h\nexact h.2.1 ⟨10, hf.f1, by unfold ratioThreshold; rw [hf.f2]; decide⟩",
+   "proof": "intro h\nexact h.2.1 ⟨10, hf.f1, by\n  unfold ratioThreshold\n  rw [if_pos (Nat.lt_of_le_of_lt hf.f2.2 (by decide))]\n  decide⟩",
    "model": "ratioBelowPct := some 10\ntaxDate := 19940601",
    "same_case_doctrine": []
   }

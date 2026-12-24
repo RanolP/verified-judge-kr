@@ -28,11 +28,14 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "건축물의 과세시가표준액이 그 부속토지인 이 사건 토지의 과세시가표준액의 100분의 10에 미달한다는 것" -/
   f1 : w.ratioBelowPct = some 10
   /-- [s9] 원문: "1994년도 종합토지세 과세분" -/
-  f2 : w.taxDate = 19940601
+  f2 : 19940101 ≤ w.taxDate ∧ w.taxDate ≤ 19941231
 
 theorem holding (w : World) (hf : Findings w) : ¬ AggBuilding w := by
   intro h
-  exact h.2.1 ⟨10, hf.f1, by unfold ratioThreshold; rw [hf.f2]; decide⟩
+  exact h.2.1 ⟨10, hf.f1, by
+    unfold ratioThreshold
+    rw [if_pos (Nat.lt_of_le_of_lt hf.f2.2 (by decide))]
+    decide⟩
 
 #assert_no_extra_axioms holding
 

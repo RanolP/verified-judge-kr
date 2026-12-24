@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 1996. 1. 27. 흡수합병함으로써" -/
   f3 : w.acqDate = some 19960127
   /-- [s8] 원문: "1996년, 1997년, 1998년분 종합토지세" -/
-  f4 : 19960601 ≤ w.taxDate ∧ w.taxDate ≤ 19980601
+  f4 : 19960101 ≤ w.taxDate ∧ w.taxDate ≤ 19981231
 
 theorem holding (w : World) (hf : Findings w) : ¬ SepForest w := by
   intro ⟨_, _, h⟩
@@ -49,7 +49,7 @@ def model : World :=
     forest := some .waterSource
     acqMode := some .merger
     acqDate := some 19960127
-    taxDate := 19980601 }
+    taxDate := 19981231 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

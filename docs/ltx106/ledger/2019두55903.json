@@ -180,9 +180,15 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s9",
-     "quote": "1994. 3. 1. 유치원을 설치하여 운영하고 있다",
+     "src": "s26",
+     "quote": "유아교육법에 의한 유치원을 경영하는 자",
      "prop": "w.schoolKind = some .kindergarten"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "1995. 12. 31. 이전부터",
+     "prop": "∃ d, w.acqDate = some d ∧ d ≤ 19951231"
     }
    ],
    "assessments": [],
@@ -190,8 +196,9 @@
    "status": "proved",
    "goal": "¬ SepSchoolOwned w",
    "proof": "intro ⟨h, _⟩\nrw [hf.f1] at h; simp at h",
-   "model": "schoolKind := some .kindergarten",
-   "same_case_doctrine": []
+   "model": "schoolKind := some .kindergarten\nacqDate := some 19951231",
+   "same_case_doctrine": [],
+   "note": "s26은 원심 판단이고 s27이 수긍했다."
   }
  ]
 }

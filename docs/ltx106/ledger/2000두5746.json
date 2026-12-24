@@ -100,7 +100,7 @@
      "name": "f4",
      "src": "s8",
      "quote": "1996년, 1997년, 1998년분 종합토지세",
-     "prop": "19960601 ≤ w.taxDate ∧ w.taxDate ≤ 19980601"
+     "prop": "19960101 ≤ w.taxDate ∧ w.taxDate ≤ 19981231"
     }
    ],
    "assessments": [],
@@ -108,7 +108,7 @@
    "status": "proved",
    "goal": "¬ SepForest w",
    "proof": "intro ⟨_, _, h⟩\nrcases h with ⟨d, hd, hle⟩ | ⟨hm, _⟩ | ⟨_, h2⟩\n· rw [hf.f3] at hd; injection hd with hd; subst hd; exact absurd hle (by decide)\n· rw [hf.f2] at hm; simp at hm\n· exact absurd (Nat.le_trans h2 hf.f4.2) (by decide)",
-   "model": "forest := some .waterSource\nacqMode := some .merger\nacqDate := some 19960127\ntaxDate := 19980601",
+   "model": "forest := some .waterSource\nacqMode := some .merger\nacqDate := some 19960127\ntaxDate := 19981231",
    "same_case_doctrine": []
   }
  ]

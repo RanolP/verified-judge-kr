@@ -23,10 +23,12 @@ namespace I1
 [s26] 원문: "쟁점 토지는 재산세 분리과세대상에 해당하지 않는다고 판단하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "1994. 3. 1. 유치원을 설치하여 운영하고 있다" -/
+  /-- [s26] 원문: "유아교육법에 의한 유치원을 경영하는 자" -/
   f1 : w.schoolKind = some .kindergarten
+  /-- [s10] 원문: "1995. 12. 31. 이전부터" -/
+  f2 : ∃ d, w.acqDate = some d ∧ d ≤ 19951231
 
 theorem holding (w : World) (hf : Findings w) : ¬ SepSchoolOwned w := by
   intro ⟨h, _⟩
@@ -37,10 +39,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ SepSchoolOwned w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    schoolKind := some .kindergarten }
+    schoolKind := some .kindergarten
+    acqDate := some 19951231 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
