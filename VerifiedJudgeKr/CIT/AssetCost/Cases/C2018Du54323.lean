@@ -28,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "흡수합병하였다" -/
   f1 : w.method = .mergedAsset
   /-- [s10] 원문: "2012. 11. 30." -/
-  f2 : w.acqDate = some 20121130
+  f2 : w.era = some (eraOfDate 20121130)
   /-- [s29] 원문: "적격합병으로 보고 그로 인한 양도손익이 없는 것으로 법인세를 신고하고" -/
   f3 : w.qualified = true
   /-- [s29] 원문: "원고가 승계한 이 사건 주식의 장부가액을 차감한 금액" -/
@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : OfficeRight w := by
   refine ⟨_, hf.f4, ?_⟩
-  simp [basis, era, eraOfDate, hf.f1, hf.f2, hf.f3]
+  simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : OfficeRight w := by
 def model : World :=
   { World.base with
     method := .mergedAsset
-    acqDate := some 20121130
+    era := some (eraOfDate 20121130)
     qualified := true
     officeBasis := some .predecessorBook }
 

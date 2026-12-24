@@ -23,20 +23,18 @@ namespace I1
 [s12] 원문: "원심이 조합원분 아파트의"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "조합원들로부터 출자받은 이 사건 토지" -/
   f1 : w.method = .contributedAsset
   /-- [s11] 원문: "장부가액 중 일반 분양분 토지 지분에 해당하는 가액과 공사비 등을 공제" -/
   f2 : w.officeBasis = some .bookedContribution
   /-- [m3] 원문: "구 법인세법 시행령(2008. 2. 29. 대통령령 제20720호로 개정되기 전의 것) 제72조 제1항 제3호" -/
-  f3 : w.citedEra = some .r1999
-  /-- [m3] 원문: "구 법인세법 시행령" -/
-  f4 : w.acqDate = none
+  f3 : w.era = some .r1999
 
 theorem holding (w : World) (hf : Findings w) : OfficeRight w := by
   refine ⟨_, hf.f2, ?_⟩
-  simp [basis, era, hf.f1, hf.f3, hf.f4]
+  simp [basis, hf.f1, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -45,11 +43,10 @@ def model : World :=
   { World.base with
     method := .contributedAsset
     officeBasis := some .bookedContribution
-    citedEra := some .r1999
-    acqDate := none }
+    era := some .r1999 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,20 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: reserve_elective
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "흡수합병하게 된" -/
   f1 : w.method = .mergedAsset
   /-- [s18] 원문: "2003. 9. 30." -/
   f2 : w.acqDate = some 20030930
+  /-- [s18] 원문: "2003. 9. 30." -/
+  f3 : w.era = some (eraOfDate 20030930)
   /-- [s18] 원문: "여신전문금융회사인 국민카드가 합병 당시 보유한 채권" -/
-  f3 : w.financialClaims = true
+  f4 : w.financialClaims = true
   /-- [s18] 원문: "국민카드는 위 의제사업연도에 대손충당금을 설정하지 아니하였고" -/
-  f4 : w.predecessorReserved = false
+  f5 : w.predecessorReserved = false
 
 theorem holding (w : World) (hf : Findings w) : SuccessorCarriesAndReserves w := by
-  refine ⟨?_, hf.f4⟩
-  simp [basis, era, eraOfDate, hf.f1, hf.f2, hf.f3]
+  refine ⟨?_, hf.f5⟩
+  simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -47,11 +49,12 @@ def model : World :=
   { World.base with
     method := .mergedAsset
     acqDate := some 20030930
+    era := some (eraOfDate 20030930)
     financialClaims := true
     predecessorReserved := false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

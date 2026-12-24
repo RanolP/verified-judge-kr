@@ -61,10 +61,10 @@ inductive Measure
   deriving Repr, DecidableEq
 
 structure World where
-  /-- 취득일(판결이 적은 경우). -/
+  /-- 취득일. 시기 안의 경계(2002. 1. 1., 2014. 2. 21.)를 따질 때 쓴다. -/
   acqDate : Option Date
-  /-- 판결이 적용 법령으로 표기한 시기(취득일이 없을 때만 쓴다). -/
-  citedEra : Option Era
+  /-- 적용 법령 시기. 판결의 법령 표기 또는 취득일(`eraOfDate`)로 정한다. -/
+  era : Option Era
   method : Method
   officeBasis : Option Measure
   /-- 적격합병·적격분할·적격현물출자 요건을 갖추었다. -/
@@ -134,12 +134,6 @@ structure World where
 def eraOfDate (d : Date) : Era :=
   if d < 19990101 then .old else if d < 20100701 then .r1999 else .r2010
 
-/-- 적용 시기. 취득일이 있으면 그것으로, 없으면 판결의 법령 표기로 정한다. -/
-def era (w : World) : Option Era :=
-  match w.acqDate with
-  | some d => some (eraOfDate d)
-  | none => w.citedEra
-
 /-- 법령이 정한 취득가액의 측정치. 정할 수 없으면 `none`. 방법별 근거:
 * 매입·제조: 법 제41조 제1항 제1호·제2호, 영 제72조 제1항(②) 제1호·제2호, 구 영 제37조 제1항 제1호·제2호.
 * 현물출자·합병·분할 자산: 1999~2010.6. 장부에 계상한 출자가액·승계가액(시가 초과분 제외),
@@ -153,13 +147,13 @@ def basis (w : World) : Option Measure :=
   | .purchase => some .price
   | .selfMade => some .productionCost
   | .contributedAsset =>
-    match era w with
+    match w.era with
     | some .r1999 => some .bookedContribution
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
     | some .old => some .marketValue
     | none => none
   | .mergedAsset =>
-    match era w with
+    match w.era with
     | some .r1999 =>
       if w.financialClaims then
         (match w.acqDate with
@@ -170,12 +164,12 @@ def basis (w : World) : Option Measure :=
     | some .old => some .marketValue
     | none => none
   | .mergerShare =>
-    match era w with
+    match w.era with
     | some .r1999 => some .priorBookPlusDividend
     | some .r2010 => some .priorBookPlusDividend
     | _ => none
   | .contributionShare =>
-    match era w with
+    match w.era with
     | some .r2010 => some (if w.qualified then
         (match w.acqDate with
          | some d => if d < 20140221 then .givenBookValue else .marketValue
@@ -258,7 +252,7 @@ def NotOverSupplementary (w : World) : Prop :=
   ∃ a b, w.officeUnitValue = some a ∧ w.officialUnitValue = some b ∧ a ≤ b
 
 def World.base : World :=
-  { acqDate := none, citedEra := none, method := .other, officeBasis := none, qualified := false,
+  { acqDate := none, era := none, method := .other, officeBasis := none, qualified := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
     reimbursed := false, revalued := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,

@@ -23,17 +23,15 @@ namespace I1
 [s10] 원문: "가산한 가액으로 산정하여야 한다고 판단한 것은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 합병신주의 취득" -/
   f1 : w.method = .mergerShare
   /-- [m1] 원문: "법인세법 시행령 제72조 제1항 제4호" -/
-  f2 : w.citedEra = some .r1999
-  /-- [m1] 원문: "법인세법 시행령 제72조" -/
-  f3 : w.acqDate = none
+  f2 : w.era = some .r1999
 
 theorem holding (w : World) (hf : Findings w) : basis w = some .priorBookPlusDividend := by
-  simp [basis, era, hf.f1, hf.f2, hf.f3]
+  simp [basis, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -41,11 +39,10 @@ theorem holding (w : World) (hf : Findings w) : basis w = some .priorBookPlusDiv
 def model : World :=
   { World.base with
     method := .mergerShare
-    citedEra := some .r1999
-    acqDate := none }
+    era := some .r1999 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

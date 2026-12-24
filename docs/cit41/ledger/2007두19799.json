@@ -125,13 +125,7 @@
      "name": "f3",
      "src": "m3",
      "quote": "구 법인세법 시행령(2008. 2. 29. 대통령령 제20720호로 개정되기 전의 것) 제72조 제1항 제3호",
-     "prop": "w.citedEra = some .r1999"
-    },
-    {
-     "name": "f4",
-     "src": "m3",
-     "quote": "구 법인세법 시행령",
-     "prop": "w.acqDate = none"
+     "prop": "w.era = some .r1999"
     }
    ],
    "assessments": [],
@@ -141,8 +135,8 @@
    },
    "status": "proved",
    "goal": "OfficeRight w",
-   "proof": "refine ⟨_, hf.f2, ?_⟩\nsimp [basis, era, hf.f1, hf.f3, hf.f4]",
-   "model": "method := .contributedAsset\nofficeBasis := some .bookedContribution\ncitedEra := some .r1999\nacqDate := none",
+   "proof": "refine ⟨_, hf.f2, ?_⟩\nsimp [basis, hf.f1, hf.f3]",
+   "model": "method := .contributedAsset\nofficeBasis := some .bookedContribution\nera := some .r1999",
    "note": "officeBasis는 경정거부로 유지된 당초 신고의 원가다. 일반 분양 소득이 발생했는지(조합원분을 합쳐 볼지)는 목표에 없다.",
    "same_case_doctrine": []
   }

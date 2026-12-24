@@ -209,10 +209,16 @@
      "name": "f2",
      "src": "s11",
      "quote": "2016. 11. 24.",
-     "prop": "w.acqDate = some 20161124"
+     "prop": "w.era = some (eraOfDate 20161124)"
     },
     {
      "name": "f3",
+     "src": "s11",
+     "quote": "2016. 11. 24.",
+     "prop": "w.acqDate = some 20161124"
+    },
+    {
+     "name": "f4",
      "src": "s15",
      "quote": "이 사건 계약서에서 정한 이 사건 출자주식의 가액인 약 756억 원",
      "prop": "w.officeBasis = some .givenBookValue"
@@ -225,8 +231,8 @@
    },
    "status": "proved",
    "goal": "OfficeWrong w",
-   "proof": "refine ⟨.givenBookValue, .marketValue, hf.f3, ?_, by decide⟩\nsimp [basis, era, eraOfDate, hf.f1, hf.f2]",
-   "model": "method := .contributionShare\nacqDate := some 20161124\nofficeBasis := some .givenBookValue",
+   "proof": "refine ⟨.givenBookValue, .marketValue, hf.f4, ?_, by decide⟩\nsimp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]",
+   "model": "method := .contributionShare\nera := some (eraOfDate 20161124)\nacqDate := some 20161124\nofficeBasis := some .givenBookValue",
    "note": "예비적 처분사유만. 국제조세조정법상 정상가격(주위적 처분사유)은 목표에 없다. 756억 원이 장부가액과 같다는 것은 s11.",
    "same_case_doctrine": []
   }

@@ -23,17 +23,15 @@ namespace I2
 [s16] 원문: "그와 같이 한 원심의 결론은 결국 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "조합원들로부터 대지와 주택 등을 출자받아" -/
   f1 : w.method = .contributedAsset
   /-- [m1] 원문: "구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것) 제11조 제2호, 제72조 제1항 제3호" -/
-  f2 : w.citedEra = some .r1999
-  /-- [m1] 원문: "구 법인세법 시행령" -/
-  f3 : w.acqDate = none
+  f2 : w.era = some .r1999
 
 theorem holding (w : World) (hf : Findings w) : basis w = some .bookedContribution := by
-  simp [basis, era, hf.f1, hf.f2, hf.f3]
+  simp [basis, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -41,11 +39,10 @@ theorem holding (w : World) (hf : Findings w) : basis w = some .bookedContributi
 def model : World :=
   { World.base with
     method := .contributedAsset
-    citedEra := some .r1999
-    acqDate := none }
+    era := some .r1999 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

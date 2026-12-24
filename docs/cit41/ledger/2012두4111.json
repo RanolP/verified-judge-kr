@@ -179,11 +179,17 @@
     {
      "name": "f3",
      "src": "s18",
+     "quote": "2003. 9. 30.",
+     "prop": "w.era = some (eraOfDate 20030930)"
+    },
+    {
+     "name": "f4",
+     "src": "s18",
      "quote": "여신전문금융회사인 국민카드가 합병 당시 보유한 채권",
      "prop": "w.financialClaims = true"
     },
     {
-     "name": "f4",
+     "name": "f5",
      "src": "s18",
      "quote": "국민카드는 위 의제사업연도에 대손충당금을 설정하지 아니하였고",
      "prop": "w.predecessorReserved = false"
@@ -196,8 +202,8 @@
    },
    "status": "proved",
    "goal": "SuccessorCarriesAndReserves w",
-   "proof": "refine ⟨?_, hf.f4⟩\nsimp [basis, era, eraOfDate, hf.f1, hf.f2, hf.f3]",
-   "model": "method := .mergedAsset\nacqDate := some 20030930\nfinancialClaims := true\npredecessorReserved := false",
+   "proof": "refine ⟨?_, hf.f5⟩\nsimp [basis, eraOfDate, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "model": "method := .mergedAsset\nacqDate := some 20030930\nera := some (eraOfDate 20030930)\nfinancialClaims := true\npredecessorReserved := false",
    "note": "부당행위계산부인(s22-s25)과 신의칙 주장은 목표에 없다.",
    "doctrines_used": [
     "reserve_elective"

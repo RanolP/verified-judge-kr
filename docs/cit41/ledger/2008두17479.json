@@ -204,13 +204,7 @@
      "name": "f2",
      "src": "m1",
      "quote": "구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것) 제11조 제2호, 제72조 제1항 제3호",
-     "prop": "w.citedEra = some .r1999"
-    },
-    {
-     "name": "f3",
-     "src": "m1",
-     "quote": "구 법인세법 시행령",
-     "prop": "w.acqDate = none"
+     "prop": "w.era = some .r1999"
     }
    ],
    "assessments": [],
@@ -220,8 +214,8 @@
    },
    "status": "proved",
    "goal": "basis w = some .bookedContribution",
-   "proof": "simp [basis, era, hf.f1, hf.f2, hf.f3]",
-   "model": "method := .contributedAsset\ncitedEra := some .r1999\nacqDate := none",
+   "proof": "simp [basis, hf.f1, hf.f2]",
+   "model": "method := .contributedAsset\nera := some .r1999",
    "note": "원가 측정치만 증명했다. 일반 분양 소득이 조합에 생기고 조합원에게 분배되는지, 과세처분의 소득 계산이 이 측정치를 썼는지는 목표에 없다(판결에 처분청의 원가 계산이 적혀 있지 않다).",
    "same_case_doctrine": []
   }

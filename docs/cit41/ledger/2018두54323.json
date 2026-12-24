@@ -204,7 +204,7 @@
      "name": "f2",
      "src": "s10",
      "quote": "2012. 11. 30.",
-     "prop": "w.acqDate = some 20121130"
+     "prop": "w.era = some (eraOfDate 20121130)"
     },
     {
      "name": "f3",
@@ -226,8 +226,8 @@
    },
    "status": "proved",
    "goal": "OfficeRight w",
-   "proof": "refine ⟨_, hf.f4, ?_⟩\nsimp [basis, era, eraOfDate, hf.f1, hf.f2, hf.f3]",
-   "model": "method := .mergedAsset\nacqDate := some 20121130\nqualified := true\nofficeBasis := some .predecessorBook",
+   "proof": "refine ⟨_, hf.f4, ?_⟩\nsimp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]",
+   "model": "method := .mergedAsset\nera := some (eraOfDate 20121130)\nqualified := true\nofficeBasis := some .predecessorBook",
    "note": "qualified는 피합병법인이 적격합병으로 신고하고 원고가 장부가액을 승계했다는 사실에서 옮겼다(요건 충족 자체를 법원이 따지지 않았다). 자기주식 처분이 익금인지(제1 상고이유)는 목표에 없다.",
    "same_case_doctrine": []
   }

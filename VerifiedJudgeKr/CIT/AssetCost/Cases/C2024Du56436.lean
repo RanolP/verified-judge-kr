@@ -23,18 +23,20 @@ namespace I2
 [s32] 원문: "원심의 이러한 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "현물출자하고 그 대가로 소외 1 회사 발행주식 27,555주" -/
   f1 : w.method = .contributionShare
   /-- [s11] 원문: "2016. 11. 24." -/
-  f2 : w.acqDate = some 20161124
+  f2 : w.era = some (eraOfDate 20161124)
+  /-- [s11] 원문: "2016. 11. 24." -/
+  f3 : w.acqDate = some 20161124
   /-- [s15] 원문: "이 사건 계약서에서 정한 이 사건 출자주식의 가액인 약 756억 원" -/
-  f3 : w.officeBasis = some .givenBookValue
+  f4 : w.officeBasis = some .givenBookValue
 
 theorem holding (w : World) (hf : Findings w) : OfficeWrong w := by
-  refine ⟨.givenBookValue, .marketValue, hf.f3, ?_, by decide⟩
-  simp [basis, era, eraOfDate, hf.f1, hf.f2]
+  refine ⟨.givenBookValue, .marketValue, hf.f4, ?_, by decide⟩
+  simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -42,11 +44,12 @@ theorem holding (w : World) (hf : Findings w) : OfficeWrong w := by
 def model : World :=
   { World.base with
     method := .contributionShare
+    era := some (eraOfDate 20161124)
     acqDate := some 20161124
     officeBasis := some .givenBookValue }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

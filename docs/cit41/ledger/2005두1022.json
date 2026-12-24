@@ -94,13 +94,7 @@
      "name": "f2",
      "src": "m1",
      "quote": "법인세법 시행령 제72조 제1항 제4호",
-     "prop": "w.citedEra = some .r1999"
-    },
-    {
-     "name": "f3",
-     "src": "m1",
-     "quote": "법인세법 시행령 제72조",
-     "prop": "w.acqDate = none"
+     "prop": "w.era = some .r1999"
     }
    ],
    "assessments": [],
@@ -110,8 +104,8 @@
    },
    "status": "proved",
    "goal": "basis w = some .priorBookPlusDividend",
-   "proof": "simp [basis, era, hf.f1, hf.f2, hf.f3]",
-   "model": "method := .mergerShare\ncitedEra := some .r1999\nacqDate := none",
+   "proof": "simp [basis, hf.f1, hf.f2]",
+   "model": "method := .mergerShare\nera := some .r1999",
    "note": "과세 여부(비과세 특례)를 보지 않는 것은 조문 문언에 조건이 없기 때문이다. 합병일은 판결문에 없어 참조조문 표기로 시기를 정했다. 경정거부가 가산하지 않은 것이라는 점은 판결 문장에 직접 적혀 있지 않아 목표에 넣지 않았다.",
    "same_case_doctrine": []
   }
