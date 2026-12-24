@@ -206,6 +206,8 @@ structure World where
   otherCounterparty : Prop
   /-- [평가] 결정 전 처분 사유가 인정된다. -/
   waitHeld : WaitGround → Prop
+  /-- [평가] 처분 부분이 고발·통고처분의 대상인 조세범칙행위와 동일성이 인정된다. -/
+  sameAccusedAct : Prop
   /-- [평가] 과세관청의 귀책사유 없는 부득이한 사정으로 제척기간이 임박했다. -/
   noFaultReason : Prop
   /-- [평가] 통지를 생략해도 되는 사유가 인정된다. -/
@@ -295,9 +297,10 @@ def addThreeMonths (d : Date) : Date :=
 def WithinThreeMonths (w : World) : Prop :=
   ∃ n e, w.noticeDate = some n ∧ w.limitationEnd = some e ∧ e ≤ addThreeMonths n
 
-/-- [법리] 고발·통고처분 예외는 그 대상인 범칙행위 부분에만 미친다(2017두51174, 2022두45968). -/
+/-- [법리] 고발·통고처분 예외는 그 대상인 범칙행위 부분에만 미친다. 고발한 (세목, 과세기간)에 들어야 하고
+(2017두51174), 그 안에서도 범칙행위와 동일성이 인정되는 부분이어야 한다(2022두45968). -/
 def AccusationCovers (w : World) : Prop :=
-  ∃ p ∈ w.dispPeriods, (w.dispTax, p) ∈ w.accusedScope
+  (∃ p ∈ w.dispPeriods, (w.dispTax, p) ∈ w.accusedScope) ∧ w.sameAccusedAct
 
 /-- 그 사유로 결정 전에 처분할 수 있다. -/
 def WaitExcuse (w : World) : WaitGround → Prop
@@ -404,6 +407,7 @@ def World.base : World where
   liablePresumed := False
   otherCounterparty := False
   waitHeld := fun _ => False
+  sameAccusedAct := False
   noFaultReason := False
   noticeHeld := fun _ => False
   otherNoticeTarget := False

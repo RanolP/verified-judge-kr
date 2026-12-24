@@ -60,7 +60,8 @@
   "waitHeld",
   "noFaultReason",
   "noticeHeld",
-  "otherNoticeTarget"
+  "otherNoticeTarget",
+  "sameAccusedAct"
  ],
  "rule_predicates": [
   "ReauditBanInForce",

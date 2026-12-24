@@ -286,7 +286,7 @@
     "wait_void"
    ],
    "status": "proved",
-   "proof": "refine ⟨Or.inl ⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩, fun g hg he => ?_⟩\nrw [hf.f3] at hg\nsimp at hg\nsubst hg\nobtain ⟨p, _, hp⟩ := he\nrw [hf.f4] at hp\nhave h := hf.f5 _ hp\nsimp at h",
+   "proof": "refine ⟨Or.inl ⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩, fun g hg he => ?_⟩\nrw [hf.f3] at hg\nsimp at hg\nsubst hg\nobtain ⟨⟨p, _, hp⟩, _⟩ := he\nrw [hf.f4] at hp\nhave h := hf.f5 _ hp\nsimp at h",
    "model": "dispTax := .withholding\ndispDate := some 20150410\nreviewStage := some .beforeClaimOrDecision\nwaitRaised := some [.criminal]",
    "same_case_doctrine": [
     "accusation_scope"

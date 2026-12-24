@@ -43,7 +43,7 @@ theorem holding (w : World) (hf : Findings w) : WaitDefect w := by
   rw [hf.f3] at hg
   simp at hg
   subst hg
-  obtain ⟨p, _, hp⟩ := he
+  obtain ⟨⟨p, _, hp⟩, _⟩ := he
   rw [hf.f4] at hp
   have h := hf.f5 _ hp
   simp at h

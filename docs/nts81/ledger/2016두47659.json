@@ -359,53 +359,15 @@
     "src": "s55",
     "quote": "세무조사 대상자 선정에 관한 법리를 오해하거나 채증법칙을 위반하여 사실을 오인한 잘못이 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s8",
-     "quote": "2012. 9. 6.부터 같은 해 12. 4.까지",
-     "prop": "∃ d, w.auditStart = some d ∧ 20120906 ≤ d"
-    },
-    {
-     "name": "f2",
-     "src": "s8",
-     "quote": "법인세통합조사를 실시하여",
-     "prop": "w.laterFormalAudit = true"
-    },
-    {
-     "name": "f3",
-     "src": "s27",
-     "quote": "제3호의 ‘납세자에 대한 구체적인 탈세 제보가 있는 경우’ 또는 제4호의 ‘신고 내용에 탈루나 오류의 혐의를 인정할 만한 명백한 자료가 있는 경우’",
-     "prop": "w.selectionRaised = some [.tip, .clearMaterial]"
-    },
-    {
-     "name": "f4",
-     "src": "s8",
-     "quote": "피고에게 과세자료를 통보하였다",
-     "prop": "w.basedOnAudit = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s27",
-     "quote": "위 탈세제보서만으로는 구 국세기본법 제81조의6 제2항 제3호의 ‘납세자에 대한 구체적인 탈세 제보가 있는 경우’",
-     "prop": "¬ w.selHeld .tip"
-    },
-    {
-     "name": "a2",
-     "src": "s27",
-     "quote": "이 사건 탈세제보서에 기초하여 세무조사의 범위를 넓히는 내용으로 작성된 내부 문건에 불과하므로 마찬가지로 위 경우에 해당한다고 볼 수 없다",
-     "prop": "¬ w.selHeld .clearMaterial"
-    }
-   ],
-   "goal": "SelectionDefect w",
+   "findings": [],
+   "assessments": [],
    "doctrines_used": [
     "selection"
    ],
-   "status": "proved",
-   "proof": "refine ⟨?_, hf.f2, ⟨_, hf.f3, fun g hg => ?_⟩, hf.f4⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· simp at hg\n  rcases hg with rfl | rfl\n  · exact ha.a1\n  · exact ha.a2",
-   "model": "auditStart := some 20120906\nlaterFormalAudit := true\nbasedOnAudit := true\nselectionRaised := some [.tip, .clearMaterial]",
+   "status": "unproved",
+   "model": "",
+   "unproved_kind": "other",
+   "unproved_reason": "다툼은 탈세제보와 착수 문건이 구체적 탈세제보·명백한 자료 선정사유가 되는지다. 근거는 '그에 해당한다고 볼 수 없다'는 원심 판단(s27, s55에서 수긍)뿐이라, 이를 ¬selHeld 전제로 받으면 SelectionDefect가 그 판단을 다시 묶은 것이 된다.",
    "same_case_doctrine": [
     "selection"
    ]
