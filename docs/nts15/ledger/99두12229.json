@@ -89,12 +89,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s8",
-     "quote": "원고는 피고의 견해표명을 신뢰하고 소외 회사에게 부가가치세액을 가산하여 연체료를 지급하였고",
-     "prop": "w.actMotive = some .reliance"
-    },
-    {
      "name": "f2",
      "src": "s8",
      "quote": "부가가치세법기본통칙이나 국세청의 질의회신",
@@ -119,13 +113,19 @@
      "src": "s8",
      "quote": "원고로서는 부가가치세를 환급받기는 커녕 오히려 부가가치세를 납부하여야 하는 불이익을 받게 되므로",
      "prop": "w.contraryDisposition"
+    },
+    {
+     "name": "a4",
+     "src": "s8",
+     "quote": "원고는 피고의 견해표명을 신뢰하고 소외 회사에게 부가가치세액을 가산하여 연체료를 지급하였고",
+     "prop": "w.actMotive = some .reliance"
     }
    ],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "[순환] 견해표명·귀책사유가 다툼이고 규칙은 판단을 묶기만 한다.",
    "model": "actMotive := some .reliance\nreliedActs := [.guidance]\nexpressesView := fun _ => True\nnoFault := True\ncontraryDisposition := True",
-   "note": "판단 전제의 s8는 원심 판단이고 수긍 구절은 s9이다.",
+   "note": "판단 전제의 s8는 원심 판단이고 수긍 구절은 s9이다. 신뢰에 따른 지급(a4)은 \"제반 사정에 비추어 볼 때\" 이하의 원심 판단 안에 있어 인정사실이 아니라 판단 전제다.",
    "same_case_doctrine": []
   }
  ]
