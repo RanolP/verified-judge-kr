@@ -14,14 +14,12 @@
    "ActualAfterReview w",
    "AccountAudit w",
    "AccountAuditNoEstimate w",
-   "GroundAdmitted w",
    "CorpFollowsVat w"
   ],
   "unlawful": [
    "Mixed w",
    "ProcedureSkipped w",
    "DocumentsSuffice w",
-   "PunitiveRate w",
    "PeerUnverified w",
    "PeerWhenDocumented w",
    "UnauthorizedAddition w",
@@ -31,8 +29,7 @@
   "undetermined": []
  },
  "weak_goals": [
-  "NoBooks w",
-  "GroundAdmitted w"
+  "NoBooks w"
  ],
  "conclusion_ko": {
   "lawful": "과세(쟁점에 관한 처분·원심)를 지지한다",
@@ -48,12 +45,10 @@
   "ActualAfterReview",
   "AccountAudit",
   "AccountAuditNoEstimate",
-  "GroundAdmitted",
   "CorpFollowsVat",
   "Mixed",
   "ProcedureSkipped",
   "DocumentsSuffice",
-  "PunitiveRate",
   "PeerUnverified",
   "PeerWhenDocumented",
   "UnauthorizedAddition",
@@ -111,12 +106,6 @@
     "90누4655"
    ]
   },
-  "punitive": {
-   "text": "응징만을 위한 율은 실액 반영이라는 추계의 취지에 어긋난다",
-   "sources": [
-    "82누39"
-   ]
-  },
   "peer": {
    "text": "동업자권형의 비교 금액은 정확한 장부에 따른 실액이어야 한다",
    "sources": [
@@ -139,12 +128,6 @@
    "text": "주거용 오피스텔은 경비율 고시의 주거용 건물이다",
    "sources": [
     "2024두42963"
-   ]
-  },
-  "ground_admitted": {
-   "text": "추계결정한 점을 다투지 않으면 추계사유를 더 심리하지 않아도 된다",
-   "sources": [
-    "82누471"
    ]
   }
  },

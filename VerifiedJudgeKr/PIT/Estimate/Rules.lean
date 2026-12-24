@@ -68,10 +68,11 @@ def World.base : World :=
 /-! ## 추계를 지지하는 규칙 -/
 
 /-- 필요한 장부·증빙이 없거나 허위다(시행령 제143조 제1항 제1호, 구 제169조 제1항 제1호, 법인세법 시행령
-    제104조 제1항 제1호의 첫 갈래). 일부 미비·불일치만으로는 여기에 넣지 않는다(83누444, 87누537).
+    제104조 제1항 제1호의 첫 갈래). "없는 때"만 옮겼다. "중요한 부분이 미비 또는 허위"는 평가 요건이라 두지 않았다
+    (일부 미비·불일치만으로는 여기에 들지 않는다: 83누444, 87누537).
     제2호·제3호(시설규모·조업상황에 비추어 허위)는 옮긴 판결에 쟁점이 없어 두지 않았다. -/
 def NoBooks (w : World) : Prop :=
-  w.booksDestroyed = true ∨ w.nothingSubmitted = true ∨ (w.evidenceFabricated = true ∧ w.evidenceLost = true)
+  w.booksDestroyed = true ∨ w.nothingSubmitted = true
 
 /-- [법리] 서면조사결정 뒤에도 수입금액이 처음부터 탈루되었으면 경정할 수 있고(90누10445), 장부가 없으면 추계한다. -/
 def EstimateAfterReview (w : World) : Prop :=
@@ -93,9 +94,6 @@ def AccountAudit (w : World) : Prop :=
 
 def AccountAuditNoEstimate (w : World) : Prop := AccountAudit w ∧ NoExpenseEstimate w
 
-/-- [법리] 추계결정한 점을 다투지 않으면 추계사유를 더 심리하지 않아도 된다(82누471). -/
-def GroundAdmitted (w : World) : Prop := w.groundUndisputed = true
-
 /-- 영업세 과세표준을 동업자권형 등으로 정했으면 법인세 과세표준도 추계결정한다
     (구 법인세법 시행령 제94조 제1항 제2호, 제93조 제2항). -/
 def CorpFollowsVat (w : World) : Prop := w.booksFoundDefective = true ∧ w.vatBaseByPeer = true
@@ -114,9 +112,6 @@ def ProcedureSkipped (w : World) : Prop :=
 /-- [법리] 장부가 없어도 다른 증빙으로 소득을 계산할 수 있으면 실지조사해야 한다(80누433). 여기서는 증빙이
     빠짐없이 있는 경우만 옮겼다. -/
 def DocumentsSuffice (w : World) : Prop := w.estimated = true ∧ w.completeDocuments = true
-
-/-- [법리] 추계방법은 실액을 반영해야 하고 응징만을 위한 율은 합리성이 없다(82누36, 82누39). -/
-def PunitiveRate (w : World) : Prop := w.rateOnlyToPunish = true
 
 /-- [법리] 동업자권형의 비교 금액은 정확한 장부에 따른 실액이어야 하고, 그 증명책임은 과세관청에 있다(83누37). -/
 def PeerUnverified (w : World) : Prop := w.usedPeer = true ∧ w.peerBasisUnproven = true
