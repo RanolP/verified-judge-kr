@@ -117,8 +117,7 @@
      "name": "f1",
      "src": "s13",
      "quote": "1990.5.23. 같은 해 3. 30.자 수용을 원인으로 원고 앞으로 소유권이전등기를 경료한 사실",
-     "prop": "w.deadline = some 19900523",
-     "note": "등록세 신고납부시기는 등기 전까지(s9)."
+     "prop": "w.registeredOn = some 19900523"
     },
     {
      "name": "f2",
@@ -132,12 +131,17 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼: 과세대상·과세표준이 확정되지 않았다는 사정이 정당한 사유인가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. 원심의 \"명확히 구별되어 있었다\"·\"신고하는 데 지장이 있다고 볼 수 없다\"에서 정당한 사유 없음을 끌어내는 일반 법리가 없다. 위반 사실만 부분 증명한다.",
-   "model": "deadline := some 19900523\npaidOn := some 19900629",
+   "model": "registeredOn := some 19900523\npaidOn := some 19900629",
    "partial": {
     "goal": "Breach w",
-    "proof": "exact Or.inr ⟨19900523, 19900629, hf.f1, hf.f2, by decide⟩"
+    "proof": "exact Or.inr (Or.inr ⟨19900523, 19900629, hf.f1, hf.f2, by decide⟩)"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "registration_deadline"
+   ],
+   "doctrines_used": [
+    "registration_deadline"
+   ]
   }
  ]
 }

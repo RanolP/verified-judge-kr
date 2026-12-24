@@ -31,8 +31,8 @@ structure World where
   transitionNoticed : Option Bool := none
   /-- 납세자가 과세대상이 아니라고(면제된다고) 보아 신고하지 않았다. -/
   selfReadExempt : Bool := false
-  /-- 징수유예 통지서를 발부한 날. -/
-  deferralNotified : Option Date := none
+  /-- 등록세 과세물건을 등기·등록한 날(등기신청서 접수일). -/
+  registeredOn : Option Date := none
   /-- 상속개시일. -/
   inheritanceOpened : Option Date := none
   -- 아래는 평가적 원시 술어다.
@@ -71,9 +71,16 @@ def JustCause (w : World) (d : Date) : Prop :=
 def Excused (w : World) (d : Date) : Prop :=
   JustCause w d ∨ w.extensionGround ∨ w.decreeReason
 
+/-- 등록세를 등기·등록한 날보다 뒤에 납부했다. 등록세는 등기·등록을 하기 전까지 신고납부한다:
+1995.4.6. 시행 지방세법 제150조의2 제1항(법률 제4927호), 제151조. 그 전에는 명문이 없고
+[법리] 92누14816이 지방세법 시행령 제90조, 제91조 등에서 끌어냈다. 등기 당일 납부는 위반으로 보지 않는다. -/
+def PaidAfterRegistration (w : World) : Prop :=
+  ∃ r p, w.registeredOn = some r ∧ w.paidOn = some p ∧ r < p
+
 /-- 의무 위반: 신고·납부를 하지 않았거나 적게 했거나, 기한 뒤에 납부했다. -/
 def Breach (w : World) : Prop :=
-  w.reportedShort = true ∨ ∃ d p, w.deadline = some d ∧ w.paidOn = some p ∧ d < p
+  w.reportedShort = true ∨ (∃ d p, w.deadline = some d ∧ w.paidOn = some p ∧ d < p) ∨
+    PaidAfterRegistration w
 
 /-- 가산세 부과가 적법하다: 의무를 위반했고, 기한 당시 면제 사유가 없다.
 [법리] 면제 사유는 특별한 사정이 없으면 신고·납부기한을 기준으로 판단한다(2017두41108). -/
@@ -102,12 +109,8 @@ inductive NotExcusing (w : World) : Ground → Prop
   /-- 견해의 대립이 없는데 자기 나름의 해석으로 면제된다고 본 것은 부지·착오에 불과하다. -/
   | ownReading : w.selfReadExempt = true → ¬ w.viewConflict → NotExcusing w .ownInterpretation
 
-/-- 징수유예의 효력은 통지서를 발부한 날부터다(지방세법 시행령 제31조 제2항, 대통령령 제13660호 확인). -/
-def DeferralEffective (w : World) (d : Date) : Prop :=
-  ∃ n, w.deferralNotified = some n ∧ n ≤ d
-
 /-- 상속재산 평가차이를 신고불성실가산세에서 빼는 규정(구 상속세법 제26조 제1항, 법률 제4662호)은
-부칙상 1994.1.1. 이후 상속개시분부터다. 조문은 확인 못 하고 96누16308의 설시를 따랐다. -/
+부칙상 1994.1.1. 이후 상속개시분부터다. [법리] 조문은 legalize-kr에 없어(구 상속세법 이력 없음) 96누16308의 설시를 따랐다. -/
 def ValuationExclusionApplies (w : World) : Prop :=
   ∃ d, w.inheritanceOpened = some d ∧ 19940101 ≤ d
 

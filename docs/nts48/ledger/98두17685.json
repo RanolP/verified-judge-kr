@@ -101,9 +101,8 @@
     {
      "name": "f1",
      "src": "s7",
-     "quote": "접수일자를 1995. 6. 13.로 하여",
-     "prop": "w.deadline = some 19950613",
-     "note": "등록세는 등기신청서 접수일까지 신고납부해야 한다(s8)."
+     "quote": "접수일자를 1995. 6. 13.로 하여 이 사건 토지의 소유권이전등기에 관한 사항을 등기부에 기입한 사실",
+     "prop": "w.registeredOn = some 19950613"
     },
     {
      "name": "f2",
@@ -117,12 +116,17 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼: 전산장애와 담당공무원의 세액 오기로 기한 내 납부를 못 한 것에 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. \"사실상 불가능\"(s10)에서 정당한 사유를 끌어내는 법리는 \"기대하는 것이 무리인 사정\"이라는 평가 요건뿐이며, 그 평가가 곧 결론이다. 위반 사실만 부분 증명한다.",
-   "model": "deadline := some 19950613\npaidOn := some 19950614",
+   "model": "registeredOn := some 19950613\npaidOn := some 19950614",
    "partial": {
     "goal": "Breach w",
-    "proof": "exact Or.inr ⟨19950613, 19950614, hf.f1, hf.f2, by decide⟩"
+    "proof": "exact Or.inr (Or.inr ⟨19950613, 19950614, hf.f1, hf.f2, by decide⟩)"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "registration_deadline"
+   ],
+   "doctrines_used": [
+    "registration_deadline"
+   ]
   }
  ]
 }

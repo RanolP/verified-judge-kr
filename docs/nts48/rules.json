@@ -45,7 +45,7 @@
   "Upheld",
   "Barred",
   "NotExcusing",
-  "DeferralEffective",
+  "PaidAfterRegistration",
   "ValuationExclusionApplies"
  ],
  "doctrines": {
@@ -78,12 +78,26 @@
    "sources": [
     "2017두41108"
    ]
+  },
+  "registration_deadline": {
+   "text": "등록세는 신고납부방식의 조세이고 늦어도 등기 또는 등록 전까지 신고납부해야 한다",
+   "sources": [
+    "92누14816",
+    "98두17685"
+   ]
+  },
+  "valuation_exclusion_timing": {
+   "text": "상속재산 평가차이를 신고불성실가산세에서 빼는 개정 구 상속세법 제26조 제1항은 1994.1.1. 이후 최초로 상속이 개시되는 것부터 적용한다",
+   "sources": [
+    "96누16308"
+   ]
   }
  },
  "statutes": [
   "legalize-kr kr/국세기본법/법률.md 제48조 (법률 제2679호, 제8139호 시행 2007-01-01, 제16097호 시행 2019-01-01, 제17650호 시행 2021-01-01)",
   "data/statutes/국세기본법/시행령/제28조/index.tsv",
   "legalize-kr kr/지방세기본법/법률.md 제54조 (법률 제10219호 시행 2011-01-01, 제11616호), 제57조 (법률 제14474호)",
-  "legalize-kr kr/지방세법/시행령.md 제31조 (대통령령 제13660호)"
+  "legalize-kr kr/지방세법/법률.md 제150조의2, 제151조 (법률 제4927호 시행 1995-04-06)",
+  "legalize-kr kr/지방세법/시행령.md 제90조, 제91조 (대통령령 제12783호), 제31조 (대통령령 제13919호 시행 1993-07-01)"
  ]
 }

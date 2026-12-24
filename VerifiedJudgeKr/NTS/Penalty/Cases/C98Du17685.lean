@@ -27,21 +27,21 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "접수일자를 1995. 6. 13.로 하여" -/
-  f1 : w.deadline = some 19950613
+  /-- [s7] 원문: "접수일자를 1995. 6. 13.로 하여 이 사건 토지의 소유권이전등기에 관한 사항을 등기부에 기입한 사실" -/
+  f1 : w.registeredOn = some 19950613
   /-- [s10] 원문: "위 등록세납부서에 의한 등록세 등 120,457,750원을 그 다음날 오전에 납부하게 되었다" -/
   f2 : w.paidOn = some 19950614
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Breach w := by
-  exact Or.inr ⟨19950613, 19950614, hf.f1, hf.f2, by decide⟩
+  exact Or.inr (Or.inr ⟨19950613, 19950614, hf.f1, hf.f2, by decide⟩)
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    deadline := some 19950613
+    registeredOn := some 19950613
     paidOn := some 19950614 }
 
 theorem consistent : Findings model := by

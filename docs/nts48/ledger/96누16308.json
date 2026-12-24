@@ -159,7 +159,12 @@
     "goal": "¬ ValuationExclusionApplies w",
     "proof": "rintro ⟨d, hd, hle⟩\nrw [hf.f1] at hd\ncases hd\nexact absurd hle (by decide)"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "valuation_exclusion_timing"
+   ],
+   "doctrines_used": [
+    "valuation_exclusion_timing"
+   ]
   }
  ]
 }
