@@ -220,7 +220,8 @@ def SpecificLossCorp (w : World) : Prop := w.basis = some .specificCorp ∧ Loss
 def MergerThresholdOk (w : World) : Prop :=
   w.basis = some .merger → w.mergerItem = some 2 → ∀ g, w.mergerGain = some g → 300000000 ≤ g
 
-/-- 구 법 제42조 제1항 제2호: 무상 용역의 이익은 용역의 시가로 산정한다. [법리: service_market_value] -/
+/-- 구 법 제42조 제1항 제2호 후단·영 제31조의9 제2항 제1호: 무상 용역의 이익은 용역의 시가로 산정한다. 대법원은 금전
+저리대부 규정의 유추적용을 배척한 원심을 수긍했다. [법리: service_market_value] -/
 def ServiceValuationOk (w : World) : Prop :=
   w.basis = some .useService → w.valuedByLoanAnalogy = false
 
@@ -250,7 +251,8 @@ def ListingOriginOk (w : World) : Prop :=
 
 /-- 법 제41조의3 제6항의 신주: 최대주주등으로부터 취득한 주식에 기초한 유·무상신주는 과세대상이고, 취득일부터
 5년 이내에 상장(제41조의5는 상장법인과의 합병)되었다. 증여받은 재산으로 인수한 유상신주도 같다
-(2003. 1. 1. 이후 취득분, 법률 제6780호 부칙 제6조). [법리: new_share_included] -/
+(2003. 1. 1. 이후 취득분, 법률 제6780호 부칙 제6조). 제6780호 판의 제41조의5는 기간이 3년이었고(제7010호부터 5년),
+이 술어는 5년만 보므로 2003년 취득분의 합병 상장에는 넓다. [법리: new_share_included] -/
 def ListingNewShare (w : World) : Prop :=
   w.basis = some .listing ∧ (w.shareOrigin = some .newOnAcquired ∨ w.shareOrigin = some .giftFunded) ∧ w.related ∧
     ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ a ≤ l ∧ l ≤ a + 50000

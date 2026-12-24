@@ -288,7 +288,9 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact (h.generalLimit hf.f1).2.2.2 ⟨hf.f2, ⟨_, hf.f3, by decide⟩, not_underwriterRoute_of hf.f4 ha.a1⟩",
    "model": "basis := some .general\ncbItemNa := true\ngiftDate := some 20160307\nacquiredFromIssuer := some false\nsellerUnderwriter := False",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "complete_limit"
+   ]
   }
  ]
 }
