@@ -28,18 +28,12 @@ namespace I1
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "이 사건 매입세액은 그 전체가 과세사업과 비과세사업에 공통으로 사용되어" -/
-  a1 : Use.nonTaxable ∈ w.usedFor
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (ha : Assessments w) : ExemptUse w := by
-  exact Or.inr ha.a1
-
-#assert_no_extra_axioms partial_holding
+  a1 : Use.common ∈ w.usedFor
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    usedFor := [Use.nonTaxable] }
+    usedFor := [Use.common] }
 
 theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

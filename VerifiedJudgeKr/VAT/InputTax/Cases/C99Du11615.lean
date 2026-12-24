@@ -28,18 +28,12 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고의 면세사업인 의료업과 과세사업인 주차장업에 공통으로 사용되어" -/
-  f1 : Use.exempt ∈ w.usedFor
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ExemptUse w := by
-  exact Or.inl hf.f1
-
-#assert_no_extra_axioms partial_holding
+  f1 : Use.common ∈ w.usedFor
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    usedFor := [Use.exempt] }
+    usedFor := [Use.common] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

@@ -92,17 +92,13 @@
      "name": "f1",
      "src": "s9",
      "quote": "원고의 면세사업인 의료업과 과세사업인 주차장업에 공통으로 사용되어",
-     "prop": "Use.exempt ∈ w.usedFor"
+     "prop": "Use.common ∈ w.usedFor"
     }
    ],
-   "model": "usedFor := [Use.exempt]",
+   "model": "usedFor := [Use.common]",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 공통매입세액 중 면세분을 어떤 비율(총공급가액 비율 / 유료·무료 주차 환산액 비율)로 안분하는가이다. 규칙은 안분 산식(시행령 제61조)을 담지 않는다. 면세사업에 쓰였다는 것만으로 결론을 증명하면 다툼과 무관한 증명이 된다.",
-   "partial": {
-    "goal": "ExemptUse w",
-    "proof": "exact Or.inl hf.f1"
-   },
    "same_case_doctrine": []
   }
  ]

@@ -28,18 +28,12 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "가스·전기료와 건물의 관리비로서 실지 귀속을 구분할 수 없는 이 사건 공통매입세액은 과세사업과 면세사업의 공급가액이 있는 경우" -/
-  f1 : Use.exempt ∈ w.usedFor
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ExemptUse w := by
-  exact Or.inl hf.f1
-
-#assert_no_extra_axioms partial_holding
+  f1 : Use.common ∈ w.usedFor
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    usedFor := [Use.exempt] }
+    usedFor := [Use.common] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

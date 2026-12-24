@@ -117,17 +117,13 @@
      "name": "a1",
      "src": "s10",
      "quote": "이 사건 매입세액은 그 전체가 과세사업과 비과세사업에 공통으로 사용되어",
-     "prop": "Use.nonTaxable ∈ w.usedFor"
+     "prop": "Use.common ∈ w.usedFor"
     }
    ],
-   "model": "usedFor := [Use.nonTaxable]",
+   "model": "usedFor := [Use.common]",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 카지노 도박수입이 과세대상이 아닌지(그래서 비과세사업 겸영인지)와 공통매입세액 안분 산식이다. 규칙은 과세대상 판정과 안분 산식을 담지 않는다. 비과세사업이라는 판단을 전제로 받아 증명하면 다툼의 성격 규정을 받는 순환이다.",
-   "partial": {
-    "goal": "ExemptUse w",
-    "proof": "exact Or.inr ha.a1"
-   },
    "doctrines_used": [
     "nontaxable"
    ],

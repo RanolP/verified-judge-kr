@@ -217,17 +217,13 @@
      "name": "f1",
      "src": "s32",
      "quote": "가스·전기료와 건물의 관리비로서 실지 귀속을 구분할 수 없는 이 사건 공통매입세액은 과세사업과 면세사업의 공급가액이 있는 경우",
-     "prop": "Use.exempt ∈ w.usedFor"
+     "prop": "Use.common ∈ w.usedFor"
     }
    ],
-   "model": "usedFor := [Use.exempt]",
+   "model": "usedFor := [Use.common]",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 공통매입세액을 공급가액 비율로 안분해야 하는지(시행령 제61조 제1항)이다. 안분 산식과 적용 요건은 규칙에 없다. 면세사업에도 쓰였다는 것만으로 증명하면 다툼과 무관하다.",
-   "partial": {
-    "goal": "ExemptUse w",
-    "proof": "exact Or.inl hf.f1"
-   },
    "same_case_doctrine": []
   }
  ]

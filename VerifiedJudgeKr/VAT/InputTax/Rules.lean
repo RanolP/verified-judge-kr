@@ -25,6 +25,7 @@ inductive Use
   | taxable
   | exempt          -- 면세 재화·용역을 공급하는 사업
   | nonTaxable      -- 부가가치세가 과세되지 않는 사업
+  | common          -- 과세사업과 면세·비과세사업에 함께 쓰여 실지귀속을 구분할 수 없음
   deriving DecidableEq, Repr
 
 /-- 토지에 관한 공사·지출의 종류(구 시행령 제60조 제6항 가·나목에 열거된 것). -/
@@ -106,7 +107,8 @@ def PreRegistration (w : World) : Prop :=
       (∃ d, w.daysToApplication = some d ∧ 20 < d))
 
 /-- 구법 제17조 제2항 제4호(면세사업 관련). 2012. 1. 1.부터 비과세사업 포함(법률 제11129호).
-그 전의 비과세사업은 [법리] 2004두13288. -/
+그 전의 비과세사업은 [법리] 2004두13288. `exempt`·`nonTaxable`은 그 사업에 실지귀속하는 매입이다.
+공통 매입(`common`)은 안분해 일부만 불공제하므로 이 사유가 아니다(안분 산식은 규칙에 없다). -/
 def ExemptUse (w : World) : Prop := Use.exempt ∈ w.usedFor ∨ Use.nonTaxable ∈ w.usedFor
 
 /-- 구법 제17조 제2항 제4호 후단(토지 관련 매입세액). 1994. 1. 1.부터(법률 제4663호).
@@ -153,8 +155,11 @@ def NonOwnerLand (w : World) : Prop := w.spenderOwnsLand = some false ∧ w.land
 `WrongPeriod`와 함께 성립하면 법 제16조 제1항 단서에 따라 이 특례가 앞선다. -/
 def IssueSpecialExcused (w : World) : Prop := w.issuedByNext10th = some true ∧ w.confirmed
 
+/-- [법리] 명의위장 사실을 몰랐고 모른 데 과실이 없다는 특별한 사정이 인정되면 공제한다(2002두2277 등). -/
+def GoodFaithSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ w.noFaultRecognized
+
 def Excused (w : World) : Prop :=
   IssueSpecialExcused w ∨
-  MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w ∨ NonOwnerLand w
+  MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w ∨ NonOwnerLand w ∨ GoodFaithSupplier w
 
 end VJK.VAT.InputTax
