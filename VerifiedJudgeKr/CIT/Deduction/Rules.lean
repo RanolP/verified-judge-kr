@@ -106,6 +106,33 @@ structure World where
   partOfContract : Bool := false
   /-- [평가] 그 지출은 그 계약의 대금과 대가관계에 있다. -/
   quidProQuo : Prop := False
+  -- 사회질서 위반 지출
+  /-- 동종 업체에 입찰 포기의 대가(담합사례금)를 지급했다. -/
+  bidRiggingPayoff : Bool := false
+  /-- 대표자 등의 주도로 분식회계가 이루어졌다. -/
+  accountingFraudByHead : Bool := false
+  /-- 분식한 당기순이익을 기초로 성과급을 지급했다. -/
+  bonusOnFraud : Bool := false
+  /-- 그 성과급 지급이 배임으로 처벌되었다(배임적인 것으로 평가된다). -/
+  bonusBreachOfTrust : Bool := false
+  /-- 보험회사 등이 다른 보험회사 등에 소속된 설계사 등 모집할 수 없는 자에게 모집 대가를 지급했다. -/
+  unlawfulRecruiterFee : Bool := false
+  /-- [평가] 대부중개업자에게 중개수수료 상한을 넘겨 지급한 중개수수료다. -/
+  overCapBrokerFee : Prop := False
+  -- 이월결손금, 미확정 비용, 사채 긴급명령
+  /-- 공제하려는 사업연도의 개시일. -/
+  fyStart : Option Date := none
+  /-- 결손금이 발생한 사업연도의 개시일과 종료일. -/
+  lossFyStart : Option Date := none
+  lossFyEnd : Option Date := none
+  /-- 그 결손금 가운데 손금에 넣지 않고 남은 금액이다. -/
+  lossRemaining : Bool := false
+  /-- [평가] 아직 확정되지 않은 금액(장래 지출의 추산액)이다. -/
+  unfixedAmount : Prop := False
+  /-- 경제의안정과성장에관한긴급명령 제18조로 변제의무가 면책된 사채다. -/
+  dischargedPrivateLoan : Bool := false
+  /-- 면책 뒤 그 사채를 사채권자에게 변제했다. -/
+  repaidAfterDischarge : Bool := false
 
 def World.base : World := {}
 
@@ -160,6 +187,19 @@ inductive NotDeductible (w : World) : Prop
   /-- [법리] 의약품 도매상이 약국 등에 판매촉진 목적으로 준 금전은 법령이 명시적으로 금지하지 않아도
   사회질서에 위반하여 지출한 비용이어서 손금이 아니다(법 제19조 제2항). -/
   | pharmacyRebate : w.pharmacyRebate = true → NotDeductible w
+  /-- [법리] 입찰 담합사례금은 지출 자체가 사회질서에 반한다(공정거래법 제19조 제1항 제8호 위반). -/
+  | bidRigging : w.bidRiggingPayoff = true → NotDeductible w
+  /-- [법리] 대표자 등이 주도한 분식회계를 기초로 한 배임적 성과급은 사회질서에 위반한 지출이다. -/
+  | fraudBonus : w.accountingFraudByHead = true → w.bonusOnFraud = true → w.bonusBreachOfTrust = true →
+      NotDeductible w
+  /-- [법리] 모집할 수 없는 자에게 준 보험 모집 대가는 사회질서에 위반한 지출이다(보험업법 제83조, 제85조). -/
+  | insuranceFee : w.unlawfulRecruiterFee = true → NotDeductible w
+  /-- [법리] 대부중개수수료 상한을 넘긴 중개수수료는 사회질서에 위반한 지출이다(대부업법 제11조의2). -/
+  | brokerFee : w.overCapBrokerFee → NotDeductible w
+  /-- [법리] 확정되지 않은 금액은 손금으로 처리할 수 없다(구 법인세법 제9조 제3항). -/
+  | unfixed : w.unfixedAmount → NotDeductible w
+  /-- 면책된 사채를 변제한 금액은 손금으로 보지 않는다(긴급명령 제25조 제7항 후단). -/
+  | dischargedLoan : w.dischargedPrivateLoan = true → w.repaidAfterDischarge = true → NotDeductible w
 
 /-- 손금에 넣는 근거. -/
 inductive Deductible (w : World) : Prop
@@ -192,5 +232,9 @@ inductive Deductible (w : World) : Prop
   /-- [법리] 판매하는 상품의 매입가액은 확정되면 현실로 지급하지 않았어도 그 양도금액이 익금인
   사업연도의 손금이다(시행령 제19조 제1호). -/
   | goodsPayable : w.goodsPurchase = true → w.owes = some true → Deductible w
+  /-- 각 사업연도 개시일 전 2년 안에 개시한 사업연도의 이월결손금은 손금이다(1961. 12. 8. 법률 제823호
+  법인세법 제9조 제5항, 1962. 1. 1. 이후 종료하는 사업연도에서 생긴 것: 부칙 제3항, 시행령 부칙 제2조). -/
+  | carryover (s l e : Date) : w.fyStart = some s → w.lossFyStart = some l → w.lossFyEnd = some e →
+      w.lossRemaining = true → l < s → s ≤ l + 20000 → 19620101 ≤ e → Deductible w
 
 end VJK.CIT.Deduction

@@ -44,7 +44,9 @@
   "related",
   "businessUnrelated",
   "recourseWaived",
-  "quidProQuo"
+  "quidProQuo",
+  "overCapBrokerFee",
+  "unfixedAmount"
  ],
  "rule_predicates": [
   "Deductible",
@@ -178,6 +180,36 @@
    "text": "수익과 직접 관련된 계약상 대가 지출은 접대비로 단정하지 않는다",
    "sources": [
     "2010두14329"
+   ]
+  },
+  "bid_rigging": {
+   "text": "입찰 담합사례금 지출은 사회질서에 반한다",
+   "sources": [
+    "2017두51310"
+   ]
+  },
+  "fraud_bonus": {
+   "text": "분식회계를 기초로 한 배임적 성과급은 사회질서 위반 지출이다",
+   "sources": [
+    "2022두42020"
+   ]
+  },
+  "insurance_fee": {
+   "text": "모집할 수 없는 자에게 준 보험 모집 대가는 사회질서 위반 지출이다",
+   "sources": [
+    "2025두36013"
+   ]
+  },
+  "broker_fee": {
+   "text": "상한 초과 대부중개수수료는 사회질서 위반 지출이다",
+   "sources": [
+    "2026두30158"
+   ]
+  },
+  "unfixed": {
+   "text": "미확정 금액은 손금이 아니다",
+   "sources": [
+    "71누13"
    ]
   }
  },
