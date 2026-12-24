@@ -21,9 +21,11 @@ namespace I2
 
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s17] 원문: "손금부인을 한 피고의 조처를 정당하다고 판단한 것은 옳고"
+
+**미증명** (other): "결산기 말에 액수가 확정되어 있지 않았다"는 판단은 손금 귀속의 정의를 부정한 말이어서 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "1/4분기 상여금은 지급일이 1982.4.30." -/
   f1 : w.item = Item.cost
@@ -33,14 +35,6 @@ structure Findings (w : World) : Prop where
   f3 : w.yEnd = some 19820331
   /-- [s17] 원문: "손금부인을 한 피고의 조처" -/
   f4 : w.disp = false
-  /-- [s16] 원문: "1982.3.31. 당시 로서는 경과일수에 해당하는 상여금의 액수는 물론 같은해 4.30.에 지급될 전체 상여금의 액수조차 확정되어 있지 않았다" -/
-  f5 : ∃ d, w.obligationDate = some d ∧ 19820331 < d
-
-theorem holding (w : World) (hf : Findings w) : Upheld w := by
-  obtain ⟨d, hd, h⟩ := hf.f5
-  exact Or.inr ⟨hf.f4, Or.inl ⟨d, Ref.cost d hf.f1 hd, Or.inr ⟨_, hf.f3, h⟩⟩⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -48,11 +42,10 @@ def model : World :=
     item := Item.cost
     yStart := some 19820101
     yEnd := some 19820331
-    disp := false
-    obligationDate := some 19820430 }
+    disp := false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

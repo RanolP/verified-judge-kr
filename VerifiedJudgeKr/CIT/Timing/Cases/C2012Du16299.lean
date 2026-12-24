@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s18] 원문: "법리를 오해하여 판결에 영향을 미친 위법이 있다"
+
+**미증명** (rule_gap): 배당 수입시기는 시행령상 처분결의일이지만, 다툼은 정관상 지급 유보가 이를 배제하는지다. 규칙에 그 개념이 없어 다툼을 쓰지 않고 결론이 나오며, 법원의 "법률상 제한이 없어 확정"을 전제로 받으면 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -30,34 +32,30 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "2001. 4. 1.부터 2002. 3. 31.까지인 원고의 2002 사업연도" -/
   f2 : w.yEnd = some 20020331
   /-- [s8] 원문: "원고의 2002 사업연도 중 한빛프라임유동화전문 유한회사가 원고에게 잉여금처분을 결의한 배당금" -/
-  f3 : ∃ d, w.claimDate = some d ∧ 20010401 ≤ d ∧ d ≤ 20020331
+  f3 : ∃ d, w.resolved = some d ∧ 20010401 ≤ d ∧ d ≤ 20020331
   /-- [s8] 원문: "잉여금처분을 결의한 배당금" -/
-  f4 : w.item = .claim
+  f4 : w.item = Item.dividend
   /-- [s8] 원문: "원고의 2002 사업연도 익금에 산입되어야 한다고 보아" -/
   f5 : w.disp = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s17] 원문: "그 행사에 법률상 제한이 없어" -/
-  a1 : ¬ w.legalBar
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Upheld w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∃ d, Ref w d ∧ 20010401 ≤ d ∧ d ≤ 20020331 := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f3
-  exact Or.inl ⟨hf.f5, d, Ref.claim d hf.f4 hd ha.a1, _, _, hf.f1, hf.f2, h1, h2⟩
+  exact ⟨d, Ref.dividend d hf.f4 hd ⟨_, hf.f1, by decide⟩, h1, h2⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     yStart := some 20010401
     yEnd := some 20020331
-    item := .claim
+    item := .dividend
     disp := true
-    claimDate := some 20010501 }
+    resolved := some 20010501 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

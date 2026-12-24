@@ -35,6 +35,7 @@
   "legalBar",
   "fairPractice",
   "progressUnknown",
+  "uncollectible",
   "unrealized"
  ],
  "rule_predicates": [
@@ -110,12 +111,6 @@
     "2011두1245",
     "2012두10611",
     "2011두18120"
-   ]
-  },
-  "recovery": {
-   "text": "매도가 무효인 채권의 회수이익은 회수한 날이 속하는 사업연도의 익금",
-   "sources": [
-    "2013두21076"
    ]
   },
   "provisionalReceipt": {

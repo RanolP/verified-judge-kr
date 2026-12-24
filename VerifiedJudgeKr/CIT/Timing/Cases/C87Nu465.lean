@@ -36,9 +36,14 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고법인이 이 사건 사업년도의 대손금으로 손금경리하고 있는" -/
   f5 : ∃ d, w.writtenOff = some d ∧ 19830701 ≤ d ∧ d ≤ 19840630
 
-theorem holding (w : World) (hf : Findings w) : Struck w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s15] 원문: "사실상 회수불능이 명백하게 된 것" -/
+  a1 : w.uncollectible
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f5
-  exact Or.inr ⟨hf.f4, d, Ref.lossClaim d hf.f1 hd, _, _, hf.f2, hf.f3, h1, h2⟩
+  exact Or.inr ⟨hf.f4, d, Ref.lossClaim d hf.f1 hd ha.a1, _, _, hf.f2, hf.f3, h1, h2⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,8 +56,8 @@ def model : World :=
     disp := false
     writtenOff := some 19840630 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

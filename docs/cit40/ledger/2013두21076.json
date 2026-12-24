@@ -252,7 +252,7 @@
      "name": "f4",
      "src": "s20",
      "quote": "매매계약은 통모에 의한 가장행위로서 무효인데",
-     "prop": "w.item = .recovery"
+     "prop": "w.item = Item.claim"
     },
     {
      "name": "f5",
@@ -262,20 +262,15 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s21",
     "quote": "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
    },
-   "goal": "Struck w",
-   "proof": "refine Or.inl ⟨hf.f3, Or.inl ⟨20030523, Ref.recovery _ hf.f4 hf.f5, Or.inr ⟨_, hf.f2, by decide⟩⟩⟩",
-   "doctrines_used": [
-    "recovery"
-   ],
-   "model": "yStart := some 20021201\nyEnd := some 20030228\ndisp := true\nitem := .recovery\nreceived := some 20030523",
-   "same_case_doctrine": [
-    "recovery"
-   ]
+   "model": "yStart := some 20021201\nyEnd := some 20030228\ndisp := true\nitem := .claim\nreceived := some 20030523",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "\"회수이익은 회수한 날\"은 이 판결의 결론 자체라 규칙에서 뺐다. 다툼(매도 당시 회수가능 권리가 이미 확정되었는지)을 가를 규칙이 없다."
   },
   {
    "id": "2013두21076-5",
@@ -306,7 +301,7 @@
      "name": "f4",
      "src": "s20",
      "quote": "가장행위이거나 반사회적인 법률행위로서 무효이므로 소외 7 회사 채권의 회수이익",
-     "prop": "w.item = .recovery"
+     "prop": "w.item = Item.claim"
     },
     {
      "name": "f5",
@@ -316,20 +311,15 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s21",
     "quote": "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
    },
-   "goal": "Struck w",
-   "proof": "refine Or.inl ⟨hf.f3, Or.inl ⟨20030908, Ref.recovery _ hf.f4 hf.f5, Or.inr ⟨_, hf.f2, by decide⟩⟩⟩",
-   "doctrines_used": [
-    "recovery"
-   ],
-   "model": "yStart := some 20030601\nyEnd := some 20030831\ndisp := true\nitem := .recovery\nreceived := some 20030908",
-   "same_case_doctrine": [
-    "recovery"
-   ]
+   "model": "yStart := some 20030601\nyEnd := some 20030831\ndisp := true\nitem := .claim\nreceived := some 20030908",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "\"회수이익은 회수한 날\"은 이 판결의 결론 자체라 규칙에서 뺐다. 다툼(매도 당시 회수가능 권리가 이미 확정되었는지)을 가를 규칙이 없다."
   }
  ]
 }

@@ -202,24 +202,18 @@
      "src": "s17",
      "quote": "손금부인을 한 피고의 조처",
      "prop": "w.disp = false"
-    },
-    {
-     "name": "f5",
-     "src": "s16",
-     "quote": "1982.3.31. 당시 로서는 경과일수에 해당하는 상여금의 액수는 물론 같은해 4.30.에 지급될 전체 상여금의 액수조차 확정되어 있지 않았다",
-     "prop": "∃ d, w.obligationDate = some d ∧ 19820331 < d"
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s17",
     "quote": "손금부인을 한 피고의 조처를 정당하다고 판단한 것은 옳고"
    },
-   "goal": "Upheld w",
-   "proof": "obtain ⟨d, hd, h⟩ := hf.f5\nexact Or.inr ⟨hf.f4, Or.inl ⟨d, Ref.cost d hf.f1 hd, Or.inr ⟨_, hf.f3, h⟩⟩⟩",
-   "model": "item := Item.cost\nyStart := some 19820101\nyEnd := some 19820331\ndisp := false\nobligationDate := some 19820430",
-   "same_case_doctrine": []
+   "model": "item := Item.cost\nyStart := some 19820101\nyEnd := some 19820331\ndisp := false",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "\"결산기 말에 액수가 확정되어 있지 않았다\"는 판단은 손금 귀속의 정의를 부정한 말이어서 전제로 받으면 순환이다."
   }
  ]
 }

@@ -39,8 +39,10 @@ inductive Item
   | cost
   /-- 그 밖의 익금(채권·권리). -/
   | claim
-  /-- 채권 매도가 무효여서 납세자에게 남은 채권의 회수이익. -/
-  | recovery
+  /-- 금융기관이 아닌 법인의 지급이자(손금). -/
+  | interestExpense
+  /-- 법인이 수입하는 배당(잉여금 처분). -/
+  | dividend
   | other
   deriving Repr, DecidableEq
 
@@ -64,6 +66,10 @@ structure World where
   used : Option Date
   /-- 계약금 외의 대금 일부를 영수한 날(1982년 이전 개시 사업연도 규정). -/
   partPaid : Option Date
+  /-- 상품을 인도할 수 있는 상태(대금 일부를 받고 보관)가 된 날. -/
+  deliverable : Option Date
+  /-- 배당의 잉여금처분결의일. -/
+  resolved : Option Date
   /-- 수탁자가 위탁자산을 매매한 날. -/
   consignSold : Option Date
   /-- 약정 지급일(임대료·이자). -/
@@ -103,6 +109,8 @@ structure World where
   fairPractice : Prop
   /-- 작업진행률을 계산할 수 없다. -/
   progressUnknown : Prop
+  /-- 채권의 회수불능이 명백하다. -/
+  uncollectible : Prop
   /-- 후발적 사유(해제, 사업상 정당한 사유의 감액 등)로 그 소득이 실현되지 않는 것으로 확정되었다. -/
   unrealized : Prop
 
@@ -116,6 +124,8 @@ def World.base : World where
   registered := none
   used := none
   partPaid := none
+  deliverable := none
+  resolved := none
   consignSold := none
   dueDate := none
   received := none
@@ -135,6 +145,7 @@ def World.base : World where
   legalBar := False
   fairPractice := True
   progressUnknown := True
+  uncollectible := True
   unrealized := True
 
 /-! ## 사업연도 -/
@@ -159,13 +170,15 @@ def FyBefore (w : World) (d : Date) : Prop := ∃ s, w.yStart = some s ∧ s < d
 inductive Ref (w : World) : Date → Prop
   /-- 구법 제17조②(~1998 개정 전 시행령 제36조①1호), 시행령 제68조①1호: 상품 등은 인도한 날. -/
   | goods (d) (hi : w.item = .goods) (h : w.delivered = some d) : Ref w d
+  /-- 구법 제17조② 단서(1993년 이전 판매분), 시행규칙 제14조: 인도 전이라도 인도할 수 있는 상태가 된 날. -/
+  | goodsReady (d) (hi : w.item = .goods) (h : w.deliverable = some d) (hv : FyBefore w 19940101) : Ref w d
   /-- 구법 제17조③(1982. 12. 21. 개정 전), 1982년 이전 개시 사업연도: 계약금 외 대금 일부 영수일. -/
   | assetPart (d) (hi : w.item = .asset) (h : w.partPaid = some d) (hv : FyBefore w 19830101) : Ref w d
   /-- 구법 제17조③(법률 제3577호, 1983~1985)과 [법리 earlierOfTwo]: 청산일과 이전등기일 중 먼저 이행된 날. -/
   | assetPaid83 (d r) (hi : w.item = .asset) (h : w.paid = some d) (hr : w.registered = some r) (hle : d ≤ r)
-      (hv : FyFrom w 19830101) : Ref w d
+      (hv : FyFrom w 19830101) (hu : FyBefore w 19860101) : Ref w d
   | assetReg83 (d p) (hi : w.item = .asset) (h : w.registered = some d) (hp : w.paid = some p) (hle : d ≤ p)
-      (hv : FyFrom w 19830101) : Ref w d
+      (hv : FyFrom w 19830101) (hu : FyBefore w 19860101) : Ref w d
   /-- 구법 제17조③(1986~1994), 구 시행령 제36조①2호(1995~1998), 시행령 제68조①(3호): 대금 청산일.
   청산 전 등기·인도 단서의 부존재는 요구하지 않는다. -/
   | assetPaid (d) (hi : w.item = .asset) (h : w.paid = some d) (hv : FyFrom w 19860101) : Ref w d
@@ -178,11 +191,22 @@ inductive Ref (w : World) : Date → Prop
   /-- 구법 제17조⑤(~1994), 구 시행령 제36조①4호, 시행령 제71조①1호: 계약상 지급일. -/
   | lease (d) (hi : w.item = .lease) (h : w.dueDate = some d) : Ref w d
   /-- 시행령 제70조①1호 → 소득세법 시행령 제45조: 약정 이자지급일. 1998년 이전은 [법리 dueInterest]. -/
-  | interest (d) (hi : w.item = .interest) (h : w.dueDate = some d) : Ref w d
+  | interest (d) (hi : w.item = .interest ∨ w.item = .interestExpense) (h : w.dueDate = some d) : Ref w d
+  /-- 시행령 제70조①2호 단서: 지급이자를 결산에서 경과기간분으로 손금 계상하면 그 사업연도. -/
+  | interestAccrued (d) (hi : w.item = .interestExpense) (h : w.booked = some d) (hv : FyFrom w 19990101) : Ref w d
+  /-- 시행령 제70조② → 소득세법 시행령 제46조: 잉여금처분 배당은 처분결의일. -/
+  | dividend (d) (hi : w.item = .dividend) (h : w.resolved = some d) (hv : FyFrom w 19990101) : Ref w d
+  /-- 시행령 제71조①2호: 지급일이 정해지지 않은 임대료는 받은 날. -/
+  | leaseReceived (d) (hi : w.item = .lease) (hn : w.dueDate = none) (h : w.received = some d)
+      (hv : FyFrom w 19990101) : Ref w d
+  /-- 시행령 제71조① 단서: 결산에서 경과기간분 임대료를 계상하면 그 사업연도. -/
+  | leaseAccrued (d) (hi : w.item = .lease) (h : w.booked = some d) (hv : FyFrom w 19990101) : Ref w d
   /-- 구법 제17조⑨(~1994), 시행령 제70조①1호 단서·③(1999~): 금융기관은 실제 수입일. -/
   | finInterest (d) (hi : w.item = .finInterest) (h : w.received = some d) : Ref w d
   /-- 법 제40조①, 시행령 제69조①(1999~2010 원칙): 용역 완료일·인도일. -/
-  | service (d) (hi : w.item = .service) (h : w.completed = some d) : Ref w d
+  -- 2010. 12. 30.이 속하는 사업연도부터는 진행률 원칙이므로, 그 뒤까지 이어지는 사업연도는 제외한다.
+  | service (d) (hi : w.item = .service) (h : w.completed = some d)
+      (hu : ¬ ∃ e, w.yEnd = some e ∧ 20101230 ≤ e) : Ref w d
   /-- 구법 제17조⑧, 구 시행령 제36조①7호, 시행령 제69조: 작업진행률 기준(수행한 사업연도).
   계약기간 요건은 `progress` 유형 선택에 담는다. -/
   | progress (d) (hi : w.item = .progress) (h : w.worked = some d) : Ref w d
@@ -192,7 +216,7 @@ inductive Ref (w : World) : Date → Prop
   "손금이 확정된 날"로 같이 다룬다. -/
   | lossExtinct (d) (hi : w.item = .lossExtinct) (h : w.extinct = some d) : Ref w d
   /-- [법리 writeOffLoss] 소멸하지 않은 채권의 대손은 대손처리한 사업연도의 손금. -/
-  | lossClaim (d) (hi : w.item = .lossClaim) (h : w.writtenOff = some d) : Ref w d
+  | lossClaim (d) (hi : w.item = .lossClaim) (h : w.writtenOff = some d) (hu : w.uncollectible) : Ref w d
   /-- 법 제40조① 권리의무확정주의: 지급의무가 생긴 날. -/
   | cost (d) (hi : w.item = .cost) (h : w.obligationDate = some d) : Ref w d
   /-- 법 제40조①, [법리 exercisable]: 법률상 제한 없이 행사할 수 있는 채권은 취득한 때 확정. -/
@@ -201,8 +225,6 @@ inductive Ref (w : World) : Date → Prop
   | acquired (d) (h : w.acquired = some d) : Ref w d
   /-- [법리 disputedClaim] 상당한 분쟁이 있는 채권은 판결이 확정된 때. -/
   | disputed (d) (h : w.litigationFinal = some d) (hr : w.disputeReasonable) : Ref w d
-  /-- [법리 recovery] 매도가 가장행위 등으로 무효인 채권의 회수이익은 회수한 날. -/
-  | recovery (d) (hi : w.item = .recovery) (h : w.received = some d) : Ref w d
   /-- [법리 provisionalReceipt] 가집행선고부 판결로 실제 수령한 금전은 본안 확정 전이라도 수령한 때 성숙·확정. -/
   | provisional (d) (h : w.provisionalReceived = some d) : Ref w d
   /-- 시행령 제69조③(대통령령 제23589호, 2012. 1. 1. 이후 개시 사업연도): 해약 차액은 해약일. -/

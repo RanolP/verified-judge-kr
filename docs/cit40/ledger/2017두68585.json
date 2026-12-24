@@ -113,7 +113,7 @@
      "name": "f1",
      "src": "s11",
      "quote": "이자는 ‘사채원금상환일에 일시 지급’",
-     "prop": "w.item = Item.interest"
+     "prop": "w.item = Item.interestExpense"
     },
     {
      "name": "f2",
@@ -124,9 +124,9 @@
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "시행령 제70조①2호 단서(결산에 계상한 경과이자는 계상한 사업연도 손금)의 전용 규칙이 없다. 계상일과 사업연도 기간도 판결문에 없다.",
-   "model": "item := Item.interest\ndisp := false",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "결산에 경과이자를 계상한 날(시행령 제70조①2호 단서)과 사업연도 기간이 판결문에 없다.",
+   "model": "item := Item.interestExpense\ndisp := false",
    "same_case_doctrine": []
   }
  ]

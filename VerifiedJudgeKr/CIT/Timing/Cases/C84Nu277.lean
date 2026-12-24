@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ∃ d, Ref w d ∧ 19810131 ≤ d ∧ d ≤ 19821130 := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f2
-  exact ⟨d, Ref.interest d hf.f1 hd, h1, h2⟩
+  exact ⟨d, Ref.interest d (Or.inl hf.f1) hd, h1, h2⟩
 
 #assert_no_extra_axioms partial_holding
 

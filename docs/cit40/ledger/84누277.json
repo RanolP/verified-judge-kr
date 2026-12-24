@@ -103,7 +103,7 @@
    "unproved_reason": "1979 사업년도의 개시일·종료일이 판결문에 없다. 기준일(만기)까지만 나온다.",
    "partial": {
     "goal": "∃ d, Ref w d ∧ 19810131 ≤ d ∧ d ≤ 19821130",
-    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f2\nexact ⟨d, Ref.interest d hf.f1 hd, h1, h2⟩"
+    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f2\nexact ⟨d, Ref.interest d (Or.inl hf.f1) hd, h1, h2⟩"
    },
    "doctrines_used": [
     "exercisable",

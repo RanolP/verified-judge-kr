@@ -96,7 +96,7 @@ namespace I4
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s21] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: recovery
+**미증명** (rule_gap): "회수이익은 회수한 날"은 이 판결의 결론 자체라 규칙에서 뺐다. 다툼(매도 당시 회수가능 권리가 이미 확정되었는지)을 가를 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -108,14 +108,9 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "귀속됨을 전제로 한 이 사건 제3부과처분" -/
   f3 : w.disp = true
   /-- [s20] 원문: "매매계약은 통모에 의한 가장행위로서 무효인데" -/
-  f4 : w.item = .recovery
+  f4 : w.item = Item.claim
   /-- [s20] 원문: "소외 10이 소외 9 회사 채권을 회수한 2003. 5. 23." -/
   f5 : w.received = some 20030523
-
-theorem holding (w : World) (hf : Findings w) : Struck w := by
-  refine Or.inl ⟨hf.f3, Or.inl ⟨20030523, Ref.recovery _ hf.f4 hf.f5, Or.inr ⟨_, hf.f2, by decide⟩⟩⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -123,7 +118,7 @@ def model : World :=
     yStart := some 20021201
     yEnd := some 20030228
     disp := true
-    item := .recovery
+    item := .claim
     received := some 20030523 }
 
 theorem consistent : Findings model := by
@@ -141,7 +136,7 @@ namespace I5
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s21] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: recovery
+**미증명** (rule_gap): "회수이익은 회수한 날"은 이 판결의 결론 자체라 규칙에서 뺐다. 다툼(매도 당시 회수가능 권리가 이미 확정되었는지)을 가를 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -153,14 +148,9 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "귀속됨을 전제로 한 이 사건 제6부과처분" -/
   f3 : w.disp = true
   /-- [s20] 원문: "가장행위이거나 반사회적인 법률행위로서 무효이므로 소외 7 회사 채권의 회수이익" -/
-  f4 : w.item = .recovery
+  f4 : w.item = Item.claim
   /-- [s20] 원문: "소외 8 회사가 소외 7 회사 채권을 회수한 2003. 9. 8." -/
   f5 : w.received = some 20030908
-
-theorem holding (w : World) (hf : Findings w) : Struck w := by
-  refine Or.inl ⟨hf.f3, Or.inl ⟨20030908, Ref.recovery _ hf.f4 hf.f5, Or.inr ⟨_, hf.f2, by decide⟩⟩⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -168,7 +158,7 @@ def model : World :=
     yStart := some 20030601
     yEnd := some 20030831
     disp := true
-    item := .recovery
+    item := .claim
     received := some 20030908 }
 
 theorem consistent : Findings model := by

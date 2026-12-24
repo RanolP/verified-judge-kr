@@ -145,13 +145,13 @@
      "name": "f3",
      "src": "s8",
      "quote": "원고의 2002 사업연도 중 한빛프라임유동화전문 유한회사가 원고에게 잉여금처분을 결의한 배당금",
-     "prop": "∃ d, w.claimDate = some d ∧ 20010401 ≤ d ∧ d ≤ 20020331"
+     "prop": "∃ d, w.resolved = some d ∧ 20010401 ≤ d ∧ d ≤ 20020331"
     },
     {
      "name": "f4",
      "src": "s8",
      "quote": "잉여금처분을 결의한 배당금",
-     "prop": "w.item = .claim"
+     "prop": "w.item = Item.dividend"
     },
     {
      "name": "f5",
@@ -160,26 +160,23 @@
      "prop": "w.disp = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s17",
-     "quote": "그 행사에 법률상 제한이 없어",
-     "prop": "¬ w.legalBar"
-    }
-   ],
-   "status": "proved",
+   "assessments": [],
+   "status": "unproved",
    "conclusion": {
     "src": "s18",
     "quote": "법리를 오해하여 판결에 영향을 미친 위법이 있다"
    },
-   "goal": "Upheld w",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f3\nexact Or.inl ⟨hf.f5, d, Ref.claim d hf.f4 hd ha.a1, _, _, hf.f1, hf.f2, h1, h2⟩",
    "doctrines_used": [
     "exercisable"
    ],
-   "model": "yStart := some 20010401\nyEnd := some 20020331\nitem := .claim\ndisp := true\nclaimDate := some 20010501",
-   "same_case_doctrine": []
+   "model": "yStart := some 20010401\nyEnd := some 20020331\nitem := .dividend\ndisp := true\nresolved := some 20010501",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "배당 수입시기는 시행령상 처분결의일이지만, 다툼은 정관상 지급 유보가 이를 배제하는지다. 규칙에 그 개념이 없어 다툼을 쓰지 않고 결론이 나오며, 법원의 \"법률상 제한이 없어 확정\"을 전제로 받으면 순환이다.",
+   "partial": {
+    "goal": "∃ d, Ref w d ∧ 20010401 ≤ d ∧ d ≤ 20020331",
+    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f3\nexact ⟨d, Ref.dividend d hf.f4 hd ⟨_, hf.f1, by decide⟩, h1, h2⟩"
+   }
   }
  ]
 }

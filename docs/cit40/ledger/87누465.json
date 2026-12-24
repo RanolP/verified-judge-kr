@@ -175,14 +175,21 @@
      "prop": "∃ d, w.writtenOff = some d ∧ 19830701 ≤ d ∧ d ≤ 19840630"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "사실상 회수불능이 명백하게 된 것",
+     "prop": "w.uncollectible"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s16",
     "quote": "손금의 귀속시기를 잘못 판정하여"
    },
    "goal": "Struck w",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f5\nexact Or.inr ⟨hf.f4, d, Ref.lossClaim d hf.f1 hd, _, _, hf.f2, hf.f3, h1, h2⟩",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f5\nexact Or.inr ⟨hf.f4, d, Ref.lossClaim d hf.f1 hd ha.a1, _, _, hf.f2, hf.f3, h1, h2⟩",
    "doctrines_used": [
     "writeOffLoss"
    ],

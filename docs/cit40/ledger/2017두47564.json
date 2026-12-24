@@ -237,10 +237,6 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "\"2009 사업연도\"의 개시일·종료일이 판결문에 없다. 기준일(용역 완료일)까지만 나온다.",
-   "partial": {
-    "goal": "Ref w 20090824",
-    "proof": "exact Ref.service _ hf.f1 hf.f2"
-   },
    "doctrines_used": [
     "exercisable"
    ],
