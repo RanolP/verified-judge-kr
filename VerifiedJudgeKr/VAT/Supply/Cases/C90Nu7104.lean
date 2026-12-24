@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 재화의 공급이 아니다
 [s8] 원문: "부가가치세의 과세대상이 되는 부동산매매업자라고 할 수는 없다"
 
-**미증명** (rule_gap): 다툼은 부동산매매업자의 공급인지다. 횟수 기준은 충분조건이라 그 부정으로 공급이 아니라고 할 수 없고, Supplied는 임대업에 쓰던 점포의 양도를 공급으로 보아 매매업이 아니라는 이유만의 결론을 표현하지 못한다.
+**미증명** (rule_conflict): 다툼은 부동산매매업자의 공급인지이고 법원은 매매업자가 아니라는 이유로 과세를 위법하다고 했다. 인정사실(임대업에 쓰던 점포의 양도)에 규칙을 적용하면 Supplied가 성립해 결론과 맞선다. 임대업에 제공한 자산의 양도라는 점은 이 사건에서 판단되지 않았다(89누7351은 원심이 판단하지 않았다고 파기했다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "분양목적으로 아파트 및 점포용건물 1동을 신축하고" -/
   f1 : w.object = some .building
@@ -33,16 +33,22 @@ structure Findings (w : World) : Prop where
   f2 : w.cause = some .transfer
   /-- [s8] 원문: "미분양점포를 타에 임대하여 오다가" -/
   f3 : w.business = some .rental
+  /-- [s8] 원문: "미분양점포를 타에 임대하여 오다가" -/
+  f4 : w.usedInBusiness = some true
+  /-- [s8] 원문: "2개 점포를 임차인인 소외" -/
+  f5 : w.actor = some .supplier
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .building
     cause := some .transfer
-    business := some .rental }
+    business := some .rental
+    usedInBusiness := some true
+    actor := some .supplier }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

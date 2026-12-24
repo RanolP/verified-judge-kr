@@ -92,8 +92,8 @@
    "set": "calibration",
    "old_expect": "supply",
    "old_note": "부동산임대업자인 원고가 임대사업에 제공되던 건물을 매도한 후 폐업한 것은 사업자로서 계약상 원인에 의하여 사업관련 재화를 양도한 것으로서 영리목적이나 계속·반복성과 무관하게 재화의 공급이다. 원심이 자본재 양도는 사업상 목적의 양도가 아니라는 주장에 판단하지 않은 잘못은 결과에 영향이 없다고 하였다.",
-   "goal": "Supplied w ∧ OpenAtSupply w",
-   "proof": "refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, ⟨_, hf.f7, by simp [hf.f6]⟩⟩",
+   "goal": "Supplied w",
+   "proof": "exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s9",
@@ -129,24 +129,13 @@
      "src": "s9",
      "quote": "부동산임대업을 영위하던 원고가",
      "prop": "w.actor = some .supplier"
-    },
-    {
-     "name": "f6",
-     "src": "s9",
-     "quote": "2000. 10. 30. 위 건물과 대지를 소외인에게 매도한",
-     "prop": "w.date = 20001030"
-    },
-    {
-     "name": "f7",
-     "src": "s9",
-     "quote": "2000. 11. 30. 폐업한 사실",
-     "prop": "w.closedOn = some 20001130"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ndate := 20001030\nclosedOn := some 20001130",
-   "same_case_doctrine": []
+   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier",
+   "same_case_doctrine": [],
+   "note": "매도일(2000. 10. 30.)은 계약일이고 건물의 공급시기(이용가능하게 된 때)를 말하는 구절이 없어, 폐업(11. 30.) 전 공급이라는 부분은 목표에서 뺐다. 소유권이전등기는 폐업 뒤(12. 6.)다."
   }
  ]
 }

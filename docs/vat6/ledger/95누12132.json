@@ -166,7 +166,8 @@
    "assessments": [],
    "status": "proved",
    "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ndate := 19910626\nclosedOn := some 19920529",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "1991. 6. 26.은 계약금을 받은 날로, 중간지급조건부 공급의 첫 공급시기다. 나머지 대금도 1992. 5. 29.(폐업일)까지 받았다. 명도는 폐업 뒤(6. 13.)다."
   },
   {
    "id": "95누12132-2",

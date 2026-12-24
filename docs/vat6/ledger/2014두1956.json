@@ -219,8 +219,8 @@
     },
     {
      "name": "f2",
-     "src": "s16",
-     "quote": "자동차판매업자인 원고가 이 사건 임직원용 차량",
+     "src": "s24",
+     "quote": "원고가 이를 판매용 재고자산으로 보유하다가",
      "prop": "w.usedInBusiness = some true"
     },
     {

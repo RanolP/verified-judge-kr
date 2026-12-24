@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "부가가치세의 과세대상이 되는 재화의 공급이라 할 것이므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "부동산임대업을 영위하다가" -/
   f1 : w.business = some .rental
@@ -35,13 +35,9 @@ structure Findings (w : World) : Prop where
   f4 : w.cause = some .sale
   /-- [s9] 원문: "부동산임대업을 영위하던 원고가" -/
   f5 : w.actor = some .supplier
-  /-- [s9] 원문: "2000. 10. 30. 위 건물과 대지를 소외인에게 매도한" -/
-  f6 : w.date = 20001030
-  /-- [s9] 원문: "2000. 11. 30. 폐업한 사실" -/
-  f7 : w.closedOn = some 20001130
 
-theorem holding (w : World) (hf : Findings w) : Supplied w ∧ OpenAtSupply w := by
-  refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, ⟨_, hf.f7, by simp [hf.f6]⟩⟩
+theorem holding (w : World) (hf : Findings w) : Supplied w := by
+  exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,12 +48,10 @@ def model : World :=
     usedInBusiness := some true
     object := some .building
     cause := some .sale
-    actor := some .supplier
-    date := 20001030
-    closedOn := some 20001130 }
+    actor := some .supplier }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

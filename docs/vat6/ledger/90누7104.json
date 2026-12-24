@@ -105,13 +105,25 @@
      "src": "s8",
      "quote": "미분양점포를 타에 임대하여 오다가",
      "prop": "w.business = some .rental"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "미분양점포를 타에 임대하여 오다가",
+     "prop": "w.usedInBusiness = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "2개 점포를 임차인인 소외",
+     "prop": "w.actor = some .supplier"
     }
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 부동산매매업자의 공급인지다. 횟수 기준은 충분조건이라 그 부정으로 공급이 아니라고 할 수 없고, Supplied는 임대업에 쓰던 점포의 양도를 공급으로 보아 매매업이 아니라는 이유만의 결론을 표현하지 못한다.",
-   "model": "object := some .building\ncause := some .transfer\nbusiness := some .rental",
+   "unproved_kind": "rule_conflict",
+   "unproved_reason": "다툼은 부동산매매업자의 공급인지이고 법원은 매매업자가 아니라는 이유로 과세를 위법하다고 했다. 인정사실(임대업에 쓰던 점포의 양도)에 규칙을 적용하면 Supplied가 성립해 결론과 맞선다. 임대업에 제공한 자산의 양도라는 점은 이 사건에서 판단되지 않았다(89누7351은 원심이 판단하지 않았다고 파기했다).",
+   "model": "object := some .building\ncause := some .transfer\nbusiness := some .rental\nusedInBusiness := some true\nactor := some .supplier",
    "same_case_doctrine": []
   },
   {

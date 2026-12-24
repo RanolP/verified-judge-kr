@@ -58,7 +58,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "국내 소매업자(이하 ‘딜러’라 한다)에게 판매하는 자동차판매업자인 사실" -/
   f1 : w.business = some .retail
-  /-- [s16] 원문: "자동차판매업자인 원고가 이 사건 임직원용 차량" -/
+  /-- [s24] 원문: "원고가 이를 판매용 재고자산으로 보유하다가" -/
   f2 : w.usedInBusiness = some true
   /-- [s15] 원문: "소형승용차" -/
   f3 : w.object = some .movable

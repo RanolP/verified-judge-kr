@@ -27,7 +27,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "수입업 및 도매업을 경영하였고" -/
   f1 : w.business = some .retail
-  /-- [s10] 원문: "나머지 부분은 1986년부터 임대하여" -/
+  /-- [s10] 원문: "지상 3,4층은 자신이 사용하면서 사진기재의 수입업 및 도매업을 경영" -/
   f2 : w.usedInBusiness = some true
   /-- [s10] 원문: "이 사건 건물(지하 1층, 지상 4층)을 신축" -/
   f3 : w.object = some .building
