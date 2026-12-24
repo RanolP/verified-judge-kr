@@ -168,10 +168,10 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "유예기간(취득일부터 5년)이 문제된 사업연도 전에 지났음을 정하려면 사업연도가 필요한데 판결문 어디에도 문제된 사업연도가 없고, \"유예기간이 지났다\"는 판단 구절도 없다. 제한 제외사유 배척(취득 전 조례 변경, 목적 불인정)과 미사용은 부분 증명했다.",
+   "unproved_reason": "유예기간(취득일부터 5년)이 문제된 사업연도 전에 지났음을 정하려면 사업연도가 필요한데 판결문 어디에도 문제된 사업연도가 없고, \"유예기간이 지났다\"는 판단 구절도 없다. 제한 제외사유 배척은 조례 변경이 취득 전이라는 날짜만으로 부분 증명했다. 미사용은 법원 판단을 전제로 받은 것뿐이라 목표에서 뺐다.",
    "partial": {
-    "goal": "¬ w.directlyUsed ∧ ¬ Restricted w",
-    "proof": "exact ⟨ha.a2, by\n  rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f2, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)⟩"
+    "goal": "¬ Restricted w",
+    "proof": "rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\nrw [hf.f1, Option.some.injEq] at h1\nrw [hf.f2, Option.some.injEq] at h2\nsubst h1 h2\nexact absurd h4 (by decide)"
    },
    "model": "acquired := some 20030902\nrestrictedFrom := some 20030725\ndisposed := some 20090107\nground := .unused\nblocksPurpose := False\ndirectlyUsed := False",
    "doctrines_used": [
@@ -180,7 +180,8 @@
    ],
    "same_case_doctrine": [
     "purpose_restriction"
-   ]
+   ],
+   "note": "판단 전제 a2(원심 s17)는 s18이 수긍했다."
   }
  ]
 }

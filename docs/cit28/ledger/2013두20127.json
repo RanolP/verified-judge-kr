@@ -185,8 +185,8 @@
    },
    "status": "unproved",
    "model": "pay := .price\nloanSubstance := False",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼인 '자금의 대여가 아니다'를 ¬loanSubstance 전제로 받아야 성립한다(순환). 자기주식 매매대금의 실질을 사실에서 끌어내는 규칙이 없다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "아파트·호텔 분양대금을 받은 시행사(소외 2·3 회사)가 특수관계 없는 자라는 인정 구절이 없어 ¬related를 전제로 받지 못한다. 남는 길인 ¬loanSubstance('자금의 대여가 아니다')는 결론 그 자체다(순환).",
    "same_case_doctrine": []
   }
  ]

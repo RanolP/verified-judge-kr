@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s18] 원문: "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
 
-**미증명** (no_facts): 유예기간(취득일부터 5년)이 문제된 사업연도 전에 지났음을 정하려면 사업연도가 필요한데 판결문 어디에도 문제된 사업연도가 없고, "유예기간이 지났다"는 판단 구절도 없다. 제한 제외사유 배척(취득 전 조례 변경, 목적 불인정)과 미사용은 부분 증명했다.
+**미증명** (no_facts): 유예기간(취득일부터 5년)이 문제된 사업연도 전에 지났음을 정하려면 사업연도가 필요한데 판결문 어디에도 문제된 사업연도가 없고, "유예기간이 지났다"는 판단 구절도 없다. 제한 제외사유 배척은 조례 변경이 취득 전이라는 날짜만으로 부분 증명했다. 미사용은 법원 판단을 전제로 받은 것뿐이라 목표에서 뺐다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -42,13 +42,12 @@ structure Assessments (w : World) : Prop where
   a2 : ¬ w.directlyUsed
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.directlyUsed ∧ ¬ Restricted w := by
-  exact ⟨ha.a2, by
-    rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩
-    rw [hf.f1, Option.some.injEq] at h1
-    rw [hf.f2, Option.some.injEq] at h2
-    subst h1 h2
-    exact absurd h4 (by decide)⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Restricted w := by
+  rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩
+  rw [hf.f1, Option.some.injEq] at h1
+  rw [hf.f2, Option.some.injEq] at h2
+  subst h1 h2
+  exact absurd h4 (by decide)
 
 #assert_no_extra_axioms partial_holding
 

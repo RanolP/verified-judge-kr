@@ -503,7 +503,7 @@
    "goal": "RealtyBody w",
    "proof": "simp only [RealtyBody, hf.f1]\nexact ⟨ha.a1, Or.inl ha.a2⟩",
    "model": "ground := .unused\ndirectlyUsed := False\ngracePassed := True",
-   "note": "취득 전 도로 지적고시 주장 배척(s82-s83)은 원고 주장을 전제로 한 가정 판단이라 사실로 받지 않았고 목표에도 넣지 않았다.",
+   "note": "취득 전 도로 지적고시 주장 배척(s82-s83)은 원고 주장을 전제로 한 가정 판단이라 사실로 받지 않았고 목표에도 넣지 않았다. a1(s59, 원심 확정 사실)은 s59-s60에서 대법원이 그대로 받았다.",
    "same_case_doctrine": []
   }
  ]

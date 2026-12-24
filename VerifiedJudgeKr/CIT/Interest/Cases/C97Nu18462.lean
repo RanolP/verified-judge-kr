@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s10] 원문: "영풍산업에 대여하였다고 본 것은 정당하고"
 
-**미증명** (no_facts): 대여가 업무와 관련 없다는 사실이나 판단이 판결문 전체(s8~s11)에 없다. 다툼은 사채의 실질 채무자가 누구인지였다.
+**미증명** (no_facts): 대여가 업무와 관련 없다는 사실이나 판단이 판결문 전체(s8~s11)에 없다. 다툼은 사채의 실질 채무자가 누구인지였다. 영풍산업에 대여했다는 것(pay=.lending) 자체가 그 다툼의 결론이라 부분 증명도 두지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,12 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "원고의 모기업인 소외 영풍산업 주식회사" -/
   a1 : w.related
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.related ∧ LendingLike w := by
-  exact ⟨ha.a1, by simp [LendingLike, hf.f1]⟩
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

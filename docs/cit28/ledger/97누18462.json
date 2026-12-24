@@ -110,11 +110,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "대여가 업무와 관련 없다는 사실이나 판단이 판결문 전체(s8~s11)에 없다. 다툼은 사채의 실질 채무자가 누구인지였다.",
-   "partial": {
-    "goal": "w.related ∧ LendingLike w",
-    "proof": "exact ⟨ha.a1, by simp [LendingLike, hf.f1]⟩"
-   },
+   "unproved_reason": "대여가 업무와 관련 없다는 사실이나 판단이 판결문 전체(s8~s11)에 없다. 다툼은 사채의 실질 채무자가 누구인지였다. 영풍산업에 대여했다는 것(pay=.lending) 자체가 그 다툼의 결론이라 부분 증명도 두지 않는다.",
    "model": "pay := .lending\nrelated := True",
    "same_case_doctrine": []
   }

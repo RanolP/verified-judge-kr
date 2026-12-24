@@ -181,7 +181,7 @@
    "goal": "RealtyBody w ∧ ¬ Restricted w",
    "proof": "constructor\n· simp only [RealtyBody, hf.f4]\n  exact ⟨ha.a1, Or.inr ⟨19880302, 24, 1991, Or.inl hf.f1, hf.f2, hf.f3, by decide⟩⟩\n· rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f5, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)",
    "model": "acquired := some 19880302\ngraceMonths := some 24\nfiscalYear := some 1991\nground := .unused\ndirectlyUsed := False\nrestrictedFrom := some 19860911",
-   "note": "착공하지 못한 채 협의양도된 토지라는 사실에서 직접 사용하지 않았다고 보았다. 다툼인 사용제한 예외는 취득(1988. 3. 2.) 전인 1986. 9. 11.의 승인 보류 공고로 배척된다(취득 후의 제한이 아니다). 유예기간은 뒤의 사업연도(1991) 기준.",
+   "note": "착공하지 못한 채 협의양도된 토지라는 사실에서 직접 사용하지 않았다고 보았다. 다툼인 사용제한 예외는 취득(1988. 3. 2.) 전인 1986. 9. 11.의 승인 보류 공고로 배척된다(취득 후의 제한이 아니다). 유예기간은 뒤의 사업연도(1991) 기준. 판단 전제 a1(원심 s10)은 s15가 수긍했다.",
    "same_case_doctrine": []
   }
  ]

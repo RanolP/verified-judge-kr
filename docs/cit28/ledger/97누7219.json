@@ -155,7 +155,7 @@
    "goal": "RealtyBody w",
    "proof": "simp only [RealtyBody, hf.f4]\nexact ⟨ha.a1, Or.inr ⟨19900507, 12, 1993, Or.inr hf.f1, hf.f2, hf.f3, by decide⟩⟩",
    "model": "settled := some 19900507\ngraceMonths := some 12\nfiscalYear := some 1993\nground := .unused\ndirectlyUsed := False",
-   "note": "17필지의 취득일이 다르다. 가장 이른 취득일(1990. 5. 7.)의 필지에 대해서만 유예기간 경과를 계산했다. 1992. 2. 12. 취득 필지는 1993 사업연도 시작 전에 1년이 지나지 않아 이 계산으로는 덮이지 않는다. 정당한 사유 배척은 목표에 넣지 않았다.",
+   "note": "17필지의 취득일이 다르다. 가장 이른 취득일(1990. 5. 7.)의 필지에 대해서만 유예기간 경과를 계산했다. 1992. 2. 12. 취득 필지는 1993 사업연도 시작 전에 1년이 지나지 않아 이 계산으로는 덮이지 않는다. 정당한 사유 배척은 목표에 넣지 않았다. 판단 전제 a1(원심 s9)은 s14가 수긍했다.",
    "same_case_doctrine": [
     "settlement_acquisition"
    ],
