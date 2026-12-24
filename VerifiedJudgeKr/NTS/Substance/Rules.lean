@@ -31,6 +31,10 @@ structure World where
   registeredCEO : List Actor := []       -- 법인등기부상 대표이사
   bonusShareFromRetained : Bool := false  -- 이익잉여금 자본전입으로 무상주가 배정되었다
   allottedProRata : Bool := false         -- 무상주가 명의수탁 주식 수에 비례해 배정되었다
+  familyRegisteredPct : Option Nat := none  -- 주주명부상 본인·특수관계인 명의 지분율(%)
+  nomineeTitledPct : Option Nat := none     -- 명의를 빌려준 사람 앞으로 된 지분율(%)
+  reacquiredPct : Option Nat := none        -- 다시 과점주주가 된 때의 지분율(%)
+  earlierDate : Option Date := none          -- 먼저 과점주주가 된 날
   -- 평가적 원시 술어
   holderIncapable : Prop                  -- 명의자가 지배·관리할 능력이 없다
   behindControls : Prop                   -- 배후자가 지배권 등으로 실질적으로 지배·관리한다
@@ -58,5 +62,12 @@ def EstimatedBonusToCEO (w : World) : Prop := w.estimatedAssessment = true ∧ .
     "특별한 사정이 없는 한"의 예외는 본문 요건에 넣지 않았다(이 판결에서 다툼이 아니다). -/
 def BonusShareNotDeemedGift (w : World) : Prop :=
   w.nameAgreement = true ∧ w.bonusShareFromRetained = true ∧ w.allottedProRata = true
+
+/-- 구 지방세법(2007. 12. 31. 법률 제8835호 개정 전) §105⑥, 시행령 §78③: 과점주주에서 벗어났다가 5년 안에 다시 과점주주가 되면 지분율이
+    이전보다 늘어난 분만 과세한다. 늘지 않으면 과세 대상이 없다.
+    [법리] 2011두26046: 지분율은 주주명부가 아니라 주주권을 실질적으로 행사하는 주식으로 센다(`behindControls`: 명의주식의 권리를 실제 소유자가 행사). -/
+def NoOligopolyIncrease (w : World) : Prop :=
+  w.behindControls ∧ ∃ reg nom after d0 d1, w.familyRegisteredPct = some reg ∧ w.nomineeTitledPct = some nom ∧
+    w.reacquiredPct = some after ∧ w.earlierDate = some d0 ∧ w.date = some d1 ∧ d1 < d0 + 50000 ∧ after ≤ reg + nom
 
 end VJK.NTS.Substance

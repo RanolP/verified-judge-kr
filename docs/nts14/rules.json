@@ -12,7 +12,8 @@
    "EstimatedBonusToCEO w"
   ],
   "unlawful": [
-   "BonusShareNotDeemedGift w"
+   "BonusShareNotDeemedGift w",
+   "NoOligopolyIncrease w"
   ],
   "undetermined": []
  },
@@ -36,7 +37,8 @@
   "ControlDoctrine",
   "PatentIncomeToIndividual",
   "EstimatedBonusToCEO",
-  "BonusShareNotDeemedGift"
+  "BonusShareNotDeemedGift",
+  "NoOligopolyIncrease"
  ],
  "doctrines": {
   "control": {
@@ -68,6 +70,12 @@
    "sources": [
     "2009두21352"
    ]
+  },
+  "oligopoly_real": {
+   "text": "과점주주 지분율은 주주권을 실질적으로 행사하는 주식으로 센다",
+   "sources": [
+    "2011두26046"
+   ]
   }
  },
  "statutes": [
@@ -75,6 +83,12 @@
    "law": "국세기본법",
    "article": "제14조",
    "path": "data/statutes/국세기본법/법률/제14조/index.tsv"
+  },
+  {
+   "law": "지방세법 시행령",
+   "article": "제78조 제3항",
+   "path": "legalize-kr kr/지방세법/시행령.md",
+   "note": "2010. 1. 1. 대통령령 제21975호 개정 전"
   }
  ]
 }
