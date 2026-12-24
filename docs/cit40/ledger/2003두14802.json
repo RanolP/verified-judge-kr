@@ -226,6 +226,13 @@
      "src": "s8",
      "quote": "위 리스계약에 기하여 발생한",
      "prop": "w.item = .claim"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "회사정리개시결정일(1997. 8. 27.)부터 1998. 3. 31.까지의 운용리스료",
+     "prop": "∃ d, w.claimDate = some d ∧ 19970827 ≤ d ∧ d ≤ 19980331",
+     "note": "리스료 채권이 결산일 당시 이미 발생했다는 s15에서 받아들여졌다."
     }
    ],
    "assessments": [],
@@ -235,8 +242,8 @@
     "quote": "법리를 오해하여 판결에 영향을 미친 위법이 있다"
    },
    "unproved_kind": "no_facts",
-   "unproved_reason": "리스료가 성숙·확정되었다는 결론 외에, 권리 행사에 법률상 제한이 없다는 판단이나 약정 지급일이 없다. 처분이 어느 방향이었는지도 적혀 있지 않다.",
-   "model": "yStart := some 19970401\nyEnd := some 19980331\nitem := .claim",
+   "unproved_reason": "채권 발생(1997. 8. 27.~1998. 3. 31.)은 있으나, 권리 행사에 법률상 제한이 없다는 판단(회사정리절차 중이다)과 약정 지급일이 없다. 처분이 어느 방향이었는지도 적혀 있지 않다.",
+   "model": "yStart := some 19970401\nyEnd := some 19980331\nitem := .claim\nclaimDate := some 19980331",
    "same_case_doctrine": []
   }
  ]

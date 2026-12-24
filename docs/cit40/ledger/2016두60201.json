@@ -228,14 +228,7 @@
      "prop": "∃ d, w.cancelled = some d"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "분양계약은 수분양자들의 잔금 미지급 등으로 인하여",
-     "prop": "w.unrealized"
-    }
-   ],
+   "assessments": [],
    "status": "unproved",
    "conclusion": {
     "src": "s34",

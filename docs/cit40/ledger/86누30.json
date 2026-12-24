@@ -112,21 +112,11 @@
      "prop": "w.litigationFinal = some 19830913"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "위 임대료 지급을 거절하여 온",
-     "prop": "w.disputeReasonable"
-    }
-   ],
+   "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "처분이 임대료를 산입한 각 사업연도의 기간이 판결문에 없다.",
-   "partial": {
-    "goal": "Ref w 19830913",
-    "proof": "exact Ref.disputed _ hf.f2 ha.a1"
-   },
+   "unproved_reason": "처분이 임대료를 산입한 각 사업연도의 기간이 판결문에 없다. 분쟁이 명백히 부당하지 않다는 판단 구절도 없어, 확정판결일(1983. 9. 13.)이 귀속 기준일이라는 부분 결론도 내지 않는다.",
+   "partial": null,
    "doctrines_used": [
     "disputedClaim"
    ],

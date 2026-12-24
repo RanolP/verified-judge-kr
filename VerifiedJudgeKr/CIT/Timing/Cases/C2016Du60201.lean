@@ -34,11 +34,6 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "2011 사업연도에 약 17%, 2012 사업연도에 약 6%, 2013 사업연도에 약 11%가 해제되었다" -/
   f3 : ∃ d, w.cancelled = some d
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "분양계약은 수분양자들의 잔금 미지급 등으로 인하여" -/
-  a1 : w.unrealized
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
@@ -46,8 +41,8 @@ def model : World :=
     item := .progress
     cancelled := some 20120101 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
