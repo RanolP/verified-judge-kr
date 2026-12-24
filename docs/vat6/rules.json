@@ -9,7 +9,6 @@
  "goals": {
   "supply": [
    "Supplied w",
-   "Supplied w ∧ ¬ BusinessTransfer w",
    "Supplied w ∧ NotBusinessTransfer w",
    "Supplied w ∧ OpenAtSupply w",
    "Supplied w ∧ CausedBeforeClosure w",
