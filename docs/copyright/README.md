@@ -54,7 +54,7 @@ Lean 코드는 `VerifiedJudgeKr/Copyright/`에 있다.
 
 ## 새 대장 (2026-12-25)
 
-위의 설명은 옛 모형(`Infringement.lean` 등)의 것이다. 새 대장은 `docs/copyright/ledger/`(판결 130건, 쟁점 215개,
-`issues.json`과 같은 범위), 규칙은 `VerifiedJudgeKr/Copyright/Rules.lean`(namespace `VJK.Copyright.Ledger`)과
+위의 설명은 옛 모형(`Infringement.lean` 등)의 것이다. 새 대장은 `docs/copyright/ledger/`(판결 148건, 쟁점 240개:
+`issues.json`의 130건 215쟁점과, 빠져 있던 18건 25쟁점을 담은 `issues_added.json`), 규칙은 `VerifiedJudgeKr/Copyright/Rules.lean`(namespace `VJK.Copyright.Ledger`)과
 `rules.json`, 판결별 Lean은 `VerifiedJudgeKr/Copyright/Cases/`에 있다. 설계와 사람이 정할 것은 `rules_notes.md`,
 규칙 공백은 `ledger_gaps.txt`를 본다. 다른 에이전트나 사람의 독립 검토는 아직 받지 않았다.
