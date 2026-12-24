@@ -245,8 +245,8 @@
      "name": "f2",
      "src": "s10",
      "quote": "2011. 5. 31. 2010년 귀속 종합소득세 255,759,660원, 2012. 7. 2. 2011년 귀속 종합소득세 260,227,350원을 각 신고·납부하면서",
-     "prop": "w.payment = .periods [⟨313746970, 36844222 + 92681642, 255759660⟩, ⟨272348870, 34108179 + 67699799, 260227350⟩]",
-     "note": "고지세액과 그 안의 가산세는 s13"
+     "prop": "w.payment = .periods [⟨313746970 - (36844222 + 92681642), 0, 255759660⟩, ⟨272348870 - (34108179 + 67699799), 0, 260227350⟩]",
+     "note": "고지세액과 그 안의 가산세는 s13. computed는 고지세액에서 가산세를 뺀 본세. 원고 명의 납부를 원고의 납부로 보는 것은 s31·s32"
     }
    ],
    "assessments": [],
@@ -257,7 +257,7 @@
     "src": "s32",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "model": "kind := some .unpaid\npayment := .periods [⟨313746970, 36844222 + 92681642, 255759660⟩, ⟨272348870, 34108179 + 67699799, 260227350⟩]",
+   "model": "kind := some .unpaid\npayment := .periods [⟨313746970 - (36844222 + 92681642), 0, 255759660⟩, ⟨272348870 - (34108179 + 67699799), 0, 260227350⟩]",
    "status": "proved",
    "goal": "¬ Lawful w",
    "proof": "intro h\nhave b : UnpaidBreach w := by simpa only [Imposable, hf.f1] using h.1.1\nsimp only [UnpaidBreach, hf.f2] at b\nobtain ⟨p, hp, hlt⟩ := b\nsimp at hp\nrcases hp with rfl | rfl <;> exact absurd hlt (by decide)",

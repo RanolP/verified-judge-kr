@@ -270,20 +270,16 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "reportDutyAbolished"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s32",
     "quote": "지급보고서 제출의무가 면제되어 가산세를 부과할 수 없는 부분에 해당한다"
    },
    "model": "kind := some .paymentReport",
-   "status": "proved",
-   "goal": "∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d",
-   "proof": "intro d hd h\nexact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h.2 hd)",
-   "same_case_doctrine": [
-    "reportDutyAbolished"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "1977. 7. 1. 이후에 생긴 지급보고서 불이행이 있다는 것(지급 확정일·해당 세액)을 적은 사실 문장이 없고, 원심에 가려 보라고 했다. 앞선 목표 \"∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d\"는 세계의 사실과 상관없이 참인 항진명제여서 증명으로 세지 않는다."
   },
   {
    "id": "79누289-3",

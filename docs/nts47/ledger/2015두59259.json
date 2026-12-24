@@ -111,15 +111,17 @@
      "src": "s10",
      "quote": "상속세 및 증여세법 제60조 제3항 등에 따른 보충적 평가방법을 적용하여 이 사건 상표권 가액을 4,630,270,873원으로 평가한 후",
      "prop": "w.supplementaryValuationDiff = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s10",
-     "quote": "원고들은 2011. 2. 9. 피상속인의 소외 회사에 대한 영업권 등 양도대금 채권을 상속재산인 미수금 채권에 포함시켜 상속세를 신고한 사실",
-     "prop": "w.saleProceedsReported = some true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "원고들은 영업권 등 양도대금 채권을 상속재산에 포함시켜 신고함으로써 피상속인이 소외 회사에 이 사건 상표권을 양도한 사실을 신고하였고",
+     "prop": "w.assetDeemedReported",
+     "note": "대금채권 신고(s10)를 상표권 양도 사실의 신고로 본 판단"
+    }
+   ],
    "doctrines_used": [
     "valuationException"
    ],
@@ -127,10 +129,10 @@
     "src": "s12",
     "quote": "과소신고가산세의 예외사유에 관한 법리를 오해하여"
    },
-   "model": "kind := some .underReport\ninheritanceOrGift := some true\nsupplementaryValuationDiff := some true\nsaleProceedsReported := some true",
+   "model": "kind := some .underReport\ninheritanceOrGift := some true\nsupplementaryValuationDiff := some true\nassetDeemedReported := True",
    "status": "proved",
    "goal": "¬ Lawful w",
-   "proof": "intro h\nexact h.2.2.2.2 hf.f1 ⟨hf.f2, hf.f3, Or.inr hf.f4⟩",
+   "proof": "intro h\nexact h.2.2.2.2 hf.f1 ⟨hf.f2, hf.f3, ha.a1⟩",
    "same_case_doctrine": [
     "valuationException"
    ]

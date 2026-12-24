@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: valuationException
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 과소신고가산세를 원고들에게 부과한 사실" -/
   f1 : w.kind = some .underReport
@@ -33,12 +33,15 @@ structure Findings (w : World) : Prop where
   f2 : w.inheritanceOrGift = some true
   /-- [s10] 원문: "상속세 및 증여세법 제60조 제3항 등에 따른 보충적 평가방법을 적용하여 이 사건 상표권 가액을 4,630,270,873원으로 평가한 후" -/
   f3 : w.supplementaryValuationDiff = some true
-  /-- [s10] 원문: "원고들은 2011. 2. 9. 피상속인의 소외 회사에 대한 영업권 등 양도대금 채권을 상속재산인 미수금 채권에 포함시켜 상속세를 신고한 사실" -/
-  f4 : w.saleProceedsReported = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "원고들은 영업권 등 양도대금 채권을 상속재산에 포함시켜 신고함으로써 피상속인이 소외 회사에 이 사건 상표권을 양도한 사실을 신고하였고" -/
+  a1 : w.assetDeemedReported
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
   intro h
-  exact h.2.2.2.2 hf.f1 ⟨hf.f2, hf.f3, Or.inr hf.f4⟩
+  exact h.2.2.2.2 hf.f1 ⟨hf.f2, hf.f3, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +51,10 @@ def model : World :=
     kind := some .underReport
     inheritanceOrGift := some true
     supplementaryValuationDiff := some true
-    saleProceedsReported := some true }
+    assetDeemedReported := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -68,7 +68,7 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "납부불성실가산세" -/
   f1 : w.kind = some .unpaid
   /-- [s10] 원문: "2011. 5. 31. 2010년 귀속 종합소득세 255,759,660원, 2012. 7. 2. 2011년 귀속 종합소득세 260,227,350원을 각 신고·납부하면서" -/
-  f2 : w.payment = .periods [⟨313746970, 36844222 + 92681642, 255759660⟩, ⟨272348870, 34108179 + 67699799, 260227350⟩]
+  f2 : w.payment = .periods [⟨313746970 - (36844222 + 92681642), 0, 255759660⟩, ⟨272348870 - (34108179 + 67699799), 0, 260227350⟩]
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
@@ -84,7 +84,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
 def model : World :=
   { World.base with
     kind := some .unpaid
-    payment := .periods [⟨313746970, 36844222 + 92681642, 255759660⟩, ⟨272348870, 34108179 + 67699799, 260227350⟩] }
+    payment := .periods [⟨313746970 - (36844222 + 92681642), 0, 255759660⟩, ⟨272348870 - (34108179 + 67699799), 0, 260227350⟩] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

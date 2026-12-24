@@ -20,8 +20,7 @@
    "¬ Lawful w",
    "¬ HeavyLawful w",
    "¬ SecondaryLiable w",
-   "¬ MethodCorrect w",
-   "∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d"
+   "¬ MethodCorrect w"
   ],
   "undetermined": []
  },
@@ -33,8 +32,7 @@
   "NoFilingAmount w 41587371",
   "SurvivesExemption w",
   "¬ HeavyLawful w",
-  "¬ SecondaryLiable w",
-  "∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d"
+  "¬ SecondaryLiable w"
  ],
  "conclusion_ko": {
   "lawful": "적법",
@@ -43,6 +41,7 @@
  },
  "whole_text_fields": [],
  "evaluative": [
+  "assetDeemedReported",
   "justified",
   "baseTaxAbsent",
   "noticeDefectCured",
@@ -128,7 +127,7 @@
    ]
   },
   "valuationException": {
-   "text": "재산을 상속재산에 포함해 신고했으면 평가방법 차이로 적게 된 부분은 과소신고가산세 예외사유다",
+   "text": "평가방법 차이 예외에서, 상속인이 일단 상속재산으로 신고했으면 적게 신고되었어도 예외사유가 아니라고 섣불리 단정하지 않는다",
    "sources": [
     "2015두59259"
    ]
@@ -180,18 +179,6 @@
    "text": "신고불성실가산세의 바탕은 감면세액을 빼기 전 산출세액이다",
    "sources": [
     "95누14602"
-   ]
-  },
-  "nonFilingPenalty": {
-   "text": "신고·납부를 하지 않은 데에 따른 가산세는 그 의무 위반만으로 부과한다",
-   "sources": [
-    "96누6745"
-   ]
-  },
-  "reportDutyAbolished": {
-   "text": "지급보고서 제출의무가 면제된 뒤에 생긴 불이행에는 가산세를 부과할 수 없다",
-   "sources": [
-    "79누289"
    ]
   },
   "secondTierFixed": {
@@ -352,6 +339,24 @@
    "공포번호": "11124",
    "공포일자": "2011-12-31",
    "sha256": "28eaf1d26d079c8362aed18f7f06706cc6a41a33d47c065c0801e7873769f69b"
+  },
+  {
+   "path": "kr/소득세법/법률.md",
+   "article": "121① (신고불성실가산세)",
+   "as_of": "1992-01-01",
+   "commit": "696974e1dca",
+   "공포번호": "04281",
+   "공포일자": "1990-12-31",
+   "sha256": "fe015d5470abcd7d558d28e546bf602f79f3bc804195ec7a77f1c237ddbb3eeb"
+  },
+  {
+   "path": "kr/국세기본법/법률.md",
+   "article": "41 (개정 후: 확정 요건이 있는 판, 대조용)",
+   "as_of": "1994-06-01",
+   "commit": "a1300ee2f81",
+   "공포번호": "04743",
+   "공포일자": "1994-03-24",
+   "sha256": "e773f7c55414e54daae235465363aed05de2c4acc4e21f955f91b0862593d17a"
   }
  ]
 }

@@ -35,19 +35,13 @@ namespace I2
 법원의 결론: 위법
 [s32] 원문: "지급보고서 제출의무가 면제되어 가산세를 부과할 수 없는 부분에 해당한다"
 
-이 판결이 스스로 세운 법리로 증명함: reportDutyAbolished
+**미증명** (no_facts): 1977. 7. 1. 이후에 생긴 지급보고서 불이행이 있다는 것(지급 확정일·해당 세액)을 적은 사실 문장이 없고, 원심에 가려 보라고 했다. 앞선 목표 "∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d"는 세계의 사실과 상관없이 참인 항진명제여서 증명으로 세지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "지급보고서 미제출 가산세금" -/
   f1 : w.kind = some .paymentReport
-
-theorem holding (w : World) (hf : Findings w) : ∀ d, 19770701 ≤ d → ¬ ReportPenaltyAt w d := by
-  intro d hd h
-  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h.2 hd)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

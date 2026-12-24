@@ -28,7 +28,8 @@ inductive Kind
   | paymentReport
   deriving DecidableEq
 
-/-- 납부가산세의 과세기간 하나: 산출세액, 공제되는 세액, 낸 세액. -/
+/-- 납부가산세의 과세기간 하나: 산출세액(가산세를 뺀 본세), 거기서 공제되는 세액, 낸 세액.
+고지세액에 가산세가 섞여 있으면 `computed`에 가산세를 뺀 값을 적는다. -/
 structure Period where
   computed : Won
   deducted : Won
@@ -87,10 +88,6 @@ structure World where
   inheritanceOrGift : Option Bool
   /-- 과세관청이 상증법 제60조②③·제66조의 평가방법으로 평가한 차액을 과세표준에 더했다 -/
   supplementaryValuationDiff : Option Bool
-  /-- 그 재산을 상속·증여재산으로 신고했다 -/
-  assetReported : Option Bool
-  /-- 피상속인이 그 재산을 넘기고 받을 대금채권을 상속재산에 넣어 신고했다 -/
-  saleProceedsReported : Option Bool
   -- 고지
   /-- 납세고지서에 가산세가 종류별 구분과 산출근거 없이 합계액만 적혔다 -/
   noticeTotalOnly : Option Bool
@@ -118,6 +115,9 @@ structure World where
   -- 부과제척기간: 가산세가 바탕 본세와 같은 세목·과세기간의 것이다
   penaltyOnSameBase : Option Bool
   -- 평가적 판단
+  /-- 과세관청이 평가해 더한 그 재산(또는 그 처분 사실)을 상속·증여재산으로 일단 신고한 것으로 인정된다.
+  재산을 있는 그대로 신고하지 않은 때(대금채권으로 넣은 때 등)에도 그런지는 법원의 판단이다. -/
+  assetDeemedReported : Prop
   /-- 의무를 다하지 못한 데에 정당한 사유가 있다 -/
   justified : Prop
   /-- 신고·납부할 본세의 납세의무(부족액)가 없다 -/
@@ -151,8 +151,6 @@ def World.base : World where
   baseCancelled := none
   inheritanceOrGift := none
   supplementaryValuationDiff := none
-  assetReported := none
-  saleProceedsReported := none
   noticeTotalOnly := none
   splitFormula := none
   nomineeUse := none
@@ -164,6 +162,7 @@ def World.base : World where
   computedTax := none
   penaltyNotifiedAfterTransfer := none
   penaltyOnSameBase := none
+  assetDeemedReported := False
   justified := False
   baseTaxAbsent := False
   noticeDefectCured := False
@@ -199,9 +198,7 @@ def PriorGiftOmitted (w : World) (current : Date) : Prop :=
 /-- 국세기본법 시행령 제27조의2②2다목(2009-02-06 대통령령 제21316호~2012 개정 전): 상속·증여재산을 신고했는데 평가방법 차이로 적게 된 과표.
 과소신고가산세만의 예외다. -/
 def ValuationException (w : World) : Prop :=
-  w.inheritanceOrGift = some true ∧ w.supplementaryValuationDiff = some true ∧
-    -- 2015두59259: 대금채권으로 신고한 것도 "일단 상속재산으로 신고"한 것으로 본다.
-    (w.assetReported = some true ∨ w.saleProceedsReported = some true)
+  w.inheritanceOrGift = some true ∧ w.supplementaryValuationDiff = some true ∧ w.assetDeemedReported
 
 def UnderBreach (w : World) : Prop :=
   w.shortReported = some true ∨ w.lawAddedAmountOmitted = some true ∨
@@ -261,18 +258,20 @@ def HeavyLawful (w : World) : Prop :=
 def SurvivesExemption (w : World) : Prop :=
   w.baseExempted = some true ∧ Imposable w
 
-/-- 구 소득세법 제121조①: 무신고이면 산출세액(세액감면 전)의 100분의 10. -/
+/-- 구 소득세법 제121조①(1990-12-31 법률 제4281호 판): 산출세액(세액감면 전)에 신고하지 않은 소득의 비율을
+곱한 금액의 100분의 10. 여기서는 소득 전부를 신고하지 않은 때(비율 1)만 계산한다. -/
 def NoFilingAmount (w : World) (a : Won) : Prop :=
   w.filing = .missed ∧ ∃ t, w.computedTax = some t ∧ a = t * 10 / 100
 
-/-- 지급보고서 제출 불성실 가산세. 부가가치세 시행에 따른 세법조정 임시조치법 제4조는
-1977-07-01부터 제출의무를 면제한다(그 전 발생분은 부칙 제3조에 따라 종전 예). `d`는 의무 발생일. -/
+/-- 지급보고서 제출 불성실 가산세. 79누289에 따르면 부가가치세 실시에 따른 세법조정 임시조치법 제4조가
+1977-07-01부터 제출의무를 면제했다(그 전 발생분은 부칙 제3조에 따라 종전 예). `d`는 의무 발생일.
+법령 원문은 확인하지 못했다. 의무 발생일이 판결문에 없어 이 술어를 쓰는 증명은 없다. -/
 def ReportPenaltyAt (w : World) (d : Date) : Prop :=
   w.kind = some .paymentReport ∧ d < 19770701
 
 /-- 구 국세기본법 제41조의 사업양수인 제2차 납세의무. 납부(불성실)가산세는 부과·고지로 확정되므로
-양도 뒤에 고지된 것에는 미치지 않는다(95누15704의 법리. "양도 전 확정" 요건의 조문 근거는 1993년 판
-법률 제41조·시행령 제22·23조에서 찾지 못했다). -/
+양도 뒤에 고지된 것에는 미치지 않는다(95누15704의 법리). "양도일 이전에 확정된" 국세라는 문구는
+1993-12-31 법률 제4672호로 개정된 뒤의 제41조①에 있고, 이 사건에 적용된 개정 전 법률·시행령 제22·23조에는 없다. -/
 def SecondaryLiable (w : World) : Prop := w.penaltyNotifiedAfterTransfer = some false
 
 /-- 본세에 부정행위의 10년 제척기간이 적용되면 그 가산세에도 10년이 적용된다. -/
