@@ -140,10 +140,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s11",
-     "quote": "영상저작물을 업로드하여",
+     "src": "s12",
+     "quote": "공중송신권 침해행위가 계속되는 중에",
      "prop": "w.principalInfringementOngoing",
-     "note": "허락 없음은 같은 문장, 계속 중이었다는 점은 [s12]."
+     "note": "허락 없는 업로드 사실은 s11."
     },
     {
      "name": "f2",

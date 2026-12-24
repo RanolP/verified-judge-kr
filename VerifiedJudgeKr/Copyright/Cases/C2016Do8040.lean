@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "영상저작물을 업로드하여" -/
+  /-- [s12] 원문: "공중송신권 침해행위가 계속되는 중에" -/
   f1 : w.principalInfringementOngoing
   /-- [s12] 원문: "공중송신권 침해행위가 계속되는 중에 그러한 범행을 알면서도" -/
   f2 : w.knewInfringementWhileLinking

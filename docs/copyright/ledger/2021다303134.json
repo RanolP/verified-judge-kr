@@ -163,33 +163,17 @@
      "prop": "w.soldProductKeys"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s17",
-     "quote": "제품키의 양도가능성",
-     "prop": "w.workUndisputed",
-     "note": "프로그램의 저작물성은 다투어지지 않았다. 상고이유는 계약 해석과 라이선스 이전이다."
-    },
-    {
-     "name": "a2",
-     "src": "s10",
-     "quote": "저작권자로부터 저작물의 이용을 허락받지 못한 사람",
-     "prop": "w.holderUndisputed",
-     "note": "피고의 권리 귀속은 다투어지지 않았다."
-    }
-   ],
-   "model": "usersBoughtOnlyKeys := True\nusersDownloadedProgram := True\nsoldProductKeys := True\nworkUndisputed := True\nholderUndisputed := True",
-   "status": "proved",
-   "goal": "Infringes w ∧ Facilitates w",
-   "proof": "exact ⟨⟨.undisputed ha.a1, .undisputed ha.a2, .downloadedProgram hf.f2, .keyOnly hf.f1⟩, .productKeySale hf.f3⟩",
-   "doctrines_used": [
-    "key_is_not_license"
-   ],
-   "note": "이용자의 침해와 제품키 판매의 방조를 함께 보인다. s10·s11의 법리를 이 판결에서 가져왔다(자기 법리). 사용권 계약 해석(s13)은 전제로 받지 않았다.",
-   "same_case_doctrine": [
-    "key_is_not_license"
-   ]
+   "model": "usersBoughtOnlyKeys := True\nusersDownloadedProgram := True\nsoldProductKeys := True",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 제품키만 산 사람의 복제가 허락 범위 안인지(사용권 계약 해석, 라이선스 이전)이다. 제46조의 양도 제한(s10)만으로는 계약이 키 구입을 허락으로 보는지 정할 수 없고, s13의 \"사용권 계약에 따라 허용되지 않는다\"와 s15는 그 해석 자체다.",
+   "doctrines_used": [],
+   "partial": {
+    "goal": "Uses w ∧ Facilitates w",
+    "proof": "exact ⟨.downloadedProgram hf.f2, .productKeySale hf.f3⟩"
+   },
+   "note": "partial은 복제와 제품키 판매에 의한 조장까지만 보인다. 허락 없음은 증명하지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }

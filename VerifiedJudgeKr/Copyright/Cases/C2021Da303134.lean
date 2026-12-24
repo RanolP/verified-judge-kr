@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s17] 원문: "원심판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: key_is_not_license
+**미증명** (rule_gap): 다툼은 제품키만 산 사람의 복제가 허락 범위 안인지(사용권 계약 해석, 라이선스 이전)이다. 제46조의 양도 제한(s10)만으로는 계약이 키 구입을 허락으로 보는지 정할 수 없고, s13의 "사용권 계약에 따라 허용되지 않는다"와 s15는 그 해석 자체다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,29 +34,21 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "제품키를 판매한 원고의 행위" -/
   f3 : w.soldProductKeys
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s17] 원문: "제품키의 양도가능성" -/
-  a1 : w.workUndisputed
-  /-- [s10] 원문: "저작권자로부터 저작물의 이용을 허락받지 못한 사람" -/
-  a2 : w.holderUndisputed
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Uses w ∧ Facilitates w := by
+  exact ⟨.downloadedProgram hf.f2, .productKeySale hf.f3⟩
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ Facilitates w := by
-  exact ⟨⟨.undisputed ha.a1, .undisputed ha.a2, .downloadedProgram hf.f2, .keyOnly hf.f1⟩, .productKeySale hf.f3⟩
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     usersBoughtOnlyKeys := True
     usersDownloadedProgram := True
-    soldProductKeys := True
-    workUndisputed := True
-    holderUndisputed := True }
+    soldProductKeys := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

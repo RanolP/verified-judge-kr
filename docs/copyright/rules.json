@@ -13,7 +13,6 @@
    "Infringes w ∧ CanAssert w",
    "Infringes w ∧ TemporaryCopyExemptionInapplicable w",
    "Infringes w ∧ NotExhausted w",
-   "Infringes w ∧ Facilitates w",
    "Infringes w ∧ RecordExemptionInapplicable w"
   ],
   "noInfringe": [
@@ -502,12 +501,6 @@
    "text": "공표에 동의한 것으로 추정되면 동의를 철회할 수 없다",
    "sources": [
     "99마7466"
-   ]
-  },
-  "key_is_not_license": {
-   "text": "라이선스 없이 제품키만으로는 이용권이 생기지 않고, 그 키의 배포는 방조가 될 수 있다",
-   "sources": [
-    "2021다303134"
    ]
   },
   "record_for_sale_meaning": {

@@ -503,8 +503,6 @@ inductive Unpermitted (w : World) : Prop
   | circumvented : w.licensePremisedOnProtection → w.usedCircumventionDevice → Unpermitted w
   /-- 허락받은 범위(최대 동시사용자 수)를 넘는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916). -/
   | beyondCount : w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess → Unpermitted w
-  /-- 이용허락에 의한 이용권은 저작재산권자의 동의 없이 양도할 수 없다(제46조). 제품키만 산 사람은 허락이 없다. -/
-  | keyOnly : w.usersBoughtOnlyKeys → Unpermitted w
 
 /-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
 
