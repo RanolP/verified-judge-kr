@@ -190,9 +190,9 @@
      "prop": "w.issuedBelowValue"
     }
    ],
-   "status": "proved",
-   "goal": "DirectLowAllot w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "쟁점은 주식양도·유상증자·합병의 형식을 재구성할 수 있는지(실질과세), 발행규정상 발행가액이 시가인지, 보호예수 후 저가 양도에도 이익이 있는지다. 원자 사실에서 끌어내는 규칙이 없고, 배정 사실과 저가 판단을 다시 묶는 것은 결론의 반복이라 증명으로 세지 않는다.",
    "model": "basis := some .capIncrease\nthirdPartyAllot := true\nissuedBelowValue := True",
    "same_case_doctrine": []
   }

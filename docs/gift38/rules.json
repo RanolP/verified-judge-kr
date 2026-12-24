@@ -12,9 +12,7 @@
    "SpecificCorpObject w",
    "SpecificLossCorp w",
    "ListingNewShare w",
-   "DirectLowAllot w",
-   "CauseAbsent w",
-   "PaymentDateBase w",
+   "NotExemptOffering w",
    "¬ JudgmentDefeatsTax w"
   ],
   "unlawful": [
@@ -26,15 +24,12 @@
  },
  "weak_goals": [
   "SpecificCorpObject w",
-  "DirectLowAllot w",
-  "CauseAbsent w",
+  "NotExemptOffering w",
   "ListingNewShare w",
   "SpecificLossCorp w",
   "SpecificLossCorp w",
   "ListingNewShare w",
-  "DirectLowAllot w",
-  "CauseAbsent w",
-  "PaymentDateBase w",
+  "NotExemptOffering w",
   "¬ JudgmentDefeatsTax w",
   "NegativePartExcluded w"
  ],
@@ -45,6 +40,7 @@
  },
  "whole_text_fields": [],
  "evaluative": [
+  "outsideSpecificCorp",
   "issuedBelowValue",
   "justCause",
   "objectivelyAbnormal",
@@ -61,7 +57,6 @@
   "CalcOk",
   "GainExists",
   "BeforeValueOk",
-  "PaymentDateBase",
   "JudgmentDefeatsTax",
   "LossCorp",
   "LossCorpOk",
@@ -71,11 +66,11 @@
   "ExchangeFormOk",
   "ReorgFormOk",
   "GeneralClauseOk",
+  "ServiceNotLoan",
+  "NotExemptOffering",
   "ListingOriginOk",
   "ListingNewShare",
-  "DirectLowAllot",
   "CauseOk",
-  "CauseAbsent",
   "VoidDecree",
   "DecreeOk",
   "SpecificCorpObject",
@@ -114,14 +109,6 @@
    "text": "증자 전 1주당 평가가액은 증자 전 시점을 기준으로 하며 증자 후 매매거래가액을 쓸 수 없다",
    "sources": [
     "2007두5110"
-   ]
-  },
-  "payment_date": {
-   "text": "신주 가액의 평가 기준일은 주금납입일(증자 전 가액은 그 전날까지의 기간)이다",
-   "sources": [
-    "2007두7949",
-    "2013두22437",
-    "2014두14976"
    ]
   },
   "sham_judgment": {
@@ -175,7 +162,8 @@
    "sources": [
     "2013두13266",
     "2013두15224",
-    "2013두25177"
+    "2013두25177",
+    "2014두5392"
    ]
   },
   "listing_origin": {
@@ -193,10 +181,16 @@
     "2020두52405"
    ]
   },
-  "cause_burden": {
-   "text": "합리적 경제인이라면 그 조건으로 거래하지 않았을 객관적 사정이 증명되면, 특별한 사정이 증명되지 않는 한 정당한 사유가 없다",
+  "loan_not_service": {
+   "text": "금전 무상대여의 이자 상당 이익은 제42조 제1항 제2호의 용역 무상제공 이익이 아니고, 특수관계 없는 자 간에는 제2조 제3항으로도 과세할 수 없다",
    "sources": [
-    "2013두24495"
+    "2014두37924"
+   ]
+  },
+  "discount_over_limit": {
+   "text": "주주배정 증자의 실권주를 발행규정 제한보다 높은 할인율로 제3자에게 배정하면 모집방법 배정 비과세에 해당하지 않는다",
+   "sources": [
+    "2014두14976"
    ]
   },
   "intent_irrelevant": {

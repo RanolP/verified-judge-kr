@@ -153,9 +153,7 @@
    "old_expect": "lawful",
    "old_note": "원심은 주가 변동성, 신주인수권증권 비상장 등을 들어 정당한 사유가 있다고 보아 처분이 위법하다고 하였으나, 대법원은 양도인들이 직접 행사해 단기간에 이익을 얻을 수 있었고 매수가격이 이론가격의 16.46%~23.07%에 불과하여 합리적 경제인이라면 그런 조건으로 거래하지 않았을 객관적 사정이 상당한 정도로 증명되었으므로 납세자가 특별한 사정을 증명하지 못",
    "court_conclusion": "lawful",
-   "doctrines_used": [
-    "cause_burden"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s20",
     "quote": "거래의 관행상 정당한 사유’가 있다고 보기 어렵고"
@@ -182,13 +180,11 @@
      "prop": "¬ w.specialCircumstance"
     }
    ],
-   "status": "proved",
-   "goal": "CauseAbsent w",
-   "proof": "exact ⟨ha.a1, ha.a2⟩",
-   "model": "basis := some .reorg\nobjectivelyAbnormal := True",
-   "same_case_doctrine": [
-    "cause_burden"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "거래의 관행상 정당한 사유는 평가적 요건이고, 원자 사실로 환원하는 일반 법리가 없다. 객관적 비정상 사정 증명과 특별한 사정 미증명이라는 법원의 판단을 전제로 받으면 결론의 반복이 된다.",
+   "model": "basis := some .reorg\nobjectivelyAbnormal := True\nspecialCircumstance := False",
+   "same_case_doctrine": []
   }
  ]
 }

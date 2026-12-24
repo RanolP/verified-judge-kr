@@ -34,8 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s33] 원문: "익금에 산입하여 2006 사업연도 법인세 1,567,990,230원을 신고·납부" -/
   f3 : w.corpTaxPaid = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Lawful w ∧ ¬ GeneralClauseOk w := by
-  refine ⟨fun h => ?_, fun h => h ⟨hf.f2, hf.f3⟩⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s33] 원문: "결손금이 없거나 결손금이 있더라도 그 한도 내에서 원고가 얻은 이익이 시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는" -/
+  a1 : w.outsideSpecificCorp
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w ∧ ¬ GeneralClauseOk w := by
+  refine ⟨fun h => ?_, fun h => h.1 ⟨hf.f2, hf.f3, ha.a1⟩⟩
   have := h.reorgForm hf.f1
   rw [hf.f2] at this
   exact Bool.noConfusion this
@@ -47,10 +52,11 @@ def model : World :=
   { World.base with
     basis := some .reorg
     assetGiftToCorp := true
-    corpTaxPaid := true }
+    corpTaxPaid := true
+    outsideSpecificCorp := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

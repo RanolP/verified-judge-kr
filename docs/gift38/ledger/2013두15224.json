@@ -251,11 +251,18 @@
      "prop": "w.corpTaxPaid = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s33",
+     "quote": "결손금이 없거나 결손금이 있더라도 그 한도 내에서 원고가 얻은 이익이 시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는",
+     "prop": "w.outsideSpecificCorp"
+    }
+   ],
    "status": "proved",
    "goal": "¬ Lawful w ∧ ¬ GeneralClauseOk w",
-   "proof": "refine ⟨fun h => ?_, fun h => h ⟨hf.f2, hf.f3⟩⟩\nhave := h.reorgForm hf.f1\nrw [hf.f2] at this\nexact Bool.noConfusion this",
-   "model": "basis := some .reorg\nassetGiftToCorp := true\ncorpTaxPaid := true",
+   "proof": "refine ⟨fun h => ?_, fun h => h.1 ⟨hf.f2, hf.f3, ha.a1⟩⟩\nhave := h.reorgForm hf.f1\nrw [hf.f2] at this\nexact Bool.noConfusion this",
+   "model": "basis := some .reorg\nassetGiftToCorp := true\ncorpTaxPaid := true\noutsideSpecificCorp := True",
    "same_case_doctrine": [
     "complete_limit",
     "gift_not_reorg"

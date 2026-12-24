@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s20] 원문: "거래의 관행상 정당한 사유’가 있다고 보기 어렵고"
 
-이 판결이 스스로 세운 법리로 증명함: cause_burden
+**미증명** (rule_gap): 거래의 관행상 정당한 사유는 평가적 요건이고, 원자 사실로 환원하는 일반 법리가 없다. 객관적 비정상 사정 증명과 특별한 사정 미증명이라는 법원의 판단을 전제로 받으면 결론의 반복이 된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -37,16 +37,12 @@ structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "그러한 특별한 사정이 존재한다는 점이 충분히 증명되었다고 보기 어렵다" -/
   a2 : ¬ w.specialCircumstance
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CauseAbsent w := by
-  exact ⟨ha.a1, ha.a2⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .reorg
-    objectivelyAbnormal := True }
+    objectivelyAbnormal := True
+    specialCircumstance := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]

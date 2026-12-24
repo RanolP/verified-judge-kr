@@ -41,6 +41,8 @@ inductive Basis
   | specificCorpDeemed
   /-- 법 제35조 저가·고가 양수도. -/
   | lowPrice
+  /-- 개별 가액산정규정 없이 법 제2조 제3항(완전포괄주의)으로 과세했다. -/
+  | general
   deriving Repr, DecidableEq
 
 /-- 과세관청이 특정법인 주주의 이익을 산정한 방식(사실). -/
@@ -121,7 +123,17 @@ structure World where
   gaveToCorp : Bool := false
   /-- 주주가 아닌 자가 발행법인으로부터 신주를 직접 배정받았다(제3자 배정). -/
   thirdPartyAllot : Bool := false
+  /-- 금전을 무상으로 빌려 준(빌린) 거래다. -/
+  moneyLoanFree : Bool := false
+  /-- 주주배정 증자에서 생긴 실권주를 제3자에게 배정했다. -/
+  forfeitedToThird : Bool := false
+  /-- 그 발행가액의 할인율(%). -/
+  discountPct : Option Nat := none
+  /-- 유가증권 발행규정이 제3자 배정에 둔 할인율 상한(%). -/
+  discountLimitPct : Option Nat := none
   -- 평가적 원시 술어
+  /-- [평가] 결손금이 없거나, 있더라도 주주가 얻은 이익이 특정법인 과세대상에 이르지 않는다. -/
+  outsideSpecificCorp : Prop := False
   /-- [평가] 신주를 시가보다 낮은 가액으로 배정받았다. -/
   issuedBelowValue : Prop := False
   /-- [평가] 거래의 관행상 정당한 사유가 있다(법 제42조 제3항). -/
@@ -181,10 +193,6 @@ def GainExists (w : World) : Prop :=
 def BeforeValueOk (w : World) : Prop :=
   w.basis = some .capIncrease → w.valBase ≠ some .afterIncreaseTrade
 
-/-- [법리: payment_date] 신주 가액의 평가 기준일은 주금납입일이다(이사회 결의일이 아니다). -/
-def PaymentDateBase (w : World) : Prop :=
-  w.basis = some .capIncrease ∧ w.valBase = some .paymentDate
-
 /-- 부존재확인 확정판결로 증자가 처음부터 없었던 것이 되어 과세를 다툴 수 있다.
 [법리: sham_judgment] 담합으로 받은 판결은 증여세 부과처분에 영향이 없다. -/
 def JudgmentDefeatsTax (w : World) : Prop :=
@@ -224,7 +232,17 @@ def ReorgFormOk (w : World) : Prop :=
 /-- 법 제2조 제3항(완전포괄주의)만으로의 과세 한계: 법인세를 부담한 법인에 대한 재산 증여로 주주가 얻은 이익에는
 과세할 수 없다. [법리: complete_limit] -/
 def GeneralClauseOk (w : World) : Prop :=
-  ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true)
+  ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true ∧ w.outsideSpecificCorp) ∧
+  ¬ (w.moneyLoanFree = true ∧ ¬ w.related)
+
+/-- 구 법 제42조 제1항 제2호의 용역 무상제공에는 금전 무상대여가 들지 않는다. [법리: loan_not_service] -/
+def ServiceNotLoan (w : World) : Prop := w.basis = some .useService → w.moneyLoanFree = false
+
+/-- [법리: discount_over_limit] 주주배정 증자의 실권주를 발행규정의 제한보다 높은 할인율로 제3자에게 배정하면,
+간주모집 요건을 갖추어도 법 제39조 괄호의 '유가증권의 모집방법'이 아니다(비과세가 아니다). -/
+def NotExemptOffering (w : World) : Prop :=
+  w.basis = some .capIncrease ∧ w.forfeitedToThird = true ∧
+    ∃ d l, w.discountPct = some d ∧ w.discountLimitPct = some l ∧ l < d
 
 /-- 법 제41조의3 제1항·제6항, 제41조의5: 설립 단계에서 인수한 주식과, 최대주주등으로부터 받은 주식·재산에
 기초하지 않고 인수한 신주는 과세대상이 아니다. [법리: listing_origin] -/
@@ -237,18 +255,9 @@ def ListingNewShare (w : World) : Prop :=
   w.basis = some .listing ∧ w.shareOrigin = some .newOnAcquired ∧ w.related ∧
     ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ l ≤ a + 50000
 
-/-- 법 제39조 제1항 제1호 다목: 주주 아닌 자가 신주를 시가보다 낮은 가액으로 직접 배정받았다.
-모집방법 배정 제외 괄호는 따로 본다. -/
-def DirectLowAllot (w : World) : Prop :=
-  w.basis = some .capIncrease ∧ w.thirdPartyAllot = true ∧ w.issuedBelowValue
-
 /-- 구 법 제42조 제3항: 특수관계가 없는 자 사이에 거래의 관행상 정당한 사유가 있으면 적용하지 않는다. -/
 def CauseOk (w : World) : Prop :=
   w.basis = some .reorg ∨ w.basis = some .useService → ¬ (¬ w.related ∧ w.justCause)
-
-/-- [법리: cause_burden] 객관적 비정상 사정이 증명되고 이를 뒤집을 특별한 사정이 증명되지 않으면
-거래의 관행상 정당한 사유가 있다고 보지 않는다. -/
-def CauseAbsent (w : World) : Prop := w.objectivelyAbnormal ∧ ¬ w.specialCircumstance
 
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
@@ -272,6 +281,8 @@ structure Lawful (w : World) : Prop where
   exchangeForm : ExchangeFormOk w
   reorgForm : ReorgFormOk w
   cause : CauseOk w
+  serviceNotLoan : ServiceNotLoan w
+  generalLimit : w.basis = some .general → GeneralClauseOk w
   listingOrigin : ListingOriginOk w
   mergerThreshold : MergerThresholdOk w
   serviceValuation : ServiceValuationOk w
