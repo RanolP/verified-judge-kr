@@ -178,16 +178,10 @@
    ],
    "assessments": [],
    "model": "funded := [.holder, .third],\noperated := [.holder, .third],\nfiledInHolderName := True,\ntaxed := some .holder",
-   "status": "proved",
-   "goal": "JointPrepaidApportioned w",
-   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f6⟩, hf.f5⟩",
-   "doctrines_used": [
-    "joint_prepaid"
-   ],
-   "note": "같은 사건 법리(s9)로 증명. 법리의 \"특단의 사정\" 예외는 규칙에 없다.",
-   "same_case_doctrine": [
-    "joint_prepaid"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "공동사업의 신고·납부를 한 사람 이름으로 한 경우 기납부세액을 지분대로 나눠 공제한다는 조문이나 일반 법리가 없다. s9는 이 사건의 확정 사실과 세액을 넣은 적용·결론 문장이라 법리로 받으면 결론을 그대로 받는 것이다.",
+   "same_case_doctrine": []
   }
  ]
 }

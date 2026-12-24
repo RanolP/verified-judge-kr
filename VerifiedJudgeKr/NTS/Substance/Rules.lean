@@ -111,14 +111,9 @@ def NoConsiderationNotTransfer (w : World) : Prop :=
   w.noConsideration = true
 
 /-- 구 소득세법(1976. 12. 22. 법률 제2933호) §56: 공동으로 사업을 경영하면 지분·손익분배 비율에 따라 각자 계산한다.
-    명의자 혼자에게 전체를 과세할 수 없다. -/
+    명의자 혼자에게 전체를 과세할 수 없다. 조문의 "공유·합유" 갈래는 넣지 않았고 출자까지 요구해 조문보다 좁다. -/
 def JointBusinessTaxedByShare (w : World) : Prop :=
   .holder ∈ w.funded ∧ .third ∈ w.funded ∧ .holder ∈ w.operated ∧ .third ∈ w.operated ∧ w.taxed = some .holder
-
-/-- 구 소득세법 §56 · [법리] 82누33: 공동사업의 확정신고를 편의상 한 사람 이름으로 했으면, 그 기납부세액은 공동 부담이므로
-    명의자 몫에서는 안분액만 공제한다(특단의 사정 예외는 넣지 않았다). -/
-def JointPrepaidApportioned (w : World) : Prop :=
-  JointBusinessTaxedByShare w ∧ w.filedInHolderName = true
 
 /-- [법리] 83누633: 부재자의 재산관리인은 소유자가 될 수 없어 허가받아 판 재산의 양도소득 귀속자가 아니다. -/
 def PropertyManagerNotTransferor (w : World) : Prop :=

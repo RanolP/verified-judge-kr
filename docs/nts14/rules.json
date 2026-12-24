@@ -10,7 +10,6 @@
   "lawful": [
    "PatentIncomeToIndividual w",
    "EstimatedBonusToCEO w",
-   "JointPrepaidApportioned w",
    "BorrowedNameOperatorTaxable w",
    "OwnerAuctionIsTransfer w",
    "TrusterOwnSaleTaxable w",
@@ -42,7 +41,6 @@
   "SubsidiaryAssetSaleNotExempt w",
   "BondIssuerLentToRelated w",
   "JointBusinessTaxedByShare w",
-  "JointPrepaidApportioned w",
   "InheritanceNotDoubleTaxed w"
  ],
  "conclusion_ko": {
@@ -70,7 +68,6 @@
   "TitledNonSellerNotTransferor",
   "NoConsiderationNotTransfer",
   "JointBusinessTaxedByShare",
-  "JointPrepaidApportioned",
   "PropertyManagerNotTransferor",
   "GainExceedsActualPrice",
   "BorrowedNameOperatorTaxable",
@@ -139,12 +136,6 @@
    "text": "귀속이 명목뿐이고 사실상 귀속자가 따로 있으면 명목상 귀속자에게 과세할 수 없다. 신탁자가 처분한 명의신탁 재산의 양도 주체는 신탁자다",
    "sources": [
     "80누545"
-   ]
-  },
-  "joint_prepaid": {
-   "text": "공동사업의 확정신고를 한 사람 이름으로 했으면 기납부세액은 공동 부담이므로 명의자 몫에서는 안분액만 공제한다",
-   "sources": [
-    "82누33"
    ]
   },
   "property_manager": {

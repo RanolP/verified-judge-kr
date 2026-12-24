@@ -63,7 +63,7 @@ namespace I2
 법원의 결론: 과세처분(또는 과세관청의 처리)이 적법하다
 [s9] 원문: "원고 몫으로 안분계산되는 기납부세액 뿐이어야"
 
-이 판결이 스스로 세운 법리로 증명함: joint_prepaid
+**미증명** (rule_gap): 공동사업의 신고·납부를 한 사람 이름으로 한 경우 기납부세액을 지분대로 나눠 공제한다는 조문이나 일반 법리가 없다. s9는 이 사건의 확정 사실과 세액을 넣은 적용·결론 문장이라 법리로 받으면 결론을 그대로 받는 것이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -80,11 +80,6 @@ structure Findings (w : World) : Prop where
   f5 : w.filedInHolderName
   /-- [s8] 원문: "피고의 원고에 대한 종합소득세부과처분" -/
   f6 : w.taxed = some .holder
-
-theorem holding (w : World) (hf : Findings w) : JointPrepaidApportioned w := by
-  exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f6⟩, hf.f5⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
