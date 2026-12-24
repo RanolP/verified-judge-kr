@@ -191,7 +191,7 @@
    },
    "status": "proved",
    "goal": "¬ LoanTarget w",
-   "proof": "intro h\nexact h.2 ⟨hf.f2, ha.a1⟩",
+   "proof": "intro h\nexact h.2.1 ⟨hf.f2, ha.a1⟩",
    "model": "pay := .lending\nnonprofit := true\nownPurpose := True",
    "doctrines_used": [
     "nonprofit"

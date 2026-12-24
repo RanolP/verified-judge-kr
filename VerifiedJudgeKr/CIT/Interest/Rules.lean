@@ -99,6 +99,8 @@ structure World where
   restrictedUntil : Option Date
   /-- 사업의 인가 등에 관한 법령에 그 사업에 필요한 최소 면적 규정이 없다. -/
   noMinimumAreaRule : Bool
+  /-- 주주인 임원에게 거주용 주택(사택)을 사용하게 한 부동산이다. -/
+  officerHousing : Bool
   -- 주식
   /-- 주식의 세무상 장부가액. -/
   bookValue : Option Int
@@ -114,8 +116,8 @@ structure World where
   businessRelated : Prop
   /-- [평가] 채권 회수를 늦춘 데 정당한 사유가 있다. -/
   delayJustified : Prop
-  /-- [평가] 대가를 지급한 원인 거래가 유효하다. -/
-  validCause : Prop
+  /-- [평가] 회수를 늦췄다는 그 채권을 법인이 보유하고 있다고 볼 수 없다. -/
+  claimAbsent : Prop
   /-- [평가] 비영리법인의 고유목적사업(수익사업 아님)을 위한 것이다. -/
   ownPurpose : Prop
   /-- [평가] 법인이 그 부동산을 업무에 직접 사용했다. -/
@@ -147,6 +149,7 @@ structure World where
 /-- 자금의 대여(또는 대여금에 준하는 것)다.
 [법리] 구상금 채권처럼 성질상 대여금에 준하는 것도 포함한다(2002두4068, 2002두11479).
 [법리] 정당한 사유 없이 회수를 늦춘 채권은 가지급한 것과 같다(2003두7651).
+[법리] 대가 지급·증권 매입·예치·선급은 실질이 자금의 대여일 때에만 해당한다(2010두19294, 2013두20127).
 [법리] 담보 제공은 대여도 그에 준하는 것도 아니다(2006두19037). -/
 def LendingLike (w : World) : Prop :=
   match w.pay with
@@ -154,8 +157,7 @@ def LendingLike (w : World) : Prop :=
   | .paidForAnother => True
   | .uncollected => ¬ w.delayJustified
   | .collateral => False
-  | .price => ¬ w.validCause ∨ w.loanSubstance
-  | .deposit | .securities | .prepayment | .other => w.loanSubstance
+  | .price | .deposit | .securities | .prepayment | .other => w.loanSubstance
 
 /-- 업무무관 가지급금(본문): 특수관계자에게 업무와 관련 없이 지급한 가지급금. -/
 def ProvisionalPayment (w : World) : Prop :=
@@ -164,8 +166,11 @@ def ProvisionalPayment (w : World) : Prop :=
 /-- [법리] 비영리법인의 고유목적사업을 위한 대여에는 적용하지 않는다(2013두12645). -/
 def NonprofitExempt (w : World) : Prop := w.nonprofit = true ∧ w.ownPurpose
 
+/-- [법리] 회수 지연을 가지급금으로 보려면 채권을 보유하고 있어야 한다(2017두36045). -/
+def NoClaim (w : World) : Prop := w.pay = .uncollected ∧ w.claimAbsent
+
 /-- 손금불산입 대상 가지급금. -/
-def LoanTarget (w : World) : Prop := ProvisionalPayment w ∧ ¬ NonprofitExempt w
+def LoanTarget (w : World) : Prop := ProvisionalPayment w ∧ ¬ NonprofitExempt w ∧ ¬ NoClaim w
 
 /-! ## 부동산: 법 제27조 제1호·영 제49조 제1항 제1호·규칙 제26조; 구 법 제18조의3·구 규칙 제18조 -/
 
@@ -220,9 +225,11 @@ def JustifiedExcuse (w : World) : Prop :=
 /-- 법령에 따라 의무적으로 보유하는 최소 면적 안의 부동산(구 규칙 제18조 제4항 제14호). -/
 def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandatoryHolding
 
-/-- 손금불산입 대상 부동산. -/
+/-- 손금불산입 대상 부동산.
+[법리] 주주인 임원에게 사용하게 한 사택은 업무무관지출(법 제27조 제2호, 영 제50조 제1항 제2호)의 문제이고
+업무무관 부동산(제27조 제1호)이 아니다(2014두43301, 2017두56827). -/
 def RealtyTarget (w : World) : Prop :=
-  Held w ∧ ¬ NotYetAcquired w ∧ RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w ∧ ¬ MandatoryArea w
+  Held w ∧ ¬ NotYetAcquired w ∧ RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w ∧ ¬ MandatoryArea w ∧ w.officerHousing = false
 
 /-! ## 다른 법인의 주식: 구 법 제18조의3 제1항 제1호(~1990), 제2항 제1호(1991~1998) -/
 
@@ -246,9 +253,9 @@ def World.base : World :=
     useStart := none, graceMonths := none, area := none, baseArea := none, landSales3y := none,
     buildingSales3y := none, totalRevenue3y := none, restriction := none, restrictedFrom := none,
     restrictedUntil := none, bookValue := none, privatePlacement := false, related := True,
-    loanSubstance := True, businessRelated := False, delayJustified := False, validCause := False,
+    loanSubstance := True, businessRelated := False, delayJustified := False, claimAbsent := False,
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
-    mainLine := False, noMinimumAreaRule := false, revenueMet := False,
+    mainLine := False, noMinimumAreaRule := false, officerHousing := false, revenueMet := False,
     mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
     publicFunds := False }
 

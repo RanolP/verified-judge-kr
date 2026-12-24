@@ -39,7 +39,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LoanTarget w := by
   intro h
-  exact h.2 ⟨hf.f2, ha.a1⟩
+  exact h.2.1 ⟨hf.f2, ha.a1⟩
 
 #assert_no_extra_axioms holding
 

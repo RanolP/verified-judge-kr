@@ -41,7 +41,7 @@
   "loanSubstance",
   "businessRelated",
   "delayJustified",
-  "validCause",
+  "claimAbsent",
   "ownPurpose",
   "directlyUsed",
   "gracePassed",
@@ -72,7 +72,8 @@
   "ShareTarget",
   "CountedBorrowing",
   "MandatoryArea",
-  "NotYetAcquired"
+  "NotYetAcquired",
+  "NoClaim"
  ],
  "doctrines": {
   "quasi_loan": {
@@ -152,6 +153,25 @@
    "text": "타인 명의라도 실질적으로 취득·보유하면 다른 법인의 주식이다",
    "sources": [
     "98두13102"
+   ]
+  },
+  "claim_held": {
+   "text": "회수 지연에 따른 지급이자 손금불산입은 채권 보유를 전제로 한다",
+   "sources": [
+    "2017두36045"
+   ]
+  },
+  "officer_housing": {
+   "text": "주주인 임원의 사택은 업무무관지출의 문제이고 업무무관 부동산이 아니다",
+   "sources": [
+    "2014두43301",
+    "2017두56827"
+   ]
+  },
+  "direct_loan_only": {
+   "text": "특수관계자에게 대여하였거나 이에 준하는 행위를 한 경우에만 적용한다",
+   "sources": [
+    "2013두20127"
    ]
   }
  },
