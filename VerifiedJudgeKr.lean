@@ -133,11 +133,6 @@ import VerifiedJudgeKr.CIT.DonationLaws
 import VerifiedJudgeKr.CIT.DonationCalibration
 import VerifiedJudgeKr.CIT.DonationValidation
 import VerifiedJudgeKr.CIT.DonationHoldout
-import VerifiedJudgeKr.VAT.Taxpayer
-import VerifiedJudgeKr.VAT.TaxpayerLaws
-import VerifiedJudgeKr.VAT.TaxpayerCalibration
-import VerifiedJudgeKr.VAT.TaxpayerValidation
-import VerifiedJudgeKr.VAT.TaxpayerHoldout
 import VerifiedJudgeKr.CIT.AssetCost
 import VerifiedJudgeKr.CIT.AssetCostLaws
 import VerifiedJudgeKr.CIT.AssetCostCalibration
@@ -210,3 +205,5 @@ import VerifiedJudgeKr.VAT.Supply.Rules
 import VerifiedJudgeKr.VAT.Supply.Cases
 import VerifiedJudgeKr.NTS.Notice.Rules
 import VerifiedJudgeKr.NTS.Notice.Cases
+import VerifiedJudgeKr.VAT.Taxpayer.Rules
+import VerifiedJudgeKr.VAT.Taxpayer.Cases
