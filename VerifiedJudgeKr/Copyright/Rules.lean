@@ -109,6 +109,22 @@ structure World where
   recordMadeOnlyForOrderer : Prop
   -- 회원들이 그 서비스로 허락 없이 저작물을 공유했다
   usersSharedWithoutLicense : Prop
+  -- 저작물 자체가 아니라 표지 사진·서지 표시·간략한 소개문만 게시했다
+  postedOnlyCoverAndIntro : Prop
+  -- 자기 영업장을 찾는 손님들에게 영상물을 틀어 주었다
+  playedToCustomersInShop : Prop
+  -- 피해자가 한 것은 수사기관 인터넷 홈페이지에 민원을 접수한 것이다
+  complaintOnlyByWebPortal : Prop
+  -- 이용자가 받은 허락은 신탁관리자가 신탁기간 중에 해 준 것이다
+  licenseOnlyFromTrustee : Prop
+  -- 저작권 신탁계약이 해지되어 권리가 위탁자에게 돌아왔다
+  trustTerminated : Prop
+  -- 저작물을 반주기·DVD 같은 제품 제조에 이용했다
+  madeIntoMediaProducts : Prop
+  -- 저작물의 일부를 발췌해 그 부분은 바꾸지 않고 이용했다
+  usedPartUnchanged : Prop
+  -- 그 이용방법은 널리 행해지는 통상의 방법(미리듣기)이다
+  customaryPreviewUse : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -136,6 +152,12 @@ structure World where
   negligibleAddedExpression : Prop
   -- 권리자가 아닌 자에게 소송을 맡길 합리적 필요가 있다
   litigationTrustNeeded : Prop
+  -- 위탁자가 수탁자의 이용허락을 승계하기로 한 약정 등 특별한 사정이 있다
+  trusteeLicenseSucceeded : Prop
+  -- 수요자가 그것이 저작물 일부의 이용임을 쉽게 알 수 있다
+  partRecognizableAsPart : Prop
+  -- 부분 이용으로 저작자의 사상·감정이 왜곡되거나 저작물의 내용·형식이 오인될 우려가 있다
+  riskOfMisperception : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -197,6 +219,17 @@ def World.base : World where
   usersSharedWithoutLicense := False
   negligibleAddedExpression := False
   litigationTrustNeeded := False
+  postedOnlyCoverAndIntro := False
+  playedToCustomersInShop := False
+  complaintOnlyByWebPortal := False
+  licenseOnlyFromTrustee := False
+  trustTerminated := False
+  madeIntoMediaProducts := False
+  usedPartUnchanged := False
+  customaryPreviewUse := False
+  trusteeLicenseSucceeded := False
+  partRecognizableAsPart := False
+  riskOfMisperception := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -222,6 +255,8 @@ inductive HasRight (w : World) : Prop
   /-- 신탁·관리(구법 제78조, 현행 제105조). -/
   | managed : w.managedByClaimant → HasRight w
   | undisputed : w.holderUndisputed → HasRight w
+  /-- 신탁이 끝나 권리가 위탁자에게 돌아왔다(2011다101148). -/
+  | reverted : w.trustTerminated → HasRight w
 
 inductive NoRight (w : World) : Prop
   /-- 저작자는 창작한 자(제2조 제2호), 업무상저작물은 법인 등의 업무에 종사하는 자가 작성해야 한다
@@ -254,6 +289,10 @@ inductive Uses (w : World) : Prop
   | programCopy : w.copiedProgramToWorkComputer → Uses w
   /-- 번역(2차적저작물 작성, 제5조·제22조). -/
   | translation : w.translatedWithoutLicense → Uses w
+  /-- 손님에게 영상물을 틀어 주는 것은 공연(상영·재생)이다(제2조 제3호). -/
+  | shopScreening : w.playedToCustomersInShop → Uses w
+  /-- 제품 제조에 저작물을 담는 것은 복제다(제2조, 제16조). -/
+  | mediaProducts : w.madeIntoMediaProducts → Uses w
 
 /-! ## 허락 -/
 
@@ -268,6 +307,10 @@ inductive Unpermitted (w : World) : Prop
   /-- [법리] 기기 제작업자에 대한 허락의 효력은 노래방 영업자의 공중 재생에 미치지 않는다(2001도4100).
   그래서 영업자 자신의 허락이 없으면, 기기가 허락받아 만든 것인지와 무관하게 무권한이다. -/
   | karaokeOperator : w.karaokeRoomPlayed → ¬ w.holderLicense → Unpermitted w
+  /-- [법리] 수탁자의 이용허락은 채권이어서, 승계 약정 등 특별한 사정이 없으면 신탁 종료 뒤의 이용에 대해
+  위탁자에게 대항할 수 없다(2011다101148). -/
+  | trusteeLicenseEnded : w.licenseOnlyFromTrustee → w.trustTerminated → ¬ w.trusteeLicenseSucceeded →
+      Unpermitted w
 
 /-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
 
@@ -364,6 +407,26 @@ inductive RecordExemptionInapplicable (w : World) : Prop
 /-- [법리] 침해를 예상하면서 용이하게 한 것은 방조다(2005도872). 공유 서비스 회원의 침해가 정범이다. -/
 def AidingSharing (w : World) : Prop :=
   Facilitates w ∧ w.foresawInfringingUse ∧ w.usersSharedWithoutLicense
+
+/-! ## 전시, 저작자 아닌 자의 표시·공표, 고소, 부분 이용과 동일성 -/
+
+inductive NoExhibitionInfringement (w : World) : Prop
+  /-- 전시권은 미술·건축·사진저작물에만 있다(제11조 제3항, 제19조, 2010도4468). 번역본은 어문저작물이다. -/
+  | translatedText : w.claimIsTranslation → NoExhibitionInfringement w
+
+inductive NoFalseAttributionPublication (w : World) : Prop
+  /-- 죄의 요건은 저작자 아닌 자를 저작자로 표시해 '저작물'을 공표하는 것이다. 저작물 자체를 싣지 않았다. -/
+  | introOnly : w.postedOnlyCoverAndIntro → NoFalseAttributionPublication w
+
+inductive ComplaintInvalid (w : World) : Prop
+  /-- [법리] 고소는 서면 또는 구술로 해야 한다(형사소송법 제237조 제1항, 2010도9524). -/
+  | webPortal : w.complaintOnlyByWebPortal → ComplaintInvalid w
+
+inductive NoIdentityBreach (w : World) : Prop
+  /-- [법리] 일부를 그대로 통상의 방법으로 이용하고, 일부임을 쉽게 알 수 있으며 왜곡·오인 우려가 없으면
+  동일성유지권 침해가 아니다(2011다101148). -/
+  | partialUse : w.usedPartUnchanged → w.customaryPreviewUse → w.partRecognizableAsPart →
+      ¬ w.riskOfMisperception → NoIdentityBreach w
 
 /-! ## 결론 -/
 

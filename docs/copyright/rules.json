@@ -50,6 +50,18 @@
   "aidingSharing": [
    "AidingSharing w"
   ],
+  "noExhibition": [
+   "NoExhibitionInfringement w"
+  ],
+  "noFalseAttribution": [
+   "NoFalseAttributionPublication w"
+  ],
+  "complaintInvalid": [
+   "ComplaintInvalid w"
+  ],
+  "noIdentityBreach": [
+   "NoIdentityBreach w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -77,6 +89,10 @@
   "noStanding": "원고적격 없음",
   "recordExemptionFails": "판매용 음반 재생 면책 대상이 아님",
   "aidingSharing": "공유 서비스 방조 유죄",
+  "noExhibition": "전시권 침해 불성립",
+  "noFalseAttribution": "저작자 허위표시 공표죄 불성립",
+  "complaintInvalid": "적법한 고소 없음(공소기각)",
+  "noIdentityBreach": "동일성유지권 침해 아님",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -93,7 +109,10 @@
   "infringementEasilyKnown",
   "postingAwarenessApparent",
   "negligibleAddedExpression",
-  "litigationTrustNeeded"
+  "litigationTrustNeeded",
+  "trusteeLicenseSucceeded",
+  "partRecognizableAsPart",
+  "riskOfMisperception"
  ],
  "rule_predicates": [
   "AidingOffense",
@@ -101,12 +120,16 @@
   "AttributionBreach",
   "CanAssert",
   "CommunicationToPublic",
+  "ComplaintInvalid",
   "ExcludedFromComparison",
   "Facilitates",
   "HasRight",
   "Infringes",
   "IsReproduction",
   "LacksStanding",
+  "NoExhibitionInfringement",
+  "NoFalseAttributionPublication",
+  "NoIdentityBreach",
   "NoReproduction",
   "NoRight",
   "NoTakedownDuty",
@@ -246,6 +269,30 @@
    "text": "원저작물에 다소의 수정·증감을 가한 것에 불과하면 2차적저작물이 아니다",
    "sources": [
     "2010다66637"
+   ]
+  },
+  "exhibition_scope": {
+   "text": "전시권은 미술·건축·사진저작물에만 있다",
+   "sources": [
+    "2010도4468"
+   ]
+  },
+  "complaint_form": {
+   "text": "고소는 서면 또는 구술로 해야 한다",
+   "sources": [
+    "2010도9524"
+   ]
+  },
+  "partial_use_identity": {
+   "text": "일부를 그대로 이용하고 일부임을 쉽게 알 수 있으며 왜곡·오인 우려가 없으면 동일성유지권 침해가 아니다",
+   "sources": [
+    "2011다101148"
+   ]
+  },
+  "trustee_license": {
+   "text": "신탁 종료 뒤에는 승계 약정 없이 수탁자의 이용허락으로 위탁자에게 대항할 수 없다",
+   "sources": [
+    "2011다101148"
    ]
   }
  },
