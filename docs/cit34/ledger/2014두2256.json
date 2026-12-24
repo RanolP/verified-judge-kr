@@ -316,8 +316,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s14",
-     "quote": "2005. 5. 10. 디아이에 에어미디어의 발행주식",
+     "src": "s30",
+     "quote": "2005. 5. 10. 에어미디어의 발행주식 49.99%를 매도함으로써 원고가 이 사건 전환사채를 매도할 당시에는 원고와 에어미디어의 특수관계가 이미 소멸하였으므로",
      "prop": "w.relationEnded = some 20050510"
     },
     {
@@ -336,7 +336,7 @@
    "goal": "¬ AdvanceExcluded w",
    "proof": "intro h\nexact h.1.2 ⟨20050510, 20080314, hf.f1, hf.f2, by decide⟩",
    "model": "relationEnded := some 20050510\neventDate := some 20080314",
-   "note": "주식 매도로 특수관계가 소멸했다는 평가는 s30의 것이고, 날짜는 s14의 인정사실이다. 이자소득·가산세 부분은 이 쟁점이 아니다.",
+   "note": "특수관계 소멸일은 s30(이 법원 판단 문장 안의 사실 구절)에서 옮겼다. 매도 사실 자체는 s14. 이자소득·가산세 부분은 이 쟁점이 아니다.",
    "doctrines_used": [
     "relation_time"
    ],

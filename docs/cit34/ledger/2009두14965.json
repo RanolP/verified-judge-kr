@@ -219,7 +219,6 @@
    },
    "status": "unproved",
    "model": "financial := true\nofficeBoundToBookingMethod := true",
-   "note": "규칙이 \"금융기관 + 적립방법에 묶은 한도 계산 = 위법\"이라 증명은 사실의 포섭이다. 올바른 한도 금액은 계산하지 않았다.",
    "doctrines_used": [],
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 결산 때 쓴 적립방법에 한도 선택이 묶이는지였다(s13). 규칙에 한도액 계산이 없다. 이전의 목표는 인정사실 두 개의 논리곱으로 정의한 술어라 다툼 없이 성립했다.",
