@@ -312,7 +312,8 @@ def WaitExcuse (w : World) : WaitGround → Prop
   | .limitation => WithinThreeMonths w ∧ w.noFaultReason
   | .other => w.waitHeld .other
 
-/-- 처분 시점이 심사 결정을 앞질렀다. 영은 "결정이 있을 때까지" 유보하라고 한다. -/
+/-- 처분 시점이 심사 결정을 앞질렀다. 영은 "결정이 있을 때까지" 유보하라고 한다.
+[법리] 결정이 있은 뒤면 되고, 결정이 청구인에게 통지·송달될 때까지 유보할 필요는 없다(2026두30542). -/
 def BeforeReview (w : World) : Prop := ∃ s, w.reviewStage = some s ∧ s ≠ .decided
 
 def ReviewInForce (w : World) : Prop := (∃ d, w.dispDate = some d ∧ 20000101 ≤ d) ∨ w.citesArt81_15 = true
