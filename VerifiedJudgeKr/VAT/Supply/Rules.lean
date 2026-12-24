@@ -29,6 +29,7 @@ inductive Cause
   | materialsToProcessor       -- 임가공을 맡기며 원자재를 내줌
   | securityProvision          -- 질권·저당권·양도담보 목적의 제공
   | taxInKind                  -- 조세 물납
+  | trustSettlement            -- 신탁 설정(수익자 지정 포함). 위탁자와 수익자 사이의 공급이 문제된다
   deriving DecidableEq, Repr
 
 /-- 그 인도·양도(처분)를 한 사람. `supplier`는 쟁점에서 공급자로 지목된 사람이다(원고가 양수인일 수도 있다). -/
@@ -130,10 +131,11 @@ def AsBusiness (w : World) : Prop :=
 
 /-! ## 공급 (법 제6조①·제9조①, 시행령 제14조①·제18조①) -/
 
-/-- 인도·양도가 되는 원인. 임가공(시행령 제14조① 제2호의 반대해석)·원자재 반출·담보·물납은 뺀다. -/
+/-- 인도·양도가 되는 원인. 임가공(시행령 제14조① 제2호의 반대해석)·원자재 반출·담보·물납은 뺀다.
+[법리] 신탁을 설정하며 채권자를 수익자로 지정해도 위탁자의 수익자에 대한 별도의 공급은 없다(2014두6111, 2014두47099). -/
 def TransferCause : Cause → Prop
   | .sale | .transfer | .exchange | .inKind | .auction | .expropriation | .loanReturn | .processingOwnMaterial => True
-  | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind => False
+  | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind | .trustSettlement => False
 
 /-- 지목된 공급자가 인도·양도했다. 수탁자가 처분한 신탁재산은 위탁자·수익자의 양도가 아니다
 ([법리] 신탁재산 처분의 공급자는 수탁자). -/

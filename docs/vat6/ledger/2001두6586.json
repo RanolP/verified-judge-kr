@@ -120,7 +120,12 @@
    ],
    "assessments": [],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "sale_not_use"
+   ],
+   "doctrines_used": [
+    "sale_not_use"
+   ]
   }
  ]
 }
