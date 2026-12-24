@@ -35,6 +35,21 @@
   "notSolePrincipal": [
    "NotSolePrincipal w"
   ],
+  "publicTransmission": [
+   "CommunicationToPublic w"
+  ],
+  "attributionBreach": [
+   "AttributionBreach w"
+  ],
+  "noStanding": [
+   "LacksStanding w"
+  ],
+  "recordExemptionFails": [
+   "RecordExemptionInapplicable w"
+  ],
+  "aidingSharing": [
+   "AidingSharing w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -42,7 +57,9 @@
   "Protected w",
   "IsReproduction w",
   "NotDistribution w",
-  "NonProfitExemptionInapplicable w"
+  "NonProfitExemptionInapplicable w",
+  "CommunicationToPublic w",
+  "RecordExemptionInapplicable w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
@@ -55,6 +72,11 @@
   "aiding": "방조 성립",
   "exemptionFails": "비영리 공연·방송 면책 대상이 아님",
   "notSolePrincipal": "그 죄의 단독정범이 아님",
+  "publicTransmission": "공중에 대한 전송임",
+  "attributionBreach": "성명표시권 침해",
+  "noStanding": "원고적격 없음",
+  "recordExemptionFails": "판매용 음반 재생 면책 대상이 아님",
+  "aidingSharing": "공유 서비스 방조 유죄",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -69,16 +91,22 @@
   "distinctivePartsDiffer",
   "serverStorageProven",
   "infringementEasilyKnown",
-  "postingAwarenessApparent"
+  "postingAwarenessApparent",
+  "negligibleAddedExpression",
+  "litigationTrustNeeded"
  ],
  "rule_predicates": [
   "AidingOffense",
+  "AidingSharing",
+  "AttributionBreach",
   "CanAssert",
+  "CommunicationToPublic",
   "ExcludedFromComparison",
   "Facilitates",
   "HasRight",
   "Infringes",
   "IsReproduction",
+  "LacksStanding",
   "NoReproduction",
   "NoRight",
   "NoTakedownDuty",
@@ -89,6 +117,7 @@
   "NotSimilar",
   "NotSolePrincipal",
   "Protected",
+  "RecordExemptionInapplicable",
   "UnlawfulAct",
   "Unpermitted",
   "Unprotected",
@@ -199,6 +228,24 @@
    "text": "직접 취득해 업무상 사용한 사람만 그 죄의 행위자다",
    "sources": [
     "2009도6256"
+   ]
+  },
+  "standing_trust": {
+   "text": "임의적 소송신탁은 합리적 필요가 있을 때만 허용된다",
+   "sources": [
+    "2010다87474"
+   ]
+  },
+  "commercial_record": {
+   "text": "판매용 음반은 시중에 판매할 목적으로 제작된 음반이다",
+   "sources": [
+    "2010다87474"
+   ]
+  },
+  "minor_change": {
+   "text": "원저작물에 다소의 수정·증감을 가한 것에 불과하면 2차적저작물이 아니다",
+   "sources": [
+    "2010다66637"
    ]
   }
  },

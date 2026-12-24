@@ -91,6 +91,24 @@ structure World where
   employeesUsedCopy : Prop
   -- 처벌 대상으로 된 대표자가 직접 설치하거나 업무상 사용했다
   accusedUsedDirectly : Prop
+  -- 판매를 중단한 뒤에도 이미 구입한 다수 이용자가 서버의 파일을 계속 내려받게 했다
+  continuedServiceToBuyers : Prop
+  -- 자기 서비스에서 저작물을 제공하면서 저작자 이름을 다른 사람으로 표시했다
+  misnamedAuthorInService : Prop
+  -- 이용자들이 자기 블로그에 건 링크의 대상 사이트를 운영했을 뿐이다
+  onlyTargetOfUserLinks : Prop
+  -- 원저작물의 일부 내용을 발췌한 것이다
+  excerptOfPriorWork : Prop
+  -- 원고의 허락 없이 원고의 이야기를 번역했다
+  translatedWithoutLicense : Prop
+  -- 행정청의 수정지시를 이행하려고 저작물을 고쳐 발행했다
+  modifiedUnderOfficialOrder : Prop
+  -- 권리를 신탁받지 않고 이용을 허락할 권한만 받았다
+  rightNotTrusted : Prop
+  -- 음반이 주문자 계열 매장에만 공급하려고 만들어졌다
+  recordMadeOnlyForOrderer : Prop
+  -- 회원들이 그 서비스로 허락 없이 저작물을 공유했다
+  usersSharedWithoutLicense : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -114,6 +132,10 @@ structure World where
   infringementEasilyKnown : Prop
   -- 게시 사정을 구체적으로 인식했거나 존재를 인식할 수 있었음이 외관상 명백하다
   postingAwarenessApparent : Prop
+  -- 발췌한 원저작물에 새로 가미하거나 고친 구체적 표현이 거의 없다
+  negligibleAddedExpression : Prop
+  -- 권리자가 아닌 자에게 소송을 맡길 합리적 필요가 있다
+  litigationTrustNeeded : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -164,6 +186,17 @@ def World.base : World where
   copiedProgramToWorkComputer := False
   employeesUsedCopy := False
   accusedUsedDirectly := False
+  continuedServiceToBuyers := False
+  misnamedAuthorInService := False
+  onlyTargetOfUserLinks := False
+  excerptOfPriorWork := False
+  translatedWithoutLicense := False
+  modifiedUnderOfficialOrder := False
+  rightNotTrusted := False
+  recordMadeOnlyForOrderer := False
+  usersSharedWithoutLicense := False
+  negligibleAddedExpression := False
+  litigationTrustNeeded := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -180,6 +213,8 @@ inductive Unprotected (w : World) : Prop
   | priorAndCommonplace : w.partsInEarlierWorks → w.restCommonplace → Unprotected w
   /-- [법리] 사실·정보 자체는 보호대상이 아니다. 객관적 사실을 통상의 표현으로 적은 부분은 창작성이 없다(2009도291). -/
   | factsInCommonForm : w.contentIsObjectiveFacts → w.restCommonplace → Unprotected w
+  /-- [법리] 원저작물에 다소의 수정·증감을 가한 것에 불과하면 2차적저작물이 아니다(제5조, 2010다66637). -/
+  | bareExcerpt : w.excerptOfPriorWork → w.negligibleAddedExpression → Unprotected w
 
 /-! ## 권리 귀속 -/
 
@@ -217,6 +252,8 @@ inductive Uses (w : World) : Prop
   | translatedSource : w.translatedFromSource → Uses w
   /-- 업무용 컴퓨터에 복제해 쓰는 것(복제, 구 컴퓨터프로그램 보호법 제2조). -/
   | programCopy : w.copiedProgramToWorkComputer → Uses w
+  /-- 번역(2차적저작물 작성, 제5조·제22조). -/
+  | translation : w.translatedWithoutLicense → Uses w
 
 /-! ## 허락 -/
 
@@ -289,6 +326,8 @@ inductive NoUse (w : World) : Prop
   /-- 성명표시·출처명시의무의 전제인 '이용'은 복제·전송 등이다(구법 제12조 제2항, 제34조 제1항의 해석).
   링크로도 보여 줄 수 있어 서버에 저장했다고 단정할 수 없으면 직접 이용으로 인정되지 않는다(2009다4343). -/
   | notShownStored : w.storedThumbAndAddressOnly → ¬ w.serverStorageProven → NoUse w
+  /-- [법리] 링크는 복제·전송이 아니므로(2008다77405), 링크 대상 사이트 운영자에게 별도의 이용행위는 없다. -/
+  | linkTarget : w.onlyTargetOfUserLinks → NoUse w
 
 /-! ## 온라인서비스제공자의 삭제·차단의무 -/
 
@@ -303,6 +342,28 @@ inductive NotSolePrincipal (w : World) : Prop
   /-- [법리] 침해 복제물을 직접 취득해 업무상 사용한 사람만 그 죄의 행위자다. 대표자가 알고 방치했다는 것으로는
   단독정범이 되지 않는다(2009도6256, 구 컴퓨터프로그램 보호법 제46조 제1항 제2호). -/
   | employeeActed : w.employeesUsedCopy → ¬ w.accusedUsedDirectly → NotSolePrincipal w
+
+/-! ## 공중에 대한 송신, 성명표시, 원고적격, 음반 재생 면책, 공유 서비스 방조 -/
+
+inductive CommunicationToPublic (w : World) : Prop
+  /-- 공중에는 특정 다수인이 들어간다(제2조 제32호). 구입자들에게 서버의 파일을 계속 보내는 것은 전송이다. -/
+  | toBuyers : w.continuedServiceToBuyers → CommunicationToPublic w
+
+inductive AttributionBreach (w : World) : Prop
+  /-- 저작물을 이용하는 자는 저작자가 표시한 바에 따라 성명을 표시해야 한다(제12조 제2항). -/
+  | misnamed : w.misnamedAuthorInService → AttributionBreach w
+
+inductive LacksStanding (w : World) : Prop
+  /-- [법리] 당사자적격은 관리처분권자에게 있고, 임의적 소송신탁은 합리적 필요가 있을 때만 된다(2010다87474). -/
+  | licensingAgentOnly : w.rightNotTrusted → ¬ w.litigationTrustNeeded → LacksStanding w
+
+inductive RecordExemptionInapplicable (w : World) : Prop
+  /-- [법리] 제29조 제2항의 '판매용 음반'은 시중에 판매할 목적으로 제작된 음반이다(2010다87474). -/
+  | notForMarket : w.recordMadeOnlyForOrderer → RecordExemptionInapplicable w
+
+/-- [법리] 침해를 예상하면서 용이하게 한 것은 방조다(2005도872). 공유 서비스 회원의 침해가 정범이다. -/
+def AidingSharing (w : World) : Prop :=
+  Facilitates w ∧ w.foresawInfringingUse ∧ w.usersSharedWithoutLicense
 
 /-! ## 결론 -/
 
