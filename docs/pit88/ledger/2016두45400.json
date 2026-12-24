@@ -128,6 +128,12 @@
      "src": "s10",
      "quote": "이 사건 의료법인에 증여",
      "prop": "w.recipient = some .corporation"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "위 채무의 인수에 대하여 거절의 의사표시",
+     "prop": "w.creditorConsented = false"
     }
    ],
    "assessments": [],
@@ -142,7 +148,7 @@
    "note": "수증자의 변제 불능이 명백한지는 판결문에 없어 조건으로 둠.",
    "status": "proved",
    "goal": "w.evidentNonPayment = false → TransferMet w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]",
+   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6]",
    "same_case_doctrine": [
     "burdened_gift"
    ]

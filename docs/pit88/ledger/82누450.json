@@ -172,30 +172,31 @@
      "prop": "w.asset = some .buyerPosition"
     },
     {
-     "name": "f3",
-     "src": "s23",
-     "quote": "23.4퍼센트에 해당하는 금 67,873,876원만 지급",
-     "prop": "w.paidNearlyAll = false"
-    },
-    {
      "name": "f4",
      "src": "s9",
      "quote": "매수인으로서의 권리의무를 양도하되",
      "prop": "w.form = some .sale"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s23",
+     "quote": "23.4퍼센트에 해당하는 금 67,873,876원만 지급",
+     "prop": "¬ w.paidNearlyAll"
+    }
+   ],
    "doctrines_used": [
     "buyer_position"
    ],
-   "model": "date := some 19770812\nasset := some .buyerPosition\npaidNearlyAll := false\nform := some .sale",
+   "model": "date := some 19770812\nasset := some .buyerPosition\nform := some .sale",
    "conclusion": {
     "src": "s19",
     "quote": "본건 과세처분을 위법하다고 단정한 원심판결의 조치는 정당"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, hf.f4]",
    "same_case_doctrine": [
     "buyer_position"
    ]

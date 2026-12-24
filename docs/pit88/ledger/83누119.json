@@ -157,23 +157,24 @@
      "prop": "w.asset = some .buyerPosition"
     },
     {
-     "name": "f3",
-     "src": "s16",
-     "quote": "계약금 29,000,000원과 중도금등 38,873,876원",
-     "prop": "w.paidNearlyAll = false"
-    },
-    {
      "name": "f4",
      "src": "s16",
      "quote": "소외 주식회사 한양주택에 양도",
      "prop": "w.form = some .sale"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "계약금 29,000,000원과 중도금등 38,873,876원",
+     "prop": "¬ w.paidNearlyAll"
+    }
+   ],
    "doctrines_used": [
     "buyer_position"
    ],
-   "model": "date := some 19780101\nasset := some .buyerPosition\npaidNearlyAll := false\nform := some .sale",
+   "model": "date := some 19780101\nasset := some .buyerPosition\nform := some .sale",
    "conclusion": {
     "src": "s18",
     "quote": "과세처분을 취소한 조치는 정당"
@@ -181,7 +182,7 @@
    "note": "양도일이 판결문에 없어 \"1978. 12. 5. 개정 전 법 적용\"으로부터 1979년 전으로 둠.",
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "intro h; obtain ⟨d, hd, hlt⟩ := hf.f1; have h1 := h.1.1; simp [InScope, hf.f2, hf.f3, hd] at h1; omega",
+   "proof": "intro h; obtain ⟨d, hd, hlt⟩ := hf.f1; have h1 := h.1.1; simp [InScope, hf.f2, ha.a1, hd] at h1; omega",
    "same_case_doctrine": []
   }
  ]

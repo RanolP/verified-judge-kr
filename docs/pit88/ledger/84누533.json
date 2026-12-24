@@ -112,30 +112,31 @@
      "prop": "w.asset = some .buyerPosition"
     },
     {
-     "name": "f3",
-     "src": "s10",
-     "quote": "매매잔대금을 지급할 형편이 되지 못하였을",
-     "prop": "w.paidNearlyAll = false"
-    },
-    {
      "name": "f4",
      "src": "s10",
      "quote": "위 채무변제의 방법으로",
      "prop": "w.form = some .dacion"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "매매잔대금을 지급할 형편이 되지 못하였을",
+     "prop": "¬ w.paidNearlyAll"
+    }
+   ],
    "doctrines_used": [
     "buyer_position"
    ],
-   "model": "date := some 19770518\nasset := some .buyerPosition\npaidNearlyAll := false\nform := some .dacion",
+   "model": "date := some 19770518\nasset := some .buyerPosition\nform := some .dacion",
    "conclusion": {
     "src": "s11",
     "quote": "같은 취지의 원심판결은 정당"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, hf.f4]",
    "same_case_doctrine": [
     "buyer_position"
    ]

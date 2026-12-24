@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: burdened_gift
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "2012. 5. 24." -/
   f1 : w.date = some 20120524
@@ -37,9 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.debtAssumed = true
   /-- [s10] 원문: "이 사건 의료법인에 증여" -/
   f5 : w.recipient = some .corporation
+  /-- [s10] 원문: "위 채무의 인수에 대하여 거절의 의사표시" -/
+  f6 : w.creditorConsented = false
 
 theorem holding (w : World) (hf : Findings w) : w.evidentNonPayment = false → TransferMet w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]
+  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6]
 
 #assert_no_extra_axioms holding
 
@@ -53,7 +55,7 @@ def model : World :=
     recipient := some .corporation }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

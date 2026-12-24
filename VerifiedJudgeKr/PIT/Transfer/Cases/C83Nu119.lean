@@ -23,19 +23,22 @@ namespace I1
 [s18] 원문: "과세처분을 취소한 조치는 정당"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "1978.12.5" -/
   f1 : ∃ d, w.date = some d ∧ d < 19790101
   /-- [s16] 원문: "위 매수인의 권리의무를" -/
   f2 : w.asset = some .buyerPosition
-  /-- [s16] 원문: "계약금 29,000,000원과 중도금등 38,873,876원" -/
-  f3 : w.paidNearlyAll = false
   /-- [s16] 원문: "소외 주식회사 한양주택에 양도" -/
   f4 : w.form = some .sale
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  intro h; obtain ⟨d, hd, hlt⟩ := hf.f1; have h1 := h.1.1; simp [InScope, hf.f2, hf.f3, hd] at h1; omega
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s16] 원문: "계약금 29,000,000원과 중도금등 38,873,876원" -/
+  a1 : ¬ w.paidNearlyAll
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
+  intro h; obtain ⟨d, hd, hlt⟩ := hf.f1; have h1 := h.1.1; simp [InScope, hf.f2, ha.a1, hd] at h1; omega
 
 #assert_no_extra_axioms holding
 
@@ -44,11 +47,10 @@ def model : World :=
   { World.base with
     date := some 19780101
     asset := some .buyerPosition
-    paidNearlyAll := false
     form := some .sale }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

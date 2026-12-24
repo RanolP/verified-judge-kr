@@ -202,30 +202,31 @@
      "prop": "w.asset = some .buyerPosition"
     },
     {
-     "name": "f3",
-     "src": "s23",
-     "quote": "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태",
-     "prop": "w.paidNearlyAll = false"
-    },
-    {
      "name": "f4",
      "src": "s8",
      "quote": "위 토지를 다시 소외 박성곤 외 2명에게 대금 53,531,000원에 매도",
      "prop": "w.form = some .sale"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s23",
+     "quote": "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태",
+     "prop": "¬ w.paidNearlyAll"
+    }
+   ],
    "doctrines_used": [
     "buyer_position"
    ],
-   "model": "date := some 19771212\nasset := some .buyerPosition\npaidNearlyAll := false\nform := some .sale",
+   "model": "date := some 19771212\nasset := some .buyerPosition\nform := some .sale",
    "conclusion": {
     "src": "s27",
     "quote": "법리를 오해하여 그 적용을 그르쳤다"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, hf.f4]",
    "same_case_doctrine": [
     "buyer_position"
    ]

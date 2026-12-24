@@ -25,19 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: buyer_position
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1977.12.12" -/
   f1 : w.date = some 19771212
   /-- [s23] 원문: "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태에서 이를 다시" -/
   f2 : w.asset = some .buyerPosition
-  /-- [s23] 원문: "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태" -/
-  f3 : w.paidNearlyAll = false
   /-- [s8] 원문: "위 토지를 다시 소외 박성곤 외 2명에게 대금 53,531,000원에 매도" -/
   f4 : w.form = some .sale
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s23] 원문: "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태" -/
+  a1 : ¬ w.paidNearlyAll
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
+  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -46,11 +49,10 @@ def model : World :=
   { World.base with
     date := some 19771212
     asset := some .buyerPosition
-    paidNearlyAll := false
     form := some .sale }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

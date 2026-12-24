@@ -116,12 +116,12 @@ structure World where
   debtAssumed : Bool
   /-- 배우자·직계존비속 간이지만 채무액이 증여세 과세가액에서 공제된 경우. -/
   debtDeducted : Bool
+  /-- 증여자의 채권자가 수증자의 채무인수를 승낙함(면책적 인수). -/
+  creditorConsented : Bool
   /-- 수증자의 무자력 등으로 채무변제가 이루어지지 않을 것이 명백함. -/
   evidentNonPayment : Bool
   /-- 분할 비율을 넘는 이전이나 차액 정산이 있었음. -/
   excessSettled : Bool
-  /-- 매매대금의 거의 전부를 지급함. -/
-  paidNearlyAll : Bool
   undo : Undo
   /-- 매매 등 계약이 무효이거나 효력이 없음. -/
   void : Bool
@@ -132,6 +132,8 @@ structure World where
   disposer : Disposer
   /-- 임의처분 대금을 수령 즉시 자발적으로 신탁자에게 넘김. -/
   returnedPromptly : Bool
+  /-- 평가: 매매대금의 거의 전부를 지급함. -/
+  paidNearlyAll : Prop
   /-- 평가: 처음부터 토지거래허가를 배제·잠탈할 목적의 계약이었다. -/
   permitEvasion : Prop
   /-- 평가: 화해에 의한 이전이 명의의 회복에 불과하다. -/
@@ -144,21 +146,24 @@ structure World where
 /-- 양도소득세 과세대상 자산.
 토지·건물은 구 소득세법 제23조 제1항 제1호(현행 제94조).
 부동산을 취득할 수 있는 권리는 1978. 12. 30. 개정 시행령 제44조 제4항 제2호가 1979년부터 과세대상으로 했다.
-점포임차인 지위는 시행령 제44조의2(1983. 7. 1. 시행본에서 확인, 도입일은 가정).
-과세대상 주식은 법 제94조 제1항 제3호(2007년 시행본에서 확인, 그 전 연혁은 가정). -/
+점포임차인 지위는 시행령 제44조의2(대통령령 제10120호, 1981. 1. 1. 이후 양도분부터).
+과세대상 주식: 비상장주식은 1991. 1. 1.부터(법률 제4281호), 상장법인 대주주의 주식은 1999. 1. 1.부터
+(법률 제5580호). 두 가지를 한 자산으로 두었으므로 1999년 이후만 담는다. 1980년 영의 특정주식은 담지 않았다. -/
 def InScope (w : World) : Prop :=
   match w.asset with
   | some .realEstate => True
-  | some .buyerPosition => w.paidNearlyAll = true ∨ ∃ d, w.date = some d ∧ 19790101 ≤ d
-  | some .storeTenancy => ∃ d, w.date = some d ∧ 19830701 ≤ d
-  | some .taxableShare => ∃ d, w.date = some d ∧ 20070101 ≤ d
+  | some .buyerPosition => w.paidNearlyAll ∨ ∃ d, w.date = some d ∧ 19790101 ≤ d
+  | some .storeTenancy => ∃ d, w.date = some d ∧ 19810101 ≤ d
+  | some .taxableShare => ∃ d, w.date = some d ∧ 19990101 ≤ d
   | none => False
 
 /-- 부담부증여의 채무액 부분이 유상 이전으로 되는 요건.
 1979. 1. 1.부터(1978. 12. 5. 개정 법 제4조 제3항 단서). 1983. 1. 1.부터는 배우자·직계존비속 간의
-증여세법 해당분을 제외하되, 채무액이 증여세 과세가액에서 공제되면 제외하지 않는다. -/
+증여세법 해당분을 제외하되, 채무액이 증여세 과세가액에서 공제되면 제외하지 않는다.
+[법리] 2016두45400: 채권자가 승낙하지 않은 중첩적 인수도 같다. 다만 수증자의 출재에 의한 변제가
+이루어지지 않을 것이 명백하면 그렇지 않다. -/
 def BurdenedDebtPart (w : World) : Prop :=
-  w.debtAssumed = true ∧ w.evidentNonPayment = false ∧
+  w.debtAssumed = true ∧ (w.creditorConsented = true ∨ w.evidentNonPayment = false) ∧
     ∃ d, w.date = some d ∧ 19790101 ≤ d ∧
       (d < 19830101 ∨ w.debtDeducted = true ∨ ∃ r, w.recipient = some r ∧ r ≠ .spouseOrLineal)
 
@@ -218,9 +223,10 @@ def World.base : World where
   recipient := Option.none
   debtAssumed := false
   debtDeducted := false
+  creditorConsented := false
   evidentNonPayment := false
   excessSettled := false
-  paidNearlyAll := false
+  paidNearlyAll := False
   undo := .none
   void := false
   registeredToBuyer := false

@@ -25,19 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: buyer_position
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1977.5.18" -/
   f1 : w.date = some 19770518
   /-- [s10] 원문: "매수인의 지위를 위 소외 회사에게 양도하기로" -/
   f2 : w.asset = some .buyerPosition
-  /-- [s10] 원문: "매매잔대금을 지급할 형편이 되지 못하였을" -/
-  f3 : w.paidNearlyAll = false
   /-- [s10] 원문: "위 채무변제의 방법으로" -/
   f4 : w.form = some .dacion
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "매매잔대금을 지급할 형편이 되지 못하였을" -/
+  a1 : ¬ w.paidNearlyAll
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
+  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -46,11 +49,10 @@ def model : World :=
   { World.base with
     date := some 19770518
     asset := some .buyerPosition
-    paidNearlyAll := false
     form := some .dacion }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
