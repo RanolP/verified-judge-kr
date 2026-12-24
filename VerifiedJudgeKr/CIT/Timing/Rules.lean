@@ -80,6 +80,8 @@ structure World where
   writtenOff : Option Date
   /-- 계약·법령에 따라 지급의무가 생긴 날. -/
   obligationDate : Option Date
+  /-- 가집행선고부 판결에 따라 금전을 실제로 수령한 날. -/
+  provisionalReceived : Option Date
   /-- 채권·권리를 취득한(행사할 수 있게 된) 날. -/
   claimDate : Option Date
   /-- 부외자산 등을 실제로 취득한 날. -/
@@ -122,6 +124,7 @@ def World.base : World where
   extinct := none
   writtenOff := none
   obligationDate := none
+  provisionalReceived := none
   claimDate := none
   acquired := none
   litigationFinal := none
@@ -199,6 +202,8 @@ inductive Ref (w : World) : Date → Prop
   | disputed (d) (h : w.litigationFinal = some d) (hr : w.disputeReasonable) : Ref w d
   /-- [법리 recovery] 매도가 가장행위 등으로 무효인 채권의 회수이익은 회수한 날. -/
   | recovery (d) (hi : w.item = .recovery) (h : w.received = some d) : Ref w d
+  /-- [법리 provisionalReceipt] 가집행선고부 판결로 실제 수령한 금전은 본안 확정 전이라도 수령한 때 성숙·확정. -/
+  | provisional (d) (h : w.provisionalReceived = some d) : Ref w d
   /-- 시행령 제69조③(대통령령 제23589호, 2012. 1. 1. 이후 개시 사업연도): 해약 차액은 해약일. -/
   | cancelYear (d) (hi : w.item = .progress) (h : w.cancelled = some d) (hv : FyFrom w 20120101) : Ref w d
   /-- 구법 제17조③(1995~1998), 법 제43조(1999~): 기업회계기준·관행에 따른 계상. [법리 gaap] -/
