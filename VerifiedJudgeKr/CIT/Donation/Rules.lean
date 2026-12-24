@@ -28,8 +28,6 @@ structure World where
   aimPromotion : Prop := False
   /-- 일의 실적에 따라 주기로 미리 약정하고 그 실적에 따라 지급했다. -/
   paidByAgreedPerformance : Bool := false
-  /-- 할인액만큼 뺀 금액만을 판매대금으로 받았다. -/
-  deductedFromPrice : Bool := false
   -- 접대비 한도
   /-- 그 사업연도에 실제 지출한 접대비와 이와 유사한 금액의 총액(원). -/
   entertainmentTotal : Option Nat := none
@@ -83,8 +81,6 @@ inductive NotEntertainment (w : World) : Prop
   | advertising : w.toPublicAtLarge = true → w.aimPromotion → NotEntertainment w
   /-- [법리] 접대비는 무상으로 지출한 것이다. 실적에 따른 약정 대가는 접대비가 아니다. -/
   | performancePay : w.paidByAgreedPerformance = true → NotEntertainment w
-  /-- 매출에누리금액은 수입금액에서 빠지는 것이지 지출이 아니다(시행령 제11조 제1호). -/
-  | salesAllowance : w.deductedFromPrice = true → NotEntertainment w
 
 /-- 접대비 지출 총액이 법률의 한도 안이어서 손금불산입할 초과액이 없다(구 법 제18조의2 제1항).
 [법리] 법률이 위임하지 않은 시행령의 비목별 한도는 법률 한도 안의 금액을 부인하지 못한다. -/
