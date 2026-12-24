@@ -33,87 +33,87 @@
   {
    "id": "s1",
    "text": "【원고, 상 고 인】 성백준",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 성북세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1987.4.13. 선고 86구1353 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "근저당권실행을 위한 임의경매는 담보권의 내용을 실현하는 환가행위로서 경락인은 목적부동산의 소유권을 승계취득하는 것이므로 임의경매의 기초가 된 근저당권설정등기가 제3자의 채무에 대한 물상보증을 한 것이었다 하더라도 그 양도인은 물상보증인이고 경락대금은 경매목적부동산의 소유자인 물상보증인의 양도소득으로 귀속된다고 함이(따라서 물상보증인을",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s9",
    "text": "국세기본법 제14조 제1항 소정의 소득귀속의 명의자에 불과하다고는 말할 수 없다)",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "당원의 판례로 하는 견해인 바(",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "당원 1986.9.23. 선고 85누736 판결 참조), 당원의 위 견해는 이를 폐기하거나 변경할 필요성이 있다고 보여지지 아니한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s12",
    "text": "원심은 원고소유의 판시 부동산은 소외 화일산업주식회사의 소외 주식회사 한국상업은행에 대한 채무를 담보하기 위하여 근저당권을 설정해 주었는데 위 채무자가 채무의 이행을 지체하자 위 채권자가 판시 부동산에 대한 임의경매를 신청하여 판시 소외인들 앞으로 경락되어 동 소외인들 명의로 소유권이전등기가 경료된 사실을 인정한 다음 피고가 위 경락에 인한 소유권이전을",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s13",
    "text": "소득세법 제4조 제1항 제3호,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s14",
    "text": "제3항의 규정에 의한 자산의 양도로 보고 원고에 대하여 판시 세금을 부과고지한 것은 적법하다고 판단하였는 바, 위와 같은 취지로 판단한 원심판결은 정당하고, 여기에 양도소득 내지 양도소득귀속에 관한 법리를 오해하거나 그 점에 관한 판단유탈 내지 이유모순의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "논지 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s17",
    "text": "대법관 황선당(재판장) 이병후 김달식",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -121,8 +121,35 @@
    "id": "87누476-1",
    "set": "holdout",
    "old_expect": "transfer",
-   "old_facts": "date := 19870922, cause := some .auction, forValue := some true, transferred := some true, void := some false, rescinded := some false, ownerTaxed := some true",
-   "old_note": "원고 소유 부동산이 제3자 채무 담보를 위한 근저당권 실행 임의경매로 경락되어 경락인 명의로 이전등기되었다. 대법원은 임의경매는 환가행위로서 경락인이 소유권을 승계취득하므로 양도인은 물상보증인이고 경락대금은 물상보증인의 양도소득이라고 보아, 이를 소득세법 제4조 제1항 제3호·제3항의 자산의 양도로 본 원심을 지지했다."
+   "old_note": "원고 소유 부동산이 제3자 채무 담보를 위한 근저당권 실행 임의경매로 경락되어 경락인 명의로 이전등기되었다. 대법원은 임의경매는 환가행위로서 경락인이 소유권을 승계취득하므로 양도인은 물상보증인이고 경락대금은 물상보증인의 양도소득이라고 보아, 이를 소득세법 제4조 제1항 제3호·제3항의 자산의 양도로 본 원심을 지지했다.",
+   "court_conclusion": "transfer",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "원고소유의 판시 부동산",
+     "prop": "w.asset = some .realEstate"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "판시 소외인들 앞으로 경락",
+     "prop": "w.form = some .auction"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "auction"
+   ],
+   "model": "asset := some .realEstate\nform := some .auction",
+   "conclusion": {
+    "src": "s14",
+    "quote": "원심판결은 정당"
+   },
+   "status": "proved",
+   "goal": "TransferMet w",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "same_case_doctrine": []
   }
  ]
 }

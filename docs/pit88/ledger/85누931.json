@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 서부산세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 대구고등법원 1985.11.8. 선고 85구129 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "동업재산으로 조합에 출자한 자산은 출자자의 개인재산과는 별개의 조합재산을 이루어 조합원의 합유가 되고 출자자는 그 출자의 대가로 조합원의 지위를 취득하는 것이므로 조합에 대한 자산의 현물출자는 자산의 유상이전으로서 양도소득세의 과세원인인 양도에 해당한다고 하는 것이 당원의 일관된 견해인 바(당원 1984.12.26 선고 84누392; 1985.2.13 선고 84누549; 1985.4.23 선고 84누680; 1985.5.28 선고 84누545; 1985.11.12 선고 85누267,85누331, 85누339등 판결 참조), 이러한 취지에서 이 사건 소유권이전등기가 명의신탁에 불과하고 양도차익이 없다는 원고의 주장을 배척한 원심의 조치는 정당하고 거기에 소론과 같은 자산의 양도차익에 관한 법리를 오해한 위법이 없으므로 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 김덕주(재판장) 강우영 윤일영 오성환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,20 @@
    "id": "85누931-1",
    "set": "holdout",
    "old_expect": "transfer",
-   "old_facts": "date := 19860311, cause := some .inKind, forValue := some true, transferred := some true, ownerTaxed := some true",
-   "old_note": "원고는 이전등기가 명의신탁에 불과하다고 주장하였으나, 대법원은 조합에 대한 현물출자는 유상이전으로서 양도라는 일관된 견해에 따라 원고 주장을 배척한 원심을 지지하였다."
+   "old_note": "원고는 이전등기가 명의신탁에 불과하다고 주장하였으나, 대법원은 조합에 대한 현물출자는 유상이전으로서 양도라는 일관된 견해에 따라 원고 주장을 배척한 원심을 지지하였다.",
+   "court_conclusion": "transfer",
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 조치는 정당"
+   },
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "원고가 조합에 현물출자했다는 사실 문장이 없다. s8은 법리와 상고 배척만 말한다.",
+   "same_case_doctrine": []
   }
  ]
 }
