@@ -14,11 +14,6 @@ import VerifiedJudgeKr.NTS.SubstanceLaws
 import VerifiedJudgeKr.NTS.SubstanceCalibration
 import VerifiedJudgeKr.NTS.SubstanceValidation
 import VerifiedJudgeKr.NTS.SubstanceHoldout
-import VerifiedJudgeKr.CIT.Deduction
-import VerifiedJudgeKr.CIT.DeductionLaws
-import VerifiedJudgeKr.CIT.DeductionCalibration
-import VerifiedJudgeKr.CIT.DeductionValidation
-import VerifiedJudgeKr.CIT.DeductionHoldout
 import VerifiedJudgeKr.Gift.Scope
 import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
@@ -137,3 +132,5 @@ import VerifiedJudgeKr.CIT.BadDebt.Rules
 import VerifiedJudgeKr.CIT.BadDebt.Cases
 import VerifiedJudgeKr.CIT.AssetCost.Rules
 import VerifiedJudgeKr.CIT.AssetCost.Cases
+import VerifiedJudgeKr.CIT.Deduction.Rules
+import VerifiedJudgeKr.CIT.Deduction.Cases
