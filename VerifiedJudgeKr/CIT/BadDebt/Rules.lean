@@ -50,8 +50,12 @@ structure World where
   relationEnded : Option Date
   /-- 특수관계를 따질 기준일(대손사유 발생일 또는 채권 처분일). -/
   eventDate : Option Date
+  /-- 그 가지급금을 지급한 날. -/
+  advanceDate : Option Date
   /-- 피합병법인이 채권을 가지고 있었고 합병으로 승계했다. -/
   succeededByMerger : Bool
+  /-- 합병(분할)한 날. -/
+  mergerDate : Option Date
   /-- 피합병법인이 그 채권에 대손충당금을 설정했다. -/
   predecessorReserved : Bool
   /-- 당해 법인이 대손충당금을 손금으로 계상했다. -/
@@ -89,14 +93,18 @@ def GuaranteeExcluded (w : World) : Prop :=
 def RelatedAtEvent (w : World) : Prop :=
   w.related ∧ ¬ ∃ r e, w.relationEnded = some r ∧ w.eventDate = some e ∧ r < e
 
-/-- 특수관계자에게 업무와 관련 없이 지급한 가지급금(법 제28조 제1항 제4호 나목).
+/-- 특수관계자에게 업무와 관련 없이 지급한 가지급금(법 제28조 제1항 제4호 나목, 제34조 제3항 제2호·제19조의2 제2항 제2호).
+대손금·대손충당금의 제외는 1999. 1. 1. 이후 지급분부터다(법률 제5581호 부칙 제6조 제3항).
 [법리] 정당한 사유 없이 회수를 늦춘 채권도 가지급한 것과 같다(2007두23309). -/
 def AdvanceExcluded (w : World) : Prop :=
-  RelatedAtEvent w ∧ ¬ w.businessRelated ∧ ¬ w.delayJustified
+  RelatedAtEvent w ∧ ¬ w.businessRelated ∧ ¬ w.delayJustified ∧ ∃ d, w.advanceDate = some d ∧ 19990101 ≤ d
 
-/-- 합병등기일이 속하는 사업연도까지 계상하지 않은 회수불능채권은 피합병법인의 손금이다(영 제19조의2 제4항).
-합병법인의 손금이 아니다. -/
-def MergerExcluded (w : World) : Prop := w.succeededByMerger = true ∧ w.confirmedBeforeMerger
+/-- 합병등기일이 속하는 사업연도까지 계상하지 않은 회수불능채권은 피합병법인의 손금이다(영 제62조 제4항, 제19조의2
+제4항). 합병법인의 손금이 아니다. 청구권 소멸형이 아닌 사유(파산 등·부도)에만 적용하고, 2007. 2. 28. 이후 합병분부터다
+(대통령령 제19891호 부칙 제12조 제2항). -/
+def MergerExcluded (w : World) : Prop :=
+  w.succeededByMerger = true ∧ w.confirmedBeforeMerger ∧ (w.ground = .insolvency ∨ w.ground = .dishonor) ∧
+  ∃ d, w.mergerDate = some d ∧ 20070228 ≤ d
 
 /-- 대손 사유. -/
 def GroundMet (w : World) : Prop :=
@@ -118,23 +126,13 @@ def LossDeductible (w : World) : Prop :=
   w.fictitious = false ∧ ¬ GuaranteeExcluded w ∧ ¬ AdvanceExcluded w ∧ ¬ MergerExcluded w ∧
   ¬ (w.ground = .dishonor ∧ w.mortgage = true) ∧ LossBody w
 
-/-- 합병법인이 승계한 채권에 스스로 대손충당금을 설정해 손금에 산입할 수 있는 상태다.
-대손충당금은 결산조정사항이다(법 제34조 제1항 "손금으로 계상한 경우"). -/
-def SuccessorMayReserve (w : World) : Prop :=
-  w.succeededByMerger = true ∧ w.predecessorReserved = false ∧ w.reserveBooked = true
-
-/-- 대손충당금 한도를 결산 적립방법에 묶어 계산한 것은 위법하다(영 제61조 제2항의 선택적 한도, 2009두14965). -/
-def LimitComputationDefective (w : World) : Prop :=
-  w.financial = true ∧ w.officeBoundToBookingMethod = true
-
-/-- 대손처리(제각)를 근거로 채권 포기를 말할 수 있는 상태. 대손충당금 설정은 채권을 자산에 둔 채 평가계정을
-두는 것이라 여기에 들지 않는다(2008두2156). -/
-def WaiverByWriteOff (w : World) : Prop := w.writtenOff = true
+/-- 익금산입 쟁점에서 대손금 공제만 부정한다. 익금의 귀속·확정 자체는 말하지 않는다. -/
+def NoLossOffset (w : World) : Prop := ¬ LossDeductible w
 
 def World.base : World :=
   { periodEnd := none, ground := .unspecified, claim := .other, fictitious := false, booked := false,
     dishonorSixMonths := false, mortgage := false, guarantee := false, guaranteeDate := none,
-    relationEnded := none, eventDate := none, succeededByMerger := false, predecessorReserved := false,
+    relationEnded := none, eventDate := none, advanceDate := none, succeededByMerger := false, mergerDate := none, predecessorReserved := false,
     reserveBooked := false, writtenOff := false, financial := false, officeBoundToBookingMethod := false,
     confirmedUncollectible := False, extinguished := False, listedGuarantee := False, related := True,
     businessRelated := False, delayJustified := False, confirmedBeforeMerger := False }

@@ -8,19 +8,22 @@
  "base": "World.base",
  "goals": {
   "lawful": [
-   "¬ LossDeductible w"
+   "¬ LossDeductible w",
+   "NoLossOffset w"
   ],
   "unlawful": [
    "GroundMet w",
    "LossBody w",
-   "¬ AdvanceExcluded w",
-   "¬ WaiverByWriteOff w",
-   "LimitComputationDefective w",
-   "SuccessorMayReserve w"
+   "¬ AdvanceExcluded w"
   ],
   "undetermined": []
  },
- "weak_goals": ["GroundMet w", "LossBody w", "¬ AdvanceExcluded w", "¬ WaiverByWriteOff w", "LimitComputationDefective w", "SuccessorMayReserve w"],
+ "weak_goals": [
+  "NoLossOffset w",
+  "GroundMet w",
+  "LossBody w",
+  "¬ AdvanceExcluded w"
+ ],
  "conclusion_ko": {
   "lawful": "과세처분(대손 부인·익금산입·충당금 부인)이 적법하다",
   "unlawful": "과세처분이 위법하다",
@@ -45,9 +48,7 @@
   "TimingOk",
   "LossBody",
   "LossDeductible",
-  "SuccessorMayReserve",
-  "LimitComputationDefective",
-  "WaiverByWriteOff"
+  "NoLossOffset"
  ],
  "doctrines": {
   "booking": {
@@ -74,18 +75,6 @@
    "text": "정당한 사유 없이 회수를 늦춘 채권은 업무무관 가지급금으로 본다",
    "sources": [
     "2007두23309"
-   ]
-  },
-  "reserve_not_waiver": {
-   "text": "대손충당금 설정만으로는 채권 포기가 아니다",
-   "sources": [
-    "2008두2156"
-   ]
-  },
-  "limit_choice": {
-   "text": "대손충당금 한도는 결산 적립방법과 관계없이 선택할 수 있다",
-   "sources": [
-    "2009두14965"
    ]
   }
  },
