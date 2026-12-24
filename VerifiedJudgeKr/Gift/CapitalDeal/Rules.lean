@@ -133,7 +133,11 @@ structure World where
   discountLimitPct : Option Nat := none
   /-- 전환사채등을 발행법인으로부터 직접 인수·취득했다. -/
   acquiredFromIssuer : Option Bool := none
+  /-- 과세 근거가 법 제40조 제1항 제1호·제2호의 (나)목이다. -/
+  cbItemNa : Bool := false
   -- 평가적 원시 술어
+  /-- [평가] 신주인수권 등을 판 자가 증권거래법·자본시장법의 '인수인'이다. -/
+  sellerUnderwriter : Prop := False
   /-- [평가] 결손금이 없거나, 있더라도 주주가 얻은 이익이 특정법인 과세대상에 이르지 않는다. -/
   outsideSpecificCorp : Prop := False
   /-- [평가] 신주를 시가보다 낮은 가액으로 배정받았다. -/
@@ -261,6 +265,19 @@ def ListingNewShare (w : World) : Prop :=
 def CauseOk (w : World) : Prop :=
   w.basis = some .reorg ∨ w.basis = some .useService → ¬ (¬ w.related ∧ w.justCause)
 
+/-- 법 제40조 제1항 제1호·제2호 (나)목의 취득 경로: 발행법인으로부터 취득했거나 인수인으로부터 취득했다. -/
+def UnderwriterRoute (w : World) : Prop := w.acquiredFromIssuer = some true ∨ w.sellerUnderwriter
+
+/-- (나)목을 근거로 한 과세는 그 취득 경로를 요구한다. -/
+def ConvertibleRouteOk (w : World) : Prop :=
+  w.basis = some .convertible → w.cbItemNa = true → UnderwriterRoute w
+
+theorem not_underwriterRoute_of {w : World} (h : w.acquiredFromIssuer = some false) (hu : ¬ w.sellerUnderwriter) :
+    ¬ UnderwriterRoute w := by
+  rintro (h' | h')
+  · rw [h] at h'; cases h'
+  · exact hu h'
+
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
 
@@ -284,6 +301,7 @@ structure Lawful (w : World) : Prop where
   reorgForm : ReorgFormOk w
   cause : CauseOk w
   serviceNotLoan : ServiceNotLoan w
+  route : ConvertibleRouteOk w
   generalLimit : w.basis = some .general → GeneralClauseOk w
   listingOrigin : ListingOriginOk w
   mergerThreshold : MergerThresholdOk w

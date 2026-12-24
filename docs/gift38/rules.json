@@ -17,12 +17,14 @@
   ],
   "unlawful": [
    "¬ Lawful w",
+   "¬ UnderwriterRoute w",
    "¬ Lawful w ∧ ¬ GeneralClauseOk w",
    "NegativePartExcluded w"
   ],
   "undetermined": []
  },
  "weak_goals": [
+  "¬ UnderwriterRoute w",
   "SpecificCorpObject w",
   "NotExemptOffering w",
   "ListingNewShare w",
@@ -40,6 +42,7 @@
  },
  "whole_text_fields": [],
  "evaluative": [
+  "sellerUnderwriter",
   "outsideSpecificCorp",
   "issuedBelowValue",
   "justCause",
@@ -71,6 +74,8 @@
   "ListingOriginOk",
   "ListingNewShare",
   "CauseOk",
+  "UnderwriterRoute",
+  "ConvertibleRouteOk",
   "VoidDecree",
   "DecreeOk",
   "SpecificCorpObject",
