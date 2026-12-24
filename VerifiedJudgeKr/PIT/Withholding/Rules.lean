@@ -150,7 +150,6 @@ structure World where
   asset : Option Asset := none
   lumpSumPrice : Option Nat := none
   patentUnregisteredInKorea : Bool := false
-  usedInKoreanProduction : Bool := false
   /-- 잉여금 가운데 기업회계상 잉여금을 자본에 전입해 주주가 무상주를 받았다. -/
   accountingSurplusCapitalized : Bool := false
   bonusSharesIssued : Bool := false
