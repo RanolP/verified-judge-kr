@@ -208,8 +208,8 @@ def MainDealer (w : World) : Prop :=
 def TradingWithinTwoYears (w : World) : Prop :=
   MainDealer w ∧ ∃ a y, AcquiredOn w a ∧ w.fiscalYear = some y ∧ y * 10000 + 1231 ≤ addMonths a 24
 
-/-- 업무용 건설에 착공한 토지는 업무에 직접 사용한 것으로 본다(구 규칙 제18조 제6항, 1990. 4. 4. 신설, 시행 후 최초 종료
-사업연도부터). 정당한 사유 없이 중단한 기간은 빠지므로 중단 없이 계속한 때만 인정한다. 그 해가 시작하기 전의 착공만 본다. -/
+/-- 업무용 건설에 착공한 토지는 업무에 직접 사용한 것으로 본다(구 규칙 제18조. 1990. 4. 4. 재무부령 제1818호에서는 제5항,
+1990. 10. 22.부터 제6항. 제1818호 부칙 제2조: 시행 후 최초 종료 사업연도부터). 정당한 사유 없이 중단한 기간은 빠지므로 중단 없이 계속한 때만 인정한다. 그 해가 시작하기 전의 착공만 본다. -/
 def ConstructionAsUse (w : World) : Prop :=
   w.constructionContinued = true ∧ ∃ s y, w.constructionStart = some s ∧ w.fiscalYear = some y ∧ 1990 ≤ y ∧ s < y * 10000 + 101
 
