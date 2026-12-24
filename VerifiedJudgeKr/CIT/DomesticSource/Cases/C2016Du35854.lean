@@ -1,0 +1,70 @@
+import VerifiedJudgeKr.CIT.DomesticSource.Rules
+
+/-!
+# 대법원 2020-01-16 선고 2016두35854 (법인세부과처분취소·지방소득세부과처분취소·지방소득세부과처분취소·지방소득세부과처분취소·지방소득세부과처분취소·지방소득세부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_2020-01-16_2016두35854_35861_35878_35885_35892_35908.md` (sha256 `04bd1697d6547d3f…`).
+문장 대장: `docs/cit93/ledger/2016두35854.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.CIT.DomesticSource.Cases.C2016Du35854
+
+namespace I1
+
+/-!
+## 쟁점 2016두35854-1 — 검증용(사후 검증)
+
+법원의 결론: 과세(원천징수 포함)가 적법하지 않다
+[s44] 원문: "수익적 소유자가 아님을 전제로 한 이 사건 처분은 위법하다"
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "배당과 이자(이하 ‘이 사건 배당 등’이라 한다)를 수취하였다" -/
+  f1 : w.asserted = .dividend
+  /-- [s11] 원문: "한·룩 조세조약" -/
+  f2 : w.claimed = some .luxembourg
+  /-- [s10] 원문: "룩셈부르크의 집합투자기구에 관한 법에 의하여 설립된" -/
+  f3 : w.recipientState = some .luxembourg
+  /-- [s15] 원문: "이 사건 SICAV에 대하여 한·룩 조세조약을 적용하지 않았다" -/
+  f4 : w.taxedAs = .recipient
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s27] 원문: "룩셈부르크에서 포괄적인 납세의무를 부담하는 룩셈부르크의 거주자에 해당" -/
+  a1 : w.liable
+  /-- [s42] 원문: "이 사건 배당 등에 대하여 수익적 소유자가 되었다고 보아야 한다" -/
+  a2 : ¬ w.obligedToPass
+  /-- [s64] 원문: "지주회사’로 보기 어렵고" -/
+  a3 : ¬ w.excludedHolding
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
+  refine not_taxable_of_shield ⟨.luxembourg, hf.f2, ⟨Or.inl ⟨Or.inr hf.f4, hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩
+  simp [Relief, TreatyExcluded, hf.f1, ha.a3]
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    asserted := .dividend
+    claimed := some .luxembourg
+    recipientState := some .luxembourg
+    taxedAs := .recipient
+    liable := True
+    obligedToPass := False
+    excludedHolding := False }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.CIT.DomesticSource.Cases.C2016Du35854

@@ -132,6 +132,8 @@ structure World where
   obligedToPass : Prop          -- [평가] 받은 소득을 타인에게 이전할 법적·계약상 의무가 있다
   liable : Prop                 -- [평가] 조약 혜택을 주장하는 자가 거주지국에서 포괄적 납세의무를 진다
   separateSubject : Prop        -- [평가] 단체가 구성원과 별개의 권리·의무 귀속주체다
+  excludedHolding : Prop        -- [평가] 한·룩 협약 제28조가 적용을 배제하는 지주회사다
+  mainPurposeTreatyUse : Prop   -- [평가] 적정한 경제적 이유 없이 조약 이용이 주요 목적이다(한·독 제27조 제2항)
 
 def World.base : World :=
   { lawBefore := none, payDate := none, asserted := .other, hasKRPE := none,
@@ -149,7 +151,7 @@ def World.base : World :=
     loanInSubstance := False, recipientBizInKR := False, secretInfo := False, ordinaryService := False, isImplement := False,
     coreServiceInKR := False, beyondActualLoss := False, nominalLacksControl := False,
     otherControls := False, avoidancePurpose := False, obligedToPass := False, liable := False,
-    separateSubject := False }
+    separateSubject := False, excludedHolding := False, mainPurposeTreatyUse := False }
 
 /-! ## 버전
 
@@ -281,9 +283,14 @@ def Disregarded (w : World) : Prop := w.nominalLacksControl ∧ w.otherControls 
 사업에 쓰는 감가상각 대상 재산(특허·노하우)은 아니고, 상표는 감가상각 대상이 아니어서 맞다(2022두33507 등). -/
 def CapitalAssetUS (w : World) : Prop := w.trademarkSold = true ∨ w.usedInBusiness = false
 
+/-- 조약 자체의 배제 조항. -/
+def TreatyExcluded (s : State) (w : World) : Prop :=
+  (s = .luxembourg ∧ w.excludedHolding) ∨ (s = .germany ∧ w.mainPurposeTreatyUse)
+
 /-- 조약이 그 소득 구분에 혜택(면제·제한세율)을 주는 것. 조약 문언은 저장소에 없어 판결이 적거나 그 사건에서
 혜택이 다투어진 (나라, 구분)만 옮겼다. 목록에서 빠진 조합은 `¬ Shielded`가 공허해지므로, 다투어진 조합은 넣는다. -/
 def Relief (s : State) (w : World) : Prop :=
+  ¬ TreatyExcluded s w ∧
   match w.asserted with
   -- 한·미 협약 제16조 제1항
   | .intangibleSale => s = .us ∧ w.contingentPrice = some false ∧ CapitalAssetUS w
@@ -292,7 +299,7 @@ def Relief (s : State) (w : World) : Prop :=
   -- 부동산주식. 한·미는 1999년 상호합의로 소재지국이 과세하므로 넣지 않는다(2015두2611)
   | .realEstateShare => s = .belgium ∨ s = .malaysia
   -- 배당 제한세율
-  | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us ∨ s = .malaysia
+  | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us ∨ s = .malaysia ∨ s = .luxembourg
   -- 이자 제한세율. [법리] 지연손해금은 조약의 이자가 아니다(2014두39784)
   | .interest => w.delayDamages = false
   -- 사용료 면제·제한세율(한·아일랜드 제12조 등)
@@ -308,11 +315,12 @@ def PassiveIncome (w : World) : Prop :=
 /-- `s`국과의 조약 혜택을 받을 자가 있다. 소득은 명의대로 귀속되고, 과세관청이 다른 자를 납세의무자로 삼아
 실질과세가 인정될 때만 그 자에게 옮아간다(과세관청 스스로 명의자에게 과세했으면 명의자가 귀속자다).
 [법리] 거주자는 포괄적 납세의무자(2013두7711), 미국법인은 거주자(한·미 제3조), 수익적 소유자는 이전 의무가
-없는 자(2016두30132 등). -/
+없는 자(2016두30132 등). 실질과세로 인정된 실질귀속자는 지배·관리자이므로 이전 의무를 따로 묻지 않는다. -/
 def Entitled (s : State) (w : World) : Prop :=
-  (((¬ Disregarded w ∨ w.taxedAs = .recipient) ∧ w.recipientState = some s) ∨
+  (((¬ Disregarded w ∨ w.taxedAs = .recipient) ∧ w.recipientState = some s ∧
+        (PassiveIncome w → ¬ w.obligedToPass)) ∨
       (Disregarded w ∧ w.ownerState = some s)) ∧
-    (w.liable ∨ (s = .us ∧ w.usCorporation = true)) ∧ (PassiveIncome w → ¬ w.obligedToPass)
+    (w.liable ∨ (s = .us ∧ w.usCorporation = true))
 
 /-- 다투어지는 조약이 과세를 (그만큼) 막는다. -/
 def Shielded (w : World) : Prop := ∃ s, w.claimed = some s ∧ Entitled s w ∧ Relief s w
@@ -345,11 +353,11 @@ theorem not_taxable_of_taxpayer {v : PatentView} {w : World} (h : ¬ ProperTaxpa
 theorem not_shielded_of_states {w : World} {s : State} (hc : w.claimed = some s)
     (hr : w.recipientState ≠ some s ∨ (Disregarded w ∧ w.taxedAs ≠ .recipient)) (ho : w.ownerState ≠ some s ∨ ¬ Disregarded w) :
     ¬ Shielded w := by
-  intro ⟨s', hc', ⟨he, _, _⟩, _⟩
+  intro ⟨s', hc', ⟨he, _⟩, _⟩
   have hs : s' = s := Option.some.inj (hc'.symm.trans hc)
   subst hs
   cases he with
-  | inl h => exact hr.elim (fun a => a h.2) (fun d => h.1.elim (fun n => n d.1) d.2)
+  | inl h => exact hr.elim (fun a => a h.2.1) (fun d => h.1.elim (fun n => n d.1) d.2)
   | inr h => exact ho.elim (fun a => a h.2) (fun d => d h.1)
 
 end VJK.CIT.DomesticSource

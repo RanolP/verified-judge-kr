@@ -448,7 +448,7 @@
    },
    "status": "proved",
    "goal": "¬ Taxable .territorial w",
-   "proof": "refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4, ?_⟩, ?_⟩\n· intro h\n  simp [PassiveIncome, hf.f1] at h\n· simp [Relief, hf.f1]",
+   "proof": "refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
    "note": "론스타 유에스 유한책임사원(미국 거주자) 귀속 부분에 관한 쟁점이다. 경정청구 적격(s48-51)은 규칙에 없다.",
    "same_case_doctrine": [
     "substance"

@@ -18,162 +18,162 @@
   {
    "id": "s1",
    "text": "【원고, 상고인 겸 피상고인】 타이거유동화전문 유한회사 (소송대리인 변호사 백제흠 외 2인)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인 겸 상고인】 역삼세무서장 (소송대리인 법무법인(유한) 태평양 담당변호사 유철형 외 2인)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【환송판결】 대법원 2015. 3. 26. 선고 2013두7711 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 각자가 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유(상고이유서 제출기간이 지난 후 제출된 상고이유보충서 등의 기재는 상고이유를 보충하는 범위 내에서)를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "1. 원고의 상고이유 제1점, 제2점과 피고의 상고이유 제2점에 대한 판단",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "가. 원심은 이 사건 배당소득 지급 당시 독일의 유한합자회사인 TMW Asia Property Fund I GmbH ＆ Co. KG(이하 ‘TMW’라 한다)의 구성원 중 독일에서 포괄적인 납세의무를 부담하는 독일 거주자와 그렇지 않은 오스트리아 및 룩셈부르크 거주자 범위를 거주자증명서 등에 기초하여 심리한 후, 이 사건 배당소득 중 독일 거주자인 구성원의 비율에 해당하는 금액에 대해서는 대한민국과 독일연방공화국 간의 소득과 자본에 대한 조세의 이중과세회피와 탈세방지를 위한 협정(이하 ‘한·독 조세조약’이라 한다) 제10조 제2항 (나)목에 정한 15% 제한세율을, 나머지 구성원의 비율에 해당하는 금액에 대해서는 구 법인세법(2008. 12. 26. 법률 제9267호로 개정되기 전의 것) 제98조 제1항 제3호에 정한 25% 세율을 각 적용하여야 한다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "나. 원심판결 이유와 원심이 적법하게 채택한 증거를 살펴보면, 원심의 위와 같은 판단은 환송판결의 취지에 따른 것으로서 정당하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "거기에 조세조약상 거주자 여부, 한·독 조세조약의 적용 범위, 독일 거주자 비율의 증명책임에 관한 법리 등을 오해한 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "2. 피고의 상고이유 제1점에 대한 판단",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "가. 한·독 조세조약 제27조 제1항 (가)목은 ‘한·독 조세조약은 일방체약국이 자국의 국내법 규정이 한·독 조세조약에 포함된 원칙과 부합하는 한 탈세나 조세회피의 방지에 관한 이들 규정을 적용하지 아니한다고 의미하는 것으로 해석되지 아니한다’고 정하고 있다.",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s14",
    "text": "또한 같은 조 제2항은 “제1항의 규정에 따를 것을 조건으로 제10조 제2항, 제11조 제2항, 제12조 제2항 및 제21조의 규정에 언급된 제한은 배당 지급에 관한 주식 또는 기타 권리의 설정이나 양도, 또는 이자 지급에 관한 채권의 설정이나 양도, 또는 사용료 지급에 관한 권리의 설정이나 양도, 또는 기타소득의 지급에 관한 권리의 설정이나 양도에 있어서 관련 사업운영에 대한 적정한 경제적 이유 없이 그 설정이나 양도에 의하여 제10조, 제11조, 제12조 및 제21조를 이용하는 것이 관계인의 주요한 목적일 경우에는 적용하지 아니한다.”라고 규정하고 있다.",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s15",
    "text": "한편 구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것) 제14조 제1항은 “과세의 대상이 되는 소득·수익·재산·행위 또는 거래의 귀속이 명의일 뿐이고 사실상 귀속되는 자가 따로 있는 때에는 사실상 귀속되는 자를 납세의무자로 하여 세법을 적용한다.”라고 하여 실질과세 원칙을 천명하고 있다.",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s16",
    "text": "따라서 소득이나 수익, 재산, 행위 또는 거래 등의 과세대상에 관하여 귀속명의와 달리 실질적으로 이를 지배·관리하는 자가 따로 있는 경우에는 형식이나 외관을 이유로 귀속명의자를 납세의무자로 삼을 것이 아니라, 실질과세 원칙에 따라 실질적으로 당해 과세대상을 지배·관리하는 자를 납세의무자로 삼아야 한다(대법원 2012. 1. 19. 선고 2008두8499 전원합의체 판결 참조). 이러한 원칙은 법률과 같은 효력을 가지는 조세조약의 해석과 적용에서도 이를 배제하는 특별한 규정이 없는 한 그대로 적용된다(대법원 2012. 4. 26. 선고 2010두11948 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s17",
    "text": "위와 같은 관련 법령의 문언, 내용, 체계, 목적 등을 종합하면, 한·독 조세조약 제27조 제2항이 한·독 조세조약의 해석과 적용에서 실질과세 원칙을 배제하는 특별한 규정은 아니라고 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s18",
    "text": "그리고 한·독 조세조약 제27조 제2항에 따라 같은 조약 제10조 제2항, 제11조 제2항, 제12조 제2항, 제21조에 정해진 제한을 적용할지 여부는 배당·이자·사용료·기타소득의 지급에 관한 권리 등을 설정 또는 양도한 경위, 관련 사업의 목적과 내용, 관계인의 사업운영에 관한 역할과 해당 소득에 대한 지배관리 여부 등 여러 사정을 종합적으로 고려하여 판단하여야 한다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s19",
    "text": "나. 원심판결 이유 및 원심이 적법하게 채택한 증거에 의하면, 다음과 같은 사실을 알 수 있다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "(1) TMW는 일본, 호주, 싱가포르, 태국, 중국, 홍콩, 말레이시아, 대한민국, 인도 등 아시아 국가의 부동산 및 부동산에 관한 권리, 부동산 회사 등에 투자하는 것을 주된 목적으로 설립되어, 2003. 5.경부터 2009. 10.경까지 아시아 각국에서 총 29건의 투자를 진행하여 2010. 12. 31. 당시 1,980,000,000유로의 자산을 보유하였다.",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s21",
    "text": "(2) 독일의 유한회사인 TMW Hansol GmbH(이하 ‘TMW Hansol’이라 한다)는 원고를 설립하여 원고 발행주식 100%를 취득하였는데, TMW는 TMW Hansol의 발행주식 전부를 보유하였고 TMW Hansol에 원고의 발행주식 인수대금을 조달하여 주었다.",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s22",
    "text": "(3) TMW는 2003. 3.경 투자위원회의 승인을 받아 ○○빌딩을 취득하기로 결정하였으며, TMW Hansol은 원고로 하여금 2003. 5. 16. ○○빌딩을 취득하도록 하였다.",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s23",
    "text": "(4) TMW Hansol은 원고의 발행주식을 보유하는 것 외에는 별다른 사업활동이 없었고, TMW와 소재지, 연락처, 이사가 동일하며 독립된 인적 구성원이 없었을 뿐 아니라, 원고로부터 이 사건 배당소득을 받은 후 독일의 자본이득세를 제외한 금액 전부를 곧바로 TMW에게 지급하였다.",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s24",
    "text": "(5) TMW는 2008. 4.경 투자위원회의 승인을 받아 ○○빌딩을 매각하기로 결정하였고, TMW Hansol이 곧바로 원고 주주총회에서 위 빌딩을 매각하기로 의결하였으며, 그 후 원고는 이를 매각하였다.",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s25",
    "text": "다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s26",
    "text": "위와 같은 사실관계를 앞서 본 법리에 따라 살펴보면, 이 사건 배당소득의 실질귀속자인 TMW가 그 귀속명의자에 불과한 TMW Hansol을 설립하여 원고 발행주식을 취득하였더라도 관련 사업운영에 대한 적정한 경제적 이유 없이 한·독 조세조약 제10조 제2항 (나)목의 15% 제한세율 적용을 주요한 목적으로 삼은 것이라고 보기 어렵다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s27",
    "text": "따라서 TMW에 대하여 한·독 조세조약 제27조 제2항을 이유로 위 15% 제한세율의 적용을 배제할 수는 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s28",
    "text": "라. 원심이 같은 취지에서, TMW Hansol이 한·독 조세조약 제10조 제2항 (가)목의 5% 제한세율을 적용하여야 한다고 주장하는 것은 같은 조약 제27조 제2항에 의하여 허용될 수 없으나, TMW에게는 같은 조약 제10조 제2항 (나)목의 15% 제한세율을 적용할 수 있다고 판단한 것은 정당하다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s29",
    "text": "거기에 한·독 조세조약의 해석과 적용에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s30",
    "text": "3. 결론",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s31",
    "text": "그러므로 원고와 피고의 상고를 모두 기각하고 상고비용은 각자가 부담하도록 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s32",
    "text": "대법관 민유숙(재판장) 조희대(주심) 김재형 이동원",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -181,22 +181,183 @@
    "id": "2016두865-1",
    "set": "validation",
    "old_expect": "lawful",
-   "old_facts": "date := 20081225, category := some .dividend, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false",
-   "old_note": "환송 후 재상고심. 대법원은 TMW Hansol이(가) 원고 주식 보유 외에 별다른 사업활동이 없고 TMW와 소재지·연락처·이사가 같으며 받은 배당을 곧바로 TMW에 지급한 사실을 들어 TMW를 배당소득의 실질귀속자, TMW Hansol을(를) 귀속명의자에 불과하다고 보았다. TMW Hansol이(가) 5% 제한세율을 주장하는 것은 한·독 조세조약 제27조"
+   "old_note": "환송 후 재상고심. 대법원은 TMW Hansol이(가) 원고 주식 보유 외에 별다른 사업활동이 없고 TMW와 소재지·연락처·이사가 같으며 받은 배당을 곧바로 TMW에 지급한 사실을 들어 TMW를 배당소득의 실질귀속자, TMW Hansol을(를) 귀속명의자에 불과하다고 보았다. TMW Hansol이(가) 5% 제한세율을 주장하는 것은 한·독 조세조약 제27조",
+   "court_conclusion": "lawful",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "이 사건 배당소득",
+     "prop": "w.asserted = .dividend"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "독일연방공화국 간의 소득과 자본에 대한 조세",
+     "prop": "w.claimed = some .germany"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "asserted := .dividend\nclaimed := some .germany",
+   "conclusion": {
+    "src": "s29",
+    "quote": "법리를 오해하여 판결에 영향을 미친 잘못이 없다"
+   },
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "5% 제한세율((가)목) 주장이 배척된 부분이다. 실질귀속자 TMW의 독일 거주 구성원 몫에는 15%가 적용되므로 `¬ Shielded`는 성립하지 않고, 규칙에 세율 단계가 없다.",
+   "same_case_doctrine": []
   },
   {
    "id": "2016두865-2",
    "set": "validation",
    "old_expect": "unlawful",
-   "old_facts": "date := 20081225, category := some .dividend, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some true",
-   "old_note": "원심은 배당소득 중 독일에서 포괄적 납세의무를 부담하는 독일 거주자 구성원 비율 부분에는 한·독 조세조약 제10조 제2항 (나)목의 15% 제한세율을 적용하여야 한다고 판단하였고, 대법원은 이를 환송판결에 따른 것으로 정당하다고 하였다. 또 TMW가 귀속명의자를 세워 주식을 취득하였더라도 적정한 경제적 이유 없이 15% 제한세율 적용을 주요 목적으로 삼은 "
+   "old_note": "원심은 배당소득 중 독일에서 포괄적 납세의무를 부담하는 독일 거주자 구성원 비율 부분에는 한·독 조세조약 제10조 제2항 (나)목의 15% 제한세율을 적용하여야 한다고 판단하였고, 대법원은 이를 환송판결에 따른 것으로 정당하다고 하였다. 또 TMW가 귀속명의자를 세워 주식을 취득하였더라도 적정한 경제적 이유 없이 15% 제한세율 적용을 주요 목적으로 삼은 ",
+   "court_conclusion": "unlawful",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "이 사건 배당소득",
+     "prop": "w.asserted = .dividend"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "독일연방공화국 간의 소득과 자본에 대한 조세",
+     "prop": "w.claimed = some .germany"
+    },
+    {
+     "name": "f3",
+     "src": "s26",
+     "quote": "귀속명의자에 불과한 TMW Hansol",
+     "prop": "w.taxedAs = .owner"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "독일 거주자인 구성원",
+     "prop": "w.ownerState = some .germany"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s26",
+     "quote": "귀속명의자에 불과한 TMW Hansol",
+     "prop": "w.nominalLacksControl"
+    },
+    {
+     "name": "a2",
+     "src": "s26",
+     "quote": "귀속명의자에 불과한 TMW Hansol",
+     "prop": "w.otherControls"
+    },
+    {
+     "name": "a3",
+     "src": "s26",
+     "quote": "귀속명의자에 불과한 TMW Hansol",
+     "prop": "w.avoidancePurpose"
+    },
+    {
+     "name": "a4",
+     "src": "s9",
+     "quote": "독일에서 포괄적인 납세의무를 부담하는 독일 거주자",
+     "prop": "w.liable"
+    },
+    {
+     "name": "a5",
+     "src": "s26",
+     "quote": "15% 제한세율 적용을 주요한 목적으로 삼은 것이라고 보기 어렵다",
+     "prop": "¬ w.mainPurposeTreatyUse"
+    }
+   ],
+   "doctrines_used": [
+    "substance",
+    "entity"
+   ],
+   "model": "asserted := .dividend\nclaimed := some .germany\ntaxedAs := .owner\nownerState := some .germany\nnominalLacksControl := True\notherControls := True\navoidancePurpose := True\nliable := True\nmainPurposeTreatyUse := False",
+   "conclusion": {
+    "src": "s10",
+    "quote": "원심의 위와 같은 판단은 환송판결의 취지에 따른 것으로서 정당하다"
+   },
+   "status": "proved",
+   "goal": "¬ Taxable .territorial w",
+   "proof": "refine not_taxable_of_shield ⟨.germany, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f4⟩, Or.inl ha.a4⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1, ha.a5]",
+   "note": "독일 거주 구성원 비율 부분(15%)에 관한 쟁점이다. 귀속 3요건은 \"귀속명의자에 불과\"라는 한 문장에서 받았다(이 판결의 법리 문단이 3요건을 정의한다). 거주자 범위 판단은 환송심(원심) 것을 대법원이 수긍했다.",
+   "same_case_doctrine": [
+    "substance"
+   ]
   },
   {
    "id": "2016두865-3",
    "set": "validation",
    "old_expect": "lawful",
-   "old_facts": "date := 20081225, category := some .dividend, taxKind := some .corporate, assessed := some .entity, domesticPayer := some true, domesticAsset := some true, treatyBars := some true, conduit := some true, ownerTreatyBars := some false",
-   "old_note": "원심은 거주자증명서 등에 기초하여 TMW 구성원 중 독일 거주자와 그렇지 않은 오스트리아·룩셈부르크 거주자의 범위를 심리한 다음, 독일 거주자가 아닌 구성원 비율에 해당하는 금액에는 구 법인세법 제98조 제1항 제3호의 25% 세율을 적용하여야 한다고 판단하였다. 대법원은 이를 환송판결에 따른 것으로 정당하다고 하여 원고 상고를 기각하였다(조세조약상 거주자"
+   "old_note": "원심은 거주자증명서 등에 기초하여 TMW 구성원 중 독일 거주자와 그렇지 않은 오스트리아·룩셈부르크 거주자의 범위를 심리한 다음, 독일 거주자가 아닌 구성원 비율에 해당하는 금액에는 구 법인세법 제98조 제1항 제3호의 25% 세율을 적용하여야 한다고 판단하였다. 대법원은 이를 환송판결에 따른 것으로 정당하다고 하여 원고 상고를 기각하였다(조세조약상 거주자",
+   "court_conclusion": "lawful",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "이 사건 배당소득",
+     "prop": "w.asserted = .dividend"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "독일연방공화국 간의 소득과 자본에 대한 조세",
+     "prop": "w.claimed = some .germany"
+    },
+    {
+     "name": "f3",
+     "src": "s26",
+     "quote": "귀속명의자에 불과한 TMW Hansol",
+     "prop": "w.taxedAs = .owner"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "독일 거주자와 그렇지 않은 오스트리아",
+     "prop": "w.ownerState = some .other ∨ w.ownerState = some .luxembourg"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s26",
+     "quote": "귀속명의자에 불과한 TMW Hansol",
+     "prop": "w.nominalLacksControl"
+    },
+    {
+     "name": "a2",
+     "src": "s26",
+     "quote": "귀속명의자에 불과한 TMW Hansol",
+     "prop": "w.otherControls"
+    },
+    {
+     "name": "a3",
+     "src": "s26",
+     "quote": "귀속명의자에 불과한 TMW Hansol",
+     "prop": "w.avoidancePurpose"
+    }
+   ],
+   "doctrines_used": [
+    "substance",
+    "entity"
+   ],
+   "model": "claimed := some .germany\nownerState := some .luxembourg\ntaxedAs := .owner\nasserted := .dividend\nnominalLacksControl := True\notherControls := True\navoidancePurpose := True",
+   "conclusion": {
+    "src": "s29",
+    "quote": "법리를 오해하여 판결에 영향을 미친 잘못이 없다"
+   },
+   "status": "proved",
+   "goal": "¬ Shielded w",
+   "proof": "refine not_shielded_of_states (s := .germany) hf.f2 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)\nrcases hf.f4 with h | h <;> simp [h]",
+   "note": "독일 거주자가 아닌 구성원 비율 부분(25%)에 관한 쟁점이다.",
+   "same_case_doctrine": [
+    "substance"
+   ]
   }
  ]
 }

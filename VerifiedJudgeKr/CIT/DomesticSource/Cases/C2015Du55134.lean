@@ -100,10 +100,8 @@ structure Assessments (w : World) : Prop where
   a4 : w.liable
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
-  refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4, ?_⟩, ?_⟩
-  · intro h
-    simp [PassiveIncome, hf.f1] at h
-  · simp [Relief, hf.f1]
+  refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4⟩, ?_⟩
+  simp [Relief, TreatyExcluded, hf.f1]
 
 #assert_no_extra_axioms holding
 
