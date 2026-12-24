@@ -79,6 +79,12 @@ structure World where
   /-- 거래 전후 1주당 가액이 모두 부수다. -/
   bothNegative : Bool := false
   valBase : Option ValBase := none
+  /-- 증여일 당시 이월결손금이 있다. -/
+  carriedLoss : Option Bool := none
+  /-- 증여일이 속하는 사업연도에 결손금이 발생했다. -/
+  yearLoss : Bool := false
+  /-- 사업연도 개시일부터 증여일까지의 손금이 익금을 초과했다. -/
+  lossUntilGift : Option Bool := none
   /-- 증자 관련 결의의 부존재확인판결이 확정되고 등기가 회복되었다. -/
   nonexistenceJudgment : Bool := false
   /-- 특수관계에 있는 자가 법인의 채무를 면제했거나 법인에 재산을 증여·무상대부했다. -/
@@ -144,6 +150,18 @@ def PaymentDateBase (w : World) : Prop :=
 def JudgmentDefeatsTax (w : World) : Prop :=
   w.nonexistenceJudgment = true ∧ ¬ w.collusiveSuit
 
+/-- 구 법 제41조·영 제31조 제1항 제1호의 '결손금이 있는 법인': 이월결손금이 있거나, 증여일이 속하는 사업연도의
+결손금이 있다. [법리: year_loss] 증여일까지의 손익으로 따지는 배제([법리: loss_until_gift])는 `LossCorpOk`에 둔다. -/
+def LossCorp (w : World) : Prop :=
+  w.carriedLoss = some true ∨ w.yearLoss = true
+
+/-- 결손법인으로서의 과세: 이월결손금이 없는 법인은 증여일까지의 결손이 있어야 한다. -/
+def LossCorpOk (w : World) : Prop :=
+  w.basis = some .specificCorp → w.carriedLoss = some false → w.lossUntilGift ≠ some false
+
+/-- 특정법인(결손법인) 요건. -/
+def SpecificLossCorp (w : World) : Prop := w.basis = some .specificCorp ∧ LossCorp w
+
 /-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
 
@@ -162,5 +180,6 @@ structure Lawful (w : World) : Prop where
   gain : GainExists w
   beforeValue : BeforeValueOk w
   decree : DecreeOk w
+  lossCorp : LossCorpOk w
 
 end VJK.Gift.CapitalDeal

@@ -10,6 +10,7 @@
   "lawful": [
    "Lawful w",
    "SpecificCorpObject w",
+   "SpecificLossCorp w",
    "PaymentDateBase w",
    "¬ JudgmentDefeatsTax w"
   ],
@@ -21,6 +22,8 @@
  },
  "weak_goals": [
   "SpecificCorpObject w",
+  "SpecificLossCorp w",
+  "SpecificLossCorp w",
   "PaymentDateBase w",
   "¬ JudgmentDefeatsTax w",
   "NegativePartExcluded w"
@@ -46,6 +49,9 @@
   "BeforeValueOk",
   "PaymentDateBase",
   "JudgmentDefeatsTax",
+  "LossCorp",
+  "LossCorpOk",
+  "SpecificLossCorp",
   "VoidDecree",
   "DecreeOk",
   "SpecificCorpObject",
@@ -98,6 +104,18 @@
    "text": "담합 제소로 받은 결의부존재확인 확정판결은 증여세 부과처분에 영향이 없다",
    "sources": [
     "2006두10672"
+   ]
+  },
+  "year_loss": {
+   "text": "이월결손금이 없어도 증여일이 속하는 사업연도의 결손금이 있으면 결손법인이다",
+   "sources": [
+    "2008두6813"
+   ]
+  },
+  "loss_until_gift": {
+   "text": "이월결손금이 없는 법인은 사업연도 개시일부터 증여일까지의 손금이 익금을 초과해야 결손금이 있는 법인이다",
+   "sources": [
+    "2014두5392"
    ]
   },
   "intent_irrelevant": {
