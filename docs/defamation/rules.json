@@ -1,6 +1,6 @@
 {
  "area": "defamation",
- "title": "명예훼손·모욕 (형법 제307조·제309조·제310조·제311조, 정보통신망법 제70조)",
+ "title": "명예훼손·모욕 (형법 제307조~제311조, 정보통신망법 제70조)",
  "lean_ns": "VJK.Crim.DefamationLedger",
  "lean_dir": "VerifiedJudgeKr/Crim/Defamation",
  "rules_module": "VerifiedJudgeKr.Crim.Defamation.Rules",
@@ -10,6 +10,7 @@
   "guilty": [
    "G307Fact w",
    "G307False w",
+   "G308 w",
    "G309Fact w",
    "G309False w",
    "G70Fact w",
@@ -21,6 +22,7 @@
   "notGuilty": [
    "¬ G307Fact w",
    "¬ G307False w",
+   "¬ G308 w",
    "¬ G309Fact w",
    "¬ G309False w",
    "¬ G70Fact w",
@@ -30,7 +32,8 @@
    "¬ G309Fact w ∧ ¬ G309False w",
    "¬ G70Fact w ∧ ¬ G70False w",
    "¬ G311 w ∧ ¬ G70Fact w",
-   "¬ G311 w ∧ ¬ G307Fact w"
+   "¬ G311 w ∧ ¬ G307Fact w",
+   "¬ G307Fact w ∧ ¬ G307False w ∧ ¬ G308 w"
   ],
   "undetermined": []
  },
@@ -78,7 +81,9 @@
   "G309False",
   "G70Fact",
   "G70False",
-  "G311"
+  "G311",
+  "UnpublishedInterview",
+  "G308"
  ],
  "doctrines": {
   "publicity_spread": {
@@ -121,6 +126,12 @@
    "text": "본인만 들을 수 있게 그 본인에 관한 말을 하면 공연성이 없다",
    "sources": [
     "2004도2880"
+   ]
+  },
+  "journalist_unpublished": {
+   "text": "기자를 통해 적시한 경우 보도되지 않았으면 전파가능성이 없어 공연성이 없다",
+   "sources": [
+    "99도5622"
    ]
   }
  },

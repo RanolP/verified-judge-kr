@@ -284,7 +284,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "발언 청중·공연성, 명예훼손 내용, 고의를 인정하는 구절이 법원 판단에 없다(청중은 공소사실 요지에만 있다). 사자명예훼손(제308조) 규칙도 없다.",
+   "unproved_reason": "발언 청중·공연성, 명예훼손 내용, 고의를 인정하는 구절이 법원 판단에 없다(청중은 공소사실 요지에만 있다). 그래서 제308조 요건을 채울 수 없다.",
    "model": "falsityProven := True\nknewFalse := True",
    "same_case_doctrine": []
   }

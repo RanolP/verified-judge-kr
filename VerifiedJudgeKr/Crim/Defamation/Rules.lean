@@ -54,6 +54,8 @@ structure World where
   medium : Option Medium
   victim : Option Victim
   toldTo : Option Recipient
+  /-- 말을 들은 기자가 기사화하여 보도하지 않았다(원자 사실). -/
+  notReported : Prop
   -- 이하 평가적 원시 술어
   spreadLikely : Prop      -- 전파가능성
   reportExpected : Prop    -- 기사화를 특별히 부탁하였거나 기사화가 고도로 예상되는 특별한 사정
@@ -73,16 +75,21 @@ structure World where
   socialNormOk : Prop      -- 사회상규에 위배되지 않는 행위(형법 제20조)
 
 def World.base : World :=
-  { reach := none, medium := none, victim := none, toldTo := none,
+  { reach := none, medium := none, victim := none, toldTo := none, notReported := False,
     spreadLikely := False, reportExpected := False, factStated := False, identified := False,
     defames := False, intent := False, falsityProven := False, mainPartTrue := False,
     knewFalse := False, beliefReason := False, publicInterest := False, slanderPurpose := False,
     specialMalice := False, circulable := False, insulting := False, socialNormOk := False }
 
+/-- [법리] 기자를 통해 사실을 적시하는 경우 기사화되어 보도되어야 공표되므로, 취재만 하고 보도하지 않았으면 전파가능성이 없다
+(99도5622). -/
+def UnpublishedInterview (w : World) : Prop := w.toldTo = some .journalist ∧ w.notReported
+
 /-- 공연성(제307조·제311조 "공연히", 정보통신망법 제70조 "공공연하게").
 [법리] 불특정 또는 다수인이 인식할 수 있는 상태. 특정 소수에게 했어도 전파가능성이 있으면 된다.
 [법리] 본인만 들을 수 있게 그 사람에 관한 말을 했으면 전파가능성이 있다고 볼 수 없다(2004도2880). -/
-def Public (w : World) : Prop := w.reach = some .public ∨ (w.spreadLikely ∧ w.reach ≠ some .subjectOnly)
+def Public (w : World) : Prop :=
+  w.reach = some .public ∨ (w.spreadLikely ∧ w.reach ≠ some .subjectOnly ∧ ¬ UnpublishedInterview w)
 
 /-- [법리] 국가나 지방자치단체는 명예훼손죄·모욕죄의 피해자가 될 수 없다. -/
 def Eligible (w : World) : Prop := w.victim ≠ some .stateOrLocal
@@ -106,6 +113,9 @@ def G307Fact (w : World) : Prop := Base w ∧ ¬ Justified w
 
 /-- 제307조 제2항. -/
 def G307False (w : World) : Prop := Base w ∧ False_ w ∧ w.knewFalse
+
+/-- 제308조 사자의 명예훼손. "공연히 허위의 사실을 적시하여". 요건 구조는 제307조 제2항과 같고 피해자가 사망자다. -/
+def G308 (w : World) : Prop := Base w ∧ False_ w ∧ w.knewFalse
 
 /-- "신문, 잡지 또는 라디오 기타 출판물"(제309조 제1항).
 [법리] 기타 출판물은 등록·출판된 제본인쇄물에 준하는 유통성·통용성이 있어야 한다. -/
