@@ -131,6 +131,8 @@ structure World where
   copiedWholeAsAttachment : Prop
   -- 기업 안에서 업무에 쓰려고 복제했다
   copiedForCorporateBusiness : Prop
+  -- 원저작물이 원래 모습을 온전히 또는 대부분 알아볼 크기로 사진 중심부에 찍혀 있다
+  workProminentInPhoto : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -168,6 +170,8 @@ structure World where
   creativityUndisputed : Prop
   -- 그 행위에는 공정이용 일반조항이 신설되기 전의 저작권법이 적용된다
   governedByLawBeforeFairUseClause : Prop
+  -- 원저작물은 우연한 배경처럼 부수적으로 들어갔을 뿐이어서 비중·중요성이 경미하다
+  onlyIncidentalInclusion : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -245,6 +249,8 @@ def World.base : World where
   copiedForCorporateBusiness := False
   creativityUndisputed := False
   governedByLawBeforeFairUseClause := False
+  workProminentInPhoto := False
+  onlyIncidentalInclusion := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -459,6 +465,13 @@ inductive PrivateCopyInapplicable (w : World) : Prop
 inductive NoGeneralFairUse (w : World) : Prop
   /-- [법리] 일반조항 신설 전의 저작권법에서는 일반적 공정이용 법리가 인정되지 않는다(2011도5835). -/
   | oldLaw : w.governedByLawBeforeFairUseClause → NoGeneralFairUse w
+
+/-! ## 촬영에 의한 실질적 유사성 -/
+
+inductive SimilarByPhotographing (w : World) : Prop
+  /-- [법리] 촬영으로 원저작물이 담긴 경우, 부수적 이용에 그치지 않고 창작적 표현형식이 그대로 느껴지면
+  실질적으로 유사하다(2012도10777). -/
+  | prominent : w.workProminentInPhoto → ¬ w.onlyIncidentalInclusion → SimilarByPhotographing w
 
 /-! ## 결론 -/
 

@@ -71,6 +71,9 @@
   "noGeneralFairUse": [
    "NoGeneralFairUse w"
   ],
+  "similarByPhoto": [
+   "SimilarByPhotographing w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -108,6 +111,7 @@
   "quotationFails": "인용 면책 대상이 아님",
   "privateCopyFails": "사적 복제가 아님",
   "noGeneralFairUse": "일반 공정이용 항변 불가",
+  "similarByPhoto": "촬영물과 원저작물의 실질적 유사성 인정",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -129,7 +133,8 @@
   "partRecognizableAsPart",
   "riskOfMisperception",
   "creativityUndisputed",
-  "governedByLawBeforeFairUseClause"
+  "governedByLawBeforeFairUseClause",
+  "onlyIncidentalInclusion"
  ],
  "rule_predicates": [
   "AidingOffense",
@@ -161,6 +166,7 @@
   "Protected",
   "QuotationInapplicable",
   "RecordExemptionInapplicable",
+  "SimilarByPhotographing",
   "UnlawfulAct",
   "Unpermitted",
   "Unprotected",
@@ -337,6 +343,12 @@
    "text": "일반조항 신설 전에는 일반적 공정이용 법리가 없다",
    "sources": [
     "2011도5835"
+   ]
+  },
+  "photographed_similarity": {
+   "text": "부수적 이용이 아니고 원저작물이 그대로 느껴지면 실질적으로 유사하다",
+   "sources": [
+    "2012도10777"
    ]
   }
  },
