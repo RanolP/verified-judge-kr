@@ -209,8 +209,8 @@ def GoodwillAcquired (w : World) : Prop := w.businessTransfer = true ∧ w.exces
 /-- [법리] 합병으로 보유 주식이 합병신주로 바뀐 것은 처분이 아니어서 손실이 실현되지 않는다. -/
 def LossRealized (w : World) : Prop := w.replacedByMerger = false
 
-/-- 법 제42조 제1항: 자산의 장부가액을 늘려도 소득 계산에서는 평가 전 가액(매입가액)을 쓴다. -/
-def RevaluationIgnored (w : World) : Prop := w.revalued = true ∧ basis w = some .price
+/-- 법 제42조 제1항: 자산의 장부가액을 늘렸더라도 소득 계산에서는 평가 전 가액(매입가액)을 쓴다. -/
+def RevaluationIgnored (w : World) : Prop := w.revalued = true → basis w = some .price
 
 /-- 상장주식의 거래소 종가를 시가로 볼 수 있다: 정지·거래 희소가 없다. -/
 def ClosingIsPresumptive (w : World) : Prop := ¬ w.tradingSuspended ∧ ¬ w.thinlyTraded

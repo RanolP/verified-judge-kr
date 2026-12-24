@@ -23,19 +23,22 @@ namespace I2
 [s31] 원문: "원심의 이러한 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "흡수합병하였다" -/
   f1 : w.method = .mergedAsset
   /-- [s10] 원문: "2012. 11. 30." -/
   f2 : w.era = some (eraOfDate 20121130)
-  /-- [s29] 원문: "적격합병으로 보고 그로 인한 양도손익이 없는 것으로 법인세를 신고하고" -/
-  f3 : w.qualified = true
   /-- [s29] 원문: "원고가 승계한 이 사건 주식의 장부가액을 차감한 금액" -/
   f4 : w.officeBasis = some .predecessorBook
 
-theorem holding (w : World) (hf : Findings w) : OfficeRight w := by
-  refine ⟨fun h => by simp [hf.f1] at h, _, hf.f4, ?_⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s29] 원문: "적격합병으로 보고 그로 인한 양도손익이 없는 것으로 법인세를 신고하고" -/
+  a1 : w.qualified = true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OfficeRight w := by
+  refine ⟨fun h => by simp [hf.f1] at h, _, hf.f4, ?_⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -47,8 +50,8 @@ def model : World :=
     qualified := true
     officeBasis := some .predecessorBook }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

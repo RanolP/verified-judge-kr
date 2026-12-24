@@ -207,28 +207,29 @@
      "prop": "w.era = some (eraOfDate 20121130)"
     },
     {
-     "name": "f3",
-     "src": "s29",
-     "quote": "적격합병으로 보고 그로 인한 양도손익이 없는 것으로 법인세를 신고하고",
-     "prop": "w.qualified = true"
-    },
-    {
      "name": "f4",
      "src": "s29",
      "quote": "원고가 승계한 이 사건 주식의 장부가액을 차감한 금액",
      "prop": "w.officeBasis = some .predecessorBook"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s29",
+     "quote": "적격합병으로 보고 그로 인한 양도손익이 없는 것으로 법인세를 신고하고",
+     "prop": "w.qualified = true"
+    }
+   ],
    "conclusion": {
     "src": "s31",
     "quote": "원심의 이러한 판단은 정당하고"
    },
    "status": "proved",
    "goal": "OfficeRight w",
-   "proof": "refine ⟨fun h => by simp [hf.f1] at h, _, hf.f4, ?_⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]",
+   "proof": "refine ⟨fun h => by simp [hf.f1] at h, _, hf.f4, ?_⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, ha.a1]",
    "model": "method := .mergedAsset\nera := some (eraOfDate 20121130)\nqualified := true\nofficeBasis := some .predecessorBook",
-   "note": "qualified는 피합병법인이 적격합병으로 신고하고 원고가 장부가액을 승계했다는 사실에서 옮겼다(요건 충족 자체를 법원이 따지지 않았다). 자기주식 처분이 익금인지(제1 상고이유)는 목표에 없다.",
+   "note": "qualified는 피합병법인이 적격합병으로 신고하고 원고가 장부가액을 승계한 데 대해 원심이 한 평가(s29, s31에서 수긍)라 판단 전제 a1로 받았다(요건 충족 자체는 법원이 따지지 않았다). 자기주식 처분이 익금인지(제1 상고이유)는 목표에 없다.",
    "same_case_doctrine": []
   }
  ]

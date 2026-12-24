@@ -39,7 +39,7 @@
   "interestForThisAsset",
   "noReliableMarketValue",
   "excessPowerEvaluated",
-  "transferIsRent"
+  "transferIsRent", "qualified"
  ],
  "rule_predicates": [
   "basis",
