@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 영세율을 적용한다(과세관행으로 보호하는 경우 포함)
 [s12] 원문: "영세율이 적용되어 온 과세관행에 포섭될 수 있다고 본 결론은 정당한 것으로 수긍할 수 있다"
 
-이 판결이 스스로 세운 법리로 증명함: practice
+**미증명** (rule_gap): 다툼은 제3자에게 용역을 제공하고 상계로 대금을 받은 이 거래가 비과세관행에 들어가는지다. 증명하던 목표는 관행의 세 요소 판단을 전제로 받아 그대로 묶은 것이고, 이 거래가 그 관행의 범위에 드는지는 규칙에 없다.
 -/
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
@@ -33,11 +33,6 @@ structure Assessments (w : World) : Prop where
   a2 : w.intentShown
   /-- [s11] 원문: "일반납세자에게도 정당한 것으로 이의 없이 받아들여져" -/
   a3 : w.generallyAccepted
-
-theorem holding (w : World) (ha : Assessments w) : PracticeProtected w := by
-  exact ⟨ha.a1, ha.a2, ha.a3⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

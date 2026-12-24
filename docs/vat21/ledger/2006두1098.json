@@ -399,15 +399,10 @@
     }
    ],
    "model": "payment := some .agentFxBank\nquasiAgent := True",
-   "status": "proved",
-   "goal": "ReceiptByBank w",
-   "proof": "exact Or.inr (Or.inl ⟨hf.f1, ha.a1⟩)",
-   "doctrines_used": [
-    "quasi_agent"
-   ],
-   "same_case_doctrine": [
-    "quasi_agent"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 광고대행사가 원고의 준위탁매매인인지(그래서 대행사가 받은 외화를 원고가 받은 것으로 보는지)다. 자기 명의·원고의 계산·영업성에서 준위탁매매인을 끌어내는 요건이 규칙에 없어 그 성격 판단을 전제로 받았는데, 증명하던 목표는 그 전제와 수령 사실을 묶은 것뿐이다."
   }
  ]
 }

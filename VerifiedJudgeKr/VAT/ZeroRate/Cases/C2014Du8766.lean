@@ -22,19 +22,13 @@ namespace I1
 법원의 결론: 영세율을 적용한다(과세관행으로 보호하는 경우 포함)
 [s15] 원문: "이러한 원심의 판단은 앞서 본 규정과 법리에 따른 것으로서"
 
-이 판결이 스스로 세운 법리로 증명함: overseas_core
+**미증명** (rule_gap): 다툼은 용역이 국외에서 제공되었는지다. "중요하고 본질적인 부분이 국외에서 이루어졌다"는 판단은 그 성격 규정의 정의를 붙인 것이고 그 하나가 곧 결론이다. 알선·협상·결제 사정에서 이 판단을 끌어내는 요건이 규칙에 없다.
 -/
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "원고가 제공한 이 사건 용역의 중요하고 본질적인 부분이 국외에서 이루어진 것으로 보아" -/
   a1 : w.coreAbroad
-
-theorem holding (w : World) (ha : Assessments w) : ZeroRated w := by
-  have h : OverseasService w := Or.inr ha.a1
-  simp [ZeroRated, h]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

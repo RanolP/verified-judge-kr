@@ -123,15 +123,10 @@
     }
    ],
    "model": "longNonTax := True\nintentShown := True\ngenerallyAccepted := True",
-   "status": "proved",
-   "goal": "PracticeProtected w",
-   "proof": "exact ⟨ha.a1, ha.a2, ha.a3⟩",
-   "doctrines_used": [
-    "practice"
-   ],
-   "same_case_doctrine": [
-    "practice"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 제3자에게 용역을 제공하고 상계로 대금을 받은 이 거래가 비과세관행에 들어가는지다. 증명하던 목표는 관행의 세 요소 판단을 전제로 받아 그대로 묶은 것이고, 이 거래가 그 관행의 범위에 드는지는 규칙에 없다."
   }
  ]
 }

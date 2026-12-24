@@ -114,12 +114,24 @@
      "src": "s9",
      "quote": "국내사업장을 갖고 있는 외국법인의 본사와 직접",
      "prop": "w.directNotViaPE = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "그 대가를 당해 외국법인으로부터 외국환은행을 통하여 취득한 사실",
+     "prop": "w.payment = some .fxBank"
+    },
+    {
+     "name": "f4",
+     "src": "m1",
+     "quote": "구 부가가치세법 시행령 (1982.12.31. 대통령령 제10981호로 개정되기 전의 것)",
+     "prop": "w.decreeBefore = some 10981"
     }
    ],
-   "model": "recipient := some .foreign\ndirectNotViaPE := some true",
+   "model": "recipient := some .foreign\ndirectNotViaPE := some true\npayment := some .fxBank\ndecreeBefore := some 10981",
    "status": "proved",
-   "goal": "RecipientQualifies w",
-   "proof": "exact ⟨hf.f1, Or.inr hf.f2⟩",
+   "goal": "ZeroRated w",
+   "proof": "have h : ForeignEarning w := ⟨⟨hf.f1, Or.inr hf.f2⟩, Or.inl hf.f3, Or.inr (Or.inr ⟨10981, hf.f4, by omega⟩)⟩\nsimp [ZeroRated, h]",
    "doctrines_used": [
     "pe_direct"
    ],

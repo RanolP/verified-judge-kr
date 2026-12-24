@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 영세율을 적용한다(과세관행으로 보호하는 경우 포함)
 [s11] 원문: "영세율 적용대상 거래에 해당한다"
 
-이 판결이 스스로 세운 법리로 증명함: quasi_agent
+**미증명** (rule_gap): 다툼은 광고대행사가 원고의 준위탁매매인인지(그래서 대행사가 받은 외화를 원고가 받은 것으로 보는지)다. 자기 명의·원고의 계산·영업성에서 준위탁매매인을 끌어내는 요건이 규칙에 없어 그 성격 판단을 전제로 받았는데, 증명하던 목표는 그 전제와 수령 사실을 묶은 것뿐이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,11 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "광고대행사는 자기 명의로 원고의 계산에 의하여 광고용역을 제공하는 것을 영업으로 하는 준위탁매매인에 해당하고" -/
   a1 : w.quasiAgent
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ReceiptByBank w := by
-  exact Or.inr (Or.inl ⟨hf.f1, ha.a1⟩)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -25,15 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: pe_direct
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "외국법인의 본사와 직접 물품매도확약서 발행의 용역을 제공하고" -/
   f1 : w.recipient = some .foreign
   /-- [s9] 원문: "국내사업장을 갖고 있는 외국법인의 본사와 직접" -/
   f2 : w.directNotViaPE = some true
+  /-- [s9] 원문: "그 대가를 당해 외국법인으로부터 외국환은행을 통하여 취득한 사실" -/
+  f3 : w.payment = some .fxBank
+  /-- [m1] 원문: "구 부가가치세법 시행령 (1982.12.31. 대통령령 제10981호로 개정되기 전의 것)" -/
+  f4 : w.decreeBefore = some 10981
 
-theorem holding (w : World) (hf : Findings w) : RecipientQualifies w := by
-  exact ⟨hf.f1, Or.inr hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : ZeroRated w := by
+  have h : ForeignEarning w := ⟨⟨hf.f1, Or.inr hf.f2⟩, Or.inl hf.f3, Or.inr (Or.inr ⟨10981, hf.f4, by omega⟩)⟩
+  simp [ZeroRated, h]
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +46,12 @@ theorem holding (w : World) (hf : Findings w) : RecipientQualifies w := by
 def model : World :=
   { World.base with
     recipient := some .foreign
-    directNotViaPE := some true }
+    directNotViaPE := some true
+    payment := some .fxBank
+    decreeBefore := some 10981 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

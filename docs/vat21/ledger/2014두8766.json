@@ -136,15 +136,10 @@
     }
    ],
    "model": "coreAbroad := True",
-   "status": "proved",
-   "goal": "ZeroRated w",
-   "proof": "have h : OverseasService w := Or.inr ha.a1\nsimp [ZeroRated, h]",
-   "doctrines_used": [
-    "overseas_core"
-   ],
-   "same_case_doctrine": [
-    "overseas_core"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 용역이 국외에서 제공되었는지다. \"중요하고 본질적인 부분이 국외에서 이루어졌다\"는 판단은 그 성격 규정의 정의를 붙인 것이고 그 하나가 곧 결론이다. 알선·협상·결제 사정에서 이 판단을 끌어내는 요건이 규칙에 없다."
   }
  ]
 }
