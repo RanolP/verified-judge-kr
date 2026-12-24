@@ -45,14 +45,10 @@ structure World where
   -- 기부금
   /-- 대가를 받지 않고 지출(기증·양도)했다. -/
   gratuitous : Bool := false
-  /-- 상대방이 특수관계자다(`none`: 다툼이 없어 판결이 말하지 않음). -/
-  relatedCounterparty : Option Bool := none
   /-- 직접 받은 상대방이 국가 또는 지방자치단체다. -/
   recipientIsGov : Option Bool := none
   /-- 받은 자가 그 금품을 다시 국가·지방자치단체에 넘겼다(`some false`: 스스로 썼다). -/
   sameAssetRelayed : Option Bool := none
-  /-- 기부금품법에 따라 접수할 수 없는 기부금품이다. -/
-  notAcceptableByDonationAct : Bool := false
   /-- 사업의 승인·면허에 붙은 조건에 따라 국가·지방자치단체에 기부채납했다. -/
   contributionAsApprovalCondition : Bool := false
   /-- 용역을 제공받고 그 대가로 지급했다. -/
@@ -74,13 +70,6 @@ structure World where
   justified : Prop := False
   /-- [평가] 그 가액으로 거래한 데에 정당한 사유가 없다. -/
   unjustified : Prop := False
-  -- 지정기부금
-  /-- 상대방이 정부의 허가·인가를 받은 단체다. -/
-  govPermittedBody : Bool := false
-  /-- [평가] 정관상 목적·목적사업이 학술연구인 단체다. -/
-  researchByCharter : Prop := False
-  /-- 고유목적사업비가 아닌 용도로 지정해 지출했다(`none`: 판결이 말하지 않음). -/
-  designatedForOtherUse : Option Bool := none
 
 def World.base : World := {}
 
@@ -110,17 +99,13 @@ inductive InRevenueBase (w : World) : Prop
 /-- [법리] 유가증권지수 선물거래의 대금은 '유가증권매각대금'이 아니다. -/
 def OutsideRevenueBase (w : World) : Prop := w.indexFutures = true
 
-/-- 기부금에 해당하는 근거(구 시행령 제40조 제1항, 시행령 제35조). -/
+/-- 의제기부금에 해당하는 근거(구 법인세법 시행령 제40조 제1항 제2호, 시행령 제35조 제2호).
+'특수관계가 없는 자'라는 요건은 담지 않는다(다툼이 없어 판결이 말하지 않는다). -/
 inductive IsDonation (w : World) : Prop
-  /-- 타인에게 무상으로 지출한 재산적 증여. 사업과 직접 관계가 있다는 사정(승인 조건, 용역 대가)이 인정되면
-  쓰지 않는다. -/
-  | gift : w.gratuitous = true → w.relatedCounterparty ≠ some true →
-      w.contributionAsApprovalCondition = false → w.paidForServices = false → IsDonation w
   /-- 정당한 사유 없이 정상가액보다 낮게 양도한 차액(금액으로 인정). -/
-  | lowSale (p n : Nat) : w.salePrice = some p → w.normalLow = some n → p < n →
-      w.relatedCounterparty ≠ some true → w.unjustified → IsDonation w
+  | lowSale (p n : Nat) : w.salePrice = some p → w.normalLow = some n → p < n → w.unjustified → IsDonation w
   /-- 정당한 사유 없이 정상가액보다 낮게 양도한 차액(저가인 사실만 인정). -/
-  | lowSaleFound : w.soldBelowNormal = true → w.relatedCounterparty ≠ some true → w.unjustified → IsDonation w
+  | lowSaleFound : w.soldBelowNormal = true → w.unjustified → IsDonation w
 
 /-- 기부금(의제기부금 포함)이 아닌 근거. -/
 inductive NotDonation (w : World) : Prop
@@ -135,9 +120,9 @@ inductive NotDonation (w : World) : Prop
   | withinNormal (p m : Nat) : w.purchasePrice = some p → w.comparablePrice = some m → w.comparableNormal →
       p * 100 ≤ m * 130 → NotDonation w
 
-/-- 법정기부금(국가·지방자치단체 기증)이다(구 법 제18조 제2항·제3항 제1호, 법 제24조 제2항). -/
-def IsStatutory (w : World) : Prop :=
-  w.recipientIsGov = some true ∧ w.gratuitous = true ∧ w.notAcceptableByDonationAct = false
+/-- 법정기부금(국가·지방자치단체에 무상 기증)이다(구 법 제18조 제2항·제3항 제1호, 법 제24조 제2항).
+1999년부터의 기부금품법 접수 단서는 담지 않는다. -/
+def IsStatutory (w : World) : Prop := w.recipientIsGov = some true ∧ w.gratuitous = true
 
 /-- 국가·지방자치단체 기증의 법정기부금이 아닌 근거. -/
 inductive NotStatutory (w : World) : Prop
@@ -145,10 +130,5 @@ inductive NotStatutory (w : World) : Prop
   | notRelayed : w.recipientIsGov = some false → w.sameAssetRelayed = some false → NotStatutory w
   /-- [법리] 사업 승인·면허 조건의 기부채납은 '무상 기증'이 아니다. -/
   | approvalCondition : w.contributionAsApprovalCondition = true → NotStatutory w
-
-/-- 지정기부금(정부 허가를 받은 학술연구단체)이다(시행령 제36조 제1항 제1호 다목).
-[법리] 구체적인 연구실적은 요건이 아니다. -/
-def IsDesignated (w : World) : Prop :=
-  w.gratuitous = true ∧ w.govPermittedBody = true ∧ w.researchByCharter ∧ w.designatedForOtherUse ≠ some true
 
 end VJK.CIT.Donation

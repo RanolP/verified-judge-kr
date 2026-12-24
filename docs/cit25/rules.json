@@ -18,7 +18,6 @@
    "NotEntertainment w",
    "NotDonation w",
    "IsStatutory w",
-   "IsDesignated w",
    "WithinLimit w",
    "InRevenueBase w"
   ],
@@ -42,8 +41,7 @@
   "aimPromotion",
   "comparableNormal",
   "justified",
-  "unjustified",
-  "researchByCharter"
+  "unjustified"
  ],
  "rule_predicates": [
   "IsEntertainment",
@@ -54,8 +52,7 @@
   "IsDonation",
   "NotDonation",
   "IsStatutory",
-  "NotStatutory",
-  "IsDesignated"
+  "NotStatutory"
  ],
  "doctrines": {
   "entertainment": {
@@ -104,15 +101,6 @@
     "2005두8924"
    ]
   },
-  "donation_def": {
-   "text": "기부금은 사업과 직접 관계없이 무상으로 지출하는 재산적 증여다",
-   "sources": [
-    "87누108",
-    "91누11285",
-    "96누9164",
-    "2001두1918"
-   ]
-  },
   "approval_condition": {
    "text": "사업 승인 조건에 따른 기부채납액은 필요경비이고 법정기부금이 아니다",
    "sources": [
@@ -136,12 +124,6 @@
    "text": "국가에 실질적으로 기증한 것만 국가 기부금이다",
    "sources": [
     "80누289"
-   ]
-  },
-  "research_body": {
-   "text": "정부 허가를 받은 학술연구 목적 단체면 구체적 연구실적은 요건이 아니다",
-   "sources": [
-    "2008두15541"
    ]
   }
  },
