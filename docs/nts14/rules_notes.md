@@ -19,3 +19,32 @@
 - `Rules.lean`의 `[법리]` 정의가 판례 법리이고 나머지가 조문이다. 판례 법리의 "특별한 사정이 없는 한"은 본문 요건에 넣지 않았다(없음을 전제로 삼을 수 없다). 그 예외가 다툼이 된 쟁점은 증명하지 않는다.
 - §14① 2008두8499 법리(`ControlDoctrine`)는 어휘로만 두었고 증명 목표로 쓰지 않는다(위 2). 2012. 1. 19. 뒤의 법리다.
 - §14③은 2008. 1. 1. 시행(법률 제8830호, 적용례 없음). 그 전 거래의 재구성을 판례가 ①②나 가장행위로 인정한 것과의 관계는 조문으로 정해지지 않는다. 날짜로 자동 배제하는 증명은 하지 않는다.
+
+## 구별과 우선순위
+
+- `taxed`(다툰 처분이 과세한 사람): `BorrowedNameOperatorTaxable`과 `NameLenderNotTaxpayer`는 나머지 본문이 같다. 과세받은 사람이 배후자면 적법, 명의자면 위법이다. `TitledNonSellerNotTransferor`와 `TrusterOwnSaleTaxable`도 같은 방식으로 가른다.
+- 나머지 규칙은 과세받은 사람이 `holder`라고 전제하고 읽는다. `Actor`를 어떻게 배정했는지는 판결 파일의 findings에 있다.
+- `OwnerAuctionIsTransfer`(소유자 `owned`)와 `RevertedBeforePaymentNotTransferor`(명의자 `titled`, 대금 완납 전 합의해제): 소유자인지 명의만 있는지로 갈린다. 두 사실이 함께 주어지면 결론이 충돌하며 조문상 우선순위는 없다.
+- `GainExceedsActualPrice`(실지가액이 상한)와 기준시가 결정 사유(소득세법 시행령 §170④)의 관계: 시행령 §170④의 기준시가 결정 사유를 따지는 쟁점(83누693, 미증명)과, 소송에서 판명된 실지거래가액을 따르라는 법리(84누2)의 관계를 조문으로 정하지 못했다. `GainExceedsActualPrice`는 상한을 넘는 한도만 말하는 약한 목표다.
+
+## 나중에 달라진 법리
+
+- 91누13571은 법률의 개별 부인규정 없이는 거래를 부인할 수 없다고 했다. 2008. 1. 1. 국세기본법 §14③ 신설로 범위가 달라졌다. 이 법리로 증명한 쟁점은 없다.
+- 실질 귀속 법리는 2012. 1. 19. 2008두8499 전원합의체 이후 구체화됐다. 이 법리로 증명한 쟁점은 없다.
+
+## 조문 대조
+
+legalize-kr에서 공포일자 기준으로 본문을 읽었다. 시행일과 부칙 적용례까지 대조한 것은 국세기본법 §14(versions.md)뿐이다.
+
+| 조문 | 읽은 버전(공포일, 번호, commit) | 쓰는 규칙 |
+|---|---|---|
+| 지방세법 §105⑥ | 2007-01-19 제8260호 0ebf7053 | NoOligopolyIncrease |
+| 지방세법 시행령 §78②③ | 2007-03-27 제19963호 5d0a4eb6 | NoOligopolyIncrease |
+| 상속세및증여세법 §45조의2 | 2005-07-13 제7580호 064e9324 | BonusShareNotDeemedGift |
+| 법인세법 시행령 §106② | 2000-12-29 제17033호 08436164 | EstimatedBonusToCEO |
+| 변리사법 §3 | 1997-12-13 제5454호 3f688739 | PatentIncomeToIndividual (법인 형태 근거가 없다는 것 자체는 판결문에 기댔다) |
+| 부가가치세법 §17② | 1989-12-30 제4164호 779e94fa | FalseSupplierNotDeductible |
+| 상법 §469 | 1995-12-29 제5053호 f4e869ae | BondIssuerLentToRelated |
+| 소득세법 §95 | 1992-12-08 제4520호 87b39649 | TrusteeFilingNotCounted |
+
+소득세법 §4③·§7①·§56, 시행령 §170은 rules.json의 `statutes`에 적었다. 구 상속세법 §7의2(PaidSaleNotInEstate)와 구 조세감면규제법 §67의3(SubsidiaryAssetSaleNotExempt)은 확인하지 못했다.
