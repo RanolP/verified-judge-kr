@@ -1,5 +1,14 @@
 # 부가가치세 재화의 공급 해당 여부 형식화 (구 부가가치세법 제6조, 2013. 7. 1. 이후 제9조·제10조)
 
+## 문장 대장
+
+`ledger/<사건번호>.json`은 판결의 모든 문장 분류와 쟁점별 사실·목표·증명을 담는다. 쟁점 목록은 `issues.json`, 규칙 설계는
+`rules_notes.md`, 미증명 사유는 `ledger_gaps.txt`다. 규칙은 `VerifiedJudgeKr/VAT/Supply/Rules.lean`, 판결별 Lean 파일은
+`VerifiedJudgeKr/VAT/Supply/Cases/`에 있고 `scripts/ledger/build.py vat6 <사건번호>`가 만든다. 루트 `VerifiedJudgeKr.lean`은
+이 파일들을 import하지 않는다.
+
+아래 절들은 `VerifiedJudgeKr/VAT/Supply*.lean` 다섯 파일의 모형(`literal`·`calibrated`)을 설명한다.
+
 Lean 코드는 `VerifiedJudgeKr/VAT/`에 있다.
 
 | 파일 | 내용 |
