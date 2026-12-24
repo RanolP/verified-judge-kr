@@ -99,8 +99,8 @@ structure Assessments (w : World) : Prop where
   /-- [s53] 원문: "미국에서 납세의무를 부담한다고 봄이 타당하므로" -/
   a4 : w.liable
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
-  refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4⟩, ?_⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Shielded w := by
+  refine ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4⟩, ?_⟩
   simp [Relief, TreatyExcluded, hf.f1]
 
 #assert_no_extra_axioms holding

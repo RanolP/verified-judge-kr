@@ -464,9 +464,9 @@
     "quote": "수익적 소유자가 아님을 전제로 한 이 사건 처분은 위법하다"
    },
    "status": "proved",
-   "goal": "¬ Taxable .territorial w",
-   "proof": "refine not_taxable_of_shield ⟨.luxembourg, hf.f2, ⟨Or.inl ⟨Or.inr hf.f4, hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1, ha.a3]",
-   "note": "배당과 이자를 함께 다루는데 theorem은 배당으로 적었다. 거주자·수익적 소유자·지주회사 세 판단을 각각 assessments로 받았다. 지방소득세 부분(s68-74)은 규칙에 없다.",
+   "goal": "Shielded w",
+   "proof": "refine ⟨.luxembourg, hf.f2, ⟨Or.inl ⟨Or.inr hf.f4, hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1, ha.a3]",
+   "note": "배당과 이자를 함께 다루는데 theorem은 배당으로 적었다. 거주자·수익적 소유자·지주회사 세 판단을 각각 assessments로 받았다. 지방소득세 부분(s68-74)은 규칙에 없다. 법원은 조약의 제한세율 적용을 인정했을 뿐이어서 처분 전부가 위법한지는 말하지 않는다(약한 목표).",
    "same_case_doctrine": [
     "beneficial_owner",
     "treaty_resident"

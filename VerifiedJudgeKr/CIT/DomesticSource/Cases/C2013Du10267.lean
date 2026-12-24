@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세(원천징수 포함)가 적법하다
 [s12] 원문: "원심의 이러한 판단은 앞서 본 규정과 법리에 따른 것으로서 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: subsidiary_not_branch
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -28,13 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "내국법인인 원고" -/
   f1 : w.payerIsKorean = true
   /-- [s10] 원문: "홍콩법에 따라 외국법인인 Jinro(H.K.) International Limited" -/
-  f2 : w.ownForeignBranchLoan = some false
+  f2 : w.borrowerSeparateCorp = true
   /-- [s10] 원문: "지급하면서 이자소득에 대한 법인세를 원천징수하지 아니한" -/
   f3 : w.asserted = .interest
 
 theorem holding (w : World) (hf : Findings w) : Source .territorial w := by
   simp only [Source, hf.f3, InterestSource]
-  exact ⟨hf.f1, Or.inl hf.f2⟩
+  exact ⟨hf.f1, Or.inr (Or.inl hf.f2)⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : Source .territorial w := by
 def model : World :=
   { World.base with
     payerIsKorean := true
-    ownForeignBranchLoan := some false
+    borrowerSeparateCorp := true
     asserted := .interest }
 
 theorem consistent : Findings model := by

@@ -43,8 +43,8 @@ structure Assessments (w : World) : Prop where
   /-- [s40] 원문: "명의와 실질 간에 괴리가 있다고 볼 수 없다" -/
   a3 : ¬ w.nominalLacksControl
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
-  refine not_taxable_of_shield ⟨.hungary, hf.f2, ⟨Or.inl ⟨Or.inl (fun d => ha.a3 d.1), hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Shielded w := by
+  refine ⟨.hungary, hf.f2, ⟨Or.inl ⟨Or.inl (fun d => ha.a3 d.1), hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩
   simp [Relief, TreatyExcluded, hf.f1]
 
 #assert_no_extra_axioms holding

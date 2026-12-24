@@ -432,9 +432,9 @@
     "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이"
    },
    "status": "proved",
-   "goal": "¬ Taxable .territorial w",
-   "proof": "refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
-   "note": "론스타 유에스 유한책임사원(미국 거주자) 귀속 부분에 관한 쟁점이다.",
+   "goal": "Shielded w",
+   "proof": "refine ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
+   "note": "론스타 유에스 유한책임사원(미국 거주자) 귀속 부분에 관한 쟁점이다. 법원은 조약의 제한세율 적용을 인정했을 뿐이어서 처분 전부가 위법한지는 말하지 않는다(약한 목표).",
    "same_case_doctrine": [
     "substance"
    ]

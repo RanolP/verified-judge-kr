@@ -134,26 +134,19 @@
      "src": "s13",
      "quote": "캐링차지로 지급하였다",
      "prop": "w.asserted = .assetDamages"
-    },
-    {
-     "name": "f2",
-     "src": "s13",
-     "quote": "미국내에 있는 원면",
-     "prop": "w.relatedAsset = .abroad"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "asserted := .assetDamages\nrelatedAsset := .abroad",
+   "model": "asserted := .assetDamages",
    "conclusion": {
     "src": "s13",
     "quote": "이 사건 과세처분을 위법하다고 판단한 조처는 정당하고"
    },
-   "status": "proved",
-   "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f1, AssetDamagesSource, hf.f2]",
-   "note": "캐링차지가 손해배상청구권이 아니라 수입계약에서 생긴다는 판단(s16)은 관련 자산을 국외 원면으로 본 finding에 담겼다. 7호(경제적 이익) 해당 여부는 theorem에 없다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 다툼은 캐링차지가 국내에 있는 자산(손해배상청구권)에 관련된 것인지다. 관련 자산을 \"국외의 원면\"으로 옮기면 캐링차지가 채무불이행 배상이 아니라 수입계약에서 생긴다는 법원의 답(s16)이 사실에 담긴다. s9-s12의 법리는 캐링차지 한 가지에 대한 결론이라 이 판결만의 규칙을 만들어야 한다."
   }
  ]
 }

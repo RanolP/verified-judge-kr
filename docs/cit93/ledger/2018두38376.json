@@ -308,12 +308,13 @@
     "quote": "원심의 판단에는 한·헝가리 조세조약 제10조 제2항의 수익적 소유자의 의미"
    },
    "status": "proved",
-   "goal": "¬ Taxable .territorial w",
-   "proof": "refine not_taxable_of_shield ⟨.hungary, hf.f2, ⟨Or.inl ⟨Or.inl (fun d => ha.a3 d.1), hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
+   "goal": "Shielded w",
+   "proof": "refine ⟨.hungary, hf.f2, ⟨Or.inl ⟨Or.inl (fun d => ha.a3 d.1), hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
    "same_case_doctrine": [
     "beneficial_owner",
     "substance"
-   ]
+   ],
+   "note": "법원은 조약의 제한세율 적용을 인정했을 뿐이어서 처분 전부가 위법한지는 말하지 않는다(약한 목표)."
   }
  ]
 }

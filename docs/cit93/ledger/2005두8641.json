@@ -112,23 +112,32 @@
      "name": "f5",
      "src": "s10",
      "quote": "I.P. Global이 특허실시권을 보유하고 있는 이 사건 특허기술",
-     "prop": "w.object = .patent"
+     "prop": "w.object = .patent ∨ w.object = .knowhow"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "territorial_patent"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "공개된 이 사건 특허기술",
+     "prop": "¬ w.secretInfo"
+    }
    ],
-   "model": "lawBefore := some 7005\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
+   "doctrines_used": [
+    "territorial_patent",
+    "knowhow_secret"
+   ],
+   "model": "lawBefore := some 7005\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent\nsecretInfo := False",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 사실인정 및 판단은 정당하고"
    },
    "status": "proved",
    "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, hf.f1]",
-   "note": "과세관청의 (나)목(노하우) 주장에 대한 판단(공개된 특허기술은 노하우가 아니다)은 theorem에 담지 않았다. theorem은 (가)목 특허권 사용료만 다룬다.",
+   "proof": "apply not_taxable_of_source\nrcases hf.f5 with h | h\n· simp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, h, hf.f2, hf.f3]\n· simp [Source, hf.f4, RoyaltySource, RoyaltyObject, h, ha.a1]",
+   "note": "(가)목 특허권(종전 법리 .territorial, 2021두59908이 바꾸었다)과 (나)목 노하우(공개된 기술은 비공개 정보가 아니다) 두 주장을 함께 배척한다.",
    "same_case_doctrine": [
+    "knowhow_secret",
     "territorial_patent"
    ]
   }

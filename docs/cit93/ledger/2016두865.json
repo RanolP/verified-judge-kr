@@ -243,24 +243,6 @@
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s26",
-     "quote": "귀속명의자에 불과한 TMW Hansol",
-     "prop": "w.nominalLacksControl"
-    },
-    {
-     "name": "a2",
-     "src": "s26",
-     "quote": "귀속명의자에 불과한 TMW Hansol",
-     "prop": "w.otherControls"
-    },
-    {
-     "name": "a3",
-     "src": "s26",
-     "quote": "귀속명의자에 불과한 TMW Hansol",
-     "prop": "w.avoidancePurpose"
-    },
-    {
      "name": "a4",
      "src": "s9",
      "quote": "독일에서 포괄적인 납세의무를 부담하는 독일 거주자",
@@ -273,22 +255,16 @@
      "prop": "¬ w.mainPurposeTreatyUse"
     }
    ],
-   "doctrines_used": [
-    "substance",
-    "entity"
-   ],
-   "model": "asserted := .dividend\nclaimed := some .germany\ntaxedAs := .owner\nownerState := some .germany\nnominalLacksControl := True\notherControls := True\navoidancePurpose := True\nliable := True\nmainPurposeTreatyUse := False",
+   "doctrines_used": [],
+   "model": "asserted := .dividend\nclaimed := some .germany\ntaxedAs := .owner\nownerState := some .germany\nliable := True\nmainPurposeTreatyUse := False",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 위와 같은 판단은 환송판결의 취지에 따른 것으로서 정당하다"
    },
-   "status": "proved",
-   "goal": "¬ Taxable .territorial w",
-   "proof": "refine not_taxable_of_shield ⟨.germany, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f4⟩, Or.inl ha.a4⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1, ha.a5]",
-   "note": "독일 거주 구성원 비율 부분(15%)에 관한 쟁점이다. 귀속 3요건은 \"귀속명의자에 불과\"라는 한 문장에서 받았다(이 판결의 법리 문단이 3요건을 정의한다). 거주자 범위 판단은 환송심(원심) 것을 대법원이 수긍했다.",
-   "same_case_doctrine": [
-    "substance"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 실질귀속은 환송판결로 이미 정해졌고 이 판결은 \"귀속명의자에 불과한\"이라는 호칭만 적었다. 지배·관리 능력, 다른 자의 지배·관리, 조세회피 목적에 대한 요건별 판단이나 원자 사실이 없고, 특히 조세회피 목적은 어느 문장에도 없다(15% 세율이 주요 목적은 아니었다는 판단만 있다)."
   },
   {
    "id": "2016두865-3",
@@ -322,42 +298,17 @@
      "prop": "w.ownerState = some .other ∨ w.ownerState = some .luxembourg"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s26",
-     "quote": "귀속명의자에 불과한 TMW Hansol",
-     "prop": "w.nominalLacksControl"
-    },
-    {
-     "name": "a2",
-     "src": "s26",
-     "quote": "귀속명의자에 불과한 TMW Hansol",
-     "prop": "w.otherControls"
-    },
-    {
-     "name": "a3",
-     "src": "s26",
-     "quote": "귀속명의자에 불과한 TMW Hansol",
-     "prop": "w.avoidancePurpose"
-    }
-   ],
-   "doctrines_used": [
-    "substance",
-    "entity"
-   ],
-   "model": "claimed := some .germany\nownerState := some .luxembourg\ntaxedAs := .owner\nasserted := .dividend\nnominalLacksControl := True\notherControls := True\navoidancePurpose := True",
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "claimed := some .germany\nownerState := some .luxembourg\ntaxedAs := .owner\nasserted := .dividend",
    "conclusion": {
     "src": "s29",
     "quote": "법리를 오해하여 판결에 영향을 미친 잘못이 없다"
    },
-   "status": "proved",
-   "goal": "¬ Shielded w",
-   "proof": "refine not_shielded_of_states (s := .germany) hf.f2 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)\nrcases hf.f4 with h | h <;> simp [h]",
-   "note": "독일 거주자가 아닌 구성원 비율 부분(25%)에 관한 쟁점이다.",
-   "same_case_doctrine": [
-    "substance"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 실질귀속은 환송판결로 이미 정해졌고 이 판결은 \"귀속명의자에 불과한\"이라는 호칭만 적었다. 지배·관리 능력, 다른 자의 지배·관리, 조세회피 목적에 대한 요건별 판단이나 원자 사실이 없고, 특히 조세회피 목적은 어느 문장에도 없다(15% 세율이 주요 목적은 아니었다는 판단만 있다)."
   }
  ]
 }

@@ -45,8 +45,8 @@ structure Assessments (w : World) : Prop where
   /-- [s64] 원문: "지주회사’로 보기 어렵고" -/
   a3 : ¬ w.excludedHolding
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
-  refine not_taxable_of_shield ⟨.luxembourg, hf.f2, ⟨Or.inl ⟨Or.inr hf.f4, hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Shielded w := by
+  refine ⟨.luxembourg, hf.f2, ⟨Or.inl ⟨Or.inr hf.f4, hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩
   simp [Relief, TreatyExcluded, hf.f1, ha.a3]
 
 #assert_no_extra_axioms holding

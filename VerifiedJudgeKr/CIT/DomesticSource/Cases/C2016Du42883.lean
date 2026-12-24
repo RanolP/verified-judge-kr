@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "형식상 거래당사자의 역할만을 수행하였을 뿐" -/
   a1 : w.nominalLacksControl
-  /-- [s10] 원문: "IV IL의 지배회사로서" -/
+  /-- [s10] 원문: "실질귀속자는 IV IL의 지배회사로서 미국법인인" -/
   a2 : w.otherControls
   /-- [s10] 원문: "이러한 형식과 실질의 괴리는 오로지" -/
   a3 : w.avoidancePurpose

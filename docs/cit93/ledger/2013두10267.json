@@ -104,7 +104,7 @@
      "name": "f2",
      "src": "s10",
      "quote": "홍콩법에 따라 외국법인인 Jinro(H.K.) International Limited",
-     "prop": "w.ownForeignBranchLoan = some false"
+     "prop": "w.borrowerSeparateCorp = true"
     },
     {
      "name": "f3",
@@ -114,17 +114,21 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "payerIsKorean := true\nownForeignBranchLoan := some false\nasserted := .interest",
+   "doctrines_used": [
+    "subsidiary_not_branch"
+   ],
+   "model": "payerIsKorean := true\nborrowerSeparateCorp := true\nasserted := .interest",
    "conclusion": {
     "src": "s12",
     "quote": "원심의 이러한 판단은 앞서 본 규정과 법리에 따른 것으로서 정당하고"
    },
    "status": "proved",
    "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f3, InterestSource]\nexact ⟨hf.f1, Or.inl hf.f2⟩",
-   "note": "차주가 별도 외국법인(자회사)이라 내국법인의 국외사업장 직접 차용(단서)이 아니라고 옮겼다(s9의 법인·사업장 구별 법리).",
-   "same_case_doctrine": []
+   "proof": "simp only [Source, hf.f3, InterestSource]\nexact ⟨hf.f1, Or.inr (Or.inl hf.f2)⟩",
+   "note": "차용한 진로홍콩이 별개의 외국법인(자회사)이라는 사실에 s9의 법리를 적용했다. 원천 해당만 다룬다.",
+   "same_case_doctrine": [
+    "subsidiary_not_branch"
+   ]
   }
  ]
 }

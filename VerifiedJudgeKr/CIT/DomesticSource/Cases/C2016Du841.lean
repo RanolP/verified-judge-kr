@@ -53,7 +53,7 @@ namespace I2
 법원의 결론: 과세(원천징수 포함)가 적법하지 않다
 [s10] 원문: "원심의 위 판단은 환송판결에 따른 것으로서 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: substance
+**미증명** (other): 법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 실질귀속은 환송판결로 이미 정해졌고 이 판결은 "귀속명의자에 불과한"이라는 호칭만 적었다. 지배·관리 능력, 다른 자의 지배·관리, 조세회피 목적에 대한 요건별 판단이나 원자 사실이 없고, 특히 조세회피 목적은 어느 문장에도 없다(15% 세율이 주요 목적은 아니었다는 판단만 있다).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -67,24 +67,12 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "독일 거주자인 구성원" -/
   f4 : w.ownerState = some .germany
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (5개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "귀속명의자에 불과한 GmbH 1, 2" -/
-  a1 : w.nominalLacksControl
-  /-- [s25] 원문: "귀속명의자에 불과한 GmbH 1, 2" -/
-  a2 : w.otherControls
-  /-- [s25] 원문: "귀속명의자에 불과한 GmbH 1, 2" -/
-  a3 : w.avoidancePurpose
   /-- [s9] 원문: "독일에서 포괄적인 납세의무를 부담하는 독일 거주자" -/
   a4 : w.liable
   /-- [s25] 원문: "15% 제한세율 적용을 주요한 목적으로 삼은 것이라고 보기 어렵다" -/
   a5 : ¬ w.mainPurposeTreatyUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
-  refine not_taxable_of_shield ⟨.germany, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f4⟩, Or.inl ha.a4⟩, ?_⟩
-  simp [Relief, TreatyExcluded, hf.f1, ha.a5]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -93,14 +81,11 @@ def model : World :=
     claimed := some .germany
     taxedAs := .owner
     ownerState := some .germany
-    nominalLacksControl := True
-    otherControls := True
-    avoidancePurpose := True
     liable := True
     mainPurposeTreatyUse := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -114,7 +99,7 @@ namespace I3
 법원의 결론: 과세(원천징수 포함)가 적법하다
 [s28] 원문: "원심의 판단에 상고이유 주장과 같이"
 
-이 판결이 스스로 세운 법리로 증명함: substance
+**미증명** (other): 법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 실질귀속은 환송판결로 이미 정해졌고 이 판결은 "귀속명의자에 불과한"이라는 호칭만 적었다. 지배·관리 능력, 다른 자의 지배·관리, 조세회피 목적에 대한 요건별 판단이나 원자 사실이 없고, 특히 조세회피 목적은 어느 문장에도 없다(15% 세율이 주요 목적은 아니었다는 판단만 있다).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -128,34 +113,16 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "독일 거주자와 그렇지 않은 오스트리아" -/
   f4 : w.ownerState = some .other ∨ w.ownerState = some .luxembourg
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "귀속명의자에 불과한 GmbH 1, 2" -/
-  a1 : w.nominalLacksControl
-  /-- [s25] 원문: "귀속명의자에 불과한 GmbH 1, 2" -/
-  a2 : w.otherControls
-  /-- [s25] 원문: "귀속명의자에 불과한 GmbH 1, 2" -/
-  a3 : w.avoidancePurpose
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
-  refine not_shielded_of_states (s := .germany) hf.f2 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  rcases hf.f4 with h | h <;> simp [h]
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     claimed := some .germany
     ownerState := some .luxembourg
     taxedAs := .owner
-    asserted := .dividend
-    nominalLacksControl := True
-    otherControls := True
-    avoidancePurpose := True }
+    asserted := .dividend }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
