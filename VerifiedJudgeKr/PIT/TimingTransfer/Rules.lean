@@ -118,11 +118,15 @@ inductive Ref (w : World) : Date → Prop
       Ref w d
   /-- 시행령 제48조 10호의4 가: 지급일이 정해진 임대료는 그 날. -/
   | rent (d) (hi : w.item = .rent) (h : w.dueDate = some d) : Ref w d
+  /-- 시행령 제48조 10호의4 나: 지급일이 정해지지 않은 임대료는 지급을 받은 날. -/
+  | rentReceived (d) (hi : w.item = .rent) (hq : w.dueDate = none) (h : w.received = some d) : Ref w d
   /-- 시행령 제45조 9의2호: 비영업대금 이익은 약정 이자지급일. -/
   | interestDue (d) (hi : w.item = .loanInterest) (h : w.dueDate = some d) : Ref w d
   /-- 같은 호 단서: 약정이 없거나 약정일 전에 받으면 지급일. 여기서는 받은 날이 약정일 전인 경우. -/
   | interestEarly (d q) (hi : w.item = .loanInterest) (h : w.received = some d) (hq : w.dueDate = some q)
       (hlt : d < q) : Ref w d
+  /-- 시행령 제45조 9의2호 단서: 이자지급일의 약정이 없으면(`dueDate = none`) 이자지급일. -/
+  | interestNoDue (d) (hi : w.item = .loanInterest) (hq : w.dueDate = none) (h : w.received = some d) : Ref w d
   /-- 시행령 제48조 10호: 어음 만기일. -/
   | discount (d) (hi : w.item = .discount) (h : w.noteDue = some d) : Ref w d
   /-- 시행령 제48조 5호: 용역 완료일·인도일. -/
