@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: license_income
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "‘주식회사 ○○○국제특허법률사무소’(1995. 12.경 ‘주식회사 △△국제특허법률사무소’로 상호가 변경되었다. 이하 ‘이 사건 회사’라 한다)를 설립" -/
   f1 : .holder ∈ w.titled
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : .behind ∈ w.operated
   /-- [s9] 원문: "1994.분부터 1997.분까지" -/
   f4 : w.date = some 19971231
+  /-- [s9] 원문: "원고들에게 1994.분부터 1997.분까지의 종합소득세를 부과" -/
+  f5 : w.taxed = some .behind
 
 theorem holding (w : World) (hf : Findings w) : PatentIncomeToIndividual w := by
-  exact ⟨⟨19971231, hf.f4, by decide⟩, hf.f2, hf.f3, hf.f1⟩
+  exact ⟨⟨19971231, hf.f4, by decide⟩, hf.f2, hf.f3, hf.f1, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
     titled := [.holder],
     patentAttorneys := [.behind],
     operated := [.behind],
-    date := some 19971231 }
+    date := some 19971231,
+    taxed := some .behind }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

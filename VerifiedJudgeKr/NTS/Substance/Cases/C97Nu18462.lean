@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: bond_issuer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원리금 지급을 전적으로 책임지기로 약정한" -/
   f1 : .holder ∈ w.issuedBonds
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : .holder ∈ w.lentToRelated
   /-- [s8] 원문: "1993. 4. 13." -/
   f3 : w.date = some 19930413
+  /-- [s8] 원문: "지급이자를 손금불산입하고, 인정이자 상당액을 익금산입한 피고의 조치" -/
+  f4 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : BondIssuerLentToRelated w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨hf.f1, hf.f2, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     issuedBonds := [.holder],
     lentToRelated := [.holder],
-    date := some 19930413 }
+    date := some 19930413,
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

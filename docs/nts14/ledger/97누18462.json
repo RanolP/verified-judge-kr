@@ -110,13 +110,19 @@
      "src": "s8",
      "quote": "1993. 4. 13.",
      "prop": "w.date = some 19930413"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "지급이자를 손금불산입하고, 인정이자 상당액을 익금산입한 피고의 조치",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "issuedBonds := [.holder],\nlentToRelated := [.holder],\ndate := some 19930413",
+   "model": "issuedBonds := [.holder],\nlentToRelated := [.holder],\ndate := some 19930413,\ntaxed := some .holder",
    "status": "proved",
    "goal": "BondIssuerLentToRelated w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f4⟩",
    "doctrines_used": [
     "bond_issuer"
    ],

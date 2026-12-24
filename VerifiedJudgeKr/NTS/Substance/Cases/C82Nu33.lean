@@ -23,7 +23,7 @@ namespace I1
 [s8] 원문: "초과하는 부분은 위법"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "3인이 각 1,500만원씩을 출자하여" -/
   f1 : .holder ∈ w.funded
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f3 : .holder ∈ w.operated
   /-- [s7] 원문: "공동경영한 사업이었다" -/
   f4 : .third ∈ w.operated
+  /-- [s8] 원문: "피고의 원고에 대한 종합소득세부과처분" -/
+  f5 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : JointBusinessTaxedByShare w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,10 +45,11 @@ theorem holding (w : World) (hf : Findings w) : JointBusinessTaxedByShare w := b
 def model : World :=
   { World.base with
     funded := [.holder, .third],
-    operated := [.holder, .third] }
+    operated := [.holder, .third],
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -63,7 +66,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: joint_prepaid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "3인이 각 1,500만원씩을 출자하여" -/
   f1 : .holder ∈ w.funded
@@ -75,9 +78,11 @@ structure Findings (w : World) : Prop where
   f4 : .third ∈ w.operated
   /-- [s8] 원문: "편의상 원고 명의만으로 한 것" -/
   f5 : w.filedInHolderName
+  /-- [s8] 원문: "피고의 원고에 대한 종합소득세부과처분" -/
+  f6 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : JointPrepaidApportioned w := by
-  exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5⟩
+  exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f6⟩, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -86,10 +91,11 @@ def model : World :=
   { World.base with
     funded := [.holder, .third],
     operated := [.holder, .third],
-    filedInHolderName := True }
+    filedInHolderName := True,
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

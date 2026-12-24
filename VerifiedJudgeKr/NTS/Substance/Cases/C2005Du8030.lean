@@ -59,15 +59,17 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: estimate_bonus
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "법인세 과세표준을 추계조사·결정 방법에 의하여 산정한 후" -/
   f1 : w.estimatedAssessment = true
   /-- [s29] 원문: "법인등기부상 대표이사인 원고" -/
   f2 : .holder ∈ w.registeredCEO
+  /-- [s29] 원문: "원고에게 상여로 처분하였고, 이에 따라 피고가 이 사건 종합소득세 부과처분" -/
+  f3 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : EstimatedBonusToCEO w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -75,10 +77,11 @@ theorem holding (w : World) (hf : Findings w) : EstimatedBonusToCEO w := by
 def model : World :=
   { World.base with
     registeredCEO := [.holder],
-    estimatedAssessment := true }
+    estimatedAssessment := true,
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

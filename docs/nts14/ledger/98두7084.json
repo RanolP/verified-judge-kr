@@ -111,13 +111,19 @@
      "src": "s8",
      "quote": "1991. 10. 30.",
      "prop": "w.date = some 19911030"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "원고가 그 양도소득세의 납세의무자라고 판단한 원심",
+     "prop": "w.taxed = some .behind"
     }
    ],
    "assessments": [],
-   "model": "nameAgreement := True,\ndisposedWithoutConsent := True,\nrecoveredByLitigationLater := True,\ndate := some 19911030",
+   "model": "nameAgreement := True,\ndisposedWithoutConsent := True,\nrecoveredByLitigationLater := True,\ndate := some 19911030,\ntaxed := some .behind",
    "status": "proved",
    "goal": "TrusterNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩",
    "doctrines_used": [
     "trustee_return"
    ],

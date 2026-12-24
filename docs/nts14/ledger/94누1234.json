@@ -107,7 +107,7 @@
     {
      "name": "f2",
      "src": "s8",
-     "quote": "같은 해 8. 12. 경매신청기입등기가 경료된",
+     "quote": "같은 해 11.4. 이 사건 부동산은 소외 3에게 경락되었고, 그 시경 완납된 경락대금",
      "prop": "w.auctioned"
     },
     {
@@ -121,13 +121,19 @@
      "src": "s8",
      "quote": "같은 해 11.4. 이 사건 부동산은 소외 3에게 경락",
      "prop": "w.auctionPaidDate = some 19881104"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "원고에 대하여 양도소득세 등을 부과한 피고의 이 사건 부과처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\nauctioned := True,\nrescissionDate := some 19880915,\nauctionPaidDate := some 19881104",
+   "model": "titled := [.holder],\nauctioned := True,\nrescissionDate := some 19880915,\nauctionPaidDate := some 19881104,\ntaxed := some .holder",
    "status": "proved",
    "goal": "RevertedBeforePaymentNotTransferor w",
-   "proof": "exact ⟨hf.f2, hf.f1, 19880915, 19881104, hf.f3, hf.f4, by decide⟩",
+   "proof": "exact ⟨hf.f2, hf.f1, ⟨19880915, 19881104, hf.f3, hf.f4, by decide⟩, hf.f5⟩",
    "doctrines_used": [
     "reverted_auction"
    ],

@@ -40,7 +40,10 @@
   "EstimatedBonusToCEO w",
   "GainExceedsActualPrice w",
   "SubsidiaryAssetSaleNotExempt w",
-  "BondIssuerLentToRelated w"
+  "BondIssuerLentToRelated w",
+  "JointBusinessTaxedByShare w",
+  "JointPrepaidApportioned w",
+  "InheritanceNotDoubleTaxed w"
  ],
  "conclusion_ko": {
   "lawful": "과세처분(또는 과세관청의 처리)이 적법하다",
@@ -155,13 +158,16 @@
    "sources": [
     "83누106",
     "84누457",
-    "82누139"
+    "82누139",
+    "84누468"
    ]
   },
   "borrowed_name": {
    "text": "귀속이 명의일 뿐이고 사실상 귀속자가 따로 있으면 사실상 귀속자가 납세의무자다",
    "sources": [
-    "86누602"
+    "86누602",
+    "87누362",
+    "88누25"
    ]
   },
   "owner_auction": {

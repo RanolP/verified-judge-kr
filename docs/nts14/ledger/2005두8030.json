@@ -371,13 +371,19 @@
      "src": "s29",
      "quote": "법인등기부상 대표이사인 원고",
      "prop": ".holder ∈ w.registeredCEO"
+    },
+    {
+     "name": "f3",
+     "src": "s29",
+     "quote": "원고에게 상여로 처분하였고, 이에 따라 피고가 이 사건 종합소득세 부과처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "registeredCEO := [.holder],\nestimatedAssessment := true",
+   "model": "registeredCEO := [.holder],\nestimatedAssessment := true,\ntaxed := some .holder",
    "status": "proved",
    "goal": "EstimatedBonusToCEO w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
    "doctrines_used": [
     "estimate_bonus"
    ],

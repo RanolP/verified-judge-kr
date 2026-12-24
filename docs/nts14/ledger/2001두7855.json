@@ -176,13 +176,19 @@
      "src": "s9",
      "quote": "1994.분부터 1997.분까지",
      "prop": "w.date = some 19971231"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "원고들에게 1994.분부터 1997.분까지의 종합소득세를 부과",
+     "prop": "w.taxed = some .behind"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\npatentAttorneys := [.behind],\noperated := [.behind],\ndate := some 19971231",
+   "model": "titled := [.holder],\npatentAttorneys := [.behind],\noperated := [.behind],\ndate := some 19971231,\ntaxed := some .behind",
    "status": "proved",
    "goal": "PatentIncomeToIndividual w",
-   "proof": "exact ⟨⟨19971231, hf.f4, by decide⟩, hf.f2, hf.f3, hf.f1⟩",
+   "proof": "exact ⟨⟨19971231, hf.f4, by decide⟩, hf.f2, hf.f3, hf.f1, hf.f5⟩",
    "doctrines_used": [
     "license_income"
    ],

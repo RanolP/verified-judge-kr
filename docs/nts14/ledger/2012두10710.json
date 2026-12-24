@@ -135,13 +135,19 @@
      "src": "s12",
      "quote": "원고들이 제기한 소송절차에서 상당한 시간이 경과한 후에 조정 성립에 따라 양도대가 상당액을 지급한",
      "prop": "w.recoveredByLitigationLater = true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원고들에게 양도소득세를 부과한 이 사건 처분",
+     "prop": "w.taxed = some .behind"
     }
    ],
    "assessments": [],
-   "model": "nameAgreement := true,\ndisposedWithoutConsent := true,\nrecoveredByLitigationLater := true",
+   "model": "nameAgreement := true,\ndisposedWithoutConsent := true,\nrecoveredByLitigationLater := true,\ntaxed := some .behind",
    "status": "proved",
    "goal": "TrusterNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
    "doctrines_used": [
     "trustee_return"
    ],

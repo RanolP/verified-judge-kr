@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: trustee_return
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "친언니인 소외 3에게 이 사건 토지 17필지를 명의신탁하면서" -/
   f1 : w.nameAgreement = true
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.disposedWithoutConsent = true
   /-- [s12] 원문: "원고들이 제기한 소송절차에서 상당한 시간이 경과한 후에 조정 성립에 따라 양도대가 상당액을 지급한" -/
   f3 : w.recoveredByLitigationLater = true
+  /-- [s9] 원문: "원고들에게 양도소득세를 부과한 이 사건 처분" -/
+  f4 : w.taxed = some .behind
 
 theorem holding (w : World) (hf : Findings w) : TrusterNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     nameAgreement := true,
     disposedWithoutConsent := true,
-    recoveredByLitigationLater := true }
+    recoveredByLitigationLater := true,
+    taxed := some .behind }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -88,13 +88,19 @@
      "src": "s10",
      "quote": "소외인이 바라는 바가 있어 원설시 회사의 주주 아닌 원고를 임의로 주주로 꾸몄다",
      "prop": ".holder ∈ w.listedWithoutConsent"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "원고에게 한 피고의 본건 부과처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "listedWithoutConsent := [.holder]",
+   "model": "listedWithoutConsent := [.holder],\ntaxed := some .holder",
    "status": "proved",
    "goal": "ForgedShareholderNotLiable w",
-   "proof": "exact hf.f1",
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
    "doctrines_used": [
     "forged_shareholder"
    ],

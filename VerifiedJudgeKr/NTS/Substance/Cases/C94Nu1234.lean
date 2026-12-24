@@ -25,19 +25,21 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: reverted_auction
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 부동산에 대하여 원고 앞으로 소유권이전등기를 경료한" -/
   f1 : .holder ∈ w.titled
-  /-- [s8] 원문: "같은 해 8. 12. 경매신청기입등기가 경료된" -/
+  /-- [s8] 원문: "같은 해 11.4. 이 사건 부동산은 소외 3에게 경락되었고, 그 시경 완납된 경락대금" -/
   f2 : w.auctioned
   /-- [s8] 원문: "같은 해 9. 15. 원고와 사이에 위 영업양도계약을 합의해제" -/
   f3 : w.rescissionDate = some 19880915
   /-- [s8] 원문: "같은 해 11.4. 이 사건 부동산은 소외 3에게 경락" -/
   f4 : w.auctionPaidDate = some 19881104
+  /-- [s11] 원문: "원고에 대하여 양도소득세 등을 부과한 피고의 이 사건 부과처분" -/
+  f5 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : RevertedBeforePaymentNotTransferor w := by
-  exact ⟨hf.f2, hf.f1, 19880915, 19881104, hf.f3, hf.f4, by decide⟩
+  exact ⟨hf.f2, hf.f1, ⟨19880915, 19881104, hf.f3, hf.f4, by decide⟩, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
     titled := [.holder],
     auctioned := True,
     rescissionDate := some 19880915,
-    auctionPaidDate := some 19881104 }
+    auctionPaidDate := some 19881104,
+    taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

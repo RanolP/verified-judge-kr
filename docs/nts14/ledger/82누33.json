@@ -111,13 +111,19 @@
      "src": "s7",
      "quote": "공동경영한 사업이었다",
      "prop": ".third ∈ w.operated"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "피고의 원고에 대한 종합소득세부과처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "funded := [.holder, .third],\noperated := [.holder, .third]",
+   "model": "funded := [.holder, .third],\noperated := [.holder, .third],\ntaxed := some .holder",
    "status": "proved",
    "goal": "JointBusinessTaxedByShare w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f5⟩",
    "doctrines_used": [],
    "note": "조문(소득세법 §56)만으로 증명. 공동경영 여부는 원심의 사실인정을 대법원이 수긍한 것(s7)이다. 처분 중 원고 몫을 넘는 부분만 위법이다.",
    "same_case_doctrine": []
@@ -162,13 +168,19 @@
      "src": "s8",
      "quote": "편의상 원고 명의만으로 한 것",
      "prop": "w.filedInHolderName"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "피고의 원고에 대한 종합소득세부과처분",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "funded := [.holder, .third],\noperated := [.holder, .third],\nfiledInHolderName := True",
+   "model": "funded := [.holder, .third],\noperated := [.holder, .third],\nfiledInHolderName := True,\ntaxed := some .holder",
    "status": "proved",
    "goal": "JointPrepaidApportioned w",
-   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5⟩",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f6⟩, hf.f5⟩",
    "doctrines_used": [
     "joint_prepaid"
    ],

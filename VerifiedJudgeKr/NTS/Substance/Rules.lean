@@ -50,7 +50,7 @@ structure World where
   rescissionDate : Option Date := none    -- 취득 원인 계약이 합의해제된 날
   auctionPaidDate : Option Date := none   -- 경락대금이 완납된 날
   exchanged : Bool := false               -- 교환으로 넘겼다
-  taxed : Option Actor := none            -- 다툰 처분이 과세한 사람
+  taxed : Option Actor := none            -- 다툰 처분이 과세한 사람(특정인의 납세의무를 말하는 규칙은 이 값을 요구한다)
   issuedBonds : List Actor := []          -- 자기 명의로 사채를 발행하고 원리금 지급을 약정한 사람
   lentToRelated : List Actor := []        -- 특수관계인에게 자금을 대여한 사람
   inherited : Bool := false               -- 상속인이 그 재산을 상속했다
@@ -73,11 +73,11 @@ def ControlDoctrine (w : World) : Prop := w.holderIncapable ∧ w.behindControls
 /-- [법리] 2001두7855: 구 변리사법(2000. 1. 28. 법률 제6225호 개정 전)에는 법인 형태의 변리사업무 수행 근거가 없으므로, 변리사가 수행한 업무의 소득은 법인 명의여도 변리사 개인에게 귀속된다(국세기본법 §14①).
     날짜 조건은 개정법 공포일 전으로 좁게 잡았다. -/
 def PatentIncomeToIndividual (w : World) : Prop :=
-  (∃ d, w.date = some d ∧ d < 20000128) ∧ .behind ∈ w.patentAttorneys ∧ .behind ∈ w.operated ∧ .holder ∈ w.titled
+  (∃ d, w.date = some d ∧ d < 20000128) ∧ .behind ∈ w.patentAttorneys ∧ .behind ∈ w.operated ∧ .holder ∈ w.titled ∧ w.taxed = some .behind
 
 /-- 구 법인세법 시행령 §106②(추계조사·결정 시 대표자 상여) · [법리] 2005두8030: 실제 귀속자를 묻지 않는다.
     대표자를 법인등기부상 대표이사로 본 쟁점에만 쓴다. 대표자 자체가 다투어지는 쟁점은 증명하지 않는다. -/
-def EstimatedBonusToCEO (w : World) : Prop := w.estimatedAssessment = true ∧ .holder ∈ w.registeredCEO
+def EstimatedBonusToCEO (w : World) : Prop := w.estimatedAssessment = true ∧ .holder ∈ w.registeredCEO ∧ w.taxed = some .holder
 
 /-- [법리] 2009두21352: 명의신탁 주식에 이익잉여금 자본전입으로 비례 배정된 무상주는 구 상증세법 §45조의2① 증여의제 대상이 아니다.
     "특별한 사정이 없는 한"의 예외는 본문 요건에 넣지 않았다(이 판결에서 다툼이 아니다). -/
@@ -94,11 +94,11 @@ def NoOligopolyIncrease (w : World) : Prop :=
 /-- 소득세법(양도소득)·국세기본법 §14① · [법리] 98두7084, 2012두10710: 명의수탁자가 임의로 처분했고 대가가 환원되지 않았으면 신탁자는
     사실상 소득을 얻은 자가 아니다. 신탁자가 소송을 거쳐 상당한 시간 뒤에 회수한 것은 환원이 아니다(특별한 사정의 예외는 넣지 않았다). -/
 def TrusterNotTransferor (w : World) : Prop :=
-  w.nameAgreement = true ∧ w.disposedWithoutConsent = true ∧ w.recoveredByLitigationLater = true
+  w.nameAgreement = true ∧ w.disposedWithoutConsent = true ∧ w.recoveredByLitigationLater = true ∧ w.taxed = some .behind
 
 /-- [법리] 79누383: 주주의 세법상 부담은 진정한 주주이기 때문이므로, 남이 몰래 주주로 꾸민 사람은 그 부담을 지지 않는다. -/
 def ForgedShareholderNotLiable (w : World) : Prop :=
-  .holder ∈ w.listedWithoutConsent
+  .holder ∈ w.listedWithoutConsent ∧ w.taxed = some .holder
 
 /-- 국세기본법 §14① · 구 소득세법 §7① · [법리] 80누545: 명의자 이름의 양도라도 다른 사람이 처분하고 대가를 받았으면
     명의자는 양도의 주체(납세의무자)가 아니다. -/
@@ -113,7 +113,7 @@ def NoConsiderationNotTransfer (w : World) : Prop :=
 /-- 구 소득세법(1976. 12. 22. 법률 제2933호) §56: 공동으로 사업을 경영하면 지분·손익분배 비율에 따라 각자 계산한다.
     명의자 혼자에게 전체를 과세할 수 없다. -/
 def JointBusinessTaxedByShare (w : World) : Prop :=
-  .holder ∈ w.funded ∧ .third ∈ w.funded ∧ .holder ∈ w.operated ∧ .third ∈ w.operated
+  .holder ∈ w.funded ∧ .third ∈ w.funded ∧ .holder ∈ w.operated ∧ .third ∈ w.operated ∧ w.taxed = some .holder
 
 /-- 구 소득세법 §56 · [법리] 82누33: 공동사업의 확정신고를 편의상 한 사람 이름으로 했으면, 그 기납부세액은 공동 부담이므로
     명의자 몫에서는 안분액만 공제한다(특단의 사정 예외는 넣지 않았다). -/
@@ -139,7 +139,7 @@ def NameLenderNotTaxpayer (w : World) : Prop :=
 
 /-- 구 소득세법 §4③ · [법리] 85누736: 임의경매는 양도이고 경락대금은 소유자(물상보증인 포함)에게 귀속된다. -/
 def OwnerAuctionIsTransfer (w : World) : Prop :=
-  w.auctioned = true ∧ .holder ∈ w.owned
+  w.auctioned = true ∧ .holder ∈ w.owned ∧ w.taxed = some .holder
 
 /-- 구 상속세법 §7의2 취지 · [법리] 90누3393: 상속개시 전에 실질적으로 처분(대금 완납)한 부동산은 등기가 남아 있어도 상속재산이 아니다. -/
 def PaidSaleNotInEstate (w : World) : Prop :=
@@ -157,7 +157,7 @@ def TrusteeFilingNotCounted (w : World) : Prop :=
     등기 명의자는 경매에 의한 양도의 주체가 아니다. -/
 def RevertedBeforePaymentNotTransferor (w : World) : Prop :=
   w.auctioned = true ∧ .holder ∈ w.titled ∧
-    ∃ r p, w.rescissionDate = some r ∧ w.auctionPaidDate = some p ∧ r < p
+    (∃ r p, w.rescissionDate = some r ∧ w.auctionPaidDate = some p ∧ r < p) ∧ w.taxed = some .holder
 
 /-- 구 조세감면규제법 §67의3① · [법리] 93누12275: 자회사가 소유한 재산을 판 소득은 100% 주주에게 귀속되지 않으므로
     학교법인의 기본재산 양도 면제에 해당하지 않는다. 면제 주장 하나에 대한 결론이다. -/
@@ -167,7 +167,7 @@ def SubsidiaryAssetSaleNotExempt (w : World) : Prop :=
 /-- 상법 §469·§478·§491 · [법리] 97누18462: 사채를 발행한 회사가 채무자다(실제 사용자가 달라도 같다).
     특수관계인에게 그 돈을 빌려준 것으로 본다. 손금불산입액 계산은 말하지 않는다. -/
 def BondIssuerLentToRelated (w : World) : Prop :=
-  .holder ∈ w.issuedBonds ∧ .holder ∈ w.lentToRelated
+  .holder ∈ w.issuedBonds ∧ .holder ∈ w.lentToRelated ∧ w.taxed = some .holder
 
 /-- [법리] 98두17937: 상속재산의 명의를 넘겨받은 제3자의 증여의제 증여세와 상속세는 과세물건이 달라 중복과세가 아니다. -/
 def InheritanceNotDoubleTaxed (w : World) : Prop :=

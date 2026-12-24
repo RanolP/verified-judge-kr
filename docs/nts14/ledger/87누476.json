@@ -139,13 +139,19 @@
      "src": "s12",
      "quote": "경락되어 동 소외인들 명의로 소유권이전등기가 경료",
      "prop": "w.auctioned"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "원고에 대하여 판시 세금을 부과고지",
+     "prop": "w.taxed = some .holder"
     }
    ],
    "assessments": [],
-   "model": "owned := [.holder],\nauctioned := True",
+   "model": "owned := [.holder],\nauctioned := True,\ntaxed := some .holder",
    "status": "proved",
    "goal": "OwnerAuctionIsTransfer w",
-   "proof": "exact ⟨hf.f2, hf.f1⟩",
+   "proof": "exact ⟨hf.f2, hf.f1, hf.f3⟩",
    "doctrines_used": [
     "owner_auction"
    ],

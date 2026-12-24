@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: trustee_return
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "명의신탁하여" -/
   f1 : w.nameAgreement
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.recoveredByLitigationLater
   /-- [s8] 원문: "1991. 10. 30." -/
   f4 : w.date = some 19911030
+  /-- [s10] 원문: "원고가 그 양도소득세의 납세의무자라고 판단한 원심" -/
+  f5 : w.taxed = some .behind
 
 theorem holding (w : World) (hf : Findings w) : TrusterNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
     nameAgreement := True,
     disposedWithoutConsent := True,
     recoveredByLitigationLater := True,
-    date := some 19911030 }
+    date := some 19911030,
+    taxed := some .behind }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
