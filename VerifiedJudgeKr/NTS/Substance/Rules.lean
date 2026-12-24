@@ -35,6 +35,10 @@ structure World where
   nomineeTitledPct : Option Nat := none     -- 명의를 빌려준 사람 앞으로 된 지분율(%)
   reacquiredPct : Option Nat := none        -- 다시 과점주주가 된 때의 지분율(%)
   earlierDate : Option Date := none          -- 먼저 과점주주가 된 날
+  disposedWithoutConsent : Bool := false     -- 명의수탁자가 신탁자의 위임·승낙 없이 임의로 처분했다
+  recoveredByLitigationLater : Bool := false -- 신탁자가 수탁자 상대 소송을 거쳐 상당한 시간 뒤에야 대가 상당액을 받았다
+  peakPct100 : Option Nat := none            -- 직전 5년 안 최고 지분율(0.01% 단위)
+  increasedPct100 : Option Nat := none       -- 증가한 뒤 지분율(0.01% 단위)
   -- 평가적 원시 술어
   holderIncapable : Prop                  -- 명의자가 지배·관리할 능력이 없다
   behindControls : Prop                   -- 배후자가 지배권 등으로 실질적으로 지배·관리한다
@@ -69,5 +73,15 @@ def BonusShareNotDeemedGift (w : World) : Prop :=
 def NoOligopolyIncrease (w : World) : Prop :=
   w.behindControls ∧ ∃ reg nom after d0 d1, w.familyRegisteredPct = some reg ∧ w.nomineeTitledPct = some nom ∧
     w.reacquiredPct = some after ∧ w.earlierDate = some d0 ∧ w.date = some d1 ∧ d1 < d0 + 50000 ∧ after ≤ reg + nom
+
+/-- 소득세법(양도소득)·국세기본법 §14① · [법리] 98두7084, 2012두10710: 명의수탁자가 임의로 처분했고 대가가 환원되지 않았으면 신탁자는
+    사실상 소득을 얻은 자가 아니다. 신탁자가 소송을 거쳐 상당한 시간 뒤에 회수한 것은 환원이 아니다(특별한 사정의 예외는 넣지 않았다). -/
+def TrusterNotTransferor (w : World) : Prop :=
+  w.nameAgreement = true ∧ w.disposedWithoutConsent = true ∧ w.recoveredByLitigationLater = true
+
+/-- 구 지방세법 시행령 §78② 단서(2010. 1. 1. 대통령령 제21975호 개정 전): 과점주주의 지분율이 늘어도 직전 5년 안 최고 지분율보다
+    늘지 않으면 과세하지 않는다. 지분율은 실질 주주권 행사 기준([법리] 2011두26046, `behindControls`). -/
+def NoIncreaseOverPeak (w : World) : Prop :=
+  w.behindControls ∧ ∃ peak after, w.peakPct100 = some peak ∧ w.increasedPct100 = some after ∧ after ≤ peak
 
 end VJK.NTS.Substance

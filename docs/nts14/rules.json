@@ -13,7 +13,9 @@
   ],
   "unlawful": [
    "BonusShareNotDeemedGift w",
-   "NoOligopolyIncrease w"
+   "NoOligopolyIncrease w",
+   "TrusterNotTransferor w",
+   "NoIncreaseOverPeak w"
   ],
   "undetermined": []
  },
@@ -38,7 +40,9 @@
   "PatentIncomeToIndividual",
   "EstimatedBonusToCEO",
   "BonusShareNotDeemedGift",
-  "NoOligopolyIncrease"
+  "NoOligopolyIncrease",
+  "TrusterNotTransferor",
+  "NoIncreaseOverPeak"
  ],
  "doctrines": {
   "control": {
@@ -76,6 +80,13 @@
    "sources": [
     "2011두26046"
    ]
+  },
+  "trustee_return": {
+   "text": "수탁자의 임의 처분 대가가 환원되지 않으면 신탁자는 양도소득세 납세의무자가 아니다. 소송 뒤 회수는 환원이 아니다",
+   "sources": [
+    "98두7084",
+    "2012두10710"
+   ]
   }
  },
  "statutes": [
@@ -87,6 +98,12 @@
   {
    "law": "지방세법 시행령",
    "article": "제78조 제3항",
+   "path": "legalize-kr kr/지방세법/시행령.md",
+   "note": "2010. 1. 1. 대통령령 제21975호 개정 전"
+  },
+  {
+   "law": "지방세법 시행령",
+   "article": "제78조 제2항 단서",
    "path": "legalize-kr kr/지방세법/시행령.md",
    "note": "2010. 1. 1. 대통령령 제21975호 개정 전"
   }
