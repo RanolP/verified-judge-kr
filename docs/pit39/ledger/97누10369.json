@@ -84,6 +84,12 @@
      "src": "s9",
      "quote": "금 950,000,000원을 대여",
      "prop": "w.item = Item.loanInterest"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "1993. 12. 16. 그 담보 부동산에 대한 경매절차에서 배당받아야 할",
+     "prop": "w.received = some 19931216"
     }
    ],
    "assessments": [],
@@ -93,7 +99,7 @@
    "doctrines_used": [
     "uncollectible"
    ],
-   "model": "item := Item.loanInterest",
+   "model": "item := Item.loanInterest\nreceived := some 19931216",
    "same_case_doctrine": []
   }
  ]

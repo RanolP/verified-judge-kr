@@ -21,10 +21,10 @@ namespace I1
 
 법원의 결론: 처분(귀속 판단)이 적법하다
 
-**미증명** (no_facts): 보상금을 지급받은 날이 2008년 안의 어느 날인지 판결문에 없다. 보상금의 수입시기를 정하는 규칙도 없다.
+**미증명** (rule_gap): 2008년에 지급받았다는 판단은 있다(일자는 없다). 폐업보상금을 확정·수령한 때의 수입으로 보는 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "폐업보상금으로 합계 319,286,660원" -/
   f1 : w.item = Item.claim
@@ -32,16 +32,19 @@ structure Findings (w : World) : Prop where
   f2 : w.year = some 2008
   /-- [s9] 원문: "2008년 귀속 종합소득세를 부과하는 이 사건 처분" -/
   f3 : w.disp = true
+  /-- [s10] 원문: "지급받은 날이 속하는 2008년도" -/
+  f4 : ∃ d, w.received = some d ∧ 20080101 ≤ d ∧ d ≤ 20081231
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     item := Item.claim
     year := some 2008
-    disp := true }
+    disp := true
+    received := some 20081231 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

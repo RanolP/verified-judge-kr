@@ -4,13 +4,13 @@
  "sets": {
   "transfer": {
    "issues": 27,
-   "sentences_used": 68,
+   "sentences_used": 70,
    "lower_court_premises": 0,
    "unproved": 25,
    "unproved:other": 7,
    "partial": 5,
-   "unproved:rule_gap": 5,
-   "unproved:no_facts": 9,
+   "unproved:rule_gap": 6,
+   "unproved:no_facts": 8,
    "unproved:court_undetermined": 3,
    "proved": 2,
    "assessments": 1,

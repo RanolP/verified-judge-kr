@@ -24,18 +24,21 @@ namespace I1
 **미증명** (rule_gap): 다툼은 일부 회수금을 원금에 먼저 충당하는지(금액 계산)인데 그 규칙이 없다. 나머지 채권의 회수불능 판단은 uncollectible 그 자체라 전제로 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "금 950,000,000원을 대여" -/
   f1 : w.item = Item.loanInterest
+  /-- [s9] 원문: "1993. 12. 16. 그 담보 부동산에 대한 경매절차에서 배당받아야 할" -/
+  f2 : w.received = some 19931216
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := Item.loanInterest }
+    item := Item.loanInterest
+    received := some 19931216 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

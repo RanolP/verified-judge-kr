@@ -166,13 +166,19 @@
      "src": "s9",
      "quote": "2008년 귀속 종합소득세를 부과하는 이 사건 처분",
      "prop": "w.disp = true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "지급받은 날이 속하는 2008년도",
+     "prop": "∃ d, w.received = some d ∧ 20080101 ≤ d ∧ d ≤ 20081231"
     }
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "보상금을 지급받은 날이 2008년 안의 어느 날인지 판결문에 없다. 보상금의 수입시기를 정하는 규칙도 없다.",
-   "model": "item := Item.claim\nyear := some 2008\ndisp := true",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "2008년에 지급받았다는 판단은 있다(일자는 없다). 폐업보상금을 확정·수령한 때의 수입으로 보는 규칙이 없다.",
+   "model": "item := Item.claim\nyear := some 2008\ndisp := true\nreceived := some 20081231",
    "same_case_doctrine": []
   }
  ]
