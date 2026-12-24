@@ -128,7 +128,7 @@
    "model": "",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "판결문은 수탁보증인 일반에 관한 설시(s8)만 있고, 원고가 보증인으로서 구상금 판결에 따라 지연손해금을 받았다는 이 사건 사실을 말하는 문장이 없다.",
+   "unproved_reason": "판결문은 수탁보증인 일반에 관한 설시(s8)만 있고, 원고가 보증인으로서 구상금 판결에 따라 지연손해금을 받았다는 이 사건 사실을 말하는 문장이 없다. 본래 채권이 구상금이라는 값도 Claim 어휘에 없다.",
    "same_case_doctrine": []
   },
   {
@@ -150,17 +150,12 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "statutory_interest"
-   ],
+   "doctrines_used": [],
    "model": "payment := some .statutoryInterest",
-   "status": "proved",
-   "goal": "¬ ContractDamages w",
-   "proof": "intro h\nrcases h.2.2 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1) (by decide)\n· exact absurd (hf.f1.symm.trans h1.1) (by decide)",
-   "note": "법정이자가 손해배상이 아니라는 것은 이 판결 s13의 일반 설시다. 규칙은 해약·위약 손해배상 지급 유형에 법정이자를 넣지 않는 것으로 담았다. 검토자가 볼 것: s13이 이 사건 결론과 같은 말이다.",
-   "same_case_doctrine": [
-    "statutory_interest"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법정이자가 위약금·배상금이 아니라는 문장(s13)이 곧 이 사건 결론이다. 법정이자를 배상 유형에서 빼는 일반 규칙은 조문에서 나오지 않았다."
   }
  ]
 }

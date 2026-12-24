@@ -122,7 +122,7 @@
     {
      "name": "f2",
      "src": "s10",
-     "quote": "영업손실보상 명목으로 이 사건 보상금을 수령",
+     "quote": "양도대가와는 별도로 위 임대사업을 폐지함에 따른 영업손실보상 명목으로 이 사건 보상금을 수령",
      "prop": "w.payment = some .closureCompensation"
     }
    ],

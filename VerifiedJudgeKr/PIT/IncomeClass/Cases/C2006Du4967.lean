@@ -23,35 +23,24 @@ namespace I1
 [s15] 원문: "소득세법 제20조 제1항 제1호 (가)목 소정의 근로소득에 해당하지 않는다고 판단하였는바"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 3개 법인의 주주에 불과한 원고" -/
   f1 : w.laborProvided = some false
-  /-- [s14] 원문: "이 사건 3개 법인의 주주에 불과한 원고" -/
-  f2 : w.insider = some false
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.disposition = none
 
-theorem holding (w : World) (hf : Findings w) : ¬ EmploymentIncome w := by
+theorem holding (w : World) (hf : Findings w) : ¬ PaidForLabor w := by
   intro h
-  rcases h with h | h | h | h | h
-  · exact absurd (hf.f1.symm.trans h.1) (by decide)
-  · exact absurd (hf.f3.symm.trans h) (by decide)
-  · exact absurd (hf.f1.symm.trans h.2.1) (by decide)
-  · exact absurd (hf.f2.symm.trans h.1) (by decide)
-  · exact absurd (hf.f1.symm.trans h.1) (by decide)
+  exact absurd (hf.f1.symm.trans h.1) (by decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    laborProvided := some false
-    insider := some false
-    disposition := none }
+    laborProvided := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

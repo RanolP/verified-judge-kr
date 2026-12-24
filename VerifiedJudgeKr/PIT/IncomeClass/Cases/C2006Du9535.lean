@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "부동산업의 사업자등록" -/
   f1 : w.industry = some .rental
-  /-- [s10] 원문: "영업손실보상 명목으로 이 사건 보상금을 수령" -/
+  /-- [s10] 원문: "양도대가와는 별도로 위 임대사업을 폐지함에 따른 영업손실보상 명목으로 이 사건 보상금을 수령" -/
   f2 : w.payment = some .closureCompensation
 
 theorem holding (w : World) (hf : Findings w) : BusinessIncome w := by

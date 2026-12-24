@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세(원천징수)의 소득 구분이 적법하다
 [s9] 원문: "같은 취지의 원심판단은 정당하고"
 
-**미증명** (no_facts): 판결문은 수탁보증인 일반에 관한 설시(s8)만 있고, 원고가 보증인으로서 구상금 판결에 따라 지연손해금을 받았다는 이 사건 사실을 말하는 문장이 없다.
+**미증명** (no_facts): 판결문은 수탁보증인 일반에 관한 설시(s8)만 있고, 원고가 보증인으로서 구상금 판결에 따라 지연손해금을 받았다는 이 사건 사실을 말하는 문장이 없다. 본래 채권이 구상금이라는 값도 Claim 어휘에 없다.
 -/
 
 end I1
@@ -35,21 +35,13 @@ namespace I2
 법원의 결론: 과세(원천징수)의 소득 구분이 위법하다
 [s13] 원문: ""계약의 위약 또는 해약으로 인하여 받는 위약금과 배상금"에 해당하지 아니한다"
 
-이 판결이 스스로 세운 법리로 증명함: statutory_interest
+**미증명** (rule_gap): 법정이자가 위약금·배상금이 아니라는 문장(s13)이 곧 이 사건 결론이다. 법정이자를 배상 유형에서 빼는 일반 규칙은 조문에서 나오지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "여기서 말하는 법정이자는 대여금으로 인한 것이 아니어서" -/
   f1 : w.payment = some .statutoryInterest
-
-theorem holding (w : World) (hf : Findings w) : ¬ ContractDamages w := by
-  intro h
-  rcases h.2.2 with h1 | h1
-  · exact absurd (hf.f1.symm.trans h1) (by decide)
-  · exact absurd (hf.f1.symm.trans h1.1) (by decide)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

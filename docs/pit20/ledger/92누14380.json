@@ -127,10 +127,10 @@
    ],
    "doctrines_used": [],
    "model": "industry := some .publishing\npayment := some .copySale\nusedInBusiness := some true",
-   "status": "proved",
-   "goal": "BusinessIncome w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f2, hf.f3, ha.a1⟩)))",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "\"업무에 관련된 수입금액\"(구 시행령 제54조 제2항 제5호)에 든다는 것이 이 판결의 결론이다. 복제 판매를 사업소득으로 끌어낼 일반 규칙이나 법리가 없다."
   }
  ]
 }

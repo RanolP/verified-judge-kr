@@ -113,7 +113,7 @@
     {
      "name": "f3",
      "src": "s8",
-     "quote": "이 사건 기밀비와 업무추진비",
+     "quote": "이 사건 기밀비",
      "prop": "w.expenseNamed = some true"
     },
     {
@@ -126,11 +126,14 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "era := some .y2001\nlaborProvided := some true\nexpenseNamed := some true\nworkUseShown := some false",
-   "status": "proved",
-   "goal": "EmploymentIncome w",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩))",
-   "note": "시행령 제38조 제1항 제1호 경로. 법원은 이 호를 이유에 인용하지 않았고(참조조문에 제38조 제1항) 대가관계·밀접관련으로 설명했다. 업무추진비를 \"기타 이와 유사한 명목\"으로 읽었다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "업무추진비가 시행령 제38조 제1항 제1호의 \"기밀비·교제비 기타 이와 유사한 명목\"이라고 법원이 말하지 않았다. 법원은 근로 대가·밀접 관련으로 설명했는데 그 판단은 정의라 받지 않는다. 조문이 이름을 든 기밀비 부분만 부분 증명했다.",
+   "partial": {
+    "goal": "UnaccountedExpense w",
+    "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩"
+   }
   }
  ]
 }

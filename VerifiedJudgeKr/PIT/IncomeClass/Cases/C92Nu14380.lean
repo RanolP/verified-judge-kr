@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세(원천징수)의 소득 구분이 적법하다
 [s11] 원문: "위와 같은 취지의 원심판단은 정당하고"
+
+**미증명** (rule_gap): "업무에 관련된 수입금액"(구 시행령 제54조 제2항 제5호)에 든다는 것이 이 판결의 결론이다. 복제 판매를 사업소득으로 끌어낼 일반 규칙이나 법리가 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,11 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "사업용 고정자산인 저작권의 일부 양도 또는 출판권의 설정으로 볼 수 없다" -/
   a1 : ¬ w.fixedAssetTransfer
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : BusinessIncome w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f2, hf.f3, ha.a1⟩)))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

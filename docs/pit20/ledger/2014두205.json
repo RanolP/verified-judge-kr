@@ -182,8 +182,8 @@
    "doctrines_used": [],
    "model": "",
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "마일리지의 실질 제공자가 거래상대방(도매상)이라는 판단은 원심 문장(s24)뿐이고, 대법원은 원심 이유가 일부 부적절하다면서 결론만 유지했다(s25). 대법원이 받아들인 제공자 판단이 없어 전제로 넣지 않았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "제3자를 통해 받은 적립금을 거래상대방 장려금으로 잇는 규칙이 없다. 카드수수료 부담 사실(s18~s21)은 있으나, 제공자가 도매상이라는 판단은 원심 문장(s24)뿐이고 대법원은 원심 이유가 일부 부적절하다며 결론만 유지했다(s25).",
    "same_case_doctrine": []
   }
  ]

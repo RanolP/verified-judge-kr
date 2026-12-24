@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원고가 따로 임업을 영위하였음을 인정할 자료가 없고" -/
+  /-- [s14] 원문: "원고가 임업을 사업으로 영위하는 과정에서 양도된 것이 아니라" -/
   a1 : ¬ w.silvicultureBusiness
   /-- [s14] 원문: "원고가 수목을 별도의 거래 목적물로 삼았다고 볼 수 없는" -/
   a2 : ¬ w.separateTradeObject

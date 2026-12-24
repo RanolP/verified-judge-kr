@@ -148,27 +148,15 @@
      "src": "s14",
      "quote": "이 사건 3개 법인의 주주에 불과한 원고",
      "prop": "w.laborProvided = some false"
-    },
-    {
-     "name": "f2",
-     "src": "s14",
-     "quote": "이 사건 3개 법인의 주주에 불과한 원고",
-     "prop": "w.insider = some false"
-    },
-    {
-     "name": "f3",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.disposition = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "laborProvided := some false\ninsider := some false\ndisposition := none",
+   "model": "laborProvided := some false",
    "status": "proved",
-   "goal": "¬ EmploymentIncome w",
-   "proof": "intro h\nrcases h with h | h | h | h | h\n· exact absurd (hf.f1.symm.trans h.1) (by decide)\n· exact absurd (hf.f3.symm.trans h) (by decide)\n· exact absurd (hf.f1.symm.trans h.2.1) (by decide)\n· exact absurd (hf.f2.symm.trans h.1) (by decide)\n· exact absurd (hf.f1.symm.trans h.1) (by decide)",
-   "note": "\"주주에 불과한\"을 근로 제공·경영자 지위가 없다는 사실로 읽었다. 검토자가 볼 것.",
+   "goal": "¬ PaidForLabor w",
+   "proof": "intro h\nexact absurd (hf.f1.symm.trans h.1) (by decide)",
+   "note": "법원은 (가)목 근로소득이 아니라고만 판단했다. 상여 처분·경영자 여부를 말한 문장이 없어 그 부정 사실은 넣지 않았다. \"주주에 불과한 원고\"를 근로 제공 없음으로 읽은 것은 사람이 확인할 것.",
    "same_case_doctrine": []
   }
  ]
