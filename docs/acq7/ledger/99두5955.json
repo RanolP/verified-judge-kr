@@ -133,7 +133,8 @@
      "name": "a1",
      "src": "s12",
      "quote": "원고가 계약금만을 지급한 상태에서",
-     "prop": "¬ w.almostAllPaid"
+     "prop": "¬ w.almostAllPaid",
+     "note": "원심 평가. 대법원이 s13에서 수긍함(\"이러한 원심의 사실인정과 판단은 정당하고\")."
     }
    ],
    "goal": "¬ ByPayment w",
