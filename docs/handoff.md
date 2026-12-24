@@ -10,11 +10,12 @@
   - 영역 순서와 새 폴더·옛 파일 목록은 `docs/ledger_areas.json`. 쟁점 목록(`docs/<영역>/issues.json`), 옛 수치(`old_results.json`), 문장 대장 뼈대(`ledger/*.json`)는 60개 영역 모두 만들어 두었다(`issues_from_tsv.py`, `prepare.py`).
   - 영역 하나를 옮기는 절차: (1) `python3 scripts/ledger/wfargs.py <영역>`의 출력을 인자로 워크플로 `scripts/ledger/area_workflow.js`를 실행한다(설계자가 `Rules.lean`·`rules.json`·`rules_notes.md`를 쓰고 시범 판결을 옮김 → 규칙 검토자 → 묶음별 작업자 → 묶음별 검토자). (2) `python3 scripts/ledger/finalize.py <영역>`(대장 전부 다시 생성, 집계, 옛 Lean 파일과 `scripts/<영역>` 삭제, 루트 import 교체, 진행표 갱신). (3) `lake build`, 커밋, 푸시, CI 확인.
   - 워크플로가 중간에 끊기면 `wfargs.py`가 끝난 판결을 빼고 남은 묶음만 내놓는다. 이미 `Rules.lean`이 있는 영역은 설계 단계를 건너뛰도록 워크플로 스크립트의 Design·RuleReview 호출을 빼고 돌린다.
-  - cit40과 pit39는 옛 Lean 파일이 서로 이어져 있어(`PIT/TimingTransfer.lean`이 `CIT.Timing`을 import) 함께 마무리한다.
+  - cit40과 pit39는 옛 Lean 파일이 서로 이어져 있었다(옛 `PIT/TimingTransfer.lean`이 옛 `CIT.Timing`을 import). pit39를 먼저, cit40을 다음에 마무리했다.
   - 이번 이전에서는 하급심 판결문 보강(cit52에서 한 것)을 하지 않는다. 남은 일이다.
-  - `docs/metrics.svg`와 `scripts/render_metrics_svg.py`는 옛 구조 기준이다. 새 구조 기준으로 다시 만드는 일이 남아 있다.
-  - **현재 상태(2026-12-23)**: 60개 가운데 23개 영역을 옮겼다(pit104, nts26, nts45, nts55, pit98, dui44, tort766, wage36, lease3, traffic3, metro13, lux13, farm69, pit_onehouse, nts39, gift45, acq10, pit96, inh60, inh13, gift35, gift44 + cit52는 그 전에 끝남). 수치는 `docs/ledger_progress.md`.
-  - 남은 37개 영역(순서대로): gift38, gift48, pit17, pit80, pit101, pit88, pit94, cit40, pit39, cit19, cit25, cit28, cit34, cit41, cit67, cit93, pit127, pit20, vat17, vat21, vat26, vat29, vat3, vat6, acq7, ltx106, prop107, ntc9, nts22, nts47, nts48, nts81, adm19, nts14, nts15, gift2, defamation, copyright. 이 가운데 gift38·gift48·pit17·pit80·pit101·pit88은 설계 단계에서 사용량 한도로 끊겼다. gift38·gift48·pit17·pit80은 검토 전 부분 산출물(Rules.lean 초안, rules.json, 시범 대장 일부)이 "WIP" 커밋으로 들어 있으나 루트 import에는 없고 믿을 수 없다. 여섯 영역 모두 설계부터 다시 돌린다.
+  - `docs/metrics.svg`는 `python3 scripts/render_metrics_svg.py`가 새 구조의 대장에서 만든다(`--check`로 최신인지 확인).
+  - **현재 상태(2026-12-25)**: cit52를 포함한 61개 영역 가운데 57개를 옮겼다. 옮긴 영역은 옛 Lean 파일과 `scripts/<영역>`을 지웠고, `VerifiedJudgeKr.lean`이 `Rules.lean`과 `Cases.lean`을 import해 `lake build`가 확인한다. 2026-12-25에 34개 영역(vat17, vat21, vat29, vat6, ntc9, vat3, vat26, acq7, nts48, nts81, ltx106, prop107, adm19, nts22, nts15, nts47, pit94, pit101, pit88, pit17, pit80, pit127, pit20, cit67, cit93, cit40, pit39, gift38, gift48, cit28, cit34, cit41, cit19, cit25)의 이전·검토 브랜치를 모아 마무리했다. 수치는 `docs/ledger_progress.md`.
+  - 남은 4개 영역: nts14, gift2, defamation, copyright. 옛 구조로 남아 있다.
+  - 명제는 에이전트가 옮겼고 사람 검토 전이다. 영역별 규칙 공백과 사람이 정할 문제는 `docs/<영역>/ledger_gaps.txt`, `rules_notes.md`, `review_notes.md`에 있다. `rules_notes.md`의 "옛 파일과 함께 import할 수 없다"류 기록은 옛 파일을 지우기 전의 상태다.
   - 워크플로가 사용량 한도로 끊기면 같은 실행 ID와 **같은 인자**(전체 묶음: `batches(a, skip=set())`)로 `resumeFromRunId` 재개를 하면 끝난 단계는 캐시에서 나온다. 인자 없이 재개하면 바로 실패한다.
   - cit52의 결과와 한계는 `docs/cit52/README.md`, 옮기는 규칙은 `docs/ledger_guide.md`, 도구는 `scripts/ledger/`.
   - 새 영역 순서: `Rules.lean`(어휘·규칙)과 `docs/<영역>/rules.json` 작성 → `issues.json` → `prepare.py` → 에이전트가 옮기고 다른 에이전트가 검토 → `summary.py --write` → 이전 파일 삭제.
