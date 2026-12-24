@@ -103,7 +103,7 @@
    "model": "differs := [Item.registrationNo]",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : FalseItem w := Or.inr (Or.inr hf.f1)\nsimp [Barred, h]",
+   "proof": "have h : FalseItem w := Or.inr hf.f1\nsimp [Barred, h]",
    "same_case_doctrine": []
   }
  ]

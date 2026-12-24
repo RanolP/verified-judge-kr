@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : Item.registrationNo ∈ w.differs
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : FalseItem w := Or.inr (Or.inr hf.f1)
+  have h : FalseItem w := Or.inr hf.f1
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
