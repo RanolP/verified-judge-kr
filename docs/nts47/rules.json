@@ -48,7 +48,7 @@
   "baseFraud"
  ],
  "rule_predicates": [
-  "GiftFiledInTime",
+  
   "NoReturnBreach",
   "PriorGiftOmitted",
   "ValuationException",
