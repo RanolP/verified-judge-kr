@@ -23,7 +23,7 @@ namespace I1
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s16] 원문: "원심의 이러한 판단은 앞서 본 법리에 따른 것으로서 정당하고"
 
-**미증명** (no_facts): 원심(a28)에서 기산일 2003. 6. 1.은 가져왔다. 남은 것은 ¬ FraudEvasion(10년이 아니라는 점)인데, 이를 직접 말하는 구절이 없고 "5년으로 보아야 한다"(a1)는 기간 판단에서 거꾸로 끌어낸 것이라 결론을 되풀이할 수 있어 사람 판단을 기다린다. 부정행위 포탈이 아니면 기간이 지났다는 조건부 명제만 부분 증명했다.
+**미증명** (no_facts): 원심(a28)에서 기산일 2003. 6. 1.은 가져왔다. 남은 것은 ¬ FraudEvasion(10년이 아니라는 점)인데, 대법원·원심 어디에도 부정행위 포탈을 판단한 구절이 없다(피고는 무신고 7년만 주장했다). "5년으로 보아야 한다"(s15)는 기간 판단에서 거꾸로 끌어내면 구절보다 더 말하게 되어 판단 전제로 받지 않았다. 부정행위 포탈이 아니면 기간이 지났다는 조건부 명제만 부분 증명했다. 10년 사유를 아무도 주장하지 않은 것으로 충분한지는 사람이 정할 것이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -43,10 +43,8 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.regime = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "그 소득세에 대한 부과제척기간은 5년으로 보아야 한다고 판단한 다음" -/
-  a1 : ¬ FraudEvasion w
   /-- [원심 서울고등법원 2013-02-06 선고 2012누5727 · a28] 원문: "그 부과 제척기간은 2003. 6. 1.부터 진행한다"
   상급심이 수긍함: [s16] "원심의 이러한 판단은 앞서 본 법리에 따른 것으로서 정당하고" -/
   a2 : StartsOn w 20030601
@@ -73,7 +71,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl⟩,
-    ⟨fun h => h.1, startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩
+    ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -396,13 +396,6 @@
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s15",
-     "quote": "그 소득세에 대한 부과제척기간은 5년으로 보아야 한다고 판단한 다음",
-     "prop": "¬ FraudEvasion w",
-     "note": "원심 판단이고 대법원이 s16에서 정당하다고 했다. 부정행위 포탈을 따로 판단한 구절은 없다(피고는 무신고 7년만 주장). 5년 기간이 적용된다는 판단에서 10년 사유가 아니라는 부분만 받았다. 검토 필요."
-    },
-    {
      "name": "a2",
      "src": "a28",
      "quote": "그 부과 제척기간은 2003. 6. 1.부터 진행한다",
@@ -423,9 +416,9 @@
    "same_case_doctrine": [
     "wage_only_settled"
    ],
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl⟩,\n  ⟨fun h => h.1, startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl⟩,\n  ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩",
    "unproved_kind": "no_facts",
-   "unproved_reason": "원심(a28)에서 기산일 2003. 6. 1.은 가져왔다. 남은 것은 ¬ FraudEvasion(10년이 아니라는 점)인데, 이를 직접 말하는 구절이 없고 \"5년으로 보아야 한다\"(a1)는 기간 판단에서 거꾸로 끌어낸 것이라 결론을 되풀이할 수 있어 사람 판단을 기다린다. 부정행위 포탈이 아니면 기간이 지났다는 조건부 명제만 부분 증명했다.",
+   "unproved_reason": "원심(a28)에서 기산일 2003. 6. 1.은 가져왔다. 남은 것은 ¬ FraudEvasion(10년이 아니라는 점)인데, 대법원·원심 어디에도 부정행위 포탈을 판단한 구절이 없다(피고는 무신고 7년만 주장했다). \"5년으로 보아야 한다\"(s15)는 기간 판단에서 거꾸로 끌어내면 구절보다 더 말하게 되어 판단 전제로 받지 않았다. 부정행위 포탈이 아니면 기간이 지났다는 조건부 명제만 부분 증명했다. 10년 사유를 아무도 주장하지 않은 것으로 충분한지는 사람이 정할 것이다.",
    "partial": {
     "goal": "¬ FraudEvasion w → Expired w",
     "proof": "intro hnf\nobtain ⟨t, ht, hle⟩ := hf.f5\nrefine ⟨20030601, 5, ha.a2, ?_, by rw [hf.f4]; decide⟩\nrefine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f7]) ?_ ?_ ?_\n· exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n· exact not_nonFiling_of_excused w ⟨hf.f1, Or.inl hf.f6⟩\n· exact Or.inl (by rw [hf.f4]; decide)"
