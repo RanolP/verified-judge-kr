@@ -138,6 +138,10 @@ inductive Activity
   | adSolicitation
   /-- 시시력표·색각검사표를 만들어 팔았다. -/
   | visionChartSale
+  /-- 기술분야 법인이 기술용역을 제공하였다. -/
+  | technicalService
+  /-- 시설물을 만들어 국가·지방자치단체에 기부채납하였다. -/
+  | facilityDonation
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -237,6 +241,16 @@ structure World where
   runsFinanceBusiness : Bool := false
   /-- [평가] 고도의 과학기술을 응용한다. -/
   highTechApplied : Prop := False
+  /-- 외국 법률에 따라 세워진 기술분야 법인이다. -/
+  foreignTechCorporation : Bool := false
+  /-- 과학기술처장관의 승인(기술도입 승인)을 얻었다. -/
+  scienceMinisterApproval : Bool := false
+  /-- 무상으로 받았다고 하는 상대방이 국가·지방자치단체다. -/
+  recipientIsState : Bool := false
+  /-- 기부채납하면 무상사용(점용)하게 하기로 하는 협약·계약이 있다. -/
+  useRightByAgreement : Bool := false
+  /-- 사용료를 기부재산 가액에 이를 때까지 면제받았다. -/
+  feeWaivedUpToValue : Bool := false
 
 def World.base : World := {}
 
@@ -384,10 +398,24 @@ def QuasiLoanInterestExempt (w : World) : Prop :=
 /-- 구 기술용역육성법의 기술용역(고도의 과학기술을 응용한 검사 등)만 옮겼다. 공급자가 외국법인이어도 된다. -/
 def TechServiceExempt (w : World) : Prop := w.activity = .facilityInspection ∧ w.highTechApplied
 
+/-! ## 시행령 제35조 제2호 (다)목: 외국 기술사업자 -/
+
+/-- [법리 89누4123] 과학기술처장관의 승인을 얻은 외국단체도 기술사업 또는 유사한 업을 영위하는 자다. -/
+def ForeignTechExempt (w : World) : Prop :=
+  w.activity = .technicalService ∧ w.foreignTechCorporation = true ∧ w.scienceMinisterApproval = true
+
+/-! ## 법 제12조 제1항 제18호: 국가 등에 무상으로 공급하는 재화·용역 -/
+
+/-- [법리 89누7863] 경제적 실질에서 무상으로 볼 수 없을 정도의 이익을 대가로 취득하면 유상이다.
+무상사용권을 주기로 한 약정이나 기부가액만큼의 사용료 면제는 그런 이익이다. -/
+def ReturnBenefit (w : World) : Prop := w.useRightByAgreement = true ∨ w.feeWaivedUpToValue = true
+
+def GratisToStateExempt (w : World) : Prop := w.recipientIsState = true ∧ ¬ ReturnBenefit w
+
 /-! ## 면세 -/
 
 /-- 제1항 각 호 가운데 옮긴 것. -/
-def MainExempt (w : World) : Prop := TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
+def MainExempt (w : World) : Prop := GratisToStateExempt w ∨ ForeignTechExempt w ∨ TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w
 
 /-- 부수 재화·용역으로서의 면세. 주된 공급이 면세여야 한다. -/
 def IncidentalExempt (w : World) : Prop := Incidental w ∧ MainExempt w
