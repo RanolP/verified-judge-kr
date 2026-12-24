@@ -119,7 +119,7 @@ structure World where
   sellerIsDomesticCorp : Bool := false
   -- 국내원천소득
   payerIsDomesticCorp : Bool := false
-  /-- 차입자가 지급자와 별개로 설립된 외국법인이다(지급자의 국외사업장이 아니다). -/
+  /-- 차입자가 지급자와 별개로 설립된 외국법인이다. -/
   borrowerIsSeparateForeignCorp : Bool := false
   lenderIsForeign : Bool := false
   -- 과소자본
@@ -131,11 +131,14 @@ structure World where
   -- 위약금
   forfeitureClause : Bool := false
   depositForfeited : Bool := false
+  /-- 몰취된 계약금이 국내에서 지급된 것이다. -/
+  depositPaidInKorea : Bool := false
   sellerIsForeignCorp : Bool := false
   -- 조약
   payeeForm : Option Form := none
   payeeUsLaw : Bool := false
-  usResidentMembersOnly : Bool := false
+  /-- 쟁점이 다루는 몫(그 구성원에게 귀속되는 소득 부분)의 구성원이 모두 미국 거주자다. 단체 전체일 필요는 없다. -/
+  shareMembersUsResident : Bool := false
   luxTaxpayer : Bool := false
   luxExemptByFundLaw : Bool := false
   solePurpose : Option Purpose := none
@@ -155,7 +158,7 @@ structure World where
   noticeVoid : Prop
   /-- [평가] 원천징수세액을 뺀 잔액을 지급했다는 것이 증명되었다. -/
   netPaymentProven : Prop
-  /-- [평가] 구성원이 거주지국에서 포괄적 납세의무를 진다. -/
+  /-- [평가] 쟁점이 다루는 몫의 구성원이 그 조약의 상대국에서 포괄적 납세의무를 진다. -/
   membersComprehensivelyLiable : Prop
   /-- [평가] 지급이 임의변제다. -/
   voluntaryPayment : Prop
@@ -312,18 +315,19 @@ def ThinCapDutyArisen (w : World) : Prop :=
 
 /-! ## 위약금 몰취 -/
 
-/-- [법리: forfeited_deposit] 계약금이 위약금으로 몰취되는 것도 제98조의 "지급"이다. 구 법인세법 제93조 제11호 (나)목,
-시행령 제132조 제10항. 쟁점이 된 "지급" 해당성만 본다. 제93조의 "국내에서 지급" 장소 요건과 시행령의
-"본래 지급에 대한 손해를 넘는 배상" 요건은 담지 않았다(다투어지지 않았고 인정 문장이 없다). -/
+/-- [법리: forfeited_deposit] 국내에서 지급한 계약금이 위약금으로 몰취되는 것도 제98조의 "지급"이다. 구 법인세법
+제93조 제11호 (나)목, 시행령 제132조 제10항. 쟁점이 된 "지급" 해당성만 본다. 시행령의 "본래 지급에 대한 손해를
+넘는 배상" 요건은 담지 않았다(다투어지지 않았고 인정 문장이 없다). -/
 def ForfeitureIsPayment (w : World) : Prop :=
-  w.sellerIsForeignCorp = true ∧ w.forfeitureClause = true ∧ w.depositForfeited = true
+  w.sellerIsForeignCorp = true ∧ w.forfeitureClause = true ∧ w.depositForfeited = true ∧
+  w.depositPaidInKorea = true
 
 /-! ## 조세조약 -/
 
 /-- [법리: transparent_resident] 구성원이 납세의무를 지는 단체는 그 범위에서 그 나라 거주자다. 한·미 조세조약
 제3조 제1항 (b)호 (ii)목. 과세가 실제로 되었는지는 보지 않는다. -/
 def UsResidentToMembersExtent (w : World) : Prop :=
-  w.payeeForm = some .limitedPartnership ∧ w.payeeUsLaw = true ∧ w.usResidentMembersOnly = true ∧
+  w.payeeForm = some .limitedPartnership ∧ w.payeeUsLaw = true ∧ w.shareMembersUsResident = true ∧
   w.membersComprehensivelyLiable
 
 /-- [법리: transparent_share] 구성원이 조약상대국에서 포괄적 납세의무를 지지 않는 부분에는 조약이 적용되지 않아
