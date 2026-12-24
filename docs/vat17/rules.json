@@ -43,6 +43,7 @@
   "NoDeemedProof",
   "PreRegistration",
   "ExemptUse",
+  "StockLandCost",
   "GoodFaithSupplier",
   "LandCost",
   "ChainBar",
@@ -123,6 +124,12 @@
    "text": "교부특례에 따라 교부한 세금계산서는 과세기간이 지났어도 사실과 다른 세금계산서가 아니다",
    "sources": [
     "2008두5520"
+   ]
+  },
+  "stock_land": {
+   "text": "면세재화인 토지를 재고자산으로 취득하면서 지출한 취득가액·부대비용의 매입세액은 면세사업 관련 매입세액이다",
+   "sources": [
+    "2012두28056"
    ]
   }
  },

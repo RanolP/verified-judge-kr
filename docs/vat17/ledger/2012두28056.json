@@ -181,16 +181,27 @@
     },
     {
      "name": "f2",
+     "src": "s12",
+     "quote": "면세재화인 토지를 재고자산으로 취득하여 공급하는",
+     "prop": "w.landIsStock = some true"
+    },
+    {
+     "name": "f3",
      "src": "s11",
      "quote": "원고가 아파트 신축·분양사업을 위한 토지를 취득하면서",
-     "prop": "LandWork.formation ∈ w.landWork"
+     "prop": "w.landAcquisitionCost = some true"
     }
    ],
-   "model": "supplyYear := some 2006\nlandWork := [LandWork.formation]",
+   "model": "supplyYear := some 2006\nlandIsStock := some true\nlandAcquisitionCost := some true",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : LandCost w := ⟨Or.inl ⟨2006, hf.f1, by omega⟩, Or.inl hf.f2⟩\nsimp [Barred, h]",
-   "same_case_doctrine": []
+   "proof": "have h : ExemptUse w := Or.inr ⟨hf.f2, hf.f3⟩\nsimp [Barred, h]",
+   "same_case_doctrine": [
+    "stock_land"
+   ],
+   "doctrines_used": [
+    "stock_land"
+   ]
   }
  ]
 }

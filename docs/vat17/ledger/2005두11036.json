@@ -171,14 +171,20 @@
     {
      "name": "f1",
      "src": "s12",
-     "quote": "원고는 이 사건 전광판을 직접 이용하지 아니한 채 단순히 이를 매체로 하여 광고수주, 광고료 수금 등 광고대행업무만을 수행하고 있는",
-     "prop": "w.usesOtherMainlyUses = some true"
+     "quote": "원고는 이 사건 전광판을 직접 이용하지 아니한 채",
+     "prop": "w.directlyUses = some false"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "디지틀조선이 직접 사용하는 것",
+     "prop": "w.otherMainlyUses = some true"
     }
    ],
-   "model": "usesOtherMainlyUses := some true",
+   "model": "directlyUses := some false\notherMainlyUses := some true",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : OtherUsersExpense w := hf.f1\nsimp [Barred, h]",
+   "proof": "have h : OtherUsersExpense w := ⟨hf.f1, hf.f2⟩\nsimp [Barred, h]",
    "same_case_doctrine": []
   },
   {

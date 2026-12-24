@@ -23,13 +23,15 @@ namespace I1
 [s13] 원문: "매입세액 공제대상에 관한 법리오해나 채증법칙 위배 등의 위법이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "원고는 이 사건 전광판을 직접 이용하지 아니한 채 단순히 이를 매체로 하여 광고수주, 광고료 수금 등 광고대행업무만을 수행하고 있는" -/
-  f1 : w.usesOtherMainlyUses = some true
+  /-- [s12] 원문: "원고는 이 사건 전광판을 직접 이용하지 아니한 채" -/
+  f1 : w.directlyUses = some false
+  /-- [s12] 원문: "디지틀조선이 직접 사용하는 것" -/
+  f2 : w.otherMainlyUses = some true
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : OtherUsersExpense w := hf.f1
+  have h : OtherUsersExpense w := ⟨hf.f1, hf.f2⟩
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
@@ -37,10 +39,11 @@ theorem holding (w : World) (hf : Findings w) : Barred w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    usesOtherMainlyUses := some true }
+    directlyUses := some false
+    otherMainlyUses := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

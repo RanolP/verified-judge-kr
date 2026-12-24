@@ -152,14 +152,14 @@
      "name": "f1",
      "src": "s12",
      "quote": "위 전광판들의 리스이용자로서 위 전광판들을 주로 사용하는 디지틀조선애드가 부담하여야 할 비용",
-     "prop": "w.usesOtherMainlyUses = some true"
+     "prop": "w.otherMainlyUses = some true"
     }
    ],
-   "model": "usesOtherMainlyUses := some true",
-   "status": "proved",
-   "goal": "Barred w",
-   "proof": "have h : OtherUsersExpense w := hf.f1\nsimp [Barred, h]",
-   "same_case_doctrine": []
+   "model": "otherMainlyUses := some true",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "사업과 직접 관련이 없는 지출(구 법인세법 시행령 제50조 제1호)은 법인이 직접 사용하지 않는다는 사실도 요구하는데, 원고가 전광판을 직접 사용하지 않는다는 구절이 없다. 법원은 오히려 원고가 전광판 운영을 위해 임료·전력비를 지급했다고 보았다."
   },
   {
    "id": "2006두18522-2",

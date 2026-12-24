@@ -21,17 +21,21 @@ namespace I1
 
 법원의 결론: 매입세액을 공제하지 않는다
 [s12] 원문: "매출세액에서 공제하지 아니한 이 사건 처분이 정당하다고 본 원심의 결론은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: stock_land
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "2006년 제2기부터 2008년 제1기까지" -/
   f1 : w.supplyYear = some 2006
+  /-- [s12] 원문: "면세재화인 토지를 재고자산으로 취득하여 공급하는" -/
+  f2 : w.landIsStock = some true
   /-- [s11] 원문: "원고가 아파트 신축·분양사업을 위한 토지를 취득하면서" -/
-  f2 : LandWork.formation ∈ w.landWork
+  f3 : w.landAcquisitionCost = some true
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : LandCost w := ⟨Or.inl ⟨2006, hf.f1, by omega⟩, Or.inl hf.f2⟩
+  have h : ExemptUse w := Or.inr ⟨hf.f2, hf.f3⟩
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
@@ -40,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : Barred w := by
 def model : World :=
   { World.base with
     supplyYear := some 2006
-    landWork := [LandWork.formation] }
+    landIsStock := some true
+    landAcquisitionCost := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

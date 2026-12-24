@@ -47,14 +47,17 @@ structure World where
   deemedProof : Option Bool      -- 의제매입세액 공제 증명서류를 제출했는가
   beforeApplication : Option Bool -- 매입이 과세사업자 등록신청 전이었는가
   daysToApplication : Option Nat  -- 공급일부터 등록신청일까지의 일수
-  exemptRegistrationOnly : Option Bool -- 매입이 '면세사업자용' 등록만 되어 있던 기간에 있었는가
+  exemptRegistrationOnly : Option Bool -- 매입이 '면세사업자'로 등록한 기간에 있었는가(과세사업자 등록을 신청했는데 관청이 면세 등록증을 잘못 내준 경우는 아니다, 2002두318)
   lawBefore : Option Nat          -- 적용 법률이 '법률 제N호로 개정되기 전의 것'이면 N
   issuedByNext10th : Option Bool  -- 공급일이 속하는 달의 다음 달 10일까지, 거래일자를 발행일자로 교부했는가
   usedFor : List Use
   landWork : List LandWork
   landValueRaised : Option Bool  -- 지출한 공사로 토지의 가격이 올랐는가
   spenderOwnsLand : Option Bool  -- 토지에 관한 지출을 한 사업자가 그 토지의 소유자인가
-  usesOtherMainlyUses : Option Bool -- 법인이 직접 쓰지 않고 다른 사람이 주로 쓰는 물건의 유지·관리·사용 지출인가
+  directlyUses : Option Bool     -- 유지·관리·사용 지출의 대상 물건을 법인이 직접 사용하는가
+  otherMainlyUses : Option Bool  -- 그 물건을 다른 사람이 주로 사용하는가
+  landIsStock : Option Bool      -- 취득한 토지가 재고자산으로서 면세 공급할 것인가
+  landAcquisitionCost : Option Bool -- 지출이 그 토지를 취득하면서 지출한 취득가액·부대비용인가
   zeroRatedSales : Option Bool   -- 매입한 것을 영세율 매출(수출 등)에 썼는가
   upstreamFraud : Option Bool    -- 앞 단계에 매출세액을 내지 않고 폐업한 부정거래가 있었는가
   -- 평가적 원시 술어(법원의 판단으로만 정해진다)
@@ -65,7 +68,8 @@ structure World where
 def World.base : World :=
   { supplyYear := none, supplyPeriod := none, issuedPeriod := none, writtenPeriod := none, issuedAfterPeriod := none,
     supplied := none, invoiceReceived := none, differs := [], byMistake := none, vatCharged := none,
-    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, issuedByNext10th := none, usedFor := [], landWork := [], landValueRaised := none, usesOtherMainlyUses := none, spenderOwnsLand := none,
+    deemedProof := none, beforeApplication := none, daysToApplication := none, exemptRegistrationOnly := none, lawBefore := none, issuedByNext10th := none, usedFor := [], landWork := [], landValueRaised := none, directlyUses := none, otherMainlyUses := none,
+    landIsStock := none, landAcquisitionCost := none, spenderOwnsLand := none,
     zeroRatedSales := none, upstreamFraud := none,
     confirmed := False, noFaultRecognized := False, knewOrGross := False }
 
@@ -105,10 +109,15 @@ def PreRegistration (w : World) : Prop :=
     ((∃ n, w.lawBefore = some n ∧ n ≤ 5585) ∨ (∃ y, w.supplyYear = some y ∧ y < 1999) ∨
       (∃ d, w.daysToApplication = some d ∧ 20 < d))
 
+/-- [법리] 2012두28056: 면세재화인 토지를 재고자산으로 취득하면서 지출한 취득가액·부대비용의 매입세액은
+면세사업에 관련된 매입세액이다. -/
+def StockLandCost (w : World) : Prop := w.landIsStock = some true ∧ w.landAcquisitionCost = some true
+
 /-- 구법 제17조 제2항 제4호(면세사업 관련). 2012. 1. 1.부터 비과세사업 포함(법률 제11129호).
-그 전의 비과세사업은 [법리] 2004두13288. `exempt`·`nonTaxable`은 그 사업에 실지귀속하는 매입이다.
-공통 매입(`common`)은 안분해 일부만 불공제하므로 이 사유가 아니다(안분 산식은 규칙에 없다). -/
-def ExemptUse (w : World) : Prop := Use.exempt ∈ w.usedFor ∨ Use.nonTaxable ∈ w.usedFor
+그 전의 비과세사업은 [법리] 2004두13288. 매입이 쓰인 사업이 모두 면세·비과세사업(실지귀속)일 때다.
+과세사업에도 쓰였거나 공통(`common`)이면 이 사유가 아니다(안분 산식은 규칙에 없다). -/
+def ExemptUse (w : World) : Prop :=
+  (w.usedFor ≠ [] ∧ ∀ u ∈ w.usedFor, u = Use.exempt ∨ u = Use.nonTaxable) ∨ StockLandCost w
 
 /-- 구법 제17조 제2항 제4호 후단(토지 관련 매입세액). 1994. 1. 1.부터(법률 제4663호).
 `lawBefore = 5585`(1998. 12. 28. 개정 전의 법)는 판결이 그 버전의 제4호를 적용한 경우다.
@@ -119,8 +128,9 @@ def LandCost (w : World) : Prop :=
     (LandWork.formation ∈ w.landWork ∨ LandWork.demolishForLand ∈ w.landWork ∨ w.landValueRaised = some true)
 
 /-- 구법 제17조 제2항 제2호(사업과 직접 관련이 없는 지출), 구 시행령 제60조 제3항이 따르는
-구 법인세법 시행령 제50조 제1호: 다른 사람이 주로 쓰는 물건의 유지비·관리비·사용료. -/
-def OtherUsersExpense (w : World) : Prop := w.usesOtherMainlyUses = some true
+구 법인세법 시행령 제50조 제1호: 법인이 직접 사용하지 아니하고 다른 사람이 주로 사용하는 물건의
+유지비·관리비·사용료. -/
+def OtherUsersExpense (w : World) : Prop := w.directlyUses = some false ∧ w.otherMainlyUses = some true
 
 /-- [법리] 2009두13474 전원합의체: 앞 단계 부정거래를 알았거나 중대한 과실로 몰랐던 수출업자는
 신의칙상 매입세액 공제·환급을 구할 수 없다. -/

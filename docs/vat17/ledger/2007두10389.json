@@ -202,13 +202,13 @@
      "name": "f1",
      "src": "s10",
      "quote": "이 사건 매입세액 805,844,816원에 상당하는 재화 또는 용역은 면세사업인 월간지 기사의 제작 및 편집 등을 위하여 사용한 사실",
-     "prop": "Use.exempt ∈ w.usedFor"
+     "prop": "w.usedFor = [Use.exempt]"
     }
    ],
    "model": "usedFor := [Use.exempt]",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : ExemptUse w := Or.inl hf.f1\nsimp [Barred, h]",
+   "proof": "have h : ExemptUse w := Or.inl (by simp [hf.f1])\nsimp [Barred, h]",
    "same_case_doctrine": []
   }
  ]

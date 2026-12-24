@@ -26,10 +26,10 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 매입세액 805,844,816원에 상당하는 재화 또는 용역은 면세사업인 월간지 기사의 제작 및 편집 등을 위하여 사용한 사실" -/
-  f1 : Use.exempt ∈ w.usedFor
+  f1 : w.usedFor = [Use.exempt]
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : ExemptUse w := Or.inl hf.f1
+  have h : ExemptUse w := Or.inl (by simp [hf.f1])
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
