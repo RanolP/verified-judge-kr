@@ -16,15 +16,22 @@
    "NotInfringes w"
   ],
   "complaintValid": [],
+  "licenseEffective": [],
+  "isWork": [
+   "Protected w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
-  "UnlawfulAct w"
+  "UnlawfulAct w",
+  "Protected w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
   "noInfringe": "침해 아님(무죄·책임 부정 방향)",
   "complaintValid": "고소 있음(공소제기 유효)",
+  "licenseEffective": "이용허락의 효력을 다툴 수 없음",
+  "isWork": "저작물 인정(그 밖의 요건은 판단 안 함)",
   "undetermined": "결론 없음"
  },
  "whole_text_fields": [],
@@ -36,6 +43,8 @@
  ],
  "rule_predicates": [
   "CanAssert",
+  "ExcludedFromComparison",
+  "Facilitates",
   "HasRight",
   "Infringes",
   "NoRight",
@@ -91,6 +100,18 @@
    "text": "저작재산권 침해자는 양도등록 흠결을 주장할 수 있는 제3자가 아니다",
    "sources": [
     "2004다10756"
+   ]
+  },
+  "facilitation": {
+   "text": "방조는 타인의 침해를 용이하게 하는 직접·간접의 모든 행위다",
+   "sources": [
+    "2005다11626"
+   ]
+  },
+  "translation_compare": {
+   "text": "번역저작권 침해는 번역자가 부가한 창작적 표현만 대비한다",
+   "sources": [
+    "2005다44138"
    ]
   }
  },

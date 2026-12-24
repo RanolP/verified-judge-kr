@@ -41,6 +41,16 @@ structure World where
   holderLicense : Prop
   -- 음반제작자에게서 원반(저작인접물) 이용허락만 받았다
   producerLicenseOnly : Prop
+  -- 파일 공유 프로그램을 배포하고 서버를 운영하며 이용자에게 접속정보 등을 제공했다
+  providedSharingService : Prop
+  -- 국내에 배포할 목적으로 물건을 수입했다
+  importedToDistribute : Prop
+  -- 권리를 주장하는 저작물이 번역물이다
+  claimIsTranslation : Prop
+  -- 대비되는 두 저작물의 닮은 부분(줄거리·인물·일화 등)은 번역 전 원저작물에 있던 것이다
+  similarPartsFromOriginal : Prop
+  -- 촬영자가 원하는 장면이 보이는 시간대와 각도를 골라 촬영했다
+  photographerChoseTimeAngle : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -68,6 +78,11 @@ def World.base : World where
   holderUndisputed := False
   restCommonplace := False
   specialGrantRecognized := False
+  providedSharingService := False
+  importedToDistribute := False
+  claimIsTranslation := False
+  similarPartsFromOriginal := False
+  photographerChoseTimeAngle := False
 
 /-! ## 대상: 저작물인가 -/
 
@@ -105,6 +120,8 @@ inductive Uses (w : World) : Prop
   | karaoke : w.karaokeRoomPlayed → Uses w
   /-- [법리] 구법의 방송에는 인터넷방송과 같은 전송도 포함된다(2002다66946). -/
   | internetBroadcast : w.sentByInternetBroadcast → Uses w
+  /-- 국내 배포 목적의 침해물 수입은 침해로 본다(구법 제92조 제1항 제1호, 현행 제124조 제1항 제1호). -/
+  | importToDistribute : w.importedToDistribute → Uses w
 
 /-! ## 허락 -/
 
@@ -119,6 +136,19 @@ inductive Unpermitted (w : World) : Prop
   /-- [법리] 기기 제작업자에 대한 허락의 효력은 노래방 영업자의 공중 재생에 미치지 않는다(2001도4100).
   그래서 영업자 자신의 허락이 없으면, 기기가 허락받아 만든 것인지와 무관하게 무권한이다. -/
   | karaokeOperator : w.karaokeRoomPlayed → ¬ w.holderLicense → Unpermitted w
+
+/-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
+
+inductive Facilitates (w : World) : Prop
+  /-- [법리] 방조는 타인의 침해를 용이하게 하는 직접·간접의 모든 행위다(2005다11626).
+  책임이 서려면 고의·과실이 따로 있어야 한다. -/
+  | sharingService : w.providedSharingService → Facilitates w
+
+/-! ## 유사성 판단의 대비 대상에서 빠지는 부분 -/
+
+inductive ExcludedFromComparison (w : World) : Prop
+  /-- [법리] 번역저작권 침해는 번역자가 새로 부가한 창작적 표현만 대비한다(2005다44138). -/
+  | originalsExpression : w.claimIsTranslation → w.similarPartsFromOriginal → ExcludedFromComparison w
 
 /-! ## 결론 -/
 
