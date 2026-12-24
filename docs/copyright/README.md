@@ -51,3 +51,10 @@ Lean 코드는 `VerifiedJudgeKr/Copyright/`에 있다.
 이 모형의 판단 대부분은 사실심 평가를 입력값으로 받는다: 창작성(아이디어/표현), 실질적 유사성, 인용의 정당한 범위,
 사적이용·비영리 공연 해당. 따라서 재현율은 입력이 잘 추출되었는지에 크게 좌우된다. 기계적으로 계산되는 부분은
 버전 규칙, 링크 법리, 요소 결합 논리뿐이다. 보호기간, 손해액 추정(제125조), 저작인접권·출판권의 세부는 다루지 않는다.
+
+## 새 대장 (2026-12-25)
+
+위의 설명은 옛 모형(`Infringement.lean` 등)의 것이다. 새 대장은 `docs/copyright/ledger/`(판결 130건, 쟁점 215개,
+`issues.json`과 같은 범위), 규칙은 `VerifiedJudgeKr/Copyright/Rules.lean`(namespace `VJK.Copyright.Ledger`)과
+`rules.json`, 판결별 Lean은 `VerifiedJudgeKr/Copyright/Cases/`에 있다. 설계와 사람이 정할 것은 `rules_notes.md`,
+규칙 공백은 `ledger_gaps.txt`를 본다. 다른 에이전트나 사람의 독립 검토는 아직 받지 않았다.
