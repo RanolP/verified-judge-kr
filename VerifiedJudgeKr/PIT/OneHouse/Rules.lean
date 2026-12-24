@@ -394,9 +394,11 @@ def TempWindow (w : World) (o : Holding) (a t : Date) : Prop :=
 * 문언: "국내에 1주택을 소유한 1세대가 그 주택을 양도하기 전에 다른 주택을 취득함으로써 일시적으로 2주택이 된 경우".
   양도 주택이 먼저 가진 종전 주택이어야 하고(`Earlier`), 신규 주택 취득 당시 세대에 다른 주택이 없어야 한다
   (`SoleAt`; 2007두26544, 2024두55426).
+* 신규 자산이 조합원입주권이면 적용하지 않는다. 문언은 "다른 주택을 취득"이고, 주택과 조합원입주권을 보유하다가 그 주택을
+  양도하면 비과세를 배제하며(법 제89조 제2항) 예외는 시행령 제156조의2가 따로 정한다(`SpecialOk`). 2009두13702.
 * [법리] 재건축조합에 제공한 기존 주택·대지로 받은 신축 주택은 '다른 주택의 취득'이 아니다(2007두8973, 98두13508). -/
 def TempOk (w : World) (o : Holding) : Prop :=
-  o.how ≠ .rebuiltOwn ∧
+  (o.how ≠ .rebuiltOwn ∧ o.kind ≠ .memberRight) ∧
   ∃ a t, o.acquired = some a ∧ w.transfer = some t ∧ Earlier w a ∧ SoleAt w o a ∧ TempWindow w o a t
 
 /-! ## 혼인·동거봉양 합가: 구 시행령 제15조 제12항·제13항, 시행령 제155조 제4항·제5항 -/
@@ -664,7 +666,7 @@ theorem not_single_of_two (w : World) (o₁ o₂ : Holding) (h₁ : o₁ ∈ w.o
 
 /-- 재건축으로 다시 받은 주택에는 일시적 2주택 특례가 적용되지 않는다(2007두8973). -/
 theorem rebuild_not_temp (w : World) (o : Holding) (h : o.how = .rebuiltOwn) : ¬ TempOk w o :=
-  fun t => t.1 h
+  fun t => t.1.1 h
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
