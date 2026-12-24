@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
   apply not_taxable_of_source
-  simp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, Lacks, hf.f1]
+  simp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, hf.f1]
 
 #assert_no_extra_axioms holding
 

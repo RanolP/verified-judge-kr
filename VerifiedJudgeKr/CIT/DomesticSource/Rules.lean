@@ -80,6 +80,7 @@ structure World where
   -- 이자·배당
   payerIsKorean : Bool          -- 지급자가 국가·거주자·내국법인·국내사업장
   ownForeignBranchLoan : Option Bool  -- 거주자·내국법인의 국외사업장이 직접 차용한 차입금
+  borrowerSeparateCorp : Bool   -- 차용한 자가 거주자·내국법인과 별개의 법인(해외 자회사 등)이다
   excessShareholderDebtInterest : Bool -- 국외지배주주 차입금이 출자지분의 법정 배수를 넘는 부분의 지급이자다
   -- 사용료
   object : Object
@@ -138,7 +139,8 @@ structure World where
 
 def World.base : World :=
   { lawBefore := none, payDate := none, asserted := .other, hasKRPE := none,
-    payerIsKorean := false, ownForeignBranchLoan := none, excessShareholderDebtInterest := false,
+    payerIsKorean := false, ownForeignBranchLoan := none, borrowerSeparateCorp := false,
+    excessShareholderDebtInterest := false,
     object := .right, usedInKR := false, paidInKR := false, patentUnregisteredInKR := false,
     swSourceCode := none, swCustomMade := none, swUsageBasedFee := none, swOwnCopiesAsIs := false,
     leasedAndUsed := false,
@@ -164,13 +166,6 @@ def Has (w : World) (amend : Nat) (from_ : Date) : Prop :=
   | some n => amend < n
   | none => match w.payDate with
     | some d => from_ ≤ d
-    | none => False
-
-def Lacks (w : World) (amend : Nat) (from_ : Date) : Prop :=
-  match w.lawBefore with
-  | some n => n ≤ amend
-  | none => match w.payDate with
-    | some d => d < from_
     | none => False
 
 /-! ## 사용료: 구 §55① 9호(1998년까지), §93 9호(1999~2010), 8호(2011~) -/
@@ -203,18 +198,21 @@ def RoyaltyObject (w : World) : Prop :=
   | .service => ¬ w.ordinaryService ∧ w.secretInfo
 
 /-- 사용료의 국내원천. 1988년까지는 국내 사용, 1989. 1. 1.(법률 제4020호)부터 국내 지급도,
-1997. 1. 1.(법률 제5192호)부터 사용지 기준 조약이면 국내 사용분만. -/
+사용지 기준 조약이면 지급지와 상관없이 국내 사용분만이다. [법리] 조약의 사용지 기준이 국내법의 지급지에 앞선다
+(91누6887은 1989년 지급분에 적용했다. 1997. 1. 1. 시행 법률 제5192호의 단서는 이를 국내법에 적은 것으로 읽었다). -/
 def RoyaltySource (v : PatentView) (w : World) : Prop :=
   RoyaltyObject w ∧
     (UsedInKorea v w ∨
-      (w.paidInKR = true ∧ Has w 4020 19890101 ∧ (Lacks w 5192 19970101 ∨ ¬ UsePlaceTreaty w)))
+      (w.paidInKR = true ∧ Has w 4020 19890101 ∧ ¬ UsePlaceTreaty w))
 
 /-! ## 그 밖의 소득 구분 -/
 
 /-- §93 1호(구 §55① 1호). 거주자·내국법인의 국외사업장이 직접 차용한 것은 뺀다.
+[법리] 해외 자회사는 별개의 법인이지 국외사업장이 아니다(2013두10267).
 [법리] 거래의 실질이 차입이면 그 대가는 이자다(2008두9959는 원심 판단을 지지). -/
 def InterestSource (w : World) : Prop :=
-  w.payerIsKorean = true ∧ (w.ownForeignBranchLoan = some false ∨ w.loanInSubstance)
+  w.payerIsKorean = true ∧
+    (w.ownForeignBranchLoan = some false ∨ w.borrowerSeparateCorp = true ∨ w.loanInSubstance)
 
 /-- §93 2호(구 §55① 2호): 내국법인 배당. 국제조세조정법 제14조: 국외지배주주 차입금의 배수 초과분 이자는 배당으로 본다. -/
 def DividendSource (w : World) : Prop := w.payerIsKorean = true ∨ w.excessShareholderDebtInterest = true

@@ -341,7 +341,7 @@
    },
    "status": "proved",
    "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, Lacks, hf.f1]",
+   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, hf.f1]",
    "note": "종전 법리(.territorial)로 증명했고 2021두59908이 이 해석을 바꾸었다.",
    "same_case_doctrine": [
     "territorial_patent"
