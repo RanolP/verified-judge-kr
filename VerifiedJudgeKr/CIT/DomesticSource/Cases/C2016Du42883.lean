@@ -22,17 +22,15 @@ namespace I1
 법원의 결론: 과세(원천징수 포함)가 적법하다
 [s12] 원문: "위 조세협약을 적용할 수 없다고 본 결론은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: substance
+**미증명** (no_facts): 과세관청이 명의자가 아닌 그 뒤의 자를 납세의무자로 삼아 처분했다는 문장이 판결 본문에 없다(`taxedAs = .owner`). 종전에 근거로 든 s22의 "IV US에 실질적으로 귀속된"(법원 판단)은 누가 납세의무자인지에 대한 판단이지 과세관청이 누구에게 과세했는지가 아니다. 이 사실이 없으면 규칙상 명의자가 조약 혜택을 받는 경우를 배제할 수 없다. 귀속 3요건의 판단 전제는 그대로 둔다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "「대한민국과 아일랜드 간의 소득 및 양도소득에 대한 조세의 이중과세회피와 탈세방지를 위한 협약」" -/
   f1 : w.claimed = some .ireland
   /-- [s10] 원문: "미국법인인 Intellectual Ventures Global Licensing" -/
   f2 : w.ownerState = some .us
-  /-- [s22] 원문: "IV US에 실질적으로 귀속된 이 사건 사용료" -/
-  f3 : w.taxedAs = .owner
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
@@ -42,12 +40,6 @@ structure Assessments (w : World) : Prop where
   a2 : w.otherControls
   /-- [s10] 원문: "이러한 형식과 실질의 괴리는 오로지" -/
   a3 : w.avoidancePurpose
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
-  refine not_shielded_of_states (s := .ireland) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  simp [hf.f2]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -60,7 +52,7 @@ def model : World :=
     avoidancePurpose := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
