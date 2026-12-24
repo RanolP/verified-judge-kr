@@ -108,7 +108,7 @@
    "model": "supplierForm := some .corporation\nactivity := .copyrightRoyalty",
    "status": "proved",
    "goal": "¬ PersonalService w",
-   "proof": "simp [PersonalService, hf.f1, hf.f2]",
+   "proof": "simp [PersonalService, OccasionalService, hf.f1, hf.f2]",
    "note": "f1은 원심의 귀속 인정을 대법원이 기록에 의해 달리 인정한 사실 부분이다. 소외 회사가 일본국 출판법인임은 s6.",
    "same_case_doctrine": [
     "personalOwnLabor"

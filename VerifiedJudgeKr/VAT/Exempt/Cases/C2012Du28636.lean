@@ -26,7 +26,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "1층에서는 쇠고기와 부산물들을 판매하는 정육매장" -/
-  f1 : w.activity = .goodsSale
+  f1 : w.activity = .butcherSaleWithRestaurant
   /-- [s13] 원문: "1층에서는 쇠고기와 부산물들을 판매하는 정육매장" -/
   f2 : w.processing = some .butchering
   /-- [s13] 원문: "쇠고기와 부산물들을 판매하는" -/
@@ -46,7 +46,7 @@ theorem holding (w : World) (hf : Findings w) : Exempt w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    activity := .goodsSale
+    activity := .butcherSaleWithRestaurant
     processing := some .butchering
     edible := some true
     listedFood := some true

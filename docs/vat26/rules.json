@@ -43,14 +43,17 @@
   "taxable": "면세 대상이 아니다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
- "whole_text_fields": [],
+ "whole_text_fields": [
+  "supplyDate"
+ ],
  "evaluative": [
   "customarilyIncidental",
   "necessarilyIncidental",
   "byproductOfMain",
   "treatsOrPrevents",
   "hazardousWithoutExpert",
-  "natureUnchanged"
+  "natureUnchanged",
+  "independentCapacity"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -72,7 +75,8 @@
   "QualifiedSupplier",
   "FuneralExempt",
   "PrimaryOnly",
-  "FoodExempt"
+  "FoodExempt",
+  "OccasionalService"
  ],
  "doctrines": {
   "incidentalOwnMain": {
@@ -153,6 +157,15 @@
    "text": "의료인이 아닌 사람이 의료인을 고용하여 제공하는 의료보건용역은 면세 대상이 아니다",
    "sources": [
     "2026두30111"
+   ]
+  },
+  "occasionalPerResult": {
+   "text": "'일시적'은 성취한 한 가지 일의 성과에 대응한 일회적 대가를 뜻하고, 계속 위임받아 계속 지급받아도 해당한다",
+   "sources": [
+    "82누103",
+    "82누108",
+    "82누111",
+    "82누139"
    ]
   }
  },

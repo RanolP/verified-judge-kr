@@ -104,6 +104,8 @@ inductive Activity
   | artworkPackage
   /-- 생화 꽃 장식을 예식장에 설치해 공급하였다. -/
   | flowerDecoration
+  /-- 정육매장에서 고기를 팔고, 같은 사업자의 식당에서 산 사람이 그것을 조리해 먹게 하였다. -/
+  | butcherSaleWithRestaurant
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -175,6 +177,10 @@ structure World where
   facilityEntrusted : Bool := false
   /-- 수탁 단체가 자기 책임과 계산으로 운영한다. -/
   operatorOwnAccount : Bool := false
+  /-- 일의 성과에 따라 그에 대응하는 수당·대가를 받는다(계속 받는 경우도 포함). -/
+  payPerResult : Bool := false
+  /-- [평가] 독립된 자격(자유직업)으로 용역을 공급한다. -/
+  independentCapacity : Prop := False
 
 def World.base : World := {}
 
@@ -211,13 +217,21 @@ def Incidental (w : World) : Prop :=
 /-- 복권이라는 재화의 공급. 발행·판매의 대행은 용역이라 들지 않는다. -/
 def LotterySupply (w : World) : Prop := w.activity = .lotterySale ∨ w.activity = .housingFundLotteryIssue
 
-/-! ## 법 제12조 제1항 제13호: 인적용역 (시행령 제35조) -/
+/-! ## 법 제12조 제1항 제13호: 인적용역 (시행령 제35조)
+
+제1호 (타)목(일의 성과에 따라 일시적으로 수당을 받는 용역)은 1990. 12. 31. 삭제되었다.
+판결문에 공급일이 없는 사건이 많아, 공급일이 1991년 이후로 알려진 경우만 뺀다.
+[법리] '일시적'은 한 가지 일의 성과에 대응한 일회적 대가라는 뜻이고 계속 받아도 된다. -/
 
 /-- 제1호(개인이 독립된 자격으로 공급)와 제2호(법인 등도 가능) 가운데 옮긴 것.
 제1호는 [법리] 개인이 자기 노동력을 제공하고 대가가 개인에게 귀속되어야 한다. -/
+def OccasionalService (w : World) : Prop :=
+  w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.payPerResult = true ∧ ¬ (∃ d, w.supplyDate = some d ∧ 19910101 ≤ d)
+
 def PersonalService (w : World) : Prop :=
   (w.supplierForm = some .individual ∧ w.activity = .copyrightRoyalty) ∨
-  w.activity = .academicResearch
+  w.activity = .academicResearch ∨
+  OccasionalService w
 
 /-! ## 법 제12조 제1항 제4호: 의료보건용역 -/
 
@@ -270,7 +284,8 @@ def PrimaryOnly (w : World) : Prop :=
 
 /-- 조리하여 음식으로 내면 음식점업(한국표준산업분류)의 용역이지 식료품의 공급이 아니다. -/
 def FoodExempt (w : World) : Prop :=
-  (w.activity = .goodsSale ∨ w.activity = .goodsImport) ∧ PrimaryOnly w ∧ w.cookedBySupplier ≠ some true ∧
+  (w.activity = .goodsSale ∨ w.activity = .goodsImport ∨
+      (w.activity = .butcherSaleWithRestaurant ∧ w.cookedBySupplier = some false)) ∧ PrimaryOnly w ∧
     ((w.edible = some true ∧ w.listedFood = some true) ∨ (w.edible = some false ∧ w.domestic = some true))
 
 /-! ## 면세 -/

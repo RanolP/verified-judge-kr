@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.activity = .copyrightRoyalty
 
 theorem holding (w : World) (hf : Findings w) : ¬ PersonalService w := by
-  simp [PersonalService, hf.f1, hf.f2]
+  simp [PersonalService, OccasionalService, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

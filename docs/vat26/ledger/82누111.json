@@ -28,117 +28,117 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 김용택",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 의정부세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1982.2.4 선고 81구126 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고 소송수행자의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "구 영업세법시행령 제2조 제3호의 (아) 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "부가가치세법 제12조 제1항 제13호,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "같은법시행령 제35조 제1호 (라)의 규정에 의하면 일의 성과에 따라 일시적으로 수당 또는 이와 유사한 성질의 대가를 받는 자유직업 또는 용역은 영업세나 부가가치세 과세대상인 영업 또는 용역의 범위에 포함되지 아니하는 바, 위에서 \" 일시적\" 이라 함은 성취한 한가지 일의 성과에 대응하여 일회적인 수당 또는 대가를 지급함을 의미하는 것에 지나지 아니하므로 위와 같은 일의 처리를 계속하여 위임받아 그 일의 성과에 대응한 일회적인 수당 또는 대가를 계속하여 지급받는 자유직업이나 용역의 경우에도 영업세 또는 부가가치세를 부과할 수 없다고 보아야할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "이 사건에서 원심이 적법히 확정한 사실에 의하면 원고는 미국에 있는 허리우드 다이아먼드교역사의 한국지사와 업무계약을 맺고 주한미군 등을 상대로 다이아먼드반지 기타 장신구의 매수를 권유하여 주문을 받게되면 주문서를 한국지사를 통하여 미국 교역사에 송부하고 매매가 성립되면 위 교역사로부터 원고의 주문성과에 상응한 수당을 한국지사를 통하여 받아왔다는 것이니,",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s13",
    "text": "위와 같은 사실관계에 비추어 보면 원고는 위 교역사를 위하여 타인으로부터 상품의 구매신청을 받아주고 그 일의 성과에 따라 일시적인 대가를 지급받아 온 이른바 자유직업에 종사한 것이라고 볼 것이어서 원고의 위 수입은 각 그 발생당시에 시행되던",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "구 영업세법시행령 제2조 제3호의 (아) 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s15",
    "text": "부가가치세법 제12조 제1항 제13호,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s16",
    "text": "같은법시행령(1976.12.31 공포 대통령령 제8409호) 제35조,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s17",
    "text": "소득세법시행령 (1976.12.31 개정 대통령령 제8351호) 제38조 제13호,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s18",
    "text": "부가가치세법시행령 제35조 제1호(타)에 규정된 면세대상에 해당한다",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s19",
    "text": "고 할 것이므로(",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s20",
    "text": "당원 1983.6.14 선고 82누103 판결 참조) 같은 취지의 원심판단은 정당하고, 거기에 소론과 같은 법리오해의 위법이 있다고 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s21",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s22",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s23",
    "text": "대법관 오성환(재판장) 정태균 윤일영 김덕주",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -146,8 +146,43 @@
    "id": "82누111-1",
    "set": "holdout",
    "old_expect": "exempt",
-   "old_facts": "date := 19830823, category := some .personalService, inScope := some true",
-   "old_note": "허리우드 다이아먼드교역사 한국지사와 업무계약을 맺고 주한미군 등에게 장신구 매수를 권유해 주문성과에 상응한 수당을 받은 원고는 자유직업에 종사한 것이므로, 그 수입은 발생 당시 시행되던 구 영업세법 시행령 제2조 제3호 (아), 부가가치세법 제12조 제1항 제13호, 시행령(1976. 12. 31. 대통령령 제8409호) 제35조 등의 면세대상이라는 원심을"
+   "old_note": "허리우드 다이아먼드교역사 한국지사와 업무계약을 맺고 주한미군 등에게 장신구 매수를 권유해 주문성과에 상응한 수당을 받은 원고는 자유직업에 종사한 것이므로, 그 수입은 발생 당시 시행되던 구 영업세법 시행령 제2조 제3호 (아), 부가가치세법 제12조 제1항 제13호, 시행령(1976. 12. 31. 대통령령 제8409호) 제35조 등의 면세대상이라는 원심을",
+   "court_conclusion": "exempt",
+   "conclusion": {
+    "src": "s20",
+    "quote": "같은 취지의 원심판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "prop": "w.payPerResult = true",
+     "src": "s12",
+     "quote": "원고의 주문성과에 상응한 수당을 한국지사를 통하여 받아왔다는 것이니"
+    },
+    {
+     "name": "f2",
+     "prop": "w.supplyDate = none",
+     "src": "whole"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "prop": "w.supplierForm = some .individual ∧ w.independentCapacity",
+     "src": "s13",
+     "quote": "자유직업에 종사한 것이라고 볼 것이어서"
+    }
+   ],
+   "doctrines_used": [
+    "occasionalPerResult"
+   ],
+   "model": "payPerResult := true\nsupplierForm := some .individual\nindependentCapacity := True",
+   "status": "proved",
+   "goal": "Exempt w",
+   "proof": "have h : OccasionalService w := ⟨ha.a1.1, ha.a1.2, hf.f1, fun ⟨d, hd, _⟩ => by rw [hf.f2] at hd; cases hd⟩\nhave hp : PersonalService w := by simp [PersonalService, h]\nsimp [Exempt, MainExempt, hp]",
+   "same_case_doctrine": [
+    "occasionalPerResult"
+   ]
   }
  ]
 }
