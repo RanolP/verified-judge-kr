@@ -1,0 +1,92 @@
+{
+ "area": "vat17",
+ "title": "매입세액 불공제 (구 부가가치세법 제17조, 시행령 제60조)",
+ "lean_ns": "VJK.VAT.InputTax",
+ "lean_dir": "VerifiedJudgeKr/VAT/InputTax",
+ "rules_module": "VerifiedJudgeKr.VAT.InputTax.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "notDeductible": [
+   "Barred w"
+  ],
+  "deductible": [
+   "Excused w",
+   "¬ PreRegistration w",
+   "¬ ChainBar w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Excused w",
+  "¬ PreRegistration w",
+  "¬ ChainBar w"
+ ],
+ "conclusion_ko": {
+  "notDeductible": "매입세액을 공제하지 않는다",
+  "deductible": "매입세액을 공제한다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "confirmed",
+  "unawareNoFault",
+  "knewOrGross"
+ ],
+ "rule_predicates": [
+  "MistakeRefuted",
+  "WrongPeriod",
+  "NoSupply",
+  "NoInvoice",
+  "FalseSupplier",
+  "FalseItem",
+  "NoVat",
+  "NoDeemedProof",
+  "PreRegistration",
+  "ExemptUse",
+  "LandCost",
+  "ChainBar",
+  "Barred",
+  "MistakeExcused",
+  "LateIssueExcused",
+  "SamePeriodConfirmed",
+  "Excused"
+ ],
+ "doctrines": {
+  "wrong_period": {
+   "text": "작성일자의 과세기간이 다른 세금계산서의 매입세액은 거래사실이 확인되어도 공제하지 않는다",
+   "sources": [
+    "2002두5771"
+   ]
+  },
+  "good_faith_supplier": {
+   "text": "명의위장 세금계산서는 선의·무과실이 없으면 공제하지 않는다",
+   "sources": [
+    "2002두2277"
+   ]
+  },
+  "same_period": {
+   "text": "같은 과세기간 안이고 거래사실이 확인되면 작성일자가 달라도 공제한다",
+   "sources": [
+    "2002두5771",
+    "2000두8097"
+   ]
+  },
+  "nontaxable": {
+   "text": "비과세사업 관련 매입세액도 면세사업에 준해 불공제한다",
+   "sources": [
+    "2004두13288"
+   ]
+  },
+  "chain_bar": {
+   "text": "앞 단계 부정거래를 알았거나 중과실인 수출업자의 공제 주장은 신의칙상 허용되지 않는다",
+   "sources": [
+    "2009두13474"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/부가가치세법/법률/제17조/index.tsv",
+  "data/statutes/부가가치세법/법률/제39조/index.tsv"
+ ]
+}

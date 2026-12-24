@@ -1,0 +1,134 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 매입세액 불공제 (구 부가가치세법 제17조)
+
+대상 판결의 거래에 적용되는 구법 제17조 제2항(2013. 6. 30.까지)과 제3항, 구 시행령 제60조를 옮긴다.
+조문 원문은 싣지 않는다. 버전표는 `docs/vat17/versions.md`, 설계 이유는 `docs/vat17/rules_notes.md`.
+
+`World`는 한 매입 거래(결론이 같은 거래 묶음)다. 값 필드는 원자 사실만 담는다.
+과세기간은 `연도 * 10 + 기` (예: 1995년 제1기 = 19951)로 적는다.
+-/
+
+namespace VJK.VAT.InputTax
+
+/-- 세금계산서 기재가 실제와 어긋나는 항목. 법원이 무엇이 실제와 다른지 인정한 경우만 넣는다. -/
+inductive Item
+  | supplier        -- 공급자(명의)가 실제 공급자와 다름
+  | recipient       -- 공급받는 자(사업장)가 실제와 다름
+  | amount          -- 공급가액이 실제와 다름
+  | registrationNo  -- 공급받는 자의 등록번호가 다름
+  deriving DecidableEq, Repr
+
+/-- 매입한 재화·용역이 쓰인 사업. -/
+inductive Use
+  | taxable
+  | exempt          -- 면세 재화·용역을 공급하는 사업
+  | nonTaxable      -- 부가가치세가 과세되지 않는 사업
+  deriving DecidableEq, Repr
+
+/-- 토지에 관한 공사·지출의 종류(구 시행령 제60조 제6항 가·나목에 열거된 것). -/
+inductive LandWork
+  | formation        -- 토지의 취득·형질변경, 공장부지·택지의 조성
+  | demolishForLand  -- 건축물이 있는 토지를 취득해 건축물을 철거하고 토지만 사용
+  deriving DecidableEq, Repr
+
+structure World where
+  supplyYear : Option Nat        -- 공급시기가 속하는 연도
+  supplyPeriod : Option Nat      -- 공급시기가 속하는 과세기간
+  writtenPeriod : Option Nat     -- 세금계산서 작성일자가 속하는 과세기간
+  issuedPeriod : Option Nat      -- 세금계산서를 실제로 교부받은 때가 속하는 과세기간
+  supplied : Option Bool         -- 세금계산서가 가리키는 재화·용역이 실제로 오갔는가
+  invoiceReceived : Option Bool  -- 세금계산서를 (과세기간 안에) 교부받았는가
+  differs : List Item
+  byMistake : Option Bool        -- 다르게 적은 것이 착오였는가
+  vatCharged : Option Bool       -- 지급액에 거래징수된 부가가치세가 있었는가
+  deemedProof : Option Bool      -- 의제매입세액 공제 증명서류를 제출했는가
+  beforeApplication : Option Bool -- 매입이 과세사업자 등록신청 전이었는가
+  daysToApplication : Option Nat  -- 공급일부터 등록신청일까지의 일수
+  usedFor : List Use
+  landWork : List LandWork
+  zeroRatedSales : Option Bool   -- 매입한 것을 영세율 매출(수출 등)에 썼는가
+  upstreamFraud : Option Bool    -- 앞 단계에 매출세액을 내지 않고 폐업한 부정거래가 있었는가
+  -- 평가적 원시 술어(법원의 판단으로만 정해진다)
+  confirmed : Prop        -- 그 밖의 기재사항 등으로 거래사실이 확인된다
+  unawareNoFault : Prop   -- 명의위장 사실을 알지 못했고 알지 못한 데 과실이 없다
+  knewOrGross : Prop      -- 앞 단계 부정거래를 알았거나 중대한 과실로 알지 못했다
+
+def World.base : World :=
+  { supplyYear := none, supplyPeriod := none, writtenPeriod := none, issuedPeriod := none,
+    supplied := none, invoiceReceived := none, differs := [], byMistake := none, vatCharged := none,
+    deemedProof := none, beforeApplication := none, daysToApplication := none, usedFor := [], landWork := [],
+    zeroRatedSales := none, upstreamFraud := none,
+    confirmed := False, unawareNoFault := False, knewOrGross := False }
+
+/-! ## 불공제 사유 -/
+
+/-- 착오 기재 예외(구 시행령 제60조 제2항 제2호)가 적용될 수 없다: 착오가 아니거나 거래사실이 확인되지 않는다. -/
+def MistakeRefuted (w : World) : Prop := w.byMistake = some false ∨ ¬ w.confirmed
+
+/-- [법리] 2002두5771 전원합의체: 작성일자의 과세기간이 공급시기의 과세기간과 다른 세금계산서의 매입세액은
+거래사실이 확인되어도 공제하지 않는다. -/
+def WrongPeriod (w : World) : Prop :=
+  ∃ s v, w.supplyPeriod = some s ∧ w.writtenPeriod = some v ∧ s ≠ v
+
+/-- 실물거래 없는 세금계산서: 구법 제17조 제1항의 매입세액이 아니고 제2항의 '사실과 다른' 기재다. -/
+def NoSupply (w : World) : Prop := w.supplied = some false
+
+/-- 구법 제17조 제2항 제1호의2: 세금계산서를 교부받지 않음. -/
+def NoInvoice (w : World) : Prop := w.invoiceReceived = some false
+
+/-- [법리] 명의위장: 공급받는 자가 선의·무과실이라는 특별한 사정이 없으면 공제하지 않는다(2002두2277). -/
+def FalseSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ ¬ w.unawareNoFault
+
+/-- 구법 제17조 제2항 제1호의2: 공급받는 자·공급가액·등록번호가 사실과 다르고 착오 예외가 없음. -/
+def FalseItem (w : World) : Prop :=
+  (Item.recipient ∈ w.differs ∨ Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs) ∧ MistakeRefuted w
+
+/-- 거래징수된 부가가치세가 없으면 매입세액이 없다(구법 제17조 제1항). -/
+def NoVat (w : World) : Prop := w.vatCharged = some false
+
+/-- 구법 제17조 제3항: 의제매입세액 증명서류를 제출하지 않음. -/
+def NoDeemedProof (w : World) : Prop := w.deemedProof = some false
+
+/-- 구법 제17조 제2항 제5호(등록 전 매입세액). 1999. 1. 1.부터 등록신청일부터 역산 20일 이내는 제외
+(법률 제5585호, 구 시행령 제60조). -/
+def PreRegistration (w : World) : Prop :=
+  w.beforeApplication = some true ∧
+    ((∃ y, w.supplyYear = some y ∧ y < 1999) ∨ (∃ d, w.daysToApplication = some d ∧ 20 < d))
+
+/-- 구법 제17조 제2항 제4호(면세사업 관련). 2012. 1. 1.부터 비과세사업 포함(법률 제11129호).
+그 전의 비과세사업은 [법리] 2004두13288. -/
+def ExemptUse (w : World) : Prop := Use.exempt ∈ w.usedFor ∨ Use.nonTaxable ∈ w.usedFor
+
+/-- 구법 제17조 제2항 제4호 후단(토지 관련 매입세액). 1994. 1. 1.부터(법률 제4663호). -/
+def LandCost (w : World) : Prop :=
+  (∃ y, w.supplyYear = some y ∧ 1994 ≤ y) ∧
+    (LandWork.formation ∈ w.landWork ∨ LandWork.demolishForLand ∈ w.landWork)
+
+/-- [법리] 2009두13474 전원합의체: 앞 단계 부정거래를 알았거나 중대한 과실로 몰랐던 수출업자는
+신의칙상 매입세액 공제·환급을 구할 수 없다. -/
+def ChainBar (w : World) : Prop :=
+  w.zeroRatedSales = some true ∧ w.upstreamFraud = some true ∧ w.knewOrGross
+
+/-- 불공제 사유 가운데 하나가 있다. -/
+def Barred (w : World) : Prop :=
+  NoSupply w ∨ NoInvoice w ∨ WrongPeriod w ∨ FalseSupplier w ∨ FalseItem w ∨ NoVat w ∨ NoDeemedProof w ∨
+    PreRegistration w ∨ ExemptUse w ∨ LandCost w ∨ ChainBar w
+
+/-! ## 단서(불공제의 예외) -/
+
+/-- 구 시행령 제60조 제2항 제2호: 착오 기재이고 거래사실이 확인됨. -/
+def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed
+
+/-- 구 시행령 제60조 제2항 제3호: 공급시기 뒤에 교부받았으나 그 공급시기의 과세기간 안(2000. 1. 1.부터). -/
+def LateIssueExcused (w : World) : Prop :=
+  (∃ y, w.supplyYear = some y ∧ 2000 ≤ y) ∧ ∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p
+
+/-- [법리] 작성일자가 공급시기와 달라도 같은 과세기간이고 거래사실이 확인되면 공제한다(2002두5771, 2000두8097). -/
+def SamePeriodConfirmed (w : World) : Prop :=
+  (∃ p, w.supplyPeriod = some p ∧ w.writtenPeriod = some p) ∧ w.confirmed
+
+def Excused (w : World) : Prop := MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w
+
+end VJK.VAT.InputTax
