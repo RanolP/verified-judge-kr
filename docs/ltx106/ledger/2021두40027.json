@@ -187,7 +187,7 @@
      "name": "f1",
      "src": "s9",
      "quote": "집단에너지사업법에 따라 집단에너지사업의 허가를 받고",
-     "prop": "w.powerLicence = some .collectiveEnergyAct"
+     "prop": "w.powerLicence = some .collectiveEnergyActDeemed"
     }
    ],
    "assessments": [],
@@ -197,10 +197,11 @@
    "status": "proved",
    "goal": "¬ SepPower w",
    "proof": "intro ⟨h, _⟩\nrw [hf.f1] at h; simp at h",
-   "model": "powerLicence := some .collectiveEnergyAct",
+   "model": "powerLicence := some .collectiveEnergyActDeemed",
    "same_case_doctrine": [
     "electricity_act_only"
-   ]
+   ],
+   "note": "집단에너지사업법 제48조의 의제 허가를 전기사업법 허가로 세지 않는 것은 법리 electricity_act_only(s21, s23)다. 사업 갈래 선언에 그 해석이 들어 있다."
   }
  ]
 }

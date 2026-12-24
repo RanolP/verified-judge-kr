@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세관청이 적용한 구분이 적법하다(파기환송은 그 방향)
 [s8] 원문: "662㎡를 초과하는 부분에 관하여 분리과세표준으로 분리과세한 이 사건 처분을 적법하다고 판단하였는 바, 원심의 사실인정과 판단은 기록과 관계법령에 비추어 정당"
 
-이 판결이 스스로 세운 법리로 증명함: attached_by_enclosure
+**미증명** (no_facts): 영 제13033호(1990. 6. 29., 1990. 6. 1.부터 적용)부터 고율 분리과세 주택 부속토지에서 내무부령이 정하는 농가를 뺀다. 이 과세기준일(1990. 6. 1.)에 적용되는데 농가가 아니라는 사실이나 판단 문장이 판결에 없다. 당사자가 다툰 요건은 아니다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,10 +36,12 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "대 350㎡, (주소 2 생략) 대 350㎡, (주소 3 생략) 대 291㎡" -/
   f4 : w.areaM2 = some 991
 
-theorem holding (w : World) (hf : Findings w) : SepHouseExcess w := by
-  refine ⟨by rw [hf.f1]; decide, hf.f2, hf.f3, 991, hf.f4, by omega⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.farmHouse = some false → SepHouseExcess w := by
+  intro hn
+  exact ⟨by rw [hf.f1]; decide, hf.f2, hf.f3, ⟨991, hf.f4, by omega⟩, Or.inr hn⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "집단에너지사업법에 따라 집단에너지사업의 허가를 받고" -/
-  f1 : w.powerLicence = some .collectiveEnergyAct
+  f1 : w.powerLicence = some .collectiveEnergyActDeemed
 
 theorem holding (w : World) (hf : Findings w) : ¬ SepPower w := by
   intro ⟨h, _⟩
@@ -39,7 +39,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ SepPower w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    powerLicence := some .collectiveEnergyAct }
+    powerLicence := some .collectiveEnergyActDeemed }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

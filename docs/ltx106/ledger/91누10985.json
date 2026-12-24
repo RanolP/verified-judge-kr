@@ -117,13 +117,17 @@
    "doctrines_used": [
     "attached_by_enclosure"
    ],
-   "status": "proved",
-   "goal": "SepHouseExcess w",
-   "proof": "refine ⟨by rw [hf.f1]; decide, hf.f2, hf.f3, 991, hf.f4, by omega⟩",
+   "status": "unproved",
    "model": "taxDate := 19900601\ninSpecialCity := true\nenclosedWithHouse := true\nareaM2 := some 991",
    "same_case_doctrine": [
     "attached_by_enclosure"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "영 제13033호(1990. 6. 29., 1990. 6. 1.부터 적용)부터 고율 분리과세 주택 부속토지에서 내무부령이 정하는 농가를 뺀다. 이 과세기준일(1990. 6. 1.)에 적용되는데 농가가 아니라는 사실이나 판단 문장이 판결에 없다. 당사자가 다툰 요건은 아니다.",
+   "partial": {
+    "goal": "w.farmHouse = some false → SepHouseExcess w",
+    "proof": "intro hn\nexact ⟨by rw [hf.f1]; decide, hf.f2, hf.f3, ⟨991, hf.f4, by omega⟩, Or.inr hn⟩"
+   }
   }
  ]
 }

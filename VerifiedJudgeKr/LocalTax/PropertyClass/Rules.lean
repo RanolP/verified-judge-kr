@@ -34,6 +34,8 @@ inductive BuildingUse
   | manufacturing
   /-- 자동차정비(수선)사업에만 사용. -/
   | autoRepairOnly
+  /-- 영업 목적의 물품 수선·인쇄(자동차정비 전용은 제외). -/
+  | repairOrPrinting
   | other
   deriving Repr, DecidableEq
 
@@ -41,14 +43,17 @@ inductive BuildingUse
 inductive PowerLicence
   /-- 전기사업법에 따른 전기사업 허가. -/
   | electricityAct
-  /-- 집단에너지사업법에 따른 집단에너지사업 허가. -/
-  | collectiveEnergyAct
+  /-- 집단에너지사업법에 따른 집단에너지사업 허가(같은 법 제48조로 전기사업법의 발전사업 허가가 의제된 경우를
+  포함한다). -/
+  | collectiveEnergyActDeemed
   deriving Repr, DecidableEq
 
 /-- 전원개발 특례법(촉진법) 제5조 제1항의 취득 경로. -/
 inductive PowerAcq
   /-- 주무장관의 실시계획 승인을 얻어 취득. -/
   | approved
+  /-- 특례법 시행 전에 취득. -/
+  | beforeAct
   /-- 제5조 제1항 단서로 승인 없이 취득. -/
   | exempt
   deriving Repr, DecidableEq
@@ -89,7 +94,7 @@ structure World where
   buildingUse : Option BuildingUse
   /-- 주거용 건축물(주거 부분)이다. -/
   residential : Bool
-  /-- 건축허가를 받은 날. -/
+  /-- 건축허가를 받거나 건축신고를 한 날(건축물마다 둘 가운데 하나). -/
   permitDate : Option Date
   /-- 공사에 착수한 날. -/
   commencedDate : Option Date
@@ -100,6 +105,8 @@ structure World where
   enclosedWithHouse : Bool
   /-- 다투어진 토지의 면적(㎡). -/
   areaM2 : Option Nat
+  /-- 시행규칙이 정하는 농가(2,970㎡ 이상 농지를 보유한 영농자의 영농용 주택)다. -/
+  farmHouse : Option Bool
   /-- 토지면적이 "그 층 바닥면적 × 용도지역 적용배율" 이하인 층(지하는 음수). -/
   floorsCovering : List Int
   -- 발전·송변전
@@ -189,21 +196,25 @@ def AggBuilding (w : World) : Prop :=
 어느 한 층(지하 포함)의 바닥면적 × 배율 이내이면 된다. -/
 def WithinMultiplier (w : World) : Prop := ∃ f, f ∈ w.floorsCovering
 
-/-- 건축법상 건축허가를 받고 과세기준일까지 착공한 건축물(영 제103조 ① 3호, 2019. 1. 1.~의 문언). -/
+/-- 건축법상 건축허가를 받거나 건축신고를 하고 과세기준일까지 착공한 건축물(영 제103조 ① 3호, 2019. 1. 1.~의 문언). -/
 def PermittedConstruction (w : World) : Prop :=
   (∃ p, w.permitDate = some p ∧ p ≤ w.taxDate) ∧ (∃ c, w.commencedDate = some c ∧ c ≤ w.taxDate)
 
 /-! ## 공장용지 분리과세 (구 영 제132조 ① 1호) -/
 
-/-- [법리] `repair_not_factory`: 자동차정비(수선)사업에만 쓰는 건축물은 분리과세하는 제조시설용 건축물이 아니다. -/
-def SepFactory (w : World) : Prop := w.buildingUse = some .manufacturing ∧ w.factoryAreaOk
+/-- 구 시행규칙 제72조: 영업 목적 물품의 제조·가공·수선·인쇄용 건축물. [법리] `repair_not_factory`:
+자동차정비(수선)사업에만 쓰는 건축물은 분리과세하는 제조시설용 건축물이 아니다. -/
+def SepFactory (w : World) : Prop :=
+  (w.buildingUse = some .manufacturing ∨ w.buildingUse = some .repairOrPrinting) ∧ w.factoryAreaOk
 
 /-! ## 주택 부속토지의 고율 분리과세 (구 영 제194조의15 ③ 3호) -/
 
 /-- 특별시의 1구의 주택에 부속된 토지 가운데 662㎡ 초과 부분. 1990. 1. 1.~(영 제12783호).
+농가는 뺀다(영 제13033호, 1990. 6. 1.부터).
 [법리] `attached_by_enclosure`: 부속 토지는 담장·울타리로 경계가 지워진 토지다. -/
 def SepHouseExcess (w : World) : Prop :=
-  19900101 ≤ w.taxDate ∧ w.inSpecialCity = true ∧ w.enclosedWithHouse = true ∧ ∃ a, w.areaM2 = some a ∧ 662 < a
+  19900101 ≤ w.taxDate ∧ w.inSpecialCity = true ∧ w.enclosedWithHouse = true ∧ (∃ a, w.areaM2 = some a ∧ 662 < a)
+  ∧ (w.taxDate < 19900601 ∨ w.farmHouse = some false)
 
 /-! ## 발전·송변전 (구 영 제194조의15 ④ 5호, 제132조 ④ 5호, 영 제102조 ⑥ 5호) -/
 
@@ -212,7 +223,7 @@ def DirectUse (w : World) : Prop := w.facilityOnLand = true ∨ w.indispensable
 
 /-- 취득 요건: 2003년까지 문언은 '승인을 얻어 취득', 영 제18194호(2004. 1. 1.)부터 '제5조 제1항에 의하여 취득'. -/
 def PowerAcqOk (w : World) : Prop :=
-  w.powerAcq = some .approved ∨ (w.powerAcq = some .exempt ∧ 20040101 ≤ w.taxDate)
+  w.powerAcq = some .approved ∨ w.powerAcq = some .beforeAct ∨ (w.powerAcq = some .exempt ∧ 20040101 ≤ w.taxDate)
 
 /-- [법리] `electricity_act_only`: 대상은 전기사업법의 규율을 받는 전기사업에 제공되는 토지로 제한된다. -/
 def SepPower (w : World) : Prop :=
@@ -273,6 +284,7 @@ def World.base : World where
   inSpecialCity := false
   enclosedWithHouse := false
   areaM2 := none
+  farmHouse := none
   floorsCovering := []
   powerLicence := none
   powerAcq := none
