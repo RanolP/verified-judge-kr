@@ -90,11 +90,6 @@ import VerifiedJudgeKr.Gift.ScopeLaws
 import VerifiedJudgeKr.Gift.ScopeCalibration
 import VerifiedJudgeKr.Gift.ScopeValidation
 import VerifiedJudgeKr.Gift.ScopeHoldout
-import VerifiedJudgeKr.VAT.TaxBase
-import VerifiedJudgeKr.VAT.TaxBaseLaws
-import VerifiedJudgeKr.VAT.TaxBaseCalibration
-import VerifiedJudgeKr.VAT.TaxBaseValidation
-import VerifiedJudgeKr.VAT.TaxBaseHoldout
 import VerifiedJudgeKr.CIT.DomesticSource
 import VerifiedJudgeKr.CIT.DomesticSourceLaws
 import VerifiedJudgeKr.CIT.DomesticSourceCalibration
@@ -219,3 +214,5 @@ import VerifiedJudgeKr.VAT.InputTax.Rules
 import VerifiedJudgeKr.VAT.InputTax.Cases
 import VerifiedJudgeKr.VAT.ZeroRate.Rules
 import VerifiedJudgeKr.VAT.ZeroRate.Cases
+import VerifiedJudgeKr.VAT.TaxBase.Rules
+import VerifiedJudgeKr.VAT.TaxBase.Cases
