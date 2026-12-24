@@ -121,31 +121,13 @@
      "prop": "w.soldToIssuer = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "이 사건 주식거래는 주식소각방법에 의한 자본감소절차의 일환으로 이루어진 것",
-     "prop": "w.partOfReduction"
-    },
-    {
-     "name": "a2",
-     "src": "s8",
-     "quote": "그로 인하여 소외인이 얻은 이득",
-     "prop": "w.gain"
-    }
-   ],
-   "doctrines_used": [
-    "recharacterize"
-   ],
-   "status": "proved",
-   "goal": "DeemedDividend w",
-   "proof": "exact .reduction hf.f1 (Or.inr ⟨hf.f2, ha.a1⟩) (Or.inr ha.a2)",
-   "note": "쟁점(자산거래인지 자본거래인지)의 핵심인 \"자본감소절차의 일환\"은 판단 전제로 받았다. 파기 사유는 중복처분(별개 쟁점)이다.",
-   "model": "holder := true\nsoldToIssuer := true\npartOfReduction := True\ngain := True",
-   "same_case_doctrine": [
-    "recharacterize"
-   ]
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "같은 뜻의 말을 판단 전제로 받으면 법원의 결론(또는 그 정의)을 되풀이하게 된다. 쟁점은 주식거래가 자본감소절차의 일환(자본거래)인지인데, 그 판단을 빼면 의제배당을 말할 전제가 없다.",
+   "model": "holder := true\nsoldToIssuer := true\npartOfReduction := True\ngain := True"
   }
  ]
 }

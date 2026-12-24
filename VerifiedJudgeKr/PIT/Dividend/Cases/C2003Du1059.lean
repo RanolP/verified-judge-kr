@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지한다
 [s51] 원문: "배당소득에 해당하는 것으로 추인할 수 있다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: attribution
+**미증명** (other): 같은 뜻의 말을 판단 전제로 받으면 법원의 결론(또는 그 정의)을 되풀이하게 된다. 쟁점은 고가매입액이 배당소득인지인데, 법원의 배당 정의(사외유출 소득의 출자자 확정 귀속)를 그대로 전제로 받아야만 성립한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,16 +32,6 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고 주식회사 신원월드" -/
   f2 : w.payer = some .domesticCorp
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s50] 원문: "그 차액에 상응하는 금액이 원고 주주들에게 확정적으로 현실귀속된 것으로 인정되는" -/
-  a1 : w.attributed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dividend w := by
-  exact ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, ha.a1⟩⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
@@ -49,8 +39,8 @@ def model : World :=
     payer := some .domesticCorp
     attributed := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

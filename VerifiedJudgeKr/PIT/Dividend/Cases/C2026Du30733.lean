@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.source = some .transferGain
 
 theorem holding (w : World) (hf : Findings w) : DeemedDividend w := by
-  exact .capitalization .transferGain hf.f2 hf.f3 hf.f4 (Or.inr rfl) hf.f1
+  exact .capitalization .transferGain hf.f2 hf.f3 hf.f4 (Or.inr (Or.inl rfl)) hf.f1
 
 #assert_no_extra_axioms holding
 

@@ -22,19 +22,13 @@ namespace I1
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지하지 않는다
 [s15] 원문: "이는 사업소득이 될 수 있을 뿐, 배당소득이 될 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: partnership
+**미증명** (rule_gap): 다툼은 조합 탈퇴 지분계산 소득이 제3호·제7호(수익분배 성격의 유사 소득) 배당인지인데, 규칙에 제7호 갈래가 없어 ¬Dividend가 공허하게 성립했다. 갈래를 넣으면 그 부정을 전제로 받아야 해 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고는 동업관계에서 탈퇴하면서 그 지분의 계산으로 재고자산인 이 사건 부동산을 받았으므로" -/
   f1 : w.payer = some .partnershipShare
-
-theorem holding (w : World) (hf : Findings w) : ¬ Dividend w := by
-  intro ⟨hp, _⟩
-  simp [hf.f1] at hp
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

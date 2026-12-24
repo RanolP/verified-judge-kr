@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지한다
 [s14] 원문: "이와 같은 원심의 판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: recharacterize
+**미증명** (other): 같은 뜻의 말을 판단 전제로 받으면 법원의 결론(또는 그 정의)을 되풀이하게 된다. 쟁점은 자기주식 취득이 자본감소절차의 일환인지인데, 그 판단을 빼면 의제배당을 말할 전제가 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,18 +32,6 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 주식에 대하여 원고 회사와 매매계약을 체결한 2002. 10. 8." -/
   f2 : w.soldToIssuer = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "원고 회사가 망인으로부터 이 사건 주식을 취득한 것은 자본감소절차의 일환으로서" -/
-  a1 : w.partOfReduction
-  /-- [s13] 원문: "이 사건 주식의 양도차익" -/
-  a2 : w.gain
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DeemedDividend w := by
-  exact .reduction hf.f1 (Or.inr ⟨hf.f2, ha.a1⟩) (Or.inr ha.a2)
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
@@ -52,8 +40,8 @@ def model : World :=
     partOfReduction := True
     gain := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -28,7 +28,10 @@ inductive Source
   | earnedReserve   -- 이익준비금·이익잉여금 등 사내유보 이익
   | transferGain    -- 자산(주식) 양도차익을 잉여금으로 계상한 것
   | capitalReserve  -- 상법상 자본준비금(주식발행초과금 등)
-  | revaluation     -- 자산재평가법의 재평가적립금
+  | revaluation     -- 자산재평가법의 재평가적립금(토지 재평가차액 제외)
+  | treasuryGainEarly   -- 자기주식 소각익을 소각일부터 2년 안에 전입
+  | mergerValuationGain -- 대통령령이 정하는 합병·분할 평가차익 등
+  | landRevaluation     -- 재평가적립금 중 토지 재평가차액(자산재평가법 제13조 제1항 제1호)
   deriving Repr, DecidableEq
 
 /-- 소득을 준 쪽. 한 소득에 하나만 해당한다. -/
@@ -91,10 +94,13 @@ def Excess (w : World) : Prop :=
 def Cancellation (w : World) : Prop :=
   w.event = some .reduction ∨ (w.soldToIssuer = true ∧ w.partOfReduction)
 
-/-- 자본전입하면 언제나 의제배당이 되는 재원. 구 제26조 제1항 제2호(법률 제2705호 이후 각 판),
-    제17조 제2항 제2호 본문. 자본준비금·재평가적립금의 제외 시기표는 옮기지 않았다.
+/-- 자본전입하면 의제배당이 되는 재원. 구 제26조 제1항 제2호(법률 제2705호 이후 각 판), 제17조 제2항 제2호 본문과
+    단서의 제외에서 다시 빠지는 것: 자기주식 소각익의 2년 내 전입(법률 제4803호, 1996. 1. 1.~), 합병·분할 평가차익 등과
+    토지 재평가차액(법률 제5580호, 1999. 1. 1.~). 그 뒤의 개정은 옮기지 않았다.
     `transferGain`은 [법리] 잉여금은 세무조정 전 기업회계상의 잉여금이다(2026두30733). -/
-def AlwaysTaxable (s : Source) : Prop := s = .earnedReserve ∨ s = .transferGain
+def AlwaysTaxable (w : World) (s : Source) : Prop :=
+  s = .earnedReserve ∨ s = .transferGain ∨ (s = .treasuryGainEarly ∧ Since w 19960101) ∨
+    ((s = .mergerValuationGain ∨ s = .landRevaluation) ∧ Since w 19990101)
 
 /-- 자기주식 몫의 초과 배정. -/
 def OverAllotted (w : World) : Prop :=
@@ -106,7 +112,7 @@ inductive DeemedDividend (w : World) : Prop
   | reduction : w.holder = true → Cancellation w → Excess w → DeemedDividend w
   /-- 제2호 본문: 잉여금 자본전입. -/
   | capitalization (s : Source) : w.holder = true → w.event = some .capitalization → w.source = some s →
-      AlwaysTaxable s → w.bonusShares = true → DeemedDividend w
+      AlwaysTaxable w s → w.bonusShares = true → DeemedDividend w
   /-- 제3호·제4호·제6호: 해산·합병·분할. -/
   | exchange : w.holder = true → (w.event = some .liquidation ∨ w.event = some .merger ∨ w.event = some .division) →
       Excess w → DeemedDividend w
@@ -119,7 +125,9 @@ inductive DeemedDividend (w : World) : Prop
 /-- 배당소득에 해당한다(제17조 제1항, 구 제18조 제1항). 법인이 준 소득이어야 한다.
     [법리] 조합 탈퇴 지분계산으로 얻은 소득은 배당소득이 아니다(2012두8977).
     [법리] 출자자에게 귀속시킨 법인 소득은 결의·배당가능이익과 무관하게 배당이다(2003두1059).
-    "특별한 사정이 없는 한"의 예외는 옮기지 않았다. -/
+    "특별한 사정이 없는 한"의 예외는 옮기지 않았다.
+    충분조건만 옮겼다. 법인으로 보는 단체의 분배금, 인정배당, 투자신탁 분배금, 수익분배 성격의 유사 소득
+    갈래가 없으므로 `¬ Dividend`는 목표로 쓰지 않는다. -/
 def Dividend (w : World) : Prop :=
   (w.payer = some .domesticCorp ∨ w.payer = some .foreignCorp) ∧
     (DeemedDividend w ∨ (w.holder = true ∧ w.attributed))
@@ -134,15 +142,11 @@ def BonusExcluded (w : World) : Prop :=
 /-- [법리] 이익준비금 전입 무상주는 전입 때 이미 과세되었으므로 액면가액이 취득가액에 든다(92누4116). -/
 def BonusIncluded (w : World) : Prop := w.bonusSource = some .earnedReserve
 
-/-- [법리] 비거주 외국법인의 감자 의제배당은 원화로 계산한다(2000두3924).
-    "조약이나 국내법에 특별한 규정"이 있는 경우의 예외는 옮기지 않았다. -/
-def KrwBasis (w : World) : Prop := w.foreignHolder = true ∧ w.event = some .reduction
-
 /-- 합병으로 받은 주식은 액면가액으로 평가한다. 소득세법 시행령 제27조 제1항 제1호(대통령령 제14467호,
     1996. 1. 1.~1998. 12. 31.), 구 시행령 제50조 제1항 제1호(1994년까지). -/
 def ParValued (w : World) : Prop :=
   w.event = some .merger ∧ w.stockReceived = true ∧
-    ((Since w 19960101 ∧ Before w 19990101) ∨ w.oldSection26 = true)
+    ((Since w 19960101 ∧ Before w 19990101) ∨ (w.oldSection26 = true ∧ Before w 19960101))
 
 /-- 법인 주주가 소각 대가로 받은 주식은 취득 당시 시가로 평가한다. 법인세법 시행령 제14조 제1항 제1호 다목
     (1999. 1. 1.~2006. 2. 8.). -/

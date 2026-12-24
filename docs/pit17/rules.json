@@ -11,13 +11,9 @@
    "DeemedDividend w",
    "Dividend w",
    "BonusExcluded w",
-   "KrwBasis w",
-   "ParValued w",
-   "MarketValued w",
    "CostUpheld w"
   ],
   "unlawful": [
-   "¬ Dividend w",
    "BonusIncluded w"
   ],
   "undetermined": []
@@ -25,9 +21,6 @@
  "weak_goals": [
   "BonusExcluded w",
   "BonusIncluded w",
-  "KrwBasis w",
-  "ParValued w",
-  "MarketValued w",
   "CostUpheld w"
  ],
  "conclusion_ko": {
@@ -52,7 +45,6 @@
   "Dividend",
   "BonusExcluded",
   "BonusIncluded",
-  "KrwBasis",
   "ParValued",
   "MarketValued",
   "CostUpheld"

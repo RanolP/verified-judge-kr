@@ -119,12 +119,15 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "ParValued w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl ⟨Or.inr ⟨1998, hf.f3, by decide⟩, Or.inr ⟨1998, hf.f3, by decide⟩⟩⟩",
-   "note": "시행령 규정의 유효성(모법·조세법률주의)은 규칙이 전제한다. 평가 기준 적용만 증명한다.",
-   "model": "event := some .merger\nstockReceived := true\nincomeYear := some 1998",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 액면가액 평가를 정한 시행령 규정이 모법과 조세법률주의에 어긋나 무효인지인데, 규칙에 효력 판단 개념이 없어 사실만으로 목표가 성립해 버린다.",
+   "partial": {
+    "goal": "w.event = some .merger ∧ w.stockReceived = true ∧ Since w 19960101 ∧ Before w 19990101",
+    "proof": "refine ⟨hf.f1, hf.f2, Or.inr ⟨1998, hf.f3, by decide⟩, Or.inr ⟨1998, hf.f3, by decide⟩⟩"
+   },
+   "model": "event := some .merger\nstockReceived := true\nincomeYear := some 1998"
   }
  ]
 }

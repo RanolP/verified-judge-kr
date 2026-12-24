@@ -97,17 +97,16 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "krw"
-   ],
-   "status": "proved",
-   "goal": "KrwBasis w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "note": "쟁점은 원화 환산 기준이다. 의제배당액 자체(초과 여부)는 판결이 금액을 적지 않아 다루지 않는다.",
-   "model": "foreignHolder := true\nevent := some .reduction",
-   "same_case_doctrine": [
-    "krw"
-   ]
+   "doctrines_used": [],
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 원화 기준 산정이 실질과세 원칙이나 투자원본 보호에 어긋나는지인데, 규칙에 그 개념이 없어 비거주 법인의 감자라는 사실만으로 목표가 성립해 버린다.",
+   "partial": {
+    "goal": "w.foreignHolder = true ∧ w.event = some .reduction",
+    "proof": "exact ⟨hf.f1, hf.f2⟩"
+   },
+   "model": "foreignHolder := true\nevent := some .reduction"
   }
  ]
 }

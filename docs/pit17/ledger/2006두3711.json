@@ -166,12 +166,15 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "MarketValued w",
-   "proof": "exact ⟨hf.f2, hf.f3, hf.f4, Or.inl ⟨_, hf.f5, by decide⟩, Or.inl ⟨_, hf.f5, by decide⟩⟩",
-   "note": "처분제한약정이 있어도 취득 당시 시가라는 판단은 규칙이 평가 시점을 취득 당시로 정한 것에 들어 있다.",
-   "model": "holder := true\nholderIsCorp := true\nevent := some .reduction\nstockReceived := true\ndate := some 20000722",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 처분제한약정이 있는 주식도 취득 당시 시가로 평가하는지인데, 규칙에 처분제한 개념이 없어 사실만으로 목표가 성립해 버린다.",
+   "partial": {
+    "goal": "w.holderIsCorp = true ∧ w.event = some .reduction ∧ w.stockReceived = true ∧ Since w 19990101 ∧ Before w 20060209",
+    "proof": "refine ⟨hf.f2, hf.f3, hf.f4, Or.inl ⟨20000722, hf.f5, by decide⟩, Or.inl ⟨20000722, hf.f5, by decide⟩⟩"
+   },
+   "model": "holder := true\nholderIsCorp := true\nevent := some .reduction\nstockReceived := true\ndate := some 20000722"
   }
  ]
 }
