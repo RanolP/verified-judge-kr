@@ -122,31 +122,15 @@
      "src": "s8",
      "quote": "그 후 청구를 변경하여 이 사건 정기과세처분의 취소를 구하면서도 종전의 주장을 그대로 유지하고 있으므로",
      "prop": "w.commonGround"
-    },
-    {
-     "name": "a2",
-     "src": "s7",
-     "quote": "전심기관으로 하여금 기본적 사실관계와 법률문제에 대하여 다시 검토할 수 있는 기회를 부여하였다고 볼 수 있을 뿐만 아니라",
-     "prop": "w.commonGround → w.priorMerits = true → w.opportunity",
-     "note": "s7은 '위법 사유가 공통된 경우에는 당초의 예정과세처분에 대하여 적법한 전심절차를 거쳤다면'이라는 조건 아래 판단 기회를 말한다. 조건을 그대로 붙여 옮겼다. s7의 조건에는 '예정과세처분에 대한 소송 중에 정기과세처분 등이 행하여지고'도 있으나 이를 옮길 어휘가 없어 전건에 넣지 못했다(supersedes는 같은 처분의 증액경정·변경이고, 판결은 두 처분을 각기 독립한 처분으로 본다). 이 사건에서는 그 사실이 인정되어 있다(f2의 구절 '이 사건 소송 계속중인 1995. 12. 5.'). 법리 문장(s7)의 일반 명제를 이 사건 세계에 대한 조건부 판단으로 받은 것이고, 이 사건에 대한 적용은 s8('별도의 전심절차를 거치지 아니하고 그 취소를 구할 수 있다')에 있다. [검토] 유지."
-    },
-    {
-     "name": "a3",
-     "src": "s7",
-     "quote": "납세의무자에게 굳이 같은 사유로 정기과세처분 등에 대하여 별도의 전심절차를 거치게 하는 것은 가혹하므로",
-     "prop": "w.commonGround → w.priorMerits = true → w.harsh",
-     "note": "a2와 같은 조건 아래의 판단이다."
     }
    ],
-   "goal": "ExhaustOk w",
-   "doctrines_used": [
-    "excuse"
-   ],
-   "status": "proved",
-   "proof": "exact exhaustOk_of_excused w (.general hf.f3 (ha.a2 ha.a1 hf.f3) (ha.a3 ha.a1 hf.f3))",
-   "model": "dispDate := some 19951205\npriorMerits := true\nsuitFiled := some 19921106\nsuitAmended := some 19960122\ncommonGround := True\nopportunity := True\nharsh := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, fun _ _ => trivial, fun _ _ => trivial⟩⟩",
-   "same_case_doctrine": []
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "dispDate := some 19951205\npriorMerits := true\nsuitFiled := some 19921106\nsuitAmended := some 19960122\ncommonGround := True",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "위법사유가 공통되고 당초 처분에 전심절차를 거쳤으면 정기과세처분에는 별도 전심절차가 필요 없다는 법리(s7)가 규칙에 없다. s7은 조건부 일반 법리 문장이라 판단 전제로 받지 않고, 이 사건에 대한 적용(s8 '별도의 전심절차를 거치지 아니하고 그 취소를 구할 수 있다')은 결론 문장이다.",
+   "note": "다투는 처분은 주위적 청구의 정기과세처분이다. f3·a1은 s8의 인정과 판단이다."
   }
  ]
 }

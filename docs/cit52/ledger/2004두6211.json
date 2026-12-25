@@ -650,7 +650,7 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨1368360000, .supplementary 1368360000 ha.a5 (Or.inr ?_) hf.f7 ha.a4, by simp [hf.f6], ?_⟩\n· simp [AppraisalAllowed, hf.f4]\n· simp [GapOk, ThresholdOff, hf.f5]",
+   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨1368360000, .supplementary 1368360000 ha.a5 (Or.inr ?_) hf.f7 ha.a4, by simp [hf.f6], ?_⟩\n· simp [AppraisalAllowed, OldDecree, hf.f4, hf.f2, hf.f5]\n· simp [GapOk, ThresholdOff, hf.f5]",
    "note": "하급심(제1심, 원심이 인용) 인정사실로 저가 양도(Below w)를 사실에서 끌어냈다: 비상장주식(감정가액 불가), 양도가액 1억 원, 보충적 평가액 1,368,360,000원, 양도일 1999. 7. 13.(차액 기준 시행 전). 그래서 예전의 판단 전제 a2(Below w)를 뺐다. 남은 판단 전제는 특수관계(지분율·상장 여부 없음), 경제적 합리성 결여, 보충적 평가의 적법성, 비교 거래 실례 없음이다.",
    "model": "form := .transfer\nasset := .unlistedShare\nactDate := 19990713\nprice := 100000000\nsupplementary := some 1368360000\ntiesFromTaxpayer := [.shareholder {}]\nsupplementaryLawful := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨{}, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.shareholder {}, by simp [model, World.base], ?_⟩, ?_, ?_, ?_⟩⟩\n· simp [TieQualifies, NotSmall, UnlistedSmallOff, Art2Off, decreeLacks, model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· intro c h\n  simp [ComparableOk, model, World.base] at h",

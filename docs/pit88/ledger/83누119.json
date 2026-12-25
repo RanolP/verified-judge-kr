@@ -145,12 +145,6 @@
    "court_conclusion": "notTransfer",
    "findings": [
     {
-     "name": "f1",
-     "src": "m2",
-     "quote": "1978.12.5",
-     "prop": "∃ d, w.date = some d ∧ d < 19790101"
-    },
-    {
      "name": "f2",
      "src": "s16",
      "quote": "위 매수인의 권리의무를",
@@ -169,6 +163,12 @@
      "src": "s16",
      "quote": "계약금 29,000,000원과 중도금등 38,873,876원",
      "prop": "¬ w.paidNearlyAll"
+    },
+    {
+     "name": "a2",
+     "src": "s12",
+     "quote": "이 사건 당시 시행되던 소득세법시행령(1978.12.30 공포, 대통령령 제9229호로 개정되기 전의 시행령)",
+     "prop": "∃ d, w.date = some d ∧ d < 19780424"
     }
    ],
    "doctrines_used": [
@@ -179,10 +179,10 @@
     "src": "s18",
     "quote": "과세처분을 취소한 조치는 정당"
    },
-   "note": "양도일이 판결문에 없어 \"1978. 12. 5. 개정 전 법 적용\"으로부터 1979년 전으로 둠.",
+   "note": "양도일 자체는 판결문에 없다. 법원이 이 사건 당시의 시행령을 대통령령 제9229호(1978. 12. 30.) 개정 전의 것이라고 판단했고(s12), 제9229호 부칙 제2조는 1979. 1. 1. 이후 최초로 발생하는 소득분부터 적용하므로 1979년 전으로 받았다. 부칙은 판결문 밖의 법령이다(LEGALIZE_KR).",
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "intro h; obtain ⟨d, hd, hlt⟩ := hf.f1; have h1 := h.1.1; simp [InScope, hf.f2, ha.a1, hd] at h1; omega",
+   "proof": "intro h; obtain ⟨d, hd, hlt⟩ := ha.a2; have h1 := h.1.1; simp [InScope, hf.f2, ha.a1, hd] at h1; omega",
    "same_case_doctrine": []
   }
  ]

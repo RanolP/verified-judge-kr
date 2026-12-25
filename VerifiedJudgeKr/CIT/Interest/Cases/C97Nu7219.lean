@@ -41,9 +41,13 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이 사건 토지를 업무에 직접 사용하지 아니한" -/
   a1 : ¬ w.directlyUsed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w := by
-  simp only [RealtyBody, hf.f4]
-  exact ⟨ha.a1, Or.inr ⟨19900507, 12, 1993, Or.inr hf.f1, hf.f2, hf.f3, by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w ∧ ¬ JustifiedExcuse w := by
+  refine ⟨?_, ?_⟩
+  · simp only [RealtyBody, hf.f4]
+    exact ⟨ha.a1, Or.inr ⟨19900507, 12, 1993, Or.inr hf.f1, hf.f2, hf.f3, by decide⟩⟩
+  · rintro ⟨_, _, y, hy, h⟩
+    rw [hf.f3, Option.some.injEq] at hy
+    omega
 
 #assert_no_extra_axioms holding
 

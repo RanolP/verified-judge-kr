@@ -132,14 +132,22 @@
      "prop": "w.noDefectPointedOut = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "총수입금액을 쉽게 산출할 수 있다",
+     "prop": "w.futilityNotShown",
+     "note": "원심 판단, s9·s13이 수긍. 94누15202 예외의 배제."
+    }
+   ],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
    "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩",
-   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3, ha.a1⟩",
+   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true\nfutilityNotShown := True",
    "same_case_doctrine": [
     "procedure"
    ]

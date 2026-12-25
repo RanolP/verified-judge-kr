@@ -216,7 +216,7 @@
    ],
    "status": "proved",
    "goal": "ListingNewShare w",
-   "proof": "exact ⟨hf.f1, Or.inr hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide⟩",
+   "proof": "exact ⟨hf.f1, Or.inr hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩",
    "model": "basis := some .listing\nshareOrigin := some .giftFunded\nacquireDate := some 20051105\nlistDate := some 20090513\nrelated := True",
    "same_case_doctrine": [
     "new_share_included"

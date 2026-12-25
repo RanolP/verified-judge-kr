@@ -124,6 +124,8 @@ structure World where
   -- 물건이 영위하는 사업에 제공되던 것인가
   usedInBusiness : Option Bool := none
   shareholder : Option Bool := none
+  -- 거래가 가장행위라는 과세관청의 주장이 증거가 없어 받아들여지지 않았다(소송상 사실)
+  shamNotProven : Bool := false
   -- 사외유출된 법인 소득이 그 사람에게 현실적으로 귀속되었는가(법원의 사실인정)
   outflowAttributed : Option Bool := none
   origin : Option Origin := none
@@ -206,10 +208,12 @@ def BusinessIncome : Prop :=
 /-! ## 이자·배당·양도 -/
 
 /-- 구 제17조 제1항(~1995), 제16조 제1항. 금융업의 금융업 소득은 제외한다(`FinanceInterest`).
-[법리] 이자부 소비대차의 변제기 이내 약정이율에 의한 돈은 지연손해금이 아니라 이자다. -/
+[법리] 이자부 소비대차의 변제기 이내 약정이율에 의한 돈은 지연손해금이 아니라 이자다.
+약정이 가장행위이면 이 갈래는 서지 않는다. 가장행위는 그것을 주장하는 과세관청이 증명한다(99두11936).
+그래서 ¬가장행위를 사실로 받지 않고, 주장이 증명되지 않았다는 것을 받는다. -/
 def InterestIncome : Prop :=
   (w.payment = some .bondOrDepositInterest ∧ w.industry ≠ some .finance) ∨
-  w.payment = some .agreedInterestWithinMaturity
+  (w.payment = some .agreedInterestWithinMaturity ∧ w.shamNotProven = true)
 
 /-- [법리] 출자자가 사외유출된 법인 소득을 확정적으로 귀속시켰으면 특별한 사정이 없는 한 배당소득이다.
 단서는 `specialCircumstance`로 따로 둔다. 법인세법상 배당처분액(구 제18조, 제17조)도 포함한다. -/

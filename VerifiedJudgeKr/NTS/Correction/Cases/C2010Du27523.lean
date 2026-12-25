@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: prepetition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "2003년 제2기분, 2004년 제2기분 및 2005년 제1기분 각 부가가치세" -/
   f1 : w.tax = some .vat
@@ -37,10 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.claimReported = some false
   /-- [s21] 원문: "2008. 3. 5. 회생절차종결결정" -/
   f5 : w.reorgClosedOn = some 20080305
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.goodFaithRaised = none
 
 theorem holding (w : World) (hf : Findings w) : ClaimExtinguished w := by
   exact ⟨PrePetitionClaim.vat 20070109 hf.f1 hf.f3 (by rw [hf.f2]; decide) (by rw [hf.f2]; decide),
-    hf.f4, Or.inr ⟨20080305, hf.f5⟩⟩
+    hf.f4, Or.inr ⟨20080305, hf.f5⟩,
+    fun h => by simp [hf.f6] at h⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +54,11 @@ def model : World :=
     vatPeriods := [(2003, 2), (2004, 2), (2005, 1)]
     reorgStartedOn := some 20070109
     claimReported := some false
-    reorgClosedOn := some 20080305 }
+    reorgClosedOn := some 20080305
+    goodFaithRaised := none }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

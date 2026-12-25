@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "구 주택건설촉진법에 의한 주택건설사업계획승인이 있은 이상" -/
   f4 : w.planApproved = true
 
-theorem holding (w : World) (hf : Findings w) : RightCharge w := by
+theorem holding (w : World) (hf : Findings w) : RightItem w := by
   exact ⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩
 
 #assert_no_extra_axioms holding

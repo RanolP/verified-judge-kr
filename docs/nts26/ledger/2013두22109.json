@@ -173,6 +173,12 @@
      "name": "f8",
      "src": "whole",
      "prop": "w.regime = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.optionOn = none"
     }
    ],
    "assessments": [
@@ -182,26 +188,23 @@
      "quote": "소외인에게 2004년 귀속 종합소득세를 부과할 수 있는 날인 2005. 6. 1.부터",
      "prop": "StartsOn w 20050601",
      "note": "법원이 기산일을 날짜로 밝혔다. 확정신고기한 2005. 5. 31.은 원심 판단 소개 문장에만 나오므로 기산일을 법원의 판단으로 받았다."
-    },
-    {
-     "name": "a2",
-     "src": "s14",
-     "quote": "5년의 부과제척기간이 적용되어야 하고",
-     "prop": "¬ FraudEvasion w",
-     "note": "판결문에 부정행위 포탈을 따로 판단한 구절은 없다. 법원이 5년 기간이 적용된다고 확정한 판단에서, 10년 사유(부정행위 포탈)가 아니라는 부분만 받았다. 무신고가 아니라는 점은 사실에서 규칙(FilingExcused)으로 끌어냈다. 검토 필요."
     }
    ],
-   "goal": "Expired w",
    "doctrines_used": [
     "disposed_income_only"
    ],
-   "status": "proved",
-   "proof": "obtain ⟨t, ht, hle⟩ := hf.f5\nrefine ⟨20050601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ ?_ ?_\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f8]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · exact not_nonFiling_of_excused w ⟨hf.f1, Or.inr ⟨⟨t, ht⟩, hf.f6⟩⟩\n  · exact Or.inl (by rw [hf.f4]; decide)\n· rw [hf.f4]\n  decide",
+   "status": "unproved",
    "model": "assessed := 20110613\nfilingDue := 20050531\ndisposedOn := some 20110613\nnoOtherIncome := true\nfiledInTime := false",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)\n· exact fun h => h.1",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\n· exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)",
    "same_case_doctrine": [
     "disposed_income_only"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에는 부정행위로 포탈했는지를 말하는 구절이 없다. 5년 기간이 적용된다는 s14의 결론에서 ¬ FraudEvasion w를 거꾸로 뽑지 않는다. 부정행위 포탈이 없으면 만료라는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "¬ FraudEvasion w → Expired w",
+    "proof": "intro hnf\nobtain ⟨t, ht, hle⟩ := hf.f5\nrefine ⟨20050601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ ?_ ?_\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f8]\n  · exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => hf.f9, Or.inr ⟨⟨t, ht⟩, hf.f6⟩⟩\n  · exact Or.inl (by rw [hf.f4]; decide)\n· rw [hf.f4]\n  decide"
+   }
   }
  ]
 }

@@ -216,7 +216,7 @@ def Holds (w : World) : Ground → Prop
   | .loan => w.lenderRelated ∧ LoanLargeEnough w
   | .useOfService =>   -- [법리] 금전 대여는 재산의 사용이지 용역 제공이 아니다(2014두37924, 2014두40722)
       w.deal ≠ .moneyLoan ∧ w.serviceProvided ∧ ¬ PracticeException w
-  | .capitalTxn =>     -- 시행령 §31의9②4호: 전환이익 1억원 이상
+  | .capitalTxn =>     -- 시행령 §31의9①4호(2013년 판): 전환이익 1억원 이상
       w.capitalChange ∧ (∃ g, w.gain = some g ∧ 100000000 ≤ g) ∧ ¬ PracticeException w
   | .businessTransfer => w.ownershipRestructure ∧ ¬ PracticeException w
   | .publicCharity => OverCharityLimit w

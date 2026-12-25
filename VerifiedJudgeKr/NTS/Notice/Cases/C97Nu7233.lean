@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "합산된 종합소득에 대한 전체 세액에 미친다고 보아, 그것만이 기재된 납세고지서의 송달" -/
   f3 : .aggregation ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) : Omitted w := by
   exact ⟨.aggregation, .aggregation hf.f1 hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding

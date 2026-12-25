@@ -304,13 +304,15 @@ def UnregisteredPatentNotDomestic (w : World) : Prop :=
 
 /-! ## 과소자본 -/
 
-/-- 국외지배주주 차입금의 허용 배수. 국제조세조정에 관한 법률 제14조 제1항·제2항, 시행령 제26조(금융업 6배). -/
-def thinCapMultiple (w : World) : Nat := if w.financialBusiness then 6 else 3
+/-- 국외지배주주 차입금의 허용 배수. 국제조세조정에 관한 법률 제14조 제1항·제2항, 시행령 제26조(금융업 6배).
+금융업이 아니면 3배이고, 2015. 1. 1. 이후 개시하는 과세연도분은 2배다(법률 제12849호 부칙 제3조).
+`y`는 과세연도가 개시한 해다. -/
+def thinCapMultiple (w : World) (y : Nat) : Nat := if w.financialBusiness then 6 else if y < 2015 then 3 else 2
 
 /-- [법리: thincap_paid] 초과분 지급이자는 배당으로 처분된 것으로 간주되므로, 원천징수의무는 이자를 지급할 때 이미
 성립하고 소득금액변동통지를 기다리지 않는다. -/
 def ThinCapDutyArisen (w : World) : Prop :=
-  w.foreignControllingLender = true ∧ (∃ n, w.borrowedOverEquityTimes = some n ∧ thinCapMultiple w ≤ n) ∧
+  w.foreignControllingLender = true ∧ (∃ n y, w.borrowedOverEquityTimes = some n ∧ w.incomeYear = some y ∧ thinCapMultiple w y ≤ n) ∧
   w.interestPaidToLender = true
 
 /-! ## 위약금 몰취 -/

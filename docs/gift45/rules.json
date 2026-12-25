@@ -7,7 +7,7 @@
  "world": "World",
  "base": "World.base",
  "goals": {
-  "deemed": ["Deemed w", "Recorded w", "¬ NoAvoidance w", "NewTrust w"],
+  "deemed": ["Deemed w", "Recorded w", "¬ NoAvoidance w", "NewTrust w", "Deemed w ∧ ¬ NoAvoidance w", "Deemed w ∧ ¬ Unilateral w", "Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w", "Deemed w ∧ ¬ Returned w", "NewTrust w ∧ ¬ NoAvoidance w"],
   "notDeemed": ["¬ Deemed w", "Excepted w", "Unilateral w", "Repeated w", "Returned w", "¬ NameLent w", "¬ Neglect w"],
   "undetermined": []
  },

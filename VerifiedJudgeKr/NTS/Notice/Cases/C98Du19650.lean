@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이에 따라 원고별로 나누어진 세액이 기재되지 아니한" -/
   f3 : .perPerson ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) : Omitted w := by
   exact ⟨.perPerson, .heirs hf.f1 hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding

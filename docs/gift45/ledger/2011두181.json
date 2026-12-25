@@ -276,14 +276,14 @@
      "note": "법원이 '보아야 할 것'이라고 추론으로 인정한 의사합치여서 인정사실이 아니라 법원의 판단으로 받았다(검토에서 findings에서 옮김). 증명에는 쓰지 않는다."
     }
    ],
-   "goal": "NewTrust w",
+   "goal": "NewTrust w ∧ ¬ NoAvoidance w",
    "doctrines_used": [
     "new_trust"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := ha.a1\nhave _ := ha.a2\nhave _ := ha.a3\nexact Or.inr (Or.inl hf.f2)",
+   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f1\n  have _ := hf.f3\n  have _ := ha.a1\n  have _ := ha.a2\n  have _ := ha.a3\n  exact Or.inr (Or.inl hf.f2)\n· intro h; rcases h with h | h\n  · exact h.2 ha.a1\n  · simp [Lacks, hf.f1] at h",
    "model": "lawBefore := some 9916\norigin := .paidInIncrease\nasset := .share\nconsent := some true\navoidance := True\nownerDiffers := True",
-   "note": "원심(s11)은 제2주식을 제1주식의 변형물로 보아 적용을 부정했으나 대법원이 파기했다. 판결문에 제2주식이 주주명부에 원고들 이름으로 올랐다는 구절이 없어(‘원고들 명의로 발행’뿐) Recorded를 끌어낼 수 없으므로 Deemed w는 증명하지 않고, 유상증자 신주라는 사실에서 '별개의 새로운 명의신탁'만 증명했다. f1과 a1에서 ¬ NoAvoidance w도 나오지만 목표는 하나만 적는다.",
+   "note": "원심(s11)은 제2주식을 제1주식의 변형물로 보아 적용을 부정했으나 대법원이 파기했다. 판결문에 제2주식이 주주명부에 원고들 이름으로 올랐다는 구절이 없어(‘원고들 명의로 발행’뿐) Recorded를 끌어낼 수 없으므로 Deemed w는 증명하지 않고, 유상증자 신주라는 사실에서 '별개의 새로운 명의신탁'만 증명했다. f1과 a1에서 ¬ NoAvoidance w도 나오지만 목표는 하나만 적는다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다. 앞 note의 목표는 하나만 적는다는 설명은 이 변경 전의 것이다.",
    "same_case_doctrine": []
   },
   {

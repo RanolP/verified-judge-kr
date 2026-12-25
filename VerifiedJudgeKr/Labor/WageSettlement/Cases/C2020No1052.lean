@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
   /-- [s98] 원문: "근로자가 피고인에 대한 처벌을 원하고 있다" -/
   f5 : w.noPunishWish = false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s59] 원문: "공소외 1은 근로기준법상 근로자에 해당하고" -/
   a1 : w.worker
@@ -44,14 +44,11 @@ structure Assessments (w : World) : Prop where
   a2 : Employer w
   /-- [s59] 원문: "시간외 근로수당, 연차유급휴가 미사용 수당과 퇴직금을 지급할 의무가 있음에도" -/
   a3 : w.owed
-  /-- [s59] 원문: "고의가 인정된다고 봄이 타당하다" -/
-  a4 : ¬ NoIntent w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w := by
   have _ := hf.f1
   have _ := hf.f3
   have _ := hf.f5
-  have _ := ha.a4
   exact ⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩
 
 #assert_no_extra_axioms holding
@@ -67,7 +64,7 @@ def model : World :=
     actsForOwner := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base, NoIntent, Employer]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, NoIntent, Employer]
 
 #assert_no_extra_axioms consistent
 
@@ -106,12 +103,11 @@ structure Assessments (w : World) : Prop where
   /-- [s59] 원문: "고의가 인정된다고 봄이 타당하다" -/
   a4 : ¬ NoIntent w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w ∧ ¬ NoIntent w := by
   have _ := hf.f1
   have _ := hf.f3
   have _ := hf.f5
-  have _ := ha.a4
-  exact ⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩
+  exact ⟨⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩, ha.a4⟩
 
 #assert_no_extra_axioms holding
 
