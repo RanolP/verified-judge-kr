@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : w.patentUnregisteredInKR = true
   /-- [s33] 원문: "한미조세협약의 해석" -/
   f3 : w.claimed = some .us
-  /-- [s12] 원문: "이 사건 사용료에는" -/
+  /-- [s37] 원문: "위 사용료는 구 법인세법 제93조 제8호의 사용료소득에 해당함이 명백" -/
   f4 : w.asserted = .royalty
   /-- [s33] 원문: "국내 미등록 특허권에 대한 사용료" -/
   f5 : w.object = .patent
