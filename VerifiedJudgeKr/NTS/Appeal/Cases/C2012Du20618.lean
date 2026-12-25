@@ -23,7 +23,7 @@ namespace I1
 [s13] 원문: "원심의 이러한 판단에 상고이유로 주장하는 바와 같이 전심절차 완화에 관한 법리를 오해한 위법이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이들에게 위 부가가치세와 법인세를 부과하는 이 사건 제2차 처분을 한 사실" -/
   f1 : w.tax = .national
@@ -35,6 +35,8 @@ structure Findings (w : World) : Prop where
   f4 : (w.claim .tribunal).made = false
   /-- [s11] 원문: "원고 회사는 조세심판원에 이 사건 제1차 처분의 취소를 구하는 심판청구를 제기하였으나 기각되었고" -/
   f5 : w.priorMerits = true
+  /-- [s11] 원문: "제2차 납세의무자에 대한 부과처분은 주된 납세의무자에 대한 부과처분과는 독립된 부과처분에 해당" -/
+  f6 : w.supersedes = false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -43,8 +45,13 @@ structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고 2, 3, 4로 하여금 굳이 또 전심절차를 거치게 하는 것이 가혹하다고 볼 만한 사정도 없다" -/
   a2 : ¬ w.harsh
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
-  exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ Excused w := by
+  refine ⟨?_, ?_⟩
+  · exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)
+  · intro h
+    cases h with
+    | general _ ho _ => exact ha.a1 ho
+    | superseding hs _ _ => simp [hf.f6] at hs
 
 #assert_no_extra_axioms holding
 
@@ -55,7 +62,7 @@ def model : World :=
     priorMerits := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h, fun h => h⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h, fun h => h⟩⟩
 
 #assert_no_extra_axioms consistent
 

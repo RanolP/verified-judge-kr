@@ -164,14 +164,22 @@
      "note": "'같은 해'는 같은 문장 앞의 1992년(1992. 6. 1.)."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "거기에 상고이유의 주장과 같은 전심절차의 요부에 관한 법리오해가 있다고 할 수 없다",
+     "prop": "¬ Excused w",
+     "note": "원심의 전심절차 흠 판단을 수긍하면서 전심을 요하지 않는다는 상고이유를 배척했다."
+    }
+   ],
    "doctrines_used": [],
    "status": "proved",
-   "goal": "Unlawful w",
-   "proof": "exact Or.inl (Or.inl ⟨Or.inl hf.f1,\n  Or.inl ⟨hf.f1, Or.inr ⟨Or.inl ⟨19921211, hf.f4, by decide⟩, Or.inl hf.f2⟩⟩⟩)",
-   "note": "심판청구가 2000. 1. 1. 전이어서 심사청구와 심판청구를 차례로 거쳐야 하는 사건(TwoTier)인데 심사청구를 하지 않았다. 법원이 법인세 처분에 대한 심사청구의 효력이 미치지 않고 중복하여 전심절차를 거칠 필요가 없는 경우도 아니라고 한 부분(s10)은 예외(Excused)의 부정이고, 규칙의 Unlawful은 본문 요건의 흠만으로 성립하므로 전제로 쓰지 않았다.",
+   "goal": "Unlawful w ∧ ¬ Excused w",
+   "proof": "refine ⟨?_, ?_⟩\n· exact Or.inl (Or.inl ⟨Or.inl hf.f1,\n    Or.inl ⟨hf.f1, Or.inr ⟨Or.inl ⟨19921211, hf.f4, by decide⟩, Or.inl hf.f2⟩⟩⟩)\n· exact ha.a1",
+   "note": "심판청구가 2000. 1. 1. 전이어서 심사청구와 심판청구를 차례로 거쳐야 하는 사건(TwoTier)인데 심사청구를 하지 않았다. 법원이 법인세 처분에 대한 심사청구의 효력이 미치지 않고 중복하여 전심절차를 거칠 필요가 없는 경우도 아니라고 한 부분(s10)은 예외(Excused)의 부정이고, 규칙의 Unlawful은 본문 요건의 흠만으로 성립하므로 전제로 쓰지 않았다. (2026-12-25: 다툰 정당한 사유의 부정을 목표에 넣었다. 앞의 \"전제/목표에 넣지 않았다\"는 설명은 이 변경 전의 것이다.)",
    "model": "claim := fun s => match s with\n  | .tribunal => { made := true, filed := some 19921211 }\n  | _ => {}",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨fun h => by\n  cases h with\n  | general hp _ _ => exact absurd hp (by decide)\n  | superseding hs _ _ => exact absurd hs (by decide)⟩⟩",
    "same_case_doctrine": []
   }
  ]
