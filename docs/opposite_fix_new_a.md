@@ -139,3 +139,45 @@ exit 1
 
 - 90누7104-1: R6은 고친 뒤에도 `exit 0`(`Supplied` 증명됨). 과세 아님 쪽 근거: 법원은 부동산매매업자가 아니라는 이유로 과세를 위법하다고 했다. 과세 쪽 근거: 법 제6조①은 계약상·법률상 모든 원인의 인도·양도를 공급으로 하고, 91누6221 s16 등은 임대업에 쓰던 건물의 양도를 과세라 한다. 90누7104는 임대업 자산의 양도라는 점을 판단하지 않았다.
 - 95누12132의 `heldAtClosure`: 물리적 보유로 읽는 근거는 명도(1992. 6. 13.)가 폐업일(5. 29.) 뒤라는 것(s10). 공급 여부로 읽는 근거는 s9·s11이 폐업 전 공급분은 "잔존하는 재화"가 아니라고 하는 것. ②를 고친 뒤에는 어느 쪽이든 이 사건의 결론이 같다.
+
+## pit94: 사업소득인데 `Taxable`, `LandCharge`가 섬 (97누17674-1)
+
+수정: `Taxable` = (열거 자산 갈래) ∧ `¬ BusinessExcluded`. 분류일 뿐인 `LandCharge`·`RightCharge`는 `LandItem`·`RightItem`으로 이름을 바꾸고 약한 목표로 뒀다.
+근거: 사업소득과 양도소득의 구별은 판례 법리다(97누17674 s9·s10). 소득세법 1987-05-30 개정본 제20조·제23조는 두 소득을 따로 들 뿐이다.
+
+고치기 전 (R3):
+
+```
+'VJK.PIT.CapitalAsset.c97nu17674_taxable' depends on axioms: [propext, Quot.sound]
+exit 0
+```
+
+고친 뒤, 같은 R3은 `LandCharge`가 없어 실패한다(`exit 1`). 이름 때문만이 아닌지 보려고 `LandCharge`→`LandItem`으로만 바꾼 R3:
+
+```
+R3b.lean:11:9: error: application type mismatch
+  And.intro (Or.inl h)
+argument
+  Or.inl h
+has type
+  LandItem w ∨ ?m.743 : Prop
+but is expected to have type
+  Taxable w : Prop
+'VJK.PIT.CapitalAsset.c97nu17674_taxable' depends on axioms: [propext, sorryAx, Quot.sound]
+exit 1
+```
+
+다른 길: R3의 전제에서는 이제 `¬ Taxable`이 서고(`c97nu17674_not_taxable`), a1 없이 f1~f3만으로도 `¬ Taxable`인 세계가 있다(`cm97nu17674`).
+
+```
+'VJK.PIT.CapitalAsset.c97nu17674_not_taxable' does not depend on any axioms
+'VJK.PIT.CapitalAsset.cm97nu17674' does not depend on any axioms
+exit 0
+```
+
+`LandItem w`는 97누17674에서 계속 선다. 양도 대상이 토지라는 분류이고 과세 결론이 아니다.
+
+| | 전 | 후 |
+|---|---:|---:|
+| 증명 (보정용/검증용/hold-out) | 4/1/0 | 4/1/0 |
+| 약한 목표 | 2 | 3 (2011두23016이 `Taxable`→`LandItem`) |
