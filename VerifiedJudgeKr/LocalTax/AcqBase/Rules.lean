@@ -247,8 +247,8 @@ structure World where
   booksProve : Prop
   -- [평가] 증서에 의하여 취득가격이 입증된다(구 제111조 제5항·제6항).
   deedProves : Prop
-  -- [평가] 구 시행령 제82조의2가 정한 '판결문'(1988. 12. 31.까지)·'증서'(1981. 12. 31.까지)에 해당한다
-  -- (조문을 어휘로 옮기지 않아 판단으로 받는다).
+  -- [평가] 구 시행령 제82조의2가 정한 '판결문'(1979. 12. 31.까지)·'증서'(1981. 12. 31.까지)에 해당한다
+  -- (조문을 확인하지 못했거나 어휘로 옮기지 않아 판단으로 받는다).
   oldDecreeDoc : Prop
   -- 그 계약서가 국가·지방자치단체(1994. 12. 31.까지는 구 법 제110조의3·제110조의4의 공공단체 포함)에 제출된
   -- 매매계약서(매도증서 포함)·신고서다(구 시행령 제82조의2 제2항 제3호). 제출 시기는 묻지 않는다(95누1491).
@@ -344,24 +344,24 @@ def SimpleExchange (w : World) : Prop :=
   w.cause = some .exchange ∧ w.exchangeAppraised = some false
 
 /-- 제5항 제3호의 '판결문'이다. 구 시행령 제82조의2 제1항 제1호(2010년 구 제82조의3, 2011년~ 제18조 제3항 제1호):
-민사소송·행정소송으로 확정된 판결문. 화해·포기·인낙은 제외(대통령령 제12573호, 1989. 1. 1.),
+민사소송·행정소송으로 확정된 판결문. 화해·포기·인낙은 제외(대통령령 제9702호, 1980. 1. 1. 판부터 문언에 있다),
 의제자백에 의한 것도 제외(대통령령 제13372호, 1991. 5. 23.).
-그 전의 구 시행령 문언은 확인하지 못해 `oldDecreeDoc`(판단)으로 받는다. -/
+1980. 1. 1. 전 시행령에서는 이 정의를 찾지 못해 `oldDecreeDoc`(판단)으로 받는다. -/
 def JudgmentOk (w : World) : Prop :=
   match w.judgmentKind with
   | some .contested => True
   | some .deemedConfession =>
-    (decOn w 12573 19890101 ∧ decOff w 13372 19910523) ∨ (decOff w 12573 19890101 ∧ w.oldDecreeDoc)
-  | some .settlement | some .waiverOrAdmission => decOff w 12573 19890101 ∧ w.oldDecreeDoc
+    (decOn w 9702 19800101 ∧ decOff w 13372 19910523) ∨ (decOff w 9702 19800101 ∧ w.oldDecreeDoc)
+  | some .settlement | some .waiverOrAdmission => decOff w 9702 19800101 ∧ w.oldDecreeDoc
   | none => False
 
 /-- 1980. 1. 1.~1988. 12. 31. 제5항의 '계약서 및 기타증서'(구 시행령 제82조의2)에 해당한다.
-* 대통령령 제10663호(1982. 1. 1.) 전: 문언(은행에 제출된 것, 신청서·보고서·확인서 포함)을 어휘로 옮기지 않아
-  `oldDecreeDoc`(판단)으로 받는다.
+* 대통령령 제10663호(1982. 1. 1.) 전: 제2호 공정증서(1980. 1. 1. 제9702호 판). 그 밖의 문언(은행에 제출된 것,
+  신청서·보고서·확인서 포함)은 어휘로 옮기지 않아 `oldDecreeDoc`(판단)으로 받는다.
 * 제10663호부터: 제2호 공정증서, 또는 제4호의 국가·지방자치단체·공공단체에 제출된 매매계약서(매도증서 포함)·취득신고서.
 * 대통령령 제11751호(1985. 8. 26.)부터: 법인이 서명날인한 계약서도 든다. -/
 def DeedKind (w : World) : Prop :=
-  (decOff w 10663 19820101 ∧ w.oldDecreeDoc) ∨
+  (decOff w 10663 19820101 ∧ ((decOn w 9702 19800101 ∧ w.deed = some .notarized) ∨ w.oldDecreeDoc)) ∨
   (decOn w 10663 19820101 ∧
     (w.deed = some .notarized ∨ w.deedSubmitted = some true ∨
       (decOn w 11751 19850826 ∧ w.deedCorpSigned = some true)))
@@ -453,9 +453,12 @@ def DefaultBaseOk (w : World) : Prop :=
 
 /-- 신고가액 또는 시가표준액을 과세표준으로 삼았으나 제5항 본문 사유가 있고 괄호의 제외 사유도 단순교환도 아니어서
 사실상의 취득가격에 의해야 한다(위법). `DefaultBaseOk`와 함께 서지 않는다(`not_defaultOk_and_barred`).
+제6항 증서(1989~1995)만으로는 서지 않는다. 증서 가액이 시가표준액에 미달하면 단서에 따라 시가표준액이 과세표준인데,
+이 처분에서는 `basisAmount`가 증서 가액이 아니라 미달 여부를 알 수 없다.
 신고가액이 사실상의 취득가격과 같은 경우는 가르지 않는다. -/
 def DefaultBaseBarred (w : World) : Prop :=
-  (w.basis = some .reported ∨ w.basis = some .standard) ∧ Para5 w ∧ ¬ Para5Excluded w ∧ ¬ SimpleExchange w
+  (w.basis = some .reported ∨ w.basis = some .standard) ∧ OldRegime w ∧ ¬ Para5Excluded w ∧ ¬ SimpleExchange w ∧
+    ∃ g, GroundMet w g ∧ (g = .deed → lawOff w 4028 19890101)
 
 /-- (요건 하나) 구 제111조·제10조 체계에서 사실상의 취득가격을 과세표준으로 삼았으나 사유 `g`로는 그럴 수 없다.
 법원이 처분의 근거로 내세워진 사유 하나만 판단한 쟁점에 쓴다.
@@ -624,13 +627,15 @@ def CostOut (w : World) : Prop :=
   w.costBeforeAcq = some false ∨ NamedOut w ∨ w.otherObject ∨ w.forSale ∨
     (decOn w 21975 20100101 ∧ w.equivOut)
 
-/-- 그 비용을 과세표준에 넣은(뺀) 것이 조문과 맞다(적법). -/
+/-- 그 비용을 과세표준에 넣은(뺀) 것이 조문과 맞다(적법).
+시행령이 이름을 들어 뺀 비용(`NamedOut`)은 "포함하지 아니한다"는 문언대로 본문보다 앞선다. 비용의 이름과 버전으로
+정해지기 때문이다. 판단으로만 정해지는 제외 사유(`otherObject`·`forSale`·`equivOut`)가 없다는 것은 요구하지 않는다. -/
 def CostLawful (w : World) : Prop :=
-  (w.costInBase = some true ∧ CostIn w) ∨ (w.costInBase = some false ∧ (CostOut w ∨ ¬ CostIn w))
+  (w.costInBase = some true ∧ CostIn w ∧ ¬ NamedOut w) ∨ (w.costInBase = some false ∧ (CostOut w ∨ ¬ CostIn w))
 
 /-- 그 비용을 과세표준에 넣은(뺀) 것이 조문과 맞지 않다(위법). -/
 def CostUnlawful (w : World) : Prop :=
-  (w.costInBase = some true ∧ (CostOut w ∨ ¬ CostIn w)) ∨ (w.costInBase = some false ∧ CostIn w)
+  (w.costInBase = some true ∧ (CostOut w ∨ ¬ CostIn w)) ∨ (w.costInBase = some false ∧ CostIn w ∧ ¬ NamedOut w)
 
 /-- (요건 하나) 과세표준에 넣은 비용에 포함 근거가 있다. 지급원인이 취득시기 이전인지는 말하지 않는다. -/
 def CostGrounded (w : World) : Prop := w.costInBase = some true ∧ ∃ g, CostGroundMet w g
@@ -674,9 +679,9 @@ theorem not_actualOk_and_barred (w : World) : ¬ (ActualBaseOk w ∧ ActualBaseB
 
 /-- 신고가액·시가표준액 처분에 대한 두 결론은 함께 서지 않는다. -/
 theorem not_defaultOk_and_barred (w : World) : ¬ (DefaultBaseOk w ∧ DefaultBaseBarred w) := by
-  intro ⟨⟨_, _, h⟩, _, hp, hx, hs⟩
+  intro ⟨⟨_, _, h⟩, _, ho, hx, hs, g, hg, _⟩
   rcases h with h | h | h
-  · exact h hp
+  · exact h ⟨ho, g, hg⟩
   · exact hx h
   · exact hs h
 
@@ -710,9 +715,9 @@ theorem report_unmet_of_unverified (w : World) (h : w.reportVerified = some fals
   rw [h] at hv
   cases hv
 
-/-- 화해·포기·인낙에 의한 것은 1989. 1. 1. 이후 시행령에서 제3호의 판결문이 아니다. -/
+/-- 화해·포기·인낙에 의한 것은 1980. 1. 1. 이후 시행령에서 제3호의 판결문이 아니다. -/
 theorem judgment_unmet_of_settlement (w : World) (hk : w.judgmentKind = some .settlement)
-    (hd : decOn w 12573 19890101) : ¬ GroundMet w .judgment := by
+    (hd : decOn w 9702 19800101) : ¬ GroundMet w .judgment := by
   intro ⟨_, hj, _⟩
   simp only [JudgmentOk, hk] at hj
   have hoff := hj.1
@@ -726,15 +731,15 @@ theorem judgment_unmet_of_settlement (w : World) (hk : w.judgmentKind = some .se
 theorem costUnlawful_of_out (w : World) (hi : w.costInBase = some true) (h : CostOut w) : CostUnlawful w :=
   Or.inl ⟨hi, Or.inl h⟩
 
-/-- 과세표준에 넣은 비용이 취득시기 이전의 것이고 포함 근거가 있으면 적법하다. -/
+/-- 과세표준에 넣은 비용이 취득시기 이전의 것이고 포함 근거가 있으며 이름을 들어 뺀 비용이 아니면 적법하다. -/
 theorem costLawful_of_in (w : World) (g : CostGround) (hi : w.costInBase = some true)
-    (ht : w.costBeforeAcq = some true) (h : CostGroundMet w g) : CostLawful w :=
-  Or.inl ⟨hi, ht, g, h⟩
+    (ht : w.costBeforeAcq = some true) (h : CostGroundMet w g) (hn : ¬ NamedOut w) : CostLawful w :=
+  Or.inl ⟨hi, ⟨ht, g, h⟩, hn⟩
 
 /-- 과세표준에서 뺀 비용이 취득시기 이전의 것이고 포함 근거가 있으면 위법하다. -/
 theorem costUnlawful_of_omitted (w : World) (g : CostGround) (hi : w.costInBase = some false)
-    (ht : w.costBeforeAcq = some true) (h : CostGroundMet w g) : CostUnlawful w :=
-  Or.inr ⟨hi, ht, g, h⟩
+    (ht : w.costBeforeAcq = some true) (h : CostGroundMet w g) (hn : ¬ NamedOut w) : CostUnlawful w :=
+  Or.inr ⟨hi, ⟨ht, g, h⟩, hn⟩
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where

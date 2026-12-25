@@ -236,7 +236,7 @@
    "goal": "ExemptUse w",
    "doctrines_used": [],
    "status": "proved",
-   "note": "s13의 원심 인정사실은 대법원이 정당하다고 수긍했다(s14). 법원은 등기가 지점 설치보다 앞선 경우 1년 유예기간을 지점설치일부터 센다고 보아(s9, s11) 추징 사유가 없다고 했는데, 규칙의 `NotUsedInTime`은 등기일부터만 세고 '사용하지 않은 날'을 적은 인정사실도 없어 `¬ Recaptured w`와 `Excepted w`는 증명하지 않았다. 제외 업종과 직접 사용이라는 판단 두 개를 전제로 받아 약한 목표 `ExemptUse w`만 증명했다.",
+   "note": "s13의 원심 인정사실은 대법원이 정당하다고 수긍했다(s14). 법원은 등기가 지점 설치보다 앞선 경우 1년 유예기간을 지점설치일부터 센다고 보아(s9, s11) 추징 사유가 없다고 했는데, '사용하지 않은 날'을 적은 인정사실이 없어(기산일은 규칙 `GraceStart`가 지점설치일로 잡는다) `¬ Recaptured w`와 `Excepted w`는 증명하지 않았다. 제외 업종과 직접 사용이라는 판단 두 개를 전제로 받아 약한 목표 `ExemptUse w`만 증명했다.",
    "proof": "exact ⟨ha.a1, ha.a2⟩",
    "model": "lawBefore := some 4611\ndecreeBefore := some 14041\neventKind := .branch\neventDate := some 19911201\nbranchRegistered := some true\nregDate := some 19911118\nexemptIndustry := True\ndirectUse := True",
    "same_case_doctrine": []

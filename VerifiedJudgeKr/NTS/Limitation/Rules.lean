@@ -315,8 +315,9 @@ inductive Period (w : World) (d : Date) : Nat → Prop
       ¬ Long w → ¬ NonFiling w → LateDisposalOff w → Period w d 5
   /-- 법률 제10405호 제1항 제1호의2(현 제2항 제3호): 부정행위로 각 목의 가산세 부과대상이 되면 그 가산세는 10년.
   부칙 제2조: 2011. 1. 1. 이후 발급하지 않았거나 발급한 분·발급받은 분부터.
-  [법리] 본세의 포탈이나 그에 대한 인식은 요건이 아니다(2023두41314, 2026두30772). -/
-  | listedPenalty : w.levy = .listed → 20110101 ≤ w.invoiceOn → w.fraudAct → Period w d 10
+  [법리] 본세의 포탈이나 그에 대한 인식은 요건이 아니다(2023두41314, 2026두30772).
+  제2차 납세의무는 `secondary`만 쓴다. -/
+  | listedPenalty : w.levy = .listed → w.liable ≠ .secondary → 20110101 ≤ w.invoiceOn → w.fraudAct → Period w d 10
   /-- [법리] 본세 납세의무와 무관한 별도의 가산세로서 제1호의2 각 목에 없으면 5년이다
   (2016두62726, 2017두75415, 2024두57262). -/
   | separatePenalty : Separate w → 19950101 ≤ d → Period w d 5
@@ -485,6 +486,31 @@ theorem not_rulingSpecial_of_late (w : World) (r : Date) (h : w.rulingFinal = so
   rw [h] at hr'
   cases hr'
   exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hl ha)
+
+/-- 기산일은 하나다. -/
+theorem startsOn_unique (w : World) (a b : Date) (ha : StartsOn w a) (hb : StartsOn w b) : a = b := by
+  cases ha <;> cases hb <;> simp_all
+
+/-- 한 기산일에 대한 기간은 하나다. -/
+theorem period_unique (w : World) (d : Nat) (m n : Nat) (hm : Period w d m) (hn : Period w d n) : m = n := by
+  cases hm <;> cases hn
+  all_goals (try rfl)
+  all_goals exfalso
+  all_goals (try simp only [Date] at *)
+  all_goals (try omega)
+  all_goals (try (simp only [Main, Separate, IG, Enumerated] at *))
+  all_goals (try (simp_all; done))
+  all_goals (try (simp_all; omega))
+  all_goals (try (rename_i h1 _ _ _ _; rcases h1 with h | h <;> simp_all; done))
+  all_goals (try (simp_all [Main, Separate, IG, Enumerated, Long, NonFiling] <;> omega; done))
+  all_goals (try (cases h : w.levy <;> cases h' : w.tax <;> simp_all [Main, Separate, IG, Enumerated] <;> omega; done))
+
+/-- 같은 처분이 기간 안이면서 기간 뒤일 수는 없다. -/
+theorem not_expired_and_within (w : World) : ¬ (Expired w ∧ Within w) := by
+  intro ⟨⟨d, n, hs, hp, hle⟩, ⟨d', n', hs', hp', hlt⟩⟩
+  cases startsOn_unique w d d' hs hs'
+  cases period_unique w d n n' hp hp'
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt hle)
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where

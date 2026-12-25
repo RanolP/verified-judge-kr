@@ -336,7 +336,7 @@
    "note": "원심의 인정·판단(s9)을 대법원이 s10에서 수긍했다. f6은 문제된 충당금 상당액이 원고가 지급한 도급 공사대금의 일부라는 구절이다. 사용검사일(2004. 12. 18.)은 적혀 있으나 법원이 그것을 취득시기라고 하지는 않았으므로 acqDate·costBeforeAcq로 옮기지 않았다. '취득과 직접 또는 간접으로 관련된 비용으로서 취득가격에 포함되어야 한다'는 판단은 결론 자체에 가까워 판단 전제로 받지 않았다.",
    "same_case_doctrine": [],
    "goal": "CostLawful w ∧ ¬ w.otherObject",
-   "proof": "exact ⟨Or.inl ⟨hf.f7, hf.f8, .asPrice, ha.a1⟩, ha.a2⟩"
+   "proof": "exact ⟨Or.inl ⟨hf.f7, ⟨hf.f8, .asPrice, ha.a1⟩, by simp [NamedOut, hf.f6]⟩, ha.a2⟩"
   }
  ],
  "lower_sources": [

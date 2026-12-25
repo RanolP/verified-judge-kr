@@ -55,7 +55,7 @@ structure Assessments (w : World) : Prop where
   a2 : ¬ w.otherObject
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostLawful w ∧ ¬ w.otherObject := by
-  exact ⟨Or.inl ⟨hf.f7, hf.f8, .asPrice, ha.a1⟩, ha.a2⟩
+  exact ⟨Or.inl ⟨hf.f7, ⟨hf.f8, .asPrice, ha.a1⟩, by simp [NamedOut, hf.f6]⟩, ha.a2⟩
 
 #assert_no_extra_axioms holding
 
