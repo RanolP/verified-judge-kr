@@ -118,3 +118,47 @@ theorem opp_99Du1557_3 (w : World) (hf : Cases.C99Du1557.I3.Findings w) : Unlawf
 'opp_2009Du13436_1' does not depend on any axioms
 ```
 
+
+### pit98
+
+규칙 정의·생성자 55개 중 증명에 쓰여 시험 대상이 된 것 32개, 못 한 것 23개. 쟁점 51개(법원 결론 없음 3) 중 반대 목표를 시도한 쟁점 48개, 시도한 목표 992개, 걸린 목표 10개, 대조군 20/27, 시간 초과 2.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Has1989`, `Has2000`, `Has2002`, `Lacks2000`, `Lacks2002`, `Timing.balanceDue`, `Timing.balanceDueLate`, `Timing.built`, `Timing.builtEarlyUse`, `Timing.builtNoPermit`, `Timing.completion`, `Timing.division`, `Timing.expropriation`, `Timing.expropriationSuit`, `Timing.instHandover`, `Timing.instRegFirst`, `Timing.nearlyPaid`, `Timing.oldCorpContribution`, `Timing.possession`, `Timing.regBeforePay`, `Timing.replotting`, `Timing.succession`, `Timing.unclearReg`
+
+**반대 증명 1건(2007두14107), 원인 (가). 이미 알려진 공백의 새 재현.** 규칙 `Timing.payment`(`VerifiedJudgeKr/PIT/TransferDate/Rules.lean` 398행 이하), 결론 `Unlawful`(507행).
+법원은 장기할부조건이므로 첫회 부불금 지급일(1994. 10. 25.)이 양도시기라 했다. 본문 생성자 `payment`에 "각 호에 해당하지 않을 것"이 없어 대금청산일(1996. 9. 5.)도 `Timing`이 되고, `Lawful w`와 `Unlawful w`가 함께 나온다.
+- 판결 원문: 구 소득세법 시행령 제53조 제1항 제3호 본문(장기할부조건)에 따라 처분이 적법하다고 했다.
+- 조문(1993. 12. 31. 판, legalize-kr `fcedac60a58`): 제53조 제1항 본문은 각 호에 해당하는 경우를 대금청산일 원칙에서 명시적으로 뺀다. 규칙이 조문보다 넓다.
+- 알려짐: `docs/pit98/rules_notes.md`가 "`Timing`은 함수가 아니다. … 검토자가 걸러야 한다"고 적었다.
+- 고칠 방향: `payment` 생성자에 각 호(분명하지 않음, 청산 전 등기, 장기할부, 자기건설, 상속·증여 등)의 부정을 요구한다.
+- 기댄 증명: `Timing.payment`를 쓰는 증명 13건 + 부분 1건.
+
+시도했으나 안 나옴: 89누4130(`regCause`로 `Unlawful`), 94누14827(`regCause`로 `Lawful`). `regCause`의 `NewAct w c`가 후보일 `c`(1973, 1980년)를 1983년 이후로 요구해 그 방법으로는 막혔다.
+그 밖의 걸림 9건은 (마): `At w .b`는 "사건 `b`로 시기가 정해진다"는 약한 목표이고, 법원이 스스로 쓴 기준(2013두2037, 95누7475 등)도 걸린다. 2007두14107의 `At w .payment`는 위 반대 증명과 같은 원인이다.
+
+#### 재현: pit98 (2007두14107)
+
+`pit98.lean`:
+
+```lean
+import VerifiedJudgeKr.PIT.TransferDate.Cases.C2007Du14107
+open VJK.PIT.TransferDate
+
+/- 2007두14107. 법원: 처분(첫회 부불금일 1994.10.25.)이 맞다. 대장은 Lawful w 를 증명했다.
+   같은 전제에서 본문(대금청산일 1996.9.5.) 생성자로 Unlawful w 도 나온다. -/
+theorem opp_2007Du14107 (w : World) (hf : Cases.C2007Du14107.I1.Findings w) :
+    Lawful w ∧ Unlawful w := by
+  refine ⟨Cases.C2007Du14107.I1.holding w hf, ?_⟩
+  have hn : NewAct w 19960905 :=
+    newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)
+  exact (Timing.payment 19960905 hn hf.f11).unlawful hf.f12 (by simp [Premise.Fits])
+
+#print axioms opp_2007Du14107
+```
+
+명령 `lake env lean pit98.lean` 의 출력 원문:
+
+```
+'opp_2007Du14107' depends on axioms: [propext]
+```
+
