@@ -54,6 +54,7 @@ structure World where
   serviceAbroad : Option Bool   -- 용역을 국외에서 제공했는가
   exporterDirect : Option Bool  -- 임가공 도급의 상대방이 내국물품을 외국으로 직접 반출하는 수출업자인가
   processingByCredit : Option Bool -- 임가공용역을 내국신용장에 의하여 공급했는가
+  invoiceIssueYear : Option Nat -- 그 공급의 세금계산서를 교부한 연도. 공급 연도로 짐작해 채우지 않는다
   -- 평가적 원시 술어(법원의 판단으로만 정해진다)
   exportConfirmed : Prop        -- 첨부서류 없이도 재화를 수출한 사실이 확인된다
   orderHarmRecognized : Prop    -- 부가가치세 징수질서를 해하는 특별한 사정이 인정된다
@@ -66,7 +67,7 @@ structure World where
 def World.base : World :=
   { supplyYear := none, decreeBefore := none, outbound := none, documentsSubmitted := none, localCredit := none,
     recipient := none, hasPE := none, directNotViaPE := none, payment := none, listed := none, creditWithinAmendDeadline := none, suppliedFrom20090326 := none, serviceAbroad := none,
-    exporterDirect := none, processingByCredit := none,
+    exporterDirect := none, processingByCredit := none, invoiceIssueYear := none,
     exportConfirmed := False, orderHarmRecognized := False, coreAbroad := False, quasiAgent := False,
     longNonTax := False, intentShown := False, generallyAccepted := False }
 
@@ -124,9 +125,11 @@ def GovSupply (w : World) : Prop :=
   w.recipient = some .foreignGov ∧
     (w.payment = some .fxBank ∨ (w.decreeBefore = none ∧ ∃ y, w.supplyYear = some y ∧ 1983 ≤ y))
 
-/-- 구 시행령 제26조 제1항 제2호의 직접 도급. [법리] 88누2182: 여기의 수출업자는 내국물품을 직접 반출하는 자다. -/
+/-- 구 시행령 제26조 제1항 제2호의 직접 도급. [법리] 88누2182: 여기의 수출업자는 내국물품을 직접 반출하는 자다.
+2001. 1. 1. 이후 교부하는 세금계산서부터는 세액을 별도로 적은 세금계산서를 낸 경우가 빠진다(대통령령 제17041호
+부칙 제4조 제7항). 그 기재 여부를 말할 필드가 없어, 교부 연도가 2000년 이전이라고 알려진 경우만 결론을 낸다. -/
 def DirectProcessing (w : World) : Prop :=
-  w.exporterDirect = some true ∧ (∀ y, w.supplyYear = some y → 2001 ≤ y → Undetermined "17041" w)
+  w.exporterDirect = some true ∧ ((∃ y, w.invoiceIssueYear = some y ∧ y < 2001) ∨ Undetermined "17041" w)
 
 def ProcessingService (w : World) : Prop := DirectProcessing w ∨ w.processingByCredit = some true
 
