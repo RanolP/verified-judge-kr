@@ -21,17 +21,14 @@ namespace I1
 
 법원의 결론: 원칙 위반이 아니다
 [s12] 원문: "이것만 가지고 위법하다고 할 수는 없다"
+
+**미증명** (other): [범위] s12의 "이것만 가지고 위법하다고 할 수는 없다"는 면세사업자 등록에 관한 것만을 본 중간 설시다. s13은 등록증을 받은 뒤 상당한 기간 안내·지도·독촉·부과처분이 없었다면 원고가 면세사업자라고 믿을 여지가 있다고 하고, s14는 국세청장 회신을 신뢰했다는 사정이 그와 같다면 처분이 신의성실의 원칙에 위배된다고 하며, s15·s16에서 원심을 파기환송했다. ¬ AuthorityBreach는 reliedActs를 등록 하나로 닫아야만 서는데 s13~s16의 사정을 넣으면 결론이 달라진다(반대 결론은 93누22517-2). 부분 증명도 두지 않는다. 견해표명이 없다는 명제 역시 같은 닫힘에 기댄다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "면세사업자용 사업자등록증을 교부한 것임을 알 수 있는" -/
   f1 : w.reliedActs = [.bizRegistration]
-
-theorem holding (w : World) (hf : Findings w) : ¬ AuthorityBreach w := by
-  exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
