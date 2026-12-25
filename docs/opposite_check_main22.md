@@ -359,3 +359,50 @@ theorem opp_86Nu486 (w : World) (hf : Cases.C86Nu486.I1.Findings w) : ¬ Deemed 
 'opp_86Nu486' depends on axioms: [propext]
 ```
 
+
+### acq10
+
+규칙 정의·생성자 43개 중 증명에 쓰여 시험 대상이 된 것 29개, 못 한 것 14개. 쟁점 59개(법원 결론 없음 4) 중 반대 목표를 시도한 쟁점 55개, 시도한 목표 1035개, 걸린 목표 4개, 대조군 21/22.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `AppraisalBarred`, `CostLawful`, `CostOmitted`, `DefaultBaseBarred`, `DefaultBaseOk`, `InstallmentBarred`, `NewBase`, `NewBaseBarred`, `NewBaseOk`, `NewCovered`, `NewRegime`, `NonCorp`, `ShareholderBarred`, `StdYearBarred`
+
+걸림 4건(`CostBarredOn w .change`)은 (마): 근거 하나가 아니라는 뜻이다.
+갈래 충돌(월드 증인): `ActualBaseOk`·`DefaultBaseBarred`는 제5항 괄호의 제외 사유(`Para5Excluded`)를 빼지 않아, 같은 world에서 `ActualBaseOk ∧ ActualBaseBarred`, `DefaultBaseOk ∧ DefaultBaseBarred`가 성립한다. 원인 (나), **이미 알려짐**(`docs/acq10/rules_notes.md` 29행·92행). 대장 사건(2013두11680, 2002두240)의 전제만으로는 `ActualBaseOk`가 안 나왔다. `ActualBaseOk`를 쓰는 증명 1건, `DefaultBaseBarred` 0건. 제5항 괄호 조문 원문은 이번에 다시 읽지 않았다.
+고칠 방향: 두 술어에 `¬ Para5Excluded w`(와 단순교환)를 요구한다.
+
+#### 재현: acq10 (갈래 충돌, 사건 아님)
+
+`acq10.lean`:
+
+```lean
+import VerifiedJudgeKr.LocalTax.AcqBase.Rules
+open VJK.LocalTax.AcqBase
+
+/- 2005년 증여 취득, 법인장부로 가격이 증명됨. 제5항 괄호(무상취득)의 제외 사유가 있다. -/
+def wd : World :=
+  { World.base with
+    lawBefore := some 9302, cause := some .gift, corpBooks := some true, booksProve := True
+    basis := some .reported, reportedAmt := some 200, standardAmt := some 100 }
+def wa : World := { wd with basis := some .actual }
+
+theorem defaultClash : DefaultBaseOk wd ∧ DefaultBaseBarred wd := by
+  have hp : Para5 wd := ⟨by simp [OldRegime, lawOff, wd], .corpBooks, by simp [GroundMet, lawOn, wd]⟩
+  refine ⟨⟨by simp [OldRegime, lawOff, wd], ⟨.reported, rfl, 200, 100, rfl, rfl, by decide⟩,
+    Or.inr (Or.inl (Or.inl ⟨by simp [lawOn, wd], Or.inl rfl⟩))⟩, Or.inl rfl, hp⟩
+
+theorem actualClash : ActualBaseOk wa ∧ ActualBaseBarred wa := by
+  have hp : Para5 wa := ⟨by simp [OldRegime, lawOff, wa, wd], .corpBooks, by simp [GroundMet, lawOn, wa, wd]⟩
+  refine ⟨⟨rfl, hp⟩, by simp [OldRegime, lawOff, wa, wd], rfl,
+    Or.inr (Or.inl (Or.inl ⟨by simp [lawOn, wa, wd], Or.inl rfl⟩))⟩
+
+#print axioms defaultClash
+#print axioms actualClash
+```
+
+명령 `lake env lean acq10.lean` 의 출력 원문:
+
+```
+'defaultClash' depends on axioms: [propext]
+'actualClash' depends on axioms: [propext]
+```
+
