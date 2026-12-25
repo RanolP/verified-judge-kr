@@ -1,19 +1,18 @@
 # 미증명 쟁점 검토: cit67·cit28·gift48
 
-판정은 에이전트의 것이고 사람 검토 전이다. 대상은 미증명 129건(cit67 50, cit28 63, gift48 16)으로, 부분 증명 10건을 포함한다. **전문을 못 본 쟁점이 67건 있다(아래 목록).** 대장 상태가 바뀐 미증명 쟁점도 없다.
+판정은 에이전트의 것이고 사람 검토 전이다. 대상은 미증명 129건(cit67 50, cit28 63, gift48 16)으로, 부분 증명 10건을 포함한다. 129건 모두 대장의 판결 원문 문장을 읽었다. 대장 상태가 바뀐 미증명 쟁점은 없다.
 
 ## 읽은 방식
 
 판결 원문은 대장의 `sentences`로 읽었다. 14자 이하 문장, 당사자 표시, 주문 머리 문장 일부는 뺐다. `lower_sources`의 하급심 판결은 이번에 전문을 다시 읽지 않았다.
 
-- 전문을 읽음 62건: no_facts 26건, vocab_gap 4건, other 7건, court_undetermined 25건.
-- **전문을 못 본 쟁점 67건**: rule_gap 66건과 2011두21447-1. 마감(13:10 KST)까지 분량을 다 읽지 못했다. 앞선 발췌 판독(긴 문장은 앞 170자와 뒤 110자, 문장이 많은 사건은 일부 문장만)만 했으므로, 표에서 `[전문 미독]`인 줄의 판정은 그 범위 안의 것이고 확정으로 읽으면 안 된다. 2011두21447-1은 s5~s102만 읽고 그 뒤 별개·반대·보충의견 부분은 읽지 않았다.
+- 두 번에 나눠 읽었다. 첫 번째에 62건(no_facts 26, vocab_gap 4, other 7, court_undetermined 25), 두 번째에 나머지 67건(rule_gap 66건과 2011두21447-1)을 읽었다.
+- 두 번째 읽기에서는 반대 결론을 Lean으로 다시 시험하지 않았다. 원문의 사실과 지금 규칙을 읽고 판단했고, 아래 시험 결과는 첫 번째 것이다.
+- 두 번째 읽기 결과: 사유를 고친 것은 cit67 82누239-1 하나다. 반대 결론이 새로 증명되는 쟁점은 찾지 못했다.
 
-전문 미독 목록:
+## 사람 확인이 필요한 것
 
-- cit67 (23): 2001두403-1, 2002두1854-1, 2002두1854-2, 2002두9254-1, 2006두11620-3, 2006두187-1, 2007두11382-1, 2007두11382-2, 2007두20959-1, 2007두23323-1, 2009두2887-2, 2009두9307-1, 2010두7796-1, 2011두30205-1, 2016두57298-2, 82누229-1, 82누239-1, 82누339-1, 85누556-1, 86누897-1, 90누1472-1, 91누5303-1, 94누149-1
-- cit28 (36): 2000두4989-2, 2000두5968-1, 2002두11479-1, 2002두11479-2, 2002두4068-1, 2003두7651-1, 2005두9415-1, 2005두9552-1, 2006두1098-1, 2006두1647-1, 2007두18017-1, 2007두23309-2, 2007두5646-1, 2010두19294-1, 2011두16971-1, 2011두16971-2, 2014두44342-1, 2017두36045-1, 91누11643-2, 91누1950-1, 92누3854-1, 96누19215-1, 96누19215-2, 96누3906-4, 96누4886-1, 97누10154-1, 97누11812-2, 97누14163-1, 97누3736-2, 97누4036-1, 97누4036-2, 98두13102-1, 98두2539-1, 98두2539-2, 98두7916-1, 99두3379-1
-- gift48 (8): 2012두22706-1, 2025두30806-1, 91누9046-1, 92누17716-1, 96누10461-1, 96누3494-1, 96누7700-1, 2011두21447-1
+**cit67 82누239-1** (상태 변경 후보, 바꾸지 않음). s8의 인정사실 안에 "가공부채로 계상되어 있다가" 상계로 소멸했다는 구절이 있다. 이를 `nominalDebt`(평가적 원시 술어) 전제로 볼 수 있으면 `NominalDebtRetention`이 서서 법원 방향(사외유출 아님)이 증명될 수 있다. 장부 처리의 서술로 보면 지금처럼 미증명이다. Lean으로 시험하지는 않았다.
 
 ## 반대 결론 시험
 
@@ -95,63 +94,63 @@ cit28 2000두4989-2(`¬RealtyTarget`), 2007두23309-2·2011두16971-2·2013두20
 |---|---|---|---|---|
 | 2000두1416-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s19 | 전제 없음(시험 대상 아님) |
 | 2000두4873-1 | court_undetermined·부분 | 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13,s15 | 법원 결론 미정(반대 방향 없음); 양방향 모형 20개; 전제에서 따라 나옴: MainDealer |
-| 2000두4989-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s22~s24 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬RealtyTarget, JustifiedExcuse, ¬FreeShareExcluded |
-| 2000두5968-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9~s20 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 17개; 전제에서 따라 나옴: RealtyBody, ¬JustifiedExcuse, ¬DemolitionExempt, ¬MandatoryArea |
-| 2002두11479-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s15,s16 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
-| 2002두11479-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s18~s20 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: RealtyBody, ¬JustifiedExcuse, GraceOver |
-| 2002두4068-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 20개; 전제에서 따라 나옴: ¬NoClaim |
-| 2003두7651-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s16 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ProvisionalPayment, LendingLike |
+| 2000두4989-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s22~s24 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬RealtyTarget, JustifiedExcuse, ¬FreeShareExcluded |
+| 2000두5968-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s20 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 17개; 전제에서 따라 나옴: RealtyBody, ¬JustifiedExcuse, ¬DemolitionExempt, ¬MandatoryArea |
+| 2002두11479-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s15,s16 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
+| 2002두11479-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s18~s20 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: RealtyBody, ¬JustifiedExcuse, GraceOver |
+| 2002두4068-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 20개; 전제에서 따라 나옴: ¬NoClaim |
+| 2003두7651-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s16 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ProvisionalPayment, LendingLike |
 | 2004두8170-1 | no_facts·부분 | 유지. 사유·분류가 원문·규칙과 맞음 | s9 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬NoClaim, LendingLike |
 | 2005두1558-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s16,s17 | 법원 결론 미정(반대 방향 없음); 양방향 모형 21개 |
-| 2005두9415-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
-| 2005두9552-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s19~s21 | `¬ShareTarget` 증명 안 됨(`ShareTarget` 모형); 양방향 모형 20개; 전제에서 따라 나옴: CountedShare |
-| 2006두1098-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s24~s27 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
-| 2006두1647-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s21,s25 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
-| 2007두18017-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s25,s26 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
+| 2005두9415-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
+| 2005두9552-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s19~s21 | `¬ShareTarget` 증명 안 됨(`ShareTarget` 모형); 양방향 모형 20개; 전제에서 따라 나옴: CountedShare |
+| 2006두1098-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s24~s27 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
+| 2006두1647-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s21,s25 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
+| 2007두18017-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s25,s26 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
 | 2007두23309-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s30,s33 | 법원 결론 미정(반대 방향 없음); 양방향 모형 19개; 전제에서 따라 나옴: ¬NoClaim, LendingLike |
-| 2007두23309-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s29~s33 | `LoanTarget` 증명 안 됨(`¬LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬LoanTarget, ¬ProvisionalPayment, ¬LendingLike |
-| 2007두5646-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10~s13 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ProvisionalPayment, LendingLike |
-| 2010두19294-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10,s13,s19 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
-| 2011두16971-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s30,s34 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
-| 2011두16971-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s38~s46 | `LoanTarget` 증명 안 됨(`¬LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬LoanTarget, ¬ProvisionalPayment, ¬LendingLike |
+| 2007두23309-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s29~s33 | `LoanTarget` 증명 안 됨(`¬LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬LoanTarget, ¬ProvisionalPayment, ¬LendingLike |
+| 2007두5646-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10~s13 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ProvisionalPayment, LendingLike |
+| 2010두19294-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10,s13,s19 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
+| 2011두16971-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s30,s34 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬NoClaim, ProvisionalPayment, LendingLike |
+| 2011두16971-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s38~s46 | `LoanTarget` 증명 안 됨(`¬LoanTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: ¬LoanTarget, ¬ProvisionalPayment, ¬LendingLike |
 | 2012두27091-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s39,s42 | 법원 결론 미정(반대 방향 없음); 양방향 모형 20개; 전제에서 따라 나옴: ¬NoClaim |
 | 2013두20127-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s12~s19 | `LoanTarget` 증명 안 됨(`¬LoanTarget` 모형); 양방향 모형 17개; 전제에서 따라 나옴: ¬LoanTarget, ¬NoClaim, ¬ProvisionalPayment, ¬LendingLike |
-| 2014두44342-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s26~s36 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 21개 |
+| 2014두44342-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s26~s36 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 21개 |
 | 2016두51672-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s10,s14 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬Restricted, ¬JustifiedExcuse |
-| 2017두36045-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s38~s42 | `LoanTarget` 증명 안 됨(`¬LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬LoanTarget, NoClaim |
+| 2017두36045-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s38~s42 | `LoanTarget` 증명 안 됨(`¬LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬LoanTarget, NoClaim |
 | 85누933-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s17,s18 | 전제 없음(시험 대상 아님) |
 | 91누11643-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s54~s56 | 법원 결론 미정(반대 방향 없음); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
-| 91누11643-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s36~s51 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
-| 91누1950-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8,s9 (원심 사실은 대장 사유에 적힌 것만 봄) | 전제 없음(시험 대상 아님) |
+| 91누11643-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s36~s51 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
+| 91누1950-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s8,s9 (원심 사실은 대장 사유에 적힌 것만 봄) | 전제 없음(시험 대상 아님) |
 | 91누8302-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s7,s16 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬NoClaim, LendingLike |
 | 91누8302-2 | no_facts·부분 | 유지. 사유·분류가 원문·규칙과 맞음 | s7,s16 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬NoClaim, LendingLike |
-| 92누3854-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8~s10 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 21개 |
+| 92누3854-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s8~s10 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 21개 |
 | 94누2619-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s8~s11 | 전제 없음(시험 대상 아님) |
-| 96누19215-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10~s16 | 전제 없음(시험 대상 아님) |
-| 96누19215-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s30~s40 | 전제 없음(시험 대상 아님) |
+| 96누19215-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10~s16 | 전제 없음(시험 대상 아님) |
+| 96누19215-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s30~s40 | 전제 없음(시험 대상 아님) |
 | 96누3821-1 | no_facts·부분 | 유지. 사유·분류가 원문·규칙과 맞음 | s82 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: RealtyBody, GraceOver |
 | 96누3906-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s25 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 21개 |
 | 96누3906-2 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s26 | 전제 없음(시험 대상 아님) |
-| 96누3906-4 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10,s29 | 전제 없음(시험 대상 아님) |
-| 96누4886-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬RealtyTarget, MandatoryArea |
-| 97누10154-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s12~s15 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
-| 97누11812-2 | rule_gap | [전문 미독] 유지. 표시: fromSpecificLender 대응이 곧 다툼의 답이라는 사유. 수신자금 정의를 담으면 어휘 문제로도 볼 수 있음 | s12~s14 | `¬CountedBorrowing` 증명 안 됨(`CountedBorrowing` 모형); 양방향 모형 20개; 전제에서 따라 나옴: CountedBorrowing |
+| 96누3906-4 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10,s29 | 전제 없음(시험 대상 아님) |
+| 96누4886-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬RealtyTarget, MandatoryArea |
+| 97누10154-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s12~s15 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
+| 97누11812-2 | rule_gap | 유지. 표시: fromSpecificLender 대응이 곧 다툼의 답이라는 사유. 수신자금 정의를 담으면 어휘 문제로도 볼 수 있음 | s12~s14 | `¬CountedBorrowing` 증명 안 됨(`CountedBorrowing` 모형); 양방향 모형 20개; 전제에서 따라 나옴: CountedBorrowing |
 | 97누12068-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s13 | 전제 없음(시험 대상 아님) |
-| 97누14163-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9~s12 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: RealtyBody, GraceOver, ¬FreeShareExcluded |
+| 97누14163-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s12 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: RealtyBody, GraceOver, ¬FreeShareExcluded |
 | 97누14194-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s10~s13 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 21개 |
 | 97누18462-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s8~s10 | `¬LoanTarget` 증명 안 됨(`LoanTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬NoClaim, LendingLike |
 | 97누2641-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s11,s21 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
-| 97누3736-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s11,s12 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 21개 |
-| 97누4036-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8~s10 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
-| 97누4036-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s13,s14 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
-| 98두13102-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s15 | 전제 없음(시험 대상 아님) |
+| 97누3736-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s11,s12 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 21개 |
+| 97누4036-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s8~s10 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
+| 97누4036-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s13,s14 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
+| 98두13102-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s15 | 전제 없음(시험 대상 아님) |
 | 98두1482-1 | no_facts | 유지. 분류는 맞음. 대장 사유의 "판결문 전체에 없다"는 지나쳐 고침 | s9,s12,s13 | 전제 없음(시험 대상 아님) |
-| 98두2539-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10~s14 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
-| 98두2539-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9~s14 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
+| 98두2539-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10~s14 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
+| 98두2539-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s14 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
 | 98두6029-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s12~s15 | `RealtyTarget` 증명 안 됨(`¬RealtyTarget` 모형); 양방향 모형 21개 |
-| 98두7916-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10~s17 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: RealtyBody, ¬JustifiedExcuse, ¬DemolitionExempt |
+| 98두7916-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10~s17 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 18개; 전제에서 따라 나옴: RealtyBody, ¬JustifiedExcuse, ¬DemolitionExempt |
 | 99두11738-2 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s14,s15 | 전제 없음(시험 대상 아님) |
-| 99두3379-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9,s10,s12 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
+| 99두3379-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9,s10,s12 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
 | 99두4006-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s20 | `¬RealtyTarget` 증명 안 됨(`RealtyTarget` 모형); 양방향 모형 19개; 전제에서 따라 나옴: ¬JustifiedExcuse, ¬DemolitionExempt |
 | 99두4310-1 | no_facts | 유지. 분류는 맞음. 대장 사유의 "판결문 전체에 없다"는 지나쳐 고침 | s14,s22,s27 | 전제 없음(시험 대상 아님) |
 | 99두4310-3 | no_facts | 유지. 분류는 맞음. 대장 사유의 "판결문 전체에 없다"는 지나쳐 고침 | s14,s27,s31,s32 | 전제 없음(시험 대상 아님) |
