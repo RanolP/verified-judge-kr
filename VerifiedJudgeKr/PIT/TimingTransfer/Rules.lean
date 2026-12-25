@@ -102,7 +102,12 @@ def InYear (w : World) (d : Date) : Prop := w.year = some (Date.year d)
 
 def OutYear (w : World) (d : Date) : Prop := ∃ y, w.year = some y ∧ Date.year d ≠ y
 
-/-- 조문·법리가 정하는 수입시기. -/
+/-- [법리 disputedClaim] 채권의 존부·범위를 둘러싼 명백히 부당하지 않은 분쟁이 소송으로 가서 판결이 확정되었다.
+이때 그 전의 날에는 권리가 확정되었다고 할 수 없다(96누2200, 91누8180, 87누407). -/
+def Disputed (w : World) : Prop := (∃ d, w.litigationFinal = some d) ∧ w.disputeReasonable
+
+/-- 조문·법리가 정하는 수입시기. 분쟁 채권 법리(`Disputed`)가 조문상 날짜를 배제하는 것은 판례로 확인한
+인적용역과 그 밖의 채권 갈래에만 두었다(`rules_notes.md`). -/
 inductive Ref (w : World) : Date → Prop
   /-- 법 제98조, 시행령 제162조①: 양도시기는 대금 청산일. -/
   | capitalPaid (d) (hi : w.item = .capital) (h : w.paid = some d) : Ref w d
@@ -140,13 +145,14 @@ inductive Ref (w : World) : Date → Prop
   -- 인적용역은 문언이 세 번 바뀌었다. 과세기간 대신 기준일 `d`로 판을 고른다(`rules_notes.md`).
   /-- 구 시행령 제57조④7호, 구 시행령 제48조 8호(1998년까지): 약정에 의한 대가 지급일.
   약정이 없을 때의 완료일은 `personalDone`이며 약정의 부존재는 요구하지 않는다. -/
-  | personalAgreed (d) (hi : w.item = .personal) (h : w.dueDate = some d) (hv : d < 19990101) : Ref w d
+  | personalAgreed (d) (hi : w.item = .personal) (h : w.dueDate = some d) (hv : d < 19990101)
+      (hn : ¬ Disputed w) : Ref w d
   /-- 시행령 제48조 8호(대통령령 제17825호, 2003부터): 지급받기로 한 날과 완료일 중 빠른 날이 지급일. -/
   | personalDue (d c) (hi : w.item = .personal) (h : w.dueDate = some d) (hc : w.completed = some c)
-      (hle : d ≤ c) (hv : 20030101 ≤ d) : Ref w d
+      (hle : d ≤ c) (hv : 20030101 ≤ d) (hn : ¬ Disputed w) : Ref w d
   /-- 완료일. 2002년까지는 그대로, 2003년부터는 지급받기로 한 날보다 이르다는 판단이 필요하다. -/
   | personalDone (d) (hi : w.item = .personal) (h : w.completed = some d)
-      (hf : d < 20030101 ∨ w.firstEvent d) : Ref w d
+      (hf : d < 20030101 ∨ w.firstEvent d) (hn : ¬ Disputed w) : Ref w d
   /-- 시행령 제49조①3호: 인정상여는 해당 사업연도 중 근로를 제공한 날. -/
   | deemedBonus (d) (hi : w.item = .deemedBonus) (h : w.worked = some d) : Ref w d
   /-- 시행령 제46조 4호: 의제배당은 주식 소각 등 결정일. -/
@@ -157,7 +163,7 @@ inductive Ref (w : World) : Date → Prop
   그 전의 과세기간은 [법리 penaltyConfirmed]. -/
   | penalty (d) (hi : w.item = .penalty) (h : w.breach = some d) : Ref w d
   /-- 법 제39조① 권리확정주의, [법리 exercisable]. -/
-  | claim (d) (hi : w.item = .claim) (h : w.claimDate = some d) (hb : ¬ w.legalBar) : Ref w d
+  | claim (d) (hi : w.item = .claim) (h : w.claimDate = some d) (hb : ¬ w.legalBar) (hn : ¬ Disputed w) : Ref w d
   /-- [법리 disputedClaim] 상당한 분쟁이 있는 채권은 판결이 확정된 때. -/
   | disputed (d) (h : w.litigationFinal = some d) (hr : w.disputeReasonable) : Ref w d
 
