@@ -34,12 +34,15 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "기계설계용역을 제공한" -/
   f3 : w.activity = .engineeringDesign
   /-- [s8] 원문: "원고가 1989.5.1.부터 남광엔지니어링이란 상호로" -/
-  f4 : ∃ d, w.supplyDate = some d ∧ d < 19990101
+  f4 : ∃ d, w.serviceStartDate = some d ∧ d < 19990101
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.suppliesMain = false → Exempt w := by
   intro h
-  have ht : IndividualTechService w := ⟨hf.f1, hf.f2, h, Or.inl hf.f3, hf.f4⟩
+  have hs : ∃ d, StartDate w = some d ∧ d < 19990101 := by
+    obtain ⟨d, hd, hl⟩ := hf.f4
+    exact ⟨d, by simp [StartDate, hd], hl⟩
+  have ht : IndividualTechService w := ⟨hf.f1, hf.f2, h, Or.inl hf.f3, hs⟩
   simp [Exempt, MainExempt, ht]
 
 #assert_no_extra_axioms partial_holding
@@ -50,7 +53,7 @@ def model : World :=
     supplierForm := some .individual
     orderedDirectly := true
     activity := .engineeringDesign
-    supplyDate := some 19890501 }
+    serviceStartDate := some 19890501 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

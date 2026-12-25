@@ -115,16 +115,22 @@
      "prop": "∃ d, w.supplyDate = some d ∧ d < 20020101",
      "src": "s7",
      "quote": "1991년 제1기분부터 1994년 제2기분까지 보험조사용역 매출액에 대한 부가가치세를 부과하고"
+    },
+    {
+     "name": "f4",
+     "prop": "∃ d, w.serviceStartDate = some d ∧ d < 20020101",
+     "src": "s7",
+     "quote": "1990년말경부터"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "coreInsurance"
    ],
-   "model": "activity := .insuranceInvestigation\nsupplyDate := some 19910101",
+   "model": "activity := .insuranceInvestigation\nsupplyDate := some 19910101\nserviceStartDate := some 19901231",
    "status": "proved",
    "goal": "¬ CoreFinance w ∧ ¬ Incidental w",
-   "proof": "have h : ¬ ∃ d, w.supplyDate = some d ∧ 20020101 ≤ d := by\n  obtain ⟨d, hd, hlt⟩ := hf.f3\n  rintro ⟨e, he, hle⟩\n  rw [hd] at he; cases he\n  exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)\nsimp [CoreFinance, Incidental, hf.f1, hf.f2, h]",
+   "proof": "have h : ¬ ∃ d, StartDate w = some d ∧ 20020101 ≤ d := by\n  obtain ⟨d, hd, hlt⟩ := hf.f4\n  rintro ⟨e, he, hle⟩\n  simp [StartDate, hd] at he\n  subst he\n  exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)\nsimp [CoreFinance, Incidental, hf.f1, hf.f2, h]",
    "same_case_doctrine": [
     "coreInsurance"
    ]

@@ -34,10 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "위 한국전력공사에 기술용역을 제공하고" -/
   f3 : w.activity = .technicalService
   /-- [s9] 원문: "1982.7.20. 과학기술처장관의 기술도입승인을 얻어 그해 12.1.부터" -/
-  f4 : ∃ d, w.supplyDate = some d ∧ d < 19990101
+  f4 : ∃ d, w.serviceStartDate = some d ∧ d < 19990101
 
 theorem holding (w : World) (hf : Findings w) : Exempt w := by
-  have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2, hf.f4⟩
+  have hs : ∃ d, StartDate w = some d ∧ d < 19990101 := by
+    obtain ⟨d, hd, hl⟩ := hf.f4
+    exact ⟨d, by simp [StartDate, hd], hl⟩
+  have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2, hs⟩
   simp [Exempt, MainExempt, h]
 
 #assert_no_extra_axioms holding
@@ -48,7 +51,7 @@ def model : World :=
     foreignTechCorporation := true
     scienceMinisterApproval := true
     activity := .technicalService
-    supplyDate := some 19821201 }
+    serviceStartDate := some 19821201 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

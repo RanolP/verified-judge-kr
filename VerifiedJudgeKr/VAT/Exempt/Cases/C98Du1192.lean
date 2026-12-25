@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: coreInsurance
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "'보험업'의 관련업무에 불과한 조사업무를 주된 사업으로 하는 원고" -/
   f1 : w.activity = .insuranceInvestigation
@@ -33,12 +33,15 @@ structure Findings (w : World) : Prop where
   f2 : w.suppliesMain = false
   /-- [s7] 원문: "1991년 제1기분부터 1994년 제2기분까지 보험조사용역 매출액에 대한 부가가치세를 부과하고" -/
   f3 : ∃ d, w.supplyDate = some d ∧ d < 20020101
+  /-- [s7] 원문: "1990년말경부터" -/
+  f4 : ∃ d, w.serviceStartDate = some d ∧ d < 20020101
 
 theorem holding (w : World) (hf : Findings w) : ¬ CoreFinance w ∧ ¬ Incidental w := by
-  have h : ¬ ∃ d, w.supplyDate = some d ∧ 20020101 ≤ d := by
-    obtain ⟨d, hd, hlt⟩ := hf.f3
+  have h : ¬ ∃ d, StartDate w = some d ∧ 20020101 ≤ d := by
+    obtain ⟨d, hd, hlt⟩ := hf.f4
     rintro ⟨e, he, hle⟩
-    rw [hd] at he; cases he
+    simp [StartDate, hd] at he
+    subst he
     exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)
   simp [CoreFinance, Incidental, hf.f1, hf.f2, h]
 
@@ -48,10 +51,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ CoreFinance w ∧ ¬ Incident
 def model : World :=
   { World.base with
     activity := .insuranceInvestigation
-    supplyDate := some 19910101 }
+    supplyDate := some 19910101
+    serviceStartDate := some 19901231 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -136,9 +136,9 @@
     "coreInsurance"
    ],
    "unproved_kind": "no_facts",
-   "unproved_reason": "빠진 사실: 공급일. 대통령령 제17460호(2002. 1. 1. 이후 공급분)부터 보험조사용역은 보험업에 들어, 공급이 그 전이라는 문장이 있어야 본래의 금융·보험업이 아니라고 할 수 있다. 판결문 본문에는 과세기간이 없고 참조조문 표시(meta)만 1998. 12. 개정 전 법령을 가리킨다.",
+   "unproved_reason": "빠진 사실: 공급일. 대통령령 제17460호(2002. 1. 1. 이후 제공이 개시되는 분)부터 보험회사에 제공하는 보험조사용역은 보험업에 들어, 제공 개시나 공급이 그 전이라는 문장이 있어야 본래의 금융·보험업이 아니라고 할 수 있다. 판결문 본문에는 과세기간이 없고 참조조문 표시(meta)만 1998. 12. 개정 전 법령을 가리킨다.",
    "partial": {
-    "goal": "(¬ ∃ d, w.supplyDate = some d ∧ 20020101 ≤ d) → ¬ CoreFinance w ∧ ¬ Incidental w",
+    "goal": "(¬ ∃ d, StartDate w = some d ∧ 20020101 ≤ d) → ¬ CoreFinance w ∧ ¬ Incidental w",
     "proof": "intro h\nsimp [CoreFinance, Incidental, hf.f1, hf.f2, h]"
    }
   }

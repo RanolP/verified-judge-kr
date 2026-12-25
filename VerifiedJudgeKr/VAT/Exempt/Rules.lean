@@ -301,8 +301,23 @@ structure World where
   wasteLicensed : Option Bool := none
   /-- 이 공급이 딸렸다고 하는 주된 재화·용역의 공급이 무엇인지. `none`은 판결문에 없음. -/
   mainActivity : Option Activity := none
+  /-- 그 용역의 제공을 개시한 날(또는 그 무렵). `none`은 판결문에 없음. -/
+  serviceStartDate : Option Date := none
+  /-- 그 용역을 보험회사에 제공하였다. `none`은 판결문에 없음. -/
+  providedToInsurer : Option Bool := none
+  /-- 공급자가 근로자를 고용하였다. `none`은 판결문에 없음. -/
+  employsWorkers : Option Bool := none
 
 def World.base : World := {}
+
+/-! ## 적용례의 기준일 -/
+
+/-- 부칙이 "용역의 제공이 개시되는 분"부터 적용하는 개정의 기준일. 개시일이 판결에 있으면 개시일,
+없으면 공급일로 가른다(대통령령 제15973호 부칙 제4조, 제17460호 부칙 제3조 제4항). -/
+def StartDate (w : World) : Option Date :=
+  match w.serviceStartDate with
+  | some d => some d
+  | none => w.supplyDate
 
 /-! ## 법 제12조 제1항 제6호: 여객운송용역 -/
 
@@ -316,12 +331,13 @@ def TransportExempt (w : World) : Prop := w.activity = .passengerTransport ∧ �
 /-! ## 법 제12조 제1항 제10호: 금융·보험용역 -/
 
 /-- [법리] 면세 금융·보험업은 본질적 요소가 있는 본래의 업무를 말한다. 조사 같은 관련 업무는 들지 않는다.
-다만 대통령령 제17460호(2002. 1. 1. 이후 공급분)부터 보험조사·보고용역은 보험업에 든다.
-같은 개정의 손해사정·보험계리용역은 옮기지 않았다. -/
+다만 대통령령 제17460호(2002. 1. 1. 이후 제공이 개시되는 분)부터 보험회사에 제공하는 보험조사·보고용역은
+보험업에 든다. 같은 개정의 손해사정·보험계리용역은 옮기지 않았다. -/
 def CoreFinance (w : World) : Prop :=
   w.activity = .insuranceUnderwriting ∨ w.activity = .coreBanking ∨
     w.activity = .housingFundLotteryIssue ∨ -- [법리 2003두13632] 스스로 주체가 된 주택복권 발행
-    (w.activity = .insuranceInvestigation ∧ ∃ d, w.supplyDate = some d ∧ 20020101 ≤ d)
+    (w.activity = .insuranceInvestigation ∧ w.providedToInsurer = some true ∧
+      ∃ d, StartDate w = some d ∧ 20020101 ≤ d)
 
 /-! ## 법 제12조 제1항 제15호: 도서관 등 입장 -/
 
@@ -353,10 +369,18 @@ def OccasionalService (w : World) : Prop :=
   w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.payPerResult = true ∧
     w.usesPhysicalFacilities = false ∧ ¬ (∃ d, w.supplyDate = some d ∧ 19910101 ≤ d)
 
+/-- 대통령령 제17460호가 다시 넣은 시행령 제35조 제1호 (타)목(2004년부터 (파)목): 개인이 물적시설 없이
+근로자를 고용하지 아니하고 독립적으로 일의 성과에 따라 수당 또는 이와 유사한 성질의 대가를 받는 용역.
+2002. 1. 1. 이후 제공이 개시되는 분(부칙 제3조 제4항). -/
+def PerformancePayService (w : World) : Prop :=
+  w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.usesPhysicalFacilities = false ∧
+    w.employsWorkers = some false ∧ w.payPerResult = true ∧ ∃ d, StartDate w = some d ∧ 20020101 ≤ d
+
 def PersonalService (w : World) : Prop :=
   (w.supplierForm = some .individual ∧ w.activity = .copyrightRoyalty) ∨
   w.activity = .academicResearch ∨
-  OccasionalService w
+  OccasionalService w ∨
+  PerformancePayService w
 
 /-! ## 법 제12조 제1항 제4호: 의료보건용역 -/
 
@@ -460,17 +484,17 @@ def QuasiLoanInterestExempt (w : World) : Prop :=
 /-- 구 기술용역육성법의 기술용역(고도의 과학기술을 응용한 검사 등)만 옮겼다. 공급자가 외국법인이어도 된다.
 
 제2호 (다)목과 제1호 (다)목의 설계·기술용역은 대통령령 제15973호로 삭제되었다. 같은 영 부칙 제4조에 따라
-1999. 1. 1. 이후 제공이 개시되는 분부터 과세다. 아래 네 규칙은 그 전에 공급(제공 개시)한 것이 알려진
+1999. 1. 1. 이후 제공이 개시되는 분부터 과세다. 아래 네 규칙은 개시일(`StartDate`)이 그 전인 것이 알려진
 경우만 담는다. -/
 def TechServiceExempt (w : World) : Prop :=
-  w.activity = .facilityInspection ∧ w.highTechApplied ∧ ∃ d, w.supplyDate = some d ∧ d < 19990101
+  w.activity = .facilityInspection ∧ w.highTechApplied ∧ ∃ d, StartDate w = some d ∧ d < 19990101
 
 /-! ## 시행령 제35조 제2호 (다)목: 외국 기술사업자 -/
 
 /-- [법리 89누4123] 과학기술처장관의 승인을 얻은 외국단체도 기술사업 또는 유사한 업을 영위하는 자다. -/
 def ForeignTechExempt (w : World) : Prop :=
   w.activity = .technicalService ∧ w.foreignTechCorporation = true ∧ w.scienceMinisterApproval = true ∧
-    ∃ d, w.supplyDate = some d ∧ d < 19990101
+    ∃ d, StartDate w = some d ∧ d < 19990101
 
 /-! ## 법 제12조 제1항 제18호: 국가 등에 무상으로 공급하는 재화·용역 -/
 
@@ -501,13 +525,13 @@ def HousingExempt (w : World) : Prop := w.activity = .buildingLease ∧ w.actual
 def IndividualTechService (w : World) : Prop :=
   w.supplierForm = some .individual ∧ w.orderedDirectly = true ∧ w.suppliesMain = false ∧
     (w.activity = .engineeringDesign ∨ (w.activity = .technicalService ∧ w.highTechApplied)) ∧
-    ∃ d, w.supplyDate = some d ∧ d < 19990101
+    ∃ d, StartDate w = some d ∧ d < 19990101
 
 /-- 기술사업·설계제도사업 등. [법리 95누7376, 98두2119] 기술사·건축사 또는 동급 이상의 자격이 있어야 하고,
 [법리 98두2713] 과세사업에 부수되지 않아야 한다. -/
 def QualifiedTechBusiness (w : World) : Prop :=
   (w.activity = .engineeringDesign ∨ w.activity = .technicalService) ∧
-    w.technicalQualification = some true ∧ ¬ Incidental w ∧ ∃ d, w.supplyDate = some d ∧ d < 19990101
+    w.technicalQualification = some true ∧ ¬ Incidental w ∧ ∃ d, StartDate w = some d ∧ d < 19990101
 
 /-! ## 법 제12조 제1항 제7호: 방송 (광고 제외) -/
 
@@ -524,9 +548,10 @@ def DonatedImportExempt (w : World) : Prop :=
 /-- 제1항 각 호 가운데 옮긴 것. -/
 def MainExempt (w : World) : Prop := DonatedImportExempt w ∨ BroadcastExempt w ∨ QualifiedTechBusiness w ∨ IndividualTechService w ∨ HousingExempt w ∨ LandExempt w ∨ GratisToStateExempt w ∨ ForeignTechExempt w ∨ TechServiceExempt w ∨ QuasiLoanInterestExempt w ∨ BrinedFoodExempt w ∨ PublicPhoneExempt w ∨ ListedGovAgent w ∨ PublicOrgExempt w ∨ BookExempt w ∨ FoodExempt w ∨ FuneralExempt w ∨ AgentBodyExempt w ∨ GovernmentSupply w ∨ LeaseFinance w ∨ EducationExempt w ∨ MedicalExempt w ∨ PersonalService w ∨ LotterySupply w ∨ TransportExempt w ∨ CoreFinance w ∨ WasteExempt w
 
-/-- 부수 재화·용역으로서의 면세. 면세 여부는 이 공급이 아니라 주된 공급(`mainActivity`)을 본다. -/
+/-- 부수 재화·용역으로서의 면세. 면세 여부는 이 공급이 아니라 주된 공급(`mainActivity`)을 본다.
+부수성 규정은 공급에 관한 것이라 재화의 수입은 뺀다. -/
 def IncidentalExempt (w : World) : Prop :=
-  Incidental w ∧ ∃ a, w.mainActivity = some a ∧ MainExempt { w with activity := a }
+  w.activity ≠ .goodsImport ∧ Incidental w ∧ ∃ a, w.mainActivity = some a ∧ MainExempt { w with activity := a }
 
 def Exempt (w : World) : Prop := MainExempt w ∨ IncidentalExempt w
 
