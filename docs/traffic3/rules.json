@@ -51,6 +51,7 @@
   "seriousInjury",
   "directCause",
   "signalViolated",
+  "signalForPath",
   "prohibitive",
   "unavoidable",
   "overtakingViolated",

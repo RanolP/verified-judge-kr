@@ -181,15 +181,23 @@
      "note": "원심이 인정한 사실이다. 정지신호가 적색 등화임은 s18('이미 적색신호이어서')에서, 직진임은 s8·s9('서구청 방면에서 농성지하도 방면으로 진행')에서 알 수 있다. 원심은 이 사실을 인정하고도 그 신호기가 교차로 통행을 지시하지 않는다고 보았고, 대법원은 그 법적 평가만 배척했다. 다만 대법원은 s18에서 '…한 것이라면'이라는 가정형으로 적고 파기환송했다. 검토자가 볼 것."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s17",
+     "quote": "이 사건 교차로를 통과하는 모든 차량들에 관한 지시를 표시하는 신호기라고 보지 않을 수 없다",
+     "prop": "w.signalForPath",
+     "note": "원심은 횡단보도 보행자 보호용 신호기일 뿐이라고 보아 신호위반을 부정했고 대법원이 배척했다. 이 사건에서 다툰 점이다."
+    }
+   ],
    "goal": "AnyClauseAct w",
    "doctrines_used": [
     "red_light"
    ],
    "status": "proved",
-   "proof": "exact ⟨.signal, Or.inr hf.f5⟩",
-   "model": "raised := some [.clause .signal]\nranRed := true",
-   "note": "대법원이 판단한 것은 횡단보도 위의 차량신호기가 교차로를 통과하는 차량에 대한 지시도 표시한다는 점(s17)과 그래서 신호위반 사고라는 점(s19)이다. 신호위반이 사고의 직접 원인이라는 판단을 따로 말한 구절이 없고(s18은 가정형, s19는 결론 문장 자체), 결론 문장에서 directCause를 떼어 받으면 결론을 되풀이하게 되므로 Excluded3는 증명하지 않고 행위 요건(AnyClauseAct)만 증명했다. 증명은 원자 사실 ranRed만 쓴다(평가 술어 signalViolated는 쓰지 않았다).",
+   "proof": "exact ⟨.signal, Or.inr ⟨hf.f5, ha.a1⟩⟩",
+   "model": "raised := some [.clause .signal]\nranRed := true\nsignalForPath := True",
+   "note": "대법원이 판단한 것은 횡단보도 위의 차량신호기가 교차로를 통과하는 차량에 대한 지시도 표시한다는 점(s17)과 그래서 신호위반 사고라는 점(s19)이다. 신호위반이 사고의 직접 원인이라는 판단을 따로 말한 구절이 없고(s18은 가정형, s19는 결론 문장 자체), 결론 문장에서 directCause를 떼어 받으면 결론을 되풀이하게 되므로 Excluded3는 증명하지 않고 행위 요건(AnyClauseAct)만 증명했다. 증명은 원자 사실 ranRed와 그 신호기의 지시 대상에 관한 판단 a1을 쓴다(평가 술어 signalViolated는 쓰지 않았다).",
    "same_case_doctrine": []
   }
  ]
