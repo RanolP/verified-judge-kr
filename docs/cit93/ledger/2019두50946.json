@@ -300,12 +300,6 @@
    "court_conclusion": "unlawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "m1",
-     "quote": "법률 제13555호로 개정되기 전의 것",
-     "prop": "w.lawBefore = some 13555"
-    },
-    {
      "name": "f2",
      "src": "s33",
      "quote": "국내 미등록 특허권에 대한 사용료",
@@ -313,8 +307,8 @@
     },
     {
      "name": "f3",
-     "src": "s9",
-     "quote": "법률에 따라 설립된 미국법인",
+     "src": "s33",
+     "quote": "한미조세협약의 해석",
      "prop": "w.claimed = some .us"
     },
     {
@@ -334,14 +328,14 @@
    "doctrines_used": [
     "territorial_patent"
    ],
-   "model": "lawBefore := some 13555\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
+   "model": "patentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s33",
     "quote": "판단한 것은 정당하고"
    },
    "status": "proved",
    "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, hf.f1]",
+   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3]",
    "note": "종전 법리(.territorial)로 증명했고 2021두59908이 이 해석을 바꾸었다.",
    "same_case_doctrine": [
     "territorial_patent"
@@ -369,8 +363,8 @@
     "quote": "법인세법상 기타소득에 관한 법리를 오해한 잘못이 없다"
    },
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "과세관청은 국내 미등록 특허 사용대가가 구 법 제93조 제10호 (차)목의 기타소득이라고 주장했고, 법원은 8호 사용료소득에 해당함이 명백하다며 배척했다. 규칙에는 (차)목과 소득구분 사이의 우선순위가 없다.",
+   "unproved_kind": "other",
+   "unproved_reason": "규칙의 `.other`는 (차)목 요건(앞선 호에 들지 않음 ∧ (국내 관련 경제적 이익 ∨ 시행령 유사 소득))을 요구한다. 법원이 배척한 근거는 '8호 사용료소득에 해당함이 명백'과 '기타소득 요건의 증거 없음'이다. 앞의 것을 `inEarlierItem`으로 받으면 다툰 소득 구분을 전제로 받는 것이고, 뒤의 것은 반대 사실로 바꿀 수 없어 증명하지 않는다.",
    "same_case_doctrine": []
   }
  ]

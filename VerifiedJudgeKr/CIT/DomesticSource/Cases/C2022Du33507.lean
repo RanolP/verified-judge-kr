@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "미국법인에 위 금원(이하 ‘이 사건 소득’이라 한다)을 지급하면서" -/
+  /-- [s10] 원문: "미국법인에 위 금원(이하 ‘이 사건 소득’이라 한다)을 지급하면서 같은 해 10. 10. 피고에게 이에 대한 원천징수분 법인세를 납부하였다" -/
   f1 : w.taxedAs = .recipient
   /-- [s10] 원문: "미국 법률에 따라 설립된" -/
   f2 : w.usCorporation = true
@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.claimed = some .us
   /-- [s10] 원문: "상표(이하 ‘이 사건 상표’라 한다)를 미화 210만 달러에 양수" -/
   f5 : w.trademarkSold = true
-  /-- [m1] 원문: "제14조" -/
+  /-- [s26] 원문: "미국법인이 이 사건 상표를 매각함으로써 얻은 소득" -/
   f7 : w.asserted = .intangibleSale
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/

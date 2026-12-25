@@ -32,6 +32,8 @@
  },
  "whole_text_fields": [],
  "evaluative": [
+  "valueIncreaseCause",
+  "valueIncreaseOtherReqs",
   "sellerUnderwriter",
   "outsideSpecificCorp",
   "issuedBelowValue",
@@ -69,6 +71,7 @@
   "VoidDecree",
   "DecreeOk",
   "DeemedDecreeOk",
+  "ValueIncreaseOk",
   "Lawful"
  ],
  "doctrines": {

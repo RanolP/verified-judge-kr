@@ -140,6 +140,11 @@ structure World where
   /-- 과세 근거가 법 제40조 제1항 제2호 (다)목(최대주주의 특수관계인인 비주주의 인수)을 준용한 것이다. -/
   cbItemDa : Bool := false
   -- 평가적 원시 술어
+  /-- [평가] 재산가치증가사유(구 법 제42조 제4항: 개발사업의 시행, 형질변경, 공유물 분할, 사업의 인허가, 상장·합병 등
+  시행령이 정하는 사유 또는 그와 유사한 것)가 있다. -/
+  valueIncreaseCause : Prop := False
+  /-- [평가] 제42조 제4항의 나머지 요건(대상자, 재산 취득 사유, 취득일부터 5년 이내, 기준 이상의 이익)을 갖추었다. -/
+  valueIncreaseOtherReqs : Prop := False
   /-- [평가] 신주인수권 등을 판 자가 증권거래법·자본시장법의 '인수인'이다. -/
   sellerUnderwriter : Prop := False
   /-- [평가] 결손금이 없거나, 있더라도 주주가 얻은 이익이 특정법인 과세대상에 이르지 않는다. -/
@@ -300,6 +305,10 @@ def DecreeOk (w : World) : Prop :=
 def DeemedDecreeOk (w : World) : Prop :=
   w.basis = some .specificCorpDeemed → ∀ d, w.giftDate = some d → 20160205 ≤ d
 
+/-- 구 법 제42조 제4항: 재산가치 증가 이익의 과세는 재산가치증가사유와 그 밖의 요건을 요구한다. -/
+def ValueIncreaseOk (w : World) : Prop :=
+  w.basis = some .valueIncrease → w.valueIncreaseCause ∧ w.valueIncreaseOtherReqs
+
 /-- 그 규정을 근거로 한 과세가 적법하다. -/
 structure Lawful (w : World) : Prop where
   calcOk : CalcOk w
@@ -318,5 +327,6 @@ structure Lawful (w : World) : Prop where
   listingOrigin : ListingOriginOk w
   mergerThreshold : MergerThresholdOk w
   serviceValuation : ServiceValuationOk w
+  valueIncrease : ValueIncreaseOk w
 
 end VJK.Gift.CapitalDeal
