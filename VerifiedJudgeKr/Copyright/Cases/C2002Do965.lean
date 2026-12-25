@@ -74,7 +74,7 @@ structure Assessments (w : World) : Prop where
   /-- [s43] 원문: "단순한 직육면체 모양의 랙(Rack)이라는 장치를 통상적인 방법으로 간략하게 도시한 것" -/
   a1 : w.restCommonplace
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .reproduction := by
   exact .noWork (.priorAndCommonplace hf.f2 ha.a1)
 
 #assert_no_extra_axioms holding
@@ -116,7 +116,7 @@ structure Assessments (w : World) : Prop where
   /-- [s56] 원문: "일반적인 도면 작성방법에 따라 작성된 것으로서" -/
   a1 : w.restCommonplace
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .reproduction := by
   exact .noWork (.priorAndCommonplace hf.f1 ha.a1)
 
 #assert_no_extra_axioms holding

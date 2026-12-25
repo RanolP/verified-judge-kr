@@ -39,7 +39,7 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "원고의 저작물인" -/
   a2 : w.holderUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .broadcast := by
   exact ⟨.undisputed ha.a1, .undisputed ha.a2, .internetBroadcast hf.f1, .noLicense hf.f2⟩
 
 #assert_no_extra_axioms holding

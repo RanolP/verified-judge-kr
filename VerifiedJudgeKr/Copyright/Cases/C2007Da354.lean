@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.copiedCoreVerbatim
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (ha : Assessments w) : Uses w := by
+theorem partial_holding (w : World) (ha : Assessments w) : Uses w .reproduction := by
   exact .verbatim ha.a1
 
 #assert_no_extra_axioms partial_holding

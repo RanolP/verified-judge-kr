@@ -103,7 +103,7 @@ structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "링크의 직접적인 행위 주체가 아니라 인터넷 이용자들이 개인 블로그 등에 걸어 놓은 링크의 대상 사이트의 운영자의 지위에 있을 뿐" -/
   a1 : w.onlyTargetOfUserLinks
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w .link := by
   exact .noUse (.linkTarget ha.a1)
 
 #assert_no_extra_axioms holding

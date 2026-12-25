@@ -245,12 +245,20 @@
    ],
    "model": "holderLicense := False\nproducerLicenseOnly := True\ncopiedAndDistributed := True\nspecialGrantRecognized := False\nholderUndisputed := True\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w",
-   "proof": "exact ⟨.undisputed ha.a3, .undisputed ha.a2, .copyDistribute hf.f3, .producerOnlyNoSpecial hf.f2 ha.a1 hf.f1⟩",
+   "goal": "Infringes w .reproduction ∧ Infringes w .distribution",
+   "proof": "exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .copied hf.f3, .producerOnlyNoSpecial hf.f2 ha.a1 hf.f1 (Or.inl rfl)⟩, ⟨.undisputed ha.a3, .undisputed ha.a2, .distributed hf.f3, .producerOnlyNoSpecial hf.f2 ha.a1 hf.f1 (Or.inr rfl)⟩⟩",
    "doctrines_used": [
     "producer_scope"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s20",
+    "quote": "편집음반’ 및 ‘순애보 편집음반’을 제작·판매한 것"
+   }
   }
  ]
 }

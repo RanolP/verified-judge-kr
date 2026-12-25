@@ -114,14 +114,21 @@
    ],
    "model": "sentByInternetBroadcast := True\nholderLicense := False\nworkUndisputed := True\nholderUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w",
+   "goal": "Infringes w .broadcast",
    "proof": "exact ⟨.undisputed ha.a1, .undisputed ha.a2, .internetBroadcast hf.f1, .noLicense hf.f2⟩",
    "doctrines_used": [
     "net_broadcast"
    ],
    "same_case_doctrine": [
     "net_broadcast"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "broadcast"
+    ],
+    "src": "s8",
+    "quote": "녹화하여 이를 인터넷방송으로 송신"
+   }
   }
  ]
 }

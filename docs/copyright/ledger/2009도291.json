@@ -151,15 +151,23 @@
    ],
    "model": "contentIsObjectiveFacts := True\nrestCommonplace := True",
    "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .noWork (.factsInCommonForm ha.a2 ha.a1)",
+   "goal": "NotInfringes w .reproduction ∧ NotInfringes w .distribution",
+   "proof": "exact ⟨.noWork (.factsInCommonForm ha.a2 ha.a1), .noWork (.factsInCommonForm ha.a2 ha.a1)⟩",
    "doctrines_used": [
     "facts_not_protected"
    ],
    "note": "결론은 \"이 부분은 대비대상이 아니다\"이다. 책자 전체의 침해 여부는 쟁점 2·3과 함께 정해진다.",
    "same_case_doctrine": [
     "facts_not_protected"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s11",
+    "quote": "피고인 1이 발행한"
+   }
   },
   {
    "id": "2009도291-2",
@@ -176,7 +184,15 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "주관적 묘사 부분의 실질적 유사성이 다툼이다. 통상적 표현을 빼면 남는 유사 어휘의 \"비중이 미미 … 감지된다고 보기는 어렵다\"는 결론 판단뿐이다. 빠진 사실: 남는 어휘의 구체 내용과 그것이 통상적 표현인지.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s11",
+    "quote": "피고인 1이 발행한"
+   }
   },
   {
    "id": "2009도291-3",
@@ -206,12 +222,20 @@
    ],
    "model": "sharedPartsCommonplace := True\ndistinctivePartsDiffer := True",
    "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)",
+   "goal": "NotInfringes w .reproduction ∧ NotInfringes w .distribution",
+   "proof": "exact ⟨.notSimilar (.onlyCommonShared ha.a1 ha.a2), .notSimilar (.onlyCommonShared ha.a1 ha.a2)⟩",
    "doctrines_used": [
     "compare_creative_only"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s11",
+    "quote": "피고인 1이 발행한"
+   }
   }
  ]
 }

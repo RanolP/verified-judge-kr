@@ -321,10 +321,17 @@
    ],
    "model": "translatedFromSource := True\nholderLicense := False\nworkUndisputed := True\nholderUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w",
+   "goal": "Infringes w .derivativeWork",
    "proof": "exact ⟨.undisputed ha.a1, .undisputed ha.a2, .translatedSource hf.f1, .noLicense hf.f2⟩",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s17",
+    "quote": "개작권 침해"
+   }
   },
   {
    "id": "2009다52304-3",
@@ -341,7 +348,15 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "Bancs 자체의 복제·배포 금지청구다. \"개작물을 이용하여 작성했을 뿐 Bancs를 복제하여 작성한 것이 아닌 이상\"이 곧 결론이고, 개작물을 이용한 작성이 원프로그램의 복제가 아니라는 일반 법리가 판결문에 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s30",
+    "quote": "Bancs 자체를 복제·배포"
+   }
   },
   {
    "id": "2009다52304-4",
@@ -358,7 +373,11 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "배타적발행권 설정 여부는 계약 해석이고, 영업권·채권 침해의 위법성은 여러 사정을 종합하는 불법행위 판단이다. 이를 담는 저작권 규칙이 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

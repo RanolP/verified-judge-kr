@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "인터넷 주소(URL) 및 하이퍼텍스트 태그 등의 정보를 제공" -/
   f1 : w.providedLinkOnly
 
-theorem holding (w : World) (hf : Findings w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) : NotInfringes w .link := by
   exact .noUse (.link hf.f1)
 
 #assert_no_extra_axioms holding

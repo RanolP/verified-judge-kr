@@ -37,7 +37,7 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "프로그램저작권자인 원고 티씨에스 파이낸셜 솔루션즈 오스트레일리아 피티와이 엘티디" -/
   a2 : w.holderUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .derivativeWork := by
   exact ⟨.undisputed ha.a1, .undisputed ha.a2, .translatedSource hf.f1, .noLicense hf.f2⟩
 
 #assert_no_extra_axioms holding

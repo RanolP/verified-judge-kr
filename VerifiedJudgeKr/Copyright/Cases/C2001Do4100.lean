@@ -39,7 +39,7 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "사단법인 한국음악저작권협회가 관리하는 대중가요" -/
   a1 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w .performance := by
   exact ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1⟩
 
 #assert_no_extra_axioms holding
@@ -84,7 +84,7 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "사단법인 한국음악저작권협회가 관리하는 대중가요" -/
   a1 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w .performance := by
   exact ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1⟩
 
 #assert_no_extra_axioms holding

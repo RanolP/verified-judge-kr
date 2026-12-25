@@ -33,7 +33,7 @@ structure Assessments (w : World) : Prop where
   /-- [s26] 원문: "이미 존재하는 아파트 평면도 및 배치도 형식을 다소 변용한 것에 불과한 것" -/
   a1 : w.restCommonplace
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .interactiveTransmission := by
   exact .noWork (.priorAndCommonplace hf.f1 ha.a1)
 
 #assert_no_extra_axioms holding

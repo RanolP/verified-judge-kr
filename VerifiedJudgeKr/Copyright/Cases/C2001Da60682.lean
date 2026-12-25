@@ -41,8 +41,8 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "각 음악저작물" -/
   a1 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by
-  exact ⟨.undisputed ha.a1, .managed hf.f1, .copyDistribute hf.f2, .producerOnly hf.f3 hf.f4⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .reproduction ∧ Infringes w .distribution := by
+  exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .copied hf.f2, .producerOnly hf.f3 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a1, .managed hf.f1, .distributed hf.f2, .producerOnly hf.f3 hf.f4 (Or.inr rfl)⟩⟩
 
 #assert_no_extra_axioms holding
 

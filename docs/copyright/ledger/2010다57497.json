@@ -243,7 +243,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "서버 파일의 다운로드 서비스 제공이 사업자의 복제인지다. \"유형물에 고정하는 것 등에 해당한다고 볼 수 없\"다는 판단이 곧 결론이고, 송신하는 자는 복제 주체가 아니라는 일반 법리가 판결문에 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s13",
+    "quote": "원고의 복제권을 침해한다고 할 수 없으니"
+   }
   },
   {
    "id": "2010다57497-3",
@@ -285,7 +292,7 @@
    "findings": [],
    "model": "onlyTargetOfUserLinks := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUse (.linkTarget ha.a1)",
    "doctrines_used": [
     "link_no_use"
@@ -300,7 +307,14 @@
      "prop": "w.onlyTargetOfUserLinks",
      "note": "원심이 링크의 행위 주체를 판단한 것([s25] 수긍). 이 판단 하나로 결론이 나오므로 판단 조건부."
     }
-   ]
+   ],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s24",
+    "quote": "링크의 직접적인 행위 주체가 아니라"
+   }
   },
   {
    "id": "2010다57497-6",
@@ -317,7 +331,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "동일성을 해할 정도의 변경인지가 다툼이다. \"변경되었다고 볼 증거가 부족\"하다는 판단뿐이고, 반주곡이 어떻게 달라졌거나 같은지의 사실이 없다. 빠진 사실: 반주곡과 원곡이 선율·화성·리듬에서 같거나 다른 점.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

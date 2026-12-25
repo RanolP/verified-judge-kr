@@ -37,7 +37,7 @@ structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "컴퓨터프로그램저작물을 무단 복제" -/
   a2 : w.holderUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w .reproduction := by
   exact ⟨.undisputed ha.a1, .undisputed ha.a2, .programCopy hf.f1, .noLicense hf.f2⟩
 
 #assert_no_extra_axioms holding

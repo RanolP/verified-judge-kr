@@ -155,14 +155,22 @@
    ],
    "model": "sharedPartsCommonplace := True\ndistinctivePartsDiffer := True",
    "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)",
+   "goal": "NotInfringes w .reproduction ∧ NotInfringes w .derivativeWork",
+   "proof": "exact ⟨.notSimilar (.onlyCommonShared ha.a1 ha.a2), .notSimilar (.onlyCommonShared ha.a1 ha.a2)⟩",
    "doctrines_used": [
     "compare_creative_only"
    ],
    "same_case_doctrine": [
     "compare_creative_only"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction",
+     "derivativeWork"
+    ],
+    "src": "s19",
+    "quote": "복제권 및 2차적저작물작성권의 침해 여부"
+   }
   }
  ]
 }

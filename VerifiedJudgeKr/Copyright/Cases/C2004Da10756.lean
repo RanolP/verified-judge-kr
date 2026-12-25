@@ -43,8 +43,8 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이 사건 음악저작물에 대한 피고의 저작권" -/
   a2 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by
-  exact ⟨.undisputed ha.a2, .managed hf.f1, .copyDistribute hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .reproduction ∧ Infringes w .distribution := by
+  exact ⟨⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -94,9 +94,10 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이 사건 음악저작물에 대한 피고의 저작권" -/
   a2 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ CanAssert w := by
-  have h : Infringes w := ⟨.undisputed ha.a2, .managed hf.f1, .copyDistribute hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4⟩
-  exact ⟨h, .againstInfringer h⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : (Infringes w .reproduction ∧ CanAssert w .reproduction) ∧ (Infringes w .distribution ∧ CanAssert w .distribution) := by
+  have hr : Infringes w .reproduction := ⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩
+  have hd : Infringes w .distribution := ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩
+  exact ⟨⟨hr, .againstInfringer hr⟩, ⟨hd, .againstInfringer hd⟩⟩
 
 #assert_no_extra_axioms holding
 

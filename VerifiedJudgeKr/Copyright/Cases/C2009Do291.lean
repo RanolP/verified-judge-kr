@@ -32,8 +32,8 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "여행지의 역사, 관련 교통 및 위치 정보, 운영시간, 전화번호 및 주소, 입장료, 쇼핑, 식당 및 숙박 정보 등에 관한 부분은 객관적 사실이나 정보" -/
   a2 : w.contentIsObjectiveFacts
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
-  exact .noWork (.factsInCommonForm ha.a2 ha.a1)
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w .reproduction ∧ NotInfringes w .distribution := by
+  exact ⟨.noWork (.factsInCommonForm ha.a2 ha.a1), .noWork (.factsInCommonForm ha.a2 ha.a1)⟩
 
 #assert_no_extra_axioms holding
 
@@ -79,8 +79,8 @@ structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "구체적으로 선택된 정보, 정보의 분류 및 배열 방식 등에서 큰 차이를 보이고 있어" -/
   a2 : w.distinctivePartsDiffer
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
-  exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w .reproduction ∧ NotInfringes w .distribution := by
+  exact ⟨.notSimilar (.onlyCommonShared ha.a1 ha.a2), .notSimilar (.onlyCommonShared ha.a1 ha.a2)⟩
 
 #assert_no_extra_axioms holding
 

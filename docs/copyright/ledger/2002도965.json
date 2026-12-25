@@ -340,7 +340,14 @@
     "goal": "NoRight w",
     "proof": "exact .outsiderMade hf.f1 hf.f2"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s56",
+    "quote": "이 사건 도면을 복제하는 행위"
+   }
   },
   {
    "id": "2002도965-2",
@@ -377,7 +384,7 @@
    ],
    "model": "identicalToPrior := True\npartsInEarlierWorks := True\nrestCommonplace := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .reproduction",
    "proof": "exact .noWork (.priorAndCommonplace hf.f2 ha.a1)",
    "doctrines_used": [
     "prior_and_common"
@@ -385,7 +392,14 @@
    "note": "도면 두 묶음이 한 쟁점이다. theorem은 KJVTS-033의 근거로 도출한다. 039·040은 같은 파일의 f1에 Unprotected.sameAsPrior를 적용하면 된다.",
    "same_case_doctrine": [
     "prior_and_common"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s56",
+    "quote": "이 사건 도면을 복제하는 행위"
+   }
   },
   {
    "id": "2002도965-3",
@@ -422,14 +436,21 @@
    ],
    "model": "partsInEarlierWorks := True\nstockShapesFromSoftware := True\nrestCommonplace := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .reproduction",
    "proof": "exact .noWork (.priorAndCommonplace hf.f1 ha.a1)",
    "doctrines_used": [
     "prior_and_common"
    ],
    "same_case_doctrine": [
     "prior_and_common"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s56",
+    "quote": "이 사건 도면을 복제하는 행위"
+   }
   }
  ]
 }

@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : ¬ w.holderLicense
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Uses w ∧ Unpermitted w := by
+theorem partial_holding (w : World) (hf : Findings w) : Uses w .interactiveTransmission ∧ Unpermitted w .interactiveTransmission := by
   exact ⟨.posted hf.f1, .noLicense hf.f3⟩
 
 #assert_no_extra_axioms partial_holding

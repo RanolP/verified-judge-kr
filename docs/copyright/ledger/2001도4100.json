@@ -169,7 +169,7 @@
    ],
    "model": "holderLicense := False\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nworkUndisputed := True",
    "status": "proved",
-   "goal": "UnlawfulAct w",
+   "goal": "UnlawfulAct w .performance",
    "proof": "exact ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1⟩",
    "doctrines_used": [
     "machine_scope",
@@ -179,7 +179,14 @@
    "same_case_doctrine": [
     "karaoke_perf",
     "machine_scope"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "performance"
+    ],
+    "src": "s13",
+    "quote": "거기에 수록된 저작물을 재생하여 주는 방식으로 이용"
+   }
   },
   {
    "id": "2001도4100-2",
@@ -223,7 +230,7 @@
    ],
    "model": "holderLicense := False\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nworkUndisputed := True",
    "status": "proved",
-   "goal": "UnlawfulAct w",
+   "goal": "UnlawfulAct w .performance",
    "proof": "exact ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1⟩",
    "doctrines_used": [
     "karaoke_perf",
@@ -233,7 +240,14 @@
    "same_case_doctrine": [
     "karaoke_perf",
     "machine_scope"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "performance"
+    ],
+    "src": "s18",
+    "quote": "저작물의 공연행위"
+   }
   }
  ]
 }

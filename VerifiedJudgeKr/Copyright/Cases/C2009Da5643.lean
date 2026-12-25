@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s21] 원문: "원래의 이미지가 저장된 주소에 연결(link)하는 방법으로" -/
   f1 : w.providedLinkOnly
 
-theorem holding (w : World) (hf : Findings w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) : NotInfringes w .link := by
   exact .noUse (.link hf.f1)
 
 #assert_no_extra_axioms holding
@@ -63,7 +63,7 @@ structure Findings (w : World) : Prop where
   /-- [s21] 원문: "원래의 이미지가 저장된 주소에 연결(link)하는 방법으로" -/
   f1 : w.providedLinkOnly
 
-theorem holding (w : World) (hf : Findings w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) : NotInfringes w .link := by
   exact .noUse (.link hf.f1)
 
 #assert_no_extra_axioms holding
@@ -103,7 +103,7 @@ structure Assessments (w : World) : Prop where
   /-- [s34] 원문: "인식할 수 있었음이 외관상 명백히 드러난다고 볼 만한 사정을 기록상 찾아 볼 수도 없어" -/
   a2 : ¬ w.postingAwarenessApparent
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .link := by
   exact .noUseNoDuty (.link hf.f1) (.notApparent ha.a1 ha.a2)
 
 #assert_no_extra_axioms holding

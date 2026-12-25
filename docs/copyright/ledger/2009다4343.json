@@ -248,14 +248,21 @@
    ],
    "model": "providedLinkOnly := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUse (.link hf.f1)",
    "doctrines_used": [
     "link_no_use"
    ],
    "same_case_doctrine": [
     "link_no_use"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s12",
+    "quote": "저장된 인터넷 주소에 연결(link)"
+   }
   },
   {
    "id": "2009다4343-2",
@@ -311,11 +318,18 @@
    ],
    "model": "storedThumbAndAddressOnly := True\nserverStorageProven := False",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUse (.notShownStored hf.f1 ha.a1)",
    "doctrines_used": [],
    "note": "성명표시권·출처명시의무 쟁점. 전제인 저작물 이용이 인정되지 않아 침해가 아니다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s20",
+    "quote": "링크"
+   }
   },
   {
    "id": "2009다4343-4",
@@ -357,14 +371,21 @@
    ],
    "model": "storedThumbAndAddressOnly := True\nserverStorageProven := False\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUseNoDuty (.notShownStored hf.f1 ha.a1) (.notApparent ha.a2 ha.a3)",
    "doctrines_used": [
     "osp_duty"
    ],
    "same_case_doctrine": [
     "osp_duty"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s30",
+    "quote": "인터넷 링크방식"
+   }
   }
  ]
 }

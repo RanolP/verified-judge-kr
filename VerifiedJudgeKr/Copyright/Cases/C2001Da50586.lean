@@ -32,8 +32,8 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "국내 및 일본에서 발행되었던 지도책들이 채택하였던 표현방식과 그 표현된 내용의 취사선택에 있어 동일·유사하고" -/
   a2 : w.partsInEarlierWorks
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
-  exact .noWork (.priorAndCommonplace ha.a2 ha.a1)
+theorem holding (w : World) (ha : Assessments w) : ∀ a, NotInfringes w a := by
+  exact fun _ => .noWork (.priorAndCommonplace ha.a2 ha.a1)
 
 #assert_no_extra_axioms holding
 

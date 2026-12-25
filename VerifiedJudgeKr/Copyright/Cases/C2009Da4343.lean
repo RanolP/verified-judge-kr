@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원래 이미지가 저장된 인터넷 주소에 연결(link)하여 원래의 웹페이지의 모습을 각 보여 주는 방식" -/
   f1 : w.providedLinkOnly
 
-theorem holding (w : World) (hf : Findings w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) : NotInfringes w .link := by
   exact .noUse (.link hf.f1)
 
 #assert_no_extra_axioms holding
@@ -94,7 +94,7 @@ structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "자신이 직접 관리하는 서버 등의 유형물에 저장하였다고 단정하기에 부족하다" -/
   a1 : ¬ w.serverStorageProven
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .link := by
   exact .noUse (.notShownStored hf.f1 ha.a1)
 
 #assert_no_extra_axioms holding
@@ -137,7 +137,7 @@ structure Assessments (w : World) : Prop where
   /-- [s35] 원문: "인식할 수 있었음이 외관상 명백히 드러난다고 볼 만한 사정을 기록상 찾아 볼 수도 없어" -/
   a3 : ¬ w.postingAwarenessApparent
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .link := by
   exact .noUseNoDuty (.notShownStored hf.f1 ha.a1) (.notApparent ha.a2 ha.a3)
 
 #assert_no_extra_axioms holding

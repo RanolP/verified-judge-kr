@@ -147,14 +147,22 @@
    ],
    "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nholderLicense := False\nspecialGrantRecognized := False\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w",
-   "proof": "exact ⟨.undisputed ha.a2, .managed hf.f1, .copyDistribute hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4⟩",
+   "goal": "Infringes w .reproduction ∧ Infringes w .distribution",
+   "proof": "exact ⟨⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩⟩",
    "doctrines_used": [
     "producer_scope"
    ],
    "same_case_doctrine": [
     "producer_scope"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s9",
+    "quote": "이 사건 편집음반을 복제·배포한 것"
+   }
   },
   {
    "id": "2004다10756-2",
@@ -208,8 +216,8 @@
    ],
    "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nholderLicense := False\nspecialGrantRecognized := False\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w ∧ CanAssert w",
-   "proof": "have h : Infringes w := ⟨.undisputed ha.a2, .managed hf.f1, .copyDistribute hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4⟩\nexact ⟨h, .againstInfringer h⟩",
+   "goal": "(Infringes w .reproduction ∧ CanAssert w .reproduction) ∧ (Infringes w .distribution ∧ CanAssert w .distribution)",
+   "proof": "have hr : Infringes w .reproduction := ⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩\nhave hd : Infringes w .distribution := ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩\nexact ⟨⟨hr, .againstInfringer hr⟩, ⟨hd, .againstInfringer hd⟩⟩",
    "doctrines_used": [
     "producer_scope",
     "registration_third"
@@ -217,7 +225,15 @@
    "same_case_doctrine": [
     "producer_scope",
     "registration_third"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s9",
+    "quote": "이 사건 편집음반을 복제·배포한 것"
+   }
   }
  ]
 }

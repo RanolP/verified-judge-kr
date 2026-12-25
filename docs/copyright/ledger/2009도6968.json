@@ -445,11 +445,18 @@
    ],
    "model": "copiedProgramToWorkComputer := True\nholderLicense := False\nworkUndisputed := True\nholderUndisputed := True",
    "status": "proved",
-   "goal": "UnlawfulAct w",
+   "goal": "UnlawfulAct w .reproduction",
    "proof": "exact ⟨.undisputed ha.a1, .undisputed ha.a2, .programCopy hf.f1, .noLicense hf.f2⟩",
    "doctrines_used": [],
    "note": "유죄 확정 쟁점이나 범의를 따로 말하지 않아 침해행위까지만 증명한다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s14",
+    "quote": "컴퓨터프로그램저작물을 무단 복제"
+   }
   }
  ]
 }

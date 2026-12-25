@@ -35,8 +35,8 @@ structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "구체적인 표현을 가미하거나 수정한 내용이 거의 없어서" -/
   a1 : w.negligibleAddedExpression
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
-  exact .noWork (.bareExcerpt hf.f1 ha.a1)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .reproduction ∧ NotInfringes w .distribution := by
+  exact ⟨.noWork (.bareExcerpt hf.f1 ha.a1), .noWork (.bareExcerpt hf.f1 ha.a1)⟩
 
 #assert_no_extra_axioms holding
 
@@ -72,7 +72,7 @@ structure Findings (w : World) : Prop where
   f2 : w.translatedWithoutLicense
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Uses w ∧ Unpermitted w := by
+theorem partial_holding (w : World) (hf : Findings w) : Uses w .derivativeWork ∧ Unpermitted w .derivativeWork := by
   exact ⟨.translation hf.f2, .noLicense hf.f1⟩
 
 #assert_no_extra_axioms partial_holding

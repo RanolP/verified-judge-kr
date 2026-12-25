@@ -119,14 +119,22 @@
    ],
    "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nholderLicense := False\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w",
-   "proof": "exact ⟨.undisputed ha.a1, .managed hf.f1, .copyDistribute hf.f2, .producerOnly hf.f3 hf.f4⟩",
+   "goal": "Infringes w .reproduction ∧ Infringes w .distribution",
+   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .copied hf.f2, .producerOnly hf.f3 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a1, .managed hf.f1, .distributed hf.f2, .producerOnly hf.f3 hf.f4 (Or.inr rfl)⟩⟩",
    "doctrines_used": [
     "producer_scope"
    ],
    "same_case_doctrine": [
     "producer_scope"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s8",
+    "quote": "이 사건 각 음반을 복제·배포한 것"
+   }
   }
  ]
 }

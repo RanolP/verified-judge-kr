@@ -32,8 +32,8 @@ structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "얼굴 내 이목구비의 생김새와 표정 및 신발의 구체적인 디자인 등에서 원심 판시와 같은 상당한 차이가 있어" -/
   a2 : w.distinctivePartsDiffer
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
-  exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w .reproduction ∧ NotInfringes w .derivativeWork := by
+  exact ⟨.notSimilar (.onlyCommonShared ha.a1 ha.a2), .notSimilar (.onlyCommonShared ha.a1 ha.a2)⟩
 
 #assert_no_extra_axioms holding
 

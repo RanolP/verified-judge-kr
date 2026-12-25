@@ -262,14 +262,22 @@
    ],
    "model": "excerptOfPriorWork := True\nnegligibleAddedExpression := True",
    "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .noWork (.bareExcerpt hf.f1 ha.a1)",
+   "goal": "NotInfringes w .reproduction ∧ NotInfringes w .distribution",
+   "proof": "exact ⟨.noWork (.bareExcerpt hf.f1 ha.a1), .noWork (.bareExcerpt hf.f1 ha.a1)⟩",
    "doctrines_used": [
     "minor_change"
    ],
    "same_case_doctrine": [
     "minor_change"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s30",
+    "quote": "피고들이 출판·판매한 이 사건 번역 서적"
+   }
   },
   {
    "id": "2010다66637-2",
@@ -301,10 +309,17 @@
    "unproved_reason": "번역·무허락은 부분 증명된다. 나머지 이야기의 창작성 다툼은 \"스스로 창작한 것으로 보여서 독창적인 저작물이 아니라고 할 수 없\"다는 판단뿐이고 원자 사실이 없다. 빠진 사실: 나머지 이야기마다 원자료와 달라진 표현.",
    "doctrines_used": [],
    "partial": {
-    "goal": "Uses w ∧ Unpermitted w",
+    "goal": "Uses w .derivativeWork ∧ Unpermitted w .derivativeWork",
     "proof": "exact ⟨.translation hf.f2, .noLicense hf.f1⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s34",
+    "quote": "이야기들을 번역한 것"
+   }
   }
  ]
 }

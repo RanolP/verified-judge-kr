@@ -423,14 +423,21 @@
    ],
    "model": "providedLinkOnly := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUse (.link hf.f1)",
    "doctrines_used": [
     "link_no_use"
    ],
    "same_case_doctrine": [
     "link_no_use"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s23",
+    "quote": "저장된 주소에 연결(link)하는 방법"
+   }
   },
   {
    "id": "2009다80637-2",
@@ -452,7 +459,7 @@
    ],
    "model": "providedLinkOnly := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUse (.link hf.f1)",
    "doctrines_used": [
     "link_no_use"
@@ -460,7 +467,14 @@
    "note": "성명표시권의 전제인 이용이 없다([s29], [s32]).",
    "same_case_doctrine": [
     "link_no_use"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s23",
+    "quote": "저장된 주소에 연결(link)하는 방법"
+   }
   },
   {
    "id": "2009다80637-3",
@@ -496,7 +510,7 @@
    ],
    "model": "providedLinkOnly := True\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUseNoDuty (.link hf.f1) (.notApparent ha.a1 ha.a2)",
    "doctrines_used": [
     "link_no_use",
@@ -505,7 +519,14 @@
    "same_case_doctrine": [
     "link_no_use",
     "osp_duty"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s23",
+    "quote": "저장된 주소에 연결(link)하는 방법"
+   }
   }
  ]
 }

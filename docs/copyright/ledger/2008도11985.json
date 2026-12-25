@@ -117,10 +117,18 @@
    "unproved_reason": "다툼은 편집음악CD의 편집저작물 창작성이다. 소재의 선택·배열이 어떠했는지의 사실이 없고 \"편집저작권을 침해\"라는 결론 판단뿐이다. 빠진 사실: 음반에 실린 곡의 선택·배열 방식.",
    "doctrines_used": [],
    "partial": {
-    "goal": "Uses w",
-    "proof": "exact .copyDistribute hf.f1"
+    "goal": "Uses w .reproduction ∧ Uses w .distribution",
+    "proof": "exact ⟨.copied hf.f1, .distributed hf.f1⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s9",
+    "quote": "그대로 복제하여 판매"
+   }
   }
  ]
 }
