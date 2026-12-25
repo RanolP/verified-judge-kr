@@ -826,7 +826,7 @@
    "same_case_doctrine": [],
    "goal": "Within w",
    "proof": "exact within_of_seven w 19970401 ha.a1 hf.f4 (Or.inl hf.f5) (by simp [IG, hf.f1]) (by decide)\n  (by simp [Plain, hf.f6]) ⟨hf.f2, fun h => by simp [FilingExcused, hf.f1] at h⟩ (by rw [hf.f3]; decide)",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨startsOn_filing model 19970331 19970401 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩"
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨startsOn_filing model 19970331 19970401 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩"
   },
   {
    "id": "2006두11750-2",

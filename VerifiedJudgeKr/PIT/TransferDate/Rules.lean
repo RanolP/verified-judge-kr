@@ -163,8 +163,10 @@ structure World where
   /-- 등기부의 등기원인일. -/
   regCause : Option Date
   /-- 양수인 앞 소유권이전등기(등록·명의개서 포함) 접수일.
-  [법리] 3자간 등기명의신탁의 명의수탁자 앞 등기는 여기에 들지 않는다(2015두41630). -/
+  [법리] 3자간 등기명의신탁의 명의수탁자 앞 등기는 제2호에 들지 않는다(2015두41630, `regIsNominee`). -/
   reg : Option Date
+  /-- `reg`의 등기가 3자간 등기명의신탁 약정에 따른 명의수탁자 앞 등기다(2015두41630). 제2호의 등기가 아니다. -/
+  regIsNominee : Bool
   /-- 인도일. [법리] 계약의 특약으로 정한 인도가 가능한 날을 포함한다(98두9639). -/
   delivery : Option Date
   /-- 사용수익일. -/
@@ -336,7 +338,7 @@ def Earliest (xs : List (Option Date)) (d : Date) : Prop :=
 
 /-- 대금을 청산하기 전에 소유권이전등기를 했고 그 접수일이 `r`이다(제2호). -/
 def RegBeforePay (w : World) (r : Date) : Prop :=
-  w.reg = some r ∧ (w.regBeforePay ∨
+  w.reg = some r ∧ w.regIsNominee = false ∧ (w.regBeforePay ∨
     (match w.paid with
      | some p => r < p
      | none => False))
@@ -543,6 +545,7 @@ def World.base : World where
   balanceDue := none
   regCause := none
   reg := none
+  regIsNominee := false
   delivery := none
   useStart := none
   nInst := none

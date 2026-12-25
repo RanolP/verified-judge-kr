@@ -216,6 +216,24 @@
      "quote": "2012. 5. 24. 특수관계에 있는 에스디와이 주식회사에 코스닥시장상장법인으로서 원고가 최대주주인 동양이엔피 주식회사의 발행주식 680,000주(이하 ‘이 사건 주식’이라 한다)를 1주당 8,800원 합계 5,984,000,000원에 시간외대량매매 방식으로 양도하였는데",
      "prop": "∃ e, e ∈ w.evidence ∧ e.kind = .sale ∧ e.own = true ∧ e.date = some 20120524 ∧ e.amount = 5984000000",
      "note": "원고가 양도가액으로 신고한 이 사건 양도의 대가(s10)다. 증명에는 쓰지 않았다."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "원고는 2012. 5. 24. 특수관계에 있는 에스디와이 주식회사에",
+     "prop": "w.toCorporation = true"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "1주당 8,800원",
+     "prop": "w.unitPrice = some 8800"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "당일 이 사건 주식의 한국거래소 최종 시세가액(이하 ‘종가’라 한다)은 1주당 9,200원이었다",
+     "prop": "w.closingPrice = some 9200"
     }
    ],
    "assessments": [
@@ -227,13 +245,13 @@
      "note": "대법원이 스스로 법 제63조 제1항 제1호·제3항을 적용한 가액이 피고가 산정한 11,478원(s12)과 같다고 판단했다. 이를 '보충적 평가방법을 법령대로 적용했다'로 옮겼다."
     }
    ],
-   "goal": "Lawful w",
+   "goal": "Lawful w ∧ ¬ CorpPriceExempt w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "simp only [Lawful, hf.f3]\nrefine ⟨Or.inr ⟨?_, hf.f2⟩, ha.a1⟩\nsimp [NewLaw, hf.f1]",
-   "model": "act := some .ietga\nasset := .listedShare\nmethod := .supplementary\nbaseDate := 20120524\nevidence := [{ kind := .sale, amount := 5984000000, date := some 20120524, own := true }]\nsuppApplied := True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩⟩, ⟨trivial⟩⟩",
-   "note": "쟁점의 중심은 구 소득세법 시행령 제167조 제6항(법인세법상 시가 거래 시 적용 배제)의 해석이고 이는 규칙 밖이다.",
+   "proof": "refine ⟨?_, ?_⟩\n· simp only [Lawful, hf.f3]\n  refine ⟨Or.inr ⟨?_, hf.f2⟩, ha.a1⟩\n  simp [NewLaw, hf.f1]\n· simp [CorpPriceExempt, hf.f6, hf.f7, hf.f8]",
+   "model": "act := some .ietga\nasset := .listedShare\nmethod := .supplementary\nbaseDate := 20120524\nevidence := [{ kind := .sale, amount := 5984000000, date := some 20120524, own := true }]\nsuppApplied := True\ntoCorporation := true\nunitPrice := some 8800\nclosingPrice := some 9200",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
+   "note": "쟁점의 중심은 구 소득세법 시행령 제167조 제6항(법인세법상 시가 거래 시 적용 배제)의 해석이고 이는 규칙 밖이다. 상고이유로 다툰 시행령 제167조 제6항 적용 배제를 CorpPriceExempt로 옮겨 목표에 넣었다.",
    "same_case_doctrine": []
   }
  ]

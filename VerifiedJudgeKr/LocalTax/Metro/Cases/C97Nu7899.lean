@@ -118,7 +118,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : TriggerMet w ∧ PropOk w ∧ Within5y w ∧ ¬ Exempt w := by
-  refine ⟨?_, ⟨.busan, hf.f9, ?_, ?_⟩, ⟨19890303, 19931228, hf.f7, hf.f10, by decide, by decide⟩, not_exempt_of_outside_housing w ⟨Or.inl (by simp [decreeLacks, hf.f2]), hf.f11, hf.f12⟩⟩
+  refine ⟨?_, ⟨.busan, hf.f9, ?_, ?_⟩, ⟨19890303, 19931228, hf.f7, hf.f10, by decide, by decide⟩, not_exempt_of_outside_housing w ⟨by simp [decreeLacks, hf.f2], fun a ha => by rw [hf.f10] at ha; cases ha; decide, Or.inl (by simp [decreeLacks, hf.f2]), hf.f11, hf.f12⟩⟩
   · simp only [TriggerMet, hf.f6]
     refine ⟨.busan, hf.f8, ?_⟩
     show ¬ NewRegime w ∧ Off w 14753 19950821

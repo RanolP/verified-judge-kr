@@ -1,0 +1,50 @@
+{
+ "area": "gift48",
+ "pending_cases": [],
+ "sets": {
+  "calibration": {
+   "issues": 5,
+   "sentences_used": 16,
+   "lower_court_premises": 0,
+   "proved": 4,
+   "assessments": 3,
+   "proved_pure": 2,
+   "proved_weak": 4,
+   "same_case": 4,
+   "with_assess": 2,
+   "unproved": 1,
+   "unproved:rule_gap": 1,
+   "partial": 1
+  },
+  "validation": {
+   "issues": 6,
+   "sentences_used": 6,
+   "lower_court_premises": 0,
+   "unproved": 4,
+   "unproved:court_undetermined": 2,
+   "unproved:no_facts": 1,
+   "proved": 2,
+   "assessments": 0,
+   "proved_pure": 2,
+   "proved_weak": 2,
+   "same_case": 1,
+   "unproved:rule_gap": 1
+  },
+  "holdout": {
+   "issues": 12,
+   "sentences_used": 13,
+   "lower_court_premises": 0,
+   "unproved": 10,
+   "unproved:court_undetermined": 3,
+   "proved": 2,
+   "assessments": 1,
+   "proved_pure": 1,
+   "proved_weak": 2,
+   "same_case": 2,
+   "with_assess": 1,
+   "unproved:no_facts": 2,
+   "unproved:rule_gap": 5,
+   "partial": 2
+  }
+ }
+}

@@ -19,57 +19,27 @@ namespace I1
 /-!
 ## 쟁점 2004두4727-1 — 보정용
 
-법원의 결론: 처분 근거 규정의 과세요건을 갖췄다(처분 적법)
-[s11] 원문: "그와 같이 얻은 이익은 증여세 회피목적에 관계없이 위 규정에 의한 증여세 과세대상이 된다고 할 것이다"
+법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
+[s12] 원문: "같은 취지의 원심 판단은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: negative_as_zero, no_avoidance_intent, share_value_comparison
+**미증명** (rule_gap): 증여의사·조세회피 목적이 요건인지가 쟁점인데 증명은 그 판단을 쓰지 않았고, ‘이익을 얻었다’·특수관계를 전제로 받아 과세대상 정의를 그대로 옮긴 것이었다. 증가한 가액을 산정해 이익 유무를 끌어내는 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것) 제41조" -/
-  f1 : w.lawBefore = some 6048
-  /-- [s11] 원문: "위 규정에 의한 증여세 과세대상이 된다" -/
-  f2 : w.basis = .specificCorp
-  /-- [s11] 원문: "소외 1, 소외 2가 소외 회사에 대한 이 사건 채무를 면제해 줌으로 인하여" -/
-  f3 : w.deal = .corpDeal
-  /-- [s11] 원문: "소외 1, 소외 2가 소외 회사에 대한 이 사건 채무를 면제해 줌으로 인하여" -/
-  f4 : w.corpAct = .debtRelief
-  /-- [s20] 원문: "소외 회사의 주식 1주당 가액이 (-)2,440원에서 (+)1,924원으로 증가된 사실" -/
-  f5 : w.valueBefore = some (-2440)
-  /-- [s20] 원문: "소외 회사의 주식 1주당 가액이 (-)2,440원에서 (+)1,924원으로 증가된 사실" -/
-  f6 : w.valueAfter = some 1924
-  /-- [s20] 원문: "이 사건 채무면제로 인하여 증가된 1주당 가액을 1,924원으로 계산한 것" -/
-  f7 : w.taxedPerShare = some 1924
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "주주인 원고와 특수관계에 있는 소외 1, 소외 2" -/
-  a1 : Related w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SpecGain w := by
-  have _ := hf.f2
-  have _ := ha.a1
-  refine Or.inl ⟨?_, -2440, 1924, 1924, hf.f5, hf.f6, hf.f7, by decide, by decide⟩
-  simp [lawOff, hf.f1]
-
-#assert_no_extra_axioms holding
+  /-- [s12] 원문: "법 제41조의 적용대상" -/
+  f1 : w.basis = some .specificCorp
+  /-- [s11] 원문: "이 사건 채무를 면제해 줌" -/
+  f2 : w.gaveToCorp = true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    lawBefore := some 6048
-    basis := .specificCorp
-    deal := .corpDeal
-    corpAct := .debtRelief
-    valueBefore := some (-2440)
-    valueAfter := some 1924
-    taxedPerShare := some 1924
-    ties := [.lineal] }
+    basis := some .specificCorp
+    gaveToCorp := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  exact Or.inl ⟨.lineal, by simp [model, World.base], trivial⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -80,38 +50,32 @@ namespace I3
 /-!
 ## 쟁점 2004두4727-3 — 보정용
 
-법원의 결론: 과세요건을 갖추지 못했거나 제외 규정에 해당한다(처분 위법)
-[s20] 원문: "이 사건 채무면제로 인하여 증가된 1주당 가액을 1,924원으로 계산한 것은 정당하고"
+법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
+[s20] 원문: "1,924원으로 계산한 것은 정당"
 
-**미증명** (no_facts): 피고가 이익으로 보아야 한다고 한 1주당 증가분(부수의 절대치가 줄어든 부분을 포함한 값)이 판결문에 적혀 있지 않다. 피고 상고이유의 내용도 소개되어 있지 않다. 그래서 w.taxedPerShare를 옮길 수 없고 ¬ Taxable w를 끌어낼 수 없다. 1,924원을 넘는 증가분은 이익 요건을 못 갖춘다는 점만 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: zero_floor
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것) 제41조" -/
-  f1 : w.lawBefore = some 6048
-  /-- [s20] 원문: "소외 회사의 주식 1주당 가액이 (-)2,440원에서 (+)1,924원으로 증가된 사실" -/
-  f2 : w.valueBefore = some (-2440)
-  /-- [s20] 원문: "소외 회사의 주식 1주당 가액이 (-)2,440원에서 (+)1,924원으로 증가된 사실" -/
-  f3 : w.valueAfter = some 1924
+  /-- [s20] 원문: "1주당 가액이 (-)2,440원에서" -/
+  f1 : w.valueBefore = some (-2440)
+  /-- [s20] 원문: "(+)1,924원으로 증가된" -/
+  f2 : w.valueAfter = some 1924
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∀ t, w.taxedPerShare = some t → 1924 < t → ¬ ShareGain w := by
-  have _ := hf.f1
-  intro t ht h
-  exact not_shareGain_of_excess w (-2440) 1924 t hf.f2 hf.f3 ht (by simpa using h)
+theorem holding (w : World) (hf : Findings w) : NegativePartExcluded w := by
+  exact negativePartExcluded_of hf.f1 hf.f2 (by decide) (by decide)
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    lawBefore := some 6048
     valueBefore := some (-2440)
     valueAfter := some 1924 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

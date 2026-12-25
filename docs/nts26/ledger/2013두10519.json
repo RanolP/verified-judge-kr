@@ -695,7 +695,7 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "원심·제1심(a40·b12)에서 처분일 2010. 12. 1., 기한 내 무신고, 기산일 2003. 6. 1.은 가져왔다. 그러나 10년 기간의 요건인 포탈(evaded)을 따로 말한 구절이 대법원·원심·제1심에 없다(\"부정한 행위에 해당하여 10년\"이라고만 한다). 무신고 7년으로는 기간이 2010. 5. 31.에 끝나 법원의 결론(기간 안)이 나오지 않는다.",
    "model": "fraudAct := True\nassessed := 20101201\nfiledInTime := false\nfilingDue := 20030531",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨trivial, startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨trivial, startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩",
    "same_case_doctrine": []
   }
  ],

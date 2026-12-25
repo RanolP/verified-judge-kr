@@ -104,7 +104,7 @@
   "adm19": {
    "lean_dir": "VerifiedJudgeKr/Admin/TaxAction",
    "rules_module": "VerifiedJudgeKr.Admin.TaxAction.Rules",
-   "lean_ns": "VJK.Admin.TaxAction",
+   "lean_ns": "VJK.Admin.TaxAction.Ledger",
    "legacy_lean": [
     "VerifiedJudgeKr/Admin/TaxAction.lean",
     "VerifiedJudgeKr/Admin/TaxActionCalibration.lean",
@@ -271,7 +271,7 @@
   "copyright": {
    "lean_dir": "VerifiedJudgeKr/Copyright",
    "rules_module": "VerifiedJudgeKr.Copyright.Rules",
-   "lean_ns": "VJK.Copyright",
+   "lean_ns": "VJK.Copyright.Ledger",
    "legacy_lean": [
     "VerifiedJudgeKr/Copyright/Calibration.lean",
     "VerifiedJudgeKr/Copyright/Infringement.lean",
@@ -288,7 +288,7 @@
   "defamation": {
    "lean_dir": "VerifiedJudgeKr/Crim/Defamation",
    "rules_module": "VerifiedJudgeKr.Crim.Defamation.Rules",
-   "lean_ns": "VJK.Crim.Defamation",
+   "lean_ns": "VJK.Crim.DefamationLedger",
    "legacy_lean": [
     "VerifiedJudgeKr/Crim/Defamation.lean",
     "VerifiedJudgeKr/Crim/DefamationCalibration.lean",
@@ -343,7 +343,7 @@
   "gift2": {
    "lean_dir": "VerifiedJudgeKr/Gift/Scope",
    "rules_module": "VerifiedJudgeKr.Gift.Scope.Rules",
-   "lean_ns": "VJK.Gift.Scope",
+   "lean_ns": "VJK.Gift.ScopeLedger",
    "legacy_lean": [
     "VerifiedJudgeKr/Gift/Scope.lean",
     "VerifiedJudgeKr/Gift/ScopeCalibration.lean",
@@ -755,7 +755,7 @@
   "nts81": {
    "lean_dir": "VerifiedJudgeKr/NTS/Audit",
    "rules_module": "VerifiedJudgeKr.NTS.Audit.Rules",
-   "lean_ns": "VJK.NTS.Audit",
+   "lean_ns": "VJK.NTS81",
    "legacy_lean": [
     "VerifiedJudgeKr/NTS/Audit.lean",
     "VerifiedJudgeKr/NTS/AuditCalibration.lean",

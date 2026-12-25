@@ -1,0 +1,204 @@
+{
+ "area": "pit88",
+ "title": "소득세법의 양도 (구 제4조 제3항, 제88조)",
+ "lean_ns": "VJK.PIT.Transfer",
+ "lean_dir": "VerifiedJudgeKr/PIT/Transfer",
+ "rules_module": "VerifiedJudgeKr.PIT.Transfer.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "transfer": [
+   "TransferMet w",
+   "TransferMet w ∧ ¬ Undone w",
+   "TransferMet w ∧ ¬ VoidDefeats w",
+   "TransferMet w ∧ ¬ TrustDefeats w",
+   "w.evidentNonPayment = false → TransferMet w"
+  ],
+  "notTransfer": [
+   "¬ Transfer w",
+   "¬ TransferPre2011 w",
+   "w.excessSettled = false → ¬ Transfer w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "w.evidentNonPayment = false → TransferMet w",
+  "w.excessSettled = false → ¬ Transfer w"
+ ],
+ "conclusion_ko": {
+  "transfer": "과세대상인 양도가 있다",
+  "notTransfer": "과세대상인 양도가 아니다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "paidNearlyAll",
+  "permitEvasion",
+  "nameRecoveryOnly",
+  "substantivelyGratuitous",
+  "shamRescission"
+ ],
+ "rule_predicates": [
+  "InScope",
+  "BurdenedDebtPart",
+  "Onerous",
+  "TransferMet",
+  "Undone",
+  "VoidDefeats",
+  "TrustDefeats",
+  "Transfer",
+  "TransferPre2011"
+ ],
+ "doctrines": {
+  "onerous_examples": {
+   "text": "매도·교환·법인 현물출자에 한하지 않고 유상으로 사실상 이전되면 양도다",
+   "sources": [
+    "86누771",
+    "2010두15452"
+   ]
+  },
+  "partnership": {
+   "text": "조합에 대한 현물출자는 유상 이전이다",
+   "sources": [
+    "84누392",
+    "84누544",
+    "85누339"
+   ]
+  },
+  "auction": {
+   "text": "경매는 유상 이전이고 양도소득은 소유자(물상보증인 포함)에게 귀속한다. 배당 잔액·구상 불능은 무관하다",
+   "sources": [
+    "85누968",
+    "86누60",
+    "2020두53699"
+   ]
+  },
+  "alimony": {
+   "text": "위자료·양육비 지급에 갈음한 이전은 채무 소멸의 대가가 있어 유상 양도다",
+   "sources": [
+    "84누153",
+    "88누10183",
+    "95누4599"
+   ]
+  },
+  "division": {
+   "text": "공유물분할과 이혼 재산분할은 정산 등 특별한 사정이 없으면 유상 양도가 아니다",
+   "sources": [
+    "83누717",
+    "95누5653",
+    "96누14401"
+   ]
+  },
+  "security": {
+   "text": "담보 목적의 이전·환원과 담보권자의 환가처분은 담보권자의 양도가 아니다. 시행령의 계약서 첨부는 인정 기준일 뿐이다",
+   "sources": [
+    "83누120",
+    "84누117",
+    "85누188"
+   ]
+  },
+  "trust_return": {
+   "text": "명의신탁 해지에 따른 환원은 유상 이전이 아니다",
+   "sources": [
+    "83누575",
+    "89누5270"
+   ]
+  },
+  "trustee_disposal": {
+   "text": "수탁자의 임의처분 대금이 곧바로 환원되지 않으면 신탁자는 납세의무자가 아니다",
+   "sources": [
+    "98두7084",
+    "2012두10710"
+   ]
+  },
+  "buyer_position": {
+   "text": "대금 일부만 치른 상태의 지위 이전은 부동산의 양도가 아니라 취득할 수 있는 권리의 양도이고, 1979년 전에는 과세 근거가 없다",
+   "sources": [
+    "82누450",
+    "83누48",
+    "81누206",
+    "84누533"
+   ]
+  },
+  "rescission": {
+   "text": "매매계약이 해제되면 자산의 양도가 없다",
+   "sources": [
+    "83누243",
+    "92누9944",
+    "2014두44076"
+   ]
+  },
+  "repurchase_new": {
+   "text": "환매는 새 매매이고, 당사자 약정만으로 수용·경락의 효과를 소급해 없앨 수 없다",
+   "sources": [
+    "2013두12652",
+    "2000두5531",
+    "85누657"
+   ]
+  },
+  "void_contract": {
+   "text": "계약이 무효이면 대금을 받아도 양도가 아니다(2011년 전원합의체 전)",
+   "sources": [
+    "96누8901",
+    "98두5811",
+    "95누18383"
+   ]
+  },
+  "void_evasion": {
+   "text": "허가 잠탈 목적 거래에서 등기가 남고 대금을 보유하면 양도다",
+   "sources": [
+    "2010두23644"
+   ]
+  },
+  "burdened_gift": {
+   "text": "부담부증여의 인수채무액은 유상 양도이고 중첩적 인수도 같다",
+   "sources": [
+    "98두20018",
+    "2016두45400"
+   ]
+  },
+  "settlement": {
+   "text": "화해에 의한 이전은 명의 회복이나 무상이라는 특별한 사정이 없으면 유상이다",
+   "sources": [
+    "98두199"
+   ]
+  },
+  "obstacle": {
+   "text": "지장물 가격으로 보상받고 철거를 수인하면 사실상 유상 이전이다",
+   "sources": [
+    "2010두15452"
+   ]
+  },
+  "tenancy": {
+   "text": "조합 탈퇴로 대가를 받고 점포임차인 지위를 넘기면 양도다",
+   "sources": [
+    "89누3175"
+   ]
+  },
+  "replotting": {
+   "text": "분양처분은 환지로서 양도가 아니고, 청산금 수령은 유상 양도다",
+   "sources": [
+    "2002두6149",
+    "99두7791"
+   ]
+  }
+ },
+ "statutes": [
+  "kr/소득세법/법률.md@cae39569df 제4조: 공포번호 02796, 공포 1975-12-22, sha256 f26edc3cf82703a0",
+  "kr/소득세법/법률.md@2b9a883603 제4조: 공포번호 03098, 공포 1978-12-05, sha256 1f0f2178c8922641",
+  "kr/소득세법/법률.md@f83d53eb59 제4조: 공포번호 03576, 공포 1982-12-21, sha256 cc2c0a29eed35588",
+  "kr/소득세법/법률.md@f83d53eb59 제23조: 공포번호 03576, 공포 1982-12-21, sha256 e475831b1a22e50c",
+  "kr/소득세법/법률.md@680b3fe2c1 제88조: 공포번호 04856, 공포 1994-12-31, sha256 cb93cf2df4a0a943",
+  "kr/소득세법/법률.md@9126ead0fa 제88조: 공포번호 08435, 공포 2007-05-17, sha256 0c529973bd8e68fd",
+  "kr/소득세법/법률.md@201468c1f9 제88조: 공포번호 15522, 공포 2018-03-20, sha256 bbca902340b000e8",
+  "kr/소득세법/법률.md@9126ead0fa 제94조: 공포번호 08435, 공포 2007-05-17, sha256 d299d768d76ebb57",
+  "kr/소득세법/시행령.md@80409b1bb5 제44조: 공포번호 08960, 공포 1978-04-24, sha256 8387d3bb20d085ce",
+  "kr/소득세법/시행령.md@87ce8438e5 제44조: 공포번호 09229, 공포 1978-12-30, sha256 d76f9c16ccb11715",
+  "kr/소득세법/시행령.md@d95c40ff4c 제45조: 공포번호 11156, 공포 1983-07-01, sha256 b8f9f1a2d7e86a5d",
+  "kr/소득세법/시행령.md@3c338c3c80 제151조: 공포번호 19890, 공포 2007-02-28, sha256 b4eaee7152b48721",
+  "kr/소득세법/시행령.md@d95c40ff4c 제44조의2: 공포 1983-07-01, sha256 c184199ccf9a5770",
+  "kr/소득세법/시행령.md@d9641339fb 제44조의2: 공포번호 10120, 공포 1980-12-31, sha256 83f85e071a0d24c6",
+  "kr/소득세법/법률.md@696974e1dc 제23조: 공포번호 04281, 공포 1990-12-31, sha256 c54c1b59b3b18bd1",
+  "kr/소득세법/법률.md@63f711600e 제94조: 공포번호 05580, 공포 1998-12-28, sha256 c8d2654448e6b860"
+ ]
+}

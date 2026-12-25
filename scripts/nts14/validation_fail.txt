@@ -1,6 +1,0 @@
-# calibrated가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-2010두1385-1 # 기대 lawful; date := 19991217, type := some .multistep, bySubstance := some true, gap := some true, spe — 2단계 매매계약은 가장행위에 불과하고 실질은 원고와 대유리젠트증권·한누리투자증권 사이의 직접 매매이므로 양도자인 원고가 실지 약정된 양도가액 173억 원을 과세표준으로 증권거래세 납세의무를 부담한다
-2013두21373-2 # 기대 lawful; date := 20060209, type := some .attribution, bySubstance := some true, gap := some true, a — 양도인을 내세운 것만 조세회피 목적에서 비롯되었고 양수인(원고)을 내세운 것에는 조세회피 목적이 없으므로 양도의 사법상 효과를 양수인에게 귀속시키는 것까지 부인할 수 없고, IPIC와 원고 간 직접
-2013두25399-1 # 기대 undetermined; date := 20091231, type := some .attribution, bySubstance := some true, gap := some true, a — 소외 3 회사는 조세피난처에 설립되어 재산 지배·관리 및 사업활동 능력이 없고 원고들이 지배권을 통해 의사결정과 자산관리를 하였으며 명의와 실질의 괴리는 소득을 유보하려는 조세회피 목적에서 비롯되었
-2014두335-1 # 기대 undetermined; date := 20080201, type := some .attribution, bySubstance := some true, gap := some true, a — PGC는 조세피난처에 설립되어 재산 지배·관리 및 사업활동 능력이 없고 소외 1, 2가 지배권을 통하여 의사결정과 자산관리를 하였으며 명의와 실질의 괴리는 소득 유보를 위한 조세회피 목적에서 비롯되
-

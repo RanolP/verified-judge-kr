@@ -415,20 +415,28 @@ def Heavy (w : World) : Prop :=
 
 /-- [법리] 주택건설사업의 '주택건설용 부동산'에는 주택과 주택단지 필수 복리시설이 들고, 그 밖의 복리시설은
 사업승인을 받아 설치했어도 들지 않는다(97누7899). 그 판결이 해석한 구 시행령(대통령령 제14447호,
-1994. 12. 23. 개정 전) 제101조 제1항 제5호에만 적용한다. -/
+1994. 12. 23. 개정 전) 제101조 제1항 제5호에만 적용한다. 주택건설사업은 대통령령 제11399호(1984. 4. 6.)부터
+그 호에 있다. -/
 def OutsideHousingUse (w : World) : Prop :=
-  Off w 14447 19941223 ∧ w.housing = true ∧ w.optionalWelfare = true
+  ¬ decreeLacks w 11399 ∧ (∀ a, w.acqDate = some a → 19840406 ≤ a) ∧ Off w 14447 19941223 ∧ w.housing = true ∧ w.optionalWelfare = true
 
 /-- 대도시 중과 제외 업종에 직접 사용하는 부동산이다(구 법 제138조 제1항 단서·구 시행령 제101조 제1항,
 법 제13조 제2항 단서·시행령 제26조 제1항). -/
 def ExemptUse (w : World) : Prop := w.exemptIndustry ∧ w.directUse
 
-/-- 등기일(제13조 체계에서는 취득일)부터 기한이 지날 때까지 그 업종에 직접 사용하지 않았다.
+/-- 유예기간의 기산일 `b`. 구 시행령 제101조 제2항은 등기일부터, 시행령 제26조 제3항은 취득일부터 센다.
+[법리] 구 체계에서 부동산등기가 지점 설치보다 앞선 경우에는 직접 사용이 가능하게 되는 지점설치일부터 센다(93누22135). -/
+def GraceStart (w : World) (b : Date) : Prop :=
+  ∃ t, taxDate w = some t ∧
+    ((OldRegime w ∧ w.eventKind = .branch ∧ w.eventDate = some b ∧ t < b) ∨
+     (b = t ∧ ¬ (OldRegime w ∧ w.eventKind = .branch ∧ ∃ e, w.eventDate = some e ∧ t < e)))
+
+/-- 기산일(`GraceStart`)부터 기한이 지날 때까지 그 업종에 직접 사용하지 않았다.
 기한은 1년이고, 주택건설사업은 3년이다(구 시행령 제101조 제2항: 대통령령 제14041호 1994. 1. 1.~, 시행령 제26조 제3항).
 1984. 4. 6.~1993. 12. 31.의 주택건설사업은 "취득 후 3년 이내 착공분"만 업종에 드는 구조여서(대통령령 제11399호)
 이 규칙으로 끌어내지 않는다. -/
 def NotUsedInTime (w : World) : Prop :=
-  ∃ b u, taxDate w = some b ∧ w.unusedUntil = some u ∧
+  ∃ b u, GraceStart w b ∧ w.unusedUntil = some u ∧
     ((w.housing = false ∧ b + 10000 ≤ u) ∨
      (w.housing = true ∧ (NewRegime w ∨ On w 14041 19940101) ∧ b + 30000 ≤ u))
 

@@ -28,82 +28,82 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 신라해운주식회사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 영도세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "대구고등법원 1984.3.29. 선고 83구318 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "부가가치세법 제2조 제1항의 규정에 의하면, 사업상 독립적으로 재화를 공급하는 자는 부가가치세를 납부할 의무가 있고,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "같은법 제6조 제1항,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "같은법시행령 제14조 제4호의 각 규정에 의하면 경매에 의하여 재화를 인도 또는 양도하는 경우도 재화의 공급으로 보고 있으므로 경매에 의하여 재화가 인도되는 경우에는 그 소유자를 재화의 공급자라 할 것이고, 경매의 실시기관에 불과한 경매법원을 가리켜 재화의 공급자라고는 할 수 없다",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "할 것인 바, 원심이 이와 같은 취지에서 이 사건 선박경매에 있어서 재화의 공급자를 선박의 소유자인 원고라고 인정하고 원고에게 이 사건 부가가치세를 부과한 것은 적법하다고 판단한 조치는 정당하고 거기에 소론과 같은 법리오해의 위법이 있다고는 할 수 없고 또 기록에 의하여 살펴보아도 원심이 위 선박의 경락당시 원고가 폐업상태에 있었다고 인정함에 족한 증거가 없다하여 원고가",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "부가가치세법 제2조 제1항 소정의 사업자가 아니라고 한 주장을 배척한 조치 역시 정당하고 거기에 소론의 위법이 있다고도 인정되지 아니한다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "논지는 모두 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "대법관 김형기(재판장) 정태균 이정우 신정철",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -111,8 +111,42 @@
    "id": "84누330-1",
    "set": "holdout",
    "old_expect": "supply",
-   "old_facts": "date := 19850924, cause := some .auction, business := some true, consideration := some true",
-   "old_note": "경매에 의해 재화가 인도되는 경우 공급자는 소유자이고 경매법원은 실시기관에 불과하다며 소유자인 원고에 대한 부과를 적법하다고 본 원심을 지지했다. 경락 당시 폐업 상태라는 증거가 없어 사업자가 아니라는 주장도 배척했다."
+   "old_note": "경매에 의해 재화가 인도되는 경우 공급자는 소유자이고 경매법원은 실시기관에 불과하다며 소유자인 원고에 대한 부과를 적법하다고 본 원심을 지지했다. 경락 당시 폐업 상태라는 증거가 없어 사업자가 아니라는 주장도 배척했다.",
+   "partial": {
+    "goal": "Goods w ∧ Transferred w",
+    "proof": "exact ⟨by simp [Goods, hf.f1], hf.f3, _, hf.f2, trivial⟩"
+   },
+   "court_conclusion": "supply",
+   "conclusion": {
+    "src": "s12",
+    "quote": "원고에게 이 사건 부가가치세를 부과한 것은 적법하다고 판단한 조치는 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "이 사건 선박경매",
+     "prop": "w.object = some .movable"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "이 사건 선박경매",
+     "prop": "w.cause = some .auction"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "선박의 소유자인 원고",
+     "prop": "w.actor = some .supplier"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "원고가 영위한 과세사업과 선박이 그 사업에 쓰였다는 인정 문장이 없다(폐업했다는 증거가 없다는 판단만 있고 이는 사업 영위 사실로 바꾸지 않았다). 경매에 의한 인도와 공급자=소유자는 사실에서 증명된다.",
+   "model": "object := some .movable\ncause := some .auction\nactor := some .supplier",
+   "same_case_doctrine": []
   }
  ]
 }

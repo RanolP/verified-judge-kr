@@ -1,8 +1,0 @@
-# literal가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-83누686-2 # 기대 unlawful; date := 19840313, income := some .dividend, payer := some true — 원천징수 소득세의 납세고지는 원천징수의무자에 대한 징수처분이고, 그 기재사항은 필요적 기재요건이므로 과세표준 등 기재를 누락한 징수처분은 위법하다. 취소를 명한 원심을 지지했다.
-
-83누686-3 # 기대 unlawful; date := 19840313, income := some .employment, payer := some true — 갑종근로소득세 원천징수분 역시 징수처분으로서 납세고지서 필요적 기재사항을 누락하였으므로 위법하다는 원심을 지지했다.
-
-85누451-1 # 기대 unlawful; date := 19890314, income := some .interest, subject := some true, payer := some true, paid — 별지4 채권자들은 원고에 대한 1984.4.29. 징수처분 전에 이자소득을 종합소득세에 합산하여 전액 납부하였으므로 원천납세의무가 소멸하였고, 그 후 원천징수의무자에게 한 이자소득세·방위세 징수처분
-86누33-1 # 기대 undetermined; date := 19890411, income := some .interest, subject := some true, payer := some true, paid — 원고들이 어음을 할인받으며 액면금에서 이자상당액을 공제한 금원만 받은 사실은 인정되나 이자를 현실적으로 지급하였다고 인정할 자료가 없다. 지급사실을 인정해 원천징수의무를 긍정한 원심은 증거 없는 사
-88누9978-3 # 기대 undetermined; date := 19890808, income := some .employment, paid := some true — 커미션이 근로소득이라는 판단은 정당하나, 국외 지점이 직접 지급한 것이라면 을종근로소득이어서 외국법인에게 원천징수의무가 없다. 원심이 지급 주체를 가리지 않고 원천징수의무를 인정한 것은 법리오해라 

@@ -18,87 +18,87 @@
   {
    "id": "s1",
    "text": "【원고, 상 고 인】 최영숙  소송대리인 변호사 김태동",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 서울특별시 마포구청장  소송수행자 이종길, 김재형",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원 판 결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1979.9.25. 선고 79구203 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  원고 소송대리인의 상고 이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "원심이",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "원고가 소외 최영국에게 금원을 대여하고 이 채권에 대한 양도담보조로 동 소외인 소유 이건 부동산을 원고 앞으로 소유권이전등기를 경료받은 이 사건 양도담보 목적의 승계취득의 경우도",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s11",
    "text": "지방세법 제105조 취득세 과세대상이 되는 부동산 취득으로 볼 것이라고 하였음은",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "동법 제104조 8호,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s13",
    "text": "제110조,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s14",
    "text": "동법시행령 제79조의 3등 관계법령의 규정을 종합 고찰하여 볼 때 정당하다",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "할 것이고 소론 법리오해의 위법있다 함을 받아들일 수 없어 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "그러므로 상고를 기각하기로 하고 상고 소송비용은 패소자의 부담으로 하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s17",
    "text": "대법관 서윤홍(재판장) 양병호 안병수 유태흥",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -106,8 +106,41 @@
    "id": "79누305-1",
    "set": "holdout",
    "old_expect": "liable",
-   "old_facts": "date := 19800129, branch := .acquire, kind := some .other, registered := some true, role := some .other",
-   "old_note": "원고가 대여금 채권의 양도담보조로 채무자 소유 부동산의 소유권이전등기를 받은 경우도 제105조의 부동산 취득에 해당한다는 원심 판단을 지지하였다."
+   "old_note": "원고가 대여금 채권의 양도담보조로 채무자 소유 부동산의 소유권이전등기를 받은 경우도 제105조의 부동산 취득에 해당한다는 원심 판단을 지지하였다.",
+   "status": "proved",
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s15",
+    "quote": "소론 법리오해의 위법있다 함을 받아들일 수 없어"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "이건 부동산을",
+     "prop": "w.subject = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "양도담보조로",
+     "prop": "w.cause = .security"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "원고 앞으로 소유권이전등기를 경료받은",
+     "prop": "w.registeredOwn"
+    }
+   ],
+   "assessments": [],
+   "goal": "Acquired w",
+   "doctrines_used": [
+    "form"
+   ],
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "model": "subject := .property\ncause := .security\nregisteredOwn := True",
+   "same_case_doctrine": []
   }
  ]
 }

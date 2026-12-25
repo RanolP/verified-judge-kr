@@ -725,7 +725,7 @@
    "note": "f3의 구절은 법원 자신의 서술(s13)에서 집었다(검토자가 피고 주장을 소개하는 구절에서 옮긴 것을 바꿨다). 판결문에는 양도의 당사자와 가액을 말하는 구절이 따로 없다. 보강: 원심(2005누1502) 처분의 경위에서 양도일·단가·수량(f4~f6)을, 원심 판단 부분에서 비상장주식이라는 사실(f7)을 더했다. 재검토: f4의 구절을 양도일을 직접 말하는 원심 판단 문장(a96)으로 바꿨고, f7의 수긍 구절을 (다)목 적용을 정당하다고 한 s16으로 바꿨다.",
    "partial": {
     "goal": "∀ m, Market w m → w.supplementary = some m ∧ w.supplementaryLawful",
-    "proof": "intro m hm\ncases hm with\n| comparable c hc => exact absurd hc (ha.a1 c)\n| listedClose v h1 h2 h3 => rw [hf.f7] at h1; cases h1\n| listedCloseControl v h1 h2 h3 h4 h5 h6 => rw [hf.f7] at h1; cases h1\n| appraisal v h1 h2 h3 => simp [AppraisalAllowed, hf.f7] at h2\n| appraisalAvg v₁ v₂ h1 h2 h3 h4 h5 h6 => simp [AppraisalAllowed, hf.f7] at h2\n| supplementary v h1 h2 h3 h4 => exact ⟨h3, h4⟩\n| rate r h1 h2 => simp [hf.f3] at h1"
+    "proof": "intro m hm\ncases hm with\n| comparable c hc => exact absurd hc (ha.a1 c)\n| listedClose v h1 h2 h3 => rw [hf.f7] at h1; cases h1\n| listedCloseControl v h1 h2 h3 h4 h5 h6 => rw [hf.f7] at h1; cases h1\n| appraisal v h1 h2 h3 => simp [AppraisalAllowed, OldDecree, hf.f7, hf.f2] at h2\n| appraisalAvg v₁ v₂ h1 h2 h3 h4 h5 h6 => simp [AppraisalAllowed, OldDecree, hf.f7, hf.f2] at h2\n| supplementary v h1 h2 h3 h4 => exact ⟨h3, h4⟩\n| rate r h1 h2 => simp [hf.f3] at h1"
    }
   }
  ],

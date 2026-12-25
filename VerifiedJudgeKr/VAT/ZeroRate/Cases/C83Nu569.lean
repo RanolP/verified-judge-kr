@@ -1,0 +1,45 @@
+import VerifiedJudgeKr.VAT.ZeroRate.Rules
+
+/-!
+# 대법원 1985-03-12 선고 83누569 (부가가치세부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_1985-03-12_83누569.md` (sha256 `8146eb39fd48861c…`).
+문장 대장: `docs/vat21/ledger/83누569.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.VAT.ZeroRate.Cases.C83Nu569
+
+namespace I1
+
+/-!
+## 쟁점 83누569-1 — hold-out(사후 검증)
+
+법원의 결론: 영세율을 적용한다(과세관행으로 보호하는 경우 포함)
+[s13] 원문: "이 영세율 해당 재화의 공급가액"
+
+**미증명** (no_facts): 먼저 공급한 것이 "내국신용장 개설을 전제로" 한 것이라는 구절이 없다. 판결문은 개설 없이 납품하고 다음 과세기간에 개설됐다는 사실과 법리만 적었다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "1981년도 제1기에" -/
+  f1 : w.supplyYear = some 1981
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    supplyYear := some 1981 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.VAT.ZeroRate.Cases.C83Nu569

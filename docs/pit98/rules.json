@@ -29,7 +29,7 @@
    "At w .incorporation",
    "At w .contribution",
    "At w .disposalPower"
-  ],
+  , "Lawful w ∧ ¬ w.unfinished", "Lawful w ∧ (∀ d, ¬ Installment w d) ∧ ¬ w.nearlyPaid 20000411"],
   "unlawful": [
    "Unlawful w",
    "At w .payment",
@@ -52,7 +52,7 @@
    "At w .incorporation",
    "At w .contribution",
    "At w .disposalPower"
-  ],
+  , "Unlawful w ∧ (∀ r, ¬ RegBeforePay w r)"],
   "undetermined": []
  },
  "weak_goals": [

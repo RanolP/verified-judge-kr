@@ -156,25 +156,27 @@
      "prop": "w.decreeBefore = some 13540"
     },
     {
-     "name": "f3",
-     "src": "s13",
-     "quote": "원고는 1985. 5. 31. 소외 2로부터 잔금 12,000,000원을 지급받았으나",
-     "prop": "w.paid = some 19850531"
-    },
-    {
      "name": "f4",
      "src": "s14",
      "quote": "원고가 이 사건 토지를 소유권이전등기 접수일인 1991. 12. 28. 양도한 것으로 보고",
      "prop": "w.premise = some (.on 19911228)"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "이 사건 토지의 양도시기는 원고와 소외 2 사이의 1985. 5. 1. 자 매매계약에 따라 그 매매대금이 청산된 1985. 5. 31.이라고 보아야 할 것",
+     "prop": "w.paid = some 19850531",
+     "note": "매수인이 부담하기로 한 양도소득세액이 대금에 드는지 다투어, 청산일은 법원의 판단으로 받는다."
+    }
+   ],
    "goal": "Unlawful w",
    "doctrines_used": [
     "buyer_borne_tax"
    ],
    "status": "proved",
-   "proof": "exact (Timing.payment 19850531 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f3).unlawful hf.f4 (by simp [Premise.Fits])",
+   "proof": "exact (Timing.payment 19850531 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) ha.a1).unlawful hf.f4 (by simp [Premise.Fits])",
    "model": "lawBefore := some 4520\ndecreeBefore := some 13540\npaid := some 19850531\npremise := some (.on 19911228)",
    "note": "대금청산일(f3)은 인정사실(s13: 1985. 5. 1. 계약의 잔금 12,000,000원을 1985. 5. 31. 지급받음. 계약금은 이미 받은 48,000,000원으로 충당, s12)에서 옮겼다. 대법원도 그 날 매매대금이 청산되었다고 보았다(s20). 매수인이 부담하기로 한 양도소득세액은 대금으로 보지 않는다는 이 판결의 법리(s19)를 전제한다. 검토자가 f3의 출처를 판단 문장(s20)에서 사실 문장(s13)으로 바꾸었다.",
    "same_case_doctrine": [

@@ -33,177 +33,177 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 용산세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2006. 12. 6. 선고 2005누29893 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고가 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "1. 상고이유 제1 내지 3점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "소득세법 제20조 제1항 소정의 근로소득은 지급형태나 명칭을 불문하고 성질상 근로의 제공과 대가관계에 있는 일체의 경제적 이익을 포함할 뿐만 아니라, 직접적인 근로의 대가 외에도 근로를 전제로 그와 밀접히 관련되어 근로조건의 내용을 이루고 있는 급여도 포함된다 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "원심판결의 이유와 기록에 의하면, 원고는",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s11",
    "text": "소외 1 주식회사의 대표이사로 1993. 3. 1.부터 2000. 5. 31.까지 근무하면서,",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s12",
    "text": "소외 1 주식회사가 발행한 주식의 100%를 소유하고 있는 미국 소재 법인인",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s13",
    "text": "(명칭 생략)회사의 모회사인 미국",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s14",
    "text": "(명칭 생략)USA회사로부터 호주",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s15",
    "text": "(명칭 생략)Australia회사에 관한 주식매수선택권(stock option)을 원고가",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s16",
    "text": "소외 1 주식회사에 계속 근무할 것과 주식매수선택권은 양도가 금지되며, 10년 이내에 행사하여야 한다는 조건으로 1996. 7. 5. 등 3회에 걸쳐 부여받은 후, 2000. 4. 5. 그 중 일부를 행사하여 행사 당시의 주식의 시가와 실제 매수가격의 차액에 상당하는 이익(이하 ‘이 사건 주식매수선택권 행사이익’이라 한다)을 얻은 사실을 알 수 있다.",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s17",
    "text": "사정이 그러하다면, 이 사건 주식매수선택권 행사이익은",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s18",
    "text": "(명칭 생략)회사의 모회사로서",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "(명칭 생략)회사와",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s20",
    "text": "소외 1 주식회사의 경영과 업무수행에 직접 또는 간접적으로 영향을 미치는 미국",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s21",
    "text": "(명칭 생략)USA회사가 원고에게 지급한 것으로서, 원고가",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s22",
    "text": "소외 1 주식회사에 제공한 근로와 일정한 상관관계 내지 경제적 합리성에 기한 대가관계가 있다고 봄이 상당하므로 이 사건 주식매수선택권 행사이익은",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s23",
    "text": "소득세법 제20조 제1항 제2호 나목 소정의 을종근로소득에 해당되고, 원고와 미국",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s24",
    "text": "(명칭 생략)USA회사 사이에 직접적인 고용관계가 없다거나 고용계약의 사용자와 주식매수선택권 부여자가 다르다고 하여 달리 볼 바가 아니라고 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s25",
    "text": "같은 취지의 원심 판단은 정당하다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s26",
    "text": "원심판결에는 상고이유에서 주장하는 바와 같이 주식매수선택권 행사이익의 법적 성격 및 그 범위, 조세법률주의에 관한 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s27",
    "text": "2. 상고이유 제4점에 대하여",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s28",
    "text": "주식매수선택권 행사이익은 행사시에 현실적으로 실현되었거나 적어도 실현가능성이 고도로 성숙·확정되어 귀속된다고 할 것이므로",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s29",
    "text": "종업원 등이 주식매수선택권을 행사한 경우에는 소득세 신고기간 내에 행사이익을 신고하여야 하고, 이를 신고하지 아니한 경우에 그 부과제척기간은",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s30",
    "text": "국세기본법 제26조의2 제1항 제2호에 의하여 신고기간 만료일 다음날부터 7년이 된다고 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s31",
    "text": "원심이 그 채택증거에 의하여, 원고가 2000. 4. 5. 이 사건 주식매수선택권을 행사하여 취득한 이익에 대하여 신고기간 만료일인 2001. 5. 31.까지 과세표준신고서를 제출하지 아니한 사실을 인정한 다음, 피고가 그 부과제척기간인 2001. 6. 1.부터 7년 이내에 이 사건 처분을 하였음은 역수상 분명하다는 이유로 원고의 주장을 배척한 것은 앞서 본 법리에 비추어 정당한 것으로 수긍이 간다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s32",
    "text": "원심판결에는 상고이유에서 주장하는 바와 같이 부과제척기간에 관한 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s33",
    "text": "3. 결 론",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s34",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자가 부담하게 하기로 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s35",
    "text": "대법관 고현철(재판장) 양승태 김지형(주심) 전수안",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -211,8 +211,43 @@
    "id": "2007두1415-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 20000405, assessed := .employment, employmentRel := some true",
-   "old_note": "[법원 구분 employment] 원고는 국내 자회사 대표이사로 근무하면서 계속 근무·양도금지·10년 내 행사 조건으로 모회사의 모회사로부터 주식매수선택권을 받아 2000. 4. 5. 행사하였다. 행사이익은 자회사 경영에 영향을 미치는 모회사가 지급한 것으로 원고의 근로와 상관관계 내지 경제적 합리성에 기한 대가관계가 있어 을종근로소득이고, 부여자와 직접 "
+   "old_note": "[법원 구분 employment] 원고는 국내 자회사 대표이사로 근무하면서 계속 근무·양도금지·10년 내 행사 조건으로 모회사의 모회사로부터 주식매수선택권을 받아 2000. 4. 5. 행사하였다. 행사이익은 자회사 경영에 영향을 미치는 모회사가 지급한 것으로 원고의 근로와 상관관계 내지 경제적 합리성에 기한 대가관계가 있어 을종근로소득이고, 부여자와 직접 ",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s23",
+    "quote": "소득세법 제20조 제1항 제2호 나목 소정의 을종근로소득에 해당되고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "대표이사로 1993. 3. 1.부터 2000. 5. 31.까지 근무하면서",
+     "prop": "w.laborProvided = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "2000. 4. 5. 그 중 일부를 행사하여",
+     "prop": "w.exerciseYear = some 2000"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "이하 ‘이 사건 주식매수선택권 행사이익’이라 한다",
+     "prop": "w.payment = some .stockOptionGain"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "labor_scope"
+   ],
+   "model": "laborProvided := some true\nexerciseYear := some 2000\npayment := some .stockOptionGain",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "근로와의 대가관계(상관관계·경제적 합리성)를 원자 사실에서 끌어내는 규칙이 없다. 이 판결의 그 판단은 근로소득의 정의를 그대로 말하는 다툼 대상(성격 규정)이라 전제로 받으면 순환이다. 사람이 정할 것: 이 판단을 판단 전제로 받을 수 있는지.",
+   "same_case_doctrine": [
+    "labor_scope"
+   ]
   }
  ]
 }

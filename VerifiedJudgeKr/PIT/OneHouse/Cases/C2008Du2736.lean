@@ -92,7 +92,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s35] 원문: "구 소득세법 시행령 제154조 제1항에서 정하는 거주요건이 충족된 것이라고는 할 수 없다" -/
   a1 : ¬ Res w 24
-  /-- [s49] 원문: "본 사건에는 적용될 수 없다" -/
+  /-- [s48] 원문: "위와 같은 각 부칙 조항은 개정된 각 시행령의 시행 당시 이미 동거봉양을 위하여 세대가 합쳐져 있는 경우에 적용되는 것이므로, 그 시행 이후인 2005. 12. 2. 비로소" -/
   a2 : ¬ w.transitional
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
