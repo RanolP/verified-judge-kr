@@ -111,3 +111,9 @@
 
 전치를 다시 거칠 필요가 없다는 주장을 법원이 배척한 쟁점은 목표를 `Unlawful w ∧ ¬ Excused w`로 둔다. `Unlawful`만으로는
 그 판단 없이 성립한다. 쟁점별 판정은 `docs/contested_exceptions_main_rest.md`에 있다.
+
+## 2026-12-25 독립 검토 뒤
+
+판정 전체는 `docs/independent_review_gift45_pit98_nts55_inh13.md`.
+
+- `supersedes`(뒤의 처분이 앞의 처분을 흡수하는지)는 평가라 판단 전제로 받는다(2012두20618).
