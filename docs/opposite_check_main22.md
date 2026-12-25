@@ -237,3 +237,11 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `AccidentOnOrAfter`, `BarredStrict`, `OverLimit`
 
 걸린 목표 없음. `Barred`는 "주장된 사유가 모두 불성립"이라는 약한 결론이라 `Prosecutable`과 함께 성립할 수 있다(읽기만).
+
+### metro13
+
+규칙 정의·생성자 38개 중 증명에 쓰여 시험 대상이 된 것 37개, 못 한 것 1개. 쟁점 110개(법원 결론 없음 4) 중 반대 목표를 시도한 쟁점 106개, 시도한 목표 395개, 걸린 목표 8개, 대조군 21/40.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `NotUsedInTime`
+
+걸림 8건은 (마): 중과 아님 사건(2019두39918, 2003두7293, 79누73)의 `TriggerMet`/`Scope`는 요건 하나다. `Heavy` 자체는 안 나왔다.
