@@ -145,16 +145,22 @@
      "prop": "w.activity = .technicalService",
      "src": "s9",
      "quote": "위 한국전력공사에 기술용역을 제공하고"
+    },
+    {
+     "name": "f4",
+     "prop": "∃ d, w.supplyDate = some d ∧ d < 19990101",
+     "src": "s9",
+     "quote": "1982.7.20. 과학기술처장관의 기술도입승인을 얻어 그해 12.1.부터"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "foreignTechIncluded"
    ],
-   "model": "foreignTechCorporation := true\nscienceMinisterApproval := true\nactivity := .technicalService",
+   "model": "foreignTechCorporation := true\nscienceMinisterApproval := true\nactivity := .technicalService\nsupplyDate := some 19821201",
    "status": "proved",
    "goal": "Exempt w",
-   "proof": "have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2⟩\nsimp [Exempt, MainExempt, h]",
+   "proof": "have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2, hf.f4⟩\nsimp [Exempt, MainExempt, h]",
    "note": "기술분야 법인이라는 점은 같은 문장의 \"기술건설 및 관련용역업을 사업목적으로 하여\".",
    "same_case_doctrine": [
     "foreignTechIncluded"

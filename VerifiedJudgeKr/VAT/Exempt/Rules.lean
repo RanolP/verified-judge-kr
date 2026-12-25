@@ -315,10 +315,13 @@ def TransportExempt (w : World) : Prop := w.activity = .passengerTransport ∧ �
 
 /-! ## 법 제12조 제1항 제10호: 금융·보험용역 -/
 
-/-- [법리] 면세 금융·보험업은 본질적 요소가 있는 본래의 업무를 말한다. 조사 같은 관련 업무는 들지 않는다. -/
+/-- [법리] 면세 금융·보험업은 본질적 요소가 있는 본래의 업무를 말한다. 조사 같은 관련 업무는 들지 않는다.
+다만 대통령령 제17460호(2002. 1. 1. 이후 공급분)부터 보험조사·보고용역은 보험업에 든다.
+같은 개정의 손해사정·보험계리용역은 옮기지 않았다. -/
 def CoreFinance (w : World) : Prop :=
   w.activity = .insuranceUnderwriting ∨ w.activity = .coreBanking ∨
-    w.activity = .housingFundLotteryIssue -- [법리 2003두13632] 스스로 주체가 된 주택복권 발행
+    w.activity = .housingFundLotteryIssue ∨ -- [법리 2003두13632] 스스로 주체가 된 주택복권 발행
+    (w.activity = .insuranceInvestigation ∧ ∃ d, w.supplyDate = some d ∧ 20020101 ≤ d)
 
 /-! ## 법 제12조 제1항 제15호: 도서관 등 입장 -/
 
@@ -454,14 +457,20 @@ def QuasiLoanInterestExempt (w : World) : Prop :=
 
 /-! ## 시행령 제35조 제2호 (다)목: 기술용역 -/
 
-/-- 구 기술용역육성법의 기술용역(고도의 과학기술을 응용한 검사 등)만 옮겼다. 공급자가 외국법인이어도 된다. -/
-def TechServiceExempt (w : World) : Prop := w.activity = .facilityInspection ∧ w.highTechApplied
+/-- 구 기술용역육성법의 기술용역(고도의 과학기술을 응용한 검사 등)만 옮겼다. 공급자가 외국법인이어도 된다.
+
+제2호 (다)목과 제1호 (다)목의 설계·기술용역은 대통령령 제15973호로 삭제되었다. 같은 영 부칙 제4조에 따라
+1999. 1. 1. 이후 제공이 개시되는 분부터 과세다. 아래 네 규칙은 그 전에 공급(제공 개시)한 것이 알려진
+경우만 담는다. -/
+def TechServiceExempt (w : World) : Prop :=
+  w.activity = .facilityInspection ∧ w.highTechApplied ∧ ∃ d, w.supplyDate = some d ∧ d < 19990101
 
 /-! ## 시행령 제35조 제2호 (다)목: 외국 기술사업자 -/
 
 /-- [법리 89누4123] 과학기술처장관의 승인을 얻은 외국단체도 기술사업 또는 유사한 업을 영위하는 자다. -/
 def ForeignTechExempt (w : World) : Prop :=
-  w.activity = .technicalService ∧ w.foreignTechCorporation = true ∧ w.scienceMinisterApproval = true
+  w.activity = .technicalService ∧ w.foreignTechCorporation = true ∧ w.scienceMinisterApproval = true ∧
+    ∃ d, w.supplyDate = some d ∧ d < 19990101
 
 /-! ## 법 제12조 제1항 제18호: 국가 등에 무상으로 공급하는 재화·용역 -/
 
@@ -469,7 +478,9 @@ def ForeignTechExempt (w : World) : Prop :=
 무상사용권을 주기로 한 약정이나 기부가액만큼의 사용료 면제는 그런 이익이다. -/
 def ReturnBenefit (w : World) : Prop := w.useRightByAgreement = true ∨ w.feeWaivedUpToValue = true
 
-def GratisToStateExempt (w : World) : Prop := w.recipientIsState = true ∧ ¬ ReturnBenefit w
+/-- 제18호는 국내 공급의 면세다. 수입은 법 제12조 제2항이 따로 정하므로 뺀다(`DonatedImportExempt`). -/
+def GratisToStateExempt (w : World) : Prop :=
+  w.activity ≠ .goodsImport ∧ w.recipientIsState = true ∧ ¬ ReturnBenefit w
 
 /-! ## 법 제12조 제1항: 토지의 공급 -/
 
@@ -488,13 +499,14 @@ def HousingExempt (w : World) : Prop := w.activity = .buildingLease ∧ w.actual
 옮기지 못해, 주된 재화·용역을 함께 공급하지 않는 경우만 담는다. -/
 def IndividualTechService (w : World) : Prop :=
   w.supplierForm = some .individual ∧ w.orderedDirectly = true ∧ w.suppliesMain = false ∧
-    (w.activity = .engineeringDesign ∨ (w.activity = .technicalService ∧ w.highTechApplied))
+    (w.activity = .engineeringDesign ∨ (w.activity = .technicalService ∧ w.highTechApplied)) ∧
+    ∃ d, w.supplyDate = some d ∧ d < 19990101
 
 /-- 기술사업·설계제도사업 등. [법리 95누7376, 98두2119] 기술사·건축사 또는 동급 이상의 자격이 있어야 하고,
 [법리 98두2713] 과세사업에 부수되지 않아야 한다. -/
 def QualifiedTechBusiness (w : World) : Prop :=
   (w.activity = .engineeringDesign ∨ w.activity = .technicalService) ∧
-    w.technicalQualification = some true ∧ ¬ Incidental w
+    w.technicalQualification = some true ∧ ¬ Incidental w ∧ ∃ d, w.supplyDate = some d ∧ d < 19990101
 
 /-! ## 법 제12조 제1항 제7호: 방송 (광고 제외) -/
 

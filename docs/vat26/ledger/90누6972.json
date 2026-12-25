@@ -213,7 +213,7 @@
    "unproved_reason": "무상사용권 취득이 기부채납의 대가인지가 곧 다툼인데, 기부와 무상사용을 맞바꾸기로 한 협약·계약·허가조건이나 사용료 면제액 같은 더 낮은 인정사실이 없다. 있는 것은 '대가'라는 판단뿐이다.",
    "partial": {
     "goal": "ReturnBenefit w → ¬ GratisToStateExempt w",
-    "proof": "intro h hg\nexact hg.2 h"
+    "proof": "intro h hg\nexact hg.2.2 h"
    },
    "same_case_doctrine": []
   }

@@ -188,7 +188,7 @@
    "unproved_reason": "무상사용허가가 기부와 별개의 처분이고 법률형식상 대가관계가 없어, '실질적·경제적 대가관계'인지가 곧 다툼이다. 협약·계약이나 사용료 면제액 같은 더 낮은 사실이 없다.",
    "partial": {
     "goal": "ReturnBenefit w → ¬ GratisToStateExempt w",
-    "proof": "intro h hg\nexact hg.2 h"
+    "proof": "intro h hg\nexact hg.2.2 h"
    },
    "same_case_doctrine": []
   }
