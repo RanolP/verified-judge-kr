@@ -117,7 +117,15 @@
      "prop": "w.claimExisted = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "이를 전기오류수정손실로 처리하더라도 1998 사업년도의 손금에 산입할 것이 아니라",
+     "prop": "¬ w.accountingAllows",
+     "note": "상고이유 제2점의 판단(원심, s13에서 수긍)"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s9",
@@ -127,8 +135,8 @@
     "claim_needed"
    ],
    "goal": "NotDeductible w",
-   "proof": "exact .noClaim hf.f1 hf.f2\n",
-   "model": "writeOff := true\nclaimExisted := some false",
+   "proof": "exact .noClaim hf.f1 hf.f2 ha.a1\n",
+   "model": "writeOff := true\nclaimExisted := some false\naccountingAllows := False",
    "same_case_doctrine": [
     "claim_needed"
    ]

@@ -46,3 +46,13 @@ legalize-kr 이력에서 공포일 기준으로 꺼내 읽었다(원문은 싣�
 
 - `guarantee` 법리의 출처에서 2005두4731을 뺐다. 그 판결이 일반 법리로 적은 것은 회사분할의 연대책임이고 보증 구상채권은 적용만 한다.
 - 86누499-2는 `unprovedExtra`(2002두2673·2004두14168, 뒤 판결) 대신 `absentCost`(86누121)로 증명한다. 원문에서 별도 경비 주장은 상고논지에만 있다.
+
+## 2026-12-25 다툰 예외·요건 점검(ct_4b79fe45)
+
+판결문에서 다툰 것이 규칙·목표·전제 어디에도 없던 증명을 고쳤다. 판정 표는 `docs/contested_exceptions_new_b.md`.
+
+- `purposeCost`에 `¬ revenueBusinessCost`(83누4-2 광고선전비 주장).
+- `guaranteeLoss`에 `¬ unrelatedGuarantee`(87누737-1 업무무관 주장).
+- `closedDebtor`·`executionLoss`·`limitationLoss`에 `fixedThisYear`(귀속 사업연도. 2006두1098은 피고가 다툼, 88누3123은
+  같은 판결의 원고 상고 부분이 앞 사업연도 확정을 이유로 손금을 부인한다).
+- `mergerLoss`·`noClaim`에 `¬ accountingAllows`(구 법 제17조 제3항. 2008두2330·2003두6870에서 다툼).

@@ -35,7 +35,8 @@
   "paidNearlyAll",
   "permitEvasion",
   "nameRecoveryOnly",
-  "substantivelyGratuitous"
+  "substantivelyGratuitous",
+  "shamRescission"
  ],
  "rule_predicates": [
   "InScope",

@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "권한초과행위허가를 얻어 1979.6.5. 이를 소외 3, 소외 4 등에게 매도한" -/
+  /-- [s10] 원문: "원고는 부재자의 재산관리인으로서 법원의 허가를 얻어 이 사건 임야를 매각 처분한" -/
   f1 : .holder ∈ w.soldAsPropertyManager
   /-- [s8] 원문: "1979.6.5" -/
   f2 : w.date = some 19790605
