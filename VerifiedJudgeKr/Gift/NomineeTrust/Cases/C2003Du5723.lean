@@ -39,12 +39,14 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이 중 이 사건 주식 13,423주를 원고 앞으로 명의신탁하기로 하고" -/
   a1 : w.ownerDiffers
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  have _ := hf.f4
-  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-  · simp [Has, hf.f1]
-  · simp [Target, hf.f2]
-  · simp [Recorded, hf.f3]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w := by
+  refine ⟨?_, ?_⟩
+  · have _ := hf.f4
+    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+    · simp [Has, hf.f1]
+    · simp [Target, hf.f2]
+    · simp [Recorded, hf.f3]
+  · simp [Unilateral, hf.f4]
 
 #assert_no_extra_axioms holding
 

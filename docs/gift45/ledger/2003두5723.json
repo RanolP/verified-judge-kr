@@ -152,14 +152,14 @@
      "note": "소외 1이 매수한 주식을 원고 앞으로 명의신탁했다는 원심 인정·판단. 같은 문장에서 대법원이 '원심의 위와 같은 인정과 판단은 정당'하다고 했다."
     }
    ],
-   "goal": "Deemed w",
+   "goal": "Deemed w ∧ ¬ Unilateral w",
    "doctrines_used": [
     "target_legal_registry"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f4\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
+   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f4\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· simp [Unilateral, hf.f4]",
    "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nconsent := some true\nownerDiffers := True",
-   "note": "s9는 원심 인정을 소개하고 같은 문장에서 수긍한다. 명의개서 시기는 '1999. 12. 26.경(또는 최소한 같은 달 말경)'으로만 인정되어 regDate로 옮기지 않았다(공포번호 표기로 버전이 정해져 필요 없다). 조세회피 목적은 다투어지지 않았다. 증여재산가액 평가(상고이유 제1점)는 이 영역의 쟁점이 아니다.",
+   "note": "s9는 원심 인정을 소개하고 같은 문장에서 수긍한다. 명의개서 시기는 '1999. 12. 26.경(또는 최소한 같은 달 말경)'으로만 인정되어 regDate로 옮기지 않았다(공포번호 표기로 버전이 정해져 필요 없다). 조세회피 목적은 다투어지지 않았다. 증여재산가액 평가(상고이유 제1점)는 이 영역의 쟁점이 아니다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "same_case_doctrine": []
   }
  ]

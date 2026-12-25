@@ -161,6 +161,12 @@ structure World where
   similar : Evidence → Prop
   -- [평가] 보충적 평가방법을 법령이 정한 대로 적용했다(법 제61조~제65조와 그 시행령의 산식·기준).
   suppApplied : Prop
+  -- 비상장주식의 순손익액에 조세특례제한법(2005. 12. 31. 법률 제7839호 개정 전) 제4조·제9조의
+  -- 준비금 환입액을 가산해 보충적 평가를 했다.
+  reserveAddedBack : Bool
+  -- 그 주식 자체에는 질권·양도담보가 없는데, 순자산가액을 산정하면서 구 상속세법 제9조 제4항·
+  -- 시행령 제5조의2(담보재산의 평가)를 적용했다.
+  netAssetPledgeRule : Bool
   -- [평가] 일정한 조건이 충족될 것을 전제로 평가하는 등 상속세·증여세의 납부목적에 적합하지 않은 감정가액이다
   -- (시행령 제49조 제1항 제2호 단서 가목).
   unfit : Evidence → Prop
@@ -391,6 +397,14 @@ def Lawful (w : World) : Prop :=
 def Excluded (w : World) : Prop :=
   w.method = .market ∧ ∃ e, e ∈ w.used ∧ ExcludedValue w e
 
+/-- 보충적 평가를 법리에 어긋나게 했다. `Excluded`처럼 위법 사유이므로 `Lawful`에는 넣지 않는다.
+* [법리] 조특법 제4조·제9조의 준비금 환입액은 가공의 익금이어서 순손익액에 가산할 수 없다(2011두22280).
+* [법리] 구 상속세법 제9조 제4항·시행령 제5조의2는 주식 자체가 담보로 제공된 경우에만 적용하고,
+  순자산가액을 산정할 때에는 적용하지 않는다(94누4783, 95누5301). -/
+def Misapplied (w : World) : Prop :=
+  w.method = .supplementary ∧
+    ((w.asset = .unlistedShare ∧ w.reserveAddedBack = true) ∨ (OldLaw w ∧ w.netAssetPledgeRule = true))
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- `P`가 `Q`를 함의하면 `DatesIn`도 그렇다. -/
@@ -521,6 +535,8 @@ def World.base : World where
   stable := fun _ => False
   similar := fun _ => False
   suppApplied := False
+  reserveAddedBack := false
+  netAssetPledgeRule := false
   unfit := fun _ => False
   notAsIs := fun _ => False
   insiderBuyer := fun _ => False

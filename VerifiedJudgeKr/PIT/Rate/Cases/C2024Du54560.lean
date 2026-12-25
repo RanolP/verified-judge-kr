@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.applied = .multiHouse 3
   /-- [s10] 원문: "2021. 9. 30. 이 사건 종전 주택을 5억 4,500만 원에 양도" -/
   f2 : w.transferDate = some 20210930
-  /-- [s13] 원문: "1세대 3주택(2주택 및 1분양권)" -/
+  /-- [s10] 원문: "2021. 4. 29. 군포시 (주소 2 생략), (동호수 2 생략)을 취득하였다가 2021. 9. 30. 이 사건 종전 주택을" -/
   f3 : w.houses = some 2
   /-- [s11] 원문: "2021. 10. 1. 그에 관한 분양계약을 체결하였다" -/
   f4 : w.presaleContracts = [20211001]

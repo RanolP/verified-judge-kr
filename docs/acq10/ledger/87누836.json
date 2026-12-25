@@ -190,11 +190,11 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "판결문에 구법 표기(제n호로 개정되기 전의 것)도 취득일도 없어, 목표 ActualBarredOn w .deed가 요구하는 OldRegime(2023년 전 체계의 법이 적용됨)을 끌어낼 수 없다. 처분이 사실상의 취득가격(도급금액)을 과세표준으로 삼았고 공사도급계약서로는 증서 사유가 충족되지 않는다는 점만 부분 증명했다.",
+   "unproved_reason": "판결문에 구법 표기(제n호로 개정되기 전의 것)도 취득일도 없어, 목표 ActualBarredOn w .deed가 요구하는 OldRegime(2023년 전 체계의 법이 적용됨)을 끌어낼 수 없다. 1989. 1. 1.부터의 조문은 국가·지방자치단체에 제출된 매매계약서·신고서 또는 법인 서명날인 계약서를 증서로 보는데 그 요건에 관한 문장도 없다. 처분이 사실상의 취득가격(도급금액)을 과세표준으로 삼았고, 1989년 전 법이 적용되면 공사도급계약서로는 증서 사유가 충족되지 않는다는 점만 부분 증명했다.",
    "note": "원심의 인정·판단(s7~s18)을 대법원이 s19에서 수긍했다. a1은 시행령 제82조의2의 증서에 공사도급계약서가 들지 않는다는 원심 해석이다.",
    "partial": {
-    "goal": "w.basis = some .actual ∧ ¬ GroundMet w .deed",
-    "proof": "refine ⟨hf.f3, ?_⟩\nintro h\nsimp only [GroundMet] at h\nrw [hf.f4] at h\nrcases h with ⟨_, _, h, _⟩ | ⟨_, _, _, h, _⟩ | ⟨_, _, h, _⟩\n· exact absurd h (by decide)\n· exact ha.a1 h\n· rcases h with h | h | ⟨_, h⟩\n  · exact absurd h (by decide)\n  · exact absurd h (by decide)\n  · exact ha.a1 h"
+    "goal": "w.basis = some .actual ∧ (lawOff w 4028 19890101 → ¬ GroundMet w .deed)",
+    "proof": "refine ⟨hf.f3, ?_⟩\nintro old h\nsimp only [GroundMet] at h\nrw [hf.f4] at h\nrcases h with ⟨_, _, h, _⟩ | ⟨_, _, _, h, _⟩ | ⟨new, _⟩\n· exact absurd h (by decide)\n· exact ha.a1 h\n· simp only [lawOn, lawOff, hf.f1] at old new\n  exact Nat.not_lt.mpr new old"
    },
    "model": "basis := some .actual\ndeed := some .contract\ncause := some .construction\nfiled := some true",
    "same_case_doctrine": []

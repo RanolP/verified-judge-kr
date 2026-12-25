@@ -262,24 +262,34 @@
      "name": "f7",
      "src": "whole",
      "prop": "w.startShift = none"
+    },
+    {
+     "name": "f8",
+     "src": "s31",
+     "quote": "원고가 2000. 4. 5. 이 사건 주식매수선택권을 행사하여 취득한 이익",
+     "prop": "w.optionGain = true"
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s29",
-     "quote": "소득세 신고기간 내에 행사이익을 신고하여야 하고",
-     "prop": "¬ FilingExcused w",
-     "note": "주식매수선택권 행사이익에 신고의무가 있다는 법원의 판단. 연말정산·소득처분에 관한 사실 문장은 없다."
+     "src": "s23",
+     "quote": "소득세법 제20조 제1항 제2호 나목 소정의 을종근로소득에 해당되고",
+     "prop": "w.classBWage",
+     "note": "행사이익의 소득 구분에 관한 이 판결의 판단(s22~s23)"
     }
    ],
    "goal": "Within w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "option_gain_unfiled"
+   ],
    "status": "proved",
-   "proof": "have hs : StartsOn w 20010601 := startsOn_filing w 20010531 20010601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 hf.f4 (by decide)\nhave hp : Plain w 20010601 20150101 := by\n  unfold Plain\n  split\n  · trivial\n  · decide\n  · decide\nrefine within_of_seven w 20010601 hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) hp ⟨hf.f5, ha.a1⟩ ?_\nexact Nat.lt_of_lt_of_le hf.f6 (by decide)",
-   "model": "filingDue := 20010531\nfiledInTime := false\nassessed := 20020101",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨?_⟩⟩\nsimp [FilingExcused, model, World.base]",
-   "same_case_doctrine": [],
+   "proof": "have hs : StartsOn w 20010601 := startsOn_filing w 20010531 20010601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 hf.f4 (by decide)\nhave hp : Plain w 20010601 20150101 := by\n  unfold Plain\n  split\n  · trivial\n  · decide\n  · decide\nrefine within_of_option w 20010601 hs hf.f3 (Or.inl hf.f2) hf.f1 (by decide) hp hf.f8 ha.a1 hf.f5 ?_\nexact Nat.lt_of_lt_of_le hf.f6 (by decide)",
+   "model": "filingDue := 20010531\nfiledInTime := false\nassessed := 20020101\noptionGain := true\nclassBWage := True",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, by decide, rfl, rfl⟩, ⟨trivial⟩⟩",
+   "same_case_doctrine": [
+    "option_gain_unfiled"
+   ],
    "note": "검토자: 'w.regime = none'(판결문 전체 부재) 전제를 뺐다. 판결문에 미국 법인이 부여한 주식매수선택권이라는 사실이 있어 국제거래 언급이 없다고 단정하기 어렵고, 기산일 2001. 6. 1.은 어느 경우든 2015. 1. 1. 전이어서 Plain은 전제 없이 증명된다."
   }
  ]

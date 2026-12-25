@@ -150,16 +150,23 @@
      "quote": "이 사건 각 유상증자분 주식은 소외 2가 원고들에게 그 명의를 신탁한 것으로서",
      "prop": "w.ownerDiffers",
      "note": "원심 판단. 대법원이 s10에서 수긍했다."
+    },
+    {
+     "name": "a2",
+     "src": "s13",
+     "quote": "이 사건 명의신탁에 조세회피의 목적이 없다고 할 수 없다",
+     "prop": "w.avoidance",
+     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md)."
     }
    ],
-   "goal": "NewTrust w",
+   "goal": "NewTrust w ∧ ¬ NoAvoidance w",
    "doctrines_used": [
     "new_trust"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := ha.a1\nexact Or.inr (Or.inl hf.f2)",
-   "model": "lawBefore := some 5193\norigin := .paidInIncrease\nasset := .share\nownerDiffers := True",
-   "note": "원심 인정사실(s9)을 대법원이 s10에서 수긍했다. 판결문에는 유상증자분 주식이 주주명부에 원고들 이름으로 올랐다는 구절이 없어(‘원고들 명의로 신주인수대금을 납입’뿐) Recorded를 끌어낼 수 없으므로 Deemed w가 아니라 '별개의 새로운 명의신탁'(NewTrust w)만 증명했다. a1은 증명에 쓰이지 않는다.",
+   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f1\n  have _ := hf.f3\n  have _ := ha.a1\n  exact Or.inr (Or.inl hf.f2)\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · rcases hf.f1 with e | e <;> simp [Lacks, e] at h",
+   "model": "lawBefore := some 5193\norigin := .paidInIncrease\nasset := .share\nownerDiffers := True\navoidance := True",
+   "note": "원심 인정사실(s9)을 대법원이 s10에서 수긍했다. 판결문에는 유상증자분 주식이 주주명부에 원고들 이름으로 올랐다는 구절이 없어(‘원고들 명의로 신주인수대금을 납입’뿐) Recorded를 끌어낼 수 없으므로 Deemed w가 아니라 '별개의 새로운 명의신탁'(NewTrust w)만 증명했다. a1은 증명에 쓰이지 않는다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다. 앞 note의 목표 설명은 이 변경 전의 것이다.",
    "same_case_doctrine": [
     "new_trust"
    ]
@@ -201,7 +208,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "법원은 '다른 뚜렷한 목적에서 이루어졌다는 점에 대한 원고들의 입증이 없으므로 조세회피의 목적이 없다고 할 수 없다'고만 했다. 증명책임에 따른 판단이고 조세회피 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없다(추정·증명책임은 규칙으로 옮겨져 있지 않다).",
+   "unproved_reason": "법원은 '다른 뚜렷한 목적에서 이루어졌다는 점에 대한 원고들의 입증이 없으므로 조세회피의 목적이 없다고 할 수 없다'고만 했다. 증명책임에 따른 판단이고 조세회피 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없다(추정·증명책임은 규칙으로 옮겨져 있지 않다). (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)",
    "partial": {
     "goal": "Has w 4283 19910101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· rcases hf.f1 with h | h <;> simp [Has, h]\n· simp [Target, hf.f2]"

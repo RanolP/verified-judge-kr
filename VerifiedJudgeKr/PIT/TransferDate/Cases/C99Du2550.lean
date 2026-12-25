@@ -44,8 +44,15 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1990. 6. 21. 이 사건 상업용지의 지번 및 지적이 확정되자" -/
   f9 : w.completion = some 19900621
 
-theorem holding (w : World) (hf : Findings w) : Lawful w := by
-  exact (Timing.payment 19881116 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f4).lawful hf.f5 (by simp [Premise.Fits])
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "시행령 제162조 제2항 소정의 '완성 또는 확정되지 아니한 자산을 양도 또는 취득한 경우'에 해당한다고 할 수 없" -/
+  a1 : ¬ w.unfinished
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w ∧ ¬ w.unfinished := by
+  refine ⟨?_, ?_⟩
+  · exact (Timing.payment 19881116 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f4).lawful hf.f5 (by simp [Premise.Fits])
+  · exact ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -60,8 +67,8 @@ def model : World :=
     reg := some 19910628
     completion := some 19900621 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

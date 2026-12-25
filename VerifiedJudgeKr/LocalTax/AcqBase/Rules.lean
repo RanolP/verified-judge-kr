@@ -250,6 +250,11 @@ structure World where
   -- [평가] 구 시행령 제82조의2가 정한 '판결문 등'(1988. 12. 31.까지)·'증서'(1995. 12. 31.까지. 공정증서·검인계약서 밖의 것)에
   -- 해당한다(조문을 확인하지 못해 판단으로 받는다).
   oldDecreeDoc : Prop
+  -- 그 계약서가 국가·지방자치단체(1994. 12. 30.까지는 구 법 제110조의3·제110조의4의 공공단체 포함)에 제출된
+  -- 매매계약서(매도증서 포함)·신고서다(구 시행령 제82조의2 제2항 제3호). 제출 시기는 묻지 않는다(95누1491).
+  deedSubmitted : Option Bool
+  -- 그 계약서가 법인이 서명날인한 계약서다(같은 호).
+  deedCorpSigned : Option Bool
   -- [평가] 소득세법 제101조 제1항의 거래(부당행위계산)로 인한 취득이다.
   unfairIncomeTax : Prop
   -- [평가] 법인세법 제52조 제1항의 거래(부당행위계산)로 인한 취득이다.
@@ -357,9 +362,9 @@ def JudgmentOk (w : World) : Prop :=
 * 제3호 "판결문·법인장부 중 대통령령이 정하는 것에 의하여 취득가격이 입증되는 취득".
   [법리] 그 자료로 입증되는 가격이 당해 물건의 사실상의 취득가격이어야 한다(95누1491, 2013두11680).
 * 증서: 1980. 1. 1.(법률 제3174호)부터 "대통령령이 정하는 것", 1989. 1. 1.(법률 제4028호)부터 제6항
-  (공정증서·검인계약서 등, 구 시행령 제82조의2 제2항), 1996. 1. 1.(법률 제4995호) 삭제.
-  제6항의 '등'에 드는 그 밖의 계약서(95누1491은 검인계약서가 아닌 매매계약서를 제6항의 "기타 증서"로 보았다)는
-  조문을 확인하지 못해 `oldDecreeDoc`(판단)으로 받는다.
+  (구 시행령 제82조의2 제2항: 1. 공정증서, 2. 검인계약서, 3. 기타증서), 1996. 1. 1.(법률 제4995호) 삭제.
+  제3호 기타증서는 국가·지방자치단체(·1994. 12. 30.까지는 공공단체)에 제출된 매매계약서·신고서 또는 법인이
+  서명날인한 계약서다(1988. 12. 31.판부터 1995. 8. 21.판까지 대조). 입증은 `deedProves`가 맡는다.
 * 제5호: 법률 제7843호(2006. 1. 1., 부칙 제3조 제1항: 시행 후 최초 취득분부터).
   검증이 이루어지지 않았으면 해당하지 않는다(문언, 2009두23570). -/
 def GroundMet (w : World) : Ground → Prop
@@ -373,7 +378,8 @@ def GroundMet (w : World) : Ground → Prop
     (lawOn w 1803 19660803 ∧ lawOff w 3174 19800101 ∧ w.deed = some .notarized ∧ w.deedProves) ∨
     (lawOn w 3174 19800101 ∧ lawOff w 4028 19890101 ∧ (∃ d, w.deed = some d) ∧ w.oldDecreeDoc ∧ w.deedProves) ∨
     (lawOn w 4028 19890101 ∧ lawOff w 4995 19960101 ∧
-      (w.deed = some .notarized ∨ w.deed = some .sealedContract ∨ (w.deed = some .contract ∧ w.oldDecreeDoc)) ∧
+      (w.deed = some .notarized ∨ w.deed = some .sealedContract ∨
+        (w.deed = some .contract ∧ (w.deedSubmitted = some true ∨ w.deedCorpSigned = some true))) ∧
       w.deedProves)
   | .report => lawOn w 7843 20060101 ∧ w.reportFiled = some true ∧ w.reportVerified = some true
 
@@ -725,6 +731,8 @@ def World.base : World where
   booksProve := False
   deedProves := False
   oldDecreeDoc := False
+  deedSubmitted := none
+  deedCorpSigned := none
   unfairIncomeTax := False
   unfairCorpTax := False
   unfairCalc := False
