@@ -43,6 +43,8 @@ from common import *
 
 BANNED = ['sorry', 'axiom', 'admit', 'native_decide', 'unsafe', 'implemented_by', 'opaque', 'ofReduceBool',
           'set_option', 'macro', 'elab', 'open ', 'import ', 'theorem ', 'instance ', 'end ', 'namespace ']
+# 모르는 값을 담는 가려진 필드와 상수. 전제가 값을 말하면 미정이어야 할 결론이 어느 쪽으로든 증명된다.
+HIDDEN = re.compile(r'undetermined[A-Za-z0-9_]*|unknown(Listing|Measure|Dominated|Before|StateException)')
 SET_KO = {'calibration': '보정용', 'validation': '검증용(사후 검증)', 'holdout': 'hold-out(사후 검증)',
           'holdout2': '두 번째 hold-out(사후 검증)', 'post_holdout': '옛 hold-out(사후 검증)',
           'post_validation': '옛 검증용(사후 검증)', 'transfer': '이전 시험(사후 검증)'}
@@ -163,6 +165,9 @@ def check(led, rules):
                 ids = idents(p['prop'])
                 if any(b.strip() in ids for b in BANNED) or '--' in p['prop'] or '\n' in p['prop']:
                     raise Bad(f'{where}: prop에 금지된 글자')
+                hidden = sorted(i for i in ids if HIDDEN.fullmatch(i))
+                if hidden:
+                    raise Bad(f'{where}: 가려진 값 {hidden}은 전제에 적을 수 없음')
                 if kind == 'findings':
                     if p['src'] == 'whole':
                         if not any(re.fullmatch(rf'w\.{f}\s*=\s*none', p['prop'].strip())
