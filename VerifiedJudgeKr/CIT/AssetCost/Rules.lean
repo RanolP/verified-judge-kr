@@ -61,6 +61,9 @@ inductive Measure
   | revaluedBook
   deriving Repr, DecidableEq
 
+/-- 규칙이 정하지 못하는 때의 측정치 기본값. 속이 가려져 있어 어느 값과도 같다거나 다르다고 증명되지 않는다. -/
+opaque unknownMeasure : Measure := .price
+
 structure World where
   /-- 취득일. 시기 안의 경계(2001~2002, 2014~2015)를 따질 때 쓴다. -/
   acqDate : Option Date
@@ -153,7 +156,7 @@ def eraOfDate (d : Date) : Era :=
 * 합병·분할로 받은 주식: 종전 장부가액 + 의제배당 + 분여이익.
 * 현물출자 대가 주식: 시가. 2010.7.부터 적격이면 출자 자산 장부가액이었고, 영 제25194호가 삭제했다(부칙 제2조: 2014. 1. 1.
   이후 개시하는 사업연도분부터). 2014년 중 적격 취득은 사업연도 개시일을 모르면 정할 수 없다.
-* 정할 수 없는 때(합병신주의 1998년 이전 포함)는 `undeterminedMeasure`를 돌려준다. `none`이면 불일치가 증명된다.
+* 정할 수 없는 때(시기 `era`를 모르거나 합병신주의 1998년 이전인 때 포함)는 `undeterminedMeasure`를 돌려준다. `none`이면 불일치가 증명된다.
 * 교환·출자전환·증여·그 밖: 취득 당시 시가(구 영 제37조 제1항 제3호의 정상가액).
 * 후불 임대료(건물): 만료 때의 시가. 현재가치 평가는 명문 규정이 있어야 한다. -/
 def basis (w : World) : Option Measure :=
@@ -165,7 +168,7 @@ def basis (w : World) : Option Measure :=
     | some .r1999 => some (if w.bookAboveMarket then .marketValue else .bookedContribution)
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
     | some .old => some .marketValue
-    | none => none
+    | none => some w.undeterminedMeasure
   | .mergedAsset =>
     match w.era with
     | some .r1999 =>
@@ -181,13 +184,13 @@ def basis (w : World) : Option Measure :=
       else some (if w.bookAboveMarket then .marketValue else .bookedContribution)
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
     | some .old => some .marketValue
-    | none => none
+    | none => some w.undeterminedMeasure
   | .mergerShare =>
     match w.era with
     | some .r1999 => some .priorBookPlusDividend
     | some .r2010 => some .priorBookPlusDividend
     | some .old => some w.undeterminedMeasure
-    | none => none
+    | none => some w.undeterminedMeasure
   | .contributionShare =>
     match w.era with
     | some .r2010 =>
@@ -201,7 +204,7 @@ def basis (w : World) : Option Measure :=
          | none => some w.undeterminedMeasure)
       else some .marketValue
     | some _ => some .marketValue
-    | none => none
+    | none => some w.undeterminedMeasure
   | .exchange => some .marketValue
   | .debtSwap => some .marketValue
   | .gift => some .marketValue
@@ -246,7 +249,7 @@ def NotOverSupplementary (w : World) : Prop :=
   ∃ a b, w.officeUnitValue = some a ∧ w.officialUnitValue = some b ∧ a ≤ b
 
 def World.base : World :=
-  { acqDate := none, fiscalYearStart := none, fiscalYearEnd := none, undeterminedMeasure := .price, era := none, method := .other, officeBasis := none, qualified := false, bookAboveMarket := false,
+  { acqDate := none, fiscalYearStart := none, fiscalYearEnd := none, undeterminedMeasure := unknownMeasure, era := none, method := .other, officeBasis := none, qualified := false, bookAboveMarket := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
     reimbursed := false, revalued := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,

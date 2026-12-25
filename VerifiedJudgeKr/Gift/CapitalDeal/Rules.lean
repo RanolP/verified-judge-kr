@@ -75,6 +75,9 @@ inductive ShareOrigin
   | giftFunded
   deriving Repr, DecidableEq
 
+/-- 상장 종류를 모를 때의 값. 속이 가려져 있어 참도 거짓도 증명되지 않는다. -/
+opaque unknownListing : Prop
+
 /-- 한 쟁점의 세계. -/
 structure World where
   basis : Option Basis := none
@@ -105,6 +108,8 @@ structure World where
   listDate : Option Date := none
   /-- 합병(상장법인과의 합병, 법 제41조의5)으로 상장했다. 직접 상장이면 `some false`. -/
   mergerListing : Option Bool := none
+  /-- 상장 종류를 모르는 2003년 취득분의 3년 뒤 상장이 요건에 드는지. 정해지지 않는다. -/
+  undeterminedListing : Prop := unknownListing
   -- 합병
   /-- 과세요건으로 삼은 영 제28조 제3항의 호(1: 가액 비율 30%, 2: 대주주 합병차익 3억원). -/
   mergerItem : Option Nat := none
@@ -224,9 +229,10 @@ def LossCorpOk (w : World) : Prop :=
 
 /-- 특정법인(결손법인) 요건. -/
 -- 2002년까지는 여러 해 계속된 결손금(`continuousLoss`)을 요구했고, 2003. 1. 1. 이후 증여분은 `LossCorp`로 본다.
+-- 구 법 제41조는 법률 제13557호로 삭제되었다(2016. 1. 1. 시행, 부칙 제10조: 시행 전 거래만 종전 규정).
 def SpecificLossCorp (w : World) : Prop :=
   w.basis = some .specificCorp ∧
-    ∃ d, w.giftDate = some d ∧ (if 20030101 ≤ d then LossCorp w else w.continuousLoss = some true)
+    ∃ d, w.giftDate = some d ∧ d < 20160101 ∧ (if 20030101 ≤ d then LossCorp w else w.continuousLoss = some true)
 
 /-- 구 법 제38조·영 제28조 제3항 제2호(영 제16660호, 2000. 1. 1. 이후 합병등기분. 그 전은 1억원): 대주주 합병차익이
 기준 이상(2000년부터 3억원). 요건은 주가가 과대평가된 합병당사법인별로 판단한다. [법리: per_company] -/
@@ -271,7 +277,7 @@ def ListingOriginOk (w : World) : Prop :=
 def ListingNewShare (w : World) : Prop :=
   w.basis = some .listing ∧ (w.shareOrigin = some .newOnAcquired ∨ w.shareOrigin = some .giftFunded) ∧ w.related ∧
     ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ a ≤ l ∧ l ≤ a + 50000 ∧
-      (20040101 ≤ a ∨ l ≤ a + 30000 ∨ w.mergerListing = some false)
+      (20040101 ≤ a ∨ l ≤ a + 30000 ∨ w.mergerListing = some false ∨ (w.mergerListing = none ∧ w.undeterminedListing))
 
 /-- 구 법 제42조 제3항: 특수관계가 없는 자 사이에 거래의 관행상 정당한 사유가 있으면 적용하지 않는다. -/
 def CauseOk (w : World) : Prop :=

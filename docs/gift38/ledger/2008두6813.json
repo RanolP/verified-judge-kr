@@ -159,7 +159,7 @@
    "assessments": [],
    "status": "proved",
    "goal": "SpecificLossCorp w",
-   "proof": "refine ⟨hf.f4, 20031229, hf.f3, ?_⟩\nrw [if_pos (by decide)]\nexact Or.inr hf.f2",
+   "proof": "refine ⟨hf.f4, 20031229, hf.f3, by decide, ?_⟩\nrw [if_pos (by decide)]\nexact Or.inr hf.f2",
    "model": "carriedLoss := some false\nyearLoss := true\ngiftDate := some 20031229\nbasis := some .specificCorp",
    "same_case_doctrine": [
     "year_loss"
