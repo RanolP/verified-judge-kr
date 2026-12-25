@@ -218,7 +218,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "판결문에는 피고 2에 관하여 '가장임차인이라는 원고의 주장을 배척'했다는 문장(s11)과 이를 수긍한 문장(s12)뿐이다. Priority w(또는 SmallPriority w)에 필요한 임대차계약 체결, 목적물, 인도일, 주민등록일, 확정일자, 상대방 권리의 종류와 취득일, 보증금, 경매신청 등기일을 말하는 구절이 전혀 없다.",
+   "unproved_reason": "판결문에는 피고 2에 관하여 '가장임차인이라는 원고의 주장을 배척'했다는 문장(s11)과 이를 수긍한 문장(s12)뿐이다. PriRequisites w(또는 SmallRequisites w)에 필요한 임대차계약 체결, 목적물, 인도일, 주민등록일, 확정일자, 상대방 권리의 종류와 취득일, 보증금, 경매신청 등기일을 말하는 구절이 전혀 없다.",
    "partial": {
     "goal": "¬ Sham w",
     "proof": "exact fun h => ha.a1 h.2"

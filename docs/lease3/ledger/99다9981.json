@@ -120,7 +120,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "Opposable w에는 인도일(delivered)과 주거용 건물(Housing)이 필요하다. 판결문에는 임차(1996. 8. 16.)와 전입신고(1996. 8. 27.)만 있고, 임차인이 주택을 인도받은 날을 말하는 구절이 없다. 목적물도 '이 사건 부동산'으로만 적혀 있어 주택인지 말하는 구절이 없다. '1996. 8. 28. 00:00시부터 대항력이 있어'는 결론이어서 전제로 받지 않았다.",
+   "unproved_reason": "OppRequisites w에는 인도일(delivered)과 주거용 건물(Housing)이 필요하다. 판결문에는 임차(1996. 8. 16.)와 전입신고(1996. 8. 27.)만 있고, 임차인이 주택을 인도받은 날을 말하는 구절이 없다. 목적물도 '이 사건 부동산'으로만 적혀 있어 주택인지 말하는 구절이 없다. '1996. 8. 28. 00:00시부터 대항력이 있어'는 결론이어서 전제로 받지 않았다.",
    "partial": {
     "goal": "refDate w = some 19960828 ∧ ∃ y : Nat, w.registered = some y ∧ y < 19960828",
     "proof": "exact ⟨by simp [refDate, hf.f4, hf.f5], 19960827, hf.f3, by decide⟩"

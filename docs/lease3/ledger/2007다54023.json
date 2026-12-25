@@ -189,7 +189,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 직권말소된 주민등록이 직권 재등록된 경우 대항력이 소급하여 유지되는지와 매수인이 선의의 제3자인지다. 규칙에는 직권말소 뒤 재등록의 소급효가 없다(lostDate는 직권말소를 담지 않는다). 또 판결문에는 임대차계약, 인도일, 주민등록일, 소멸하는 최선순위 권리의 등기일을 말하는 구절이 없어 Opposable의 본문 요건도 채울 수 없다.",
+   "unproved_reason": "쟁점은 직권말소된 주민등록이 직권 재등록된 경우 대항력이 소급하여 유지되는지와 매수인이 선의의 제3자인지다. 규칙에는 직권말소 뒤 재등록의 소급효가 없다(lostDate는 직권말소를 담지 않는다). 또 판결문에는 임대차계약, 인도일, 주민등록일, 소멸하는 최선순위 권리의 등기일을 말하는 구절이 없어 OppRequisites의 본문 요건도 채울 수 없다.",
    "model": "rival := .auctionBuyer",
    "note": "대법원 판결문은 사실관계를 '그 판시와 같은 사실들'로만 가리킨다. 옮길 수 있는 원자 사실은 원고가 매각허가결정을 받은 경매 매수인이라는 것뿐이다. 옛 추출의 delivered·registration·maintained = true는 구절이 없어 옮기지 않았다.",
    "same_case_doctrine": []

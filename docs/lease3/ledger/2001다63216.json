@@ -126,7 +126,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "판결문은 주민등록(1996. 6. 27. 전입신고)이 임대차의 유효한 공시방법인지만 판단했다. 주택의 인도일, 임차인이 권리를 주장하는 상대방의 종류와 그 권리 취득일(또는 경매로 소멸하는 최선순위 권리의 등기일), 확정일자를 말하는 구절이 없어 Opposable·Priority의 본문 요건도 Perfected도 끌어낼 수 없다.",
+   "unproved_reason": "판결문은 주민등록(1996. 6. 27. 전입신고)이 임대차의 유효한 공시방법인지만 판단했다. 주택의 인도일, 임차인이 권리를 주장하는 상대방의 종류와 그 권리 취득일(또는 경매로 소멸하는 최선순위 권리의 등기일), 확정일자를 말하는 구절이 없어 OppRequisites·PriRequisites의 본문 요건도 Perfected도 끌어낼 수 없다.",
    "partial": {
     "goal": "LeaseCovered w ∧ w.registered = some 19960627 ∧ ∀ r : Nat, 19960627 < r → ¬ NoNoticeBefore w r",
     "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f3, fun r hr h => h 19960627 hr ha.a1⟩"

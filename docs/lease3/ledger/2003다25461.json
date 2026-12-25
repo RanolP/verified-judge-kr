@@ -124,7 +124,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "Opposable w에는 인도일(w.delivered)이 근저당권설정등기일(1997. 7. 28.) 전이어야 하는데, 판결문에 주택의 인도(입주)나 그 날짜를 말하는 구절이 없다(주민등록 전입신고일만 있다). 또 이 판결의 쟁점인 직권말소(1999. 2. 26.) 뒤 재등록(2000. 5. 31.)의 소급효는 규칙에 없다(직권말소는 lostDate에 넣지 않게 되어 있을 뿐이다).",
+   "unproved_reason": "OppRequisites w에는 인도일(w.delivered)이 근저당권설정등기일(1997. 7. 28.) 전이어야 하는데, 판결문에 주택의 인도(입주)나 그 날짜를 말하는 구절이 없다(주민등록 전입신고일만 있다). 또 이 판결의 쟁점인 직권말소(1999. 2. 26.) 뒤 재등록(2000. 5. 31.)의 소급효는 규칙에 없다(직권말소는 lostDate에 넣지 않게 되어 있을 뿐이다).",
    "partial": {
     "goal": "LeaseCovered w ∧ refDate w = some 19970728 ∧ ∃ y : Nat, w.registered = some y ∧ y < 19970728",
     "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, by simp [refDate, hf.f4, hf.f6], 19960408, hf.f3, by decide⟩"

@@ -217,7 +217,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "Priority에는 상대방의 담보물권 취득일(2005. 3. 21.) 전에 인도와 주민등록을 마쳤다는 사실(EffectiveBefore)이 필요한데, 판결문에는 판시 원고들의 인도일·주민등록일이나 그것이 2005. 3. 21. 전이라는 구절이 없다(확정일자가 그 전이라는 구절만 있다). 임대차계약 체결을 말하는 사실 구절도 없다. 대지 저당권 설정 뒤 신축된 건물의 환가대금에서만 우선한다는 부분은 규칙 밖(우선변제 금액·대지 경매)이다.",
+   "unproved_reason": "PriRequisites에는 상대방의 담보물권 취득일(2005. 3. 21.) 전에 인도와 주민등록을 마쳤다는 사실(EffectiveBefore)이 필요한데, 판결문에는 판시 원고들의 인도일·주민등록일이나 그것이 2005. 3. 21. 전이라는 구절이 없다(확정일자가 그 전이라는 구절만 있다). 임대차계약 체결을 말하는 사실 구절도 없다. 대지 저당권 설정 뒤 신축된 건물의 환가대금에서만 우선한다는 부분은 규칙 밖(우선변제 금액·대지 경매)이다.",
    "partial": {
     "goal": "(w.rival = .secured ∨ w.rival = .creditor) ∧ ∃ r : Nat, w.rivalDate = some r ∧ (∃ f : Nat, w.fixedDate = some f ∧ f < r) ∧ (w.rival = .secured → 19891230 ≤ r)",
     "proof": "exact ⟨Or.inl hf.f1, 20050321, hf.f2, hf.f3, fun _ => by decide⟩"

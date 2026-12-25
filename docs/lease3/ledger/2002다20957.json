@@ -160,7 +160,7 @@
    "status": "proved",
    "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨y, hy⟩ := hf.f4\nexact ⟨⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, y, hy, ha.a1 y hy⟩",
    "model": "delivered := some 19990101\nregistered := some 19990101\nrival := .auctionBuyer",
-   "note": "이 쟁점에서 법원이 판단한 것은 주민등록(402호 표시)이 공시방법으로 유효한가 하나다. 그래서 약한 목표 Perfected w를 골랐다. 인도일·전입신고일·소멸하는 최선순위 권리의 등기일이 판결문에 없어 Opposable w는 옮길 수 없다. s9·s12는 원심(제1심 인용) 인정사실을 소개한 문장이고 s10·s14에서 대법원이 받아들였다. 공시 효력 판단(a1)은 증명에 쓰이지 않는다. 모델의 날짜는 임의 값이다. [다툰 점 검토 2026-12] 쟁점은 402호 주민등록의 공시 효력이어서 목표에 RegNotice를 더했다.",
+   "note": "이 쟁점에서 법원이 판단한 것은 주민등록(402호 표시)이 공시방법으로 유효한가 하나다. 그래서 약한 목표 Perfected w를 골랐다. 인도일·전입신고일·소멸하는 최선순위 권리의 등기일이 판결문에 없어 OppRequisites w는 옮길 수 없다. s9·s12는 원심(제1심 인용) 인정사실을 소개한 문장이고 s10·s14에서 대법원이 받아들였다. 공시 효력 판단(a1)은 증명에 쓰이지 않는다. 모델의 날짜는 임의 값이다. [다툰 점 검토 2026-12] 쟁점은 402호 주민등록의 공시 효력이어서 목표에 RegNotice를 더했다.",
    "same_case_doctrine": []
   },
   {
@@ -211,7 +211,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 주민등록이 직권말소(1999. 4. 17.)되었다가 이의로 재등록(1999. 7. 9.)된 경우 대항력이 소급하여 유지되는가다. 규칙에는 직권말소와 재등록의 소급효가 없다(lostDate는 임차인이 스스로 옮긴 경우만 담고, rules_notes가 이 법리를 규칙 밖으로 적었다). 또 Opposable w에 필요한 인도일·전입신고일·소멸하는 최선순위 권리의 등기일이 판결문에 없다.",
+   "unproved_reason": "쟁점은 주민등록이 직권말소(1999. 4. 17.)되었다가 이의로 재등록(1999. 7. 9.)된 경우 대항력이 소급하여 유지되는가다. 규칙에는 직권말소와 재등록의 소급효가 없다(lostDate는 임차인이 스스로 옮긴 경우만 담고, rules_notes가 이 법리를 규칙 밖으로 적었다). 또 OppRequisites w에 필요한 인도일·전입신고일·소멸하는 최선순위 권리의 등기일이 판결문에 없다.",
    "partial": {
     "goal": "LeaseCovered w ∧ Perfected w",
     "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨y, hy⟩ := hf.f4\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩"
