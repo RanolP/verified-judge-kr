@@ -190,7 +190,7 @@
     "truth_finding_trust"
    ],
    "status": "proved",
-   "note": "옛 값(unlawful)과 같다. 진실규명결정에 따른 신뢰 부여는 채무자가 국가라는 사실과 결정일에서 규칙으로 끌어냈고, 권리행사가 지연된 특수한 사정(specialDelay)만 판단 전제로 받았다. 소 제기일이 범위로만 주어져 3년 한도 안이라는 점은 f3의 상한에 기댄다. [전제 인용 검토] 전에는 '피고가 조치를 하지 아니하자'라는 사정만 인용해 `specialDelay`(기간을 늘릴 매우 특수한 사정)를 받았다. 법원은 그 말을 하지 않았으므로 '상당한 기간 내'라는 법원의 판단(Timely)으로 바꿨다. 요건 판단 하나를 받으면 결론이 한 걸음이다(순환 기준).",
+   "note": "옛 값(unlawful)과 같다. 진실규명결정에 따른 신뢰 부여는 채무자가 국가라는 사실과 결정일에서 규칙으로 끌어냈고, '상당한 기간 내'라는 판단(Timely)만 판단 전제로 받았다. 소 제기일이 범위로만 주어져 3년 한도 안이라는 점은 f3의 상한에 기댄다. [전제 인용 검토] 전에는 '피고가 조치를 하지 아니하자'라는 사정만 인용해 `specialDelay`(기간을 늘릴 매우 특수한 사정)를 받았다. 법원은 그 말을 하지 않았으므로 '상당한 기간 내'라는 법원의 판단(Timely)으로 바꿨다. 요건 판단 하나를 받으면 결론이 한 걸음이다(순환 기준).",
    "proof": "obtain ⟨c, hc, ht⟩ := ha.a1\nexact Or.inr (Or.inr ⟨20090406, c, relief_of_truth_finding w _ hf.f2 hf.f1, hc, ht⟩)",
    "model": "debtor := .state\ntruthFindingDate := some 20090406\nclaimDate := some 20120306\nspecialDelay := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨20120306, rfl, by decide, by decide⟩⟩, ⟨⟨20120306, rfl, .special (by simp [model, World.base]) (by decide)⟩⟩⟩",
