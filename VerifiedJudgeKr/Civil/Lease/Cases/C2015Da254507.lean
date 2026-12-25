@@ -41,12 +41,12 @@ structure Findings (w : World) : Prop where
   f7 : w.rival = .secured
   /-- [s68] 원문: "원고는 2012. 11. 21. 이 사건 주택에 관하여 채무자 소외인, 근저당권자 원고, 채권최고액 95,500,119원으로 정한 근저당권설정등기를 마쳤다" -/
   f8 : w.rivalDate = some 20121121
-  /-- [s70] 원문: "이 사건 주택을 인도받은 다음 이를 거소로 한 거소이전신고를 마쳤고" -/
-  f9 : ∃ y : Nat, w.altReport = some y
+  /-- [s70] 원문: "2013. 9. 30. 이 사건 주택을 인도받은 다음 이를 거소로 한 거소이전신고를 마쳤고" -/
+  f9 : ∃ y : Nat, w.altReport = some y ∧ 20130930 ≤ y
 
 theorem holding (w : World) (hf : Findings w) : AltPerfected w := by
-  obtain ⟨y, hy⟩ := hf.f9
-  exact ⟨20130930, y, hf.f5, hy⟩
+  obtain ⟨y, hy, hle⟩ := hf.f9
+  exact ⟨20130930, y, hf.f5, hy, Nat.le_trans (by decide) hle⟩
 
 #assert_no_extra_axioms holding
 

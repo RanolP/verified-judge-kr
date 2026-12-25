@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f7 : w.altReport = some 20070719
 
 theorem holding (w : World) (hf : Findings w) : AltPerfected w := by
-  exact ⟨20070704, 20070719, hf.f5, hf.f7⟩
+  exact ⟨20070704, 20070719, hf.f5, hf.f7, by decide⟩
 
 #assert_no_extra_axioms holding
 

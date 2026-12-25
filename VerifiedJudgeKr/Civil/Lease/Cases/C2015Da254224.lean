@@ -44,7 +44,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : AltPerfected w := by
   obtain ⟨x, hx⟩ := hf.f5
-  exact ⟨x, 20090310, hx, hf.f8⟩
+  exact ⟨x, 20090310, hx, hf.f8, by decide⟩
 
 #assert_no_extra_axioms holding
 
