@@ -66,13 +66,21 @@
   "notAbsorbed": "두 처분은 별개라 앞 처분이 뒤 처분에 흡수되지 않는다"
  },
  "whole_text_fields": [],
+ "whole_text_fields": [
+  "surchargeRaised",
+  "goodFaithRaised"
+ ],
  "evaluative": [
   "newContract",
   "restatesPriorRulings",
   "withinProperTax",
   "assetsInsufficient",
   "noticeVoid",
-  "noticeRevoked"
+  "noticeRevoked",
+  "extinctionPleaBarred",
+  "inActualUse",
+  "inListedExclusion",
+  "inBuildingBan"
  ],
  "rule_predicates": [
   "Accrues",
