@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.asserted = .capitalIncrease
   /-- [s18] 원문: "주주 외의 제3자에게 신주를 직접 배정하는 방식" -/
   f2 : w.capitalTx = .thirdPartyLowPriceIssue
-  /-- [s12] 원문: "원고의 2008. 11. 4.자 유상증자" -/
-  f3 : w.payDate = some 20081104
+  /-- [s12] 원문: "원고의 2008. 11. 4.자 유상증자(이하 ‘이 사건 신주발행’이라 한다)" -/
+  f3 : w.benefitDate = some 20081104
 
 theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
   refine not_taxable_of_source ?_
@@ -45,7 +45,7 @@ def model : World :=
   { World.base with
     asserted := .capitalIncrease
     capitalTx := .thirdPartyLowPriceIssue
-    payDate := some 20081104 }
+    benefitDate := some 20081104 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
