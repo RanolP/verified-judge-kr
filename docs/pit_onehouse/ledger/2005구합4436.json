@@ -491,7 +491,7 @@
    "goal": "OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨a, ho⟩ := hf.f7\nrefine ⟨by simp [SubjectOk, hf.f4], Or.inl ?_, 20030311, ?_, ?_⟩\n· intro o ho' hc\n  simp [ho] at ho'\n  subst ho'\n  simp [Counts, Holding.heldAt, hf.f6] at hc\n· exact Or.inr ⟨hf.f4, by simp [On, hf.f2, hf.f6], hf.f5⟩\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f3, hf.f6]\n  exact Or.inl ⟨_, Or.inl rfl, by decide⟩",
+   "proof": "obtain ⟨a, ho⟩ := hf.f7\nrefine ⟨by simp [SubjectOk, hf.f4], Or.inl ?_, 20030311, ?_, ?_⟩\n· intro o ho' hc\n  simp [ho] at ho'\n  subst ho'\n  simp [Counts, Holding.heldAt, hf.f6] at hc\n· exact Or.inr (Or.inl ⟨hf.f4, by simp [On, hf.f2, hf.f6], hf.f5⟩)\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f3, hf.f6]\n  exact Or.inl ⟨_, Or.inl rfl, by decide⟩",
    "model": "lawBefore := some 7837\ndecreeBefore := some 18173\nacquired := some 19901215\nsubject := .memberRight\napproval := some 20030311\ntransfer := some 20030729\nothers := [{ acquired := some 19911216, disposed := some 20030701 }]\nprice := some 600000000",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ⟨some 19911216, ?_⟩, ?_⟩ <;> simp [model, World.base]",
    "note": "사업계획승인일(2003. 3. 11.) 현재 기존주택 보유 3년 이상이고, 대덕맨션은 양도일(2003. 7. 29.) 전인 2003. 7. 1. 처분되어 양도일 현재 다른 주택이 없다. 거주요건(제17751호)은 2003. 10. 2. 전 양도라 적용되지 않는다.",

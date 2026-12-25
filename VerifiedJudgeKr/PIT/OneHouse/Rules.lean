@@ -527,12 +527,19 @@ def PeriodBy (w : World) (e : Date) : Prop :=
         ∃ c, w.contract = some c ∧ 19990101 ≤ c ∧ c ≤ 19991231))) ∨
   (On w 23887 20120629 ∧ HoldBy w e 2 ∧ ResAdj w ∧ Recount w)
 
+/-- 기준일이 될 날짜를 모를 때의 `RefDate`. 값을 정하지 않는다. -/
+opaque UnknownDateRef : World → Date → Prop
+
 /-- 기간 요건을 판단하는 기준일.
 주택은 양도일. 조합원입주권은 구 제155조 제16항(영 제15969호, 1999. 1. 1.)부터 관리처분계획 인가일·사업계획 승인일
-(그 전에 철거되면 철거일), 그 전에는 [법리] 양도일(98두3051, 93누17324). -/
+(그 전에 철거되면 철거일), 그 전에는 [법리] 양도일(98두3051, 93누17324).
+기준이 되는 날짜를 판결문이 말하지 않으면(`none`) 성립 여부를 정하지 않는다(`UnknownDateRef`): '모름'에서 긍정도 부정도
+나오지 않게 한다. -/
 def RefDate (w : World) (e : Date) : Prop :=
   (w.transfer = some e ∧ (w.subject ≠ .memberRight ∨ Off w 15969 19990101)) ∨
-  (w.subject = .memberRight ∧ On w 15969 19990101 ∧ w.approval = some e)
+  (w.subject = .memberRight ∧ On w 15969 19990101 ∧ w.approval = some e) ∨
+  (w.transfer = none ∧ (w.subject ≠ .memberRight ∨ Off w 15969 19990101) ∧ UnknownDateRef w e) ∨
+  (w.subject = .memberRight ∧ On w 15969 19990101 ∧ w.approval = none ∧ UnknownDateRef w e)
 
 /-- 보유·거주기간의 본문 요건을 갖추었다. 단서(`Excused`)는 여기에 넣지 않는다. -/
 def PeriodOk (w : World) : Prop :=
@@ -540,12 +547,16 @@ def PeriodOk (w : World) : Prop :=
 
 /-! ## 양도 자산 -/
 
+/-- 양도일을 모를 때의 `RemnantOk`. 값을 정하지 않는다. -/
+opaque UnknownDateRemnant : World → Prop
+
 /-- 수용 뒤 남은 부수토지의 양도 기한(시행령 제154조 제1항 제2호 (가)목 후단).
 영 제16664호(2000. 1. 1.) 2년, 영 제24356호(2013. 2. 15.) 5년.
 2013두12782는 수용 뒤 남은 부수토지의 2년 기한의 근거를 시행규칙 제72조 제2항으로 들었다(시행령 단서 제2호 (가)목을
 근거로 든 원심 이유는 적절하지 않다고 했다). 기한은 같아서 여기서는 시행령의 개정 시점으로 갈랐다.
 [법리] 기한 안에 양도하지 못한 데 부득이한 사유(처분 제한)가 있어도 같다(2013두12782).
-영 제16664호 전 양도분의 기한은 확인하지 못해 제한 없이 두었다. -/
+영 제16664호 전 양도분의 기한은 확인하지 못해 제한 없이 두었다.
+수용일은 있는데 양도일을 모르면 성립 여부를 정하지 않는다(`UnknownDateRemnant`). -/
 def RemnantOk (w : World) : Prop :=
   match w.takenOn with
   | none => True
@@ -553,7 +564,8 @@ def RemnantOk (w : World) : Prop :=
     Off w 16664 20000101 ∨
     ∃ t, w.transfer = some t ∧
       ((On w 16664 20000101 ∧ Off w 24356 20130215 ∧ t ≤ plusYears x 2) ∨
-       (On w 24356 20130215 ∧ t ≤ plusYears x 5))
+       (On w 24356 20130215 ∧ t ≤ plusYears x 5)) ∨
+    (w.transfer = none ∧ UnknownDateRemnant w)
 
 /-- 양도 자산이 1세대1주택 비과세의 대상이 되는 종류다.
 * 주택과 그 부수토지(법 제89조 제1항 제3호, 구 법 제5조 제6호 (자)목).

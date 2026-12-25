@@ -139,7 +139,7 @@
    "unproved_reason": "양도일(또는 그것이 2000. 1. 1. 이후라는 사실)을 말하는 구절이 없다. 규칙 RemnantOk는 영 제16664호(2000. 1. 1. 이후 양도분) 전 양도분의 기한을 확인하지 못해 제한 없이 두었는데, 판결문에는 수용일·양도일의 날짜가 없고 '2년 이상이 경과한 후'라는 간격만 있어 그 구간(Off w 16664 20000101)을 배제할 수 없다. 그 구간이 아니라면 과세 결론이 나온다는 것만 부분 증명했다.",
    "partial": {
     "goal": "Off w 16664 20000101 ∨ ¬ SubjectOk w",
-    "proof": "obtain ⟨x, t, hx, ht, hlt⟩ := hf.f4\nby_cases h : Off w 16664 20000101\n· exact Or.inl h\n· refine Or.inr ?_\n  intro hs\n  simp only [SubjectOk, hf.f3, RemnantOk, hx] at hs\n  rcases hs.2 with h1 | ⟨t', ht', h2⟩\n  · exact h h1\n  · have he : t' = t := by\n      rw [ht] at ht'\n      exact (Option.some.inj ht').symm\n    subst he\n    simp only [On, Off, plusYears, hf.f2, ht'] at h2\n    rcases h2 with ⟨_, _, h3⟩ | ⟨⟨h4, _⟩, _⟩\n    · exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt h3)\n    · exact absurd h4 (by decide)"
+    "proof": "obtain ⟨x, t, hx, ht, hlt⟩ := hf.f4\nby_cases h : Off w 16664 20000101\n· exact Or.inl h\n· refine Or.inr ?_\n  intro hs\n  simp only [SubjectOk, hf.f3, RemnantOk, hx] at hs\n  rcases hs.2 with h1 | ⟨t', ⟨ht', h2⟩ | ⟨hn, _⟩⟩\n  · exact h h1\n  · have he : t' = t := by\n      rw [ht] at ht'\n      exact (Option.some.inj ht').symm\n    subst he\n    simp only [On, Off, plusYears, hf.f2, ht'] at h2\n    rcases h2 with ⟨_, _, h3⟩ | ⟨⟨h4, _⟩, _⟩\n    · exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt h3)\n    · exact absurd h4 (by decide)\n  · rw [ht] at hn\n    cases hn"
    },
    "model": "lawBefore := some 9346\ndecreeBefore := some 21301\nsubject := .land\ntakenOn := some 20050101\ntransfer := some 20080101",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",

@@ -220,7 +220,7 @@
    "goal": "PeriodOk w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine ⟨20010428, Or.inr ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩, ?_⟩\nsimp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\nexact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
+   "proof": "refine ⟨20010428, Or.inr (Or.inl ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩), ?_⟩\nsimp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\nexact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
    "model": "lawBefore := some 7837\ndecreeBefore := some 18044\nsubject := .memberRight\nacquired := some 19850516\napproval := some 20010428\ntransfer := some 20030629\nothers := [{ acquired := some 19990820, disposed := some 20020605 }, { acquired := some 20021212, movedIn := some 20021212 }]\nresMonths := some 12",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
    "note": "쟁점은 분양권 특례의 기준일(사업계획승인일) 현재 기존주택이 기간 요건을 갖추면 되는지다. 법원이 이 요건만 따로 판단했으므로 약한 목표 PeriodOk를 증명했다. 승인일 2001. 4. 28. 현재 인천아파트(1999. 8. 20. 취득, 2002. 6. 5. 양도)도 보유했다는 사실은 f7에 있으나 기간 요건에는 영향이 없다(그날 1주택일 것은 요건이 아니라는 것이 이 판결의 판시). 보유기간은 1985. 5. 16.~2001. 4. 28.로 계산된다.",
@@ -288,7 +288,7 @@
     "member_right_temp"
    ],
    "status": "proved",
-   "proof": "obtain ⟨m, ho, hm1, hm2⟩ := hf.f7\nrefine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ acquired := some 20021212, movedIn := some m }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20021212, 20030629, rfl, hf.f6, ⟨19850516, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20010428, Or.inr ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩, ?_⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f6]\n· intro o' ho' hc\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    simp [Counts, Holding.heldAt, hf.f6] at hc\n  · exact h\n· intro o' ho'\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    exact Or.inr (by simp [Holding.heldAt])\n  · exact Or.inl h\n· simp [TempWindow, On, Off, plusYears, hf.f2, hf.f6]\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\n  exact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
+   "proof": "obtain ⟨m, ho, hm1, hm2⟩ := hf.f7\nrefine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ acquired := some 20021212, movedIn := some m }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20021212, 20030629, rfl, hf.f6, ⟨19850516, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20010428, Or.inr (Or.inl ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩), ?_⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f6]\n· intro o' ho' hc\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    simp [Counts, Holding.heldAt, hf.f6] at hc\n  · exact h\n· intro o' ho'\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    exact Or.inr (by simp [Holding.heldAt])\n  · exact Or.inl h\n· simp [TempWindow, On, Off, plusYears, hf.f2, hf.f6]\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\n  exact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
    "model": "lawBefore := some 7837\ndecreeBefore := some 18044\nsubject := .memberRight\nacquired := some 19850516\napproval := some 20010428\ntransfer := some 20030629\nothers := [{ acquired := some 19990820, disposed := some 20020605 }, { acquired := some 20021212, movedIn := some 20021212 }]",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
    "note": "신주택 취득일(2002. 12. 12.)부터 1년 안(2003. 6. 29.)에 분양권을 양도했고, 신주택 취득 당시 인천아파트는 이미 양도(2002. 6. 5.)되어 다른 주택이 없었다. 기간 요건은 사업계획승인일 기준으로 계산된다.",

@@ -49,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) : OneHouse w := by
     simp [ho] at ho'
     subst ho'
     simp [Counts, Holding.heldAt, hf.f6] at hc
-  · exact Or.inr ⟨hf.f4, by simp [On, hf.f2, hf.f6], hf.f5⟩
+  · exact Or.inr (Or.inl ⟨hf.f4, by simp [On, hf.f2, hf.f6], hf.f5⟩)
   · simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f3, hf.f6]
     exact Or.inl ⟨_, Or.inl rfl, by decide⟩
 
