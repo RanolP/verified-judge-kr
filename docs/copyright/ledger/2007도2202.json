@@ -121,6 +121,7 @@
    "same_case_doctrine": [],
    "act": {
     "acts": [
+     "reproduction",
      "distribution"
     ],
     "src": "s11",

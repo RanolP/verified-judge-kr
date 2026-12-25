@@ -25,6 +25,7 @@
    "NotInfringes w .link",
    "NotInfringes w .reproduction",
    "NotInfringes w .reproduction ∧ NotInfringes w .derivativeWork",
+   "NotInfringes w .reproduction ∧ NotInfringes w .interactiveTransmission",
    "NotInfringes w .reproduction ∧ NotInfringes w .distribution",
    "ReproductionRightNotInfringed w",
    "∀ a, NotInfringes w a"

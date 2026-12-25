@@ -390,8 +390,8 @@
     {
      "name": "f1",
      "src": "s21",
-     "quote": "원래의 이미지가 저장된 주소에 연결(link)하는 방법으로",
-     "prop": "w.providedLinkOnly"
+     "quote": "회원인 이용자들이 ‘블로그’, ‘카페’, ‘포토앨범’ 게시판에 올린(upload)",
+     "prop": "w.onlyHostedMemberPosts"
     }
    ],
    "assessments": [
@@ -408,24 +408,22 @@
      "prop": "¬ w.postingAwarenessApparent"
     }
    ],
-   "model": "providedLinkOnly := True\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
+   "model": "onlyHostedMemberPosts := True\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
    "status": "proved",
-   "goal": "NotInfringes w .link",
-   "proof": "exact .noUseNoDuty (.link hf.f1) (.notApparent ha.a1 ha.a2)",
+   "goal": "NotInfringes w .hosting",
+   "proof": "exact .noUseNoDuty (.hostOnly hf.f1) (.notApparent ha.a1 ha.a2)",
    "doctrines_used": [
-    "link_no_use",
     "osp_duty"
    ],
    "same_case_doctrine": [
-    "link_no_use",
     "osp_duty"
    ],
    "act": {
     "acts": [
-     "link"
+     "hosting"
     ],
     "src": "s21",
-    "quote": "저장된 주소에 연결(link)하는 방법"
+    "quote": "게시판에 올린(upload)"
    }
   }
  ]

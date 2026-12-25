@@ -217,18 +217,19 @@
    ],
    "model": "partsInEarlierWorks := True\nrestCommonplace := True",
    "status": "proved",
-   "goal": "NotInfringes w .interactiveTransmission",
-   "proof": "exact .noWork (.priorAndCommonplace hf.f1 ha.a1)",
+   "goal": "NotInfringes w .reproduction ∧ NotInfringes w .interactiveTransmission",
+   "proof": "exact ⟨.noWork (.priorAndCommonplace hf.f1 ha.a1), .noWork (.priorAndCommonplace hf.f1 ha.a1)⟩",
    "doctrines_used": [
     "prior_and_common"
    ],
    "same_case_doctrine": [],
    "act": {
     "acts": [
+     "reproduction",
      "interactiveTransmission"
     ],
-    "src": "s22",
-    "quote": "인터넷 홈페이지에 게재"
+    "src": "s20",
+    "quote": "불법으로 복사한 아파트 평면도"
    }
   }
  ]

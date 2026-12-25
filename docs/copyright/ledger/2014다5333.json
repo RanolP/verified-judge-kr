@@ -194,11 +194,8 @@
    "doctrines_used": [],
    "same_case_doctrine": [],
    "act": {
-    "acts": [
-     "derivativeWork"
-    ],
-    "src": "s28",
-    "quote": "이 사건 프로그램을 개작"
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
    }
   },
   {
@@ -219,10 +216,11 @@
    "same_case_doctrine": [],
    "act": {
     "acts": [
-     "derivativeWork"
+     "derivativeWork",
+     "distribution"
     ],
-    "src": "s27",
-    "quote": "개작권 또는 2차적저작물작성권"
+    "src": "s28",
+    "quote": "프로그램을 제작·판매하는 행위"
    }
   }
  ]

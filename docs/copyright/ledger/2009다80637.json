@@ -490,8 +490,8 @@
     {
      "name": "f1",
      "src": "s23",
-     "quote": "원래의 이미지가 저장된 주소에 연결(link)하는 방법으로",
-     "prop": "w.providedLinkOnly"
+     "quote": "회원으로 가입한 피고 오인규가 자신의 ‘블로그’에 업로드(upload)한",
+     "prop": "w.onlyHostedMemberPosts"
     }
    ],
    "assessments": [
@@ -508,24 +508,22 @@
      "prop": "¬ w.postingAwarenessApparent"
     }
    ],
-   "model": "providedLinkOnly := True\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
+   "model": "onlyHostedMemberPosts := True\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
    "status": "proved",
-   "goal": "NotInfringes w .link",
-   "proof": "exact .noUseNoDuty (.link hf.f1) (.notApparent ha.a1 ha.a2)",
+   "goal": "NotInfringes w .hosting",
+   "proof": "exact .noUseNoDuty (.hostOnly hf.f1) (.notApparent ha.a1 ha.a2)",
    "doctrines_used": [
-    "link_no_use",
     "osp_duty"
    ],
    "same_case_doctrine": [
-    "link_no_use",
     "osp_duty"
    ],
    "act": {
     "acts": [
-     "link"
+     "hosting"
     ],
     "src": "s23",
-    "quote": "저장된 주소에 연결(link)하는 방법"
+    "quote": "업로드(upload)한"
    }
   }
  ]
