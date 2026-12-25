@@ -509,7 +509,8 @@ def Recount (w : World) : Prop :=
 * 영 제10120호(1981. 1. 1.): 6월 거주 또는 2년 보유. 영 제11156호(1983. 7. 1.): 1년 거주 또는 3년 보유.
   [법리] 거주는 그 주택을 소유한 동안의 거주다("1개의 주택을 소유하고 취득일 이후 3년 이상 거주한 것임을 요한다",
   95누10150): 보유기간이 거주 요건 기간에 못 미치면 거주 여부를 따질 것 없이 요건을 갖추지 못한다.
-* 영 제12509호(1988. 8. 25.): 3년 거주 또는 5년 보유. 부칙 제3항(시행일부터 6월 안에 양도·등기)은 `transitional`.
+* 영 제12509호(1988. 8. 25.): 3년 거주 또는 5년 보유. 부칙 제3항(시행일부터 6월 이내에 양도·등기)은 `transitional`.
+  초일을 산입하지 않으므로(국세기본법 제4조, 민법 제157조·제160조) 1989. 2. 25.까지다. 전매제한 국민주택의 괄호는 옮기지 않았다.
   [법리] 5년 보유는 양도 당시 세대의 유일한 주택이면 충분하다(93누3011).
 * 영 제14860호(1996. 1. 1.): 3년 보유. 구 제155조 제17항(영 제15969호~영 제18173호 부칙 제24조):
   1999년에 계약하고 계약금을 낸 주택은 1년 보유(2004. 12. 31.까지 양도).
@@ -519,7 +520,7 @@ def PeriodBy (w : World) (e : Date) : Prop :=
   (On w 11156 19830701 ∧ Off w 12509 19880825 ∧ ((Res w 12 ∧ HoldBy w e 1) ∨ HoldBy w e 3)) ∨
   (On w 12509 19880825 ∧ Off w 14860 19960101 ∧
     ((Res w 36 ∧ HoldBy w e 3) ∨ HoldBy w e 5 ∨
-     ((∀ t, w.transfer = some t → t < 19890225) ∧ w.transitional ∧
+     ((∀ t, w.transfer = some t → t ≤ 19890225) ∧ w.transitional ∧
         ((Res w 12 ∧ HoldBy w e 1) ∨ HoldBy w e 3)))) ∨
   (On w 14860 19960101 ∧ Off w 23887 20120629 ∧ ResArea w ∧
     (HoldBy w e 3 ∨
@@ -743,5 +744,22 @@ def World.base : World where
   supportMerge := False
   otherPurpose := False
   appurtenant := True
+
+/-! ## 경계일 검사: 영 제12509호 부칙 제3항(시행일 1988. 8. 25.부터 6월 이내) -/
+
+/-- 개정 전 요건(1년 거주)만 갖춘 주택을 `t`에 양도한다. -/
+private def transitionalProbe (t : Date) : World :=
+  { World.base with
+    decreeBefore := some 14467, transfer := some t, acquired := some 19870101, resMonths := some 12, transitional := True }
+
+example : PeriodOk (transitionalProbe 19890225) := by
+  refine ⟨19890225, Or.inl ⟨rfl, Or.inl (by simp [transitionalProbe, World.base])⟩, ?_⟩
+  simp [PeriodBy, On, Off, HoldBy, Res, transitionalProbe, World.base, plusYears]
+
+example : ¬ PeriodOk (transitionalProbe 19890226) := by
+  rintro ⟨e, h, hp⟩
+  simp [RefDate, On, Off, transitionalProbe, World.base] at h
+  subst h
+  simp [PeriodBy, On, Off, HoldBy, Res, transitionalProbe, World.base, plusYears] at hp
 
 end VJK.PIT.OneHouse
