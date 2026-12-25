@@ -139,12 +139,18 @@
      "src": "s15",
      "quote": "1998년 제1기에 세금계산서의 수수 없이 원교희로부터 경유를 공급받아",
      "prop": "w.supplyPeriod = some 19981"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "1998년 제1기에 세금계산서의 수수 없이 원교희로부터 경유를 공급받아",
+     "prop": "w.supplyYear = some 1998"
     }
    ],
-   "model": "issuedAfterPeriod := some true\nsupplyPeriod := some 19981",
+   "model": "issuedAfterPeriod := some true\nsupplyPeriod := some 19981\nsupplyYear := some 1998",
    "status": "proved",
    "goal": "WrongPeriod w ∧ ¬ ProvisoExcused w",
-   "proof": "refine ⟨Or.inl hf.f1, ?_⟩\nsimp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1]",
+   "proof": "refine ⟨Or.inl hf.f1, ?_⟩\nsimp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1, hf.f3]",
    "doctrines_used": [
     "wrong_period"
    ],

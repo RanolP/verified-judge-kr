@@ -35,7 +35,7 @@ structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "계약금 29,000,000원과 중도금등 38,873,876원" -/
   a1 : ¬ w.paidNearlyAll
   /-- [s12] 원문: "이 사건 당시 시행되던 소득세법시행령(1978.12.30 공포, 대통령령 제9229호로 개정되기 전의 시행령)" -/
-  a2 : ∃ d, w.date = some d ∧ d < 19790101
+  a2 : ∃ d, w.date = some d ∧ d < 19780424
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
   intro h; obtain ⟨d, hd, hlt⟩ := ha.a2; have h1 := h.1.1; simp [InScope, hf.f2, ha.a1, hd] at h1; omega

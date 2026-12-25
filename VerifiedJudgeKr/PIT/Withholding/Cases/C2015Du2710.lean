@@ -38,7 +38,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: thincap_paid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고 본점으로부터의 차입금" -/
   f1 : w.foreignControllingLender = true
@@ -48,9 +48,11 @@ structure Findings (w : World) : Prop where
   f3 : w.borrowedOverEquityTimes = some 6
   /-- [s30] 원문: "원고 본점에 지급한 이자" -/
   f4 : w.interestPaidToLender = true
+  /-- [s14] 원문: "2010 사업연도" -/
+  f5 : w.incomeYear = some 2010
 
 theorem holding (w : World) (hf : Findings w) : ThinCapDutyArisen w := by
-  refine ⟨hf.f1, ⟨6, hf.f3, ?_⟩, hf.f4⟩
+  refine ⟨hf.f1, ⟨6, 2010, hf.f3, hf.f5, ?_⟩, hf.f4⟩
   simp [thinCapMultiple, hf.f2]
 
 #assert_no_extra_axioms holding
@@ -61,10 +63,11 @@ def model : World :=
     foreignControllingLender := true
     financialBusiness := true
     borrowedOverEquityTimes := some 6
-    interestPaidToLender := true }
+    interestPaidToLender := true
+    incomeYear := some 2010 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
