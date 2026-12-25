@@ -229,3 +229,69 @@ end VJK.VAT.Supply
 'VJK.VAT.Supply.c90nu7104_supplied' depends on axioms: [propext, Quot.sound]
 exit 0
 ```
+
+## ntc9 (VerifiedJudgeKr/NTS/Notice/Rules.lean)
+
+- 규칙 갈래 12개, 시험한 갈래 12개. 못 한 갈래 없음.
+- 시험한 쟁점 42개(전제가 1개 이상). 전제가 없어 못 한 쟁점 10개.
+- 양성 대조: 증명된 쟁점 29개 중 27개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 3 (나)
+
+**`Defective`는 치유를 보지 않는다** (Rules.lean:141, `def Defective`) — 2008두5773-1, 92누13981-1, 2010두12347-1. 법원은 치유되어 적법하다고 했는데 대장 전제만으로 위법 목표 `Defective w`가 나온다.
+- 원인 (나): 치유(판례 법리) 예외가 결론 술어에 없다. 2008두5773 s18·s19에서 세율 누락과 원심의 치유 판단 유지를 확인했다. 앞의 둘은 `PriorCured`도 함께 선다(갈래 충돌). 2010두12347-1은 치유 자체를 규칙으로 못 끌어낸다.
+- **이미 알려짐**: rules_notes.md 23·55행(치유는 본문 요건과 따로 둔 예외, 서로 반대인 쌍).
+- 고칠 방향: 위법 목표를 `∃ i, Required w i ∧ i ∈ w.missing ∧ ¬ PriorCured w i` 꼴로.
+- 기댄 증명: 목표에 `Defective`가 있는 증명 18개. 각 사건에 치유 사실이 있는지 사람이 볼 것(rules_notes.md 28행).
+
+반대가 아니라고 본 것: 83누55-1의 `Defective`(법원은 당연무효가 아니라고 했을 뿐 흠은 인정, 마), 위법 사건의 `OmissionNotVoid`(취소사유라는 뜻이라 위법과 모순되지 않는다. rules.json에서 "적법" 쪽 목표로 분류된 것은 이 쟁점 밖에서는 약하다, 라), 적법 사건의 `¬ BasisByTotals` 등 근거 하나의 부정(마).
+
+#### 재현 R8
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.NTS.Notice.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R8.lean 으로 저장
+lake env lean "$d/R8.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.NTS.Notice.Rules
+
+set_option linter.unusedVariables false
+namespace VJK.NTS.Notice
+
+/-- 2008두5773-1: 대장 findings f1~f3. 법원: 과세예고통지서로 치유되어 처분은 적법하다. -/
+theorem c2008du5773_defective (w : World)
+    (f1 : w.tax = some .local) (f2 : .rate ∈ w.missing)
+    (f3 : (⟨.preNotice, [.base, .rate, .amount]⟩ : Doc) ∈ w.priorDocs) :
+    Defective w ∧ PriorCured w .rate :=
+  ⟨⟨.rate, .localBase _ f1 (Or.inr rfl), f2⟩, ⟨_, f3, Or.inl rfl, by simp⟩⟩
+
+/-- 92누13981-1: 대장 findings f1~f3. 법원: 치유되어 적법하다. -/
+theorem c92nu13981_defective (w : World)
+    (f1 : w.tax = some .local) (f2 : .base ∈ w.missing ∧ .rate ∈ w.missing)
+    (f3 : (⟨.preNotice, [.base, .rate, .basis]⟩ : Doc) ∈ w.priorDocs) :
+    Defective w ∧ PriorCured w .base ∧ PriorCured w .rate :=
+  ⟨⟨.rate, .localBase _ f1 (Or.inr rfl), f2.2⟩, ⟨_, f3, Or.inl rfl, by simp⟩,
+    ⟨_, f3, Or.inl rfl, by simp⟩⟩
+
+/-- 2010두12347-1: 대장 finding f1. 법원: 치유되어 적법하다(치유는 규칙 공백으로 미증명). -/
+theorem c2010du12347_defective (w : World) (f1 : .basis ∈ w.missing) : Defective w :=
+  ⟨.basis, .core _ (by decide), f1⟩
+
+#print axioms c2008du5773_defective
+#print axioms c92nu13981_defective
+#print axioms c2010du12347_defective
+end VJK.NTS.Notice
+```
+
+출력 원문:
+
+```
+'VJK.NTS.Notice.c2008du5773_defective' depends on axioms: [propext]
+'VJK.NTS.Notice.c92nu13981_defective' depends on axioms: [propext]
+'VJK.NTS.Notice.c2010du12347_defective' depends on axioms: [propext]
+exit 0
+```
