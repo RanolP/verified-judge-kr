@@ -114,7 +114,7 @@
    "old_note": "경매에 의해 재화가 인도되는 경우 공급자는 소유자이고 경매법원은 실시기관에 불과하다며 소유자인 원고에 대한 부과를 적법하다고 본 원심을 지지했다. 경락 당시 폐업 상태라는 증거가 없어 사업자가 아니라는 주장도 배척했다.",
    "partial": {
     "goal": "Goods w ∧ Transferred w",
-    "proof": "exact ⟨by simp [Goods, hf.f1], hf.f3, _, hf.f2, trivial⟩"
+    "proof": "exact ⟨by simp [Goods, hf.f1], hf.f3, _, hf.f2, Or.inl (Nat.lt_of_le_of_lt hf.f4 (by decide))⟩"
    },
    "court_conclusion": "supply",
    "conclusion": {
@@ -139,13 +139,19 @@
      "src": "s12",
      "quote": "선박의 소유자인 원고",
      "prop": "w.actor = some .supplier"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "이 사건 선박경매",
+     "prop": "w.date ≤ 19850924"
     }
    ],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "원고가 영위한 과세사업과 선박이 그 사업에 쓰였다는 인정 문장이 없다(폐업했다는 증거가 없다는 판단만 있고 이는 사업 영위 사실로 바꾸지 않았다). 경매에 의한 인도와 공급자=소유자는 사실에서 증명된다.",
-   "model": "object := some .movable\ncause := some .auction\nactor := some .supplier",
+   "model": "object := some .movable\ncause := some .auction\nactor := some .supplier\ndate := 19830101",
    "same_case_doctrine": []
   }
  ]

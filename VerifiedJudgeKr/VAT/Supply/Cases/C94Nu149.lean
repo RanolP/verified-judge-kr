@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f5 : w.date < 20080222
 
 theorem holding (w : World) (hf : Findings w) : SelfSupply w := by
-  exact ⟨⟨⟨_, hf.f1⟩, hf.f2⟩, Or.inl ⟨hf.f4, fun h => absurd (Nat.lt_of_le_of_lt h hf.f5) (by decide)⟩⟩
+  exact ⟨⟨⟨_, hf.f1⟩, hf.f2⟩, Or.inl ⟨hf.f4, fun h => by simp [NoConversion, IsBuilding, hf.f3] at h, fun h => absurd (Nat.lt_of_le_of_lt h hf.f5) (by decide)⟩⟩
 
 #assert_no_extra_axioms holding
 

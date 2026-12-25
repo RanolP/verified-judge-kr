@@ -64,7 +64,8 @@
   "BasisByTotals",
   "PerPersonSpecified",
   "NotDisputable",
-  "NotInherited"
+  "NotInherited",
+  "BasisOmissible"
  ],
  "doctrines": {
   "per_person_heirs": {

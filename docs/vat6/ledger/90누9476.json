@@ -110,7 +110,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "넘기지 않은 권리·의무의 목록이 없다. 부채와 임대 계약관계 승계는 인정되지만 '사업양도계약'이라는 이름과 당연 무효 여부 판단만으로는 excluded를 채울 수 없다.",
+   "unproved_reason": "넘기지 않은 권리·의무의 목록이 없어 excluded를 채울 수 없다. 다만 `identityKept` 평가와 거래일(판결문에 1987. 12. 27. 사업양도계약, 1988. 1. 17. 이전등기)을 함께 옮기면 Excluded가 설 수 있다. 다툼 자체의 평가라 받을지는 사람이 정할 일이다.",
    "model": "business := some .rental\nobject := some .building\ncause := some .transfer",
    "same_case_doctrine": []
   }
