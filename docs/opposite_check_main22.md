@@ -229,3 +229,11 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 - 적법 사건의 `¬ Priority w`: 상대방이 양수인이면 `Priority`의 상대방 유형이 아니라 참이 된다(2021다251929에서 확인. 다른 사건은 개별 확인 안 함).
 - 위법 사건의 `LeaseCovered`/`Perfected`/`SmallTenant`: 요건 하나다.
 `Opposable`·`Priority`·`SmallPriority`는 `*Defeated`를 빼지 않는다(읽기만). 법인 임차인 사건(2003다2918, 2023다226866, 2024다215542)은 `LeaseCovered`까지만 걸렸고 `Opposable`은 나오지 않았다.
+
+### traffic3
+
+규칙 정의·생성자 26개 중 증명에 쓰여 시험 대상이 된 것 23개, 못 한 것 3개. 쟁점 65개(법원 결론 없음 4) 중 반대 목표를 시도한 쟁점 61개, 시도한 목표 298개, 걸린 목표 0개, 대조군 25/38.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `AccidentOnOrAfter`, `BarredStrict`, `OverLimit`
+
+걸린 목표 없음. `Barred`는 "주장된 사유가 모두 불성립"이라는 약한 결론이라 `Prosecutable`과 함께 성립할 수 있다(읽기만).
