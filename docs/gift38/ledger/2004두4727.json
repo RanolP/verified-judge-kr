@@ -160,7 +160,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "증여의사·조세회피 목적이 요건인지가 쟁점인데 증명은 그 판단을 쓰지 않았고, ‘이익을 얻었다’·특수관계를 전제로 받아 과세대상 정의를 그대로 옮긴 것이었다. 증가한 가액을 산정해 이익 유무를 끌어내는 규칙이 없다.",
+   "unproved_reason": "증여의사·조세회피 목적이 요건인지가 쟁점인데 증명은 그 판단을 쓰지 않았고, ‘이익을 얻었다’·특수관계를 전제로 받아 과세대상 정의를 그대로 옮긴 것이었다. 1주당 가액의 증가분은 GainPerShare로 계산할 수 있고 수치도 판결문(s20)에 있으나, 구 법 제41조 제1항의 과세대상에 증여의사·조세회피 목적이 필요 없음을 말하는 술어가 규칙에 없어 그 다툼을 가를 목표가 없다.",
    "model": "basis := some .specificCorp\ngaveToCorp := true",
    "same_case_doctrine": []
   },
