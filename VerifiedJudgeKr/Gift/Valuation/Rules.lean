@@ -113,6 +113,10 @@ structure Evidence where
   -- 평가심의위원회가 심의를 거쳐 그 거래가액에 거래의 관행상 정당한 사유가 있다고 인정했다(제1호 단서 나목 괄호).
   -- 위원회가 그렇게 인정했다는 사실이다.
   lotCleared : Bool := false
+  -- 감정을 의뢰한 날. 판결문에 없으면 `none`.
+  commissioned : Option Date := none
+  -- 감정 대상 부동산의 소득세법 제99조 제1항 제1호 기준시가(원). 판결문에 없으면 `none`.
+  stdPrice : Option Int := none
   -- 물납한 재산이다(제3호 단서 가목).
   inKind : Bool := false
   -- 경매·공매 절차 개시 뒤 수의계약으로 취득했다(제3호 단서 다목).
@@ -159,6 +163,8 @@ structure World where
   stable : Evidence → Prop
   -- [평가] 다른 재산이 해당 재산과 면적·위치·용도·종목(·기준시가)이 동일하거나 유사하다(시행령 제49조 제4항, 구 제5항).
   similar : Evidence → Prop
+  -- [평가] 감정기관 하나의 감정으로 족한 경우다(법 제60조 제5항 괄호). 의뢰일·기준시가를 알 수 없을 때만 쓴다.
+  singleAppraiserOk : Evidence → Prop
   -- [평가] 보충적 평가방법을 법령이 정한 대로 적용했다(법 제61조~제65조와 그 시행령의 산식·기준).
   suppApplied : Prop
   -- 비상장주식의 순손익액에 조세특례제한법(2005. 12. 31. 법률 제7839호 개정 전) 제4조·제9조의
@@ -278,17 +284,32 @@ def DatesIn (w : World) (e : Evidence) (P : Date → Prop) : Prop :=
 
 /-! ## 시가: 법 제60조 제1항·제2항, 시행령 제49조 -/
 
+/-- 소득세법 제99조 제1항 제1호의 부동산. -/
+def Asset.isRealEstate (a : Asset) : Prop := a = .land ∨ a = .building ∨ a = .apartment
+
+/-- 감정기관이 둘 이상이어야 함이 분명하다. 평가서 작성일이 2018. 4. 1. 전이면 의뢰일도 그 전이다. -/
+def TwoAppraisersRequired (w : World) (e : Evidence) : Prop :=
+  (∃ d, e.date = some d ∧ d < 20180401) ∨ (∃ c, e.commissioned = some c ∧ c < 20180401) ∨
+  ¬ w.asset.isRealEstate ∨ (∃ p, e.stdPrice = some p ∧ 1000000000 < p)
+
+/-- 감정기관 하나로 족함이 분명하다. -/
+def OneAppraiserEnough (w : World) (e : Evidence) : Prop :=
+  (∃ c, e.commissioned = some c ∧ 20180401 ≤ c) ∧ w.asset.isRealEstate ∧
+  ∃ p, e.stdPrice = some p ∧ p ≤ 1000000000
+
 /-- 시행령 제49조 제1항 각 호 본문이 종류별로 요구하는 것.
 * 제1호 매매, 제3호 수용·공매: 1997. 1. 1.부터.
 * 제3호 경매: 대통령령 제15971호(1999. 1. 1.)부터.
 * 제2호 감정: 둘 이상의 감정기관이 평가한 감정가액(의 평균액). 주식은 제외(제15971호, 1999. 1. 1.~).
   1999. 12. 31.까지는 상속세·증여세 납부 외의 목적으로 평가한 감정만(제16660호로 삭제).
-  기준시가 10억원 이하 부동산은 감정기관 하나로 족하다는 법 제60조 제5항 괄호(2018. 4. 1. 이후 감정 의뢰분)는 옮기지 않았다. -/
+  기준시가 10억원 이하 부동산은 감정기관 하나로 족하다(법 제60조 제5항 괄호, 법률 제15224호 부칙 §6: 2018. 4. 1. 이후
+  감정 의뢰분, 영 제49조 제6항). -/
 def KindOk (w : World) (e : Evidence) : Prop :=
   match e.kind with
   | .sale | .expropriation | .publicSale => True
   | .auction => 19990101 ≤ w.baseDate
-  | .appraisal => 2 ≤ e.appraisers ∧ (w.baseDate < 19990101 ∨ ¬ w.asset.isShare) ∧
+  | .appraisal => (2 ≤ e.appraisers ∨ (e.appraisers = 1 ∧
+        (OneAppraiserEnough w e ∨ (¬ TwoAppraisersRequired w e ∧ w.singleAppraiserOk e)))) ∧ (w.baseDate < 19990101 ∨ ¬ w.asset.isShare) ∧
       (20000101 ≤ w.baseDate ∨ e.forFiling = some false)
 
 /-- 평가기준일 현재의 가액이다: 감정의 가격산정기준일이 평가기준일이거나, 가격변동이 없다(`stable`, 판단 전제).
@@ -552,6 +573,7 @@ def World.base : World where
   sound := fun _ => False
   stable := fun _ => False
   similar := fun _ => False
+  singleAppraiserOk := fun _ => False
   suppApplied := False
   reserveAddedBack := false
   netAssetPledgeRule := false
