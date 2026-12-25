@@ -339,16 +339,22 @@ def OrdinaryTimely (w : World) : Prop :=
      (ProvisoApplies w ∧ w.inNoticePeriod ∧ (c < 20110101 ∨ Within w b c)))
 
 /-- 법률 제4810호 부칙 제5조: 제45조의2는 1995. 1. 1. 이후 최초로 개시하는 과세기간분부터 적용한다.
-개시일이 그 전이면 뒤에 끝나는 과세기간도 적용 대상이 아니다. 개시일이 적혀 있지 않으면 종료일이 그 전이거나
-귀속연도가 1994 이하인 것으로 본다. 과세기간이 적혀 있지 않은 청구는 걸리지 않는다. -/
+개시일이 그 전이면 뒤에 끝나는 과세기간도 적용 대상이 아니다. 개시일이 적혀 있지 않으면 종료일이나 법정신고기한이
+그 전이거나 귀속연도가 1994 이하인 것으로 본다. 과세기간이 적혀 있지 않은 청구는 걸리지 않는다. -/
 def Before1995 (w : World) : Prop :=
   match w.periodStart with
   | some s => s < 19950101
-  | none => (∃ e, w.periodEnd = some e ∧ e < 19950101) ∨ (∃ y, w.taxYear = some y ∧ y < 1995)
+  | none => (∃ e, w.periodEnd = some e ∧ e < 19950101) ∨ (∃ y, w.taxYear = some y ∧ y < 1995) ∨
+      (∃ d, w.due = some d ∧ d < 19950101)
+
+/-- 개시일과 귀속연도 없이 종료일만 1995. 1. 1.~12. 30.이면 1년 이하의 과세기간이 1995년 전에 개시했는지 알 수
+없다. 이때는 적법하다고 하지 않는다. -/
+def StartUnclear (w : World) : Prop :=
+  w.periodStart = none ∧ w.taxYear = none ∧ ∃ e, w.periodEnd = some e ∧ 19950101 ≤ e ∧ e < 19951231
 
 /-- 제1항의 요건(청구권자, 청구 대상, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
 def OrdinaryOk (w : World) : Prop :=
-  Standing1 w ∧ SubjectCovered w ∧ OrdinaryTimely w ∧ ¬ Before1995 w
+  Standing1 w ∧ SubjectCovered w ∧ OrdinaryTimely w ∧ ¬ Before1995 w ∧ ¬ StartUnclear w
 
 /-- [법리] 증액경정처분이 있던 날에 당초 신고분의 경정청구기간(제1항 본문의 기간)이 아직 지나지 않았다.
 그러면 증액경정처분 취소소송에서 당초 신고한 세액도 다툴 수 있고, 기간이 지난 뒤였으면 증액된 세액의
@@ -457,7 +463,7 @@ def SubsequentTimely (w : World) : Prop :=
 
 /-- 제2항의 요건(청구권자, 사유, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
 def SubsequentOk (w : World) : Prop :=
-  Standing2 w ∧ Ground w ∧ SubsequentTimely w ∧ ¬ Before1995 w
+  Standing2 w ∧ Ground w ∧ SubsequentTimely w ∧ ¬ Before1995 w ∧ ¬ StartUnclear w
 
 /-- 제45조의2에 따른 적법한 경정청구다(제1항 또는 제2항). 제2항은 "제1항에서 규정하는 기간에도 불구하고"
 청구할 수 있다고 하므로 둘 중 하나면 된다. -/
