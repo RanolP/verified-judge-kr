@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a3 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ TemporaryCopyExemptionInapplicable w := by
-  exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .temporaryRam hf.f1, .beyondCount hf.f2 hf.f3⟩, .independentValue ha.a1⟩
+  exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .temporaryRam hf.f1, .beyondCount hf.f1 hf.f2 hf.f3⟩, .independentValue ha.a1⟩
 
 #assert_no_extra_axioms holding
 

@@ -11,8 +11,8 @@ example : Infringes { World.base with actDate := some 20100101, workUndisputed :
     .temporaryRam (by simp [World.base]), .noLicense (by simp [World.base])⟩
 
 /-- L2: 편집저작물작성권의 양도 추정 제외는 2007. 6. 29. 뒤에는 없다. -/
-example : NoRight { World.base with actDate := some 20100101, claimsCompilationRight := True } :=
-  .compilationNotTransferred (by simp [World.base]) (by simp [World.base])
+example : CompilationRightNotInfringed { World.base with actDate := some 20100101, claimsCompilationRight := True } :=
+  .notTransferred (by simp [World.base]) (by simp [World.base])
 
 /-- L4: 2000. 7. 1. 전에는 전송이 방송에 들었다. -/
 example : NonProfitExemptionInapplicable { World.base with actDate := some 19990101, postedOnline := True } :=

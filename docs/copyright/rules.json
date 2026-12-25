@@ -17,7 +17,9 @@
    "Infringes w ∧ RecordExemptionInapplicable w"
   ],
   "noInfringe": [
-   "NotInfringes w"
+   "NotInfringes w",
+   "ReproductionRightNotInfringed w",
+   "CompilationRightNotInfringed w"
   ],
   "complaintValid": [],
   "licenseEffective": [],
@@ -231,6 +233,8 @@
   "NotDistribution",
   "NotExhausted",
   "NotInfringes",
+  "ReproductionRightNotInfringed",
+  "CompilationRightNotInfringed",
   "NotJointWork",
   "NotSimilar",
   "NotSolePrincipal",

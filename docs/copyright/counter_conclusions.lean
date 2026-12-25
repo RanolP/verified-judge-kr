@@ -926,28 +926,28 @@ theorem add_4 : NotAidingByLink m2021_2_10903_1_add := by
   { m2020_2_17863_2 with
     copyMadeWithHolderPermission := True
     usedBeyondUseTerms := True }
-theorem add_5 : NotInfringes m2020_2_17863_2_add := by
+theorem add_5 : ReproductionRightNotInfringed m2020_2_17863_2_add := by
   exact .termsBreachOnly (by simp) (by simp)
 /- 2023다290386-1: copyMadeWithHolderPermission := True [s41], usedBeyondUseTerms := True [s41] -/
 @[simp] def m2023_1_290386_1_add : World :=
   { m2023_1_290386_1 with
     copyMadeWithHolderPermission := True
     usedBeyondUseTerms := True }
-theorem add_6 : NotInfringes m2023_1_290386_1_add := by
+theorem add_6 : ReproductionRightNotInfringed m2023_1_290386_1_add := by
   exact .termsBreachOnly (by simp) (by simp)
 /- 2023다300443-1: copyMadeWithHolderPermission := True [s40], usedBeyondUseTerms := True [s40] -/
 @[simp] def m2023_1_300443_1_add : World :=
   { m2023_1_300443_1 with
     copyMadeWithHolderPermission := True
     usedBeyondUseTerms := True }
-theorem add_7 : NotInfringes m2023_1_300443_1_add := by
+theorem add_7 : ReproductionRightNotInfringed m2023_1_300443_1_add := by
   exact .termsBreachOnly (by simp) (by simp)
 /- 2016다20916-1: copyMadeWithHolderPermission := True [s29], usedBeyondUseTerms := True [s26] -/
 @[simp] def m2016_1_20916_1_add : World :=
   { m2016_1_20916_1 with
     copyMadeWithHolderPermission := True
     usedBeyondUseTerms := True }
-theorem add_8 : NotInfringes m2016_1_20916_1_add := by
+theorem add_8 : ReproductionRightNotInfringed m2016_1_20916_1_add := by
   exact .termsBreachOnly (by simp) (by simp)
 /- 2009다4343-4: copiedAndDistributed := True [s30], workUndisputed := True, holderUndisputed := True [s29] -/
 @[simp] def m2009_1_4343_4_add : World :=
@@ -988,10 +988,10 @@ theorem add_12 : Infringes m2016_1_271608_2_add := by
 theorem time_ram : Infringes { World.base with
     actDate := some 20100101, workUndisputed := True, holderUndisputed := True,
     ramCopyMadeByRunning := True, copiesExceedLicensedMaximum := True, licenseSilentOnExcess := True } :=
-  ⟨.undisputed trivial, .undisputed trivial, .temporaryRam trivial, .beyondCount trivial trivial⟩
+  ⟨.undisputed trivial, .undisputed trivial, .temporaryRam trivial, .beyondCount trivial trivial trivial⟩
 /-- 2010년. 편집저작물 작성권 유보 추정이 없어진 2007. 6. 29. 뒤. -/
-theorem time_compilation : NotInfringes { World.base with actDate := some 20100101, claimsCompilationRight := True } :=
-  .noRight (.compilationNotTransferred trivial (by simp [World.base]))
+theorem time_compilation : CompilationRightNotInfringed { World.base with actDate := some 20100101, claimsCompilationRight := True } :=
+  .notTransferred trivial (by simp [World.base])
 /-- 1999년 온라인 게시. 전송이 방송에 들어 있던 2000. 7. 1. 전. -/
 theorem time_transmission : NonProfitExemptionInapplicable { World.base with actDate := some 19990101, postedOnline := True } :=
   .transmission trivial
