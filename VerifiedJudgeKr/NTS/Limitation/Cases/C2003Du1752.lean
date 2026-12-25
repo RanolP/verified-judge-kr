@@ -23,7 +23,7 @@ namespace I1
 [s12] 원문: "결국 위 증액처분은 제척기간이 도과한 무효의 처분이라 할 것이고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "피고가 양도소득세 증액처분을 한 2002. 4. 19." -/
   f1 : w.tax = .income
@@ -39,6 +39,8 @@ structure Findings (w : World) : Prop where
   f6 : w.rulingSamePeriod = false
   /-- [s11] 원문: "이 사건 부동산의 양도일(부담부 증여)은 1993. 11. 10." -/
   f7 : w.regime = some .burdenedGift
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.permitValidYear = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -48,7 +50,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w ∧ ¬ RulingSpecial w := by
   have _ := hf.f7
   refine ⟨⟨19940601, 5, ?_, ?_, ?_⟩, not_rulingSpecial_of_other_period w hf.f6⟩
-  · exact startsOn_filing w 19940531 19940601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 ha.a1 (by decide)
+  · exact startsOn_filing w 19940531 19940601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 (fun _ => hf.f8) ha.a1 (by decide)
   · exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (by decide) (by decide)
   · rw [hf.f4]
     decide
@@ -63,7 +65,7 @@ def model : World :=
     regime := some .burdenedGift }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

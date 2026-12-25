@@ -209,7 +209,7 @@
    "status": "proved",
    "proof": "obtain ⟨d, hs, h95, hd⟩ := ha.a2\nobtain ⟨t, ht, htl⟩ := hf.f5\nrefine ⟨d, 5, hs, ?_, ?_⟩\n· refine .base hf.f2 (Or.inl hf.f3) ?_ h95 ?_ ?_ ha.a3 (Or.inl ?_)\n  · simp [IG, hf.f1]\n  · unfold Plain\n    split\n    · trivial\n    · exact Nat.lt_of_le_of_lt (Nat.le_add_right d 50000) (Nat.lt_of_le_of_lt hd (by decide))\n    · exact Nat.lt_of_le_of_lt (Nat.le_add_right d 50000) (Nat.lt_of_le_of_lt hd (by decide))\n  · exact fun h => h.elim ha.a1 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt htl (by decide)))\n  · rw [hf.f4]\n    decide\n· rw [hf.f4]\n  exact Nat.le_trans hd (by decide)",
    "model": "filingDue := 19980531\nassessed := 20030811\ndisposedOn := some 20030811",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20030811, rfl, by decide⟩⟩, ⟨fun h => h.1, ⟨19980601, ?_, by decide, by decide⟩, not_nonFiling_of_filed model rfl⟩⟩\nexact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20030811, rfl, by decide⟩⟩, ⟨fun h => h.1, ⟨19980601, ?_, by decide, by decide⟩, not_nonFiling_of_filed model rfl⟩⟩\nexact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)",
    "same_case_doctrine": [],
    "note": "검토자: 'w.regime = none' 전제를 뺐다. 기산일 d가 d + 50000 ≤ 20030601이어서 Plain은 regime이 무엇이든 증명된다."
   }

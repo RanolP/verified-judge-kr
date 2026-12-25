@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: disposed_income_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "소외인에게 2004년 귀속 종합소득세를 부과할 수 있는 날" -/
   f1 : w.tax = .income
@@ -43,6 +43,8 @@ structure Findings (w : World) : Prop where
   f7 : w.filedInTime = false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.regime = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.optionOn = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -58,7 +60,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w :
     · simp [IG, hf.f1]
     · simp [Plain, hf.f8]
     · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
-    · exact not_nonFiling_of_excused w ⟨hf.f1, Or.inr ⟨⟨t, ht⟩, hf.f6⟩⟩
+    · exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => hf.f9, Or.inr ⟨⟨t, ht⟩, hf.f6⟩⟩
     · exact Or.inl (by rw [hf.f4]; decide)
   · rw [hf.f4]
     decide
@@ -75,8 +77,8 @@ def model : World :=
     filedInTime := false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩
-  · exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩
+  · exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
   · exact fun h => h.1
 
 #assert_no_extra_axioms consistent
