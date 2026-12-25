@@ -17,6 +17,8 @@
 | 쟁점 | 더한 목표 | 전제 |
 |---|---|---|
 | 2013두12324-1 | `¬ justified`, `¬ DemolitionExempt` (규칙 신설) | b85, b81 판단, b9·b40 사실 |
+
+2013두12324-1의 `¬ Restricted`는 뒤에 병합한 da12b102 계열에서 날짜 비교 대신 취득 목적 판단 전제 a4(`¬ blocksPurpose`, s12, s13 수긍)로 바뀌었다.
 | 2000두4989-1 | `Held` | s9 판단(s10 수긍) |
 | 97누7219-1, 97누1280-1 | `¬ JustifiedExcuse` | 사업연도에서 계산 |
 | 99두3324-3 | `¬ Voided` | s18 (1995년 귀속) |
@@ -24,7 +26,7 @@
 
 - 되살린 것: **2009두2887-2** 부분 증명.
 
-"다툰 요건 자체를 법원 판단으로 채운" 전제는 2000두4989-1 a1, 2013두12324-1 a5, 2005두8030-2 a1, 2009두2887-2 a1·a2다. 상태 기준은 사용자가 정한다.
+"다툰 요건 자체를 법원 판단으로 채운" 전제는 2000두4989-1 a1, 2013두12324-1 a4·a6, 2005두8030-2 a1, 2009두2887-2 a1·a2다. 상태 기준은 사용자가 정한다.
 
 ## 1부: 앞 작업의 규칙 변경
 
@@ -95,7 +97,7 @@
 | 2006두11224-1 | 유지: "우회 대여" 주장은 담보 제공은 대여가 아니라는 법리로 배척 |
 | 2006두19037-1 | 유지 |
 | 2007두20867-1 | 유지: 다툰 수신자금 여부를 발행 방식 사실로 가림 |
-| 2013두12324-1 | 고침: 정당한 사유, 건축물 철거 제외 |
+| 2013두12324-1 | 고침: 정당한 사유, 건축물 철거 제외. 표시: 다툰 사용제한을 판단 전제 `¬ blocksPurpose`로 채움 |
 | 2013두12645-1 | 표시: 다툰 고유목적 대여를 판단 전제 `ownPurpose`로 채움 |
 | 2014두43301-2 | 표시: 다툰 사택 여부가 법원의 성격 판단 구절(`officerHousing`) |
 | 2017두56827-2 | 표시: 위와 같음 |
@@ -114,7 +116,7 @@
 부분 증명: 2000두4873-1, 2004두8170-1, 91누8302-2는 그대로. 96누3821-1 새로 추가.
 
 ## 바꾼 규칙
-- cit28 `DemolitionExempt`: 규칙 제26조 ⑤16호. 5년은 2000. 12. 30. 조문부터이고 2000 사업연도부터 담는다(대조: `docs/statute_version_cit67_cit28.md`). 해석은 2013두12324 판시 [2]이고 같은 사건의 법리다.
+- cit28 `DemolitionExempt`: 연혁과 규칙이 담는 방식은 `docs/cit28/rules_notes.md`. 해석(처음부터 예정한 철거 제외)은 2013두12324 판시 [2]이고 같은 사건의 법리다.
 - cit67 `ReplacedRep`: 시행령 제106조 ①1호 단서 괄호(2000년 말 조문 0843616461b에서 확인).
 
 ## 사람이 정할 것
@@ -150,6 +152,8 @@
 다툰 요건 자체를 법원 판단으로 채운 증명(위 "결과" 끝의 목록과 2부의 "표시")을 증명으로 셀지.
 
 ## 반대 결론 시험
+
+시험은 사건 모듈을 import한다. `lake env lean`은 import를 다시 빌드하지 않으므로 먼저 그 모듈을 `lake build`한다.
 바뀐 규칙마다 파일 하나다. 인정사실·판단 전제와 법원 결론을 함께 만족하는 세계를 만들면 반대 결론은 증명할 수 없다(Lean이 건전하므로 양쪽이 함께 증명되지도 않는다). 전제를 빼거나 값을 바꾼 세계에서 결론이 깨지면 그 전제가 일을 한다. `import` 대상 모듈을 `lake build`한 뒤 `lake env lean <파일>`로 돌렸다. 정리마다 `#print axioms`를 찍는다(`sorryAx`가 없어야 통과).
 
 ### R2: 피용자 예외와 실질 경영자
@@ -294,6 +298,9 @@ exit 0
 ```
 
 ### `DemolitionExempt` (이번 검토)
+
+연혁 기간을 담도록 고친 현재 규칙에 대한 시험이다.
+
 ```lean
 import VerifiedJudgeKr.CIT.Interest.Cases.C2013Du12324
 open VJK.CIT.Interest VJK.CIT.Interest.Cases.C2013Du12324.I1
@@ -301,19 +308,60 @@ open VJK.CIT.Interest VJK.CIT.Interest.Cases.C2013Du12324.I1
 -- 2013두12324 (법원: 대상). 반대 결론 ¬ RealtyTarget은 증명할 수 없다
 theorem demo_opposite_unprovable : ∃ w, Findings w ∧ Assessments w ∧ RealtyTarget w := by
   refine ⟨model, consistent.1, consistent.2, ?_⟩
-  have h := holding model consistent.1 consistent.2
-  refine ⟨?_, ?_, h.1, h.2.1, ?_, ?_, rfl, ?_, ?_, h.2.2.2⟩ <;>
-    simp [Held, NotYetAcquired, AcquiredOn, JustifiedExcuse, MandatoryArea, ConstructionAsUse, model, World.base]
+  obtain ⟨hb, hr, _, hd⟩ := holding model consistent.1 consistent.2
+  refine ⟨trivial, ?_, hb, hr, ?_, ?_, rfl, ?_, ?_, hd⟩
+  · rintro ⟨a, h, hl⟩
+    rcases h with h | h
+    · obtain rfl : (20030902 : Nat) = a := Option.some.inj h
+      rcases hl with ⟨e, he, _⟩ | ⟨y, hy, hlt⟩
+      · cases he
+      · obtain rfl : (2008 : Nat) = y := Option.some.inj hy
+        exact absurd hlt (by decide)
+    · cases h
+  · exact fun h => h.2.1
+  · rintro ⟨_, h⟩
+    simp [MandatoryArea, model, World.base] at h
+  · rintro ⟨_, h⟩
+    simp [ConstructionAsUse, model, World.base] at h
+  · rintro ⟨_, h⟩
+    cases h
 -- 전제에서 예외(반대 결론의 근거)는 배척된다
-theorem demo_no_exemption (w : World) (ha : Assessments w) : ¬ DemolitionExempt w := fun h => h.2.1 ha.a4
+theorem demo_no_exemption (w : World) (ha : Assessments w) : ¬ DemolitionExempt w := fun h => h.2.1 ha.a5
 -- '철거를 예정했다'가 없으면 같은 인정사실에서 반대 결론이 성립한다
 theorem demo_premise_matters : ∃ w, Findings w ∧ ¬ w.demolitionForeseen ∧ ¬ RealtyTarget w := by
   refine ⟨{ model with demolitionForeseen := False }, { consistent.1 with }, id, fun h => ?_⟩
-  exact h.2.2.2.2.2.2.2.2.2 ⟨rfl, id, 20031009, 2008, rfl, rfl, by decide, by decide⟩
+  exact h.2.2.2.2.2.2.2.2.2 ⟨rfl, id, 20031009, 2008, rfl, rfl, by decide, by decide, by decide, Or.inl (by decide)⟩
+
+-- 연혁 경계: 1995. 6. 1. 철거, 2000 사업연도는 불투명 술어에 달린다
+def w95 (p : Prop) : World :=
+  { World.base with fiscalYear := some 2000, demolishedOn := some 19950601, demolitionPeriodMet := p }
+theorem demo_1995_open : ¬ DemolitionExempt (w95 False) ∧ DemolitionExempt (w95 True) := by
+  constructor
+  · rintro ⟨_, _, d, y, hd, hy, _, _, _, h⟩
+    obtain rfl : (19950601 : Nat) = d := Option.some.inj hd
+    obtain rfl : (2000 : Nat) = y := Option.some.inj hy
+    rcases h with h | h
+    · exact absurd h (by decide)
+    · exact h
+  · exact ⟨rfl, id, 19950601, 2000, rfl, rfl, by decide, by decide, by decide, Or.inr trivial⟩
+-- 1998. 6. 1. 철거, 1999 사업연도는 제외가 선다
+theorem demo_1999_exempt :
+    DemolitionExempt { World.base with fiscalYear := some 1999, demolishedOn := some 19980601 } :=
+  ⟨rfl, id, 19980601, 1999, rfl, rfl, by decide, by decide, by decide, Or.inl (by decide)⟩
+-- 사업연도 뒤의 철거는 제외가 아니다
+theorem demo_later_not_exempt :
+    ¬ DemolitionExempt { World.base with fiscalYear := some 2005, demolishedOn := some 20090601 } := by
+  rintro ⟨_, _, d, y, hd, hy, _, h, _⟩
+  obtain rfl : (20090601 : Nat) = d := Option.some.inj hd
+  obtain rfl : (2005 : Nat) = y := Option.some.inj hy
+  exact absurd h (by decide)
 
 #print axioms demo_opposite_unprovable
 #print axioms demo_no_exemption
 #print axioms demo_premise_matters
+#print axioms demo_1995_open
+#print axioms demo_1999_exempt
+#print axioms demo_later_not_exempt
 ```
 출력:
 ```
@@ -321,6 +369,9 @@ $ lake env lean DemolitionExempt.lean
 'demo_opposite_unprovable' depends on axioms: [propext, Quot.sound]
 'demo_no_exemption' does not depend on any axioms
 'demo_premise_matters' depends on axioms: [propext]
+'demo_1995_open' does not depend on any axioms
+'demo_1999_exempt' does not depend on any axioms
+'demo_later_not_exempt' does not depend on any axioms
 exit 0
 ```
 

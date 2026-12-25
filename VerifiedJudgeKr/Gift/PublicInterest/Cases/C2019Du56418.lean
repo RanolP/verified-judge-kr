@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s29] 원문: "법리를 오해하여 판결에 영향을 미친 잘못이 없다"
+
+**미증명** (no_facts): 5% 한도는 원고 교회가 성실공익법인등(한도 10%)이 아니어야 선다. 그렇게 말하는 법원 문장이 없다. s25는 합산 방식만 말하고 s15·1심 처분 경위는 오뚜기재단·밀알재단이 성실공익법인이라고만 한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,25 +32,21 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "170,000주(지분율 4.94%)" -/
   f2 : w.donorOtherBp = some 494
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "성실공익법인 등과 일반공익법인 등이 출연받은 각 주식을 단순 합산" -/
-  a1 : w.higherLimitNotShown
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.higherLimitNotShown → OverFivePercent w := by
+  intro h
+  exact ⟨49, 494, hf.f1, hf.f2, by decide, h⟩
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OverFivePercent w := by
-  exact ⟨49, 494, hf.f1, hf.f2, by decide, ha.a1⟩
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     receivedBp := some 49
-    donorOtherBp := some 494
-    higherLimitNotShown := True }
+    donorOtherBp := some 494 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

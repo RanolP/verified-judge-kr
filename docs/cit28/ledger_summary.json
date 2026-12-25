@@ -4,8 +4,8 @@
  "sets": {
   "calibration": {
    "issues": 41,
-   "sentences_used": 93,
-   "lower_court_premises": 5,
+   "sentences_used": 95,
+   "lower_court_premises": 7,
    "unproved": 33,
    "unproved:no_facts": 9,
    "unproved:court_undetermined": 5,
