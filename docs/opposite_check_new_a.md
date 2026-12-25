@@ -295,3 +295,12 @@ end VJK.NTS.Notice
 'VJK.NTS.Notice.c2010du12347_defective' depends on axioms: [propext]
 exit 0
 ```
+
+## vat3 (VerifiedJudgeKr/VAT/Taxpayer/Rules.lean)
+
+- 규칙 갈래 8개, 시험한 갈래 8개. 못 한 갈래 없음.
+- 시험한 쟁점 36개(전제가 1개 이상). 전제가 없어 못 한 쟁점 0개.
+- 양성 대조: 증명된 쟁점 3개 중 1개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 0
+
+시도한 방법으로는 안 나왔다.
