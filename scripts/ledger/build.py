@@ -42,7 +42,9 @@ import re, sys
 from common import *
 
 BANNED = ['sorry', 'axiom', 'admit', 'native_decide', 'unsafe', 'implemented_by', 'opaque', 'ofReduceBool',
-          'set_option', 'macro', 'elab', 'open ', 'import ', 'theorem ', 'instance ', 'end ', 'namespace ']
+          'set_option', 'macro', 'elab', 'open ', 'import ', 'theorem ', 'instance ', 'end ', 'namespace ',
+          # 규칙이 결론을 모르는 부분(opaque). 대장이 전제·가정으로 받으면 그 상한이 풀린다.
+          'Undetermined']
 # 모르는 값을 담는 가려진 필드와 상수. 전제가 값을 말하면 미정이어야 할 결론이 어느 쪽으로든 증명된다.
 HIDDEN = re.compile(r'undetermined[A-Za-z0-9_]*|unknown(Listing|Measure|Dominated|Before|StateException)')
 SET_KO = {'calibration': '보정용', 'validation': '검증용(사후 검증)', 'holdout': 'hold-out(사후 검증)',
