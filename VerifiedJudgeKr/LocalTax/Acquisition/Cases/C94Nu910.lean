@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원인무효를 원인으로 한 소유권이전등기말소청구소송의 형식을 취하여" -/
+  /-- [s14] 원문: "그 뒤 원고가 소외 2에게 이 사건 부동산을 반환하기로 약정하고 원인무효를 원인으로 한 소유권이전등기말소청구소송의 형식을 취하여" -/
   a1 : ¬ w.contractVoid
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid := by
