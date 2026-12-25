@@ -52,7 +52,7 @@ inductive Payment
   | unknown
   /-- 납부기한까지 세액을 다 내지 않았다 -/
   | short
-  /-- 사실과 다른 세금계산서의 매입세액을 공제해 신고·납부했다(부가가치세법상 공제 불가) -/
+  /-- 사실과 다른 세금계산서의 매입세액을 공제해 신고·납부했다 -/
   | falseInvoiceCredit
   /-- 당초 신고한 세액을 내지 않은 채 수정신고를 했다. `corrected`는 그에 따른 감액경정이 있었는지 -/
   | shortThenAmended (corrected : Bool)
@@ -115,6 +115,9 @@ structure World where
   -- 부과제척기간: 가산세가 바탕 본세와 같은 세목·과세기간의 것이다
   penaltyOnSameBase : Option Bool
   -- 평가적 판단
+  /-- 사실과 다른 세금계산서를 받은 자가 명의위장을 알지 못했고 알지 못한 데에 과실도 없다고 인정된다.
+  증명책임은 매입세액 공제를 주장하는 쪽에 있다(2002두2277). -/
+  innocentBuyerShown : Prop
   /-- 과세관청이 평가해 더한 그 재산(또는 그 처분 사실)을 상속·증여재산으로 일단 신고한 것으로 인정된다.
   재산을 있는 그대로 신고하지 않은 때(대금채권으로 넣은 때 등)에도 그런지는 법원의 판단이다. -/
   assetDeemedReported : Prop
@@ -162,6 +165,7 @@ def World.base : World where
   computedTax := none
   penaltyNotifiedAfterTransfer := none
   penaltyOnSameBase := none
+  innocentBuyerShown := False
   assetDeemedReported := False
   justified := False
   baseTaxAbsent := False
@@ -200,8 +204,13 @@ def PriorGiftOmitted (w : World) (current : Date) : Prop :=
 def ValuationException (w : World) : Prop :=
   w.inheritanceOrGift = some true ∧ w.supplementaryValuationDiff = some true ∧ w.assetDeemedReported
 
+/-- 사실과 다른 세금계산서의 매입세액은 공급받는 자의 선의·무과실이 인정되지 않는 한 공제할 수 없다
+(부가가치세법 제17조②, 2002두2277). 공제해 신고·납부했으면 과소신고이자 미납이다. -/
+def FalseCreditDenied (w : World) : Prop :=
+  w.payment = .falseInvoiceCredit ∧ ¬ w.innocentBuyerShown
+
 def UnderBreach (w : World) : Prop :=
-  w.shortReported = some true ∨ w.lawAddedAmountOmitted = some true ∨
+  w.shortReported = some true ∨ w.lawAddedAmountOmitted = some true ∨ FalseCreditDenied w ∨
     ∃ c, w.giftOn = some c ∧ PriorGiftOmitted w c
 
 def UnpaidBreach (w : World) : Prop :=
@@ -209,7 +218,7 @@ def UnpaidBreach (w : World) : Prop :=
   | .short => True
   -- 신고로 확정된 납부의무는 수정신고만으로 달라지지 않고 경정이 있어야 달라진다(91누13113, 국세기본법 제45조).
   | .shortThenAmended corrected => corrected = false
-  | .falseInvoiceCredit => True
+  | .falseInvoiceCredit => ¬ w.innocentBuyerShown
   | .periods ps => ∃ p, p ∈ ps ∧ p.paid < p.computed - p.deducted
   | .unknown => False
 
