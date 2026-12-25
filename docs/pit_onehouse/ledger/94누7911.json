@@ -124,7 +124,7 @@
     "temp_move_in"
    ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { acquired := some 19901219, movedIn := some 19930112 }\n· refine ⟨by simp [hf.f4], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [hf.f4] using ho'\n· simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]",
+   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { acquired := some 19901219, movedIn := some 19930112 }\n· refine ⟨by simp [hf.f4], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [hf.f4] using ho'\n· simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]",
    "model": "lawBefore := some 4803\ntransfer := some 19910524\nothers := [{ acquired := some 19901219, movedIn := some 19930112 }]",
    "note": "신주택 취득일부터 1년(1991. 12. 19.) 안에 주거를 이전하지 않아 구 시행규칙 제6조 제1항의 일시적 2주택에 해당하지 않고, 양도일 현재 2주택이다.",
    "same_case_doctrine": [

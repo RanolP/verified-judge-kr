@@ -50,7 +50,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse
     · intro o' ho' _
       simpa [hm] using ho'
   · have hmv := hf.f3 { how := .bought, acquired := some 19920106, movedIn := m } (by simp [hm]) rfl
-    simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, ha.a1]
+    simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, ha.a1]
     intro _ _ _ d hd
     exact hmv d hd
 

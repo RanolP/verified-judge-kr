@@ -139,7 +139,7 @@
     "temp_move_in"
    ],
    "status": "proved",
-   "proof": "have hs : ¬ Single w := by\n  apply not_single_of_only w { acquired := some 19930916 }\n  · refine ⟨by simp [ha.a2], ?_, ?_⟩\n    · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]\n    · intro o' ho' _\n      simpa [ha.a2] using ho'\n  · simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, ha.a1]\nexact ⟨fun h => hs h.2.1, fun h => hs h.2.1⟩",
+   "proof": "have hs : ¬ Single w := by\n  apply not_single_of_only w { acquired := some 19930916 }\n  · refine ⟨by simp [ha.a2], ?_, ?_⟩\n    · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]\n    · intro o' ho' _\n      simpa [ha.a2] using ho'\n  · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, ha.a1]\nexact ⟨fun h => hs h.2.1, fun h => hs h.2.1⟩",
    "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ntransfer := some 19931013\nothers := [{ acquired := some 19930916 }]",
    "note": "제2주택 취득(1993. 9. 16.) 뒤 종전 주택을 양도(1993. 10. 13.)하여 양도 당시 2주택이고, 제2주택으로 주거를 이전하지 않아 구 시행규칙 제6조 제1항의 일시적 2주택 특례가 적용되지 않는다. 법원은 부득이한 사유가 있었는지와 관계없이 비과세 대상이 될 수 없다고 했으므로(s11) 단서에 의한 비과세도 아니라는 더 강한 목표를 증명했다(둘 다 Single w가 없어 성립하지 않는다). 이 사건 주택의 취득일·종류는 판결문에 없다.",
    "same_case_doctrine": [

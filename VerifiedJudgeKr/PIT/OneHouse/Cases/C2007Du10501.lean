@@ -46,7 +46,7 @@ structure Assessments (w : World) : Prop where
   a1 : ∃ r, w.resMonths = some r ∧ 12 ≤ r
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PeriodOk w := by
-  refine ⟨20010428, Or.inr ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩, ?_⟩
+  refine ⟨20010428, Or.inr (Or.inl ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩), ?_⟩
   simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]
   exact Or.inl ⟨19850516, Or.inl rfl, by decide⟩
 
@@ -101,7 +101,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : OneHouse w := by
   obtain ⟨m, ho, hm1, hm2⟩ := hf.f7
-  refine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ acquired := some 20021212, movedIn := some m }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20021212, 20030629, rfl, hf.f6, ⟨19850516, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20010428, Or.inr ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩, ?_⟩
+  refine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ acquired := some 20021212, movedIn := some m }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20021212, 20030629, rfl, hf.f6, ⟨19850516, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20010428, Or.inr (Or.inl ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩), ?_⟩
   · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f6]
   · intro o' ho' hc
     simp [ho] at ho'

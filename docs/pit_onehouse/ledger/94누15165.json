@@ -134,7 +134,7 @@
     "temp_move_in"
    ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { how := .bought, acquired := some 19910927, movedIn := some 19930629 }\n· refine ⟨by simp [hf.f6], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [hf.f6] using ho'\n· simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3, hf.f4]",
+   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { how := .bought, acquired := some 19910927, movedIn := some 19930629 }\n· refine ⟨by simp [hf.f6], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [hf.f6] using ho'\n· simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3, hf.f4]",
    "model": "lawBefore := some 4803\ntransfer := some 19920228\napartment := true\nacquired := some 19880919\nothers := [{ how := .bought, acquired := some 19910927, movedIn := some 19930629 }]\nunavoidable := True",
    "note": "종전주택이 아파트여서 규칙(구 시행규칙 제6조 제1항)의 기간은 6월이고, 신주택 취득일(1991. 9. 27.)부터 6월 안에 신주택으로 주거를 이전하지 않았으므로(입주 1993. 6. 29.) 일시적 2주택 특례가 성립하지 않아 양도일 현재 2주택이다. 파기환송 판결이지만 이 쟁점에 관한 법원의 결론(비과세요건 불충족)은 s9에 있다.",
    "same_case_doctrine": []

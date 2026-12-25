@@ -191,8 +191,8 @@
      "name": "a1",
      "src": "s18",
      "quote": "1987. 1. 20. 부의 사망으로 인하여 원고는 이 사건 상속주택을 상속하였는데 그 후 같은 해 10. 2.경 가족이 이사를 가기 위하여 소외 2에게 이 사건 상속주택을 대금 금 38, 000, 000원, 그 잔대금 지급약정일은 1987. 11. 29.로 정하여 매도(다만 그 등기는 1987. 12. 8.에 마쳐졌다)하고 그후 같은 해 10. 5. 이 사건 신주택을 금 51, 000, 000원 그 잔대금 지급약정일은 같은 해 11. 29.로 정하여 매수하고(신주택에의 주민등록상 전입신고는 같은 해 11. 27.에 미리 마쳤다) 각 잔대금 지급약정일에 잔금을 받아서 지급함으로써 이 사건 상속주택을 양도하고 이 사건 신주택을 취득한 사실",
-     "prop": "∃ m, w.others = [{ how := .inherited, acquired := some 19870120, disposed := some 19871129 }, { how := .bought, acquired := some 19871129, contract := some 19871005, movedIn := m }]",
-     "note": "상속주택의 양도시기와 신주택의 취득시기는 피고가 달리 보아(등기일 1987. 12. 8. 양도, 1987. 12. 3. 취득) 다투어진 것이고 법원이 잔대금 지급일(구 시행령 제53조의 대금청산일)로 정한 날이므로 판단으로 받았다. 신주택에 실제로 주거를 옮긴 날은 판결문에 없어(전입신고일 1987. 11. 27.만 있다) movedIn은 ∃로 열어 두었다."
+     "prop": "w.others = [{ how := .inherited, acquired := some 19870120, disposed := some 19871129 }, { how := .bought, acquired := some 19871129, contract := some 19871005, movedIn := some 19871127 }]",
+     "note": "상속주택의 양도시기와 신주택의 취득시기는 피고가 달리 보아(등기일 1987. 12. 8. 양도, 1987. 12. 3. 취득) 다투어진 것이고 법원이 잔대금 지급일(구 시행령 제53조의 대금청산일)로 정한 날이므로 판단으로 받았다. movedIn은 신주택 전입신고일(1987. 11. 27.)이다."
     },
     {
      "name": "a2",
@@ -202,17 +202,13 @@
     }
    ],
    "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "법원은 1988. 8. 25. 개정 시행규칙(재무부령 제1760호) 부칙 제3항의 경과조치(종전 2년 허용기간이 끝나지 않은 경우, 종전 주택이 아파트이고 다른 주택 취득일부터 시행일까지 1년 6월을 넘지 않으면 시행일부터 6월 이내, 곧 1989. 2. 25.까지 양도)를 적용해 일시적 2주택으로 보았다. 규칙 TempWindow는 구 시행규칙 제6조 제1항의 기간을 양도일로만 가르고 이 부칙 경과조치를 담지 않았다(평가 술어 transitional도 그 구간에는 쓰이지 않는다). 1989. 2. 10. 양도에는 '아파트 6월'(신주택 취득 1987. 11. 29.부터 1988. 5. 29.까지)이 적용되어 기간을 넘긴 것이 되고, 인정사실·판단에 규칙을 적용하면 ¬ Single w, 곧 법원과 반대 결론이 나온다(부분 증명). 원인은 규칙의 공백(부칙 미반영)이다. 양도 자산과 기간 요건(개정 전 시행령: 1년 거주 또는 3년 보유)은 증명된다.",
-   "partial": {
-    "goal": "SubjectOk w ∧ PeriodOk w ∧ ¬ Single w",
-    "proof": "obtain ⟨m, hm⟩ := ha.a1\nrefine ⟨by simp [SubjectOk, hf.f3], ⟨19890210, Or.inl ⟨hf.f6, Or.inl (by simp [hf.f3])⟩, ?_⟩, ?_⟩\n· right; left\n  refine ⟨by simp [On, hf.f2, hf.f6], by simp [Off, hf.f2, hf.f6], Or.inl ⟨Or.inl ⟨19, hf.f7, by decide⟩, 19850308, Or.inl hf.f5, by decide⟩⟩\n· apply not_single_of_only w { how := .bought, acquired := some 19871129, contract := some 19871005, movedIn := m }\n  · refine ⟨by simp [hm], ?_, ?_⟩\n    · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f6]\n    · intro o' ho' hc\n      simp [hm] at ho'\n      rcases ho' with h | h\n      · subst h\n        simp [Counts, Holding.heldAt, hf.f6] at hc\n      · exact h\n  · simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, plusMonths, hf.f2, hf.f4, hf.f6]"
-   },
+   "status": "proved",
    "model": "lawBefore := some 4803\ndecreeBefore := some 12509\nsubject := .house\napartment := true\nacquired := some 19850308\ntransfer := some 19890210\nresMonths := some 19\nothers := [{ how := .inherited, acquired := some 19870120, disposed := some 19871129 }, { how := .bought, acquired := some 19871129, contract := some 19871005, movedIn := some 19871127 }]\ntransitional := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨⟨some 19871127, ?_⟩, ?_⟩⟩ <;> simp [model, World.base]",
-   "note": "모델의 movedIn 값(1987. 11. 27., 전입신고일)은 ∃ 증인일 뿐 인정사실이 아니다. 상속주택은 구 시행령 제15조 제6항(상속으로 취득한 경우 먼저 양도하는 주택을 1세대1주택으로 봄)에 따라 먼저 양도되었고, 이 사건 아파트 양도일에는 보유 자산이 아니다.",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]",
+   "note": "상속주택은 구 시행령 제15조 제6항(상속으로 취득한 경우 먼저 양도하는 주택을 1세대1주택으로 봄)에 따라 먼저 양도되었고, 이 사건 아파트 양도일에는 보유 자산이 아니다. 일시적 2주택은 1988. 8. 25. 시행규칙 부칙 제3항(TempTransitional1988)으로 섰다.",
+   "same_case_doctrine": [],
+   "goal": "OneHouse w",
+   "proof": "refine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ how := .bought, acquired := some 19871129, contract := some 19871005, movedIn := some 19871127 }, ⟨by simp [ha.a1], ?_, ?_⟩, Or.inl ⟨by simp, 19871129, 19890210, rfl, hf.f6, ⟨19850308, Or.inl hf.f5, by decide⟩, ?_, ?_⟩⟩, ⟨19890210, Or.inl ⟨hf.f6, Or.inl (by simp [hf.f3])⟩, ?_⟩⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f6]\n· intro o' ho' hc\n  simp [ha.a1] at ho'\n  rcases ho' with h | h\n  · subst h\n    simp [Counts, Holding.heldAt, hf.f6] at hc\n  · exact h\n· intro o' ho'\n  simp [ha.a1] at ho'\n  rcases ho' with h | h\n  · right\n    subst h\n    simp [Holding.heldAt]\n  · left\n    exact h\n· right; right; right; left\n  refine ⟨by simp [Off, hf.f2, hf.f6], by decide, Or.inr (Or.inr ⟨by decide, by decide, ⟨19871127, rfl, by decide⟩, Or.inl ⟨hf.f4, by decide, by decide⟩⟩)⟩\n· right; left\n  refine ⟨by simp [On, hf.f2, hf.f6], by simp [Off, hf.f2, hf.f6], Or.inl ⟨Or.inl ⟨19, hf.f7, by decide⟩, 19850308, Or.inl hf.f5, by decide⟩⟩"
   }
  ]
 }

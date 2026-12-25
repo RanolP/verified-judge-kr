@@ -136,7 +136,7 @@
    "goal": "¬ OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { how := .bought, acquired := some 19910629 }\n· refine ⟨by simp [ha.a2], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]\n  · intro o' ho' _\n    simpa [ha.a2] using ho'\n· simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, plusMonths, hf.f2, ha.a1]",
+   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { how := .bought, acquired := some 19910629 }\n· refine ⟨by simp [ha.a2], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]\n  · intro o' ho' _\n    simpa [ha.a2] using ho'\n· simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, plusMonths, hf.f2, ha.a1]",
    "model": "lawBefore := some 4803\ndecreeBefore := some 14467\nacquired := some 19871217\ntransfer := some 19921022\nothers := [{ how := .bought, acquired := some 19910629 }]",
    "note": "제2부동산 취득(1991. 6. 29.) 뒤 1년(1992. 6. 29.)이 지난 1992. 10. 22.에 제1부동산을 양도해 구 시행규칙 제6조 제1항의 기간을 넘겼고, 양도일 현재 2주택이다. 두 날짜는 법원이 등기접수일로 정한 것이어서 판단 전제로 받았다. 주거 이전 여부는 판결문에 없고 증명에 쓰지 않았다.",
    "same_case_doctrine": []

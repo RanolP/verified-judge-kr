@@ -46,7 +46,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse
   · refine ⟨by simp [ho], ⟨Or.inl rfl, by simp [IsHouse], ha.a1 _ (by simp [ho])⟩, ?_⟩
     intro o' ho' _
     simpa [ho] using ho'
-  · simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]
+  · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 

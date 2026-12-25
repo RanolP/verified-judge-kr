@@ -123,7 +123,7 @@
    "goal": "¬ OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { acquired := some 19890128, movedIn := some 19890128 }\n· refine ⟨by simp [ha.a2], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]\n  · intro o' ho' _\n    simpa [ha.a2] using ho'\n· simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f1, ha.a1]",
+   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { acquired := some 19890128, movedIn := some 19890128 }\n· refine ⟨by simp [ha.a2], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]\n  · intro o' ho' _\n    simpa [ha.a2] using ho'\n· simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f1, ha.a1]",
    "model": "transfer := some 19900510\nothers := [{ acquired := some 19890128, movedIn := some 19890128 }]",
    "note": "아파트 취득일(1989. 1. 28.)부터 1년(1990. 1. 28.)이 지난 1990. 5. 10.에 양도했으므로 구 시행규칙 제6조 제1항의 기간 밖이고 양도일 현재 2주택이다. 대법원의 중심 판단은 절차적인 것(원심에서 주장하지 않은 사실, 행정소송법 제26조의 직권심리 한계)이고, 실체 판단은 s11의 취득시기에 관한 부가적 판단에 기댔다. 양도일과 아파트 취득일은 모두 법원의 판단으로 받았다.",
    "same_case_doctrine": []

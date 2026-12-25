@@ -122,7 +122,7 @@
    "goal": "¬ OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨a, d, h1, h2, ho⟩ := hf.f4\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .built, acquired := some a, disposed := d }\n· refine ⟨by simp [ho], ⟨Or.inl rfl, by simp [IsHouse], ha.a1 _ (by simp [ho])⟩, ?_⟩\n  intro o' ho' _\n  simpa [ho] using ho'\n· simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]",
+   "proof": "obtain ⟨a, d, h1, h2, ho⟩ := hf.f4\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .built, acquired := some a, disposed := d }\n· refine ⟨by simp [ho], ⟨Or.inl rfl, by simp [IsHouse], ha.a1 _ (by simp [ho])⟩, ?_⟩\n  intro o' ho' _\n  simpa [ho] using ho'\n· simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]",
    "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ntransfer := some 19931105\nothers := [{ how := .built, acquired := some 19720101 }]",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· exact ⟨19720101, none, by decide, by decide, rfl⟩\n· simp [model, World.base, Holding.heldAt]",
    "note": "파기환송 판결이다. 대법원은 다른 주택이 양도 당시 여전히 원고 소유였다고 판단해 '유일한 주택'이라는 원심 판단을 파기했을 뿐, 과세라는 최종 결론을 문장으로 적지는 않았다. 양도일 현재 2주택이고 특례 사유가 인정되지 않아 규칙으로 ¬ OneHouse w가 나온다. 모델의 19720101은 '1972.경'을 만족하는 한 예다.",

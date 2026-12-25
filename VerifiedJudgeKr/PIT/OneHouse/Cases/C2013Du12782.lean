@@ -44,7 +44,7 @@ theorem partial_holding (w : World) (hf : Findings w) : Off w 16664 20000101 ∨
   · refine Or.inr ?_
     intro hs
     simp only [SubjectOk, hf.f3, RemnantOk, hx] at hs
-    rcases hs.2 with h1 | ⟨t', ht', h2⟩
+    rcases hs.2 with h1 | ⟨t', ⟨ht', h2⟩ | ⟨hn, _⟩⟩
     · exact h h1
     · have he : t' = t := by
         rw [ht] at ht'
@@ -54,6 +54,8 @@ theorem partial_holding (w : World) (hf : Findings w) : Off w 16664 20000101 ∨
       rcases h2 with ⟨_, _, h3⟩ | ⟨⟨h4, _⟩, _⟩
       · exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt h3)
       · exact absurd h4 (by decide)
+    · rw [ht] at hn
+      cases hn
 
 #assert_no_extra_axioms partial_holding
 

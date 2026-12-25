@@ -56,7 +56,7 @@ theorem partial_holding (w : World) (hf : Findings w) : SubjectOk w ∧ PeriodOk
       left
       simpa [hf.f7] using ho'
     · right; right; right; left
-      refine ⟨by simp [Off, hf.f2, hf.f6], by decide, Or.inr ⟨hap, by decide, 19900417, rfl, by decide⟩⟩
+      refine ⟨by simp [Off, hf.f2, hf.f6], by decide, Or.inr (Or.inl ⟨hap, by decide, 19900417, rfl, by decide⟩)⟩
 
 #assert_no_extra_axioms partial_holding
 

@@ -393,6 +393,12 @@
      "src": "s9",
      "quote": "지목별로 ‘이 사건 각 농지’, ‘이 사건 각 임야’라 통칭한다",
      "prop": "w.landUse = .forest"
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "2016년 귀속 양도소득세",
+     "prop": "∃ t, w.transferDate = some t ∧ 20160101 ≤ t ∧ t < 20170101"
     }
    ],
    "assessments": [
@@ -406,10 +412,15 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "(1) 임야가 제104조의3 제1항 제2호의 토지에 해당한 기간이 시행령 제168조의6의 기간기준을 채운다는 구절이 없다. s21은 '제104조의3 제1항 제2호 본문에서 정한 비사업용 토지에 해당하고'라고만 하여, 이것을 itemPeriod로 받으면 결론을 되풀이하게 된다. (2) 임야의 양도일을 직접 말하는 구절이 없다. s15는 2015. 12. 1. 매도, 2016. 4. 29. 소유권이전등기라고만 적고, '2016. 4. 29. 양도일'(s42, s48)은 농지에 관한 말이다.",
-   "model": "applied := .nonBusinessLand\nasset := .realEstate\nlandUse := .forest",
-   "note": "임야 부분(원고들 상고 기각). 결론 문장 s21은 원심 판단이고 s22가 수긍하였다. a1도 원심 판단(s21)을 s22가 수긍한 것이다. 같은 매매(s15)의 농지에 대해 법원이 2016. 4. 29.을 양도일이라고 하였으므로 임야의 양도일도 같은 날로 보이나 그렇게 말한 구절은 없어 transferDate를 옮기지 않았고, 그래서 시행 시기(Since)의 부분 증명도 하지 않았다.",
-   "same_case_doctrine": []
+   "unproved_reason": "(1) 임야가 제104조의3 제1항 제2호의 토지에 해당한 기간이 시행령 제168조의6의 기간기준을 채운다는 구절이 없다. s21은 '제104조의3 제1항 제2호 본문에서 정한 비사업용 토지에 해당하고'라고만 하여, 이것을 itemPeriod로 받으면 결론을 되풀이하게 된다. (2) 임야의 양도일을 하루로 말하는 구절은 없다. s15는 2015. 12. 1. 매도, 2016. 4. 29. 소유권이전등기라고만 적고, '2016. 4. 29. 양도일'(s42, s48)은 농지에 관한 말이다. 양도 연도는 s17(2016년 귀속)로 정해지므로 2006. 1. 1. 이후 양도와 양도 자산은 부분 증명했다.",
+   "model": "applied := .nonBusinessLand\nasset := .realEstate\nlandUse := .forest\ntransferDate := some 20160429",
+   "note": "임야 부분(원고들 상고 기각). 결론 문장 s21은 원심 판단이고 s22가 수긍하였다. a1도 원심 판단(s21)을 s22가 수긍한 것이다. 같은 매매(s15)의 농지에 대해 법원이 2016. 4. 29.을 양도일이라고 하였으므로 임야의 양도일도 같은 날로 보이나 그렇게 말한 구절은 없어 날짜를 고정하지 않고 귀속연도(s17)의 범위로만 옮겼다. 모델의 2016. 4. 29.은 그 범위의 증인일 뿐이다.",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "Since w 20060101 ∧ w.asset = .realEstate",
+    "proof": "obtain ⟨t, ht, lo, _⟩ := hf.f4\nrefine ⟨?_, hf.f2⟩\nsimp only [Since, ht]\nexact Nat.le_trans (by decide) lo"
+   },
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ⟨20160429, ?_, ?_, ?_⟩⟩, ⟨?_⟩⟩ <;> simp [model, World.base]"
   }
  ]
 }

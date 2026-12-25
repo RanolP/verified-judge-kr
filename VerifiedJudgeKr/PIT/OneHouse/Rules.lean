@@ -351,11 +351,26 @@ def Gap (w : World) (a : Date) : Prop :=
     ((w.expropriated = true ∧ w.beforeNotice = true) ∨
      (Res w 12 ∧ w.unavoidable)))
 
+/-- 1988. 8. 25. 개정 시행규칙(재무부령 제1760호) 부칙 제3항의 경과조치.
+시행 당시(1988. 8. 25.) 다른 주택을 취득해 이전했고 종전 2년 허용기간이 끝나지 않은 경우다.
+취득일부터 시행일까지 1년(종전 주택이 아파트면 1년 6월)을 넘지 않으면 시행일부터 1년(아파트 1년 6월) 안, 넘으면 취득일부터 2년 안에
+양도한다.
+* 아파트의 '시행일부터 1년 6월'은 법령 저장소의 부칙 원문이다. 94구20398이 인용한 문언은 이 자리가 '6월'이다.
+  원문을 따랐다(사람 확인 필요: 1년 6월이면 취득일부터 2년을 넘는 경우가 생긴다).
+* 종전 주택이 전매제한 국민주택이면 제한 기간이 끝난 날부터 세는 괄호 부분은 옮기지 않았다. -/
+def TempTransitional1988 (w : World) (o : Holding) (a t : Date) : Prop :=
+  a ≤ 19880825 ∧ 19880825 ≤ plusYears a 2 ∧ MovedBy o 19880825 ∧
+  ((w.apartment = true ∧ 19880825 ≤ plusMonths a 18 ∧ t ≤ plusMonths 19880825 18) ∨
+   (w.apartment = true ∧ plusMonths a 18 < 19880825 ∧ t ≤ plusYears a 2) ∨
+   (w.apartment = false ∧ 19880825 ≤ plusYears a 1 ∧ t ≤ plusYears 19880825 1) ∨
+   (w.apartment = false ∧ plusYears a 1 < 19880825 ∧ t ≤ plusYears a 2))
+
 /-- 신규 주택 취득일 `a`, 종전 주택 양도일 `t`가 적용 버전의 허용기간 안이다.
 * 구 시행규칙 제6조 제1항(1994년까지 양도분): 1977. 4. 20.부터 1년, 1982. 2. 17.부터 1년 6월, 1986. 4. 4.부터 2년,
   1988. 8. 25.부터 1년(아파트의 경우 6월; 종전 주택이 아파트인 경우로 읽었다. 원문을 보지 못했다).
   [법리] 그 기간 안에 실제로 다른 주택으로 주거를 이전해야 한다(91누9817, 94누7911, 95누10723, 96누9935).
   [법리] 다른 주택이 아파트여도 기간은 1년이다(95누10723).
+  1988. 8. 25. 당시 이미 갈아타던 세대에는 부칙 경과조치(`TempTransitional1988`)도 적용한다.
 * 영 제14467호 제155조 제1항·규칙 제72조 제1항(1995년 양도분): 1년.
 * 영 제14860호(1996. 1. 1.): 1년. 영 제15747호(1998. 4. 1.): 2년. 영 제17555호(2002. 3. 30.): 1년
   (부칙 제3항 경과조치는 `transitional`). 영 제21138호(2008. 11. 28.): 2년.
@@ -374,7 +389,8 @@ def TempWindow (w : World) (o : Holding) (a t : Date) : Prop :=
     t ≤ plusYears a 2 ∧ MovedBy o (plusYears a 2)) ∨
   (Off w 14467 19950101 ∧ 19880825 ≤ t ∧
     ((t ≤ plusMonths a 6 ∧ MovedBy o (plusMonths a 6)) ∨
-     (w.apartment = false ∧ t ≤ plusYears a 1 ∧ MovedBy o (plusYears a 1)))) ∨
+     (w.apartment = false ∧ t ≤ plusYears a 1 ∧ MovedBy o (plusYears a 1)) ∨
+     TempTransitional1988 w o a t)) ∨
   (On w 14467 19950101 ∧ Off w 15747 19980401 ∧ t ≤ plusYears a 1) ∨
   (On w 15747 19980401 ∧ Off w 17555 20020330 ∧ t ≤ plusYears a 2) ∨
   (On w 17555 20020330 ∧ Off w 21138 20081128 ∧
@@ -511,12 +527,19 @@ def PeriodBy (w : World) (e : Date) : Prop :=
         ∃ c, w.contract = some c ∧ 19990101 ≤ c ∧ c ≤ 19991231))) ∨
   (On w 23887 20120629 ∧ HoldBy w e 2 ∧ ResAdj w ∧ Recount w)
 
+/-- 기준일이 될 날짜를 모를 때의 `RefDate`. 값을 정하지 않는다. -/
+opaque UnknownDateRef : World → Date → Prop
+
 /-- 기간 요건을 판단하는 기준일.
 주택은 양도일. 조합원입주권은 구 제155조 제16항(영 제15969호, 1999. 1. 1.)부터 관리처분계획 인가일·사업계획 승인일
-(그 전에 철거되면 철거일), 그 전에는 [법리] 양도일(98두3051, 93누17324). -/
+(그 전에 철거되면 철거일), 그 전에는 [법리] 양도일(98두3051, 93누17324).
+기준이 되는 날짜를 판결문이 말하지 않으면(`none`) 성립 여부를 정하지 않는다(`UnknownDateRef`): '모름'에서 긍정도 부정도
+나오지 않게 한다. -/
 def RefDate (w : World) (e : Date) : Prop :=
   (w.transfer = some e ∧ (w.subject ≠ .memberRight ∨ Off w 15969 19990101)) ∨
-  (w.subject = .memberRight ∧ On w 15969 19990101 ∧ w.approval = some e)
+  (w.subject = .memberRight ∧ On w 15969 19990101 ∧ w.approval = some e) ∨
+  (w.transfer = none ∧ (w.subject ≠ .memberRight ∨ Off w 15969 19990101) ∧ UnknownDateRef w e) ∨
+  (w.subject = .memberRight ∧ On w 15969 19990101 ∧ w.approval = none ∧ UnknownDateRef w e)
 
 /-- 보유·거주기간의 본문 요건을 갖추었다. 단서(`Excused`)는 여기에 넣지 않는다. -/
 def PeriodOk (w : World) : Prop :=
@@ -524,12 +547,16 @@ def PeriodOk (w : World) : Prop :=
 
 /-! ## 양도 자산 -/
 
+/-- 양도일을 모를 때의 `RemnantOk`. 값을 정하지 않는다. -/
+opaque UnknownDateRemnant : World → Prop
+
 /-- 수용 뒤 남은 부수토지의 양도 기한(시행령 제154조 제1항 제2호 (가)목 후단).
 영 제16664호(2000. 1. 1.) 2년, 영 제24356호(2013. 2. 15.) 5년.
 2013두12782는 수용 뒤 남은 부수토지의 2년 기한의 근거를 시행규칙 제72조 제2항으로 들었다(시행령 단서 제2호 (가)목을
 근거로 든 원심 이유는 적절하지 않다고 했다). 기한은 같아서 여기서는 시행령의 개정 시점으로 갈랐다.
 [법리] 기한 안에 양도하지 못한 데 부득이한 사유(처분 제한)가 있어도 같다(2013두12782).
-영 제16664호 전 양도분의 기한은 확인하지 못해 제한 없이 두었다. -/
+영 제16664호 전 양도분의 기한은 확인하지 못해 제한 없이 두었다.
+수용일은 있는데 양도일을 모르면 성립 여부를 정하지 않는다(`UnknownDateRemnant`). -/
 def RemnantOk (w : World) : Prop :=
   match w.takenOn with
   | none => True
@@ -537,7 +564,8 @@ def RemnantOk (w : World) : Prop :=
     Off w 16664 20000101 ∨
     ∃ t, w.transfer = some t ∧
       ((On w 16664 20000101 ∧ Off w 24356 20130215 ∧ t ≤ plusYears x 2) ∨
-       (On w 24356 20130215 ∧ t ≤ plusYears x 5))
+       (On w 24356 20130215 ∧ t ≤ plusYears x 5)) ∨
+    (w.transfer = none ∧ UnknownDateRemnant w)
 
 /-- 양도 자산이 1세대1주택 비과세의 대상이 되는 종류다.
 * 주택과 그 부수토지(법 제89조 제1항 제3호, 구 법 제5조 제6호 (자)목).

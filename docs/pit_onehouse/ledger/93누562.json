@@ -101,7 +101,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "판결문은 신·구주택 거주기간 통산의 법리와 '같은 취지의 원심판결은 정당하다'는 판단만 적었다. 이 사건 주택을 헐고 다시 지었다는 사실, 종전 주택·신축 주택의 취득일과 거주기간, 양도일, 세대의 다른 주택 유무를 말하는 구절이 없어 PeriodOk w(Res·HoldBy)도 Single w도 끌어낼 수 없다.",
+   "unproved_reason": "판결문은 신·구주택 거주기간 통산의 법리와 '같은 취지의 원심판결은 정당하다'는 판단만 적었다. 이 사건 주택을 헐고 다시 지었다는 사실, 종전 주택·신축 주택의 취득일과 거주기간, 양도일, 세대의 다른 주택 유무를 말하는 구절이 없어 PeriodOk w(Res·HoldBy)도 Single w도 끌어낼 수 없다. 양도일이 none이면 RefDate를 정하지 않으므로(UnknownDateRef) 반대 결론(¬ OneHouse w)도 증명되지 않는다.",
    "model": "lawBefore := some 4281\ndecreeBefore := some 13194",
    "same_case_doctrine": []
   }

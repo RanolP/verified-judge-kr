@@ -76,10 +76,10 @@ namespace I2
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s21] 원문: "이 사건 각 처분 중 임야에 관한 양도소득세 부분은 적법하다고 판단하였다"
 
-**미증명** (no_facts): (1) 임야가 제104조의3 제1항 제2호의 토지에 해당한 기간이 시행령 제168조의6의 기간기준을 채운다는 구절이 없다. s21은 '제104조의3 제1항 제2호 본문에서 정한 비사업용 토지에 해당하고'라고만 하여, 이것을 itemPeriod로 받으면 결론을 되풀이하게 된다. (2) 임야의 양도일을 직접 말하는 구절이 없다. s15는 2015. 12. 1. 매도, 2016. 4. 29. 소유권이전등기라고만 적고, '2016. 4. 29. 양도일'(s42, s48)은 농지에 관한 말이다.
+**미증명** (no_facts): (1) 임야가 제104조의3 제1항 제2호의 토지에 해당한 기간이 시행령 제168조의6의 기간기준을 채운다는 구절이 없다. s21은 '제104조의3 제1항 제2호 본문에서 정한 비사업용 토지에 해당하고'라고만 하여, 이것을 itemPeriod로 받으면 결론을 되풀이하게 된다. (2) 임야의 양도일을 하루로 말하는 구절은 없다. s15는 2015. 12. 1. 매도, 2016. 4. 29. 소유권이전등기라고만 적고, '2016. 4. 29. 양도일'(s42, s48)은 농지에 관한 말이다. 양도 연도는 s17(2016년 귀속)로 정해지므로 2006. 1. 1. 이후 양도와 양도 자산은 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "‘이 사건 각 토지는 비사업용 토지에 해당하여 양도소득세 산정 시 장기보유 특별공제를 배제하고 중과세율을 적용하여야 한다.’는 세무조사 결과에 따라" -/
   f1 : w.applied = .nonBusinessLand
@@ -87,21 +87,33 @@ structure Findings (w : World) : Prop where
   f2 : w.asset = .realEstate
   /-- [s9] 원문: "지목별로 ‘이 사건 각 농지’, ‘이 사건 각 임야’라 통칭한다" -/
   f3 : w.landUse = .forest
+  /-- [s17] 원문: "2016년 귀속 양도소득세" -/
+  f4 : ∃ t, w.transferDate = some t ∧ 20160101 ≤ t ∧ t < 20170101
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "제168조의14 제1항 제1호 등 관계 법령에 따라 이 사건 각 임야를 비사업용 토지로 보지 않아야 할 법령상·사실상의 부득이한 사유가 있다고 인정하기 어렵다" -/
   a1 : ¬ (w.useRestricted ∨ w.otherExcuse)
 
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Since w 20060101 ∧ w.asset = .realEstate := by
+  obtain ⟨t, ht, lo, _⟩ := hf.f4
+  refine ⟨?_, hf.f2⟩
+  simp only [Since, ht]
+  exact Nat.le_trans (by decide) lo
+
+#assert_no_extra_axioms partial_holding
+
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     applied := .nonBusinessLand
     asset := .realEstate
-    landUse := .forest }
+    landUse := .forest
+    transferDate := some 20160429 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ⟨20160429, ?_, ?_, ?_⟩⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

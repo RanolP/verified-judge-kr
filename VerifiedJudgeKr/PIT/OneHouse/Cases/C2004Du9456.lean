@@ -54,7 +54,7 @@ theorem holding (w : World) (hf : Findings w) : OneHouse w := by
         left
         simpa [ho] using ho'
       · simp [TempWindow, On, Off, plusYears, hf.f2, hf.f6]
-  · exact Or.inr ⟨hf.f4, by simp [On, hf.f2, hf.f6], hf.f5⟩
+  · exact Or.inr (Or.inl ⟨hf.f4, by simp [On, hf.f2, hf.f6], hf.f5⟩)
   · simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f3, hf.f6]
     exact Or.inl ⟨_, Or.inl rfl, by decide⟩
 
