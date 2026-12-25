@@ -59,7 +59,7 @@ inductive Ground
   | resort
   /-- 골프장용 토지(같은 항 제6호). -/
   | golf
-  /-- 그 밖의 열거 유형(임대용 수입금액 미달, 임대전용 등). 요건 규칙이 없다. -/
+  /-- 그 밖의 열거 유형(임대용 수입금액 미달, 임대전용, 주차장용 토지 등). 요건을 옮기지 않았다. -/
   | otherListed
   deriving Repr, DecidableEq
 
@@ -148,6 +148,9 @@ structure World where
   revenueMet : Prop
   /-- [평가] 사업의 인가 등에 관한 법령에 따라 의무적으로 보유해야 하는 면적(의 1.1배) 안의 부동산이다. -/
   mandatoryHolding : Prop
+  /-- 요건을 옮기지 않은 열거 호(`Ground.otherListed`)의 요건을 갖춘다. 그 호의 결론 자체이므로 전제로 받지 않는다. 호마다
+  요건이 달라(예: 구 규칙 제18조 제21항 제8호 임대전용은 직접 사용이 연면적의 10% 미만) 참·거짓 어느 쪽으로도 정하지 않는다. -/
+  otherListedMet : Prop
   /-- [평가] 사용 금지·제한이 취득 당시의 사용 목적을 실제로 막았다. -/
   blocksPurpose : Prop
   /-- [평가] 법인이 그 주식을 (명의와 관계없이) 실질적으로 취득·보유한다. -/
@@ -222,7 +225,7 @@ def RealtyBody (w : World) : Prop :=
   | .excessLand => ∃ a b, w.area = some a ∧ w.baseArea = some b ∧ b < a
   | .forest | .resort => ¬ w.mainLine
   | .golf => ¬ (w.mainLine ∧ w.revenueMet)
-  | .otherListed => False
+  | .otherListed => w.otherListedMet
 
 /-- 사용 금지·제한(구 규칙 제18조 제4항 제1호, 규칙 제26조 제5항)이 문제된 사업연도에 미친다.
 취득 후에 생긴 것이어야 한다. 1990. 4. 4.(재무부령 제1818호) 전에는 제한 기간과 해제 후 2년, 그 뒤 1995. 3. 30.(총리령
@@ -293,6 +296,6 @@ def World.base : World :=
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
     mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, revenueMet := False,
     mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
-    publicFunds := False }
+    publicFunds := False, otherListedMet := False }
 
 end VJK.CIT.Interest

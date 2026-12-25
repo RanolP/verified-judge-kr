@@ -53,7 +53,8 @@
   "excludedShare",
   "publicFunds",
   "revenueMet",
-  "mandatoryHolding"
+  "mandatoryHolding",
+  "otherListedMet"
  ],
  "rule_predicates": [
   "LendingLike",

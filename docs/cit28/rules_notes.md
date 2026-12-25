@@ -2,7 +2,7 @@
 
 ## 목표를 고르는 방식
 - "비업무용/업무무관에 해당"(lawful)은 처분 사유가 된 호의 본문 요건(`RealtyBody`, `ProvisionalPayment`, `CountedShare`, `CountedBorrowing`)을 목표로 한다. 제외사유가 "없다"는 것을 전제로 받지 않기 위해서다. 법원이 제외사유를 배척한 부분은 사실로 계산되는 때에만 `∧ ¬ …`로 붙였고, 나머지는 증명 범위 밖이다(대장 note).
-- "해당하지 않음"(unlawful)은 `¬ LoanTarget / ¬ RealtyTarget / ¬ ShareTarget`이다. `Ground.otherListed`는 본문 요건이 False라 부정 목표가 공허하게 성립하므로, 그 호가 문제된 쟁점은 증명하지 않고 rule_gap으로 남겼다.
+- "해당하지 않음"(unlawful)은 `¬ LoanTarget / ¬ RealtyTarget / ¬ ShareTarget`이다. `Ground.otherListed`(임대전용, 임대 수입금액 비율, 주차장 등)는 호마다 요건이 달라 옮기지 않았고, 본문 요건을 `w.otherListedMet`(정해지지 않은 `Prop`)으로 둔다. 전에는 `False`여서 2007두18017·97누4036·98두2539·99두3379에서 법원과 반대인 `¬ RealtyTarget`이 증명됐다. `otherListedMet`은 그 호의 결론 자체라 전제로 받지 않는다. 그 호가 문제된 쟁점은 rule_gap이다. 다른 요건(보유, 사용제한, 사택 등)으로 `¬ RealtyTarget`이 나오는 것은 호와 무관하게 그대로다.
 - 차입금 과다 법인 요건(구 법 제18조의3 제2항)과 손금불산입액 계산은 목표에 넣지 않았다.
 
 ## 사업연도
