@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f6 : w.price = 0
 
 theorem holding (w : World) (hf : Findings w) : Denied w := by
-  refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f2, ?_⟩))), by simp [TypeMet, hf.f5, hf.f6]⟩
+  refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f2, ?_⟩))), by simp [TypeMet, hf.f1, hf.f5, hf.f6]⟩
   rw [hf.f3]
   exact Or.inl (by decide)
 
