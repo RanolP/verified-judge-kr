@@ -73,7 +73,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20030811, rfl, by decide⟩⟩, ⟨fun h => h.1, ⟨19980601, ?_, by decide, by decide⟩, not_nonFiling_of_filed model rfl⟩⟩
-  exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
 
 #assert_no_extra_axioms consistent
 

@@ -276,7 +276,7 @@
     "void_after_period"
    ],
    "model": "levy := .falseRegistration\ntax := .vat\nassessed := 20140310\nstartShift := some 20090101",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl, by decide⟩⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl (by decide), by decide⟩⟩⟩",
    "same_case_doctrine": [
     "separate_penalty",
     "void_after_period"
@@ -341,7 +341,7 @@
     "void_after_period"
    ],
    "model": "levy := .falseRegistration\ntax := .vat\nassessed := 20140310\nstartShift := some 20090101",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl, by decide⟩⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl (by decide), by decide⟩⟩⟩",
    "same_case_doctrine": [
     "separate_penalty",
     "void_after_period"

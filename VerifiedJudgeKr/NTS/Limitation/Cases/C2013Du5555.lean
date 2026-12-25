@@ -26,7 +26,7 @@ namespace I1
 **미증명** (no_facts): 원심(a28)에서 기산일 2003. 6. 1.은 가져왔다. 남은 것은 ¬ FraudEvasion(10년이 아니라는 점)인데, 대법원·원심 어디에도 부정행위 포탈을 판단한 구절이 없다(피고는 무신고 7년만 주장했다). "5년으로 보아야 한다"(s15)는 기간 판단에서 거꾸로 끌어내면 구절보다 더 말하게 되어 판단 전제로 받지 않았다. 부정행위 포탈이 아니면 기간이 지났다는 조건부 명제만 부분 증명했다. 10년 사유를 아무도 주장하지 않은 것으로 충분한지는 사람이 정할 것이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "2010. 1. 4. 원고에게 2002년 귀속 종합소득세 343,261,850원을 부과하는 이 사건 처분을 한 사실" -/
   f1 : w.tax = .income
@@ -42,6 +42,8 @@ structure Findings (w : World) : Prop where
   f6 : w.wageOnlySettled = true
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.regime = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.optionOn = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -56,7 +58,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ 
   refine ⟨20030601, 5, ha.a2, ?_, by rw [hf.f4]; decide⟩
   refine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f7]) ?_ ?_ ?_
   · exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
-  · exact not_nonFiling_of_excused w ⟨hf.f1, Or.inl hf.f6⟩
+  · exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => hf.f8, Or.inl hf.f6⟩
   · exact Or.inl (by rw [hf.f4]; decide)
 
 #assert_no_extra_axioms partial_holding
@@ -70,8 +72,8 @@ def model : World :=
     wageOnlySettled := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl⟩,
-    ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl, rfl⟩,
+    ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩
 
 #assert_no_extra_axioms consistent
 
