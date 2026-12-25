@@ -72,6 +72,7 @@ structure World where
   attributed : Prop             -- [평가] 법인에서 유출된 소득이 출자자에게 귀속되었다
   bonusExcludedThen : Prop      -- [평가] 그 무상주는 취득 당시에 의제배당의 대상에서 제외되었다
   revaluationNonLand : Prop     -- [평가] 재원을 가르지 않고 말한 그 적립금은 토지 재평가차액분이 아니다
+  bonusBefore1991 : Prop        -- [평가] 앞서 전입한 문제의 무상주는 1991. 1. 1. 전에 전입이 결정되었다
 
 def World.base : World :=
   { date := none, incomeYear := none, oldSection26 := false, holder := false, holderIsCorp := false,
@@ -80,7 +81,7 @@ def World.base : World :=
     allotted := none, proRata := none, overProRata := false, bonusSource := none,
     bonusBeforeLandClause := false, purchaseTotal := none,
     equityRatio := none, costUsed := none, partOfReduction := False, gain := False, attributed := False,
-    bonusExcludedThen := False, revaluationNonLand := False }
+    bonusExcludedThen := False, revaluationNonLand := False, bonusBefore1991 := False }
 
 /-- 사유가 `d` 전이다. 날짜가 없으면 귀속연도 전체가 `d` 전이어야 한다. -/
 def Before (w : World) (d : Date) : Prop :=
@@ -144,6 +145,14 @@ def Dividend (w : World) : Prop :=
   (w.payer = some .domesticCorp ∨ w.payer = some .foreignCorp) ∧
     (DeemedDividend w ∨ (w.holder = true ∧ w.attributed))
 
+/-- 그 무상주의 전입에 자기주식 초과배정 의제배당(법률 제4281호 부칙 제6조 제1항: 1991. 1. 1. 이후 전입 결정분)이
+    걸리지 않는다. `date`는 문제 된 사유의 날이고 전입은 그날보다 늦을 수 없으므로 사유가 1991년 전이면 충분하다.
+    뒤 시기의 사유(합병·감자 등)에서 다루는 무상주는 전입 결정일 칸이 없어 `bonusBefore1991` 판단으로 받는다.
+    문제 된 사유가 전입 자체면 사유의 날이 곧 전입의 날이라 이 판단을 보지 않는다. -/
+def OutsideTreasuryRule (w : World) : Prop :=
+  Before w 19910101 ∨ (w.event ≠ some .capitalization ∧ w.bonusBefore1991) ∨
+    ¬ (w.treasuryHeld = true ∧ OverAllotted w)
+
 /-- 무상주 액면가액이 '소요된 금액'에 들지 않는다.
     [법리] 자본준비금·재평가적립금 전입 무상주(90누2154, 92누4116). 토지 재평가차액 적립금 전입 무상주도 토지분 괄호
     시행(법률 제5580호, 1999. 1. 1. 이후 전입분부터) 전에 취득해 그때 의제배당에서 제외됐으면 같다(2007두10211,
@@ -153,14 +162,14 @@ def Dividend (w : World) : Prop :=
     자본준비금·재평가적립금 갈래는 무상주를 취득한 때를 보지 않는다(판결들이 따지지 않았다). 1975~1979년 전입분과
     1991~1994년 비지정 법인의 전입분이 과세였던 것은 담지 않았다.
     자기주식 보유 법인의 초과배정분은 1991. 1. 1. 이후 전입 결정분부터 의제배당이라(법률 제4281호 부칙 제6조 제1항,
-    구 제26조 제1항 제5호, 제17조 제2항 제5호) 재평가적립금 갈래는 1991년 전이거나 초과배정이 아니어야 한다. 전입일
-    칸이 없어 사건 날짜로 본다. 자본준비금·토지 재평가차액 갈래에는 이 조건을 붙이지 않았다. 날짜 인정이 없는
-    92누4116-1, 2007두10211-1의 증명이 내려가기 때문이며, 두 갈래에서는 '제외'와 의제배당이 함께 설 수 있다. -/
+    구 제26조 제1항 제5호, 제17조 제2항 제5호) 자본준비금·재평가적립금 갈래는 `OutsideTreasuryRule`이어야 한다.
+    토지 재평가차액 갈래에는 이 조건을 붙이지 않았다. 날짜 인정이 없는 2007두10211-1의 증명이 내려가기 때문이며,
+    그 갈래에서는 '제외'와 의제배당이 함께 설 수 있다. -/
 def BonusExcluded (w : World) : Prop :=
-  w.bonusSource = some .capitalReserve ∨
+  (w.bonusSource = some .capitalReserve ∧ OutsideTreasuryRule w) ∨
     ((w.bonusSource = some .revaluation ∨
         (w.bonusSource = some .revaluationUnspecified ∧ (Before w 19990101 ∨ w.revaluationNonLand))) ∧
-      (Before w 19910101 ∨ ¬ (w.treasuryHeld = true ∧ OverAllotted w))) ∨
+      OutsideTreasuryRule w) ∨
     (w.bonusSource = some .landRevaluation ∧ w.bonusBeforeLandClause = true ∧ w.bonusExcludedThen)
 
 /-- [법리] 이익준비금 전입 무상주는 그 자본전입이 당시의 의제배당(제2호 본문)이라 이미 과세대상이 되었으므로

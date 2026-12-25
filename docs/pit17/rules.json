@@ -32,7 +32,8 @@
  "evaluative": [
   "partOfReduction",
   "gain",
-  "attributed"
+  "attributed",
+  "bonusBefore1991"
  ],
  "rule_predicates": [
   "Before",
@@ -43,6 +44,7 @@
   "OverAllotted",
   "DeemedDividend",
   "Dividend",
+  "OutsideTreasuryRule",
   "BonusExcluded",
   "BonusIncluded",
   "ParValued",

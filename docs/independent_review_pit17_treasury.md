@@ -483,3 +483,162 @@ theorem cap_1995 (w : World) (h : w = { World.base with date := some 19950101, e
 - 위 고침 두 가지를 반영할지.
 - 토지 재평가차액 갈래의 겹침을 둘지, 2007두10211-1을 내리고 막을지.
 - 무상주 전입일을 값 칸으로 담을지.
+
+## 고친 결과 (2026-12-25, ct_517cd6a6)
+
+**검토한 에이전트가 직접 고쳤고 이 수정은 독립 검토를 받지 않았다. 사람 검토도 아니다.** 비교 기준은 `a9b726e1`.
+위 '재현'의 `boundary.lean`·`opp.lean`은 고치기 전 규칙에서만 전부 컴파일된다.
+
+| 대상 | 결과 |
+|---|---|
+| 틀림 1 (뒤 사건에서 `¬ BonusExcluded`) | **고침**. 평가 필드 `bonusBefore1991` |
+| 틀림 2 (자본준비금 갈래의 겹침) | **고침**. 같은 조건을 붙이고 92누4116-1에 합병일 전제 |
+| 토지 재평가차액 갈래 | **안 고침**. 고치면 2007두10211-1이 내려간다(사람이 정할 것) |
+
+### s7 날짜를 넣은 근거
+
+`World.date`는 "사유가 생긴 날"이고 92누4116의 사유는 합병이다. s7 "1986. 12. 31. 소외 진흥요업 주식회사(이하 피합병회사라고
+한다)를 흡수합병하면서"는 그 합병의 날이라 뜻이 같다. 자본전입 결의일로 넣은 것이 아니다. 규칙은 사유가 1991년 전이면
+전입도 1991년 전이라는 순서만 쓴다. s7이 원고가 합병 때 가진 구주의 대부분을 그 전 무상증자로 받았다고 하므로 순서가 맞다.
+
+### 바꾼 것
+
+- `Rules.lean`: `World.bonusBefore1991`, `OutsideTreasuryRule`(사건일이 1991년 전, 또는 전입 사건이 아니면서
+  `bonusBefore1991`, 또는 초과배정이 아님)을 두고 자본준비금·재평가적립금 갈래에 요구했다.
+- 대장 `92누4116.json` 쟁점 1: 전제 `w.date = some 19861231`(s7), 증명 항, 모델. Lean은 `scripts/ledger/build.py`로
+  pit17 전 사건을 다시 만들었고 바뀐 사건 파일은 `C92Nu4116.lean` 하나다. `summary.py pit17 --write`.
+- `rules.json`: `evaluative`에 `bonusBefore1991`, `rule_predicates`에 `OutsideTreasuryRule`.
+
+### 검증
+
+- 증명 13 → 13, 부분 증명 3 → 3, 미증명 9 → 9. 내려간 것·새로 증명한 것 없음.
+- pit17 Dividend의 Rules·Cases 모듈 25개 `lake build`: `Build completed successfully.` 전체 빌드는 하지 않았다.
+- `repro/opposite_after.lean`, `repro/bonus_excluded_after.lean`: exit 0.
+- 고치기 전 `boundary.lean`의 `m_forall`·`m_not_excluded`·`c_both`는 이제 컴파일 오류다.
+- 아래 `after.lean`: exit 0, 공리는 `propext`·`Quot.sound` 이내. 부분 증명 3건의 반대 결론(`BonusIncluded`)은 서지 않는다.
+
+```lean
+import VerifiedJudgeKr.PIT.Dividend.Cases
+open VJK VJK.PIT.Dividend
+
+def w0 (d : VJK.Date) (s : Source) : World :=
+  { World.base with date := some d, holder := true, bonusShares := true, treasuryHeld := true,
+                    overProRata := true, bonusSource := some s, source := some s, event := some .capitalization }
+
+/-- 1995년 합병에서 다루는 1991년 전 전입분. -/
+def m (s : Source) : World :=
+  { World.base with date := some 19950101, event := some .merger, holder := true, treasuryHeld := true,
+                    overProRata := true, bonusSource := some s, bonusBefore1991 := True }
+
+theorem m_excluded (s : Source) (hs : s = .capitalReserve ∨ s = .revaluation ∨ s = .revaluationUnspecified) :
+    BonusExcluded (m s) := by
+  have o : OutsideTreasuryRule (m s) := Or.inr (Or.inl ⟨by simp [m], trivial⟩)
+  rcases hs with rfl | rfl | rfl
+  · exact Or.inl ⟨rfl, o⟩
+  · exact Or.inr (Or.inl ⟨Or.inl rfl, o⟩)
+  · exact Or.inr (Or.inl ⟨Or.inr ⟨rfl, Or.inl (Or.inl ⟨_, rfl, by decide⟩)⟩, o⟩)
+
+/-- 고치기 전 `m_forall`의 명제는 이제 거짓이다. -/
+theorem m_forall_false (s : Source) (hs : s = .capitalReserve ∨ s = .revaluation ∨ s = .revaluationUnspecified) :
+    ¬ ∀ w : World, w.date = some 19950101 → w.incomeYear = none → w.bonusSource = some s →
+      w.treasuryHeld = true → w.overProRata = true → ¬ BonusExcluded w :=
+  fun h => h (m s) rfl rfl rfl rfl rfl (m_excluded s hs)
+
+/-- 고치기 전 `c_both`의 세계: '제외'의 부정이 서므로 둘이 함께 서지 않는다. -/
+theorem c_not_excluded : ¬ BonusExcluded (w0 19930101 .capitalReserve) := by
+  simp [BonusExcluded, OutsideTreasuryRule, w0, World.base, Before, OverAllotted]
+theorem c_not_both : ¬ (BonusExcluded (w0 19930101 .capitalReserve) ∧ DeemedDividend (w0 19930101 .capitalReserve)) :=
+  fun h => c_not_excluded h.1
+
+-- 1990·1991년 경계 (세 재원)
+theorem excl_1990 (s : Source) (hs : s = .capitalReserve ∨ s = .revaluation ∨ s = .revaluationUnspecified) :
+    BonusExcluded (w0 19901231 s) := by
+  have o : OutsideTreasuryRule (w0 19901231 s) := Or.inl (Or.inl ⟨_, rfl, by decide⟩)
+  rcases hs with rfl | rfl | rfl
+  · exact Or.inl ⟨rfl, o⟩
+  · exact Or.inr (Or.inl ⟨Or.inl rfl, o⟩)
+  · exact Or.inr (Or.inl ⟨Or.inr ⟨rfl, Or.inl (Or.inl ⟨_, rfl, by decide⟩)⟩, o⟩)
+
+theorem not_excl_1991 (s : Source) (hs : s = .capitalReserve ∨ s = .revaluation ∨ s = .revaluationUnspecified)
+    (p : Prop) : ¬ BonusExcluded { w0 19910101 s with bonusBefore1991 := p } := by
+  rcases hs with rfl | rfl | rfl <;>
+    simp [BonusExcluded, OutsideTreasuryRule, w0, World.base, Before, OverAllotted]
+
+theorem not_deemed_1990 (s : Source) (hs : s = .capitalReserve ∨ s = .revaluation ∨ s = .revaluationUnspecified) :
+    ¬ DeemedDividend (w0 19901231 s) := by
+  intro h
+  cases h with
+  | reduction _ hc _ => simp [Cancellation, w0, World.base] at hc
+  | capitalization t _ _ ht ha _ => rcases hs with rfl | rfl | rfl <;> simp [w0] at ht <;> subst ht <;> simp [AlwaysTaxable] at ha
+  | exchange _ he _ => simp [w0] at he
+  | treasury _ _ _ _ _ _ _ hd => simp [Since, w0, World.base] at hd
+
+theorem deemed_1991 (s : Source) (hs : s = .capitalReserve ∨ s = .revaluation ∨ s = .revaluationUnspecified) :
+    DeemedDividend (w0 19910101 s) :=
+  .treasury s rfl rfl rfl rfl (by rcases hs with h | h | h <;> simp [h]) (Or.inr rfl) (Or.inl ⟨_, rfl, by decide⟩)
+
+/-! 겹침 전수: 전입 사건 자체(사건일 = 전입일)에서는 토지분 갈래만 남는다. -/
+theorem overlap_capitalization (w : World) (hy : w.incomeYear = none) (hc : ¬ Cancellation w)
+    (he : w.event = some .capitalization) (hsrc : w.source = w.bonusSource)
+    (hx : BonusExcluded w) (hd : DeemedDividend w) : w.bonusSource = some .landRevaluation := by
+  have excl : ∀ d : VJK.Date, Before w d → ¬ Since w d := by
+    rintro d (⟨x, hx, h⟩ | ⟨y, h, _⟩) (⟨x', hx', h'⟩ | ⟨y', h'', _⟩)
+    · rw [hx] at hx'; cases hx'; exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h')
+    · rw [hy] at h''; cases h''
+    · rw [hy] at h; cases h
+    · rw [hy] at h; cases h
+  rcases hx with ⟨h, o⟩ | ⟨g, o⟩ | ⟨h, _⟩
+  rotate_right
+  · exact h
+  all_goals
+    exfalso
+    cases hd with
+    | reduction _ r _ => exact hc r
+    | exchange _ r _ => simp [he] at r
+    | capitalization s _ _ hs ha _ =>
+      rw [hsrc] at hs
+      first
+        | (rw [h] at hs; cases hs; simp [AlwaysTaxable] at ha)
+        | (rcases g with g | ⟨g, _⟩ <;> rw [g] at hs <;> cases hs <;> simp [AlwaysTaxable] at ha)
+    | treasury _ _ _ htr _ _ hover hsince =>
+      rcases o with b | ⟨n, _⟩ | n
+      · exact excl _ b hsince
+      · exact n he
+      · exact n ⟨htr, hover⟩
+
+/-! 2005두8924-2: 같은 전입을 '무상주 재원'으로 읽어도 이제 '제외'가 서지 않는다. -/
+theorem du8924 (w : World) (hf : Cases.C2005Du8924.I2.Findings w) (hy : w.incomeYear = none) :
+    ¬ BonusExcluded { w with bonusSource := w.source } := by
+  cases hf
+  simp_all [BonusExcluded, OutsideTreasuryRule, Before, OverAllotted]
+
+/-! 부분 증명 3건의 반대 결론(`BonusIncluded`): 인정사실을 만족하면서 거짓인 세계가 있다. -/
+theorem p_2000Du3924 : ∃ w, Cases.C2000Du3924.I1.Findings w ∧ ¬ BonusIncluded w :=
+  ⟨_, Cases.C2000Du3924.I1.consistent, by simp [BonusIncluded, Cases.C2000Du3924.I1.model, World.base]⟩
+theorem p_2002Du4587 : ∃ w, Cases.C2002Du4587.I1.Findings w ∧ ¬ BonusIncluded w :=
+  ⟨_, Cases.C2002Du4587.I1.consistent, by simp [BonusIncluded, Cases.C2002Du4587.I1.model, World.base]⟩
+theorem p_2006Du3711 : ∃ w, Cases.C2006Du3711.I1.Findings w ∧ ¬ BonusIncluded w :=
+  ⟨_, Cases.C2006Du3711.I1.consistent, by simp [BonusIncluded, Cases.C2006Du3711.I1.model, World.base]⟩
+
+#print axioms m_excluded
+#print axioms m_forall_false
+#print axioms c_not_excluded
+#print axioms c_not_both
+#print axioms excl_1990
+#print axioms not_excl_1991
+#print axioms not_deemed_1990
+#print axioms deemed_1991
+#print axioms overlap_capitalization
+#print axioms du8924
+#print axioms p_2000Du3924
+#print axioms p_2002Du4587
+#print axioms p_2006Du3711
+```
+
+### 남은 한계
+
+- 무상주 전입일 값 칸은 여전히 없다. 뒤 사건에서 전입일 판단(`bonusBefore1991`)이 없고 초과배정 사실이 있으면
+  '제외'도 그 부정도 사실만으로는 나오지 않는다.
+- 뒤 사건의 `date`를 그대로 두고 `event`만 전입으로 바꿔 의제배당을 묻는 식(`BonusIncluded`의 방식)은 사건일을 전입일로
+  읽는다. 1991년 전 전입분에 이 식을 쓰면 `treasury`가 설 수 있다. 지금 이 식을 쓰는 것은 이익준비금(`BonusIncluded`)뿐이라
+  `treasury`와 만나지 않는다.
