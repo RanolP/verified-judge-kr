@@ -112,6 +112,8 @@ structure World where
   /-- 경매된 물건이 납세의무자의 소유였음(물상보증·상속 포함). -/
   taxpayerOwned : Bool
   asset : Option Asset
+  /-- 매수인 지위의 대상이 완성될 건물(과 부수 토지)을 취득할 권리임. -/
+  unbuiltBuildingRight : Bool
   form : Option Form
   recipient : Option Recipient
   /-- 수증자가 증여자의 채무를 인수하기로 함(면책적·중첩적 인수 모두). -/
@@ -150,13 +152,16 @@ structure World where
 /-- 양도소득세 과세대상 자산.
 토지·건물은 구 소득세법 제23조 제1항 제1호(현행 제94조).
 부동산을 취득할 수 있는 권리는 1978. 12. 30. 개정 시행령 제44조 제4항 제2호가 1979년부터 과세대상으로 했다.
+그중 완성될 건물을 취득할 권리는 1978. 4. 24. 개정 시행령(대통령령 제8960호) 제44조 제4항과 부칙 ③이 그날부터
+과세대상으로 했다.
 점포임차인 지위는 시행령 제44조의2(대통령령 제10120호, 1981. 1. 1. 이후 양도분부터).
 과세대상 주식: 비상장주식은 1991. 1. 1.부터(법률 제4281호), 상장법인 대주주의 주식은 1999. 1. 1.부터
 (법률 제5580호). 두 가지를 한 자산으로 두었으므로 1999년 이후만 담는다. 1980년 영의 특정주식은 담지 않았다. -/
 def InScope (w : World) : Prop :=
   match w.asset with
   | some .realEstate => True
-  | some .buyerPosition => w.paidNearlyAll ∨ ∃ d, w.date = some d ∧ 19790101 ≤ d
+  | some .buyerPosition => w.paidNearlyAll ∨
+      ∃ d, w.date = some d ∧ (19790101 ≤ d ∨ (w.unbuiltBuildingRight = true ∧ 19780424 ≤ d))
   | some .storeTenancy => ∃ d, w.date = some d ∧ 19810101 ≤ d
   | some .taxableShare => ∃ d, w.date = some d ∧ 19990101 ≤ d
   | none => False
@@ -226,6 +231,7 @@ def World.base : World where
   date := Option.none
   taxpayerOwned := false
   asset := Option.none
+  unbuiltBuildingRight := false
   form := Option.none
   recipient := Option.none
   debtAssumed := false
