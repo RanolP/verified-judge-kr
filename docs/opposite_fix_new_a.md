@@ -60,3 +60,82 @@ exit 0
 | 전 | 30 | 11 |
 | 후(채택) | 30 (위법 18건 중 `Defective` 4, `Omitted` 14) | 25 |
 | 대안: 위법 목표를 `Defective`만 | 16 | 11 |
+
+## vat6-① `¬ BusinessTransfer`, `¬ Excluded`가 증명됨 (2006두17895-1, 97누3224-1)
+
+수정: `BusinessTransfer`의 승계 요건을 (빼도 되는 항목만 제외) ∨ `identityKept`(동일성 유지 평가)로 했다. 단서 요건은 그대로다.
+근거: 시행령 제17조②(1996-12-31, 2004-03-17 개정본)는 "모든 권리와 의무의 포괄 승계"와 빼도 되는 것을 정한다. 동일성 유지·경영주체 교체라는 정의와 종업원 미승계가 장애가 아니라는 것은 판례 법리다(2006두17895 s7, 97누3224 s8).
+
+고치기 전 (R1):
+
+```
+'VJK.VAT.Supply.c2006du17895_not_transfer' depends on axioms: [propext, Quot.sound]
+'VJK.VAT.Supply.c97nu3224_not_excluded' depends on axioms: [propext, Quot.sound]
+exit 0
+```
+
+고친 뒤 (R1):
+
+```
+R1.lean:8:55: error: unsolved goals
+⊢ w.identityKept →
+    (20000101 ≤ w.date → w.date < 20060209 → w.transfereeSimplified = some false) →
+      19990101 ≤ w.date ∧ w.date < 20070101 ∧ ¬w.vatCollectedAndPaid = some false
+R1.lean:14:56: error: unsolved goals  (같은 목표)
+'VJK.VAT.Supply.c2006du17895_not_transfer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'VJK.VAT.Supply.c97nu3224_not_excluded' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
+```
+
+다른 길: findings를 모두 만족하면서 `Excluded`가 참인 세계를 만들었다(`cm2006du17895`, `cm97nu3224`). 그러므로 findings만으로는 `¬ BusinessTransfer`, `¬ Excluded`의 증명이 없다.
+
+```
+'VJK.VAT.Supply.cm2006du17895' does not depend on any axioms
+'VJK.VAT.Supply.cm97nu3224' depends on axioms: [propext]
+exit 0
+```
+
+두 쟁점은 법원 방향(`Excluded`)도 여전히 미증명이다. 단서 요건(2006두17895)과 거래일(97누3224)이 원문에 없다.
+
+## vat6-② 폐업 전에 계약한 재화가 잔존재화로도 섬 (95누12132-2)
+
+수정: `ClosureSupply`에 `¬ CausedBeforeClosure w`.
+근거: 구 부가가치세법 제6조④, 제9조④, 시행령 제21조① 단서("폐업 전에 공급한 재화의 공급시기가 폐업일 이후에 도래하는 경우에는 그 폐업일"; 1981-12-31, 1987-07-01, 1996-12-31 개정본), 95누12132 s9·s11, 2005두10453 s7.
+
+고치기 전 (R2):
+
+```
+'VJK.VAT.Supply.c95nu12132_both' depends on axioms: [propext, Quot.sound]
+exit 0
+```
+
+고친 뒤 (R2):
+
+```
+R2.lean:17:2: error: unsolved goals
+case refine_3
+⊢ ¬CausedBeforeClosure w
+'VJK.VAT.Supply.c95nu12132_both' depends on axioms: [propext, sorryAx, Quot.sound]
+exit 1
+```
+
+같은 전제(`heldAtClosure = some true` 포함)에서 이제 반대가 증명된다. `¬ ClosureSupply`가 서므로 `ClosureSupply`를 얻는 길은 없다.
+
+```
+'VJK.VAT.Supply.c95nu12132_not_closure' does not depend on any axioms
+```
+
+## vat6 증명 수
+
+| 세트 | 전 | 후 | 내려감 | 새로 |
+|---|---:|---:|---|---|
+| 보정용 | 7 | 7 | 없음 | 없음 |
+| 검증용 | 5 | 5 | 없음 | 없음 |
+| hold-out | 15 | 17 | 없음 | 90누4785-2, 95누12132-2 (`¬ ClosureSupply`, 약한 목표, 판단 전제 없음) |
+
+90누1960-1(`ClosureSupply`)은 폐업 뒤 경락일(s7 "1983.5.6. 및 5.24. … 경락")을 `contractedOn`으로 더해 유지했다.
+
+## vat6에서 고치지 않은 것 (사람이 정할 것)
+
+- 90누7104-1: R6은 고친 뒤에도 `exit 0`(`Supplied` 증명됨). 과세 아님 쪽 근거: 법원은 부동산매매업자가 아니라는 이유로 과세를 위법하다고 했다. 과세 쪽 근거: 법 제6조①은 계약상·법률상 모든 원인의 인도·양도를 공급으로 하고, 91누6221 s16 등은 임대업에 쓰던 건물의 양도를 과세라 한다. 90누7104는 임대업 자산의 양도라는 점을 판단하지 않았다.
+- 95누12132의 `heldAtClosure`: 물리적 보유로 읽는 근거는 명도(1992. 6. 13.)가 폐업일(5. 29.) 뒤라는 것(s10). 공급 여부로 읽는 근거는 s9·s11이 폐업 전 공급분은 "잔존하는 재화"가 아니라고 하는 것. ②를 고친 뒤에는 어느 쪽이든 이 사건의 결론이 같다.
