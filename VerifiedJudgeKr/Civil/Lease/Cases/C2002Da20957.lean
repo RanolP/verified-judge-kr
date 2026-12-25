@@ -41,10 +41,10 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고가 402호로 주민등록 전입신고를 한 것은 임차주택에 관한 임대차의 공시방법으로서 유효하다고 판단하였다" -/
   a1 : ∀ y : Nat, w.registered = some y → w.regPublic y
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w ∧ RegNotice w := by
   obtain ⟨x, hx⟩ := hf.f3
   obtain ⟨y, hy⟩ := hf.f4
-  exact ⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩
+  exact ⟨⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, y, hy, ha.a1 y hy⟩
 
 #assert_no_extra_axioms holding
 
