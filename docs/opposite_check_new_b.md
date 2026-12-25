@@ -248,3 +248,53 @@ lake env lean "$D/R1_cit93.lean"
 
 `Ref`의 갈래 둘이 다른 연도를 내면 `Upheld`와 `Struck`이 함께 선다(합성 세계, 아래 "충돌" 절 S4).
 
+## pit39
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 31 | 11 | 27 | 27 | 142 | 1 (이미 알려짐) |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 7/7. 부정 목표 개선판(2차)은 돌리지 않았다.
+- 1차에서 시간·재귀 한도 오류: 1건. 합친 전제: 명령 0개, 오류 0개, 모순이라 버린 판결 0개.
+- 시험하지 못한 갈래(20): `Ref.capitalPaid`, `Ref.capitalReg`, `Ref.capitalFirst`, `Ref.goods`, `Ref.bizPaid`, `Ref.bizFirst`, `Ref.bizDelivered`, `Ref.bizUsed`, `Ref.rentReceived`, `Ref.interestEarly`, `Ref.interestNoDue`, `Ref.discount`, `Ref.service`, `Ref.personalAgreed`, `Ref.personalDue`, `Ref.personalDone`, `Ref.deemedBonus`, `Ref.stockOption`, `Ref.claim`, `NotAttributed#2` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 0개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+### 반대 증명 R6: 96누2200-2에서 `Upheld`와 `Struck`이 함께 (원인 나, **이미 알려짐**)
+
+- 규칙: `PIT/TimingTransfer/Rules.lean`의 `Ref.personalDone`과 `Ref.disputed`.
+- 법원: 과세 위법(분쟁 확정 연도 귀속). 같은 전제에서 용역 완료일로 `Upheld`도 선다.
+- `ledger_gaps.txt`에 같은 내용이 `rule_conflict`로 적혀 있다. 조문(구 시행령 제57조 제4항 제7호)은 이번에 다시 읽지 않았다.
+- 고칠 방향: `disputed`가 서면 조문상 날짜 갈래를 배제하는 우선순위.
+- 기댄 증명: pit39의 `Upheld`/`Struck` 증명 2건.
+
+```lean
+import VerifiedJudgeKr.PIT.TimingTransfer.Cases.C96Nu2200
+namespace VJK.PIT.TimingTransfer
+open Cases.C96Nu2200
+
+-- 법원: 과세 위법(1992년 귀속). 같은 전제에서 Struck과 Upheld가 함께 나온다.
+theorem both_96nu2200 (w : World) (hf : I2.Findings w) (ha : I2.Assessments w) : Upheld w ∧ Struck w := by
+  refine ⟨Or.inl ⟨hf.f5, 19900531, .personalDone _ hf.f1 hf.f2 (Or.inl (by decide)), ?_⟩,
+    Or.inl ⟨hf.f5, Or.inl ⟨19921009, .disputed _ hf.f3 ha.a1, 1990, hf.f4, by decide⟩⟩⟩
+  simp [InYear, hf.f4, Date.year]
+
+#print axioms both_96nu2200
+end VJK.PIT.TimingTransfer
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R6_pit39.lean 으로 저장
+lake build VerifiedJudgeKr.PIT.TimingTransfer.Cases.C96Nu2200
+lake env lean "$D/R6_pit39.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.PIT.TimingTransfer.both_96nu2200' depends on axioms: [propext]
+```
+
+
