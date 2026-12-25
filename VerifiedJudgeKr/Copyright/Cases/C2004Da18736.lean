@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s10] 원문: "실질적 유사성이 있다고 하기는 어려우므로"
 
-**미증명** (rule_gap): 다툼은 실질적 유사성이다. 유사한 전주 부분이 구전가요의 변형에 불과하다는 것까지는 도출되나, 남은 공통점(디스코 풍의 비슷한 템포)만으로는 유사하지 않다는 일반 법리가 판결문에 없다.
+**미증명** (rule_gap): 다툼은 실질적 유사성이다. 남은 공통점(디스코 풍의 비슷한 템포)만으로는 유사하지 않다는 일반 법리가 판결문에 없다. 전에 둔 부분 증명 Unprotected w는 지웠다. 두 전제(a1·a2)는 s10의 한 구절("구전가요에서 따온 리듬, 가락, 화성에 다소의 변형을 가한 것에 불과한 부분")을 나눈 것이고, priorAndCommonplace는 두 조각을 다시 붙일 뿐이라 전제를 되풀이한다.
 -/
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
@@ -31,12 +31,6 @@ structure Assessments (w : World) : Prop where
   a1 : w.restCommonplace
   /-- [s10] 원문: "구전가요에서 따온 리듬, 가락, 화성에" -/
   a2 : w.partsInEarlierWorks
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (ha : Assessments w) : Unprotected w := by
-  exact .priorAndCommonplace ha.a2 ha.a1
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

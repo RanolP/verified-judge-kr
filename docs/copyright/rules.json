@@ -200,7 +200,8 @@
   "fixedOnlyForStoreService",
   "obsceneContent",
   "principalInfringementOngoing",
-  "similarPartsFromOriginal"
+  "similarPartsFromOriginal",
+  "copiedCoreVerbatim"
  ],
  "rule_predicates": [
   "AidingByLink",

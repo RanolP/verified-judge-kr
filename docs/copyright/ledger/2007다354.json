@@ -219,25 +219,26 @@
     "src": "s15",
     "quote": "양 기사 사이에 실질적인 유사성이 있다 할 것이다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s15",
-     "quote": "원고의 기사 중 핵심적인 표현부분을 그대로 전재",
-     "prop": "w.copiedCoreVerbatim",
-     "note": "원심 판시를 이 법원이 살펴 인정. [s16]에서 수긍."
-    }
-   ],
+   "findings": [],
    "model": "copiedCoreVerbatim := True",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "핵심 표현의 전재(복제)는 부분 증명된다. 이 판결문의 이 쟁점 부분에는 허락 없이 실었다는 사실 구절과 저작물성·권리 귀속의 전제가 없다. 빠진 사실: 허락 없이 실었다는 사실, 대상 기사의 저작물성·권리 귀속을 말하는 구절.",
+   "unproved_reason": "핵심 표현의 전재(복제)라는 법원의 평가를 판단 전제로 받아 이용(복제)을 부분 증명한다. 이 판결문의 이 쟁점 부분에는 허락 없이 실었다는 사실 구절과 저작물성·권리 귀속의 전제가 없다. 빠진 사실: 허락 없이 실었다는 사실, 대상 기사의 저작물성·권리 귀속을 말하는 구절.",
    "doctrines_used": [],
    "partial": {
     "goal": "Uses w",
-    "proof": "exact .verbatim hf.f1"
+    "proof": "exact .verbatim ha.a1"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "원고의 기사 중 핵심적인 표현부분을 그대로 전재",
+     "prop": "w.copiedCoreVerbatim",
+     "note": "원심 판시를 이 법원이 살펴 인정. [s16]에서 수긍. 대법원(이 법원)의 판단(s15)이고 s16이 같은 취지의 원심판단을 수긍했다. 배척·파기되지 않았다. \"핵심적인 표현부분을 그대로\"는 대비 평가라 인정사실에서 옮김. 원심판결은 저작재산권 침해 손해배상 부분만 파기됐다(s5)."
+    }
+   ]
   }
  ]
 }

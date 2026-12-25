@@ -25,16 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: substance
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "대한민국과 벨기에 간의 소득에 대한 조세의 이중과세회피 및 탈세방지를 위한 협약" -/
   f1 : w.claimed = some .belgium
-  /-- [s13] 원문: "미국 델라웨어(Delaware)주 법률에 의하여 설립되어" -/
-  f2 : w.ownerState = some .us ∨ w.ownerState = some .other
   /-- [s22] 원문: "에스씨에이가 조세회피 목적을 위한 도관회사로서 이 사건 배당소득의 수익적 소유자에 해당하지 않는 것으로 보아 이 사건 배당소득에 대하여 한·벨 조세조약 제한세율의 적용을 부인하고 각 사업연도의 법인세법상 원천징수세율 25% 또는 20%를 적용하여 원천징수 신고납부한 세액과의 차액에 대하여 2008 내지 2011 사업연도 귀속 원천징수분 법인세 합계 103,187,781,960원(가산세 포함)을 경정·고지하는 이 사건 처분을 하였다" -/
   f3 : w.taxedAs = .owner
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
 structure Assessments (w : World) : Prop where
   /-- [s28] 원문: "형식적 역할 외에 다른 사업목적이나 활동을 한 정황이 없고" -/
   a1 : w.nominalLacksControl
@@ -42,10 +40,12 @@ structure Assessments (w : World) : Prop where
   a2 : w.otherControls
   /-- [s25] 원문: "과세면제 혜택을 받을 목적으로" -/
   a3 : w.avoidancePurpose
+  /-- [s13] 원문: "미국 델라웨어(Delaware)주 법률에 의하여 설립되어" -/
+  a4 : w.ownerState = some .us ∨ w.ownerState = some .other
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
   refine not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  rcases hf.f2 with h | h <;> simp [h]
+  rcases ha.a4 with h | h <;> simp [h]
 
 #assert_no_extra_axioms holding
 
@@ -60,7 +60,7 @@ def model : World :=
     avoidancePurpose := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -77,18 +77,16 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: substance
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "배당을 실시하였다" -/
   f1 : w.asserted = .dividend
   /-- [s41] 원문: "대한민국과 미합중국 간의 소득에 관한 조세의 이중과세회피와 탈세방지 및 국제무역과 투자의 증진을 위한 협약(이하 ‘한·미 조세조약’이라고 한다)" -/
   f2 : w.claimed = some .us
-  /-- [s53] 원문: "이 사건 최종투자자들은 모두 미국 거주자" -/
-  f3 : w.ownerState = some .us
   /-- [s22] 원문: "에스씨에이가 조세회피 목적을 위한 도관회사로서 이 사건 배당소득의 수익적 소유자에 해당하지 않는 것으로 보아 이 사건 배당소득에 대하여 한·벨 조세조약 제한세율의 적용을 부인하고 각 사업연도의 법인세법상 원천징수세율 25% 또는 20%를 적용하여 원천징수 신고납부한 세액과의 차액에 대하여 2008 내지 2011 사업연도 귀속 원천징수분 법인세 합계 103,187,781,960원(가산세 포함)을 경정·고지하는 이 사건 처분을 하였다" -/
   f4 : w.taxedAs = .owner
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (5개) -/
 structure Assessments (w : World) : Prop where
   /-- [s28] 원문: "형식적 역할 외에 다른 사업목적이나 활동을 한 정황이 없고" -/
   a1 : w.nominalLacksControl
@@ -98,9 +96,11 @@ structure Assessments (w : World) : Prop where
   a3 : w.avoidancePurpose
   /-- [s53] 원문: "미국에서 납세의무를 부담한다고 봄이 타당하므로" -/
   a4 : w.liable
+  /-- [s53] 원문: "이 사건 최종투자자들은 모두 미국 거주자" -/
+  a5 : w.ownerState = some .us
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Shielded w := by
-  refine ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4⟩, ?_⟩
+  refine ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, ha.a5⟩, Or.inl ha.a4⟩, ?_⟩
   simp [Relief, TreatyExcluded, hf.f1]
 
 #assert_no_extra_axioms holding
@@ -118,7 +118,7 @@ def model : World :=
     liable := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

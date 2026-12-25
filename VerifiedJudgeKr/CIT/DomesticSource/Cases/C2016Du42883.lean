@@ -27,17 +27,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: substance
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "「대한민국과 아일랜드 간의 소득 및 양도소득에 대한 조세의 이중과세회피와 탈세방지를 위한 협약」" -/
   f1 : w.claimed = some .ireland
-  /-- [s10] 원문: "미국법인인 Intellectual Ventures Global Licensing" -/
-  f2 : w.ownerState = some .us
   /-- [제1심 수원지방법원 2015-05-14 선고 2013구합13564 · b25] 원문: "피고는 위 조세심판원의 결정 취지에 따라 재조사를 하여 이 사건 사용료 소득의 수익적 소유자는 소외 6 회사, 소외 7 회사 및 그 투자자이고, 이들 대부분의 거주지가 미국이므로 한·미 조세협약 제14조 제1항에서 정한 원천세율(15%)이 적용되어야 한다고 보아 징수 및 부과세액을 70,653,165,000원(= 본세 64,230,150,000원 + 원천징수불이행가산세 6,423,015,000원)으로 감액하는 경정처분을 하였다"
   상급심에서 파기·배척되지 않음: 원심(a15-a16)이 제1심의 기초사실(처분의 경위 포함)을 인용했고 고친 부분에 처분 경위는 없다. 대법원은 양쪽 상고를 모두 기각했다(s5). -/
   f3 : w.taxedAs = .owner
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "형식상 거래당사자의 역할만을 수행하였을 뿐" -/
   a1 : w.nominalLacksControl
@@ -45,10 +43,12 @@ structure Assessments (w : World) : Prop where
   a2 : w.otherControls
   /-- [s10] 원문: "이러한 형식과 실질의 괴리는 오로지" -/
   a3 : w.avoidancePurpose
+  /-- [s10] 원문: "미국법인인 Intellectual Ventures Global Licensing" -/
+  a4 : w.ownerState = some .us
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
   refine not_shielded_of_states (s := .ireland) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  simp [hf.f2]
+  simp [ha.a4]
 
 #assert_no_extra_axioms holding
 
@@ -63,7 +63,7 @@ def model : World :=
     avoidancePurpose := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

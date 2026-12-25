@@ -25,12 +25,15 @@ namespace I1
 **미증명** (rule_gap): 법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 다툼은 감자대가·배당의 실질귀속자가 DCC인지 하나이고, 판결은 지배·관리 능력이나 조세회피 목적 같은 요건별 판단을 적지 않고 "실질귀속자는 DCC"라고만 수긍했다. 귀속 요건 셋을 전제로 만들어 넣지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "한네조세협약" -/
   f1 : w.claimed = some .netherlands
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "미합중국 법률에 따라 설립된 외국법인으로서" -/
-  f2 : w.ownerState = some .us
+  a1 : w.ownerState = some .us
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -38,8 +41,8 @@ def model : World :=
     claimed := some .netherlands
     ownerState := some .us }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

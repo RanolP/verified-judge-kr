@@ -329,12 +329,6 @@
      "src": "s23",
      "quote": "대한민국과 벨기에 간의 소득에 대한 조세의 이중과세회피 및 탈세방지를 위한 협약",
      "prop": "w.claimed = some .belgium"
-    },
-    {
-     "name": "f2",
-     "src": "s13",
-     "quote": "미국 델라웨어(Delaware)주 법률에 의하여 설립되어",
-     "prop": "w.ownerState = some .us ∨ w.ownerState = some .other"
     }
    ],
    "assessments": [
@@ -355,6 +349,13 @@
      "src": "s27",
      "quote": "과세면제 혜택을 받을 목적으로 이 사건 주식의 인수계약을 체결하기 직전인",
      "prop": "w.avoidancePurpose"
+    },
+    {
+     "name": "a4",
+     "src": "s13",
+     "quote": "미국 델라웨어(Delaware)주 법률에 의하여 설립되어",
+     "prop": "w.ownerState = some .us ∨ w.ownerState = some .other",
+     "note": "`ownerState`를 평가 목록에 넣은 데 따라 옮김(같은 사건 파일의 2015두55134-2를 다시 만들려면 필요). s13은 원심이 인정한 사실이다. 누가 실질귀속자인가의 지목은 법원의 판단이다."
     }
    ],
    "doctrines_used": [
@@ -391,12 +392,6 @@
      "src": "s56",
      "quote": "유한책임사원들에게 귀속되는 부분은 한·미 조세조약이 적용된다",
      "prop": "w.claimed = some .us"
-    },
-    {
-     "name": "f3",
-     "src": "s56",
-     "quote": "이 사건 최종투자자들은 모두 미국 거주자",
-     "prop": "w.ownerState = some .us"
     }
    ],
    "assessments": [
@@ -423,6 +418,13 @@
      "src": "s56",
      "quote": "미국에서 납세의무를 부담한다고 봄이 타당하므로",
      "prop": "w.liable"
+    },
+    {
+     "name": "a5",
+     "src": "s56",
+     "quote": "이 사건 최종투자자들은 모두 미국 거주자",
+     "prop": "w.ownerState = some .us",
+     "note": "법적 평가(누가 실질귀속자인가의 지목)가 술어에 들어 있어 인정사실에서 옮김. 원심의 판단(s56)이고 대법원이 s57에서 잘못이 없다고 했다. 배척·파기되지 않았다. 인용 구절은 최종투자자의 거주지이고, 판결이 조약 적용 대상으로 본 것은 론스타 유에스의 유한책임사원 귀속분이다."
     }
    ],
    "doctrines_used": [
@@ -436,7 +438,7 @@
    },
    "status": "proved",
    "goal": "¬ Taxable .territorial w",
-   "proof": "refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, hf.f3⟩, Or.inl ha.a4⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
+   "proof": "refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, ha.a5⟩, Or.inl ha.a4⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
    "note": "론스타 유에스 유한책임사원(미국 거주자) 귀속 부분에 관한 쟁점이다. 경정청구 적격(s48-51)은 규칙에 없다. 실질귀속을 말하는 법원 판단 문장에서 받았던 `taxedAs = .owner`(과세관청이 누구에게 과세했는지)는 처분 문장이 아니어서 지웠다.",
    "same_case_doctrine": [
     "substance"
