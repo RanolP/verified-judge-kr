@@ -4,6 +4,7 @@ import VerifiedJudgeKr.VAT.InputTax.Rules
 # 대법원 2007-09-06 선고 2006두18522 (법인세등부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2007-09-06_2006두18522.md` (sha256 `31fa16f21daf0aaa…`).
+원심: 서울고등법원 2006-11-07 선고 2004누22574, precedent-kr `세무/하급심/서울고등법원_2006-11-07_2004누22574.md` (sha256 `50766190ede04b5d…`).
 문장 대장: `docs/vat17/ledger/2006두18522.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -21,8 +22,6 @@ namespace I1
 
 법원의 결론: 매입세액을 공제하지 않는다
 [s12] 원문: "위와 같은 원심의 사실인정과 판단은 정당하고"
-
-**미증명** (no_facts): 사업과 직접 관련이 없는 지출(구 법인세법 시행령 제50조 제1호)은 법인이 직접 사용하지 않는다는 사실도 요구하는데, 원고가 전광판을 직접 사용하지 않는다는 구절이 없다. 법원은 오히려 원고가 전광판 운영을 위해 임료·전력비를 지급했다고 보았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,13 +29,26 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "위 전광판들의 리스이용자로서 위 전광판들을 주로 사용하는 디지틀조선애드가 부담하여야 할 비용" -/
   f1 : w.otherMainlyUses = some true
 
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [원심 서울고등법원 2006-11-07 선고 2004누22574 · a28] 원문: "특별한 사정이 없는 한 디지틀조선애드가 리스이용자인 전광판들은 원고가 직접 사용하지 아니하고"
+  상급심이 수긍함: [s12] "위와 같은 원심의 사실인정과 판단은 정당하고" -/
+  a1 : w.directlyUses = some false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
+  have h : OtherUsersExpense w := ⟨ha.a1, hf.f1⟩
+  simp [Barred, h]
+
+#assert_no_extra_axioms holding
+
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    directlyUses := some false
     otherMainlyUses := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
