@@ -110,7 +110,9 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w �
   have _ := hf.f1
   have _ := hf.f3
   have _ := hf.f5
-  exact ⟨⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩, ha.a4⟩
+  exact ⟨⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4,
+    fun _ r h => by rw [hf.f3] at h; cases h; decide,
+    fun r h hr => by rw [hf.f3] at h; cases h; exact absurd hr (by decide)⟩, ha.a4⟩
 
 #assert_no_extra_axioms holding
 

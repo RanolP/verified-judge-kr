@@ -121,6 +121,8 @@ structure World where
   /-- [평가] 미지급으로 지목된 돈이 사용자가 지급하여야 할 임금·보상금 그 밖의 금품(퇴직금)이다
   (지급의무가 있고 그 금품이 제36조·제9조의 대상이다). -/
   owed : Prop
+  /-- 권리자가 금품 청산을 요구했다(1980. 12. 31. 전 근로기준법 제30조의 요건). -/
+  demanded : Prop
   /-- [평가] 해고가 효력이 있다(정당한 이유, 서면 통지 등 효력 요건을 갖췄다). -/
   dismissalEffective : Prop
   /-- [평가][법리] 피고인이 사업경영 일반에 관하여 책임을 지는 자로서 사업주로부터 사업경영의 전부 또는 일부를
@@ -226,9 +228,15 @@ def NonPayment (w : World) : Prop :=
 
 단서(기일 연장 합의)와 고의 부정·책임조각·지급권한 상실·반의사불벌은 여기에 넣지 않는다(`Exempt`).
 그런 사유가 없다는 것은 판결문에 문장이 없는 한 전제할 수 없기 때문이다. 따라서 `Offense w`는 유죄의 확정이 아니라
-본문 요건의 충족만 말한다. 법원이 그 사유를 배척한 구절이 있으면 `Offense w ∧ ¬ Exempt w` 등을 증명한다. -/
+본문 요건의 충족만 말한다. 법원이 그 사유를 배척한 구절이 있으면 `Offense w ∧ ¬ Exempt w` 등을 증명한다.
+
+마지막 두 항은 시기 조건이다. 퇴직일이 없으면 묻지 않는다.
+* 근로자퇴직급여 보장법 위반은 그 법 시행(법률 제7379호 부칙 제1조, 2005. 12. 1.) 뒤의 퇴직에만 선다.
+* 1980. 12. 31. 시행본 전의 근로기준법 제30조는 권리자가 청산을 요구한 때에만 지급의무를 두었다(`demanded`). -/
 def Offense (w : World) : Prop :=
-  w.worker ∧ Employer w ∧ Terminated w ∧ w.owed ∧ NonPayment w
+  w.worker ∧ Employer w ∧ Terminated w ∧ w.owed ∧ NonPayment w ∧
+  (w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r) ∧
+  (∀ r, w.endDate = some r → r < 19801231 → w.demanded)
 
 /-! ## 처벌되지 않는 사유 -/
 
@@ -319,8 +327,9 @@ def Exempt (w : World) : Prop :=
 
 /-- 요건을 모두 갖추면 본문 요건이 충족된다. -/
 theorem offense_intro (w : World) (hw : w.worker) (he : Employer w) (ht : Terminated w) (ho : w.owed)
-    (hn : NonPayment w) : Offense w :=
-  ⟨hw, he, ht, ho, hn⟩
+    (hn : NonPayment w) (hr : w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r)
+    (hd : ∀ r, w.endDate = some r → r < 19801231 → w.demanded) : Offense w :=
+  ⟨hw, he, ht, ho, hn, hr, hd⟩
 
 /-- 근로자가 아니면 본문 요건이 충족되지 않는다. -/
 theorem not_offense_of_not_worker (w : World) (h : ¬ w.worker) : ¬ Offense w :=
@@ -340,7 +349,7 @@ theorem not_offense_of_not_owed (w : World) (h : ¬ w.owed) : ¬ Offense w :=
 
 /-- 14일 이내에 지급하지 않은 것이 아니면 본문 요건이 충족되지 않는다. -/
 theorem not_offense_of_paid (w : World) (h : ¬ NonPayment w) : ¬ Offense w :=
-  fun o => h o.2.2.2.2
+  fun o => h o.2.2.2.2.1
 
 /-- 취소된 해고는 퇴직이 아니다(2009도7908). -/
 theorem not_terminated_of_revoked (w : World) (hk : w.endKind = some .dismissal)
@@ -403,6 +412,7 @@ def World.base : World where
   listed := none
   worker := False
   owed := False
+  demanded := False
   dismissalEffective := False
   manages := False
   actsForOwner := False
