@@ -28,18 +28,18 @@ macro "refute" : tactic => `(tactic| (casesPred <;> (try casesPred) <;> (try cas
 
 /-! ## 1. 전제만 -/
 
-/- 2001다50586-1 목표 `NotInfringes w` -/
+/- 2001다50586-1 목표 `∀ a, NotInfringes w a` -/
 @[simp] def m2001_1_50586_1 : World :=
   { World.base with
     partsInEarlierWorks := True
     restCommonplace := True }
-example : ¬ Infringes m2001_1_50586_1 := by
+example (a : Act) : ¬ Infringes m2001_1_50586_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2001다60682-1 목표 `Infringes w` -/
+/- 2001다60682-1 목표 `Infringes w .reproduction ∧ Infringes w .distribution` -/
 @[simp] def m2001_1_60682_1 : World :=
   { World.base with
     managedByClaimant := True
@@ -47,37 +47,37 @@ example : ¬ Infringes m2001_1_50586_1 := by
     producerLicenseOnly := True
     holderLicense := False
     workUndisputed := True }
-example : ¬ NotInfringes m2001_1_60682_1 := by
+example (a : Act) : ¬ NotInfringes m2001_1_60682_1 a := by
   intro h
   refute
-/- 2001도4100-1 목표 `UnlawfulAct w` -/
+/- 2001도4100-1 목표 `UnlawfulAct w .performance` -/
 @[simp] def m2001_2_4100_1 : World :=
   { World.base with
     holderLicense := False
     karaokeRoomPlayed := True
     managedByClaimant := True
     workUndisputed := True }
-example : ¬ NotInfringes m2001_2_4100_1 := by
+example (a : Act) : ¬ NotInfringes m2001_2_4100_1 a := by
   intro h
   refute
-/- 2001도4100-2 목표 `UnlawfulAct w` -/
+/- 2001도4100-2 목표 `UnlawfulAct w .performance` -/
 @[simp] def m2001_2_4100_2 : World :=
   { World.base with
     holderLicense := False
     karaokeRoomPlayed := True
     managedByClaimant := True
     workUndisputed := True }
-example : ¬ NotInfringes m2001_2_4100_2 := by
+example (a : Act) : ¬ NotInfringes m2001_2_4100_2 a := by
   intro h
   refute
-/- 2002다66946-1 목표 `Infringes w` -/
+/- 2002다66946-1 목표 `Infringes w .broadcast` -/
 @[simp] def m2002_1_66946_1 : World :=
   { World.base with
     sentByInternetBroadcast := True
     holderLicense := False
     workUndisputed := True
     holderUndisputed := True }
-example : ¬ NotInfringes m2002_1_66946_1 := by
+example (a : Act) : ¬ NotInfringes m2002_1_66946_1 a := by
   intro h
   refute
 /- 2002도965-1 목표 `NoRight w` -/
@@ -85,37 +85,37 @@ example : ¬ NotInfringes m2002_1_66946_1 := by
   { World.base with
     makerNotEmployee := True
     makerGaveConcreteForm := True }
-example : ¬ Infringes m2002_2_965_1 := by
+example (a : Act) : ¬ Infringes m2002_2_965_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2002도965-2 목표 `NotInfringes w` -/
+/- 2002도965-2 목표 `NotInfringes w .reproduction` -/
 @[simp] def m2002_2_965_2 : World :=
   { World.base with
     identicalToPrior := True
     partsInEarlierWorks := True
     restCommonplace := True }
-example : ¬ Infringes m2002_2_965_2 := by
+example (a : Act) : ¬ Infringes m2002_2_965_2 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2002도965-3 목표 `NotInfringes w` -/
+/- 2002도965-3 목표 `NotInfringes w .reproduction` -/
 @[simp] def m2002_2_965_3 : World :=
   { World.base with
     partsInEarlierWorks := True
     stockShapesFromSoftware := True
     restCommonplace := True }
-example : ¬ Infringes m2002_2_965_3 := by
+example (a : Act) : ¬ Infringes m2002_2_965_3 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2004다10756-1 목표 `Infringes w` -/
+/- 2004다10756-1 목표 `Infringes w .reproduction ∧ Infringes w .distribution` -/
 @[simp] def m2004_1_10756_1 : World :=
   { World.base with
     managedByClaimant := True
@@ -124,10 +124,10 @@ example : ¬ Infringes m2002_2_965_3 := by
     holderLicense := False
     specialGrantRecognized := False
     workUndisputed := True }
-example : ¬ NotInfringes m2004_1_10756_1 := by
+example (a : Act) : ¬ NotInfringes m2004_1_10756_1 a := by
   intro h
   refute
-/- 2004다10756-2 목표 `Infringes w ∧ CanAssert w` -/
+/- 2004다10756-2 목표 `(Infringes w .reproduction ∧ CanAssert w .reproduction) ∧ (Infringes w .distribution ∧ CanAssert w .distribution)` -/
 @[simp] def m2004_1_10756_2 : World :=
   { World.base with
     managedByClaimant := True
@@ -136,7 +136,7 @@ example : ¬ NotInfringes m2004_1_10756_1 := by
     holderLicense := False
     specialGrantRecognized := False
     workUndisputed := True }
-example : ¬ NotInfringes m2004_1_10756_2 := by
+example (a : Act) : ¬ NotInfringes m2004_1_10756_2 a := by
   intro h
   refute
 /- 2004다18736-1 목표 `Unprotected w` -/
@@ -144,7 +144,7 @@ example : ¬ NotInfringes m2004_1_10756_2 := by
   { World.base with
     partsInEarlierWorks := True
     restCommonplace := True }
-example : ¬ Infringes m2004_1_18736_1 := by
+example (a : Act) : ¬ Infringes m2004_1_18736_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -154,7 +154,7 @@ example : ¬ Infringes m2004_1_18736_1 := by
 @[simp] def m2005_1_11626_1 : World :=
   { World.base with
     providedSharingService := True }
-example : ¬ NotInfringes m2005_1_11626_1 := by
+example (a : Act) : ¬ NotInfringes m2005_1_11626_1 a := by
   intro h
   refute
 /- 2005다44138-1 목표 `ExcludedFromComparison w` -/
@@ -162,13 +162,13 @@ example : ¬ NotInfringes m2005_1_11626_1 := by
   { World.base with
     claimIsTranslation := True
     similarPartsFromOriginal := True }
-example : ¬ Infringes m2005_1_44138_1 := by
+example (a : Act) : ¬ Infringes m2005_1_44138_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2005다74894-3 목표 `Infringes w` -/
+/- 2005다74894-3 목표 `Infringes w .reproduction ∧ Infringes w .distribution` -/
 @[simp] def m2005_1_74894_3 : World :=
   { World.base with
     holderLicense := False
@@ -177,16 +177,16 @@ example : ¬ Infringes m2005_1_44138_1 := by
     specialGrantRecognized := False
     holderUndisputed := True
     workUndisputed := True }
-example : ¬ NotInfringes m2005_1_74894_3 := by
+example (a : Act) : ¬ NotInfringes m2005_1_74894_3 a := by
   intro h
   refute
-/- 2005도7673-2 목표 `Uses w ∧ Unpermitted w` -/
+/- 2005도7673-2 목표 `Uses w .interactiveTransmission ∧ Unpermitted w .interactiveTransmission` -/
 @[simp] def m2005_2_7673_2 : World :=
   { World.base with
     postedOnline := True
     usedWithoutAsking := True
     holderLicense := False }
-example : ¬ NotInfringes m2005_2_7673_2 := by
+example (a : Act) : ¬ NotInfringes m2005_2_7673_2 a := by
   intro h
   refute
 /- 2005도872-1 목표 `IsReproduction w` -/
@@ -209,15 +209,15 @@ example : ¬ NoReproduction m2005_2_872_1 := by
     actDate := some 20000726
     savedDigitalFile := True
     holderLicense := False }
-example : ¬ NotInfringes m2005_2_872_4 := by
+example (a : Act) : ¬ NotInfringes m2005_2_872_4 a := by
   intro h
   refute
-/- 2006다21002-4 목표 `NotInfringes w` -/
+/- 2006다21002-4 목표 `CompilationRightNotInfringed w` -/
 @[simp] def m2006_1_21002_4 : World :=
   { World.base with
     claimsCompilationRight := True
     compilationRightTransferred := False }
-example : ¬ Infringes m2006_1_21002_4 := by
+example (a : Act) : ¬ Infringes m2006_1_21002_4 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -227,177 +227,177 @@ example : ¬ Infringes m2006_1_21002_4 := by
 @[simp] def m2006_2_4334_2 : World :=
   { World.base with
     postedOnline := True }
-/- 2007다354-2 목표 `Uses w` -/
+/- 2007다354-2 목표 `Uses w .reproduction` -/
 @[simp] def m2007_1_354_2 : World :=
   { World.base with
     copiedCoreVerbatim := True }
-example : ¬ NotInfringes m2007_1_354_2 := by
+example (a : Act) : ¬ NotInfringes m2007_1_354_2 a := by
   intro h
   refute
-/- 2007다63409-1 목표 `NotInfringes w` -/
+/- 2007다63409-1 목표 `NotInfringes w .reproduction ∧ NotInfringes w .derivativeWork` -/
 @[simp] def m2007_1_63409_1 : World :=
   { World.base with
     sharedPartsCommonplace := True
     distinctivePartsDiffer := True }
-example : ¬ Infringes m2007_1_63409_1 := by
+example (a : Act) : ¬ Infringes m2007_1_63409_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2008다77405-1 목표 `NotInfringes w` -/
+/- 2008다77405-1 목표 `NotInfringes w .link` -/
 @[simp] def m2008_1_77405_1 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2008_1_77405_1 := by
+example (a : Act) : ¬ Infringes m2008_1_77405_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2008도11985-1 목표 `Uses w` -/
+/- 2008도11985-1 목표 `Uses w .reproduction ∧ Uses w .distribution` -/
 @[simp] def m2008_2_11985_1 : World :=
   { World.base with
     copiedAndDistributed := True }
-example : ¬ NotInfringes m2008_2_11985_1 := by
+example (a : Act) : ¬ NotInfringes m2008_2_11985_1 a := by
   intro h
   refute
-/- 2008도29-1 목표 `NotInfringes w` -/
+/- 2008도29-1 목표 `NotInfringes w .interactiveTransmission` -/
 @[simp] def m2008_2_29_1 : World :=
   { World.base with
     partsInEarlierWorks := True
     restCommonplace := True }
-example : ¬ Infringes m2008_2_29_1 := by
+example (a : Act) : ¬ Infringes m2008_2_29_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다4343-1 목표 `NotInfringes w` -/
+/- 2009다4343-1 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_4343_1 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2009_1_4343_1 := by
+example (a : Act) : ¬ Infringes m2009_1_4343_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다4343-3 목표 `NotInfringes w` -/
+/- 2009다4343-3 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_4343_3 : World :=
   { World.base with
     storedThumbAndAddressOnly := True
     serverStorageProven := False }
-example : ¬ Infringes m2009_1_4343_3 := by
+example (a : Act) : ¬ Infringes m2009_1_4343_3 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다4343-4 목표 `NotInfringes w` -/
+/- 2009다4343-4 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_4343_4 : World :=
   { World.base with
     storedThumbAndAddressOnly := True
     serverStorageProven := False
     infringementEasilyKnown := False
     postingAwarenessApparent := False }
-example : ¬ Infringes m2009_1_4343_4 := by
+example (a : Act) : ¬ Infringes m2009_1_4343_4 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다52304-1 목표 `Infringes w` -/
+/- 2009다52304-1 목표 `Infringes w .derivativeWork` -/
 @[simp] def m2009_1_52304_1 : World :=
   { World.base with
     translatedFromSource := True
     holderLicense := False
     workUndisputed := True
     holderUndisputed := True }
-example : ¬ NotInfringes m2009_1_52304_1 := by
+example (a : Act) : ¬ NotInfringes m2009_1_52304_1 a := by
   intro h
   refute
-/- 2009다5643-1 목표 `NotInfringes w` -/
+/- 2009다5643-1 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_5643_1 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2009_1_5643_1 := by
+example (a : Act) : ¬ Infringes m2009_1_5643_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다5643-2 목표 `NotInfringes w` -/
+/- 2009다5643-2 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_5643_2 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2009_1_5643_2 := by
+example (a : Act) : ¬ Infringes m2009_1_5643_2 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다5643-3 목표 `NotInfringes w` -/
+/- 2009다5643-3 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_5643_3 : World :=
   { World.base with
     providedLinkOnly := True
     infringementEasilyKnown := False
     postingAwarenessApparent := False }
-example : ¬ Infringes m2009_1_5643_3 := by
+example (a : Act) : ¬ Infringes m2009_1_5643_3 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다80637-1 목표 `NotInfringes w` -/
+/- 2009다80637-1 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_80637_1 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2009_1_80637_1 := by
+example (a : Act) : ¬ Infringes m2009_1_80637_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다80637-2 목표 `NotInfringes w` -/
+/- 2009다80637-2 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_80637_2 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2009_1_80637_2 := by
+example (a : Act) : ¬ Infringes m2009_1_80637_2 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다80637-3 목표 `NotInfringes w` -/
+/- 2009다80637-3 목표 `NotInfringes w .link` -/
 @[simp] def m2009_1_80637_3 : World :=
   { World.base with
     providedLinkOnly := True
     infringementEasilyKnown := False
     postingAwarenessApparent := False }
-example : ¬ Infringes m2009_1_80637_3 := by
+example (a : Act) : ¬ Infringes m2009_1_80637_3 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009도291-1 목표 `NotInfringes w` -/
+/- 2009도291-1 목표 `NotInfringes w .reproduction ∧ NotInfringes w .distribution` -/
 @[simp] def m2009_2_291_1 : World :=
   { World.base with
     contentIsObjectiveFacts := True
     restCommonplace := True }
-example : ¬ Infringes m2009_2_291_1 := by
+example (a : Act) : ¬ Infringes m2009_2_291_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009도291-3 목표 `NotInfringes w` -/
+/- 2009도291-3 목표 `NotInfringes w .reproduction ∧ NotInfringes w .distribution` -/
 @[simp] def m2009_2_291_3 : World :=
   { World.base with
     sharedPartsCommonplace := True
     distinctivePartsDiffer := True }
-example : ¬ Infringes m2009_2_291_3 := by
+example (a : Act) : ¬ Infringes m2009_2_291_3 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -408,14 +408,14 @@ example : ¬ Infringes m2009_2_291_3 := by
   { World.base with
     employeesUsedCopy := True
     accusedUsedDirectly := False }
-/- 2009도6968-1 목표 `UnlawfulAct w` -/
+/- 2009도6968-1 목표 `UnlawfulAct w .reproduction` -/
 @[simp] def m2009_2_6968_1 : World :=
   { World.base with
     copiedProgramToWorkComputer := True
     holderLicense := False
     workUndisputed := True
     holderUndisputed := True }
-example : ¬ NotInfringes m2009_2_6968_1 := by
+example (a : Act) : ¬ NotInfringes m2009_2_6968_1 a := by
   intro h
   refute
 /- 2010다57497-1 목표 `CommunicationToPublic w` -/
@@ -426,33 +426,33 @@ example : ¬ NotInfringes m2009_2_6968_1 := by
 @[simp] def m2010_1_57497_3 : World :=
   { World.base with
     misnamedAuthorInService := True }
-/- 2010다57497-5 목표 `NotInfringes w` -/
+/- 2010다57497-5 목표 `NotInfringes w .link` -/
 @[simp] def m2010_1_57497_5 : World :=
   { World.base with
     onlyTargetOfUserLinks := True }
-example : ¬ Infringes m2010_1_57497_5 := by
+example (a : Act) : ¬ Infringes m2010_1_57497_5 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2010다66637-1 목표 `NotInfringes w` -/
+/- 2010다66637-1 목표 `NotInfringes w .reproduction ∧ NotInfringes w .distribution` -/
 @[simp] def m2010_1_66637_1 : World :=
   { World.base with
     excerptOfPriorWork := True
     negligibleAddedExpression := True }
-example : ¬ Infringes m2010_1_66637_1 := by
+example (a : Act) : ¬ Infringes m2010_1_66637_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2010다66637-2 목표 `Uses w ∧ Unpermitted w` -/
+/- 2010다66637-2 목표 `Uses w .derivativeWork ∧ Unpermitted w .derivativeWork` -/
 @[simp] def m2010_1_66637_2 : World :=
   { World.base with
     holderLicense := False
     translatedWithoutLicense := True }
-example : ¬ NotInfringes m2010_1_66637_2 := by
+example (a : Act) : ¬ NotInfringes m2010_1_66637_2 a := by
   intro h
   refute
 /- 2010다87474-1 목표 `LacksStanding w` -/
@@ -470,7 +470,7 @@ example : ¬ NotInfringes m2010_1_66637_2 := by
     providedSharingService := True
     foresawInfringingUse := True
     usersSharedWithoutLicense := True }
-example : ¬ NotInfringes m2010_2_14475_2 := by
+example (a : Act) : ¬ NotInfringes m2010_2_14475_2 a := by
   intro h
   refute
 /- 2010도4468-1 목표 `NoExhibitionInfringement w` -/
@@ -484,29 +484,29 @@ example : ¬ NotInfringes m2010_2_14475_2 := by
 example : ¬ FalseAttributionPublication m2010_2_4468_2 := by
   intro h
   refute
-/- 2010도8467-1 목표 `Uses w` -/
+/- 2010도8467-1 목표 `Uses w .reproduction ∧ Uses w .distribution` -/
 @[simp] def m2010_2_8467_1 : World :=
   { World.base with
     copiedAndDistributed := True }
-example : ¬ NotInfringes m2010_2_8467_1 := by
+example (a : Act) : ¬ NotInfringes m2010_2_8467_1 a := by
   intro h
   refute
-/- 2010도8467-3 목표 `Uses w` -/
+/- 2010도8467-3 목표 `Uses w .reproduction ∧ Uses w .distribution` -/
 @[simp] def m2010_2_8467_3 : World :=
   { World.base with
     copiedAndDistributed := True }
-example : ¬ NotInfringes m2010_2_8467_3 := by
+example (a : Act) : ¬ NotInfringes m2010_2_8467_3 a := by
   intro h
   refute
-/- 2010도9498-1 목표 `Uses w ∧ Unpermitted w` -/
+/- 2010도9498-1 목표 `Uses w .performance ∧ Unpermitted w .performance` -/
 @[simp] def m2010_2_9498_1 : World :=
   { World.base with
     playedToCustomersInShop := True
     holderLicense := False }
-example : ¬ NotInfringes m2010_2_9498_1 := by
+example (a : Act) : ¬ NotInfringes m2010_2_9498_1 a := by
   intro h
   refute
-/- 2011다101148-1 목표 `Infringes w` -/
+/- 2011다101148-1 목표 `Infringes w .reproduction` -/
 @[simp] def m2011_1_101148_1 : World :=
   { World.base with
     licenseOnlyFromTrustee := True
@@ -514,7 +514,7 @@ example : ¬ NotInfringes m2010_2_9498_1 := by
     madeIntoMediaProducts := True
     trusteeLicenseSucceeded := False
     workUndisputed := True }
-example : ¬ NotInfringes m2011_1_101148_1 := by
+example (a : Act) : ¬ NotInfringes m2011_1_101148_1 a := by
   intro h
   refute
 /- 2011다101148-4 목표 `AttributionBreach w` -/
@@ -542,7 +542,7 @@ example : ¬ Unprotected m2011_2_10872_1 := by
     providedSharingService := True
     foresawInfringingUse := True
     usersSharedWithoutLicense := True }
-example : ¬ NotInfringes m2011_2_1957_1 := by
+example (a : Act) : ¬ NotInfringes m2011_2_1957_1 a := by
   intro h
   refute
 /- 2011도5835-2 목표 `NoGeneralFairUse w` -/
@@ -557,7 +557,7 @@ example : ¬ NotInfringes m2011_2_1957_1 := by
 @[simp] def m2011_2_5835_4 : World :=
   { World.base with
     copiedForCorporateBusiness := True }
-/- 2012다109798-1 목표 `Infringes w` -/
+/- 2012다109798-1 목표 `Infringes w .reproduction` -/
 @[simp] def m2012_1_109798_1 : World :=
   { World.base with
     licenseOnlyFromTrustee := True
@@ -565,7 +565,7 @@ example : ¬ NotInfringes m2011_2_1957_1 := by
     madeIntoMediaProducts := True
     trusteeLicenseSucceeded := False
     workUndisputed := True }
-example : ¬ NotInfringes m2012_1_109798_1 := by
+example (a : Act) : ¬ NotInfringes m2012_1_109798_1 a := by
   intro h
   refute
 /- 2012도10777-1 목표 `SimilarByPhotographing w` -/
@@ -591,13 +591,13 @@ example : ¬ NotSimilar m2012_2_10786_1 := by
 example : ¬ AidingByLink m2012_2_13748_1 := by
   intro h
   refute
-/- 2012도16066-1 목표 `NotInfringes w` -/
+/- 2012도16066-1 목표 `∀ a, NotInfringes w a` -/
 @[simp] def m2012_2_16066_1 : World :=
   { World.base with
     jointIntentOneWork := True
     bothContributedExpression := True
     contributionsInseparable := True }
-example : ¬ Infringes m2012_2_16066_1 := by
+example (a : Act) : ¬ Infringes m2012_2_16066_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -608,7 +608,7 @@ example : ¬ Infringes m2012_2_16066_1 := by
   { World.base with
     similarityShownForReliance := True
     accessOpportunity := True }
-/- 2013다14828-1 목표 `NotInfringes w` -/
+/- 2013다14828-1 목표 `NotInfringes w .reproduction` -/
 @[simp] def m2013_1_14828_1 : World :=
   { World.base with
     partsInEarlierWorks := True
@@ -616,7 +616,7 @@ example : ¬ Infringes m2012_2_16066_1 := by
     accessOpportunity := True
     negligibleAddedExpression := True
     restCommonplace := True }
-example : ¬ Infringes m2013_1_14828_1 := by
+example (a : Act) : ¬ Infringes m2013_1_14828_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -629,12 +629,12 @@ example : ¬ Infringes m2013_1_14828_1 := by
 example : ¬ JointAuthors m2013_1_58460_1 := by
   intro h
   refute
-/- 2014다14375-1 목표 `NotInfringes w` -/
+/- 2014다14375-1 목표 `NotInfringes w .reproduction ∧ NotInfringes w .derivativeWork` -/
 @[simp] def m2014_1_14375_1 : World :=
   { World.base with
     sharedPartsCommonplace := True
     distinctivePartsDiffer := True }
-example : ¬ Infringes m2014_1_14375_1 := by
+example (a : Act) : ¬ Infringes m2014_1_14375_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -647,42 +647,42 @@ example : ¬ Infringes m2014_1_14375_1 := by
 example : ¬ JointAuthors m2014_2_16517_1 := by
   intro h
   refute
-/- 2015다1017-1 목표 `NotInfringes w` -/
+/- 2015다1017-1 목표 `ReproductionRightNotInfringed w` -/
 @[simp] def m2015_1_1017_1 : World :=
   { World.base with
     usedBeyondUseTerms := True
     copyMadeWithHolderPermission := True }
-example : ¬ Infringes m2015_1_1017_1 := by
+example (a : Act) : ¬ Infringes m2015_1_1017_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2015다1017-2 목표 `NotInfringes w` -/
+/- 2015다1017-2 목표 `ReproductionRightNotInfringed w` -/
 @[simp] def m2015_1_1017_2 : World :=
   { World.base with
     ramCopyInNormalRun := True
     ramCopyHasOwnEconomicValue := False
     copyMadeWithHolderPermission := True }
-example : ¬ Infringes m2015_1_1017_2 := by
+example (a : Act) : ¬ Infringes m2015_1_1017_2 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2015도11550-1 목표 `Uses w ∧ Unpermitted w` -/
+/- 2015도11550-1 목표 `Uses w .importation ∧ Unpermitted w .importation` -/
 @[simp] def m2015_2_11550_1 : World :=
   { World.base with
     importedToDistribute := True
     holderLicense := False }
-example : ¬ NotInfringes m2015_2_11550_1 := by
+example (a : Act) : ¬ NotInfringes m2015_2_11550_1 a := by
   intro h
   refute
-/- 2015도16701-1 목표 `NotInfringes w` -/
+/- 2015도16701-1 목표 `NotInfringes w .link` -/
 @[simp] def m2015_2_16701_1 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2015_2_16701_1 := by
+example (a : Act) : ¬ Infringes m2015_2_16701_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -692,7 +692,7 @@ example : ¬ Infringes m2015_2_16701_1 := by
 @[simp] def m2015_2_1877_1 : World :=
   { World.base with
     madeInfringingCopyHimself := True }
-/- 2015도3352-2 목표 `UnlawfulAct w` -/
+/- 2015도3352-2 목표 `UnlawfulAct w .performance` -/
 @[simp] def m2015_2_3352_2 : World :=
   { World.base with
     usedCircumventionDevice := True
@@ -700,10 +700,10 @@ example : ¬ Infringes m2015_2_16701_1 := by
     managedByClaimant := True
     licensePremisedOnProtection := True
     workUndisputed := True }
-example : ¬ NotInfringes m2015_2_3352_2 := by
+example (a : Act) : ¬ NotInfringes m2015_2_3352_2 a := by
   intro h
   refute
-/- 2016다20916-1 목표 `Infringes w ∧ TemporaryCopyExemptionInapplicable w` -/
+/- 2016다20916-1 목표 `Infringes w .reproduction ∧ TemporaryCopyExemptionInapplicable w` -/
 @[simp] def m2016_1_20916_1 : World :=
   { World.base with
     ramCopyMadeByRunning := True
@@ -712,37 +712,37 @@ example : ¬ NotInfringes m2015_2_3352_2 := by
     ramCopyHasIndependentValueHere := True
     holderUndisputed := True
     workUndisputed := True }
-example : ¬ NotInfringes m2016_1_20916_1 := by
+example (a : Act) : ¬ NotInfringes m2016_1_20916_1 a := by
   intro h
   refute
-/- 2016다271608-1 목표 `Uses w ∧ Unpermitted w` -/
+/- 2016다271608-1 목표 `Uses w .interactiveTransmission ∧ Unpermitted w .interactiveTransmission` -/
 @[simp] def m2016_1_271608_1 : World :=
   { World.base with
     postedOnline := True
     holderLicense := False }
-example : ¬ NotInfringes m2016_1_271608_1 := by
+example (a : Act) : ¬ NotInfringes m2016_1_271608_1 a := by
   intro h
   refute
-/- 2016다271608-2 목표 `NotInfringes w` -/
+/- 2016다271608-2 목표 `NotInfringes w .hosting` -/
 @[simp] def m2016_1_271608_2 : World :=
   { World.base with
     onlyHostedMemberPosts := True
     takedownRequestUnspecific := True
     manageControlFeasible := False }
-example : ¬ Infringes m2016_1_271608_2 := by
+example (a : Act) : ¬ Infringes m2016_1_271608_2 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2016도15974-1 목표 `UnlawfulAct w` -/
+/- 2016도15974-1 목표 `UnlawfulAct w .reproduction` -/
 @[simp] def m2016_2_15974_1 : World :=
   { World.base with
     madeSculptureFromDrawing := True
     holderLicense := False
     workUndisputed := True
     holderUndisputed := True }
-example : ¬ NotInfringes m2016_2_15974_1 := by
+example (a : Act) : ¬ NotInfringes m2016_2_15974_1 a := by
   intro h
   refute
 /- 2016도16031-1 목표 `FalseAttributionPublication w` -/
@@ -762,11 +762,11 @@ example : ¬ NoFalseAttributionPublication m2016_2_16031_1 := by
 example : ¬ NotAidingByLink m2016_2_8040_1 := by
   intro h
   refute
-/- 2017다222757-1 목표 `NotInfringes w` -/
+/- 2017다222757-1 목표 `NotInfringes w .link` -/
 @[simp] def m2017_1_222757_1 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2017_1_222757_1 := by
+example (a : Act) : ¬ Infringes m2017_1_222757_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -793,11 +793,11 @@ example : ¬ FalseAttributionPublication m2017_2_18230_2 := by
 example : ¬ FalseAttributionPublication m2017_2_18746_2 := by
   intro h
   refute
-/- 2017도19025-1 목표 `NotInfringes w` -/
+/- 2017도19025-1 목표 `NotInfringes w .link` -/
 @[simp] def m2017_2_19025_1 : World :=
   { World.base with
     providedLinkOnly := True }
-example : ¬ Infringes m2017_2_19025_1 := by
+example (a : Act) : ¬ Infringes m2017_2_19025_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -812,15 +812,15 @@ example : ¬ Infringes m2017_2_19025_1 := by
 example : ¬ NotAidingByLink m2017_2_19025_2 := by
   intro h
   refute
-/- 2020다244672-1 목표 `HasRight w ∧ Uses w` -/
+/- 2020다244672-1 목표 `HasRight w .reproduction ∧ Uses w .reproduction` -/
 @[simp] def m2020_1_244672_1 : World :=
   { World.base with
     claimantProducedRecording := True
     downloadedRecording := True }
-example : ¬ NotInfringes m2020_1_244672_1 := by
+example (a : Act) : ¬ NotInfringes m2020_1_244672_1 a := by
   intro h
   refute
-/- 2020도17863-2 목표 `UnlawfulAct w ∧ NotExhausted w` -/
+/- 2020도17863-2 목표 `UnlawfulAct w .importation ∧ NotExhausted w` -/
 @[simp] def m2020_2_17863_2 : World :=
   { World.base with
     sellerLicensedOnlyAbroad := True
@@ -829,20 +829,20 @@ example : ¬ NotInfringes m2020_1_244672_1 := by
     holderLicense := False
     holderUndisputed := True
     workUndisputed := True }
-example : ¬ NotInfringes m2020_2_17863_2 := by
+example (a : Act) : ¬ NotInfringes m2020_2_17863_2 a := by
   intro h
   refute
 /- 2021다216872-1 목표 `NoGeneralFairUse w` -/
 @[simp] def m2021_1_216872_1 : World :=
   { World.base with
     governedByLawBeforeFairUseClause := True }
-/- 2021다303134-1 목표 `Uses w ∧ Facilitates w` -/
+/- 2021다303134-1 목표 `Uses w .reproduction ∧ Facilitates w` -/
 @[simp] def m2021_1_303134_1 : World :=
   { World.base with
     usersBoughtOnlyKeys := True
     usersDownloadedProgram := True
     soldProductKeys := True }
-example : ¬ NotInfringes m2021_1_303134_1 := by
+example (a : Act) : ¬ NotInfringes m2021_1_303134_1 a := by
   intro h
   refute
 /- 2021도10903-1 목표 `AidingByLink w` -/
@@ -854,7 +854,7 @@ example : ¬ NotInfringes m2021_1_303134_1 := by
 example : ¬ NotAidingByLink m2021_2_10903_1 := by
   intro h
   refute
-/- 2023다290386-1 목표 `Infringes w ∧ RecordExemptionInapplicable w` -/
+/- 2023다290386-1 목표 `Infringes w .performance ∧ RecordExemptionInapplicable w` -/
 @[simp] def m2023_1_290386_1 : World :=
   { World.base with
     actDate := some 20140401
@@ -863,10 +863,10 @@ example : ¬ NotAidingByLink m2021_2_10903_1 := by
     playedMusicInStore := True
     holderLicense := False
     workUndisputed := True }
-example : ¬ NotInfringes m2023_1_290386_1 := by
+example (a : Act) : ¬ NotInfringes m2023_1_290386_1 a := by
   intro h
   refute
-/- 2023다300443-1 목표 `Infringes w ∧ RecordExemptionInapplicable w` -/
+/- 2023다300443-1 목표 `Infringes w .performance ∧ RecordExemptionInapplicable w` -/
 @[simp] def m2023_1_300443_1 : World :=
   { World.base with
     actDate := some 20130101
@@ -875,15 +875,15 @@ example : ¬ NotInfringes m2023_1_290386_1 := by
     playedMusicInStore := True
     holderLicense := False
     workUndisputed := True }
-example : ¬ NotInfringes m2023_1_300443_1 := by
+example (a : Act) : ¬ NotInfringes m2023_1_300443_1 a := by
   intro h
   refute
-/- 99다10813-1 목표 `NotInfringes w` -/
+/- 99다10813-1 목표 `∀ a, NotInfringes w a` -/
 @[simp] def m99_1_10813_1 : World :=
   { World.base with
     sharedPartsCommonplace := True
     distinctivePartsDiffer := True }
-example : ¬ Infringes m99_1_10813_1 := by
+example (a : Act) : ¬ Infringes m99_1_10813_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
     | (cases hp <;> kill; done)
@@ -955,15 +955,15 @@ theorem add_8 : ReproductionRightNotInfringed m2016_1_20916_1_add := by
     copiedAndDistributed := True
     workUndisputed := True
     holderUndisputed := True }
-theorem add_9 : Infringes m2009_1_4343_4_add := by
-  exact ⟨.undisputed (by simp), .undisputed (by simp), .copyDistribute (by simp), .noLicense (by simp [World.base])⟩
+theorem add_9 : Infringes m2009_1_4343_4_add .reproduction := by
+  exact ⟨.undisputed (by simp), .undisputed (by simp), .copied (by simp), .noLicense (by simp [World.base])⟩
 /- 2015다1017-1: workUndisputed := True, holderUndisputed := True [s16], ramCopyMadeByRunning := True [s34] -/
 @[simp] def m2015_1_1017_1_add : World :=
   { m2015_1_1017_1 with
     workUndisputed := True
     holderUndisputed := True
     ramCopyMadeByRunning := True }
-theorem add_10 : Infringes m2015_1_1017_1_add := by
+theorem add_10 : Infringes m2015_1_1017_1_add .reproduction := by
   exact ⟨.undisputed (by simp), .undisputed (by simp), .temporaryRam (by simp), .noLicense (by simp [World.base])⟩
 /- 2015다1017-2: workUndisputed := True, holderUndisputed := True [s16], ramCopyMadeByRunning := True [s34] -/
 @[simp] def m2015_1_1017_2_add : World :=
@@ -971,7 +971,7 @@ theorem add_10 : Infringes m2015_1_1017_1_add := by
     workUndisputed := True
     holderUndisputed := True
     ramCopyMadeByRunning := True }
-theorem add_11 : Infringes m2015_1_1017_2_add := by
+theorem add_11 : Infringes m2015_1_1017_2_add .reproduction := by
   exact ⟨.undisputed (by simp), .undisputed (by simp), .temporaryRam (by simp), .noLicense (by simp [World.base])⟩
 /- 2016다271608-2: workUndisputed := True, holderUndisputed := True, postedOnline := True [s9] -/
 @[simp] def m2016_1_271608_2_add : World :=
@@ -979,7 +979,7 @@ theorem add_11 : Infringes m2015_1_1017_2_add := by
     workUndisputed := True
     holderUndisputed := True
     postedOnline := True }
-theorem add_12 : Infringes m2016_1_271608_2_add := by
+theorem add_12 : Infringes m2016_1_271608_2_add .interactiveTransmission := by
   exact ⟨.undisputed (by simp), .undisputed (by simp), .posted (by simp), .noLicense (by simp [World.base])⟩
 
 /-! ## 3. 시점 조건이 없는 규칙 -/
@@ -987,7 +987,7 @@ theorem add_12 : Infringes m2016_1_271608_2_add := by
 /-- 2010년 행위. 일시적 복제가 복제 정의에 들어간 2012. 3. 15. 전. -/
 theorem time_ram : Infringes { World.base with
     actDate := some 20100101, workUndisputed := True, holderUndisputed := True,
-    ramCopyMadeByRunning := True, copiesExceedLicensedMaximum := True, licenseSilentOnExcess := True } :=
+    ramCopyMadeByRunning := True, copiesExceedLicensedMaximum := True, licenseSilentOnExcess := True } .reproduction :=
   ⟨.undisputed trivial, .undisputed trivial, .temporaryRam trivial, .beyondCount trivial trivial trivial⟩
 /-- 2010년. 편집저작물 작성권 유보 추정이 없어진 2007. 6. 29. 뒤. -/
 theorem time_compilation : CompilationRightNotInfringed { World.base with actDate := some 20100101, claimsCompilationRight := True } :=

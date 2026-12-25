@@ -28,34 +28,35 @@ macro "no_path" : tactic => `(tactic| (
   | expiredAbroad d h _ _ => simp_all [World.base]))
 
 /-- 2023다290386 + 복제 법리(2015다1017)의 두 전제. -/
-theorem terms_290386 : ¬ NotInfringes
-    { store 20140401 with copyMadeWithHolderPermission := True, usedBeyondUseTerms := True } := by no_path
+theorem terms_290386 (a : Act) : ¬ NotInfringes
+    { store 20140401 with copyMadeWithHolderPermission := True, usedBeyondUseTerms := True } a := by no_path
 
-theorem terms_300443 : ¬ NotInfringes
-    { store 20130101 with copyMadeWithHolderPermission := True, usedBeyondUseTerms := True } := by no_path
+theorem terms_300443 (a : Act) : ¬ NotInfringes
+    { store 20130101 with copyMadeWithHolderPermission := True, usedBeyondUseTerms := True } a := by no_path
 
 /-- 일시적 복제의 면책(제35조의2). -/
-theorem temporary : ¬ NotInfringes
+theorem temporary (a : Act) : ¬ NotInfringes
     { store 20140401 with ramCopyInNormalRun := True, ramCopyHasOwnEconomicValue := False,
-                          copyMadeWithHolderPermission := True } := by no_path
+                          copyMadeWithHolderPermission := True } a := by no_path
 
 /-- 편집저작물 작성권의 양도 추정 제외(구법 제41조 제2항). -/
-theorem compilation : ¬ NotInfringes
-    { store 20140401 with claimsCompilationRight := True, compilationRightTransferred := False } := by no_path
+theorem compilation (a : Act) : ¬ NotInfringes
+    { store 20140401 with claimsCompilationRight := True, compilationRightTransferred := False } a := by no_path
 
 /-- 공연 허락이 있으면, 동시사용자 수 초과 복제 전제를 더해도 '허락 없음'이 서지 않는다. -/
-theorem count : ¬ Infringes
+theorem count (a : Act) : ¬ Infringes
     { store 20140401 with holderLicense := True, copiesExceedLicensedMaximum := True,
-                          licenseSilentOnExcess := True } := by
+                          licenseSilentOnExcess := True } a := by
   intro h
   have h4 := h.2.2.2
   cases h4 <;> simp_all [World.base]
 
 /-- 음반제작자라는 사정만으로는 매장 재생 침해가 서지 않는다. -/
-theorem producer : ¬ Infringes
-    { store 20140401 with managedByClaimant := False, claimantProducedRecording := True } := by
+theorem producer (a : Act) : ¬ Infringes
+    { store 20140401 with managedByClaimant := False, claimantProducedRecording := True } a := by
   intro h
   have h2 := h.2.1
-  cases h2 <;> simp_all [World.base]
+  have h3 := h.2.2.1
+  cases h2 <;> cases h3 <;> simp_all [World.base]
 
 end VJK.Copyright.Ledger

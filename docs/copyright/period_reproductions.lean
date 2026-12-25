@@ -6,7 +6,7 @@ import VerifiedJudgeKr.Copyright.Rules
 namespace VJK.Copyright.Ledger
 
 /-- L1: '일시적 복제'가 복제에 든 것은 2012. 3. 15.부터다. -/
-example : Infringes { World.base with actDate := some 20100101, workUndisputed := True, holderUndisputed := True, ramCopyMadeByRunning := True } :=
+example : Infringes { World.base with actDate := some 20100101, workUndisputed := True, holderUndisputed := True, ramCopyMadeByRunning := True } .reproduction :=
   ⟨.undisputed (by simp [World.base]), .undisputed (by simp [World.base]),
     .temporaryRam (by simp [World.base]), .noLicense (by simp [World.base])⟩
 
