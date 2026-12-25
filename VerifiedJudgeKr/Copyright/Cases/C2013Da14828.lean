@@ -36,7 +36,7 @@ structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "두 부분의 가락은 현저히 유사하고, 리듬도 유사하다" -/
   a5 : w.similarityShownForReliance
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w .reproduction := by
   exact .noWork (.copiedAndCommonplace ha.a2 ha.a5 ha.a4 ha.a3 ha.a1)
 
 #assert_no_extra_axioms holding

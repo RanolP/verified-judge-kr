@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : ¬ w.holderLicense
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Uses w ∧ Unpermitted w := by
+theorem partial_holding (w : World) (hf : Findings w) : Uses w .performance ∧ Unpermitted w .performance := by
   exact ⟨.shopScreening hf.f1, .noLicense hf.f2⟩
 
 #assert_no_extra_axioms partial_holding

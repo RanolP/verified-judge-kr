@@ -182,14 +182,21 @@
    ],
    "model": "partsInEarlierWorks := True\nsimilarityShownForReliance := True\naccessOpportunity := True\nnegligibleAddedExpression := True\nrestCommonplace := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .reproduction",
    "proof": "exact .noWork (.copiedAndCommonplace ha.a2 ha.a5 ha.a4 ha.a3 ha.a1)",
    "doctrines_used": [
     "prior_copy",
     "reliance_presumption"
    ],
    "note": "의거관계(접근가능성과 유사성)와 새로운 창작성 없음까지 요건으로 둔다. 주문은 원심 심리미진 파기환송이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s19",
+    "quote": "원고의 복제권 등의 효력"
+   }
   }
  ]
 }

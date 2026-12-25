@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : ¬ w.holderLicense
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Uses w ∧ Unpermitted w := by
+theorem partial_holding (w : World) (hf : Findings w) : Uses w .interactiveTransmission ∧ Unpermitted w .interactiveTransmission := by
   exact ⟨.posted hf.f1, .noLicense hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
@@ -74,7 +74,7 @@ structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "기술적·경제적으로 관리·통제할 수 있었다고 보기도 어렵다" -/
   a1 : ¬ w.manageControlFeasible
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .hosting := by
   exact .noUseNoDuty (.hostOnly hf.f1) (.unspecifiedAndUncontrollable hf.f2 ha.a1)
 
 #assert_no_extra_axioms holding

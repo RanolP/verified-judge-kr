@@ -110,13 +110,21 @@
    ],
    "model": "sharedPartsCommonplace := True\ndistinctivePartsDiffer := True",
    "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)",
+   "goal": "NotInfringes w .reproduction ∧ NotInfringes w .derivativeWork",
+   "proof": "exact ⟨.notSimilar (.onlyCommonShared ha.a1 ha.a2), .notSimilar (.onlyCommonShared ha.a1 ha.a2)⟩",
    "doctrines_used": [
     "compare_creative_only"
    ],
    "note": "원심의 \"아이디어의 영역\", \"창작성을 인정하기 어렵\"다는 판단은 받지 않았다. 사실 없이 평가 전제 둘에 기댄 증명이라 검토가 필요하다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "derivativeWork"
+    ],
+    "src": "s10",
+    "quote": "복제권, 2차적저작물 작성권"
+   }
   }
  ]
 }

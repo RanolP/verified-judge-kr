@@ -30,8 +30,8 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "주어와 술어의 선택, 문장의 완결성 및 구체적인 내용이 서로 달라" -/
   a2 : w.distinctivePartsDiffer
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
-  exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w .reproduction ∧ NotInfringes w .derivativeWork := by
+  exact ⟨.notSimilar (.onlyCommonShared ha.a1 ha.a2), .notSimilar (.onlyCommonShared ha.a1 ha.a2)⟩
 
 #assert_no_extra_axioms holding
 

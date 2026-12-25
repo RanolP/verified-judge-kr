@@ -321,7 +321,7 @@
    ],
    "model": "ramCopyMadeByRunning := True\ncopiesExceedLicensedMaximum := True\nlicenseSilentOnExcess := True\nramCopyHasIndependentValueHere := True\nholderUndisputed := True\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w ∧ TemporaryCopyExemptionInapplicable w",
+   "goal": "Infringes w .reproduction ∧ TemporaryCopyExemptionInapplicable w",
    "proof": "exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .temporaryRam hf.f1, .beyondCount hf.f1 hf.f2 hf.f3⟩, .independentValue ha.a1⟩",
    "doctrines_used": [
     "temp_copy_value"
@@ -329,7 +329,14 @@
    "note": "원고의 채무부존재확인 사건으로, 침해 여부만 말한다. 원고 소프트웨어가 최종사용자의 복제를 일으키는 구조(직접·간접)는 구별하지 않았다.",
    "same_case_doctrine": [
     "temp_copy_value"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s38",
+    "quote": "일시적 복제권을 침해"
+   }
   }
  ]
 }

@@ -2617,13 +2617,20 @@
    ],
    "model": "providedLinkOnly := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUse (.link hf.f1)",
    "doctrines_used": [
     "link_no_use"
    ],
    "note": "링크 행위의 직접침해(전송) 여부만 다룬 쟁점이다. 방조 책임은 -2에서 따로 판단한다. s63·s64는 확립된 판례로 적혀 있다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s133",
+    "quote": "링크를 이 사건 사이트에 게시"
+   }
   },
   {
    "id": "2017도19025-2",

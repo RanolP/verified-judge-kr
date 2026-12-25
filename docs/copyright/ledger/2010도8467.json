@@ -231,11 +231,19 @@
    "unproved_reason": "리습 파일의 창작성·실질적 유사성 판단이 필요하다. \"유사도가 매우 높\"다는 사정만으로 침해를 끌어내는 일반 법리가 판결문에 없다([s10]은 창작적 표현만 대비하라는 법리).",
    "doctrines_used": [],
    "partial": {
-    "goal": "Uses w",
-    "proof": "exact .copyDistribute hf.f1"
+    "goal": "Uses w .reproduction ∧ Uses w .distribution",
+    "proof": "exact ⟨.copied hf.f1, .distributed hf.f1⟩"
    },
    "same_case_doctrine": [],
-   "assessments": []
+   "assessments": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s14",
+    "quote": "리습 파일을 복제·배포"
+   }
   },
   {
    "id": "2010도8467-2",
@@ -288,10 +296,18 @@
    "unproved_reason": "사용 기능이 없어도 복제·배포가 침해라는 점은 부분 증명된다. 허락이 없었다는 사실이 판결문 문장에 따로 없고 다툼 없음으로도 적혀 있지 않다. 고소권(권리자) 문제는 별도 쟁점이다. 빠진 사실: 해당 복제·배포에 허락이 없었다는 사실 구절.",
    "doctrines_used": [],
    "partial": {
-    "goal": "Uses w",
-    "proof": "exact .copyDistribute hf.f1"
+    "goal": "Uses w .reproduction ∧ Uses w .distribution",
+    "proof": "exact ⟨.copied hf.f1, .distributed hf.f1⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s24",
+    "quote": "복제하여 이를 배포"
+   }
   },
   {
    "id": "2010도8467-4",

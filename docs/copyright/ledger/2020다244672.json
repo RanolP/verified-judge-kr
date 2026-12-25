@@ -163,11 +163,18 @@
    "unproved_reason": "다툼은 원심이 부정한 손해의 발생이다(s20). 원본을 보유해도 정당한 대가 상당의 손해가 생긴다는 점은 s19에 이 사건에 대한 \"볼 여지\"로만 적혀 있고 일반 법리가 아니어서 규칙으로 만들지 않았다.",
    "doctrines_used": [],
    "partial": {
-    "goal": "HasRight w ∧ Uses w",
-    "proof": "exact ⟨.phonogramProducer hf.f1 (Or.inl hf.f2), .downloaded hf.f2⟩"
+    "goal": "HasRight w .reproduction ∧ Uses w .reproduction",
+    "proof": "exact ⟨.phonogramProducer hf.f1 (Or.inl rfl), .downloaded hf.f2⟩"
    },
    "note": "partial은 음반제작자의 권리와 복제까지만 보인다. 손해 발생과 배상책임은 증명하지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s18",
+    "quote": "그의 음반을 복제"
+   }
   }
  ]
 }

@@ -322,7 +322,7 @@
    ],
    "model": "actDate := some 20140401\nmanagedByClaimant := True\nfixedOnlyForStoreService := True\nplayedMusicInStore := True\nholderLicense := False\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w ∧ RecordExemptionInapplicable w",
+   "goal": "Infringes w .performance ∧ RecordExemptionInapplicable w",
    "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService 20140401 ha.a2 hf.f2 (by decide)⟩",
    "doctrines_used": [
     "record_for_sale_meaning"
@@ -330,7 +330,14 @@
    "note": "제29조 제2항의 공연권 제한이 배척되는 것까지 보인다. 시중 판매 음원의 복제물이어도 고정 목적을 기준으로 한다(s36). 피고 본인의 책임 귀속은 다루지 않는다.",
    "same_case_doctrine": [
     "record_for_sale_meaning"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "performance"
+    ],
+    "src": "s45",
+    "quote": "원고의 공연권을 침해하는 행위"
+   }
   }
  ]
 }

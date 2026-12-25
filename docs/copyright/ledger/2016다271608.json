@@ -234,10 +234,18 @@
    "unproved_reason": "게시·무허락은 부분 증명된다. 동영상의 저작물성은 \"누군가의 노력으로 제작된 것임을 알 수 있\"다는 이유뿐이고 창작적 표현에 관한 사실이 없다. 빠진 사실: 동영상의 촬영·편집 내용.",
    "doctrines_used": [],
    "partial": {
-    "goal": "Uses w ∧ Unpermitted w",
+    "goal": "Uses w .interactiveTransmission ∧ Unpermitted w .interactiveTransmission",
     "proof": "exact ⟨.posted hf.f1, .noLicense hf.f2⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "interactiveTransmission"
+    ],
+    "src": "s8",
+    "quote": "(복제권, 전송권)"
+   }
   },
   {
    "id": "2016다271608-2",
@@ -274,14 +282,21 @@
    ],
    "model": "onlyHostedMemberPosts := True\ntakedownRequestUnspecific := True\nmanageControlFeasible := False",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .hosting",
    "proof": "exact .noUseNoDuty (.hostOnly hf.f1) (.unspecifiedAndUncontrollable hf.f2 ha.a1)",
    "doctrines_used": [
     "osp_specific_notice"
    ],
    "same_case_doctrine": [
     "osp_specific_notice"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "hosting"
+    ],
+    "src": "s9",
+    "quote": "피고 사이트에 개설된 카페에 업로드"
+   }
   }
  ]
 }

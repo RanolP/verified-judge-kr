@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.copiedAndDistributed
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Uses w := by
-  exact .copyDistribute hf.f1
+theorem partial_holding (w : World) (hf : Findings w) : Uses w .reproduction ∧ Uses w .distribution := by
+  exact ⟨.copied hf.f1, .distributed hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -93,8 +93,8 @@ structure Findings (w : World) : Prop where
   f1 : w.copiedAndDistributed
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Uses w := by
-  exact .copyDistribute hf.f1
+theorem partial_holding (w : World) (hf : Findings w) : Uses w .reproduction ∧ Uses w .distribution := by
+  exact ⟨.copied hf.f1, .distributed hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 

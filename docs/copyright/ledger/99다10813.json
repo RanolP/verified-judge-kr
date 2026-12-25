@@ -110,11 +110,15 @@
    ],
    "model": "sharedPartsCommonplace := True\ndistinctivePartsDiffer := True",
    "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)",
+   "goal": "∀ a, NotInfringes w a",
+   "proof": "exact fun _ => .notSimilar (.onlyCommonShared ha.a1 ha.a2)",
    "doctrines_used": [],
    "note": "두 판단 전제가 원심의 대비 판단이다. 의거는 추정되지만 유사성이 없어 침해가 아니다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

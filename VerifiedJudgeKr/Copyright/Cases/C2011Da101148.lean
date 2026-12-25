@@ -41,7 +41,7 @@ structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "이 사건 음악저작물의 저작권이 원저작권자인 원고에게 이전된 이상" -/
   a2 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .reproduction := by
   exact ⟨.undisputed ha.a2, .reverted hf.f2, .mediaProducts hf.f3, .trusteeLicenseEnded hf.f1 hf.f2 ha.a1⟩
 
 #assert_no_extra_axioms holding

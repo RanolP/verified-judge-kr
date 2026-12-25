@@ -202,7 +202,15 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "블록 모형과 캐릭터의 어느 표현이 같은지에 관한 사실이 없다. s10의 \"실질적 유사성이 인정된다\"는 결론이다. 빠진 사실: 블록 모형과 캐릭터에서 같은 표현.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "importation",
+     "distribution"
+    ],
+    "src": "s22",
+    "quote": "수입하여 국내에서 이를 다시 판매"
+   }
   },
   {
    "id": "2020도17863-2",
@@ -258,16 +266,28 @@
     }
    ],
    "model": "sellerLicensedOnlyAbroad := True\nsoldIntoKoreaDirectly := True\nimportedToDistribute := True\nholderLicense := False\nholderUndisputed := True\nworkUndisputed := True",
-   "status": "proved",
-   "goal": "UnlawfulAct w ∧ NotExhausted w",
-   "proof": "exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .importToDistribute hf.f3, .noLicense ha.a1⟩, .beyondTerritory hf.f1 hf.f2⟩",
+   "status": "unproved",
    "doctrines_used": [
     "exhaustion_direct_import"
    ],
    "note": "다툼의 핵심인 권리소진 부정은 사실(s23·s28)에서 나온다. 허락 없음과 다툼 없는 요건은 판단 전제다. 형사 사건이고 범의는 모델에 넣지 않아 위법행위까지만 보인다(약한 목표).",
    "same_case_doctrine": [
     "exhaustion_direct_import"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "importation",
+     "distribution"
+    ],
+    "src": "s31",
+    "quote": "수입하여 국내에 이를 다시 판매"
+   },
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "법원이 말한 행위는 수입과 국내 판매(배포)다(s31). 수입(간주침해)과 배포권 비소진은 서지만, 피고인의 국내 판매(s22 '국내에서 이를 다시 판매하였다')를 배포로 옮길 원자 사실이 World에 없어 배포의 침해는 서지 않는다.",
+   "partial": {
+    "goal": "UnlawfulAct w .importation ∧ NotExhausted w",
+    "proof": "exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .importToDistribute hf.f3, .noLicense ha.a1⟩, .beyondTerritory hf.f1 hf.f2⟩"
+   }
   }
  ]
 }

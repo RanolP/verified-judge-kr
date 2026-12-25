@@ -169,11 +169,18 @@
    "unproved_reason": "다툼은 제품키만 산 사람의 복제가 허락 범위 안인지(사용권 계약 해석, 라이선스 이전)이다. 제46조의 양도 제한(s10)만으로는 계약이 키 구입을 허락으로 보는지 정할 수 없고, s13의 \"사용권 계약에 따라 허용되지 않는다\"와 s15는 그 해석 자체다.",
    "doctrines_used": [],
    "partial": {
-    "goal": "Uses w ∧ Facilitates w",
+    "goal": "Uses w .reproduction ∧ Facilitates w",
     "proof": "exact ⟨.downloadedProgram hf.f2, .productKeySale hf.f3⟩"
    },
    "note": "partial은 복제와 제품키 판매에 의한 조장까지만 보인다. 허락 없음은 증명하지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s14",
+    "quote": "다운받아 복제하는 행위"
+   }
   }
  ]
 }

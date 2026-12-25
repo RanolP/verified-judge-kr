@@ -28,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "아이콘을 클릭하면 인터넷 링크와 유사하게 원심 판시 피해자가 제작한 모바일 웹페이지로 연결되는 방식으로 구동되는 사실" -/
   f1 : w.providedLinkOnly
 
-theorem holding (w : World) (hf : Findings w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) : NotInfringes w .link := by
   exact .noUse (.link hf.f1)
 
 #assert_no_extra_axioms holding

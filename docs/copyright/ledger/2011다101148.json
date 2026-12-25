@@ -345,7 +345,7 @@
    ],
    "model": "licenseOnlyFromTrustee := True\ntrustTerminated := True\nmadeIntoMediaProducts := True\ntrusteeLicenseSucceeded := False\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w",
+   "goal": "Infringes w .reproduction",
    "proof": "exact ⟨.undisputed ha.a2, .reverted hf.f2, .mediaProducts hf.f3, .trusteeLicenseEnded hf.f1 hf.f2 ha.a1⟩",
    "doctrines_used": [
     "trustee_license"
@@ -353,7 +353,14 @@
    "note": "원심 파기환송. 고의·과실과 손해액은 목표에 없다.",
    "same_case_doctrine": [
     "trustee_license"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s14",
+    "quote": "노래반주기와 노래반주기용 DVD 타이틀 제조에 이용하는 행위"
+   }
   },
   {
    "id": "2011다101148-2",
@@ -387,7 +394,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "인터넷 사이트상 이용이 1998. 5. 15.자 이용허락의 범위 밖인지가 다툼이다. 허락의 문언이나 범위에 관한 사실이 없다. 빠진 사실: 1998. 5. 15.자 이용허락의 문언과 허락 범위.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "interactiveTransmission"
+    ],
+    "src": "s22",
+    "quote": "피고 금영의 인터넷 사이트에 전송"
+   }
   },
   {
    "id": "2011다101148-4",
@@ -483,7 +497,15 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "싸이월드 운영자가 단순 매개자인지 직접 주체인지(및 고의·과실)가 다툼이다. \"자신의 이름으로 … 서비스를 제공하였다\"는 것이 곧 그 판단이고, 근거로 든 정보제공계약서의 조항이 적혀 있지 않다. 빠진 사실: 정보제공계약 조항, 싸이월드 운영자의 곡 선정·게시·과금 관여 내용.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "interactiveTransmission"
+    ],
+    "src": "s44",
+    "quote": "음악저작물 복제 및 전송 주체"
+   }
   }
  ]
 }

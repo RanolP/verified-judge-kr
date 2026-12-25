@@ -169,15 +169,19 @@
    ],
    "model": "jointIntentOneWork := True\nbothContributedExpression := True\ncontributionsInseparable := True",
    "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .jointAuthor (.jointCreation hf.f1 ha.a1 ha.a2)",
+   "goal": "∀ a, NotInfringes w a",
+   "proof": "exact fun _ => .jointAuthor (.jointCreation hf.f1 ha.a1 ha.a2)",
    "doctrines_used": [
     "joint_author_use"
    ],
    "note": "원심의 무죄 판단 유지.",
    "same_case_doctrine": [
     "joint_author_use"
-   ]
+   ],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

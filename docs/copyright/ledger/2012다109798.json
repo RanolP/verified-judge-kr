@@ -340,12 +340,19 @@
    ],
    "model": "licenseOnlyFromTrustee := True\ntrustTerminated := True\nmadeIntoMediaProducts := True\ntrusteeLicenseSucceeded := False\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w",
+   "goal": "Infringes w .reproduction",
    "proof": "exact ⟨.undisputed ha.a2, .reverted hf.f2, .mediaProducts hf.f3, .trusteeLicenseEnded hf.f1 hf.f2 ha.a1⟩",
    "doctrines_used": [
     "trustee_license"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s14",
+    "quote": "노래반주기와 노래반주기용 DVD 타이틀 제조에 이용하는 행위"
+   }
   },
   {
    "id": "2012다109798-2",
@@ -362,7 +369,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "녹음파일 저장의 복제 주체가 이용자인지 업체인지다. \"이용자의 복제행위에 의한 것\"이 곧 결론이고 주체를 가리는 일반 법리가 판결문에 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s18",
+    "quote": "이용자의 복제행위"
+   }
   },
   {
    "id": "2012다109798-3",
@@ -379,7 +393,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "서버 저장·다운로드 서비스가 이용자의 사적 복제를 돕는 서버 제공에 불과한지다. [s22]의 사정(관리권한 없음, 영리, 불특정 다수)을 종합한 판단이고, 업체를 복제 주체로 보는 일반 요건이 규칙에 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s22",
+    "quote": "녹음파일의 복제"
+   }
   },
   {
    "id": "2012다109798-4",
@@ -430,7 +451,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "서비스 운영 주체가 누구인지가 다툼이다. \"운영한 것은 피고 3 회사\"라는 것이 곧 그 판단이고 근거 사실이 적혀 있지 않다. 빠진 사실: 서비스를 누가 기획·관리하고 수익을 얻었는지.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

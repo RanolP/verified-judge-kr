@@ -30,8 +30,8 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이야기의 구성이나 인물의 심리묘사 등도 보다 치밀하고" -/
   a2 : w.distinctivePartsDiffer
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
-  exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)
+theorem holding (w : World) (ha : Assessments w) : ∀ a, NotInfringes w a := by
+  exact fun _ => .notSimilar (.onlyCommonShared ha.a1 ha.a2)
 
 #assert_no_extra_axioms holding
 

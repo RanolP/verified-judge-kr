@@ -174,10 +174,17 @@
    "unproved_reason": "번역 자막을 넣은 DVD가 2차적저작물인지(새로운 창작성)가 다툼이다. 원심의 \"새로운 창작성을 부가하는 것\"이 곧 그 판단이고, 번역 자막 삽입이면 창작성이 있다는 일반 법리가 판결문에 없다. 공연·무허락은 부분 증명.",
    "doctrines_used": [],
    "partial": {
-    "goal": "Uses w ∧ Unpermitted w",
+    "goal": "Uses w .performance ∧ Unpermitted w .performance",
     "proof": "exact ⟨.shopScreening hf.f1, .noLicense hf.f2⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "performance"
+    ],
+    "src": "s18",
+    "quote": "손님들에게 공연하여"
+   }
   }
  ]
 }

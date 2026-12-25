@@ -98,12 +98,19 @@
    ],
    "model": "providedLinkOnly := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUse (.link hf.f1)",
    "doctrines_used": [
     "link_no_use"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s9",
+    "quote": "인터넷 링크와 유사하게"
+   }
   }
  ]
 }

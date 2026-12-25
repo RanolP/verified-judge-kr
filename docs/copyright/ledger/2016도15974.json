@@ -156,7 +156,7 @@
    ],
    "model": "madeSculptureFromDrawing := True\nholderLicense := False\nworkUndisputed := True\nholderUndisputed := True",
    "status": "proved",
-   "goal": "UnlawfulAct w",
+   "goal": "UnlawfulAct w .reproduction",
    "proof": "exact ⟨.undisputed ha.a1, .undisputed ha.a2, .sculpture hf.f1, .noLicense hf.f2⟩",
    "doctrines_used": [
     "sculpture_copy"
@@ -164,7 +164,14 @@
    "note": " 형사 사건이고 범의는 모델에 넣지 않아 위법행위까지만 보인다(약한 목표).",
    "same_case_doctrine": [
     "sculpture_copy"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s12",
+    "quote": "이 사건 조형물을 제작"
+   }
   }
  ]
 }

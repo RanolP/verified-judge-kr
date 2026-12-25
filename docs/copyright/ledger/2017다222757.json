@@ -123,13 +123,20 @@
    ],
    "model": "providedLinkOnly := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "NotInfringes w .link",
    "proof": "exact .noUse (.link hf.f1)",
    "doctrines_used": [
     "link_no_use"
    ],
    "note": "직접 침해(전송)만 부정한 판단이다. 방조책임은 판단하지 않았고, 이후 2017도19025 전원합의체가 링크 방조를 인정할 수 있다고 하였다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s10",
+    "quote": "링크를 게재"
+   }
   }
  ]
 }

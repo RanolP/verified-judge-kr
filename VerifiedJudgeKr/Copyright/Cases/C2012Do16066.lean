@@ -37,8 +37,8 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "분리하여 이용할 수 없는 단일한 저작물이 된 점" -/
   a2 : w.contributionsInseparable
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
-  exact .jointAuthor (.jointCreation hf.f1 ha.a1 ha.a2)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ a, NotInfringes w a := by
+  exact fun _ => .jointAuthor (.jointCreation hf.f1 ha.a1 ha.a2)
 
 #assert_no_extra_axioms holding
 

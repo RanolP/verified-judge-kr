@@ -43,7 +43,7 @@ structure Assessments (w : World) : Prop where
   /-- [s43] 원문: "시중에 판매할 목적이 아니라 매장 배경음악으로 재생하여 공연하려는 자에게 웹캐스팅 방식으로 제공할 목적" -/
   a2 : w.fixedOnlyForStoreService
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ RecordExemptionInapplicable w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .performance ∧ RecordExemptionInapplicable w := by
   exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService 20130101 ha.a2 hf.f2 (by decide)⟩
 
 #assert_no_extra_axioms holding

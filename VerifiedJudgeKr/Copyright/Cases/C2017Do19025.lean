@@ -28,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s133] 원문: "링크를 이 사건 사이트에 게시하였다" -/
   f1 : w.providedLinkOnly
 
-theorem holding (w : World) (hf : Findings w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) : NotInfringes w .link := by
   exact .noUse (.link hf.f1)
 
 #assert_no_extra_axioms holding

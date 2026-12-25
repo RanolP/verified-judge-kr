@@ -258,10 +258,18 @@
    "unproved_reason": "캐릭터의 창작성이 다툼이다. \"흔히 볼 수 있는 실제 토끼의 모습과는 구별되는 독특한 형상\"과 \"다른 저작자의 기존 작품과 구별할 수 있는 정도\"는 창작성 판단 그 자체다. 모양([s10])에서 창작성을 끌어내는 규칙이 없다. 수입·무허락은 부분 증명.",
    "doctrines_used": [],
    "partial": {
-    "goal": "Uses w ∧ Unpermitted w",
+    "goal": "Uses w .importation ∧ Unpermitted w .importation",
     "proof": "exact ⟨.importToDistribute hf.f1, .noLicense hf.f2⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "importation",
+     "distribution"
+    ],
+    "src": "s13",
+    "quote": "무단으로 수입하여 국내에서 판매하는 행위"
+   }
   }
  ]
 }
