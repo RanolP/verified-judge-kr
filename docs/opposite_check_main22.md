@@ -4,8 +4,8 @@
 
 ## 요약
 
-법원과 반대되는 결론이 대장 전제에서 증명된 쟁점: **9건** (nts55 6, pit98 1, pit96 1, gift45 1). 이 밖에 (라) 2건(gift44), (마) 1건(pit_onehouse), 사건 없이 world로만 보인 갈래 충돌 3건(acq10 2, tort766 1).
-처음 확인한 것은 nts55다. pit98은 알려진 공백의 새 재현, pit96·gift45는 대장에 `rule_conflict`로 있던 것의 재현이다. (다) 대장 전제가 틀린 것으로 판정한 건은 없다(대장 전제의 정확성은 따로 검토하지 않았다).
+법원과 반대되는 결론이 대장 전제에서 증명된 쟁점: **13건** (nts55 6, gift45 3, lease3 2, pit98 1, pit96 1). 이 밖에 (라) 5건(gift44 2, gift45 3), (마) 1건(pit_onehouse), 사건 없이 world로만 보인 갈래 충돌 3건(acq10 2, tort766 1).
+처음 확인한 것은 nts55(6건)다. 나머지 7건은 대장·노트에 이미 적힌 공백이나 충돌의 재현이다: pit98 1, gift45 `rule_gap` 2, lease3 `rule_gap` 2, pit96·gift45 `rule_conflict` 각 1. (다) 대장 전제가 틀린 것으로 판정한 건은 없다(대장 전제의 정확성은 따로 검토하지 않았다).
 
 | 영역 | 갈래 | 시험한 갈래 | 시험한 쟁점 | 시도 목표 | 걸린 목표 | 대조군 | 반대 증명 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -17,34 +17,35 @@
 | dui44 | 32 | 30 | 79 | 638 | 76 | 24/48 | 0 |
 | tort766 | 17 | 13 | 200 | 736 | 2 | 47/104 | 0 (+월드 증인 1) |
 | wage36 | 18 | 18 | 71 | 420 | 19 | 34/36 | 0 |
-| lease3 | 24 | 23 | 142 | 831 | 84 | 28/51 | 0 |
+| lease3 | 24 | 23 | 142 | 831 | 84 | 28/51 | 2 (나) |
 | traffic3 | 26 | 23 | 61 | 298 | 0 | 25/38 | 0 |
 | metro13 | 38 | 37 | 106 | 395 | 8 | 21/40 | 0 |
 | lux13 | 77 | 60 | 39 | 154 | 0 | 10/18 | 0 |
 | farm69 | 28 | 28 | 32 | 95 | 0 | 4/19 | 0 |
 | pit_onehouse | 43 | 42 | 110 | 872 | 10 | 20/68 | 0 (+마 1) |
 | nts39 | 43 | 41 | 113 | 307 | 0 | 23/79 | 0 |
-| gift45 | 18 | 18 | 120 | 638 | 79 | 49/64 | 1 (마) |
+| gift45 | 18 | 18 | 120 | 638 | 79 | 49/64 | 3 (나 2, 판례 충돌 1; +라 3) |
 | acq10 | 43 | 29 | 55 | 1035 | 4 | 21/22 | 0 (+월드 증인 2) |
 | pit96 | 58 | 57 | 132 | 516 | 6 | 18/41 | 1 (가) |
 | inh60 | 21 | 18 | 152 | 354 | 4 | 8/41 | 0 |
 | inh13 | 31 | 21 | 43 | 246 | 2 | 21/24 | 0 |
 | gift35 | 34 | 26 | 23 | 98 | 0 | 10/18 | 0 |
 | gift44 | 27 | 13 | 12 | 29 | 2 | 11/11 | 0 (+라 2) |
-| 합계 | 774 | 636 | 1729 | 9340 | 321 | 439/827 | 9 |
+| 합계 | 774 | 636 | 1729 | 9340 | 321 | 439/827 | 13 |
 
 ### 사람이 정할 것
 
 1. nts55: 부정 결론이 예외를 빼지 않는 설계(`Rules.lean` 주석)를 유지할지. `Unlawful`은 결론 술어라 법원과 반대 결론이 증명된다.
-2. 본문 요건만 결론 목표로 두는 설계(gift44 `Presumed44`, tort766 `Lapsed`, 그 밖에 "읽기만"으로 적은 것들)를 결론으로 셀지.
+2. 본문 요건만 결론 목표로 두는 설계(gift44 `Presumed44`, tort766 `Lapsed`, gift45 `Deemed`(2011두181, 89누7443, 90누1441), 그 밖에 "읽기만"으로 적은 것들)를 결론으로 셀지.
 3. gift45 86누486: 그 판결과 뒤의 판례 가운데 어느 쪽을 따를지. 근거: 86누486은 회원명부 등재에 적용했고, 규칙은 86누341·88누2755(등기등을 요하는 재산에 계약상 장부 채권 불포함)를 따른다.
 
 ## 방법
 
 1. **자동 탐색**: 대장 쟁점마다 그 사건의 `Findings`·`Assessments`를 전제로, `rules.json`의 **다른 결론 목표 전부**를 아래 전술 `opp`(백트래킹 증명 탐색)로 시도했다. 법원 결론이 없는 쟁점은 뺐다. 판례 모듈만 `lake build`하고 시험 파일은 `lake env lean`으로 돌렸다.
 2. **대조군**: 같은 전술로 이미 증명된 목표를 다시 찾게 했다. **827건 중 439건(53%)** 만 찾았다. "안 걸림"은 규칙이 맞다는 증거가 아니다. "시도한 방법으로는 안 나왔다"는 뜻이다.
-3. **손 시험**: 걸린 것과 규칙 정의를 읽고 후보를 손으로 증명했다.
-4. **갈래**: 결론 술어에서 닿는 `Rules.lean`의 Prop 정의·생성자를 하나씩 셌다. "시험한" 갈래는 대장의 `holding`/`partial_holding` 증명항이나 타입이 직접 쓰는 것이다. 정의 안의 `∨`·`match` 갈래는 따로 세지 않았고, `simp`로 펼쳐 쓴 정의는 못 한 쪽으로 잡혔을 수 있다.
+3. **부분 증명 재탐색**: 미증명 쟁점 중 `partial_holding`이 있는 것은 그것을 전제에 더해 같은 전술을 다시 돌렸다. lease3 2016다248431의 `Opposable`처럼 1번에서 안 나온 것이 나왔다. 표의 "시도 목표"·"걸린 목표"는 1번만 센 값이다.
+4. **손 시험**: 걸린 것과 규칙 정의를 읽고 후보를 손으로 증명했다.
+5. **갈래**: 결론 술어에서 닿는 `Rules.lean`의 Prop 정의·생성자를 하나씩 셌다. "시험한" 갈래는 대장의 `holding`/`partial_holding` 증명항이나 타입이 직접 쓰는 것이다. 정의 안의 `∨`·`match` 갈래는 따로 세지 않았고, `simp`로 펼쳐 쓴 정의는 못 한 쪽으로 잡혔을 수 있다.
 
 기존의 반대 결론 시험 기록: `rules_notes.md`·`ledger_gaps.txt`·`review_notes.md`를 키워드로 검색했고, 영역 전체를 반대 방향으로 시험한 기록은 찾지 못했다. 대장의 `rule_conflict`(22개 영역에 6쟁점)는 "이미 알려짐"으로 표시했다.
 
@@ -95,7 +96,7 @@
 - 고칠 방향: `NotExhausted`(또는 `Unlawful`)에 `¬ Excused w`를 요구한다.
 - 기댄 증명: `unlawful_of_notExhausted`를 쓰는 증명 10건 + 부분 증명 1건(이 영역에서 `Unlawful`을 말하는 증명 15 + 부분 3).
 
-같은 꼴이 `ClaimLate`(`extended`를 빼지 않음), `SuitLate`(`corrected`를 빼지 않음)에도 있다. 대장 전제로는 재현하지 못했다(2011두25005는 `SuitStartU`에 필요한 사실이 없다).
+`ClaimLate`(`extended`를 빼지 않음), `SuitLate`(`corrected`를 빼지 않음)도 같은 꼴로 보인다. 읽기만 한 것이고 Lean으로 재현을 시도하지 않았다.
 그 밖의 걸림 `ExhaustOk w`(2001두3525, 2023두39939)는 (마): 지방세 임의전치이고 법원의 각하 사유는 전심이 아니다.
 
 #### 재현: nts55 (6쟁점)
@@ -262,10 +263,48 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 
 못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `ProvisoOn`
 
-걸림 84건은 (마)로 읽었다.
+**반대 증명 2건, 원인 (나). 이미 알려진 공백의 새 재현.** 규칙 `Opposable`·`OppDefeated`(`VerifiedJudgeKr/Civil/Lease/Rules.lean`).
+법원은 낙찰자에게 대항력을 주장하는 것이 신의칙(2000다24078-2는 금반언 포함)에 어긋난다고 했으나, `OppDefeated`(`Sham`·`NoTitle`·`NoNoticeBefore`·`OppLost`)에 이 사유가 없고 `Opposable`은 `OppDefeated`를 빼지 않아 `Opposable w`가 나온다.
+- 판결: 2000다24078은 원문을 확인했다(배당요구 뒤 임대차 존속을 주장하는 것은 허용되지 않는다). 2016다248431은 대장의 인용(s26)과 `unproved_reason`을 따랐고 원문을 다시 읽지 않았다.
+- 조문: 신의칙은 민법의 일반 원칙에서 온 법리다. 당시 주택임대차보호법·민법 조문은 확인하지 않았다.
+- 알려짐: `ledger_gaps.txt`와 대장 `rule_gap`. `ledger_gaps.txt`는 2000다24078-2 항목에서 `rules_notes.md`에 이미 적힌 공백이라고 한다.
+- 고칠 방향: `OppDefeated`에 신의칙 판단 항목을 더하고, 결론에 쓰는 `Opposable`은 그 부정을 요구한다. `Opposable`을 말하는 증명 9건.
+
+그 밖의 걸림은 (마)로 읽었다.
 - 적법 사건의 `¬ Priority w`: 상대방이 양수인이면 `Priority`의 상대방 유형이 아니라 참이 된다(2021다251929에서 확인. 다른 사건은 개별 확인 안 함).
 - 위법 사건의 `LeaseCovered`/`Perfected`/`SmallTenant`: 요건 하나다.
-`Opposable`·`Priority`·`SmallPriority`는 `*Defeated`를 빼지 않는다(읽기만). 법인 임차인 사건(2003다2918, 2023다226866, 2024다215542)은 `LeaseCovered`까지만 걸렸고 `Opposable`은 나오지 않았다.
+`Priority`·`SmallPriority`도 `*Defeated`를 빼지 않는다(읽기만). 법인 임차인 사건(2003다2918, 2023다226866, 2024다215542)은 `LeaseCovered`까지만 걸렸고 `Opposable`은 나오지 않았다.
+
+#### 재현: lease3 2000다24078-2, 2016다248431
+
+`lease3.lean`:
+
+```lean
+import VerifiedJudgeKr.Civil.Lease.Cases.C2000Da24078
+import VerifiedJudgeKr.Civil.Lease.Cases.C2016Da248431
+open VJK.Civil.Lease
+
+/- 2000다24078 쟁점 2. 법원: 낙찰자에게 대항력을 행사할 수 없다(신의칙·금반언). 대장 전제에서 Opposable w 가 나온다. -/
+theorem opp_2000Da24078_2 (w : World) (hf : Cases.C2000Da24078.I2.Findings w) : Opposable w := by
+  obtain ⟨x, y, hx, hy, hxd, hyd⟩ := hf.f3
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, 19950817, by simp [refDate, hf.f7, hf.f8],
+    19950803, by decide, x, y, hx, hy, hxd, hyd⟩
+
+/- 2016다248431. 법원: 대항력 주장은 신의칙에 반한다. 대장 전제에서 Opposable w 가 나온다. -/
+theorem opp_2016Da248431 (w : World) (hf : Cases.C2016Da248431.I1.Findings w) : Opposable w := by
+  have h := Cases.C2016Da248431.I1.partial_holding w hf
+  exact ⟨h.1, 20120601, by simp [refDate, hf.f7, hf.f9], h.2⟩
+
+#print axioms opp_2000Da24078_2
+#print axioms opp_2016Da248431
+```
+
+명령 `lake env lean lease3.lean` 의 출력 원문:
+
+```
+'opp_2000Da24078_2' depends on axioms: [propext]
+'opp_2016Da248431' depends on axioms: [propext, Quot.sound]
+```
 
 ### traffic3
 
@@ -361,12 +400,82 @@ theorem opp_2007Nu12851 (w : World) (hf : Cases.C2007Nu12851.I2.Findings w) : ¬
 
 못 한 갈래(없음): —
 
-**반대 증명 1건(86누486), 원인 (마)/판례 충돌. 이미 알려짐(대장 `rule_conflict`).** 규칙 `Target`(`VerifiedJudgeKr/Gift/NomineeTrust/Rules.lean`).
-법원은 골프회원권의 회원명부 등재에 증여의제를 적용했으나, 규칙은 뒤의 판례(86누341, 88누2755)를 따라 계약상 장부 채권을 대상에서 빼므로 `¬ Deemed w`가 나온다.
-- 판결 원문: 회원명부에 부사장 명의로 등재한 이상 적용이 배제될 수 없다고 했다. 86누341·88누2755 원문은 읽지 않았다.
-- 조문: 구 상속세법 제32조의2는 확인 못 함(legalize-kr에 구 상속세법이 없다는 handoff 기록을 따름).
-- 고칠 방향: 사람이 어느 판례를 따를지 정한다. 규칙 `Target`을 쓰는 증명 25건 + 부분 30건.
-그 밖의 걸림: 증여의제 사건의 `¬ Neglect`(다른 유형), 비의제 사건의 `Recorded`·`NewTrust`(요건 하나)는 (마).
+**반대 증명 3건.** 규칙 `Target`·`Deemed`(`VerifiedJudgeKr/Gift/NomineeTrust/Rules.lean`). 셋 다 **이미 알려짐**(대장 `rule_conflict`·`rule_gap`, `ledger_gaps.txt`).
+
+1. 86누486, 원인 판례 충돌. 법원은 골프회원권의 회원명부 등재에 증여의제를 적용했으나, 규칙은 뒤의 판례(86누341, 88누2755)를 따라 계약상 장부 채권을 대상에서 빼므로 `¬ Deemed w`가 나온다.
+   - 판결 원문: 회원명부에 부사장 명의로 등재한 이상 적용이 배제될 수 없다고 했다. 86누341·88누2755 원문은 읽지 않았다.
+   - 조문: 구 상속세법 제32조의2는 확인 못 함(legalize-kr에 구 상속세법이 없다는 handoff 기록을 따름).
+   - 고칠 방향: 사람이 어느 판례를 따를지 정한다. `Target`을 쓰는 증명 25건 + 부분 30건.
+2. 88누3925, 원인 (나). 법원은 명의자에게 소유권을 행사할 기회가 전혀 없었던 연속 등기에는 적용하지 않는다고 했다. 이 배제 사유가 없어 `Deemed w`가 나온다.
+   - 조문: 당시 구 상속세법은 확인 못 함. 판결은 입법취지에서 끌어낸 법리로 설시한다.
+3. 2019두36971-3, 원인 (나). 이미 증여의제 대상이 된 주식이 그대로 남아 있으면 다시 의제하지 않는다는 법리가 `Repeated`에 없어 `Deemed w`가 나온다.
+   - 조문(2010. 12. 27. 판 상속세 및 증여세법 제45조의2, legalize-kr `722e83ae02b`): 이런 제외는 적혀 있지 않다. 판례 법리다.
+- 고칠 방향(2, 3): 두 배제 사유를 판단 항목으로 두고 `Deemed`에 그 부정을 요구한다. `Deemed`를 말하는 증명 25건 + 부분 3건.
+
+**(라) 3건.** 2011두181-1·89누7443-1은 `Excepted w ∧ Deemed w`가 함께 증명된다(`Deemed`는 본문 요건만 담는다고 주석에 있음). 90누1441-1은 법원이 "조세회피 목적이 있었다고 단정할 수 없다"고만 해 대장에 단서 전제가 없고 `Deemed w`만 나온다.
+
+그 밖의 걸림: 증여의제 사건의 `¬ Neglect`·`¬ NameLent`(다른 유형이거나 1번과 같은 원인), 비의제 사건의 `Recorded`·`NewTrust`(요건 하나)는 (마).
+
+#### 재현: gift45 88누3925, 2019두36971-3과 (라) 3건
+
+`gift45b.lean`:
+
+```lean
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C88Nu3925
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C2019Du36971
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C2011Du181
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C89Nu7443
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C90Nu1441
+open VJK.Gift.NomineeTrust
+
+/- (나) 법원: 비의제(notDeemed). 배제 법리가 규칙에 없어 Deemed w 만 나온다. -/
+theorem opp_88Nu3925 (w : World) (hf : Cases.C88Nu3925.I1.Findings w)
+    (ha : Cases.C88Nu3925.I1.Assessments w) : Deemed w :=
+  deemed_of_nameLent w (Cases.C88Nu3925.I1.partial_holding w hf ha)
+
+theorem opp_2019Du36971_3 (w : World) (hf : Cases.C2019Du36971.I3.Findings w)
+    (ha : Cases.C2019Du36971.I3.Assessments w) : Deemed w := by
+  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+  · simp [Has, hf.f1]
+  · simp [Target, hf.f2]
+  · simp [Recorded, hf.f3]
+
+/- (라) 본문 요건은 성립한다. 법원의 비의제 사유는 단서(조세회피 목적 없음)다. -/
+theorem opp_2011Du181 (w : World) (hf : Cases.C2011Du181.I1.Findings w)
+    (ha : Cases.C2011Du181.I1.Assessments w) : Excepted w ∧ Deemed w := by
+  refine ⟨Cases.C2011Du181.I1.holding w hf ha, Or.inl ⟨?_, ?_, ?_, ha.a2⟩⟩
+  · simp [Has, hf.f1]
+  · simp [Target, hf.f2]
+  · simp [Recorded, hf.f3]
+
+theorem opp_89Nu7443 (w : World) (hf : Cases.C89Nu7443.I1.Findings w)
+    (ha : Cases.C89Nu7443.I1.Assessments w) : Excepted w ∧ Deemed w := by
+  refine ⟨Cases.C89Nu7443.I1.holding w hf ha, Or.inl ⟨?_, ?_, ?_, ha.a1⟩⟩
+  · simp [Has, hf.f1, hf.f2, hf.f3]
+  · simp [Target, hf.f4, Lacks, hf.f1, hf.f3]
+  · simp [Recorded, hf.f5]
+
+/- (라) 법원은 "조세회피 목적이 있었다고 단정할 수 없다"고만 해 대장에 단서 전제가 없다. -/
+theorem opp_90Nu1441 (w : World) (hf : Cases.C90Nu1441.I1.Findings w)
+    (ha : Cases.C90Nu1441.I1.Assessments w) : Deemed w :=
+  deemed_of_nameLent w (Cases.C90Nu1441.I1.partial_holding w hf ha).1
+
+#print axioms opp_88Nu3925
+#print axioms opp_2019Du36971_3
+#print axioms opp_2011Du181
+#print axioms opp_89Nu7443
+#print axioms opp_90Nu1441
+```
+
+명령 `lake env lean gift45b.lean` 의 출력 원문:
+
+```
+'opp_88Nu3925' depends on axioms: [propext]
+'opp_2019Du36971_3' depends on axioms: [propext]
+'opp_2011Du181' depends on axioms: [propext]
+'opp_89Nu7443' depends on axioms: [propext]
+'opp_90Nu1441' depends on axioms: [propext]
+```
 
 #### 재현: gift45 86누486
 
