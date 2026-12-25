@@ -210,7 +210,7 @@
    "model": "activity := .facilityDonation",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "무상사용권 취득이 기부채납의 대가인지가 곧 다툼인데, 기부와 무상사용을 맞바꾸기로 한 협약·계약·허가조건이나 사용료 면제액 같은 더 낮은 인정사실이 없다. 있는 것은 '대가'라는 판단뿐이다.",
+   "unproved_reason": "무상사용권 취득이 기부채납의 대가인지가 곧 다툼이다. 원심 인정사실에는 시설투자자 공모에 따른 사업자 선정, 기부채납, 15년 무상사용권 부여가 있지만 기부와 무상사용을 맞바꾸기로 한 협약·계약·허가조건은 없다. 판시사항의 '허가를 받아, 15년간 무상사용권을 취득하기로 하고'라는 요약을 그런 약정의 인정사실로 받을지는 사람이 정해야 한다.",
    "partial": {
     "goal": "ReturnBenefit w → ¬ GratisToStateExempt w",
     "proof": "intro h hg\nexact hg.2.2.1 h"
