@@ -550,3 +550,53 @@ end VJK.PIT.Unfair
 'VJK.PIT.Unfair.denied_and_excepted' depends on axioms: [propext, Quot.sound]
 exit 0
 ```
+
+## pit88 (VerifiedJudgeKr/PIT/Transfer/Rules.lean)
+
+- 규칙 갈래 9개, 시험한 갈래 9개. 못 한 갈래 없음.
+- 시험한 쟁점 73개(전제가 1개 이상). 전제가 없어 못 한 쟁점 14개.
+- 양성 대조: 증명된 쟁점 59개 중 57개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 0
+
+법원과 반대인 결론은 시도한 방법으로는 안 나왔다.
+
+- 갈래 충돌(R7): `Transfer`(2011. 7. 21. 뒤 법리)와 `¬ TransferPre2011`(Rules.lean:210, 214)이 같은 사실에서 선다. 어느 쪽을 쓸지는 날짜 사실이 아니라 증명하는 쪽이 고른다. rules_notes.md 7행에 **이미 알려짐**. 2010두23644-1 전제에 가정형 `priceKept`를 더한 구성이다.
+- 2014두44076-1, 92누17884-1 등 "양도 아님" 사건의 `TransferMet`은 적극 요건 하나일 뿐이다(마). 2010두23644-1의 `¬ TransferPre2011`은 옛 법리의 부정(마). 98두13492-1의 폐세계 `Transfer`는 다툼인 해제 사실이 대장에 없어서다(마).
+
+#### 재현 R7
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.PIT.Transfer.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R7.lean 으로 저장
+lake env lean "$d/R7.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.PIT.Transfer.Rules
+set_option linter.unusedVariables false
+namespace VJK.PIT.Transfer
+
+/-- 2010두23644-1의 대장 전제(f1~f4, a1)에, 법원이 가정형(s18)으로만 말한 `priceKept`를 더했다.
+같은 사실에서 새 법리(`Transfer`)는 양도, 옛 법리(`TransferPre2011`)는 양도 아님이다. -/
+theorem pit88_two_eras (w : World)
+    (f1 : w.asset = some .realEstate) (f2 : w.form = some .sale) (f3 : w.void = true)
+    (f4 : w.registeredToBuyer = true) (a1 : w.permitEvasion) (kept : w.priceKept = true)
+    (hu : ¬ Undone w) (ht : ¬ TrustDefeats w) : Transfer w ∧ ¬ TransferPre2011 w := by
+  refine ⟨⟨?_, hu, ?_, ht⟩, ?_⟩
+  · simp [TransferMet, InScope, Onerous, f1, f2]
+  · intro h; exact h.2 ⟨a1, f4, kept⟩
+  · intro h; simp [TransferPre2011, f3] at h
+
+#print axioms pit88_two_eras
+end VJK.PIT.Transfer
+```
+
+출력 원문:
+
+```
+'VJK.PIT.Transfer.pit88_two_eras' depends on axioms: [propext]
+exit 0
+```
