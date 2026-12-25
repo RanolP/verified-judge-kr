@@ -369,10 +369,14 @@ inductive ClaimOpen (w : World) : Prop
   | withinThreeYears (i : Date) : w.increaseOn = some i → 20060713 ≤ i →
       w.originalForm = some .assessment → w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
 
-/-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). 90일은 1999. 1. 1.부터다(법률 제5579호, 종전 60일). -/
+/-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). 90일은 1999. 1. 1. 시행
+    때 종전 60일이 지나지 않은 처분, 곧 1998. 11. 2. 이후 처분부터다(법률 제5579호 부칙 제5조②, 지방세법 법률
+    제5615호 부칙②). 그 전 60일은 부과처분의 1995년 이후 처분에만 쓴다. -/
 def AppealOpen (w : World) : Prop :=
   (w.originalForm = some .assessment ∨ w.originalForm = some .localSelfPayment) ∧
-  ∃ o i, w.originalOn = some o ∧ w.increaseOn = some i ∧ 19990101 ≤ o ∧ dayNumber i ≤ dayNumber o + 90
+  ∃ o i, w.originalOn = some o ∧ w.increaseOn = some i ∧
+    ((19981102 ≤ o ∧ dayNumber i ≤ dayNumber o + 90) ∨
+      (w.originalForm = some .assessment ∧ 19950101 ≤ o ∧ dayNumber i ≤ dayNumber o + 60))
 
 /-- [법리] 당초 세액은 불복기간과 경정청구기간이 모두 지나야 더 다툴 수 없다(2011두4855, 2012두12822).
     불복기간이 지난 처분의 경정청구(지방세)는 2004년 당시 지방세법에 없다(수정신고만 있었다). -/
