@@ -117,14 +117,10 @@
    "model": "partsInEarlierWorks := True\nrestCommonplace := True",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 실질적 유사성이다. 유사한 전주 부분이 구전가요의 변형에 불과하다는 것까지는 도출되나, 남은 공통점(디스코 풍의 비슷한 템포)만으로는 유사하지 않다는 일반 법리가 판결문에 없다.",
+   "unproved_reason": "다툼은 실질적 유사성이다. 남은 공통점(디스코 풍의 비슷한 템포)만으로는 유사하지 않다는 일반 법리가 판결문에 없다. 전에 둔 부분 증명 Unprotected w는 지웠다. 두 전제(a1·a2)는 s10의 한 구절(\"구전가요에서 따온 리듬, 가락, 화성에 다소의 변형을 가한 것에 불과한 부분\")을 나눈 것이고, priorAndCommonplace는 두 조각을 다시 붙일 뿐이라 전제를 되풀이한다.",
    "doctrines_used": [
     "prior_and_common"
    ],
-   "partial": {
-    "goal": "Unprotected w",
-    "proof": "exact .priorAndCommonplace ha.a2 ha.a1"
-   },
    "same_case_doctrine": []
   }
  ]
