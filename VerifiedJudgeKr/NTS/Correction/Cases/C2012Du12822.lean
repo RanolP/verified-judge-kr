@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: closed_original
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "2008. 9. 1.자 이 사건 당초 처분" -/
   f1 : w.originalOn = some 20080901
@@ -37,15 +37,18 @@ structure Findings (w : World) : Prop where
   f4 : w.increaseWithinThreeYears = some true
   /-- [s22] 원문: "원고들을 포함한 망 소외 1의 공동상속인들이 최초 신고 및 수정신고한 과세표준 및 세액을 그대로 부과한 처분" -/
   f5 : w.returnFiled = some true
+  /-- [s22] 원문: "이 사건 당초 처분은 원고들을 포함한 망 소외 1의 공동상속인들이 최초 신고 및 수정신고한 과세표준 및 세액을 그대로 부과한 처분" -/
+  f6 : w.originalForm = some .assessment
 
 theorem holding (w : World) (hf : Findings w) : OriginalCancellable w := by
-  exact .claim (.withinThreeYears hf.f5 hf.f4)
+  exact .claim (.withinThreeYears hf.f6 hf.f5 hf.f4)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    originalForm := some .assessment
     originalOn := some 20080901
     appealedOriginal := some false
     increaseOn := some 20090408
@@ -53,7 +56,7 @@ def model : World :=
     returnFiled := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

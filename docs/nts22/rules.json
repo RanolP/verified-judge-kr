@@ -65,7 +65,6 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
   "notAbsorbed": "두 처분은 별개라 앞 처분이 뒤 처분에 흡수되지 않는다"
  },
- "whole_text_fields": [],
  "whole_text_fields": [
   "surchargeRaised",
   "goodFaithRaised"

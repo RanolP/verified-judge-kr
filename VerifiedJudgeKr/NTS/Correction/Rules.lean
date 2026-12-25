@@ -361,8 +361,9 @@ inductive ClaimOpen (w : World) : Prop
   | byDeadline (f i : Date) : w.originalForm = some .taxReturn → w.filingDeadline = some f → 20010101 ≤ f →
       w.increaseOn = some i → i ≤ claimDeadline f → ClaimOpen w
   /-- [법리] 신고 뒤 결정·경정이 있어도 당초 신고분에는 3년의 경정청구기간이 남는다. 구 제45조의2 제1항(2007. 12. 31.
-      법률 제8830호)의 '결정·경정이 있는 경우'의 단축은 증액된 부분에만 미친다(2012두12822). -/
-  | withinThreeYears : w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
+      법률 제8830호)의 '결정·경정이 있는 경우'의 단축은 증액된 부분에만 미친다(2012두12822). 당초 세액을 부과처분으로
+      매긴 때만이다. 신고로 확정된 세액은 `byDeadline`, 경정청구 제도가 없던 지방세 신고납부는 불복기간만 본다. -/
+  | withinThreeYears : w.originalForm = some .assessment → w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
 
 /-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). -/
 def AppealOpen (w : World) : Prop :=

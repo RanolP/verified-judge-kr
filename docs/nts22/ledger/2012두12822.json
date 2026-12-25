@@ -202,16 +202,22 @@
      "src": "s22",
      "quote": "원고들을 포함한 망 소외 1의 공동상속인들이 최초 신고 및 수정신고한 과세표준 및 세액을 그대로 부과한 처분",
      "prop": "w.returnFiled = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s22",
+     "quote": "이 사건 당초 처분은 원고들을 포함한 망 소외 1의 공동상속인들이 최초 신고 및 수정신고한 과세표준 및 세액을 그대로 부과한 처분",
+     "prop": "w.originalForm = some .assessment"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "OriginalCancellable w",
-   "proof": "exact .claim (.withinThreeYears hf.f5 hf.f4)",
+   "proof": "exact .claim (.withinThreeYears hf.f6 hf.f5 hf.f4)",
    "doctrines_used": [
     "closed_original"
    ],
-   "model": "originalOn := some 20080901\nappealedOriginal := some false\nincreaseOn := some 20090408\nincreaseWithinThreeYears := some true\nreturnFiled := some true",
+   "model": "originalForm := some .assessment\noriginalOn := some 20080901\nappealedOriginal := some false\nincreaseOn := some 20090408\nincreaseWithinThreeYears := some true\nreturnFiled := some true",
    "same_case_doctrine": [
     "closed_original"
    ]
