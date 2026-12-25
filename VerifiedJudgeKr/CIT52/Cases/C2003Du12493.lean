@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 부인하지 않는다
 [s11] 원문: "원심의 위와 같은 인정과 판단은 정당한 것으로 수긍이 가고"
 
-**미증명** (rule_gap): 법원은 시가의 입증책임이 과세관청에 있는데(s7) 피고가 든 거래가액은 어느 것도 정상적인 시가가 아니라는 이유로 부인하지 않았다. 규칙에는 입증책임이 없어 '시가 증명이 없다'에서 ¬ Below w, ¬ Denied w를 끌어낼 수 없다. 규칙으로 끌어내려면 다른 비교 거래·감정가액·보충적 평가액 등 시가 자료가 없다는 사실과 거래 형태·거래가액이 필요한데, 판례내용에는 원고가 이 사건 주식을 누구에게 얼마에 양도했는지조차 적혀 있지 않다. 피고가 든 둘째 거래사례(1주당 5,000원)를 비교 거래가격으로 쓸 수 없다는 점만 부분 증명했다.
+**미증명** (rule_gap): 법원은 시가의 입증책임이 과세관청에 있는데(s7) 피고가 든 거래가액은 어느 것도 정상적인 시가가 아니라는 이유로 부인하지 않았다. 규칙에는 입증책임이 없어 '시가 증명이 없다'에서 ¬ Below w, ¬ Denied w를 끌어낼 수 없다. 규칙으로 끌어내려면 다른 비교 거래·감정가액·보충적 평가액 등 시가 자료가 없다는 사실과 거래 형태·거래가액이 필요한데, 판례내용에는 원고가 이 사건 주식을 누구에게 얼마에 양도했는지조차 적혀 있지 않다. 부분 증명도 두지 않는다. 전에 둔 목표 ¬ ComparableOk w { amount := 5000, unrelated := false }는 ComparableOk가 c.unrelated = true를 요구해서, 목표에 적힌 unrelated := false만으로 전제 없이 참이다(2026-12-25 컴파일 확인). 판결에서 얻는 것이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -38,14 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "위 거래가액 또한 이 사건 주식의 객관적 교환가치를 적정하게 반영하는 것이라고 볼 수 없고" -/
   a1 : ¬ w.comparableFit { amount := 5000, unrelated := false }
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ComparableOk w { amount := 5000, unrelated := false } := by
-  have _ := hf.f3
-  intro h
-  exact ha.a1 h.2.2
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
