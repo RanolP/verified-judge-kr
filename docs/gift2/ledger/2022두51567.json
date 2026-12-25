@@ -238,15 +238,17 @@
      "src": "s10",
      "quote": "2015. 12. 10. 이를 ○○○ 주식으로 전환하였다",
      "prop": "w.capitalChange"
-    },
-    {
-     "name": "f2",
-     "src": "s33",
-     "quote": "전환 당시 ○○○와 특수관계에 있었다",
-     "prop": "w.relatedToCounterparty"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s33",
+     "quote": "전환 당시 ○○○와 특수관계에 있었다",
+     "prop": "w.relatedToCounterparty",
+     "note": "이 법원의 판단(s33). \"특수관계\"는 법적 평가라 인정사실에서 옮김"
+    }
+   ],
    "model": "capitalChange := True, relatedToCounterparty := True",
    "doctrines_used": [],
    "status": "unproved",
@@ -254,7 +256,7 @@
    "unproved_reason": "전환이익 금액(시행령 기준 1억 원 이상인지)이 판결문에 없다. s34 \"과세요건을 충족\"은 결론이라 받지 않았다. 부분 증명은 자본거래와 §42③ 비해당만 말한다. §4의2 요건이 따로 필요 없다는 법리는 규칙의 §42①3에 그 요건이 없는 것으로만 반영했다.",
    "partial": {
     "goal": "w.capitalChange ∧ ¬ PracticeException w",
-    "proof": "exact ⟨hf.f1, fun h => h.1 hf.f2⟩"
+    "proof": "exact ⟨hf.f1, fun h => h.1 ha.a1⟩"
    },
    "same_case_doctrine": []
   }
