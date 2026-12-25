@@ -214,7 +214,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "업무상저작물인지가 다툼이다. \"원고의 기획하에 … 업무상 작성한\"은 정의 요건을 그대로 적은 결론이고 작성 경위 사실이 없다. 빠진 사실: 누가 기획·지시했고 작성자가 업무상 작성했는지.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   },
   {
    "id": "2012다76829-3",
@@ -231,7 +235,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "의거관계다. 접근가능성·유사성에 관한 사실 없이 결론만 수긍한다. 빠진 사실: 접근 기회와 두 저작물에서 같은 표현.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

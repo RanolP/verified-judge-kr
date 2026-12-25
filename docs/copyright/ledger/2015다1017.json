@@ -268,7 +268,14 @@
    ],
    "same_case_doctrine": [
     "terms_breach"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s25",
+    "quote": "복제권을 침해하였다고 볼 수는 없다"
+   }
   },
   {
    "id": "2015다1017-2",
@@ -313,7 +320,14 @@
    ],
    "same_case_doctrine": [
     "temporary_copy"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s37",
+    "quote": "일시적 복제"
+   }
   }
  ]
 }

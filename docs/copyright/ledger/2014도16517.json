@@ -229,7 +229,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "고의와 정당한 이유다. [s29]의 제반 사정 종합 판단이고 사정의 내용이 일반 요건으로 정해져 있지 않다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s19",
+    "quote": "2차적 저작물 작성권 침해"
+   }
   }
  ]
 }

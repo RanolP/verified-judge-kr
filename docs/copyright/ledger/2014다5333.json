@@ -192,7 +192,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "\"모든 권리는 갑에게 귀속한다\"([s10])가 저작재산권 전부 양도인지의 계약 해석이다. 문언과 지휘·감독관계 부존재에서 양도를 끌어내는 일반 규칙이 판결문에 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s28",
+    "quote": "이 사건 프로그램을 개작"
+   }
   },
   {
    "id": "2014다5333-2",
@@ -209,7 +216,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "원저작물 이용허락이 양도에 포함되는지는 [s17]의 종합적 의사해석이다. \"허락이 있었다고 봄이 타당\"이 곧 결론이다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s27",
+    "quote": "개작권 또는 2차적저작물작성권"
+   }
   }
  ]
 }

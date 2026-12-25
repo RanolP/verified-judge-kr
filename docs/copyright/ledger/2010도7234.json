@@ -307,7 +307,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "2차적저작물의 창작성과 실질적 유사성이 다툼이다. 원심의 \"새로운 저작물로서 2차적저작물에 해당\", \"실질적으로 유사한 내용의 공연\"이 곧 결론이고, 무언극 시놉시스와 공연의 대비 내용을 적은 원자 사실이 없다. 빠진 사실: 무언극 시놉시스와 공연의 줄거리·장면·동작 가운데 같은 것.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "performance"
+    ],
+    "src": "s21",
+    "quote": "공연을 진행"
+   }
   }
  ]
 }

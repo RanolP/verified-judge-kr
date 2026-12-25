@@ -107,7 +107,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "번역요약물의 실질적 유사성이 다툼이다. [s9]의 고려요소(개요·구조 유지, 발췌·단축 정도, 분량, 대체가능성)에 해당하는 사실이 판결문에 없고 \"실질적으로 유사하여\"라는 결론만 있다. 빠진 사실: 번역요약물과 원문의 개요·구조·발췌 정도·분량·대체가능성.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s11",
+    "quote": "2차적저작물작성권 침해"
+   }
   },
   {
    "id": "2011도3599-2",
@@ -124,7 +131,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "전문가 의견을 받은 것이 고의 부정·정당한 이유(형법 제16조)가 되는지다. \"그 사유만으로는 … 볼 수 없다\"는 것이 곧 결론이고, 정당한 이유의 요건 규칙이 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s11",
+    "quote": "2차적저작물작성권 침해"
+   }
   }
  ]
 }

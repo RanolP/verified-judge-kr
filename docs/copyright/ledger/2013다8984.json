@@ -367,7 +367,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "의거관계 부정의 근거는 접근가능성이 \"인정되지 아니\"하고(증명 부족) 현저한 유사성도 \"인정되지 않는다\"는 것이다. [s9]의 두 추정 경로가 모두 서지 않으면 침해가 부정된다는 증명책임 규칙이 필요한데, 증명 부족을 반대 사실로 바꾸지 않는 기준 때문에 `NotInfringes`(적극적 근거)로 옮기지 않았다. 사람이 정할 것.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "broadcast"
+    ],
+    "src": "s12",
+    "quote": "이용하여 제작·방송된 것"
+   }
   }
  ]
 }

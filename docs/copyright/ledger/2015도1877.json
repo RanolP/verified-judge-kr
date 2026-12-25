@@ -183,7 +183,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "개작인지가 다툼이다. \"상당부분을 이용하여 … 개발함으로써 개작하였다\"는 것이 개작의 정의를 그대로 적은 결론이고 두 프로그램의 관계에 관한 사실이 없다. 빠진 사실: 두 프로그램의 일치·변경 부분.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s20",
+    "quote": "이 사건 프로그램을 개작"
+   }
   }
  ]
 }

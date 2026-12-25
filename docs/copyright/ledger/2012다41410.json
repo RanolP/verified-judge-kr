@@ -137,7 +137,15 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "응용미술저작물의 분리가능성이 다툼이다. \"실용적인 기능과 분리 인식되어 독립적으로 존재할 수 없\"다는 판단 하나가 곧 결론이고 디자인의 구성에 관한 사실이 없다. 빠진 사실: 디자인의 구성과 실용 기능의 관계.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s10",
+    "quote": "출판, 판매하는 방법"
+   }
   }
  ]
 }

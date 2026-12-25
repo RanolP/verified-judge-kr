@@ -171,7 +171,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "실질적 유사성이다. \"중핵이 되는 … 상당 부분 창작성을 공유\"가 곧 결론이고 어떤 인물·갈등·에피소드가 같은지의 사실이 없다. 빠진 사실: 두 작품에서 같은 인물·갈등·에피소드.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

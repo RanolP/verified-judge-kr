@@ -304,7 +304,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "창작적 표현을 베꼈는지가 다툼이다. \"베낀 것이라고 보기는 어렵다\"는 결론 판단뿐이고 두 서적의 표현이 어떻게 다른지의 사실이 없다. 빠진 사실: 두 서적의 어느 표현이 같고 다른지.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s22",
+    "quote": "원고의 복제권 등이 미치는 것은 아니므로"
+   }
   }
  ]
 }

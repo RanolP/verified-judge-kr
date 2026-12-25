@@ -195,7 +195,15 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "제102조 책임 감면의 \"필요한 노력\"이 다툼이다. \"기술적 보호조치 사실만으로는 … 다하였다고 보기 어렵\"다는 것이 곧 결론이고 조치의 내용이 적혀 있지 않으며 감면 요건의 규칙이 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "interactiveTransmission"
+    ],
+    "src": "s9",
+    "quote": "업로드 및 다운로드"
+   }
   }
  ]
 }

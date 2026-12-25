@@ -197,7 +197,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "소스프로그램의 창작성과 실질적 유사성이 다툼이다. [s19]는 난이도·수정율·비중·감정서를 든 뒤 \"창작성을 인정\", \"실질적 유사성도 인정\"이라고 할 뿐 수정율·유사도의 내용이 적혀 있지 않다. 빠진 사실: 수정율·유사도·감정 결과의 내용.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "derivativeWork"
+    ],
+    "src": "s12",
+    "quote": "개작하여"
+   }
   }
  ]
 }
