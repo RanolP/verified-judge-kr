@@ -87,7 +87,11 @@
   "ListedRule",
   "ShareRule",
   "OldRules",
-  "EraOpen"
+  "EraOpen",
+  "AcquiredOn",
+  "ConstructionAsUse",
+  "TradingGraceOver",
+  "WithinTradingGrace"
  ],
  "doctrines": {
   "quasi_loan": {
