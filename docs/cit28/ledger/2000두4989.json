@@ -182,6 +182,12 @@
      "src": "s13",
      "quote": "제3항 제2호의 비업무용 부동산에서 제외된다고 보기 어렵고",
      "prop": "w.ground = .excessLand"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3",
+     "prop": "w.lawBefore = some 5581"
     }
    ],
    "assessments": [
@@ -203,8 +209,8 @@
    },
    "status": "proved",
    "goal": "Held w ∧ RealtyBody w",
-   "proof": "refine ⟨ha.a1, ?_⟩\nsimp [RealtyBody, hf.f4]\nexact ⟨66116, hf.f2, 27671, hf.f3, by omega⟩",
-   "model": "acquired := some 19930820\narea := some 66116\nbaseArea := some 27671\nground := .excessLand\ntitleValid := True",
+   "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [RealtyBody, hf.f4]\nexact Or.inl ⟨Or.inr ⟨5581, hf.f5, by decide⟩, ⟨66116, 27671, hf.f2, hf.f3, by omega⟩⟩",
+   "model": "acquired := some 19930820\narea := some 66116\nbaseArea := some 27671\nground := .excessLand\ntitleValid := True\nlawBefore := some 5581",
    "note": "면적은 ㎡ 소수점 아래를 버렸다. 다툼인 '합의해제로 반환했으니 보유 자산이 아니다'를 목표(Held)에 넣었다. a1은 그 다툰 요건 자체에 대한 원심 판단이다(s10이 수긍).",
    "same_case_doctrine": []
   },

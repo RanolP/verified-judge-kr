@@ -161,6 +161,11 @@ structure World where
   /-- 요건을 옮기지 않은 열거 호(`Ground.otherListed`)의 요건을 갖춘다. 그 호의 결론 자체이므로 전제로 받지 않는다. 호마다
   요건이 달라(예: 구 규칙 제18조 제21항 제8호 임대전용은 직접 사용이 연면적의 10% 미만) 참·거짓 어느 쪽으로도 정하지 않는다. -/
   otherListedMet : Prop
+  /-- 판결문이 "구 법인세법(… 법률 제n호로 … 개정되기 전의 것)"이라고 적은 n. 표기가 없으면 `none`. -/
+  lawBefore : Option Nat
+  /-- [평가] 열거 호(구 규칙 제18조 제3항 제2·4·6·9호)나 그 뒤를 이은 규정이 그 사업연도에 적용된다.
+  사업연도로 정해지지 않을 때만 쓴다. -/
+  listedRuleApplies : Prop
   /-- [평가] 사용 금지·제한이 취득 당시의 사용 목적을 실제로 막았다. -/
   blocksPurpose : Prop
   /-- [평가] 법인이 그 주식을 (명의와 관계없이) 실질적으로 취득·보유한다. -/
@@ -238,15 +243,30 @@ def TradingGraceOver (w : World) : Prop :=
 def ConstructionAsUse (w : World) : Prop :=
   w.constructionContinued = true ∧ ∃ s y, w.constructionStart = some s ∧ w.fiscalYear = some y ∧ 1990 ≤ y ∧ s < y * 10000 + 101
 
+/-- 구법(1998 사업연도까지)이 적용됨이 분명하다. 영 제15970호 부칙 제2조: 1999. 1. 1. 이후 최초로 개시하는 사업연도부터
+새 규정이다. 판결문이 구법(법률 제5581호 전부개정 전)을 적용한다고 적었으면 사업연도를 몰라도 구법이다. -/
+def OldRules (w : World) : Prop :=
+  (∃ y, w.fiscalYear = some y ∧ y ≤ 1998) ∨ (∃ n, w.lawBefore = some n ∧ n ≤ 5581)
+
+/-- 사실만으로는 정해지지 않는 구간: 사업연도를 모르거나, 후속 규정(`last` 사업연도까지)이 다른 요건으로 이어받았다. -/
+def EraOpen (w : World) (last : Nat) : Prop :=
+  (¬ ∃ n, w.lawBefore = some n ∧ n ≤ 5581) ∧ (w.fiscalYear = none ∨ ∃ y, w.fiscalYear = some y ∧ 1999 ≤ y ∧ y ≤ last)
+
+/-- 용도·종류로 열거한 호(기준면적 초과, 임야, 휴양시설, 골프장). 새 영 제49조·규칙 제26조에는 없다. 1999 사업연도는
+조세특례제한법 제135조 제1항 제2호(차입금 과다법인의 임야·농경지 등 지급이자)가 1999. 12. 31. 이전 개시분까지 있었고,
+그 요건은 담지 않았으므로 정하지 않는다. -/
+def ListedRule (w : World) (cond : Prop) : Prop :=
+  (OldRules w ∧ cond) ∨ (EraOpen w 1999 ∧ w.listedRuleApplies ∧ (w.fiscalYear = none → cond))
+
 /-- 처분 사유가 된 호의 본문 요건. 구 규칙 제18조 제3항 제2호 이하는 업무에 직접 사용해도 해당한다
 (휴양시설업용 토지·임야는 그 업종이 주업이 아니면 해당). -/
 def RealtyBody (w : World) : Prop :=
   match w.ground with
   | .unused => ¬ w.directlyUsed ∧ GraceOver w
   | .trading => TradingGraceOver w
-  | .excessLand => ∃ a b, w.area = some a ∧ w.baseArea = some b ∧ b < a
-  | .forest | .resort => ¬ w.mainLine
-  | .golf => ¬ (w.mainLine ∧ w.revenueMet)
+  | .excessLand => ListedRule w (∃ a b, w.area = some a ∧ w.baseArea = some b ∧ b < a)
+  | .forest | .resort => ListedRule w (¬ w.mainLine)
+  | .golf => ListedRule w (¬ (w.mainLine ∧ w.revenueMet))
   | .otherListed => w.otherListedMet
 
 /-- 사용 금지·제한(구 규칙 제18조 제4항 제1호, 규칙 제26조 제5항)이 문제된 사업연도에 미친다.
@@ -339,6 +359,6 @@ def World.base : World :=
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
     mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, demolishedOn := none, demolitionForeseen := False, demolitionPeriodMet := False, revenueMet := False,
     mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
-    publicFunds := False, otherListedMet := False }
+    publicFunds := False, otherListedMet := False, lawBefore := none, listedRuleApplies := False }
 
 end VJK.CIT.Interest
