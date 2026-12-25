@@ -166,6 +166,9 @@ structure World where
   /-- [평가] 열거 호(구 규칙 제18조 제3항 제2·4·6·9호)나 그 뒤를 이은 규정이 그 사업연도에 적용된다.
   사업연도로 정해지지 않을 때만 쓴다. -/
   listedRuleApplies : Prop
+  /-- [평가] 다른 법인 주식의 지급이자 손금불산입(구 법 제18조의3, 조세특례제한법 제135조)이 그 사업연도에 적용된다.
+  사업연도로 정해지지 않을 때만 쓴다. -/
+  shareRuleApplies : Prop
   /-- [평가] 사용 금지·제한이 취득 당시의 사용 목적을 실제로 막았다. -/
   blocksPurpose : Prop
   /-- [평가] 법인이 그 주식을 (명의와 관계없이) 실질적으로 취득·보유한다. -/
@@ -339,7 +342,12 @@ def CountedShare (w : World) : Prop :=
 이익준비금 자본전입에 따른 무상주는 대상이 아니다(92누12131). -/
 def FreeShareExcluded (w : World) : Prop := w.freeShare = true ∧ ∃ y, w.fiscalYear = some y ∧ y < 1990
 
-def ShareTarget (w : World) : Prop := CountedShare w ∧ ¬ w.excludedShare ∧ ¬ FreeShareExcluded w
+/-- 구법 제18조의3은 법률 제5581호(1999. 1. 1. 이후 개시 사업연도)로 끝났고, 조세특례제한법 제135조가 2005. 12. 31.
+법률 제7839호로 지워질 때까지(2005 사업연도) 차입금 과다법인에 한해 이어받았다. 그 요건은 담지 않았으므로 1999~2005는
+정하지 않는다. -/
+def ShareRule (w : World) : Prop := OldRules w ∨ (EraOpen w 2005 ∧ w.shareRuleApplies)
+
+def ShareTarget (w : World) : Prop := CountedShare w ∧ ¬ w.excludedShare ∧ ¬ FreeShareExcluded w ∧ ShareRule w
 
 /-! ## 차입금의 범위: 영 제53조 제4항, 구 영 제43조의2 -/
 
@@ -359,6 +367,6 @@ def World.base : World :=
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
     mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, demolishedOn := none, demolitionForeseen := False, demolitionPeriodMet := False, revenueMet := False,
     mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
-    publicFunds := False, otherListedMet := False, lawBefore := none, listedRuleApplies := False }
+    publicFunds := False, otherListedMet := False, lawBefore := none, listedRuleApplies := False, shareRuleApplies := False }
 
 end VJK.CIT.Interest
