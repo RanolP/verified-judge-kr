@@ -83,7 +83,7 @@ structure Findings (w : World) : Prop where
   f4 : w.operation = some .drove
   /-- [s6] 원문: "○○공업사 앞길에서 같은 군 구지면 고봉리 소재 고봉네거리 앞길까지 2㎞ 가량 진행하다가" -/
   f5 : w.place = some .road
-  /-- [s6] 원문: "21:35경, 21:47경 및 21:57경 총 3차에 걸쳐 음주 측정을 거부한 사실" -/
+  /-- [s10] 원문: "피고인은 일단 음주측정을 거부한 후" -/
   f6 : w.response = some .refused
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
