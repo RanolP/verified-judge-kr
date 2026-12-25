@@ -148,9 +148,11 @@ def Dividend (w : World) : Prop :=
 /-- 그 무상주의 전입에 자기주식 초과배정 의제배당(법률 제4281호 부칙 제6조 제1항: 1991. 1. 1. 이후 전입 결정분)이
     걸리지 않는다. `date`는 문제 된 사유의 날이고 전입은 그날보다 늦을 수 없으므로 사유가 1991년 전이면 충분하다.
     뒤 시기의 사유(합병·감자 등)에서 다루는 무상주는 전입 결정일 칸이 없어 `bonusBefore1991` 판단으로 받는다.
-    문제 된 사유가 전입 자체면 사유의 날이 곧 전입의 날이라 이 판단을 보지 않는다. -/
+    문제 된 사유가 전입 자체이고 날짜나 귀속연도가 있으면 그것이 곧 전입의 때라 이 판단을 보지 않는다. 둘 다 없으면
+    전입의 때를 모르므로 판단을 본다. 그래서 초과배정 사실만으로는 '제외'도 그 부정도 서지 않는다. -/
 def OutsideTreasuryRule (w : World) : Prop :=
-  Before w 19910101 ∨ (w.event ≠ some .capitalization ∧ w.bonusBefore1991) ∨
+  Before w 19910101 ∨
+    ((w.event ≠ some .capitalization ∨ (w.date = none ∧ w.incomeYear = none)) ∧ w.bonusBefore1991) ∨
     ¬ (w.treasuryHeld = true ∧ OverAllotted w)
 
 /-- 무상주 액면가액이 '소요된 금액'에 들지 않는다.

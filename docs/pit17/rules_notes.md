@@ -98,3 +98,5 @@
   `bonusBefore1991`(평가)이 있거나, 자기주식 초과배정이 아니어야 한다(법률 제4281호 부칙 제6조 제1항).
 - 92누4116-1에 합병일(s7)을 전제로 더했다. 토지 재평가차액 갈래는 2007두10211-1이 내려가서 그대로다.
 - 근거와 재현: `docs/independent_review_pit17_treasury.md` "고친 결과".
+- 2026-12-25 추가: 전입 사건인데 날짜와 귀속연도가 모두 없으면 `bonusBefore1991`을 본다. 전에는 보지 않아
+  초과배정 사실만으로 `¬ BonusExcluded`가 섰다. 근거: `docs/independent_review_pit17_bonus1991.md` "고친 결과".

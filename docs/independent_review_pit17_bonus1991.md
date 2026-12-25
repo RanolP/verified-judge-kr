@@ -123,3 +123,98 @@ theorem d_both : BonusExcluded d ∧ DeemedDividend d :=
 - 1991~1994년 지정법인 범위(대통령령), 시행령 제27조 제2항.
 - 판결문 전문: 92누4116은 이유(s6~s14)를 읽었고, 다른 12건은 대장의 전제만 확인했다.
 - 전체 `lake build`, `scripts/ledger/build.py` 재생성 대조.
+
+## 고친 결과 (2026-12-25, 비교 기준 ddeb15b6)
+
+위 1~5는 고치기 전 상태의 검토다. 이 절은 그 뒤에 4-B를 고친 결과다.
+
+### 4-B: 고침
+
+`OutsideTreasuryRule`의 둘째 갈래를 위에 적은 방법 그대로 바꿨다. 새 사실 필드는 없다.
+
+```lean
+((w.event ≠ some .capitalization ∨ (w.date = none ∧ w.incomeYear = none)) ∧ w.bonusBefore1991)
+```
+
+날짜와 귀속연도가 모두 없는 전입 사건에 초과배정 사실이 있으면, '제외'는 `bonusBefore1991` 판단에 달리고 사실만으로는 '제외'도 그 부정도 서지 않는다(`u_yes`, `u_no`). 초과배정이 아니면 날짜와 무관하게 '제외'다. `rules.json`은 술어와 평가 이름 목록이라 바꿀 것이 없고, `rules_notes.md`에 한 줄을 더했다. 대장과 사건 파일은 그대로다.
+
+컴파일(`lake env lean`, 전체 빌드 없음):
+
+| 대상 | 고치기 전 | 고친 뒤 |
+|---|---|---|
+| 반례 `b_neg`(4절 B) | exit 0 | exit 1 (`function expected at h`) |
+| 아래 `after.lean` | `u_yes`는 서지 않는 명제 | exit 0 |
+| 판결 파일 23개 | exit 0 23개 | exit 0 23개, 출력 0 |
+
+`b_neg`의 오류 자체는 증명 모양이 달라져서 난 것이다. 명제가 거짓이 됐다는 근거는 `u_yes`다(같은 전제에서 '제외'가 선다). 4절의 반례 파일 전체는 고친 뒤 `b_neg`와 `c_after` 두 곳에서 오류가 난다. `c_after`는 모양만 달라진 것이고 같은 내용은 `dated_no`로 다시 증명했다. `a_both`, `d_both`(토지분)는 그대로 컴파일된다.
+
+내려간 증명 **0**.
+
+```lean
+import VerifiedJudgeKr.PIT.Dividend.Rules
+open VJK VJK.PIT.Dividend
+
+-- b_neg의 전제를 모두 만족하면서 '제외'가 서는 world와 서지 않는 world
+def u (p : Prop) : World := { World.base with event := some .capitalization, treasuryHeld := true, overProRata := true, bonusSource := some .capitalReserve, bonusBefore1991 := p }
+theorem u_yes : BonusExcluded (u True) := Or.inl ⟨rfl, Or.inr (Or.inl ⟨Or.inr ⟨rfl, rfl⟩, trivial⟩)⟩
+theorem u_no : ¬ BonusExcluded (u False) := by
+  rintro (⟨_, h⟩ | ⟨h, _⟩ | ⟨h, _⟩)
+  · rcases h with (⟨x, hx, _⟩ | ⟨y, hx, _⟩) | ⟨_, h⟩ | h
+    · cases hx
+    · cases hx
+    · exact h
+    · exact h ⟨rfl, Or.inr rfl⟩
+  · rcases h with h | ⟨h, _⟩ <;> simp [u] at h
+  · simp [u] at h
+
+-- 날짜가 있는 1991년 뒤 전입 사건은 판단이 있어도 그대로 '제외' 부정
+theorem dated_no (p : Prop) : ¬ BonusExcluded { u p with date := some 19910101 } := by
+  rintro (⟨_, h⟩ | ⟨h, _⟩ | ⟨h, _⟩)
+  · rcases h with (⟨x, hx, hl⟩ | ⟨y, hx, _⟩) | ⟨h, _⟩ | h
+    · cases hx; exact absurd hl (by decide)
+    · cases hx
+    · rcases h with h | ⟨h, _⟩
+      · exact h rfl
+      · cases h
+    · exact h ⟨rfl, Or.inr rfl⟩
+  · rcases h with h | ⟨h, _⟩ <;> simp [u] at h
+  · simp [u] at h
+
+-- 남는 것: 의제배당 쪽의 부정은 날짜를 몰라도 선다 (이번 범위 밖)
+theorem deemed_no (p : Prop) : ¬ DeemedDividend { u p with holder := true, source := some .capitalReserve } := by
+  intro h
+  cases h with
+  | reduction _ hc _ => rcases hc with h | ⟨h, _⟩ <;> simp [u, World.base] at h
+  | capitalization s _ _ hs ha _ =>
+    cases hs
+    simp [AlwaysTaxable] at ha
+  | exchange _ he _ => simp [u] at he
+  | treasury s _ _ _ _ _ _ hd =>
+    rcases hd with ⟨x, hx, _⟩ | ⟨y, hx, _⟩ <;> cases hx
+```
+
+남는 것: `¬ DeemedDividend`는 날짜를 몰라도 선다(`deemed_no`). `treasury`가 `Since w 19910101`을 요구해 날짜가 없으면 그 부정이 증명된다. 4-B의 범위(`¬ BonusExcluded`) 밖이라 고치지 않았다. `¬ DeemedDividend`를 목표로 한 pit17 판결 파일은 없다.
+
+### 4-A: 고치지 않음, 막았을 때의 수 1
+
+임시 복사본에서 토지분 갈래에 `OutsideTreasuryRule w ∧ ¬ (w.event = some .capitalization ∧ Since w 19990101)`을 더해 컴파일했다. `Rules` exit 0, 판결 파일 23개 가운데 22개 exit 0, **1개 실패**(C2007Du10211, `application type mismatch`). 내려가는 것은 2007두10211-1 하나다.
+
+증명 항만 고쳐서는 살릴 수 없다. 아래 world는 그 인정사실 둘과 평가 하나를 만족하는데 막은 규칙에서 '제외'가 서지 않는다(복사본에서 exit 0).
+
+```lean
+import VerifiedJudgeKr.PIT.Dividend.Rules
+open VJK VJK.PIT.Dividend
+
+-- 2007두10211-1의 인정사실 둘과 평가 하나를 만족하지만, 막은 규칙에서는 '제외'가 서지 않는 world
+def v : World := { World.base with bonusSource := some .landRevaluation, bonusBeforeLandClause := true, bonusExcludedThen := True, treasuryHeld := true, overProRata := true }
+theorem v_facts : v.bonusSource = some .landRevaluation ∧ v.bonusBeforeLandClause = true ∧ v.bonusExcludedThen := ⟨rfl, rfl, trivial⟩
+theorem v_not : ¬ BonusExcluded v := by
+  rintro (⟨h, _⟩ | ⟨h, _⟩ | ⟨_, _, _, h, _⟩)
+  · simp [v] at h
+  · rcases h with h | ⟨h, _⟩ <;> simp [v] at h
+  · rcases h with (⟨x, hx, _⟩ | ⟨y, hx, _⟩) | ⟨_, h⟩ | h
+    · cases hx
+    · cases hx
+    · exact h
+    · exact h ⟨rfl, Or.inr rfl⟩
+```
