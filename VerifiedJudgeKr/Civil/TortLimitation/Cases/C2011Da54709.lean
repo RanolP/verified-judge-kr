@@ -34,12 +34,17 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "2009. 6. 5.에 제기되었으므로" -/
   f3 : w.claimDate = some 20090605
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "이 사건 소는 원고가 위 불법구금상태로부터 벗어난 1980. 11. 26.부터 5년이 훨씬 더 경과한" -/
   a1 : w.tortOn 19801126
+  /-- [s23] 원문: "원고 주장의 여러 사유가 피고가 소멸시효의 이익을 포기한 것으로 볼 수 없으며" -/
+  a2 : ¬ w.waived
+  /-- [s23] 원문: "피고의 소멸시효 완성으로 인한 채권 소멸의 주장이 신의성실의 원칙에 반하여 권리남용에 해당한다고 할 수 없다고 판단한 것은 정당하다" -/
+  a3 : ¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d ∧ ¬ w.trustGivenOn d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ ¬ w.waived ∧ NoBarGround w := by
+  refine ⟨?_, ha.a2, ha.a3⟩
   refine lapsed_of_long w (long_lapsed_intro w 19801126 20090605 hf.f1 ha.a1 hf.f3 ?_)
   rw [longYears_of_public_debtor w (by simp [hf.f2])]
   decide
@@ -54,7 +59,7 @@ def model : World :=
     tortOn := fun d => d = 19801126 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

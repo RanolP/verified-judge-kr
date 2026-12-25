@@ -49,7 +49,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w ∧ ¬ CorpPriceExempt w := by
   refine ⟨⟨by simp [IncomeCovered, hf.f1, hf.f6], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩, ?_⟩
-  · simp only [TypeMet, hf.f3]
+  · simp only [TypeMet, hf.f1, hf.f3]
     exact ⟨11478, .listed 11478 hf.f5 hf.f7, by rw [hf.f4]; decide, Or.inr (Or.inr (by rw [hf.f4]; decide))⟩
   · intro ⟨c, hc, hp⟩
     rw [hf.f8] at hc

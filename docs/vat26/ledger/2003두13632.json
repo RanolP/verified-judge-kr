@@ -147,15 +147,16 @@
     "src": "s12",
     "quote": "이는 면세대상인 금융용역에 포함되지 아니하고"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "prop": "w.activity = .lotteryIssueAgency",
      "src": "s9",
-     "quote": "주택은행장은 단지 건교부장관의 위탁을 받아 주택복권의 발행업무를 대행하고 그에 따른 수수료를 받는"
+     "quote": "주택은행장은 단지 건교부장관의 위탁을 받아 주택복권의 발행업무를 대행하고 그에 따른 수수료를 받는",
+     "note": "스스로 발행 주체인지 발행 대행인지는 다툼이 된 법률관계의 평가다(원심 s9, 수긍 s10)."
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "coreBank",
     "housingLotteryFinance"
@@ -163,7 +164,7 @@
    "model": "activity := .lotteryIssueAgency",
    "status": "proved",
    "goal": "¬ CoreFinance w",
-   "proof": "simp [CoreFinance, hf.f1]",
+   "proof": "simp [CoreFinance, ha.a1]",
    "same_case_doctrine": [
     "housingLotteryFinance"
    ]
@@ -178,20 +179,21 @@
     "src": "s12",
     "quote": "면세대상인 ‘복권의 공급’에도 해당하지 아니한다"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "prop": "w.activity = .lotteryIssueAgency",
      "src": "s9",
-     "quote": "주택은행장은 단지 건교부장관의 위탁을 받아 주택복권의 발행업무를 대행하고 그에 따른 수수료를 받는"
+     "quote": "주택은행장은 단지 건교부장관의 위탁을 받아 주택복권의 발행업무를 대행하고 그에 따른 수수료를 받는",
+     "note": "스스로 발행 주체인지 발행 대행인지는 다툼이 된 법률관계의 평가다(원심 s9, 수긍 s10)."
     }
    ],
-   "assessments": [],
    "doctrines_used": [],
    "model": "activity := .lotteryIssueAgency",
    "status": "proved",
    "goal": "¬ LotterySupply w",
-   "proof": "simp [LotterySupply, hf.f1]",
+   "proof": "simp [LotterySupply, ha.a1]",
    "same_case_doctrine": []
   }
  ]

@@ -213,25 +213,23 @@
      "src": "s7",
      "quote": "담보권 실행을 위한 경매절차에서 매수인으로서 매각대금을 납부한 다음",
      "prop": "w.rival = .auctionBuyer"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s25",
-     "quote": "재외국민인 피고의 동거 가족으로서 외국국적동포인 배우자 및 딸이 재외동포법에 따라 이 사건 아파트를 거소로 하여 한 국내거소신고는 주택임대차보호법상 대항력의 요건인 주민등록과 동일한 법적 효과가 인정된다고 보아야 한다",
-     "prop": "∃ y : Nat, w.registered = some y"
+     "name": "f7",
+     "src": "s7",
+     "quote": "2007. 7. 19. 이 사건 아파트를 거소로 한 국내거소신고를 마치고",
+     "prop": "w.altReport = some 20070719"
     }
    ],
-   "goal": "Perfected w",
+   "assessments": [],
+   "goal": "AltPerfected w",
    "doctrines_used": [
     "family_registration"
    ],
    "status": "proved",
-   "proof": "obtain ⟨y, hy⟩ := ha.a1\nexact ⟨max 20070704 y, 20070704, y, hf.f5, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩",
-   "model": "deposit := some 330000000\nfixedDate := some 20070704\ndelivered := some 20070704\nregistered := some 20070719\nrival := .auctionBuyer",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨⟨20070719, ?_⟩⟩⟩ <;> simp [model, World.base]",
-   "note": "대법원이 내린 결론은 대항요건을 갖춰 대항력을 취득했다는 것(s26)뿐이어서 약한 목표 Perfected w로 옮겼다. 경매 매수인에 대한 Opposable w는 매각으로 소멸하는 최선순위 권리의 등기일(seniorDate)이 판결문에 없어 증명할 수 없다. s7은 원심 인정사실을 소개한 문장이고 대법원이 s25('앞서 본 사실관계')·s26('이 사건 아파트를 인도받은 피고')에서 그대로 받아 판단했다. 외국국적동포인 가족의 국내거소신고(s7: 2007. 7. 19.)가 주민등록과 같은 효과를 가진다는 것은 이 판결의 법적 판단이어서 인정사실로 넣지 않고, 날짜 없이 '주민등록 요건이 있다'는 판단 전제(a1)로만 받았다. 모델의 registered 날짜는 s7의 국내거소신고일이다. 원고의 소유권 취득일은 대금 납부일이 적혀 있지 않아(소유권이전등기 2012. 5. 17.만 있음) rivalDate로 옮기지 않았다.",
+   "proof": "exact ⟨20070704, 20070719, hf.f5, hf.f7⟩",
+   "model": "deposit := some 330000000\nfixedDate := some 20070704\ndelivered := some 20070704\naltReport := some 20070719\nrival := .auctionBuyer",
+   "note": "대법원이 내린 결론은 대항요건을 갖춰 대항력을 취득했다는 것(s26)뿐이어서 약한 목표 Perfected w로 옮겼다. 경매 매수인에 대한 Opposable w는 매각으로 소멸하는 최선순위 권리의 등기일(seniorDate)이 판결문에 없어 증명할 수 없다. s7은 원심 인정사실을 소개한 문장이고 대법원이 s25('앞서 본 사실관계')·s26('이 사건 아파트를 인도받은 피고')에서 그대로 받아 판단했다. 외국국적동포인 가족의 국내거소신고(s7: 2007. 7. 19.)가 주민등록과 같은 효과를 가진다는 것은 이 판결의 법적 판단이어서 인정사실로 넣지 않고, 날짜 없이 '주민등록 요건이 있다'는 판단 전제(a1)로만 받았다. 모델의 registered 날짜는 s7의 국내거소신고일이다. 원고의 소유권 취득일은 대금 납부일이 적혀 있지 않아(소유권이전등기 2012. 5. 17.만 있음) rivalDate로 옮기지 않았다. [다툰 점 검토 2026-12] 외국인등록·거소신고가 주민등록에 갈음하는지가 다툰 점이다. 판단 전제로 ‘주민등록 요건이 있다’를 받던 것을 버리고, 신고를 사실(altReport)로 받아 규칙 AltPerfected로 증명한다.",
    "same_case_doctrine": []
   }
  ]

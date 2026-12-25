@@ -88,6 +88,8 @@ inductive Undo
   /-- 채무불이행 등을 이유로 한 해제. -/
   | rescission
   | agreedRescission
+  /-- 가장행위라는 다툼이 있는 합의해제. -/
+  | disputedRescission
   /-- 환매 약정에 따른 새 매매. -/
   | repurchase
   /-- 나중에 다시 분양받기로 한 약정. -/
@@ -140,6 +142,8 @@ structure World where
   nameRecoveryOnly : Prop
   /-- 평가: 화해의 기초 법률관계에 비추어 무상이다. -/
   substantivelyGratuitous : Prop
+  /-- 평가: 다툼이 있는 합의해제가 가장행위다. -/
+  shamRescission : Prop
 
 /-! ## 법령 규칙 -/
 
@@ -194,8 +198,11 @@ def Onerous (w : World) : Prop :=
 /-- 양도의 적극 요건. -/
 def TransferMet (w : World) : Prop := InScope w ∧ Onerous w
 
-/-- [법리] 해제는 계약의 효력을 소급해 없앤다. 환매, 나중의 약정·화해는 해제가 아니다. -/
-def Undone (w : World) : Prop := w.undo = .rescission ∨ w.undo = .agreedRescission
+/-- [법리] 해제는 계약의 효력을 소급해 없앤다. 환매, 나중의 약정·화해는 해제가 아니다.
+가장행위인 합의해제는 통정허위표시라서 효력이 없으므로, 다툼이 있으면 가장행위가 아니어야 한다. -/
+def Undone (w : World) : Prop :=
+  w.undo = .rescission ∨ w.undo = .agreedRescission ∨
+    (w.undo = .disputedRescission ∧ ¬ w.shamRescission)
 
 /-- [법리] 무효인 계약에 따른 이전은 양도가 아니다. 다만 허가 잠탈 목적 거래에서 등기가 남고 대금을
 보유하면 과세한다(대법원 2011. 7. 21. 전원합의체). -/
@@ -236,5 +243,6 @@ def World.base : World where
   permitEvasion := False
   nameRecoveryOnly := False
   substantivelyGratuitous := False
+  shamRescission := False
 
 end VJK.PIT.Transfer

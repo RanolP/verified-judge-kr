@@ -416,28 +416,21 @@
    },
    "assessments": [
     {
-     "name": "a1",
-     "src": "s29",
-     "quote": "아이디어의 영역에 속하거나 다른 프로그램에서도 이미 사용되는",
-     "prop": "w.sharedPartsCommonplace",
-     "note": "피고 영상물 1이 차용한 모티브·일부 구성(개별 요소)에 관한 판단."
-    },
-    {
      "name": "a2",
      "src": "s37",
      "quote": "프로그램의 성격, 등장인물, 구체적인 사건의 진행과 내용 및 그 구성 등에서 표현상의 상당한 차이",
      "prop": "w.distinctivePartsDiffer"
     }
    ],
-   "model": "sharedPartsCommonplace := True\ndistinctivePartsDiffer := True",
-   "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)",
+   "model": "distinctivePartsDiffer := True",
+   "status": "unproved",
    "doctrines_used": [
     "compare_creative_only"
    ],
-   "note": "평가 전제 둘에 기댄 증명이다. 차이의 근거 사실(전문 연기자·대본·코미디)은 [s34]~[s36].",
-   "same_case_doctrine": []
+   "note": "차이의 근거 사실(전문 연기자·대본·코미디)은 [s34]~[s36].",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "두 영상물의 공통 부분(기본 모티브·일부 구성, [s33])이 흔하다는 문장이 없다. [s29]는 원고 영상물의 개별 요소에 관한 말이고 [s30]은 선택·배열의 창작적 개성을 인정한다. 차이([s37])만으로는 비유사가 도출되지 않는다."
   },
   {
    "id": "2014다49180-3",

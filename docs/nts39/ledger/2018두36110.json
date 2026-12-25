@@ -159,7 +159,8 @@
      "name": "f3",
      "src": "s18",
      "quote": "원고가 유엔아이라이프의 발행주식 전부를 취득한",
-     "prop": "({ rel := .self, bp := 10000 } : Holder) ∈ w.holders"
+     "prop": "({ rel := .self, bp := 10000 } : Holder) ∈ w.holders",
+     "note": "값의 출처: bp 10000은 s18 '유엔아이라이프의 발행주식 전부를 취득'의 '전부'(100%, 만분율)다."
     },
     {
      "name": "f4",

@@ -30,18 +30,24 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소외 1 주식회사가 소외 2 주식회사에 흡수합병됨에 따라 위 소외 1 주식회사 주식에 갈음하여 소외 2 주식회사의 주식 301,293주" -/
   f1 : w.mergerShareSwap = true
 
-theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .mergerLoss hf.f1
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s18] 원문: "일반적으로 공정·타당하다고 인정되는 기업회계기준을 적용한 것이라고 볼 수 없고" -/
+  a1 : ¬ w.accountingAllows
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDeductible w := by
+  exact .mergerLoss hf.f1 ha.a1
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    mergerShareSwap := true }
+    mergerShareSwap := true
+    accountingAllows := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

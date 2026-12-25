@@ -182,8 +182,8 @@
     },
     {
      "name": "f2",
-     "src": "a8",
-     "quote": "원고 소유의 고정자산인 서울 영등포구 당산동 3가 81 외 2필지 및 그 지상 건물들을",
+     "src": "a16",
+     "quote": "이 사건 부동산을 양도함으로써",
      "prop": "w.item = Item.asset",
      "accepted": {
       "how": "affirmed",

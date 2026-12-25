@@ -189,7 +189,7 @@
      "prop": "w.keptBuyerPosition"
     }
    ],
-   "goal": "LandCharge w",
+   "goal": "LandItem w",
    "doctrines_used": [
     "buyer_position"
    ],

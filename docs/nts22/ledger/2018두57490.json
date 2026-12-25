@@ -449,7 +449,7 @@
    "assessments": [],
    "status": "proved",
    "goal": "ExcessOverNetBarred w",
-   "proof": "exact ⟨OriginalClosed.assessed 20101215 20120302 hf.f1 hf.f3 hf.f2 hf.f4 (by decide) hf.f5,\n  2431933071, 2163309945, hf.f6, hf.f7, by decide, by decide⟩",
+   "proof": "exact ⟨OriginalClosed.assessed 20101215 20120302 hf.f1 hf.f3 hf.f2 hf.f4 (by decide) hf.f5 (by decide),\n  2431933071, 2163309945, hf.f6, hf.f7, by decide, by decide⟩",
    "doctrines_used": [
     "closed_original"
    ],

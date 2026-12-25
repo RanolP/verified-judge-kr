@@ -32,9 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "1998년 제1기에 세금계산서의 수수 없이 원교희로부터 경유를 공급받아" -/
   f2 : w.supplyPeriod = some 19981
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : WrongPeriod w := Or.inl hf.f1
-  simp [Barred, h]
+theorem holding (w : World) (hf : Findings w) : WrongPeriod w ∧ ¬ ProvisoExcused w := by
+  refine ⟨Or.inl hf.f1, ?_⟩
+  simp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1]
 
 #assert_no_extra_axioms holding
 

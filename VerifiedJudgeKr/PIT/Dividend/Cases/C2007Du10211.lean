@@ -27,20 +27,20 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "재평가적립금을 자본에 전입함으로써 취득한" -/
-  f1 : w.bonusSource = some .revaluation
+  /-- [s14] 원문: "토지의 재평가차액에 상당하는 재평가적립금을 자본에 전입함으로써 취득한" -/
+  f1 : w.bonusSource = some .landRevaluation
   /-- [s14] 원문: "부분이 시행되기 전에 소외 주식회사가 토지의 재평가차액에 상당하는 재평가적립금을 자본에 전입함으로써 취득한 것" -/
   f2 : w.bonusBeforeLandClause = true
 
 theorem holding (w : World) (hf : Findings w) : BonusExcluded w := by
-  exact Or.inr ⟨hf.f1, Or.inr hf.f2⟩
+  exact Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    bonusSource := some .revaluation
+    bonusSource := some .landRevaluation
     bonusBeforeLandClause := true }
 
 theorem consistent : Findings model := by

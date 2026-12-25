@@ -161,7 +161,15 @@
      "prop": "w.mergerShareSwap = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s18",
+     "quote": "일반적으로 공정·타당하다고 인정되는 기업회계기준을 적용한 것이라고 볼 수 없고",
+     "prop": "¬ w.accountingAllows",
+     "note": "원심 판단, s19에서 수긍. 기업회계관행도 없다고 함"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s16",
@@ -171,8 +179,8 @@
     "merger_swap"
    ],
    "goal": "NotDeductible w",
-   "proof": "exact .mergerLoss hf.f1\n",
-   "model": "mergerShareSwap := true",
+   "proof": "exact .mergerLoss hf.f1 ha.a1\n",
+   "model": "mergerShareSwap := true\naccountingAllows := False",
    "same_case_doctrine": [
     "merger_swap"
    ]

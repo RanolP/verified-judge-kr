@@ -324,7 +324,7 @@
 
 ## 다른 작업의 반대 결론 재현 (`fa30bef1:docs/opposite_check_main22.md`)
 
-그 문서의 재현 파일(nts55, pit98, gift45b, gift45, gift44)을 고친 뒤의 이 브랜치에서 다시 돌렸다. 18개 정리가 모두 컴파일된다
+그 문서의 재현 파일(nts55, pit98, gift45b, gift45, gift44)을 고친 뒤의 이 브랜치에서 다시 돌렸다. 15개 정리가 모두 컴파일된다
 (출력은 `depends on axioms: [propext]` 또는 `does not depend on any axioms`). 원인 설명은 아래에서 규칙과 판결문으로 다시 확인한 것만 적는다.
 
 | 쟁점 | 처리 | 내용 |

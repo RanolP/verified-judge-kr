@@ -333,14 +333,15 @@
    ],
    "model": "issuedAfterPeriod := some true\nsupplyYear := some 1998",
    "status": "proved",
-   "goal": "Barred w",
-   "proof": "have h : WrongPeriod w := Or.inl hf.f1\nsimp [Barred, h]",
+   "goal": "WrongPeriod w ∧ ¬ ProvisoExcused w",
+   "proof": "refine ⟨Or.inl hf.f1, ?_⟩\nsimp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1]",
    "doctrines_used": [
     "wrong_period"
    ],
    "same_case_doctrine": [
     "wrong_period"
-   ]
+   ],
+   "note": "목표: 다툰 것은 소급작성분에 시행령 제60조 제2항 단서가 적용되는지라 `Barred`에서 바꿨다. 교부특례(제54조)는 다툼이 아니어서 목표에 없다."
   }
  ]
 }

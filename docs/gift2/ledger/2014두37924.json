@@ -200,27 +200,30 @@
      "prop": "w.deal = .moneyLoan"
     },
     {
-     "name": "f2",
-     "src": "s22",
-     "quote": "특수관계에 있지 아니한 소외인",
-     "prop": "¬ w.lenderRelated"
-    },
-    {
-     "name": "f3",
-     "src": "s22",
-     "quote": "특수관계에 있지 아니한 소외인",
-     "prop": "¬ w.relatedToCounterparty"
-    },
-    {
      "name": "f4",
      "src": "s22",
      "quote": "법 제2조 제3항, 제41조의4 제1항 제1호, 제42조 제1항 제2호 등을 적용하여",
      "prop": "w.grounds = [.comprehensive, .loan, .useOfService]"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s22",
+     "quote": "특수관계에 있지 아니한 소외인",
+     "prop": "¬ w.lenderRelated",
+     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
+    },
+    {
+     "name": "a2",
+     "src": "s22",
+     "quote": "특수관계에 있지 아니한 소외인",
+     "prop": "¬ w.relatedToCounterparty",
+     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
+    }
+   ],
    "goal": "NotChargeable w",
-   "proof": "refine Or.inr (Or.inr ⟨by simp [hf.f4], ?_⟩)\nintro g hg h\nsimp [hf.f4] at hg\nrcases hg with rfl | rfl | rfl\n· exact h.2 (Or.inl ⟨hf.f1, hf.f2⟩)\n· exact hf.f2 h.1\n· exact h.1 hf.f1",
+   "proof": "refine Or.inr (Or.inr ⟨by simp [hf.f4], ?_⟩)\nintro g hg h\nsimp [hf.f4] at hg\nrcases hg with rfl | rfl | rfl\n· exact h.2 (Or.inl ⟨hf.f1, ha.a1⟩)\n· exact ha.a1 h.1\n· exact h.1 hf.f1",
    "model": "deal := .moneyLoan, grounds := [.comprehensive, .loan, .useOfService]",
    "doctrines_used": [
     "limit_loan",

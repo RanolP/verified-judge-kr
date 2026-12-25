@@ -42,7 +42,7 @@
  "evaluative": [
   "specialCircumstance",
   "knewObstacle",
-  "obstacleResolvable"
+  "obstacleResolvable", "delayForLegalReason"
  ],
  "rule_predicates": [
   "OldLaw",

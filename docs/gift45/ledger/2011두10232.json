@@ -318,10 +318,10 @@
     },
     {
      "name": "f5",
-     "src": "s16",
-     "quote": "원심판결의 위 부분 판단에 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어난 잘못이 없다",
-     "prop": "w.consent = none",
-     "note": "상고이유의 일방성·명의신탁 부정 주장을 배척한 판단. World 정의상 none은 그런 경우를 포함하고, 일방성의 증명책임은 명의자에게 있다(87누1052)."
+     "src": "s30",
+     "quote": "원고의 부 소외인은 원고의 대리인으로서 원고 명의로",
+     "prop": "w.consent = some true",
+     "note": "제1심 이유를 인용한 원심과 기록에서 대법원이 직접 적은 사실이다. 대리인으로서 계좌를 개설했으므로 명의자의 승낙이 있다. 종전에는 상고이유 배척(s16)을 consent = none으로 받았다."
     }
    ],
    "assessments": [
@@ -343,7 +343,7 @@
    "doctrines_used": [],
    "status": "proved",
    "proof": "refine ⟨?_, ?_, ?_⟩\n· have _ := hf.f4\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· simp [Unilateral, hf.f5]\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nregDate := some 20051231\nownerDiffers := True\navoidance := True",
+   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nregDate := some 20051231\nownerDiffers := True\navoidance := True\nconsent := some true",
    "note": "2005. 12. 31. 명의개서분. '최초의 명의신탁 주식'이라는 법원의 판단에서 실제소유자가 명의자와 다르다는 것(ownerDiffers)만 받았다. Deemed w는 본문 요건만 말한다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "same_case_doctrine": []
   },

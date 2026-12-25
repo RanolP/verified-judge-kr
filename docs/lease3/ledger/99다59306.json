@@ -155,17 +155,23 @@
      "src": "s11",
      "quote": "소외 2의 주민등록은 이 사건 아파트에 관하여 소외 3 명의의 소유권이전등기가 경료된 1996. 5. 7. 이전에는 주택임대차의 대항력 인정의 요건이 되는 적법한 공시방법으로서의 효력이 없고",
      "prop": "∀ d : Nat, d < 19960507 → ¬ w.regPublic d"
+    },
+    {
+     "name": "a2",
+     "src": "s14",
+     "quote": "낙찰자가 임대차계약의 대항력을 부인하고 임대보증금 지급을 거절한다고 하여 이를 신의성실의 원칙에 위배된다고 할 수는 없고",
+     "prop": "¬ w.denialBarred"
     }
    ],
-   "goal": "OppDefeated w",
+   "goal": "OppDefeated w ∧ ¬ w.denialBarred",
    "doctrines_used": [
     "registration_notice",
     "auction_senior"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨19960507, by simp [refDate, hf.f2, hf.f3], ha.a1⟩))",
+   "proof": "exact ⟨Or.inr (Or.inr (Or.inl ⟨19960507, by simp [refDate, hf.f2, hf.f3], ha.a1⟩)), ha.a2⟩",
    "model": "rival := .auctionBuyer\nseniorDate := some 19960507\nrivalDate := some 19971119\nregPublic := fun d => 19960507 ≤ d",
-   "note": "옛 추출은 인도·주민등록을 true로 두고 beforeSenior = false로 받았다. 여기서는 법원이 1996. 5. 7. 전의 주민등록에 공시 효력이 없다고 본 판단(a1)과 소멸한 근저당권의 설정일(f3)에서 끌어냈다. 소외 2 본인의 전입신고일과 인도일은 판결문에 따로 없어 옮기지 않았다.",
+   "note": "옛 추출은 인도·주민등록을 true로 두고 beforeSenior = false로 받았다. 여기서는 법원이 1996. 5. 7. 전의 주민등록에 공시 효력이 없다고 본 판단(a1)과 소멸한 근저당권의 설정일(f3)에서 끌어냈다. 소외 2 본인의 전입신고일과 인도일은 판결문에 따로 없어 옮기지 않았다. [다툰 점 검토 2026-12] 낙찰자의 대항력 부인이 신의칙에 어긋나는지를 다퉜으므로 목표에 ¬denialBarred를 더했다.",
    "same_case_doctrine": [
     "auction_senior",
     "registration_notice"

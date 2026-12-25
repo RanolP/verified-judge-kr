@@ -150,14 +150,14 @@
      "prop": "w.leaseOver"
     }
    ],
-   "goal": "Priority w",
+   "goal": "Priority w ∧ w.leaseOver",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨x, hx, hle⟩ := hf.f2\nhave he : EffectiveBefore w 19950109 :=\n  effective_intro w 19950109 x 19941116 hx hf.f3 (by omega) (by decide)\nexact ⟨⟨hf.f1, ha.a1⟩, Or.inr ⟨Or.inl hf.f5, 19950109, hf.f6, ⟨he, 19941128, hf.f4, by decide⟩, fun _ => by decide⟩⟩",
+   "proof": "obtain ⟨x, hx, hle⟩ := hf.f2\nhave he : EffectiveBefore w 19950109 :=\n  effective_intro w 19950109 x 19941116 hx hf.f3 (by omega) (by decide)\nexact ⟨⟨⟨hf.f1, ha.a1⟩, Or.inr ⟨Or.inl hf.f5, 19950109, hf.f6, ⟨he, 19941128, hf.f4, by decide⟩, fun _ => by decide⟩⟩, ha.a2⟩",
    "model": "delivered := some 19941010\nregistered := some 19941116\nfixedDate := some 19941128\nrival := .secured\nrivalDate := some 19950109\ndeposit := some 20000000",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩\n· rfl\n· exact ⟨19941010, rfl, by decide⟩\n· rfl\n· rfl\n· rfl\n· rfl\n· rfl\n· exact Or.inl rfl\n· exact True.intro",
-   "note": "목적물이 판결문에 '이 사건 부동산'으로만 적혀 있어 premises를 사실로 옮기지 못했다. 주거용 건물이라는 점(a1)은 법원이 피고를 이 법의 '대항력을 갖춘 임차인'이라고 한 판단에서 받았다. 검토자가 이 구절로 Housing을 받을 수 있는지 봐야 하고, 받을 수 없으면 미증명(no_facts)이다. 입주일은 '그 무렵 … 입주한 다음 1994. 11. 16. 전입신고'에서 전입신고일 이전이라는 것만 옮겼다(모델의 1994. 10. 10.은 임의 값). 대법원의 실제 쟁점은 임차인이 스스로 낙찰받아 대금을 내면 혼동으로 임대차가 종료되어 구 제3조의2 제1항 단서의 제한이 없다는 것이다. 본문 요건 Priority만 증명했고, 임대차 종료 판단(a2)은 증명에 쓰지 않았다(막는 사유 TermBar가 없음을 보이는 재료). 낙찰·대금 납부(1996. 10. 1.)와 배당요구(1996. 5. 23.)는 World에 필드가 없다.",
-   "same_case_doctrine": []
+   "note": "목적물이 판결문에 '이 사건 부동산'으로만 적혀 있어 premises를 사실로 옮기지 못했다. 주거용 건물이라는 점(a1)은 법원이 피고를 이 법의 '대항력을 갖춘 임차인'이라고 한 판단에서 받았다. 검토자가 이 구절로 Housing을 받을 수 있는지 봐야 하고, 받을 수 없으면 미증명(no_facts)이다. 입주일은 '그 무렵 … 입주한 다음 1994. 11. 16. 전입신고'에서 전입신고일 이전이라는 것만 옮겼다(모델의 1994. 10. 10.은 임의 값). 대법원의 실제 쟁점은 임차인이 스스로 낙찰받아 대금을 내면 혼동으로 임대차가 종료되어 구 제3조의2 제1항 단서의 제한이 없다는 것이다. 본문 요건 Priority만 증명했고, 임대차 종료 판단(a2)은 증명에 쓰지 않았다(막는 사유 TermBar가 없음을 보이는 재료). 낙찰·대금 납부(1996. 10. 1.)와 배당요구(1996. 5. 23.)는 World에 필드가 없다. [다툰 점 검토 2026-12] 임대차 종료 여부(구 제3조의2 제1항 단서)를 다퉜으므로 목표에 leaseOver를 더했다.",
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩\n· rfl\n· exact ⟨19941010, rfl, by decide⟩\n· rfl\n· rfl\n· rfl\n· rfl\n· rfl\n· exact Or.inl rfl\n· exact True.intro"
   }
  ]
 }

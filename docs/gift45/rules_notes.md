@@ -143,3 +143,9 @@
   상속)로 좁혀 적었다. `NeglectCovers`의 2014. 1. 1. 경계는 판결이 아니라 제13557호 부칙에서 계산한 것임을 적었다.
 - 남겨 둔 점: `Unilateral w`는 `consent = some false` 한 사실에서 바로 닫힌다. 일방적 등기라는 인정사실과 87누512 등의
   법리로 결론이 나는 구조여서 목표로 두었다. `consent`를 평가로 볼지는 사람 검토에서 정할 일이다.
+
+## 2026-12-25 독립 검토 뒤
+
+판정 전체는 `docs/independent_review_gift45_pit98_nts55_inh13.md`.
+
+- `consent`는 판결문에 적힌 동의·위임 사실에서만 적는다. 법원이 일방적 명의개서 주장을 배척했다는 것을 `consent = none`으로 받지 않는다(`Unilateral`이 `some false`만 보므로 `none`이면 근거 없이 `¬Unilateral`이 닫힌다). 2011두10232, 2016두1165는 대리·위임 사실로 바꿨고, 2014두2331은 사실이 없어 판단 `consent ≠ some false`로 받았다.

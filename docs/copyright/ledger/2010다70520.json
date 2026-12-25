@@ -272,21 +272,22 @@
     "src": "s24",
     "quote": "필요한 심리를 다하지 아니함으로써 판결에 영향을 미친 위법이 있다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s19",
-     "quote": "원고의 위 각 서적 이전에 저술된 기존 다른 저작물들의 해당 부분과 표현이 동일 또는 유사",
-     "prop": "w.partsInEarlierWorks",
-     "note": "연번 10 등 일부 부분에 관한 이 법원의 인정."
-    }
-   ],
+   "findings": [],
    "model": "partsInEarlierWorks := True",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "다투어진 부분별로 창작성·의거·유사성·비중을 심리하라고 파기환송하였다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s19",
+     "quote": "원고의 위 각 서적 이전에 저술된 기존 다른 저작물들의 해당 부분과 표현이 동일 또는 유사",
+     "prop": "w.partsInEarlierWorks",
+     "note": "연번 10 등 일부 부분에 관한 이 법원의 비교 판단(동일 또는 유사)."
+    }
+   ]
   },
   {
    "id": "2010다70520-2",

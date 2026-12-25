@@ -23,7 +23,7 @@ namespace I1
 [s28] 원문: "원심이, 이 사건 주식의 시가를 1주당 11,478원으로 보고 이 사건 처분이 적법하다고 판단한 것은 앞서 본 규정과 법리에 따른 것으로 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2013. 5. 28. 법률 제11845호로 개정되기 전의 것) 제60조 제1항" -/
   f1 : w.act = some .ietga
@@ -35,16 +35,24 @@ structure Findings (w : World) : Prop where
   f4 : w.baseDate = 20120524
   /-- [s9] 원문: "2012. 5. 24. 특수관계에 있는 에스디와이 주식회사에 코스닥시장상장법인으로서 원고가 최대주주인 동양이엔피 주식회사의 발행주식 680,000주(이하 ‘이 사건 주식’이라 한다)를 1주당 8,800원 합계 5,984,000,000원에 시간외대량매매 방식으로 양도하였는데" -/
   f5 : ∃ e, e ∈ w.evidence ∧ e.kind = .sale ∧ e.own = true ∧ e.date = some 20120524 ∧ e.amount = 5984000000
+  /-- [s9] 원문: "원고는 2012. 5. 24. 특수관계에 있는 에스디와이 주식회사에" -/
+  f6 : w.toCorporation = true
+  /-- [s9] 원문: "1주당 8,800원" -/
+  f7 : w.unitPrice = some 8800
+  /-- [s9] 원문: "당일 이 사건 주식의 한국거래소 최종 시세가액(이하 ‘종가’라 한다)은 1주당 9,200원이었다" -/
+  f8 : w.closingPrice = some 9200
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s26] 원문: "‘양도일 이전ㆍ이후 각 2개월 동안 공표된 매일의 종가 평균액 9,565원에 최대주주 등 할증률 20%를 가산한 금액’인 1주당 11,478원을 이 사건 주식의 시가로 보아" -/
   a1 : w.suppApplied
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
-  simp only [Lawful, hf.f3]
-  refine ⟨Or.inr ⟨?_, hf.f2⟩, ha.a1⟩
-  simp [NewLaw, hf.f1]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w ∧ ¬ CorpPriceExempt w := by
+  refine ⟨?_, ?_⟩
+  · simp only [Lawful, hf.f3]
+    refine ⟨Or.inr ⟨?_, hf.f2⟩, ha.a1⟩
+    simp [NewLaw, hf.f1]
+  · simp [CorpPriceExempt, hf.f6, hf.f7, hf.f8]
 
 #assert_no_extra_axioms holding
 
@@ -56,10 +64,13 @@ def model : World :=
     method := .supplementary
     baseDate := 20120524
     evidence := [{ kind := .sale, amount := 5984000000, date := some 20120524, own := true }]
-    suppApplied := True }
+    suppApplied := True
+    toCorporation := true
+    unitPrice := some 8800
+    closingPrice := some 9200 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩⟩, ⟨trivial⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

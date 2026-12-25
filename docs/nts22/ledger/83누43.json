@@ -88,16 +88,23 @@
      "src": "s9",
      "quote": "건축금지가 해제된 때로부터 1년 6월이 경과됨",
      "prop": "w.exclusionLapsed = some true"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.surchargeRaised = none",
+     "note": "판결문 전체에서 해제 사실의 부지와 통지 흠결만 다투었다. 사실상 사용·제외 토지·건축금지 여부는 다툼이 없다."
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "PropertySurchargeArises w",
-   "proof": "exact hf.f1",
+   "proof": "exact ⟨hf.f1, fun g hg => by simp [hf.f2] at hg⟩",
    "doctrines_used": [
     "accrual_automatic"
    ],
-   "model": "exclusionLapsed := some true",
+   "model": "exclusionLapsed := some true\nsurchargeRaised := none",
    "same_case_doctrine": [
     "accrual_automatic"
    ]

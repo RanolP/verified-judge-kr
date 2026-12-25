@@ -206,7 +206,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "다툼(감사원 처분지시가 예외 사유인지)은 규칙 NoticeExcuse에 옮겼다. 빠진 사실: (1) 과세예고통지를 하지 않았다는 인정사실(s16·s25는 '하지 않았더라도'라는 가정 표현뿐이다), (2) 통지 대상임을 정할 납세고지 세액(2012. 8. 10. 당시 300만 원 이상).",
+   "unproved_reason": "처분일과 고지세액은 1심 b25(2심 a9 청구취지)에 있다. 과세예고통지를 하지 않았다는 인정사실은 하급심에도 없다(2심 a13은 원고 주장이고, 2심은 이를 배척했다).",
    "model": "dispDate := some 20120810\ndisposition := .assessment\ndispTax := .corp\nnoticeRaised := some [.auditBoardDirective]",
    "conclusion": {
     "src": "s23",

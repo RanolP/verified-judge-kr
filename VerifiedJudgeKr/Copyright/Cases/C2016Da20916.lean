@@ -40,7 +40,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.ramCopyHasIndependentValueHere
   /-- [s19] 원문: "피고 다쏘 시스템 에스에이가 저작권을 가지고 있는" -/
   a2 : w.holderUndisputed
-  /-- [s19] 원문: "카티아(CATIA) 소프트웨어" -/
+  /-- [s19] 원문: "피고 다쏘 시스템 에스에이가 저작권을 가지고 있는 카티아(CATIA) 소프트웨어" -/
   a3 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ TemporaryCopyExemptionInapplicable w := by

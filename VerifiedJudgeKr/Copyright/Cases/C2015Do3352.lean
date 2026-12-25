@@ -31,14 +31,14 @@ structure Findings (w : World) : Prop where
   f1 : w.usedCircumventionDevice
   /-- [s23] 원문: "실제로 공연행위를 한 사람은 공소외 노래방 영업주들" -/
   f2 : w.karaokeRoomPlayed
-  /-- [s22] 원문: "음악저작권협회의 공연권" -/
+  /-- [s19] 원문: "음악저작권협회로부터 신곡의 판매 수량에 관계없이 정액제로 공연행위에 대하여 허락을 받은" -/
   f3 : w.managedByClaimant
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "이 사건 보호조치를 통한 인증을 당연한 전제로 하고 있는 것" -/
   a1 : w.licensePremisedOnProtection
-  /-- [s17] 원문: "음악저작물의 내용에 대한 접근을 방지하거나 억제" -/
+  /-- [s13] 원문: "음악저작물의 복제·배포에 관한 이용허락" -/
   a2 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by

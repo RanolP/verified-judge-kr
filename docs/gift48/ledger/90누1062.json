@@ -113,11 +113,19 @@
      "prop": "w.performed = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "법령상 또는 행정상의 정당한 사유로 인하여 그 출연의 이행이 지연되었다고도 볼 수 없어",
+     "prop": "¬ w.delayForLegalReason",
+     "note": "원고가 다툰 지연 사유의 배척(s12 뒷부분 '또한 …'에서 이 법원이 원심을 수긍하며 덧붙인 판단)"
+    }
+   ],
    "status": "proved",
    "goal": "¬ OldDecedentRoute w",
-   "proof": "intro h\nhave := h.2.2.1\nrw [hf.f1] at this\ncases this",
-   "model": "performed := some false",
+   "proof": "intro h\nrcases h.2.2.1 with hp | hd\n· rw [hf.f1] at hp\n  cases hp\n· exact ha.a1 hd\n",
+   "model": "performed := some false\ndelayForLegalReason := False",
    "same_case_doctrine": [
     "actual_performance"
    ]

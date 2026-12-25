@@ -157,15 +157,23 @@
      "prop": "w.booksNotExamined = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "위 장부와 증빙서류가 미비 또는 허위라는 주장입증이 없는",
+     "prop": "w.futilityNotShown",
+     "note": "원심 판단, s16이 수긍. 94누15202 예외의 배제."
+    }
+   ],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
    "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3, ha.a1⟩",
    "note": "혼합과세(Mixed)는 어느 부분이 어떻게 섞였는지 사실이 없어 증명에 쓰지 않았다. 장부를 냈는데 조사하지 않고 추계한 쪽만 증명했다.",
-   "model": "estimated := true\nsubmittedForReview := true\nbooksNotExamined := true",
+   "model": "estimated := true\nsubmittedForReview := true\nbooksNotExamined := true\nfutilityNotShown := True",
    "same_case_doctrine": []
   }
  ]

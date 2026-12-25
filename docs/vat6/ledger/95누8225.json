@@ -92,8 +92,8 @@
    "set": "holdout",
    "old_expect": "supply",
    "old_note": "원고는 건물 일부를 임대하다가 1991.10.14. 건물·대지를 38억원에 매도하고 계약금·중도금을 받아 이전등기를 한 뒤 폐업신고를 하였다. 대법원은 그 목적이 사업폐지에 있더라도 사업자가 계약상 원인으로 재화를 공급한 것이므로 과세대상이라는 원심을 지지하였다.",
-   "goal": "Supplied w",
-   "proof": "exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩",
+   "goal": "Supplied w ∧ CausedBeforeClosure w",
+   "proof": "exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s10",
@@ -129,12 +129,25 @@
      "src": "s10",
      "quote": "그 소유권이전등기를 경료하여 준",
      "prop": "w.actor = some .supplier"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "1991.10.14. 위 대지 및 그 지상의 이 사건 건물을",
+     "prop": "w.contractedOn = some 19911014"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "같은 해 12.23. 임대업의 폐업신고를 하였으며",
+     "prop": "w.closedOn = some 19911223"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "business := some .retail\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier",
-   "same_case_doctrine": []
+   "model": "business := some .retail\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ncontractedOn := some 19911014\nclosedOn := some 19911223",
+   "same_case_doctrine": [],
+   "note": "원고는 폐업 때의 잔존재화라고 다퉜다. 계약이 폐업 전이라는 것까지를 목표에 넣었다. closedOn은 폐업신고일이다. 실제 폐업일을 따로 인정한 문장은 없다(표시)."
   }
  ]
 }
