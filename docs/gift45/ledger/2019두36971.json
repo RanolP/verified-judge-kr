@@ -619,11 +619,15 @@
      "note": "뒤의 폐쇄일에 다시 의제할 수 있는지가 쟁점이고, 이 전제는 앞 폐쇄일에 의제 대상이 되었다는 대법원의 판단이다."
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "retained_not_again"
+   ],
    "status": "proved",
    "model": "lawBefore := some 13557\nasset := .share\nrecord := .shareRegister\nownerDiffers := True\norigin := .retained\npriorDeemable := True",
    "note": "옮긴 사실은 3차 주식(7,800주, 2008. 12. 28.경 명의개서)의 것이다. 2009. 12. 28.분 14,827주(s61), 2011. 7. 10.분 9,428주(s79)도 같은 판단이다. 2026-12-25: 그대로 남은 주식의 재의제 배제(s32)를 Origin.retained·Repeated에 넣고 증명했다. 같은 전제에서 본문 요건 Deemed w도 여전히 증명된다(Deemed는 배제 사유를 담지 않는 설계이고, 그 설계는 사람이 정한다).",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "retained_not_again"
+   ],
    "goal": "Repeated w",
    "proof": "have _ := hf.f3\nrefine Or.inl ?_\nsimp only [hf.f4]\nexact Or.inr ha.a2"
   },

@@ -33,7 +33,7 @@
    "unproved:court_undetermined": 8,
    "unproved:vocab_gap": 1,
    "proved_pure": 6,
-   "same_case": 9,
+   "same_case": 10,
    "proved_weak": 6
   },
   "holdout": {

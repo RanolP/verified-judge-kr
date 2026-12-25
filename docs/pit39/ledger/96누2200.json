@@ -120,19 +120,6 @@
    "court_conclusion": "unlawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "m1",
-     "quote": "제57조 제4항 제7호",
-     "prop": "w.item = Item.personal",
-     "note": "참조조문이 구 시행령 제57조④7호(인적용역)를 든다. 본문은 유형을 이름 붙이지 않는다."
-    },
-    {
-     "name": "f2",
-     "src": "s13",
-     "quote": "원고가 위 분양대행사무를 종료한 1990. 5. 31.",
-     "prop": "w.completed = some 19900531"
-    },
-    {
      "name": "f3",
      "src": "s13",
      "quote": "1992. 10. 9. 항소를 취하",
@@ -164,7 +151,7 @@
    "doctrines_used": [
     "disputedClaim"
    ],
-   "model": "item := Item.personal\ncompleted := some 19900531\nlitigationFinal := some 19921009\nyear := some 1990\ndisp := true",
+   "model": "litigationFinal := some 19921009\nyear := some 1990\ndisp := true",
    "same_case_doctrine": [
     "disputedClaim"
    ],

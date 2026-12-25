@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : w.lawBefore = none
   /-- [s13] 원문: "이 사건 교통사고가 발생한 장소는 교육기관인 성균관대학 구내에 있는 길로서" -/
   f3 : w.place = some .premises
-  /-- [m9] 원문: "도로교통법 제41조 제1항" -/
+  /-- [s13] 원문: "도로교통법 제41조 제1항" -/
   f4 : w.citesArt41 = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/

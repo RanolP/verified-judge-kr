@@ -11,10 +11,10 @@
   - 영역 하나를 옮기는 절차: (1) `python3 scripts/ledger/wfargs.py <영역>`의 출력을 인자로 워크플로 `scripts/ledger/area_workflow.js`를 실행한다(설계자가 `Rules.lean`·`rules.json`·`rules_notes.md`를 쓰고 시범 판결을 옮김 → 규칙 검토자 → 묶음별 작업자 → 묶음별 검토자). (2) `python3 scripts/ledger/finalize.py <영역>`(대장 전부 다시 생성, 집계, 옛 Lean 파일과 `scripts/<영역>` 삭제, 루트 import 교체, 진행표 갱신). (3) `lake build`, 커밋, 푸시, CI 확인.
   - 워크플로가 중간에 끊기면 `wfargs.py`가 끝난 판결을 빼고 남은 묶음만 내놓는다. 이미 `Rules.lean`이 있는 영역은 설계 단계를 건너뛰도록 워크플로 스크립트의 Design·RuleReview 호출을 빼고 돌린다.
   - cit40과 pit39는 옛 Lean 파일이 서로 이어져 있었다(옛 `PIT/TimingTransfer.lean`이 옛 `CIT.Timing`을 import). pit39를 먼저, cit40을 다음에 마무리했다.
-  - 이번 이전에서는 하급심 판결문 보강(cit52에서 한 것)을 하지 않는다. 남은 일이다.
+  - 하급심 보강은 2026-12-25에 뒤이어 했다. 범위는 `docs/lower_court_*.md`를 본다.
   - `docs/metrics.svg`는 `python3 scripts/render_metrics_svg.py`가 새 구조의 대장에서 만든다(`--check`로 최신인지 확인).
   - **현재 상태(2026-12-25)**: cit52를 포함한 61개 영역 전부를 옮겼다. 옮긴 영역은 옛 Lean 파일과 `scripts/<영역>`을 지웠고, `VerifiedJudgeKr.lean`이 `Rules.lean`과 `Cases.lean`을 import해 `lake build`가 확인한다. 2026-12-25에 38개 영역(vat17, vat21, vat29, vat6, ntc9, vat3, vat26, acq7, nts48, nts81, ltx106, prop107, adm19, nts22, nts15, nts47, pit94, pit101, pit88, pit17, pit80, pit127, pit20, cit67, cit93, cit40, pit39, gift38, gift48, cit28, cit34, cit41, cit19, cit25, defamation, nts14, copyright, gift2)의 이전·검토 브랜치를 모아 마무리했다. 수치는 `docs/ledger_progress.md`.
-  - 아직 합치지 않은 브랜치: nts14 고치기, 먼저 옮긴 22개 영역의 하급심 보강·숨은 평가 고치기.
+  - nts14 고치기와 22개 영역의 하급심 보강·숨은 평가 고치기는 통합에 들어왔다(`dd9ffa28`, `5436989d`, `08104372`).
   - copyright에는 사람이 정할 16항목이 남아 있다: `docs/copyright/rules_notes.md`의 "사람이 정할 것" 절(결정 전).
   - 명제는 에이전트가 옮겼고 사람 검토 전이다. 영역별 규칙 공백과 사람이 정할 문제는 `docs/<영역>/ledger_gaps.txt`, `rules_notes.md`, `review_notes.md`에 있다. `rules_notes.md`의 "옛 파일과 함께 import할 수 없다"류 기록은 옛 파일을 지우기 전의 상태다.
   - 워크플로가 사용량 한도로 끊기면 같은 실행 ID와 **같은 인자**(전체 묶음: `batches(a, skip=set())`)로 `resumeFromRunId` 재개를 하면 끝난 단계는 캐시에서 나온다. 인자 없이 재개하면 바로 실패한다.

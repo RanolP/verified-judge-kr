@@ -25,12 +25,8 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: disputedClaim
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "제57조 제4항 제7호" -/
-  f1 : w.item = Item.personal
-  /-- [s13] 원문: "원고가 위 분양대행사무를 종료한 1990. 5. 31." -/
-  f2 : w.completed = some 19900531
   /-- [s13] 원문: "1992. 10. 9. 항소를 취하" -/
   f3 : w.litigationFinal = some 19921009
   /-- [s8] 원문: "1990년 귀속 종합소득세" -/
@@ -51,14 +47,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w :=
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := Item.personal
-    completed := some 19900531
     litigationFinal := some 19921009
     year := some 1990
     disp := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
