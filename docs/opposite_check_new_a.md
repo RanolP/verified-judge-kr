@@ -428,3 +428,12 @@ exit 0
 - 반대 증명: 0
 
 시도한 방법으로는 안 나왔다. 2008두17134-2의 `MayRaiseOriginalDefects`와 `OriginalSuitMisdirected`, 2009두14439-1의 `NoticeIsDisposition`과 `NoticeDefectNotInherited`는 함께 서지만 서로 다른 물음이다(마). rules.json은 이 쌍을 적법·위법 양쪽 목표에 나눠 넣었으므로 목표 분류만으로는 반대로 보인다(라).
+
+## nts15 (VerifiedJudgeKr/NTS/GoodFaith/Rules.lean)
+
+- 규칙 갈래 10개, 시험한 갈래 10개. 못 한 갈래 없음.
+- 시험한 쟁점 86개(전제가 1개 이상). 전제가 없어 못 한 쟁점 34개.
+- 양성 대조: 증명된 쟁점 36개 중 35개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 0
+
+시도한 방법으로는 안 나왔다. 2개 사건은 합친 전제가 모순이라(쟁점마다 다른 사실) 합친 시험에서 뺐다.
