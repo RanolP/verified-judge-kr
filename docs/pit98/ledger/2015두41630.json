@@ -246,17 +246,30 @@
      "src": "s26",
      "quote": "2005년 귀속 양도소득세 189,809,060원(가산세 포함)을 경정·고지하였다",
      "prop": "w.premise = some (.inYear 2005)"
+    },
+    {
+     "name": "f10",
+     "src": "s22",
+     "quote": "2005. 12. 29.과 같은 달 30. 소외 3 명의로 그 소유권이전등기를 마쳤다",
+     "prop": "w.reg = some 20051229",
+     "note": "두 날 가운데 앞의 날."
+    },
+    {
+     "name": "f11",
+     "src": "s27",
+     "quote": "3자간 등기명의신탁 약정에 따라 명의수탁자인 소외 3 명의로 그 소유권이전등기를 마쳐준",
+     "prop": "w.regIsNominee = true"
     }
    ],
    "assessments": [],
-   "goal": "Unlawful w",
+   "goal": "Unlawful w ∧ (∀ r, ¬ RegBeforePay w r)",
    "doctrines_used": [
     "nominee_reg"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, hy⟩ := hf.f8\nhave h0 : 2006 * 10000 ≤ d := hy ▸ Nat.div_mul_le_self d 10000\nhave h1 : 19830101 ≤ d := Nat.le_trans (by decide) h0\nhave h2 : ¬ (Premise.inYear 2005).Fits d := by\n  intro h\n  have h' : d / 10000 = 2005 := h\n  rw [hy] at h'\n  exact absurd h' (by decide)\nexact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h1) hd).unlawful hf.f9 h2",
-   "model": "lawBefore := some 8144\ndecreeBefore := some 20720\ncontract := some 20051229\nfirstPartDue := some 20051229\nbalanceDue := some 20060119\npaid := some 20060120\npremise := some (.inYear 2005)",
-   "note": "본문(대금청산일)으로 증명했다. f8: 판결문은 대금을 청산한 날을 '2006. 1. 20. 무렵'이라고만 적어 정확한 날을 정하지 않았다. 그래서 paid = some 20060120이라고 쓰지 않고, '대금을 청산한 날이 있고 그 날이 2006년에 속한다'로 구절보다 약하게 옮겼다('2006. 1. 20. 무렵'이 2006년에 속한다는 읽기에 기댄다. 잔금 약정일 2006. 1. 19.(s21), 근저당권 말소 2006. 1. 20.(s24)와 맞는다). 명의수탁자(소외 3) 앞 등기(2005. 12. 29., 30., s22)는 이 판결의 법리(nominee_reg)에 따라 reg로 옮기지 않았다. 옮기면 제2호로 Lawful w도 증명된다. 중도금을 실제로 받은 날을 말하는 구절은 없어 firstPart는 옮기지 않고 약정일만 firstPartDue로 옮겼다. 옛 값과 결론 같음.",
+   "proof": "refine ⟨?_, ?_⟩\n· obtain ⟨d, hd, hy⟩ := hf.f8\n  have h0 : 2006 * 10000 ≤ d := hy ▸ Nat.div_mul_le_self d 10000\n  have h1 : 19830101 ≤ d := Nat.le_trans (by decide) h0\n  have h2 : ¬ (Premise.inYear 2005).Fits d := by\n    intro h\n    have h' : d / 10000 = 2005 := h\n    rw [hy] at h'\n    exact absurd h' (by decide)\n  exact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h1) hd).unlawful hf.f9 h2\n· intro r h\n  have := h.2.1\n  simp [hf.f11] at this",
+   "model": "lawBefore := some 8144\ndecreeBefore := some 20720\ncontract := some 20051229\nfirstPartDue := some 20051229\nbalanceDue := some 20060119\npaid := some 20060120\npremise := some (.inYear 2005)\nreg := some 20051229\nregIsNominee := true",
+   "note": "본문(대금청산일)으로 증명했다. f8: 판결문은 대금을 청산한 날을 '2006. 1. 20. 무렵'이라고만 적어 정확한 날을 정하지 않았다. 그래서 paid = some 20060120이라고 쓰지 않고, '대금을 청산한 날이 있고 그 날이 2006년에 속한다'로 구절보다 약하게 옮겼다('2006. 1. 20. 무렵'이 2006년에 속한다는 읽기에 기댄다. 잔금 약정일 2006. 1. 19.(s21), 근저당권 말소 2006. 1. 20.(s24)와 맞는다). 명의수탁자(소외 3) 앞 등기(2005. 12. 29., 30., s22)는 이 판결의 법리(nominee_reg)에 따라 reg로 옮기지 않았다. 옮기면 제2호로 Lawful w도 증명된다. 중도금을 실제로 받은 날을 말하는 구절은 없어 firstPart는 옮기지 않고 약정일만 firstPartDue로 옮겼다. 옛 값과 결론 같음. (2026-12-25: 다툰 주장을 목표에 넣었다.) 앞의 \"reg로 옮기지 않았다\"는 설명은 이 변경 전의 것이다. 이제 reg로 옮기고 regIsNominee로 제2호에서 뺀다. regIsNominee = false면 같은 사실에서 Lawful w가 증명된다.",
    "same_case_doctrine": [
     "nominee_reg"
    ]
