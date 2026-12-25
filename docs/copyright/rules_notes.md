@@ -90,6 +90,23 @@
 - 영역 밖의 `docs/statute_version_copyright_ltx106.md`에 있는 반대 결론 표(add_5~8)와 재현 표(L2)는 옮기기 전의 술어
   이름을 쓴다. 현재 이름은 `docs/copyright/counter_conclusions.lean`과 `period_reproductions.lean`에 있다.
 
+## 이용 종류 추가 확인 (ct_2bcce4ff)
+
+재현: `docs/copyright/use_kind_extra_reproductions.lean`. 고치기 전 상태(여섯 정리가 모두 선다)는 그 파일을 처음 넣은 커밋.
+
+| 대상 | 재현 | 판정 |
+|---|---|---|
+| `Unpermitted.circumvented` | 복제·배포를 허락받고 공연이 없는 세계에서 `Infringes` | 고침: `karaokeRoomPlayed ∨ playedMusicInStore` 추가. 근거: 허락의 조건은 허락받은 이용에 걸린다(구법 제46조 제2항, 현행도 같음), 공연권은 별개(제17조). 쓰는 증명 1건(2015도3352-2)은 유지 |
+| `NoUse.link`·`notShownStored`·`linkTarget`·`hostOnly` | 복제·배포(또는 게시)가 함께 있는 세계에서 `NotInfringes`와 `Infringes`가 함께 선다 | 고치지 않음: '다른 이용이 없다'를 조건으로 더하면 이를 말하는 전제가 대장에 없어 15건이 모두 내려간다(2008다77405-1, 2009다4343-1·3·4, 2009다5643-1·2·3, 2009다80637-1·2·3, 2010다57497-5, 2015도16701-1, 2016다271608-2, 2017다222757-1, 2017도19025-1). 링크 비침해 술어를 따로 두는 것은 사람이 정할 일 |
+| `LicenseRetained.buildingDesign` | 없음 | 문제 없음: 설계도서 이용권이 남는다고만 말하고, 다른 이용의 침해 여부를 결론하지 않는다. 다섯 요건은 99마7466 s8과 같다 |
+| `NotInfringes.retainedLicense` | 매장 음악 재생이 있는 세계에서 `NotInfringes`와 `Infringes` | 고침: 생성자 삭제(`LicenseRetained`가 그 결론이다). 근거: 설계도서에 따른 시공은 복제의 한 가지(구법 제2조 제14호), 허락은 허락받은 범위에만 미친다(구법 제42조 제2항). 쓰는 증명 0건 |
+
+이용마다 결론을 나누는 술어(복제·공연 등)로 바꿀 때 앞의 다섯 규칙(`termsBreachOnly`, `temporaryCopy`, `notTransferred`,
+`beyondCount`, `phonogramProducer`): 쓰는 것은 2015다1017-1·2, 2006다21002-4, 2016다20916-1, 2020다244672-1(부분)이고
+모두 이용 종류를 정하는 전제나 종류별 술어가 있어 **내려갈 증명은 0건**이다. `Infringes`까지 나누면 `Uses`·`Unpermitted`·
+`HasRight`를 말하는 증명·부분 증명 28건의 목표를 다시 써야 하지만, 모두 `Uses` 생성자가 있어 종류가 정해진다.
+이 수는 대장의 증명 항을 보고 센 것이고, 나눈 술어를 만들어 컴파일하지는 않았다.
+
 ## 조문 대조
 
 `$LEGALIZE_KR/kr/저작권법/법률.md`의 git 이력 42개 판(1957~2026. 10. 20. 공포)을 뽑아 규칙 주석이 든 조문의 본문을

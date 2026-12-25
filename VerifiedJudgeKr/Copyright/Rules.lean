@@ -502,8 +502,10 @@ inductive Unpermitted (w : World) : Prop
   위탁자에게 대항할 수 없다(2011다101148). -/
   | trusteeLicenseEnded : w.licenseOnlyFromTrustee → w.trustTerminated → ¬ w.trusteeLicenseSucceeded →
       Unpermitted w
-  /-- [법리] 보호조치를 통한 인증을 전제로 한 허락은 무력화 장치를 쓴 이용에는 미치지 않는다(2015도3352). -/
-  | circumvented : w.licensePremisedOnProtection → w.usedCircumventionDevice → Unpermitted w
+  /-- [법리] 보호조치를 통한 인증을 전제로 한 공연 허락은 무력화 장치를 쓴 재생에는 미치지 않는다(2015도3352).
+  허락의 조건은 허락받은 이용에만 걸리므로(구 저작권법 제46조 제2항) 곡을 재생한 공연이 있을 때만 쓴다. -/
+  | circumvented : (w.karaokeRoomPlayed ∨ w.playedMusicInStore) → w.licensePremisedOnProtection →
+      w.usedCircumventionDevice → Unpermitted w
   /-- 허락받은 범위(최대 동시사용자 수)를 넘는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916).
   문제 된 이용이 그 일시적 복제일 때에만 쓴다. -/
   | beyondCount : w.ramCopyMadeByRunning → w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess → Unpermitted w
@@ -737,7 +739,6 @@ inductive NotInfringes (w : World) : Prop
   /-- [법리] 공동저작자가 합의 없이 공동저작물을 이용해도 행사방법 위반일 뿐 저작재산권 침해가 아니다
   (2012도16066, 구 저작권법 제48조 제1항). -/
   | jointAuthor : JointAuthors w → NotInfringes w
-  | retainedLicense : LicenseRetained w → NotInfringes w
   /-- 외국인 실연자의 국적국에서 보호기간이 만료되면 국내 보호를 인정하지 않는다(저작권법 제64조 제2항,
   법률 제11110호 부칙 제1조 단서에 따라 2013. 8. 1. 시행). -/
   | expiredAbroad (d : Date) : w.protectionExpiredInPerformerCountry → w.actDate = some d → 20130801 ≤ d →

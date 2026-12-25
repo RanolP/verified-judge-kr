@@ -25,7 +25,6 @@ macro "no_path" : tactic => `(tactic| (
   | noUse h => cases h <;> simp_all [World.base]
   | noUseNoDuty h _ => cases h <;> simp_all [World.base]
   | jointAuthor h => cases h; simp_all [World.base]
-  | retainedLicense h => cases h; simp_all [World.base]
   | expiredAbroad d h _ _ => simp_all [World.base]))
 
 /-- 2023다290386 + 복제 법리(2015다1017)의 두 전제. -/
