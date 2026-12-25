@@ -456,6 +456,13 @@
      "src": "s34",
      "quote": "2000. 12. 31. 원고 1 명의로 명의개서를 마쳤다",
      "prop": "w.regDate = some 20001231"
+    },
+    {
+     "name": "f5",
+     "src": "s18",
+     "quote": "원심의 판단을 기록에 비추어 살펴보더라도 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어나는 등의 잘못이 없다",
+     "prop": "w.consent = none",
+     "note": "상고이유의 일방성·명의신탁 부정 주장을 배척한 판단. World 정의상 none은 그런 경우를 포함하고, 일방성의 증명책임은 명의자에게 있다(87누1052)."
     }
    ],
    "assessments": [
@@ -464,14 +471,21 @@
      "src": "s45",
      "quote": "원고 1 명의의 1차 주식은 소외인이 한국투자증권 계좌를 통해 원고 1 앞으로 명의개서한 최초의 명의신탁 주식이고",
      "prop": "w.ownerDiffers"
+    },
+    {
+     "name": "a2",
+     "src": "s21",
+     "quote": "이 사건 각 명의신탁에 조세회피의 목적이 없었다는 점에 관하여 원고들의 증명이 부족하다",
+     "prop": "w.avoidance",
+     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md). 수긍: s22."
     }
    ],
-   "goal": "Deemed w",
+   "goal": "Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f4\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
-   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nownerDiffers := True",
-   "note": "이 쟁점은 이 사건 각 주식(원고 1, 원고 2 명의) 전부의 실제 소유자·명의신탁 성립에 관한 것인데, 대법원은 원심 판단의 내용을 옮기지 않고 잘못이 없다고만 했다(s17, s18). 원심 판단의 내용은 상고이유 소개 문장(s16)에만 나오므로 전제로 쓰지 않았다. 대법원이 스스로 인정한 사실(s34)과 판단(s45)이 있는 원고 1 명의의 1차 주식을 세계로 삼아 증명했다. 다른 주식(원고 1 명의 2~4차, 원고 2 명의 1·2차)은 이 정리가 말하지 않는다.",
+   "proof": "refine ⟨?_, ?_, ?_⟩\n· have _ := hf.f4\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· simp [Unilateral, hf.f5]\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · simp [Lacks, hf.f1] at h",
+   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nownerDiffers := True\navoidance := True",
+   "note": "이 쟁점은 이 사건 각 주식(원고 1, 원고 2 명의) 전부의 실제 소유자·명의신탁 성립에 관한 것인데, 대법원은 원심 판단의 내용을 옮기지 않고 잘못이 없다고만 했다(s17, s18). 원심 판단의 내용은 상고이유 소개 문장(s16)에만 나오므로 전제로 쓰지 않았다. 대법원이 스스로 인정한 사실(s34)과 판단(s45)이 있는 원고 1 명의의 1차 주식을 세계로 삼아 증명했다. 다른 주식(원고 1 명의 2~4차, 원고 2 명의 1·2차)은 이 정리가 말하지 않는다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "same_case_doctrine": []
   },
   {
@@ -498,7 +512,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 조세회피 목적이 없었다는 점에 관한 원고들의 증명이 부족하다는 원심 판단을 수긍했을 뿐이고(s21, s22), 조세회피 목적이 있었다고 적극적으로 판단한 구절은 없다. 규칙은 추정(제41조의2 제2항)과 증명책임을 명제로 옮기지 않았으므로 ¬ NoAvoidance w를 끌어낼 수 없다.",
+   "unproved_reason": "법원은 조세회피 목적이 없었다는 점에 관한 원고들의 증명이 부족하다는 원심 판단을 수긍했을 뿐이고(s21, s22), 조세회피 목적이 있었다고 적극적으로 판단한 구절은 없다. 규칙은 추정(제41조의2 제2항)과 증명책임을 명제로 옮기지 않았으므로 ¬ NoAvoidance w를 끌어낼 수 없다. (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)",
    "partial": {
     "goal": "w.avoidance → ¬ NoAvoidance w",
     "proof": "intro h\nexact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) h"

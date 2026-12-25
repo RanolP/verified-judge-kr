@@ -273,7 +273,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "원심 판단은 '조세회피목적이 없었다고 볼 수 없다'(s23)이고 그 이유는 '그 판시와 같은 이유'로만 적혀 있다. 조세회피 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없다(추정·증명책임은 규칙으로 옮겨져 있지 않다).",
+   "unproved_reason": "원심 판단은 '조세회피목적이 없었다고 볼 수 없다'(s23)이고 그 이유는 '그 판시와 같은 이유'로만 적혀 있다. 조세회피 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없다(추정·증명책임은 규칙으로 옮겨져 있지 않다). (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)",
    "partial": {
     "goal": "Has w 4283 19910101 ∧ Target w ∧ Recorded w",
     "proof": "refine ⟨?_, ?_, ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]"
@@ -315,6 +315,13 @@
      "src": "s31",
      "quote": "이 사건 각 주식 중 2005. 12. 31. 명의개서가 된 부분",
      "prop": "w.regDate = some 20051231"
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "원심판결의 위 부분 판단에 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어난 잘못이 없다",
+     "prop": "w.consent = none",
+     "note": "상고이유의 일방성·명의신탁 부정 주장을 배척한 판단. World 정의상 none은 그런 경우를 포함하고, 일방성의 증명책임은 명의자에게 있다(87누1052)."
     }
    ],
    "assessments": [
@@ -323,14 +330,21 @@
      "src": "s31",
      "quote": "소외인이 원고 앞으로 명의개서한 최초의 명의신탁 주식이므로",
      "prop": "w.ownerDiffers"
+    },
+    {
+     "name": "a2",
+     "src": "s23",
+     "quote": "이 사건 각 주식의 명의신탁에 조세회피목적이 없었다고 볼 수 없다",
+     "prop": "w.avoidance",
+     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md). 수긍: s24."
     }
    ],
-   "goal": "Deemed w",
+   "goal": "Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f4\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
-   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nregDate := some 20051231\nownerDiffers := True",
-   "note": "2005. 12. 31. 명의개서분. '최초의 명의신탁 주식'이라는 법원의 판단에서 실제소유자가 명의자와 다르다는 것(ownerDiffers)만 받았다. Deemed w는 본문 요건만 말한다.",
+   "proof": "refine ⟨?_, ?_, ?_⟩\n· have _ := hf.f4\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· simp [Unilateral, hf.f5]\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · simp [Lacks, hf.f1] at h",
+   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nregDate := some 20051231\nownerDiffers := True\navoidance := True",
+   "note": "2005. 12. 31. 명의개서분. '최초의 명의신탁 주식'이라는 법원의 판단에서 실제소유자가 명의자와 다르다는 것(ownerDiffers)만 받았다. Deemed w는 본문 요건만 말한다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "same_case_doctrine": []
   },
   {
