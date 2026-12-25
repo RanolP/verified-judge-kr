@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 제2차 납세의무를 지지 않는다
 [s14] 원문: "원고를 국세기본법상의 제2차 납세의무자로 볼 수 없다는 원심조처는 정당하게 시인되고"
+
+**미증명** (rule_gap): 판단 전제였던 ¬ Transferee w(s14 "시행령 제22조 소정의 사업양수인에 해당한다고 보기에는 어렵다")는 이 쟁점의 결론을 규칙의 파생 술어 그대로 받은 것이라 뺐다. 판결문이 따로 말하는 사실은 사업에 관한 부채 275,431,572원을 양도·양수에서 제외했다는 것(s12)인데, 부채 제외에서 ¬ w.comprehensive를 끌어내는 규칙이나 사실 필드가 없다(comprehensive는 평가 술어다).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -28,23 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고는 1982.11.22 소외 주식회사 금성제약으로부터 위 회사의 의약품제조허가와 안양공장에 설치된 기계시설등 재산을 금 220,000,000원에 평가하여 양수하고" -/
   f1 : w.transferDate = 19821122
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "시행령 제22조 소정의 사업양수인에 해당한다고 보기에는 어렵다" -/
-  a1 : ¬ Transferee w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable41 w := by
-  exact fun l => ha.a1 l.2.1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     transferDate := 19821122 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl⟩, ⟨fun h => h.1⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
