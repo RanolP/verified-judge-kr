@@ -353,8 +353,10 @@ def OriginalSuitMisdirected (w : World) : Prop := Absorbed w ∧ w.suitTargetsOr
 /-! ### 당초 세액을 더 다툴 수 있는가 -/
 
 /-- 신고한 세액의 경정청구기간 만료일(국기법 제45조의2 제1항). 법정신고기한부터 2년, 2005. 7. 13. 개정
-    (LEGALIZE_KR 법률 제7582호) 때 그 2년이 지나지 않았으면 3년(부칙 적용례). 2001년 이후 신고기한에만 쓴다. -/
-def claimDeadline (f : Date) : Date := if f + 20000 < 20050713 then f + 20000 else f + 30000
+    (LEGALIZE_KR 법률 제7582호) 때 그 2년이 지나지 않았으면 3년, 2015. 1. 1.(법률 제12848호) 때 그 3년이 지나지
+    않았으면 5년(각 부칙). 2001년 이후 신고기한에만 쓴다. 공휴일 순연은 하지 않는다. -/
+def claimDeadline (f : Date) : Date :=
+  if f + 20000 < 20050713 then f + 20000 else if f + 30000 < 20150101 then f + 30000 else f + 50000
 
 /-- 증액경정 때 당초 신고분의 경정청구기간이 남아 있다. -/
 inductive ClaimOpen (w : World) : Prop
@@ -362,13 +364,15 @@ inductive ClaimOpen (w : World) : Prop
       w.increaseOn = some i → i ≤ claimDeadline f → ClaimOpen w
   /-- [법리] 신고 뒤 결정·경정이 있어도 당초 신고분에는 3년의 경정청구기간이 남는다. 구 제45조의2 제1항(2007. 12. 31.
       법률 제8830호)의 '결정·경정이 있는 경우'의 단축은 증액된 부분에만 미친다(2012두12822). 당초 세액을 부과처분으로
-      매긴 때만이다. 신고로 확정된 세액은 `byDeadline`, 경정청구 제도가 없던 지방세 신고납부는 불복기간만 본다. -/
-  | withinThreeYears : w.originalForm = some .assessment → w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
+      매긴 때만이다. 신고로 확정된 세액은 `byDeadline`, 경정청구 제도가 없던 지방세 신고납부는 불복기간만 본다.
+      증액이 2006. 7. 13. 이후이고 기한부터 3년 안이면 신고기한은 2003. 7. 13. 이후라 2년이 아니라 3년 이상이 적용된다. -/
+  | withinThreeYears (i : Date) : w.increaseOn = some i → 20060713 ≤ i →
+      w.originalForm = some .assessment → w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
 
-/-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). -/
+/-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). 90일은 1999. 1. 1.부터다(법률 제5579호, 종전 60일). -/
 def AppealOpen (w : World) : Prop :=
   (w.originalForm = some .assessment ∨ w.originalForm = some .localSelfPayment) ∧
-  ∃ o i, w.originalOn = some o ∧ w.increaseOn = some i ∧ dayNumber i ≤ dayNumber o + 90
+  ∃ o i, w.originalOn = some o ∧ w.increaseOn = some i ∧ 19990101 ≤ o ∧ dayNumber i ≤ dayNumber o + 90
 
 /-- [법리] 당초 세액은 불복기간과 경정청구기간이 모두 지나야 더 다툴 수 없다(2011두4855, 2012두12822).
     불복기간이 지난 처분의 경정청구(지방세)는 2004년 당시 지방세법에 없다(수정신고만 있었다). -/
@@ -385,10 +389,11 @@ inductive OriginalClosed (w : World) : Prop
   | localPaid (o i : Date) : w.originalForm = some .localSelfPayment → w.appealedOriginal = some false →
       w.originalOn = some o → w.increaseOn = some i → dayNumber o + 90 < dayNumber i → OriginalClosed w
   /-- 앞선 부과처분분: 불복기간이 지났고, 법정신고기한부터 3년도 지났다. 결정·경정분의 경정청구기간은 당시
-      불복기간과 같다(제45조의2 제1항, 2007. 12. 31. 법률 제8830호). -/
+      불복기간과 같다(제45조의2 제1항, 2007. 12. 31. 법률 제8830호). 2015년부터는 청구기간이 5년일 수 있어
+      "3년이 지남"은 2014년까지의 증액에만 쓴다(법률 제12848호 부칙 제7조). -/
   | assessed (o i : Date) : w.originalForm = some .assessment → w.appealedOriginal = some false →
       w.originalOn = some o → w.increaseOn = some i → dayNumber o + 90 < dayNumber i →
-      w.increaseWithinThreeYears = some false → OriginalClosed w
+      w.increaseWithinThreeYears = some false → i < 20150101 → OriginalClosed w
 
 /-- 닫힌 당초 세액은 취소를 구할 수 없고, 증액분도 모두 감액되어 취소를 구할 것이 남지 않는다. -/
 def NothingLeftToCancel (w : World) : Prop :=

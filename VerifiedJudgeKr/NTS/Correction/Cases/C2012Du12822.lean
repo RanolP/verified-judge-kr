@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f6 : w.originalForm = some .assessment
 
 theorem holding (w : World) (hf : Findings w) : OriginalCancellable w := by
-  exact .claim (.withinThreeYears hf.f6 hf.f5 hf.f4)
+  exact .claim (.withinThreeYears 20090408 hf.f3 (by decide) hf.f6 hf.f5 hf.f4)
 
 #assert_no_extra_axioms holding
 
