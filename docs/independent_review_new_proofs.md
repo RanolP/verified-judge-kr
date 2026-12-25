@@ -51,3 +51,7 @@
 | pit101 | 2008두1849-1 | 표시 | s13, s15, s22, a19, a150 | `Denied`·`Market.supplementary` | a1 `marketHardToFind`(시가 산정 곤란)가 핵심 다툼(감정가·거래가 배척의 결론). 거래 후 탈루 소득 반영(s17-s19) 항변은 목표에 따로 없고 f7 값에 녹아 있음 |
 | pit94 | 2007두4490-1 | 표시 | s10, m1, b13 | `Taxable`·`ShareItem`(`enumeration`) | a1 ¬`sameAsShare`(신주인수권은 주식과 동일하지 않음)가 유일한 다툼 |
 | pit96 | 92누15352-2 | 표시 | s8, s12 | `CeilingExceeded`(`ceiling`: 선행 판결 83누106 등이 근거) | 판단 전제 없음. 그러나 f1 `standardGain ≤ transferPrice`(s12 "범위 내에서 계산한 처분")가 곧 목표라 증명 내용이 사실 하나. 처분 내용을 적은 것이라 틀림은 아님(6d027aed에서 필드 뜻을 '과세한 차익'으로 바꿈) |
+| vat17 | 2006두18522-1 | 표시 | s12, a28 | `Barred`·`OtherUsersExpense`(구 법인세법 시행령 제50조 제1호 준용) | a1 `directlyUses = false`, a2 `otherMainlyUses = true` 두 판단이 요건 전부. 동업 지위 승계 주장 배척(a28 '증거가 없다')은 반대 사실로 바꾸지 않음 |
+| vat21 | 2004두12117-1 | 표시 | s9, s10, s13, a15, a66 | `ZeroRated`·`ReceiptByBank`(대행사 수령 갈래의 근거는 이 판결), `quasi_agent` | a1 `quasiAgent`(다툼이 된 성격 규정)가 유일한 판단 전제. 대행사 수령 = 원고 수령은 이 판결 법리 |
+| vat3 | 82누546-1 | 표시 | s8, s9, a8 | `Liable`·`Supplies.substance`(국세기본법 제14조), `InBusiness.sameLine` | a1 `substantivelyOwn`("실질상 및 사실상 원고에게 귀속")이 다툼의 결론. 전제 f1은 s8이 그만큼 말함 |
+| vat29 | 2007두10389-7 | 맞음 | s30, s31, a180 | `MethodAllowed`(`nonMoneyConsideration` 갈래) | a1 대가관계는 s31이 직접 말하지 않고 s30·s31을 이어 읽은 것. 목표는 basis(받은 현물 가액) 사실로 갈림. 파기 부분(대손세액)과 무관 |
