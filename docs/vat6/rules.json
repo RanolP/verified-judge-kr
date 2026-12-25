@@ -67,7 +67,10 @@
   "PersonalSupply",
   "BusinessGift",
   "CausedBeforeClosure",
-  "OwnBusinessGoods"
+  "OwnBusinessGoods",
+  "AuctionSupplies",
+  "ExpropriationSupplies",
+  "TransferredBy"
  ],
  "doctrines": {
   "trustee_supplier": {
