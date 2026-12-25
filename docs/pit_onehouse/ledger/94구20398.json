@@ -205,7 +205,7 @@
    "status": "unproved",
    "model": "lawBefore := some 4803\ndecreeBefore := some 12509\nsubject := .house\napartment := true\nacquired := some 19850308\ntransfer := some 19890210\nresMonths := some 19\nothers := [{ how := .inherited, acquired := some 19870120, disposed := some 19871129 }, { how := .bought, acquired := some 19871129, contract := some 19871005, movedIn := none }]\ntransitional := True",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨⟨none, ?_⟩, ?_⟩⟩ <;> simp [model, World.base]",
-   "note": "상속주택은 구 시행령 제15조 제6항(상속으로 취득한 경우 먼저 양도하는 주택을 1세대1주택으로 봄)에 따라 먼저 양도되었고, 이 사건 아파트 양도일에는 보유 자산이 아니다. 신주택으로의 이전이 없어 일시적 2주택은 세우지 않았다.",
+   "note": "상속주택은 구 시행령 제15조 제6항(상속으로 취득한 경우 먼저 양도하는 주택을 1세대1주택으로 봄)에 따라 먼저 양도되었고, 이 사건 아파트 양도일에는 보유 자산이 아니다. 신주택으로의 이전을 말하는 문장이 없어 일시적 2주택은 세우지 않았다.",
    "same_case_doctrine": [],
    "unproved_kind": "no_facts",
    "unproved_reason": "일시적 2주택을 세우는 1988. 8. 25. 시행규칙 부칙 제3항(TempTransitional1988)은 다른 주택을 취득하여 '이전한' 경우를 요구한다. 판결문에는 신주택으로 주거를 옮겼다거나 언제 옮겼다는 인정·판단 문장이 없다. s18은 전입신고를 1987. 11. 27.에 '미리' 마쳤다고만 하고, s20은 '주거이전을 목적으로 이 사건 신주택을 취득하였고'라고 목적만 말한다. 법원은 부칙을 적용해 비과세라고 하였으나 그 결론을 전제로 받지 않는다. 양도 자산과 기간 요건은 증명된다.",
