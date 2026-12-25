@@ -155,7 +155,7 @@
    "unproved_reason": "취득한 것은 점용료를 내는 점용권이라 무상사용권 약정·사용료 면제 사실이 아니다. 점용권이 점용료 이상의 경제적 가치가 있어 대가라는 판단이 곧 결론이다.",
    "partial": {
     "goal": "ReturnBenefit w → ¬ GratisToStateExempt w",
-    "proof": "intro h hg\nexact hg.2.2 h"
+    "proof": "intro h hg\nexact hg.2.2.1 h"
    },
    "same_case_doctrine": []
   }

@@ -478,9 +478,10 @@ def ForeignTechExempt (w : World) : Prop :=
 무상사용권을 주기로 한 약정이나 기부가액만큼의 사용료 면제는 그런 이익이다. -/
 def ReturnBenefit (w : World) : Prop := w.useRightByAgreement = true ∨ w.feeWaivedUpToValue = true
 
-/-- 제18호는 국내 공급의 면세다. 수입은 법 제12조 제2항이 따로 정하므로 뺀다(`DonatedImportExempt`). -/
+/-- 제18호는 국가 등에 무상으로 하는 국내 공급의 면세다. 대가를 받는 납품·위탁수수료는 상대방이 국가여도 들지 않는다.
+수입은 법 제12조 제2항이 따로 정하므로 뺀다(`DonatedImportExempt`). -/
 def GratisToStateExempt (w : World) : Prop :=
-  w.activity ≠ .goodsImport ∧ w.recipientIsState = true ∧ ¬ ReturnBenefit w
+  w.activity ≠ .goodsImport ∧ w.recipientIsState = true ∧ ¬ ReturnBenefit w ∧ w.freeOfCharge = true
 
 /-! ## 법 제12조 제1항: 토지의 공급 -/
 
