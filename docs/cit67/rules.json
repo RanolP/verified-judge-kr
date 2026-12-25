@@ -17,6 +17,8 @@
    "EstimateAmountProper w",
    "Outflowed w",
    "Chargeable w ∧ ¬ RecoveryPremised w",
+   "Chargeable w ∧ ¬ Voided w",
+   "Chargeable w ∧ ¬ ReplacedRep w",
    "ActualDividend w"
   ],
   "unlawful": [
@@ -69,10 +71,13 @@
   "otherOutflowShown",
   "overpriced",
   "foreknew",
-  "related"
+  "related",
+  "otherDeemedRep"
  ],
  "rule_predicates": [
   "Insider",
+  "RealManager",
+  "BookingOutflow",
   "Outflowed",
   "NominalDebtRetention",
   "RecoveryPremised",
@@ -94,7 +99,8 @@
   "DividendAllowed",
   "PersonalDisposalAllowed",
   "BenefitIncome",
-  "DeemingBarred"
+  "DeemingBarred",
+  "ReplacedRep"
  ],
  "doctrines": {
   "omitted_sales": {

@@ -33,6 +33,7 @@
  },
  "whole_text_fields": [],
  "evaluative": [
+  "selfUsedDiscountedGoods",
   "recordShownFalse",
   "unfairlyLow",
   "noComparable",

@@ -36,8 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "위 차량신호기의 정지신호를 위반한 채 위 횡단보도 및 위 교차로 입구의 정지선을 그대로 지나쳐 교차로에 진입함으로써" -/
   f5 : w.ranRed = true
 
-theorem holding (w : World) (hf : Findings w) : AnyClauseAct w := by
-  exact ⟨.signal, Or.inr hf.f5⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s17] 원문: "이 사건 교차로를 통과하는 모든 차량들에 관한 지시를 표시하는 신호기라고 보지 않을 수 없다" -/
+  a1 : w.signalForPath
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AnyClauseAct w := by
+  exact ⟨.signal, Or.inr ⟨hf.f5, ha.a1⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +50,11 @@ theorem holding (w : World) (hf : Findings w) : AnyClauseAct w := by
 def model : World :=
   { World.base with
     raised := some [.clause .signal]
-    ranRed := true }
+    ranRed := true
+    signalForPath := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -65,8 +65,8 @@ structure Findings (w : World) : Prop where
   /-- [s30] 원문: "과세예고통지서 등에 의하더라도 이 사건 신고불성실가산세와 납부불성실가산세가 종류별로 구분기재되어 있지 아니하므로" -/
   f3 : .separation ∈ w.priorLacks
 
-theorem holding (w : World) (hf : Findings w) : Defective w ∧ NotInPrior w .separation := by
-  exact ⟨⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2⟩, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : Defective w := by
+  exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 

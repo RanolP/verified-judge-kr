@@ -7,8 +7,9 @@ import VerifiedJudgeKr.Basic
 (구 소득세법 제119조·제120조, 구 시행령 제169조, 구 법인세법 제32조, 구 시행령 제93조·제94조).
 조문 원문은 싣지 않는다. 참조는 `docs/pit80/rules.json`의 `statutes`에 있다.
 
-1. **원자 사실**(`World`의 필드): 판결문의 인정사실 문장이 직접 말하는 것만. 평가적 술어는 두지 않는다.
+1. **원자 사실**(`World`의 `Bool` 필드): 판결문의 인정사실 문장이 직접 말하는 것만.
    "실액을 계산할 수 있다/없다", "합리성이 없다"는 결론이나 그 정의라서 입력으로 받지 않는다.
+   평가적 술어(`Prop` 필드)는 `futilityNotShown` 하나이며 `Assessments`에만 쓴다.
 2. **법령 규칙**(`def`): 조문을 옮긴 명제. 판례에서 온 것은 `[법리]`로 표시한다.
 
 각 규칙은 그 이름의 사정이 있다는 충분조건이다. 적지 않은 예외는 주석과 `rules_notes.md`에 있다.
@@ -52,6 +53,9 @@ structure World where
   acquisitionTaxExcluded : Bool  -- 매입 부지의 취득세·등록세를 매입비용에서 뺐다
   residentialOfficetel : Bool    -- 분양한 것이 주거용 오피스텔이다
   nonResidentialRate : Bool      -- 비주거용 건물 업종의 경비율을 적용했다
+  /-- [평가] 부당성을 지적하고 새 자료를 받아 실지조사를 하더라도 결정할 수 없음이 명백하다는 사정이 인정되지 않았다.
+  추계의 필요는 과세관청이 증명하므로(84누49) "명백하지 않다"가 아니라 "인정되지 않았다"를 받는다. -/
+  futilityNotShown : Prop := False
 
 def World.base : World :=
   { booksDestroyed := false, nothingSubmitted := false, evidenceFabricated := false, evidenceLost := false,
@@ -104,10 +108,10 @@ def CorpFollowsVat (w : World) : Prop := w.booksFoundDefective = true ∧ w.vatB
 def Mixed (w : World) : Prop := w.sameObjectPartActual = true ∧ w.sameObjectPartEstimated = true
 
 /-- [법리] 제시한 장부·증빙의 부당성을 지적해 새 자료를 받거나, 비치 장부를 조사해 보지 않고 추계할 수 없다
-    (83누528, 84누788). "결정할 수 없음이 명백하면 생략할 수 있다"(94누15202)는 예외는 부정 전제를 세울 수 없어
-    옮기지 않았다. -/
+    (83누528, 84누788). 다만 그 절차를 밟아도 결정할 수 없음이 명백하면 생략해도 위법하지 않다(94누15202). -/
 def ProcedureSkipped (w : World) : Prop :=
-  w.estimated = true ∧ w.submittedForReview = true ∧ (w.noDefectPointedOut = true ∨ w.booksNotExamined = true)
+  w.estimated = true ∧ w.submittedForReview = true ∧ (w.noDefectPointedOut = true ∨ w.booksNotExamined = true) ∧
+    w.futilityNotShown
 
 /-- [법리] 장부가 없어도 다른 증빙으로 소득을 계산할 수 있으면 실지조사해야 한다(80누433). 여기서는 증빙이
     빠짐없이 있는 경우만 옮겼다. -/

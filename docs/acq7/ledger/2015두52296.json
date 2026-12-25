@@ -157,13 +157,20 @@
      "prop": "w.cause = .inheritance"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "소외인이 이 사건 토지의 완전한 소유권을 취득하였고",
+     "prop": "w.decedentOwned"
+    }
+   ],
    "goal": "Acquired w",
    "doctrines_used": [
     "form"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
-   "model": "subject := .property\ncause := .inheritance",
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, ha.a1]",
+   "model": "subject := .property\ncause := .inheritance\ndecedentOwned := True",
    "same_case_doctrine": []
   },
   {
@@ -171,7 +178,7 @@
    "set": "validation",
    "old_expect": "notLiable",
    "old_note": "유치원 건물은 교회가 목사에게 소유권보존등기 명의를 신탁한 것으로 부동산실명법상 보존등기가 무효이므로 상속인들은 말소등기의무를 승계한 것에 불과하고 상속등기도 마치지 않아 취득세 납부의무가 없다는 원심을 지지하고 피고 상고를 기각하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s20",
@@ -183,14 +190,28 @@
      "src": "s19",
      "quote": "위 유치원 건물",
      "prop": "w.subject = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s19",
+     "quote": "원고가 소외인의 상속인",
+     "prop": "w.cause = .inheritance"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s19",
+     "quote": "위 유치원 건물의 소유권자인 ○○○교회가 소외인에게 위 유치원 건물에 관한 소유권보존등기 명의를 신탁하였다",
+     "prop": "¬ w.decedentOwned"
+    }
+   ],
    "doctrines_used": [],
-   "model": "subject := .property",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 부동산실명법상 무효인 명의수탁 보존등기를 가진 피상속인의 상속인이 건물을 취득하는지이다. 명의신탁 등기의 무효와 상속의 관계를 정한 규칙이 없다.",
-   "same_case_doctrine": []
+   "model": "subject := .property\ncause := .inheritance",
+   "same_case_doctrine": [],
+   "goal": "¬ Liable w",
+   "proof": "intro h\nsimp [Liable, hf.f1, PropertyLiable, Acquired, hf.f2, ha.a1] at h",
+   "note": "순환 표시: 다툼이 된 요건(명의수탁자였던 피상속인이 건물을 가졌는가)을 원심의 소유 판단(대법원이 s20에서 수긍)으로 받는다. a1의 구절은 소유자가 교회이고 피상속인은 명의수탁자라는 것까지이고 납세의무가 없다는 결론 문장은 아니다. 보존등기가 부동산실명법상 무효라는 점에서 `¬ decedentOwned`를 규칙으로 끌어내지는 않는다."
   }
  ]
 }

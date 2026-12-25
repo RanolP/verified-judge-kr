@@ -59,8 +59,8 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀
   | comparable c hc => exact absurd hc (ha.a1 c)
   | listedClose v h1 h2 h3 => rw [hf.f7] at h1; cases h1
   | listedCloseControl v h1 h2 h3 h4 h5 h6 => rw [hf.f7] at h1; cases h1
-  | appraisal v h1 h2 h3 => simp [AppraisalAllowed, hf.f7] at h2
-  | appraisalAvg v₁ v₂ h1 h2 h3 h4 h5 h6 => simp [AppraisalAllowed, hf.f7] at h2
+  | appraisal v h1 h2 h3 => simp [AppraisalAllowed, OldDecree, hf.f7, hf.f2] at h2
+  | appraisalAvg v₁ v₂ h1 h2 h3 h4 h5 h6 => simp [AppraisalAllowed, OldDecree, hf.f7, hf.f2] at h2
   | supplementary v h1 h2 h3 h4 => exact ⟨h3, h4⟩
   | rate r h1 h2 => simp [hf.f3] at h1
 

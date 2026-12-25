@@ -122,6 +122,11 @@ structure World where
   -- 시행령 제12조의3 제2항 제2호·제3호 사유가 있으면 그에 따른 날(연장된 기한의 다음 날, 공제세액 등을
   -- 징수할 수 있는 사유가 발생한 날). 판결문 전체에 그런 사유의 언급이 없으면 none.
   startShift : Option Date
+  -- 토지거래허가구역 안 토지의 거래계약(허가를 잠탈하는 것이 아닌 계약)에서 대금이 먼저 청산되었고 그 뒤 지정 해제
+  -- 등으로 계약이 확정적으로 유효가 된 해(양도소득세). 대금 청산이 유효가 된 때보다 늦으면 none이다.
+  permitValidYear : Option Nat
+  -- 그 소득세가 종업원 등의 주식매수선택권 행사이익에 대한 것이면 그 행사일.
+  optionOn : Option Date
   -- 처분
   -- 부과처분(납세고지)일. 원천납세의무자의 소득세가 소멸했는지를 따지는 쟁점에서는 소득금액변동통지일.
   assessed : Date
@@ -168,6 +173,8 @@ structure World where
   -- [평가] 이 처분이 그 결정·판결에 따른 경정결정이나 그 밖에 필요한 처분이다
   -- (그 결정·판결에 따르지 않는 새로운 결정이나 증액경정이 아니다).
   followsRuling : Prop
+  -- [평가] 그 소득이 을종에 속하는 근로소득이다(구 소득세법 제20조 제1항 제2호).
+  classBWage : Prop
 
 /-! ## 날짜 계산 -/
 
@@ -207,15 +214,20 @@ def Separate (w : World) : Prop :=
 /-- `d`가 그 국세를 부과할 수 있는 날이다. -/
 inductive StartsOn (w : World) : Date → Prop
   /-- 시행령 제12조의3 제1항 제1호: 신고하는 국세는 과세표준신고기한의 다음 날.
-  제2항 사유(`startShift`)가 없어야 한다("제1항에도 불구하고"). -/
+  제2항 사유(`startShift`)가 없어야 한다("제1항에도 불구하고").
+  토지거래허가 사안의 양도소득세는 `permit`만 쓴다. -/
   | filing : w.liable = .taxpayer → Main w → ReturnTax w → w.startShift = none →
-      StartsOn w (nextDay w.filingDue)
+      (w.tax = .income → w.permitValidYear = none) → StartsOn w (nextDay w.filingDue)
   /-- 제2항 제1호: 원천징수의무자·납세조합에 부과하는 국세는 법정 납부기한의 다음 날. -/
   | withholding : w.liable = .withholder → w.startShift = none → StartsOn w (nextDay w.withholdingDue)
-  /-- 제2항 제2호·제3호: 연장된 기한의 다음 날, 공제세액 등을 징수할 수 있는 사유가 발생한 날. -/
-  | shifted (d : Date) : w.startShift = some d → StartsOn w d
+  /-- 제2항 제2호·제3호: 연장된 기한의 다음 날, 공제세액 등을 징수할 수 있는 사유가 발생한 날. 제2차 납세의무는 `secondary`만 쓴다. -/
+  | shifted (d : Date) : w.startShift = some d → w.liable ≠ .secondary → StartsOn w d
   /-- [법리] 제2차 납세의무는 주된 납세의무와 별도로 그 성립일부터 기간이 진행한다(2006두11750, 2010두13234). -/
   | secondary : w.liable = .secondary → StartsOn w w.secondaryArose
+  /-- [법리] 토지거래허가구역 안의 거래계약은 허가를 받지 않아 무효인 동안에는 양도소득이 없고, 지정 해제 등으로
+  확정적으로 유효가 된 다음 해 5. 1.~5. 31.이 확정신고기간이다. 기간은 그 다음 날(6. 1.)부터다(2001두9776). -/
+  | permit (y : Nat) : w.liable = .taxpayer → Main w → w.tax = .income → w.startShift = none →
+      w.permitValidYear = some y → StartsOn w ((y + 1) * 10000 + 601)
 
 /-! ## 기간의 길이를 정하는 요건 -/
 
@@ -240,9 +252,13 @@ def Plain (w : World) (d cut : Date) : Prop :=
 
 /-- 신고의무가 없거나 유예되어, 신고서를 내지 않았어도 무신고로 보지 않는다.
 * [법리] 근로소득만 있는 거주자가 연말정산으로 소득세를 납부했다(2013두5555).
-* [법리] 소득처분에 따른 소득 말고 그 과세기간에 다른 종합소득이 없다(2013두22109). -/
+* [법리] 소득처분에 따른 소득 말고 그 과세기간에 다른 종합소득이 없다(2013두22109).
+* [법리] 주식매수선택권 행사이익은 소득세 신고기간 안에 신고해야 하고, 신고하지 않으면 무신고 7년이다
+  (2007두1415). 그 판결이 다룬 을종근로소득에 한정해 위 두 사유에서 뺀다: 을종근로소득이 있으면 근로소득만
+  있어도 확정신고를 생략할 수 없다(구 소득세법 제73조 제3항. 납세조합의 원천징수로 납부한 경우는 제외되는데,
+  그런 사실은 이 술어가 묻지 않는다). -/
 def FilingExcused (w : World) : Prop :=
-  w.tax = .income ∧
+  w.tax = .income ∧ (w.classBWage → w.optionOn = none) ∧
     (w.wageOnlySettled = true ∨ ((∃ t, w.disposedOn = some t) ∧ w.noOtherIncome = true))
 
 /-- 납세자가 법정신고기한까지 과세표준신고서를 제출하지 않았다
@@ -299,8 +315,9 @@ inductive Period (w : World) (d : Date) : Nat → Prop
       ¬ Long w → ¬ NonFiling w → LateDisposalOff w → Period w d 5
   /-- 법률 제10405호 제1항 제1호의2(현 제2항 제3호): 부정행위로 각 목의 가산세 부과대상이 되면 그 가산세는 10년.
   부칙 제2조: 2011. 1. 1. 이후 발급하지 않았거나 발급한 분·발급받은 분부터.
-  [법리] 본세의 포탈이나 그에 대한 인식은 요건이 아니다(2023두41314, 2026두30772). -/
-  | listedPenalty : w.levy = .listed → 20110101 ≤ w.invoiceOn → w.fraudAct → Period w d 10
+  [법리] 본세의 포탈이나 그에 대한 인식은 요건이 아니다(2023두41314, 2026두30772).
+  제2차 납세의무는 `secondary`만 쓴다. -/
+  | listedPenalty : w.levy = .listed → w.liable ≠ .secondary → 20110101 ≤ w.invoiceOn → w.fraudAct → Period w d 10
   /-- [법리] 본세 납세의무와 무관한 별도의 가산세로서 제1호의2 각 목에 없으면 5년이다
   (2016두62726, 2017두75415, 2024두57262). -/
   | separatePenalty : Separate w → 19950101 ≤ d → Period w d 5
@@ -353,9 +370,10 @@ def RulingSpecial (w : World) : Prop :=
 
 /-- 신고기한이 `due`이고 그 다음 날이 `d`이면 기산일은 `d`다. `hn`은 `by decide`로 보인다. -/
 theorem startsOn_filing (w : World) (due d : Date) (hl : w.liable = .taxpayer) (hm : Main w)
-    (hr : ReturnTax w) (hs : w.startShift = none) (hd : w.filingDue = due) (hn : nextDay due = d) :
+    (hr : ReturnTax w) (hs : w.startShift = none) (hp : w.tax = .income → w.permitValidYear = none)
+    (hd : w.filingDue = due) (hn : nextDay due = d) :
     StartsOn w d := by
-  have h : StartsOn w (nextDay w.filingDue) := .filing hl hm hr hs
+  have h : StartsOn w (nextDay w.filingDue) := .filing hl hm hr hs hp
   rw [hd, hn] at h
   exact h
 
@@ -469,8 +487,36 @@ theorem not_rulingSpecial_of_late (w : World) (r : Date) (h : w.rulingFinal = so
   cases hr'
   exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hl ha)
 
+/-- 기산일은 하나다. -/
+theorem startsOn_unique (w : World) (a b : Date) (ha : StartsOn w a) (hb : StartsOn w b) : a = b := by
+  cases ha <;> cases hb <;> simp_all
+
+/-- 한 기산일에 대한 기간은 하나다. -/
+theorem period_unique (w : World) (d : Nat) (m n : Nat) (hm : Period w d m) (hn : Period w d n) : m = n := by
+  cases hm <;> cases hn
+  all_goals (try rfl)
+  all_goals exfalso
+  all_goals (try simp only [Date] at *)
+  all_goals (try omega)
+  all_goals (try (simp only [Main, Separate, IG, Enumerated] at *))
+  all_goals (try (simp_all; done))
+  all_goals (try (simp_all; omega))
+  all_goals (try (rename_i h1 _ _ _ _; rcases h1 with h | h <;> simp_all; done))
+  all_goals (try (simp_all [Main, Separate, IG, Enumerated, Long, NonFiling] <;> omega; done))
+  all_goals (try (cases h : w.levy <;> cases h' : w.tax <;> simp_all [Main, Separate, IG, Enumerated] <;> omega; done))
+
+/-- 같은 처분이 기간 안이면서 기간 뒤일 수는 없다. -/
+theorem not_expired_and_within (w : World) : ¬ (Expired w ∧ Within w) := by
+  intro ⟨⟨d, n, hs, hp, hle⟩, ⟨d', n', hs', hp', hlt⟩⟩
+  cases startsOn_unique w d d' hs hs'
+  cases period_unique w d n n' hp hp'
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt hle)
+
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
+  permitValidYear := none
+  optionOn := none
+  classBWage := False
   tax := .income
   levy := .principal
   liable := .taxpayer

@@ -281,18 +281,32 @@
      "quote": "1951. 12. 16. 유죄판결을 선고한 점 등 제반 사정을 앞서 본 법리에 비추어 보면, 원고들은 적어도 위 유죄판결이 선고된 시점에는 거창사건의 손해와 가해자 및 그 가해행위가 불법행위인 점 등을 모두 알았다고 봄이 상당하고",
      "prop": "∃ k, w.knewOn k ∧ k ≤ 19511216",
      "note": "'적어도 그 시점에는 알았다'를 그날까지는 알았다는 뜻으로 옮겼다. 법원은 의용민법 제724조와 민법 부칙 제8조를 들어 3년의 단기시효를 적용했다."
+    },
+    {
+     "name": "a2",
+     "src": "s23",
+     "quote": "피고 국가가 원고들의 권리 행사나 시효의 중단을 불가능 또는 현저히 곤란하게 하거나 그런 조치가 불필요하다가 믿게 할 만한 언동을 하였다고 보기 어려울 뿐만 아니라, 객관적으로 원고들이 권리행사를 할 수 없는 장애사유가 있었다거나 권리행사를 기대할 수 없는 상당한 사정이 있었다고 단정하기도 어렵다",
+     "prop": "¬ w.obstructed ∧ ∀ d, ¬ w.barLiftedOn d",
+     "note": "원심의 판단을 수긍한 이 법원의 판단이다. 장애사유가 없었으므로 장애가 해소된 날도 없다."
+    },
+    {
+     "name": "a3",
+     "src": "s26",
+     "quote": "피고 국가가 원고들의 위 청구 부분에 대하여 소멸시효 완성을 주장하는 것이 현저히 부당하거나 불공평하게 되는 경우에 해당한다고 보기 어렵고",
+     "prop": "¬ w.grosslyUnfair",
+     "note": ""
     }
    ],
-   "goal": "Lapsed w",
+   "goal": "Lapsed w ∧ ¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d",
    "doctrines_used": [
     "knew_concrete",
     "state_short"
    ],
    "status": "proved",
-   "note": "법원은 권리남용 재항변도 배척했으나(s23, s25, s26) 목표 Lapsed w는 본문 요건만 말하므로 그 판단은 전제로 옮기지 않았다.",
-   "proof": "obtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 20010217 hf.f1 hk hf.f3 (addYears_lt_of_le hle (by decide)))",
+   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다.",
+   "proof": "refine ⟨?_, ha.a2.1, ha.a3, ha.a2.2⟩\nobtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 20010217 hf.f1 hk hf.f3 (addYears_lt_of_le hle (by decide)))",
    "model": "debtor := .state\nclaimDate := some 20010217\nknewOn := fun d => d = 19511216",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19511216, rfl, by decide⟩⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19511216, rfl, by decide⟩, ⟨id, fun _ h => h⟩, id⟩⟩",
    "same_case_doctrine": []
   },
   {

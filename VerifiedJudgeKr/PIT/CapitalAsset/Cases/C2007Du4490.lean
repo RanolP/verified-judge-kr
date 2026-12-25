@@ -53,9 +53,9 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable 
     · exact ha.a1 h
     · exact h ⟨16664, hf.f3, by omega⟩
     · exact h ⟨6292, hf.f1, by omega⟩
-  rcases h with h | h | h | h | h | h
-  · simp [LandCharge, hf.f2] at h
-  · simp [RightCharge, hf.f2] at h
+  rcases h.1 with h | h | h | h | h | h
+  · simp [LandItem, hf.f2] at h
+  · simp [RightItem, hf.f2] at h
   · simp [RelocationCharge, hf.f2] at h
   · exact hs h.1
   · simp [OldKosdaqCharge, hf.f2] at h

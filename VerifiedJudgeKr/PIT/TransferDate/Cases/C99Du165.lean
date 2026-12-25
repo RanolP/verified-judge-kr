@@ -25,19 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: buyer_borne_tax
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1992. 12. 8. 법률 제4520호로 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 4520
   /-- [m1] 원문: "구 소득세법시행령(1991. 12. 31. 대통령령 제13540호로 개정되기 전의 것) 제53조 제1항" -/
   f2 : w.decreeBefore = some 13540
-  /-- [s13] 원문: "원고는 1985. 5. 31. 소외 2로부터 잔금 12,000,000원을 지급받았으나" -/
-  f3 : w.paid = some 19850531
   /-- [s14] 원문: "원고가 이 사건 토지를 소유권이전등기 접수일인 1991. 12. 28. 양도한 것으로 보고" -/
   f4 : w.premise = some (.on 19911228)
 
-theorem holding (w : World) (hf : Findings w) : Unlawful w := by
-  exact (Timing.payment 19850531 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f3).unlawful hf.f4 (by simp [Premise.Fits])
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "이 사건 토지의 양도시기는 원고와 소외 2 사이의 1985. 5. 1. 자 매매계약에 따라 그 매매대금이 청산된 1985. 5. 31.이라고 보아야 할 것" -/
+  a1 : w.paid = some 19850531
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
+  exact (Timing.payment 19850531 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) ha.a1).unlawful hf.f4 (by simp [Premise.Fits])
 
 #assert_no_extra_axioms holding
 
@@ -49,8 +52,8 @@ def model : World :=
     paid := some 19850531
     premise := some (.on 19911228) }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

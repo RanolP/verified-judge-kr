@@ -16,7 +16,7 @@ inductive Category
   | royalty | intangibleSale | penalty | capitalIncrease
   | assetDamages     -- 국내 자산 관련 손해배상금·경제적 이익
   | businessBenefit  -- 국내에서 행하는 사업 관련 경제적 이익
-  | other
+  | other            -- 구 §93 10호(2008~2010년 11호) 차목의 포괄 구분. 2000~2007년 판은 11호 자목
   deriving Repr, DecidableEq
 
 /-- 사용료의 대상(구 §55① 9호 가·나·다목, §93 8호(구 9호)). -/
@@ -121,6 +121,9 @@ structure World where
   taxedAs : TaxedAs
   distributes : Bool            -- 단체가 얻은 이익을 구성원에게 분배하는 영리단체
   -- 평가적 원시 술어
+  inEarlierItem : Prop          -- [평가] 소득이 §93의 앞선 호(사용료 등 따로 열거한 구분)에 든다
+  domesticBenefit : Prop        -- [평가] 국내 사업·국내 제공 인적용역·국내 자산과 관련해 받은 경제적 이익이다(외화표시채권 상환차익은 제외)
+  similarDecreeIncome : Prop    -- [평가] 그와 유사한 소득으로서 시행령이 정하는 소득이다
   loanInSubstance : Prop        -- [평가] 거래의 실질이 금전 차입이다
   secretInfo : Prop             -- [평가] 대상이 비공개 기술정보다
   ordinaryService : Prop        -- [평가] 동종 용역수행자가 통상 가진 지식·기능으로 하는 용역이다
@@ -151,6 +154,7 @@ def World.base : World :=
     claimed := none, recipientState := none, ownerState := none, usCorporation := false,
     contingentPrice := none, usedInBusiness := false, trademarkSold := false, delayDamages := false,
     taxedAs := .recipient, distributes := false,
+    inEarlierItem := False, domesticBenefit := False, similarDecreeIncome := False,
     loanInSubstance := False, recipientBizInKR := False, secretInfo := False, ordinaryService := False, isImplement := False,
     coreServiceInKR := False, beyondActualLoss := False, nominalLacksControl := False,
     otherControls := False, avoidancePurpose := False, obligedToPass := False, liable := False,
@@ -255,6 +259,10 @@ def CapitalIncreaseSource (w : World) : Prop :=
 def IntangibleSaleSource (w : World) : Prop :=
   RoyaltyObject w ∧ (w.usedInKR = true ∨ w.paidInKR = true)
 
+/-- 포괄 기타소득(§93 10호 차목): 앞선 호에 들지 않고, 국내 사업·인적용역·자산 관련 경제적 이익이거나 시행령이 정한
+유사 소득이다. 같은 문언을 2000-12-29 ~ 2015-12-15 판에서 확인했다. -/
+def OtherSource (w : World) : Prop := ¬ w.inEarlierItem ∧ (w.domesticBenefit ∨ w.similarDecreeIncome)
+
 def Source (v : PatentView) (w : World) : Prop :=
   match w.asserted with
   | .interest => InterestSource w
@@ -269,8 +277,7 @@ def Source (v : PatentView) (w : World) : Prop :=
   | .capitalIncrease => CapitalIncreaseSource w
   | .assetDamages => AssetDamagesSource w
   | .businessBenefit => BusinessBenefitSource w
-  -- 그 밖의 구분은 옮기지 않았다(목표에서 쓰지 않는다)
-  | .other => True
+  | .other => OtherSource w
 
 /-! ## 조세조약 -/
 

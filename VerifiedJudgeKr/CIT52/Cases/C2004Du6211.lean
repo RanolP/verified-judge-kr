@@ -65,7 +65,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
   refine ⟨ha.a1, ?_, ha.a3⟩
   simp only [TypeMet, hf.f3]
   refine ⟨1368360000, .supplementary 1368360000 ha.a5 (Or.inr ?_) hf.f7 ha.a4, by simp [hf.f6], ?_⟩
-  · simp [AppraisalAllowed, hf.f4]
+  · simp [AppraisalAllowed, OldDecree, hf.f4, hf.f2, hf.f5]
   · simp [GapOk, ThresholdOff, hf.f5]
 
 #assert_no_extra_axioms holding

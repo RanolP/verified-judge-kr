@@ -188,12 +188,12 @@
      "prop": "¬ w.unfinished"
     }
    ],
-   "goal": "Lawful w",
+   "goal": "Lawful w ∧ ¬ w.unfinished",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, hy⟩ := hf.f3\nhave hy' : Nat.div d 10000 = 1994 := hy\nhave h83 : 19830101 ≤ d := by\n  have := Nat.div_mul_le_self d 10000\n  have h2 : d / 10000 = 1994 := hy\n  rw [h2] at this\n  exact Nat.le_trans (by decide) this\nexact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) hd).lawful hf.f4 (by simp [Premise.Fits, hy])",
+   "proof": "refine ⟨?_, ?_⟩\n· obtain ⟨d, hd, hy⟩ := hf.f3\n  have hy' : Nat.div d 10000 = 1994 := hy\n  have h83 : 19830101 ≤ d := by\n    have := Nat.div_mul_le_self d 10000\n    have h2 : d / 10000 = 1994 := hy\n    rw [h2] at this\n    exact Nat.le_trans (by decide) this\n  exact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) hd).lawful hf.f4 (by simp [Premise.Fits, hy])\n· exact ha.a1",
    "model": "decreeBefore := some 14467\npaid := some 19941231\npremise := some (.inYear 1994)",
-   "note": "법인세 특별부가세 사건이고 양도시기는 구 소득세법시행령 제53조 제1항·제2항을 따른다(s19). 판단 전제 a1(미완성·미확정 자산이 아니다)은 옮겨 두었으나 증명에는 쓰이지 않는다(본문 생성자는 '각 호가 아니다'를 요구하지 않는다). 모델의 청산일 19941231은 f3을 만족시키는 임의의 1994년 날짜다. 1994년 귀속(사업연도)은 Premise.inYear로 옮겼다.",
+   "note": "법인세 특별부가세 사건이고 양도시기는 구 소득세법시행령 제53조 제1항·제2항을 따른다(s19). 판단 전제 a1(미완성·미확정 자산이 아니다)은 옮겨 두었으나 증명에는 쓰이지 않는다(본문 생성자는 '각 호가 아니다'를 요구하지 않는다). 모델의 청산일 19941231은 f3을 만족시키는 임의의 1994년 날짜다. 1994년 귀속(사업연도)은 Premise.inYear로 옮겼다. (2026-12-25: 다툰 주장을 목표에 넣었다.) a1은 이제 목표에 쓰인다.",
    "same_case_doctrine": []
   }
  ]

@@ -28,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 물품세 납세고지서에 세액의 산출근거가 기재되지 아니한 사실을 확정한 후" -/
   f1 : .basis ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) : Omitted w := by
   exact ⟨.basis, .core .basis (by decide), hf.f1⟩
 
 #assert_no_extra_axioms holding

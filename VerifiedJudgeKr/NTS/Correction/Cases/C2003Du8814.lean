@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: prepetition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "근로소득세할 또는 이자소득세할 주민세는 원천징수의무자인 주식회사 세모" -/
   f1 : w.tax = some .withholding
@@ -37,10 +37,17 @@ structure Findings (w : World) : Prop where
   f4 : w.claimReported = some false
   /-- [s14] 원문: "같은 해 9. 15.의 회사정리계획 인가결정" -/
   f5 : w.planApprovedOn = some 19990915
+  /-- [s21] 원문: "실권 소멸되었다고 주장하는 것이 신의성실의 원칙에 반한다고 할 수는 없다" -/
+  f6 : w.goodFaithRaised = some true
 
-theorem holding (w : World) (hf : Findings w) : ClaimExtinguished w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s21] 원문: "실권 소멸되었다고 주장하는 것이 신의성실의 원칙에 반한다고 할 수는 없다" -/
+  a1 : ¬ w.extinctionPleaBarred
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ClaimExtinguished w := by
   exact ⟨PrePetitionClaim.withheld 19971231 19980218 hf.f1 hf.f2 hf.f3 (by decide) (by decide),
-    hf.f4, Or.inl ⟨19990915, hf.f5⟩⟩
+    hf.f4, Or.inl ⟨19990915, hf.f5⟩, fun _ => ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +58,11 @@ def model : World :=
     paidBy := some 19971231
     reorgStartedOn := some 19980218
     claimReported := some false
-    planApprovedOn := some 19990915 }
+    planApprovedOn := some 19990915
+    goodFaithRaised := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

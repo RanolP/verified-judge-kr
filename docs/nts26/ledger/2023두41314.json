@@ -556,7 +556,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "2011 사업연도 법인세의 신고기한(사업연도 종료일, 기산일의 재료)을 날짜로 말하는 구절이 없고, 법원도 기산일을 밝히지 않았다. 그래서 StartsOn을 끌어낼 수 없다. 부정행위로 포탈했다는 장기 기간의 요건(Long w)만 부분 증명했다.",
+   "unproved_reason": "2011 사업연도 법인세의 신고기한(사업연도 종료일, 기산일의 재료)을 날짜로 말하는 구절이 없고, 법원도 기산일을 밝히지 않았다. 그래서 StartsOn을 끌어낼 수 없다. 부정행위로 포탈했다는 장기 기간의 요건(Long w)만 부분 증명했다. (하급심 확인 후, 하급심 문장은 대장에 넣지 않았다) 원심 a56·제1심 b144는 기산일을 '2009. 4. 1.(2008사업연도)부터 2013. 4. 1.(2012사업연도)까지'로 양 끝만 적고, 이 쟁점 사업연도의 날짜는 적지 않는다. 가운데 해를 끼워 넣을지는 사람이 정할 것이다.",
    "partial": {
     "goal": "Long w",
     "proof": "exact Or.inl ⟨ha.a1, ha.a2, by simp [hf.f1]⟩"
@@ -638,7 +638,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "2009 사업연도 법인세의 신고기한(사업연도 종료일, 기산일의 재료)을 날짜로 말하는 구절이 없고, 법원도 기산일을 밝히지 않았다. 그래서 StartsOn을 끌어낼 수 없다. 부정행위로 포탈했다는 장기 기간의 요건(Long w)만 부분 증명했다.",
+   "unproved_reason": "2009 사업연도 법인세의 신고기한(사업연도 종료일, 기산일의 재료)을 날짜로 말하는 구절이 없고, 법원도 기산일을 밝히지 않았다. 그래서 StartsOn을 끌어낼 수 없다. 부정행위로 포탈했다는 장기 기간의 요건(Long w)만 부분 증명했다. (하급심 확인 후, 하급심 문장은 대장에 넣지 않았다) 원심 a56·제1심 b144는 기산일을 '2009. 4. 1.(2008사업연도)부터 2013. 4. 1.(2012사업연도)까지'로 양 끝만 적고, 이 쟁점 사업연도의 날짜는 적지 않는다. 가운데 해를 끼워 넣을지는 사람이 정할 것이다.",
    "partial": {
     "goal": "Long w",
     "proof": "exact Or.inl ⟨ha.a1, ha.a2, by simp [hf.f1]⟩"
@@ -721,7 +721,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "2011 사업연도 법인세의 신고기한(사업연도 종료일, 기산일의 재료)을 날짜로 말하는 구절이 없고, 법원도 기산일을 밝히지 않았다. 그래서 StartsOn을 끌어낼 수 없다. 이 가산세가 본세와 같은 기간이 적용되는 것(Main w)이고 본세에 부정행위 포탈이 있다는 점(Long w)만 부분 증명했다.",
+   "unproved_reason": "2011 사업연도 법인세의 신고기한(사업연도 종료일, 기산일의 재료)을 날짜로 말하는 구절이 없고, 법원도 기산일을 밝히지 않았다. 그래서 StartsOn을 끌어낼 수 없다. 이 가산세가 본세와 같은 기간이 적용되는 것(Main w)이고 본세에 부정행위 포탈이 있다는 점(Long w)만 부분 증명했다. (하급심 확인 후, 하급심 문장은 대장에 넣지 않았다) 원심 a56·제1심 b144는 기산일을 '2009. 4. 1.(2008사업연도)부터 2013. 4. 1.(2012사업연도)까지'로 양 끝만 적고, 이 쟁점 사업연도의 날짜는 적지 않는다. 가운데 해를 끼워 넣을지는 사람이 정할 것이다.",
    "partial": {
     "goal": "Main w ∧ Long w",
     "proof": "exact ⟨Or.inr hf.f2, Or.inl ⟨ha.a1, ha.a2, by simp [hf.f1]⟩⟩"
@@ -794,7 +794,7 @@
    "unproved_reason": "제1호의2 각 목 가산세의 기산일을 정하는 규칙이 없다(StartsOn.filing은 본세와 그에 딸린 신고·납부 가산세(Main w)에만 적용된다). 판결문에도 이 가산세의 기산일이나 과세기간별 신고기한 날짜가 없다. 본세 포탈과 무관하게 기간이 10년이라는 점(∀ d, Period w d 10)만 부분 증명했다.",
    "partial": {
     "goal": "∀ d, Period w d 10",
-    "proof": "intro d\nexact .listedPenalty hf.f2 hf.f5 ha.a1"
+    "proof": "intro d\nexact .listedPenalty hf.f2 (by simp [hf.f3]) hf.f5 ha.a1"
    },
    "model": "tax := .vat\nlevy := .listed\nassessed := 20190121\ninvoiceOn := 20110101\nfraudAct := True",
    "same_case_doctrine": [

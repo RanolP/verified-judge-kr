@@ -36,18 +36,25 @@ structure Findings (w : World) : Prop where
   /-- [s22] 원문: "소외 1과 원고 사이에 2000년, 2001년, 2003년, 2004년경 최소한 코리막스 주식의 명의신탁에 관한 묵시적 약정은 존재하였던 것으로 보인다" -/
   f5 : w.consent = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s38] 원문: "코리막스 주식을 명의신탁받아 명의개서를 마친 원고와 같은 경우" -/
   a1 : w.ownerDiffers
+  /-- [s28] 원문: "조세회피와 상관없는 뚜렷한 목적이 있었다거나 그 명의신탁 당시나 장래에 회피할 조세가 없었다는 점에 관하여 증명이 부족하다" -/
+  a2 : w.avoidance
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  have _ := hf.f2
-  have _ := hf.f5
-  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-  · simp [Has, hf.f1]
-  · simp [Target, hf.f3]
-  · simp [Recorded, hf.f4]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w := by
+  refine ⟨?_, ?_, ?_⟩
+  · have _ := hf.f2
+    have _ := hf.f5
+    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+    · simp [Has, hf.f1]
+    · simp [Target, hf.f3]
+    · simp [Recorded, hf.f4]
+  · simp [Unilateral, hf.f5]
+  · intro h; rcases h with h | h
+    · exact h.2 ha.a2
+    · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
 
@@ -59,10 +66,11 @@ def model : World :=
     asset := .share
     record := .shareRegister
     ownerDiffers := True
-    consent := some true }
+    consent := some true
+    avoidance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -76,7 +84,7 @@ namespace I3
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s29] 원문: "명의신탁 증여추정 또는 의제의 조세회피목적에 관한 법리를 오해한 잘못이 없다"
 
-**미증명** (rule_gap): 법원은 조세회피 목적이 없었다는 점의 증명이 부족하다는 원심을 수긍했을 뿐(s28, s29) 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없다. 추정과 증명책임(제41조의2 제2항, 제45조의2 제2항)은 Rules.lean에 명제로 옮겨져 있지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. 본문 요건과 단서가 있는 버전이라는 점만 부분 증명했다.
+**미증명** (rule_gap): 법원은 조세회피 목적이 없었다는 점의 증명이 부족하다는 원심을 수긍했을 뿐(s28, s29) 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없다. 추정과 증명책임(제41조의2 제2항, 제45조의2 제2항)은 Rules.lean에 명제로 옮겨져 있지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. 본문 요건과 단서가 있는 버전이라는 점만 부분 증명했다. (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/

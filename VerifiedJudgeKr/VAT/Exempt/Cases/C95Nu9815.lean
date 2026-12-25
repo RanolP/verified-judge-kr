@@ -23,26 +23,29 @@ namespace I1
 [s9] 원문: "면세대상이 되는 인적용역에 해당한다고 할 수 없다고 판단하였는바"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "건축설계업무 가운데 기본설계도면을 토대로 한 구체적인 실시도면(소방설계등)의 작성업무를 일부 하도급 받아" -/
-  f1 : w.activity = .engineeringDesign
   /-- [s9] 원문: "아무런 자격을 갖지 아니한 채" -/
   f2 : w.technicalQualification = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ QualifiedTechBusiness w := by
-  simp [QualifiedTechBusiness, hf.f2]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 용역을 설계용역이 아니라 그 보조용역으로 본 원심의 판단을 위와 같이 정당하다고 받아들이는" -/
+  a1 : w.activity = .other
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ QualifiedTechBusiness w ∧ ¬ IndividualTechService w := by
+  simp [QualifiedTechBusiness, IndividualTechService, hf.f2, ha.a1]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    activity := .engineeringDesign
+    activity := .other
     technicalQualification := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -143,12 +143,20 @@
      "prop": "w.date = 20040329"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "이 사건 양도는 사업의 동일성을 유지하면서 경영주체만을 교체시킨 것",
+     "prop": "w.identityKept"
+    }
+   ],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 사업의 양도인지다. 규칙은 승계하지 않은 권리·의무의 전부가 빼도 되는 것일 때만 사업양도를 끌어낸다. 법원은 종업원을 승계하지 않았는데도 인적 설비가 핵심 구성요소가 아니라는 판단으로 사업양도를 인정했다. 종업원 미승계를 허용하는 법리(s7)는 '동일성을 유지한 포괄 양도에 해당하는 경우'를 전제하므로 규칙의 생략 가능 항목에 넣지 않았다.",
-   "model": "object := some .building\ntransfereeSameBusiness := some true\nexcluded := some [.employees]\ndate := 20040329",
-   "same_case_doctrine": []
+   "unproved_kind": "no_facts",
+   "unproved_reason": "동일성 유지(`identityKept`, 다툼이 된 요건이라 순환 표시)를 받아도 단서 요건이 남는다. 빠진 사실: 양수인이 간이과세자가 아니라는 것(2000. 1. 1.~2006. 2. 8.), 양도인이 세액을 거래징수해 신고·납부하지 않았다는 것(법 제6조⑥ 제2호 단서, 1999. 1. 1.~2006. 12. 31.). 판결은 둘 다 말하지 않는다.",
+   "model": "object := some .building\ntransfereeSameBusiness := some true\nexcluded := some [.employees]\ndate := 20040329\nidentityKept := True",
+   "same_case_doctrine": [],
+   "consistent_proof": "constructor <;> (try constructor) <;> simp [model, World.base]"
   }
  ]
 }

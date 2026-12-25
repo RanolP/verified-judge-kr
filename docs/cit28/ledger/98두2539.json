@@ -158,7 +158,7 @@
    },
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "임대 전용 부동산(구 규칙 제18조 제21항 제8호)의 요건(직접 사용 10% 기준, 건물별 판단) 규칙이 없다. otherListed의 본문 요건은 거짓이라 부정 목표는 공허하게 성립하므로 증명하지 않는다.",
+   "unproved_reason": "임대 전용 부동산(구 규칙 제18조 제21항 제8호)의 요건(직접 사용 10% 기준, 건물별 판단) 규칙이 없다. otherListed의 본문 요건은 옮기지 않아 부정 목표도 증명되지 않는다.",
    "model": "ground := .otherListed",
    "same_case_doctrine": []
   },

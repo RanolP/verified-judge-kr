@@ -128,6 +128,12 @@
      "quote": "1993. 11. 10. 자 부담부증여로 인하여 성립한 이 사건 양도소득세납세의무",
      "prop": "w.regime = some .burdenedGift",
      "note": "증명에는 쓰지 않는다(1995. 1. 1. 전 기산분 규칙은 Plain을 요구하지 않는다)."
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.permitValidYear = none"
     }
    ],
    "assessments": [
@@ -144,9 +150,9 @@
     "ruling_party"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f7\nhave _ := hf.f8\nrefine ⟨⟨19940514, 5, ?_, ?_, ?_⟩, not_rulingSpecial_of_not_party w hf.f6⟩\n· exact startsOn_filing w 19940513 19940514 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 ha.a1 (by decide)\n· exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (by decide) (by decide)\n· rw [hf.f4]\n  decide",
+   "proof": "have _ := hf.f7\nhave _ := hf.f8\nrefine ⟨⟨19940514, 5, ?_, ?_, ?_⟩, not_rulingSpecial_of_not_party w hf.f6⟩\n· exact startsOn_filing w 19940513 19940514 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 (fun _ => hf.f9) ha.a1 (by decide)\n· exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (by decide) (by decide)\n· rw [hf.f4]\n  decide",
    "model": "filingDue := 19940513\nassessed := 20020419\nregime := some .burdenedGift",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩",
    "same_case_doctrine": [
     "ruling_party"
    ]

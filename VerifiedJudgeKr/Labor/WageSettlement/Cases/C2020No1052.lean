@@ -47,12 +47,11 @@ structure Assessments (w : World) : Prop where
   /-- [s59] 원문: "고의가 인정된다고 봄이 타당하다" -/
   a4 : ¬ NoIntent w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w ∧ ¬ NoIntent w := by
   have _ := hf.f1
   have _ := hf.f3
   have _ := hf.f5
-  have _ := ha.a4
-  exact ⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩
+  exact ⟨⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩, ha.a4⟩
 
 #assert_no_extra_axioms holding
 
@@ -106,12 +105,11 @@ structure Assessments (w : World) : Prop where
   /-- [s59] 원문: "고의가 인정된다고 봄이 타당하다" -/
   a4 : ¬ NoIntent w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w ∧ ¬ NoIntent w := by
   have _ := hf.f1
   have _ := hf.f3
   have _ := hf.f5
-  have _ := ha.a4
-  exact ⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩
+  exact ⟨⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩, ha.a4⟩
 
 #assert_no_extra_axioms holding
 
