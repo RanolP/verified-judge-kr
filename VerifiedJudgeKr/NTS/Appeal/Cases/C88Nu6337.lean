@@ -38,8 +38,15 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원심의 소송진행중에 비로소 갑종근로소득세와 그 방위세의 부과처분의 취소를 구하는 것으로 소를 변경한 것임을 알 수 있는 바(1985.8.21.자" -/
   f6 : ∃ d, w.suitAmended = some d ∧ toDays 19850821 ≤ toDays d
 
-theorem holding (w : World) (hf : Findings w) : Unlawful w := by
-  exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "이것만 가지고서 위 과세처분에 대하여 적법한 전심절차가 있었다거나 이 사건 갑종근로소득세 등의 취소를 구하는 부분의 소가 적법함에 돌아가게 된다고 할 수는 없다" -/
+  a1 : ¬ Excused w
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ Excused w := by
+  refine ⟨?_, ?_⟩
+  · exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3)
+  · exact ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -50,8 +57,11 @@ def model : World :=
     suitFiled := some 19850124
     suitAmended := some 19850821 }
 
-theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, ⟨19850821, rfl, by decide⟩⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19850821, rfl, by decide⟩⟩, ⟨fun h => by
+    cases h with
+    | general hp _ _ => exact absurd hp (by decide)
+    | superseding hs _ _ => exact absurd hs (by decide)⟩⟩
 
 #assert_no_extra_axioms consistent
 

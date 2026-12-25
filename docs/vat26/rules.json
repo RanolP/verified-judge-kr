@@ -30,7 +30,10 @@
    "¬ PublicOrgExempt w",
    "¬ FoodExempt w",
    "¬ QualifiedTechBusiness w",
-   "¬ DonatedImportExempt w"
+   "¬ DonatedImportExempt w",
+   "¬ FoodExempt w ∧ ¬ Incidental w",
+   "¬ QualifiedTechBusiness w ∧ ¬ IndividualTechService w",
+   "¬ AgentBodyExempt w"
   ],
   "undetermined": []
  },
@@ -54,7 +57,10 @@
   "¬ PublicOrgExempt w",
   "¬ FoodExempt w",
   "¬ QualifiedTechBusiness w",
-  "¬ DonatedImportExempt w"
+  "¬ DonatedImportExempt w",
+  "¬ FoodExempt w ∧ ¬ Incidental w",
+  "¬ QualifiedTechBusiness w ∧ ¬ IndividualTechService w",
+  "¬ AgentBodyExempt w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",
@@ -62,7 +68,8 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [
-  "supplyDate"
+  "supplyDate",
+  "serviceStartDate"
  ],
  "evaluative": [
   "customarilyIncidental",
@@ -75,7 +82,10 @@
   "transportPackagingOnly",
   "highTechApplied",
   "isAdvertisement",
-  "withinLiquidationPurpose"
+  "withinLiquidationPurpose",
+  "unknownStartBefore1999",
+  "unknownStartFrom2002",
+  "unknownSupplyBeforeJuly2006"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -100,6 +110,9 @@
   "PrimaryOnly",
   "FoodExempt",
   "OccasionalService",
+  "PerformancePayService",
+  "StartedBefore1999",
+  "StartedFrom2002",
   "BookExempt",
   "PublicOrgExempt",
   "ListedGovAgent",
@@ -115,7 +128,10 @@
   "IndividualTechService",
   "QualifiedTechBusiness",
   "BroadcastExempt",
-  "DonatedImportExempt"
+  "DonatedImportExempt",
+  "unknownStartBefore1999",
+  "unknownStartFrom2002",
+  "unknownSupplyBeforeJuly2006"
  ],
  "doctrines": {
   "incidentalOwnMain": {

@@ -21,30 +21,27 @@ namespace I1
 
 법원의 결론: 처분(귀속 판단)이 위법하다
 
-**미증명** (other): 다툼은 반환한 2억 7천만 원의 위약금 채권이 회수불능인지이고, 그 판단은 NotAttributed의 uncollectible 갈래 그 자체라 순환이다.
+**미증명** (other): 다툼은 반환한 2억 7천만 원의 위약금 채권이 회수불능인지이고, 그 판단은 NotAttributed의 uncollectible 갈래 그 자체라 순환이다. 해약일(1991. 12. 5.)을 기준일로 보던 부분 증명은 2012년에 신설된 시행령 §50①1의2를 1991년에 적용한 것이라 뺐다(당시 구 §57⑨는 지급받은 날).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "계약금을 금 750,000,000원으로 하되" -/
   f1 : w.item = Item.penalty
   /-- [s9] 원문: "1991. 12. 5. 소외 회사의 위약을 이유로 위 매매계약을 해제" -/
   f2 : w.breach = some 19911205
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Ref w 19911205 := by
-  exact Ref.penalty _ hf.f1 hf.f2
-
-#assert_no_extra_axioms partial_holding
+  /-- [s9] 원문: "계약금 및 이미 지급된 중도금(약속어음 중 기결제된 금액)은 원고에게 위약금으로 귀속되는 것으로 약정" -/
+  f3 : w.depositForfeited = true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     item := Item.penalty
-    breach := some 19911205 }
+    breach := some 19911205
+    depositForfeited := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

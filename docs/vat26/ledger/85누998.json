@@ -148,17 +148,23 @@
      "prop": "w.activity = .facilityInspection",
      "src": "s10",
      "quote": "위 시험편 3개를 제작하고, 원고소속 기술자들과 공동으로 직접 원자로배관 및 용기부위에 초음파를 발사하여"
+    },
+    {
+     "name": "f2",
+     "prop": "∃ d, w.supplyDate = some d ∧ d < 19990101",
+     "src": "s9",
+     "quote": "1983.9.23 미화 241,892불"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "activity := .facilityInspection",
+   "model": "activity := .facilityInspection\nsupplyDate := some 19830923",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "'고도의 과학기술을 응용한' 기술용역인지가 곧 다툼인데, 검사 내용 사실에서 그것을 끌어내는 기준이 없다. 그 판단 하나를 받으면 결론과 같다.",
    "partial": {
     "goal": "w.highTechApplied → Exempt w",
-    "proof": "intro h\nhave ht : TechServiceExempt w := ⟨hf.f1, h⟩\nsimp [Exempt, MainExempt, ht]"
+    "proof": "intro h\nhave ht : TechServiceExempt w := ⟨hf.f1, h, Or.inl hf.f2⟩\nsimp [Exempt, MainExempt, ht]"
    },
    "same_case_doctrine": []
   }

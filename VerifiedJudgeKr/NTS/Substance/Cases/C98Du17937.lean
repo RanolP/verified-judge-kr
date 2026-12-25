@@ -42,7 +42,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 부동산을 상속한 원고들로부터" -/
   f1 : w.inherited
-  /-- [s10] 원문: "증여세가 각 부과된 뒤" -/
+  /-- [s10] 원문: "증여세가 각 부과된 뒤 이 법원의 판결을 거쳐 최종적으로 그 각 부과처분이 확정된" -/
   f2 : w.deemedGiftToThirdTaxed
 
 theorem holding (w : World) (hf : Findings w) : InheritanceNotDoubleTaxed w := by

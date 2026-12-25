@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고들이 각자 부담하여야 할 세액과 과세표준은 기재되어 있지 않음" -/
   f4 : .perPerson ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) : Omitted w := by
   exact ⟨.perPerson, .heirsIncome hf.f1 hf.f2 hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding

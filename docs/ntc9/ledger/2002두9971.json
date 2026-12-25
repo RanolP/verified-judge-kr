@@ -144,14 +144,22 @@
    ],
    "status": "proved",
    "goal": "NotDisputable w",
-   "proof": "exact ⟨_, _, _, hf.f1, hf.f2, hf.f3, by decide, by decide⟩",
-   "model": "originalDate := some 19970501\nexpiry := some 19970611\nincreaseDate := some 19981207",
+   "proof": "exact ⟨ha.a1, _, _, _, hf.f1, hf.f2, hf.f3, by decide, by decide⟩",
+   "model": "originalDate := some 19970501\nexpiry := some 19970611\nincreaseDate := some 19981207\noriginalVoid := False",
    "doctrines_used": [
     "after_expiry"
    ],
-   "note": "하자의 유무는 판단하지 않았다. 당초 처분(4차)으로 확정된 부분의 하자를 다툴 수 없다는 것만 말한다.",
+   "note": "하자의 유무는 판단하지 않았다. 당초 처분(4차)으로 확정된 부분의 하자를 다툴 수 없다는 것만 말한다. 원고들은 당초 처분의 하자가 당연무효라고 다퉜다. a1은 그 다툼에 대한 대법원의 판단을 그대로 받은 것이다(표시).",
    "same_case_doctrine": [
     "after_expiry"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "당초 처분에 관한 하자가 처분의 당연무효 사유라고 할 수도 없으므로",
+     "prop": "¬ w.originalVoid"
+    }
    ]
   }
  ]

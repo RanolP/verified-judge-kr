@@ -148,7 +148,7 @@
    "old_expect": "supply",
    "old_note": "제조업체인 원고의 공장건물이 경매되어 대금이 모두 근저당권자에게 배당되고 법원이 세금계산서 교부·부가가치세 징수를 하지 않았다. 원심은 거래징수 불능을 이유로 과세할 수 없다고 하였으나, 대법원은 경매도 재화의 공급이고 사업자인 소유자가 납세의무를 지며 거래징수 여부는 무관하다고 하여 파기환송하였다.",
    "goal": "Supplied w",
-   "proof": "exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩",
+   "proof": "exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, Or.inl (Nat.lt_of_le_of_lt hf.f6 (by decide))⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s18",
@@ -184,11 +184,17 @@
      "src": "s8",
      "quote": "경매부동산의 소유자인 원고 회사",
      "prop": "w.actor = some .supplier"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "공장건물을 경매당하였으나",
+     "prop": "w.date ≤ 19910712"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "object := some .building\nbusiness := some .manufacture\nusedInBusiness := some true\ncause := some .auction\nactor := some .supplier",
+   "model": "object := some .building\nbusiness := some .manufacture\nusedInBusiness := some true\ncause := some .auction\nactor := some .supplier\ndate := 19890101",
    "same_case_doctrine": []
   }
  ]

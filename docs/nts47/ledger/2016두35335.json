@@ -202,7 +202,8 @@
      "name": "f2",
      "src": "s21",
      "quote": "과소신고세액 370,479,250원",
-     "prop": "w.shortReported = some true"
+     "prop": "w.payment = .falseInvoiceCredit",
+     "note": "s10의 사실과 다른 세금계산서로 공제받은 신고가 s21에서 과소신고로 계산된다"
     },
     {
      "name": "f3",
@@ -218,6 +219,13 @@
      "quote": "원고로서는 경남상사가 부가가치세 납부의무를 면탈할 것이라는 점을 인식하고 있었다고 보기 어렵다",
      "prop": "¬ w.revenueLossAwarenessShown",
      "note": "수긍: s14"
+    },
+    {
+     "name": "a2",
+     "src": "s10",
+     "quote": "이를 알지 못한 데에 과실이 없다고 보기 어렵다",
+     "prop": "¬ w.innocentBuyerShown",
+     "note": "수긍: s11"
     }
    ],
    "doctrines_used": [
@@ -228,10 +236,10 @@
     "src": "s22",
     "quote": "위 금액 상당의 과소신고가산세 부과 부분은 적법하므로"
    },
-   "model": "kind := some .underReport\nshortReported := some true\nfalseInvoice := some true",
+   "model": "kind := some .underReport\npayment := .falseInvoiceCredit\nfalseInvoice := some true",
    "status": "proved",
    "goal": "Imposable w ∧ ¬ HeavyLawful w",
-   "proof": "refine ⟨?_, fun h => ha.a1 (h.2.2.2.1 hf.f3)⟩\nsimp [Imposable, hf.f1, UnderBreach, hf.f2]",
+   "proof": "refine ⟨?_, fun h => ha.a1 (h.2.2.2.1 hf.f3)⟩\nsimp [Imposable, hf.f1, UnderBreach, FalseCreditDenied, hf.f2, ha.a2]",
    "same_case_doctrine": [
     "heavyIsRate"
    ]

@@ -25,18 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: prior_and_common
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "국내 및 일본에서 발행되었던 지도책들이 채택하였던 표현방식과 그 표현된 내용의 취사선택에 있어 동일·유사하고" -/
-  f1 : w.partsInEarlierWorks
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "이를 제외한 원고 주장의 나머지 표현방식 및 그 표현내용의 취사선택도 국내외에서 보편적으로 통용되는 기호의 형태를 약간 변형시킨 것에 불과하므로" -/
   a1 : w.restCommonplace
+  /-- [s8] 원문: "국내 및 일본에서 발행되었던 지도책들이 채택하였던 표현방식과 그 표현된 내용의 취사선택에 있어 동일·유사하고" -/
+  a2 : w.partsInEarlierWorks
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
-  exact .noWork (.priorAndCommonplace hf.f1 ha.a1)
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
+  exact .noWork (.priorAndCommonplace ha.a2 ha.a1)
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +43,8 @@ def model : World :=
     partsInEarlierWorks := True
     restCommonplace := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

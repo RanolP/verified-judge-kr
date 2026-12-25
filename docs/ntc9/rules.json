@@ -9,7 +9,7 @@
  "goals": {
   "unlawful": [
    "Defective w",
-   "Defective w ∧ NotInPrior w .separation"
+   "Omitted w"
   ],
   "lawful": [
    "Stated w",
@@ -36,7 +36,8 @@
   "PerPersonSpecified w",
   "NotDisputable w",
   "NotInherited w",
-  "OmissionNotVoid w .basis"
+  "OmissionNotVoid w .basis",
+  "Omitted w"
  ],
  "conclusion_ko": {
   "unlawful": "고지의 하자 때문에 처분이 위법하다",
@@ -44,11 +45,14 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [],
- "evaluative": [],
+ "evaluative": [
+  "originalVoid"
+ ],
  "rule_predicates": [
   "coreItems",
   "OldInheritance",
   "Required",
+  "Omitted",
   "Defective",
   "Stated",
   "Qualifies",
@@ -60,7 +64,8 @@
   "BasisByTotals",
   "PerPersonSpecified",
   "NotDisputable",
-  "NotInherited"
+  "NotInherited",
+  "BasisOmissible"
  ],
  "doctrines": {
   "per_person_heirs": {

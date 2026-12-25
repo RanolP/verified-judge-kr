@@ -55,24 +55,27 @@ namespace I2
 [s17] 원문: "법 제2조 제3항 등에 의하여 증여세를 부과할 수 없고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "특수관계에 있지 아니한 소외인은 2007. 5. 14.경부터 2010. 6. 30.경까지 원고 1에게 합계 18,754,000,000원을" -/
   f1 : w.deal = .moneyLoan
-  /-- [s16] 원문: "특수관계에 있지 아니한 소외인" -/
-  f2 : ¬ w.lenderRelated
-  /-- [s16] 원문: "특수관계에 있지 아니한 소외인" -/
-  f3 : ¬ w.relatedToCounterparty
   /-- [s16] 원문: "법 제2조 제3항, 제41조의4 제1항 제1호, 제42조 제1항 제2호 등을 적용하여" -/
   f4 : w.grounds = [.comprehensive, .loan, .useOfService]
 
-theorem holding (w : World) (hf : Findings w) : NotChargeable w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s16] 원문: "특수관계에 있지 아니한 소외인" -/
+  a1 : ¬ w.lenderRelated
+  /-- [s16] 원문: "특수관계에 있지 아니한 소외인" -/
+  a2 : ¬ w.relatedToCounterparty
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotChargeable w := by
   refine Or.inr (Or.inr ⟨by simp [hf.f4], ?_⟩)
   intro g hg h
   simp [hf.f4] at hg
   rcases hg with rfl | rfl | rfl
-  · exact h.2 (Or.inl ⟨hf.f1, hf.f2⟩)
-  · exact hf.f2 h.1
+  · exact h.2 (Or.inl ⟨hf.f1, ha.a1⟩)
+  · exact ha.a1 h.1
   · exact h.1 hf.f1
 
 #assert_no_extra_axioms holding
@@ -82,8 +85,8 @@ def model : World :=
   { World.base with
     deal := .moneyLoan, grounds := [.comprehensive, .loan, .useOfService] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

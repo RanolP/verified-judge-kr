@@ -45,6 +45,13 @@ inductive Item
   | surcharge       -- 가산금·중가산금
   deriving Repr, DecidableEq
 
+/-- 공한지 중과에서 납세의무자가 다툰 사유(구 지방세법 시행령(1979. 3. 21. 대통령령 제9439호) 제142조 제1항 제1호 (6)목). -/
+inductive SurchargeDefense
+  | actualUse         -- 지상정착물이 없어도 사실상 사용하는 토지다(일시적 사용은 아니다)
+  | listedExclusion   -- 시행령·시행규칙이 공한지에서 빼는 토지(직접 제조장 사용, 공장용 토지 등)다
+  | buildingBanned    -- 법령으로 건축이나 그 용도에 따른 사용이 금지된 토지다
+  deriving Repr, DecidableEq
+
 structure World where
   -- 세목과 과세기간
   tax : Option Tax
@@ -115,6 +122,8 @@ structure World where
   balanceUnpaid : Option Bool          -- 그때 양도대금이 청산되지 않았다
   specialSurtax : Option Bool          -- 법인세 특별부가세나 그에 부가하는 방위세다
   paidInFull : Option Bool             -- 매매대금이 모두 지급되었다
+  surchargeRaised : Option (List SurchargeDefense)  -- 공한지 중과에서 다툰 사유(none: 다투지 않음)
+  goodFaithRaised : Option Bool        -- 실권 주장이 신의칙에 반한다는 다툼(none: 다투지 않음)
   -- 평가적 원시 술어(법원의 판단을 전제로 받는다)
   newContract : Prop                   -- 뒤의 화해·지급이 기존계약의 연장·수정을 넘는 새로운 계약이다
   restatesPriorRulings : Prop          -- 뒤에 제정한 통칙은 이미 표명한 예규를 종합·정리한 것이다
@@ -122,6 +131,10 @@ structure World where
   assetsInsufficient : Prop            -- 양도인의 재산으로 충당해도 부족이 있다
   noticeVoid : Prop                    -- 소득금액변동통지에 당연무효 사유가 있다
   noticeRevoked : Prop                 -- 과세관청이 소득금액변동통지를 취소하거나 철회했다
+  extinctionPleaBarred : Prop          -- 납세자의 실권 주장이 신의성실의 원칙에 반한다(국기법 제15조)
+  inActualUse : Prop                   -- 그 대지를 사실상 사용하고 있다(일시적 사용이 아니다)
+  inListedExclusion : Prop             -- 그 대지는 시행령·시행규칙이 공한지에서 빼는 토지다
+  inBuildingBan : Prop                 -- 그 대지는 건축이나 용도에 따른 사용이 금지된 토지다
 
 def World.base : World where
   tax := none
@@ -185,12 +198,18 @@ def World.base : World where
   balanceUnpaid := none
   specialSurtax := none
   paidInFull := none
+  surchargeRaised := none
+  goodFaithRaised := none
   newContract := False
   restatesPriorRulings := False
   withinProperTax := False
   assetsInsufficient := False
   noticeVoid := False
   noticeRevoked := False
+  extinctionPleaBarred := False
+  inActualUse := False
+  inListedExclusion := False
+  inBuildingBan := False
 
 /-- 날짜의 일련번호(그레고리력). 기간의 일수 계산에 쓴다. -/
 def dayNumber (d : Date) : Nat :=
@@ -241,9 +260,11 @@ inductive PrePetitionClaim (w : World) : Prop
 /-- 계획이 인가되었다. 절차종결결정(채무자회생법 제283조)은 인가를 전제로 한다. -/
 def PlanApproved (w : World) : Prop := (∃ d, w.planApprovedOn = some d) ∨ (∃ d, w.reorgClosedOn = some d)
 
-/-- 신고하지 않은 정리·회생채권은 계획 인가로 실권·면책된다. 그 뒤에는 부과할 수 없다. -/
+/-- 신고하지 않은 정리·회생채권은 계획 인가로 실권·면책된다. 그 뒤에는 부과할 수 없다.
+    실권 주장이 신의칙에 반한다는 다툼이 있으면 그 주장이 배척되어야 한다(국기법 제15조, 2003두8814). -/
 def ClaimExtinguished (w : World) : Prop :=
-  PrePetitionClaim w ∧ w.claimReported = some false ∧ PlanApproved w
+  PrePetitionClaim w ∧ w.claimReported = some false ∧ PlanApproved w ∧
+    (w.goodFaithRaised = some true → ¬ w.extinctionPleaBarred)
 
 /-! ## 소득처분과 원천징수 (소득세법 제135조 제4항, 시행령 제192조, 국기법 제21조 제2항 제1호·제22조 제2항) -/
 
@@ -332,21 +353,26 @@ def OriginalSuitMisdirected (w : World) : Prop := Absorbed w ∧ w.suitTargetsOr
 /-! ### 당초 세액을 더 다툴 수 있는가 -/
 
 /-- 신고한 세액의 경정청구기간 만료일(국기법 제45조의2 제1항). 법정신고기한부터 2년, 2005. 7. 13. 개정
-    (LEGALIZE_KR 법률 제7582호) 때 그 2년이 지나지 않았으면 3년(부칙 적용례). 2001년 이후 신고기한에만 쓴다. -/
-def claimDeadline (f : Date) : Date := if f + 20000 < 20050713 then f + 20000 else f + 30000
+    (LEGALIZE_KR 법률 제7582호) 때 그 2년이 지나지 않았으면 3년, 2015. 1. 1.(법률 제12848호) 때 그 3년이 지나지
+    않았으면 5년(각 부칙). 2001년 이후 신고기한에만 쓴다. 공휴일 순연은 하지 않는다. -/
+def claimDeadline (f : Date) : Date :=
+  if f + 20000 < 20050713 then f + 20000 else if f + 30000 < 20150101 then f + 30000 else f + 50000
 
 /-- 증액경정 때 당초 신고분의 경정청구기간이 남아 있다. -/
 inductive ClaimOpen (w : World) : Prop
   | byDeadline (f i : Date) : w.originalForm = some .taxReturn → w.filingDeadline = some f → 20010101 ≤ f →
       w.increaseOn = some i → i ≤ claimDeadline f → ClaimOpen w
   /-- [법리] 신고 뒤 결정·경정이 있어도 당초 신고분에는 3년의 경정청구기간이 남는다. 구 제45조의2 제1항(2007. 12. 31.
-      법률 제8830호)의 '결정·경정이 있는 경우'의 단축은 증액된 부분에만 미친다(2012두12822). -/
-  | withinThreeYears : w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
+      법률 제8830호)의 '결정·경정이 있는 경우'의 단축은 증액된 부분에만 미친다(2012두12822). 당초 세액을 부과처분으로
+      매긴 때만이다. 신고로 확정된 세액은 `byDeadline`, 경정청구 제도가 없던 지방세 신고납부는 불복기간만 본다.
+      증액이 2006. 7. 13. 이후이고 기한부터 3년 안이면 신고기한은 2003. 7. 13. 이후라 2년이 아니라 3년 이상이 적용된다. -/
+  | withinThreeYears (i : Date) : w.increaseOn = some i → 20060713 ≤ i →
+      w.originalForm = some .assessment → w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
 
-/-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). -/
+/-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). 90일은 1999. 1. 1.부터다(법률 제5579호, 종전 60일). -/
 def AppealOpen (w : World) : Prop :=
   (w.originalForm = some .assessment ∨ w.originalForm = some .localSelfPayment) ∧
-  ∃ o i, w.originalOn = some o ∧ w.increaseOn = some i ∧ dayNumber i ≤ dayNumber o + 90
+  ∃ o i, w.originalOn = some o ∧ w.increaseOn = some i ∧ 19990101 ≤ o ∧ dayNumber i ≤ dayNumber o + 90
 
 /-- [법리] 당초 세액은 불복기간과 경정청구기간이 모두 지나야 더 다툴 수 없다(2011두4855, 2012두12822).
     불복기간이 지난 처분의 경정청구(지방세)는 2004년 당시 지방세법에 없다(수정신고만 있었다). -/
@@ -363,10 +389,11 @@ inductive OriginalClosed (w : World) : Prop
   | localPaid (o i : Date) : w.originalForm = some .localSelfPayment → w.appealedOriginal = some false →
       w.originalOn = some o → w.increaseOn = some i → dayNumber o + 90 < dayNumber i → OriginalClosed w
   /-- 앞선 부과처분분: 불복기간이 지났고, 법정신고기한부터 3년도 지났다. 결정·경정분의 경정청구기간은 당시
-      불복기간과 같다(제45조의2 제1항, 2007. 12. 31. 법률 제8830호). -/
+      불복기간과 같다(제45조의2 제1항, 2007. 12. 31. 법률 제8830호). 2015년부터는 청구기간이 5년일 수 있어
+      "3년이 지남"은 2014년까지의 증액에만 쓴다(법률 제12848호 부칙 제7조). -/
   | assessed (o i : Date) : w.originalForm = some .assessment → w.appealedOriginal = some false →
       w.originalOn = some o → w.increaseOn = some i → dayNumber o + 90 < dayNumber i →
-      w.increaseWithinThreeYears = some false → OriginalClosed w
+      w.increaseWithinThreeYears = some false → i < 20150101 → OriginalClosed w
 
 /-- 닫힌 당초 세액은 취소를 구할 수 없고, 증액분도 모두 감액되어 취소를 구할 것이 남지 않는다. -/
 def NothingLeftToCancel (w : World) : Prop :=
@@ -402,9 +429,15 @@ def RemainingOriginalStands (w : World) : Prop :=
 
 /-! ## 그 밖의 성립 -/
 
+def SurchargeDefenseHolds (w : World) : SurchargeDefense → Prop
+  | .actualUse => w.inActualUse
+  | .listedExclusion => w.inListedExclusion
+  | .buildingBanned => w.inBuildingBan
+
 /-- [법리] 조세채무는 과세요건이 충족되면 당연히 성립한다. 건축금지 해제 사실을 알았는지는 요건이 아니다(83누43).
-    공한지 중과의 다른 요건(지상정착물 없음, 사실상 미사용)은 담지 않는다. 다툼이 된 제외사유(해제 뒤 1년 6월)만 본다. -/
-def PropertySurchargeArises (w : World) : Prop := w.exclusionLapsed = some true
+    공한지 중과의 다른 요건(사실상 사용, 그 밖의 제외 토지, 건축금지)은 다툰 것만 본다. 다툰 사유는 모두 배척되어야 한다. -/
+def PropertySurchargeArises (w : World) : Prop :=
+  w.exclusionLapsed = some true ∧ ∀ g ∈ w.surchargeRaised.getD [], ¬ SurchargeDefenseHolds w g
 
 /-- 증여세는 증여로 재산을 취득하는 때 성립한다(제21조 제1항 제3호). 부동산은 등기일([법리] 88누8715).
     [법리] 성립한 뒤의 합의해제는 이미 발생한 조세채권에 영향이 없다(87누607). -/

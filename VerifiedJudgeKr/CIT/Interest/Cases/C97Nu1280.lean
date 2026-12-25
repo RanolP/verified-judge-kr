@@ -41,8 +41,8 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "당국으로부터 주택건설사업승인을 받지 못하여 주택건축을 하지 못하다가" -/
   a1 : ¬ w.directlyUsed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w ∧ ¬ Restricted w := by
-  constructor
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w := by
+  refine ⟨?_, ?_, ?_⟩
   · simp only [RealtyBody, hf.f4]
     exact ⟨ha.a1, Or.inr ⟨19880302, 24, 1991, Or.inl hf.f1, hf.f2, hf.f3, by decide⟩⟩
   · rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩
@@ -50,6 +50,9 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody 
     rw [hf.f5, Option.some.injEq] at h2
     subst h1 h2
     exact absurd h4 (by decide)
+  · rintro ⟨_, _, y, hy, h⟩
+    rw [hf.f3, Option.some.injEq] at hy
+    omega
 
 #assert_no_extra_axioms holding
 

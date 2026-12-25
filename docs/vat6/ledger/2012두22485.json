@@ -171,7 +171,7 @@
    "doctrines_used": [
     "trustee_supplier"
    ],
-   "proof": "exact not_supplied_of_actor hf.f1 (by decide) (fun _ => by rw [hf.f2]; decide)",
+   "proof": "exact not_supplied_of_actor ha.a1 (by decide) (fun _ => by rw [hf.f2]; decide)",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s23",
@@ -179,19 +179,20 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s22",
-     "quote": "신탁재산의 관리·처분권한에 기초하여 이를 처분한 거래행위를 한 것",
-     "prop": "w.actor = some .trustee"
-    },
-    {
      "name": "f2",
      "src": "s22",
      "quote": "2009. 2. 23.",
      "prop": "w.date = 20090223"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s22",
+     "quote": "신탁재산의 관리·처분권한에 기초하여 이를 처분한 거래행위를 한 것",
+     "prop": "w.actor = some .trustee"
+    }
+   ],
    "status": "proved",
    "model": "actor := some .trustee\ndate := 20090223",
    "same_case_doctrine": [

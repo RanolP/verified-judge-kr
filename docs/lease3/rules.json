@@ -13,7 +13,14 @@
    "SmallPriority w",
    "LeaseCovered w",
    "Perfected w",
-   "SmallTenant w"
+   "SmallTenant w",
+   "AltPerfected w",
+   "Perfected w ∧ RegNotice w",
+   "Opposable w ∧ Noticed w",
+   "Opposable w ∧ w.lessorAuthorized",
+   "Opposable w ∧ w.lessorAuthorized ∧ Noticed w",
+   "Opposable w ∧ MovedAgainstWill w",
+   "Priority w ∧ w.leaseOver"
   ],
   "unlawful": [
    "¬ Opposable w",
@@ -21,14 +28,17 @@
    "¬ SmallPriority w",
    "OppDefeated w",
    "PriDefeated w",
-   "SmallDefeated w"
+   "SmallDefeated w",
+   "OppDefeated w ∧ ¬ w.denialBarred"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "LeaseCovered w",
   "Perfected w",
-  "SmallTenant w"
+  "SmallTenant w",
+  "AltPerfected w",
+  "Perfected w ∧ RegNotice w"
  ],
  "conclusion_ko": {
   "lawful": "임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다",
@@ -45,7 +55,10 @@
   "leaseOver",
   "smallInGap",
   "overcrowded",
-  "oldLawUntimed"
+  "oldLawUntimed",
+  "againstWill",
+  "denialBarred",
+  "buyerReliedOnDemand"
  ],
  "rule_predicates": [
   "Housing",
@@ -96,7 +109,12 @@
   "not_smallTenant_of_pre1984",
   "not_smallPriority_of_not_small",
   "not_smallPriority_of_not_timely",
-  "not_smallPriority_of_not_timely_nonsecured"
+  "not_smallPriority_of_not_timely_nonsecured",
+  "RegNotice",
+  "Noticed",
+  "MovedAgainstWill",
+  "AltPerfected",
+  "DemandEstoppel"
  ],
  "doctrines": {
   "next_day_midnight": {
@@ -173,6 +191,20 @@
     "2001다14733",
     "2007다23203",
     "2013다62223"
+   ]
+  },
+  "substitute_report": {
+   "text": "외국인등록·체류지 변경신고·국내거소신고·거소이전신고는 동거 가족이 한 것을 포함해 주민등록과 같은 효력이 있다",
+   "sources": [
+    "2014다218030",
+    "2015다14136"
+   ]
+  },
+  "demand_estoppel": {
+   "text": "배당요구를 믿고 매수한 경매 매수인에게 뒤에 대항력을 주장하는 것은 금반언·신의칙에 어긋나 허용되지 않는다",
+   "sources": [
+    "2000다24078",
+    "2016다248431"
    ]
   }
  },

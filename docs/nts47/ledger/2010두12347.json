@@ -432,7 +432,7 @@
    "model": "kind := some .underReport\ngiftOn := some 20060503\npriorGiftOn := some 20050429\npriorGiftRescindedOn := some 20051018\npriorGiftTaxPaid := some 58342020\npriorGiftAdded := some false",
    "status": "proved",
    "goal": "Imposable w",
-   "proof": "unfold Imposable; rw [hf.f1]\nrefine Or.inr (Or.inr ⟨_, hf.f2, _, _, hf.f3, hf.f4, by decide, by decide, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩)",
+   "proof": "unfold Imposable; rw [hf.f1]\nrefine Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, hf.f3, hf.f4, by decide, by decide, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩))",
    "same_case_doctrine": [
     "priorReportIrrelevant"
    ]

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: limit_cb_unrelated
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "제4조 제1항 제6호, 제4호 및 제40조 제1항 제2호 (다)목에 따라" -/
   f1 : w.grounds = [.similar, .cbOutsider]
@@ -33,18 +33,21 @@ structure Findings (w : World) : Prop where
   f2 : w.deal = .convertibleBond
   /-- [s9] 원문: "원고는 각각 그중 70억 원, 160억 원, 70억 원, 50억 원 상당의 신주인수권부사채를 인수하였다" -/
   f3 : w.directFromIssuer
-  /-- [s26] 원문: "발행 법인 최대주주의 특수관계인이 아닌 자가" -/
-  f4 : ¬ w.relatedToMajor
   /-- [s10] 원문: "소외 1은 ○○○의 사내이사이자 최대주주" -/
   f5 : ¬ w.isMajorShareholder
 
-theorem holding (w : World) (hf : Findings w) : NotChargeable w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s26] 원문: "발행 법인 최대주주의 특수관계인이 아닌 자가" -/
+  a1 : ¬ w.relatedToMajor
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotChargeable w := by
   refine Or.inr (Or.inr ⟨by simp [hf.f1], ?_⟩)
   intro g hg h
   simp [hf.f1] at hg
   rcases hg with rfl | rfl
-  · exact h.2 (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f5, hf.f4, hf.f3⟩))))
-  · exact hf.f4 h.2.1
+  · exact h.2 (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f5, ha.a1, hf.f3⟩))))
+  · exact ha.a1 h.2.1
 
 #assert_no_extra_axioms holding
 
@@ -53,8 +56,8 @@ def model : World :=
   { World.base with
     grounds := [.similar, .cbOutsider], deal := .convertibleBond, directFromIssuer := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

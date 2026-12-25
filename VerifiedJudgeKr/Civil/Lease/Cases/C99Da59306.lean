@@ -38,13 +38,15 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 아파트를 소외 3에게 매도하는 매매계약" -/
   f5 : w.premises = .dwelling
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "소외 2의 주민등록은 이 사건 아파트에 관하여 소외 3 명의의 소유권이전등기가 경료된 1996. 5. 7. 이전에는 주택임대차의 대항력 인정의 요건이 되는 적법한 공시방법으로서의 효력이 없고" -/
   a1 : ∀ d : Nat, d < 19960507 → ¬ w.regPublic d
+  /-- [s14] 원문: "낙찰자가 임대차계약의 대항력을 부인하고 임대보증금 지급을 거절한다고 하여 이를 신의성실의 원칙에 위배된다고 할 수는 없고" -/
+  a2 : ¬ w.denialBarred
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w := by
-  exact Or.inr (Or.inr (Or.inl ⟨19960507, by simp [refDate, hf.f2, hf.f3], ha.a1⟩))
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w ∧ ¬ w.denialBarred := by
+  exact ⟨Or.inr (Or.inr (Or.inl ⟨19960507, by simp [refDate, hf.f2, hf.f3], ha.a1⟩)), ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,7 +59,7 @@ def model : World :=
     regPublic := fun d => 19960507 ≤ d }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

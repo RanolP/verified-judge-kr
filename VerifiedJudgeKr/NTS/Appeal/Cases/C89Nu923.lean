@@ -34,19 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "나머지 원고들은 자신들의 이름으로 심사청구등 국세기본법 소정의 전심절차를 거친 바 없음" -/
   f3 : (w.claim .tribunal).made = false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s17] 원문: "과세대상인 유산전체에 대한 상속세의 과세표준과 세액에 대하여 다시 검토하고 시정할 수 있는 기회가 충분히 주어진 것이어서" -/
-  a1 : w.opportunity
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claim := fun _ => {}
-    opportunity := True }
+    claim := fun _ => {} }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl⟩, ⟨trivial⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

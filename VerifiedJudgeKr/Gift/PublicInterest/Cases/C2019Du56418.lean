@@ -30,8 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "170,000주(지분율 4.94%)" -/
   f2 : w.donorOtherBp = some 494
 
-theorem holding (w : World) (hf : Findings w) : OverFivePercent w := by
-  exact ⟨49, 494, hf.f1, hf.f2, by decide⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s25] 원문: "성실공익법인 등과 일반공익법인 등이 출연받은 각 주식을 단순 합산" -/
+  a1 : w.higherLimitNotShown
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OverFivePercent w := by
+  exact ⟨49, 494, hf.f1, hf.f2, by decide, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : OverFivePercent w := by
 def model : World :=
   { World.base with
     receivedBp := some 49
-    donorOtherBp := some 494 }
+    donorOtherBp := some 494
+    higherLimitNotShown := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

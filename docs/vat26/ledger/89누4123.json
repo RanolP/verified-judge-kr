@@ -182,38 +182,22 @@
     "src": "s14",
     "quote": "이와 같은 취지의 원심판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "prop": "w.foreignTechCorporation = true",
-     "src": "s10",
-     "quote": "이들 외국법인들이 각 해당국가의 법률에 의하여 설립된 기술분야 업무를 수행하는 법인이며"
-    },
-    {
-     "name": "f2",
-     "prop": "w.scienceMinisterApproval = true",
-     "src": "s10",
-     "quote": "원고는 과학기술처장관의 승인을 얻어 위 기술용역을 제공받는 것"
-    },
-    {
-     "name": "f3",
-     "prop": "w.activity = .technicalService",
-     "src": "s10",
-     "quote": "원고는 과학기술처장관의 승인을 얻어 위 기술용역을 제공받는 것"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [
     "foreignTechIncluded"
    ],
-   "model": "foreignTechCorporation := true\nscienceMinisterApproval := true\nactivity := .technicalService",
-   "status": "proved",
-   "goal": "Exempt w",
-   "proof": "have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2⟩\nsimp [Exempt, MainExempt, h]",
-   "note": "s10은 원심 인정을 '…라면' 꼴로 받는다. 용역의 구체적 내용은 판결문에 없고 별지를 가리킨다. 상고이유 제1점의 강연 용역(시행령 제35조 제1호 (차)목) 부분은 옮기지 않았다.",
+   "status": "unproved",
+   "note": "s10은 원심 인정을 \"…라면\" 꼴로 받는다. 가정형 문장은 사실 인정으로 쓰지 않는다. 89누5201처럼 직접 말하는 문장이 있으면 증명된다.",
    "same_case_doctrine": [
     "foreignTechIncluded"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "빠진 사실: 외국법인이 기술분야 법인이라는 것, 과학기술처장관 승인, 기술용역 제공. s10은 셋 다 \"…것이라면\"의 가정 안에서만 말하고 다른 문장은 없다. 하급심(88구4265) 원문도 없다. 공급일(제35조 제2호 (다)목 삭제 전인 1999. 1. 1. 전)도 판결문에 없다.",
+   "partial": {
+    "goal": "w.foreignTechCorporation = true → w.scienceMinisterApproval = true → w.activity = .technicalService → StartedBefore1999 w → Exempt w",
+    "proof": "intro h1 h2 h3 h4\nhave h : ForeignTechExempt w := ⟨h3, h1, h2, h4⟩\nsimp [Exempt, MainExempt, h]"
+   }
   },
   {
    "id": "89누4123-2",
@@ -225,38 +209,18 @@
     "src": "s25",
     "quote": "이와 같은 취지의 원심판단도 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "prop": "w.foreignTechCorporation = true",
-     "src": "s10",
-     "quote": "이들 외국법인들이 각 해당국가의 법률에 의하여 설립된 기술분야 업무를 수행하는 법인이며"
-    },
-    {
-     "name": "f2",
-     "prop": "w.scienceMinisterApproval = true",
-     "src": "s10",
-     "quote": "원고는 과학기술처장관의 승인을 얻어 위 기술용역을 제공받는 것"
-    },
-    {
-     "name": "f3",
-     "prop": "w.activity = .technicalService",
-     "src": "s10",
-     "quote": "원고는 과학기술처장관의 승인을 얻어 위 기술용역을 제공받는 것"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [
     "foreignTechIncluded"
    ],
-   "model": "foreignTechCorporation := true\nscienceMinisterApproval := true\nactivity := .technicalService",
-   "status": "proved",
-   "goal": "Exempt w",
-   "proof": "have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2⟩\nsimp [Exempt, MainExempt, h]",
-   "note": "s10은 원심 인정을 '…라면' 꼴로 받는다. 용역의 구체적 내용은 판결문에 없고 별지를 가리킨다.",
+   "status": "unproved",
+   "note": "(차)목 강연 용역 부분.",
    "same_case_doctrine": [
     "foreignTechIncluded"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "쟁점은 외국인 개인 정윤의 강연 용역이 시행령 제35조 제1호 (차)목의 면세인지다. 규칙에 (차)목이 없고, s12의 고용관계 없음은 가정형이다. 외국 기술법인 전제((다)목, 거래내역 1~19번)는 이 용역(20번)에 관한 것이 아니다."
   }
  ]
 }

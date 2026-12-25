@@ -30,12 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1989.5.19.에야 제기된" -/
   f2 : w.claimDate = some 19890519
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고는 아무리 늦어도 1986.1.20.에는 원고가 피고의 불법행위로 인하여 이 사건 손해가 발생하였다는 사실을 알았다고 보아야 할 것이라는 원심의 판단도 정당하다" -/
   a1 : ∃ k, w.knewOn k ∧ k ≤ 19860120
+  /-- [s12] 원문: "피고가 시효의 이익을 포기하였다고 인정할 수 없다" -/
+  a2 : ¬ w.waived
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ ¬ w.waived := by
+  refine ⟨?_, ha.a2⟩
   obtain ⟨k, hk, hle⟩ := ha.a1
   exact lapsed_of_short w (short_lapsed_intro w k 19890519 hf.f1 hk hf.f2 (addYears_lt_of_le hle (by decide)))
 
@@ -48,7 +51,7 @@ def model : World :=
     knewOn := fun d => d = 19860120 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl⟩, ⟨⟨19860120, rfl, by decide⟩⟩⟩
+  exact ⟨⟨rfl, rfl⟩, ⟨⟨19860120, rfl, by decide⟩, id⟩⟩
 
 #assert_no_extra_axioms consistent
 

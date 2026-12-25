@@ -128,7 +128,7 @@
    "model": "usesPhysicalFacilities := true\nactivity := .irrigation",
    "status": "proved",
    "goal": "¬ PersonalService w",
-   "proof": "simp [PersonalService, OccasionalService, hf.f1, hf.f2]",
+   "proof": "simp [PersonalService, OccasionalService, PerformancePayService, hf.f1, hf.f2]",
    "same_case_doctrine": [
     "pureLabor"
    ]

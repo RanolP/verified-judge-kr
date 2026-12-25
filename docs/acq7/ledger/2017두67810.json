@@ -167,16 +167,30 @@
      "prop": "w.date = 20121203"
     }
    ],
-   "assessments": [],
-   "goal": "¬ TrustorLiable w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s22",
+     "quote": "사회통념상 대금의 거의 전부가 지급되었다고 볼 만한 정도의 대금지급을 이행하였다고 보기 어려우므로",
+     "prop": "¬ w.almostAllPaid"
+    },
+    {
+     "name": "a2",
+     "src": "s22",
+     "quote": "사회통념상 대금의 거의 전부가 지급되었다고 볼 만한 정도의 대금지급을 이행하였다고 보기 어려우므로",
+     "prop": "¬ w.paidInFull"
+    }
+   ],
+   "goal": "¬ TrustorLiable w ∧ ¬ ByPayment w",
    "doctrines_used": [
     "trustor_before2016"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
+   "proof": "refine ⟨?_, ?_⟩\n· simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]\n· simp [ByPayment, ha.a1, ha.a2]",
    "model": "subject := .trustorChange\ndate := 20121203",
    "same_case_doctrine": [
     "trustor_before2016"
-   ]
+   ],
+   "note": "피고는 원고의 사실상 취득을 다퉜다(대금 지급). a1·a2는 원심의 판단을 대법원이 수긍한 것(s23)이다. a2(전액 미지급)는 \"거의 전부도 아니다\"에서 따라 나온다(표시)."
   }
  ]
 }

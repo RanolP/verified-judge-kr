@@ -168,8 +168,8 @@
      "name": "f7",
      "src": "s12",
      "quote": "2005. 11. 29. 사망하였고, 소외인으로부터 위 입주자로 선정된 지위를 상속한 원고",
-     "prop": "∃ ap, w.others = [{ kind := .memberRight, how := .inherited, acquired := some 20051129, approval := ap }]",
-     "note": "구 주택건설촉진법에 의한 재건축조합원의 입주자로 선정된 지위. Kind에 '부동산을 취득할 수 있는 권리' 일반이 없어 가장 가까운 .memberRight로 옮겼다. 상속 개시일(사망일)을 취득일로 적었다. 인가일은 이 문장에 없어 ∃로 열고 f8로 정한다. 양도 당시 원고 세대의 다른 자산은 이것뿐이다(s16: '이 사건 아파트 외에 달리 보유하는 주택이 없었던 이상'; 처 소유였던 연립주택은 재건축조합에 제공되었고 처는 양도 전에 사망했다)."
+     "prop": "∃ k ap, w.others = [{ kind := k, how := .inherited, acquired := some 20051129, approval := ap }]",
+     "note": "상속 개시일(사망일)을 취득일로 적었다. 양도 당시 이 자산이 무엇이었는지(주택인지 분양받을 권리인지)는 다툰 판단이므로 ∃로 열고 a1로 정한다. 인가일은 이 문장에 없어 ∃로 열고 f8로 정한다. 양도 당시 원고 세대의 다른 자산은 이것뿐이다(s16: '이 사건 아파트 외에 달리 보유하는 주택이 없었던 이상'; 처 소유였던 연립주택은 재건축조합에 제공되었고 처는 양도 전에 사망했다)."
     },
     {
      "name": "f8",
@@ -179,13 +179,21 @@
      "note": "구 주택건설촉진법의 재건축에는 관리처분계획 인가가 없다. 입주자로 선정된 지위를 얻게 한 사업계획 승인일을 Holding.approval에 적었다(World.approval의 설명 '관리처분계획 인가일·사업계획 승인일'에 맞춤). 판결문에 2006. 1. 1. 이후의 인가는 없다. 검토 필요."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "그 이전에는 단지 이 사건 재건축아파트를 분양받을 권리, 즉 부동산을 취득할 수 있는 권리를 보유하고 있었을 뿐이므로",
+     "prop": "∀ o, o ∈ w.others → o.kind = .memberRight",
+     "note": "구 주택건설촉진법에 의한 재건축조합원의 입주자로 선정된 지위. Kind에 '부동산을 취득할 수 있는 권리' 일반이 없어 가장 가까운 .memberRight로 옮겼다. 원심은 사용검사필증 교부일(2006. 9. 15., 양도 전)에 취득했다고 보았고 대법원이 잔금 지급일로 바꾸었으므로 이것이 결론을 가른 판단이다."
+    }
+   ],
    "goal": "OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨ap, hl⟩ := hf.f7\nhave hap := hf.f8 { kind := .memberRight, how := .inherited, acquired := some 20051129, approval := ap } (by simp [hl])\nsimp at hap\nsubst hap\nrefine ⟨by simp [SubjectOk, hf.f5], Or.inl ?_, 20060918, ?_, ?_⟩\n· intro o ho ⟨_, hi, _⟩\n  simp [hl] at ho\n  subst ho\n  simp [IsHouse] at hi\n· exact Or.inl ⟨hf.f3, Or.inl (by simp [hf.f5])⟩\n· obtain ⟨r, hr, hr24⟩ := hf.f6\n  simp [PeriodBy, ResArea, On, Off, HoldBy, Res, plusYears, hf.f2, hf.f3, hf.f4, hr]\n  exact ⟨Or.inr (Or.inl (Or.inl hr24)), 19971206, Or.inl rfl, by decide⟩",
+   "proof": "obtain ⟨k, ap, hl⟩ := hf.f7\nhave hk := ha.a1 { kind := k, how := .inherited, acquired := some 20051129, approval := ap } (by simp [hl])\nsimp at hk\nsubst hk\nhave hap := hf.f8 { kind := .memberRight, how := .inherited, acquired := some 20051129, approval := ap } (by simp [hl])\nsimp at hap\nsubst hap\nrefine ⟨by simp [SubjectOk, hf.f5], Or.inl ?_, 20060918, ?_, ?_⟩\n· intro o ho ⟨_, hi, _⟩\n  simp [hl] at ho\n  subst ho\n  simp [IsHouse] at hi\n· exact Or.inl ⟨hf.f3, Or.inl (by simp [hf.f5])⟩\n· obtain ⟨r, hr, hr24⟩ := hf.f6\n  simp [PeriodBy, ResArea, On, Off, HoldBy, Res, plusYears, hf.f2, hf.f3, hf.f4, hr]\n  exact ⟨Or.inr (Or.inl (Or.inl hr24)), 19971206, Or.inl rfl, by decide⟩",
    "model": "lawBefore := some 9897\ndecreeBefore := some 19890\ntransfer := some 20060918\nacquired := some 19971206\nresMonths := some 24\nothers := [{ kind := .memberRight, how := .inherited, acquired := some 20051129, approval := some 20030630 }]",
-   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
    "note": "법원은 상속받은 입주자 지위가 잔금 지급(2006. 11. 15.) 전까지 '부동산을 취득할 수 있는 권리'일 뿐 주택이 아니라고 보았다. 규칙에서는 조합원입주권이 2006. 1. 1. 이후 인가분도, 2006. 1. 1. 이후 승계취득분도 아니어서(상속 2005. 11. 29., 승인 2003. 6. 30.) 주택 수에 들어가지 않는다(IsHouse). 결론은 같으나 법원의 이유(취득시기)와 규칙의 경로(법 제89조 제2항·부칙 제12조)가 다르다. 서울 소재(거주요건 지역)인지와 무관하게 2년 이상 거주로 ResArea가 충족된다.",
    "same_case_doctrine": []
   }

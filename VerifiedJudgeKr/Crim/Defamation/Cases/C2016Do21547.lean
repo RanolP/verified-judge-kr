@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "전파가능성이 있었다거나" -/
+  /-- [s22] 원문: "피고인의 발언이 전파가능성이 있었다거나 피고인에게 전파가능성에 대한 인식과 그 위험을 용인하는 의사가 있었다고 보기 어렵다" -/
   a1 : ¬ w.spreadLikely
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G307Fact w ∧ ¬ G307False w := by

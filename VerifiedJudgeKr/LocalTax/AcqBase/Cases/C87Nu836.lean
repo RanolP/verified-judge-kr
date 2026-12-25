@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s19] 원문: "그 설시이유는 수긍할 수 있는 것이며"
 
-**미증명** (no_facts): 판결문에 구법 표기(제n호로 개정되기 전의 것)도 취득일도 없어, 목표 ActualBarredOn w .deed가 요구하는 OldRegime(2023년 전 체계의 법이 적용됨)을 끌어낼 수 없다. 처분이 사실상의 취득가격(도급금액)을 과세표준으로 삼았고 공사도급계약서로는 증서 사유가 충족되지 않는다는 점만 부분 증명했다.
+**미증명** (no_facts): 판결문에 구법 표기(제n호로 개정되기 전의 것)도 취득일도 없어, 목표 ActualBarredOn w .deed가 요구하는 OldRegime(2023년 전 체계의 법이 적용됨)을 끌어낼 수 없다. 처분이 사실상의 취득가격(도급금액)을 과세표준으로 삼았고, 대통령령 제10663호(1982. 1. 1.)부터 제11751호(1985. 8. 26.) 전까지의 시행령이 적용되면 공사도급계약서로는 증서 사유가 충족되지 않는다는 점만 인정사실로 부분 증명했다. 1985. 8. 26.부터는 법인이 서명날인한 계약서도 증서라 그 여부에 관한 사실이 필요하다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -39,25 +39,25 @@ structure Findings (w : World) : Prop where
   f5 : w.cause = some .construction
   /-- [s7] 원문: "원고의 취득세와 방위세의 자진신고납부를 부인하고" -/
   f6 : w.filed = some true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s17] 원문: "공사도급계약서는 포함되지 아니한다고 해석하고" -/
-  a1 : ¬ w.oldDecreeDoc
+  /-- [s18] 원문: "현대건설주식회사 제출의 공사도급계약서" -/
+  f7 : w.deedSubmitted = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.basis = some .actual ∧ ¬ GroundMet w .deed := by
+theorem partial_holding (w : World) (hf : Findings w) : w.basis = some .actual ∧ (decOn w 10663 19820101 → decOff w 11751 19850826 → lawOff w 4028 19890101 → ¬ GroundMet w .deed) := by
   refine ⟨hf.f3, ?_⟩
-  intro h
+  intro hon hoff old h
   simp only [GroundMet] at h
-  rw [hf.f4] at h
-  rcases h with ⟨_, _, h, _⟩ | ⟨_, _, _, h, _⟩ | ⟨_, _, h, _⟩
-  · exact absurd h (by decide)
-  · exact ha.a1 h
-  · rcases h with h | h | ⟨_, h⟩
-    · exact absurd h (by decide)
-    · exact absurd h (by decide)
-    · exact ha.a1 h
+  rcases h with ⟨_, _, h, _⟩ | ⟨_, _, _, h, _⟩ | ⟨new, _⟩
+  · rw [hf.f4] at h; exact absurd h (by decide)
+  · rcases h with ⟨pre, _⟩ | ⟨_, h | h | ⟨post, _⟩⟩
+    · simp only [decOn, decOff, hf.f2] at hon pre
+      exact Nat.not_lt.mpr hon pre
+    · rw [hf.f4] at h; exact absurd h (by decide)
+    · rw [hf.f7] at h; exact absurd h (by decide)
+    · simp only [decOn, decOff, hf.f2] at post hoff
+      exact Nat.not_lt.mpr post hoff
+  · simp only [lawOn, lawOff, hf.f1] at old new
+    exact Nat.not_lt.mpr new old
 
 #assert_no_extra_axioms partial_holding
 
@@ -67,10 +67,11 @@ def model : World :=
     basis := some .actual
     deed := some .contract
     cause := some .construction
-    filed := some true }
+    filed := some true
+    deedSubmitted := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

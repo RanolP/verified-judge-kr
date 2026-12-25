@@ -109,16 +109,28 @@
      "prop": "w.suppliesMain = false",
      "src": "s10",
      "quote": "원고는 '보험업'의 부수적인 용역에 불과한 보험조사용역을 주된 사업으로 하고 있고"
+    },
+    {
+     "name": "f3",
+     "prop": "∃ d, w.supplyDate = some d ∧ d < 20020101",
+     "src": "s7",
+     "quote": "1991년 제1기분부터 1994년 제2기분까지 보험조사용역 매출액에 대한 부가가치세를 부과하고"
+    },
+    {
+     "name": "f4",
+     "prop": "∃ d, w.serviceStartDate = some d ∧ d < 20020101",
+     "src": "s7",
+     "quote": "1990년말경부터"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "coreInsurance"
    ],
-   "model": "activity := .insuranceInvestigation",
+   "model": "activity := .insuranceInvestigation\nsupplyDate := some 19910101\nserviceStartDate := some 19901231",
    "status": "proved",
    "goal": "¬ CoreFinance w ∧ ¬ Incidental w",
-   "proof": "simp [CoreFinance, Incidental, hf.f1, hf.f2]",
+   "proof": "have h : ¬ StartedFrom2002 w := by\n  obtain ⟨d, hd, hlt⟩ := hf.f4\n  rintro ⟨_, ⟨e, he, hle⟩ | ⟨hn, _⟩⟩\n  · rw [hd] at he; cases he; exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)\n  · rw [hd] at hn; cases hn\nsimp [CoreFinance, Incidental, hf.f1, hf.f2, h]",
    "same_case_doctrine": [
     "coreInsurance"
    ]

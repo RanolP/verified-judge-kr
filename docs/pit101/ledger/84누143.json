@@ -87,14 +87,14 @@
     },
     {
      "name": "f2",
-     "src": "s9",
-     "quote": "무상으로 사용케 한 행위",
+     "src": "s8",
+     "quote": "무상으로 사용토록 승락",
      "prop": "w.deal = .provide"
     },
     {
      "name": "f3",
-     "src": "s9",
-     "quote": "무상으로 사용케",
+     "src": "s8",
+     "quote": "무상으로 사용토록 승락",
      "prop": "w.price = 0"
     },
     {

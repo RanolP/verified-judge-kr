@@ -482,7 +482,15 @@
      "prop": "w.noRecoveryFromSeizure = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s36",
+     "quote": "1995 사업연도 당시에 이미 연방여행사의 사업폐지로 인하여 그 회수가 객관적으로 불가능하였다고",
+     "prop": "w.fixedThisYear",
+     "note": "피고가 다툰 귀속시기의 판단(s37에서 수긍)"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s36",
@@ -492,8 +500,8 @@
     "closed_debtor"
    ],
    "goal": "Deductible w",
-   "proof": "exact .closedDebtor hf.f1 hf.f2 hf.f3 hf.f4\n",
-   "model": "writeOff := true\ndebtorClosed := true\ndebtorNoAssets := true\nnoRecoveryFromSeizure := true",
+   "proof": "exact .closedDebtor hf.f1 hf.f2 hf.f3 hf.f4 ha.a1\n",
+   "model": "writeOff := true\ndebtorClosed := true\ndebtorNoAssets := true\nnoRecoveryFromSeizure := true\nfixedThisYear := True",
    "same_case_doctrine": [
     "closed_debtor"
    ]

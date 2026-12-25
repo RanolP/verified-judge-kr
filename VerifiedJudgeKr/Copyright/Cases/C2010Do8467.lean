@@ -59,17 +59,17 @@ namespace I2
 **미증명** (court_undetermined): 창작성 있는 부분을 가려 대비하라고 파기환송하였다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "엘콘플랜 프로그램의 심볼파일들 중 상당 부분은 그 전부터 시중에서 판매되던 다른 유사 프로그램의 심볼파일과 동일·유사" -/
-  f1 : w.partsInEarlierWorks
+  a1 : w.partsInEarlierWorks
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     partsInEarlierWorks := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

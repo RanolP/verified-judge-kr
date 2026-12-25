@@ -34,8 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 5차 처분은 1998. 12. 7.에 이루어진 것으로서" -/
   f3 : w.increaseDate = some 19981207
 
-theorem holding (w : World) (hf : Findings w) : NotDisputable w := by
-  exact ⟨_, _, _, hf.f1, hf.f2, hf.f3, by decide, by decide⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "당초 처분에 관한 하자가 처분의 당연무효 사유라고 할 수도 없으므로" -/
+  a1 : ¬ w.originalVoid
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDisputable w := by
+  exact ⟨ha.a1, _, _, _, hf.f1, hf.f2, hf.f3, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +49,11 @@ def model : World :=
   { World.base with
     originalDate := some 19970501
     expiry := some 19970611
-    increaseDate := some 19981207 }
+    increaseDate := some 19981207
+    originalVoid := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -8,9 +8,11 @@ import VerifiedJudgeKr.Basic
 
 설계 원칙:
 
-* `World`의 값은 모두 원자 사실이다(무엇이 고지서에 적혔고 빠졌는가, 누구에게 언제 보냈는가). 평가적 술어 필드는 없다.
+* `World`의 값은 원자 사실이다(무엇이 고지서에 적혔고 빠졌는가, 누구에게 언제 보냈는가). 평가적 술어 필드는
+  `originalVoid` 하나다.
 * `[]`·`none`·`false`는 "판결에서 옮기지 않았다"는 뜻이지 "없다"는 뜻이 아니다. 그래서 결론은 있음(`∈`, `= some`, `= true`)에서만 끌어낸다.
-* 치유(`PriorCured`)는 본문 요건(`Defective`)과 따로 둔다. 치유가 다투어지지 않은 위법 판결은 `Defective`까지만 증명한다.
+* 고지서의 흠(`Omitted`)과 위법 결론(`Defective`)을 나눈다. 치유된 사건에도 흠은 있으므로 `Omitted`는 위법 결론이 아니다.
+  `Defective`는 그 흠이 보완되지 않았다는 것(`NotInPrior`)까지 요구한다. 판결이 그 말을 하지 않은 위법 판결은 `Omitted`까지만 증명한다.
 -/
 
 namespace VJK.NTS.Notice
@@ -74,13 +76,14 @@ structure World where
   coHeirs : Bool                  -- 상속인이 2인 이상(공동상속)
   succeeded : Bool                -- 피상속인의 소득세를 상속인에게 부과
   combined : Option Nat           -- 한 고지서의 과세처분 수. 과세단위 판단이므로 판단 전제로만 받는다
+  objectsOnNotice : Option Nat    -- 지방세: 한 고지서로 동시에 고지한 과세대상의 수
   surtaxTogether : Bool           -- 법인세와 특별부가세를 한 고지서로 고지
   penalties : List Penalty        -- 한 고지서에 적은 가산세의 종류
   aggregated : Bool               -- 자산합산대상가족의 자산소득을 주된 소득자에게 합산
   -- 첨부·사전 서면·추완
   heirListAttached : Bool         -- 상속인별 고지세액 명세서가 첨부됨
   priorDocs : List Doc            -- 과세처분에 앞서 보낸 서면
-  priorLacks : List Item          -- 사전에 보낸 서면에도 적혀 있지 않다고 인정된 사항
+  priorLacks : List Item          -- 사전 서면으로 보완되지 않았다고 법원이 인정·판단한 사항(서면에도 없거나, 보완할 서면이 없음)
   -- 보완 통지의 기한("상당한 기간")을 정하는 규칙은 없다. 사실만 옮긴다.
   suppliedDuringSuit : Bool       -- 빠진 사항을 소송 계속 중에야 보완 통지
   deliveredToEach : Bool          -- 공동상속인 각자에게 납세고지를 함
@@ -92,13 +95,15 @@ structure World where
   originalDate : Option Date      -- 당초 처분일
   originalMissing : List Item     -- 당초 처분의 고지서에서 빠졌다고 인정된 사항
   isIncrease : Bool               -- 다투는 처분이 그 당초 처분의 증액경정처분
+  -- 평가적 술어
+  originalVoid : Prop             -- 당초 처분의 하자가 당연무효 사유다
 
 def World.base : World :=
   { tax := none, noticeDate := none, lawBefore := none, written := [], missing := [], coHeirs := false,
-    succeeded := false, combined := none, surtaxTogether := false, penalties := [],
+    succeeded := false, combined := none, objectsOnNotice := none, surtaxTogether := false, penalties := [],
     deliveredToEach := false, aggregated := false, heirListAttached := false, priorDocs := [],
     priorLacks := [], suppliedDuringSuit := false, servedRep := none, originalDate := none, expiry := none, increaseDate := none,
-    originalMissing := [], isIncrease := false }
+    originalMissing := [], isIncrease := false, originalVoid := True }
 
 /-! ## 기재사항 -/
 
@@ -114,10 +119,18 @@ def coreItems : List Item := [.year, .taxKind, .amount, .basis, .dueDate, .place
 def OldInheritance (w : World) : Prop :=
   (∃ d, w.noticeDate = some d ∧ 19830101 ≤ d ∧ d < 19970101) ∨ w.lawBefore = some 5193
 
+/-- 지방세 산출근거를 생략할 수 있는 고지: 한 고지서에 과세대상 3건 이상(구 지방세법 시행령 제8조 제2호 단서,
+대통령령 제13033호, 1990-06-29 시행), 2011-01-01부터는 2건 이상(지방세기본법 시행령, 뒤에 지방세징수법 시행령).
+제13033호 부칙 제3조(종전 규정에 의하여 부과하여야 할 지방세는 종전 규정)와 고지일의 관계는 `rules_notes.md`. -/
+def BasisOmissible (w : World) : Prop :=
+  w.tax = some .local ∧ ∃ d n, w.noticeDate = some d ∧ w.objectsOnNotice = some n ∧ 19900629 ≤ d ∧
+    (3 ≤ n ∨ (20110101 ≤ d ∧ 2 ≤ n))
+
 /-- 고지서에 있어야 하는 사항. -/
 inductive Required (w : World) : Item → Prop where
-  /-- 국세는 국세징수법 제9조 제1항, 지방세는 지방세법 제25조 제1항·시행령 제8조. -/
-  | core (i : Item) : i ∈ coreItems → Required w i
+  /-- 국세는 국세징수법 제9조 제1항, 지방세는 지방세법 제25조 제1항·시행령 제8조.
+  산출근거는 `BasisOmissible`이 아닐 때만 요구한다. -/
+  | core (i : Item) : i ∈ coreItems → (i = .basis → ¬ BasisOmissible w) → Required w i
   /-- 소득세: 과세표준과 세율 (구 소득세법 제128조, 시행령 제183조 제1항 1975-01-01 ~ 1995-12-31; 1996-01-01부터 제177조). -/
   | incomeBase (i : Item) : w.tax = some .income → i = .base ∨ i = .rate → Required w i
   /-- 구 상속세법 제25조의2·제34조의7, 시행령 제19조 제1항·제42조 제1항: 계산명세서. [법리] gift_statement -/
@@ -126,7 +139,8 @@ inductive Required (w : World) : Item → Prop where
   | localBase (i : Item) : w.tax = some .local → i = .base ∨ i = .rate → Required w i
   /-- [법리] per_person_heirs: 공동상속인에게는 상속인별 세액을 특정한다. -/
   | heirs : w.tax = some .inheritance → w.coHeirs = true → Required w .perPerson
-  /-- 구 소득세법 시행령 제183조 제3항(1975-01-01 ~ 1995-12-31): 상속인별 각각 통지. [법리] per_person_heirs -/
+  /-- 상속인별 각각 통지: 구 소득세법 시행령 제183조 제3항(1975-01-01 ~ 1995-12-31). 1996-01-01부터는 제149조 제2항,
+  양도소득세는 제177조 제3항. [법리] per_person_heirs -/
   | heirsIncome : w.tax = some .income → w.succeeded = true → w.coHeirs = true → Required w .perPerson
   /-- [법리] separate: 한 고지서로 여러 과세처분을 고지하면 처분별로 세액과 산출근거를 구분한다. -/
   | separate (n : Nat) : w.combined = some n → 2 ≤ n → Required w .separation
@@ -134,11 +148,12 @@ inductive Required (w : World) : Item → Prop where
   | separatePenalties (p q : Penalty) : p ∈ w.penalties → q ∈ w.penalties → p ≠ q → Required w .separation
   /-- [법리] separate_surtax: 법인세와 특별부가세는 별개의 과세처분이다. -/
   | separateSurtax : w.tax = some .corporate → w.surtaxTogether = true → Required w .separation
-  /-- 구 소득세법 시행령 제183조 제4항(1975-01-01 ~ 1995-12-31): 자산합산대상가족별 내용 부기. [법리] aggregation_both -/
+  /-- 자산합산대상가족별 내용 부기: 구 소득세법 시행령 제183조 제4항(1975-01-01 ~ 1995-12-31). 1996-01-01부터는
+  제149조 제3항(자산합산대상배우자). [법리] aggregation_both -/
   | aggregation : w.tax = some .income → w.aggregated = true → Required w .aggregation
 
-/-- 있어야 하는 사항이 빠진 고지. 치유가 없으면 그 과세처분은 위법(취소사유)이다. -/
-def Defective (w : World) : Prop := ∃ i, Required w i ∧ i ∈ w.missing
+/-- 있어야 하는 사항이 빠진 고지(고지서의 흠). 치유되었는지는 묻지 않는다. -/
+def Omitted (w : World) : Prop := ∃ i, Required w i ∧ i ∈ w.missing
 
 /-- 구 국세징수법 제9조의 사항이 모두 적혔고, 구 상속세법이 적용되는 증여세면 계산명세서도 붙었다. -/
 def Stated (w : World) : Prop :=
@@ -154,8 +169,14 @@ def Qualifies (k : DocKind) : Prop := k = .preNotice ∨ k = .auditResult
 /-- [법리] prior_doc_cure: 앞서 보낸 서면에 그 사항이 적혀 있으면 그 누락은 치유된다. -/
 def PriorCured (w : World) (i : Item) : Prop := ∃ d ∈ w.priorDocs, Qualifies d.kind ∧ i ∈ d.has
 
-/-- [법리] prior_doc_cure: 앞서 보낸 서면에도 없는 사항은 그 서면으로 치유되지 않는다. -/
+/-- [법리] prior_doc_cure: 앞서 보낸 서면에도 없거나 보완할 서면이 없는 사항은 치유되지 않는다.
+`priorDocs`에 적지 않은 것은 서면이 없다는 뜻이 아니므로 `¬ PriorCured`가 아니라 법원이 그렇게 말한 것을 받는다. -/
 def NotInPrior (w : World) (i : Item) : Prop := i ∈ w.priorLacks
+
+/-! ## 위법 -/
+
+/-- 필요적 기재사항이 빠졌고 그 흠이 보완되지 않은 고지. 그 과세처분은 위법(취소사유)이다. -/
+def Defective (w : World) : Prop := ∃ i, Required w i ∧ i ∈ w.missing ∧ NotInPrior w i
 
 /-! ## 무효 -/
 
@@ -184,11 +205,40 @@ def PerPersonSpecified (w : World) : Prop :=
   w.tax = some .inheritance ∧ w.coHeirs = true ∧ w.heirListAttached = true ∧ w.deliveredToEach = true
 
 /-- [법리] after_expiry: 제척기간이 지난 증액경정은 증액분만 무효이고, 기간 안의 당초 처분으로 확정된 부분은
-다시 다툴 수 없다(그 부분의 고지 하자를 포함). -/
+다시 다툴 수 없다(그 부분의 고지 하자를 포함). 법리는 "당초 처분은 유효"함을 전제로 하므로, 당초 처분의 하자가
+당연무효 사유가 아니어야 한다. -/
 def NotDisputable (w : World) : Prop :=
-  ∃ o e d, w.originalDate = some o ∧ w.expiry = some e ∧ w.increaseDate = some d ∧ o < e ∧ e < d
+  ¬ w.originalVoid ∧ ∃ o e d, w.originalDate = some o ∧ w.expiry = some e ∧ w.increaseDate = some d ∧ o < e ∧ e < d
 
 /-- [법리] absorbed: 당초 처분은 증액경정처분에 흡수되어 소멸하고 그 절차적 하자는 승계되지 않는다. -/
 def NotInherited (w : World) : Prop := w.isIncrease = true ∧ w.originalMissing ≠ []
+
+/-! ## 시기 조건의 경계 (전날과 시행일) -/
+
+private def localNotice (d : Date) (n : Nat) : World :=
+  { World.base with tax := some .local, noticeDate := some d, objectsOnNotice := some n, missing := [.basis] }
+
+private theorem basis_not_required (w : World) (h : BasisOmissible w) :
+    ¬ Required w .basis := by
+  intro hr
+  cases hr with
+  | core _ _ hb => exact hb rfl h
+  | incomeBase _ _ hi => rcases hi with hi | hi <;> cases hi
+  | localBase _ _ hi => rcases hi with hi | hi <;> cases hi
+
+example : Required (localNotice 19900628 3) .basis :=
+  .core _ (by decide) (by
+    intro _ ⟨_, d, _, hd, _, h, _⟩
+    cases hd
+    exact absurd h (by decide))
+example : ¬ Required (localNotice 19900629 3) .basis :=
+  basis_not_required _ ⟨rfl, _, _, rfl, rfl, by decide, Or.inl (by decide)⟩
+example : Required (localNotice 20101231 2) .basis :=
+  .core _ (by decide) (by
+    intro _ ⟨_, d, n, hd, hn, _, h⟩
+    cases hd; cases hn
+    rcases h with h | ⟨h, _⟩ <;> exact absurd h (by decide))
+example : ¬ Required (localNotice 20110101 2) .basis :=
+  basis_not_required _ ⟨rfl, _, _, rfl, rfl, by decide, Or.inr ⟨by decide, by decide⟩⟩
 
 end VJK.NTS.Notice

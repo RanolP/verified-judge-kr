@@ -39,7 +39,8 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "망인들이 1950. 10.경 양평 부역혐의 희생사건에서 희생되었음은 앞에서 본 바와 같으므로" -/
   a1 : ∃ t, w.tortOn t ∧ t ≤ 19501231
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ LateAfterRelief w := by
+  refine ⟨?_, ⟨20090216, 20120307, Or.inr (Or.inr ⟨hf.f2, hf.f4⟩), hf.f3, by decide⟩⟩
   obtain ⟨t, ht, hle⟩ := ha.a1
   refine lapsed_of_long w (long_lapsed_intro w t 20120307 hf.f1 ht hf.f3 ?_)
   rw [longYears_of_public_debtor w (by simp [hf.f2])]

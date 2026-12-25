@@ -23,7 +23,7 @@ namespace I1
 [s7] 원문: "위 소외회사의 사업폐지시 잔존재화로서 위 소외회사에 공급된 것으로 보아야"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "1982. 2기분 매출액" -/
   f1 : w.business = some .otherTaxable
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f4 : w.heldAtClosure = some true
   /-- [s7] 원문: "트랙타와 트레일러" -/
   f5 : w.object = some .movable
+  /-- [s7] 원문: "1983.5.6. 및 5.24. 각 소외인에게 경락된 사실" -/
+  f6 : w.contractedOn = some 19830506
 
 theorem holding (w : World) (hf : Findings w) : ClosureSupply w := by
-  exact ⟨⟨_, hf.f1⟩, ⟨_, hf.f2⟩, hf.f4, fun h => absurd h (by rw [hf.f3]; decide)⟩
+  exact ⟨by simp [Goods, hf.f5], ⟨_, hf.f1⟩, ⟨_, hf.f2⟩, hf.f4, fun h => absurd h (by rw [hf.f3]; decide), by simp [CausedBeforeClosure, hf.f6, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +50,11 @@ def model : World :=
     closedOn := some 19821231
     date := 19821231
     heldAtClosure := some true
-    object := some .movable }
+    object := some .movable
+    contractedOn := some 19830506 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

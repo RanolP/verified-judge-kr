@@ -128,7 +128,7 @@
    },
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "임대용 부동산 수입금액 비율(구 규칙 제18조 제3항 제11호)과 임대료 제한 제외 단서를 담은 규칙이 없다. otherListed는 본문 요건이 거짓이라 부정 목표는 공허하게 성립하므로 증명하지 않는다.",
+   "unproved_reason": "임대용 부동산 수입금액 비율(구 규칙 제18조 제3항 제11호)과 임대료 제한 제외 단서를 담은 규칙이 없다. otherListed의 본문 요건은 옮기지 않아 부정 목표도 증명되지 않는다.",
    "model": "ground := .otherListed",
    "same_case_doctrine": []
   }
