@@ -163,7 +163,7 @@
      "name": "a2",
      "src": "s12",
      "quote": "이 사건 당시 시행되던 소득세법시행령(1978.12.30 공포 대통령령 제9229호로 개정되기 전의 시행령)",
-     "prop": "∃ d, w.date = some d ∧ d < 19790101"
+     "prop": "∃ d, w.date = some d ∧ d < 19780424"
     }
    ],
    "doctrines_used": [
