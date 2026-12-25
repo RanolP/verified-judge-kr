@@ -176,8 +176,14 @@ inductive Activity
   | broadcasting
   /-- 고속철도로 여객을 실어 날랐다. -/
   | highSpeedRail
-  /-- 무도학원 또는 자동차운전학원에서 가르쳤다. -/
-  | danceOrDrivingSchool
+  /-- 무도학원에서 가르쳤다. -/
+  | danceSchool
+  /-- 자동차운전학원에서 가르쳤다. -/
+  | drivingSchool
+  /-- 동물을 진료했는데, 그 용역을 제공할 당시 영 제29조 제5호의 면세 진료에 들지 않는다. 그 목록은
+  2011. 7. 1.(가축·수산동물), 2011. 9. 29.(장애인 보조견·고시한 예방 진료), 2012. 2. 2.(수급자의 동물)에 달라진다.
+  목록은 옮기지 않았으므로 이 값을 적는 쪽이 정한다. -/
+  | taxableAnimalCare
   /-- 미용 목적의 성형수술(쌍꺼풀·코성형·유방확대축소·지방흡인·주름살제거)을 하였다. -/
   | cosmeticSurgery
   /-- 우정사업조직이 소포우편물을 방문접수하여 배달하였다. -/
@@ -193,6 +199,12 @@ opaque unknownBefore : Date → Prop
 
 /-- 국가 등이 하는 과세 업종의 단서 예외(군 복지, 구내식당 등)에 드는지 모를 때의 값. -/
 opaque unknownStateException : Prop
+
+/-- 개시일을 모르는 용역이 어느 기준일 전에 개시되었는지. 속이 가려져 있다. -/
+opaque unknownStartBeforeAt : Date → Prop
+
+/-- 계약 체결일을 모르는 계약이 어느 기준일 전에 체결되었는지. 속이 가려져 있다. -/
+opaque unknownContractBefore : Date → Prop
 
 structure World where
   /-- 공급자가 한 일. -/
@@ -333,6 +345,12 @@ structure World where
   undatedBefore : Date → Prop := unknownBefore
   /-- [평가] 국가 등의 부동산임대·도소매·음식숙박·운동시설 운영 가운데 영 제38조 제3호 단서의 예외다. -/
   stateException : Prop := unknownStateException
+  /-- [평가] 개시일이 판결에 없는 그 용역의 제공이 그 기준일 전에 개시되었다. -/
+  undatedStartBefore : Date → Prop := unknownStartBeforeAt
+  /-- 그 부동산임대 계약을 체결한 날. -/
+  contractDate : Option Date := none
+  /-- [평가] 체결일이 판결에 없는 그 임대 계약이 그 기준일 전에 체결되었다. -/
+  undatedContractBefore : Date → Prop := unknownContractBefore
 
 def World.base : World := {}
 
@@ -355,6 +373,15 @@ def StartedFrom2002 (w : World) : Prop :=
 /-- 공급일이 기준일 전이다. 공급일이 없으면 평가 술어에 맡긴다. -/
 def SuppliedBefore (w : World) (c : Date) : Prop :=
   (∃ d, w.supplyDate = some d ∧ d < c) ∨ (w.supplyDate = none ∧ w.undatedBefore c)
+
+/-- 용역의 제공이 기준일 전에 개시되었다. 개시는 공급보다 늦지 않으므로 공급일이 전이면 개시도 전이다. -/
+def ServiceStartedBefore (w : World) (c : Date) : Prop :=
+  (∃ d, w.supplyDate = some d ∧ d < c) ∨ (∃ d, w.serviceStartDate = some d ∧ d < c) ∨
+    (w.serviceStartDate = none ∧ w.undatedStartBefore c)
+
+/-- 임대 계약이 기준일 전에 체결되었다. 체결일이 없으면 평가 술어에 맡긴다. -/
+def ContractedBefore (w : World) (c : Date) : Prop :=
+  (∃ d, w.contractDate = some d ∧ d < c) ∨ (w.contractDate = none ∧ w.undatedContractBefore c)
 
 /-! ## 법 제12조 제1항 제6호: 여객운송용역 -/
 
@@ -447,10 +474,13 @@ def WasteExempt (w : World) : Prop :=
 /-! ## 법 제12조 제1항 제5호: 교육용역 (시행령 제30조) -/
 
 /-- [법리] '그 밖의 비영리단체'도 교육시설관련법의 허가·인가 등을 받은 곳이어야 한다. 청소년수련시설은 옮기지 않았다. -/
-/- 무도학원·자동차운전학원은 대통령령 제22578호(부칙 제1조 단서·제4조: 2011. 7. 1.부터)로 빠졌다. -/
+/- 대통령령 제22578호: 무도학원(제30조 제1호)은 2011. 7. 1., 자동차운전학원(제2호)은 2012. 7. 1.부터 빠졌다
+(부칙 제1조 단서). 둘 다 그날 이후 제공이 개시되는 분부터다(부칙 제4조). -/
 def EducationExempt (w : World) : Prop :=
   (w.activity = .teaching ∧ w.facilityLawApproval = some true) ∨
-    (w.activity = .danceOrDrivingSchool ∧ w.facilityLawApproval = some true ∧ SuppliedBefore w 20110701)
+    (w.facilityLawApproval = some true ∧
+      ((w.activity = .danceSchool ∧ ServiceStartedBefore w 20110701) ∨
+       (w.activity = .drivingSchool ∧ ServiceStartedBefore w 20120701)))
 
 /-! ## 시행령 제33조 제1항 제11호: 여신전문금융업 -/
 
@@ -468,11 +498,16 @@ def LeaseFinance (w : World) : Prop :=
 def GovernmentSupply (w : World) : Prop :=
   w.account = some .state ∧ ¬ (w.facilityEntrusted = true ∧ w.operatorOwnAccount = true) ∧
     -- 영 제38조의 제외 업종: 제18175호(고속철도 2004. 1. 1., 방문접수 소포 2005. 1. 1.), 제19330호(제3호 2007. 1. 1.)
+    -- 제4호(제22932호 부칙 제1조 단서·제2조): 2011. 7. 1. 이후 제공이 개시되는 의료보건용역
+    (w.activity = .cosmeticSurgery ∨ w.activity = .taxableAnimalCare → ServiceStartedBefore w 20110701) ∧
     (w.activity = .highSpeedRail → SuppliedBefore w 20040101) ∧
     (w.activity = .parcelPickup → SuppliedBefore w 20050101) ∧
-    (w.activity = .buildingLease ∨ w.activity = .goodsSale ∨ w.activity = .roomRental ∨
+    (w.activity = .goodsSale ∨ w.activity = .roomRental ∨
       w.activity = .foodSaleWithDining ∨ w.activity = .sportsFacilityOperation →
-        SuppliedBefore w 20070101 ∨ w.stateException)
+        SuppliedBefore w 20070101 ∨ w.stateException) ∧
+    -- 부동산임대는 2007. 1. 1. 이후 계약을 체결하는 분부터(제19330호 부칙 제2조 단서, 제19892호로 개정)
+    (w.activity = .buildingLease →
+      SuppliedBefore w 20070101 ∨ ContractedBefore w 20070101 ∨ w.stateException)
 
 /-! ## 조세특례제한법 제106조 제1항 제6호: 정부업무대행단체 -/
 
@@ -514,7 +549,9 @@ def PublicOrgExempt (w : World) : Prop :=
 /-! ## 구 시행령 제38조: 정부업무를 대행하는 단체(열거) -/
 
 /-- 열거된 단체 가운데 이 영역의 판결에서 다툰 것만 옮겼다. -/
-def ListedGovAgent (w : World) : Prop := w.orgKind = some .ginsengGrowersCoop
+-- 대통령령 제12568호 부칙 ①②: 1989. 1. 1. 이후 공급분부터 목록에 인삼경작조합이 없다.
+def ListedGovAgent (w : World) : Prop :=
+  w.orgKind = some .ginsengGrowersCoop ∧ SuppliedBefore w 19890101
 
 /-! ## 법 제12조 제1항 제8호: 공중전화 -/
 
