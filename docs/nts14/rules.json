@@ -55,7 +55,8 @@
   "avoidanceGap",
   "sham",
   "unfairBenefit",
-  "recipientAtFault"
+  "recipientAtFault",
+  "recoveryTookLong"
  ],
  "rule_predicates": [
   "ControlDoctrine",
@@ -120,9 +121,15 @@
    ]
   },
   "trustee_return": {
-   "text": "수탁자의 임의 처분 대가가 환원되지 않으면 신탁자는 양도소득세 납세의무자가 아니다. 소송 뒤 회수는 환원이 아니다",
+   "text": "수탁자의 임의 처분 대가가 환원되지 않으면 신탁자는 양도소득세 납세의무자가 아니다",
    "sources": [
     "98두7084",
+    "2012두10710"
+   ]
+  },
+  "litigation_recovery": {
+   "text": "특별한 사정이 없는 한, 신탁자가 수탁자 상대 소송을 통해 상당한 시간 뒤에 대가 상당액을 회수한 것은 양도소득의 환원이 아니다",
+   "sources": [
     "2012두10710"
    ]
   },
