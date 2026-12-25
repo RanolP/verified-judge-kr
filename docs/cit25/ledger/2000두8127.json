@@ -107,7 +107,7 @@
    },
    "model": "salePrice := some 10000\nnormalLow := some 24738\nunjustified := True",
    "same_case_doctrine": [],
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 저가양도에 '정당한 사유'가 있는가 하나다. '정당한 사유 없다'는 판단을 전제로 받으면 의제기부금 정의의 요건을 받아 결론을 되풀이하는 것이고, 인정 사정에서 그 판단을 끌어내는 규칙이 없다."
   }
  ]

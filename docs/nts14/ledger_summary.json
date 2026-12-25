@@ -22,13 +22,12 @@
    "sentences_used": 135,
    "lower_court_premises": 0,
    "unproved": 49,
-   "unproved:rule_gap": 42,
+   "unproved:rule_gap": 43,
    "proved": 1,
    "assessments": 1,
    "with_assess": 1,
    "same_case": 1,
-   "unproved:court_undetermined": 6,
-   "unproved:other": 1
+   "unproved:court_undetermined": 6
   },
   "holdout": {
    "issues": 46,
