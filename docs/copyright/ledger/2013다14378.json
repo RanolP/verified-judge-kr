@@ -127,15 +127,7 @@
     "src": "s13",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s12",
-     "quote": "두 소설의 주제와 주변인물의 특성 및 일부 명칭 등의 표현에 유사성이 있는 점",
-     "prop": "w.similarityShownForReliance",
-     "note": "원심 인정. [s13]에서 수긍. 의거 판단에는 비보호 표현의 유사도 참작된다([s11])."
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -143,12 +135,19 @@
      "quote": "접하였을 구체적 가능성",
      "prop": "w.accessOpportunity",
      "note": "원심 판단. [s13]에서 수긍. 근거 사실(작품의 인지도, 같은 사이트 활동, 데뷔작을 읽음)은 같은 문장."
+    },
+    {
+     "name": "a2",
+     "src": "s12",
+     "quote": "두 소설의 주제와 주변인물의 특성 및 일부 명칭 등의 표현에 유사성이 있는 점",
+     "prop": "w.similarityShownForReliance",
+     "note": "원심이 두 소설을 견준 유사성 판단. [s13]에서 수긍. 의거 판단에는 비보호 표현의 유사도 참작된다([s11])."
     }
    ],
    "model": "similarityShownForReliance := True\naccessOpportunity := True",
    "status": "proved",
    "goal": "Reliance w",
-   "proof": "exact .presumed ha.a1 hf.f1",
+   "proof": "exact .presumed ha.a1 ha.a2",
    "doctrines_used": [
     "reliance_presumption"
    ],

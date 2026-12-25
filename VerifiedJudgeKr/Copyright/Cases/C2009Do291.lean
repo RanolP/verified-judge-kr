@@ -25,18 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: facts_not_protected
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "여행지의 역사, 관련 교통 및 위치 정보, 운영시간, 전화번호 및 주소, 입장료, 쇼핑, 식당 및 숙박 정보 등에 관한 부분은 객관적 사실이나 정보" -/
-  f1 : w.contentIsObjectiveFacts
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "별다른 특색 없이 일반적인 표현형식에 따라 있는 그대로 기술한 것에 지나지 아니하므로" -/
   a1 : w.restCommonplace
+  /-- [s12] 원문: "여행지의 역사, 관련 교통 및 위치 정보, 운영시간, 전화번호 및 주소, 입장료, 쇼핑, 식당 및 숙박 정보 등에 관한 부분은 객관적 사실이나 정보" -/
+  a2 : w.contentIsObjectiveFacts
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
-  exact .noWork (.factsInCommonForm hf.f1 ha.a1)
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
+  exact .noWork (.factsInCommonForm ha.a2 ha.a1)
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +43,8 @@ def model : World :=
     contentIsObjectiveFacts := True
     restCommonplace := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

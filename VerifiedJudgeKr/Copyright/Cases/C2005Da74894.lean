@@ -62,9 +62,9 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "권한까지 부여하였다는 점 등을 인정할 만한 증거가 없으므로" -/
   a1 : ¬ w.specialGrantRecognized
-  /-- [s20] 원문: "저작재산권자인 원고" -/
+  /-- [s20] 원문: "원고의 ‘이 사건 나머지 음악저작물’에 대한 저작재산권" -/
   a2 : w.holderUndisputed
-  /-- [s20] 원문: "이 사건 나머지 음악저작물" -/
+  /-- [s20] 원문: "원고의 ‘이 사건 나머지 음악저작물’에 대한 저작재산권" -/
   a3 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by

@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s47] 원문: "과세가액 불산입 한도 내에 있는 주식 2,000주(지분율 0.06%)" -/
+  /-- [s20] 원문: "100분의 5(성실공익법인 등에 해당하는 경우에는 100분의 10)를 초과하는 경우" -/
   a1 : w.charityLimitBp = 500
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w := by
