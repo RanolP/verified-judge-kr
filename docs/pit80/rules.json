@@ -37,7 +37,7 @@
   "undetermined": "결론을 내지 않았다"
  },
  "whole_text_fields": [],
- "evaluative": [],
+ "evaluative": ["futilityNotShown"],
  "rule_predicates": [
   "NoBooks",
   "EstimateAfterReview",
@@ -91,7 +91,7 @@
    ]
   },
   "procedure": {
-   "text": "장부·증빙의 부당성을 지적해 새 자료를 받아 조사해도 결정할 수 없을 때에야 추계한다",
+   "text": "장부·증빙의 부당성을 지적해 새 자료를 받아 조사해도 결정할 수 없을 때에야 추계한다. 다만 그 절차를 밟아도 결정할 수 없음이 명백하면 생략할 수 있다(94누15202)",
    "sources": [
     "79누408",
     "84누788",
