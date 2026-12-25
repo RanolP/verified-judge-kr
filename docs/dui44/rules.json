@@ -20,9 +20,9 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": ["actDate", "lawBefore"],
- "evaluative": ["suspicion", "safetyNeed", "custodyLawful", "refusalClear", "unableToBlow", "openToPublic", "unmarkedDate"],
+ "evaluative": ["suspicion", "safetyNeed", "custodyLawful", "refusalClear", "unableToBlow", "openToPublic", "unmarkedDate", "undatedSince"],
  "rule_predicates": ["byVersion", "Unmarked", "OldPenalty", "Std05", "Std03", "RoadOnly", "OffRoadIncluded", "Art109Era",
-  "SuspicionEra", "SafetyOnly", "SuspicionGround", "Era2011", "Since2011", "Era16037", "Era17371",
+  "SuspicionEra", "SafetyOnly", "SuspicionGround", "Era2011", "Since2011", "Era16037", "Era17371", "SinceAmended",
   "CoveredVehicle", "Driving", "OnRoad", "PlaceOk", "Driver", "OverLimit", "DrunkDriving", "TierInForce", "Tier",
   "RefusalSubject", "RequestGround", "NotComplied", "Refusal", "RequestUnlawful", "Momentary", "BreathImpossible", "RefusalExcepted",
   "RepeatSubject", "Repeat", "RepeatVoid"],

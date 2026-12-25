@@ -46,7 +46,11 @@ inductive Vehicle
   | automobile
   /-- 원동기장치자전거. -/
   | moped
-  /-- 그 밖(자전거, 개인형 이동장치, 건설기계, 노면전차 등). 이 규칙은 다루지 않는다. -/
+  /-- 노면전차. -/
+  | tram
+  /-- 자전거. -/
+  | bicycle
+  /-- 그 밖(개인형 이동장치, 건설기계 등). 이 규칙은 다루지 않는다. -/
   | other
   deriving Repr, DecidableEq
 
@@ -60,6 +64,8 @@ inductive Operation
   | engineOnly
   /-- 조작하지 않았다. -/
   | noOp
+  /-- 직접 조작하지 않고 자율주행시스템을 사용했다. -/
+  | autonomousUse
   deriving Repr, DecidableEq
 
 /-- 차를 조작한 곳(사실). 아파트 단지·구내 등이 도로인지는 평가(`openToPublic`)가 정한다. -/
@@ -103,6 +109,9 @@ inductive RepeatPart
   /-- 다시 제44조 제2항을 위반한 부분. -/
   | refusalAgain
   deriving Repr, DecidableEq
+
+/-- [평가] 행위일을 알 수 없고 구법 표기로도 가려지지 않을 때, 행위가 그 날짜 이후다. -/
+opaque unknownSince : Date → Prop
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
@@ -159,6 +168,8 @@ structure World where
   -- 판결문에 행위일도 구법 표기도 없고 적용 벌칙이 제148조의2인 사건의, 알 수 없는 행위일(`Unmarked`).
   -- 사실로 적는 필드가 아니다.
   unmarkedDate : Date
+  /-- [평가] 행위일이 판결문에 없고 구법 표기·벌칙 조문으로도 가려지지 않을 때, 행위가 그 날짜 이후다. -/
+  undatedSince : Date → Prop := unknownSince
 
 /-! ## 조문 버전
 
@@ -184,6 +195,12 @@ def Unmarked (w : World) (p : Date → Prop) : Prop :=
 /-- 적용 벌칙이 2009. 10. 1.까지의 조문(구 제109조, 구 제107조의2, 제150조)이다. -/
 def OldPenalty (w : World) : Prop :=
   w.penalty = some .art109 ∨ w.penalty = some .art107_2 ∨ w.penalty = some .art150
+
+/-- `date`에 시행된 개정(직전 법률 번호 `act`)이 행위에 적용된다. 구법 표기가 `sureAfter`보다 뒤이면 확실하고,
+`act`와 `sureAfter` 사이이면 평가(`undatedSince`)에 맡긴다. 2009. 10. 1.까지의 벌칙이 적용됐으면 개정 전이다. -/
+def SinceAmended (w : World) (date : Date) (act sureAfter : Nat) : Prop :=
+  byVersion w (fun d => date ≤ d) (fun n => sureAfter < n ∨ (act < n ∧ w.undatedSince date))
+    (Unmarked w (fun d => date ≤ d) ∨ (w.penalty ≠ some .art148_2 ∧ ¬ OldPenalty w ∧ w.undatedSince date))
 
 /-- 술에 취한 상태의 기준이 혈중알코올농도 0.05% 이상이다.
 구 시행령 제31조(대통령령 제11618호, 1985. 2. 5. 시행: 혈액 1mL당 0.5mg 이상. 제12826호, 1989. 10. 20.: 0.05% 이상),
@@ -255,15 +272,20 @@ opaque TenYearPrior (w : World) : Prop
 
 /-! ## 운전: 제2조 제26호(구 제2조 제19호·제24호), 제44조 제1항(구 제41조 제1항) -/
 
-/-- 자동차등이다(제44조 제1항, 제2조). 자전거·개인형 이동장치·건설기계·노면전차는 다루지 않는다. -/
+/-- 제44조 제1항의 대상이 되는 차다: 자동차등, 그리고 법률 제15530호 부칙 제1조에 따라 자전거(2018. 9. 28.부터,
+단서 제2호)와 노면전차(2019. 3. 28.부터, 제2호 괄호). 개인형 이동장치·건설기계는 따로 다루지 않는다. -/
 def CoveredVehicle (w : World) : Prop :=
-  w.vehicle = some .automobile ∨ w.vehicle = some .moped
+  w.vehicle = some .automobile ∨ w.vehicle = some .moped ∨
+  (w.vehicle = some .tram ∧ SinceAmended w 20190328 15530 16037) ∨
+  (w.vehicle = some .bicycle ∧ SinceAmended w 20180928 15530 16037)
 
 /-- 차를 그 본래의 사용방법에 따라 사용했다(제2조 제26호).
 [법리] 시동만으로는 부족하고 발진조작을 마쳐야 한다. 차가 고장·결함으로 애초부터 객관적으로 발진할 수 없었으면
-발진조작을 마쳤다고 볼 수 없다(2017도10815). -/
+발진조작을 마쳤다고 볼 수 없다(2017도10815).
+자율주행시스템 사용은 2022. 4. 20.부터 운전이다(제2조 제26호, 법률 제18491호 부칙 제1조). -/
 def Driving (w : World) : Prop :=
-  w.operation = some .drove ∨ (w.operation = some .launched ∧ w.unableToLaunch = false)
+  w.operation = some .drove ∨ (w.operation = some .launched ∧ w.unableToLaunch = false) ∨
+  (w.operation = some .autonomousUse ∧ SinceAmended w 20220420 18491 19158)
 
 /-- 도로에서 운전했다(제2조 제1호, 제26호).
 [법리] 차의 일부라도 주차장을 벗어나 도로에 들어서면 도로에서 운전한 것이고, 차 전부가 노상주차장 안에 있으면
@@ -274,7 +296,7 @@ def OnRoad (w : World) : Prop :=
 /-- 장소 요건: 도로 외의 곳이 포함되는 시기이거나 도로에서 운전했다. -/
 def PlaceOk (w : World) : Prop := OffRoadIncluded w ∨ OnRoad w
 
-/-- 자동차등을 운전한 사람이다(제44조 제1항·제2항의 '운전', '운전자'). -/
+/-- 대상이 되는 차를 운전한 사람이다(제44조 제1항·제2항의 '운전', '운전자'). -/
 def Driver (w : World) : Prop := CoveredVehicle w ∧ Driving w ∧ PlaceOk w
 
 /-! ## 음주운전: 제44조 제1항·제4항, 제148조의2 (구 제41조 제1항, 구 시행령 제31조, 구 제109조 제2호, 구 제107조의2 제1호, 제150조 제1호) -/
@@ -283,7 +305,7 @@ def Driver (w : World) : Prop := CoveredVehicle w ∧ Driving w ∧ PlaceOk w
 def OverLimit (w : World) : Prop :=
   ∃ b, w.bac = some b ∧ ((Std05 w ∧ 50 ≤ b) ∨ (Std03 w ∧ 30 ≤ b))
 
-/-- 음주운전죄의 구성요건을 갖췄다: 술에 취한 상태에서 자동차등을 운전했다. -/
+/-- 음주운전죄의 구성요건을 갖췄다: 술에 취한 상태에서 대상이 되는 차를 운전했다. -/
 def DrunkDriving (w : World) : Prop := Driver w ∧ OverLimit w
 
 /-- 농도별 법정형 구간 `t`(1/1000%)가 그 시기에 있다.
@@ -359,9 +381,10 @@ def RepeatSubject (w : World) : Prop :=
   ((Era16037 w ∨ Era17371 w ∨ (Since19158 w ∧ TenYearPrior w)) ∧
     ((∃ n, w.priorDrunk = some n ∧ 1 ≤ n) ∨ (∃ n, w.priorRefusal = some n ∧ 1 ≤ n) ∨ Since19158 w))
 
-/-- 가중처벌 조항의 요건을 갖췄다. 2011년 판은 다시 제44조 제1항을 위반한 때만, 2019년 판부터는 제2항 위반도 포함한다. -/
+/-- 가중처벌 조항의 요건을 갖췄다. 2011년 판은 다시 제44조 제1항을 위반한 때만, 2019년 판부터는 제2항 위반도 포함한다.
+제148조의2 제1항은 자전거에는 미치지 않는다. -/
 def Repeat (w : World) : Prop :=
-  RepeatSubject w ∧ (DrunkDriving w ∨ ((Era16037 w ∨ Era17371 w ∨ Since19158 w) ∧ Refusal w))
+  RepeatSubject w ∧ w.vehicle ≠ some .bicycle ∧ (DrunkDriving w ∨ ((Era16037 w ∨ Era17371 w ∨ Since19158 w) ∧ Refusal w))
 
 /-- 헌법재판소 위헌결정으로 소급해 효력을 잃은 부분이 적용되어 공소가 제기되었다(헌법재판소법 제47조 제3항).
 * 헌재 2021. 11. 25. 2019헌바446 등: 법률 제16037호 판 제148조의2 제1항 중 '제44조 제1항을 2회 이상 위반한 사람' 부분(2021도12856).
