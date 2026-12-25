@@ -408,7 +408,7 @@
     "quote": "원심의 판단에는 이 사건 분담금의 법적 성격과 사용료소득의 범위"
    },
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 발급사일일분담금이 상표 사용 대가인지 국외 결제망 역무 대가인지가 다툼이고, 그 소득구분 판단이 곧 결론이다. 규칙에는 대가의 구분을 원자 사실에서 정하는 법리가 없다.",
    "same_case_doctrine": []
   }

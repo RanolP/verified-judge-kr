@@ -140,7 +140,7 @@
     "quote": "원심판단은 정당하고"
    },
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 제공받은 것이 통상의 인적용역인지 노하우 전수인지가 쟁점이고, \"동종 용역수행자가 통상 수행할 수 있는 용역\"이라는 판단을 전제로 받으면 그것만으로 사용료 해당이 부정된다. 그 판단을 원자 사실에서 끌어내는 법리는 없다.",
    "same_case_doctrine": []
   }

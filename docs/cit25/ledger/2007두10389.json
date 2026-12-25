@@ -200,7 +200,7 @@
     "src": "s16",
     "quote": "원심의 위와 같은 판단은 옳고"
    },
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 사은품·답례품(판촉물)이 판매부대비용인가 접대비인가 하나다. 받는 사람이 불특정 다수인이라는 인정도, 친목 목적이 없다는 인정도 적혀 있지 않고, '판매부대비용에 해당'을 받으면 결론을 되풀이한다.",
    "model": "",
    "same_case_doctrine": []

@@ -254,7 +254,7 @@
    "assessments": [],
    "model": "received := [.holder],\ndate := some 20081028",
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "상고심의 새 주장이라 적법한 상고이유가 아니라고 했고, 덧붙인 판단은 이유를 밝히지 않아 옮길 법리가 없다.",
    "same_case_doctrine": []
   }

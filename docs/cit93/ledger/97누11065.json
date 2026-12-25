@@ -145,7 +145,7 @@
     "quote": "원심의 위와 같은 인정·판단은 정당한 것으로"
    },
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 소프트웨어 도입이 노하우 도입인지가 쟁점이고, 법원은 가격·비밀유지 약정·기술 수준·설치와 훈련 등 사정을 종합해 판단했다. 그 사정에서 비공개 기술정보를 끌어내는 법리는 없다.",
    "same_case_doctrine": []
   },

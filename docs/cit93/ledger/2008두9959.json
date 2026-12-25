@@ -149,7 +149,7 @@
     "quote": "원심의 이러한 판단은 정당하고"
    },
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 유산스 이자가 차입금 이자인지 물품 대가의 일부인지가 쟁점이고, \"거래의 실질이 자금차입\"이라는 판단을 받으면 그것만으로 이자소득이 된다. 그 판단을 원자 사실에서 끌어내는 법리는 없다.",
    "same_case_doctrine": [
     "interest_substance"

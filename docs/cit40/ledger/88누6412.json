@@ -212,7 +212,7 @@
    },
    "model": "item := Item.cost\nyStart := some 19820101\nyEnd := some 19820331\ndisp := false",
    "same_case_doctrine": [],
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "\"결산기 말에 액수가 확정되어 있지 않았다\"는 판단은 손금 귀속의 정의를 부정한 말이어서 전제로 받으면 순환이다."
   }
  ]
