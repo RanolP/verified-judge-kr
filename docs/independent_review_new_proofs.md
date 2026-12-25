@@ -31,3 +31,7 @@
 | inh60 | 2008두4770-1 | 맞음 | s11-s14, b16, b53 | `Lawful`·`DeemedMarket` | 다툼인 상장주식 시가는 조문(제60조 제1항 후문)에서 나온다. a2 ¬`reasonableTrade`(s13)는 목표의 둘째 연언지 그대로이나 합리성은 판단 전제가 원칙(가이드 6). `method = .supplementary`는 이름과 달리 후문 간주시가 산정을 가리키는 표기 |
 | lease3 | 2000다24078-2 | **틀림** | s15, s16 (s8-s19 전부) | `DemandEstoppel`(출처: 이 판결과 2016다248431, 6d027aed에서 추가) | a1 `buyerReliedOnDemand`는 "낙찰자가 믿었다"를 포함하는데 인용 s16은 임차인의 배당요구와 뒤의 주장만 말한다. 신뢰는 법리 문장 s15에만 있고 원고가 믿었다는 인정 문장이 없다. 그 전제 자체가 신의칙 위반 판단의 바꿔 말하기여서 증명은 `rival = 매수인` + 전제 = 결론. 같은 전제로 `Opposable w`도 증명됨 |
 | lease3 | 2016다248431-1 | 표시 | s11, s25, s26 | `DemandEstoppel` | 신뢰는 s25가 원고에 관해 인정한다. 다만 술어가 신의칙 위반 요건 전부를 한 `Prop`으로 묶어 결론에 매우 가깝다(배당요구 s16·s17은 어휘가 없어 증명에 안 쓰임). 같은 전제로 `Opposable w`도 증명됨 |
+| pit39 | 96누19154-1 | 표시 | s9, a13 | `Struck`·`Ref.disputed`(`disputedClaim`: 96누2200·96누19154·2017두56575) | a1 `disputeReasonable`이 유일한 다툼 |
+| pit39 | 96누2200-2 | 표시 | s8, s13, s15 | 위와 같음 | a1이 유일한 다툼. 1990년 귀속(s8)·판결 확정(1992) 맞음. `item`·`completed`는 증명에 안 쓰임 |
+| vat26 | 2010두3527-1 | 표시 | s10, s12 | `GovernmentSupply`(`stateNameAccount`) | a1 `account = .own`(자기 명의·계산)이 유일한 다툼 |
+| vat26 | 2010두3527-2 | 맞음 | s12, s22, s23, b9, b25 | `AgentBodyExempt` | 판단 전제 없음. 2006. 7. 1. 시행은 대통령령 제19329호 부칙 제1조 단서로 확인(LEGALIZE_KR). `govAgentBody`(b25)는 다투어지지 않은 지위 |
