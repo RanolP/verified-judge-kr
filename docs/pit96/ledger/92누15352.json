@@ -145,7 +145,7 @@
     {
      "name": "a1",
      "src": "s8",
-     "quote": "상속개시 당시의 정상가액이 불분명하다",
+     "quote": "피고가 원고의 위와 같은 과세표준확정신고에 의하더라도 상속재산인 이 사건 부동산의 실지취득가액에 상당하는 상속개시 당시의 정상가액이 불분명하다고 보고 이 사건 부동산의 양도가액 및 취득가액을 기준시가에 의하여 결정한 조치를 지지하였다",
      "prop": "¬ w.filingConfirmed"
     }
    ],
@@ -156,7 +156,7 @@
    "model": "transferDate := some 19891101\nfinal := .actual\ntransferPrice := some 150000000",
    "consistent_proof": "exact ⟨⟨⟨19891101, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl, rfl⟩, ⟨by simp [model, World.base]⟩⟩",
    "same_case_doctrine": [],
-   "note": "a1의 근거를 일반 법리 문장 s9에서 이 사건에 대한 원심 판단 s8로 바꿨다(수긍 s10 '원심의 위와 같은 판단은 정당하다')."
+   "note": "a1의 근거를 일반 법리 문장 s9에서 이 사건에 대한 원심 판단 s8로 바꿨다(수긍 s10 '원심의 위와 같은 판단은 정당하다'). [전제 인용 검토] '정상가액이 불분명하다'는 과세관청의 평가를 원심이 지지한 것까지 인용을 넓혔다(수긍 s10)."
   },
   {
    "id": "92누15352-2",

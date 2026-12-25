@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "상속개시 당시의 정상가액이 불분명하다" -/
+  /-- [s8] 원문: "피고가 원고의 위와 같은 과세표준확정신고에 의하더라도 상속재산인 이 사건 부동산의 실지취득가액에 상당하는 상속개시 당시의 정상가액이 불분명하다고 보고 이 사건 부동산의 양도가액 및 취득가액을 기준시가에 의하여 결정한 조치를 지지하였다" -/
   a1 : ¬ w.filingConfirmed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
