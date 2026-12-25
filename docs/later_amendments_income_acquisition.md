@@ -113,3 +113,62 @@ example (w : World) (h : w.donationConditioned) : ¬ PropertyLiable w
 - 1999년 전이거나 시기를 모르는 주식은 `¬ InScope`가 증명되지 않는다. 당시 과세대상이 아니었던 주식(예: 특정주식이 아닌 1990년 이전 비상장주식)의 올바른 부정 결론도 함께 막힌다. 커밋의 설명대로 의도한 것이다.
 - 1981년 전 주식의 과세 여부, 그리고 전체 빌드는 확인하지 않았다.
 - 이 커밋은 위 "틀림 1"(점포임차권)을 고치지 않는다.
+
+## 2차 점검: 못 본 영역과 "의심" 항목
+
+기준 커밋 `2e080473`. 이 절의 판정이 위의 "의심"·"못 본 영역"을 대신한다. 반례는 저장소 밖 임시 폴더에서 컴파일했다(모두 종료 코드 0, `sorry` 없음). "걸리는 증명"은 대장의 증명·부분 증명 goal을 검색하고 해당 사건의 날짜를 본 것이다.
+
+### 영역별 판정
+
+| 항목 | 판정 | 대조한 규칙과 내용 |
+| --- | --- | --- |
+| pit_onehouse | 틀림 2건(아래 A·B), 일부 맞음 | 마지막 경계 2026. 10. 1. 뒤의 시행령 §152의3~§156의3·법 §89는 법률명 표기만 바뀌었다(맞음). `TempWindow`는 다른 작업이 고치는 중이라 넘어갔다. 경계가 더 이른 나머지 술어는 A·B 말고는 하나씩 대조하지 못했다(확인 못 함) |
+| pit96 | 틀림 1건(C) | `Lawful`·`Unlawful`의 2007년 뒤 갈래 |
+| pit39 | 틀림 1건(D), 나머지 맞음 | 시행령 §45 9의2호, §46 4호, §48 5·8·10호, §49①3호, §50①1의2호, §162①은 2012년 말 판 뒤에 해당 결론을 바꾸는 변경을 찾지 못했다 |
+| pit20 | 맞음(대조한 호만) | 시행령 §38① 1·17호, §41⑧, §51⑧, 법 §19① 계속·반복, §21① 3·22호. §21① 10호는 유형이 늘었으나 긍정 규칙의 위약·배상 갈래는 그대로다. 이자·배당 등 그 밖의 갈래는 확인 못 함 |
+| acq10 | 틀림 1건(E) | 법 §10의3(2024 지급자 범위)은 비용 규칙의 결론을 바꾸지 않는다. §10의4는 변경 없음, §10의5는 법률명만 바뀜. 시행령 §18은 §18③ 지급자 신설, §14의2는 지분·부속토지 기준 명확화로 규칙에 해당 결론이 없다 |
+| pit101 `CorpRelated` | 틀림(F) | |
+| copyright `compilationNotTransferred` | 확인 못 함 | 2007. 6. 29. 뒤 추정 문구에서 편집저작물이 빠진 것은 확인했다. 그러나 전제는 "이전했다고 인정되는가"라는 사실이고, 뒤 법에서 편집 관련 권리 주장이 어떤 권리인지에 따라 결론이 달라져 반대 결론을 조문만으로 세우지 못했다 |
+| pit17 `mergerValuationGain` | 틀림(G) | |
+| pit98 지적재조사 | 틀림(H) | |
+| pit127 `ClassBWage` | 틀림(I) | |
+| pit127 `UnregisteredPatentNotDomestic` | 확인 못 함 | 알려진 변화는 조문 개정이 아니라 판례 변경(2021두59908)이다. 판결 원문과 조약 적용은 확인하지 않았다 |
+| acq7 `RedevelopmentLiable` | 확인 못 함 | 시행령 §20⑥⑦(2026. 12. 판)에서 재개발 조합원분의 취득시기를 직접 바꾼 문언을 찾지 못했다 |
+
+### 틀림
+
+| | 규칙이 내는 결론 | 법과 부칙 | 걸리는 증명·부분 증명 |
+| --- | --- | --- | --- |
+| A. pit_onehouse 겸용 고가주택 | 2023년 20억 원 양도에 `WholeHouse`(전부 주택) | 시행령 §160① 개정(제30395호): 고가주택은 주택 외 부분을 주택으로 보지 않는다. 2022. 1. 1. 시행, 부칙 제42조로 그 전 양도분은 종전 규정. §154③ 본문은 그대로라 틀리는 것은 고가주택 양도차익 계산에 쓰는 경우다 | 없음. `WholeHouse` 증명 3건(2014구단4217·2015두37235는 2011년, 96구25427은 1989년 양도) |
+| B. pit_onehouse 용도변경 주택 | 2015년 취득 상가를 2025. 1. 주택으로 바꿔 2025. 6. 팔아도 `OneHouse` | 시행령 §154⑤ 단서(제34265호, 2024. 2. 29. 시행): 보유기간은 주거용으로 쓴 날부터. 이 항의 별도 적용례는 부칙에서 찾지 못했다. 용도변경일을 적을 칸이 없다 | 없음. 2024. 2. 29. 뒤 양도로 적힌 사건 파일이 없다 |
+| C. pit96 추계 | 2010년 양도, 실지거래가액 불명, 기준시가 처분에 `¬ Lawful` | 법 §114⑦: 실지거래가액을 확인할 수 없으면 매매사례가액·감정가액·환산가액·기준시가 등으로 추계할 수 있다(대통령령의 사유와 순서에 따름). 규칙의 마지막 경계(2007) 때 이미 있던 조항을 빠뜨린 것이라 "뒤 개정"은 아니다. 부칙은 확인하지 않았다 | 없음(`¬ Lawful` 결론 없음) |
+| D. pit39 조건부 판매 | 2027년 인도한 상품에 `Attributed`(2027년 귀속) | 시행령 §48 1호 단서(제36129호): 반환·동의 조건부, 기한부 판매는 확정되는 날. 부칙 제5조: 2026. 2. 27. 뒤 개시하는 과세기간의 판매부터. 조건을 적을 칸이 없다 | 없음(2027년 판매 사건은 있을 수 없다) |
+| E. acq10 법인 지목변경 | 2024년 법인, 가액 불명, 시가표준액에 `NewBaseOk` | 법 §10의6②(2023 판)는 법인 아닌 자만이다. 법률 제21308호(2026. 1. 1. 시행)가 지목변경을 법인에도 넓혔다. 규칙은 뒤 문언을 2023~2025년에도 적용한다. 부칙에 이 항의 별도 적용례는 찾지 못했다 | 없음(`NewBase` 결론 없음) |
+| F. pit101 30% 법인 | 2013년, 30% 보유(대표자 아님)에 `¬ Related` | 시행령 §98①(제23588호, 2012. 2. 2.)이 국세기본법 시행령 §1의2의 특수관계인을 따르고, 같은 조 ③·④는 30% 이상 출자를 경영지배관계로 본다. 부칙 제2조①: 시행일이 속하는 과세기간 소득분부터 | 없음(`¬ Related` 결론 없음) |
+| G. pit17 합병차익 전입 | 2013년 합병 평가차익 자본전입에 `¬ DeemedDividend` | 소득세법 §17②2 가목과 시행령 §27④는 법인세법 시행령 §12① 각 호(적격합병의 합병차익 일부 등)를 의제배당에서 빼지 않는다. 개정은 법률 제9897호(가목은 2010. 7. 1. 시행). 구체적으로 어느 부분이 과세인지는 §12① 3호의 계산에 따르며, 반례는 규칙의 재원 이름에 대한 것이다 | 없음(`¬ DeemedDividend` 결론 없음) |
+| H. pit98 지적재조사 | 늘어난 면적의 청산금 납부일을 취득시기로 `Timing` | 시행령 §162① 9의2호(제36129호): 종전 토지의 취득일. 부칙 제9조: 2026. 2. 27. 이후 신고·결정·경정분부터(과거 취득에도 걸린다). 이런 토지를 적을 칸이 없다 | 없음(해당 사안의 사건 없음) |
+| I. pit127 을종 급여 | 1990년 국외법인 지급 급여에 `¬ ClassBWage` | 당시 법 §21① (나)목은 그대로 을종이고, 법률 제4019호(부칙 제2조: 시행 후 발생 소득분)가 더한 것은 국내사업장이 손금 계상한 급여의 제외뿐이다. 규칙은 1989년 뒤를 통째로 뺐다 | 없음(84누267의 긍정 증명은 1980년대 전 귀속) |
+
+반례의 핵심:
+
+```lean
+-- A, B (PIT/OneHouse)
+example : WholeHouse { World.base with transfer := some 20230601, dwellingArea := some 200, otherArea := some 100, price := some 2000000000 }
+example : OneHouse { World.base with transfer := some 20250601, acquired := some 20150101, subject := .house, adjustedAtAcq := false }
+-- C (PIT/Basis)
+example : ¬ Lawful { World.base with transferDate := some 20100601, asset := .realty, assessed := .standard, transferPrice := none, acqPrice := none }
+-- D (PIT/TimingTransfer)
+example : Attributed { World.base with year := some 2027, item := .goods, delivered := some 20271201 }
+-- E (LocalTax/AcqBase)
+example : NewBaseOk { World.base with acqDate := 20240601, cause := some .landChange, actualUnknown := True, basis := some .standard }
+-- F (PIT/Unfair)
+example : ¬ Related { World.base with actDate := some 20130601, taxpayerHolds := true, groupBp := some 3000 }
+-- G (PIT/Dividend)
+example : ¬ DeemedDividend { World.base with date := some 20130601, holder := true, event := some .capitalization, source := some .mergerValuationGain, bonusShares := true }
+-- H (PIT/TransferDate)
+example : Timing { World.base with paid := some 20300101 } .payment 20300101
+-- I (PIT/Withholding)
+example : ¬ ClassBWage { World.base with wagePayer := some .foreignOffice, incomeYear := some 1990 }
+```
+
+E의 `NewBaseOk`는 법인 여부를 묻지 않는 갈래라 반례에 법인 사실을 따로 적지 않았다. F는 대표자가 아닌 30% 주주의 세계다.
