@@ -4,19 +4,19 @@
  "sets": {
   "transfer": {
    "issues": 27,
-   "sentences_used": 70,
-   "lower_court_premises": 0,
-   "unproved": 25,
+   "sentences_used": 72,
+   "lower_court_premises": 2,
+   "unproved": 24,
    "unproved:other": 7,
-   "partial": 5,
+   "partial": 4,
    "unproved:rule_gap": 6,
-   "unproved:no_facts": 8,
+   "unproved:no_facts": 7,
    "unproved:court_undetermined": 3,
-   "proved": 2,
-   "assessments": 1,
+   "proved": 3,
+   "assessments": 2,
    "proved_pure": 1,
-   "with_assess": 1,
-   "same_case": 1,
+   "with_assess": 2,
+   "same_case": 2,
    "unproved:rule_conflict": 1
   }
  }

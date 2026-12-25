@@ -139,7 +139,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "근로를 제공한 날(해당 사업연도)과 과세기간이 판결문에 없다.",
+   "unproved_reason": "근로를 제공한 날(Item.deemedBonus의 worked)이 판결문에 없다. 원심 대구고법 2004누375(a14)는 처분청이 확인한 1999~2001 사업연도의 매출누락과 각 귀속연도 처분을 적었을 뿐이다. 그 귀속연도를 근로 제공일의 연도로 옮기면 처분의 귀속연도를 전제로 받는 것이라 결론이 정해진다.",
    "model": "item := Item.deemedBonus",
    "same_case_doctrine": []
   }
