@@ -102,13 +102,20 @@
      "prop": "w.cause = .inheritance"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "과세대상 부동산의 소유자인 피상속인",
+     "prop": "w.decedentOwned"
+    }
+   ],
    "goal": "Acquired w",
    "doctrines_used": [
     "form"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
-   "model": "subject := .property\ncause := .inheritance",
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, ha.a1]",
+   "model": "subject := .property\ncause := .inheritance\ndecedentOwned := True",
    "same_case_doctrine": []
   }
  ]

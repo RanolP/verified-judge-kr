@@ -36,8 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "그 시효기간이 경과되어 어음법상의 소멸시효가 완성된 사실" -/
   f4 : w.billLimitationExpired = true
 
-theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .executionLoss hf.f1 hf.f2 hf.f3
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "위 각 외상매출금과 약속어음은 1985.사업년도에 그 회수불능사실이 확정되었으므로" -/
+  a1 : w.fixedThisYear
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deductible w := by
+  exact .executionLoss hf.f1 hf.f2 hf.f3 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +52,11 @@ def model : World :=
     executionFailed := true
     debtorClosed := true
     debtorNoAssets := true
-    billLimitationExpired := true }
+    billLimitationExpired := true
+    fixedThisYear := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

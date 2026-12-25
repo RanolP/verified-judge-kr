@@ -4,6 +4,7 @@ import VerifiedJudgeKr.PIT.Rate.Rules
 # 대법원 2014-10-30 선고 2012두15371 (양도소득세부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2014-10-30_2012두15371.md` (sha256 `7ccb0f4130a36410…`).
+제1심: 서울행정법원 2011-09-28 선고 2010구단27748, precedent-kr `세무/하급심/서울행정법원_2011-09-28_2010구단27748.md` (sha256 `06ac46157a292021…`).
 문장 대장: `docs/pit104/ledger/2012두15371.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,13 +23,19 @@ namespace I1
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s8] 원문: "원심의 위와 같은 판단은 정당하고"
 
-**미증명** (no_facts): 판결문은 사실관계를 '그 판시와 같은 사실'로만 적어 양도일이 없다(Since w 20060101을 보일 수 없다). 처분이 적용한 세율 구분을 직접 말하는 구절도 없다. 제104조의3 제1항 각 호 해당과 기간 기준에 관해서는 '위 토지는 비사업용 토지에 해당한다'는 결론 구절(s7)뿐이어서, 이를 itemPeriod로 받으면 결론을 되풀이하게 되므로 받지 않았다.
+**미증명** (no_facts): 양도일(2007. 10. 18.)과 처분이 적용한 세율 구분은 제1심에서 채웠다. 제104조의3 제1항 각 호 해당과 기간기준(itemPeriod)은 원고의 임야·공원 주장을 배척한 판단과 "비사업용 토지에 해당한다"는 결론 구절(s7, b30)뿐이어서, 받으면 결론을 되풀이하게 되므로 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 토지의 양도에 대하여는" -/
   f1 : w.asset = .realEstate
+  /-- [제1심 서울행정법원 2011-09-28 선고 2010구단27748 · b9] 원문: "2007. 10. 18. 임의경매로 매각되었고"
+  상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
+  f2 : w.transferDate = some 20071018
+  /-- [제1심 서울행정법원 2011-09-28 선고 2010구단27748 · b10] 원문: "60%의 중과세율을 적용하여"
+  상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
+  f3 : w.applied = .nonBusinessLand
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,10 +45,12 @@ structure Assessments (w : World) : Prop where
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asset := .realEstate }
+    asset := .realEstate
+    transferDate := some 20071018
+    applied := .nonBusinessLand }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

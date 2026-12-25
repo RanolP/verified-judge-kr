@@ -21,13 +21,13 @@ namespace I1
 
 법원의 결론: 과세(원천징수 포함)가 적법하다
 [s15] 원문: "원심의 위와 같은 인정판단은 적법히 수긍되고"
+
+**미증명** (no_facts): 콘테이너(용구) 사용료 조항이 삭제(법률 제7005호) 전인 판임을 말하는 문장이나 지급일이 인정사실·원심 소개·판단 문장에 없다(`lawBefore`·`payDate`). 종전 lawBefore := 5581은 "법인세법 제55조"라는 조문 번호에서 미루어 정한 것이었다. 그 번호는 참조조문뿐 아니라 본문의 원심 인정·판단 소개(s11, s14)에도 있다. 조문 번호를 적용 법령 판의 근거로 볼지는 사람이 정한다. 원심 서울고법 79구501은 PRECEDENT_KR에서 확인 못 함. 나머지 전제(임차·사용, 국내 사용, 용구 판단)는 그대로다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "법인세법 제55조" -/
-  f1 : w.lawBefore = some 5581
-  /-- [s13] 원문: "콘테이나를 임차 사용한 대가" -/
+  /-- [s13] 원문: "콘테이나를 임차 사용한 대가로 동 회사에 지급한 임차사용료" -/
   f2 : w.asserted = .royalty
   /-- [s13] 원문: "콘테이나를 임차 사용한 대가" -/
   f3 : w.object = .equipment
@@ -41,16 +41,9 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "수송용구로서" -/
   a1 : w.isImplement
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Source .territorial w := by
-  simp only [Source, hf.f2, RoyaltySource, RoyaltyObject, hf.f3]
-  refine ⟨⟨hf.f4, ha.a1, by simp [Has, hf.f1]⟩, Or.inl ⟨hf.f5, Or.inl (by simp [hf.f3])⟩⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    lawBefore := some 5581
     asserted := .royalty
     object := .equipment
     leasedAndUsed := true
@@ -58,7 +51,7 @@ def model : World :=
     isImplement := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

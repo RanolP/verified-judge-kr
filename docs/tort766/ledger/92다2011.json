@@ -124,15 +124,23 @@
      "src": "s11",
      "quote": "원고는 아무리 늦어도 1986.1.20.에는 원고가 피고의 불법행위로 인하여 이 사건 손해가 발생하였다는 사실을 알았다고 보아야 할 것이라는 원심의 판단도 정당하다",
      "prop": "∃ k, w.knewOn k ∧ k ≤ 19860120"
+    },
+    {
+     "name": "a2",
+     "src": "s12",
+     "quote": "피고가 시효의 이익을 포기하였다고 인정할 수 없다",
+     "prop": "¬ w.waived",
+     "note": ""
     }
    ],
-   "goal": "Lapsed w",
+   "goal": "Lapsed w ∧ ¬ w.waived",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 19890519 hf.f1 hk hf.f2 (addYears_lt_of_le hle (by decide)))",
+   "proof": "refine ⟨?_, ha.a2⟩\nobtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 19890519 hf.f1 hk hf.f2 (addYears_lt_of_le hle (by decide)))",
    "model": "claimDate := some 19890519\nknewOn := fun d => d = 19860120",
-   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨⟨19860120, rfl, by decide⟩⟩⟩",
-   "same_case_doctrine": []
+   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨⟨19860120, rfl, by decide⟩, id⟩⟩",
+   "same_case_doctrine": [],
+   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다."
   }
  ]
 }

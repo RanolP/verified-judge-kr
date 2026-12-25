@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세할 수 있다(처분을 받아들인다)
 [s26] 원문: "원심의 이러한 판단에 상고이유 주장과 같이"
 
-**미증명** (other): [공허] 원고 교회는 다른 공익법인(오뚜기재단) 출연분만으로도 5%를 넘어, 성실·일반공익법인 주식을 어떻게 합산하든 규칙의 결론이 같다. 다툰 합산 방식(가중치·종류별)은 규칙의 단순 합산 정의에 들어 있어 증명하면 공허하다.
+**미증명** (other): [공허] 한도 5%(일반공익법인)를 전제하면 원고 교회는 다른 공익법인(오뚜기재단) 출연분만으로도 한도를 넘어, 성실·일반공익법인 주식을 어떻게 합산하든 규칙의 결론이 같다. 다툰 합산 방식(가중치·종류별)은 규칙의 단순 합산 정의에 들어 있어 증명하면 공허하다. 교회가 일반공익법인이라는 전제 자체도 2019두56418-2처럼 쓸 문장이 없다.
 -/
 
 end I1
@@ -34,6 +34,8 @@ namespace I2
 
 법원의 결론: 과세할 수 있다(처분을 받아들인다)
 [s29] 원문: "원심의 이러한 판단에 상고이유 주장과 같이"
+
+**미증명** (no_facts): 원고 교회가 성실공익법인등(한도 10%)이 아니라는 쓸 수 있는 문장이 없다. 합계 5.43%라 10%면 한도 안이다. 거래일(2015. 11. 17.) 구 상증세법 제48조 제1항 단서(공포번호 12844)는 5%, 성실공익법인등 10%다. [s15]·[s25]와 원심(2019누41340)은 교회의 지위를 직접 말하지 않는다. 제1심(2017구합74429) 처분의 경위는 오뚜기재단과 밀알재단이 성실공익법인인 것이 밝혀졌다고만 한다. '일반공익법인인 원고들'이라는 제1심 법원의 문장은 원심이 고쳐 써 결론을 뒤집은 소결론에 있고, 그 밖에는 당사자 주장이다. 기록 전체로는 5%로 보이나 사람이 정한다. 5%를 가정한 증명은 partial에 둔다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -45,26 +47,22 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "오뚜기재단에 주식회사 오뚜기의 의결권 있는 발행주식(이하 ‘오뚜기 주식’이라 한다) 170,000주(지분율 4.94%)를 출연" -/
   f4 : w.otherCharityBp = 494
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "100분의 5(성실공익법인 등에 해당하는 경우에는 100분의 10)를 초과하는 경우" -/
-  a1 : w.charityLimitBp = 500
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w := by
-  refine ⟨.publicCharity, by simp [hf.f1], ?_⟩
-  show w.charityLimitBp < w.contributedBp + w.heldBeforeBp + w.otherCharityBp
-  rw [ha.a1, hf.f3, hf.f4]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ w.sincereCharity → Charged w := by
+  intro hs
+  refine ⟨.publicCharity, by simp [hf.f1], Or.inl ⟨hs, ?_⟩⟩
+  rw [hf.f3, hf.f4]
   omega
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     grounds := [.publicCharity], contributedBp := 49, otherCharityBp := 494 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

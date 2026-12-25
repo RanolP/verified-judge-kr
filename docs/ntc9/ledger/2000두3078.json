@@ -101,7 +101,7 @@
     }
    ],
    "status": "proved",
-   "goal": "Defective w",
+   "goal": "Omitted w",
    "proof": "exact ⟨.separation, .separate 2 ha.a1 (by omega), hf.f2⟩",
    "model": "combined := some 2\nmissing := [.separation]",
    "doctrines_used": [
@@ -116,7 +116,7 @@
      "prop": "w.combined = some 2"
     }
    ],
-   "note": "과세단위가 2가지라는 것은 법원의 법적 성격 판단(s8)이라 판단 전제로 받았다. 처분별 구분 법리(separate)는 이 판결보다 뒤에 선고된 2001두1543·2010두12347이 일반형으로 적은 것이다."
+   "note": "과세단위가 2가지라는 것은 법원의 법적 성격 판단(s8)이라 판단 전제로 받았다. 처분별 구분 법리(separate)는 이 판결보다 뒤에 선고된 2001두1543·2010두12347이 일반형으로 적은 것이다. 치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단."
   }
  ]
 }

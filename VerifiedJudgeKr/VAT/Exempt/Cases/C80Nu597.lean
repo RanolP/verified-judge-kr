@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "부가가치세법 제12조 제2항 제1호 소정의 가공되지 아니한 식료품에 해당" -/
+  /-- [s18] 원문: "원고는 원생산물을 절간, 포장 등의 1차 가공만을 거친 상태로 수입한 것" -/
   a1 : w.natureUnchanged
   /-- [s18] 원문: "“별표 1” 기재의 관세율 번호표 “0706”에 해당하는 식료품" -/
   a2 : w.listedFood = some true

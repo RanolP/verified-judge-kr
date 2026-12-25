@@ -31,12 +31,12 @@ structure Findings (w : World) : Prop where
   f1 : w.disp = true
   /-- [s22] 원문: "수수료의 감액이 용역이 제공된 당해 사업연도에 이루어졌을" -/
   f2 : ∃ d, w.cancelled = some d
-  /-- [s22] 원문: "용역이 제공된 당해 사업연도 중에 사업상 정당한 사유로 용역대금이 감액된" -/
+  /-- [s22] 원문: "이 사건 각 용역수수료" -/
   f3 : w.item = .service
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "감액에 사업상 정당한 사유도 있다고 인정" -/
+  /-- [s22] 원문: "수수료의 감액이 용역이 제공된 당해 사업연도에 이루어졌을 뿐만 아니라, 용역계약의 내용과 수수료 감액의 경위 등에 비추어 감액에 사업상 정당한 사유도 있다고 인정" -/
   a1 : w.unrealized
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w := by

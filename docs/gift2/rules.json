@@ -49,7 +49,8 @@
   "freeBenefit",
   "graveBetrayal",
   "contributionUnsettled",
-  "illegalPoliticalMoney"
+  "illegalPoliticalMoney",
+  "sincereCharity"
  ],
  "rule_predicates": [
   "CivilGift",

@@ -158,7 +158,7 @@
    "note": "\"정당한 이유\" 주장은 면제는 곧 부당하다는 설시(s14)와 시행령의 무상제공 정의로 처리됨.",
    "status": "proved",
    "goal": "Denied w",
-   "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f2, ?_⟩))), by simp [TypeMet, hf.f5, hf.f6]⟩\nrw [hf.f3]\nexact Or.inl (by decide)",
+   "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f2, ?_⟩))), by simp [TypeMet, hf.f1, hf.f5, hf.f6]⟩\nrw [hf.f3]\nexact Or.inl (by decide)",
    "same_case_doctrine": [
     "income_kind"
    ]

@@ -70,7 +70,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩
-  · exact startsOn_filing model 19970531 19970601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  · exact startsOn_filing model 19970531 19970601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
   · exact fun h => h.1
 
 #assert_no_extra_axioms consistent
@@ -133,7 +133,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩
-  · exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  · exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
   · exact fun h => h.1
 
 #assert_no_extra_axioms consistent

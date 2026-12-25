@@ -57,7 +57,7 @@ def model : World :=
     startShift := some 20090101 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl, by decide⟩⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl (by decide), by decide⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 
@@ -106,7 +106,7 @@ def model : World :=
     startShift := some 20090101 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl, by decide⟩⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl (by decide), by decide⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 

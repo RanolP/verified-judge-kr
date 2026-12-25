@@ -123,6 +123,8 @@ structure World where
   pastHistory34 : Prop
   /-- [평가] 그 밖의 이유로 위헌결정의 효력이 이 사건에 미친다(당해 사건, 위헌제청신청을 한 사건 등). -/
   unconstApplies : Prop
+  /-- [평가] 채무자가 시효완성 후에 시효의 이익을 포기했다(민법 제184조 제1항의 반대해석). -/
+  waived : Prop
 
 /-! ## 기간 계산: 민법 제157조, 제160조 -/
 
@@ -250,6 +252,12 @@ def DefenseBarred (w : World) : Prop :=
   w.obstructed ∨ w.grosslyUnfair ∨
     ∃ d c, ReliefOn w d ∧ w.claimDate = some c ∧ Timely w d c
 
+/-- [법리] 판례가 드는 권리남용 네 유형의 근거(`DefenseBarred`의 `obstructed`·`grosslyUnfair`·장애 해소·신뢰 부여)가 없다
+(2011다36091). 법원이 시효 항변이 권리남용이라는 주장을 일반적으로 배척한 쟁점에서 결론과 함께 쓴다.
+진실규명결정에서 나오는 신뢰(`ReliefOn`의 셋째 갈래)는 날짜로 가리므로 여기에 넣지 않는다(`LateAfterRelief`). -/
+def NoBarGround (w : World) : Prop :=
+  ¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d ∧ ¬ w.trustGivenOn d
+
 /-- [법리] 장애가 해소되거나 신뢰가 부여된 날부터 3년을 넘겨 권리를 행사했다.
 이때는 상당한 기간 안의 권리행사가 아니어서 그 사정으로는 시효 항변을 막지 못한다(2012다202819). -/
 def LateAfterRelief (w : World) : Prop :=
@@ -370,5 +378,6 @@ def World.base : World where
   specialDelay := False
   pastHistory34 := False
   unconstApplies := False
+  waived := False
 
 end VJK.Civil.TortLimitation

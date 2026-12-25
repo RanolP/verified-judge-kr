@@ -40,10 +40,12 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "토지매입자금 469,200,000원을 증여한 사실" -/
   f6 : w.giftValue = some 469200000
 
-theorem holding (w : World) (hf : Findings w) : GiftAdded w := by
-  refine ⟨hf.f3, .formerSpouse, hf.f5, Or.inr (Or.inr ⟨?_, ?_⟩)⟩
-  · simp [Gift105, verIn, hf.f1]
-  · simp [InYears, Within, Donee.isHeir, oldYears, newYears, hf.f4, hf.f2]
+theorem holding (w : World) (hf : Findings w) : GiftAdded w ∧ AddedValue w 469200000 := by
+  have g : GiftAdded w := by
+    refine ⟨hf.f3, .formerSpouse, hf.f5, Or.inr (Or.inr ⟨?_, ?_⟩)⟩
+    · simp [Gift105, verIn, hf.f1]
+    · simp [InYears, Within, Donee.isHeir, oldYears, newYears, hf.f4, hf.f2]
+  exact ⟨g, g, hf.f6⟩
 
 #assert_no_extra_axioms holding
 

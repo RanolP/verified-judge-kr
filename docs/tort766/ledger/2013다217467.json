@@ -369,9 +369,9 @@
     {
      "name": "a1",
      "src": "s56",
-     "quote": "진실규명결정 이후 피고가 피해회복을 위한 입법 등 아무런 적극적 조치를 취하지 아니하자",
-     "prop": "w.specialDelay",
-     "note": "원심은 이 사정을 들어 진실규명결정일부터 약 2년 8개월 또는 약 2년 10개월 뒤의 소 제기를 상당한 기간 내의 권리행사로 보았고 대법원이 s57에서 수긍했다(시범 판결 2012다204273-1과 같은 방식)."
+     "quote": "원고 1과 선정자 소외 5는 이 사건 진실규명결정일부터 상당한 기간 내에 이 사건 손해배상청구의 소를 제기한 것으로 보이고",
+     "prop": "∃ c, w.claimDate = some c ∧ Timely w 20091103 c",
+     "note": "법원이 상당한 기간 안의 권리행사라고 한 판단을 그대로 받았다. 원심 판단이고 s57에서 수긍했다."
     }
    ],
    "goal": "DefenseBarred w",
@@ -381,10 +381,11 @@
     "truth_finding_trust"
    ],
    "status": "proved",
-   "proof": "have hr := relief_of_truth_finding w _ hf.f2 hf.f1\nrcases hf.f3 with h | h\n· exact Or.inr (Or.inr ⟨20091103, 20120726, hr, h, .special ha.a1 (by decide)⟩)\n· exact Or.inr (Or.inr ⟨20091103, 20120910, hr, h, .special ha.a1 (by decide)⟩)",
+   "proof": "obtain ⟨c, hc, ht⟩ := ha.a1\nexact Or.inr (Or.inr ⟨20091103, c, relief_of_truth_finding w _ hf.f2 hf.f1, hc, ht⟩)",
    "model": "debtor := .state\ntruthFindingDate := some 20091103\nclaimDate := some 20120726\nspecialDelay := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, Or.inl rfl⟩, ⟨trivial⟩⟩",
-   "same_case_doctrine": []
+   "consistent_proof": "exact ⟨⟨rfl, rfl, Or.inl rfl⟩, ⟨⟨20120726, rfl, .special (by simp [model, World.base]) (by decide)⟩⟩⟩",
+   "same_case_doctrine": [],
+   "note": "[전제 인용 검토] 전에는 '피고가 조치를 하지 아니하자'라는 사정만 인용해 `specialDelay`(기간을 늘릴 매우 특수한 사정)를 받았다. 법원은 그 말을 하지 않았으므로 '상당한 기간 내'라는 법원의 판단(Timely)으로 바꿨다. 요건 판단 하나를 받으면 결론이 한 걸음이다(순환 기준)."
   }
  ]
 }

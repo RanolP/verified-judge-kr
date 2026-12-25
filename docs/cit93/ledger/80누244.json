@@ -140,15 +140,9 @@
    "court_conclusion": "lawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "m1",
-     "quote": "법인세법 제55조",
-     "prop": "w.lawBefore = some 5581"
-    },
-    {
      "name": "f2",
      "src": "s13",
-     "quote": "콘테이나를 임차 사용한 대가",
+     "quote": "콘테이나를 임차 사용한 대가로 동 회사에 지급한 임차사용료",
      "prop": "w.asserted = .royalty"
     },
     {
@@ -179,16 +173,16 @@
     }
    ],
    "doctrines_used": [],
-   "model": "lawBefore := some 5581\nasserted := .royalty\nobject := .equipment\nleasedAndUsed := true\nusedInKR := true\nisImplement := True",
+   "model": "asserted := .royalty\nobject := .equipment\nleasedAndUsed := true\nusedInKR := true\nisImplement := True",
    "conclusion": {
     "src": "s15",
     "quote": "원심의 위와 같은 인정판단은 적법히 수긍되고"
    },
-   "status": "proved",
-   "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f2, RoyaltySource, RoyaltyObject, hf.f3]\nrefine ⟨⟨hf.f4, ha.a1, by simp [Has, hf.f1]⟩, Or.inl ⟨hf.f5, Or.inl (by simp [hf.f3])⟩⟩",
+   "status": "unproved",
    "note": "원천 해당만 다룬다. 세율 25%는 규칙에 없다. 구 §55를 적용한 판결이라 법률 제5581호 전의 판으로 보았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "콘테이너(용구) 사용료 조항이 삭제(법률 제7005호) 전인 판임을 말하는 문장이나 지급일이 인정사실·원심 소개·판단 문장에 없다(`lawBefore`·`payDate`). 종전 lawBefore := 5581은 \"법인세법 제55조\"라는 조문 번호에서 미루어 정한 것이었다. 그 번호는 참조조문뿐 아니라 본문의 원심 인정·판단 소개(s11, s14)에도 있다. 조문 번호를 적용 법령 판의 근거로 볼지는 사람이 정한다. 원심 서울고법 79구501은 PRECEDENT_KR에서 확인 못 함. 나머지 전제(임차·사용, 국내 사용, 용구 판단)는 그대로다."
   }
  ]
 }

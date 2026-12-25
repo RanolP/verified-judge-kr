@@ -200,16 +200,17 @@
      "prop": "w.integratedWithLand"
     }
    ],
-   "goal": "Taxable w",
+   "goal": "LandItem w",
    "doctrines_used": [
     "structure_in_land"
    ],
    "status": "proved",
-   "proof": "exact Or.inl ⟨Or.inl ⟨20070903, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3, ha.a1⟩))⟩",
+   "proof": "exact ⟨Or.inl ⟨20070903, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3, ha.a1⟩))⟩",
    "model": "transferDate := some 20070903\nasset := some .structureOnLand\nsoldWithLand := true\nintegratedWithLand := True",
    "same_case_doctrine": [
     "structure_in_land"
-   ]
+   ],
+   "note": "교습장이 토지 갈래에 든다는 분류(다툼)만 증명한다. `Taxable`은 사업소득이 아니라는 것까지 요구하는데 판결에 그 말이 없다. 빠진 사실: 이 양도가 사업(부동산매매업)이 아니라는 인정·판단."
   }
  ]
 }

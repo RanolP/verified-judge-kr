@@ -331,8 +331,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "제14조",
+     "src": "s26",
+     "quote": "이 사건 소득이 이 사건 특허 등의 매각대가로 수취한 확정적인 고정대가",
      "prop": "w.asserted = .intangibleSale"
     },
     {

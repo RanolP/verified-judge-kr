@@ -25,16 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: depositary_receipt
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "국외자산인 이 사건 주식예탁증서를 해외 인수단에 양도한 것으로 보고 소득세법 제118조의5 제1항 제3호에 따른 세율인 100분의 20을 적용하여 2009. 3.경부터 2009. 7.경까지 사이에 원고들에게 이 사건 양도소득세를 각 부과하였다" -/
   f1 : w.applied = .foreignAsset
-  /-- [s22] 원문: "원고들을 포함한 주주 39인이 보유한 지마켓의 발행 주식 3,039,855주가 2006. 7. 5. 증권예탁결제원에 인도되어 해외 예탁기관인 미국 씨티은행 명의로 개설된 계좌에 예탁되었고" -/
-  f2 : w.asset = .domesticShare
 
-theorem holding (w : World) (hf : Findings w) : ¬ Applies w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s26] 원문: "원고들은 이 사건 주식예탁증서가 아니라 그 발행의 기초가 된 이 사건 주식을 해외 예탁기관인 미국 씨티은행에 양도하였다고 보는 것이 타당하다" -/
+  a1 : w.asset = .domesticShare
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Applies w := by
   rw [applies_foreignAsset hf.f1]
-  simp [ForeignShare, hf.f2]
+  simp [ForeignShare, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -44,8 +47,8 @@ def model : World :=
     applied := .foreignAsset
     asset := .domesticShare }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

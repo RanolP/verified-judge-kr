@@ -156,7 +156,7 @@
    "note": "지상에 회사 건물이 있는 사정에 관한 원심의 합리성 평가는 담지 않음(영의 저가양도 정의로 증명).",
    "status": "proved",
    "goal": "Denied w",
-   "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩\nsimp only [TypeMet, hf.f3]\nexact ⟨509544000, .appraisal 509544000 (by simp [hf.f6]) (by simp [hf.f7]), by rw [hf.f4]; decide, Or.inl (Or.inl hf.f1)⟩",
+   "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩\nsimp only [TypeMet, hf.f1, hf.f3]\nexact ⟨509544000, .appraisal 509544000 (by simp [hf.f6]) (by simp [hf.f7]), by rw [hf.f4]; decide, Or.inl (Or.inl hf.f1)⟩",
    "same_case_doctrine": []
   }
  ]

@@ -25,13 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: agreed_interest
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고들이 면제한 것은 변제기 이내의 약정이율에 의한 돈" -/
   f1 : w.payment = some .agreedInterestWithinMaturity
+  /-- [s14] 원문: "가장행위라는 피고의 주장에 대하여 이를 인정할 아무런 증거가 없다" -/
+  f2 : w.shamNotProven = true
 
 theorem holding (w : World) (hf : Findings w) : InterestIncome w ∧ ¬ ContractDamages w := by
-  refine ⟨Or.inr hf.f1, fun h => ?_⟩
+  refine ⟨Or.inr ⟨hf.f1, hf.f2⟩, fun h => ?_⟩
   rcases h.2.2 with h1 | h1
   · exact absurd (hf.f1.symm.trans h1) (by decide)
   · exact absurd (hf.f1.symm.trans h1.1) (by decide)
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : InterestIncome w ∧ ¬ Contract
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    payment := some .agreedInterestWithinMaturity }
+    payment := some .agreedInterestWithinMaturity,
+    shamNotProven := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

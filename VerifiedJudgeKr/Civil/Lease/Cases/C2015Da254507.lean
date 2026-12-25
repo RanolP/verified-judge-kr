@@ -23,7 +23,7 @@ namespace I1
 [s74] 원문: "주택임대차법 제3조 제1항에서 정한 대항요건을 갖추었다고 보아야 한다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s69] 원문: "소유자인 소외인으로부터 이 사건 주택을 임대차보증금 25,000,000원으로 정하여 임차한 다음" -/
   f1 : w.leased = true
@@ -41,15 +41,12 @@ structure Findings (w : World) : Prop where
   f7 : w.rival = .secured
   /-- [s68] 원문: "원고는 2012. 11. 21. 이 사건 주택에 관하여 채무자 소외인, 근저당권자 원고, 채권최고액 95,500,119원으로 정한 근저당권설정등기를 마쳤다" -/
   f8 : w.rivalDate = some 20121121
+  /-- [s70] 원문: "이 사건 주택을 인도받은 다음 이를 거소로 한 거소이전신고를 마쳤고" -/
+  f9 : ∃ y : Nat, w.altReport = some y
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s73] 원문: "그 거소이전신고를 한 때에 전입신고가 된 것으로 보아 주택임대차법 제3조 제1항에서 대항요건으로 정하는 주민등록과 같은 법적 효과가 인정된다" -/
-  a1 : ∃ y : Nat, w.registered = some y
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w := by
-  obtain ⟨y, hy⟩ := ha.a1
-  exact ⟨max 20130930 y, 20130930, y, hf.f5, hy, by omega, by omega⟩
+theorem holding (w : World) (hf : Findings w) : AltPerfected w := by
+  obtain ⟨y, hy⟩ := hf.f9
+  exact ⟨20130930, y, hf.f5, hy⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,13 +56,13 @@ def model : World :=
     lessor := .owner
     deposit := some 25000000
     delivered := some 20130930
-    registered := some 20130930
+    altReport := some 20130930
     fixedDate := some 20130930
     rival := .secured
     rivalDate := some 20121121 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

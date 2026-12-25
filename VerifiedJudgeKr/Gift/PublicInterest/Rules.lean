@@ -87,6 +87,8 @@ structure World where
   knewObstacle : Prop := False
   /-- [평가] 그 장애가 장래에 해소될 가능성이 충분했다. -/
   obstacleResolvable : Prop := False
+  /-- [평가] 법령상·행정상의 정당한 사유로 출연의 이행이 지연되었다. -/
+  delayForLegalReason : Prop := False
 
 /-- 모든 필드가 기본값인 세계. -/
 def World.base : World := {}
@@ -102,9 +104,11 @@ def ListedBusiness (w : World) : Prop :=
     w.recipient = some .medical
 
 /-- 구법: 피상속인의 출연. 생전 약정을 상속인이 이행한 것도 피상속인의 출연이고 신고기한의 제한이 없다.
-출연은 약정만으로는 부족하고 현실적인 이행까지 있어야 한다. [법리: actual_performance] -/
+출연은 약정만으로는 부족하고 현실적인 이행까지 있어야 한다. [법리: actual_performance]
+다만 법령상·행정상의 정당한 사유로 이행이 지연된 것이면 이행이 없다는 것만으로 부정하지 않는다(90누1062에서 다투어
+배척됨. 구 상속세법의 해당 조문은 확인하지 못했다). -/
 def OldDecedentRoute (w : World) : Prop :=
-  OldLaw w ∧ w.decedentPledged = true ∧ w.performed = some true ∧ ListedBusiness w
+  OldLaw w ∧ w.decedentPledged = true ∧ (w.performed = some true ∨ w.delayForLegalReason) ∧ ListedBusiness w
 
 /-- 구법: 상속인의 출연(구 영 제3조의2 제13항). 신고기한 안에 출연하고, 출연한 상속인이 이사가 되지 않아야 한다.
 교육기관 운영 사업은 이사 요건을 보지 않는다. [법리: school_no_director_bar] 신고기한은 여기서 요구하지 않으므로

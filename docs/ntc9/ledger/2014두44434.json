@@ -248,8 +248,8 @@
     }
    ],
    "status": "proved",
-   "goal": "Defective w ∧ NotInPrior w .separation",
-   "proof": "exact ⟨⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2⟩, hf.f3⟩",
+   "goal": "Defective w",
+   "proof": "exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2, hf.f3⟩",
    "model": "penalties := [.underReport, .underPayment]\nmissing := [.separation]\npriorLacks := [.separation]",
    "doctrines_used": [
     "separate",
@@ -258,7 +258,8 @@
    "same_case_doctrine": [
     "prior_doc_cure",
     "separate"
-   ]
+   ],
+   "note": "순환 표시: 치유 여부를 `priorLacks`로 받아 `Defective`가 선다. 원심은 치유를 인정했고 대법원이 s30에서 배척했다."
   }
  ]
 }

@@ -318,7 +318,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "[공허] 원고 교회는 다른 공익법인(오뚜기재단) 출연분만으로도 5%를 넘어, 성실·일반공익법인 주식을 어떻게 합산하든 규칙의 결론이 같다. 다툰 합산 방식(가중치·종류별)은 규칙의 단순 합산 정의에 들어 있어 증명하면 공허하다.",
+   "unproved_reason": "[공허] 한도 5%(일반공익법인)를 전제하면 원고 교회는 다른 공익법인(오뚜기재단) 출연분만으로도 한도를 넘어, 성실·일반공익법인 주식을 어떻게 합산하든 규칙의 결론이 같다. 다툰 합산 방식(가중치·종류별)은 규칙의 단순 합산 정의에 들어 있어 증명하면 공허하다. 교회가 일반공익법인이라는 전제 자체도 2019두56418-2처럼 쓸 문장이 없다.",
    "same_case_doctrine": []
   },
   {
@@ -351,21 +351,17 @@
      "prop": "w.otherCharityBp = 494"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s20",
-     "quote": "100분의 5(성실공익법인 등에 해당하는 경우에는 100분의 10)를 초과하는 경우",
-     "prop": "w.charityLimitBp = 500",
-     "note": "[s20]은 판결문이 옮긴 구 상증세법 제48조 제1항 단서(조문)이고 5%와 10%를 함께 적는다. 원고 교회에 5%가 적용된다고 이 법원이나 수긍된 원심이 판단한 직접 문장은 없다([s15]·[s25]·[s29] 확인). [s47]의 \"한도 내 … 2,000주(지분율 0.06%)\"는 원고 미술관 주장을 가정한 문장이라 교회의 한도를 받치지 않는다."
-    }
-   ],
-   "goal": "Charged w",
-   "proof": "refine ⟨.publicCharity, by simp [hf.f1], ?_⟩\nshow w.charityLimitBp < w.contributedBp + w.heldBeforeBp + w.otherCharityBp\nrw [ha.a1, hf.f3, hf.f4]\nomega",
+   "assessments": [],
    "model": "grounds := [.publicCharity], contributedBp := 49, otherCharityBp := 494",
    "doctrines_used": [],
-   "status": "proved",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "원고 교회가 성실공익법인등(한도 10%)이 아니라는 쓸 수 있는 문장이 없다. 합계 5.43%라 10%면 한도 안이다. 거래일(2015. 11. 17.) 구 상증세법 제48조 제1항 단서(공포번호 12844)는 5%, 성실공익법인등 10%다. [s15]·[s25]와 원심(2019누41340)은 교회의 지위를 직접 말하지 않는다. 제1심(2017구합74429) 처분의 경위는 오뚜기재단과 밀알재단이 성실공익법인인 것이 밝혀졌다고만 한다. '일반공익법인인 원고들'이라는 제1심 법원의 문장은 원심이 고쳐 써 결론을 뒤집은 소결론에 있고, 그 밖에는 당사자 주장이다. 기록 전체로는 5%로 보이나 사람이 정한다. 5%를 가정한 증명은 partial에 둔다.",
+   "partial": {
+    "goal": "¬ w.sincereCharity → Charged w",
+    "proof": "intro hs\nrefine ⟨.publicCharity, by simp [hf.f1], Or.inl ⟨hs, ?_⟩⟩\nrw [hf.f3, hf.f4]\nomega"
+   }
   },
   {
    "id": "2019두56418-3",

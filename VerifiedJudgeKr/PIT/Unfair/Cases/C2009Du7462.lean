@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : IncomeCovered w ∧ TypeMet w := by
-  exact ⟨by simp [IncomeCovered, hf.f1, hf.f3, Before, hf.f2], by simp [TypeMet, hf.f4, hf.f5]⟩
+  exact ⟨by simp [IncomeCovered, hf.f1, hf.f3, Before, hf.f2], by simp [TypeMet, hf.f1, hf.f4, hf.f5]⟩
 
 #assert_no_extra_axioms partial_holding
 

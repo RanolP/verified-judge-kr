@@ -4,6 +4,8 @@ import VerifiedJudgeKr.LocalTax.Metro.Rules
 # 대법원 2013-02-15 선고 2012두6407 (등록세등부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2013-02-15_2012두6407.md` (sha256 `0610f3df64265723…`).
+원심: 서울고등법원 2012-01-31 선고 2011누12025, precedent-kr `세무/하급심/서울고등법원_2012-01-31_2011누12025.md` (sha256 `45e494927881014d…`).
+제1심: 수원지방법원 2011-02-17 선고 2010구합11857, precedent-kr `세무/하급심/수원지방법원_2011-02-17_2010구합11857.md` (sha256 `e1a4a6e8b6e877e8…`).
 문장 대장: `docs/metro13/ledger/2012두6407.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -92,7 +94,7 @@ namespace I3
 법원의 결론: 중과하지 않는다
 [s19] 원문: "그 전체가 구 지방세법 제138조 제1항에 의한 등록세 중과세 대상에서 제외되지만"
 
-**미증명** (no_facts): 주거 부분 지분이 중과에서 빠진다는 것은 판매시설 부지 지분만 중과 대상이 된다는 판시(s19)의 전제로만 나온다. 원고가 등록된 주택건설사업자라는 문장, 주거 부분을 주택건설에 직접 사용(3년 이내 착공)했다는 인정사실·판단 문장이 판결문에 없다(착공일은 환송 후 심리 대상이다. s25). 그래서 exemptIndustry·directUse를 판단 전제로도 받을 수 없고 ExemptUse·Excepted를 끌어낼 수 없다.
+**미증명** (no_facts): 하급심(b12)으로 원고가 등록 주택건설사업자라는 것(exemptIndustry)은 채웠다. 주거 부분을 그 업종에 직접 사용(취득 후 3년 이내 착공)했다는 요건은 착공일이 환송 후 심리 대상(s25)이어서 directUse를 받지 않았다. 또 Excepted w에는 ¬Recaptured가 필요한데 "기한 안에 썼다"를 말할 원자 사실이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
@@ -118,6 +120,12 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "2006. 6. 15.부터 2007. 7. 12.까지 이 사건 각 토지를 취득하여 소유권이전등기를 마친 사실" -/
   f10 : ∃ d, w.regDate = some d ∧ 20060615 ≤ d ∧ d ≤ 20070712
 
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [제1심 수원지방법원 2011-02-17 선고 2010구합11857 · b12] 원문: "국토해양부에 등록된 주택건설사업을 영위하는 과정에서"
+  상급심에서 파기·배척되지 않음: 처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다. -/
+  a1 : w.exemptIndustry
+
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
@@ -126,10 +134,12 @@ def model : World :=
     eventDate := some 20060321
     eventPlace := some .seoul
     acqDate := some 20060615
-    regDate := some 20060615 }
+    regDate := some 20060615
+    exemptIndustry := True }
 
-theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, Or.inl rfl, ⟨20060615, rfl, by decide, by decide⟩, ⟨20060615, rfl, by decide, by decide⟩⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, Or.inl rfl, ⟨20060615, rfl, by decide, by decide⟩, ⟨20060615, rfl, by decide, by decide⟩⟩, ⟨?_⟩⟩
+  exact trivial
 
 #assert_no_extra_axioms consistent
 

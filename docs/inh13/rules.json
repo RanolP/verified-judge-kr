@@ -9,6 +9,7 @@
  "goals": {
   "lawful": [
    "GiftAdded w",
+   "GiftAdded w ∧ AddedValue w 469200000",
    "Presumed w",
    "¬ Deductible w"
   ],

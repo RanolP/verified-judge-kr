@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(신고)이 삼은 과세표준이 적법하다
 [s11] 원문: "같은 취지의 원심판결은 정당하고"
 
-**미증명** (no_facts): 이 사건 매매계약서에 의하여 사실상의 취득가액이 입증된다(deedProves)는 법원의 판단 구절이 없다(s9는 '입증되면'이라는 일반론뿐이다). 제6항 증서 사유의 나머지 요건(법 버전, 계약서, 제6항 소정의 증서)과 처분이 삼은 가액의 종류만 부분 증명했다.
+**미증명** (no_facts): 구 시행령 제82조의2 제2항 제3호의 '기타증서'는 국가·지방자치단체에 제출된 매매계약서 또는 법인이 서명날인한 계약서인데, 이 판결에는 이 사건 매매계약서가 제출되었거나 법인이 서명날인했다는 사실 문장이 없다(s10은 제출 시기를 한정하지 않는다는 일반론이다). 계약서에 의하여 사실상의 취득가액이 입증된다(deedProves)는 판단 구절도 없다(s9는 '입증되면'이라는 일반론뿐이다). 법 버전, 계약서, 처분이 삼은 가액의 종류만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,14 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "매매계약서에 의하여 과세된 이 사건" -/
   f3 : w.basis = some .actual
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "법 제111조 제6항 소정의 기타 증서에 해당하는 매매계약서" -/
-  a1 : w.oldDecreeDoc
-
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : OldRegime w ∧ w.basis = some .actual ∧ lawOn w 4028 19890101 ∧ lawOff w 4995 19960101 ∧ w.deed = some .contract ∧ w.oldDecreeDoc := by
-  exact ⟨by simp [OldRegime, lawOff, hf.f1], hf.f3, by simp [lawOn, hf.f1], by simp [lawOff, hf.f1], hf.f2, ha.a1⟩
+theorem partial_holding (w : World) (hf : Findings w) : OldRegime w ∧ w.basis = some .actual ∧ lawOn w 4028 19890101 ∧ lawOff w 4995 19960101 ∧ w.deed = some .contract := by
+  exact ⟨by simp [OldRegime, lawOff, hf.f1], hf.f3, by simp [lawOn, hf.f1], by simp [lawOff, hf.f1], hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -50,11 +45,10 @@ def model : World :=
   { World.base with
     lawBefore := some 4995
     deed := some .contract
-    basis := some .actual
-    oldDecreeDoc := True }
+    basis := some .actual }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

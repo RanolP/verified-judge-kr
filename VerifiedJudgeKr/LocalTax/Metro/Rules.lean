@@ -140,8 +140,10 @@ structure World where
   -- 본점·주사무소용 건축물을 신축 또는 증축하는 경우의 취득이다(그 부속토지 포함. 기존 건축물의 승계취득이면 some false).
   newBuild : Option Bool
   -- 중과 제외 업종의 직접 사용 기한
-  -- 등록된 주택건설사업자가 주택건설용으로 취득했다(기한 3년).
+  -- 그 업종이 등록된 주택건설사업이다(그 사업에 쓰려고 취득했다. 기한 3년).
   housing : Bool
+  -- 그 부동산이 주택단지의 복리시설인데 주택건설 관련 법규가 필수시설로 규정한 것이 아니다.
+  optionalWelfare : Bool
   -- 법원이 그날까지 그 부동산을 사용하지 않았다(주택건설은 착공하지 않았다)고 인정한 날.
   -- 어떤 사용이 "직접 사용"에 해당하는지를 따져야 하는 경우에는 여기에 넣지 않고 `NotUsedInTime`을 판단 전제로 받는다.
   unusedUntil : Option Date
@@ -411,16 +413,30 @@ def Heavy (w : World) : Prop :=
 
 /-! ## 단서와 제외 -/
 
+/-- [법리] 주택건설사업의 '주택건설용 부동산'에는 주택과 주택단지 필수 복리시설이 들고, 그 밖의 복리시설은
+사업승인을 받아 설치했어도 들지 않는다(97누7899). 그 판결이 해석한 구 시행령(대통령령 제14447호,
+1994. 12. 23. 개정 전) 제101조 제1항 제5호에만 적용한다. 주택건설사업은 대통령령 제11399호(1984. 4. 6.)부터
+그 호에 있다. -/
+def OutsideHousingUse (w : World) : Prop :=
+  ¬ decreeLacks w 11399 ∧ (∀ a, w.acqDate = some a → 19840406 ≤ a) ∧ Off w 14447 19941223 ∧ w.housing = true ∧ w.optionalWelfare = true
+
 /-- 대도시 중과 제외 업종에 직접 사용하는 부동산이다(구 법 제138조 제1항 단서·구 시행령 제101조 제1항,
 법 제13조 제2항 단서·시행령 제26조 제1항). -/
 def ExemptUse (w : World) : Prop := w.exemptIndustry ∧ w.directUse
 
-/-- 등기일(제13조 체계에서는 취득일)부터 기한이 지날 때까지 그 업종에 직접 사용하지 않았다.
+/-- 유예기간의 기산일 `b`. 구 시행령 제101조 제2항은 등기일부터, 시행령 제26조 제3항은 취득일부터 센다.
+[법리] 구 체계에서 부동산등기가 지점 설치보다 앞선 경우에는 직접 사용이 가능하게 되는 지점설치일부터 센다(93누22135). -/
+def GraceStart (w : World) (b : Date) : Prop :=
+  ∃ t, taxDate w = some t ∧
+    ((OldRegime w ∧ w.eventKind = .branch ∧ w.eventDate = some b ∧ t < b) ∨
+     (b = t ∧ ¬ (OldRegime w ∧ w.eventKind = .branch ∧ ∃ e, w.eventDate = some e ∧ t < e)))
+
+/-- 기산일(`GraceStart`)부터 기한이 지날 때까지 그 업종에 직접 사용하지 않았다.
 기한은 1년이고, 주택건설사업은 3년이다(구 시행령 제101조 제2항: 대통령령 제14041호 1994. 1. 1.~, 시행령 제26조 제3항).
 1984. 4. 6.~1993. 12. 31.의 주택건설사업은 "취득 후 3년 이내 착공분"만 업종에 드는 구조여서(대통령령 제11399호)
 이 규칙으로 끌어내지 않는다. -/
 def NotUsedInTime (w : World) : Prop :=
-  ∃ b u, taxDate w = some b ∧ w.unusedUntil = some u ∧
+  ∃ b u, GraceStart w b ∧ w.unusedUntil = some u ∧
     ((w.housing = false ∧ b + 10000 ≤ u) ∨
      (w.housing = true ∧ (NewRegime w ∨ On w 14041 19940101) ∧ b + 30000 ≤ u))
 
@@ -431,7 +447,7 @@ def Recaptured (w : World) : Prop :=
   (NewRegime w ∨ On w 10663 19820101) ∧ NotUsedInTime w ∧ ¬ w.justCause
 
 /-- 중과 제외 업종 단서가 적용된다. -/
-def Exempt (w : World) : Prop := ExemptUse w ∧ ¬ Recaptured w
+def Exempt (w : World) : Prop := ExemptUse w ∧ ¬ Recaptured w ∧ ¬ OutsideHousingUse w
 
 /-- 채권을 보전하거나 행사할 목적의 등기·취득은 범위에서 뺀다(대통령령 제17052호, 2001. 1. 1.~. 시행령 제27조 제3항 괄호).
 [법리] 구 시행령의 괄호는 전입 이후 5년 이내 취득분에도 미친다(2008두15091이 그렇게 읽었다). -/
@@ -540,6 +556,9 @@ theorem not_scope_of_over (w : World) (h : Over5y w) (hv : ¬ Off w 8697 1977092
 theorem not_exemptUse_of_not_direct (w : World) (h : ¬ w.directUse) : ¬ ExemptUse w :=
   fun e => h e.2
 
+theorem not_exempt_of_outside_housing (w : World) (h : OutsideHousingUse w) : ¬ Exempt w :=
+  fun e => e.2.2 h
+
 theorem not_exemptUse_of_not_industry (w : World) (h : ¬ w.exemptIndustry) : ¬ ExemptUse w :=
   fun e => h e.1
 
@@ -567,6 +586,7 @@ def World.base : World where
   dormantGround := none
   newBuild := none
   housing := false
+  optionalWelfare := false
   unusedUntil := none
   mergerDate := none
   ownIncDate := none
