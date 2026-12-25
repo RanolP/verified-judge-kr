@@ -121,6 +121,10 @@ structure Holding where
   bothAdjusted : Bool := false
   /-- 상속받은 주택이면, 상속개시 당시 상속인과 피상속인이 1세대였다. -/
   decedentSameHousehold : Bool := false
+  /-- 제155조 제8항: 부득이한 사유로 취득한 수도권 밖 주택. -/
+  unavoidableHouse : Bool := false
+  /-- 제155조 제6항 제1호의 지정문화재(국가지정유산 등)·등록문화재 주택. -/
+  heritage : Bool := false
   /-- 제155조 장기임대주택(거주주택 특례의 다른 주택)이라고 판결문이 인정했다. -/
   longRental : Bool := false
   deriving Repr, DecidableEq
@@ -462,7 +466,11 @@ def SpecialOk (w : World) (o : Holding) : Prop :=
   (o.how = .inherited ∨ o.how = .rural ∨ o.kind = .memberRight ∨ o.kind = .presale ∨
     -- 장기임대주택과 거주주택(영 제23218호 부칙 제2조: 2011. 10. 14. 이후 양도분, 거주주택 2년 거주).
     -- 임대 요건·횟수 제한 등 나머지는 `specialApplies`.
-    (o.longRental = true ∧ On w 23218 20111014 ∧ Res w 24)) ∧ w.specialApplies o
+    (o.longRental = true ∧ On w 23218 20111014 ∧ Res w 24) ∨
+    -- 지정문화재 주택: 영 제14860호 판에서 확인(부칙 제8조 제1항: 1996. 1. 1. 이후 양도분). 그 전 판은 확인하지 않았다.
+    (o.heritage = true ∧ On w 14860 19960101) ∨
+    -- 부득이한 사유의 수도권 밖 주택: 영 제21138호 신설(부칙 제2조: 2008. 11. 28. 이후 양도분). 해소 후 3년 등은 `specialApplies`.
+    (o.unavoidableHouse = true ∧ On w 21138 20081128)) ∧ w.specialApplies o
 
 /-- 양도일 현재 1주택이거나, 특례로 1주택으로 본다.
 조합원입주권 양도에는 "양도일 현재 다른 주택이 없는 경우"(구 제155조 제16항)와
