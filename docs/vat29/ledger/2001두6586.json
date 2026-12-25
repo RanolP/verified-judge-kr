@@ -136,9 +136,17 @@
      "prop": "w.settlementDiscount = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "그 할인액에 상당하는 재화가치의 일부를 원고가 면세사업인 이동전화사업을 위하여 직접 사용·소비하였다고 할 수 없다",
+     "prop": "¬ w.selfUsedDiscountedGoods",
+     "note": "원심 판단. 대법원이 s13에서 수긍했다."
+    }
+   ],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4] <;> omega",
+   "proof": "simp [Included, DiscountExcluded, hf.f1, hf.f2, hf.f3, hf.f4, ha.a1]",
    "goal": "¬ Included w",
    "model": "item := .deductedUnderTerms\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true\nsettlementDiscount := some false",
    "same_case_doctrine": [
