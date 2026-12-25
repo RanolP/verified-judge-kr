@@ -169,7 +169,7 @@ structure World where
   /-- [평가] 다른 법인 주식의 지급이자 손금불산입(구 법 제18조의3, 조세특례제한법 제135조)이 그 사업연도에 적용된다.
   사업연도로 정해지지 않을 때만 쓴다. -/
   shareRuleApplies : Prop
-  /-- [평가] 의무보유 최소면적의 제외(구 규칙 제18조 제4항 제14호)가 그 사업연도에 적용된다. 사업연도를 모를 때만 쓴다. -/
+  /-- [평가] 의무보유 최소면적의 제외(구 규칙 제18조 제4항 제14호, 1997. 12. 31. 개정부터 제5항 제14호)가 그 사업연도에 적용된다. 사업연도를 모를 때만 쓴다. -/
   mandatoryRuleApplies : Prop
   /-- [평가] 사용 금지·제한이 취득 당시의 사용 목적을 실제로 막았다. -/
   blocksPurpose : Prop
@@ -301,7 +301,7 @@ def NotYetAcquired (w : World) : Prop :=
 def JustifiedExcuse (w : World) : Prop :=
   w.ground = .unused ∧ w.justified ∧ ∃ y, w.fiscalYear = some y ∧ 1994 ≤ y
 
-/-- 법령에 따라 의무적으로 보유하는 최소 면적 안의 부동산(구 규칙 제18조 제4항 제14호). 1999 사업연도부터의 규칙
+/-- 법령에 따라 의무적으로 보유하는 최소 면적 안의 부동산(구 규칙 제18조 제4항 제14호, 1997. 12. 31. 개정부터 제5항 제14호). 1999 사업연도부터의 규칙
 제26조 제5항에는 이 제외가 없다(정당한 사유는 `JustifiedExcuse`가 따로 본다). -/
 def MandatoryArea (w : World) : Prop :=
   w.noMinimumAreaRule = false ∧ w.mandatoryHolding ∧ (OldRules w ∨ (EraOpen w 1998 ∧ w.mandatoryRuleApplies))

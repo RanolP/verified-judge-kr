@@ -58,7 +58,10 @@
   "mandatoryHolding",
   "otherListedMet",
   "demolitionForeseen",
-  "demolitionPeriodMet"
+  "demolitionPeriodMet",
+  "listedRuleApplies",
+  "shareRuleApplies",
+  "mandatoryRuleApplies"
  ],
  "rule_predicates": [
   "LendingLike",
@@ -80,7 +83,11 @@
   "NotYetAcquired",
   "NoClaim",
   "FreeShareExcluded",
-  "DemolitionExempt"
+  "DemolitionExempt",
+  "ListedRule",
+  "ShareRule",
+  "OldRules",
+  "EraOpen"
  ],
  "doctrines": {
   "quasi_loan": {
