@@ -152,7 +152,24 @@ exit 1
 exit 0
 ```
 
-고친 뒤, 같은 R3은 `LandCharge`가 없어 실패한다(`exit 1`). 이름 때문만이 아닌지 보려고 `LandCharge`→`LandItem`으로만 바꾼 R3:
+고친 뒤 (같은 R3, `LandCharge`라는 이름이 없어져 실패):
+
+```
+R3.lean:9:16: error: function expected at
+  LandCharge
+term has type
+  ?m.141
+R3.lean:10:11: error: function expected at
+  LandCharge
+term has type
+  x✝
+R3.lean:10:30: error: invalid argument, variable is not a proposition or let-declaration
+R3.lean:10:30: error: simp made no progress
+'VJK.PIT.CapitalAsset.c97nu17674_taxable' depends on axioms: [sorryAx]
+exit 1
+```
+
+이름 때문만이 아닌지 보려고 `LandCharge`→`LandItem`으로만 바꾼 R3:
 
 ```
 R3b.lean:11:9: error: application type mismatch
