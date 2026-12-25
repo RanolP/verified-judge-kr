@@ -6,8 +6,9 @@
 
 - 증명 80 → 80. 내린 증명 없음.
 - 판정: 유지 8, 유지·표시 36, 유지·애매 36. 표시·애매는 상태를 두고 레포 주인이 정할 것이다.
-- 규칙(`Rules.lean`, `rules.json`)은 고친 것이 없다. 반대 결론 1건(2013두12645)을 재현했으나 설계 결정이 필요해 남겼다.
-- 대장은 두 건을 고쳤다. 2017두63887-1 a1의 근거 문장(s25→s16), 95누5301-2 `appraisals = []`(findings→assessments).
+- 반대 결론 2건을 재현했다. 하나는 규칙을 고쳤고(`AppraisalAllowed`의 비상장주식), 하나(2013두12645, 단서 겹침)는 설계 결정이 필요해 남겼다.
+- 규칙은 `Rules.lean`의 `AppraisalAllowed` 한 곳을 고쳤다. `rules.json`은 고치지 않았다.
+- 대장은 2017두63887-1 a1의 근거 문장(s25→s16), 95누5301-2 `appraisals = []`(findings→assessments), 97누195-1(평가 전제 `Market w 1412` 추가와 증명), 2004두6211-2·2006두8648-2 부분 증명(거래 시점을 밝히는 증명 줄)을 고쳤다.
 
 ## 검토 범위
 
@@ -47,7 +48,109 @@ $ lake env lean <임시 폴더>/Opp12645.lean
 exit=0
 ```
 
-규칙을 고치지 않았으므로 고친 뒤의 출력은 없다.
+이 반대 결론에 대해서는 규칙을 고치지 않았으므로 고친 뒤의 출력은 없다(아래 1항).
+
+### 규칙을 고친 것: 비상장주식 감정가액 (`AppraisalAllowed`)
+
+고치기 전 규칙은 시기와 상관없이 비상장주식의 감정가액을 뺐다. 거래가액과 같은 감정가액이 있어도 보충적 평가액만으로 `Denied`가 증명됐다.
+
+- 법령(legalize-kr `kr/법인세법/시행령.md`): 비상장주식을 감정가액에서 빼는 문구는 1998. 12. 31. 전부개정(제15970호) 제89조 제2항 제1호에 있다. 부칙 제4조 제1항은 제87조~제89조를 "이 영 시행후 최초로 거래하는 분부터" 적용한다. 1988. 5. 31. 당시 판(1987. 12. 31. 일부개정)의 제46조·제47조에서는 시가 산정 방법 규정을 보지 못했고 "감정가액" 문구가 없다.
+- 판례: 95누5301 s27은 1988년 비상장주식 양도에서 감정가격 자료가 없음을 시가 불분명의 이유로 든다.
+- 수정: `.unlistedShare => False` → `.unlistedShare => OldDecree w`.
+
+```lean
+import VerifiedJudgeKr.CIT52.Rules
+open VJK.CIT52
+
+/-- 1999년 전(제14080호 개정 전 판) 비상장주식 양도. 거래가액 10,000원과 같은 감정가액이 있고, 보충적 평가액만 더 높다. -/
+def w : World :=
+  { World.base with
+    decreeBefore := some 14080, form := .transfer, asset := .unlistedShare, price := 10000, qty := 590000,
+    appraisals := [10000], supplementary := some 20000, supplementaryLawful := True,
+    tiesFromTaxpayer := [.officerOrEmployee] }
+
+theorem opposite : Denied w := by
+  refine ⟨Or.inl ⟨.officerOrEmployee, by simp [w], trivial⟩, ?_, by simp [w, World.base]⟩
+  show Below w
+  refine ⟨20000, .supplementary 20000 ?_ (Or.inr (by simp [AppraisalAllowed, w])) rfl trivial, by simp [w], ?_⟩
+  · intro c h; simp [ComparableOk, w, World.base] at h
+  · exact Or.inr (Or.inr (Or.inl (by simp [w])))
+#print axioms opposite
+```
+
+```
+고치기 전(7bccabcc의 Rules.lean, `import OldRules`)
+'opposite' depends on axioms: [propext]
+exit=0
+고친 뒤(같은 코드)
+error: unsolved goals
+⊢ ¬OldDecree …
+exit=1
+```
+
+고친 뒤에는 같은 세계에서 `¬ Denied`가 증명된다(위 파일의 `opposite`를 빼고 아래를 붙임).
+
+```lean
+/-- 고친 규칙에서는 같은 세계에서 부인이 막힌다. -/
+theorem blocked : ¬ Denied w := by
+  apply not_denied_of_not_type
+  show ¬ Below w
+  rintro ⟨m, hm, hlt, -⟩
+  have old : OldDecree w := by simp [OldDecree, w]
+  cases hm with
+  | comparable c hc => simp [ComparableOk, w, World.base] at hc
+  | listedClose _ h _ _ => simp [w] at h
+  | listedCloseControl _ h _ _ _ _ _ => simp [w] at h
+  | appraisal _ _ _ h => simp [w] at h; subst h; simp [w] at hlt
+  | appraisalAvg _ _ _ _ h _ _ _ => simp [w] at h
+  | supplementary _ _ h _ _ =>
+    rcases h with h | h
+    · simp [w] at h
+    · exact h (by simpa [AppraisalAllowed, w] using old)
+  | rate _ h _ => simp [w] at h
+#print axioms blocked
+```
+
+```
+'blocked' depends on axioms: [propext]
+exit=0
+```
+
+이 수정으로 3개 파일이 컴파일되지 않았다. 2004두6211-2(1999. 7. 13. 거래)와 2006두8648-2 부분 증명(1999. 6. 5.)은 새 영 적용이라는 것을 증명에 밝혔다. 97누195-1(1991년)은 감정가액의 유무가 판결문에 없고 다툰 흔적도 없어, 원심이 "1주당 금 1,412원을 기준으로 저가양도 여부를 가려야" 한다고 하고 대법원이 수긍한 판단을 평가 전제 `Market w 1412`로 받았다. 95누5301-2는 a3(`appraisals = []`)가 고친 뒤에야 증명에 필요한 전제가 됐다.
+
+### 대장 수정 전후 시험: 2017두63887-1, 95누5301-2
+
+법원은 둘 다 부인하지 않았다. 인정사실만 두고 법원 판단 전제를 빼면 수정 전후 모두 `Denied`가 증명된다. 두 증명의 결론은 사실이 아니라 판단 전제에 기대고 있다. 판단 전제를 모두 두면 `holding`이 `¬ Denied`를 증명하므로 반대는 나오지 않는다.
+
+2017두63887-1 (판결 파일의 `end VJK…` 뒤에 `open VJK.CIT52 VJK.CIT52.Cases.C2017Du63887.I1`과 함께 붙임. 수정 전은 7bccabcc의 판결 파일)
+
+```lean
+/-- 인정사실만 두고 법원 판단 전제는 뺀다. 법원은 부인하지 않았다. -/
+def w : World := { model with rational := False, form := .other, benefitConferred := True, tiesFromTaxpayer := [.officerOrEmployee] }
+theorem opposite : Findings w ∧ Denied w :=
+  ⟨⟨rfl, rfl⟩, Or.inl ⟨.officerOrEmployee, by simp [w], trivial⟩, by simp [TypeMet, w], by simp [w]⟩
+#print axioms opposite
+```
+
+95누5301-2 (같은 방식, `…C95Nu5301.I2`. 수정 전 코드는 `Findings`의 f7 때문에 `refine`의 `rfl`이 하나 더 많다)
+
+```lean
+/-- 인정사실만 두고 법원 판단 전제는 뺀다(20,000원 거래실례가 있다고 둔다). 법원은 부인하지 않았다. -/
+def w : World := { model with comparables := [{ amount := 20000, unrelated := true }], comparableFit := fun _ => True }
+theorem opposite : Findings w ∧ Denied w := by
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨9999, rfl, by decide⟩⟩, Or.inl ⟨.officerOrEmployee, by simp [w, model], trivial⟩, ?_, by simp [w, model, World.base]⟩
+  show Below w
+  refine ⟨20000, .comparable { amount := 20000, unrelated := true } ⟨by simp [w], rfl, trivial⟩,
+    by simp [w, model], Or.inr (Or.inr (Or.inl (by simp [w, model])))⟩
+#print axioms opposite
+```
+
+```
+2017두63887-1 수정 전  'opposite' depends on axioms: [propext]  exit=0
+2017두63887-1 수정 후  'opposite' depends on axioms: [propext]  exit=0
+95누5301-2   수정 전  'opposite' depends on axioms: [propext]  exit=0
+95누5301-2   수정 후  'opposite' depends on axioms: [propext]  exit=0
+```
 
 ### 따로 Lean 시험을 하지 않은 것
 
@@ -115,7 +218,7 @@ exit=0
 | 2004누2804-1 | `Denied` | 예 | 하급심 파일 없음 | 유지·표시 | 다툰 시가 불분명(¬ComparableOk)을 법원 평가로 채움 |
 | 2004두3724-2 | `¬ Denied` | 예 | 하급심 파일 없음 | 유지·애매 | 합리성 판단이 '…라고 볼 수 없다/보기 어렵다' 꼴(¬¬rational 등) |
 | 2004두5904-1 | `Denied` | 예 | 하급심 파일 없음 | 유지·표시 | 다툰 거래 형식(.lending)과 Below를 법원 평가로 채움 |
-| 2004두6211-2 | `Denied` | 예 | 예 (2개) | 유지·표시 | 다툰 보충적 평가의 적법과 거래실례 부재를 법원 평가로 채움 |
+| 2004두6211-2 | `Denied` | 예 | 예 (2개) | 유지·표시 | 다툰 보충적 평가의 적법과 거래실례 부재를 법원 평가로 채움. 1999. 7. 13. 거래라 감정가액 규칙 수정 뒤에도 새 영 적용 |
 | 2004두7993-1 | `¬ Denied` | 예 | 예 (1개) | 유지·애매 | 사택 단서를 다퉜으나 법원은 합리성으로 결론냄. rational만으로 ¬Denied |
 | 2005두10545-1 | `¬ Denied` | 예 | 하급심 파일 없음 | 유지·애매 | 합리성 판단이 '…라고 볼 수 없다/보기 어렵다' 꼴(¬¬rational 등) |
 | 2005두14257-3 | `¬ Denied` | 예 | 예 (1개) | 유지·애매 | 합리성 판단이 '…라고 볼 수 없다/보기 어렵다' 꼴(¬¬rational 등) |
@@ -174,5 +277,5 @@ exit=0
 | 95누8751-1 | `¬ Denied` | 예 | 하급심 파일 없음 | 유지·애매 | 감정가액 8억 4,150만 원이 거래가액 7억 원보다 커 ¬Denied가 합리성 판단에만 기댐 |
 | 96누9966-1 | `¬ Denied` | 예 | 하급심 파일 없음 | 유지 | 합리성을 적극 인정 |
 | 97누19229-1 | `Denied` | 예 | 하급심 파일 없음 | 유지·표시 | Above를 평가로 채움. 다툰 시가 산정(이익분할)은 Market 생성자에 없음 |
-| 97누195-1 | `¬ Denied` | 예 | 하급심 파일 없음 | 유지·표시 | 다툰 시가 불분명(¬ComparableOk)을 법원 평가로 채움 |
+| 97누195-1 | `¬ Denied` | 예 | 하급심 파일 없음 | 유지·표시 | 다툰 시가 불분명(¬ComparableOk)을 법원 평가로 채움. 감정가액 규칙을 고친 뒤 원심·대법원의 보충적 평가 기준 판단(Market w 1412)을 평가 전제로 더함 |
 | 99두10131-2 | `¬ Denied` | 예 | 하급심 파일 없음 | 유지·애매 | '할 수 없고/볼 수도 없어' |
