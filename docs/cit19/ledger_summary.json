@@ -33,7 +33,7 @@
   },
   "holdout": {
    "issues": 20,
-   "sentences_used": 36,
+   "sentences_used": 37,
    "lower_court_premises": 0,
    "proved": 11,
    "assessments": 3,

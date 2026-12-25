@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : WrongPeriod w ∧ ¬ ProvisoExcused w := by
   refine ⟨Or.inl hf.f1, ?_⟩
-  simp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1]
+  simp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

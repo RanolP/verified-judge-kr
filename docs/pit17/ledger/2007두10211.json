@@ -146,14 +146,21 @@
      "prop": "w.bonusBeforeLandClause = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "그 취득 당시에 의제배당의 대상에서 제외되었으므로",
+     "prop": "w.bonusExcludedThen"
+    }
+   ],
    "doctrines_used": [
     "land_clause"
    ],
    "status": "proved",
    "goal": "BonusExcluded w",
-   "proof": "exact Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)",
-   "model": "bonusSource := some .landRevaluation\nbonusBeforeLandClause := true",
+   "proof": "exact Or.inr (Or.inr ⟨hf.f1, hf.f2, ha.a1⟩)",
+   "model": "bonusSource := some .landRevaluation\nbonusBeforeLandClause := true\nbonusExcludedThen := True",
    "same_case_doctrine": [
     "land_clause"
    ]
