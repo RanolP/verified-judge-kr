@@ -57,7 +57,8 @@
   "overcrowded",
   "oldLawUntimed",
   "againstWill",
-  "denialBarred"
+  "denialBarred",
+  "buyerReliedOnDemand"
  ],
  "rule_predicates": [
   "Housing",
@@ -112,7 +113,8 @@
   "RegNotice",
   "Noticed",
   "MovedAgainstWill",
-  "AltPerfected"
+  "AltPerfected",
+  "DemandEstoppel"
  ],
  "doctrines": {
   "next_day_midnight": {
@@ -196,6 +198,13 @@
    "sources": [
     "2014다218030",
     "2015다14136"
+   ]
+  },
+  "demand_estoppel": {
+   "text": "배당요구를 믿고 매수한 경매 매수인에게 뒤에 대항력을 주장하는 것은 금반언·신의칙에 어긋나 허용되지 않는다",
+   "sources": [
+    "2000다24078",
+    "2016다248431"
    ]
   }
  },

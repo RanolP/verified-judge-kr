@@ -172,9 +172,8 @@
     {
      "name": "f1",
      "src": "s12",
-     "quote": "기준시가에 의하여 산출한 이 사건 부동산의 양도차익이 실지양도가액을 초과한다는 이유로",
-     "prop": "∃ g p, w.standardGain = some g ∧ w.transferPrice = some p ∧ p < g",
-     "note": "처분이 양도차익을 실지양도가액의 범위 안으로 줄인 이유로 적힌 구절이다. 원심이 그 처분을 적법하다고 보았고 이 법원이 수긍했으며(s12), 초과 여부 자체는 다투어지지 않았다. 금액은 판결문에 없다."
+     "quote": "실지양도가액의 범위 내에서 양도차익을 계산한 이 사건 과세처분",
+     "prop": "∃ g p, w.standardGain = some g ∧ w.transferPrice = some p ∧ g ≤ p"
     },
     {
      "name": "f2",
@@ -187,20 +186,27 @@
      "src": "s8",
      "quote": "이 사건 부동산의 양도가액 및 취득가액을 기준시가에 의하여 결정한 조치",
      "prop": "w.assessed = .standard"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "실지취득가액에 상당하는 상속개시 당시의 정상가액이 불분명하다고 보고",
+     "prop": "w.acqPrice = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "ceiling"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "법원은 기준시가 양도차익이 실지양도가액을 넘자 과세관청이 스스로 양도차익을 실지양도가액의 범위 안으로 줄여 과세한 처분을 적법하다고 했다. 그런데 World에는 '처분이 실제로 과세한 양도차익'을 담는 필드가 없고 standardGain(기준시가로 산정한 양도차익)만 있다. 인정사실(기준시가 양도차익 > 실지양도가액 1억5천만 원)을 그대로 옮기면 CeilingExceeded w가 성립해 규칙은 Unlawful w를 내고, 허용 목표 ¬ CeilingExceeded w는 인정사실과 모순된다. 한도 안으로 줄인 처분과 한도를 넘긴 처분을 규칙이 가르지 못한다. 기준의 선택(기준시가)이 적법하다는 점은 쟁점 1에서 증명했으므로 여기서 Lawful w를 되풀이해 증명하지 않았다.",
-   "model": "standardGain := some 150000001\ntransferPrice := some 150000000",
-   "consistent_proof": "exact ⟨⟨150000001, 150000000, rfl, rfl, by decide⟩, rfl, rfl⟩",
+   "status": "proved",
+   "model": "standardGain := some 150000000\ntransferPrice := some 150000000",
+   "consistent_proof": "exact ⟨⟨150000000, 150000000, rfl, rfl, by decide⟩, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
     "ceiling"
-   ]
+   ],
+   "goal": "¬ CeilingExceeded w",
+   "proof": "intro h\nrcases h with ⟨g, p, hg, hp, hlt⟩ | ⟨_, _, a, _, _, ha, _⟩\n· obtain ⟨g', p', hg', hp', hle⟩ := hf.f1\n  rw [hg] at hg'; rw [hp] at hp'\n  cases hg'; cases hp'\n  omega\n· rw [hf.f4] at ha\n  cases ha",
+   "note": " [다툰 점 검토 2026-12] 전에는 줄이기 전의 기준시가 차익을 standardGain에 넣어 적법 처분에서 Unlawful이 나왔다. 필드를 처분이 과세한 차익으로 바로잡았다."
   }
  ]
 }

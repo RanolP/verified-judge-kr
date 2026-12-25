@@ -191,6 +191,9 @@ structure World where
   oldLawUntimed : Prop
   -- [평가] 주민등록이 임차인의 의사에 의하지 않고, 임차인에게 책임을 물을 사유도 없이 옮겨졌다(2000다37012).
   againstWill : Prop
+  -- [평가] 임차인이 경매절차의 권리신고·배당요구로 매수인에게 보증금을 인수하지 않는다는 믿음을 주고,
+  -- 매각 뒤에 이와 어긋나게 대항력을 주장한다(입장 변경을 정당화할 특별한 사정이 없다).
+  buyerReliedOnDemand : Prop
   -- [평가] 상대방이 대항력이 없다고 주장하는 것이 신의칙에 어긋나거나 상대방에게 그 흠을 주장할 보호가치가 없다
   -- (민법 제2조. 99다59306, 89다카18648은 임차인이 있음을 알았다는 사정만으로는 아니라고 했다).
   denialBarred : Prop
@@ -223,6 +226,7 @@ def World.base : World where
   smallInGap := False
   oldLawUntimed := False
   againstWill := False
+  buyerReliedOnDemand := False
   denialBarred := False
 
 /-! ## 적용 범위: 법 제2조 -/
@@ -301,9 +305,13 @@ def NoNoticeBefore (w : World) (r : Nat) : Prop := ∀ d : Nat, d < r → ¬ w.r
 def OppLost (w : World) : Prop :=
   ∃ l r : Nat, w.lostDate = some l ∧ w.rivalDate = some r ∧ l < r
 
+/-- [법리] 배당요구를 믿고 매수한 경매 매수인에게 뒤에 대항력을 주장하는 것은 금반언·신의칙(민법 제2조)에
+어긋나 허용되지 않는다(2000다24078, 2016다248431). -/
+def DemandEstoppel (w : World) : Prop := w.rival = .auctionBuyer ∧ w.buyerReliedOnDemand
+
 /-- 대항력을 막는 사유가 있다. -/
 def OppDefeated (w : World) : Prop :=
-  Sham w ∨ NoTitle w ∨ (∃ r : Nat, refDate w = some r ∧ NoNoticeBefore w r) ∨ OppLost w
+  Sham w ∨ NoTitle w ∨ (∃ r : Nat, refDate w = some r ∧ NoNoticeBefore w r) ∨ OppLost w ∨ DemandEstoppel w
 
 /-! ## 확정일자 우선변제권: 법 제3조의2 제2항 (법률 제4188호 1989. 12. 30. 신설 당시 제1항, 제5641호부터 제2항) -/
 
