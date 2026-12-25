@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f7 : w.date = some 19990331
 
 theorem holding (w : World) (hf : Findings w) : DeemedDividend w := by
-  exact .treasury .revaluation hf.f1 hf.f2 hf.f3 hf.f4 (Or.inr rfl) (Or.inl ⟨_, _, hf.f5, hf.f6, by decide⟩) (Or.inl ⟨_, hf.f7, by decide⟩)
+  exact .treasury .revaluation hf.f1 hf.f2 hf.f3 hf.f4 (Or.inr (Or.inl rfl)) (Or.inl ⟨_, _, hf.f5, hf.f6, by decide⟩) (Or.inl ⟨_, hf.f7, by decide⟩)
 
 #assert_no_extra_axioms holding
 

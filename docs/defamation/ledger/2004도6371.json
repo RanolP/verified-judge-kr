@@ -542,7 +542,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "게시의 공개 범위, 사실 적시·저하 내용·특정, 공공의 이익이 아니라는 판단을 말하는 구절이 없다.",
+   "unproved_reason": "정보통신망 게시 글에 의한 사실 적시, 피해자(공소외 2 주식회사 등)의 명예 훼손, 고의와 비방 목적을 인정한 원심 판단은 수긍되었다(s46~s48). 남는 것은 게시의 공개 범위를 말하는 구절과 공공의 이익이 아니라는 명시 판단이다.",
    "model": "medium := some .internet\nintent := True\nslanderPurpose := True\nsocialNormOk := False",
    "same_case_doctrine": []
   }

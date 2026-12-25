@@ -179,6 +179,12 @@
      "quote": "승용차를 노상주차장의 주차구획선 내에서 약 1m 정도 전·후진을 한",
      "prop": "w.place = some .streetParking",
      "note": "원심 인정사실이고 같은 문장에서 '원심의 위와 같은 인정과 판단은 정당하고'로 수긍했다. 주차구획선 안에서만 움직였으므로 차 전부가 노상주차장 안에 있었다. s11도 '도로 노면에 설치되어 있는 이 사건 노상주차장 위를'이라고 적었다."
+    },
+    {
+     "name": "f6",
+     "src": "m8",
+     "quote": "도로교통법 제41조",
+     "prop": "w.citesArt41 = true"
     }
    ],
    "assessments": [],
@@ -187,8 +193,8 @@
     "partly_on_road"
    ],
    "status": "proved",
-   "proof": "refine not_drunk_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f5]",
-   "model": "vehicle := some .automobile\noperation := some .drove\nplace := some .streetParking",
+   "proof": "refine not_drunk_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f6, hf.f5]",
+   "model": "vehicle := some .automobile\noperation := some .drove\nplace := some .streetParking\ncitesArt41 := true",
    "note": "판결문은 '술에 취한 상태에서'라고만 적고 농도를 적지 않았다. bac는 옮기지 않았다.",
    "same_case_doctrine": []
   },
@@ -242,6 +248,12 @@
      "quote": "경찰공무원의 음주측정 요구에 운전한 사실이 없다는 이유로 불응한 사실",
      "prop": "w.response = some .refused",
      "note": "측정 방법(호흡측정기인지)은 적혀 있지 않아 request는 옮기지 않았다."
+    },
+    {
+     "name": "f7",
+     "src": "m8",
+     "quote": "도로교통법 제41조",
+     "prop": "w.citesArt41 = true"
     }
    ],
    "assessments": [
@@ -258,8 +270,8 @@
     "partly_on_road"
    ],
    "status": "proved",
-   "proof": "refine not_refusal_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f5]",
-   "model": "vehicle := some .automobile\noperation := some .drove\nplace := some .streetParking\nresponse := some .refused",
+   "proof": "refine not_refusal_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f7, hf.f5]",
+   "model": "vehicle := some .automobile\noperation := some .drove\nplace := some .streetParking\nresponse := some .refused\ncitesArt41 := true",
    "note": "법원이 든 이유는 측정 사유(교통안전과 위험방지의 필요)가 없다는 것(a1)이다. 그 길(¬ RequestGround w)은 닫히지 않는다: 행위일·구법 표기·적용 벌칙 조문이 판결문에 없어 SuspicionGround w를 부정할 수 없고, 상당한 이유(suspicion)에 관한 판단 구절도 없다. 증명은 같은 문장의 인정사실(주차구획선 안에서만 전·후진)에서 장소 요건(¬ PlaceOk w)이 빠진다는 다른 길로 했다. a1은 증명에 쓰이지 않았다. 검토가 필요하다.",
    "same_case_doctrine": []
   }

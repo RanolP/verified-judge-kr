@@ -165,7 +165,7 @@
    "doctrines_used": [],
    "status": "proved",
    "goal": "DeemedDividend w",
-   "proof": "exact .treasury .revaluation hf.f1 hf.f2 hf.f3 hf.f4 (Or.inr rfl) (Or.inl ⟨_, _, hf.f5, hf.f6, by decide⟩) (Or.inl ⟨_, hf.f7, by decide⟩)",
+   "proof": "exact .treasury .revaluation hf.f1 hf.f2 hf.f3 hf.f4 (Or.inr (Or.inl rfl)) (Or.inl ⟨_, _, hf.f5, hf.f6, by decide⟩) (Or.inl ⟨_, hf.f7, by decide⟩)",
    "note": "주식 수는 보통주만 비교했다.",
    "model": "holder := true\nevent := some .capitalization\ntreasuryHeld := true\nsource := some .revaluation\nallotted := some 6612211\nproRata := some 3652926\ndate := some 19990331",
    "same_case_doctrine": []

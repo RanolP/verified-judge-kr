@@ -12,7 +12,10 @@
 
 - 불공제는 `Barred w`(사유 가운데 하나), 공제는 `Excused w`, `¬ PreRegistration w`, `¬ ChainBar w`다.
   공제 쪽 목표는 모두 `weak_goals`다. 예외 하나가 성립해도 다른 불공제 사유가 없다는 말은 아니다.
-- `Barred`는 단서를 보지 않는다. 단서(착오 기재, 같은 과세기간 교부, 선의·무과실)가 다툼인 쟁점은 `Barred`만으로 증명하지 않는다.
+- `Barred`는 착오 기재 단서를 `FalseItem` 안에서만 본다(`¬ MistakeExcused`, 구 시행령 제60조 제2항). 그 사유로 불공제를
+  증명하려면 착오가 아니거나 거래사실이 확인되지 않는다는 전제가 있어야 한다. 그 밖의 단서(같은 과세기간 교부 등)가 다툼인
+  쟁점은 `Barred`만으로 증명하지 않는다. 토지 소유자 조건(`LandCost`)과 교부특례(`WrongPeriod`)를 사유 안에 넣지 않은 것은
+  각각 증명 1건, 4건이 내려가기 때문이다(`docs/unproved_review_vat17_ntc9_vat6_nts22_nts47_defamation.md`).
   소급작성분에 시행령 제60조 제2항 단서가 적용되는지가 다툼이면 목표는 `WrongPeriod w ∧ ¬ ProvisoExcused w`다
   (`barred_review.md`). 세 단서 예외는 과세기간 뒤 작성·교부(`issuedAfterPeriod`)에는 적용되지 않는다.
   교부특례(제54조)는 이 목표가 배척하지 않는다.

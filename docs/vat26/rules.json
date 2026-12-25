@@ -68,7 +68,8 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [
-  "supplyDate"
+  "supplyDate",
+  "serviceStartDate"
  ],
  "evaluative": [
   "customarilyIncidental",
@@ -106,6 +107,8 @@
   "PrimaryOnly",
   "FoodExempt",
   "OccasionalService",
+  "PerformancePayService",
+  "StartDate",
   "BookExempt",
   "PublicOrgExempt",
   "ListedGovAgent",

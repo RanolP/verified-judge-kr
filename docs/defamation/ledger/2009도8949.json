@@ -316,7 +316,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "제보 상대(기자)는 인정되나 적시 사실·명예훼손 내용·특정·고의·위법성조각 배척과 해당 매체가 출판물인지에 관한 구절이 없다.",
+   "unproved_reason": "기자에게 피해자 실명을 거론하며 폭행 상해라는 허위사실을 적시해 비방 목적으로 기사 자료를 제공했고 기사가 공표되었다는 원심 인정은 수긍되었다(s44~s47). 남는 것은 고의·위법성조각 배척의 명시 판단과 해당 매체가 제309조의 출판물인지(게재 형태)를 말하는 구절이다.",
    "model": "toldTo := some .journalist\nslanderPurpose := True\nknewFalse := True",
    "same_case_doctrine": []
   }
