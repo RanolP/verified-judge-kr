@@ -244,6 +244,15 @@ def Era16037 (w : World) : Prop :=
 def Era17371 (w : World) : Prop :=
   byVersion w (fun d => 20201210 ≤ d ∧ d < 20230404) (fun n => 17371 < n ∧ n ≤ 19158) (Unmarked w (fun d => 20201210 ≤ d ∧ d < 20230404))
 
+/-- 법률 제19158호 제148조의2 제1항 시행(2023. 4. 4., 부칙 제1조 단서) 이후다. -/
+def Since19158 (w : World) : Prop :=
+  byVersion w (fun d => 20230404 ≤ d) (fun n => 19158 < n) False
+
+/-- 제19158호 이후 재범 요건: 제44조 제1항 또는 제2항을 위반하여 벌금 이상의 형을 선고받고 그 형이 확정된 날부터
+10년 내의 재위반(부칙 제2조: 시행 전에 확정된 전과에도 적용). 이를 적을 사실 칸이 없어 `opaque`로 두어
+긍정도 부정도 증명되지 않게 한다. -/
+opaque TenYearPrior (w : World) : Prop
+
 /-! ## 운전: 제2조 제26호(구 제2조 제19호·제24호), 제44조 제1항(구 제41조 제1항) -/
 
 /-- 자동차등이다(제44조 제1항, 제2조). 자전거·개인형 이동장치·건설기계·노면전차는 다루지 않는다. -/
@@ -343,15 +352,16 @@ def RefusalExcepted (w : World) : Prop := RequestUnlawful w ∨ Momentary w ∨ 
 * 법률 제16037호·제17371호 제148조의2 제1항: 제44조 제1항 또는 제2항을 2회 이상 위반한 사람(이번 위반을 포함해 센다).
 * [법리] 개정법 시행 전의 위반, 형이 실효되거나 사면된 전과도 포함한다(2012도10269, 2020도7154).
   형의 선고나 유죄 확정판결이 없어도 위반 사실이 인정되면 된다(2018도11378). 소년보호처분을 받은 전력도 포함한다(2018도6870).
-법률 제19158호(2023. 4. 4. 시행) 이후의 "형이 확정된 날부터 10년 내" 요건은 다루지 않는다. -/
+법률 제19158호(2023. 4. 4. 시행) 이후의 "형이 확정된 날부터 10년 내" 요건은 `TenYearPrior`로 미정이다.
+그 시기에는 전과 횟수와 무관하게 `RepeatSubject`가 `TenYearPrior`와 같아진다. -/
 def RepeatSubject (w : World) : Prop :=
   (Era2011 w ∧ ∃ n, w.priorDrunk = some n ∧ 2 ≤ n) ∨
-  ((Era16037 w ∨ Era17371 w) ∧
-    ((∃ n, w.priorDrunk = some n ∧ 1 ≤ n) ∨ (∃ n, w.priorRefusal = some n ∧ 1 ≤ n)))
+  ((Era16037 w ∨ Era17371 w ∨ (Since19158 w ∧ TenYearPrior w)) ∧
+    ((∃ n, w.priorDrunk = some n ∧ 1 ≤ n) ∨ (∃ n, w.priorRefusal = some n ∧ 1 ≤ n) ∨ Since19158 w))
 
-/-- 가중처벌 조항의 요건을 갖췄다. 2011년 판은 다시 제44조 제1항을 위반한 때만, 2019년 판은 제2항 위반도 포함한다. -/
+/-- 가중처벌 조항의 요건을 갖췄다. 2011년 판은 다시 제44조 제1항을 위반한 때만, 2019년 판부터는 제2항 위반도 포함한다. -/
 def Repeat (w : World) : Prop :=
-  RepeatSubject w ∧ (DrunkDriving w ∨ ((Era16037 w ∨ Era17371 w) ∧ Refusal w))
+  RepeatSubject w ∧ (DrunkDriving w ∨ ((Era16037 w ∨ Era17371 w ∨ Since19158 w) ∧ Refusal w))
 
 /-- 헌법재판소 위헌결정으로 소급해 효력을 잃은 부분이 적용되어 공소가 제기되었다(헌법재판소법 제47조 제3항).
 * 헌재 2021. 11. 25. 2019헌바446 등: 법률 제16037호 판 제148조의2 제1항 중 '제44조 제1항을 2회 이상 위반한 사람' 부분(2021도12856).
