@@ -32,10 +32,10 @@
   },
   "holdout": {
    "issues": 72,
-   "sentences_used": 596,
+   "sentences_used": 595,
    "lower_court_premises": 14,
    "proved": 27,
-   "assessments": 34,
+   "assessments": 33,
    "with_assess": 25,
    "same_case": 6,
    "unproved": 45,
