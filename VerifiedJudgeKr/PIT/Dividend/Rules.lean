@@ -32,6 +32,7 @@ inductive Source
   | treasuryGainEarly   -- 자기주식 소각익을 소각일부터 2년 안에 전입
   | mergerValuationGain -- 대통령령이 정하는 합병·분할 평가차익 등
   | landRevaluation     -- 재평가적립금 중 토지 재평가차액(자산재평가법 제13조 제1항 제1호)
+  | revaluationUnspecified -- 재평가적립금인데 토지 재평가차액분인지 말하지 않았다
   deriving Repr, DecidableEq
 
 /-- 소득을 준 쪽. 한 소득에 하나만 해당한다. -/
@@ -70,6 +71,7 @@ structure World where
   gain : Prop                   -- [평가] 주주에게 취득가액을 넘는 이득이 있다(금액 인정 없이)
   attributed : Prop             -- [평가] 법인에서 유출된 소득이 출자자에게 귀속되었다
   bonusExcludedThen : Prop      -- [평가] 그 무상주는 취득 당시에 의제배당의 대상에서 제외되었다
+  revaluationNonLand : Prop     -- [평가] 재원을 가르지 않고 말한 그 적립금은 토지 재평가차액분이 아니다
 
 def World.base : World :=
   { date := none, incomeYear := none, oldSection26 := false, holder := false, holderIsCorp := false,
@@ -78,7 +80,7 @@ def World.base : World :=
     allotted := none, proRata := none, overProRata := false, bonusSource := none,
     bonusBeforeLandClause := false, purchaseTotal := none,
     equityRatio := none, costUsed := none, partOfReduction := False, gain := False, attributed := False,
-    bonusExcludedThen := False }
+    bonusExcludedThen := False, revaluationNonLand := False }
 
 /-- 사유가 `d` 전이다. 날짜가 없으면 귀속연도 전체가 `d` 전이어야 한다. -/
 def Before (w : World) (d : Date) : Prop :=
@@ -141,10 +143,14 @@ def Dividend (w : World) : Prop :=
     [법리] 자본준비금·재평가적립금 전입 무상주(90누2154, 92누4116). 토지 재평가차액 적립금 전입 무상주도 토지분 괄호
     시행(법률 제5580호, 1999. 1. 1. 이후 전입분부터) 전에 취득해 그때 의제배당에서 제외됐으면 같다(2007두10211,
     소득세법 시행령 제27조 제2항). 괄호 시행 전이라도 1975~1979년 전입분처럼 그때 과세 대상인 것이 있어 '그때
-    제외'를 따로 요구한다. 자본준비금·재평가적립금 갈래는 무상주를 취득한 때를 보지 않는다(판결들이 따지지 않았다). -/
+    제외'를 따로 요구한다. 토지분이 아닌 재평가적립금은 1999년 뒤에도 괄호 밖이라 날짜를 보지 않는다. 토지분인지
+    말하지 않은 적립금은 괄호가 생기기 전(1999. 1. 1. 전)이거나 토지분이 아니라는 판단이 있어야 한다.
+    자본준비금·재평가적립금 갈래는 무상주를 취득한 때를 보지 않는다(판결들이 따지지 않았다). 1975~1979년 전입분과
+    1991~1994년 비지정 법인의 전입분이 과세였던 것은 담지 않았다. -/
 def BonusExcluded (w : World) : Prop :=
   w.bonusSource = some .capitalReserve ∨
-    (w.bonusSource = some .revaluation ∧ Before w 19990101) ∨
+    w.bonusSource = some .revaluation ∨
+    (w.bonusSource = some .revaluationUnspecified ∧ (Before w 19990101 ∨ w.revaluationNonLand)) ∨
     (w.bonusSource = some .landRevaluation ∧ w.bonusBeforeLandClause = true ∧ w.bonusExcludedThen)
 
 /-- [법리] 이익준비금 전입 무상주는 그 자본전입이 당시의 의제배당(제2호 본문)이라 이미 과세대상이 되었으므로
