@@ -76,6 +76,8 @@ structure World where
   fiscalYear : Option Nat
   /-- 문제된 (마지막) 사업연도의 종료일. 판결이 그 해를 특정해 적은 때만 둔다. -/
   fiscalEnd : Option Date
+  /-- 같은 사업연도의 개시일. 판결이 적은 때만 둔다. -/
+  fiscalStart : Option Date
   -- 가지급금
   pay : Pay
   nonprofit : Bool
@@ -115,7 +117,8 @@ structure World where
   demolishedOn : Option Date
   /-- [평가] 취득할 때 이미 철거를 예정했다(새 건물을 짓거나 토지만 쓰려고 건물 있는 토지를 취득했다). -/
   demolitionForeseen : Prop
-  /-- 철거 제외 기간이 토지 종류·자진철거 여부·부칙 경과조치에 달린 구간에서, 그것까지 보면 기간 안이다. 제외의 결론 자체이므로
+  /-- 철거 제외 기간이 사업연도의 일부에만 겹치거나 토지 종류·자진철거 여부·부칙 경과조치에 달린 구간에서, 그것까지 보면 그
+  사업연도에 제외된다. 제외의 결론 자체이므로
   전제로 받지 않는다. -/
   demolitionPeriodMet : Prop
   -- 주식
@@ -271,15 +274,17 @@ def demolitionYearsMax (y : Nat) : Nat := if y < 1994 then 2 else if y < 1997 th
 1999 사업연도 개시일에 지나지 않았으므로(86호 부칙 제15조 ①) 3년을 거쳐, 2000 사업연도 개시일에도 남아 5년이다(173호 부칙 ③). -/
 def demolitionYearsSure (y d : Nat) : Nat := if 2000 ≤ y ∧ 19971231 ≤ d then 5 else 1
 
-/-- 건축물이 멸실·철거된 토지의 제외(구 규칙 제18조, 1999. 5. 24.부터 규칙 제26조 제5항 제16호): 철거한 뒤 기간이 지나지 않은
-부분이 문제된 사업연도에 있다. 확실한 기간 안이면 선다. 가장 긴 기간을 넘으면 서지 않는다. 그 사이는 토지 종류·자진철거·부칙
-경과조치에 달려 있어 `demolitionPeriodMet`으로 남기고 참·거짓 어느 쪽으로도 정하지 않는다. 1986 사업연도 전에는 조문이 없다.
+/-- 건축물이 멸실·철거된 토지의 제외(구 규칙 제18조, 1999. 5. 24.부터 규칙 제26조 제5항 제16호): 철거한 날부터의 기간이 문제된
+사업연도(개시일~종료일)에 걸친다. 사업연도 전체가 확실한 기간 안이면 선다. 가장 긴 기간과 하루도 겹치지 않으면 서지 않는다. 일부만
+겹치거나 확실한 기간을 넘는 구간은 토지 종류·자진철거·부칙 경과조치·기간 계산에 달려 있어 `demolitionPeriodMet`으로 남기고 참·거짓
+어느 쪽으로도 정하지 않는다. 개시일·종료일이 없으면 선다고도 서지 않는다고도 하지 못한다. 1986. 1. 1. 전에 개시한 사업연도에는
+조문이 없다.
 [법리] '철거'는 건물을 쓰다가 예상하지 못한 사정으로 철거한 경우이고, 처음부터 철거를 예정한 취득은 아니다(2013두12324). -/
 def DemolitionExempt (w : World) : Prop :=
   w.ground = .unused ∧ ¬ w.demolitionForeseen ∧
-  ∃ d y, w.demolishedOn = some d ∧ w.fiscalYear = some y ∧ 1986 ≤ y ∧ d ≤ y * 10000 + 1231 ∧
-    y * 10000 + 101 ≤ d + demolitionYearsMax y * 10000 ∧
-    (y * 10000 + 101 ≤ d + demolitionYearsSure y d * 10000 ∨ w.demolitionPeriodMet)
+  ∃ d s e, w.demolishedOn = some d ∧ w.fiscalStart = some s ∧ w.fiscalEnd = some e ∧ 19860101 ≤ s ∧ d ≤ e ∧
+    s < d + demolitionYearsMax (s / 10000) * 10000 ∧
+    ((d ≤ s ∧ e < d + demolitionYearsSure (s / 10000) d * 10000) ∨ w.demolitionPeriodMet)
 
 /-- 손금불산입 대상 부동산.
 [법리] 보험사업자가 보험업법령의 한도 안에서 보유한 부동산은 업무에 직접 사용하는 것이다(99두11738). 제1호(미사용)에만 미친다.
@@ -313,7 +318,7 @@ def CountedBorrowing (w : World) : Prop := w.fromSpecificLender = true ∨ ¬ w.
 /-! ## 기본값 -/
 
 def World.base : World :=
-  { fiscalYear := none, fiscalEnd := none, pay := .other, nonprofit := false, ground := .unused, acquired := none, disposed := none,
+  { fiscalYear := none, fiscalStart := none, fiscalEnd := none, pay := .other, nonprofit := false, ground := .unused, acquired := none, disposed := none,
     useStart := none, settled := none, graceMonths := none, area := none, baseArea := none, landSales3y := none,
     buildingSales3y := none, totalRevenue3y := none, restriction := none, restrictedFrom := none,
     restrictedUntil := none, constructionStart := none,

@@ -854,6 +854,28 @@
       "src": "s18",
       "quote": "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
      }
+    },
+    {
+     "name": "f7",
+     "src": "b9",
+     "quote": "2008 사업연도(2008. 4. 1.부터 2009. 3. 31.까지)",
+     "prop": "w.fiscalStart = some 20080401",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s18",
+      "quote": "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
+     }
+    },
+    {
+     "name": "f8",
+     "src": "b9",
+     "quote": "2008 사업연도(2008. 4. 1.부터 2009. 3. 31.까지)",
+     "prop": "w.fiscalEnd = some 20090331",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s18",
+      "quote": "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
+     }
     }
    ],
    "assessments": [
@@ -908,7 +930,7 @@
     "quote": "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
    },
    "status": "proved",
-   "model": "acquired := some 20030902\nrestrictedFrom := some 20030725\ndisposed := some 20090107\nground := .unused\nblocksPurpose := False\ndirectlyUsed := False\ngracePassed := True\nfiscalYear := some 2008\ndemolishedOn := some 20031009\ndemolitionForeseen := True",
+   "model": "acquired := some 20030902\nrestrictedFrom := some 20030725\ndisposed := some 20090107\nground := .unused\nblocksPurpose := False\ndirectlyUsed := False\ngracePassed := True\nfiscalYear := some 2008\nfiscalStart := some 20080401\nfiscalEnd := some 20090331\ndemolishedOn := some 20031009\ndemolitionForeseen := True",
    "doctrines_used": [
     "purpose_restriction",
     "admin_restriction",

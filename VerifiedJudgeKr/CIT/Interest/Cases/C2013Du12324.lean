@@ -27,7 +27,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: foreseen_demolition, purpose_restriction
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고가 2003. 9. 2. 제1토지(이 사건 각 토지 면적의 약 98%에 달한다) 및 지상건물을 취득" -/
   f1 : w.acquired = some 20030902
@@ -43,6 +43,12 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2012-06-08 선고 2011구합10973 · b40] 원문: "2003. 9. 2.2003. 10. 9."
   상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
   f6 : w.demolishedOn = some 20031009
+  /-- [제1심 서울행정법원 2012-06-08 선고 2011구합10973 · b9] 원문: "2008 사업연도(2008. 4. 1.부터 2009. 3. 31.까지)"
+  상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
+  f7 : w.fiscalStart = some 20080401
+  /-- [제1심 서울행정법원 2012-06-08 선고 2011구합10973 · b9] 원문: "2008 사업연도(2008. 4. 1.부터 2009. 3. 31.까지)"
+  상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
+  f8 : w.fiscalEnd = some 20090331
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (5개) -/
 structure Assessments (w : World) : Prop where
@@ -80,11 +86,13 @@ def model : World :=
     directlyUsed := False
     gracePassed := True
     fiscalYear := some 2008
+    fiscalStart := some 20080401
+    fiscalEnd := some 20090331
     demolishedOn := some 20031009
     demolitionForeseen := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
