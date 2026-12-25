@@ -161,19 +161,19 @@ cit28 2000두4989-2(`¬RealtyTarget`), 2007두23309-2·2011두16971-2·2013두20
 
 | 쟁점 | 분류 | 판정 | 근거 문장 | 반대 결론 시험 |
 |---|---|---|---|---|
-| 2011두21447-1 | court_undetermined | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s139,s143,s145,s147 (환송 부분만 골라 읽음) | 전제 없음(시험 대상 아님) |
-| 2012두22706-1 | rule_gap·부분 | [전문 미독] 유지. 표시: ¬TrustRoute는 s12 "인수하였다고 볼 만한 자료가 없"이라는 판단을 받아야 서서 증명으로 치지 않음. s15의 '위임은 공익신탁이 아니다'는 이 판결의 법리 | s12,s15,s16 | `TimelyRoute` 증명 안 됨(`¬TimelyRoute` 모형); 양방향 모형 10개; 전제에서 따라 나옴: ¬OldLaw, ¬OldDecedentRoute, ¬TimelyRoute |
+| 2011두21447-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s139,s143,s145,s147 (환송 부분만 골라 읽음) | 전제 없음(시험 대상 아님) |
+| 2012두22706-1 | rule_gap·부분 | 유지. 표시: ¬TrustRoute는 s12 "인수하였다고 볼 만한 자료가 없"이라는 판단을 받아야 서서 증명으로 치지 않음. s15의 '위임은 공익신탁이 아니다'는 이 판결의 법리 | s12,s15,s16 | `TimelyRoute` 증명 안 됨(`¬TimelyRoute` 모형); 양방향 모형 10개; 전제에서 따라 나옴: ¬OldLaw, ¬OldDecedentRoute, ¬TimelyRoute |
 | 2016두58659-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s9,s10,s21 | `OverFivePercent` 증명 안 됨(`¬OverFivePercent` 모형); 양방향 모형 13개 |
 | 2019두56418-1 | no_facts·부분 | 유지. 사유·분류가 원문·규칙과 맞음 | s14,s15,s25, 1심 처분 경위 | `¬OverFivePercent` 증명 안 됨(`OverFivePercent` 모형); 양방향 모형 13개 |
 | 2019두56418-2 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s15,s25 | 법원 결론 미정(반대 방향 없음); 양방향 모형 13개 |
-| 2025두30806-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s25 | `¬OldDecedentRoute` 증명 안 됨(`OldDecedentRoute` 모형); 양방향 모형 12개; 전제에서 따라 나옴: ListedBusiness |
+| 2025두30806-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s25 | `¬OldDecedentRoute` 증명 안 됨(`OldDecedentRoute` 모형); 양방향 모형 12개; 전제에서 따라 나옴: ListedBusiness |
 | 83누578-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s14,s31 | 전제 없음(시험 대상 아님) |
 | 85누355-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s23 | 법원 결론 미정(반대 방향 없음); 양방향 모형 12개; 전제에서 따라 나옴: ListedBusiness |
 | 91누4355-1 | no_facts | 유지. 표시: 인정 절차가 있었는지 문장만으로는 애매 | s10 | `¬RevokedBreach` 증명 안 됨(`RevokedBreach` 모형); 양방향 모형 13개 |
-| 91누9046-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8~s10 | `OldDecedentRoute` 증명 안 됨(`¬OldDecedentRoute` 모형); 양방향 모형 12개; 전제에서 따라 나옴: ListedBusiness |
-| 92누17716-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9~s12 | 전제 없음(시험 대상 아님) |
-| 96누10461-1 | rule_gap·부분 | [전문 미독] 유지. 표시: 다툰 것(법령 효력·지분 구분)이 규칙에 없어 부분 증명에 둔 앞선 판정을 유지 | s13~s17 | `OldHeirRoute` 증명 안 됨(`¬OldHeirRoute` 모형); 양방향 모형 11개; 전제에서 따라 나옴: ListedBusiness, ¬OldHeirRoute |
+| 91누9046-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s8~s10 | `OldDecedentRoute` 증명 안 됨(`¬OldDecedentRoute` 모형); 양방향 모형 12개; 전제에서 따라 나옴: ListedBusiness |
+| 92누17716-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s12 | 전제 없음(시험 대상 아님) |
+| 96누10461-1 | rule_gap·부분 | 유지. 표시: 다툰 것(법령 효력·지분 구분)이 규칙에 없어 부분 증명에 둔 앞선 판정을 유지 | s13~s17 | `OldHeirRoute` 증명 안 됨(`¬OldHeirRoute` 모형); 양방향 모형 11개; 전제에서 따라 나옴: ListedBusiness, ¬OldHeirRoute |
 | 96누2644-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s8,s9 | 전제 없음(시험 대상 아님) |
-| 96누3494-1 | rule_gap·부분 | [전문 미독] 유지. 표시: 다툰 것(세무서장 보고·소급 연장)이 규칙에 없음 | s8,s9 | `¬LongTermExempt` 증명 안 됨(`LongTermExempt` 모형); 양방향 모형 12개; 전제에서 따라 나옴: LongTermExempt |
-| 96누7700-1 | rule_gap | [전문 미독] 유지. 표시: 원고의 사업에 관한 사실 문장도 없어 no_facts로도 볼 수 있음. 분류는 두었음 | s8,s9 | 전제 없음(시험 대상 아님) |
+| 96누3494-1 | rule_gap·부분 | 유지. 표시: 다툰 것(세무서장 보고·소급 연장)이 규칙에 없음 | s8,s9 | `¬LongTermExempt` 증명 안 됨(`LongTermExempt` 모형); 양방향 모형 12개; 전제에서 따라 나옴: LongTermExempt |
+| 96누7700-1 | rule_gap | 유지. 표시: 원고의 사업에 관한 사실 문장도 없어 no_facts로도 볼 수 있음. 분류는 두었음 | s8,s9 | 전제 없음(시험 대상 아님) |
 | 97누13320-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13 | 법원 결론 미정(반대 방향 없음); 양방향 모형 12개; 전제에서 따라 나옴: ListedBusiness |
