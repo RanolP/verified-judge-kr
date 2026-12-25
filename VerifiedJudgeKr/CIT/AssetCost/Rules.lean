@@ -62,7 +62,7 @@ inductive Measure
   deriving Repr, DecidableEq
 
 structure World where
-  /-- 취득일. 시기 안의 경계(2002. 1. 1., 2014. 2. 21.)를 따질 때 쓴다. -/
+  /-- 취득일. 시기 안의 경계(2001~2002, 2014~2015)를 따질 때 쓴다. -/
   acqDate : Option Date
   /-- 적용 법령 시기. 판결의 법령 표기 또는 취득일(`eraOfDate`)로 정한다. -/
   era : Option Era
@@ -142,9 +142,12 @@ def eraOfDate (d : Date) : Era :=
 /-- 법령이 정한 취득가액의 측정치. 정할 수 없으면 `none`. 방법별 근거:
 * 매입·제조: 법 제41조 제1항 제1호·제2호, 영 제72조 제1항(②) 제1호·제2호, 구 영 제37조 제1항 제1호·제2호.
 * 현물출자·합병·분할 자산: 1999~2010.6. 장부에 계상한 출자가액·승계가액(시가를 넘으면 초과분을 뺀 시가),
-  2002. 1. 1.부터 금융기관 금전채권 등은 피합병법인 장부가액, 2010.7.부터 적격이면 장부가액, 아니면 시가.
+  금융기관 금전채권 등은 영 제17457호 부칙 제11조(공포일 2001. 12. 31.이 속하는 사업연도의 합병·분할분부터)에 따라
+  피합병법인 장부가액. 2001년 중 취득은 사업연도를 모르면 정할 수 없고, 2002. 1. 1. 이후는 장부가액이다.
+  2010.7.부터 적격이면 장부가액, 아니면 시가.
 * 합병·분할로 받은 주식: 종전 장부가액 + 의제배당 + 분여이익.
-* 현물출자 대가 주식: 시가(2010.7.~ 적격이면 출자 자산 장부가액; 2014. 2. 21. 삭제 전).
+* 현물출자 대가 주식: 시가. 2010.7.부터 적격이면 출자 자산 장부가액이었고, 영 제25194호가 삭제했다(부칙 제2조: 2014. 1. 1.
+  이후 개시하는 사업연도분부터). 2014년 중 적격 취득은 사업연도를 모르면 정할 수 없다.
 * 교환·출자전환·증여·그 밖: 취득 당시 시가(구 영 제37조 제1항 제3호의 정상가액).
 * 후불 임대료(건물): 만료 때의 시가. 현재가치 평가는 명문 규정이 있어야 한다. -/
 def basis (w : World) : Option Measure :=
@@ -163,7 +166,8 @@ def basis (w : World) : Option Measure :=
       if w.financialClaims then
         (match w.acqDate with
          | some d => if 20020101 ≤ d then some .predecessorBook
-             else some (if w.bookAboveMarket then .marketValue else .bookedContribution)
+             else if d < 20010101 then some (if w.bookAboveMarket then .marketValue else .bookedContribution)
+             else none
          | none => none)
       else some (if w.bookAboveMarket then .marketValue else .bookedContribution)
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
@@ -176,10 +180,13 @@ def basis (w : World) : Option Measure :=
     | _ => none
   | .contributionShare =>
     match w.era with
-    | some .r2010 => some (if w.qualified then
+    | some .r2010 =>
+      if w.qualified then
         (match w.acqDate with
-         | some d => if d < 20140221 then .givenBookValue else .marketValue
-         | none => .marketValue) else .marketValue)
+         | some d => if d < 20140101 then some .givenBookValue
+             else if 20150101 ≤ d then some .marketValue else none
+         | none => none)
+      else some .marketValue
     | some _ => some .marketValue
     | none => none
   | .exchange => some .marketValue
