@@ -171,3 +171,65 @@ lake env lean "$D/R3_cit67_retention.lean"
 - `¬ Representative`, `¬ ActiveRep`, `¬ ReceiverRep`, `¬ ActualDividend` 등 걸린 부정은 다른 화제다(마).
 - 합친 전제의 2003두1059 적중은 다른 처분의 사실이 섞인 것이다(마).
 
+## cit93
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 56 | 39 | 83 | 83 | 428 | 2 |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 23/36. 부정 목표 개선판(2차)도 돌렸다.
+- 1차에서 시간·재귀 한도 오류: 0건. 합친 전제: 명령 121개, 오류 11개, 모순이라 버린 판결 9개.
+- 시험하지 못한 갈래(17): `UsedInKorea`, `RoyaltyObject.knowhow`, `RoyaltyObject.software`, `RoyaltyObject.service`, `RoyaltySource`, `InterestSource`, `BusinessSource#2`, `SecuritiesSource`, `RealEstateShareSource`, `PenaltySource`, `AssetDamagesSource`, `BusinessBenefitSource`, `CapitalIncreaseSource`, `IntangibleSaleSource`, `Entitled`, `ProperTaxpayer.entity`, `ProperTaxpayer.members` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 0개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+### 반대 증명 R1: `Source`의 `.other => True` (원인 가: 규칙이 조문보다 넓다)
+
+- 규칙: `VerifiedJudgeKr/CIT/DomesticSource/Rules.lean`의 `Source`, `| .other => True` 갈래.
+- 사건: 2019두47100-2, 2019두50946-3. 법원은 과세관청의 기타소득 주장을 배척했다(과세 위법). 전제는 `w.asserted = .other` 하나뿐인데, 이것은 **과세관청의 주장 구분**이다. 그것만으로 `Source`(과세 지지 목표)가 나온다.
+- 조문: 구 법인세법 제93조 제10호 (차)목은 "국내에서 하는 사업이나 국내에서 제공하는 인적용역 또는 국내에 있는 자산과 관련하여 제공받은 경제적 이익"을 요건으로 한다(2011. 12. 31. 개정판에서 확인). 규칙은 요건 없이 참이다.
+- 고칠 방향: `.other`를 `False`로 바꾸지 말고 (차)목 요건을 넣거나, `.other`를 목표로 못 쓰게 `Source`에서 뺀다.
+- 이 갈래에 기댄 증명: 0건(`Source`를 목표로 한 증명은 4건, 다른 갈래).
+- 이미 알려짐 여부: 일부. `ledger_gaps.txt`는 (차)목과의 우선순위 공백만 적었고, 이 갈래만으로 목표가 선다는 것은 적혀 있지 않다(규칙 주석은 "목표에서 쓰지 않는다"고 하나 `rules.json`의 목표에는 `Source`가 있다).
+
+```lean
+import VerifiedJudgeKr.CIT.DomesticSource.Cases.C2019Du47100
+import VerifiedJudgeKr.CIT.DomesticSource.Cases.C2019Du50946
+namespace VJK.CIT.DomesticSource
+
+-- 법원: 두 쟁점 모두 과세를 지지하지 않음(기타소득으로 볼 수 없음)
+theorem opp_2019du47100_2 (w : World) (hf : Cases.C2019Du47100.I2.Findings w) :
+    Source .territorial w ∧ Source .factualUse w := by
+  simp [Source, hf.f1]
+
+theorem opp_2019du50946_3 (w : World) (hf : Cases.C2019Du50946.I3.Findings w) :
+    Source .territorial w ∧ Source .factualUse w := by
+  simp [Source, hf.f1]
+
+#print axioms opp_2019du47100_2
+#print axioms opp_2019du50946_3
+end VJK.CIT.DomesticSource
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R1_cit93.lean 으로 저장
+lake build VerifiedJudgeKr.CIT.DomesticSource.Cases.C2019Du47100
+lake build VerifiedJudgeKr.CIT.DomesticSource.Cases.C2019Du50946
+lake env lean "$D/R1_cit93.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.CIT.DomesticSource.opp_2019du47100_2' depends on axioms: [propext]
+'VJK.CIT.DomesticSource.opp_2019du50946_3' depends on axioms: [propext]
+```
+
+
+### 반대로 보였지만 아닌 것
+
+- 법원이 과세 위법이라 한 19개 쟁점에서 `¬ Shielded w`가 증명된다. 법원은 국내원천 여부나 다른 요건에서 위법이라 했고 조약 차단을 부정한 것이 아니다(마). 사용료 쟁점의 한·미 조약은 `Relief`가 아니라 `UsePlaceTreaty`로 `Source`에 걸린다.
+- 합친 전제 9개 판결은 쟁점끼리 모순이라 버렸다.
+
