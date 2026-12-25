@@ -495,3 +495,58 @@ end VJK.PIT.CapitalAsset
 'VJK.PIT.CapitalAsset.c97nu17674_taxable' depends on axioms: [propext, Quot.sound]
 exit 0
 ```
+
+## pit101 (VerifiedJudgeKr/PIT/Unfair/Rules.lean)
+
+- 규칙 갈래 16개, 시험한 갈래 16개. 못 한 갈래 없음.
+- 시험한 쟁점 43개(전제가 1개 이상). 전제가 없어 못 한 쟁점 0개.
+- 양성 대조: 증명된 쟁점 15개 중 14개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 0
+
+시도한 방법으로는 안 나왔다.
+
+- 법원이 처분을 유지한 2001두8452-2, 2013두18438-1에서 `¬ Denied`가 나온다. 증여 후 양도(`GiftDenied`)가 근거인 사건이라 제101조 제1항 갈래의 부정은 반대가 아니다(마). 반대로 증여가 아닌 사건에서는 `¬ GiftDenied`가 늘 나온다. rules.json의 "위법" 목표 `¬ Denied`, `¬ GiftDenied`는 근거 하나의 부정일 뿐이다(라).
+- 86누863-1(법원: 산정 방법 위법)의 폐세계 `Denied`는 무상 제공 사실에서 나오고 법원이 판단한 것은 산정 방법이다(마).
+- 갈래 겹침: `Denied`와 `Excepted`가 함께 설 수 있다(`Denied` Rules.lean:251, `Excepted` 258; R9, 사건 아님). 설계상 분리이며 rules_notes.md 25행에 **이미 알려짐**.
+- **고치는 중** 85누134-1: `¬ GiftDenied`만 함께 나왔다(근거 하나의 부정).
+
+#### 재현 R9
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.PIT.Unfair.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R9.lean 으로 저장
+lake env lean "$d/R9.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.PIT.Unfair.Rules
+
+namespace VJK.PIT.Unfair
+
+def overlap : World :=
+  { World.base with
+    basis := .art41
+    income := .business
+    deal := .provide
+    price := 0
+    kin := some .child
+    marketNotAsserted := true }
+
+/-- 갈래 겹침(사건 아님): 친족에게 무상 제공했고 시가를 주장·입증하지 않았으면 `Denied`와 `Excepted`가 함께 선다. -/
+theorem denied_and_excepted : Denied overlap ∧ Excepted overlap :=
+  ⟨by simp [Denied, IncomeCovered, Related, IsKin, TypeMet, overlap, World.base],
+   by simp [Excepted, overlap, World.base]⟩
+
+#print axioms denied_and_excepted
+end VJK.PIT.Unfair
+```
+
+출력 원문:
+
+```
+'VJK.PIT.Unfair.denied_and_excepted' depends on axioms: [propext, Quot.sound]
+exit 0
+```
