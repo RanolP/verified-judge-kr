@@ -107,6 +107,8 @@ structure World where
   /-- [평가] 1980. 12. 31. 전 퇴직에서, 합의한 날(`extAgreedOn`)의 합의가 청산 요구를 기준으로 하는 기한을
   연장하기에 늦지 않았다. 언제까지 합의해야 하는지는 당시 조문에 없어 날짜로 계산하지 않는다. -/
   agreedInClaimRegime : Prop
+  /-- [평가] 연장 단서가 없던 시기(1961. 12. 4. 전)의 퇴직에 관한 합의에 단서와 같은 효력을 인정한다. -/
+  extensionBefore1961 : Prop
   -- 처벌불원
   /-- 피해 근로자가 피고인을 처벌하지 말아 달라는 의사를 명시적으로 표시했다(처벌희망 의사를 철회했다). -/
   noPunishWish : Bool
@@ -296,9 +298,13 @@ def AgreedInTime (w : World) : Prop :=
 * [법리] 합의는 지급사유 발생일부터 14일 이내에 해야 한다(`AgreedInTime`, 97도1091).
 * [법리] 연장 기간에는 한도가 없다. 3월로 제한한 구 시행령 제12조는 무효다(98도1759).
 * [법리] 연장한 기일까지 지급하지 않으면 죄가 성립한다(2023도188).
-* 단서의 "특별한 사정"은 따로 요건으로 두지 않았다. 98도1759가 합의가 있는 이상 처벌 대상에서 제외된다고 했다. -/
+* 단서의 "특별한 사정"은 따로 요건으로 두지 않았다. 98도1759가 합의가 있는 이상 처벌 대상에서 제외된다고 했다.
+* 단서는 1961. 12. 4.(법률 제791호)에 생겼다. 1953년 법률 제286호 제30조에는 없다. 그 전 퇴직에도 새 단서가
+  미치는지(요구가 그 뒤인 경우, 형법 제1조 제2항)는 제791호 부칙이 정하지 않아 `extensionBefore1961`로 받는다.
+  퇴직일을 모르면 `∀ w` 정리에서 `Extended`가 서지 않는다. -/
 def Extended (w : World) : Prop :=
-  AgreedInTime w ∧ w.unpaidAtExtended = some false
+  AgreedInTime w ∧ w.unpaidAtExtended = some false ∧
+  ((∀ r, w.endDate = some r → 19611204 ≤ r) ∨ w.extensionBefore1961)
 
 /-- 반의사불벌 조항이 적용된다.
 * 근로기준법 제36조 위반: 2005. 7. 1. 시행 법률 제7465호 제112조 제2항 → 2007. 4. 11. 법률 제8372호 제109조 제2항
@@ -429,6 +435,7 @@ def World.base : World where
   extAgreedOn := none
   unpaidAtExtended := none
   agreedInClaimRegime := False
+  extensionBefore1961 := False
   noPunishWish := false
   wishToUpper := false
   wishTiming := none

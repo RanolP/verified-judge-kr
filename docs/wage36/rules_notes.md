@@ -26,6 +26,7 @@
 | `retired` | `Terminated` 규칙: `endKind`(사망·퇴직·해고), `dismissalRevoked`(원자 사실), 해고면 `dismissalEffective`(평가) | 규칙 + 평가 1개 |
 | `unpaid` | 둘로 나눔. 지급의무의 존재·금품 해당성은 `owed`(평가). 기간 안에 안 줬다는 것은 `NonPayment` 규칙: 퇴직일이 1980. 12. 31. 전이면 `demanded ∧ unpaidAfterDemand`, 그 밖에는 `paidWithin14 = some false` 또는 `unpaidThrough` 날짜가 14일 말일 이후 | 평가 1개 + 규칙 |
 | `extension` | `Extended` 규칙: `AgreedInTime`(법원이 직접 인정한 `extAgreed`, 없으면 합의일 `extAgreedOn`: 퇴직일이 1980. 12. 31. 이후면 14일 날짜 계산, 그 전이면 `agreedInClaimRegime`), `unpaidAtExtended`(연장 기일까지 미지급) | 원자 사실 규칙 + 평가 1개 |
+| (연장 단서의 시작) | `Extended`는 퇴직일이 1961. 12. 4.(법률 제791호) 이후이거나 `extensionBefore1961`이어야 선다. 그 전 퇴직에는 날짜·합의 사실만으로 어느 쪽도 서지 않는다 | 평가 1개 |
 | `demanded` | 1980. 12. 31. 전 퇴직의 `NonPayment`: `demanded ∧ unpaidAfterDemand`(청산 요구와 그 뒤 당시 기한 안의 미지급) | 원자 사실 1개 + 평가 1개 |
 | `disputeGround` | `disputable` → `NoIntent`(법리 2007도1539) | 평가적 원시 술어 |
 | `unavoidable` | `bestEfforts ∧ impossible` → `Excused`(법리 2001도204, 2005도157, 94도1477). 법리가 "성의와 노력을 다함"과 "그래도 막을 수 없음"을 함께 요구하므로 둘로 나눴다 | 평가 2개 |
