@@ -69,5 +69,6 @@ legalize-kr git 이력에서 확인한 것:
 
 ## 시점 조건 (statute_version 검토)
 
-- `SpecificLossCorp`는 증여일 2003. 1. 1. 이후, `MergerThresholdOk`의 3억원은 2000. 1. 1. 이후 증여일에만 쓴다. 그 전의 요건(계속 결손, 1억원)은 규칙에 옮기지 않았다.
-- `ListingNewShare`는 2003년 취득분이면 3년 이내 상장만 받는다(제41조의5 당시 판에 맞춘 것. 제41조의3 직접 상장에는 좁다).
+- `SpecificLossCorp`는 증여일 2003. 1. 1. 전이면 계속결손(`continuousLoss`), 이후면 `LossCorp`로 본다. 휴업·폐업 법인은 옮기지 않았다.
+- `MergerThresholdOk`의 대주주 합병차익 기준은 2000. 1. 1. 전 1억원, 이후 3억원이다(경계는 합병등기일인데 `giftDate`로 본다).
+- `ListingNewShare`의 2003년 취득분 3년 제한은 합병 상장에만 둔다. `mergerListing = some false`(직접 상장)면 5년이다.
