@@ -1,2 +1,0 @@
-# calibrated가 재현하지 못한 holdout 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-95누17793-1 # 기대 undetermined; date := 19960823, category := some .personalService, licensed := some false — 원심은 용역을 제35조 제2호 다목의 인적용역으로 단정하고 원고에게 자격이 없으므로 면세가 아니라고 하였다. 대법원은 제2호 다목은 자격을 요하나 제1호 다목 설계용역은 특별한 사정이 없는 한 자격

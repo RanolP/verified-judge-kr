@@ -67,11 +67,9 @@ namespace I3
 
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s51] 원문: "2,117주는 2008. 12. 28.경 이미 증여의제 대상이 된 명의신탁 주식이므로, 4차 주식 중 이를 제외한 151,913주가 해당 주주명부 폐쇄일인 2009. 7. 10.경을 기준으로 새로 증여의제 대상이 된 주식에 해당한다"
-
-**미증명** (rule_gap): 법원은 '주주명부 폐쇄일을 기준으로 명의개서된 주식 중 이미 증여의제 대상이 된 명의신탁 주식이 그대로 남아 있으면 다시 증여의제 대상으로 삼을 수 없다'(s32)는 법리로 3차 주식 중 남은 2,117주(같은 법리로 14,827주, 9,428주)를 제외했다. 규칙의 Repeated는 기존 명의신탁재산에서 나온 다른 재산(무상주, 매도대금 재취득, 합병신주 등)과 종전 명의 유용만 담고 있고, 같은 주식이 그대로 남아 있는 경우를 담고 있지 않다(Origin에도 해당 값이 없다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2015. 12. 15. 법률 제13557호로 개정되기 전의 것) 제45조의2 제1항" -/
   f1 : w.lawBefore = some 13557
@@ -79,11 +77,23 @@ structure Findings (w : World) : Prop where
   f2 : w.asset = .share
   /-- [s47] 원문: "2008. 12. 28.경 위 주식에 대해 원고 명의로 명의개서를 마쳤다" -/
   f3 : w.record = .shareRegister
+  /-- [s51] 원문: "계좌를 통해 매도되고 남은 SSCP 주식 2,117주" -/
+  f4 : w.origin = .retained
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s51] 원문: "이미 증여의제 대상이 된 명의신탁 주식이므로" -/
   a1 : w.ownerDiffers
+  /-- [s51] 원문: "2008. 12. 28.경 이미 증여의제 대상이 된 명의신탁 주식" -/
+  a2 : w.priorDeemable
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Repeated w := by
+  have _ := hf.f3
+  refine Or.inl ?_
+  simp only [hf.f4]
+  exact Or.inr ha.a2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -91,10 +101,12 @@ def model : World :=
     lawBefore := some 13557
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerDiffers := True
+    origin := .retained
+    priorDeemable := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

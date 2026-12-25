@@ -1,0 +1,321 @@
+{
+ "area": "vat26",
+ "title": "부가가치세 면세 (구 부가가치세법 제12조, 현행 제26조·제27조)",
+ "lean_ns": "VJK.VAT.Exempt",
+ "lean_dir": "VerifiedJudgeKr/VAT/Exempt",
+ "rules_module": "VerifiedJudgeKr.VAT.Exempt.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "exempt": [
+   "Exempt w"
+  ],
+  "taxable": [
+   "¬ AdmissionService w",
+   "¬ IncidentalExempt w",
+   "¬ CoreFinance w ∧ ¬ Incidental w",
+   "¬ CoreFinance w ∧ ¬ w.necessarilyIncidental",
+   "¬ CoreFinance w",
+   "¬ LotterySupply w",
+   "¬ PersonalService w",
+   "¬ EducationExempt w",
+   "¬ GovernmentSupply w",
+   "¬ MedicalExempt w ∧ ¬ Incidental w",
+   "¬ MedicalExempt w",
+   "¬ ListedGovAgent w",
+   "¬ PublicPhoneExempt w ∧ ¬ Incidental w",
+   "¬ GratisToStateExempt w",
+   "¬ LandExempt w",
+   "¬ HousingExempt w",
+   "¬ PublicOrgExempt w",
+   "¬ FoodExempt w",
+   "¬ QualifiedTechBusiness w",
+   "¬ DonatedImportExempt w",
+   "¬ FoodExempt w ∧ ¬ Incidental w",
+   "¬ QualifiedTechBusiness w ∧ ¬ IndividualTechService w",
+   "¬ AgentBodyExempt w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ AdmissionService w",
+  "¬ IncidentalExempt w",
+  "¬ CoreFinance w ∧ ¬ Incidental w",
+  "¬ CoreFinance w ∧ ¬ w.necessarilyIncidental",
+  "¬ CoreFinance w",
+  "¬ LotterySupply w",
+  "¬ PersonalService w",
+  "¬ EducationExempt w",
+  "¬ GovernmentSupply w",
+  "¬ MedicalExempt w ∧ ¬ Incidental w",
+  "¬ MedicalExempt w",
+  "¬ ListedGovAgent w",
+  "¬ PublicPhoneExempt w ∧ ¬ Incidental w",
+  "¬ GratisToStateExempt w",
+  "¬ LandExempt w",
+  "¬ HousingExempt w",
+  "¬ PublicOrgExempt w",
+  "¬ FoodExempt w",
+  "¬ QualifiedTechBusiness w",
+  "¬ DonatedImportExempt w",
+  "¬ FoodExempt w ∧ ¬ Incidental w",
+  "¬ QualifiedTechBusiness w ∧ ¬ IndividualTechService w",
+  "¬ AgentBodyExempt w"
+ ],
+ "conclusion_ko": {
+  "exempt": "면세 대상이다",
+  "taxable": "면세 대상이 아니다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "supplyDate"
+ ],
+ "evaluative": [
+  "customarilyIncidental",
+  "necessarilyIncidental",
+  "byproductOfMain",
+  "treatsOrPrevents",
+  "hazardousWithoutExpert",
+  "natureUnchanged",
+  "independentCapacity",
+  "transportPackagingOnly",
+  "highTechApplied",
+  "isAdvertisement",
+  "withinLiquidationPurpose"
+ ],
+ "rule_predicates": [
+  "CarFerry",
+  "TransportExempt",
+  "CoreFinance",
+  "AdmissionService",
+  "Incidental",
+  "MainExempt",
+  "IncidentalExempt",
+  "Exempt",
+  "LotterySupply",
+  "PersonalService",
+  "MedicalAct",
+  "MedicalExempt",
+  "WasteExempt",
+  "EducationExempt",
+  "LeaseFinance",
+  "GovernmentSupply",
+  "AgentBodyExempt",
+  "QualifiedSupplier",
+  "FuneralExempt",
+  "PrimaryOnly",
+  "FoodExempt",
+  "OccasionalService",
+  "BookExempt",
+  "PublicOrgExempt",
+  "ListedGovAgent",
+  "PublicPhoneExempt",
+  "BrinedFoodExempt",
+  "QuasiLoanInterestExempt",
+  "TechServiceExempt",
+  "ForeignTechExempt",
+  "ReturnBenefit",
+  "GratisToStateExempt",
+  "LandExempt",
+  "HousingExempt",
+  "IndividualTechService",
+  "QualifiedTechBusiness",
+  "BroadcastExempt",
+  "DonatedImportExempt"
+ ],
+ "doctrines": {
+  "incidentalOwnMain": {
+   "text": "부수 재화·용역의 면세는 주된 면세 재화·용역을 공급하는 사업자 자신의 거래에 한한다",
+   "sources": [
+    "2000두7131",
+    "2001두4849"
+   ]
+  },
+  "carFerry": {
+   "text": "'자동차운송겸용여객선'은 차량 탑재구역이 구분되어 승객 출입이 제한되고 원거리를 대량수송 목적으로 운항하는 카페리선 형태를 말한다",
+   "sources": [
+    "2001두10011"
+   ]
+  },
+  "coreInsurance": {
+   "text": "면세 보험업은 보험의 본질적 요소가 포함된 본래의 의미의 보험업이고, 관련·부수 업무를 제3자가 독립하여 하는 것은 들지 않는다",
+   "sources": [
+    "98두1192",
+    "2001두9370"
+   ]
+  },
+  "coreBank": {
+   "text": "면세 은행업은 예금의 수입·자금 대출·환업무 등 본질적 요소가 있는 본래의 은행업무와 그 필수적 부수업무만이다",
+   "sources": [
+    "2002두10384"
+   ]
+  },
+  "personalOwnLabor": {
+   "text": "개인 인적용역 면제는 개인이 자기 노동력을 제공하는 경우이고 대가가 법인에 귀속되면 아니다",
+   "sources": [
+    "2001두9745"
+   ]
+  },
+  "housingLotteryFinance": {
+   "text": "은행이 스스로 주체가 되어 국민주택기금 조성의 일환으로 주택복권을 발행하는 업무는 금융용역이고 발행 대행은 아니다",
+   "sources": [
+    "2003두13632"
+   ]
+  },
+  "medicalAct": {
+   "text": "면세 의료보건용역은 의료인의 모든 용역이 아니라 의료행위와 그에 필수적으로 부수되는 용역이다",
+   "sources": [
+    "2008두11594"
+   ]
+  },
+  "facilityApproval": {
+   "text": "'기타 비영리단체'는 교육시설관련법에 따른 허가나 인가를 받아 설립된 곳이다",
+   "sources": [
+    "2007두23255"
+   ]
+  },
+  "leaseAfterRevocation": {
+   "text": "등록취소 전 체결한 시설대여계약을 청산의 목적범위에서 이행하는 것은 당초 등록의 효력범위 안이다",
+   "sources": [
+    "2007두15926"
+   ]
+  },
+  "stateNameAccount": {
+   "text": "국가 등이 공급하는 용역은 국가 등의 명의와 계산으로 공급하는 것이고 위탁받은 단체가 자기 명의·계산으로 공급하면 아니다",
+   "sources": [
+    "2010두3527"
+   ]
+  },
+  "qualifiedSubject": {
+   "text": "면세 의료보건용역은 의료법 등의 자격자(개설자 포함)가 공급의 주체가 되어 제공하는 것이고, 자격 없는 사람은 자격자와 공동으로도 개설할 수 없다",
+   "sources": [
+    "2011두5834"
+   ]
+  },
+  "entrustmentIsLease": {
+   "text": "국가·지자체가 시설 관리를 위탁하고 수탁 단체가 자기 명의·계산으로 공급하면 지자체는 면세사업이 아니라 그 단체에 부동산임대용역을 공급한 것이다",
+   "sources": [
+    "2015두48754"
+   ]
+  },
+  "unqualifiedOperator": {
+   "text": "의료인이 아닌 사람이 의료인을 고용하여 제공하는 의료보건용역은 면세 대상이 아니다",
+   "sources": [
+    "2026두30111"
+   ]
+  },
+  "occasionalPerResult": {
+   "text": "'일시적'은 성취한 한 가지 일의 성과에 대응한 일회적 대가를 뜻하고, 계속 위임받아 계속 지급받아도 해당한다",
+   "sources": [
+    "82누103",
+    "82누108",
+    "82누111",
+    "82누139"
+   ]
+  },
+  "pureLabor": {
+   "text": "(타)목 용역은 개인이 독립하여 공급하는, 기계시설 등 물적용역과 관계없는 순수한 노동용역이다",
+   "sources": [
+    "82누312"
+   ]
+  },
+  "publishing": {
+   "text": "도서를 인쇄·제책하고 판매하는 출판은 사업자등록 유무와 관계없이 면세다",
+   "sources": [
+    "83누172"
+   ]
+  },
+  "phoneCallOnly": {
+   "text": "면세 공중전화용역은 체신부가 이용자에게 직접 공급하는 사용용역만이고 전 단계의 관리용역은 아니며, 내용과 공급주체가 다르면 부수용역도 아니다",
+   "sources": [
+    "83누616",
+    "84누614",
+    "85누757"
+   ]
+  },
+  "registrationSuffices": {
+   "text": "교육시설관련법이 등록만 요구하는 강습소는 등록으로 시행령 제30조의 요건을 갖춘다",
+   "sources": [
+    "84누391"
+   ]
+  },
+  "transportPacking": {
+   "text": "시행령의 포장은 소비자가 바로 식용에 공할 수 있는 정도에 이르지 않는 운반·보관용 포장을 말한다",
+   "sources": [
+    "84누478"
+   ]
+  },
+  "foreignTechIncluded": {
+   "text": "면세 기술사업 영위자는 기술사 등에 한정되지 않고, 과학기술처장관 승인을 얻어 기술용역을 제공하는 유사 외국단체를 포함한다",
+   "sources": [
+    "89누4123",
+    "89누5201"
+   ]
+  },
+  "returnBenefit": {
+   "text": "공급과 관련해 경제적 실질에 있어 무상으로 볼 수 없을 정도의 이익을 대가로 취득하면 유상의 공급이다",
+   "sources": [
+    "89누7863"
+   ]
+  },
+  "actualUse": {
+   "text": "주택 임대 면세는 임차인이 실제로 사용한 객관적 용도가 상시주거용인지에 따라 판단한다",
+   "sources": [
+    "91누12707",
+    "2013두1225"
+   ]
+  },
+  "publicPurpose": {
+   "text": "공익을 목적으로 하는 단체는 사회일반의 복리증진을 고유의 직접목적으로 하는 단체이고 특정 업종·자격자의 이익증진·권리보호가 목적인 단체는 아니다",
+   "sources": [
+    "95누14428"
+   ]
+  },
+  "designQualification": {
+   "text": "시행령 제35조 제2호 (다)목의 기술사업 또는 유사한 업을 영위하는 자는 기술사·건축사 등의 자격 또는 그와 동급 이상의 자격이 인정된 자이다",
+   "sources": [
+    "95누7376",
+    "95누17793",
+    "98두2119"
+   ]
+  },
+  "soloDesignNoLicense": {
+   "text": "제35조 제1호 (다)목의 용역은 특별한 사정이 없는 한 자격을 요하지 않는다",
+   "sources": [
+    "95누9877",
+    "95누17793"
+   ]
+  },
+  "highTech": {
+   "text": "제35조 제1호 (다)목의 기술용역은 타인의 위탁에 의해 고도의 과학기술을 응용하여 하는 용역이다",
+   "sources": [
+    "98두2119"
+   ]
+  },
+  "notIncidentalPersonal": {
+   "text": "인적용역은 독립된 사업으로 영위하면서 과세사업에 부수되지 아니하는 경우라야 면세된다",
+   "sources": [
+    "98두2713",
+    "99두10131"
+   ]
+  },
+  "donationFromAbroad": {
+   "text": "국외에서 유상으로 구입해 도착한 물품은 수입 전에 국가 등에 기증되어도 외국으로부터의 기증이 아니다",
+   "sources": [
+    "98두10158"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/부가가치세법/법률/제12조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제18조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제28조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제29조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제30조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제31조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제33조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제34조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제35조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제3조/index.tsv"
+ ]
+}

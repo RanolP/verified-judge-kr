@@ -232,13 +232,13 @@
      "note": "대통령령 제9702호(1980.1.1 시행) 시행 전에는 시장업종이 제외 업종이 아니라는 판단. 본문 요건 증명에는 쓰지 않았다"
     }
    ],
-   "goal": "Heavy w",
+   "goal": "Heavy w ∧ ¬ Exempt w",
    "doctrines_used": [
     "fixed_asset_use"
    ],
    "status": "proved",
    "note": "1977.10.21 본점을 서울 용산구에서 서울 강남구로 옮긴 것은 서울 안의 이전이고 법원도 설립을 기준으로 판단했으므로 전입으로 옮기지 않았다. `Heavy w`는 본문 요건만 말한다.",
-   "proof": "have hreg : taxDate w = some 19781229 := by simp [taxDate, hf.f4, hf.f5]\nsimp only [Heavy, hf.f3]\nrefine ⟨?_, ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩, ?_⟩\n· simp only [TriggerMet, hf.f6]\n  exact ⟨.seoul, hf.f8, by simp [InMetro]⟩\n· exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f3, hf.f4⟩, Or.inr ⟨19781229, hreg, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19781229, hreg, by decide⟩⟩, ha.a1, ha.a2⟩)))",
+   "proof": "refine ⟨?_, fun h => ha.a3 h.1.1⟩\nhave hreg : taxDate w = some 19781229 := by simp [taxDate, hf.f4, hf.f5]\nsimp only [Heavy, hf.f3]\nrefine ⟨?_, ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩, ?_⟩\n· simp only [TriggerMet, hf.f6]\n  exact ⟨.seoul, hf.f8, by simp [InMetro]⟩\n· exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f3, hf.f4⟩, Or.inr ⟨19781229, hreg, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19781229, hreg, by decide⟩⟩, ha.a1, ha.a2⟩)))",
    "model": "regDate := some 19781229\neventDate := some 19740720\neventPlace := some .seoul\npropPlace := some .seoul\nacqDate := some 19781114\nownUse := True",
    "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨⟨19740720, 19781114, rfl, rfl, by decide, by decide⟩, trivial, fun h => h⟩⟩",
    "same_case_doctrine": []

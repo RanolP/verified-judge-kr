@@ -28,102 +28,102 @@
   {
    "id": "s1",
    "text": "【원고, 상 고 인】 고려화학주식회사  소송대리인 변호사 김문희, 장경찬",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 울산세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "대구고등법원 1987.1.19 선고 85구309 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  원고 소송대리인들의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "1.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "법인세법 제18조 제1항,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "제2항에 의하여 법인의 손금으로 산입할 수 있는 기부금이라 함은 타인에게 법인의 사업과 직접 관계없이 무상으로 지출하는 재산적 증여의 가액을 말하는 것이므로 타인에게 무상으로 지출하는 기부금이라 하더라도 법인의 사업과 직접 관계가 있다면 이를 손금에 산입할 수는 없는 것이고,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "법인세법시행령 제40조 제1항 제1호는 위와 같이 당연한 사리를 규정하고 있는 것에 불과하므로, 이를 모법인",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s13",
    "text": "법인세법 제18조 제2항 제1호에 위배되는 규정이라고 할 수도 없다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s14",
    "text": "2. 그러므로 원심이,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "원고회사가 그 공장신축을 위하여 건설부장관으로부터 울산시 중구 염포동 220 앞바다에 대한 공유수면매립면허를 받아 매립한 토지 67,320평방미터중 항만부지, 해안도로, 빈지 및 호안첨단등 토지 18,323평방미터와 안벽 225미터, 호안 315미터, 계선주 12개, 방충제 23개 등의 시설물 및 배수시설 등을 국가에 기증한 것은 매립면허시의 조건에 따라 기부채납의 형식으로 국가에 귀속된 것으로서, 그 공사비는 원고회사의 공장부지 취득을 위하여 지출된 자본적 지출, 즉 공장부지의 취득원가에 포함되는, 원고회사의 사업과 직접 관련된 비용이라 할 것이므로, 원고회사의 사업과 직접 관계없이 무상으로 지출된 것이라고 볼 수 없어, 위 법조 소정의 기부금에 해당하지 아니한다는 이유로 이를 손금부인하고 익금가산하여 한 피고의 이 사건과 세처분이 적법하다고 판단한 것은 정당하고, 거기에 소론이 지적하는",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "법인세법 제18조 제1항,",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "제2항 소정의 기부금에 관한 법리를 오해한 잘못이 있음을 찾아볼 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s18",
    "text": "또 원고 회사가 위 항만부지 및 시설 등을 국가에 기증한 것이 원고회사의 공장부지를 취득하기 위한 사업목적에서 이루어졌던 것인 이상, 그중 안벽 225미터, 계선주 12개, 방충제 23개 울산지방해운항만청의 관리하에 원고의 사업과 관계없이 울산항의 효율적 이용만을 위하여 사용되고 있다 하더라도 그 부분 공사비만이 별도로 위 법조소정의 기부금에 해당된다고 할 수도 없는 것이므로 이 점을 탓하는 논지 또한 이유 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "3. 따라서 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "대법관 박우동(재판장) 김형기 이준승",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -131,8 +131,30 @@
    "id": "87누108-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19870721, claim := some .notDonation, business := some true, recipient := some .outsider, bizDirect := some true, mode := some .gift",
-   "old_note": "원심은 매립면허 조건에 따라 기부채납 형식으로 국가에 귀속된 토지·시설의 공사비는 공장부지 취득을 위한 자본적 지출(취득원가)로서 사업과 직접 관련된 비용이므로 법 제18조의 기부금이 아니라고 보아, 이를 손금부인하고 익금가산한 처분이 적법하다고 하였고 대법원은 이를 정당하다고 하였다. 안벽 등 일부가 원고 사업과 관계없이 울산항 이용에만 쓰이더라도 그 부"
+   "old_note": "원심은 매립면허 조건에 따라 기부채납 형식으로 국가에 귀속된 토지·시설의 공사비는 공장부지 취득을 위한 자본적 지출(취득원가)로서 사업과 직접 관련된 비용이므로 법 제18조의 기부금이 아니라고 보아, 이를 손금부인하고 익금가산한 처분이 적법하다고 하였고 대법원은 이를 정당하다고 하였다. 안벽 등 일부가 원고 사업과 관계없이 울산항 이용에만 쓰이더라도 그 부",
+   "court_conclusion": "lawful",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "매립면허시의 조건에 따라 기부채납의 형식으로 국가에 귀속된 것",
+     "prop": "w.contributionAsApprovalCondition = true"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "conclusion": {
+    "src": "s15",
+    "quote": "피고의 이 사건과 세처분이 적법하다고 판단한 것은 정당하고"
+   },
+   "model": "contributionAsApprovalCondition := true",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "승인조건 법리(2001두1918)는 주택건설사업의 분양토지 이용편의 도로에 관한 것이다. 이를 공유수면매립면허 조건에 넓혀 쓴 규칙을 좁혔고, 매립면허 조건 기부채납을 자본적 지출로 보는 규칙은 없다.",
+   "partial": {
+    "goal": "w.contributionAsApprovalCondition = true",
+    "proof": "exact hf.f1\n"
+   }
   }
  ]
 }

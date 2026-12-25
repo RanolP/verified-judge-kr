@@ -10,13 +10,12 @@
    "unproved:no_facts": 7,
    "partial": 7,
    "proved": 5,
-   "assessments": 6,
-   "with_assess": 4,
+   "assessments": 7,
+   "with_assess": 5,
    "same_case": 4,
    "unproved:vocab_gap": 1,
    "unproved:rule_gap": 3,
-   "unproved:court_undetermined": 3,
-   "proved_pure": 1
+   "unproved:court_undetermined": 3
   },
   "validation": {
    "issues": 7,

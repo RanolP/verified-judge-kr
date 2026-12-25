@@ -1,0 +1,143 @@
+{
+ "area": "vat21",
+ "title": "부가가치세 영세율 (구 부가가치세법 제11조, 구 시행령 제24조·제26조)",
+ "lean_ns": "VJK.VAT.ZeroRate",
+ "lean_dir": "VerifiedJudgeKr/VAT/ZeroRate",
+ "rules_module": "VerifiedJudgeKr.VAT.ZeroRate.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "zero": [
+   "ZeroRated w",
+   "PracticeProtected w",
+   "RecipientQualifies w",
+   "ReceiptByBank w"
+  ],
+  "notZero": [
+   "¬ ForeignEarning w",
+   "¬ GovSupply w",
+   "¬ LocalCreditSupply w",
+   "¬ ExportSupply w",
+   "¬ DirectProcessing w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "RecipientQualifies w",
+  "ReceiptByBank w",
+  "¬ ForeignEarning w",
+  "¬ GovSupply w",
+  "¬ LocalCreditSupply w",
+  "¬ ExportSupply w",
+  "¬ DirectProcessing w"
+ ],
+ "conclusion_ko": {
+  "zero": "영세율을 적용한다(과세관행으로 보호하는 경우 포함)",
+  "notZero": "영세율을 적용하지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "exportConfirmed",
+  "orderHarmRecognized",
+  "coreAbroad",
+  "quasiAgent",
+  "longNonTax",
+  "intentShown",
+  "generallyAccepted"
+ ],
+ "rule_predicates": [
+  "ExportSupply",
+  "LocalCreditSupply",
+  "OverseasService",
+  "RecipientQualifies",
+  "ReceiptByBank",
+  "ListedOk",
+  "ForeignEarning",
+  "GovSupply",
+  "DirectProcessing",
+  "ProcessingService",
+  "ZeroRated",
+  "PracticeProtected"
+ ],
+ "doctrines": {
+  "docs_not_required": {
+   "text": "첨부서류를 내지 않아도 영세율 적용대상임이 확인되면 영세율을 적용한다",
+   "sources": [
+    "2004두8224"
+   ]
+  },
+  "processing_export": {
+   "text": "임가공 목적의 원자재 반출만으로는 영세율 적용대상 공급이 아니다",
+   "sources": [
+    "99두9247"
+   ]
+  },
+  "lc_after": {
+   "text": "내국신용장 개설을 전제로 먼저 공급하고 뒤에 개설된 재화도 수출하는 재화에 포함한다",
+   "sources": [
+    "83누569",
+    "84누148",
+    "84누294"
+   ]
+  },
+  "order_harm": {
+   "text": "징수질서를 해하는 특별한 사정이 있으면 영세율을 적용하지 않고 그 사정은 개별적으로 증명되어야 한다",
+   "sources": [
+    "2007두18093"
+   ]
+  },
+  "overseas_core": {
+   "text": "단일한 용역의 중요하고 본질적인 부분이 국외에서 이루어지면 국외 제공 용역이다",
+   "sources": [
+    "2014두8766"
+   ]
+  },
+  "pe_direct": {
+   "text": "국내사업장이 있어도 직접 계약으로 그 사업장을 거치지 않고 공급하면 국내사업장이 없는 경우와 같다",
+   "sources": [
+    "84누529",
+    "84누571",
+    "84누648",
+    "85누133",
+    "85누140",
+    "85누248",
+    "85누369",
+    "85누484",
+    "85누539"
+   ]
+  },
+  "strict_payment": {
+   "text": "대금을 외국환은행에서 받으라는 요건은 훈시규정이 아니며 엄격히 해석한다",
+   "sources": [
+    "83누409",
+    "2005두12718"
+   ]
+  },
+  "quasi_agent": {
+   "text": "준위탁매매인에 의한 용역 공급에도 부가가치세법 제6조 제5항이 유추적용된다",
+   "sources": [
+    "2004두12117",
+    "2006두1098",
+    "2006두9337"
+   ]
+  },
+  "exporter_direct": {
+   "text": "수출재화임가공용역의 수출업자는 내국물품을 직접 반출하는 수출업자에 한정한다",
+   "sources": [
+    "88누2182"
+   ]
+  },
+  "practice": {
+   "text": "비과세관행은 장기간 불과세, 과세하지 않는다는 의사의 대외 표시, 일반 납세자의 수용을 요한다",
+   "sources": [
+    "2007두19294"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/부가가치세법/법률/제11조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제24조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제26조/index.tsv"
+ ]
+}

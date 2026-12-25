@@ -9,7 +9,9 @@
  "goals": {
   "lawful": [
    "Lawful w",
-   "HardToAssess w"
+   "HardToAssess w",
+   "Lawful w ∧ ¬ CorpPriceExempt w",
+   "Lawful w ∧ ¬ w.reasonableTrade"
   ],
   "unlawful": [
    "¬ Lawful w",
@@ -37,7 +39,8 @@
   "suppApplied",
   "unfit",
   "notAsIs",
-  "insiderBuyer"
+  "insiderBuyer",
+  "reasonableTrade"
  ],
  "rule_predicates": [
   "OldLaw",
@@ -57,7 +60,7 @@
   "HardToAssess",
   "DeemedMarket",
   "Lawful",
-  "Excluded", "Misapplied",
+  "Excluded", "Misapplied", "CorpPriceExempt",
   "isShare",
   "SmallLot",
   "monthsAfter",
@@ -67,6 +70,7 @@
   "deadlineOf"
  ],
  "doctrines": {
+  "economic_rationality": {"text": "특수관계인과의 거래가액이 법령의 시가와 달라도, 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 있다고 볼 특별한 사정이 있으면 부당행위계산 부인을 적용하지 않는다", "sources": ["2016두43411"]},
   "reserve_not_income": {"text": "조특법 제4조·제9조의 준비금 환입액은 가공의 익금이므로 비상장주식의 순손익가치를 산정할 때 순손익액에 가산할 수 없다", "sources": ["2011두22280"]},
   "pledge_rule_not_for_net_asset": {"text": "담보재산 평가 규정(구 상속세법 제9조 제4항, 시행령 제5조의2)은 주식 자체가 담보인 경우에만 적용하고 순자산가액 산정에는 적용하지 않는다", "sources": ["95누5301", "94누4783"]},
   "objective_value": {

@@ -1,5 +1,36 @@
 # 출자자·사업양수인의 제2차 납세의무 형식화 (국세기본법 제39조, 제41조)
 
+## 구조: 판결문 문장 → 명제 → theorem
+
+옛 구조(`by decide`로 규칙 출력과 판결을 비교)의 Lean 파일과 `scripts/nts39/`를 지우고 다음으로 바꿨다. 옮기는 규칙은 `docs/ledger_guide.md`.
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/NTS/SecondaryLiability/Rules.lean` | 원자 사실의 어휘(`World`)와 규칙 |
+| `VerifiedJudgeKr/NTS/SecondaryLiability/Cases/C*.lean` | 판결 하나에 파일 하나(108개). `scripts/ledger/build.py`가 대장에서 만든다 |
+| `VerifiedJudgeKr/NTS/SecondaryLiability/Cases.lean` | 판결 파일 전부를 import한다. 루트 `VerifiedJudgeKr.lean`에 연결돼 `lake build`가 확인한다 |
+| `docs/nts39/ledger/<사건번호>.json` | 문장 대장(108건): 판결문의 문장과 분류, 쟁점별 명제 |
+| `docs/nts39/rules.json` | 허용 목표, 평가적 술어, 판례 법리와 출처 판결 |
+| `docs/nts39/ledger_summary.json` | 집계 |
+| `docs/nts39/rules_notes.md` | 규칙 설계 기록 |
+| `docs/nts39/ledger_gaps.txt` | 어휘·규칙 공백 |
+
+**명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+### 결과 (사후 검증)
+
+판결을 이미 본 뒤의 수치다. "옛 재현"은 입력한 판단값에 옛 규칙을 적용한 출력이 판결과 같은 쟁점 수이고, "증명됨"은 판결문 구절에서 옮긴 전제로 결론을 증명한 쟁점 수여서 재는 것이 다르다.
+
+| 세트 | 쟁점 | 옛 재현 | 증명됨 | 판단 전제 없이 | 받은 판단 전제 수 | 미증명 | 그중 부분 증명 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 보정용 | 19 | 18/19 | 10 | 2 | 14 | 9 | 8 |
+| 검증용 | 4 | 2/4 | 2 | 1 | 1 | 2 | 1 |
+| hold-out | 102 | 93/102 | 66 | 10 | 63 | 36 | 18 |
+
+## 이전 구조의 기록
+
+아래는 지운 파일(옛 `SecondaryLiability*.lean`, `scripts/nts39/` 등)에 관한 기록이다. 거기 적힌 파일 경로와 수치는 현재 코드의 것이 아니다.
+
 Lean 코드는 `VerifiedJudgeKr/NTS/`에 있다.
 
 | 파일 | 내용 |
@@ -9,13 +40,13 @@ Lean 코드는 `VerifiedJudgeKr/NTS/`에 있다.
 | `SecondaryLiabilityCalibration.lean` | 보정용 판례 (`scripts/nts39/calibration.tsv`, `scripts/nts39/gen.sh`) |
 | `SecondaryLiabilityValidation.lean`, `SecondaryLiabilityHoldout.lean` | 검증용·hold-out 판례 (규칙 고정 후) |
 
-## 판례 집합
+### 판례 집합
 
 참조조문에 국세기본법 제38조~제41조를 든 세무 대법원 판결 151건. 보정용 2000~2014년 18건, 검증용 2015년 이후 17건,
 hold-out 2000년 전 116건(규칙 고정 후 추출). 지정 절차·제척기간·주된 납세의무 자체만 다룬 쟁점은 넣지 않는다.
 추출 지침 `extract_prompt.md`, 원자료 `calibration_extract.json`. 변환은 `scripts/nts39/tsv_from_extract.py`(기계 변환).
 
-## 조문 버전
+### 조문 버전
 
 `versions.md` 참조. 모형에 넣은 시점:
 - 과점주주 기준: 2006년까지 성립분 51% 이상, 2007. 1. 1. 이후 성립분 50% 초과(제8139호 부칙 제4조).
@@ -23,7 +54,7 @@ hold-out 2000년 전 116건(규칙 고정 후 추출). 지정 절차·제척기�
   2012년부터 과점주주 정의 자체에 실질 행사. `literal`은 1993. 12. 31.부터 실질 행사 요건을 둔다(1994~1998 최다 출자자 유형은 근사).
 - 상장법인 제외: 1975~2014년, 2021년 이후. 2015~2020년 성립분은 제외 없음.
 
-## 규칙
+### 규칙
 
 | | `literal` | `calibrated` |
 |---|---|---|
@@ -34,7 +65,7 @@ hold-out 2000년 전 116건(규칙 고정 후 추출). 지정 절차·제척기�
 
 판결이 적지 않은 요건은 다툼이 없는 것으로 본다. 책임 한도(1999년부터 지분비율)는 액수 문제라 성립 여부에 넣지 않는다.
 
-## 결과
+### 결과
 
 | 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
 |---|---|---|---|
@@ -47,7 +78,7 @@ hold-out에서 `literal`과 `calibrated`의 차이(19건)는 대부분 1993년 �
 `calibrated` 실패 12건: 심리미진 환송 5건(미기재 요건을 다툼 없음으로 보는 규칙의 한계), 사업양수인 확정 시점 3건, 지분율 미기재 부정 4건.
 검증 실패 2건: 2차 출자자(과점주주의 과점주주), 영어조합법인 출자자 — 법인 형태·출자 단계 입력이 없다.
 
-## 한계
+### 한계
 
 - 사업양수인의 "양수일 이전에 확정된 국세" 요건(확정 시점)은 입력에 없다(2010두3428-2 실패).
 - 1994~1998년 문언의 '최다 출자자'·'임원' 유형은 실질 행사 요건으로 근사한다.

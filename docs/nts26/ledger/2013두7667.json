@@ -707,7 +707,7 @@
    "model": "tax := .corporate\nassessed := 20100408\nfraudAct := True\nevaded := True\nfilingDue := 20020331",
    "same_case_doctrine": [],
    "goal": "Within w",
-   "proof": "refine ⟨20020401, 10, startsOn_filing w 20020331 20020401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 hf.f6 (by decide),\n  ?_, by rw [hf.f4]; decide⟩\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])\n  (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)",
+   "proof": "refine ⟨20020401, 10, startsOn_filing w 20020331 20020401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun h => by simp [hf.f1] at h) hf.f6 (by decide),\n  ?_, by rw [hf.f4]; decide⟩\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])\n  (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩"
   },
   {
@@ -790,7 +790,7 @@
    "model": "tax := .corporate\nassessed := 20100408\nfraudAct := True\nevaded := True\nfilingDue := 20050331",
    "same_case_doctrine": [],
    "goal": "Within w",
-   "proof": "refine ⟨20050401, 10, startsOn_filing w 20050331 20050401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 hf.f6 (by decide),\n  ?_, by rw [hf.f4]; decide⟩\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])\n  (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)",
+   "proof": "refine ⟨20050401, 10, startsOn_filing w 20050331 20050401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun h => by simp [hf.f1] at h) hf.f6 (by decide),\n  ?_, by rw [hf.f4]; decide⟩\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])\n  (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩"
   }
  ],

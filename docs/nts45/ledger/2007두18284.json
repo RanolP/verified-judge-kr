@@ -1926,7 +1926,7 @@
     {
      "name": "f1",
      "src": "b18",
-     "quote": "이 사건 부가금에 대하여 원천징수한 이자소득세 중",
+     "quote": "원고는 2002. 12. 31. 피고에게 이 사건 부가금에 대하여 원천징수한 이자소득세 중",
      "prop": "w.claimant = .withholdingAgent",
      "accepted": {
       "how": "affirmed",

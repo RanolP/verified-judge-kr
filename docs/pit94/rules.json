@@ -1,0 +1,231 @@
+{
+ "area": "pit94",
+ "title": "양도소득 과세대상 자산 (소득세법 제94조, 구 소득세법 제23조)",
+ "lean_ns": "VJK.PIT.CapitalAsset",
+ "lean_dir": "VerifiedJudgeKr/PIT/CapitalAsset",
+ "rules_module": "VerifiedJudgeKr.PIT.CapitalAsset.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Taxable w",
+   "LandItem w",
+   "RightItem w",
+   "AccessoriesTaxable w",
+   "ForeignCorpCharge w"
+  ],
+  "unlawful": [
+   "¬ Taxable w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "LandItem w",
+  "RightItem w"
+ ],
+ "conclusion_ko": {
+  "lawful": "과세대상 자산의 양도로 과세한 것이 적법하다",
+  "unlawful": "그 과세는 위법하다",
+  "undetermined": "결론을 내지 않았다(파기환송 등)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "reachedBuildingStage",
+  "integratedWithLand",
+  "keptBuyerPosition",
+  "aimsAtRealty",
+  "sameAsShare",
+  "realEstateBusiness",
+  "decreeValid"
+ ],
+ "rule_predicates": [
+  "Since",
+  "OldArticle",
+  "LandItem",
+  "AccessoriesTaxable",
+  "RightItem",
+  "RelocationCharge",
+  "ShareItem",
+  "LawOf2001To2010",
+  "Threshold",
+  "MajorShareholder",
+  "LentSharesCounted",
+  "ListedShareCharge",
+  "OldKosdaqCharge",
+  "UnlistedShareCharge",
+  "Taxable",
+  "BusinessExcluded",
+  "ForeignShareCharge",
+  "ForeignCorpCharge"
+ ],
+ "doctrines": {
+  "reconstruction_right": {
+   "text": "재건축조합원의 입주자로 선정된 지위는 부동산을 취득할 수 있는 권리이고 사업계획승인 때 취득한다",
+   "sources": [
+    "2005두5369"
+   ]
+  },
+  "acquisition_purpose": {
+   "text": "부동산을 취득할 수 있는 권리는 부동산 자체의 취득을 주목적으로 하는 권리다",
+   "sources": [
+    "98두205"
+   ]
+  },
+  "enumeration": {
+   "text": "소득세법은 열거주의라 규정하지 않은 양도소득은 과세대상에서 제외한다",
+   "sources": [
+    "2007두4490"
+   ]
+  },
+  "lent_shares": {
+   "text": "주식대차로 차주에게 이전된 대차주식은 기준일 현재 대주의 소유 주식이 아니다",
+   "sources": [
+    "2007두11092"
+   ]
+  },
+  "structure_in_land": {
+   "text": "토지와 일체화되어 독립한 객체성을 잃은 구축물의 양도 대가는 토지 양도소득에 포함된다",
+   "sources": [
+    "2011두23016"
+   ]
+  },
+  "under_construction": {
+   "text": "사회관념상 건물 단계에 이르지 못한 신축 중 건물은 토지의 일부다",
+   "sources": [
+    "98두20018"
+   ]
+  },
+  "buyer_position": {
+   "text": "매수인 지위를 그대로 유지하면서 다시 매매계약을 체결하면 부동산의 양도다",
+   "sources": [
+    "2013두10519"
+   ]
+  },
+  "year_of_law": {
+   "text": "양도 당시 부칙 적용례에 따라 대주주 지분율 기준의 시행령 판을 고른다",
+   "sources": [
+    "2012두7400"
+   ]
+  },
+  "mid_year_major": {
+   "text": "사업연도 중 기준 지분율에 이르면 그 뒤 미달해도 그 사업연도 양도분은 대주주 양도다",
+   "sources": [
+    "2012두7400"
+   ]
+  },
+  "business_income": {
+   "text": "사업소득인지는 수익 목적과 계속성·반복성을 사회통념으로 판단한다",
+   "sources": [
+    "97누17674"
+   ]
+  },
+  "foreign_corp_decree": {
+   "text": "외국법인 기타자산 주식의 요건을 따로 정한 법인세법 시행령 조항은 유효하다",
+   "sources": [
+    "2010두11948",
+    "2010두20164",
+    "2010두26858"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/소득세법/법률/제94조/index.tsv",
+   "공포번호": "02705",
+   "시행일자": "1975-01-01",
+   "article": "제94조",
+   "sha256": "98f91e209ea7afb918998ae914786bed3d8b6bc004ed0c566773a01492da4324"
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제94조/index.tsv",
+   "공포번호": "04803",
+   "시행일자": "1996-01-01",
+   "article": "제94조",
+   "sha256": "4d92273cf36f7a482ebe5732b1082afc8bee3cd7029bb1365ee5d2faf9fe6bb1"
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제94조/index.tsv",
+   "공포번호": "05580",
+   "시행일자": "1999-01-01",
+   "article": "제94조",
+   "sha256": "2ae4c1cf0eb74d00c8bf605d9b8a0cfdb4fdf46866b8309355ed737465aed483"
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제94조/index.tsv",
+   "공포번호": "06292",
+   "시행일자": "2001-01-01",
+   "article": "제94조",
+   "sha256": "93f3afe980dd20f8b5d06051571c04f1a2ec2e05c9ce3143f2503254077d66d0"
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제94조/index.tsv",
+   "공포번호": "16834",
+   "시행일자": "2020-01-01",
+   "article": "제94조",
+   "sha256": "7ad20e199555949ebd0bd0ee54465be2c0c0a81fe501e46225468446cce0f0cb"
+  },
+  {
+   "path": "data/statutes/소득세법/법률/제23조/index.tsv",
+   "note": "02705, 03098, 04281"
+  },
+  {
+   "path": "legalize-kr kr/소득세법/시행령.md 이력",
+   "article": "제157조④⑤, 제178조의2②",
+   "note": "저장소에 없음. 수치는 판결문이 말한 것을 옮김"
+  },
+  {
+   "path": "legalize-kr kr/법인세법/시행령.md 이력",
+   "article": "제132조⑩ 2호",
+   "note": "저장소에 없음"
+  },
+  {
+   "path": "kr/법인세법/시행령.md",
+   "공포번호": "17033",
+   "시행일자": "2001-01-01",
+   "article": "제132조",
+   "sha256": "7e19c2d00c6c6416df3a6163d64fb2df68aa884b4dc7eb12b54fadb824fdf308"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "15969",
+   "시행일자": "1999-01-01",
+   "article": "제157조",
+   "sha256": "b33252a08d00610efeba3213021bb31525d670bb23233a96339d11db00665753"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "16664",
+   "시행일자": "2000-01-01",
+   "article": "제157조",
+   "sha256": "258370332e69aca216346714d66931d4800da53514a4cabf91da5c0ffe3fda0d"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "17032",
+   "시행일자": "2001-01-01",
+   "article": "제157조",
+   "sha256": "c92b00e14d3a84409c198738966551f0e4cd676c20c473f09f9872ea47781568"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "18988",
+   "시행일자": "2005-08-05",
+   "article": "제157조",
+   "sha256": "3b39e65faf4aa651d731f33e1373596c1e151f99fc97f25ca7b10976ff72ed2e"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "24356",
+   "시행일자": "2013-02-15",
+   "article": "제157조",
+   "sha256": "34bc01e89748f53ca3279a572037e84d7b5c3b03ff9878e05fc6d76b89fb85ff"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "14083",
+   "시행일자": "1994-01-01",
+   "article": "제44조",
+   "sha256": "148bf8d0500b13e751c6ae356d92c6e882705f045e472824f7e91b363d6f8766"
+  }
+ ]
+}

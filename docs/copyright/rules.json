@@ -1,0 +1,604 @@
+{
+ "area": "copyright",
+ "title": "저작권 침해 (저작권법)",
+ "lean_ns": "VJK.Copyright.Ledger",
+ "lean_dir": "VerifiedJudgeKr/Copyright",
+ "rules_module": "VerifiedJudgeKr.Copyright.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "infringe": [
+   "Infringes w",
+   "UnlawfulAct w",
+   "Infringes w ∧ CanAssert w",
+   "Infringes w ∧ TemporaryCopyExemptionInapplicable w",
+   "Infringes w ∧ NotExhausted w",
+   "UnlawfulAct w ∧ NotExhausted w",
+   "Infringes w ∧ RecordExemptionInapplicable w"
+  ],
+  "noInfringe": [
+   "NotInfringes w"
+  ],
+  "complaintValid": [],
+  "licenseEffective": [],
+  "isWork": [
+   "Protected w"
+  ],
+  "isReproduction": [
+   "IsReproduction w"
+  ],
+  "notDistribution": [
+   "NotDistribution w"
+  ],
+  "aiding": [
+   "AidingOffense w"
+  ],
+  "exemptionFails": [
+   "NonProfitExemptionInapplicable w"
+  ],
+  "notSolePrincipal": [
+   "NotSolePrincipal w"
+  ],
+  "publicTransmission": [
+   "CommunicationToPublic w"
+  ],
+  "attributionBreach": [
+   "AttributionBreach w"
+  ],
+  "noStanding": [
+   "LacksStanding w"
+  ],
+  "recordExemptionFails": [
+   "RecordExemptionInapplicable w"
+  ],
+  "aidingSharing": [
+   "AidingSharing w"
+  ],
+  "noExhibition": [
+   "NoExhibitionInfringement w"
+  ],
+  "noFalseAttribution": [
+   "NoFalseAttributionPublication w"
+  ],
+  "complaintInvalid": [],
+  "noIdentityBreach": [
+   "NoIdentityBreach w"
+  ],
+  "quotationFails": [
+   "QuotationInapplicable w"
+  ],
+  "privateCopyFails": [
+   "PrivateCopyInapplicable w"
+  ],
+  "noGeneralFairUse": [
+   "NoGeneralFairUse w"
+  ],
+  "similarByPhoto": [
+   "SimilarByPhotographing w"
+  ],
+  "noAidingByLink": [
+   "NotAidingByLink w"
+  ],
+  "reliance": [
+   "Reliance w",
+   "SimilarByPhotographing w",
+   "NotJointWork w",
+   "NotSolePrincipal w",
+   "FalseAttributionPublication w",
+   "UnlawfulAct w ∧ NotExhausted w"
+  ],
+  "jointDefenseFails": [
+   "NotJointWork w"
+  ],
+  "notAcquirer": [
+   "NotAcquiredCopyUse w"
+  ],
+  "falseAttribution": [
+   "FalseAttributionPublication w"
+  ],
+  "aidingByLink": [
+   "AidingByLink w"
+  ],
+  "consentIrrevocable": [
+   "ConsentNotRevocable w"
+  ],
+  "notJointWork": [
+   "NotJointWork w"
+  ],
+  "other": [],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "UnlawfulAct w",
+  "Protected w",
+  "IsReproduction w",
+  "NotDistribution w",
+  "NonProfitExemptionInapplicable w",
+  "CommunicationToPublic w",
+  "RecordExemptionInapplicable w",
+  "QuotationInapplicable w",
+  "PrivateCopyInapplicable w",
+  "NoGeneralFairUse w",
+  "Reliance w",
+  "SimilarByPhotographing w",
+  "NotJointWork w",
+  "NotSolePrincipal w",
+  "FalseAttributionPublication w",
+  "UnlawfulAct w ∧ NotExhausted w"
+ ],
+ "conclusion_ko": {
+  "infringe": "침해(유죄·책임 인정 방향)",
+  "noInfringe": "침해 아님(무죄·책임 부정 방향)",
+  "complaintValid": "고소 있음(공소제기 유효)",
+  "licenseEffective": "이용허락의 효력을 다툴 수 없음",
+  "isWork": "저작물 인정(그 밖의 요건은 판단 안 함)",
+  "isReproduction": "복제에 해당",
+  "notDistribution": "배포에 해당하지 않음",
+  "aiding": "방조 성립",
+  "exemptionFails": "비영리 공연·방송 면책 대상이 아님",
+  "notSolePrincipal": "그 죄의 단독정범이 아님",
+  "publicTransmission": "공중에 대한 전송임",
+  "attributionBreach": "성명표시권 침해",
+  "noStanding": "원고적격 없음",
+  "recordExemptionFails": "판매용 음반 재생 면책 대상이 아님",
+  "aidingSharing": "공유 서비스 방조 유죄",
+  "noExhibition": "전시권 침해 불성립",
+  "noFalseAttribution": "저작자 허위표시 공표죄 불성립",
+  "complaintInvalid": "적법한 고소 없음(공소기각)",
+  "noIdentityBreach": "동일성유지권 침해 아님",
+  "quotationFails": "인용 면책 대상이 아님",
+  "privateCopyFails": "사적 복제가 아님",
+  "noGeneralFairUse": "일반 공정이용 항변 불가",
+  "similarByPhoto": "촬영물과 원저작물의 실질적 유사성 인정",
+  "noAidingByLink": "링크에 의한 방조 불성립",
+  "reliance": "의거관계 인정",
+  "jointDefenseFails": "공동저작 항변 배척",
+  "notAcquirer": "취득 복제물 업무상 사용 간주침해 불성립",
+  "falseAttribution": "저작자 허위표시 공표죄 성립",
+  "aidingByLink": "링크에 의한 방조 성립",
+  "consentIrrevocable": "공표 동의 철회 불가",
+  "undetermined": "결론 없음",
+  "notJointWork": "공동저작물이 아님(결합저작물)",
+  "other": "저작권 침해 성립 여부가 아닌 쟁점(손해액·계약 해석·절차·다른 법령)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "workUndisputed",
+  "holderUndisputed",
+  "restCommonplace",
+  "specialGrantRecognized",
+  "shownAfter20000701",
+  "compilationRightTransferred",
+  "sharedPartsCommonplace",
+  "distinctivePartsDiffer",
+  "serverStorageProven",
+  "infringementEasilyKnown",
+  "postingAwarenessApparent",
+  "negligibleAddedExpression",
+  "litigationTrustNeeded",
+  "trusteeLicenseSucceeded",
+  "partRecognizableAsPart",
+  "riskOfMisperception",
+  "creativityUndisputed",
+  "governedByLawBeforeFairUseClause",
+  "onlyIncidentalInclusion",
+  "bothContributedExpression",
+  "contributionsInseparable",
+  "accessOpportunity",
+  "copyMadeWithHolderPermission",
+  "ramCopyHasOwnEconomicValue",
+  "licensePremisedOnProtection",
+  "ramCopyHasIndependentValueHere",
+  "manageControlFeasible",
+  "designFeeLargelyPaid",
+  "stoppingCausesGreatLoss",
+  "completedPartBenefitsOwner",
+  "priorAuthorMeantOwnCompleteWork",
+  "madeInfringingCopyHimself",
+  "fixedOnlyForStoreService"
+ ],
+ "rule_predicates": [
+  "AidingByLink",
+  "AidingOffense",
+  "AidingSharing",
+  "AttributionBreach",
+  "CanAssert",
+  "CommunicationToPublic",
+  "ConsentNotRevocable",
+  "ExcludedFromComparison",
+  "Facilitates",
+  "FalseAttributionPublication",
+  "HasRight",
+  "Infringes",
+  "IsReproduction",
+  "JointAuthors",
+  "LacksStanding",
+  "LicenseRetained",
+  "NoExhibitionInfringement",
+  "NoFalseAttributionPublication",
+  "NoGeneralFairUse",
+  "NoIdentityBreach",
+  "NoReproduction",
+  "NoRight",
+  "NoTakedownDuty",
+  "NoUse",
+  "NonProfitExemptionInapplicable",
+  "NotAcquiredCopyUse",
+  "NotAidingByLink",
+  "NotDistribution",
+  "NotExhausted",
+  "NotInfringes",
+  "NotJointWork",
+  "NotSimilar",
+  "NotSolePrincipal",
+  "PrivateCopyInapplicable",
+  "Protected",
+  "QuotationInapplicable",
+  "RecordExemptionInapplicable",
+  "Reliance",
+  "SimilarByPhotographing",
+  "TemporaryCopyExemptionInapplicable",
+  "UnlawfulAct",
+  "Unpermitted",
+  "Unprotected",
+  "Uses",
+  "World"
+ ],
+ "doctrines": {
+  "prior_copy": {
+   "text": "남의 것을 단순히 모방한 것은 창작물이 아니다",
+   "sources": [
+    "2002도965",
+    "2002도446"
+   ]
+  },
+  "prior_and_common": {
+   "text": "먼저 있던 것과 겹치는 부분을 빼면 통상적인 표현뿐이면 창작성이 없다",
+   "sources": [
+    "2002도965",
+    "2001다50586"
+   ]
+  },
+  "karaoke_perf": {
+   "text": "공개된 장소인 노래방에서 고객에게 음악을 재생해 이용하게 한 것은 공연이다",
+   "sources": [
+    "2001도4100"
+   ]
+  },
+  "net_broadcast": {
+   "text": "구법의 방송에는 인터넷방송과 같은 전송도 포함된다",
+   "sources": [
+    "2002다66946"
+   ]
+  },
+  "producer_scope": {
+   "text": "음반제작자에 대한 이용허락은 원반 제작·보통 음반 복제·판매에 한정된다(특별한 사정이 없는 한)",
+   "sources": [
+    "2001다60682",
+    "2004다10756"
+   ]
+  },
+  "machine_scope": {
+   "text": "노래방 기기 제작업자에 대한 이용허락은 영업자의 공중 재생에 미치지 않는다",
+   "sources": [
+    "2001도4100"
+   ]
+  },
+  "registration_third": {
+   "text": "저작재산권 침해자는 양도등록 흠결을 주장할 수 있는 제3자가 아니다",
+   "sources": [
+    "2004다10756"
+   ]
+  },
+  "facilitation": {
+   "text": "방조는 타인의 침해를 용이하게 하는 직접·간접의 모든 행위다",
+   "sources": [
+    "2005다11626"
+   ]
+  },
+  "translation_compare": {
+   "text": "번역저작권 침해는 번역자가 부가한 창작적 표현만 대비한다",
+   "sources": [
+    "2005다44138"
+   ]
+  },
+  "sharing_not_distribution": {
+   "text": "공유폴더에 담아 둔 것은 배포가 아니다",
+   "sources": [
+    "2005도872"
+   ]
+  },
+  "aiding_reproduction": {
+   "text": "장래의 침해를 예상하고 용이하게 한 것도 방조이며 미필적 고의로 충분하다",
+   "sources": [
+    "2005도872"
+   ]
+  },
+  "compare_creative_only": {
+   "text": "실질적 유사성은 창작적 표현만 대비한다",
+   "sources": [
+    "2007다63409"
+   ]
+  },
+  "link_no_use": {
+   "text": "심층링크·직접링크는 복제·전송이 아니다",
+   "sources": [
+    "2008다77405",
+    "2009다4343",
+    "2009다5643",
+    "2009다80637"
+   ]
+  },
+  "osp_duty": {
+   "text": "불법성이 명백하지 않고 게시를 인식할 수 있었음이 명백하지 않으면 삭제·차단의무가 없다",
+   "sources": [
+    "2009다4343",
+    "2009다5643",
+    "2009다80637"
+   ]
+  },
+  "facts_not_protected": {
+   "text": "사실·정보 자체는 보호대상이 아니다",
+   "sources": [
+    "2009도291"
+   ]
+  },
+  "actual_user_only": {
+   "text": "직접 취득해 업무상 사용한 사람만 그 죄의 행위자다",
+   "sources": [
+    "2009도6256"
+   ]
+  },
+  "standing_trust": {
+   "text": "임의적 소송신탁은 합리적 필요가 있을 때만 허용된다",
+   "sources": [
+    "2010다87474"
+   ]
+  },
+  "commercial_record": {
+   "text": "판매용 음반은 시중에 판매할 목적으로 제작된 음반이다",
+   "sources": [
+    "2010다87474"
+   ]
+  },
+  "minor_change": {
+   "text": "원저작물에 다소의 수정·증감을 가한 것에 불과하면 2차적저작물이 아니다",
+   "sources": [
+    "2010다66637"
+   ]
+  },
+  "exhibition_scope": {
+   "text": "전시권은 미술·건축·사진저작물에만 있다",
+   "sources": [
+    "2010도4468"
+   ]
+  },
+  "partial_use_identity": {
+   "text": "일부를 그대로 이용하고 일부임을 쉽게 알 수 있으며 왜곡·오인 우려가 없으면 동일성유지권 침해가 아니다",
+   "sources": [
+    "2011다101148"
+   ]
+  },
+  "trustee_license": {
+   "text": "신탁 종료 뒤에는 승계 약정 없이 수탁자의 이용허락으로 위탁자에게 대항할 수 없다",
+   "sources": [
+    "2011다101148"
+   ]
+  },
+  "content_ethics": {
+   "text": "창작적 표현형식이면 저작물이고 내용의 윤리성은 묻지 않는다",
+   "sources": [
+    "2011도10872"
+   ]
+  },
+  "quotation_subordinate": {
+   "text": "인용은 인용저작물이 주, 피인용저작물이 종이어야 한다",
+   "sources": [
+    "2011도5835"
+   ]
+  },
+  "corporate_copy": {
+   "text": "기업 내부의 업무상 복제는 사적 복제가 아니다",
+   "sources": [
+    "2011도5835"
+   ]
+  },
+  "no_general_fair_use": {
+   "text": "일반조항 신설 전에는 일반적 공정이용 법리가 없다",
+   "sources": [
+    "2011도5835"
+   ]
+  },
+  "photographed_similarity": {
+   "text": "부수적 이용이 아니고 원저작물이 그대로 느껴지면 실질적으로 유사하다",
+   "sources": [
+    "2012도10777"
+   ]
+  },
+  "link_not_aiding": {
+   "text": "링크 행위만으로는 방조가 아니다(2017도19025로 변경된 법리)",
+   "sources": [
+    "2012도13748"
+   ]
+  },
+  "joint_author_use": {
+   "text": "공동저작자의 무합의 이용은 저작재산권 침해가 아니다",
+   "sources": [
+    "2012도16066"
+   ]
+  },
+  "reliance_presumption": {
+   "text": "접근가능성과 유사성이 있으면 의거관계가 추정된다",
+   "sources": [
+    "2013다14378"
+   ]
+  },
+  "prior_author_intent": {
+   "text": "선행 저작자에게 자기 완결 의사만 있으면 공동창작 의사가 없다",
+   "sources": [
+    "2014도16517"
+   ]
+  },
+  "terms_breach": {
+   "text": "허락받은 복제 뒤의 사용조건 위반은 복제권 침해가 아니다",
+   "sources": [
+    "2015다1017"
+   ]
+  },
+  "temporary_copy": {
+   "text": "불가피하게 따르고 독립 가치 없는 일시적 복제는 침해가 아니다",
+   "sources": [
+    "2015다1017"
+   ]
+  },
+  "maker_not_acquirer": {
+   "text": "침해 프로그램을 만든 사람은 취득자가 아니다",
+   "sources": [
+    "2015도1877"
+   ]
+  },
+  "circumvented_license": {
+   "text": "인증 전제의 허락은 무력화 장치 이용에 미치지 않는다",
+   "sources": [
+    "2015도3352"
+   ]
+  },
+  "sculpture_copy": {
+   "text": "도안을 입체 조형물로 만드는 것은 복제다",
+   "sources": [
+    "2016도15974"
+   ]
+  },
+  "temp_copy_value": {
+   "text": "일시적 복제가 독립한 경제적 가치를 가지면 면책되지 않는다",
+   "sources": [
+    "2016다20916"
+   ]
+  },
+  "osp_specific_notice": {
+   "text": "구체적 삭제 요구·관리통제 가능성이 없으면 삭제의무가 없다",
+   "sources": [
+    "2016다271608"
+   ]
+  },
+  "false_attribution": {
+   "text": "동의·이전 공표가 있어도 저작자 허위표시 공표죄가 된다",
+   "sources": [
+    "2016도16031"
+   ]
+  },
+  "link_aiding": {
+   "text": "영리적·계속적 침해 링크 게시는 방조다(전원합의체)",
+   "sources": [
+    "2017도19025",
+    "2016도8040"
+   ]
+  },
+  "retained_design_license": {
+   "text": "설계계약이 해소되어도 일정 요건에서 설계도서 이용권은 건축주에게 유보된다",
+   "sources": [
+    "99마7466",
+    "2020다240304"
+   ]
+  },
+  "exhaustion_direct_import": {
+   "text": "외국에서 거래에 제공되지 않고 곧바로 수입되면 제20조 단서로 소진을 판단한다",
+   "sources": [
+    "2020도17863"
+   ]
+  },
+  "publish_consent_irrevocable": {
+   "text": "공표에 동의한 것으로 추정되면 동의를 철회할 수 없다",
+   "sources": [
+    "99마7466"
+   ]
+  },
+  "record_for_sale_meaning": {
+   "text": "판매용 음반은 시중에 판매할 목적으로 제작된 음반이며 고정한 때를 기준으로 판단한다",
+   "sources": [
+    "2010다87474",
+    "2016다204653",
+    "2023다290386",
+    "2023다300443"
+   ]
+  },
+  "foreign_term_expiry": {
+   "text": "국적국에서 보호기간이 만료된 외국인 실연은 국내에서도 보호기간이 인정되지 않는다",
+   "sources": [
+    "2022도2827"
+   ]
+  },
+  "publication_needs_distribution": {
+   "text": "발행은 복제하여 배포하는 것이다",
+   "sources": [
+    "2017도18230",
+    "2017도18746"
+   ]
+  },
+  "separable_contributions": {
+   "text": "각자의 이바지한 부분을 분리하여 이용할 수 있으면 공동저작물이 아니라 결합저작물이다(공동저작물의 정의 규정)",
+   "sources": [
+    "2004마639",
+    "2013다58460"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "law": "저작권법",
+   "path": "legalize-kr kr/저작권법/법률.md",
+   "versions": [
+    {
+     "법률": "제3916호",
+     "시행": "1987-07-01",
+     "sha256_16": "c34630233a471d2a"
+    },
+    {
+     "법률": "제4717호",
+     "시행": "1994-07-01",
+     "sha256_16": "714cb13c44337698"
+    },
+    {
+     "법률": "제5015호",
+     "시행": "1996-07-01",
+     "sha256_16": "edd5b1c2f2517de2"
+    },
+    {
+     "법률": "제6134호",
+     "시행": "2000-07-01",
+     "sha256_16": "8c77ae44c715dee2"
+    },
+    {
+     "법률": "제6881호",
+     "시행": "2003-07-01",
+     "sha256_16": "205d78575503ef0b"
+    },
+    {
+     "법률": "제7233호",
+     "시행": "2005-01-17",
+     "sha256_16": "0e09f57abd6b31b0"
+    },
+    {
+     "법률": "제8101호",
+     "시행": "2007-06-29",
+     "sha256_16": "bf5a6eba7150b077"
+    },
+    {
+     "법률": "제9625호",
+     "시행": "2009-07-23",
+     "sha256_16": "e00ede15c08e46aa"
+    },
+    {
+     "법률": "제10807호",
+     "시행": "2011-07-01",
+     "sha256_16": "11b8fc600844d169"
+    },
+    {
+     "법률": "제11110호",
+     "시행": "2012-03-15",
+     "sha256_16": "26332e4a476d422a"
+    }
+   ]
+  }
+ ]
+}

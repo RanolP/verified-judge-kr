@@ -203,21 +203,23 @@
      "src": "s13",
      "quote": "피고인은 2019. 7. 20. 16:25경 공소사실 기재 장소에서 공소사실 기재의 화물차량을 운전하다가",
      "prop": "w.actDate = some 20190720"
-    },
-    {
-     "name": "f2",
-     "src": "s20",
-     "quote": "이 사건 사고 당시 피고인의 혈중알코올농도 추정치는 0.028%(= 0.169% - 0.141%)가 된다고 본 다음",
-     "prop": "w.bac = some 28",
-     "note": "원심이 피고인에게 가장 유리한 수치로 추정한 운전 당시 농도다. 대법원이 s28에서 원심 판단을 수긍했다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "이는 도로교통법상 음주운전 처벌기준치인 0.03%에 미치지 아니하므로 이 사건 공소사실은 범죄의 증명이 없는 경우에 해당한다",
+     "prop": "¬ OverLimit w",
+     "note": "0.028%는 원심이 피고인에게 유리한 상수로 낸 추정치여서 인정한 농도로 받지 않는다. 대법원이 원심 판단을 수긍했다(s28)."
+    }
+   ],
    "goal": "¬ DrunkDriving w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine not_drunk_of_not_over w (not_overLimit_of_std03 w 28 ?_ hf.f2 (by decide))\nsimp [Std05, byVersion, hf.f1]",
-   "model": "actDate := some 20190720\nbac := some 28",
+   "proof": "exact not_drunk_of_not_over w ha.a1",
+   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
+   "model": "actDate := some 20190720",
    "same_case_doctrine": []
   }
  ]

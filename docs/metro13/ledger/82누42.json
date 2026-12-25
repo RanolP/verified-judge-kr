@@ -354,7 +354,7 @@
     "fixed_asset_use"
    ],
    "status": "proved",
-   "note": "판결문은 적용 시행령을 '1979.4.27 대통령령 제9439호'라고 적었으나 그 문장(s12)은 법령 문장이라 인정사실의 출처로 쓰지 않았다(`decreeAsOf`를 옮기지 않았다). 직접 업무 사용이 아니라는 판단만 전제로 옮겼다.",
+   "note": "`decreeAsOf`는 원심이 적용 시행령을 가리킨 구절(a26)에서 옮겼다. a26은 a23-a25의 법령 설명에서 이어진 문장 조각인데 judgment로 분류되어 있다(대법원 s12도 같은 번호를 법령 문장에서 적는다). 직접 업무 사용이 아니라는 판단만 판단 전제로 받았다.",
    "model": "decreeAsOf := some 9439\neventDate := some 19750331\neventPlace := some .seoul\nacqDate := some 19790401\nregDate := some 19791201",
    "same_case_doctrine": [
     "fixed_asset_use"

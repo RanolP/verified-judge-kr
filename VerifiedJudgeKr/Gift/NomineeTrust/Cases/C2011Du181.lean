@@ -93,13 +93,17 @@ structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "위 원고들이 이 사건 제2주식을 그들 명의로 인수하는 것에 대하여 위 원고들과 소외 1, 소외 2 사이에 별도의 의사합치도 있었다고 보아야 할 것이므로" -/
   a3 : w.consent = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NewTrust w := by
-  have _ := hf.f1
-  have _ := hf.f3
-  have _ := ha.a1
-  have _ := ha.a2
-  have _ := ha.a3
-  exact Or.inr (Or.inl hf.f2)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NewTrust w ∧ ¬ NoAvoidance w := by
+  refine ⟨?_, ?_⟩
+  · have _ := hf.f1
+    have _ := hf.f3
+    have _ := ha.a1
+    have _ := ha.a2
+    have _ := ha.a3
+    exact Or.inr (Or.inl hf.f2)
+  · intro h; rcases h with h | h
+    · exact h.2 ha.a1
+    · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
 

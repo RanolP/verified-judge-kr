@@ -1,5 +1,37 @@
 # 소득처분 (법인세법 §67, 시행령 §106; 구 법인세법 §32⑤, 구 시행령 §94의2)
 
+## 구조: 판결문 문장 → 명제 → theorem
+
+옛 구조(`by decide`로 규칙 출력과 판결을 비교)의 Lean 파일과 `scripts/cit67/`를 지우고 다음으로 바꿨다. 옮기는 규칙은 `docs/ledger_guide.md`.
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/CIT/Disposition/Rules.lean` | 원자 사실의 어휘(`World`)와 규칙 |
+| `VerifiedJudgeKr/CIT/Disposition/Cases/C*.lean` | 판결 하나에 파일 하나(64개). `scripts/ledger/build.py`가 대장에서 만든다 |
+| `VerifiedJudgeKr/CIT/Disposition/Cases.lean` | 판결 파일 전부를 import한다. 루트 `VerifiedJudgeKr.lean`에 연결돼 `lake build`가 확인한다 |
+| `docs/cit67/ledger/<사건번호>.json` | 문장 대장(64건): 판결문의 문장과 분류, 쟁점별 명제 |
+| `docs/cit67/rules.json` | 허용 목표, 평가적 술어, 판례 법리와 출처 판결 |
+| `docs/cit67/ledger_summary.json` | 집계 |
+| `docs/cit67/rules_notes.md` | 규칙 설계 기록 |
+| `docs/cit67/ledger_gaps.txt` | 어휘·규칙 공백 |
+| `docs/cit67/review_notes.md` | 검토 기록 |
+
+**명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+### 결과 (사후 검증)
+
+판결을 이미 본 뒤의 수치다. "옛 재현"은 입력한 판단값에 옛 규칙을 적용한 출력이 판결과 같은 쟁점 수이고, "증명됨"은 판결문 구절에서 옮긴 전제로 결론을 증명한 쟁점 수여서 재는 것이 다르다.
+
+| 세트 | 쟁점 | 옛 재현 | 증명됨 | 판단 전제 없이 | 받은 판단 전제 수 | 미증명 | 그중 부분 증명 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 보정용 | 35 | 33/35 | 11 | 8 | 4 | 24 | 2 |
+| 검증용 | 5 | 3/5 | 1 | 0 | 1 | 4 | 0 |
+| hold-out | 37 | 23/37 | 15 | 15 | 0 | 22 | 0 |
+
+## 이전 구조의 기록
+
+아래는 지운 파일(옛 `Disposition*.lean`, `scripts/cit67/` 등)에 관한 기록이다. 거기 적힌 파일 경로와 수치는 현재 코드의 것이 아니다.
+
 | 파일 | 내용 |
 |---|---|
 | `VerifiedJudgeKr/CIT/Disposition.lean` | 규칙(`literal`, `calibrated`) |
@@ -9,12 +41,12 @@
 
 버전표 `versions.md`, 추출 프롬프트 `extract_prompt.md`, 보정용 추출 `cal_extract.json`, 변환 `scripts/cit67/tsv_from_extract.py`, 생성 `scripts/cit67/gen.sh`.
 
-## 선별
+### 선별
 
 참조조문에 (구) 법인세법 제67조 또는 구 법인세법 제32조가 있는 세무 대법원 판결. 보정용 2000~2014년 43건,
 검증용 2015년 이후 16건, hold-out 2000년 전 49건(규칙 고정 후 추출). 소득처분 쟁점만 쓴다.
 
-## 규칙
+### 규칙
 
 - 사외유출이 아니면 유보만 적법하다(유보 외 처분은 위법).
 - 사외유출이면 귀속자에 따라 처분한다.
@@ -31,7 +63,7 @@
   모든 시기에 같다. 시기별 차이(1989~1993 외국인 주주 배당, 1991년 이후 30% 출자임원의 대표자 의제, 2001년 이후 수정신고 회수
   사내유보 특례 등)는 판결의 사실 판단(`realRep`, `outflow`)으로 받고 날짜 조건으로 두지 않았다(가정).
 
-## 결과
+### 결과
 
 | 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
 |---|---|---|---|

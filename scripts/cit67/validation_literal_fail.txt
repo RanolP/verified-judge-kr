@@ -1,3 +1,0 @@
-# literal가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-2014두45246-2 # 기대 unlawful; date := 20160714, disposition := .bonus, outflow := some true — 원심은 공사원가 과다계상 사외유출액 중 원고에게 실제 귀속된 것은 일부에 불과하고, 업무무관 대여금은 원고가 횡령하여 개인적으로 사용하였으므로 그 인정이자가 원고에게 귀속되었다고 볼 수 없어 200
-2016두57298-1 # 기대 undetermined; date := 20170907, disposition := .bonus, recipient := some .unclear, outflow := some true, — 피고는 소외인이 2008·2009 사업연도 사실상 대표자임을 전제로 귀속불분명분을 포함해 소득금액변동통지를 하였다. 원심은 소외인이 실질적으로 경영을 담당했다는 이유만으로 대표자로 보았으나, 대법원

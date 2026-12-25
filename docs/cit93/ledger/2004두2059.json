@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 주식회사 아이피케이 (변경 전 상호 : 대한인터내셔날페인트 주식회사) (소송대리인 변호사 최정수 외 2인)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 안산세무서장 (소송대리인 변호사 진행섭)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 2004. 1. 9. 선고 2003누584 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고가 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】원심판결 이유에 의하면, 원심은 판시와 같은 사실을 인정한 다음, 구 법인세법시행령 제132조 제9항 제9호의 '국내에서 행하는 사업'의 주체는 내국법인이 아니라 외국법인만을 가리킨다고 해석함이 상당하고, 따라서 국내에 사업장이 없거나 선박구매와는 무관한 국내 사업장을 가진 해외 선주들이 국내 조선회사에 대하여 가지는 소위 오너옵션에 의하여 선박건조에 사용될 페인트의 납품회사를 원고 회사로 지정한 결과, 원고 회사가 국내 조선회사에게 페인트를 납품할 수 있도록 해주고 원고 회사가 그에 따른 수수료를 해외 선주들에게 지급하였다고 하더라도 이를 위 법조 소정의 국내에서 사업을 행하였거나 해외 선주들이 국내에서 상품중개업에 해당하는 사업을 행하는 것이라고 볼 수도 없으므로, 결국 이 사건 수수료는 외국법인이 국내에서 행하는 사업과 관련하여 제공받은 경제적 이익에 해당한다고 할 수 없다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "관련 법령과 기록에 비추어 살펴보면 원심의 위와 같은 사실인정과 판단은 수긍이 가고, 거기에 상고이유에서 주장하는 바와 같은 국내원천소득의 범위에 관한 법리오해 등의 위법이 있다고 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자인 피고가 부담하기로 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 유지담(재판장) 배기원 이강국(주심) 김용담",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,31 @@
    "id": "2004두2059-1",
    "set": "calibration",
    "old_expect": "unlawful",
-   "old_facts": "date := 20001228, category := some .other, taxKind := some .corporate, otherKind := some .benefit, domesticPayer := some true, recipientBusiness := some false, payerBusiness := some true",
-   "old_note": "'국내에서 행하는 사업'의 주체는 내국법인이 아니라 외국법인만을 가리키고, 국내 사업장이 없거나 선박구매와 무관한 국내 사업장만 가진 해외 선주들이 납품회사를 지정해 준 것을 국내에서 사업을 한 것으로 볼 수 없으므로, 수수료는 외국법인이 국내에서 행하는 사업과 관련하여 제공받은 경제적 이익이 아니라는 원심을 지지하였다."
+   "old_note": "'국내에서 행하는 사업'의 주체는 내국법인이 아니라 외국법인만을 가리키고, 국내 사업장이 없거나 선박구매와 무관한 국내 사업장만 가진 해외 선주들이 납품회사를 지정해 준 것을 국내에서 사업을 한 것으로 볼 수 없으므로, 수수료는 외국법인이 국내에서 행하는 사업과 관련하여 제공받은 경제적 이익이 아니라는 원심을 지지하였다.",
+   "court_conclusion": "unlawful",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s7",
+     "quote": "원고 회사가 그에 따른 수수료를 해외 선주들에게 지급",
+     "prop": "w.asserted = .businessBenefit"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "own_business"
+   ],
+   "model": "asserted := .businessBenefit",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 위와 같은 사실인정과 판단은 수긍이 가고"
+   },
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 쟁점은 수수료가 해외 선주 자신의 국내 사업과 관련되는지 하나이고, 판결은 그 부정(s7)을 결론으로 말한다. 인정사실(해외 선주의 납품회사 지정, 사업장 없음 또는 선박구매와 무관한 사업장)에서 사업 관련성 부존재를 끌어내는 일반 법리는 없다.",
+   "same_case_doctrine": [
+    "own_business"
+   ]
   }
  ]
 }

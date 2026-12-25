@@ -1,0 +1,108 @@
+{
+ "area": "pit39",
+ "title": "소득세 수입시기·귀속연도 (소득세법 제39조·제98조, 시행령 제45~51조·제162조)",
+ "lean_ns": "VJK.PIT.TimingTransfer",
+ "lean_dir": "VerifiedJudgeKr/PIT/TimingTransfer",
+ "rules_module": "VerifiedJudgeKr.PIT.TimingTransfer.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Upheld w",
+   "Attributed w",
+   "NotAttributed w"
+  ],
+  "unlawful": [
+   "Struck w",
+   "Attributed w",
+   "NotAttributed w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Attributed w",
+  "NotAttributed w"
+ ],
+ "conclusion_ko": {
+  "lawful": "처분(귀속 판단)이 적법하다",
+  "unlawful": "처분(귀속 판단)이 위법하다",
+  "undetermined": "결론을 내지 않았다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "firstEvent",
+  "disputeReasonable",
+  "legalBar",
+  "uncollectible"
+ ],
+ "rule_predicates": [
+  "InYear",
+  "OutYear",
+  "Disputed",
+  "Ref",
+  "Attributed",
+  "NotAttributed",
+  "Upheld",
+  "Struck"
+ ],
+ "doctrines": {
+  "disputedClaim": {
+   "text": "채권의 존부·범위에 상당한 분쟁이 있으면 판결이 확정된 때 권리가 확정된다",
+   "sources": [
+    "96누2200",
+    "96누19154",
+    "2017두56575"
+   ]
+  },
+  "exercisable": {
+   "text": "법률상 제한 없이 행사할 수 있는 채권은 권리가 확정된 것이다",
+   "sources": [
+    "2004두3328",
+    "2004두5638"
+   ]
+  },
+  "uncollectible": {
+   "text": "회수불능이 객관적으로 명백해 실현가능성이 전혀 없게 되면 과세할 수 없다",
+   "sources": [
+    "2002두1953",
+    "2009두13160",
+    "2013두6718",
+    "2010두1385"
+   ]
+  },
+  "penaltyConfirmed": {
+   "text": "계약금이 위약금이 되는 소득은 위약·해약 전에는 확정되지 않는다",
+   "sources": [
+    "98두9387"
+   ]
+  },
+  "optionExercise": {
+   "text": "주식매수선택권은 행사한 때 소득이 확정된다",
+   "sources": [
+    "2007두5172"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "legalize-kr kr/소득세법/법률.md",
+   "articles": [
+    "제39조",
+    "제98조"
+   ]
+  },
+  {
+   "path": "legalize-kr kr/소득세법/시행령.md",
+   "articles": [
+    "제45조",
+    "제46조",
+    "제48조",
+    "제49조",
+    "제50조",
+    "제51조⑦",
+    "제162조"
+   ],
+   "note": "현행 문언과 legalize-kr 이력의 옛 문언(구 제53조·제57조 포함)을 대조. 버전 경계는 rules_notes.md"
+  }
+ ]
+}

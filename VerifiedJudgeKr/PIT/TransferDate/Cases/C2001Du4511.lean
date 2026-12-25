@@ -41,15 +41,17 @@ structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "대금청산 당시 이를 미완성의 자산이라 할 수는 없고, 또한 그 지상에 원고가 도로 등의 도시기반시설공사를 진행 중이라 하여 당해 토지를 양도대상이 확정되지 아니한 자산이라고 할 수도 없는 것" -/
   a1 : ¬ w.unfinished
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
-  obtain ⟨d, hd, hy⟩ := hf.f3
-  have hy' : Nat.div d 10000 = 1994 := hy
-  have h83 : 19830101 ≤ d := by
-    have := Nat.div_mul_le_self d 10000
-    have h2 : d / 10000 = 1994 := hy
-    rw [h2] at this
-    exact Nat.le_trans (by decide) this
-  exact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) hd).lawful hf.f4 (by simp [Premise.Fits, hy])
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w ∧ ¬ w.unfinished := by
+  refine ⟨?_, ?_⟩
+  · obtain ⟨d, hd, hy⟩ := hf.f3
+    have hy' : Nat.div d 10000 = 1994 := hy
+    have h83 : 19830101 ≤ d := by
+      have := Nat.div_mul_le_self d 10000
+      have h2 : d / 10000 = 1994 := hy
+      rw [h2] at this
+      exact Nat.le_trans (by decide) this
+    exact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) hd).lawful hf.f4 (by simp [Premise.Fits, hy])
+  · exact ha.a1
 
 #assert_no_extra_axioms holding
 

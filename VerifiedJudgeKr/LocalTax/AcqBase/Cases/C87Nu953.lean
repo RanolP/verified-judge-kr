@@ -44,9 +44,11 @@ structure Assessments (w : World) : Prop where
   a1 : w.booksProve
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualBaseOk w := by
-  refine actualBaseOk_intro w .corpBooks hf.f3 ?_ ?_
+  refine actualBaseOk_intro w .corpBooks hf.f3 ?_ ?_ ?_ ?_ (by decide) (by decide)
   · simp [OldRegime, lawOff, hf.f1]
   · exact ⟨by simp [lawOn, hf.f1], hf.f4, ha.a1⟩
+  · simp [Para5Excluded, Gratuitous, lawOn, hf.f1, hf.f5]
+  · simp [SimpleExchange, hf.f5]
 
 #assert_no_extra_axioms holding
 

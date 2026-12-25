@@ -1,0 +1,79 @@
+import VerifiedJudgeKr.CIT.DomesticSource.Rules
+
+/-!
+# 대법원 2022-02-24 선고 2019두47100 (법인세원천징수처분등취소)
+
+원문: precedent-kr `세무/대법원/대법원_2022-02-24_2019두47100.md` (sha256 `c91a1569677c8c55…`).
+문장 대장: `docs/cit93/ledger/2019두47100.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.CIT.DomesticSource.Cases.C2019Du47100
+
+namespace I1
+
+/-!
+## 쟁점 2019두47100-1 — 검증용(사후 검증)
+
+법원의 결론: 과세(원천징수 포함)가 적법하지 않다
+[s26] 원문: "법리를 오해하는 등의 잘못이 없다"
+
+**미증명** (no_facts): 한·미 조세협약이 적용 대상 조약이라는 직접 문장이 인정사실·원심 소개·판단 문장에 없다(`claimed = .us`). 종전 근거는 s10의 "법률에 따라 설립된 미국법인"(국적)뿐이고, 한미조세협약을 드는 문장은 법령·법리 문장(s19, s22-s24)이며 판단 문장 s26은 "조세조약"이라고만 한다. 원심 서울고법 2019누10098은 PRECEDENT_KR에서 확인 못 함.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s25] 원문: "국내 미등록 특허권에 대한 사용료" -/
+  f2 : w.patentUnregisteredInKR = true
+  /-- [s11] 원문: "이 사건 사용료를 지급하고" -/
+  f4 : w.asserted = .royalty
+  /-- [s25] 원문: "국내 미등록 특허권에 대한 사용료" -/
+  f5 : w.object = .patent
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    patentUnregisteredInKR := true
+    asserted := .royalty
+    object := .patent }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+namespace I2
+
+/-!
+## 쟁점 2019두47100-2 — 검증용(사후 검증)
+
+법원의 결론: 과세(원천징수 포함)가 적법하지 않다
+[s29] 원문: "원심의 이러한 판단에 상고이유 주장과 같이"
+
+**미증명** (other): 규칙의 `.other`는 (차)목 요건(앞선 호에 들지 않음 ∧ (국내 관련 경제적 이익 ∨ 시행령 유사 소득))을 요구한다. 법원이 배척한 근거는 '8호 사용료소득에 해당함이 명백'과 '기타소득 요건의 증거 없음'이다. 앞의 것을 `inEarlierItem`으로 받으면 다툰 소득 구분을 전제로 받는 것이고, 뒤의 것은 반대 사실로 바꿀 수 없어 증명하지 않는다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s28] 원문: "기타소득으로서 국내원천소득에 해당한다는 피고의 주장" -/
+  f1 : w.asserted = .other
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    asserted := .other }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
+
+end VJK.CIT.DomesticSource.Cases.C2019Du47100

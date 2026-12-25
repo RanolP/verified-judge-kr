@@ -1,0 +1,146 @@
+{
+ "area": "cit40",
+ "title": "손익 귀속시기 (법인세법 제40조·제43조, 구 제17조, 시행령 제68~71조)",
+ "lean_ns": "VJK.CIT.Timing",
+ "lean_dir": "VerifiedJudgeKr/CIT/Timing",
+ "rules_module": "VerifiedJudgeKr.CIT.Timing.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Upheld w",
+   "Attributed w",
+   "NotAttributed w"
+  ],
+  "unlawful": [
+   "Struck w",
+   "Attributed w",
+   "NotAttributed w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Attributed w",
+  "NotAttributed w"
+ ],
+ "conclusion_ko": {
+  "lawful": "처분(귀속 판단)이 적법하다",
+  "unlawful": "처분(귀속 판단)이 위법하다",
+  "undetermined": "결론을 내지 않았다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "firstEvent",
+  "disputeReasonable",
+  "legalBar",
+  "fairPractice",
+  "progressUnknown",
+  "uncollectible",
+  "unrealized"
+ ],
+ "rule_predicates": [
+  "InYear",
+  "OutYear",
+  "Ref",
+  "Attributed",
+  "NotAttributed",
+  "Upheld",
+  "Struck",
+  "FyFrom",
+  "FyBefore",
+  "Voided"
+ ],
+ "doctrines": {
+  "disputedClaim": {
+   "text": "채권의 존부·범위에 상당한 분쟁이 있으면 판결이 확정된 때 권리가 확정된다",
+   "sources": [
+    "96누2200",
+    "96누19154",
+    "2017두56575"
+   ]
+  },
+  "exercisable": {
+   "text": "법률상 제한 없이 행사할 수 있는 채권은 권리가 확정된 것이다",
+   "sources": [
+    "2004두3328",
+    "2004두5638"
+   ]
+  },
+  "earlierOfTwo": {
+   "text": "청산일과 이전등기일 중 먼저 이행된 날",
+   "sources": [
+    "88누8272"
+   ]
+  },
+  "dueInterest": {
+   "text": "이자는 약정 지급일이 속하는 사업연도",
+   "sources": [
+    "2005두50"
+   ]
+  },
+  "extinctLoss": {
+   "text": "법률상 소멸한 채권(몰수로 잃은 자산 포함)은 소멸한 사업연도의 손금",
+   "sources": [
+    "88누3123",
+    "90누325",
+    "89누6426"
+   ]
+  },
+  "writeOffLoss": {
+   "text": "법적으로 소멸하지 않은 채권은 대손 회계처리한 사업연도의 손금",
+   "sources": [
+    "87누465",
+    "91누1684",
+    "89누2097"
+   ]
+  },
+  "actualAcquisition": {
+   "text": "부외자산 익금은 실제 취득한 사업연도",
+   "sources": [
+    "2005두11234"
+   ]
+  },
+  "gaap": {
+   "text": "공정·타당한 기업회계기준·관행에 따른 계상을 존중한다",
+   "sources": [
+    "2003두5624"
+   ]
+  },
+  "postEvent": {
+   "text": "권리 확정 후 후발적 사유로 소득이 실현되지 않는 것으로 확정되면 과세할 수 없다",
+   "sources": [
+    "2011두1245",
+    "2012두10611",
+    "2011두18120"
+   ]
+  },
+  "provisionalReceipt": {
+   "text": "가집행선고부 판결에 따라 실제로 금전을 수령하면 본안 확정 전이라도 실현가능성이 성숙·확정된다",
+   "sources": [
+    "2022두47629"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/법인세법/법률/",
+   "articles": [
+    "제17조(1968~1998)",
+    "제40조",
+    "제43조"
+   ],
+   "note": "버전은 docs/cit40/versions.md"
+  },
+  {
+   "path": "data/statutes/법인세법/시행령/",
+   "articles": [
+    "제36조",
+    "제68조",
+    "제69조",
+    "제70조",
+    "제71조"
+   ],
+   "note": "버전은 docs/cit40/versions.md"
+  }
+ ]
+}

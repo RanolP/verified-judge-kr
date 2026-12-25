@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 ○○○ 주식회사 (소송대리인 변호사 최재경)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 양주군수",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2001. 12. 18. 선고 2001누726 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고가 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  원심판결 이유에 의하면 원심은, 그 채용증거에 의하여 판시사실을 인정한 다음, 원고 회사는 소외 1이 그 발행주식 100% 전부를 실질적으로 소유하고 있는 회사이고, △△△ 주식회사(이하 ‘소외 2 회사’라 한다)도 소외 1 및 그의 특수관계인들이 발행주식 100% 전부를 소유하고 있는 회사이므로, 소외 1의 특수관계인인 원고가 소외 2 회사가 실시한 유상증자에 참가하여 새로 주식을 인수하였다고 하더라도, 원고와 소외 1 등 특수관계인들은 원고가 주식을 인수한 때 최초로 소외 2 회사의 과점주주가 된 것이 아닐 뿐만 아니라 소외 1을 비롯한 과점주주의 주식소유비율은 원고의 주식인수 전·후를 불문하고 여전히 100%로서 그 주식소유비율에도 아무런 변동이 없으므로, 피고가 구 지방세법(1997. 8. 30. 법률 제5406호로 개정되고 2000. 12. 29. 법률 제6312호로 개정되기 전의 것) 제105조 제6항, 구 지방세법시행령(1997. 10. 1. 대통령령 제15489호로 개정되고 1999. 12. 31. 대통령령 제16673호로 개정되기 전의 것) 제78조 제1항 등을 적용하여 원고에게 간주취득세 등을 부과한 이 사건 처분은 위법하다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "관계 법령의 규정을 기록에 비추어 살펴보면, 원심의 위와 같은 인정 및 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 과점주주의 간주취득세 과세대상에 관한 법리오해나 사실오인 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자가 부담하는 것으로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 이강국(재판장) 유지담(주심) 배기원 김용담",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,39 @@
    "id": "2002두1144-1",
    "set": "calibration",
    "old_expect": "notLiable",
-   "old_facts": "date := 20001231, branch := .oligopoly, ratioBefore := some 10000, ratioAfter := some 10000, atEstablishment := some false, acquisitionAct := some true",
-   "old_note": "소외 1 및 특수관계인들이 소외 2 회사 주식 100%를 소유하고 있었고, 소외 1의 특수관계인인 원고가 유상증자로 신주를 인수하였으나 최초 과점주주가 된 것도 아니고 과점주주 지분율이 전후 모두 100%로 변동이 없으므로 간주취득세 부과처분은 위법하다는 원심을 수긍하였다."
+   "old_note": "소외 1 및 특수관계인들이 소외 2 회사 주식 100%를 소유하고 있었고, 소외 1의 특수관계인인 원고가 유상증자로 신주를 인수하였으나 최초 과점주주가 된 것도 아니고 과점주주 지분율이 전후 모두 100%로 변동이 없으므로 간주취득세 부과처분은 위법하다는 원심을 수긍하였다.",
+   "status": "proved",
+   "court_conclusion": "notLiable",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 위와 같은 인정 및 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s7",
+     "quote": "원고에게 간주취득세 등을 부과한 이 사건 처분",
+     "prop": "w.subject = .shares"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "과점주주의 주식소유비율은 원고의 주식인수 전·후를 불문하고 여전히 100%",
+     "prop": "w.ratioBefore = 10000"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "그 주식소유비율에도 아무런 변동이 없으므로",
+     "prop": "w.ratioAfter = 10000"
+    }
+   ],
+   "assessments": [],
+   "goal": "¬ Liable w",
+   "doctrines_used": [],
+   "proof": "intro h; unfold Liable at h; rw [hf.f1] at h; obtain ⟨-, -, -, -, hi, -⟩ := h\nunfold Increased Majority at hi; rw [hf.f2, hf.f3] at hi\nrcases hi.2 with hi | hi\n· split at hi <;> omega\n· omega",
+   "model": "subject := .shares\nratioBefore := 10000\nratioAfter := 10000",
+   "same_case_doctrine": []
   }
  ]
 }
