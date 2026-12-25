@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [원심 서울고등법원 2007-04-25 선고 2006누12137 · a180] 원문: "원고의 협찬품 게재행위와 협찬업체의 협찬품 제공은 서로 대가관계에 있다고 보아야 할 것"
-  상급심에서 파기·배척되지 않음: 대가관계를 부인한 원고 주장(a176)은 원심이 배척했고, 대법원은 피고의 상고이유 제8점(시가)만 판단하며 원심의 판단을 정당하다고 했다(s31). 원고의 상고는 기각되었다(s33). -/
+  상급심이 수긍함: [s31] "원심의 위와 같은 판단은 정당하고" -/
   a1 : w.setting = .nonMoneyConsideration
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ MethodAllowed w := by
