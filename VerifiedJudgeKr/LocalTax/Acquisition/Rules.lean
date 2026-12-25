@@ -72,6 +72,9 @@ structure World where
   -- 물건 취득
   /-- 원고 명의로 소유권이전·보존 등기(등록)를 마쳤다 -/
   registeredOwn : Prop
+  /-- 상속 개시 때 그 물건이 피상속인의 것이었다(소유하거나 사실상 취득). 등기 명의만 있고 그 등기가 무효면(부동산실명법
+  제4조의 명의신탁 등) 아니다(평가) -/
+  decedentOwned : Prop
   /-- 원고가 매수인·수증자(계약당사자)이다 -/
   buyerParty : Prop
   /-- 원고가 매매대금(연부금)을 전부 지급했다 -/
@@ -191,7 +194,8 @@ def Acquired (w : World) : Prop :=
   match w.cause with
   | .sale => ByTitle w ∨ ByPayment w ∨ w.replotLandDelivered
   | .gift => ByTitle w ∨ w.buyerParty
-  | .inheritance => True
+  -- 상속인은 "상속받는 물건"을 취득한 것으로 본다(제105조 제9항, 제7조 제7항). 피상속인의 것이 아니면 상속받는 물건이 아니다.
+  | .inheritance => w.decedentOwned
   | .prescription => ByTitle w ∨ w.prescriptionDone
   -- [법리] 2025두33790: 수익권이 부동산 이전청구권이 아니라 금전청구권이면 부동산을 취득한 것이 아니다.
   | .beneficiary => ByTitle w ∨ w.canClaimConveyance
@@ -291,6 +295,7 @@ def World.base : World where
   cause := .sale
   date := 19900101
   registeredOwn := False
+  decedentOwned := False
   buyerParty := False
   paidInFull := False
   almostAllPaid := False

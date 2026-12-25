@@ -181,3 +181,44 @@ exit 0
 |---|---:|---:|
 | 증명 (보정용/검증용/hold-out) | 4/1/0 | 4/1/0 |
 | 약한 목표 | 2 | 3 (2011두23016이 `Taxable`→`LandItem`) |
+
+## acq7: 상속이면 언제나 취득 (2015두52296-3)
+
+수정: `Acquired`의 상속 갈래를 `True`에서 평가 술어 `decedentOwned`(상속 개시 때 피상속인의 것. 등기 명의만 있고 무효면 아님)로 바꿨다.
+근거: 구 지방세법 제105조 제9항(2000-12-29, 2009-12-30 개정본, 1995. 12. 6. 신설), 제7조 제7항(2010-12-27, 2015-12-29 개정본): 상속인이 "상속받는 물건"을 취득한 것으로 본다.
+부동산실명법 제4조: 명의신탁약정에 따른 물권변동은 무효. 사건의 상속일은 판결에 없어 어느 개정본인지는 특정하지 못했다(읽은 판들의 이 문언은 같다).
+
+고치기 전 (R4):
+
+```
+'VJK.LocalTax.Acquisition.c2015du52296_liable' depends on axioms: [propext]
+'VJK.LocalTax.Acquisition.c2015du52296_acquired' does not depend on any axioms
+exit 0
+```
+
+고친 뒤 (R4):
+
+```
+R4.lean:15:26: error: unsolved goals
+⊢ w.decedentOwned
+R4.lean:19:91: error: unsolved goals
+⊢ w.decedentOwned
+'VJK.LocalTax.Acquisition.c2015du52296_liable' depends on axioms: [propext, sorryAx]
+'VJK.LocalTax.Acquisition.c2015du52296_acquired' depends on axioms: [sorryAx]
+exit 1
+```
+
+다른 길: R4의 가정(cause, 날짜, 예외 부존재)을 모두 만족하면서 `¬ Acquired ∧ ¬ Liable`인 세계가 있다(`cm2015du52296`).
+
+```
+'VJK.LocalTax.Acquisition.cm2015du52296' depends on axioms: [propext]
+exit 0
+```
+
+| 세트 | 증명 전 | 후 | 내려감 | 새로 |
+|---|---:|---:|---|---|
+| 보정용 | 17 | 17 | 없음 (2005두9491-1은 판단 전제 a1 추가) | 없음 |
+| 검증용 | 14 | 15 | 없음 (2015두52296-1은 a1 추가) | 2015두52296-3 `¬ Liable` (순환 표시) |
+| hold-out | 21 | 21 | 없음 | 없음 |
+
+2015두52296-3의 새 증명은 소유권자가 교회이고 피상속인은 명의수탁자라는 원심 판단(s19, s20에서 수긍)을 `¬ decedentOwned`로 받는다. 다툼이 된 요건이라 순환 표시를 했다.
