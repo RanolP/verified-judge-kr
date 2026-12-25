@@ -69,3 +69,12 @@ end VJK.VAT.InputTax
 'VJK.VAT.InputTax.barred_and_excused' depends on axioms: [propext]
 exit 0
 ```
+
+## vat21 (VerifiedJudgeKr/VAT/ZeroRate/Rules.lean)
+
+- 규칙 갈래 12개, 시험한 갈래 12개. 못 한 갈래 없음.
+- 시험한 쟁점 21개(전제가 1개 이상). 전제가 없어 못 한 쟁점 6개.
+- 양성 대조: 증명된 쟁점 13개 중 13개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 0
+
+시도한 방법으로는 안 나왔다. 영세율 쟁점 6개에서 `¬ GovSupply w`가 함께 나오지만, 법원은 다른 근거로 영세율을 인정했으므로 근거 하나의 부정은 반대 결론이 아니다(마).
