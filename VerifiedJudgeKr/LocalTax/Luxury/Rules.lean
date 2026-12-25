@@ -186,6 +186,9 @@ structure World where
   entryFee : Bool
   /-- 별도로 (반영구적으로) 구획된 객실의 수. -/
   roomCount : Option Nat
+  /-- 내무부령 제436호 시행(1985. 9. 2.) 전에 룸살롱 용도로 건축허가를 받았거나 영업허가를 신청한 토지·건축물이다
+  (제436호 부칙 제2조). -/
+  appliedBefore436 : Bool
   /-- 객실 면적의 합. -/
   roomArea : Option Area
   /-- 영업장 면적(2005. 1. 5.부터 공용면적 포함). -/
@@ -544,6 +547,11 @@ def VenueAreaOver (w : World) (t : Nat) : Prop := ∃ a, w.venueArea = some a �
 def OldRule (w : World) (lo hi : Nat) (since till : Date) : Prop :=
   DecreeV w 7532 15982 19750101 19990101 ∧ RuleV w lo hi since till
 
+/-- 제436호 부칙 제2조: 새로 넣은 룸살롱 호는, 시행 전 건축허가·영업허가 신청분에 취득세를 부과할 때에는
+고급오락장으로 보지 않는다. 제499호(1990. 1. 1.) 뒤에도 이 경과조치가 이어지는지는 확인하지 못해 제436호 구간에만 둔다. -/
+def Grandfathered436 (w : World) : Prop :=
+  w.tax = .acquisition ∧ w.appliedBefore436 = true ∧ RuleV w 436 499 19850902 19900101
+
 /-- 룸살롱·요정 등 객실을 둔 유흥주점 영업장소의 호에 든다. -/
 inductive RoomVenue (w : World) : Prop
   /-- 구 시행규칙 제78조의4 제1항 제8호(내무부령 제436호, 1985. 9. 2.~)·제46조의2 제1항 제5호(제499호,
@@ -551,7 +559,7 @@ inductive RoomVenue (w : World) : Prop
   [법리] 손님이 격리된 장소에서 유흥을 즐길 수 있도록 객실이 설치된 것이면 되고 유흥종사자를 두는지는
   기준이 아니다(93누74, 97누7851). -/
   | roomOld : OldRule w 436 592 19850902 19930910 → (w.venue = .bar ∨ w.venue = .danceBar) →
-      (∃ n, w.roomCount = some n ∧ 1 ≤ n) → RoomVenue w
+      (∃ n, w.roomCount = some n ∧ 1 ≤ n) → ¬ Grandfathered436 w → RoomVenue w
   /-- 구 시행규칙 제46조의2 제1항 제5호 (2)목(내무부령 제592호~제668호 전): 반영구적으로 구획된 2개 이상의
   객실을 갖추고 유흥접객원을 두며 전체적인 영업형태가 객실 위주인 룸살롱·요정(97누9154). -/
   | room93 : OldRule w 592 668 19930910 19960101 → (w.venue = .bar ∨ w.venue = .danceBar) →
@@ -796,6 +804,7 @@ def World.base : World where
   danceFloorSeparated := false
   entryFee := false
   roomCount := none
+  appliedBefore436 := false
   roomArea := none
   venueArea := none
   venueExclusiveArea := none
