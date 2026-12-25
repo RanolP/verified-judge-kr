@@ -38,50 +38,50 @@ cit28 2000두4989-2(`¬RealtyTarget`), 2007두23309-2·2011두16971-2·2013두20
 
 | 쟁점 | 분류 | 판정 | 근거 문장 | 반대 결론 시험 |
 |---|---|---|---|---|
-| 2001두403-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9~s11 | 전제 없음(시험 대상 아님) |
-| 2002두1854-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8,s9 | 전제 없음(시험 대상 아님) |
-| 2002두1854-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13 | 전제 없음(시험 대상 아님) |
-| 2002두9254-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s12~s18 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 17개; 전제에서 따라 나옴: Insider, EmployeeRetention, Representative, ¬ReceiverRep, ¬ActualChargeable, ¬ActualDividend |
+| 2001두403-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s11 | 전제 없음(시험 대상 아님) |
+| 2002두1854-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s8,s9 | 전제 없음(시험 대상 아님) |
+| 2002두1854-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13 | 전제 없음(시험 대상 아님) |
+| 2002두9254-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s12~s18 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 17개; 전제에서 따라 나옴: Insider, EmployeeRetention, Representative, ¬ReceiverRep, ¬ActualChargeable, ¬ActualDividend |
 | 2003두1059-2 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s35,s36 | 전제 없음(시험 대상 아님) |
 | 2003두15300-1 | other | 유지. 사유·분류가 원문·규칙과 맞음 | s11 | 전제 없음(시험 대상 아님) |
 | 2005두10644-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s15,s16 | 전제 없음(시험 대상 아님) |
-| 2006두11620-3 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s44~s50 | 전제 없음(시험 대상 아님) |
-| 2006두187-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10~s15 | 전제 없음(시험 대상 아님) |
+| 2006두11620-3 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s44~s50 | 전제 없음(시험 대상 아님) |
+| 2006두187-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10~s15 | 전제 없음(시험 대상 아님) |
 | 2006두187-3 | other | 유지. 사유·분류가 원문·규칙과 맞음 | s26 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 19개; 전제에서 따라 나옴: Insider, Representative, ¬ReceiverRep, ¬ActualDividend |
-| 2007두11382-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s11,s12,s18~s21 | 전제 없음(시험 대상 아님) |
-| 2007두11382-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s15 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 23개 |
+| 2007두11382-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s11,s12,s18~s21 | 전제 없음(시험 대상 아님) |
+| 2007두11382-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s15 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 23개 |
 | 2007두1439-2 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s22 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 20개; 전제에서 따라 나옴: ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
-| 2007두20959-1 | rule_gap·부분 | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8~s11 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 16개; 전제에서 따라 나옴: Insider, ¬EmployeeRetention, Outflowed, ¬ReplacedRep, ¬ReceiverRep, ActualChargeable, ¬ActualDividend |
-| 2007두23323-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9~s11 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 22개; 전제에서 따라 나옴: RecoveryPremised |
-| 2009두2887-2 | rule_gap·부분 | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s14~s19 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 14개; 전제에서 따라 나옴: Insider, ¬EmployeeRetention, Outflowed, ¬RecoveryPremised, Representative, ¬ReceiverRep, Chargeable, ActualChargeable, ¬ActualDividend |
-| 2009두9307-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 22개; 전제에서 따라 나옴: AmendmentRetentionBarred |
+| 2007두20959-1 | rule_gap·부분 | 유지. 사유·분류가 원문·규칙과 맞음 | s8~s11 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 16개; 전제에서 따라 나옴: Insider, ¬EmployeeRetention, Outflowed, ¬ReplacedRep, ¬ReceiverRep, ActualChargeable, ¬ActualDividend |
+| 2007두23323-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9~s11 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 22개; 전제에서 따라 나옴: RecoveryPremised |
+| 2009두2887-2 | rule_gap·부분 | 유지. 사유·분류가 원문·규칙과 맞음 | s14~s19 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 14개; 전제에서 따라 나옴: Insider, ¬EmployeeRetention, Outflowed, ¬RecoveryPremised, Representative, ¬ReceiverRep, Chargeable, ActualChargeable, ¬ActualDividend |
+| 2009두9307-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 22개; 전제에서 따라 나옴: AmendmentRetentionBarred |
 | 2010두11108-2 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s17 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 23개 |
 | 2010두20805-1 | other | 유지. 사유·분류가 원문·규칙과 맞음 | s11,s12 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 16개; 전제에서 따라 나옴: Insider, ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention, Representative, ¬ReceiverRep, ¬ActualDividend |
 | 2010두382-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s7,s9,s10 | 법원 결론 미정(반대 방향 없음); 양방향 모형 21개; 전제에서 따라 나옴: ¬NominalDebtRetention, ¬InKindRetention |
-| 2010두7796-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s11,s12 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 20개; 전제에서 따라 나옴: ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
-| 2011두30205-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10,s11 | 전제 없음(시험 대상 아님) |
+| 2010두7796-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s11,s12 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 20개; 전제에서 따라 나옴: ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
+| 2011두30205-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10,s11 | 전제 없음(시험 대상 아님) |
 | 2013두611-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s13,s14 | 전제 없음(시험 대상 아님) |
 | 2013두611-2 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s23,s24 | 전제 없음(시험 대상 아님) |
 | 2014두45246-2 | other | 유지. 사유·분류가 원문·규칙과 맞음 | s18~s20 | 전제 없음(시험 대상 아님) |
 | 2016두57298-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13 | 전제 없음(시험 대상 아님) |
-| 2016두57298-2 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s19~s21 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 22개; 전제에서 따라 나옴: RecoveryPremised |
+| 2016두57298-2 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s19~s21 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 22개; 전제에서 따라 나옴: RecoveryPremised |
 | 2017두51310-2 | other | 유지. 사유·분류가 원문·규칙과 맞음 | s21,s22 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 19개; 전제에서 따라 나옴: Outflowed, ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
 | 81누6-2 | other | 유지. 표시: 선수금반환 사실 문장은 보이는 부분에서 확인하지 못함 | s9~s12 | 전제 없음(시험 대상 아님) |
-| 82누229-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s17~s23 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 18개; 전제에서 따라 나옴: Insider, Representative, ¬ReceiverRep, Chargeable, ¬ActualDividend |
-| 82누239-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 21개; 전제에서 따라 나옴: ¬DebtRetention, ¬InKindRetention |
-| 82누339-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s10,s11 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 23개 |
-| 85누556-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s11~s18 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 19개; 전제에서 따라 나옴: Outflowed, ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
+| 82누229-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s17~s23 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 18개; 전제에서 따라 나옴: Insider, Representative, ¬ReceiverRep, Chargeable, ¬ActualDividend |
+| 82누239-1 | rule_gap | 유지(상태 변경 후보). 분류는 맞음. 대장 사유의 "판단 문장이 없고"는 s8의 "가공부채" 구절과 달라 고침 | s8 | `Chargeable` 증명 안 됨(`¬Chargeable` 모형); 양방향 모형 21개; 전제에서 따라 나옴: ¬DebtRetention, ¬InKindRetention |
+| 82누339-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s10,s11 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 23개 |
+| 85누556-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s11~s18 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 19개; 전제에서 따라 나옴: Outflowed, ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
 | 86누732-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s10~s13 | 법원 결론 미정(반대 방향 없음); 양방향 모형 20개; 전제에서 따라 나옴: ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
-| 86누897-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 19개; 전제에서 따라 나옴: Outflowed, ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
+| 86누897-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s8 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 19개; 전제에서 따라 나옴: Outflowed, ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
 | 89누152-2 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13 | 법원 결론 미정(반대 방향 없음); 양방향 모형 20개; 전제에서 따라 나옴: ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
-| 90누1472-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s8,s11~s14 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 23개 |
+| 90누1472-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s8,s11~s14 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 23개 |
 | 90누3751-2 | vocab_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s14,s16 | 전제 없음(시험 대상 아님) |
 | 91누4133-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s9 | 전제 없음(시험 대상 아님) |
-| 91누5303-1 | rule_gap | [전문 미독] 유지. 사유·분류가 원문·규칙과 맞음 | s9,s10 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 20개; 전제에서 따라 나옴: ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
+| 91누5303-1 | rule_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s9,s10 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 20개; 전제에서 따라 나옴: ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention |
 | 92누6747-2 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s12,s13 | 전제 없음(시험 대상 아님) |
 | 92누7771-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s10,s14 | 법원 결론 미정(반대 방향 없음); 양방향 모형 16개; 전제에서 따라 나옴: Insider, ¬NominalDebtRetention, ¬DebtRetention, ¬InKindRetention, Representative, ¬ReceiverRep, ¬ActualDividend |
 | 93누7211-1 | vocab_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s21,s33 | 전제 없음(시험 대상 아님) |
-| 94누149-1 | rule_gap | [전문 미독] 유지. 표시: 아래 '반대 결론' 참조 | s21~s24 | **반대 방향이 증명됨: `¬ Representative`** (법원은 이 관리인을 대표자와 같이 취급); 양방향 모형 17개; 전제에서 따라 나옴: Insider, ¬Representative, ¬ReplacedRep, ¬ActiveRep, ReceiverRep, ¬ActualDividend |
+| 94누149-1 | rule_gap | 유지. 표시: 아래 '반대 결론' 참조 | s21~s24 | **반대 방향이 증명됨: `¬ Representative`** (법원은 이 관리인을 대표자와 같이 취급); 양방향 모형 17개; 전제에서 따라 나옴: Insider, ¬Representative, ¬ReplacedRep, ¬ActiveRep, ReceiverRep, ¬ActualDividend |
 | 95누9365-1 | no_facts | 유지. 사유·분류가 원문·규칙과 맞음 | s8,s9 | `¬Chargeable` 증명 안 됨(`Chargeable` 모형); 양방향 모형 19개; 전제에서 따라 나옴: Insider, Representative, ¬ReceiverRep, ¬ActualDividend |
 | 97누19151-1 | vocab_gap | 유지. 사유·분류가 원문·규칙과 맞음 | s8,s9 | 전제 없음(시험 대상 아님) |
 | 97누9666-1 | court_undetermined | 유지. 사유·분류가 원문·규칙과 맞음 | s17,s18 | 전제 없음(시험 대상 아님) |

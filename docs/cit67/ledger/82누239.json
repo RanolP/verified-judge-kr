@@ -93,7 +93,7 @@
    "model": "booking := some .insiderCredit",
    "same_case_doctrine": [],
    "unproved_kind": "rule_gap",
-   "unproved_reason": "그 가수금·무변제 상계가 명목만의 가공채무라는 법원의 판단 문장이 없고, 장부 처리 사실에서 끌어내는 규칙도 없다. 이전 판단 전제는 사실 구절에 붙어 있었고, 목표는 그 전제와 장부 처리의 결합이라 순환이었다."
+   "unproved_reason": "s8의 인정사실 안에 그 가수금이 '가공부채로 계상되어 있다가' 상계로 소멸했다는 구절이 있다. 이를 nominalDebt로 옮기면 NominalDebtRetention은 서지만, 목표가 그 전제와 장부 처리의 결합이라 순환이다. 장부 처리 사실에서 명목만의 채무를 끌어내는 규칙은 없다. 이 구절을 사실로 볼지는 사람 확인이 필요하다."
   }
  ]
 }
