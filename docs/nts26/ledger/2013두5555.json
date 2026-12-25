@@ -392,6 +392,12 @@
      "name": "f7",
      "src": "whole",
      "prop": "w.regime = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.optionOn = none"
     }
    ],
    "assessments": [
@@ -423,12 +429,12 @@
    "same_case_doctrine": [
     "wage_only_settled"
    ],
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl⟩,\n  ⟨fun h => h.1, startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl, rfl⟩,\n  ⟨fun h => h.1, startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩",
    "unproved_kind": "no_facts",
    "unproved_reason": "원심(a28)에서 기산일 2003. 6. 1.은 가져왔다. 남은 것은 ¬ FraudEvasion(10년이 아니라는 점)인데, 이를 직접 말하는 구절이 없고 \"5년으로 보아야 한다\"(a1)는 기간 판단에서 거꾸로 끌어낸 것이라 결론을 되풀이할 수 있어 사람 판단을 기다린다. 부정행위 포탈이 아니면 기간이 지났다는 조건부 명제만 부분 증명했다.",
    "partial": {
     "goal": "¬ FraudEvasion w → Expired w",
-    "proof": "intro hnf\nobtain ⟨t, ht, hle⟩ := hf.f5\nrefine ⟨20030601, 5, ha.a2, ?_, by rw [hf.f4]; decide⟩\nrefine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f7]) ?_ ?_ ?_\n· exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n· exact not_nonFiling_of_excused w ⟨hf.f1, Or.inl hf.f6⟩\n· exact Or.inl (by rw [hf.f4]; decide)"
+    "proof": "intro hnf\nobtain ⟨t, ht, hle⟩ := hf.f5\nrefine ⟨20030601, 5, ha.a2, ?_, by rw [hf.f4]; decide⟩\nrefine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f7]) ?_ ?_ ?_\n· exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n· exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => hf.f8, Or.inl hf.f6⟩\n· exact Or.inl (by rw [hf.f4]; decide)"
    }
   }
  ],

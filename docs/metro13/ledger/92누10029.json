@@ -216,7 +216,7 @@
    ],
    "status": "proved",
    "note": "피고가 따로 주장한 부동산임대사업장 설치는 인정할 증거가 없다고 배척되었다(s21). 이 쟁점은 전산실을 기준으로 옮겼다.",
-   "proof": "apply not_heavy_of_not_trigger w hf.f1\nsimp only [TriggerMet, hf.f3]\nintro ⟨_, hb⟩\nexact ha.a1 hb",
+   "proof": "apply not_heavy_of_not_trigger w hf.f1\nsimp only [TriggerMet, hf.f3]\nintro ⟨_, hb, _⟩\nexact ha.a1 hb",
    "model": "eventKind := .branch\nbranchRegistered := some false",
    "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨fun h => h.1⟩⟩",
    "same_case_doctrine": []

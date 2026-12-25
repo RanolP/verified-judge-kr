@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: option_gain_unfiled
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "소득세법 제20조 제1항 제2호 나목 소정의 을종근로소득에 해당되고" -/
   f1 : w.tax = .income
@@ -42,7 +42,9 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.startShift = none
   /-- [s31] 원문: "원고가 2000. 4. 5. 이 사건 주식매수선택권을 행사하여 취득한 이익" -/
-  f8 : w.optionGain = true
+  f8 : w.optionOn = some 20000405
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.permitValidYear = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -50,14 +52,18 @@ structure Assessments (w : World) : Prop where
   a1 : w.classBWage
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Within w := by
-  have hs : StartsOn w 20010601 := startsOn_filing w 20010531 20010601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 hf.f4 (by decide)
+  have hs : StartsOn w 20010601 := startsOn_filing w 20010531 20010601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun _ => hf.f9) hf.f4 (by decide)
   have hp : Plain w 20010601 20150101 := by
     unfold Plain
     split
     · trivial
     · decide
     · decide
-  refine within_of_option w 20010601 hs hf.f3 (Or.inl hf.f2) hf.f1 (by decide) hp hf.f8 ha.a1 hf.f5 ?_
+  have hn : NonFiling w := ⟨hf.f5, fun h => by
+    have := h.2.1 ha.a1
+    rw [hf.f8] at this
+    cases this⟩
+  refine within_of_seven w 20010601 hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) hp hn ?_
   exact Nat.lt_of_lt_of_le hf.f6 (by decide)
 
 #assert_no_extra_axioms holding
@@ -68,11 +74,11 @@ def model : World :=
     filingDue := 20010531
     filedInTime := false
     assessed := 20020101
-    optionGain := true
+    optionOn := some 20000405
     classBWage := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, by decide, rfl, rfl⟩, ⟨trivial⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, by decide, rfl, rfl, rfl⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

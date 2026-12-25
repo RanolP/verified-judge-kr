@@ -133,6 +133,10 @@ structure World where
   -- 그 사무소·사업장이 법인세법·부가가치세법·소득세법에 따라 등록된 사업장이다.
   -- 등록을 마쳤다고 볼 증거가 없다고 했으면 some false.
   branchRegistered : Option Bool
+  -- 처분이 지점 설치로 본 곳이 따로 둔 지점이 아니라 옮겨 온 본점 자체다(some true: 지점설치등기는 형식이고 종전
+  -- 본점을 폐쇄해 본점의 인적·물적 설비를 그곳으로 옮겼다) / 본점 이전이 아니라고 했다(some false).
+  -- 판결문이 이를 말하지 않으면 none.
+  branchIsMovedHq : Option Bool
   -- 인수된 법인의 인수 당시 상태(해산, 해산 간주, 폐업, 계속등기, 사업자 재등록, 사업 실적 없음과 임원 교체).
   -- 판결문이 그 상태를 사실로 적은 문장에서만 옮긴다. "휴면법인에 해당한다"는 결론 문장에서 옮기지 않는다.
   dormantGround : Option DormantGround
@@ -307,7 +311,9 @@ def TriggerMet (w : World) : Prop :=
   | .establishment => ∃ p, w.eventPlace = some p ∧ InMetro w p
   /- 휴면법인 인수(2010. 1. 1.~). 그 전에는 주식 인수와 임원·상호·목적 변경을 설립으로 볼 수 없다(2007두26629). -/
   | .takeover => DormantOn w ∧ (∃ g, w.dormantGround = some g) ∧ ∃ p, w.eventPlace = some p ∧ InMetro w p
-  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w
+  /- [법리] 지점·분사무소는 본점 이외에 따로 설치한 사업소다(84누687). 같은 대도시에 본점을 둔 법인이 지점설치등기를
+  했어도 사실상 본점을 그곳으로 옮긴 것이면 지점 설치가 아니다(89누7207, 98두11786). -/
+  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ w.branchIsMovedHq ≠ some true
   /- [법리] 실질적인 본점 전입도 전입이다(2006두2503). -/
   | .relocation => RouteOk w ∧ (w.moved = some true ∨ w.deFactoMove)
 
@@ -415,20 +421,28 @@ def Heavy (w : World) : Prop :=
 
 /-- [법리] 주택건설사업의 '주택건설용 부동산'에는 주택과 주택단지 필수 복리시설이 들고, 그 밖의 복리시설은
 사업승인을 받아 설치했어도 들지 않는다(97누7899). 그 판결이 해석한 구 시행령(대통령령 제14447호,
-1994. 12. 23. 개정 전) 제101조 제1항 제5호에만 적용한다. -/
+1994. 12. 23. 개정 전) 제101조 제1항 제5호에만 적용한다. 주택건설사업은 대통령령 제11399호(1984. 4. 6.)부터
+그 호에 있다. -/
 def OutsideHousingUse (w : World) : Prop :=
-  Off w 14447 19941223 ∧ w.housing = true ∧ w.optionalWelfare = true
+  ¬ decreeLacks w 11399 ∧ (∀ a, w.acqDate = some a → 19840406 ≤ a) ∧ Off w 14447 19941223 ∧ w.housing = true ∧ w.optionalWelfare = true
 
 /-- 대도시 중과 제외 업종에 직접 사용하는 부동산이다(구 법 제138조 제1항 단서·구 시행령 제101조 제1항,
 법 제13조 제2항 단서·시행령 제26조 제1항). -/
 def ExemptUse (w : World) : Prop := w.exemptIndustry ∧ w.directUse
 
-/-- 등기일(제13조 체계에서는 취득일)부터 기한이 지날 때까지 그 업종에 직접 사용하지 않았다.
+/-- 유예기간의 기산일 `b`. 구 시행령 제101조 제2항은 등기일부터, 시행령 제26조 제3항은 취득일부터 센다.
+[법리] 구 체계에서 부동산등기가 지점 설치보다 앞선 경우에는 직접 사용이 가능하게 되는 지점설치일부터 센다(93누22135). -/
+def GraceStart (w : World) (b : Date) : Prop :=
+  ∃ t, taxDate w = some t ∧
+    ((OldRegime w ∧ w.eventKind = .branch ∧ w.eventDate = some b ∧ t < b) ∨
+     (b = t ∧ ¬ (OldRegime w ∧ w.eventKind = .branch ∧ ∃ e, w.eventDate = some e ∧ t < e)))
+
+/-- 기산일(`GraceStart`)부터 기한이 지날 때까지 그 업종에 직접 사용하지 않았다.
 기한은 1년이고, 주택건설사업은 3년이다(구 시행령 제101조 제2항: 대통령령 제14041호 1994. 1. 1.~, 시행령 제26조 제3항).
 1984. 4. 6.~1993. 12. 31.의 주택건설사업은 "취득 후 3년 이내 착공분"만 업종에 드는 구조여서(대통령령 제11399호)
 이 규칙으로 끌어내지 않는다. -/
 def NotUsedInTime (w : World) : Prop :=
-  ∃ b u, taxDate w = some b ∧ w.unusedUntil = some u ∧
+  ∃ b u, GraceStart w b ∧ w.unusedUntil = some u ∧
     ((w.housing = false ∧ b + 10000 ≤ u) ∨
      (w.housing = true ∧ (NewRegime w ∨ On w 14041 19940101) ∧ b + 30000 ≤ u))
 
@@ -575,6 +589,7 @@ def World.base : World where
   fromPlace := none
   moved := none
   branchRegistered := none
+  branchIsMovedHq := none
   dormantGround := none
   newBuild := none
   housing := false

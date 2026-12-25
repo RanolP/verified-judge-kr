@@ -314,13 +314,17 @@
      "note": "제155조 제2항(상속주택)도 적용되지 않는다는 판단이다. specialApplies는 제2항·제3항을 함께 가리키므로 두 판단을 모두 적었다."
     }
    ],
-   "goal": "¬ OneHouse w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { how := .inherited, acquired := some 20130223 }\n· refine ⟨by simp [hf.f4], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f2]\n  · intro o' ho' hc\n    simp [hf.f4] at ho'\n    rcases ho' with h | h\n    · subst h\n      have := hc.2.2 20191115 hf.f2\n      simp [Holding.heldAt] at this\n    · exact h\n· have hs := ha.a1\n  simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, hf.f1, hf.f2, hs]",
+   "status": "unproved",
    "model": "transfer := some 20191115\nothers := [{ how := .inherited, acquired := some 20130223, disposed := some 20140630 }, { how := .inherited, acquired := some 20130223 }]",
-   "note": "양도일 현재 세대의 다른 주택은 공동상속주택 하나이고, 법원은 상속개시 당시 상속인과 피상속인이 동일세대이면 제155조 제2항·제3항 특례가 적용되지 않는다고 판단했다(판단 전제). 일시적 2주택은 취득일(2013. 2. 23.)부터 3년이 지난 뒤의 양도여서 규칙으로 배제되고, 혼인·동거봉양 합가는 취득 경위(상속)로 배제된다. 양도주택 자체가 상속받은 주택이라는 판단(s30)과 그 취득일은 이 증명에 쓰지 않았다.",
-   "same_case_doctrine": []
+   "note": "판결문 s30(양도주택은 상속받은 주택)과 취득일은 쓰지 않았다. s31·s36의 특례 부적용 판단은 assessments에 남긴다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 사건의 다툼은 상속개시 당시 피상속인과 동일세대인 상속인에게 상속주택·공동상속주택 특례(시행령 제155조 제2항·제3항)가 적용되는지 하나다. 그 요건을 옮긴 규칙이 없고, 판단 전제(a1·a2)는 그 다툼에 대한 답(특례 부적용) 그 자체라서 ¬ OneHouse w까지 올리지 않는다(상급심 2023두53799-1과 같은 기준). 공동상속주택이 주택 수에 들어간다는 것(¬ Alone w)만 부분 증명했다.",
+   "partial": {
+    "goal": "¬ Alone w",
+    "proof": "intro h\nrefine h { how := .inherited, acquired := some 20130223 } (by simp [hf.f4]) ⟨Or.inl rfl, by simp [IsHouse], fun t ht => ?_⟩\nrw [hf.f2] at ht\ncases ht\nsimp [Holding.heldAt]"
+   }
   }
  ]
 }

@@ -14,6 +14,7 @@
    "ShareholderOk w",
    "NewBaseOk w",
    "CostLawful w",
+   "CostLawful w ∧ ¬ w.otherObject",
    "StdYearOk w",
    "CostGrounded w",
    "DefaultKeptOn w .state",
@@ -74,7 +75,8 @@
   "CostBarredOn w .direct",
   "CostBarredOn w .named",
   "CostBarredOn w .equivalent",
-  "CostBarredOn w .change"
+  "CostBarredOn w .change",
+  "InstallmentOk w"
  ],
  "conclusion_ko": {
   "lawful": "처분(신고)이 삼은 과세표준이 적법하다",
@@ -151,7 +153,8 @@
   "CostUnlawful",
   "CostGrounded",
   "CostOmitted",
-  "CostBarredOn"
+  "CostBarredOn",
+  "DeedKind"
  ],
  "doctrines": {
   "limited_list": {

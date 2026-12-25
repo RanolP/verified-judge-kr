@@ -175,6 +175,14 @@ structure World where
   -- [평가] 그 재산을 경매·공매로 취득한 자가 상속인(2016. 2. 5. 전에는 증여자·수증자 포함) 또는 그 특수관계인이다
   -- (제3호 단서 가목).
   insiderBuyer : Evidence → Prop
+  -- 양도 상대방이 법인이다(개인·법인 간 양도).
+  toCorporation : Bool
+  -- 주권상장법인 주식을 한국거래소에서 양도한 1주당 대가.
+  unitPrice : Option Nat
+  -- 그 거래일의 1주당 한국거래소 최종시세가액.
+  closingPrice : Option Nat
+  -- [평가][법리] 그 거래가 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 있다(부당행위계산 부인의 예외).
+  reasonableTrade : Prop
 
 /-! ## 조문 버전
 
@@ -405,6 +413,16 @@ def Misapplied (w : World) : Prop :=
   w.method = .supplementary ∧
     ((w.asset = .unlistedShare ∧ w.reserveAddedBack = true) ∨ (OldLaw w ∧ w.netAssetPledgeRule = true))
 
+/-- 개인이 법인에 상장주식을 법인세법상 시가(거래일 최종시세가액)로 양도해 소득세법의 부당행위계산 부인을
+적용하지 않는 경우(소득세법 시행령 제167조 제6항 본문, 법인세법 시행령 제89조 제1항).
+* 최종시세가액을 시가로 보는 문언(대통령령 제19891호, 2007. 2. 28.)은 시행 후 최초로 거래하는 분부터 적용한다
+  (같은 영 부칙 제18조 제1항). 그래서 거래일(`baseDate`)이 그날 이후여야 한다.
+* 제167조 제6항(대통령령 제18173호)은 2004. 1. 1. 시행 후 신고기한이 도래하는 분부터 적용한다(부칙 제18조).
+  위 날짜 조건을 만족하면 충족된다.
+단서(부정한 방법)는 적용 배제를 좁힐 뿐이어서 옮기지 않았다. -/
+def CorpPriceExempt (w : World) : Prop :=
+  w.toCorporation = true ∧ 20070228 ≤ w.baseDate ∧ ∃ p, w.unitPrice = some p ∧ w.closingPrice = some p
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- `P`가 `Q`를 함의하면 `DatesIn`도 그렇다. -/
@@ -540,5 +558,9 @@ def World.base : World where
   unfit := fun _ => False
   notAsIs := fun _ => False
   insiderBuyer := fun _ => False
+  toCorporation := false
+  unitPrice := none
+  closingPrice := none
+  reasonableTrade := False
 
 end VJK.Gift.Valuation
