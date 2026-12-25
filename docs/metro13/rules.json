@@ -91,6 +91,7 @@
   "Heavy",
   "ExemptUse",
   "OutsideHousingUse",
+  "GraceStart",
   "NotUsedInTime",
   "Recaptured",
   "Exempt",
@@ -145,6 +146,12 @@
    "sources": [
     "2012두13511",
     "2008두18496"
+   ]
+  },
+  "grace_from_branch": {
+   "text": "부동산등기가 지점 설치보다 앞선 경우 제외 업종의 1년 유예기간은 직접 사용이 가능하게 되는 지점설치일부터 센다(구 시행령 제101조 제2항)",
+   "sources": [
+    "93누22135"
    ]
   },
   "fixed_asset_use": {
