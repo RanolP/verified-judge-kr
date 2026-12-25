@@ -159,7 +159,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 분양 때까지의 임대가 면세사업 전용(자가공급)인지다. '일시적·잠정적 임대'라는 판단이 곧 결론이고 이를 사실에서 끌어내는 규칙이 없다. 임대를 exemptBusiness가 아닌 다른 용도로 적으면 필드 정의에 판단이 숨는다.",
+   "unproved_reason": "다툼은 분양 때까지의 임대가 면세사업 전용(자가공급)인지다. 일시·잠정 임대를 빼는 규칙(NoConversion의 leasedPendingSale)은 2026-12-25에 넣었다. leasedPendingSale은 평가이고 그 판단이 곧 결론이라 전제로 옮기지 않았다. 옮길지는 사람이 정할 일이다.",
    "model": "object := some .building\nbusiness := some .realEstateDealing",
    "same_case_doctrine": []
   }

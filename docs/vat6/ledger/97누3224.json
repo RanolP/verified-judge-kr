@@ -123,7 +123,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "동일성 유지(`identityKept`, 다툼이 된 요건이라 순환 표시)를 받아도 거래일이 남는다. 빠진 사실: 현물출자한 날(단서 요건이 날짜에 걸려 있다). 1999. 1. 1. 전이면 단서 요건이 없지만 판결문은 날짜를 말하지 않고, 선고일에서 미루어 넣지 않는다.",
+   "unproved_reason": "동일성 유지(`identityKept`, 다툼이 된 요건이라 순환 표시)를 받아도 거래일이 남는다. 현물출자한 날은 판결문에 없다. 다만 원심 선고(1997. 1. 23.) 전이라는 것은 알 수 있어 1999년 이후에 걸리는 단서 요건은 적용될 수 없다. 원심 선고일을 거래일 상한으로 옮길지는 사람이 정할 일이라 넣지 않았다.",
    "model": "object := some .building\ncause := some .inKind\ntransfereeSameBusiness := some true\nexcluded := some [.stock]\nidentityKept := True",
    "same_case_doctrine": [],
    "consistent_proof": "constructor <;> (try constructor) <;> simp [model, World.base]"

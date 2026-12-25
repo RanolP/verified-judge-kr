@@ -47,7 +47,8 @@
   "unrelatedToBusiness",
   "priceInMainSupply",
   "propertyValue",
-  "identityKept"
+  "identityKept",
+  "leasedPendingSale"
  ],
  "rule_predicates": [
   "Goods",
@@ -70,7 +71,9 @@
   "OwnBusinessGoods",
   "AuctionSupplies",
   "ExpropriationSupplies",
-  "TransferredBy"
+  "TransferredBy",
+  "IsBuilding",
+  "NoConversion"
  ],
  "doctrines": {
   "trustee_supplier": {
@@ -131,6 +134,20 @@
    "text": "법인의 손금에 전액 산입되는 판매 부대비용은 상품의 공급대가에 포함된다",
    "sources": [
     "96누5063"
+   ]
+  },
+  "lease_pending_sale": {
+   "text": "분양 목적으로 지은 건물을 분양될 때까지 일시적·잠정적으로 임대한 것은 자가공급이 아니다",
+   "sources": [
+    "83누30",
+    "90누2383"
+   ]
+  },
+  "exempt_before_completion": {
+   "text": "건물의 준공취득 전에 면세사업용으로 쓰기로 확정한 부분은 과세사업용으로 취득해 전용한 것이 아니어서 자가공급이 아니다",
+   "sources": [
+    "86누422",
+    "91누13229"
    ]
   }
  },
