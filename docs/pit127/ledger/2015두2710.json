@@ -260,6 +260,12 @@
      "src": "s30",
      "quote": "원고 본점에 지급한 이자",
      "prop": "w.interestPaidToLender = true"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "2010 사업연도",
+     "prop": "w.incomeYear = some 2010"
     }
    ],
    "assessments": [],
@@ -268,8 +274,8 @@
     "thincap_paid"
    ],
    "status": "proved",
-   "proof": "refine ⟨hf.f1, ⟨6, hf.f3, ?_⟩, hf.f4⟩\nsimp [thinCapMultiple, hf.f2]",
-   "model": "foreignControllingLender := true\nfinancialBusiness := true\nborrowedOverEquityTimes := some 6\ninterestPaidToLender := true",
+   "proof": "refine ⟨hf.f1, ⟨6, 2010, hf.f3, hf.f5, ?_⟩, hf.f4⟩\nsimp [thinCapMultiple, hf.f2]",
+   "model": "foreignControllingLender := true\nfinancialBusiness := true\nborrowedOverEquityTimes := some 6\ninterestPaidToLender := true\nincomeYear := some 2010",
    "same_case_doctrine": [
     "thincap_paid"
    ]
