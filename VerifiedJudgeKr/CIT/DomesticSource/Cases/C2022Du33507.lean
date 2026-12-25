@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.claimed = some .us
   /-- [s10] 원문: "상표(이하 ‘이 사건 상표’라 한다)를 미화 210만 달러에 양수" -/
   f5 : w.trademarkSold = true
-  /-- [m1] 원문: "제14조" -/
+  /-- [s26] 원문: "미국법인이 이 사건 상표를 매각함으로써 얻은 소득" -/
   f7 : w.asserted = .intangibleSale
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/

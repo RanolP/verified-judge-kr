@@ -85,12 +85,6 @@
    "court_conclusion": "unlawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "m1",
-     "quote": "법률 제7005호로 개정되기 전의 것",
-     "prop": "w.lawBefore = some 7005"
-    },
-    {
      "name": "f2",
      "src": "s10",
      "quote": "I.P. Global이 특허실시권을 보유하고 있는 이 사건 특허기술이 대한민국에 특허권으로 등록되지 아니한",
@@ -99,7 +93,7 @@
     {
      "name": "f3",
      "src": "s10",
-     "quote": "미국법인인 I.P. Global",
+     "quote": "한미조세협약 제6조 제3항, 제14조 제4항",
      "prop": "w.claimed = some .us"
     },
     {
@@ -127,7 +121,7 @@
     "territorial_patent",
     "knowhow_secret"
    ],
-   "model": "lawBefore := some 7005\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent\nsecretInfo := False",
+   "model": "patentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent\nsecretInfo := False",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 사실인정 및 판단은 정당하고"

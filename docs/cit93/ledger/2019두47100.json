@@ -215,22 +215,10 @@
    "court_conclusion": "unlawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "m1",
-     "quote": "법률 제13555호로 개정되기 전의 것",
-     "prop": "w.lawBefore = some 13555"
-    },
-    {
      "name": "f2",
      "src": "s25",
      "quote": "국내 미등록 특허권에 대한 사용료",
      "prop": "w.patentUnregisteredInKR = true"
-    },
-    {
-     "name": "f3",
-     "src": "s10",
-     "quote": "법률에 따라 설립된 미국법인",
-     "prop": "w.claimed = some .us"
     },
     {
      "name": "f4",
@@ -249,18 +237,18 @@
    "doctrines_used": [
     "territorial_patent"
    ],
-   "model": "lawBefore := some 13555\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
+   "model": "patentUnregisteredInKR := true\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s26",
     "quote": "법리를 오해하는 등의 잘못이 없다"
    },
-   "status": "proved",
-   "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, hf.f1]",
+   "status": "unproved",
    "note": "종전 법리(.territorial)로 증명했고 2021두59908이 이 해석을 바꾸었다.",
    "same_case_doctrine": [
     "territorial_patent"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "한·미 조세협약이 적용 대상 조약이라는 직접 문장이 인정사실·원심 소개·판단 문장에 없다(`claimed = .us`). 종전 근거는 s10의 \"법률에 따라 설립된 미국법인\"(국적)뿐이고, 한미조세협약을 드는 문장은 법령·법리 문장(s19, s22-s24)이며 판단 문장 s26은 \"조세조약\"이라고만 한다. 원심 서울고법 2019누10098은 PRECEDENT_KR에서 확인 못 함."
   },
   {
    "id": "2019두47100-2",

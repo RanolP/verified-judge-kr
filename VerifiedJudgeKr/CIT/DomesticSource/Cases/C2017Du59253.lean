@@ -81,7 +81,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "배당을 실시하였다" -/
   f1 : w.asserted = .dividend
-  /-- [m1] 원문: "대한민국과 미합중국 간의 소득에 관한 조세" -/
+  /-- [s41] 원문: "대한민국과 미합중국 간의 소득에 관한 조세의 이중과세회피와 탈세방지 및 국제무역과 투자의 증진을 위한 협약(이하 ‘한·미 조세조약’이라고 한다)" -/
   f2 : w.claimed = some .us
   /-- [s53] 원문: "이 사건 최종투자자들은 모두 미국 거주자" -/
   f3 : w.ownerState = some .us

@@ -25,13 +25,11 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: territorial_patent
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "법률 제13555호로 개정되기 전의 것" -/
-  f1 : w.lawBefore = some 13555
   /-- [s33] 원문: "국내 미등록 특허권에 대한 사용료" -/
   f2 : w.patentUnregisteredInKR = true
-  /-- [s9] 원문: "법률에 따라 설립된 미국법인" -/
+  /-- [s33] 원문: "한미조세협약의 해석" -/
   f3 : w.claimed = some .us
   /-- [s12] 원문: "이 사건 사용료에는" -/
   f4 : w.asserted = .royalty
@@ -40,21 +38,20 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
   apply not_taxable_of_source
-  simp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, hf.f1]
+  simp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    lawBefore := some 13555
     patentUnregisteredInKR := true
     claimed := some .us
     asserted := .royalty
     object := .patent }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
