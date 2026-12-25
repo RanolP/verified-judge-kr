@@ -31,14 +31,14 @@
    "unproved:court_undetermined": 2
   },
   "holdout": {
-   "issues": 17,
-   "sentences_used": 68,
+   "issues": 18,
+   "sentences_used": 73,
    "lower_court_premises": 0,
-   "unproved": 10,
+   "unproved": 11,
    "unproved:no_facts": 3,
    "unproved:rule_gap": 3,
    "partial": 3,
-   "unproved:other": 2,
+   "unproved:other": 3,
    "proved": 7,
    "assessments": 3,
    "proved_pure": 4,

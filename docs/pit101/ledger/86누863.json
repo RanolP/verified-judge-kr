@@ -141,9 +141,61 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "소득세법 제55조 제1항",
-     "prop": "w.basis = .art55"
+     "src": "s16",
+     "quote": "1979년도부터",
+     "prop": "w.basis = .art55Pre1982",
+     "note": "1981. 12. 31.까지 발생 소득이라 구 영 제111조에 거래 유형 목록(제2항, 대통령령 제10665호 부칙 제2조)이 없다. 이 쟁점은 1979~1981년 귀속분이다."
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "아들인 원고 이승권에게",
+     "prop": "w.kin = some .child"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "무상대여한 판시 토지",
+     "prop": "w.deal = .provide"
+    },
+    {
+     "name": "f4",
+     "src": "s16",
+     "quote": "무상대여",
+     "prop": "w.price = 0"
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "총임대료액수에 토지의 시가표준액을 곱한 다음",
+     "prop": "w.usedMethod = some .buildingApportion"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "basis := .art55Pre1982\nkin := some .child\ndeal := .provide\nusedMethod := some .buildingApportion",
+   "conclusion": {
+    "src": "s17",
+    "quote": "부과처분이 위법하다고 판단한 조치는 정당"
+   },
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "1979~1981년 귀속분(1982년 이후분은 86누863-2). 산정 방식이 합리적이지 않다는 판단이 곧 결론이라 전제로 받지 않았다. 이 방식의 위법을 사실에서 끌어내는 일반 규칙이 없다.",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "86누863-2",
+   "set": "holdout",
+   "old_expect": "unlawful",
+   "old_note": "대법원은 토지 임대료와 지상건물 임대료가 반드시 정비례하지 않고 건물 시가표준액은 건물 자체의 요인에도 영향을 받으므로 피고의 계산방식은 합리적인 방법이 아니라고 하였다. 피고의 추계금액이 정상적인 거래에서 형성되는 가격이라고 볼 증거가 없다 하여 그 임대료수입을 전제로 한 부과처분이 위법하다고 본 원심을 정당하다고 하였다. 처분 대상 기간은 1979년도부",
+   "court_conclusion": "unlawful",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s16",
+     "quote": "1984년도 1기분까지",
+     "prop": "w.basis = .art55",
+     "note": "이 쟁점은 1982~1984년 1기분이다. 1982. 1. 1. 이후 발생 소득."
     },
     {
      "name": "f2",
@@ -179,7 +231,7 @@
    },
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "산정 방식이 합리적이지 않다는 판단이 곧 결론이라 전제로 받지 않았다. 이 방식의 위법을 사실에서 끌어내는 일반 규칙이 없다.",
+   "unproved_reason": "1982~1984년 1기분(1981년 이전분은 86누863-1). 산정 방식이 합리적이지 않다는 판단이 곧 결론이라 전제로 받지 않았다. 이 방식의 위법을 사실에서 끌어내는 일반 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]
