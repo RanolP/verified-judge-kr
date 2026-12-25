@@ -190,7 +190,7 @@
     "quote": "원심의 이러한 판단은 정당하고"
    },
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 다툼은 감자대가·배당의 실질귀속자가 DCC인지 하나이고, 판결은 지배·관리 능력이나 조세회피 목적 같은 요건별 판단을 적지 않고 \"실질귀속자는 DCC\"라고만 수긍했다. 귀속 요건 셋을 전제로 만들어 넣지 않는다.",
    "same_case_doctrine": []
   }

@@ -272,7 +272,7 @@
     "quote": "원심의 이러한 판단에 상고이유 주장과 같이"
    },
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "규칙의 `.other`는 (차)목 요건(앞선 호에 들지 않음 ∧ (국내 관련 경제적 이익 ∨ 시행령 유사 소득))을 요구한다. 법원이 배척한 근거는 '8호 사용료소득에 해당함이 명백'과 '기타소득 요건의 증거 없음'이다. 앞의 것을 `inEarlierItem`으로 받으면 다툰 소득 구분을 전제로 받는 것이고, 뒤의 것은 반대 사실로 바꿀 수 없어 증명하지 않는다.",
    "same_case_doctrine": []
   }
