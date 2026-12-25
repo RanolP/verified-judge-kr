@@ -2,6 +2,43 @@
 
 기준 커밋 f0cf5618, 2026-12-25. 규칙·대장·증명은 고치지 않았다.
 
+## 요약
+
+법원과 반대되는 결론이 대장 전제에서 증명된 쟁점: **9건** (nts55 6, pit98 1, pit96 1, gift45 1). 이 밖에 (라) 2건(gift44), (마) 1건(pit_onehouse), 사건 없이 world로만 보인 갈래 충돌 3건(acq10 2, tort766 1).
+처음 확인한 것은 nts55다. pit98은 알려진 공백의 새 재현, pit96·gift45는 대장에 `rule_conflict`로 있던 것의 재현이다. (다) 대장 전제가 틀린 것으로 판정한 건은 없다(대장 전제의 정확성은 따로 검토하지 않았다).
+
+| 영역 | 갈래 | 시험한 갈래 | 시험한 쟁점 | 시도 목표 | 걸린 목표 | 대조군 | 반대 증명 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| pit104 | 27 | 23 | 23 | 33 | 0 | 8/10 | 0 |
+| nts26 | 33 | 24 | 72 | 144 | 0 | 4/24 | 0 |
+| nts45 | 24 | 23 | 51 | 334 | 7 | 19/22 | 0 |
+| nts55 | 57 | 37 | 45 | 175 | 8 | 14/22 | 6 (나) |
+| pit98 | 55 | 32 | 48 | 992 | 10 | 20/27 | 1 (가) |
+| dui44 | 32 | 30 | 79 | 638 | 76 | 24/48 | 0 |
+| tort766 | 17 | 13 | 200 | 736 | 2 | 47/104 | 0 (+월드 증인 1) |
+| wage36 | 18 | 18 | 71 | 420 | 19 | 34/36 | 0 |
+| lease3 | 24 | 23 | 142 | 831 | 84 | 28/51 | 0 |
+| traffic3 | 26 | 23 | 61 | 298 | 0 | 25/38 | 0 |
+| metro13 | 38 | 37 | 106 | 395 | 8 | 21/40 | 0 |
+| lux13 | 77 | 60 | 39 | 154 | 0 | 10/18 | 0 |
+| farm69 | 28 | 28 | 32 | 95 | 0 | 4/19 | 0 |
+| pit_onehouse | 43 | 42 | 110 | 872 | 10 | 20/68 | 0 (+마 1) |
+| nts39 | 43 | 41 | 113 | 307 | 0 | 23/79 | 0 |
+| gift45 | 18 | 18 | 120 | 638 | 79 | 49/64 | 1 (마) |
+| acq10 | 43 | 29 | 55 | 1035 | 4 | 21/22 | 0 (+월드 증인 2) |
+| pit96 | 58 | 57 | 132 | 516 | 6 | 18/41 | 1 (가) |
+| inh60 | 21 | 18 | 152 | 354 | 4 | 8/41 | 0 |
+| inh13 | 31 | 21 | 43 | 246 | 2 | 21/24 | 0 |
+| gift35 | 34 | 26 | 23 | 98 | 0 | 10/18 | 0 |
+| gift44 | 27 | 13 | 12 | 29 | 2 | 11/11 | 0 (+라 2) |
+| 합계 | 774 | 636 | 1729 | 9340 | 321 | 439/827 | 9 |
+
+### 사람이 정할 것
+
+1. nts55: 부정 결론이 예외를 빼지 않는 설계(`Rules.lean` 주석)를 유지할지. `Unlawful`은 결론 술어라 법원과 반대 결론이 증명된다.
+2. 본문 요건만 결론 목표로 두는 설계(gift44 `Presumed44`, tort766 `Lapsed`, 그 밖에 "읽기만"으로 적은 것들)를 결론으로 셀지.
+3. gift45 86누486: 그 판결과 뒤의 판례 가운데 어느 쪽을 따를지. 근거: 86누486은 회원명부 등재에 적용했고, 규칙은 86누341·88누2755(등기등을 요하는 재산에 계약상 장부 채권 불포함)를 따른다.
+
 ## 방법
 
 1. **자동 탐색**: 대장 쟁점마다 그 사건의 `Findings`·`Assessments`를 전제로, `rules.json`의 **다른 결론 목표 전부**를 아래 전술 `opp`(백트래킹 증명 탐색)로 시도했다. 법원 결론이 없는 쟁점은 뺐다. 판례 모듈만 `lake build`하고 시험 파일은 `lake env lean`으로 돌렸다.
@@ -510,3 +547,156 @@ theorem opp_88Nu10916 (w : World) (hf : Cases.C88Nu10916.I1.Findings w) :
 'opp_88Nu10916' depends on axioms: [propext]
 ```
 
+
+## 부록: 탐색 전술
+
+판례마다 아래 꼴의 정리를 만들어 시험했다(`G`는 다른 결론의 목표, `set_option maxHeartbeats 100000`).
+
+```lean
+theorem t (w : World) (hf : Findings w) (ha : Assessments w) : G := by
+  cases w; cases hf; cases ha; try simp only at *
+  try subst_vars
+  try dsimp only at *
+  opp
+```
+
+`opp`(파일 앞에 `import Lean`이 필요, 판례 모듈이 이미 가져온다):
+
+```lean
+open Lean Meta Elab Tactic
+
+namespace Opp
+/-- 가설을 연언·존재·선언지로 분해한다(선언지는 목표를 나눈다). -/
+partial def destruct (g : MVarId) (fuel : Nat) : MetaM (List MVarId) := g.withContext do
+  if fuel = 0 then return [g]
+  for d in (← getLCtx) do
+    if d.isImplementationDetail then continue
+    let t ← instantiateMVars d.type
+    unless (← isProp t) do continue
+    if t.isForall then continue
+    if (← withReducible (whnfR t)).isAppOf ``Eq then continue
+    if t.isAppOf ``LE.le || t.isAppOf ``LT.lt || t.isAppOf ``Ne then continue
+    let w ← whnf t
+    if w.isAppOf ``And || w.isAppOf ``Exists || w.isAppOf ``Or || w.isConstOf ``False || (w.isAppOf ``List.Mem && (w.getAppArgs[w.getAppNumArgs-2]!).isFVar) then
+      let g' ← g.replaceLocalDeclDefEq d.fvarId w
+      let subs ← g'.cases d.fvarId
+      let mut out := []
+      for s in subs do out := out ++ (← destruct s.mvarId (fuel-1))
+      return out
+    -- Option 변수에 막힌 match 는 그 변수를 경우 나눔
+    if w.getAppFn.isConst then
+      for x in (Lean.collectFVars {} w).fvarIds do
+        let xt ← whnf (← x.getType)
+        if xt.isAppOf ``Option then
+          if (← getEnv).find? w.getAppFn.constName! matches some (.recInfo _) then
+            let subs ← g.cases x
+            let mut out := []
+            for s in subs do out := out ++ (← destruct s.mvarId (fuel-1))
+            return out
+  return [g]
+
+def tryTac (g : MVarId) (stx : Syntax) : TacticM (Option (List MVarId)) := do
+  let s ← saveState
+  try
+    let gs ← Tactic.run g (withoutRecover (evalTactic stx))
+    return some gs
+  catch _ => s.restore; return none
+
+partial def dfs (budget : IO.Ref Nat) (depth : Nat) (goals : List MVarId) (defers : Nat := 0) : TacticM Bool := do
+  match goals with
+  | [] => return true
+  | g :: rest =>
+    if (← g.isAssigned) then return (← dfs budget depth rest)
+    if depth = 0 then return false
+    let n ← budget.get
+    if n = 0 then return false
+    budget.set (n-1)
+    g.withContext do
+    let attempt (act : TacticM (Option (List MVarId))) : TacticM Bool := do
+      let s ← saveState
+      try
+        match (← act) with
+        | some gs => if (← dfs budget (depth-1) (gs ++ rest)) then return true else s.restore; return false
+        | none => s.restore; return false
+      catch _ => s.restore; return false
+    let t ← instantiateMVars (← g.getType)
+    -- 가설
+    for d in (← getLCtx) do
+      if d.isImplementationDetail then continue
+      unless (← isProp d.type) do continue
+      if (← attempt (do if (← isDefEq d.type t) then g.assign d.toExpr; return some [] else return none)) then return true
+    let isRel := t.isAppOf ``Nat.le || t.isAppOf ``Nat.lt || t.isAppOf ``Eq || t.isAppOf ``LE.le || t.isAppOf ``LT.lt || t.isAppOf ``Ne || t.isAppOf ``GE.ge || t.isAppOf ``GT.gt || t.isAppOf ``Membership.mem
+    if t.isAppOf ``Membership.mem then
+      if (← attempt (do some <$> g.apply (← mkConstWithFreshMVarLevels ``List.Mem.head))) then return true
+      return (← attempt (do some <$> g.apply (← mkConstWithFreshMVarLevels ``List.Mem.tail)))
+    let defer : TacticM Bool := do
+      if rest.isEmpty || defers ≥ rest.length + 1 then return false
+      let s ← saveState
+      if (← dfs budget depth (rest ++ [g]) (defers+1)) then return true else s.restore; return false
+    if isRel then
+      if t.hasExprMVar && !(t.isAppOf ``Eq) then return (← defer)
+      if (← attempt (do g.refl; return some [])) then return true
+      unless t.hasExprMVar do
+        if (← attempt (tryTac g (← `(tactic| first | decide | omega | (simp_all <;> done) | (simp_all <;> omega))))) then return true
+      return false
+    if t.isForall then
+      return (← attempt (do
+        let (_, g1) ← g.intro1P
+        let subs ← destruct g1 12
+        let mut left := []
+        for s in subs do
+          unless (← s.isAssigned) do
+            left := left ++ [s]
+        return some left))
+    -- 한 단계씩 펼쳐 비교·등식이 드러나면 위 갈래에서 처리한다
+    let mut w ← whnfCore t
+    if w == t then
+      if let .const nm _ := t.getAppFn then
+        if !(nm == ``And || nm == ``Or || nm == ``Exists || nm == ``True || nm == ``False) then
+          if let some u ← unfoldDefinition? t then w ← whnfCore u
+    if w != t then
+      if t.hasExprMVar && w.getAppFn.isConst then
+        match (← getEnv).find? w.getAppFn.constName! with
+        | some (.recInfo _) => return (← defer)
+        | _ => pure ()
+      let w' := w
+      return (← attempt (do let g' ← g.change w'; return some [g']))
+    if w.isForall then
+      return (← attempt (do let (_, g1) ← g.intro1P; return some [g1]))
+    if w.isConstOf ``True then
+      g.assign (mkConst ``True.intro); return (← dfs budget depth rest)
+    if w.isConstOf ``False then
+      -- 부정 가설을 적용해 모순을 찾는다
+      for d in (← getLCtx) do
+        if d.isImplementationDetail then continue
+        unless (← isProp d.type) do continue
+        let dt ← whnf d.type
+        unless dt.isForall do continue
+        if (← attempt (do some <$> g.apply d.toExpr)) then return true
+      return (← attempt (tryTac g (← `(tactic| first | contradiction | omega | (simp_all <;> done) | (simp_all <;> omega)))))
+    match w.getAppFn with
+    | .const nm _ =>
+      match (← getConstInfo nm) with
+      | .inductInfo iv =>
+        let g' ← g.change w
+        for c in iv.ctors do
+          if (← attempt (do some <$> g'.apply (← mkConstWithFreshMVarLevels c))) then return true
+        return false
+      | _ => if t.hasExprMVar then return (← defer) else return false
+    | .fvar _ =>
+      for d in (← getLCtx) do
+        if d.isImplementationDetail then continue
+        unless (← isProp d.type) do continue
+        if (← attempt (do some <$> g.apply d.toExpr)) then return true
+      return false
+    | _ => return false
+
+elab "opp" : tactic => do
+  let mut gs := []
+  for g in (← getGoals) do gs := gs ++ (← destruct g 12)
+  setGoals gs
+  let budget ← IO.mkRef 20000
+  unless (← dfs budget 60 gs) do throwError "opp: not found"
+  setGoals []
+end Opp
+```
