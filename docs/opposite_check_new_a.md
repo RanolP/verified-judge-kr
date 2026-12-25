@@ -313,3 +313,64 @@ exit 0
 - 반대 증명: 0
 
 시도한 방법으로는 안 나왔다. 면세 사건에서 나오는 `¬ …Exempt`류는 다른 면세 근거의 부정이다(마). 폐세계 모델에서 96누3463-1(법원: 과세)에 `Exempt w`가 서지만, 다툼인 `isAdvertisement`가 대장에 없어 거짓이 된 것이다(마, 광고 판단 공백은 **이미 알려짐**).
+
+## acq7 (VerifiedJudgeKr/LocalTax/Acquisition/Rules.lean)
+
+- 규칙 갈래 19개, 시험한 갈래 19개. 못 한 갈래 없음.
+- 시험한 쟁점 109개(전제가 1개 이상). 전제가 없어 못 한 쟁점 8개.
+- 양성 대조: 증명된 쟁점 52개 중 50개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 1 (가/나, 조건부)
+
+**상속이면 언제나 취득** (`def Acquired`의 `.inheritance => True`, `PropertyLiable`; Rules.lean:190, `Void` 164) — 2015두52296-3. 법원은 명의신탁 보존등기가 무효라 상속인이 유치원 건물의 취득세를 낼 의무가 없다고 했다(s19·s20).
+- 원인 (가)/(나): 규칙은 피상속인에게 소유권이 있었는지 묻지 않고, `Void`에 부동산실명법상 무효 등기가 없다. 조문은 "상속으로 인하여 취득하는 경우"를 상속받는 물건에 대해 말한다(2016-12-27 판 제7조 제7항을 읽었다. **사건 당시 판은 확인 못 함**: 상속일을 판결에서 확인하지 않았다).
+- **조건부**: 대장 전제만으로는 `Acquired`까지다(cause는 쟁점 -1의 finding과 같은 값). `Liable`은 `cause`(s19), 날짜 가정, "예외 사실 없음" 가정을 더해야 나온다. `contractVoid`(계약 무효 평가)를 참으로 두면 막힌다.
+- **이미 알려짐**(ledger_gaps.txt "명의신탁 등기 무효와 상속").
+- 고칠 방향: `.inheritance`에 피상속인 소유 요건(또는 `sellerNoTitle`류 예외)을 건다. 기댄 증명: 상속 갈래를 타는 것 2개(2005두9491-1, 2015두52296-1).
+
+반대가 아니라고 본 것: 2003두13342-1의 `Acquired`/`Liable`은 법원이 제척기간 만료로 부과할 수 없다고 한 것이라 취득 자체와 모순되지 않는다(마). `¬ TrustorLiable`은 다른 과세대상의 부정(마).
+
+#### 재현 R4
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.LocalTax.Acquisition.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R4.lean 으로 저장
+lake env lean "$d/R4.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.LocalTax.Acquisition.Rules
+set_option linter.unusedVariables false
+namespace VJK.LocalTax.Acquisition
+
+/-- 2015두52296-3: 대장 finding은 `subject` 하나다. `cause`는 원문 s19("소외인의 상속인")에서 더했다.
+`date`는 판결에서 확인하지 못해 가정(1995. 1. 1. 이후)이고, 그 아래 가정들은 대장에 없는 예외 사실이
+"없다"고 놓은 것이다. 법원: 명의신탁 보존등기가 무효라 상속인은 취득세를 낼 의무가 없다. -/
+theorem c2015du52296_liable (w : World)
+    (f1 : w.subject = .property) (cause : w.cause = .inheritance) (date : 19950101 ≤ w.date)
+    (h1 : ¬ AlreadyAcquired w) (h2 : ¬ Void w) (h3 : ¬ w.timelyRescissionProven)
+    (h4 : ¬ w.donationConditioned) (h5 : ¬ w.memberShare) : Liable w := by
+  have hn : ¬ NonTaxed w := by
+    intro h; simp [NonTaxed, cause] at h; exact Nat.not_lt.mpr date h
+  have hu : ¬ Undone w := fun h => h3 h.2.2
+  have ha : Acquired w := by simp [Acquired, cause]
+  simp [Liable, f1, PropertyLiable, h1, ha, h2, hu, hn, h4, h5]
+
+/-- 대장 전제만으로도 `Acquired`까지는 나온다(`cause`는 같은 판결 쟁점 -1의 finding f2와 같은 값). -/
+theorem c2015du52296_acquired (w : World) (cause : w.cause = .inheritance) : Acquired w := by
+  simp [Acquired, cause]
+
+#print axioms c2015du52296_liable
+#print axioms c2015du52296_acquired
+end VJK.LocalTax.Acquisition
+```
+
+출력 원문:
+
+```
+'VJK.LocalTax.Acquisition.c2015du52296_liable' depends on axioms: [propext]
+'VJK.LocalTax.Acquisition.c2015du52296_acquired' does not depend on any axioms
+exit 0
+```
