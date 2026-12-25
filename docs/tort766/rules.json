@@ -9,7 +9,13 @@
  "goals": {
   "lawful": [
    "Lapsed w",
-   "LateAfterRelief w"
+   "LateAfterRelief w",
+   "Lapsed w ∧ ¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d",
+   "Lapsed w ∧ ∀ d, ¬ w.trustGivenOn d",
+   "Lapsed w ∧ NoBarGround w",
+   "Lapsed w ∧ ¬ w.waived ∧ NoBarGround w",
+   "Lapsed w ∧ ¬ w.waived",
+   "Lapsed w ∧ LateAfterRelief w"
   ],
   "unlawful": [
    "¬ Lapsed w",
@@ -45,7 +51,8 @@
   "trustGivenOn",
   "specialDelay",
   "pastHistory34",
-  "unconstApplies"
+  "unconstApplies",
+  "waived"
  ],
  "rule_predicates": [
   "PublicMoney",
@@ -62,6 +69,7 @@
   "ReliefOn",
   "Timely",
   "DefenseBarred",
+  "NoBarGround",
   "LateAfterRelief"
  ],
  "doctrines": {
