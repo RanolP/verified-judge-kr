@@ -214,7 +214,7 @@
    "model": "issuedAfterPeriod := some true\nsupplyYear := some 2000",
    "status": "proved",
    "goal": "WrongPeriod w ∧ ¬ ProvisoExcused w",
-   "proof": "refine ⟨Or.inl hf.f1, ?_⟩\nsimp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1]",
+   "proof": "refine ⟨Or.inl hf.f1, ?_⟩\nsimp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1, hf.f2]",
    "doctrines_used": [
     "wrong_period"
    ],
