@@ -221,6 +221,8 @@ structure World where
   otherPurpose : Prop
   /-- [평가] 쟁점 토지가 그 주택에 부수되는 토지다(배율 한도 안, 주택과 한 울타리). -/
   appurtenant : Prop
+  /-- 양도 주택의 매매계약·계약금 지급(증빙 확인)이 그 지역의 조정대상지역 공고일 이전이다. -/
+  contractBeforeDesignation : Bool
 
 /-! ## 조문 버전
 
@@ -498,7 +500,9 @@ def ResArea (w : World) : Prop :=
 부칙 제2조 제2항: 2017. 8. 2. 이전 취득, 또는 그날 이전 계약·계약금 지급(당시 무주택 세대)은 종전 규정. -/
 def ResAdj (w : World) : Prop :=
   Off w 28293 20170919 ∨ w.adjustedAtAcq = false ∨ (∃ a, w.acquired = some a ∧ a ≤ 20170802) ∨
-  (∃ c, w.contract = some c ∧ c ≤ 20170802 ∧ w.houselessAtContract = true) ∨ Res w 24
+  (∃ c, w.contract = some c ∧ c ≤ 20170802 ∧ w.houselessAtContract = true) ∨ Res w 24 ∨
+  -- 제154조 제1항 제5호(영 제28293호 부칙 제2조 제1항: 2017. 9. 19. 이후 양도분): 공고 전 계약, 계약금 지급일 무주택
+  (On w 28293 20170919 ∧ w.contractBeforeDesignation = true ∧ w.houselessAtContract = true)
 
 /-- 제154조 제5항 단서(영 제29523호, 2021. 1. 1.~2022. 5. 9. 양도분)가 문제되지 않거나 평가로 충족된다.
 그 기간에 양도했고 세대가 처분한 다른 주택이 있으면 `recountMet`(평가)에 따른다. -/
@@ -744,6 +748,7 @@ def World.base : World where
   supportMerge := False
   otherPurpose := False
   appurtenant := True
+  contractBeforeDesignation := false
 
 /-! ## 경계일 검사: 영 제12509호 부칙 제3항(시행일 1988. 8. 25.부터 6월 이내) -/
 
