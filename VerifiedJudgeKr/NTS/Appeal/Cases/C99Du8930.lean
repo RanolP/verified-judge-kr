@@ -34,9 +34,16 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "바로 같은 해 12월 11일 심판청구를 하였음이 명백하므로" -/
   f4 : (w.claim .tribunal).filed = some 19921211
 
-theorem holding (w : World) (hf : Findings w) : Unlawful w := by
-  exact Or.inl (Or.inl ⟨Or.inl hf.f1,
-    Or.inl ⟨hf.f1, Or.inr ⟨Or.inl ⟨19921211, hf.f4, by decide⟩, Or.inl hf.f2⟩⟩⟩)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "위에서 본 중복하여 전심절차를 거칠 필요가 없는 경우에도 해당하지 않는다" -/
+  a1 : ¬ Excused w
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ Excused w := by
+  refine ⟨?_, ?_⟩
+  · exact Or.inl (Or.inl ⟨Or.inl hf.f1,
+      Or.inl ⟨hf.f1, Or.inr ⟨Or.inl ⟨19921211, hf.f4, by decide⟩, Or.inl hf.f2⟩⟩⟩)
+  · exact ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -47,8 +54,11 @@ def model : World :=
       | .tribunal => { made := true, filed := some 19921211 }
       | _ => {} }
 
-theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨fun h => by
+    cases h with
+    | general hp _ _ => exact absurd hp (by decide)
+    | superseding hs _ _ => exact absurd hs (by decide)⟩⟩
 
 #assert_no_extra_axioms consistent
 

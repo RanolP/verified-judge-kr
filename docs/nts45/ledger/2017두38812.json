@@ -159,28 +159,24 @@
      "prop": "w.taxYear = some 2007"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "그 사유가 발생한 것을 안 날부터 2개월의 기간이 경과한 후에 제기된 것이 명백하여",
-     "prop": "¬ SubsequentTimely w"
-    }
-   ],
-   "goal": "¬ SubsequentOk w",
+   "assessments": [],
    "doctrines_used": [
     "forfeiture",
     "known_date"
    ],
-   "status": "proved",
-   "proof": "have _ := hf.f1\nexact not_subsequent_of_not_timely w ha.a1",
+   "status": "unproved",
    "model": "event := .forfeiture\neventDate := some 20140826\nclaimDate := some 20150819\ndetermined := true\ntaxYear := some 2007",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro ⟨c, hc, h⟩\nhave hc' : c = 20150819 := (Option.some.inj hc).symm\nsubst hc'\nrcases h with ⟨k, hk, _⟩ | ⟨e, he, hl⟩\n· cases hk\n· have he' : e = 20140826 := (Option.some.inj he).symm\n  subst he'\n  revert hl\n  decide",
-   "note": "판결문에 안 날의 날짜를 말하는 구절이 없어(추징금 납부일 2014. 8. 26.만 있다) knownDate를 옮기지 않았고, 기간 도과는 법원의 판단(a1)으로 받았다. 추징금 납부가 사유에 해당한다는 점(Ground w)은 f1과 법리(2014두5514)에서 나온다.",
+   "note": "원문 통독(2026-12-25): 결론 자체를 전제로 받은 증명이라 미증명으로 내렸다. [이전 주석] 판결문에 안 날의 날짜를 말하는 구절이 없어(추징금 납부일 2014. 8. 26.만 있다) knownDate를 옮기지 않았고, 기간 도과는 법원의 판단(a1)으로 받았다. 추징금 납부가 사유에 해당한다는 점(Ground w)은 f1과 법리(2014두5514)에서 나온다.",
    "same_case_doctrine": [
     "forfeiture",
     "known_date"
-   ]
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "유일한 판단 전제(¬ SubsequentTimely w, \"2개월의 기간이 경과한 후에 제기된 것이 명백\")가 이 쟁점의 결론이다. 판결문은 안 날의 날짜를 말하지 않는다(추징금 납부일만 있다). 납부일을 안 날로 볼지는 2017두38812-2와 함께 사람이 정할 일이다. 추징금 납부가 사유에 해당하고 청구일이 납부일부터 센 2개월 말일 뒤라는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "Ground w ∧ subsequentLimit 20140826 < 20150819",
+    "proof": "refine ⟨?_, by decide⟩\nsimp only [Ground, hf.f1]"
+   }
   },
   {
    "id": "2017두38812-2",

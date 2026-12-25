@@ -61,14 +61,16 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "이 사건 세금계산서를 교부받고 그 매입세액을 공제하여 부가가치세를 신고·납부한 것" -/
   f2 : w.payment = .falseInvoiceCredit
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "원고가 부가가치세 납부의무를 이행하지 아니한 데에 정당한 사유가 있었다고 보기도 어렵다" -/
   a1 : ¬ w.justified
+  /-- [s14] 원문: "알지 못한 데에 과실이 없다고 보기 어렵다" -/
+  a2 : ¬ w.innocentBuyerShown
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Upheld w := by
   refine ⟨?_, ha.a1⟩
-  simp [Imposable, hf.f1, UnpaidBreach, hf.f2]
+  simp [Imposable, hf.f1, UnpaidBreach, hf.f2, ha.a2]
 
 #assert_no_extra_axioms holding
 
@@ -79,7 +81,7 @@ def model : World :=
     payment := .falseInvoiceCredit }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

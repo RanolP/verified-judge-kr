@@ -86,10 +86,10 @@ namespace I2
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s26] 원문: "피고의 이 사건 중과처분은 앞서 본 법리에 따른 것으로 적법한 것이라고 할 것이다"
 
-**미증명** (no_facts): `Heavy w`의 범위 요건(1985. 8. 26. 이후 `AfterScope`)에는 `related`(당해 법인과 관계되어 취득)가 필요한데 이 판결에는 관계 여부를 판단한 구절이 없다. 등기일도 문장만으로는 확정되지 않는다. 법원이 실제로 판단한 것은 제외 업종 단서가 적용되지 않는다는 것이고(필수 복리시설 밖의 복리시설은 주택건설용 부동산이 아니다), 이는 `¬ ExemptUse w`로만 옮겨진다. 설립 요건, 부동산 소재지, 5년 이내, 단서 불적용만 부분 증명했다.
+**미증명** (no_facts): `Heavy w`의 범위 요건(1985. 8. 26. 이후 `AfterScope`)에는 `related`(당해 법인과 관계되어 취득)가 필요한데 이 판결에는 관계 여부를 판단한 구절이 없다. 등기일도 문장만으로는 확정되지 않는다. 설립 요건, 부동산 소재지, 5년 이내, 중과 제외 업종 단서 불적용(주택건설사업의 비필수 복리시설은 주택건설용이 아니라는 이 판결의 법리와 인정사실)만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "구 지방세법(1993. 12. 27. 법률 제4611호로 개정되기 전의 것) 제131조" -/
   f1 : w.lawBefore = some 4611
@@ -111,15 +111,14 @@ structure Findings (w : World) : Prop where
   f9 : w.propPlace = some .busan
   /-- [s24] 원문: "1993. 12. 28. 공동주택 280세대 31,146.695㎡, 구매시설·생활시설·교육연구시설·의료시설·근린생활시설 합계 4,887.22㎡를 완공하여" -/
   f10 : w.acqDate = some 19931228
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "그 밖의 복리시설 등은 관계당국의 사업승인을 받아 설치한 것이라 하더라도 이에 포함된다고 할 수는 없다" -/
-  a1 : ¬ w.directUse
+  /-- [s24] 원문: "주택건설촉진법 제6조의 규정에 의하여 등록된 회사로서, 1992. 3. 19. 공동주택(아파트)을 신축·분양하기 위하여" -/
+  f11 : w.housing = true
+  /-- [s26] 원문: "구매시설 757.551㎡와 생활시설 313.856㎡를 제외한 나머지 부동산" -/
+  f12 : w.optionalWelfare = true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w ∧ PropOk w ∧ Within5y w ∧ ¬ ExemptUse w := by
-  refine ⟨?_, ⟨.busan, hf.f9, ?_, ?_⟩, ⟨19890303, 19931228, hf.f7, hf.f10, by decide, by decide⟩, not_exemptUse_of_not_direct w ha.a1⟩
+theorem partial_holding (w : World) (hf : Findings w) : TriggerMet w ∧ PropOk w ∧ Within5y w ∧ ¬ Exempt w := by
+  refine ⟨?_, ⟨.busan, hf.f9, ?_, ?_⟩, ⟨19890303, 19931228, hf.f7, hf.f10, by decide, by decide⟩, not_exempt_of_outside_housing w ⟨Or.inl (by simp [decreeLacks, hf.f2]), hf.f11, hf.f12⟩⟩
   · simp only [TriggerMet, hf.f6]
     refine ⟨.busan, hf.f8, ?_⟩
     show ¬ NewRegime w ∧ Off w 14753 19950821
@@ -138,10 +137,12 @@ def model : World :=
     eventDate := some 19890303
     eventPlace := some .busan
     propPlace := some .busan
-    acqDate := some 19931228 }
+    acqDate := some 19931228
+    housing := true
+    optionalWelfare := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -141,13 +141,21 @@
      "prop": "w.completion = some 19900621"
     }
    ],
-   "assessments": [],
-   "goal": "Lawful w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "시행령 제162조 제2항 소정의 '완성 또는 확정되지 아니한 자산을 양도 또는 취득한 경우'에 해당한다고 할 수 없",
+     "prop": "¬ w.unfinished",
+     "note": "원심의 반대 판단을 파기하며 이 법원이 한 판단. 문장은 \"청산하였다면\" 꼴이지만 같은 문장이 확정 사실에 적용해 결론을 냈다."
+    }
+   ],
+   "goal": "Lawful w ∧ ¬ w.unfinished",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact (Timing.payment 19881116 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f4).lawful hf.f5 (by simp [Premise.Fits])",
+   "proof": "refine ⟨?_, ?_⟩\n· exact (Timing.payment 19881116 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f4).lawful hf.f5 (by simp [Premise.Fits])\n· exact ha.a1",
    "model": "acquisition := true\npaid := some 19881116\npremise := some (.on 19881116)\ntransferDate := some 19960813\ncontract := some 19861203\nreg := some 19910628\ncompletion := some 19900621",
-   "note": "본문(대금청산일)으로 증명했다. 대법원은 원심(지번·지적 확정일 1990. 6. 21.을 취득시기로 봄)을 파기하면서, 이미 위치와 경계가 특정된 토지여서 '완성 또는 확정되지 아니한 자산'(영 제162조 제2항)에 해당하지 않는다고 판단했다(s8). 규칙은 각 호·제2항의 부존재를 본문 요건으로 두지 않으므로 그 판단은 전제로 쓰지 않았다(unfinished의 부정은 증명에 필요 없다). f9(지번·지적 확정일)는 사실로만 옮겼고 unfinished 판단 전제가 없어 Timing.completion은 서지 않는다. 판결문은 '소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정된 것)'이라고 적어 '개정되기 전의 것' 표기가 없다(f1, f2). f4·f5·f6·f8은 원심 인정사실(s7)인데 대법원이 '원심이 확정한 사실'로 삼아 스스로 판단했다(s8). 파기환송 판결이지만 시기 쟁점의 결론은 대법원이 직접 냈다.",
+   "note": "본문(대금청산일)으로 증명했다. 대법원은 원심(지번·지적 확정일 1990. 6. 21.을 취득시기로 봄)을 파기하면서, 이미 위치와 경계가 특정된 토지여서 '완성 또는 확정되지 아니한 자산'(영 제162조 제2항)에 해당하지 않는다고 판단했다(s8). 규칙은 각 호·제2항의 부존재를 본문 요건으로 두지 않으므로 그 판단은 전제로 쓰지 않았다(unfinished의 부정은 증명에 필요 없다). f9(지번·지적 확정일)는 사실로만 옮겼고 unfinished 판단 전제가 없어 Timing.completion은 서지 않는다. 판결문은 '소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정된 것)'이라고 적어 '개정되기 전의 것' 표기가 없다(f1, f2). f4·f5·f6·f8은 원심 인정사실(s7)인데 대법원이 '원심이 확정한 사실'로 삼아 스스로 판단했다(s8). 파기환송 판결이지만 시기 쟁점의 결론은 대법원이 직접 냈다. (2026-12-25: 다툰 주장을 목표에 넣었다.) 앞의 \"그 판단은 전제로 쓰지 않았다\"는 설명은 이 변경 전의 것이다.",
    "same_case_doctrine": []
   }
  ]

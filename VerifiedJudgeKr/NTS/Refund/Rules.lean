@@ -147,6 +147,8 @@ structure World where
   determined : Bool
   -- 판결문이 "YYYY 사업연도", "YYYY년 귀속", "YYYY년 제n기"라고 적은 연도.
   taxYear : Option Nat
+  -- 과세기간 개시일.
+  periodStart : Option Date
   -- 과세기간 종료일.
   periodEnd : Option Date
   -- 법정신고기한. 제4항(현행 제5항) 준용 청구에서는 연말정산세액·원천징수세액의 납부기한,
@@ -336,9 +338,17 @@ def OrdinaryTimely (w : World) : Prop :=
     ((¬ ProvisoApplies w ∧ Within w b c) ∨
      (ProvisoApplies w ∧ w.inNoticePeriod ∧ (c < 20110101 ∨ Within w b c)))
 
-/-- 제1항의 요건(청구권자, 청구 대상, 기간)을 갖춘 경정청구다. -/
+/-- 법률 제4810호 부칙 제5조: 제45조의2는 1995. 1. 1. 이후 최초로 개시하는 과세기간분부터 적용한다.
+개시일이 그 전이면 뒤에 끝나는 과세기간도 적용 대상이 아니다. 개시일이 적혀 있지 않으면 종료일이 그 전이거나
+귀속연도가 1994 이하인 것으로 본다. 과세기간이 적혀 있지 않은 청구는 걸리지 않는다. -/
+def Before1995 (w : World) : Prop :=
+  match w.periodStart with
+  | some s => s < 19950101
+  | none => (∃ e, w.periodEnd = some e ∧ e < 19950101) ∨ (∃ y, w.taxYear = some y ∧ y < 1995)
+
+/-- 제1항의 요건(청구권자, 청구 대상, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
 def OrdinaryOk (w : World) : Prop :=
-  Standing1 w ∧ SubjectCovered w ∧ OrdinaryTimely w
+  Standing1 w ∧ SubjectCovered w ∧ OrdinaryTimely w ∧ ¬ Before1995 w
 
 /-- [법리] 증액경정처분이 있던 날에 당초 신고분의 경정청구기간(제1항 본문의 기간)이 아직 지나지 않았다.
 그러면 증액경정처분 취소소송에서 당초 신고한 세액도 다툴 수 있고, 기간이 지난 뒤였으면 증액된 세액의
@@ -445,9 +455,9 @@ def SubsequentTimely (w : World) : Prop :=
     ((∃ k, w.knownDate = some k ∧ 20001229 ≤ c ∧ c ≤ subsequentLimit k) ∨
      (∃ e, w.eventDate = some e ∧ c ≤ subsequentLimit e))
 
-/-- 제2항의 요건(청구권자, 사유, 기간)을 갖춘 경정청구다. -/
+/-- 제2항의 요건(청구권자, 사유, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
 def SubsequentOk (w : World) : Prop :=
-  Standing2 w ∧ Ground w ∧ SubsequentTimely w
+  Standing2 w ∧ Ground w ∧ SubsequentTimely w ∧ ¬ Before1995 w
 
 /-- 제45조의2에 따른 적법한 경정청구다(제1항 또는 제2항). 제2항은 "제1항에서 규정하는 기간에도 불구하고"
 청구할 수 있다고 하므로 둘 중 하나면 된다. -/
@@ -536,7 +546,7 @@ theorem not_ordinary_of_not_subject (w : World) (h : ¬ SubjectCovered w) : ¬ O
 
 /-- 기간을 지키지 못했으면 제1항의 청구는 적법하지 않다. -/
 theorem not_ordinary_of_not_timely (w : World) (h : ¬ OrdinaryTimely w) : ¬ OrdinaryOk w :=
-  fun o => h o.2.2
+  fun o => h o.2.2.1
 
 /-- 청구권자가 아니면 제2항의 청구는 적법하지 않다. -/
 theorem not_subsequent_of_not_standing (w : World) (h : ¬ Standing2 w) : ¬ SubsequentOk w :=
@@ -548,7 +558,7 @@ theorem not_subsequent_of_not_ground (w : World) (h : ¬ Ground w) : ¬ Subseque
 
 /-- 기간을 지키지 못했으면 제2항의 청구는 적법하지 않다. -/
 theorem not_subsequent_of_not_timely (w : World) (h : ¬ SubsequentTimely w) : ¬ SubsequentOk w :=
-  fun o => h o.2.2
+  fun o => h o.2.2.1
 
 /-- 제1항으로도 제2항으로도 적법하지 않으면 적법한 경정청구가 아니다. -/
 theorem not_lawful (w : World) (h1 : ¬ OrdinaryOk w) (h2 : ¬ SubsequentOk w) : ¬ Lawful w :=
@@ -574,6 +584,7 @@ def World.base : World where
   filing := none
   determined := false
   taxYear := none
+  periodStart := none
   periodEnd := none
   due := none
   addlDue := none

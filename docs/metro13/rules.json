@@ -89,6 +89,7 @@
   "FactoryHeavy",
   "Heavy",
   "ExemptUse",
+  "OutsideHousingUse",
   "NotUsedInTime",
   "Recaptured",
   "Exempt",
@@ -99,6 +100,7 @@
   "Excepted"
  ],
  "doctrines": {
+  "housing_welfare": {"text": "주택건설사업의 '주택건설용 부동산'에는 주택과 주택단지 필수 복리시설이 들고, 그 밖의 복리시설은 사업승인을 받아 설치했어도 들지 않는다(구 시행령 제101조 제1항 제5호, 1994. 12. 23. 개정 전)", "sources": ["97누7899"]},
   "establishment_registration": {
    "text": "법인의 설립은 설립등기에 의한 설립을 뜻한다. 폐업 상태 법인의 주식을 인수해 임원·자본·상호·목적사업을 바꾼 것은 (2010년 개정 전) 설립이 아니다",
    "sources": [

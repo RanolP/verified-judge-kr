@@ -144,10 +144,9 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s9",
-     "quote": "호적등본, 주민등록등본 등 상속재산임을 증빙할 수 있는 서류의 제출만으로는 실지의 취득가액을 확인할 수 있는 증빙자료의 제출이 있다고 볼 수 없는 것이다",
-     "prop": "¬ w.filingConfirmed",
-     "note": "원고가 취득가액의 증빙으로 호적등본·주민등록등본만 첨부했다는 원심 인정(s8)에 대한 이 법원의 판단이다. 신고 때 제출한 증빙으로 취득 당시의 실지거래가액이 확인되지 않는다는 뜻으로 옮겼다."
+     "src": "s8",
+     "quote": "상속개시 당시의 정상가액이 불분명하다",
+     "prop": "¬ w.filingConfirmed"
     }
    ],
    "goal": "Lawful w",
@@ -156,7 +155,8 @@
    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nsimp only [Lawful, hf.f3]\nrefine Or.inl ⟨hS, ?_, ?_⟩\n· refine not_filing_of_not_confirmed w ?_ ha.a1\n  intro ⟨_, h⟩\n  simp only [LawHas, Has, hd] at h\n  omega\n· intro ⟨_, hl, _⟩\n  simp only [DecLacks, Lacks, hd] at hl\n  omega",
    "model": "transferDate := some 19891101\nfinal := .actual\ntransferPrice := some 150000000",
    "consistent_proof": "exact ⟨⟨⟨19891101, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl, rfl⟩, ⟨by simp [model, World.base]⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "a1의 근거를 일반 법리 문장 s9에서 이 사건에 대한 원심 판단 s8로 바꿨다(수긍 s10 '원심의 위와 같은 판단은 정당하다')."
   },
   {
    "id": "92누15352-2",

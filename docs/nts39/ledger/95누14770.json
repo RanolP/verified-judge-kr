@@ -164,32 +164,29 @@
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s10",
-     "quote": "주식이동상황명세표 등의 기재에 의하여 원고 2와 원고 3이 과점주주에 해당하고",
-     "prop": "Majority w"
-    },
-    {
      "name": "a2",
      "src": "s10",
      "quote": "위 원고들이 실질주주가 아니고 차명에 의하여 주주로 등재된 것이라 할 수 없으며",
      "prop": "∀ h, h ∈ w.holders → h.rel = .self → ¬ w.nominal h"
     }
    ],
-   "goal": "Obligor39 w",
    "doctrines_used": [
     "group_member",
     "register_proof"
    ],
-   "status": "proved",
-   "proof": "exact .pre1993 (by simp [Pre1993, hf.f1]) ⟨Or.inl hf.f3, ha.a1⟩",
-   "model": "lawBefore := some 4672\ndecreeBefore := some 14473\nrole := .shareholder\nholders := [{ rel := .self, bp := 5100 }]",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· exact majority_of_self model { rel := .self, bp := 5100 } (by simp [model, World.base]) rfl rfl (Or.inl ⟨by simp [Thr51, model, World.base], by decide⟩)\n· simp [model, World.base]",
-   "note": "제1점은 원고 2, 원고 3에 관한 것이다. 판결문에 지분율·특수관계의 내용이 없어 과반수 주식 소유집단의 일원(Majority)을 사실에서 끌어내지 못하고, 원심의 '과점주주에 해당' 판단(대법원이 '정당하고'라고 수긍)을 전제로 받았다(2003두1615와 같은 방식). 증명은 이 판단 전제에 조문 버전(Pre1993)과 주주 지위를 더한 것뿐이라 얇다. 법인 재산의 부족을 말하는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. f3의 구절은 부정문 안에 있으나 주주로 등재되어 있다는 점은 그 문장의 전제다. a2는 증명에 쓰이지 않는다. 조문 표기는 본문 s9에도 있으나('개정되기 전의 법률') s9는 법리 문장이라 참조조문(m1)을 출처로 했다. 모델의 본인 지분 51%는 Majority를 만족시키려고 넣은 임의의 값이다.",
+   "status": "unproved",
+   "model": "lawBefore := some 4672\ndecreeBefore := some 14473\nrole := .shareholder",
+   "note": "원문 통독(2026-12-25): 법원의 \"과점주주에 해당\" 판단(Majority w)을 전제로 받은 증명이라 미증명으로 내렸다. [이전 주석] 제1점은 원고 2, 원고 3에 관한 것이다. 판결문에 지분율·특수관계의 내용이 없어 과반수 주식 소유집단의 일원(Majority)을 사실에서 끌어내지 못하고, 원심의 '과점주주에 해당' 판단(대법원이 '정당하고'라고 수긍)을 전제로 받았다(2003두1615와 같은 방식). 증명은 이 판단 전제에 조문 버전(Pre1993)과 주주 지위를 더한 것뿐이라 얇다. 법인 재산의 부족을 말하는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. f3의 구절은 부정문 안에 있으나 주주로 등재되어 있다는 점은 그 문장의 전제다. a2는 증명에 쓰이지 않는다. 조문 표기는 본문 s9에도 있으나('개정되기 전의 법률') s9는 법리 문장이라 참조조문(m1)을 출처로 했다. 모델의 본인 지분 51%는 Majority를 만족시키려고 넣은 임의의 값이다.",
    "same_case_doctrine": [
     "group_member",
     "register_proof"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "1993년 전 제2호에서 Majority w(과점주주 집단의 일원)는 조문 버전과 주주 지위를 빼면 결론 그 자체다. 판결문에 지분율과 특수관계가 없어 사실에서 끌어낼 수 없다. 버전, 주주 지위, 51% 기준만 부분 증명했다.",
+   "partial": {
+    "goal": "Pre1993 w ∧ EligibleRole w ∧ Thr51 w",
+    "proof": "exact ⟨by simp [Pre1993, hf.f1], Or.inl hf.f3, by simp [Thr51, hf.f1]⟩"
+   }
   },
   {
    "id": "95누14770-4",

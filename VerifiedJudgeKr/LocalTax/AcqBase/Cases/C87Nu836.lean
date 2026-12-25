@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s19] 원문: "그 설시이유는 수긍할 수 있는 것이며"
 
-**미증명** (no_facts): 판결문에 구법 표기(제n호로 개정되기 전의 것)도 취득일도 없어, 목표 ActualBarredOn w .deed가 요구하는 OldRegime(2023년 전 체계의 법이 적용됨)을 끌어낼 수 없다. 처분이 사실상의 취득가격(도급금액)을 과세표준으로 삼았고 공사도급계약서로는 증서 사유가 충족되지 않는다는 점만 부분 증명했다.
+**미증명** (no_facts): 판결문에 구법 표기(제n호로 개정되기 전의 것)도 취득일도 없어, 목표 ActualBarredOn w .deed가 요구하는 OldRegime(2023년 전 체계의 법이 적용됨)을 끌어낼 수 없다. 1989. 1. 1.부터의 조문은 국가·지방자치단체에 제출된 매매계약서·신고서 또는 법인 서명날인 계약서를 증서로 보는데 그 요건에 관한 문장도 없다. 처분이 사실상의 취득가격(도급금액)을 과세표준으로 삼았고, 1989년 전 법이 적용되면 공사도급계약서로는 증서 사유가 충족되지 않는다는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -46,18 +46,16 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.oldDecreeDoc
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.basis = some .actual ∧ ¬ GroundMet w .deed := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.basis = some .actual ∧ (lawOff w 4028 19890101 → ¬ GroundMet w .deed) := by
   refine ⟨hf.f3, ?_⟩
-  intro h
+  intro old h
   simp only [GroundMet] at h
   rw [hf.f4] at h
-  rcases h with ⟨_, _, h, _⟩ | ⟨_, _, _, h, _⟩ | ⟨_, _, h, _⟩
+  rcases h with ⟨_, _, h, _⟩ | ⟨_, _, _, h, _⟩ | ⟨new, _⟩
   · exact absurd h (by decide)
   · exact ha.a1 h
-  · rcases h with h | h | ⟨_, h⟩
-    · exact absurd h (by decide)
-    · exact absurd h (by decide)
-    · exact ha.a1 h
+  · simp only [lawOn, lawOff, hf.f1] at old new
+    exact Nat.not_lt.mpr new old
 
 #assert_no_extra_axioms partial_holding
 

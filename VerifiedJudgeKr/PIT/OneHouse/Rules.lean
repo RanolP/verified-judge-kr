@@ -119,6 +119,8 @@ structure Holding where
   제155조 제1항 제1호 괄호(조정대상지역 공고일 이전에 취득했거나 계약하고 계약금을 낸 경우 제외)는 옮기지 않았다.
   판결문이 그 괄호에 해당한다고 인정한 경우에는 이 값으로 2년 기간의 불충족을 증명하지 않는다. -/
   bothAdjusted : Bool := false
+  /-- 상속받은 주택이면, 상속개시 당시 상속인과 피상속인이 1세대였다. -/
+  decedentSameHousehold : Bool := false
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
@@ -394,9 +396,14 @@ def TempWindow (w : World) (o : Holding) (a t : Date) : Prop :=
 * 문언: "국내에 1주택을 소유한 1세대가 그 주택을 양도하기 전에 다른 주택을 취득함으로써 일시적으로 2주택이 된 경우".
   양도 주택이 먼저 가진 종전 주택이어야 하고(`Earlier`), 신규 주택 취득 당시 세대에 다른 주택이 없어야 한다
   (`SoleAt`; 2007두26544, 2024두55426).
+* 신규 자산이 조합원입주권이면 적용하지 않는다. 문언은 "다른 주택을 취득"이고, 주택과 조합원입주권을 보유하다가 그 주택을
+  양도하면 비과세를 배제하며(법 제89조 제2항) 예외는 시행령 제156조의2가 따로 정한다(`SpecialOk`). 2009두13702.
+* 신규 자산이 분양권이어도 적용하지 않는다. 분양권은 2021. 1. 1. 이후 취득분부터 주택과 함께 보유하면 배제 사유이고
+  (법 제89조 제2항, 법률 제17477호), 예외는 시행령 제156조의3(대통령령 제31442호, 2021. 2. 17.~)이 따로 정한다.
+  제155조 제1항의 "신규 주택"은 어느 판에서도 분양권을 포함하지 않는다(`SpecialOk`).
 * [법리] 재건축조합에 제공한 기존 주택·대지로 받은 신축 주택은 '다른 주택의 취득'이 아니다(2007두8973, 98두13508). -/
 def TempOk (w : World) (o : Holding) : Prop :=
-  o.how ≠ .rebuiltOwn ∧
+  (o.how ≠ .rebuiltOwn ∧ o.kind ≠ .memberRight ∧ o.kind ≠ .presale) ∧
   ∃ a t, o.acquired = some a ∧ w.transfer = some t ∧ Earlier w a ∧ SoleAt w o a ∧ TempWindow w o a t
 
 /-! ## 혼인·동거봉양 합가: 구 시행령 제15조 제12항·제13항, 시행령 제155조 제4항·제5항 -/
@@ -664,7 +671,7 @@ theorem not_single_of_two (w : World) (o₁ o₂ : Holding) (h₁ : o₁ ∈ w.o
 
 /-- 재건축으로 다시 받은 주택에는 일시적 2주택 특례가 적용되지 않는다(2007두8973). -/
 theorem rebuild_not_temp (w : World) (o : Holding) (h : o.how = .rebuiltOwn) : ¬ TempOk w o :=
-  fun t => t.1 h
+  fun t => t.1.1 h
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where

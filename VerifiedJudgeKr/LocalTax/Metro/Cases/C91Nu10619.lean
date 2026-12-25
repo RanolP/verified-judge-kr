@@ -4,6 +4,7 @@ import VerifiedJudgeKr.LocalTax.Metro.Rules
 # 대법원 1992-05-12 선고 91누10619 (등록세등부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_1992-05-12_91누10619.md` (sha256 `8d437d7c13a8c485…`).
+원심: 부산고등법원 1991-09-06 선고 91구940, precedent-kr `세무/하급심/부산고등법원_1991-09-06_91구940.md` (sha256 `39f85d043987e2eb…`).
 문장 대장: `docs/metro13/ledger/91누10619.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,10 +23,10 @@ namespace I1
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s33] 원문: "원심이 판시한 대도시 내에서의 지점등 설치에 따른 부동산등기에 대한 중과세율에 의한 등록세의 과세요건에 관한 판시는 위에서 본 바와 같이 정당하다"
 
-**미증명** (no_facts): 부동산과 지점의 소재지를 적은 문장이 없다(당사자 표시의 '부산진구청장'과 '부전동지점'이라는 이름뿐이다). 그래서 InMetro·PropOk·TriggerMet을 끌어낼 수 없다. 또 이 부동산을 지점 설치와 관계되어 취득했다는 판단 구절이 없다(판결문은 '위 부동산을 지점 소재지로 한 … 지점의 설립등기'라는 사실과 '설치이전에 취득하는 일체의 부동산등기'라는 조문만 적었다). 그래서 BeforeScope의 related 요건이 빠져 Scope도 끌어내지 못했다. 지점 요건, 설치 이전 취득, 적용 버전(대통령령 제11399호 이후·제21498호 전)은 부분 증명했다.
+**미증명** (no_facts): 하급심(a9)으로 소재지(부산)는 채워 TriggerMet·PropOk까지 끌어냈다. 이 부동산을 지점 설치와 관계되어 취득했다는 판단(related) 구절은 대법원·원심 어디에도 없어 BeforeScope, 따라서 Scope와 Heavy에 이르지 못한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "지방세법 제138조 제1항 제3호 소정의 중과세율을 적용하여 산출한 세액에서 일반세율에 의하여 자진납부한 세액을 공제한 나머지 등록세 및 방위세를 자진납부한 사실" -/
   f1 : w.basis = .metroCorp
@@ -47,6 +48,9 @@ structure Findings (w : World) : Prop where
   f9 : w.lawBefore = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f10 : w.decreeAsOf = none
+  /-- [원심 부산고등법원 1991-09-06 선고 91구940 · a9] 원문: "원고가 1990. 3. 8. 부산 부산진구 부전동 266의 1 대 252.9평방미터 및 그 지상 건물 연건축면적 1886.71평방미터를 43억원에 취득하여"
+  상급심에서 파기·배척되지 않음: 처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다. -/
+  f11 : w.propPlace = some .busan ∧ w.eventPlace = some .busan
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -54,7 +58,12 @@ structure Assessments (w : World) : Prop where
   a1 : w.branchSubstance
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : BranchOk w ∧ BeforeEvent w ∧ OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w ∧ PropOk w ∧ BranchOk w ∧ BeforeEvent w ∧ OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 := by
+  have hm : InMetro w .busan := ⟨(fun h => by have h2 := h.2; rw [hf.f2] at h2; cases h2),
+    Or.inr ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩
+  refine ⟨?_, ⟨.busan, hf.f11.1, hm, fun h => by have h3 := h.1; rw [hf.f3] at h3; cases h3⟩, ?_⟩
+  · simp only [TriggerMet, hf.f3]
+    exact ⟨⟨.busan, hf.f11.2, hm⟩, ha.a1, Or.inl hf.f7⟩
   refine ⟨⟨ha.a1, Or.inl hf.f7⟩, ⟨19900614, 19900308, hf.f6, hf.f4, by decide⟩, ⟨hf.f1, hf.f2⟩, ?_, ?_⟩
   · exact Or.inr ⟨⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩, 19900614, hf.f6, by decide⟩
   · exact Or.inl ⟨by simp [decreeHas, hf.f8], Or.inl ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩
@@ -69,10 +78,12 @@ def model : World :=
     regDate := some 19900308
     eventDate := some 19900614
     branchRegistered := some true
-    branchSubstance := True }
+    branchSubstance := True
+    propPlace := some .busan
+    eventPlace := some .busan }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
