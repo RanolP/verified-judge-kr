@@ -18,7 +18,8 @@
   ],
   "noInfringe": [
    "NotInfringes w",
-   "ReproductionRightNotInfringed w"
+   "ReproductionRightNotInfringed w",
+   "CompilationRightNotInfringed w"
   ],
   "complaintValid": [],
   "licenseEffective": [],
@@ -230,6 +231,7 @@
   "NotExhausted",
   "NotInfringes",
   "ReproductionRightNotInfringed",
+  "CompilationRightNotInfringed",
   "NotJointWork",
   "NotSimilar",
   "NotSolePrincipal",

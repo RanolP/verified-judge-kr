@@ -66,7 +66,7 @@
 
 - `NotAidingByLink`와 `AidingByLink`는 한 세계에서 함께 성립할 수 있다. 우선순위 근거는 2017도19025의 판례
   변경(뒤의 것이 우선)이며 Lean에는 넣지 않았다. 지금 두 쪽이 함께 증명되는 판결은 없다(전제 집합이 다르다).
-- `Infringes`와 `NotInfringes`(약관 위반, 일시적 복제, 국외 보호기간 만료, 이용권 유보, 공동저작 등)도 규칙만으로는
+- `Infringes`와 `NotInfringes`(국외 보호기간 만료, 이용권 유보, 공동저작 등)도 규칙만으로는
   배타적이지 않다.
 
 ## 검토에서 바꾼 규칙 (ct_e7777532)
@@ -77,6 +77,17 @@
   `priorAndCommonplace`(2001다50586, 2002도965, 2008도29)에는 의거 요건이 없다(사람 1).
 - `NotInfringes.expiredAbroad`에 2013. 8. 1. 조건을 더했다(제11110호 부칙 제1조 단서).
 
+## 이용 종류에 한정한 규칙 (ct_2bcce4ff)
+
+`NotInfringes`와 `NoRight`는 이용 종류를 가리지 않으므로, 한 권리에만 해당하는 법리를 그 생성자로 두면 공연·전송이 있는
+세계에도 선다. 재현: `docs/copyright/use_kind_reproductions.lean`(고치기 전 상태는 커밋 e00a5bfb).
+
+- `NotInfringes.termsBreachOnly`(2015다1017)·`temporaryCopy`(제35조의2) → `ReproductionRightNotInfringed`.
+  두 곳 모두 원 판결이 '복제권'을 말한다.
+- `NoRight.compilationNotTransferred` → `CompilationRightNotInfringed.notTransferred`(작성권에 한정).
+- `Unpermitted.beyondCount`에 `ramCopyMadeByRunning`, `HasRight.phonogramProducer`에 내려받기 또는 복제·배포를 더했다.
+  조건은 세계 단위라, 복제와 공연이 함께 있는 세계에서는 여전히 선다.
+
 ## 조문 대조
 
 `$LEGALIZE_KR/kr/저작권법/법률.md`의 git 이력 42개 판(1957~2026. 10. 20. 공포)을 뽑아 규칙 주석이 든 조문의 본문을
@@ -86,10 +97,10 @@
 |---|---|---|
 | `IsReproduction.digitalSave` | 복제 정의(구 제2조 제14호) | "유형물에 고정하거나"는 제6134호(2000. 7. 1.)에서 들어감 |
 | `Uses.temporaryRam` | 제2조 제22호 | "일시적 또는 영구적으로"는 제11110호(2012. 3. 15.)부터. **날짜 조건 없음** |
-| `TemporaryCopy…`, `NotInfringes.temporaryCopy` | 제35조의2 | 제11110호 신설. **날짜 조건 없음** (2015다1017·2016다20916은 법원이 적용) |
+| `TemporaryCopy…`, `ReproductionRightNotInfringed.temporaryCopy` | 제35조의2 | 제11110호 신설. **날짜 조건 없음** (2015다1017·2016다20916은 법원이 적용) |
 | `NotJointWork.separable`, `JointAuthors` | 공동저작물 정의 | 구 제2조 제13호(1987·2000 판)와 제21호(2007·2012 판) 문장이 같음 |
 | `NotInfringes.expiredAbroad` | 제64조 제2항 | 제11110호 신설, 2013. 8. 1. 시행. 부칙 제3·4조는 종전에 소멸한 권리와 1987~1994 저작인접권의 특례이고 제64조 제2항의 경과규정은 아님 |
-| `NoRight.compilationNotTransferred` | 구 제41조 제2항 | 구법은 '2차적 저작물 또는 편집저작물'. 제8101호(2007. 6. 29.) 뒤 제45조 제2항에는 편집저작물이 없고 제9625호부터 프로그램 단서가 있음. **날짜 조건 없음**, 쓰는 것은 2006다21002(2006. 12. 22. 선고)뿐 |
+| `CompilationRightNotInfringed.notTransferred` | 구 제41조 제2항 | 구법은 '2차적 저작물 또는 편집저작물'. 제8101호(2007. 6. 29.) 뒤 제45조 제2항에는 편집저작물이 없고 제9625호부터 프로그램 단서가 있음. **날짜 조건 없음**, 쓰는 것은 2006다21002(2006. 12. 22. 선고)뿐 |
 | `NoRight.outsiderMade` | 구 제9조, 제2조 제31호 | 기획·업무 종사자·업무상 작성 요건이 있음 |
 | `HasRight.managed` | 구 제78조, 제105조 | 신탁관리업 조항 |
 | `Unpermitted.noLicense`, `beyondCount` | 구 제42조, 제46조 | 제2항 '허락받은 이용 방법 및 조건의 범위' |

@@ -440,17 +440,15 @@ inductive HasRight (w : World) : Prop
   | undisputed : w.holderUndisputed → HasRight w
   /-- 신탁이 끝나 권리가 위탁자에게 돌아왔다(2011다101148). -/
   | reverted : w.trustTerminated → HasRight w
-  /-- 음반을 최초로 전체적으로 기획하고 책임지고 제작한 사람은 음반제작자의 저작인접권을 가진다. -/
-  | phonogramProducer : w.claimantProducedRecording → HasRight w
+  /-- 음반을 최초로 전체적으로 기획하고 책임지고 제작한 사람은 음반제작자의 저작인접권을 가진다.
+  배타권은 복제·배포·대여·전송이고 방송·공연에는 보상금 청구권만 있다(현행 제78조~제83조의2). 문제 된 이용이
+  내려받기나 복제·배포인 때에만 쓴다(전송은 시행일 조건이 필요해 넣지 않았다). -/
+  | phonogramProducer : w.claimantProducedRecording → (w.downloadedRecording ∨ w.copiedAndDistributed) → HasRight w
 
 inductive NoRight (w : World) : Prop
   /-- 저작자는 창작한 자(제2조 제2호), 업무상저작물은 법인 등의 업무에 종사하는 자가 작성해야 한다
   (구법 제9조, 현행 제2조 제31호·제9조). 양도받았다는 사정은 별도의 예외다. -/
   | outsiderMade : w.makerNotEmployee → w.makerGaveConcreteForm → NoRight w
-  /-- 저작재산권 전부를 양도해도 특약이 없으면 2차적저작물·편집저작물 작성권은 넘어가지 않은 것으로 추정한다
-  (구법 제41조 제2항). 법률 제8101호(2007. 6. 29. 시행) 뒤의 제45조 제2항에는 '편집저작물'이 없으므로 이 생성자는
-  구법 사건에만 맞다. 행위일 조건은 두지 않았다. -/
-  | compilationNotTransferred : w.claimsCompilationRight → ¬ w.compilationRightTransferred → NoRight w
 
 /-! ## 이용행위 -/
 
@@ -506,8 +504,9 @@ inductive Unpermitted (w : World) : Prop
       Unpermitted w
   /-- [법리] 보호조치를 통한 인증을 전제로 한 허락은 무력화 장치를 쓴 이용에는 미치지 않는다(2015도3352). -/
   | circumvented : w.licensePremisedOnProtection → w.usedCircumventionDevice → Unpermitted w
-  /-- 허락받은 범위(최대 동시사용자 수)를 넘는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916). -/
-  | beyondCount : w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess → Unpermitted w
+  /-- 허락받은 범위(최대 동시사용자 수)를 넘는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916).
+  문제 된 이용이 그 일시적 복제일 때에만 쓴다. -/
+  | beyondCount : w.ramCopyMadeByRunning → w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess → Unpermitted w
 
 /-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
 
@@ -738,10 +737,6 @@ inductive NotInfringes (w : World) : Prop
   /-- [법리] 공동저작자가 합의 없이 공동저작물을 이용해도 행사방법 위반일 뿐 저작재산권 침해가 아니다
   (2012도16066, 구 저작권법 제48조 제1항). -/
   | jointAuthor : JointAuthors w → NotInfringes w
-  /-- [법리] 실행에 불가피하게 따르고 독립한 경제적 가치가 없는 일시적 복제는 침해가 아니다. 이용 자체가
-  침해이면 그렇지 않다(2015다1017, 제35조의2). -/
-  | temporaryCopy : w.ramCopyInNormalRun → ¬ w.ramCopyHasOwnEconomicValue → w.copyMadeWithHolderPermission →
-      NotInfringes w
   | retainedLicense : LicenseRetained w → NotInfringes w
   /-- 외국인 실연자의 국적국에서 보호기간이 만료되면 국내 보호를 인정하지 않는다(저작권법 제64조 제2항,
   법률 제11110호 부칙 제1조 단서에 따라 2013. 8. 1. 시행). -/
@@ -753,6 +748,17 @@ inductive NotInfringes (w : World) : Prop
 inductive ReproductionRightNotInfringed (w : World) : Prop
   /-- [법리] 허락받아 복제한 사람이 사용 방법·조건을 어긴 것은 채무불이행일 뿐 복제권 침해가 아니다(2015다1017, 제46조 제2항). -/
   | termsBreachOnly : w.copyMadeWithHolderPermission → w.usedBeyondUseTerms → ReproductionRightNotInfringed w
+  /-- [법리] 실행에 불가피하게 따르고 독립한 경제적 가치가 없는 일시적 복제는 침해가 아니다. 이용 자체가
+  침해이면 그렇지 않다(2015다1017, 제35조의2). -/
+  | temporaryCopy : w.ramCopyInNormalRun → ¬ w.ramCopyHasOwnEconomicValue → w.copyMadeWithHolderPermission →
+      ReproductionRightNotInfringed w
+
+/-- 편집저작물 작성권 침해가 아니다(권리가 넘어가지 않았다). -/
+inductive CompilationRightNotInfringed (w : World) : Prop
+  /-- 저작재산권 전부를 양도해도 특약이 없으면 2차적저작물·편집저작물 작성권은 넘어가지 않은 것으로 추정한다
+  (구법 제41조 제2항). 법률 제8101호(2007. 6. 29. 시행) 뒤의 제45조 제2항에는 '편집저작물'이 없으므로 이 생성자는
+  구법 사건에만 맞다. 행위일 조건은 두지 않았다. -/
+  | notTransferred : w.claimsCompilationRight → ¬ w.compilationRightTransferred → CompilationRightNotInfringed w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop

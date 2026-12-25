@@ -164,7 +164,7 @@
    "doctrines_used": [],
    "partial": {
     "goal": "HasRight w ∧ Uses w",
-    "proof": "exact ⟨.phonogramProducer hf.f1, .downloaded hf.f2⟩"
+    "proof": "exact ⟨.phonogramProducer hf.f1 (Or.inl hf.f2), .downloaded hf.f2⟩"
    },
    "note": "partial은 음반제작자의 권리와 복제까지만 보인다. 손해 발생과 배상책임은 증명하지 않았다.",
    "same_case_doctrine": []

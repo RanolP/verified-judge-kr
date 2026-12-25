@@ -988,10 +988,10 @@ theorem add_12 : Infringes m2016_1_271608_2_add := by
 theorem time_ram : Infringes { World.base with
     actDate := some 20100101, workUndisputed := True, holderUndisputed := True,
     ramCopyMadeByRunning := True, copiesExceedLicensedMaximum := True, licenseSilentOnExcess := True } :=
-  ⟨.undisputed trivial, .undisputed trivial, .temporaryRam trivial, .beyondCount trivial trivial⟩
+  ⟨.undisputed trivial, .undisputed trivial, .temporaryRam trivial, .beyondCount trivial trivial trivial⟩
 /-- 2010년. 편집저작물 작성권 유보 추정이 없어진 2007. 6. 29. 뒤. -/
-theorem time_compilation : NotInfringes { World.base with actDate := some 20100101, claimsCompilationRight := True } :=
-  .noRight (.compilationNotTransferred trivial (by simp [World.base]))
+theorem time_compilation : CompilationRightNotInfringed { World.base with actDate := some 20100101, claimsCompilationRight := True } :=
+  .notTransferred trivial (by simp [World.base])
 /-- 1999년 온라인 게시. 전송이 방송에 들어 있던 2000. 7. 1. 전. -/
 theorem time_transmission : NonProfitExemptionInapplicable { World.base with actDate := some 19990101, postedOnline := True } :=
   .transmission trivial

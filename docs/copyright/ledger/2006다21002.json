@@ -246,8 +246,8 @@
    ],
    "model": "claimsCompilationRight := True\ncompilationRightTransferred := False",
    "status": "proved",
-   "goal": "NotInfringes w",
-   "proof": "exact .noRight (.compilationNotTransferred hf.f1 ha.a1)",
+   "goal": "CompilationRightNotInfringed w",
+   "proof": "exact .notTransferred hf.f1 ha.a1",
    "doctrines_used": [],
    "same_case_doctrine": []
   }

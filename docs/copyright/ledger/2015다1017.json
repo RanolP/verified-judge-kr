@@ -306,7 +306,7 @@
    ],
    "model": "ramCopyInNormalRun := True\nramCopyHasOwnEconomicValue := False\ncopyMadeWithHolderPermission := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "ReproductionRightNotInfringed w",
    "proof": "exact .temporaryCopy hf.f1 ha.a1 ha.a2",
    "doctrines_used": [
     "temporary_copy"
