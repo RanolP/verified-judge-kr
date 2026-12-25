@@ -174,15 +174,17 @@
      "src": "s14",
      "quote": "한네조세협약",
      "prop": "w.claimed = some .netherlands"
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "미합중국 법률에 따라 설립된 외국법인으로서",
-     "prop": "w.ownerState = some .us"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "미합중국 법률에 따라 설립된 외국법인으로서",
+     "prop": "w.ownerState = some .us",
+     "note": "`ownerState`(평가 목록)라 인정사실에서 옮김. s9는 DCC의 설립지를 말하는 사실 문장이다. DCC를 실질귀속자로 지목한 것은 원심의 판단(s21)이고 대법원이 s23에서 정당하다고 했다. 배척·파기되지 않았다."
+    }
+   ],
    "doctrines_used": [],
    "model": "claimed := some .netherlands\nownerState := some .us",
    "conclusion": {

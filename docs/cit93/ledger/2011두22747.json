@@ -169,12 +169,6 @@
      "src": "s14",
      "quote": "「대한민국 정부와 말레이시아 정부 간의 소득에 대한 조세의 이중과세 회피와 탈세방지를 위한 협약」제4조",
      "prop": "w.claimed = some .malaysia"
-    },
-    {
-     "name": "f2",
-     "src": "s12",
-     "quote": "그 실질적 주체는 미국의 유한 파트너십(limited partnership)",
-     "prop": "w.ownerState = some .us"
     }
    ],
    "assessments": [
@@ -195,6 +189,13 @@
      "src": "s12",
      "quote": "이러한 형식과 실질의 괴리는 오로지 조세회피의 목적에서 비롯되었으므로",
      "prop": "w.avoidancePurpose"
+    },
+    {
+     "name": "a4",
+     "src": "s12",
+     "quote": "그 실질적 주체는 미국의 유한 파트너십(limited partnership)",
+     "prop": "w.ownerState = some .us",
+     "note": "`ownerState`(평가 목록)라 인정사실에서 옮김. 실질귀속자(WPEP·WPVI) 지목은 원심의 판단(s12)이고 대법원이 s14에서 수긍했다. 배척·파기되지 않았다."
     }
    ],
    "doctrines_used": [

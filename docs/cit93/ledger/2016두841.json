@@ -222,12 +222,6 @@
      "src": "m1",
      "quote": "독일연방공화국 간의 소득과 자본에 대한 조세",
      "prop": "w.claimed = some .germany"
-    },
-    {
-     "name": "f4",
-     "src": "s9",
-     "quote": "독일 거주자인 구성원",
-     "prop": "w.ownerState = some .germany"
     }
    ],
    "assessments": [
@@ -242,6 +236,13 @@
      "src": "s25",
      "quote": "15% 제한세율 적용을 주요한 목적으로 삼은 것이라고 보기 어렵다",
      "prop": "¬ w.mainPurposeTreatyUse"
+    },
+    {
+     "name": "a6",
+     "src": "s9",
+     "quote": "독일 거주자인 구성원",
+     "prop": "w.ownerState = some .germany",
+     "note": "`ownerState`(평가 목록)라 인정사실에서 옮김. 원심의 판단(s9)이고 대법원이 s10에서 환송판결에 따른 것으로 정당하다고 했다. 배척·파기되지 않았다."
     }
    ],
    "doctrines_used": [],
@@ -274,15 +275,17 @@
      "src": "m1",
      "quote": "독일연방공화국 간의 소득과 자본에 대한 조세",
      "prop": "w.claimed = some .germany"
-    },
-    {
-     "name": "f4",
-     "src": "s9",
-     "quote": "독일 거주자와 그렇지 않은 오스트리아",
-     "prop": "w.ownerState = some .other ∨ w.ownerState = some .luxembourg"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "독일 거주자와 그렇지 않은 오스트리아",
+     "prop": "w.ownerState = some .other ∨ w.ownerState = some .luxembourg",
+     "note": "`ownerState`(평가 목록)라 인정사실에서 옮김. 원심의 판단(s9)이고 대법원이 s10에서 정당하다고 했고 상고를 모두 기각했다(s5). 배척·파기되지 않았다."
+    }
+   ],
    "doctrines_used": [],
    "model": "claimed := some .germany\nownerState := some .luxembourg\ntaxedAs := .owner\nasserted := .dividend",
    "conclusion": {
