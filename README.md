@@ -51,7 +51,7 @@ lake build
 
 Lean 4 core만 사용한다(Mathlib 없음). 새 구조의 판례 파일은 `python3 scripts/ledger/build.py <영역> <사건번호>`로 대장에서 다시 만든다.
 
-clone 뒤 `git config core.hooksPath .githooks`를 한 번 실행한다. 그러면 대장을 커밋할 때 집계·`docs/metrics.svg`·이 README의 수치를 다시 계산해 같은 커밋에 넣는다. 손으로 만들 때는 `python3 scripts/update_stats.py`를 쓴다(`git merge`·`cherry-pick`·`rebase`가 저절로 만드는 커밋 뒤에도).
+clone 뒤 `git config core.hooksPath .githooks`를 한 번 실행한다. 그러면 대장을 커밋할 때 집계·`docs/metrics.svg`·이 README의 수치를 다시 계산해 같은 커밋에 넣는다. 손으로 만들 때는 `python3 scripts/update_stats.py`를 쓴다(`cherry-pick`·`rebase`가 저절로 만드는 커밋에는 hook이 돌지 않으니 그 뒤에도). 수치가 바뀌는 `git merge`는 한 번 멈춘다. `git commit`으로 마친다.
 
 ## 더 보기
 

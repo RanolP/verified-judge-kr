@@ -3,6 +3,7 @@
 
 사용: python3 scripts/update_stats.py             # 작업 트리의 대장으로 만든다
       python3 scripts/update_stats.py --staged    # pre-commit: index의 대장으로 만들어 stage한다
+      python3 scripts/update_stats.py --merge     # pre-merge-commit: stage한 것이 있으면 merge를 멈춘다
 
 README에서는 `<!-- stats:이름 -->`과 `<!-- /stats:이름 -->` 사이만 바꾼다.
 """
@@ -119,7 +120,7 @@ def follow(path, old, new):
         f.write_text(text, encoding='utf-8')
 
 
-def staged():
+def staged(merge=False):
     changed = git('diff', '--cached', '--name-only', '--no-renames', '-z').decode().split('\0')
     if not any(p == 'README.md' or p.startswith('scripts/')
                or p in ('docs/metrics.svg', 'docs/ledger_progress.md')
@@ -155,7 +156,15 @@ def staged():
         git('update-index', '--add', '--cacheinfo', f'100644,{sha},{path}')
         follow(path, old, new)
     print(f'pre-commit: 다시 계산해 stage함: {names}')
+    # git은 pre-merge-commit보다 먼저 merge의 tree를 만들어서, 여기서 stage한 것은 그 커밋에 들어가지 않는다.
+    if merge:
+        sys.exit('pre-merge-commit: merge를 멈춘다. `git commit`으로 마치면 위 파일이 merge 커밋에 들어간다.')
 
 
 if __name__ == '__main__':
-    staged() if '--staged' in sys.argv[1:] else generate()
+    if '--merge' in sys.argv[1:]:
+        staged(merge=True)
+    elif '--staged' in sys.argv[1:]:
+        staged()
+    else:
+        generate()
