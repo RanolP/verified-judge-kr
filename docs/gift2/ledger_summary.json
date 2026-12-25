@@ -20,10 +20,10 @@
   },
   "validation": {
    "issues": 42,
-   "sentences_used": 69,
-   "lower_court_premises": 0,
+   "sentences_used": 71,
+   "lower_court_premises": 2,
    "unproved": 23,
-   "unproved:other": 14,
+   "unproved:other": 13,
    "proved": 19,
    "assessments": 16,
    "with_assess": 13,
@@ -31,7 +31,7 @@
    "same_case": 11,
    "proved_pure": 6,
    "unproved:court_undetermined": 3,
-   "unproved:rule_gap": 2,
+   "unproved:rule_gap": 3,
    "partial": 8,
    "unproved:no_facts": 4
   },
