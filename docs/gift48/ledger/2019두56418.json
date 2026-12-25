@@ -327,20 +327,16 @@
      "prop": "w.donorOtherBp = some 494"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s25",
-     "quote": "성실공익법인 등과 일반공익법인 등이 출연받은 각 주식을 단순 합산",
-     "prop": "w.higherLimitNotShown",
-     "note": "성실로 밝혀진 것은 밀알재단뿐이다(s15). 원고 교회가 일반공익법인이라는 문장은 없고 문맥에서 읽었다(사람 확인)."
-    }
-   ],
-   "status": "proved",
-   "goal": "OverFivePercent w",
-   "proof": "exact ⟨49, 494, hf.f1, hf.f2, by decide, ha.a1⟩",
-   "model": "receivedBp := some 49\ndonorOtherBp := some 494\nhigherLimitNotShown := True",
-   "same_case_doctrine": []
+   "assessments": [],
+   "status": "unproved",
+   "model": "receivedBp := some 49\ndonorOtherBp := some 494",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "5% 한도는 원고 교회가 성실공익법인등(한도 10%)이 아니어야 선다. 그렇게 말하는 법원 문장이 없다. s25는 합산 방식만 말하고 s15·1심 처분 경위는 오뚜기재단·밀알재단이 성실공익법인이라고만 한다.",
+   "partial": {
+    "goal": "w.higherLimitNotShown → OverFivePercent w",
+    "proof": "intro h\nexact ⟨49, 494, hf.f1, hf.f2, by decide, h⟩"
+   }
   },
   {
    "id": "2019두56418-2",
