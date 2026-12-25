@@ -19,12 +19,16 @@
  },
  "whole_text_fields": ["lawBefore", "decreeBefore"],
  "evaluative": ["nominal", "specialRel", "insufficient", "exercises", "controlsMgmt", "dominant", "principalCovered", "specialExtension",
-  "comprehensive", "taxOfBusiness", "relatedToTransferor", "avoidancePurpose"],
+  "comprehensive", "taxOfBusiness", "relatedToTransferor", "avoidancePurpose", "formalPartner"],
  "rule_predicates": ["Pre1993", "Post1993", "Y1994", "Y1999", "Y2012", "Y2021", "Y2025", "Thr51", "Thr50",
   "ThresholdMet", "OldRel", "NewRel", "Kin2012", "RelOk", "Counts", "bpSum", "Majority", "EligibleRole", "Oligo", "Largest",
   "Obligor39", "Liable39", "KospiOut", "KosdaqOut", "ListedExcluded", "SecondTier", "Decree2019", "Decree2019Off",
   "Transferee", "FixedBy", "Timing41", "Scope41", "Liable41"],
  "doctrines": {
+  "formal_partner": {
+   "text": "제39조 제1호의 무한책임사원은 성립일 현재 실질적으로 법인의 운영에 관여할 수 있는 위치에 있어야 하고, 등기부에 형식상 올라 있다는 사유만으로는 부족하다. 조문 문언에는 없는 판례 법리다",
+   "sources": ["90누4235", "89누1414", "88누9909"]
+  },
   "group_member": {"text": "1993년 개정 전 제39조 제2호의 과점주주인지는 과반수 주식 소유집단의 일원인지로 판단하고 구체적으로 경영에 관여했는지는 묻지 않는다. 형식상 주주명부에 올라 있을 뿐인 자는 과점주주가 아니다", "sources": ["85누63", "86누105", "94누7997", "95누14770", "97누5930"]},
   "register_proof": {"text": "주식의 소유는 주주명부·주식이동상황명세서·법인등기부등본 등으로 증명하면 되고, 명의를 도용당했거나 차명으로 등재된 사정이 있으면 그 명의만으로 주주라고 볼 수 없다(그 사정은 명의자가 증명한다)", "sources": ["94누7997", "95누14770", "2003두1615", "2008두983"]},
   "largest_exercise": {"text": "1993~1998년 가목의 '주식을 가장 많이 소유한 자'는 형식적 기준과 함께 51% 이상 주식에 관한 권리를 실질적으로 행사하는지로 판단한다", "sources": ["99두9346", "2001두5354"]},

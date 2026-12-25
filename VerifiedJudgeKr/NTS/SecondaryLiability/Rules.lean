@@ -161,6 +161,9 @@ structure World where
   -- [평가] 그 보유자가 기준 주주와 "대통령령이 정하는 특수관계"에 있다(법원이 호를 특정하지 않고 판단했거나,
   -- RelOk가 옮기지 않은 호에 해당한다고 판단한 경우).
   specialRel : Holder → Prop
+  -- [평가][법리 90누4235] 무한책임사원으로 등기되어 있으나 형식상의 등재일 뿐이다(주된 납세의무 성립일 현재 실질적으로
+  -- 법인의 운영에 관여할 수 있는 위치에 있지 않다). 조문에는 없는 요건이다.
+  formalPartner : Prop
   -- [평가] 주된 납세의무자의 재산으로 그 국세 등에 충당하여도 부족하다(제39조·제41조 본문).
   insufficient : Prop
   -- [평가] 과점주주 집단의 주식(출자지분)에 관한 권리를 실질적으로 행사한다(행사할 수 있는 지위에 있다).
@@ -321,8 +324,11 @@ def Largest (w : World) : Prop :=
 
 /-- 제39조 각 호의 출자자에 해당한다(주된 납세의무 성립일 현재). -/
 inductive Obligor39 (w : World) : Prop
-  /-- 제1호: 무한책임사원(법률 제17650호 뒤: 합명회사의 사원, 합자회사의 무한책임사원). -/
-  | unlimited : w.role = .unlimitedPartner → Obligor39 w
+  /-- 제1호: 무한책임사원(법률 제17650호 뒤: 합명회사의 사원, 합자회사의 무한책임사원).
+  [법리] 등기부에 형식상 올라 있다는 사유만으로는 부족하고, 성립일 현재 실질적으로 무한책임사원으로서 법인의 운영에
+  관여할 수 있는 위치에 있어야 한다(90누4235, 89누1414·88누9909 참조). 조문 문언은 "무한책임사원"뿐이다.
+  `role`에는 등기된 지위를 적고, 형식상 등재라는 평가는 `formalPartner`로 받는다. -/
+  | unlimited : w.role = .unlimitedPartner → ¬ w.formalPartner → Obligor39 w
   /-- 법률 제4672호 전 제2호: 과점주주.
   [법리] 과점주주인지는 과반수 주식 소유집단의 일원인지로 판단하고, 구체적으로 경영에 관여했는지는 묻지 않는다.
   형식상 주주명부에 올라 있을 뿐인 자는 과점주주가 아니다(85누63, 86누105, 94누7997, 95누14770, 97누5930). -/
@@ -483,7 +489,7 @@ theorem not_obligor_of_not_majority (w : World) (hr : w.role ≠ .unlimitedPartn
     ¬ Obligor39 w := by
   intro h
   cases h with
-  | unlimited h => exact hr h
+  | unlimited h _ => exact hr h
   | pre1993 _ h => exact hm h.2
   | largest1994 _ h _ _ => exact hm h.2
   | control1994 _ h _ => exact hm h.2
@@ -501,7 +507,7 @@ theorem not_obligor_of_role (w : World) (hr : w.role ≠ .unlimitedPartner) (he 
     (hc : ¬ (Y2025 w ∧ w.role = .coopMember)) : ¬ Obligor39 w := by
   intro h
   cases h with
-  | unlimited h => exact hr h
+  | unlimited h _ => exact hr h
   | pre1993 _ h => exact he h.1
   | largest1994 _ h _ _ => exact he h.1
   | control1994 _ h _ => exact he h.1
@@ -514,6 +520,25 @@ theorem not_obligor_of_role (w : World) (hr : w.role ≠ .unlimitedPartner) (he 
   | dominant2021 _ h _ => exact he h.1
   | coop2025 hy hrole _ => exact hc ⟨hy, hrole⟩
 
+/-- [법리 90누4235] 형식상 등기되어 있을 뿐인 무한책임사원은 제39조의 출자자가 아니다. -/
+theorem not_obligor_of_formal_partner (w : World) (hr : w.role = .unlimitedPartner) (hf : w.formalPartner) :
+    ¬ Obligor39 w := by
+  have he : ¬ EligibleRole w := by simp [EligibleRole, hr]
+  intro h
+  cases h with
+  | unlimited _ h => exact h hf
+  | pre1993 _ h => exact he h.1
+  | largest1994 _ h _ _ => exact he h.1
+  | control1994 _ h _ => exact he h.1
+  | household1994 _ h _ _ => exact he h.1
+  | officer1994 _ h _ => exact he h.1
+  | exercise1999 _ h _ => exact he h.1
+  | control1999 _ h _ => exact he h.1
+  | family1999 _ h _ _ => exact he h.1
+  | exercise2012 _ h _ => exact he h.1
+  | dominant2021 _ h _ => exact he h.1
+  | coop2025 _ hrole _ => simp [hr] at hrole
+
 /-- 판결문 표기로 법률 제11124호 ~ 제17650호 전 체계임이 정해질 때, 권리를 실질적으로 행사하지 않으면
 제39조의 출자자가 아니다. -/
 theorem not_obligor_2012_of_not_exercises (w : World) (n : Nat) (hl : w.lawBefore = some n)
@@ -521,7 +546,7 @@ theorem not_obligor_2012_of_not_exercises (w : World) (n : Nat) (hl : w.lawBefor
     ¬ Obligor39 w := by
   intro h
   cases h with
-  | unlimited h => exact hr h
+  | unlimited h _ => exact hr h
   | pre1993 hv _ => simp [Pre1993, hl] at hv; omega
   | largest1994 _ _ _ h => exact hx h
   | control1994 hv _ _ => simp [Y1994, hl] at hv; omega
@@ -582,6 +607,7 @@ def World.base : World where
   dueDate := none
   nominal := fun _ => False
   specialRel := fun _ => False
+  formalPartner := False
   insufficient := False
   exercises := False
   controlsMgmt := False
