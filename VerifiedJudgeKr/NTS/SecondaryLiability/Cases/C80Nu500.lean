@@ -23,10 +23,8 @@ namespace I1
 [s19] 원문: "본건 제2차 납세부과처분은 부당하다 할 것이니 본건 부과처분의 취소를 명한 원심의 조치는 결론에 있어 정당하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "갑종근로소득세의 원천징수의무자인 위 소외 회사에 부과될 것임이 기록상 분명하고" -/
-  f1 : w.taxKind = .officialAssessed
   /-- [s19] 원문: "원고가 주식을 양수하고 또 주정배정을 받기 이전에 위 소외 회사에 동 원천세징수 의무가 발생하였거나 부과된 바 없음이 명백하므로" -/
   f2 : ∀ d, w.assessDate = some d → w.transferDate < d
 
@@ -36,13 +34,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.comprehensive
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable41 w := by
-  apply not_liable41_of_not_timing
-  intro h
-  rcases h with ⟨_, d, hd, hle⟩ | ⟨_, hfx⟩
-  · exact Nat.not_lt.mpr hle (hf.f2 d hd)
-  · simp only [FixedBy, hf.f1] at hfx
-    obtain ⟨d, hd, hle⟩ := hfx
-    exact Nat.not_lt.mpr hle (hf.f2 d hd)
+  exact not_liable41_of_not_comprehensive w ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -52,7 +44,7 @@ def model : World :=
     comprehensive := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
