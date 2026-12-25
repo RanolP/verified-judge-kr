@@ -27,3 +27,7 @@
 | acq10 | 2007두17373-1 | 표시 | s9, s10, a26-a28 | `CostLawful`·`CostIn`(`cost_scope`) | a1 `paidAsPrice`와 a2 ¬`otherObject`(a28, 원고 주장 배척 문장)가 다툼 전부. 목표의 둘째 연언지는 a2 그대로다. `CostLawful`만은 a1 없이 f6 `costKind = .price`(직접비용)로도 선다 |
 | acq10 | 2009두5343-1 | 표시 | s10, s11, b14 | `CostGrounded`·`.prep`(`necessary_prep`, 2009두22034도 근거) | a1 `necessaryPrep`이 유일한 다툼. 목표는 "포함 근거 있음"뿐(지급원인 시기는 증명 안 함) |
 | acq10 | 83누316-1 | 맞음 | s15, a10, a20 | `ActualBaseOk`·`.corpBooks`(`regardless_of_report`) | 장부 입증(s15)은 다툼 대상이 아니고, 다툼(무신고여도 장부가액)은 조문이 푼다 |
+| inh60 | 2005두5574-1 | 표시 | s10, s11, a150-a152 | `HardToAssess`, `not_market_of_not_sound` | 목표(`∀ e, ¬ MarketValue`)가 a1(4억 거래는 시가 아님, s10)과 a2(그 밖에 시가 방법 없음, a152)의 합이라 규칙이 더하는 것이 거의 없다. a1이 다툼의 핵심. `Lawful`이 아닌 요건 하나 |
+| inh60 | 2008두4770-1 | 맞음 | s11-s14, b16, b53 | `Lawful`·`DeemedMarket` | 다툼인 상장주식 시가는 조문(제60조 제1항 후문)에서 나온다. a2 ¬`reasonableTrade`(s13)는 목표의 둘째 연언지 그대로이나 합리성은 판단 전제가 원칙(가이드 6). `method = .supplementary`는 이름과 달리 후문 간주시가 산정을 가리키는 표기 |
+| lease3 | 2000다24078-2 | **틀림** | s15, s16 (s8-s19 전부) | `DemandEstoppel`(출처: 이 판결과 2016다248431, 6d027aed에서 추가) | a1 `buyerReliedOnDemand`는 "낙찰자가 믿었다"를 포함하는데 인용 s16은 임차인의 배당요구와 뒤의 주장만 말한다. 신뢰는 법리 문장 s15에만 있고 원고가 믿었다는 인정 문장이 없다. 그 전제 자체가 신의칙 위반 판단의 바꿔 말하기여서 증명은 `rival = 매수인` + 전제 = 결론. 같은 전제로 `Opposable w`도 증명됨 |
+| lease3 | 2016다248431-1 | 표시 | s11, s25, s26 | `DemandEstoppel` | 신뢰는 s25가 원고에 관해 인정한다. 다만 술어가 신의칙 위반 요건 전부를 한 `Prop`으로 묶어 결론에 매우 가깝다(배당요구 s16·s17은 어휘가 없어 증명에 안 쓰임). 같은 전제로 `Opposable w`도 증명됨 |
