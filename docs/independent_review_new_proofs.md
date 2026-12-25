@@ -39,3 +39,7 @@
 | vat6 | 95누12132-2 | 맞음 | s9-s11 | 위와 같음 | 판단 전제 없음. 계약 1991. 6. 26. < 폐업일 1992. 5. 29.(s10) |
 | acq7 | 2015두52296-3 | 표시 | s19, s20 | `Liable`·`PropertyLiable` | a1 ¬`decedentOwned`(원심의 "교회 소유·명의신탁" 전제를 s20이 수긍)가 유일한 다툼. 대장에도 순환 표시 |
 | adm19 | 2007두18284-2 | 맞음 | s10, b18 | `Barred.refundDecision`(`refund_internal`) | 판단 전제 없음. 환급거부 행위(b18)라는 사실에 법리(기존 판결 2001두8780)를 적용 |
+| cit28 | 2013두12324-1 | 표시 | s11, s17, s18, b40, b81, b85, b87 | `RealtyBody`·`Restricted`·`DemolitionExempt`(`purpose_restriction`·`foreseen_demolition`은 출처가 이 판결뿐) | 다툰 예외를 모두 판단 전제로 받음: a4 ¬`blocksPurpose`, a5 `demolitionForeseen`(b81 "사옥 신축 목적 취득"), a6 ¬`justified`(목표 연언지 그대로). a3 5년 경과는 f1·f3 날짜로도 확인되고 제1토지에만 맞음 |
+| cit34 | 2017두36588-1 | 표시 | s14, s19, b9 | `LossDeductible`(`.insolvency`) | a1 `confirmedBeforeMerger`(회수불능 객관적 확정)가 유일한 다툼. 신뢰보호·가산세는 목표 밖 |
+| cit41 | 2011두20369-1 | 맞음 | s9-s11, b16 | `OfficeWrong`·`basis`(`.exchange → marketValue`) | 판단 전제 없음. "교환 취득 자산의 취득 당시 시가"는 시행령 제72조 문언(s9). 준 주식 시가(`givenMarketValue`)와 가르는 해석은 s10 |
+| gift38 | 2017두57899-2 | 표시 | s18, s32, s44, a78-a81 | `Lawful`·`h.cause`(제42조 제1항 제3호·제3항) | a1 `justCause`(거래 관행상 정당한 사유)가 유일한 다툼. a2 ¬특수관계(a79)는 증명책임에 따른 판단 |
