@@ -991,9 +991,13 @@
     },
     {
      "name": "f2",
-     "src": "m1",
-     "quote": "구 법인세법 시행령(2006. 2. 9. 대통령령 제19328호로 개정되기 전의 것) 제88조 제1항 제8호 (나)목",
-     "prop": "w.decreeBefore = some 19328"
+     "src": "b25",
+     "quote": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전면 개정되기 전의 것) 제46조 제2항 제4호",
+     "prop": "w.decreeBefore = some 15970",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "1997. 6. 30. 신주 인수에 적용된 시행령 표기이고 다투어지지 않았다."
+     }
     },
     {
      "name": "f3",
@@ -1076,11 +1080,11 @@
     "new_share"
    ],
    "status": "proved",
-   "model": "decreeBefore := some 19328\nform := .newShare\nprice := 5000\nfyStart := 19970401\nactDate := 19970630\nqty := 700000\ntiesFromTaxpayer := [.officerOrEmployee]\nasset := .listedShare\nlistedClose := some 3000",
+   "model": "decreeBefore := some 15970\nform := .newShare\nprice := 5000\nfyStart := 19970401\nactDate := 19970630\nqty := 700000\ntiesFromTaxpayer := [.officerOrEmployee]\nasset := .listedShare\nlistedClose := some 3000",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_, ?_⟩⟩\n· simp [model, World.base]\n· exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩\n· exact ⟨3000, .listedClose 3000 rfl rfl (Or.inl rfl), by simp [model, World.base]⟩",
    "goal": "Denied w",
    "proof": "refine ⟨ha.a2, ?_, ha.a1⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨ha.a3, Or.inl ?_⟩\nsimp [OldLaw, hf.f1, hf.f5]",
-   "note": "하급심(제1심 이유를 원심이 인용)에서 인수일, 부인 대상 사업연도, 수량을 더했다. 사업연도 개시일이 1999. 1. 1. 전이어서 구법(고가매입 의율)이 적용됨은 사실에서 끌어냈다. 특수관계와 시가 초과는 원자 사실(출자비율, 시가 금액)이 하급심에도 없어 판단 전제로 받았고, 특수관계인인 다른 주주에 대한 이익 분여는 구법 적용이라 요건이 아니다.",
+   "note": "하급심(제1심 이유를 원심이 인용)에서 인수일, 부인 대상 사업연도, 수량을 더했다. 사업연도 개시일이 1999. 1. 1. 전이어서 구법(고가매입 의율)이 적용됨은 사실에서 끌어냈다. 특수관계와 시가 초과는 원자 사실(출자비율, 시가 금액)이 하급심에도 없어 판단 전제로 받았고, 특수관계인인 다른 주주에 대한 이익 분여는 구법 적용이라 요건이 아니다. (전제 대조) f2를 판시사항의 19328(1999. 12. 1. 거래 쟁점의 시행령 표기)에서 이 쟁점 거래의 표기인 15970으로 바꿨다.",
    "same_case_doctrine": [
     "new_share"
    ]

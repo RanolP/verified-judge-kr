@@ -345,12 +345,6 @@
      "note": "320,000 + 170,000 + 100,000 = 590,000주"
     },
     {
-     "name": "f7",
-     "src": "s27",
-     "quote": "위 양도주식에 대한 공신력 있는 감정기관의 감정가격에 관한 자료도 제출되어 있지 아니함이 분명한",
-     "prop": "w.appraisals = []"
-    },
-    {
      "name": "f8",
      "src": "s29",
      "quote": "이 사건 주식이 위 상속세법시행령의 규정에 의한 평가액을 초과하는 가액으로 양도된",
@@ -369,15 +363,22 @@
      "src": "s22",
      "quote": "특수관계에 있는 소외 2에게",
      "prop": "Related w"
+    },
+    {
+     "name": "a3",
+     "src": "s27",
+     "quote": "위 양도주식에 대한 공신력 있는 감정기관의 감정가격에 관한 자료도 제출되어 있지 아니함이 분명한 이상, 원고가 위 소외인들에게 양도한 현대해상화재보험 주식은 양도 당시 시가가 불분명한 경우에 해당한다고 할 것이다",
+     "prop": "w.appraisals = []",
+     "note": "'감정가격 자료가 제출되지 않았다'는 감정가액이 없다는 사실 인정이 아니라, 이를 근거로 시가 불분명이라고 본 법원의 평가이므로 사실 칸이 아닌 평가 칸에 둔다."
     }
    ],
    "goal": "¬ Denied w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "apply not_denied_of_not_type\nsimp only [TypeMet, hf.f3]\nrintro ⟨m, hm, hlt, -⟩\nobtain ⟨v, hv, hvp⟩ := hf.f8\ncases hm with\n| comparable c hc => exact ha.a1 c hc\n| listedClose _ h1 _ _ => simp [hf.f4] at h1\n| listedCloseControl _ h1 _ _ _ _ _ => simp [hf.f4] at h1\n| appraisal _ _ _ h => simp [hf.f7] at h\n| appraisalAvg _ _ _ _ h _ _ _ => simp [hf.f7] at h\n| supplementary _ _ _ h _ =>\n  rw [hv] at h\n  cases h\n  omega\n| rate _ h _ => simp [hf.f3] at h",
+   "proof": "apply not_denied_of_not_type\nsimp only [TypeMet, hf.f3]\nrintro ⟨m, hm, hlt, -⟩\nobtain ⟨v, hv, hvp⟩ := hf.f8\ncases hm with\n| comparable c hc => exact ha.a1 c hc\n| listedClose _ h1 _ _ => simp [hf.f4] at h1\n| listedCloseControl _ h1 _ _ _ _ _ => simp [hf.f4] at h1\n| appraisal _ _ _ h => simp [ha.a3] at h\n| appraisalAvg _ _ _ _ h _ _ _ => simp [ha.a3] at h\n| supplementary _ _ _ h _ =>\n  rw [hv] at h\n  cases h\n  omega\n| rate _ h _ => simp [hf.f3] at h",
    "note": "거래일이 둘(1988. 5. 25., 1988. 6. 25.)이라 actDate는 옮기지 않았다. 피고가 시가로 본 공모가 26,000원은 법원이 양도 당시 시가로 볼 수 없다고 했으므로 옮기지 않았다. 보충적 평가액의 금액은 판결문에 없어 '거래가액보다 낮은 평가액이 있다'는 꼴로만 옮겼다.",
    "model": "decreeBefore := some 14080\nform := .transfer\nasset := .unlistedShare\nprice := 10000\nqty := 590000\nsupplementary := some 9999\ntiesFromTaxpayer := [.officerOrEmployee]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨9999, rfl, by decide⟩⟩, ⟨?_, Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩⟩⟩\nintro c h\nsimp [ComparableOk, model, World.base] at h",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨9999, rfl, by decide⟩⟩, ⟨?_, Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, rfl⟩⟩\nintro c h\nsimp [ComparableOk, model, World.base] at h",
    "same_case_doctrine": []
   },
   {

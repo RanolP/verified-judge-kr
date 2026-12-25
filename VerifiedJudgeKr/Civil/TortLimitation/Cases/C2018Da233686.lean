@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s42] 원문: "원고들의 손해배상청구는 과거사정리법 제2조 제1항 제4호에서 말하는 중대한 인권침해·조작의혹사건에서 공무원의 위법한 직무집행으로 인하여 입은 재산상 손해에 대한 국가배상청구에 해당하고" -/
   a1 : w.pastHistory34
-  /-- [s42] 원문: "이 사건 위헌결정의 효력에 따라" -/
+  /-- [s42] 원문: "이 사건 위헌결정의 효력에 따라 원고들의 손해배상청구권에 대해서는" -/
   a2 : w.unconstApplies
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by

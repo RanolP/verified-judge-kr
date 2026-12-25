@@ -30,8 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "납세고지서를 비롯한 위 각 문서에는 이 사건 양도소득세의 세율에 관한 기재가 누락되어" -/
   f2 : .rate ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
-  exact ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s14] 원문: "하자를 사전에 보완할 수 있는 적법한 서면을 원고들 등에게 교부하였음을 인정할 자료도 없는바" -/
+  a1 : .rate ∈ w.priorLacks
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w := by
+  exact ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), hf.f2, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : Defective w := by
 def model : World :=
   { World.base with
     tax := some .income
-    missing := [.rate] }
+    missing := [.rate]
+    priorLacks := [.rate] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

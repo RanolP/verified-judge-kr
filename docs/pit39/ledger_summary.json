@@ -6,18 +6,17 @@
    "issues": 27,
    "sentences_used": 72,
    "lower_court_premises": 2,
-   "unproved": 24,
+   "unproved": 23,
    "unproved:other": 7,
-   "partial": 4,
+   "partial": 2,
    "unproved:rule_gap": 6,
    "unproved:no_facts": 7,
    "unproved:court_undetermined": 3,
-   "proved": 3,
-   "assessments": 2,
+   "proved": 4,
+   "assessments": 3,
    "proved_pure": 1,
-   "with_assess": 2,
-   "same_case": 2,
-   "unproved:rule_conflict": 1
+   "with_assess": 3,
+   "same_case": 3
   }
  }
 }

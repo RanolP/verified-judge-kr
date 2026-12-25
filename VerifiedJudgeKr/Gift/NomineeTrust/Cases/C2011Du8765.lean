@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Gift.NomineeTrust.Rules
 # 대법원 2011-09-29 선고 2011두8765 (증여세부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2011-09-29_2011두8765.md` (sha256 `8087c6faaaa09223…`).
+원심: 부산고등법원 2011-04-06 선고 2009누7233, precedent-kr `세무/하급심/부산고등법원_2011-04-06_2009누7233.md` (sha256 `9e8309195d97130e…`).
 문장 대장: `docs/gift45/ledger/2011두8765.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -67,10 +68,10 @@ namespace I2
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s17] 원문: "구 상증법 제31조 제4항에 의하여 증여세를 부과할 수 없다고 할 것이다"
 
-**미증명** (no_facts): Returned w는 반환 전에 과세표준과 세액의 결정을 받지 않았을 것(assessedBeforeReturn = false)을 요구하는데, 판결문에 부과처분일이 없어 반환이 결정보다 앞섰다는 구절이 없다. 나머지 요건(제3자 명의로 반환, 증여의제일부터 석 달 안)은 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: return_within_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 8828
@@ -82,13 +83,14 @@ structure Findings (w : World) : Prop where
   f4 : w.regDate = some 20070112
   /-- [s15] 원문: "소외인은 2007. 1. 12. 원고 5에게 유시디파크 주식 12,000주를 명의신탁하였다가 같은 달 31일 원고 4로 명의수탁자를 변경하는 한편" -/
   f5 : w.returnDate = some 20070131
+  /-- [원심 부산고등법원 2011-04-06 선고 2009누7233 · a53] 원문: "피고 진주세무서장은 2008. 1. 11."
+  상급심에서 파기·배척되지 않음: 원고 5에 대한 부과처분일(a52-a54)로 다툼 없는 처분 경위(a57). 파기 사유는 상증법 제31조 제4항의 적용 법리(s18)이고 처분일은 다투어지지 않음 -/
+  f6 : w.assessedBeforeReturn = false
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Has w 5193 19970101 ∧ (w.returnKind = .assetToTrustor ∨ w.returnKind = .assetToThirdParty) ∧ ∃ g r, w.regDate = some g ∧ w.returnDate = some r ∧ g ≤ r ∧ r ≤ plus3Months g := by
-  refine ⟨?_, Or.inr hf.f3, 20070112, 20070131, hf.f4, hf.f5, by decide, by decide⟩
-  simp [Has, hf.f1]
+theorem holding (w : World) (hf : Findings w) : Returned w := by
+  exact ⟨by simp [Has, hf.f1], Or.inr hf.f3, hf.f6, 20070112, 20070131, hf.f4, hf.f5, by decide, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -97,10 +99,11 @@ def model : World :=
     asset := .share
     returnKind := .assetToThirdParty
     regDate := some 20070112
-    returnDate := some 20070131 }
+    returnDate := some 20070131
+    assessedBeforeReturn := false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

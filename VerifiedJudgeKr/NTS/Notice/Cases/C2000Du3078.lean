@@ -33,7 +33,7 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "그 과세단위가 2가지이므로" -/
   a1 : w.combined = some 2
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Omitted w := by
   exact ⟨.separation, .separate 2 ha.a1 (by omega), hf.f2⟩
 
 #assert_no_extra_axioms holding

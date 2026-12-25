@@ -679,7 +679,7 @@
     "enumeration"
    ],
    "goal": "¬ Taxable w",
-   "proof": "intro h\nhave hs : ¬ ShareItem w := by\n  intro h\n  rcases h with h | ⟨_, h | ⟨_, h⟩ | ⟨_, h⟩⟩\n  · simp [hf.f2] at h\n  · exact ha.a1 h\n  · exact h ⟨16664, hf.f3, by omega⟩\n  · exact h ⟨6292, hf.f1, by omega⟩\nrcases h with h | h | h | h | h | h\n· simp [LandCharge, hf.f2] at h\n· simp [RightCharge, hf.f2] at h\n· simp [RelocationCharge, hf.f2] at h\n· exact hs h.1\n· simp [OldKosdaqCharge, hf.f2] at h\n· simp [UnlistedShareCharge, hf.f4] at h"
+   "proof": "intro h\nhave hs : ¬ ShareItem w := by\n  intro h\n  rcases h with h | ⟨_, h | ⟨_, h⟩ | ⟨_, h⟩⟩\n  · simp [hf.f2] at h\n  · exact ha.a1 h\n  · exact h ⟨16664, hf.f3, by omega⟩\n  · exact h ⟨6292, hf.f1, by omega⟩\nrcases h.1 with h | h | h | h | h | h\n· simp [LandItem, hf.f2] at h\n· simp [RightItem, hf.f2] at h\n· simp [RelocationCharge, hf.f2] at h\n· exact hs h.1\n· simp [OldKosdaqCharge, hf.f2] at h\n· simp [UnlistedShareCharge, hf.f4] at h"
   }
  ],
  "lower_sources": [

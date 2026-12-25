@@ -974,16 +974,27 @@
      "quote": "원고가 수정신고 당시 적용한 이 사건 상장주식의 ‘시가’가 타당하다고 판단한 것은 앞서 본 법리에 따른 것으로서 정당하다",
      "prop": "w.suppApplied",
      "note": "원심 판단을 대법원(다수의견)이 수긍했다. 종가 평균액에 최대주주 등 할증률을 가산한 수정신고 당시의 평가액이 타당하다는 판단을 '보충적 평가방법을 법령대로 적용했다'로 옮겼다."
+    },
+    {
+     "name": "a2",
+     "src": "s90",
+     "quote": "경제적 합리성을 무시한 비정상적인 거래에 해당",
+     "prop": "¬ w.reasonableTrade",
+     "note": "당사자가 다툰 부당행위계산의 예외(경제적 합리성)를 배척한 판단이다. 대법원이 수긍했다."
     }
    ],
-   "goal": "Lawful w",
-   "doctrines_used": [],
+   "goal": "Lawful w ∧ ¬ w.reasonableTrade",
+   "doctrines_used": [
+    "economic_rationality"
+   ],
    "status": "proved",
-   "proof": "simp only [Lawful, hf.f3]\nrefine ⟨Or.inr ⟨?_, hf.f2⟩, ha.a1⟩\nsimp [NewLaw, hf.f1]",
+   "proof": "refine ⟨?_, ha.a2⟩\nsimp only [Lawful, hf.f3]\nrefine ⟨Or.inr ⟨?_, hf.f2⟩, ha.a1⟩\nsimp [NewLaw, hf.f1]",
    "model": "act := some .ietga\nasset := .listedShare\nmethod := .supplementary\nbaseDate := 20111018\nevidence := [{ kind := .sale, amount := 7599441000, date := some 20111018, own := true }]\nsuppApplied := True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩⟩, ⟨trivial⟩⟩",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩⟩, ⟨trivial, fun h => h⟩⟩",
    "note": "전원합의체 판결이다. 다수의견(s8-s93)만 옮겼고 반대의견(s95-s180)은 other로 분류했다. 쟁점의 중심은 시행령 조항의 효력이고 이는 규칙 밖이다. 규칙으로는 상장주식이어서 법 제63조 제1항 제1호 (가)목 평가액을 시가로 본다는 점(DeemedMarket)과 평가가 타당하다는 판단에서 결론이 나온다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "economic_rationality"
+   ]
   }
  ]
 }

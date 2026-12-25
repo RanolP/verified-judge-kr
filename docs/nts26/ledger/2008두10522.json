@@ -292,7 +292,7 @@
    "status": "proved",
    "proof": "obtain ⟨t, ht, hle⟩ := hf.f6\nrefine ⟨19970601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f7]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · rw [hf.f4]\n    decide\n· rw [hf.f4]\n  decide",
    "model": "assessed := 20040201\nfilingDue := 19970531\ndisposedOn := some 20030701",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19970531 19970601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)\n· exact fun h => h.1",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19970531 19970601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact fun h => h.1",
    "same_case_doctrine": []
   },
   {
@@ -370,7 +370,7 @@
    "status": "proved",
    "proof": "obtain ⟨t, ht, hle⟩ := hf.f6\nrefine ⟨19980601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f7]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · rw [hf.f4]\n    decide\n· rw [hf.f4]\n  decide",
    "model": "assessed := 20040201\nfilingDue := 19980531\ndisposedOn := some 20030701",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)\n· exact fun h => h.1",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact fun h => h.1",
    "same_case_doctrine": []
   }
  ]

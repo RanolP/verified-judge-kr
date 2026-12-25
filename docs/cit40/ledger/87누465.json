@@ -161,18 +161,6 @@
      "src": "s15",
      "quote": "1983.7.1.부터 1984.6.30.까지의 이 사건 사업년도",
      "prop": "w.yEnd = some 19840630"
-    },
-    {
-     "name": "f4",
-     "src": "s15",
-     "quote": "이 사건 사업년도의 손금으로 귀속될 것은 아니라고",
-     "prop": "w.disp = false"
-    },
-    {
-     "name": "f5",
-     "src": "s15",
-     "quote": "원고법인이 이 사건 사업년도의 대손금으로 손금경리하고 있는",
-     "prop": "∃ d, w.writtenOff = some d ∧ 19830701 ≤ d ∧ d ≤ 19840630"
     }
    ],
    "assessments": [
@@ -181,6 +169,12 @@
      "src": "s15",
      "quote": "사실상 회수불능이 명백하게 된 것",
      "prop": "w.uncollectible"
+    },
+    {
+     "name": "a2",
+     "src": "s15",
+     "quote": "원고법인이 이 사건 사업년도의 대손금으로 손금경리하고 있는",
+     "prop": "∃ d, w.writtenOff = some d ∧ 19830701 ≤ d ∧ d ≤ 19840630"
     }
    ],
    "status": "proved",
@@ -188,15 +182,16 @@
     "src": "s16",
     "quote": "손금의 귀속시기를 잘못 판정하여"
    },
-   "goal": "Struck w",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f5\nexact Or.inr ⟨hf.f4, d, Ref.lossClaim d hf.f1 hd ha.a1, _, _, hf.f2, hf.f3, h1, h2⟩",
+   "goal": "Attributed w",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := ha.a2\nexact ⟨d, Ref.lossClaim d hf.f1 hd ha.a1, _, _, hf.f2, hf.f3, h1, h2⟩",
    "doctrines_used": [
     "writeOffLoss"
    ],
-   "model": "item := Item.lossClaim\nyStart := some 19830701\nyEnd := some 19840630\ndisp := false\nwrittenOff := some 19840630",
+   "model": "item := Item.lossClaim\nyStart := some 19830701\nyEnd := some 19840630\nwrittenOff := some 19840630",
    "same_case_doctrine": [
     "writeOffLoss"
-   ]
+   ],
+   "note": "처분의 방향(disp)은 받지 않는다. 처분 내용을 직접 말하는 문장이 없고, 전에 쓴 구절은 이 법원이 파기한 원심 판단이었다. 그래서 목표는 Struck가 아니라 법원이 말한 귀속(Attributed)이다. a2는 원고의 부동산취득비용 계상을 대손 회계처리로 본 이 법원의 성격 판단이다."
   }
  ]
 }

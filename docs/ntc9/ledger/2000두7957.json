@@ -97,11 +97,12 @@
     }
    ],
    "status": "proved",
-   "goal": "Defective w",
+   "goal": "Omitted w",
    "proof": "exact ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), hf.f2⟩",
    "model": "tax := some .income\nmissing := [.rate]",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단."
   }
  ]
 }

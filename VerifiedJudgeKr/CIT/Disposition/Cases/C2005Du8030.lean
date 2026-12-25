@@ -27,7 +27,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "당시 법인등기부상 대표이사인 원고에게" -/
   f1 : w.position = some .registeredRep
-  /-- [s16] 원문: "신축건물 준공검사에 관련된 행정적 업무를 실제 수행하였고" -/
+  /-- [s17] 원문: "대표이사로서의 권한을 일정부분 실제로 행사" -/
   f2 : w.performed = some true
 
 theorem holding (w : World) (hf : Findings w) : ActiveRep w := by

@@ -144,17 +144,26 @@ def Barred (w : World) : Prop :=
 
 /-! ## 단서(불공제의 예외) -/
 
+/-! 법 제17조 제2항 단서의 위임(구 시행령 제60조 제2항)에 따른 세 예외는 과세기간이 지난 뒤에 작성·교부한
+세금계산서에는 적용되지 않는다. [법리] 2002두5771: 제2호도 실제 작성이 거래시기와 같은 과세기간일 때에 한한다.
+제3호는 문언이 그 과세기간 안의 교부를 요구한다. 과세기간 뒤의 교부특례(`IssueSpecialExcused`)는 따로 둔다
+(특례로 과세기간 뒤에 교부한 세금계산서의 다른 기재 착오는 이 조건 때문에 담지 못한다). -/
+
 /-- 구 시행령 제60조 제2항 제2호: 착오 기재이고 거래사실이 확인됨. -/
-def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed
+def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed ∧ w.issuedAfterPeriod ≠ some true
 
 /-- 구 시행령 제60조 제2항 제3호: 공급시기 뒤에 교부받았으나 그 공급시기의 과세기간 안(2000. 1. 1.부터).
 [법리] 2006두9900: 세금계산서의 기재사항으로 거래사실이 확인되어야 한다. -/
 def LateIssueExcused (w : World) : Prop :=
-  (∃ y, w.supplyYear = some y ∧ 2000 ≤ y) ∧ (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed
+  (∃ y, w.supplyYear = some y ∧ 2000 ≤ y) ∧ (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed ∧
+    w.issuedAfterPeriod ≠ some true
 
 /-- [법리] 작성일자가 공급시기와 달라도 실제 작성이 같은 과세기간이고 거래사실이 확인되면 공제한다(2002두5771). -/
 def SamePeriodConfirmed (w : World) : Prop :=
-  (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed
+  (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed ∧ w.issuedAfterPeriod ≠ some true
+
+/-- 구 시행령 제60조 제2항의 단서 예외 가운데 하나가 있다. 작성일자가 다툼인 쟁점에서 단서까지 배척한다. -/
+def ProvisoExcused (w : World) : Prop := MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w
 
 /-- [법리] 2007두20744: 토지 소유자가 아닌 사업자의 지출은 토지 관련 매입세액이 아니다. `LandCost`의 예외로 따로 둔다. -/
 def NonOwnerLand (w : World) : Prop := w.spenderOwnsLand = some false ∧ w.landWork ≠ []

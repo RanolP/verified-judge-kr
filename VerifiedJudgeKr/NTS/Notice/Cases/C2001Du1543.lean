@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "그 세율도 기재하지 아니한" -/
   f4 : .rate ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) : Omitted w := by
   exact ⟨.separation, .separateSurtax hf.f1 hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding

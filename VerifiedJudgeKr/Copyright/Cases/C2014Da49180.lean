@@ -34,28 +34,22 @@ namespace I2
 
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s39] 원문: "실질적 유사성을 부정한 원심의 결론은 수긍할 수 있고"
+
+**미증명** (no_facts): 두 영상물의 공통 부분(기본 모티브·일부 구성, [s33])이 흔하다는 문장이 없다. [s29]는 원고 영상물의 개별 요소에 관한 말이고 [s30]은 선택·배열의 창작적 개성을 인정한다. 차이([s37])만으로는 비유사가 도출되지 않는다.
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s29] 원문: "아이디어의 영역에 속하거나 다른 프로그램에서도 이미 사용되는" -/
-  a1 : w.sharedPartsCommonplace
   /-- [s37] 원문: "프로그램의 성격, 등장인물, 구체적인 사건의 진행과 내용 및 그 구성 등에서 표현상의 상당한 차이" -/
   a2 : w.distinctivePartsDiffer
-
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
-  exact .notSimilar (.onlyCommonShared ha.a1 ha.a2)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    sharedPartsCommonplace := True
     distinctivePartsDiffer := True }
 
 theorem consistent : Assessments model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

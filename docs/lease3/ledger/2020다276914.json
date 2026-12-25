@@ -234,7 +234,7 @@
     "requisites_kept"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr ⟨20180820, 20190524, hf.f7, hf.f9, by decide⟩))",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨20180820, 20190524, hf.f7, hf.f9, by decide⟩)))",
    "model": "deposit := some 185000000\nregistered := some 20160414\nfixedDate := some 20160414\nlostDate := some 20180820\nrival := .auctionBuyer\nrivalDate := some 20190524",
    "note": "임차인 스스로 다른 주택에 전입신고를 해 전출한 날(2018. 8. 20.)이 경매 매수인의 대금 완납일(2019. 5. 24.)보다 앞서 OppLost가 선다. s10의 '2016. 4. 14.'은 보증금 지급일로 적혀 있고 확정일자·전입신고는 그 '후'인데, 이어서 '같은 날' 전세권설정등기도 마쳤다고 하므로 같은 날로 읽었다(f5·f6은 증명에 쓰이지 않는다). 인도일을 말하는 구절은 없다. 대법원이 파기한 것은 원심의 신의칙 판단이고(규칙 밖), 대항력 상실에 관한 원심 판단은 대법원도 같은 결론이다(s21). 옛 추출과 결론이 같다.",
    "same_case_doctrine": []

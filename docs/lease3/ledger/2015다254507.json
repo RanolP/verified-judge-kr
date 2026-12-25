@@ -485,22 +485,21 @@
      "src": "s68",
      "quote": "원고는 2012. 11. 21. 이 사건 주택에 관하여 채무자 소외인, 근저당권자 원고, 채권최고액 95,500,119원으로 정한 근저당권설정등기를 마쳤다",
      "prop": "w.rivalDate = some 20121121"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s73",
-     "quote": "그 거소이전신고를 한 때에 전입신고가 된 것으로 보아 주택임대차법 제3조 제1항에서 대항요건으로 정하는 주민등록과 같은 법적 효과가 인정된다",
-     "prop": "∃ y : Nat, w.registered = some y"
+     "name": "f9",
+     "src": "s70",
+     "quote": "이 사건 주택을 인도받은 다음 이를 거소로 한 거소이전신고를 마쳤고",
+     "prop": "∃ y : Nat, w.altReport = some y"
     }
    ],
-   "goal": "Perfected w",
+   "assessments": [],
+   "goal": "AltPerfected w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨y, hy⟩ := ha.a1\nexact ⟨max 20130930 y, 20130930, y, hf.f5, hy, by omega, by omega⟩",
-   "model": "lessor := .owner\ndeposit := some 25000000\ndelivered := some 20130930\nregistered := some 20130930\nfixedDate := some 20130930\nrival := .secured\nrivalDate := some 20121121",
-   "note": "약한 목표(대항요건 구비)만 증명했다. 대법원이 판단한 것은 재외국민의 거소이전신고가 주민등록(전입신고)을 갈음하여 대항요건을 갖췄다는 점뿐이고(s74), 소액임차인 우선변제권의 나머지 요건은 판단하지 않고 파기환송했다. World에는 거소이전신고를 담는 필드도 그 법리도 없어 '전입신고가 된 것으로 본다'는 법원의 판단(a1)을 전제로 받았다(신고일이 문장에 분명하지 않아 날짜 없이 존재만. 모델의 등록일 값은 예일 뿐이다). SmallPriority w는 주택 소재지(행정구역)와 경매신청 등기일이 판결문에 없어(2014. 1. 13.은 경매절차 개시일) 증명할 수 없다.",
+   "proof": "obtain ⟨y, hy⟩ := hf.f9\nexact ⟨20130930, y, hf.f5, hy⟩",
+   "model": "lessor := .owner\ndeposit := some 25000000\ndelivered := some 20130930\naltReport := some 20130930\nfixedDate := some 20130930\nrival := .secured\nrivalDate := some 20121121",
+   "note": "약한 목표(대항요건 구비)만 증명했다. 대법원이 판단한 것은 재외국민의 거소이전신고가 주민등록(전입신고)을 갈음하여 대항요건을 갖췄다는 점뿐이고(s74), 소액임차인 우선변제권의 나머지 요건은 판단하지 않고 파기환송했다. World에는 거소이전신고를 담는 필드도 그 법리도 없어 '전입신고가 된 것으로 본다'는 법원의 판단(a1)을 전제로 받았다(신고일이 문장에 분명하지 않아 날짜 없이 존재만. 모델의 등록일 값은 예일 뿐이다). SmallPriority w는 주택 소재지(행정구역)와 경매신청 등기일이 판결문에 없어(2014. 1. 13.은 경매절차 개시일) 증명할 수 없다. [다툰 점 검토 2026-12] 외국인등록·거소신고가 주민등록에 갈음하는지가 다툰 점이다. 판단 전제로 ‘주민등록 요건이 있다’를 받던 것을 버리고, 신고를 사실(altReport)로 받아 규칙 AltPerfected로 증명한다.",
    "same_case_doctrine": []
   }
  ]

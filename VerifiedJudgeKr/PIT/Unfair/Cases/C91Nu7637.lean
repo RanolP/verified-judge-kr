@@ -40,7 +40,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.relatedFound
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
-  exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1)), by simp [TypeMet, hf.f2, hf.f3]⟩
+  exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1)), by simp [TypeMet, hf.f1, hf.f2, hf.f3]⟩
 
 #assert_no_extra_axioms holding
 

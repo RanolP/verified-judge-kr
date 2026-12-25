@@ -18,11 +18,11 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [],
- "evaluative": ["loanInSubstance", "secretInfo", "ordinaryService", "isImplement", "recipientBizInKR", "coreServiceInKR", "beyondActualLoss",
+ "evaluative": ["inEarlierItem", "domesticBenefit", "similarDecreeIncome", "loanInSubstance", "secretInfo", "ordinaryService", "isImplement", "recipientBizInKR", "coreServiceInKR", "beyondActualLoss",
   "nominalLacksControl", "otherControls", "avoidancePurpose", "obligedToPass", "liable", "separateSubject", "excludedHolding", "mainPurposeTreatyUse"],
  "rule_predicates": ["Has", "UsePlaceTreaty", "UsedInKorea", "MerchandiseSoftware", "RoyaltyObject", "RoyaltySource",
   "InterestSource", "DividendSource", "BusinessSource", "TransportSource", "SecuritiesSource", "RealEstateShareSource",
-  "PenaltySource", "AssetDamagesSource", "BusinessBenefitSource", "CapitalIncreaseSource", "IntangibleSaleSource", "Source", "Disregarded", "CapitalAssetUS",
+  "PenaltySource", "AssetDamagesSource", "BusinessBenefitSource", "CapitalIncreaseSource", "IntangibleSaleSource", "OtherSource", "Source", "Disregarded", "CapitalAssetUS",
   "Relief", "PassiveIncome", "TreatyExcluded", "Entitled", "Shielded", "ProperTaxpayer", "Taxable"],
  "doctrines": {
   "territorial_patent": {"text": "사용지 기준 조약(한·미) 아래에서 국내 미등록 특허권은 국내에서 사용하거나 사용대가를 지급하는 것을 관념할 수 없다(종전 법리).", "sources": ["91누6887", "2005두8641", "2012두18356", "2013두9670", "2016두42883", "2018두36592", "2019두47100", "2019두50946"]},

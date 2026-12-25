@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s14] 원문: "5년의 부과제척기간이 경과하여 종합소득세 납세의무가 소멸된 후에 이루어진 이 사건 소득금액변동통지는 위법하다고 보아야 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: disposed_income_only
+**미증명** (no_facts): 판결문에는 부정행위로 포탈했는지를 말하는 구절이 없다. 5년 기간이 적용된다는 s14의 결론에서 ¬ FraudEvasion w를 거꾸로 뽑지 않는다. 부정행위 포탈이 없으면 만료라는 것만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "소외인에게 2004년 귀속 종합소득세를 부과할 수 있는 날" -/
   f1 : w.tax = .income
@@ -43,27 +43,29 @@ structure Findings (w : World) : Prop where
   f7 : w.filedInTime = false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.regime = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.optionOn = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "소외인에게 2004년 귀속 종합소득세를 부과할 수 있는 날인 2005. 6. 1.부터" -/
   a1 : StartsOn w 20050601
-  /-- [s14] 원문: "5년의 부과제척기간이 적용되어야 하고" -/
-  a2 : ¬ FraudEvasion w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FraudEvasion w → Expired w := by
+  intro hnf
   obtain ⟨t, ht, hle⟩ := hf.f5
   refine ⟨20050601, 5, ha.a1, ?_, ?_⟩
   · refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ ?_ ?_
     · simp [IG, hf.f1]
     · simp [Plain, hf.f8]
-    · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
-    · exact not_nonFiling_of_excused w ⟨hf.f1, Or.inr ⟨⟨t, ht⟩, hf.f6⟩⟩
+    · exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
+    · exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => hf.f9, Or.inr ⟨⟨t, ht⟩, hf.f6⟩⟩
     · exact Or.inl (by rw [hf.f4]; decide)
   · rw [hf.f4]
     decide
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -75,9 +77,8 @@ def model : World :=
     filedInTime := false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩
-  · exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
-  · exact fun h => h.1
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
+  · exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
 
 #assert_no_extra_axioms consistent
 
