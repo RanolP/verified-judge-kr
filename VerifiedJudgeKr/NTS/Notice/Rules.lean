@@ -130,7 +130,8 @@ inductive Required (w : World) : Item → Prop where
   | localBase (i : Item) : w.tax = some .local → i = .base ∨ i = .rate → Required w i
   /-- [법리] per_person_heirs: 공동상속인에게는 상속인별 세액을 특정한다. -/
   | heirs : w.tax = some .inheritance → w.coHeirs = true → Required w .perPerson
-  /-- 구 소득세법 시행령 제183조 제3항(1975-01-01 ~ 1995-12-31): 상속인별 각각 통지. [법리] per_person_heirs -/
+  /-- 상속인별 각각 통지: 구 소득세법 시행령 제183조 제3항(1975-01-01 ~ 1995-12-31). 1996-01-01부터는 제149조 제2항,
+  양도소득세는 제177조 제3항. [법리] per_person_heirs -/
   | heirsIncome : w.tax = some .income → w.succeeded = true → w.coHeirs = true → Required w .perPerson
   /-- [법리] separate: 한 고지서로 여러 과세처분을 고지하면 처분별로 세액과 산출근거를 구분한다. -/
   | separate (n : Nat) : w.combined = some n → 2 ≤ n → Required w .separation
@@ -138,7 +139,8 @@ inductive Required (w : World) : Item → Prop where
   | separatePenalties (p q : Penalty) : p ∈ w.penalties → q ∈ w.penalties → p ≠ q → Required w .separation
   /-- [법리] separate_surtax: 법인세와 특별부가세는 별개의 과세처분이다. -/
   | separateSurtax : w.tax = some .corporate → w.surtaxTogether = true → Required w .separation
-  /-- 구 소득세법 시행령 제183조 제4항(1975-01-01 ~ 1995-12-31): 자산합산대상가족별 내용 부기. [법리] aggregation_both -/
+  /-- 자산합산대상가족별 내용 부기: 구 소득세법 시행령 제183조 제4항(1975-01-01 ~ 1995-12-31). 1996-01-01부터는
+  제149조 제3항(자산합산대상배우자). [법리] aggregation_both -/
   | aggregation : w.tax = some .income → w.aggregated = true → Required w .aggregation
 
 /-- 있어야 하는 사항이 빠진 고지(고지서의 흠). 치유되었는지는 묻지 않는다. -/
