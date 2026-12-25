@@ -123,20 +123,25 @@ namespace I4
 이 판결이 스스로 세운 법리로 증명함: osp_duty
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "올릴(upload) 수 있는 전자게시판 서비스를 제공" -/
   f1 : w.onlyHostedMemberPosts
+  /-- [s30] 원문: "썸네일 이미지를 추출하여 별도로 피고의 서버에 저장한 다음" -/
+  f2 : w.storedThumbAndAddressOnly
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
+  /-- [s30] 원문: "자신이 직접 관리하는 서버 등의 유형물에 저장하였다고 단정하기에 부족하다" -/
+  a1 : ¬ w.serverStorageProven
   /-- [s35] 원문: "타인의 저작권을 침해하는 것인지 여부를 쉽게 알 수 없었을 뿐만 아니라" -/
   a2 : ¬ w.infringementEasilyKnown
   /-- [s35] 원문: "인식할 수 있었음이 외관상 명백히 드러난다고 볼 만한 사정을 기록상 찾아 볼 수도 없어" -/
   a3 : ¬ w.postingAwarenessApparent
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .hosting := by
-  exact .noUseNoDuty (.hostOnly hf.f1) (.notApparent ha.a2 ha.a3)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoOmissionAiding w ∧ LinkedImageNotDirectlyInfringed w .reproduction ∧ LinkedImageNotDirectlyInfringed w .interactiveTransmission ∧ LinkedImageNotDirectlyInfringed w .exhibition := by
+  exact ⟨.noDuty hf.f1 (.notApparent ha.a2 ha.a3), .notShownStored hf.f2 ha.a1 (.inl rfl),
+    .notShownStored hf.f2 ha.a1 (.inr (.inl rfl)), .notShownStored hf.f2 ha.a1 (.inr (.inr rfl))⟩
 
 #assert_no_extra_axioms holding
 
@@ -144,11 +149,13 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringe
 def model : World :=
   { World.base with
     onlyHostedMemberPosts := True
+    storedThumbAndAddressOnly := True
+    serverStorageProven := False
     infringementEasilyKnown := False
     postingAwarenessApparent := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

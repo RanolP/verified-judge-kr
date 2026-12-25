@@ -602,8 +602,6 @@ inductive NoUse (w : World) : Act → Prop
   | notShownStored : w.storedThumbAndAddressOnly → ¬ w.serverStorageProven → NoUse w .link
   /-- [법리] 링크는 복제·전송이 아니므로(2008다77405), 링크 대상 사이트 운영자에게 별도의 이용행위는 없다. -/
   | linkTarget : w.onlyTargetOfUserLinks → NoUse w .link
-  /-- 회원이 올린 게시물에 대해 공간을 제공한 사업자는 직접 이용자가 아니다. -/
-  | hostOnly : w.onlyHostedMemberPosts → NoUse w .hosting
 
 /-! ## 온라인서비스제공자의 삭제·차단의무 -/
 
@@ -614,6 +612,24 @@ inductive NoTakedownDuty (w : World) : Prop
   /-- [법리] 구체적·개별적 삭제 요구를 받지 않았거나 관리·통제를 할 수 없으면 특별한 사정이 없는 한 삭제·차단의무가
   없다(2016다271608, 2009다4343). 여기서는 두 사정이 다 있는 경우만 둔다. 특별한 사정의 예외는 두지 않았다. -/
   | unspecifiedAndUncontrollable : w.takedownRequestUnspecific → ¬ w.manageControlFeasible → NoTakedownDuty w
+
+/-- 회원이 올린 저작권 침해 게시물을 그대로 둔 데 대한 (부작위) 방조책임이 없다. 직접 침해 여부와 작위에 의한 방조는
+말하지 않는다. -/
+inductive NoOmissionAiding (w : World) : Prop
+  /-- [법리] 게시공간을 제공했다는 것만으로는 책임이 없고, 삭제·차단의무가 있는데 위반해 게시자의 침해를 용이하게 해야
+  방조가 된다(2009다4343, 2009다5643, 2009다80637, 2016다271608). 그 의무가 없으면 방조책임도 없다. 의무가 없다는 것은
+  `NoTakedownDuty`의 요건별 판단에서 나온다. -/
+  | noDuty : w.onlyHostedMemberPosts → NoTakedownDuty w → NoOmissionAiding w
+
+/-! ## 직접 침해: 링크로 보여 준 상세보기 이미지 -/
+
+/-- 상세보기 이미지에 관해 행위 `a`의 직접 침해가 아니다. 같은 서비스의 다른 복제물(썸네일 등)은 말하지 않는다. -/
+inductive LinkedImageNotDirectlyInfringed (w : World) : Act → Prop
+  /-- [법리] 상세보기 이미지를 직접 침해했다고 하려면 원본이나 상세보기 이미지를 자기 서버에 저장해야 한다
+  (2009다4343). 썸네일과 원본 주소만 저장했을 수 있고 서버 저장이 증명되지 않으면 복제권·전송권·전시권의 직접
+  침해가 아니다. -/
+  | notShownStored {a} : w.storedThumbAndAddressOnly → ¬ w.serverStorageProven →
+      (a = .reproduction ∨ a = .interactiveTransmission ∨ a = .exhibition) → LinkedImageNotDirectlyInfringed w a
 
 /-! ## 형사: 행위자가 누구인가 -/
 

@@ -103,8 +103,8 @@ structure Assessments (w : World) : Prop where
   /-- [s34] 원문: "인식할 수 있었음이 외관상 명백히 드러난다고 볼 만한 사정을 기록상 찾아 볼 수도 없어" -/
   a2 : ¬ w.postingAwarenessApparent
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .hosting := by
-  exact .noUseNoDuty (.hostOnly hf.f1) (.notApparent ha.a1 ha.a2)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoOmissionAiding w := by
+  exact .noDuty hf.f1 (.notApparent ha.a1 ha.a2)
 
 #assert_no_extra_axioms holding
 

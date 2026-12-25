@@ -12,7 +12,7 @@ namespace CounterConclusions
 open Lean Elab Tactic Meta in
 /-- 목록의 귀납 술어 가설 하나를 찾아 나눈다. 없으면 실패한다. -/
 elab "casesPred" : tactic => withMainContext do
-  let names : List Name := [``VJK.Copyright.Ledger.NotInfringes, ``VJK.Copyright.Ledger.Unprotected, ``VJK.Copyright.Ledger.NoRight, ``VJK.Copyright.Ledger.NoReproduction, ``VJK.Copyright.Ledger.NotSimilar, ``VJK.Copyright.Ledger.NoUse, ``VJK.Copyright.Ledger.NoTakedownDuty, ``VJK.Copyright.Ledger.JointAuthors, ``VJK.Copyright.Ledger.LicenseRetained, ``VJK.Copyright.Ledger.Protected, ``VJK.Copyright.Ledger.HasRight, ``VJK.Copyright.Ledger.Uses, ``VJK.Copyright.Ledger.Unpermitted, ``VJK.Copyright.Ledger.NotAidingByLink, ``VJK.Copyright.Ledger.AidingByLink, ``VJK.Copyright.Ledger.FalseAttributionPublication, ``VJK.Copyright.Ledger.NoFalseAttributionPublication, ``VJK.Copyright.Ledger.NotJointWork]
+  let names : List Name := [``VJK.Copyright.Ledger.NotInfringes, ``VJK.Copyright.Ledger.Unprotected, ``VJK.Copyright.Ledger.NoRight, ``VJK.Copyright.Ledger.NoReproduction, ``VJK.Copyright.Ledger.NotSimilar, ``VJK.Copyright.Ledger.NoUse, ``VJK.Copyright.Ledger.NoTakedownDuty, ``VJK.Copyright.Ledger.NoOmissionAiding, ``VJK.Copyright.Ledger.LinkedImageNotDirectlyInfringed, ``VJK.Copyright.Ledger.JointAuthors, ``VJK.Copyright.Ledger.LicenseRetained, ``VJK.Copyright.Ledger.Protected, ``VJK.Copyright.Ledger.HasRight, ``VJK.Copyright.Ledger.Uses, ``VJK.Copyright.Ledger.Unpermitted, ``VJK.Copyright.Ledger.NotAidingByLink, ``VJK.Copyright.Ledger.AidingByLink, ``VJK.Copyright.Ledger.FalseAttributionPublication, ``VJK.Copyright.Ledger.NoFalseAttributionPublication, ``VJK.Copyright.Ledger.NotJointWork]
   for d in (← getLCtx) do
     if d.isImplementationDetail then continue
     if let .const n _ := d.type.getAppFn then
@@ -294,9 +294,10 @@ example (a : Act) : ¬ Infringes m2009_1_4343_3 a := by
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다4343-4 목표 `NotInfringes w .link` -/
+/- 2009다4343-4 목표 `NoOmissionAiding w ∧ LinkedImageNotDirectlyInfringed w .reproduction ∧ LinkedImageNotDirectlyInfringed w .interactiveTransmission ∧ LinkedImageNotDirectlyInfringed w .exhibition` -/
 @[simp] def m2009_1_4343_4 : World :=
   { World.base with
+    onlyHostedMemberPosts := True
     storedThumbAndAddressOnly := True
     serverStorageProven := False
     infringementEasilyKnown := False
@@ -337,10 +338,10 @@ example (a : Act) : ¬ Infringes m2009_1_5643_2 a := by
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다5643-3 목표 `NotInfringes w .link` -/
+/- 2009다5643-3 목표 `NoOmissionAiding w` -/
 @[simp] def m2009_1_5643_3 : World :=
   { World.base with
-    providedLinkOnly := True
+    onlyHostedMemberPosts := True
     infringementEasilyKnown := False
     postingAwarenessApparent := False }
 example (a : Act) : ¬ Infringes m2009_1_5643_3 a := by
@@ -369,10 +370,10 @@ example (a : Act) : ¬ Infringes m2009_1_80637_2 a := by
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2009다80637-3 목표 `NotInfringes w .link` -/
+/- 2009다80637-3 목표 `NoOmissionAiding w` -/
 @[simp] def m2009_1_80637_3 : World :=
   { World.base with
-    providedLinkOnly := True
+    onlyHostedMemberPosts := True
     infringementEasilyKnown := False
     postingAwarenessApparent := False }
 example (a : Act) : ¬ Infringes m2009_1_80637_3 a := by
@@ -723,7 +724,7 @@ example (a : Act) : ¬ NotInfringes m2016_1_20916_1 a := by
 example (a : Act) : ¬ NotInfringes m2016_1_271608_1 a := by
   intro h
   refute
-/- 2016다271608-2 목표 `NotInfringes w .hosting` -/
+/- 2016다271608-2 목표 `NoOmissionAiding w` -/
 @[simp] def m2016_1_271608_2 : World :=
   { World.base with
     onlyHostedMemberPosts := True

@@ -1,7 +1,7 @@
 import VerifiedJudgeKr.Copyright.Rules
 
-/-! 이용 종류 추가 확인. 고치기 전 상태는 이 파일의 이전 커밋들. 링크·게시공간 제공의 비침해는 그 행위에만 서고,
-같은 세계의 복제·게시 침해와는 다른 행위의 결론이다. `lake env lean docs/copyright/use_kind_extra_reproductions.lean`. -/
+/-! 이용 종류 추가 확인. 고치기 전 상태는 이 파일의 이전 커밋들. 링크의 비침해는 그 행위에만 서고 같은 세계의 복제 침해와는 다른 행위의
+결론이다. 게시공간 사업자의 방조책임 부정은 삭제·차단의무가 없다는 판단이 있어야 선다. `lake env lean docs/copyright/use_kind_extra_reproductions.lean`. -/
 
 namespace VJK.Copyright.Ledger
 
@@ -36,11 +36,12 @@ theorem linkTarget_and_copy :
     NotInfringes w .link ∧ Infringes w .reproduction :=
   ⟨.noUse (.linkTarget trivial), .undisputed trivial, .undisputed trivial, .copied trivial, .noLicense (fun h => h)⟩
 
-/-- 회원 게시물의 공간 제공과 별개로 피고가 직접 게시한 것이 있는 세계. -/
-theorem hostOnly_and_posted :
-    let w : World := { work with onlyHostedMemberPosts := True, postedOnline := True }
-    NotInfringes w .hosting ∧ Infringes w .interactiveTransmission :=
-  ⟨.noUse (.hostOnly trivial), .undisputed trivial, .undisputed trivial, .posted trivial, .noLicense (fun h => h)⟩
+/-- 게시공간을 제공했다는 것만으로는 방조책임 부정이 서지 않는다: 불법성을 쉽게 알 수 있었고 관리·통제가 가능했던 세계. -/
+theorem hosted_alone_not_noOmissionAiding :
+    ¬ NoOmissionAiding { work with onlyHostedMemberPosts := True, infringementEasilyKnown := True,
+                                   manageControlFeasible := True } := by
+  rintro ⟨_, hd⟩
+  cases hd <;> simp_all [World.base]
 
 /-- 설계도서 이용권은 남지만, 그것만으로 '침해 아님'은 서지 않는다. -/
 theorem retained_store :

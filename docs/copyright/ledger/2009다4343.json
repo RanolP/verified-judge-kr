@@ -347,9 +347,21 @@
      "src": "s29",
      "quote": "올릴(upload) 수 있는 전자게시판 서비스를 제공",
      "prop": "w.onlyHostedMemberPosts"
+    },
+    {
+     "name": "f2",
+     "src": "s30",
+     "quote": "썸네일 이미지를 추출하여 별도로 피고의 서버에 저장한 다음",
+     "prop": "w.storedThumbAndAddressOnly"
     }
    ],
    "assessments": [
+    {
+     "name": "a1",
+     "src": "s30",
+     "quote": "자신이 직접 관리하는 서버 등의 유형물에 저장하였다고 단정하기에 부족하다",
+     "prop": "¬ w.serverStorageProven"
+    },
     {
      "name": "a2",
      "src": "s35",
@@ -363,10 +375,10 @@
      "prop": "¬ w.postingAwarenessApparent"
     }
    ],
-   "model": "onlyHostedMemberPosts := True\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
+   "model": "onlyHostedMemberPosts := True\nstoredThumbAndAddressOnly := True\nserverStorageProven := False\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
    "status": "proved",
-   "goal": "NotInfringes w .hosting",
-   "proof": "exact .noUseNoDuty (.hostOnly hf.f1) (.notApparent ha.a2 ha.a3)",
+   "goal": "NoOmissionAiding w ∧ LinkedImageNotDirectlyInfringed w .reproduction ∧ LinkedImageNotDirectlyInfringed w .interactiveTransmission ∧ LinkedImageNotDirectlyInfringed w .exhibition",
+   "proof": "exact ⟨.noDuty hf.f1 (.notApparent ha.a2 ha.a3), .notShownStored hf.f2 ha.a1 (.inl rfl),\n  .notShownStored hf.f2 ha.a1 (.inr (.inl rfl)), .notShownStored hf.f2 ha.a1 (.inr (.inr rfl))⟩",
    "doctrines_used": [
     "osp_duty"
    ],

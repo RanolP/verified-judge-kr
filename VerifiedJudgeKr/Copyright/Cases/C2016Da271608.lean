@@ -74,8 +74,8 @@ structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "기술적·경제적으로 관리·통제할 수 있었다고 보기도 어렵다" -/
   a1 : ¬ w.manageControlFeasible
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .hosting := by
-  exact .noUseNoDuty (.hostOnly hf.f1) (.unspecifiedAndUncontrollable hf.f2 ha.a1)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoOmissionAiding w := by
+  exact .noDuty hf.f1 (.unspecifiedAndUncontrollable hf.f2 ha.a1)
 
 #assert_no_extra_axioms holding
 

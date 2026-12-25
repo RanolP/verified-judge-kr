@@ -510,8 +510,8 @@
    ],
    "model": "onlyHostedMemberPosts := True\ninfringementEasilyKnown := False\npostingAwarenessApparent := False",
    "status": "proved",
-   "goal": "NotInfringes w .hosting",
-   "proof": "exact .noUseNoDuty (.hostOnly hf.f1) (.notApparent ha.a1 ha.a2)",
+   "goal": "NoOmissionAiding w",
+   "proof": "exact .noDuty hf.f1 (.notApparent ha.a1 ha.a2)",
    "doctrines_used": [
     "osp_duty"
    ],
