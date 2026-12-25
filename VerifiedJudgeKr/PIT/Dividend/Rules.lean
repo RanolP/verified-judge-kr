@@ -69,6 +69,7 @@ structure World where
   partOfReduction : Prop        -- [평가] 그 매도가 주식소각 방법에 의한 자본감소절차의 일환이다
   gain : Prop                   -- [평가] 주주에게 취득가액을 넘는 이득이 있다(금액 인정 없이)
   attributed : Prop             -- [평가] 법인에서 유출된 소득이 출자자에게 귀속되었다
+  bonusExcludedThen : Prop      -- [평가] 그 무상주는 취득 당시에 의제배당의 대상에서 제외되었다
 
 def World.base : World :=
   { date := none, incomeYear := none, oldSection26 := false, holder := false, holderIsCorp := false,
@@ -76,7 +77,8 @@ def World.base : World :=
     cost := none, stockReceived := false, source := none, bonusShares := false, treasuryHeld := false,
     allotted := none, proRata := none, overProRata := false, bonusSource := none,
     bonusBeforeLandClause := false, purchaseTotal := none,
-    equityRatio := none, costUsed := none, partOfReduction := False, gain := False, attributed := False }
+    equityRatio := none, costUsed := none, partOfReduction := False, gain := False, attributed := False,
+    bonusExcludedThen := False }
 
 /-- 사유가 `d` 전이다. 날짜가 없으면 귀속연도 전체가 `d` 전이어야 한다. -/
 def Before (w : World) (d : Date) : Prop :=
@@ -136,11 +138,14 @@ def Dividend (w : World) : Prop :=
     (DeemedDividend w ∨ (w.holder = true ∧ w.attributed))
 
 /-- 무상주 액면가액이 '소요된 금액'에 들지 않는다.
-    [법리] 자본준비금·재평가적립금 전입 무상주(90누2154, 92누4116). 토지분 괄호(법률 제5580호, 1999. 1. 1.) 전의 것
-    (2007두10211, 소득세법 시행령 제27조 제2항). -/
+    [법리] 자본준비금·재평가적립금 전입 무상주(90누2154, 92누4116). 토지 재평가차액 적립금 전입 무상주도 토지분 괄호
+    시행(법률 제5580호, 1999. 1. 1. 이후 전입분부터) 전에 취득해 그때 의제배당에서 제외됐으면 같다(2007두10211,
+    소득세법 시행령 제27조 제2항). 괄호 시행 전이라도 1975~1979년 전입분처럼 그때 과세 대상인 것이 있어 '그때
+    제외'를 따로 요구한다. 자본준비금·재평가적립금 갈래는 무상주를 취득한 때를 보지 않는다(판결들이 따지지 않았다). -/
 def BonusExcluded (w : World) : Prop :=
   w.bonusSource = some .capitalReserve ∨
-    (w.bonusSource = some .revaluation ∧ (Before w 19990101 ∨ w.bonusBeforeLandClause = true))
+    (w.bonusSource = some .revaluation ∧ Before w 19990101) ∨
+    (w.bonusSource = some .landRevaluation ∧ w.bonusBeforeLandClause = true ∧ w.bonusExcludedThen)
 
 /-- [법리] 이익준비금 전입 무상주는 그 자본전입이 당시의 의제배당(제2호 본문)이라 이미 과세대상이 되었으므로
     액면가액이 취득가액에 든다(92누4116). `w.event`는 지금 문제 된 사건(합병 등)이므로, 앞선 자본전입은 사건을

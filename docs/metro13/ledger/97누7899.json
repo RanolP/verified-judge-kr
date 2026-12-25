@@ -427,28 +427,37 @@
      "quote": "1993. 12. 28. 공동주택 280세대 31,146.695㎡, 구매시설·생활시설·교육연구시설·의료시설·근린생활시설 합계 4,887.22㎡를 완공하여",
      "prop": "w.acqDate = some 19931228",
      "note": "신축 건물을 완공한 날을 취득일로 옮겼다. 같은 날짜가 소유권보존등기에도 걸리는지는 문장만으로 분명하지 않아 등기일(regDate)은 옮기지 않았다"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s22",
-     "quote": "그 밖의 복리시설 등은 관계당국의 사업승인을 받아 설치한 것이라 하더라도 이에 포함된다고 할 수는 없다",
-     "prop": "¬ w.directUse",
-     "note": "주택건설사업(제외 업종)에 쓰는 '주택건설용 부동산'에 필수 복리시설 밖의 복리시설은 들지 않는다는 판단이다. s26이 구매시설·생활시설을 뺀 나머지 부동산에 대한 중과처분이 이 법리에 따른 것으로 적법하다고 했다"
+     "name": "f11",
+     "src": "s24",
+     "quote": "주택건설촉진법 제6조의 규정에 의하여 등록된 회사로서, 1992. 3. 19. 공동주택(아파트)을 신축·분양하기 위하여",
+     "prop": "w.housing = true"
+    },
+    {
+     "name": "f12",
+     "src": "s26",
+     "quote": "구매시설 757.551㎡와 생활시설 313.856㎡를 제외한 나머지 부동산",
+     "prop": "w.optionalWelfare = true",
+     "note": "s25~s26은 구매시설·생활시설을 주택건설기준에관한규정 제50조 제1항·제51조 제1항이 필수로 규정한 복리시설이라고 하고, s24는 공동주택 밖의 완공 건물을 구매·생활·교육연구·의료·근린생활시설로 든다. 그 둘과 공동주택을 뺀 나머지 중과 대상은 필수가 아닌 복리시설이다"
     }
    ],
-   "doctrines_used": [],
+   "assessments": [],
+   "doctrines_used": [
+    "housing_welfare"
+   ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "`Heavy w`의 범위 요건(1985. 8. 26. 이후 `AfterScope`)에는 `related`(당해 법인과 관계되어 취득)가 필요한데 이 판결에는 관계 여부를 판단한 구절이 없다. 등기일도 문장만으로는 확정되지 않는다. 법원이 실제로 판단한 것은 제외 업종 단서가 적용되지 않는다는 것이고(필수 복리시설 밖의 복리시설은 주택건설용 부동산이 아니다), 이는 `¬ ExemptUse w`로만 옮겨진다. 설립 요건, 부동산 소재지, 5년 이내, 단서 불적용만 부분 증명했다.",
+   "unproved_reason": "`Heavy w`의 범위 요건(1985. 8. 26. 이후 `AfterScope`)에는 `related`(당해 법인과 관계되어 취득)가 필요한데 이 판결에는 관계 여부를 판단한 구절이 없다. 등기일도 문장만으로는 확정되지 않는다. 설립 요건, 부동산 소재지, 5년 이내, 중과 제외 업종 단서 불적용(주택건설사업의 비필수 복리시설은 주택건설용이 아니라는 이 판결의 법리와 인정사실)만 부분 증명했다.",
    "partial": {
-    "goal": "TriggerMet w ∧ PropOk w ∧ Within5y w ∧ ¬ ExemptUse w",
-    "proof": "refine ⟨?_, ⟨.busan, hf.f9, ?_, ?_⟩, ⟨19890303, 19931228, hf.f7, hf.f10, by decide, by decide⟩, not_exemptUse_of_not_direct w ha.a1⟩\n· simp only [TriggerMet, hf.f6]\n  refine ⟨.busan, hf.f8, ?_⟩\n  show ¬ NewRegime w ∧ Off w 14753 19950821\n  exact ⟨(fun h => by have h2 := h.2; rw [hf.f5] at h2; cases h2), Or.inl (by simp [decreeLacks, hf.f2])⟩\n· show ¬ NewRegime w ∧ Off w 14753 19950821\n  exact ⟨(fun h => by have h2 := h.2; rw [hf.f5] at h2; cases h2), Or.inl (by simp [decreeLacks, hf.f2])⟩\n· exact fun h => by have h1 := h.1; rw [hf.f6] at h1; cases h1"
+    "goal": "TriggerMet w ∧ PropOk w ∧ Within5y w ∧ ¬ Exempt w",
+    "proof": "refine ⟨?_, ⟨.busan, hf.f9, ?_, ?_⟩, ⟨19890303, 19931228, hf.f7, hf.f10, by decide, by decide⟩, not_exempt_of_outside_housing w ⟨by simp [decreeLacks, hf.f2], fun a ha => by rw [hf.f10] at ha; cases ha; decide, Or.inl (by simp [decreeLacks, hf.f2]), hf.f11, hf.f12⟩⟩\n· simp only [TriggerMet, hf.f6]\n  refine ⟨.busan, hf.f8, ?_⟩\n  show ¬ NewRegime w ∧ Off w 14753 19950821\n  exact ⟨(fun h => by have h2 := h.2; rw [hf.f5] at h2; cases h2), Or.inl (by simp [decreeLacks, hf.f2])⟩\n· show ¬ NewRegime w ∧ Off w 14753 19950821\n  exact ⟨(fun h => by have h2 := h.2; rw [hf.f5] at h2; cases h2), Or.inl (by simp [decreeLacks, hf.f2])⟩\n· exact fun h => by have h1 := h.1; rw [hf.f6] at h1; cases h1"
    },
-   "model": "lawBefore := some 4611\ndecreeBefore := some 14447\neventDate := some 19890303\neventPlace := some .busan\npropPlace := some .busan\nacqDate := some 19931228",
-   "note": "쟁점 2는 상고이유 제2, 3점(구매시설·생활시설을 뺀 나머지 복리시설의 보존등기 중과)이다. 주택건설촉진법상 등록 사업자라는 사실(s24)은 이 쟁점 부동산이 '주택건설용'인지가 바로 다툼이어서 `housing`으로 옮기지 않았다. 필수 복리시설 여부·면적 안분은 World에 없다.",
-   "same_case_doctrine": []
+   "model": "lawBefore := some 4611\ndecreeBefore := some 14447\neventDate := some 19890303\neventPlace := some .busan\npropPlace := some .busan\nacqDate := some 19931228\nhousing := true\noptionalWelfare := true",
+   "note": "쟁점 2는 상고이유 제2, 3점(구매시설·생활시설을 뺀 나머지 복리시설의 보존등기 중과)이다. 면적 안분은 World에 없다.",
+   "same_case_doctrine": [
+    "housing_welfare"
+   ]
   }
  ]
 }

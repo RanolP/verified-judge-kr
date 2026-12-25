@@ -146,12 +146,12 @@
     }
    ],
    "assessments": [],
-   "goal": "GiftAdded w",
+   "goal": "GiftAdded w ∧ AddedValue w 469200000",
    "doctrines_used": [
     "heir_at_death"
    ],
    "status": "proved",
-   "proof": "refine ⟨hf.f3, .formerSpouse, hf.f5, Or.inr (Or.inr ⟨?_, ?_⟩)⟩\n· simp [Gift105, verIn, hf.f1]\n· simp [InYears, Within, Donee.isHeir, oldYears, newYears, hf.f4, hf.f2]",
+   "proof": "have g : GiftAdded w := by\n  refine ⟨hf.f3, .formerSpouse, hf.f5, Or.inr (Or.inr ⟨?_, ?_⟩)⟩\n  · simp [Gift105, verIn, hf.f1]\n  · simp [InYears, Within, Donee.isHeir, oldYears, newYears, hf.f4, hf.f2]\nexact ⟨g, g, hf.f6⟩",
    "model": "lawBefore := some 8828\ndeath := some 20070813\ngiftMade := true\ngiftTiming := .on 20051031\ndonee := some .formerSpouse\ngiftValue := some 469200000",
    "note": "s9는 원심 인정사실이고 대법원은 s10에서 그 사실을 전제로 판단했다. 증명한 것은 가산 요건(상속인 아닌 자에 대한 5년 이내 증여)이다. 가산액이 증여 당시 가액 전부라는 판단(배우자증여공제 차감 불가)은 AddedValue의 정의에 법리로 들어 있을 뿐 목표에는 없다. (검토) f6의 출처를 대법원 판단 문장(s10)에서 원심 인정사실 문장(s9)으로 바꿨다.",
    "same_case_doctrine": [

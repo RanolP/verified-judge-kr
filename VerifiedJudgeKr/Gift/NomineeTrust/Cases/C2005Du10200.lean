@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "소외 1이 원고 명의로 취득한 이 사건 주식" -/
+  /-- [s12] 원문: "이 사건 명의신탁주식 매수대금이 아닌 이 사건 명의신탁주식 자체" -/
   a1 : w.ownerDiffers
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by

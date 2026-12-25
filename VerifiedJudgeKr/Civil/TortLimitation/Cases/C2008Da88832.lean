@@ -30,12 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "이 사건 소는 그로부터 3년이 지난 후 제기되었으므로" -/
   f2 : ∃ c, w.claimDate = some c ∧ 20061119 < c
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "적어도 위와 같이 수사기관에 이 사건 갈취사실을 밝힌 시점에는 그 불법행위의 손해 및 가해자를 알았다고 보아야 하고" -/
   a1 : ∃ k, w.knewOn k ∧ k ≤ 20031119
+  /-- [s19] 원문: "위 시효소멸에 관한 피고의 항변이 신의성실의 원칙에 반하여 권리남용에 해당한다고 볼 만한 사정이 인정되지 않으므로" -/
+  a2 : ¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d ∧ ¬ w.trustGivenOn d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ NoBarGround w := by
+  refine ⟨?_, ha.a2⟩
   obtain ⟨c, hc, hlt⟩ := hf.f2
   obtain ⟨k, hk, hle⟩ := ha.a1
   exact lapsed_of_short w (short_lapsed_intro w k c hf.f1 hk hc (addYears_lt_of_le hle (by simpa [addYears] using hlt)))
@@ -49,7 +52,7 @@ def model : World :=
     knewOn := fun d => d = 20031119 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, ⟨20070901, rfl, by decide⟩⟩, ⟨⟨20031119, rfl, by decide⟩⟩⟩
+  exact ⟨⟨rfl, ⟨20070901, rfl, by decide⟩⟩, ⟨⟨20031119, rfl, by decide⟩, ⟨id, id, fun _ => ⟨id, id⟩⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 

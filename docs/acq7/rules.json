@@ -15,12 +15,15 @@
    "ShareEvent w",
    "ShareEvent w ∧ w.canExercise",
    "w.valueIncreased ∧ w.ownsLand",
-   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable"
+   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable",
+   "Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid",
+   "Acquired w ∧ ¬ w.stateAcquirer"
   ],
   "notLiable": [
    "¬ Liable w",
    "¬ ByPayment w",
-   "¬ TrustorLiable w"
+   "¬ TrustorLiable w",
+   "¬ TrustorLiable w ∧ ¬ ByPayment w"
   ],
   "undetermined": []
  },
@@ -33,7 +36,10 @@
   "w.valueIncreased ∧ w.ownsLand",
   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable",
   "¬ ByPayment w",
-  "¬ TrustorLiable w"
+  "¬ TrustorLiable w",
+  "Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid",
+  "Acquired w ∧ ¬ w.stateAcquirer",
+  "¬ TrustorLiable w ∧ ¬ ByPayment w"
  ],
  "conclusion_ko": {
   "liable": "다툼이 된 행위로 취득세 납세의무가 성립한다",
@@ -46,7 +52,9 @@
   "contractVoid",
   "nameRecoveryOnly",
   "canExercise",
-  "corpPropertyRescinded"
+  "corpPropertyRescinded",
+  "decedentOwned",
+  "stateAcquirer"
  ],
  "rule_predicates": [
   "Liable",
@@ -221,6 +229,8 @@
  "statutes": [
   "data/statutes/지방세법/법률/제105조/index.tsv",
   "data/statutes/지방세법/법률/제7조/index.tsv",
-  "docs/acq7/versions.md"
+  "docs/acq7/versions.md",
+  "legalize-kr kr/지방세법/법률.md 제105조 제9항 (상속받는 과세물건; 2000-12-29, 2009-12-30 개정본), 제7조 제7항 (2010-12-27, 2015-12-29 개정본)",
+  "legalize-kr kr/부동산실권리자명의등기에관한법률/법률.md 제4조 (명의신탁약정과 그에 따른 물권변동의 무효)"
  ]
 }

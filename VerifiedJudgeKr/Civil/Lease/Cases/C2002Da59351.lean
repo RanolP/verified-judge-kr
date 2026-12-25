@@ -47,9 +47,9 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "통상적인 주의력을 가진 사람이라면 어렵지 않게 위 주민등록상의 '가동 □□□호'가 이 사건 부동산인 등기부상의 '에이동 □□□호'를 의미함을 인식할 수 있다고 봄이 상당하다" -/
   a1 : w.regPublic 19961217
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w ∧ RegNotice w := by
   obtain ⟨x, hx, hle⟩ := hf.f6
-  exact ⟨19961217, x, 19961217, hx, hf.f7, hle, Nat.le_refl _⟩
+  exact ⟨⟨19961217, x, 19961217, hx, hf.f7, hle, Nat.le_refl _⟩, 19961217, hf.f7, ha.a1⟩
 
 #assert_no_extra_axioms holding
 

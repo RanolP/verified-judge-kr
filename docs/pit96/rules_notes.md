@@ -99,3 +99,7 @@
 
 증명에서 `whole` 출처로 `w.transferDate = none`·`w.assessDate = none`을 둘 수 있게 했다(`whole_text_fields`).
 버전 술어가 양도일·결정일의 유무로 갈리기 때문이다. 하급심 문장을 대장에 더하면 이 전제를 다시 확인해야 한다.
+
+## 다툰 점 검토 (2026-12)
+
+`standardGain`·`standardTax`는 처분이 과세한 값이다. 줄이기 전의 값을 넣으면 한도 안으로 줄인 적법 처분에서 `Unlawful`이 나왔다(92누15352).

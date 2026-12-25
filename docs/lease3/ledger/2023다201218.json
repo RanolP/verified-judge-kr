@@ -286,15 +286,14 @@
      "prop": "w.lessorAuthorized"
     }
    ],
-   "goal": "Opposable w",
+   "goal": "Opposable w ∧ w.lessorAuthorized",
    "doctrines_used": [
     "lessor_authority"
    ],
    "status": "proved",
-   "proof": "obtain ⟨x, hx, hxb⟩ := hf.f5\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, 20190405, by simp [refDate, hf.f8, hf.f9], effective_intro w 20190405 x 20180302 hx hf.f6 (by omega) (by decide)⟩",
+   "proof": "obtain ⟨x, hx, hxb⟩ := hf.f5\nexact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20190405, by simp [refDate, hf.f8, hf.f9], effective_intro w 20190405 x 20180302 hx hf.f6 (by omega) (by decide)⟩, ha.a1⟩",
    "model": "lessor := .nonOwner\ndeposit := some 89000000\ndelivered := some 20171013\nregistered := some 20180302\nfixedDate := some 20180302\nrivalDate := some 20190405",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20171013, rfl, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
-   "note": "인도일은 '그 무렵'(바로 앞 문단의 2017. 10. 13. 무렵)으로만 적혀 있어 날짜를 지어내지 않고, 같은 문장이 인도 뒤에 한 것으로 적은 전입신고일(2018. 3. 2.) 이전이라는 한계로만 옮겼다(f5). 모델의 인도일 2017. 10. 13.은 가정을 만족하는 예다. 임대인 소외 1은 계약 당시 등기명의인이 아니었고(f3), 법원은 소외 1에게 적법한 임대권한이 있다고 보았다(a1. s33은 '볼 여지가 있다'고 하고 s34에서 '적법한 임대권한을 가진'이라고 한다). a1은 Opposable w의 증명에 쓰이지 않고(임대권한 없음은 막는 사유 NoTitle이다) 막는 사유가 없다는 쪽의 판단으로 옮겨 둔 것이다. 이 판결의 실제 쟁점(매매계약 해제 전에 대항요건을 갖춘 임차인이 민법 제548조 제1항 단서의 제3자인지; 해제 통지 2018. 3. 9.)은 규칙에 없다. 여기서 증명한 것은 제3조 제1항의 문언 요건(2018. 3. 2.까지 인도·주민등록, 양수인 피고 1의 2019. 4. 5. 소유권이전등기)이다. 소재지(광주시)는 이 쟁점과 무관해 옮기지 않았다.",
+   "note": "인도일은 '그 무렵'(바로 앞 문단의 2017. 10. 13. 무렵)으로만 적혀 있어 날짜를 지어내지 않고, 같은 문장이 인도 뒤에 한 것으로 적은 전입신고일(2018. 3. 2.) 이전이라는 한계로만 옮겼다(f5). 모델의 인도일 2017. 10. 13.은 가정을 만족하는 예다. 임대인 소외 1은 계약 당시 등기명의인이 아니었고(f3), 법원은 소외 1에게 적법한 임대권한이 있다고 보았다(a1. s33은 '볼 여지가 있다'고 하고 s34에서 '적법한 임대권한을 가진'이라고 한다). a1은 Opposable w의 증명에 쓰이지 않고(임대권한 없음은 막는 사유 NoTitle이다) 막는 사유가 없다는 쪽의 판단으로 옮겨 둔 것이다. 이 판결의 실제 쟁점(매매계약 해제 전에 대항요건을 갖춘 임차인이 민법 제548조 제1항 단서의 제3자인지; 해제 통지 2018. 3. 9.)은 규칙에 없다. 여기서 증명한 것은 제3조 제1항의 문언 요건(2018. 3. 2.까지 인도·주민등록, 양수인 피고 1의 2019. 4. 5. 소유권이전등기)이다. 소재지(광주시)는 이 쟁점과 무관해 옮기지 않았다. [다툰 점 검토 2026-12] 분양계약 해제 뒤에도 대항할 수 있는지를 임대권한으로 다퉜으므로 목표에 lessorAuthorized를 더했다. 해제 시점과의 선후(민법 제548조 제1항 단서)는 규칙에 없다.",
    "same_case_doctrine": []
   }
  ]

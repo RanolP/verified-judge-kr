@@ -188,23 +188,24 @@
      "src": "s17",
      "quote": "신한은행으로부터 대출받은 250,000,000원의 채무(이하 ‘이 사건 제1 채무’라 한다) 중 피고가 상속세 과세가액에서 제외한 125,000,000원(망인의 지분 상당액)을 초과하는 부분은 그 채무명의자가 망인이 아닐 뿐만 아니라",
      "prop": "w.item = .bankLoan false"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f2",
+     "name": "a1",
      "src": "s17",
      "quote": "그 대출금의 사용처와 담보로 제공된 부동산의 사용·수익관계 등에 비추어 보더라도 망인의 채무라고 보기 어렵다고 보아",
      "prop": "w.owed = false"
     }
    ],
-   "assessments": [],
    "goal": "¬ Deductible w",
    "doctrines_used": [
     "named_borrower"
    ],
    "status": "proved",
-   "proof": "apply not_deductible_of_not_resident_rule\nsimp [ResidentDeduction, hf.f1, hf.f2]",
+   "proof": "apply not_deductible_of_not_resident_rule\nsimp [ResidentDeduction, hf.f1, ha.a1]",
    "model": "item := .bankLoan false\nowed := false",
-   "note": "s17은 원심 판단을 소개한 뒤 대법원이 '정당하다'고 수긍한 문장이다. f2(owed = false)는 Rules.lean이 값 필드로 둔 '법원이 채무 부담 사실을 인정하지 않았다'를 옮긴 것으로, '망인의 채무라고 보기 어렵다'는 원심 판단(대법원 수긍)에 기댄다. 평가가 섞인 구절이어서 검토자가 판단 전제로 옮길 수 있다. 조문 표기(s8 '법률 제5582호', m2·m3 '제5528호'로 서로 다름)와 거주자 여부는 증명에 쓰지 않았다.",
+   "note": "s17은 원심 판단을 소개한 뒤 대법원이 '정당하다'고 수긍한 문장이다. f2(owed = false)는 Rules.lean이 값 필드로 둔 '법원이 채무 부담 사실을 인정하지 않았다'를 옮긴 것으로, '망인의 채무라고 보기 어렵다'는 원심 판단(대법원 수긍)에 기댄다. 평가가 섞인 구절이어서 검토자가 판단 전제로 옮길 수 있다. 조문 표기(s8 '법률 제5582호', m2·m3 '제5528호'로 서로 다름)와 거주자 여부는 증명에 쓰지 않았다. a1(s17)은 채무자가 누구인지(망인의 채무인지)에 대한 법원의 판단이라 findings에서 옮겼다.",
    "same_case_doctrine": [
     "named_borrower"
    ]

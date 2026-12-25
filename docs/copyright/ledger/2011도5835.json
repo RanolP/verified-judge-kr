@@ -249,24 +249,25 @@
     "src": "s25",
     "quote": "‘사적 이용을 위한 복제’에 해당하지 않는다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s25",
-     "quote": "영리를 목적으로 기업 내부에서 업무상 이용하기 위하여 이루어진 것",
-     "prop": "w.copiedForCorporateBusiness",
-     "note": "[s19]의 복제·제출 사실에 관한 이 법원의 정리."
-    }
-   ],
+   "findings": [],
    "model": "copiedForCorporateBusiness := True",
    "status": "proved",
    "goal": "PrivateCopyInapplicable w",
-   "proof": "exact .corporate hf.f1",
+   "proof": "exact .corporate ha.a1",
    "doctrines_used": [
     "corporate_copy"
    ],
    "same_case_doctrine": [
     "corporate_copy"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s25",
+     "quote": "영리를 목적으로 기업 내부에서 업무상 이용하기 위하여 이루어진 것",
+     "prop": "w.copiedForCorporateBusiness",
+     "note": "복제·제출 사실([s19])에 대한 이 법원의 성격 판단. 이 판단 하나로 결론이 나오므로 판단 조건부."
+    }
    ]
   }
  ]

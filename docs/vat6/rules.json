@@ -46,7 +46,8 @@
   "businessPurpose",
   "unrelatedToBusiness",
   "priceInMainSupply",
-  "propertyValue"
+  "propertyValue",
+  "identityKept"
  ],
  "rule_predicates": [
   "Goods",
@@ -83,7 +84,9 @@
    "text": "사업의 양도는 사업의 동일성을 유지하면서 경영주체만 교체하는 것이다",
    "sources": [
     "97누12778",
-    "2002두8800"
+    "2002두8800",
+    "2006두17895",
+    "97누3224"
    ]
   },
   "consignment_no_transfer": {
@@ -96,7 +99,9 @@
   "cause_before_closure": {
    "text": "공급의 원인인 계약 등이 폐업 전에 성립했으면 인도가 폐업 뒤여도 폐업 전 공급이다",
    "sources": [
-    "2005두10453"
+    "2005두10453",
+    "95누12132",
+    "91누6221"
    ]
   },
   "dealer_not_transfer": {

@@ -113,12 +113,20 @@
      "prop": "w.excluded = some [.stock]"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "사업의 동일성이 유지되면서 경영주체만이 승계된 경우에 해당",
+     "prop": "w.identityKept"
+    }
+   ],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 재고자산 일부를 뺀 현물출자가 사업의 양도인지다. 재고 제외는 규칙의 생략 가능 항목이 아니고, 법원은 8%에 불과해 동일성 유지에 지장이 없다고 평가했다. 그 평가를 일반화할 조문·법리가 없다.",
-   "model": "object := some .building\ncause := some .inKind\ntransfereeSameBusiness := some true\nexcluded := some [.stock]",
-   "same_case_doctrine": []
+   "unproved_kind": "no_facts",
+   "unproved_reason": "동일성 유지(`identityKept`, 다툼이 된 요건이라 순환 표시)를 받아도 거래일이 남는다. 빠진 사실: 현물출자한 날(단서 요건이 날짜에 걸려 있다). 1999. 1. 1. 전이면 단서 요건이 없지만 판결문은 날짜를 말하지 않고, 선고일에서 미루어 넣지 않는다.",
+   "model": "object := some .building\ncause := some .inKind\ntransfereeSameBusiness := some true\nexcluded := some [.stock]\nidentityKept := True",
+   "same_case_doctrine": [],
+   "consistent_proof": "constructor <;> (try constructor) <;> simp [model, World.base]"
   }
  ]
 }

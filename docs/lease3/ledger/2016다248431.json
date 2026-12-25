@@ -239,17 +239,25 @@
      "prop": "w.demandCutoff = some 20131211"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 임차인이 대항력(과 선순위 우선변제권)을 가지고 있었다고 보면서도(s24), 매각물건명세서의 공시를 신뢰하고 매수한 경매 매수인에게 무상거주확인서 때문에 배당받지 못했다는 사정을 들어 대항력을 주장하는 것이 신의칙에 위반된다는 이유로 권리 주장을 막았다(s26). 신의칙·금반언은 규칙(OppDefeated의 사유)에 없다. 인정사실에 규칙을 적용하면 본문 요건(1순위 근저당권 등기일 2012. 6. 1. 전의 대항력)은 충족되고, 그 부분만 부분 증명했다.",
-   "partial": {
-    "goal": "LeaseCovered w ∧ EffectiveBefore w 20120601",
-    "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, effective_intro w 20120601 20080808 20080808 hf.f4 hf.f5 (by decide) (by decide)⟩"
-   },
-   "model": "deposit := some 240000000\ndelivered := some 20080808\nregistered := some 20080808\nfixedDate := some 20080808\nrival := .auctionBuyer\nrivalDate := some 20140508\nseniorDate := some 20120601\ndemandCutoff := some 20131211",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s25",
+     "quote": "원고들은 이를 신뢰하고 피고 1의 임차보증금 전액이 매각대금에서 배당되어 임차보증금반환채무를 인수하지 않을 것을 전제로 하여 매수가격을 436,670,000원으로 정하여 신고한 것으로 봄이 상당하다",
+     "prop": "w.buyerReliedOnDemand"
+    }
+   ],
+   "doctrines_used": [
+    "demand_estoppel"
+   ],
+   "status": "proved",
+   "model": "deposit := some 240000000\ndelivered := some 20080808\nregistered := some 20080808\nfixedDate := some 20080808\nrival := .auctionBuyer\nrivalDate := some 20140508\nseniorDate := some 20120601\ndemandCutoff := some 20131211\nbuyerReliedOnDemand := True",
+   "same_case_doctrine": [
+    "demand_estoppel"
+   ],
+   "goal": "OppDefeated w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, ha.a1⟩)))",
+   "note": " [다툰 점 검토 2026-12] 판결이 적용한 금반언 법리를 규칙 DemandEstoppel로 옮겼다."
   }
  ]
 }

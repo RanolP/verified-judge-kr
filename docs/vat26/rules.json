@@ -30,7 +30,10 @@
    "¬ PublicOrgExempt w",
    "¬ FoodExempt w",
    "¬ QualifiedTechBusiness w",
-   "¬ DonatedImportExempt w"
+   "¬ DonatedImportExempt w",
+   "¬ FoodExempt w ∧ ¬ Incidental w",
+   "¬ QualifiedTechBusiness w ∧ ¬ IndividualTechService w",
+   "¬ AgentBodyExempt w"
   ],
   "undetermined": []
  },
@@ -54,7 +57,10 @@
   "¬ PublicOrgExempt w",
   "¬ FoodExempt w",
   "¬ QualifiedTechBusiness w",
-  "¬ DonatedImportExempt w"
+  "¬ DonatedImportExempt w",
+  "¬ FoodExempt w ∧ ¬ Incidental w",
+  "¬ QualifiedTechBusiness w ∧ ¬ IndividualTechService w",
+  "¬ AgentBodyExempt w"
  ],
  "conclusion_ko": {
   "exempt": "면세 대상이다",

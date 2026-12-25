@@ -30,21 +30,28 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "그 소유권이전등기절차를 이행하지 아니하였다" -/
   f1 : w.performed = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ OldDecedentRoute w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "법령상 또는 행정상의 정당한 사유로 인하여 그 출연의 이행이 지연되었다고도 볼 수 없어" -/
+  a1 : ¬ w.delayForLegalReason
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OldDecedentRoute w := by
   intro h
-  have := h.2.2.1
-  rw [hf.f1] at this
-  cases this
+  rcases h.2.2.1 with hp | hd
+  · rw [hf.f1] at hp
+    cases hp
+  · exact ha.a1 hd
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    performed := some false }
+    performed := some false
+    delayForLegalReason := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

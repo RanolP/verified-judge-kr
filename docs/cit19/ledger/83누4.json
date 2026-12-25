@@ -166,15 +166,23 @@
      "prop": "w.purposeBusinessCost = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s17",
+     "quote": "광고선전비 내지 영업비용에 해당하지 않는다고 판단한 조치는 정당하고",
+     "prop": "¬ w.revenueBusinessCost",
+     "note": "다툰 예외(상고이유 제2점)의 판단. 이 요건 판단 하나가 사실상 결론이다. 사람이 정할 것"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s17",
     "quote": "원심이 이를 원고의 수익사업인 고전과 양서의 출판·판매를 위하여 도서의 구매충동을 유발시키고자 사용된 광고선전비 내지 영업비용에 해당하지 않는다고 판단한 조치는 정당하고"
    },
    "goal": "NotDeductible w",
-   "proof": "exact .purposeCost hf.f1\n",
-   "model": "purposeBusinessCost := true",
+   "proof": "exact .purposeCost hf.f1 ha.a1\n",
+   "model": "purposeBusinessCost := true\nrevenueBusinessCost := False",
    "same_case_doctrine": []
   }
  ]

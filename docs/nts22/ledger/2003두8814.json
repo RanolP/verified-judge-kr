@@ -232,16 +232,30 @@
      "src": "s14",
      "quote": "같은 해 9. 15.의 회사정리계획 인가결정",
      "prop": "w.planApprovedOn = some 19990915"
+    },
+    {
+     "name": "f6",
+     "src": "s21",
+     "quote": "실권 소멸되었다고 주장하는 것이 신의성실의 원칙에 반한다고 할 수는 없다",
+     "prop": "w.goodFaithRaised = some true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s21",
+     "quote": "실권 소멸되었다고 주장하는 것이 신의성실의 원칙에 반한다고 할 수는 없다",
+     "prop": "¬ w.extinctionPleaBarred",
+     "note": "원심 판단. 대법원이 s22에서 수긍했다."
+    }
+   ],
    "status": "proved",
    "goal": "ClaimExtinguished w",
-   "proof": "exact ⟨PrePetitionClaim.withheld 19971231 19980218 hf.f1 hf.f2 hf.f3 (by decide) (by decide),\n  hf.f4, Or.inl ⟨19990915, hf.f5⟩⟩",
+   "proof": "exact ⟨PrePetitionClaim.withheld 19971231 19980218 hf.f1 hf.f2 hf.f3 (by decide) (by decide),\n  hf.f4, Or.inl ⟨19990915, hf.f5⟩, fun _ => ha.a1⟩",
    "doctrines_used": [
     "prepetition"
    ],
-   "model": "tax := some .withholding\npaidBy := some 19971231\nreorgStartedOn := some 19980218\nclaimReported := some false\nplanApprovedOn := some 19990915",
+   "model": "tax := some .withholding\npaidBy := some 19971231\nreorgStartedOn := some 19980218\nclaimReported := some false\nplanApprovedOn := some 19990915\ngoodFaithRaised := some true",
    "same_case_doctrine": [
     "prepetition"
    ]

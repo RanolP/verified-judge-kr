@@ -127,25 +127,26 @@
      "quote": "피고가 비상장법인인 오덱 주식회사가 조특법 제4조 및 제9조에 따라 설정하였다가 균등하게 환입한 이 사건 준비금의 환입액을 가산하여 위 회사 주식의 1주당 순손익가치를 산정한 다음, 그에 기초하여 계산한 위 회사 주식의 1주당 가액을 기준으로",
      "prop": "w.method = .supplementary",
      "note": "1주당 순손익가치에 기초한 1주당 가액은 법 제63조 제1항 제1호 (다)목, 시행령 제54조의 보충적 평가방법이다(s9, s14의 '비상장주식의 보충적 평가방법'). 과세관청의 처분 내용으로서 원심이 인정했고 대법원이 그대로 받아들였다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s13",
-     "quote": "조특법 제4조 및 제9조의 준비금 환입액을 각 사업연도 소득에 가산하여 1주당 순손익가치 산정의 기초가 되는 ‘순손익액’을 산정하는 것은 허용되지 않는다",
-     "prop": "¬ w.suppApplied",
-     "note": "피고가 준비금 환입액을 가산해 순손익가치를 산정했다는 사실(s14)에 대한 이 법원의 판단이다. 시행령 제56조 제3항의 산식은 규칙으로 옮겨져 있지 않아 판단 전제로 받았다."
+     "name": "f4",
+     "src": "s14",
+     "quote": "조특법 제4조 및 제9조에 따라 설정하였다가 균등하게 환입한 이 사건 준비금의 환입액을 가산하여 위 회사 주식의 1주당 순손익가치를 산정한",
+     "prop": "w.reserveAddedBack = true"
     }
    ],
-   "goal": "¬ Lawful w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "Misapplied w",
+   "doctrines_used": [
+    "reserve_not_income"
+   ],
    "status": "proved",
-   "proof": "exact not_lawful_supp_of_misapplied hf.f3 ha.a1",
-   "model": "act := some .ietga\nasset := .unlistedShare\nmethod := .supplementary",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro h\nexact h",
+   "proof": "exact ⟨hf.f3, Or.inl ⟨hf.f2, hf.f4⟩⟩",
+   "model": "act := some .ietga\nasset := .unlistedShare\nmethod := .supplementary\nreserveAddedBack := true",
    "note": "법인세 부당행위계산(저가양도) 사건이다. 평가기준일(양도일)은 판결문에 없다. 준비금 환입액을 순손익액에 가산했다는 사실 자체는 어휘에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "reserve_not_income"
+   ]
   }
  ]
 }

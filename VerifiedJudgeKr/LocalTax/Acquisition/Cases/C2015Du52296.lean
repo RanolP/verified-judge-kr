@@ -30,8 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고를 비롯한 상속인들이 이 사건 토지의 소유권을 상속하였다" -/
   f2 : w.cause = .inheritance
 
-theorem holding (w : World) (hf : Findings w) : Acquired w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "소외인이 이 사건 토지의 완전한 소유권을 취득하였고" -/
+  a1 : w.decedentOwned
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Acquired w := by
+  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : Acquired w := by
 def model : World :=
   { World.base with
     subject := .property
-    cause := .inheritance }
+    cause := .inheritance
+    decedentOwned := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -55,22 +61,34 @@ namespace I3
 
 법원의 결론: 성립하지 않는다
 [s20] 원문: "명의수탁자의 취득세 납세의무에 관한 법리를 오해한 잘못이 없다"
-
-**미증명** (rule_gap): 다툼은 부동산실명법상 무효인 명의수탁 보존등기를 가진 피상속인의 상속인이 건물을 취득하는지이다. 명의신탁 등기의 무효와 상속의 관계를 정한 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "위 유치원 건물" -/
   f1 : w.subject = .property
+  /-- [s19] 원문: "원고가 소외인의 상속인" -/
+  f2 : w.cause = .inheritance
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s19] 원문: "위 유치원 건물의 소유권자인 ○○○교회가 소외인에게 위 유치원 건물에 관한 소유권보존등기 명의를 신탁하였다" -/
+  a1 : ¬ w.decedentOwned
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w := by
+  intro h
+  simp [Liable, hf.f1, PropertyLiable, Acquired, hf.f2, ha.a1] at h
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    subject := .property }
+    subject := .property
+    cause := .inheritance }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

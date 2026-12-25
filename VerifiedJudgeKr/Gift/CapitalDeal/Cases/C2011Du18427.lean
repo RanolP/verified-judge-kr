@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: per_company
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "분할합병(이하 ‘이 사건 분할합병’이라 한다)한 사실" -/
   f1 : w.basis = some .merger
@@ -33,10 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.mergerItem = some 2
   /-- [s13] 원문: "소외 3 회사의 대주주로서 226,417,737원 상당의 합병 평가차익" -/
   f3 : w.mergerGain = some 226417737
+  /-- [s9] 원문: "2003. 12. 30.경" -/
+  f4 : w.giftDate = some 20031230
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
-  exact absurd (h.mergerThreshold hf.f1 hf.f2 _ hf.f3) (by decide)
+  exact absurd (h.mergerThreshold hf.f1 hf.f2 _ hf.f4 (by decide) _ hf.f3) (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
   { World.base with
     basis := some .merger
     mergerItem := some 2
-    mergerGain := some 226417737 }
+    mergerGain := some 226417737
+    giftDate := some 20031230 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

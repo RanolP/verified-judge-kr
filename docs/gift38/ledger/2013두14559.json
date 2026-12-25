@@ -166,7 +166,7 @@
    ],
    "status": "proved",
    "goal": "ListingNewShare w",
-   "proof": "exact ⟨hf.f1, Or.inl hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide⟩",
+   "proof": "exact ⟨hf.f1, Or.inl hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩",
    "model": "basis := some .listing\nshareOrigin := some .newOnAcquired\nacquireDate := some 20041208\nlistDate := some 20080125\nrelated := True",
    "note": "파기 범위는 가산세 부분이다. 쟁점은 유상신주 상장차익의 과세대상 여부다.",
    "same_case_doctrine": [

@@ -88,6 +88,8 @@ inductive Undo
   /-- 채무불이행 등을 이유로 한 해제. -/
   | rescission
   | agreedRescission
+  /-- 가장행위라는 다툼이 있는 합의해제. -/
+  | disputedRescission
   /-- 환매 약정에 따른 새 매매. -/
   | repurchase
   /-- 나중에 다시 분양받기로 한 약정. -/
@@ -110,6 +112,8 @@ structure World where
   /-- 경매된 물건이 납세의무자의 소유였음(물상보증·상속 포함). -/
   taxpayerOwned : Bool
   asset : Option Asset
+  /-- 매수인 지위의 대상이 완성될 건물(과 부수 토지)을 취득할 권리임. -/
+  unbuiltBuildingRight : Bool
   form : Option Form
   recipient : Option Recipient
   /-- 수증자가 증여자의 채무를 인수하기로 함(면책적·중첩적 인수 모두). -/
@@ -140,19 +144,24 @@ structure World where
   nameRecoveryOnly : Prop
   /-- 평가: 화해의 기초 법률관계에 비추어 무상이다. -/
   substantivelyGratuitous : Prop
+  /-- 평가: 다툼이 있는 합의해제가 가장행위다. -/
+  shamRescission : Prop
 
 /-! ## 법령 규칙 -/
 
 /-- 양도소득세 과세대상 자산.
 토지·건물은 구 소득세법 제23조 제1항 제1호(현행 제94조).
 부동산을 취득할 수 있는 권리는 1978. 12. 30. 개정 시행령 제44조 제4항 제2호가 1979년부터 과세대상으로 했다.
+그중 완성될 건물을 취득할 권리는 1978. 4. 24. 개정 시행령(대통령령 제8960호) 제44조 제4항과 부칙 ③이 그날부터
+과세대상으로 했다.
 점포임차인 지위는 시행령 제44조의2(대통령령 제10120호, 1981. 1. 1. 이후 양도분부터).
 과세대상 주식: 비상장주식은 1991. 1. 1.부터(법률 제4281호), 상장법인 대주주의 주식은 1999. 1. 1.부터
 (법률 제5580호). 두 가지를 한 자산으로 두었으므로 1999년 이후만 담는다. 1980년 영의 특정주식은 담지 않았다. -/
 def InScope (w : World) : Prop :=
   match w.asset with
   | some .realEstate => True
-  | some .buyerPosition => w.paidNearlyAll ∨ ∃ d, w.date = some d ∧ 19790101 ≤ d
+  | some .buyerPosition => w.paidNearlyAll ∨
+      ∃ d, w.date = some d ∧ (19790101 ≤ d ∨ (w.unbuiltBuildingRight = true ∧ 19780424 ≤ d))
   | some .storeTenancy => ∃ d, w.date = some d ∧ 19810101 ≤ d
   | some .taxableShare => ∃ d, w.date = some d ∧ 19990101 ≤ d
   | none => False
@@ -194,8 +203,11 @@ def Onerous (w : World) : Prop :=
 /-- 양도의 적극 요건. -/
 def TransferMet (w : World) : Prop := InScope w ∧ Onerous w
 
-/-- [법리] 해제는 계약의 효력을 소급해 없앤다. 환매, 나중의 약정·화해는 해제가 아니다. -/
-def Undone (w : World) : Prop := w.undo = .rescission ∨ w.undo = .agreedRescission
+/-- [법리] 해제는 계약의 효력을 소급해 없앤다. 환매, 나중의 약정·화해는 해제가 아니다.
+가장행위인 합의해제는 통정허위표시라서 효력이 없으므로, 다툼이 있으면 가장행위가 아니어야 한다. -/
+def Undone (w : World) : Prop :=
+  w.undo = .rescission ∨ w.undo = .agreedRescission ∨
+    (w.undo = .disputedRescission ∧ ¬ w.shamRescission)
 
 /-- [법리] 무효인 계약에 따른 이전은 양도가 아니다. 다만 허가 잠탈 목적 거래에서 등기가 남고 대금을
 보유하면 과세한다(대법원 2011. 7. 21. 전원합의체). -/
@@ -219,6 +231,7 @@ def World.base : World where
   date := Option.none
   taxpayerOwned := false
   asset := Option.none
+  unbuiltBuildingRight := false
   form := Option.none
   recipient := Option.none
   debtAssumed := false
@@ -236,5 +249,6 @@ def World.base : World where
   permitEvasion := False
   nameRecoveryOnly := False
   substantivelyGratuitous := False
+  shamRescission := False
 
 end VJK.PIT.Transfer

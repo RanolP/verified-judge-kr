@@ -317,7 +317,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "빠진 사실: 이 사건 부과처분의 어느 항목이 통고처분의 범칙행위와 동일성이 없는지(sameAccusedAct의 부정). s12의 부과 사유에는 유가증권 손상차손이 있고 s14의 통고 사유에는 그것이 열거되지 않았으나 '행위 등'이라 적었고, 법원은 비동일 부분을 특정하지 않은 채 파기환송했다.",
+   "unproved_reason": "빠진 사실: 이 사건 부과처분의 어느 항목이 통고처분의 범칙행위와 동일성이 없는지(sameAccusedAct의 부정). 1심 b18의 특정(일반과소신고가산세 부분)은 원고 주장이고, 하급심의 판단은 파기되어 비동일 부분을 인정한 문장이 없다.",
    "model": "auditStart := some 20160421\nlaterFormalAudit := true\ndispDate := some 20161004\nreviewStage := some .beforeClaimDeadline\ndispTax := .corp\nwaitRaised := some [.criminal]\ndispPeriods := [2011, 2012, 2013, 2014, 2015]\naccusedScope := [(.corp, 2011), (.corp, 2012), (.corp, 2013), (.corp, 2014), (.corp, 2015)]",
    "conclusion": {
     "src": "s22",

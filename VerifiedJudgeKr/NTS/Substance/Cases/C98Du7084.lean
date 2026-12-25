@@ -25,21 +25,28 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: trustee_return
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "명의신탁하여" -/
   f1 : w.nameAgreement
-  /-- [s8] 원문: "원고의 동의 없이" -/
+  /-- [s9] 원문: "임의로 처분한 불법행위" -/
   f2 : w.disposedWithoutConsent
   /-- [s9] 원문: "채권가압류, 손해배상청구소송 및 강제집행 등 강제적인 방법" -/
-  f3 : w.recoveredByLitigationLater
+  f3 : w.recoveredByLitigation = true
   /-- [s8] 원문: "1991. 10. 30." -/
   f4 : w.date = some 19911030
   /-- [s10] 원문: "원고가 그 양도소득세의 납세의무자라고 판단한 원심" -/
   f5 : w.taxed = some .behind
+  /-- [s8] 원문: "1994. 1. 18. 강제경매절차상 허위 채권자들에게 배당된 1,706,836,500원을 출급" -/
+  f6 : w.recoveryDate = some 19940118
 
-theorem holding (w : World) (hf : Findings w) : TrusterNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "경락대금 완납일로부터 2년 이상이 경과한 뒤에야 그 일부를 수령하게 된" -/
+  a1 : w.recoveryTookLong
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TrusterNotTransferor w := by
+  exact ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,12 +55,14 @@ def model : World :=
   { World.base with
     nameAgreement := True,
     disposedWithoutConsent := True,
-    recoveredByLitigationLater := True,
+    recoveredByLitigation := true,
+    recoveryTookLong := True,
     date := some 19911030,
-    taxed := some .behind }
+    taxed := some .behind,
+    recoveryDate := some 19940118 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

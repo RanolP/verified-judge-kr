@@ -57,6 +57,8 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s93] 원문: "원심의 이러한 판단은 옳은 것으로 수긍이 가고"
+
+**미증명** (no_facts): 반소 제기일과 ④ 출국금지 불법행위의 날짜를 말하는 문장이 없어 ¬ LongLapsed w를 끌어낼 수 없다. s92의 '④의 불법행위 중 이 사건 반소제기시로부터 역산하여 5년이 되는 시점 이후에 속하는 부분'은 결론(시효 미완성 부분)을 그대로 적은 범위 구절이어서 전제로 받지 않는다. 5년 기간이 적용된다는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -64,26 +66,19 @@ structure Findings (w : World) : Prop where
   /-- [s75] 원문: "원고 산하의 안기부 소속 직원들이" -/
   f1 : w.debtor = .state
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s92] 원문: "위 ④의 불법행위 중 이 사건 반소제기시로부터 역산하여 5년이 되는 시점 이후에 속하는 부분에 관한 손해배상청구권" -/
-  a1 : ∀ c t, w.claimDate = some c → w.tortOn t → c ≤ addYears t 5
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : longYears w = 5 := by
+  exact longYears_of_public_debtor w (by simp [hf.f1])
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLapsed w := by
-  intro ⟨c, hc, _, t, ht, hlt⟩
-  have h5 : longYears w = 5 := longYears_of_public_debtor w (by simp [hf.f1])
-  rw [h5] at hlt
-  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (ha.a1 c t hc ht))
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     debtor := .state }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

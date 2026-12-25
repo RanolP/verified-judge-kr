@@ -38,12 +38,20 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "그곳에서 세대 전원이 2년 이상 거주하다가" -/
   f6 : ∃ r, w.resMonths = some r ∧ 24 ≤ r
   /-- [s12] 원문: "2005. 11. 29. 사망하였고, 소외인으로부터 위 입주자로 선정된 지위를 상속한 원고" -/
-  f7 : ∃ ap, w.others = [{ kind := .memberRight, how := .inherited, acquired := some 20051129, approval := ap }]
+  f7 : ∃ k ap, w.others = [{ kind := k, how := .inherited, acquired := some 20051129, approval := ap }]
   /-- [s11] 원문: "2003. 6. 30. 재건축사업계획승인을 받았으며, 그 무렵 소외인은 장차 건설될 서울 양천구 신월동 (이하 2 생략)(이하 ‘이 사건 재건축아파트’라고 한다)의 입주자로 선정되어" -/
   f8 : ∀ o, o ∈ w.others → o.approval = some 20030630
 
-theorem holding (w : World) (hf : Findings w) : OneHouse w := by
-  obtain ⟨ap, hl⟩ := hf.f7
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s16] 원문: "그 이전에는 단지 이 사건 재건축아파트를 분양받을 권리, 즉 부동산을 취득할 수 있는 권리를 보유하고 있었을 뿐이므로" -/
+  a1 : ∀ o, o ∈ w.others → o.kind = .memberRight
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OneHouse w := by
+  obtain ⟨k, ap, hl⟩ := hf.f7
+  have hk := ha.a1 { kind := k, how := .inherited, acquired := some 20051129, approval := ap } (by simp [hl])
+  simp at hk
+  subst hk
   have hap := hf.f8 { kind := .memberRight, how := .inherited, acquired := some 20051129, approval := ap } (by simp [hl])
   simp at hap
   subst hap
@@ -69,8 +77,8 @@ def model : World :=
     resMonths := some 24
     others := [{ kind := .memberRight, how := .inherited, acquired := some 20051129, approval := some 20030630 }] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
