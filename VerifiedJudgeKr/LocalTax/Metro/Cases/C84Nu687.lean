@@ -64,7 +64,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := 
   simp only [Heavy, hf.f4]
   refine ⟨?_, ?_, ?_⟩
   · simp only [TriggerMet, hf.f6]
-    exact ⟨⟨.seoul, hf.f8, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19820225, ht, by decide⟩))⟩, by simp [MovedHqWithinMetro, hf.f13]⟩
+    exact ⟨⟨.seoul, hf.f8, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19820225, ht, by decide⟩))⟩, by simp [MovedHqNotBranch, hf.f13]⟩
   · exact ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩
   · exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820225, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820225, ht, by decide⟩⟩, ⟨19780723, 19820218, hf.f7, hf.f11, by decide, by decide⟩, ha.a2⟩)))
 

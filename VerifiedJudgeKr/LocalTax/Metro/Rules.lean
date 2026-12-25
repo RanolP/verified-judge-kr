@@ -295,19 +295,33 @@ def DeemedSeoulEntry (w : World) : Prop :=
 [법리] 전입은 당해 대도시 밖에서 당해 대도시 안으로 옮기는 것이다(구 시행령 제102조 제4항. 84누238, 85누1).
 [법리] 과밀억제권역 안 도시 사이의 이전은 원칙적으로 전입이 아니다(2001두10974).
 옮겨 오기 전의 곳이 그때 대도시가 아니었으면(예: 1979. 1. 1. 전의 서울 밖 수도권) 대도시 밖에서의 전입이다.
-서울에서 부산·대구로의 본점 전입을 뺀 규정(대통령령 제11751호~제14753호, 1985. 8. 26.~1995. 8. 20.)은
-조문을 확인하지 못해, 그 기간의 그 경로는 평가 술어 `seoulExitEntry`가 있어야만 전입으로 끌어낸다
-(없다고 해서 전입이 아니라고 끌어낼 수도 없다). -/
+서울에서 부산·대구로의 본점 전입은 대통령령 제11751호~제14753호(1985. 8. 26.~1995. 8. 20.)에서 빠진다
+(구 시행령 제102조 제4항 괄호. 제13190호, 1991. 1. 1.부터는 서울에서 설립 후 2년이 지난 법인만 빠진다). 전입 갈래는 그 기간의 그 경로를 평가 술어 `seoulExitEntry`가 있어야만
+전입으로 끌어낸다. -/
 def RouteOk (w : World) : Prop :=
   ∃ f p, w.fromPlace = some f ∧ w.eventPlace = some p ∧ InMetro w p ∧
     (((¬ InMetro w f ∨ f.area ≠ p.area) ∧
         (f ≠ .seoul ∨ p = .seoul ∨ Off w 11751 19850826 ∨ w.seoulExitEntry)) ∨
      (f = .capital ∧ p = .seoul ∧ (NewRegime w ∨ On w 9702 19800101)))
 
-/-- 지점으로 본 곳이 같은 대도시 안에서 옮겨 온 본점이다. 대도시 밖에서 온 본점은 여기에 들지 않는다. -/
-def MovedHqWithinMetro (w : World) : Prop :=
+/-- 옮겨 온 본점의 종전 위치 `f`와 새 위치 `p`가 같은 대도시다. 대도시 밖에서 온 것은 여기에 들지 않는다.
+서울 밖 수도권에서 서울로 옮긴 것은 대통령령 제9702호(1980. 1. 1.)부터 대도시 내로의 전입으로 보므로
+(구 시행령 제102조 제2항 괄호, 법 제13조 제2항 제1호) 같은 대도시 안 이전이 아니다. -/
+def SameMetroMove (w : World) (f p : Place) : Prop :=
+  InMetro w f ∧ f.area = p.area ∧ ¬ (f = .capital ∧ p = .seoul ∧ (NewRegime w ∨ On w 9702 19800101))
+
+/-- 대통령령 제11751호(1985. 8. 26.)~제14753호 시행 전(1995. 8. 20.)에 본점이 다른 대도시에서 옮겨 왔다.
+이 기간의 옮겨 온 본점은 지점 설치로 중과를 세우지 않는다. 본점은 지점이 아니므로, 그 이전이 중과되는지는
+전입 갈래(구 시행령 제102조 제4항)의 문제다. 제4항 괄호가 전입에서 빼는 것은 서울에서 부산·대구로 옮긴
+경우뿐이다(제13190호, 1991. 1. 1.부터는 서울에서 설립 후 2년이 지난 법인). -/
+def OtherMetroMove (w : World) (f p : Place) : Prop :=
+  InMetro w f ∧ f.area ≠ p.area ∧ On w 11751 19850826 ∧ Off w 14753 19950821
+
+/-- 지점으로 본 곳이 옮겨 온 본점이고, 그 이전이 지점 설치로 세울 수 없는 것이다:
+같은 대도시 안 이전이거나, 1985. 8. 26.~1995. 8. 20.에 다른 대도시에서 옮겨 온 것이다. -/
+def MovedHqNotBranch (w : World) : Prop :=
   w.branchIsMovedHq = some true ∧
-    ∃ f p, w.fromPlace = some f ∧ w.eventPlace = some p ∧ InMetro w f ∧ f.area = p.area
+    ∃ f p, w.fromPlace = some f ∧ w.eventPlace = some p ∧ (SameMetroMove w f p ∨ OtherMetroMove w f p)
 
 /-- 처분이 계기로 본 일이 법 제138조 제1항 제3호(제13조 제2항 제1호)의 설립·설치·전입이다. -/
 def TriggerMet (w : World) : Prop :=
@@ -318,7 +332,7 @@ def TriggerMet (w : World) : Prop :=
   | .takeover => DormantOn w ∧ (∃ g, w.dormantGround = some g) ∧ ∃ p, w.eventPlace = some p ∧ InMetro w p
   /- [법리] 지점·분사무소는 본점 이외에 따로 설치한 사업소다(84누687). 같은 대도시에 본점을 둔 법인이 지점설치등기를
   했어도 사실상 본점을 그곳으로 옮긴 것이면 지점 설치가 아니다(89누7207, 98두11786). -/
-  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ ¬ MovedHqWithinMetro w
+  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ ¬ MovedHqNotBranch w
   /- [법리] 실질적인 본점 전입도 전입이다(2006두2503). -/
   | .relocation => RouteOk w ∧ (w.moved = some true ∨ w.deFactoMove)
 
@@ -618,5 +632,93 @@ def World.base : World where
   fromMerger := False
   hqOfficeUse := False
   factoryNew := False
+
+/-! ## 옮겨 온 본점의 경계 확인 -/
+
+/-- 사업장 요건을 갖춘 "지점 설치" 처분이고, 지점으로 본 곳이 `f`에서 `p`로 옮겨 온 본점이다. -/
+def World.movedHqModel (f p : Place) (d : Date) : World :=
+  { World.base with
+    eventKind := .branch, regDate := some d, acqDate := some d, eventDate := some d,
+    eventPlace := some p, propPlace := some p, fromPlace := some f, branchIsMovedHq := some true,
+    branchSubstance := True, branchRegistered := some true, related := True }
+
+-- 수도권 → 서울: 시행 전날은 같은 대도시 안 이전, 시행일부터는 전입이라 요건이 선다.
+example : ¬ TriggerMet (World.movedHqModel .capital .seoul 19791231) := by
+  intro h
+  refine h.2.2 ⟨rfl, .capital, .seoul, rfl, rfl, Or.inl ⟨?_, rfl, ?_⟩⟩
+  · exact Or.inr ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19791231, rfl, by decide⟩⟩
+  · rintro ⟨_, _, h | ⟨_, h | ⟨_, h, _⟩⟩⟩
+    · simp [NewRegime, World.movedHqModel, World.base] at h
+    · rcases h with ⟨t, ht, hle⟩
+      cases ht
+      exact absurd hle (by decide)
+    · cases h
+
+example : TriggerMet (World.movedHqModel .capital .seoul 19800101) := by
+  have on : On (World.movedHqModel .capital .seoul 19800101) 9702 19800101 :=
+    ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19800101, rfl, by decide⟩⟩
+  refine ⟨⟨.seoul, rfl, trivial⟩, ⟨trivial, Or.inl rfl⟩, ?_⟩
+  rintro ⟨_, f, p, hf, hp, h | h⟩
+  · cases hf
+    cases hp
+    exact h.2.2 ⟨rfl, rfl, Or.inr on⟩
+  · cases hf
+    cases hp
+    exact absurd h.2.1 (by decide)
+
+-- 다른 대도시에서 옮겨 온 본점: 제11751호 시행 전날에는 지점 설치 요건이 서고, 시행일부터 서지 않는다.
+example : TriggerMet (World.movedHqModel .seoul .busan 19850825) := by
+  have hb : InMetro (World.movedHqModel .seoul .busan 19850825) .busan :=
+    ⟨fun h => by simp [NewRegime, World.movedHqModel, World.base] at h, Or.inr ⟨19850825, rfl, by decide⟩⟩
+  refine ⟨⟨.busan, rfl, hb⟩, ⟨trivial, Or.inl rfl⟩, ?_⟩
+  rintro ⟨_, f, p, hf, hp, h | h⟩
+  · cases hf
+    cases hp
+    exact absurd h.2.1 (by decide)
+  · rcases h.2.2.1 with ⟨_, ⟨t, ht, hle⟩ | ⟨_, h, _⟩⟩
+    · cases ht
+      exact absurd hle (by decide)
+    · cases h
+
+example : ¬ TriggerMet (World.movedHqModel .seoul .busan 19850826) := by
+  intro h
+  exact h.2.2 ⟨rfl, .seoul, .busan, rfl, rfl, Or.inr ⟨trivial, by decide,
+    ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19850826, rfl, by decide⟩⟩,
+    Or.inr ⟨19850826, rfl, by decide⟩⟩⟩
+
+example : ¬ Heavy (World.movedHqModel .seoul .busan 19860701) := by
+  intro h
+  exact h.1.2.2 ⟨rfl, .seoul, .busan, rfl, rfl, Or.inr ⟨trivial, by decide,
+    ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19860701, rfl, by decide⟩⟩,
+    Or.inr ⟨19860701, rfl, by decide⟩⟩⟩
+
+-- 서울이 아닌 곳에서 나간 경로도 같다(부산 → 서울, 대구 → 부산).
+example : ¬ TriggerMet (World.movedHqModel .daegu .busan 19900101) := by
+  intro h
+  refine h.2.2 ⟨rfl, .daegu, .busan, rfl, rfl, Or.inr ⟨?_, by decide,
+    ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19900101, rfl, by decide⟩⟩,
+    Or.inr ⟨19900101, rfl, by decide⟩⟩⟩
+  exact ⟨fun h => by simp [NewRegime, World.movedHqModel, World.base] at h, Or.inr ⟨19900101, rfl, by decide⟩⟩
+
+-- 끝: 마지막 날에는 서지 않고, 제14753호 시행일(부산이 대도시에서 빠진다)에는 선다.
+example : ¬ TriggerMet (World.movedHqModel .busan .seoul 19950820) := by
+  intro h
+  refine h.2.2 ⟨rfl, .busan, .seoul, rfl, rfl, Or.inr ⟨?_, by decide,
+    ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19950820, rfl, by decide⟩⟩,
+    Or.inr ⟨19950820, rfl, by decide⟩⟩⟩
+  exact ⟨fun h => by simp [NewRegime, World.movedHqModel, World.base] at h, Or.inr ⟨19950820, rfl, by decide⟩⟩
+
+example : TriggerMet (World.movedHqModel .busan .seoul 19950821) := by
+  refine ⟨⟨.seoul, rfl, trivial⟩, ⟨trivial, Or.inl rfl⟩, ?_⟩
+  rintro ⟨_, f, p, hf, hp, h | h⟩
+  · cases hf
+    cases hp
+    exact absurd h.2.1 (by decide)
+  · cases hf
+    cases hp
+    rcases h.1.2 with h | ⟨t, ht, hlt⟩
+    · exact h
+    · cases ht
+      exact absurd hlt (by decide)
 
 end VJK.LocalTax.Metro

@@ -52,7 +52,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
   apply not_heavy_of_not_trigger w hf.f3
   intro ht
   simp only [TriggerMet, hf.f5] at ht
-  exact ht.2.2 ⟨hf.f8, .seoul, .seoul, hf.f9, hf.f10, trivial, rfl⟩
+  exact ht.2.2 ⟨hf.f8, .seoul, .seoul, hf.f9, hf.f10, Or.inl ⟨trivial, rfl, fun h => by cases h.1⟩⟩
 
 #assert_no_extra_axioms holding
 
