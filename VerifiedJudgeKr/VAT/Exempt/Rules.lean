@@ -311,6 +311,8 @@ structure World where
   unknownStartBefore1999 : Prop := False
   /-- [평가] 개시일이 판결에 없는 그 용역의 제공이 2002. 1. 1. 이후에 개시되었다. -/
   unknownStartFrom2002 : Prop := False
+  /-- [평가] 공급일이 판결에 없는 그 공급이 2006. 7. 1. 전에 있었다. -/
+  unknownSupplyBeforeJuly2006 : Prop := False
 
 def World.base : World := {}
 
@@ -436,9 +438,11 @@ def GovernmentSupply (w : World) : Prop :=
 /-! ## 조세특례제한법 제106조 제1항 제6호: 정부업무대행단체 -/
 
 /-- 시행령 제106조 제8항 단서 제7호(대통령령 제19329호): 주차장운영업은 2006. 7. 1.부터 제외
-(같은 영 부칙 제1조 단서). 고유목적사업 요건과 다른 제외 업종은 옮기지 않았다. -/
+(같은 영 부칙 제1조 단서). 고유목적사업 요건과 다른 제외 업종은 옮기지 않았다.
+주차장운영업은 공급일을 모르면 `unknownSupplyBeforeJuly2006`에 달려 어느 쪽도 증명되지 않는다. -/
 def AgentBodyExempt (w : World) : Prop :=
-  w.govAgentBody = true ∧ (w.activity = .parkingOperation → ∃ d, w.supplyDate = some d ∧ d < 20060701)
+  w.govAgentBody = true ∧ (w.activity = .parkingOperation →
+    (∃ d, w.supplyDate = some d ∧ d < 20060701) ∨ (w.supplyDate = none ∧ w.unknownSupplyBeforeJuly2006))
 
 /-! ## 법 제12조 제1항 제1호: 미가공식료품과 비식용 국산 농·축·수·임산물 (시행령 제28조) -/
 

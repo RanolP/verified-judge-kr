@@ -75,11 +75,13 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ¬ AgentBodyExempt w := by
   intro h
   obtain ⟨d, h1, h2⟩ := hf.f3
-  obtain ⟨d2, h3, h4⟩ := h.2 hf.f1
-  rw [h1] at h3
-  injection h3 with h5
-  subst h5
-  exact Nat.not_lt.mpr h2 h4
+  rcases h.2 hf.f1 with ⟨d2, h3, h4⟩ | ⟨h3, _⟩
+  · rw [h1] at h3
+    injection h3 with h5
+    subst h5
+    exact Nat.not_lt.mpr h2 h4
+  · rw [h1] at h3
+    cases h3
 
 #assert_no_extra_axioms holding
 
