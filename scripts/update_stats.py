@@ -4,6 +4,8 @@
 사용: python3 scripts/update_stats.py             # 작업 트리의 대장으로 만든다
       python3 scripts/update_stats.py --staged    # pre-commit: index의 대장으로 만들어 stage한다
       python3 scripts/update_stats.py --merge     # pre-merge-commit: stage한 것이 있으면 merge를 멈춘다
+      python3 scripts/update_stats.py --warn post-commit|post-rewrite
+                                                  # HEAD의 수가 대장과 어긋나면 알리기만 한다
 
 README에서는 `<!-- stats:이름 -->`과 `<!-- /stats:이름 -->` 사이만 바꾼다.
 """
@@ -13,6 +15,7 @@ from collections import Counter
 sys.dont_write_bytecode = True
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'scripts' / 'ledger')]
+from snapshot import Snapshot
 
 # README 표의 행(세트 묶음)과 열. 수를 더할 때는 COLUMNS와, 새 자료를 읽어야 하면 collect()를 고친다.
 ROWS = [('보정용', ['calibration']), ('검증용', ['validation']), ('hold-out', ['holdout']),
@@ -120,30 +123,72 @@ def follow(path, old, new):
         f.write_text(text, encoding='utf-8')
 
 
-def staged(merge=False):
-    changed = git('diff', '--cached', '--name-only', '--no-renames', '-z').decode().split('\0')
-    if not any(p == 'README.md' or p.startswith('scripts/')
-               or p in ('docs/metrics.svg', 'docs/ledger_progress.md')
-               or p.startswith('docs/') and p.endswith('.json') for p in changed):
-        return
+def relevant(changed):
+    return any(p == 'README.md' or p.startswith('scripts/')
+               or p in ('docs/metrics.svg', 'docs/ledger_progress.md', 'docs/strict_count/issues.tsv')
+               or p.startswith('docs/') and p.endswith('.json') for p in changed)
+
+
+def changed_paths(*args):
+    return git(*args, '--name-only', '--no-renames', '-z').decode().split('\0')
+
+
+def generate_snapshot(rev, out):
+    """index(rev 'index')나 커밋의 내용으로 만들어, 만든 파일을 out에 쓴다. out의 스크립트가 부른다."""
+    global ROOT
+    import common, progress, render_metrics_svg, summary
+    snapshot = Snapshot(None if rev == 'index' else rev)
+    ROOT = common.ROOT = progress.ROOT = summary.ROOT = render_metrics_svg.ROOT = snapshot.root()
+    render_metrics_svg.DOCS = ROOT / 'docs'
+    render_metrics_svg.SOURCES_JSON = ROOT / 'docs' / 'metrics_sources.json'
+    render_metrics_svg.OUT = ROOT / 'docs' / 'metrics.svg'
+    generate()
+    for path, data in snapshot.written.items():
+        (out / path).parent.mkdir(parents=True, exist_ok=True)
+        (out / path).write_bytes(data)
+
+
+def outdated(rev):
+    """index(rev None)나 커밋에서 다시 만들면 달라지는 생성물 [(경로, 지금 내용, 새 내용)]."""
+    source = Snapshot(rev, ROOT)
     with tempfile.TemporaryDirectory(prefix='vjk_stats_') as td:
         tree = pathlib.Path(td).resolve()
-        files = git('ls-files', '-z', '--', 'README.md', 'scripts', 'docs/*.json',
-                    'docs/metrics.svg', 'docs/ledger_progress.md')
-        git('checkout-index', '-z', '--stdin', f'--prefix={tree}/', data=files)
-        run = subprocess.run([sys.executable, str(tree / 'scripts' / 'update_stats.py')],
-                             capture_output=True, text=True)
+        # 생성 스크립트도 그 index나 커밋의 것을 돌린다. 자료는 꺼내지 않고 git에서 읽는다.
+        for path in source.files:
+            if path.startswith('scripts/'):
+                (tree / path).parent.mkdir(parents=True, exist_ok=True)
+                (tree / path).write_bytes(source.read(path))
+        run = subprocess.run([sys.executable, str(tree / 'scripts' / 'update_stats.py'), '--from', rev or 'index', td],
+                             cwd=ROOT, capture_output=True, text=True)
         if run.returncode:
-            sys.exit('pre-commit: 수치 생성 실패. 커밋하지 않는다.\n' + run.stderr.replace(f'{tree}/', ''))
-        indexed = set(files.decode().split('\0'))
-        outputs = ['README.md', 'docs/metrics.svg', 'docs/ledger_progress.md'] + [
-            p.relative_to(tree).as_posix() for p in sorted(tree.glob('docs/*/ledger_summary.json'))]
+            sys.exit('수치 생성 실패.\n' + run.stderr.replace(f'{tree}/', ''))
         updates = []
-        for path in outputs:
-            old = git('cat-file', 'blob', f':{path}') if path in indexed else None
+        for path in ['README.md', 'docs/metrics.svg', 'docs/ledger_progress.md'] + [
+                p.relative_to(tree).as_posix() for p in sorted(tree.glob('docs/*/ledger_summary.json'))]:
+            old = source.read(path) if path in source.files else None
             new = (tree / path).read_bytes()
             if new != old:
                 updates.append((path, old, new))
+    return updates
+
+
+def warn(hook):
+    if hook == 'post-commit':
+        # rebase 중의 커밋은 post-rewrite가 끝에서 한 번 본다.
+        if (ROOT / git('rev-parse', '--git-path', 'rebase-merge').decode().strip()).exists():
+            return
+        if not relevant(changed_paths('diff-tree', '-r', '--root', '--no-commit-id', '-m', '--first-parent', 'HEAD')):
+            return
+    updates = outdated('HEAD')
+    if updates:
+        print(f'{hook}: HEAD의 수가 대장과 어긋난다({", ".join(path for path, _, _ in updates)}).\n'
+              '`python3 scripts/update_stats.py`를 돌려 커밋한다.', file=sys.stderr)
+
+
+def staged(merge=False):
+    if not relevant(changed_paths('diff', '--cached')):
+        return
+    updates = outdated(None)
     if not updates:
         return
     names = ', '.join(path for path, _, _ in updates)
@@ -162,7 +207,11 @@ def staged(merge=False):
 
 
 if __name__ == '__main__':
-    if '--merge' in sys.argv[1:]:
+    if '--from' in sys.argv[1:]:
+        generate_snapshot(sys.argv[2], pathlib.Path(sys.argv[3]))
+    elif '--warn' in sys.argv[1:]:
+        warn(sys.argv[2])
+    elif '--merge' in sys.argv[1:]:
         staged(merge=True)
     elif '--staged' in sys.argv[1:]:
         staged()

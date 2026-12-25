@@ -106,13 +106,14 @@ def norm(t):
 
 
 def load_json(p):
+    p = pathlib.Path(p) if isinstance(p, str) else p  # snapshot.SnapshotPath는 그대로 쓴다
     try:
-        return json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+        return json.loads(p.read_text(encoding='utf-8'))
     except json.JSONDecodeError as e:
         sys.exit(f'{p}: JSON 오류: {e}')
 
 
 def dump_json(p, obj):
-    p = pathlib.Path(p)
+    p = pathlib.Path(p) if isinstance(p, str) else p
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
