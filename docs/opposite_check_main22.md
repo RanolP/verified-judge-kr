@@ -24,3 +24,12 @@
 못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `ExclusionInForce`, `HeldAtLeast`, `HeldUnder`, `Until`
 
 걸린 목표 없음. `Applies`/`Excepted`는 적용 요건과 예외를 따로 둔 구조다(읽기만, 함께 성립하는 world는 시험하지 않음).
+
+### nts26
+
+규칙 정의·생성자 33개 중 증명에 쓰여 시험 대상이 된 것 24개, 못 한 것 9개. 쟁점 84개(법원 결론 없음 12) 중 반대 목표를 시도한 쟁점 72개, 시도한 목표 144개, 걸린 목표 0개, 대조군 4/24, 시간 초과 13.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Enumerated`, `Period.ig1985`, `Period.ig1991base`, `Period.ig1993`, `Period.ig1995base`, `Period.ig1995long`, `Separate`, `StartsOn.shifted`, `StartsOn.withholding`
+
+걸린 목표 없음. 그러나 대조군이 4/24라서 이 영역의 자동 탐색은 사실상 근거가 되지 않는다(`nextDay` 날짜 계산에서 시간 초과. 전술을 두 번 고쳤으나 그대로였다).
+손으로 읽은 것: `Expired`와 `Within`은 `StartsOn`·`Period`의 값이 하나면 함께 성립하지 않는다. `Period`의 생성자는 `levy`·`liable`·날짜·요건으로 갈린다(`Main`은 `listed`를 포함하지 않는다). `StartsOn.secondary`와 `StartsOn.shifted`는 `shifted`에 `liable` 조건이 없어 겹칠 수 있다(읽기만, 증명 안 함, 그런 사건 사실 조합은 찾지 않음).
