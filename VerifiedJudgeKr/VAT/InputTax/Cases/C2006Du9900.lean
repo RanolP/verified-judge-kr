@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.issuedPeriod = some 20032
   /-- [s9] 원문: "2003. 11. 1. 이 사건 부동산을 명도 받아" -/
   f2 : w.supplyYear = some 2003
-  /-- [s9] 원문: "2003. 11. 14.경 원고와 이 사건 부동산 매매에 따른" -/
+  /-- [s12] 원문: "이 사건 세금계산서의 실제작성일이 속하는 과세기간과 사실상의 거래시기가 속하는 과세기간이 동일하므로" -/
   f3 : w.issuedAfterPeriod = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
