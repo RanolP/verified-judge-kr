@@ -150,138 +150,208 @@
 다툰 요건 자체를 법원 판단으로 채운 증명(위 "결과" 끝의 목록과 2부의 "표시")을 증명으로 셀지.
 
 ## 반대 결론 시험
-판단 방법: 인정사실·판단 전제와 법원 결론을 함께 만족하는 세계를 만들면 반대 결론은 증명할 수 없다. 전제를 빼거나 값을 바꾼 세계에서 결론이 깨지면 그 전제가 일을 한다. `import` 대상 모듈은 `lake build`한 뒤 `lake env lean <파일>`로 돌렸다.
+바뀐 규칙마다 파일 하나다. 인정사실·판단 전제와 법원 결론을 함께 만족하는 세계를 만들면 반대 결론은 증명할 수 없다(Lean이 건전하므로 양쪽이 함께 증명되지도 않는다). 전제를 빼거나 값을 바꾼 세계에서 결론이 깨지면 그 전제가 일을 한다. `import` 대상 모듈을 `lake build`한 뒤 `lake env lean <파일>`로 돌렸다. 정리마다 `#print axioms`를 찍는다(`sorryAx`가 없어야 통과).
 
-### opp28.lean
+### R2: 피용자 예외와 실질 경영자
 ```lean
-import VerifiedJudgeKr.CIT.Interest.Cases.C2013Du12324
-import VerifiedJudgeKr.CIT.Interest.Cases.C2000Du4989
-import VerifiedJudgeKr.CIT.Interest.Cases.C96Nu3821
-import VerifiedJudgeKr.CIT.Interest.Cases.C97Nu7219
-import VerifiedJudgeKr.CIT.Interest.Cases.C97Nu1280
+import VerifiedJudgeKr.CIT.Disposition.Cases.C2002Du9254
+import VerifiedJudgeKr.CIT.Disposition.Cases.C99Du3324
+open VJK.CIT.Disposition VJK.CIT.Disposition.Cases
+
+-- 2002두9254 (법원: 과세 아님). 전제에서 법원 결론은 늘 성립하고, 반대 결론(과세)은 증명할 수 없다
+open C2002Du9254.I1 in
+theorem r2_2002_court (w : World) (hf : Findings w) (ha : Assessments w) : EmployeeRetention w :=
+  ⟨hf.f2, ha.a1, ha.a2, fun h => by rw [RealManager, hf.f1] at h; simp at h⟩
+open C2002Du9254.I1 in
+theorem r2_2002_opposite_unprovable : ∃ w, Findings w ∧ Assessments w ∧ ¬ Chargeable w ∧ ¬ ActualChargeable w := by
+  refine ⟨model, consistent.1, consistent.2, ?_, ?_⟩ <;>
+    simp [Chargeable, ActualChargeable, Outflowed, BookingOutflow, EmployeeRetention, RealManager, Insider, Representative, model, World.base]
+
+-- 99두3324 (법원: 과세). 실질 경영자는 예외에 들지 않고, 반대 결론(¬ ActualChargeable)은 증명할 수 없다
+open C99Du3324.I2 in
+theorem r2_99_no_exception (w : World) (hf : Findings w) : ¬ EmployeeRetention w :=
+  fun h => h.2.2.2 ⟨hf.f1, hf.f2⟩
+open C99Du3324.I2 in
+theorem r2_99_opposite_unprovable : ∃ w, Findings w ∧ w.employeeInSubstance ∧ ActualChargeable w := by
+  refine ⟨{ model with employeeInSubstance := True }, { consistent with }, trivial, ?_⟩
+  simp [ActualChargeable, Insider, EmployeeRetention, RealManager, model, World.base]
+
+#print axioms r2_2002_court
+#print axioms r2_2002_opposite_unprovable
+#print axioms r2_99_no_exception
+#print axioms r2_99_opposite_unprovable
+```
+출력:
+```
+$ lake env lean R2.lean
+'r2_2002_court' depends on axioms: [propext]
+'r2_2002_opposite_unprovable' depends on axioms: [propext]
+'r2_99_no_exception' does not depend on any axioms
+'r2_99_opposite_unprovable' depends on axioms: [propext]
+exit 0
+```
+
+### R3: `¬ retained`, `¬ nominalDebt`
+```lean
+import VerifiedJudgeKr.CIT.Disposition.Cases.C2000Du3726
+open VJK.CIT.Disposition VJK.CIT.Disposition.Cases.C2000Du3726.I1
+
+-- 2000두3726 (법원: 사외유출). 반대 결론 ¬ Outflowed는 증명할 수 없다
+theorem r3_opposite_unprovable : ∃ w, Findings w ∧ Assessments w ∧ Outflowed w :=
+  ⟨model, consistent.1, consistent.2, holding model consistent.1 consistent.2⟩
+-- 반대 결론(명목 채무라 유보)은 판단 전제에서 배척된다
+theorem r3_no_retention (w : World) (ha : Assessments w) : ¬ NominalDebtRetention w := fun h => ha.a1 h.2
+-- 두 조건이 각각 일을 한다: 하나만 참이어도 유출이 아닌 세계가 있다
+theorem r3_nominalDebt_blocks : ∃ w, Findings w ∧ ¬ w.retained ∧ ¬ Outflowed w := by
+  refine ⟨{ model with nominalDebt := True, retained := False }, { consistent.1 with }, id, ?_⟩
+  simp [Outflowed, BookingOutflow, model, World.base]
+theorem r3_retained_blocks : ∃ w, Findings w ∧ ¬ w.nominalDebt ∧ ¬ Outflowed w := by
+  refine ⟨{ model with nominalDebt := False, retained := True }, { consistent.1 with }, id, ?_⟩
+  simp [Outflowed, BookingOutflow, model, World.base]
+
+#print axioms r3_opposite_unprovable
+#print axioms r3_no_retention
+#print axioms r3_nominalDebt_blocks
+#print axioms r3_retained_blocks
+```
+출력:
+```
+$ lake env lean R3.lean
+'r3_opposite_unprovable' depends on axioms: [propext]
+'r3_no_retention' does not depend on any axioms
+'r3_nominalDebt_blocks' depends on axioms: [propext]
+'r3_retained_blocks' depends on axioms: [propext]
+exit 0
+```
+
+### R5: `otherListedMet`
+```lean
+import VerifiedJudgeKr.CIT.Interest.Cases.C2007Du18017
+import VerifiedJudgeKr.CIT.Interest.Cases.C97Nu4036
+import VerifiedJudgeKr.CIT.Interest.Cases.C98Du2539
+import VerifiedJudgeKr.CIT.Interest.Cases.C99Du3379
 open VJK.CIT.Interest VJK.CIT.Interest.Cases
 
--- 2013두12324: 법원 결론(대상)이 전제와 함께 성립하므로 반대 결론 ¬ RealtyTarget은 증명할 수 없다
-open C2013Du12324.I1 in
-example : ∃ w, Findings w ∧ Assessments w ∧ RealtyTarget w := by
+-- otherListed의 요건 P에 결론이 그대로 달려 있다
+theorem r5_iff (P : Prop) : RealtyTarget { World.base with ground := .otherListed, otherListedMet := P } ↔ P := by
+  simp [RealtyTarget, RealtyBody, Held, NotYetAcquired, AcquiredOn, Restricted, JustifiedExcuse, MandatoryArea, ConstructionAsUse, DemolitionExempt, World.base]
+
+-- 2007두18017-1, 법원: 대상. 그 사건의 인정사실에서 RealtyTarget도 ¬ RealtyTarget도 증명할 수 없다
+open C2007Du18017.I1 in
+theorem r5_C2007Du18017_I1 : (∃ w, Findings w ∧ RealtyTarget w) ∧ (∃ w, Findings w ∧ ¬ RealtyTarget w) :=
+  ⟨⟨{ World.base with ground := .otherListed, otherListedMet := True }, ⟨rfl⟩, (r5_iff True).2 trivial⟩,
+   ⟨{ World.base with ground := .otherListed, otherListedMet := False }, ⟨rfl⟩, fun h => (r5_iff False).1 h⟩⟩
+
+-- 97누4036-1, 법원: 대상. 그 사건의 인정사실에서 RealtyTarget도 ¬ RealtyTarget도 증명할 수 없다
+open C97Nu4036.I1 in
+theorem r5_C97Nu4036_I1 : (∃ w, Findings w ∧ RealtyTarget w) ∧ (∃ w, Findings w ∧ ¬ RealtyTarget w) :=
+  ⟨⟨{ World.base with ground := .otherListed, otherListedMet := True }, ⟨rfl⟩, (r5_iff True).2 trivial⟩,
+   ⟨{ World.base with ground := .otherListed, otherListedMet := False }, ⟨rfl⟩, fun h => (r5_iff False).1 h⟩⟩
+
+-- 97누4036-2, 법원: 대상 아님. 그 사건의 인정사실에서 RealtyTarget도 ¬ RealtyTarget도 증명할 수 없다
+open C97Nu4036.I2 in
+theorem r5_C97Nu4036_I2 : (∃ w, Findings w ∧ RealtyTarget w) ∧ (∃ w, Findings w ∧ ¬ RealtyTarget w) :=
+  ⟨⟨{ World.base with ground := .otherListed, otherListedMet := True }, ⟨rfl⟩, (r5_iff True).2 trivial⟩,
+   ⟨{ World.base with ground := .otherListed, otherListedMet := False }, ⟨rfl⟩, fun h => (r5_iff False).1 h⟩⟩
+
+-- 98두2539-1, 법원: 대상 아님. 그 사건의 인정사실에서 RealtyTarget도 ¬ RealtyTarget도 증명할 수 없다
+open C98Du2539.I1 in
+theorem r5_C98Du2539_I1 : (∃ w, Findings w ∧ RealtyTarget w) ∧ (∃ w, Findings w ∧ ¬ RealtyTarget w) :=
+  ⟨⟨{ World.base with ground := .otherListed, otherListedMet := True }, ⟨rfl⟩, (r5_iff True).2 trivial⟩,
+   ⟨{ World.base with ground := .otherListed, otherListedMet := False }, ⟨rfl⟩, fun h => (r5_iff False).1 h⟩⟩
+
+-- 98두2539-2, 법원: 대상. 그 사건의 인정사실에서 RealtyTarget도 ¬ RealtyTarget도 증명할 수 없다
+open C98Du2539.I2 in
+theorem r5_C98Du2539_I2 : (∃ w, Findings w ∧ RealtyTarget w) ∧ (∃ w, Findings w ∧ ¬ RealtyTarget w) :=
+  ⟨⟨{ World.base with ground := .otherListed, otherListedMet := True }, ⟨rfl⟩, (r5_iff True).2 trivial⟩,
+   ⟨{ World.base with ground := .otherListed, otherListedMet := False }, ⟨rfl⟩, fun h => (r5_iff False).1 h⟩⟩
+
+-- 99두3379-1, 법원: 대상. 그 사건의 인정사실에서 RealtyTarget도 ¬ RealtyTarget도 증명할 수 없다
+open C99Du3379.I1 in
+theorem r5_C99Du3379_I1 : (∃ w, Findings w ∧ RealtyTarget w) ∧ (∃ w, Findings w ∧ ¬ RealtyTarget w) :=
+  ⟨⟨{ World.base with ground := .otherListed, otherListedMet := True }, ⟨rfl⟩, (r5_iff True).2 trivial⟩,
+   ⟨{ World.base with ground := .otherListed, otherListedMet := False }, ⟨rfl⟩, fun h => (r5_iff False).1 h⟩⟩
+
+#print axioms r5_iff
+#print axioms r5_C2007Du18017_I1
+#print axioms r5_C97Nu4036_I1
+#print axioms r5_C97Nu4036_I2
+#print axioms r5_C98Du2539_I1
+#print axioms r5_C98Du2539_I2
+#print axioms r5_C99Du3379_I1
+```
+출력:
+```
+$ lake env lean R5.lean
+'r5_iff' depends on axioms: [propext, Quot.sound]
+'r5_C2007Du18017_I1' depends on axioms: [propext, Quot.sound]
+'r5_C97Nu4036_I1' depends on axioms: [propext, Quot.sound]
+'r5_C97Nu4036_I2' depends on axioms: [propext, Quot.sound]
+'r5_C98Du2539_I1' depends on axioms: [propext, Quot.sound]
+'r5_C98Du2539_I2' depends on axioms: [propext, Quot.sound]
+'r5_C99Du3379_I1' depends on axioms: [propext, Quot.sound]
+exit 0
+```
+
+### `DemolitionExempt` (이번 검토)
+```lean
+import VerifiedJudgeKr.CIT.Interest.Cases.C2013Du12324
+open VJK.CIT.Interest VJK.CIT.Interest.Cases.C2013Du12324.I1
+
+-- 2013두12324 (법원: 대상). 반대 결론 ¬ RealtyTarget은 증명할 수 없다
+theorem demo_opposite_unprovable : ∃ w, Findings w ∧ Assessments w ∧ RealtyTarget w := by
   refine ⟨model, consistent.1, consistent.2, ?_⟩
   have h := holding model consistent.1 consistent.2
   refine ⟨?_, ?_, h.1, h.2.1, ?_, ?_, rfl, ?_, ?_, h.2.2.2⟩ <;>
     simp [Held, NotYetAcquired, AcquiredOn, JustifiedExcuse, MandatoryArea, ConstructionAsUse, model, World.base]
--- 같은 인정사실에서 '철거를 예정했다'가 없으면 철거 제외가 걸려 대상이 아니다
-open C2013Du12324.I1 in
-example : ∃ w, Findings w ∧ ¬ RealtyTarget w := by
-  refine ⟨{ model with demolitionForeseen := False }, ?_, fun h => ?_⟩
-  · exact { consistent.1 with }
-  · exact h.2.2.2.2.2.2.2.2.2 ⟨rfl, id, 20031009, 2008, rfl, rfl, by decide, by decide⟩
+-- 전제에서 예외(반대 결론의 근거)는 배척된다
+theorem demo_no_exemption (w : World) (ha : Assessments w) : ¬ DemolitionExempt w := fun h => h.2.1 ha.a4
+-- '철거를 예정했다'가 없으면 같은 인정사실에서 반대 결론이 성립한다
+theorem demo_premise_matters : ∃ w, Findings w ∧ ¬ w.demolitionForeseen ∧ ¬ RealtyTarget w := by
+  refine ⟨{ model with demolitionForeseen := False }, { consistent.1 with }, id, fun h => ?_⟩
+  exact h.2.2.2.2.2.2.2.2.2 ⟨rfl, id, 20031009, 2008, rfl, rfl, by decide, by decide⟩
 
-open C2000Du4989.I1 in
-example : ∃ w, Findings w ∧ Assessments w ∧ RealtyTarget w := by
-  refine ⟨model, consistent.1, consistent.2, ?_⟩
-  have h := holding model consistent.1 consistent.2
-  refine ⟨h.1, ?_, h.2, ?_, ?_, ?_, rfl, ?_, ?_, ?_⟩ <;>
-    simp [NotYetAcquired, AcquiredOn, Restricted, JustifiedExcuse, MandatoryArea, ConstructionAsUse, DemolitionExempt, model, World.base]
-open C2000Du4989.I1 in
-example : ∃ w, Findings w ∧ ¬ RealtyTarget w := by
-  refine ⟨{ model with titleValid := False }, ?_, fun h => h.1⟩
-  exact { consistent.1 with }
-
--- 96누3821: 같은 전제에서 사용제한이 있는 세계와 없는 세계가 모두 가능하다(¬ Restricted는 증명 불가)
-open C96Nu3821.I1 in
-example : ∃ w, Findings w ∧ Assessments w ∧ Restricted w := by
-  refine ⟨{ model with restriction := some .statute, acquired := some 19800101, restrictedFrom := some 19850101, fiscalYear := some 1989 }, ?_, ?_, ?_⟩
-  · exact { consistent.1 with }
-  · exact { consistent.2 with }
-  · refine ⟨rfl, trivial, 19800101, 19850101, 1989, rfl, rfl, rfl, by decide, by decide, Or.inl ⟨by decide, ?_⟩⟩
-    intro u h; simp [model, World.base] at h
-open C96Nu3821.I1 in
-example : ∃ w, Findings w ∧ Assessments w ∧ ¬ Restricted w :=
-  ⟨model, consistent.1, consistent.2, by simp [Restricted, model, World.base]⟩
-
-open C97Nu7219.I1 in
-example : ∃ w, Findings w ∧ Assessments w ∧ RealtyTarget w := by
-  refine ⟨model, consistent.1, consistent.2, ?_⟩
-  have h := holding model consistent.1 consistent.2
-  refine ⟨?_, ?_, h.1, ?_, h.2, ?_, rfl, ?_, ?_, ?_⟩ <;>
-    simp [Held, NotYetAcquired, AcquiredOn, Restricted, MandatoryArea, ConstructionAsUse, DemolitionExempt, addMonths, model, World.base]
-open C97Nu1280.I1 in
-example : ∃ w, Findings w ∧ Assessments w ∧ RealtyTarget w := by
-  refine ⟨model, consistent.1, consistent.2, ?_⟩
-  have h := holding model consistent.1 consistent.2
-  refine ⟨?_, ?_, h.1, h.2.1, h.2.2, ?_, rfl, ?_, ?_, ?_⟩ <;>
-    simp [Held, NotYetAcquired, AcquiredOn, MandatoryArea, ConstructionAsUse, DemolitionExempt, model, World.base]
-
--- R5: otherListed는 어느 쪽으로도 정해지지 않는다
-example (P : Prop) : RealtyTarget { World.base with ground := .otherListed, otherListedMet := P } ↔ P := by
-  simp [RealtyTarget, RealtyBody, Held, NotYetAcquired, AcquiredOn, Restricted, JustifiedExcuse, MandatoryArea, ConstructionAsUse, DemolitionExempt, World.base]
-#print "opp28 done"
+#print axioms demo_opposite_unprovable
+#print axioms demo_no_exemption
+#print axioms demo_premise_matters
 ```
-
-### opp67.lean
-```lean
-import VerifiedJudgeKr.CIT.Disposition.Cases.C2002Du9254
-import VerifiedJudgeKr.CIT.Disposition.Cases.C99Du3324
-import VerifiedJudgeKr.CIT.Disposition.Cases.C2000Du3726
-import VerifiedJudgeKr.CIT.Disposition.Cases.C2005Du8030
-import VerifiedJudgeKr.CIT.Disposition.Cases.C2009Du2887
-open VJK.CIT.Disposition VJK.CIT.Disposition.Cases
-
--- R2: 2002두9254(법원: 유출 아님) 전제에서 법원과 반대인 과세 결론은 나오지 않는다
-open C2002Du9254.I1 in
-example : ∃ w, Findings w ∧ Assessments w ∧ ¬ Chargeable w ∧ ¬ ActualChargeable w := by
-  refine ⟨model, consistent.1, consistent.2, ?_, ?_⟩ <;>
-    simp [Chargeable, ActualChargeable, Outflowed, BookingOutflow, EmployeeRetention, RealManager, Insider, Representative, model, World.base]
--- R2: 99두3324(실질 경영자)는 '실질상 피용자'라고 해도 예외에 들지 않는다
-open C99Du3324.I3 in
-example (w : World) (hf : Findings w) : ¬ EmployeeRetention w := by
-  intro h; exact h.2.2.2 ⟨hf.f1, hf.f2⟩
--- 99두3324-3: 반대 항변(위헌으로 효력 없음)은 전제에서 배척된다
-open C99Du3324.I3 in
-example (w : World) (hf : Findings w) : ¬ Voided w := fun h => (holding w hf).2 h
-
--- R3: 2000두3726. 판단 전제를 빼면 유출이 아닌 세계가 있고, 넣으면 가공채무 유보는 성립하지 않는다
-open C2000Du3726.I1 in
-example : ∃ w, Findings w ∧ ¬ Outflowed w := by
-  refine ⟨{ model with nominalDebt := True, retained := True }, ?_, ?_⟩
-  · exact { consistent.1 with }
-  · simp [Outflowed, BookingOutflow, model, World.base]
-open C2000Du3726.I1 in
-example (w : World) (ha : Assessments w) : ¬ NominalDebtRetention w := fun h => ha.a1 h.2
-
-open C2005Du8030.I2 in
-example : ∃ w, Findings w ∧ Assessments w ∧ Chargeable w :=
-  ⟨model, consistent.1, consistent.2, (holding model consistent.1 consistent.2).1⟩
-open C2005Du8030.I2 in
-example : ∃ w, Findings w ∧ ReplacedRep w := by
-  refine ⟨{ model with otherDeemedRep := True }, ?_, ?_⟩
-  · exact { consistent.1 with }
-  · exact ⟨rfl, trivial⟩
-
-open C2009Du2887.I2 in
-example : ∃ w, Findings w ∧ Assessments w ∧ Chargeable w ∧ ¬ RecoveryPremised w := by
-  refine ⟨model, consistent.1, consistent.2, ?_, ?_⟩
-  · simp [Chargeable, Outflowed, BookingOutflow, EmployeeRetention, RealManager, Insider, Received, model, World.base]
-  · simp [RecoveryPremised, model, World.base]
-open C2009Du2887.I2 in
-example : ∃ w, Findings w ∧ EmployeeRetention w := by
-  refine ⟨{ model with waived := False, employeeInSubstance := True }, ?_, ?_⟩
-  · exact { consistent.1 with }
-  · simp [EmployeeRetention, RealManager, model, World.base]
-#print "opp67 done"
-```
-
 출력:
 ```
-$ lake env lean opp28.lean
-opp28 done
-exit 0
-$ lake env lean opp67.lean
-opp67 done
+$ lake env lean DemolitionExempt.lean
+'demo_opposite_unprovable' depends on axioms: [propext, Quot.sound]
+'demo_no_exemption' does not depend on any axioms
+'demo_premise_matters' depends on axioms: [propext]
 exit 0
 ```
-(오류 없이 `#print` 줄만 나온 것이 전부 통과라는 뜻이다. opp67은 처음에 `holding`의 인자 개수를 잘못 써 실패했고 고쳐서 다시 돌렸다.)
 
-시험하지 않은 것: 97누7219·97누1280은 전제를 뺀 반례를 만들지 않았다(더한 목표가 사업연도에서 계산된다). 2007두20959-1은 규칙 변화가 없다.
+### `ReplacedRep` (이번 검토)
+```lean
+import VerifiedJudgeKr.CIT.Disposition.Cases.C2005Du8030
+open VJK.CIT.Disposition VJK.CIT.Disposition.Cases.C2005Du8030.I2
+
+-- 2005두8030-2 (법원: 과세). 반대 결론 ¬ Chargeable은 증명할 수 없다
+theorem rep_opposite_unprovable : ∃ w, Findings w ∧ Assessments w ∧ Chargeable w :=
+  ⟨model, consistent.1, consistent.2, (holding model consistent.1 consistent.2).1⟩
+-- 반대 항변(다른 임원이 대표자)은 판단 전제에서 배척된다
+theorem rep_not_replaced (w : World) (ha : Assessments w) : ¬ ReplacedRep w := fun h => ha.a1 h.2
+-- 판단 전제를 빼면 항변이 성립하는 세계가 있다
+theorem rep_premise_matters : ∃ w, Findings w ∧ ReplacedRep w :=
+  ⟨{ model with otherDeemedRep := True }, { consistent.1 with }, rfl, trivial⟩
+
+#print axioms rep_opposite_unprovable
+#print axioms rep_not_replaced
+#print axioms rep_premise_matters
+```
+출력:
+```
+$ lake env lean ReplacedRep.lean
+'rep_opposite_unprovable' depends on axioms: [propext]
+'rep_not_replaced' does not depend on any axioms
+'rep_premise_matters' depends on axioms: [propext]
+exit 0
+```
+
+시험하지 않은 것: 97누7219·97누1280·2000두4989·99두3324-3은 규칙이 아니라 목표만 바뀌었다. 97누7219·97누1280은 전제를 뺀 반례를 만들지 않았다.
 
 ## 컴파일
 ```
