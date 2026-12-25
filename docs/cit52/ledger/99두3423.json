@@ -311,7 +311,7 @@
      "name": "f4",
      "src": "s9",
      "quote": "원고는 위 UIPBV 및 CIBV가 공동출자하여 따로 영국에 설립한 유나이티드 인터내셔널 픽쳐스(United International Pictures, 이하 'UIP'라 한다)사와 씨아이씨 비디오 인터내셔널(CIC Video International, 이하 'CVI'라 한다)사로부터",
-     "prop": "w.tiesFromTaxpayer = [.investee none]",
+     "prop": "∃ b d, Tie.investee none b d ∈ w.tiesFromTaxpayer",
      "note": "원고의 출자자(UIPBV, CIBV)가 출자한 법인. 출자비율이 판결문에 없어 none."
     }
    ],
@@ -357,7 +357,7 @@
      "name": "f4",
      "src": "s9",
      "quote": "원고는 위 UIPBV 및 CIBV가 공동출자하여 따로 영국에 설립한 유나이티드 인터내셔널 픽쳐스(United International Pictures, 이하 'UIP'라 한다)사와 씨아이씨 비디오 인터내셔널(CIC Video International, 이하 'CVI'라 한다)사로부터",
-     "prop": "w.tiesFromTaxpayer = [.investee none]",
+     "prop": "∃ b d, Tie.investee none b d ∈ w.tiesFromTaxpayer",
      "note": "원고의 출자자(UIPBV, CIBV)가 출자한 법인. 출자비율이 판결문에 없어 none."
     }
    ],

@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "영화 및 비디오 작품들을 공급받고 그 사용료를 지급함에 있어" -/
   f3 : w.form = .borrowing
   /-- [s9] 원문: "원고는 위 UIPBV 및 CIBV가 공동출자하여 따로 영국에 설립한 유나이티드 인터내셔널 픽쳐스(United International Pictures, 이하 'UIP'라 한다)사와 씨아이씨 비디오 인터내셔널(CIC Video International, 이하 'CVI'라 한다)사로부터" -/
-  f4 : w.tiesFromTaxpayer = [.investee none]
+  f4 : ∃ b d, Tie.investee none b d ∈ w.tiesFromTaxpayer
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -71,7 +71,7 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "영화 및 비디오 작품들을 공급받고 그 사용료를 지급함에 있어" -/
   f3 : w.form = .borrowing
   /-- [s9] 원문: "원고는 위 UIPBV 및 CIBV가 공동출자하여 따로 영국에 설립한 유나이티드 인터내셔널 픽쳐스(United International Pictures, 이하 'UIP'라 한다)사와 씨아이씨 비디오 인터내셔널(CIC Video International, 이하 'CVI'라 한다)사로부터" -/
-  f4 : w.tiesFromTaxpayer = [.investee none]
+  f4 : ∃ b d, Tie.investee none b d ∈ w.tiesFromTaxpayer
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
