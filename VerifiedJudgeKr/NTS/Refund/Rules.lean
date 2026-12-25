@@ -131,6 +131,8 @@ inductive Levy
   | inheritanceOfGift
   /-- 법인세. -/
   | corporate
+  /-- 위 둘이 아닌 상속세·증여세. -/
+  | inheritanceOrGift
   /-- 그 밖의 세목. -/
   | other
   deriving Repr, DecidableEq
@@ -338,17 +340,25 @@ def OrdinaryTimely (w : World) : Prop :=
     ((¬ ProvisoApplies w ∧ Within w b c) ∨
      (ProvisoApplies w ∧ w.inNoticePeriod ∧ (c < 20110101 ∨ Within w b c)))
 
-/-- 법률 제4810호 부칙 제5조: 제45조의2는 1995. 1. 1. 이후 최초로 개시하는 과세기간분부터 적용한다.
-개시일이 그 전이면 뒤에 끝나는 과세기간도 적용 대상이 아니다. 개시일이 적혀 있지 않으면 종료일이 그 전이거나
-귀속연도가 1994 이하인 것으로 본다. 과세기간이 적혀 있지 않은 청구는 걸리지 않는다. -/
-def Before1995 (w : World) : Prop :=
-  match w.periodStart with
-  | some s => s < 19950101
-  | none => (∃ e, w.periodEnd = some e ∧ e < 19950101) ∨ (∃ y, w.taxYear = some y ∧ y < 1995)
+/-- 법률 제4810호 부칙 제5조: 제45조의2는 1995. 1. 1. 이후 최초로 개시되는 과세기간분부터 적용한다.
+그런 과세기간임이 확인될 때만 참이다.
+* 개시일이 적혀 있으면 개시일만 본다.
+* 개시일 없이 종료일이 있으면 종료일이 1995. 12. 31. 이후여야 하고, 법인세(사업연도는 1년을 넘지 못한다)이거나
+  귀속연도가 1995 이상이어야 한다. 다른 세목은 과세기간이 1년 이내인지 종료일만으로 알 수 없다.
+* 개시일·종료일이 없으면 귀속연도가 1995 이상이어야 한다(연도는 그 해에 개시한 과세기간으로 읽는다).
+과세기간이 없는 상속세·증여세는 적용 시점을 정하는 부칙을 확인하지 못해 참이 되지 않는다. -/
+def From1995 (w : World) : Prop :=
+  w.levy ≠ .nominalTrustGift ∧ w.levy ≠ .inheritanceOfGift ∧ w.levy ≠ .inheritanceOrGift ∧
+    match w.periodStart with
+    | some s => 19950101 ≤ s
+    | none =>
+      match w.periodEnd with
+      | some e => 19951231 ≤ e ∧ (w.levy = .corporate ∨ ∃ y, w.taxYear = some y ∧ 1995 ≤ y)
+      | none => ∃ y, w.taxYear = some y ∧ 1995 ≤ y
 
 /-- 제1항의 요건(청구권자, 청구 대상, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
 def OrdinaryOk (w : World) : Prop :=
-  Standing1 w ∧ SubjectCovered w ∧ OrdinaryTimely w ∧ ¬ Before1995 w
+  Standing1 w ∧ SubjectCovered w ∧ OrdinaryTimely w ∧ From1995 w
 
 /-- [법리] 증액경정처분이 있던 날에 당초 신고분의 경정청구기간(제1항 본문의 기간)이 아직 지나지 않았다.
 그러면 증액경정처분 취소소송에서 당초 신고한 세액도 다툴 수 있고, 기간이 지난 뒤였으면 증액된 세액의
@@ -382,7 +392,7 @@ def Ground1 (w : World) (k : Ruling) : Prop :=
   | .fraudRevocation =>
     match w.levy with
     | .nominalTrustGift | .inheritanceOfGift => False
-    | .corporate | .other => w.aboutBasis ∧ FixedOtherwise w
+    | .corporate | .inheritanceOrGift | .other => w.aboutBasis ∧ FixedOtherwise w
 
 /-- 시행령 제25조의2 제4호(2017. 2. 7.~2019. 2. 11.에는 제5호): 앞의 각 호에 준하는(유사한) 사유.
 법 제2항 제5호에 따라 법정신고기한이 지난 후에 발생해야 한다. -/
@@ -402,7 +412,7 @@ def Ground (w : World) : Prop :=
   | .ruling .fraudRevocation =>
     match w.levy with
     | .nominalTrustGift | .inheritanceOfGift => False
-    | .corporate | .other => Ground1 w .fraudRevocation ∨ Decree4 w
+    | .corporate | .inheritanceOrGift | .other => Ground1 w .fraudRevocation ∨ Decree4 w
   | .ruling k => Ground1 w k ∨ Decree4 w
   /- 제2호 -/
   | .attributionChange => True
@@ -457,7 +467,7 @@ def SubsequentTimely (w : World) : Prop :=
 
 /-- 제2항의 요건(청구권자, 사유, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
 def SubsequentOk (w : World) : Prop :=
-  Standing2 w ∧ Ground w ∧ SubsequentTimely w ∧ ¬ Before1995 w
+  Standing2 w ∧ Ground w ∧ SubsequentTimely w ∧ From1995 w
 
 /-- 제45조의2에 따른 적법한 경정청구다(제1항 또는 제2항). 제2항은 "제1항에서 규정하는 기간에도 불구하고"
 청구할 수 있다고 하므로 둘 중 하나면 된다. -/

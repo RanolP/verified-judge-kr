@@ -4,7 +4,7 @@
 
 ## 판정
 
-결론이 틀린 증명: **0건**(내려갈 수 0). 규칙에는 틈이 둘 남아 있다(2·4).
+결론이 틀린 증명: **0건**(내려갈 수 0). 검토 시점의 규칙에는 틈이 둘 있었다(2·4). 뒤에 고쳤다("고친 결과").
 
 | # | 항목 | 판정 | 근거 |
 |---|---|---|---|
@@ -69,4 +69,47 @@ example : Before1995 { World.base with taxYear := some 1994 } := by simp [Before
 example : ¬ Before1995 { World.base with taxYear := some 1995 } := by simp [Before1995, World.base]
 /- F -/
 example : ¬ Before1995 World.base := by simp [Before1995, World.base]
+```
+
+## 고친 결과
+
+검토자가 이어서 고쳤다. 이 절의 고침은 다른 작업의 검토를 받지 않았다. 위의 판정과 코드 블록은 `c665cb01` 기준이다.
+
+- `Before1995`를 없애고 `OrdinaryOk`·`SubsequentOk`가 긍정 조건 `From1995`를 요구하게 했다. 개시일이 있으면 개시일만 본다. 종료일만 있으면 1995. 12. 31. 이후이고 법인세이거나 귀속연도가 1995 이상이어야 한다. 개시일·종료일이 없으면 귀속연도가 1995 이상이어야 한다.
+- 법인세의 종료일 기준은 사업연도가 1년을 넘지 못한다는 것(legalize-kr `kr/법인세법/법률.md`의 현행 문언)에 기댄다. 1995년 당시 문언과 청산소득은 확인하지 않았다.
+- 상속세·증여세: 법률 부칙 <제4810호> 제5조는 '개시되는 과세기간분'만 말한다. 영 부칙 <제14473호> ②는 제25조의2의 후발적 사유에 관한 것이라 법 제45조의2의 적용 시점을 정하지 않는다. 기준을 확인하지 못해 긍정 결론이 서지 않게 했다. 일반 상속세·증여세를 적을 수 있도록 `Levy.inheritanceOrGift`를 더했고, 다른 곳에서는 `.other`와 같게 다룬다. 대장이 이 값을 쓰지 않고 `.other`로 적으면 이 배제는 걸리지 않는다(지금 쓰는 사건 없음).
+- 빌드: `Basic`, `NTS/Refund/Rules`, 사건 50개, `Cases.lean` 모두 통과(출력 없음). 사건 파일의 `holding` 20개, `partial_holding` 15개로 전후가 같고 내려간 증명은 0건이다.
+
+재실행한 반례(통과 = 틈이 막힘):
+
+```lean
+import VerifiedJudgeKr.NTS.Refund.Rules
+open VJK VJK.NTS.Refund
+
+def base (due claim : Date) : World :=
+  { World.base with filing := some .onTime, due := some due, claimDate := some claim }
+
+/- A: 과세기간이 없으면 `OrdinaryOk`가 서지 않는다. -/
+example : ¬ OrdinaryOk (base 19930531 19940301) := by
+  intro h
+  exact absurd h.2.2.2 (by simp [From1995, base, World.base])
+/- B: 종료일만 1995. 3. 31. -/
+example : ¬ From1995 { World.base with periodEnd := some 19950331 } := by simp [From1995, World.base]
+example : ¬ From1995 { World.base with periodEnd := some 19950331, levy := .corporate, taxYear := some 1995 } := by
+  simp [From1995, World.base]
+/- 1995. 1. 1. 개시는 통과하고 1994. 12. 31.은 막는다. -/
+example : From1995 { World.base with periodStart := some 19950101 } := by simp [From1995, World.base]
+example : ¬ From1995 { World.base with periodStart := some 19941231 } := by simp [From1995, World.base]
+theorem ok1995 : OrdinaryOk { base 19960331 19960601 with periodStart := some 19950101 } := by
+  refine ⟨?_, ?_, ?_, by simp [From1995, base, World.base]⟩
+  · exact Or.inl (by simp [Filer1, base, World.base])
+  · simp [SubjectCovered, base, World.base]
+  · exact ⟨19960331, 19960601, Or.inr ⟨rfl, rfl⟩, rfl, Or.inl ⟨by simp [ProvisoApplies, base, World.base],
+      Or.inl (by decide)⟩⟩
+/- 종료일만: 법인세 1995. 12. 31.은 통과, 그 밖의 세목은 연도가 있어야 한다. -/
+example : From1995 { World.base with periodEnd := some 19951231, levy := .corporate } := by simp [From1995, World.base]
+example : ¬ From1995 { World.base with periodEnd := some 19951231 } := by simp [From1995, World.base]
+/- 상속세·증여세는 연도·개시일을 적어도 서지 않는다. -/
+example : ¬ From1995 { World.base with levy := .inheritanceOrGift, taxYear := some 2000, periodStart := some 20000101 } := by
+  simp [From1995, World.base]
 ```
