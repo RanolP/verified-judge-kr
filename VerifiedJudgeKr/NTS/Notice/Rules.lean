@@ -10,7 +10,8 @@ import VerifiedJudgeKr.Basic
 
 * `World`의 값은 모두 원자 사실이다(무엇이 고지서에 적혔고 빠졌는가, 누구에게 언제 보냈는가). 평가적 술어 필드는 없다.
 * `[]`·`none`·`false`는 "판결에서 옮기지 않았다"는 뜻이지 "없다"는 뜻이 아니다. 그래서 결론은 있음(`∈`, `= some`, `= true`)에서만 끌어낸다.
-* 치유(`PriorCured`)는 본문 요건(`Defective`)과 따로 둔다. 치유가 다투어지지 않은 위법 판결은 `Defective`까지만 증명한다.
+* 고지서의 흠(`Omitted`)과 위법 결론(`Defective`)을 나눈다. 치유된 사건에도 흠은 있으므로 `Omitted`는 위법 결론이 아니다.
+  `Defective`는 그 흠이 보완되지 않았다는 것(`NotInPrior`)까지 요구한다. 판결이 그 말을 하지 않은 위법 판결은 `Omitted`까지만 증명한다.
 -/
 
 namespace VJK.NTS.Notice
@@ -80,7 +81,7 @@ structure World where
   -- 첨부·사전 서면·추완
   heirListAttached : Bool         -- 상속인별 고지세액 명세서가 첨부됨
   priorDocs : List Doc            -- 과세처분에 앞서 보낸 서면
-  priorLacks : List Item          -- 사전에 보낸 서면에도 적혀 있지 않다고 인정된 사항
+  priorLacks : List Item          -- 사전 서면으로 보완되지 않았다고 법원이 인정·판단한 사항(서면에도 없거나, 보완할 서면이 없음)
   -- 보완 통지의 기한("상당한 기간")을 정하는 규칙은 없다. 사실만 옮긴다.
   suppliedDuringSuit : Bool       -- 빠진 사항을 소송 계속 중에야 보완 통지
   deliveredToEach : Bool          -- 공동상속인 각자에게 납세고지를 함
@@ -137,8 +138,8 @@ inductive Required (w : World) : Item → Prop where
   /-- 구 소득세법 시행령 제183조 제4항(1975-01-01 ~ 1995-12-31): 자산합산대상가족별 내용 부기. [법리] aggregation_both -/
   | aggregation : w.tax = some .income → w.aggregated = true → Required w .aggregation
 
-/-- 있어야 하는 사항이 빠진 고지. 치유가 없으면 그 과세처분은 위법(취소사유)이다. -/
-def Defective (w : World) : Prop := ∃ i, Required w i ∧ i ∈ w.missing
+/-- 있어야 하는 사항이 빠진 고지(고지서의 흠). 치유되었는지는 묻지 않는다. -/
+def Omitted (w : World) : Prop := ∃ i, Required w i ∧ i ∈ w.missing
 
 /-- 구 국세징수법 제9조의 사항이 모두 적혔고, 구 상속세법이 적용되는 증여세면 계산명세서도 붙었다. -/
 def Stated (w : World) : Prop :=
@@ -154,8 +155,14 @@ def Qualifies (k : DocKind) : Prop := k = .preNotice ∨ k = .auditResult
 /-- [법리] prior_doc_cure: 앞서 보낸 서면에 그 사항이 적혀 있으면 그 누락은 치유된다. -/
 def PriorCured (w : World) (i : Item) : Prop := ∃ d ∈ w.priorDocs, Qualifies d.kind ∧ i ∈ d.has
 
-/-- [법리] prior_doc_cure: 앞서 보낸 서면에도 없는 사항은 그 서면으로 치유되지 않는다. -/
+/-- [법리] prior_doc_cure: 앞서 보낸 서면에도 없거나 보완할 서면이 없는 사항은 치유되지 않는다.
+`priorDocs`에 적지 않은 것은 서면이 없다는 뜻이 아니므로 `¬ PriorCured`가 아니라 법원이 그렇게 말한 것을 받는다. -/
 def NotInPrior (w : World) (i : Item) : Prop := i ∈ w.priorLacks
+
+/-! ## 위법 -/
+
+/-- 필요적 기재사항이 빠졌고 그 흠이 보완되지 않은 고지. 그 과세처분은 위법(취소사유)이다. -/
+def Defective (w : World) : Prop := ∃ i, Required w i ∧ i ∈ w.missing ∧ NotInPrior w i
 
 /-! ## 무효 -/
 

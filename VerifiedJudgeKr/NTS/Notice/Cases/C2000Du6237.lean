@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "소외 2의 자산소득의 내용 및 소외 2가 위 원고와 연대하여 납부할 세액 등을 기재하지 아니한 사실" -/
   f3 : .aggregation ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) : Omitted w := by
   exact ⟨.aggregation, .aggregation hf.f1 hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
