@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s28] 원문: "원고는 임차권으로 이 사건 주택의 매수인인 피고에게 대항할 수 있다"
+
+**미증명** (no_facts): 후보 규칙의 Opposable은 경매 매수인에 대해 금반언이 아닐 것(¬DemandEstoppel, 곧 ¬buyerReliedOnDemand)을 요구한다. 판결문 전문에 매수인(피고)이 임차인의 배당요구를 믿었는지 말하는 구절이 없고 배당요구를 언급하는 문장도 없다. s28의 대항 가능은 결론이어서 전제로 받지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -49,12 +51,12 @@ structure Assessments (w : World) : Prop where
   /-- [s27] 원문: "원고의 주민등록은 원고가 전입신고를 마친 2014. 1. 27.부터 임대차를 공시하는 기능을 수행하고 있었다" -/
   a2 : ∀ d : Nat, 20140127 ≤ d → w.regPublic d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ w.lessorAuthorized ∧ Noticed w := by
-  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20140408, by simp [refDate, hf.f5, hf.f6],
-    effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f5⟩, ha.a1,
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LeaseCovered w ∧ EffectiveBefore w 20140408 ∧ w.lessorAuthorized ∧ Noticed w := by
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide), ha.a1,
     20140408, by simp [refDate, hf.f5, hf.f6], 20140127, by decide, ha.a2 20140127 (by decide)⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

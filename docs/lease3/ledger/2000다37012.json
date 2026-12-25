@@ -162,16 +162,20 @@
      "prop": "w.againstWill"
     }
    ],
-   "goal": "Opposable w ∧ MovedAgainstWill w",
    "doctrines_used": [
     "auction_senior"
    ],
-   "status": "proved",
-   "proof": "exact ⟨⟨⟨hf.f1, ha.a1⟩, 19950624, by simp [refDate, hf.f4, hf.f5],\n  effective_intro w 19950624 19920930 19921123 hf.f2 hf.f3 (by decide) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f4⟩, ⟨19950718, hf.f9⟩, ha.a2⟩",
+   "status": "unproved",
    "model": "delivered := some 19920930\nregistered := some 19921123\nrival := .auctionBuyer\nseniorDate := some 19950624\ndeposit := some 20000000\nsite := some .seoul\nmovedDate := some 19950718\nagainstWill := True",
    "note": "s8은 원심의 인정·판단을 소개한 문장이고 s10('원심이 확정한 바와 같이')·s11에서 대법원이 받아들였다. (1) 판결문은 목적물을 '이 사건 건물 일부'라고만 적고 주택이라고 직접 적지 않았다. 그래서 premises를 사실로 옮기지 않고, 법원이 피고를 '주택임차인'으로 보아 이 법을 적용한 판단을 Housing w(a1)로 받았다. (2) seniorDate(f5)는 원고의 '제1번 근저당권'과 원고의 신청에 따른 담보권실행 경매라는 구절에서 그 근저당권을 매각으로 소멸하는 최선순위 권리로 읽은 것이다(더 앞선 권리가 없다고 직접 말한 구절은 아니다. 검토 필요). 이 전제를 빼면 경매 매수인에 대한 기준일이 없어 미증명(no_facts)이 된다. (3) 임대인이 피고의 동의 없이 1995. 7. 18. 주민등록을 옮긴 것은 임차인이 스스로 옮긴 것이 아니므로 lostDate에 넣지 않았고(Rules.lean의 lostDate 설명), 1995. 8. 21.의 재전입도 registered로 옮기지 않았다. 법원이 처음 주민등록의 대항력이 유지된다고 했기 때문이다. 증명한 것은 제3조 제1항의 본문 요건이고, 이 판결의 실제 쟁점(제3자가 임의로 옮긴 주민등록)은 lostDate를 두지 않는 것으로만 반영된다. 낙찰대금 완납일은 날짜가 없어 rivalDate로 옮기지 않았다. (검토) a1의 구절을 일반론 형태의 결론 구절에서, 이 사건 피고를 주택임차인으로 가리키는 구절로 바꿨다. seniorDate(f5)는 이 영역의 다른 판결과 같은 기준(제1번·제1순위 근저당권의 설정등기일)으로 두었다. [다툰 점 검토 2026-12] 쟁점은 제3자가 주민등록을 옮긴 뒤에도 대항력이 유지되는지여서 목표에 MovedAgainstWill을 더했다.",
    "same_case_doctrine": [],
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Housing]"
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Housing]",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "후보 규칙의 Opposable은 경매 매수인에 대해 금반언이 아닐 것(¬DemandEstoppel, 곧 ¬buyerReliedOnDemand)을 요구한다. 판결문 전문에 매수인(원고)이 임차인의 배당요구를 믿었는지 말하는 구절이 없고 배당요구를 언급하는 문장도 없다. s10·s11의 대항력 유지는 결론이어서 전제로 받지 않았다.",
+   "partial": {
+    "goal": "LeaseCovered w ∧ EffectiveBefore w 19950624 ∧ MovedAgainstWill w",
+    "proof": "exact ⟨⟨hf.f1, ha.a1⟩, effective_intro w 19950624 19920930 19921123 hf.f2 hf.f3 (by decide) (by decide),\n  ⟨19950718, hf.f9⟩, ha.a2⟩"
+   }
   }
  ]
 }

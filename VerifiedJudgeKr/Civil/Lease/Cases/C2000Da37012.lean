@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s10] 원문: "주택임차인이 이미 취득한 대항력은 주민등록의 이전에도 불구하고 그대로 유지된다고 해석함이 상당하다"
+
+**미증명** (no_facts): 후보 규칙의 Opposable은 경매 매수인에 대해 금반언이 아닐 것(¬DemandEstoppel, 곧 ¬buyerReliedOnDemand)을 요구한다. 판결문 전문에 매수인(원고)이 임차인의 배당요구를 믿었는지 말하는 구절이 없고 배당요구를 언급하는 문장도 없다. s10·s11의 대항력 유지는 결론이어서 전제로 받지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -51,11 +53,12 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "주민등록이 주택임차인의 의사에 의하지 않고 제3자에 의하여 임의로 이전되었고, 또 기록에 의하면 그와 같이 주민등록이 잘못 이전된 데 대하여 주택임차인에게 책임을 물을 만한 사유도 없다고 인정되므로" -/
   a2 : w.againstWill
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ MovedAgainstWill w := by
-  exact ⟨⟨⟨hf.f1, ha.a1⟩, 19950624, by simp [refDate, hf.f4, hf.f5],
-    effective_intro w 19950624 19920930 19921123 hf.f2 hf.f3 (by decide) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f4⟩, ⟨19950718, hf.f9⟩, ha.a2⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LeaseCovered w ∧ EffectiveBefore w 19950624 ∧ MovedAgainstWill w := by
+  exact ⟨⟨hf.f1, ha.a1⟩, effective_intro w 19950624 19920930 19921123 hf.f2 hf.f3 (by decide) (by decide),
+    ⟨19950718, hf.f9⟩, ha.a2⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
