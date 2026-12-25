@@ -15,7 +15,8 @@
    "Lapsed w ∧ NoBarGround w",
    "Lapsed w ∧ ¬ w.waived ∧ NoBarGround w",
    "Lapsed w ∧ ¬ w.waived",
-   "Lapsed w ∧ LateAfterRelief w"
+   "Lapsed w ∧ LateAfterRelief w",
+   "Lapsed w ∧ ¬ w.obstructed ∧ (∀ d, ¬ w.barLiftedOn d) ∧ ∀ d, ¬ w.trustGivenOn d"
   ],
   "unlawful": [
    "¬ Lapsed w",

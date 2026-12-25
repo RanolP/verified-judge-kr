@@ -42,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w := by
-  exact ⟨.undisputed ha.a2, .managed hf.f3, .karaoke hf.f2, .circumvented ha.a1 hf.f1⟩
+  exact ⟨.undisputed ha.a2, .managed hf.f3, .karaoke hf.f2, .circumvented (Or.inl hf.f2) ha.a1 hf.f1⟩
 
 #assert_no_extra_axioms holding
 

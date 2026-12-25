@@ -116,7 +116,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "특정·사실 적시·명예훼손 내용·고의를 말하는 구절이 없다(다툼은 제310조뿐이다).",
+   "unproved_reason": "게시 글 원문, '게시내용에 포함된 사실', 대상 피해자, 비방하는 취지와 공공의 이익 부정은 판결문에 있다. 고의와 사회상규에 위배된다는 판단을 말하는 구절이 없다(다툼은 제310조뿐이다).",
    "model": "reach := some .public\nmainPartTrue := True\npublicInterest := False",
    "same_case_doctrine": []
   }

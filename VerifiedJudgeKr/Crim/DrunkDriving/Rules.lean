@@ -153,6 +153,9 @@ structure World where
   /-- [평가] 구역(`Place.premises`)이 현실적으로 불특정 다수의 사람 또는 차마가 통행할 수 있도록 공개된 장소로서
   도로교통법 제2조 제1호의 도로다. -/
   openToPublic : Prop
+  /-- 판결문이 음주운전 금지·측정 조문으로 "도로교통법 제41조"를 든다. 2006. 5. 31.까지의 번호(지금의 제44조)라
+  구법 사건임이 드러난다. -/
+  citesArt41 : Bool
   -- 판결문에 행위일도 구법 표기도 없고 적용 벌칙이 제148조의2인 사건의, 알 수 없는 행위일(`Unmarked`).
   -- 사실로 적는 필드가 아니다.
   unmarkedDate : Date
@@ -174,7 +177,7 @@ def byVersion (w : World) (onDate : Date → Prop) (onLaw : Nat → Prop) (onNon
 /-- 행위일·구법 표기가 없고 벌칙이 제148조의2인 사건. 그 조가 음주운전·측정불응의 벌칙이 된 것은 법률 제9580호
 (2009. 10. 2. 시행)부터이고 그 뒤 처벌기준과 구간이 바뀌었으므로, 2009. 10. 2. 이후의 알 수 없는 날에 `p`가
 성립하는지로 본다. 시기에 따라 갈리는 처벌기준·반복 가중은 참도 거짓도 증명되지 않는다.
-장소 요건(`OffRoadIncluded`)에는 쓰지 않았다. -/
+장소 요건(`OffRoadIncluded`)에서는 판결문이 구 제41조를 들면 쓰지 않는다. -/
 def Unmarked (w : World) (p : Date → Prop) : Prop :=
   w.penalty = some .art148_2 ∧ p (max 20091002 w.unmarkedDate)
 
@@ -200,7 +203,8 @@ def RoadOnly (w : World) : Prop :=
 /-- 제44조·제148조의2의 '운전'에 도로 외의 곳이 포함된다. 제2조 제24호(현행 제26호) 괄호
 (법률 제10382호 부칙 제1조 단서: 2011. 1. 24. 시행). 구법 표기로는 제10790호보다 뒤의 개정 전 법이어야 확실하다. -/
 def OffRoadIncluded (w : World) : Prop :=
-  byVersion w (fun d => 20110124 ≤ d) (fun n => 10790 < n) False
+  byVersion w (fun d => 20110124 ≤ d) (fun n => 10790 < n)
+    (w.citesArt41 = false ∧ Unmarked w (fun d => 20110124 ≤ d))
 
 /-- 측정거부죄의 주체가 "술에 취한 상태에 있는 자"다. 구 제109조 제3호(법률 제3744호, 1985. 2. 5.~1990. 11. 1.). -/
 def Art109Era (w : World) : Prop :=
@@ -239,6 +243,15 @@ def Era16037 (w : World) : Prop :=
 /-- 위와 같은 문언에 개인형 이동장치 제외 괄호가 붙은 판(법률 제17371호, 2020. 12. 10. 시행 ~ 제19158호 시행 전 2023. 4. 3.). -/
 def Era17371 (w : World) : Prop :=
   byVersion w (fun d => 20201210 ≤ d ∧ d < 20230404) (fun n => 17371 < n ∧ n ≤ 19158) (Unmarked w (fun d => 20201210 ≤ d ∧ d < 20230404))
+
+/-- 법률 제19158호 제148조의2 제1항 시행(2023. 4. 4., 부칙 제1조 단서) 이후다. -/
+def Since19158 (w : World) : Prop :=
+  byVersion w (fun d => 20230404 ≤ d) (fun n => 19158 < n) False
+
+/-- 제19158호 이후 재범 요건: 제44조 제1항 또는 제2항을 위반하여 벌금 이상의 형을 선고받고 그 형이 확정된 날부터
+10년 내의 재위반(부칙 제2조: 시행 전에 확정된 전과에도 적용). 이를 적을 사실 칸이 없어 `opaque`로 두어
+긍정도 부정도 증명되지 않게 한다. -/
+opaque TenYearPrior (w : World) : Prop
 
 /-! ## 운전: 제2조 제26호(구 제2조 제19호·제24호), 제44조 제1항(구 제41조 제1항) -/
 
@@ -339,15 +352,16 @@ def RefusalExcepted (w : World) : Prop := RequestUnlawful w ∨ Momentary w ∨ 
 * 법률 제16037호·제17371호 제148조의2 제1항: 제44조 제1항 또는 제2항을 2회 이상 위반한 사람(이번 위반을 포함해 센다).
 * [법리] 개정법 시행 전의 위반, 형이 실효되거나 사면된 전과도 포함한다(2012도10269, 2020도7154).
   형의 선고나 유죄 확정판결이 없어도 위반 사실이 인정되면 된다(2018도11378). 소년보호처분을 받은 전력도 포함한다(2018도6870).
-법률 제19158호(2023. 4. 4. 시행) 이후의 "형이 확정된 날부터 10년 내" 요건은 다루지 않는다. -/
+법률 제19158호(2023. 4. 4. 시행) 이후의 "형이 확정된 날부터 10년 내" 요건은 `TenYearPrior`로 미정이다.
+그 시기에는 전과 횟수와 무관하게 `RepeatSubject`가 `TenYearPrior`와 같아진다. -/
 def RepeatSubject (w : World) : Prop :=
   (Era2011 w ∧ ∃ n, w.priorDrunk = some n ∧ 2 ≤ n) ∨
-  ((Era16037 w ∨ Era17371 w) ∧
-    ((∃ n, w.priorDrunk = some n ∧ 1 ≤ n) ∨ (∃ n, w.priorRefusal = some n ∧ 1 ≤ n)))
+  ((Era16037 w ∨ Era17371 w ∨ (Since19158 w ∧ TenYearPrior w)) ∧
+    ((∃ n, w.priorDrunk = some n ∧ 1 ≤ n) ∨ (∃ n, w.priorRefusal = some n ∧ 1 ≤ n) ∨ Since19158 w))
 
-/-- 가중처벌 조항의 요건을 갖췄다. 2011년 판은 다시 제44조 제1항을 위반한 때만, 2019년 판은 제2항 위반도 포함한다. -/
+/-- 가중처벌 조항의 요건을 갖췄다. 2011년 판은 다시 제44조 제1항을 위반한 때만, 2019년 판부터는 제2항 위반도 포함한다. -/
 def Repeat (w : World) : Prop :=
-  RepeatSubject w ∧ (DrunkDriving w ∨ ((Era16037 w ∨ Era17371 w) ∧ Refusal w))
+  RepeatSubject w ∧ (DrunkDriving w ∨ ((Era16037 w ∨ Era17371 w ∨ Since19158 w) ∧ Refusal w))
 
 /-- 헌법재판소 위헌결정으로 소급해 효력을 잃은 부분이 적용되어 공소가 제기되었다(헌법재판소법 제47조 제3항).
 * 헌재 2021. 11. 25. 2019헌바446 등: 법률 제16037호 판 제148조의2 제1항 중 '제44조 제1항을 2회 이상 위반한 사람' 부분(2021도12856).
@@ -442,6 +456,7 @@ def World.base : World where
   refusalClear := True
   unableToBlow := False
   openToPublic := False
+  citesArt41 := false
   unmarkedDate := 0
 
 end VJK.Crim.DrunkDriving

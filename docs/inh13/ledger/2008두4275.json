@@ -580,7 +580,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "원심에서 피상속인이 비거주자라는 사실(a12), 문제된 채무가 연대보증채무이고 가압류되었다는 사실(a35·a39)을 가져왔다. 그 채무가 국내 사업장 장부로 확인되는 채무가 아니라는(inBusinessBooks = false) 구절은 대법원·원심에 없어, 그 가정 아래의 ¬ Deductible w까지만 부분 증명했다.",
+   "unproved_reason": "원심에서 피상속인이 비거주자라는 사실(a12), 문제된 채무가 연대보증채무이고 가압류되었다는 사실(a35·a39)을 가져왔다. 그 채무가 국내 사업장 장부로 확인되는 채무가 아니라고 말하는 구절은 대법원·원심에 없다. 규칙 설명은 Bool 필드의 false를 '법원이 인정하지 않았다(증명이 없다고 본 경우 포함)'로 정하지만, 언급이 없는 것을 inBusinessBooks = false 전제로 적을지는 사람이 정할 일이어서 그 가정 아래의 ¬ Deductible w까지만 부분 증명했다.",
    "model": "lawBefore := some 6780\ndeath := some 20020914\nresident := some false\nitem := .guaranty\nsecurity := some .attachment",
    "note": "f2의 출처 s14는 제2점(주식 평가)에 관한 원심 인정사실 소개 문장이고 대법원이 s15에서 원심 판단을 수긍했다. 옛 추출의 resident·security 값은 법리 문장(s9)에서 미루어 짐작한 것이어서 옮기지 않았다.",
    "same_case_doctrine": [],

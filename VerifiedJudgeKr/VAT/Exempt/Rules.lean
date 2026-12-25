@@ -174,9 +174,25 @@ inductive Activity
   | engineeringDesign
   /-- 방송을 하였다(프로그램 진행 중의 고지 포함). -/
   | broadcasting
+  /-- 고속철도로 여객을 실어 날랐다. -/
+  | highSpeedRail
+  /-- 무도학원 또는 자동차운전학원에서 가르쳤다. -/
+  | danceOrDrivingSchool
+  /-- 미용 목적의 성형수술(쌍꺼풀·코성형·유방확대축소·지방흡인·주름살제거)을 하였다. -/
+  | cosmeticSurgery
+  /-- 우정사업조직이 소포우편물을 방문접수하여 배달하였다. -/
+  | parcelPickup
+  /-- 골프장·스키장 등 운동시설을 운영하였다. -/
+  | sportsFacilityOperation
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
+
+/-- 날짜를 모르는 공급이 어느 기준일 전인지. 속이 가려져 있어 참도 거짓도 증명되지 않는다. -/
+opaque unknownBefore : Date → Prop
+
+/-- 국가 등이 하는 과세 업종의 단서 예외(군 복지, 구내식당 등)에 드는지 모를 때의 값. -/
+opaque unknownStateException : Prop
 
 structure World where
   /-- 공급자가 한 일. -/
@@ -307,17 +323,38 @@ structure World where
   providedToInsurer : Option Bool := none
   /-- 공급자가 근로자를 고용하였다. `none`은 판결문에 없음. -/
   employsWorkers : Option Bool := none
+  /-- [평가] 개시일이 판결에 없는 그 용역의 제공이 1999. 1. 1. 전에 개시되었다. -/
+  unknownStartBefore1999 : Prop := False
+  /-- [평가] 개시일이 판결에 없는 그 용역의 제공이 2002. 1. 1. 이후에 개시되었다. -/
+  unknownStartFrom2002 : Prop := False
+  /-- [평가] 공급일이 판결에 없는 그 공급이 2006. 7. 1. 전에 있었다. -/
+  unknownSupplyBeforeJuly2006 : Prop := False
+  /-- [평가] 공급일이 판결에 없는 공급이 그 기준일 전이다. 말하지 않으면 정해지지 않는다. -/
+  undatedBefore : Date → Prop := unknownBefore
+  /-- [평가] 국가 등의 부동산임대·도소매·음식숙박·운동시설 운영 가운데 영 제38조 제3호 단서의 예외다. -/
+  stateException : Prop := unknownStateException
 
 def World.base : World := {}
 
-/-! ## 적용례의 기준일 -/
+/-! ## 적용례의 기준일
 
-/-- 부칙이 "용역의 제공이 개시되는 분"부터 적용하는 개정의 기준일. 개시일이 판결에 있으면 개시일,
-없으면 공급일로 가른다(대통령령 제15973호 부칙 제4조, 제17460호 부칙 제3조 제4항). -/
-def StartDate (w : World) : Option Date :=
-  match w.serviceStartDate with
-  | some d => some d
-  | none => w.supplyDate
+부칙이 "용역의 제공이 개시되는 분"부터 적용하는 개정의 기준(대통령령 제15973호 부칙 제4조, 제17460호 부칙
+제3조 제4항). 개시는 공급보다 늦지 않으므로, 공급일이 기준일 전이면 개시도 전이다. 반대 방향은 성립하지 않아
+개시일을 모르고 공급일로도 정해지지 않으면 불투명한 평가 술어에 맡긴다. -/
+
+/-- 제공 개시가 1999. 1. 1. 전이다. -/
+def StartedBefore1999 (w : World) : Prop :=
+  (∃ d, w.supplyDate = some d ∧ d < 19990101) ∨ (∃ d, w.serviceStartDate = some d ∧ d < 19990101) ∨
+    (w.serviceStartDate = none ∧ w.unknownStartBefore1999)
+
+/-- 제공 개시가 2002. 1. 1. 이후다. -/
+def StartedFrom2002 (w : World) : Prop :=
+  (¬ ∃ d, w.supplyDate = some d ∧ d < 20020101) ∧
+    ((∃ d, w.serviceStartDate = some d ∧ 20020101 ≤ d) ∨ (w.serviceStartDate = none ∧ w.unknownStartFrom2002))
+
+/-- 공급일이 기준일 전이다. 공급일이 없으면 평가 술어에 맡긴다. -/
+def SuppliedBefore (w : World) (c : Date) : Prop :=
+  (∃ d, w.supplyDate = some d ∧ d < c) ∨ (w.supplyDate = none ∧ w.undatedBefore c)
 
 /-! ## 법 제12조 제1항 제6호: 여객운송용역 -/
 
@@ -326,7 +363,10 @@ def StartDate (w : World) : Option Date :=
 def CarFerry (w : World) : Prop :=
   w.carriesVehicles = true ∧ w.vehicleDeckRestricted = some true ∧ w.longDistance = some true
 
-def TransportExempt (w : World) : Prop := w.activity = .passengerTransport ∧ ¬ CarFerry w
+/- 고속철도는 대통령령 제18175호(2004. 1. 1. 시행, 부칙 제2조: 시행 후 공급분)부터 과세다. -/
+def TransportExempt (w : World) : Prop :=
+  (w.activity = .passengerTransport ∧ ¬ CarFerry w) ∨
+    (w.activity = .highSpeedRail ∧ SuppliedBefore w 20040101)
 
 /-! ## 법 제12조 제1항 제10호: 금융·보험용역 -/
 
@@ -337,7 +377,7 @@ def CoreFinance (w : World) : Prop :=
   w.activity = .insuranceUnderwriting ∨ w.activity = .coreBanking ∨
     w.activity = .housingFundLotteryIssue ∨ -- [법리 2003두13632] 스스로 주체가 된 주택복권 발행
     (w.activity = .insuranceInvestigation ∧ w.providedToInsurer = some true ∧
-      ∃ d, StartDate w = some d ∧ 20020101 ≤ d)
+      StartedFrom2002 w)
 
 /-! ## 법 제12조 제1항 제15호: 도서관 등 입장 -/
 
@@ -374,7 +414,7 @@ def OccasionalService (w : World) : Prop :=
 2002. 1. 1. 이후 제공이 개시되는 분(부칙 제3조 제4항). -/
 def PerformancePayService (w : World) : Prop :=
   w.supplierForm = some .individual ∧ w.independentCapacity ∧ w.usesPhysicalFacilities = false ∧
-    w.employsWorkers = some false ∧ w.payPerResult = true ∧ ∃ d, StartDate w = some d ∧ 20020101 ≤ d
+    w.employsWorkers = some false ∧ w.payPerResult = true ∧ StartedFrom2002 w
 
 def PersonalService (w : World) : Prop :=
   (w.supplierForm = some .individual ∧ w.activity = .copyrightRoyalty) ∨
@@ -391,7 +431,10 @@ def MedicalAct (w : World) : Prop := w.treatsOrPrevents ∨ w.hazardousWithoutEx
 def QualifiedSupplier (w : World) : Prop := w.medicalSupplier = some true ∧ w.unqualifiedOpener = false
 
 /-- 시행령 제29조 제1호(의료행위)·제2호(안마사 등). -/
-def MedicalExempt (w : World) : Prop := QualifiedSupplier w ∧ (MedicalAct w ∨ w.activity = .massage)
+/- 미용 목적 성형수술은 대통령령 제22578호(부칙 제1조 단서·제4조: 2011. 7. 1.부터)로 빠졌다. -/
+def MedicalExempt (w : World) : Prop :=
+  QualifiedSupplier w ∧ (MedicalAct w ∨ w.activity = .massage) ∧
+    (w.activity = .cosmeticSurgery → SuppliedBefore w 20110701)
 
 /-- 시행령 제29조의 장의업자가 제공하는 장의용역. -/
 def FuneralExempt (w : World) : Prop := w.activity = .funeral
@@ -404,7 +447,10 @@ def WasteExempt (w : World) : Prop :=
 /-! ## 법 제12조 제1항 제5호: 교육용역 (시행령 제30조) -/
 
 /-- [법리] '그 밖의 비영리단체'도 교육시설관련법의 허가·인가 등을 받은 곳이어야 한다. 청소년수련시설은 옮기지 않았다. -/
-def EducationExempt (w : World) : Prop := w.activity = .teaching ∧ w.facilityLawApproval = some true
+/- 무도학원·자동차운전학원은 대통령령 제22578호(부칙 제1조 단서·제4조: 2011. 7. 1.부터)로 빠졌다. -/
+def EducationExempt (w : World) : Prop :=
+  (w.activity = .teaching ∧ w.facilityLawApproval = some true) ∨
+    (w.activity = .danceOrDrivingSchool ∧ w.facilityLawApproval = some true ∧ SuppliedBefore w 20110701)
 
 /-! ## 시행령 제33조 제1항 제11호: 여신전문금융업 -/
 
@@ -420,14 +466,22 @@ def LeaseFinance (w : World) : Prop :=
 자기 계산으로 운영하면 그 단체에 부동산임대를 한 것이고, 국가 등의 부동산임대업은 시행령이 면세에서 뺀다.
 그 밖의 제외 업종은 옮기지 않았다. -/
 def GovernmentSupply (w : World) : Prop :=
-  w.account = some .state ∧ ¬ (w.facilityEntrusted = true ∧ w.operatorOwnAccount = true)
+  w.account = some .state ∧ ¬ (w.facilityEntrusted = true ∧ w.operatorOwnAccount = true) ∧
+    -- 영 제38조의 제외 업종: 제18175호(고속철도 2004. 1. 1., 방문접수 소포 2005. 1. 1.), 제19330호(제3호 2007. 1. 1.)
+    (w.activity = .highSpeedRail → SuppliedBefore w 20040101) ∧
+    (w.activity = .parcelPickup → SuppliedBefore w 20050101) ∧
+    (w.activity = .buildingLease ∨ w.activity = .goodsSale ∨ w.activity = .roomRental ∨
+      w.activity = .foodSaleWithDining ∨ w.activity = .sportsFacilityOperation →
+        SuppliedBefore w 20070101 ∨ w.stateException)
 
 /-! ## 조세특례제한법 제106조 제1항 제6호: 정부업무대행단체 -/
 
 /-- 시행령 제106조 제8항 단서 제7호(대통령령 제19329호): 주차장운영업은 2006. 7. 1.부터 제외
-(같은 영 부칙 제1조 단서). 고유목적사업 요건과 다른 제외 업종은 옮기지 않았다. -/
+(같은 영 부칙 제1조 단서). 고유목적사업 요건과 다른 제외 업종은 옮기지 않았다.
+주차장운영업은 공급일을 모르면 `unknownSupplyBeforeJuly2006`에 달려 어느 쪽도 증명되지 않는다. -/
 def AgentBodyExempt (w : World) : Prop :=
-  w.govAgentBody = true ∧ (w.activity = .parkingOperation → ∃ d, w.supplyDate = some d ∧ d < 20060701)
+  w.govAgentBody = true ∧ (w.activity = .parkingOperation →
+    (∃ d, w.supplyDate = some d ∧ d < 20060701) ∨ (w.supplyDate = none ∧ w.unknownSupplyBeforeJuly2006))
 
 /-! ## 법 제12조 제1항 제1호: 미가공식료품과 비식용 국산 농·축·수·임산물 (시행령 제28조) -/
 
@@ -484,17 +538,17 @@ def QuasiLoanInterestExempt (w : World) : Prop :=
 /-- 구 기술용역육성법의 기술용역(고도의 과학기술을 응용한 검사 등)만 옮겼다. 공급자가 외국법인이어도 된다.
 
 제2호 (다)목과 제1호 (다)목의 설계·기술용역은 대통령령 제15973호로 삭제되었다. 같은 영 부칙 제4조에 따라
-1999. 1. 1. 이후 제공이 개시되는 분부터 과세다. 아래 네 규칙은 개시일(`StartDate`)이 그 전인 것이 알려진
+1999. 1. 1. 이후 제공이 개시되는 분부터 과세다. 아래 네 규칙은 개시(`StartedBefore1999`)가 그 전인 것이 알려진
 경우만 담는다. -/
 def TechServiceExempt (w : World) : Prop :=
-  w.activity = .facilityInspection ∧ w.highTechApplied ∧ ∃ d, StartDate w = some d ∧ d < 19990101
+  w.activity = .facilityInspection ∧ w.highTechApplied ∧ StartedBefore1999 w
 
 /-! ## 시행령 제35조 제2호 (다)목: 외국 기술사업자 -/
 
 /-- [법리 89누4123] 과학기술처장관의 승인을 얻은 외국단체도 기술사업 또는 유사한 업을 영위하는 자다. -/
 def ForeignTechExempt (w : World) : Prop :=
   w.activity = .technicalService ∧ w.foreignTechCorporation = true ∧ w.scienceMinisterApproval = true ∧
-    ∃ d, StartDate w = some d ∧ d < 19990101
+    StartedBefore1999 w
 
 /-! ## 법 제12조 제1항 제18호: 국가 등에 무상으로 공급하는 재화·용역 -/
 
@@ -525,13 +579,13 @@ def HousingExempt (w : World) : Prop := w.activity = .buildingLease ∧ w.actual
 def IndividualTechService (w : World) : Prop :=
   w.supplierForm = some .individual ∧ w.orderedDirectly = true ∧ w.suppliesMain = false ∧
     (w.activity = .engineeringDesign ∨ (w.activity = .technicalService ∧ w.highTechApplied)) ∧
-    ∃ d, StartDate w = some d ∧ d < 19990101
+    StartedBefore1999 w
 
 /-- 기술사업·설계제도사업 등. [법리 95누7376, 98두2119] 기술사·건축사 또는 동급 이상의 자격이 있어야 하고,
 [법리 98두2713] 과세사업에 부수되지 않아야 한다. -/
 def QualifiedTechBusiness (w : World) : Prop :=
   (w.activity = .engineeringDesign ∨ w.activity = .technicalService) ∧
-    w.technicalQualification = some true ∧ ¬ Incidental w ∧ ∃ d, StartDate w = some d ∧ d < 19990101
+    w.technicalQualification = some true ∧ ¬ Incidental w ∧ StartedBefore1999 w
 
 /-! ## 법 제12조 제1항 제7호: 방송 (광고 제외) -/
 

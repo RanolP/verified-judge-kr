@@ -102,8 +102,8 @@ structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "편집저작물을 작성할 권리까지 이전받았다고 인정할 만한 자료가 없으므로" -/
   a1 : ¬ w.compilationRightTransferred
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
-  exact .noRight (.compilationNotTransferred hf.f1 ha.a1)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CompilationRightNotInfringed w := by
+  exact .notTransferred hf.f1 ha.a1
 
 #assert_no_extra_axioms holding
 

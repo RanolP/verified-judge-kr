@@ -57,7 +57,7 @@ def model : World :=
     rational := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, ⟨some 300, 0, false, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model, World.base], by simp [TieQualifies]⟩, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨rfl, rfl, ⟨some 300, 0, false, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model, World.base], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

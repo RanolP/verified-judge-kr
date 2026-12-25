@@ -325,7 +325,7 @@
     "src": "s12",
     "quote": "정당한 것으로 수긍할 수 있고"
    },
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 1건당 30,000원 이하 취재비가 접대비인가이다. 원심의 '취재활동에 통상 소요되는 비용의 한도액'은 접대비가 아니라는 결론을 달리 적은 것이어서 받으면 순환이고, 금액 기준을 접대비 부정으로 잇는 조문·법리 규칙이 없다.",
    "model": "",
    "same_case_doctrine": []
@@ -397,7 +397,7 @@
     "src": "s19",
     "quote": "접대비에 해당하지 않는다고 판단한 부분은 정당한 것으로 수긍할 수 있으나"
    },
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 진행요원·심사위원 다과·음료비가 접대비인가이다. 인정 문장은 '사회통념상 용인할 수 있는 통상의 비용'(s18)뿐이어서 받으면 결론을 되풀이한다.",
    "model": "",
    "same_case_doctrine": []

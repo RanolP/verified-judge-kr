@@ -212,7 +212,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "이 쟁점은 조세회피 목적(단서 제1호)이다. 법원은 목적이 없었다는 점의 증명이 부족하다는 원심을 수긍했을 뿐(s17, s18) 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없고, 추정·증명책임 규칙은 Rules.lean에 명제로 옮겨져 있지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. 본문 요건(Deemed w)도 이 사건 주식이 원고 이름으로 주주명부에 명의개서되었다는 구절이 없어('자신의 명의로 배정받았다'뿐) Recorded w가 나오지 않는다.",
+   "unproved_reason": "이 쟁점은 조세회피 목적(단서 제1호)이다. 법원은 목적이 없었다는 점의 증명이 부족하다는 원심을 수긍했다(s17, s18). 지금 규칙(NoAvoidance)은 증명 부족 판단을 w.avoidance로 받는다. 이 쟁점에는 아직 그 전제를 옮기지 않았다. 옮기면 ¬ NoAvoidance w는 규칙에서 나온다. 본문 요건(Deemed w)은 이 사건 주식이 원고 이름으로 주주명부에 명의개서되었다는 구절이 없어('자신의 명의로 배정받았다'뿐) Recorded w가 나오지 않는다.",
    "partial": {
     "goal": "Has w 4283 19910101 ∧ Target w ∧ NewTrust w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, Or.inr (Or.inl hf.f3), ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"

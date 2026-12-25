@@ -100,12 +100,6 @@
      "prop": ".holder ∈ w.issuedBonds"
     },
     {
-     "name": "f2",
-     "src": "s8",
-     "quote": "이를 영풍산업에게 대여하면서 대여기간을 1996. 4. 12.까지, 이율은 사채 이율과 동일한 연 11%로 정하고, 사채발행과 관련한 수수료 등 제반비용을 영풍산업이 부담하도록 하였으며, 원고는 이를 관계회사 대여금으로",
-     "prop": ".holder ∈ w.lentToRelated"
-    },
-    {
      "name": "f3",
      "src": "s8",
      "quote": "1993. 4. 13.",
@@ -119,17 +113,13 @@
     }
    ],
    "assessments": [],
-   "model": "issuedBonds := [.holder],\nlentToRelated := [.holder],\ndate := some 19930413,\ntaxed := some .holder",
-   "status": "proved",
-   "goal": "BondIssuerLentToRelated w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f4⟩",
-   "doctrines_used": [
-    "bond_issuer"
-   ],
-   "note": "같은 사건 법리(s9)로 증명. 지급이자 손금불산입·인정이자 계산의 당부는 말하지 않는다(약한 목표).",
-   "same_case_doctrine": [
-    "bond_issuer"
-   ]
+   "model": "issuedBonds := [.holder],\ndate := some 19930413,\ntaxed := some .holder",
+   "status": "unproved",
+   "doctrines_used": [],
+   "note": "사채 발행 회사가 채무자라는 법리(s9)는 규칙 bond_issuer에 있다. 빠진 것은 특수관계의 인정사실이다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "BondIssuerLentToRelated가 요구하는 `lentToRelated`(특수관계인에게 대여)를 뒷받침하는 법원의 인정 문장이 없다. s8에서 '특수관계에 있는 영풍산업'과 '모기업'은 원고 주장을 옮긴 부분에만 있다. 원심 인정의 '관계회사 대여금'은 회계처리 사실이지 특수관계 인정이 아니다."
   }
  ]
 }

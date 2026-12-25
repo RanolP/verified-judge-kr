@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.roomCount = some 9
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : OldRule w 499 592 19891113 19930910 ∧ ∃ n, w.roomCount = some n ∧ 1 ≤ n := by
+theorem partial_holding (w : World) (hf : Findings w) : OldRule w 436 592 19850902 19930910 ∧ ∃ n, w.roomCount = some n ∧ 1 ≤ n := by
   refine ⟨?_, 9, hf.f3, by decide⟩
   simp [OldRule, DecreeV, RuleV, inForce, hf.f1, hf.f2]
 

@@ -25,18 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: content_ethics
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "음란한 내용이 담긴 영상저작물" -/
-  f1 : w.obsceneContent
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "음란한 내용이 담긴 영상저작물도" -/
   a1 : w.creativityUndisputed
+  /-- [s11] 원문: "음란한 내용이 담긴 영상저작물" -/
+  a2 : w.obsceneContent
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Protected w := by
-  exact .despiteContent hf.f1 ha.a1
+theorem holding (w : World) (ha : Assessments w) : Protected w := by
+  exact .despiteContent ha.a2 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +43,8 @@ def model : World :=
     obsceneContent := True
     creativityUndisputed := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

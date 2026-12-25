@@ -336,8 +336,14 @@ def NoticeTarget (w : World) : Prop :=
 
 /-- 그 사유로 통지를 생략할 수 있다. -/
 def NoticeExcuse (w : World) : NoticeGround → Prop
-  -- [법리] 감사원 지시는 예외 사유가 아니다(2015두52326).
-  | .auditBoardDirective => False
+  -- [법리] 감사원 지시는 예외 사유가 아니다(2015두52326). 2017. 2. 7.부터는 감사원법 제33조 시정요구에 따른 처분에서
+  -- 시정요구 전에 소명안내를 받았으면 세액 기준 통지(업무감사 결과·과세자료 통지는 아니다)를 하지 않는다:
+  -- 국세기본법 시행령 제63조의14 제2항 제3호 단서(대통령령 제27833호, 부칙 제1조: 공포일 시행, 이 단서의 적용례는 없다),
+  -- 2019. 1. 1.부터 법 제81조의15 제1항 제3호 단서(법률 제16097호, 부칙 제1조), 2025. 1. 1.부터 같은 호 가목
+  -- (법률 제20611호, 부칙 제9조: 시행 이후 납부고지분). 소명안내를 받았는지 적을 칸이 없어, 이 시기에는 법원이
+  -- `noticeHeld`로 판단한 때만 가른다.
+  | .auditBoardDirective =>
+      (∃ d, w.dispDate = some d ∧ 20170207 ≤ d) ∧ ¬ w.otherNoticeTarget ∧ w.noticeHeld .auditBoardDirective
   -- [법리] 3개월 규정은 심사의 예외일 뿐 통지의 예외가 아니다(2023두41659).
   | .limitation => False
   | .special => w.noticeHeld .special

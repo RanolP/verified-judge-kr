@@ -199,7 +199,7 @@
    "status": "proved",
    "proof": "have _ := hf\nintro d\nexact ha.a3 d.2.2",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\ntiesFromTaxpayer := [.investee (some 300)]\nrational := True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨some 300, 0, false, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model, World.base], by simp [TieQualifies]⟩, ?_, ?_⟩⟩ <;> simp [model, World.base]",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨some 300, 0, false, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model, World.base], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, ?_⟩⟩ <;> simp [model, World.base]",
    "note": "증명은 경제적 합리성 판단(a3)만 쓴다. 문제된 행위가 채무보증과 그 뒤의 주식·전환사채 양도(양수인은 나승렬 등)로 이루어진 일련의 행위여서 form을 하나로 정하지 못해 옮기지 않았고, 그래서 이익 분여 부정(a2)에서 유형 불해당을 끌어내는 길은 쓰지 않았다. 모회사의 출자비율을 말하는 구절이 없어 f3은 존재 명제로만 옮겼다.",
    "same_case_doctrine": []
   }

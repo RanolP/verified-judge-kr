@@ -130,7 +130,7 @@
    "model": "activity := .insuranceInvestigation\nsupplyDate := some 19910101\nserviceStartDate := some 19901231",
    "status": "proved",
    "goal": "¬ CoreFinance w ∧ ¬ Incidental w",
-   "proof": "have h : ¬ ∃ d, StartDate w = some d ∧ 20020101 ≤ d := by\n  obtain ⟨d, hd, hlt⟩ := hf.f4\n  rintro ⟨e, he, hle⟩\n  simp [StartDate, hd] at he\n  subst he\n  exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)\nsimp [CoreFinance, Incidental, hf.f1, hf.f2, h]",
+   "proof": "have h : ¬ StartedFrom2002 w := by\n  obtain ⟨d, hd, hlt⟩ := hf.f4\n  rintro ⟨_, ⟨e, he, hle⟩ | ⟨hn, _⟩⟩\n  · rw [hd] at he; cases he; exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)\n  · rw [hd] at hn; cases hn\nsimp [CoreFinance, Incidental, hf.f1, hf.f2, h]",
    "same_case_doctrine": [
     "coreInsurance"
    ]

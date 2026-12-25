@@ -261,7 +261,7 @@
    ],
    "model": "usedBeyondUseTerms := True\ncopyMadeWithHolderPermission := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "ReproductionRightNotInfringed w",
    "proof": "exact .termsBreachOnly ha.a1 hf.f1",
    "doctrines_used": [
     "terms_breach"
@@ -306,7 +306,7 @@
    ],
    "model": "ramCopyInNormalRun := True\nramCopyHasOwnEconomicValue := False\ncopyMadeWithHolderPermission := True",
    "status": "proved",
-   "goal": "NotInfringes w",
+   "goal": "ReproductionRightNotInfringed w",
    "proof": "exact .temporaryCopy hf.f1 ha.a1 ha.a2",
    "doctrines_used": [
     "temporary_copy"

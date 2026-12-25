@@ -854,6 +854,28 @@
       "src": "s18",
       "quote": "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
      }
+    },
+    {
+     "name": "f7",
+     "src": "b9",
+     "quote": "2008 사업연도(2008. 4. 1.부터 2009. 3. 31.까지)",
+     "prop": "w.fiscalStart = some 20080401",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s18",
+      "quote": "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
+     }
+    },
+    {
+     "name": "f8",
+     "src": "b9",
+     "quote": "2008 사업연도(2008. 4. 1.부터 2009. 3. 31.까지)",
+     "prop": "w.fiscalEnd = some 20090331",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s18",
+      "quote": "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
+     }
     }
    ],
    "assessments": [
@@ -882,8 +904,8 @@
     },
     {
      "name": "a5",
-     "src": "b81",
-     "quote": "이 사건 각 토지를 ‘사옥 신축’ 목적으로 취득하였으므로",
+     "src": "b82",
+     "quote": "건물 신축 목적으로 건물이 있는 토지를 취득할 경우 취득할 때 이미 철거를 예정하고 있으므로",
      "prop": "w.demolitionForeseen",
      "accepted": {
       "how": "affirmed",
@@ -908,7 +930,7 @@
     "quote": "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
    },
    "status": "proved",
-   "model": "acquired := some 20030902\nrestrictedFrom := some 20030725\ndisposed := some 20090107\nground := .unused\nblocksPurpose := False\ndirectlyUsed := False\ngracePassed := True\nfiscalYear := some 2008\ndemolishedOn := some 20031009\ndemolitionForeseen := True",
+   "model": "acquired := some 20030902\nrestrictedFrom := some 20030725\ndisposed := some 20090107\nground := .unused\nblocksPurpose := False\ndirectlyUsed := False\ngracePassed := True\nfiscalYear := some 2008\nfiscalStart := some 20080401\nfiscalEnd := some 20090331\ndemolishedOn := some 20031009\ndemolitionForeseen := True",
    "doctrines_used": [
     "purpose_restriction",
     "admin_restriction",
@@ -918,7 +940,7 @@
     "foreseen_demolition",
     "purpose_restriction"
    ],
-   "note": "판단 전제 a2(원심 s17)와 a5·a6(원심이 인용한 제1심)은 s18이, a4(원심 s12)는 s13이 수긍했다. s12·s13은 비사업용 토지 쟁점의 것이지만 같은 토지의 같은 취득 목적을 말하고, 업무무관 쪽도 '동일한 이유'로 판단했다(b85, a36). a4: ¬Restricted를 2003. 7. 25. 조례가 취득 전이라는 날짜만으로 닫으면 원고의 주된 다툼인 2007. 2. 1. 변경고시(취득 후)를 판단하지 않게 되므로 취득 목적 판단으로 닫는다. a3은 원심이 인용한 제1심(b87)의 판단이며, 원심은 이 부분을 고치지 않았다(a11~a41). a3의 '5년 경과'는 World가 담는 제1토지(2003. 9. 2. 취득, 2009. 1. 7. 양도)에 맞는다. 제4토지(2004. 12. 31. 취득)는 양도일까지 5년이 되지 않아 b87의 '각 부동산'이라는 문장과 날짜가 맞지 않는다(그 토지는 유예기간 중 양도이고 그 갈래는 규칙에 없다). 다툰 예외(건축물 철거 5년 = 규칙 제26조 제5항 제16호, 정당한 사유 = 제29호)를 목표에 넣었다. a6은 다툰 요건 자체의 판단이다.",
+   "note": "판단 전제 a2(원심 s17)와 a5·a6(원심이 인용한 제1심)은 s18이, a4(원심 s12)는 s13이 수긍했다. s12·s13은 비사업용 토지 쟁점의 것이지만 같은 토지의 같은 취득 목적을 말하고, 업무무관 쪽도 '동일한 이유'로 판단했다(b85, a36). a4: ¬Restricted를 2003. 7. 25. 조례가 취득 전이라는 날짜만으로 닫으면 원고의 주된 다툼인 2007. 2. 1. 변경고시(취득 후)를 판단하지 않게 되므로 취득 목적 판단으로 닫는다. a3은 원심이 인용한 제1심(b87)의 판단이며, 원심은 이 부분을 고치지 않았다(a11~a41). a5는 건물 신축 목적 취득이면 철거를 예정한 것이라는 제1심 문장이고, 이 사건이 '사옥 신축' 목적 취득이라는 것은 b81이 말한다. a3의 '5년 경과'는 World가 담는 제1토지(2003. 9. 2. 취득, 2009. 1. 7. 양도)에 맞는다. 제4토지(2004. 12. 31. 취득)는 양도일까지 5년이 되지 않아 b87의 '각 부동산'이라는 문장과 날짜가 맞지 않는다(그 토지는 유예기간 중 양도이고 그 갈래는 규칙에 없다). 다툰 예외(건축물 철거 5년 = 규칙 제26조 제5항 제16호, 정당한 사유 = 제29호)를 목표에 넣었다. a6은 다툰 요건 자체의 판단이다.",
    "goal": "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified ∧ ¬ DemolitionExempt w",
    "proof": "refine ⟨?_, ?_, ha.a6, fun h => h.2.1 ha.a5⟩\n· simp only [RealtyBody, hf.f4]\n  exact ⟨ha.a2, Or.inl ha.a3⟩\n· rintro ⟨_, h, _⟩\n  exact ha.a4 h"
   }

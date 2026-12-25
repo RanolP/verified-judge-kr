@@ -171,7 +171,7 @@
    "goal": "AltPerfected w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨x, hx⟩ := hf.f5\nexact ⟨x, 20090310, hx, hf.f8⟩",
+   "proof": "obtain ⟨x, hx⟩ := hf.f5\nexact ⟨x, 20090310, hx, hf.f8, by decide⟩",
    "model": "deposit := some 700000000\ndelivered := some 20090306\naltReport := some 20090310\nrivalDate := some 20130410",
    "note": "약한 목표(대항요건 구비)만 증명했다. 법원은 외국국적동포의 국내거소신고에 주민등록과 같은 법적 효과를 인정했는데(s7, s14), World에는 국내거소신고를 담는 필드도 그 법리도 없어 '주민등록을 마친 것으로 본다'는 법원의 판단(a1)을 전제로 받았다(날짜 없이 존재만). 인도일은 '그 무렵'으로만 적혀 날짜를 옮기지 못했고(f5는 인도 사실만), 그래서 양수인 소외 4(2013. 4. 10. 등기)에 대한 Opposable w(EffectiveBefore)는 증명하지 못했다. 모델의 인도일·등록일 값은 가정을 만족시키는 예일 뿐이다. 양수인의 임대인 지위 승계와 양도인의 보증금반환채무 소멸(법 제3조 제4항, s9)은 규칙 밖이다. [다툰 점 검토 2026-12] 외국인등록·거소신고가 주민등록에 갈음하는지가 다툰 점이다. 판단 전제로 ‘주민등록 요건이 있다’를 받던 것을 버리고, 신고를 사실(altReport)로 받아 규칙 AltPerfected로 증명한다.",
    "same_case_doctrine": []

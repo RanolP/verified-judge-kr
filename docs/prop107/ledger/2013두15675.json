@@ -128,7 +128,7 @@
    ],
    "status": "proved",
    "goal": "¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w",
-   "proof": "refine ⟨not_owner_of_installmentBuyer w hf.f2, fun h => ?_⟩\nhave g := h.2.1\nrw [hf.f3] at g; simp at g",
+   "proof": "refine ⟨not_owner_of_installmentBuyer w hf.f2, fun h => ?_⟩\nrcases h.2.2 with g | g\n· have h := Nat.lt_of_le_of_lt hf.f1.1 g\n  exact absurd h (by decide)\n· have g := g.1\n  rw [hf.f3] at g; simp at g",
    "model": "taxDate := 20100601\nholding := some .installmentBuyer\nuseGrant := some .limitedPurpose",
    "same_case_doctrine": [
     "installment_use"

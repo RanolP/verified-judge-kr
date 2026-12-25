@@ -10,6 +10,15 @@
 - 고친 것: `CIT52/Rules.lean` 주석, defamation 대장의 잘린 인용 2곳(2016도21547-1 a1, 2010도7497-1 f1)과 그 생성 파일, 세 영역의 `ledger_gaps.txt`.
 - 앞 점검 문서(`docs/contested_exceptions_cit52.md`)는 이 작업의 수정 범위 밖이라 고치지 않았다. 그 문서의 "법령" 항목(제15970호 전에는 감정가액을 빼는 문구가 없다)은 아래 1-1로 바로잡아 읽어야 한다.
 
+## 후속 (시행일·부칙 대조 뒤)
+
+아래 본문의 숫자는 후속 작업 전 것이다. 바뀐 것은 이렇다.
+
+- 증명 수: cit52 80 → 78, prop107 13, defamation 9. 2002두7005-1·-2는 대법원 판결문에 거래일이 없어 부분 증명으로 내렸다(`docs/statute_version_cit52_prop107_defamation.md`).
+- 1-3의 `Denied` 시험을 다시 돌렸다: `total 30 fail 30`. 내려가는 쟁점은 1-3 목록에서 2002두7005-1·-2를 뺀 30건이다. 2013두12645-2의 `blocked`는 그대로 axiom 없이 exit 0.
+- 규칙에 날짜 조건이 생겨 prop107 시험 코드의 `f15675`·`both1022`·`bothUser` 세 줄에 날짜 증명을 더했다. 결론은 같다. defamation 시험 코드는 그대로 exit 0.
+- `docs/contested_exceptions_cit52.md`의 감정가액 법령 설명은 바로잡았다.
+
 ## 1부. cit52
 
 ### 1-1. `AppraisalAllowed`의 `.unlistedShare => OldDecree w`
@@ -170,7 +179,7 @@ theorem f26223 : ¬ Liable { C2010Du26223.I1.model with trustRegistered := some 
 theorem f26852 : ¬ Liable { C2012Du26852.I1.model with trustRegistered := some true } := by
   simp only [C2012Du26852.I1.model]; not_liable
 theorem f15675 : Liable { C2013Du15675.I1.model with useGrant := some .independent, useFree := some true } :=
-  Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))))
+  Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl, by decide⟩))))
 theorem f67630 : ¬ Liable { C2022Du67630.I2.model with holding := none } := by
   simp only [C2022Du67630.I2.model]; not_liable
 theorem f37315 : ¬ Liable { C2023Du37315.I1.model with publicFacility := True } := by
@@ -198,12 +207,12 @@ theorem f14549 : ¬ Liable { C98Du14549.I2.model with usePermitDate := some 1996
 /-- 93누1022-2: 법원은 시행자가 "사용자"도 아니라고 했다. 분쟁·행방불명이라는 값만 넣으면 부정 목표와 `Liable`이 함께 선다. -/
 theorem both1022 : let w := { C93Nu1022.I1.model with ownerUnascertainable := some true, uses := some true }
     ¬ ActualOwner w ∧ Liable w :=
-  ⟨not_owner_of_reservedLandOperator _ rfl, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩))))))⟩
+  ⟨not_owner_of_reservedLandOperator _ rfl, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, by decide, Or.inl (by decide)⟩))))))⟩
 /-- 사실상 소유자가 있는데 "확인할 수 없어" 사용자 과세: 같은 세계에서 둘 다 성립한다. -/
 def wUser : World :=
   { World.base with
     taxDate := 20000601, holding := some .purchasedRegistered, ownerUnascertainable := some true, uses := some true }
-theorem bothUser : ActualOwner wUser ∧ UserLiable wUser := ⟨.purchased rfl, rfl, rfl⟩
+theorem bothUser : ActualOwner wUser ∧ UserLiable wUser := ⟨.purchased rfl, rfl, rfl, by decide, Or.inl (by decide)⟩
 /-- 93누22043의 반대 사정(잔금 완납 = 권리 변동)에 `ledgerRightsChanged := false`를 함께 넣으면, 사실상 소유자가 아닌
 분양자가 대장 소유자 갈래로 납세의무자가 된다. 두 필드를 잇는 규칙이 없다. -/
 def wLedger : World :=

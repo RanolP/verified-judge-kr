@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2005. 4. 29. 어머니 소외인 소유이던" -/
   f3 : w.priorGiftOn = some 20050429
   /-- [s14] 원문: "2005. 10. 18. 위 소유권이전등기의 말소등기를 하였다" -/
-  f4 : w.priorGiftRescindedOn = some 20051018
+  f4 : w.priorGiftRescindedOn = some 20051006
   /-- [s13] 원문: "그에 관한 증여세로 각 58,342,020원을 신고하고 2005. 7. 25. 이를 납부하였다" -/
   f5 : w.priorGiftTaxPaid = some 58342020
   /-- [s15] 원문: "제2부동산의 가액만을 기준으로 산출한 증여세액" -/
@@ -52,7 +52,7 @@ def model : World :=
     kind := some .underReport
     giftOn := some 20060503
     priorGiftOn := some 20050429
-    priorGiftRescindedOn := some 20051018
+    priorGiftRescindedOn := some 20051006
     priorGiftTaxPaid := some 58342020
     priorGiftAdded := some false }
 

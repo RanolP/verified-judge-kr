@@ -91,7 +91,7 @@
     "quote": "원심의 위와 같은 사실인정과 판단은 수긍이 가고"
    },
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 쟁점은 수수료가 해외 선주 자신의 국내 사업과 관련되는지 하나이고, 판결은 그 부정(s7)을 결론으로 말한다. 인정사실(해외 선주의 납품회사 지정, 사업장 없음 또는 선박구매와 무관한 사업장)에서 사업 관련성 부존재를 끌어내는 일반 법리는 없다.",
    "same_case_doctrine": [
     "own_business"

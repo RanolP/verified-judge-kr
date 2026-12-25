@@ -46,7 +46,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ TypeMet w := by
-  refine ⟨Or.inl ⟨.investee (some 1000), by simp [hf.f4], by simp [TieQualifies]⟩, ?_⟩
+  refine ⟨Or.inl ⟨.investee (some 1000), by simp [hf.f4], by simp [TieQualifies, Investee35, hf.f2]⟩, ?_⟩
   simp only [TypeMet, hf.f3]
   exact ha.a1
 

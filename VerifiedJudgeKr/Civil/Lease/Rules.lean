@@ -263,9 +263,11 @@ def refDate (w : World) : Option Date :=
   | .auctionBuyer => w.seniorDate
   | _ => w.rivalDate
 
-/-- 제3조 제1항의 본문 요건: 임차인이 그 상대방에게 임대차의 효력을 주장할 수 있다. -/
+/-- 제3조 제1항의 본문 요건: 임차인이 그 상대방에게 임대차의 효력을 주장할 수 있다.
+법률 제3379호 부칙 제2항 단서: 법 시행(1981. 3. 5.) 전에 물권을 취득한 제3자에게는 효력이 없다. -/
 def Opposable (w : World) : Prop :=
-  LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r
+  LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r ∧
+    (w.rival = .creditor ∨ w.rival = .unsecured ∨ 19810305 ≤ r)
 
 /-! ## 다툰 점을 드러내는 명제
 
@@ -282,9 +284,15 @@ def Noticed (w : World) : Prop := ∃ r : Nat, refDate w = some r ∧ ∃ d : Na
 def MovedAgainstWill (w : World) : Prop := (∃ m : Nat, w.movedDate = some m) ∧ w.againstWill
 
 /-- [조문·법리] 외국인등록·체류지 변경신고(출입국관리법 제88조의2 제2항)와 국내거소신고·거소이전신고는,
-동거 가족이 한 것을 포함해, 제3조 제1항의 주민등록과 같은 효력이 있다(2014다218030, 2015다14136). -/
+동거 가족이 한 것을 포함해, 제3조 제1항의 주민등록과 같은 효력이 있다(2014다218030, 2015다14136).
+* 제88조의2 제2항은 법률 제6745호(2002. 12. 5. 공포, 2003. 3. 6. 시행)가 신설했다. 부칙에는 시행일만 있다.
+  그래서 신고일이 2003. 3. 6. 이후인 경우만 말한다. 그 전에 한 신고가 시행일부터 효력을 갖는지는 정하지 않았다.
+* 외국국적동포의 국내거소신고는 재외동포법 제10조 제4항(법률 제6015호, 1999. 12. 3. 시행)이 외국인등록으로
+  보아 제88조의2 제2항에 닿는다.
+* 재외국민의 국내거소신고에는 이를 정한 조문이 없다(재외동포법 제9조는 증명서를 갈음할 뿐이고 제10조 제4항은
+  외국국적동포만 말한다). 같은 효력은 법원의 유추적용이다(2015다254507). -/
 def AltPerfected (w : World) : Prop :=
-  ∃ x y : Nat, w.delivered = some x ∧ w.altReport = some y
+  ∃ x y : Nat, w.delivered = some x ∧ w.altReport = some y ∧ 20030306 ≤ y
 
 /-! ## 권리를 막는 사유 (법리) -/
 
@@ -576,7 +584,7 @@ theorem not_opposable_of_not_effective (w : World) (r : Nat) (hr : refDate w = s
   intro ⟨_, r', hr', he⟩
   rw [hr] at hr'
   cases hr'
-  exact h he
+  exact h he.1
 
 /-- 이 법이 적용되는 임대차가 아니면 대항할 수 없다. -/
 theorem not_opposable_of_not_covered (w : World) (h : ¬ LeaseCovered w) : ¬ Opposable w :=

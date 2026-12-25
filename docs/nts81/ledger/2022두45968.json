@@ -317,7 +317,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "빠진 사실: 이 사건 부과처분의 어느 항목이 통고처분의 범칙행위와 동일성이 없는지(sameAccusedAct의 부정). 1심 b18의 특정(일반과소신고가산세 부분)은 원고 주장이고, 하급심의 판단은 파기되어 비동일 부분을 인정한 문장이 없다.",
+   "unproved_reason": "빠진 사실: 이 사건 부과처분의 어느 항목이 통고처분의 범칙행위와 동일성이 없는지(sameAccusedAct의 부정). 1심 b18의 특정(일반과소신고가산세 부분)은 원고 주장이고, 하급심의 판단은 파기되어 비동일 부분을 인정한 문장이 없다. s21·s33은 원심이 통고처분 대상이 아닌 부분에 대해서도 예외를 인정했다고 하여 그런 부분이 있다는 것은 적는다. 그러나 그 부분만으로 세계를 잡고 sameAccusedAct를 부정하면, 동일성 요건의 근거가 이 판결의 법리(s22)라 답을 정해 놓고 증명하는 것이 된다.",
    "model": "auditStart := some 20160421\nlaterFormalAudit := true\ndispDate := some 20161004\nreviewStage := some .beforeClaimDeadline\ndispTax := .corp\nwaitRaised := some [.criminal]\ndispPeriods := [2011, 2012, 2013, 2014, 2015]\naccusedScope := [(.corp, 2011), (.corp, 2012), (.corp, 2013), (.corp, 2014), (.corp, 2015)]",
    "conclusion": {
     "src": "s22",

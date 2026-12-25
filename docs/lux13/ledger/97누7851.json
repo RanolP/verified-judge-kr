@@ -246,7 +246,7 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "룸살롱 호(RoomVenue.roomOld)는 식품위생법의 유흥음식점 영업장(venue = .bar 또는 .danceBar)일 것을 요구하는데, 판결문은 '이 사건 룸가요반주 영업장'이라고만 하고 그 영업장의 허가 업종이나 유흥음식점인지를 말하는 구절이 없다. 적용 문언(개정 전 시행령·시행규칙)과 객실 수 요건만 부분 증명했다.",
    "partial": {
-    "goal": "OldRule w 499 592 19891113 19930910 ∧ ∃ n, w.roomCount = some n ∧ 1 ≤ n",
+    "goal": "OldRule w 436 592 19850902 19930910 ∧ ∃ n, w.roomCount = some n ∧ 1 ≤ n",
     "proof": "refine ⟨?_, 9, hf.f3, by decide⟩\nsimp [OldRule, DecreeV, RuleV, inForce, hf.f1, hf.f2]"
    },
    "model": "decreeBefore := some 14041\nruleBefore := some 592\nroomCount := some 9",

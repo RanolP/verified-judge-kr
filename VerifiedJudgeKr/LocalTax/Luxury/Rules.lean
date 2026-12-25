@@ -546,17 +546,18 @@ def OldRule (w : World) (lo hi : Nat) (since till : Date) : Prop :=
 
 /-- 룸살롱·요정 등 객실을 둔 유흥주점 영업장소의 호에 든다. -/
 inductive RoomVenue (w : World) : Prop
-  /-- 구 시행규칙 제46조의2 제1항 제5호(내무부령 제499호~제592호 전): 일반유흥음식점 중 룸살롱 영업장소.
+  /-- 구 시행규칙 제78조의4 제1항 제8호(내무부령 제436호, 1985. 9. 2.~)·제46조의2 제1항 제5호(제499호,
+  1990. 1. 1.~제592호 전): 일반유흥음식점 중 룸살롱 영업장소.
   [법리] 손님이 격리된 장소에서 유흥을 즐길 수 있도록 객실이 설치된 것이면 되고 유흥종사자를 두는지는
   기준이 아니다(93누74, 97누7851). -/
-  | roomOld : OldRule w 499 592 19891113 19930910 → (w.venue = .bar ∨ w.venue = .danceBar) →
+  | roomOld : OldRule w 436 592 19850902 19930910 → (w.venue = .bar ∨ w.venue = .danceBar) →
       (∃ n, w.roomCount = some n ∧ 1 ≤ n) → RoomVenue w
   /-- 구 시행규칙 제46조의2 제1항 제5호 (2)목(내무부령 제592호~제668호 전): 반영구적으로 구획된 2개 이상의
   객실을 갖추고 유흥접객원을 두며 전체적인 영업형태가 객실 위주인 룸살롱·요정(97누9154). -/
-  | room93 : OldRule w 592 668 19930910 19951230 → (w.venue = .bar ∨ w.venue = .danceBar) →
+  | room93 : OldRule w 592 668 19930910 19960101 → (w.venue = .bar ∨ w.venue = .danceBar) →
       (∃ n, w.roomCount = some n ∧ 2 ≤ n) → w.hostesses = true → w.roomCentered → RoomVenue w
-  /-- 내무부령 제668호(1995. 12. 30.)~1998년의 문언은 확인하지 못했다. 법원의 판단으로만 받는다. -/
-  | roomGap : OldRule w 668 99999 19951230 19990101 → w.otherRuleItem → RoomVenue w
+  /-- 내무부령 제668호(1996. 1. 1. 시행)~1998년의 문언은 확인하지 못했다. 법원의 판단으로만 받는다. -/
+  | roomGap : OldRule w 668 99999 19960101 19990101 → w.otherRuleItem → RoomVenue w
   /-- 구 시행령 제84조의3 제3항 제5호 (나)목(1999~2000): 객실 2개 이상, 유흥접객원, 객실 위주의 룸살롱·요정. -/
   | room99 : DecreeV w 15982 17052 19990101 20010101 → (w.venue = .bar ∨ w.venue = .danceBar) →
       (∃ n, w.roomCount = some n ∧ 2 ≤ n) → w.hostesses = true → w.roomCentered → RoomVenue w
@@ -594,13 +595,13 @@ inductive OtherVenue (w : World) : Prop
   /-- 구 시행령 제142조 제1항 제2호 (4)목, 제84조의3 제1항 제1호의3(1975~1998): 카지노장·자동도박기설치장. -/
   | gamblingOld : DecreeV w 7532 15982 19750101 19990101 →
       (w.venue = .casino ∨ w.venue = .gamblingMachines) → OtherVenue w
-  /-- 구 시행규칙 제78조의4 제1항 제7호(내무부령 제499호 전): 골프연습장. 시작 시기는 확인하지 못해 85누10이
-  골프연습장 설치일로 적은 1982. 7. 1.로 두었다(85누68은 내무부령 제393호).
+  /-- 구 시행규칙 제78조의4 제1항 제7호: 골프연습장. 내무부령 제322호(1980. 6. 10.)가 두었고
+  제414호(1984. 5. 12.)에서 빠졌다(85누68은 제393호).
   [법리] 객관적으로 그런 시설을 설비한 장소면 구조·규모가 보잘것없어도 든다(85누68). -/
-  | golfRange : OldRule w 0 499 19820701 19891113 → w.venue = .golfRange → OtherVenue w
+  | golfRange : OldRule w 322 414 19800610 19840512 → w.venue = .golfRange → OtherVenue w
   /-- 구 시행규칙 제46조의2 제1항 제3호(내무부령 제499호~): 복합목욕탕(92누15154). 종기는 확인하지 못해
   그 판결 무렵까지 확인되는 제592호 전(1993. 9. 9.)까지만 둔다. -/
-  | bath : OldRule w 499 592 19891113 19930910 → w.venue = .bathComplex → OtherVenue w
+  | bath : OldRule w 499 592 19900101 19930910 → w.venue = .bathComplex → OtherVenue w
   /-- 그 밖에 내무부령이 정한 호(문언 미확인). 법원의 판단으로만 받는다. -/
   | ruleOther : DecreeV w 7532 15982 19750101 19990101 → w.otherRuleItem → OtherVenue w
   /-- 구 시행령 제84조의3 제3항 제1·2·4호(대통령령 제15982호, 1999~), 시행령 제28조 제5항 제1~3호:
@@ -653,14 +654,16 @@ def Heavy (w : World) : Prop :=
   | .ship => LuxuryShip w
 
 /-- 추징(구법 제112조의2 제1항, 제16조 제1항): 토지나 건축물을 취득한 뒤 정해진 기간 안에 중과 대상이 되었다.
-기간은 법률 제3757호 전(1984년까지)은 2년(85누10), 그 뒤는 5년(96누12634, 제16조 제1항)이다.
+1975~1976년(법률 제2743호)은 토지만 5년, 1977~1984년(제2945호)은 토지만 2년(85누10), 제3757호(1985. 1. 1.)부터
+토지·건축물 5년(96누12634, 제16조 제1항)이다. 제2743호의 증축·개축 조항은 옮기지 않았다.
 `Date`가 `YYYYMMDD`이므로 2년 뒤 같은 날은 `+ 20000`, 5년 뒤는 `+ 50000`이다.
 추징 대상은 토지·건축물이므로 고급선박은 들지 않는다.
 [법리] 취득자가 직접 시설한 경우뿐 아니라 그로부터 사용승낙을 받은 제3자가 시설한 경우도 추징한다(85누10). -/
 def Recaptured (w : World) : Prop :=
   Heavy w ∧ w.tax = .acquisition ∧ w.ground ≠ .ship ∧ w.object ≠ .ship ∧
   ∃ a d, w.priorAcq = some a ∧ w.date = some d ∧ a ≤ d ∧
-    ((LawV w 0 3757 19750101 19850101 ∧ d ≤ a + 20000) ∨
+    ((LawV w 0 3757 19750101 19850101 ∧ w.object = .land ∧
+        (d ≤ a + 20000 ∨ (LawV w 0 2945 19750101 19770101 ∧ d ≤ a + 50000))) ∨
      (LawV w 3757 99999 19850101 99991231 ∧ d ≤ a + 50000))
 
 /-- 법령·판례가 정한 제외 사유에 해당한다. -/

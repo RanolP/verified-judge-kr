@@ -48,12 +48,10 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다. -/
   f9 : w.acqDate = some 19810420 ∧ w.propPlace = some .seoul
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "원고의 업무에 직접 사용하기 위한 부동산취득에 관한 등기로는 볼 수 없고" -/
   a1 : ¬ w.ownUse
-  /-- [s8] 원문: "원고의 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 행하여 진 것" -/
-  a2 : w.creditPurpose
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
   have hna : ¬ AfterScope w := by
@@ -88,11 +86,10 @@ def model : World :=
     eventDate := some 19780414
     eventPlace := some .capital
     acqDate := some 19810420
-    propPlace := some .seoul
-    creditPurpose := True }
+    propPlace := some .seoul }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

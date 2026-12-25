@@ -105,7 +105,7 @@
    "unproved_reason": "주된 사업이 교육용역인지 시설이용인지가 곧 다툼(원심은 시설이용으로 보았다)인데, 강사 채용·교습시간 같은 사실(s8)에서 주된 사업을 정하는 기준이 조문·법리에 없다. '주된 사업내용은 교육용역'이라는 판단은 다툼이 된 성격 규정이라 전제로 받지 않는다.",
    "partial": {
     "goal": "w.activity = .teaching → Exempt w",
-    "proof": "intro h\nhave he : EducationExempt w := ⟨h, hf.f1⟩\nsimp [Exempt, MainExempt, he]"
+    "proof": "intro h\nhave he : EducationExempt w := Or.inl ⟨h, hf.f1⟩\nsimp [Exempt, MainExempt, he]"
    },
    "same_case_doctrine": [
     "registrationSuffices"

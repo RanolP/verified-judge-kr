@@ -139,13 +139,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s12",
-     "quote": "공중송신권 침해행위가 계속되는 중에",
-     "prop": "w.principalInfringementOngoing",
-     "note": "허락 없는 업로드 사실은 s11."
-    },
-    {
      "name": "f2",
      "src": "s12",
      "quote": "공중송신권 침해행위가 계속되는 중에 그러한 범행을 알면서도",
@@ -161,13 +154,22 @@
    "model": "principalInfringementOngoing := True\nknewInfringementWhileLinking := True\npostedInfringingLinksForProfit := True",
    "status": "proved",
    "goal": "AidingByLink w",
-   "proof": "exact .commercialLinking hf.f1 hf.f2 hf.f3",
+   "proof": "exact .commercialLinking ha.a1 hf.f2 hf.f3",
    "doctrines_used": [
     "link_aiding"
    ],
    "note": "2017도19025 전원합의체 법리(이 판결에 일반 법리로 적혀 있다). 원심 파기환송.",
    "same_case_doctrine": [
     "link_aiding"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "공중송신권 침해행위가 계속되는 중에",
+     "prop": "w.principalInfringementOngoing",
+     "note": "허락 없는 업로드 사실은 s11. 이 법원의 판단(s14 \"정범인 … 공중송신권 침해행위가 종료하기 전에\"; s12는 그 사실 정리). \"침해\"는 법적 평가라 인정사실에서 옮김"
+    }
    ]
   }
  ]

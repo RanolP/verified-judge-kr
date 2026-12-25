@@ -154,6 +154,13 @@
      "quote": "지점 설치를 한 이 사건 부동산에 비로소 인적·물적 영업설비를 갖추었다는 것이므로",
      "prop": "w.branchSubstance",
      "note": "원심이 인정한 것을 대법원이 판단의 근거로 삼았다. 법원의 표현은 '인적·물적 영업설비를 갖추었다'이다"
+    },
+    {
+     "name": "a2",
+     "src": "s8",
+     "quote": "이는 사실상 본점을 이전한 경우에 해당한다고 할 수 없고",
+     "prop": "w.branchIsMovedHq = some false",
+     "note": "이 사건의 다툼 자체다. 원심은 사실상 본점 이전으로 보았고 대법원이 파기했다."
     }
    ],
    "goal": "TriggerMet w",
@@ -161,8 +168,8 @@
     "branch_registered"
    ],
    "status": "proved",
-   "proof": "simp only [TriggerMet, hf.f6]\nrefine ⟨⟨.capital, hf.f8, Or.inr ⟨?_, Or.inl ⟨19951025, ?_, by decide⟩⟩⟩, ha.a1, Or.inl hf.f10⟩\n· simp [decreeHas, hf.f2]\n· simp [taxDate, hf.f5, hf.f9]",
-   "model": "lawBefore := some 5615\ndecreeBefore := some 15835\neventKind := .branch\npropPlace := some .capital\neventPlace := some .capital\nregDate := some 19951025\nbranchRegistered := some true\nbranchSubstance := True",
+   "proof": "simp only [TriggerMet, hf.f6]\nrefine ⟨⟨.capital, hf.f8, Or.inr ⟨?_, Or.inl ⟨19951025, ?_, by decide⟩⟩⟩, ⟨ha.a1, Or.inl hf.f10⟩, by simp [MovedHqWithinMetro, ha.a2]⟩\n· simp [decreeHas, hf.f2]\n· simp [taxDate, hf.f5, hf.f9]",
+   "model": "lawBefore := some 5615\ndecreeBefore := some 15835\neventKind := .branch\npropPlace := some .capital\neventPlace := some .capital\nregDate := some 19951025\nbranchRegistered := some true\nbranchSubstance := True\nbranchIsMovedHq := some false",
    "note": "법원이 판단한 것은 지점 설치가 '사실상 본점 이전'이어서 중과요건을 결하는지(89누7207)이고, 그렇지 않다고 했다(파기환송). 그래서 설치 요건(`TriggerMet w`)만 증명했다. 사실상 본점 이전 법리는 규칙에 없다. 범위 요건(`Scope`)은 취득일(낙찰일 1995. 9. 12.만 있다)과 관계 여부 판단 구절이 없어 증명하지 않았다. 지점 설치등기일(1995. 10. 10.)은 등기일이지 설치일이라고 적은 것이 아니어서 `eventDate`로 옮기지 않았다. 종전 본점(수원시, 1995. 4. 6. 이전)에 설비가 없었다는 사실은 World에 대응 필드가 없다.",
    "same_case_doctrine": []
   }

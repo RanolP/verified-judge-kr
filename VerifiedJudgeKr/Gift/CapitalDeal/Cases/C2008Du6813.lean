@@ -37,7 +37,9 @@ structure Findings (w : World) : Prop where
   f4 : w.basis = some .specificCorp
 
 theorem holding (w : World) (hf : Findings w) : SpecificLossCorp w := by
-  exact ⟨hf.f4, ⟨20031229, hf.f3, by decide⟩, Or.inr hf.f2⟩
+  refine ⟨hf.f4, 20031229, hf.f3, by decide, ?_⟩
+  rw [if_pos (by decide)]
+  exact Or.inl (Or.inr hf.f2)
 
 #assert_no_extra_axioms holding
 

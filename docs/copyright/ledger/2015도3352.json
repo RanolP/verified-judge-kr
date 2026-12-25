@@ -267,7 +267,7 @@
    "model": "usedCircumventionDevice := True\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nlicensePremisedOnProtection := True\nworkUndisputed := True",
    "status": "proved",
    "goal": "UnlawfulAct w",
-   "proof": "exact ⟨.undisputed ha.a2, .managed hf.f3, .karaoke hf.f2, .circumvented ha.a1 hf.f1⟩",
+   "proof": "exact ⟨.undisputed ha.a2, .managed hf.f3, .karaoke hf.f2, .circumvented (Or.inl hf.f2) ha.a1 hf.f1⟩",
    "doctrines_used": [
     "circumvented_license",
     "karaoke_perf"

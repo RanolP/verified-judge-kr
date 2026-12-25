@@ -592,7 +592,7 @@
    ],
    "status": "proved",
    "model": "act := some .ietga\nasset := .listedShare\nbaseDate := 20020513\nmethod := .supplementary\nsuppApplied := True",
-   "note": "최대주주 할증(법 제63조 제3항)과 최종시세가액 평균액 3,892원·할증 후 4,760원은 World 어휘에 없다.",
+   "note": "최대주주 할증(법 제63조 제3항)과 최종시세가액 평균액 3,892원·할증 후 4,760원은 World 어휘에 없다. 정정(2026-12-25): 경제적 합리성은 원고가 다툰 것으로 확인되지 않는다. s14는 상고이유를 상장주식 시가의 법리오해로만 적고, 제1심의 원고 주장(b24)도 거래가격이 시가라는 것이다. ¬ reasonableTrade는 다툼의 답이 아니라 원심 판단(s13)을 함께 옮긴 것이다.",
    "same_case_doctrine": [],
    "assessments": [
     {
@@ -612,7 +612,7 @@
      "src": "s13",
      "quote": "경제적 합리성을 무시한 비정상적인 거래에 해당",
      "prop": "¬ w.reasonableTrade",
-     "note": "당사자가 다툰 부당행위계산의 예외(경제적 합리성)를 배척한 판단이다. 대법원이 수긍했다."
+     "note": "원심의 경제적 합리성 판단이고 대법원이 원심 판단을 수긍했다(s14). 원고가 이 점을 다툰 구절은 없다(s14의 상고이유는 시가 법리)."
     }
    ],
    "goal": "Lawful w ∧ ¬ w.reasonableTrade",

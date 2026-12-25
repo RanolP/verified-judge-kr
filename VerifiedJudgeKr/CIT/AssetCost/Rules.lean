@@ -42,6 +42,14 @@ inductive Method
   | deferredRent
   | gift
   | other
+  /-- 영 제15조 제1항 각 호의 요건을 갖춘 채무의 출자전환으로 취득한 주식등. -/
+  | qualifiedDebtSwap
+  /-- 공익법인 등이 특수관계인 외의 자로부터 법정기부금으로 받은 금전 외의 자산. -/
+  | publicInterestDonation
+  /-- 외국자회사를 인수하여 취득한 주식등으로서 수입배당금액 요건을 갖춘 것. -/
+  | foreignSubsidiaryShare
+  /-- 정부로부터 무상으로 할당받은 배출권·배출허용총량. -/
+  | emissionPermit
   deriving Repr, DecidableEq
 
 /-- 취득가액(또는 그 대신 수익금액)의 측정치. -/
@@ -61,9 +69,17 @@ inductive Measure
   | revaluedBook
   deriving Repr, DecidableEq
 
+/-- 규칙이 정하지 못하는 때의 측정치 기본값. 속이 가려져 있어 어느 값과도 같다거나 다르다고 증명되지 않는다. -/
+opaque unknownMeasure : Measure := .price
+
 structure World where
   /-- 취득일. 시기 안의 경계(2001~2002, 2014~2015)를 따질 때 쓴다. -/
   acqDate : Option Date
+  /-- 그 합병·출자가 속하는 사업연도의 개시일과 종료일. 부칙이 사업연도를 기준으로 할 때 쓴다. -/
+  fiscalYearStart : Option Date
+  fiscalYearEnd : Option Date
+  /-- 규칙이 정하지 못하는 때의 법령 측정치. 값이 정해져 있지 않아 일치도 불일치도 증명되지 않는다. -/
+  undeterminedMeasure : Measure
   /-- 적용 법령 시기. 판결의 법령 표기 또는 취득일(`eraOfDate`)로 정한다. -/
   era : Option Era
   method : Method
@@ -139,15 +155,31 @@ structure World where
 def eraOfDate (d : Date) : Era :=
   if d < 19990101 then .old else if d < 20100701 then .r1999 else .r2010
 
+/- 뒤에 생긴 예외 넷은 새 측정치를 옮기지 않고, 그 시점 전에 취득(또는 사업연도 개시)한 것이 알려진 때에만
+종전 측정치를 준다. 그 밖에는 `undeterminedMeasure`라 옳다고도 틀리다고도 증명되지 않는다. -/
+
+/-- 취득일이나 사업연도 개시일이 기준일 전이다(취득일이 전이면 그 사업연도 개시일도 전이다). -/
+def BeforeAmendment (w : World) (c : Date) : Prop :=
+  (∃ d, w.acqDate = some d ∧ d < c) ∨ (∃ f, w.fiscalYearStart = some f ∧ f < c)
+
+instance (w : World) (c : Date) : Decidable (BeforeAmendment w c) :=
+  decidable_of_iff
+    ((match w.acqDate with | some d => decide (d < c) | none => false) = true ∨
+      (match w.fiscalYearStart with | some f => decide (f < c) | none => false) = true)
+    (by
+      unfold BeforeAmendment
+      cases w.acqDate <;> cases w.fiscalYearStart <;> simp)
+
 /-- 법령이 정한 취득가액의 측정치. 정할 수 없으면 `none`. 방법별 근거:
 * 매입·제조: 법 제41조 제1항 제1호·제2호, 영 제72조 제1항(②) 제1호·제2호, 구 영 제37조 제1항 제1호·제2호.
 * 현물출자·합병·분할 자산: 1999~2010.6. 장부에 계상한 출자가액·승계가액(시가를 넘으면 초과분을 뺀 시가),
   금융기관 금전채권 등은 영 제17457호 부칙 제11조(공포일 2001. 12. 31.이 속하는 사업연도의 합병·분할분부터)에 따라
-  피합병법인 장부가액. 2001년 중 취득은 사업연도를 모르면 정할 수 없고, 2002. 1. 1. 이후는 장부가액이다.
+  피합병법인 장부가액. 2001년 중 취득은 사업연도 종료일을 모르면 정할 수 없고, 2002. 1. 1. 이후는 장부가액이다.
   2010.7.부터 적격이면 장부가액, 아니면 시가.
 * 합병·분할로 받은 주식: 종전 장부가액 + 의제배당 + 분여이익.
 * 현물출자 대가 주식: 시가. 2010.7.부터 적격이면 출자 자산 장부가액이었고, 영 제25194호가 삭제했다(부칙 제2조: 2014. 1. 1.
-  이후 개시하는 사업연도분부터). 2014년 중 적격 취득은 사업연도를 모르면 정할 수 없다.
+  이후 개시하는 사업연도분부터). 2014년 중 적격 취득은 사업연도 개시일을 모르면 정할 수 없다.
+* 정할 수 없는 때(시기 `era`를 모르거나 합병신주의 1998년 이전인 때 포함)는 `undeterminedMeasure`를 돌려준다. `none`이면 불일치가 증명된다.
 * 교환·출자전환·증여·그 밖: 취득 당시 시가(구 영 제37조 제1항 제3호의 정상가액).
 * 후불 임대료(건물): 만료 때의 시가. 현재가치 평가는 명문 규정이 있어야 한다. -/
 def basis (w : World) : Option Measure :=
@@ -159,7 +191,7 @@ def basis (w : World) : Option Measure :=
     | some .r1999 => some (if w.bookAboveMarket then .marketValue else .bookedContribution)
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
     | some .old => some .marketValue
-    | none => none
+    | none => some w.undeterminedMeasure
   | .mergedAsset =>
     match w.era with
     | some .r1999 =>
@@ -167,33 +199,48 @@ def basis (w : World) : Option Measure :=
         (match w.acqDate with
          | some d => if 20020101 ≤ d then some .predecessorBook
              else if d < 20010101 then some (if w.bookAboveMarket then .marketValue else .bookedContribution)
-             else none
-         | none => none)
+             else (match w.fiscalYearEnd with
+               | some e => if 20011231 ≤ e then some .predecessorBook
+                   else some (if w.bookAboveMarket then .marketValue else .bookedContribution)
+               | none => some w.undeterminedMeasure)
+         | none => some w.undeterminedMeasure)
       else some (if w.bookAboveMarket then .marketValue else .bookedContribution)
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
     | some .old => some .marketValue
-    | none => none
+    | none => some w.undeterminedMeasure
   | .mergerShare =>
     match w.era with
     | some .r1999 => some .priorBookPlusDividend
     | some .r2010 => some .priorBookPlusDividend
-    | _ => none
+    | some .old => some w.undeterminedMeasure
+    | none => some w.undeterminedMeasure
   | .contributionShare =>
     match w.era with
     | some .r2010 =>
       if w.qualified then
         (match w.acqDate with
          | some d => if d < 20140101 then some .givenBookValue
-             else if 20150101 ≤ d then some .marketValue else none
-         | none => none)
+             else if 20150101 ≤ d then some .marketValue
+             else (match w.fiscalYearStart with
+               | some f => if 20140101 ≤ f then some .marketValue else some .givenBookValue
+               | none => some w.undeterminedMeasure)
+         | none => some w.undeterminedMeasure)
       else some .marketValue
     | some _ => some .marketValue
-    | none => none
+    | none => some w.undeterminedMeasure
   | .exchange => some .marketValue
   | .debtSwap => some .marketValue
   | .gift => some .marketValue
   | .other => some .marketValue
   | .deferredRent => some .expiryValue
+  -- 대통령령 제29529호(2019. 1. 1. 이후 개시 사업연도)
+  | .qualifiedDebtSwap => some (if BeforeAmendment w 20190101 then .marketValue else w.undeterminedMeasure)
+  -- 대통령령 제31443호(2021. 1. 1. 이후 개시 사업연도)
+  | .publicInterestDonation => some (if BeforeAmendment w 20210101 then .marketValue else w.undeterminedMeasure)
+  -- 법률 제19193호·대통령령 제33265호(2023년부터)
+  | .foreignSubsidiaryShare => some (if BeforeAmendment w 20230101 then .price else w.undeterminedMeasure)
+  -- 대통령령 제26068호(2015. 2. 3.). 적용례를 확인하지 못해 2015. 1. 1.을 상한으로 둔다.
+  | .emissionPermit => some (if BeforeAmendment w 20150101 then .marketValue else w.undeterminedMeasure)
 
 /-- 무상이전 약정은 임대의 대가일 때에만 후불 임대료로 익금을 잰다. -/
 def RentSettled (w : World) : Prop := w.method = .deferredRent → w.transferIsRent
@@ -233,7 +280,7 @@ def NotOverSupplementary (w : World) : Prop :=
   ∃ a b, w.officeUnitValue = some a ∧ w.officialUnitValue = some b ∧ a ≤ b
 
 def World.base : World :=
-  { acqDate := none, era := none, method := .other, officeBasis := none, qualified := false, bookAboveMarket := false,
+  { acqDate := none, fiscalYearStart := none, fiscalYearEnd := none, undeterminedMeasure := unknownMeasure, era := none, method := .other, officeBasis := none, qualified := false, bookAboveMarket := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
     reimbursed := false, revalued := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,

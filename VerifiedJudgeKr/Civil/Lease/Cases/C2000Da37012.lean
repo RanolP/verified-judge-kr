@@ -53,7 +53,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ MovedAgainstWill w := by
   exact ⟨⟨⟨hf.f1, ha.a1⟩, 19950624, by simp [refDate, hf.f4, hf.f5],
-    effective_intro w 19950624 19920930 19921123 hf.f2 hf.f3 (by decide) (by decide)⟩, ⟨19950718, hf.f9⟩, ha.a2⟩
+    effective_intro w 19950624 19920930 19921123 hf.f2 hf.f3 (by decide) (by decide), Or.inr (Or.inr (by decide))⟩, ⟨19950718, hf.f9⟩, ha.a2⟩
 
 #assert_no_extra_axioms holding
 

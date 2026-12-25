@@ -30,13 +30,19 @@ structure Findings (w : World) : Prop where
   /-- [s38] 원문: "원고들은 2021. 10. 13. 피고들을 상대로" -/
   f2 : w.claimDate = some 20211013
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
 structure Assessments (w : World) : Prop where
   /-- [s52] 원문: "원고들의 손해는 이 사건 증권예탁증권 인수대금을 지급한 날인 2011. 1. 17.에 곧바로, 그리고 현실적으로 발생하였다고 봄이 타당하고" -/
   a1 : w.tortOn 20110117
+  /-- [s57] 원문: "피고들이 시효 완성 전에 원고들의 권리행사나 시효중단을 불가능 또는 현저히 곤란하게 하였거나 그러한 조치가 불필요하다고 믿게 하는 행동을 하였다고 보기 어렵고" -/
+  a2 : ¬ w.obstructed
+  /-- [s57] 원문: "객관적으로 원고들이 권리를 행사할 수 없는 장애사유가 있었다고 보이지는 않는다" -/
+  a3 : ∀ d, ¬ w.barLiftedOn d
+  /-- [s58] 원문: "시효 완성 후에 피고들이 시효를 원용하지 아니할 것 같은 태도를 보여 원고들로 하여금 그와 같이 신뢰하게 하였다는 등의 특별한 사정이 있다고 보기도 어려우므로" -/
+  a4 : ∀ d, ¬ w.trustGivenOn d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
-  exact lapsed_of_long w (long_lapsed_of_ten w 20110117 20211013 hf.f1 ha.a1 hf.f2 (by decide))
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ ¬ w.obstructed ∧ (∀ d, ¬ w.barLiftedOn d) ∧ ∀ d, ¬ w.trustGivenOn d := by
+  refine ⟨lapsed_of_long w (long_lapsed_of_ten w 20110117 20211013 hf.f1 ha.a1 hf.f2 (by decide)), ha.a2, ha.a3, ha.a4⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,7 +53,7 @@ def model : World :=
     tortOn := fun d => d = 20110117 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

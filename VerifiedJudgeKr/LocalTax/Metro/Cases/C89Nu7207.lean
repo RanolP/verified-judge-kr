@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s10] 원문: "원심이 적법히 확정한 사실관계에 의하여 원심의 판단을 살펴보면, 이는 당원의 위 견해와 취지를 같이하는 것이어서 옳고"
+
+이 판결이 스스로 세운 법리로 증명함: moved_hq_not_branch
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -39,17 +41,18 @@ structure Findings (w : World) : Prop where
   f6 : w.regDate = some 19860701
   /-- [s9] 원문: "원고는 1967.7.26. 대도시내에 본점을 두고 설립된 법인으로" -/
   f7 : w.ownIncDate = some 19670726
+  /-- [s9] 원문: "원고의 본점을 이 사건 부동산소재지로 이전하여 대표이사 등 임직원이 그곳에 상주하면서 원고의 모든 대내외적 활동을 하여 왔으며, 종전의 본점은 위 임대부동산이 있는 외에 아무런 인적, 물적 설비를 갖추고 있지 아니하였던 사실" -/
+  f8 : w.branchIsMovedHq = some true
+  /-- [s9] 원문: "종전의 본점 소재지인 서울 성동구 (주소 생략) 소재 본점사무실 및 시계제조공장을 폐쇄하기로" -/
+  f9 : w.fromPlace = some .seoul
+  /-- [s9] 원문: "원고는 1986.7.1. 당해 대도시내에 본점을 이전하였다" -/
+  f10 : w.eventPlace = some .seoul
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고는 1986.7.1. 당해 대도시내에 본점을 이전하였다 할 것이고 이로써 새로운 지점을 설치하였다고는 볼 수 없으므로" -/
-  a1 : ¬ BranchOk w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
   apply not_heavy_of_not_trigger w hf.f3
   intro ht
   simp only [TriggerMet, hf.f5] at ht
-  exact ha.a1 ht.2
+  exact ht.2.2 ⟨hf.f8, .seoul, .seoul, hf.f9, hf.f10, trivial, rfl⟩
 
 #assert_no_extra_axioms holding
 
@@ -58,10 +61,13 @@ def model : World :=
   { World.base with
     eventKind := .branch
     regDate := some 19860701
-    ownIncDate := some 19670726 }
+    ownIncDate := some 19670726
+    branchIsMovedHq := some true
+    fromPlace := some .seoul
+    eventPlace := some .seoul }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨by constructor <;> simp [model, World.base], ⟨by simp [BranchOk, model, World.base]⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

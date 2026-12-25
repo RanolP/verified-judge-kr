@@ -567,12 +567,6 @@
      "prop": "w.form = some .sale"
     },
     {
-     "name": "f3",
-     "src": "s18",
-     "quote": "모두 확정적으로 무효",
-     "prop": "w.void = true"
-    },
-    {
      "name": "f4",
      "src": "s15",
      "quote": "최종매수인들 명의로 각 소유권이전등기를 마쳐 주었다",
@@ -585,6 +579,13 @@
      "src": "s18",
      "quote": "토지거래허가를 배제하거나 잠탈하는 내용의 계약",
      "prop": "w.permitEvasion"
+    },
+    {
+     "name": "a2",
+     "src": "s18",
+     "quote": "모두 확정적으로 무효",
+     "prop": "w.void = true",
+     "note": "이 법원(전원합의체)의 판단(s18). 법적 평가라 인정사실에서 옮김"
     }
    ],
    "doctrines_used": [
@@ -600,7 +601,7 @@
    "unproved_reason": "원고가 받은 대금을 반환하지 않고 보유한다는 것을 법원이 \"보유하고 있다면\"이라는 가정형(s18)으로만 말했다. 가정형을 사실로 받지 않았다.",
    "partial": {
     "goal": "w.priceKept = true → TransferMet w ∧ ¬ VoidDefeats w",
-    "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, ha.a1]"
+    "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, ha.a2, hf.f4, ha.a1]"
    },
    "same_case_doctrine": [
     "void_evasion"

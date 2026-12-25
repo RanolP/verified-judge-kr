@@ -125,7 +125,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "same_case_doctrine": [],
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "같은 뜻의 말을 판단 전제로 받으면 법원의 결론(또는 그 정의)을 되풀이하게 된다. 쟁점은 주식거래가 자본감소절차의 일환(자본거래)인지인데, 그 판단을 빼면 의제배당을 말할 전제가 없다.",
    "model": "holder := true\nsoldToIssuer := true\npartOfReduction := True\ngain := True"
   }

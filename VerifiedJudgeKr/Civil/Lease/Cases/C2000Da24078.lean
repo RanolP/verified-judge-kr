@@ -76,7 +76,7 @@ namespace I2
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s16] 원문: "낙찰대금으로부터 우선변제를 받는 대신 낙찰자인 원고에 대하여 임차인으로서의 대항력을 행사하겠다는 것이므로, 이는 위의 법리에 따라 신의칙 위반으로 허용될 수 없다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: demand_estoppel
+**미증명** (no_facts): DemandEstoppel에는 매수인이 임차인의 배당요구를 믿었다는 것(buyerReliedOnDemand)이 필요한데, 이 매수인이 믿었다고 말하는 사실이나 판단 구절이 없다. s14·s15의 매수희망자의 신뢰는 일반론이고, s16은 피고의 배당요구와 뒤의 주장을 적은 뒤 '위의 법리에 따라 신의칙 위반'이라는 결론을 낸다. 가장 가까운 사실은 입찰명령에 첨부된 부동산목록에 임대차기간이 1996. 7. 30.까지로 표시되었다는 것(s9)이나 매수인이 이를 믿었다고 적지는 않았다. 원심(인천지법 99나1932)은 precedent-kr에 없다. 대항요건을 갖추었고 상대방이 경매 매수인이라는 것만 부분 증명했다. 같은 전제에서 법원의 결론과 반대인 Opposable w도 선다(Opposable은 금반언을 빼지 않는다).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -98,15 +98,12 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1995. 8. 17. 자로 설정등기를 경료한 제1순위 근저당권자로서 1996. 8. 17. 인천지방법원 96타경61331호로 임의경매를 신청하여 이 사건 주택에 대한 경매절차가 개시되었다" -/
   f8 : w.seniorDate = some 19950817
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "낙찰허가결정이 확정된 후에 이르러 그 임대차가 아직 종료되지 아니하였다는 새로운 사유를 주장하면서 낙찰대금으로부터 우선변제를 받는 대신 낙찰자인 원고에 대하여 임차인으로서의 대항력을 행사하겠다는 것이므로" -/
-  a1 : w.buyerReliedOnDemand
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : LeaseCovered w ∧ Perfected w ∧ w.rival = .auctionBuyer := by
+  obtain ⟨x, y, hx, hy, hxd, hyd⟩ := hf.f3
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨19950803, x, y, hx, hy, hxd, hyd⟩, hf.f7⟩
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, ha.a1⟩)))
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -116,11 +113,10 @@ def model : World :=
     fixedDate := some 19950803
     deposit := some 40000000
     rival := .auctionBuyer
-    seniorDate := some 19950817
-    buyerReliedOnDemand := True }
+    seniorDate := some 19950817 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

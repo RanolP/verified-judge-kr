@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "원고 회사의 지점에 해당한다는 이유로 원고 회사에 대하여 등록세 및 그에 따른 교육세를 중과세한 이 사건 부과처분이 적법하다고 판단하였는바, 기록 및 앞에서 본 법리에 비추어 볼 때 원심의 이러한 조치는 수긍이 가고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고 회사의 지점에 해당한다는 이유로 원고 회사에 대하여 등록세 및 그에 따른 교육세를 중과세한 이 사건 부과처분" -/
   f1 : w.basis = .metroCorp
@@ -39,6 +39,8 @@ structure Findings (w : World) : Prop where
   f6 : w.eventPlace = some .daegu
   /-- [s9] 원문: "원고 회사는 1994. 10. 20. 원고 명의로 사업자등록을 마치고 위 주유소 등을 운영함에 있어서" -/
   f7 : w.branchRegistered = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.branchIsMovedHq = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -47,7 +49,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
   simp only [TriggerMet, hf.f3]
-  refine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ha.a1, Or.inl hf.f7⟩
+  refine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqWithinMetro, hf.f8]⟩
   · intro ⟨_, ht⟩
     rw [hf.f2] at ht
     cases ht
@@ -66,7 +68,7 @@ def model : World :=
     branchSubstance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

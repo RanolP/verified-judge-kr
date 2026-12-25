@@ -322,7 +322,7 @@
    "model": "ramCopyMadeByRunning := True\ncopiesExceedLicensedMaximum := True\nlicenseSilentOnExcess := True\nramCopyHasIndependentValueHere := True\nholderUndisputed := True\nworkUndisputed := True",
    "status": "proved",
    "goal": "Infringes w ∧ TemporaryCopyExemptionInapplicable w",
-   "proof": "exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .temporaryRam hf.f1, .beyondCount hf.f2 hf.f3⟩, .independentValue ha.a1⟩",
+   "proof": "exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .temporaryRam hf.f1, .beyondCount hf.f1 hf.f2 hf.f3⟩, .independentValue ha.a1⟩",
    "doctrines_used": [
     "temp_copy_value"
    ],

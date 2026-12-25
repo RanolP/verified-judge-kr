@@ -17,7 +17,9 @@
    "Infringes w ∧ RecordExemptionInapplicable w"
   ],
   "noInfringe": [
-   "NotInfringes w"
+   "NotInfringes w",
+   "ReproductionRightNotInfringed w",
+   "CompilationRightNotInfringed w"
   ],
   "complaintValid": [],
   "licenseEffective": [],
@@ -195,7 +197,10 @@
   "completedPartBenefitsOwner",
   "priorAuthorMeantOwnCompleteWork",
   "madeInfringingCopyHimself",
-  "fixedOnlyForStoreService"
+  "fixedOnlyForStoreService",
+  "obsceneContent",
+  "principalInfringementOngoing",
+  "similarPartsFromOriginal"
  ],
  "rule_predicates": [
   "AidingByLink",
@@ -228,6 +233,8 @@
   "NotDistribution",
   "NotExhausted",
   "NotInfringes",
+  "ReproductionRightNotInfringed",
+  "CompilationRightNotInfringed",
   "NotJointWork",
   "NotSimilar",
   "NotSolePrincipal",

@@ -1,5 +1,7 @@
 # 반대 결론 시험 (영역 19개, ct_3ed74d06, 2026-12-25)
 
+아래 명령의 `$VJK_ENV`는 Lean 4.15.0과 `PRECEDENT_KR`·`LEGALIZE_KR`를 설정하는 환경 파일(`env.sh`)의 경로다. 저장소 밖에 있다.
+
 기준 커밋 f0cf5618. 규칙·대장·증명은 고치지 않았다.
 
 ## 방법과 한계
@@ -129,7 +131,7 @@ end VJK.CIT.Disposition
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R2_cit67_employee.lean 으로 저장
 lake build VerifiedJudgeKr.CIT.Disposition.Cases.C2002Du9254
 lake env lean "$D/R2_cit67_employee.lean"
@@ -171,7 +173,7 @@ end VJK.CIT.Disposition
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R3_cit67_retention.lean 으로 저장
 lake build VerifiedJudgeKr.CIT.Disposition.Cases.C2010Du7796
 lake build VerifiedJudgeKr.CIT.Disposition.Cases.C82Nu239
@@ -233,7 +235,7 @@ end VJK.CIT.DomesticSource
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R1_cit93.lean 으로 저장
 lake build VerifiedJudgeKr.CIT.DomesticSource.Cases.C2019Du47100
 lake build VerifiedJudgeKr.CIT.DomesticSource.Cases.C2019Du50946
@@ -305,7 +307,7 @@ end VJK.PIT.TimingTransfer
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R6_pit39.lean 으로 저장
 lake build VerifiedJudgeKr.PIT.TimingTransfer.Cases.C96Nu2200
 lake env lean "$D/R6_pit39.lean"
@@ -356,7 +358,7 @@ end VJK.Gift.CapitalDeal
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R4_gift38.lean 으로 저장
 lake build VerifiedJudgeKr.Gift.CapitalDeal.Cases.C2019Du31921
 lake env lean "$D/R4_gift38.lean"
@@ -433,7 +435,7 @@ end VJK.CIT.Interest
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R5_cit28.lean 으로 저장
 lake build VerifiedJudgeKr.CIT.Interest.Cases.C2007Du18017
 lake build VerifiedJudgeKr.CIT.Interest.Cases.C97Nu4036
@@ -613,7 +615,7 @@ end VJK.Gift.ScopeLedger
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S1_gift2.lean 으로 저장
 lake build VerifiedJudgeKr.Gift.Scope.Rules
 lake env lean "$D/S1_gift2.lean"
@@ -640,7 +642,7 @@ end VJK.CIT.Deduction
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S2_cit19.lean 으로 저장
 lake build VerifiedJudgeKr.CIT.Deduction.Rules
 lake env lean "$D/S2_cit19.lean"
@@ -671,7 +673,7 @@ end VJK.CIT.Donation
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S3_cit25.lean 으로 저장
 lake build VerifiedJudgeKr.CIT.Donation.Rules
 lake env lean "$D/S3_cit25.lean"
@@ -701,7 +703,7 @@ end VJK.CIT.Timing
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S4_cit40.lean 으로 저장
 lake build VerifiedJudgeKr.CIT.Timing.Rules
 lake env lean "$D/S4_cit40.lean"
@@ -728,7 +730,7 @@ end VJK.Copyright.Ledger
 명령:
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+source "$VJK_ENV"
 D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S5_copyright.lean 으로 저장
 lake build VerifiedJudgeKr.Copyright.Rules
 lake env lean "$D/S5_copyright.lean"

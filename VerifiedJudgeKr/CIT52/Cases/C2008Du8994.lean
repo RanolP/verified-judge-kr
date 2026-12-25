@@ -29,8 +29,9 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f1 : w.lawBefore = none
+  /-- [제1심 서울행정법원 2007-09-19 선고 2007구합13418 · b11] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전면 개정되기 전의 것) 제20조"
+  상급심에서 파기·배척되지 않음: 신주 인수(1997. 6. 30.)에 적용된 법률 표기이고 다투어지지 않았다. 원심(a15)이 제1심 이유를 인용했고 대법원은 상고를 기각했다. -/
+  f1 : w.lawBefore = some 5581
   /-- [제1심 서울행정법원 2007-09-19 선고 2007구합13418 · b25] 원문: "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전면 개정되기 전의 것) 제46조 제2항 제4호"
   상급심에서 파기·배척되지 않음: 1997. 6. 30. 신주 인수에 적용된 시행령 표기이고 다투어지지 않았다. -/
   f2 : w.decreeBefore = some 15970
@@ -70,6 +71,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    lawBefore := some 5581
     decreeBefore := some 15970
     form := .newShare
     price := 5000

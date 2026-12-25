@@ -141,7 +141,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "Deemed w(NameLent)에는 1982년 시행법(제3474호) 이후라는 것과, 부동산이 대상 재산이라는 것(1997년 전 법)이 필요하다. 판결문에는 상속세법의 공포번호 표기가 없고(lawBefore·lawAs = none) 명의자 앞으로 등기한 날도 적혀 있지 않다. 규칙은 적용 법률의 버전(제3474호 시행 1982. 1. 1. 이후, 제4283호 시행 1991. 1. 1. 전)을 공포번호 표기나 등기일로만 고르므로(선고일은 쓰지 않는다) Has w 3474 19820101과 Target w(Lacks w 5193 19970101)을 끌어낼 수 없다. 조세회피 목적에 관해서는 법원이 '목적 없이 이루어졌음을 인정할 만한 증거가 없다'고만 했으므로(s12) w.avoidance를 판단 전제로 받지 않았고 ¬ NoAvoidance w도 끌어낼 수 없다.",
+   "unproved_reason": "Deemed w(NameLent)에는 1982년 시행법(제3474호) 이후라는 것과, 부동산이 대상 재산이라는 것(1997년 전 법)이 필요하다. 판결문에는 상속세법의 공포번호 표기가 없고(lawBefore·lawAs = none) 명의자 앞으로 등기한 날도 적혀 있지 않다. 규칙은 적용 법률의 판을 공포번호 표기나 등기일로만 고르므로(선고일은 쓰지 않는다) Has w 3474 19820101과 Target w(Lacks w 5193 19970101)를 끌어낼 수 없다. 조세회피 목적은 법원이 '목적 없이 이루어졌음을 인정할 만한 증거가 없다'고 했다(s12). 지금 규칙(NoAvoidance)은 증명 부족 판단을 w.avoidance·w.giftTaxAvoidance로 받는다. 이 쟁점에는 아직 그 전제를 옮기지 않았다. 판을 정하지 못하므로 둘 다 받아야 ¬ NoAvoidance w가 나온다.",
    "partial": {
     "goal": "Recorded w ∧ w.ownerDiffers",
     "proof": "exact ⟨by simp [Recorded, hf.f4], ha.a1⟩"

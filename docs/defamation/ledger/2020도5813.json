@@ -1760,7 +1760,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "공연성 외에 사실 적시·특정·명예훼손 내용·고의와 위법성 조각 배척을 말하는 구절이 이 판결에 없다(상고이유가 공연성뿐이다).",
+   "unproved_reason": "발언 내용('전과자'), 대상 피해자, 모욕 내지 비방하려는 목적으로 공개된 장소에서 큰 소리로 말했다는 사정은 있다(s117~s121). 상고이유가 공연성뿐이어서 명예훼손 내용·고의의 명시 판단과 위법성 조각 배척이 없다.",
    "model": "reach := some .public\nspreadLikely := True",
    "same_case_doctrine": []
   }

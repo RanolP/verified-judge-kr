@@ -50,7 +50,8 @@
   "graveBetrayal",
   "contributionUnsettled",
   "illegalPoliticalMoney",
-  "sincereCharity"
+  "sincereCharity",
+  "relatedToCounterparty"
  ],
  "rule_predicates": [
   "CivilGift",

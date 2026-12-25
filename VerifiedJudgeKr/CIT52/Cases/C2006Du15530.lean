@@ -63,7 +63,7 @@ def model : World :=
     tiesFromTaxpayer := [.investee (some 300)] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, by decide⟩, ⟨rfl, Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ⟨2, rfl, ?_, by decide⟩, by simp [model, World.base]⟩⟩
+  refine ⟨⟨rfl, rfl, by decide⟩, ⟨rfl, Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ⟨2, rfl, ?_, by decide⟩, by simp [model, World.base]⟩⟩
   refine .rate 2 (Or.inl rfl) (.higher 2 ?_ ?_ ?_ rfl (by decide) ?_ ?_)
   · exact Or.inl (by simp [decreeLacks, model])
   · exact Or.inl (by simp [decreeLacks, model])

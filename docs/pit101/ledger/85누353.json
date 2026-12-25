@@ -131,9 +131,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "소득세법 제55조 제1항",
-     "prop": "w.basis = .art55"
+     "src": "s13",
+     "quote": "1978, 1979, 1980년도의 임대료상당 소득금액",
+     "prop": "w.basis = .art55Pre1982",
+     "note": "1981. 12. 31.까지 발생 소득이라 구 영 제111조에 거래 유형 목록(제2항, 대통령령 제10665호 부칙 제2조)이 없다."
     },
     {
      "name": "f2",
@@ -156,7 +157,7 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "basis := .art55\ndeal := .provide\nusedMethod := some .indexedAuctionPrice",
+   "model": "basis := .art55Pre1982\ndeal := .provide\nusedMethod := some .indexedAuctionPrice",
    "conclusion": {
     "src": "s16",
     "quote": "임대료상당 소득금액 추계가 합리성 없는 것이라고 판단한 조처는 정당"

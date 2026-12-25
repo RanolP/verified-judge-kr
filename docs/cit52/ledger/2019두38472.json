@@ -273,7 +273,7 @@
    "status": "proved",
    "proof": "refine ⟨ha.a1, ?_, ha.a4⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨37285, .supplementary 37285 ha.a2 (Or.inr ?_) hf.f10 ha.a3, by simp [hf.f6], ?_⟩\n· simp [AppraisalAllowed, hf.f8, decreeLacks, hf.f2]\n  exact hf.f9\n· refine Or.inr (Or.inr (Or.inr ?_))\n  simp [hf.f6]",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22577\nform := .transfer\nonExchange := false\nactDate := 20101122\nprice := 33531\nqty := 1500000\nasset := .listedShare\nfyStart := 20100101\nsupplementary := some 37285\nsupplementaryLawful := True\ntiesFromTaxpayer := [.investee (some 300)]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ?_, trivial, by simp [model, World.base]⟩⟩\nintro c hc\nsimp [ComparableOk, model, World.base] at hc",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, trivial, by simp [model, World.base]⟩⟩\nintro c hc\nsimp [ComparableOk, model, World.base] at hc",
    "same_case_doctrine": []
   },
   {
@@ -387,7 +387,7 @@
    "status": "proved",
    "proof": "refine ⟨ha.a1, ?_, ha.a4⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨37285, .supplementary 37285 ha.a2 (Or.inr ?_) hf.f10 ha.a3, by simp [hf.f6], ?_⟩\n· simp [AppraisalAllowed, hf.f8, decreeLacks, hf.f2]\n  exact hf.f9\n· refine Or.inr (Or.inr (Or.inr ?_))\n  simp [hf.f6]",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22577\nform := .transfer\nonExchange := false\nactDate := 20101122\nprice := 33531\nqty := 1500000\nasset := .listedShare\nfyStart := 20100101\nsupplementary := some 37285\nsupplementaryLawful := True\ntiesFromTaxpayer := [.investee (some 300)]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ?_, trivial, by simp [model, World.base]⟩⟩\nintro c hc\nsimp [ComparableOk, model, World.base] at hc",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, trivial, by simp [model, World.base]⟩⟩\nintro c hc\nsimp [ComparableOk, model, World.base] at hc",
    "same_case_doctrine": []
   }
  ]

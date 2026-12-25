@@ -158,12 +158,6 @@
      "src": "s11",
      "quote": "프랑스어 원작소설을 우리말로 번역한 저작물",
      "prop": "w.claimIsTranslation"
-    },
-    {
-     "name": "f2",
-     "src": "s11",
-     "quote": "위와 같은 부분들은 위 프랑스어 원작소설의 창작적 표현이지",
-     "prop": "w.similarPartsFromOriginal"
     }
    ],
    "model": "claimIsTranslation := True\nsimilarPartsFromOriginal := True",
@@ -175,10 +169,19 @@
    ],
    "partial": {
     "goal": "ExcludedFromComparison w",
-    "proof": "exact .originalsExpression hf.f1 hf.f2"
+    "proof": "exact .originalsExpression hf.f1 ha.a1"
    },
    "same_case_doctrine": [
     "translation_compare"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "위와 같은 부분들은 위 프랑스어 원작소설의 창작적 표현이지",
+     "prop": "w.similarPartsFromOriginal",
+     "note": "이 법원의 판단(s11). 창작적 표현의 귀속 평가라 인정사실에서 옮김"
+    }
    ]
   }
  ]

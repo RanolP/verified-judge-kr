@@ -235,6 +235,13 @@
      "src": "s28",
      "quote": "구 상속세및증여세법(1998. 12. 28. 법률 제5582호로 개정되기 전의 것) 제63조, 같은법시행령(1998. 12. 31. 대통령령 제15193호로 개정되기 전의 것) 제54조의 규정을 준용하여 평가한 신주의 평가액은 0이었던 반면",
      "prop": "w.supplementary = some 0"
+    },
+    {
+     "name": "f8",
+     "src": "s10",
+     "quote": "1996. 7. 23. 10억 원(액면가 10,000원,  100,000주)",
+     "prop": "19960723 ≤ w.actDate",
+     "note": "첫 신주 인수일. 30% 출자 요건이 1991. 1. 1. 이후 개시 사업연도부터라 시점이 필요하다."
     }
    ],
    "assessments": [
@@ -258,9 +265,9 @@
     "new_share"
    ],
    "status": "proved",
-   "proof": "obtain ⟨r, hr, hm⟩ := hf.f4\nrefine ⟨Or.inl ⟨_, hm, Or.inl hr⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact ⟨ha.a1, Or.inl (by simp [OldLaw, hf.f1])⟩",
+   "proof": "obtain ⟨r, hr, hm⟩ := hf.f4\nrefine ⟨Or.inl ⟨_, hm, Or.inl (Or.inr (Or.inl ⟨hr, by simp [decreeHas, hf.f2], Or.inr (Nat.le_trans (by decide : (19920101 : Nat) ≤ 19960723) hf.f8)⟩))⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact ⟨ha.a1, Or.inl (by simp [OldLaw, hf.f1])⟩",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .newShare\ntiesFromTaxpayer := [.investee (some 300)]\nprice := 10000\nasset := .unlistedShare\nsupplementary := some 0\nsupplementaryLawful := True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨300, by decide, by simp [model, World.base]⟩, rfl, rfl, rfl⟩, ⟨⟨0, .supplementary 0 (fun c h => by simp [ComparableOk, model, World.base] at h) (Or.inl rfl) rfl trivial, by decide⟩, by simp [model, World.base]⟩⟩",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨300, by decide, by simp [model, World.base]⟩, rfl, rfl, rfl, by decide⟩, ⟨⟨0, .supplementary 0 (fun c h => by simp [ComparableOk, model, World.base] at h) (Or.inl rfl) rfl trivial, by decide⟩, by simp [model, World.base]⟩⟩",
    "same_case_doctrine": []
   }
  ]

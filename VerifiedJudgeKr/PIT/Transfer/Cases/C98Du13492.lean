@@ -21,31 +21,34 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s11] 원문: "법리를 오해하여 판결 결과에 영향을 미친 위법"
-
-**미증명** (rule_gap): 다툼은 제1차 계약의 합의해제가 실제 해제인지 매수인 지위를 바꾸기 위한 방편인지, 그 계약이 허가 없이 무효인지였다(s7, s8, s10). undo = agreedRescission을 받으면 앞의 판단을 전제로 정한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s6] 원문: "이 사건 토지" -/
-  f1 : w.asset = some .realEstate
   /-- [s6] 원문: "매도한다는 계약" -/
-  f2 : w.form = some .sale
+  f1 : w.form = some .sale
+  /-- [s9] 원문: "1994. 11. 10. 제1차 계약을 합의해제" -/
+  f2 : w.undo = .disputedRescission
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : InScope w := by
-  simp [InScope, hf.f1]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "새로운 매매계약을 체결한 것으로 보아야" -/
+  a1 : ¬ w.shamRescission
 
-#assert_no_extra_axioms partial_holding
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
+  intro h
+  exact h.2.1 (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asset := some .realEstate
-    form := some .sale }
+    form := some .sale
+    undo := .disputedRescission }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

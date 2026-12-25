@@ -48,7 +48,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
   apply not_heavy_of_not_trigger w hf.f1
   simp only [TriggerMet, hf.f3]
-  intro ⟨_, hb⟩
+  intro ⟨_, hb, _⟩
   exact ha.a1 hb
 
 #assert_no_extra_axioms holding

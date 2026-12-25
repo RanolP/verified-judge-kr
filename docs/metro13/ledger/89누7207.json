@@ -134,25 +134,40 @@
      "src": "s9",
      "quote": "원고는 1967.7.26. 대도시내에 본점을 두고 설립된 법인으로",
      "prop": "w.ownIncDate = some 19670726"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f8",
      "src": "s9",
-     "quote": "원고는 1986.7.1. 당해 대도시내에 본점을 이전하였다 할 것이고 이로써 새로운 지점을 설치하였다고는 볼 수 없으므로",
-     "prop": "¬ BranchOk w",
-     "note": "지점설치등기를 한 이 사건 부동산 소재지는 사실상 이전된 본점이고 지점이 아니라는 원심 판단을 대법원이 옳다고 했다(s10). 인적·물적 설비 자체는 그곳에 있으므로(본점으로서) 더 낮은 단계인 `¬ w.branchSubstance`로는 옮기지 않았다."
+     "quote": "원고의 본점을 이 사건 부동산소재지로 이전하여 대표이사 등 임직원이 그곳에 상주하면서 원고의 모든 대내외적 활동을 하여 왔으며, 종전의 본점은 위 임대부동산이 있는 외에 아무런 인적, 물적 설비를 갖추고 있지 아니하였던 사실",
+     "prop": "w.branchIsMovedHq = some true",
+     "note": "원심이 인정한 사실이고 대법원이 s10에서 그대로 받았다. 같은 문장이 지점설치등기가 이루어졌다가 말소되었다고 적어, 처분이 지점으로 본 곳이 옮겨 온 본점이다."
+    },
+    {
+     "name": "f9",
+     "src": "s9",
+     "quote": "종전의 본점 소재지인 서울 성동구 (주소 생략) 소재 본점사무실 및 시계제조공장을 폐쇄하기로",
+     "prop": "w.fromPlace = some .seoul"
+    },
+    {
+     "name": "f10",
+     "src": "s9",
+     "quote": "원고는 1986.7.1. 당해 대도시내에 본점을 이전하였다",
+     "prop": "w.eventPlace = some .seoul",
+     "note": "\"당해 대도시\"는 종전 본점이 있던 서울이다(f9)."
     }
    ],
+   "assessments": [],
    "goal": "¬ Heavy w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "moved_hq_not_branch"
+   ],
    "status": "proved",
-   "note": "s9는 원심 소개 문장이고 s10이 '원심이 적법히 확정한 사실관계'와 원심 판단을 받아들였다. 시행령 표기 '1985.8.26. 개정 대통령령 제11751호'(decreeAsOf)는 법리 문장(s8)에만 있어 인정사실로 옮기지 않았다. 종전 본점 폐쇄·임대, 임직원 상주, 지점설치등기의 말소 등은 World에 필드가 없다. 이 판결의 법리(형식상 지점설치등기이나 사실상 같은 대도시 안 본점 이전이면 제3호 요건을 결한다)는 rules.json의 doctrines에 따로 없고, 증명은 '지점을 설치한 것이 아니다'는 판단을 전제로 `TriggerMet`이 서지 않음을 보인 것이다.",
-   "proof": "apply not_heavy_of_not_trigger w hf.f3\nintro ht\nsimp only [TriggerMet, hf.f5] at ht\nexact ha.a1 ht.2",
-   "model": "eventKind := .branch\nregDate := some 19860701\nownIncDate := some 19670726",
-   "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨by simp [BranchOk, model, World.base]⟩⟩",
-   "same_case_doctrine": []
+   "note": "s9는 원심 소개 문장이고 s10이 '원심이 적법히 확정한 사실관계'와 원심 판단을 받아들였다. 시행령 표기 '1985.8.26. 개정 대통령령 제11751호'(decreeAsOf)는 법리 문장(s8)에만 있어 인정사실로 옮기지 않았다. 판단 전제 없이 본점을 옮긴 사실과 법리(84누687, 89누7207, 98두11786)로 지점 설치가 아님을 보인다.",
+   "proof": "apply not_heavy_of_not_trigger w hf.f3\nintro ht\nsimp only [TriggerMet, hf.f5] at ht\nexact ht.2.2 ⟨hf.f8, .seoul, .seoul, hf.f9, hf.f10, trivial, rfl⟩",
+   "model": "eventKind := .branch\nregDate := some 19860701\nownIncDate := some 19670726\nbranchIsMovedHq := some true\nfromPlace := some .seoul\neventPlace := some .seoul",
+   "same_case_doctrine": [
+    "moved_hq_not_branch"
+   ]
   }
  ]
 }

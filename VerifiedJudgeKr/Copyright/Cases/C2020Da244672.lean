@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : HasRight w ∧ Uses w := by
-  exact ⟨.phonogramProducer hf.f1, .downloaded hf.f2⟩
+  exact ⟨.phonogramProducer hf.f1 (Or.inl hf.f2), .downloaded hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
