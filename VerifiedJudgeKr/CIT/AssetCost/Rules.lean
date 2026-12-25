@@ -98,6 +98,9 @@ structure World where
   bookAboveMarket : Bool
   /-- 영 제61조 제2항 금융기관의 금전채권 등이다. -/
   financialClaims : Bool
+  /-- `mergedAsset`이 분할로 취득한 자산이다(`some false`는 합병). `none`은 판결문에 없음.
+  1998. 12. 28.~31. 취득에서만 결론이 갈린다(`DivisionWindow`). -/
+  byDivision : Option Bool := none
   -- 장기할부·영업권
   /-- 장기할부(국적취득조건부 용선 포함) 조건의 취득이다. -/
   deferredPayment : Bool
@@ -163,6 +166,18 @@ structure World where
 def eraOfDate (d : Date) : Era :=
   if d < 19990101 then .old else if d < 20100701 then .r1999 else .r2010
 
+/-- 분할이면 새 조문이 적용되는데 `eraOfDate`는 구법을 돌려주는 취득일.
+영 제15970호 부칙 제3조는 제72조 제1항 제3호를 "시행일이 속하는 사업연도에 분할하는 분"부터 적용한다(분할에 관한 부분은
+1998. 12. 31. 시행, 부칙 제1조 단서). 회사분할은 상법 제5591호(1998. 12. 28. 시행)부터다. 합병은 시행 후 분부터라
+구법이 맞다. 1998. 12. 28.에 시작하지 않는 사업연도의 더 이른 분할은 있을 수 없어 따지지 않는다. -/
+def DivisionWindow (w : World) : Prop :=
+  match w.acqDate with
+  | some d => 19981228 ≤ d ∧ d < 19990101
+  | none => False
+
+instance (w : World) : Decidable (DivisionWindow w) := by
+  unfold DivisionWindow; cases w.acqDate <;> infer_instance
+
 /-- 법령이 정한 취득가액의 측정치. 정할 수 없으면 `none`. 방법별 근거:
 * 매입·제조: 법 제41조 제1항 제1호·제2호, 영 제72조 제1항(②) 제1호·제2호, 구 영 제37조 제1항 제1호·제2호.
 * 현물출자·합병·분할 자산: 1999~2010.6. 장부에 계상한 출자가액·승계가액(시가를 넘으면 초과분을 뺀 시가),
@@ -199,7 +214,13 @@ def basis (w : World) : Option Measure :=
          | none => some w.undeterminedMeasure)
       else some (if w.bookAboveMarket then .marketValue else .bookedContribution)
     | some .r2010 => some (if w.qualified then .predecessorBook else .marketValue)
-    | some .old => some .marketValue
+    | some .old =>
+      if DivisionWindow w then
+        (match w.byDivision with
+         | some false => some .marketValue
+         | some true => some (if w.bookAboveMarket then .marketValue else .bookedContribution)
+         | none => some w.undeterminedMeasure)
+      else some .marketValue
     | none => some w.undeterminedMeasure
   | .mergerShare =>
     match w.era with
