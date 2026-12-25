@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Gift.Scope.Rules
 # 대법원 2019-04-11 선고 2017두57899 (증여세경정거부처분취소[신주인수권부사채 거래의 증여세 과세요건에 관한 사건])
 
 원문: precedent-kr `세무/대법원/대법원_2019-04-11_2017두57899.md` (sha256 `4f346d28ab146208…`).
+원심: 서울고등법원 2017-07-14 선고 2016누40933, precedent-kr `세무/하급심/서울고등법원_2017-07-14_2016누40933.md` (sha256 `ea3d81fb2322840b…`).
 문장 대장: `docs/gift2/ledger/2017두57899.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -63,26 +64,33 @@ namespace I2
 법원의 결론: 과세할 수 없다
 [s44] 원문: "해석"
 
-**미증명** (other): [전제 불수용] §42③ 예외의 두 요건 중 원고와 거래 상대방 사이에 특수관계가 없다는 사실이 적혀 있지 않다. 결론 문장에서 두 요건을 쪼개 받지 않았다. §2④ 부분도 종합 판단 문장뿐이다.
+**미증명** (rule_gap): 처분을 다툰 근거는 법 제2조 제4항, 제35조 제2항, 제42조 제1항 제3호다. 제2조 제4항(재구성)과 제42조 제1항 제3호(자본거래, 원심 a79·a81의 제3항 예외)는 부분 증명했다. 제35조 제2항(특수관계 없는 자 사이의 저가·고가 양수도)에 해당하는 Ground가 이 영역 규칙에 없어 NotChargeable w를 말할 수 없다. 처분 근거 목록(w.grounds)도 옮기지 않았다.
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s35] 원문: "사업상 목적이 있는 거래에 해당한다" -/
   a1 : ¬ w.onlyTaxPurpose
+  /-- [원심 서울고등법원 2017-07-14 선고 2016누40933 · a79] 원문: "거래상대방 모두 구 상증세법 제42조 제3항의 특수관계자가 아니라고 할 것이다"
+  상급심이 수긍함: [s44] "해석과 적용에 관한 법리를 오해한 잘못이 없다" -/
+  a2 : ¬ w.relatedToCounterparty
+  /-- [원심 서울고등법원 2017-07-14 선고 2016누40933 · a81] 원문: "‘거래의 관행상 정당한 사유’가 있었다고 할 것이다"
+  상급심이 수긍함: [s44] "해석과 적용에 관한 법리를 오해한 잘못이 없다" -/
+  a3 : w.justifiedByPractice
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (ha : Assessments w) : ¬ Holds w .reconstructed := by
-  exact fun h => ha.a1 h.2.1
+theorem partial_holding (w : World) (ha : Assessments w) : ¬ Holds w .reconstructed ∧ ¬ Holds w .capitalTxn := by
+  exact ⟨fun h => ha.a1 h.2.1, fun h => h.2.2 ⟨ha.a2, ha.a3⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    justifiedByPractice := True }
 
 theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
