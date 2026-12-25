@@ -130,11 +130,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "다툼은 반환한 2억 7천만 원의 위약금 채권이 회수불능인지이고, 그 판단은 NotAttributed의 uncollectible 갈래 그 자체라 순환이다.",
-   "partial": {
-    "goal": "Ref w 19911205",
-    "proof": "exact Ref.penalty _ hf.f1 hf.f2"
-   },
+   "unproved_reason": "다툼은 반환한 2억 7천만 원의 위약금 채권이 회수불능인지이고, 그 판단은 NotAttributed의 uncollectible 갈래 그 자체라 순환이다. 해약일(1991. 12. 5.)을 기준일로 보던 부분 증명은 2012년에 신설된 시행령 §50①1의2를 1991년에 적용한 것이라 뺐다(당시 구 §57⑨는 지급받은 날).",
    "doctrines_used": [
     "uncollectible",
     "penaltyConfirmed"
