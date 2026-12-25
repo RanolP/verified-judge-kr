@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: guarantee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 위 보증계약에 따라 1984.9.30 대한보험주식회사에 동 금액 중 금 5,000,000원을 변제하여 주었는 바" -/
   f1 : w.guaranteePaid = true
@@ -33,6 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.principalNoRecourse = true
   /-- [s9] 원문: "위 주채무자나 연대보증인들에게는 집행할 만한 재산이 없는 등 자력이 전혀 없어" -/
   f3 : w.noCosuretyClaim = true
+  /-- [s9] 원문: "1984.9.30 대한보험주식회사에" -/
+  f4 : w.oldLaw = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -40,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.unrelatedGuarantee
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deductible w := by
-  exact .guaranteeLoss hf.f1 hf.f2 hf.f3 ha.a1
+  exact .guaranteeLoss hf.f4 hf.f1 hf.f2 hf.f3 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +52,11 @@ def model : World :=
     guaranteePaid := true
     principalNoRecourse := true
     noCosuretyClaim := true
-    unrelatedGuarantee := False }
+    unrelatedGuarantee := False
+    oldLaw := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
