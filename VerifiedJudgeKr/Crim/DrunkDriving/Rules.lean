@@ -153,6 +153,9 @@ structure World where
   /-- [평가] 구역(`Place.premises`)이 현실적으로 불특정 다수의 사람 또는 차마가 통행할 수 있도록 공개된 장소로서
   도로교통법 제2조 제1호의 도로다. -/
   openToPublic : Prop
+  -- 판결문에 행위일도 구법 표기도 없고 적용 벌칙이 제148조의2인 사건의, 알 수 없는 행위일(`Unmarked`).
+  -- 사실로 적는 필드가 아니다.
+  unmarkedDate : Date
 
 /-! ## 조문 버전
 
@@ -168,6 +171,13 @@ def byVersion (w : World) (onDate : Date → Prop) (onLaw : Nat → Prop) (onNon
     | some n => onLaw n
     | none => onNone
 
+/-- 행위일·구법 표기가 없고 벌칙이 제148조의2인 사건. 그 조가 음주운전·측정불응의 벌칙이 된 것은 법률 제9580호
+(2009. 10. 2. 시행)부터이고 그 뒤 처벌기준과 구간이 바뀌었으므로, 2009. 10. 2. 이후의 알 수 없는 날에 `p`가
+성립하는지로 본다. 시기에 따라 갈리는 처벌기준·반복 가중은 참도 거짓도 증명되지 않는다.
+장소 요건(`OffRoadIncluded`)에는 쓰지 않았다. -/
+def Unmarked (w : World) (p : Date → Prop) : Prop :=
+  w.penalty = some .art148_2 ∧ p (max 20091002 w.unmarkedDate)
+
 /-- 적용 벌칙이 2009. 10. 1.까지의 조문(구 제109조, 구 제107조의2, 제150조)이다. -/
 def OldPenalty (w : World) : Prop :=
   w.penalty = some .art109 ∨ w.penalty = some .art107_2 ∨ w.penalty = some .art150
@@ -177,11 +187,11 @@ def OldPenalty (w : World) : Prop :=
 법률 제7545호 제44조 제4항(2006. 6. 1.)부터 법률 제16037호 시행 전(2019. 6. 24.)까지.
 1985. 2. 4. 이전(구 제39조, 구 시행령 제29조·제30조)은 이 규칙이 다루지 않는다. -/
 def Std05 (w : World) : Prop :=
-  byVersion w (fun d => 19850205 ≤ d ∧ d < 20190625) (fun n => 3744 < n ∧ n ≤ 16037) (OldPenalty w)
+  byVersion w (fun d => 19850205 ≤ d ∧ d < 20190625) (fun n => 3744 < n ∧ n ≤ 16037) (OldPenalty w ∨ Unmarked w (fun d => d < 20190625))
 
 /-- 기준이 0.03% 이상이다. 제44조 제4항(법률 제16037호, 부칙 제1조: 2019. 6. 25. 시행). -/
 def Std03 (w : World) : Prop :=
-  byVersion w (fun d => 20190625 ≤ d) (fun n => 16037 < n) False
+  byVersion w (fun d => 20190625 ≤ d) (fun n => 16037 < n) (Unmarked w (fun d => 20190625 ≤ d))
 
 /-- '운전'이 도로에서의 것만 뜻한다. 제2조 제24호(구 제2조 제19호) — 법률 제10382호 시행 전(2011. 1. 23.까지). -/
 def RoadOnly (w : World) : Prop :=
@@ -215,20 +225,20 @@ def SuspicionGround (w : World) : Prop :=
 
 /-- 제148조의2에 농도별 구간과 3회째 가중이 있다(법률 제10790호, 2011. 12. 9. 시행 ~ 제16037호 시행 전). -/
 def Era2011 (w : World) : Prop :=
-  byVersion w (fun d => 20111209 ≤ d ∧ d < 20190625) (fun n => 10790 < n ∧ n ≤ 16037) False
+  byVersion w (fun d => 20111209 ≤ d ∧ d < 20190625) (fun n => 10790 < n ∧ n ≤ 16037) (Unmarked w (fun d => 20111209 ≤ d ∧ d < 20190625))
 
 /-- 법률 제10790호 시행(2011. 12. 9.) 이후다. -/
 def Since2011 (w : World) : Prop :=
-  byVersion w (fun d => 20111209 ≤ d) (fun n => 10790 < n) False
+  byVersion w (fun d => 20111209 ≤ d) (fun n => 10790 < n) (Unmarked w (fun d => 20111209 ≤ d))
 
 /-- 제148조의2 제1항이 "제44조 제1항 또는 제2항을 2회 이상 위반한 사람"이다
 (법률 제16037호, 2019. 6. 25. 시행 ~ 제17371호 시행 전 2020. 12. 9.). -/
 def Era16037 (w : World) : Prop :=
-  byVersion w (fun d => 20190625 ≤ d ∧ d < 20201210) (fun n => 16037 < n ∧ n ≤ 17371) False
+  byVersion w (fun d => 20190625 ≤ d ∧ d < 20201210) (fun n => 16037 < n ∧ n ≤ 17371) (Unmarked w (fun d => 20190625 ≤ d ∧ d < 20201210))
 
 /-- 위와 같은 문언에 개인형 이동장치 제외 괄호가 붙은 판(법률 제17371호, 2020. 12. 10. 시행 ~ 제19158호 시행 전 2023. 4. 3.). -/
 def Era17371 (w : World) : Prop :=
-  byVersion w (fun d => 20201210 ≤ d ∧ d < 20230404) (fun n => 17371 < n ∧ n ≤ 19158) False
+  byVersion w (fun d => 20201210 ≤ d ∧ d < 20230404) (fun n => 17371 < n ∧ n ≤ 19158) (Unmarked w (fun d => 20201210 ≤ d ∧ d < 20230404))
 
 /-! ## 운전: 제2조 제26호(구 제2조 제19호·제24호), 제44조 제1항(구 제41조 제1항) -/
 
@@ -432,5 +442,6 @@ def World.base : World where
   refusalClear := True
   unableToBlow := False
   openToPublic := False
+  unmarkedDate := 0
 
 end VJK.Crim.DrunkDriving
