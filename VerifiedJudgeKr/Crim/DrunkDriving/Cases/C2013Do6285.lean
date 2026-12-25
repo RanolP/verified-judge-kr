@@ -36,7 +36,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ ∃ b, w.bac = some b ∧ 200 ≤ b
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Tier w 200 := by
-  exact fun h => ha.a1 h.2
+  exact fun h => ha.a1 h.2.2
 
 #assert_no_extra_axioms holding
 
