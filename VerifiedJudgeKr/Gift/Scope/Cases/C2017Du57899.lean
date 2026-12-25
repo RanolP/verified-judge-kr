@@ -80,7 +80,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (ha : Assessments w) : ¬ Holds w .reconstructed ∧ ¬ Holds w .capitalTxn := by
-  exact ⟨fun h => ha.a1 h.2.1, fun h => h.2.2 ⟨ha.a2, ha.a3⟩⟩
+  exact ⟨fun h => ha.a1 h.2.1, fun h => h.2.2.2 ⟨ha.a2, ha.a3⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
