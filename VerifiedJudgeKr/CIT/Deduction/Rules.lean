@@ -225,8 +225,8 @@ inductive Deductible (w : World) : Prop
   | publicCharge : w.oldLaw = true → w.publicCharge = true → w.paid = some true → Deductible w
   /-- [법리] 대위변제 당시 주채무자와 다른 연대보증인에게 구상할 수 없으면 구상채권은 대손금이다.
   법 제34조 제3항 제1호(채무보증 구상채권의 대손 배제, 법률 제5581호)가 적용되는
-  1999년 이후의 사건에는 쓰지 않는다. -/
-  | guaranteeLoss : w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
+  1999년 이후의 사건에는 쓰지 않는다(`oldLaw`를 요구한다). -/
+  | guaranteeLoss : w.oldLaw = true → w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
       ¬ w.unrelatedGuarantee → Deductible w
   /-- 부도발생일부터 6월 이상 지난 수표·어음상의 채권은 대손금이다(법 제34조 제2항, 시행령 제62조 제1항 제9호;
   구 시행령 제21조 제3호, 구 시행규칙 제9조 제2항 제8호). 저당권을 설정한 경우의 제외는 별도 예외다. 손금으로 계상해야 한다는 시기 요건은 담지 않는다. -/
