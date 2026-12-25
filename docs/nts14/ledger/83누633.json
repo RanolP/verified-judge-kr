@@ -95,8 +95,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s8",
-     "quote": "권한초과행위허가를 얻어 1979.6.5. 이를 소외 3, 소외 4 등에게 매도한",
+     "src": "s10",
+     "quote": "원고는 부재자의 재산관리인으로서 법원의 허가를 얻어 이 사건 임야를 매각 처분한",
      "prop": ".holder ∈ w.soldAsPropertyManager"
     },
     {

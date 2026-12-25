@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.auctioned
   /-- [s8] 원문: "같은 해 9. 15. 원고와 사이에 위 영업양도계약을 합의해제" -/
   f3 : w.rescissionDate = some 19880915
-  /-- [s8] 원문: "같은 해 11.4. 이 사건 부동산은 소외 3에게 경락" -/
+  /-- [s8] 원문: "같은 해 11.4. 이 사건 부동산은 소외 3에게 경락되었고, 그 시경 완납된 경락대금" -/
   f4 : w.auctionPaidDate = some 19881104
   /-- [s11] 원문: "원고에 대하여 양도소득세 등을 부과한 피고의 이 사건 부과처분" -/
   f5 : w.taxed = some .holder
