@@ -27,7 +27,10 @@
 
 - 본문과 제외 사유를 나눴다. `Para5`(제5항 본문 사유가 있다)와 `Para5Excluded`(괄호: 무상취득·교환·부당행위계산), `CostIn`과 `CostOut`.
   `CostLawful`의 "넣은 것이 맞다" 쪽은 본문만 요구한다(제외 사유가 없다는 것은 문장이 없으면 전제할 수 없으므로).
-  따라서 본문과 제외 사유가 함께 성립하는 세계에서는 `CostLawful`과 `CostUnlawful`이 둘 다 증명될 수 있다(cit52의 `Denied`/`Excepted`와 같은 한계).
+  시행령이 이름을 들어 뺀 비용(`NamedOut`)은 비용의 이름과 버전으로 정해지므로 2026-12-25 독립 검토에서 `CostLawful`(넣은 것)·
+  `CostUnlawful`(뺀 것)이 `¬ NamedOut`을 요구하게 했다. 판단으로만 정해지는 제외 사유(`otherObject`·`forSale`·`equivOut`)와
+  본문이 함께 성립하는 세계에서는 여전히 두 결론이 다 증명된다(cit52의 `Denied`/`Excepted`와 같은 한계).
+  `¬ CostOut` 전체를 요구하면 2007두17373-1이 내려간다(`¬ forSale`을 말하는 문장이 없다).
 - 과세표준의 종류는 2026-12-25에 고쳤다. `ActualBaseOk`·`DefaultBaseBarred`가 제5항 괄호의 제외와 단순교환을 빼지 않아 같은 세계에서
   반대 결론과 함께 성립했다. 괄호 문언("…를 제외한다")대로 제외를 앞세웠고, `not_actualOk_and_barred`·`not_defaultOk_and_barred`가 확인한다.
 - "제5항 사유가 없다"(`¬ Para5 w`)는 여덟 사유 모두가 없다는 뜻이라 판결문의 사실만으로는 거의 증명되지 않는다.

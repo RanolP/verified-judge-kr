@@ -627,13 +627,15 @@ def CostOut (w : World) : Prop :=
   w.costBeforeAcq = some false ∨ NamedOut w ∨ w.otherObject ∨ w.forSale ∨
     (decOn w 21975 20100101 ∧ w.equivOut)
 
-/-- 그 비용을 과세표준에 넣은(뺀) 것이 조문과 맞다(적법). -/
+/-- 그 비용을 과세표준에 넣은(뺀) 것이 조문과 맞다(적법).
+시행령이 이름을 들어 뺀 비용(`NamedOut`)은 "포함하지 아니한다"는 문언대로 본문보다 앞선다. 비용의 이름과 버전으로
+정해지기 때문이다. 판단으로만 정해지는 제외 사유(`otherObject`·`forSale`·`equivOut`)가 없다는 것은 요구하지 않는다. -/
 def CostLawful (w : World) : Prop :=
-  (w.costInBase = some true ∧ CostIn w) ∨ (w.costInBase = some false ∧ (CostOut w ∨ ¬ CostIn w))
+  (w.costInBase = some true ∧ CostIn w ∧ ¬ NamedOut w) ∨ (w.costInBase = some false ∧ (CostOut w ∨ ¬ CostIn w))
 
 /-- 그 비용을 과세표준에 넣은(뺀) 것이 조문과 맞지 않다(위법). -/
 def CostUnlawful (w : World) : Prop :=
-  (w.costInBase = some true ∧ (CostOut w ∨ ¬ CostIn w)) ∨ (w.costInBase = some false ∧ CostIn w)
+  (w.costInBase = some true ∧ (CostOut w ∨ ¬ CostIn w)) ∨ (w.costInBase = some false ∧ CostIn w ∧ ¬ NamedOut w)
 
 /-- (요건 하나) 과세표준에 넣은 비용에 포함 근거가 있다. 지급원인이 취득시기 이전인지는 말하지 않는다. -/
 def CostGrounded (w : World) : Prop := w.costInBase = some true ∧ ∃ g, CostGroundMet w g
@@ -729,15 +731,15 @@ theorem judgment_unmet_of_settlement (w : World) (hk : w.judgmentKind = some .se
 theorem costUnlawful_of_out (w : World) (hi : w.costInBase = some true) (h : CostOut w) : CostUnlawful w :=
   Or.inl ⟨hi, Or.inl h⟩
 
-/-- 과세표준에 넣은 비용이 취득시기 이전의 것이고 포함 근거가 있으면 적법하다. -/
+/-- 과세표준에 넣은 비용이 취득시기 이전의 것이고 포함 근거가 있으며 이름을 들어 뺀 비용이 아니면 적법하다. -/
 theorem costLawful_of_in (w : World) (g : CostGround) (hi : w.costInBase = some true)
-    (ht : w.costBeforeAcq = some true) (h : CostGroundMet w g) : CostLawful w :=
-  Or.inl ⟨hi, ht, g, h⟩
+    (ht : w.costBeforeAcq = some true) (h : CostGroundMet w g) (hn : ¬ NamedOut w) : CostLawful w :=
+  Or.inl ⟨hi, ⟨ht, g, h⟩, hn⟩
 
 /-- 과세표준에서 뺀 비용이 취득시기 이전의 것이고 포함 근거가 있으면 위법하다. -/
 theorem costUnlawful_of_omitted (w : World) (g : CostGround) (hi : w.costInBase = some false)
-    (ht : w.costBeforeAcq = some true) (h : CostGroundMet w g) : CostUnlawful w :=
-  Or.inr ⟨hi, ht, g, h⟩
+    (ht : w.costBeforeAcq = some true) (h : CostGroundMet w g) (hn : ¬ NamedOut w) : CostUnlawful w :=
+  Or.inr ⟨hi, ⟨ht, g, h⟩, hn⟩
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
