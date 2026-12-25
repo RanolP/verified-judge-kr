@@ -29,7 +29,8 @@
    "unproved:rule_gap": 25,
    "unproved:no_facts": 4,
    "unproved:court_undetermined": 3,
-   "unproved:vocab_gap": 4
+   "unproved:other": 1,
+   "unproved:vocab_gap": 3
   }
  }
 }
