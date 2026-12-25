@@ -111,6 +111,10 @@ structure World where
   officerHousing : Bool
   /-- 보험사업자가 보험업법령의 한도(총자산의 15%) 안에서 재산운용으로 보유한 부동산이다. -/
   insurerHolding : Bool
+  /-- 지상 건축물을 멸실·철거한 날. -/
+  demolishedOn : Option Date
+  /-- [평가] 취득할 때 이미 철거를 예정했다(새 건물을 짓거나 토지만 쓰려고 건물 있는 토지를 취득했다). -/
+  demolitionForeseen : Prop
   -- 주식
   /-- 주식의 세무상 장부가액. -/
   bookValue : Option Int
@@ -255,6 +259,13 @@ def JustifiedExcuse (w : World) : Prop :=
 /-- 법령에 따라 의무적으로 보유하는 최소 면적 안의 부동산(구 규칙 제18조 제4항 제14호). -/
 def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandatoryHolding
 
+/-- 건축물이 멸실·철거된 토지의 제외(규칙 제26조 제5항 제16호): 철거한 날부터 5년이 지나지 않은 부분이 문제된 사업연도에 있다.
+2008. 3. 31. 조문(5년)만 확인했으므로 2008 사업연도부터 담는다. 그 전의 조문(1999년에는 3년)은 담지 않았다.
+[법리] '철거'는 건물을 쓰다가 예상하지 못한 사정으로 철거한 경우이고, 처음부터 철거를 예정한 취득은 아니다(2013두12324). -/
+def DemolitionExempt (w : World) : Prop :=
+  w.ground = .unused ∧ ¬ w.demolitionForeseen ∧
+  ∃ d y, w.demolishedOn = some d ∧ w.fiscalYear = some y ∧ 2008 ≤ y ∧ y * 10000 + 101 ≤ d + 50000
+
 /-- 손금불산입 대상 부동산.
 [법리] 보험사업자가 보험업법령의 한도 안에서 보유한 부동산은 업무에 직접 사용하는 것이다(99두11738). 제1호(미사용)에만 미친다.
 [법리] 주주인 임원에게 사용하게 한 사택은 업무무관지출(법 제27조 제2호, 영 제50조 제1항 제2호)의 문제이고
@@ -262,7 +273,7 @@ def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandat
 def RealtyTarget (w : World) : Prop :=
   Held w ∧ ¬ NotYetAcquired w ∧ RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w ∧ ¬ MandatoryArea w ∧ w.officerHousing = false ∧
   ¬ (w.ground = .unused ∧ ConstructionAsUse w) ∧
-  ¬ (w.ground = .unused ∧ w.insurerHolding = true)
+  ¬ (w.ground = .unused ∧ w.insurerHolding = true) ∧ ¬ DemolitionExempt w
 
 /-! ## 다른 법인의 주식: 구 법 제18조의3 제1항 제1호(~1990), 제2항 제1호(1991~1998) -/
 
@@ -294,7 +305,7 @@ def World.base : World :=
     constructionContinued := false, bookValue := none, fromSpecificLender := false, freeShare := false, taxedBonusShare := false, related := True,
     loanSubstance := True, businessRelated := False, delayJustified := False, claimAbsent := False,
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
-    mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, revenueMet := False,
+    mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, demolishedOn := none, demolitionForeseen := False, revenueMet := False,
     mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
     publicFunds := False, otherListedMet := False }
 

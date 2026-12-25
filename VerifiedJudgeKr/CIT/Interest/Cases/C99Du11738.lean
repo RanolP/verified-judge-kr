@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.2.2.2.2.2.2.2 ⟨hf.f2, hf.f1⟩
+  exact h.2.2.2.2.2.2.2.2.1 ⟨hf.f2, hf.f1⟩
 
 #assert_no_extra_axioms holding
 

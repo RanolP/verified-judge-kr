@@ -4,19 +4,19 @@
  "sets": {
   "calibration": {
    "issues": 41,
-   "sentences_used": 87,
-   "lower_court_premises": 1,
+   "sentences_used": 92,
+   "lower_court_premises": 5,
    "unproved": 33,
    "unproved:no_facts": 9,
    "unproved:court_undetermined": 5,
    "partial": 2,
    "proved": 8,
-   "assessments": 3,
-   "proved_pure": 6,
+   "assessments": 6,
+   "with_assess": 3,
    "proved_weak": 3,
    "unproved:rule_gap": 19,
-   "same_case": 7,
-   "with_assess": 2
+   "proved_pure": 5,
+   "same_case": 7
   },
   "validation": {
    "issues": 5,
@@ -34,17 +34,17 @@
    "issues": 35,
    "sentences_used": 57,
    "lower_court_premises": 0,
-   "unproved": 26,
-   "unproved:no_facts": 7,
+   "unproved": 27,
+   "unproved:no_facts": 8,
    "unproved:court_undetermined": 4,
    "unproved:rule_gap": 15,
-   "partial": 1,
-   "proved": 9,
-   "assessments": 6,
+   "partial": 2,
+   "proved": 8,
+   "assessments": 4,
    "proved_pure": 4,
    "same_case": 6,
-   "proved_weak": 5,
-   "with_assess": 5
+   "proved_weak": 4,
+   "with_assess": 4
   }
  }
 }
