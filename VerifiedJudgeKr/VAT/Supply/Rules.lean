@@ -209,12 +209,15 @@ def Omissible (d : Date) : Item → Prop
 둘째 갈래 때문에 승계 목록만으로는 `¬ BusinessTransfer`가 나오지 않는다. 부정 결론은 `NotBusinessTransfer`로 말한다.
 일반과세자→간이과세자 양도는 2000. 1. 1.~2006. 2. 8. 제외(대통령령 제16661호, 제19330호가 삭제).
 1999. 1. 1.~2006. 12. 31.에는 양도인이 세액을 신고·납부하면 공급으로 본다(법 제6조⑥ 단서).
-2014. 1. 1. 이후 양도는 대리납부 단서(법률 제12167호 부칙 제5조)를 말할 필드가 없어 사업양도라는 결론도 그 부정도 내지 않는다. -/
+2014. 1. 1. 이후 양도는 대리납부 단서(법률 제12167호 부칙 제5조)를 말할 필드가 없어 사업양도라는 결론도 그 부정도 내지 않는다.
+마지막 두 항은 `NotBusinessTransfer`의 셋째·넷째 갈래를 배제해 두 결론이 함께 서지 않게 한다. -/
 def BusinessTransfer (w : World) : Prop :=
   ((∃ l, w.excluded = some l ∧ ∀ i ∈ l, Omissible w.date i) ∨ w.identityKept) ∧
   (20000101 ≤ w.date ∧ w.date < 20060209 → w.transfereeSimplified = some false) ∧
   (19990101 ≤ w.date ∧ w.date < 20070101 → w.vatCollectedAndPaid = some false) ∧
-  (20140101 ≤ w.date → Undetermined "12167" w)
+  (20140101 ≤ w.date → Undetermined "12167" w) ∧
+  ¬ (w.date < 20060209 ∧ w.transfereeSameBusiness = some false) ∧
+  ¬ (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .realEstate))
 
 /-- 사업양도가 아니라고 사실에서 말할 수 있는 경우. -/
 def NotBusinessTransfer (w : World) : Prop :=
