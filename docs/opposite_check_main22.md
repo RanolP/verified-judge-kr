@@ -173,3 +173,40 @@ theorem opp_2007Du14107 (w : World) (hf : Cases.C2007Du14107.I1.Findings w) :
 - `¬ Tier w k`, `¬ Repeat w`: 유죄 사건이라도 측정거부 사건처럼 농도가 없거나, 농도가 k 미만이거나, 그 단계·가중 조항이 시행 전이면 참이다.
 - `NotComplied w`(2001도5987, 2002도6632, 2012도11162): 무죄 사건이지만 불응 외의 요건 때문이다.
 `Refusal`/`RefusalExcepted`, `Repeat`/`RepeatVoid`는 본문과 예외가 분리돼 있다(읽기만).
+
+### tort766
+
+규칙 정의·생성자 17개 중 증명에 쓰여 시험 대상이 된 것 13개, 못 한 것 4개. 쟁점 237개(법원 결론 없음 37) 중 반대 목표를 시도한 쟁점 200개, 시도한 목표 736개, 걸린 목표 2개, 대조군 47/104.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Alive.afterAck`, `Alive.running`, `Interrupted`, `MinorTolled`
+
+걸림 2건(2018다239455, 2018다286925의 `LateAfterRelief w`)은 (마): 이 술어만으로 시효 완성이 아니다.
+갈래 충돌(월드 증인): `LongLapsed`는 `LongExcluded`를 빼지 않아 한 world에서 `LongExcluded w`와 `Lapsed w`(시효 항변의 본문 요건)가 함께 성립한다. 대장 사건의 전제에는 `tortOn`이 함께 있는 `LongExcluded` 사건이 없어 **사건 재현은 없다**. `Lapsed`는 주석상 "본문 요건"이므로 (라) 또는 (나)는 사람이 정할 일이다. `Lapsed`를 쓰는 증명 24건(`LongLapsed` 6 + 부분 1).
+
+#### 재현: tort766 (갈래 충돌, 사건 아님)
+
+`tort766.lean`:
+
+```lean
+import VerifiedJudgeKr.Civil.TortLimitation.Rules
+open VJK.Civil.TortLimitation
+
+/- 1950년 불법행위, 2016년 제소, 과거사 제3·4호 사건에 위헌결정 적용. -/
+def wp : World :=
+  { World.base with
+    basis := .tort, tortOn := fun t => t = 19501018, claimDate := some 20161115
+    pastHistory34 := True, unconstApplies := True }
+
+theorem longClash : LongExcluded wp ∧ Lapsed wp := by
+  refine ⟨⟨trivial, Or.inr trivial⟩, Or.inr ⟨20161115, rfl, rfl, 19501018, rfl, ?_⟩⟩
+  simp [addYears, longYears, PublicMoney, wp, World.base]
+
+#print axioms longClash
+```
+
+명령 `lake env lean tort766.lean` 의 출력 원문:
+
+```
+'longClash' depends on axioms: [propext]
+```
+
