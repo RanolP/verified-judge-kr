@@ -21,3 +21,9 @@
 | metro13 | 82누42-1 | 표시 | s13, a8, a26 | 위와 같음 | a1 ¬업무직접사용이 유일한 다툼. 날짜·시행령 버전(제9439호)은 맞음 |
 | metro13 | 83누357-1 | 표시 | s15-s19, a9 | `AfterScope`(`fixed_asset_use`) | a2 업무직접사용(사택)이 유일한 다툼(s15). 목표는 `Heavy`가 아닌 `Scope`: 전입·소재지 요건은 판단 없음(약하지만 공허하지 않음). a1 5년 이내(s16)는 등기 시점을 말하는 구절 |
 | metro13 | 85누630-1 | 표시 | s9-s13, a8 | 위와 같음 | a1 ¬사업에 사용이 유일한 다툼. 제11751호 전 문언의 사용 요건(s10)과 날짜 맞음 |
+| gift45 | 2011두8765-2 | 표시 | s13-s17, s15, a53 | `Returned`(`return_within_period`) | 판단 전제 없음. 다툼인 "명의신탁·제3자 명의 반환에도 제31조 제4항 적용"은 이 판결의 법리(s14)를 규칙으로 옮긴 것(다른 출처 2005두10200은 처분대금 반환 부분). 사실(s15)·결정 전 반환(a53)은 맞음 |
+| gift45 | 2019두36971-3 | 표시 | s32, s47-s51 | `Repeated`(`Origin.retained`) | 오늘 추가된 갈래(96fb21f7)의 근거가 이 판결 s32 하나이고 `rules.json` doctrines에 미등록. a2 `priorDeemable`(s51)은 그 법리의 전건. 같은 전제로 `Deemed w`도 증명됨(설계상 배제 사유가 `Deemed` 밖) |
+| gift45 | 90누5450-1 | 표시 | s8, a9 | `Excepted`·`NoAvoidance`(`avoidance_gift_tax_old`) | a2 ¬증여세 회피 목적이 유일한 다툼. 법리는 다른 판결 4건이 뒷받침. 등기일 선언합(a9)은 맞음. 같은 전제로 `Deemed w`도 증명되는지는 아래 컴파일 |
+| acq10 | 2007두17373-1 | 표시 | s9, s10, a26-a28 | `CostLawful`·`CostIn`(`cost_scope`) | a1 `paidAsPrice`와 a2 ¬`otherObject`(a28, 원고 주장 배척 문장)가 다툼 전부. 목표의 둘째 연언지는 a2 그대로다. `CostLawful`만은 a1 없이 f6 `costKind = .price`(직접비용)로도 선다 |
+| acq10 | 2009두5343-1 | 표시 | s10, s11, b14 | `CostGrounded`·`.prep`(`necessary_prep`, 2009두22034도 근거) | a1 `necessaryPrep`이 유일한 다툼. 목표는 "포함 근거 있음"뿐(지급원인 시기는 증명 안 함) |
+| acq10 | 83누316-1 | 맞음 | s15, a10, a20 | `ActualBaseOk`·`.corpBooks`(`regardless_of_report`) | 장부 입증(s15)은 다툼 대상이 아니고, 다툼(무신고여도 장부가액)은 조문이 푼다 |
