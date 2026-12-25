@@ -143,7 +143,7 @@
    "model": "supplyYear := some 1981",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "먼저 공급한 것이 \"내국신용장 개설을 전제로\" 한 것이라는 구절이 없다. 판결문은 일반세금계산서로 공급한 뒤 개설됐다는 사실과 법리만 적었다.",
+   "unproved_reason": "먼저 공급한 것이 내국신용장 개설을 전제로 했다는 문장(localCredit := openedAfter의 근거)과, 징수질서를 해하는 특별한 사정이 없다는 문장(¬orderHarmRecognized)이 없다. 원심 a8의 '내국신용장 개설이 지연됨에 따라'는 개설을 전제로 주문·공급했다고 적은 말이 아니다.",
    "doctrines_used": [
     "lc_after"
    ],
