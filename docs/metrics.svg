@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 406" width="620" height="406" role="img" aria-labelledby="title desc">
 <title id="title">verified-judge-kr 진행 현황</title>
-<desc id="desc">23개 영역. 쟁점 2,097개 중 907개 증명(43.3%), 판단 전제 없이 247개(11.8%). 쟁점을 모두 증명한 판결 708건. 사후 검증, 사람 검토 전.</desc>
+<desc id="desc">61개 영역. 쟁점 4,752개 중 1,827개 증명(38.4%), 판단 전제 없이 874개(18.4%). 쟁점을 모두 증명한 판결 1,231건. 사후 검증, 사람 검토 전.</desc>
 <style>
   :root {
     --bg: #ffffff;
@@ -36,44 +36,49 @@
   .c-pct { font-size: 10.5px; font-weight: 700; letter-spacing: -0.03em; }
   .c-sub { font-size: 11px; fill: var(--sub); }
 </style>
-<rect x="0.5" y="0.5" width="619" height="339" rx="10" fill="var(--bg)" stroke="var(--border)" />
+<rect x="0.5" y="0.5" width="619" height="405" rx="10" fill="var(--bg)" stroke="var(--border)" />
 <rect x="20" y="21" width="3.5" height="82" rx="1.75" fill="var(--accent)" />
-<text x="34" y="39" class="hero-line num">쟁점 증명 <tspan class="hero-accent">43.3%</tspan> <tspan class="hero-pct">(쟁점 2,097개 중 907개)</tspan></text>
-<text x="34" y="68" class="hero-line num">판단 전제 없이 <tspan class="hero-strong">247개</tspan> <tspan class="hero-pct">(11.8%)</tspan> · 모두 증명한 판결 <tspan class="hero-strong">708건</tspan></text>
-<text x="34" y="97" class="hero-line num">23개 영역 · 판결 1,748건 <tspan class="hero-pct">(전체 판례 125,684건) · 사후 검증, 사람 검토 전</tspan></text>
+<text x="34" y="39" class="hero-line num">쟁점 증명 <tspan class="hero-accent">38.4%</tspan> <tspan class="hero-pct">(쟁점 4,752개 중 1,827개)</tspan></text>
+<text x="34" y="68" class="hero-line num">판단 전제 없이 <tspan class="hero-strong">874개</tspan> <tspan class="hero-pct">(18.4%)</tspan> · 모두 증명한 판결 <tspan class="hero-strong">1,231건</tspan></text>
+<text x="34" y="97" class="hero-line num">61개 영역 · 판결 3,513건 <tspan class="hero-pct">(전체 판례 125,684건) · 사후 검증, 사람 검토 전</tspan></text>
 <circle cx="522" cy="35" r="3.5" fill="var(--accent)" />
 <text x="530" y="39" class="leg">증명</text>
 <circle cx="562" cy="35" r="3.5" fill="var(--track)" />
 <text x="570" y="39" class="leg">미증명</text>
 <line x1="18" y1="117" x2="602" y2="117" stroke="var(--border)" />
 <rect x="18" y="132" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
-<circle cx="52.0" cy="161.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="161.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="59.32 119.38" transform="rotate(-90 52.0 161.0)" />
-<text x="52.0" y="164.8" text-anchor="middle" class="c-pct num">49.7%</text>
-<text x="83" y="156" class="c-title">법인세</text>
-<text x="83" y="174" class="c-sub num">쟁점 161개 중 80개 증명</text>
+<circle cx="52.0" cy="161.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="161.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="52.58 119.38" transform="rotate(-90 52.0 161.0)" />
+<text x="52.0" y="164.8" text-anchor="middle" class="c-pct num">44.0%</text>
+<text x="83" y="156" class="c-title">소득세</text>
+<text x="83" y="174" class="c-sub num">쟁점 781개 중 344개 증명</text>
 <rect x="315" y="132" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
-<circle cx="349.0" cy="161.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="161.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="56.07 119.38" transform="rotate(-90 349.0 161.0)" />
-<text x="349.0" y="164.8" text-anchor="middle" class="c-pct num">47.0%</text>
-<text x="380" y="156" class="c-title">국세기본·조세소송</text>
-<text x="380" y="174" class="c-sub num">쟁점 313개 중 147개 증명</text>
+<circle cx="349.0" cy="161.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="161.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="52.48 119.38" transform="rotate(-90 349.0 161.0)" />
+<text x="349.0" y="164.8" text-anchor="middle" class="c-pct num">44.0%</text>
+<text x="380" y="156" class="c-title">지방세</text>
+<text x="380" y="174" class="c-sub num">쟁점 389개 중 171개 증명</text>
 <rect x="18" y="198" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
-<circle cx="52.0" cy="227.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="227.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="53.08 119.38" transform="rotate(-90 52.0 227.0)" />
-<text x="52.0" y="230.8" text-anchor="middle" class="c-pct num">44.5%</text>
-<text x="83" y="222" class="c-title">비세법</text>
-<text x="83" y="240" class="c-sub num">쟁점 623개 중 277개 증명</text>
+<circle cx="52.0" cy="227.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="227.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="49.85 119.38" transform="rotate(-90 52.0 227.0)" />
+<text x="52.0" y="230.8" text-anchor="middle" class="c-pct num">41.8%</text>
+<text x="83" y="222" class="c-title">국세기본·조세소송</text>
+<text x="83" y="240" class="c-sub num">쟁점 867개 중 362개 증명</text>
 <rect x="315" y="198" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
-<circle cx="349.0" cy="227.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="227.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="51.16 119.38" transform="rotate(-90 349.0 227.0)" />
-<text x="349.0" y="230.8" text-anchor="middle" class="c-pct num">42.9%</text>
-<text x="380" y="222" class="c-title">소득세</text>
-<text x="380" y="240" class="c-sub num">쟁점 385개 중 165개 증명</text>
+<circle cx="349.0" cy="227.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="227.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="48.92 119.38" transform="rotate(-90 349.0 227.0)" />
+<text x="349.0" y="230.8" text-anchor="middle" class="c-pct num">41.0%</text>
+<text x="380" y="222" class="c-title">상속·증여세</text>
+<text x="380" y="240" class="c-sub num">쟁점 571개 중 234개 증명</text>
 <rect x="18" y="264" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
-<circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="46.80 119.38" transform="rotate(-90 52.0 293.0)" />
-<text x="52.0" y="296.8" text-anchor="middle" class="c-pct num">39.2%</text>
-<text x="83" y="288" class="c-title">상속·증여세</text>
-<text x="83" y="306" class="c-sub num">쟁점 403개 중 158개 증명</text>
+<circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="42.74 119.38" transform="rotate(-90 52.0 293.0)" />
+<text x="52.0" y="296.8" text-anchor="middle" class="c-pct num">35.8%</text>
+<text x="83" y="288" class="c-title">비세법</text>
+<text x="83" y="306" class="c-sub num">쟁점 1,028개 중 368개 증명</text>
 <rect x="315" y="264" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
-<circle cx="349.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="45.05 119.38" transform="rotate(-90 349.0 293.0)" />
-<text x="349.0" y="296.8" text-anchor="middle" class="c-pct num">37.7%</text>
-<text x="380" y="288" class="c-title">지방세</text>
-<text x="380" y="306" class="c-sub num">쟁점 212개 중 80개 증명</text>
+<circle cx="349.0" cy="293.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="349.0" cy="293.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="38.48 119.38" transform="rotate(-90 349.0 293.0)" />
+<text x="349.0" y="296.8" text-anchor="middle" class="c-pct num">32.2%</text>
+<text x="380" y="288" class="c-title">법인세</text>
+<text x="380" y="306" class="c-sub num">쟁점 664개 중 214개 증명</text>
+<rect x="18" y="330" width="287" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" />
+<circle cx="52.0" cy="359.0" r="19.0" fill="none" stroke="var(--track)" stroke-width="4.5" /><circle cx="52.0" cy="359.0" r="19.0" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="35.39 119.38" transform="rotate(-90 52.0 359.0)" />
+<text x="52.0" y="362.8" text-anchor="middle" class="c-pct num">29.6%</text>
+<text x="83" y="354" class="c-title">부가가치세</text>
+<text x="83" y="372" class="c-sub num">쟁점 452개 중 134개 증명</text>
 </svg>

@@ -456,7 +456,7 @@
     {
      "name": "f5",
      "src": "b10",
-     "quote": "(이하 ‘이 사건 제3주택’이라 한다)를 소유한 소외 1",
+     "quote": "(이하 ‘이 사건 제3주택’이라 한다)를 소유한 소외 1(대법원판결의 소외인)과 혼인하고 합가하였다",
      "prop": "∃ h, h ∈ w.others ∧ h.kind = .house ∧ h.owner = .spouse ∧ h.how = .atMarriage ∧ h.acquired = none ∧ h.disposed = none",
      "accepted": {
       "how": "affirmed",
@@ -467,7 +467,7 @@
     {
      "name": "f6",
      "src": "b10",
-     "quote": "2005. 2. 4.",
+     "quote": "2005. 2. 4. 서울 강남구 (주소 3 생략)(이하 ‘이 사건 제3주택’이라 한다)를 소유한 소외 1(대법원판결의 소외인)과 혼인하고 합가하였다",
      "prop": "w.marriage = some 20050204",
      "accepted": {
       "how": "affirmed",
@@ -544,7 +544,7 @@
     {
      "name": "f5",
      "src": "b10",
-     "quote": "(이하 ‘이 사건 제3주택’이라 한다)를 소유한 소외 1",
+     "quote": "(이하 ‘이 사건 제3주택’이라 한다)를 소유한 소외 1(대법원판결의 소외인)과 혼인하고 합가하였다",
      "prop": "∃ h, h ∈ w.others ∧ h.kind = .house ∧ h.owner = .spouse ∧ h.how = .atMarriage ∧ h.acquired = none ∧ h.disposed = none",
      "accepted": {
       "how": "affirmed",
@@ -555,7 +555,7 @@
     {
      "name": "f6",
      "src": "b10",
-     "quote": "2005. 2. 4.",
+     "quote": "2005. 2. 4. 서울 강남구 (주소 3 생략)(이하 ‘이 사건 제3주택’이라 한다)를 소유한 소외 1(대법원판결의 소외인)과 혼인하고 합가하였다",
      "prop": "w.marriage = some 20050204",
      "accepted": {
       "how": "affirmed",

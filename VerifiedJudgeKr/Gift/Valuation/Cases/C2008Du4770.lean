@@ -37,13 +37,16 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 처분의 경위(다툼 없는 사실). 상고이유는 상장주식의 시가를 무엇으로 볼지를 다투었고 과세관청이 어떤 방법으로 산정했는지는 다투지 않았다(s14). -/
   f4 : w.method = .supplementary
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [제1심 서울행정법원 2007-07-13 선고 2006구단8177 · b53] 원문: "양도일 전·후 2월간의 한국증권거래소 최종시세가액의 평균액 3,892원에 할증률 20%의 최대주주 할증가액을 가산한 4,760원이라고 의제하고"
   상급심이 수긍함: [s14] "이와 같은 원심의 판단은 정당하고" -/
   a1 : w.suppApplied
+  /-- [s13] 원문: "경제적 합리성을 무시한 비정상적인 거래에 해당" -/
+  a2 : ¬ w.reasonableTrade
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w ∧ ¬ w.reasonableTrade := by
+  refine ⟨?_, ha.a2⟩
   simp only [Lawful, hf.f4]
   exact ⟨Or.inr ⟨by simp [NewLaw, hf.f1], hf.f2⟩, ha.a1⟩
 
@@ -59,7 +62,7 @@ def model : World :=
     suppApplied := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

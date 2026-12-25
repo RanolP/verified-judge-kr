@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "위 소외인은 특별한 사정이 없는 한 위와 같이 상해를 입을 당시 그 손해 및 가해자를 알았다고 보아" -/
+  /-- [s10] 원문: "1991. 4. 8. 영업용 택시를 운전하던 중 피고들에 의하여 입게 된 상해를 업무상 재해로 인정하고 위 소외인에게 이 사건 보험급여를 하였다는 것이어서, 위 소외인이 피고들에 대하여 가지는 손해배상청구권은 불법행위로 인한 것임이 분명하므로, 원심이 그러한 전제하에 위 소외인은 특별한 사정이 없는 한 위와 같이 상해를 입을 당시 그 손해 및 가해자를 알았다고 보아" -/
   a1 : w.knewOn 19910408
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by

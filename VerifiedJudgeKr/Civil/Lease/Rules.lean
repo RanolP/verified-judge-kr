@@ -147,6 +147,11 @@ structure World where
   -- 위 인도·주민등록을 갖춘 뒤 임차인이 스스로 주민등록을 옮기거나 점유를 그만둔 날.
   -- 제3자가 임차인의 의사와 무관하게 주민등록을 옮긴 것(2000다37012)과 직권말소(2003다25461)는 여기에 넣지 않는다.
   lostDate : Option Date
+  -- 임차인 본인이나 동거 가족이 외국인등록·체류지 변경신고(출입국관리법), 국내거소신고·거소이전신고
+  -- (재외동포의 출입국과 법적 지위에 관한 법률)를 한 날.
+  altReport : Option Date
+  -- 주민등록이 다른 곳으로 옮겨진 날(임차인 스스로 옮긴 것인지는 묻지 않는 사실).
+  movedDate : Option Date
   -- 임대차계약증서에 확정일자를 받은 날(법 제3조의2 제2항).
   fixedDate : Option Date
   -- 상대방
@@ -184,6 +189,14 @@ structure World where
   -- 경매신청의 등기 전에 대항요건을 갖추지 않았어도 종전 제8조의 우선변제권이 있다.
   -- 종전(법률 제3682호) 제8조 제1항에 후문이 있었는지 조문 원문으로 확인하지 못해 법원의 판단으로만 받는다.
   oldLawUntimed : Prop
+  -- [평가] 주민등록이 임차인의 의사에 의하지 않고, 임차인에게 책임을 물을 사유도 없이 옮겨졌다(2000다37012).
+  againstWill : Prop
+  -- [평가] 임차인이 경매절차의 권리신고·배당요구로 매수인에게 보증금을 인수하지 않는다는 믿음을 주고,
+  -- 매각 뒤에 이와 어긋나게 대항력을 주장한다(입장 변경을 정당화할 특별한 사정이 없다).
+  buyerReliedOnDemand : Prop
+  -- [평가] 상대방이 대항력이 없다고 주장하는 것이 신의칙에 어긋나거나 상대방에게 그 흠을 주장할 보호가치가 없다
+  -- (민법 제2조. 99다59306, 89다카18648은 임차인이 있음을 알았다는 사정만으로는 아니라고 했다).
+  denialBarred : Prop
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
@@ -195,6 +208,8 @@ def World.base : World where
   delivered := none
   registered := none
   lostDate := none
+  altReport := none
+  movedDate := none
   fixedDate := none
   rival := .transferee
   rivalDate := none
@@ -210,6 +225,9 @@ def World.base : World where
   overcrowded := False
   smallInGap := False
   oldLawUntimed := False
+  againstWill := False
+  buyerReliedOnDemand := False
+  denialBarred := False
 
 /-! ## 적용 범위: 법 제2조 -/
 
@@ -249,6 +267,25 @@ def refDate (w : World) : Option Date :=
 def Opposable (w : World) : Prop :=
   LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r
 
+/-! ## 다툰 점을 드러내는 명제
+
+`Perfected`·`Opposable`·`Priority`는 날짜 요건만 본다. 법원이 아래 점을 다툼 속에서 판단한 쟁점은
+목표에 그 명제를 함께 적는다. 다투지 않은 쟁점에는 요구하지 않는다. -/
+
+/-- [법리] 주민등록이 임대차의 공시방법으로 유효하다(2000다1549, 99다59306). -/
+def RegNotice (w : World) : Prop := ∃ y : Nat, w.registered = some y ∧ w.regPublic y
+
+/-- [법리] 상대방의 기준일 전에 주민등록에 공시 효력이 있었다. -/
+def Noticed (w : World) : Prop := ∃ r : Nat, refDate w = some r ∧ ∃ d : Nat, d < r ∧ w.regPublic d
+
+/-- [법리] 주민등록이 옮겨졌어도 임차인의 의사와 책임 없이 옮겨진 것이면 대항력이 유지된다(2000다37012). -/
+def MovedAgainstWill (w : World) : Prop := (∃ m : Nat, w.movedDate = some m) ∧ w.againstWill
+
+/-- [조문·법리] 외국인등록·체류지 변경신고(출입국관리법 제88조의2 제2항)와 국내거소신고·거소이전신고는,
+동거 가족이 한 것을 포함해, 제3조 제1항의 주민등록과 같은 효력이 있다(2014다218030, 2015다14136). -/
+def AltPerfected (w : World) : Prop :=
+  ∃ x y : Nat, w.delivered = some x ∧ w.altReport = some y
+
 /-! ## 권리를 막는 사유 (법리) -/
 
 /-- [법리] 통정허위표시인 임대차계약은 무효이고 이 법의 보호를 받지 못한다(2000다24184. 민법 제108조). -/
@@ -268,9 +305,13 @@ def NoNoticeBefore (w : World) (r : Nat) : Prop := ∀ d : Nat, d < r → ¬ w.r
 def OppLost (w : World) : Prop :=
   ∃ l r : Nat, w.lostDate = some l ∧ w.rivalDate = some r ∧ l < r
 
+/-- [법리] 배당요구를 믿고 매수한 경매 매수인에게 뒤에 대항력을 주장하는 것은 금반언·신의칙(민법 제2조)에
+어긋나 허용되지 않는다(2000다24078, 2016다248431). -/
+def DemandEstoppel (w : World) : Prop := w.rival = .auctionBuyer ∧ w.buyerReliedOnDemand
+
 /-- 대항력을 막는 사유가 있다. -/
 def OppDefeated (w : World) : Prop :=
-  Sham w ∨ NoTitle w ∨ (∃ r : Nat, refDate w = some r ∧ NoNoticeBefore w r) ∨ OppLost w
+  Sham w ∨ NoTitle w ∨ (∃ r : Nat, refDate w = some r ∧ NoNoticeBefore w r) ∨ OppLost w ∨ DemandEstoppel w
 
 /-! ## 확정일자 우선변제권: 법 제3조의2 제2항 (법률 제4188호 1989. 12. 30. 신설 당시 제1항, 제5641호부터 제2항) -/
 

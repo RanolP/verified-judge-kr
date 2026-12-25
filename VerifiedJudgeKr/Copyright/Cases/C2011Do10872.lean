@@ -1,0 +1,56 @@
+import VerifiedJudgeKr.Copyright.Rules
+
+/-!
+# 대법원 2015-06-11 선고 2011도10872 (저작권법위반)
+
+원문: precedent-kr `형사/대법원/대법원_2015-06-11_2011도10872.md` (sha256 `ffded4e47134639f…`).
+문장 대장: `docs/copyright/ledger/2011도10872.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Copyright.Ledger.Cases.C2011Do10872
+
+namespace I1
+
+/-!
+## 쟁점 2011도10872-1 — 검증용(사후 검증)
+
+법원의 결론: 저작물 인정(그 밖의 요건은 판단 안 함)
+[s11] 원문: "저작권법상의 저작물로 보호될 수 있음을 전제로 하여"
+
+이 판결이 스스로 세운 법리로 증명함: content_ethics
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "음란한 내용이 담긴 영상저작물" -/
+  f1 : w.obsceneContent
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "음란한 내용이 담긴 영상저작물도" -/
+  a1 : w.creativityUndisputed
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Protected w := by
+  exact .despiteContent hf.f1 ha.a1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    obsceneContent := True
+    creativityUndisputed := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Copyright.Ledger.Cases.C2011Do10872

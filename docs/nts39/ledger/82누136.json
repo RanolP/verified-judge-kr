@@ -208,7 +208,8 @@
      "name": "f3",
      "src": "s11",
      "quote": "납세의무가 성립될 당시 원고는 동회사의 주주명부상 발행주식 2/3의 소유자로 등재되어 있었으나",
-     "prop": "∃ h, h ∈ w.holders ∧ h.rel = .self ∧ h.status = .registered ∧ 6666 ≤ h.bp"
+     "prop": "∃ h, h ∈ w.holders ∧ h.rel = .self ∧ h.status = .registered ∧ 6666 ≤ h.bp",
+     "note": "값의 계산: s11 '발행주식 2/3' = 6666.66… → 만분율 하한 6666(버림)."
     },
     {
      "name": "f4",

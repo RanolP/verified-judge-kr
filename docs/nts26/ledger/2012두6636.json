@@ -363,7 +363,7 @@
     "proof": "have _ := hf.f1\nexact not_rulingSpecial_of_other_period w hf.f6"
    },
    "model": "filingDue := 20030531\nassessed := 20090917\nrulingFinal := some 20081201\nrulingGranted := true\nrulingParty := true",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl, rfl, rfl, rfl⟩,\n  ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl, rfl, rfl, rfl⟩,\n  ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩",
    "same_case_doctrine": [
     "ruling_same_period"
    ]

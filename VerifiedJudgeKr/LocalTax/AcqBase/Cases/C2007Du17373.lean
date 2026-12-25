@@ -41,18 +41,21 @@ structure Findings (w : World) : Prop where
   /-- [원심 부산고등법원 2007-07-06 선고 2007누313 · a16] 원문: "위 충당금들을 합산한 91,804,645,514원을 과세표준으로 하여"
   상급심에서 파기·배척되지 않음: 처분의 경위로 당사자 다툼 없는 사실(a11). 상고는 과세표준 포함 여부의 법리만 다투었고 기각됨(s10) -/
   f7 : w.costInBase = some true
-  /-- [원심 부산고등법원 2007-07-06 선고 2007누313 · a26] 원문: "2002. 1. 1.부터 2004. 6. 29.까지 사이에 공사수급자인 롯데건설에 위 아파트에 대한 공사대금 134,887,010,016원 전액을 지급한 것으로 기재되어 있는 사실"
+  /-- [원심 부산고등법원 2007-07-06 선고 2007누313 · a26] 원문: "위 공사대금을 지급함에 따라 롯데건설이 위 아파트 및 부속 시설등을 건설하여 원고에게 인도하였고 그에 따라 원고가 위 아파트를 취득하여"
   상급심이 수긍함: [s10] "원심의 위와 같은 판단은 정당하고" -/
   f8 : w.costBeforeAcq = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [원심 부산고등법원 2007-07-06 선고 2007누313 · a27] 원문: "원고 역시 위 아파트를 취득하기 위한 자금으로 롯데건설에 위 공사대금을 지급하였던 점"
   상급심이 수긍함: [s10] "원심의 위와 같은 판단은 정당하고" -/
   a1 : w.paidAsPrice
+  /-- [원심 부산고등법원 2007-07-06 선고 2007누313 · a28] 원문: "위 충당금이 원고의 위 아파트 취득과 관련된 비용이 아니라는 원고의 주장은 이유 없다"
+  상급심이 수긍함: [s10] "원심의 위와 같은 판단은 정당하고" -/
+  a2 : ¬ w.otherObject
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostLawful w := by
-  exact Or.inl ⟨hf.f7, hf.f8, .asPrice, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostLawful w ∧ ¬ w.otherObject := by
+  exact ⟨Or.inl ⟨hf.f7, ⟨hf.f8, .asPrice, ha.a1⟩, by simp [NamedOut, hf.f6]⟩, ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -70,7 +73,7 @@ def model : World :=
     paidAsPrice := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

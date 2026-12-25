@@ -794,7 +794,7 @@
    "unproved_reason": "제1호의2 각 목 가산세의 기산일을 정하는 규칙이 없다(StartsOn.filing은 본세와 그에 딸린 신고·납부 가산세(Main w)에만 적용된다). 판결문에도 이 가산세의 기산일이나 과세기간별 신고기한 날짜가 없다. 본세 포탈과 무관하게 기간이 10년이라는 점(∀ d, Period w d 10)만 부분 증명했다.",
    "partial": {
     "goal": "∀ d, Period w d 10",
-    "proof": "intro d\nexact .listedPenalty hf.f2 hf.f5 ha.a1"
+    "proof": "intro d\nexact .listedPenalty hf.f2 (by simp [hf.f3]) hf.f5 ha.a1"
    },
    "model": "tax := .vat\nlevy := .listed\nassessed := 20190121\ninvoiceOn := 20110101\nfraudAct := True",
    "same_case_doctrine": [

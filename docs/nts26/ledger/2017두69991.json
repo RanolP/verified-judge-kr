@@ -664,7 +664,7 @@
    "same_case_doctrine": [],
    "goal": "Expired w",
    "proof": "have hnl : ¬ Long w := fun h => h.elim (fun f => ha.a1 f.1) (not_disposedLong_of_none w hf.f6)\ncases Classical.em (NonFiling w) with\n| inl h => exact ⟨20050601, 7, ha.a2, .nonFiling hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide)\n    (by simp [Plain, hf.f5]) hnl h, by rw [hf.f4]; decide⟩\n| inr h => exact ⟨20050601, 5, ha.a2, .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide)\n    (by simp [Plain, hf.f5]) hnl h (Or.inl (by rw [hf.f4]; decide)), by rw [hf.f4]; decide⟩",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨fun h => h, startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩"
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨fun h => h, startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩"
   },
   {
    "id": "2017두69991-2",
@@ -739,7 +739,7 @@
    "same_case_doctrine": [],
    "goal": "Expired w",
    "proof": "have hnl : ¬ Long w := fun h => h.elim (fun f => ha.a1 f.1) (not_disposedLong_of_none w hf.f6)\ncases Classical.em (NonFiling w) with\n| inl h => exact ⟨20060601, 7, ha.a2, .nonFiling hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide)\n    (by simp [Plain, hf.f5]) hnl h, by rw [hf.f4]; decide⟩\n| inr h => exact ⟨20060601, 5, ha.a2, .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide)\n    (by simp [Plain, hf.f5]) hnl h (Or.inl (by rw [hf.f4]; decide)), by rw [hf.f4]; decide⟩",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨fun h => h, startsOn_filing model 20060531 20060601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩"
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨fun h => h, startsOn_filing model 20060531 20060601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩"
   },
   {
    "id": "2017두69991-3",
@@ -826,7 +826,7 @@
    "same_case_doctrine": [],
    "goal": "Expired w",
    "proof": "have hnl : ¬ Long w := fun h => h.elim (fun f => ha.a1 f.1) (not_disposedLong_of_none w hf.f6)\nexact ⟨20090601, 5, ha.a3, .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5]) hnl\n  (not_nonFiling_of_filed w hf.f7) (Or.inl (by rw [hf.f4]; decide)), by rw [hf.f4]; decide⟩",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨fun h => h, fun h => h, startsOn_filing model 20090531 20090601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩"
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨fun h => h, fun h => h, startsOn_filing model 20090531 20090601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩"
   }
  ],
  "lower_sources": [

@@ -267,7 +267,13 @@
      "name": "f8",
      "src": "s31",
      "quote": "원고가 2000. 4. 5. 이 사건 주식매수선택권을 행사하여 취득한 이익",
-     "prop": "w.optionGain = true"
+     "prop": "w.optionOn = some 20000405"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.permitValidYear = none"
     }
    ],
    "assessments": [
@@ -284,9 +290,9 @@
     "option_gain_unfiled"
    ],
    "status": "proved",
-   "proof": "have hs : StartsOn w 20010601 := startsOn_filing w 20010531 20010601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 hf.f4 (by decide)\nhave hp : Plain w 20010601 20150101 := by\n  unfold Plain\n  split\n  · trivial\n  · decide\n  · decide\nrefine within_of_option w 20010601 hs hf.f3 (Or.inl hf.f2) hf.f1 (by decide) hp hf.f8 ha.a1 hf.f5 ?_\nexact Nat.lt_of_lt_of_le hf.f6 (by decide)",
-   "model": "filingDue := 20010531\nfiledInTime := false\nassessed := 20020101\noptionGain := true\nclassBWage := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, by decide, rfl, rfl⟩, ⟨trivial⟩⟩",
+   "proof": "have hs : StartsOn w 20010601 := startsOn_filing w 20010531 20010601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun _ => hf.f9) hf.f4 (by decide)\nhave hp : Plain w 20010601 20150101 := by\n  unfold Plain\n  split\n  · trivial\n  · decide\n  · decide\nhave hn : NonFiling w := ⟨hf.f5, fun h => by\n  have := h.2.1 ha.a1\n  rw [hf.f8] at this\n  cases this⟩\nrefine within_of_seven w 20010601 hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) hp hn ?_\nexact Nat.lt_of_lt_of_le hf.f6 (by decide)",
+   "model": "filingDue := 20010531\nfiledInTime := false\nassessed := 20020101\noptionOn := some 20000405\nclassBWage := True",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, by decide, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
    "same_case_doctrine": [
     "option_gain_unfiled"
    ],

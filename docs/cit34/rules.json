@@ -1,0 +1,91 @@
+{
+ "area": "cit34",
+ "title": "대손금·대손충당금 (법인세법 제19조의2·제34조, 구 법 제14조)",
+ "lean_ns": "VJK.CIT.BadDebt",
+ "lean_dir": "VerifiedJudgeKr/CIT/BadDebt",
+ "rules_module": "VerifiedJudgeKr.CIT.BadDebt.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "¬ LossDeductible w",
+   "NoLossOffset w"
+  ],
+  "unlawful": [
+   "GroundMet w",
+   "LossBody w",
+   "¬ AdvanceExcluded w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "NoLossOffset w",
+  "GroundMet w",
+  "LossBody w",
+  "¬ AdvanceExcluded w"
+ ],
+ "conclusion_ko": {
+  "lawful": "과세처분(대손 부인·익금산입·충당금 부인)이 적법하다",
+  "unlawful": "과세처분이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "confirmedUncollectible",
+  "extinguished",
+  "listedGuarantee",
+  "related",
+  "businessRelated",
+  "delayJustified",
+  "confirmedBeforeMerger"
+ ],
+ "rule_predicates": [
+  "GuaranteeExcluded",
+  "RelatedAtEvent",
+  "AdvanceExcluded",
+  "MergerExcluded",
+  "GroundMet",
+  "TimingOk",
+  "LossBody",
+  "LossDeductible",
+  "NoLossOffset"
+ ],
+ "doctrines": {
+  "booking": {
+   "text": "청구권이 소멸하지 않은 회수불능 채권은 법인이 대손으로 회계처리한 때에 한하여 손금이 된다",
+   "sources": [
+    "2001두489",
+    "2002두7227"
+   ]
+  },
+  "listed_guarantee": {
+   "text": "손금산입이 허용되는 채무보증은 시행령이 열거한 유형에 한한다",
+   "sources": [
+    "2013두17534"
+   ]
+  },
+  "relation_time": {
+   "text": "특수관계 여부는 대손사유 발생(처분) 당시를 기준으로 한다",
+   "sources": [
+    "2012두6247",
+    "2014두2256"
+   ]
+  },
+  "delayed_collection": {
+   "text": "정당한 사유 없이 회수를 늦춘 채권은 업무무관 가지급금으로 본다",
+   "sources": [
+    "2007두23309"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/법인세법/법률/제14조/index.tsv",
+  "data/statutes/법인세법/법률/제19조의2/index.tsv",
+  "data/statutes/법인세법/법률/제34조/index.tsv",
+  "data/statutes/법인세법/시행령/제19조의2/index.tsv",
+  "data/statutes/법인세법/시행령/제21조/index.tsv",
+  "data/statutes/법인세법/시행령/제61조/index.tsv",
+  "data/statutes/법인세법/시행령/제62조/index.tsv",
+  "data/statutes/법인세법/시행규칙/제9조/index.tsv"
+ ]
+}

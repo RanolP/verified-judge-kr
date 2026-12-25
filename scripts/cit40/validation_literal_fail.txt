@@ -1,2 +1,0 @@
-# literal가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-2026두30077-7 # 기대 undetermined; date := 20260902, claimedYear := false, item := some .interest, fixed := some true, statut — 원심은 계약 해제로 연부이자 소득이 실현되지 않는 것으로 확정되었다는 주장을 배척하고 처분을 적법하다고 했다. 대법원은 연부이자 약정이 매매계약 존속을 전제로 한 부수적 합의일 여지가 있다고 보았다

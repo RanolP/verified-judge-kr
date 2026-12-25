@@ -1,0 +1,61 @@
+import VerifiedJudgeKr.PIT.Transfer.Rules
+
+/-!
+# 대법원 1983-05-10 선고 83누48 (양도소득세부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_1983-05-10_83누48.md` (sha256 `244e6389ab9af16a…`).
+문장 대장: `docs/pit88/ledger/83누48.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.PIT.Transfer.Cases.C83Nu48
+
+namespace I1
+
+/-!
+## 쟁점 83누48-1 — hold-out(사후 검증)
+
+법원의 결론: 과세대상인 양도가 아니다
+[s16] 원문: "과세처분을 취소한 조치는 정당"
+
+이 판결이 스스로 세운 법리로 증명함: buyer_position
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s15] 원문: "위 매수인의 권리의무를" -/
+  f2 : w.asset = some .buyerPosition
+  /-- [s15] 원문: "소외 주식회사 한양주택에 양도" -/
+  f4 : w.form = some .sale
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s15] 원문: "계약금 29,000,000원과 중도금등 38,873,876원" -/
+  a1 : ¬ w.paidNearlyAll
+  /-- [s12] 원문: "이 사건 당시 시행되던 소득세법시행령(1978.12.30 공포 대통령령 제9229호로 개정되기 전의 시행령)" -/
+  a2 : ∃ d, w.date = some d ∧ d < 19780424
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
+  intro h; obtain ⟨d, hd, hlt⟩ := ha.a2; have h1 := h.1.1; simp [InScope, hf.f2, ha.a1, hd] at h1; omega
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    date := some 19780101
+    asset := some .buyerPosition
+    form := some .sale }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.PIT.Transfer.Cases.C83Nu48

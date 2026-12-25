@@ -1,5 +1,36 @@
 # 저작권 침해 형식화 (저작권법)
 
+## 구조: 판결문 문장 → 명제 → theorem
+
+옛 구조(`by decide`로 규칙 출력과 판결을 비교)의 Lean 파일과 `scripts/copyright/`를 지우고 다음으로 바꿨다. 옮기는 규칙은 `docs/ledger_guide.md`.
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/Copyright/Rules.lean` | 원자 사실의 어휘(`World`)와 규칙 |
+| `VerifiedJudgeKr/Copyright/Cases/C*.lean` | 판결 하나에 파일 하나(148개). `scripts/ledger/build.py`가 대장에서 만든다 |
+| `VerifiedJudgeKr/Copyright/Cases.lean` | 판결 파일 전부를 import한다. 루트 `VerifiedJudgeKr.lean`에 연결돼 `lake build`가 확인한다 |
+| `docs/copyright/ledger/<사건번호>.json` | 문장 대장(148건): 판결문의 문장과 분류, 쟁점별 명제 |
+| `docs/copyright/rules.json` | 허용 목표, 평가적 술어, 판례 법리와 출처 판결 |
+| `docs/copyright/ledger_summary.json` | 집계 |
+| `docs/copyright/rules_notes.md` | 규칙 설계 기록 |
+| `docs/copyright/ledger_gaps.txt` | 어휘·규칙 공백 |
+| `docs/copyright/review_notes.md` | 검토 기록 |
+
+**명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+### 결과 (사후 검증)
+
+판결을 이미 본 뒤의 수치다. "옛 재현"은 입력한 판단값에 옛 규칙을 적용한 출력이 판결과 같은 쟁점 수이고, "증명됨"은 판결문 구절에서 옮긴 전제로 결론을 증명한 쟁점 수여서 재는 것이 다르다.
+
+| 세트 | 쟁점 | 옛 재현 | 증명됨 | 판단 전제 없이 | 받은 판단 전제 수 | 미증명 | 그중 부분 증명 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 보정용 | 140 | 126/127 | 51 | 20 | 49 | 89 | 11 |
+| 검증용 | 100 | 84/88 | 31 | 10 | 38 | 69 | 4 |
+
+## 이전 구조의 기록
+
+아래는 지운 파일(옛 `Copyright*.lean`, `scripts/copyright/` 등)에 관한 기록이다. 거기 적힌 파일 경로와 수치는 현재 코드의 것이 아니다.
+
 Lean 코드는 `VerifiedJudgeKr/Copyright/`에 있다.
 
 | 파일 | 내용 |
@@ -9,20 +40,20 @@ Lean 코드는 `VerifiedJudgeKr/Copyright/`에 있다.
 | `Calibration.lean` | 보정용 판례 (`scripts/copyright/calibration.tsv`, `scripts/copyright/gen.sh`) |
 | `Validation.lean` | 검증용 판례 (규칙 고정 후) |
 
-## 판례 집합
+### 판례 집합
 
 참조조문에 저작권법 제2·4·5·10~13·16~30·35의3·35의5·123~125·136·140조 중 하나를 든 대법원 판결(형사·민사).
 2000~2014년 선고 86건이 보정용(침해 요건 쟁점 127개 입력), 2015년 이후 62건이 검증용이다.
 구 컴퓨터프로그램 보호법 사건도 참조조문에 저작권법이 함께 있으면 들어 있다.
 
-## 조문 버전
+### 조문 버전
 
 | 차이 | 시점 | 근거 |
 |---|---|---|
 | 디지털 저장은 복제가 아님 → 복제 | 2000. 7. 1. 시행 법률 제6134호 | 2005도872 |
 | 공정이용 일반조항(구 제35조의3) 신설 | 2012. 3. 15. 시행 법률 제11110호. 그 전에는 일반조항으로도 인정 안 됨 | 2011도5835 |
 
-## 규칙
+### 규칙
 
 구성요건 요소(저작물성, 권리 귀속, 의거, 실질적 유사성, 이용행위 해당)는 법원이 부정하지 않았으면 `some true`,
 환송으로 심리가 남은 요소는 `none`(유보). 이용허락·제한 조항·공정이용은 성립해야 침해가 부정된다.
@@ -34,7 +65,7 @@ Lean 코드는 `VerifiedJudgeKr/Copyright/`에 있다.
 | 방조(온라인서비스제공자) | 입력값 | 침해 인식이나 삭제·차단 의무가 없으면 방조 아님(입력값) | 2009다4343, 2009다5643 |
 | 공동저작자의 단독 이용 | — | 저작재산권 침해 아님(정당한 권한) | 2012도16066 |
 
-## 결과
+### 결과
 
 | 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
 |---|---|---|---|
@@ -46,8 +77,15 @@ Lean 코드는 `VerifiedJudgeKr/Copyright/`에 있다.
 침해 주체(이용자 행위·방조 불가담) 2건, 보호기간 만료 1건, 추출 분류 문제 1건, 근거 미설시 2건.
 보정용에서는 overrides로 이런 쟁점을 `useAct`/`licensed` 등에 옮겼지만 검증용에서는 하지 않았으므로, 이 수치가 기계 변환 그대로의 재현율이다.
 
-## 한계
+### 한계
 
 이 모형의 판단 대부분은 사실심 평가를 입력값으로 받는다: 창작성(아이디어/표현), 실질적 유사성, 인용의 정당한 범위,
 사적이용·비영리 공연 해당. 따라서 재현율은 입력이 잘 추출되었는지에 크게 좌우된다. 기계적으로 계산되는 부분은
 버전 규칙, 링크 법리, 요소 결합 논리뿐이다. 보호기간, 손해액 추정(제125조), 저작인접권·출판권의 세부는 다루지 않는다.
+
+### 새 대장 (2026-12-25)
+
+위의 설명은 옛 모형(`Infringement.lean` 등)의 것이다. 새 대장은 `docs/copyright/ledger/`(판결 148건, 쟁점 240개:
+`issues.json`의 130건 215쟁점과, 빠져 있던 18건 25쟁점을 담은 `issues_added.json`), 규칙은 `VerifiedJudgeKr/Copyright/Rules.lean`(namespace `VJK.Copyright.Ledger`)과
+`rules.json`, 판결별 Lean은 `VerifiedJudgeKr/Copyright/Cases/`에 있다. 설계와 사람이 정할 것은 `rules_notes.md`,
+규칙 공백은 `ledger_gaps.txt`를 본다. 다른 에이전트의 독립 검토 결과는 `review_notes.md`에 있다. 사람의 검토는 아직 받지 않았다.

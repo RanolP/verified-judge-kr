@@ -74,7 +74,7 @@ namespace I2
 [s29] 원문: "이는 저가양도에 해당하지 아니한다고 본 원심의 결론은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법시행령(1993. 12. 31. 대통령령 제14080호로 개정되기 전의 것) 제46조 제2항 제4호" -/
   f1 : w.decreeBefore = some 14080
@@ -88,17 +88,17 @@ structure Findings (w : World) : Prop where
   f5 : w.price = 10000
   /-- [s22] 원문: "320,000주를, 같은 소외 3에게 170,000주를 각 1주당 10,000원씩, ② 같은 해 6. 25. 위 소외 3에게 100,000주를" -/
   f6 : w.qty = 590000
-  /-- [s27] 원문: "위 양도주식에 대한 공신력 있는 감정기관의 감정가격에 관한 자료도 제출되어 있지 아니함이 분명한" -/
-  f7 : w.appraisals = []
   /-- [s29] 원문: "이 사건 주식이 위 상속세법시행령의 규정에 의한 평가액을 초과하는 가액으로 양도된" -/
   f8 : ∃ v, w.supplementary = some v ∧ v < w.price
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s27] 원문: "위 주식의 양도 당시 주식의 교환가치가 적정하게 반영되었다고 인정할 만한 거래의 실례는 없었다는 것이고" -/
   a1 : ∀ c, ¬ ComparableOk w c
   /-- [s22] 원문: "특수관계에 있는 소외 2에게" -/
   a2 : Related w
+  /-- [s27] 원문: "위 양도주식에 대한 공신력 있는 감정기관의 감정가격에 관한 자료도 제출되어 있지 아니함이 분명한 이상, 원고가 위 소외인들에게 양도한 현대해상화재보험 주식은 양도 당시 시가가 불분명한 경우에 해당한다고 할 것이다" -/
+  a3 : w.appraisals = []
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
   apply not_denied_of_not_type
@@ -109,8 +109,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w
   | comparable c hc => exact ha.a1 c hc
   | listedClose _ h1 _ _ => simp [hf.f4] at h1
   | listedCloseControl _ h1 _ _ _ _ _ => simp [hf.f4] at h1
-  | appraisal _ _ _ h => simp [hf.f7] at h
-  | appraisalAvg _ _ _ _ h _ _ _ => simp [hf.f7] at h
+  | appraisal _ _ _ h => simp [ha.a3] at h
+  | appraisalAvg _ _ _ _ h _ _ _ => simp [ha.a3] at h
   | supplementary _ _ _ h _ =>
     rw [hv] at h
     cases h
@@ -131,7 +131,7 @@ def model : World :=
     tiesFromTaxpayer := [.officerOrEmployee] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨9999, rfl, by decide⟩⟩, ⟨?_, Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨9999, rfl, by decide⟩⟩, ⟨?_, Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, rfl⟩⟩
   intro c h
   simp [ComparableOk, model, World.base] at h
 

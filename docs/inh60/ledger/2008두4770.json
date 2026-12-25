@@ -606,10 +606,20 @@
       "quote": "이와 같은 원심의 판단은 정당하고"
      },
      "note": "산식 적용(평균액과 할증)에 관한 판단이다. 원고가 다툰 것은 거래가격이 시가인지이고 그 부분은 규칙 DeemedMarket(상장주식)이 정한다."
+    },
+    {
+     "name": "a2",
+     "src": "s13",
+     "quote": "경제적 합리성을 무시한 비정상적인 거래에 해당",
+     "prop": "¬ w.reasonableTrade",
+     "note": "당사자가 다툰 부당행위계산의 예외(경제적 합리성)를 배척한 판단이다. 대법원이 수긍했다."
     }
    ],
-   "goal": "Lawful w",
-   "proof": "simp only [Lawful, hf.f4]\nexact ⟨Or.inr ⟨by simp [NewLaw, hf.f1], hf.f2⟩, ha.a1⟩"
+   "goal": "Lawful w ∧ ¬ w.reasonableTrade",
+   "proof": "refine ⟨?_, ha.a2⟩\nsimp only [Lawful, hf.f4]\nexact ⟨Or.inr ⟨by simp [NewLaw, hf.f1], hf.f2⟩, ha.a1⟩",
+   "doctrines_used": [
+    "economic_rationality"
+   ]
   }
  ],
  "lower_sources": [

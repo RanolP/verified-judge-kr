@@ -1,5 +1,37 @@
 # 신의성실원칙·비과세관행·소급과세 금지 형식화 (국세기본법 제15조, 제18조 제2항·제3항)
 
+## 구조: 판결문 문장 → 명제 → theorem
+
+옛 구조(`by decide`로 규칙 출력과 판결을 비교)의 Lean 파일과 `scripts/nts15/`를 지우고 다음으로 바꿨다. 옮기는 규칙은 `docs/ledger_guide.md`.
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/NTS/GoodFaith/Rules.lean` | 원자 사실의 어휘(`World`)와 규칙 |
+| `VerifiedJudgeKr/NTS/GoodFaith/Cases/C*.lean` | 판결 하나에 파일 하나(95개). `scripts/ledger/build.py`가 대장에서 만든다 |
+| `VerifiedJudgeKr/NTS/GoodFaith/Cases.lean` | 판결 파일 전부를 import한다. 루트 `VerifiedJudgeKr.lean`에 연결돼 `lake build`가 확인한다 |
+| `docs/nts15/ledger/<사건번호>.json` | 문장 대장(95건): 판결문의 문장과 분류, 쟁점별 명제 |
+| `docs/nts15/rules.json` | 허용 목표, 평가적 술어, 판례 법리와 출처 판결 |
+| `docs/nts15/ledger_summary.json` | 집계 |
+| `docs/nts15/rules_notes.md` | 규칙 설계 기록 |
+| `docs/nts15/ledger_gaps.txt` | 어휘·규칙 공백 |
+| `docs/nts15/review_notes.md` | 검토 기록 |
+
+**명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+### 결과 (사후 검증)
+
+판결을 이미 본 뒤의 수치다. "옛 재현"은 입력한 판단값에 옛 규칙을 적용한 출력이 판결과 같은 쟁점 수이고, "증명됨"은 판결문 구절에서 옮긴 전제로 결론을 증명한 쟁점 수여서 재는 것이 다르다.
+
+| 세트 | 쟁점 | 옛 재현 | 증명됨 | 판단 전제 없이 | 받은 판단 전제 수 | 미증명 | 그중 부분 증명 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 보정용 | 62 | 61/62 | 17 | 17 | 0 | 45 | 0 |
+| 검증용 | 2 | 2/2 | 1 | 1 | 0 | 1 | 0 |
+| hold-out | 56 | 50/56 | 18 | 18 | 0 | 38 | 0 |
+
+## 이전 구조의 기록
+
+아래는 지운 파일(옛 `GoodFaith*.lean`, `scripts/nts15/` 등)에 관한 기록이다. 거기 적힌 파일 경로와 수치는 현재 코드의 것이 아니다.
+
 Lean 코드는 `VerifiedJudgeKr/NTS/`에 있다.
 
 | 파일 | 내용 |
@@ -9,18 +41,18 @@ Lean 코드는 `VerifiedJudgeKr/NTS/`에 있다.
 | `GoodFaithCalibration.lean` | 보정용 판례 (`scripts/nts15/calibration.tsv`, `scripts/nts15/gen.sh`) |
 | `GoodFaithValidation.lean` | 검증용 판례 (규칙 고정 후) |
 
-## 판례 집합
+### 판례 집합
 
 참조조문에 국세기본법 제15조 또는 제18조를 든 세무 대법원 판결 2000년 이후 98건. 보정용 2000~2014년 78건,
 검증용 2015년 이후 20건. 제18조 제1항(해석 기준)만 다룬 판결은 쟁점이 없다. 보정용 쟁점 74개 중 62개를 입력했다
 (건너뛴 쟁점 `scripts/nts15/calibration_skipped.txt`).
 추출 지침 `extract_prompt.md`, 원자료 `calibration_extract.json`. 변환은 `scripts/nts15/tsv_from_extract.py`(기계 변환, 수작업 보정 없음).
 
-## 조문 버전
+### 조문 버전
 
 제15조와 제18조 제2항·제3항의 실질 문언은 1975년 이후 바뀌지 않았다(2010년 한글화). 버전 분기는 두지 않는다.
 
-## 규칙
+### 규칙
 
 `Verdict`는 `violated`(과세관청 쪽은 처분 위법, 납세자 쪽은 납세자 주장 배척), `notViolated`, `undetermined`.
 요건 입력은 법원 판단이고, 판결이 따로 판단하지 않은 요건(`none`)은 다툼이 없는 것으로 본다(납세자 신의칙 제외).
@@ -32,7 +64,7 @@ Lean 코드는 `VerifiedJudgeKr/NTS/`에 있다.
 | 소급과세 금지 | 납세의무 성립 후 새 법령·해석을 소급 적용 | 같음 |
 | 납세자 신의칙 | 요건 판단 필요(없으면 유보) | 같음 |
 
-## 결과
+### 결과
 
 | 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
 |---|---|---|---|
@@ -44,7 +76,7 @@ Lean 코드는 `VerifiedJudgeKr/NTS/`에 있다.
 hold-out 실패 6건(`holdout_fail.txt`): 요건별 판단 없이 신의칙 위반을 부정한 판결 3건, 규칙 결함 2건(제18조 제3항 문언의
 "그 해석이나 관행에 의한 행위", 곧 신뢰에 따른 행위 요건을 비과세관행 규칙에 넣지 않았다: 94누3629, 97누18097), 추출 분류 문제 1건.
 
-## 한계
+### 한계
 
 - 요건 충족 여부를 법원 판단으로 받으므로, 이 모형이 검증하는 것은 "요건 판단 → 결론"의 결합 구조와 요건 목록이다.
   공적 견해표명에 해당하는지(사업자등록, 예규, 질의회신의 성격) 같은 판단 자체는 형식화하지 않았다.

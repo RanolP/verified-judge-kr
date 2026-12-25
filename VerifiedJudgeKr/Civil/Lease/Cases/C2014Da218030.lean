@@ -23,7 +23,7 @@ namespace I1
 [s26] 원문: "이 사건 아파트에 대하여 주택임대차보호법 제3조 제1항에서 정한 대항력을 취득하였다고 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "피고(반소원고, 이하 ‘피고’라고 한다)가 2007. 6. 12. 소외 1로부터 이 사건 아파트를 임대차보증금 3억 3,000만 원에 임차한 다음" -/
   f1 : w.leased = true
@@ -37,15 +37,11 @@ structure Findings (w : World) : Prop where
   f5 : w.delivered = some 20070704
   /-- [s7] 원문: "담보권 실행을 위한 경매절차에서 매수인으로서 매각대금을 납부한 다음" -/
   f6 : w.rival = .auctionBuyer
+  /-- [s7] 원문: "2007. 7. 19. 이 사건 아파트를 거소로 한 국내거소신고를 마치고" -/
+  f7 : w.altReport = some 20070719
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "재외국민인 피고의 동거 가족으로서 외국국적동포인 배우자 및 딸이 재외동포법에 따라 이 사건 아파트를 거소로 하여 한 국내거소신고는 주택임대차보호법상 대항력의 요건인 주민등록과 동일한 법적 효과가 인정된다고 보아야 한다" -/
-  a1 : ∃ y : Nat, w.registered = some y
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w := by
-  obtain ⟨y, hy⟩ := ha.a1
-  exact ⟨max 20070704 y, 20070704, y, hf.f5, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩
+theorem holding (w : World) (hf : Findings w) : AltPerfected w := by
+  exact ⟨20070704, 20070719, hf.f5, hf.f7⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,11 +51,11 @@ def model : World :=
     deposit := some 330000000
     fixedDate := some 20070704
     delivered := some 20070704
-    registered := some 20070719
+    altReport := some 20070719
     rival := .auctionBuyer }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨⟨20070719, ?_⟩⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

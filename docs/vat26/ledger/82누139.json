@@ -28,102 +28,102 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 박내남",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 의정부세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1982.2.16 선고 81구130 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고 소송수행자의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "구 영업세법시행령 제2조 제3호의 (아) 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s10",
    "text": "부가가치세법 제12조 제1항 제13호,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "같은법시행령 제35조 제1호 (타)의 규정에 의하면 일의 성과에 따라 일시적으로 수당 또는 이와 유사한 성질의 대가를 받는 자유직업 또는 용역은 영업시나 부가가치세 과세대상인 영업 또는 용역의 범위에 포함되지 아니하는 바, 위에서 \" 일시적\" 이라 함은 성취한 한가지 일의 성과에 대응하여 일회적인 수당 또는 대가를 지급함을 의미하는 것에 지나지 아니하므로 위와 같은 일의 처리를 계속하여 위임받아 그 일의 성과에 대응한 일회적인 수당 또는 대가를 계속하여 지급받은 자유직업이나 용역의 경우에도 영업세 또는 부가가치세를 부과할 수 없다고 보아야 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "이 사건에서 원심이 확정한 사실에 의하면",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s13",
    "text": "미국에 있는 허리우드 다이어먼드교역사는 그 한국지사를 경영하는 소외 김창언으로 하여금 위 교역사가 주한미군이나 그 군무원에게 매도하는 다이어먼드반지등 장신구류의 매매를 매개하도록 하고, 위 김창언은 원고와 사이에 업무계약을 체결하여 원고로 하여금 위 소외인이 대여한 활동장비와 견본책자를 사용하여 자기경비로 전국기지촌을 돌아다니면서 주한미군이나 그 근무원으로부터 구입주문서를 받아오면 위 소외인은 이를 위 교역사에 송부하여 위 교역사로부터 그 보수로 계약금액의 17% 내지 23%를 송금받아 이중 계약금액의 3% 내지 6% 상당액을 공제하고 그 나머지를 원고에게 지급하여 왔다는 것이니, 위와 같은 사실관계에 비추어 보면 원고는 위 교역사를 위하여 타인으로부터 상품의 구매신청을 받아 주고 그 일의 성과에 따라 일시적인 대가를 지급받아온 이른바 자유직업에 종사한 것이라고 봄이 타당하므로(",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "1983.6.14 선고 83누137 판결) 원심이 원고의 위 수입을",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s15",
    "text": "구 영업세법시행령 제2조 제3호의 (아) 및",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s16",
    "text": "부가가치세법 제12조 제1항 제13호,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s17",
    "text": "같은법시행령 제35조 제1호(타)에 규정된 면세대상에 해당한다",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s18",
    "text": "고 판단한 조치는 정당하고, 소론과 같은 법리오해의 위법이 없으니 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "대법관 윤일영(재판장) 정태균 김덕주 오성환",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -131,8 +131,40 @@
    "id": "82누139-1",
    "set": "holdout",
    "old_expect": "exempt",
-   "old_facts": "date := 19830726, category := some .personalService, inScope := some true",
-   "old_note": "원고는 한국지사 경영자가 대여한 활동장비와 견본책자를 사용해 자기 경비로 기지촌을 돌며 구입주문서를 받아오고, 교역사가 송금한 계약금액의 17~23% 중 3~6%를 공제한 나머지를 지급받았다. 이는 일의 성과에 따라 일시적 대가를 받는 자유직업이므로 면세대상이라는 원심을 지지했다(개인영업세 부과처분 사건)."
+   "old_note": "원고는 한국지사 경영자가 대여한 활동장비와 견본책자를 사용해 자기 경비로 기지촌을 돌며 구입주문서를 받아오고, 교역사가 송금한 계약금액의 17~23% 중 3~6%를 공제한 나머지를 지급받았다. 이는 일의 성과에 따라 일시적 대가를 받는 자유직업이므로 면세대상이라는 원심을 지지했다(개인영업세 부과처분 사건).",
+   "court_conclusion": "exempt",
+   "conclusion": {
+    "src": "s18",
+    "quote": "고 판단한 조치는 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "prop": "w.payPerResult = true",
+     "src": "s13",
+     "quote": "그 보수로 계약금액의 17% 내지 23%를 송금받아 이중 계약금액의 3% 내지 6% 상당액을 공제하고 그 나머지를 원고에게 지급하여 왔다"
+    },
+    {
+     "name": "f2",
+     "prop": "w.supplyDate = none",
+     "src": "whole"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "occasionalPerResult"
+   ],
+   "model": "payPerResult := true",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "(타)목은 개인이 독립된 자격으로 물적시설 없이 하는 순수 노동용역(82누312 법리)이어야 한다. 판결은 '자유직업에 종사한 것'이라는 성격 규정만 말하고 개인·독립·물적시설 없음을 따로 인정하지 않는다. 확정 사실에는 원고가 대여받은 활동장비와 견본책자를 사용해 자기 경비로 주문을 받았다는 것이 있는데, 그것이 물적 설비인지 아닌지는 말하지 않는다. '자유직업'이라는 이름 하나를 세 요건으로 쪼개 받으면 결론을 받는 것이 된다.",
+   "partial": {
+    "goal": "w.supplierForm = some .individual → w.independentCapacity → w.usesPhysicalFacilities = false → w.supplyDate = none → Exempt w",
+    "proof": "intro h1 h2 h3 h4\nhave h : OccasionalService w := ⟨h1, h2, hf.f1, h3, fun ⟨d, hd, _⟩ => by rw [h4] at hd; cases hd⟩\nhave hp : PersonalService w := by simp [PersonalService, h]\nsimp [Exempt, MainExempt, hp]"
+   },
+   "same_case_doctrine": [
+    "occasionalPerResult"
+   ]
   }
  ]
 }

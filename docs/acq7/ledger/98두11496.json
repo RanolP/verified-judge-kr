@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 서울특별시 강남구청장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 1998. 5. 28. 선고 97구46803 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심판결 이유에 의하면, 원심은 구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것) 제104조, 제105조, 제110조의 각 규정을 종합하면 원고가 소외인 등 4인에게 이 사건 각 부동산을 양도담보로 제공하여 위 소외인들 명의로 매매를 원인으로 한 각 소유권이전등기를 경료하였다가 그 후 차용금을 변제하고 위 소외인들로부터 위 각 소유권이전등기의 말소등기를 경료받은 것은 구 지방세법 제105조에 규정된 취득세 과세대상이 되는 부동산 취득에 해당한다고 판단하였는바, 기록과 관계 법령에 비추어 살펴보면 원심의 위와 같은 판단은 정당하고, 거기에 상고이유로서 주장하는 바와 같은 구 지방세법 제105조의 해석, 적용에 관한 법리오해의 위법이 있다고 할 수 없다(대법원 1987. 10. 13. 선고 87누581 판결, 1999. 9. 3. 선고 98다12171 판결 등 참조).",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 지창권(재판장) 이돈희 송진훈 변재승(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,33 @@
    "id": "98두11496-1",
    "set": "holdout",
    "old_expect": "liable",
-   "old_facts": "date := 19941231, branch := .acquire, kind := some .other, registered := some true, role := some .other, nontaxable := some false",
-   "old_note": "채무자인 원고가 양도담보로 채권자들 명의로 매매 원인 소유권이전등기를 하였다가 차용금을 변제하고 말소등기를 경료받은 것은 취득세 과세대상인 부동산 취득에 해당한다는 원심을 지지하였다."
+   "old_note": "채무자인 원고가 양도담보로 채권자들 명의로 매매 원인 소유권이전등기를 하였다가 차용금을 변제하고 말소등기를 경료받은 것은 취득세 과세대상인 부동산 취득에 해당한다는 원심을 지지하였다.",
+   "status": "unproved",
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 위와 같은 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "이 사건 각 부동산을 양도담보로 제공하여",
+     "prop": "w.subject = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "이 사건 각 부동산을 양도담보로 제공하여",
+     "prop": "w.cause = .securityReturn"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "subject := .property\ncause := .securityReturn",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "원고는 이전등기의 말소로 명의를 되찾았다. registeredOwn은 원고 앞 등기를 마친 것이고, 말소에 의한 명의 회복을 나타내는 필드가 없다. 이를 registeredOwn으로 적으면 다툼이 된 점을 전제로 받게 된다.",
+   "same_case_doctrine": []
   }
  ]
 }

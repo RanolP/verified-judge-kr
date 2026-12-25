@@ -1,0 +1,272 @@
+{
+ "area": "cit67",
+ "title": "소득처분 (법인세법 제67조, 시행령 제106조; 구 법 제32조, 구 시행령 제94조의2)",
+ "lean_ns": "VJK.CIT.Disposition",
+ "lean_dir": "VerifiedJudgeKr/CIT/Disposition",
+ "rules_module": "VerifiedJudgeKr.CIT.Disposition.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "Chargeable w",
+   "ActualChargeable w",
+   "Outflowed w ∧ ¬ w.retained",
+   "ActiveRep w",
+   "ReceiverRep w",
+   "AmendmentRetentionBarred w",
+   "EstimateAmountProper w",
+   "Outflowed w",
+   "Chargeable w ∧ ¬ RecoveryPremised w",
+   "Chargeable w ∧ ¬ Voided w",
+   "Chargeable w ∧ ¬ ReplacedRep w",
+   "ActualDividend w"
+  ],
+  "unlawful": [
+   "NominalDebtRetention w",
+   "DebtRetention w",
+   "InKindRetention w",
+   "RecoveryPremised w",
+   "EmployeeRetention w",
+   "CompanyUse w",
+   "Excluded w",
+   "¬ Representative w",
+   "Voided w",
+   "¬ DividendAllowed w",
+   "¬ PersonalDisposalAllowed w",
+   "¬ BenefitIncome w",
+   "DeemingBarred w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Outflowed w ∧ ¬ w.retained",
+  "ActiveRep w",
+  "ReceiverRep w",
+  "AmendmentRetentionBarred w",
+  "EstimateAmountProper w",
+  "Outflowed w",
+  "CompanyUse w",
+  "Excluded w",
+  "¬ DividendAllowed w",
+  "DeemingBarred w",
+  "¬ PersonalDisposalAllowed w",
+  "ActualDividend w"
+ ],
+ "conclusion_ko": {
+  "lawful": "처분(과세)을 적법하다고 보았다",
+  "unlawful": "처분(과세)을 위법하다고 보았다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "unattributed",
+  "retained",
+  "nominalDebt",
+  "willIdentified",
+  "employeeInSubstance",
+  "waived",
+  "stakeQualified",
+  "leftTrusteeRole",
+  "exchangeGain",
+  "otherOutflowShown",
+  "overpriced",
+  "foreknew",
+  "related",
+  "otherDeemedRep"
+ ],
+ "rule_predicates": [
+  "Insider",
+  "RealManager",
+  "BookingOutflow",
+  "Outflowed",
+  "NominalDebtRetention",
+  "RecoveryPremised",
+  "EmployeeRetention",
+  "DebtRetention",
+  "InKindRetention",
+  "Representative",
+  "Excluded",
+  "ActiveRep",
+  "ReceiverRep",
+  "Received",
+  "Chargeable",
+  "CompanyUse",
+  "ActualChargeable",
+  "ActualDividend",
+  "Voided",
+  "AmendmentRetentionBarred",
+  "EstimateAmountProper",
+  "DividendAllowed",
+  "PersonalDisposalAllowed",
+  "BenefitIncome",
+  "DeemingBarred",
+  "ReplacedRep"
+ ],
+ "doctrines": {
+  "omitted_sales": {
+   "text": "매출누락액은 특별한 사정이 없으면 사외에 유출된 것으로 보고, 특별한 사정은 법인이 증명한다 (원가상당액을 포함한 누락액 전액)",
+   "sources": [
+    "85누556",
+    "86누732",
+    "86누897",
+    "90누3751",
+    "93누7211",
+    "97누19151",
+    "98두16347",
+    "2000두3726",
+    "2001두2560"
+   ]
+  },
+  "fake_expense": {
+   "text": "가공비용은 특별한 사정이 없으면 사외에 유출된 것으로 본다",
+   "sources": [
+    "98두7350",
+    "99두3324"
+   ]
+  },
+  "insider_credit": {
+   "text": "대표이사 등에 대한 가수금으로 계상한 누락액은 명목만의 가공채무가 아닌 한 사외유출이다",
+   "sources": [
+    "2000두3726"
+   ]
+  },
+  "unexplained_asset": {
+   "text": "내역이 밝혀지지 않은 가공자산 계상액은 사외유출로 보아 대표자에게 귀속시킬 수 있다",
+   "sources": [
+    "92누7771"
+   ]
+  },
+  "omitted_borrowing": {
+   "text": "장부에 기장하지 않은 차입 현금은 특별한 사정이 없으면 사외유출이다",
+   "sources": [
+    "89누152",
+    "91누5303"
+   ]
+  },
+  "in_kind": {
+   "text": "현물출자 고평가는 출자자의 교환차익 등이 증명되지 않으면 사외유출이 아니다",
+   "sources": [
+    "2024두37008"
+   ]
+  },
+  "matching_debt": {
+   "text": "가공비용에 대응하는 명목상 채무가 부채로 남아 있으면 다른 사정이 없는 한 사외유출로 보지 않는다",
+   "sources": [
+    "2010두382"
+   ]
+  },
+  "manager_misappropriation": {
+   "text": "대표이사·실질 경영자의 횡령은 회수를 전제하지 않은 것이어서 지출 자체로 사외유출이고, 의사를 법인과 동일시할 수 없는 특별한 사정은 주장자가 증명한다",
+   "sources": [
+    "99두3324",
+    "2007두23323",
+    "2007두20959",
+    "2009두2887",
+    "2016두57298"
+   ]
+  },
+  "employee_embezzlement": {
+   "text": "피용자의 횡령은 손해배상채권을 가지므로 채권 포기 등이 없으면 사외유출이 아니다",
+   "sources": [
+    "2002두9254"
+   ]
+  },
+  "representative_strict": {
+   "text": "법인등기부상 대표자가 아니면 시행령 단서의 지분 요건을 갖춘 임원만 대표자로 본다",
+   "sources": [
+    "2010두11108",
+    "2016두57298"
+   ]
+  },
+  "nominal_representative": {
+   "text": "직무를 실제로 수행할 수 없었던 명목상 대표자·임원은 귀속자로 보지 않는다",
+   "sources": [
+    "79누322",
+    "87누1238"
+   ]
+  },
+  "receiver_exception": {
+   "text": "회사정리절차의 관리인은 대표자가 아니나 공익적 수탁자의 지위를 벗어났으면 예외다",
+   "sources": [
+    "92누3120",
+    "94누149"
+   ]
+  },
+  "company_use": {
+   "text": "법인의 사업이나 채무 변제에 쓴 금액은 대표자 등에게 귀속된 것으로 과세할 수 없다",
+   "sources": [
+    "2003두1059"
+   ]
+  },
+  "actual_attribution": {
+   "text": "소득처분과 별개로 대표자 등이 법인 수익을 현실로 개인적으로 썼으면 근로소득으로 과세할 수 있다",
+   "sources": [
+    "97누4456",
+    "98두16347",
+    "98두7350",
+    "99두3324",
+    "97누19151"
+   ]
+  },
+  "unconstitutional": {
+   "text": "헌법재판소 93헌바32 결정으로 구 법 제32조 제5항에 근거한 의제소득 과세는 할 수 없다",
+   "sources": [
+    "96누14227",
+    "97누4456",
+    "97누9666",
+    "98두7350"
+   ]
+  },
+  "actual_dividend": {
+   "text": "출자자가 사외유출된 법인의 소득을 확정적으로 자신에게 귀속시켰으면 특별한 사정이 없는 한 배당소득으로 추인한다",
+   "sources": [
+    "2003두1059"
+   ]
+  },
+  "estimate_amount": {
+   "text": "추계 시 소득처분 대상금액은 소득표준율에 의한 사업소득 계산방식을 따른다",
+   "sources": [
+    "89누8231"
+   ]
+  },
+  "no_dividend_under_management": {
+   "text": "보전관리명령이 있은 뒤에는 인정배당을 할 수 없다",
+   "sources": [
+    "92누4987"
+   ]
+  },
+  "share_exchange": {
+   "text": "주식의 포괄적 교환에서 고가양수분은 기타사외유출로 처분한다",
+   "sources": [
+    "2012두25248"
+   ]
+  },
+  "recovery_irrelevant": {
+   "text": "사외유출 후의 회수는 이미 성립한 납세의무에 영향이 없다",
+   "sources": [
+    "89누2233",
+    "95누9365",
+    "99두3324",
+    "98두7350"
+   ]
+  },
+  "fake_input_vat": {
+   "text": "사외유출된 가공의 부가가치세 매입세액 상당액도 소득처분 대상이다",
+   "sources": [
+    "2007두1439"
+   ]
+  },
+  "third_party_attribution": {
+   "text": "사외유출액의 귀속자가 제3자로 밝혀지면 귀속불분명이 아니므로 대표자 상여로 할 수 없다",
+   "sources": [
+    "91누4133"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/법인세법/법률/제32조/index.tsv",
+  "data/statutes/법인세법/법률/제67조/index.tsv",
+  "data/statutes/법인세법/시행령/제106조/index.tsv",
+  "data/statutes/법인세법/시행령/제94조의2/index.tsv"
+ ]
+}
