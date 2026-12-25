@@ -130,4 +130,9 @@ def m2008 : World := { World.base with event := .ruling .judgment, eventDate := 
 example : Ground m2008 := by
   simp [Ground, Ground1, FixedOtherwise, m2008, World.base]
 example : ¬ SubsequentOk m2008 := fun s => T3 m2008 (Or.inl rfl) (Or.inr s)
+
+/- 종료일만, `.other`의 나머지 세 날짜 -/
+example : ¬ From1995 { World.base with periodEnd := some 19941231 } := by simp [From1995, World.base]
+example : ¬ From1995 { World.base with periodEnd := some 19950101 } := by simp [From1995, World.base]
+example : ¬ From1995 { World.base with periodEnd := some 19951230 } := by simp [From1995, World.base]
 ```
