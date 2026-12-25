@@ -38,6 +38,9 @@ inductive Item
   | penalty
   /-- 그 밖의 채권·권리. -/
   | claim
+  /-- 임대차 쟁송(미지급임대료 청구 쟁송은 제외)의 판결·화해로 받는, 지난 기간의 임대료상당액.
+  미지급임대료 청구 쟁송이나 변제 공탁금은 `rent`로 적는다. -/
+  | rentAward
   | other
   deriving Repr, DecidableEq
 
@@ -172,6 +175,10 @@ inductive Ref (w : World) : Date → Prop
   | claim (d) (hi : w.item = .claim) (h : w.claimDate = some d) (hb : ¬ w.legalBar) (hn : ¬ Disputed w) : Ref w d
   /-- [법리 disputedClaim] 상당한 분쟁이 있는 채권은 판결이 확정된 때. -/
   | disputed (d) (h : w.litigationFinal = some d) (hr : w.disputeReasonable) : Ref w d
+
+  /-- 임대료상당액은 판결·화해가 있은 날(`litigationFinal`). 구 시행령 제47조 제3호(2009년까지), 시행령 제48조
+  제10호의4 다목(2010년부터). 영 제14860호 판에서 확인했고 부칙 제2조에 따라 1996년 과세기간부터 둔다. -/
+  | rentAward (d) (hi : w.item = .rentAward) (h : w.litigationFinal = some d) (hv : 19960101 ≤ d) : Ref w d
 
 def Attributed (w : World) : Prop := ∃ d, Ref w d ∧ InYear w d
 

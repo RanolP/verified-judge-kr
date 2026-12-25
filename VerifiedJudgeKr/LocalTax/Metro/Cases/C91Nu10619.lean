@@ -65,7 +65,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Tri
     Or.inr ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩
   refine ⟨?_, ⟨.busan, hf.f11.1, hm, fun h => by have h3 := h.1; rw [hf.f3] at h3; cases h3⟩, ?_⟩
   · simp only [TriggerMet, hf.f3]
-    exact ⟨⟨.busan, hf.f11.2, hm⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqWithinMetro, hf.f12]⟩
+    exact ⟨⟨.busan, hf.f11.2, hm⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqNotBranch, hf.f12]⟩
   refine ⟨⟨ha.a1, Or.inl hf.f7⟩, ⟨19900614, 19900308, hf.f6, hf.f4, by decide⟩, ⟨hf.f1, hf.f2⟩, ?_, ?_⟩
   · exact Or.inr ⟨⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩, 19900614, hf.f6, by decide⟩
   · exact Or.inl ⟨by simp [decreeHas, hf.f8], Or.inl ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩

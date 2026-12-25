@@ -152,7 +152,7 @@
     "guarantee"
    ],
    "goal": "Deductible w",
-   "proof": "exact .guaranteeLoss hf.f4 hf.f1 hf.f2 hf.f3 ha.a1\n",
+   "proof": "exact .guaranteeLoss (Or.inl hf.f4) hf.f1 hf.f2 hf.f3 ha.a1\n",
    "model": "guaranteePaid := true\nprincipalNoRecourse := true\nnoCosuretyClaim := true\nunrelatedGuarantee := False\noldLaw := true",
    "same_case_doctrine": [
     "guarantee"

@@ -87,8 +87,8 @@
 - `NoRight.compilationNotTransferred` → `CompilationRightNotInfringed.notTransferred`(작성권에 한정).
 - `Unpermitted.beyondCount`에 `ramCopyMadeByRunning`, `HasRight.phonogramProducer`에 내려받기 또는 복제·배포를 더했다.
   조건은 세계 단위라, 복제와 공연이 함께 있는 세계에서는 여전히 선다.
-- 영역 밖의 `docs/statute_version_copyright_ltx106.md`에 있는 반대 결론 표(add_5~8)와 재현 표(L2)는 옮기기 전의 술어
-  이름을 쓴다. 현재 이름은 `docs/copyright/counter_conclusions.lean`과 `period_reproductions.lean`에 있다.
+- 영역 밖의 `docs/statute_version_copyright_ltx106.md`에 있는 반대 결론 표(add_5~8)와 재현 표(L2)는 현재 술어 이름을
+  쓴다. 해당 Lean 코드는 `docs/copyright/counter_conclusions.lean`과 `period_reproductions.lean`에 있다.
 
 ## 이용 종류 추가 확인 (ct_2bcce4ff)
 

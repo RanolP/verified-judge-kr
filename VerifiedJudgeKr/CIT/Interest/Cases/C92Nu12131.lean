@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ ShareTarget w := by
   intro h
-  exact h.2.2 ⟨hf.f1, 1989, hf.f2, by omega⟩
+  exact h.2.2.1 ⟨hf.f1, 1989, hf.f2, by omega⟩
 
 #assert_no_extra_axioms holding
 

@@ -4,7 +4,7 @@
  "sets": {
   "calibration": {
    "issues": 35,
-   "sentences_used": 105,
+   "sentences_used": 106,
    "lower_court_premises": 0,
    "unproved": 18,
    "unproved:court_undetermined": 6,
@@ -15,7 +15,7 @@
    "same_case": 5,
    "proved_weak": 4,
    "unproved:no_facts": 10,
-   "partial": 8,
+   "partial": 7,
    "unproved:rule_gap": 1,
    "unproved:vocab_gap": 1
   },
@@ -37,7 +37,7 @@
   },
   "holdout": {
    "issues": 18,
-   "sentences_used": 58,
+   "sentences_used": 59,
    "lower_court_premises": 0,
    "proved": 8,
    "assessments": 5,

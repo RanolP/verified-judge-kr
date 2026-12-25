@@ -225,6 +225,12 @@
      "src": "s22",
      "quote": "2,321,437,737원",
      "prop": "w.gain = some 2321437737"
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "원고는 2013. 2. 13. 1주당 779원을 전환가액으로 하여",
+     "prop": "w.taxDate = 20130213"
     }
    ],
    "assessments": [
@@ -237,8 +243,8 @@
     }
    ],
    "goal": "Charged w",
-   "proof": "refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩\nexact ⟨hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 ha.a1⟩",
-   "model": "grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, relatedToCounterparty := True",
+   "proof": "refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩\nexact ⟨by rw [hf.f4]; decide, hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 ha.a1⟩",
+   "model": "grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, relatedToCounterparty := True, taxDate := 20130213",
    "doctrines_used": [
     "art42_independent",
     "relatedness_at_conversion"

@@ -42,7 +42,11 @@ import re, sys
 from common import *
 
 BANNED = ['sorry', 'axiom', 'admit', 'native_decide', 'unsafe', 'implemented_by', 'opaque', 'ofReduceBool',
-          'set_option', 'macro', 'elab', 'open ', 'import ', 'theorem ', 'instance ', 'end ', 'namespace ']
+          'set_option', 'macro', 'elab', 'open ', 'import ', 'theorem ', 'instance ', 'end ', 'namespace ',
+          # 규칙이 결론을 모르는 부분(opaque). 대장이 전제·가정으로 받으면 그 상한이 풀린다.
+          'Undetermined']
+# 모르는 값을 담는 가려진 필드와 상수. 전제가 값을 말하면 미정이어야 할 결론이 어느 쪽으로든 증명된다.
+HIDDEN = re.compile(r'undetermined[A-Za-z0-9_]*|unknown(Listing|Measure|Dominated|Before|StateException)')
 SET_KO = {'calibration': '보정용', 'validation': '검증용(사후 검증)', 'holdout': 'hold-out(사후 검증)',
           'holdout2': '두 번째 hold-out(사후 검증)', 'post_holdout': '옛 hold-out(사후 검증)',
           'post_validation': '옛 검증용(사후 검증)', 'transfer': '이전 시험(사후 검증)'}
@@ -107,7 +111,55 @@ def idents(prop):
     return set(re.findall(r'[A-Za-z_][A-Za-z0-9_]*', prop))
 
 
+DECL = re.compile(r'^(?:@\[[^\]]*\][ \t]*)?(?:(?:private|protected|noncomputable|partial)[ \t]+)*'
+                  r'(def|abbrev|inductive|opaque|structure|class|instance|theorem|example|namespace|section|end|'
+                  r'variable|open|import|mutual|set_option)\b[ \t]*([^\s:({\[]*)', re.M)
+
+
+def words(text):
+    return set(re.findall(r"[^\W\d][\w'?!]*", text))
+
+
+def undetermined(module):
+    """`module`(과 그것이 import하는 이 저장소의 모듈)에서 규칙이 값을 정하지 않는 이름들.
+
+    `opaque` 선언, 그것을 값으로 받는 `World` 필드(`x := unknownX`), 정의를 따라가 그 둘에 기대는 정의다.
+    대장이 이것을 전제로 받으면 상한이 풀린다. 이름은 마지막 마디로 센다(`o.heldAt`처럼 점 표기로 부를 수 있어서다.
+    그래서 같은 이름이 있으면 넓게 막는다).
+    반환: (opaque 이름들, 그것에 기대는 필드·정의 이름들)"""
+    texts, todo, seen = [], [module], set()
+    while todo:
+        m = todo.pop()
+        if m in seen:
+            continue
+        seen.add(m)
+        text = (ROOT / (m.replace('.', '/') + '.lean')).read_text()
+        text = re.sub(r'--[^\n]*', '', re.sub(r'/-.*?-/', '', text, flags=re.S))
+        todo += re.findall(r'^import (VerifiedJudgeKr\.\S+)', text, re.M)
+        texts.append(text)
+    opaque = {n.split('.')[-1] for t in texts for kind, n in DECL.findall(t) if kind == 'opaque'}
+    fields, decls = set(), []
+    for text in texts:
+        if opaque:
+            holder = re.compile(r'(\w+)(?:[ \t]*:[^\n=,{}]*)?[ \t]*:=[ \t]*(?:%s)\b' % '|'.join(map(re.escape, opaque)))
+            fields |= set(holder.findall(text))
+            text = holder.sub('', text)  # 기본값을 담는 `World.base`까지 걸리지 않게 뺀다
+        found = list(DECL.finditer(text))
+        for d, nxt in zip(found, found[1:] + [None]):
+            body = text[d.end():nxt.start() if nxt else len(text)]
+            # structure는 명제인 것만 센다. `World` 같은 자료 structure를 세면 그 타입을 쓰는 술어가 모두 걸린다.
+            is_pred = d[1] in ('def', 'abbrev', 'inductive') or (
+                d[1] in ('structure', 'class') and re.search(r':\s*Prop\b', body.split('where')[0]))
+            if is_pred and d[2]:
+                decls.append((d[2].split('.')[-1], words(body)))
+    tainted = opaque | fields
+    while new := {n for n, used in decls if n not in tainted and used & tainted}:
+        tainted |= new
+    return opaque, tainted - opaque
+
+
 def check(led, rules):
+    opaque, derived = undetermined(rules['rules_module'])
     sent = {s['id']: s for s in led['sentences']}
     src_path = PK / led['source']
     if src_path.exists():
@@ -160,9 +212,14 @@ def check(led, rules):
                     raise Bad(f'{where}: 이름은 f1, a1 꼴이고 겹치면 안 됨')
                 names.add(p['name'])
                 quote_ok(p, where)
+                if open_names := sorted(words(p['prop']) & (opaque | derived)):
+                    raise Bad(f'{where}: 전제가 정해지지 않은 술어에 기댐 {open_names}')
                 ids = idents(p['prop'])
                 if any(b.strip() in ids for b in BANNED) or '--' in p['prop'] or '\n' in p['prop']:
                     raise Bad(f'{where}: prop에 금지된 글자')
+                hidden = sorted(i for i in ids if HIDDEN.fullmatch(i))
+                if hidden:
+                    raise Bad(f'{where}: 가려진 값 {hidden}은 전제에 적을 수 없음')
                 if kind == 'findings':
                     if p['src'] == 'whole':
                         if not any(re.fullmatch(rf'w\.{f}\s*=\s*none', p['prop'].strip())
@@ -196,6 +253,8 @@ def check(led, rules):
             for b in BANNED:
                 if re.search(rf'(?<![A-Za-z0-9_]){re.escape(b.strip())}(?![A-Za-z0-9_])', t):
                     raise Bad(f'{w}: {k}에 금지어 {b.strip()!r}')
+            if open_names := sorted(words(t) & opaque):
+                raise Bad(f'{w}: {k}에 정해지지 않은 술어 {open_names}')
         for d in it.get('doctrines_used', []):
             if d not in rules['doctrines']:
                 raise Bad(f'{w}: 알 수 없는 법리 {d}')

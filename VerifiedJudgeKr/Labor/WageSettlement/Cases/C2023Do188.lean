@@ -45,7 +45,7 @@ theorem holding (w : World) (hf : Findings w) : Terminated w ∧ NonPayment w �
   have _ := hf.f4
   refine ⟨?_, ?_, not_extended_of_default w hf.f6⟩
   · simp [Terminated, hf.f2]
-  · refine Or.inr ?_
+  · refine nonPayment_since1981 w hf.f3 (by decide) (Or.inr ?_)
     simp only [hf.f5, PeriodEndedBy, hf.f3]
     decide
 

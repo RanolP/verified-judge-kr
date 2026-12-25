@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립한다(유죄 판단을 수긍하거나 무죄 판단을 파기)
 [s31] 원문: "이러한 원심판결에는 논리와 경험칙을 위반하여 사실을 잘못 인정하거나 음주운전에 있어서 혈중알코올농도의 입증에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
+
+**미증명** (no_facts): 제148조의2의 농도별 형은 자전거에 서지 않으므로 `Tier w t`에는 차가 자전거가 아니라는 사실(w.vehicle)이 필요하다. 인정사실 문장(s26)은 "차량"이라고만 하고, 승용차라는 말은 공소사실 요지(s8, 당사자 주장)에만 있다. 전제를 보태지 않고 미증명으로 둔다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -34,11 +36,12 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "제148조의2 제2항 제2호" -/
   f4 : w.penalty = some .art148_2
 
-theorem holding (w : World) (hf : Findings w) : Tier w 100 := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : TierInForce w 100 ∧ ∃ b, w.bac = some b ∧ 100 ≤ b := by
   refine ⟨Or.inr (Or.inl ⟨rfl, ?_⟩), hf.f3⟩
   simp [Era2011, byVersion, hf.f1]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

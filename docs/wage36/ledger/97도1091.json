@@ -162,7 +162,7 @@
     "accrual"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nrefine ⟨?_, Or.inl hf.f4, not_extended_of_no_agreement w hf.f5⟩\nsimp [Terminated, hf.f2]",
+   "proof": "have _ := hf.f1\nhave _ := hf.f3\nrefine ⟨?_, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4), not_extended_of_no_agreement w hf.f5⟩\nsimp [Terminated, hf.f2]",
    "model": "endKind := some .retire\nendDate := some 19950215\npaidWithin14 := some false\nextAgreed := some false",
    "note": "법원은 14일이 지난 뒤의 합의가 죄의 성립에 영향이 없다는 점만 판단했다. 피고인이 사용자라는 점, 근로자성, 지급의무를 따로 인정한 구절은 없어(‘근로자들’, ‘체불임금’이라는 표현뿐) Offense w 전체가 아니라 약한 목표만 증명했다.",
    "same_case_doctrine": [

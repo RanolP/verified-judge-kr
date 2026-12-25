@@ -140,20 +140,26 @@
      "src": "s18",
      "quote": "주주 외의 제3자에게 신주를 직접 배정하는 방식",
      "prop": "w.capitalTx = .thirdPartyLowPriceIssue"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "원고의 2008. 11. 4.자 유상증자(이하 ‘이 사건 신주발행’이라 한다)",
+     "prop": "w.benefitDate = some 20081104"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "capital_tx"
    ],
-   "model": "asserted := .capitalIncrease\ncapitalTx := .thirdPartyLowPriceIssue",
+   "model": "asserted := .capitalIncrease\ncapitalTx := .thirdPartyLowPriceIssue\nbenefitDate := some 20081104",
    "conclusion": {
     "src": "s18",
     "quote": "각 부과처분은 모두 위법하다고 판단한 것은 정당하고"
    },
    "status": "proved",
    "goal": "¬ Taxable .territorial w",
-   "proof": "refine not_taxable_of_source ?_\nsimp [Source, hf.f1, CapitalIncreaseSource, hf.f2]",
+   "proof": "refine not_taxable_of_source ?_\nsimp [Source, hf.f1, CapitalIncreaseSource, hf.f2, hf.f3]",
    "same_case_doctrine": [
     "capital_tx"
    ]

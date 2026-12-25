@@ -153,7 +153,7 @@
      "src": "s9",
      "quote": "원고는 1986.7.1. 당해 대도시내에 본점을 이전하였다",
      "prop": "w.eventPlace = some .seoul",
-     "note": "\"당해 대도시\"는 종전 본점이 있던 서울이다(f9)."
+     "note": "\"당해 대도시\"는 종전 본점이 있던 서울이다(f9). 부동산이 서울에 있다는 근거: 부동산 등기의 등록세 납세지는 부동산 소재지이고(지방세법 제125조), 이 처분을 한 피고가 서울특별시 중구청장이다(s2)."
     }
    ],
    "assessments": [],
@@ -163,7 +163,7 @@
    ],
    "status": "proved",
    "note": "s9는 원심 소개 문장이고 s10이 '원심이 적법히 확정한 사실관계'와 원심 판단을 받아들였다. 시행령 표기 '1985.8.26. 개정 대통령령 제11751호'(decreeAsOf)는 법리 문장(s8)에만 있어 인정사실로 옮기지 않았다. 판단 전제 없이 본점을 옮긴 사실과 법리(84누687, 89누7207, 98두11786)로 지점 설치가 아님을 보인다.",
-   "proof": "apply not_heavy_of_not_trigger w hf.f3\nintro ht\nsimp only [TriggerMet, hf.f5] at ht\nexact ht.2.2 ⟨hf.f8, .seoul, .seoul, hf.f9, hf.f10, trivial, rfl⟩",
+   "proof": "apply not_heavy_of_not_trigger w hf.f3\nintro ht\nsimp only [TriggerMet, hf.f5] at ht\nexact ht.2.2 ⟨hf.f8, .seoul, .seoul, hf.f9, hf.f10, Or.inl ⟨trivial, rfl, fun h => by cases h.1⟩⟩",
    "model": "eventKind := .branch\nregDate := some 19860701\nownIncDate := some 19670726\nbranchIsMovedHq := some true\nfromPlace := some .seoul\neventPlace := some .seoul",
    "same_case_doctrine": [
     "moved_hq_not_branch"

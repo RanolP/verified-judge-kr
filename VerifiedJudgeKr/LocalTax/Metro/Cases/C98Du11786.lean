@@ -55,7 +55,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
   simp only [TriggerMet, hf.f6]
-  refine ⟨⟨.capital, hf.f8, Or.inr ⟨?_, Or.inl ⟨19951025, ?_, by decide⟩⟩⟩, ⟨ha.a1, Or.inl hf.f10⟩, by simp [MovedHqWithinMetro, ha.a2]⟩
+  refine ⟨⟨.capital, hf.f8, Or.inr ⟨?_, Or.inl ⟨19951025, ?_, by decide⟩⟩⟩, ⟨ha.a1, Or.inl hf.f10⟩, by simp [MovedHqNotBranch, ha.a2]⟩
   · simp [decreeHas, hf.f2]
   · simp [taxDate, hf.f5, hf.f9]
 

@@ -24,9 +24,10 @@
 | `employee` | `worker` | 평가적 원시 술어 |
 | `employer` | `Employer` 규칙: `role`(사업주·법인 대표자, 원자 사실) 또는 `manages`·`actsForOwner`(평가). 14일 경과 당시의 지급권한은 `LostAuthority` 규칙: `authLost` 날짜와 `endDate`의 날짜 계산, 또는 `endAfterAuthLost` | 규칙 + 원자 사실 + 평가 2개 |
 | `retired` | `Terminated` 규칙: `endKind`(사망·퇴직·해고), `dismissalRevoked`(원자 사실), 해고면 `dismissalEffective`(평가) | 규칙 + 평가 1개 |
-| `unpaid` | 둘로 나눔. 지급의무의 존재·금품 해당성은 `owed`(평가). 기간 안에 안 줬다는 것은 `NonPayment` 규칙: `paidWithin14 = some false` 또는 `unpaidThrough` 날짜가 14일 말일 이후 | 평가 1개 + 규칙 |
-| `extension` | `Extended` 규칙: `AgreedInTime`(법원이 직접 인정한 `extAgreed`, 없으면 합의일 `extAgreedOn`의 날짜 계산), `unpaidAtExtended`(연장 기일까지 미지급) | 원자 사실 규칙 |
-| `demanded` | 없앰(아래 "옮기지 않은 것") | - |
+| `unpaid` | 둘로 나눔. 지급의무의 존재·금품 해당성은 `owed`(평가). 기간 안에 안 줬다는 것은 `NonPayment` 규칙: 퇴직일이 1980. 12. 31. 전이면 `demanded ∧ unpaidAfterDemand`, 그 밖에는 `paidWithin14 = some false` 또는 `unpaidThrough` 날짜가 14일 말일 이후 | 평가 1개 + 규칙 |
+| `extension` | `Extended` 규칙: `AgreedInTime`(법원이 직접 인정한 `extAgreed`, 없으면 합의일 `extAgreedOn`: 퇴직일이 1980. 12. 31. 이후면 14일 날짜 계산, 1961. 12. 4.~1980. 12. 30.이면 14일 안의 합의는 날짜로 서고 그 뒤는 `agreedInClaimRegime`, 1961. 12. 4. 전이면 `agreedInClaimRegime`), `unpaidAtExtended`(연장 기일까지 미지급) | 원자 사실 규칙 + 평가 1개 |
+| (연장 단서의 시작) | `Extended`는 퇴직일이 1961. 12. 4.(법률 제791호) 이후이거나 `extensionBefore1961`이어야 선다. 그 전 퇴직에는 날짜·합의 사실만으로 `Extended`가 서지 않는다. `¬ Extended`는 `unpaidAtExtended = some true`나 `extAgreed = some false`로는 선다 | 평가 1개 |
+| `demanded` | 1980. 12. 31. 전 퇴직의 `NonPayment`: `demanded ∧ unpaidAfterDemand`(청산 요구와 그 뒤 당시 기한 안의 미지급) | 원자 사실 1개 + 평가 1개 |
 | `disputeGround` | `disputable` → `NoIntent`(법리 2007도1539) | 평가적 원시 술어 |
 | `unavoidable` | `bestEfforts ∧ impossible` → `Excused`(법리 2001도204, 2005도157, 94도1477). 법리가 "성의와 노력을 다함"과 "그래도 막을 수 없음"을 함께 요구하므로 둘로 나눴다 | 평가 2개 |
 | `noPunishWish` | `Barred` 규칙: `noPunishWish`, `wishTiming`(공소제기 전/제1심 선고 전/후), `BarRegime`(시행일과 죄 성립일의 날짜 계산 또는 `barInForceAtRuling`), 상위 수급인에 대한 의사표시는 `wishToUpper ∧ wishCovers`(평가, 2018도2720) | 원자 사실 규칙 + 평가 1개 |
@@ -45,7 +46,8 @@
 
 ## 옮기지 않은 것
 
-- 1980. 12. 31.(법률 제3349호) 전의 "청구한 때부터 14일(1961년 전 7일)" 체계와 `demanded`. 조문 원문을 확인하지 못했고 이 영역에 그 시기 사건이 없다.
+- 1980. 12. 31.(법률 제3349호) 전 체계에서 청산 요구일로부터 기한을 날짜로 계산하는 것. 기한 안의 미지급은 `unpaidAfterDemand`로 받는다.
+- `extAgreed = some false`는 퇴직일을 보지 않는다. 발생일부터 14일을 기준으로 "합의 없음"을 인정한 것이어도 1981년 전 퇴직에서 `¬ Extended`가 선다(남은 한계. 지금 이에 기대는 1981년 전 증명은 없다).
 - 근로기준법 제44조(직상 수급인 연대책임), 죄수, 공소시효(2005도8364-2), 형량.
 - 퇴직금 발생 요건(계속근로 1년, 상시 근로자 수와 부칙 적용 시기), 포괄임금, 소멸시효는 `owed` 판단에 들어 있다.
 - 해고의 효력 요건(제23조 정당한 이유, 제27조 서면 통지)은 `dismissalEffective` 판단에 들어 있다.
@@ -54,7 +56,7 @@
 
 ## 조문으로 확인하지 못한 점
 
-- **구 근로기준법(1953년법) 제30조·제109조·제14조·제15조 원문**. legalize-kr의 `kr/근로기준법/법률.md`는 폐지 조문만 있고 git 이력이 1건이라 옛 조문을 볼 수 없다. `data/statutes/근로기준법/구법_1953/`에는 sha256만 있다. 1980년 이후 문언은 판결문 인용(98도1759 s11~s12, 97도813 s50)으로만 확인했다.
+- **구 근로기준법 조문**. 제30조는 법률 제286호(1953)·제791호(1961. 12. 4.)·제2708호(1975. 1. 1. 시행)·제3349호(1980. 12. 31.) 판의 원문을 legalize-kr `kr/근로기준법/법률.md` 이력에서 읽었다(로컬 클론은 부분 클론이라 본문은 GitHub에서 받았다). 1953년법의 제109조·제14조·제15조와 벌칙의 적용 관계는 대조하지 않았다. `data/statutes/근로기준법/구법_1953/`에는 sha256만 있다.
 - **2005. 7. 1. 근로기준법 제112조 제2항, 2012. 7. 26. 퇴직급여법 제44조 단서의 원문**. 시행일은 `index.tsv`의 조문 변경 행과 판결문(2005도4462 s24~s27, 2018도2720 s7)으로 확인했다. 퇴직급여법 쪽은 원문도 판결문 인용도 찾지 못했고 `versions.md`의 과거 확인에 기댄다.
 - **명단 공개 사업주 단서의 시작**. 근로기준법 제20520호(2025. 10. 23. 시행) 부칙 제8조, 퇴직급여법 제21135호(2025. 11. 11. 시행) 부칙 제2조에 따라 그날 이후 성립한 죄에 적용한다(LEGALIZE_KR 대조).
 - **퇴직급여법 제43조(법률 제21475호) 시행일**. 부칙이 "공포 후 6개월"이라 2026. 9. 17.로 계산했다. 2005. 12. 1.~2012. 7. 26. 사이 구 제31조 조문도 보지 못했다.

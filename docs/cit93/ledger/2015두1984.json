@@ -275,7 +275,7 @@
    },
    "status": "proved",
    "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f1, SecuritiesSource]\nexact ⟨hf.f2, by simp [hf.f3], Or.inl hf.f4⟩",
+   "proof": "simp only [Source, hf.f1, SecuritiesSource]\nexact ⟨Or.inl hf.f2, by simp [hf.f3], Or.inl hf.f4⟩",
    "note": "합병에 따른 이전은 증권시장을 통한 양도가 아니라고 옮겼다. 양도가액 산정, 무차별원칙, 가산세는 규칙에 없다.",
    "same_case_doctrine": [
     "merger_transfer"

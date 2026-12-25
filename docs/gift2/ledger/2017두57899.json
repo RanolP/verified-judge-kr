@@ -827,7 +827,7 @@
    "unproved_reason": "처분을 다툰 근거는 법 제2조 제4항, 제35조 제2항, 제42조 제1항 제3호다. 제2조 제4항(재구성)과 제42조 제1항 제3호(자본거래, 원심 a79·a81의 제3항 예외)는 부분 증명했다. 제35조 제2항(특수관계 없는 자 사이의 저가·고가 양수도)에 해당하는 Ground가 이 영역 규칙에 없어 NotChargeable w를 말할 수 없다. 처분 근거 목록(w.grounds)도 옮기지 않았다.",
    "partial": {
     "goal": "¬ Holds w .reconstructed ∧ ¬ Holds w .capitalTxn",
-    "proof": "exact ⟨fun h => ha.a1 h.2.1, fun h => h.2.2 ⟨ha.a2, ha.a3⟩⟩"
+    "proof": "exact ⟨fun h => ha.a1 h.2.1, fun h => h.2.2.2 ⟨ha.a2, ha.a3⟩⟩"
    },
    "same_case_doctrine": []
   }

@@ -104,6 +104,11 @@ structure World where
   extAgreedOn : Option Date
   /-- 합의로 연장한 지급기일까지 지급하지 않았는지. `some false`는 합의대로 지급되었다는 것이다. -/
   unpaidAtExtended : Option Bool
+  /-- [평가] 1980. 12. 31. 전 퇴직에서, 합의한 날(`extAgreedOn`)의 합의가 청산 요구를 기준으로 하는 기한을
+  연장하기에 늦지 않았다. 언제까지 합의해야 하는지는 당시 조문에 없다. 날짜로 서는 범위는 `AgreedInTime`에 있다. -/
+  agreedInClaimRegime : Prop
+  /-- [평가] 연장 단서가 없던 시기(1961. 12. 4. 전)의 퇴직에 관한 합의에 단서와 같은 효력을 인정한다. -/
+  extensionBefore1961 : Prop
   -- 처벌불원
   /-- 피해 근로자가 피고인을 처벌하지 말아 달라는 의사를 명시적으로 표시했다(처벌희망 의사를 철회했다). -/
   noPunishWish : Bool
@@ -123,6 +128,9 @@ structure World where
   owed : Prop
   /-- 권리자가 금품 청산을 요구했다(1980. 12. 31. 전 근로기준법 제30조의 요건). -/
   demanded : Prop
+  /-- [평가] 청산 요구를 받고도 당시 기한(1961. 12. 4. 전 7일, 그 뒤 14일) 안에 지급하지 않았다
+  (1980. 12. 31. 전 근로기준법 제30조). -/
+  unpaidAfterDemand : Prop
   /-- [평가] 해고가 효력이 있다(정당한 이유, 서면 통지 등 효력 요건을 갖췄다). -/
   dismissalEffective : Prop
   /-- [평가][법리] 피고인이 사업경영 일반에 관하여 책임을 지는 자로서 사업주로부터 사업경영의 전부 또는 일부를
@@ -210,11 +218,25 @@ def Terminated (w : World) : Prop :=
 
 /-- 지급사유가 발생한 때부터 14일 이내에 지급하지 않았다.
 법원이 그렇게 인정했거나, 법원이 인정한 "그날까지 미지급"의 날이 14일의 말일 이후다. -/
-def NonPayment (w : World) : Prop :=
+def Unpaid14 (w : World) : Prop :=
   w.paidWithin14 = some false ∨
   (match w.unpaidThrough with
    | some u => PeriodEndedBy w u
    | none => False)
+
+/-- 1980. 12. 31. 시행본 전의 퇴직·사망이다. 그때의 근로기준법 제30조는 권리자가 청산을 요구한 때부터 기한을 세었다. -/
+def ClaimRegime (w : World) : Prop := ∃ r, w.endDate = some r ∧ r < 19801231
+
+/-- 당시 법의 기한 안에 지급하지 않았다. 1980. 12. 31. 전 퇴직은 청산 요구가 있고 그 뒤 기한 안에 지급하지
+않은 것이고, 그 밖에는 지급사유 발생일부터 14일이다. 퇴직일이 `none`인 세계는 뒤의 갈래다. -/
+def NonPayment (w : World) : Prop :=
+  (ClaimRegime w ∧ w.demanded ∧ w.unpaidAfterDemand) ∨ (¬ ClaimRegime w ∧ Unpaid14 w)
+
+/-- 1980. 12. 31. 이후의 퇴직은 14일 미지급이면 충족된다. -/
+theorem nonPayment_since1981 (w : World) {r : Date} (hr : w.endDate = some r) (h : 19801231 ≤ r)
+    (hu : Unpaid14 w) : NonPayment w :=
+  Or.inr ⟨fun ⟨r', hr', h'⟩ => by
+    rw [hr] at hr'; cases hr'; exact absurd h' (Nat.not_lt.mpr h), hu⟩
 
 /-! ## 본문 요건 -/
 
@@ -230,13 +252,11 @@ def NonPayment (w : World) : Prop :=
 그런 사유가 없다는 것은 판결문에 문장이 없는 한 전제할 수 없기 때문이다. 따라서 `Offense w`는 유죄의 확정이 아니라
 본문 요건의 충족만 말한다. 법원이 그 사유를 배척한 구절이 있으면 `Offense w ∧ ¬ Exempt w` 등을 증명한다.
 
-마지막 두 항은 시기 조건이다. 퇴직일이 없으면 묻지 않는다.
-* 근로자퇴직급여 보장법 위반은 그 법 시행(법률 제7379호 부칙 제1조, 2005. 12. 1.) 뒤의 퇴직에만 선다.
-* 1980. 12. 31. 시행본 전의 근로기준법 제30조는 권리자가 청산을 요구한 때에만 지급의무를 두었다(`demanded`). -/
+마지막 항은 시기 조건이다. 퇴직일이 없으면 묻지 않는다. 근로자퇴직급여 보장법 위반은 그 법 시행
+(법률 제7379호 부칙 제1조, 2005. 12. 1.) 뒤의 퇴직에만 선다. 청산 요구 요건은 `NonPayment`에 있다. -/
 def Offense (w : World) : Prop :=
   w.worker ∧ Employer w ∧ Terminated w ∧ w.owed ∧ NonPayment w ∧
-  (w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r) ∧
-  (∀ r, w.endDate = some r → r < 19801231 → w.demanded)
+  (w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r)
 
 /-! ## 처벌되지 않는 사유 -/
 
@@ -260,15 +280,20 @@ def NoIntent (w : World) : Prop := w.disputable
 기업이 불황이라는 사유만으로는 안 된다. -/
 def Excused (w : World) : Prop := w.bestEfforts ∧ w.impossible
 
-/-- 기일 연장 합의가 지급사유 발생일부터 14일 이내에 있었다.
+/-- 기일 연장 합의가 기한 안에 있었다.
 [법리] 합의는 지급사유 발생일부터 14일 이내에 해야 한다. 그 뒤의 합의는 죄의 성립에 영향이 없다(97도1091).
-법원이 직접 인정했으면(`extAgreed`) 그에 따르고, 아니면 합의한 날(`extAgreedOn`)이 14일의 말일 이전인지 계산한다. -/
+법원이 직접 인정했으면(`extAgreed`) 그에 따른다. 아니면 1980. 12. 31. 이후의 퇴직은 합의한 날(`extAgreedOn`)이
+14일의 말일 이전인지 계산한다. 그 전의 퇴직은 구 근로기준법 제30조의 기한이 청산 요구일부터 시작한다.
+1961. 12. 4.~1980. 12. 30. 퇴직은 요구가 퇴직보다 이를 수 없으므로, 퇴직일부터 14일 안의 합의는 요구 뒤
+14일의 말일보다 늦지 않아 날짜로 선다. 그 뒤의 합의와 1961. 12. 4. 전(기한 7일) 퇴직은
+`agreedInClaimRegime`을 받는다. -/
 def AgreedInTime (w : World) : Prop :=
   match w.extAgreed with
   | some b => b = true
   | none =>
     match w.extAgreedOn with
-    | some a => WithinPeriod w a
+    | some a => (WithinPeriod w a ∧ (¬ ClaimRegime w ∨ ∀ r, w.endDate = some r → 19611204 ≤ r)) ∨
+      (ClaimRegime w ∧ w.agreedInClaimRegime)
     | none => False
 
 /-- 단서: 당사자 사이의 합의로 기일을 연장했다(근로기준법 제36조 단서, 구 근로기준법 제30조 단서,
@@ -276,9 +301,13 @@ def AgreedInTime (w : World) : Prop :=
 * [법리] 합의는 지급사유 발생일부터 14일 이내에 해야 한다(`AgreedInTime`, 97도1091).
 * [법리] 연장 기간에는 한도가 없다. 3월로 제한한 구 시행령 제12조는 무효다(98도1759).
 * [법리] 연장한 기일까지 지급하지 않으면 죄가 성립한다(2023도188).
-* 단서의 "특별한 사정"은 따로 요건으로 두지 않았다. 98도1759가 합의가 있는 이상 처벌 대상에서 제외된다고 했다. -/
+* 단서의 "특별한 사정"은 따로 요건으로 두지 않았다. 98도1759가 합의가 있는 이상 처벌 대상에서 제외된다고 했다.
+* 단서는 1961. 12. 4.(법률 제791호)에 생겼다. 1953년 법률 제286호 제30조에는 없다. 그 전 퇴직에도 새 단서가
+  미치는지(요구가 그 뒤인 경우, 형법 제1조 제2항)는 제791호 부칙이 정하지 않아 `extensionBefore1961`로 받는다.
+  퇴직일을 모르면 `∀ w` 정리에서 `Extended`가 서지 않는다. -/
 def Extended (w : World) : Prop :=
-  AgreedInTime w ∧ w.unpaidAtExtended = some false
+  AgreedInTime w ∧ w.unpaidAtExtended = some false ∧
+  ((∀ r, w.endDate = some r → 19611204 ≤ r) ∨ w.extensionBefore1961)
 
 /-- 반의사불벌 조항이 적용된다.
 * 근로기준법 제36조 위반: 2005. 7. 1. 시행 법률 제7465호 제112조 제2항 → 2007. 4. 11. 법률 제8372호 제109조 제2항
@@ -330,9 +359,8 @@ def Exempt (w : World) : Prop :=
 
 /-- 요건을 모두 갖추면 본문 요건이 충족된다. -/
 theorem offense_intro (w : World) (hw : w.worker) (he : Employer w) (ht : Terminated w) (ho : w.owed)
-    (hn : NonPayment w) (hr : w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r)
-    (hd : ∀ r, w.endDate = some r → r < 19801231 → w.demanded) : Offense w :=
-  ⟨hw, he, ht, ho, hn, hr, hd⟩
+    (hn : NonPayment w) (hr : w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r) : Offense w :=
+  ⟨hw, he, ht, ho, hn, hr⟩
 
 /-- 근로자가 아니면 본문 요건이 충족되지 않는다. -/
 theorem not_offense_of_not_worker (w : World) (h : ¬ w.worker) : ¬ Offense w :=
@@ -409,6 +437,8 @@ def World.base : World where
   extAgreed := none
   extAgreedOn := none
   unpaidAtExtended := none
+  agreedInClaimRegime := False
+  extensionBefore1961 := False
   noPunishWish := false
   wishToUpper := false
   wishTiming := none
@@ -416,6 +446,7 @@ def World.base : World where
   worker := False
   owed := False
   demanded := False
+  unpaidAfterDemand := False
   dismissalEffective := False
   manages := False
   actsForOwner := False

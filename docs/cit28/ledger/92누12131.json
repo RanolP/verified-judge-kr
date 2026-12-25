@@ -224,7 +224,7 @@
    },
    "status": "proved",
    "goal": "¬ ShareTarget w",
-   "proof": "intro h\nexact h.2.2 ⟨hf.f1, 1989, hf.f2, by omega⟩",
+   "proof": "intro h\nexact h.2.2.1 ⟨hf.f1, 1989, hf.f2, by omega⟩",
    "model": "freeShare := true\nfiscalYear := some 1989",
    "doctrines_used": [
     "bonus_share"

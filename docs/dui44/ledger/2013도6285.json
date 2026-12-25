@@ -213,7 +213,7 @@
    "goal": "¬ Tier w 200",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact fun h => ha.a1 h.2",
+   "proof": "exact fun h => ha.a1 h.2.2",
    "model": "actDate := some 20120708\noperation := some .drove",
    "same_case_doctrine": []
   },

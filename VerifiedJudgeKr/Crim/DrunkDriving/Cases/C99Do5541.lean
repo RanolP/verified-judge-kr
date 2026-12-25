@@ -34,7 +34,10 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : CoveredVehicle w ∧ Driving w := by
-  exact ⟨hf.f1, Or.inl hf.f2⟩
+  refine ⟨?_, Or.inl hf.f2⟩
+  rcases hf.f1 with h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
 
 #assert_no_extra_axioms partial_holding
 

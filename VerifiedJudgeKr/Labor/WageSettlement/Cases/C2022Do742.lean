@@ -47,7 +47,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.worker ∧ Employer w ∧ Terminated w ∧ NonPayment w := by
-  refine ⟨ha.a1, ha.a2, ?_, Or.inl hf.f4⟩
+  refine ⟨ha.a1, ha.a2, ?_, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4)⟩
   simp [Terminated, hf.f2]
 
 #assert_no_extra_axioms partial_holding

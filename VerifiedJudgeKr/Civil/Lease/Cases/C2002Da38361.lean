@@ -52,7 +52,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ Noticed w := by
   refine ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 19971010, by simp [refDate, hf.f6, hf.f7], ?_⟩, 19971010, by simp [refDate, hf.f6, hf.f7], 19971009, by decide, ha.a1⟩
   obtain ⟨x, hx, hle⟩ := hf.f4
-  exact ⟨effective_intro w 19971010 x 19960703 hx hf.f5 (by omega) (by decide), Or.inr (Or.inr (by decide))⟩
+  exact ⟨effective_intro w 19971010 x 19960703 hx hf.f5 (by omega) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f6⟩
 
 #assert_no_extra_axioms holding
 

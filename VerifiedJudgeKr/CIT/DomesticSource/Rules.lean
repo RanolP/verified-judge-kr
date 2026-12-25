@@ -72,7 +72,7 @@ structure World where
   -- 조문 버전
   -- 판결문이 "구 법인세법(… 법률 제n호로 개정되기 전의 것)"이라고 적은 n
   lawBefore : Option Nat
-  -- 지급일·양도일
+  -- 지급일·양도일. 조문 버전을 고를 때만 본다
   payDate : Option Date
   asserted : Category
   -- 외국법인이 국내사업장을 가진다
@@ -101,13 +101,15 @@ structure World where
   contractBreachDamages : Bool  -- 재산권에 관한 계약의 위약·해약으로 받는 손해배상
   relatedHolder : Bool          -- 국외특수관계인이 가진 내국법인 주식
   capitalTx : CapitalTx
+  benefitDate : Option Date     -- 그 자본거래로 이익을 분여받은 날(증자일 등). 지급일과 다르다
   -- 주식 양도
   krShares : Bool               -- 내국법인이 발행한 주식
   transfer : Transfer
+  transferDate : Option Date    -- 주식을 양도한 날. 지급일과 다르다
   marketTrade : Option Bool     -- 증권시장을 통해 양도했다
   holdingPct : Option Nat       -- 양도 연도와 직전 5년의 최대 지분율(%)
   realEstatePct : Option Nat    -- 자산총액 중 부동산 등 비율(%)
-  listed : Option Bool
+  listed : Option Bool          -- 그 주식이 국내 증권시장에 상장되어 있다
   -- 조세조약
   claimed : Option State        -- 적용이 다투어지는 조약의 상대국
   recipientState : Option State -- 지급받은 명의자의 거주지·설립지국
@@ -148,8 +150,8 @@ def World.base : World :=
     swSourceCode := none, swCustomMade := none, swUsageBasedFee := none, swOwnCopiesAsIs := false,
     leasedAndUsed := false,
     workDoneInKR := false, shipsForeignCargo := false, allDomesticProven := false,
-    relatedAsset := .unknown, contractBreachDamages := false, relatedHolder := false, capitalTx := .none,
-    krShares := false, transfer := .none, marketTrade := none, holdingPct := none,
+    relatedAsset := .unknown, contractBreachDamages := false, relatedHolder := false, capitalTx := .none, benefitDate := none,
+    krShares := false, transfer := .none, transferDate := none, marketTrade := none, holdingPct := none,
     realEstatePct := none, listed := none,
     claimed := none, recipientState := none, ownerState := none, usCorporation := false,
     contingentPrice := none, usedInBusiness := false, trademarkSold := false, delayDamages := false,
@@ -229,9 +231,10 @@ def BusinessSource (w : World) : Prop := w.workDoneInKR = true ∨ w.coreService
 def TransportSource (w : World) : Prop := w.shipsForeignCargo = false ∨ w.allDomesticProven = true
 
 /-- §93 10호(구 §55① 10호): 내국법인 발행 주식 양도. 국내사업장 없는 법인의 증권시장 양도로 지분 25% 미만이면
-제외(시행령 §132⑦ 2호). [법리] 합병에 따른 이전도 양도다(2010두7208). -/
+제외(시행령 §132⑦ 2호). [법리] 합병에 따른 이전도 양도다(2010두7208).
+2001. 1. 1.(법률 제6293호, 부칙 §11①: 그 뒤 양도분)부터 국내 증권시장에 상장된 외국법인 주식도 든다(현행 9호 나목). -/
 def SecuritiesSource (w : World) : Prop :=
-  w.krShares = true ∧ w.transfer ≠ .none ∧
+  (w.krShares = true ∨ (w.listed = some true ∧ ∃ d, w.transferDate = some d ∧ 20010101 ≤ d)) ∧ w.transfer ≠ .none ∧
     (w.marketTrade = some false ∨ w.hasKRPE = some true ∨ (∃ p, w.holdingPct = some p ∧ 25 ≤ p))
 
 /-- 부동산주식: 사업연도 개시일 현재 부동산 등 50% 이상, 상장 제외(구 시행령 §132⑩, 2009년부터 법 §93 7호 나목). -/
@@ -250,9 +253,11 @@ def AssetDamagesSource (w : World) : Prop := w.relatedAsset = .domestic
 def BusinessBenefitSource (w : World) : Prop := w.recipientBizInKR
 
 /-- 자본거래로 인한 주식가치 증가(기타소득 자목). [법리] 시행령이 든 자본거래만이고, 제3자 직접배정
-저가발행은 들어 있지 않다(2015두50085). -/
+저가발행은 들어 있지 않았다(2015두50085). 2009. 2. 4. 시행령 제21302호가 §88① 8의2호 거래를 더해,
+그 뒤 이익을 분여받는 분(부칙 §23)부터는 제3자 직접배정 저가발행도 든다. -/
 def CapitalIncreaseSource (w : World) : Prop :=
-  w.relatedHolder = true ∧ (w.capitalTx = .rightsWaiver ∨ w.capitalTx = .highPriceSubscription)
+  w.relatedHolder = true ∧ (w.capitalTx = .rightsWaiver ∨ w.capitalTx = .highPriceSubscription ∨
+    (w.capitalTx = .thirdPartyLowPriceIssue ∧ ∃ d, w.benefitDate = some d ∧ 20090204 ≤ d))
 
 /-- 양도소득이 사용료로 취급되는 것: [법리] 한·미 협약 제14조 제4항 (b)의 조건부 변동대가만(2022두33507 등).
 국내법으로는 권리의 양도도 사용료 호에 든다. -/

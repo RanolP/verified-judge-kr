@@ -595,7 +595,7 @@
    "unproved_reason": "이 대장의 결론(근로기준법 위반 유죄)은 유지되지 않았다. 상고심 2022도742는 소멸시효가 지난 임금·연차수당 부분에 다툴 근거가 있다고 보아 근로기준법 위반의 고의 판단을 잘못이라 하고 근로기준법 부분을 전부 파기환송했다. 피고인은 고의를 다투었는데(s27) 그 배척을 받을 수 없어 목표에 ¬ NoIntent w를 둘 수 없고, Offense w만으로는 다툰 요건이 빠진다. 환송심 판결은 precedent-kr에서 찾지 못했다.",
    "partial": {
     "goal": "w.worker ∧ Employer w ∧ Terminated w ∧ w.owed ∧ NonPayment w",
-    "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f5\nexact ⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4⟩"
+    "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f5\nexact ⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4)⟩"
    },
    "model": "endKind := some .retire\nendDate := some 20180627\npaidWithin14 := some false\nworker := True\nowed := True\nactsForOwner := True",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, NoIntent, Employer]",
@@ -673,7 +673,7 @@
    "goal": "Offense w ∧ ¬ NoIntent w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f5\nexact ⟨⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, Or.inl hf.f4,\n  fun _ r h => by rw [hf.f3] at h; cases h; decide,\n  fun r h hr => by rw [hf.f3] at h; cases h; exact absurd hr (by decide)⟩, ha.a4⟩",
+   "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f5\nexact ⟨⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4),\n  fun _ r h => by rw [hf.f3] at h; cases h; decide⟩, ha.a4⟩",
    "model": "charge := .rba\nendKind := some .retire\nendDate := some 20180627\npaidWithin14 := some false\nworker := True\nowed := True\nactsForOwner := True",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base, NoIntent, Employer]",
    "note": "항소심이 스스로 사실을 인정하고 유죄를 선고한 판결이다. 퇴직(사직)과 퇴직일은 인정사실 s37, 14일 이내 미지급은 이 법원이 다시 쓴 범죄사실 s85에서 옮겼다. 근로자성, 사용자 지위, 지급의무는 s59의 판단을 전제로 받았다. 사용자 지위는 법원이 '사용자'라고만 하고 사업주·사업경영담당자 가운데 어느 것인지 밝히지 않아 Employer w로 받았다(s36의 '피고인을 사업주로 하여 사업자등록이 마쳐져 있다'는 등록 사실이어서 role = some .owner로 옮기지 않았다). 피고인이 고의를 다투었으므로(s27) 목표를 Offense w ∧ ¬ NoIntent w로 두었다. 고의 부분은 법원의 판단(a4)을 받은 것이다. 다툰 내용(근로자인 줄 몰랐다)은 NoIntent의 정의(disputable)보다 좁게 옮길 어휘가 없다. 근로자가 처벌을 원한다는 사실(f5)은 양형의 이유에 있다. ¬ Barred w까지는 증명하지 않았다(상위 수급인에 대한 의사표시가 없다는 구절이 없다). 모델의 actsForOwner는 Employer w를 만족시키는 한 가지 경우일 뿐이다. [독립 검토 2026-12-25] 상고심 2022도742는 근로자성 판단(s10)과 퇴직급여법 위반 부분의 판단(s13, 고의 포함)을 수긍했다. 원심 전부 파기는 상상적 경합 때문이다(s24).",

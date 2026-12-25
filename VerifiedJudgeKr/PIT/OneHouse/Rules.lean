@@ -121,6 +121,14 @@ structure Holding where
   bothAdjusted : Bool := false
   /-- 상속받은 주택이면, 상속개시 당시 상속인과 피상속인이 1세대였다. -/
   decedentSameHousehold : Bool := false
+  /-- 제155조 제8항: 부득이한 사유로 취득한 수도권 밖 주택. -/
+  unavoidableHouse : Bool := false
+  /-- 제155조 제6항 제1호의 지정문화재(국가지정유산 등) 주택. 등록문화재는 `registeredHeritage`다. -/
+  heritage : Bool := false
+  /-- 제155조 제6항 제1호의 등록문화재 주택. -/
+  registeredHeritage : Bool := false
+  /-- 제155조 장기임대주택(거주주택 특례의 다른 주택)이라고 판결문이 인정했다. -/
+  longRental : Bool := false
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
@@ -221,6 +229,10 @@ structure World where
   otherPurpose : Prop
   /-- [평가] 쟁점 토지가 그 주택에 부수되는 토지다(배율 한도 안, 주택과 한 울타리). -/
   appurtenant : Prop
+  /-- [평가] 양도 주택이 제155조의3 상생임대주택의 해당 시점 요건(임대계약·임대기간, 뒤의 판은 양도기한 포함)을 모두 갖췄다. -/
+  coexistLease : Prop
+  /-- 양도 주택의 매매계약·계약금 지급(증빙 확인)이 그 지역의 조정대상지역 공고일 이전이다. -/
+  contractBeforeDesignation : Bool
 
 /-! ## 조문 버전
 
@@ -453,7 +465,17 @@ def MergeOk (w : World) (o : Holding) : Prop :=
 /-- 이 파일이 요건을 옮기지 않은 특례(상속·공동상속·농어촌·귀농주택, 입주권·분양권 특례).
 판결문이 그 자산을 상속·귀농주택이나 입주권·분양권으로 인정한 경우에만 문제된다. 적용 여부는 `specialApplies`(평가)다. -/
 def SpecialOk (w : World) (o : Holding) : Prop :=
-  (o.how = .inherited ∨ o.how = .rural ∨ o.kind = .memberRight ∨ o.kind = .presale) ∧ w.specialApplies o
+  (o.how = .inherited ∨ o.how = .rural ∨ o.kind = .memberRight ∨ o.kind = .presale ∨
+    -- 장기임대주택과 거주주택(영 제23218호 부칙 제2조: 2011. 10. 14. 이후 양도분, 거주주택 2년 거주).
+    -- 상생임대주택은 거주기간 제한이 없다(영 제155조의3 제1항, 제32830호: 2022. 8. 2. 이후 양도분).
+    -- 임대 요건·횟수 제한 등 나머지는 `specialApplies`.
+    (o.longRental = true ∧ On w 23218 20111014 ∧ (Res w 24 ∨ (On w 32830 20220802 ∧ w.coexistLease))) ∨
+    -- 지정문화재 주택: 영 제14860호 판에서 확인(부칙 제8조 제1항: 1996. 1. 1. 이후 양도분). 그 전 판은 확인하지 않았다.
+    (o.heritage = true ∧ On w 14860 19960101) ∨
+    -- 등록문화재 주택: 영 제17825호로 추가(부칙 제4조: 2003. 1. 1. 이후 양도분).
+    (o.registeredHeritage = true ∧ On w 17825 20030101) ∨
+    -- 부득이한 사유의 수도권 밖 주택: 영 제21138호 신설(부칙 제2조: 2008. 11. 28. 이후 양도분). 해소 후 3년 등은 `specialApplies`.
+    (o.unavoidableHouse = true ∧ On w 21138 20081128)) ∧ w.specialApplies o
 
 /-- 양도일 현재 1주택이거나, 특례로 1주택으로 본다.
 조합원입주권 양도에는 "양도일 현재 다른 주택이 없는 경우"(구 제155조 제16항)와
@@ -498,7 +520,13 @@ def ResArea (w : World) : Prop :=
 부칙 제2조 제2항: 2017. 8. 2. 이전 취득, 또는 그날 이전 계약·계약금 지급(당시 무주택 세대)은 종전 규정. -/
 def ResAdj (w : World) : Prop :=
   Off w 28293 20170919 ∨ w.adjustedAtAcq = false ∨ (∃ a, w.acquired = some a ∧ a ≤ 20170802) ∨
-  (∃ c, w.contract = some c ∧ c ≤ 20170802 ∧ w.houselessAtContract = true) ∨ Res w 24
+  (∃ c, w.contract = some c ∧ c ≤ 20170802 ∧ w.houselessAtContract = true) ∨ Res w 24 ∨
+  -- 제154조 제1항 제5호(영 제28293호 부칙 제2조 제1항: 2017. 9. 19. 이후 양도분): 공고 전 계약, 계약금 지급일 무주택
+  (On w 28293 20170919 ∧ w.contractBeforeDesignation = true ∧ w.houselessAtContract = true) ∨
+  -- 제155조의3 (영 제32420호 부칙 제2조 제2항: 2022. 2. 15. 이후 양도분): 1년 거주한 것으로 본다
+  (On w 32420 20220215 ∧ Off w 32830 20220802 ∧ w.coexistLease ∧ Res w 12) ∨
+  -- 영 제32830호(2022. 8. 2.): 거주기간 제한이 없다(부칙 제2조: 2021. 12. 20. 뒤 계약분에도 적용)
+  (On w 32830 20220802 ∧ w.coexistLease)
 
 /-- 제154조 제5항 단서(영 제29523호, 2021. 1. 1.~2022. 5. 9. 양도분)가 문제되지 않거나 평가로 충족된다.
 그 기간에 양도했고 세대가 처분한 다른 주택이 있으면 `recountMet`(평가)에 따른다. -/
@@ -509,7 +537,8 @@ def Recount (w : World) : Prop :=
 * 영 제10120호(1981. 1. 1.): 6월 거주 또는 2년 보유. 영 제11156호(1983. 7. 1.): 1년 거주 또는 3년 보유.
   [법리] 거주는 그 주택을 소유한 동안의 거주다("1개의 주택을 소유하고 취득일 이후 3년 이상 거주한 것임을 요한다",
   95누10150): 보유기간이 거주 요건 기간에 못 미치면 거주 여부를 따질 것 없이 요건을 갖추지 못한다.
-* 영 제12509호(1988. 8. 25.): 3년 거주 또는 5년 보유. 부칙 제3항(시행일부터 6월 안에 양도·등기)은 `transitional`.
+* 영 제12509호(1988. 8. 25.): 3년 거주 또는 5년 보유. 부칙 제3항(시행일부터 6월 이내에 양도·등기)은 `transitional`.
+  초일을 산입하지 않으므로(국세기본법 제4조, 민법 제157조·제160조) 1989. 2. 25.까지다. 전매제한 국민주택의 괄호는 옮기지 않았다.
   [법리] 5년 보유는 양도 당시 세대의 유일한 주택이면 충분하다(93누3011).
 * 영 제14860호(1996. 1. 1.): 3년 보유. 구 제155조 제17항(영 제15969호~영 제18173호 부칙 제24조):
   1999년에 계약하고 계약금을 낸 주택은 1년 보유(2004. 12. 31.까지 양도).
@@ -519,7 +548,7 @@ def PeriodBy (w : World) (e : Date) : Prop :=
   (On w 11156 19830701 ∧ Off w 12509 19880825 ∧ ((Res w 12 ∧ HoldBy w e 1) ∨ HoldBy w e 3)) ∨
   (On w 12509 19880825 ∧ Off w 14860 19960101 ∧
     ((Res w 36 ∧ HoldBy w e 3) ∨ HoldBy w e 5 ∨
-     ((∀ t, w.transfer = some t → t < 19890225) ∧ w.transitional ∧
+     ((∀ t, w.transfer = some t → t ≤ 19890225) ∧ w.transitional ∧
         ((Res w 12 ∧ HoldBy w e 1) ∨ HoldBy w e 3)))) ∨
   (On w 14860 19960101 ∧ Off w 23887 20120629 ∧ ResArea w ∧
     (HoldBy w e 3 ∨
@@ -743,5 +772,24 @@ def World.base : World where
   supportMerge := False
   otherPurpose := False
   appurtenant := True
+  coexistLease := False
+  contractBeforeDesignation := false
+
+/-! ## 경계일 검사: 영 제12509호 부칙 제3항(시행일 1988. 8. 25.부터 6월 이내) -/
+
+/-- 개정 전 요건(1년 거주)만 갖춘 주택을 `t`에 양도한다. -/
+private def transitionalProbe (t : Date) : World :=
+  { World.base with
+    decreeBefore := some 14467, transfer := some t, acquired := some 19870101, resMonths := some 12, transitional := True }
+
+example : PeriodOk (transitionalProbe 19890225) := by
+  refine ⟨19890225, Or.inl ⟨rfl, Or.inl (by simp [transitionalProbe, World.base])⟩, ?_⟩
+  simp [PeriodBy, On, Off, HoldBy, Res, transitionalProbe, World.base, plusYears]
+
+example : ¬ PeriodOk (transitionalProbe 19890226) := by
+  rintro ⟨e, h, hp⟩
+  simp [RefDate, On, Off, transitionalProbe, World.base] at h
+  subst h
+  simp [PeriodBy, On, Off, HoldBy, Res, transitionalProbe, World.base, plusYears] at hp
 
 end VJK.PIT.OneHouse

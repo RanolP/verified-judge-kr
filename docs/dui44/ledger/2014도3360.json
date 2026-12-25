@@ -197,7 +197,7 @@
     "src": "s31",
     "quote": "이러한 원심판결에는 논리와 경험칙을 위반하여 사실을 잘못 인정하거나 음주운전에 있어서 혈중알코올농도의 입증에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
    },
-   "note": "증명한 것은 약한 목표 Tier w 100(0.1% 이상 구간)뿐이다. f3은 대법원이 여러 사정을 종합해 스스로 인정한 운전 당시 농도의 하한이고(World.bac 설명의 하한 꼴), 정리가 더하는 것은 행위일에 0.1% 구간이 시행 중이었다는 점뿐이다. DrunkDriving w는 증명하지 않았다. 차의 종류(승용차)가 공소사실 요지(s8)에만 있고 인정사실 문장(s26)에는 '차량'이라고만 적혀 CoveredVehicle w의 전제가 없다.",
+   "note": "남은 부분 증명은 0.1% 구간이 행위일에 시행 중이었고 인정 농도가 그 하한 이상이라는 것뿐이다. 차의 종류(승용차)는 공소사실 요지(s8)에만 있고 인정사실 문장(s26)에는 \"차량\"이라고만 적혀 있다.",
    "findings": [
     {
      "name": "f1",
@@ -226,12 +226,16 @@
     }
    ],
    "assessments": [],
-   "goal": "Tier w 100",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "refine ⟨Or.inr (Or.inl ⟨rfl, ?_⟩), hf.f3⟩\nsimp [Era2011, byVersion, hf.f1]",
+   "status": "unproved",
    "model": "actDate := some 20120922\noperation := some .drove\nbac := some 100\npenalty := some .art148_2",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "제148조의2의 농도별 형은 자전거에 서지 않으므로 `Tier w t`에는 차가 자전거가 아니라는 사실(w.vehicle)이 필요하다. 인정사실 문장(s26)은 \"차량\"이라고만 하고, 승용차라는 말은 공소사실 요지(s8, 당사자 주장)에만 있다. 전제를 보태지 않고 미증명으로 둔다.",
+   "partial": {
+    "goal": "TierInForce w 100 ∧ ∃ b, w.bac = some b ∧ 100 ≤ b",
+    "proof": "refine ⟨Or.inr (Or.inl ⟨rfl, ?_⟩), hf.f3⟩\nsimp [Era2011, byVersion, hf.f1]"
+   }
   }
  ]
 }

@@ -277,6 +277,8 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 
 #### 재현: lease3 2000다24078-2, 2016다248431
 
+> **표시:** 아래 반대 증명은 fa30bef1 기준이며 그 뒤 규칙 고침으로 지금 Rules에서는 컴파일되지 않는다.
+
 `lease3.lean`:
 
 ```lean
@@ -518,6 +520,8 @@ theorem opp_86Nu486 (w : World) (hf : Cases.C86Nu486.I1.Findings w) : ¬ Deemed 
 
 #### 재현: acq10 (갈래 충돌, 사건 아님)
 
+> **표시:** 아래 반대 증명은 fa30bef1 기준이며 그 뒤 규칙 고침으로 지금 Rules에서는 컴파일되지 않는다.
+
 `acq10.lean`:
 
 ```lean
@@ -568,6 +572,8 @@ theorem actualClash : ActualBaseOk wa ∧ ActualBaseBarred wa := by
 그 밖의 걸림 5건(`DealKind`, `¬ CeilingExceeded`, `¬ FilingGround`)은 요건 하나라 (마).
 
 #### 재현: pit96 92누15352
+
+> **표시:** 아래 반대 증명은 fa30bef1 기준이며 그 뒤 규칙 고침으로 지금 Rules에서는 컴파일되지 않는다.
 
 `pit96.lean`:
 

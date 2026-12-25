@@ -56,6 +56,13 @@ structure World where
   accountingAllows : Prop := False
   /-- [평가] 수익사업을 위한 광고선전비 내지 영업비용이다. -/
   revenueBusinessCost : Prop := False
+  -- 적용 시점
+  /-- 채무를 보증했거나 보증기간을 연장한 날. -/
+  guaranteeDate : Option Date := none
+  /-- 구 법인세법 제14조 제1항(채무보증 구상채권을 대손충당금 대상에서 뺌)을 적용받던 법인이다. -/
+  underOldSection14 : Bool := false
+  /-- 가지급금을 지급한 날. -/
+  advanceDate : Option Date := none
   -- 접대비와 판매부대비용
   /-- 지출의 상대방이 사업에 관련이 있는 자들이다. -/
   toBusinessContacts : Bool := false
@@ -166,8 +173,22 @@ def InRevenueBase (w : World) : Prop := w.securitiesSale = true
 def OutsideRevenueBase (w : World) : Prop := w.indexFutures = true
 
 /-- [법리] 다시 재평가한 무상주는 차입금과다법인 지급이자 손금불산입의 '다른 법인의 주식'이다
-(구 법 제18조의3 제2항 제1호). -/
-def OtherCorpShare (w : World) : Prop := w.bonusShareRevalued = true
+(구 법 제18조의3 제2항 제1호). 이 제도는 1999년부터 조세특례제한법 제135조로 옮겨졌고 법률 제7839호(2005. 12. 31.)로
+삭제되어, 2006. 1. 1. 이후 개시하는 사업연도에는 없다. -/
+def OtherCorpShare (w : World) : Prop :=
+  w.bonusShareRevalued = true ∧ (w.oldLaw = true ∨ ∃ s, w.fyStart = some s ∧ s < 20060101)
+
+/-- 채무보증 구상채권의 대손 배제(법 제34조 제3항 제1호, 현행 제19조의2 제2항 제1호)가 생기기 전이다.
+법률 제5581호 부칙 제6조 제3항: 1999. 1. 1. 이후 보증하거나 기간을 연장하는 분부터, 종전 제14조 제1항을 적용받던
+법인은 1998. 1. 1. 이후 분부터. 시행령이 정한 예외 보증은 담지 않는다(증명하지 못하는 쪽). -/
+def BeforeGuaranteeBan (w : World) : Prop :=
+  w.oldLaw = true ∨ ∃ g, w.guaranteeDate = some g ∧ g < (if w.underOldSection14 then 19980101 else 19990101)
+
+/-- 대손금으로 손금에 넣을 수 없는 업무무관 가지급금(법 제34조 제3항 제2호, 현행 제19조의2 제2항 제2호).
+같은 부칙: 1999. 1. 1. 이후 지급하는 분부터. 지급일도 구법 적용도 확인되지 않으면 배제 대상으로 본다. -/
+def ExcludedAdvance (w : World) : Prop :=
+  w.advanceOutstanding = true ∧ w.related ∧ w.businessUnrelated ∧
+    ¬ (w.oldLaw = true ∨ ∃ d, w.advanceDate = some d ∧ d < 19990101)
 
 /-- 손금불산입되는 '법인세'는 그 법인 자신의 법인세다. 제2차 납세의무로 낸 다른 법인의 법인세는 아니다
 (구 법 제16조 제3호, [법리]). 손금 요건 하나만 말한다. -/
@@ -224,16 +245,16 @@ inductive Deductible (w : World) : Prop
   구 시행령 제25조 제1항은 위임 범위를 벗어나 무효다(구 법 제9조 제3항, 제16조 제5호). -/
   | publicCharge : w.oldLaw = true → w.publicCharge = true → w.paid = some true → Deductible w
   /-- [법리] 대위변제 당시 주채무자와 다른 연대보증인에게 구상할 수 없으면 구상채권은 대손금이다.
-  법 제34조 제3항 제1호(채무보증 구상채권의 대손 배제, 법률 제5581호)가 적용되는
-  1999년 이후의 사건에는 쓰지 않는다(`oldLaw`를 요구한다). -/
-  | guaranteeLoss : w.oldLaw = true → w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
+  법 제34조 제3항 제1호(채무보증 구상채권의 대손 배제, 법률 제5581호)가 적용되는 보증에는 쓰지 않는다
+  (`BeforeGuaranteeBan`). -/
+  | guaranteeLoss : BeforeGuaranteeBan w → w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
       ¬ w.unrelatedGuarantee → Deductible w
   /-- 부도발생일부터 6월 이상 지난 수표·어음상의 채권은 대손금이다(법 제34조 제2항, 시행령 제62조 제1항 제9호;
   구 시행령 제21조 제3호, 구 시행규칙 제9조 제2항 제8호). 저당권을 설정한 경우의 제외는 별도 예외다. 손금으로 계상해야 한다는 시기 요건은 담지 않는다. -/
-  | dishonoredBill : w.billDishonoredSixMonths = true → Deductible w
+  | dishonoredBill : ¬ ExcludedAdvance w → w.billDishonoredSixMonths = true → Deductible w
   /-- 채무자의 사업 폐지로 회수할 수 없는 채권은 대손금이다(구 시행령 제21조 제1호).
   [법리] 그 사업연도에 채권 전부의 회수불능이 객관적으로 확정되어야 한다. -/
-  | closedDebtor : w.writeOff = true → w.debtorClosed = true → w.debtorNoAssets = true →
+  | closedDebtor : ¬ ExcludedAdvance w → w.writeOff = true → w.debtorClosed = true → w.debtorNoAssets = true →
       w.noRecoveryFromSeizure = true → w.fixedThisYear → Deductible w
   /-- [법리] 합리화기준에 따른 보증채무 인수액은 손금이다. 일찍 초과 인수한 금액은 기준의 시기와
   인수예정액에 따라 차례로 넣는다(구 조세감면규제법 제36조 제1항). -/
@@ -256,10 +277,10 @@ inductive Deductible (w : World) : Prop
   /-- [법리] 연불조건의 대가로 준 이자는 매입자의 자금사정 때문에 든 금융비용이어서 그 해의 손금이다. -/
   | deferredInterest : w.deferredPaymentInterest = true → w.paid = some true → Deductible w
   /-- 강제집행·사업폐지로 회수할 수 없는 채권은 대손금이다(구 시행령 제21조 제1호). -/
-  | executionLoss : w.executionFailed = true → w.debtorClosed = true → w.debtorNoAssets = true →
+  | executionLoss : ¬ ExcludedAdvance w → w.executionFailed = true → w.debtorClosed = true → w.debtorNoAssets = true →
       w.fixedThisYear → Deductible w
   /-- [법리] 소멸시효가 완성된 어음채권은 대손금이다(구 시행규칙 제9조 제2항 제2호). 다른 호의 요건을
   겹쳐 갖출 필요는 없다. 시효가 완성된 사업연도의 손금이다. -/
-  | limitationLoss : w.billLimitationExpired = true → w.fixedThisYear → Deductible w
+  | limitationLoss : ¬ ExcludedAdvance w → w.billLimitationExpired = true → w.fixedThisYear → Deductible w
 
 end VJK.CIT.Deduction

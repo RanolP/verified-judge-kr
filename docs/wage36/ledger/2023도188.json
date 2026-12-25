@@ -206,7 +206,7 @@
     "extension_default"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f4\nrefine ⟨?_, ?_, not_extended_of_default w hf.f6⟩\n· simp [Terminated, hf.f2]\n· refine Or.inr ?_\n  simp only [hf.f5, PeriodEndedBy, hf.f3]\n  decide",
+   "proof": "have _ := hf.f1\nhave _ := hf.f4\nrefine ⟨?_, ?_, not_extended_of_default w hf.f6⟩\n· simp [Terminated, hf.f2]\n· refine nonPayment_since1981 w hf.f3 (by decide) (Or.inr ?_)\n  simp only [hf.f5, PeriodEndedBy, hf.f3]\n  decide",
    "model": "charge := .rba\nendKind := some .retire\nendDate := some 20210528\nextAgreedOn := some 20210528\nunpaidThrough := some 20210616\nunpaidAtExtended := some true",
    "note": "법원은 연장 합의가 있어도 연장한 기일까지 지급하지 않으면 죄가 성립한다는 점만 판단하고 파기환송했다. 피고인이 사용자라는 점, 공소외인이 근로자라는 점, 퇴직금 지급의무는 공소사실 요지(s8)와 원심 판단 소개(s12)에만 나와 전제로 옮기지 않았다. 그래서 결론 전체(Offense w)가 아니라 퇴직(Terminated), 14일 이내 미지급(NonPayment: 2021. 6. 16.은 14일의 말일 2021. 6. 11. 뒤), 단서 불해당(¬ Extended w)만 증명했다. 합의는 판결문이 적은 합의일(퇴직일 2021. 5. 28.)로 옮겼다.",
    "same_case_doctrine": [

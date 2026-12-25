@@ -115,11 +115,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "판결문은 법정기간 내 미지급(NonPayment)만 말한다. 근로자성, 피고인의 사용자 지위, 퇴직 사실, 지급의무에 관한 구절이 없어 Offense w를 끌어낼 수 없다. 반의사불벌(¬ Barred w)도 끌어낼 수 없다. s9는 '고소가 없었다거나 처벌을 원하는 의사가 없었다고 하더라도' 소추요건 흠결이 아니라고만 하고, 피해자가 처벌불원 의사를 표시하지 않았다고 인정하는 구절(noPunishWish = false, wishToUpper = false)이 없다.",
-   "partial": {
-    "goal": "NonPayment w",
-    "proof": "exact Or.inl hf.f2"
-   },
+   "unproved_reason": "판결문은 법정기간 내 미지급(NonPayment)만 말한다. 근로자성, 피고인의 사용자 지위, 퇴직 사실, 지급의무에 관한 구절이 없어 Offense w를 끌어낼 수 없다. 반의사불벌(¬ Barred w)도 끌어낼 수 없다. s9는 '고소가 없었다거나 처벌을 원하는 의사가 없었다고 하더라도' 소추요건 흠결이 아니라고만 하고, 피해자가 처벌불원 의사를 표시하지 않았다고 인정하는 구절(noPunishWish = false, wishToUpper = false)이 없다. NonPayment w는 내렸다: 1980. 12. 31. 전 퇴직은 청산 요구 뒤의 기한으로 가르는데(구 근로기준법 제30조), 판결문에 퇴직일이나 퇴직 시기를 말하는 문장이 없다.",
    "model": "paidWithin14 := some false",
    "note": "'법정기간'은 참조조문(구 근로기준법 제36조)의 14일로 읽었다. 제3자의 대위변제가 법정기간 뒤라는 점은 NonPayment가 14일 안의 지급만 보므로 따로 옮길 것이 없다.",
    "same_case_doctrine": []

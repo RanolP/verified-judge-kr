@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금품 청산 의무 위반죄가 성립하고 처벌할 수 있다
 [s9] 원문: "소추요건에 흠결이 있다고 할 수 없다"
 
-**미증명** (no_facts): 판결문은 법정기간 내 미지급(NonPayment)만 말한다. 근로자성, 피고인의 사용자 지위, 퇴직 사실, 지급의무에 관한 구절이 없어 Offense w를 끌어낼 수 없다. 반의사불벌(¬ Barred w)도 끌어낼 수 없다. s9는 '고소가 없었다거나 처벌을 원하는 의사가 없었다고 하더라도' 소추요건 흠결이 아니라고만 하고, 피해자가 처벌불원 의사를 표시하지 않았다고 인정하는 구절(noPunishWish = false, wishToUpper = false)이 없다.
+**미증명** (no_facts): 판결문은 법정기간 내 미지급(NonPayment)만 말한다. 근로자성, 피고인의 사용자 지위, 퇴직 사실, 지급의무에 관한 구절이 없어 Offense w를 끌어낼 수 없다. 반의사불벌(¬ Barred w)도 끌어낼 수 없다. s9는 '고소가 없었다거나 처벌을 원하는 의사가 없었다고 하더라도' 소추요건 흠결이 아니라고만 하고, 피해자가 처벌불원 의사를 표시하지 않았다고 인정하는 구절(noPunishWish = false, wishToUpper = false)이 없다. NonPayment w는 내렸다: 1980. 12. 31. 전 퇴직은 청산 요구 뒤의 기한으로 가르는데(구 근로기준법 제30조), 판결문에 퇴직일이나 퇴직 시기를 말하는 문장이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,12 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.charge = .lsa
   /-- [s8] 원문: "근로자에 대한 임금을 법정기간 내에 지급하지 아니한 이상" -/
   f2 : w.paidWithin14 = some false
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : NonPayment w := by
-  exact Or.inl hf.f2
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

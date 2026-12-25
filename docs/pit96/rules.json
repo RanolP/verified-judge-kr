@@ -51,7 +51,8 @@
   "nonSpeculative",
   "shortTermPurpose",
   "highValueHouse",
-  "nonBusinessLand"
+  "nonBusinessLand",
+  "estimable"
  ],
  "rule_predicates": [
   "Has",
@@ -69,6 +70,7 @@
   "EraB",
   "EraC",
   "EraD",
+  "EstimateOpen",
   "Found",
   "Unclear",
   "OneSideFound",

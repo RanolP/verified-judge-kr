@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금품 청산 의무 위반죄가 성립하고 처벌할 수 있다
 [s10] 원문: "원심의 위 인정과 판단은 정당하다"
 
-**미증명** (no_facts): 본문 요건 가운데 퇴직(Terminated)을 뒷받침하는 구절이 없다. 판결문은 이복례가 영업양도 때 사직서를 내고 퇴직금을 받은 것이 형식적인 퇴직·재입사에 불과해 계속근로관계가 단절되지 않았다고만 하고, 그 뒤 실제로 언제 어떻게 퇴직했는지는 적지 않았다(제30조 기간 내 미지급이라는 서술에서 퇴직을 미루어 짐작할 수 있을 뿐이다). 그래서 Offense w는 증명하지 못하고 사용자, 14일 이내 미지급, 책임조각 불해당만 부분 증명했다.
+**미증명** (no_facts): 본문 요건 가운데 퇴직(Terminated)을 뒷받침하는 구절이 없다. 판결문은 이복례가 영업양도 때 사직서를 내고 퇴직금을 받은 것이 형식적인 퇴직·재입사에 불과해 계속근로관계가 단절되지 않았다고만 하고, 그 뒤 실제로 언제 어떻게 퇴직했는지는 적지 않았다(제30조 기간 내 미지급이라는 서술에서 퇴직을 미루어 짐작할 수 있을 뿐이다). 그래서 Offense w는 증명하지 못하고 사용자, 14일 이내 미지급, 책임조각 불해당만 부분 증명했다. NonPayment w는 내렸다: 1980. 12. 31. 전 퇴직은 청산 요구 뒤의 기한으로 가르는데(구 근로기준법 제30조), 판결문에 퇴직일이나 퇴직 시기를 말하는 문장이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -44,9 +44,9 @@ structure Assessments (w : World) : Prop where
   a3 : ¬ w.impossible
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w ∧ NonPayment w ∧ ¬ Excused w := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w ∧ ¬ Excused w := by
   have _ := hf.f1
-  exact ⟨Or.inl hf.f2, Or.inl hf.f3, not_excused_of_avoidable w ha.a3⟩
+  exact ⟨Or.inl hf.f2, not_excused_of_avoidable w ha.a3⟩
 
 #assert_no_extra_axioms partial_holding
 

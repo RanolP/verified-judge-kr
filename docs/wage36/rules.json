@@ -50,10 +50,15 @@
   "disputable",
   "bestEfforts",
   "impossible",
-  "wishCovers"
+  "wishCovers",
+  "unpaidAfterDemand",
+  "agreedInClaimRegime",
+  "extensionBefore1961"
  ],
  "rule_predicates": [
   "dayNum",
+  "Unpaid14",
+  "ClaimRegime",
   "WithinPeriod",
   "PeriodEndedBy",
   "AccruedOnOrAfter",

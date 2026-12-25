@@ -23,7 +23,7 @@ namespace I1
 [s14] 원문: "원심의 위와 같은 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1993. 8. 20. 소유권이전등기를 경료" -/
   f1 : w.acquired = some 19930820
@@ -33,6 +33,8 @@ structure Findings (w : World) : Prop where
   f3 : w.baseArea = some 27671
   /-- [s13] 원문: "제3항 제2호의 비업무용 부동산에서 제외된다고 보기 어렵고" -/
   f4 : w.ground = .excessLand
+  /-- [s13] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3" -/
+  f5 : w.lawBefore = some 5581
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -41,8 +43,8 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Held w ∧ RealtyBody w := by
   refine ⟨ha.a1, ?_⟩
-  simp [RealtyBody, hf.f4]
-  exact ⟨66116, hf.f2, 27671, hf.f3, by omega⟩
+  simp only [RealtyBody, hf.f4]
+  exact Or.inl ⟨Or.inr ⟨5581, hf.f5, by decide⟩, ⟨66116, 27671, hf.f2, hf.f3, by omega⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +55,11 @@ def model : World :=
     area := some 66116
     baseArea := some 27671
     ground := .excessLand
-    titleValid := True }
+    titleValid := True
+    lawBefore := some 5581 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

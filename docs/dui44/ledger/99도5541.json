@@ -161,7 +161,7 @@
    "unproved_reason": "대법원은 위드마크 계산 결과 운전 당시 0.05%를 상당히 초과한다고 하면서도 공소사실이 \"충분한 증명에 이르렀다고 볼 여지가 있다\"고만 하고, 심리 미진·법리 오해를 이유로 무죄 판단을 파기환송했다. 또 행위일(1999. 6. 27.)과 운전 장소(앞길)는 공소사실의 요지(s8, 당사자 주장)에만 있고 법원이 인정한 사실 문장에는 없다. 적용 벌칙 조문이나 구법 표기도 없어 Std05 w(0.05% 기준 시기)와 PlaceOk w를 끌어낼 수 없다. 운전 당시 농도(bac)도 환송 후 심리에 맡겨진 잠정적 판단이어서 인정사실로 두지 않았다.",
    "partial": {
     "goal": "CoveredVehicle w ∧ Driving w",
-    "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩"
+    "proof": "refine ⟨?_, Or.inl hf.f2⟩\nrcases hf.f1 with h | h\n· exact Or.inl h\n· exact Or.inr (Or.inl h)"
    },
    "model": "vehicle := some .moped\noperation := some .drove",
    "same_case_doctrine": []

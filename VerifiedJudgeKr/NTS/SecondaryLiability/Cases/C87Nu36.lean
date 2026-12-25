@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "원고가 소외 문성종합건설회사로부터 건설업면허만을 양수한데 불과하므로" -/
+  /-- [s21] 원문: "원고가 소외 문성종합건설회사로부터 건설업면허만을 양수한데 불과하므로 위 법조가 정하는 사업양수인으로 볼 수 없다고 판시한 조치" -/
   a1 : ¬ w.comprehensive
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable41 w := by
