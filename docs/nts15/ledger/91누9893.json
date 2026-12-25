@@ -257,7 +257,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "[순환-B] 일반적으로 받아들여졌는지가 다툼이고 그 판단 하나가 결론이다.",
+   "unproved_reason": "[순환-B] 일반적으로 받아들여졌는지가 다툼이고 그 판단 하나가 결론이다. s16은 합병등기일 당시 견해가 변경되었음을 원고들이 자인한다고 적어 시정 쪽 사실이 있으나, 합병계약(s15) 때에도 시정된 뒤였는지는 없어 ¬correctedBefore의 부정으로 세우지 않았다.",
    "model": "practiceGrounds := [.other]",
    "same_case_doctrine": []
   }

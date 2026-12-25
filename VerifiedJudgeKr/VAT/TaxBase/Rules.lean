@@ -150,6 +150,10 @@ structure World where
   /-- [평가] 조세 부담을 부당하게 감소시킬 것으로 인정되는, 시가보다 낮은 대가다(영 제52조 제1항, 2002-01-01 전에는 "현저하게 낮은"; 현행 법 제29조 제4항). -/
   unfairlyLow : Prop
 
+/-- 뒤 개정 때문에 이 규칙이 결론을 모르는 부분. 값이 감춰져 있어 긍정도 부정도 증명되지 않는다(공리가 아니다).
+`amendment`는 그 개정의 공포번호다. 사건의 가정으로 받지 않는다. -/
+opaque Undetermined (amendment : String) (w : World) : Prop
+
 /-! ## 과세표준에 넣는가 (구 법 제13조 제1항·제2항, 영 제48조; 현행 법 제29조) -/
 
 /-- [법리 `passThrough`] 상대방이 낼 공공요금을 대가와 구분해 함께 받아 납부를 대행했을 뿐이다. -/
@@ -239,7 +243,9 @@ def MethodAllowed (w : World) : Prop :=
       w.basis = .suppliedValue ∨ w.basis = .constructionCostOfSupplied ∨
       (w.basis = .receivedValue ∧ 20120202 ≤ w.date ∧ w.noComparable)
   | .landWithBuilding =>
-      w.basis = .apportionByStandardValue ∧ (w.recordedSeparately = some false ∨ w.recordShownFalse)
+      (w.recordedSeparately = some false ∨ w.recordShownFalse) ∧
+      (w.basis = .apportionByStandardValue ∨
+        (w.basis = .appraisal ∧ 19910101 ≤ w.date ∧ Undetermined "13199" w))
   | .relatedLease =>
       w.basis = .suppliedValue ∨
       (w.basis = .appraisal ∧ w.noComparable ∧ w.appraisalUsedLocalFactors = some true ∧

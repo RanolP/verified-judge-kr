@@ -70,6 +70,10 @@ def World.base : World :=
     exportConfirmed := False, orderHarmRecognized := False, coreAbroad := False, quasiAgent := False,
     longNonTax := False, intentShown := False, generallyAccepted := False }
 
+/-- 뒤 개정 때문에 이 규칙이 결론을 모르는 부분. 값이 감춰져 있어 긍정도 부정도 증명되지 않는다(공리가 아니다).
+`amendment`는 그 개정의 공포번호다. 사건의 가정으로 받지 않는다. -/
+opaque Undetermined (amendment : String) (w : World) : Prop
+
 /-! ## 영세율 사유 -/
 
 /-- 구법 제11조 제1항 제1호, 구 시행령 제24조 제1항: 수출. [법리] 99두9247: 임가공을 맡기려고 원자재를 내보내는 것은
@@ -84,7 +88,8 @@ def ExportSupply (w : World) : Prop :=
 def LocalCreditSupply (w : World) : Prop :=
   (w.localCredit = some .byDocument ∨
       (w.localCredit = some .openedAfter ∧ ∃ y, w.supplyYear = some y ∧
-        (y < 1983 ∨ (y < 1986 ∧ w.creditWithinAmendDeadline = some true)))) ∧
+        (y < 1983 ∨ (y < 1986 ∧ w.creditWithinAmendDeadline = some true) ∨
+          (2001 ≤ y ∧ Undetermined "193" w)))) ∧
     ¬ w.orderHarmRecognized
 
 /-- 구법 제11조 제1항 제2호: 국외에서 제공하는 용역. [법리] 2004두7528: 단일한 용역의 중요하고 본질적인 부분이
@@ -107,7 +112,8 @@ def ReceiptByBank (w : World) : Prop :=
 
 /-- 2002. 1. 1.(대통령령 제17460호)부터 열거한 재화·업종만이다. -/
 def ListedOk (w : World) : Prop :=
-  w.listed = some true ∨ (∃ y, w.supplyYear = some y ∧ y < 2002) ∨ (∃ n, w.decreeBefore = some n ∧ n ≤ 17460)
+  (w.listed = some true ∧ (∀ y, w.supplyYear = some y → 2016 ≤ y → Undetermined "26983" w)) ∨
+    (∃ y, w.supplyYear = some y ∧ y < 2002) ∨ (∃ n, w.decreeBefore = some n ∧ n ≤ 17460)
 
 /-- 구 시행령 제26조 제1항 제1호·제1호의2: 국내에서 비거주자·외국법인에게 공급. -/
 def ForeignEarning (w : World) : Prop := RecipientQualifies w ∧ ReceiptByBank w ∧ ListedOk w
@@ -119,7 +125,8 @@ def GovSupply (w : World) : Prop :=
     (w.payment = some .fxBank ∨ (w.decreeBefore = none ∧ ∃ y, w.supplyYear = some y ∧ 1983 ≤ y))
 
 /-- 구 시행령 제26조 제1항 제2호의 직접 도급. [법리] 88누2182: 여기의 수출업자는 내국물품을 직접 반출하는 자다. -/
-def DirectProcessing (w : World) : Prop := w.exporterDirect = some true
+def DirectProcessing (w : World) : Prop :=
+  w.exporterDirect = some true ∧ (∀ y, w.supplyYear = some y → 2001 ≤ y → Undetermined "17041" w)
 
 def ProcessingService (w : World) : Prop := DirectProcessing w ∨ w.processingByCredit = some true
 
