@@ -512,7 +512,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 조세회피 목적이 없었다는 점에 관한 원고들의 증명이 부족하다는 원심 판단을 수긍했을 뿐이고(s21, s22), 조세회피 목적이 있었다고 적극적으로 판단한 구절은 없다. 규칙은 추정(제41조의2 제2항)과 증명책임을 명제로 옮기지 않았으므로 ¬ NoAvoidance w를 끌어낼 수 없다. (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)",
+   "unproved_reason": "법원은 조세회피 목적이 없었다는 점에 관한 원고들의 증명이 부족하다는 원심 판단을 수긍했다(s21, s22). 지금 규칙(NoAvoidance)은 증명 부족 판단을 w.avoidance로 받는다. 이 쟁점에는 아직 그 전제를 옮기지 않았다. 옮기면 ¬ NoAvoidance w는 규칙에서 나온다. 지금은 w.avoidance를 가정한 부분 증명만 있다.",
    "partial": {
     "goal": "w.avoidance → ¬ NoAvoidance w",
     "proof": "intro h\nexact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) h"

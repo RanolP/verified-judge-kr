@@ -160,7 +160,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 조세회피 목적이 아닌 다른 이유가 '인정되지 않는'다고만 했고(증명책임) 목적이 있었다고 적극적으로 판단하지 않았다. 규칙은 추정·증명책임을 명제로 옮기지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. Deemed w도 안 된다: 주주명부 명의개서를 인정한 구절이 없다. (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)",
+   "unproved_reason": "법원은 조세회피 목적이 아닌 다른 이유가 '인정되지 않는'다고 했다(증명책임). 지금 규칙(NoAvoidance)은 증명 부족 판단을 w.avoidance로 받는다. 이 쟁점에는 아직 그 전제를 옮기지 않았다. 옮기면 ¬ NoAvoidance w는 규칙에서 나온다. Deemed w는 나오지 않는다: 주주명부 명의개서를 인정한 구절이 없다.",
    "partial": {
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"

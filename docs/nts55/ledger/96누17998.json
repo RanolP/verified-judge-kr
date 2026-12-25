@@ -129,7 +129,7 @@
    "model": "dispDate := some 19951205\npriorMerits := true\nsuitFiled := some 19921106\nsuitAmended := some 19960122\ncommonGround := True",
    "same_case_doctrine": [],
    "unproved_kind": "rule_gap",
-   "unproved_reason": "위법사유가 공통되고 당초 처분에 전심절차를 거쳤으면 정기과세처분에는 별도 전심절차가 필요 없다는 법리(s7)가 규칙에 없다. s7은 조건부 일반 법리 문장이라 판단 전제로 받지 않고, 이 사건에 대한 적용(s8 '별도의 전심절차를 거치지 아니하고 그 취소를 구할 수 있다')은 결론 문장이다.",
+   "unproved_reason": "위법사유가 공통되고 당초 처분에 전심절차를 거쳤으면 별도 전심절차가 필요 없다는 법리(s7)는 규칙의 Excused.superseding이다. 빠진 것은 그 요건인 supersedes(전심을 거친 당초 처분의 증액경정처분이거나 소송 계속 중 변경한 처분)다. 정기과세처분이 그에 해당한다고 말하는 구절이 없고 s7은 예정과세처분과 정기과세처분을 각기 독립한 처분이라고 한다. Excused.general에 필요한 opportunity·harsh는 s7의 조건부 일반 법리에만 있어 판단 전제로 받지 않았다. 이 사건에 대한 적용(s8 '별도의 전심절차를 거치지 아니하고 그 취소를 구할 수 있다')은 결론 문장이다.",
    "note": "다투는 처분은 주위적 청구의 정기과세처분이다. f3·a1은 s8의 인정과 판단이다."
   }
  ]

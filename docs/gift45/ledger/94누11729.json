@@ -225,7 +225,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "원심에서 원고 앞 등기일 1991. 11. 14.을 가져와 본문 요건(Deemed w)까지 부분 증명했다. 이 사건의 다툼은 조세회피 목적(단서)이고 대법원은 목적이 없었음을 인정할 증거가 없다는 원심 조치를 수긍했다(s12). 목적의 추정과 증명책임을 옮긴 규칙이 없어 ¬ NoAvoidance w를 끌어낼 수 없다. Deemed w는 다툼에 관한 판단 없이 성립하므로 증명으로 세지 않았다. 원심 a13은 투기거래에 따른 조세회피 목적이라고 적극 판단했지만 대법원은 증거 없음을 이유로 수긍했으므로 w.avoidance를 전제로 받지 않았다.",
+   "unproved_reason": "원심에서 원고 앞 등기일 1991. 11. 14.을 가져와 본문 요건(Deemed w)까지 부분 증명했다. 이 사건의 다툼은 조세회피 목적(단서)이고 대법원은 목적이 없었음을 인정할 증거가 없다는 원심 조치를 수긍했다(s12). 지금 규칙(NoAvoidance)은 증명 부족 판단을 w.avoidance로 받는다. 이 쟁점에는 아직 그 전제를 옮기지 않았다. 옮기면 ¬ NoAvoidance w는 규칙에서 나온다. Deemed w는 다툼에 관한 판단 없이 성립하므로 증명으로 세지 않았다.",
    "partial": {
     "goal": "NameLent w",
     "proof": "refine ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1, hf.f4]\n· simp [Target, Lacks, hf.f2, hf.f1, hf.f4]\n· simp [Recorded, hf.f3]"

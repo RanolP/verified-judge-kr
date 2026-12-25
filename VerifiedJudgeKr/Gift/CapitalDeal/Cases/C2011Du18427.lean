@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
-  exact absurd (h.mergerThreshold hf.f1 hf.f2 _ hf.f4 (by decide) _ hf.f3) (by decide)
+  exact absurd (h.mergerThreshold hf.f1 hf.f2 _ hf.f4 _ hf.f3) (by decide)
 
 #assert_no_extra_axioms holding
 
