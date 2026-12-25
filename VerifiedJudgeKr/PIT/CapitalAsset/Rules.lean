@@ -73,6 +73,8 @@ structure World where
   acquiredPermille : Option Nat := none
   -- 주주 1인·기타주주의 시가총액(원).
   marketCap : Option Won := none
+  -- 발행법인의 2013. 7. 1.이 속하는 사업연도의 종료일.
+  yearEnd2013 : Option Date := none
   offMarket : Option Bool := none
   -- 양도일이 정확히 없고 "d 전에 양도"/"d 이후에 양도"만 있을 때.
   transferredBefore : Option Date := none
@@ -96,6 +98,9 @@ structure World where
   sameAsShare : Prop := False
   -- 부동산매매업(사업)에 해당한다.
   realEstateBusiness : Prop := False
+  -- 미정: 옮기지 않았거나 어느 것인지 모르는 대주주 기준을 채운다(`UnwrittenStandard`). 어느 쪽 결론도
+  -- 내지 않으려고 둔 자리라 판결의 전제(`Findings`, `Assessments`)에 쓰지 않는다.
+  majorByUnwrittenStandard : Prop := False
   -- 판결이 다툰 시행령 조항이 유효하다.
   decreeValid : Prop := False
 
@@ -162,9 +167,29 @@ def ShareItem (w : World) : Prop :=
 def LawOf2001To2010 (w : World) : Prop :=
   ∃ m, w.lawBefore = some m ∧ 6292 < m ∧ m ≤ 10408
 
+/-- 지분 2%·4%, 시가총액 50억·40억 원(코스피·코스닥)이 적용되는 것이 분명한 양도일.
+대통령령 제24356호(2013. 2. 15.) 부칙 제1조: "제157조제4항제1호 및 제2호(대주주 범위를 확대하는 부분으로
+한정한다)의 개정규정은 2013년 7월 1일부터 시행하며". 부칙 제22조②: "제157조제4항제1호 및 제2호의
+개정규정(주식양도차익 과세대상인 대주주 범위를 확대하는 부분만 해당한다)은 2013년 7월 1일이 속하는
+사업연도 종료일 후 양도하는 분부터 적용한다." 그 사업연도는 늦어도 2014. 6. 30.에 끝난다(사업연도는
+1년을 넘지 못한다).
+끝: 대통령령 제26982호(2016. 2. 17.)가 기준을 다시 낮췄다. 부칙 제1조 단서로 상장법인 부분은
+2016. 4. 1. 시행이고, 부칙 제23조는 "이 영 시행 전에 주식등을 양도한 경우" 종전 규정이다. -/
+def NewMajorPeriod (w : World) : Prop :=
+  ∃ d, w.transferDate = some d ∧ d < 20160401 ∧
+    (20140701 ≤ d ∨ ∃ e, w.yearEnd2013 = some e ∧ 20130701 ≤ e ∧ e < d)
+
+/-- 규칙이 어느 기준인지 정하지 않는 양도: 2016. 4. 1. 이후(그 뒤의 개정은 옮기지 않았다), 사업연도를
+모르는 2013. 7. 1.~2014. 6. 30., 양도일을 몰라 2013. 7. 1. 전인지 알 수 없는 경우. -/
+def UnwrittenStandard (w : World) : Prop :=
+  (∃ d, w.transferDate = some d ∧
+    (20160401 ≤ d ∨ (20130701 ≤ d ∧ d < 20140701 ∧ w.yearEnd2013 = none))) ∨
+  (w.transferDate = none ∧ ¬ LawOf2001To2010 w ∧
+    ¬ ∃ d, w.transferredBefore = some d ∧ d ≤ 20130701)
+
 /-- 대주주 판정의 지분율 기준(천분율). 시행령 제157조④ 1호: 2000. 1. 1.(대통령령 제16664호)부터 3%,
 2005. 8. 5.(제18988호, 부칙 ②: 시행 후 양도분)부터 코스닥·벤처기업은 5%. 2013. 7. 1.이 속하는 사업연도
-뒤 양도분은 2%·4%(제24356호 부칙 ②)라 2013. 6. 30.까지만 옮긴다. [법리 2012두7400] 부칙 적용례.
+뒤 양도분의 2%·4%는 여기가 아니라 `MajorShareholder`에 있다(`NewMajorPeriod`). [법리 2012두7400] 부칙 적용례.
 2000년 전(1999년 5% 소유·1% 양도)과 벤처기업 갈래는 옮기지 않았다. -/
 def Threshold (w : World) (t : Nat) : Prop :=
   (t = 30 ∧ LawOf2001To2010 w ∧ ∃ d, w.transferredBefore = some d ∧ d ≤ 20050805) ∨
@@ -175,13 +200,23 @@ def Threshold (w : World) (t : Nat) : Prop :=
      ∃ d, w.transferredFrom = some d ∧ 20050805 ≤ d)
 
 /-- 대주주: 직전 사업연도 말 지분율, 또는 그 뒤 취득으로 이른 지분율이 기준 이상([법리 2012두7400]:
-한번 이르면 그 사업연도 말까지), 또는 시가총액 100억 원 이상(시행령 제157조④ 2호, 2000. 1. 1.부터).
-100억 원 이상은 그 뒤 기준이 낮아져도(코스닥 50억 원, 제18988호; 50억·40억 원, 제24356호) 대주주인
-충분조건이다. 낮아진 기준은 옮기지 않았으므로 `¬ MajorShareholder`는 결론에 쓰지 않는다. -/
+한번 이르면 그 사업연도 말까지), 또는 시가총액이 기준 이상(시행령 제157조④ 2호, 2000. 1. 1.부터 100억 원,
+`NewMajorPeriod`에는 50억·40억 원).
+옛 기준(3%·5%, 100억 원)은 새 기준보다 높으므로 2013. 7. 1.~2016. 3. 31.에는 사업연도와 관계없이
+대주주인 충분조건이다. `UnwrittenStandard`인 양도는 `¬ MajorShareholder`가 서지 않는다.
+2005. 8. 5.~2013년의 코스닥 50억 원(제18988호)과 벤처기업 갈래는 옮기지 않았다. -/
 def MajorShareholder (w : World) : Prop :=
   (∃ t p, Threshold w t ∧ (w.priorPermille = some p ∨ w.acquiredPermille = some p) ∧ t ≤ p) ∨
   (∃ c, w.marketCap = some c ∧ 10000000000 ≤ c ∧
-    ((∃ d, w.transferDate = some d ∧ 20000101 ≤ d ∧ d ≤ 20130630) ∨ LawOf2001To2010 w))
+    ((∃ d, w.transferDate = some d ∧ 20000101 ≤ d ∧ d < 20160401) ∨ LawOf2001To2010 w)) ∨
+  (∃ p, NewMajorPeriod w ∧ (w.priorPermille = some p ∨ w.acquiredPermille = some p) ∧
+    ((w.listing = some .exchange ∧ 20 ≤ p) ∨ (w.listing = some .kosdaq ∧ 40 ≤ p))) ∨
+  (∃ c, w.marketCap = some c ∧ NewMajorPeriod w ∧
+    ((w.listing = some .exchange ∧ 5000000000 ≤ c) ∨ (w.listing = some .kosdaq ∧ 4000000000 ≤ c))) ∨
+  (∃ d p, w.transferDate = some d ∧ 20130701 ≤ d ∧ d < 20160401 ∧
+    (w.priorPermille = some p ∨ w.acquiredPermille = some p) ∧
+    ((w.listing = some .exchange ∧ 30 ≤ p) ∨ (w.listing = some .kosdaq ∧ 50 ≤ p))) ∨
+  (UnwrittenStandard w ∧ w.majorByUnwrittenStandard)
 
 /-- [법리 2007두11092] 기준일(1999. 12. 31.)에 주식대차로 차주에게 이전되어 있던 주식은 대주의 소유
 주식에 넣지 않는다. 이 술어는 "넣는다"이다. -/

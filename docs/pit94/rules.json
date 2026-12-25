@@ -48,6 +48,8 @@
   "ShareItem",
   "LawOf2001To2010",
   "Threshold",
+  "NewMajorPeriod",
+  "UnwrittenStandard",
   "MajorShareholder",
   "LentSharesCounted",
   "ListedShareCharge",
@@ -219,6 +221,20 @@
    "시행일자": "2013-02-15",
    "article": "제157조",
    "sha256": "34bc01e89748f53ca3279a572037e84d7b5c3b03ff9878e05fc6d76b89fb85ff"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "24356",
+   "시행일자": "2013-02-15",
+   "article": "부칙 제1조, 제22조②",
+   "note": "확대 부분은 2013-07-01 시행. 2013년 7월 1일이 속하는 사업연도 종료일 후 양도하는 분부터"
+  },
+  {
+   "path": "kr/소득세법/시행령.md",
+   "공포번호": "26982",
+   "시행일자": "2016-02-17",
+   "article": "부칙 제1조 단서, 제23조",
+   "note": "상장법인 대주주 기준 인하는 2016-04-01 시행, 시행 전 양도는 종전 규정. 인하 후 기준은 옮기지 않음"
   },
   {
    "path": "kr/소득세법/시행령.md",
