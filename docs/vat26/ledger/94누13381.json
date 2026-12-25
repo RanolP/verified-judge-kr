@@ -155,12 +155,20 @@
      "quote": "국방부로부터 공급받은 배추, 무우, 고추가루, 마늘, 젓갈류등에 생강, 천일염, 제제염, 설탕, 화학조미료등을 첨가하여 만든 김치를 국방부에 납품하고"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "prop": "w.suppliesMain = false",
+     "src": "s11",
+     "quote": "그 용역이 이 사건과 같이 별도로 공급되는 때에는",
+     "note": "원심은 가공용역이 면세재화인 김치의 공급에 포함된다고 했다(s8). 대법원은 주된 재화에 포함되는 경우가 아니라고 판단했다."
+    }
+   ],
    "doctrines_used": [],
-   "model": "activity := .materialsProcessing",
+   "model": "activity := .materialsProcessing\nsuppliesMain := false",
    "status": "proved",
-   "goal": "¬ FoodExempt w",
-   "proof": "simp [FoodExempt, hf.f1]",
+   "goal": "¬ FoodExempt w ∧ ¬ Incidental w",
+   "proof": "simp [FoodExempt, Incidental, hf.f1, ha.a1]",
    "note": "식료품 면세는 재화의 공급이다. 주요 자재를 국방부가 댄 가공은 용역이다(시행령 제18조 제2항). s11: 가공용역을 면세로 하는 규정이 없다.",
    "same_case_doctrine": []
   }

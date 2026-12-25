@@ -28,18 +28,24 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "국방부로부터 공급받은 배추, 무우, 고추가루, 마늘, 젓갈류등에 생강, 천일염, 제제염, 설탕, 화학조미료등을 첨가하여 만든 김치를 국방부에 납품하고" -/
   f1 : w.activity = .materialsProcessing
 
-theorem holding (w : World) (hf : Findings w) : ¬ FoodExempt w := by
-  simp [FoodExempt, hf.f1]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "그 용역이 이 사건과 같이 별도로 공급되는 때에는" -/
+  a1 : w.suppliesMain = false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FoodExempt w ∧ ¬ Incidental w := by
+  simp [FoodExempt, Incidental, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    activity := .materialsProcessing }
+    activity := .materialsProcessing
+    suppliesMain := false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

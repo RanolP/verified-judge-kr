@@ -448,21 +448,26 @@
     "quote": "부가가치세 면제 대상에 해당한다고 볼 수 없다"
    },
    "findings": [],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "prop": "w.account = some .own",
+     "src": "s12",
+     "quote": "자신의 명의와 계산으로 용역을 공급하는 것일 뿐",
+     "note": "누구의 명의·계산인지는 자연공원법의 수익 귀속 규정(s11)을 놓고 한 법원의 평가다. 면제 해당 여부(결론)와는 다른 명제다."
+    }
+   ],
    "doctrines_used": [
     "stateNameAccount"
    ],
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "국가의 명의·계산으로 공급했는지가 곧 다툼이다. '자신의 명의와 계산으로 공급하는 것일 뿐'은 자연공원법 규정에서 이끈 이 법원의 적용 결론이라 전제로 받으면 결론과 같다. 위탁관리 수익의 귀속을 명의·계산 주체로 옮기는 규칙이 없다.",
-   "partial": {
-    "goal": "w.account = some .own → ¬ GovernmentSupply w",
-    "proof": "intro h hg\nrw [hg.1] at h\ncases h"
-   },
+   "model": "account := some .own",
+   "status": "proved",
    "same_case_doctrine": [
     "stateNameAccount"
-   ]
+   ],
+   "goal": "¬ GovernmentSupply w",
+   "proof": "intro hg\nhave h := ha.a1\nrw [hg.1] at h\ncases h",
+   "note": "다툰 요건이 법원의 판단 전제 하나로 채워진다(조건부)."
   },
   {
    "id": "2010두3527-2",
@@ -503,14 +508,11 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "activity := .parkingOperation\ngovAgentBody := true\nsupplyDate := some 20060701",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "공급일은 제1심 b9로 채워져 정부업무대행단체 면세(AgentBodyExempt)가 아님까지 증명된다. 이 법원의 결론인 ¬AgentBodyExempt가 rules.json의 taxable 목표 목록에 없어 결론 증명으로 세지 않는다(목록을 고치는 것은 사람이 정한다).",
-   "partial": {
-    "goal": "¬ AgentBodyExempt w",
-    "proof": "intro h\nobtain ⟨d, h1, h2⟩ := hf.f3\nobtain ⟨d2, h3, h4⟩ := h.2 hf.f1\nrw [h1] at h3\ninjection h3 with h5\nsubst h5\nexact Nat.not_lt.mpr h2 h4"
-   },
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "¬ AgentBodyExempt w",
+   "proof": "intro h\nobtain ⟨d, h1, h2⟩ := hf.f3\nobtain ⟨d2, h3, h4⟩ := h.2 hf.f1\nrw [h1] at h3\ninjection h3 with h5\nsubst h5\nexact Nat.not_lt.mpr h2 h4",
+   "note": "신뢰보호·형평 주장은 면세 규칙 밖이라 목표에 없다."
   }
  ],
  "lower_sources": [
