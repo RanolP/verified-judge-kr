@@ -261,3 +261,51 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 못 한 갈래(없음): —
 
 걸린 목표 없음. 대조군 4/19로 탐색이 약하다. `Exempt`는 `¬ Excluded`를 요구한다(읽음).
+
+### pit_onehouse
+
+규칙 정의·생성자 43개 중 증명에 쓰여 시험 대상이 된 것 42개, 못 한 것 1개. 쟁점 121개(법원 결론 없음 11) 중 반대 목표를 시도한 쟁점 110개, 시도한 목표 872개, 걸린 목표 10개, 대조군 20/68, 시간 초과 14.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Luxury`
+
+`TempOk`는 알려진 오류로 두고 손 시험에서 뺐다(2007구단8082, 94구20398은 TempOk·그 기간 규칙 사건이라 시험하지 않음. 자동 탐색은 TempOk를 막지 않았으나 걸린 것 중 TempOk에 기댄 결론은 없다).
+걸림 10건은 (마): `PeriodOk`, `HighPrice`, `WholeHouse`는 요건 하나다.
+손 시험: **2007누12851에서 `¬ OneHouse w`가 증명되지만 (마)**. 이 판결은 상고심 2007두26544에서 파기됐고(원문 확인: 원심 표시 서울고법 2007누12851) 규칙은 상고심 법리를 따른다. 대장에는 `rule_conflict`로 이미 적혀 있다. 2014구단55505(`rule_conflict`)의 `OneHouse w`는 자동 탐색에서 안 나왔다(전제가 다른 세대원 자산의 부재를 말하지 않는다).
+
+#### 재현: pit_onehouse 2007누12851 (마)
+
+`oh.lean`:
+
+```lean
+import VerifiedJudgeKr.PIT.OneHouse.Cases.C2007Nu12851
+open VJK.PIT.OneHouse
+
+/- 2007누12851(원심급). 이 판결의 결론: 비과세(exempt). 대장 전제에서 ¬ OneHouse w 가 나온다. -/
+theorem opp_2007Nu12851 (w : World) (hf : Cases.C2007Nu12851.I2.Findings w) : ¬ OneHouse w := by
+  intro h
+  have c3 : Counts w { owner := .spouse, how := .atMarriage, acquired := some 20000915, disposed := some 20030306 } := by
+    refine ⟨Or.inr (Or.inl rfl), trivial, ?_⟩
+    intro t ht
+    rw [hf.f5] at ht; cases ht
+    simp [Holding.heldAt]
+  have c4 : Counts w { owner := .spouse, how := .atMarriage, acquired := some 20011227 } := by
+    refine ⟨Or.inr (Or.inl rfl), trivial, ?_⟩
+    intro t ht
+    rw [hf.f5] at ht; cases ht
+    simp [Holding.heldAt]
+  rcases h.2.1 with a | ⟨o, ⟨_, _, uniq⟩, _⟩
+  · exact a _ hf.f10 c3
+  · have e3 := uniq _ hf.f10 c3
+    have e4 := uniq _ hf.f11 c4
+    have := e3.trans e4.symm
+    simp at this
+
+#print axioms opp_2007Nu12851
+```
+
+명령 `lake env lean oh.lean` 의 출력 원문:
+
+```
+'opp_2007Nu12851' depends on axioms: [propext]
+```
+
