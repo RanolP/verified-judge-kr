@@ -173,23 +173,44 @@
 
 ## 실행과 출력
 
-각 시험은 `source .../cache/vjk/env.sh; export LEAN_NUM_THREADS=2; lake env lean <파일>`. 모두 exit=0.
+시험 코드는 아래 "시험 코드"의 네 블록이다. 저장소 루트에서 다음처럼 뽑아 실행한다(R1, R4, R6은 (가)의 갈래 겹침 시험).
+
+```
+$ source "$HOME/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export LEAN_NUM_THREADS=2
+$ D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")
+$ python3 -I -c 'import re,sys; s=open("docs/independent_review_cit93_gift38_pit39.md").read(); [open(sys.argv[1]+"/"+n+".lean","w").write(c) for n,c in re.findall(r"### (\w+)\.lean\n\n```lean\n(.*?)```",s,re.S)]' "$D"
+$ for n in R1 R4 R6 N; do lake env lean $D/$n.lean; echo "$n exit=$?"; done
+```
+
+출력(2026-12-25 10:25 KST 재실행):
 
 ```
 'VJK.CIT.DomesticSource.src_yes' depends on axioms: [propext]
 'VJK.CIT.DomesticSource.cross' depends on axioms: [propext]
 'VJK.CIT.DomesticSource.earlier' depends on axioms: [propext]
+R1 exit=0
 'VJK.Gift.CapitalDeal.weak_excluded' does not depend on any axioms
 'VJK.Gift.CapitalDeal.lawful_needs' does not depend on any axioms
 'VJK.Gift.CapitalDeal.neg_any_basis' does not depend on any axioms
+R4 exit=0
 'VJK.PIT.TimingTransfer.no_both' depends on axioms: [propext]
 'VJK.PIT.TimingTransfer.both_if_service' does not depend on any axioms
 'VJK.PIT.TimingTransfer.both_if_uncollectible' does not depend on any axioms
+R6 exit=0
 'VJK.Gift.CapitalDeal.no_decree_is_lawful' depends on axioms: [propext, Quot.sound]
 'VJK.CIT.AssetCost.reval_any' depends on axioms: [propext]
+N exit=0
 ```
 
-다섯 영역의 `Cases/*.lean` 238개를 파일별로 컴파일(동시 2개): `OK=238 FAIL=0`. `Rules.lean` 5개 exit=0. import만 있는 `Cases.lean` 색인 5개는 사건 olean을 만들지 않아 확인하지 않았다(첫 오류가 olean 없음).
+다섯 영역 전체 컴파일(파일별, 동시 2개):
+
+```
+$ A=VerifiedJudgeKr/{CIT/DomesticSource,Gift/CapitalDeal,PIT/TimingTransfer,PIT/Withholding,CIT/AssetCost}
+$ eval "ls $A/Cases/*.lean $A/Rules.lean" | xargs -P2 -I{} sh -c 'lake env lean "$1" >/dev/null 2>&1 && echo OK || echo "FAIL $1"' _ {} | sort | uniq -c
+ 243 OK
+```
+
+사건 파일 238개와 `Rules.lean` 5개다. import만 있는 `Cases.lean` 색인 5개는 사건 olean을 만들지 않아 확인하지 않았다(첫 오류가 olean 없음).
 
 ## 시험 코드
 
