@@ -166,7 +166,7 @@
     {
      "name": "f1",
      "src": "s21",
-     "quote": "에 대한 부가가치세액인 128,729,418원",
+     "quote": "실물거래가 있다고 본 위 201,280,454원을 공제한 나머지 1,287,294,183원뿐만 아니라 이에 대한 부가가치세액인 128,729,418원",
      "prop": "w.booking = some .fakeInputVat"
     }
    ],
@@ -178,7 +178,7 @@
    "status": "proved",
    "proof": "simp [Outflowed, hf.f1]",
    "model": "booking := some .fakeInputVat",
-   "note": "처분 종류(상여)는 판결이 적지 않아 Chargeable이 아니라 사외유출까지만 증명한다. 특별사정은 다투어지지 않았다.",
+   "note": "처분 종류(상여)는 판결이 적지 않아 Chargeable이 아니라 사외유출까지만 증명한다. 특별사정은 다투어지지 않았다. (전제 대조) f1 인용을 가공분의 부가가치세임이 드러나게 넓혔다.",
    "same_case_doctrine": [
     "fake_input_vat"
    ]
