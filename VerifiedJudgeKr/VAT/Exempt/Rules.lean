@@ -458,10 +458,10 @@ def MedicalAct (w : World) : Prop := w.treatsOrPrevents ∨ w.hazardousWithoutEx
 def QualifiedSupplier (w : World) : Prop := w.medicalSupplier = some true ∧ w.unqualifiedOpener = false
 
 /-- 시행령 제29조 제1호(의료행위)·제2호(안마사 등). -/
-/- 미용 목적 성형수술은 대통령령 제22578호(부칙 제1조 단서·제4조: 2011. 7. 1.부터)로 빠졌다. -/
+/- 미용 목적 성형수술은 대통령령 제22578호(부칙 제1조 단서·제4조: 2011. 7. 1. 이후 제공이 개시되는 분부터)로 빠졌다. -/
 def MedicalExempt (w : World) : Prop :=
   QualifiedSupplier w ∧ (MedicalAct w ∨ w.activity = .massage) ∧
-    (w.activity = .cosmeticSurgery → SuppliedBefore w 20110701)
+    (w.activity = .cosmeticSurgery → ServiceStartedBefore w 20110701)
 
 /-- 시행령 제29조의 장의업자가 제공하는 장의용역. -/
 def FuneralExempt (w : World) : Prop := w.activity = .funeral
