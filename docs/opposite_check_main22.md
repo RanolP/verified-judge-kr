@@ -253,3 +253,11 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `HouseVer.v00`, `HouseVer.v04`, `HouseVer.v05`, `HouseVer.v08`, `HouseVer.v12`, `HouseVer.v21`, `HouseVer.v75`, `HouseVer.v77`, `HouseVer.v95`, `OtherVenue.bath`, `OtherVenue.gamblingOld`, `OtherVenue.listed99`, `OtherVenue.ruleOther`, `OtherVenue.steam99`, `Over`, `ShipThreshold`, `inForce`
 
 걸린 목표 없음. `Heavy`는 `Excepted`를 빼지 않는다(읽기만).
+
+### farm69
+
+규칙 정의·생성자 28개 중 증명에 쓰여 시험 대상이 된 것 28개, 못 한 것 0개. 쟁점 34개(법원 결론 없음 2) 중 반대 목표를 시도한 쟁점 32개, 시도한 목표 95개, 걸린 목표 0개, 대조군 4/19.
+
+못 한 갈래(없음): —
+
+걸린 목표 없음. 대조군 4/19로 탐색이 약하다. `Exempt`는 `¬ Excluded`를 요구한다(읽음).
