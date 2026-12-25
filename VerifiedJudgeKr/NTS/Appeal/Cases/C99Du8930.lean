@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "거기에 상고이유의 주장과 같은 전심절차의 요부에 관한 법리오해가 있다고 할 수 없다" -/
+  /-- [s10] 원문: "위에서 본 중복하여 전심절차를 거칠 필요가 없는 경우에도 해당하지 않는다" -/
   a1 : ¬ Excused w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ Excused w := by
