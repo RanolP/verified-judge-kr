@@ -115,15 +115,17 @@
      "src": "s9",
      "quote": "아들인 원고 3에게",
      "prop": "w.kin = some .child"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "상속세법 제34조 제1항에 의하여 증여로 의제",
-     "prop": "w.deal = .saleDeemedGift"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "원고 3에 대한 양도를 증여로 볼 수 없고",
+     "prop": "w.deal = .saleDeemedGift",
+     "note": "실제 증여가 아니고 증여의제뿐이라는 것은 다툰 요건에 대한 법원의 판단([s12], 원심 판단 수긍). 이 판단 하나로 결론이 나오므로 판단 조건부."
+    }
+   ],
    "doctrines_used": [
     "actual_gift"
    ],
@@ -135,7 +137,7 @@
    "note": "법률상 형식이 양도이고 증여는 의제(상속세법 제34조 제1항)뿐이라 실제 증여 요건이 없다.",
    "status": "proved",
    "goal": "¬ GiftDenied w",
-   "proof": "intro h\nhave hd := h.1\nrw [hf.f3] at hd\ncases hd",
+   "proof": "intro h\nhave hd := h.1\nrw [ha.a1] at hd\ncases hd",
    "same_case_doctrine": [
     "actual_gift"
    ]

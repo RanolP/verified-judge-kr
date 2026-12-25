@@ -100,19 +100,25 @@
      "prop": "w.activity = .engineeringDesign",
      "src": "s8",
      "quote": "기계설계용역을 제공한"
+    },
+    {
+     "name": "f4",
+     "prop": "∃ d, w.supplyDate = some d ∧ d < 19990101",
+     "src": "s8",
+     "quote": "원고가 1989.5.1.부터 남광엔지니어링이란 상호로"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "soloDesignNoLicense"
    ],
-   "model": "supplierForm := some .individual\norderedDirectly := true\nactivity := .engineeringDesign",
+   "model": "supplierForm := some .individual\norderedDirectly := true\nactivity := .engineeringDesign\nsupplyDate := some 19890501",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "빠진 사실: 원고가 과세 재화·용역을 함께 공급하는 겸영 사업자인지. 규칙은 '과세사업에 부수되지 아니함'을 겸영하지 않는 것으로만 담는다.",
    "partial": {
     "goal": "w.suppliesMain = false → Exempt w",
-    "proof": "intro h\nhave ht : IndividualTechService w := ⟨hf.f1, hf.f2, h, Or.inl hf.f3⟩\nsimp [Exempt, MainExempt, ht]"
+    "proof": "intro h\nhave ht : IndividualTechService w := ⟨hf.f1, hf.f2, h, Or.inl hf.f3, hf.f4⟩\nsimp [Exempt, MainExempt, ht]"
    },
    "note": "개인이라는 사실은 '원고 … 상호로'에서 읽었다.",
    "same_case_doctrine": [

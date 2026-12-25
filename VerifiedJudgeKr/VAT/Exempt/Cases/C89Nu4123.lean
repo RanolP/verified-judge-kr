@@ -22,35 +22,16 @@ namespace I1
 법원의 결론: 면세 대상이다
 [s14] 원문: "이와 같은 취지의 원심판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: foreignTechIncluded
+**미증명** (no_facts): 빠진 사실: 외국법인이 기술분야 법인이라는 것, 과학기술처장관 승인, 기술용역 제공. s10은 셋 다 "…것이라면"의 가정 안에서만 말하고 다른 문장은 없다. 하급심(88구4265) 원문도 없다. 공급일(제35조 제2호 (다)목 삭제 전인 1999. 1. 1. 전)도 판결문에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
-structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이들 외국법인들이 각 해당국가의 법률에 의하여 설립된 기술분야 업무를 수행하는 법인이며" -/
-  f1 : w.foreignTechCorporation = true
-  /-- [s10] 원문: "원고는 과학기술처장관의 승인을 얻어 위 기술용역을 제공받는 것" -/
-  f2 : w.scienceMinisterApproval = true
-  /-- [s10] 원문: "원고는 과학기술처장관의 승인을 얻어 위 기술용역을 제공받는 것" -/
-  f3 : w.activity = .technicalService
-
-theorem holding (w : World) (hf : Findings w) : Exempt w := by
-  have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World)  : w.foreignTechCorporation = true → w.scienceMinisterApproval = true → w.activity = .technicalService → (∃ d, w.supplyDate = some d ∧ d < 19990101) → Exempt w := by
+  intro h1 h2 h3 h4
+  have h : ForeignTechExempt w := ⟨h3, h1, h2, h4⟩
   simp [Exempt, MainExempt, h]
 
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    foreignTechCorporation := true
-    scienceMinisterApproval := true
-    activity := .technicalService }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
+#assert_no_extra_axioms partial_holding
 
 end I1
 
@@ -62,35 +43,8 @@ namespace I2
 법원의 결론: 면세 대상이다
 [s25] 원문: "이와 같은 취지의 원심판단도 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: foreignTechIncluded
+**미증명** (rule_gap): 쟁점은 외국인 개인 정윤의 강연 용역이 시행령 제35조 제1호 (차)목의 면세인지다. 규칙에 (차)목이 없고, s12의 고용관계 없음은 가정형이다. 외국 기술법인 전제((다)목, 거래내역 1~19번)는 이 용역(20번)에 관한 것이 아니다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
-structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이들 외국법인들이 각 해당국가의 법률에 의하여 설립된 기술분야 업무를 수행하는 법인이며" -/
-  f1 : w.foreignTechCorporation = true
-  /-- [s10] 원문: "원고는 과학기술처장관의 승인을 얻어 위 기술용역을 제공받는 것" -/
-  f2 : w.scienceMinisterApproval = true
-  /-- [s10] 원문: "원고는 과학기술처장관의 승인을 얻어 위 기술용역을 제공받는 것" -/
-  f3 : w.activity = .technicalService
-
-theorem holding (w : World) (hf : Findings w) : Exempt w := by
-  have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2⟩
-  simp [Exempt, MainExempt, h]
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    foreignTechCorporation := true
-    scienceMinisterApproval := true
-    activity := .technicalService }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

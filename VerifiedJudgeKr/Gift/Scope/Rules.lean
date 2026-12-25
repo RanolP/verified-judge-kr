@@ -114,7 +114,7 @@ structure World where
   contributedBp : Nat
   heldBeforeBp : Nat
   otherCharityBp : Nat
-  charityLimitBp : Nat
+  sincereCharity : Prop           -- 수증 공익법인이 성실공익법인등(법 §16②)
 
 /-! ## 증여 -/
 
@@ -170,9 +170,11 @@ def LoanLargeEnough (w : World) : Prop :=
 def PracticeException (w : World) : Prop :=
   ¬ w.relatedToCounterparty ∧ w.justifiedByPractice
 
-/-- 법 §48① 단서: 출연 주식과 기보유분·다른 공익법인 출연분의 합계가 한도를 넘음. -/
+/-- 법 §48① 단서: 출연 주식과 기보유분·다른 공익법인 출연분의 합계가 한도를 넘음.
+한도는 발행주식총수의 5%, 성실공익법인등은 10%다. -/
 def OverCharityLimit (w : World) : Prop :=
-  w.charityLimitBp < w.contributedBp + w.heldBeforeBp + w.otherCharityBp
+  (¬ w.sincereCharity ∧ 500 < w.contributedBp + w.heldBeforeBp + w.otherCharityBp) ∨
+  (w.sincereCharity ∧ 1000 < w.contributedBp + w.heldBeforeBp + w.otherCharityBp)
 
 /-- 법 §41①과 시행령 §31⑥: 휴업·폐업 법인이거나, 과세대상 이익 1억 원을 결손금 한도 안에서 채울 수 있는 결손법인. -/
 def SpecificCorpOk (w : World) : Prop :=
@@ -243,6 +245,6 @@ def World.base : World :=
     founderSubscription := False, lenderRelated := False, serviceProvided := False,
     capitalChange := False, ownershipRestructure := False, gain := none,
     justifiedByPractice := False, contributedBp := 0, heldBeforeBp := 0, otherCharityBp := 0,
-    charityLimitBp := 500 }
+    sincereCharity := False }
 
 end VJK.Gift.ScopeLedger

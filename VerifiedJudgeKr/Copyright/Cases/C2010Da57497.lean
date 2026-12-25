@@ -98,13 +98,13 @@ namespace I5
 [s25] 원문: "원심의 위와 같은 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "링크의 직접적인 행위 주체가 아니라 인터넷 이용자들이 개인 블로그 등에 걸어 놓은 링크의 대상 사이트의 운영자의 지위에 있을 뿐" -/
-  f1 : w.onlyTargetOfUserLinks
+  a1 : w.onlyTargetOfUserLinks
 
-theorem holding (w : World) (hf : Findings w) : NotInfringes w := by
-  exact .noUse (.linkTarget hf.f1)
+theorem holding (w : World) (ha : Assessments w) : NotInfringes w := by
+  exact .noUse (.linkTarget ha.a1)
 
 #assert_no_extra_axioms holding
 
@@ -113,7 +113,7 @@ def model : World :=
   { World.base with
     onlyTargetOfUserLinks := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

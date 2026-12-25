@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s32] 원문: "시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는 사실" -/
+  /-- [s33] 원문: "결손금 없는 법인에 재산을 증여하거나 결손법인에 과세대상에 이르지 않는 범위 내에서 재산을 증여한 경우에 해당" -/
   a1 : ¬ w.closed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .comprehensive := by

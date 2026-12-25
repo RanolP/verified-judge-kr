@@ -225,17 +225,19 @@
      "src": "s22",
      "quote": "2,321,437,737원",
      "prop": "w.gain = some 2321437737"
-    },
-    {
-     "name": "f4",
-     "src": "s24",
-     "quote": "코센의 특수관계인이 된 이후인 2013. 2. 13.",
-     "prop": "w.relatedToCounterparty"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s24",
+     "quote": "코센의 특수관계인이 된 이후인 2013. 2. 13.",
+     "prop": "w.relatedToCounterparty",
+     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
+    }
+   ],
    "goal": "Charged w",
-   "proof": "refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩\nexact ⟨hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 hf.f4⟩",
+   "proof": "refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩\nexact ⟨hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 ha.a1⟩",
    "model": "grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, relatedToCounterparty := True",
    "doctrines_used": [
     "art42_independent",
@@ -257,17 +259,18 @@
     "src": "s33",
     "quote": "제42조 제3항의 해석·적용에 관한 법리를 오해한 잘못이 없다"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
-     "src": "s20",
-     "quote": "코센의 최대주주가 되었고, 2012. 3. 16. 코센의 대표이사로 취임하였다",
-     "prop": "w.relatedToCounterparty"
+     "name": "a1",
+     "src": "s31",
+     "quote": "코센과 특수관계에 있었다고 인정",
+     "prop": "w.relatedToCounterparty",
+     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
     }
    ],
-   "assessments": [],
    "goal": "¬ PracticeException w",
-   "proof": "exact fun h => h.1 hf.f1",
+   "proof": "exact fun h => h.1 ha.a1",
    "model": "relatedToCounterparty := True",
    "doctrines_used": [
     "relatedness_at_conversion"

@@ -29,9 +29,9 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "소득세법 제55조" -/
   f1 : w.basis = .art55
-  /-- [s9] 원문: "무상으로 사용케 한 행위" -/
+  /-- [s8] 원문: "무상으로 사용토록 승락" -/
   f2 : w.deal = .provide
-  /-- [s9] 원문: "무상으로 사용케" -/
+  /-- [s8] 원문: "무상으로 사용토록 승락" -/
   f3 : w.price = 0
   /-- [s9] 원문: "부동산 임대소득을 계산함에 있어서는" -/
   f4 : w.income = .realEstateRent

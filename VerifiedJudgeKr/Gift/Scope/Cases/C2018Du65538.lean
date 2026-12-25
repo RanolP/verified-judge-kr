@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: art42_independent, relatedness_at_conversion
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "구 상증세법 제42조 제1항 제3호에 근거하여" -/
   f1 : w.grounds = [.capitalTxn]
@@ -33,12 +33,15 @@ structure Findings (w : World) : Prop where
   f2 : w.capitalChange
   /-- [s22] 원문: "2,321,437,737원" -/
   f3 : w.gain = some 2321437737
-  /-- [s24] 원문: "코센의 특수관계인이 된 이후인 2013. 2. 13." -/
-  f4 : w.relatedToCounterparty
 
-theorem holding (w : World) (hf : Findings w) : Charged w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s24] 원문: "코센의 특수관계인이 된 이후인 2013. 2. 13." -/
+  a1 : w.relatedToCounterparty
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w := by
   refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩
-  exact ⟨hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 hf.f4⟩
+  exact ⟨hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,8 +50,8 @@ def model : World :=
   { World.base with
     grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, relatedToCounterparty := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -65,13 +68,13 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: relatedness_at_conversion
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "코센의 최대주주가 되었고, 2012. 3. 16. 코센의 대표이사로 취임하였다" -/
-  f1 : w.relatedToCounterparty
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s31] 원문: "코센과 특수관계에 있었다고 인정" -/
+  a1 : w.relatedToCounterparty
 
-theorem holding (w : World) (hf : Findings w) : ¬ PracticeException w := by
-  exact fun h => h.1 hf.f1
+theorem holding (w : World) (ha : Assessments w) : ¬ PracticeException w := by
+  exact fun h => h.1 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -80,7 +83,7 @@ def model : World :=
   { World.base with
     relatedToCounterparty := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
