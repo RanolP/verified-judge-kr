@@ -43,3 +43,78 @@
 걸림 7건은 모두 (마).
 - `¬ OriginalOpen w` (2009두20274, 2009두23587, 2015두36003): `OriginalOpen`은 증액경정이 있을 때만 성립하는 요건이라, 증액경정이 없으면 그 부정이 참이다.
 - `Ground w`(2017두38812 두 쟁점), `SubjectCovered w`(2025두34152), `SubsequentTimely w`(2009두22379): 요건 하나이고 법원의 불허 이유와 다른 요건이다.
+
+### nts55
+
+규칙 정의·생성자 57개 중 증명에 쓰여 시험 대상이 된 것 37개, 못 한 것 20개. 쟁점 50개(법원 결론 없음 5) 중 반대 목표를 시도한 쟁점 45개, 시도한 목표 175개, 걸린 목표 8개, 대조군 14/22, 시간 초과 1, 재귀 한도 4.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Before`, `ClaimStartL.decision`, `ClaimStartL.deemed`, `ClaimStartL.disp`, `ClaimStartU.followup`, `ClaimTimely.extended`, `Decided`, `DeemedOff`, `ExtWithin`, `HsaLate.objection`, `HsaLate.year`, `HsaTimely.known`, `Noticed`, `OneTier`, `Proper`, `SuitDateL.amended`, `SuitStartL.deemed`, `SuitStartL.followup`, `SuitStartL.reclaim`, `SuitStartU.reclaim`
+
+**반대 증명 6쟁점, 원인 (나).** 규칙 `NotExhausted`(`VerifiedJudgeKr/NTS/Appeal/Rules.lean` 405행)와 `Unlawful`(517행).
+`ExhaustOk`는 정당한 사유 `Excused`(391행)를 받아들이지만 `NotExhausted`는 그것을 빼지 않는다. 그래서 법원이 전심절차 없이도 적법하다고 한 사실에서 결론 술어 `Unlawful w`(부적법)가 나온다. 2005두10170(2쟁점)·2009두13436은 `ExhaustOk w`와 `Unlawful w`가 같은 전제에서 함께 증명된다. 85누147·89누923·99두1557-3은 미증명 쟁점이며 전제만으로 `Unlawful w`가 나온다.
+- 판결 원문(2005두10170, 2009두13436): 전심절차를 다시 거치게 하는 것이 가혹하다고 보이는 등 정당한 사유가 있으면 전심절차 없이 제소할 수 있다고 설시한다. 85누147·89누923·99두1557은 원문을 다시 읽지 않고 대장의 기록을 따랐다.
+- 조문: 국세기본법 제56조(2003. 12. 30. 판, legalize-kr `82d7829d996`)는 필요적 전치를 정하고 이 예외는 적지 않는다. 예외는 판례 법리이며 규칙의 `ExhaustOk`에는 있다. 1980년대 사건 당시 조문은 확인 못 함.
+- 알려짐 여부: `rules_notes.md`·`ledger_gaps.txt`에는 없다. 다만 `Rules.lean` 주석은 "예외는 여기서 부정하지 않는다"고 설계로 적어 두었다.
+- 고칠 방향: `NotExhausted`(또는 `Unlawful`)에 `¬ Excused w`를 요구한다.
+- 기댄 증명: `unlawful_of_notExhausted`를 쓰는 증명 10건 + 부분 증명 1건(이 영역에서 `Unlawful`을 말하는 증명 15 + 부분 3).
+
+같은 꼴이 `ClaimLate`(`extended`를 빼지 않음), `SuitLate`(`corrected`를 빼지 않음)에도 있다. 대장 전제로는 재현하지 못했다(2011두25005는 `SuitStartU`에 필요한 사실이 없다).
+그 밖의 걸림 `ExhaustOk w`(2001두3525, 2023두39939)는 (마): 지방세 임의전치이고 법원의 각하 사유는 전심이 아니다.
+
+#### 재현: nts55 (6쟁점)
+
+`nts55.lean`:
+
+```lean
+import VerifiedJudgeKr.NTS.Appeal.Cases.C2005Du10170
+import VerifiedJudgeKr.NTS.Appeal.Cases.C2009Du13436
+import VerifiedJudgeKr.NTS.Appeal.Cases.C85Nu147
+import VerifiedJudgeKr.NTS.Appeal.Cases.C89Nu923
+import VerifiedJudgeKr.NTS.Appeal.Cases.C99Du1557
+open VJK.NTS.Appeal
+
+/- 법원: 적법(lawful). 대장은 ExhaustOk w 를 증명했다. 같은 전제에서 Unlawful w 도 나온다. -/
+theorem opp_2005Du10170_1 (w : World) (hf : Cases.C2005Du10170.I1.Findings w)
+    (ha : Cases.C2005Du10170.I1.Assessments w) : ExhaustOk w ∧ Unlawful w :=
+  ⟨Cases.C2005Du10170.I1.holding w hf ha,
+   unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f4 hf.f5)⟩
+
+theorem opp_2005Du10170_2 (w : World) (hf : Cases.C2005Du10170.I2.Findings w)
+    (ha : Cases.C2005Du10170.I2.Assessments w) : ExhaustOk w ∧ Unlawful w :=
+  ⟨Cases.C2005Du10170.I2.holding w hf ha,
+   unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)⟩
+
+theorem opp_2009Du13436_1 (w : World) (hf : Cases.C2009Du13436.I1.Findings w)
+    (ha : Cases.C2009Du13436.I1.Assessments w) : ExhaustOk w ∧ Unlawful w :=
+  ⟨Cases.C2009Du13436.I1.holding w hf ha,
+   unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)⟩
+
+/- 미증명 쟁점 3건. 법원: 적법(lawful). -/
+theorem opp_85Nu147 (w : World) (hf : Cases.C85Nu147.I1.Findings w) : Unlawful w :=
+  unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3)
+
+theorem opp_89Nu923 (w : World) (hf : Cases.C89Nu923.I1.Findings w) : Unlawful w :=
+  unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3)
+
+theorem opp_99Du1557_3 (w : World) (hf : Cases.C99Du1557.I3.Findings w) : Unlawful w :=
+  unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f5 hf.f6)
+
+#print axioms opp_85Nu147
+#print axioms opp_89Nu923
+#print axioms opp_99Du1557_3
+#print axioms opp_2005Du10170_1
+#print axioms opp_2005Du10170_2
+#print axioms opp_2009Du13436_1
+```
+
+명령 `lake env lean nts55.lean` 의 출력 원문:
+
+```
+'opp_85Nu147' does not depend on any axioms
+'opp_89Nu923' does not depend on any axioms
+'opp_99Du1557_3' does not depend on any axioms
+'opp_2005Du10170_1' does not depend on any axioms
+'opp_2005Du10170_2' does not depend on any axioms
+'opp_2009Du13436_1' does not depend on any axioms
+```
+
