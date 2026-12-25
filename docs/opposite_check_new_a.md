@@ -410,3 +410,12 @@ exit 0
 - 반대 증명: 0
 
 시도한 방법으로는 안 나왔다(`ActualOwner` 생성자 탐색 포함).
+
+## adm19 (VerifiedJudgeKr/Admin/TaxAction/Rules.lean)
+
+- 규칙 갈래 13개, 시험한 갈래 13개. 못 한 갈래 없음.
+- 시험한 쟁점 40개(전제가 1개 이상). 전제가 없어 못 한 쟁점 4개.
+- 양성 대조: 증명된 쟁점 35개 중 34개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 0
+
+시도한 방법으로는 안 나왔다. `Barred`·`Reviewable` 등이 `inductive`라 생성자 탐색으로 시험했다. 폐세계 모델 탐색은 이 생성자를 만들지 못하므로 이 영역에는 효과가 없다. 나온 `¬ RemainderReviewable` 등은 다른 근거의 부정이고, 2018두57490의 `CancelledPartBarred`와 `NetIncreaseReviewable` 동시 성립은 처분의 서로 다른 부분이다(마).
