@@ -27,29 +27,22 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고들은 형식상 소외 동양정밀주식회사의 주주로 등재되어 있지만" -/
   f1 : w.role = .shareholder
-  /-- [s9] 원문: "원고들은 형식상 소외 동양정밀주식회사의 주주로 등재되어 있지만" -/
-  f2 : ∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered
+  /-- [s9] 원문: "1982.7.14(이 사건 납세의무 성립일로부터 약 3개월전), 위 회사에 관한 원고들의 주식 전부와 그 경영권 그리고 원고들이 역시 과점주주로 되어 있는 소외 한륭물산주식회사의 주식전부 및 그 경영권 일체를 대금 83,773,050원에 양도한 사실" -/
+  f2 : ∀ h, h ∈ w.holders → h.rel ≠ .self
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고들은 형식상 소외 동양정밀주식회사의 주주로 등재되어 있지만" -/
-  a1 : ∀ h, h ∈ w.holders → h.rel = .self → w.nominal h
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))
+  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => absurd hs (hf.f2 x hx)))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    role := .shareholder
-    holders := [{ rel := .self, bp := 0, status := .registered }]
-    nominal := fun _ => True }
+    role := .shareholder }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

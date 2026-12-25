@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 경정청구가 적법하지 않다(쟁점이 된 요건을 갖추지 못했다)
 [s16] 원문: "이 사건 후발적 경정청구는 그 사유가 발생한 것을 안 날부터 2개월의 기간이 경과한 후에 제기된 것이 명백하여 부적법하므로"
 
-이 판결이 스스로 세운 법리로 증명함: forfeiture, known_date
+**미증명** (other): 유일한 판단 전제(¬ SubsequentTimely w, "2개월의 기간이 경과한 후에 제기된 것이 명백")가 이 쟁점의 결론이다. 판결문은 안 날의 날짜를 말하지 않는다(추징금 납부일만 있다). 납부일을 안 날로 볼지는 2017두38812-2와 함께 사람이 정할 일이다. 추징금 납부가 사유에 해당하고 청구일이 납부일부터 센 2개월 말일 뒤라는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -38,16 +38,12 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2007년 귀속 종합소득세" -/
   f5 : w.taxYear = some 2007
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "그 사유가 발생한 것을 안 날부터 2개월의 기간이 경과한 후에 제기된 것이 명백하여" -/
-  a1 : ¬ SubsequentTimely w
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Ground w ∧ subsequentLimit 20140826 < 20150819 := by
+  refine ⟨?_, by decide⟩
+  simp only [Ground, hf.f1]
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ SubsequentOk w := by
-  have _ := hf.f1
-  exact not_subsequent_of_not_timely w ha.a1
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -58,17 +54,8 @@ def model : World :=
     determined := true
     taxYear := some 2007 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro ⟨c, hc, h⟩
-  have hc' : c = 20150819 := (Option.some.inj hc).symm
-  subst hc'
-  rcases h with ⟨k, hk, _⟩ | ⟨e, he, hl⟩
-  · cases hk
-  · have he' : e = 20140826 := (Option.some.inj he).symm
-    subst he'
-    revert hl
-    decide
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
