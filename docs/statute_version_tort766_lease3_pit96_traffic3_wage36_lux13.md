@@ -1,0 +1,721 @@
+# 사건 당시 법령 점검: tort766·lease3·pit96·traffic3·wage36·lux13
+
+기준 커밋 63913684. 읽기와 재현만 했고 여섯 영역의 docs·lean 폴더는 고치지 않았다. 사람 검토 전이다.
+
+## 요약
+- 어긋난 규칙 갈래 6개를 재현했다(A1~A6). 지금의 증명·부분 증명 가운데 그 시점에 걸리는 것은 없다.
+- 쟁점 표의 '확인 못 함'이 많다. 뜻은 "틀렸다"가 아니라 이번에 대조하지 못했다는 것이다.
+
+## 한계
+- 기준 시점은 대장의 findings·assessments에 적힌 날짜에서 기계로 뽑았다. 판결문을 다시 읽어 찾지 않았다.
+  그래서 '시점 없음'(판결문에 없음)은 하나도 확정하지 않았고, 전제에 날짜가 없으면 '확인 못 함(대장 전제에 기준일 없음)'으로 적었다.
+- 쟁점 표의 '맞음'은 아래 대조 범위 안에서의 판정이다. 증명 안의 모든 갈래를 하나씩 따라간 것이 아니다.
+- 날짜 필드가 여럿이면 모두 적었고 어느 것이 기준일인지는 영역 규칙(양도일, 사고일, 퇴직일 등)을 따랐다.
+
+## 대조한 범위(LEGALIZE_KR)
+| 법령 | 확인한 것 |
+|---|---|
+| 민법 | 부칙(471호) 제8조: 구법 기간이 지나지 않은 권리에는 새 시효 규정 |
+| 주택임대차보호법 | 1981 제정본 제3조와 부칙 ②, 3682호 부칙 ④, 4188호 부칙 ②③ |
+| 출입국관리법 | 제88조의2 갈음 문언은 2002-12-05 개정(시행 2003-03-06)부터. 2002-03-30 시행본에는 없음 |
+| 교통사고처리특례법 | 제정본(시행 1982-01-01)과 부칙 ②. 개정 관문 1993-07-01, 1995-07-01, 2009-12-22, 2010-01-25, 2017-12-03, 2025-06-04 |
+| 도로교통법 | 16037호: 2019-06-25 시행 |
+| 근로기준법 | 제30조: 1953본(청구 시 7일), 1975-01-01 시행본(청구 시 14일), 1980-12-31 시행본(사유 발생 때부터 14일) |
+| 퇴직급여법 | 10967호: 2012-07-26 시행 |
+| 소득세법·시행령 | 4803·6051·6781·7837·8144·14860·16556·17751·19254호의 시행일과 양도 적용례 |
+| 지방세법 시행령 | 7532·9702·11571호의 고급주택 연면적·가액·공동주택 면적(100평·1,000만원·70평 / 1,500만원·90평 / 331㎡·298㎡) |
+
+확인 못 함: 의용민법, 재정법·예산회계법의 5년 조문, 헌재 결정문, 주임법 시행령 소액 구간, 소득세법 3271·3576·4281호와 시행령 9698·12767·14083호의 부칙,
+근로기준법 7465호 부칙(현행 파일에 없음), 지방세법 시행령의 8339·14481호 이후 값과 주택 밖 갈래, 교특법 제4~6조의 시행일(대통령령에 위임), 거소신고 갈음의 근거.
+
+## 어긋남과 재현
+실행: `source <cache>/env.sh; lake env lean <파일>`. 파일은 임시 폴더에 두었고 전문이 아래에 있다.
+
+### A1. 근로기준법: 1980-12-31 전 퇴직에도 `Offense`가 선다 (wage36)
+- 당시 법: 1953~1980년 제30조는 권리자가 청산을 요구한 때에만 지급의무(1961년 전 문언은 7일, 1975년 시행본은 14일. 7일→14일이 바뀐 정확한 개정은 1961·1974 표시만 확인).
+- 고칠 곳: `VerifiedJudgeKr/Labor/WageSettlement/Rules.lean`의 `Offense`/`NonPayment`. 청구 사실을 받는 필드가 없다.
+  제안: `∀ r, w.endDate = some r → 19801231 ≤ r` 또는 청구가 있었다는 필드.
+- 영향: 퇴직일이 1980-12-31 전인 증명·부분 증명은 없다. 퇴직일이 없는 증명까지 막지 않으려면 위처럼 '날짜를 알면' 꼴로 둔다.
+```lean
+import VerifiedJudgeKr.Labor.WageSettlement.Rules
+open VJK VJK.Labor.WageSettlement
+-- 1973. 5. 1. 퇴직. 당시 제30조는 권리자가 청산을 요구한 때에만 7일 이내 지급의무. 청구는 없다.
+def old : World :=
+  { World.base with
+    worker := True
+    actsForOwner := True
+    endKind := some .retire
+    endDate := some 19730501
+    owed := True
+    paidWithin14 := some false }
+theorem pre1980_offense : Offense old :=
+  ⟨trivial, Or.inr (Or.inr trivial), trivial, trivial, Or.inl rfl⟩
+#print axioms pre1980_offense
+```
+```
+'pre1980_offense' does not depend on any axioms   (exit=0)
+```
+
+### A2. 교특법 시행 전 사고에 `Barred`가 선다 (traffic3)
+- 당시 법: 1982-01-01 시행, 부칙 ② 시행 전 행위에는 종전 규정.
+- 고칠 곳: `VerifiedJudgeKr/Crim/TrafficAccident/Rules.lean`의 `Art3Body`·`Art4Body`(또는 `Covered`).
+  제안: `∀ a, w.accidentDate = some a → 19820101 ≤ a`. `AccidentOnOrAfter`로 걸면 사고일 없는 증명 대부분이 깨진다.
+- 영향: 사고일이 1982년 전인 증명·부분 증명은 없다. `Art3Body`를 펼치는 증명은 조건 하나를 더 채워야 한다.
+```lean
+import VerifiedJudgeKr.Crim.TrafficAccident.Rules
+open VJK VJK.Crim.TrafficAccident
+-- 교통사고처리특례법 시행(1982. 1. 1.) 전인 1981. 5. 1. 사고
+def old : World :=
+  { World.base with
+    accusedDrove := true
+    whileDriving := true
+    charge := .injury
+    accidentDate := some 19810501
+    raised := none
+    waivers := [⟨.victim, .beforeFirstJudgment⟩]
+    explicit := fun _ => True }
+theorem pre1982_barred : Barred old :=
+  Or.inl ⟨⟨⟨rfl, Or.inl rfl, Or.inl rfl⟩, ⟨_, List.mem_singleton.2 rfl, by decide, trivial, Or.inl rfl⟩⟩, trivial⟩
+#print axioms pre1982_barred
+```
+```
+'pre1982_barred' depends on axioms: [propext]   (exit=0)
+```
+
+### A3~A5. 주택임대차 (lease3)
+- A3 `Opposable`: 부칙 ② 단서상 법 시행(1981-03-05) 전에 물권을 취득한 제3자에게는 효력이 없는데 선다.
+  고칠 곳: `Civil/Lease/Rules.lean`의 `Opposable`(또는 `OppDefeated`): 상대방 기준일이 19810305 이후. 영향: 83다카116-1은 `¬ Opposable`이라 그대로.
+- A4 `Priority`: 우선변제권 신설(1989-12-30) 전에 끝난 배당에도 무담보 채권자 상대로 선다. 담보물권자 갈래에만 19891230 관문이 있다.
+  고칠 곳: `Priority`에 `∀ c, w.demandCutoff = some c → 19891230 ≤ c`. 영향: 종기가 그 전인 `Priority` 증명 없음.
+  갈리는 점: 부칙 ②는 존속 중인 임대차에 적용한다고 하고 ③은 담보물권자만 제외한다. 그 전 확정일자의 효력은 정하지 않는다. 위 재현은 배당 자체가 시행 전인 경우만 말한다.
+- A5 `AltPerfected`: 갈음 조문(2003-03-06 시행) 전의 신고에도 선다.
+  고칠 곳: `AltPerfected`에 신고일 관문. 영향: 2014다218030, 2015다14136-2, 2015다254224, 2015다254507의 신고일은 모두 그 뒤라 그대로.
+  갈리는 점: 조문 전에도 판례·행정 실무로 같은 효력을 인정할 수 있다는 견해가 있을 수 있다. 그 근거는 이번에 확인하지 못했으므로 관문을 둘지는 사람이 정한다.
+```lean
+import VerifiedJudgeKr.Civil.Lease.Rules
+open VJK VJK.Civil.Lease
+-- (1) 법 시행(1981. 3. 5.) 전 1981. 2. 1. 에 물권을 취득한 제3자 (법률 제3379호 부칙 ②단서: 효력 없음)
+def w1 : World := { World.base with
+    leased := true
+    premises := .dwelling
+    delivered := some 19810101
+    registered := some 19810101
+    rival := .secured
+    rivalDate := some 19810201 }
+theorem pre1981_opposable : Opposable w1 :=
+  ⟨⟨rfl, Or.inl rfl⟩, 19810201, rfl, 19810101, by decide, _, _, rfl, rfl, by decide, by decide⟩
+-- (2) 1988년에 배당요구 종기가 지난 절차 (확정일자 우선변제권은 1989. 12. 30. 신설)
+def w2 : World := { World.base with
+    leased := true
+    premises := .dwelling
+    delivered := some 19880101
+    registered := some 19880101
+    fixedDate := some 19880101
+    rival := .creditor
+    rivalDate := some 19880301
+    demandCutoff := some 19880601 }
+theorem pre1989_priority : Priority w2 :=
+  ⟨⟨rfl, Or.inl rfl⟩, Or.inr ⟨Or.inr rfl, 19880301, rfl, ⟨⟨19880101, by decide, _, _, rfl, rfl, by decide, by decide⟩,
+    19880101, rfl, by decide⟩, fun h => absurd h (by simp [w2])⟩⟩
+-- (3) 출입국관리법 제88조의2 시행(2003. 3. 6.) 전인 2000년의 체류지 변경신고
+def w3 : World := { World.base with
+    delivered := some 20000101
+    altReport := some 20000101 }
+theorem pre2003_alt : AltPerfected w3 := ⟨_, _, rfl, rfl⟩
+#print axioms pre1981_opposable
+#print axioms pre1989_priority
+#print axioms pre2003_alt
+```
+```
+'pre1981_opposable' does not depend on any axioms
+'pre1989_priority' depends on axioms: [propext]
+'pre2003_alt' does not depend on any axioms   (exit=0)
+```
+
+### A6. 3주택 갈래가 2002-10-01~12-01 양도를 빠뜨린다 (pit96)
+- 당시 법: 17751호는 공포일(2002-10-01) 시행, 시행 뒤 양도분에 적용. 2개월 경과조치(부칙 제4조 ②)는 시행 전에 매매계약을 맺은 경우에만이다.
+- 규칙 `DealKind.threeHouses`는 `DecHas w 17751 20021202`라 그 사이의 양도 전부를 뺀다(정의 주석에 의도라고 적혀 있음). 그래서 `¬ DealKind`가 증명된다.
+- 고칠 곳: `PIT/Basis/Rules.lean`의 `threeHouses`. 계약일(또는 '시행 전 계약 없음') 필드를 두고 관문을 20021001로. 영향: 그 기간 양도인 증명 없음.
+- 갈리는 점: 계약일이 판결문에 없을 때 빼는 것은 충분조건만 두는 설계다. 문제는 그 부정(`¬ DealKind`)이 결론 쪽에 쓰일 수 있다는 것이다.
+```lean
+import VerifiedJudgeKr.PIT.Basis.Rules
+open VJK VJK.PIT.Basis
+-- 2002. 11. 1. 양도, 3주택. 제17751호 부칙의 일반 적용례로는 새 규정 대상(시행 전 계약이 없으면 2월 경과조치 밖).
+def w : World :=
+  { World.base with
+    transferDate := some 20021101
+    asset := .realty
+    isHouse := true
+    housesOwned := some 3 }
+theorem three_houses_missed : ¬ DealKind w := by
+  intro h
+  cases h <;> simp_all [w, World.base, EraB, EraC, EraD, StdEra, Dec1996, Dec1996Off, DecHas, DecLacks, LawHas, LawLacks, Has, Lacks, WithinYear]
+#print axioms three_houses_missed
+```
+```
+'three_houses_missed' depends on axioms: [propext, Quot.sound]   (exit=0)
+```
+
+### 재현하지 않은 의심
+- 교특법 `Insured`(제4조): 1982년 초 시행 전 사고 문제. 제4조 시행일을 확인하지 못해 재현하지 않았다.
+- 근로기준법 `BarRegime .lsa`의 2005-07-01: 부칙을 찾지 못해 틀렸다는 근거가 없다.
+
+## 법 해석이 갈리는 것
+- 민법 시효(tort766): 1960년 전에 구법 기간이 이미 지났는지는 의용민법 원문이 있어야 한다. 부칙 8조 ①②의 적용은 그에 달렸다(2004다33469).
+- A4, A5, A6의 '갈리는 점'. 결론을 정하지 않는다.
+## 대장 대조
+
+아래 표는 여섯 영역 대장에서 status가 proved인 쟁점(증명)과 `partial`이 있는 미증명 쟁점(부분)을 모두 읽어 만들었다. 빠진 이름은 없다.
+
+| 영역 | 증명 | 부분 | 맞음 | 어긋남 | 시점 없음 | 확인 못 함 |
+|---|---:|---:|---:|---:|---:|---:|
+| tort766 | 103 | 48 | 106 | 0 | 0 | 45 |
+| lease3 | 53 | 50 | 68 | 0 | 0 | 35 |
+| pit96 | 42 | 81 | 4 | 0 | 0 | 119 |
+| traffic3 | 37 | 13 | 10 | 0 | 0 | 40 |
+| wage36 | 36 | 12 | 13 | 0 | 0 | 35 |
+| lux13 | 19 | 18 | 2 | 0 | 0 | 35 |
+
+## 쟁점별
+
+### tort766
+
+| 쟁점 | 종류 | 목표 | 기준 시점(대장) | 조문 판 | 판정 |
+|---|---|---|---|---|---|
+| 2000다11836-1 | 부분 | ¬ ShortRunOut w 20010101 | knewOn 19980101,19980131 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2000다16893-1 | 증명 | ¬ ShortLapsed w | claimDate 19930506; knewOn 19930506 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2000다22249-1 | 증명 | Lapsed w | claimDate 19920422; knewOn 19920422 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2000다57856-1 | 부분 | longYears w = 5 | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2001다60392-1 | 증명 | DefenseBarred w | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2001다9496-1 | 증명 | ¬ ShortLapsed w | claimDate 19990415; knewOn 19960415 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2002다11441-1 | 증명 | Lapsed w | claimDate 20000223; knewOn 19961220 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2002다72156-1 | 증명 | Lapsed w | claimDate 20010915; tortOn 19930224 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2004다33469-1 | 증명 | Lapsed w ∧ ¬ obstructed ∧ ¬ grosslyUnfai | claimDate 20010217; knewOn 19511216 | 민법 766(법률 471, 1960.1.1)·부칙 8 / 의용민법 724 | 확인 못 함(1960년 전 기산: 구법 원문 없음) |
+| 2004다33469-2 | 증명 | Lapsed w | claimDate 20010217; tortOn 19791231 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2004다71881-1 | 부분 | ShortLapsed w ∧ LongLapsed w | claimDate 20021212; knewOn 19990311; tortOn 19590801 | 민법 766(법률 471, 1960.1.1)·부칙 8 / 의용민법 724 | 확인 못 함(1960년 전 기산: 구법 원문 없음) |
+| 2005다28082-1 | 부분 | ∀ c, c ≤ 20030901 → ¬ ShortRunOut w c | knewOn 20000901 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2005다32913-1 | 증명 | ¬ ShortLapsed w | claimDate 20030820; knewOn 20030820 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2005다51471-1 | 증명 | ¬ ShortLapsed w | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2005다55312-1 | 부분 | ∀ c, c ≤ 20050908 → ¬ LongRunOut w c | tortOn 20000908 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2005다65579-1 | 증명 | ¬ ShortLapsed w | claimDate 20021207; knewOn 19991207 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2006다17539-3 | 증명 | ¬ ShortLapsed w | claimDate 19990504,19990930 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2006다17539-4 | 증명 | DefenseBarred w | claimDate 19990504,19990930 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2006다17539-5 | 증명 | LateAfterRelief w | claimDate 19990504,19990930 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2006다17553-4 | 부분 | specialDelay ∧ ∃ d, ReliefOn w d | claimDate 19990504,19990930 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2006다17553-5 | 부분 | ∃ d, ReliefOn w d | claimDate 19990504,19990930 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2006다35865-1 | 부분 | ShortRunOut w 19981201 | knewOn 19951101,19951130 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2006다70929-1 | 부분 | longYears w = 5 | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2006다70929-2 | 부분 | longYears w = 5 | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2007나4288-3 | 증명 | Lapsed w ∧ ∀ d, ¬ trustGivenOn d | claimDate 20000501; tortOn 19650622 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2007다36445-1 | 부분 | ∀ c, c ≤ addYears 20040227 (longYears w) | tortOn 20040227 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2007다65245-1 | 부분 | ∀ c, c ≤ addYears 20050128 3 → ¬ ShortRu | knewOn 20050128 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2007다83991-2 | 증명 | Lapsed w | claimDate 20070201; knewOn 20070201 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2008다88832-1 | 증명 | Lapsed w ∧ NoBarGround w | claimDate 20061119; knewOn 20031119 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2009다33754-2 | 부분 | ShortRunOut w 19801014 | barLiftedOn 19801014; knewOn 19771013 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2009다66969-1 | 증명 | DefenseBarred w | barLiftedOn 20070626; claimDate 20080710; truthFindingDate 20070626 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2009다66969-2 | 증명 | Lapsed w | claimDate 20080710; tortOn 19611231 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2009다72599-1 | 증명 | DefenseBarred w | barLiftedOn 20071127; claimDate 20080617; truthFindingDate 20071127 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2010다48561-1 | 부분 | ∀ c, c ≤ 20090414 → ¬ ShortRunOut w c | knewOn 20060414 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2010다54566-1 | 증명 | ¬ LongLapsed w | claimDate 20060831; tortOn 20040830 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2010다54566-2 | 증명 | ¬ LongLapsed w | claimDate 20060831; tortOn 20050218 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2010다71592-1 | 증명 | ¬ ShortLapsed w | claimDate 20080312; knewOn 20070725 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2010다7577-1 | 증명 | ¬ ShortLapsed w | claimDate 20080707; knewOn 20060726 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2011다36091-1 | 증명 | DefenseBarred w | barLiftedOn 20090316 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2011다54686-2 | 부분 | ¬ ShortRunOut w 20070921 | knewOn 20040924 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2011다54709-1 | 증명 | Lapsed w ∧ ¬ waived ∧ NoBarGround w | claimDate 20090605; tortOn 19801126 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2012다202819-2 | 증명 | DefenseBarred w | claimDate 20120214; truthFindingDate 20090406 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2012다203652-1 | 증명 | DefenseBarred w | claimDate 20081230; truthFindingDate 20081230 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2012다203911-2 | 증명 | DefenseBarred w | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2012다204273-1 | 증명 | DefenseBarred w | claimDate 20090818,20120314; truthFindingDate 20090818 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2012다204273-2 | 증명 | LateAfterRelief w | claimDate 20121030; truthFindingDate 20090818 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2012다204693-2 | 증명 | DefenseBarred w | claimDate 20090406,20120406; truthFindingDate 20090406 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2012다204747-2 | 증명 | DefenseBarred w | claimDate 20100629,20130629; truthFindingDate 20100629 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다16602-2 | 증명 | DefenseBarred w | claimDate 20081126; truthFindingDate 20081126 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다200568-1 | 증명 | DefenseBarred w | claimDate 20081125,20111121; truthFindingDate 20081125 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다200568-2 | 증명 | LateAfterRelief w | claimDate 20120613,20120716; truthFindingDate 20081125 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다201844-2 | 증명 | DefenseBarred w | acquittalFinalDate 20110127; barLiftedOn 20110127; claimDate 20120201; compClaimDate 20110215; compFinalDate 20111219 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다202526-1 | 부분 | ShortLapsed w ∧ ∃ d, ReliefOn w d ∧ 2011 | barLiftedOn 20110603; claimDate 20111206; knewOn 19731231 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다203529-2 | 증명 | Lapsed w ∧ LateAfterRelief w | claimDate 20120307; tortOn 19501231; truthFindingDate 20090216 | 민법 766(법률 471, 1960.1.1)·부칙 8 / 의용민법 724 | 확인 못 함(1960년 전 기산: 구법 원문 없음) |
+| 2013다205341-1 | 증명 | DefenseBarred w | acquittalFinalDate 20110414; barLiftedOn 20110414; claimDate 20120223; compClaimDate 20110427; compFinalDate 20120223 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다206429-1 | 부분 | ∃ d c, ReliefOn w d ∧ claimDate = some c | barLiftedOn 20090821; claimDate 20120110 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다209831-1 | 증명 | DefenseBarred w | acquittalFinalDate 20110224; barLiftedOn 20110224; claimDate 20120215; compClaimDate 20110314; compFinalDate 20110927 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다210220-1 | 증명 | LateAfterRelief w | claimDate 20120116; truthFindingDate 20090105 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다212646-1 | 부분 | ∃ d c, ReliefOn w d ∧ claimDate = some c | barLiftedOn 20091021; claimDate 20121019 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다215843-2 | 증명 | ¬ ShortLapsed w | claimDate 20110909; knewOn 20090326 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다217467-3 | 증명 | DefenseBarred w | claimDate 20091103,20120726,20120910; truthFindingDate 20091103 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다23211-2 | 부분 | LongRunOut w 19611216 ∧ ∃ d, ReliefOn w  | tortOn 19561215 | 민법 766(법률 471, 1960.1.1)·부칙 8 / 의용민법 724 | 확인 못 함(1960년 전 기산: 구법 원문 없음) |
+| 2013다23464-3 | 증명 | DefenseBarred w | claimDate 20070703; truthFindingDate 20070703 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다23464-4 | 증명 | LateAfterRelief w | claimDate 20120629; truthFindingDate 20070703 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다23464-5 | 증명 | LateAfterRelief w | claimDate 20111014,20111201; truthFindingDate 20070703 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다23464-6 | 부분 | ReliefOn w 20070703 | truthFindingDate 20070703 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2013다67587-4 | 증명 | DefenseBarred w | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2013다73957-3 | 증명 | DefenseBarred w | barLiftedOn 20040628; claimDate 20070416 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2014다230535-2 | 증명 | DefenseBarred w | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2016다11257-1 | 증명 | Lapsed w | claimDate 20120716; knewOn 20070416 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2016다211606-2 | 증명 | LongExcluded w | - | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2016다259363-2 | 증명 | LongExcluded w | acquittalFinalDate 20120608 | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2017다252987-2 | 부분 | ∃ d, ReliefOn w d | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2018다224408-4 | 증명 | LongExcluded w | - | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2018다233686-3 | 증명 | LongExcluded w | acquittalFinalDate 20111207; claimDate 20130522 | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2018다238865-3 | 증명 | LongExcluded w | - | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2018다239455-1 | 증명 | LongExcluded w | claimDate 20161115; truthFindingDate 20081230 | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2018다247715-2 | 증명 | LongExcluded w | acquittalFinalDate 20150514; claimDate 20151103 | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2018다255105-1 | 부분 | LongRunOut w 19900125 | tortOn 19800124 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2018다286925-1 | 증명 | LongExcluded w | claimDate 20170515; truthFindingDate 20091117 | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2018다303653-4 | 증명 | DefenseBarred w | barLiftedOn 20181030; claimDate 20140227 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2018다47533-4 | 증명 | DefenseBarred w | barLiftedOn 20181030; claimDate 20150512 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2019다17485-4 | 증명 | DefenseBarred w | barLiftedOn 20181030; claimDate 20130311 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2019다208021-2 | 증명 | DefenseBarred w | barLiftedOn 20181030; claimDate 20141114 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2019다220526-4 | 증명 | ¬ ShortLapsed w | claimDate 20120822; knewOn 20090911; truthFindingDate 20090818 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2019다231625-1 | 증명 | LongExcluded w ∧ ¬ ShortLapsed w | acquittalFinalDate 20110113; claimDate 20120322; knewOn 20110113 | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2019다241455-1 | 증명 | ¬ ShortLapsed w | claimDate 20180313; knewOn 20170923 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2019다276307-2 | 증명 | LongExcluded w ∧ ¬ ShortLapsed w | acquittalFinalDate 20130801,20130930 | 민법 766(법률 471, 1960.1.1)·부칙 8; 2014헌바148 | 확인 못 함(결정문 원문 없음) |
+| 2019다282197-2 | 증명 | ¬ LongLapsed w | claimDate 20180516; tortOn 20150521 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2019다3226-4 | 증명 | DefenseBarred w | barLiftedOn 20181030; claimDate 20130214 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2020다205455-2 | 증명 | ¬ ShortLapsed w | claimDate 20130618; knewOn 20100630 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2020다206564-2 | 증명 | ¬ ShortLapsed w | claimDate 20180530; knewOn 20171208 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2020다236848-1 | 증명 | ¬ ShortLapsed w | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2020다236848-2 | 증명 | ¬ ShortLapsed w | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2020다255375-1 | 부분 | ∀ c, c ≤ 20160822 → ¬ ShortRunOut w c | knewOn 20130822 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2021다213477-4 | 증명 | ¬ ShortLapsed w | claimDate 20150118; knewOn 20150118 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2021다220642-1 | 증명 | Lapsed w | claimDate 20181203 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2021다229588-5 | 증명 | ¬ ShortLapsed w | claimDate 20180226; knewOn 20150226 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2021다229618-3 | 부분 | ∀ c, c ≤ 20170624 → ¬ ShortRunOut w c | knewOn 20140624 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2022다206384-1 | 부분 | ∀ c, c ≤ 20210920 → ¬ ShortRunOut w c | knewOn 20180920 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2023다249456-2 | 부분 | ReliefOn w 20170223 ∧ addMonths 20170223 | barLiftedOn 20170223; claimDate 20190304; tortOn 20140304 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2024다203655-1 | 부분 | ∃ k c, knewOn k ∧ claimDate = some c ∧ a | claimDate 20210716; knewOn 20150324 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 2025다211537-1 | 증명 | Lapsed w | claimDate 20211013; tortOn 20110117 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 2025다211537-2 | 부분 | ¬ obstructed ∧ ∀ d, ¬ ReliefOn w d | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 2025다216025-2 | 증명 | ¬ ShortLapsed w | - | 민법 766(법률 471, 1960.1.1)·부칙 8 | 확인 못 함(대장 전제에 기준일 없음) |
+| 63다626-1 | 증명 | ¬ ShortLapsed w | claimDate 19621210; knewOn 19591210 | 민법 766(법률 471, 1960.1.1)·부칙 8 / 의용민법 724 | 확인 못 함(1960년 전 기산: 구법 원문 없음) |
+| 65다924-1 | 부분 | ∀ c, 19610202 < c → ShortRunOut w c | knewOn 19580202 | 민법 766(법률 471, 1960.1.1)·부칙 8 / 의용민법 724 | 확인 못 함(1960년 전 기산: 구법 원문 없음) |
+| 68다1896-2 | 부분 | ∀ c, 19650718 < c → ShortRunOut w c | knewOn 19620718 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 70다452-2 | 증명 | ¬ ShortLapsed w | claimDate 19680305; knewOn 19650402 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 74다3-2 | 증명 | Lapsed w | claimDate 19630121; tortOn 19630121 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 74다647-1 | 증명 | Lapsed w | claimDate 19720817; tortOn 19620122 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 79다586-2 | 증명 | ¬ ShortLapsed w | claimDate 19760621; knewOn 19730621 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 80다1713-2 | 부분 | ∀ c, c ≤ 19790622 → ¬ ShortRunOut w c | knewOn 19760622 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 80다2150-1 | 부분 | ∀ c, c ≤ 19820221 → ¬ ShortRunOut w c | knewOn 19790221 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 81다1071-1 | 부분 | (∀ c, c ≤ 19800731 → ¬ ShortRunOut w c)  | knewOn 19770731; tortOn 19770731 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 83다카2022-1 | 부분 | ∃ d, demandDate = some d ∧ ¬ ShortRunOut | demandDate 19800801,19800831; knewOn 19770913 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 84다552-2 | 부분 | ∀ c, c ≤ 19850920 → ¬ ShortRunOut w c | knewOn 19820920 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 85다카693-3 | 부분 | ∀ c, c ≤ 19851027 → ¬ LongRunOut w c | tortOn 19801027 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 86다카536-1 | 부분 | ∃ k c, knewOn k ∧ claimDate = some c ∧ a | claimDate 19850202; knewOn 19820131 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 86다카536-2 | 증명 | ¬ ShortLapsed w | claimDate 19850202; knewOn 19821115 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 87다카2005-1 | 증명 | ¬ ShortLapsed w | claimDate 19861117; knewOn 19840112 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 88다카25168-1 | 부분 | ∀ c, c ≤ 19890801 → ¬ ShortRunOut w c ∧  | knewOn 19860801; tortOn 19860801 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 88다카32371-3 | 부분 | ∀ c, c ≤ 19900707 → ¬ ShortRunOut w c | knewOn 19870707 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 88다카32500-2 | 증명 | ¬ ShortLapsed w | claimDate 19900313; knewOn 19870313 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 89다카6584-1 | 증명 | ¬ ShortLapsed w | claimDate 19870502; knewOn 19861205 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 90다16474-2 | 증명 | Lapsed w | claimDate 19880903; tortOn 19730704 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 90다8152-2 | 부분 | ∀ c, c ≤ 19890819 → ¬ ShortRunOut w c | knewOn 19860819 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 90다카17153-2 | 증명 | Lapsed w | claimDate 19880725; knewOn 19840731 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 91다40146-2 | 증명 | Lapsed w | claimDate 19900820; knewOn 19851031 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 92다2011-1 | 증명 | Lapsed w ∧ ¬ waived | claimDate 19890519; knewOn 19860120 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 92다42583-1 | 부분 | ∃ k, knewOn k ∧ addYears k 3 = 19890928 | knewOn 19860928 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 92다42583-2 | 부분 | ∀ c, c ≤ 19901001 → ¬ ShortRunOut w c | knewOn 19871001,19871031 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 93다1770-2 | 부분 | ShortRunOut w 19880321 | knewOn 19850320 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 93다23879-1 | 증명 | Lapsed w | claimDate 19880912; knewOn 19880912 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 93다357-1 | 부분 | ∃ t, tortOn t ∧ addYears t 10 = 19910529 | tortOn 19810529 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 93다55845-1 | 부분 | ShortRunOut w 19910629 | knewOn 19880628 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 93다59304-2 | 부분 | ∀ c, c ≤ 19910617 → ¬ ShortRunOut w c | knewOn 19880617 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 94다13435-2 | 증명 | ¬ LongLapsed w | claimDate 19901115; tortOn 19870101,19870131 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 94다30263-1 | 증명 | ¬ ShortLapsed w | claimDate 19910724; knewOn 19890101 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 95다29895-3 | 증명 | DefenseBarred w | claimDate 19900123; knewOn 19810401,19810430 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 95다30352-1 | 증명 | ¬ ShortLapsed w | claimDate 19911205; knewOn 19881205 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 95다32228-1 | 증명 | ¬ ShortLapsed w | claimDate 19941109; knewOn 19911114 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 95다33450-1 | 증명 | ¬ ShortLapsed w | claimDate 19940806; knewOn 19940622 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 95다37421-1 | 증명 | Lapsed w | claimDate 19940502; knewOn 19910408 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 97다28780-1 | 부분 | ¬ ShortRunOut w 19960430 | knewOn 19930430 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 97다36613-1 | 증명 | ¬ LongLapsed w | claimDate 19930107; tortOn 19930107 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음(대상이 사인이면 10년으로 맞음)) |
+| 97다44539-1 | 증명 | Lapsed w | claimDate 19941122; tortOn 19760929 | 민법 766(법률 471, 1960.1.1)·부칙 8; 국가·지자체 5년(재정법) | 확인 못 함(5년 근거법 원문이 이력에 없음) |
+| 98다11529-3 | 부분 | ¬ ShortRunOut w 19941201 | knewOn 19911201 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 98다30285-1 | 증명 | Lapsed w | claimDate 19950420; knewOn 19911130 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 98다34126-2 | 증명 | ¬ ShortLapsed w | claimDate 19950509; knewOn 19931130 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+| 99다42797-1 | 증명 | ¬ ShortLapsed w | claimDate 19970927; knewOn 19960924 | 민법 766(법률 471, 1960.1.1)·부칙 8 | 맞음 |
+
+### lease3
+
+| 쟁점 | 종류 | 목표 | 기준 시점(대장) | 조문 판 | 판정 |
+|---|---|---|---|---|---|
+| 2000다24078-1 | 부분 | LeaseCovered w ∧ EffectiveBefore w 19950 | delivered 19950803; rivalDate 19950817 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2000다24078-2 | 증명 | OppDefeated w | delivered 19950803; seniorDate 19950817 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2000다24184-1 | 증명 | OppDefeated w | registered 19970816 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2000다37012-1 | 증명 | Opposable w ∧ MovedAgainstWill w | delivered 19920930; movedDate 19950718; registered 19921123; seniorDate 19950624 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2000다44799-1 | 부분 | ∀ r : Nat, NoNoticeBefore w r | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2000다47682-1 | 증명 | ¬ Opposable w | registered 19950412; rivalDate 19930807 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2000다58026-1 | 부분 | leased = true ∧ ∃ r : Nat, refDate w = s | delivered 19960112; regPublic 19960112; registered 19960112; rivalDate 19990628; seniorDate 19970319 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2000다61466-1 | 증명 | SmallDefeated w | delivered 19960124; demandCutoff 19980708; lostDate 19971226; registered 19960124 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2000다61466-2 | 증명 | SmallDefeated w | delivered 19960725; demandCutoff 19980708; lostDate 19971121; registered 19960826 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2000다70460-1 | 부분 | LeaseCovered w ∧ Perfected w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2000다8069-1 | 증명 | OppDefeated w | regPublic 19970730; registered 19940423; rivalDate 19970730 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2001다14733-1 | 증명 | SmallDefeated w | registered 19971227 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2001다47535-1 | 증명 | LeaseCovered w | registered 19971119 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2001다48347-1 | 증명 | OppDefeated w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2001다63216-1 | 부분 | LeaseCovered w ∧ registered = some 19960 | regPublic 19960627; registered 19960627 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2001다66291-1 | 증명 | ¬ Priority w | delivered 19960429; registered 19960423; rivalDate 19960429 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 2001다66291-2 | 증명 | ¬ Priority w | delivered 19960429; registered 19960426; rivalDate 19960429 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 2001다80204-1 | 부분 | ∀ r : Nat, rivalDate = some r → PriDefea | registered 19941206 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2001다84824-1 | 부분 | Perfected w ∧ ∃ r : Nat, rivalDate = som | delivered 19980301; registered 19980309; rivalDate 19900208,19900209 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2002다1796-1 | 증명 | Perfected w ∧ RegNotice w | delivered 19970204; regPublic 19970204; registered 19970204; seniorDate 19980718 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2002다20957-1 | 증명 | Perfected w ∧ RegNotice w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2002다20957-2 | 부분 | LeaseCovered w ∧ Perfected w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2002다38361-1 | 증명 | Opposable w ∧ Noticed w | delivered 19960703; fixedDate 19941010; regPublic 19971009; registered 19960703; rivalDate 20000518; seniorDate 19971010 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2002다59351-1 | 증명 | Perfected w ∧ RegNotice w | delivered 19961217; regPublic 19961217; registered 19961217 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2002다70075-1 | 부분 | LeaseCovered w ∧ Perfected w | registered 19990629; rivalDate 20010110 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2003다10940-1 | 증명 | OppDefeated w | regPublic 19981012; registered 19950509; seniorDate 19950621 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2003다12717-1 | 부분 | Housing w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2003다21445-1 | 증명 | PriDefeated w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2003다25461-1 | 부분 | LeaseCovered w ∧ refDate w = some 199707 | registered 19960408; rivalDate 20010510; seniorDate 19970728 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2003다2918-1 | 부분 | Housing w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2004다26133-1 | 부분 | Housing w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2005다4529-1 | 부분 | LeaseCovered w ∧ registered = some 19941 | registered 19941116 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2006다17850-1 | 증명 | PriDefeated w | regPublic 19990311; registered 19970217; rivalDate 19970417 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2006다17850-2 | 증명 | PriDefeated w | regPublic 19970418; registered 19970116; rivalDate 19970417 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2006다17850-3 | 증명 | PriDefeated w | regPublic 19970516; registered 19960325; rivalDate 19970417 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2006다9255-1 | 증명 | PriDefeated w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2007다17475-1 | 부분 | AuctionTimely w ∧ Perfected w ∧ ¬ PriLos | demandCutoff 20050319; lostDate 20051017 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2007다23203-1 | 부분 | LeaseCovered w ∧ AuctionTimely w ∧ ¬ Abu | auctionReg 20040715; delivered 20040517; fixedDate 20040611; registered 20040517 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2007다38908-1 | 부분 | LeaseCovered w ∧ Perfected w ∧ ¬ NoTitle | delivered 20040226; registered 20040226 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2007다45562-1 | 증명 | SmallDefeated w | - | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2008다65617-1 | 부분 | LeaseCovered w ∧ Perfected w ∧ ¬ NoTitle | delivered 20051019; registered 20051019 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2009다101275-1 | 부분 | (rival = .secured ∨ rival = .creditor) ∧ | fixedDate 20050321; rivalDate 20050321 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2009다101275-2 | 부분 | SmallTiming w ∧ LocIs w .other ∧ limitAt | rivalDate 20050321 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2009다15794-1 | 부분 | LeaseCovered w ∧ refDate w = some 200605 | rivalDate 20060509 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2009다26879-1 | 증명 | LeaseCovered w | rivalDate 19990130 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2012다45689-1 | 부분 | LeaseCovered w ∧ Perfected w ∧ ¬ NoTitle | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2013다27831-1 | 증명 | Priority w | delivered 20080910; fixedDate 20080910; registered 20080910 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 2013다62223-1 | 증명 | SmallDefeated w | fixedDate 20111116; registered 20111116; rivalDate 20110518 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2014다218030-1 | 증명 | AltPerfected w | altReport 20070719; delivered 20070704; fixedDate 20070704 | 출입국 88의2②(2003.3.6 시행) | 맞음(거소신고 부분은 확인 못 함) |
+| 2014다32014-1 | 부분 | Housing w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2015다14136-2 | 증명 | AltPerfected w | altReport 20120103; delivered 20090316; fixedDate 20090310 | 출입국 88의2②(2003.3.6 시행) | 맞음(거소신고 부분은 확인 못 함) |
+| 2015다254224-1 | 증명 | AltPerfected w | altReport 20090310; rivalDate 20130410 | 출입국 88의2②(2003.3.6 시행) | 맞음(거소신고 부분은 확인 못 함) |
+| 2015다254507-1 | 증명 | AltPerfected w | delivered 20130930; fixedDate 20130930; rivalDate 20121121 | 출입국 88의2②(2003.3.6 시행) | 확인 못 함(신고일 없음) |
+| 2016다248431-1 | 증명 | OppDefeated w | delivered 20080808; demandCutoff 20131211; fixedDate 20080808; registered 20080808; rivalDate 20140508; seniorDate 20120601 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2016다255361-3 | 부분 | LeaseCovered w ∧ Perfected w ∧ refDate w | rivalDate 20120330 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2017다212194-1 | 증명 | Priority w | delivered 20120717; fixedDate 20120716; registered 20120716; rivalDate 20120802 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 2017다48300-1 | 부분 | rival ≠ .secured → SmallTenant w | - | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2018다201610-1 | 부분 | Housing w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2018다44879-1 | 증명 | Opposable w ∧ lessorAuthorized ∧ Noticed | delivered 20140127; regPublic 20140127; registered 20140127; rivalDate 20170217; seniorDate 20140408 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2020다276914-1 | 증명 | OppDefeated w | fixedDate 20160414; lostDate 20180820; registered 20160414; rivalDate 20190524 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2020다38952-1 | 부분 | ¬ Sham w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2020다38952-2 | 부분 | LeaseCovered w ∧ ∃ x : Nat, delivered =  | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2021다210720-1 | 증명 | Opposable w | delivered 20111231; rivalDate 20180101 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2021다238650-1 | 부분 | LeaseCovered w ∧ Perfected w | lostDate 20190718 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2021다251929-1 | 부분 | leased = true ∧ RequisitesBy w 20150430 | delivered 20150430; fixedDate 20150430; registered 20150430 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2022다246610-1 | 부분 | LeaseCovered w ∧ rival = .auctionBuyer | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2022다255126-1 | 부분 | Housing w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 2023다201218-1 | 증명 | Opposable w ∧ lessorAuthorized | delivered 20180302; fixedDate 20180302; registered 20180302; rivalDate 20190405 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2024다268508-1 | 증명 | OppDefeated w | regPublic 20200114; registered 20180402; rivalDate 20200114 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 2025다211354-1 | 부분 | LeaseCovered w ∧ refDate w = some 201510 | rivalDate 20151013 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 83다카116-1 | 증명 | ¬ Opposable w | registered 19810502; seniorDate 19810221 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 86다카1852-1 | 부분 | leased = true ∧ refDate w = some 1982012 | seniorDate 19820121 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 86다카466-2 | 증명 | ¬ SmallPriority w | rivalDate 19830909 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 87다카2509-1 | 부분 | LeaseCovered w ∧ ¬ NoTitle w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 87다카3093-1 | 증명 | Perfected w | registered 19811217 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 88다카143-1 | 부분 | LeaseCovered w ∧ Perfected w | registered 19840418 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 89다카18648-1 | 증명 | OppDefeated w ∧ ¬ denialBarred | delivered 19841025; regPublic 19841214; registered 19841101; seniorDate 19841214 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 92다30597-1 | 증명 | ¬ Priority w | delivered 19890319; fixedDate 19900710; rivalDate 19890515 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 94다3155-1 | 부분 | LeaseCovered w ∧ rival = .transferee | rivalDate 19910729 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 94마2134-2 | 증명 | ¬ Opposable w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 94마2134-3 | 증명 | Perfected w | registered 19910608 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 95다32037-1 | 부분 | LeaseCovered w ∧ lessor = .nonOwner ∧ Pe | delivered 19931212; fixedDate 19931215; registered 19931222 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 95다46104-1 | 부분 | ∀ r : Nat, NoNoticeBefore w r | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 95다48421-1 | 부분 | rival = .transferee ∧ ∀ r : Nat, NoNotic | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 95다55474-1 | 부분 | ∀ r : Nat, NoNoticeBefore w r | delivered 19921014; registered 19921014 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 96다53628-1 | 부분 | LeaseCovered w ∧ Perfected w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 96다53628-2 | 부분 | LeaseCovered w ∧ Perfected w | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 97다11195-1 | 부분 | leased = true ∧ Perfected w | delivered 19940711; registered 19940711 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 97다22393-1 | 증명 | ¬ Priority w | delivered 19940916; fixedDate 19940916; registered 19940916; rivalDate 19940916 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 97다28407-1 | 부분 | (∃ s : Nat, seniorDate = some s ∧ Effect | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 97다28650-1 | 증명 | Priority w ∧ leaseOver | delivered 19941116; fixedDate 19941128; registered 19941116; rivalDate 19950109 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 97다43468-1 | 증명 | ¬ Priority w | registered 19960227; rivalDate 19951216 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 98다26002-1 | 증명 | ¬ Priority w | delivered 19951119; fixedDate 19951127; registered 19951127; rivalDate 19951127 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 98다34584-1 | 증명 | Priority w | delivered 19950605; fixedDate 19950605; registered 19950614; rivalDate 19951013 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 98다46938-1 | 증명 | ¬ Priority w | registered 19960924; rivalDate 19960924 | 3조의2(4188, 1989.12.30) | 맞음 |
+| 98다49753-1 | 부분 | leased = true ∧ Housing w | delivered 19960331 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 99다15597-1 | 증명 | PriDefeated w | fixedDate 19941101; regPublic 19950523; rivalDate 19950523 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 99다4207-1 | 부분 | ∀ r : Nat, NoNoticeBefore w r | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 99다4207-2 | 부분 | ∀ r : Nat, NoNoticeBefore w r | - | 주임법 3조(3379, 1981.3.5) | 확인 못 함(대장 전제에 기준일 없음) |
+| 99다44762-1 | 부분 | refDate w = some 19951006 ∧ (∃ y : Nat,  | regPublic 19950823; registered 19950823; seniorDate 19951006 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 99다51197-2 | 증명 | ¬ Opposable w | fixedDate 19970519; registered 19960501; rivalDate 19950511 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 99다59306-1 | 증명 | OppDefeated w ∧ ¬ denialBarred | regPublic 19960507; rivalDate 19971119; seniorDate 19960507 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+| 99다9981-1 | 부분 | refDate w = some 19960828 ∧ ∃ y : Nat, r | registered 19960827; seniorDate 19960828 | 주임법 3조(3379, 1981.3.5) | 맞음 |
+
+### pit96
+
+| 쟁점 | 종류 | 목표 | 기준 시점(대장) | 조문 판 | 판정 |
+|---|---|---|---|---|---|
+| 2000두10397-1 | 부분 | ¬ EraB w ∧ ¬ EraD w ∧ ¬ unfairMeans | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2000두307-1 | 부분 | EraC w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2000두307-2 | 부분 | EraC w ∧ ¬ unfairMeans | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2000두3443-1 | 증명 | Lawful w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2000두3443-2 | 증명 | ¬ CeilingExceeded w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2000두5944-2 | 부분 | StdEra w ∧ ¬ PublicGround w ∧ prelim ≠ . | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2001두5026-1 | 증명 | Unlawful w | assessDate 20000111 | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2003두10350-1 | 부분 | EraD w | transferDate 20000306 | 소득세법·시행령 양도일 관문(4803·6051·6781·7837·8144·14860·16556·19254) | 맞음(시행일만 대조, 금액·세율은 대조 안 함) |
+| 2005두12640-2 | 부분 | EraD w ∧ Found w | assessDate 20030621; transferDate 20001215 | 소득세법·시행령 양도일 관문(4803·6051·6781·7837·8144·14860·16556·19254) | 맞음(시행일만 대조, 금액·세율은 대조 안 함) |
+| 2006두16182-1 | 증명 | Lawful w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2006두7171-1 | 부분 | DealKind w ∧ Unclear w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2007두26520-1 | 부분 | EraD w ∧ FiledActual w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2009두14088-1 | 부분 | EraD w ∧ DealKind w ∧ FiledActual w | transferDate 20061207 | 소득세법·시행령 양도일 관문(4803·6051·6781·7837·8144·14860·16556·19254) | 맞음(시행일만 대조, 금액·세율은 대조 안 함) |
+| 2009두5237-1 | 부분 | final = .standard → ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2012두5770-1 | 부분 | NewActualEra w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 2013두9618-1 | 부분 | StdEra w ∧ DealKind w | transferDate 20061229 | 소득세법·시행령 양도일 관문(4803·6051·6781·7837·8144·14860·16556·19254) | 맞음(시행일만 대조, 금액·세율은 대조 안 함) |
+| 80누371-1 | 증명 | Unlawful w | transferDate 19770520 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 80누616-2 | 부분 | OldStandardGround w | transferDate 19750523 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 82누527-2 | 부분 | OldActualEra w ∧ Law1975 w ∧ NoFiling w | transferDate 19790101,19791231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 83누106-1 | 부분 | OldActualEra w ∧ Unclear w | transferDate 19790101,19801231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 83누390-1 | 부분 | OldActualEra w ∧ Law1975 w ∧ NoFiling w | transferDate 19790912 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 83누693-1 | 부분 | OldActualEra w ∧ NoFiling w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 84누244-1 | 증명 | Unlawful w | acqDate 19690602; transferDate 19800929 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 84누356-1 | 부분 | OldActualEra w ∧ Found w | transferDate 19790101,19791231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 84누395-1 | 증명 | Unlawful w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 84누402-1 | 부분 | OldActualEra w ∧ Law1975 w | acqDate 19770310 | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 84누407-1 | 부분 | OldActualEra w ∧ Law1975 w ∧ ∃ a, acqPri | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 84누410-1 | 증명 | Unlawful w | transferDate 19820104 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 85누332-2 | 부분 | OldActualEra w ∧ NoFiling w ∧ ∃ p, trans | transferDate 19820506 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 85누350-1 | 증명 | Unlawful w | transferDate 19800101,19801231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 85누438-1 | 부분 | StdEra w ∧ Found w ∧ DecLacks w 12767 19 | transferDate 19831001,19831231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 85누5-1 | 부분 | OldActualEra w ∧ ∃ a, acqPrice = some a | acqDate 19770725 | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 85누92-1 | 증명 | Lawful w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 86누321-1 | 증명 | Unlawful w | transferDate 19790711 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 86누399-2 | 부분 | OldActualEra w ∧ Found w | transferDate 19750210 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 86누46-1 | 부분 | OldActualEra w ∧ Found w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 86누484-1 | 부분 | StdEra w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 86누487-2 | 증명 | Unlawful w | acqDate 19750915; assessDate 19850214; transferDate 19810611 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 86누568-1 | 증명 | Unlawful w | acqDate 19680603; transferDate 19800408 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 86누639-1 | 부분 | ¬ PublicConfirmed w → ¬ DealKind w | transferDate 19831226 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 86누752-1 | 증명 | Unlawful w | acqDate 19820411; assessDate 19850322; transferDate 19840223 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 87누713-2 | 부분 | FilingGround w → DecHas w 14083 19940101 | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 87누757-1 | 부분 | EraB w → DecLacks w 14083 19940101 → Law | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 87누767-1 | 부분 | Dec1996Off w → (∃ a, acqPrice = some a)  | acqDate 19820904; transferDate 19831228 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 87누87-1 | 부분 | Dec1996Off w → Unlawful w | acqDate 19821227; transferDate 19830414 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 88누10619-1 | 부분 | Dec1996Off w → StdEra w ∧ FilingGround w | transferDate 19830101,19831231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 88누11032-1 | 부분 | NoFiling w ∧ (docsByFinalDeadline = fals | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 88누12011-1 | 부분 | PublicConfirmed w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 88누2533-1 | 부분 | OneSideFound w ∧ PublicConfirmed w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 88누2908-1 | 부분 | StdEra w ∧ NoFiling w ∧ (docsByFinalDead | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 88누6245-1 | 증명 | ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 88누6559-1 | 증명 | ¬ FilingGround w | transferDate 19850301,19850713 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 88누9565-1 | 부분 | StdEra w → assessed = .actual → Unlawful | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 89누1377-1 | 부분 | OldActualEra w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 89누1971-1 | 증명 | Unlawful w | transferDate 19820320 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 89누7566-1 | 부분 | StdEra w → Lawful w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 89누7733-1 | 증명 | DealKind w | acqDate 19870822; transferDate 19870925 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 89누8071-1 | 부분 | StdEra w ∧ (¬ PublicConfirmed w → ¬ Deal | transferDate 19860124 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 90누103-1 | 증명 | ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 90누10315-1 | 증명 | Lawful w | transferDate 19871223 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 90누1663-1 | 부분 | StdEra w ∧ DecLacks w 12767 19890801 ∧ t | transferDate 19870722 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 90누2666-2 | 증명 | ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 90누3102-1 | 부분 | EraB w ∧ DecLacks w 12767 19890801 | transferDate 19880101,19881231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 90누3102-2 | 증명 | Lawful w | acqDate 19830101,19861231; transferDate 19850101,19861231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 90누5429-1 | 부분 | StdEra w ∧ FilingGround w | transferDate 19880101,19881231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 90누6781-1 | 부분 | Dec1996Off w ∧ DecLacks w 12767 19890801 | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 90누7142-1 | 증명 | Lawful w | acqDate 19780418; transferDate 19870403 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 90누8558-1 | 부분 | DealKind w → PublicConfirmed w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 90누8558-2 | 증명 | ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 90누9278-1 | 부분 | EraB w ∧ DecLacks w 12767 19890801 | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 90누9810-1 | 증명 | DealKind w | acqDate 19870619; transferDate 19871205 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 91누4287-1 | 부분 | EraB w ∧ DecLacks w 14083 19940101 ∧ NoF | assessDate 19900117,19900518; transferDate 19890404 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 91누4393-1 | 증명 | ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 91누4829-1 | 부분 | EraB w ∧ DecHas w 12767 19890801 ∧ ¬ Wit | acqDate 19870923,19880915; transferDate 19890928 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 91누7668-1 | 증명 | ¬ DealGround w | transferDate 19870629 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 92누11282-1 | 부분 | StdEra w ∧ DecHas w 12767 19890801 | transferDate 19890927 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 92누15352-1 | 증명 | Lawful w | transferDate 19891101,19900531 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 92누15352-2 | 증명 | ¬ CeilingExceeded w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 92누18498-1 | 부분 | StdEra w ∧ NoFiling w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 92누4710-1 | 증명 | Lawful w | transferDate 19870813 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 92누4710-2 | 증명 | Lawful w | transferDate 19870813 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 92누619-1 | 부분 | StdEra w ∧ DealExcluded w | acqDate 19850110; transferDate 19900306 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 92누7290-1 | 부분 | DealKind w ∧ ¬ FilingGround w | acqDate 19880724; transferDate 19890712 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 92누7818-1 | 부분 | WithinYear w ∧ ¬ DealExcluded w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 92누7887-3 | 증명 | ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 93누15090-1 | 부분 | StdEra w ∧ ¬ PublicGround w ∧ DealKind w | transferDate 19890801,19891231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 93누18884-1 | 부분 | StdEra w ∧ ¬ PublicGround w ∧ NoFiling w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 93누18884-2 | 부분 | StdEra w ∧ ¬ PublicGround w ∧ NoFiling w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 93누2360-1 | 증명 | ¬ FilingGround w | transferDate 19890315 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 93누23930-1 | 증명 | Unlawful w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 93누23930-2 | 부분 | OneSideFound w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 93누5857-1 | 부분 | largeScale → Lawful w | acqDate 19890517; transferDate 19900101,19901231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 93누845-1 | 부분 | EraB w ∧ DecLacks w 12767 19890801 | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 93누852-1 | 부분 | StdEra w ∧ ¬ PublicGround w ∧ (¬ FilingG | assessDate 19900618; transferDate 19890825,19891231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 94누1142-1 | 부분 | StdEra w ∧ DealExcluded w | acqDate 19780418; transferDate 19900930 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 94누6840-3 | 부분 | Dec1996Off w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 94누9993-1 | 부분 | EraB w ∧ DecHas w 12767 19890801 | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 94누9993-2 | 부분 | EraB w ∧ ¬ DealExcluded w | acqDate 19860321 | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 95누17960-3 | 부분 | StdEra w ∧ NoFiling w | acqDate 19910405; transferDate 19920929 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 95누18567-1 | 부분 | EraB w ∧ DealKind w | acqDate 19880902; transferDate 19880925 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 95누3183-1 | 부분 | assessed = .standard ∧ EraB w ∧ DecLacks | acqDate 19880216; transferDate 19890208 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 95누6090-1 | 증명 | ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 96누10072-1 | 부분 | EraB w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 96누341-1 | 증명 | ¬ DealGround w | acqDate 19880101,19881231; assessDate 19940727; transferDate 19890211 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 96누5810-3 | 증명 | Lawful w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 96누6578-3 | 부분 | StdEra w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 96누860-2 | 부분 | EraB w ∧ ¬ PublicGround w ∧ ∀ g, standar | transferDate 19910101,19911231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 97누10895-3 | 부분 | EraB w ∧ DecHas w 14083 19940101 ∧ ¬ Pub | acqDate 19891018; transferDate 19941226 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 97누14187-1 | 부분 | StdEra w ∧ ¬ FilingGround w ∧ ¬ PublicGr | transferDate 19921105 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 97누16190-2 | 부분 | EraB w ∧ NoFiling w ∧ Found w ∧ ¬ Public | assessDate 19940416; transferDate 19920411 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 97누2771-1 | 증명 | Lawful w | acqDate 19850115; transferDate 19921002 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 97누6629-1 | 증명 | Lawful w | assessDate 19960916; transferDate 19920101,19921231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 98두1123-3 | 부분 | StdEra w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 98두16088-1 | 부분 | EraC w | assessDate 19960101 | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 98두19841-1 | 증명 | ¬ CeilingExceeded w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 98두19841-2 | 부분 | StdEra w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 98두2461-1 | 부분 | StdEra w ∧ DealExcluded w | transferDate 19910727,19911231 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 98두3532-1 | 증명 | ¬ FilingGround w | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 98두5811-2 | 부분 | EraC w ∧ ¬ largeScale | assessDate 19960516; transferDate 19890529,19901108 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 98두8827-1 | 증명 | Lawful w | assessDate 19950816; transferDate 19940210,19940303 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 98두8834-1 | 부분 | StdEra w ∧ DealExcluded w | transferDate 19940420,19940503 | 소득세법·시행령 양도일 관문(3271·3576·4281·12767 등) | 확인 못 함(해당 개정 부칙이 이력에 없음(1994년 전부개정 전)) |
+| 98두908-1 | 부분 | NoFiling w ∧ ¬ FiledActual w ∧ ¬ Effecti | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+| 99두7227-1 | 부분 | Dec1996Off w ∧ LawLacks w 6051 20000101 | - | 소득세법·시행령 양도일 관문 | 확인 못 함(대장 전제에 양도일 없음) |
+
+### traffic3
+
+| 쟁점 | 종류 | 목표 | 기준 시점(대장) | 조문 판 | 판정 |
+|---|---|---|---|---|---|
+| 2001도2939-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2001도4283-1 | 증명 | Consented w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2003도1895-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2003도1895-2 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2003도3529-1 | 부분 | PedProtected w | accidentDate 20020508 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 2004도4693-1 | 증명 | Barred w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2007도828-2 | 부분 | charge = .injury ∧ lawHas w 4548 ∧ victi | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2007도9598-1 | 부분 | pedOnCrosswalk = true ∧ pedLight ≠ .red | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2008도2092-1 | 증명 | ¬ Insured w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2009도12671-1 | 증명 | Excluded3 w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2009도8222-1 | 증명 | Excluded3 w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2010도3436-1 | 증명 | Barred w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2011도17117-1 | 증명 | Excluded3 w | accidentDate 20110521 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 2011도3970-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2011도6273-1 | 증명 | ¬ Insured w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2012도11431-1 | 부분 | Insured w ∧ charge = .injury | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2012도568-1 | 증명 | ¬ Consented w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2013도10958-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2014도3235-1 | 부분 | ¬ GroundMet w (.clause .expressway) | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2015도3107-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2016도17442-1 | 부분 | charge = .injury ∧ pedLight ≠ .red ∧ fai | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2016도18941-1 | 증명 | RaisedGroundsFail w | accidentDate 20150615 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 2016도21034-1 | 부분 | accusedDrove = true ∧ ByTraffic w ∧ Insu | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2016도21034-2 | 증명 | Prosecutable w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2017도9392-1 | 증명 | AnyClauseAct w | accidentDate 20160514 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 2020도17724-1 | 증명 | Excluded3 w | accidentDate 20200204 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 2020도8675-1 | 증명 | AnyClauseAct w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2021도11126-1 | 증명 | ¬ Consented w | accidentDate 20181119 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 2022도12175-1 | 증명 | Barred w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2024도15542-1 | 부분 | Covered w ∧ RaisedFail4 w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2024도16742-1 | 증명 | Excluded3 w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 2025도1049-2 | 증명 | Barred w | accidentDate 20220722 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 2025도14445-1 | 증명 | Excluded3 w | accidentDate 20230627 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 83도1052-1 | 증명 | ¬ Consented w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 83도3006-4 | 부분 | Covered w | accidentDate 19830105 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 84도182-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 84도2208-1 | 부분 | Covered w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 84도2923-1 | 증명 | RaisedGroundsFail w | accidentDate 19831109 | 교특법 3·4조(3490, 1982.1.1) | 맞음 |
+| 84도473-1 | 증명 | ¬ Consented w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 85도384-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 87도2171-1 | 증명 | AnyClauseAct w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 87도2173-1 | 부분 | keptAcross = false → RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 88도2010-1 | 부분 | keptAcross = false → RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 90도2420-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 91도2674-2 | 부분 | ∀ gs, raised = some gs → Ground.clause . | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 93도1118-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 95도1928-1 | 증명 | AnyClauseAct w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 98도832-1 | 증명 | AnyClauseAct w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 98도832-2 | 증명 | Barred w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+| 99도3716-1 | 증명 | RaisedGroundsFail w | - | 교특법 3·4조(3490, 1982.1.1) | 확인 못 함(대장 전제에 사고일 없음) |
+
+### wage36
+
+| 쟁점 | 종류 | 목표 | 기준 시점(대장) | 조문 판 | 판정 |
+|---|---|---|---|---|---|
+| 2002도3666-1 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2002도5044-1 | 증명 | Exempt w | authLost 19991004; endDate 19990930 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2002도5721-1 | 증명 | Employer w | endDate 20000203 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2002도649-1 | 증명 | Employer w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2005도157-1 | 부분 | Employer w ∧ Terminated w ∧ impossible | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2005도4462-1 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2005도8364-2 | 부분 | ¬ Employer w | endDate 20020711 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2005도9230-1 | 부분 | Terminated w ∧ ¬ Excused w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2006도300-1 | 증명 | Employer w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2006도7329-1 | 증명 | ¬ Offense w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2006도7329-2 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2007도1539-1 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2007도1807-1 | 증명 | ¬ Offense w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2007도3436-1 | 부분 | NonPayment w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2007도4171-1 | 부분 | Terminated w ∧ Employer w ∧ ¬ NoIntent w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2007도97-1 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2009도2357-1 | 증명 | Terminated w | endDate 20070822 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2009도2357-2 | 부분 | Terminated w ∧ owed | endDate 20070822 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2009도2357-3 | 증명 | ¬ Offense w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2009도7722-2 | 증명 | Exempt w | authLost 20080418; endDate 20080405 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2009도7908-1 | 증명 | ¬ Offense w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2009도8248-1 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2010도14693-1 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2011도10539-1 | 부분 | Employer w ∧ ¬ Excused w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2011도3015-1 | 부분 | worker ∧ Terminated w ∧ NonPayment w ∧ ¬ | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2014도15915-1 | 증명 | ¬ Offense w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2015도13909-2 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2015도15317-1 | 증명 | ¬ Offense w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2015도15317-2 | 증명 | ¬ Offense w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2018도2720-1 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2020노1052-1 | 증명 | Offense w ∧ ¬ NoIntent w | endDate 20180627 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2020노1052-2 | 증명 | Offense w ∧ ¬ NoIntent w | endDate 20180627 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2020도10392-1 | 증명 | Employer w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2022도2188-1 | 부분 | worker ∧ Terminated w ∧ owed | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 2022도742-1 | 부분 | worker ∧ Employer w ∧ Terminated w ∧ Non | endDate 20180627 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2022도742-2 | 증명 | Exempt w | endDate 20180627 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2023도188-1 | 증명 | Terminated w ∧ NonPayment w ∧ ¬ Extended | endDate 20210528; extAgreedOn 20210528; unpaidThrough 20210616 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 2024도20470-1 | 증명 | Employer w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 83도1850-1 | 증명 | Employer w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 86도830-1 | 증명 | Exempt w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 89도1191-1 | 증명 | ¬ Offense w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 94도1477-1 | 증명 | Exempt w | authLost 19920928 | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 94도1477-2 | 증명 | Exempt w | authLost 19930701; endAfterAuthLost 19930701 | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 94도1724-1 | 증명 | Exempt w | endDate 19911202 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 94도1724-2 | 부분 | Employer w ∧ Terminated w ∧ NonPayment w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 96도133-1 | 부분 | Employer w ∧ NonPayment w ∧ ¬ Excused w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+| 97도1091-1 | 증명 | Terminated w ∧ NonPayment w ∧ ¬ Extended | endDate 19950215 | 근기법 금품청산 14일(1980.12.31 이후) | 맞음(벌칙·사업장 규모는 대조 안 함) |
+| 97도813-1 | 증명 | Employer w | - | 근기법 금품청산 14일 | 확인 못 함(대장 전제에 퇴직일 없음) |
+
+### lux13
+
+| 쟁점 | 종류 | 목표 | 기준 시점(대장) | 조문 판 | 판정 |
+|---|---|---|---|---|---|
+| 2003두2847-1 | 부분 | Attached w ∧ PropLandOk w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 2005두197-1 | 증명 | ¬ DanceVenue w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 2007두10303-1 | 부분 | Used w ∧ PropLandOk w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 2009두23938-1 | 증명 | Excepted w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 2011두25142-1 | 증명 | Heavy w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 2012두9192-2 | 부분 | LawV w 4128 99999 19900101 99991231 ∧ La | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 2014두12529-1 | 부분 | VillaInForce w ∧ Attached w ∧ PropLandOk | date 20090618 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 2017두56681-1 | 증명 | Excepted w | date 20160419 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 2017두56681-2 | 증명 | Excepted w | date 20160601 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 81누118-1 | 부분 | Attached w ∧ residedIn = false ∧ leisure | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 83누32-1 | 부분 | dwelling = true ∧ FloorOver w (pyeongT 1 | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 83누568-1 | 부분 | dwelling = true ∧ FloorOver w (pyeongT 1 | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 84누263-1 | 증명 | HouseAreaMet w | date 19820610 | 지방세법 시행령 84의3(7532·9702·11571) | 맞음(주택 연면적·가액 값만 대조) |
+| 85누10-2 | 부분 | VenueListed w ∧ Used w ∧ tax = .acquisit | date 19820701; priorAcq 19810525 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 85누263-1 | 부분 | inSubstance → Heavy w | date 19830516 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 85누68-1 | 증명 | ¬ Heavy w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 85누732-1 | 증명 | HouseAreaMet w | date 19840601 | 지방세법 시행령 84의3(7532·9702·11571) | 맞음(주택 연면적·가액 값만 대조) |
+| 86누271-1 | 부분 | Used w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 89누3922-1 | 증명 | Heavy w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 89누3922-2 | 증명 | Heavy w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 89누5638-1 | 증명 | Heavy w | date 19851026 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 90누4921-1 | 부분 | Excepted w → ∃ d, date = some d ∧ 199401 | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 90누7845-1 | 부분 | Excepted w → ∃ d, date = some d ∧ 199401 | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 91누11889-1 | 부분 | DanceVenue w | date 19890710 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 92누12667-1 | 부분 | tax = .acquisition ∧ dwelling = true ∧ H | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 92누15154-2 | 부분 | Used w ∧ Attached w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 92누930-1 | 부분 | ¬ Used w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 93누7013-1 | 증명 | Heavy w | date 19901207 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 93누74-1 | 증명 | VenueListed w | date 19901016 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 93누74-2 | 증명 | Recaptured w | date 19901016; priorAcq 19900830 | 지방세법 시행령 84의3 | 확인 못 함(이 갈래의 당시 값을 대조 안 함) |
+| 96누12634-3 | 부분 | DecreeV w 13033 15982 19900601 19990101 | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 96누3258-1 | 증명 | HouseAreaMet w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 96누8789-2 | 증명 | Heavy w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 96누8789-3 | 증명 | Heavy w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 97누7851-1 | 부분 | OldRule w 499 592 19891113 19930910 ∧ ∃  | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 97누9154-1 | 증명 | ¬ RoomVenue w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
+| 99두9919-2 | 증명 | ¬ Heavy w | - | 지방세법 시행령 84의3 | 확인 못 함(대장 전제에 취득일 없음) |
