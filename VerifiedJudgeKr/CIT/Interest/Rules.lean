@@ -323,8 +323,8 @@ def demolitionYearsSure (y d : Nat) : Nat := if 2000 ≤ y ∧ 19971231 ≤ d th
 def DemolitionExempt (w : World) : Prop :=
   w.ground = .unused ∧ ¬ w.demolitionForeseen ∧
   ∃ d s e, w.demolishedOn = some d ∧ w.fiscalStart = some s ∧ w.fiscalEnd = some e ∧ 19860101 ≤ s ∧ d ≤ e ∧
-    s < d + demolitionYearsMax (s / 10000) * 10000 ∧
-    ((d ≤ s ∧ e < d + demolitionYearsSure (s / 10000) d * 10000) ∨ w.demolitionPeriodMet)
+    s ≤ d + demolitionYearsMax (s / 10000) * 10000 ∧
+    ((d ≤ s ∧ e ≤ d + demolitionYearsSure (s / 10000) d * 10000) ∨ w.demolitionPeriodMet)
 
 /-- 손금불산입 대상 부동산.
 [법리] 보험사업자가 보험업법령의 한도 안에서 보유한 부동산은 업무에 직접 사용하는 것이다(99두11738). 제1호(미사용)에만 미친다.
