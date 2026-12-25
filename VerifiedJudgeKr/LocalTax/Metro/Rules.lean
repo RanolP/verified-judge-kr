@@ -125,7 +125,7 @@ structure World where
   eventDate : Option Date
   -- 설립·설치한 곳, 전입해 온 곳.
   eventPlace : Option Place
-  -- 전입 전에 본점·지점 등이 있던 곳.
+  -- 전입 전에 본점·지점 등이 있던 곳. 지점 갈래에서는 `branchIsMovedHq`가 some true일 때 종전 본점이 있던 곳.
   fromPlace : Option Place
   -- 법원이 본점·지점 등을 옮긴 사실을 인정했다(some true) / 옮겼다고 인정하지 않았다(some false).
   -- 등기부와 달리 "실질적으로 전입했다"는 판단은 여기에 넣지 않고 deFactoMove로 받는다.
@@ -304,6 +304,11 @@ def RouteOk (w : World) : Prop :=
         (f ≠ .seoul ∨ p = .seoul ∨ Off w 11751 19850826 ∨ w.seoulExitEntry)) ∨
      (f = .capital ∧ p = .seoul ∧ (NewRegime w ∨ On w 9702 19800101)))
 
+/-- 지점으로 본 곳이 같은 대도시 안에서 옮겨 온 본점이다. 대도시 밖에서 온 본점은 여기에 들지 않는다. -/
+def MovedHqWithinMetro (w : World) : Prop :=
+  w.branchIsMovedHq = some true ∧
+    ∃ f p, w.fromPlace = some f ∧ w.eventPlace = some p ∧ InMetro w f ∧ f.area = p.area
+
 /-- 처분이 계기로 본 일이 법 제138조 제1항 제3호(제13조 제2항 제1호)의 설립·설치·전입이다. -/
 def TriggerMet (w : World) : Prop :=
   match w.eventKind with
@@ -313,7 +318,7 @@ def TriggerMet (w : World) : Prop :=
   | .takeover => DormantOn w ∧ (∃ g, w.dormantGround = some g) ∧ ∃ p, w.eventPlace = some p ∧ InMetro w p
   /- [법리] 지점·분사무소는 본점 이외에 따로 설치한 사업소다(84누687). 같은 대도시에 본점을 둔 법인이 지점설치등기를
   했어도 사실상 본점을 그곳으로 옮긴 것이면 지점 설치가 아니다(89누7207, 98두11786). -/
-  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ w.branchIsMovedHq ≠ some true
+  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ ¬ MovedHqWithinMetro w
   /- [법리] 실질적인 본점 전입도 전입이다(2006두2503). -/
   | .relocation => RouteOk w ∧ (w.moved = some true ∨ w.deFactoMove)
 

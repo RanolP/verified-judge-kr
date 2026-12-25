@@ -212,7 +212,7 @@
    ],
    "status": "proved",
    "note": "s11은 법령 인용으로 시작하지만 중심은 '원심이 적법하게 확정한 바에 따르면' 뒤의 사실이라 fact로 분류했다. 건물 1~3층은 임대했으나 법원은 부동산 전체를 중과 대상으로 보았다(면적 안분은 판단하지 않았다).",
-   "proof": "have ht : taxDate w = some 19820225 := by simp [taxDate, hf.f5, hf.f10]\nsimp only [Heavy, hf.f4]\nrefine ⟨?_, ?_, ?_⟩\n· simp only [TriggerMet, hf.f6]\n  exact ⟨⟨.seoul, hf.f8, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19820225, ht, by decide⟩))⟩, by simp [hf.f13]⟩\n· exact ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩\n· exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820225, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820225, ht, by decide⟩⟩, ⟨19780723, 19820218, hf.f7, hf.f11, by decide, by decide⟩, ha.a2⟩)))",
+   "proof": "have ht : taxDate w = some 19820225 := by simp [taxDate, hf.f5, hf.f10]\nsimp only [Heavy, hf.f4]\nrefine ⟨?_, ?_, ?_⟩\n· simp only [TriggerMet, hf.f6]\n  exact ⟨⟨.seoul, hf.f8, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19820225, ht, by decide⟩))⟩, by simp [MovedHqWithinMetro, hf.f13]⟩\n· exact ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩\n· exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820225, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820225, ht, by decide⟩⟩, ⟨19780723, 19820218, hf.f7, hf.f11, by decide, by decide⟩, ha.a2⟩)))",
    "model": "eventKind := .branch\neventDate := some 19780723\neventPlace := some .seoul\npropPlace := some .seoul\nregDate := some 19820225\nacqDate := some 19820218\nbranchRegistered := some true\nbranchSubstance := True\nownUse := True",
    "same_case_doctrine": []
   }

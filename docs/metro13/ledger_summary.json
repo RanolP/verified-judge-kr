@@ -7,7 +7,7 @@
    "sentences_used": 303,
    "lower_court_premises": 4,
    "proved": 15,
-   "assessments": 17,
+   "assessments": 16,
    "with_assess": 11,
    "same_case": 9,
    "unproved": 20,
@@ -32,7 +32,7 @@
   },
   "holdout": {
    "issues": 72,
-   "sentences_used": 595,
+   "sentences_used": 597,
    "lower_court_premises": 14,
    "proved": 27,
    "assessments": 33,
