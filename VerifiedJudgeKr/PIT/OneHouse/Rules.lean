@@ -121,6 +121,8 @@ structure Holding where
   bothAdjusted : Bool := false
   /-- 상속받은 주택이면, 상속개시 당시 상속인과 피상속인이 1세대였다. -/
   decedentSameHousehold : Bool := false
+  /-- 제155조 장기임대주택(거주주택 특례의 다른 주택)이라고 판결문이 인정했다. -/
+  longRental : Bool := false
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
@@ -457,7 +459,10 @@ def MergeOk (w : World) (o : Holding) : Prop :=
 /-- 이 파일이 요건을 옮기지 않은 특례(상속·공동상속·농어촌·귀농주택, 입주권·분양권 특례).
 판결문이 그 자산을 상속·귀농주택이나 입주권·분양권으로 인정한 경우에만 문제된다. 적용 여부는 `specialApplies`(평가)다. -/
 def SpecialOk (w : World) (o : Holding) : Prop :=
-  (o.how = .inherited ∨ o.how = .rural ∨ o.kind = .memberRight ∨ o.kind = .presale) ∧ w.specialApplies o
+  (o.how = .inherited ∨ o.how = .rural ∨ o.kind = .memberRight ∨ o.kind = .presale ∨
+    -- 장기임대주택과 거주주택(영 제23218호 부칙 제2조: 2011. 10. 14. 이후 양도분, 거주주택 2년 거주).
+    -- 임대 요건·횟수 제한 등 나머지는 `specialApplies`.
+    (o.longRental = true ∧ On w 23218 20111014 ∧ Res w 24)) ∧ w.specialApplies o
 
 /-- 양도일 현재 1주택이거나, 특례로 1주택으로 본다.
 조합원입주권 양도에는 "양도일 현재 다른 주택이 없는 경우"(구 제155조 제16항)와
