@@ -24,19 +24,16 @@ namespace I1
 [s12] 원문: "위와 같은 원심의 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "위 전광판들의 리스이용자로서 위 전광판들을 주로 사용하는 디지틀조선애드가 부담하여야 할 비용" -/
-  f1 : w.otherMainlyUses = some true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [원심 서울고등법원 2006-11-07 선고 2004누22574 · a28] 원문: "특별한 사정이 없는 한 디지틀조선애드가 리스이용자인 전광판들은 원고가 직접 사용하지 아니하고"
   상급심이 수긍함: [s12] "위와 같은 원심의 사실인정과 판단은 정당하고" -/
   a1 : w.directlyUses = some false
+  /-- [s12] 원문: "위 전광판들의 리스이용자로서 위 전광판들을 주로 사용하는 디지틀조선애드가 부담하여야 할 비용" -/
+  a2 : w.otherMainlyUses = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
-  have h : OtherUsersExpense w := ⟨ha.a1, hf.f1⟩
+theorem holding (w : World) (ha : Assessments w) : Barred w := by
+  have h : OtherUsersExpense w := ⟨ha.a1, ha.a2⟩
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
@@ -47,8 +44,8 @@ def model : World :=
     directlyUses := some false
     otherMainlyUses := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

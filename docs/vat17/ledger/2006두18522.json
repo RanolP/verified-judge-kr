@@ -342,14 +342,7 @@
     "src": "s12",
     "quote": "위와 같은 원심의 사실인정과 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s12",
-     "quote": "위 전광판들의 리스이용자로서 위 전광판들을 주로 사용하는 디지틀조선애드가 부담하여야 할 비용",
-     "prop": "w.otherMainlyUses = some true"
-    }
-   ],
+   "findings": [],
    "model": "directlyUses := some false\notherMainlyUses := some true",
    "status": "proved",
    "assessments": [
@@ -364,10 +357,17 @@
       "quote": "위와 같은 원심의 사실인정과 판단은 정당하고"
      },
      "note": "원심 판단. 같은 문장에서 특별한 사정(공유·지위 승계)은 증거가 없다고 배척했다. 직접 사용하지 않는다는 요건을 판단으로 채우므로 판단 조건부."
+    },
+    {
+     "name": "a2",
+     "src": "s12",
+     "quote": "위 전광판들의 리스이용자로서 위 전광판들을 주로 사용하는 디지틀조선애드가 부담하여야 할 비용",
+     "prop": "w.otherMainlyUses = some true",
+     "note": "\"주로 사용\"은 이 법원이 수긍한 원심의 판단 문장 안의 것. 두 요건이 모두 판단이라 판단 조건부."
     }
    ],
    "goal": "Barred w",
-   "proof": "have h : OtherUsersExpense w := ⟨ha.a1, hf.f1⟩\nsimp [Barred, h]",
+   "proof": "have h : OtherUsersExpense w := ⟨ha.a1, ha.a2⟩\nsimp [Barred, h]",
    "same_case_doctrine": []
   },
   {
