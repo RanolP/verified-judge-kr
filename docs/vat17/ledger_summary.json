@@ -29,8 +29,8 @@
    "assessments": 0,
    "proved_pure": 1,
    "same_case": 1,
-   "unproved:rule_gap": 12,
-   "unproved:no_facts": 1
+   "unproved:rule_gap": 11,
+   "unproved:no_facts": 2
   }
  }
 }

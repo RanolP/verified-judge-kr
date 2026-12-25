@@ -91,10 +91,14 @@ def NoInvoice (w : World) : Prop := w.invoiceReceived = some false
 주장하는 자가 증명해야 하므로(2002두2277), 전제는 '그 사정이 인정되지 않는다'이다. -/
 def FalseSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ ¬ w.noFaultRecognized
 
-/-- 구법 제17조 제2항 제1호의2 본문: 공급가액·공급받는 자의 등록번호가 사실과 다름. 단서(착오 기재 등)는
-`Excused`로 따로 둔다. 단서가 다툼인 쟁점에서는 이 본문만으로 증명하지 않는다. -/
+/-- 구 시행령 제60조 제2항 제2호: 착오 기재이고 거래사실이 확인됨. -/
+def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed ∧ w.issuedAfterPeriod ≠ some true
+
+/-- 구법 제17조 제2항 제1호의2: 공급가액·공급받는 자의 등록번호가 사실과 다름. 같은 호 단서의 위임(구 시행령
+제60조 제2항)에 따른 착오 기재 예외(`MistakeExcused`)는 사유에서 뺀다. 착오가 아니거나 거래사실이 확인되지 않는다는
+전제가 없으면 이 사유는 서지 않는다. -/
 def FalseItem (w : World) : Prop :=
-  Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs
+  (Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs) ∧ ¬ MistakeExcused w
 
 /-- 거래징수된 부가가치세가 없으면 매입세액이 없다(구법 제17조 제1항). -/
 def NoVat (w : World) : Prop := w.vatCharged = some false
@@ -148,9 +152,6 @@ def Barred (w : World) : Prop :=
 세금계산서에는 적용되지 않는다. [법리] 2002두5771: 제2호도 실제 작성이 거래시기와 같은 과세기간일 때에 한한다.
 제3호는 문언이 그 과세기간 안의 교부를 요구한다. 과세기간 뒤의 교부특례(`IssueSpecialExcused`)는 따로 둔다
 (특례로 과세기간 뒤에 교부한 세금계산서의 다른 기재 착오는 이 조건 때문에 담지 못한다). -/
-
-/-- 구 시행령 제60조 제2항 제2호: 착오 기재이고 거래사실이 확인됨. -/
-def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed ∧ w.issuedAfterPeriod ≠ some true
 
 /-- 구 시행령 제60조 제2항 제3호: 공급시기 뒤에 교부받았으나 그 공급시기의 과세기간 안(2000. 1. 1.부터).
 [법리] 2006두9900: 세금계산서의 기재사항으로 거래사실이 확인되어야 한다. -/
