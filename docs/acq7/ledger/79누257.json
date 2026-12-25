@@ -181,8 +181,8 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "subject := .shares\nsharesAcquired := True\nratioAfter := 8196",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "1973년 취득의 과점주주 기준(구 지방세법 제23조 제3항, 주주 수에 따라 50·60·70%)이 규칙에 없다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이전 최고 지분율(priorMax), 간주취득 대상 법인 부동산 보유(corpHasProperty), 주주권을 행사할 지위(canExercise)를 말하는 인정사실 문장이 판결문에 없다. 다툼(1973년 신주 인수가 주식 취득인지)은 1977년 전에는 걸리지 않는 SourceOk로 담겨 있다. 1973년 기준(구 지방세법 제23조 제3항, 주주 수에 따라 50·60·70%)은 규칙에 없으나 81.96%는 어느 단계도 넘어 이것이 증명을 막지는 않는다.",
    "same_case_doctrine": []
   }
  ]
