@@ -285,3 +285,38 @@ for a,ns in A.items():
                 if hit: rows.append(dict(area=a,pred=hit[0],id=it['id'],st=st,name=p['name'],src=p['src'],prop=p['prop'],quote=p.get('quote') or '',text=S.get(p['src'],{}).get('text',''),cls=S.get(p['src'],{}).get('class')))
 json.dump(rows,open(sys.argv[1],'w'),ensure_ascii=False)
 ```
+
+## 8. 고친 결과
+
+기준 커밋 `8b085598`. "틀림" 10건(증명 4, 부분 5, 미증명 1)의 판결 전문(대법원)을 읽고 고쳤다. 위 1~7절의 표는 고치기 전 상태다. 사람 검토 전이다.
+
+10건 모두 이 법원의 판단이거나 이 법원이 수긍한 원심 판단이어서 `findings`에서 `assessments`로 옮겼다. 파기·배척된 판단은 없었다.
+
+| 쟁점 | 문장 | 누구의 판단 | 처리 |
+|---|---|---|---|
+| pit88 96누8901-1 | s13 (s12) | 원심, s13에서 수긍 | 옮김 f1→a1. 증명 유지 |
+| pit88 98두5811-1 | s9 | 원심, s9에서 "정당" | 옮김 f3→a1. 증명 유지 |
+| pit88 2010두23644-1 | s18 | 이 법원(전원합의체) | 옮김 f3→a2. 부분 증명 유지 |
+| copyright 2011도10872-1 | s11 | 원심의 전제, s11에서 수긍 | 옮김 f1→a2. 증명 유지 |
+| copyright 2016도8040-1 | s12 (s14) | 이 법원 (원심은 무죄, 파기) | 옮김 f1→a1. 증명 유지 |
+| copyright 2004다18736-1 | s10 | 이 법원 | 옮김 f1→a2. 부분 증명 유지(아래) |
+| copyright 2005다44138-1 | s11 | 이 법원 | 옮김 f2→a1. 부분 증명 유지 |
+| cit25 92누18320-1 | s13 | 원심, s13에서 수긍 | 옮김 f1→a2. 부분 증명 삭제: 목표가 옮긴 전제 그 자체였다 |
+| gift2 2022두51567-1 | s33 | 이 법원 | 옮김 f2→a1. 부분 증명 유지 |
+| acq7 2003두13342-1 | s8 | 원심, s8에서 "정당" | 옮김 f3→a1. 미증명 유지 |
+
+`evaluative`에 넣은 이름 7개: `void`(pit88), `obsceneContent`, `principalInfringementOngoing`, `similarPartsFromOriginal`(copyright), `soldBelowNormal`(cit25), `relatedToCounterparty`(gift2), `prescriptionDone`(acq7). `partsInEarlierWorks`는 애매로 둔 2002도965·2008도29의 전제가 아직 facts로 쓰고 있어 넣지 않았다. 규칙(`Rules.lean`)은 바꾸지 않았다.
+
+| 영역 | 증명 | 부분 증명 | 판단 전제 없는 증명 | 받은 판단 전제(증명) |
+|---|---|---|---|---|
+| pit88 | 59 → 59 | 13 → 13 | 53 → 51 | 9 → 11 |
+| copyright | 82 → 82 | 15 → 15 | 30 → 29 | 87 → 89 |
+| cit25 | 10 → 10 | 10 → 9 | 6 → 6 | 4 → 4 |
+| gift2 | 29 → 29 | 9 → 9 | 11 → 11 | 21 → 21 |
+| acq7 | 53 → 53 | 0 → 0 | 43 → 43 | 11 → 11 |
+
+남은 것(사람이 정할 것):
+
+- 2016도8040-1의 f2·f3은 "애매"로 두었다. f2의 인용에도 "침해행위"·"범행"이라는 평가가 들어 있어, 이 증명은 여전히 그 평가를 facts로 받는 부분이 있다.
+- 2004다18736-1의 부분 증명은 판단 전제 두 개(a1·a2)만으로 선다. 둘은 s10의 한 구절을 나눈 것이라 결론을 되풀이한다고 볼 수도 있다.
+- 전 영역 집계(`docs/results.md`, `docs/ledger_progress.md`, `docs/metrics.svg`, 루트 `README.md`)는 고치지 않았다. 다시 만들면 위 수가 반영된다.
