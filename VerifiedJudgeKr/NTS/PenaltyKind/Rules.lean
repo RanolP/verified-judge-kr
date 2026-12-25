@@ -73,6 +73,7 @@ structure World where
   lawAddedAmountOmitted : Option Bool
   -- 재차 증여
   priorGiftOn : Option Date
+  /-- 종전 증여의 합의해제일이 아니라 반환일(말소등기일). 상속세및증여세법 제31조④은 신고기한 안의 "반환"을 본다. -/
   priorGiftRescindedOn : Option Date
   priorGiftValue : Option Won
   /-- 종전 증여에 대해 낸 증여세액 -/
@@ -206,7 +207,7 @@ def NoReturnBreach (w : World) : Prop :=
   | .timely => False
   | .unknown => False
 
-/-- 상속세및증여세법 제31조④·제47조②: 신고기한(3월) 뒤에 합의해제한 종전 증여는 증여로 남고,
+/-- 상속세및증여세법 제31조④·제47조②: 신고기한(3월) 뒤에 합의해제해 반환한 종전 증여는 증여로 남고,
 10년 안에 동일인에게서 받은 1천만원 이상은 이번 과세가액에 더한다. 더하지 않았으면 미달신고다. -/
 def PriorGiftOmitted (w : World) (current : Date) : Prop :=
   ∃ p r, w.priorGiftOn = some p ∧ w.priorGiftRescindedOn = some r ∧

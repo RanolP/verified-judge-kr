@@ -39,6 +39,9 @@
   "unlawful": "위법",
   "undetermined": "결론 없음"
  },
+ "field_notes": {
+  "priorGiftRescindedOn": "종전 증여의 합의해제일이 아니라 반환일(말소등기일). 상속세 및 증여세법 제31조④은 신고기한 안의 반환을 본다."
+ },
  "whole_text_fields": [],
  "evaluative": [
   "innocentBuyerShown",
