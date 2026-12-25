@@ -83,7 +83,7 @@
 
 ## 3. 명령과 출력
 
-옛 시행령은 저장소 `data/statutes`에 `index.tsv`(sha256)만 있고 본문이 없다. 위 두 커밋의 파일을 `raw.githubusercontent.com`에서 임시 폴더로 받았다. 받은 파일의 조문 sha256을 `index.tsv`와 대조하지는 않았다.
+옛 시행령은 저장소 `data/statutes`에 `index.tsv`(sha256)만 있고 본문이 없다. 위 두 커밋의 파일을 `raw.githubusercontent.com`에서 임시 폴더로 받았다. 받은 파일의 제14조를 `scripts/statute_versions.py`의 `extract_body`·`sha256`으로 계산한 값은 `index.tsv`와 둘 다 일치한다(13194 `fdca0bb3…`, 13540 `a65eaace…`). 부칙은 이 해시의 대상이 아니다.
 
 ```text
 $ lake build VerifiedJudgeKr.Crim.DrunkDriving.Cases.{C92Do2901,C96Do1848,C97Do1841}
