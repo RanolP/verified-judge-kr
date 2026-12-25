@@ -4,12 +4,12 @@
  "sets": {
   "calibration": {
    "issues": 61,
-   "sentences_used": 73,
+   "sentences_used": 78,
    "lower_court_premises": 1,
    "unproved": 42,
-   "unproved:rule_gap": 22,
-   "unproved:rule_conflict": 1,
-   "unproved:no_facts": 9,
+   "unproved:rule_gap": 23,
+   "unproved:rule_conflict": 2,
+   "unproved:no_facts": 7,
    "proved": 19,
    "assessments": 10,
    "proved_pure": 12,
