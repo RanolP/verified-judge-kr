@@ -23,23 +23,27 @@ namespace I2
 [s15] 원문: "당해 사업연도에 귀속된 대손금으로 보아 손금에 산입함이 상당할 것이나"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "주채무자인 경희종합건설은 부도로 관할 세무서장으로부터 국세결손처분을 받아" -/
   f1 : w.ground = .taxDeficit
+  /-- [s16] 원문: "2000 사업연도의 손금으로 산입할 수 있는지" -/
+  f2 : w.fiscalYear = some 2000
 
 theorem holding (w : World) (hf : Findings w) : GroundMet w := by
   simp only [GroundMet, hf.f1]
+  exact Or.inl (Or.inl ⟨2000, hf.f2, by decide⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := .taxDeficit }
+    ground := .taxDeficit
+    fiscalYear := some 2000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

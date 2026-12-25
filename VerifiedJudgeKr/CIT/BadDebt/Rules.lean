@@ -33,6 +33,10 @@ inductive Claim
   deriving Repr, DecidableEq
 
 structure World where
+  /-- 문제된 사업연도(개시일이 속하는 해). 판결문이 "○○ 사업연도"라고만 적을 때 쓴다. -/
+  fiscalYear : Option Nat
+  /-- [평가] 영 제62조 제1항 제10호(영 제19조의2 제1항 제10호)가 시행 중인 사업연도다. 사업연도를 알 수 없을 때만 쓴다. -/
+  taxDeficitInForce : Prop
   /-- 다투는 사업연도 종료일. -/
   periodEnd : Option Date
   ground : Ground
@@ -108,13 +112,22 @@ def MergerExcluded (w : World) : Prop :=
   w.succeededByMerger = true ∧ w.confirmedBeforeMerger ∧ (w.ground = .insolvency ∨ w.ground = .dishonor ∨ w.ground = .taxDeficit) ∧
   ∃ d, w.mergerDate = some d ∧ 20070228 ≤ d
 
+/-- 국세결손처분 대손사유가 삭제되기 전의 사업연도임이 분명하다. 대통령령 제24357호(2013. 2. 15.)가 지웠고 부칙 제2조로
+2013. 1. 1. 이후 개시 사업연도부터 적용한다. 사업연도는 1년을 넘지 않으므로 종료일이 2013. 1. 1. 전이면 분명하다. -/
+def TaxDeficitBeforeRepeal (w : World) : Prop :=
+  (∃ y, w.fiscalYear = some y ∧ y ≤ 2012) ∨ (∃ d, w.periodEnd = some d ∧ d < 20130101)
+
+/-- 삭제 뒤의 사업연도임이 분명하다(종료일이 2013. 12. 31. 이후면 개시일은 2013. 1. 1. 이후다). -/
+def TaxDeficitRepealed (w : World) : Prop :=
+  (∃ y, w.fiscalYear = some y ∧ 2013 ≤ y) ∨ (∃ d, w.periodEnd = some d ∧ 20131231 ≤ d)
+
 /-- 대손 사유. -/
 def GroundMet (w : World) : Prop :=
   match w.ground with
   | .extinct => w.extinguished
   | .insolvency => w.confirmedUncollectible
   | .dishonor => w.dishonorSixMonths = true
-  | .taxDeficit => True
+  | .taxDeficit => TaxDeficitBeforeRepeal w ∨ (¬ TaxDeficitRepealed w ∧ w.taxDeficitInForce)
   | .unspecified => w.confirmedUncollectible
 
 /-- 귀속 사업연도. 청구권 소멸형이 아니면 손금으로 계상한 사업연도의 손금이다(영 제62조 제3항, 제19조의2 제3항).
@@ -133,7 +146,7 @@ def LossDeductible (w : World) : Prop :=
 def NoLossOffset (w : World) : Prop := ¬ LossDeductible w
 
 def World.base : World :=
-  { periodEnd := none, ground := .unspecified, claim := .other, fictitious := false, booked := false,
+  { fiscalYear := none, taxDeficitInForce := False, periodEnd := none, ground := .unspecified, claim := .other, fictitious := false, booked := false,
     dishonorSixMonths := false, mortgage := false, guarantee := false, guaranteeDate := none,
     relationEnded := none, eventDate := none, advanceDate := none, succeededByMerger := false, mergerDate := none, predecessorReserved := false,
     reserveBooked := false, writtenOff := false, financial := false, officeBoundToBookingMethod := false,
