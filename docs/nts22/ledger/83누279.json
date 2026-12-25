@@ -203,16 +203,44 @@
      "src": "s23",
      "quote": "건축금지조치가 해제된 때로부터 1년 6월이 경과됨",
      "prop": "w.exclusionLapsed = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "위 시행령 제142조 제1항제1호 제6목 본문 소정의 사실상 사용에 해당하지 아니하고",
+     "prop": "w.surchargeRaised = some [.actualUse, .listedExclusion, .buildingBanned]"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "소정의 사실상 사용에 해당하지 아니하고",
+     "prop": "¬ w.inActualUse",
+     "note": "원심 판단. 대법원이 s16에서 수긍했다."
+    },
+    {
+     "name": "a2",
+     "src": "s15",
+     "quote": "위 시행규칙 소정의 공한지 제외요건에도 해당되지 않는다",
+     "prop": "¬ w.inListedExclusion",
+     "note": "원심 판단. s16에서 수긍. 공장용·특정용도 토지라는 주장의 배척도 s26에서 수긍했다."
+    },
+    {
+     "name": "a3",
+     "src": "s19",
+     "quote": "소정의 건축이 금지된 토지에 해당한다고는 보여지지 아니한다",
+     "prop": "¬ w.inBuildingBan",
+     "note": "원심 판단. 같은 문장에서 정당하다고 수긍했다."
+    }
+   ],
    "status": "proved",
    "goal": "PropertySurchargeArises w",
-   "proof": "exact hf.f1",
+   "proof": "refine ⟨hf.f1, fun g _ => ?_⟩\ncases g\n· exact ha.a1\n· exact ha.a2\n· exact ha.a3",
    "doctrines_used": [
     "accrual_automatic"
    ],
-   "model": "exclusionLapsed := some true",
+   "model": "exclusionLapsed := some true\nsurchargeRaised := some [.actualUse, .listedExclusion, .buildingBanned]",
    "same_case_doctrine": [
     "accrual_automatic"
    ]

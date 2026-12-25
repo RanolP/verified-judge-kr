@@ -104,7 +104,7 @@
   "adm19": {
    "lean_dir": "VerifiedJudgeKr/Admin/TaxAction",
    "rules_module": "VerifiedJudgeKr.Admin.TaxAction.Rules",
-   "lean_ns": "VJK.Admin.TaxAction",
+   "lean_ns": "VJK.Admin.TaxAction.Ledger",
    "legacy_lean": [
     "VerifiedJudgeKr/Admin/TaxAction.lean",
     "VerifiedJudgeKr/Admin/TaxActionCalibration.lean",
@@ -755,7 +755,7 @@
   "nts81": {
    "lean_dir": "VerifiedJudgeKr/NTS/Audit",
    "rules_module": "VerifiedJudgeKr.NTS.Audit.Rules",
-   "lean_ns": "VJK.NTS.Audit",
+   "lean_ns": "VJK.NTS81",
    "legacy_lean": [
     "VerifiedJudgeKr/NTS/Audit.lean",
     "VerifiedJudgeKr/NTS/AuditCalibration.lean",

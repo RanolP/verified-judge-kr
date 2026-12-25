@@ -4,15 +4,13 @@
  "sets": {
   "calibration": {
    "issues": 21,
-   "sentences_used": 59,
-   "lower_court_premises": 0,
-   "proved": 20,
+   "sentences_used": 60,
+   "lower_court_premises": 1,
+   "proved": 21,
    "assessments": 0,
-   "proved_pure": 20,
-   "same_case": 17,
-   "proved_weak": 1,
-   "unproved": 1,
-   "unproved:no_facts": 1
+   "proved_pure": 21,
+   "same_case": 18,
+   "proved_weak": 1
   },
   "validation": {
    "issues": 12,

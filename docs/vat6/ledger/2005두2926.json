@@ -119,7 +119,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "수탁회사(쟁점 공급의 공급자)가 영위한 과세사업(사업자 지위)을 말하는 인정 문장이 없다. 매매·점유이전 부분은 사실에서 증명된다.",
+   "unproved_reason": "원심(2004누4514)은 수탁회사의 신축·분양 신탁계약과 인수합의를 인정하나, 수탁회사가 과세사업을 영위하는 사업자라는 인정 문장은 없다(상호와 계약 내용뿐이다).",
    "model": "object := some .building\ncause := some .sale\nactor := some .supplier",
    "same_case_doctrine": []
   }

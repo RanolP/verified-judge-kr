@@ -5,7 +5,7 @@
 ## 지금 상태
 
 - 2026-12-23 세션(브랜치 `claude/sweet-heisenberg-fr52pz`): 판례 theorem을 "판결문 문장 → 명제 → theorem" 구조로 바꾸기 시작했다. 사용자 결정: (1) 모든 문장을 대장에 남기고 쟁점에 쓰이는 문장만 Lean 명제로, (2) 판례 법리는 법령 규칙과 따로 표시하고 같은 판결의 법리로 증명한 경우를 따로 셈, (3) 조문 원문 대신 참조만, (4) 영역 이전이 끝나면 이전 판례 파일·TSV 삭제, (5) 다중 에이전트, (6) cit52 뒤 멈춰 확인.
-- **나머지 60개 영역 이전(진행 중, 2026-12-23 사용자 지시)**: cit52와 같은 구조·기준으로 모든 영역을 옮긴다. 숫자·날짜 영역부터. 머지하지 않는다(PR #8).
+- **나머지 60개 영역 이전(2026-12-23 사용자 지시, 2026-12-25 완료)**: cit52와 같은 구조·기준으로 모든 영역을 옮겼다. 당시 지시는 "숫자·날짜 영역부터, 머지하지 않는다(PR #8)"였고, PR #8은 그 뒤 main에 머지됐다.
   - 진행 상황은 `docs/ledger_progress.md`(영역·세트별 쟁점, 옛 재현, 증명됨, 판단 전제 없이, 판단 전제 수, 미증명, 상태)에 있다. `python3 scripts/ledger/progress.py`로 다시 만든다.
   - 영역 순서와 새 폴더·옛 파일 목록은 `docs/ledger_areas.json`. 쟁점 목록(`docs/<영역>/issues.json`), 옛 수치(`old_results.json`), 문장 대장 뼈대(`ledger/*.json`)는 60개 영역 모두 만들어 두었다(`issues_from_tsv.py`, `prepare.py`).
   - 영역 하나를 옮기는 절차: (1) `python3 scripts/ledger/wfargs.py <영역>`의 출력을 인자로 워크플로 `scripts/ledger/area_workflow.js`를 실행한다(설계자가 `Rules.lean`·`rules.json`·`rules_notes.md`를 쓰고 시범 판결을 옮김 → 규칙 검토자 → 묶음별 작업자 → 묶음별 검토자). (2) `python3 scripts/ledger/finalize.py <영역>`(대장 전부 다시 생성, 집계, 옛 Lean 파일과 `scripts/<영역>` 삭제, 루트 import 교체, 진행표 갱신). (3) `lake build`, 커밋, 푸시, CI 확인.
@@ -20,7 +20,7 @@
   - 워크플로가 사용량 한도로 끊기면 같은 실행 ID와 **같은 인자**(전체 묶음: `batches(a, skip=set())`)로 `resumeFromRunId` 재개를 하면 끝난 단계는 캐시에서 나온다. 인자 없이 재개하면 바로 실패한다.
   - cit52의 결과와 한계는 `docs/cit52/README.md`, 옮기는 규칙은 `docs/ledger_guide.md`, 도구는 `scripts/ledger/`.
   - 새 영역 순서: `Rules.lean`(어휘·규칙)과 `docs/<영역>/rules.json` 작성 → `issues.json` → `prepare.py` → 에이전트가 옮기고 다른 에이전트가 검토 → `summary.py --write` → 이전 파일 삭제.
-  - (당시 기록) 나머지 영역은 이전 구조 그대로였다. 아래 항목대로 진행 중이다.
+  - (당시 기록) 나머지 영역은 이전 구조 그대로였다. 지금은 모두 옮겼다.
 - 2026-12-21 2차 확대(batch2) 세션(브랜치 `claude/hopeful-euler-7dzqc8`, PR #7): 세법 23개 영역을 차단벽을 둔 절차로 추가했다. 절차는 `docs/batch2/protocol.md`, 영역 목록은 `docs/batch2/clusters.json`.
   - 결과(calibrated, 판결문 대조 반영 후): 보정용 427/438, 검증용 194/273(한 번도 열지 않은 판결만 95/135), hold-out 272/367. 대조 전 수치는 각 영역 `scores.json`의 `raw_*`.
   - 전체 합계: 보정용 1765/1890, 검증용 910/1138, hold-out 1328/1662.
@@ -196,6 +196,8 @@ legalize-kr로 조문 버전표 → `literal`(그때 문언)·`calibrated`(판�
 | 저작권 침해 (copyright) | | 127/127 (122) | 78/88 (78) | |
 
 ## 다음 세션이 할 일 (보류 항목 포함)
+
+아래 항목은 이전 구조에서 적은 것이다. 거기 나오는 입력·`calibrated` 규칙과 `scripts/<영역>`의 파일은 지금 코드에 없으므로, 손대기 전에 새 규칙(`Rules.lean`)에 아직 해당하는지 확인한다.
 
 1. 사람 검토: 하위 에이전트 추출(`docs/*/*_extract.json`)을 표본 검토한다. 아직 사람이 보지 않았다. 2026-12-21에 이전 39개 영역의 TSV 3,746행을 모델이 판결문과 전수 대조해 211행을 정정했다(`docs/tsv_review_2026-12-21.md`, 보류 49행). 사람 검토는 여전히 남았고, PR #7의 23개 영역은 대조하지 않았다.
 2. 입력이 없어 실패한 요소를 입력으로 추가할지 결정(새 규칙은 새 고정 + 새 hold-out 필요):

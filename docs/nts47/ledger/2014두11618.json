@@ -227,6 +227,13 @@
      "quote": "원고가 부가가치세 납부의무를 이행하지 아니한 데에 정당한 사유가 있었다고 보기도 어렵다",
      "prop": "¬ w.justified",
      "note": "수긍: s22"
+    },
+    {
+     "name": "a2",
+     "src": "s14",
+     "quote": "알지 못한 데에 과실이 없다고 보기 어렵다",
+     "prop": "¬ w.innocentBuyerShown",
+     "note": "수긍: s15"
     }
    ],
    "doctrines_used": [],
@@ -237,7 +244,7 @@
    "model": "kind := some .unpaid\npayment := .falseInvoiceCredit",
    "status": "proved",
    "goal": "Upheld w",
-   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Imposable, hf.f1, UnpaidBreach, hf.f2]",
+   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Imposable, hf.f1, UnpaidBreach, hf.f2, ha.a2]",
    "same_case_doctrine": []
   }
  ]
