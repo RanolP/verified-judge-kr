@@ -465,8 +465,9 @@ def MergeOk (w : World) (o : Holding) : Prop :=
 def SpecialOk (w : World) (o : Holding) : Prop :=
   (o.how = .inherited ∨ o.how = .rural ∨ o.kind = .memberRight ∨ o.kind = .presale ∨
     -- 장기임대주택과 거주주택(영 제23218호 부칙 제2조: 2011. 10. 14. 이후 양도분, 거주주택 2년 거주).
+    -- 상생임대주택은 거주기간 제한이 없다(영 제155조의3 제1항, 제32830호: 2022. 8. 2. 이후 양도분).
     -- 임대 요건·횟수 제한 등 나머지는 `specialApplies`.
-    (o.longRental = true ∧ On w 23218 20111014 ∧ Res w 24) ∨
+    (o.longRental = true ∧ On w 23218 20111014 ∧ (Res w 24 ∨ (On w 32830 20220802 ∧ w.coexistLease))) ∨
     -- 지정문화재 주택: 영 제14860호 판에서 확인(부칙 제8조 제1항: 1996. 1. 1. 이후 양도분). 그 전 판은 확인하지 않았다.
     (o.heritage = true ∧ On w 14860 19960101) ∨
     -- 부득이한 사유의 수도권 밖 주택: 영 제21138호 신설(부칙 제2조: 2008. 11. 28. 이후 양도분). 해소 후 3년 등은 `specialApplies`.
