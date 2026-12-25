@@ -1,0 +1,216 @@
+{
+ "area": "cit28",
+ "title": "지급이자 손금불산입: 업무무관 자산·업무무관 가지급금 (법인세법 제27조·제28조, 구 법 제18조의3)",
+ "lean_ns": "VJK.CIT.Interest",
+ "lean_dir": "VerifiedJudgeKr/CIT/Interest",
+ "rules_module": "VerifiedJudgeKr.CIT.Interest.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "ProvisionalPayment w",
+   "RealtyBody w",
+   "RealtyBody w ∧ ¬ w.justified",
+   "RealtyBody w ∧ ¬ JustifiedExcuse w",
+   "RealtyBody w ∧ ¬ Restricted w",
+   "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified",
+   "Held w ∧ RealtyBody w",
+   "CountedShare w",
+   "CountedShare w ∧ ¬ w.excludedShare",
+   "CountedBorrowing w",
+   "RealtyBody w ∧ ¬ MandatoryArea w"
+  ],
+  "unlawful": [
+   "¬ LoanTarget w",
+   "¬ RealtyTarget w",
+   "¬ ShareTarget w",
+   "¬ CountedBorrowing w",
+   "¬ RealtyBody w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": ["ProvisionalPayment w", "RealtyBody w", "RealtyBody w ∧ ¬ w.justified", "RealtyBody w ∧ ¬ JustifiedExcuse w", "RealtyBody w ∧ ¬ Restricted w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified", "Held w ∧ RealtyBody w", "CountedShare w", "CountedShare w ∧ ¬ w.excludedShare", "CountedBorrowing w", "RealtyBody w ∧ ¬ MandatoryArea w"],
+ "conclusion_ko": {
+  "lawful": "손금불산입 대상 자산(차입금)에 해당한다",
+  "unlawful": "손금불산입 대상에 해당하지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "related",
+  "loanSubstance",
+  "businessRelated",
+  "delayJustified",
+  "claimAbsent",
+  "ownPurpose",
+  "directlyUsed",
+  "gracePassed",
+  "justified",
+  "titleValid",
+  "mainLine",
+  "blocksPurpose",
+  "beneficialOwner",
+  "excludedShare",
+  "publicFunds",
+  "revenueMet",
+  "mandatoryHolding"
+ ],
+ "rule_predicates": [
+  "LendingLike",
+  "ProvisionalPayment",
+  "NonprofitExempt",
+  "LoanTarget",
+  "GraceOver",
+  "MainDealer",
+  "TradingWithinTwoYears",
+  "RealtyBody",
+  "Restricted",
+  "Held",
+  "JustifiedExcuse",
+  "RealtyTarget",
+  "CountedShare",
+  "ShareTarget",
+  "CountedBorrowing",
+  "MandatoryArea",
+  "NotYetAcquired",
+  "NoClaim",
+  "FreeShareExcluded"
+ ],
+ "doctrines": {
+  "quasi_loan": {
+   "text": "대여금에 준하는 채권도 가지급금에 포함한다",
+   "sources": [
+    "2002두4068",
+    "2002두11479",
+    "91누8302",
+    "2003두7651",
+    "2005두9415",
+    "2005두1558",
+    "2006두1098"
+   ]
+  },
+  "delayed_collection": {
+   "text": "특수관계자로부터 받을 채권의 회수를 정당한 사유 없이 지연하면 가지급한 것으로 본다",
+   "sources": [
+    "2003두7651",
+    "2005두1558",
+    "2007두5646"
+   ]
+  },
+  "collateral": {
+   "text": "담보 제공은 직접 대여도 그에 준하는 것도 아니다",
+   "sources": [
+    "2006두19037",
+    "2006두11224"
+   ]
+  },
+  "nonprofit": {
+   "text": "비영리법인에는 수익사업 관련 거래에만 적용한다",
+   "sources": [
+    "2013두12645"
+   ]
+  },
+  "admin_restriction": {
+   "text": "행정작용에 의한 현실적 사용 금지·제한도 법령에 의한 금지·제한에 포함한다",
+   "sources": [
+    "95누1026",
+    "98두6029",
+    "99두4310",
+    "97누12068"
+   ]
+  },
+  "purpose_restriction": {
+   "text": "취득 당시의 사용 목적을 실제로 막은 제한이어야 한다",
+   "sources": [
+    "2013두12324"
+   ]
+  },
+  "invalid_title": {
+   "text": "유효하게 취득하지 못한 부동산은 대상이 아니다",
+   "sources": [
+    "99두8107"
+   ]
+  },
+  "building_sales": {
+   "text": "부동산매출액에는 신축 건물 분양매출액이 포함된다",
+   "sources": [
+    "2000두4873"
+   ]
+  },
+  "private_placement": {
+   "text": "수신자금은 불특정 다수인으로부터 조달한 자금이다. 특정 금융기관에 대한 사모 발행이나 타금융기관 일반차입금은 이에 해당하지 않는다",
+   "sources": [
+    "2007두20867",
+    "92누5416"
+   ]
+  },
+  "bonus_share": {
+   "text": "장부가액이 0인 무상주는 대상이 아니다",
+   "sources": [
+    "2005두9552",
+    "92누12131"
+   ]
+  },
+  "substantive_holding": {
+   "text": "타인 명의라도 실질적으로 취득·보유하면 다른 법인의 주식이다",
+   "sources": [
+    "98두13102"
+   ]
+  },
+  "claim_held": {
+   "text": "회수 지연에 따른 지급이자 손금불산입은 채권 보유를 전제로 한다",
+   "sources": [
+    "2017두36045"
+   ]
+  },
+  "officer_housing": {
+   "text": "주주인 임원의 사택은 업무무관지출의 문제이고 업무무관 부동산이 아니다",
+   "sources": [
+    "2014두43301",
+    "2017두56827"
+   ]
+  },
+  "direct_loan_only": {
+   "text": "특수관계자에게 대여하였거나 이에 준하는 행위를 한 경우에만 적용한다",
+   "sources": [
+    "2013두20127"
+   ]
+  },
+  "taxed_bonus_share": {
+   "text": "이익잉여금 자본전입 무상주의 액면금액은 장부가액에 포함된다",
+   "sources": [
+    "96누17011"
+   ]
+  },
+  "insurer_holding": {
+   "text": "보험사업자가 보험업법령의 한도 안에서 보유한 부동산은 업무에 직접 사용하는 것이다",
+   "sources": [
+    "99두11738"
+   ]
+  },
+  "construction_use": {
+   "text": "업무용 건설에 착공한 토지는 업무에 직접 사용한 것으로 본다(구 규칙 제18조 제6항)",
+   "sources": [
+    "96누3906"
+   ]
+  },
+  "settlement_acquisition": {
+   "text": "유상승계취득의 취득시기(유예기간 기산일)는 원칙적으로 대금을 청산한 날이다",
+   "sources": [
+    "99두4310",
+    "97누7219",
+    "94누3889"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/법인세법/법률/제18조의3/index.tsv",
+  "data/statutes/법인세법/법률/제27조/index.tsv",
+  "data/statutes/법인세법/법률/제28조/index.tsv",
+  "data/statutes/법인세법/시행령/제43조의2/index.tsv",
+  "data/statutes/법인세법/시행령/제49조/index.tsv",
+  "data/statutes/법인세법/시행령/제53조/index.tsv",
+  "data/statutes/법인세법/시행규칙/제18조/index.tsv",
+  "data/statutes/법인세법/시행규칙/제26조/index.tsv"
+ ]
+}

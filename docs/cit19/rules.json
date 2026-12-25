@@ -1,0 +1,226 @@
+{
+ "area": "cit19",
+ "title": "법인세 손금 (법인세법 제19조, 구 법인세법 제9조 제3항, 손금불산입 규정)",
+ "lean_ns": "VJK.CIT.Deduction",
+ "lean_dir": "VerifiedJudgeKr/CIT/Deduction",
+ "rules_module": "VerifiedJudgeKr.CIT.Deduction.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "deductible": [
+   "Deductible w",
+   "InRevenueBase w",
+   "OtherCorpShare w",
+   "NotOwnCorporateTax w"
+  ],
+  "notDeductible": [
+   "NotDeductible w",
+   "Entertainment w",
+   "OutsideRevenueBase w",
+   "OtherCorpShare w"
+  ],
+  "undetermined": []
+ },
+ "conclusion_ko": {
+  "deductible": "손금에 산입한다",
+  "notDeductible": "손금에 산입하지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "weak_goals": [
+  "InRevenueBase w",
+  "Entertainment w",
+  "OutsideRevenueBase w",
+  "OtherCorpShare w",
+  "NotOwnCorporateTax w"
+ ],
+ "whole_text_fields": [],
+ "evaluative": [
+  "othersBurden",
+  "aimGoodwill",
+  "related",
+  "businessUnrelated",
+  "recourseWaived",
+  "overCapBrokerFee",
+  "paidAsBuybackPrice"
+ ],
+ "rule_predicates": [
+  "Deductible",
+  "NotDeductible",
+  "Entertainment",
+  "InRevenueBase",
+  "OutsideRevenueBase",
+  "OtherCorpShare",
+  "NotOwnCorporateTax"
+ ],
+ "doctrines": {
+  "public_charge": {
+   "text": "공과금은 법률이 정한 경우가 아니면 손금이고, 구 시행령 제25조 제1항은 무효다",
+   "sources": [
+    "2001두1949"
+   ]
+  },
+  "extra_cost_burden": {
+   "text": "누락수입에 대응하는 별도 비용은 납세의무자가 증명한다",
+   "sources": [
+    "2002두2673",
+    "2004두14168"
+   ]
+  },
+  "claim_needed": {
+   "text": "대손금은 법인의 채권이 있어야 한다",
+   "sources": [
+    "2003두6870"
+   ]
+  },
+  "others_burden": {
+   "text": "남이 부담할 비용의 대신 지급은 구상채권을 생기게 할 뿐 손비가 아니다",
+   "sources": [
+    "88누6412",
+    "2005두12251"
+   ]
+  },
+  "guarantee": {
+   "text": "보증채무 이행은 구상채권을 낳고, 구상할 수 없는 상태일 때만 대손금이다",
+   "sources": [
+    "2001두489",
+    "87누737",
+    "85누821"
+   ]
+  },
+  "entertainment": {
+   "text": "상대방이 사업 관련자이고 목적이 친목을 통한 거래관계의 원활한 진행이면 접대비다",
+   "sources": [
+    "2003두6559",
+    "2005두8924",
+    "2006두1098",
+    "2007두10389"
+   ]
+  },
+  "revenue_base": {
+   "text": "유가증권매각대금은 매매수익 목적 거래에 한하지 않고, 지수선물 대금은 아니다",
+   "sources": [
+    "2005두8924"
+   ]
+  },
+  "closed_debtor": {
+   "text": "사업폐지 대손은 채권 전부의 회수불능이 객관적으로 확정되어야 한다",
+   "sources": [
+    "2006두1098"
+   ]
+  },
+  "rationalization": {
+   "text": "합리화기준의 조기 초과인수는 위반이 아니고 차례로 손금산입한다",
+   "sources": [
+    "2005두9552"
+   ]
+  },
+  "revalued_share": {
+   "text": "다시 재평가한 무상주는 다른 법인의 주식이다",
+   "sources": [
+    "2005두9552"
+   ]
+  },
+  "goodwill": {
+   "text": "사업 개시 조건의 면책적 채무인수·구상권 포기액은 영업권이다",
+   "sources": [
+    "2007두11955"
+   ]
+  },
+  "depreciable": {
+   "text": "사업에 실질적으로 제공한 자산은 감가상각 대상이다",
+   "sources": [
+    "2007두4049"
+   ]
+  },
+  "merger_swap": {
+   "text": "합병에 따른 주식 교체의 차액은 평가차손이다",
+   "sources": [
+    "2008두2330"
+   ]
+  },
+  "capital_return": {
+   "text": "감자를 위한 자기주식 취득 대가는 자본의 환급이다",
+   "sources": [
+    "2013두673"
+   ]
+  },
+  "rebate": {
+   "text": "의약품 도매상의 약국 리베이트는 사회질서에 위반한 지출이다",
+   "sources": [
+    "2012두7608"
+   ]
+  },
+  "goods_payable": {
+   "text": "상품 매입가액은 확정되면 현실 지출 없이도 손금이다",
+   "sources": [
+    "2010두17847"
+   ]
+  },
+  "fraud_bonus": {
+   "text": "분식회계를 기초로 한 배임적 성과급은 사회질서 위반 지출이다",
+   "sources": [
+    "2022두42020"
+   ]
+  },
+  "insurance_fee": {
+   "text": "모집할 수 없는 자에게 준 보험 모집 대가는 사회질서 위반 지출이다",
+   "sources": [
+    "2025두36013"
+   ]
+  },
+  "broker_fee": {
+   "text": "상한 초과 대부중개수수료는 사회질서 위반 지출이다",
+   "sources": [
+    "2026두30158"
+   ]
+  },
+  "own_tax": {
+   "text": "손금불산입 법인세는 당해 법인 자체의 법인세다",
+   "sources": [
+    "85누821"
+   ]
+  },
+  "deferred_interest": {
+   "text": "연불이자는 금융비용으로 당해 연도 손금이다",
+   "sources": [
+    "85누937",
+    "86누292"
+   ]
+  },
+  "absent_cost": {
+   "text": "납세의무자가 증명하지 않는 필요경비는 부존재를 추정한다",
+   "sources": [
+    "86누121"
+   ]
+  },
+  "any_ground": {
+   "text": "대손 사유는 하나만 갖추면 된다",
+   "sources": [
+    "88누3123"
+   ]
+  },
+  "liquidation_tax": {
+   "text": "청산소득 계산에서 특별부가세는 공제하지 않는다",
+   "sources": [
+    "98두9363"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/법인세법/법률/제9조/index.tsv",
+  "data/statutes/법인세법/법률/제16조/index.tsv",
+  "data/statutes/법인세법/법률/제18조의3/index.tsv",
+  "data/statutes/법인세법/법률/제19조/index.tsv",
+  "data/statutes/법인세법/법률/제19조의2/index.tsv",
+  "data/statutes/법인세법/법률/제21조/index.tsv",
+  "data/statutes/법인세법/법률/제25조/index.tsv",
+  "data/statutes/법인세법/법률/제28조/index.tsv",
+  "data/statutes/법인세법/법률/제34조/index.tsv",
+  "data/statutes/법인세법/시행령/제12조/index.tsv",
+  "data/statutes/법인세법/시행령/제19조/index.tsv",
+  "data/statutes/법인세법/시행령/제21조/index.tsv",
+  "data/statutes/법인세법/시행령/제43조/index.tsv",
+  "data/statutes/법인세법/시행령/제62조/index.tsv",
+  "data/statutes/법인세법/시행규칙/제9조/index.tsv"
+ ]
+}

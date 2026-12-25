@@ -1,0 +1,46 @@
+{
+ "area": "nts15",
+ "title": "신의성실·비과세 관행·소급과세 금지 (국세기본법 제15조, 제18조)",
+ "lean_ns": "VJK.NTS.GoodFaith",
+ "lean_dir": "VerifiedJudgeKr/NTS/GoodFaith",
+ "rules_module": "VerifiedJudgeKr.NTS.GoodFaith.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "violated": ["AuthorityBreach w", "PracticeBreach w", "RetroBreach w", "TaxpayerBreach w"],
+  "notViolated": ["¬ AuthorityBreach w", "¬ PracticeBreach w", "¬ RetroBreach w", "¬ TaxpayerBreach w"],
+  "undetermined": []
+ },
+ "conclusion_ko": {
+  "violated": "원칙 위반이다",
+  "notViolated": "원칙 위반이 아니다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "weak_goals": ["¬ AuthorityBreach w", "¬ PracticeBreach w", "¬ RetroBreach w", "¬ TaxpayerBreach w"],
+ "whole_text_fields": [],
+ "evaluative": ["expressesView", "noFault", "contraryDisposition", "circumstancesChanged", "showsIntent",
+  "acceptedBy", "longNonTaxation", "correctedBefore", "contraryToPractice", "contradictory", "severe",
+  "trustWorthProtecting"],
+ "rule_predicates": ["PublicStatement", "ActedInReliance", "AuthorityBreach", "completion", "CompletedBeforeEffect",
+  "RetroBreach", "IntentShown", "GenerallyAccepted", "PracticeBreach", "SeriousBetrayal", "TaxpayerBreach"],
+ "doctrines": {
+  "registration_not_statement": {"text": "사업자등록증 교부·검열·신고수리·고유번호 부여만으로는 공적 견해표명이 아니다", "sources": ["98두2119", "2001두4795", "2001두9370", "2007두23255"]},
+  "rule_text": {"text": "조세법령의 규정내용 및 행정규칙 자체는 공적 견해표명이 아니다", "sources": ["2001두403"]},
+  "unaware_assessment": {"text": "사업성을 모르고 한 양도소득세 결정은 종합소득세를 부과하지 않겠다는 견해표명이 아니다", "sources": ["94누4523"]},
+  "reliance_act": {"text": "견해표명을 신뢰하고 이에 따라 행위하였어야 한다", "sources": ["94누3629", "97누18097"]},
+  "omission_not_intent": {"text": "묵시적 의사표시에는 단순한 과세누락과 다른 사정이 있어야 한다", "sources": ["92누12919", "92누114", "2007두23255", "2016두43077", "95누10181", "97누11065"]},
+  "statement_not_practice": {"text": "공적 견해표명이 있었다는 사실만으로는 비과세 관행이 있다고 볼 수 없다", "sources": ["2001두10837", "2005두2858", "2011두5940"]},
+  "later_contest": {"text": "종전 신고·장부·등기와 다른 주장을 뒤늦게 한다는 것만으로는 심한 배신행위가 아니다", "sources": ["92누12483", "95누7239", "97누4968", "2005두6300", "2005두10170"]},
+  "not_retroactive": {"text": "효력 발생 전에 종결한 과세요건사실에만 적용이 금지된다", "sources": ["96누9423", "97누7493", "94누14308", "97누6476", "93누20726", "94누6871", "2008두2736", "2019두39635"]},
+  "period_end": {"text": "기간과세는 과세기간 종료시의 법에 따른다", "sources": ["95누13067"]},
+  "limitation_not_retro": {"text": "제척기간 규정은 소급과세 금지의 문제가 아니다", "sources": ["98두7060"]},
+  "correction_not_retro": {"text": "지가 착오의 소급 경정은 소급과세 금지의 문제가 아니다", "sources": ["93누15588", "98두2669"]},
+  "guidance_reference": {"text": "기본통칙을 해석 자료로 참작하는 것은 소급적용이 아니다", "sources": ["94누11347"]},
+  "changed_circumstances": {"text": "사정이 바뀌면 종전 견해는 신뢰의 대상이 아니다", "sources": ["2008두19659"]}
+ },
+ "statutes": [
+  "data/statutes/국세기본법/법률/제15조/index.tsv",
+  "data/statutes/국세기본법/법률/제18조/index.tsv",
+  "data/statutes/국세기본법/법률/제21조/index.tsv"
+ ]
+}

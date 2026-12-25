@@ -1,0 +1,16 @@
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2005Du5369
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2006Du10177
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2006Du18041
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2007Du11092
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2007Du4490
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2010Du11948
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2010Du20164
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2010Du26858
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2011Du18557
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2011Du23016
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2012Du7400
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2013Du10519
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C2014Du12116
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C97Nu17674
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C98Du20018
+import VerifiedJudgeKr.PIT.CapitalAsset.Cases.C98Du205

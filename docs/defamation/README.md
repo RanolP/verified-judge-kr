@@ -1,5 +1,36 @@
 # 명예훼손·모욕 형식화 (형법 제307·309·310·311조, 정보통신망법 제70조)
 
+## 구조: 판결문 문장 → 명제 → theorem
+
+옛 구조(`by decide`로 규칙 출력과 판결을 비교)의 Lean 파일과 `scripts/defamation/`를 지우고 다음으로 바꿨다. 옮기는 규칙은 `docs/ledger_guide.md`.
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/Crim/Defamation/Rules.lean` | 원자 사실의 어휘(`World`)와 규칙 |
+| `VerifiedJudgeKr/Crim/Defamation/Cases/C*.lean` | 판결 하나에 파일 하나(132개). `scripts/ledger/build.py`가 대장에서 만든다 |
+| `VerifiedJudgeKr/Crim/Defamation/Cases.lean` | 판결 파일 전부를 import한다. 루트 `VerifiedJudgeKr.lean`에 연결돼 `lake build`가 확인한다 |
+| `docs/defamation/ledger/<사건번호>.json` | 문장 대장(132건): 판결문의 문장과 분류, 쟁점별 명제 |
+| `docs/defamation/rules.json` | 허용 목표, 평가적 술어, 판례 법리와 출처 판결 |
+| `docs/defamation/ledger_summary.json` | 집계 |
+| `docs/defamation/rules_notes.md` | 규칙 설계 기록 |
+| `docs/defamation/ledger_gaps.txt` | 어휘·규칙 공백 |
+| `docs/defamation/review_notes.md` | 검토 기록 |
+
+**명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+### 결과 (사후 검증)
+
+판결을 이미 본 뒤의 수치다. "옛 재현"은 입력한 판단값에 옛 규칙을 적용한 출력이 판결과 같은 쟁점 수이고, "증명됨"은 판결문 구절에서 옮긴 전제로 결론을 증명한 쟁점 수여서 재는 것이 다르다.
+
+| 세트 | 쟁점 | 옛 재현 | 증명됨 | 판단 전제 없이 | 받은 판단 전제 수 | 미증명 | 그중 부분 증명 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 보정용 | 102 | 102/102 | 7 | 2 | 5 | 95 | 0 |
+| 검증용 | 63 | 59/63 | 2 | 1 | 1 | 61 | 0 |
+
+## 이전 구조의 기록
+
+아래는 지운 파일(옛 `Defamation*.lean`, `scripts/defamation/` 등)에 관한 기록이다. 거기 적힌 파일 경로와 수치는 현재 코드의 것이 아니다.
+
 Lean 코드는 `VerifiedJudgeKr/Crim/`에 있다.
 
 | 파일 | 내용 |
@@ -9,7 +40,7 @@ Lean 코드는 `VerifiedJudgeKr/Crim/`에 있다.
 | `DefamationCalibration.lean` | 보정용 판례 재현 (`scripts/defamation/calibration.tsv`, `scripts/defamation/gen.sh`) |
 | `DefamationValidation.lean` | 검증용 판례 (규칙 고정 후) |
 
-## 판례 집합
+### 판례 집합
 
 참조조문에 형법 제307·309·310·311조를 든 형사 대법원 판결 239건 중 2000년 이후 선고 145건.
 
@@ -22,12 +53,12 @@ Lean 코드는 `VerifiedJudgeKr/Crim/`에 있다.
 정보통신망법 제70조(구 제61조)는 참조조문만으로 고르면 1건뿐이라 따로 집합을 만들지 않았다. 형법 판례에 함께 기소된
 쟁점은 제309조와 같은 구조(비방 목적 + 정보통신망)로 다룬다.
 
-## 조문 버전
+### 조문 버전
 
 1953년 제정 이후 제307~311조의 구성요건 문언은 바뀌지 않았고 법정형만 바뀌었다(1995. 12. 29. 법률 제5057호 등,
 `data/statutes/형법/법률/`). 유무죄 판단에는 버전 선택이 필요 없다.
 
-## 규칙
+### 규칙
 
 `Verdict`는 `guilty`, `notGuilty`, `undetermined` 세 값이다. 구성요건 요소는 법원이 부정하지 않았으면 기본값 `true`
 (다툼 없음)로 둔다. 허위성은 검사가 증명해야 하므로 기본값이 없다. 위법성조각 사유는 판단이 없으면 성립하지 않은 것으로 본다.
@@ -41,7 +72,7 @@ Lean 코드는 `VerifiedJudgeKr/Crim/`에 있다.
 | 의견 표현 | 사실 적시 아님 | 같음 | 2006도5924, 98도2188 |
 | 모욕 | 공연성 + 경멸적 표현, 제20조 | 같음. 제310조 적용 없음 | 2003도3972, 2003도4934 |
 
-## 결과
+### 결과
 
 | 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
 |---|---|---|---|
@@ -58,7 +89,7 @@ Lean 코드는 `VerifiedJudgeKr/Crim/`에 있다.
 검증용에서 모욕죄 쟁점이 33개로 많다(보정용 8개). 모욕 쪽 보정 표본이 적은데도 재현됐다는 점은
 대부분 경멸적 표현·공연성·제20조 판단을 입력값으로 받기 때문이다.
 
-## 한계
+### 한계
 
 - 사실/의견 구별, 공공의 이익, 전파가능성, 진실이라고 믿을 상당한 이유는 사실심의 평가를 입력값으로 받는다.
   이 판단을 하위 사실(표현의 맥락, 피해자의 공인성, 듣는 사람과의 관계 등)에서 계산하는 일은 남은 과제다.

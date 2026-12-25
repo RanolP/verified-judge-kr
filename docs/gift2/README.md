@@ -1,5 +1,37 @@
 # 증여세 과세대상: 증여의 범위 (상속세 및 증여세법 §2·§4, 열거주의 → 포괄주의)
 
+## 구조: 판결문 문장 → 명제 → theorem
+
+옛 구조(`by decide`로 규칙 출력과 판결을 비교)의 Lean 파일과 `scripts/gift2/`를 지우고 다음으로 바꿨다. 옮기는 규칙은 `docs/ledger_guide.md`.
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/Gift/Scope/Rules.lean` | 원자 사실의 어휘(`World`)와 규칙 |
+| `VerifiedJudgeKr/Gift/Scope/Cases/C*.lean` | 판결 하나에 파일 하나(47개). `scripts/ledger/build.py`가 대장에서 만든다 |
+| `VerifiedJudgeKr/Gift/Scope/Cases.lean` | 판결 파일 전부를 import한다. 루트 `VerifiedJudgeKr.lean`에 연결돼 `lake build`가 확인한다 |
+| `docs/gift2/ledger/<사건번호>.json` | 문장 대장(47건): 판결문의 문장과 분류, 쟁점별 명제 |
+| `docs/gift2/rules.json` | 허용 목표, 평가적 술어, 판례 법리와 출처 판결 |
+| `docs/gift2/ledger_summary.json` | 집계 |
+| `docs/gift2/rules_notes.md` | 규칙 설계 기록 |
+| `docs/gift2/ledger_gaps.txt` | 어휘·규칙 공백 |
+| `docs/gift2/review_notes.md` | 검토 기록 |
+
+**명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+### 결과 (사후 검증)
+
+판결을 이미 본 뒤의 수치다. "옛 재현"은 입력한 판단값에 옛 규칙을 적용한 출력이 판결과 같은 쟁점 수이고, "증명됨"은 판결문 구절에서 옮긴 전제로 결론을 증명한 쟁점 수여서 재는 것이 다르다.
+
+| 세트 | 쟁점 | 옛 재현 | 증명됨 | 판단 전제 없이 | 받은 판단 전제 수 | 미증명 | 그중 부분 증명 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 보정용 | 13 | 12/13 | 3 | 3 | 0 | 10 | 1 |
+| 검증용 | 42 | 34/42 | 20 | 11 | 10 | 22 | 7 |
+| hold-out | 10 | 10/10 | 7 | 2 | 5 | 3 | 0 |
+
+## 이전 구조의 기록
+
+아래는 지운 파일(옛 `Scope*.lean`, `scripts/gift2/` 등)에 관한 기록이다. 거기 적힌 파일 경로와 수치는 현재 코드의 것이 아니다.
+
 | 파일 | 내용 |
 |---|---|
 | `VerifiedJudgeKr/Gift/Scope.lean` | 규칙(`literal`, `calibrated`) |
@@ -10,12 +42,12 @@
 버전표 `versions.md`, 추출 프롬프트 `extract_prompt.md`, 보정용 추출 `cal_extract.json`, 변환 `scripts/gift2/tsv_from_extract.py`, 생성 `scripts/gift2/gen.sh`.
 명의신탁 증여의제는 `docs/gift45`, 저가양수·고가양도는 `docs/gift35`, 재산 평가는 `docs/inh60`이 다룬다.
 
-## 선별
+### 선별
 
 참조조문에 상증세법 제2조·제4조가 있는 세무 대법원 판결(사건번호 중복 제거). 보정용 2000~2014년 19건, 검증용 2015년 이후 33건,
 hold-out 2000년 전 12건(상증세법이 1997년 시행이라 적다; 규칙 고정 후 추출).
 
-## 규칙
+### 규칙
 
 증여세 적법 = 증여 해당 ∧ 과세 제외 아님.
 - 2004. 1. 1. 전(법률 제7010호 부칙 제2조: 시행 후 증여분부터): 민법상 증여 ∨ 개별 증여의제·예시 규정 충족.
@@ -24,7 +56,7 @@ hold-out 2000년 전 12건(상증세법이 1997년 시행이라 적다; 규칙 �
 - `calibrated`: 개별 규정 요건 충족을 판결이 확인하지 않으면 충족으로 보지 않는다(2010두27189).
 - 1999~2003년 구 제42조의 단계적 확대(유형별 포괄)는 '개별 규정 충족'을 판결의 판단으로 입력받아 날짜 조건으로 두지 않았다(가정).
 
-## 결과
+### 결과
 
 | 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
 |---|---|---|---|
