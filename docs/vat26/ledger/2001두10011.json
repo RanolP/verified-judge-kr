@@ -114,7 +114,7 @@
    "model": "activity := .passengerTransport\nvehicleDeckRestricted := some false\ncarriesVehicles := true",
    "status": "proved",
    "goal": "Exempt w",
-   "proof": "have h : TransportExempt w := ⟨hf.f1, by simp [CarFerry, hf.f2]⟩\nsimp [Exempt, MainExempt, h]",
+   "proof": "have h : TransportExempt w := Or.inl ⟨hf.f1, by simp [CarFerry, hf.f2]⟩\nsimp [Exempt, MainExempt, h]",
    "same_case_doctrine": [
     "carFerry"
    ]

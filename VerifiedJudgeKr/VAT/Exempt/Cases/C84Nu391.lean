@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.activity = .teaching → Exempt w := by
   intro h
-  have he : EducationExempt w := ⟨h, hf.f1⟩
+  have he : EducationExempt w := Or.inl ⟨h, hf.f1⟩
   simp [Exempt, MainExempt, he]
 
 #assert_no_extra_axioms partial_holding
