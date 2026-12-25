@@ -228,16 +228,22 @@
      "src": "s18",
      "quote": "소송계속중인 1982.5.22에 이르러 이 사건 과세처분의 각 과세표준, 세율, 세액의 산출근거를 기재한 납세고지서를 다시 원고에게 송달하였다",
      "prop": "w.suppliedDuringSuit = true"
+    },
+    {
+     "name": "f3",
+     "src": "s18",
+     "quote": "1978.7.5 같은해 7.8, 같은해 8.17",
+     "prop": "∃ d, w.noticeDate = some d ∧ d ≤ 19780817"
     }
    ],
    "conclusion": {
     "src": "s21",
     "quote": "이 과세처분의 하자가 치유되었다고 보기 어렵다고 판시한 조치는 정당하여"
    },
-   "model": "suppliedDuringSuit := true\nmissing := [.basis]",
+   "model": "suppliedDuringSuit := true\nmissing := [.basis]\nnoticeDate := some 19780817",
    "partial": {
     "goal": "Required w .basis ∧ .basis ∈ w.missing",
-    "proof": "exact ⟨.core .basis (by decide), hf.f1⟩"
+    "proof": "refine ⟨.core .basis (by decide) (fun _ h => ?_), hf.f1⟩\nobtain ⟨_, d, _, hd, _, hlate, _⟩ := h\nobtain ⟨d', hd', hle⟩ := hf.f3\nrw [hd'] at hd\ncases hd\nexact absurd (Nat.le_trans hlate hle) (by decide)"
    },
    "same_case_doctrine": []
   }

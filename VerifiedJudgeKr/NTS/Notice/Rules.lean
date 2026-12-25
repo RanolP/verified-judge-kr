@@ -76,6 +76,7 @@ structure World where
   coHeirs : Bool                  -- 상속인이 2인 이상(공동상속)
   succeeded : Bool                -- 피상속인의 소득세를 상속인에게 부과
   combined : Option Nat           -- 한 고지서의 과세처분 수. 과세단위 판단이므로 판단 전제로만 받는다
+  objectsOnNotice : Option Nat    -- 지방세: 한 고지서로 동시에 고지한 과세대상의 수
   surtaxTogether : Bool           -- 법인세와 특별부가세를 한 고지서로 고지
   penalties : List Penalty        -- 한 고지서에 적은 가산세의 종류
   aggregated : Bool               -- 자산합산대상가족의 자산소득을 주된 소득자에게 합산
@@ -99,7 +100,7 @@ structure World where
 
 def World.base : World :=
   { tax := none, noticeDate := none, lawBefore := none, written := [], missing := [], coHeirs := false,
-    succeeded := false, combined := none, surtaxTogether := false, penalties := [],
+    succeeded := false, combined := none, objectsOnNotice := none, surtaxTogether := false, penalties := [],
     deliveredToEach := false, aggregated := false, heirListAttached := false, priorDocs := [],
     priorLacks := [], suppliedDuringSuit := false, servedRep := none, originalDate := none, expiry := none, increaseDate := none,
     originalMissing := [], isIncrease := false, originalVoid := True }
@@ -118,10 +119,18 @@ def coreItems : List Item := [.year, .taxKind, .amount, .basis, .dueDate, .place
 def OldInheritance (w : World) : Prop :=
   (∃ d, w.noticeDate = some d ∧ 19830101 ≤ d ∧ d < 19970101) ∨ w.lawBefore = some 5193
 
+/-- 지방세 산출근거를 생략할 수 있는 고지: 한 고지서에 과세대상 3건 이상(구 지방세법 시행령 제8조 제2호 단서,
+대통령령 제13033호, 1990-06-29 시행), 2011-01-01부터는 2건 이상(지방세기본법 시행령, 뒤에 지방세징수법 시행령).
+제13033호 부칙 제3조(종전 규정에 의하여 부과하여야 할 지방세는 종전 규정)와 고지일의 관계는 `rules_notes.md`. -/
+def BasisOmissible (w : World) : Prop :=
+  w.tax = some .local ∧ ∃ d n, w.noticeDate = some d ∧ w.objectsOnNotice = some n ∧ 19900629 ≤ d ∧
+    (3 ≤ n ∨ (20110101 ≤ d ∧ 2 ≤ n))
+
 /-- 고지서에 있어야 하는 사항. -/
 inductive Required (w : World) : Item → Prop where
-  /-- 국세는 국세징수법 제9조 제1항, 지방세는 지방세법 제25조 제1항·시행령 제8조. -/
-  | core (i : Item) : i ∈ coreItems → Required w i
+  /-- 국세는 국세징수법 제9조 제1항, 지방세는 지방세법 제25조 제1항·시행령 제8조.
+  산출근거는 `BasisOmissible`이 아닐 때만 요구한다. -/
+  | core (i : Item) : i ∈ coreItems → (i = .basis → ¬ BasisOmissible w) → Required w i
   /-- 소득세: 과세표준과 세율 (구 소득세법 제128조, 시행령 제183조 제1항 1975-01-01 ~ 1995-12-31; 1996-01-01부터 제177조). -/
   | incomeBase (i : Item) : w.tax = some .income → i = .base ∨ i = .rate → Required w i
   /-- 구 상속세법 제25조의2·제34조의7, 시행령 제19조 제1항·제42조 제1항: 계산명세서. [법리] gift_statement -/
@@ -203,5 +212,33 @@ def NotDisputable (w : World) : Prop :=
 
 /-- [법리] absorbed: 당초 처분은 증액경정처분에 흡수되어 소멸하고 그 절차적 하자는 승계되지 않는다. -/
 def NotInherited (w : World) : Prop := w.isIncrease = true ∧ w.originalMissing ≠ []
+
+/-! ## 시기 조건의 경계 (전날과 시행일) -/
+
+private def localNotice (d : Date) (n : Nat) : World :=
+  { World.base with tax := some .local, noticeDate := some d, objectsOnNotice := some n, missing := [.basis] }
+
+private theorem basis_not_required (w : World) (h : BasisOmissible w) :
+    ¬ Required w .basis := by
+  intro hr
+  cases hr with
+  | core _ _ hb => exact hb rfl h
+  | incomeBase _ _ hi => rcases hi with hi | hi <;> cases hi
+  | localBase _ _ hi => rcases hi with hi | hi <;> cases hi
+
+example : Required (localNotice 19900628 3) .basis :=
+  .core _ (by decide) (by
+    intro _ ⟨_, d, _, hd, _, h, _⟩
+    cases hd
+    exact absurd h (by decide))
+example : ¬ Required (localNotice 19900629 3) .basis :=
+  basis_not_required _ ⟨rfl, _, _, rfl, rfl, by decide, Or.inl (by decide)⟩
+example : Required (localNotice 20101231 2) .basis :=
+  .core _ (by decide) (by
+    intro _ ⟨_, d, n, hd, hn, _, h⟩
+    cases hd; cases hn
+    rcases h with h | ⟨h, _⟩ <;> exact absurd h (by decide))
+example : ¬ Required (localNotice 20110101 2) .basis :=
+  basis_not_required _ ⟨rfl, _, _, rfl, rfl, by decide, Or.inr ⟨by decide, by decide⟩⟩
 
 end VJK.NTS.Notice
