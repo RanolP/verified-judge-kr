@@ -143,7 +143,7 @@
    },
    "model": "lawBefore := some 9346\ndecreeBefore := some 21301\nsubject := .land\ntakenOn := some 20050101\ntransfer := some 20080101",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
-   "note": "부수토지인지(appurtenant)는 법원이 따로 판단하지 않았고 전제하지 않았다. 양도일을 판결문 전체에 없는 것(transfer = none)으로 적으면 규칙상 RemnantOk가 '양도일 없음'만으로 부정되어 2년 경과 사실을 쓰지 않고도 증명되지만, 그것은 사실이 아니라 표기의 부산물이어서 쓰지 않았다.",
+   "note": "부수토지인지(appurtenant)는 법원이 따로 판단하지 않았고 전제하지 않았다. 양도일을 none으로 두어도 RemnantOk는 정해지지 않는다(UnknownDateRemnant).",
    "same_case_doctrine": [
     "remnant_deadline"
    ]
