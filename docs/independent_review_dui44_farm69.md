@@ -200,3 +200,48 @@ example : ¬ HomeOk (w 19930101) (.km 5) := by
 
 - dui44의 나머지 유죄 방향 미증명·부분 증명을 하나씩 반대로 증명해 보지는 않았다(세 사건과 장소·날짜 경로만).
 - farm69의 `rsta55`·`stta69` 경계, `build.py` 재생성 대조, 전체 `lake build`.
+
+## 고친 결과 (2026-12-25, ct_93588933)
+
+**검토한 에이전트가 직접 고쳤고 독립 검토를 받지 않았다. 사람 검토도 아니다.** 비교 기준은 `9bee4466`.
+위 '재현' 절의 코드는 고치기 전 규칙용이다.
+
+### T2 farm69 — 고침
+
+- 조문: 8km는 대통령령 제13194호 제14조 ⑧3. 시행일 1991. 1. 1.(부칙 제1조), 양도소득세 규정은 시행 후 최초 양도분부터
+  (부칙 제3조). 20km는 제13540호, 시행일 1992. 1. 1.(부칙 제1조), 제14조 ⑧3 개정규정은 시행 후 최초 양도분부터(부칙 제5조 ①).
+  따라서 8km는 1991. 1. 1.~12. 31. 양도분이다.
+- `Km8Era`를 두고 `NoDistanceEra`를 1990년 이전으로 좁혔다. `versions.md`(R4, R4-2, 요약표, 부칙), `rules_notes.md`,
+  `rules.json`의 `rule_predicates`를 맞췄다. 1993~1994년 거리는 바꾸지 않았다.
+- 증명 19·부분 7로 전후 같다. `Farm.Cases` 빌드 통과, `build.py` 재생성과 커밋 파일이 같다. `wrong1991*`는 이제 컴파일되지
+  않는다. 아래(1991년 8km 인정, 9km 불인정, 1992년 20km)는 exit 0이다.
+
+```lean
+import VerifiedJudgeKr.PIT.Farm.Rules
+open VJK VJK.PIT.Farm
+
+def w (d : Date) : World := { World.base with basis := .pit5d, transferDate := some d }
+
+theorem ok1991a : HomeOk (w 19910101) (.km 8) := by
+  refine Or.inr (Or.inr (Or.inr ⟨8, rfl, Or.inl ⟨⟨?_, ?_, ?_, ?_⟩, by decide⟩⟩)) <;>
+    simp [VersionOn, VersionOff, TransferFrom, TransferBefore, w, World.base]
+theorem ok1991b : HomeOk (w 19911231) (.km 8) := by
+  refine Or.inr (Or.inr (Or.inr ⟨8, rfl, Or.inl ⟨⟨?_, ?_, ?_, ?_⟩, by decide⟩⟩)) <;>
+    simp [VersionOn, VersionOff, TransferFrom, TransferBefore, w, World.base]
+theorem no1991 : ¬ HomeOk (w 19910601) (.km 9) := by
+  rintro (h | h | h | ⟨m, hm, ⟨_, h⟩ | ⟨⟨_, _, h, _⟩, _⟩ | ⟨h, _⟩⟩)
+  · simp [ResidenceOff, VersionOff, TransferBefore, w, World.base] at h
+  · cases h
+  · cases h
+  · cases hm; exact absurd h (by decide)
+  · exact h ⟨_, rfl, by decide⟩
+  · exact h (by
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [VersionOn, VersionOff, TransferFrom, TransferBefore, w, World.base])
+theorem ok1992 : HomeOk (w 19920101) (.km 20) := by
+  refine Or.inr (Or.inr (Or.inr ⟨20, rfl, Or.inr (Or.inl ⟨⟨?_, ?_, ?_, ?_⟩, by decide⟩)⟩)) <;>
+    simp [VersionOn, VersionOff, TransferFrom, TransferBefore, w, World.base]
+#print axioms ok1991a
+#print axioms ok1991b
+#print axioms no1991
+#print axioms ok1992
+```
