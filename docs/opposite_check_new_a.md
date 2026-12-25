@@ -189,7 +189,7 @@ exit 0
 **① `BusinessTransfer`의 부정이 증명된다** (Rules.lean:174, `Excluded` 192) — 2006두17895-1, 97누3224-1. 법원은 둘 다 사업의 양도(공급 아님)라고 했는데 대장 전제만으로 `¬ BusinessTransfer`가 나온다(97누3224는 `¬ Excluded`까지).
 - 원인 (나): 조문(당시 시행령 제17조 제2항. 1993·1997·2004년 판을 확인)은 빼고 승계해도 되는 것으로 미수금·미지급금(1999년부터 사업 무관 토지·건물)만 든다. 법원은 사업의 동일성이 유지되면 종업원·재고 일부를 빼도 인정했다. 그 법리가 규칙에 없는데 `def`라서 부정이 증명된다.
 - **이미 알려짐**: Rules.lean 주석과 rules_notes.md 14행이 "충분조건이며 `¬ BusinessTransfer`는 목표로 쓰지 않는다"고 적었다. 다만 Lean이 막지는 않는다.
-- 고칠 방향: `BusinessTransfer`를 생성자만 있는 `inductive`로 바꿔 부정이 규칙에서 나오지 않게 한다(또는 동일성 유지 평가 술어 갈래 추가).
+- 고칠 방향: 동일성 유지 평가 술어 갈래 추가. (처음 적었던 "`BusinessTransfer`를 생성자만 있는 `inductive`로 바꾸면 된다"는 제안은 틀렸다. `inductive` 명제도 어느 생성자의 조건도 서지 않음을 경우 분석(`cases`)으로 보이면 부정이 증명된다.)
 - 기댄 증명: `BusinessTransfer`/`NotBusinessTransfer`/`Excluded`를 이름으로 쓰는 증명 3개(2002두8800-1, 2004두10593-1, 85누517-1). 셋은 `NotBusinessTransfer` 방향이다.
 
 **② `ClosureSupply`와 폐업 전 공급이 함께 선다** (`ClosureSupply`, Rules.lean:202) — 95누12132-2. 법원은 잔존재화(법 제6조 제4항)가 아니라고 했다.
