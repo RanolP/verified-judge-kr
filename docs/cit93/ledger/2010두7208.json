@@ -165,7 +165,7 @@
    },
    "status": "proved",
    "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f1, SecuritiesSource]\nexact ⟨hf.f2, by simp [hf.f4], Or.inr (Or.inr ⟨32, hf.f3, by decide⟩)⟩",
+   "proof": "simp only [Source, hf.f1, SecuritiesSource]\nexact ⟨Or.inl hf.f2, by simp [hf.f4], Or.inr (Or.inr ⟨32, hf.f3, by decide⟩)⟩",
    "note": "다툼은 합병에 따른 이전이 양도인지뿐이고 대법원이 이를 긍정해 파기했다. 증권거래세 부분은 이 영역의 쟁점이 아니다.",
    "same_case_doctrine": [
     "merger_transfer"

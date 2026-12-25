@@ -25,16 +25,18 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: capital_tx
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "원천징수 기타소득세" -/
   f1 : w.asserted = .capitalIncrease
   /-- [s18] 원문: "주주 외의 제3자에게 신주를 직접 배정하는 방식" -/
   f2 : w.capitalTx = .thirdPartyLowPriceIssue
+  /-- [s12] 원문: "원고의 2008. 11. 4.자 유상증자" -/
+  f3 : w.payDate = some 20081104
 
 theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
   refine not_taxable_of_source ?_
-  simp [Source, hf.f1, CapitalIncreaseSource, hf.f2]
+  simp [Source, hf.f1, CapitalIncreaseSource, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
 def model : World :=
   { World.base with
     asserted := .capitalIncrease
-    capitalTx := .thirdPartyLowPriceIssue }
+    capitalTx := .thirdPartyLowPriceIssue
+    payDate := some 20081104 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

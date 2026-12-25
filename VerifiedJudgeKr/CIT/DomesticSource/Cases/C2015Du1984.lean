@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Source .territorial w := by
   simp only [Source, hf.f1, SecuritiesSource]
-  exact ⟨hf.f2, by simp [hf.f3], Or.inl hf.f4⟩
+  exact ⟨Or.inl hf.f2, by simp [hf.f3], Or.inl hf.f4⟩
 
 #assert_no_extra_axioms holding
 
