@@ -25,13 +25,11 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: knowhow_secret, territorial_patent
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "법률 제7005호로 개정되기 전의 것" -/
-  f1 : w.lawBefore = some 7005
   /-- [s10] 원문: "I.P. Global이 특허실시권을 보유하고 있는 이 사건 특허기술이 대한민국에 특허권으로 등록되지 아니한" -/
   f2 : w.patentUnregisteredInKR = true
-  /-- [s10] 원문: "미국법인인 I.P. Global" -/
+  /-- [s10] 원문: "한미조세협약 제6조 제3항, 제14조 제4항" -/
   f3 : w.claimed = some .us
   /-- [s10] 원문: "원고가 DECA를 통하여 I.P. Global에게 지급한 위 실시료 및 화해금" -/
   f4 : w.asserted = .royalty
@@ -54,7 +52,6 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    lawBefore := some 7005
     patentUnregisteredInKR := true
     claimed := some .us
     asserted := .royalty
@@ -62,7 +59,7 @@ def model : World :=
     secretInfo := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

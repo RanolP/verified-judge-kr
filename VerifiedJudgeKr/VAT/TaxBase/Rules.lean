@@ -140,6 +140,9 @@ structure World where
   /-- [평가] 그 감정가액이 객관적이고 합리적인 방법으로 산정되었다. -/
   appraisalReasonable : Prop
   -- 평가적 원시 술어
+  /-- [평가] 약정으로 깎아 준 금액에 상당하는 재화의 사용·소비가 영이 재화의 공급으로 보는 자가공급이다
+  (구 법 제6조 제2항, 시행령 제15조 제1항: 면세사업에 쓰는 재화, 비영업용 소형승용차와 그 유지 재화). -/
+  selfUsedDiscountedGoods : Prop
   /-- [평가] 특수관계 없는 자 사이의 정상적인 거래 실례가 없다. -/
   noComparable : Prop
   /-- [평가] 그 구분 기재가 허위이거나 누락이 있다고 과세관청이 밝혔다. -/
@@ -190,7 +193,9 @@ def MileageRuleInForce (w : World) : Prop :=
   공급자가 그 값에서 따로 쓴 비용(경품 등)은 빼지 않는다: 비용 공제 규정이 없고, 장려금 등은
   과세표준에서 공제하지 않는다(법 제13조 제3항).
 * 약정 차감: 에누리액이면 넣지 않는다. [법리 `pointDiscount`] 1차 거래에서 적립해 준 점수만큼 2차 거래 대금에서
-  공제한 금액은 제휴사 사이의 정산금이 있어도 에누리액이다. 마일리지 상당액을 과세표준에 넣는다는 영 제48조
+  공제한 금액은 제휴사 사이의 정산금이 있어도 에누리액이다. 다만 깎아 준 몫을 공급자가 자기 사업에 직접
+  사용·소비한 것(법 제6조 제2항 자가공급)이면 그 몫은 다시 과세표준에 든다. 영이 정하는 자가공급의 범위(영 제15조 제1항)는 판단
+  술어 안에서 본다. 마일리지 상당액을 과세표준에 넣는다는 영 제48조
   제13항(→ 제61조 제4항)은 법률의 에누리 범위를 바꾸지 못한다.
 * 연체료: 위 `LateChargeInBase`.
 * 상대방이 넘긴 원자재 [법리 `suppliedMaterial`], 의무 이행에 갈음한 돈 [법리 `notConsideration`].
@@ -202,7 +207,7 @@ def Included (w : World) : Prop :=
   match w.item with
   | .agreedPrice => True
   | .latePaymentCharge => LateChargeInBase w
-  | .deductedUnderTerms => ¬ DiscountExcluded w
+  | .deductedUnderTerms => ¬ DiscountExcluded w ∨ w.selfUsedDiscountedGoods
   | .reducedByLaterEvent => ¬ (DiscountExcluded w ∧ w.reasonPeriod ≤ w.taxPeriod)
   | .discountClawback => w.claimantSuppliedDiscounted = some true
   | .inLieuOfObligation => w.renderedForIt = some true
@@ -265,6 +270,7 @@ def World.base : World where
   basis := .suppliedValue
   recordedSeparately := none
   appraisalUsedLocalFactors := none
+  selfUsedDiscountedGoods := False
   noComparable := False
   recordShownFalse := False
   unfairlyLow := False

@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.recipient = some .religious
 
 theorem holding (w : World) (hf : Findings w) : OldDecedentRoute w := by
-  exact ⟨⟨_, hf.f1, by decide⟩, hf.f2, hf.f3, Or.inl hf.f4⟩
+  exact ⟨⟨_, hf.f1, by decide⟩, hf.f2, Or.inl hf.f3, Or.inl hf.f4⟩
 
 #assert_no_extra_axioms holding
 

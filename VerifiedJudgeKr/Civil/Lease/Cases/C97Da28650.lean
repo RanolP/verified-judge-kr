@@ -47,11 +47,11 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "위 부동산의 소유권을 취득함으로써 위 임대차는 종료되었다고 할 것이므로" -/
   a2 : w.leaseOver
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Priority w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Priority w ∧ w.leaseOver := by
   obtain ⟨x, hx, hle⟩ := hf.f2
   have he : EffectiveBefore w 19950109 :=
     effective_intro w 19950109 x 19941116 hx hf.f3 (by omega) (by decide)
-  exact ⟨⟨hf.f1, ha.a1⟩, Or.inr ⟨Or.inl hf.f5, 19950109, hf.f6, ⟨he, 19941128, hf.f4, by decide⟩, fun _ => by decide⟩⟩
+  exact ⟨⟨⟨hf.f1, ha.a1⟩, Or.inr ⟨Or.inl hf.f5, 19950109, hf.f6, ⟨he, 19941128, hf.f4, by decide⟩, fun _ => by decide⟩⟩, ha.a2⟩
 
 #assert_no_extra_axioms holding
 

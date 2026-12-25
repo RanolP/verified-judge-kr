@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Labor.WageSettlement.Rules
 # 대법원 2022-06-30 선고 2022도742 (근로기준법위반·근로자퇴직급여보장법위반)
 
 원문: precedent-kr `형사/대법원/대법원_2022-06-30_2022도742.md` (sha256 `fed8e13387743c99…`).
+원심: 춘천지방법원 2021-12-24 선고 2020노1052, precedent-kr `형사/대법원/춘천지방법원_2021-12-24_2020노1052.md` (sha256 `c0c9b70cfee9fe1a…`).
 문장 대장: `docs/wage36/ledger/2022도742.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,10 +23,10 @@ namespace I1
 법원의 결론: 금품 청산 의무 위반죄가 성립하고 처벌할 수 있다
 [s13] 원문: "퇴직급여법위반 부분에 관한 원심의 판단은 정당하고"
 
-**미증명** (no_facts): 퇴직금을 14일 이내에 지급하지 않았다는 인정(NonPayment)이 없다. 원심 판단 소개(s12)는 '퇴직금을 지급하지 않은 데에' 고의가 인정된다고만 하고 언제까지 지급하지 않았는지를 적지 않았다. 퇴직금 지급의무(owed)를 따로 판단한 구절도 없다.
+**미증명** (rule_gap): 원심 2020노1052 a85(퇴직일부터 14일 이내 미지급)를 가져와 NonPayment w까지 부분 증명했다. 원심 a59의 지급의무 판단까지 받으면 Offense w가 나오지만, Offense w는 대법원에서 다툰 퇴직급여법 위반의 고의를 담지 않는다. 고의(¬ w.disputable)는 사실에서 끌어내는 규칙이 없고 전제로 받으면 결론을 받는 것이다. Offense w를 약한 목표로 셀지는 사람이 정할 것이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "퇴직급여법위반 부분" -/
   f1 : w.charge = .rba
@@ -33,6 +34,9 @@ structure Findings (w : World) : Prop where
   f2 : w.endKind = some .retire
   /-- [s17] 원문: "2018. 6. 27.까지 근무하다가 퇴직하였으므로" -/
   f3 : w.endDate = some 20180627
+  /-- [원심 춘천지방법원 2021-12-24 선고 2020노1052 · a85] 원문: "각각 그 퇴직일로부터 14일 이내에 지급하지 아니하였다"
+  상급심이 수긍함: [s13] "퇴직급여법위반 부분에 관한 원심의 판단은 정당하고" -/
+  f4 : w.paidWithin14 = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -42,8 +46,8 @@ structure Assessments (w : World) : Prop where
   a2 : Employer w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.worker ∧ Employer w ∧ Terminated w := by
-  refine ⟨ha.a1, ha.a2, ?_⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.worker ∧ Employer w ∧ Terminated w ∧ NonPayment w := by
+  refine ⟨ha.a1, ha.a2, ?_, Or.inl hf.f4⟩
   simp [Terminated, hf.f2]
 
 #assert_no_extra_axioms partial_holding
@@ -55,10 +59,11 @@ def model : World :=
     endKind := some .retire
     endDate := some 20180627
     worker := True
-    actsForOwner := True }
+    actsForOwner := True
+    paidWithin14 := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer]
 
 #assert_no_extra_axioms consistent
 

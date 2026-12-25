@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s26] 원문: "원고들에 대하여 주택임대차보호법에 의한 대항력을 주장하여 주택의 인도를 거부하는 것은 신의칙에 위반된다"
 
-**미증명** (rule_gap): 법원은 임차인이 대항력(과 선순위 우선변제권)을 가지고 있었다고 보면서도(s24), 매각물건명세서의 공시를 신뢰하고 매수한 경매 매수인에게 무상거주확인서 때문에 배당받지 못했다는 사정을 들어 대항력을 주장하는 것이 신의칙에 위반된다는 이유로 권리 주장을 막았다(s26). 신의칙·금반언은 규칙(OppDefeated의 사유)에 없다. 인정사실에 규칙을 적용하면 본문 요건(1순위 근저당권 등기일 2012. 6. 1. 전의 대항력)은 충족되고, 그 부분만 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: demand_estoppel
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
@@ -48,11 +48,15 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "배당요구종기를 2013. 12. 11.로 정하였다" -/
   f10 : w.demandCutoff = some 20131211
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : LeaseCovered w ∧ EffectiveBefore w 20120601 := by
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, effective_intro w 20120601 20080808 20080808 hf.f4 hf.f5 (by decide) (by decide)⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s25] 원문: "원고들은 이를 신뢰하고 피고 1의 임차보증금 전액이 매각대금에서 배당되어 임차보증금반환채무를 인수하지 않을 것을 전제로 하여 매수가격을 436,670,000원으로 정하여 신고한 것으로 봄이 상당하다" -/
+  a1 : w.buyerReliedOnDemand
 
-#assert_no_extra_axioms partial_holding
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, ha.a1⟩)))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -64,10 +68,11 @@ def model : World :=
     rival := .auctionBuyer
     rivalDate := some 20140508
     seniorDate := some 20120601
-    demandCutoff := some 20131211 }
+    demandCutoff := some 20131211
+    buyerReliedOnDemand := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

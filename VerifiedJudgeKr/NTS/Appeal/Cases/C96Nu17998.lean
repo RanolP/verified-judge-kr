@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 전심·기간 요건을 갖추어 적법하다(다투어진 요건만 판단한 쟁점은 그 요건을 갖추었다)
 [s8] 원문: "원고들은 이 사건 정기과세처분에 대하여는 별도의 전심절차를 거치지 아니하고 그 취소를 구할 수 있다"
+
+**미증명** (rule_gap): 위법사유가 공통되고 당초 처분에 전심절차를 거쳤으면 정기과세처분에는 별도 전심절차가 필요 없다는 법리(s7)가 규칙에 없다. s7은 조건부 일반 법리 문장이라 판단 전제로 받지 않고, 이 사건에 대한 적용(s8 '별도의 전심절차를 거치지 아니하고 그 취소를 구할 수 있다')은 결론 문장이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -36,19 +38,10 @@ structure Findings (w : World) : Prop where
   /-- [s6] 원문: "원고들은 1996. 1. 22. 종전의 청구에 갈음하여 위 각 정기과세처분의 취소를 구하는 것으로 청구를 변경하였으며" -/
   f5 : w.suitAmended = some 19960122
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "그 후 청구를 변경하여 이 사건 정기과세처분의 취소를 구하면서도 종전의 주장을 그대로 유지하고 있으므로" -/
   a1 : w.commonGround
-  /-- [s7] 원문: "전심기관으로 하여금 기본적 사실관계와 법률문제에 대하여 다시 검토할 수 있는 기회를 부여하였다고 볼 수 있을 뿐만 아니라" -/
-  a2 : w.commonGround → w.priorMerits = true → w.opportunity
-  /-- [s7] 원문: "납세의무자에게 굳이 같은 사유로 정기과세처분 등에 대하여 별도의 전심절차를 거치게 하는 것은 가혹하므로" -/
-  a3 : w.commonGround → w.priorMerits = true → w.harsh
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExhaustOk w := by
-  exact exhaustOk_of_excused w (.general hf.f3 (ha.a2 ha.a1 hf.f3) (ha.a3 ha.a1 hf.f3))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -57,12 +50,10 @@ def model : World :=
     priorMerits := true
     suitFiled := some 19921106
     suitAmended := some 19960122
-    commonGround := True
-    opportunity := True
-    harsh := True }
+    commonGround := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, fun _ _ => trivial, fun _ _ => trivial⟩⟩
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

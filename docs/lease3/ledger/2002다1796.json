@@ -147,12 +147,12 @@
      "prop": "w.regPublic 19970204"
     }
    ],
-   "goal": "Perfected w",
+   "goal": "Perfected w ∧ RegNotice w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨x, hx, hle⟩ := hf.f4\nexact ⟨19970204, x, 19970204, hx, hf.f5, hle, Nat.le_refl _⟩",
+   "proof": "obtain ⟨x, hx, hle⟩ := hf.f4\nexact ⟨⟨19970204, x, 19970204, hx, hf.f5, hle, Nat.le_refl _⟩, 19970204, hf.f5, ha.a1⟩",
    "model": "deposit := some 22000000\nsite := some .gyeonggi\ndelivered := some 19970126\nregistered := some 19970204\nrival := .auctionBuyer\nseniorDate := some 19980718",
-   "note": "대법원은 주민등록이 공시방법으로 유효하다고만 판단하고 파기환송했다(낙찰자에게 대항할 수 있다는 최종 결론은 적지 않았다). 그래서 약한 목표 Perfected w(인도와 주민등록)를 골랐다. s7은 원심 인정사실을 소개한 문장이고, 대법원은 ‘원심이 판시 한 바와 같이’라며 그 사실을 전제로 삼고 공시 효력에 관한 판단만 뒤집었다. 공시 효력 판단(a1)은 규칙에서 막는 사유(NoNoticeBefore)의 반대쪽이라 증명에 쓰이지 않는다. 낙찰자 명의 소유권이전등기일(2001. 4. 24.)은 대금 납부일이 아니어서 rivalDate로 옮기지 않았다. 모델의 인도일은 임의 값이다.",
+   "note": "대법원은 주민등록이 공시방법으로 유효하다고만 판단하고 파기환송했다(낙찰자에게 대항할 수 있다는 최종 결론은 적지 않았다). 그래서 약한 목표 Perfected w(인도와 주민등록)를 골랐다. s7은 원심 인정사실을 소개한 문장이고, 대법원은 ‘원심이 판시 한 바와 같이’라며 그 사실을 전제로 삼고 공시 효력에 관한 판단만 뒤집었다. 공시 효력 판단(a1)은 규칙에서 막는 사유(NoNoticeBefore)의 반대쪽이라 증명에 쓰이지 않는다. 낙찰자 명의 소유권이전등기일(2001. 4. 24.)은 대금 납부일이 아니어서 rivalDate로 옮기지 않았다. 모델의 인도일은 임의 값이다. [다툰 점 검토 2026-12] 쟁점은 주민등록의 공시 효력이어서 목표에 RegNotice를 더했다.",
    "same_case_doctrine": []
   }
  ]

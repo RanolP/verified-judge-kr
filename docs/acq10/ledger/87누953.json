@@ -288,7 +288,7 @@
    ],
    "status": "proved",
    "note": "원심 판단을 대법원이 s32에서 수긍했다. f4는 도급금액이 거래 상대방(수급인) 법인의 장부에 적혀 있다는 사실, a1은 그 장부로 취득가격이 입증된다는 판단이다. s10의 '법인장부에 의하여 밝혀졌다 하여'는 과세관청이 본 내용이라 쓰지 않았다. 도급금액 374,000,000원도 s10에서 피고가 본 내용으로만 나와 basisAmount로 옮기지 않았다. 원고가 과세시가표준액으로 자진납부했다는 사실(s10)은 신고가액·시가표준액 금액이 없어 옮기지 않았다.",
-   "proof": "refine actualBaseOk_intro w .corpBooks hf.f3 ?_ ?_\n· simp [OldRegime, lawOff, hf.f1]\n· exact ⟨by simp [lawOn, hf.f1], hf.f4, ha.a1⟩",
+   "proof": "refine actualBaseOk_intro w .corpBooks hf.f3 ?_ ?_ ?_ ?_ (by decide) (by decide)\n· simp [OldRegime, lawOff, hf.f1]\n· exact ⟨by simp [lawOn, hf.f1], hf.f4, ha.a1⟩\n· simp [Para5Excluded, Gratuitous, lawOn, hf.f1, hf.f5]\n· simp [SimpleExchange, hf.f5]",
    "model": "lawBefore := some 3752\nbasis := some .actual\ncorpBooks := some true\ncause := some .construction\nbooksProve := True",
    "same_case_doctrine": [
     "regardless_of_report"

@@ -229,7 +229,7 @@
    "assessments": [],
    "status": "proved",
    "goal": "OldDecedentRoute w",
-   "proof": "exact ⟨⟨_, hf.f1, by decide⟩, hf.f2, hf.f3, Or.inl hf.f4⟩",
+   "proof": "exact ⟨⟨_, hf.f1, by decide⟩, hf.f2, Or.inl hf.f3, Or.inl hf.f4⟩",
    "model": "inheritanceDate := some 19950423\ndecedentPledged := true\nperformed := some true\nrecipient := some .religious",
    "same_case_doctrine": [
     "actual_performance"

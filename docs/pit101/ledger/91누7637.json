@@ -146,7 +146,7 @@
    "note": "상고이유 제2점(감정 임대료의 합리성)은 금액 산정 쟁점이라 이 목표에 포함되지 않는다.",
    "status": "proved",
    "goal": "Denied w",
-   "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1)), by simp [TypeMet, hf.f2, hf.f3]⟩",
+   "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1)), by simp [TypeMet, hf.f1, hf.f2, hf.f3]⟩",
    "same_case_doctrine": []
   }
  ]

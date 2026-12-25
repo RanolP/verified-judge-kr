@@ -66,7 +66,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, fun h => h, fun h => h, ?_⟩⟩
-  · exact startsOn_filing model 20020531 20020601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  · exact startsOn_filing model 20020531 20020601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
   · exact not_nonFiling_of_filed model rfl
 
 #assert_no_extra_axioms consistent
@@ -127,7 +127,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, fun h => h, fun h => h, fun h => h, ?_⟩⟩
-  · exact startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  · exact startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
   · exact not_nonFiling_of_filed model rfl
 
 #assert_no_extra_axioms consistent
@@ -186,7 +186,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, fun h => h, fun h => h, ?_⟩⟩
-  · exact startsOn_filing model 20040531 20040601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  · exact startsOn_filing model 20040531 20040601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
   · exact not_nonFiling_of_filed model rfl
 
 #assert_no_extra_axioms consistent
@@ -245,7 +245,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, fun h => h, fun h => h, ?_⟩⟩
-  · exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  · exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
   · exact not_nonFiling_of_filed model rfl
 
 #assert_no_extra_axioms consistent
@@ -292,7 +292,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  exact startsOn_filing model 20060531 20060601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  exact startsOn_filing model 20060531 20060601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
 
 #assert_no_extra_axioms consistent
 
@@ -338,7 +338,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  exact startsOn_filing model 20070531 20070601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  exact startsOn_filing model 20070531 20070601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
 
 #assert_no_extra_axioms consistent
 
@@ -384,7 +384,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  exact startsOn_filing model 20080531 20080601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  exact startsOn_filing model 20080531 20080601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
 
 #assert_no_extra_axioms consistent
 
@@ -430,7 +430,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl, rfl, Or.inr rfl⟩, ⟨?_⟩⟩
-  exact startsOn_filing model 20090531 20090601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)
+  exact startsOn_filing model 20090531 20090601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
 
 #assert_no_extra_axioms consistent
 

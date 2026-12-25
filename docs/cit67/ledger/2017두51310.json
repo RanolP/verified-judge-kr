@@ -175,7 +175,7 @@
    "model": "booking := some .omittedSales",
    "same_case_doctrine": [],
    "unproved_kind": "other",
-   "unproved_reason": "다툼은 담합사례금 차액이 사외유출이 아닌지(특별한 사정)다. 유일한 판단 전제 ¬retained가 그 결론이고(원심의 증거판단), Outflowed는 예외 없이 매출누락만으로 성립한다."
+   "unproved_reason": "다툼은 담합사례금 차액이 사외유출이 아닌지(특별한 사정)다. 유일한 판단 전제 ¬retained가 그 결론이다(원심의 증거판단). 매출누락 사실만으로는 Outflowed가 성립하지 않는다."
   }
  ]
 }

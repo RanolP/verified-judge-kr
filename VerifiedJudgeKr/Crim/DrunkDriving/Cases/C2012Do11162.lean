@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.vehicle = some .automobile
   /-- [s18] 원문: "피고인은 화물차를 운전하여 가다가 음주단속을 당하게 되자" -/
   f3 : w.operation = some .drove
-  /-- [s20] 원문: "위법한 체포 상태에서 이루어진 경찰관 공소외 2의 음주측정요구" -/
+  /-- [s25] 원문: "원심이 인정한 바와 같은 경위로 봉담지구대에 가게 된 피고인은 같은 날 23:38경 경찰관 공소외 2로부터 음주측정기에 입김을 불어넣는 방법으로 음주측정에 응할 것을 요구받았으나" -/
   f4 : w.inCustody = true
   /-- [s25] 원문: "음주측정기에 입김을 불어넣는 방법으로 음주측정에 응할 것을 요구받았으나 1차 측정을 거부한 사실" -/
   f5 : w.request = some .breathalyzer ∧ w.response = some .refused

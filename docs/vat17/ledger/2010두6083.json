@@ -108,9 +108,18 @@
     "quote": "그 부분 부과처분이 적법하다고 본 원심의 결론은 정당하다"
    },
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "분양대행수수료가 면세사업에도 쓰였다는 법원 인정 구절이 없다. s10의 겸영·공제 사실은 2차 세무조사의 적발 내용이고, 법원의 다툼은 재조사 금지였다.",
-   "same_case_doctrine": []
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원은 공통매입세액의 면세사업분을 불공제한 부분을 적법하다고 보았다(s11, 당초 경정의 오류를 고친 것). 공통매입세액 안분 산식이 규칙에 없어 `common`만으로는 불공제 사유가 서지 않는다.",
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "공통매입세액 중 면세사업에 해당하는 부분의 매입세액을 불공제한 부분",
+     "prop": "Use.common ∈ w.usedFor"
+    }
+   ],
+   "model": "usedFor := [Use.common]"
   }
  ]
 }

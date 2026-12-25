@@ -180,15 +180,16 @@
      "note": "법원은 같은 문장에서 '망인들이 사망한 날로부터 5년'을 세어 희생일을 불법행위를 한 날로 보았다. 날짜가 '1950. 10.경'이어서 늦어도 1950년 말까지로 약하게 옮겼다."
     }
    ],
-   "goal": "Lapsed w",
+   "goal": "Lapsed w ∧ LateAfterRelief w",
    "doctrines_used": [
     "state_5y"
    ],
    "status": "proved",
-   "proof": "obtain ⟨t, ht, hle⟩ := ha.a1\nrefine lapsed_of_long w (long_lapsed_intro w t 20120307 hf.f1 ht hf.f3 ?_)\nrw [longYears_of_public_debtor w (by simp [hf.f2])]\nexact addYears_lt_of_le hle (by decide)",
+   "proof": "refine ⟨?_, ⟨20090216, 20120307, Or.inr (Or.inr ⟨hf.f2, hf.f4⟩), hf.f3, by decide⟩⟩\nobtain ⟨t, ht, hle⟩ := ha.a1\nrefine lapsed_of_long w (long_lapsed_intro w t 20120307 hf.f1 ht hf.f3 ?_)\nrw [longYears_of_public_debtor w (by simp [hf.f2])]\nexact addYears_lt_of_le hle (by decide)",
    "model": "debtor := .state\nclaimDate := some 20120307\ntruthFindingDate := some 20090216\ntortOn := fun d => d = 19501015",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨19501015, rfl, by decide⟩⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다. 권리남용 배척(s17)의 이유가 진실규명결정일부터 3년을 넘긴 제소라는 것(s15, s16)이어서 날짜로 증명한다."
   }
  ]
 }

@@ -36,8 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "미수금의 결제나 약정기일 전의 결제와 관련하여 할인율이 정해진 것이 아니라 017 서비스 망 가입을 조건으로 한 것" -/
   f4 : w.settlementDiscount = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4] <;> omega
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "그 할인액에 상당하는 재화가치의 일부를 원고가 면세사업인 이동전화사업을 위하여 직접 사용·소비하였다고 할 수 없다" -/
+  a1 : ¬ w.selfUsedDiscountedGoods
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Included w := by
+  simp [Included, DiscountExcluded, hf.f1, hf.f2, hf.f3, hf.f4, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -49,8 +54,8 @@ def model : World :=
     tiedToSupplyTerms := some true
     settlementDiscount := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

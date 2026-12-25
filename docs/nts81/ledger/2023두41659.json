@@ -198,22 +198,22 @@
   {
    "id": "a5",
    "text": "【주 문】",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "a6",
    "text": "1. 제1심판결을 취소한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "a7",
    "text": "2. 피고가 2019. 5. 21. 원고에 대해 한 2013년 귀속 양도소득세 427,136,720원(가산세 포함)의 부과처분을 취소한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "a8",
    "text": "3. 소송총비용은 피고가 부담한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "a9",
@@ -338,7 +338,7 @@
   {
    "id": "a33",
    "text": "피고는 ‘원고에게 구 국세기본법 제81조의15 제3항 제3호의 예외사유가 있었다’고 주장한다.",
-   "class": "judgment"
+   "class": "claim"
   },
   {
    "id": "a34",
@@ -553,17 +553,17 @@
   {
    "id": "b4",
    "text": "【주 문】",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "b5",
    "text": "1. 원고의 청구를 기각한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "b6",
    "text": "2. 소송비용은 원고가 부담한다.",
-   "class": "judgment"
+   "class": "procedure"
   },
   {
    "id": "b7",
@@ -648,7 +648,7 @@
   {
    "id": "b23",
    "text": "그러나 한편, 구 국세기본법 제81조의15 제2항 제2호에서 ‘과세예고통지를 받은 자는 통지를 받은 날부터 30일 이내에 통지를 한 세무서장이나 지방국세청장에게 과세전적부심사를 청구할 수 있다.’고 규정하고, 같은 조 제3항 제3호에서 ‘과세예고통지를 하는 날부터 국세부과제척기간의 만료일까지의 기간이 3개월 이하인 경우에는 제81조의15 제2항을 적용하지 아니한다’고 규정하고 있다.",
-   "class": "judgment"
+   "class": "law"
   },
   {
    "id": "b24",

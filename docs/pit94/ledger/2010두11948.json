@@ -230,7 +230,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "발행법인(노스게이트)의 주식이 상장·등록되지 않았다는 문장이 없고 부동산 등 자산비율의 수치도 없다. 원심(서울고법 2009누23886)의 '부동산이 자산 총액의 대부분'이라는 말은 처분이 적법하다는 결론 문장 안에 있다. s30·s31은 해당한다는 결론만 말한다(결론을 전제로 받으면 순환).",
+   "unproved_reason": "자산비율은 2심 a112('부동산이 자산 총액의 대부분인 노스게이트의 주식')가 말한다. 그 주식이 상장·등록되지 않았다는 문장은 1·2심과 대법원에 없다('유동화전문유한회사'라는 회사 형태에서 비상장을 끌어내지 않았다). a112는 사업연도 개시일 기준이라는 것도 적지 않았다.",
    "model": "transferorForeign := true\nasset := some .shares\ntransferDate := some 20040909\ndecreeValid := True",
    "same_case_doctrine": [
     "foreign_corp_decree"

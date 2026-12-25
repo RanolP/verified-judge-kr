@@ -250,18 +250,25 @@
      "prop": "w.seniorDate = some 19950817"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 대항요건이 빠졌다고 본 것이 아니라, 기간이 만료된 계약서로 배당요구를 한 임차인이 낙찰허가결정 확정 뒤 임대차가 끝나지 않았다고 주장하며 낙찰자에게 대항력을 행사하는 것이 금반언·신의칙에 어긋난다고 보았다. 신의칙·금반언은 OppDefeated의 사유에 없다. 인정사실에 규칙을 적용하면 제3조 제1항의 본문 요건은 오히려 채워진다(부분 증명).",
-   "partial": {
-    "goal": "LeaseCovered w ∧ EffectiveBefore w 19950817",
-    "proof": "obtain ⟨x, y, hx, hy, hxd, hyd⟩ := hf.f3\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, 19950803, by decide, x, y, hx, hy, hxd, hyd⟩"
-   },
-   "model": "delivered := some 19950803\nregistered := some 19950803\nfixedDate := some 19950803\ndeposit := some 40000000\nrival := .auctionBuyer\nseniorDate := some 19950817",
-   "note": "seniorDate(f8)는 '제1순위 근저당권자'가 신청한 임의경매라는 구절에서 그 근저당권을 매각으로 소멸하는 최선순위 권리로 읽은 것이다(더 앞선 가압류 등이 없다고 직접 말한 구절은 아니다. 검토 필요). 이 전제는 부분 증명에 쓰이지 않는다. 배당요구(1996. 8. 31.), 배당이의 소송의 경과는 World에 어휘가 없다.",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "낙찰허가결정이 확정된 후에 이르러 그 임대차가 아직 종료되지 아니하였다는 새로운 사유를 주장하면서 낙찰대금으로부터 우선변제를 받는 대신 낙찰자인 원고에 대하여 임차인으로서의 대항력을 행사하겠다는 것이므로",
+     "prop": "w.buyerReliedOnDemand"
+    }
+   ],
+   "doctrines_used": [
+    "demand_estoppel"
+   ],
+   "status": "proved",
+   "model": "delivered := some 19950803\nregistered := some 19950803\nfixedDate := some 19950803\ndeposit := some 40000000\nrival := .auctionBuyer\nseniorDate := some 19950817\nbuyerReliedOnDemand := True",
+   "note": "seniorDate(f8)는 '제1순위 근저당권자'가 신청한 임의경매라는 구절에서 그 근저당권을 매각으로 소멸하는 최선순위 권리로 읽은 것이다(더 앞선 가압류 등이 없다고 직접 말한 구절은 아니다. 검토 필요). 이 전제는 부분 증명에 쓰이지 않는다. 배당요구(1996. 8. 31.), 배당이의 소송의 경과는 World에 어휘가 없다. [다툰 점 검토 2026-12] 판결이 적용한 금반언 법리를 규칙 DemandEstoppel로 옮겼다. 전제 a1은 결론에 가까운 요건 판단이어서 증명으로 셀지는 사람이 정한다.",
+   "same_case_doctrine": [
+    "demand_estoppel"
+   ],
+   "goal": "OppDefeated w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, ha.a1⟩)))"
   }
  ]
 }

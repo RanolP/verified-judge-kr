@@ -25,7 +25,7 @@ namespace I1
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "포괄적으로 그 사업에 관한 모든 권리의무를 승계한 자에 해당하지 않는다고 판단하고 있는바, 기록에 의하여 살펴보면 원심의 위 사실인정 및 판단은 정당하고" -/
+  /-- [s9] 원문: "그 이외 문화가스의 사업상 권리의무를 승계하지는 아니하였" -/
   a1 : ¬ w.comprehensive
 
 theorem holding (w : World) (ha : Assessments w) : ¬ Liable41 w := by

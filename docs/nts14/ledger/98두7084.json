@@ -96,15 +96,15 @@
     },
     {
      "name": "f2",
-     "src": "s8",
-     "quote": "원고의 동의 없이",
+     "src": "s9",
+     "quote": "임의로 처분한 불법행위",
      "prop": "w.disposedWithoutConsent"
     },
     {
      "name": "f3",
      "src": "s9",
      "quote": "채권가압류, 손해배상청구소송 및 강제집행 등 강제적인 방법",
-     "prop": "w.recoveredByLitigationLater"
+     "prop": "w.recoveredByLitigation = true"
     },
     {
      "name": "f4",
@@ -117,17 +117,31 @@
      "src": "s10",
      "quote": "원고가 그 양도소득세의 납세의무자라고 판단한 원심",
      "prop": "w.taxed = some .behind"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "1994. 1. 18. 강제경매절차상 허위 채권자들에게 배당된 1,706,836,500원을 출급",
+     "prop": "w.recoveryDate = some 19940118"
     }
    ],
-   "assessments": [],
-   "model": "nameAgreement := True,\ndisposedWithoutConsent := True,\nrecoveredByLitigationLater := True,\ndate := some 19911030,\ntaxed := some .behind",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "경락대금 완납일로부터 2년 이상이 경과한 뒤에야 그 일부를 수령하게 된",
+     "prop": "w.recoveryTookLong"
+    }
+   ],
+   "model": "nameAgreement := True,\ndisposedWithoutConsent := True,\nrecoveredByLitigation := true,\nrecoveryTookLong := True,\ndate := some 19911030,\ntaxed := some .behind,\nrecoveryDate := some 19940118",
    "status": "proved",
    "goal": "TrusterNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f5⟩",
    "doctrines_used": [
-    "trustee_return"
+    "trustee_return",
+    "litigation_recovery"
    ],
-   "note": "같은 사건 법리(s7)와 적용(s9)로 증명.",
+   "note": "[뒤 판결 법리] 소송으로 상당한 시간 뒤에 회수하면 환원이 아니라는 일반 법리는 2012두10710 s11이다. 이 판결 s7은 \"환원되지 않는 한\"까지만 말하고, s9는 이 사건 사정(손해배상 명목, 즉시 반환 아님, 강제 추심, 2년 이상)을 모아 환원을 부정했다. a1은 s9의 \"뒤에야\"를 상당한 시간이 지났다는 이 법원의 평가로 받은 것이고 \"상당한\"이라는 말은 s9에 없다. f6의 원심 인정은 s9 \"원심의 인정 사실에 의하더라도\"가 전제로 삼았다. f2는 s8 \"원고의 동의 없이\"(담보 제공에 걸린 말)에서 s9의 처분 구절로 옮겼다(s10에도 \"임의 처분된\").",
    "same_case_doctrine": [
     "trustee_return"
    ]

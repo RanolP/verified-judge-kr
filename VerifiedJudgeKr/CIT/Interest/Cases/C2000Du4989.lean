@@ -34,7 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "제3항 제2호의 비업무용 부동산에서 제외된다고 보기 어렵고" -/
   f4 : w.ground = .excessLand
 
-theorem holding (w : World) (hf : Findings w) : RealtyBody w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "원고가 이를 취득한 1993. 8. 20.경부터 반환할 때까지는 쟁점토지를 취득, 보유하고 있었던 것이므로" -/
+  a1 : w.titleValid
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Held w ∧ RealtyBody w := by
+  refine ⟨ha.a1, ?_⟩
   simp [RealtyBody, hf.f4]
   exact ⟨66116, hf.f2, 27671, hf.f3, by omega⟩
 
@@ -49,8 +55,8 @@ def model : World :=
     ground := .excessLand
     titleValid := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -109,27 +109,29 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "prop": "w.activity = .engineeringDesign",
-     "src": "s9",
-     "quote": "건축설계업무 가운데 기본설계도면을 토대로 한 구체적인 실시도면(소방설계등)의 작성업무를 일부 하도급 받아"
-    },
-    {
      "name": "f2",
      "prop": "w.technicalQualification = some false",
      "src": "s9",
      "quote": "아무런 자격을 갖지 아니한 채"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "prop": "w.activity = .other",
+     "src": "s10",
+     "quote": "이 사건 용역을 설계용역이 아니라 그 보조용역으로 본 원심의 판단을 위와 같이 정당하다고 받아들이는",
+     "note": "설계용역인지 보조용역인지는 법원의 평가다. s9의 원심 판단을 s9·s10이 수긍한다."
+    }
+   ],
    "doctrines_used": [
     "designQualification"
    ],
-   "model": "activity := .engineeringDesign\ntechnicalQualification := some false",
+   "model": "activity := .other\ntechnicalQualification := some false",
    "status": "proved",
-   "goal": "¬ QualifiedTechBusiness w",
-   "proof": "simp [QualifiedTechBusiness, hf.f2]",
-   "note": "제1호 (다)목 주장은 상고심의 새 주장이고 보조용역이라는 판단으로 배척했다. 그 부분은 옮기지 않아 약한 목표다.",
+   "goal": "¬ QualifiedTechBusiness w ∧ ¬ IndividualTechService w",
+   "proof": "simp [QualifiedTechBusiness, IndividualTechService, hf.f2, ha.a1]",
+   "note": "원고는 제1호 (다)목(자격 요건 없는 개인 설계용역)도 주장했고 s10이 보조용역이라는 이유로 배척했다. 목표가 두 사유를 함께 부정한다. 제1호 (다)목 주장은 상고심의 새 주장이라는 것이 첫째 이유다.",
    "same_case_doctrine": []
   }
  ]

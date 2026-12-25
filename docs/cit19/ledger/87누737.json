@@ -126,9 +126,23 @@
      "src": "s9",
      "quote": "위 주채무자나 연대보증인들에게는 집행할 만한 재산이 없는 등 자력이 전혀 없어",
      "prop": "w.noCosuretyClaim = true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "1984.9.30 대한보험주식회사에",
+     "prop": "w.oldLaw = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "업무나 거래행위와 무관한 것이어서 손비로 될 수 없다는 논지는 이유없다",
+     "prop": "¬ w.unrelatedGuarantee",
+     "note": "피고의 업무무관 주장 배척(상호보증의 일환)"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s11",
@@ -138,8 +152,8 @@
     "guarantee"
    ],
    "goal": "Deductible w",
-   "proof": "exact .guaranteeLoss hf.f1 hf.f2 hf.f3\n",
-   "model": "guaranteePaid := true\nprincipalNoRecourse := true\nnoCosuretyClaim := true",
+   "proof": "exact .guaranteeLoss hf.f4 hf.f1 hf.f2 hf.f3 ha.a1\n",
+   "model": "guaranteePaid := true\nprincipalNoRecourse := true\nnoCosuretyClaim := true\nunrelatedGuarantee := False\noldLaw := true",
    "same_case_doctrine": [
     "guarantee"
    ]
