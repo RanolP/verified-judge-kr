@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: moved_hq_not_branch
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -43,12 +43,16 @@ structure Findings (w : World) : Prop where
   f7 : w.ownIncDate = some 19670726
   /-- [s9] 원문: "원고의 본점을 이 사건 부동산소재지로 이전하여 대표이사 등 임직원이 그곳에 상주하면서 원고의 모든 대내외적 활동을 하여 왔으며, 종전의 본점은 위 임대부동산이 있는 외에 아무런 인적, 물적 설비를 갖추고 있지 아니하였던 사실" -/
   f8 : w.branchIsMovedHq = some true
+  /-- [s9] 원문: "종전의 본점 소재지인 서울 성동구 (주소 생략) 소재 본점사무실 및 시계제조공장을 폐쇄하기로" -/
+  f9 : w.fromPlace = some .seoul
+  /-- [s9] 원문: "원고는 1986.7.1. 당해 대도시내에 본점을 이전하였다" -/
+  f10 : w.eventPlace = some .seoul
 
 theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
   apply not_heavy_of_not_trigger w hf.f3
   intro ht
   simp only [TriggerMet, hf.f5] at ht
-  exact ht.2.2 hf.f8
+  exact ht.2.2 ⟨hf.f8, .seoul, .seoul, hf.f9, hf.f10, trivial, rfl⟩
 
 #assert_no_extra_axioms holding
 
@@ -58,10 +62,12 @@ def model : World :=
     eventKind := .branch
     regDate := some 19860701
     ownIncDate := some 19670726
-    branchIsMovedHq := some true }
+    branchIsMovedHq := some true
+    fromPlace := some .seoul
+    eventPlace := some .seoul }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

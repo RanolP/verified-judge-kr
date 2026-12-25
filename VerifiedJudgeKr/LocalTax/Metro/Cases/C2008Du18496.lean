@@ -55,7 +55,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
   simp only [TriggerMet, hf.f6]
-  exact ⟨⟨.seoul, hf.f7, trivial⟩, ⟨ha.a1, Or.inl hf.f8⟩, by simp [hf.f10]⟩
+  exact ⟨⟨.seoul, hf.f7, trivial⟩, ⟨ha.a1, Or.inl hf.f8⟩, by simp [MovedHqWithinMetro, hf.f10]⟩
 
 #assert_no_extra_axioms holding
 

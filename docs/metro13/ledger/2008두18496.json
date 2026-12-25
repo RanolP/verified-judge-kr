@@ -176,7 +176,7 @@
    ],
    "status": "proved",
    "note": "법원이 판단한 것은 숙박시설 부분에 분사무소가 설치되었는지(지점 요건)이다. 범위 요건은 판결문에 재료가 없어 Heavy w 전체는 증명하지 않았다: 취득일(2004. 12. 20.은 매수일이고 등기일은 \"2005. 3. 21. 주사무소 이전 후\"로만 나온다), 분사무소 설치일(위탁운영계약 2005. 7. 4., 사업자등록정정 2005. 8. 29., 분사무소 이전등기 2006. 1. 20. 가운데 어느 날인지 판결문이 정하지 않았다), 설치와 관련하여 취득했다는 판단 구절이 없다. 종전 서대문구 분사무소의 이전이 아니라 \"실질적으로 새롭게 설치\"했다는 판단은 규칙의 TriggerMet(.branch)이 따로 묻지 않는다.",
-   "proof": "simp only [TriggerMet, hf.f6]\nexact ⟨⟨.seoul, hf.f7, trivial⟩, ⟨ha.a1, Or.inl hf.f8⟩, by simp [hf.f10]⟩",
+   "proof": "simp only [TriggerMet, hf.f6]\nexact ⟨⟨.seoul, hf.f7, trivial⟩, ⟨ha.a1, Or.inl hf.f8⟩, by simp [MovedHqWithinMetro, hf.f10]⟩",
    "model": "lawBefore := some 7843\ndecreeBefore := some 20708\neventKind := .branch\neventPlace := some .seoul\nbranchRegistered := some true\npropPlace := some .seoul\nbranchSubstance := True",
    "same_case_doctrine": [
     "branch_staff"

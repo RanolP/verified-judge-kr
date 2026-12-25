@@ -54,7 +54,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
   have ht : taxDate w = some 19840307 := by simp [taxDate, hf.f2, hf.f8]
   simp only [TriggerMet, hf.f3]
-  exact ⟨⟨.seoul, hf.f5, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19840307, ht, by decide⟩))⟩, by simp [hf.f10]⟩
+  exact ⟨⟨.seoul, hf.f5, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19840307, ht, by decide⟩))⟩, by simp [MovedHqWithinMetro, hf.f10]⟩
 
 #assert_no_extra_axioms holding
 

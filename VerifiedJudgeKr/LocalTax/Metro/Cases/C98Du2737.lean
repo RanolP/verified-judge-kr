@@ -49,7 +49,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
   simp only [TriggerMet, hf.f3]
-  refine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [hf.f8]⟩
+  refine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqWithinMetro, hf.f8]⟩
   · intro ⟨_, ht⟩
     rw [hf.f2] at ht
     cases ht

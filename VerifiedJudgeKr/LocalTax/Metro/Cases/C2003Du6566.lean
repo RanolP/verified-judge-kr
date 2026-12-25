@@ -63,7 +63,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Tri
     Or.inr ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19960307, by simp [taxDate, hf.f5, hf.f6], by decide⟩⟩
   refine ⟨?_, ⟨.capital, hf.f10, hin, ?_⟩⟩
   · simp only [TriggerMet, hf.f7]
-    exact ⟨⟨.capital, hf.f9, hin⟩, ha.a1, by simp [hf.f11]⟩
+    exact ⟨⟨.capital, hf.f9, hin⟩, ha.a1, by simp [MovedHqWithinMetro, hf.f11]⟩
   · intro hd
     have h := hd.1
     rw [hf.f7] at h

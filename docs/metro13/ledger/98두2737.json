@@ -155,7 +155,7 @@
    ],
    "status": "proved",
    "note": "법원이 판단한 것은 이 사업장이 지점에 해당하는지(지점 설치)뿐이다. 범위 요건(Scope)은 지점 설치일과 '설치와 관련하여 취득'했다는 판단 구절이 없어 Heavy w 전체는 끌어내지 못하고 TriggerMet w만 증명했다.",
-   "proof": "simp only [TriggerMet, hf.f3]\nrefine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [hf.f8]⟩\n· intro ⟨_, ht⟩\n  rw [hf.f2] at ht\n  cases ht\n· simp [taxDate, hf.f2, hf.f5]",
+   "proof": "simp only [TriggerMet, hf.f3]\nrefine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqWithinMetro, hf.f8]⟩\n· intro ⟨_, ht⟩\n  rw [hf.f2] at ht\n  cases ht\n· simp [taxDate, hf.f2, hf.f5]",
    "model": "propPlace := some .daegu\nregDate := some 19930722\neventKind := .branch\neventPlace := some .daegu\nbranchRegistered := some true\nbranchSubstance := True",
    "same_case_doctrine": []
   }
