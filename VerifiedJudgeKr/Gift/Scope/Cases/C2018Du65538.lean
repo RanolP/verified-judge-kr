@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: art42_independent, relatedness_at_conversion
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "구 상증세법 제42조 제1항 제3호에 근거하여" -/
   f1 : w.grounds = [.capitalTxn]
@@ -33,6 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.capitalChange
   /-- [s22] 원문: "2,321,437,737원" -/
   f3 : w.gain = some 2321437737
+  /-- [s21] 원문: "원고는 2013. 2. 13. 1주당 779원을 전환가액으로 하여" -/
+  f4 : w.taxDate = 20130213
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -41,17 +43,17 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w := by
   refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩
-  exact ⟨hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 ha.a1⟩
+  exact ⟨by rw [hf.f4]; decide, hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 ha.a1⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, relatedToCounterparty := True }
+    grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, relatedToCounterparty := True, taxDate := 20130213 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

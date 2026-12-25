@@ -105,6 +105,8 @@ structure World where
   founderSubscription : Prop      -- 증여받은 돈으로 발기인으로서 설립 시 주식을 인수
   lenderRelated : Prop
   loanAmount : Option Won         -- 대부받은 금액
+  loanBenefit : Option Won        -- 금전 무상·저리 대출로 얻은 이익(영 §31의4)
+  loanBenefitOverThreshold : Prop -- [평가] 그 이익이 기준금액 이상이다(금액이나 영의 기준을 알 수 없을 때만)
   serviceProvided : Prop          -- 용역의 제공(금전 대부는 재산의 사용)
   capitalChange : Prop            -- 법인의 자본을 늘리거나 줄이는 거래(주식전환 포함)
   ownershipRestructure : Prop     -- 사업양수도·사업교환·조직변경
@@ -164,7 +166,12 @@ def CbBenefit (w : World) : Prop :=
 
 /-- 법 §41의4①: 2015.12.31. 이전 증여는 1억원 이상 대부받은 경우만 대상이다. -/
 def LoanLargeEnough (w : World) : Prop :=
-  w.taxDate < 20160101 → ∃ a, w.loanAmount = some a ∧ 100000000 ≤ a
+  (w.taxDate < 20160101 → ∃ a, w.loanAmount = some a ∧ 100000000 ≤ a) ∧
+  -- 법 §41의4① 단서(법률 제13557호): 2016. 1. 1.부터 대부액이 아니라 이익이 기준금액 미만이면 제외.
+  -- 영 §31의4②의 1천만원(대통령령 제26960호)은 2016. 2. 5. 이후 증여분. 그 사이는 영의 금액이 없다.
+  (20160101 ≤ w.taxDate →
+    (20160205 ≤ w.taxDate ∧ ∃ b, w.loanBenefit = some b ∧ 10000000 ≤ b) ∨
+    ((w.taxDate < 20160205 ∨ w.loanBenefit = none) ∧ w.loanBenefitOverThreshold))
 
 /-- 법 §42③: 특수관계 없는 자 사이의 관행상 정당한 거래는 §42① 제외. -/
 def PracticeException (w : World) : Prop :=
@@ -211,13 +218,15 @@ def Holds (w : World) : Ground → Prop
   | .cbOutsider => ¬ w.isShareholder ∧ w.relatedToMajor ∧ AcquiredFromIssuer w ∧ CbBenefit w
   | .cbFromRelated => w.relatedToCounterparty ∧ CbBenefit w
   | .cbSimilar => w.relatedToCounterparty
-  | .specificCorp => SpecificCorpOk w
+  | .specificCorp =>   -- 법 §41은 법률 제13557호로 삭제. 부칙 §10: 2016. 1. 1. 전 거래만 종전 규정
+      w.taxDate < 20160101 ∧ SpecificCorpOk w
   | .listing => w.sharesFromMajor ∧ ¬ w.founderSubscription
   | .loan => w.lenderRelated ∧ LoanLargeEnough w
   | .useOfService =>   -- [법리] 금전 대여는 재산의 사용이지 용역 제공이 아니다(2014두37924, 2014두40722)
       w.deal ≠ .moneyLoan ∧ w.serviceProvided ∧ ¬ PracticeException w
   | .capitalTxn =>     -- 시행령 §31의9①4호(2013년 판): 전환이익 1억원 이상
-      w.capitalChange ∧ (∃ g, w.gain = some g ∧ 100000000 ≤ g) ∧ ¬ PracticeException w
+      -- §42①3호 전단은 법률 제13557호(2016. 1. 1.)의 §42·§42의2에 넘어오지 않았다
+      w.taxDate < 20160101 ∧ w.capitalChange ∧ (∃ g, w.gain = some g ∧ 100000000 ≤ g) ∧ ¬ PracticeException w
   | .businessTransfer => w.ownershipRestructure ∧ ¬ PracticeException w
   | .publicCharity => OverCharityLimit w
   | .politicalMoney => w.illegalPoliticalMoney   -- 기부받은 자가 증여받은 것으로 본다
@@ -242,7 +251,7 @@ def World.base : World :=
     subscribedShares := False, isShareholder := False, directFromIssuer := False,
     viaIntermediary := False, resellPurpose := False, relatedToMajor := False,
     relatedToCounterparty := False, closed := False, deficit := none, freeBenefit := False, sharesFromMajor := False,
-    founderSubscription := False, lenderRelated := False, serviceProvided := False,
+    founderSubscription := False, lenderRelated := False, loanBenefit := none, loanBenefitOverThreshold := False, serviceProvided := False,
     capitalChange := False, ownershipRestructure := False, gain := none,
     justifiedByPractice := False, contributedBp := 0, heldBeforeBp := 0, otherCharityBp := 0,
     sincereCharity := False }
