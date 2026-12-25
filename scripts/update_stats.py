@@ -172,12 +172,20 @@ def outdated(rev):
     return updates
 
 
+def checked_tree_file():
+    """pre-commit이 마지막으로 수를 맞춘 tree. post-commit이 같은 tree를 다시 계산하지 않게 한다."""
+    return ROOT / git('rev-parse', '--git-path', 'vjk-stats-checked').decode().strip()
+
+
 def warn(hook):
     if hook == 'post-commit':
         # rebase 중의 커밋은 post-rewrite가 끝에서 한 번 본다.
         if (ROOT / git('rev-parse', '--git-path', 'rebase-merge').decode().strip()).exists():
             return
         if not relevant(changed_paths('diff-tree', '-r', '--root', '--no-commit-id', '-m', '--first-parent', 'HEAD')):
+            return
+        mark = checked_tree_file()
+        if mark.exists() and mark.read_bytes() == git('rev-parse', 'HEAD^{tree}'):
             return
     updates = outdated('HEAD')
     if updates:
@@ -189,8 +197,12 @@ def staged(merge=False):
     if not relevant(changed_paths('diff', '--cached')):
         return
     updates = outdated(None)
-    if not updates:
-        return
+    if updates:
+        stage(updates, merge)
+    checked_tree_file().write_bytes(git('write-tree'))
+
+
+def stage(updates, merge):
     names = ', '.join(path for path, _, _ in updates)
     # `git commit <경로>`의 임시 index에 더한 파일은 진짜 index에 남지 않아, 커밋 뒤 되돌림이 stage된다.
     if os.path.basename(os.environ.get('GIT_INDEX_FILE', '')).startswith('next-index-'):
