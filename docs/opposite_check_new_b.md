@@ -298,3 +298,54 @@ lake env lean "$D/R6_pit39.lean"
 ```
 
 
+## gift38
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 27 | 22 | 80 | 80 | 416 | 1 |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 22/34. 부정 목표 개선판(2차)은 돌리지 않았다.
+- 1차에서 시간·재귀 한도 오류: 10건. 합친 전제: 명령 133개, 오류 0개, 모순이라 버린 판결 8개.
+- 시험하지 못한 갈래(5): `GainExists#2`, `LossCorpOk`, `ListingNewShare`, `CauseOk#2`, `GeneralClauseOk` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 0개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+### 반대 증명 R4: `Lawful`이 모르는 과세근거를 모두 통과시킨다 (원인 가)
+
+- 규칙: `Gift/CapitalDeal/Rules.lean`의 `Lawful`(부정 검사들의 연언).
+- 사건: 2019두31921-1. 법원은 공장 완공이 구 상증세법 제42조 제4항의 재산가치증가사유가 아니라며 과세 위법. `basis = .valueIncrease` 하나로 `Lawful w`가 선다.
+- 조문: 제42조 제4항(2008. 12. 26. 개정판)은 "개발사업의 시행, 형질변경, … 등 대통령령이 정하는 사유"를 요건으로 한다. `Lawful`에는 이 요건 검사가 없다.
+- 완화: 양의 `Lawful w`는 `rules.json`의 목표가 아니라서 지금 증명에는 쓰이지 않는다. `¬ Lawful`을 목표로 한 증명 28건은 이 누락으로 틀려지지는 않는다.
+- 고칠 방향: `valueIncrease`의 사유 요건 검사를 넣거나, `Lawful`이 적법의 충분조건이 아니라고 이름·주석에 적는다.
+- 과세 위법 쟁점 48개에 `Lawful w`를 따로 시도해 이 1건만 섰다.
+
+```lean
+import VerifiedJudgeKr.Gift.CapitalDeal.Cases.C2019Du31921
+namespace VJK.Gift.CapitalDeal
+
+-- 법원: 과세 위법(재산가치증가사유에 해당하지 않음)
+theorem opp_2019du31921 (w : World) (hf : Cases.C2019Du31921.I1.Findings w) : Lawful w := by
+  have h := hf.f1
+  constructor <;> (try simp only [CalcOk, GainExists, BeforeValueOk, DecreeOk, DeemedDecreeOk, LoanClaimOk,
+    LossCorpOk, ExchangeFormOk, ReorgFormOk, CauseOk, ServiceNotLoan, ConvertibleRouteOk, GeneralClauseOk,
+    ListingOriginOk, MergerThresholdOk, ServiceValuationOk]) <;> intros <;> (try simp_all) <;> omega
+
+#print axioms opp_2019du31921
+end VJK.Gift.CapitalDeal
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R4_gift38.lean 으로 저장
+lake build VerifiedJudgeKr.Gift.CapitalDeal.Cases.C2019Du31921
+lake env lean "$D/R4_gift38.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.Gift.CapitalDeal.opp_2019du31921' depends on axioms: [propext]
+```
+
+
