@@ -455,3 +455,12 @@ theorem opp_92Nu15352 (w : World) (h1 : Cases.C92Nu15352.I1.Findings w)
 못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Excluded`, `ExcludedValue`, `SmallLot`
 
 걸림 4건은 (마): `HardToAssess`(2015두49986, 2015두53046, 2015두59303)는 법원도 시가를 곧바로 산정할 수 없다고 한 사건이고, `¬ HardToAssess`(83누480)는 법원 판단과 같다. 보험계약상 지위 평가 법리가 없는 것은 대장에 `rule_gap`으로 이미 있다. 대조군 8/41로 탐색이 약하다.
+
+### inh13
+
+규칙 정의·생성자 31개 중 증명에 쓰여 시험 대상이 된 것 21개, 못 한 것 10개. 쟁점 52개(법원 결론 없음 9) 중 반대 목표를 시도한 쟁점 43개, 시도한 목표 246개, 걸린 목표 2개, 대조군 21/24.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `ExcessIgnoredWrongly`, `FloorOff`, `GiftExcluded`, `Net`, `Since10366`, `Since5193`, `Since7010`, `SmallShortfall`, `ThresholdBase`, `verIn`
+
+걸림 2건은 (마): 2005두13148 `ResidentDeduction`(법원도 공제 대상이라 함), 97누5480 `Presumed`(금액 일부만 위법). 둘 다 대장에 `rule_gap`으로 이미 있다.
+`Presumed`는 `SmallShortfall`을, `GiftAdded`는 `GiftExcluded`를 빼지 않는다고 주석에 적혀 있다(읽기만, 증명 안 함).
