@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ Below w := by
   obtain ⟨r, b, d, hr, hm⟩ := hf.f3
-  exact ⟨Or.inl ⟨_, hm, Or.inl (Or.inl hr)⟩, ha.a2⟩
+  exact ⟨Or.inl ⟨_, hm, Or.inl (Or.inl ⟨hr, by simp [Investee35, hf.f1]⟩)⟩, ha.a2⟩
 
 #assert_no_extra_axioms partial_holding
 

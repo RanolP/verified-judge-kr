@@ -51,7 +51,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
   obtain ⟨r, hr, hm⟩ := hf.f4
-  refine ⟨Or.inl ⟨_, hm, Or.inl (Or.inr ⟨hr, by simp [decreeHas, hf.f2], Or.inr (Nat.le_trans (by decide : (19920101 : Nat) ≤ 19960723) hf.f8)⟩)⟩, ?_, ha.a2⟩
+  refine ⟨Or.inl ⟨_, hm, Or.inl (Or.inr (Or.inl ⟨hr, by simp [decreeHas, hf.f2], Or.inr (Nat.le_trans (by decide : (19920101 : Nat) ≤ 19960723) hf.f8)⟩))⟩, ?_, ha.a2⟩
   simp only [TypeMet, hf.f3]
   exact ⟨ha.a1, Or.inl (by simp [OldLaw, hf.f1])⟩
 

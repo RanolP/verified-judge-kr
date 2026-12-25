@@ -117,6 +117,8 @@ structure World where
   decreeBefore : Option Nat
   /-- 납세의무가 성립한 사업연도의 개시일. -/
   fyStart : Date
+  /-- 그 사업연도의 과세표준을 최초로 신고한 날. -/
+  filingDate : Date
   /-- 문제된 거래(행위)일. -/
   actDate : Date
   -- 납세의무자와 거래
@@ -268,6 +270,20 @@ def ThresholdOff (w : World) : Prop := decreeLacks w 19891 ∨ w.actDate < 20070
 사업연도). 행위일만 있으면, 사업연도가 1년을 넘지 않으므로 1992. 1. 1. 이후 행위는 그 뒤의 사업연도다. -/
 def Investee30 (w : World) : Prop := decreeHas w 13195 ∧ (19910101 ≤ w.fyStart ∨ 19920101 ≤ w.actDate)
 
+/-- 제46조 제1항 제3호에 35% 기준이 있는 시기(대통령령 제9230호 부칙 제2조: 1979. 1. 1. 이후 최초 종료 사업연도).
+개시일이나 거래일이 1979. 1. 1. 이후면 그 사업연도는 그 뒤에 끝난다. -/
+def Investee35 (w : World) : Prop :=
+  match w.decreeBefore with
+  | some n => 9230 < n
+  | none => 19790101 ≤ w.fyStart ∨ 19790101 ≤ w.actDate
+
+/-- 제3호에 비율 기준이 없어 "출자하고 있는 다른 법인"이면 되는 시기(1965. 3. 4. 제2066호부터 제9230호 적용 전까지).
+사업연도가 1년을 넘지 않으므로 개시일이나 거래일이 1977. 12. 31. 이전이면 그 사업연도는 1979. 1. 1. 전에 끝난다. -/
+def InvesteeNoRatio (w : World) : Prop :=
+  match w.decreeBefore with
+  | some n => 2066 < n ∧ n ≤ 9230
+  | none => (19650304 ≤ w.actDate ∧ w.actDate ≤ 19771231) ∨ (19650304 ≤ w.fyStart ∧ w.fyStart ≤ 19771231)
+
 /-! ## 특수관계인: 구 시행령 제46조 제1항, 시행령 제87조, 법 제2조 제12호 -/
 
 /-- 소액주주가 아니다(구 제46조·제87조 제2항). 상장·협회등록법인의 1% 미만 주주가 소액주주이고,
@@ -285,7 +301,7 @@ def TieQualifies (w : World) : Tie → Prop
   | .officerOrEmployee | .dependent => True
   | .investee byRelated byBase deFacto =>
     (match byRelated with
-     | some r => 350 ≤ r ∨ (300 ≤ r ∧ Investee30 w)
+     | some r => (350 ≤ r ∧ Investee35 w) ∨ (300 ≤ r ∧ Investee30 w) ∨ (0 < r ∧ InvesteeNoRatio w)
      | none => False) ∨
     (NewControl w ∧ (deFacto = true ∨ 300 ≤ byBase ∨
       (match byRelated with
@@ -479,11 +495,11 @@ def TypeMet (w : World) : Prop :=
 /-- 주식매수선택권 단서(대통령령 제21302호 부칙 제8조: 법률 제9267호 시행(2009. 1. 1.) 후 지급·양도·제공분). -/
 def StockOptionOn (w : World) : Prop := decreeHas w 21302 ∧ 20090101 ≤ w.actDate
 
-/-- 무주택 사용인 주택자금 단서. 대통령령 제10119호 부칙 제4조(1981. 1. 1. 이후 최초 신고 사업연도. 1980. 1. 1.
-이후 개시분으로 근사한다)부터 구 영 동안이다. 대통령령 제15970호에는 없고, 그 부칙 제13조 제3항이 1999. 1. 1. 현재의
+/-- 무주택 사용인 주택자금 단서. 대통령령 제10119호 부칙 제4조(1981. 1. 1. 이후 최초 신고 사업연도분. 1981. 1. 1.
+이후 개시한 사업연도는 신고도 그 뒤다)부터 구 영 동안이다. 대통령령 제15970호에는 없고, 그 부칙 제13조 제3항이 1999. 1. 1. 현재의
 대부자금만 2001. 12. 31.까지 종전대로 둔다. -/
 def HousingLoanException (w : World) : Prop :=
-  decreeHas w 10119 ∧ 19800101 ≤ w.fyStart ∧
+  decreeHas w 10119 ∧ (19810101 ≤ w.filingDate ∨ 19810101 ≤ w.fyStart) ∧
     (OldDecree w ∨ (w.loanDate < 19990101 ∧ w.actDate ≤ 20011231))
 
 /-- 법령·판례가 정한 적용 배제 사유(단서)에 해당한다.
@@ -531,6 +547,7 @@ def World.base : World where
   lawBefore := none
   decreeBefore := none
   fyStart := 20000101
+  filingDate := 20000101
   actDate := 20000101
   nonprofit := false
   form := .other

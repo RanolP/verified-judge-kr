@@ -265,7 +265,7 @@
     "new_share"
    ],
    "status": "proved",
-   "proof": "obtain ⟨r, hr, hm⟩ := hf.f4\nrefine ⟨Or.inl ⟨_, hm, Or.inl (Or.inr ⟨hr, by simp [decreeHas, hf.f2], Or.inr (Nat.le_trans (by decide : (19920101 : Nat) ≤ 19960723) hf.f8)⟩)⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact ⟨ha.a1, Or.inl (by simp [OldLaw, hf.f1])⟩",
+   "proof": "obtain ⟨r, hr, hm⟩ := hf.f4\nrefine ⟨Or.inl ⟨_, hm, Or.inl (Or.inr (Or.inl ⟨hr, by simp [decreeHas, hf.f2], Or.inr (Nat.le_trans (by decide : (19920101 : Nat) ≤ 19960723) hf.f8)⟩))⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact ⟨ha.a1, Or.inl (by simp [OldLaw, hf.f1])⟩",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .newShare\ntiesFromTaxpayer := [.investee (some 300)]\nprice := 10000\nasset := .unlistedShare\nsupplementary := some 0\nsupplementaryLawful := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨300, by decide, by simp [model, World.base]⟩, rfl, rfl, rfl, by decide⟩, ⟨⟨0, .supplementary 0 (fun c h => by simp [ComparableOk, model, World.base] at h) (Or.inl rfl) rfl trivial, by decide⟩, by simp [model, World.base]⟩⟩",
    "same_case_doctrine": []
