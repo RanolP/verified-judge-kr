@@ -48,9 +48,8 @@ example : ¬ Has1989 w 19890110 := by
 |---|---|
 | 먼저 볼 것 | gift45(67/53), metro13(45/44), inh60(42/40), nts26(29/41), pit98(27/6), acq10(25/22), inh13(24/12), nts55(21/14) |
 | 다른 작업이 고치는 중이라 뒤로 | copyright(82/15), cit52(80/44), pit_onehouse(67/27), vat26(40/29), ltx106(16/1), prop107(13/4), pit104(10/10), defamation(9/0) |
-| 거의 있음 | gift2: 증명 29건 중 96누4725-2, 2014두37924-2, 2014두40722-2의 행이 없다 |
 
-cit40·pit39·cit93은 `fulltext_review_cit40_statute_pit39_cit93.md` B절에 쟁점별 행이 있어 뺐다. nts48은 증명이 없다.
+gift2는 `1·2`로 묶은 행까지 치면 증명 29건 모두 행이 있다. cit40·pit39·cit93은 `fulltext_review_cit40_statute_pit39_cit93.md` B절에 쟁점별 행이 있어 뺐다. nts48은 증명이 없다.
 
 ## gift45 (명의신탁재산의 증여의제)
 
