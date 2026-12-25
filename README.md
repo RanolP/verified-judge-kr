@@ -38,7 +38,7 @@
 <!-- /stats:table -->
 
 <!-- stats:note -->
-증명됨 1,813건 중 639건은 결론의 요건 하나만 증명한 것이다. 미증명은 2,940건이다.
+증명됨 1,813건 중 639건은 결론보다 약한 목표다(요건 일부만 증명했거나, 막는 사유가 없다는 것까지는 증명하지 않음). 미증명은 2,940건이다.
 <!-- /stats:note -->
 
 위 그림은 <!-- stats:areas -->61<!-- /stats:areas -->개 영역의 수치다. [전체 검증 결과](docs/results.md)의 표는 이전 구조의 수치다. 자세한 내용: [영역별 수치](docs/ledger_progress.md), [cit52](docs/cit52/README.md), [옮기는 규칙](docs/ledger_guide.md).

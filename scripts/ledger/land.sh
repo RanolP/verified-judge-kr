@@ -21,7 +21,7 @@ m=json.load(open('docs/ledger_areas.json'))['areas'][a]
 s=json.load(open(f'docs/{a}/ledger_summary.json'))['sets']; o=json.load(open(f'docs/{a}/old_results.json'))
 lines=[]
 for k,v in s.items():
-    lines.append(f"{k}: 쟁점 {v.get('issues',0)}, 옛 재현 {o.get(k,{}).get('calibrated')}, 증명됨 {v.get('proved',0)}, 판단 전제 없이 {v.get('proved_pure',0)}, 판단 전제 수 {v.get('assessments',0)}, 요건 일부 {v.get('proved_weak',0)}, 미증명 {v.get('unproved',0)}")
+    lines.append(f"{k}: 쟁점 {v.get('issues',0)}, 옛 재현 {o.get(k,{}).get('calibrated')}, 증명됨 {v.get('proved',0)}, 판단 전제 없이 {v.get('proved_pure',0)}, 판단 전제 수 {v.get('assessments',0)}, 약한 목표 {v.get('proved_weak',0)}, 미증명 {v.get('unproved',0)}")
 msg=f"{a}: 판결문 문장 → 명제 → theorem 구조로 이전\n\n"+"\n".join(lines)+"\n\n옛 by decide 판례 파일과 TSV를 지웠다. 새 수치는 사후 검증이고, 에이전트가 옮긴 명제는 사람 검토 전이다.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JQLVoPTQ6hUr2sB2S9ATQq"
 subprocess.run(['git','add','-A',m['lean_dir'],f'docs/{a}','VerifiedJudgeKr.lean','docs/ledger_progress.md','scripts/ledger'],check=True)
 subprocess.run(['git','commit','-q','-m',msg],check=True)

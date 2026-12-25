@@ -73,7 +73,7 @@ def readme_blocks():
     table = ['| 세트 | ' + ' | '.join(h for h, _ in COLUMNS) + ' |', '|---|' + '---:|' * len(COLUMNS)]
     table += [f'| {label} | ' + ' | '.join(f'{c[k]:,}' for _, k in COLUMNS) + ' |'
               for label, c in rows + [('합계', total)]]
-    note = (f'증명됨 {total["proved"]:,}건 중 {total["proved_weak"]:,}건은 결론의 요건 하나만 증명한 것이다. '
+    note = (f'증명됨 {total["proved"]:,}건 중 {total["proved_weak"]:,}건은 결론보다 약한 목표다(요건 일부만 증명했거나, 막는 사유가 없다는 것까지는 증명하지 않음). '
             f'미증명은 {total["unproved"]:,}건이다.')
     return {'areas': str(n), 'table': '\n' + '\n'.join(table) + '\n', 'note': f'\n{note}\n'}
 
