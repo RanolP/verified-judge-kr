@@ -124,7 +124,7 @@ example (w : World) (h : w.donationConditioned) : ¬ PropertyLiable w
 | --- | --- | --- |
 | pit_onehouse | 틀림 2건(아래 A·B), 일부 맞음 | 마지막 경계 2026. 10. 1. 뒤의 시행령 §152의3~§156의3·법 §89는 법률명 표기만 바뀌었다(맞음). `TempWindow`는 다른 작업이 고치는 중이라 넘어갔다. 경계가 더 이른 나머지 술어는 A·B 말고는 하나씩 대조하지 못했다(확인 못 함) |
 | pit96 | 틀림 1건(C) | `Lawful`·`Unlawful`의 2007년 뒤 갈래 |
-| pit39 | 틀림 1건(D), 나머지 맞음 | 시행령 §45 9의2호, §46 4호, §48 5·8·10호, §49①3호, §50①1의2호, §162①은 2012년 말 판 뒤에 해당 결론을 바꾸는 변경을 찾지 못했다 |
+| pit39 | 틀림 1건(D), 나머지 맞음 | 시행령 §45 9의2호, §46 4호, §48 5·8·10호, §49①3호, §50①1의2호, §162①은 2012년 말 판 뒤에 해당 결론을 바꾸는 변경을 찾지 못했다. §51⑦(비영업대금 회수불능, 2014. 2. 21. 판부터 확정신고 전 회수불능만 말한다)이 `uncollectible` 갈래와 맞는지는 판례 법리를 확인하지 않아 확인 못 함 |
 | pit20 | 맞음(대조한 호만) | 시행령 §38① 1·17호, §41⑧, §51⑧, 법 §19① 계속·반복, §21① 3·22호. §21① 10호는 유형이 늘었으나 긍정 규칙의 위약·배상 갈래는 그대로다. 이자·배당 등 그 밖의 갈래는 확인 못 함 |
 | acq10 | 틀림 1건(E) | 법 §10의3(2024 지급자 범위)은 비용 규칙의 결론을 바꾸지 않는다. §10의4는 변경 없음, §10의5는 법률명만 바뀜. 시행령 §18은 §18③ 지급자 신설, §14의2는 지분·부속토지 기준 명확화로 규칙에 해당 결론이 없다 |
 | pit101 `CorpRelated` | 틀림(F) | |
@@ -160,15 +160,15 @@ example : ¬ Lawful { World.base with transferDate := some 20100601, asset := .r
 -- D (PIT/TimingTransfer)
 example : Attributed { World.base with year := some 2027, item := .goods, delivered := some 20271201 }
 -- E (LocalTax/AcqBase)
-example : NewBaseOk { World.base with acqDate := 20240601, cause := some .landChange, actualUnknown := True, basis := some .standard }
+example : NewBaseOk { World.base with acqDate := 20240601, acquirerCorp := some true, cause := some .landChange, actualUnknown := True, basis := some .standard }
 -- F (PIT/Unfair)
 example : ¬ Related { World.base with actDate := some 20130601, taxpayerHolds := true, groupBp := some 3000 }
 -- G (PIT/Dividend)
 example : ¬ DeemedDividend { World.base with date := some 20130601, holder := true, event := some .capitalization, source := some .mergerValuationGain, bonusShares := true }
 -- H (PIT/TransferDate)
-example : Timing { World.base with paid := some 20300101 } .payment 20300101
+example : Timing { World.base with paid := some 20300101, acquisition := true } .payment 20300101
 -- I (PIT/Withholding)
 example : ¬ ClassBWage { World.base with wagePayer := some .foreignOffice, incomeYear := some 1990 }
 ```
 
-E의 `NewBaseOk`는 법인 여부를 묻지 않는 갈래라 반례에 법인 사실을 따로 적지 않았다. F는 대표자가 아닌 30% 주주의 세계다.
+E의 반례는 취득자가 법인인 세계다. H는 취득 쪽 세계다. F는 대표자가 아닌 30% 주주의 세계다.
