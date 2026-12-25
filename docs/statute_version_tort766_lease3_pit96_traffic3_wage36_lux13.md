@@ -3,7 +3,7 @@
 기준 커밋 63913684. 읽기와 재현만 했고 여섯 영역의 docs·lean 폴더는 고치지 않았다. 사람 검토 전이다.
 
 ## 요약
-- 어긋난 규칙 갈래 6개를 재현했다(A1~A6). 지금의 증명·부분 증명 가운데 그 시점에 걸리는 것은 없다.
+- 어긋난 규칙 갈래 8개를 재현했다(A1~A8). 지금의 증명·부분 증명 가운데 그 시점에 걸리는 것은 없다.
 - 쟁점 표의 '확인 못 함'이 많다. 뜻은 "틀렸다"가 아니라 이번에 대조하지 못했다는 것이다.
 
 ## 한계
@@ -15,18 +15,19 @@
 ## 대조한 범위(LEGALIZE_KR)
 | 법령 | 확인한 것 |
 |---|---|
-| 민법 | 부칙(471호) 제8조: 구법 기간이 지나지 않은 권리에는 새 시효 규정 |
+| 민법 | 37개 판의 제766조: 1960-01-01 제정본과 2020-10-20 개정(③ 추가) 두 문언뿐. 부칙(471호) 제8조: 구법 기간이 지나지 않은 권리에는 새 시효 규정 |
 | 주택임대차보호법 | 1981 제정본 제3조와 부칙 ②, 3682호 부칙 ④, 4188호 부칙 ②③ |
 | 출입국관리법 | 제88조의2 갈음 문언은 2002-12-05 개정(시행 2003-03-06)부터. 2002-03-30 시행본에는 없음 |
-| 교통사고처리특례법 | 제정본(시행 1982-01-01)과 부칙 ②. 개정 관문 1993-07-01, 1995-07-01, 2009-12-22, 2010-01-25, 2017-12-03, 2025-06-04 |
+| 교통사고처리특례법 | 16개 판의 제3·4조를 차례로 비교. 시행령: 제4~6조 시행일 1982-06-30. 제정본(시행 1982-01-01)과 부칙 ②. 개정 관문 1993-07-01, 1995-07-01, 2009-12-22, 2010-01-25, 2017-12-03, 2025-06-04 |
 | 도로교통법 | 16037호: 2019-06-25 시행 |
-| 근로기준법 | 제30조: 1953본(청구 시 7일), 1961-12-04본(청구 시 14일), 1975-01-01 시행본(청구 시 14일), 1980-12-31 시행본(사유 발생 때부터 14일) |
-| 퇴직급여법 | 10967호: 2012-07-26 시행 |
+| 근로기준법 | 제30조: 1953본(청구 시 7일), 1961-12-04본(청구 시 14일), 1975-01-01 시행본(청구 시 14일), 1980-12-31 시행본(사유 발생 때부터 14일, 1996년 판까지 같음). 7465호(2005-07-01): 112조 ② 반의사불벌, 부칙 ② 적용례는 36조의2에만 |
+| 퇴직급여법 | 16개 판 제9조의 14일 문언, 7379호 부칙(2005-12-01), 10967호(2012-07-26) |
+| 주택임대차보호법 시행령 | 소액 구간: 11441(1984-06-14, 300/200만), 12283(1987-12-01, 500/400만), 12930~33254의 금액이 `limit` 표와 같다. 법률 3조 ① 대항요건 문언은 개정에도 유지, 3조의2는 1989-12-30 신설 |
 | 소득세법·시행령 | 4803·6051·6781·7837·8144·14860·16556·17751·19254호의 시행일과 양도 적용례 |
 | 지방세법 시행령 | 7532·9702·11571호의 고급주택 연면적·가액·공동주택 면적(100평·1,000만원·70평 / 1,500만원·90평 / 331㎡·298㎡) |
 
-확인 못 함: 의용민법, 재정법·예산회계법의 5년 조문, 헌재 결정문, 주임법 시행령 소액 구간, 소득세법 3271·3576·4281호와 시행령 9698·12767·14083호의 부칙,
-근로기준법 7465호 부칙(현행 파일에 없음), 지방세법 시행령의 8339·14481호 이후 값과 주택 밖 갈래, 교특법 제4~6조의 시행일(대통령령에 위임), 거소신고 갈음의 근거.
+확인 못 함: 의용민법, 재정법·예산회계법의 5년 조문, 헌재 결정문, 소득세법 3271·3576·4281호와 시행령 9698·12767·14083호의 부칙,
+지방세법 시행령의 8339·14481호 이후 값과 주택 밖 갈래, 거소신고 갈음의 근거.
 
 ## 어긋남과 재현
 실행: `source <cache>/env.sh; lake env lean <파일>`. 파일은 임시 폴더에 두었고 전문이 아래에 있다.
@@ -156,13 +157,81 @@ theorem three_houses_missed : ¬ DealKind w := by
 'three_houses_missed' depends on axioms: [propext, Quot.sound]   (exit=0)
 ```
 
+### A7. 교특법 제4조 시행(1982-06-30) 전 사고에 보험 특례 `Barred`가 선다 (traffic3)
+- 당시 법: 제정 부칙 ① 단서가 제4조~제6조의 시행일을 대통령령에 맡겼고, 교특법 시행령(10864호, 1982-07-09)은 1982-06-30부터로 정했다(1994년 판 제6조도 같다). 법 시행일(01-01)과 다르다.
+- 고칠 곳: `Crim/TrafficAccident/Rules.lean`의 `Art4Body`(또는 `Insured`): `∀ a, w.accidentDate = some a → 19820630 ≤ a`. A2의 19820101 관문과 따로 필요하다.
+- 영향: 사고일이 1982-06-30 전인 증명·부분 증명 없음. `Art4Body`를 채우는 증명은 조건 하나를 더 채워야 한다.
+```lean
+import VerifiedJudgeKr.Crim.TrafficAccident.Rules
+open VJK VJK.Crim.TrafficAccident
+-- 제4조 시행(1982. 6. 30.) 전인 1982. 3. 1. 사고, 전액 보상 보험, 처벌불원 의사 없음
+def early (k : PolicyKind) : World :=
+  { World.base with
+    accidentDate := some 19820301
+    charge := .injury
+    policies := [⟨k, none⟩]
+    art4Policy := fun _ => True }
+theorem before_art4_barred (k : PolicyKind) : Barred (early k) :=
+  Or.inr ⟨⟨⟨rfl, Or.inl rfl, Or.inl rfl⟩, ⟨_, List.mem_singleton.2 rfl, rfl, trivial⟩⟩, trivial⟩
+#print axioms before_art4_barred
+```
+```
+'before_art4_barred' depends on axioms: [propext]   (exit=0)
+```
+
+### A8. 퇴직급여법 시행(2005-12-01) 전 퇴직에도 `.rba` 의무의 `Offense`가 선다 (wage36)
+- 당시 법: 7379호 부칙 제1조(2005-12-01 시행). 그 전 퇴직금은 근로기준법 문제다.
+- 고칠 곳: `Labor/WageSettlement/Rules.lean`의 `Offense`(또는 `Terminated`): `w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r`.
+- 영향: `.rba`를 쓰는 증명·부분 증명 5건(2009도8248-1, 2015도15317-2, 2020노1052-2, 2022도742-1, 2023도188-1)의 퇴직일은 모두 그 뒤라 조건을 채우기만 하면 된다.
+- 실제 판결에서 시행 전 퇴직에 이 죄명이 붙는 일은 드물다. 규칙이 날짜를 보지 않는다는 점만 말한다.
+```lean
+import VerifiedJudgeKr.Labor.WageSettlement.Rules
+open VJK VJK.Labor.WageSettlement
+-- 2003. 5. 1. 퇴직. 근로자퇴직급여 보장법(2005. 12. 1. 시행) 전인데 그 법 제9조 위반의 본문 요건이 선다
+def old : World :=
+  { World.base with
+    charge := .rba
+    worker := True
+    actsForOwner := True
+    endKind := some .retire
+    endDate := some 20030501
+    owed := True
+    paidWithin14 := some false }
+theorem pre2005_rba_offense : Offense old :=
+  ⟨trivial, Or.inr (Or.inr trivial), trivial, trivial, Or.inl rfl⟩
+#print axioms pre2005_rba_offense
+```
+```
+'pre2005_rba_offense' does not depend on any axioms   (exit=0)
+```
+
 ### 재현하지 않은 의심
-- 교특법 `Insured`(제4조): 1982년 초 시행 전 사고 문제. 제4조 시행일을 확인하지 못해 재현하지 않았다.
-- 근로기준법 `BarRegime .lsa`의 2005-07-01: 부칙을 찾지 못해 틀렸다는 근거가 없다.
+- 없음. 앞서 의심하던 교특법 제4조는 A7로 재현했고, 근로기준법 2005-07-01 관문은 7465호 부칙으로 맞음을 확인했다.
 
 ## 법 해석이 갈리는 것
 - 민법 시효(tort766): 1960년 전에 구법 기간이 이미 지났는지는 의용민법 원문이 있어야 한다. 부칙 8조 ①②의 적용은 그에 달렸다(2004다33469).
 - A4, A5, A6의 '갈리는 점'. 결론을 정하지 않는다.
+- 교특법 중상해(traffic3): 헌재 2009-02-26 2005헌마764 위헌결정 뒤, 법 개정(2010-01-25) 전 사고(2009-02-26~2010-01-24)에 규칙은 `Barred`를 낸다(아래 재현).
+  문언만 옮긴 선택은 `docs/traffic3/versions.md`·README에 적혀 있다. 결정 효력을 규칙에 넣어야 한다는 쪽: 위헌 부분은 결정일부터 효력이 없다. 지금대로 두는 쪽: 결정문이 저장소 데이터에 없어 검증할 수 없다.
+  넣는다면 `GroundMet`의 `.serious`를 20090226부터로 당긴다. 사고일이 그 구간인 증명·부분 증명은 없다.
+```lean
+import VerifiedJudgeKr.Crim.TrafficAccident.Rules
+open VJK VJK.Crim.TrafficAccident
+-- 헌재 2009. 2. 26. 결정 뒤, 법 개정(2010. 1. 25.) 전인 2009. 6. 1. 중상해 사고, 전액 보상 보험
+def mid : World :=
+  { World.base with
+    accidentDate := some 20090601
+    charge := .injury
+    policies := [⟨.comprehensive, none⟩]
+    art4Policy := fun _ => True
+    seriousInjury := True }
+theorem serious2009_barred : Barred mid :=
+  Or.inr ⟨⟨⟨rfl, Or.inl rfl, Or.inl rfl⟩, ⟨_, List.mem_singleton.2 rfl, rfl, trivial⟩⟩, trivial⟩
+#print axioms serious2009_barred
+```
+```
+'serious2009_barred' depends on axioms: [propext]   (exit=0)
+```
 ## 대장 대조
 
 아래 표는 여섯 영역 대장에서 status가 proved인 쟁점(증명)과 `partial`이 있는 미증명 쟁점(부분)을 모두 읽어 만들었다. 빠진 이름은 없다.
@@ -170,7 +239,7 @@ theorem three_houses_missed : ¬ DealKind w := by
 | 영역 | 증명 | 부분 | 맞음 | 어긋남 | 시점 없음 | 확인 못 함 |
 |---|---:|---:|---:|---:|---:|---:|
 | tort766 | 103 | 48 | 125 | 0 | 1 | 25 |
-| lease3 | 53 | 50 | 79 | 0 | 15 | 9 |
+| lease3 | 53 | 50 | 85 | 0 | 17 | 1 |
 | pit96 | 42 | 81 | 6 | 0 | 55 | 62 |
 | traffic3 | 37 | 13 | 11 | 0 | 39 | 0 |
 | wage36 | 36 | 12 | 34 | 0 | 14 | 0 |
@@ -345,11 +414,11 @@ theorem three_houses_missed : ¬ DealKind w := by
 | 2000다44799-1 | 부분 | ∀ r : Nat, NoNoticeBefore w r | 판결문: 사건 날짜 없음 | 주임법 3조(3379, 1981.3.5) | 시점 없음 |
 | 2000다47682-1 | 증명 | ¬ Opposable w | registered 19950412; rivalDate 19930807 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2000다58026-1 | 부분 | leased = true ∧ ∃ r : Nat, refDate w = s | delivered 19960112; regPublic 19960112; registered 19960112; rivalDate 19990628; seniorDate 19970319 | 주임법 3조(3379, 1981.3.5) | 맞음 |
-| 2000다61466-1 | 증명 | SmallDefeated w | delivered 19960124; demandCutoff 19980708; lostDate 19971226; registered 19960124 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
-| 2000다61466-2 | 증명 | SmallDefeated w | delivered 19960725; demandCutoff 19980708; lostDate 19971121; registered 19960826 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2000다61466-1 | 증명 | SmallDefeated w | delivered 19960124; demandCutoff 19980708; lostDate 19971226; registered 19960124 | 8조·시행령 소액 구간(11441~33254) | 맞음(시행일·금액 표 대조, 지역 구분은 대조 안 함) |
+| 2000다61466-2 | 증명 | SmallDefeated w | delivered 19960725; demandCutoff 19980708; lostDate 19971121; registered 19960826 | 8조·시행령 소액 구간(11441~33254) | 맞음(시행일·금액 표 대조, 지역 구분은 대조 안 함) |
 | 2000다70460-1 | 부분 | LeaseCovered w ∧ Perfected w | 판결문: 사건 날짜 없음 | 주임법 3조(3379, 1981.3.5) | 시점 없음 |
 | 2000다8069-1 | 증명 | OppDefeated w | regPublic 19970730; registered 19940423; rivalDate 19970730 | 주임법 3조(3379, 1981.3.5) | 맞음 |
-| 2001다14733-1 | 증명 | SmallDefeated w | registered 19971227 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2001다14733-1 | 증명 | SmallDefeated w | registered 19971227 | 8조·시행령 소액 구간(11441~33254) | 맞음(시행일·금액 표 대조, 지역 구분은 대조 안 함) |
 | 2001다47535-1 | 증명 | LeaseCovered w | registered 19971119 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2001다48347-1 | 증명 | OppDefeated w | 판결문: 임차 1998-01-20 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2001다63216-1 | 부분 | LeaseCovered w ∧ registered = some 19960 | regPublic 19960627; registered 19960627 | 주임법 3조(3379, 1981.3.5) | 맞음 |
@@ -377,15 +446,15 @@ theorem three_houses_missed : ¬ DealKind w := by
 | 2007다17475-1 | 부분 | AuctionTimely w ∧ Perfected w ∧ ¬ PriLos | demandCutoff 20050319; lostDate 20051017 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2007다23203-1 | 부분 | LeaseCovered w ∧ AuctionTimely w ∧ ¬ Abu | auctionReg 20040715; delivered 20040517; fixedDate 20040611; registered 20040517 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2007다38908-1 | 부분 | LeaseCovered w ∧ Perfected w ∧ ¬ NoTitle | delivered 20040226; registered 20040226 | 주임법 3조(3379, 1981.3.5) | 맞음 |
-| 2007다45562-1 | 증명 | SmallDefeated w | 판결문: 사건 날짜 없음 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음; 기준 시점도 판결문에 없음) |
+| 2007다45562-1 | 증명 | SmallDefeated w | 판결문: 사건 날짜 없음 | 8조·시행령 소액 구간(11441~33254) | 시점 없음 |
 | 2008다65617-1 | 부분 | LeaseCovered w ∧ Perfected w ∧ ¬ NoTitle | delivered 20051019; registered 20051019 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2009다101275-1 | 부분 | (rival = .secured ∨ rival = .creditor) ∧ | fixedDate 20050321; rivalDate 20050321 | 주임법 3조(3379, 1981.3.5) | 맞음 |
-| 2009다101275-2 | 부분 | SmallTiming w ∧ LocIs w .other ∧ limitAt | rivalDate 20050321 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2009다101275-2 | 부분 | SmallTiming w ∧ LocIs w .other ∧ limitAt | rivalDate 20050321 | 8조·시행령 소액 구간(11441~33254) | 맞음(시행일·금액 표 대조, 지역 구분은 대조 안 함) |
 | 2009다15794-1 | 부분 | LeaseCovered w ∧ refDate w = some 200605 | rivalDate 20060509 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2009다26879-1 | 증명 | LeaseCovered w | rivalDate 19990130 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2012다45689-1 | 부분 | LeaseCovered w ∧ Perfected w ∧ ¬ NoTitle | 판결문: 임대차 체결 전후 2002-02-25 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2013다27831-1 | 증명 | Priority w | delivered 20080910; fixedDate 20080910; registered 20080910 | 3조의2(4188, 1989.12.30) | 맞음 |
-| 2013다62223-1 | 증명 | SmallDefeated w | fixedDate 20111116; registered 20111116; rivalDate 20110518 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 2013다62223-1 | 증명 | SmallDefeated w | fixedDate 20111116; registered 20111116; rivalDate 20110518 | 8조·시행령 소액 구간(11441~33254) | 맞음(시행일·금액 표 대조, 지역 구분은 대조 안 함) |
 | 2014다218030-1 | 증명 | AltPerfected w | altReport 20070719; delivered 20070704; fixedDate 20070704 | 출입국 88의2②(2003.3.6 시행) | 맞음(거소신고 부분은 확인 못 함) |
 | 2014다32014-1 | 부분 | Housing w | 판결문: 사건 날짜 없음 | 주임법 3조(3379, 1981.3.5) | 시점 없음 |
 | 2015다14136-2 | 증명 | AltPerfected w | altReport 20120103; delivered 20090316; fixedDate 20090310 | 출입국 88의2②(2003.3.6 시행) | 맞음(거소신고 부분은 확인 못 함) |
@@ -394,7 +463,7 @@ theorem three_houses_missed : ¬ DealKind w := by
 | 2016다248431-1 | 증명 | OppDefeated w | delivered 20080808; demandCutoff 20131211; fixedDate 20080808; registered 20080808; rivalDate 20140508; seniorDate 20120601 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2016다255361-3 | 부분 | LeaseCovered w ∧ Perfected w ∧ refDate w | rivalDate 20120330 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2017다212194-1 | 증명 | Priority w | delivered 20120717; fixedDate 20120716; registered 20120716; rivalDate 20120802 | 3조의2(4188, 1989.12.30) | 맞음 |
-| 2017다48300-1 | 부분 | rival ≠ .secured → SmallTenant w | 판결문: 사건 날짜 없음 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음; 기준 시점도 판결문에 없음) |
+| 2017다48300-1 | 부분 | rival ≠ .secured → SmallTenant w | 판결문: 사건 날짜 없음 | 8조·시행령 소액 구간(11441~33254) | 시점 없음 |
 | 2018다201610-1 | 부분 | Housing w | 판결문: 사건 날짜 없음 | 주임법 3조(3379, 1981.3.5) | 시점 없음 |
 | 2018다44879-1 | 증명 | Opposable w ∧ lessorAuthorized ∧ Noticed | delivered 20140127; regPublic 20140127; registered 20140127; rivalDate 20170217; seniorDate 20140408 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 2020다276914-1 | 증명 | OppDefeated w | fixedDate 20160414; lostDate 20180820; registered 20160414; rivalDate 20190524 | 주임법 3조(3379, 1981.3.5) | 맞음 |
@@ -410,7 +479,7 @@ theorem three_houses_missed : ¬ DealKind w := by
 | 2025다211354-1 | 부분 | LeaseCovered w ∧ refDate w = some 201510 | rivalDate 20151013 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 83다카116-1 | 증명 | ¬ Opposable w | registered 19810502; seniorDate 19810221 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 86다카1852-1 | 부분 | leased = true ∧ refDate w = some 1982012 | seniorDate 19820121 | 주임법 3조(3379, 1981.3.5) | 맞음 |
-| 86다카466-2 | 증명 | ¬ SmallPriority w | rivalDate 19830909 | 8조·시행령 소액 구간 | 확인 못 함(시행령 구간별 이력 없음) |
+| 86다카466-2 | 증명 | ¬ SmallPriority w | rivalDate 19830909 | 8조·시행령 소액 구간(11441~33254) | 맞음(시행일·금액 표 대조, 지역 구분은 대조 안 함) |
 | 87다카2509-1 | 부분 | LeaseCovered w ∧ ¬ NoTitle w | 판결문: 사건 날짜 없음 | 주임법 3조(3379, 1981.3.5) | 시점 없음 |
 | 87다카3093-1 | 증명 | Perfected w | registered 19811217 | 주임법 3조(3379, 1981.3.5) | 맞음 |
 | 88다카143-1 | 부분 | LeaseCovered w ∧ Perfected w | registered 19840418 | 주임법 3조(3379, 1981.3.5) | 맞음 |
