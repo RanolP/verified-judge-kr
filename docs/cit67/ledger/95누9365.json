@@ -141,10 +141,6 @@
    "model": "position := some .registeredRep\ngain := some .misappropriated\ndisposed := some .bonus",
    "unproved_kind": "no_facts",
    "unproved_reason": "빠진 사실: 대표이사 소외 1이 실질상 피용자가 아니라는 구절, 또는 법인이 횡령액 채권을 묵인·포기했다는 구절. 이 판결은 피용자 예외를 다루지 않았다. 같은 원자 사실(대표이사·횡령·상여)은 2002두9254에서 유출이 아닌 것으로 끝났다.",
-   "partial": {
-    "goal": "Insider w ∧ Received w",
-    "proof": "exact ⟨Or.inl hf.f1, by simp [Received, hf.f2]⟩"
-   },
    "same_case_doctrine": [
     "recovery_irrelevant"
    ]
