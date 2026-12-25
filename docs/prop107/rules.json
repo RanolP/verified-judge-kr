@@ -32,11 +32,13 @@
  "evaluative": [
   "buyerPaidInFull",
   "publicFacility",
-  "unionSpecialCircumstance"
+  "unionSpecialCircumstance",
+  "earlyBuyerClause"
  ],
  "rule_predicates": [
   "TrusterPeriod",
   "TrusteePeriod",
+  "InstallmentClauseOn",
   "ActualOwner",
   "ActualRoute",
   "LedgerTaxable",

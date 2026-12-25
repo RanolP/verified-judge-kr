@@ -1345,7 +1345,7 @@
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .other\ntiesFromTaxpayer := [.investee (some 1000)]\nbenefitConferred := True",
    "partial": {
     "goal": "Related w ∧ TypeMet w",
-    "proof": "refine ⟨Or.inl ⟨.investee (some 1000), by simp [hf.f4], by simp [TieQualifies]⟩, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a1"
+    "proof": "refine ⟨Or.inl ⟨.investee (some 1000), by simp [hf.f4], by simp [TieQualifies, Investee35, hf.f2]⟩, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a1"
    },
    "note": "[하급심 보강] 특수관계는 원심 인정 출자관계(f4)에서 Related w를 끌어낼 수 있게 되어 판단 전제(Related w)를 뺐다. 이익 분여는 대법원이 수긍한 원심 판단으로 받았다. 경제적 합리성 결여 구절이 없어 미증명으로 둔다.",
    "same_case_doctrine": []

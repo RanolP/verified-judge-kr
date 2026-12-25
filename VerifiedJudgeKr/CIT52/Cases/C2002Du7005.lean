@@ -51,7 +51,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Inv
   obtain ⟨r, hr, hmem⟩ := hf.f5
   refine ⟨Or.inl ⟨.investee (some r), hmem, ?_⟩, ?_, ha.a1⟩
   · simp only [TieQualifies]
-    exact Or.inl (Or.inr ⟨hr, h30⟩)
+    exact Or.inl (Or.inr (Or.inl ⟨hr, h30⟩))
   · simp only [TypeMet, hf.f3]
     exact ⟨ha.a2, Or.inl (by simp [OldLaw, hf.f1])⟩
 
@@ -113,7 +113,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Inv
   obtain ⟨r, hr, hmem⟩ := hf.f5
   refine ⟨Or.inl ⟨.investee (some r), hmem, ?_⟩, ?_, ha.a1⟩
   · simp only [TieQualifies]
-    exact Or.inl (Or.inr ⟨hr, h30⟩)
+    exact Or.inl (Or.inr (Or.inl ⟨hr, h30⟩))
   · simp only [TypeMet, hf.f3]
     exact ⟨ha.a2, Or.inl (by simp [OldLaw, hf.f1])⟩
 

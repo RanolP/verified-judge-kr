@@ -36,8 +36,11 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w := by
   refine ⟨not_owner_of_installmentBuyer w hf.f2, fun h => ?_⟩
-  have g := h.2.1
-  rw [hf.f3] at g; simp at g
+  rcases h.2.2 with g | g
+  · have h := Nat.lt_of_le_of_lt hf.f1.1 g
+    exact absurd h (by decide)
+  · have g := g.1
+    rw [hf.f3] at g; simp at g
 
 #assert_no_extra_axioms holding
 
