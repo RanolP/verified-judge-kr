@@ -120,7 +120,7 @@
    "unproved_reason": "파견·기술 용역이 재화 공급에 부수되는지가 곧 다툼이다. '그에 부수하여'라는 표현은 다툼이 된 성격 규정이라 전제로 받지 않았고, 부수 여부를 원자 사실에서 정하는 기준이 없다.",
    "partial": {
     "goal": "w.necessarilyIncidental → ¬ QualifiedTechBusiness w",
-    "proof": "intro h hq\nexact hq.2.2 ⟨hf.f1, Or.inl h⟩"
+    "proof": "intro h hq\nexact hq.2.2.1 ⟨hf.f1, Or.inl h⟩"
    },
    "same_case_doctrine": [
     "notIncidentalPersonal"
