@@ -374,3 +374,12 @@ end VJK.LocalTax.Acquisition
 'VJK.LocalTax.Acquisition.c2015du52296_acquired' does not depend on any axioms
 exit 0
 ```
+
+## nts48 (VerifiedJudgeKr/NTS/Penalty/Rules.lean)
+
+- 규칙 갈래 8개, 시험한 갈래 6개. 못 한 갈래: `JustCause`, `Excused` — 그 갈래가 읽는 `World` 필드를 전제로 가진 쟁점이 대장에 없다.
+- 시험한 쟁점 40개(전제가 1개 이상). 전제가 없어 못 한 쟁점 19개.
+- 양성 대조: 증명된 쟁점 0개 중 0개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 0
+
+시도한 방법으로는 안 나왔다. 증명된 쟁점이 없는 영역이다. 폐세계 모델에서 2004두930-2에 `Upheld`, 93누15939-1·96누16308-3에 `Barred`가 서는데, 각각 `performanceUnexpectable`(판단) 또는 `reportedShort`(사실)가 대장에 없어서다(마).
