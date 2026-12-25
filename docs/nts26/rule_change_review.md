@@ -6,3 +6,4 @@
 - 2013두22109-1: 부정행위를 말하는 구절이 없어 a2 `¬ FraudEvasion`을 빼고 미증명(부분 `¬ FraudEvasion w → Expired w`)으로 내렸다.
 - 2002두9971-2 (증명, 이번 변경과 무관): `liable = .secondary`, `levy = .listed`, `fraudAct`를 더하면 `Within`이 증명된다(컴파일 확인). 판결(상속세 본세)에 없는 전제라 반례로 보지 않는다. 대장에 `liable`·`levy` 전제가 없는 것은 남은 것.
 - 반대 결론 시험: 증명된 29쟁점 모두 대장 전제에서 결론의 부정이 증명될 수 없음을 모델로 확인.
+- 2026-12-25 2차 검토: `listedPenalty`가 제2차 납세의무에도 10년을 주던 겹침을 닫고 기산일·기간의 유일성을 증명했다. 위 2002두9971-2의 반례(`liable = .secondary`, `levy = .listed` 추가로 `Within`)는 이제 그 대장 전제와 함께 서지 않는다(`not_expired_and_within`).
