@@ -43,3 +43,8 @@
 | cit34 | 2017두36588-1 | 표시 | s14, s19, b9 | `LossDeductible`(`.insolvency`) | a1 `confirmedBeforeMerger`(회수불능 객관적 확정)가 유일한 다툼. 신뢰보호·가산세는 목표 밖 |
 | cit41 | 2011두20369-1 | 맞음 | s9-s11, b16 | `OfficeWrong`·`basis`(`.exchange → marketValue`) | 판단 전제 없음. "교환 취득 자산의 취득 당시 시가"는 시행령 제72조 문언(s9). 준 주식 시가(`givenMarketValue`)와 가르는 해석은 s10 |
 | gift38 | 2017두57899-2 | 표시 | s18, s32, s44, a78-a81 | `Lawful`·`h.cause`(제42조 제1항 제3호·제3항) | a1 `justCause`(거래 관행상 정당한 사유)가 유일한 다툼. a2 ¬특수관계(a79)는 증명책임에 따른 판단 |
+| ltx106 | 2011두5551-1 | 표시 | s14, s15, s17, s18, b28, b52 | `SepHousing`·`HousingPlanExempt`(`plan_subject`는 출처가 이 판결뿐) | 판단 전제 없음, 사실은 맞음. 전합의 다툼(승인 대상이 아니면 의제 분리과세 없음, s15·s17)은 다수의견을 규칙으로 옮긴 것(반대의견 3인) |
+| lux13 | 85누68-1 | 표시 | s14, s15, a14 | `Heavy`(취득세 고급오락장) | a1 ¬`attachedLand`("나대지를 매수")가 유일한 다툼. 파기 지적된 원심 이유(s19)는 안 씀 |
+| ntc9 | 83누22-1 | 표시 | s10-s12, a15 | `OmissionNotVoid`·`VoidableOnly` | 판단 전제 없음. 그러나 `.basis` 갈래의 근거가 이 판결 하나(규칙 = 결론: 산출근거 누락은 무효 아님). 작성일자 누락은 목표에 없음 |
+| nts81 | 2023두41659-1 | 표시 | s14, s24, s27, s28, b12 | `NoticeDefect`·`NoticeExcuse .limitation = False`(`limitation_not_notice`는 출처가 이 판결뿐) | 판단 전제 없음. 다툼(제척기간 3개월이 통지 예외인가)의 답이 규칙. `noticeRaised = [.limitation]`은 다른 주장 사유가 없다는 닫힌 목록. 특별한 사정(s24)은 주장되지 않아 목표에 없음 |
+| pit127 | 84누267-3 | 맞음 | s12-s14, a27 | `ClassBWage` | 판단 전제 없음. 본사 직접 지급(s12)은 수긍된 사실. 목표는 을종 해당까지(원천징수처분 위법은 아님), 1976년분만 |
