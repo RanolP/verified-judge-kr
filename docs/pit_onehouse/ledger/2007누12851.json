@@ -487,7 +487,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_conflict",
-   "unproved_reason": "법원은 혼인 당시 원고와 배우자가 각자 일시적 2주택 보유자여서 혼인으로 1세대 4주택이 되었어도 시행령 제155조 제5항의 '1주택을 보유하는 자'에 해당한다고 보아 비과세로 판단했다. 규칙(Single, MarriageOk, TempOk)은 2007두26544(이 판결의 상고심으로 보인다)의 법리대로 특례를 1주택 세대가 2주택이 된 경우에만 문언대로 적용한다. 인정사실로는 양도일(2002. 11. 27.) 현재 세대의 다른 주택이 셋(2·3·4주택)이어서 not_single_of_two로 ¬ Single w가 나오고, 법원과 반대 결론(¬ OneHouse w)이 된다. 양도 자산과 보유기간 3년 요건만 부분 증명했다.",
+   "unproved_reason": "법원은 혼인 당시 원고와 배우자가 각자 일시적 2주택 보유자여서 혼인으로 1세대 4주택이 되었어도 시행령 제155조 제5항의 '1주택을 보유하는 자'에 해당한다고 보아 비과세로 판단했다. 규칙(Single, MarriageOk, TempOk)은 2007두26544(대법원 2010-01-14, 이 판결을 파기환송한 상고심)의 법리대로 특례를 1주택 세대가 2주택이 된 경우에만 문언대로 적용한다. 인정사실로는 양도일(2002. 11. 27.) 현재 세대의 다른 주택이 셋(2·3·4주택)이어서 not_single_of_two로 ¬ Single w가 나오고, 법원과 반대 결론(¬ OneHouse w)이 된다. 양도 자산과 보유기간 3년 요건만 부분 증명했다.",
    "partial": {
     "goal": "SubjectOk w ∧ PeriodOk w",
     "proof": "refine ⟨by simp [SubjectOk, hf.f3], 20021127, Or.inl ⟨hf.f5, Or.inl (by simp [hf.f3])⟩, ?_⟩\nrefine Or.inr (Or.inr (Or.inr (Or.inl ⟨?_, ?_, ?_, Or.inl ⟨19990930, Or.inl hf.f4, by decide⟩⟩)))\n· simp [On, hf.f2, hf.f5]\n· simp [Off, hf.f2, hf.f5]\n· exact Or.inl (by simp [Off, hf.f2, hf.f5])"

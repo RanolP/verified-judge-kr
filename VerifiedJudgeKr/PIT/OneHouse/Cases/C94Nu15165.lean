@@ -50,7 +50,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse
     · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]
     · intro o' ho' _
       simpa [hf.f6] using ho'
-  · simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3, hf.f4]
+  · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 

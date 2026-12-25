@@ -53,7 +53,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse
       simpa [ho] using ho'
   · have hs : ¬ w.specialApplies { how := .inherited, acquired := some a, disposed := some d } :=
       ha.a1 _ (by simp [ho])
-    simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, hf.f1, hf.f2, hs]
+    simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, hf.f1, hf.f2, hs]
 
 #assert_no_extra_axioms holding
 

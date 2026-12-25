@@ -43,7 +43,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
     · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]
     · intro o' ho' _
       simpa [hf.f4] using ho'
-  · simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]
+  · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 

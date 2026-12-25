@@ -121,7 +121,7 @@
    "goal": "¬ OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨a, d, ha1, hd, ho⟩ := hf.f3\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .inherited, acquired := some a, disposed := some d }\n· refine ⟨by simp [ho], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f2]\n    simp only [Date] at *\n    omega\n  · intro o' ho' _\n    simpa [ho] using ho'\n· have hs : ¬ w.specialApplies { how := .inherited, acquired := some a, disposed := some d } :=\n    ha.a1 _ (by simp [ho])\n  simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, hf.f1, hf.f2, hs]",
+   "proof": "obtain ⟨a, d, ha1, hd, ho⟩ := hf.f3\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .inherited, acquired := some a, disposed := some d }\n· refine ⟨by simp [ho], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f2]\n    simp only [Date] at *\n    omega\n  · intro o' ho' _\n    simpa [ho] using ho'\n· have hs : ¬ w.specialApplies { how := .inherited, acquired := some a, disposed := some d } :=\n    ha.a1 _ (by simp [ho])\n  simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, hf.f1, hf.f2, hs]",
    "model": "transfer := some 19900308\nacquired := some 19830503\nothers := [{ how := .inherited, acquired := some 19820201, disposed := some 19900419 }]",
    "consistent_proof": "refine ⟨⟨?_, ?_, ⟨19820201, 19900419, ?_, ?_, ?_⟩, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
    "note": "양도일(1990. 3. 8.) 현재 상속받은 주택 지분을 보유했고(처분은 1990. 4. 16. 이후), 그 주택으로 주거를 옮긴 인정이 없어 일시적 2주택도 아니다. 상속주택 특례가 적용되지 않는다는 점은 법원의 판단(a1)으로 받았다. 상속 포기 주장은 '포기하였다고 인정할 만한 자료가 없으니'로 배척되었다.",

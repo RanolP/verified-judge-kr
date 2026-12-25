@@ -351,11 +351,26 @@ def Gap (w : World) (a : Date) : Prop :=
     ((w.expropriated = true ∧ w.beforeNotice = true) ∨
      (Res w 12 ∧ w.unavoidable)))
 
+/-- 1988. 8. 25. 개정 시행규칙(재무부령 제1760호) 부칙 제3항의 경과조치.
+시행 당시(1988. 8. 25.) 다른 주택을 취득해 이전했고 종전 2년 허용기간이 끝나지 않은 경우다.
+취득일부터 시행일까지 1년(종전 주택이 아파트면 1년 6월)을 넘지 않으면 시행일부터 1년(아파트 6월) 안, 넘으면 취득일부터 2년 안에
+양도한다.
+* 아파트의 '시행일부터 6월'은 94구20398이 인용한 부칙 문언이다. 법령 저장소의 부칙 원문은 이 자리가 '1년 6월'이다.
+  6월이라야 다른 갈래와 같이 취득일부터 2년을 넘지 않아서 판결의 문언을 따랐다(사람 확인 필요).
+* 종전 주택이 전매제한 국민주택이면 제한 기간이 끝난 날부터 세는 괄호 부분은 옮기지 않았다. -/
+def TempTransitional1988 (w : World) (o : Holding) (a t : Date) : Prop :=
+  a ≤ 19880825 ∧ 19880825 ≤ plusYears a 2 ∧ MovedBy o 19880825 ∧
+  ((w.apartment = true ∧ 19880825 ≤ plusMonths a 18 ∧ t ≤ plusMonths 19880825 6) ∨
+   (w.apartment = true ∧ plusMonths a 18 < 19880825 ∧ t ≤ plusYears a 2) ∨
+   (w.apartment = false ∧ 19880825 ≤ plusYears a 1 ∧ t ≤ plusYears 19880825 1) ∨
+   (w.apartment = false ∧ plusYears a 1 < 19880825 ∧ t ≤ plusYears a 2))
+
 /-- 신규 주택 취득일 `a`, 종전 주택 양도일 `t`가 적용 버전의 허용기간 안이다.
 * 구 시행규칙 제6조 제1항(1994년까지 양도분): 1977. 4. 20.부터 1년, 1982. 2. 17.부터 1년 6월, 1986. 4. 4.부터 2년,
   1988. 8. 25.부터 1년(아파트의 경우 6월; 종전 주택이 아파트인 경우로 읽었다. 원문을 보지 못했다).
   [법리] 그 기간 안에 실제로 다른 주택으로 주거를 이전해야 한다(91누9817, 94누7911, 95누10723, 96누9935).
   [법리] 다른 주택이 아파트여도 기간은 1년이다(95누10723).
+  1988. 8. 25. 당시 이미 갈아타던 세대에는 부칙 경과조치(`TempTransitional1988`)도 적용한다.
 * 영 제14467호 제155조 제1항·규칙 제72조 제1항(1995년 양도분): 1년.
 * 영 제14860호(1996. 1. 1.): 1년. 영 제15747호(1998. 4. 1.): 2년. 영 제17555호(2002. 3. 30.): 1년
   (부칙 제3항 경과조치는 `transitional`). 영 제21138호(2008. 11. 28.): 2년.
@@ -374,7 +389,8 @@ def TempWindow (w : World) (o : Holding) (a t : Date) : Prop :=
     t ≤ plusYears a 2 ∧ MovedBy o (plusYears a 2)) ∨
   (Off w 14467 19950101 ∧ 19880825 ≤ t ∧
     ((t ≤ plusMonths a 6 ∧ MovedBy o (plusMonths a 6)) ∨
-     (w.apartment = false ∧ t ≤ plusYears a 1 ∧ MovedBy o (plusYears a 1)))) ∨
+     (w.apartment = false ∧ t ≤ plusYears a 1 ∧ MovedBy o (plusYears a 1)) ∨
+     TempTransitional1988 w o a t)) ∨
   (On w 14467 19950101 ∧ Off w 15747 19980401 ∧ t ≤ plusYears a 1) ∨
   (On w 15747 19980401 ∧ Off w 17555 20020330 ∧ t ≤ plusYears a 2) ∨
   (On w 17555 20020330 ∧ Off w 21138 20081128 ∧
