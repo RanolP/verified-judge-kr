@@ -247,8 +247,8 @@ structure World where
   booksProve : Prop
   -- [평가] 증서에 의하여 취득가격이 입증된다(구 제111조 제5항·제6항).
   deedProves : Prop
-  -- [평가] 구 시행령 제82조의2가 정한 '판결문 등'(1988. 12. 31.까지)·'증서'(1995. 12. 31.까지. 공정증서·검인계약서 밖의 것)에
-  -- 해당한다(조문을 확인하지 못해 판단으로 받는다).
+  -- [평가] 구 시행령 제82조의2가 정한 '판결문'(1988. 12. 31.까지)·'증서'(1981. 12. 31.까지)에 해당한다
+  -- (조문을 어휘로 옮기지 않아 판단으로 받는다).
   oldDecreeDoc : Prop
   -- 그 계약서가 국가·지방자치단체(1994. 12. 31.까지는 구 법 제110조의3·제110조의4의 공공단체 포함)에 제출된
   -- 매매계약서(매도증서 포함)·신고서다(구 시행령 제82조의2 제2항 제3호). 제출 시기는 묻지 않는다(95누1491).
@@ -355,6 +355,17 @@ def JudgmentOk (w : World) : Prop :=
   | some .settlement | some .waiverOrAdmission => decOff w 12573 19890101 ∧ w.oldDecreeDoc
   | none => False
 
+/-- 1980. 1. 1.~1988. 12. 31. 제5항의 '계약서 및 기타증서'(구 시행령 제82조의2)에 해당한다.
+* 대통령령 제10663호(1982. 1. 1.) 전: 문언(은행에 제출된 것, 신청서·보고서·확인서 포함)을 어휘로 옮기지 않아
+  `oldDecreeDoc`(판단)으로 받는다.
+* 제10663호부터: 제2호 공정증서, 또는 제4호의 국가·지방자치단체·공공단체에 제출된 매매계약서(매도증서 포함)·취득신고서.
+* 대통령령 제11751호(1985. 8. 26.)부터: 법인이 서명날인한 계약서도 든다. -/
+def DeedKind (w : World) : Prop :=
+  (decOff w 10663 19820101 ∧ w.oldDecreeDoc) ∨
+  (decOn w 10663 19820101 ∧
+    (w.deed = some .notarized ∨ w.deedSubmitted = some true ∨
+      (decOn w 11751 19850826 ∧ w.deedCorpSigned = some true)))
+
 /-- 제5항(·제6항) 각 사유가 그 시기의 조문대로 충족된다.
 * 제1·2·4호(국가 등으로부터의 취득, 수입, 공매): 법률 제1514호(1964. 1. 1.).
 * 판결·공정증서, 법인의 취득: 법률 제1803호(1966. 8. 3.). '법인의 취득'은 법률 제2593호(1973. 4. 1.)로 삭제되고
@@ -376,7 +387,7 @@ def GroundMet (w : World) : Ground → Prop
   | .corpBooks => lawOn w 2593 19730401 ∧ w.corpBooks = some true ∧ w.booksProve
   | .deed =>
     (lawOn w 1803 19660803 ∧ lawOff w 3174 19800101 ∧ w.deed = some .notarized ∧ w.deedProves) ∨
-    (lawOn w 3174 19800101 ∧ lawOff w 4028 19890101 ∧ (∃ d, w.deed = some d) ∧ w.oldDecreeDoc ∧ w.deedProves) ∨
+    (lawOn w 3174 19800101 ∧ lawOff w 4028 19890101 ∧ (∃ d, w.deed = some d) ∧ DeedKind w ∧ w.deedProves) ∨
     (lawOn w 4028 19890101 ∧ lawOff w 4995 19960101 ∧
       (w.deed = some .notarized ∨ w.deed = some .sealedContract ∨
         (w.deed = some .contract ∧ (w.deedSubmitted = some true ∨ w.deedCorpSigned = some true))) ∧

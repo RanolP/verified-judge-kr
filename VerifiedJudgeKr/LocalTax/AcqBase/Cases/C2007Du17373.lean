@@ -45,14 +45,17 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s10] "원심의 위와 같은 판단은 정당하고" -/
   f8 : w.costBeforeAcq = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [원심 부산고등법원 2007-07-06 선고 2007누313 · a27] 원문: "원고 역시 위 아파트를 취득하기 위한 자금으로 롯데건설에 위 공사대금을 지급하였던 점"
   상급심이 수긍함: [s10] "원심의 위와 같은 판단은 정당하고" -/
   a1 : w.paidAsPrice
+  /-- [원심 부산고등법원 2007-07-06 선고 2007누313 · a28] 원문: "위 충당금이 원고의 위 아파트 취득과 관련된 비용이 아니라는 원고의 주장은 이유 없다"
+  상급심이 수긍함: [s10] "원심의 위와 같은 판단은 정당하고" -/
+  a2 : ¬ w.otherObject
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostLawful w := by
-  exact Or.inl ⟨hf.f7, hf.f8, .asPrice, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostLawful w ∧ ¬ w.otherObject := by
+  exact ⟨Or.inl ⟨hf.f7, hf.f8, .asPrice, ha.a1⟩, ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -70,7 +73,7 @@ def model : World :=
     paidAsPrice := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
