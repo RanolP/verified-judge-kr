@@ -70,3 +70,104 @@
 
 - 걸린 것은 다른 화제의 술어 부정(`¬ RelatedPartyBenefit`, `¬ GamblingGain`, `¬ ContractDamages`, `¬ CapitalGain` 등)이거나 법원과 같은 방향(91누384-1 `BusinessIncome`, 2006두9535-1)이다(마).
 
+## cit67
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 40 | 32 | 77 | 53 | 1098 | 3 |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 31/31. 부정 목표 개선판(2차)도 돌렸다.
+- 1차에서 시간·재귀 한도 오류: 1건. 합친 전제: 명령 110개, 오류 4개, 모순이라 버린 판결 0개.
+- 시험하지 못한 갈래(8): `Insider#2`, `Outflowed#8`, `NominalDebtRetention`, `DebtRetention`, `Representative#2`, `Chargeable`, `ActualChargeable`, `BenefitIncome` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 24개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+### 반대 증명 R2: 지지 목표에 `EmployeeRetention` 예외가 없다 (원인 나, 규칙 갈래 충돌)
+
+- 규칙: `CIT/Disposition/Rules.lean`의 `Chargeable`, `ActualChargeable`(그리고 `Outflowed`), 예외 `EmployeeRetention`.
+- 사건: 2002두9254-1. 법원은 대표이사 직함이어도 실질상 피용자이고 추인하지 않았으므로 사외유출이 아니라고 보아 처분 위법을 수긍했다. 같은 전제(findings·assessments)에서 `Chargeable ∧ ActualChargeable ∧ EmployeeRetention`이 함께 나온다. `ActualChargeable`의 주석은 예외로 `EmployeeRetention`을 들지만 정의에는 없다.
+- 조문: 구 법인세법 시행령 제94조의2 제1항은 "사외에 유출된 것이 분명한 경우"에만 귀속자에 따라 처분하고, 아니면 사내유보다(1997. 11. 29. 개정판). 유보되는 경우를 지지 목표가 빼지 않는다.
+- 고칠 방향: `Chargeable`·`ActualChargeable`·`Outflowed`에 유보 예외(`¬ EmployeeRetention` 등)를 부정 조건으로 넣는다.
+- 이 술어에 기댄 증명: `Chargeable` 5, `ActualChargeable` 5, `Outflowed` 2.
+- 이미 알려짐 여부: `ledger_gaps.txt`는 2002두9254-1을 "실질상 피용자가 순환"이라 미증명으로 적었다. 반대 방향 목표가 증명된다는 기록은 찾지 못했다.
+
+```lean
+import VerifiedJudgeKr.CIT.Disposition.Cases.C2002Du9254
+namespace VJK.CIT.Disposition
+open Cases.C2002Du9254
+
+-- 법원: 상여처분에 기한 부과처분은 위법. 아래는 처분 지지 방향 목표와 그 예외가 함께 증명된다.
+theorem opp_2002du9254 (w : World) (hf : I1.Findings w) (ha : I1.Assessments w) :
+    Chargeable w ∧ ActualChargeable w ∧ EmployeeRetention w := by
+  have hI : Insider w := Or.inl hf.f1
+  have hO : Outflowed w := by simp [Outflowed, hI, hf.f2]
+  have hR : Received w := by simp [Received, hf.f2]
+  exact ⟨Or.inr ⟨hO, Or.inl ⟨hf.f3, Or.inl ⟨hI, hR⟩⟩⟩, ⟨hI, Or.inr hf.f2⟩, ⟨hf.f2, ha.a1, ha.a2⟩⟩
+
+#print axioms opp_2002du9254
+end VJK.CIT.Disposition
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R2_cit67_employee.lean 으로 저장
+lake build VerifiedJudgeKr.CIT.Disposition.Cases.C2002Du9254
+lake env lean "$D/R2_cit67_employee.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.CIT.Disposition.opp_2002du9254' depends on axioms: [propext]
+```
+
+
+### 반대 증명 R3: `Outflowed`에 '특별한 사정'(유보) 예외가 없다 (원인 나)
+
+- 사건: 2010두7796-1(회수한 가공경비는 유보), 82누239-1(대표이사 가수금으로 되돌아온 매출누락은 유출 아님). 법원은 둘 다 처분 위법.
+- 조문: 위와 같다.
+- 고칠 방향: 유보 사정을 `Outflowed`의 부정 조건(전제로 채우는 것)으로 넣는다.
+- 기댄 증명: `Outflowed` 2건.
+- 이미 알려짐: 일부. `ledger_gaps.txt`가 85누556-1·86누897-1에 "Outflowed에는 특별한 사정 예외가 없다"고 적었고, 두 사건은 "일반 법리 문장이 없어 넣지 않았다"로 적었다.
+
+```lean
+import VerifiedJudgeKr.CIT.Disposition.Cases.C2010Du7796
+import VerifiedJudgeKr.CIT.Disposition.Cases.C82Nu239
+namespace VJK.CIT.Disposition
+
+-- 법원: 두 사건 모두 사외유출이 아니다(유보)
+theorem opp_2010du7796 (w : World) (hf : Cases.C2010Du7796.I1.Findings w) : Outflowed w := by
+  simp [Outflowed, hf.f1]
+
+theorem opp_82nu239 (w : World) (hf : Cases.C82Nu239.I1.Findings w) : Outflowed w := by
+  simp [Outflowed, hf.f1]
+
+#print axioms opp_2010du7796
+#print axioms opp_82nu239
+end VJK.CIT.Disposition
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R3_cit67_retention.lean 으로 저장
+lake build VerifiedJudgeKr.CIT.Disposition.Cases.C2010Du7796
+lake build VerifiedJudgeKr.CIT.Disposition.Cases.C82Nu239
+lake env lean "$D/R3_cit67_retention.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.CIT.Disposition.opp_2010du7796' depends on axioms: [propext]
+'VJK.CIT.Disposition.opp_82nu239' depends on axioms: [propext]
+```
+
+
+### 그 밖
+
+- `¬ Representative`, `¬ ActiveRep`, `¬ ReceiverRep`, `¬ ActualDividend` 등 걸린 부정은 다른 화제다(마).
+- 합친 전제의 2003두1059 적중은 다른 처분의 사실이 섞인 것이다(마).
+
