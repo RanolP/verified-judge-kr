@@ -169,6 +169,8 @@ structure World where
   /-- [평가] 다른 법인 주식의 지급이자 손금불산입(구 법 제18조의3, 조세특례제한법 제135조)이 그 사업연도에 적용된다.
   사업연도로 정해지지 않을 때만 쓴다. -/
   shareRuleApplies : Prop
+  /-- [평가] 의무보유 최소면적의 제외(구 규칙 제18조 제4항 제14호)가 그 사업연도에 적용된다. 사업연도를 모를 때만 쓴다. -/
+  mandatoryRuleApplies : Prop
   /-- [평가] 사용 금지·제한이 취득 당시의 사용 목적을 실제로 막았다. -/
   blocksPurpose : Prop
   /-- [평가] 법인이 그 주식을 (명의와 관계없이) 실질적으로 취득·보유한다. -/
@@ -209,6 +211,16 @@ def LoanTarget (w : World) : Prop := ProvisionalPayment w ∧ ¬ NonprofitExempt
 
 /-! ## 부동산: 법 제27조 제1호·영 제49조 제1항 제1호·규칙 제26조; 구 법 제18조의3·구 규칙 제18조 -/
 
+/-- 구법(1998 사업연도까지)이 적용됨이 분명하다. 영 제15970호 부칙 제2조: 1999. 1. 1. 이후 최초로 개시하는 사업연도부터
+새 규정이다. 판결문이 구법(법률 제5581호 전부개정 전)을 적용한다고 적었으면 사업연도를 몰라도 구법이다. -/
+def OldRules (w : World) : Prop :=
+  (∃ y, w.fiscalYear = some y ∧ y ≤ 1998) ∨ (∃ n, w.lawBefore = some n ∧ n ≤ 5581)
+
+/-- 사실만으로는 정해지지 않는 구간: 사업연도를 모르거나, 후속 규정(`last` 사업연도까지)이 다른 요건으로 이어받았다. -/
+def EraOpen (w : World) (last : Nat) : Prop :=
+  (¬ ∃ n, w.lawBefore = some n ∧ n ≤ 5581) ∧ (w.fiscalYear = none ∨ ∃ y, w.fiscalYear = some y ∧ 1999 ≤ y ∧ y ≤ last)
+
+
 /-- 유예기간 기산과 취득 전후의 판정에 쓰는 취득일: 판결이 취득일로 적은 날이거나 대금청산일.
 [법리] 유상승계취득의 취득시기는 원칙적으로 대금을 청산한 날이다(99두4310). 토지거래허가를 받기 전이라도 잔금을 청산해
 업무에 사용할 수 있게 된 때가 취득시점이다(97누7219). 특별부가세의 취득시기 규정은 쓰지 않는다(94누3889). -/
@@ -245,15 +257,6 @@ def TradingGraceOver (w : World) : Prop :=
 1990. 10. 22.부터 제6항. 제1818호 부칙 제2조: 시행 후 최초 종료 사업연도부터). 정당한 사유 없이 중단한 기간은 빠지므로 중단 없이 계속한 때만 인정한다. 그 해가 시작하기 전의 착공만 본다. -/
 def ConstructionAsUse (w : World) : Prop :=
   w.constructionContinued = true ∧ ∃ s y, w.constructionStart = some s ∧ w.fiscalYear = some y ∧ 1990 ≤ y ∧ s < y * 10000 + 101
-
-/-- 구법(1998 사업연도까지)이 적용됨이 분명하다. 영 제15970호 부칙 제2조: 1999. 1. 1. 이후 최초로 개시하는 사업연도부터
-새 규정이다. 판결문이 구법(법률 제5581호 전부개정 전)을 적용한다고 적었으면 사업연도를 몰라도 구법이다. -/
-def OldRules (w : World) : Prop :=
-  (∃ y, w.fiscalYear = some y ∧ y ≤ 1998) ∨ (∃ n, w.lawBefore = some n ∧ n ≤ 5581)
-
-/-- 사실만으로는 정해지지 않는 구간: 사업연도를 모르거나, 후속 규정(`last` 사업연도까지)이 다른 요건으로 이어받았다. -/
-def EraOpen (w : World) (last : Nat) : Prop :=
-  (¬ ∃ n, w.lawBefore = some n ∧ n ≤ 5581) ∧ (w.fiscalYear = none ∨ ∃ y, w.fiscalYear = some y ∧ 1999 ≤ y ∧ y ≤ last)
 
 /-- 용도·종류로 열거한 호(기준면적 초과, 임야, 휴양시설, 골프장). 새 영 제49조·규칙 제26조에는 없다. 1999 사업연도는
 조세특례제한법 제135조 제1항 제2호(차입금 과다법인의 임야·농경지 등 지급이자)가 1999. 12. 31. 이전 개시분까지 있었고,
@@ -298,8 +301,10 @@ def NotYetAcquired (w : World) : Prop :=
 def JustifiedExcuse (w : World) : Prop :=
   w.ground = .unused ∧ w.justified ∧ ∃ y, w.fiscalYear = some y ∧ 1994 ≤ y
 
-/-- 법령에 따라 의무적으로 보유하는 최소 면적 안의 부동산(구 규칙 제18조 제4항 제14호). -/
-def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandatoryHolding
+/-- 법령에 따라 의무적으로 보유하는 최소 면적 안의 부동산(구 규칙 제18조 제4항 제14호). 1999 사업연도부터의 규칙
+제26조 제5항에는 이 제외가 없다(정당한 사유는 `JustifiedExcuse`가 따로 본다). -/
+def MandatoryArea (w : World) : Prop :=
+  w.noMinimumAreaRule = false ∧ w.mandatoryHolding ∧ (OldRules w ∨ (EraOpen w 1998 ∧ w.mandatoryRuleApplies))
 
 /-- 그 사업연도에 시행되던 철거 제외 기간의 가장 긴 값(년). 1986 사업연도부터 2년(1671호), 1995. 3. 30.(492호)부터 공장용부지등
 3년, 1997. 12. 31.(675호)부터 5년. 492호는 시행 후 최초 종료 사업연도부터라 1994년에 시작한 해도 3년에 넣는다. -/
@@ -367,6 +372,6 @@ def World.base : World :=
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
     mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, demolishedOn := none, demolitionForeseen := False, demolitionPeriodMet := False, revenueMet := False,
     mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
-    publicFunds := False, otherListedMet := False, lawBefore := none, listedRuleApplies := False, shareRuleApplies := False }
+    publicFunds := False, otherListedMet := False, lawBefore := none, listedRuleApplies := False, shareRuleApplies := False, mandatoryRuleApplies := False }
 
 end VJK.CIT.Interest
