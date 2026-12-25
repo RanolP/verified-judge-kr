@@ -154,11 +154,6 @@
      "prop": "∃ d, w.supplyDate = some d ∧ d < 19990101",
      "src": "s9",
      "quote": "1983.9.23 미화 241,892불"
-    },
-    {
-     "name": "f3",
-     "prop": "w.serviceStartDate = none",
-     "src": "whole"
     }
    ],
    "assessments": [],
@@ -169,7 +164,7 @@
    "unproved_reason": "'고도의 과학기술을 응용한' 기술용역인지가 곧 다툼인데, 검사 내용 사실에서 그것을 끌어내는 기준이 없다. 그 판단 하나를 받으면 결론과 같다.",
    "partial": {
     "goal": "w.highTechApplied → Exempt w",
-    "proof": "intro h\nhave ht : TechServiceExempt w := ⟨hf.f1, h, by simpa [StartDate, hf.f3] using hf.f2⟩\nsimp [Exempt, MainExempt, ht]"
+    "proof": "intro h\nhave ht : TechServiceExempt w := ⟨hf.f1, h, Or.inl hf.f2⟩\nsimp [Exempt, MainExempt, ht]"
    },
    "same_case_doctrine": []
   }

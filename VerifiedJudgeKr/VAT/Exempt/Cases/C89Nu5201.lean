@@ -37,9 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : ∃ d, w.serviceStartDate = some d ∧ d < 19990101
 
 theorem holding (w : World) (hf : Findings w) : Exempt w := by
-  have hs : ∃ d, StartDate w = some d ∧ d < 19990101 := by
-    obtain ⟨d, hd, hl⟩ := hf.f4
-    exact ⟨d, by simp [StartDate, hd], hl⟩
+  have hs : StartedBefore1999 w := Or.inr (Or.inl hf.f4)
   have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2, hs⟩
   simp [Exempt, MainExempt, h]
 

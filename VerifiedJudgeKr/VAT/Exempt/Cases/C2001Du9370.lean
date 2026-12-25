@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.suppliesMain = false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : (¬ ∃ d, StartDate w = some d ∧ 20020101 ≤ d) → ¬ CoreFinance w ∧ ¬ Incidental w := by
+theorem partial_holding (w : World) (hf : Findings w) : ¬ StartedFrom2002 w → ¬ CoreFinance w ∧ ¬ Incidental w := by
   intro h
   simp [CoreFinance, Incidental, hf.f1, hf.f2, h]
 
