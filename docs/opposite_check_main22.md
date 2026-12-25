@@ -406,3 +406,44 @@ theorem actualClash : ActualBaseOk wa ∧ ActualBaseBarred wa := by
 'actualClash' depends on axioms: [propext]
 ```
 
+
+### pit96
+
+규칙 정의·생성자 58개 중 증명에 쓰여 시험 대상이 된 것 57개, 못 한 것 1개. 쟁점 146개(법원 결론 없음 14) 중 반대 목표를 시도한 쟁점 132개, 시도한 목표 516개, 걸린 목표 6개, 대조군 18/41.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Has`
+
+**반대 증명 1건(92누15352), 원인 (가). 이미 알려짐(대장 `rule_conflict`).** 규칙 `CeilingExceeded`·`Unlawful`(`VerifiedJudgeKr/PIT/Basis/Rules.lean`).
+과세관청이 양도차익을 실지양도가액 범위로 줄여 과세한 처분을 법원은 적법하다고 했다. 규칙은 '과세한 차익'이 아니라 기준시가 차익(`standardGain`)만 봐서 `Unlawful w`를 낸다. 같은 판결 두 쟁점의 전제를 한 world에 놓으면 `Lawful ∧ Unlawful`이다.
+- 판결 원문: 기준시가 차익이 실지양도가액을 넘어 그 범위 안에서 계산한 처분은 적법하다.
+- 조문: 한도는 판결이 실질과세 원칙에서 끌어낸 법리다. 당시 조문은 확인 못 함.
+- 고칠 방향: 처분이 실제 과세한 차익 필드를 두고 그것이 한도를 넘을 때만 `CeilingExceeded`.
+- 기댄 증명: `CeilingExceeded`를 쓰는 증명 14건 + 부분 4건.
+그 밖의 걸림 5건(`DealKind`, `¬ CeilingExceeded`, `¬ FilingGround`)은 요건 하나라 (마).
+
+#### 재현: pit96 92누15352
+
+`pit96.lean`:
+
+```lean
+import VerifiedJudgeKr.PIT.Basis.Cases.C92Nu15352
+open VJK.PIT.Basis
+
+/- 92누15352. 법원: 처분 적법. 같은 판결의 두 쟁점 전제를 한 world 에 놓으면 Lawful 과 Unlawful 이 함께 나온다. -/
+theorem opp_92Nu15352 (w : World) (h1 : Cases.C92Nu15352.I1.Findings w)
+    (a1 : Cases.C92Nu15352.I1.Assessments w) (h2 : Cases.C92Nu15352.I2.Findings w) :
+    Lawful w ∧ Unlawful w := by
+  refine ⟨Cases.C92Nu15352.I1.holding w h1 a1, ?_⟩
+  unfold Unlawful
+  rw [h2.f3]
+  exact Or.inr (Or.inr (Or.inr (Or.inl h2.f1)))
+
+#print axioms opp_92Nu15352
+```
+
+명령 `lake env lean pit96.lean` 의 출력 원문:
+
+```
+'opp_92Nu15352' depends on axioms: [propext, Quot.sound]
+```
+
