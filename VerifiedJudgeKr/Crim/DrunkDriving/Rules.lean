@@ -153,6 +153,9 @@ structure World where
   /-- [평가] 구역(`Place.premises`)이 현실적으로 불특정 다수의 사람 또는 차마가 통행할 수 있도록 공개된 장소로서
   도로교통법 제2조 제1호의 도로다. -/
   openToPublic : Prop
+  /-- 판결문이 음주운전 금지·측정 조문으로 "도로교통법 제41조"를 든다. 2006. 5. 31.까지의 번호(지금의 제44조)라
+  구법 사건임이 드러난다. -/
+  citesArt41 : Bool
   -- 판결문에 행위일도 구법 표기도 없고 적용 벌칙이 제148조의2인 사건의, 알 수 없는 행위일(`Unmarked`).
   -- 사실로 적는 필드가 아니다.
   unmarkedDate : Date
@@ -174,7 +177,7 @@ def byVersion (w : World) (onDate : Date → Prop) (onLaw : Nat → Prop) (onNon
 /-- 행위일·구법 표기가 없고 벌칙이 제148조의2인 사건. 그 조가 음주운전·측정불응의 벌칙이 된 것은 법률 제9580호
 (2009. 10. 2. 시행)부터이고 그 뒤 처벌기준과 구간이 바뀌었으므로, 2009. 10. 2. 이후의 알 수 없는 날에 `p`가
 성립하는지로 본다. 시기에 따라 갈리는 처벌기준·반복 가중은 참도 거짓도 증명되지 않는다.
-장소 요건(`OffRoadIncluded`)에는 쓰지 않았다. -/
+장소 요건(`OffRoadIncluded`)에서는 판결문이 구 제41조를 들면 쓰지 않는다. -/
 def Unmarked (w : World) (p : Date → Prop) : Prop :=
   w.penalty = some .art148_2 ∧ p (max 20091002 w.unmarkedDate)
 
@@ -200,7 +203,8 @@ def RoadOnly (w : World) : Prop :=
 /-- 제44조·제148조의2의 '운전'에 도로 외의 곳이 포함된다. 제2조 제24호(현행 제26호) 괄호
 (법률 제10382호 부칙 제1조 단서: 2011. 1. 24. 시행). 구법 표기로는 제10790호보다 뒤의 개정 전 법이어야 확실하다. -/
 def OffRoadIncluded (w : World) : Prop :=
-  byVersion w (fun d => 20110124 ≤ d) (fun n => 10790 < n) False
+  byVersion w (fun d => 20110124 ≤ d) (fun n => 10790 < n)
+    (w.citesArt41 = false ∧ Unmarked w (fun d => 20110124 ≤ d))
 
 /-- 측정거부죄의 주체가 "술에 취한 상태에 있는 자"다. 구 제109조 제3호(법률 제3744호, 1985. 2. 5.~1990. 11. 1.). -/
 def Art109Era (w : World) : Prop :=
@@ -442,6 +446,7 @@ def World.base : World where
   refusalClear := True
   unableToBlow := False
   openToPublic := False
+  citesArt41 := false
   unmarkedDate := 0
 
 end VJK.Crim.DrunkDriving

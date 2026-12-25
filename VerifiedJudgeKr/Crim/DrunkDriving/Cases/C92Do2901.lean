@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: partly_on_road
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
@@ -39,10 +39,12 @@ structure Findings (w : World) : Prop where
   f5 : w.operation = some .drove
   /-- [s11] 원문: "노상주차장으로 부터 도로로 진입하기 위하여 핸들을 왼쪽으로 약간 움직이면서 서서히 출발하여 약 1m정도를 운전하여 나가던중 경찰관에게 단속되었을 뿐 위 승용차의 일부분도 아직 도로에 진입하였다고 인정되지 아니한다" -/
   f6 : w.place = some .streetParking
+  /-- [m5] 원문: "도로교통법 제41조 제1항" -/
+  f7 : w.citesArt41 = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ DrunkDriving w := by
   refine not_drunk_of_not_place w ?_
-  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f6]
+  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f7, hf.f6]
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +54,11 @@ def model : World :=
     bac := some 310
     vehicle := some .automobile
     operation := some .drove
-    place := some .streetParking }
+    place := some .streetParking
+    citesArt41 := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

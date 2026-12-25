@@ -194,6 +194,12 @@
      "quote": "노상주차장으로 부터 도로로 진입하기 위하여 핸들을 왼쪽으로 약간 움직이면서 서서히 출발하여 약 1m정도를 운전하여 나가던중 경찰관에게 단속되었을 뿐 위 승용차의 일부분도 아직 도로에 진입하였다고 인정되지 아니한다",
      "prop": "w.place = some .streetParking",
      "note": "원심이 확정한 사실이고 대법원이 그대로 받아 '주차장 안에서 주취운전하였을 뿐'이라고 했다(s11, s20)."
+    },
+    {
+     "name": "f7",
+     "src": "m5",
+     "quote": "도로교통법 제41조 제1항",
+     "prop": "w.citesArt41 = true"
     }
    ],
    "assessments": [],
@@ -202,8 +208,8 @@
     "partly_on_road"
    ],
    "status": "proved",
-   "proof": "refine not_drunk_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f6]",
-   "model": "bac := some 310\nvehicle := some .automobile\noperation := some .drove\nplace := some .streetParking",
+   "proof": "refine not_drunk_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f7, hf.f6]",
+   "model": "bac := some 310\nvehicle := some .automobile\noperation := some .drove\nplace := some .streetParking\ncitesArt41 := true",
    "same_case_doctrine": [
     "partly_on_road"
    ]

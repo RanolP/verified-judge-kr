@@ -23,7 +23,7 @@ namespace I1
 [s11] 원문: "도로교통법이 규정하고 있는 도로상에서의 주취중운전에 해당한다고 볼 수 없을 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
@@ -35,10 +35,12 @@ structure Findings (w : World) : Prop where
   f4 : w.operation = some .drove
   /-- [s15] 원문: "승용차를 노상주차장의 주차구획선 내에서 약 1m 정도 전·후진을 한" -/
   f5 : w.place = some .streetParking
+  /-- [m8] 원문: "도로교통법 제41조" -/
+  f6 : w.citesArt41 = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ DrunkDriving w := by
   refine not_drunk_of_not_place w ?_
-  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f5]
+  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f6, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
   { World.base with
     vehicle := some .automobile
     operation := some .drove
-    place := some .streetParking }
+    place := some .streetParking
+    citesArt41 := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -65,7 +68,7 @@ namespace I2
 [s15] 원문: "피고인의 위 행위가 음주측정거부행위에 해당하지 아니한다고 판단하였는바, 원심의 위와 같은 인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
@@ -79,6 +82,8 @@ structure Findings (w : World) : Prop where
   f5 : w.place = some .streetParking
   /-- [s15] 원문: "경찰공무원의 음주측정 요구에 운전한 사실이 없다는 이유로 불응한 사실" -/
   f6 : w.response = some .refused
+  /-- [m8] 원문: "도로교통법 제41조" -/
+  f7 : w.citesArt41 = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -87,7 +92,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Refusal w := by
   refine not_refusal_of_not_place w ?_
-  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f5]
+  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f7, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -97,10 +102,11 @@ def model : World :=
     vehicle := some .automobile
     operation := some .drove
     place := some .streetParking
-    response := some .refused }
+    response := some .refused
+    citesArt41 := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
