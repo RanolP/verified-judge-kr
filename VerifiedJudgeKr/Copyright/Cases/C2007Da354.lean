@@ -35,17 +35,17 @@ namespace I2
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s15] 원문: "양 기사 사이에 실질적인 유사성이 있다 할 것이다"
 
-**미증명** (no_facts): 핵심 표현의 전재(복제)는 부분 증명된다. 이 판결문의 이 쟁점 부분에는 허락 없이 실었다는 사실 구절과 저작물성·권리 귀속의 전제가 없다. 빠진 사실: 허락 없이 실었다는 사실, 대상 기사의 저작물성·권리 귀속을 말하는 구절.
+**미증명** (no_facts): 핵심 표현의 전재(복제)라는 법원의 평가를 판단 전제로 받아 이용(복제)을 부분 증명한다. 이 판결문의 이 쟁점 부분에는 허락 없이 실었다는 사실 구절과 저작물성·권리 귀속의 전제가 없다. 빠진 사실: 허락 없이 실었다는 사실, 대상 기사의 저작물성·권리 귀속을 말하는 구절.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "원고의 기사 중 핵심적인 표현부분을 그대로 전재" -/
-  f1 : w.copiedCoreVerbatim
+  a1 : w.copiedCoreVerbatim
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Uses w := by
-  exact .verbatim hf.f1
+theorem partial_holding (w : World) (ha : Assessments w) : Uses w := by
+  exact .verbatim ha.a1
 
 #assert_no_extra_axioms partial_holding
 
@@ -54,7 +54,7 @@ def model : World :=
   { World.base with
     copiedCoreVerbatim := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
