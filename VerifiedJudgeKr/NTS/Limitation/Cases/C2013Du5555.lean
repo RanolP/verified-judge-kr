@@ -4,6 +4,7 @@ import VerifiedJudgeKr.NTS.Limitation.Rules
 # 대법원 2013-07-11 선고 2013두5555 (종합소득세부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2013-07-11_2013두5555.md` (sha256 `64f4354f6ecca274…`).
+원심: 서울고등법원 2013-02-06 선고 2012누5727, precedent-kr `세무/하급심/서울고등법원_2013-02-06_2012누5727.md` (sha256 `87af02175a1d77ab…`).
 문장 대장: `docs/nts26/ledger/2013두5555.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,7 +23,7 @@ namespace I1
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s16] 원문: "원심의 이러한 판단은 앞서 본 법리에 따른 것으로서 정당하고"
 
-**미증명** (no_facts): 기산일을 정할 구절이 없다. 2002년 귀속 종합소득세의 확정신고기한 날짜도, 부과할 수 있는 날(기산일)도 판결문에 적혀 있지 않다(세법별 신고기한 계산은 규칙에 없다). 처분일 2010. 1. 4.만 있다. 기간이 5년이라는 점만 부분 증명했다.
+**미증명** (no_facts): 원심(a28)에서 기산일 2003. 6. 1.은 가져왔다. 남은 것은 ¬ FraudEvasion(10년이 아니라는 점)인데, 대법원·원심 어디에도 부정행위 포탈을 판단한 구절이 없다(피고는 무신고 7년만 주장했다). "5년으로 보아야 한다"(s15)는 기간 판단에서 거꾸로 끌어내면 구절보다 더 말하게 되어 판단 전제로 받지 않았다. 부정행위 포탈이 아니면 기간이 지났다는 조건부 명제만 부분 증명했다. 10년 사유를 아무도 주장하지 않은 것으로 충분한지는 사람이 정할 것이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -44,17 +45,17 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "그 소득세에 대한 부과제척기간은 5년으로 보아야 한다고 판단한 다음" -/
-  a1 : ¬ FraudEvasion w
+  /-- [원심 서울고등법원 2013-02-06 선고 2012누5727 · a28] 원문: "그 부과 제척기간은 2003. 6. 1.부터 진행한다"
+  상급심이 수긍함: [s16] "원심의 이러한 판단은 앞서 본 법리에 따른 것으로서 정당하고" -/
+  a2 : StartsOn w 20030601
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ d, 19950101 ≤ d → Period w d 5 := by
-  intro d hd
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FraudEvasion w → Expired w := by
+  intro hnf
   obtain ⟨t, ht, hle⟩ := hf.f5
-  refine .base hf.f3 (Or.inl hf.f2) ?_ hd ?_ ?_ ?_ ?_
-  · simp [IG, hf.f1]
-  · simp [Plain, hf.f7]
-  · exact fun h => h.elim ha.a1 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
+  refine ⟨20030601, 5, ha.a2, ?_, by rw [hf.f4]; decide⟩
+  refine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f7]) ?_ ?_ ?_
+  · exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
   · exact not_nonFiling_of_excused w ⟨hf.f1, Or.inl hf.f6⟩
   · exact Or.inl (by rw [hf.f4]; decide)
 
@@ -63,12 +64,14 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    filingDue := 20030531
     assessed := 20100104
     disposedOn := some 20100104
     wageOnlySettled := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl⟩, ⟨fun h => h.1⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl⟩,
+    ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)⟩⟩
 
 #assert_no_extra_axioms consistent
 

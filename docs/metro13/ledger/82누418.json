@@ -69,6 +69,131 @@
    "id": "s11",
    "text": "대법관 신정철(재판장) 김중서 강우영 이정우",
    "class": "procedure"
+  },
+  {
+   "id": "a1",
+   "text": "【원 고】 주식회사 부민상호신용금고(소송대리인 변호사 김진억외 1인)",
+   "class": "procedure"
+  },
+  {
+   "id": "a2",
+   "text": "【피 고】 서울특별시 종로구청장",
+   "class": "procedure"
+  },
+  {
+   "id": "a3",
+   "text": "【변론종결】  1982. 6. 29.",
+   "class": "procedure"
+  },
+  {
+   "id": "a4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "a5",
+   "text": "피고가 1981.9.10.자로 원고에 대하여 등록세 금2,692,800원과 이에 따른 방위세 금538,560원을 부과한 처분을 취소한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "a6",
+   "text": "소송비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "a7",
+   "text": "【청구취지】  주문과 같다.",
+   "class": "procedure"
+  },
+  {
+   "id": "a8",
+   "text": "【이 유】  1. 원고는 1978.4.14.",
+   "class": "fact"
+  },
+  {
+   "id": "a9",
+   "text": "지방세법 제138조",
+   "class": "fact"
+  },
+  {
+   "id": "a10",
+   "text": "소정의 대도시지역내 법인등기등의 중과세대상지역인 안양시 안양동 674의 208에 본점을 두고 상호신용금고법에 의하여 상호신용계업무·신용부금업무·할부상환방법에 의한 소액신용대출업무등을 사업목적으로 하여 설립된 법인인 사실, 원고가 1981.4.20. 서울민사지방법원으로부터 서울 종로구 부암동 95의 24 대397 평방미터와 위 지상 제1호 연와조와즙 평가건 주택 1동 건평 20평(이하, 이사건 부동산이라고 한다)을 대금 18,700,000원에 경락취득하고 그 소유권이전등기를 하면서 과세표준금액인 위 경락대금에 대한 기본세율 30/1000은 적용한 등록세 금561,000원과 이에 따른 방위세 금112,200원을 납부하였는바, 피고는 원고의 이사건 부동산의 취득은",
+   "class": "fact"
+  },
+  {
+   "id": "a11",
+   "text": "법인세법 제138조 1항 3호",
+   "class": "law"
+  },
+  {
+   "id": "a12",
+   "text": "소정의 대도시내에서의 법인설립후 5년이내에 취득한 부동산등기로 기본세율의 5배에 해당하는 중과세대상이라고 보아 1981.9.10.자로 원고에 대하여 주문기재와 같은 등록세와 이에따른 방위세를 추가고지한 사실은 당사자사이에 다툼이 없다.",
+   "class": "fact"
+  },
+  {
+   "id": "a13",
+   "text": "2.",
+   "class": "other"
+  },
+  {
+   "id": "a14",
+   "text": "지방세법 제138조 1항 3호동법시행령 제102조 2항",
+   "class": "law"
+  },
+  {
+   "id": "a15",
+   "text": "의 규정취지를 종합하면 이 등록세중과세대상이 되는 부동산등기는 법인이 그 업무수행을 위하여 필요적으로 소요되는 사무소 또는 공장창고 하치장 등 시설물로서 계속적이고 고정적으로 직접 그 업무에 사용되는 고정재산적 성질을 가지는 부동산 취득에 관한 등기를 말한다고 할 것인바(",
+   "class": "judgment"
+  },
+  {
+   "id": "a16",
+   "text": "대법원 1982.6.22. 선고 82누42 판결",
+   "class": "judgment"
+  },
+  {
+   "id": "a17",
+   "text": ",",
+   "class": "judgment"
+  },
+  {
+   "id": "a18",
+   "text": "대법원 1979.6.26. 선고 79누73 판결",
+   "class": "judgment"
+  },
+  {
+   "id": "a19",
+   "text": "각 참조). 돌이켜 이사건에 관하여 살피건대 각 성립에 다툼이 없는 갑3호증의 1(을2호증과 같다), 2, 갑5호증, 갑6호증의 1, 2 증인 윤신행의 증언에 의하여 진정성립이 인정되는 갑4호증의 각 기재와 변론의 전취지를 종합하면, 원고는 소외 강송자에게 금원을 대신하면서 소외 김신웅의 소유이던 이사건 부동산에 관하여 근저당권등기를 설정하였다가 위 소외인이 대여금을 변제하지 아니하자 그 담보권의 실행을 위하여 1981.1.5. 서울민사지방법원으로부터 경매개시 결정을 얻고 그 경매절차에서 원고가 최고가 금18,700,000원으로 이사건 부동산을 경락취득한 사실, 원고는 이사건 부동산에 관하여 1981.5.22. 서울민사지방법원 접수 제20941호로 소유권이전등기를 마친다음 동년 7.30. 소외 이근희에게 이사건 부동산을 대금 20,000,000원에 매도한 사실을 각 인정할 수 있고 아무런 반증이 없다.",
+   "class": "fact"
+  },
+  {
+   "id": "a20",
+   "text": "사실관계가 위와 같다면 원고의 이사건 부동산의 취득은 원고의 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 행하여진 것으로 원고의 업무에 직접 사용하기 위한 부동산취득에 관한 등기는 아니라고 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "a21",
+   "text": "3. 그렇다면 피고가 1981.9.10.자로 원고에 대하여 한 이사건 부과처분은 위법하다고 볼 수밖에 없으므로 이의 취소를 구하는 원고의 이사건 청구를 인용하기로 하고 소송비용의 부담에 관하여는",
+   "class": "judgment"
+  },
+  {
+   "id": "a22",
+   "text": "행정소송법 제14조민사소송법 제89조",
+   "class": "judgment"
+  },
+  {
+   "id": "a23",
+   "text": "를 적용하여 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "a24",
+   "text": "1982. 7. 13.",
+   "class": "procedure"
+  },
+  {
+   "id": "a25",
+   "text": "판사 김용준(재판장) 이순영 임창원",
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -116,6 +241,37 @@
      "quote": "1981.1.5. 서울민사지방법원으로 부터 경매개시결정을 얻어 원고가 이를 경락취득하여 같은해 5.22. 그 소유권이전등기를 마친",
      "prop": "w.regDate = some 19810522",
      "note": "'같은해'는 같은 구절의 1981년이다"
+    },
+    {
+     "name": "f7",
+     "src": "a8",
+     "quote": "원고는 1978.4.14.",
+     "prop": "w.eventKind = .establishment ∧ w.eventDate = some 19780414",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다."
+     },
+     "note": "안양에 본점을 두고 설립된 날이다(a8-a10)."
+    },
+    {
+     "name": "f8",
+     "src": "a10",
+     "quote": "대도시지역내 법인등기등의 중과세대상지역인 안양시",
+     "prop": "w.eventPlace = some .capital",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다."
+     }
+    },
+    {
+     "name": "f9",
+     "src": "a10",
+     "quote": "원고가 1981.4.20. 서울민사지방법원으로부터 서울 종로구 부암동 95의 24 대397 평방미터와 위 지상 제1호 연와조와즙 평가건 주택 1동 건평 20평(이하, 이사건 부동산이라고 한다)을 대금 18,700,000원에 경락취득하고",
+     "prop": "w.acqDate = some 19810420 ∧ w.propPlace = some .seoul",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다."
+     }
     }
    ],
    "assessments": [
@@ -137,16 +293,23 @@
    "doctrines_used": [
     "fixed_asset_use"
    ],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "판결문에 법인의 설립·지점 설치·전입이 무엇이고 언제였는지, 부동산 취득일이 언제인지 말하는 구절이 없다. 그래서 설립 등 이전 취득분의 범위(`BeforeScope`) 가운데 설립 등의 날짜로 버전이 정해지는 갈래(`OnB`)를 배제하지 못해 `¬ Scope w`, `¬ Heavy w`를 끌어낼 수 없다.",
+   "status": "proved",
    "note": "설립 등 이후 취득분의 범위(`AfterScope`)에 들지 않는다는 것만 부분 증명했다(등록세, 등기일 1981. 5. 22., 직접 업무 사용이 아니라는 판단).",
-   "partial": {
-    "goal": "¬ AfterScope w",
-    "proof": "have hreg : taxDate w = some 19810522 := by simp [taxDate, hf.f5, hf.f6]\nintro h\nrcases h with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, hu⟩ | ⟨_, _, _, hu⟩\n· rw [hf.f5] at ht\n  cases ht\n· obtain ⟨_, hd⟩ := hon\n  rcases hd with ⟨t, ht, hle⟩ | ⟨a, hq, _⟩\n  · rw [hreg] at ht\n    cases ht\n    exact absurd hle (by decide)\n  · rw [hf.f3] at hq\n    cases hq\n· exact ha.a1 hu\n· exact ha.a1 hu"
-   },
-   "model": "regDate := some 19810522\ncreditPurpose := True",
-   "same_case_doctrine": []
+   "model": "regDate := some 19810522\neventDate := some 19780414\neventPlace := some .capital\nacqDate := some 19810420\npropPlace := some .seoul\ncreditPurpose := True",
+   "same_case_doctrine": [],
+   "goal": "¬ Heavy w",
+   "proof": "have hna : ¬ AfterScope w := by\n  have hreg : taxDate w = some 19810522 := by simp [taxDate, hf.f5, hf.f6]\n  intro h\n  rcases h with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, hu⟩ | ⟨_, _, _, hu⟩\n  · rw [hf.f5] at ht\n    cases ht\n  · obtain ⟨_, hd⟩ := hon\n    rcases hd with ⟨t, ht, hle⟩ | ⟨a, hq, _⟩\n    · rw [hreg] at ht\n      cases ht\n      exact absurd hle (by decide)\n    · rw [hf.f3] at hq\n      cases hq\n  · exact ha.a1 hu\n  · exact ha.a1 hu\nrefine not_heavy_of_not_scope w hf.f4 (fun hs => hs.elim hna (fun hb => ?_))\nobtain ⟨⟨e, a, he, ha', hlt⟩, _⟩ := hb\nrw [hf.f7.2] at he\nrw [hf.f9.1] at ha'\ncases he\ncases ha'\nexact absurd hlt (by decide)"
+  }
+ ],
+ "lower_sources": [
+  {
+   "key": "a",
+   "level": "원심",
+   "case": "82구169",
+   "court": "서울고등법원",
+   "date": "1982-07-13",
+   "source": "세무/하급심/서울고등법원_1982-07-13_82구169.md",
+   "source_sha256": "ded32ebfe55b87d01913b5b67a7d9d0ccc492936287013d47bb02134d0f869e1"
   }
  ]
 }
