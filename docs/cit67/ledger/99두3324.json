@@ -255,19 +255,26 @@
      "src": "s11",
      "quote": "소외인에게 상여로 귀속된 것으로 의제",
      "prop": "w.disposed = some .bonus"
+    },
+    {
+     "name": "f5",
+     "src": "s18",
+     "quote": "1995년 귀속 각 갑종근로소득세 부분은 소득처분에 의한 것",
+     "prop": "w.fiscalYear = some 1995"
     }
    ],
    "assessments": [],
-   "goal": "Chargeable w",
+   "goal": "Chargeable w ∧ ¬ Voided w",
    "doctrines_used": [
     "manager_misappropriation"
    ],
    "status": "proved",
-   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩\n· simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]\n· simp [Insider, hf.f1, hf.f2]\n· simp [Received, hf.f3]",
-   "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .misappropriated\ndisposed := some .bonus",
+   "proof": "refine ⟨?_, fun ⟨_, y, hy, h⟩ => by rw [hf.f5, Option.some.injEq] at hy; omega⟩\nrefine Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩\n· simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]\n· simp [Insider, hf.f1, hf.f2]\n· simp [Received, hf.f3]",
+   "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .misappropriated\ndisposed := some .bonus\nfiscalYear := some 1995",
    "same_case_doctrine": [
     "manager_misappropriation"
-   ]
+   ],
+   "note": "다툰 위헌 항변(구 법 제32조 제5항 인정상여)을 목표에 넣었다. 1995년 귀속분은 1995. 1. 1. 전에 개시한 사업연도가 아니다(s18)."
   }
  ]
 }

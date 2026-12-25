@@ -138,6 +138,8 @@ structure World where
   waived : Prop := False
   /-- 대표자 간주 요건(지분 30% 이상 주주인 임원의 사실상 지배)을 갖추었다. -/
   stakeQualified : Prop := False
+  /-- 괄호 요건을 갖춘 다른 임원이 있어 등기 대표이사 대신 그가 대표자가 된다. -/
+  otherDeemedRep : Prop := False
   /-- 관리인이 공익적 수탁자의 지위에서 벗어났다. -/
   leftTrusteeRole : Prop := False
   /-- 현물출자에서 출자자에게 교환차익이 생겼다. -/
@@ -222,6 +224,11 @@ def InKindRetention (w : World) : Prop :=
 임원을 대표자로 '한다'는 문언이 등기 대표자를 배제하는지. `docs/cit67/rules_notes.md` 참조. -/
 def Representative (w : World) : Prop :=
   w.position = some .registeredRep ∨ (w.position = some .unregisteredManager ∧ w.stakeQualified)
+
+/-- 제106조 제1항 제1호 단서 괄호(구 제94조의2 제1항 제1호): 지분 요건을 갖춘 임원이 경영을 사실상 지배하면 그를 대표자로 한다.
+등기 대표이사가 이 때문에 대표자에서 빠진다는 항변이다. `Representative`에는 넣지 않고, 이를 다툰 쟁점은 `¬ ReplacedRep`을 목표에 담는다. -/
+def ReplacedRep (w : World) : Prop :=
+  w.position = some .registeredRep ∧ w.otherDeemedRep
 
 /-- [법리] 직무를 실제 수행하지 못했거나 직무집행이 정지된 사람은 대표자·임원으로 보지 않는다
 (nominal_representative). -/

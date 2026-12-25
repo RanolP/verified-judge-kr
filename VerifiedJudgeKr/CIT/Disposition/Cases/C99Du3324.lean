@@ -65,7 +65,7 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: manager_misappropriation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고들의 대주주이자 실질적인 경영자인 소외인" -/
   f1 : w.position = some .unregisteredManager
@@ -75,8 +75,11 @@ structure Findings (w : World) : Prop where
   f3 : w.gain = some .misappropriated
   /-- [s11] 원문: "소외인에게 상여로 귀속된 것으로 의제" -/
   f4 : w.disposed = some .bonus
+  /-- [s18] 원문: "1995년 귀속 각 갑종근로소득세 부분은 소득처분에 의한 것" -/
+  f5 : w.fiscalYear = some 1995
 
-theorem holding (w : World) (hf : Findings w) : Chargeable w := by
+theorem holding (w : World) (hf : Findings w) : Chargeable w ∧ ¬ Voided w := by
+  refine ⟨?_, fun ⟨_, y, hy, h⟩ => by rw [hf.f5, Option.some.injEq] at hy; omega⟩
   refine Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩
   · simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]
   · simp [Insider, hf.f1, hf.f2]
@@ -90,10 +93,11 @@ def model : World :=
     position := some .unregisteredManager
     performed := some true
     gain := some .misappropriated
-    disposed := some .bonus }
+    disposed := some .bonus
+    fiscalYear := some 1995 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

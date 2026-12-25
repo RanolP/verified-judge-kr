@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s11] 원문: "이 사건 횡령금이 사외유출되어 소외 1에게 귀속되었다고 본 결론에 있어서는 정당하고"
 
-**미증명** (rule_gap): 특별사정(소외 1의 의사를 회사 의사와 동일시할 수 있는지)에 관한 대법원의 판단 문장이 없고, "1인 주주"라는 원자 사실에서 동일시를 끌어내는 규칙도 없다. 동일시를 전제로 넣으면 판결에 없는 전제가 된다.
+**미증명** (rule_gap): 특별사정(소외 1의 의사를 회사 의사와 동일시할 수 있는지)에 관한 대법원의 판단 문장이 없고, "1인 주주"라는 원자 사실에서 동일시를 끌어내는 규칙도 없다. 동일시를 전제로 넣으면 판결에 없는 전제가 된다. 다툰 회수 전제를 뺀 사외유출은 부분 명제로도 두지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -35,8 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.gain = some .misappropriated
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Outflowed w ∧ Insider w := by
-  refine ⟨?_, ?_⟩ <;> simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]
+theorem partial_holding (w : World) (hf : Findings w) : Insider w := by
+  simp [Insider, hf.f1, hf.f2]
 
 #assert_no_extra_axioms partial_holding
 
