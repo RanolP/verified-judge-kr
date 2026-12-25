@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 제2차 납세의무를 진다
 [s10] 원문: "원고들에게 제2차 납세의무가 있다고 본 조치는 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: group_member, register_proof
+**미증명** (no_facts): 1993년 전 제2호에서 Majority w(과점주주 집단의 일원)는 조문 버전과 주주 지위를 빼면 결론 그 자체다. 판결문에 지분율과 특수관계가 없어 사실에서 끌어낼 수 없다. 버전, 주주 지위, 51% 기준만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,33 +34,26 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "주주로 등재된 것" -/
   f3 : w.role = .shareholder
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "주식이동상황명세표 등의 기재에 의하여 원고 2와 원고 3이 과점주주에 해당하고" -/
-  a1 : Majority w
   /-- [s10] 원문: "위 원고들이 실질주주가 아니고 차명에 의하여 주주로 등재된 것이라 할 수 없으며" -/
   a2 : ∀ h, h ∈ w.holders → h.rel = .self → ¬ w.nominal h
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Obligor39 w := by
-  exact .pre1993 (by simp [Pre1993, hf.f1]) ⟨Or.inl hf.f3, ha.a1⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Pre1993 w ∧ EligibleRole w ∧ Thr51 w := by
+  exact ⟨by simp [Pre1993, hf.f1], Or.inl hf.f3, by simp [Thr51, hf.f1]⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     lawBefore := some 4672
     decreeBefore := some 14473
-    role := .shareholder
-    holders := [{ rel := .self, bp := 5100 }] }
+    role := .shareholder }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · exact majority_of_self model { rel := .self, bp := 5100 } (by simp [model, World.base]) rfl rfl (Or.inl ⟨by simp [Thr51, model, World.base], by decide⟩)
-  · simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

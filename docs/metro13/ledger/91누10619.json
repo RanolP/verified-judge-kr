@@ -507,6 +507,11 @@
       "note": "처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다."
      },
      "note": "지점은 이 부동산을 소재지로 한 것이다(a9 지점 설립등기)."
+    },
+    {
+     "name": "f12",
+     "src": "whole",
+     "prop": "w.branchIsMovedHq = none"
     }
    ],
    "assessments": [
@@ -527,7 +532,7 @@
    "note": "이 판결에서 실제로 다투어진 처분은 가산세 부과처분이고 법원은 그것을 위법하다고 했다(자진신고납부의무 없음). 가산세는 규칙에 없다. 쟁점의 결론은 중과 등록세의 과세요건이 지점 설치 때 충족되어 납세의무가 성립했다는 판단(s11, s33)으로 보아 heavy로 적었다.",
    "partial": {
     "goal": "TriggerMet w ∧ PropOk w ∧ BranchOk w ∧ BeforeEvent w ∧ OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406",
-    "proof": "have hm : InMetro w .busan := ⟨(fun h => by have h2 := h.2; rw [hf.f2] at h2; cases h2),\n  Or.inr ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩\nrefine ⟨?_, ⟨.busan, hf.f11.1, hm, fun h => by have h3 := h.1; rw [hf.f3] at h3; cases h3⟩, ?_⟩\n· simp only [TriggerMet, hf.f3]\n  exact ⟨⟨.busan, hf.f11.2, hm⟩, ha.a1, Or.inl hf.f7⟩\nrefine ⟨⟨ha.a1, Or.inl hf.f7⟩, ⟨19900614, 19900308, hf.f6, hf.f4, by decide⟩, ⟨hf.f1, hf.f2⟩, ?_, ?_⟩\n· exact Or.inr ⟨⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩, 19900614, hf.f6, by decide⟩\n· exact Or.inl ⟨by simp [decreeHas, hf.f8], Or.inl ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩"
+    "proof": "have hm : InMetro w .busan := ⟨(fun h => by have h2 := h.2; rw [hf.f2] at h2; cases h2),\n  Or.inr ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩\nrefine ⟨?_, ⟨.busan, hf.f11.1, hm, fun h => by have h3 := h.1; rw [hf.f3] at h3; cases h3⟩, ?_⟩\n· simp only [TriggerMet, hf.f3]\n  exact ⟨⟨.busan, hf.f11.2, hm⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [hf.f12]⟩\nrefine ⟨⟨ha.a1, Or.inl hf.f7⟩, ⟨19900614, 19900308, hf.f6, hf.f4, by decide⟩, ⟨hf.f1, hf.f2⟩, ?_, ?_⟩\n· exact Or.inr ⟨⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩, 19900614, hf.f6, by decide⟩\n· exact Or.inl ⟨by simp [decreeHas, hf.f8], Or.inl ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩"
    },
    "model": "eventKind := .branch\nacqDate := some 19900308\nregDate := some 19900308\neventDate := some 19900614\nbranchRegistered := some true\nbranchSubstance := True\npropPlace := some .busan\neventPlace := some .busan",
    "same_case_doctrine": [

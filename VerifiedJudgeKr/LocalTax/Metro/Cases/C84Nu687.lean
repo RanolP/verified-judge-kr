@@ -23,7 +23,7 @@ namespace I1
 [s14] 원문: "지방세법상 중과세의 대상이 되는 것임이 명백하다 할 것이므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -49,6 +49,8 @@ structure Findings (w : World) : Prop where
   f11 : w.acqDate = some 19820218
   /-- [s11] 원문: "1982.5.1 남산세무서장으로부터 원고회사 서울사무소장 명의로 사업장 소재지를 이 사건 부동산 소재지로 표기하여 부동산임대업을 목적으로 한 사업자등록증을 교부받고" -/
   f12 : w.branchRegistered = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f13 : w.branchIsMovedHq = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -62,7 +64,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := 
   simp only [Heavy, hf.f4]
   refine ⟨?_, ?_, ?_⟩
   · simp only [TriggerMet, hf.f6]
-    exact ⟨⟨.seoul, hf.f8, by simp [InMetro]⟩, ha.a1, Or.inr (Or.inr (Or.inr ⟨19820225, ht, by decide⟩))⟩
+    exact ⟨⟨.seoul, hf.f8, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19820225, ht, by decide⟩))⟩, by simp [hf.f13]⟩
   · exact ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩
   · exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820225, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820225, ht, by decide⟩⟩, ⟨19780723, 19820218, hf.f7, hf.f11, by decide, by decide⟩, ha.a2⟩)))
 
@@ -82,7 +84,7 @@ def model : World :=
     ownUse := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

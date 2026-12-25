@@ -153,6 +153,11 @@
      "src": "s8",
      "quote": "대도시 내에 소재하는 인천 부평구 (주소 2 생략) 대 193.2㎡, (주소 3 생략) 대 357㎡ 등 이 사건 부동산",
      "prop": "w.propPlace = some .capital"
+    },
+    {
+     "name": "f11",
+     "src": "whole",
+     "prop": "w.branchIsMovedHq = none"
     }
    ],
    "assessments": [
@@ -176,7 +181,7 @@
    "unproved_reason": "구 시행령 제102조 제2항(1985. 8. 26.~)의 설치 이후 5년 이내 취득분은 규칙상 당해 지점과 관계되어 취득한 부동산등기여야 하는데(2003두7620의 법리, `w.related`), 이 판결문에는 이 사건 부동산이 그 지점과 관계되어 취득되었다는 판단 구절이 없다('주유소에 인접', '합병과는 무관하게'라는 사실뿐). 그래서 `Scope w`와 `Heavy w`를 끌어낼 수 없다. 지점 설치(`TriggerMet w`)와 부동산 소재지(`PropOk w`)만 부분 증명했고, 그것도 '지점이라 할 것'이라는 법원 판단(`BranchOk w`)을 전제로 받았다.",
    "partial": {
     "goal": "TriggerMet w ∧ PropOk w",
-    "proof": "have hin : InMetro w .capital :=\n  Or.inr ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19960307, by simp [taxDate, hf.f5, hf.f6], by decide⟩⟩\nrefine ⟨?_, ⟨.capital, hf.f10, hin, ?_⟩⟩\n· simp only [TriggerMet, hf.f7]\n  exact ⟨⟨.capital, hf.f9, hin⟩, ha.a1⟩\n· intro hd\n  have h := hd.1\n  rw [hf.f7] at h\n  cases h"
+    "proof": "have hin : InMetro w .capital :=\n  Or.inr ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19960307, by simp [taxDate, hf.f5, hf.f6], by decide⟩⟩\nrefine ⟨?_, ⟨.capital, hf.f10, hin, ?_⟩⟩\n· simp only [TriggerMet, hf.f7]\n  exact ⟨⟨.capital, hf.f9, hin⟩, ha.a1, by simp [hf.f11]⟩\n· intro hd\n  have h := hd.1\n  rw [hf.f7] at h\n  cases h"
    },
    "note": "법원은 종전 회사의 지점을 소속만 바꾸어 유지·존속한 것이라 해도 지점 설치에 해당하지 않는다고 할 수 없다고 했고, 89누466은 사안이 다르다고 했다(s11). 규칙의 `continuedExisting` 제외(89누466)를 이 사건에 적용하지 않은 것이므로 그 술어는 어느 쪽으로도 옮기지 않았다. 등기한 법인은 소외 4 회사(뒤에 원고에 흡수합병)다.",
    "model": "lawBefore := some 5615\ndecreeBefore := some 15982\nregDate := some 19960307\nacqDate := some 19960307\neventKind := .branch\neventDate := some 19941101\neventPlace := some .capital\npropPlace := some .capital\nbranchSubstance := True\nbranchRegistered := some true",

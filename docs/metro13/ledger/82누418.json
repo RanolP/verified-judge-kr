@@ -281,13 +281,6 @@
      "quote": "원고의 업무에 직접 사용하기 위한 부동산취득에 관한 등기로는 볼 수 없고",
      "prop": "¬ w.ownUse",
      "note": "원심의 판단이고 대법원이 s9에서 정당하다고 했다"
-    },
-    {
-     "name": "a2",
-     "src": "s8",
-     "quote": "원고의 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 행하여 진 것",
-     "prop": "w.creditPurpose",
-     "note": "원심의 판단이고 대법원이 s9에서 수긍했다. 채권 보전·행사 목적 제외 규정은 2001. 1. 1. 이후의 것이라 증명에는 쓰지 않았다"
     }
    ],
    "doctrines_used": [
@@ -295,7 +288,7 @@
    ],
    "status": "proved",
    "note": "설립 등 이후 취득분의 범위(`AfterScope`)에 들지 않는다는 것만 부분 증명했다(등록세, 등기일 1981. 5. 22., 직접 업무 사용이 아니라는 판단).",
-   "model": "regDate := some 19810522\neventDate := some 19780414\neventPlace := some .capital\nacqDate := some 19810420\npropPlace := some .seoul\ncreditPurpose := True",
+   "model": "regDate := some 19810522\neventDate := some 19780414\neventPlace := some .capital\nacqDate := some 19810420\npropPlace := some .seoul",
    "same_case_doctrine": [],
    "goal": "¬ Heavy w",
    "proof": "have hna : ¬ AfterScope w := by\n  have hreg : taxDate w = some 19810522 := by simp [taxDate, hf.f5, hf.f6]\n  intro h\n  rcases h with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, hu⟩ | ⟨_, _, _, hu⟩\n  · rw [hf.f5] at ht\n    cases ht\n  · obtain ⟨_, hd⟩ := hon\n    rcases hd with ⟨t, ht, hle⟩ | ⟨a, hq, _⟩\n    · rw [hreg] at ht\n      cases ht\n      exact absurd hle (by decide)\n    · rw [hf.f3] at hq\n      cases hq\n  · exact ha.a1 hu\n  · exact ha.a1 hu\nrefine not_heavy_of_not_scope w hf.f4 (fun hs => hs.elim hna (fun hb => ?_))\nobtain ⟨⟨e, a, he, ha', hlt⟩, _⟩ := hb\nrw [hf.f7.2] at he\nrw [hf.f9.1] at ha'\ncases he\ncases ha'\nexact absurd hlt (by decide)"

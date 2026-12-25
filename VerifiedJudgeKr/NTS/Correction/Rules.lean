@@ -93,6 +93,9 @@ structure World where
   suitTargetsOriginal : Option Bool  -- 당초 처분의 취소를 구한다
   appealedOriginal : Option Bool     -- 당초 처분(또는 앞선 경정)에 불복기간 안에 불복했는가
   filingDeadline : Option Date       -- 법정신고기한
+  residentAbroad : Option Bool       -- 납세자가 외국에 주소를 두었다
+  -- [평가] 불복기간을 원문으로 확인하지 못한 옛 처분에서 그 기간이 남아 있었다.
+  earlyAppealOpen : Prop
   returnFiled : Option Bool          -- 당초 세액의 과세표준과 세액을 납세의무자가 신고했다
   increaseWithinThreeYears : Option Bool  -- 증액경정이 법정신고기한부터 3년 안에 있었다
   increaseAmount : Option Nat        -- 증액경정이 더한 세액
@@ -172,6 +175,8 @@ def World.base : World where
   suitTargetsOriginal := none
   appealedOriginal := none
   filingDeadline := none
+  residentAbroad := none
+  earlyAppealOpen := False
   returnFiled := none
   increaseWithinThreeYears := none
   increaseAmount := none
@@ -369,10 +374,26 @@ inductive ClaimOpen (w : World) : Prop
   | withinThreeYears (i : Date) : w.increaseOn = some i → 20060713 ≤ i →
       w.originalForm = some .assessment → w.returnFiled = some true → w.increaseWithinThreeYears = some true → ClaimOpen w
 
-/-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). 90일은 1999. 1. 1.부터다(법률 제5579호, 종전 60일). -/
+/-- 90일 전의 60일을 원문으로 확인한 구간의 시작일. 국세는 1976. 1. 1. 판 국세기본법 제61조①부터,
+지방세는 1985. 1. 1. 시행(법률 제3757호) 구 지방세법 제58조①(뒤의 제73조①)부터 1998년까지의 판에서 확인했다
+(그 사이 모든 판을 읽지는 않았다). 그 전 지방세는 30일인 판이 있고 어디까지인지 확인하지 않았다. -/
+def appealVerifiedFrom : Option OriginalForm → Date
+  | some .localSelfPayment => 19850101
+  | _ => 19760101
+
+/-- 1998. 11. 2. 전 처분의 불복기간. 외국에 주소를 둔 납세자는 90일이다(같은 조 괄호). -/
+def oldAppealDays (w : World) : Nat := if w.residentAbroad = some true then 90 else 60
+
+/-- 당초 처분(또는 앞선 경정)의 불복기간이 남아 있다. 불복기간은 90일(국기법 제61조·제68조, 구 지방세법 제73조). 90일은 1999. 1. 1. 시행
+    때 종전 60일이 지나지 않은 처분, 곧 1998. 11. 2. 이후 처분부터다(법률 제5579호 부칙 제5조②, 지방세법 법률
+    제5615호 부칙②). 그 전은 60일이다. 기간을 확인하지 못한 시기(`appealVerifiedFrom` 전)는 평가 전제
+    `earlyAppealOpen`으로만 정해서, 남아 있다는 것도 지났다는 것도 규칙에서 나오지 않게 한다. -/
 def AppealOpen (w : World) : Prop :=
   (w.originalForm = some .assessment ∨ w.originalForm = some .localSelfPayment) ∧
-  ∃ o i, w.originalOn = some o ∧ w.increaseOn = some i ∧ 19990101 ≤ o ∧ dayNumber i ≤ dayNumber o + 90
+  ∃ o i, w.originalOn = some o ∧ w.increaseOn = some i ∧
+    ((19981102 ≤ o ∧ dayNumber i ≤ dayNumber o + 90) ∨
+      (appealVerifiedFrom w.originalForm ≤ o ∧ o < 19981102 ∧ dayNumber i ≤ dayNumber o + oldAppealDays w) ∨
+      (o < appealVerifiedFrom w.originalForm ∧ w.earlyAppealOpen))
 
 /-- [법리] 당초 세액은 불복기간과 경정청구기간이 모두 지나야 더 다툴 수 없다(2011두4855, 2012두12822).
     불복기간이 지난 처분의 경정청구(지방세)는 2004년 당시 지방세법에 없다(수정신고만 있었다). -/
@@ -387,12 +408,21 @@ inductive OriginalClosed (w : World) : Prop
       w.increaseOn = some i → claimDeadline f < i → OriginalClosed w
   /-- 지방세 신고납부: 불복기간만 본다. -/
   | localPaid (o i : Date) : w.originalForm = some .localSelfPayment → w.appealedOriginal = some false →
-      w.originalOn = some o → w.increaseOn = some i → dayNumber o + 90 < dayNumber i → OriginalClosed w
+      w.originalOn = some o → w.increaseOn = some i → 19981102 ≤ o ∧ dayNumber o + 90 < dayNumber i → OriginalClosed w
+  /-- 1998. 11. 2. 전의 지방세 신고납부. -/
+  | localPaidBefore1999 (o i : Date) : w.originalForm = some .localSelfPayment → w.appealedOriginal = some false →
+      w.originalOn = some o → w.increaseOn = some i →
+      19850101 ≤ o ∧ o < 19981102 ∧ dayNumber o + oldAppealDays w < dayNumber i → OriginalClosed w
   /-- 앞선 부과처분분: 불복기간이 지났고, 법정신고기한부터 3년도 지났다. 결정·경정분의 경정청구기간은 당시
       불복기간과 같다(제45조의2 제1항, 2007. 12. 31. 법률 제8830호). 2015년부터는 청구기간이 5년일 수 있어
       "3년이 지남"은 2014년까지의 증액에만 쓴다(법률 제12848호 부칙 제7조). -/
   | assessed (o i : Date) : w.originalForm = some .assessment → w.appealedOriginal = some false →
-      w.originalOn = some o → w.increaseOn = some i → dayNumber o + 90 < dayNumber i →
+      w.originalOn = some o → w.increaseOn = some i → 19981102 ≤ o ∧ dayNumber o + 90 < dayNumber i →
+      w.increaseWithinThreeYears = some false → i < 20150101 → OriginalClosed w
+  /-- 1998. 11. 2. 전의 앞선 부과처분분. -/
+  | assessedBefore1999 (o i : Date) : w.originalForm = some .assessment → w.appealedOriginal = some false →
+      w.originalOn = some o → w.increaseOn = some i →
+      19760101 ≤ o ∧ o < 19981102 ∧ dayNumber o + oldAppealDays w < dayNumber i →
       w.increaseWithinThreeYears = some false → i < 20150101 → OriginalClosed w
 
 /-- 닫힌 당초 세액은 취소를 구할 수 없고, 증액분도 모두 감액되어 취소를 구할 것이 남지 않는다. -/

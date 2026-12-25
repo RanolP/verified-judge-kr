@@ -160,7 +160,7 @@
    "proof": "obtain ⟨e, hu, hk, ho, hd⟩ := hf.f6\nrefine not_lawful_market_of_not_market hf.f5 hu (not_market_old_of_unstable ?_ ?_)\n· simp [OldLaw, hf.f1]\n· intro h\n  cases h with\n  | inl h =>\n    have h2 := h.2\n    rw [hd] at h2\n    have h3 : 19881219 = w.baseDate := Option.some.inj h2\n    have h4 : w.baseDate < 19881219 := hf.f3\n    rw [← h3] at h4\n    exact absurd h4 (by decide)\n  | inr h => exact ha.a1 e hu hd h",
    "model": "act := some .old\ncause := .gift\nbaseDate := 19880730\nasset := .land\nmethod := .market\nused := [{ kind := .appraisal, amount := 0, date := none, own := true, asOf := some 19881219 }]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, by decide, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ h\nexact h",
-   "note": "원심판결은 다른 이유(쟁점 2)로 파기되었으나, 1988. 12. 19. 자 감정가격을 시가로 본 처분이 위법하다는 원심 판단은 대법원이 s9에서 수긍했다. 모델의 평가기준일(1988. 7. 30.)과 가액 0은 가정을 만족하는 임의의 값이고 판결문의 값이 아니다.",
+   "note": "원심판결은 다른 이유(쟁점 2)로 파기되었으나, 1988. 12. 19. 자 감정가격을 시가로 본 처분이 위법하다는 원심 판단은 대법원이 s9에서 수긍했다. 다만 대법원은 소급감정가액(을 제9호증)으로 정당한 세액을 심리하지 않고 처분 전부를 취소한 것이 잘못이라고 파기했으므로(s10~s13), 처분 전체의 위법은 확정되지 않았다. 모델의 평가기준일(1988. 7. 30.)과 가액 0은 가정을 만족하는 임의의 값이고 판결문의 값이 아니다.",
    "same_case_doctrine": []
   },
   {

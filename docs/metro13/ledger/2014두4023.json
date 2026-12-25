@@ -220,7 +220,7 @@
    ],
    "status": "proved",
    "note": "대금 지급일(2011. 8. 17.)을 취득일이라고 적은 문장은 없어 acqDate로 옮기지 않았다.",
-   "proof": "apply not_heavy_of_not_trigger w hf.f3\nsimp only [TriggerMet, hf.f5]\nexact fun h => ha.a1 h.2",
+   "proof": "apply not_heavy_of_not_trigger w hf.f3\nsimp only [TriggerMet, hf.f5]\nexact fun h => ha.a1 h.2.1",
    "model": "lawBefore := some 11690\ndecreeBefore := some 24425\ntax := .acquisition\neventKind := .branch\npropPlace := some .capital",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1⟩⟩",
    "same_case_doctrine": [

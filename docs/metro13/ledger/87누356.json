@@ -153,6 +153,12 @@
      "name": "f9",
      "src": "whole",
      "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.branchIsMovedHq = none",
+     "note": "본점은 포천으로 나갔고 남은 서울사무소를 지점·분사무소로 본 사건이다. 지점이 옮겨 온 본점이라는 말은 없다."
     }
    ],
    "assessments": [
@@ -168,7 +174,7 @@
    "doctrines_used": [],
    "status": "proved",
    "note": "등기일(1984. 3. 7.)이 대통령령 제11399호 시행일(1984. 4. 6.) 전이라 사업자등록 요건 없이 BranchOk가 나와 지점 설치(TriggerMet)가 증명된다. 검토에서 고침: 범위 요건의 '그 사업에 사용하기 위하여 취득'(ownUse)은 평가적 술어인데 판결문에 그 판단을 말하는 구절이 없다(취득 후 서울사무소를 옮겨 사업장으로 삼았다는 원심 확정사실뿐이다). 그 사실 구절을 판단 전제로 받던 a2를 지우고 목표를 Heavy w에서 TriggerMet w로 낮췄다. 5년 이내 취득(1979. 3. 12.~1984. 3. 7.)은 f4·f7의 날짜로 계산되지만 ownUse가 없어 Scope w는 끌어내지 않았다.",
-   "proof": "have ht : taxDate w = some 19840307 := by simp [taxDate, hf.f2, hf.f8]\nsimp only [TriggerMet, hf.f3]\nexact ⟨⟨.seoul, hf.f5, by simp [InMetro]⟩, ha.a1, Or.inr (Or.inr (Or.inr ⟨19840307, ht, by decide⟩))⟩",
+   "proof": "have ht : taxDate w = some 19840307 := by simp [taxDate, hf.f2, hf.f8]\nsimp only [TriggerMet, hf.f3]\nexact ⟨⟨.seoul, hf.f5, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19840307, ht, by decide⟩))⟩, by simp [hf.f10]⟩",
    "model": "eventKind := .branch\neventDate := some 19790312\neventPlace := some .seoul\npropPlace := some .seoul\nacqDate := some 19840307\nregDate := some 19840307\nbranchSubstance := True",
    "same_case_doctrine": []
   }

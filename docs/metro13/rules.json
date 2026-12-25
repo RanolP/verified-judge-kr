@@ -37,7 +37,8 @@
  "whole_text_fields": [
   "lawBefore",
   "decreeBefore",
-  "decreeAsOf"
+  "decreeAsOf",
+    "branchIsMovedHq"
  ],
  "evaluative": [
   "ownUse",
@@ -102,6 +103,7 @@
   "Excepted"
  ],
  "doctrines": {
+  "moved_hq_not_branch": {"text": "지점·분사무소는 본점 이외에 따로 설치한 사업소다. 같은 대도시에 본점을 둔 법인이 지점설치등기를 했어도 종전 본점을 폐쇄하고 본점의 인적·물적 설비를 그곳으로 옮긴 것이면 지점 설치에 따른 등기가 아니다", "sources": ["84누687", "89누7207", "98두11786"]},
   "housing_welfare": {
    "text": "주택건설사업의 '주택건설용 부동산'에는 주택과 주택단지 필수 복리시설이 들고, 그 밖의 복리시설은 사업승인을 받아 설치했어도 들지 않는다(구 시행령 제101조 제1항 제5호, 1994. 12. 23. 개정 전)",
    "sources": [
