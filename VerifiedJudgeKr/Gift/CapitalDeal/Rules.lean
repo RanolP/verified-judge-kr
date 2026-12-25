@@ -334,6 +334,11 @@ def DeemedDecreeOk (w : World) : Prop :=
 def ValueIncreaseOk (w : World) : Prop :=
   w.basis = some .valueIncrease → w.valueIncreaseCause ∧ w.valueIncreaseOtherReqs
 
+/-- 구 법 제41조(특정법인)를 근거로 한 과세는 2015. 12. 31.까지의 증여분에만 설 수 있다.
+법률 제13557호(2016. 1. 1. 시행)가 제41조를 삭제했고, 부칙 제10조는 시행 전 거래만 종전 규정에 따른다. -/
+def SpecificPeriodOk (w : World) : Prop :=
+  w.basis = some .specificCorp → ∀ d, w.giftDate = some d → d < 20160101
+
 /-- 그 규정을 근거로 한 과세가 적법하다. -/
 structure Lawful (w : World) : Prop where
   calcOk : CalcOk w
@@ -353,5 +358,6 @@ structure Lawful (w : World) : Prop where
   mergerThreshold : MergerThresholdOk w
   serviceValuation : ServiceValuationOk w
   valueIncrease : ValueIncreaseOk w
+  specificPeriod : SpecificPeriodOk w
 
 end VJK.Gift.CapitalDeal
