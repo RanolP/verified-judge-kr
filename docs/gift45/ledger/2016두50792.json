@@ -362,14 +362,21 @@
      "quote": "코리막스 주식을 명의신탁받아 명의개서를 마친 원고와 같은 경우",
      "prop": "w.ownerDiffers",
      "note": "원심 판단이고 s39에서 대법원이 수긍했다. s22의 명의신탁 약정 인정(s24 수긍)도 같은 뜻이다."
+    },
+    {
+     "name": "a2",
+     "src": "s28",
+     "quote": "조세회피와 상관없는 뚜렷한 목적이 있었다거나 그 명의신탁 당시나 장래에 회피할 조세가 없었다는 점에 관하여 증명이 부족하다",
+     "prop": "w.avoidance",
+     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md). 수긍: s29."
     }
    ],
-   "goal": "Deemed w",
+   "goal": "Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := hf.f5\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f3]\n· simp [Recorded, hf.f4]",
-   "model": "lawBefore := some 7010\nregDate := some 20031231\nasset := .share\nrecord := .shareRegister\nownerDiffers := True\nconsent := some true",
-   "note": "이 판결의 명의개서는 다섯 차례(1998, 2000, 2001, 2003, 2004년)다. World는 한 번의 등기등만 담으므로, 적용 법률과 명의개서일이 사실 문장에 함께 적힌 2003. 12. 31. 명의개서분(118,000주)을 대표로 옮겼다. 조세회피 목적은 쟁점 3에서 따로 다룬다. Deemed는 본문 요건만 뜻한다.",
+   "proof": "refine ⟨?_, ?_, ?_⟩\n· have _ := hf.f2\n  have _ := hf.f5\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f3]\n  · simp [Recorded, hf.f4]\n· simp [Unilateral, hf.f5]\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · simp [Lacks, hf.f1] at h",
+   "model": "lawBefore := some 7010\nregDate := some 20031231\nasset := .share\nrecord := .shareRegister\nownerDiffers := True\nconsent := some true\navoidance := True",
+   "note": "이 판결의 명의개서는 다섯 차례(1998, 2000, 2001, 2003, 2004년)다. World는 한 번의 등기등만 담으므로, 적용 법률과 명의개서일이 사실 문장에 함께 적힌 2003. 12. 31. 명의개서분(118,000주)을 대표로 옮겼다. 조세회피 목적은 쟁점 3에서 따로 다룬다. Deemed는 본문 요건만 뜻한다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "same_case_doctrine": []
   },
   {
@@ -422,7 +429,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 조세회피 목적이 없었다는 점의 증명이 부족하다는 원심을 수긍했을 뿐(s28, s29) 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없다. 추정과 증명책임(제41조의2 제2항, 제45조의2 제2항)은 Rules.lean에 명제로 옮겨져 있지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. 본문 요건과 단서가 있는 버전이라는 점만 부분 증명했다.",
+   "unproved_reason": "법원은 조세회피 목적이 없었다는 점의 증명이 부족하다는 원심을 수긍했을 뿐(s28, s29) 목적이 있었다고 적극적으로 판단한 구절이 없어 w.avoidance를 전제로 받을 수 없다. 추정과 증명책임(제41조의2 제2항, 제45조의2 제2항)은 Rules.lean에 명제로 옮겨져 있지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. 본문 요건과 단서가 있는 버전이라는 점만 부분 증명했다. (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)",
    "partial": {
     "goal": "Deemed w ∧ Has w 4283 19910101",
     "proof": "have _ := hf.f2\nrefine ⟨?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f3]\n  · simp [Recorded, hf.f4]\n· simp [Has, hf.f1]"

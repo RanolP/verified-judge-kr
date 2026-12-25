@@ -27,8 +27,8 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(2009. 12. 31. 법률 제9897호로 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 9897
-  /-- [s17] 원문: "구 소득세법 시행령(2010. 2. 18. 대통령령 제22034호로 개정되기 전의 것) 제162조 제1항 제4호" -/
-  f2 : w.decreeBefore = some 22034
+  /-- [m1] 원문: "구 소득세법 시행령(2007. 2. 28. 대통령령 제19890호로 개정되기 전의 것) 제154조 제1항, 제162조" -/
+  f2 : w.decreeBefore = some 19890
   /-- [s16] 원문: "이 사건 재건축아파트에 대한 소유권을 사실상 취득하였고" -/
   f3 : w.acquisition = true
   /-- [s11] 원문: "2004. 10. 28. 재건축조합과 이 사건 재건축아파트에 관하여 분양대금을 95,448,000원으로 한 분양계약을 체결" -/
@@ -45,7 +45,7 @@ theorem holding (w : World) (hf : Findings w) : At w .payment := by
 def model : World :=
   { World.base with
     lawBefore := some 9897
-    decreeBefore := some 22034
+    decreeBefore := some 19890
     acquisition := true
     contract := some 20041028
     paid := some 20061115 }

@@ -1,0 +1,157 @@
+{
+ "area": "ltx106",
+ "title": "토지 과세대상 구분(종합합산·별도합산·분리과세)",
+ "lean_ns": "VJK.LocalTax.PropertyClass",
+ "lean_dir": "VerifiedJudgeKr/LocalTax/PropertyClass",
+ "rules_module": "VerifiedJudgeKr.LocalTax.PropertyClass.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "SepHouseExcess w",
+   "¬ SepForest w",
+   "¬ SepFarm w",
+   "¬ AggBuilding w",
+   "¬ SepFactory w",
+   "¬ SepDevSite w",
+   "¬ SepHousing w",
+   "¬ SepKlcSupply w",
+   "¬ SepSchoolOwned w",
+   "¬ SepPower w",
+   "¬ SepIndustrialWindow w",
+   "¬ PermittedConstruction w"
+  ],
+  "unlawful": [
+   "DirectUse w",
+   "WithinMultiplier w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ SepForest w",
+  "¬ SepFarm w",
+  "¬ AggBuilding w",
+  "¬ SepFactory w",
+  "¬ SepDevSite w",
+  "¬ SepHousing w",
+  "¬ SepKlcSupply w",
+  "¬ SepSchoolOwned w",
+  "¬ SepPower w",
+  "¬ SepIndustrialWindow w",
+  "¬ PermittedConstruction w",
+  "DirectUse w",
+  "WithinMultiplier w"
+ ],
+ "conclusion_ko": {
+  "lawful": "과세관청이 적용한 구분이 적법하다(파기환송은 그 방향)",
+  "unlawful": "과세관청이 적용한 구분이 위법하다(파기환송은 그 방향)",
+  "undetermined": "결론을 내지 않았다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "completed",
+  "haltJustified",
+  "indispensable",
+  "saleAfterLease",
+  "farmOwnerOk",
+  "factoryAreaOk"
+ ],
+ "rule_predicates": [
+  "ForestOwnedInTime",
+  "SepForest",
+  "SepFarm",
+  "ratioThreshold",
+  "BelowRatio",
+  "HaltExcluded",
+  "AggBuilding",
+  "WithinMultiplier",
+  "PermittedConstruction",
+  "SepFactory",
+  "SepHouseExcess",
+  "DirectUse",
+  "PowerAcqOk",
+  "SepPower",
+  "SepDevSite",
+  "SepKlcSupply",
+  "SepHousing",
+  "SepIndustrialWindow",
+  "SepSchoolOwned",
+  "ResidentialExcluded",
+  "HousingPlanExempt"
+ ],
+ "doctrines": {
+  "farm_actual": {
+   "text": "분리과세 농지는 지목과 관계없이 사실상 경작에 이용되는 토지여야 한다",
+   "sources": [
+    "98두3464",
+    "2000두9847"
+   ]
+  },
+  "basement_floor": {
+   "text": "바닥면적은 지하층을 포함한 각 층 가운데 가장 넓은 것이다",
+   "sources": [
+    "2012두7073"
+   ]
+  },
+  "repair_not_factory": {
+   "text": "자동차정비사업에만 쓰는 건축물의 부속토지는 공장용지 분리과세대상이 아니다",
+   "sources": [
+    "2009두9390"
+   ]
+  },
+  "attached_by_enclosure": {
+   "text": "1구의 주택에 부속된 토지는 담장·울타리로 경계가 지워진 토지다",
+   "sources": [
+    "91누10985"
+   ]
+  },
+  "direct_use": {
+   "text": "직접 사용에는 시설이 들어선 토지와 필수불가결한 토지가 들고 그 밖은 들지 않는다",
+   "sources": [
+    "2009두5008"
+   ]
+  },
+  "electricity_act_only": {
+   "text": "전원개발 토지 분리과세는 원칙적으로 전기사업법의 규율을 받는 전기사업에 제공되는 토지로 제한된다",
+   "sources": [
+    "2021두40027"
+   ]
+  },
+  "dev_act_only": {
+   "text": "도시개발사업 토지 분리과세는 원칙적으로 도시개발법의 사업으로 제한되고 종전 도시계획법의 시가지조성사업은 들지 않는다",
+   "sources": [
+    "2011두19963"
+   ]
+  },
+  "lease_not_supply": {
+   "text": "공급에는 소유권 처분이 따르지 않는 임대가 들지 않는다",
+   "sources": [
+    "2013두10687"
+   ]
+  },
+  "plan_subject": {
+   "text": "주택법상 사업계획승인 대상이 아닌 토지는 주택건설용 분리과세대상이 아니고 사업시행인가로 의제되지도 않는다",
+   "sources": [
+    "2011두5551"
+   ]
+  },
+  "supply_by_sale": {
+   "text": "분양의 경우 토지 공급 완료일은 매수자의 취득일이다",
+   "sources": [
+    "2026두30417"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/지방세법/시행령/제194조의14/index.tsv",
+  "data/statutes/지방세법/시행령/제194조의15/index.tsv",
+  "data/statutes/지방세법/시행령/제131조의2/index.tsv",
+  "data/statutes/지방세법/시행령/제132조/index.tsv",
+  "data/statutes/지방세법/시행령/제101조/index.tsv",
+  "data/statutes/지방세법/시행령/제102조/index.tsv",
+  "data/statutes/지방세법/시행령/제103조/index.tsv",
+  "data/statutes/지방세법/법률/제234조의15/index.tsv",
+  "data/statutes/지방세법/법률/제182조/index.tsv",
+  "data/statutes/지방세법/법률/제106조/index.tsv"
+ ]
+}

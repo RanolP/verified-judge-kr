@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 경정청구가 적법하지 않다(쟁점이 된 요건을 갖추지 못했다)
 [s25] 원문: "원고 다우코닝코리아의 경정청구를 후발적 경정청구로서 적법하다고 볼 수 없다는 취지로 판단하였다"
+
+**미증명** (vocab_gap): 유일한 판단 전제(¬ Ground w, "후발적 경정청구 사유가 없으므로")가 이 쟁점의 결론이다. 청구인이 사유로 든 원천징수 법인세 납부고지가 제2항 제2호의 "귀속을 제3자에게로 변경시키는 결정 또는 경정"인지를 가를 원시 사실이 World에 없어, 사실에서는 사유 부존재를 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,27 +32,14 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "이 사건 증권거래세의 환급을 구하는 취지의 경정청구" -/
   f2 : w.levy = .other
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "구 국세기본법(2015. 12. 15. 법률 제13552호로 개정되기 전의 것) 제45조의2 제2항 제2호가 정한 ‘소득이나 그 밖의 과세물건의 귀속을 제3자에게로 변경시키는 결정 또는 경정이 있을 때’ 등의 후발적 경정청구 사유가 없으므로" -/
-  a1 : ¬ Ground w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ SubsequentOk w := by
-  have _ := hf.f1
-  exact not_subsequent_of_not_ground w ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     claimDate := some 20130910
     levy := .other }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩
-  intro h
-  exact h.1
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

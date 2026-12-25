@@ -97,27 +97,21 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "원고들은 형식상 소외 동양정밀주식회사의 주주로 등재되어 있지만",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+     "quote": "1982.7.14(이 사건 납세의무 성립일로부터 약 3개월전), 위 회사에 관한 원고들의 주식 전부와 그 경영권 그리고 원고들이 역시 과점주주로 되어 있는 소외 한륭물산주식회사의 주식전부 및 그 경영권 일체를 대금 83,773,050원에 양도한 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel ≠ .self",
+     "note": "holders는 주된 납세의무 성립일 현재의 보유다. 성립일 약 3개월 전에 원고들의 주식 전부를 양도했다는 인정(원심, s10에서 수긍)을 옮겼다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "원고들은 형식상 소외 동양정밀주식회사의 주주로 등재되어 있지만",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
-    }
-   ],
+   "assessments": [],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
     "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "note": "원심(s9)이 인정한 사실과 \"원고들은 … 과점주주가 아니므로 … 처분을 위법하다\"는 판단을 대법원이 s10에서 \"원심의 위 사실인정과 판단은 정당하고\"라고 수긍했다. 원심은 원고들이 주주로 등재되어 있기는 하나 형식상이라고 인정했고 그 까닭으로 (1) 원고 1 외의 원고들은 원고 1의 사촌·아들로서 처음부터 경영에 관여한 바 없고 (2) 원고 1은 1980.10.23경 경영에서 물러났으며 (3) 1982.7.14(납세의무 성립일 약 3개월 전) 원고들의 주식 전부와 경영권을 양도했다는 사실을 들었다. 등재는 인정사실(registered), \"형식상\"은 평가(nominal)로 받았다. 주의: nominal의 설명은 명의 도용·차명을 예로 들지만 이 사건의 \"형식상\"은 성립일 전에 주식 전부를 양도해 명의만 남은 경우다. 성립일 전 양도일(1982.7.14)과 경영에서 물러난 날, 친족관계(사촌·아들)는 성립일 현재 보유가 아니거나 World에 필드가 없어 옮기지 못했다(holders는 성립일 현재 기준). 주된 납세의무 성립일 자체는 판결문에 날짜로 적혀 있지 않다. 조문 버전과 지분율은 판결문에 없으나 증명은 버전과 무관하다. 모델의 bp := 0은 임의의 값이다.",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => absurd hs (hf.f2 x hx)))",
+   "model": "role := .shareholder",
+   "note": "원문 통독(2026-12-25): 전에는 \"형식상 … 등재\"를 원고들 모두에 대한 ¬지분(nominal) 판단으로 받았다. 그러나 s9는 원고 1이 대주주 겸 대표이사였다고 하므로 원고 1을 명의만의 주주라고 할 수 없다. 판결의 근거 가운데 성립일 전 주식 전부 양도로 옮겨 87누215와 같게 증명했다. 모든 원고에 공통인 사실이다.",
    "same_case_doctrine": []
   }
  ]

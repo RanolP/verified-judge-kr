@@ -1,0 +1,129 @@
+{
+ "area": "gift48",
+ "title": "공익법인 출연재산의 과세가액 불산입과 사후관리 (구 상속세법 제8조의2, 상속세 및 증여세법 제16조·제48조)",
+ "lean_ns": "VJK.Gift.PublicInterest",
+ "lean_dir": "VerifiedJudgeKr/Gift/PublicInterest",
+ "rules_module": "VerifiedJudgeKr.Gift.PublicInterest.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "¬ OldDecedentRoute w",
+   "¬ (TimelyRoute w ∨ TrustRoute w)",
+   "RevokedBreach w",
+   "KnownObstacleBreach w",
+   "OverFivePercent w"
+  ],
+  "unlawful": [
+   "OldDecedentRoute w",
+   "¬ IncomeShortfall w",
+   "¬ SaleDutyApplies w",
+   "NotInEstate w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ OldDecedentRoute w",
+  "¬ (TimelyRoute w ∨ TrustRoute w)",
+  "RevokedBreach w",
+  "KnownObstacleBreach w",
+  "OverFivePercent w",
+  "OldDecedentRoute w",
+  "¬ IncomeShortfall w",
+  "¬ SaleDutyApplies w",
+  "NotInEstate w"
+ ],
+ "conclusion_ko": {
+  "lawful": "그 과세(또는 다툼 있는 요건)는 적법하다",
+  "unlawful": "그 과세(또는 다툼 있는 부분)는 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "specialCircumstance",
+  "knewObstacle",
+  "obstacleResolvable"
+ ],
+ "rule_predicates": [
+  "OldLaw",
+  "ListedBusiness",
+  "OldDecedentRoute",
+  "OldHeirRoute",
+  "filingDeadline",
+  "TimelyRoute",
+  "TrustRoute",
+  "NotInEstate",
+  "RevokedBreach",
+  "KnownObstacleBreach",
+  "LongTermExempt",
+  "incomeStandardPct",
+  "IncomeShortfall",
+  "SaleDutyApplies",
+  "OverFivePercent"
+ ],
+ "doctrines": {
+  "actual_performance": {
+   "text": "출연은 약정만으로는 부족하고 현실적인 이행까지 있어야 하며, 피상속인의 생전 약정을 상속인이 이행한 것도 출연이다",
+   "sources": [
+    "90누1062",
+    "2000두4156"
+   ]
+  },
+  "school_no_director_bar": {
+   "text": "교육기관 운영 사업에 출연한 상속인에게는 이사 취임 금지 요건을 보지 않는다",
+   "sources": [
+    "96누2644"
+   ]
+  },
+  "unawareness_no_excuse": {
+   "text": "상속재산의 존재를 몰랐다는 것은 출연기한의 부득이한 사유가 아니다",
+   "sources": [
+    "2012두22706"
+   ]
+  },
+  "will_property": {
+   "text": "유언으로 설립한 재단법인의 출연재산은 평가액 표시와 관계없이 사망 시부터 법인에 속하고 상속재산이 아니다",
+   "sources": [
+    "83누578"
+   ]
+  },
+  "revoked_confirms": {
+   "text": "설립허가 취소로 사용 불능이 확정되면 특별한 사정이 없는 한 과세할 수 있다",
+   "sources": [
+    "2011두12580"
+   ]
+  },
+  "known_obstacle": {
+   "text": "출연받을 때 알았거나 알 수 있었던 법령상 장애와 동일한 사유로 3년 이내에 사용하지 못한 것은 특별한 사정이 없는 한 부득이한 사유가 아니다",
+   "sources": [
+    "2011두25807"
+   ]
+  },
+  "recognition_suffices": {
+   "text": "주무부장관이 인정하면 세무서장 보고가 없어도 과세대상에서 제외된다",
+   "sources": [
+    "96누3494"
+   ]
+  },
+  "contributed_income_only": {
+   "text": "운용소득 사용기준의 소득은 출연재산으로 생긴 것만이다",
+   "sources": [
+    "2007두26711"
+   ]
+  },
+  "donated_property_only": {
+   "text": "매각대금 사용의무의 '출연받은 재산'은 증여받은 당해 재산만이다",
+   "sources": [
+    "2021두54293"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/상속세및증여세법/법률/제16조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제48조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제67조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제12조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제13조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제38조/index.tsv"
+ ]
+}

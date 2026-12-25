@@ -43,8 +43,10 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "중복하여 전심절차를 거칠 필요가 없는 경우에도 해당하지 않는다 할 것이다" -/
   a2 : ¬ Excused w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
-  exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 ha.a1 hf.f3)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ Excused w := by
+  refine ⟨?_, ?_⟩
+  · exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 ha.a1 hf.f3)
+  · exact ha.a2
 
 #assert_no_extra_axioms holding
 

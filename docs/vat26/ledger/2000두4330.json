@@ -18,52 +18,52 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고 1 외 63명 (소송대리인 법무법인 율촌 담당변호사 소순무 외 3인)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 금천세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2000. 5. 10. 선고 99누12931 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고들의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】원심은 판시와 같은 사실을 인정한 다음, 원고들이 운영하고 있는 고시원들은 이용자들로부터 일정기간의 대실료를 받아 책상 등의 기본적인 가구가 비치된 방을 제공하여 숙박하도록 하고 이에 부수하여 식사의 편의도 제공하는 경우가 있는 점 등에 비추어 볼 때, 원고들의 고시원 영업은 전체로서 숙박업에 해당할 뿐 부가가치세법 제12조 제1항 제15호에서 부가가치세 면제대상으로 규정하고 있는 도서관 입장 용역에 해당하지 아니한다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "관련 법령 및 기록에 비추어 살펴보면, 원심의 위와 같은 인정 및 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 부가가치세 면제용역에 대한 사실오인 내지 이유불비, 부수용역 및 겸영사업에 대한 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그러므로 상고를 모두 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "대법관 유지담(재판장) 조무제 강신욱 손지열(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -71,8 +71,27 @@
    "id": "2000두4330-1",
    "set": "calibration",
    "old_expect": "taxable",
-   "old_facts": "date := 20020517, category := some .culture, inScope := some false",
-   "old_note": "대실료를 받고 책상 등 가구가 비치된 방을 제공하여 숙박하게 하고 부수하여 식사 편의도 제공하는 고시원 영업은 전체로서 숙박업이고 도서관 입장 용역이 아니라는 원심 판단을 지지했다."
+   "old_note": "대실료를 받고 책상 등 가구가 비치된 방을 제공하여 숙박하게 하고 부수하여 식사 편의도 제공하는 고시원 영업은 전체로서 숙박업이고 도서관 입장 용역이 아니라는 원심 판단을 지지했다.",
+   "court_conclusion": "taxable",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심의 위와 같은 인정 및 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "prop": "w.activity = .roomRental",
+     "src": "s7",
+     "quote": "고시원들은 이용자들로부터 일정기간의 대실료를 받아 책상 등의 기본적인 가구가 비치된 방을 제공하여 숙박하도록 하고"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "activity := .roomRental",
+   "status": "proved",
+   "goal": "¬ AdmissionService w",
+   "proof": "simp [AdmissionService, hf.f1]",
+   "same_case_doctrine": []
   }
  ]
 }

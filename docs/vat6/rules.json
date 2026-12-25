@@ -1,0 +1,141 @@
+{
+ "area": "vat6",
+ "title": "부가가치세 재화의 공급 (구 부가가치세법 제6조, 현행 제9조·제10조)",
+ "lean_ns": "VJK.VAT.Supply",
+ "lean_dir": "VerifiedJudgeKr/VAT/Supply",
+ "rules_module": "VerifiedJudgeKr.VAT.Supply.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "supply": [
+   "Supplied w",
+   "Supplied w ∧ NotBusinessTransfer w",
+   "Supplied w ∧ OpenAtSupply w",
+   "Supplied w ∧ CausedBeforeClosure w",
+   "ClosureSupply w",
+   "SelfSupply w",
+   "PersonalSupply w",
+   "BusinessGift w"
+  ],
+  "notSupply": [
+   "¬ Supplied w",
+   "Excluded w",
+   "¬ SelfSupply w",
+   "¬ PersonalSupply w",
+   "¬ BusinessGift w",
+   "¬ ClosureSupply w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ SelfSupply w",
+  "¬ PersonalSupply w",
+  "¬ BusinessGift w",
+  "¬ ClosureSupply w",
+  "Supplied w",
+  "Supplied w ∧ OpenAtSupply w",
+  "Supplied w ∧ CausedBeforeClosure w"
+ ],
+ "conclusion_ko": {
+  "supply": "과세되는 재화의 공급이다",
+  "notSupply": "재화의 공급이 아니다",
+  "undetermined": "결론을 내지 않았다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "businessPurpose",
+  "unrelatedToBusiness",
+  "priceInMainSupply",
+  "propertyValue"
+ ],
+ "rule_predicates": [
+  "Goods",
+  "DealerByCount",
+  "AsBusiness",
+  "TransferCause",
+  "Transferred",
+  "Supplied",
+  "OpenAtSupply",
+  "Omissible",
+  "BusinessTransfer",
+  "NotBusinessTransfer",
+  "Excluded",
+  "InputOk",
+  "ClosureSupply",
+  "SelfSupply",
+  "PersonalSupply",
+  "BusinessGift",
+  "CausedBeforeClosure",
+  "OwnBusinessGoods"
+ ],
+ "doctrines": {
+  "trustee_supplier": {
+   "text": "수탁자가 신탁재산을 관리·처분하면서 재화를 공급하면 수탁자 자신이 공급자(납세의무자)다 (2017. 12. 31.까지의 거래)",
+   "sources": [
+    "2012두22485",
+    "2014두13393",
+    "2014두6111",
+    "2014두47099",
+    "2018두33005"
+   ]
+  },
+  "business_identity": {
+   "text": "사업의 양도는 사업의 동일성을 유지하면서 경영주체만 교체하는 것이다",
+   "sources": [
+    "97누12778",
+    "2002두8800"
+   ]
+  },
+  "consignment_no_transfer": {
+   "text": "재화의 인도·양도는 사용·소비할 권한의 이전이 따라야 하므로 임가공을 위한 원자재 반출은 공급이 아니다",
+   "sources": [
+    "99두9247",
+    "90누3157"
+   ]
+  },
+  "cause_before_closure": {
+   "text": "공급의 원인인 계약 등이 폐업 전에 성립했으면 인도가 폐업 뒤여도 폐업 전 공급이다",
+   "sources": [
+    "2005두10453"
+   ]
+  },
+  "dealer_not_transfer": {
+   "text": "부동산매매업자의 사업활동의 일환인 건물 양도는 사업의 양도가 아니다",
+   "sources": [
+    "95누92",
+    "2010두29192"
+   ]
+  },
+  "beneficiary_no_supply": {
+   "text": "채무의 담보·변제를 위해 채권자를 수익자로 지정한 신탁 설정만으로는 위탁자의 수익자에 대한 별도의 재화 공급이 없다",
+   "sources": [
+    "2014두6111",
+    "2014두47099"
+   ]
+  },
+  "loan_return": {
+   "text": "재화를 차용해 사용·소비하고 동종의 재화를 반환하면 반환하는 재화는 과세대상이다",
+   "sources": [
+    "85누286"
+   ]
+  },
+  "selling_expense_in_price": {
+   "text": "법인의 손금에 전액 산입되는 판매 부대비용은 상품의 공급대가에 포함된다",
+   "sources": [
+    "96누5063"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/부가가치세법/법률/제6조/index.tsv",
+  "data/statutes/부가가치세법/법률/제9조/index.tsv",
+  "data/statutes/부가가치세법/법률/제10조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제14조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제15조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제16조/index.tsv",
+  "data/statutes/부가가치세법/시행령/제17조/index.tsv",
+  "legalize-kr kr/부가가치세법/시행규칙.md 제1조① (총리령 제478호 시점 1995-01-01 문언 확인, 1984-01-01 시점 같음)",
+  "legalize-kr kr/부가가치세법/법률.md 제10조⑧·⑨4호와 부칙 (법률 제15223호, 2018-01-01 시행; 커밋 9397f383c87)",
+  "legalize-kr kr/부가가치세법/시행령.md 제14조③ 경매·공매 제외 (커밋 297cd9b282c, df466ecbcae), 제17조② (297cd9b282c)"
+ ]
+}

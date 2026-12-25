@@ -83,32 +83,32 @@
   {
    "id": "s14",
    "text": "(2) 그러나 시행령 제28조 제3항 제1호는 증여세의 과세요건으로 합병 후 1주당 평가가액에서 합병 전 1주당 평가가액을 차감한 금액이 합병 후 1주당 평가가액의 100분의 30 이상일 것을 요구하고 있는데, 그 문언 내용이나 취지에 비추어 볼 때, 다자간 합병의 경우에도 주가가 과대평가된 합병당사법인별로 그 비율을 산정하여 위 요건에 해당하는지 판단하는 것이 자연스러우며, 이에 비추어 보면 제2호의 경우에도 합병당사법인별로 그 요건 해당 여부를 판단함이 상당하다.",
-   "class": "doctrine"
+   "class": "judgment"
   },
   {
    "id": "s15",
    "text": "또한 다자간 합병의 경우에 대하여 양자 간 순차 합병의 경우와 다른 기준을 적용하여 시행령 제28조 제3항 제1호, 제2호에서 정한 증여세 과세요건의 충족 여부를 판단하여야 한다고 볼 합리적인 근거를 찾기도 어렵다.",
-   "class": "doctrine"
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "그리고 시행령 제28조 제3항 제1호, 제2호가 대주주의 합병 차익이 일정 규모에 미달하는 경우에 증여세 과세 대상에서 제외한 취지는, 합병계약일부터 합병의 효력발생일로서 증여이익 산정의 기준이 되는 합병등기일 사이에 합병당사법인의 주가에 약간의 변동만 있어도 증여세가 과세되는 문제점 등을 해소하려는 데에 있는 것으로서, 이와 같은 문제점의 발생 가능성은 합병당사법인의 수가 늘어날수록 더 커진다.",
-   "class": "doctrine"
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "(3) 위와 같은 사정들을 종합하여 보면, 다자간 합병의 경우에 시행령 제28조 제3항 제2호에서 정한 대주주 합병차익이 3억 원 이상일 것이라는 과세요건의 충족 여부는 양자 간 합병의 경우와 마찬가지로 주가가 과대평가된 합병당사법인별로 대주주가 얻은 이익에 대하여 판단함이 타당하다.",
-   "class": "doctrine"
+   "class": "judgment"
   },
   {
    "id": "s18",
    "text": "따라서 주가가 과대평가된 2개 이상의 합병당사법인에 관한 주식을 보유하고 있던 대주주가 그 합병으로 얻은 이익의 합산액이 3억 원 이상이더라도 합병당사법인별로 계산한 대주주 합병차익이 3억 원에 미달하는 경우에는 그 3억 원에 미달하는 합병당사법인의 대주주 합병차익에 대하여 증여세를 과세할 수 없다고 할 것이다.",
-   "class": "doctrine"
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "그럼에도 이와 달리 원심은, 다자간 합병의 경우에는 합병 평가차익을 모두 합산하여 시행령 제28조 제3항 제2호가 규정한 증여세 과세요건을 충족하는지를 판단하여야 한다는 잘못된 전제 아래에서, 원고가 소외 3 회사의 대주주로서 얻은 합병차익이 3억 원에 미달하므로 그 부분은 증여세 과세대상에서 제외되어야 한다는 원고의 주장을 배척하였다.",
-   "class": "judgment"
+   "class": "lower"
   },
   {
    "id": "s20",
@@ -118,7 +118,7 @@
   {
    "id": "s21",
    "text": "2. 상고이유 제1, 3점에 관하여",
-   "class": "procedure"
+   "class": "other"
   },
   {
    "id": "s22",
@@ -168,55 +168,40 @@
    "old_expect": "unlawful",
    "old_note": "파기환송. 원심은 합병 평가차익을 모두 합산하여 3억 원 요건을 판단해야 한다고 보았으나, 대법원은 다자간 합병에서도 주가가 과대평가된 합병당사법인별로 대주주 합병차익이 3억 원 이상인지 판단해야 하므로 3억 원에 미달하는 합병당사법인분에는 과세할 수 없다고 하였다. 그 부분의 '합병 후 1주당 평가가액'을 존속법인(소외 1 회사)의 평가가액으로 본 것은 ",
    "court_conclusion": "unlawful",
+   "doctrines_used": [
+    "per_company"
+   ],
    "conclusion": {
-    "src": "s18",
-    "quote": "그 3억 원에 미달하는 합병당사법인의 대주주 합병차익에 대하여 증여세를 과세할 수 없다고 할 것이다"
+    "src": "s20",
+    "quote": "시행령 제28조 제3항 제2호의 증여세 과세요건에 관한 법리를 오해"
    },
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것)",
-     "prop": "w.lawBefore = some 7010"
+     "src": "s9",
+     "quote": "분할합병(이하 ‘이 사건 분할합병’이라 한다)한 사실",
+     "prop": "w.basis = some .merger"
     },
     {
      "name": "f2",
-     "src": "m1",
-     "quote": "구 상속세 및 증여세법 시행령(2003. 12. 30. 대통령령 제18177호로 개정되기 전의 것) 제28조 제3항",
-     "prop": "w.decreeBefore = some 18177"
+     "src": "s13",
+     "quote": "시행령 제28조 제3항 제2호가 규정한 증여세 과세요건",
+     "prop": "w.mergerItem = some 2"
     },
     {
      "name": "f3",
      "src": "s13",
-     "quote": "시행령 제28조 제3항 제2호가 규정한 증여세 과세요건",
-     "prop": "w.basis = .merger"
-    },
-    {
-     "name": "f4",
-     "src": "s9",
-     "quote": "각 건자재 사업부문(이하 ‘이 사건 각 분할사업부문’이라 한다)을 분할합병(이하 ‘이 사건 분할합병’이라 한다)한 사실",
-     "prop": "w.deal = .merger"
-    },
-    {
-     "name": "f5",
-     "src": "s13",
      "quote": "소외 3 회사의 대주주로서 226,417,737원 상당의 합병 평가차익",
-     "prop": "w.gain = some 226417737"
+     "prop": "w.mergerGain = some 226417737"
     }
    ],
-   "doctrines_used": [
-    "per_merging_corp"
-   ],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "시행령 제28조 제3항은 30% 이상(제1호) 또는 3억 원 이상(제2호)을 요건으로 하는데, 소외 3 회사 부분의 1주당 차액 비율이 30%에 못 미친다는 구절이 판결문에 없다(법원은 제2호의 3억 원 기준만 판단했다). 그래서 기준 미달 전체(¬ Taxable w)는 끌어낼 수 없다. 합병당사법인별 대주주 합병차익 226,417,737원이 3억 원 기준에 못 미친다는 점만 부분 증명했다. 대법원은 이 부분을 파기환송했다.",
-   "partial": {
-    "goal": "¬ ∃ g, w.gain = some g ∧ 300000000 ≤ g",
-    "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nhave _ := hf.f4\nintro ⟨g, hg, h⟩\nrw [hf.f5] at hg\ncases hg\nomega"
-   },
-   "model": "lawBefore := some 7010\ndecreeBefore := some 18177\nbasis := .merger\ndeal := .merger\ngain := some 226417737",
+   "assessments": [],
+   "status": "proved",
+   "goal": "¬ Lawful w",
+   "proof": "intro h\nexact absurd (h.mergerThreshold hf.f1 hf.f2 _ hf.f3) (by decide)",
+   "model": "basis := some .merger\nmergerItem := some 2\nmergerGain := some 226417737",
    "same_case_doctrine": [
-    "per_merging_corp"
+    "per_company"
    ]
   },
   {
@@ -225,65 +210,25 @@
    "old_expect": "lawful",
    "old_note": "이 부분 상고이유(분할사업부문 순자산가액을 분할 전 법인 전체 평가액에 장부상 순자산 비율을 곱해 산정해야 한다는 주장)는 배척되었다. 분할사업부문의 순자산가액을 법 제60조 내지 제66조에 따라 평가해 합병 전 1주당 평가가액을 산정한 것이 정당하다는 원심을 지지하였다. 판결 전체는 쟁점 1 때문에 파기환송되었다.",
    "court_conclusion": "lawful",
+   "doctrines_used": [],
    "conclusion": {
     "src": "s26",
-    "quote": "위와 같은 원심의 판단에 분할사업부문의 순자산가액 산정에 관한 법리 및 가산세 부과를 면제할 정당한 사유에 관한 법리를 오해한 위법이 없다"
+    "quote": "분할사업부문의 순자산가액 산정에 관한 법리 및 가산세 부과를 면제할 정당한 사유에 관한 법리를 오해한 위법이 없다"
    },
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "구 상속세 및 증여세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것)",
-     "prop": "w.lawBefore = some 7010"
-    },
-    {
-     "name": "f2",
-     "src": "m1",
-     "quote": "구 상속세 및 증여세법 시행령(2003. 12. 30. 대통령령 제18177호로 개정되기 전의 것) 제28조 제3항",
-     "prop": "w.decreeBefore = some 18177"
-    },
-    {
-     "name": "f3",
-     "src": "s13",
-     "quote": "시행령 제28조 제3항 제2호가 규정한 증여세 과세요건",
-     "prop": "w.basis = .merger"
-    },
-    {
-     "name": "f4",
-     "src": "s9",
-     "quote": "각 건자재 사업부문(이하 ‘이 사건 각 분할사업부문’이라 한다)을 분할합병(이하 ‘이 사건 분할합병’이라 한다)한 사실",
-     "prop": "w.deal = .merger"
-    },
-    {
-     "name": "f5",
-     "src": "s13",
-     "quote": "소외 1 회사의 대주주로서 1,121,652,766원 상당의 합병 평가차익",
-     "prop": "w.gain = some 1121652766"
+     "src": "s24",
+     "quote": "이 사건 각 분할사업부문의 순자산가액을 법 제60조 내지 제66조에 따라 평가한 다음 이를 기초로 합병 전 1주당 평가가액을 산정",
+     "prop": "w.basis = some .merger"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "이 사건 3사의 대주주였던 원고",
-     "prop": "Major w"
-    }
-   ],
-   "doctrines_used": [
-    "per_merging_corp"
-   ],
+   "assessments": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "이 사건 3사가 시행령 제28조 제1항의 특수관계에 있는 법인이라는 사실이나 판단을 말하는 구절이 판결문에 없다(s8은 법령 내용이다). 그래서 Related w가 없어 Taxable w를 끌어낼 수 없다. 법원이 이 쟁점에서 판단한 것은 분할사업부문의 순자산가액 평가 방법인데, 평가 방법은 이 영역 규칙에 없다(docs/inh60 영역). 규정 시행 시기, 거래 형식, 대주주, 3억 원 기준 충족만 부분 증명했다.",
-   "partial": {
-    "goal": "InForce .merger w ∧ Fits .merger w ∧ Major w ∧ AmountOrRatio w 300000000",
-    "proof": "have _ := hf.f2\nhave _ := hf.f3\nrefine ⟨?_, hf.f4, ha.a1, Or.inl ⟨_, hf.f5, by decide⟩⟩\nsimp [InForce, lawOn, hf.f1]"
-   },
-   "model": "lawBefore := some 7010\ndecreeBefore := some 18177\nbasis := .merger\ndeal := .merger\ngain := some 1121652766\nholderPermille := some 10",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nexact Or.inl ⟨10, rfl, by decide⟩",
-   "same_case_doctrine": [
-    "per_merging_corp"
-   ]
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "분할사업부문 순자산가액의 평가방법(상증세법 제60~66조 평가) 적법성 쟁점이다. 이 영역 규칙은 평가방법을 담지 않는다(평가는 inh60 영역).",
+   "model": "basis := some .merger",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -1,0 +1,58 @@
+import VerifiedJudgeKr.VAT.InputTax.Rules
+
+/-!
+# 대법원 2009-05-14 선고 2007두4896 (부가가치세부과처분취소)
+
+원문: precedent-kr `세무/대법원/대법원_2009-05-14_2007두4896.md` (sha256 `13045b0cbeb6f1ce…`).
+문장 대장: `docs/vat17/ledger/2007두4896.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.VAT.InputTax.Cases.C2007Du4896
+
+namespace I1
+
+/-!
+## 쟁점 2007두4896-1 — 보정용
+
+법원의 결론: 매입세액을 공제한다
+[s12] 원문: "이 사건 세금계산서가 사실과 다르게 기재된 세금계산서가 아니라고 본 결론에 있어서는 정당하고"
+
+**미증명** (rule_gap): 다툼은 용역을 공급받는 사업장이 서울사무소인지다. 규칙에는 계약·대금지급에서 공급받는 사업장을 정하는 요건과 "사실과 다르지 않다"는 목표가 없고, 그 판단을 전제로 받으면 순환이다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "이 사건 세금계산서를 교부받았음" -/
+  f1 : w.invoiceReceived = some true
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    invoiceReceived := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+namespace I2
+
+/-!
+## 쟁점 2007두4896-2 — 보정용
+
+법원의 결론: 매입세액을 공제한다
+[s17] 원문: "위와 같은 원심의 판단은 정당하고"
+
+**미증명** (rule_gap): 다툼은 공통매입세액의 면세비율을 그 사업장만으로 계산할지다. 안분 범위와 100분의 5 미만 전액공제 규칙이 없고, "비율이 100분의 5 미만"은 다툼이 된 계산 방법의 결과라 전제로 받지 않는다.
+-/
+
+end I2
+
+end VJK.VAT.InputTax.Cases.C2007Du4896

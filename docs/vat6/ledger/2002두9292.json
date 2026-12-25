@@ -33,67 +33,67 @@
   {
    "id": "s1",
    "text": "【원고,피상고인】 쌍용제지 주식회사 (소송대리인 변호사 이임수 외 4인)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고,상고인】 역삼세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2002. 8. 28. 선고 2001누6281 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 피고가 부담한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이유】원심판결 이유에 의하면, 원심은, 원고가 화장지, 생리대 등의 정품(正品)을 대리점이나 직거래처에 무상 제공한 데 대하여, 피고는 이를",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s8",
    "text": "부가가치세법 제6조 제3항,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "같은법시행령 제16조 제2항에서 말하는 '사업상 증여'에 해당한다 하여 부가가치세를 부과한 사실을 인정한 다음, 원고가 전년도의 영업실적에 따라 판매관련 비용을 미리 편성한 후 경쟁이 치열한 지역에 위치한 대리점 등의 평균매출액, 판매목표량, 판매상 문제점 등을 분석하여 판매촉진을 목적으로 아르바이트생 지원, 추가 할인 및 리베이트 제공 등의 지원책과 더불어 견본품이나 정품을 제공함으로써 고객사은행사 등의 용도에 사용하게 하였으므로 위와 같이 정품을 제공하는 데 소요된 비용은 일종의 판매부대비용에 해당하고, 그 실질적인 공급대가는 유상으로 판매하는 동종 상품의 대가에 포함되어 있어",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s10",
    "text": "같은법시행령 제16조 제2항 소정의 '사업상 증여'에 해당하지 않는다고 판단하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "관계 법령의 규정을 기록에 비추어 살펴보면, 위와 같은 원심의 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 부가가치세 과세대상거래에 관한 법리오해 등의 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자가 부담하도록 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "대법관 윤재식(재판장) 변재승 강신욱 고현철(주심)",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -101,8 +101,32 @@
    "id": "2002두9292-1",
    "set": "calibration",
    "old_expect": "notSupply",
-   "old_facts": "date := 20031212, cause := some .selfSupply, business := some true",
-   "old_note": "정품 무상 제공은 판매촉진을 위한 판매부대비용이고 그 실질적 공급대가는 유상으로 판매하는 동종 상품의 대가에 포함되어 있으므로 사업상 증여에 해당하지 않는다는 원심을 지지하였다. 형식상 무상이나 실질 대가가 유상 판매가에 포함된 것으로 보아 별도 과세를 부정한 것이다."
+   "old_note": "정품 무상 제공은 판매촉진을 위한 판매부대비용이고 그 실질적 공급대가는 유상으로 판매하는 동종 상품의 대가에 포함되어 있으므로 사업상 증여에 해당하지 않는다는 원심을 지지하였다. 형식상 무상이나 실질 대가가 유상 판매가에 포함된 것으로 보아 별도 과세를 부정한 것이다.",
+   "model": "use := some .giftToCustomers\npaid := some false",
+   "court_conclusion": "notSupply",
+   "conclusion": {
+    "src": "s11",
+    "quote": "위와 같은 원심의 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s7",
+     "quote": "정품(正品)을 대리점이나 직거래처에 무상 제공한",
+     "prop": "w.use = some .giftToCustomers"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "무상 제공한",
+     "prop": "w.paid = some false"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 사업상 증여인지다. 원심은 판매부대비용이고 대가가 유상 판매가에 포함된다고 했다. 그 판단(priceInMainSupply)을 전제로 받으면 곧 결론이라 순환이고, 판매촉진 목적·비용 처리 사정에서 끌어내는 조문·일반 법리가 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

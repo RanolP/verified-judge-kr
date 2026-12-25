@@ -1,3 +1,0 @@
-# calibrated가 재현하지 못한 validation 쟁점(규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-2013두3818-1 # 기대 undetermined; date := 20150115, assessed := .otherIncome — [법원 구분 None] 피고는 배당분을 제외한 금액 전부를 사례금(제17호)으로 보아 필요경비 없이 과세(2006·2007년 귀속). 원심은 전부 사례금이라 보아 처분 적법 판단. 대법원은 이해관계
-2016두39726-1 # 기대 unlawful; date := 20081202, assessed := .notIncome, employmentRel := some true — [법원 구분 employment] 피고는 주식 지급을 증여로 보아 증여세 부과(소득세 과세가 아님; assessed_as는 '소득세 과세대상 아님' 취지로 not_income 기재). 원심은 웅진홀

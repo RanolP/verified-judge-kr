@@ -1,0 +1,245 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 부가가치세 재화의 공급 — 어휘와 규칙
+
+구 부가가치세법(법률 제2934호~제11608호) 제6조, 2013. 7. 1. 이후(법률 제11873호) 제9조·제10조와 각 시행령.
+조문 원문은 싣지 않는다. 참조와 버전은 `docs/vat6/rules.json`, 설계 이유는 `docs/vat6/rules_notes.md`.
+
+값 필드는 법원이 인정할 수 있는 원자 사실이다. 판결문이 적지 않을 수 있으면 `none`이다.
+`Prop` 필드는 사실로 풀지 않은 평가적 판단이다.
+사업의 양도는 "동일성 유지"라는 판단을 전제로 받는 길을 두지 않았다(그 판단이 곧 결론이다).
+-/
+
+namespace VJK.VAT.Supply
+
+/-- 목적물의 종류. -/
+inductive Obj
+  | realEstate          -- 토지·건물을 나누지 않은 '부동산'
+  | building | land | movable | electricity | facilityRight | intangible
+  deriving DecidableEq, Repr
+
+/-- 인도·양도의 원인(계약 유형·법률상 원인). -/
+inductive Cause
+  | sale
+  | transfer                     -- 계약 유형을 특정하지 않은 양도
+  | exchange | inKind | auction | expropriation | loanReturn
+  | processingOwnMaterial      -- 자기가 주요자재를 부담하는 가공계약
+  | processingClientMaterial   -- 상대방이 주요자재를 부담하는 임가공
+  | materialsToProcessor       -- 임가공을 맡기며 원자재를 내줌
+  | securityProvision          -- 질권·저당권·양도담보 목적의 제공
+  | taxInKind                  -- 조세 물납
+  | trustForCreditor           -- 채무의 담보·변제를 위해 채권자를 수익자로 지정한 신탁 설정
+  deriving DecidableEq, Repr
+
+/-- 그 인도·양도(처분)를 한 사람. `supplier`는 쟁점에서 공급자로 지목된 사람이다(원고가 양수인일 수도 있다).
+`trustee`는 2017. 12. 31.까지의 신탁재산 처분에만 쓴다(`Transferred` 참조). -/
+inductive Actor
+  | supplier | trustee | other
+  deriving DecidableEq, Repr
+
+/-- 납세의무자가 영위한 과세사업. -/
+inductive Biz
+  | rental | manufacture | retail | construction | lodging | realEstateDealing | otherTaxable
+  deriving DecidableEq, Repr
+
+/-- 사업 관련 재화를 인도 대신 사용·소비·반출한 모습. -/
+inductive Use
+  | exemptBusiness     -- 면세사업에 사용·소비
+  | nonBusinessCar     -- 영업용이 아닌 용도의 소형승용차 사용
+  | otherSiteForSale   -- 직접 판매할 목적으로 다른 사업장에 반출
+  | otherSiteMaterial  -- 원료로 쓰려고 다른 사업장에 반출
+  | employeePersonal   -- 사업자·사용인 등이 개인 목적으로 사용
+  | giftToCustomers    -- 고객·불특정다수인에게 무상 제공
+  | sampleToBusiness   -- 다른 사업자에게 견본품 무상 인도
+  deriving DecidableEq, Repr
+
+/-- 사업양도에서 승계하지 않은 것. -/
+inductive Item
+  | receivables | payables | unrelatedRealEstate | employees | debts | contracts | stock | facilities
+  deriving DecidableEq, Repr
+
+structure World where
+  date : Date                       -- 거래(공급·사용) 시점
+  object : Option Obj
+  cause : Option Cause
+  actor : Option Actor
+  business : Option Biz             -- 법원이 인정한, 공급자가 영위한 과세사업
+  usedInBusiness : Option Bool      -- 목적물이 그 사업에 쓰이거나 그 사업의 거래 대상이었는가
+  acquisitionsInPeriod : Option Nat -- 한 과세기간의 부동산 취득 횟수(이상)
+  salesInPeriod : Option Nat        -- 같은 과세기간의 부동산 판매 횟수(이상)
+  closedOn : Option Date            -- 사업 폐지일
+  contractedOn : Option Date        -- 공급의 상대방·시기·가액을 확정할 수 있는 계약 등이 성립한 날
+  heldAtClosure : Option Bool       -- 폐업 때 남아 있던 재화인가
+  inputDeducted : Option Bool       -- 취득 때 매입세액이 공제되었는가
+  use : Option Use
+  paid : Option Bool                -- 대가를 받았는가
+  excluded : Option (List Item)     -- 사업양도에서 승계하지 않은 것의 전부
+  transfereeSimplified : Option Bool     -- 양수인이 간이과세자(과세특례자)
+  transfereeSameBusiness : Option Bool   -- 양수인이 양도인의 사업을 이어서 했는가
+  sellingExpenseDeducted : Option Bool    -- 구입비를 판매부대비용으로 전액 손금산입
+  vatCollectedAndPaid : Option Bool      -- 양도인이 세액을 거래징수해 신고·납부
+  -- 평가적 원시 술어
+  businessPurpose : Prop            -- 사업상의 목적(시행규칙 제1조①)
+  unrelatedToBusiness : Prop        -- 사업과 직접 관계없는 사용·소비
+  priceInMainSupply : Prop          -- 증여 재화의 대가가 주된 공급대가에 포함
+  propertyValue : Prop              -- 무체물의 재산적 가치
+
+def World.base : World where
+  date := 19900101
+  object := none
+  cause := none
+  actor := none
+  business := none
+  usedInBusiness := none
+  acquisitionsInPeriod := none
+  salesInPeriod := none
+  closedOn := none
+  contractedOn := none
+  heldAtClosure := none
+  inputDeducted := none
+  use := none
+  paid := none
+  excluded := none
+  transfereeSimplified := none
+  transfereeSameBusiness := none
+  sellingExpenseDeducted := none
+  vatCollectedAndPaid := none
+  businessPurpose := True
+  unrelatedToBusiness := True
+  priceInMainSupply := False
+  propertyValue := True
+
+/-! ## 재화 (법 제1조②, 시행령 제1조; 2013. 7. 1. 이후 법 제2조 제1호) -/
+
+/-- 유체물과 동력은 재화다. 시설이용권·무체물은 재산적 가치가 있어야 한다. -/
+def Goods (w : World) : Prop :=
+  w.object = some .building ∨ w.object = some .land ∨ w.object = some .realEstate ∨
+  w.object = some .movable ∨
+  w.object = some .electricity ∨
+  ((w.object = some .facilityRight ∨ w.object = some .intangible) ∧ w.propertyValue)
+
+/-! ## 사업자 (법 제2조; 시행규칙 제1조①) -/
+
+/-- 시행규칙 제1조① 후단: 사업상의 목적으로 1과세기간에 1회 이상 취득하고 2회 이상 판매. -/
+def DealerByCount (w : World) : Prop :=
+  w.businessPurpose ∧ (∃ a, w.acquisitionsInPeriod = some a ∧ 1 ≤ a) ∧
+  (∃ s, w.salesInPeriod = some s ∧ 2 ≤ s)
+
+/-- 사업자로서 그 목적물을 공급: 영위하던 과세사업의 재화이거나, 횟수 기준의 부동산매매업. -/
+def AsBusiness (w : World) : Prop :=
+  ((∃ b, w.business = some b) ∧ w.usedInBusiness = some true) ∨
+  (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .land ∨ w.object = some .realEstate))
+
+/-! ## 공급 (법 제6조①·제9조①, 시행령 제14조①·제18조①) -/
+
+/-- 인도·양도가 되는 원인. 임가공(시행령 제14조① 제2호의 반대해석)·원자재 반출·담보·물납은 뺀다.
+[법리] 채무의 담보·변제를 위해 신탁을 설정하며 채권자를 수익자로 지정해도 위탁자의 수익자에 대한 별도의 공급은
+없다(2014두6111, 2014두47099). -/
+def TransferCause : Cause → Prop
+  | .sale | .transfer | .exchange | .inKind | .auction | .expropriation | .loanReturn | .processingOwnMaterial => True
+  | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind | .trustForCreditor => False
+
+/-- 지목된 공급자가 인도·양도했다. 수탁자가 처분한 신탁재산은 위탁자·수익자의 양도가 아니다
+([법리] 신탁재산 처분의 공급자는 수탁자, 2012두22485). 이 법리는 2017. 12. 31.까지의 거래에만 맞다. 2018. 1. 1.부터는
+법 제10조⑧(법률 제15223호)이 원칙적으로 위탁자를 공급자로 본다. 그 뒤 거래는 이 어휘의 범위 밖이다. -/
+def Transferred (w : World) : Prop :=
+  w.actor = some .supplier ∧ ∃ c, w.cause = some c ∧ TransferCause c
+
+/-- 사업자의 재화 공급(법 제6조① 본문 요건). 제6조⑥의 제외는 `Excluded`로 따로 둔다. -/
+def Supplied (w : World) : Prop := Goods w ∧ AsBusiness w ∧ Transferred w
+
+/-- 공급 시점까지 폐업하지 않았다(폐업일이 거래일보다 뒤이거나 같다). -/
+def OpenAtSupply (w : World) : Prop := ∃ d, w.closedOn = some d ∧ w.date ≤ d
+
+/-- [법리] 공급의 원인(상대방·시기·가액을 확정할 수 있는 계약 등)이 폐업 전에 생겼으면 인도가 폐업 뒤여도
+폐업 전에 공급한 것이다(구 시행령 제21조① 단서의 해석, 2005두10453). -/
+def CausedBeforeClosure (w : World) : Prop :=
+  ∃ c d, w.contractedOn = some c ∧ w.closedOn = some d ∧ c ≤ d
+
+/-! ## 사업의 양도 (법 제6조⑥ 제2호·제10조⑧ 제2호, 시행령 제17조②·제23조) -/
+
+/-- 승계에서 빼도 되는 것. 사업과 무관한 토지·건물은 1999. 1. 1.(대통령령 제15973호)부터. -/
+def Omissible (d : Date) : Item → Prop
+  | .receivables | .payables => True
+  | .unrelatedRealEstate => 19990101 ≤ d
+  | _ => False
+
+/-- 사업양도의 **충분조건**(필요조건이 아니다): 승계하지 않은 것이 모두 문언상 빼도 되는 것이다.
+법원은 종업원 등을 빼고도 사업양도를 인정하므로(2006두446, 2006두17895) `¬ BusinessTransfer`는
+사업양도가 아니라는 뜻이 아니다. 목표로 쓰지 않는다. 부정 결론은 `NotBusinessTransfer`로만 말한다.
+일반과세자→간이과세자 양도는 2000. 1. 1.~2006. 2. 8. 제외(대통령령 제16661호, 제19330호가 삭제).
+1999. 1. 1.~2006. 12. 31.에는 양도인이 세액을 신고·납부하면 공급으로 본다(법 제6조⑥ 단서).
+2014. 1. 1. 이후 대리납부 단서는 이 영역 판결에 없어 넣지 않았다. -/
+def BusinessTransfer (w : World) : Prop :=
+  (∃ l, w.excluded = some l ∧ ∀ i ∈ l, Omissible w.date i) ∧
+  (20000101 ≤ w.date ∧ w.date < 20060209 → w.transfereeSimplified = some false) ∧
+  (19990101 ≤ w.date ∧ w.date < 20070101 → w.vatCollectedAndPaid = some false)
+
+/-- 사업양도가 아니라고 사실에서 말할 수 있는 경우. -/
+def NotBusinessTransfer (w : World) : Prop :=
+  -- 시행령 제17조② 괄호(대통령령 제16661호): 간이과세자 양수
+  (20000101 ≤ w.date ∧ w.date < 20060209 ∧ w.transfereeSimplified = some true) ∨
+  -- 법 제6조⑥ 제2호 단서(법률 제5585호~제8142호 전)
+  (19990101 ≤ w.date ∧ w.date < 20070101 ∧ w.vatCollectedAndPaid = some true) ∨
+  -- [법리] 동일성을 유지하며 경영주체만 바꾸는 것이어야 한다. 2006. 2. 9. 전에는 업종 변경 허용 조문이 없다.
+  (w.date < 20060209 ∧ w.transfereeSameBusiness = some false) ∨
+  -- [법리] 임대업 등록 뒤 일시 임대한 건물이라도 부동산매매업자의 사업활동으로 양도하면 사업양도가 아니다
+  -- (95누92, 2010두29192). 부동산매매업은 횟수 기준(시행규칙 제1조①)으로만 끌어낸다.
+  (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .realEstate))
+
+/-- 공급으로 보지 않는 것(법 제6조⑥ 각호). -/
+def Excluded (w : World) : Prop :=
+  BusinessTransfer w ∨ w.cause = some .securityProvision ∨
+  (20000101 ≤ w.date ∧ w.cause = some .taxInKind)
+
+/-! ## 공급 의제 (법 제6조②~④·제10조, 시행령 제15조·제16조) -/
+
+/-- 매입세액 불공제 재화를 빼는 요건. `since` 전에는 조문에 요건이 없다. -/
+def InputOk (since : Date) (w : World) : Prop := since ≤ w.date → w.inputDeducted = some true
+
+/-- 폐업 시 잔존재화(법 제6조④). 공제 요건은 2007. 1. 1.(법률 제8142호)부터. -/
+def ClosureSupply (w : World) : Prop :=
+  (∃ b, w.business = some b) ∧ (∃ d, w.closedOn = some d) ∧ w.heldAtClosure = some true ∧
+  InputOk 20070101 w
+
+/-- 자기 사업과 관련하여 생산·취득한 재화(법 제6조②③). 자가·개인적 공급과 사업상 증여의 공통 요건. -/
+def OwnBusinessGoods (w : World) : Prop :=
+  (∃ b, w.business = some b) ∧ w.usedInBusiness = some true
+
+/-- 자가공급. 면세사업 사용(시행령 제15조① 제1호, 공제 요건 2008. 2. 22.부터), 비영업용 소형승용차
+(같은 항 제2호, 1979. 1. 1.부터 공제 요건), 판매목적 타사업장 반출(같은 조 ②). -/
+def SelfSupply (w : World) : Prop :=
+  OwnBusinessGoods w ∧
+  ((w.use = some .exemptBusiness ∧ InputOk 20080222 w) ∨
+   (w.use = some .nonBusinessCar ∧ InputOk 19790101 w) ∨
+   w.use = some .otherSiteForSale)
+
+/-- 개인적 공급(시행령 제16조①). 공제 요건은 2002. 1. 1.(대통령령 제17460호)부터. 대가가 낮은 경우는
+시가를 어휘에 두지 않아 무상만 다룬다. -/
+def PersonalSupply (w : World) : Prop :=
+  OwnBusinessGoods w ∧ w.use = some .employeePersonal ∧ w.unrelatedToBusiness ∧ w.paid = some false ∧ InputOk 20020101 w
+
+/-- 사업상 증여(시행령 제16조②). 주된 대가에 포함된 것과 견본품은 아니다. 공제 요건은 1983. 1. 1.부터.
+[법리] 법인의 손금에 전액 산입되는 판매부대비용은 공급대가에 포함된다(96누5063). -/
+def BusinessGift (w : World) : Prop :=
+  OwnBusinessGoods w ∧ w.use = some .giftToCustomers ∧ ¬ w.priceInMainSupply ∧
+  w.sellingExpenseDeducted ≠ some true ∧ InputOk 19830101 w
+
+/-! ## 부정 결론에 쓰는 보조 정리 -/
+
+theorem not_supplied_of_cause {w : World} {c : Cause} (h : w.cause = some c) (hc : ¬ TransferCause c) :
+    ¬ Supplied w := by
+  intro ⟨_, _, _, c', h', hc'⟩
+  rw [h] at h'
+  cases h'
+  exact hc hc'
+
+/-- 수탁자 처분(`a = .trustee`)은 법 제10조⑧ 시행(2018. 1. 1.) 전이어야 한다. -/
+theorem not_supplied_of_actor {w : World} {a : Actor} (h : w.actor = some a) (ha : a ≠ .supplier)
+    (_hd : a = .trustee → w.date < 20180101) : ¬ Supplied w := by
+  intro ⟨_, _, h', _⟩
+  rw [h] at h'
+  exact ha (Option.some.inj h')
+
+end VJK.VAT.Supply

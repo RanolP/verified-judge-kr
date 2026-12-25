@@ -18,57 +18,57 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 인천광역시 옹진군수",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2002. 1. 17. 선고 2001누10105 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】구 지방세법(1999. 12. 28. 법률 제6060호로 개정되기 전의 것) 제105조 제1항에 따라 취득세의 부과대상이 되는 부동산의 취득은 원칙적으로 소유권이전의 형식에 의한 부동산 취득의 모든 경우를 포함하므로 명의신탁해지를 원인으로 소유권이전등기를 마친 경우도 여기에 해당하고, 또 토지의 특정 부분을 구분하여 취득하고 편의상 그 토지 전체에 대하여 지분이전등기를 마친 이른바 구분소유적 공유관계에 있는 등기부상의 공유자가 공유자들 상호간의 명의신탁관계를 해소하기 위하여 명의신탁해지를 원인으로 한 지분이전등기를 마친 경우도 취득세 비과세대상을 한정적으로 규정한 위 지방세법 제110조 제4호의 '공유권의 분할로 인한 취득'에 해당하지 아니하므로 취득세 부과대상에 해당한다(대법원 1992. 5. 12. 선고 91누10411 판결 참조).",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s8",
    "text": "원심이 이러한 법리에 따라, 원고가 상속을 원인으로 하여 원고를 포함한 상속인 전원의 공유로 소유권이전등기가 마쳐진 이 사건 토지로부터 분할된 토지 중 일부에 대한 다른 상속인들의 지분에 관하여 명의신탁해지를 원인으로 하여 원고 명의로 소유권이전등기를 마친 이상, 원고의 그 지분 취득은 위 지방세법 제110조 제4호의 '공유권의 분할로 인한 취득'에 해당하지 아니하므로, 원고의 그 지분 취득에 대하여 취득세와 농어촌특별세를 부과한 피고의 이 사건 처분이 적법하다고 판단한 것은 옳고, 거기에 상고이유의 주장과 같은 채증법칙 위배나 심리미진 또는 법리오해 등의 잘못이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "따라서 상고이유는 모두 받아들일 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "그러므로 상고를 기각하고, 소송비용의 부담을 정하여 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 배기원(재판장) 서성(주심) 이용우 박재윤",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -76,8 +76,42 @@
    "id": "2002두2079-1",
    "set": "calibration",
    "old_expect": "liable",
-   "old_facts": "date := 19991231, branch := .acquire, kind := some .other, registered := some true, nominee := some .twoParty, role := some .nomineeTruster, nontaxable := some false",
-   "old_note": "상속으로 공유등기된 토지에서 분할된 토지 일부의 다른 상속인 지분을 명의신탁해지를 원인으로 원고 명의로 이전등기한 것은 소유권이전 형식의 취득으로 과세대상이고, 제110조 제4호 '공유권의 분할로 인한 취득'에 해당하지 않는다는 원심을 수긍하였다."
+   "old_note": "상속으로 공유등기된 토지에서 분할된 토지 일부의 다른 상속인 지분을 명의신탁해지를 원인으로 원고 명의로 이전등기한 것은 소유권이전 형식의 취득으로 과세대상이고, 제110조 제4호 '공유권의 분할로 인한 취득'에 해당하지 않는다는 원심을 수긍하였다.",
+   "status": "proved",
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s8",
+    "quote": "이 사건 처분이 적법하다고 판단한 것은 옳고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "이 사건 토지로부터 분할된 토지 중 일부에 대한 다른 상속인들의 지분",
+     "prop": "w.subject = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "명의신탁해지를 원인으로 하여 원고 명의로",
+     "prop": "w.cause = .nomineeRecovery"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "원고 명의로 소유권이전등기를 마친 이상",
+     "prop": "w.registeredOwn"
+    }
+   ],
+   "assessments": [],
+   "goal": "Acquired w ∧ ¬ NonTaxed w",
+   "doctrines_used": [
+    "form",
+    "exempt_limited"
+   ],
+   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "model": "subject := .property\ncause := .nomineeRecovery\nregisteredOwn := True",
+   "same_case_doctrine": []
   }
  ]
 }

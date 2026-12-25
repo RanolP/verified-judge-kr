@@ -1,0 +1,53 @@
+{
+ "area": "cit93",
+ "title": "외국법인·비거주자의 국내원천소득 (법인세법 제93조, 구 법인세법 제55조)",
+ "lean_ns": "VJK.CIT.DomesticSource",
+ "lean_dir": "VerifiedJudgeKr/CIT/DomesticSource",
+ "rules_module": "VerifiedJudgeKr.CIT.DomesticSource.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": ["Taxable .territorial w", "Taxable .factualUse w", "Source .territorial w", "Source .factualUse w", "¬ Shielded w"],
+  "unlawful": ["¬ Taxable .territorial w", "¬ Taxable .factualUse w", "Shielded w"],
+  "undetermined": []
+ },
+ "weak_goals": ["Source .territorial w", "Source .factualUse w", "¬ Shielded w", "Shielded w"],
+ "conclusion_ko": {
+  "lawful": "과세(원천징수 포함)가 적법하다",
+  "unlawful": "과세(원천징수 포함)가 적법하지 않다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": ["loanInSubstance", "secretInfo", "ordinaryService", "isImplement", "recipientBizInKR", "coreServiceInKR", "beyondActualLoss",
+  "nominalLacksControl", "otherControls", "avoidancePurpose", "obligedToPass", "liable", "separateSubject", "excludedHolding", "mainPurposeTreatyUse"],
+ "rule_predicates": ["Has", "UsePlaceTreaty", "UsedInKorea", "MerchandiseSoftware", "RoyaltyObject", "RoyaltySource",
+  "InterestSource", "DividendSource", "BusinessSource", "TransportSource", "SecuritiesSource", "RealEstateShareSource",
+  "PenaltySource", "AssetDamagesSource", "BusinessBenefitSource", "CapitalIncreaseSource", "IntangibleSaleSource", "Source", "Disregarded", "CapitalAssetUS",
+  "Relief", "PassiveIncome", "TreatyExcluded", "Entitled", "Shielded", "ProperTaxpayer", "Taxable"],
+ "doctrines": {
+  "territorial_patent": {"text": "사용지 기준 조약(한·미) 아래에서 국내 미등록 특허권은 국내에서 사용하거나 사용대가를 지급하는 것을 관념할 수 없다(종전 법리).", "sources": ["91누6887", "2005두8641", "2012두18356", "2013두9670", "2016두42883", "2018두36592", "2019두47100", "2019두50946"]},
+  "factual_use": {"text": "국내 미등록 특허권의 특허기술이 국내에서 제조·판매 등에 사실상 사용되면 그 대가는 국내원천 사용료다(변경된 법리).", "sources": ["2021두59908", "2022두35091"]},
+  "knowhow_secret": {"text": "노하우 사용료는 비공개 기술정보를 사용하는 대가다.", "sources": ["94누15653", "97누11065", "97누4005", "2005두8641", "2026두30813"]},
+  "software_merchandise": {"text": "외국 공급자가 복제한 소프트웨어를 그대로 수입한 것은 원시코드 제공·개별 주문 제작·사용 기준 대가가 없으면 상품 수입이다.", "sources": ["97누4005"]},
+  "ordinary_service": {"text": "동종 용역수행자가 통상 가진 전문지식·기능으로 하는 용역은 노하우 전수가 아니라 인적용역이다.", "sources": ["86누212", "86누225", "87누1050"]},
+  "substance": {"text": "명의자에게 지배·관리 능력이 없고 다른 자가 실질적으로 지배·관리하며 괴리가 조세회피 목적에서 비롯되면 그 다른 자에게 귀속되고, 조약 적용에도 같다.", "sources": ["2010두11948", "2010두25466", "2011두12917", "2011두22747", "2011두4411", "2011두7311", "2013두7711", "2015두2611", "2015두55134", "2016두42883", "2016두841", "2016두865", "2017두31347", "2017두33008", "2017두59253", "2018두38376"]},
+  "beneficial_owner": {"text": "수익적 소유자는 타인에게 이전할 법적·계약상 의무 없이 사용·수익권을 누리는 자다.", "sources": ["2016두30132", "2016두35212", "2016두35854", "2017두33008", "2018두38376"]},
+  "treaty_resident": {"text": "조약상 거주자는 거주지국에서 포괄적 납세의무를 지는 자다.", "sources": ["2013두7711", "2016두35854", "2015두55134"]},
+  "interest_substance": {"text": "거래의 실질이 금전 차입이면 그 대가는 이자소득이다.", "sources": ["2008두9959"]},
+  "subsidiary_not_branch": {"text": "내국법인의 해외 자회사는 별개의 법인이므로 그 차입금 이자에 국외사업장 직접 차용의 예외를 적용하지 않는다.", "sources": ["2013두10267"]},
+  "delay_interest": {"text": "지연손해금은 조약의 이자소득에 해당하지 않는다.", "sources": ["2014두39784"]},
+  "essential_service": {"text": "용역의 중요하고 본질적인 부분이 국내에서 이루어지면 국내원천소득이고, 국내지점 경유 여부는 상관없다.", "sources": ["95누8904"]},
+  "damages_claim_not_asset": {"text": "외국법인이 내국법인에 가지는 손해배상청구권은 국내에 있는 자산이 아니다.", "sources": ["97누966"]},
+  "own_business": {"text": "기타소득의 '국내에서 행하는 사업'은 소득자인 외국법인 자신의 사업이다.", "sources": ["2004두2059"]},
+  "merger_transfer": {"text": "합병에 따른 주식 이전도 주식의 양도다.", "sources": ["2010두7208", "2015두1984"]},
+  "capital_tx": {"text": "시행령이 든 자본거래에 제3자 직접배정 저가발행은 포함되지 않는다.", "sources": ["2015두50085"]},
+  "contingent_royalty": {"text": "한·미 협약상 양도대가가 사용료가 되는 것은 조건부 변동대가뿐이다.", "sources": ["2022두33507", "2022두66002", "2023두54761", "2024두65607"]},
+  "capital_asset_us": {"text": "한·미 협약 제16조의 자본적 자산은 1976년 미국 내국세법 §1221 기준이며 사업용 감가상각 자산은 빠진다.", "sources": ["2022두33507", "2022두66002", "2023두54761", "2024두65607"]},
+  "entity": {"text": "분배형 영리단체는 1거주자로 과세할 수 없고, 별개의 권리·의무 주체면 단체에, 아니면 구성원에게 과세한다.", "sources": ["2010두5950", "2011두4411", "2011두7311"]}
+ },
+ "statutes": [
+  {"law": "법인세법", "article": "제93조", "note": "1999. 1. 1.~. data/statutes/법인세법/법률/제93조/index.tsv"},
+  {"law": "법인세법", "article": "구 제55조", "note": "1968~1998. data/statutes/법인세법/법률/제55조/index.tsv"},
+  {"law": "법인세법 시행령", "article": "구 제122조, 제132조", "note": "data/statutes/법인세법/시행령/제132조/index.tsv"}
+ ]
+}

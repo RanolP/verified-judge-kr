@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : (w.claim .tribunal).made = true
   /-- [s17] 원문: "재조사하여 그 결과에 따라 과세표준과 세액을 경정하라는 취지의 이 사건 재조사결정을 하였고" -/
   f3 : (w.claim .tribunal).reinvest = true
-  /-- [s18] 원문: "이에 원고는 2009. 3. 9. 조세심판원장에게 다시 심판청구(이하 ‘이 사건 재심판청구’라 한다)를 하여" -/
+  /-- [s17] 원문: "2008. 12. 12. 원고에게 ‘원고가 소외 회사의 실질적 대표자로 판단된다’는 이유로 이 사건 종합소득세 부과처분이 정당하다는 내용의 재조사결과를 통지하였다" -/
   f4 : ∃ d, (w.claim .tribunal).followup = some d ∧ toDays d ≤ toDays 20090309
   /-- [s18] 원문: "2010. 1. 27. 이 사건 종합소득세 부과처분의 취소 등을 구하는 이 사건 소를 제기하였다" -/
   f5 : w.suitFiled = some 20100127

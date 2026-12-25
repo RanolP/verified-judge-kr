@@ -1,6 +1,6 @@
 {
  "area": "gift38",
- "title": "자본거래 등에 따른 이익의 증여 (상속세 및 증여세법 제38조~제42조의3, 구 제41조·제45조의5, 제45조의3)",
+ "title": "자본거래 등에 따른 이익의 증여 (상속세 및 증여세법 제38조~제45조의5)",
  "lean_ns": "VJK.Gift.CapitalDeal",
  "lean_dir": "VerifiedJudgeKr/Gift/CapitalDeal",
  "rules_module": "VerifiedJudgeKr.Gift.CapitalDeal.Rules",
@@ -8,228 +8,187 @@
  "base": "World.base",
  "goals": {
   "lawful": [
-   "Taxable w",
-   "SpecCorp w",
-   "SpecGain w",
-   "AcqFits w",
-   "FormFits w",
-   "Timely w"
+   "ListingNewShare w",
+   "SpecificLossCorp w",
+   "NotExemptOffering w"
   ],
   "unlawful": [
-   "¬ Taxable w",
-   "Excepted w"
+   "¬ Lawful w",
+   "¬ Lawful w ∧ ¬ GeneralClauseOk w",
+   "NegativePartExcluded w"
   ],
   "undetermined": []
  },
  "weak_goals": [
-  "SpecCorp w",
-  "SpecGain w",
-  "AcqFits w",
-  "FormFits w",
-  "Timely w"
+  "ListingNewShare w",
+  "SpecificLossCorp w",
+  "NotExemptOffering w",
+  "NegativePartExcluded w"
  ],
  "conclusion_ko": {
-  "lawful": "처분 근거 규정의 과세요건을 갖췄다(처분 적법)",
-  "unlawful": "과세요건을 갖추지 못했거나 제외 규정에 해당한다(처분 위법)",
+  "lawful": "그 과세(또는 다툼 있는 요건)는 적법하다",
+  "unlawful": "그 과세(또는 다툼 있는 부분)는 위법하다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
- "whole_text_fields": [
-  "lawBefore",
-  "decreeBefore"
- ],
+ "whole_text_fields": [],
  "evaluative": [
-  "relatedHeld",
+  "sellerUnderwriter",
+  "outsideSpecificCorp",
+  "issuedBelowValue",
   "justCause",
-  "deemedOffering",
-  "viaUnderwriter",
-  "reorgLike",
-  "riseLike",
-  "lacksMeans",
-  "similarCorpDeal",
-  "giftConcept",
-  "art35Met",
-  "largeAltMet"
+  "objectivelyAbnormal",
+  "specialCircumstance",
+  "related",
+  "majorHolderRelated",
+  "claimExtinct"
  ],
  "rule_predicates": [
-  "lawOn",
-  "lawOff",
-  "decreeOn",
-  "decreeOff",
-  "TieOk",
-  "Related",
-  "Major",
-  "Below",
-  "Above",
-  "AmountOrRatio",
-  "BothNonPos",
-  "MarkedGap",
-  "InForce",
-  "Fits",
-  "IncreaseExtOn",
-  "Threshold2004",
-  "IncreaseReq",
-  "OfferingExcluded",
-  "SpecCorp",
-  "SpecDeal",
-  "ShareGain",
-  "SpecGain",
-  "AcqFits",
-  "Within",
-  "Timely",
-  "ListingThreshold",
-  "FromIssuer",
-  "ConvReq",
-  "RelatedOrNoCause",
-  "UseGain",
-  "ReorgGain",
-  "RiseCauseOk",
-  "RatioOver",
-  "HoldOver",
-  "Req",
-  "Meets",
-  "Limits",
-  "WithinLimits",
-  "Taxable",
-  "Excepted",
-  "FormFits"
+  "posPart",
+  "GainPerShare",
+  "RawDiff",
+  "NegativePartExcluded",
+  "CalcOk",
+  "GainExists",
+  "BeforeValueOk",
+  "LossCorp",
+  "LossCorpOk",
+  "SpecificLossCorp",
+  "MergerThresholdOk",
+  "ServiceValuationOk",
+  "ExchangeFormOk",
+  "ReorgFormOk",
+  "ServiceNotLoan",
+  "NotExemptOffering",
+  "ListingOriginOk",
+  "ListingNewShare",
+  "CauseOk",
+  "UnderwriterRoute",
+  "ConvertibleRouteOk",
+  "GeneralClauseOk",
+  "LoanClaimOk",
+  "VoidDecree",
+  "DecreeOk",
+  "DeemedDecreeOk",
+  "Lawful"
  ],
  "doctrines": {
-  "share_value_comparison": {
-   "text": "특정법인 주주의 이익은 거래 전·후 1주당 가액을 비교해 산정하고, 전·후 모두 부수이면 증가분이 없다",
+  "zero_floor": {
+   "text": "거래 전후 1주당 가액의 부수 부분은 증가한 이익이 아니다(전후 모두 부수이면 이익이 없다)",
    "sources": [
     "2003두4249",
-    "2006두19693",
+    "2003두11872",
+    "2004두4727",
+    "2004두4734",
+    "2006두19693"
+   ]
+  },
+  "before_after": {
+   "text": "증가된 1주당 가액은 거래 전후의 가액을 비교하여 산정해야 하고 거래가액만을 주식수로 나누어 산정할 수 없다",
+   "sources": [
+    "2003두4249",
     "2004두4727",
     "2004두4734"
    ]
   },
-  "negative_as_zero": {
-   "text": "거래 전 1주당 가액이 부수이면 0원으로 보고, 부수의 절대치가 줄어든 부분은 이익이 아니다",
-   "sources": [
-    "2004두4727",
-    "2004두4734",
-    "2003두11872"
-   ]
-  },
-  "decree31_6_void": {
-   "text": "구 시행령 제31조 제6항(2003. 12. 30. 개정, 2014. 2. 21. 개정)은 무효이고 2010. 1. 1.~2016. 2. 4. 증여분은 모법만으로 과세할 수 없다",
+  "void_decree": {
+   "text": "구 영 제31조 제6항의 2003년(제18177호)·2014년(제25195호) 개정분은 모법의 위임범위를 벗어나 무효다",
    "sources": [
     "2006두19693",
     "2008두747",
     "2015두45700",
     "2019두35695",
-    "2019두39635",
-    "2019두56319",
-    "2021두33937"
+    "2019두56319"
    ]
   },
-  "current_year_loss": {
-   "text": "이월결손금이 없으면 증여일이 속하는 사업연도 개시일부터 증여일까지 손금이 익금을 넘어야 결손금이 있는 법인이다",
+  "before_value": {
+   "text": "증자 전 1주당 평가가액은 증자 전 시점을 기준으로 하며 증자 후 매매거래가액을 쓸 수 없다",
    "sources": [
-    "2014두5392",
+    "2007두5110"
+   ]
+  },
+  "year_loss": {
+   "text": "이월결손금이 없어도 증여일이 속하는 사업연도의 결손금이 있으면 결손법인이다",
+   "sources": [
     "2008두6813"
    ]
   },
-  "limits": {
-   "text": "개별 규정이 과세의 범위와 한계를 정했으면 거기서 빠진 거래는 일반 규정(증여 개념)으로 과세할 수 없다",
+  "loss_until_gift": {
+   "text": "이월결손금이 없는 법인은 사업연도 개시일부터 증여일까지의 손금이 익금을 초과해야 결손금이 있는 법인이다",
    "sources": [
-    "2013두13266",
-    "2014두5392",
-    "2013두15224",
-    "2013두25177",
-    "2015두40941",
-    "2015두41821",
-    "2016두55926",
-    "2020두53224",
-    "2022두62208",
-    "2021두44951"
+    "2014두5392"
    ]
   },
-  "section40_not_exclusive": {
-   "text": "제40조의 요건을 못 갖춰도 구 제42조 제1항 제3호의 요건을 갖추면 그에 따라 과세할 수 있다",
+  "per_company": {
+   "text": "다자간 합병의 대주주 합병차익 3억원 요건은 주가가 과대평가된 합병당사법인별로 판단한다",
    "sources": [
-    "2018두65538"
+    "2011두18427"
    ]
   },
-  "share_exchange": {
-   "text": "주식의 포괄적 교환에는 제39조·제35조가 아니라 구 제42조 제1항 제3호를 적용한다",
+  "service_market_value": {
+   "text": "용역 무상제공의 증여재산가액은 시가로 산정하며(법 제42조 제1항 제2호 후단, 영 제31조의9 제2항 제1호) 금전 저리대부 규정을 유추적용할 수 없다",
+   "sources": [
+    "2011두18458"
+   ]
+  },
+  "exchange_reorg": {
+   "text": "주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에는 법 제35조나 제39조가 아니라 제42조 제1항 제3호를 적용해야 한다",
    "sources": [
     "2011두23047",
     "2012두6797",
     "2012두27787"
    ]
   },
-  "money_loan_not_service": {
-   "text": "금전의 무상대여는 구 제42조 제1항 제2호의 용역 제공이 아니다",
+  "gift_not_reorg": {
+   "text": "법인에 대한 단순한 재산 증여는 제42조 제1항 제3호의 사업양수도·조직변경 등에 해당하지 않는다",
+   "sources": [
+    "2013두13266",
+    "2013두15224",
+    "2013두25177"
+   ]
+  },
+  "complete_limit": {
+   "text": "개별 가액산정규정이 과세의 한계를 설정한 경우 제외된 이익은 제2조 제3항으로 과세할 수 없다(법인세를 부담한 법인에 대한 재산 증여)",
+   "sources": [
+    "2013두13266",
+    "2013두15224",
+    "2013두25177",
+    "2014두5392",
+    "2020두53224",
+    "2021두44951",
+    "2022두62208"
+   ]
+  },
+  "listing_origin": {
+   "text": "설립 단계 인수 주식, 증여·취득 주식이나 증여재산에 기초하지 않은 신주는 상장이익 과세대상이 아니다",
+   "sources": [
+    "2015두40941",
+    "2015두41821",
+    "2016두55926"
+   ]
+  },
+  "new_share_included": {
+   "text": "제41조의3 제6항의 신주에는 당초 취득 주식에 기초한 유상신주·무상신주가 포함된다",
+   "sources": [
+    "2013두14559",
+    "2020두52405"
+   ]
+  },
+  "loan_not_service": {
+   "text": "금전 무상대여의 이자 상당 이익은 제42조 제1항 제2호의 용역 무상제공 이익이 아니고, 특수관계 없는 자 간에는 제2조 제3항으로도 과세할 수 없다",
    "sources": [
     "2014두37924"
    ]
   },
-  "deemed_offering": {
-   "text": "모집방법 배정 제외에는 간주모집도 포함된다(2016. 2. 5. 전 증여분)",
-   "sources": [
-    "2011두198",
-    "2012두25712"
-   ]
-  },
   "discount_over_limit": {
-   "text": "발행규정의 할인율 한도를 넘겨 배정했으면 간주모집 요건을 채워도 모집방법이 아니다",
+   "text": "주주배정 증자의 실권주를 발행규정 제한보다 높은 할인율로 제3자에게 배정하면 모집방법 배정 비과세에 해당하지 않는다",
    "sources": [
     "2014두14976"
    ]
   },
-  "both_nonpositive_increase": {
-   "text": "고가 증자에서 증자 후 1주당 가액이 영 이하인 부분은 실권주주가 이익을 얻은 것이 아니다",
+  "extinct_claim": {
+   "text": "특수관계인의 특정법인에 대한 대여금 채권이 소멸시효 완성으로 소멸한 뒤에는 금전 무상대부에 의한 증여의제 과세를 할 수 없다",
    "sources": [
-    "2003두11872"
-   ]
-  },
-  "per_merging_corp": {
-   "text": "다자간 합병에서 기준금액은 주가가 과대평가된 합병당사법인별로 판단한다",
-   "sources": [
-    "2011두18427"
-   ]
-  },
-  "new_shares": {
-   "text": "상장 이익의 신주에는 당초 취득 주식에 기초한 무상·유상 신주와 증여받은 재산으로 인수한 신주가 들고, 그와 무관한 신주와 설립 때 발기인 인수는 들지 않는다",
-   "sources": [
-    "2013두14559",
-    "2020두52405",
-    "2016두55926",
-    "2015두40941",
-    "2015두41821"
-   ]
-  },
-  "underwriter": {
-   "text": "제40조의 인수인은 자본시장법 제9조 제12항의 인수인이고 투자자의 지위에서 취득한 자는 인수인이 아니다",
-   "sources": [
-    "2017두52030",
-    "2017두55268",
-    "2017두57899",
-    "2017두47847",
-    "2017두49560",
-    "2018두33449"
-   ]
-  },
-  "market_minus_price": {
-   "text": "재산사용·용역의 이익은 시가와 대가의 차액으로 산정하고 다른 조문의 산식을 유추할 수 없다",
-   "sources": [
-    "2011두18458"
-   ]
-  },
-  "no_avoidance_intent": {
-   "text": "증여의사나 조세회피 목적은 요건이 아니다",
-   "sources": [
-    "2004두4727",
-    "2004두4734"
-   ]
-  },
-  "no_self_gift": {
-   "text": "지배주주가 특수관계법인의 주주이기도 해도 자기증여라 하여 과세대상에서 빠지지 않는다",
-   "sources": [
-    "2017두52795",
-    "2017두45742",
-    "2020두52214"
+    "2025두34494"
    ]
   }
  },
@@ -243,30 +202,13 @@
   "data/statutes/상속세및증여세법/법률/제41조의3/index.tsv",
   "data/statutes/상속세및증여세법/법률/제41조의5/index.tsv",
   "data/statutes/상속세및증여세법/법률/제42조/index.tsv",
-  "data/statutes/상속세및증여세법/법률/제42조의2/index.tsv",
-  "data/statutes/상속세및증여세법/법률/제42조의3/index.tsv",
   "data/statutes/상속세및증여세법/법률/제45조의3/index.tsv",
   "data/statutes/상속세및증여세법/법률/제45조의5/index.tsv",
-  "data/statutes/상속세및증여세법/법률/제2조/index.tsv",
-  "data/statutes/상속세및증여세법/법률/제4조/index.tsv",
-  "data/statutes/상속세및증여세법/법률/제35조/index.tsv",
   "data/statutes/상속세및증여세법/시행령/제28조/index.tsv",
   "data/statutes/상속세및증여세법/시행령/제29조/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제29조의2/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제29조의3/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제30조/index.tsv",
   "data/statutes/상속세및증여세법/시행령/제31조/index.tsv",
   "data/statutes/상속세및증여세법/시행령/제31조의2/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제31조의3/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제31조의5/index.tsv",
   "data/statutes/상속세및증여세법/시행령/제31조의6/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제31조의9/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제32조/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제32조의2/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제32조의3/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제34조의2/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제34조의3/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제34조의4/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제34조의5/index.tsv"
+  "data/statutes/상속세및증여세법/시행령/제31조의9/index.tsv"
  ]
 }

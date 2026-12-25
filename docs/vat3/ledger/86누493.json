@@ -18,87 +18,87 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 박철민 외 1인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 부산진세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "대구고등법원 1986.6.20 선고 85구299 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고의 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "1.  원고 박 철홍에 대하여,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "원심판결 이유에 의하면, 원심은 그 거시증거에 의하여 원고들의 어머니 소외 함을훈은 남편이 사망하여 원고들이 상속받은 그 판시 대지상에 건물을 원고들 명의로 건축하고 원고들을 포함한 자녀들의 생계유지를 위하여 위 함을훈 명의로 자동차정비사업허가를 받아 위 건물에서 자동차정비사업을 경영하여온 사실을 인정한 다음,",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "원고들의 위 함을훈에 대한 위 대지 및 건물의 임대용역의 공급은 사업상의 목적에서가 아니라 원고들이 모두 미성년자들로서 위 함을훈이가 그들의 학비 및 생계비를 조달하여 공급하여 왔으므로 같은 가족의 구성원으로 되어 있는 가계를 관리, 유지하기 위한 목적에서 이루어진 것이므로 원고들은",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s12",
    "text": "부가가치세법 제2조 소정의 사업상 독립적으로 용역을 공급하는 자에게는 해당하지 아니하고 따라서 원고 박철홍에 대한 이 사건 부가가치세부과처분은 위법하다고 판시하고 있는바, 기록에 비추어 살펴보아도 원심의 사실인정은 수긍이 가고, 거기에 소론과 같이 부가가치세법상의 납세의무자에 대한 법리를 오해하였거나 이유불비, 이유모순의 위법이 있다고 할 수 없으므로",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "이를 탓하는 논지는 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "2.  원고 박철민에 대하여,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "피고는 상고장에 상고이유를 기재하지 아니하였을 뿐 아니라 상고이유서 제출기간내에 상고이유서를 제출하지 아니하였으므로 역시 이유없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "3. 그러므로 상고를 기각하고, 상고 소송비용은 패소자인 피고의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s17",
    "text": "대법관 오성환(재판장) 이병후 이준승 윤관",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -106,8 +106,35 @@
    "id": "86누493-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19860923, dateIsJudgment := true, premise := some true, profit := some false",
-   "old_note": "모가 원고들이 상속받은 대지 위에 원고들 명의로 건물을 짓고 자녀들의 생계유지를 위하여 모 명의로 정비사업허가를 받아 경영하였다. 원고들의 모에 대한 대지·건물 임대용역의 공급은 사업상의 목적이 아니라 가족 구성원으로서 가계를 관리·유지하기 위한 목적에서 이루어진 것이어서 사업상 독립적으로 용역을 공급하는 자에 해당하지 않는다고 본 원심을 수긍하였다. 사업"
+   "old_note": "모가 원고들이 상속받은 대지 위에 원고들 명의로 건물을 짓고 자녀들의 생계유지를 위하여 모 명의로 정비사업허가를 받아 경영하였다. 원고들의 모에 대한 대지·건물 임대용역의 공급은 사업상의 목적이 아니라 가족 구성원으로서 가계를 관리·유지하기 위한 목적에서 이루어진 것이어서 사업상 독립적으로 용역을 공급하는 자에 해당하지 않는다고 본 원심을 수긍하였다. 사업",
+   "court_conclusion": "unlawful",
+   "conclusion": {
+    "src": "s12",
+    "quote": "원고 박철홍에 대한 이 사건 부가가치세부과처분은 위법하다고 판시하고 있는바"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "원고들의 위 함을훈에 대한 위 대지 및 건물의 임대용역의 공급은",
+     "prop": "w.supplier = some .subject"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "사업상의 목적에서가 아니라",
+     "prop": "¬ w.businessPurpose",
+     "note": "원심의 평가를 이 법원이 수긍함: s12"
+    }
+   ],
+   "model": "supplier := some .subject",
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "가족의 가계를 유지하기 위한 임대는 사업상 공급이 아니라는 일반 규칙이 조문·법리에 없다. \"사업상의 목적이 아니\"라는 판단은 다툼의 답 자체다.",
+   "same_case_doctrine": []
   }
  ]
 }
