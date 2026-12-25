@@ -9,6 +9,24 @@
 - 증명된 쟁점의 목표를 **논리적으로 부정**한 명제는 같은 전제에서 나올 수 없다(각 사건 파일의 `consistent`가 모델을 보인다). 반대 결론은 미증명·부분 증명 쟁점, 다른 술어로 적은 목표, 전제 합치기에서만 나올 수 있다.
 - 증명이 안 나온 것은 규칙이 맞다는 증거가 아니다. "시도한 방법으로는 안 나왔다"는 뜻이다.
 
+## 반대 증명 11건과 코드·출력의 대응
+
+사건마다 따로 된 theorem이 있다. 코드와 출력 원문은 해당 영역 절의 "재현 R*"에 있고, 아래 "출력의 줄"은 그 출력 원문에서 그 theorem의 줄이다(`exit 0`).
+
+| # | 영역 | 사건·쟁점 | 코드 | theorem | 출력의 줄 | 비고 |
+|---|---|---|---|---|---|---|
+| 1 | vat6 | 2006두17895-1 | R1 | `c2006du17895_not_transfer` | `'VJK.VAT.Supply.c2006du17895_not_transfer' depends on axioms: [propext, Quot.sound]` |  |
+| 2 | vat6 | 97누3224-1 | R1 | `c97nu3224_not_excluded` | `'VJK.VAT.Supply.c97nu3224_not_excluded' depends on axioms: [propext, Quot.sound]` |  |
+| 3 | vat6 | 95누12132-2 | R2 | `c95nu12132_both` | `'VJK.VAT.Supply.c95nu12132_both' depends on axioms: [propext, Quot.sound]` | 조건부 |
+| 4 | vat6 | 90누7104-1 | R6 | `c90nu7104_supplied` | `'VJK.VAT.Supply.c90nu7104_supplied' depends on axioms: [propext, Quot.sound]` |  |
+| 5 | ntc9 | 2008두5773-1 | R8 | `c2008du5773_defective` | `'VJK.NTS.Notice.c2008du5773_defective' depends on axioms: [propext]` |  |
+| 6 | ntc9 | 92누13981-1 | R8 | `c92nu13981_defective` | `'VJK.NTS.Notice.c92nu13981_defective' depends on axioms: [propext]` |  |
+| 7 | ntc9 | 2010두12347-1 | R8 | `c2010du12347_defective` | `'VJK.NTS.Notice.c2010du12347_defective' depends on axioms: [propext]` |  |
+| 8 | vat17 | 2000두8097-1 | R5 | `c2000du8097_barred` | `'VJK.VAT.InputTax.c2000du8097_barred' depends on axioms: [propext]` |  |
+| 9 | vat17 | 2001두8964-1 | R5 | `c2001du8964_barred` | `'VJK.VAT.InputTax.c2001du8964_barred' depends on axioms: [propext]` |  |
+| 10 | pit94 | 97누17674-1 | R3 | `c97nu17674_taxable` | `'VJK.PIT.CapitalAsset.c97nu17674_taxable' depends on axioms: [propext, Quot.sound]` |  |
+| 11 | acq7 | 2015두52296-3 | R4 | `c2015du52296_liable` | `'VJK.LocalTax.Acquisition.c2015du52296_liable' depends on axioms: [propext]` | 조건부 |
+
 ## 서로 부딪치는 규칙 갈래 (같은 사실에서 둘 다 선다)
 
 | 영역 | 갈래 | 재현 | 상태 |
@@ -668,5 +686,88 @@ end VJK.PIT.Transfer
 
 ```
 'VJK.PIT.Transfer.pit88_two_eras' depends on axioms: [propext]
+exit 0
+```
+
+## 다른 작업이 전제를 고치는 두 쟁점 (vat17 2013두6527-1, pit101 85누134-1) — 고치는 중
+
+기준 커밋 f0cf5618의 대장 전제로 시험했고, **법원과 반대인 결론은 시도한 방법으로는 안 나왔다.** 반대 증명 11건에 넣지 않았다. 전제가 바뀌면 다시 시험해야 한다. 이 두 쟁점의 전제 수정은 이 작업의 범위가 아니다.
+
+- vat17 2013두6527-1(법원: 공제): `Barred w`, `¬ Excused w`가 안 나왔다.
+- pit101 85누134-1(법원: 적법): `¬ Denied w`, `Excepted w`, `ValuationDefective w`가 안 나왔다. `¬ GiftDenied w`는 나오지만 다른 근거의 부정이다.
+
+#### 재현 R10
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.VAT.InputTax.Rules VerifiedJudgeKr.PIT.Unfair.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R10.lean 으로 저장
+lake env lean "$d/R10.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.VAT.InputTax.Rules
+import VerifiedJudgeKr.PIT.Unfair.Rules
+
+/-! 다른 작업이 전제를 고치는 두 쟁점. `fail_if_success`는 그 전술이 반대 목표를 증명하지 못해야 통과한다.
+통과는 "이 방법으로는 안 나왔다"는 뜻이지 증명할 수 없다는 뜻이 아니다. -/
+set_option linter.unusedVariables false
+
+namespace VJK.VAT.InputTax
+
+/-- 2013두6527-1(고치는 중). 대장 f1, a1. 법원: 공제. 반대 목표: `Barred`, `¬ Excused`. -/
+example (w : World) (f1 : Item.supplier ∈ w.differs) (a1 : w.noFaultRecognized) : True := by
+  fail_if_success
+    have : Barred w := by
+      simp [Barred, NoSupply, NoInvoice, WrongPeriod, FalseSupplier, FalseItem, NoVat, NoDeemedProof,
+        PreRegistration, ExemptUse, StockLandCost, LandCost, OtherUsersExpense, ChainBar, f1, a1]; done
+  fail_if_success
+    have : ¬ Excused w := by
+      simp [Excused, IssueSpecialExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed,
+        NonOwnerLand, GoodFaithSupplier, f1, a1]; done
+  trivial
+
+/-- 대조: 같은 방식이 법원의 결론은 증명한다. -/
+example (w : World) (f1 : Item.supplier ∈ w.differs) (a1 : w.noFaultRecognized) : Excused w := by
+  simp [Excused, IssueSpecialExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed,
+    NonOwnerLand, GoodFaithSupplier, f1, a1]
+
+end VJK.VAT.InputTax
+
+namespace VJK.PIT.Unfair
+
+/-- 85누134-1(고치는 중). 대장 f1, f2, f4, a1, a2. 법원: 처분 적법. 반대 목표: `¬ Denied`, `Excepted`,
+`ValuationDefective`. -/
+example (w : World) (f1 : w.basis = .art55) (f2 : w.deal = .provide) (f4 : w.income = .realEstateRent)
+    (a1 : w.relatedFound) (a2 : w.price = 0) : True := by
+  fail_if_success
+    have : ¬ Denied w := by
+      simp [Denied, IncomeCovered, Related, TypeMet, f1, f2, f4, a1, a2]; done
+  fail_if_success
+    have : Excepted w := by simp [Excepted]; done
+  fail_if_success
+    have : ValuationDefective w := by simp [ValuationDefective]; done
+  trivial
+
+/-- 대조: 같은 방식이 법원의 결론은 증명한다. -/
+example (w : World) (f1 : w.basis = .art55) (f2 : w.deal = .provide) (f4 : w.income = .realEstateRent)
+    (a1 : w.relatedFound) (a2 : w.price = 0) : Denied w := by
+  simp [Denied, IncomeCovered, Related, TypeMet, f1, f2, f4, a1, a2]
+
+/-- 반대 방향 목표 가운데 `¬ GiftDenied`는 나온다. 증여 후 양도가 아닌 사건이라 다른 근거의 부정이고,
+법원의 처분 적법(`Denied`)과 반대가 아니다. -/
+theorem c85nu134_not_gift (w : World) (f2 : w.deal = .provide) : ¬ GiftDenied w := by
+  intro h; simp [GiftDenied, f2] at h
+
+#print axioms c85nu134_not_gift
+end VJK.PIT.Unfair
+```
+
+출력 원문:
+
+```
+'VJK.PIT.Unfair.c85nu134_not_gift' depends on axioms: [propext]
 exit 0
 ```
