@@ -233,3 +233,18 @@ lake env lean "$D/R1_cit93.lean"
 - 법원이 과세 위법이라 한 19개 쟁점에서 `¬ Shielded w`가 증명된다. 법원은 국내원천 여부나 다른 요건에서 위법이라 했고 조약 차단을 부정한 것이 아니다(마). 사용료 쟁점의 한·미 조약은 `Relief`가 아니라 `UsePlaceTreaty`로 `Source`에 걸린다.
 - 합친 전제 9개 판결은 쟁점끼리 모순이라 버렸다.
 
+## cit40
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 39 | 20 | 88 | 82 | 465 | 0 |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 4/10. 부정 목표 개선판(2차)도 돌렸다.
+- 1차에서 시간·재귀 한도 오류: 16건. 합친 전제: 명령 90개, 오류 34개, 모순이라 버린 판결 4개.
+- 시험하지 못한 갈래(19): `Ref.goodsReady`, `Ref.assetPart`, `Ref.assetFirst`, `Ref.assetDelivered`, `Ref.assetUsed`, `Ref.lease`, `Ref.interest`, `Ref.interestAccrued`, `Ref.leaseReceived`, `Ref.leaseAccrued`, `Ref.finInterest`, `Ref.service`, `Ref.progress`, `Ref.progressDelivered`, `Ref.cost`, `Ref.claim`, `Ref.acquired`, `Ref.disputed`, `Ref.practice` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 6개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+**사건 전제로는 반대 증명이 시도한 방법으로는 안 나왔다.** `NotAttributed`가 걸린 2011두18120-2·89누6426-1은 처분 방향(`disp`)까지 보면 법원과 같은 방향이다(마). 처음 시간 초과한 16개 명령은 `maxHeartbeats 400000`으로 다시 돌려 적중 0, 오류 0이다.
+
+`Ref`의 갈래 둘이 다른 연도를 내면 `Upheld`와 `Struck`이 함께 선다(합성 세계, 아래 "충돌" 절 S4).
+
