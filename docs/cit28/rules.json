@@ -57,7 +57,8 @@
   "revenueMet",
   "mandatoryHolding",
   "otherListedMet",
-  "demolitionForeseen"
+  "demolitionForeseen",
+  "demolitionPeriodMet"
  ],
  "rule_predicates": [
   "LendingLike",
