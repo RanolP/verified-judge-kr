@@ -26,7 +26,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: regardless_of_report
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -40,6 +40,9 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 1983-05-10 선고 82구321 · a10] 원문: "원고작성의 건설가계정장부상 취득가액인 금6,282,776,428원을 과세표준으로 하여"
   상급심에서 파기·배척되지 않음: 처분의 내용으로 당사자 사이에 다툼 없는 사실 -/
   f5 : w.basis = some .actual
+  /-- [원심 서울고등법원 1983-05-10 선고 82구321 · a10] 원문: "상가 및 지하주차장 건물(이하 이건 건물이라 한다) 신축을 위한 건축허가를 득하고"
+  상급심에서 파기·배척되지 않음: 신축 취득은 당사자 사이에 다툼 없는 경위. 상고는 과세표준과 과세대상만 다투었고 기각 -/
+  f6 : w.cause = some .construction
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -49,7 +52,9 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualBaseOk w := by
   have ho : OldRegime w := by simp only [OldRegime, lawOff, hf.f1, hf.f4]; decide
   have h : lawOn w 2593 19730401 := by simp only [lawOn, hf.f1, hf.f4]; decide
-  exact ⟨hf.f5, ho, .corpBooks, h, hf.f3, ha.a1⟩
+  have hx : ¬ Para5Excluded w := by simp [Para5Excluded, Gratuitous, lawOn, hf.f1, hf.f4, hf.f6]
+  have hs : ¬ SimpleExchange w := by simp [SimpleExchange, hf.f6]
+  exact actualBaseOk_intro w .corpBooks hf.f5 ho ⟨h, hf.f3, ha.a1⟩ hx hs (by decide) (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -59,10 +64,11 @@ def model : World :=
     corpBooks := some true
     booksProve := True
     acqDate := 19810716
-    basis := some .actual }
+    basis := some .actual
+    cause := some .construction }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

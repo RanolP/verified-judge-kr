@@ -499,6 +499,16 @@
       "how": "undisturbed",
       "note": "처분의 내용으로 당사자 사이에 다툼 없는 사실"
      }
+    },
+    {
+     "name": "f6",
+     "src": "a10",
+     "quote": "상가 및 지하주차장 건물(이하 이건 건물이라 한다) 신축을 위한 건축허가를 득하고",
+     "prop": "w.cause = some .construction",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "신축 취득은 당사자 사이에 다툼 없는 경위. 상고는 과세표준과 과세대상만 다투었고 기각"
+     }
     }
    ],
    "assessments": [
@@ -513,13 +523,13 @@
     "regardless_of_report"
    ],
    "status": "proved",
-   "model": "corpBooks := some true\nbooksProve := True\nacqDate := 19810716\nbasis := some .actual",
+   "model": "corpBooks := some true\nbooksProve := True\nacqDate := 19810716\nbasis := some .actual\ncause := some .construction",
    "note": "f3: 원고가 법인(주식회사)이라는 것은 당사자 표시(s1)에만 있고, 법원은 원고 작성의 건설가계정장부에 제111조 제5항의 법인장부 규정을 적용했다. 신고를 하지 않았다는 부분은 '하지 아니하였다 하더라도'라는 양보 구절이어서 filed = some false로 옮기지 않았다. 발전설비 쟁점(s17-s22)은 과세대상 문제로 이 쟁점 밖이다.",
    "same_case_doctrine": [
     "regardless_of_report"
    ],
    "goal": "ActualBaseOk w",
-   "proof": "have ho : OldRegime w := by simp only [OldRegime, lawOff, hf.f1, hf.f4]; decide\nhave h : lawOn w 2593 19730401 := by simp only [lawOn, hf.f1, hf.f4]; decide\nexact ⟨hf.f5, ho, .corpBooks, h, hf.f3, ha.a1⟩"
+   "proof": "have ho : OldRegime w := by simp only [OldRegime, lawOff, hf.f1, hf.f4]; decide\nhave h : lawOn w 2593 19730401 := by simp only [lawOn, hf.f1, hf.f4]; decide\nhave hx : ¬ Para5Excluded w := by simp [Para5Excluded, Gratuitous, lawOn, hf.f1, hf.f4, hf.f6]\nhave hs : ¬ SimpleExchange w := by simp [SimpleExchange, hf.f6]\nexact actualBaseOk_intro w .corpBooks hf.f5 ho ⟨h, hf.f3, ha.a1⟩ hx hs (by decide) (by decide)"
   }
  ],
  "lower_sources": [

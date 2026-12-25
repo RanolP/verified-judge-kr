@@ -429,9 +429,13 @@ def Para2Base (w : World) : Basis → Prop
   | .standard => w.filed = some false ∨ ∃ r s, w.reportedAmt = some r ∧ w.standardAmt = some s ∧ r ≤ s
   | _ => False
 
-/-- 사실상의 취득가격을 과세표준으로 삼았고 제5항 본문 사유가 있다(적법).
-괄호의 제외 사유가 없다는 것까지 말하지는 않는다. -/
-def ActualBaseOk (w : World) : Prop := w.basis = some .actual ∧ Para5 w
+/-- 사실상의 취득가격을 과세표준으로 삼았고, 제5항 괄호가 빼는 취득도 단순교환도 아니며, 막히지 않은 제5항 사유가 있다(적법).
+괄호("…를 제외한다")로 빠지는 취득에는 제5항이 적용되지 않으므로 괄호가 본문보다 앞선다. 단순교환은 [법리](2013두11680).
+증서 사유는 제6항 단서에, 제5호 사유는 신고가액과 다른 금액에 막힌다. 그래서 `ActualBaseBarred`와 함께 서지 않는다
+(`not_actualOk_and_barred`). -/
+def ActualBaseOk (w : World) : Prop :=
+  OldRegime w ∧ w.basis = some .actual ∧ ¬ Para5Excluded w ∧ ¬ SimpleExchange w ∧
+    ∃ g, GroundMet w g ∧ (g = .deed → ¬ Para6Floor w) ∧ (g = .report → ¬ OffReport w)
 
 /-- 사실상의 취득가격을 과세표준으로 삼았으나 그럴 수 없는 취득이다(위법).
 제5항 사유가 없거나, 괄호로 빠지거나, 단순교환이거나, 제6항 단서에 걸리거나(증서 사유뿐일 때),
@@ -447,10 +451,11 @@ def DefaultBaseOk (w : World) : Prop :=
   OldRegime w ∧ (∃ b, w.basis = some b ∧ Para2Base w b) ∧
     (¬ Para5 w ∨ Para5Excluded w ∨ SimpleExchange w)
 
-/-- 신고가액 또는 시가표준액을 과세표준으로 삼았으나 제5항 본문 사유가 있어 사실상의 취득가격에 의해야 한다(위법).
-`ActualBaseOk`와 같이 괄호의 제외 사유가 없다는 것까지 말하지는 않는다. 신고가액이 사실상의 취득가격과 같은 경우도 가르지 않는다. -/
+/-- 신고가액 또는 시가표준액을 과세표준으로 삼았으나 제5항 본문 사유가 있고 괄호의 제외 사유도 단순교환도 아니어서
+사실상의 취득가격에 의해야 한다(위법). `DefaultBaseOk`와 함께 서지 않는다(`not_defaultOk_and_barred`).
+신고가액이 사실상의 취득가격과 같은 경우는 가르지 않는다. -/
 def DefaultBaseBarred (w : World) : Prop :=
-  (w.basis = some .reported ∨ w.basis = some .standard) ∧ Para5 w
+  (w.basis = some .reported ∨ w.basis = some .standard) ∧ Para5 w ∧ ¬ Para5Excluded w ∧ ¬ SimpleExchange w
 
 /-- (요건 하나) 구 제111조·제10조 체계에서 사실상의 취득가격을 과세표준으로 삼았으나 사유 `g`로는 그럴 수 없다.
 법원이 처분의 근거로 내세워진 사유 하나만 판단한 쟁점에 쓴다.
@@ -647,10 +652,33 @@ theorem gratuitous_of_merger (w : World) (h : w.cause = some .merger) : Gratuito
 theorem para5_of_ground (w : World) (g : Ground) (ho : OldRegime w) (h : GroundMet w g) : Para5 w :=
   ⟨ho, g, h⟩
 
-/-- 제5항 사유가 있으면 사실상의 취득가격으로 한 처분은 적법하다. -/
+/-- 제외 사유·단순교환이 아니고 증서·신고 밖의 제5항 사유가 있으면 사실상의 취득가격으로 한 처분은 적법하다. -/
 theorem actualBaseOk_intro (w : World) (g : Ground) (hb : w.basis = some .actual) (ho : OldRegime w)
-    (h : GroundMet w g) : ActualBaseOk w :=
-  ⟨hb, ho, g, h⟩
+    (h : GroundMet w g) (hx : ¬ Para5Excluded w) (hs : ¬ SimpleExchange w) (hd : g ≠ .deed) (hr : g ≠ .report) :
+    ActualBaseOk w :=
+  ⟨ho, hb, hx, hs, g, h, fun e => absurd e hd, fun e => absurd e hr⟩
+
+/-- 사실상의 취득가격 처분에 대한 두 결론은 함께 서지 않는다. -/
+theorem not_actualOk_and_barred (w : World) : ¬ (ActualBaseOk w ∧ ActualBaseBarred w) := by
+  intro ⟨⟨ho, _, hx, hs, g, hg, hd, hr⟩, _, _, h⟩
+  rcases h with h | h | h | ⟨hf, h⟩ | ⟨hf, h⟩
+  · exact h ⟨ho, g, hg⟩
+  · exact hx h
+  · exact hs h
+  · by_cases e : g = .deed
+    · exact hd e hf
+    · exact h g e hg
+  · by_cases e : g = .report
+    · exact hr e hf
+    · exact h g e hg
+
+/-- 신고가액·시가표준액 처분에 대한 두 결론은 함께 서지 않는다. -/
+theorem not_defaultOk_and_barred (w : World) : ¬ (DefaultBaseOk w ∧ DefaultBaseBarred w) := by
+  intro ⟨⟨_, _, h⟩, _, hp, hx, hs⟩
+  rcases h with h | h | h
+  · exact h hp
+  · exact hx h
+  · exact hs h
 
 /-- 괄호로 빠지는 취득이면 사실상의 취득가격으로 한 처분은 위법하다. -/
 theorem actualBaseBarred_of_excluded (w : World) (ho : OldRegime w) (hb : w.basis = some .actual)
