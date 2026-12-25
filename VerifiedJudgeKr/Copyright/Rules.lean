@@ -604,8 +604,10 @@ inductive LacksStanding (w : World) : Prop
 inductive RecordExemptionInapplicable (w : World) : Prop
   /-- [법리] 제29조 제2항의 '판매용 음반'은 시중에 판매할 목적으로 제작된 음반이다(2010다87474). -/
   | notForMarket : w.recordMadeOnlyForOrderer → RecordExemptionInapplicable w
-  /-- 시중 판매 목적 없이 공연하려는 자에게 제공하려고 고정한 음반은 판매용 음반이 아니다(2023다290386, 2023다300443). -/
-  | storeService : w.fixedOnlyForStoreService → RecordExemptionInapplicable w
+  /-- 시중 판매 목적 없이 공연하려는 자에게 제공하려고 고정한 음반은 판매용 음반이 아니다(2023다290386, 2023다300443).
+  2016. 9. 23. 전의 공연에만 쓴다(법률 제14083호가 '판매용 음반'을 '상업적 목적으로 공표된 음반'으로 바꿈). -/
+  | storeService (d : Date) : w.fixedOnlyForStoreService → w.actDate = some d → d < 20160923 →
+      RecordExemptionInapplicable w
 
 /-- [법리] 침해를 예상하면서 용이하게 한 것은 방조다(2005도872). 공유 서비스 회원의 침해가 정범이다. -/
 def AidingSharing (w : World) : Prop :=

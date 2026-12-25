@@ -280,6 +280,13 @@
      "prop": "w.managedByClaimant"
     },
     {
+     "name": "f2",
+     "src": "s15",
+     "quote": "2013. 1. 무렵부터",
+     "prop": "w.actDate = some 20130101",
+     "note": "\"무렵\"이 붙은 달. 월 첫날로 적고 2016. 9. 23. 전이라는 점만 쓴다."
+    },
+    {
      "name": "f3",
      "src": "s15",
      "quote": "피고 매장의 재생장치를 통해 배경음악으로 재생하였다",
@@ -308,10 +315,10 @@
      "note": "고정 목적에 관한 이 법원의 판단. 암호화 등의 조치 사실([s14]·[s15] 참조)만으로는 고정 목적이 정해지지 않아 판단 전제로 받는다."
     }
    ],
-   "model": "managedByClaimant := True\nfixedOnlyForStoreService := True\nplayedMusicInStore := True\nholderLicense := False\nworkUndisputed := True",
+   "model": "actDate := some 20130101\nmanagedByClaimant := True\nfixedOnlyForStoreService := True\nplayedMusicInStore := True\nholderLicense := False\nworkUndisputed := True",
    "status": "proved",
    "goal": "Infringes w ∧ RecordExemptionInapplicable w",
-   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService ha.a2⟩",
+   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService 20130101 ha.a2 hf.f2 (by decide)⟩",
    "doctrines_used": [
     "record_for_sale_meaning"
    ],

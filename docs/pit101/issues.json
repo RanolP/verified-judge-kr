@@ -200,6 +200,14 @@
   "old_note": "대법원은 토지 임대료와 지상건물 임대료가 반드시 정비례하지 않고 건물 시가표준액은 건물 자체의 요인에도 영향을 받으므로 피고의 계산방식은 합리적인 방법이 아니라고 하였다. 피고의 추계금액이 정상적인 거래에서 형성되는 가격이라고 볼 증거가 없다 하여 그 임대료수입을 전제로 한 부과처분이 위법하다고 본 원심을 정당하다고 하였다. 처분 대상 기간은 1979년도부"
  },
  {
+  "id": "86누863-2",
+  "case": "86누863",
+  "set": "holdout",
+  "old_expect": "unlawful",
+  "old_facts": "date := 19841231, income := some .rental, deal := some .lowProvision, relation := some .relative, market := some .notProven, relatedFound := some true, free := some true, listed := some false, price := some 0",
+  "old_note": "대법원은 토지 임대료와 지상건물 임대료가 반드시 정비례하지 않고 건물 시가표준액은 건물 자체의 요인에도 영향을 받으므로 피고의 계산방식은 합리적인 방법이 아니라고 하였다. 피고의 추계금액이 정상적인 거래에서 형성되는 가격이라고 볼 증거가 없다 하여 그 임대료수입을 전제로 한 부과처분이 위법하다고 본 원심을 정당하다고 하였다. 처분 대상 기간은 1979년도부"
+ },
+ {
   "id": "87누136-1",
   "case": "87누136",
   "set": "holdout",

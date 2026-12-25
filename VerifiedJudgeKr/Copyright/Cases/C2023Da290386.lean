@@ -25,10 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: record_for_sale_meaning
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고가 신탁관리하는 음악저작물" -/
   f1 : w.managedByClaimant
+  /-- [s16] 원문: "2014. 4. 무렵부터" -/
+  f2 : w.actDate = some 20140401
   /-- [s16] 원문: "매장의 재생장치를 통해 배경음악으로 재생하였다" -/
   f3 : w.playedMusicInStore
   /-- [s41] 원문: "공연권에 대한 이용허락을 받지는 않았다" -/
@@ -42,13 +44,14 @@ structure Assessments (w : World) : Prop where
   a2 : w.fixedOnlyForStoreService
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ RecordExemptionInapplicable w := by
-  exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService ha.a2⟩
+  exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService 20140401 ha.a2 hf.f2 (by decide)⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    actDate := some 20140401
     managedByClaimant := True
     fixedOnlyForStoreService := True
     playedMusicInStore := True
@@ -56,7 +59,7 @@ def model : World :=
     workUndisputed := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
