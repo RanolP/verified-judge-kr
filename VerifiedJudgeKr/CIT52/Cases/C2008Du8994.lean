@@ -31,8 +31,9 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
-  /-- [m1] 원문: "구 법인세법 시행령(2006. 2. 9. 대통령령 제19328호로 개정되기 전의 것) 제88조 제1항 제8호 (나)목" -/
-  f2 : w.decreeBefore = some 19328
+  /-- [제1심 서울행정법원 2007-09-19 선고 2007구합13418 · b25] 원문: "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전면 개정되기 전의 것) 제46조 제2항 제4호"
+  상급심에서 파기·배척되지 않음: 1997. 6. 30. 신주 인수에 적용된 시행령 표기이고 다투어지지 않았다. -/
+  f2 : w.decreeBefore = some 15970
   /-- [s10] 원문: "원고가 소외 1 주식회사의 신주를 액면가인 1주당 5,000원에 인수" -/
   f3 : w.form = .newShare
   /-- [s10] 원문: "액면가인 1주당 5,000원에 인수" -/
@@ -69,7 +70,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    decreeBefore := some 19328
+    decreeBefore := some 15970
     form := .newShare
     price := 5000
     fyStart := 19970401

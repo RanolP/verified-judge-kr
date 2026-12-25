@@ -331,8 +331,8 @@
     },
     {
      "name": "f2",
-     "src": "s16",
-     "quote": "신축건물 준공검사에 관련된 행정적 업무를 실제 수행하였고",
+     "src": "s17",
+     "quote": "대표이사로서의 권한을 일정부분 실제로 행사",
      "prop": "w.performed = some true"
     }
    ],
@@ -342,7 +342,8 @@
    "status": "proved",
    "proof": "exact ⟨Or.inl hf.f1, hf.f2⟩",
    "model": "position := some .registeredRep\nperformed := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "(전제 대조) f2 인용을 준공검사 행정업무(s16)에서 대표이사 권한 행사를 말하는 s17로 바꿨다."
   },
   {
    "id": "2005두8030-2",
