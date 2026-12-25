@@ -159,6 +159,6 @@
 ## 재현과 갱신
 
 - 조문 원문 확인(로컬 `legalize-kr` 클론 필요): `python -X utf8 scripts/statute_text.py <legalize-kr 경로> <조문 디렉터리> <공포번호>`
-- 판례 사실관계 표(`scripts/<영역>/*.tsv`) 수정 후 Lean 파일 재생성: 해당 영역의 `gen.sh` 실행(법인세법 §52는 `python -X utf8 scripts/cit52_cases.py`)
-- 진행 현황 SVG(`docs/metrics.svg`) 갱신: `python3 scripts/render_metrics_svg.py` (원본 분모까지 최신화하려면 `--fetch` 또는 `--legalize-kr <경로> --precedent-kr <경로>`, 최신 여부 검사는 `--check`)
+- 판결문 대장(`docs/<영역>/ledger/<사건번호>.json`) 수정 후 Lean 파일 재생성: `python3 scripts/ledger/build.py <영역> <사건번호>`
+- 진행 현황 SVG(`docs/metrics.svg`) 갱신: `python3 scripts/render_metrics_svg.py` (원본 분모까지 최신화하려면 `--fetch` 또는 `--precedent-kr <경로>`, 최신 여부 검사는 `--check`)
 - 판례 사실관계 추출과 전수 대조는 하위 에이전트가 수행했으며 사람 검토는 아직 거치지 않았다.

@@ -71,7 +71,7 @@ export TIP=HEAD PYTHONDONTWRITEBYTECODE=1
 T=$(mktemp -d "${TMPDIR:-/tmp}/vjk.XXXXXX")   # 스크립트를 두는 곳
 # 1. 비밀 값·이메일·경로·세션 id
 python3 -I $T/scan.py origin/main $TIP
-git log --format=%B origin/main..$TIP | grep -cE '/Users/|Claude-Session|claude\.ai/code/session'
+git log --format=%B origin/main..$TIP | grep -cE '/[U]sers/|Claude-Session|claude\.ai/code/session'
 git log --format=%B origin/main..$TIP | grep -cE '^Rhobot-Task'
 # 2. 큰 파일 20개, 산출물
 git ls-tree -r -l $TIP | awk '{split($0,a,"\t"); split(a[1],b," "); print b[4] "\t" a[2]}' | sort -rn | head -20
@@ -122,7 +122,7 @@ files=[p.decode() for p in git('diff','--no-renames','--diff-filter=AM','--name-
 pats={
  'secret':r'ghp_[A-Za-z0-9]{30,}|gho_[A-Za-z0-9]{30,}|github_pat_\w{30,}|\bsk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[0-9A-Za-z-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|Bearer [A-Za-z0-9._-]{20,}|(?i:api[_-]?key|access[_-]?token|secret|passwd|password)["\']?\s*[=:]\s*["\'][^"\'\s]{8,}|[?&]OC=[A-Za-z0-9._-]+',
  'email':r'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}',
- 'path':r'(?:/Users/|/private/|(?<![\w$}])/tmp/|/home/[a-z])[^\s"\'`)]*',
+ 'path':r'(?:/[U]sers/|/[p]rivate/|(?<![\w$}])/tmp/|/home/[a-z])[^\s"\'`)]*',
  'session':r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|\bct_[0-9a-f]{8}\b|vjk\.[A-Za-z0-9]{6}\b|claude-501|Claude-Session|claude\.ai/code/session|session_[A-Za-z0-9]{16,}|[Rr]hobot',
 }
 R={k:re.compile(v.encode()) for k,v in pats.items()}
@@ -306,4 +306,34 @@ for f in tree:
             elif frag and t.endswith('.md') and frag not in slugs(t): bad.append((f,ln,u,'앵커 없음'))
 print('md files',sum(f.endswith('.md') for f in tree),'internal links',n,'broken',len(bad))
 for b in bad[:40]: print(*b,sep=' | ')
+```
+
+## 고친 결과
+
+기준 커밋 `cced9a2f`. 위의 발견과 표는 고치기 전(`d7911d5e`) 상태다. Lean 빌드는 하지 않았다.
+
+| 발견 | 처리 |
+|---|---|
+| 1. 절대 경로 21줄 | `docs/opposite_check_new_a.md` 10줄, `_b.md` 11줄의 `source` 줄을 `source "$VJK_ENV"`로 바꾸고, 두 문서 앞에 `$VJK_ENV` 설명을 한 줄씩 넣었다. 설명 두 줄이 더해져 줄 번호는 2씩 밀렸다. |
+| 3. 컴파일 로그 | `docs/nts14/review_compile.log`를 `git rm`했다. 이를 가리키는 곳은 이 문서뿐이다(위 발견 3과 결과 표의 기록). |
+| 5. `docs/results.md`의 두 명령 | TSV·`gen.sh` 재생성은 `build.py <영역> <사건번호>`로 바꾸고, 없는 옵션 `--legalize-kr`는 지웠다. |
+| 이 문서의 검색 패턴 글 | 아래 검사에 걸리던 두 곳을 `/[U]sers/` 꼴로 바꿨다. 뜻은 같다. |
+| 1·5의 이력 | squash, rebase는 하지 않았다. 앞선 커밋에는 경로와 로그가 남아 있다(사람이 정할 것). |
+
+### 남긴 것 (무엇으로 바꿀지 분명하지 않음)
+
+- `scripts/batch2/count_articles.py:60`, `:90`: 지운 TSV를 읽고 `docs/batch2/coverage.json`을 빈 결과로 덮어쓴다. 스크립트를 지울지, 실패하게 할지, 대장에서 다시 세게 할지 정해야 한다. **그 전에는 실행하지 않는다.**
+- `scripts/batch2/run_domain.py:22`: 지운 `scripts/<영역>/tsv_from_extract.py`를 부른다. `scripts/batch2/`의 다른 스크립트는 실행해 보지 않았다.
+- `docs/batch2/prompt_a.md:7`, `docs/batch2/protocol.md`: 옛 구조의 작업 지시다.
+- `docs/pit_onehouse/README.md:177`, `:178`: 지웠다고 밝힌 절 안의 명령이다.
+
+`docs/handoff.md`의 14행과 17행은 낡았다. 마지막 통합에서 고치기로 해 그대로 두었다.
+
+### 통합 뒤 다시 돌리는 검사
+
+커밋한 트리 전체를 본다. **출력 0줄이 통과**이고, 이때 마지막 `grep`의 종료 코드는 1이다. 커밋 꼬리말 주소 `noreply@anthropic.com`은 제외한다.
+`/tmp/`는 이 맥의 작업 폴더(`claude-501`, `vjk.`)만 본다. `/tmp/claude-0/`은 다른 기계의 경로다. 커밋 이력과 알려진 형식이 아닌 비밀 값은 보지 않는다.
+
+```sh
+P='/[U]sers/|/[p]rivate/|/[v]ar/folders/|/tmp/(claude-501|vjk\.)|ghp_[A-Za-z0-9]{30}|gho_[A-Za-z0-9]{30}|github_pat_[A-Za-z0-9_]{30}|(^|[^A-Za-z0-9])sk-[A-Za-z0-9_-]{20}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[0-9A-Za-z-]{10}|-----BEGIN [A-Z ]*PRIVATE KEY|Bearer [A-Za-z0-9._-]{20}|([Aa][Pp][Ii][_-]?[Kk][Ee][Yy]|[Tt][Oo][Kk][Ee][Nn]|[Ss][Ee][Cc][Rr][Ee][Tt]|[Pp]ass(wor|w)d)["'\'']?[[:space:]]*[=:][[:space:]]*["'\''][^"'\''[:space:]]{8}|[?&]OC=[A-Za-z0-9]|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'; git grep -anE "$P" HEAD -- . | LC_ALL=C sed 's/noreply@anthropic\.com//g' | LC_ALL=C grep -aE "$P"
 ```
