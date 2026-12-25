@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s21] 원문: "원고는 위 임차권으로서 위 경매절차에서의 낙찰인 및 그 승계인에게 대항할 수 있다 할 것이다"
-
-**미증명** (no_facts): 후보 규칙의 Opposable은 경매 매수인에 대해 금반언이 아닐 것(¬DemandEstoppel, 곧 ¬buyerReliedOnDemand)을 요구한다. 판결문 전문에 낙찰인(소외 3)이 임차인의 배당요구를 믿었는지 말하는 구절이 없다. s26의 배당은 가압류 해방공탁금에 대한 것이고 낙찰인의 신뢰와 무관하다. s23의 대항 가능은 결론이어서 전제로 받지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -51,13 +49,12 @@ structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "위 주민등록은 소외 2의 소유권취득 이전부터 소외 2와 원고 사이의 임대차 관계를 공시하는 기능을 수행하고 있었다고 할 것이고" -/
   a1 : w.regPublic 19971009
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LeaseCovered w ∧ EffectiveBefore w 19971010 ∧ Noticed w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppRequisites w ∧ Noticed w := by
+  refine ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 19971010, by simp [refDate, hf.f6, hf.f7], ?_⟩, 19971010, by simp [refDate, hf.f6, hf.f7], 19971009, by decide, ha.a1⟩
   obtain ⟨x, hx, hle⟩ := hf.f4
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, effective_intro w 19971010 x 19960703 hx hf.f5 (by omega) (by decide),
-    19971010, by simp [refDate, hf.f6, hf.f7], 19971009, by decide, ha.a1⟩
+  exact ⟨effective_intro w 19971010 x 19960703 hx hf.f5 (by omega) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f6⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

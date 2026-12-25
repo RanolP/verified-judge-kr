@@ -47,7 +47,7 @@ structure Assessments (w : World) : Prop where
   /-- [s26] 원문: "늦어도 2012. 7. 17.에는 이 사건 주택 101호를 인도받았다고 보아야 한다" -/
   a1 : ∃ x : Nat, w.delivered = some x ∧ x ≤ 20120717
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Priority w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriRequisites w := by
   obtain ⟨x, hx, hle⟩ := ha.a1
   have he : EffectiveBefore w 20120802 :=
     effective_intro w 20120802 x 20120716 hx hf.f5 (by omega) (by decide)

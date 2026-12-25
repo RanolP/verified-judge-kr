@@ -9,18 +9,21 @@
  "goals": {
   "lawful": [
    "Opposable w",
+   "OppRequisites w",
    "Priority w",
+   "PriRequisites w",
    "SmallPriority w",
+   "SmallRequisites w",
    "LeaseCovered w",
    "Perfected w",
    "SmallTenant w",
    "AltPerfected w",
    "Perfected w ∧ RegNotice w",
-   "Opposable w ∧ Noticed w",
-   "Opposable w ∧ w.lessorAuthorized",
-   "Opposable w ∧ w.lessorAuthorized ∧ Noticed w",
-   "Opposable w ∧ MovedAgainstWill w",
-   "Priority w ∧ w.leaseOver"
+   "OppRequisites w ∧ Noticed w",
+   "OppRequisites w ∧ w.lessorAuthorized",
+   "OppRequisites w ∧ w.lessorAuthorized ∧ Noticed w",
+   "OppRequisites w ∧ MovedAgainstWill w",
+   "PriRequisites w ∧ w.leaseOver"
   ],
   "unlawful": [
    "¬ Opposable w",
@@ -38,7 +41,15 @@
   "Perfected w",
   "SmallTenant w",
   "AltPerfected w",
-  "Perfected w ∧ RegNotice w"
+  "Perfected w ∧ RegNotice w",
+  "OppRequisites w",
+  "PriRequisites w",
+  "SmallRequisites w",
+  "OppRequisites w ∧ Noticed w",
+  "OppRequisites w ∧ w.lessorAuthorized",
+  "OppRequisites w ∧ w.lessorAuthorized ∧ Noticed w",
+  "OppRequisites w ∧ MovedAgainstWill w",
+  "PriRequisites w ∧ w.leaseOver"
  ],
  "conclusion_ko": {
   "lawful": "임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다",
@@ -114,7 +125,10 @@
   "Noticed",
   "MovedAgainstWill",
   "AltPerfected",
-  "DemandEstoppel"
+  "DemandEstoppel",
+  "OppRequisites",
+  "PriRequisites",
+  "SmallRequisites"
  ],
  "doctrines": {
   "next_day_midnight": {

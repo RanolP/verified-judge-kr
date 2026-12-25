@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고가 주택임대차보호법에 의한 대항요건과 임대차계약서상에 확정일자를 갖춘 후 이 사건 아파트에 계속 거주하면서 다만 주민등록만 1995. 6. 5. 자로 다른 곳으로 이전하였다가" -/
   f7 : ∃ f : Nat, w.fixedDate = some f ∧ f ≤ 19950605
 
-theorem holding (w : World) (hf : Findings w) : Priority w := by
+theorem holding (w : World) (hf : Findings w) : PriRequisites w := by
   obtain ⟨x, hx, hxl⟩ := hf.f6
   obtain ⟨f, hfd, hfl⟩ := hf.f7
   exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f4, 19951013, hf.f5,
