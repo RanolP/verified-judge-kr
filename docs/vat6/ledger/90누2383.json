@@ -188,7 +188,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 분양 목적 주택의 일시 임대가 면세사업에 직접 사용·소비인지다. 임대를 use = exemptBusiness로 적으면 당시 문언상 SelfSupply가 성립하고, 그렇게 적지 않는 것은 곧 다툼의 판단이다. 일시·잠정 사용을 빼는 규칙이 없다.",
+   "unproved_reason": "다툼은 분양 목적 주택의 일시 임대가 면세사업에 직접 사용·소비인지다. 일시·잠정 임대를 빼는 규칙(leasedPendingSale)은 2026-12-25에 넣었다. 그 평가가 곧 결론이라 전제로 옮기지 않았다. 옮길지는 사람이 정할 일이다.",
    "model": "object := some .building",
    "same_case_doctrine": []
   }
