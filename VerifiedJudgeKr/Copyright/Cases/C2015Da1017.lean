@@ -35,7 +35,7 @@ structure Assessments (w : World) : Prop where
   /-- [s25] 원문: "이러한 복제가 피고의 허락하에 이루어진 것으로 볼 수 있는 이상" -/
   a1 : w.copyMadeWithHolderPermission
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ReproductionRightNotInfringed w := by
   exact .termsBreachOnly ha.a1 hf.f1
 
 #assert_no_extra_axioms holding

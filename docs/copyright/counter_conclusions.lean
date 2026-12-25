@@ -926,28 +926,28 @@ theorem add_4 : NotAidingByLink m2021_2_10903_1_add := by
   { m2020_2_17863_2 with
     copyMadeWithHolderPermission := True
     usedBeyondUseTerms := True }
-theorem add_5 : NotInfringes m2020_2_17863_2_add := by
+theorem add_5 : ReproductionRightNotInfringed m2020_2_17863_2_add := by
   exact .termsBreachOnly (by simp) (by simp)
 /- 2023다290386-1: copyMadeWithHolderPermission := True [s41], usedBeyondUseTerms := True [s41] -/
 @[simp] def m2023_1_290386_1_add : World :=
   { m2023_1_290386_1 with
     copyMadeWithHolderPermission := True
     usedBeyondUseTerms := True }
-theorem add_6 : NotInfringes m2023_1_290386_1_add := by
+theorem add_6 : ReproductionRightNotInfringed m2023_1_290386_1_add := by
   exact .termsBreachOnly (by simp) (by simp)
 /- 2023다300443-1: copyMadeWithHolderPermission := True [s40], usedBeyondUseTerms := True [s40] -/
 @[simp] def m2023_1_300443_1_add : World :=
   { m2023_1_300443_1 with
     copyMadeWithHolderPermission := True
     usedBeyondUseTerms := True }
-theorem add_7 : NotInfringes m2023_1_300443_1_add := by
+theorem add_7 : ReproductionRightNotInfringed m2023_1_300443_1_add := by
   exact .termsBreachOnly (by simp) (by simp)
 /- 2016다20916-1: copyMadeWithHolderPermission := True [s29], usedBeyondUseTerms := True [s26] -/
 @[simp] def m2016_1_20916_1_add : World :=
   { m2016_1_20916_1 with
     copyMadeWithHolderPermission := True
     usedBeyondUseTerms := True }
-theorem add_8 : NotInfringes m2016_1_20916_1_add := by
+theorem add_8 : ReproductionRightNotInfringed m2016_1_20916_1_add := by
   exact .termsBreachOnly (by simp) (by simp)
 /- 2009다4343-4: copiedAndDistributed := True [s30], workUndisputed := True, holderUndisputed := True [s29] -/
 @[simp] def m2009_1_4343_4_add : World :=

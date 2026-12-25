@@ -738,8 +738,6 @@ inductive NotInfringes (w : World) : Prop
   /-- [법리] 공동저작자가 합의 없이 공동저작물을 이용해도 행사방법 위반일 뿐 저작재산권 침해가 아니다
   (2012도16066, 구 저작권법 제48조 제1항). -/
   | jointAuthor : JointAuthors w → NotInfringes w
-  /-- [법리] 허락받아 복제한 사람이 사용 방법·조건을 어긴 것은 채무불이행일 뿐 복제권 침해가 아니다(2015다1017, 제46조 제2항). -/
-  | termsBreachOnly : w.copyMadeWithHolderPermission → w.usedBeyondUseTerms → NotInfringes w
   /-- [법리] 실행에 불가피하게 따르고 독립한 경제적 가치가 없는 일시적 복제는 침해가 아니다. 이용 자체가
   침해이면 그렇지 않다(2015다1017, 제35조의2). -/
   | temporaryCopy : w.ramCopyInNormalRun → ¬ w.ramCopyHasOwnEconomicValue → w.copyMadeWithHolderPermission →
@@ -749,6 +747,12 @@ inductive NotInfringes (w : World) : Prop
   법률 제11110호 부칙 제1조 단서에 따라 2013. 8. 1. 시행). -/
   | expiredAbroad (d : Date) : w.protectionExpiredInPerformerCountry → w.actDate = some d → 20130801 ≤ d →
       NotInfringes w
+
+/-- 복제권 침해가 아니다. 복제에 관한 법리만 둔다. 같은 저작물의 공연·전송 같은 다른 이용은 말하지 않으므로
+`NotInfringes`(이용 전부가 침해 아님)에 넣지 않는다. -/
+inductive ReproductionRightNotInfringed (w : World) : Prop
+  /-- [법리] 허락받아 복제한 사람이 사용 방법·조건을 어긴 것은 채무불이행일 뿐 복제권 침해가 아니다(2015다1017, 제46조 제2항). -/
+  | termsBreachOnly : w.copyMadeWithHolderPermission → w.usedBeyondUseTerms → ReproductionRightNotInfringed w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
 inductive CanAssert (w : World) : Prop
