@@ -44,29 +44,28 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
   f6 : w.demolishedOn = some 20031009
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (5개) -/
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "이 사건 각 토지를 업무에 사용한 것으로 볼 수 없다" -/
   a2 : ¬ w.directlyUsed
   /-- [제1심 서울행정법원 2012-06-08 선고 2011구합10973 · b87] 원문: "유예기간 5년이 경과하도록 업무에 사용하지 아니하다가 그대로 양도하였으므로"
   상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
   a3 : w.gracePassed
+  /-- [s12] 원문: "원고가 이 사건 각 토지를 취득할 당시 변경된 도시계획조례나 이 사건 변경고시에 의하여 건축이 금지되는 규모의 사옥을 신축할 목적이 있었다거나 이 사건 각 토지를 업무에 사용하기 위한 진지한 노력을 다하였다고 볼 수 없으므로" -/
+  a4 : ¬ w.blocksPurpose
   /-- [제1심 서울행정법원 2012-06-08 선고 2011구합10973 · b81] 원문: "이 사건 각 토지를 ‘사옥 신축’ 목적으로 취득하였으므로"
   상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
-  a4 : w.demolitionForeseen
+  a5 : w.demolitionForeseen
   /-- [제1심 서울행정법원 2012-06-08 선고 2011구합10973 · b85] 원문: "‘도시계획의 변경 등 정당한 사유로 인하여 업무에 사용하지 아니한 토지’에 해당한다고 볼 수 없으므로"
   상급심이 수긍함: [s18] "관련 규정과 법리 및 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당한 것으로 수긍할 수 있고" -/
-  a5 : ¬ w.justified
+  a6 : ¬ w.justified
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified ∧ ¬ DemolitionExempt w := by
-  refine ⟨?_, ?_, ha.a5, fun h => h.2.1 ha.a4⟩
+  refine ⟨?_, ?_, ha.a6, fun h => h.2.1 ha.a5⟩
   · simp only [RealtyBody, hf.f4]
     exact ⟨ha.a2, Or.inl ha.a3⟩
-  · rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩
-    rw [hf.f1, Option.some.injEq] at h1
-    rw [hf.f2, Option.some.injEq] at h2
-    subst h1 h2
-    exact absurd h4 (by decide)
+  · rintro ⟨_, h, _⟩
+    exact ha.a4 h
 
 #assert_no_extra_axioms holding
 
@@ -85,7 +84,7 @@ def model : World :=
     demolitionForeseen := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

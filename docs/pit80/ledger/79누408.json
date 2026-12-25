@@ -107,15 +107,23 @@
      "prop": "w.noDefectPointedOut = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "막연한 이유만으로 아무런 근거도 없이",
+     "prop": "w.futilityNotShown",
+     "note": "원심 판단, s10에서 정당하다고 함. 94누15202 예외의 배제."
+    }
+   ],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
    "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3, ha.a1⟩",
    "note": "s10의 원심 판단 안의 사실 구절을 썼고 상고심이 정당하다고 했다. 결정할 수 없음이 명백한 경우의 예외(뒤의 판례)는 옮기지 않았다.",
-   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true",
+   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true\nfutilityNotShown := True",
    "same_case_doctrine": [
     "procedure"
    ]

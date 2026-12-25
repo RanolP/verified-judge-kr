@@ -103,23 +103,31 @@
     },
     {
      "name": "f3",
-     "src": "s9",
-     "quote": "이 사건 매매계약을 합의해제하기로 약정",
-     "prop": "w.undo = .agreedRescission"
+     "src": "s10",
+     "quote": "합의해제되었고, 이를 가장행위라고 볼 수도 없다",
+     "prop": "w.undo = .disputedRescission"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이를 가장행위라고 볼 수도 없다",
+     "prop": "¬ w.shamRescission",
+     "note": "s11이 원심의 사실인정과 판단을 수긍"
+    }
+   ],
    "doctrines_used": [
     "rescission"
    ],
-   "model": "asset := some .realEstate\nform := some .sale\nundo := .agreedRescission",
+   "model": "asset := some .realEstate\nform := some .sale\nundo := .disputedRescission",
    "conclusion": {
     "src": "s11",
     "quote": "원심의 위와 같은 사실인정과 판단은 정당"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, ha.a1]",
    "same_case_doctrine": [
     "rescission"
    ]

@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "제14조" -/
+  /-- [s26] 원문: "이 사건 소득이 이 사건 특허 등의 매각대가로 수취한 확정적인 고정대가" -/
   f1 : w.asserted = .intangibleSale
   /-- [s11] 원문: "한미조세협약" -/
   f2 : w.claimed = some .us

@@ -36,7 +36,7 @@ theorem holding (w : World) (hf : Findings w) : BusinessIncome w ∧ ¬ Interest
   refine ⟨Or.inr (Or.inl ⟨hf.f1, hf.f2⟩), fun h => ?_⟩
   rcases h with h1 | h1
   · exact h1.2 hf.f1
-  · exact absurd (hf.f2.symm.trans h1) (by decide)
+  · exact absurd (hf.f2.symm.trans h1.1) (by decide)
 
 #assert_no_extra_axioms holding
 

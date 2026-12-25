@@ -31,11 +31,16 @@ structure Findings (w : World) : Prop where
   f1 : w.asset = some .realEstate
   /-- [s9] 원문: "매도하기로 하는 매매계약" -/
   f2 : w.form = some .sale
-  /-- [s9] 원문: "이 사건 매매계약을 합의해제하기로 약정" -/
-  f3 : w.undo = .agreedRescission
+  /-- [s10] 원문: "합의해제되었고, 이를 가장행위라고 볼 수도 없다" -/
+  f3 : w.undo = .disputedRescission
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이를 가장행위라고 볼 수도 없다" -/
+  a1 : ¬ w.shamRescission
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
+  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +49,10 @@ def model : World :=
   { World.base with
     asset := some .realEstate
     form := some .sale
-    undo := .agreedRescission }
+    undo := .disputedRescission }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

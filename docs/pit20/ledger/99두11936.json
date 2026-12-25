@@ -143,16 +143,23 @@
      "src": "s10",
      "quote": "원고들이 면제한 것은 변제기 이내의 약정이율에 의한 돈",
      "prop": "w.payment = some .agreedInterestWithinMaturity"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "가장행위라는 피고의 주장에 대하여 이를 인정할 아무런 증거가 없다",
+     "prop": "w.shamNotProven = true",
+     "note": "원심 판단이고 s15가 수긍. 증거 없음을 ¬가장행위로 바꾸지 않고 그대로 받는다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "agreed_interest"
    ],
-   "model": "payment := some .agreedInterestWithinMaturity",
+   "model": "payment := some .agreedInterestWithinMaturity,\nshamNotProven := true",
    "status": "proved",
    "goal": "InterestIncome w ∧ ¬ ContractDamages w",
-   "proof": "refine ⟨Or.inr hf.f1, fun h => ?_⟩\nrcases h.2.2 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1) (by decide)\n· exact absurd (hf.f1.symm.trans h1.1) (by decide)",
+   "proof": "refine ⟨Or.inr ⟨hf.f1, hf.f2⟩, fun h => ?_⟩\nrcases h.2.2 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1) (by decide)\n· exact absurd (hf.f1.symm.trans h1.1) (by decide)",
    "same_case_doctrine": [
     "agreed_interest"
    ]

@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "매매잔대금을 지급할 형편이 되지 못하였을" -/
+  /-- [s10] 원문: "금 23,100,000원에 매수함에 있어 계약당일 계약금 금 2,310,000원을 지급하고 나머지 대금은 1976.3.29에 금 5,220,000원 같은해 9.29에 금 5,190,000원을 각 나누어 지급하기로 약정하고 위 약정에 따라 매매대금중 1976.9.29까지 계금 12,720,000원을 지급하였는데" -/
   a1 : ¬ w.paidNearlyAll
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by

@@ -327,11 +327,19 @@
      "prop": "w.donorOtherBp = some 494"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s25",
+     "quote": "성실공익법인 등과 일반공익법인 등이 출연받은 각 주식을 단순 합산",
+     "prop": "w.higherLimitNotShown",
+     "note": "성실로 밝혀진 것은 밀알재단뿐이다(s15). 원고 교회가 일반공익법인이라는 문장은 없고 문맥에서 읽었다(사람 확인)."
+    }
+   ],
    "status": "proved",
    "goal": "OverFivePercent w",
-   "proof": "exact ⟨49, 494, hf.f1, hf.f2, by decide⟩",
-   "model": "receivedBp := some 49\ndonorOtherBp := some 494",
+   "proof": "exact ⟨49, 494, hf.f1, hf.f2, by decide, ha.a1⟩",
+   "model": "receivedBp := some 49\ndonorOtherBp := some 494\nhigherLimitNotShown := True",
    "same_case_doctrine": []
   },
   {
