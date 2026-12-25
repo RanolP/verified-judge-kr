@@ -169,6 +169,10 @@ def AuctionSupplies (w : World) : Prop :=
 def ExpropriationSupplies (w : World) : Prop :=
   w.date < 20070228 ∨ (w.date < 20130215 ∧ w.demolitionCompensation = some false)
 
+/-- 뒤 개정 때문에 이 규칙이 결론을 모르는 부분. 값이 감춰져 있어 긍정도 부정도 증명되지 않는다(공리가 아니다).
+`amendment`는 그 개정의 공포번호다. 사건의 가정으로 받지 않는다. -/
+opaque Undetermined (amendment : String) (w : World) : Prop
+
 /-- 원인 `c`에 의한 인도·양도가 그 거래 시점에 공급의 원인이 된다. -/
 def TransferredBy (w : World) : Cause → Prop
   | .auction => AuctionSupplies w
@@ -205,11 +209,12 @@ def Omissible (d : Date) : Item → Prop
 둘째 갈래 때문에 승계 목록만으로는 `¬ BusinessTransfer`가 나오지 않는다. 부정 결론은 `NotBusinessTransfer`로 말한다.
 일반과세자→간이과세자 양도는 2000. 1. 1.~2006. 2. 8. 제외(대통령령 제16661호, 제19330호가 삭제).
 1999. 1. 1.~2006. 12. 31.에는 양도인이 세액을 신고·납부하면 공급으로 본다(법 제6조⑥ 단서).
-2014. 1. 1. 이후 대리납부 단서는 이 영역 판결에 없어 넣지 않았다. -/
+2014. 1. 1. 이후 양도는 대리납부 단서(법률 제12167호 부칙 제5조)를 말할 필드가 없어 사업양도라는 결론도 그 부정도 내지 않는다. -/
 def BusinessTransfer (w : World) : Prop :=
   ((∃ l, w.excluded = some l ∧ ∀ i ∈ l, Omissible w.date i) ∨ w.identityKept) ∧
   (20000101 ≤ w.date ∧ w.date < 20060209 → w.transfereeSimplified = some false) ∧
-  (19990101 ≤ w.date ∧ w.date < 20070101 → w.vatCollectedAndPaid = some false)
+  (19990101 ≤ w.date ∧ w.date < 20070101 → w.vatCollectedAndPaid = some false) ∧
+  (20140101 ≤ w.date → Undetermined "12167" w)
 
 /-- 사업양도가 아니라고 사실에서 말할 수 있는 경우. -/
 def NotBusinessTransfer (w : World) : Prop :=
@@ -260,18 +265,19 @@ def SelfSupply (w : World) : Prop :=
   OwnBusinessGoods w ∧
   ((w.use = some .exemptBusiness ∧ ¬ NoConversion w ∧ InputOk 20080222 w) ∨
    (w.use = some .nonBusinessCar ∧ InputOk 19790101 w) ∨
-   w.use = some .otherSiteForSale)
+   (w.use = some .otherSiteForSale ∧ (19840101 ≤ w.date → Undetermined "11285" w)))
 
 /-- 개인적 공급(시행령 제16조①). 공제 요건은 2002. 1. 1.(대통령령 제17460호)부터. 대가가 낮은 경우는
 시가를 어휘에 두지 않아 무상만 다룬다. -/
 def PersonalSupply (w : World) : Prop :=
-  OwnBusinessGoods w ∧ w.use = some .employeePersonal ∧ w.unrelatedToBusiness ∧ w.paid = some false ∧ InputOk 20020101 w
+  OwnBusinessGoods w ∧ w.use = some .employeePersonal ∧ w.unrelatedToBusiness ∧ w.paid = some false ∧ InputOk 20020101 w ∧
+  (20190101 ≤ w.date → Undetermined "16101" w)
 
 /-- 사업상 증여(시행령 제16조②). 주된 대가에 포함된 것과 견본품은 아니다. 공제 요건은 1983. 1. 1.부터.
 [법리] 법인의 손금에 전액 산입되는 판매부대비용은 공급대가에 포함된다(96누5063). -/
 def BusinessGift (w : World) : Prop :=
   OwnBusinessGoods w ∧ w.use = some .giftToCustomers ∧ ¬ w.priceInMainSupply ∧
-  w.sellingExpenseDeducted ≠ some true ∧ InputOk 19830101 w
+  w.sellingExpenseDeducted ≠ some true ∧ InputOk 19830101 w ∧ (20120202 ≤ w.date → Undetermined "23595" w)
 
 /-! ## 부정 결론에 쓰는 보조 정리 -/
 
