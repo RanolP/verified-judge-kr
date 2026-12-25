@@ -226,7 +226,7 @@
    "model": "reach := some .few",
    "same_case_doctrine": [],
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "s26은 전파할 이유·가능성이 '객관적으로 증명되었다고 보기 어렵다', s30은 인식·용인을 '단정하기 어렵다'는 증명의 부재다. 이를 적는 술어가 없어 ¬spreadLikely로 바꾸지 않았다."
+   "unproved_reason": "s26은 전파할 이유·가능성이 '객관적으로 증명되었다고 보기 어렵다', s30은 인식·용인을 '단정하기 어렵다', s31은 모욕에 '해당한다고 단정하기도 어렵다'는 증명의 부재다. `intent`·`insulting` 술어는 있으나 이 판단을 그 부정으로 옮기지 않고(rules_notes 3), s32의 사회상규 판단은 가정형이라 받지 않는다."
   }
  ]
 }

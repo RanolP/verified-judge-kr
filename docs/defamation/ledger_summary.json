@@ -28,9 +28,9 @@
    "proved_pure": 1,
    "same_case": 2,
    "unproved:court_undetermined": 3,
-   "unproved:rule_gap": 40,
+   "unproved:rule_gap": 41,
    "with_assess": 1,
-   "unproved:vocab_gap": 4
+   "unproved:vocab_gap": 3
   }
  }
 }

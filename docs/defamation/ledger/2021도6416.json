@@ -215,7 +215,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "고의·특정·명예훼손 내용·사실 적시를 말하는 법원 판단이 없다(공익성 배척만 판단).",
+   "unproved_reason": "게시한 내용(징계절차 회부와 개략적 징계사유, s18), 대상 피해자, 외부인 왕래가 잦은 게시 장소(s29)와 공익성 배척은 있다. 그 게시가 명예훼손 내용이라는 확정 판단(s16은 일반 서술)과 고의 판단이 없다.",
    "model": "reach := some .public\npublicInterest := False",
    "same_case_doctrine": []
   }
