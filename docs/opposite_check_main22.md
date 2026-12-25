@@ -245,3 +245,11 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `NotUsedInTime`
 
 걸림 8건은 (마): 중과 아님 사건(2019두39918, 2003두7293, 79누73)의 `TriggerMet`/`Scope`는 요건 하나다. `Heavy` 자체는 안 나왔다.
+
+### lux13
+
+규칙 정의·생성자 77개 중 증명에 쓰여 시험 대상이 된 것 60개, 못 한 것 17개. 쟁점 43개(법원 결론 없음 4) 중 반대 목표를 시도한 쟁점 39개, 시도한 목표 154개, 걸린 목표 0개, 대조군 10/18.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `HouseVer.v00`, `HouseVer.v04`, `HouseVer.v05`, `HouseVer.v08`, `HouseVer.v12`, `HouseVer.v21`, `HouseVer.v75`, `HouseVer.v77`, `HouseVer.v95`, `OtherVenue.bath`, `OtherVenue.gamblingOld`, `OtherVenue.listed99`, `OtherVenue.ruleOther`, `OtherVenue.steam99`, `Over`, `ShipThreshold`, `inForce`
+
+걸린 목표 없음. `Heavy`는 `Excepted`를 빼지 않는다(읽기만).
