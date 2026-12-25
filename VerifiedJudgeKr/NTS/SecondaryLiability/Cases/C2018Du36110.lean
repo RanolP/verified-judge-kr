@@ -22,12 +22,12 @@ namespace I1
 법원의 결론: 제2차 납세의무를 지지 않는다
 [s18] 원문: "피고가 원고를 유엔아이라이프의 제2차 납세의무자로 지정하고 법인세를 납부통지한 이 사건 처분이 위법하다고 판단하였다"
 
-이 판결이 스스로 세운 법리로 증명함: second_tier
+**미증명** (no_facts): 원고에게 2차 과점주주까지 확장할 특별한 사정이 없다(¬ w.specialExtension)고 말하는 구절이 없다. s18의 '단지 … 과점주주라는 사정만으로 원고에게까지 확대하여 적용될 수는 없다'는 원고가 책임지지 않는다는 결론을 적은 것이어서 전제로 받지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "제2차 납세의무는 주된 납세의무자인 동안종합개발에 대한 과점주주인 유엔아이라이프까지만 적용되고" -/
+  /-- [s18] 원문: "주된 납세의무자인 동안종합개발에 대한 과점주주인 유엔아이라이프" -/
   f1 : w.taxIsSecondary = true
   /-- [s18] 원문: "원고가 유엔아이라이프의 발행주식 전부를 취득한" -/
   f2 : w.role = .shareholder
@@ -36,17 +36,6 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.lawBefore = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s18] 원문: "단지 원고가 유엔아이라이프의 과점주주라는 사정만으로 원고에게까지 확대하여 적용될 수는 없다" -/
-  a1 : ¬ w.specialExtension
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
-  apply not_liable39_of_second_tier
-  exact ⟨hf.f1, ha.a1⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
@@ -54,8 +43,8 @@ def model : World :=
     role := .shareholder
     holders := [{ rel := .self, bp := 10000 }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

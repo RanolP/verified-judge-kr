@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "2016. 6. 11. 05:10경" -/
   f1 : w.actDate = some 20160611
-  /-- [s24] 원문: "자동차를 운전하였다고" -/
+  /-- [s19] 원문: "피고인 차량의 운전석 앞 유리창" -/
   f2 : w.vehicle = some .automobile
   /-- [s18] 원문: "차량을 10~15m 정도 2~3회에 걸쳐 조금씩 진행하다 멈추는 것을 반복하였고" -/
   f3 : w.operation = some .drove

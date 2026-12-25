@@ -4,6 +4,7 @@ import VerifiedJudgeKr.LocalTax.Metro.Rules
 # 대법원 1984-06-12 선고 83누357 (등록세등부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_1984-06-12_83누357.md` (sha256 `20694d24123008bd…`).
+원심: 대구고등법원 1983-05-10 선고 82구211, precedent-kr `세무/하급심/대구고등법원_1983-05-10_82구211.md` (sha256 `2348fe5210a6909b…`).
 문장 대장: `docs/metro13/ledger/83누357.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -21,11 +22,9 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s18] 원문: "직접 그 업무에 사용하기 위하여 취득하는 부동산등기로서 등록세중과세대상이 되는 등기에 해당된다"
-
-**미증명** (no_facts): 판결문에 이 사건 소유권이전등기일이 없다. 그래서 대통령령 제8697호(1977. 9. 20.) 이후 버전인지(`On w 8697 19770920`) 그 전 버전인지를 정할 수 없어 `Scope w`를 끌어낼 수 없다. 분사무소가 어디에서 어디로 옮겼는지, 부동산이 어디에 있는지 말하는 인정사실 구절도 없어 `TriggerMet`·`PropOk`도 끌어낼 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -39,6 +38,9 @@ structure Findings (w : World) : Prop where
   f5 : w.tax = .registration
   /-- [s16] 원문: "원고 회사의 분사무소 이전후 5년 이내에 한 이 사건 부동산에 관한 소유권이전등기는" -/
   f6 : w.eventKind = .relocation
+  /-- [원심 대구고등법원 1983-05-10 선고 82구211 · a9] 원문: "동년 10. 10. 이에 관하여 소유권이전등기를 경료하였는데"
+  상급심에서 파기·배척되지 않음: 처분의 내용으로 인정한 사실이다. 대법원이 파기한 것은 업무용 여부의 판단이고 등기일은 다투지 않았다. -/
+  f7 : w.regDate = some 19811010
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -47,11 +49,11 @@ structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "이 사건 부동산은 원고가 그 목적사업의 수행을 위하여 필요적으로 소요되는 시설물로서 계속적이고 고정적으로 직접 그 목적사업에 사용하는 고정재산적 성질을 가지는 부동산이라고 할 것이므로" -/
   a2 : w.ownUse
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : OldRegime w ∧ Off w 11751 19850826 ∧ decreeHas w 8697 ∧ Within5y w ∧ w.ownUse := by
-  exact ⟨⟨hf.f4, hf.f5⟩, Or.inl (by simp [decreeLacks, hf.f2]), by simp [decreeHas, hf.f2], ha.a1, ha.a2⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Scope w := by
+  refine Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19811010, by simp [taxDate, hf.f5, hf.f7], by decide⟩, ?_, ha.a1, ha.a2⟩)))
+  exact ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19811010, by simp [taxDate, hf.f5, hf.f7], by decide⟩⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -60,6 +62,7 @@ def model : World :=
     eventKind := .relocation
     eventDate := some 19780101
     acqDate := some 19800101
+    regDate := some 19811010
     ownUse := True }
 
 theorem consistent : Findings model ∧ Assessments model := by

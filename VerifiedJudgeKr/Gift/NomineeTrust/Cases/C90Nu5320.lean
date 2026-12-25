@@ -36,16 +36,26 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원고 1에게 이 사건 대지의 소유자명의를 신탁하여 소유권이전등기를 한 사실" -/
   f5 : w.record = .landRegistry
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "원고 2 및 원고 3이 1983.3.7. 원고 1에게 이 사건 대지의 소유자명의를 신탁하여 소유권이전등기를 한 사실을 인정한 다음" -/
   a1 : w.ownerDiffers
+  /-- [s13] 원문: "증여를 은폐하여 증여세를 회피할 목적으로 한것이 아니라는 원고들의 주장에 부합하는 증거들을 모두 믿을 수 없다는 취지로 판단하였는바" -/
+  a2 : w.avoidance
+  /-- [s13] 원문: "증여를 은폐하여 증여세를 회피할 목적으로 한것이 아니라는 원고들의 주장에 부합하는 증거들을 모두 믿을 수 없다는 취지로 판단하였는바" -/
+  a3 : w.giftTaxAvoidance
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-  · simp [Has, hf.f1, hf.f2, hf.f3]
-  · simp [Target, Lacks, hf.f1, hf.f3, hf.f4]
-  · simp [Recorded, hf.f5]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ NoAvoidance w := by
+  refine ⟨?_, ?_⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+    · simp [Has, hf.f1, hf.f2, hf.f3]
+    · simp [Target, Lacks, hf.f1, hf.f3, hf.f4]
+    · simp [Recorded, hf.f5]
+  · intro h; rcases h with h | h
+    · exact h.2 ha.a2
+    · rcases h.2.2 with h | h
+      · exact h ha.a3
+      · exact h ha.a2
 
 #assert_no_extra_axioms holding
 
@@ -55,10 +65,12 @@ def model : World :=
     regDate := some 19830307
     asset := .land
     record := .landRegistry
-    ownerDiffers := True }
+    ownerDiffers := True
+    avoidance := True
+    giftTaxAvoidance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

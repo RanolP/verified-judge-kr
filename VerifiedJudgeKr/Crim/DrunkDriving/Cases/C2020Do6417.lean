@@ -23,27 +23,28 @@ namespace I1
 [s28] 원문: "이 사건 공소사실을 무죄로 본 원심의 판단에 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어나거나 도로교통법 위반(음주운전)죄의 성립에 관한 법리를 오해한 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "피고인은 2019. 7. 20. 16:25경 공소사실 기재 장소에서 공소사실 기재의 화물차량을 운전하다가" -/
   f1 : w.actDate = some 20190720
-  /-- [s20] 원문: "이 사건 사고 당시 피고인의 혈중알코올농도 추정치는 0.028%(= 0.169% - 0.141%)가 된다고 본 다음" -/
-  f2 : w.bac = some 28
 
-theorem holding (w : World) (hf : Findings w) : ¬ DrunkDriving w := by
-  refine not_drunk_of_not_over w (not_overLimit_of_std03 w 28 ?_ hf.f2 (by decide))
-  simp [Std05, byVersion, hf.f1]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "이는 도로교통법상 음주운전 처벌기준치인 0.03%에 미치지 아니하므로 이 사건 공소사실은 범죄의 증명이 없는 경우에 해당한다" -/
+  a1 : ¬ OverLimit w
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDriving w := by
+  exact not_drunk_of_not_over w ha.a1
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    actDate := some 20190720
-    bac := some 28 }
+    actDate := some 20190720 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]
 
 #assert_no_extra_axioms consistent
 

@@ -137,13 +137,14 @@
      "note": "전심 생략의 정당한 사유(예외)를 부정한 판단. Unlawful은 본문 흠만 말하므로 증명에는 쓰이지 않는다."
     }
    ],
-   "goal": "Unlawful w",
+   "goal": "Unlawful w ∧ ¬ Excused w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 ha.a1 hf.f3)",
+   "proof": "refine ⟨?_, ?_⟩\n· exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 ha.a1 hf.f3)\n· exact ha.a2",
    "model": "dispDate := some 20010702\nsuitFiled := some 20020206\npriorMerits := true",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl, ?_⟩⟩\nintro h\ncases h with\n| general _ ho _ => exact ho\n| superseding hs _ _ => exact absurd hs (by decide)",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": " (2026-12-25: 다툰 정당한 사유의 부정을 목표에 넣었다. 앞의 \"전제/목표에 넣지 않았다\"는 설명은 이 변경 전의 것이다.)"
   }
  ]
 }

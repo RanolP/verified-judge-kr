@@ -36,15 +36,22 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고 회사는 조세심판원에 이 사건 제1차 처분의 취소를 구하는 심판청구를 제기하였으나 기각되었고" -/
   f5 : w.priorMerits = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "이 사건 제2차 처분에 대하여는 국세청장과 조세심판원으로 하여금 다시 판단할 수 있는 기회를 부여하였다고 볼 수 없을 뿐만 아니라" -/
   a1 : ¬ w.opportunity
   /-- [s11] 원문: "원고 2, 3, 4로 하여금 굳이 또 전심절차를 거치게 하는 것이 가혹하다고 볼 만한 사정도 없다" -/
   a2 : ¬ w.harsh
+  /-- [s11] 원문: "제2차 납세의무자에 대한 부과처분은 주된 납세의무자에 대한 부과처분과는 독립된 부과처분에 해당" -/
+  a3 : w.supersedes = false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
-  exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ Excused w := by
+  refine ⟨?_, ?_⟩
+  · exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)
+  · intro h
+    cases h with
+    | general _ ho _ => exact ha.a1 ho
+    | superseding hs _ _ => simp [ha.a3] at hs
 
 #assert_no_extra_axioms holding
 
@@ -55,7 +62,7 @@ def model : World :=
     priorMerits := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h, fun h => h⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h, fun h => h, rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

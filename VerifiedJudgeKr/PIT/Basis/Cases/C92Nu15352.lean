@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "호적등본, 주민등록등본 등 상속재산임을 증빙할 수 있는 서류의 제출만으로는 실지의 취득가액을 확인할 수 있는 증빙자료의 제출이 있다고 볼 수 없는 것이다" -/
+  /-- [s8] 원문: "상속개시 당시의 정상가액이 불분명하다" -/
   a1 : ¬ w.filingConfirmed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by

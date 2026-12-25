@@ -23,18 +23,21 @@ namespace I2
 [s18] 원문: "상속재산의 가액에서 공제될 현존하거나 확정될 수 있는 채무로 볼 수 없다 할 것이니 이런 취지에서 한 원심의 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "퇴직금을 지급할 대상" -/
   f1 : w.item = .debt
-  /-- [s18] 원문: "본건 상속개시 당시는 위 망인의 업체에의 근속기간이 1년 미만으로 퇴직금을 지급할 대상이 아님이 분명하므로" -/
-  f2 : w.owed = false
   /-- [s13] 원문: "소외 망 양천석(1980.9.22 사망)" -/
   f3 : w.death = some 19800922
 
-theorem holding (w : World) (hf : Findings w) : ¬ Deductible w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s18] 원문: "본건 상속개시 당시는 위 망인의 업체에의 근속기간이 1년 미만으로 퇴직금을 지급할 대상이 아님이 분명하므로" -/
+  a1 : w.owed = false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Deductible w := by
   apply not_deductible_of_not_resident_rule
-  simp [ResidentDeduction, hf.f1, hf.f2]
+  simp [ResidentDeduction, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -45,8 +48,8 @@ def model : World :=
     owed := false
     death := some 19800922 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
