@@ -25,12 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: late_confirmed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "2003. 11. 14.경 원고와 이 사건 부동산 매매에 따른" -/
   f1 : w.issuedPeriod = some 20032
   /-- [s9] 원문: "2003. 11. 1. 이 사건 부동산을 명도 받아" -/
   f2 : w.supplyYear = some 2003
+  /-- [s9] 원문: "2003. 11. 14.경 원고와 이 사건 부동산 매매에 따른" -/
+  f3 : w.issuedAfterPeriod = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -40,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.confirmed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excused w := by
-  exact Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f2, by decide⟩, ⟨_, ha.a1, hf.f1⟩, ha.a2⟩))
+  exact Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f2, by decide⟩, ⟨_, ha.a1, hf.f1⟩, ha.a2, by simp [hf.f3]⟩))
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +52,11 @@ def model : World :=
     issuedPeriod := some 20032
     supplyYear := some 2003
     supplyPeriod := some 20032
-    confirmed := True }
+    confirmed := True
+    issuedAfterPeriod := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

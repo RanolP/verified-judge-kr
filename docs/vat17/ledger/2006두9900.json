@@ -109,6 +109,12 @@
      "src": "s9",
      "quote": "2003. 11. 1. 이 사건 부동산을 명도 받아",
      "prop": "w.supplyYear = some 2003"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "2003. 11. 14.경 원고와 이 사건 부동산 매매에 따른",
+     "prop": "w.issuedAfterPeriod = some false"
     }
    ],
    "assessments": [
@@ -127,10 +133,10 @@
      "note": "원심 판단과 그 수긍이 같은 문장(s12)에 있다."
     }
    ],
-   "model": "issuedPeriod := some 20032\nsupplyYear := some 2003\nsupplyPeriod := some 20032\nconfirmed := True",
+   "model": "issuedPeriod := some 20032\nsupplyYear := some 2003\nsupplyPeriod := some 20032\nconfirmed := True\nissuedAfterPeriod := some false",
    "status": "proved",
    "goal": "Excused w",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f2, by decide⟩, ⟨_, ha.a1, hf.f1⟩, ha.a2⟩))",
+   "proof": "exact Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f2, by decide⟩, ⟨_, ha.a1, hf.f1⟩, ha.a2, by simp [hf.f3]⟩))",
    "doctrines_used": [
     "late_confirmed"
    ],

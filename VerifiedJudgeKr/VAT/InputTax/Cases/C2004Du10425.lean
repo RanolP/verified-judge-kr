@@ -32,9 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s23] 원문: "재화의 공급시기가 2000. 1. 21.인" -/
   f2 : w.supplyYear = some 2000
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : WrongPeriod w := Or.inl hf.f1
-  simp [Barred, h]
+theorem holding (w : World) (hf : Findings w) : WrongPeriod w ∧ ¬ ProvisoExcused w := by
+  refine ⟨Or.inl hf.f1, ?_⟩
+  simp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1]
 
 #assert_no_extra_axioms holding
 
