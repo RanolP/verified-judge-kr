@@ -51,7 +51,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ w.lessorAuthorized ∧ Noticed w := by
   exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20140408, by simp [refDate, hf.f5, hf.f6],
-    effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide)⟩, ha.a1,
+    effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide), Or.inr (Or.inr (by decide))⟩, ha.a1,
     20140408, by simp [refDate, hf.f5, hf.f6], 20140127, by decide, ha.a2 20140127 (by decide)⟩
 
 #assert_no_extra_axioms holding
