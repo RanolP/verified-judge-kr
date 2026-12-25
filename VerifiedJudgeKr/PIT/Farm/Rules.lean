@@ -181,6 +181,9 @@ structure World where
   unavoidable : Prop
   -- [평가] 편입된 후 3년 이내에 대규모개발사업이 시행되었다(다목).
   projectWithinThree : Prop
+  -- [평가] 거주지에서 농지까지 `n`km가 「농지임대차관리법 시행령」 제23조 제2항 제2호의 거리 안이다
+  -- (소득세법 시행령 제13802호부터). 그 영의 원문을 확인하지 못해 거리를 숫자로 옮기지 않았다.
+  leaseDistance : Nat → Prop
 
 /-! ## 양도일과 조문 버전
 
@@ -229,11 +232,25 @@ def total : List Spell → Nat
 대통령령 제13194호(1991. 1. 1. 시행), 부칙 제3조: 1991. 1. 1. 이후 최초로 양도하는 분부터 적용. -/
 def ResidenceOff (w : World) : Prop := VersionOff w 13194 19910101
 
+/-- `pit5d`의 1992년 양도분: 농지로부터 20km 이내를 인정한다(대통령령 제13540호, 부칙 제5조 제1항, 제13802호 부칙 제3조).
+판본 표기가 있어도 양도일이 있으면 1992. 1. 1.~12. 31.이어야 한다. -/
+def Km20Era (w : World) : Prop :=
+  VersionOn w 13540 19920101 ∧ VersionOff w 13802 19930101 ∧
+    ¬ TransferBefore w 19920101 ∧ ¬ TransferFrom w 19930101
+
+/-- `pit5d`에서 거리에 따른 재촌이 아직 없던 시기임이 드러난다(제13540호 전의 판본이거나 1991년 이전 양도). -/
+def NoDistanceEra (w : World) : Prop := VersionOff w 13540 19920101 ∨ TransferBefore w 19920101
+
+/-- `pit5d`의 거리 요건. 1992년 양도분은 20km, 거리 조문이 없던 시기에는 불성립, 그 밖(1993년 이후 양도분,
+시기를 알 수 없는 경우)은 `leaseDistance`라는 판단이 있어야만 참도 거짓도 말할 수 있다. -/
+def Pit5dDistance (w : World) (n : Nat) : Prop :=
+  (Km20Era w ∧ n ≤ 20) ∨ (¬ Km20Era w ∧ ¬ NoDistanceEra w ∧ w.leaseDistance n)
+
 /-- "농지소재지에 거주하면서" 요건을 채우는 거주지.
 * `pit5d`: 구 소득세법 시행령 제14조 제3항·제8항(대통령령 제13194호). 농지가 소재하는 시·구·읍·면과 연접 시·구·읍·면.
   1990. 12. 31. 이전 양도분에는 재촌 요건이 없다. 1992년 양도분은 농지로부터 20km 이내도 인정한다(대통령령 제13540호,
   부칙 제5조 제1항). 제13802호(1993. 1. 1. 시행)부터는 거리를 「농지임대차관리법 시행령」 제23조 제2항 제2호에 맡기는데
-  그 원문을 확인하지 못해 1993~1994년 양도분의 거리 요건은 옮기지 않았다.
+  그 원문을 확인하지 못해 1993~1994년 양도분의 거리는 `leaseDistance`(판단)로 남긴다(`Pit5dDistance`).
 * `pit5swap`(대통령령 제12564호 전), `cit59`: 판결문이 인용한 문언에 거주 요건이 없다. 91누1806은 조감령의 거주 요건이
   (차)목 대토에 적용되지 않는다고 했다.
 * `rsta55`: 구 조감법 제55조 제1항 제1호, 조감령 제54조 제2항 [판결문 인용: 2003두12929, 2003두13076].
@@ -246,8 +263,7 @@ def ResidenceOff (w : World) : Prop := VersionOff w 13194 19910101
   30km(제26070호, 2015. 2. 3.). [법리] 1999. 1. 1. 이후 양도분에는 종전 통작거리 규정이 적용되지 않는다(2003두12929, 2003두13076). -/
 def HomeOk (w : World) (h : Home) : Prop :=
   match w.basis with
-  | .pit5d => ResidenceOff w ∨ h = .same ∨ h = .adjacent ∨
-      ∃ n, h = .km n ∧ n ≤ 20 ∧ VersionOn w 13540 19920101 ∧ VersionOff w 13802 19930101
+  | .pit5d => ResidenceOff w ∨ h = .same ∨ h = .adjacent ∨ ∃ n, h = .km n ∧ Pit5dDistance w n
   | .pit5swap => True
   | .cit59 => True
   | .rsta55 => h = .same ∨ h = .adjacent ∨ ∃ n, h = .km n ∧ n ≤ 20 ∧ VersionOff w 14869 19960101
@@ -606,5 +622,6 @@ def World.base : World where
   publicDeveloper := False
   unavoidable := False
   projectWithinThree := False
+  leaseDistance := fun _ => False
 
 end VJK.PIT.Farm
