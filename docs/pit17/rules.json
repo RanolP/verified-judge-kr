@@ -32,7 +32,8 @@
  "evaluative": [
   "partOfReduction",
   "gain",
-  "attributed"
+  "attributed",
+  "bonusBefore1991"
  ],
  "rule_predicates": [
   "Before",
@@ -43,6 +44,7 @@
   "OverAllotted",
   "DeemedDividend",
   "Dividend",
+  "OutsideTreasuryRule",
   "BonusExcluded",
   "BonusIncluded",
   "ParValued",
@@ -118,6 +120,8 @@
   "data/statutes/소득세법/법률/제18조/index.tsv",
   "data/statutes/소득세법/법률/제26조/index.tsv",
   "data/statutes/소득세법/시행령/제27조/index.tsv",
+  "legalize-kr kr/소득세법/법률.md 제26조 제1항 제5호(법률 제4281호 판)·제17조 제2항 제5호(제4803·5580호 판): 단서 재원(자본준비금·재평가적립금)의 초과배정분 의제배당",
+  "legalize-kr kr/소득세법/법률.md 법률 제4281호 부칙 제6조 제1항: 제2호·제5호는 1991. 1. 1. 뒤 전입 결정분부터",
   "legalize-kr kr/소득세법/시행령.md 제50조(대통령령 제14083호 판)",
   "legalize-kr kr/법인세법/시행령.md 제14조(대통령령 제16810호 판)"
  ]

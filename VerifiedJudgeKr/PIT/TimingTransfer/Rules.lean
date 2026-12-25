@@ -64,6 +64,8 @@ structure World where
   exercised : Option Date
   /-- 계약의 위약·해약이 확정된 날. -/
   breach : Option Date
+  /-- 계약금이 위약금·배상금으로 대체되는 경우다(시행령 제50조①1의2호). -/
+  depositForfeited : Bool
   claimDate : Option Date
   litigationFinal : Option Date
   -- 평가적 원시 술어
@@ -91,6 +93,7 @@ def World.base : World where
   resolved := none
   exercised := none
   breach := none
+  depositForfeited := false
   claimDate := none
   litigationFinal := none
   firstEvent := fun _ => True
@@ -161,8 +164,10 @@ inductive Ref (w : World) : Date → Prop
   /-- [법리 optionExercise] 주식매수선택권은 행사한 때 소득이 확정. -/
   | stockOption (d) (hi : w.item = .stockOption) (h : w.exercised = some d) : Ref w d
   /-- 시행령 제50조①1의2호(대통령령 제23588호, 2012. 2. 2. 신설, 시행일이 속하는 과세기간에 발생하는 소득분부터):
-  위약·해약이 확정된 날. 그 전의 판(구 제57조⑨, 제50조①)은 지급받은 날이며 그 갈래는 규칙에 없다(`rules_notes.md`). -/
-  | penalty (d) (hi : w.item = .penalty) (h : w.breach = some d) (hv : 20120101 ≤ d) : Ref w d
+  계약금이 위약금·배상금으로 대체되는 경우에만 위약·해약이 확정된 날. 그 밖의 위약금(제3호)과 그 전의 판(구 제57조⑨,
+  제50조①)은 지급받은 날이며 그 갈래는 규칙에 없다(`rules_notes.md`). -/
+  | penalty (d) (hi : w.item = .penalty) (hf : w.depositForfeited = true) (h : w.breach = some d)
+      (hv : 20120101 ≤ d) : Ref w d
   /-- 법 제39조① 권리확정주의, [법리 exercisable]. -/
   | claim (d) (hi : w.item = .claim) (h : w.claimDate = some d) (hb : ¬ w.legalBar) (hn : ¬ Disputed w) : Ref w d
   /-- [법리 disputedClaim] 상당한 분쟁이 있는 채권은 판결이 확정된 때. -/

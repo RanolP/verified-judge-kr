@@ -97,7 +97,7 @@
      "name": "f1",
      "src": "s7",
      "quote": "자산재평가적립금을 자본전입함에 따라 위 회사로부터 무상주를 취득",
-     "prop": "w.bonusSource = some .revaluation"
+     "prop": "w.bonusSource = some .revaluationUnspecified"
     },
     {
      "name": "f2",
@@ -112,8 +112,8 @@
    ],
    "status": "proved",
    "goal": "BonusExcluded w",
-   "proof": "exact Or.inr (Or.inl ⟨hf.f1, Or.inl ⟨_, hf.f2, by decide⟩⟩)",
-   "model": "bonusSource := some .revaluation\ndate := some 19851223",
+   "proof": "exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩)",
+   "model": "bonusSource := some .revaluationUnspecified\ndate := some 19851223",
    "same_case_doctrine": [
     "actual_outlay"
    ]

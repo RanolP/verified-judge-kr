@@ -103,6 +103,12 @@
      "src": "s7",
      "quote": "이익잉여금, 자본준비금 또는 재평가적립금을 자본전입하여 무상증자",
      "prop": "w.bonusSource = some .capitalReserve"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "1986. 12. 31. 소외 진흥요업 주식회사(이하 피합병회사라고 한다)를 흡수합병하면서",
+     "prop": "w.date = some 19861231"
     }
    ],
    "assessments": [],
@@ -111,8 +117,8 @@
    ],
    "status": "proved",
    "goal": "BonusExcluded w",
-   "proof": "exact Or.inl hf.f1",
-   "model": "bonusSource := some .capitalReserve",
+   "proof": "exact Or.inl ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩",
+   "model": "bonusSource := some .capitalReserve\ndate := some 19861231",
    "same_case_doctrine": [
     "actual_outlay"
    ]
@@ -132,7 +138,7 @@
      "name": "f1",
      "src": "s7",
      "quote": "이익잉여금, 자본준비금 또는 재평가적립금을 자본전입하여 무상증자",
-     "prop": "w.bonusSource = some .revaluation"
+     "prop": "w.bonusSource = some .revaluationUnspecified"
     },
     {
      "name": "f2",
@@ -147,8 +153,8 @@
    ],
    "status": "proved",
    "goal": "BonusExcluded w",
-   "proof": "exact Or.inr (Or.inl ⟨hf.f1, Or.inl ⟨_, hf.f2, by decide⟩⟩)",
-   "model": "bonusSource := some .revaluation\ndate := some 19861231",
+   "proof": "exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩)",
+   "model": "bonusSource := some .revaluationUnspecified\ndate := some 19861231",
    "same_case_doctrine": [
     "actual_outlay"
    ]
