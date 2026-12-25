@@ -25,8 +25,29 @@
 
 목표가 약해진 15건(바뀐 목표가 쟁점에 답하는가, weak_goals 표시, 놓친 치유):
 
-- ntc9 2000두3078-1, 2000두6237-5, 2000두7957-1, 2001두1543-2, 2004두13837-1, 84누116-1, 85누56-1, 86누673-1, 87누545-1, 88누7996-1, 90누4198-1, 93누3387-2, 97누7233-2, 98두19650-1: 각각 `Omitted`(흠이 있다)까지만 말하며 "위법"의 일부에만 답한다. `weak_goals`에 있다. 놓친 앞 서면 치유는 없다. 유지(14건, 한 줄씩은 3절).
+- ntc9 2000두3078-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 2000두6237-5 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. s19는 다른 소득을 더해도 치유되지 않는다는 판단(놓친 치유 아님).
+- ntc9 2000두7957-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 2001두1543-2 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. s15는 산출근거를 알았어도 치유되지 않는다는 판단.
+- ntc9 2004두13837-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 84누116-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. s28·s29는 뒤 보완통지로 치유되지 않는다는 판단.
+- ntc9 85누56-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 86누673-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 87누545-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 88누7996-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 90누4198-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 93누3387-2 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 97누7233-2 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
+- ntc9 98두19650-1 `Defective` → `Omitted`: 유지. 흠이 있다는 데까지만 답하고(위법 결론 전부는 아님) `weak_goals`에 있다. 원문에서 치유·보완·추완·보정 문장 0개.
 - pit94 2011두23016-1: `LandItem`은 쟁점(토지 양도소득에 드는가)에 답하고 `weak_goals`에 있다. 사업소득은 다투지 않았다. 유지.
+
+목표 이름·꼴만 바뀐 증명(약해진 것이 아님):
+
+- ntc9 2014두44434-2 `Defective ∧ NotInPrior .separation` → `Defective`: 새 `Defective`가 `NotInPrior`를 포함한다. 유지.
+- pit94 2005두5369-1 `RightCharge` → `RightItem`: 이름 변경. 유지.
+- pit94 2013두10519-1 `LandCharge` → `LandItem`: 이름 변경. 유지.
+
+`rules.json`의 변경은 위 규칙의 새 이름·목표·평가 술어와 법리·조문 출처 추가다.
 
 전제를 더해 유지한 것:
 
@@ -269,31 +290,75 @@ exit 1
 
 ### acq7 `PropertyLiable`
 
-법원이 liable인 증명 쟁점 28건에 대해, 그 쟁점의 findings·assessments만으로 `¬ Liable`을 시도했다. 생성 스크립트(`opp.py`, 인자는 출력 파일):
+`Liable`을 거쳐 이 규칙을 쓸 수 있는 acq7의 모든 쟁점(증명·미증명) 가운데 법원 결론 방향이 있는 111건에 대해, 대장의 findings·assessments만으로 반대 결론을 시도했다. "전"은 `b40d4906`의 규칙과 대장, "후"는 고친 규칙과 대장이다. 방향이 `undetermined`인 6건은 반대 결론이 없어 뺐다. `-- 사건 목표` 아래 theorem에 오류가 없으면 반대가 증명된 것이다.
+
+생성 코드(`opp2.py`):
 ```python
-import json,glob,re,sys
-# 법원이 liable 인 acq7 증명 쟁점마다, 대장 전제만으로 ¬ Liable 이 증명되는지 (실패해야 정상)
-o=['import VerifiedJudgeKr.LocalTax.Acquisition.Rules','open VJK.LocalTax.Acquisition','']
+# 사용법: python3 -B opp2.py <전|후> <출력 lean>   (레포 루트에서)
+# acq7 의 모든 쟁점에 대해 대장의 findings·assessments 만으로 법원의 반대 결론을 simp 로 시도한다. 오류가 없는 theorem = 반대가 증명됨.
+import json,glob,subprocess,sys,re
+BASE='b40d4906'
 S='Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed'
-ids=[]
-for f in sorted(glob.glob('docs/acq7/ledger/*.json')):
-    for i in json.load(open(f))['issues']:
-        if i.get('status')=='proved' and i['court_conclusion']=='liable':
-            prem=i.get('findings',[])+i.get('assessments',[])
-            h=' '.join(f"({p['name']} : {p['prop']})" for p in prem)
-            names=', '.join(p['name'] for p in prem)
-            o.append(f"-- {i['id']}\nexample (w : World) {h} : ¬ Liable w := by\n  simp [{S}, {names}]\n")
-            ids.append(i['id'])
-open(sys.argv[1],'w').write('\n'.join(o))
-print(len(ids),'examples')
-```
-실행(`run_opp.sh`)은 만든 파일을 컴파일해 오류가 없는 theorem을 센다. 고치기 전후의 28건은 그때의 대장으로 만든다(후에는 새 전제 포함).
-```
-전: 반대 결론(¬ Liable)이 증명된 쟁점: [] / 시험 28   (error: unsolved goals 28건)
-후: 반대 결론(¬ Liable)이 증명된 쟁점: [] / 시험 28   (error: unsolved goals 28건)
+def show(p): return subprocess.run(['git','show',f'{BASE}:{p}'],capture_output=True,text=True,check=True).stdout
+before=sys.argv[1]=='전'
+if before:  # 고치기 전: b40d4906 의 Rules.lean 뒤에 붙여 그 파일 하나로 컴파일한다
+    o=[show('VerifiedJudgeKr/LocalTax/Acquisition/Rules.lean'),'open VJK.LocalTax.Acquisition','']
+    files=subprocess.run(['git','-c','core.quotepath=false','ls-tree','--name-only',BASE,'docs/acq7/ledger/'],capture_output=True,text=True,check=True).stdout.split('\n')
+    files=sorted(f for f in files if f.endswith('.json'))
+else:
+    o=['import VerifiedJudgeKr.LocalTax.Acquisition.Rules','open VJK.LocalTax.Acquisition','']
+    files=sorted(glob.glob('docs/acq7/ledger/*.json'))
+skipped=[]
+for f in files:
+    for i in json.loads(show(f) if before else open(f).read())['issues']:
+        c=i.get('court_conclusion')
+        if c not in ('liable','notLiable'): skipped.append((i['id'],c)); continue
+        goal='¬ Liable w' if c=='liable' else 'Liable w'
+        prem=i.get('findings',[])+i.get('assessments',[])
+        h=' '.join(f"({p['name']} : {p['prop']})" for p in prem)
+        names=''.join(', '+p['name'] for p in prem)
+        o.append(f"-- {i['id']} {goal}\nexample (w : World) {h} : {goal} := by\n  simp [{S}{names}]\n")
+open(sys.argv[2],'w').write('\n'.join(o))
+print('결론 방향이 없어 뺀 쟁점:',skipped)
 ```
 
-예외 사정(국의 취득)이 있는 세계. 고치기 전 파일(통과, exit 0, 출력 없음):
+집계 코드(`count.py`):
+```python
+# 사용법: python3 -B count.py <lean> <lake env lean 의 출력>
+import re,sys
+L=open(sys.argv[1]).read().split('\n'); out=open(sys.argv[2]).read()
+starts=[(n+1,l[3:]) for n,l in enumerate(L) if re.match(r'-- \S+-\d+ ',l)]
+err={int(m) for m in re.findall(r':(\d+):\d+: error',out)}
+assert not [x for x in err if x<starts[0][0]], 'Rules 부분의 오류'
+ok=[i for k,(n,i) in enumerate(starts) if not any(n<=x<(starts[k+1][0] if k+1<len(starts) else len(L)+1) for x in err)]
+kinds=sorted({m for m in re.findall(r'error: (.*)',out)})
+print('시험',len(starts),'/ liable 방향',sum('¬' in i for _,i in starts),'/ notLiable 방향',sum('¬' not in i for _,i in starts))
+print('반대 결론이 증명된 것:',ok); print('오류 종류:',kinds)
+```
+
+실행:
+```sh
+python3 -B opp2.py 전 Opp_before.lean; lake env lean Opp_before.lean > opp_before.raw 2>&1; python3 -B count.py Opp_before.lean opp_before.raw
+python3 -B opp2.py 후 Opp_after.lean;  lake env lean Opp_after.lean  > opp_after.raw  2>&1; python3 -B count.py Opp_after.lean opp_after.raw
+```
+출력(전):
+```
+결론 방향이 없어 뺀 쟁점: [('2000두2204-1', 'undetermined'), ('2020두49324-2', 'undetermined'), ('2025두35008-1', 'undetermined'), ('2025두35070-1', 'undetermined'), ('2025두35801-1', 'undetermined'), ('78누288-1', 'undetermined')]
+lake env lean Opp_before.lean → exit 1
+시험 111 / liable 방향 62 / notLiable 방향 49
+반대 결론이 증명된 것: []
+오류 종류: ['unsolved goals']
+```
+출력(후):
+```
+결론 방향이 없어 뺀 쟁점: [('2000두2204-1', 'undetermined'), ('2020두49324-2', 'undetermined'), ('2025두35008-1', 'undetermined'), ('2025두35070-1', 'undetermined'), ('2025두35801-1', 'undetermined'), ('78누288-1', 'undetermined')]
+lake env lean Opp_after.lean → exit 1
+시험 111 / liable 방향 62 / notLiable 방향 49
+반대 결론이 증명된 것: []
+오류 종류: ['unsolved goals']
+```
+
+예외 사정(국의 취득)이 있는 세계. 고치기 전 파일(`b40d4906`의 `Rules.lean` 뒤에 `import` 줄을 뺀 이 내용을 붙여 실행. 출력 없음, exit 0: 국의 취득을 적을 자리가 없어 `Liable`이 선다):
 ```lean
 import VerifiedJudgeKr.LocalTax.Acquisition.Rules
 open VJK.LocalTax.Acquisition
@@ -301,7 +366,7 @@ open VJK.LocalTax.Acquisition
 example : Liable { World.base with subject := .property, cause := .sale, buyerParty := True, paidInFull := True } := by
   simp [Liable, PropertyLiable, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, World.base]
 ```
-고친 뒤 파일(둘 다 통과, exit 0, 출력 없음):
+고친 뒤 파일(출력 없음, exit 0):
 ```lean
 import VerifiedJudgeKr.LocalTax.Acquisition.Rules
 open VJK.LocalTax.Acquisition
