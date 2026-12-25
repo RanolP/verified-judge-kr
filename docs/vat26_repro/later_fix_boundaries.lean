@@ -51,5 +51,10 @@ theorem coop_before : ListedGovAgent (coop (some 19881231)) := by
   simp [ListedGovAgent, SuppliedBefore, coop, World.base]
 theorem coop_on : ¬ ListedGovAgent (coop (some 19890101)) := by
   simp [ListedGovAgent, SuppliedBefore, coop, World.base]
-theorem coop_unknown : ListedGovAgent (coop none) ↔ unknownBefore 19890101 := by
+theorem coop_unknown : ListedGovAgent (coop none) ↔ ¬ unknownBefore 19790101 ∧ unknownBefore 19890101 := by
+  simp [ListedGovAgent, SuppliedBefore, coop, World.base]
+-- 인삼경작조합 하한 1979. 1. 1. (대통령령 제9233호 부칙)
+theorem coop_floor_before : ¬ ListedGovAgent (coop (some 19781231)) := by
+  simp [ListedGovAgent, SuppliedBefore, coop, World.base]
+theorem coop_floor_on : ListedGovAgent (coop (some 19790101)) := by
   simp [ListedGovAgent, SuppliedBefore, coop, World.base]
