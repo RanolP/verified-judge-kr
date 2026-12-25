@@ -57,6 +57,8 @@
  ],
  "rule_predicates": [
   "dayNum",
+  "Unpaid14",
+  "ClaimRegime",
   "WithinPeriod",
   "PeriodEndedBy",
   "AccruedOnOrAfter",
