@@ -726,7 +726,7 @@
    "unproved_reason": "원심 2020노1052 a85(퇴직일부터 14일 이내 미지급)를 가져와 NonPayment w까지 부분 증명했다. 원심 a59의 지급의무 판단까지 받으면 Offense w가 나오지만, Offense w는 대법원에서 다툰 퇴직급여법 위반의 고의를 담지 않는다. 고의(¬ w.disputable)는 사실에서 끌어내는 규칙이 없고 전제로 받으면 결론을 받는 것이다. Offense w를 약한 목표로 셀지는 사람이 정할 것이다.",
    "partial": {
     "goal": "w.worker ∧ Employer w ∧ Terminated w ∧ NonPayment w",
-    "proof": "refine ⟨ha.a1, ha.a2, ?_, Or.inl hf.f4⟩\nsimp [Terminated, hf.f2]"
+    "proof": "refine ⟨ha.a1, ha.a2, ?_, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4)⟩\nsimp [Terminated, hf.f2]"
    },
    "model": "charge := .rba\nendKind := some .retire\nendDate := some 20180627\nworker := True\nactsForOwner := True\npaidWithin14 := some false",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer]",

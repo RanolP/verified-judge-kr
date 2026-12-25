@@ -160,6 +160,12 @@
      "src": "s7",
      "quote": "각 퇴직일로부터 14일 이내에 각 지급하지 아니하였다",
      "prop": "w.paidWithin14 = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "1991.4.29.부터 1991.12.2.사이에 위 회사에서 근무하다 퇴직한",
+     "prop": "∃ r, w.endDate = some r ∧ 19910429 ≤ r"
     }
    ],
    "assessments": [],
@@ -171,9 +177,9 @@
    "unproved_reason": "이 쟁점에서 법원이 판단한 것은 죄수다(근로자마다 범의가 따로 있으므로 포괄일죄로 의율한 것은 위법). 규칙은 죄수를 다루지 않는다. 법원은 나머지 근로자 5명에 대한 죄의 성립 여부는 따로 판단하지 않고 파기환송했으므로 결론을 '판단하지 않음'으로 적었다. 근로자성(worker)과 지급의무(owed)를 말하는 법원의 판단 구절도 없다.",
    "partial": {
     "goal": "Employer w ∧ Terminated w ∧ NonPayment w",
-    "proof": "have _ := hf.f1\nrefine ⟨Or.inr (Or.inl (Or.inl hf.f2)), ?_, Or.inl hf.f4⟩\nsimp [Terminated, hf.f3]"
+    "proof": "obtain ⟨r, hr, hge⟩ := hf.f5\nhave _ := hf.f1\nrefine ⟨Or.inr (Or.inl (Or.inl hf.f2)), ?_, nonPayment_since1981 w hr (Nat.le_trans (by decide) hge) (Or.inl hf.f4)⟩\nsimp [Terminated, hf.f3]"
    },
-   "model": "role := some .corpRep\nendKind := some .retire\npaidWithin14 := some false",
+   "model": "role := some .corpRep\nendKind := some .retire\npaidWithin14 := some false\nendDate := some 19910429",
    "note": "옛 값은 lawful이었으나 판결문에는 나머지 근로자에 대한 유죄를 수긍하는 구절이 없어 undetermined로 고쳤다. f2·f4는 원심이 유지한 제1심의 범죄사실을 소개한 문장(s7)에서 왔다. 원심판결은 파기되었지만 파기 사유는 공소외 4 부분(퇴임 뒤 퇴직)과 죄수이고, 대표이사 재직과 14일 이내 미지급 인정은 파기 사유가 아니며 대법원도 재직 기간을 전제로 판단했다(s8). 다만 f4는 공소외 4를 포함한 6명 전체에 대한 원심의 서술이므로 검토가 필요하다. 부분 증명은 대표이사 재직 중 퇴직한 근로자에 대한 것이다.",
    "same_case_doctrine": []
   }

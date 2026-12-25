@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : Terminated w ∧ NonPayment w ∧ ¬ Extended w := by
   have _ := hf.f1
   have _ := hf.f3
-  refine ⟨?_, Or.inl hf.f4, not_extended_of_no_agreement w hf.f5⟩
+  refine ⟨?_, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4), not_extended_of_no_agreement w hf.f5⟩
   simp [Terminated, hf.f2]
 
 #assert_no_extra_axioms holding

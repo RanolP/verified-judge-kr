@@ -123,6 +123,9 @@ structure World where
   owed : Prop
   /-- 권리자가 금품 청산을 요구했다(1980. 12. 31. 전 근로기준법 제30조의 요건). -/
   demanded : Prop
+  /-- [평가] 청산 요구를 받고도 당시 기한(1961. 12. 4. 전 7일, 그 뒤 14일) 안에 지급하지 않았다
+  (1980. 12. 31. 전 근로기준법 제30조). -/
+  unpaidAfterDemand : Prop
   /-- [평가] 해고가 효력이 있다(정당한 이유, 서면 통지 등 효력 요건을 갖췄다). -/
   dismissalEffective : Prop
   /-- [평가][법리] 피고인이 사업경영 일반에 관하여 책임을 지는 자로서 사업주로부터 사업경영의 전부 또는 일부를
@@ -210,11 +213,25 @@ def Terminated (w : World) : Prop :=
 
 /-- 지급사유가 발생한 때부터 14일 이내에 지급하지 않았다.
 법원이 그렇게 인정했거나, 법원이 인정한 "그날까지 미지급"의 날이 14일의 말일 이후다. -/
-def NonPayment (w : World) : Prop :=
+def Unpaid14 (w : World) : Prop :=
   w.paidWithin14 = some false ∨
   (match w.unpaidThrough with
    | some u => PeriodEndedBy w u
    | none => False)
+
+/-- 1980. 12. 31. 시행본 전의 퇴직·사망이다. 그때의 근로기준법 제30조는 권리자가 청산을 요구한 때부터 기한을 세었다. -/
+def ClaimRegime (w : World) : Prop := ∃ r, w.endDate = some r ∧ r < 19801231
+
+/-- 당시 법의 기한 안에 지급하지 않았다. 1980. 12. 31. 전 퇴직은 청산 요구가 있고 그 뒤 기한 안에 지급하지
+않은 것이고, 그 밖에는 지급사유 발생일부터 14일이다. 퇴직일이 `none`인 세계는 뒤의 갈래다. -/
+def NonPayment (w : World) : Prop :=
+  (ClaimRegime w ∧ w.demanded ∧ w.unpaidAfterDemand) ∨ (¬ ClaimRegime w ∧ Unpaid14 w)
+
+/-- 1980. 12. 31. 이후의 퇴직은 14일 미지급이면 충족된다. -/
+theorem nonPayment_since1981 (w : World) {r : Date} (hr : w.endDate = some r) (h : 19801231 ≤ r)
+    (hu : Unpaid14 w) : NonPayment w :=
+  Or.inr ⟨fun ⟨r', hr', h'⟩ => by
+    rw [hr] at hr'; cases hr'; exact absurd h' (Nat.not_lt.mpr h), hu⟩
 
 /-! ## 본문 요건 -/
 
@@ -230,13 +247,11 @@ def NonPayment (w : World) : Prop :=
 그런 사유가 없다는 것은 판결문에 문장이 없는 한 전제할 수 없기 때문이다. 따라서 `Offense w`는 유죄의 확정이 아니라
 본문 요건의 충족만 말한다. 법원이 그 사유를 배척한 구절이 있으면 `Offense w ∧ ¬ Exempt w` 등을 증명한다.
 
-마지막 두 항은 시기 조건이다. 퇴직일이 없으면 묻지 않는다.
-* 근로자퇴직급여 보장법 위반은 그 법 시행(법률 제7379호 부칙 제1조, 2005. 12. 1.) 뒤의 퇴직에만 선다.
-* 1980. 12. 31. 시행본 전의 근로기준법 제30조는 권리자가 청산을 요구한 때에만 지급의무를 두었다(`demanded`). -/
+마지막 항은 시기 조건이다. 퇴직일이 없으면 묻지 않는다. 근로자퇴직급여 보장법 위반은 그 법 시행
+(법률 제7379호 부칙 제1조, 2005. 12. 1.) 뒤의 퇴직에만 선다. 청산 요구 요건은 `NonPayment`에 있다. -/
 def Offense (w : World) : Prop :=
   w.worker ∧ Employer w ∧ Terminated w ∧ w.owed ∧ NonPayment w ∧
-  (w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r) ∧
-  (∀ r, w.endDate = some r → r < 19801231 → w.demanded)
+  (w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r)
 
 /-! ## 처벌되지 않는 사유 -/
 
@@ -330,9 +345,8 @@ def Exempt (w : World) : Prop :=
 
 /-- 요건을 모두 갖추면 본문 요건이 충족된다. -/
 theorem offense_intro (w : World) (hw : w.worker) (he : Employer w) (ht : Terminated w) (ho : w.owed)
-    (hn : NonPayment w) (hr : w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r)
-    (hd : ∀ r, w.endDate = some r → r < 19801231 → w.demanded) : Offense w :=
-  ⟨hw, he, ht, ho, hn, hr, hd⟩
+    (hn : NonPayment w) (hr : w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r) : Offense w :=
+  ⟨hw, he, ht, ho, hn, hr⟩
 
 /-- 근로자가 아니면 본문 요건이 충족되지 않는다. -/
 theorem not_offense_of_not_worker (w : World) (h : ¬ w.worker) : ¬ Offense w :=
@@ -416,6 +430,7 @@ def World.base : World where
   worker := False
   owed := False
   demanded := False
+  unpaidAfterDemand := False
   dismissalEffective := False
   manages := False
   actsForOwner := False

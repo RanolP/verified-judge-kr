@@ -69,7 +69,7 @@ namespace I2
 **미증명** (rule_gap): 이 쟁점에서 법원이 판단한 것은 죄수다(근로자마다 범의가 따로 있으므로 포괄일죄로 의율한 것은 위법). 규칙은 죄수를 다루지 않는다. 법원은 나머지 근로자 5명에 대한 죄의 성립 여부는 따로 판단하지 않고 파기환송했으므로 결론을 '판단하지 않음'으로 적었다. 근로자성(worker)과 지급의무(owed)를 말하는 법원의 판단 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제30조" -/
   f1 : w.charge = .lsa
@@ -79,11 +79,14 @@ structure Findings (w : World) : Prop where
   f3 : w.endKind = some .retire
   /-- [s7] 원문: "각 퇴직일로부터 14일 이내에 각 지급하지 아니하였다" -/
   f4 : w.paidWithin14 = some false
+  /-- [s7] 원문: "1991.4.29.부터 1991.12.2.사이에 위 회사에서 근무하다 퇴직한" -/
+  f5 : ∃ r, w.endDate = some r ∧ 19910429 ≤ r
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Employer w ∧ Terminated w ∧ NonPayment w := by
+  obtain ⟨r, hr, hge⟩ := hf.f5
   have _ := hf.f1
-  refine ⟨Or.inr (Or.inl (Or.inl hf.f2)), ?_, Or.inl hf.f4⟩
+  refine ⟨Or.inr (Or.inl (Or.inl hf.f2)), ?_, nonPayment_since1981 w hr (Nat.le_trans (by decide) hge) (Or.inl hf.f4)⟩
   simp [Terminated, hf.f3]
 
 #assert_no_extra_axioms partial_holding
@@ -93,10 +96,11 @@ def model : World :=
   { World.base with
     role := some .corpRep
     endKind := some .retire
-    paidWithin14 := some false }
+    paidWithin14 := some false
+    endDate := some 19910429 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
