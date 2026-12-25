@@ -80,3 +80,19 @@ def t (d : Nat) : World := { World.base with toCorporation := true, unitPrice :=
 theorem before : ¬ CorpPriceExempt (t 20070227) := fun h => absurd h.2.1 (by decide)
 theorem on : CorpPriceExempt (t 20070228) := ⟨rfl, by decide, 9200, rfl, rfl⟩
 ```
+
+## 고친 결과 (이 절은 독립 검토가 아니다)
+
+위 검토를 한 에이전트가 직접 고치고 확인했다. **다른 검토자도 사람도 보지 않았다.** 위 표와 본문은 고치기 전(`5ec8f7e8`)
+상태다.
+
+- 2008두18496-1: `branchIsMovedHq`를 판단 전제 `some false`에서 "판결문 전체" 전제 `none`으로 바꿨다(`41be1c88`).
+- 규칙(`8112b4f4`): `MovedHqWithinMetro`(본점 이전이고 `fromPlace`와 `eventPlace`가 같은 대도시)일 때만 지점 갈래를 뺀다.
+  89누7207에 `fromPlace = some .seoul`("종전의 본점 소재지인 서울 성동구 …")과 `eventPlace = some .seoul`("당해 대도시내에
+  본점을 이전하였다") 전제를 넣었다. 뒤 문장은 서울을 직접 적지 않는다. "당해 대도시"를 종전 본점이 있던 서울로 읽었다.
+  다른 사건은 새 전제 없이 증명 전술만 바꿨다.
+- 시험: 대도시 밖에서 온 본점은 `TriggerMet`(`outside_in`), 서울 → 서울은 `¬ TriggerMet`(`same_metro`).
+- `branchIsMovedHq = some true`인데 `fromPlace`가 `none`인 세계에서는 지점 갈래가 선다(`unknown_from`). 값을 적지 않은
+  `∀ w` 정리에서는 긍정도 부정도 서지 않는다.
+- metro13 사건 99개가 모두 컴파일되고, 증명 45·부분 44는 그대로다.
+
