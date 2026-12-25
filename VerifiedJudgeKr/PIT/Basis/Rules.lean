@@ -43,7 +43,8 @@ inductive Basis
   /-- 한쪽은 실지거래가액, 다른 쪽은 기준시가 또는 그로 환산한 가액(구 시행령 제170조 제1항 단서). -/
   | mixed
   /-- 2000년부터의 추계: 매매사례가액·감정가액·환산가액·기준시가로 결정(법 제114조, 시행령 제176조의2).
-  추계 처분은 `standard`·`mixed`가 아니라 이 값으로 적는다(그 둘은 2000년 전 조문의 산정 방식이다). -/
+  추계 처분은 `standard`·`mixed`가 아니라 이 값으로 적는다(`standard`는 조문의 원칙이나 사유에 따른 기준시가 산정으로
+  2006년 양도분까지의 `StdEra`에도 쓴다. `mixed`는 구 시행령 제170조 제1항 단서의 산정이다). -/
   | estimated
   deriving Repr, DecidableEq
 
@@ -401,8 +402,11 @@ def CeilingExceeded (w : World) : Prop :=
 /-! ## 2000년부터의 추계 -/
 
 /-- 추계할 수 있는 시기와 상태: 법률 제6051호(2000. 1. 1. 시행) 제114조 제5항(지금 제7항), 부칙 제5조 제1항
-(시행 후 최초로 양도하는 분부터). 취득 또는 양도 당시의 실지거래가액을 확인할 수 없어야 한다. -/
-def EstimateOpen (w : World) : Prop := LawHas w 6051 20000101 ∧ Unclear w
+(시행 후 최초로 양도하는 분부터). 양도가액·취득가액을 실지거래가액에 의하는 경우(새 실지거래가액 원칙 시기, 또는
+기준시가 원칙 시기의 신고·거래 사유)로서, 취득 또는 양도 당시의 실지거래가액을 확인할 수 없어야 한다. -/
+def EstimateOpen (w : World) : Prop :=
+  LawHas w 6051 20000101 ∧ Unclear w ∧
+    (NewActualEra w ∨ (StdEra w ∧ (FilingGround w ∨ (DealGround w ∧ ¬ DealExcluded w))))
 
 /-! ## 결론 -/
 
