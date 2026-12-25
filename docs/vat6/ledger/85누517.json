@@ -96,7 +96,7 @@
    "doctrines_used": [
     "business_identity"
    ],
-   "proof": "refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, Or.inr (Or.inr (Or.inl ⟨by simp [hf.f6], hf.f7⟩))⟩",
+   "proof": "refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, Or.inl (by rw [hf.f6]; decide)⟩, Or.inr (Or.inr (Or.inl ⟨by simp [hf.f6], hf.f7⟩))⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s10",

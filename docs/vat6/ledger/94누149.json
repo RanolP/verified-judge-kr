@@ -284,7 +284,7 @@
    "old_note": "정리회사가 과세사업과 관련해 매입한 원자재로 생산한 알루미늄 창틀을 면세사업인 국민주택건설 용역에 사용한 것은 구 법 제6조 제2항, 시행령 제15조 제1항 제1호에 따라 재화의 공급으로 본다. 자가공급으로 과세되는 이상 공통매입세액 안분에 관한 시행령 제61조는 적용되지 않는다며 원고 상고를 배척하였다.",
    "goal": "SelfSupply w",
    "model": "business := some .manufacture\nusedInBusiness := some true\nobject := some .movable\nuse := some .exemptBusiness",
-   "proof": "exact ⟨⟨⟨_, hf.f1⟩, hf.f2⟩, Or.inl ⟨hf.f4, fun h => absurd (Nat.lt_of_le_of_lt h hf.f5) (by decide)⟩⟩",
+   "proof": "exact ⟨⟨⟨_, hf.f1⟩, hf.f2⟩, Or.inl ⟨hf.f4, fun h => by simp [NoConversion, IsBuilding, hf.f3] at h, fun h => absurd (Nat.lt_of_le_of_lt h hf.f5) (by decide)⟩⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s29",

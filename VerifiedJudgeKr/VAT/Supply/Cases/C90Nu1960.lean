@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f6 : w.contractedOn = some 19830506
 
 theorem holding (w : World) (hf : Findings w) : ClosureSupply w := by
-  exact ⟨⟨_, hf.f1⟩, ⟨_, hf.f2⟩, hf.f4, fun h => absurd h (by rw [hf.f3]; decide), by simp [CausedBeforeClosure, hf.f6, hf.f2]⟩
+  exact ⟨by simp [Goods, hf.f5], ⟨_, hf.f1⟩, ⟨_, hf.f2⟩, hf.f4, fun h => absurd h (by rw [hf.f3]; decide), by simp [CausedBeforeClosure, hf.f6, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

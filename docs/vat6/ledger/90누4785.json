@@ -155,7 +155,7 @@
    "model": "object := some .building\nbusiness := some .rental\nclosedOn := some 19870918\ncontractedOn := some 19870902",
    "same_case_doctrine": [],
    "goal": "¬ ClosureSupply w",
-   "proof": "intro h\nexact h.2.2.2.2 ⟨_, _, hf.f4, hf.f3, by decide⟩",
+   "proof": "intro h\nexact h.2.2.2.2.2 ⟨_, _, hf.f4, hf.f3, by decide⟩",
    "doctrines_used": [
     "cause_before_closure"
    ],

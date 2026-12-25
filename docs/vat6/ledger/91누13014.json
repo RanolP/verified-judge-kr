@@ -104,7 +104,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 외상채권·채무 제외와 종업원 미승계에도 사업의 양도인지다. 종업원 미승계를 허용하는 법리(s9)는 '동일성을 유지한 포괄 양도'로 경영주체가 교체된 것을 전제하므로 Omissible에 넣지 않았고, 제외 항목은 '제외되었다 하더라도'라는 가정으로만 적혀 있다.",
+   "unproved_reason": "종업원 미승계를 허용하는 법리(s9)는 '동일성을 유지한 포괄 양도'를 전제하므로 Omissible에 넣지 않았고 제외 항목은 가정으로만 적혀 있다. 그 전제를 `identityKept` 평가로 받아도 거래일이 판결문에 없어 Excluded가 서지 않는다(단서 요건이 날짜에 걸려 있다). 평가를 받을지, 선고일을 거래일 상한으로 쓸지는 사람이 정할 일이다.",
    "model": "object := some .building\ntransfereeSameBusiness := some true",
    "same_case_doctrine": []
   }

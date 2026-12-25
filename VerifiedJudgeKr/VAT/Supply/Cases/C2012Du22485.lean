@@ -25,15 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: trustee_supplier
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "신탁재산의 관리·처분권한에 기초하여 이를 처분한 거래행위를 한 것" -/
-  f1 : w.actor = some .trustee
   /-- [s22] 원문: "2009. 2. 23." -/
   f2 : w.date = 20090223
 
-theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
-  exact not_supplied_of_actor hf.f1 (by decide) (fun _ => by rw [hf.f2]; decide)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s22] 원문: "신탁재산의 관리·처분권한에 기초하여 이를 처분한 거래행위를 한 것" -/
+  a1 : w.actor = some .trustee
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Supplied w := by
+  exact not_supplied_of_actor ha.a1 (by decide) (fun _ => by rw [hf.f2]; decide)
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +46,8 @@ def model : World :=
     actor := some .trustee
     date := 20090223 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
