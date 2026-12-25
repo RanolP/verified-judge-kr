@@ -217,10 +217,21 @@ def GraceOver (w : World) : Prop :=
 def MainDealer (w : World) : Prop :=
   ∃ t, w.totalRevenue3y = some t ∧ t < 2 * (w.landSales3y.getD 0 + w.buildingSales3y.getD 0)
 
-/-- 매매용 부동산의 제외(구 규칙 제18조 제3항 제12호 단서 가목): 주업 법인이 취득 후 2년이 지나지 않은 것.
-1995. 3. 30. 뒤에 목별로 다른 기간(3년, 1997. 12. 31.부터 일부 5년)은 담지 않았다. -/
-def TradingWithinTwoYears (w : World) : Prop :=
-  MainDealer w ∧ ∃ a y, AcquiredOn w a ∧ w.fiscalYear = some y ∧ y * 10000 + 1231 ≤ addMonths a 24
+/-- 부동산매매업 주업 법인의 매매용 부동산이 유예기간 안에 있다. `y`는 사업연도, `a`는 취득일.
+* 1998 사업연도까지(구 규칙 제18조 제3·4항 제12호 가목): 2년. 3년·5년으로 늘린 것은 나목·라목뿐이다.
+* 1999 사업연도(규칙 제26조, 재정경제부령 제86호 부칙 제2조): 3년.
+* 2000 사업연도부터(제173호): 5년. 부칙 ③으로 그 사업연도 개시일 현재 3년이 지난 것은 종전대로다. -/
+def WithinTradingGrace (a : Date) (y : Nat) : Prop :=
+  (y ≤ 1998 ∧ y * 10000 + 1231 ≤ addMonths a 24) ∨
+  (y = 1999 ∧ y * 10000 + 1231 ≤ addMonths a 36) ∨
+  (2000 ≤ y ∧ 20000101 ≤ addMonths a 36 ∧ y * 10000 + 1231 ≤ addMonths a 60)
+
+/-- 매매용 부동산의 제외를 받지 못한다: 주업 법인이 아니거나, 취득일·사업연도로 보아 유예기간이 지났다.
+날짜를 모르면 법원의 판단(`gracePassed`)이 있어야 하고, 지나지 않았다는 쪽도 그 부정이 있어야 선다. -/
+def TradingGraceOver (w : World) : Prop :=
+  ¬ MainDealer w ∨
+  (∃ a y, AcquiredOn w a ∧ w.fiscalYear = some y ∧ ¬ WithinTradingGrace a y) ∨
+  ((¬ ∃ a y, AcquiredOn w a ∧ w.fiscalYear = some y) ∧ w.gracePassed)
 
 /-- 업무용 건설에 착공한 토지는 업무에 직접 사용한 것으로 본다(구 규칙 제18조. 1990. 4. 4. 재무부령 제1818호에서는 제5항,
 1990. 10. 22.부터 제6항. 제1818호 부칙 제2조: 시행 후 최초 종료 사업연도부터). 정당한 사유 없이 중단한 기간은 빠지므로 중단 없이 계속한 때만 인정한다. 그 해가 시작하기 전의 착공만 본다. -/
@@ -232,7 +243,7 @@ def ConstructionAsUse (w : World) : Prop :=
 def RealtyBody (w : World) : Prop :=
   match w.ground with
   | .unused => ¬ w.directlyUsed ∧ GraceOver w
-  | .trading => ¬ TradingWithinTwoYears w
+  | .trading => TradingGraceOver w
   | .excessLand => ∃ a b, w.area = some a ∧ w.baseArea = some b ∧ b < a
   | .forest | .resort => ¬ w.mainLine
   | .golf => ¬ (w.mainLine ∧ w.revenueMet)
