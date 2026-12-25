@@ -291,7 +291,7 @@ c56232ce의 22개 영역에서 다른 작업이 맡은 영역을 뺀 8개. `prov
 
 ## 규칙
 
-`Rules.lean`·`rules.json`은 고치지 않았다. 아래는 고칠지 정해야 하는 것이다.
+이 대조에서는 `Rules.lean`·`rules.json`을 고치지 않았다. 뒤에 한 dui44·farm69·gift35·gift44 점검의 규칙 수정은 `statute_version_dui44_farm69_gift35_gift44.md`와 `unproved_review_dui44_farm69_gift35_gift44.md`에 있다. 아래는 고칠지 정해야 하는 것이다.
 
 1. PIT TransferDate `Timing.payment`: 대금청산일(`paid`)만 있으면 성립하고, '완성·확정되지 않은 자산'(`unfinished`)이 아니라는 것을 요구하지 않는다. 99두2550-1은 그 적용을 다툰 사건인데 본문만으로 `Lawful`이 증명된다. 규칙 머리말이 정한 설계이고 판결도 본문을 적용했으므로 상태는 두었다.
 2. NomineeTrust `Deemed`: 본문 요건만이고 `Unilateral`(일방적 등기)과 조세회피 목적(`NoAvoidance`)이 들어 있지 않다. 2014두2331-1(합의를 다툼, s16), 2011두10232-3(합의 다툼은 쟁점 1로 따로 미증명), 90누5320-2(회피 목적을 다툼, s13)의 `Deemed w`는 그 다툼이 어느 쪽이어도 성립한다. 원장 note가 본문 요건만 말한다고 밝힌 것도 있다. 다툰 배제 사유까지 목표에 넣을지는 영역 전체에 걸친 선택이다.
