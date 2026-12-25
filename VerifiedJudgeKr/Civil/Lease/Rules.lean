@@ -17,7 +17,7 @@ import VerifiedJudgeKr.Basic
 결론 술어는 권리마다 둘씩이다.
 
 * 본문 요건: `Opposable`(제3조 제1항), `Priority`(제3조의2 제2항), `SmallPriority`(제8조 제1항).
-  조문 문언의 요건만 담는다.
+  조문 문언의 요건을 담는다. `Opposable`은 금반언(`DemandEstoppel`)이 아닐 것도 함께 요구한다.
 * 권리를 막는 사유: `OppDefeated`, `PriDefeated`, `SmallDefeated`. 법률의 단서와 판례 법리(통정허위표시,
   공시방법으로서 효력이 없는 주민등록, 대항요건의 상실 등)를 담는다. 이런 사유가 "없다"는 것은 판결문에 문장이
   없는 한 전제할 수 없으므로 본문 요건에 넣지 않는다.
@@ -274,11 +274,17 @@ def NotPreActProvisional (w : World) : Prop :=
 theorem notPreAct_of_auctionBuyer (w : World) (h : w.rival = .auctionBuyer) : NotPreActProvisional w := by
   intro hk; rw [h] at hk; rcases hk with hk | hk <;> cases hk
 
+/-- [법리] 배당요구를 믿고 매수한 경매 매수인에게 뒤에 대항력을 주장하는 것은 금반언·신의칙(민법 제2조)에
+어긋나 허용되지 않는다(2000다24078, 2016다248431). -/
+def DemandEstoppel (w : World) : Prop := w.rival = .auctionBuyer ∧ w.buyerReliedOnDemand
+
 /-- 제3조 제1항의 본문 요건: 임차인이 그 상대방에게 임대차의 효력을 주장할 수 있다.
-법률 제3379호 부칙 제2항 단서: 법 시행(1981. 3. 5.) 전에 물권을 취득한 제3자에게는 효력이 없다. -/
+법률 제3379호 부칙 제2항 단서: 법 시행(1981. 3. 5.) 전에 물권을 취득한 제3자에게는 효력이 없다.
+[법리] 금반언·신의칙으로 대항력을 주장할 수 없는 경우(`DemandEstoppel`)가 아니어야 한다.
+`OppDefeated`의 나머지 사유는 보지 않는다(`docs/lease3/rules_notes.md`의 남은 한계). -/
 def Opposable (w : World) : Prop :=
-  LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r ∧
-    (w.rival = .creditor ∨ w.rival = .unsecured ∨ 19810305 ≤ r) ∧ NotPreActProvisional w
+  LeaseCovered w ∧ (∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r ∧
+    (w.rival = .creditor ∨ w.rival = .unsecured ∨ 19810305 ≤ r) ∧ NotPreActProvisional w) ∧ ¬ DemandEstoppel w
 
 /-! ## 다툰 점을 드러내는 명제
 
@@ -323,10 +329,6 @@ def NoNoticeBefore (w : World) (r : Nat) : Prop := ∀ d : Nat, d < r → ¬ w.r
 상대방이 권리를 취득하기 전에 임차인이 스스로 주민등록을 옮기거나 점유를 그만두었다(`lostDate`의 설명을 본다). -/
 def OppLost (w : World) : Prop :=
   ∃ l r : Nat, w.lostDate = some l ∧ w.rivalDate = some r ∧ l < r
-
-/-- [법리] 배당요구를 믿고 매수한 경매 매수인에게 뒤에 대항력을 주장하는 것은 금반언·신의칙(민법 제2조)에
-어긋나 허용되지 않는다(2000다24078, 2016다248431). -/
-def DemandEstoppel (w : World) : Prop := w.rival = .auctionBuyer ∧ w.buyerReliedOnDemand
 
 /-- 대항력을 막는 사유가 있다. -/
 def OppDefeated (w : World) : Prop :=
@@ -592,10 +594,10 @@ theorem effective_intro (w : World) (r x y : Nat) (hx : w.delivered = some x) (h
 /-- 기준일 전에 효력이 생기지 않았으면 대항할 수 없다. -/
 theorem not_opposable_of_not_effective (w : World) (r : Nat) (hr : refDate w = some r)
     (h : ¬ EffectiveBefore w r) : ¬ Opposable w := by
-  intro ⟨_, r', hr', he⟩
+  intro ⟨_, ⟨r', hr', he, _⟩, _⟩
   rw [hr] at hr'
   cases hr'
-  exact h he.1
+  exact h he
 
 /-- 이 법이 적용되는 임대차가 아니면 대항할 수 없다. -/
 theorem not_opposable_of_not_covered (w : World) (h : ¬ LeaseCovered w) : ¬ Opposable w :=
