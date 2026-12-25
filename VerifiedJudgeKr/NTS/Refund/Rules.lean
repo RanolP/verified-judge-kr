@@ -342,8 +342,9 @@ def OrdinaryTimely (w : World) : Prop :=
 개시일이 그 전이면 뒤에 끝나는 과세기간도 적용 대상이 아니다. 개시일이 적혀 있지 않으면 종료일이 그 전이거나
 귀속연도가 1994 이하인 것으로 본다. 과세기간이 적혀 있지 않은 청구는 걸리지 않는다. -/
 def Before1995 (w : World) : Prop :=
-  (∃ s, w.periodStart = some s ∧ s < 19950101) ∨ (∃ e, w.periodEnd = some e ∧ e < 19950101) ∨
-    (∃ y, w.taxYear = some y ∧ y < 1995)
+  match w.periodStart with
+  | some s => s < 19950101
+  | none => (∃ e, w.periodEnd = some e ∧ e < 19950101) ∨ (∃ y, w.taxYear = some y ∧ y < 1995)
 
 /-- 제1항의 요건(청구권자, 청구 대상, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
 def OrdinaryOk (w : World) : Prop :=
