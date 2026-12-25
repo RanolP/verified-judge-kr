@@ -23,72 +23,72 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 상일통상주식회사",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 을지로세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1982.12.22 선고 82구342 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고 소송비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  원고의 상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "부가가치세법 제23조,",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "국세징수법 제9조 제1항에 의한 납세고지서의 발부에 있어, 그 작성일자와 세액산출근거의 각 기재를 누락한 경우에는, 그 납세고지 자체가 위법하게 되고 하자있는 처분으로서 취소대상이 된다고 할 것이나 그 하자가 중대하고 명백한 것이라고는 할 수 없으므로 당연무효사유는 될 수 없다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "이와 같은 취지에서 이 사건 납세고지가 당연무효한 것이라고는 할 수 없다고 한 원심판단은 정당하고, 이와 반대의 견해에서 원심판결을 비난하는 논지는 받아들일 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법관 김중서(재판장) 강우영 이정우 신정철",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -96,8 +96,17 @@
    "id": "83누22-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19830426, issued := some true, basis := some false, recovery := some false, latePenaltyOnly := some false, posture := some .nullity",
-   "old_note": "무효확인 청구 사건. 대법원은 납세고지서에 작성일자와 세액산출근거 기재를 누락한 경우 납세고지 자체가 위법하여 취소 대상이 되나 그 하자가 중대·명백하다고 할 수 없어 당연무효 사유는 아니라고 판단하고, 당연무효가 아니라고 한 원심을 정당하다고 함. holding 'lawful'은 '무효로 되지 않는다'는 뜻이며, 판결은 같은 하자가 취소사유임은 명시함."
+   "old_note": "무효확인 청구 사건. 대법원은 납세고지서에 작성일자와 세액산출근거 기재를 누락한 경우 납세고지 자체가 위법하여 취소 대상이 되나 그 하자가 중대·명백하다고 할 수 없어 당연무효 사유는 아니라고 판단하고, 당연무효가 아니라고 한 원심을 정당하다고 함. holding 'lawful'은 '무효로 되지 않는다'는 뜻이며, 판결은 같은 하자가 취소사유임은 명시함.",
+   "court_conclusion": "lawful",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "작성일자·산출근거 누락을 \"누락한 경우에는\"(s10)이라고 가정형으로만 적고 이 사건에서 빠졌다고 인정한 구절이 없다.",
+   "findings": [],
+   "conclusion": {
+    "src": "s12",
+    "quote": "이 사건 납세고지가 당연무효한 것이라고는 할 수 없다고 한 원심판단은 정당하고"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

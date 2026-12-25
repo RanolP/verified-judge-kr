@@ -18,57 +18,57 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 원고 1 외 6인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 여수세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 광주고법 1999. 1. 28. 선고 98누648 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고비용은 원고들의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  1. 상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심은, 피고가 1995. 1. 4. 이 사건 과세처분을 함에 있어 납세의무자를 '소외 1 외 7인'으로 기재하고 상속인들의 성명, 주민등록번호, 주소, 관계, 지분 등이 기재된 상속지분명세서를 첨부한 납세고지서를 위 소외 1에게 송달한 사실, 위 소외 1은 그의 아버지로서 호주인 소외 2가 사망하자 장남으로서 호주상속을 한 사실을 인정한 뒤, 호주상속인인 위 소외 1에 대한 납세고지의 효력은 다른 공동상속인인 원고 1 및 나머지 원고들(원심에서 선정자들, 이하 원고 1과 함께 '원고들'이라 한다)에게도 미치므로 이 사건 과세처분이 원고들에 대한 관계에서 부존재한다고는 볼 수 없고, 피고가 이 사건 납세고지 당시 각 상속인별로 상속지분을 표시한 상속지분명세서를 납세고지서에 첨부하였을 뿐 각 상속인별로 부담할 구체적 세액을 납세고지서에 기재하거나 그것이 기재된 계산명세서를 첨부하지 아니함으로써 납세고지절차에 하자가 있기는 하나 그러한 하자는 중대·명백한 하자라고는 볼 수 없으므로 이 사건 과세처분이 당연무효라고 할 수 없다는 이유로 원고들의 이 사건 청구를 기각하였다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s9",
    "text": "이 사건 기록에 비추어 보면 원심의 위와 같은 사실인정 및 판단은 정당하고, 거기에 원고들이 상고이유에서 지적하는 바와 같이 과세처분의 고지절차 및 과세처분의 부존재 또는 무효사유 등에 관한 법리오해의 위법이 있다고 할 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s10",
    "text": "2. 그러므로 상고를 모두 기각하고, 상고비용은 패소자들의 부담으로 하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s11",
    "text": "대법관 서성(재판장) 유지담 배기원(주심) 박재윤",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -76,8 +76,47 @@
    "id": "99두3089-1",
    "set": "calibration",
    "old_expect": "lawful",
-   "old_facts": "date := 19950104, issued := some true, special := some false, perPerson := some .missing, posture := some .nullity",
-   "old_note": "상속인별 상속지분을 표시한 상속지분명세서만 첨부하고 상속인별 구체적 세액을 기재하거나 그것이 기재된 계산명세서를 첨부하지 않은 납세고지절차의 하자가 있기는 하나 중대·명백한 하자가 아니어서 과세처분이 당연무효가 아니라는 원심을 지지하였다. 호주상속인에 대한 납세고지의 효력은 다른 공동상속인에게도 미쳐 처분이 부존재하지도 않는다고 보았다."
+   "old_note": "상속인별 상속지분을 표시한 상속지분명세서만 첨부하고 상속인별 구체적 세액을 기재하거나 그것이 기재된 계산명세서를 첨부하지 않은 납세고지절차의 하자가 있기는 하나 중대·명백한 하자가 아니어서 과세처분이 당연무효가 아니라는 원심을 지지하였다. 호주상속인에 대한 납세고지의 효력은 다른 공동상속인에게도 미쳐 처분이 부존재하지도 않는다고 보았다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s9",
+    "quote": "과세처분의 고지절차 및 과세처분의 부존재 또는 무효사유 등에 관한 법리오해의 위법이 있다고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 상속세법",
+     "prop": "w.tax = some .inheritance"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고가 1995. 1. 4. 이 사건 과세처분을 함에 있어",
+     "prop": "w.noticeDate = some 19950104"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "호주상속인인 위 소외 1",
+     "prop": "w.servedRep = some .headSuccessor"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "각 상속인별로 부담할 구체적 세액을 납세고지서에 기재하거나 그것이 기재된 계산명세서를 첨부하지 아니함으로써",
+     "prop": ".perPerson ∈ w.missing"
+    }
+   ],
+   "status": "proved",
+   "goal": "EffectiveToAll w ∧ OmissionNotVoid w .perPerson",
+   "proof": "exact ⟨⟨hf.f1, Or.inl ⟨19950104, hf.f2, by decide, by decide⟩, _, hf.f3⟩, hf.f4, Or.inl rfl⟩",
+   "model": "tax := some .inheritance\nnoticeDate := some 19950104\nservedRep := some .headSuccessor\nmissing := [.perPerson]",
+   "doctrines_used": [
+    "omission_voidable"
+   ],
+   "note": "세목은 참조조문(m1)의 구 상속세법에서 옮겼다.",
+   "same_case_doctrine": []
   }
  ]
 }
