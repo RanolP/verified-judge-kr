@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원고가 계속하여 제1 매매계약상 권리의무관계 내지 매수인의 지위를 그대로 유지하고 있었던 이상 이는 부동산을 취득할 수 있는 권리의 양도가 아니라 부동산의 양도에 해당하고" -/
+  /-- [s14] 원문: "원고가 계속하여 제1 매매계약상 권리의무관계 내지 매수인의 지위를 그대로 유지하고 있었던 이상" -/
   a1 : w.buyer = .kept
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Applies w := by

@@ -170,7 +170,7 @@
    "doctrines_used": [],
    "model": "subject := .shares",
    "unproved_kind": "no_facts",
-   "unproved_reason": "과점주주 집단의 취득 전후 지분율이 판결문에 없다.",
+   "unproved_reason": "취득 전후 집단 지분율(2심 a81~a89: 49% → 95%)은 있으나, 이전 최고지분율(priorMax)이나 그 전에 과점주주였던 적이 없다는 인정 문장이 없다.",
    "same_case_doctrine": []
   }
  ]

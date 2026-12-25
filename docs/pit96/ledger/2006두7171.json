@@ -107,12 +107,6 @@
      "prop": "w.asset = .realty"
     },
     {
-     "name": "f3",
-     "src": "s10",
-     "quote": "당해 자산의 가액은 그 양도 당시의 실지거래가액을 인정 또는 확인할 수 없는 경우에 해당하여",
-     "prop": "w.transferPrice = none"
-    },
-    {
      "name": "f4",
      "src": "m1",
      "quote": "구 소득세법(2003. 12. 30. 법률 제7006호로 개정되기 전의 것)",
@@ -125,17 +119,25 @@
      "prop": "w.transferDate = none"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "당해 자산의 가액은 그 양도 당시의 실지거래가액을 인정 또는 확인할 수 없는 경우에 해당하여",
+     "prop": "w.transferPrice = none"
+    }
+   ],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "법원은 지정지역 부동산이라 실지거래가액 사유에 해당하지만 실지거래가액을 인정·확인할 수 없어 구 소득세법 제114조 제5항에 따라 기준시가에 의한다고 했다. 규칙에는 2000~2006년 양도분의 추계(제114조 제5항)도, 부담부증여의 채무액 비율 안분(시행령 제159조)도 없다. 과세관청이 실제로 쓴 기준(assessed)을 말하는 구절도 없다(\"이와 같은 취지의 원심판단\"이라고만 한다). 지정지역 사유 해당과 실지양도가액 미확인만 부분 증명했다(양도일이 없어 시기는 \"제7006호로 개정되기 전의 것\" 표기로 골랐다).",
    "partial": {
     "goal": "DealKind w ∧ Unclear w",
-    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f5, hf.f4], by simp [LawLacks, Lacks, hf.f5, hf.f4], Or.inl hf.f2⟩\nhave hD : EraD w := ⟨hS, by simp [LawHas, Has, hf.f5, hf.f4]⟩\nexact ⟨.designatedArea hD (by simp [LawHas, Has, hf.f5, hf.f4]) hf.f1, Or.inl hf.f3⟩"
+    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f5, hf.f4], by simp [LawLacks, Lacks, hf.f5, hf.f4], Or.inl hf.f2⟩\nhave hD : EraD w := ⟨hS, by simp [LawHas, Has, hf.f5, hf.f4]⟩\nexact ⟨.designatedArea hD (by simp [LawHas, Has, hf.f5, hf.f4]) hf.f1, Or.inl ha.a1⟩"
    },
    "model": "inDesignatedArea := true\nlawBefore := some 7006",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "a1(s10)은 실지거래가액을 확인할 수 없는 경우에 해당한다는 법원의 법 적용 판단이라 findings에서 옮겼다."
   }
  ]
 }

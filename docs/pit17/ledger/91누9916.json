@@ -202,7 +202,7 @@
      "name": "f1",
      "src": "s8",
      "quote": "자산재평가법에 의한 자산재평가적립금 1,300,000,000원",
-     "prop": "w.bonusSource = some .revaluation"
+     "prop": "w.bonusSource = some .revaluationUnspecified"
     },
     {
      "name": "f2",
@@ -217,9 +217,9 @@
    ],
    "status": "proved",
    "goal": "BonusExcluded w",
-   "proof": "exact Or.inr ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩",
+   "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩))",
    "note": "무상주에는 합병차익 1억 원 전입분도 섞여 있다. 그 부분도 같은 법리(자본전입 무상주)이나 재원 값은 하나만 적었다.",
-   "model": "bonusSource := some .revaluation\ndate := some 19880930",
+   "model": "bonusSource := some .revaluationUnspecified\ndate := some 19880930",
    "same_case_doctrine": [
     "actual_outlay"
    ]

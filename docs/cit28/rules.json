@@ -18,7 +18,9 @@
    "CountedShare w",
    "CountedShare w ∧ ¬ w.excludedShare",
    "CountedBorrowing w",
-   "RealtyBody w ∧ ¬ MandatoryArea w"
+   "RealtyBody w ∧ ¬ MandatoryArea w",
+   "RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w",
+   "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified ∧ ¬ DemolitionExempt w"
   ],
   "unlawful": [
    "¬ LoanTarget w",
@@ -29,7 +31,7 @@
   ],
   "undetermined": []
  },
- "weak_goals": ["ProvisionalPayment w", "RealtyBody w", "RealtyBody w ∧ ¬ w.justified", "RealtyBody w ∧ ¬ JustifiedExcuse w", "RealtyBody w ∧ ¬ Restricted w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified", "Held w ∧ RealtyBody w", "CountedShare w", "CountedShare w ∧ ¬ w.excludedShare", "CountedBorrowing w", "RealtyBody w ∧ ¬ MandatoryArea w"],
+ "weak_goals": ["ProvisionalPayment w", "RealtyBody w", "RealtyBody w ∧ ¬ w.justified", "RealtyBody w ∧ ¬ JustifiedExcuse w", "RealtyBody w ∧ ¬ Restricted w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified", "Held w ∧ RealtyBody w", "CountedShare w", "CountedShare w ∧ ¬ w.excludedShare", "CountedBorrowing w", "RealtyBody w ∧ ¬ MandatoryArea w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified ∧ ¬ DemolitionExempt w"],
  "conclusion_ko": {
   "lawful": "손금불산입 대상 자산(차입금)에 해당한다",
   "unlawful": "손금불산입 대상에 해당하지 않는다",
@@ -53,7 +55,9 @@
   "excludedShare",
   "publicFunds",
   "revenueMet",
-  "mandatoryHolding"
+  "mandatoryHolding",
+  "otherListedMet",
+  "demolitionForeseen"
  ],
  "rule_predicates": [
   "LendingLike",
@@ -74,7 +78,8 @@
   "MandatoryArea",
   "NotYetAcquired",
   "NoClaim",
-  "FreeShareExcluded"
+  "FreeShareExcluded",
+  "DemolitionExempt"
  ],
  "doctrines": {
   "quasi_loan": {
@@ -119,6 +124,7 @@
     "97누12068"
    ]
   },
+  "foreseen_demolition": {"text": "처음부터 철거를 예정하고 취득한 건물의 철거는 '건축물이 멸실·철거된 토지' 제외에 해당하지 않는다", "sources": ["2013두12324"]},
   "purpose_restriction": {
    "text": "취득 당시의 사용 목적을 실제로 막은 제한이어야 한다",
    "sources": [

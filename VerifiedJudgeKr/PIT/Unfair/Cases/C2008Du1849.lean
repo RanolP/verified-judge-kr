@@ -52,7 +52,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
   have hm : Market w 24456 := Market.supplementary 24456 hf.f2 hf.f7 ha.a1
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inl ⟨.sibling, hf.f4, trivial⟩, ?_⟩
   unfold TypeMet
-  rw [hf.f3]
+  rw [hf.f1, hf.f3]
   exact ⟨24456, hm, by rw [hf.f6]; decide, Or.inr (Or.inr (by rw [hf.f6]; decide))⟩
 
 #assert_no_extra_axioms holding

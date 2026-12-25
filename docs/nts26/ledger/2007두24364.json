@@ -276,7 +276,7 @@
    "status": "proved",
    "proof": "refine ⟨19970601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ (not_nonFiling_of_filed w hf.f4) (Or.inr hf.f7)\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f6]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_none w hf.f7)\n· exact Nat.le_trans (by decide) hf.f5",
    "model": "assessed := 20031108\nfilingDue := 19970531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by decide, rfl, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19970531 19970601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)\n· exact fun h => h.1",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by decide, rfl, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19970531 19970601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact fun h => h.1",
    "same_case_doctrine": []
   },
   {
@@ -353,7 +353,7 @@
    "status": "proved",
    "proof": "refine ⟨19980601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ (not_nonFiling_of_filed w hf.f4) (Or.inr hf.f7)\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f6]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_none w hf.f7)\n· exact Nat.le_trans (by decide) hf.f5",
    "model": "assessed := 20031108\nfilingDue := 19980531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by decide, rfl, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl rfl (by decide)\n· exact fun h => h.1",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by decide, rfl, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact fun h => h.1",
    "same_case_doctrine": []
   }
  ]

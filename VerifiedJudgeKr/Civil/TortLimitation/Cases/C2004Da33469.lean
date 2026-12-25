@@ -32,12 +32,21 @@ structure Findings (w : World) : Prop where
   /-- [s32] 원문: "소제기시점인 2001. 2. 17." -/
   f3 : w.claimDate = some 20010217
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (5개) -/
 structure Assessments (w : World) : Prop where
   /-- [s23] 원문: "1951. 12. 16. 유죄판결을 선고한 점 등 제반 사정을 앞서 본 법리에 비추어 보면, 원고들은 적어도 위 유죄판결이 선고된 시점에는 거창사건의 손해와 가해자 및 그 가해행위가 불법행위인 점 등을 모두 알았다고 봄이 상당하고" -/
   a1 : ∃ k, w.knewOn k ∧ k ≤ 19511216
+  /-- [s23] 원문: "피고 국가가 원고들의 권리 행사나 시효의 중단을 불가능 또는 현저히 곤란하게 하거나 그런 조치가 불필요하다가 믿게 할 만한 언동을 하였다고 보기 어려울 뿐만 아니라, 객관적으로 원고들이 권리행사를 할 수 없는 장애사유가 있었다거나 권리행사를 기대할 수 없는 상당한 사정이 있었다고 단정하기도 어렵다" -/
+  a2 : ¬ w.obstructed ∧ ∀ d, ¬ w.barLiftedOn d
+  /-- [s26] 원문: "피고 국가가 원고들의 위 청구 부분에 대하여 소멸시효 완성을 주장하는 것이 현저히 부당하거나 불공평하게 되는 경우에 해당한다고 보기 어렵고" -/
+  a3 : ¬ w.grosslyUnfair
+  /-- [s25] 원문: "원고들의 국가배상법에 따른 배상청구권의 시효가 완성된 이후에 피고가 그 시효의 이익을 포기하거나 그 시효를 원용하지 아니할 것 같은 태도를 보인 것이라고 평가할 수 없으며" -/
+  a4 : ¬ w.waived
+  /-- [s25] 원문: "원고들의 국가배상법에 따른 배상청구권의 시효가 완성된 이후에 피고가 그 시효의 이익을 포기하거나 그 시효를 원용하지 아니할 것 같은 태도를 보인 것이라고 평가할 수 없으며" -/
+  a5 : ∀ d, ¬ w.trustGivenOn d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ ¬ w.waived ∧ NoBarGround w := by
+  refine ⟨?_, ha.a4, ha.a2.1, ha.a3, fun d => ⟨ha.a2.2 d, ha.a5 d⟩⟩
   obtain ⟨k, hk, hle⟩ := ha.a1
   exact lapsed_of_short w (short_lapsed_intro w k 20010217 hf.f1 hk hf.f3 (addYears_lt_of_le hle (by decide)))
 
@@ -51,7 +60,7 @@ def model : World :=
     knewOn := fun d => d = 19511216 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19511216, rfl, by decide⟩⟩⟩
+  exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19511216, rfl, by decide⟩, ⟨id, fun _ h => h⟩, id, id, fun _ h => h⟩⟩
 
 #assert_no_extra_axioms consistent
 

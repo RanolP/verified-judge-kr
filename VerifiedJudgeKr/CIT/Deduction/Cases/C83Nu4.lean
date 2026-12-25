@@ -62,18 +62,24 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고가 고유목적사업의 일환인 자유교양대회, 자유교양세미나 및 자유교양 지방예선대회를 주최하는데에 따른 경시출제, 감독 및 채점비와 대회장사용료 등 경비로 지급한 금원인 사실" -/
   f1 : w.purposeBusinessCost = true
 
-theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .purposeCost hf.f1
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s17] 원문: "광고선전비 내지 영업비용에 해당하지 않는다고 판단한 조치는 정당하고" -/
+  a1 : ¬ w.revenueBusinessCost
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDeductible w := by
+  exact .purposeCost hf.f1 ha.a1
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    purposeBusinessCost := true }
+    purposeBusinessCost := true
+    revenueBusinessCost := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,16 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: named_borrower
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "신한은행으로부터 대출받은 250,000,000원의 채무(이하 ‘이 사건 제1 채무’라 한다) 중 피고가 상속세 과세가액에서 제외한 125,000,000원(망인의 지분 상당액)을 초과하는 부분은 그 채무명의자가 망인이 아닐 뿐만 아니라" -/
   f1 : w.item = .bankLoan false
-  /-- [s17] 원문: "그 대출금의 사용처와 담보로 제공된 부동산의 사용·수익관계 등에 비추어 보더라도 망인의 채무라고 보기 어렵다고 보아" -/
-  f2 : w.owed = false
 
-theorem holding (w : World) (hf : Findings w) : ¬ Deductible w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s17] 원문: "그 대출금의 사용처와 담보로 제공된 부동산의 사용·수익관계 등에 비추어 보더라도 망인의 채무라고 보기 어렵다고 보아" -/
+  a1 : w.owed = false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Deductible w := by
   apply not_deductible_of_not_resident_rule
-  simp [ResidentDeduction, hf.f1, hf.f2]
+  simp [ResidentDeduction, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -44,8 +47,8 @@ def model : World :=
     item := .bankLoan false
     owed := false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

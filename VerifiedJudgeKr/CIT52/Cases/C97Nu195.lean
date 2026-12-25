@@ -36,26 +36,52 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "위 주식 중 3,332,000주를" -/
   f5 : w.qty = 3332000
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "이 사건 주식의 시가는 불분명한 경우에 해당되고" -/
   a1 : ∀ c, ¬ ComparableOk w c
+  /-- [s17] 원문: "상속세법시행령 제5조 소정의 유가증권 평가에 관한 규정에 의하여 평가한 가액인 1주당 금 1,412원을 기준으로 저가양도 여부를 가려야 할 것" -/
+  a2 : Market w 1412
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
   apply not_denied_of_not_type
   intro ht
   simp only [TypeMet, hf.f1] at ht
   obtain ⟨m, hm, hlt, _⟩ := ht
+  rw [hf.f2] at hlt
+  have h0 := ha.a2
+  generalize hk : (1412 : Int) = k at h0
   cases hm with
   | comparable c hc => exact ha.a1 c hc
   | listedClose v h1 h2 h3 => rw [hf.f3] at h1; cases h1
   | listedCloseControl v h1 => rw [hf.f3] at h1; cases h1
-  | appraisal v h1 h2 => simp [AppraisalAllowed, hf.f3] at h2
-  | appraisalAvg v₁ v₂ h1 h2 => simp [AppraisalAllowed, hf.f3] at h2
+  | appraisal v h1 h2 h3 =>
+    cases h0 with
+    | comparable c hc => exact ha.a1 c hc
+    | listedClose _ g _ _ => rw [hf.f3] at g; cases g
+    | listedCloseControl _ g _ _ _ _ _ => rw [hf.f3] at g; cases g
+    | appraisal _ _ _ g => rw [g] at h3; cases h3; omega
+    | appraisalAvg _ _ _ _ g _ _ _ => rw [g] at h3; cases h3
+    | supplementary _ _ g _ _ =>
+      rcases g with g | g
+      · rw [g] at h3; cases h3
+      · exact g h2
+    | rate _ g _ => simp [hf.f1] at g
+  | appraisalAvg v₁ v₂ h1 h2 h3 =>
+    cases h0 with
+    | comparable c hc => exact ha.a1 c hc
+    | listedClose _ g _ _ => rw [hf.f3] at g; cases g
+    | listedCloseControl _ g _ _ _ _ _ => rw [hf.f3] at g; cases g
+    | appraisal _ _ _ g => rw [g] at h3; cases h3
+    | appraisalAvg _ _ _ _ g _ _ _ => rw [g] at h3; cases h3; omega
+    | supplementary _ _ g _ _ =>
+      rcases g with g | g
+      · rw [g] at h3; cases h3
+      · exact g h2
+    | rate _ g _ => simp [hf.f1] at g
   | supplementary v h1 h2 h3 h4 =>
     rw [hf.f4] at h3
     cases h3
-    rw [hf.f2] at hlt
     omega
   | rate r h1 h2 => simp [hf.f1] at h1
 
@@ -68,12 +94,14 @@ def model : World :=
     price := 1495
     qty := 3332000
     asset := .unlistedShare
-    supplementary := some 1412 }
+    supplementary := some 1412
+    supplementaryLawful := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro c hc
-  simp [ComparableOk, model, World.base] at hc
+  have hc : ∀ c, ¬ ComparableOk model c := by
+    intro c h
+    simp [ComparableOk, model, World.base] at h
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨hc, .supplementary 1412 hc (Or.inl rfl) rfl trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

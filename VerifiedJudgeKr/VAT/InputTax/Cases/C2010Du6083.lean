@@ -22,8 +22,23 @@ namespace I1
 법원의 결론: 매입세액을 공제하지 않는다
 [s11] 원문: "그 부분 부과처분이 적법하다고 본 원심의 결론은 정당하다"
 
-**미증명** (no_facts): 분양대행수수료가 면세사업에도 쓰였다는 법원 인정 구절이 없다. s10의 겸영·공제 사실은 2차 세무조사의 적발 내용이고, 법원의 다툼은 재조사 금지였다.
+**미증명** (rule_gap): 법원은 공통매입세액의 면세사업분을 불공제한 부분을 적법하다고 보았다(s11, 당초 경정의 오류를 고친 것). 공통매입세액 안분 산식이 규칙에 없어 `common`만으로는 불공제 사유가 서지 않는다.
 -/
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "공통매입세액 중 면세사업에 해당하는 부분의 매입세액을 불공제한 부분" -/
+  a1 : Use.common ∈ w.usedFor
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    usedFor := [Use.common] }
+
+theorem consistent : Assessments model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

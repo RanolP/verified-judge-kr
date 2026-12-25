@@ -17,6 +17,15 @@
 평가적 원시 술어: `reachedBuildingStage`, `integratedWithLand`, `keptBuyerPosition`,
 `aimsAtRealty`, `sameAsShare`, `realEstateBusiness`, `decreeValid`.
 
+## 사업소득 제외와 자산 분류
+
+- `Taxable`은 열거 자산 갈래 중 하나 ∧ `¬ BusinessExcluded`다. 전에는 예외가 결론에 없어 법원이 사업소득이라 한 97누17674에서 `Taxable`, `LandCharge`가 섰다.
+- `LandCharge`→`LandItem`, `RightCharge`→`RightItem`으로 이름을 바꿨다. 양도 대상의 갈래 분류일 뿐 과세 결론이 아니다(사업소득인 토지 양도도 토지다). `weak_goals`에 둔다.
+- 사업소득/양도소득의 구별은 판례 법리다(97누17674 s9, 94누14025). 1987-05-30 개정본 제20조·제23조는 사업소득과 양도소득을 따로 들 뿐 겹칠 때를 말하지 않는다.
+- 2011두23016-1은 `Taxable`에서 `LandItem`으로 내렸다. 사업이 아니라는 말이 판결에 없다. 97누17674-1의 `¬ Taxable`은 `realEstateBusiness` 판단 전제에서 바로 나오지만 그 구절이 결론 자체라 증명으로 세지 않는다.
+- 비교한 대안: 자산 분류 술어(`LandCharge`, `RightCharge`, `AccessoriesTaxable`)에도 예외를 걸면 2011두23016, 2013두10519, 2005두5369(부속설비까지 걸면 98두20018)가 미증명이 되어 증명 5건 중 3~4건이 내려간다(3분의 1 초과).
+- `AccessoriesTaxable`(98두20018)은 이번에 바꾸지 않았다. 이것도 자산가액 분류이고 사업소득 여부를 보지 않는다.
+
 ## 가져오지 않은 옛 보정
 
 - `calibrated`/`literal`의 "판결이 적지 않은 요건은 다툼이 없는 것으로 본다"(`given`, `givenNot`, `getD`).

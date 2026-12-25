@@ -320,11 +320,16 @@ def Related (w : World) : Prop :=
 def ComparableOk (w : World) (c : Comparable) : Prop :=
   c ∈ w.comparables ∧ c.unrelated = true ∧ w.comparableFit c
 
-/-- 제89조 제2항 제1호의 감정가액을 쓸 수 있는 자산이다. 주식은 제외(상장주식 제외는 제18174호 부칙 제2조:
-2004. 1. 1. 이후 개시 사업연도), 가상자산 제외는 제31443호 부칙 제10조(2022. 1. 1. 이후 거래분). -/
+/-- 제89조 제2항 제1호의 감정가액을 쓸 수 있는 자산이다. 주식은 제외(비상장주식 제외는 제15970호 부칙 제4조
+제1항: 1999. 1. 1. 이후 거래분, 상장주식 제외는 제18174호 부칙 제2조: 2004. 1. 1. 이후 개시 사업연도),
+가상자산 제외는 제31443호 부칙 제10조(2022. 1. 1. 이후 거래분).
+제15970호 전에는 시행령이 아니라 시행규칙 제16조의2가 시가 불분명 때의 방법을 정했고, 그 단서는 비상장주식을
+상속세법 평가 규정의 준용액에 의하게 했다(97누195, 95누5301). 이 규칙은 그 전 거래의 감정가액을 시가 불분명 전 단계의
+자료로 보아 허용한다(95누5301이 감정가격 자료가 없음을 시가 불분명의 사정으로 든다). 단서가 감정가액까지 배제하는지는
+정해지지 않았다(docs/independent_review_cit52_prop107_defamation.md). -/
 def AppraisalAllowed (w : World) : Prop :=
   match w.asset with
-  | .unlistedShare => False
+  | .unlistedShare => OldDecree w
   | .listedShare => decreeLacks w 18174 ∨ w.fyStart < 20040101
   | .crypto => decreeLacks w 31443 ∨ w.actDate < 20220101
   | .other => True

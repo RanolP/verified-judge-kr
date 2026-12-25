@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "상속세법 제34조 제1항" -/
   f1 : w.statute = .inheritanceTaxAct
-  /-- [s13] 원문: "그 남편인 강대석" -/
+  /-- [s10] 원문: "전업사를 경영하던 원고의 남편인 위 강대석" -/
   f2 : w.transferee = .spouse
   /-- [s10] 원문: "1984.9.28 의정부시의 승인을 받은 다음 말소되지 아니한 채 남아 있는 위 강대석명의의 제2등기에 터잡아 같은해 10.2, 같은해 9.29자 매매를 원인으로 하여 원고명의의 소유권이전등기를 경료하자" -/
   f3 : w.transferDate = 19841002

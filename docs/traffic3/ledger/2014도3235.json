@@ -161,24 +161,17 @@
      "quote": "피고인이 그 교차로 내에서 유턴하기 위하여 진행한 것은 특별한 사정이 없는 한 신호기가 표시하는 신호에 위반하여 운전한 경우에 해당하고",
      "prop": "w.signalViolated",
      "note": "녹색 등화에 유턴금지 교차로에서 유턴하려고 진행한 것이다. 적색 등화 진입(ranRed)이 아니므로 평가 술어로 받았다."
-    },
-    {
-     "name": "a2",
-     "src": "s12",
-     "quote": "같은 진행방향에서 진행신호에 따라 진행하는 후방차량에 대하여도 신호위반의 책임을 진다",
-     "prop": "w.directCause .signal",
-     "note": "법원은 같은 방향 후방차량과의 사고에 대해서도 신호위반의 책임을 진다고 한 뒤 곧바로 '그렇다면 이 사건 교통사고는 … 신호위반으로 인한 업무상과실치상죄에 해당한다'(s13)고 했다. 이 구절을 신호위반과 이 사고 사이의 관련(직접 원인) 판단으로 옮겼다. '직접적인 원인'이라는 말은 판결문에 없다. 검토 필요."
     }
    ],
-   "goal": "Excluded3 w",
    "doctrines_used": [
     "direct_cause"
    ],
-   "status": "proved",
-   "note": "원자 사실 없이 판단 전제 둘(신호위반, 사고와의 관련)과 죄명으로 증명했다. 사고 장소의 신호기·유턴금지표지·녹색 등화(s12)는 World 어휘에 없어 옮기지 못했다. s13 앞부분 '신호위반으로 인한 업무상과실치상죄에 해당한다'는 결론(단서 제1호 해당) 자체이므로 판단 전제로 쓰지 않았다.",
-   "proof": "exact excluded3_of_clause w .signal ⟨hf.f1, Or.inl ha.a1, ha.a2⟩",
-   "model": "signalViolated := True\ndirectCause := fun _ => True",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "note": "사고 장소의 신호기·유턴금지표지·녹색 등화(s12)는 World 어휘에 없어 옮기지 못했다. 신호위반(a1)은 s12의 판단이다.",
+   "model": "signalViolated := True",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "신호위반이 이 사고의 직접적인 원인이라는 판단 구절이 없다(w.directCause .signal). s12는 이런 교차로에서 유턴하면 후방차량에 대하여도 '신호위반의 책임을 진다'는 일반 법리이고, '신호위반으로 인한 업무상과실치상죄에 해당한다'(s13)는 결론 문장이다."
   }
  ]
 }

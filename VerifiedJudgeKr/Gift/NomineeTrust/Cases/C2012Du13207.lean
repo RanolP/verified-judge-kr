@@ -32,16 +32,22 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고 1 명의로 명의개서를 마친 것" -/
   f3 : w.record = .shareRegister
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고 2가 원고 1에게 이 사건 주식을 명의신탁한 것으로 봄이 상당하고" -/
   a1 : w.ownerDiffers
+  /-- [s11] 원문: "이 사건 명의신탁이 조세회피와 상관없는 뚜렷한 목적에서 이루어졌다고 볼 수 없" -/
+  a2 : w.avoidance
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-  · simp [Has, hf.f1]
-  · simp [Target, hf.f2]
-  · simp [Recorded, hf.f3]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ NoAvoidance w := by
+  refine ⟨?_, ?_⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+    · simp [Has, hf.f1]
+    · simp [Target, hf.f2]
+    · simp [Recorded, hf.f3]
+  · intro h; rcases h with h | h
+    · exact h.2 ha.a2
+    · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +57,11 @@ def model : World :=
     lawBefore := some 8828
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerDiffers := True
+    avoidance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -1109,7 +1109,7 @@
    },
    "status": "proved",
    "goal": "Denied w",
-   "proof": "have hm : Market w 24456 := Market.supplementary 24456 hf.f2 hf.f7 ha.a1\nrefine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inl ⟨.sibling, hf.f4, trivial⟩, ?_⟩\nunfold TypeMet\nrw [hf.f3]\nexact ⟨24456, hm, by rw [hf.f6]; decide, Or.inr (Or.inr (by rw [hf.f6]; decide))⟩",
+   "proof": "have hm : Market w 24456 := Market.supplementary 24456 hf.f2 hf.f7 ha.a1\nrefine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inl ⟨.sibling, hf.f4, trivial⟩, ?_⟩\nunfold TypeMet\nrw [hf.f1, hf.f3]\nexact ⟨24456, hm, by rw [hf.f6]; decide, Or.inr (Or.inr (by rw [hf.f6]; decide))⟩",
    "same_case_doctrine": []
   }
  ],

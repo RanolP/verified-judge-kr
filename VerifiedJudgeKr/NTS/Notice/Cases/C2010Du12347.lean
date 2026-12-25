@@ -60,8 +60,13 @@ structure Findings (w : World) : Prop where
   /-- [s64] 원문: "위 각 가산세가 종류별로 구분되지 아니한 채 그 합계액이 본세액과 별도로 기재되어 있을 뿐이고" -/
   f2 : .separation ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
-  exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s65] 원문: "달리 그 하자가 보완되거나 치유되었다고 볼 사정도 없으므로" -/
+  a1 : .separation ∈ w.priorLacks
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w := by
+  exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -69,10 +74,11 @@ theorem holding (w : World) (hf : Findings w) : Defective w := by
 def model : World :=
   { World.base with
     penalties := [.underReport, .underPayment]
-    missing := [.separation] }
+    missing := [.separation]
+    priorLacks := [.separation] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

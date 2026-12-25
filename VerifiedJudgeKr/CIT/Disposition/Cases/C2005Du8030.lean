@@ -27,7 +27,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "당시 법인등기부상 대표이사인 원고에게" -/
   f1 : w.position = some .registeredRep
-  /-- [s16] 원문: "신축건물 준공검사에 관련된 행정적 업무를 실제 수행하였고" -/
+  /-- [s17] 원문: "대표이사로서의 권한을 일정부분 실제로 행사" -/
   f2 : w.performed = some true
 
 theorem holding (w : World) (hf : Findings w) : ActiveRep w := by
@@ -66,7 +66,13 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "원고에게 상여로 처분하였고" -/
   f3 : w.disposed = some .bonus
 
-theorem holding (w : World) (hf : Findings w) : Chargeable w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s41] 원문: "위 특례규정 소정의 ‘주주 등인 임원’이 아니라고 할 것이고" -/
+  a1 : ¬ w.otherDeemedRep
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Chargeable w ∧ ¬ ReplacedRep w := by
+  refine ⟨?_, fun h => ha.a1 h.2⟩
   exact Or.inl ⟨hf.f1, Or.inl hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
@@ -78,8 +84,8 @@ def model : World :=
     position := some .registeredRep
     disposed := some .bonus }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -10,8 +10,8 @@ import VerifiedJudgeKr.Basic
 2. **평가적 원시 술어**(`World`의 `Prop` 필드): 원자 사실로 풀지 못한 판단. `Assessments`에만 쓴다.
 3. **규칙**(`def`): 조문을 옮긴 명제. 판결 법리에서 온 요건은 `[법리]`로 표시한다.
 
-`Taxable`은 "열거된 과세대상 자산인가"만 말한다. 사업소득 제외(`BusinessExcluded`), 비과세, 양도 해당
-여부는 따로다. 사람 검토 전이다.
+`LandItem`·`RightItem`·주식 갈래는 양도 대상이 열거된 자산의 갈래에 드는지의 분류다. `Taxable`은 그 가운데 하나에 들고
+사업소득이 아니라는 것(`¬ BusinessExcluded`)까지 말한다. 비과세, 양도 해당 여부는 따로다. 사람 검토 전이다.
 -/
 
 namespace VJK.PIT.CapitalAsset
@@ -116,7 +116,7 @@ def OldArticle (w : World) (n : Nat) : Prop :=
 
 /-- 1975. 1. 1.(법률 제2705호)부터. 구축물 갈래는 [법리 2011두23016], 잔금 청산 전 전매 갈래는
 [법리 2013두10519]. -/
-def LandCharge (w : World) : Prop :=
+def LandItem (w : World) : Prop :=
   Since w 19750101 2705 ∧
     (w.asset = some .land ∨ w.asset = some .building ∨
      (w.asset = some .structureOnLand ∧ w.soldWithLand = true ∧ w.integratedWithLand) ∨
@@ -134,7 +134,7 @@ def AccessoriesTaxable (w : World) : Prop :=
 
 /-- 1979. 1. 1.(법률 제3098호)부터 부동산을 취득할 수 있는 권리. 재건축 갈래는 [법리 2005두5369]
 (입주자로 선정된 지위, 사업계획승인 때 취득). 이축권 갈래의 "부동산 자체의 취득 목적" 요건은 [법리 98두205]. -/
-def RightCharge (w : World) : Prop :=
+def RightItem (w : World) : Prop :=
   Since w 19790101 3098 ∧
     ((w.asset = some .reconstructionHome ∧ w.providedToReconstruction = true ∧ w.planApproved = true) ∨
      (w.asset = some .relocationRight ∧ w.aimsAtRealty))
@@ -211,13 +211,14 @@ def UnlistedShareCharge (w : World) : Prop :=
 
 /-! ## 결론 술어 -/
 
-/-- 열거된 과세대상 자산의 양도다. -/
-def Taxable (w : World) : Prop :=
-  LandCharge w ∨ RightCharge w ∨ RelocationCharge w ∨ ListedShareCharge w ∨ OldKosdaqCharge w ∨
-    UnlistedShareCharge w
-
 /-- 사업소득이면 양도소득이 아니다. [법리 97누17674] 수익 목적과 계속성·반복성을 사회통념으로 판단한다. -/
 def BusinessExcluded (w : World) : Prop := w.realEstateBusiness
+
+/-- 열거된 과세대상 자산의 양도이고 사업소득이 아니다. `realEstateBusiness`를 적지 않은 것은 사업이 아니라는
+뜻이 아니므로, 긍정하려면 사업이 아니라는 판단이 필요하다. -/
+def Taxable (w : World) : Prop :=
+  (LandItem w ∨ RightItem w ∨ RelocationCharge w ∨ ListedShareCharge w ∨ OldKosdaqCharge w ∨
+    UnlistedShareCharge w) ∧ ¬ BusinessExcluded w
 
 /-- 국외자산 주식의 양도(제118조의2 3호, 시행령 제178조의2②): 외국법인 발행(국내 시장 상장·등록 제외)이거나
 국외 시장 상장. 주식예탁증서가 여기에 드는지는 옮기지 않았으므로 `¬ ForeignShareCharge`는 결론으로 쓰지

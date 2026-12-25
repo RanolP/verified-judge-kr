@@ -119,8 +119,13 @@ structure Findings (w : World) : Prop where
   /-- [s36] 원문: "원고가 배당받을 수 있는 여지가 없는 상황이었음을" -/
   f4 : w.noRecoveryFromSeizure = true
 
-theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .closedDebtor hf.f1 hf.f2 hf.f3 hf.f4
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s36] 원문: "1995 사업연도 당시에 이미 연방여행사의 사업폐지로 인하여 그 회수가 객관적으로 불가능하였다고" -/
+  a1 : w.fixedThisYear
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deductible w := by
+  exact .closedDebtor hf.f1 hf.f2 hf.f3 hf.f4 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -130,10 +135,11 @@ def model : World :=
     writeOff := true
     debtorClosed := true
     debtorNoAssets := true
-    noRecoveryFromSeizure := true }
+    noRecoveryFromSeizure := true
+    fixedThisYear := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

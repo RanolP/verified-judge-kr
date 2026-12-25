@@ -161,6 +161,12 @@ structure World where
   similar : Evidence → Prop
   -- [평가] 보충적 평가방법을 법령이 정한 대로 적용했다(법 제61조~제65조와 그 시행령의 산식·기준).
   suppApplied : Prop
+  -- 비상장주식의 순손익액에 조세특례제한법(2005. 12. 31. 법률 제7839호 개정 전) 제4조·제9조의
+  -- 준비금 환입액을 가산해 보충적 평가를 했다.
+  reserveAddedBack : Bool
+  -- 그 주식 자체에는 질권·양도담보가 없는데, 순자산가액을 산정하면서 구 상속세법 제9조 제4항·
+  -- 시행령 제5조의2(담보재산의 평가)를 적용했다.
+  netAssetPledgeRule : Bool
   -- [평가] 일정한 조건이 충족될 것을 전제로 평가하는 등 상속세·증여세의 납부목적에 적합하지 않은 감정가액이다
   -- (시행령 제49조 제1항 제2호 단서 가목).
   unfit : Evidence → Prop
@@ -169,6 +175,14 @@ structure World where
   -- [평가] 그 재산을 경매·공매로 취득한 자가 상속인(2016. 2. 5. 전에는 증여자·수증자 포함) 또는 그 특수관계인이다
   -- (제3호 단서 가목).
   insiderBuyer : Evidence → Prop
+  -- 양도 상대방이 법인이다(개인·법인 간 양도).
+  toCorporation : Bool
+  -- 주권상장법인 주식을 한국거래소에서 양도한 1주당 대가.
+  unitPrice : Option Nat
+  -- 그 거래일의 1주당 한국거래소 최종시세가액.
+  closingPrice : Option Nat
+  -- [평가][법리] 그 거래가 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 있다(부당행위계산 부인의 예외).
+  reasonableTrade : Prop
 
 /-! ## 조문 버전
 
@@ -391,6 +405,20 @@ def Lawful (w : World) : Prop :=
 def Excluded (w : World) : Prop :=
   w.method = .market ∧ ∃ e, e ∈ w.used ∧ ExcludedValue w e
 
+/-- 보충적 평가를 법리에 어긋나게 했다. `Excluded`처럼 위법 사유이므로 `Lawful`에는 넣지 않는다.
+* [법리] 조특법 제4조·제9조의 준비금 환입액은 가공의 익금이어서 순손익액에 가산할 수 없다(2011두22280).
+* [법리] 구 상속세법 제9조 제4항·시행령 제5조의2는 주식 자체가 담보로 제공된 경우에만 적용하고,
+  순자산가액을 산정할 때에는 적용하지 않는다(94누4783, 95누5301). -/
+def Misapplied (w : World) : Prop :=
+  w.method = .supplementary ∧
+    ((w.asset = .unlistedShare ∧ w.reserveAddedBack = true) ∨ (OldLaw w ∧ w.netAssetPledgeRule = true))
+
+/-- 개인이 법인에 상장주식을 법인세법상 시가(거래일 최종시세가액)로 양도해 소득세법의 부당행위계산 부인을
+적용하지 않는 경우(소득세법 시행령 제167조 제6항 본문, 법인세법 시행령 제89조 제1항. 2012년 시행본과 대조).
+단서(부정한 방법)는 적용 배제를 좁힐 뿐이어서 옮기지 않았다. -/
+def CorpPriceExempt (w : World) : Prop :=
+  w.toCorporation = true ∧ ∃ p, w.unitPrice = some p ∧ w.closingPrice = some p
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- `P`가 `Q`를 함의하면 `DatesIn`도 그렇다. -/
@@ -521,8 +549,14 @@ def World.base : World where
   stable := fun _ => False
   similar := fun _ => False
   suppApplied := False
+  reserveAddedBack := false
+  netAssetPledgeRule := false
   unfit := fun _ => False
   notAsIs := fun _ => False
   insiderBuyer := fun _ => False
+  toCorporation := false
+  unitPrice := none
+  closingPrice := none
+  reasonableTrade := False
 
 end VJK.Gift.Valuation

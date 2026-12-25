@@ -193,13 +193,19 @@
      "src": "s13",
      "quote": "소외 3 회사의 대주주로서 226,417,737원 상당의 합병 평가차익",
      "prop": "w.mergerGain = some 226417737"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "2003. 12. 30.경",
+     "prop": "w.giftDate = some 20031230"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "¬ Lawful w",
-   "proof": "intro h\nexact absurd (h.mergerThreshold hf.f1 hf.f2 _ hf.f3) (by decide)",
-   "model": "basis := some .merger\nmergerItem := some 2\nmergerGain := some 226417737",
+   "proof": "intro h\nexact absurd (h.mergerThreshold hf.f1 hf.f2 _ hf.f4 (by decide) _ hf.f3) (by decide)",
+   "model": "basis := some .merger\nmergerItem := some 2\nmergerGain := some 226417737\ngiftDate := some 20031230",
    "same_case_doctrine": [
     "per_company"
    ]

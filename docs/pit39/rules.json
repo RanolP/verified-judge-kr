@@ -38,6 +38,7 @@
  "rule_predicates": [
   "InYear",
   "OutYear",
+  "Disputed",
   "Ref",
   "Attributed",
   "NotAttributed",

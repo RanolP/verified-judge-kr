@@ -25,14 +25,17 @@ namespace I3
 **미증명** (rule_gap): 법원은 미상환할부금채무가 상속 당시 확정된 채무로서 상속재산가액에서 차감되어야 한다고 보았고(공제 긍정), 그러면서도 피고가 이미 그 채무를 시설물 가액에서 공제하여 0으로 평가했고 다시 산정해도 처분이 정당한 과세가액 범위 안이라는 이유로 처분을 적법하다고 했다. lawful에 허용된 목표(¬ Deductible w 등)는 인정사실과 맞지 않고(인정사실로는 오히려 ResidentDeduction w가 나온다), '공제 대상이지만 처분이 정당한 세액 범위 안이어서 적법하다'는 결론을 말하는 규칙·목표가 없다. 재산 평가액과 현가 계산도 규칙 밖이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s37] 원문: "망인이 장기할부구매 중인 이 사건 시설물에 대한 미상환할부금채무" -/
   f1 : w.item = .debt
-  /-- [s37] 원문: "미상환할부금채무는 상속 당시 확정된 채무라 할 것인데" -/
-  f2 : w.owed = true
   /-- [s17] 원문: "1997. 3. 9. 사망한 사실" -/
   f3 : w.death = some 19970309
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s37] 원문: "미상환할부금채무는 상속 당시 확정된 채무라 할 것인데" -/
+  a1 : w.owed = true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -41,8 +44,8 @@ def model : World :=
     owed := true
     death := some 19970309 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

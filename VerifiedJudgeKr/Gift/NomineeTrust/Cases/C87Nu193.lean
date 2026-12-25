@@ -45,13 +45,16 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "이 사건 건물의 실질소유자인 원고가 이에 관하여 위 김옥란 명의로 소유권보존등기를 경료하므로써 그 실질소유자와 명의자가 달라지게 된" -/
   a1 : w.ownerDiffers
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  have _ := hf.f6
-  have _ := hf.f7
-  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-  · simp [Has, hf.f1, hf.f2, hf.f5]
-  · simp [Target, hf.f3, Lacks, hf.f1, hf.f5]
-  · simp [Recorded, hf.f4]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Returned w := by
+  refine ⟨?_, ?_⟩
+  · have _ := hf.f6
+    have _ := hf.f7
+    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+    · simp [Has, hf.f1, hf.f2, hf.f5]
+    · simp [Target, hf.f3, Lacks, hf.f1, hf.f5]
+    · simp [Recorded, hf.f4]
+  · intro h
+    simp [Returned, Has, hf.f1, hf.f2, hf.f5] at h
 
 #assert_no_extra_axioms holding
 

@@ -696,23 +696,19 @@
      "note": "반소의 채무자는 원고(반소피고)다. 안기부가 원고 산하 기관이라는 구절에서 원고가 국가임을 옮겼다. 원심 인정이고 대법원이 s82에서 수긍했다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s92",
-     "quote": "위 ④의 불법행위 중 이 사건 반소제기시로부터 역산하여 5년이 되는 시점 이후에 속하는 부분에 관한 손해배상청구권",
-     "prop": "∀ c t, w.claimDate = some c → w.tortOn t → c ≤ addYears t 5",
-     "note": "이 쟁점의 청구권은 ④ 출국금지 불법행위 가운데 반소 제기 시점에서 거꾸로 센 5년 시점 이후에 속하는 부분이다. 곧 이 부분의 불법행위일 t는 모두 반소 제기일 c의 5년 전 이후다(c ≤ t + 5년). 반소 제기일 자체는 판결문에 없어 ∀ c 꼴로 옮겼다. 원심이 청구를 이렇게 나누어 판단했고 대법원이 s93에서 수긍했다. 검토 필요: 이 전제는 쟁점의 범위를 정한 구절이고 결론(시효 미완성)은 여기에 5년 기간(f1에서 끌어냄)을 적용해 나온다. 다만 전제와 결론의 거리가 짧다."
-    }
-   ],
-   "goal": "¬ LongLapsed w",
+   "assessments": [],
    "doctrines_used": [
     "state_5y"
    ],
-   "status": "proved",
-   "proof": "intro ⟨c, hc, _, t, ht, hlt⟩\nhave h5 : longYears w = 5 := longYears_of_public_debtor w (by simp [hf.f1])\nrw [h5] at hlt\nexact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (ha.a1 c t hc ht))",
+   "status": "unproved",
    "model": "debtor := .state",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "반소 제기일과 ④ 출국금지 불법행위의 날짜를 말하는 문장이 없어 ¬ LongLapsed w를 끌어낼 수 없다. s92의 '④의 불법행위 중 이 사건 반소제기시로부터 역산하여 5년이 되는 시점 이후에 속하는 부분'은 결론(시효 미완성 부분)을 그대로 적은 범위 구절이어서 전제로 받지 않는다. 5년 기간이 적용된다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "longYears w = 5",
+    "proof": "exact longYears_of_public_debtor w (by simp [hf.f1])"
+   }
   }
  ]
 }

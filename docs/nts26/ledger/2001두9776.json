@@ -106,28 +106,31 @@
      "name": "f4",
      "src": "whole",
      "prop": "w.startShift = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s8",
-     "quote": "양도인은 토지거래계약이 확정적으로 유효가 된 다음 연도 5. 1.부터 5. 31.까지 구 소득세법 제110조 제1항 소정의 과세표준확정신고를 하여야 하고",
-     "prop": "w.filingDue = 19990531",
-     "note": "계산: 이 사건 매매계약은 1998. 1. 토지거래허가지역 지정 해제로 유효하게 됐다(s7 \"이 사건 매매계약이 1998. 1. 토지거래허가지역의 지정이 해제되어 소급적으로 유효하게 되었고\", 대법원이 s6에서 수긍). 그 다음 연도 5. 31.은 1999. 5. 31.이다. 대법원은 이 날짜를 직접 적지 않았고, 법리를 이 사건에 적용한 결과로 받았다."
+     "name": "f5",
+     "src": "s7",
+     "quote": "이 사건 매매계약이 1998. 1. 토지거래허가지역의 지정이 해제되어 소급적으로 유효하게 되었고",
+     "prop": "w.permitValidYear = some 1998",
+     "note": "원심의 인정이다. s6에서 대법원이 지정 해제로 소급해 유효가 되었다는 판단을 정당하다고 했다"
     }
    ],
+   "assessments": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "대법원은 기산일에 관한 원심의 법리(1991. 6. 1. 기산, 1996. 5. 31. 만료)가 틀렸다고 하여 파기환송했을 뿐, 이 사건 처분이 기간 안인지 스스로 결론 내지 않았다. 부과처분일을 말하는 구절도 판결문에 없다. 옛 추출은 withinPeriod로 적었으나(기산일 1999. 6. 1.과 원심 선고일에서 추정) 판결문에 그 결론 문장이 없어 undetermined로 옮겼다. 대법원 법리에 따른 기산일(1999. 6. 1.)만 부분 증명했다.",
+   "unproved_reason": "대법원은 기산일에 관한 원심의 법리(1991. 6. 1. 기산, 1996. 5. 31. 만료)가 틀렸다고 하여 파기환송했을 뿐, 이 사건 처분이 기간 안인지 스스로 결론 내지 않았다. 부과처분일을 말하는 구절도 판결문에 없다. 옛 추출은 withinPeriod로 적었으나(기산일 1999. 6. 1.과 원심 선고일에서 추정) 판결문에 그 결론 문장이 없어 undetermined로 옮겼다. 대법원 법리(규칙에 옮김)와 지정 해제 연도에서 나오는 기산일(1999. 6. 1.)만 부분 증명했다.",
    "partial": {
     "goal": "StartsOn w 19990601",
-    "proof": "exact startsOn_filing w 19990531 19990601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f4 ha.a1 (by decide)"
+    "proof": "exact .permit 1998 hf.f3 (Or.inl hf.f2) hf.f1 hf.f4 hf.f5"
    },
-   "doctrines_used": [],
-   "model": "filingDue := 19990531",
+   "doctrines_used": [
+    "permit_zone_filing"
+   ],
+   "model": "permitValidYear := some 1998",
    "note": "old_expect는 withinPeriod. 판결문에 따라 undetermined로 바꿨다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "permit_zone_filing"
+   ]
   }
  ]
 }

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: ruling_party
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고에 대한 이 사건 양도소득세부과처분" -/
   f1 : w.tax = .income
@@ -43,6 +43,8 @@ structure Findings (w : World) : Prop where
   f7 : w.rulingSamePeriod = false
   /-- [s8] 원문: "1993. 11. 10. 자 부담부증여로 인하여 성립한 이 사건 양도소득세납세의무" -/
   f8 : w.regime = some .burdenedGift
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.permitValidYear = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -53,7 +55,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w �
   have _ := hf.f7
   have _ := hf.f8
   refine ⟨⟨19940514, 5, ?_, ?_, ?_⟩, not_rulingSpecial_of_not_party w hf.f6⟩
-  · exact startsOn_filing w 19940513 19940514 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 ha.a1 (by decide)
+  · exact startsOn_filing w 19940513 19940514 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 (fun _ => hf.f9) ha.a1 (by decide)
   · exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (by decide) (by decide)
   · rw [hf.f4]
     decide
@@ -68,7 +70,7 @@ def model : World :=
     regime := some .burdenedGift }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -8,7 +8,7 @@ import VerifiedJudgeKr.Basic
 
 값 필드는 법원이 인정할 수 있는 원자 사실이다. 판결문이 적지 않을 수 있으면 `none`이다.
 `Prop` 필드는 사실로 풀지 않은 평가적 판단이다.
-사업의 양도는 "동일성 유지"라는 판단을 전제로 받는 길을 두지 않았다(그 판단이 곧 결론이다).
+사업의 양도의 "동일성 유지"는 평가(`identityKept`)로만 받는다. 그 판단은 결론과 거의 겹치므로 그것으로 선 증명은 순환 표시를 한다.
 -/
 
 namespace VJK.VAT.Supply
@@ -84,6 +84,7 @@ structure World where
   unrelatedToBusiness : Prop        -- 사업과 직접 관계없는 사용·소비
   priceInMainSupply : Prop          -- 증여 재화의 대가가 주된 공급대가에 포함
   propertyValue : Prop              -- 무체물의 재산적 가치
+  identityKept : Prop               -- 사업장별 물적·인적 시설과 권리의무를 포괄 양도해 사업의 동일성을 유지하며 경영주체만 교체
 
 def World.base : World where
   date := 19900101
@@ -109,6 +110,7 @@ def World.base : World where
   unrelatedToBusiness := True
   priceInMainSupply := False
   propertyValue := True
+  identityKept := False
 
 /-! ## 재화 (법 제1조②, 시행령 제1조; 2013. 7. 1. 이후 법 제2조 제1호) -/
 
@@ -165,14 +167,14 @@ def Omissible (d : Date) : Item → Prop
   | .unrelatedRealEstate => 19990101 ≤ d
   | _ => False
 
-/-- 사업양도의 **충분조건**(필요조건이 아니다): 승계하지 않은 것이 모두 문언상 빼도 되는 것이다.
-법원은 종업원 등을 빼고도 사업양도를 인정하므로(2006두446, 2006두17895) `¬ BusinessTransfer`는
-사업양도가 아니라는 뜻이 아니다. 목표로 쓰지 않는다. 부정 결론은 `NotBusinessTransfer`로만 말한다.
+/-- 사업양도. 승계하지 않은 것이 모두 문언상 빼도 되는 것이거나,
+[법리] business_identity: 사업의 동일성을 유지하며 경영주체만 교체했다(종업원 등이 승계되지 않아도 된다, 2006두17895).
+둘째 갈래 때문에 승계 목록만으로는 `¬ BusinessTransfer`가 나오지 않는다. 부정 결론은 `NotBusinessTransfer`로 말한다.
 일반과세자→간이과세자 양도는 2000. 1. 1.~2006. 2. 8. 제외(대통령령 제16661호, 제19330호가 삭제).
 1999. 1. 1.~2006. 12. 31.에는 양도인이 세액을 신고·납부하면 공급으로 본다(법 제6조⑥ 단서).
 2014. 1. 1. 이후 대리납부 단서는 이 영역 판결에 없어 넣지 않았다. -/
 def BusinessTransfer (w : World) : Prop :=
-  (∃ l, w.excluded = some l ∧ ∀ i ∈ l, Omissible w.date i) ∧
+  ((∃ l, w.excluded = some l ∧ ∀ i ∈ l, Omissible w.date i) ∨ w.identityKept) ∧
   (20000101 ≤ w.date ∧ w.date < 20060209 → w.transfereeSimplified = some false) ∧
   (19990101 ≤ w.date ∧ w.date < 20070101 → w.vatCollectedAndPaid = some false)
 
@@ -198,10 +200,12 @@ def Excluded (w : World) : Prop :=
 /-- 매입세액 불공제 재화를 빼는 요건. `since` 전에는 조문에 요건이 없다. -/
 def InputOk (since : Date) (w : World) : Prop := since ≤ w.date → w.inputDeducted = some true
 
-/-- 폐업 시 잔존재화(법 제6조④). 공제 요건은 2007. 1. 1.(법률 제8142호)부터. -/
+/-- 폐업 시 잔존재화(법 제6조④). 공제 요건은 2007. 1. 1.(법률 제8142호)부터.
+폐업 전에 공급한 재화는 공급시기가 폐업 뒤여도 폐업일에 공급한 것이므로(법 제9조④, 시행령 제21조① 단서)
+잔존재화가 아니다([법리] 95누12132, 91누6221, 2005두10453). -/
 def ClosureSupply (w : World) : Prop :=
   (∃ b, w.business = some b) ∧ (∃ d, w.closedOn = some d) ∧ w.heldAtClosure = some true ∧
-  InputOk 20070101 w
+  InputOk 20070101 w ∧ ¬ CausedBeforeClosure w
 
 /-- 자기 사업과 관련하여 생산·취득한 재화(법 제6조②③). 자가·개인적 공급과 사업상 증여의 공통 요건. -/
 def OwnBusinessGoods (w : World) : Prop :=

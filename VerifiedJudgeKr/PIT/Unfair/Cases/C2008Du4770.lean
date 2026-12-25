@@ -46,7 +46,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Denied w := by
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f7], Or.inl ⟨.sibling, hf.f3, trivial⟩, ?_⟩
-  simp only [TypeMet, hf.f4]
+  simp only [TypeMet, hf.f1, hf.f4]
   exact ⟨4760, .listed 4760 hf.f6 hf.f8, by rw [hf.f5]; decide, Or.inr (Or.inr (by rw [hf.f5]; decide))⟩
 
 #assert_no_extra_axioms holding

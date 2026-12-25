@@ -134,26 +134,42 @@
      "name": "f3",
      "src": "s12",
      "quote": "원고들이 제기한 소송절차에서 상당한 시간이 경과한 후에 조정 성립에 따라 양도대가 상당액을 지급한",
-     "prop": "w.recoveredByLitigationLater = true"
+     "prop": "w.recoveredByLitigation = true"
     },
     {
      "name": "f4",
      "src": "s9",
      "quote": "원고들에게 양도소득세를 부과한 이 사건 처분",
      "prop": "w.taxed = some .behind"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "2009. 10. 8. 그 항소심에서 원고들이 소외 3과 그 남편 소외 4로부터 그들이 원고들 대신 지출한 비용 등을 제외한 나머지 400,000,00원을 지급받기로 하는 조정이 성립된",
+     "prop": "w.settlementDate = some 20091008"
     }
    ],
-   "assessments": [],
-   "model": "nameAgreement := true,\ndisposedWithoutConsent := true,\nrecoveredByLitigationLater := true,\ntaxed := some .behind",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "상당한 시간이 경과한 후에",
+     "prop": "w.recoveryTookLong"
+    }
+   ],
+   "model": "nameAgreement := true,\ndisposedWithoutConsent := true,\nrecoveredByLitigation := true,\nrecoveryTookLong := True,\ntaxed := some .behind,\nsettlementDate := some 20091008",
    "status": "proved",
    "goal": "TrusterNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f4⟩",
    "doctrines_used": [
-    "trustee_return"
+    "trustee_return",
+    "litigation_recovery"
    ],
    "same_case_doctrine": [
+    "litigation_recovery",
     "trustee_return"
-   ]
+   ],
+   "note": "같은 판결 법리(s11)와 적용(s12). \"상당한 시간\"은 정도의 평가라 a1로 받는다(s12, 이 법원의 판단). f5의 원심 인정은 s12 \"원심이 인정한 사실관계\"가 전제로 삼았다. f2의 s9는 원심의 환원 판단을 소개하는 문장이나 대법원이 배척한 것은 환원 판단이고(s10, s15), 임의 처분은 s12 \"원심이 인정한 사실관계\"와 s15 \"임의로 처분한 경우\"가 전제로 삼았다. s15는 요건 법리를 말하는 문장이라 인용은 당사자를 특정한 s9에 둔다."
   }
  ]
 }
