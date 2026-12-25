@@ -1,5 +1,7 @@
 # 반대 결론 시험 (19개 영역, 기준 커밋 f0cf5618)
 
+아래 명령의 `$VJK_ENV`는 Lean 4.15.0과 `PRECEDENT_KR`·`LEGALIZE_KR`를 설정하는 환경 파일(`env.sh`)의 경로다. 저장소 밖에 있다.
+
 `Rules.lean`의 규칙이 법원과 반대되는 결론도 증명하는지 시험했다. 고친 것은 없다.
 
 ## 요약
@@ -111,7 +113,7 @@
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.VAT.InputTax.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R5.lean 으로 저장
 lake env lean "$d/R5.lean"; echo "exit $?"
@@ -207,7 +209,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.VAT.Supply.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R1.lean 으로 저장
 lake env lean "$d/R1.lean"; echo "exit $?"
@@ -248,7 +250,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.VAT.Supply.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R2.lean 으로 저장
 lake env lean "$d/R2.lean"; echo "exit $?"
@@ -289,7 +291,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.VAT.Supply.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R6.lean 으로 저장
 lake env lean "$d/R6.lean"; echo "exit $?"
@@ -338,7 +340,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.NTS.Notice.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R8.lean 으로 저장
 lake env lean "$d/R8.lean"; echo "exit $?"
@@ -422,7 +424,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.LocalTax.Acquisition.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R4.lean 으로 저장
 lake env lean "$d/R4.lean"; echo "exit $?"
@@ -554,7 +556,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.PIT.CapitalAsset.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R3.lean 으로 저장
 lake env lean "$d/R3.lean"; echo "exit $?"
@@ -603,7 +605,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.PIT.Unfair.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R9.lean 으로 저장
 lake env lean "$d/R9.lean"; echo "exit $?"
@@ -656,7 +658,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.PIT.Transfer.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R7.lean 으로 저장
 lake env lean "$d/R7.lean"; echo "exit $?"
@@ -701,7 +703,7 @@ exit 0
 명령(레포 루트):
 
 ```sh
-source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+source "$VJK_ENV"; export PYTHONDONTWRITEBYTECODE=1
 lake build VerifiedJudgeKr.VAT.InputTax.Rules VerifiedJudgeKr.PIT.Unfair.Rules
 d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R10.lean 으로 저장
 lake env lean "$d/R10.lean"; echo "exit $?"
