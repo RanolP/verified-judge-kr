@@ -549,9 +549,10 @@ def PublicOrgExempt (w : World) : Prop :=
 /-! ## 구 시행령 제38조: 정부업무를 대행하는 단체(열거) -/
 
 /-- 열거된 단체 가운데 이 영역의 판결에서 다툰 것만 옮겼다. -/
+-- 대통령령 제9233호 부칙 ①②: 1979. 1. 1. 이후 거래분부터 목록에 인삼경작조합이 들었다.
 -- 대통령령 제12568호 부칙 ①②: 1989. 1. 1. 이후 공급분부터 목록에 인삼경작조합이 없다.
 def ListedGovAgent (w : World) : Prop :=
-  w.orgKind = some .ginsengGrowersCoop ∧ SuppliedBefore w 19890101
+  w.orgKind = some .ginsengGrowersCoop ∧ ¬ SuppliedBefore w 19790101 ∧ SuppliedBefore w 19890101
 
 /-! ## 법 제12조 제1항 제8호: 공중전화 -/
 
