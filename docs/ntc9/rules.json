@@ -45,7 +45,9 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [],
- "evaluative": [],
+ "evaluative": [
+  "originalVoid"
+ ],
  "rule_predicates": [
   "coreItems",
   "OldInheritance",

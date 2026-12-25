@@ -8,7 +8,8 @@ import VerifiedJudgeKr.Basic
 
 설계 원칙:
 
-* `World`의 값은 모두 원자 사실이다(무엇이 고지서에 적혔고 빠졌는가, 누구에게 언제 보냈는가). 평가적 술어 필드는 없다.
+* `World`의 값은 원자 사실이다(무엇이 고지서에 적혔고 빠졌는가, 누구에게 언제 보냈는가). 평가적 술어 필드는
+  `originalVoid` 하나다.
 * `[]`·`none`·`false`는 "판결에서 옮기지 않았다"는 뜻이지 "없다"는 뜻이 아니다. 그래서 결론은 있음(`∈`, `= some`, `= true`)에서만 끌어낸다.
 * 고지서의 흠(`Omitted`)과 위법 결론(`Defective`)을 나눈다. 치유된 사건에도 흠은 있으므로 `Omitted`는 위법 결론이 아니다.
   `Defective`는 그 흠이 보완되지 않았다는 것(`NotInPrior`)까지 요구한다. 판결이 그 말을 하지 않은 위법 판결은 `Omitted`까지만 증명한다.
@@ -93,13 +94,15 @@ structure World where
   originalDate : Option Date      -- 당초 처분일
   originalMissing : List Item     -- 당초 처분의 고지서에서 빠졌다고 인정된 사항
   isIncrease : Bool               -- 다투는 처분이 그 당초 처분의 증액경정처분
+  -- 평가적 술어
+  originalVoid : Prop             -- 당초 처분의 하자가 당연무효 사유다
 
 def World.base : World :=
   { tax := none, noticeDate := none, lawBefore := none, written := [], missing := [], coHeirs := false,
     succeeded := false, combined := none, surtaxTogether := false, penalties := [],
     deliveredToEach := false, aggregated := false, heirListAttached := false, priorDocs := [],
     priorLacks := [], suppliedDuringSuit := false, servedRep := none, originalDate := none, expiry := none, increaseDate := none,
-    originalMissing := [], isIncrease := false }
+    originalMissing := [], isIncrease := false, originalVoid := True }
 
 /-! ## 기재사항 -/
 
@@ -191,9 +194,10 @@ def PerPersonSpecified (w : World) : Prop :=
   w.tax = some .inheritance ∧ w.coHeirs = true ∧ w.heirListAttached = true ∧ w.deliveredToEach = true
 
 /-- [법리] after_expiry: 제척기간이 지난 증액경정은 증액분만 무효이고, 기간 안의 당초 처분으로 확정된 부분은
-다시 다툴 수 없다(그 부분의 고지 하자를 포함). -/
+다시 다툴 수 없다(그 부분의 고지 하자를 포함). 법리는 "당초 처분은 유효"함을 전제로 하므로, 당초 처분의 하자가
+당연무효 사유가 아니어야 한다. -/
 def NotDisputable (w : World) : Prop :=
-  ∃ o e d, w.originalDate = some o ∧ w.expiry = some e ∧ w.increaseDate = some d ∧ o < e ∧ e < d
+  ¬ w.originalVoid ∧ ∃ o e d, w.originalDate = some o ∧ w.expiry = some e ∧ w.increaseDate = some d ∧ o < e ∧ e < d
 
 /-- [법리] absorbed: 당초 처분은 증액경정처분에 흡수되어 소멸하고 그 절차적 하자는 승계되지 않는다. -/
 def NotInherited (w : World) : Prop := w.isIncrease = true ∧ w.originalMissing ≠ []
