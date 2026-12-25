@@ -129,8 +129,10 @@ structure World where
   qty : Nat
   /-- 상장주식을 한국거래소에서 거래했다(시행령 제88조 제4항). -/
   onExchange : Bool
-  /-- 사택 제공, 무주택 사용인 주택자금 대여다(제88조 제1항 제6호 단서, 구 제46조 제2항 제7호 단서). -/
+  /-- 사택 제공이다(제88조 제1항 제6호 단서, 구 제46조 제2항 제7호의2 단서). -/
   employeeHousing : Bool
+  /-- 무주택 사용인에 대한 주택자금 대여다(구 제46조 제2항 제7호 단서). -/
+  housingLoan : Bool
   /-- 주식매수선택권 행사에 따른 양도·제공이다(제88조 제1항 제3호·제6호 단서). -/
   stockOption : Bool
   /-- 회수하지 않은 채권을 법인이 아직 보유한다(포기·소멸시효 완성 전). -/
@@ -262,6 +264,10 @@ def ThresholdOn (w : World) : Prop := decreeHas w 19891 ∧ 20070228 ≤ w.actDa
 
 def ThresholdOff (w : World) : Prop := decreeLacks w 19891 ∨ w.actDate < 20070228
 
+/-- 제46조 제1항 제3호 출자 비율이 35%에서 30%가 된다(대통령령 제13195호 부칙 제2조: 1991. 1. 1. 이후 최초 개시
+사업연도). 행위일만 있으면, 사업연도가 1년을 넘지 않으므로 1992. 1. 1. 이후 행위는 그 뒤의 사업연도다. -/
+def Investee30 (w : World) : Prop := decreeHas w 13195 ∧ (19910101 ≤ w.fyStart ∨ 19920101 ≤ w.actDate)
+
 /-! ## 특수관계인: 구 시행령 제46조 제1항, 시행령 제87조, 법 제2조 제12호 -/
 
 /-- 소액주주가 아니다(구 제46조·제87조 제2항). 상장·협회등록법인의 1% 미만 주주가 소액주주이고,
@@ -279,7 +285,7 @@ def TieQualifies (w : World) : Tie → Prop
   | .officerOrEmployee | .dependent => True
   | .investee byRelated byBase deFacto =>
     (match byRelated with
-     | some r => 300 ≤ r
+     | some r => 350 ≤ r ∨ (300 ≤ r ∧ Investee30 w)
      | none => False) ∨
     (NewControl w ∧ (deFacto = true ∨ 300 ≤ byBase ∨
       (match byRelated with
@@ -320,11 +326,16 @@ def Related (w : World) : Prop :=
 def ComparableOk (w : World) (c : Comparable) : Prop :=
   c ∈ w.comparables ∧ c.unrelated = true ∧ w.comparableFit c
 
-/-- 제89조 제2항 제1호의 감정가액을 쓸 수 있는 자산이다. 주식은 제외(상장주식 제외는 제18174호 부칙 제2조:
-2004. 1. 1. 이후 개시 사업연도), 가상자산 제외는 제31443호 부칙 제10조(2022. 1. 1. 이후 거래분). -/
+/-- 제89조 제2항 제1호의 감정가액을 쓸 수 있는 자산이다. 주식은 제외(비상장주식 제외는 제15970호 부칙 제4조
+제1항: 1999. 1. 1. 이후 거래분, 상장주식 제외는 제18174호 부칙 제2조: 2004. 1. 1. 이후 개시 사업연도),
+가상자산 제외는 제31443호 부칙 제10조(2022. 1. 1. 이후 거래분).
+제15970호 전에는 시행령이 아니라 시행규칙 제16조의2가 시가 불분명 때의 방법을 정했고, 그 단서는 비상장주식을
+상속세법 평가 규정의 준용액에 의하게 했다(97누195, 95누5301). 이 규칙은 그 전 거래의 감정가액을 시가 불분명 전 단계의
+자료로 보아 허용한다(95누5301이 감정가격 자료가 없음을 시가 불분명의 사정으로 든다). 단서가 감정가액까지 배제하는지는
+정해지지 않았다(docs/independent_review_cit52_prop107_defamation.md). -/
 def AppraisalAllowed (w : World) : Prop :=
   match w.asset with
-  | .unlistedShare => False
+  | .unlistedShare => OldDecree w
   | .listedShare => decreeLacks w 18174 ∨ w.fyStart < 20040101
   | .crypto => decreeLacks w 31443 ∨ w.actDate < 20220101
   | .other => True
@@ -350,9 +361,11 @@ def Over5yOff (w : World) : Prop := decreeLacks w 23589 ∨ w.fyStart ≤ 201011
 def Housing2004On (w : World) : Prop := decreeHas w 18174 ∧ 20040101 ≤ w.fyStart
 
 /-- 제3항 단서(구 제47조 제2항 단서): 법인·사업자에게 상환기간을 정해 당좌대월이자율로 약정.
-[법리] 당좌대월이자율 이상의 약정도 포함한다(2005두9415, 2006두1647). -/
+[법리] 당좌대월이자율 이상의 약정도 포함한다(2005두9415, 2006두1647).
+단서는 대통령령 제13541호가 넣었다(부칙 제2조: 1992. 1. 1. 이후 최초 개시 사업연도). 대여일만 있으면, 사업연도가
+1년을 넘지 않으므로 1993. 1. 1. 이후 대여는 그 뒤의 사업연도에 속한다. -/
 def OverdraftAgreed (w : World) : Prop :=
-  w.toBusiness = true ∧ w.fixedTerm = true ∧ w.overdraftRate ≤ w.price
+  decreeHas w 13541 ∧ (19920101 ≤ w.fyStart ∨ 19930101 ≤ w.loanDate) ∧ w.toBusiness = true ∧ w.fixedTerm = true ∧ w.overdraftRate ≤ w.price
 
 /-- 금전 대여·차용의 시가 이자율(제89조 제3항, 구 제47조). -/
 inductive MarketRate (w : World) : Int → Prop
@@ -380,11 +393,15 @@ inductive MarketRate (w : World) : Int → Prop
   /-- 2007년 전: 당좌대월이자율보다 높은 이자율의 차입금이 있으면 그 이자율. -/
   | higher (h : Int) : Rate2011Off w → Rate2009Off w → Rate2007Off w →
       w.higherBorrowingRate = some h → w.overdraftRate ≤ h → ¬ OverdraftAgreed w →
-      ¬ (Housing2004On w ∧ w.employeeHousing = true) → MarketRate w h
+      ¬ (Housing2004On w ∧ w.housingLoan = true) → MarketRate w h
   /-- 2007년 전 원칙: 당좌대월이자율. -/
   | overdraft : Rate2011Off w → Rate2009Off w → Rate2007Off w →
       (w.higherBorrowingRate = none ∨ OverdraftAgreed w ∨
-        (Housing2004On w ∧ w.employeeHousing = true)) → MarketRate w w.overdraftRate
+        (Housing2004On w ∧ w.housingLoan = true)) → MarketRate w w.overdraftRate
+
+/-- 차용에도 제3항의 이자율을 시가로 쓴다(대통령령 제15970호가 "대여 또는 차용"으로 정했다. 부칙 제4조 제1항:
+1999. 1. 1. 이후 거래분). 그 전 구 제47조는 대여만 정했다. -/
+def BorrowingRate (w : World) : Prop := NewDecree w ∨ (w.decreeBefore = none ∧ 19990101 ≤ w.loanDate)
 
 /-- `m`이 그 거래의 시가다(제89조가 정한 방법 가운데 하나로 정해진다).
 제2항은 "시가가 불분명한 경우"에 적용하므로 쓸 수 있는 비교가격이 없어야 한다. -/
@@ -411,7 +428,8 @@ inductive Market (w : World) : Int → Prop
       (w.appraisals = [] ∨ ¬ AppraisalAllowed w) → w.supplementary = some v →
       w.supplementaryLawful → Market w v
   /-- 제3항: 금전 대여·차용의 시가 이자율. -/
-  | rate (r : Int) : (w.form = .lending ∨ w.form = .borrowing ∨ w.form = .nonCollection) →
+  | rate (r : Int) :
+      (w.form = .lending ∨ (w.form = .borrowing ∧ BorrowingRate w) ∨ w.form = .nonCollection) →
       MarketRate w r → Market w r
 
 /-- 제88조 제3항·제4항: 차액이 3억원 이상이거나 시가의 5% 이상이어야 한다.
@@ -458,12 +476,24 @@ def TypeMet (w : World) : Prop :=
 
 /-! ## 법 제52조 제1항 (구 법 제20조) -/
 
+/-- 주식매수선택권 단서(대통령령 제21302호 부칙 제8조: 법률 제9267호 시행(2009. 1. 1.) 후 지급·양도·제공분). -/
+def StockOptionOn (w : World) : Prop := decreeHas w 21302 ∧ 20090101 ≤ w.actDate
+
+/-- 무주택 사용인 주택자금 단서. 대통령령 제10119호 부칙 제4조(1981. 1. 1. 이후 최초 신고 사업연도. 1980. 1. 1.
+이후 개시분으로 근사한다)부터 구 영 동안이다. 대통령령 제15970호에는 없고, 그 부칙 제13조 제3항이 1999. 1. 1. 현재의
+대부자금만 2001. 12. 31.까지 종전대로 둔다. -/
+def HousingLoanException (w : World) : Prop :=
+  decreeHas w 10119 ∧ 19800101 ≤ w.fyStart ∧
+    (OldDecree w ∨ (w.loanDate < 19990101 ∧ w.actDate ≤ 20011231))
+
 /-- 법령·판례가 정한 적용 배제 사유(단서)에 해당한다.
 * 제88조 제1항 제3호·제6호 단서: 주식매수선택권 행사에 따른 양도·제공.
-* 제88조 제1항 제6호 단서(구 제46조 제2항 제7호 단서): 사택 제공, 무주택 사용인 주택자금.
+* 제88조 제1항 제6호 단서(구 제46조 제2항 제7호의2 단서): 사택 제공.
+* 구 제46조 제2항 제7호 단서: 무주택 사용인 주택자금.
 * [법리] 비영리법인의 고유목적사업 거래에는 적용하지 않는다(2013두12645). -/
 def Excepted (w : World) : Prop :=
-  (w.stockOption = true ∧ (w.form = .transfer ∨ w.form = .lending)) ∨
+  (w.stockOption = true ∧ (w.form = .transfer ∨ w.form = .lending) ∧ StockOptionOn w) ∨
+  (w.housingLoan = true ∧ w.form = .lending ∧ HousingLoanException w) ∨
   (w.employeeHousing = true ∧ w.form = .lending) ∨
   (w.nonprofit = true ∧ w.ownPurpose)
 
@@ -508,6 +538,7 @@ def World.base : World where
   qty := 1
   onExchange := false
   employeeHousing := false
+  housingLoan := false
   stockOption := false
   claimHeld := true
   tiesFromTaxpayer := []

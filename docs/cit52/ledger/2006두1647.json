@@ -361,13 +361,6 @@
      "prop": "w.decreeBefore = some 15970"
     },
     {
-     "name": "f3",
-     "src": "s25",
-     "quote": "실질적으로 원고가 엘지종금에 자금을 대여한 것",
-     "prop": "w.form = .lending",
-     "note": "원심이 후순위사채 매입을 실질상 금전대여로 보았고 대법원이 정당하다고 했다(s25). s33도 금전대여관계로 보고 판단한다."
-    },
-    {
      "name": "f4",
      "src": "s25",
      "quote": "엘지종합금융 주식회사",
@@ -421,6 +414,13 @@
      "quote": "특수관계자인 엘지종금",
      "prop": "Related w",
      "note": "원심 설시의 평가. 어느 호의 특수관계인지 사실은 판결문에 없다."
+    },
+    {
+     "name": "a2",
+     "src": "s25",
+     "quote": "실질적으로 원고가 엘지종금에 자금을 대여한 것",
+     "prop": "w.form = .lending",
+     "note": "'형식에도 불구하고 실질적으로' 대여로 본 것은 법적 평가다(원심 판단, 대법원 수긍 s25). s33도 금전대여관계로 보고 판단한다. cit28 2006두1647-1도 같은 평가를 판단 전제로 둔다."
     }
    ],
    "doctrines_used": [
@@ -431,10 +431,10 @@
    "unproved_reason": "법원은 대여 당시 당좌대월이자율(12%) 이상(13%)으로 상환기한을 정해 약정했으므로 구 시행령 제47조 제2항 단서에 들어 인정이자를 계산할 수 없다고 했다. 인정사실로 OverdraftAgreed와 '제3항(구 제47조 제2항)의 시가 이자율은 어느 것도 약정 이자율을 넘지 않는다'까지는 증명된다. 그러나 규칙의 Market은 금전 대여에도 비교가격·감정가액·보충적 평가액 생성자를 열어 두고 있어, 그런 자료가 없다는 사실(판결문에 구절 없음)이 없으면 ¬ Below w, 따라서 ¬ Denied w를 끌어낼 수 없다. 경제적 합리성을 직접 말하는 구절도 없다.",
    "partial": {
     "goal": "OverdraftAgreed w ∧ ∀ r, MarketRate w r → r ≤ w.price",
-    "proof": "have _ := ha\nhave hoa : OverdraftAgreed w := by simp [OverdraftAgreed, hf.f4, hf.f5, hf.f6, hf.f7]\nhave h11 : ¬ Rate2011On w := by simp [Rate2011On, decreeHas, hf.f2]\nhave h09 : ¬ Rate2009On w := by simp [Rate2009On, decreeHas, hf.f2]\nhave h07 : ¬ Rate2007On w := by simp [Rate2007On, decreeHas, hf.f2]\nrefine ⟨hoa, ?_⟩\nintro r hr\ncases hr <;> first | contradiction | simp [hf.f6, hf.f7]"
+    "proof": "have _ := ha\nhave hoa : OverdraftAgreed w := by simp [OverdraftAgreed, decreeHas, hf.f2, hf.f8, hf.f4, hf.f5, hf.f6, hf.f7]\nhave h11 : ¬ Rate2011On w := by simp [Rate2011On, decreeHas, hf.f2]\nhave h09 : ¬ Rate2009On w := by simp [Rate2009On, decreeHas, hf.f2]\nhave h07 : ¬ Rate2007On w := by simp [Rate2007On, decreeHas, hf.f2]\nrefine ⟨hoa, ?_⟩\nintro r hr\ncases hr <;> first | contradiction | simp [hf.f6, hf.f7]"
    },
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\ntoBusiness := true\nfixedTerm := true\nprice := 1300\noverdraftRate := 1200\nloanDate := 19971129\nactDate := 19971129\nhigherBorrowingRate := some 3350\ntiesFromTaxpayer := [.officerOrEmployee]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩⟩⟩",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, rfl⟩⟩",
    "same_case_doctrine": [
     "overdraft_agreed"
    ]

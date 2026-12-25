@@ -510,7 +510,7 @@
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨{permille := some 1000}, by simp [model, World.base]⟩, rfl, rfl⟩, ⟨?_, by simp [model, World.base], ?_⟩⟩\n· exact .overdraft2009 (Or.inr (by simp [model, World.base])) ⟨by simp [decreeHas, model, World.base], by simp [model, World.base]⟩ (Or.inl rfl)\n· exact Or.inl ⟨.shareholder {permille := some 1000}, by simp [model, World.base], by simp [TieQualifies, NotSmall]⟩",
    "same_case_doctrine": [],
    "goal": "Denied w",
-   "proof": "refine ⟨ha.a3, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f1]\nrefine ⟨w.overdraftRate, .rate _ (Or.inr (Or.inl hf.f1)) ha.a1, by simp [hf.f2, hf.f3], ?_⟩\nunfold GapOk\nrw [hf.f2, hf.f3]\nright; right; right\ndecide",
+   "proof": "refine ⟨ha.a3, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f1]\nrefine ⟨w.overdraftRate, .rate _ (Or.inr (Or.inl ⟨hf.f1, Or.inr ⟨hf.f7, by rw [hf.f4]; decide⟩⟩)) ha.a1, by simp [hf.f2, hf.f3], ?_⟩\nunfold GapOk\nrw [hf.f2, hf.f3]\nright; right; right\ndecide",
    "note": "하급심 보강: 특수관계는 원심의 판단 구절(a57)을 대법원이 수긍하여 판단 전제(a3)로 받았고, 이로써 Denied w가 증명된다. 시가 이자율(a1)은 이자율 선택·가중평균차입이자율에 관한 인정사실이 원심에도 없어 판단 전제로 남겼다."
   }
  ],

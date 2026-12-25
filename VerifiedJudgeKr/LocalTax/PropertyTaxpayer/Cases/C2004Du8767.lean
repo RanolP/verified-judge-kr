@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 재산세의 과세기준일인 2001. 5. 1." -/
   f1 : w.taxDate = 20010501
-  /-- [s9] 원문: "신탁해지로 인한 소유권이전등기청구권을 피보전권리로 하여" -/
+  /-- [s12] 원문: "수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로" -/
   f2 : w.holding = some .trustee
   /-- [s9] 원문: "신탁등기는 마쳐지지 않았고" -/
   f3 : w.trustRegistered = some false
@@ -71,7 +71,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 재산세 등의 과세기준일인 2001. 5. 1." -/
   f1 : w.taxDate = 20010501
-  /-- [s9] 원문: "신탁해지로 인한 소유권이전등기청구권을 피보전권리로 하여" -/
+  /-- [s12] 원문: "수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로" -/
   f2 : w.holding = some .trustee
   /-- [s15] 원문: "이 사건 과세기준일에는 이 사건 건물은 여전히 미등기 상태였던 것" -/
   f3 : w.trustRegistered = some false

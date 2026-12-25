@@ -257,8 +257,8 @@
     },
     {
      "name": "a2",
-     "src": "s15",
-     "quote": "이를 양도함에 있어서 형성되어 있는 시가가 있는데 별도의 대가없이 양도하였다면",
+     "src": "s13",
+     "quote": "자산을 시가에 미달하게 양도하여",
      "prop": "Below w"
     },
     {
@@ -274,7 +274,7 @@
    ],
    "status": "proved",
    "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a2",
-   "note": "특수관계는 원심 판단(s12)이고 대법원이 s13에서 '이와 같은 취지의 원심판단은 정당하다'고 받아들였다. 출자비율 등 원자 사실이 판결문에 없어 Related w를 판단 전제로 받았다. 면허의 시세 금액도 판결문에 없어 Below w를 판단 전제로 받았다. 세 요건이 모두 판단 전제라서 증명은 규칙의 결합만 보인다. (검토) 결론 구절을 원심 판단을 소개하는 s13 구절에서 대법원 자신의 판단인 s16 구절로 바꿨다.",
+   "note": "특수관계는 원심 판단(s12)이고 대법원이 s13에서 '이와 같은 취지의 원심판단은 정당하다'고 받아들였다. 출자비율 등 원자 사실이 판결문에 없어 Related w를 판단 전제로 받았다. 면허의 시세 금액도 판결문에 없어 Below w를 판단 전제로 받았다. 세 요건이 모두 판단 전제라서 증명은 규칙의 결합만 보인다. (검토) 결론 구절을 원심 판단을 소개하는 s13 구절에서 대법원 자신의 판단인 s16 구절로 바꿨다. (전제 대조) a2를 s15의 가정형 문장에서 원심 판단을 정당하다고 한 s13 구절로 바꿨다.",
    "model": "form := .transfer\nactDate := 19861002\nprice := 0\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True\ntiesFromTaxpayer := [.officerOrEmployee]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩, ?_⟩⟩\nsimp [model, World.base]",
    "same_case_doctrine": []

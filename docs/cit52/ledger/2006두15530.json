@@ -414,7 +414,7 @@
    "status": "proved",
    "proof": "refine ⟨ha.a2, ?_, ha.a4⟩\nsimp only [TypeMet, ha.a1]\nobtain ⟨h, _, hm, hlt⟩ := ha.a3\nexact ⟨h, hm, hlt, Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))⟩",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\nprice := 0\noverdraftRate := 1\nhigherBorrowingRate := some 2\ntiesFromTaxpayer := [.investee (some 300)]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, by decide⟩, ⟨rfl, Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ⟨2, rfl, ?_, by decide⟩, by simp [model, World.base]⟩⟩\nrefine .rate 2 (Or.inl rfl) (.higher 2 ?_ ?_ ?_ rfl (by decide) ?_ ?_)\n· exact Or.inl (by simp [decreeLacks, model])\n· exact Or.inl (by simp [decreeLacks, model])\n· exact Or.inl (by simp [decreeLacks, model])\n· simp [OverdraftAgreed, model, World.base]\n· simp [Housing2004On, decreeHas, model]",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, by decide⟩, ⟨rfl, Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ⟨2, rfl, ?_, by decide⟩, by simp [model, World.base]⟩⟩\nrefine .rate 2 (Or.inl rfl) (.higher 2 ?_ ?_ ?_ rfl (by decide) ?_ ?_)\n· exact Or.inl (by simp [decreeLacks, model])\n· exact Or.inl (by simp [decreeLacks, model])\n· exact Or.inl (by simp [decreeLacks, model])\n· simp [OverdraftAgreed, model, World.base]\n· simp [Housing2004On, decreeHas, model]",
    "same_case_doctrine": []
   }
  ]

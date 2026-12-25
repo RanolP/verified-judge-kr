@@ -164,7 +164,7 @@
      "name": "a1",
      "src": "s14",
      "quote": "‘무주택 사용인’에 해당한다고 볼 수 없으며",
-     "prop": "w.employeeHousing = false",
+     "prop": "w.housingLoan = false",
      "note": "무주택 사용인 주택자금 대여 단서에 들지 않는다는 법원의 판단이어서 인정사실이 아니라 판단 전제로 받았다. 사용인 유형이 여럿이고(s12~s14) 유형마다 같은 취지로 판단했다."
     }
    ],
@@ -173,7 +173,7 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "대법원은 무주택 사용인 단서(구 시행령 제46조 제2항 제7호 단서)에 해당하지 않는다는 점만 판단했다. 대출 이자율과 시가 이자율(저율 대부, Below w), 경제적 합리성 결여(¬ w.rational)를 말하는 구절이 판결문에 없다. 특수관계(사용인)만 증명된다.",
    "partial": {
-    "goal": "Related w ∧ w.employeeHousing = false",
+    "goal": "Related w ∧ w.housingLoan = false",
     "proof": "exact ⟨Or.inl ⟨.officerOrEmployee, hf.f4, trivial⟩, ha.a1⟩"
    },
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\ntiesFromTaxpayer := [.officerOrEmployee]",

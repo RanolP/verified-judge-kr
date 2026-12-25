@@ -949,8 +949,8 @@
      "name": "f3",
      "src": "a13",
      "quote": "원고 2가 100% 출자하여 설립한 회사",
-     "prop": "∃ r b d, 300 ≤ r ∧ Tie.investee (some r) b d ∈ w.tiesFromTaxpayer",
-     "note": "미국 다림은 원고 2가 100% 출자해 세운 회사이고(a12~a13), 원고 2는 1994. 2.경부터 원고 다림비젼의 대표이사이자 주주(1995년경 18.75%, 2002. 5.경 53.2%)다(a12). 납세의무자의 임원·주주(제87조 제1항 제2·3호)가 30% 이상 출자한 법인(제4호)으로 옮겼다. 2000. 7. 21. 증자로 원고 다림비젼이 12,500,000주를 인수한 뒤에는 원고 2의 지분이 100%보다 낮아지므로(a49~a50: 50,000,000주 대 12,500,000주) 정확한 값 대신 '300‰ 이상인 어떤 r'로 적었다. 검토자: 2000. 7. 21. 이후에는 원고 다림비젼 자신도 미국 다림 주식을 보유하므로(a50) 기본값 byBase = 0·deFacto = false를 단정하지 않도록 그 두 인자도 존재 양화로 바꿨다.",
+     "prop": "∃ r b d, 350 ≤ r ∧ Tie.investee (some r) b d ∈ w.tiesFromTaxpayer",
+     "note": "미국 다림은 원고 2가 100% 출자해 세운 회사이고(a12~a13), 원고 2는 1994. 2.경부터 원고 다림비젼의 대표이사이자 주주(1995년경 18.75%, 2002. 5.경 53.2%)다(a12). 납세의무자의 임원·주주(제87조 제1항 제2·3호)가 30% 이상 출자한 법인(제4호)으로 옮겼다. 2000. 7. 21. 증자로 원고 다림비젼이 12,500,000주를 인수한 뒤에는 원고 2의 지분이 100%보다 낮아지므로(a49~a50: 50,000,000주 대 12,500,000주) 정확한 값 대신 '300‰ 이상인 어떤 r'로 적었다. 검토자: 2000. 7. 21. 이후에는 원고 다림비젼 자신도 미국 다림 주식을 보유하므로(a50) 기본값 byBase = 0·deFacto = false를 단정하지 않도록 그 두 인자도 존재 양화로 바꿨다. 100% 출자이므로 350‰ 이상이다(1990. 12. 31. 개정 전 35% 기준에도 해당한다).",
      "accepted": {
       "how": "undisturbed",
       "note": "원심 '처분의 경위'의 다툼 없는 사실(a25)이다. 원고 다림비젼의 상고이유는 업무무관 가지급금 등에 관한 법리 오해였고(s13), 대법원은 미국 다림을 특수관계자로 본 원심의 사실인정과 판단을 수긍했다(s12~s13). 파기된 것은 원고 2의 증여세 부분 가운데 외국 비상장주식의 보충적 평가(s21~s22)뿐이고 출자관계 인정은 건드리지 않았다."
@@ -974,7 +974,7 @@
    "note": "old_expect(deny)와 같다. 원심이 인정한 사실과 판단(s12)을 이 법원이 s13에서 정당하다고 받아들였다. 판결문에는 여러 사업연도(1998~2001)가 함께 적혀 있어 fyStart·actDate는 옮기지 않았다. 보강: 원심 판결문에서 출자관계(f3)를 더해 Related w 판단 전제를 뺐다.",
    "partial": {
     "goal": "Related w ∧ Below w",
-    "proof": "obtain ⟨r, b, d, hr, hm⟩ := hf.f3\nexact ⟨Or.inl ⟨_, hm, Or.inl hr⟩, ha.a2⟩"
+    "proof": "obtain ⟨r, b, d, hr, hm⟩ := hf.f3\nexact ⟨Or.inl ⟨_, hm, Or.inl (Or.inl hr)⟩, ha.a2⟩"
    },
    "model": "decreeBefore := some 21302\nform := .nonCollection\ntiesFromTaxpayer := [.investee (some 1000)]\nprice := 0\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨1000, 0, false, by decide, by simp [model, World.base]⟩⟩, ⟨⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩⟩⟩",
