@@ -218,3 +218,14 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 못 한 갈래(없음): —
 
 걸림 19건은 (마): `Employer w`, `Terminated w`는 구성요건 하나라서 무죄 사건에서도 참일 수 있다. `Offense`는 `Exempt`를 빼지 않는 구조다(읽기만).
+
+### lease3
+
+규칙 정의·생성자 24개 중 증명에 쓰여 시험 대상이 된 것 23개, 못 한 것 1개. 쟁점 156개(법원 결론 없음 14) 중 반대 목표를 시도한 쟁점 142개, 시도한 목표 831개, 걸린 목표 84개, 대조군 28/51, 시간 초과 1.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `ProvisoOn`
+
+걸림 84건은 (마)로 읽었다.
+- 적법 사건의 `¬ Priority w`: 상대방이 양수인이면 `Priority`의 상대방 유형이 아니라 참이 된다(2021다251929에서 확인. 다른 사건은 개별 확인 안 함).
+- 위법 사건의 `LeaseCovered`/`Perfected`/`SmallTenant`: 요건 하나다.
+`Opposable`·`Priority`·`SmallPriority`는 `*Defeated`를 빼지 않는다(읽기만). 법인 임차인 사건(2003다2918, 2023다226866, 2024다215542)은 `LeaseCovered`까지만 걸렸고 `Opposable`은 나오지 않았다.
