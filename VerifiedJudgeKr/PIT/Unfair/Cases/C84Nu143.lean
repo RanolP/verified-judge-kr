@@ -27,8 +27,8 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "소득세법 제55조" -/
-  f1 : w.basis = .art55
+  /-- [s9] 원문: "1980.1.1.부터 같은해 12.31.까지" -/
+  f1 : w.basis = .art55Pre1982
   /-- [s8] 원문: "무상으로 사용토록 승락" -/
   f2 : w.deal = .provide
   /-- [s8] 원문: "무상으로 사용토록 승락" -/
@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := .art55
+    basis := .art55Pre1982
     deal := .provide
     income := .realEstateRent
     appraisals := [4383065] }

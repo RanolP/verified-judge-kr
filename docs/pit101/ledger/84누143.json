@@ -81,9 +81,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "소득세법 제55조",
-     "prop": "w.basis = .art55"
+     "src": "s9",
+     "quote": "1980.1.1.부터 같은해 12.31.까지",
+     "prop": "w.basis = .art55Pre1982",
+     "note": "1981. 12. 31.까지 발생 소득이라 구 영 제111조에 거래 유형 목록(제2항, 대통령령 제10665호 부칙 제2조)이 없다."
     },
     {
      "name": "f2",
@@ -112,7 +113,7 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "basis := .art55\ndeal := .provide\nincome := .realEstateRent\nappraisals := [4383065]",
+   "model": "basis := .art55Pre1982\ndeal := .provide\nincome := .realEstateRent\nappraisals := [4383065]",
    "conclusion": {
     "src": "s9",
     "quote": "초과하는 부분은 위법하다고 판단하고"
