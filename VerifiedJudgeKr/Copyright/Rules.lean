@@ -408,6 +408,38 @@ def World.base : World where
   copiedDatabaseAsIs := False
   photographedProductOnly := False
 
+/-! ## 이용 행위 -/
+
+/-- 침해 여부를 따로 판단하는 이용 행위. 정의와 권리는 저작권법 조문에서 가져왔고, 괄호 안은 그 문언의 시행일이다
+(legalize-kr `kr/저작권법/법률.md`의 판별 원문으로 확인). 1987. 7. 1. 전의 법은 옮기지 않았다. 구 컴퓨터프로그램
+보호법의 행위 정의(개작 등)는 원문을 확인하지 못했다. -/
+inductive Act
+  /-- 복제. 정의: 제2조 제14호(1987. 7. 1. '유형물로 다시 제작', 2000. 7. 1. '유형물에 고정' 추가), 2007. 6. 29.부터
+  제22호, 2012. 3. 15.부터 '일시적 또는 영구적으로'. 권리: 제16조(1987. 7. 1.). -/
+  | reproduction
+  /-- 공연. 정의: 제2조 제3호(1987. 7. 1.). 권리: 제17조(1987. 7. 1.). -/
+  | performance
+  /-- 방송. 정의: 제2조 제8호(1987. 7. 1.), 2000. 7. 1.부터 '동시에 수신', 2007. 6. 29.부터 공중송신의 하나.
+  권리: 제18조(1987. 7. 1. 방송권, 2007. 6. 29. 공중송신권). -/
+  | broadcast
+  /-- 전송. 정의: 제2조 제9호의2(2000. 7. 1.), 2007. 6. 29.부터 제10호(공중송신의 하나). 권리: 제18조의2
+  (2000. 7. 1.), 2007. 6. 29.부터 제18조 공중송신권. -/
+  | interactiveTransmission
+  /-- 전시. 정의 규정 없음. 권리: 제19조(1987. 7. 1.). -/
+  | exhibition
+  /-- 배포. 정의: 제2조 제15호(1987. 7. 1.), 2007. 6. 29.부터 제23호(양도 또는 대여). 권리: 제20조(1987. 7. 1.). -/
+  | distribution
+  /-- 2차적저작물 작성. 권리: 제21조(1987. 7. 1.), 2007. 6. 29.부터 제22조. -/
+  | derivativeWork
+  /-- 편집저작물 작성. 구법 제21조(1987. 7. 1.). 2007. 6. 29. 전부개정 뒤의 작성권 조문(제22조)에는 없다. -/
+  | compilationWork
+  /-- 배포할 목적의 수입(침해로 보는 행위). 구법 제92조 제1항 제1호(1987. 7. 1.), 2007. 6. 29.부터 제124조. -/
+  | importation
+  /-- 링크. 조문의 이용 행위가 아니다. 법원이 '링크는 복제·전송·전시가 아니다'라고 판단하는 대상이 되는 행위다. -/
+  | link
+  /-- 남의 게시물에 게시 공간을 제공함. 조문의 이용 행위가 아니다. -/
+  | hosting
+
 /-! ## 대상: 저작물인가 -/
 
 /-- 보호 대상임. 저작권법 제2조 제1호. 창작성에 다툼이 있는 사건을 원자 사실에서 끌어내는 생성자는 아직 없다. -/
@@ -434,81 +466,83 @@ inductive Unprotected (w : World) : Prop
 
 /-! ## 권리 귀속 -/
 
-inductive HasRight (w : World) : Prop
+inductive HasRight (w : World) : Act → Prop
   /-- 신탁·관리(구법 제78조, 현행 제105조). -/
-  | managed : w.managedByClaimant → HasRight w
-  | undisputed : w.holderUndisputed → HasRight w
+  | managed {a} : w.managedByClaimant → HasRight w a
+  | undisputed {a} : w.holderUndisputed → HasRight w a
   /-- 신탁이 끝나 권리가 위탁자에게 돌아왔다(2011다101148). -/
-  | reverted : w.trustTerminated → HasRight w
-  /-- 음반을 최초로 전체적으로 기획하고 책임지고 제작한 사람은 음반제작자의 저작인접권을 가진다.
-  배타권은 복제·배포·대여·전송이고 방송·공연에는 보상금 청구권만 있다(현행 제78조~제83조의2). 문제 된 이용이
-  내려받기나 복제·배포인 때에만 쓴다(전송은 시행일 조건이 필요해 넣지 않았다). -/
-  | phonogramProducer : w.claimantProducedRecording → (w.downloadedRecording ∨ w.copiedAndDistributed) → HasRight w
+  | reverted {a} : w.trustTerminated → HasRight w a
+  /-- 음반을 최초로 전체적으로 기획하고 책임지고 제작한 사람은 음반제작자의 저작인접권을 가진다. 복제·배포권은
+  구법 제67조(1987. 7. 1.), 현행 제78조·제79조. 공연권은 없다. 전송권(2005. 1. 17.)은 시행일 조건이 필요해 넣지 않았다. -/
+  | phonogramProducer {a} : w.claimantProducedRecording → (a = .reproduction ∨ a = .distribution) → HasRight w a
 
 inductive NoRight (w : World) : Prop
   /-- 저작자는 창작한 자(제2조 제2호), 업무상저작물은 법인 등의 업무에 종사하는 자가 작성해야 한다
   (구법 제9조, 현행 제2조 제31호·제9조). 양도받았다는 사정은 별도의 예외다. -/
   | outsiderMade : w.makerNotEmployee → w.makerGaveConcreteForm → NoRight w
 
-/-! ## 이용행위 -/
+/-! ## 이용행위: 어떤 사실이 어떤 행위인가 -/
 
-inductive Uses (w : World) : Prop
-  /-- 복제·배포(제2조, 제16조·제20조). -/
-  | copyDistribute : w.copiedAndDistributed → Uses w
+inductive Uses (w : World) : Act → Prop
+  /-- 복제·배포(제2조, 제16조·제20조). 인정사실 하나가 두 행위를 말한다. -/
+  | copied : w.copiedAndDistributed → Uses w .reproduction
+  | distributed : w.copiedAndDistributed → Uses w .distribution
   /-- [법리] 누구나 요금을 내면 이용하는 노래방에서 기기의 음악을 재생해 이용하게 한 것은 공연이다
   (2001도4100, 95도1288). -/
-  | karaoke : w.karaokeRoomPlayed → Uses w
+  | karaoke : w.karaokeRoomPlayed → Uses w .performance
   /-- [법리] 구법의 방송에는 인터넷방송과 같은 전송도 포함된다(2002다66946). -/
-  | internetBroadcast : w.sentByInternetBroadcast → Uses w
+  | internetBroadcast : w.sentByInternetBroadcast → Uses w .broadcast
   /-- 국내 배포 목적의 침해물 수입은 침해로 본다(구법 제92조 제1항 제1호, 현행 제124조 제1항 제1호). -/
-  | importToDistribute : w.importedToDistribute → Uses w
+  | importToDistribute : w.importedToDistribute → Uses w .importation
   /-- 인터넷 게시(전송). -/
-  | posted : w.postedOnline → Uses w
+  | posted : w.postedOnline → Uses w .interactiveTransmission
   /-- 핵심 표현을 그대로 옮겨 싣는 것은 복제다(제2조, 제16조). -/
-  | verbatim : w.copiedCoreVerbatim → Uses w
+  | verbatim : w.copiedCoreVerbatim → Uses w .reproduction
   /-- 원프로그램의 지시·명령을 이용해 새 프로그램을 만드는 것은 개작이다(구 컴퓨터프로그램 보호법 제2조).
   소스코드를 다른 언어로 옮겨 작성한 것이 여기에 든다. -/
-  | translatedSource : w.translatedFromSource → Uses w
+  | translatedSource : w.translatedFromSource → Uses w .derivativeWork
   /-- 업무용 컴퓨터에 복제해 쓰는 것(복제, 구 컴퓨터프로그램 보호법 제2조). -/
-  | programCopy : w.copiedProgramToWorkComputer → Uses w
+  | programCopy : w.copiedProgramToWorkComputer → Uses w .reproduction
   /-- 번역(2차적저작물 작성, 제5조·제22조). -/
-  | translation : w.translatedWithoutLicense → Uses w
+  | translation : w.translatedWithoutLicense → Uses w .derivativeWork
   /-- 손님에게 영상물을 틀어 주는 것은 공연(상영·재생)이다(제2조 제3호). -/
-  | shopScreening : w.playedToCustomersInShop → Uses w
+  | shopScreening : w.playedToCustomersInShop → Uses w .performance
   /-- 제품 제조에 저작물을 담는 것은 복제다(제2조, 제16조). -/
-  | mediaProducts : w.madeIntoMediaProducts → Uses w
+  | mediaProducts : w.madeIntoMediaProducts → Uses w .reproduction
   /-- 램에 일시적으로 고정하는 것도 복제다(제2조 제22호). -/
-  | temporaryRam : w.ramCopyMadeByRunning → Uses w
+  | temporaryRam : w.ramCopyMadeByRunning → Uses w .reproduction
   /-- 도안·도면의 저작물을 입체 조형물로 다시 제작하는 것은 복제다(제2조 제22호, 2016도15974). -/
-  | sculpture : w.madeSculptureFromDrawing → Uses w
-  | downloaded : w.downloadedRecording → Uses w
-  | downloadedProgram : w.usersDownloadedProgram → Uses w
-  | storeMusic : w.playedMusicInStore → Uses w
+  | sculpture : w.madeSculptureFromDrawing → Uses w .reproduction
+  | downloaded : w.downloadedRecording → Uses w .reproduction
+  | downloadedProgram : w.usersDownloadedProgram → Uses w .reproduction
+  | storeMusic : w.playedMusicInStore → Uses w .performance
 
 /-! ## 허락 -/
 
-inductive Unpermitted (w : World) : Prop
+inductive Unpermitted (w : World) : Act → Prop
   /-- 권리자의 허락이 없다(제46조, 구법 제42조). -/
-  | noLicense : ¬ w.holderLicense → Unpermitted w
+  | noLicense {a} : ¬ w.holderLicense → Unpermitted w a
   /-- [법리] 음반제작자에 대한 이용허락은 원반 제작과 보통 음반의 복제·판매에 한정되어, 편집음반을 만드는 자는
   저작권자의 허락도 받아야 한다. 특별한 사정이 인정되면 다르다(2001다60682, 2004다10756). -/
-  | producerOnly : w.producerLicenseOnly → ¬ w.holderLicense → Unpermitted w
+  | producerOnly {a} : w.producerLicenseOnly → ¬ w.holderLicense → (a = .reproduction ∨ a = .distribution) →
+      Unpermitted w a
   /-- 같은 법리에서 특별한 사정이 다투어진 경우: 그 사정이 인정되지 않는다는 판단까지 요구한다(2004다10756). -/
-  | producerOnlyNoSpecial : w.producerLicenseOnly → ¬ w.specialGrantRecognized → ¬ w.holderLicense → Unpermitted w
+  | producerOnlyNoSpecial {a} : w.producerLicenseOnly → ¬ w.specialGrantRecognized → ¬ w.holderLicense →
+      (a = .reproduction ∨ a = .distribution) → Unpermitted w a
   /-- [법리] 기기 제작업자에 대한 허락의 효력은 노래방 영업자의 공중 재생에 미치지 않는다(2001도4100).
   그래서 영업자 자신의 허락이 없으면, 기기가 허락받아 만든 것인지와 무관하게 무권한이다. -/
-  | karaokeOperator : w.karaokeRoomPlayed → ¬ w.holderLicense → Unpermitted w
+  | karaokeOperator : w.karaokeRoomPlayed → ¬ w.holderLicense → Unpermitted w .performance
   /-- [법리] 수탁자의 이용허락은 채권이어서, 승계 약정 등 특별한 사정이 없으면 신탁 종료 뒤의 이용에 대해
   위탁자에게 대항할 수 없다(2011다101148). -/
-  | trusteeLicenseEnded : w.licenseOnlyFromTrustee → w.trustTerminated → ¬ w.trusteeLicenseSucceeded →
-      Unpermitted w
+  | trusteeLicenseEnded {a} : w.licenseOnlyFromTrustee → w.trustTerminated → ¬ w.trusteeLicenseSucceeded →
+      Unpermitted w a
   /-- [법리] 보호조치를 통한 인증을 전제로 한 공연 허락은 무력화 장치를 쓴 재생에는 미치지 않는다(2015도3352).
-  허락의 조건은 허락받은 이용에만 걸리므로(구 저작권법 제46조 제2항) 곡을 재생한 공연이 있을 때만 쓴다. -/
-  | circumvented : (w.karaokeRoomPlayed ∨ w.playedMusicInStore) → w.licensePremisedOnProtection →
-      w.usedCircumventionDevice → Unpermitted w
+  허락의 조건은 허락받은 이용에만 걸리므로(구 저작권법 제46조 제2항) 공연에만 쓴다. -/
+  | circumvented : w.licensePremisedOnProtection → w.usedCircumventionDevice → Unpermitted w .performance
   /-- 허락받은 범위(최대 동시사용자 수)를 넘는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916).
-  문제 된 이용이 그 일시적 복제일 때에만 쓴다. -/
-  | beyondCount : w.ramCopyMadeByRunning → w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess → Unpermitted w
+  -/
+  | beyondCount : w.ramCopyMadeByRunning → w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess →
+      Unpermitted w .reproduction
 
 /-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
 
@@ -559,17 +593,17 @@ inductive NotSimilar (w : World) : Prop
 
 /-! ## 이용행위가 아닌 것 -/
 
-inductive NoUse (w : World) : Prop
+inductive NoUse (w : World) : Act → Prop
   /-- [법리] 심층링크·직접링크는 웹 위치 정보나 경로를 나타낸 것에 불과해 복제·전송이 아니다
   (2008다77405, 2009다4343). -/
-  | link : w.providedLinkOnly → NoUse w
+  | link : w.providedLinkOnly → NoUse w .link
   /-- 성명표시·출처명시의무의 전제인 '이용'은 복제·전송 등이다(구법 제12조 제2항, 제34조 제1항의 해석).
   링크로도 보여 줄 수 있어 서버에 저장했다고 단정할 수 없으면 직접 이용으로 인정되지 않는다(2009다4343). -/
-  | notShownStored : w.storedThumbAndAddressOnly → ¬ w.serverStorageProven → NoUse w
+  | notShownStored : w.storedThumbAndAddressOnly → ¬ w.serverStorageProven → NoUse w .link
   /-- [법리] 링크는 복제·전송이 아니므로(2008다77405), 링크 대상 사이트 운영자에게 별도의 이용행위는 없다. -/
-  | linkTarget : w.onlyTargetOfUserLinks → NoUse w
+  | linkTarget : w.onlyTargetOfUserLinks → NoUse w .link
   /-- 회원이 올린 게시물에 대해 공간을 제공한 사업자는 직접 이용자가 아니다. -/
-  | hostOnly : w.onlyHostedMemberPosts → NoUse w
+  | hostOnly : w.onlyHostedMemberPosts → NoUse w .hosting
 
 /-! ## 온라인서비스제공자의 삭제·차단의무 -/
 
@@ -721,31 +755,30 @@ inductive ConsentNotRevocable (w : World) : Prop
 
 /-! ## 결론 -/
 
-/-- 침해의 본문 요건: 보호 대상, 권리, 이용행위, 무권한. -/
-def Infringes (w : World) : Prop := Protected w ∧ HasRight w ∧ Uses w ∧ Unpermitted w
+/-- 행위 `a`에 의한 침해의 본문 요건: 보호 대상, 그 행위에 대한 권리, 그 행위, 무권한. -/
+def Infringes (w : World) (a : Act) : Prop := Protected w ∧ HasRight w a ∧ Uses w a ∧ Unpermitted w a
 
 /-- 형사 사건의 침해행위(범의·고소 요건은 말하지 않는다). `Infringes`와 같다. 약한 목표. -/
-def UnlawfulAct (w : World) : Prop := Infringes w
+def UnlawfulAct (w : World) (a : Act) : Prop := Infringes w a
 
-/-- 침해가 아니라고 볼 적극적 근거. -/
-inductive NotInfringes (w : World) : Prop
-  | noWork : Unprotected w → NotInfringes w
-  | noRight : NoRight w → NotInfringes w
-  | noReproduction : NoReproduction w → NotInfringes w
-  | notSimilar : NotSimilar w → NotInfringes w
-  | noUse : NoUse w → NotInfringes w
+/-- 행위 `a`가 침해가 아니라고 볼 적극적 근거. 대상·권리에 관한 근거는 행위를 가리지 않는다. -/
+inductive NotInfringes (w : World) : Act → Prop
+  | noWork {a} : Unprotected w → NotInfringes w a
+  | noRight {a} : NoRight w → NotInfringes w a
+  | noReproduction : NoReproduction w → NotInfringes w .reproduction
+  | notSimilar {a} : NotSimilar w → NotInfringes w a
+  | noUse {a} : NoUse w a → NotInfringes w a
   /-- 직접 이용도 없고 방조의 전제인 삭제·차단의무도 없다. -/
-  | noUseNoDuty : NoUse w → NoTakedownDuty w → NotInfringes w
+  | noUseNoDuty {a} : NoUse w a → NoTakedownDuty w → NotInfringes w a
   /-- [법리] 공동저작자가 합의 없이 공동저작물을 이용해도 행사방법 위반일 뿐 저작재산권 침해가 아니다
   (2012도16066, 구 저작권법 제48조 제1항). -/
-  | jointAuthor : JointAuthors w → NotInfringes w
+  | jointAuthor {a} : JointAuthors w → NotInfringes w a
   /-- 외국인 실연자의 국적국에서 보호기간이 만료되면 국내 보호를 인정하지 않는다(저작권법 제64조 제2항,
   법률 제11110호 부칙 제1조 단서에 따라 2013. 8. 1. 시행). -/
-  | expiredAbroad (d : Date) : w.protectionExpiredInPerformerCountry → w.actDate = some d → 20130801 ≤ d →
-      NotInfringes w
+  | expiredAbroad {a} (d : Date) : w.protectionExpiredInPerformerCountry → w.actDate = some d → 20130801 ≤ d →
+      NotInfringes w a
 
-/-- 복제권 침해가 아니다. 복제에 관한 법리만 둔다. 같은 저작물의 공연·전송 같은 다른 이용은 말하지 않으므로
-`NotInfringes`(이용 전부가 침해 아님)에 넣지 않는다. -/
+/-- 복제권 침해가 아니다. 복제에 관한 법리만 둔다. 같은 저작물의 공연·전송 같은 다른 이용은 말하지 않는다. -/
 inductive ReproductionRightNotInfringed (w : World) : Prop
   /-- [법리] 허락받아 복제한 사람이 사용 방법·조건을 어긴 것은 채무불이행일 뿐 복제권 침해가 아니다(2015다1017, 제46조 제2항). -/
   | termsBreachOnly : w.copyMadeWithHolderPermission → w.usedBeyondUseTerms → ReproductionRightNotInfringed w
@@ -762,9 +795,9 @@ inductive CompilationRightNotInfringed (w : World) : Prop
   | notTransferred : w.claimsCompilationRight → ¬ w.compilationRightTransferred → CompilationRightNotInfringed w
 
 /-- 권리를 침해자에게 주장할 수 있다. -/
-inductive CanAssert (w : World) : Prop
+inductive CanAssert (w : World) (a : Act) : Prop
   /-- [법리] 저작재산권 침해자는 양도등록 흠결을 주장할 정당한 이익이 있는 제3자가 아니다
   (구법 제52조, 2002도4849·2004다10756). -/
-  | againstInfringer : Infringes w → CanAssert w
+  | againstInfringer : Infringes w a → CanAssert w a
 
 end VJK.Copyright.Ledger

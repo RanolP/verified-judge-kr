@@ -8,18 +8,26 @@
  "base": "World.base",
  "goals": {
   "infringe": [
-   "Infringes w",
-   "UnlawfulAct w",
-   "Infringes w ∧ CanAssert w",
-   "Infringes w ∧ TemporaryCopyExemptionInapplicable w",
-   "Infringes w ∧ NotExhausted w",
-   "UnlawfulAct w ∧ NotExhausted w",
-   "Infringes w ∧ RecordExemptionInapplicable w"
+   "(Infringes w .reproduction ∧ CanAssert w .reproduction) ∧ (Infringes w .distribution ∧ CanAssert w .distribution)",
+   "Infringes w .broadcast",
+   "Infringes w .derivativeWork",
+   "Infringes w .performance ∧ RecordExemptionInapplicable w",
+   "Infringes w .reproduction",
+   "Infringes w .reproduction ∧ Infringes w .distribution",
+   "Infringes w .reproduction ∧ TemporaryCopyExemptionInapplicable w",
+   "UnlawfulAct w .performance",
+   "UnlawfulAct w .reproduction"
   ],
   "noInfringe": [
-   "NotInfringes w",
+   "CompilationRightNotInfringed w",
+   "NotInfringes w .hosting",
+   "NotInfringes w .interactiveTransmission",
+   "NotInfringes w .link",
+   "NotInfringes w .reproduction",
+   "NotInfringes w .reproduction ∧ NotInfringes w .derivativeWork",
+   "NotInfringes w .reproduction ∧ NotInfringes w .distribution",
    "ReproductionRightNotInfringed w",
-   "CompilationRightNotInfringed w"
+   "∀ a, NotInfringes w a"
   ],
   "complaintValid": [],
   "licenseEffective": [],
@@ -86,8 +94,7 @@
    "SimilarByPhotographing w",
    "NotJointWork w",
    "NotSolePrincipal w",
-   "FalseAttributionPublication w",
-   "UnlawfulAct w ∧ NotExhausted w"
+   "FalseAttributionPublication w"
   ],
   "jointDefenseFails": [
    "NotJointWork w"
@@ -111,7 +118,8 @@
   "undetermined": []
  },
  "weak_goals": [
-  "UnlawfulAct w",
+  "UnlawfulAct w .performance",
+  "UnlawfulAct w .reproduction",
   "Protected w",
   "IsReproduction w",
   "NotDistribution w",
@@ -125,8 +133,7 @@
   "SimilarByPhotographing w",
   "NotJointWork w",
   "NotSolePrincipal w",
-  "FalseAttributionPublication w",
-  "UnlawfulAct w ∧ NotExhausted w"
+  "FalseAttributionPublication w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
