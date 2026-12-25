@@ -530,3 +530,21 @@ lake env lean "$D/R5_cit28.lean"
 - 82누33-2의 `JointBusinessTaxedByShare`는 지분 안분(일부 위법) 술어이고, 그 쟁점의 결론은 기납부세액 안분이라 반대가 아니다(마).
 - 합친 전제 4개 판결은 모순이라 버렸다.
 
+## copyright
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 81 | 79 | 240 | 132 | 1903 | 0 |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 98/98. 부정 목표 개선판(2차)도 돌렸다.
+- 1차에서 시간·재귀 한도 오류: 16건. 합친 전제: 명령 612개, 오류 1개, 모순이라 버린 판결 0개.
+- 시험하지 못한 갈래(2): `LicenseRetained.buildingDesign`, `NotInfringes.expiredAbroad` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 108개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+**사건 전제로는 반대 증명이 시도한 방법으로는 안 나왔다.**
+
+- 침해 사건의 `NonProfitExemptionInapplicable`·`RecordExemptionInapplicable`·`Reliance`·`AttributionBreach`는 침해와 양립한다(마).
+- 합친 전제의 `NotInfringes`(2010다66637-2, 2016다271608-1), `AidingOffense`(2005도872-2), `AidingByLink`(2017도19025-1)는 다른 저작물·다른 행위자(정범/서비스 제공자)의 사실이 섞인 것이다(마).
+- 처음 시간 초과한 16개 명령은 `maxHeartbeats 400000`으로 다시 돌려 적중 0, 1개는 여전히 오류(미확인)다.
+- `Infringes`와 `NotInfringes`는 배타 조건이 없다(S5).
+
