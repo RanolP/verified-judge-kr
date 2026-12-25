@@ -98,15 +98,16 @@
    "old_expect": "notTransfer",
    "old_note": "종중총회 결의 등 적법절차 없이 이사장이 한 임야 양도는 무효이므로, 대표자가 대금을 수령·사용하고 매수인 명의 이전등기 말소청구를 하지 않더라도 자산의 양도나 양도소득이 있다고 할 수 없다고 하여 처분이 위법하다는 원심을 지지했다(92누8361 인용). 대금이 종중에 보유되었는지는 확정되지 않았다(대표자가 수령·사용).",
    "court_conclusion": "notTransfer",
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "s13",
      "quote": "무효인 이 사건 임야의 양도행위",
-     "prop": "w.void = true"
+     "prop": "w.void = true",
+     "note": "원심의 판단(무효)을 이 법원이 s13에서 수긍(s12도 \"원심이 확정한 바와 같이 … 무효\"). 법적 평가라 인정사실에서 옮김"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "void_contract"
    ],
@@ -117,7 +118,7 @@
    },
    "status": "proved",
    "goal": "¬ TransferPre2011 w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, ha.a1]",
    "same_case_doctrine": [
     "void_contract"
    ]
