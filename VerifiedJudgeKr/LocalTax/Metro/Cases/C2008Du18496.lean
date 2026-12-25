@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: branch_staff
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것) 제138조 제1항 제3호" -/
   f1 : w.lawBefore = some 7843
@@ -45,17 +45,17 @@ structure Findings (w : World) : Prop where
   f8 : w.branchRegistered = some true
   /-- [s10] 원문: "서울 강북구 (주소 3 생략) 등 토지 및 그 지상의 각 건물(이하 위 각 토지와 건물을 합하여 ‘이 사건 부동산’이라 한다)을 매수하여" -/
   f9 : w.propPlace = some .seoul
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f10 : w.branchIsMovedHq = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고가 이 사건 부동산 중 숙박시설 부분에 관하여 각종 물적 설비를 갖추고 에이치티씨의 직원들을 지휘·감독함으로써 그 인적 설비까지 갖추어 호텔업 등의 사업을 계속적으로 행하였다고 봄이 상당하다" -/
   a1 : w.branchSubstance
-  /-- [s11] 원문: "원고가 그곳에 분사무소를 실질적으로 새롭게 설치하였다고 보아" -/
-  a2 : w.branchIsMovedHq = some false
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
   simp only [TriggerMet, hf.f6]
-  exact ⟨⟨.seoul, hf.f7, trivial⟩, ⟨ha.a1, Or.inl hf.f8⟩, by simp [ha.a2]⟩
+  exact ⟨⟨.seoul, hf.f7, trivial⟩, ⟨ha.a1, Or.inl hf.f8⟩, by simp [hf.f10]⟩
 
 #assert_no_extra_axioms holding
 
@@ -68,11 +68,10 @@ def model : World :=
     eventPlace := some .seoul
     branchRegistered := some true
     propPlace := some .seoul
-    branchSubstance := True
-    branchIsMovedHq := some false }
+    branchSubstance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
