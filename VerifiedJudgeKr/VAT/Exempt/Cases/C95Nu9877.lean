@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 빠진 사실: 원고가 과세 재화·용역을 함께 공급하는 겸영 사업자인지. 규칙은 '과세사업에 부수되지 아니함'을 겸영하지 않는 것으로만 담는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 1989.5.1.부터 남광엔지니어링이란 상호로" -/
   f1 : w.supplierForm = some .individual
@@ -33,11 +33,14 @@ structure Findings (w : World) : Prop where
   f2 : w.orderedDirectly = true
   /-- [s8] 원문: "기계설계용역을 제공한" -/
   f3 : w.activity = .engineeringDesign
+  /-- [s8] 원문: "원고가 1989.5.1.부터 남광엔지니어링이란 상호로" -/
+  f4 : ∃ d, w.serviceStartDate = some d ∧ d < 19990101
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.suppliesMain = false → Exempt w := by
   intro h
-  have ht : IndividualTechService w := ⟨hf.f1, hf.f2, h, Or.inl hf.f3⟩
+  have hs : StartedBefore1999 w := Or.inr (Or.inl hf.f4)
+  have ht : IndividualTechService w := ⟨hf.f1, hf.f2, h, Or.inl hf.f3, hs⟩
   simp [Exempt, MainExempt, ht]
 
 #assert_no_extra_axioms partial_holding
@@ -47,10 +50,11 @@ def model : World :=
   { World.base with
     supplierForm := some .individual
     orderedDirectly := true
-    activity := .engineeringDesign }
+    activity := .engineeringDesign
+    serviceStartDate := some 19890501 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
