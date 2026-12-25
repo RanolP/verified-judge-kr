@@ -48,3 +48,6 @@
 | ntc9 | 83누22-1 | 표시 | s10-s12, a15 | `OmissionNotVoid`·`VoidableOnly` | 판단 전제 없음. 그러나 `.basis` 갈래의 근거가 이 판결 하나(규칙 = 결론: 산출근거 누락은 무효 아님). 작성일자 누락은 목표에 없음 |
 | nts81 | 2023두41659-1 | 표시 | s14, s24, s27, s28, b12 | `NoticeDefect`·`NoticeExcuse .limitation = False`(`limitation_not_notice`는 출처가 이 판결뿐) | 판단 전제 없음. 다툼(제척기간 3개월이 통지 예외인가)의 답이 규칙. `noticeRaised = [.limitation]`은 다른 주장 사유가 없다는 닫힌 목록. 특별한 사정(s24)은 주장되지 않아 목표에 없음 |
 | pit127 | 84누267-3 | 맞음 | s12-s14, a27 | `ClassBWage` | 판단 전제 없음. 본사 직접 지급(s12)은 수긍된 사실. 목표는 을종 해당까지(원천징수처분 위법은 아님), 1976년분만 |
+| pit101 | 2008두1849-1 | 표시 | s13, s15, s22, a19, a150 | `Denied`·`Market.supplementary` | a1 `marketHardToFind`(시가 산정 곤란)가 핵심 다툼(감정가·거래가 배척의 결론). 거래 후 탈루 소득 반영(s17-s19) 항변은 목표에 따로 없고 f7 값에 녹아 있음 |
+| pit94 | 2007두4490-1 | 표시 | s10, m1, b13 | `Taxable`·`ShareItem`(`enumeration`) | a1 ¬`sameAsShare`(신주인수권은 주식과 동일하지 않음)가 유일한 다툼 |
+| pit96 | 92누15352-2 | 표시 | s8, s12 | `CeilingExceeded`(`ceiling`: 선행 판결 83누106 등이 근거) | 판단 전제 없음. 그러나 f1 `standardGain ≤ transferPrice`(s12 "범위 내에서 계산한 처분")가 곧 목표라 증명 내용이 사실 하나. 처분 내용을 적은 것이라 틀림은 아님(6d027aed에서 필드 뜻을 '과세한 차익'으로 바꿈) |
