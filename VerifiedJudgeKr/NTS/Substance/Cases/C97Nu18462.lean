@@ -22,35 +22,27 @@ namespace I1
 법원의 결론: 과세처분(또는 과세관청의 처리)이 적법하다
 [s10] 원문: "원심이 그 판시 사실에 터잡아"
 
-이 판결이 스스로 세운 법리로 증명함: bond_issuer
+**미증명** (no_facts): BondIssuerLentToRelated가 요구하는 `lentToRelated`(특수관계인에게 대여)를 뒷받침하는 법원의 인정 문장이 없다. s8에서 '특수관계에 있는 영풍산업'과 '모기업'은 원고 주장을 옮긴 부분에만 있다. 원심 인정의 '관계회사 대여금'은 회계처리 사실이지 특수관계 인정이 아니다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원리금 지급을 전적으로 책임지기로 약정한" -/
   f1 : .holder ∈ w.issuedBonds
-  /-- [s8] 원문: "이를 영풍산업에게 대여하면서 대여기간을 1996. 4. 12.까지, 이율은 사채 이율과 동일한 연 11%로 정하고, 사채발행과 관련한 수수료 등 제반비용을 영풍산업이 부담하도록 하였으며, 원고는 이를 관계회사 대여금으로" -/
-  f2 : .holder ∈ w.lentToRelated
   /-- [s8] 원문: "1993. 4. 13." -/
   f3 : w.date = some 19930413
   /-- [s8] 원문: "지급이자를 손금불산입하고, 인정이자 상당액을 익금산입한 피고의 조치" -/
   f4 : w.taxed = some .holder
 
-theorem holding (w : World) (hf : Findings w) : BondIssuerLentToRelated w := by
-  exact ⟨hf.f1, hf.f2, hf.f4⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     issuedBonds := [.holder],
-    lentToRelated := [.holder],
     date := some 19930413,
     taxed := some .holder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
