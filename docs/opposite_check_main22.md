@@ -472,3 +472,41 @@ theorem opp_92Nu15352 (w : World) (h1 : Cases.C92Nu15352.I1.Findings w)
 못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Amount1`, `Amount3`, `AmountGap`, `Art19`, `HighOnMarket`, `HighOnPrice`, `RatioGap`, `StakeOk`
 
 걸린 목표 없음. `Taxable`은 `Excepted`를 빼지 않는다(읽기만).
+
+### gift44
+
+규칙 정의·생성자 27개 중 증명에 쓰여 시험 대상이 된 것 13개, 못 한 것 14개. 쟁점 14개(법원 결론 없음 2) 중 반대 목표를 시도한 쟁점 12개, 시도한 목표 29개, 걸린 목표 2개, 대조군 11/11.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `BelowAmount`, `ConsiderationShown`, `DisposalExempt`, `Excluded44`, `ExplainedOut`, `FullyProven`, `FundOut`, `IncomeTaxExceeds`, `Law1999On`, `NewAct`, `SafeHarbor`, `decreeHas`, `lawHas`, `lawLacks`
+
+**2쟁점에서 `Presumed44 w`가 나오지만 (라).** 법원은 양도 자체가 없다고(`NoTransfer`) 했고, `Presumed44`는 주석상 예외를 넣지 않은 본문 요건이다. `rules.json`의 lawful 목표가 본문 요건뿐이라 목표가 약하다. `Presumed44`를 결론으로 삼은 증명 1건. 87누95·88누10916 판결 원문과 구 상속세법(legalize-kr에 없음)은 확인하지 않았다.
+
+#### 재현: gift44 (라)
+
+`gift44.lean`:
+
+```lean
+import VerifiedJudgeKr.Gift.Presumption.Cases.C87Nu95
+import VerifiedJudgeKr.Gift.Presumption.Cases.C88Nu10916
+open VJK.Gift.Presumption
+
+/- 두 사건 모두 법원: 증여추정 처분이 위법(unlawful). 대장은 NoTransfer w 를 증명했다. 본문 요건 Presumed44 w 도 나온다. -/
+theorem opp_87Nu95 (w : World) (hf : Cases.C87Nu95.I1.Findings w)
+    (ha : Cases.C87Nu95.I1.Assessments w) : NoTransfer w ∧ Presumed44 w :=
+  ⟨Cases.C87Nu95.I1.holding w hf ha, Or.inl ⟨hf.f4, by simp [hf.f2, SpouseOrLineal]⟩⟩
+
+theorem opp_88Nu10916 (w : World) (hf : Cases.C88Nu10916.I1.Findings w) :
+    NoTransfer w ∧ Presumed44 w :=
+  ⟨Cases.C88Nu10916.I1.holding w hf, Or.inl ⟨hf.f6, by simp [hf.f5, SpouseOrLineal]⟩⟩
+
+#print axioms opp_87Nu95
+#print axioms opp_88Nu10916
+```
+
+명령 `lake env lean gift44.lean` 의 출력 원문:
+
+```
+'opp_87Nu95' does not depend on any axioms
+'opp_88Nu10916' depends on axioms: [propext]
+```
+
