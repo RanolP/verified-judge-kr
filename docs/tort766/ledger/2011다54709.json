@@ -189,19 +189,34 @@
      "quote": "이 사건 소는 원고가 위 불법구금상태로부터 벗어난 1980. 11. 26.부터 5년이 훨씬 더 경과한",
      "prop": "w.tortOn 19801126",
      "note": "원심의 기산점 판단. 대법원이 s23에서 '소멸시효가 원고가 불법구금상태로부터 벗어난 때로부터 기산되고 … 판단한 것은 정당하다'고 수긍했다."
+    },
+    {
+     "name": "a2",
+     "src": "s23",
+     "quote": "원고 주장의 여러 사유가 피고가 소멸시효의 이익을 포기한 것으로 볼 수 없으며",
+     "prop": "¬ w.waived",
+     "note": "수긍한 원심의 판단이다."
+    },
+    {
+     "name": "a3",
+     "src": "s23",
+     "quote": "피고의 소멸시효 완성으로 인한 채권 소멸의 주장이 신의성실의 원칙에 반하여 권리남용에 해당한다고 할 수 없다고 판단한 것은 정당하다",
+     "prop": "¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d ∧ ¬ w.trustGivenOn d",
+     "note": "권리남용을 유형을 가리지 않고 배척한 원심을 수긍했다."
     }
    ],
-   "goal": "Lapsed w",
+   "goal": "Lapsed w ∧ ¬ w.waived ∧ NoBarGround w",
    "doctrines_used": [
     "state_5y",
     "state_short"
    ],
    "status": "proved",
-   "proof": "refine lapsed_of_long w (long_lapsed_intro w 19801126 20090605 hf.f1 ha.a1 hf.f3 ?_)\nrw [longYears_of_public_debtor w (by simp [hf.f2])]\ndecide",
+   "proof": "refine ⟨?_, ha.a2, ha.a3⟩\nrefine lapsed_of_long w (long_lapsed_intro w 19801126 20090605 hf.f1 ha.a1 hf.f3 ?_)\nrw [longYears_of_public_debtor w (by simp [hf.f2])]\ndecide",
    "model": "debtor := .state\nclaimDate := some 20090605\ntortOn := fun d => d = 19801126",
    "same_case_doctrine": [
     "state_short"
-   ]
+   ],
+   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다."
   }
  ]
 }

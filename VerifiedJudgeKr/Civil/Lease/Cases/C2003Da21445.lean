@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "주택임대차로서의 우선변제권을 취득한 것처럼 외관을 만들었을 뿐 실제 주택을 주거용으로 사용·수익할 목적을 갖지 아니한 계약" -/
+  /-- [s13] 원문: "위 임대차계약서를 작성하고 또 소외 1 운영의 회사가 부도나기 직전에 이를 알고 위 임대차계약서에 확정일자를 받아두었을 뿐이라고 봄이 상당한바, 이와 같이 주택임대차로서의 우선변제권을 취득한 것처럼 외관을 만들었을 뿐 실제 주택을 주거용으로 사용·수익할 목적을 갖지 아니한 계약" -/
   a1 : w.sham
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriDefeated w := by

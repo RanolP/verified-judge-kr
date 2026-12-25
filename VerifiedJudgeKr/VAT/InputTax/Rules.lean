@@ -91,10 +91,14 @@ def NoInvoice (w : World) : Prop := w.invoiceReceived = some false
 주장하는 자가 증명해야 하므로(2002두2277), 전제는 '그 사정이 인정되지 않는다'이다. -/
 def FalseSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ ¬ w.noFaultRecognized
 
-/-- 구법 제17조 제2항 제1호의2 본문: 공급가액·공급받는 자의 등록번호가 사실과 다름. 단서(착오 기재 등)는
-`Excused`로 따로 둔다. 단서가 다툼인 쟁점에서는 이 본문만으로 증명하지 않는다. -/
+/-- 구 시행령 제60조 제2항 제2호: 착오 기재이고 거래사실이 확인됨. -/
+def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed ∧ w.issuedAfterPeriod ≠ some true
+
+/-- 구법 제17조 제2항 제1호의2: 공급가액·공급받는 자의 등록번호가 사실과 다름. 같은 호 단서의 위임(구 시행령
+제60조 제2항)에 따른 착오 기재 예외(`MistakeExcused`)는 사유에서 뺀다. 착오가 아니거나 거래사실이 확인되지 않는다는
+전제가 없으면 이 사유는 서지 않는다. -/
 def FalseItem (w : World) : Prop :=
-  Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs
+  (Item.amount ∈ w.differs ∨ Item.registrationNo ∈ w.differs) ∧ ¬ MistakeExcused w
 
 /-- 거래징수된 부가가치세가 없으면 매입세액이 없다(구법 제17조 제1항). -/
 def NoVat (w : World) : Prop := w.vatCharged = some false
@@ -144,17 +148,20 @@ def Barred (w : World) : Prop :=
 
 /-! ## 단서(불공제의 예외) -/
 
-/-- 구 시행령 제60조 제2항 제2호: 착오 기재이고 거래사실이 확인됨. -/
-def MistakeExcused (w : World) : Prop := w.byMistake = some true ∧ w.confirmed
+/-! 법 제17조 제2항 단서의 위임(구 시행령 제60조 제2항)에 따른 세 예외는 과세기간이 지난 뒤에 작성·교부한
+세금계산서에는 적용되지 않는다. [법리] 2002두5771: 제2호도 실제 작성이 거래시기와 같은 과세기간일 때에 한한다.
+제3호는 문언이 그 과세기간 안의 교부를 요구한다. 과세기간 뒤의 교부특례(`IssueSpecialExcused`)는 따로 둔다
+(특례로 과세기간 뒤에 교부한 세금계산서의 다른 기재 착오는 이 조건 때문에 담지 못한다). -/
 
 /-- 구 시행령 제60조 제2항 제3호: 공급시기 뒤에 교부받았으나 그 공급시기의 과세기간 안(2000. 1. 1.부터).
 [법리] 2006두9900: 세금계산서의 기재사항으로 거래사실이 확인되어야 한다. -/
 def LateIssueExcused (w : World) : Prop :=
-  (∃ y, w.supplyYear = some y ∧ 2000 ≤ y) ∧ (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed
+  (∃ y, w.supplyYear = some y ∧ 2000 ≤ y) ∧ (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed ∧
+    w.issuedAfterPeriod ≠ some true
 
 /-- [법리] 작성일자가 공급시기와 달라도 실제 작성이 같은 과세기간이고 거래사실이 확인되면 공제한다(2002두5771). -/
 def SamePeriodConfirmed (w : World) : Prop :=
-  (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed
+  (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed ∧ w.issuedAfterPeriod ≠ some true
 
 /-- [법리] 2007두20744: 토지 소유자가 아닌 사업자의 지출은 토지 관련 매입세액이 아니다. `LandCost`의 예외로 따로 둔다. -/
 def NonOwnerLand (w : World) : Prop := w.spenderOwnsLand = some false ∧ w.landWork ≠ []
@@ -163,6 +170,13 @@ def NonOwnerLand (w : World) : Prop := w.spenderOwnsLand = some false ∧ w.land
 다음 달 10일까지 거래일자를 발행일자로 교부할 수 있다. [법리] 2008두5520: 과세기간이 지나 교부했어도 같다.
 `WrongPeriod`와 함께 성립하면 법 제16조 제1항 단서에 따라 이 특례가 앞선다. -/
 def IssueSpecialExcused (w : World) : Prop := w.issuedByNext10th = some true ∧ w.confirmed
+
+/-- 구 시행령 제60조 제2항의 단서 예외 가운데 하나가 있다. 작성일자가 다툼인 쟁점에서 단서까지 배척한다.
+대통령령 제23595호(2012. 2. 2. 시행, 그 뒤 최초 공급분부터)는 제3호·제5호에 제54조 제1항 발급분을 넣었다.
+공급 연도만으로 가를 수 있는 2013년 이후 공급분에만 교부특례를 더한다(2012년 공급분은 `ledger_gaps.txt`). -/
+def ProvisoExcused (w : World) : Prop :=
+  MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w ∨
+    ((∃ y, w.supplyYear = some y ∧ 2013 ≤ y) ∧ IssueSpecialExcused w)
 
 /-- [법리] 명의위장 사실을 몰랐고 모른 데 과실이 없다는 특별한 사정이 인정되면 공제한다(2002두2277 등). -/
 def GoodFaithSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ w.noFaultRecognized

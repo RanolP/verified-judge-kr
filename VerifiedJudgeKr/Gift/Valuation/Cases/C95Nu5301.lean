@@ -112,6 +112,8 @@ namespace I6
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s40] 원문: "이 점에 관한 논지 역시 이유 없다"
+
+**미증명** (no_facts): s39의 법리(담보재산 평가 규정은 주식 자체가 담보인 경우에만 적용하고 순자산가액 산정에는 적용하지 않는다)는 규칙(`Misapplied`)에 옮겼다. 그러나 s37은 과세관청이 1주당 가액을 산정하며 법 제9조 제4항·시행령 제5조의2를 적용했다고만 하고, 그 적용이 순자산가액 산정에 관한 것이며 주식 자체에는 담보가 없었다는 사실 문장이 없다(`netAssetPledgeRule`). 그 사실이 있으면 위법 사유가 된다는 것만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -123,15 +125,12 @@ structure Findings (w : World) : Prop where
   /-- [s37] 원문: "피고는 현대엔진 주식의 양도 당시의 가액을 상속세법시행령 제5조 제5항의 평가방법에 따라 평가하면서" -/
   f3 : w.method = .supplementary
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s39] 원문: "당해 법인의 순자산가액을 평가하는 경우에까지 위에서 든 상속세법 제9조 제4항과 상속세법시행령 제5조의2를 적용하는 것은 아니라는 것이 당원의 견해" -/
-  a1 : ¬ w.suppApplied
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.netAssetPledgeRule = true → Misapplied w := by
+  intro h
+  exact ⟨hf.f3, Or.inr ⟨by simp [OldLaw, hf.f1], h⟩⟩
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  exact not_lawful_supp_of_misapplied hf.f3 ha.a1
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -140,8 +139,8 @@ def model : World :=
     baseDate := 19880531
     method := .supplementary }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl⟩, ⟨fun h => h⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

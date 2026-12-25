@@ -50,7 +50,7 @@ theorem holding (w : World) (hf : Findings w) : Denied w := by
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f5, ?_⟩))), ?_⟩
   · rw [hf.f6]
     exact Or.inl (by decide)
-  · simp only [TypeMet, hf.f3]
+  · simp only [TypeMet, hf.f1, hf.f3]
     exact ⟨100, .appraisal 100 (by simp [hf.f8]) (by simp [hf.f9]), by rw [hf.f7]; decide, Or.inl (Or.inl hf.f1)⟩
 
 #assert_no_extra_axioms holding

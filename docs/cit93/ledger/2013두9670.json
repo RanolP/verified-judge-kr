@@ -120,12 +120,6 @@
    "court_conclusion": "unlawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "m1",
-     "quote": "법률 제10423호로 개정되기 전의 것",
-     "prop": "w.lawBefore = some 10423"
-    },
-    {
      "name": "f2",
      "src": "s16",
      "quote": "국내에 등록하지 않고 미국에서만 등록하거나 등록을 위하여 출원한 특허발명",
@@ -133,8 +127,8 @@
     },
     {
      "name": "f3",
-     "src": "s15",
-     "quote": "미국법인인 원고",
+     "src": "s16",
+     "quote": "국내원천소득으로 볼 것인지는 한미조세협약에 따라야 하는데",
      "prop": "w.claimed = some .us"
     },
     {
@@ -154,14 +148,14 @@
    "doctrines_used": [
     "territorial_patent"
    ],
-   "model": "lawBefore := some 10423\npatentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
+   "model": "patentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s17",
     "quote": "이러한 원심의 판단은 정당하고"
    },
    "status": "proved",
    "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3, Has, hf.f1]",
+   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3]",
    "note": "종전 법리(.territorial)로 증명했다. 2021두59908이 이 해석을 변경했으므로 .factualUse에서는 국내 사실상 사용 여부가 남는다.",
    "same_case_doctrine": [
     "territorial_patent"

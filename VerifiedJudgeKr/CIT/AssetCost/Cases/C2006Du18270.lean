@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 선박에 관한 국적취득조건부 나용선계약" -/
+  /-- [s10] 원문: "이 사건 선박에 관한 국적취득조건부 나용선계약은 법인세법상 장기할부조건부 매매와 동일하게 취급하여야 한다" -/
   a1 : w.method = .purchase
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : InterestIncluded w := by

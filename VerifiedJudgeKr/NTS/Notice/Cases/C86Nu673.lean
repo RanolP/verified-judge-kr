@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "위 세액을 원고들의 상속분비율에 따라 구분하여 특정하지 아니한 채" -/
   f3 : .perPerson ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) : Omitted w := by
   exact ⟨.perPerson, .heirs hf.f1 hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding

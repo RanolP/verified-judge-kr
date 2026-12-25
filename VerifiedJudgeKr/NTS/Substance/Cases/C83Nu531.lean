@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : .holder ∈ w.titled
   /-- [s9] 원문: "353,040,000원에 처분한 것" -/
   f2 : .behind ∈ w.disposed
-  /-- [s9] 원문: "353,040,000원에 처분한 것" -/
+  /-- [s9] 원문: "위 삼풍건설주식회사에게 353,040,000원에 처분한 것" -/
   f3 : .behind ∈ w.received
   /-- [s10] 원문: "원고에게 양도소득세 등을 부과한 피고의 과세처분" -/
   f4 : w.taxed = some .holder

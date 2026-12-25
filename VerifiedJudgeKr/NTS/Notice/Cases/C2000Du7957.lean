@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "그 납세고지서에 세율을 기재하지 아니하였으므로" -/
   f2 : .rate ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
+theorem holding (w : World) (hf : Findings w) : Omitted w := by
   exact ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), hf.f2⟩
 
 #assert_no_extra_axioms holding

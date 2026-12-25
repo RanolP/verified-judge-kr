@@ -198,8 +198,8 @@
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "합병 전 3년 안에 다른 합병을 한 사실은 있으나, 법리는 ‘특별한 사정이 없는 한’ 가중평균 순손익가치를 쓸 수 없다는 것이다. 판결문이 특별한 사정이 없다고 말하지 않아 예외의 부재를 전제로 넣을 수 없고, 주식 평가방법 규칙도 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "합병이 있는 경우 최근 3년 순손익액 가중평균액(영 제56조 제1항)을 쓸 수 있는지 가르는 주식 평가방법 규칙이 없다. 원심 2022누11246 a65도 법리를 '특별한 사정이 없는 한'으로만 말하고 특별한 사정의 부재를 따로 판단하지 않았다.",
    "model": "basis := some .merger",
    "same_case_doctrine": []
   }

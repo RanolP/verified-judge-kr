@@ -261,7 +261,7 @@
    "model": "reach := some .few",
    "same_case_doctrine": [],
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "s31은 전파가능성의 인식·용인(주관)을 '단정하기 어렵다'고 한 판단이고, s38의 객관적 전파가능성은 증거 부족과 '높지 않다고 볼 여지'에 그친다. 둘 다 적는 술어가 없어 ¬spreadLikely로 옮기지 않았다."
+   "unproved_reason": "s31은 전파가능성의 인식·용인을 '단정하기 어렵다'고 한 판단이다. 인식·용인은 `intent` 에 들어가지만, 이 판단은 증명의 부재라 `¬ w.intent` 로 옮기지 않았다(rules_notes 3). s38의 객관적 전파가능성도 증거 부족과 '높지 않다고 볼 여지'에 그치고, 증명의 부재를 적는 술어가 없어 `¬ spreadLikely` 로 옮기지 않았다."
   },
   {
    "id": "2020도8336-2",
@@ -287,7 +287,7 @@
    "model": "reach := some .few",
    "same_case_doctrine": [],
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "-1과 같다. s31은 주관 요건에 관한 '단정하기 어렵다'이고 s38은 증거 부족이라 ¬spreadLikely로 옮기지 않았다."
+   "unproved_reason": "s31은 전파가능성의 인식·용인을 '단정하기 어렵다'고 한 판단이다. 인식·용인은 `intent` 에 들어가지만, 이 판단은 증명의 부재라 `¬ w.intent` 로 옮기지 않았다(rules_notes 3). s38의 객관적 전파가능성도 증거 부족과 '높지 않다고 볼 여지'에 그치고, 증명의 부재를 적는 술어가 없어 `¬ spreadLikely` 로 옮기지 않았다."
   }
  ]
 }

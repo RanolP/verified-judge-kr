@@ -20,8 +20,9 @@ namespace I2
 ## 쟁점 96누2200-2 — 이전 시험(사후 검증)
 
 법원의 결론: 처분(귀속 판단)이 위법하다
+[s15] 원문: "위 채권이 원고가 위 분양대행사무를 종료한 1990. 5. 31.에 이미 확정되었다고 볼 수는 없다"
 
-**미증명** (rule_conflict): 구 시행령 제57조④7호는 약정 지급일이, 없으면 용역 완료일(1990. 5. 31.)이 수입시기다. 약정 지급일은 판결문에 없다. 같은 사실에서 분쟁 확정일(1992)로 Struck, 완료일로 Upheld가 함께 나오고, 분쟁 법리가 조문상 날짜를 배제하는 우선순위가 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: disputedClaim
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -30,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.item = Item.personal
   /-- [s13] 원문: "원고가 위 분양대행사무를 종료한 1990. 5. 31." -/
   f2 : w.completed = some 19900531
-  /-- [s15] 원문: "판결로써 1992년도에 그 채권의 범위가 확정" -/
+  /-- [s13] 원문: "1992. 10. 9. 항소를 취하" -/
   f3 : w.litigationFinal = some 19921009
   /-- [s8] 원문: "1990년 귀속 종합소득세" -/
   f4 : w.year = some 1990
@@ -42,11 +43,10 @@ structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "명백히 부당한 분쟁이라고 보이지도 않으므로" -/
   a1 : w.disputeReasonable
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Ref w 19921009 := by
-  exact Ref.disputed _ hf.f3 ha.a1
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w := by
+  exact Or.inl ⟨hf.f5, Or.inl ⟨19921009, Ref.disputed _ hf.f3 ha.a1, 1990, hf.f4, by decide⟩⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

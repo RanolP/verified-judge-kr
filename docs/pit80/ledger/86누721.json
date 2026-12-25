@@ -147,15 +147,23 @@
      "prop": "w.noDefectPointedOut = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "장부들의 일부가 미비 또는 허위라고 볼 증거도 없으려니와",
+     "prop": "w.futilityNotShown",
+     "note": "원심 판단, s15가 수긍. 94누15202 예외의 배제."
+    }
+   ],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
    "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3, ha.a1⟩",
    "note": "동업자권형의 합리성 부분은 증명하지 않았다.",
-   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true",
+   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true\nfutilityNotShown := True",
    "same_case_doctrine": [
     "procedure"
    ]

@@ -285,25 +285,26 @@
      "prop": "w.item = .debt"
     },
     {
-     "name": "f2",
-     "src": "s37",
-     "quote": "미상환할부금채무는 상속 당시 확정된 채무라 할 것인데",
-     "prop": "w.owed = true"
-    },
-    {
      "name": "f3",
      "src": "s17",
      "quote": "1997. 3. 9. 사망한 사실",
      "prop": "w.death = some 19970309"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s37",
+     "quote": "미상환할부금채무는 상속 당시 확정된 채무라 할 것인데",
+     "prop": "w.owed = true"
+    }
+   ],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "법원은 미상환할부금채무가 상속 당시 확정된 채무로서 상속재산가액에서 차감되어야 한다고 보았고(공제 긍정), 그러면서도 피고가 이미 그 채무를 시설물 가액에서 공제하여 0으로 평가했고 다시 산정해도 처분이 정당한 과세가액 범위 안이라는 이유로 처분을 적법하다고 했다. lawful에 허용된 목표(¬ Deductible w 등)는 인정사실과 맞지 않고(인정사실로는 오히려 ResidentDeduction w가 나온다), '공제 대상이지만 처분이 정당한 세액 범위 안이어서 적법하다'는 결론을 말하는 규칙·목표가 없다. 재산 평가액과 현가 계산도 규칙 밖이다.",
    "model": "item := .debt\nowed := true\ndeath := some 19970309",
-   "note": "옛 구조는 officeDeducted = true이면 lawful로 처리했으나 새 규칙은 그 처리를 가져오지 않았다. 거주자 여부를 말하는 문장은 없다. f3은 원심이 인용한 제1심 인정사실이고 대법원이 s19에서 사실인정을 수긍했다.",
+   "note": "옛 구조는 officeDeducted = true이면 lawful로 처리했으나 새 규칙은 그 처리를 가져오지 않았다. 거주자 여부를 말하는 문장은 없다. f3은 원심이 인용한 제1심 인정사실이고 대법원이 s19에서 사실인정을 수긍했다. a1(s37)은 상속 당시 확정된 채무라는 법원의 판단이라 findings에서 옮겼다.",
    "same_case_doctrine": []
   }
  ]

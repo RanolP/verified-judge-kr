@@ -132,14 +132,7 @@
     "src": "s14",
     "quote": "대비대상으로 삼아서는 안 된다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s12",
-     "quote": "여행지의 역사, 관련 교통 및 위치 정보, 운영시간, 전화번호 및 주소, 입장료, 쇼핑, 식당 및 숙박 정보 등에 관한 부분은 객관적 사실이나 정보",
-     "prop": "w.contentIsObjectiveFacts"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -147,12 +140,19 @@
      "quote": "별다른 특색 없이 일반적인 표현형식에 따라 있는 그대로 기술한 것에 지나지 아니하므로",
      "prop": "w.restCommonplace",
      "note": "표현이 통상의 형식이라는 판단. [s13]의 지도 부분도 같은 취지다."
+    },
+    {
+     "name": "a2",
+     "src": "s12",
+     "quote": "여행지의 역사, 관련 교통 및 위치 정보, 운영시간, 전화번호 및 주소, 입장료, 쇼핑, 식당 및 숙박 정보 등에 관한 부분은 객관적 사실이나 정보",
+     "prop": "w.contentIsObjectiveFacts",
+     "note": "대상 부분의 성격에 대한 이 법원의 판단. 두 전제가 모두 [s12]의 판단이라 판단 조건부."
     }
    ],
    "model": "contentIsObjectiveFacts := True\nrestCommonplace := True",
    "status": "proved",
    "goal": "NotInfringes w",
-   "proof": "exact .noWork (.factsInCommonForm hf.f1 ha.a1)",
+   "proof": "exact .noWork (.factsInCommonForm ha.a2 ha.a1)",
    "doctrines_used": [
     "facts_not_protected"
    ],

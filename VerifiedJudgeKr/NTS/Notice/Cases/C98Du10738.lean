@@ -32,13 +32,15 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "법률 제5193호로 전문 개정되기 전의 것" -/
   f2 : w.lawBefore = some 5193
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "이 사건 납세고지서에는 이러한 과세표준과 세액의 계산명세가 기재되거나 그 계산명세서가 첨부되어 있다고 볼 수 없을" -/
   a1 : .statement ∈ w.missing
+  /-- [s10] 원문: "하자가 보완 내지 치유되었다고 인정할 만한 자료도 찾아 볼 수 없다" -/
+  a2 : .statement ∈ w.priorLacks
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w := by
-  exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inr hf.f2), ha.a1⟩
+  exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inr hf.f2), ha.a1, ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
   { World.base with
     tax := some .gift
     lawBefore := some 5193
-    missing := [.statement] }
+    missing := [.statement]
+    priorLacks := [.statement] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -161,15 +161,29 @@
      "src": "s19",
      "quote": "원고에게 2006년 귀속 양도소득세를 부과한 이 사건 처분",
      "prop": "w.premise = some (.inYear 2006)"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "사업승인이 언제 이루어질 것인지도 계약 당시 확정할 수 없었던 것으로 보인다",
+     "prop": "w.lastDue = none",
+     "note": "잔금 기일이 \"사업승인 후 15일 내\"여서 계약 당시 날짜로 확정된 최종 지급기일이 없다(lastDue의 정의)."
     }
    ],
-   "assessments": [],
-   "goal": "Lawful w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s17",
+     "quote": "잔금 2,000만 원은 거래관행상 대금이 모두 지급된 것으로 볼 수 있을 정도로 적은 금액이라고 보기도 어렵다",
+     "prop": "¬ w.nearlyPaid 20000411"
+    }
+   ],
+   "goal": "Lawful w ∧ (∀ d, ¬ Installment w d) ∧ ¬ w.nearlyPaid 20000411",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact (Timing.payment 20061222 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f3).lawful hf.f4 (by simp [Premise.Fits])",
+   "proof": "refine ⟨?_, ?_, ?_⟩\n· exact (Timing.payment 20061222 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f3).lawful hf.f4 (by simp [Premise.Fits])\n· intro d ⟨_, h⟩\n  have hs : ∀ s n, ¬ InstSpan w s n := by\n    intro s n\n    cases s <;> simp [InstSpan, hf.f5]\n  simp [hs] at h\n· exact ha.a1",
    "model": "lawBefore := some 9897\ndecreeBefore := some 20720\npaid := some 20061222\npremise := some (.inYear 2006)",
-   "note": "본문(대금청산일)으로 증명했다. 법원은 장기할부조건(제3호)이 아니고(s16) 대금이 거의 전부 지급된 경우도 아니라고(s17) 판단했으나, 규칙이 각 호의 부존재를 본문 요건으로 두지 않아 그 판단은 전제로 쓰지 않았다.",
+   "note": "본문(대금청산일)으로 증명했다. 법원은 장기할부조건(제3호)이 아니고(s16) 대금이 거의 전부 지급된 경우도 아니라고(s17) 판단했으나, 규칙이 각 호의 부존재를 본문 요건으로 두지 않아 그 판단은 전제로 쓰지 않았다. (2026-12-25: 다툰 주장을 목표에 넣었다.) 앞의 \"그 판단은 전제로 쓰지 않았다\"는 설명은 이 변경 전의 것이다.",
    "same_case_doctrine": []
   }
  ]

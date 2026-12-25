@@ -248,14 +248,22 @@
      "note": "청구취지 변경신청이 1985. 8. 21., 1986. 1. 30., 1987. 6. 2., 1987. 10. 20. 네 번 있었고 어느 신청에서 다투는 처분을 대상으로 삼았는지는 적혀 있지 않다. 가장 이른 날을 하한으로만 옮겼다."
     }
    ],
-   "assessments": [],
-   "goal": "Unlawful w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "이것만 가지고서 위 과세처분에 대하여 적법한 전심절차가 있었다거나 이 사건 갑종근로소득세 등의 취소를 구하는 부분의 소가 적법함에 돌아가게 된다고 할 수는 없다",
+     "prop": "¬ Excused w",
+     "note": "다른 처분에 대한 심사 중에 과세처분이 있었다는 사정으로는 전심 없이 소가 적법해지지 않는다는 이 법원의 판단."
+    }
+   ],
+   "goal": "Unlawful w ∧ ¬ Excused w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3)",
+   "proof": "refine ⟨?_, ?_⟩\n· exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3)\n· exact ha.a1",
    "model": "dispDate := some 19840317\nsuitFiled := some 19850124\nsuitAmended := some 19850821",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, ⟨19850821, rfl, by decide⟩⟩",
-   "note": "소득금액 변동통지에 대한 심사청구·심사결정(1984. 3. 30.)·심판청구는 다투는 처분에 대한 청구가 아니어서 claim 필드에 넣지 않았다. 그 심사 중에 과세처분이 있었다는 것만으로 전심절차가 있었다고 할 수 없다는 판단(s12)은 정당한 사유(Excused)를 부정한 것인데, Unlawful은 본문 요건의 흠만 말하므로 따로 옮기지 않았다. 심사결정이 본안 결정인지 적혀 있지 않아 priorMerits도 옮기지 않았다.",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19850821, rfl, by decide⟩⟩, ⟨fun h => by\n  cases h with\n  | general hp _ _ => exact absurd hp (by decide)\n  | superseding hs _ _ => exact absurd hs (by decide)⟩⟩",
+   "note": "소득금액 변동통지에 대한 심사청구·심사결정(1984. 3. 30.)·심판청구는 다투는 처분에 대한 청구가 아니어서 claim 필드에 넣지 않았다. 그 심사 중에 과세처분이 있었다는 것만으로 전심절차가 있었다고 할 수 없다는 판단(s12)은 정당한 사유(Excused)를 부정한 것인데, Unlawful은 본문 요건의 흠만 말하므로 따로 옮기지 않았다. 심사결정이 본안 결정인지 적혀 있지 않아 priorMerits도 옮기지 않았다. (2026-12-25: 다툰 정당한 사유의 부정을 목표에 넣었다. 앞의 \"전제/목표에 넣지 않았다\"는 설명은 이 변경 전의 것이다.)",
    "same_case_doctrine": []
   }
  ]

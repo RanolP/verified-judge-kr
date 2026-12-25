@@ -427,14 +427,22 @@
    ],
    "status": "proved",
    "goal": "Defective w",
-   "proof": "exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2⟩",
-   "model": "penalties := [.underReport, .underPayment]\nmissing := [.separation]",
+   "proof": "exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2, ha.a1⟩",
+   "model": "penalties := [.underReport, .underPayment]\nmissing := [.separation]\npriorLacks := [.separation]",
    "doctrines_used": [
     "separate"
    ],
-   "note": "\"달리 치유되었다고 볼 사정도 없다\"(s65)는 부존재라 옮기지 않았다.",
+   "note": "순환 표시: 치유 여부를 `priorLacks`로 받아 `Defective`가 선다. s65의 \"치유·보완되었다고 인정할 자료(사정)가 없다\"는 법원의 명시 판단이다.",
    "same_case_doctrine": [
     "separate"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s65",
+     "quote": "달리 그 하자가 보완되거나 치유되었다고 볼 사정도 없으므로",
+     "prop": ".separation ∈ w.priorLacks"
+    }
    ]
   }
  ]

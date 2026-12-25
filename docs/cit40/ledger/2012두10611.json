@@ -136,30 +136,34 @@
      "src": "s15",
      "quote": "작업진행률과 분양률을 적용하여 분양수입금액 등을 계산",
      "prop": "w.item = .progress"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s15",
-     "quote": "후발적 경정청구사유에 해당한다",
-     "prop": "w.unrealized"
+     "quote": "2008. 10. 30.과 2008. 12. 26. 관할 세무서장이던 삼성세무서장에게 1차 및 2차 계약 해제분을 반영하여 분양률을 재산정한 다음 2006사업연도 및 2007사업연도 법인세의 환급을 구하는 경정청구를 하였는데",
+     "prop": "∃ s, w.yStart = some s ∧ s < 20081030",
+     "note": "계산: 2008. 10. 30.에 이미 경정청구를 한 사업연도는 그 전에 개시했다. 개시일 자체는 판결문에 없고 상한만 쓴다(역년 가정 아님)."
     }
    ],
+   "assessments": [],
    "status": "unproved",
    "conclusion": {
     "src": "s16",
     "quote": "원심의 판단은 정당하다"
    },
-   "unproved_kind": "no_facts",
-   "unproved_reason": "2006·2007 사업연도의 기간이 판결문에 없어, 작업진행률 손익의 해제 예외(시행령 제69조③)가 적용되지 않는 사업연도임을 보일 수 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "계약 해제의 사정(수분양자의 조건 미이행 등)에서 후발적 사유로 소득이 실현되지 않는다는 `unrealized`를 끌어내는 규칙이 없다. 그것을 말하는 문장(s15의 원심 판단 \"후발적 경정청구사유에 해당한다\")은 다툼 자체의 성격 규정이라 전제로 받지 않았다. 법리 s13·s14(해제는 원칙적으로 후발적 사유, 별도 규정·반복적 상품판매의 회계관행은 예외)를 옮긴 규칙이 있으면 풀린다. 사업연도는 개시일의 상한(f4)으로 충분하다.",
    "doctrines_used": [
     "postEvent"
    ],
-   "model": "disp := true\nitem := .progress\ncancelled := some 20081001",
+   "model": "disp := true\nitem := .progress\ncancelled := some 20081001\nyStart := some 20060101",
    "same_case_doctrine": [
     "postEvent"
-   ]
+   ],
+   "partial": {
+    "goal": "w.unrealized → Struck w",
+    "proof": "intro h; obtain ⟨d, hd, _⟩ := hf.f2; obtain ⟨s, hs, hlt⟩ := hf.f4; exact Or.inl ⟨hf.f1, Or.inr ⟨⟨d, hd, h⟩, Or.inr ⟨s, hs, Nat.lt_trans hlt (by decide)⟩⟩⟩\n"
+   }
   }
  ]
 }

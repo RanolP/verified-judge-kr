@@ -55,8 +55,6 @@ namespace I2
 
 법원의 결론: 재화의 공급이 아니다
 [s8] 원문: "잔존하는 재화의 자기에 대한 공급으로 의제할 수도 없고"
-
-**미증명** (rule_gap): 폐지 전에 매매계약을 맺고 폐지 뒤 이전한 건물이 잔존재화인지가 다툼이다. ClosureSupply에는 폐업 전에 계약한 재화를 빼는 규칙이 없고, 폐업 때 보유하지 않았다고 적으면 그 판단이 곧 결론이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -69,6 +67,12 @@ structure Findings (w : World) : Prop where
   f3 : w.closedOn = some 19870918
   /-- [s8] 원문: "1987.9.2. 소외 2와 사이에" -/
   f4 : w.contractedOn = some 19870902
+
+theorem holding (w : World) (hf : Findings w) : ¬ ClosureSupply w := by
+  intro h
+  exact h.2.2.2.2 ⟨_, _, hf.f4, hf.f3, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

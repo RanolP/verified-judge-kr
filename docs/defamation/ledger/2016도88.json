@@ -126,7 +126,7 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "피해자 특정과 모욕의 고의를 말하는 구절이 없다.",
+   "unproved_reason": "피해자를 지칭한 모욕적 표현과 게시, 사회상규 배척은 있다(s12). 모욕의 고의를 말하는 구절이 없다.",
    "model": "reach := some .public\ninsulting := True\nsocialNormOk := False",
    "same_case_doctrine": []
   }

@@ -142,14 +142,22 @@
      "prop": "w.booksNotExamined = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "피고가 이들 자료에 의하여 총매출액을 산출해 냈으므로",
+     "prop": "w.futilityNotShown",
+     "note": "이 법원 판단(원심 파기 이유). 94누15202 예외의 배제."
+    }
+   ],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
    "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3⟩",
-   "model": "estimated := true\nsubmittedForReview := true\nbooksNotExamined := true",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3, ha.a1⟩",
+   "model": "estimated := true\nsubmittedForReview := true\nbooksNotExamined := true\nfutilityNotShown := True",
    "same_case_doctrine": [
     "procedure"
    ]

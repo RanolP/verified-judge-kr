@@ -174,10 +174,6 @@
    "set": "holdout",
    "old_expect": "notSupply",
    "old_note": "폐업을 전후하여 중간지급조건부로 재화가 공급되는 경우 공급시기에 따라 처리되므로 폐업 시 잔존재화로 취급되어 제6조 제4항이 적용될 여지가 없다고 보았다(과세는 일반 공급으로 유지).",
-   "partial": {
-    "goal": "CausedBeforeClosure w",
-    "proof": "exact ⟨_, _, hf.f2, hf.f3, by decide⟩"
-   },
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s11",
@@ -204,11 +200,17 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "중간지급조건부로 폐업 전후에 걸친 공급은 잔존재화가 아니라는 것이 법리(s9)인데, ClosureSupply에는 폐업 전에 계약해 공급 중인 재화를 빼는 규칙이 없다.",
+   "status": "proved",
    "model": "object := some .building\ncontractedOn := some 19910626\nclosedOn := some 19920529",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "cause_before_closure"
+   ],
+   "goal": "¬ ClosureSupply w",
+   "proof": "intro h\nexact h.2.2.2.2 ⟨_, _, hf.f2, hf.f3, by decide⟩",
+   "doctrines_used": [
+    "cause_before_closure"
+   ],
+   "note": "폐업일 전에 매매계약(중간지급조건부)이 성립했다. 목표는 잔존재화가 아니라는 것뿐이다. `heldAtClosure`의 뜻과 무관하게 선다."
   }
  ]
 }

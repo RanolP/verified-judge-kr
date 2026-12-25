@@ -47,6 +47,15 @@ structure World where
   recourseAvailable : Bool := false
   /-- [평가] 남이 부담할 비용을 대신 지급했다. -/
   othersBurden : Prop := False
+  /-- [평가] 그 보증이 법인의 업무·거래와 무관하다. -/
+  unrelatedGuarantee : Prop := False
+  /-- [평가] 그 채권 전부의 회수불능이 손금에 산입하려는 바로 그 사업연도에 객관적으로 확정되었다. -/
+  fixedThisYear : Prop := False
+  /-- [평가] 일반적으로 공정·타당한 기업회계기준·관행에 따르면 그 금액이 그 사업연도의 손금이고
+  세법이 그 적용을 배제하지 않는다(구 법인세법 제17조 제3항). -/
+  accountingAllows : Prop := False
+  /-- [평가] 수익사업을 위한 광고선전비 내지 영업비용이다. -/
+  revenueBusinessCost : Prop := False
   -- 접대비와 판매부대비용
   /-- 지출의 상대방이 사업에 관련이 있는 자들이다. -/
   toBusinessContacts : Bool := false
@@ -175,7 +184,7 @@ inductive NotDeductible (w : World) : Prop
   | shamCost : w.shamInvoice = true → w.claimsExtraCost = true → w.noEvidence = true → NotDeductible w
   /-- [법리] 대손금은 법인의 채권을 전제한다. 처음부터 없는 가공의 채권은 대손금이 아니다
   (구 시행령 제12조 제2항 제8호, 제21조). -/
-  | noClaim : w.writeOff = true → w.claimExisted = some false → NotDeductible w
+  | noClaim : w.writeOff = true → w.claimExisted = some false → ¬ w.accountingAllows → NotDeductible w
   /-- [법리] 남이 부담할 비용을 대신 지급하면 특별한 사정이 없는 한 손비가 아니다(구상채권이 생길 뿐이다). -/
   | paidForOthers : w.paid = some true → w.othersBurden → NotDeductible w
   /-- [법리] 보증채무 이행은 구상채권을 생기게 할 뿐이다. 구상권을 행사할 수 있으면 대손이 아니다. -/
@@ -185,7 +194,7 @@ inductive NotDeductible (w : World) : Prop
   | unrelatedAdvance : w.advanceOutstanding = true → w.related → w.businessUnrelated → NotDeductible w
   /-- [법리] 합병구주가 합병신주로 바뀌는 것은 자산의 대체일 뿐이고 그 차액은 평가차손이다.
   자산의 평가차손은 손금이 아니다(구 법 제16조 제6호, 법 제22조). -/
-  | mergerLoss : w.mergerShareSwap = true → NotDeductible w
+  | mergerLoss : w.mergerShareSwap = true → ¬ w.accountingAllows → NotDeductible w
   /-- 자본감소절차의 일환인 자기주식 취득 대가는 자본의 환급이다(법 제19조 제1항, 구 법 제9조 제3항). -/
   | capitalReturn : w.buybackForCancellation = true → w.paidAsBuybackPrice → NotDeductible w
   /-- [법리] 의약품 도매상이 약국 등에 판매촉진 목적으로 준 금전은 법령이 명시적으로 금지하지 않아도
@@ -200,8 +209,9 @@ inductive NotDeductible (w : World) : Prop
   | brokerFee : w.overCapBrokerFee → NotDeductible w
   /-- 면책된 사채를 변제한 금액은 손금으로 보지 않는다(긴급명령 제25조 제7항 후단). -/
   | dischargedLoan : w.dischargedPrivateLoan = true → w.repaidAfterDischarge = true → NotDeductible w
-  /-- 수익사업의 소득을 계산할 때 고유목적사업의 경비는 손금이 아니다. -/
-  | purposeCost : w.purposeBusinessCost = true → NotDeductible w
+  /-- 수익사업의 소득을 계산할 때 고유목적사업의 경비는 손금이 아니다. 그 지출이 수익사업의 광고선전비·영업비용이면
+  그렇지 않다. -/
+  | purposeCost : w.purposeBusinessCost = true → ¬ w.revenueBusinessCost → NotDeductible w
   /-- [법리] 증거가 없고 납세의무자가 증명하지 않는 필요경비는 없는 것으로 추정한다. -/
   | absentCost : w.noEvidence = true → w.taxpayerNoProof = true → NotDeductible w
   /-- [법리] 청산소득을 계산할 때 특별부가세는 법인세와 구별할 필요가 없어 자산총액에서 공제하지 않는다
@@ -215,16 +225,16 @@ inductive Deductible (w : World) : Prop
   | publicCharge : w.oldLaw = true → w.publicCharge = true → w.paid = some true → Deductible w
   /-- [법리] 대위변제 당시 주채무자와 다른 연대보증인에게 구상할 수 없으면 구상채권은 대손금이다.
   법 제34조 제3항 제1호(채무보증 구상채권의 대손 배제, 법률 제5581호)가 적용되는
-  1999년 이후의 사건에는 쓰지 않는다. -/
-  | guaranteeLoss : w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
-      Deductible w
+  1999년 이후의 사건에는 쓰지 않는다(`oldLaw`를 요구한다). -/
+  | guaranteeLoss : w.oldLaw = true → w.guaranteePaid = true → w.principalNoRecourse = true → w.noCosuretyClaim = true →
+      ¬ w.unrelatedGuarantee → Deductible w
   /-- 부도발생일부터 6월 이상 지난 수표·어음상의 채권은 대손금이다(법 제34조 제2항, 시행령 제62조 제1항 제9호;
   구 시행령 제21조 제3호, 구 시행규칙 제9조 제2항 제8호). 저당권을 설정한 경우의 제외는 별도 예외다. 손금으로 계상해야 한다는 시기 요건은 담지 않는다. -/
   | dishonoredBill : w.billDishonoredSixMonths = true → Deductible w
   /-- 채무자의 사업 폐지로 회수할 수 없는 채권은 대손금이다(구 시행령 제21조 제1호).
   [법리] 그 사업연도에 채권 전부의 회수불능이 객관적으로 확정되어야 한다. -/
   | closedDebtor : w.writeOff = true → w.debtorClosed = true → w.debtorNoAssets = true →
-      w.noRecoveryFromSeizure = true → Deductible w
+      w.noRecoveryFromSeizure = true → w.fixedThisYear → Deductible w
   /-- [법리] 합리화기준에 따른 보증채무 인수액은 손금이다. 일찍 초과 인수한 금액은 기준의 시기와
   인수예정액에 따라 차례로 넣는다(구 조세감면규제법 제36조 제1항). -/
   | rationalization : w.assumedPerRationalization = true → Deductible w
@@ -247,9 +257,9 @@ inductive Deductible (w : World) : Prop
   | deferredInterest : w.deferredPaymentInterest = true → w.paid = some true → Deductible w
   /-- 강제집행·사업폐지로 회수할 수 없는 채권은 대손금이다(구 시행령 제21조 제1호). -/
   | executionLoss : w.executionFailed = true → w.debtorClosed = true → w.debtorNoAssets = true →
-      Deductible w
+      w.fixedThisYear → Deductible w
   /-- [법리] 소멸시효가 완성된 어음채권은 대손금이다(구 시행규칙 제9조 제2항 제2호). 다른 호의 요건을
-  겹쳐 갖출 필요는 없다. -/
-  | limitationLoss : w.billLimitationExpired = true → Deductible w
+  겹쳐 갖출 필요는 없다. 시효가 완성된 사업연도의 손금이다. -/
+  | limitationLoss : w.billLimitationExpired = true → w.fixedThisYear → Deductible w
 
 end VJK.CIT.Deduction

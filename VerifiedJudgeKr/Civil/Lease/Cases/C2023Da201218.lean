@@ -49,9 +49,9 @@ structure Assessments (w : World) : Prop where
   /-- [s34] 원문: "원고는 분양계약에 기초하여 적법한 임대권한을 가진 소외 1로부터" -/
   a1 : w.lessorAuthorized
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ w.lessorAuthorized := by
   obtain ⟨x, hx, hxb⟩ := hf.f5
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, 20190405, by simp [refDate, hf.f8, hf.f9], effective_intro w 20190405 x 20180302 hx hf.f6 (by omega) (by decide)⟩
+  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20190405, by simp [refDate, hf.f8, hf.f9], effective_intro w 20190405 x 20180302 hx hf.f6 (by omega) (by decide)⟩, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -66,7 +66,7 @@ def model : World :=
     rivalDate := some 20190405 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20171013, rfl, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

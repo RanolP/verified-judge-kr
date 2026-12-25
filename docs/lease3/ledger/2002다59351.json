@@ -156,12 +156,12 @@
      "prop": "w.regPublic 19961217"
     }
    ],
-   "goal": "Perfected w",
+   "goal": "Perfected w ∧ RegNotice w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨x, hx, hle⟩ := hf.f6\nexact ⟨19961217, x, 19961217, hx, hf.f7, hle, Nat.le_refl _⟩",
+   "proof": "obtain ⟨x, hx, hle⟩ := hf.f6\nexact ⟨⟨19961217, x, 19961217, hx, hf.f7, hle, Nat.le_refl _⟩, 19961217, hf.f7, ha.a1⟩",
    "model": "deposit := some 40000000\nsite := some .seoul\ndelivered := some 19961122\nregistered := some 19961217\nrival := .auctionBuyer",
-   "note": "대법원은 주민등록이 공시방법으로 유효하다고 판단하고 파기환송했다(낙찰자에게 대항할 수 있다는 최종 결론은 적지 않았다). 그래서 약한 목표 Perfected w를 골랐다. s6은 원심(제1심 인용) 인정사실을 소개한 문장이고, 대법원은 그 사실을 전제로 공시 효력에 관한 판단만 뒤집었다. 1999. 3. 16.자 근저당권은 그 경매로 소멸하는 최선순위 권리라는 구절이 없어 seniorDate로 옮기지 않았고, 2001. 9. 3.은 낙찰일인지 대금 완납일인지 분명하지 않아 rivalDate로 옮기지 않았다. 주민등록은 피고 1과 처·어머니가 함께 한 것이다. 공시 효력 판단(a1)은 증명에 쓰이지 않는다. 모델의 인도일은 임의 값이다.",
+   "note": "대법원은 주민등록이 공시방법으로 유효하다고 판단하고 파기환송했다(낙찰자에게 대항할 수 있다는 최종 결론은 적지 않았다). 그래서 약한 목표 Perfected w를 골랐다. s6은 원심(제1심 인용) 인정사실을 소개한 문장이고, 대법원은 그 사실을 전제로 공시 효력에 관한 판단만 뒤집었다. 1999. 3. 16.자 근저당권은 그 경매로 소멸하는 최선순위 권리라는 구절이 없어 seniorDate로 옮기지 않았고, 2001. 9. 3.은 낙찰일인지 대금 완납일인지 분명하지 않아 rivalDate로 옮기지 않았다. 주민등록은 피고 1과 처·어머니가 함께 한 것이다. 공시 효력 판단(a1)은 증명에 쓰이지 않는다. 모델의 인도일은 임의 값이다. [다툰 점 검토 2026-12] 쟁점은 주민등록의 공시 효력이어서 목표에 RegNotice를 더했다.",
    "same_case_doctrine": []
   }
  ]

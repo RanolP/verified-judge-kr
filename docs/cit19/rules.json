@@ -41,7 +41,7 @@
   "businessUnrelated",
   "recourseWaived",
   "overCapBrokerFee",
-  "paidAsBuybackPrice"
+  "paidAsBuybackPrice", "unrelatedGuarantee", "fixedThisYear", "accountingAllows", "revenueBusinessCost"
  ],
  "rule_predicates": [
   "Deductible",

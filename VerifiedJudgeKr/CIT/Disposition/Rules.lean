@@ -138,6 +138,8 @@ structure World where
   waived : Prop := False
   /-- 대표자 간주 요건(지분 30% 이상 주주인 임원의 사실상 지배)을 갖추었다. -/
   stakeQualified : Prop := False
+  /-- 괄호 요건을 갖춘 다른 임원이 있어 등기 대표이사 대신 그가 대표자가 된다. -/
+  otherDeemedRep : Prop := False
   /-- 관리인이 공익적 수탁자의 지위에서 벗어났다. -/
   leftTrusteeRole : Prop := False
   /-- 현물출자에서 출자자에게 교환차익이 생겼다. -/
@@ -160,20 +162,39 @@ def Insider (w : World) : Prop :=
   w.position = some .registeredRep ∨ w.position = some .actingRep ∨ w.position = some .receiver ∨
   w.position = some .officer ∨ (w.position = some .unregisteredManager ∧ w.performed = some true)
 
-/-- 시행령 제106조 제1항 제1호(구 시행령 제94조의2 제1항 제1호)의 '사외에 유출된 것이 분명한 경우'.
-예외(`retained`, `NominalDebtRetention`, `RecoveryPremised`, `EmployeeRetention`)는 아래에 따로 둔다. -/
-def Outflowed (w : World) : Prop :=
-  -- [법리] 장부에 기재하지 않은 매출·수익, 가공비용은 사외유출로 본다 (omitted_sales, omitted_borrowing, fake_expense, fake_input_vat)
+/-- 직무를 실제로 수행한 실질적 경영자. [법리] 2002두9254는 "대표이사 또는 실질적 경영자"의 유용과
+법인의 피용자의 횡령을 나눈다. 그래서 `EmployeeRetention`(피용자 예외)은 이 사람에게 적용하지 않는다.
+등기 대표이사는 직함이 있어도 실질상 피용자일 수 있어 여기에 들지 않는다. -/
+def RealManager (w : World) : Prop :=
+  w.position = some .unregisteredManager ∧ w.performed = some true
+
+/-- [법리] 실질상 피용자의 횡령은 법인이 채권을 포기·묵인해야 사외유출이다 (employee_embezzlement). -/
+def EmployeeRetention (w : World) : Prop :=
+  w.gain = some .misappropriated ∧ w.employeeInSubstance ∧ ¬ w.waived ∧ ¬ RealManager w
+
+/-- 장부 처리에서 사외유출을 끌어내는 갈래. [법리] "특별한 사정이 없는 한" 사외유출이고, 그 사정은 법인이
+주장·증명한다(2000두3726). 그래서 `Outflowed`는 이 갈래에 `¬ w.retained`를 함께 요구한다. 사정의 유무를
+판결이 말하지 않으면 유출도 유보도 정해지지 않는다. -/
+def BookingOutflow (w : World) : Prop :=
+  -- [법리] 장부에 기재하지 않은 매출·수익, 가공비용 (omitted_sales, omitted_borrowing, fake_expense, fake_input_vat)
   w.booking = some .omittedSales ∨ w.booking = some .omittedBorrowing ∨
   w.booking = some .fakeExpense ∨ w.booking = some .fakeInputVat ∨
-  -- [법리] 반제할 가수금으로 계상한 매출누락액 (insider_credit), 내역 불명의 가공자산 (unexplained_asset)
-  w.booking = some .insiderCredit ∨ w.booking = some .unexplainedAsset ∨
+  -- [법리] 반제할 가수금으로 계상한 매출누락액. 명목만의 가공채무면 다르다 (insider_credit)
+  (w.booking = some .insiderCredit ∧ ¬ w.nominalDebt) ∨
+  -- [법리] 내역 불명의 가공자산 (unexplained_asset)
+  w.booking = some .unexplainedAsset ∨
   -- [법리] 현물출자 고평가는 교환차익이 있어야 (in_kind)
   (w.booking = some .inKindContribution ∧ w.exchangeGain) ∨
   -- [법리] 명목상 채무가 대응하는 가공비용은 다른 사정이 있어야 (matching_debt)
-  (w.booking = some .fakeExpenseWithDebt ∧ w.otherOutflowShown) ∨
+  (w.booking = some .fakeExpenseWithDebt ∧ w.otherOutflowShown)
+
+/-- 시행령 제106조 제1항 제1호(구 시행령 제94조의2 제1항 제1호)의 '사외에 유출된 것이 분명한 경우'.
+장부 처리 갈래는 `retained`, 횡령 갈래는 `EmployeeRetention`이 막는다. `RecoveryPremised`, `CompanyUse`는
+본문에 걸지 않았다(`docs/cit67/rules_notes.md`). -/
+def Outflowed (w : World) : Prop :=
+  (BookingOutflow w ∧ ¬ w.retained) ∨
   -- [법리] 대표이사·실질 경영자의 유용은 지출 자체로 사외유출 (manager_misappropriation)
-  (w.gain = some .misappropriated ∧ Insider w) ∨
+  (w.gain = some .misappropriated ∧ Insider w ∧ ¬ EmployeeRetention w) ∨
   -- [법리] 법인 안 사람이 개인적으로 쓰거나 대가 없이 취득한 것, 고가매입 대금을 받은 것
   (w.gain = some .personalUse ∧ Insider w) ∨ (w.gain = some .freeAsset ∧ Insider w) ∨
   (w.gain = some .salePrice ∧ w.overpriced)
@@ -185,10 +206,6 @@ def NominalDebtRetention (w : World) : Prop :=
 /-- [법리] 경영자의 의사를 법인과 동일시할 수 없으면 유용 당시 회수를 전제하지 않았다고 볼 수 없다. -/
 def RecoveryPremised (w : World) : Prop :=
   w.gain = some .misappropriated ∧ ¬ w.willIdentified
-
-/-- [법리] 실질상 피용자의 횡령은 법인이 채권을 포기·묵인해야 사외유출이다 (employee_embezzlement). -/
-def EmployeeRetention (w : World) : Prop :=
-  w.gain = some .misappropriated ∧ w.employeeInSubstance ∧ ¬ w.waived
 
 /-- [법리] 명목상 채무가 대응하는 가공비용은 다른 사정이 없으면 사외유출이 아니다 (matching_debt). -/
 def DebtRetention (w : World) : Prop :=
@@ -207,6 +224,11 @@ def InKindRetention (w : World) : Prop :=
 임원을 대표자로 '한다'는 문언이 등기 대표자를 배제하는지. `docs/cit67/rules_notes.md` 참조. -/
 def Representative (w : World) : Prop :=
   w.position = some .registeredRep ∨ (w.position = some .unregisteredManager ∧ w.stakeQualified)
+
+/-- 제106조 제1항 제1호 단서 괄호(구 제94조의2 제1항 제1호): 지분 요건을 갖춘 임원이 경영을 사실상 지배하면 그를 대표자로 한다.
+등기 대표이사가 이 때문에 대표자에서 빠진다는 항변이다. `Representative`에는 넣지 않고, 이를 다툰 쟁점은 `¬ ReplacedRep`을 목표에 담는다. -/
+def ReplacedRep (w : World) : Prop :=
+  w.position = some .registeredRep ∧ w.otherDeemedRep
 
 /-- [법리] 직무를 실제 수행하지 못했거나 직무집행이 정지된 사람은 대표자·임원으로 보지 않는다
 (nominal_representative). -/
@@ -249,9 +271,10 @@ def CompanyUse (w : World) : Prop := w.fundUse ≠ none
 
 
 /-- [법리] 현실귀속 과세: 법인 안 사람이 법인 수익을 자기 개인 용도로 쓰거나 빼돌려 가진 것은 근로소득이다
-(actual_attribution). 소득처분과 별개의 과세 근거다. 예외는 `CompanyUse`, `EmployeeRetention`. -/
+(actual_attribution). 소득처분과 별개의 과세 근거다. 횡령은 `EmployeeRetention`이면 빠진다.
+`CompanyUse`는 본문에 걸지 않았다. -/
 def ActualChargeable (w : World) : Prop :=
-  Insider w ∧ (w.gain = some .personalUse ∨ w.gain = some .misappropriated)
+  Insider w ∧ (w.gain = some .personalUse ∨ (w.gain = some .misappropriated ∧ ¬ EmployeeRetention w))
 
 /-- [법리] 현실귀속 과세(배당): 출자자가 사외유출된 법인의 소득을 자신에게 귀속시켰으면 배당소득이다
 (actual_dividend). 소득처분이 아니므로 `disposed`를 묻지 않는다. -/
