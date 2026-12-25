@@ -78,3 +78,50 @@ O exit=0
 
 - 읽은 것: `LEGALIZE_KR` 소득세법 시행령 1978. 4. 24.(8960호)·1978. 12. 30.(9229호) 판의 §44와 부칙, 다섯 판결의 대법원 판결문(원심 판결문은 읽지 않음), `30c7fd22..d40a82c5`의 `PIT/Transfer`·`docs/pit88` 차이, 대조 문서의 '2차' 절.
 - 하지 않은 것: 법률 제23조 ① 3호가 언제부터 있었는지의 판별 대조(82누450의 설명을 따름), 매수인 지위가 아닌 pit88 증명, 대조 문서의 날짜 치환 시험 재현, 대장에서 Lean 다시 생성.
+
+## 덧붙임: 98두13492-1 `¬ Transfer` (`54955b3a`, 증명은 `a66b7cf5`)
+
+**판정: 표시.** 증명은 선다. 다만 다툰 점이 평가 전제 하나에 담겨 있고 그 전제에서 결론까지 규칙 한 걸음이므로 약한 목표로 표시해야 한다. 지금 사건 파일에는 그 표시가 없다. 판결 대법원 전문을 읽었고 상태는 바꾸지 않았다.
+
+| 물음 | 답 |
+|---|---|
+| 합의해제가 인정사실인가 | 맞음. s6(원심이 인정한 사실)과 s9('원심이 확정한 사실관계와 기록에 의하니 … 합의해제하고 … 알 수 있다')에 있다. 당사자 주장이나 가정문이 아니다. s9의 '무효라고 주장하면서'는 따로 된 절이다 |
+| `¬ shamRescission` 전제가 결론을 그대로 받은 것인가 | 결론 문장(과세대상 양도가 아님) 자체는 아니다. 원심의 '방편' 판단을 배척한 s10의 평가다. 그러나 다툰 핵심이 바로 이것이라 받으면 `Undone`이 곧바로 선다. 인정사실만으로는 닫히지 않는다(q1: 가장해제라면 `Transfer`) |
+| 규칙의 근거가 이 판결 밖에도 있는가 | 맞음. 해제의 소급 효력은 `rules.json`의 `rescission`이 83누243·92누9944·2014두44076을 든다. 가장해제는 효력이 없다는 부분은 일반 법리(민법 제108조, 원문 대조 안 함)이고 2014두44076-1도 `disputedRescission`을 쓴다 |
+| 파기환송 뒤 심리할 사실에 기대는가 | 아니다. 환송 이유에 더 심리하라고 지목한 사실이 없다. s10의 '삼을 수는 없을 것이다'는 완곡한 말투지만 s11이 원심의 법리 오해로 확정한다 |
+
+덧붙일 것 두 가지.
+- f1 `asset = .realEstate`의 인용 '이 사건 토지'는 양도한 자산이 토지라는 인정이 아니다. 원심은 '취득할 수 있는 권리'의 양도로 보았다. 증명은 `asset`을 쓰지 않으므로 결론에는 영향이 없다.
+- 판결의 첫 번째 이유(허가 없는 제1차 계약은 무효이고 대금 보관만으로 양도가 아니다)는 `VoidDefeats` 갈래로 따로 닫을 수 있다(q2). 그 갈래를 쓰면 `¬ shamRescission`에 기대지 않는다. `void = true`와 `registeredToBuyer = false`를 어느 문장으로 받을지는 대장에서 정해야 하고, 유동적 무효를 `void`로 볼지는 사람이 정한다.
+
+`git archive 54955b3a`로 꺼내 `Basic`, `PIT/Transfer/Rules`, 이 사건 파일을 컴파일하고(실패 0) 실행했다.
+
+```lean
+-- Q.lean (54955b3a)
+import VerifiedJudgeKr.PIT.Transfer.Cases.C98Du13492
+open VJK VJK.PIT.Transfer VJK.PIT.Transfer.Cases.C98Du13492.I1
+
+/-- 인정사실만으로는 닫히지 않는다: 가장해제라면 양도가 선다. -/
+theorem q1 : Findings { model with shamRescission := True } ∧ Transfer { model with shamRescission := True } := by
+  refine ⟨⟨rfl, rfl, rfl⟩, ⟨trivial, trivial⟩, ?_, ?_, ?_⟩
+  · rintro (h | h | ⟨_, h⟩)
+    · simp [model, World.base] at h
+    · simp [model, World.base] at h
+    · exact h trivial
+  · simp [VoidDefeats, model, World.base]
+  · simp [TrustDefeats, model, World.base]
+
+/-- 무효 갈래: a1 없이도, 무효이고 매수인 명의 등기가 없으면 부정이 선다. -/
+theorem q2 (w : World) (hv : w.void = true) (hr : w.registeredToBuyer = false) : ¬ Transfer w := by
+  intro h
+  exact h.2.2.1 ⟨hv, fun x => by simp [hr] at x⟩
+
+#print axioms q1
+#print axioms q2
+```
+
+```text
+Q exit=0
+'q1' depends on axioms: [propext]
+'q2' depends on axioms: [propext]
+```
