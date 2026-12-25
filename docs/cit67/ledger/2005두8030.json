@@ -374,13 +374,21 @@
      "prop": "w.disposed = some .bonus"
     }
    ],
-   "assessments": [],
-   "goal": "Chargeable w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s41",
+     "quote": "위 특례규정 소정의 ‘주주 등인 임원’이 아니라고 할 것이고",
+     "prop": "¬ w.otherDeemedRep"
+    }
+   ],
+   "goal": "Chargeable w ∧ ¬ ReplacedRep w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact Or.inl ⟨hf.f1, Or.inl hf.f2, hf.f3⟩",
+   "proof": "refine ⟨?_, fun h => ha.a1 h.2⟩\nexact Or.inl ⟨hf.f1, Or.inl hf.f2, hf.f3⟩",
    "model": "estimated := some true\nposition := some .registeredRep\ndisposed := some .bonus",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "다툰 항변(괄호 요건을 갖춘 다른 사람이 대표자다)을 목표에 넣었다. a1은 원고가 대표자라고 주장한 소외 2·3에 대한 대법원의 판단이다."
   }
  ]
 }

@@ -178,21 +178,27 @@
      "src": "s17",
      "quote": "소외 1과 원고의 의사를 동일시할 수 있었다고 보여지고",
      "prop": "w.willIdentified"
+    },
+    {
+     "name": "a2",
+     "src": "s17",
+     "quote": "이를 사실상 묵인 또는 추인한 것으로 봄이 타당",
+     "prop": "w.waived"
     }
    ],
    "doctrines_used": [
     "manager_misappropriation"
    ],
    "status": "unproved",
-   "model": "position := some .registeredRep\ngain := some .misappropriated\ndisposed := some .bonus\nwillIdentified := True",
+   "model": "position := some .registeredRep\ngain := some .misappropriated\ndisposed := some .bonus\nwillIdentified := True\nwaived := True",
    "same_case_doctrine": [
     "manager_misappropriation"
    ],
    "unproved_kind": "rule_gap",
-   "unproved_reason": "경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이다. 지분율·묵인·고소 같은 원자 사실에서 끌어내는 규칙이 없고, willIdentified를 전제로 받으면 순환이다. 상여 본문 요건(Chargeable)만으로는 다툼 없이 성립한다.",
+   "unproved_reason": "경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이고 지분율·고소 같은 원자 사실에서 끌어내는 규칙이 없다. 다툼인 회수 전제와 피용자 예외는 대법원의 판단(s17의 동일시, 묵인·추인)을 전제로 받아 부분 증명까지만 둔다.",
    "partial": {
-    "goal": "Outflowed w ∧ Insider w",
-    "proof": "refine ⟨?_, ?_⟩ <;> simp [Outflowed, Insider, hf.f1, hf.f2]"
+    "goal": "Outflowed w ∧ Insider w ∧ ¬ RecoveryPremised w",
+    "proof": "refine ⟨?_, ?_, fun h => h.2 ha.a1⟩ <;> simp [Outflowed, EmployeeRetention, Insider, hf.f1, hf.f2, ha.a2]"
    }
   }
  ]

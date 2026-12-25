@@ -22,18 +22,13 @@ namespace I2
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s22] 원문: "원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: fake_input_vat
+**미증명** (no_facts): 빠진 사실: 가공 매입세액 상당액이 사외유출이 아니라고 볼 특별한 사정이 없다는(주장·증명되지 않았다는) 구절. 판결은 그 상당액이 소득처분 대상에서 제외되지 않는다고만 한다. 사외유출이라는 원심 판단을 전제로 받으면 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "에 대한 부가가치세액인 128,729,418원" -/
   f1 : w.booking = some .fakeInputVat
-
-theorem holding (w : World) (hf : Findings w) : Outflowed w := by
-  simp [Outflowed, hf.f1]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -59,7 +59,7 @@ inductive Ground
   | resort
   /-- 골프장용 토지(같은 항 제6호). -/
   | golf
-  /-- 그 밖의 열거 유형(임대용 수입금액 미달, 임대전용 등). 요건 규칙이 없다. -/
+  /-- 그 밖의 열거 유형(임대용 수입금액 미달, 임대전용, 주차장용 토지 등). 요건을 옮기지 않았다. -/
   | otherListed
   deriving Repr, DecidableEq
 
@@ -111,6 +111,10 @@ structure World where
   officerHousing : Bool
   /-- 보험사업자가 보험업법령의 한도(총자산의 15%) 안에서 재산운용으로 보유한 부동산이다. -/
   insurerHolding : Bool
+  /-- 지상 건축물을 멸실·철거한 날. -/
+  demolishedOn : Option Date
+  /-- [평가] 취득할 때 이미 철거를 예정했다(새 건물을 짓거나 토지만 쓰려고 건물 있는 토지를 취득했다). -/
+  demolitionForeseen : Prop
   -- 주식
   /-- 주식의 세무상 장부가액. -/
   bookValue : Option Int
@@ -144,10 +148,13 @@ structure World where
   titleValid : Prop
   /-- [평가] 그 자산에 대응하는 업종(임업·휴양시설업 등)이 법인의 주업이다. -/
   mainLine : Prop
-  /-- [평가] 골프장용 부동산의 연간 수입금액이 부동산가액의 7% 이상이다. -/
+  /-- [평가] 골프장용 부동산의 연간 수입금액이 부동산가액의 7%(일반·간이골프장은 4%) 이상이다. -/
   revenueMet : Prop
-  /-- [평가] 사업의 인가 등에 관한 법령에 따라 의무적으로 보유해야 하는 면적(의 1.1배) 안의 부동산이다. -/
+  /-- [평가] 사업의 인가 등에 관한 법령에 따라 의무적으로 보유해야 하는 면적(의 1.1배, 1995. 3. 30.부터 1.5배) 안의 부동산이다. -/
   mandatoryHolding : Prop
+  /-- 요건을 옮기지 않은 열거 호(`Ground.otherListed`)의 요건을 갖춘다. 그 호의 결론 자체이므로 전제로 받지 않는다. 호마다
+  요건이 달라(예: 구 규칙 제18조 제21항 제8호 임대전용은 직접 사용이 연면적의 10% 미만) 참·거짓 어느 쪽으로도 정하지 않는다. -/
+  otherListedMet : Prop
   /-- [평가] 사용 금지·제한이 취득 당시의 사용 목적을 실제로 막았다. -/
   blocksPurpose : Prop
   /-- [평가] 법인이 그 주식을 (명의와 관계없이) 실질적으로 취득·보유한다. -/
@@ -204,7 +211,8 @@ def GraceOver (w : World) : Prop :=
 def MainDealer (w : World) : Prop :=
   ∃ t, w.totalRevenue3y = some t ∧ t < 2 * (w.landSales3y.getD 0 + w.buildingSales3y.getD 0)
 
-/-- 매매용 부동산의 제외(구 규칙 제18조 제3항 제12호 단서 가목): 주업 법인이 취득 후 2년이 지나지 않은 것. -/
+/-- 매매용 부동산의 제외(구 규칙 제18조 제3항 제12호 단서 가목): 주업 법인이 취득 후 2년이 지나지 않은 것.
+1995. 3. 30. 뒤에 목별로 다른 기간(3년, 1997. 12. 31.부터 일부 5년)은 담지 않았다. -/
 def TradingWithinTwoYears (w : World) : Prop :=
   MainDealer w ∧ ∃ a y, AcquiredOn w a ∧ w.fiscalYear = some y ∧ y * 10000 + 1231 ≤ addMonths a 24
 
@@ -222,7 +230,7 @@ def RealtyBody (w : World) : Prop :=
   | .excessLand => ∃ a b, w.area = some a ∧ w.baseArea = some b ∧ b < a
   | .forest | .resort => ¬ w.mainLine
   | .golf => ¬ (w.mainLine ∧ w.revenueMet)
-  | .otherListed => False
+  | .otherListed => w.otherListedMet
 
 /-- 사용 금지·제한(구 규칙 제18조 제4항 제1호, 규칙 제26조 제5항)이 문제된 사업연도에 미친다.
 취득 후에 생긴 것이어야 한다. 1990. 4. 4.(재무부령 제1818호) 전에는 제한 기간과 해제 후 2년, 그 뒤 1995. 3. 30.(총리령
@@ -252,6 +260,15 @@ def JustifiedExcuse (w : World) : Prop :=
 /-- 법령에 따라 의무적으로 보유하는 최소 면적 안의 부동산(구 규칙 제18조 제4항 제14호). -/
 def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandatoryHolding
 
+/-- 건축물이 멸실·철거된 토지의 제외(규칙 제26조 제5항 제16호): 철거한 날부터 5년이 지나지 않은 부분이 문제된 사업연도에 있다.
+5년은 2000. 12. 30.(재정경제부령 제173호)부터다. 같은 령 부칙 ③에 따라 그 사업연도 개시일에 종전 기간이 이미 지난
+부동산에는 종전 규정을 쓰는데, 종전 3년과 5년을 가르는 토지 종류는 담지 않았다. 2000 사업연도 전의 조문(1999년 3년·일부 5년,
+1998년까지 구 규칙 제18조 제4항의 1~3년)은 담지 않았으므로, 그 전 사업연도의 철거 제외는 이 술어로 배척할 수도 없다.
+[법리] '철거'는 건물을 쓰다가 예상하지 못한 사정으로 철거한 경우이고, 처음부터 철거를 예정한 취득은 아니다(2013두12324). -/
+def DemolitionExempt (w : World) : Prop :=
+  w.ground = .unused ∧ ¬ w.demolitionForeseen ∧
+  ∃ d y, w.demolishedOn = some d ∧ w.fiscalYear = some y ∧ 2000 ≤ y ∧ y * 10000 + 101 ≤ d + 50000
+
 /-- 손금불산입 대상 부동산.
 [법리] 보험사업자가 보험업법령의 한도 안에서 보유한 부동산은 업무에 직접 사용하는 것이다(99두11738). 제1호(미사용)에만 미친다.
 [법리] 주주인 임원에게 사용하게 한 사택은 업무무관지출(법 제27조 제2호, 영 제50조 제1항 제2호)의 문제이고
@@ -259,7 +276,7 @@ def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandat
 def RealtyTarget (w : World) : Prop :=
   Held w ∧ ¬ NotYetAcquired w ∧ RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w ∧ ¬ MandatoryArea w ∧ w.officerHousing = false ∧
   ¬ (w.ground = .unused ∧ ConstructionAsUse w) ∧
-  ¬ (w.ground = .unused ∧ w.insurerHolding = true)
+  ¬ (w.ground = .unused ∧ w.insurerHolding = true) ∧ ¬ DemolitionExempt w
 
 /-! ## 다른 법인의 주식: 구 법 제18조의3 제1항 제1호(~1990), 제2항 제1호(1991~1998) -/
 
@@ -291,8 +308,8 @@ def World.base : World :=
     constructionContinued := false, bookValue := none, fromSpecificLender := false, freeShare := false, taxedBonusShare := false, related := True,
     loanSubstance := True, businessRelated := False, delayJustified := False, claimAbsent := False,
     ownPurpose := False, directlyUsed := False, gracePassed := True, justified := False, titleValid := True,
-    mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, revenueMet := False,
+    mainLine := False, noMinimumAreaRule := false, officerHousing := false, insurerHolding := false, demolishedOn := none, demolitionForeseen := False, revenueMet := False,
     mandatoryHolding := False, blocksPurpose := True, beneficialOwner := True, excludedShare := False,
-    publicFunds := False }
+    publicFunds := False, otherListedMet := False }
 
 end VJK.CIT.Interest

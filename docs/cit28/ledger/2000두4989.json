@@ -184,16 +184,28 @@
      "prop": "w.ground = .excessLand"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "원고가 이를 취득한 1993. 8. 20.경부터 반환할 때까지는 쟁점토지를 취득, 보유하고 있었던 것이므로",
+     "prop": "w.titleValid",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s10",
+      "quote": "이러한 원심의 판단은 정당하고"
+     }
+    }
+   ],
    "conclusion": {
     "src": "s14",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
    "status": "proved",
-   "goal": "RealtyBody w",
-   "proof": "simp [RealtyBody, hf.f4]\nexact ⟨66116, hf.f2, 27671, hf.f3, by omega⟩",
+   "goal": "Held w ∧ RealtyBody w",
+   "proof": "refine ⟨ha.a1, ?_⟩\nsimp [RealtyBody, hf.f4]\nexact ⟨66116, hf.f2, 27671, hf.f3, by omega⟩",
    "model": "acquired := some 19930820\narea := some 66116\nbaseArea := some 27671\nground := .excessLand\ntitleValid := True",
-   "note": "면적은 ㎡ 소수점 아래를 버렸다. 다툼 가운데 기준면적 초과만 본다. 매매계약 합의해제 뒤에도 반환 전까지 보유한 것인지는 Held(titleValid)의 판단을 전제로 받지 않고 목표에서 뺐다.",
+   "note": "면적은 ㎡ 소수점 아래를 버렸다. 다툼인 '합의해제로 반환했으니 보유 자산이 아니다'를 목표(Held)에 넣었다. a1은 그 다툰 요건 자체에 대한 원심 판단이다(s10이 수긍).",
    "same_case_doctrine": []
   },
   {
