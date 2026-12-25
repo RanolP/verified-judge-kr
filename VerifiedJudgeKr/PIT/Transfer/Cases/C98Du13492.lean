@@ -23,14 +23,12 @@ namespace I1
 [s11] 원문: "법리를 오해하여 판결 결과에 영향을 미친 위법"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s6] 원문: "이 사건 토지" -/
-  f1 : w.asset = some .realEstate
   /-- [s6] 원문: "매도한다는 계약" -/
-  f2 : w.form = some .sale
+  f1 : w.form = some .sale
   /-- [s9] 원문: "1994. 11. 10. 제1차 계약을 합의해제" -/
-  f3 : w.undo = .disputedRescission
+  f2 : w.undo = .disputedRescission
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -39,19 +37,18 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
   intro h
-  exact h.2.1 (Or.inr (Or.inr ⟨hf.f3, ha.a1⟩))
+  exact h.2.1 (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asset := some .realEstate
     form := some .sale
     undo := .disputedRescission }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
