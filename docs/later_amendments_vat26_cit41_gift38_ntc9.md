@@ -4,7 +4,7 @@
 
 ## 결론
 
-- **틀림 7묶음**: vat26 4(여객운송, 의료보건, 교육, 국가 공급), cit41 1(취득가액 `basis`, 네 사실 유형), gift38 2(특정법인의 결손 요건 두 술어). 반례 10건이 컴파일된다.
+- **틀림 7묶음**: vat26 4(여객운송, 의료보건, 교육, 국가 공급), cit41 1(취득가액 `basis`, 네 사실 유형), gift38 2(특정법인의 결손 요건 두 술어). 반례 11건이 컴파일된다.
 - **지금 대장의 증명에 미치는 영향: 없음.** 관련 술어를 쓰는 사건은 모두 개정 전 사실이거나 방향이 같다(아래 표).
 - 법률 조문(부가가치세법 §12·§26)을 근거로 한 규칙과 gift38·ntc9의 나머지 대부분은 **확인 못 함**이다. 시간 안에 판을 대조하지 못했다.
 
@@ -38,62 +38,153 @@ cit41의 c1~c4는 사실 유형(채권 적격, 공익법인, 외국자회사, �
 | `basis` | 2012두16084 (`.debtSwap` 사실, 목표 정리 없음) | 없음. 증명이 없다 |
 | 특정법인 | 2008두6813-1 (`SpecificLossCorp`) | 없음. 증여일 2003. 12. 29. |
 
-영향 확인은 위 술어 이름을 쓰는 사건 파일을 grep해 결론 방향과 날짜를 본 것이다. 다른 술어를 거쳐(`Exempt`, `Lawful`, `IncidentalExempt`) 닿는 사건은 전수로 보지 않았다.
+영향 확인 방법: 영역의 사건 파일에서 결론 정리를 모두 grep했다.
+
+- vat26: 사건번호가 20xx인 사건 가운데 면세를 긍정하는 정리는 2001두10011, 2007두15926(시설대여), 2012두28636(식료품) 셋이다. 뒤의 둘은 틀림 술어를 쓰지 않는다. 사건번호가 19xx인 사건은 사실이 가장 이른 시행일(2004. 1. 1.)보다 앞선다.
+- cit41: `OfficeRight`·`OfficeWrong` 정리 7건의 방법은 `.deferredRent`, `.exchange`, `.selfMade`, `.mergedAsset`, `.contributionShare`뿐이다. 틀림인 네 방법(`.purchase`, `.gift`, `.debtSwap`, `.other`)을 쓰는 증명은 없다.
+- gift38: `¬ Lawful` 증명 가운데 `lossCorp` 필드를 쓰는 것이 없다(`calcOk`, `gain`, `decree` 등 다른 요건을 쓴다). `SpecificLossCorp` 정리는 2008두6813-1 하나다.
 
 ## 규칙별 판정
 
+"확인 못 함"의 "미대조"는 원문이 없는 것이 아니라 못 본 것이고, "법리"는 판례 법리라 대조할 조문 판을 잡지 않은 것이다.
+
 ### vat26
 
-| 규칙 | 판정 |
-|---|---|
-| `TransportExempt`, `CarFerry` | 틀림 |
-| `MedicalAct`, `QualifiedSupplier`, `MedicalExempt` | 틀림 |
-| `EducationExempt` | 틀림 |
-| `GovernmentSupply` | 틀림 |
-| `TechServiceExempt`, `ForeignTechExempt`, `IndividualTechService`, `QualifiedTechBusiness` | 맞음: 마지막 경계(1999)가 삭제 자체다. 뒤의 재도입은 §35 diff에서 못 봄 |
-| `StartedBefore1999`, `StartedFrom2002` | 맞음: 부칙의 개시 기준 |
-| `OccasionalService` | 맞음: 1991 삭제 뒤의 재도입(17460)은 `PerformancePayService`가 받는다 |
-| `PerformancePayService`, `PersonalService` | 확인 못 함: 18626(2005)은 요건 유지로 보였다. 2013년 뒤 "고용 외의 형태로 타인 사용" 문구의 시행일과 학술연구 범위를 미대조 |
-| `FuneralExempt` | 맞음: 2012년까지의 §29 diff에 장의 변경 없음. 2013년 뒤 §35는 미대조 |
-| `WasteExempt` | 맞음: 2008년 "감염성"→"의료폐기물" 용어 변경(20478)만 봄. 필드 이름은 옛 용어다. 2013년 뒤 미대조 |
-| `CoreFinance` | 확인 못 함: §33·§40이 여러 번 바뀌었고(18175, 21304 등) 내용 미대조 |
-| `LeaseFinance` | 확인 못 함: §33 미대조 |
-| `QuasiLoanInterestExempt` | 확인 못 함: §33 미대조 |
-| `FoodExempt`, `PrimaryOnly` | 확인 못 함: §28·§34 미대조, 별표 본문 없음 |
-| `BrinedFoodExempt` | 확인 못 함: 별표 본문 없음 |
-| `HousingExempt` | 확인 못 함: 영의 주택 임대 조문 미대조 |
-| `Incidental`, `IncidentalExempt` | 확인 못 함: §3 미대조 |
-| `AgentBodyExempt` | 확인 못 함: 조특령 §106이 2007년 뒤 여러 번 바뀜(21307, 22037, 22583 등). 제외 업종 미대조 |
-| `PublicOrgExempt` | 확인 못 함: 2006년 학술연구단체 추가는 규칙에 없음(앞 검토의 사람 결정 사항). 2015년 뒤 §45 미대조 |
-| `ListedGovAgent` | 확인 못 함: 12568(1989. 1. 1.)의 구 §38 목록에서 "인삼경작조합"이 사라지고 인삼협동조합·지정검사기관이 보인다. 경작조합이 이름만 바뀐 것인지 확인할 인삼 관련 법률을 읽지 않았다. 목록 자체도 뒤에 없어지는데 규칙에는 날짜가 없다. **틀림일 가능성이 있어 먼저 볼 것** |
-| `AdmissionService`, `LotterySupply`, `BookExempt`, `PublicPhoneExempt`, `BroadcastExempt`, `LandExempt`, `GratisToStateExempt`, `ReturnBenefit`, `DonatedImportExempt` | 확인 못 함: 법률 §12·§26의 판을 대조하지 않았다 |
-| `MainExempt`, `Exempt` | 위 규칙의 합이라 위 틀림을 물려받는다 |
+| 규칙 | 근거 조문 | 마지막 시기 경계 | 판정 | 뒤 개정 / 이유 |
+|---|---|---|---|---|
+| `TransportExempt` | 법 §12①6·영 §31 | 없음 | 틀림 | 18175: 고속철도 제외 (위 표) |
+| `CarFerry` | 영 §31 | 없음 | 틀림 | `TransportExempt`의 유일한 제외라 고속철도가 빠진다 |
+| `CoreFinance` | 법 §12①10·영 §33 | 2002. 1. 1. | 확인 못 함 | §33·§40 개정 내용 미대조 |
+| `AdmissionService` | 법 §12①15 | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `Incidental` | 법 §12③·영 §3 | 없음 | 확인 못 함 | 미대조 |
+| `LotterySupply` | 법 §12①8 | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `OccasionalService` | 영 §35 1호(타) | 1991. 1. 1. | 맞음 | 17460의 재도입은 `PerformancePayService`가 받는다 |
+| `PerformancePayService` | 영 §35 1호(타)→(파) | 2002. 1. 1. | 확인 못 함 | 2013년 뒤 타인 사용 문구의 시행일 미대조 |
+| `PersonalService` | 영 §35 | 없음(하위 규칙에만) | 확인 못 함 | 학술연구용역 범위 미대조 |
+| `MedicalAct` | 영 §29 | 없음 | 틀림 | 22578: 미용 성형 제외를 담지 않는다 |
+| `QualifiedSupplier` | 영 §29·법리 | 없음 | 맞음 | 자격 요건 변경은 §29 diff 앞부분에서 못 봄 |
+| `MedicalExempt` | 영 §29 1·2호 | 없음 | 틀림 | 22578 (위 표) |
+| `FuneralExempt` | 영 §29 | 없음 | 맞음 | 2012년까지 diff 앞부분에서 장의 변경 못 봄 |
+| `WasteExempt` | 영 §29 11호 | 없음 | 맞음 | 20478 용어 변경(의료폐기물)만 봄 |
+| `EducationExempt` | 법 §12①5·영 §30 | 없음 | 틀림 | 22578 (위 표) |
+| `LeaseFinance` | 영 §33①11 | 없음 | 확인 못 함 | 미대조 |
+| `GovernmentSupply` | 법 §12①17·영 §38 | 없음 | 틀림 | 18175, 19330, 22932 (위 표) |
+| `AgentBodyExempt` | 조특법 §106①6·영 §106⑧ | 2006. 7. 1. | 확인 못 함 | 2007년 뒤 §106 개정의 제외 업종 미대조 |
+| `PrimaryOnly` | 영 §28 | 없음 | 확인 못 함 | §28·§34 미대조, 별표 본문 없음 |
+| `FoodExempt` | 법 §12①1·영 §28 | 없음 | 확인 못 함 | 위와 같음 |
+| `BookExempt` | 법 §12①7 | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `PublicOrgExempt` | 법 §12①16·영 §37 | 없음 | 확인 못 함 | 19330 학술연구단체 추가는 규칙에 없음. 2015년 뒤 §45 미대조 |
+| `ListedGovAgent` | 구 영 §38 | 없음 | 확인 못 함 | 12568(1989) 목록 변경. 인삼 관련 법률 미열람. 틀림 가능성 |
+| `PublicPhoneExempt` | 법 §12①8 | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `BrinedFoodExempt` | 시행규칙 별표 1 구분 12 | 없음 | 확인 못 함 | 별표 본문 없음 |
+| `QuasiLoanInterestExempt` | 영 §33①·② | 없음 | 확인 못 함 | 미대조 |
+| `TechServiceExempt` | 영 §35 2호(다) | 1999. 1. 1. | 맞음 | 경계가 삭제(15973) 자체 |
+| `ForeignTechExempt` | 영 §35 2호(다) | 1999. 1. 1. | 맞음 | 같음 |
+| `IndividualTechService` | 영 §35 1호(다)·2호(다) | 1999. 1. 1. | 맞음 | 같음 |
+| `QualifiedTechBusiness` | 영 §35 2호(다) | 1999. 1. 1. | 맞음 | 같음 |
+| `ReturnBenefit` | 법 §12①18·법리 | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `GratisToStateExempt` | 법 §12①18 | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `LandExempt` | 법 §12① | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `HousingExempt` | 법 §12①·영 §34 | 없음 | 확인 못 함 | 미대조 |
+| `BroadcastExempt` | 법 §12①7 | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `DonatedImportExempt` | 법 §12②5 | 없음 | 확인 못 함 | 법률 판 미대조 |
+| `StartedBefore1999` | 15973 부칙 §4 | 1999. 1. 1. | 맞음 | 부칙의 개시 기준 |
+| `StartedFrom2002` | 17460 부칙 §3④ | 2002. 1. 1. | 맞음 | 부칙의 개시 기준 |
+| `MainExempt` | 위 면세 규칙의 합 | - | 틀림 | 틀림인 규칙을 물려받음 |
+| `IncidentalExempt` | 법 §12③ | 없음 | 확인 못 함 | 부수성 미대조 |
+| `Exempt` | `MainExempt ∨ IncidentalExempt` | - | 틀림 | 물려받음 |
 
 ### cit41
 
-| 규칙 | 판정 |
-|---|---|
-| `basis`(`.purchase`, `.gift`, `.debtSwap`, `.other`), 그에 기대는 `OfficeRight`·`OfficeWrong` | 틀림 |
-| `basis`(`.selfMade`, `.exchange`, `.deferredRent`), `eraOfDate` | 맞음: 법 §41의 2011·2019 개정과 영 §72의 2014년 3월 뒤 추가 줄에서 이 방법의 측정치 변경을 못 봄 |
-| `basis`(`.contributedAsset`, `.mergedAsset`, `.mergerShare`, `.contributionShare`) | 확인 못 함: 29529(2019)의 §72 변경 줄을 모두 읽지 않았다 |
-| `InterestIncluded`, `RentSettled`, `GoodwillAcquired`, `LossRealized`, `RevaluationIgnored`, `ClosingIsPresumptive`, `SurtaxInterestIncluded`, `SupplementaryAllowed`, `NotOverSupplementary` | 확인 못 함: 관련 조문(법 §42, 영 §89, 특별부가세 폐지 등) 미대조 |
+| 규칙 | 근거 조문 | 마지막 시기 경계 | 판정 | 뒤 개정 / 이유 |
+|---|---|---|---|---|
+| `eraOfDate` | 법 §41, 영 §72 / 구 법 §17, 구 영 §37 | 2010. 7. 1. | 맞음 | 시기 구분 함수 |
+| `basis .purchase` | 법 §41① 1·1의2, 영 §72② 1·1의2 | 2010. 7. 1. | 틀림 | 19193·33265 |
+| `basis .selfMade` | 법 §41① 2, 영 §72② 2 | 2010. 7. 1. | 맞음 | 출력한 diff에서 측정치 변경 못 봄 |
+| `basis .gift` | 영 §72② 5의3·7 | 2010. 7. 1. | 틀림 | 31443 |
+| `basis .debtSwap` | 영 §72② 4의2 | 2010. 7. 1. | 틀림 | 29529 |
+| `basis .other` | 영 §72② 6·7호 | 2010. 7. 1. | 틀림 | 26068·34266 |
+| `basis .exchange` | 영 §72② | 2010. 7. 1. | 맞음 | 위와 같음 |
+| `basis .deferredRent` | 법리 | 2010. 7. 1. | 맞음 | 조문 측정치가 아님 |
+| `basis .contributedAsset` | 영 §72② 3 | 2010. 7. 1. | 확인 못 함 | 29529 변경 줄 일부 미대조 |
+| `basis .mergedAsset` | 영 §72② 3 | 2002. 1. 1.·2010. 7. 1. | 확인 못 함 | 위와 같음 |
+| `basis .mergerShare` | 영 §72② 5 | 2010. 7. 1. | 확인 못 함 | 위와 같음 |
+| `basis .contributionShare` | 영 §72② | 2014~2015 | 확인 못 함 | 위와 같음 |
+| `OfficeRight` | `basis`에 기댐 | 2010. 7. 1. | 틀림 | c1~c4 |
+| `OfficeWrong` | `basis`에 기댐 | 2010. 7. 1. | 틀림 | c5 |
+| `RentSettled` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `InterestIncluded` | 영 §72③1(지금 ④1) | 없음 | 확인 못 함 | 미대조 |
+| `GoodwillAcquired` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `LossRealized` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `RevaluationIgnored` | 법 §42① 단서 | 없음 | 확인 못 함 | 미대조 |
+| `ClosingIsPresumptive` | 영 §89·법리 | 없음 | 확인 못 함 | 미대조 |
+| `SurtaxInterestIncluded` | 구 법 특별부가세·법리 | 없음 | 확인 못 함 | 미대조 |
+| `SupplementaryAllowed` | 영 §89② 2호 | 없음 | 확인 못 함 | 미대조 |
+| `NotOverSupplementary` | 영 §89② | 없음 | 확인 못 함 | 미대조 |
 
 ### gift38
 
-| 규칙 | 판정 |
-|---|---|
-| `SpecificLossCorp`, `LossCorpOk`(그에 기대는 `LossCorp`, `Lawful`) | 틀림 |
-| `CalcOk`, `GainExists`, `BeforeValueOk`, `GainPerShare`, `posPart`, `RawDiff`, `NegativePartExcluded`, `MergerThresholdOk`, `ServiceValuationOk`, `ExchangeFormOk`, `ReorgFormOk`, `ServiceNotLoan`, `NotExemptOffering`, `ListingOriginOk`, `ListingNewShare`, `CauseOk`, `UnderwriterRoute`, `ConvertibleRouteOk`, `GeneralClauseOk`, `LoanClaimOk`, `VoidDecree`, `DecreeOk`, `DeemedDecreeOk`, `ValueIncreaseOk` | 확인 못 함: 2015. 12. 15. 전면 개편 뒤의 §38~§45의5와 영을 조문별로 대조하지 않았다 |
+| 규칙 | 근거 조문 | 마지막 시기 경계 | 판정 | 뒤 개정 / 이유 |
+|---|---|---|---|---|
+| `CalcOk` | 구 법 §41·법리 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `GainExists` | 구 법 §41·§42, §39, 영 §31의2 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `BeforeValueOk` | 구 영 §29②1 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `GainPerShare` | 구 영 §31⑤ | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `posPart` | 법리(zero_floor) | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `RawDiff` | 법리 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `NegativePartExcluded` | 법리 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `LossCorp` | 구 법 §41·영 §31① | 2003. 1. 1. | 틀림 | 12168: 지배법인은 결손 불요 |
+| `LossCorpOk` | 구 법 §41 | 없음 | 틀림 | 12168 (g2) |
+| `SpecificLossCorp` | 구 법 §41 | 2003. 1. 1. | 틀림 | 12168 (g1) |
+| `MergerThresholdOk` | 법 §38·영 §28③2 | 2000. 1. 1. | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `ServiceValuationOk` | 구 법 §42①2·영 §31의9②1 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `ExchangeFormOk` | §35·§39·§42①3 법리 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `ReorgFormOk` | 구 법 §42①3 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `ServiceNotLoan` | 구 법 §42①2 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `NotExemptOffering` | 법 §39 괄호 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `ListingOriginOk` | 법 §41의3①⑥·§41의5 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `ListingNewShare` | 법 §41의3⑥, 6780 부칙 §6 | 2004. 1. 1. | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `CauseOk` | 구 법 §42③ | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `UnderwriterRoute` | 법 §40① 나목 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `ConvertibleRouteOk` | 법 §40① 나목 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `GeneralClauseOk` | 법 §2③·§4①6 | 2016. 1. 1. | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `LoanClaimOk` | 법 §45의5 | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `VoidDecree` | 영 §31⑥ | 영 번호 18177·25195 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `DecreeOk` | 영 §31⑥ | 영 번호 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `DeemedDecreeOk` | 법 §45의5·영 §34의4 | 2016. 2. 5. | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `ValueIncreaseOk` | 구 법 §42④ | 없음 | 확인 못 함 | 2015. 12. 15. 개편 뒤 조문별 미대조 |
+| `Lawful` | 위 요건의 곱 | - | 틀림 | `LossCorpOk`를 물려받음 |
 
 ### ntc9
 
-| 규칙 | 판정 |
-|---|---|
-| `coreItems`, `Required.core`, `Stated`의 공통 사항 | 맞음: 현행 국세징수법 §6①의 여섯 사항이 같다 |
-| `OldInheritance`, `Required.statement`, `EffectiveToAll` | 확인 못 함: 1997년 뒤 상증령의 고지 조문 미대조 |
-| `BasisOmissible`, `Required.localBase` | 확인 못 함: 2011년 뒤 지방세징수법 계열 미대조. `localBase`에는 끝 날짜가 없다 |
-| `Required.incomeBase`, `heirsIncome`, `aggregation` | 확인 못 함: 소득세법 영 §149·§177의 뒤 개정 미대조 |
-| `Required.heirs`, `separate`, `separatePenalties`, `separateSurtax`, `Omitted`, `Defective`, `Qualifies`, `PriorCured`, `NotInPrior`, `VoidableOnly`, `OmissionNotVoid`, `BasisByTotals`, `PerPersonSpecified`, `NotDisputable`, `NotInherited` | 확인 못 함: 법리 규칙이거나 근거 조문 미대조 |
+| 규칙 | 근거 조문 | 마지막 시기 경계 | 판정 | 뒤 개정 / 이유 |
+|---|---|---|---|---|
+| `coreItems` | 국세징수법 §9①·현행 §6① | 없음 | 맞음 | 현행 §6①의 여섯 사항이 같음 |
+| `Required.core` | 같음 | 없음(`BasisOmissible` 예외) | 맞음 | 같음 |
+| `Required.incomeBase` | 구 소득세법 §128·영 §183①, 영 §177 | 1996. 1. 1.(주석) | 확인 못 함 | 미대조 |
+| `Required.statement` | 상속세법 §25의2·§34의7, 영 §19①·§42① | 1997. 1. 1. | 확인 못 함 | 미대조 |
+| `Required.localBase` | 지방세법 §1①5 | 2010. 12. 31.(주석. 코드에는 없음) | 확인 못 함 | 지방세징수법 계열 미대조 |
+| `Required.heirs` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `Required.heirsIncome` | 소득세법 영 §183③, §149②·§177③ | 1996. 1. 1.(주석) | 확인 못 함 | 미대조 |
+| `Required.separate` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `Required.separatePenalties` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `Required.separateSurtax` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `Required.aggregation` | 소득세법 영 §183④, §149③ | 1996. 1. 1.(주석) | 확인 못 함 | 미대조 |
+| `OldInheritance` | 상속세법 영 §19·§42 | 1983. 1. 1.~1997. 1. 1. | 확인 못 함 | 미대조 |
+| `BasisOmissible` | 지방세법 영 §8 2호 단서, 지방세기본법 영 | 2011. 1. 1. | 확인 못 함 | 지방세징수법 영 미대조 |
+| `Omitted` | `Required`에 기댐 | - | 확인 못 함 | 하위 규칙 미확인 |
+| `Stated` | 국세징수법 §9·구 상속세법 | - | 확인 못 함 | 증여 계산명세 부분 미대조 |
+| `Qualifies` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `PriorCured` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `NotInPrior` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `Defective` | `Required`에 기댐 | - | 확인 못 함 | 하위 규칙 미확인 |
+| `VoidableOnly` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `OmissionNotVoid` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `EffectiveToAll` | 상속세법 §25의2·영 §19② | 1997. 1. 1. | 확인 못 함 | 미대조 |
+| `BasisByTotals` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `PerPersonSpecified` | 법리 | 없음 | 확인 못 함 | 법리 |
+| `NotDisputable` | 법리(부과제척기간) | 없음 | 확인 못 함 | 법리 |
+| `NotInherited` | 법리 | 없음 | 확인 못 함 | 법리 |
 
 ## 새 vat26 평가 술어와 판결문 (할 일 4)
 
@@ -123,7 +214,7 @@ cit41의 c1~c4는 사실 유형(채권 적격, 공익법인, 외국자회사, �
 
 ## 반례
 
-아래를 `lake env lean`으로 컴파일했다. vat26은 `fdf9880d`의 규칙을 import했다. cit41·gift38은 작업 트리 규칙을 import해 한 번, `8021552d`의 `Rules.lean` 두 파일 본문을 붙인 임시 파일로 c1~c4·g1·g2를 한 번 더 컴파일해 둘 다 exit 0이었다.
+아래를 `lake env lean`으로 컴파일했다. vat26은 `fdf9880d`의 규칙을 import했다. cit41·gift38은 작업 트리 규칙을 import해 한 번, `8021552d`의 `Rules.lean` 두 파일 본문을 붙인 임시 파일로 c1~c5·g1·g2를 한 번 더 컴파일해 둘 다 exit 0이었다.
 
 ```lean
 import VerifiedJudgeKr.VAT.Exempt.Rules
@@ -168,6 +259,10 @@ theorem c3 : OfficeRight sub := ⟨by simp [RentSettled, sub], .price, rfl, rfl�
 /-- 2016. 3. 1. 정부에서 무상 할당받은 온실가스 배출권. 법령은 0원. -/
 def permit : World := { World.base with acqDate := some 20160301, era := some .r2010, method := .other, officeBasis := some .marketValue }
 theorem c4 : OfficeRight permit := ⟨by simp [RentSettled, permit], .marketValue, rfl, rfl⟩
+
+/-- c1과 같은 사실. 법령대로 장부가액을 쓴 처분을 틀렸다고 증명한다. -/
+def swapRight : World := { swap with officeBasis := some .priorBook }
+theorem c5 : OfficeWrong swapRight := ⟨by simp [RentSettled, swapRight, swap], .priorBook, .marketValue, rfl, rfl, by decide⟩
 end CIT
 
 section Gift
@@ -194,6 +289,7 @@ end Gift
 #print axioms c2
 #print axioms c3
 #print axioms c4
+#print axioms c5
 ```
 
 출력:
@@ -209,5 +305,6 @@ end Gift
 'c2' depends on axioms: [propext]
 'c3' depends on axioms: [propext]
 'c4' depends on axioms: [propext]
+'c5' depends on axioms: [propext]
 exit=0
 ```
