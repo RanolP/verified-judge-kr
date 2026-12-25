@@ -177,7 +177,7 @@
    },
    "partial": {
     "goal": "Outflowed w ∧ Insider w",
-    "proof": "refine ⟨?_, ?_⟩ <;> simp [Outflowed, Insider, hf.f1, hf.f2, hf.f3]"
+    "proof": "refine ⟨?_, ?_⟩ <;> simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]"
    },
    "same_case_doctrine": [
     "manager_misappropriation"

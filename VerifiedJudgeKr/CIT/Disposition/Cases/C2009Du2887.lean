@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s17] 원문: "곧바로 그 인출금 상당액이 사외유출되었다고 보아야 할 것이며"
 
-**미증명** (rule_gap): 경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이다. 지분율·묵인·고소 같은 원자 사실에서 끌어내는 규칙이 없고, willIdentified를 전제로 받으면 순환이다. 상여 본문 요건(Chargeable)만으로는 다툼 없이 성립한다.
+**미증명** (rule_gap): 경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이다. 지분율·묵인·고소 같은 원자 사실에서 끌어내는 규칙이 없고, willIdentified를 전제로 받으면 순환이다. 등기 대표이사의 횡령이라 피용자 예외가 없다는 구절이 없으면 Outflowed와 Chargeable도 증명되지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -40,8 +40,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.willIdentified
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Outflowed w ∧ Insider w := by
-  refine ⟨?_, ?_⟩ <;> simp [Outflowed, Insider, hf.f1, hf.f2]
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Insider w := by
+  simp [Insider, hf.f1]
 
 #assert_no_extra_axioms partial_holding
 

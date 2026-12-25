@@ -189,10 +189,10 @@
     "manager_misappropriation"
    ],
    "unproved_kind": "rule_gap",
-   "unproved_reason": "경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이다. 지분율·묵인·고소 같은 원자 사실에서 끌어내는 규칙이 없고, willIdentified를 전제로 받으면 순환이다. 상여 본문 요건(Chargeable)만으로는 다툼 없이 성립한다.",
+   "unproved_reason": "경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이다. 지분율·묵인·고소 같은 원자 사실에서 끌어내는 규칙이 없고, willIdentified를 전제로 받으면 순환이다. 등기 대표이사의 횡령이라 피용자 예외가 없다는 구절이 없으면 Outflowed와 Chargeable도 증명되지 않는다.",
    "partial": {
-    "goal": "Outflowed w ∧ Insider w",
-    "proof": "refine ⟨?_, ?_⟩ <;> simp [Outflowed, Insider, hf.f1, hf.f2]"
+    "goal": "Insider w",
+    "proof": "simp [Insider, hf.f1]"
    }
   }
  ]

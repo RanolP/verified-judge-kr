@@ -73,6 +73,8 @@
  ],
  "rule_predicates": [
   "Insider",
+  "RealManager",
+  "BookingOutflow",
   "Outflowed",
   "NominalDebtRetention",
   "RecoveryPremised",

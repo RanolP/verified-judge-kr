@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Outflowed w ∧ Insider w := by
-  refine ⟨?_, ?_⟩ <;> simp [Outflowed, Insider, hf.f1, hf.f2, hf.f3]
+  refine ⟨?_, ?_⟩ <;> simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms partial_holding
 

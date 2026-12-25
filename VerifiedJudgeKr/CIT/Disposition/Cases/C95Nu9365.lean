@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s9] 원문: "위 횡령금액에 대한 회수가능성 여부가 위 소득처분의 당부를 좌우하는 것은 아니라고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: recovery_irrelevant
+**미증명** (no_facts): 빠진 사실: 대표이사 소외 1이 실질상 피용자가 아니라는 구절, 또는 법인이 횡령액 채권을 묵인·포기했다는 구절. 이 판결은 피용자 예외를 다루지 않았다. 같은 원자 사실(대표이사·횡령·상여)은 2002두9254에서 유출이 아닌 것으로 끝났다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,13 +34,11 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "소외 1에 대한 상여로 소득처분" -/
   f3 : w.disposed = some .bonus
 
-theorem holding (w : World) (hf : Findings w) : Chargeable w := by
-  refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inl ⟨?_, ?_⟩⟩⟩
-  · simp [Outflowed, Insider, hf.f1, hf.f2]
-  · simp [Insider, hf.f1]
-  · simp [Received, hf.f2]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Insider w ∧ Received w := by
+  exact ⟨Or.inl hf.f1, by simp [Received, hf.f2]⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

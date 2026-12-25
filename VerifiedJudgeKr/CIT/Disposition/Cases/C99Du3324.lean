@@ -35,7 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.gain = some .misappropriated
 
 theorem holding (w : World) (hf : Findings w) : ActualChargeable w := by
-  exact ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inr hf.f3⟩
+  refine ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inr ⟨hf.f3, ?_⟩⟩
+  simp [EmployeeRetention, RealManager, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -77,7 +78,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Chargeable w := by
   refine Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩
-  · simp [Outflowed, Insider, hf.f1, hf.f2, hf.f3]
+  · simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]
   · simp [Insider, hf.f1, hf.f2]
   · simp [Received, hf.f3]
 

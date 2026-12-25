@@ -7,9 +7,16 @@
 ## 구조
 
 - 원자 사실(`position`, `booking`, `gain`, `fundUse`, `disposed`, `estimated`, `benefit` 등)은 `Findings`, 법원의 평가는 `Assessments`(Prop)로만 받는다.
-- 사외유출(`Outflowed`)은 장부 처리나 이득의 유형에서 나온다. "특별한 사정" 꼴의 예외는 본문에 넣지 않고 따로 정의했다
-  (`NominalDebtRetention`, `RecoveryPremised`, `EmployeeRetention`, `DebtRetention`, `InKindRetention`, `CompanyUse`, `retained`).
-  그 예외를 다툰 적법 판결은 예외 부정을 함께 담은 목표를 증명한다.
+- 사외유출(`Outflowed`)은 장부 처리(`BookingOutflow`)나 이득의 유형에서 나온다.
+  - 장부 처리 갈래는 `¬ retained`를 함께 요구한다. [법리] "특별한 사정이 없는 한" 사외유출이고 그 사정은 법인이
+    증명한다(2000두3726 s8). 판결이 사정의 유무를 말하지 않으면 유출도 유보도 정해지지 않는다. 당사자가 증명할
+    예외를 본문에 `¬`로 두고 구절이 있을 때만 전제로 받는 방식은 `VAT/InputTax`의 `FalseSupplier`와 같다.
+  - 가수금 갈래는 `¬ nominalDebt`도 요구한다(같은 문장의 "명목만의 가공채무").
+  - 횡령 갈래와 `ActualChargeable`은 `¬ EmployeeRetention`을 요구한다(2002두9254: 묵인·포기 등이 "있는 경우에만"
+    사외유출). 직무를 수행한 실질적 경영자(`RealManager`)는 피용자 예외에서 뺀다. 같은 판결이 "대표이사 또는 실질적
+    경영자"와 "피용자"를 나누어 말한다. 등기 대표이사는 피용자일 수 있어 빼지 않는다.
+  - 유용·개인사용 갈래에는 `retained`를 걸지 않았고, `RecoveryPremised`·`CompanyUse`·`DebtRetention` 밖의 예외도
+    본문에 걸지 않았다(아래 "규칙끼리의 충돌").
 - `ActualDividend`는 출자자에 대한 현실귀속 배당과세다(2003두1059). `DeemingBarred`는 귀속자 지위 `attributee`를 본다.
 - `Chargeable`은 시행령 제106조 제1항 제1호·제2항(구 제94조의2)의 귀속자별 처분을 옮겼다. `Voided`, `DividendAllowed`,
   `PersonalDisposalAllowed`, `CompanyUse`는 포함하지 않는 별도 차단 사유다.
@@ -43,9 +50,13 @@
 
 - `CompanyUse`(2003두1059, 사업 사용분 과세 불가)와 insider_credit(2000두3726 s9, 이후 사업 사용은 영향 없음):
   2000두3726에 `fundUse` 사실을 넣으면 위법 목표 `CompanyUse`와 적법 목표 `Outflowed`가 함께 증명된다. 조문의 우선순위 근거는 찾지 못했다.
+- `RecoveryPremised`(횡령 ∧ ¬willIdentified)와 `Outflowed`·`Chargeable`의 횡령 갈래는 함께 설 수 있다.
+  "동일시할 수 없는 특별한 사정은 주장자가 증명한다"(2007두23323 계열)를 본문 `¬`로 걸면 그 구절이 없는 95누9365·99두3324
+  증명이 영향을 받는다. 이번에는 걸지 않았다. 지금 대장에 `¬ w.willIdentified` 전제를 가진 쟁점은 없다.
+- `retained`와 유용·개인사용 갈래도 함께 설 수 있다. 지금 대장에 `w.retained` 전제를 가진 쟁점은 없다.
 - `Chargeable`과 차단 사유(`Excluded`, `Voided`, `CompanyUse`, `DividendAllowed`)는 연결돼 있지 않아 동시에 성립할 수 있다.
 - `Representative`: 구 시행령 괄호는 지분 30% 임원을 "대표자로 한다"고 적는데 규칙은 등기 대표자도 함께 대표자로 둔다.
-- `ActualChargeable`에는 대여금·회수 전제 예외가 없다.
+- `ActualChargeable`에는 대여금·회수 전제 예외가 없다(피용자 예외는 있다).
 
 ## 해석이 들어간 곳(사람 확인 필요)
 
