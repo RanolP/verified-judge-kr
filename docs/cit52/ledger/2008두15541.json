@@ -1536,7 +1536,7 @@
     "proof": "have _ := hf\nexact ⟨ha.a1, ha.a2⟩"
    },
    "model": "decreeBefore := some 17457\nform := .lending\nprice := 1300\nfixedTerm := true\ntoBusiness := true\ntiesFromTaxpayer := [.investee (some 300)]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, by decide, rfl, rfl, ⟨some 300, 0, false, by simp [model]⟩, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ?_⟩⟩\nsimp [model, World.base]",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, by decide, rfl, rfl, ⟨some 300, 0, false, by simp [model]⟩, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_⟩⟩\nsimp [model, World.base]",
    "same_case_doctrine": []
   },
   {

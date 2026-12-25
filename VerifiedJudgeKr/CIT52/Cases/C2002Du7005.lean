@@ -4,6 +4,7 @@ import VerifiedJudgeKr.CIT52.Rules
 # 대법원 2004-02-13 선고 2002두7005 (법인세부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2004-02-13_2002두7005.md` (sha256 `e010360add999238…`).
+제1심: 서울행정법원 2001-07-24 선고 2001구419, precedent-kr `세무/하급심/서울행정법원_2001-07-24_2001구419.md` (sha256 `5517405cdc427a51…`).
 문장 대장: `docs/cit52/ledger/2002두7005.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -25,7 +26,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: new_share
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제20조" -/
   f1 : w.lawBefore = some 5581
@@ -37,6 +38,9 @@ structure Findings (w : World) : Prop where
   f4 : w.asset = .unlistedShare
   /-- [s10] 원문: "원고 및 소외 1 회사는 동일인 내지 가족 등이 발행주식 총수의 100분의 30 이상을 출자하고 있는" -/
   f5 : ∃ r, 300 ≤ r ∧ Tie.investee (some r) ∈ w.tiesFromTaxpayer
+  /-- [제1심 서울행정법원 2001-07-24 선고 2001구419 · b10] 원문: "1996. 7. 23. 10억 원(액면가 10,000원, 100,000주)"
+  상급심에서 파기·배척되지 않음: 제1심 처분 경위의 신주 인수일이다. 원심(2001누13296) 본문은 저장소에 없다. 대법원이 전한 원심 판단(s10)은 제1심 이유와 문장이 거의 같고 인수일은 다투어진 흔적이 없다. -/
+  f6 : 19960723 ≤ w.actDate
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -49,7 +53,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
   obtain ⟨r, hr, hmem⟩ := hf.f5
   refine ⟨Or.inl ⟨.investee (some r), hmem, ?_⟩, ?_, ha.a1⟩
   · simp only [TieQualifies]
-    exact Or.inl hr
+    exact Or.inl (Or.inr ⟨hr, by simp [decreeHas, hf.f2], Or.inr (Nat.le_trans (by decide : (19920101 : Nat) ≤ 19960723) hf.f6)⟩)
   · simp only [TypeMet, hf.f3]
     exact ⟨ha.a2, Or.inl (by simp [OldLaw, hf.f1])⟩
 
@@ -58,6 +62,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    actDate := 19960723
     lawBefore := some 5581
     decreeBefore := some 15970
     form := .newShare
@@ -68,7 +73,7 @@ def model : World :=
     comparableFit := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨300, by decide, by simp [model, World.base]⟩⟩, ⟨by simp [model, World.base], ⟨0, .comparable { amount := 0 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide⟩⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨300, by decide, by simp [model, World.base]⟩, by decide⟩, ⟨by simp [model, World.base], ⟨0, .comparable { amount := 0 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 
@@ -85,7 +90,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: new_share
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제20조" -/
   f1 : w.lawBefore = some 5581
@@ -97,6 +102,9 @@ structure Findings (w : World) : Prop where
   f4 : w.asset = .unlistedShare
   /-- [s10] 원문: "원고 및 소외 1 회사는 동일인 내지 가족 등이 발행주식 총수의 100분의 30 이상을 출자하고 있는" -/
   f5 : ∃ r, 300 ≤ r ∧ Tie.investee (some r) ∈ w.tiesFromTaxpayer
+  /-- [제1심 서울행정법원 2001-07-24 선고 2001구419 · b10] 원문: "1996. 7. 23. 10억 원(액면가 10,000원, 100,000주)"
+  상급심에서 파기·배척되지 않음: 제1심 처분 경위의 신주 인수일이다. 원심(2001누13296) 본문은 저장소에 없다. 대법원이 전한 원심 판단(s10)은 제1심 이유와 문장이 거의 같고 인수일은 다투어진 흔적이 없다. -/
+  f6 : 19960723 ≤ w.actDate
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -109,7 +117,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
   obtain ⟨r, hr, hmem⟩ := hf.f5
   refine ⟨Or.inl ⟨.investee (some r), hmem, ?_⟩, ?_, ha.a1⟩
   · simp only [TieQualifies]
-    exact Or.inl hr
+    exact Or.inl (Or.inr ⟨hr, by simp [decreeHas, hf.f2], Or.inr (Nat.le_trans (by decide : (19920101 : Nat) ≤ 19960723) hf.f6)⟩)
   · simp only [TypeMet, hf.f3]
     exact ⟨ha.a2, Or.inl (by simp [OldLaw, hf.f1])⟩
 
@@ -118,6 +126,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    actDate := 19960723
     lawBefore := some 5581
     decreeBefore := some 15970
     form := .newShare
@@ -128,7 +137,7 @@ def model : World :=
     comparableFit := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨300, by decide, by simp [model, World.base]⟩⟩, ⟨by simp [model, World.base], ⟨0, .comparable { amount := 0 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide⟩⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨300, by decide, by simp [model, World.base]⟩, by decide⟩, ⟨by simp [model, World.base], ⟨0, .comparable { amount := 0 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 

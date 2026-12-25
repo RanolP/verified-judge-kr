@@ -4,7 +4,7 @@
  "sets": {
   "holdout": {
    "issues": 44,
-   "sentences_used": 274,
+   "sentences_used": 275,
    "lower_court_premises": 5,
    "proved": 20,
    "assessments": 42,
@@ -18,8 +18,8 @@
   },
   "calibration": {
    "issues": 90,
-   "sentences_used": 538,
-   "lower_court_premises": 53,
+   "sentences_used": 540,
+   "lower_court_premises": 55,
    "proved": 44,
    "assessments": 89,
    "with_assess": 43,

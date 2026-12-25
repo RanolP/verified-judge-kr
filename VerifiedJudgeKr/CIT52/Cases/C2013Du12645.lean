@@ -48,7 +48,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.ownPurpose
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  exact Or.inr (Or.inr ⟨hf.f3, ha.a1⟩)
+  exact Or.inr (Or.inr (Or.inr ⟨hf.f3, ha.a1⟩))
 
 #assert_no_extra_axioms holding
 

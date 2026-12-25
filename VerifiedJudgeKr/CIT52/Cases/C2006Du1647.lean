@@ -56,7 +56,7 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : OverdraftAgreed w ∧ ∀ r, MarketRate w r → r ≤ w.price := by
   have _ := ha
-  have hoa : OverdraftAgreed w := by simp [OverdraftAgreed, hf.f4, hf.f5, hf.f6, hf.f7]
+  have hoa : OverdraftAgreed w := by simp [OverdraftAgreed, decreeHas, hf.f2, hf.f8, hf.f4, hf.f5, hf.f6, hf.f7]
   have h11 : ¬ Rate2011On w := by simp [Rate2011On, decreeHas, hf.f2]
   have h09 : ¬ Rate2009On w := by simp [Rate2009On, decreeHas, hf.f2]
   have h07 : ¬ Rate2007On w := by simp [Rate2007On, decreeHas, hf.f2]

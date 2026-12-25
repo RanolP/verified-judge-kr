@@ -85,7 +85,7 @@ def model : World :=
     tiesFromTaxpayer := [.investee (some 300)] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ?_, trivial, by simp [model, World.base]⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, trivial, by simp [model, World.base]⟩⟩
   intro c hc
   simp [ComparableOk, model, World.base] at hc
 
@@ -164,7 +164,7 @@ def model : World :=
     tiesFromTaxpayer := [.investee (some 300)] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ?_, trivial, by simp [model, World.base]⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, trivial, by simp [model, World.base]⟩⟩
   intro c hc
   simp [ComparableOk, model, World.base] at hc
 

@@ -65,7 +65,7 @@ theorem partial_holding (w : World) (hf : Findings w) : Related w ∧ ∀ r, Mar
     rcases hc with hn | ho | hh
     · have := hf.f7 hn
       omega
-    · exact ho.2.2
+    · exact ho.2.2.2.2
     · simp [Housing2004On, decreeHas, hd] at hh
 
 #assert_no_extra_axioms partial_holding
