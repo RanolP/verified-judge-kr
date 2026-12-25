@@ -35,8 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.record = .bondRegister
   /-- [s30] 원문: "소외 2가 원고 앞으로 최초로 명의신탁한 기명식 전환사채이므로" -/
   f4 : w.origin = .initial
-  /-- [s19] 원문: "원심판단에 논리와 경험의 법칙에 반하여 자유심증주의의 한계를 벗어나거나 필요한 심리를 다하지 않은 잘못이 없다" -/
-  f5 : w.consent = none
+  /-- [s17] 원문: "원고가 소외 2에게 이 사건 각 전환사채의 주식전환 등에 관한 포괄적인 권한을 위임한 것으로 보인다는 원심의 사실인정" -/
+  f5 : w.consent = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -61,7 +61,8 @@ def model : World :=
     asset := .bond
     record := .bondRegister
     origin := .initial
-    ownerDiffers := True }
+    ownerDiffers := True
+    consent := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

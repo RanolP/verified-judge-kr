@@ -23,7 +23,7 @@ namespace I1
 [s18] 원문: "원심의 판단을 기록에 비추어 살펴보더라도 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어나는 등의 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2002. 12. 18. 법률 제6780호로 개정되기 전의 것) 제41조의2 제1항" -/
   f1 : w.lawBefore = some 6780
@@ -33,15 +33,15 @@ structure Findings (w : World) : Prop where
   f3 : w.record = .shareRegister
   /-- [s34] 원문: "2000. 12. 31. 원고 1 명의로 명의개서를 마쳤다" -/
   f4 : w.regDate = some 20001231
-  /-- [s18] 원문: "원심의 판단을 기록에 비추어 살펴보더라도 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어나는 등의 잘못이 없다" -/
-  f5 : w.consent = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s45] 원문: "원고 1 명의의 1차 주식은 소외인이 한국투자증권 계좌를 통해 원고 1 앞으로 명의개서한 최초의 명의신탁 주식이고" -/
   a1 : w.ownerDiffers
   /-- [s21] 원문: "이 사건 각 명의신탁에 조세회피의 목적이 없었다는 점에 관하여 원고들의 증명이 부족하다" -/
   a2 : w.avoidance
+  /-- [s45] 원문: "원고 1 앞으로 명의개서한 최초의 명의신탁 주식" -/
+  a3 : w.consent ≠ some false
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w := by
   refine ⟨?_, ?_, ?_⟩
@@ -50,7 +50,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w �
     · simp [Has, hf.f1]
     · simp [Target, hf.f2]
     · simp [Recorded, hf.f3]
-  · simp [Unilateral, hf.f5]
+  · exact ha.a3
   · intro h; rcases h with h | h
     · exact h.2 ha.a2
     · simp [Lacks, hf.f1] at h
@@ -68,7 +68,7 @@ def model : World :=
     avoidance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -164,7 +164,7 @@
    "status": "proved",
    "proof": "refine ⟨?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · simp [Lacks, hf.f1] at h",
    "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nownerDiffers := True\navoidance := True",
-   "note": "본문 요건만 증명했다. 조세회피 목적은 원심이 ‘조세회피와 상관없는 뚜렷한 목적에서 이루어졌다고 볼 수 없’고 ‘사소한 조세경감이 생기는 것에 불과하다고 보기 어렵다’고 했을 뿐 목적이 있다고 적극적으로 판단한 구절이 아니어서 w.avoidance를 전제로 받지 않았다(¬ NoAvoidance w는 증명하지 않음). 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
+   "note": "조세회피 목적은 증명 부족 판단이어서 추정에 따라 w.avoidance로 받았다(a2). 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "same_case_doctrine": []
   },
   {

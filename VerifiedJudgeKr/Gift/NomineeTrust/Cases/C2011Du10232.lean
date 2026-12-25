@@ -119,8 +119,8 @@ structure Findings (w : World) : Prop where
   f3 : w.record = .shareRegister
   /-- [s31] 원문: "이 사건 각 주식 중 2005. 12. 31. 명의개서가 된 부분" -/
   f4 : w.regDate = some 20051231
-  /-- [s16] 원문: "원심판결의 위 부분 판단에 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어난 잘못이 없다" -/
-  f5 : w.consent = none
+  /-- [s30] 원문: "원고의 부 소외인은 원고의 대리인으로서 원고 명의로" -/
+  f5 : w.consent = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -151,7 +151,8 @@ def model : World :=
     record := .shareRegister
     regDate := some 20051231
     ownerDiffers := True
-    avoidance := True }
+    avoidance := True
+    consent := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
