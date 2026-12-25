@@ -901,12 +901,6 @@
      "prop": "w.claimed = some .ireland"
     },
     {
-     "name": "f2",
-     "src": "s10",
-     "quote": "미국법인인 Intellectual Ventures Global Licensing",
-     "prop": "w.ownerState = some .us"
-    },
-    {
      "name": "f3",
      "src": "b25",
      "quote": "피고는 위 조세심판원의 결정 취지에 따라 재조사를 하여 이 사건 사용료 소득의 수익적 소유자는 소외 6 회사, 소외 7 회사 및 그 투자자이고, 이들 대부분의 거주지가 미국이므로 한·미 조세협약 제14조 제1항에서 정한 원천세율(15%)이 적용되어야 한다고 보아 징수 및 부과세액을 70,653,165,000원(= 본세 64,230,150,000원 + 원천징수불이행가산세  6,423,015,000원)으로 감액하는 경정처분을 하였다",
@@ -935,6 +929,13 @@
      "src": "s10",
      "quote": "이러한 형식과 실질의 괴리는 오로지",
      "prop": "w.avoidancePurpose"
+    },
+    {
+     "name": "a4",
+     "src": "s10",
+     "quote": "미국법인인 Intellectual Ventures Global Licensing",
+     "prop": "w.ownerState = some .us",
+     "note": "법적 평가(누가 실질귀속자인가의 지목)가 술어에 들어 있어 인정사실에서 옮김. s10은 원심의 판단이다. 대법원 s12는 이유설시에 부적절한 부분이 있다고 하면서 조약을 적용할 수 없다는 결론을 수긍했다. 부적절한 부분이 어디인지는 적지 않았고, 이 지목을 배척한다는 말은 없다."
     }
    ],
    "doctrines_used": [
@@ -950,7 +951,7 @@
     "substance"
    ],
    "goal": "¬ Shielded w",
-   "proof": "refine not_shielded_of_states (s := .ireland) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)\nsimp [hf.f2]",
+   "proof": "refine not_shielded_of_states (s := .ireland) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)\nsimp [ha.a4]",
    "note": "theorem은 한·아일랜드 조약 배제만 다룬다(약한 목표). 처분 상대방은 대법원 본문에 없어 제1심 기초사실(b25)에서 옮겼다. 과세관청이 든 수익적 소유자(소외 6·7 회사와 투자자)는 원심이 인정한 실질귀속자(IV US)와 다르다. b25에서 받는 것은 명의자(IV IL)가 아닌 뒤의 자를 귀속자로 보아 과세했다는 점이다. 가산세(원천징수의무자의 알 수 있었는지)는 담지 않았다."
   },
   {
