@@ -25,14 +25,17 @@ namespace I1
 **미증명** (rule_gap): 다툼은 시효취득의 취득시기와 그에 따른 부과제척기간 만료이다. 규칙에 취득시기와 제척기간 조문이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 이 사건 부동산을 취득한 시기" -/
   f1 : w.subject = .property
   /-- [s8] 원문: "시효취득을 원인으로" -/
   f2 : w.cause = .prescription
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "20년의 점유취득시효가 완성된" -/
-  f3 : w.prescriptionDone
+  a1 : w.prescriptionDone
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -41,8 +44,8 @@ def model : World :=
     cause := .prescription
     prescriptionDone := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

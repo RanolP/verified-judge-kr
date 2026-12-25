@@ -90,15 +90,17 @@
      "src": "s8",
      "quote": "시효취득을 원인으로",
      "prop": "w.cause = .prescription"
-    },
-    {
-     "name": "f3",
-     "src": "s8",
-     "quote": "20년의 점유취득시효가 완성된",
-     "prop": "w.prescriptionDone"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "20년의 점유취득시효가 완성된",
+     "prop": "w.prescriptionDone",
+     "note": "원심의 판단을 이 법원이 s8에서 \"정당\"하다고 수긍. 취득시효 완성은 법적 평가라 인정사실에서 옮김"
+    }
+   ],
    "doctrines_used": [],
    "model": "subject := .property\ncause := .prescription\nprescriptionDone := True",
    "unproved_kind": "rule_gap",

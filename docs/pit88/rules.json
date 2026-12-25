@@ -36,7 +36,8 @@
   "permitEvasion",
   "nameRecoveryOnly",
   "substantivelyGratuitous",
-  "shamRescission"
+  "shamRescission",
+  "void"
  ],
  "rule_predicates": [
   "InScope",

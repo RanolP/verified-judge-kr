@@ -92,14 +92,7 @@
     "src": "s11",
     "quote": "저작권법상의 저작물로 보호될 수 있음을 전제로 하여"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s11",
-     "quote": "음란한 내용이 담긴 영상저작물",
-     "prop": "w.obsceneContent"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -107,12 +100,19 @@
      "quote": "음란한 내용이 담긴 영상저작물도",
      "prop": "w.creativityUndisputed",
      "note": "다툼은 음란성 때문에 보호가 부정되는지였고 창작성 자체는 다투어지지 않았다."
+    },
+    {
+     "name": "a2",
+     "src": "s11",
+     "quote": "음란한 내용이 담긴 영상저작물",
+     "prop": "w.obsceneContent",
+     "note": "원심이 전제한 판단을 이 법원이 s11에서 수긍. \"음란\"은 법적 평가라 인정사실에서 옮김"
     }
    ],
    "model": "obsceneContent := True\ncreativityUndisputed := True",
    "status": "proved",
    "goal": "Protected w",
-   "proof": "exact .despiteContent hf.f1 ha.a1",
+   "proof": "exact .despiteContent ha.a2 ha.a1",
    "doctrines_used": [
     "content_ethics"
    ],

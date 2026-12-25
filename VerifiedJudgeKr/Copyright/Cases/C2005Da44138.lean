@@ -25,16 +25,19 @@ namespace I1
 **미증명** (no_facts): 줄거리·인물 등의 유사성이 대비 대상에서 빠진다는 것은 부분 증명된다. 남은 어휘·구문의 유사성은 "창작적 특성이 감지된다고 보기는 어렵다"는 실질적 유사성 판단 자체뿐이고, 이를 끌어낼 원자 사실(비중 "미미"는 평가)이 없다. 빠진 사실: 남은 어휘·구문 가운데 어느 표현이 원고 번역과 같은지.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "프랑스어 원작소설을 우리말로 번역한 저작물" -/
   f1 : w.claimIsTranslation
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "위와 같은 부분들은 위 프랑스어 원작소설의 창작적 표현이지" -/
-  f2 : w.similarPartsFromOriginal
+  a1 : w.similarPartsFromOriginal
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ExcludedFromComparison w := by
-  exact .originalsExpression hf.f1 hf.f2
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ExcludedFromComparison w := by
+  exact .originalsExpression hf.f1 ha.a1
 
 #assert_no_extra_axioms partial_holding
 
@@ -44,8 +47,8 @@ def model : World :=
     claimIsTranslation := True
     similarPartsFromOriginal := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

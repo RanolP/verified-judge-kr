@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: link_aiding
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "공중송신권 침해행위가 계속되는 중에" -/
-  f1 : w.principalInfringementOngoing
   /-- [s12] 원문: "공중송신권 침해행위가 계속되는 중에 그러한 범행을 알면서도" -/
   f2 : w.knewInfringementWhileLinking
   /-- [s13] 원문: "링크를 공중에게 계속적으로 제공하면서 배너 광고를 통해 수익을 얻는" -/
   f3 : w.postedInfringingLinksForProfit
 
-theorem holding (w : World) (hf : Findings w) : AidingByLink w := by
-  exact .commercialLinking hf.f1 hf.f2 hf.f3
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "공중송신권 침해행위가 계속되는 중에" -/
+  a1 : w.principalInfringementOngoing
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AidingByLink w := by
+  exact .commercialLinking ha.a1 hf.f2 hf.f3
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +49,8 @@ def model : World :=
     knewInfringementWhileLinking := True
     postedInfringingLinksForProfit := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
