@@ -216,7 +216,11 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 기술적 보호조치 무력화 행위(구법 제92조 제2항)인지다. 조문 요건인 \"무력화하는 것을 주된 목적\"은 원심의 결론 판단이고, 장착 사실에서 그 목적을 끌어내는 일반 법리가 판결문에 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

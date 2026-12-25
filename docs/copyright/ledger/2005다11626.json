@@ -144,7 +144,14 @@
    },
    "same_case_doctrine": [
     "facilitation"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s10",
+    "quote": "주고받아 복제하는 방법"
+   }
   }
  ]
 }

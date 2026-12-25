@@ -121,7 +121,11 @@
    "doctrines_used": [
     "prior_and_common"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

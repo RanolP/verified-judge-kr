@@ -231,7 +231,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "다툼은 실질적 유사성이다. 4괘 형상이 전래의 것이고 차이 ①~④가 있다는 것은 적혀 있으나, 남은 공통점(4괘의 배치 순서·엇갈린 배치)이 흔하거나 불가피한 것이라는 말이 없어 NotSimilar의 요건이 차지 않는다. 빠진 사실: 4괘의 배치 순서·엇갈린 배치가 선행 문양에 있거나 달리 표현하기 어려운 것인지.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

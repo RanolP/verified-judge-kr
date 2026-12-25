@@ -257,7 +257,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 재직 중 프로그램 파일 복제에 정당한 권원이 있었는지다. 업무의 일환으로 제한 없이 복제할 수 있었다는 사정([s32]·[s33])에서 권원을 끌어내는 일반 법리가 판결문에 없고, \"정당한 권원이 없었다고 단정할 수 없다\"는 결론 자체다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s34",
+    "quote": "정당한 권원 없이 복제"
+   }
   }
  ]
 }

@@ -229,7 +229,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 정당한 범위·공정한 관행의 인용(구법 제25조)이다. [s7]의 법리는 목적·성질·분량·방법·수요 대체 등을 종합하는 것이어서 원자 사실에서 결론을 끌어내는 규칙이 없고, 결론 판단은 전제로 받지 않는다. [s23]의 가정적 고의 판단은 부가 판단이다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "interactiveTransmission"
+    ],
+    "src": "s12",
+    "quote": "썸네일 이미지의 형태로 게시"
+   }
   }
  ]
 }

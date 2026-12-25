@@ -223,7 +223,15 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툼은 침해의 고의와 위법성 인식이다. [s10]의 법리는 \"침해 사실의 인식(미필적 포함)으로 충분\"까지이고, 저작권자가 있음을 알았다는 것과 면책 문구가 있었다는 것에서 그 인식을 끌어내는 일반 법리는 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "interactiveTransmission"
+    ],
+    "src": "s14",
+    "quote": "전송받아 복제한 다음 포털사이트인 네이버(www.naver.com) 포토앨범에 전송"
+   }
   },
   {
    "id": "2006도4334-2",

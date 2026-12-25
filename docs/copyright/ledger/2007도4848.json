@@ -127,7 +127,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "다툼은 제품도면(기능적 저작물)의 창작성이다. \"일반적인 표현방법, 도면작성방법에 따라 … 누가 작성하더라도 달리 표현될 여지가 거의 없다\"는 평가 하나가 곧 결론이고, 먼저 있던 도면 등과의 관계를 말하는 원자 사실이 없다. 빠진 사실: 먼저 있던 도면·제품과의 관계, 도면에서 작성자가 고른 표현의 내용.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "interactiveTransmission"
+    ],
+    "src": "s13",
+    "quote": "인터넷 홈페이지에 게재"
+   }
   }
  ]
 }

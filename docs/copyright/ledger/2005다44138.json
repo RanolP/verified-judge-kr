@@ -182,7 +182,15 @@
      "prop": "w.similarPartsFromOriginal",
      "note": "이 법원의 판단(s11). 창작적 표현의 귀속 평가라 인정사실에서 옮김"
     }
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s17",
+    "quote": "대상 동화의 복제·배포"
+   }
   }
  ]
 }

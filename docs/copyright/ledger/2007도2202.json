@@ -118,7 +118,14 @@
    "unproved_reason": "출처명시의무(구 저작권법 제34조) 위반죄의 규칙이 없다. '합리성을 갖춘 출처명시방법'이라는 판단([s12])은 결론 자체라 전제로 받지 않는다.",
    "doctrines_used": [],
    "note": "다툼: 'A학원 모 교재'라는 표시가 합리적인 출처명시인가. 침해죄가 아니라 출처명시의무 위반죄의 무죄다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "distribution"
+    ],
+    "src": "s11",
+    "quote": "발간·배포된"
+   }
   }
  ]
 }

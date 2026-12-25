@@ -151,7 +151,15 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "다툼은 달마시안 캐릭터의 창작성(저작물성)과 실질적 유사성이다. 판결문에는 \"창작성의 요건을 갖추었다\", \"실질적으로 유사한\"이라는 결론 판단만 있고, 먼저 있던 것과의 관계를 말하는 원자 사실이 없다. 빠진 사실: 먼저 있던 그림·캐릭터와 무엇이 같고 다른지, 피고인 그림의 어느 표현이 같은지.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s11",
+    "quote": "복제에 관한 허락을 받음이 없이 생산, 판매"
+   }
   },
   {
    "id": "2002도446-2",

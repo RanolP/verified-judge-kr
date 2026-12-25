@@ -156,7 +156,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "수입한 팽이의 캐릭터가 허락 없이 만들어진 것이라는 인정사실 구절이 없다(무허락). 상고이유의 다툼(캐릭터의 주지성은 고려 사항이 아님)은 [s10]의 법률 판단이다. 빠진 사실: 수입한 팽이의 캐릭터가 저작권자의 허락 없이 만들어졌다는 인정사실.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "importation"
+    ],
+    "src": "s9",
+    "quote": "국내에 배포할 목적으로 중국으로부터 수입"
+   }
   }
  ]
 }
