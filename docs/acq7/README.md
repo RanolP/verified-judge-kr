@@ -1,5 +1,37 @@
 # 취득세 납세의무 성립 형식화 (구 지방세법 제105조, 2011. 1. 1. 이후 지방세법 제7조)
 
+## 구조: 판결문 문장 → 명제 → theorem
+
+옛 구조(`by decide`로 규칙 출력과 판결을 비교)의 Lean 파일과 `scripts/acq7/`를 지우고 다음으로 바꿨다. 옮기는 규칙은 `docs/ledger_guide.md`.
+
+| 파일 | 내용 |
+|---|---|
+| `VerifiedJudgeKr/LocalTax/Acquisition/Rules.lean` | 원자 사실의 어휘(`World`)와 규칙 |
+| `VerifiedJudgeKr/LocalTax/Acquisition/Cases/C*.lean` | 판결 하나에 파일 하나(112개). `scripts/ledger/build.py`가 대장에서 만든다 |
+| `VerifiedJudgeKr/LocalTax/Acquisition/Cases.lean` | 판결 파일 전부를 import한다. 루트 `VerifiedJudgeKr.lean`에 연결돼 `lake build`가 확인한다 |
+| `docs/acq7/ledger/<사건번호>.json` | 문장 대장(112건): 판결문의 문장과 분류, 쟁점별 명제 |
+| `docs/acq7/rules.json` | 허용 목표, 평가적 술어, 판례 법리와 출처 판결 |
+| `docs/acq7/ledger_summary.json` | 집계 |
+| `docs/acq7/rules_notes.md` | 규칙 설계 기록 |
+| `docs/acq7/ledger_gaps.txt` | 어휘·규칙 공백 |
+| `docs/acq7/review_notes.md` | 검토 기록 |
+
+**명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+### 결과 (사후 검증)
+
+판결을 이미 본 뒤의 수치다. "옛 재현"은 입력한 판단값에 옛 규칙을 적용한 출력이 판결과 같은 쟁점 수이고, "증명됨"은 판결문 구절에서 옮긴 전제로 결론을 증명한 쟁점 수여서 재는 것이 다르다.
+
+| 세트 | 쟁점 | 옛 재현 | 증명됨 | 판단 전제 없이 | 받은 판단 전제 수 | 미증명 | 그중 부분 증명 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 보정용 | 39 | 38/39 | 17 | 15 | 2 | 22 | 0 |
+| 검증용 | 34 | 25/34 | 15 | 11 | 5 | 19 | 0 |
+| hold-out | 44 | 33/44 | 21 | 17 | 4 | 23 | 0 |
+
+## 이전 구조의 기록
+
+아래는 지운 파일(옛 `Acquisition*.lean`, `scripts/acq7/` 등)에 관한 기록이다. 거기 적힌 파일 경로와 수치는 현재 코드의 것이 아니다.
+
 Lean 코드는 `VerifiedJudgeKr/LocalTax/`에 있다.
 
 | 파일 | 내용 |
@@ -9,7 +41,7 @@ Lean 코드는 `VerifiedJudgeKr/LocalTax/`에 있다.
 | `AcquisitionCalibration.lean` | 보정용 판례 (`scripts/acq7/calibration.tsv`, `scripts/acq7/gen.sh`) |
 | `AcquisitionValidation.lean` | 검증용 판례 (규칙 고정 후) |
 
-## 판례 집합
+### 판례 집합
 
 참조조문에 지방세법 제105조(2010년까지) 또는 제7조(2011년부터)를 든 세무 대법원 판결. 보정용 2000~2014년 51건, 검증용 2015년 이후 40건.
 세율·과세표준·감면·중과만 다룬 쟁점은 넣지 않는다. 보정용 쟁점 중 39개를 입력했다(건너뛴 쟁점 `scripts/acq7/calibration_skipped.txt`).
@@ -19,7 +51,7 @@ Lean 코드는 `VerifiedJudgeKr/LocalTax/`에 있다.
 자기주식 소각, 신탁 재산)가 드러나 필드 5개(`A_title_deferred`, `A_earlier_acquisition`, `nontaxable`, `B_acquisition_act`,
 `B_property_excluded`)를 더하고 보정용 판결 전부에 그 필드만 보충 추출했다(기존 필드 값은 그대로). 검증용은 처음부터 2차 지침으로 추출한다.
 
-## 조문 버전
+### 조문 버전
 
 `versions.md` 참조. 요점:
 - 2010. 12. 31.까지 제105조, 2011. 1. 1.부터 제7조. 버전은 시행일로 고른다(legalize-kr 커밋은 공포일 순).
@@ -28,7 +60,7 @@ Lean 코드는 `VerifiedJudgeKr/LocalTax/`에 있다.
 - 설립 시 취득 제외 단서: 1997. 10. 1.(제5406호)부터. `literal`은 이 날짜로 가르고, `calibrated`는 98두11731에 따라 언제나 제외한다.
 - 기준일: 판결이 '구 지방세법(제N호로 개정되기 전의 것)'을 밝혔으면 제N호 시행일 전날, 아니면 취득일, 없으면 선고일.
 
-## 규칙
+### 규칙
 
 | 갈래 | `literal` | `calibrated` |
 |---|---|---|
@@ -39,7 +71,7 @@ Lean 코드는 `VerifiedJudgeKr/LocalTax/`에 있다.
 판결이 따로 적지 않은 B 요건은 다툼이 없는 것으로 본다. A에서 취득 요건 사실이 하나도 없으면 미정이다. 다만 법원이 비과세 해당이나
 법정 취득시점만 판단해 부정한 쟁점은 취득 사실에 다툼이 없는 것으로 본다.
 
-## 결과
+### 결과
 
 | 집합 | 쟁점 | `literal` 재현 | `calibrated` 재현 |
 |---|---|---|---|
@@ -57,7 +89,7 @@ Lean 코드는 `VerifiedJudgeKr/LocalTax/`에 있다.
 hold-out 실패 11건: 기부채납 조건 시설의 귀속 주체 3건, 등기·양도인 지위를 기계적으로 읽은 규칙의 한계 3건(편의상 등기, 할부 매도인,
 증여 후 해제), 1997년 전 '주주로부터 취득' 문언(증자 신주인수) 1건, 추출 모순·미기재 3건, 갈래 밖 1건.
 
-## 한계
+### 한계
 
 - 감면·중과·과세표준은 다루지 않는다. 비과세와 감면을 구별해 비과세만 입력한다.
 - 2001년 이후 시행령의 계약 해제 단서(30일·60일 이내 해제와 공증 등)는 요건 사실을 입력으로 받지 않는다.

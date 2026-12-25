@@ -1,0 +1,164 @@
+{
+ "area": "ntc9",
+ "title": "납세고지의 방식과 하자 (구 국세징수법 제9조, 국세징수법 제6조, 개별 세법의 고지 규정)",
+ "lean_ns": "VJK.NTS.Notice",
+ "lean_dir": "VerifiedJudgeKr/NTS/Notice",
+ "rules_module": "VerifiedJudgeKr.NTS.Notice.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "unlawful": [
+   "Defective w",
+   "Omitted w"
+  ],
+  "lawful": [
+   "Stated w",
+   "PriorCured w .base ∧ PriorCured w .rate",
+   "PriorCured w .rate",
+   "PriorCured w .auditorNote",
+   "EffectiveToAll w ∧ OmissionNotVoid w .perPerson",
+   "OmissionNotVoid w .perPerson",
+   "OmissionNotVoid w .basis",
+   "BasisByTotals w",
+   "PerPersonSpecified w",
+   "NotDisputable w",
+   "NotInherited w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "PriorCured w .base ∧ PriorCured w .rate",
+  "PriorCured w .rate",
+  "PriorCured w .auditorNote",
+  "EffectiveToAll w ∧ OmissionNotVoid w .perPerson",
+  "OmissionNotVoid w .perPerson",
+  "BasisByTotals w",
+  "PerPersonSpecified w",
+  "NotDisputable w",
+  "NotInherited w",
+  "OmissionNotVoid w .basis",
+  "Omitted w"
+ ],
+ "conclusion_ko": {
+  "unlawful": "고지의 하자 때문에 처분이 위법하다",
+  "lawful": "그 고지 하자를 이유로는 처분이 취소·무효가 되지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "originalVoid"
+ ],
+ "rule_predicates": [
+  "coreItems",
+  "OldInheritance",
+  "Required",
+  "Omitted",
+  "Defective",
+  "Stated",
+  "Qualifies",
+  "PriorCured",
+  "NotInPrior",
+  "VoidableOnly",
+  "OmissionNotVoid",
+  "EffectiveToAll",
+  "BasisByTotals",
+  "PerPersonSpecified",
+  "NotDisputable",
+  "NotInherited"
+ ],
+ "doctrines": {
+  "per_person_heirs": {
+   "text": "공동상속인에게는 상속인별로 나눈 세액을 특정해야 한다",
+   "sources": [
+    "87누545",
+    "88누7996",
+    "93누3387",
+    "98두19650",
+    "2004두13837",
+    "86누673"
+   ]
+  },
+  "gift_statement": {
+   "text": "증여세·상속세 납세고지서에 계산명세서가 없으면 위법하다",
+   "sources": [
+    "85누56",
+    "98두10738"
+   ]
+  },
+  "separate": {
+   "text": "한 고지서로 여러 과세처분(본세·가산세 종류별 포함)을 하면 처분별로 세액·산출근거를 구분해야 한다",
+   "sources": [
+    "2001두1543",
+    "2010두12347",
+    "2014두44434"
+   ]
+  },
+  "aggregation_both": {
+   "text": "자산합산 부기 누락은 주된 소득자에 대한 처분도 위법하게 한다",
+   "sources": [
+    "2000두6237",
+    "97누7233"
+   ]
+  },
+  "prior_doc_cure": {
+   "text": "앞서 보낸 과세예고통지서 등에 필요적 기재사항이 제대로 적혀 있으면 하자가 치유된다",
+   "sources": [
+    "94누11156",
+    "99두8039",
+    "2008두5773",
+    "2010두12347",
+    "2014두44434",
+    "2017두51174"
+   ]
+  },
+  "omission_voidable": {
+   "text": "상속인별 세액·산출근거의 기재 누락은 취소사유이고 당연무효 사유가 아니다",
+   "sources": [
+    "83누22",
+    "87누545",
+    "2007두16493"
+   ]
+  },
+  "totals_suffice": {
+   "text": "과세기간별 세목은 귀속연도와 총과세표준을 적으면 된다",
+   "sources": [
+    "90누8527",
+    "2014두44434"
+   ]
+  },
+  "heir_list": {
+   "text": "첨부한 연대납세의무자별 고지세액 명세서로 상속인별 세액을 특정해 상속인들에게 보내면 부과고지의 효력이 있다",
+   "sources": [
+    "2002두9971"
+   ]
+  },
+  "after_expiry": {
+   "text": "제척기간 뒤의 증액경정은 증액분만 무효이고 확정된 당초 처분 부분은 다시 다툴 수 없다",
+   "sources": [
+    "2002두9971"
+   ]
+  },
+  "absorbed": {
+   "text": "흡수되어 소멸한 당초 처분의 절차적 하자는 증액경정처분에 승계되지 않는다",
+   "sources": [
+    "2007두16493"
+   ]
+  },
+  "separate_surtax": {
+   "text": "사업연도 소득에 대한 법인세와 특별부가세는 별개의 과세처분이다",
+   "sources": [
+    "2001두1543"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/국세징수법/법률/제9조/ (1975-01-01 ~ 2020-12-31)",
+  "data/statutes/국세징수법/법률/제6조/ (2021-01-01 ~)",
+  "legalize-kr kr/소득세법/시행령.md 제183조 (1975-01-01 시행, 대통령령 7458, 1995-12-31까지 같은 문언)",
+  "legalize-kr kr/소득세법/시행령.md 제177조 (1996-01-01 시행, 대통령령 14467부터)",
+  "legalize-kr kr/지방세법/시행령.md 제8조 (1962-01-01 시행본부터)",
+  "legalize-kr kr/지방세법/법률.md 제1조 제1항 제5호 (1962-01-01 시행, 법률 827 ~ 2010-12-31)",
+  "legalize-kr kr/상속세및증여세법/법률.md (법률 5193, 1997-01-01 시행: 구 상속세법 적용의 끝)",
+  "구 상속세법·시행령 제19조·제42조: legalize-kr에서 확인 못 함. 판결 본문(86누673 등)의 인용에 따름"
+ ]
+}

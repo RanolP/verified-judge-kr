@@ -45,7 +45,7 @@ structure Findings (w : World) : Prop where
   f9 : w.rivalDate = some 20190524
 
 theorem holding (w : World) (hf : Findings w) : OppDefeated w := by
-  exact Or.inr (Or.inr (Or.inr ⟨20180820, 20190524, hf.f7, hf.f9, by decide⟩))
+  exact Or.inr (Or.inr (Or.inr (Or.inl ⟨20180820, 20190524, hf.f7, hf.f9, by decide⟩)))
 
 #assert_no_extra_axioms holding
 

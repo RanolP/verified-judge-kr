@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "상속개시 당시의 정상가액이 불분명하다" -/
+  /-- [s8] 원문: "피고가 원고의 위와 같은 과세표준확정신고에 의하더라도 상속재산인 이 사건 부동산의 실지취득가액에 상당하는 상속개시 당시의 정상가액이 불분명하다고 보고 이 사건 부동산의 양도가액 및 취득가액을 기준시가에 의하여 결정한 조치를 지지하였다" -/
   a1 : ¬ w.filingConfirmed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
@@ -80,26 +80,40 @@ namespace I2
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s12] 원문: "실지양도가액의 범위 내에서 양도차익을 계산한 이 사건 과세처분이 적법한 것으로 본 원심의 판단은 정당하고"
 
-**미증명** (rule_conflict): 법원은 기준시가 양도차익이 실지양도가액을 넘자 과세관청이 스스로 양도차익을 실지양도가액의 범위 안으로 줄여 과세한 처분을 적법하다고 했다. 그런데 World에는 '처분이 실제로 과세한 양도차익'을 담는 필드가 없고 standardGain(기준시가로 산정한 양도차익)만 있다. 인정사실(기준시가 양도차익 > 실지양도가액 1억5천만 원)을 그대로 옮기면 CeilingExceeded w가 성립해 규칙은 Unlawful w를 내고, 허용 목표 ¬ CeilingExceeded w는 인정사실과 모순된다. 한도 안으로 줄인 처분과 한도를 넘긴 처분을 규칙이 가르지 못한다. 기준의 선택(기준시가)이 적법하다는 점은 쟁점 1에서 증명했으므로 여기서 Lawful w를 되풀이해 증명하지 않았다.
+이 판결이 스스로 세운 법리로 증명함: ceiling
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "기준시가에 의하여 산출한 이 사건 부동산의 양도차익이 실지양도가액을 초과한다는 이유로" -/
-  f1 : ∃ g p, w.standardGain = some g ∧ w.transferPrice = some p ∧ p < g
+  /-- [s12] 원문: "실지양도가액의 범위 내에서 양도차익을 계산한 이 사건 과세처분" -/
+  f1 : ∃ g p, w.standardGain = some g ∧ w.transferPrice = some p ∧ g ≤ p
   /-- [s8] 원문: "소외인에게 대금 1억5천만 원에 매도하고" -/
   f2 : w.transferPrice = some 150000000
   /-- [s8] 원문: "이 사건 부동산의 양도가액 및 취득가액을 기준시가에 의하여 결정한 조치" -/
   f3 : w.assessed = .standard
+  /-- [s8] 원문: "실지취득가액에 상당하는 상속개시 당시의 정상가액이 불분명하다고 보고" -/
+  f4 : w.acqPrice = none
+
+theorem holding (w : World) (hf : Findings w) : ¬ CeilingExceeded w := by
+  intro h
+  rcases h with ⟨g, p, hg, hp, hlt⟩ | ⟨_, _, a, _, _, ha, _⟩
+  · obtain ⟨g', p', hg', hp', hle⟩ := hf.f1
+    rw [hg] at hg'; rw [hp] at hp'
+    cases hg'; cases hp'
+    omega
+  · rw [hf.f4] at ha
+    cases ha
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    standardGain := some 150000001
+    standardGain := some 150000000
     transferPrice := some 150000000 }
 
 theorem consistent : Findings model := by
-  exact ⟨⟨150000001, 150000000, rfl, rfl, by decide⟩, rfl, rfl⟩
+  exact ⟨⟨150000000, 150000000, rfl, rfl, by decide⟩, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

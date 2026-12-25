@@ -18,72 +18,72 @@
   {
    "id": "s1",
    "text": "【원고, 상 고 인】 고정숙  소송대리인 변호사 김문희, 장경찬",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 마포세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1986.7.24 선고 84구1317 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  원고 소송대리인의 상고이유를 판단한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "실질과세의 원칙상 과세의 대상이 되는 소득, 수익, 재산, 행위 또는 거래의 귀속이 명의일뿐이고 사실상 귀속되는 자가 따로 있을 때에는 사실상 귀속되는 자를 납세의무자로 보아야 할 것이다.",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "원심판결 이유에 의하면, 원심은 거시증거에 의하여 원고가 서울 마포구 마포동 33-9에 실비집이라는 상호아래 로스구이집을 경영하다 그 이웃인 같은구 도화 2동 48-5에 그 동생되는 소외 고수웅의 명의를 빌어 역시 로스구이집인 또순이식당을 개점하여 그 판시와 같은 경위로 원고의 책임과 계산아래 두 음식점을 경영하여 온 사실을 확정하고, 위 또순이식당을 그 사업자등록명의자인 소외 고수웅이가 경영한 것이라는 원고의 주장을 배척하고 있다.",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s11",
    "text": "기록에 의하여, 원심이 취사한 증거내용을 살펴보면, 위와 같은 원심판단에 수긍이 가고 거기에 채증법칙을 어겨 사실오인을 하거나 실질과세원칙의 법리를 위반한 위법이 있다고 볼 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "논지는 그 이유가 없다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s13",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s14",
    "text": "대법관 배석(재판장) 윤일영 최재호",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -91,8 +91,50 @@
    "id": "86누602-1",
    "set": "holdout",
    "old_expect": "lawful",
-   "old_facts": "date := 19870512, type := some .attribution, bySubstance := some true, gap := some true",
-   "old_note": "원고가 동생 고수웅 명의를 빌려 또순이식당을 개점하고 자기 책임과 계산으로 경영하였다는 원심 사실인정을 지지하고, 명의자인 동생이 경영하였다는 원고 주장을 배척하였다. 사실상 귀속자인 원고에 대한 부가가치세 부과는 적법하다."
+   "old_note": "원고가 동생 고수웅 명의를 빌려 또순이식당을 개점하고 자기 책임과 계산으로 경영하였다는 원심 사실인정을 지지하고, 명의자인 동생이 경영하였다는 원고 주장을 배척하였다. 사실상 귀속자인 원고에 대한 부가가치세 부과는 적법하다.",
+   "court_conclusion": "lawful",
+   "conclusion": {
+    "src": "s11",
+    "quote": "원심판단에 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "동생되는 소외 고수웅의 명의를 빌어",
+     "prop": "w.nameAgreement"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "사업자등록명의자인 소외 고수웅",
+     "prop": ".holder ∈ w.titled"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "원고의 책임과 계산아래 두 음식점을 경영",
+     "prop": ".behind ∈ w.operated"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "고수웅이가 경영한 것이라는 원고의 주장을 배척",
+     "prop": "w.taxed = some .behind"
+    }
+   ],
+   "assessments": [],
+   "model": "titled := [.holder],\noperated := [.behind],\nnameAgreement := True,\ntaxed := some .behind",
+   "status": "proved",
+   "goal": "BorrowedNameOperatorTaxable w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "doctrines_used": [
+    "borrowed_name"
+   ],
+   "note": "같은 사건 법리(s9)와 §14①. 누가 경영했는지가 사실 다툼이었고 원심 인정을 수긍(s11)했으므로 증명의 내용은 귀속 규칙 적용뿐이다.",
+   "same_case_doctrine": [
+    "borrowed_name"
+   ]
   }
  ]
 }

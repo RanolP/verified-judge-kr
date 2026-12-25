@@ -23,20 +23,39 @@ namespace I1
 [s8] 원문: "따라서 연건평에서 이를 공제할 수 없다고 판시하고 있는바, 기록에 비추어보면 원심의 위와 같은 사실인정과 판단은 정당한 것으로 인정이 되고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "주거용 건물이므로" -/
   f1 : w.dwelling = true
   /-- [s8] 원문: "원고가 1984.6.1 취득한 이 사건 건물은" -/
   f2 : w.date = some 19840601
-  /-- [s8] 원문: "그 연건평이 합계 105평 6작으로" -/
-  f3 : w.floorArea = some (.pyeong 10506)
+  /-- [s8] 원문: "1층이 49평 7홉 9작" -/
+  f5 : Area.pyeong 4979 ∈ w.floorParts
+  /-- [s8] 원문: "2층이 36평 9홉 8작" -/
+  f6 : Area.pyeong 3698 ∈ w.floorParts
+  /-- [s8] 원문: "지하실이 18평 2홉 9작" -/
+  f7 : Area.pyeong 1829 ∈ w.floorParts
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.decreeBefore = none
 
-theorem holding (w : World) (hf : Findings w) : HouseAreaMet w := by
-  refine ⟨hf.f1, std80, .v80 ?_, Or.inl (Or.inl ⟨.pyeong 10506, hf.f3, by decide⟩)⟩
-  simp [DecreeV, inForce, hf.f4, hf.f2]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "그 연건평이 합계 105평 6작으로 100평을 초과하고" -/
+  a1 : w.floorCounts (.pyeong 4979)
+  /-- [s8] 원문: "그 연건평이 합계 105평 6작으로 100평을 초과하고" -/
+  a2 : w.floorCounts (.pyeong 3698)
+  /-- [s8] 원문: "따라서 연건평에서 이를 공제할 수 없다" -/
+  a3 : w.floorCounts (.pyeong 1829)
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HouseAreaMet w := by
+  refine ⟨hf.f1, std80, .v80 ?_, Or.inl (Or.inr ⟨[.pyeong 4979, .pyeong 3698, .pyeong 1829], by decide, ?_, by decide⟩)⟩
+  · simp [DecreeV, inForce, hf.f4, hf.f2]
+  · intro a h
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+    rcases h with rfl | rfl | rfl
+    · exact ⟨hf.f5, ha.a1⟩
+    · exact ⟨hf.f6, ha.a2⟩
+    · exact ⟨hf.f7, ha.a3⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +64,11 @@ def model : World :=
   { World.base with
     date := some 19840601
     dwelling := true
-    floorArea := some (.pyeong 10506) }
+    floorParts := [.pyeong 4979, .pyeong 3698, .pyeong 1829]
+    floorCounts := fun _ => True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -63,7 +63,7 @@
   {
    "id": "s10",
    "text": "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것, 이하 ‘법’이라 한다) 제41조의 특정법인과의 거래를 통한 이익 제공에 대한 증여의제 규정은 특정법인의 주주 등과 특수관계에 있는 자가 당해 법인에게 재산을 증여하거나 채무를 면제하는 등의 방법으로 당해 법인의 주주 등에게 나누어준 이익에 대하여는 그 특수관계에 있는 자에게 증여의사가 있었는지 여부에 관계없이 그 이익에 상당하는 금액을 당해 특정법인의 주주 등이 그 특수관계에 있는 자로부터 증여받은 것으로 본다는 의제규정이다.",
-   "class": "law"
+   "class": "doctrine"
   },
   {
    "id": "s11",
@@ -88,7 +88,7 @@
   {
    "id": "s15",
    "text": "이 경우 그 평가는 총리령이 정하는 공신력 있는 감정기관의 시가감정서에 의할 수 있다.\"고 규정하고 있는바, 위 규정의 취지는 순자산가액을 평가하는 경우에 있어서도 될 수 있는 대로 그 시가를 적정하게 반영하기 위하여 시가감정의 방법에 의할 수 있다는 것이므로, 순자산가액의 평가를 위한 부동산의 가액 산정의 경우 이 규정에서 말하는 공신력 있는 감정기관에 의하여 객관적이고 합리적인 방법으로 평가된 시가감정 가액이 있다면 그에 따라 순자산가액을 산정하는 것이 위법하다고 할 수는 없고(대법원 2001. 8. 21. 선고 99두8459 판결, 2004. 10. 15. 선고 2003두1073 판결 등 참조), 그 가액이 소급감정에 의한 것이라 하여 달라진다고 볼 수 없다(대법원 1991. 4. 12. 선고 90누8459 판결, 1997. 7. 22. 선고 96누18038 판결 등 참조).",
-   "class": "law"
+   "class": "doctrine"
   },
   {
    "id": "s16",
@@ -138,78 +138,31 @@
    "old_expect": "lawful",
    "old_note": "원고 상고기각. 주주와 특수관계에 있는 자가 법인 채무를 면제하여 주주가 이익을 얻은 이상 증여의사·증여세 회피목적에 관계없이 구 법 제41조의 과세대상이라는 원심을 지지하였다. 면제 전 1주당 가액을 0원으로 보아 증가한 1주당 가액을 1,924원으로 계산한 것이 정당하다고 하였다. 채무면제일은 판결문에 없다.",
    "court_conclusion": "lawful",
+   "doctrines_used": [],
    "conclusion": {
-    "src": "s11",
-    "quote": "그와 같이 얻은 이익은 증여세 회피목적에 관계없이 위 규정에 의한 증여세 과세대상이 된다고 할 것이다"
+    "src": "s12",
+    "quote": "같은 취지의 원심 판단은 정당"
    },
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것) 제41조",
-     "prop": "w.lawBefore = some 6048"
+     "src": "s12",
+     "quote": "법 제41조의 적용대상",
+     "prop": "w.basis = some .specificCorp"
     },
     {
      "name": "f2",
      "src": "s11",
-     "quote": "위 규정에 의한 증여세 과세대상이 된다",
-     "prop": "w.basis = .specificCorp"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "소외 1, 소외 2가 소외 회사에 대한 이 사건 채무를 면제해 줌으로 인하여",
-     "prop": "w.deal = .corpDeal"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "소외 1, 소외 2가 소외 회사에 대한 이 사건 채무를 면제해 줌으로 인하여",
-     "prop": "w.corpAct = .debtRelief"
-    },
-    {
-     "src": "s20",
-     "quote": "소외 회사의 주식 1주당 가액이 (-)2,440원에서 (+)1,924원으로 증가된 사실",
-     "prop": "w.valueBefore = some (-2440)",
-     "name": "f5"
-    },
-    {
-     "src": "s20",
-     "quote": "소외 회사의 주식 1주당 가액이 (-)2,440원에서 (+)1,924원으로 증가된 사실",
-     "prop": "w.valueAfter = some 1924",
-     "name": "f6"
-    },
-    {
-     "name": "f7",
-     "src": "s20",
-     "quote": "이 사건 채무면제로 인하여 증가된 1주당 가액을 1,924원으로 계산한 것",
-     "prop": "w.taxedPerShare = some 1924"
+     "quote": "이 사건 채무를 면제해 줌",
+     "prop": "w.gaveToCorp = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s11",
-     "quote": "주주인 원고와 특수관계에 있는 소외 1, 소외 2",
-     "prop": "Related w"
-    }
-   ],
-   "goal": "SpecGain w",
-   "doctrines_used": [
-    "share_value_comparison",
-    "negative_as_zero",
-    "no_avoidance_intent"
-   ],
-   "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := ha.a1\nrefine Or.inl ⟨?_, -2440, 1924, 1924, hf.f5, hf.f6, hf.f7, by decide, by decide⟩\nsimp [lawOff, hf.f1]",
-   "model": "lawBefore := some 6048\nbasis := .specificCorp\ndeal := .corpDeal\ncorpAct := .debtRelief\nvalueBefore := some (-2440)\nvalueAfter := some 1924\ntaxedPerShare := some 1924\nties := [.lineal]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nexact Or.inl ⟨.lineal, by simp [model, World.base], trivial⟩",
-   "note": "약한 목표(SpecGain)만 증명했다. 소외 회사가 특정법인(2년 이상 계속 결손 또는 휴업·폐업)이라는 사실을 말하는 구절이 판결문에 없어 Taxable w 전체는 끌어낼 수 없다. 법원이 이 판결에서 판단한 것은 증여의사·회피목적이 요건이 아니라는 점과 이익(증가된 1주당 가액)의 계산이다. 채무면제일은 판결문에 없어 증여일은 옮기지 않았다.",
-   "same_case_doctrine": [
-    "negative_as_zero",
-    "no_avoidance_intent",
-    "share_value_comparison"
-   ]
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "증여의사·조세회피 목적이 요건인지가 쟁점인데 증명은 그 판단을 쓰지 않았고, ‘이익을 얻었다’·특수관계를 전제로 받아 과세대상 정의를 그대로 옮긴 것이었다. 증가한 가액을 산정해 이익 유무를 끌어내는 규칙이 없다.",
+   "model": "basis := some .specificCorp\ngaveToCorp := true",
+   "same_case_doctrine": []
   },
   {
    "id": "2004두4727-3",
@@ -217,45 +170,34 @@
    "old_expect": "unlawful",
    "old_note": "피고 상고기각. 면제 전 1주당 가액이 부수이므로 0원으로 보아 증가한 1주당 가액을 1,924원으로만 계산한 원심이 정당하고, 부수의 절대치가 감소한 부분까지 이익으로 보아야 한다는 피고 주장은 받아들이지 않았다.",
    "court_conclusion": "unlawful",
+   "doctrines_used": [
+    "zero_floor"
+   ],
    "conclusion": {
     "src": "s20",
-    "quote": "이 사건 채무면제로 인하여 증가된 1주당 가액을 1,924원으로 계산한 것은 정당하고"
+    "quote": "1,924원으로 계산한 것은 정당"
    },
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것) 제41조",
-     "prop": "w.lawBefore = some 6048"
+     "src": "s20",
+     "quote": "1주당 가액이 (-)2,440원에서",
+     "prop": "w.valueBefore = some (-2440)"
     },
     {
+     "name": "f2",
      "src": "s20",
-     "quote": "소외 회사의 주식 1주당 가액이 (-)2,440원에서 (+)1,924원으로 증가된 사실",
-     "prop": "w.valueBefore = some (-2440)",
-     "name": "f2"
-    },
-    {
-     "src": "s20",
-     "quote": "소외 회사의 주식 1주당 가액이 (-)2,440원에서 (+)1,924원으로 증가된 사실",
-     "prop": "w.valueAfter = some 1924",
-     "name": "f3"
+     "quote": "(+)1,924원으로 증가된",
+     "prop": "w.valueAfter = some 1924"
     }
    ],
-   "doctrines_used": [
-    "share_value_comparison",
-    "negative_as_zero"
-   ],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "피고가 이익으로 보아야 한다고 한 1주당 증가분(부수의 절대치가 줄어든 부분을 포함한 값)이 판결문에 적혀 있지 않다. 피고 상고이유의 내용도 소개되어 있지 않다. 그래서 w.taxedPerShare를 옮길 수 없고 ¬ Taxable w를 끌어낼 수 없다. 1,924원을 넘는 증가분은 이익 요건을 못 갖춘다는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "∀ t, w.taxedPerShare = some t → 1924 < t → ¬ ShareGain w",
-    "proof": "have _ := hf.f1\nintro t ht h\nexact not_shareGain_of_excess w (-2440) 1924 t hf.f2 hf.f3 ht (by simpa using h)"
-   },
-   "model": "lawBefore := some 6048\nvalueBefore := some (-2440)\nvalueAfter := some 1924",
+   "assessments": [],
+   "status": "proved",
+   "goal": "NegativePartExcluded w",
+   "proof": "exact negativePartExcluded_of hf.f1 hf.f2 (by decide) (by decide)",
+   "model": "valueBefore := some (-2440)\nvalueAfter := some 1924",
    "same_case_doctrine": [
-    "negative_as_zero",
-    "share_value_comparison"
+    "zero_floor"
    ]
   }
  ]

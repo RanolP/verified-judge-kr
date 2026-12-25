@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "법인세법시행령 제46조 제1항 제3호에 해당하는 특수관계에 있는 자이고" -/
   a1 : Related w
-  /-- [s15] 원문: "이를 양도함에 있어서 형성되어 있는 시가가 있는데 별도의 대가없이 양도하였다면" -/
+  /-- [s13] 원문: "자산을 시가에 미달하게 양도하여" -/
   a2 : Below w
   /-- [s15] 원문: "경제적 합리성이 결여된 것으로서" -/
   a3 : ¬ w.rational

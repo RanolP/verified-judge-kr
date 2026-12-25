@@ -1,0 +1,99 @@
+{
+ "area": "cit41",
+ "title": "자산의 취득가액 (법인세법 제41조, 구 법 제17조②④, 시행령 제72조)",
+ "lean_ns": "VJK.CIT.AssetCost",
+ "lean_dir": "VerifiedJudgeKr/CIT/AssetCost",
+ "rules_module": "VerifiedJudgeKr.CIT.AssetCost.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lawful": [
+   "OfficeRight w",
+   "InterestIncluded w",
+   "¬ GoodwillAcquired w",
+   "¬ LossRealized w",
+   "RevaluationIgnored w"
+  ],
+  "unlawful": [
+   "OfficeWrong w",
+   "basis w = some .priorBookPlusDividend"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "OfficeRight w",
+  "basis w = some .priorBookPlusDividend"
+ ],
+ "conclusion_ko": {
+  "lawful": "과세처분(처분이 쓴 취득가액·익금 산정)이 적법하다",
+  "unlawful": "과세처분이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "unitValuesDiffer",
+  "spentToAcquire",
+  "avoidancePurposeOnly",
+  "thinlyTraded",
+  "tradingSuspended",
+  "interestForThisAsset",
+  "noReliableMarketValue",
+  "excessPowerEvaluated",
+  "transferIsRent", "qualified"
+ ],
+ "rule_predicates": [
+  "basis",
+  "OfficeRight",
+  "OfficeWrong",
+  "InterestIncluded",
+  "GoodwillAcquired",
+  "LossRealized",
+  "ClosingIsPresumptive",
+  "SurtaxInterestIncluded",
+  "SupplementaryAllowed",
+  "NotOverSupplementary",
+  "RevaluationIgnored",
+  "RentSettled"
+ ],
+ "doctrines": {
+  "installment_nominal": {
+   "text": "장기할부 취득의 취득가액은 현재가치할인차금을 계상하지 않는 한 할부금 총액이다",
+   "sources": [
+    "2006두18270"
+   ]
+  },
+  "goodwill_excess": {
+   "text": "영업권은 초과수익력을 평가하여 유상으로 취득한 때에 자산이 된다",
+   "sources": [
+    "2006두2558"
+   ]
+  },
+  "swap_not_disposal": {
+   "text": "합병에 따른 주식 대체는 처분이 아니다",
+   "sources": [
+    "2008두2330"
+   ]
+  },
+  "no_implicit_pv": {
+   "text": "현재가치 평가는 명문 규정이 있을 때만 한다",
+   "sources": [
+    "2017두51983"
+   ]
+  },
+  "surtax_interest": {
+   "text": "특별부가세 취득가액의 건설자금이자는 재고자산분도 포함한다",
+   "sources": [
+    "86누787",
+    "90누3607"
+   ]
+  }
+ },
+ "statutes": [
+  "data/statutes/법인세법/법률/제17조/index.tsv",
+  "data/statutes/법인세법/법률/제41조/index.tsv",
+  "data/statutes/법인세법/시행령/제37조/index.tsv",
+  "data/statutes/법인세법/시행령/제72조/index.tsv",
+  "data/statutes/법인세법/시행령/제89조/index.tsv",
+  "data/statutes/법인세법/시행령/제71조/index.tsv"
+ ]
+}

@@ -23,82 +23,82 @@
   {
    "id": "s1",
    "text": "【원고, 상고인】 합자회사 부국교통  소송대리인 변호사 최영철",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 피상고인】 수원시장  소송대리인 변호사 김인화",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "서울고등법원 1987.9.2 선고 86구1407 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "상고비용은 원고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  상고이유를 본다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s9",
    "text": "지방세법 제105조 제1항의 \"부동산의 취득\"이란 부동산의 취득자가 실질적으로 완전한 내용의 소유권을 취득하는가의 여부에는 관계없이 소유권이전의 형식에 의한 부동산취득의 모든 경우를 포함하고 또한 명의신탁의 수탁자는 원칙적으로 수탁의 이익을 향유하지 못하고 신탁재산에 대한 권리취득이 금지되어 있으나 재산권이전에 관하여 대외적 관계에 있어서는 완전한 권리를 취득하고 유효한 처분행위도 할 수 있으므로 명의신탁에 의하여 부동산을 취득하였다면",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s10",
    "text": "지방세법 제110조의 규정에 불구하고 부동산취득세의 과세대상이 된다고 할 것",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s11",
    "text": "이므로 (",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s12",
    "text": "당원 1983.7.12 선고 83누139판결;",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "1984.11.27 선고 84누52 판결참조) 같은 취지에서 피고의 이 사건 과세처분을 적법하다고 판단한 원심의 조치는 정당하고 거기에 위법이 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s14",
    "text": "논지는 이유없다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s15",
    "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s16",
    "text": "대법관 이준승(재판장) 김형기 박우동",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -106,8 +106,19 @@
    "id": "87누917-1",
    "set": "holdout",
    "old_expect": "liable",
-   "old_facts": "date := 19871222, branch := .acquire, role := some .nomineeHolder, nontaxable := some false",
-   "old_note": "명의수탁자는 대외적으로 완전한 권리를 취득하고 유효한 처분행위도 할 수 있으므로 명의신탁에 의한 취득도 제110조에 불구하고 과세대상이라는 원심을 지지하였다. 판결문에 구체적 사실관계는 거의 없다."
+   "old_note": "명의수탁자는 대외적으로 완전한 권리를 취득하고 유효한 처분행위도 할 수 있으므로 명의신탁에 의한 취득도 제110조에 불구하고 과세대상이라는 원심을 지지하였다. 판결문에 구체적 사실관계는 거의 없다.",
+   "status": "unproved",
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s13",
+    "quote": "피고의 이 사건 과세처분을 적법하다고 판단한 원심의 조치는 정당하고"
+   },
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에 이 사건 부동산의 취득 경위(명의신탁을 원인으로 원고 앞으로 등기한 사실)가 적혀 있지 않다.",
+   "same_case_doctrine": []
   }
  ]
 }

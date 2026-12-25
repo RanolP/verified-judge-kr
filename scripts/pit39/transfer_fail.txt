@@ -1,3 +1,0 @@
-# calibrated가 재현하지 못한 쟁점(cit40 규칙 고정 후, 고치지 않음). 주석은 추출 note 앞부분.
-2010두9433-1 # 기대 unlawful; date := 20041231, claimedYear := false, item := some .interest, fixed := some true, statut — 원심은 선이자 공제일(2004. 12. 13., 12. 23.)이 약정 및 실제 이자지급일이고 이미 실현된 이자소득은 이후 회수불능사유로 영향받지 않는다고 보았다. 대법원은 시행령 제51조 제7항이
-2013두6718-2 # 기대 unlawful; date := 20130913, claimedYear := false, item := some .interest, fixed := some true, statut — 원심은 회수불능 여부를 이자 수입시기 기준으로 판단해야 하고 이미 실현된 이자소득은 이후 회수불능사유로 영향받지 않는다고 보았다. 대법원은 회수불능 여부는 과세표준확정신고 또는 결정·경정 시점을 기

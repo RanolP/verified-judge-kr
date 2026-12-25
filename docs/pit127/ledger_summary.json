@@ -1,0 +1,49 @@
+{
+ "area": "pit127",
+ "pending_cases": [],
+ "sets": {
+  "calibration": {
+   "issues": 27,
+   "sentences_used": 15,
+   "lower_court_premises": 0,
+   "proved": 9,
+   "assessments": 4,
+   "with_assess": 4,
+   "proved_weak": 9,
+   "same_case": 6,
+   "unproved": 18,
+   "unproved:rule_gap": 13,
+   "proved_pure": 5,
+   "unproved:court_undetermined": 5
+  },
+  "validation": {
+   "issues": 44,
+   "sentences_used": 51,
+   "lower_court_premises": 0,
+   "proved": 16,
+   "assessments": 5,
+   "proved_pure": 11,
+   "same_case": 14,
+   "unproved": 28,
+   "unproved:rule_gap": 25,
+   "unproved:no_facts": 2,
+   "unproved:court_undetermined": 1,
+   "proved_weak": 14,
+   "with_assess": 5
+  },
+  "holdout": {
+   "issues": 15,
+   "sentences_used": 19,
+   "lower_court_premises": 1,
+   "proved": 11,
+   "assessments": 1,
+   "proved_pure": 10,
+   "proved_weak": 11,
+   "unproved": 4,
+   "unproved:rule_gap": 2,
+   "same_case": 8,
+   "unproved:court_undetermined": 2,
+   "with_assess": 1
+  }
+ }
+}

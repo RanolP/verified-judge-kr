@@ -48,102 +48,102 @@
   {
    "id": "s1",
    "text": "【원고, 피상고인】 주식회사 삼성출판사  소송대리인 변호사 김정현",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【피고, 상고인】 종로세무서장",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원 판 결】 서울고등법원 1989.2.15. 선고 88구11010 판결",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "상고소송비용은 피고의 부담으로 한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "【이 유】  상고이유에 대하여,",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "원심이 원고가 대표이사인 소외 김봉규로부터 설시금원을 차입하여 이 사건 토지대금을 설시 소외회사에 지급한 것으로 사실인정한 것은 그를 위한 증거취사의 판단과정에 소론과 같은 심리미진의 위법이나 채증법칙위배 등의 위법이 있다고 볼 수 없어 옳다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s9",
    "text": "그리고 원심이",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s10",
    "text": "법인세법 제9조 제1항,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s11",
    "text": "제3항,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s12",
    "text": "같은법시행령 제12조 제2항 제8호,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s13",
    "text": "같은법시행령 제21조 제1호 내지",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s14",
    "text": "제3호,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s15",
    "text": "같은법시행규칙 제9조 제2항,",
-   "class": null
+   "class": "law"
   },
   {
    "id": "s16",
    "text": "같은 법 제17조 제1항 등의 여러 규정을 종합해 보면 대손금의 형태는 그에 대응하는 청구권인 법적으로는 소멸된 경우와 법적으로 소멸되지 않았으나 채무자의 자산상황, 지급능력 등에 비추어 자산성의 유무에 대하여 회수불능이라는 회계적 인식을 한 경우로 구분할 수 있으며 전자는 당연히 회수할 수 없게 된 것이므로 법인이 이를 대손으로 회계상의 처리를 하건 안하건 간에 그 소멸된 날이 속하는 사업년도의 손금으로 산입되는 것이고 후자는 채권자체는 그대로 존재하고 있으므로 법인이 회수불능이 명백하게 되어 대손이 발생했다고 회계상의 처리(손금경리, 이른바 결산조정)를 했을 때에 한하여 세무회계상 당해 사업년도의 손금에 산입할 수 있는 것으로 보는 것이 옳다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s17",
    "text": "고 판단한 것은 이 사건에 관한 당원의 환송판결(",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s18",
    "text": "당원 1988.9.27. 선고 87누465 판결)의 견해에 따른 것으로서 옳고 여기에 소론과 같은 손금의 귀속시기에 관한 권리의무 확정주의 위반이나 과세불공평결과 유발 등의 위법사유를 포함하는 법리오해가 있다고 볼 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "논지는 이유없어 이 상고를 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "대법관 김주한(재판장) 이회창 배석 김상원",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -151,8 +151,20 @@
    "id": "89누2097-1",
    "set": "holdout",
    "old_expect": "unlawful",
-   "old_facts": "date := 19840630, claimedYear := true, item := some .loss, accounting := some true",
-   "old_note": "환송판결(87누465)의 견해에 따라 법적으로 소멸하지 않은 채권은 법인이 회수불능으로 대손처리(결산조정)한 사업연도의 손금이라고 본 원심은 옳다. 권리의무확정주의 위반이나 과세불공평 주장은 이유 없다며 피고 상고를 기각하였다."
+   "old_note": "환송판결(87누465)의 견해에 따라 법적으로 소멸하지 않은 채권은 법인이 회수불능으로 대손처리(결산조정)한 사업연도의 손금이라고 본 원심은 옳다. 권리의무확정주의 위반이나 과세불공평 주장은 이유 없다며 피고 상고를 기각하였다.",
+   "court_conclusion": "unlawful",
+   "findings": [],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "대손처리한 날과 문제된 사업연도의 기간이 이 판결문에 없다(환송판결 87누465에는 있다).",
+   "doctrines_used": [
+    "writeOffLoss"
+   ],
+   "model": "",
+   "same_case_doctrine": [
+    "writeOffLoss"
+   ]
   }
  ]
 }
