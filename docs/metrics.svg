@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 406" width="620" height="406" role="img" aria-labelledby="title desc">
 <title id="title">verified-judge-kr 진행 현황</title>
-<desc id="desc">61개 영역. 쟁점 4,752개 중 1,827개 증명(38.4%), 판단 전제 없이 876개(18.4%). 쟁점을 모두 증명한 판결 1,231건. 사후 검증, 사람 검토 전.</desc>
+<desc id="desc">61개 영역. 쟁점 4,752개 중 1,827개 증명(38.4%), 판단 전제 없이 874개(18.4%). 쟁점을 모두 증명한 판결 1,231건. 사후 검증, 사람 검토 전.</desc>
 <style>
   :root {
     --bg: #ffffff;
@@ -39,7 +39,7 @@
 <rect x="0.5" y="0.5" width="619" height="405" rx="10" fill="var(--bg)" stroke="var(--border)" />
 <rect x="20" y="21" width="3.5" height="82" rx="1.75" fill="var(--accent)" />
 <text x="34" y="39" class="hero-line num">쟁점 증명 <tspan class="hero-accent">38.4%</tspan> <tspan class="hero-pct">(쟁점 4,752개 중 1,827개)</tspan></text>
-<text x="34" y="68" class="hero-line num">판단 전제 없이 <tspan class="hero-strong">876개</tspan> <tspan class="hero-pct">(18.4%)</tspan> · 모두 증명한 판결 <tspan class="hero-strong">1,231건</tspan></text>
+<text x="34" y="68" class="hero-line num">판단 전제 없이 <tspan class="hero-strong">874개</tspan> <tspan class="hero-pct">(18.4%)</tspan> · 모두 증명한 판결 <tspan class="hero-strong">1,231건</tspan></text>
 <text x="34" y="97" class="hero-line num">61개 영역 · 판결 3,513건 <tspan class="hero-pct">(전체 판례 125,684건) · 사후 검증, 사람 검토 전</tspan></text>
 <circle cx="522" cy="35" r="3.5" fill="var(--accent)" />
 <text x="530" y="39" class="leg">증명</text>
