@@ -322,7 +322,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "제3주식이 어느 장부에 원고 1, 원고 5 이름으로 올랐는지(명의개서 여부)와 그 날짜를 말하는 구절이 없어 Recorded를 끌어낼 수 없다. 조세회피 목적도 '양도소득세를 회피할 수 있게 되었으므로 조세회피의 목적이 없었다고 보기도 어렵다'고만 해서 목적이 있었다는 적극적 판단으로 받지 않았다.",
+   "unproved_reason": "제3주식이 어느 장부에 원고 1, 원고 5 이름으로 올랐는지(명의개서 여부)와 그 날짜를 말하는 구절이 없어 Recorded w를 끌어낼 수 없고 Deemed w가 나오지 않는다. 조세회피 목적은 '양도소득세를 회피할 수 있게 되었으므로 조세회피의 목적이 없었다고 보기도 어렵다'고 했다. 지금 규칙(NoAvoidance)은 증명 부족 판단을 w.avoidance로 받는다. 이 쟁점에는 아직 그 전제를 옮기지 않았다. 옮기면 ¬ NoAvoidance w는 규칙에서 나온다.",
    "partial": {
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"

@@ -226,7 +226,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 결론은 '인출금 합계가 아니라 입금액을 뺀 1,077,642,405원만 산입한다'(피고 상고 기각, 그 초과 산입 부분이 위법)는 것인데, unlawful에 허용된 목표(¬ Presumed w, SmallShortfall w)는 산입 금액의 일부만 위법하다는 것을 말하지 못한다. 순인출액 자체는 기준을 채우고 용도가 불명하여 규칙으로도 Presumed w가 나오므로 ¬ Presumed w는 증명되지 않는다(법원 판단과 어긋나지 않는다).",
+   "unproved_reason": "법원의 결론은 '인출금 합계가 아니라 입금액을 뺀 1,077,642,405원만 산입한다'(피고 상고 기각, 그 초과 산입 부분이 위법)는 것인데, unlawful에 허용된 목표(¬ Presumed w, SmallShortfall w)는 산입 금액의 일부만 위법하다는 것을 말하지 못한다. 규칙에는 산입액을 말하는 PresumedAmount가 있으나, 그것을 쓰려면 용도를 입증하지 못한 금액(unexplained 1,077,642,405원)을 전제로 받아야 해 법원의 결론 금액을 그대로 받게 된다. 순인출액 자체는 기준을 채우고 용도가 불명하여 규칙으로도 Presumed w가 나오므로 ¬ Presumed w는 증명되지 않는다(법원 판단과 어긋나지 않는다).",
    "partial": {
     "goal": "ThresholdMet w",
     "proof": "refine Or.inr (Or.inl ⟨by simp [Old1, verIn, hf.f1], by simp [ActWithin, hf.f3], 1077642405, ?_, by decide⟩)\nsimp [Net2, Net, hf.f2, hf.f4, hf.f5]"

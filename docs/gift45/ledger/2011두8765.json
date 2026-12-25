@@ -833,7 +833,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "원고들 이름으로 주주명부에 명의개서(등기등)를 했다는 구절이 판결문에 없다(‘명의신탁받은 것’이라고만 했다). Recorded w를 끌어낼 수 없다. 조세회피 목적은 ‘없다는 점을 인정할 증거가 없다’고만 해 w.avoidance를 전제로 받지 않았다.",
+   "unproved_reason": "원고들 이름으로 주주명부에 명의개서(등기등)를 했다는 구절이 판결문에 없어('명의신탁받은 것'이라고만 했다) Recorded w와 Deemed w를 끌어낼 수 없다. 조세회피 목적은 '없다는 점을 인정할 증거가 없다'고 했다. 지금 규칙(NoAvoidance)은 증명 부족 판단을 w.avoidance로 받는다. 이 쟁점에는 아직 그 전제를 옮기지 않았다. 옮기면 ¬ NoAvoidance w는 규칙에서 나온다.",
    "partial": {
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"
