@@ -42,6 +42,9 @@ inductive Basis
   | standard
   /-- 한쪽은 실지거래가액, 다른 쪽은 기준시가 또는 그로 환산한 가액(구 시행령 제170조 제1항 단서). -/
   | mixed
+  /-- 2000년부터의 추계: 매매사례가액·감정가액·환산가액·기준시가로 결정(법 제114조, 시행령 제176조의2).
+  추계 처분은 `standard`·`mixed`가 아니라 이 값으로 적는다(그 둘은 2000년 전 조문의 산정 방식이다). -/
+  | estimated
   deriving Repr, DecidableEq
 
 /-- 양도한 자산의 종류. -/
@@ -147,6 +150,8 @@ structure World where
   highValueHouse : Prop
   /-- [평가] 비사업용 토지(법 제104조의3)다. -/
   nonBusinessLand : Prop
+  /-- [평가] 시행령 제176조의2의 추계 사유(증빙이 없거나 미비·거짓)와 방법의 순서를 갖췄다. -/
+  estimable : Prop
 
 /-! ## 조문 버전
 
@@ -393,6 +398,12 @@ def CeilingExceeded (w : World) : Prop :=
   (∃ g p, w.standardGain = some g ∧ w.transferPrice = some p ∧ p < g) ∨
   (∃ t p a, w.standardTax = some t ∧ w.transferPrice = some p ∧ w.acqPrice = some a ∧ p - a < t)
 
+/-! ## 2000년부터의 추계 -/
+
+/-- 추계할 수 있는 시기와 상태: 법률 제6051호(2000. 1. 1. 시행) 제114조 제5항(지금 제7항), 부칙 제5조 제1항
+(시행 후 최초로 양도하는 분부터). 취득 또는 양도 당시의 실지거래가액을 확인할 수 없어야 한다. -/
+def EstimateOpen (w : World) : Prop := LawHas w 6051 20000101 ∧ Unclear w
+
 /-! ## 결론 -/
 
 /-- 과세관청이 쓴 기준이 법령에 맞다.
@@ -411,6 +422,7 @@ def Lawful (w : World) : Prop :=
     (StdEra w ∧ (FilingGround w ∨ (DealGround w ∧ ¬ DealExcluded w)))
   | .standard => (StdEra w ∧ ¬ FilingGround w ∧ ¬ PublicGround w) ∨ OldStandardGround w ∨ ShareUnclear w
   | .mixed => MixedOk w
+  | .estimated => EstimateOpen w ∧ w.estimable
 
 /-- 과세관청이 쓴 기준을 쓸 수 없다(또는 세액이 한도를 넘는다).
 * 실지거래가액으로 과세했으나: 실지거래가액 원칙 시기에 기준시가 사유가 있다. 또는 기준시가 원칙 시기에
@@ -425,6 +437,7 @@ def Unlawful (w : World) : Prop :=
   | .standard =>
     ((OldActualEra w ∨ NewActualEra w) ∧ Found w) ∨ (StdEra w ∧ FilingGround w) ∨ PublicGround w ∨
     CeilingExceeded w
+  | .estimated => LawHas w 6051 20000101 ∧ Found w
   | .mixed => (OldActualEra w ∧ DecHas w 9698 19800101) ∨ (EraB w ∧ DealKind w ∧ Found w)
 
 /-! ## 규칙에 관한 일반 정리 -/
@@ -514,5 +527,6 @@ def World.base : World where
   shortTermPurpose := False
   highValueHouse := False
   nonBusinessLand := False
+  estimable := False
 
 end VJK.PIT.Basis
