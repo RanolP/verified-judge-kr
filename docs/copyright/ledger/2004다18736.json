@@ -97,14 +97,7 @@
     "src": "s10",
     "quote": "실질적 유사성이 있다고 하기는 어려우므로"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
-     "quote": "구전가요에서 따온 리듬, 가락, 화성에",
-     "prop": "w.partsInEarlierWorks"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -112,6 +105,13 @@
      "quote": "다소의 변형을 가한 것에 불과한",
      "prop": "w.restCommonplace",
      "note": "유사한 전주·간주 부분에 관한 판단."
+    },
+    {
+     "name": "a2",
+     "src": "s10",
+     "quote": "구전가요에서 따온 리듬, 가락, 화성에",
+     "prop": "w.partsInEarlierWorks",
+     "note": "이 법원의 판단(s10). 동일·유사 평가라 인정사실에서 옮김. a1과 같은 구절을 나눈 것"
     }
    ],
    "model": "partsInEarlierWorks := True\nrestCommonplace := True",
@@ -123,7 +123,7 @@
    ],
    "partial": {
     "goal": "Unprotected w",
-    "proof": "exact .priorAndCommonplace hf.f1 ha.a1"
+    "proof": "exact .priorAndCommonplace ha.a2 ha.a1"
    },
    "same_case_doctrine": []
   }
