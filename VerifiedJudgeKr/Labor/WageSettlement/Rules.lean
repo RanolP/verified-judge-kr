@@ -104,6 +104,9 @@ structure World where
   extAgreedOn : Option Date
   /-- 합의로 연장한 지급기일까지 지급하지 않았는지. `some false`는 합의대로 지급되었다는 것이다. -/
   unpaidAtExtended : Option Bool
+  /-- [평가] 1980. 12. 31. 전 퇴직에서, 합의한 날(`extAgreedOn`)의 합의가 청산 요구를 기준으로 하는 기한을
+  연장하기에 늦지 않았다. 언제까지 합의해야 하는지는 당시 조문에 없어 날짜로 계산하지 않는다. -/
+  agreedInClaimRegime : Prop
   -- 처벌불원
   /-- 피해 근로자가 피고인을 처벌하지 말아 달라는 의사를 명시적으로 표시했다(처벌희망 의사를 철회했다). -/
   noPunishWish : Bool
@@ -275,15 +278,17 @@ def NoIntent (w : World) : Prop := w.disputable
 기업이 불황이라는 사유만으로는 안 된다. -/
 def Excused (w : World) : Prop := w.bestEfforts ∧ w.impossible
 
-/-- 기일 연장 합의가 지급사유 발생일부터 14일 이내에 있었다.
+/-- 기일 연장 합의가 기한 안에 있었다.
 [법리] 합의는 지급사유 발생일부터 14일 이내에 해야 한다. 그 뒤의 합의는 죄의 성립에 영향이 없다(97도1091).
-법원이 직접 인정했으면(`extAgreed`) 그에 따르고, 아니면 합의한 날(`extAgreedOn`)이 14일의 말일 이전인지 계산한다. -/
+법원이 직접 인정했으면(`extAgreed`) 그에 따른다. 아니면 1980. 12. 31. 이후의 퇴직은 합의한 날(`extAgreedOn`)이
+14일의 말일 이전인지 계산한다. 그 전의 퇴직은 구 근로기준법 제30조의 기한이 청산 요구일부터 시작하므로
+발생일부터 세지 않고 `agreedInClaimRegime`을 받는다. -/
 def AgreedInTime (w : World) : Prop :=
   match w.extAgreed with
   | some b => b = true
   | none =>
     match w.extAgreedOn with
-    | some a => WithinPeriod w a
+    | some a => (¬ ClaimRegime w ∧ WithinPeriod w a) ∨ (ClaimRegime w ∧ w.agreedInClaimRegime)
     | none => False
 
 /-- 단서: 당사자 사이의 합의로 기일을 연장했다(근로기준법 제36조 단서, 구 근로기준법 제30조 단서,
@@ -423,6 +428,7 @@ def World.base : World where
   extAgreed := none
   extAgreedOn := none
   unpaidAtExtended := none
+  agreedInClaimRegime := False
   noPunishWish := false
   wishToUpper := false
   wishTiming := none

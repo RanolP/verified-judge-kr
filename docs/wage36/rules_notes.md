@@ -25,7 +25,7 @@
 | `employer` | `Employer` 규칙: `role`(사업주·법인 대표자, 원자 사실) 또는 `manages`·`actsForOwner`(평가). 14일 경과 당시의 지급권한은 `LostAuthority` 규칙: `authLost` 날짜와 `endDate`의 날짜 계산, 또는 `endAfterAuthLost` | 규칙 + 원자 사실 + 평가 2개 |
 | `retired` | `Terminated` 규칙: `endKind`(사망·퇴직·해고), `dismissalRevoked`(원자 사실), 해고면 `dismissalEffective`(평가) | 규칙 + 평가 1개 |
 | `unpaid` | 둘로 나눔. 지급의무의 존재·금품 해당성은 `owed`(평가). 기간 안에 안 줬다는 것은 `NonPayment` 규칙: 퇴직일이 1980. 12. 31. 전이면 `demanded ∧ unpaidAfterDemand`, 그 밖에는 `paidWithin14 = some false` 또는 `unpaidThrough` 날짜가 14일 말일 이후 | 평가 1개 + 규칙 |
-| `extension` | `Extended` 규칙: `AgreedInTime`(법원이 직접 인정한 `extAgreed`, 없으면 합의일 `extAgreedOn`의 날짜 계산), `unpaidAtExtended`(연장 기일까지 미지급) | 원자 사실 규칙 |
+| `extension` | `Extended` 규칙: `AgreedInTime`(법원이 직접 인정한 `extAgreed`, 없으면 합의일 `extAgreedOn`: 퇴직일이 1980. 12. 31. 이후면 14일 날짜 계산, 그 전이면 `agreedInClaimRegime`), `unpaidAtExtended`(연장 기일까지 미지급) | 원자 사실 규칙 + 평가 1개 |
 | `demanded` | 1980. 12. 31. 전 퇴직의 `NonPayment`: `demanded ∧ unpaidAfterDemand`(청산 요구와 그 뒤 당시 기한 안의 미지급) | 원자 사실 1개 + 평가 1개 |
 | `disputeGround` | `disputable` → `NoIntent`(법리 2007도1539) | 평가적 원시 술어 |
 | `unavoidable` | `bestEfforts ∧ impossible` → `Excused`(법리 2001도204, 2005도157, 94도1477). 법리가 "성의와 노력을 다함"과 "그래도 막을 수 없음"을 함께 요구하므로 둘로 나눴다 | 평가 2개 |
