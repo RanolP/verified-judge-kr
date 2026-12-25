@@ -98,16 +98,17 @@
 합계: 새 증명 9, 사유 종류가 바뀐 것 3(규칙 공백), 미증명 유지 29. 내려간 증명 0.
 전체 대장의 증명 수는 1801에서 1810으로, 판단 전제 없는 증명은 924에서 927로 늘었다(f0cf5618 대비).
 "약함"은 `rules.json`의 `weak_goals`에 있는 목표다. 하급심 문장은 새 증명이 나온 대장에만 옮겼다.
+미증명을 유지한 쟁점의 하급심은 상당수를 전문 통독이 아니라 검색어와 해당 문단으로 확인했다.
 
 ### 새 증명
 
 | 영역 | 쟁점 | 목표 | 판단 전제 | 비고 |
 |---|---|---|---|---|
-| pit94 | 2007두4490-1 | `¬ Taxable w` | a1 | |
+| pit94 | 2007두4490-1 | `¬ Taxable w` | a1 | 같은 사건 법리 `enumeration` |
 | vat29 | 2007두10389-7 | `¬ MethodAllowed w` | a1 | |
 | cit34 | 2017두36588-1 | `¬ LossDeductible w` | a1, a2 | |
 | vat21 | 2004두12117-1 | `ZeroRated w` | a1 | 같은 사건 법리 `quasi_agent` |
-| cit28 | 2013두12324-1 | `RealtyBody w ∧ ¬ Restricted w` | a2, a3 | 약함. a3의 "5년 경과"는 제4토지의 날짜와 맞지 않는다 |
+| cit28 | 2013두12324-1 | `RealtyBody w ∧ ¬ Restricted w` | a2, a3 | 약함. 같은 사건 법리 `purpose_restriction`. a3의 "5년 경과"는 제4토지의 날짜와 맞지 않는다 |
 | vat3 | 82누546-1 | `Liable w` | a1 | 약함. "고물상 경영"을 `runsSameLine`으로 읽었다 |
 | ntc9 | 83누22-1 | `OmissionNotVoid w .basis` | 없음 | 약함. 같은 사건 법리 `omission_voidable` |
 | nts81 | 2023두41659-1 | `NoticeDefect w` | 없음 | 같은 사건 법리 `limitation_not_notice` |
