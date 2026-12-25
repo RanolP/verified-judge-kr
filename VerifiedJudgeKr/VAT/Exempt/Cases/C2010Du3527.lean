@@ -4,6 +4,8 @@ import VerifiedJudgeKr.VAT.Exempt.Rules
 # 대법원 2012-10-25 선고 2010두3527 (부가가치세부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2012-10-25_2010두3527.md` (sha256 `b942c82c71fd9dd8…`).
+원심: 서울고등법원 2010-01-20 선고 2009누19184, precedent-kr `세무/하급심/서울고등법원_2010-01-20_2009누19184.md` (sha256 `f7b1173eb51b5111…`).
+제1심: 서울행정법원 2009-06-04 선고 2008구합46231, precedent-kr `세무/하급심/서울행정법원_2009-06-04_2008구합46231.md` (sha256 `5a0c71f5e66b39cc…`).
 문장 대장: `docs/vat26/ledger/2010두3527.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -43,19 +45,23 @@ namespace I2
 법원의 결론: 면세 대상이 아니다
 [s23] 원문: "원고가 영위하는 국립공원 내 주차장운영업이 부가가치세가 면제되는 정부업무대행단체의 면세사업에 해당하지 않는다고 본 결론은 정당하므로"
 
-**미증명** (no_facts): 시행령 제106조 제8항 단서 제7호(대통령령 제19329호)의 시행일은 부칙 제1조 단서에 따라 2006. 7. 1.인데 판결문에 과세기간(공급시기)이 없다. 빠진 사실: 공급일.
+**미증명** (rule_gap): 공급일은 제1심 b9로 채워져 정부업무대행단체 면세(AgentBodyExempt)가 아님까지 증명된다. 이 법원의 결론인 ¬AgentBodyExempt가 rules.json의 taxable 목표 목록에 없어 결론 증명으로 세지 않는다(목록을 고치는 것은 사람이 정한다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고가 국립공원 내에 주차장을 설치하고 그 운영업을 영위하는 것" -/
   f1 : w.activity = .parkingOperation
   /-- [s22] 원문: "시행규칙 조항에 따라 일단 면세사업의 범위에 포함되었다가" -/
   f2 : w.govAgentBody = true
+  /-- [제1심 서울행정법원 2009-06-04 선고 2008구합46231 · b9] 원문: "2006. 7. 1.부터 2007. 9. 30.까지 발생한 각 지방사무소별 주차료 수입금액"
+  상급심이 수긍함: [s23] "본 결론은 정당하므로" -/
+  f3 : ∃ d, w.supplyDate = some d ∧ 20060701 ≤ d
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∀ d, w.supplyDate = some d → 20060701 ≤ d → ¬ AgentBodyExempt w := by
-  intro d h1 h2 h
+theorem partial_holding (w : World) (hf : Findings w) : ¬ AgentBodyExempt w := by
+  intro h
+  obtain ⟨d, h1, h2⟩ := hf.f3
   obtain ⟨d2, h3, h4⟩ := h.2 hf.f1
   rw [h1] at h3
   injection h3 with h5
@@ -68,10 +74,11 @@ theorem partial_holding (w : World) (hf : Findings w) : ∀ d, w.supplyDate = so
 def model : World :=
   { World.base with
     activity := .parkingOperation
-    govAgentBody := true }
+    govAgentBody := true
+    supplyDate := some 20060701 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
