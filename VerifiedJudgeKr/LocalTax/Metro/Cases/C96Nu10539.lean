@@ -48,7 +48,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ 
   intro hoff
   apply not_heavy_of_not_trigger w hf.f3
   simp only [TriggerMet, hf.f4]
-  intro ⟨_, _, h⟩
+  intro ⟨_, ⟨_, h⟩, _⟩
   rcases h with h | h | h
   · simp [hf.f5] at h
   · exact ha.a1 h

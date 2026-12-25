@@ -257,7 +257,7 @@
    ],
    "status": "proved",
    "note": "결론(등기가 중과대상이 아니다)이 아니라 그 앞 단계 판단(지점이 아니다)을 판단 전제로 받았다. 인정사실 f5(사업자등록 증거 없음)는 그 판단의 이유이지만 증명에는 쓰이지 않는다. 검토자가 a1이 결론에 너무 가깝다고 보면 미증명(no_facts: 비과세·과세면제대상 사업장이 아니라는 구절 없음)으로 바꿀 수 있다.",
-   "proof": "apply not_heavy_of_not_trigger w hf.f2\nsimp only [TriggerMet, hf.f4]\nintro ⟨_, hb⟩\nexact ha.a1 hb",
+   "proof": "apply not_heavy_of_not_trigger w hf.f2\nsimp only [TriggerMet, hf.f4]\nintro ⟨_, hb, _⟩\nexact ha.a1 hb",
    "model": "lawBefore := some 6842\neventKind := .branch\nbranchRegistered := some false\neventDate := some 19990105\npropPlace := some .seoul",
    "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨fun h => h.1⟩⟩",
    "same_case_doctrine": [

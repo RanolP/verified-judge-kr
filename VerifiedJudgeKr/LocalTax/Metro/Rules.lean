@@ -133,6 +133,10 @@ structure World where
   -- 그 사무소·사업장이 법인세법·부가가치세법·소득세법에 따라 등록된 사업장이다.
   -- 등록을 마쳤다고 볼 증거가 없다고 했으면 some false.
   branchRegistered : Option Bool
+  -- 처분이 지점 설치로 본 곳이 따로 둔 지점이 아니라 옮겨 온 본점 자체다(some true: 지점설치등기는 형식이고 종전
+  -- 본점을 폐쇄해 본점의 인적·물적 설비를 그곳으로 옮겼다) / 본점 이전이 아니라고 했다(some false).
+  -- 판결문이 이를 말하지 않으면 none.
+  branchIsMovedHq : Option Bool
   -- 인수된 법인의 인수 당시 상태(해산, 해산 간주, 폐업, 계속등기, 사업자 재등록, 사업 실적 없음과 임원 교체).
   -- 판결문이 그 상태를 사실로 적은 문장에서만 옮긴다. "휴면법인에 해당한다"는 결론 문장에서 옮기지 않는다.
   dormantGround : Option DormantGround
@@ -307,7 +311,9 @@ def TriggerMet (w : World) : Prop :=
   | .establishment => ∃ p, w.eventPlace = some p ∧ InMetro w p
   /- 휴면법인 인수(2010. 1. 1.~). 그 전에는 주식 인수와 임원·상호·목적 변경을 설립으로 볼 수 없다(2007두26629). -/
   | .takeover => DormantOn w ∧ (∃ g, w.dormantGround = some g) ∧ ∃ p, w.eventPlace = some p ∧ InMetro w p
-  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w
+  /- [법리] 지점·분사무소는 본점 이외에 따로 설치한 사업소다(84누687). 같은 대도시에 본점을 둔 법인이 지점설치등기를
+  했어도 사실상 본점을 그곳으로 옮긴 것이면 지점 설치가 아니다(89누7207, 98두11786). -/
+  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ w.branchIsMovedHq ≠ some true
   /- [법리] 실질적인 본점 전입도 전입이다(2006두2503). -/
   | .relocation => RouteOk w ∧ (w.moved = some true ∨ w.deFactoMove)
 
@@ -583,6 +589,7 @@ def World.base : World where
   fromPlace := none
   moved := none
   branchRegistered := none
+  branchIsMovedHq := none
   dormantGround := none
   newBuild := none
   housing := false

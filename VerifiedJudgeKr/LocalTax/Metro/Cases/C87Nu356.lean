@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "같은법시행령 제102조 제2항의 규정에 비추어 원심의 판단은 옳게 수긍이 가고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "지방세법 제138조 제1항 제3호" -/
   f1 : w.basis = .metroCorp
@@ -43,6 +43,8 @@ structure Findings (w : World) : Prop where
   f8 : w.regDate = some 19840307
   /-- [판결문 전체] 해당 표기가 없다. -/
   f9 : w.decreeBefore = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f10 : w.branchIsMovedHq = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -52,7 +54,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
   have ht : taxDate w = some 19840307 := by simp [taxDate, hf.f2, hf.f8]
   simp only [TriggerMet, hf.f3]
-  exact ⟨⟨.seoul, hf.f5, by simp [InMetro]⟩, ha.a1, Or.inr (Or.inr (Or.inr ⟨19840307, ht, by decide⟩))⟩
+  exact ⟨⟨.seoul, hf.f5, by simp [InMetro]⟩, ⟨ha.a1, Or.inr (Or.inr (Or.inr ⟨19840307, ht, by decide⟩))⟩, by simp [hf.f10]⟩
 
 #assert_no_extra_axioms holding
 
@@ -68,7 +70,7 @@ def model : World :=
     branchSubstance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

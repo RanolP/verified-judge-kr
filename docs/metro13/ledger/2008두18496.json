@@ -161,6 +161,13 @@
      "quote": "원고가 이 사건 부동산 중 숙박시설 부분에 관하여 각종 물적 설비를 갖추고 에이치티씨의 직원들을 지휘·감독함으로써 그 인적 설비까지 갖추어 호텔업 등의 사업을 계속적으로 행하였다고 봄이 상당하다",
      "prop": "w.branchSubstance",
      "note": "원심의 판단이고 대법원이 s12에서 수긍했다."
+    },
+    {
+     "name": "a2",
+     "src": "s11",
+     "quote": "원고가 그곳에 분사무소를 실질적으로 새롭게 설치하였다고 보아",
+     "prop": "w.branchIsMovedHq = some false",
+     "note": "주사무소도 같은 부동산에 있으나 법원은 숙박시설 부분에 분사무소를 따로 새로 설치했다고 보았다(s12 수긍)."
     }
    ],
    "goal": "TriggerMet w",
@@ -170,8 +177,8 @@
    ],
    "status": "proved",
    "note": "법원이 판단한 것은 숙박시설 부분에 분사무소가 설치되었는지(지점 요건)이다. 범위 요건은 판결문에 재료가 없어 Heavy w 전체는 증명하지 않았다: 취득일(2004. 12. 20.은 매수일이고 등기일은 \"2005. 3. 21. 주사무소 이전 후\"로만 나온다), 분사무소 설치일(위탁운영계약 2005. 7. 4., 사업자등록정정 2005. 8. 29., 분사무소 이전등기 2006. 1. 20. 가운데 어느 날인지 판결문이 정하지 않았다), 설치와 관련하여 취득했다는 판단 구절이 없다. 종전 서대문구 분사무소의 이전이 아니라 \"실질적으로 새롭게 설치\"했다는 판단은 규칙의 TriggerMet(.branch)이 따로 묻지 않는다.",
-   "proof": "simp only [TriggerMet, hf.f6]\nexact ⟨⟨.seoul, hf.f7, trivial⟩, ha.a1, Or.inl hf.f8⟩",
-   "model": "lawBefore := some 7843\ndecreeBefore := some 20708\neventKind := .branch\neventPlace := some .seoul\nbranchRegistered := some true\npropPlace := some .seoul\nbranchSubstance := True",
+   "proof": "simp only [TriggerMet, hf.f6]\nexact ⟨⟨.seoul, hf.f7, trivial⟩, ⟨ha.a1, Or.inl hf.f8⟩, by simp [ha.a2]⟩",
+   "model": "lawBefore := some 7843\ndecreeBefore := some 20708\neventKind := .branch\neventPlace := some .seoul\nbranchRegistered := some true\npropPlace := some .seoul\nbranchSubstance := True\nbranchIsMovedHq := some false",
    "same_case_doctrine": [
     "branch_staff"
    ]

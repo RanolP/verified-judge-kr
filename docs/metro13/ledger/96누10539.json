@@ -171,7 +171,7 @@
    "unproved_reason": "판결문에 부동산등기일(납세의무 성립일)을 적은 문장이 없다. 규칙의 `BranchOk`는 대통령령 제11399호(1984. 4. 6.) 전에는 사업자등록을 요구하지 않으므로, 등기일이 없으면 `¬ Off w 11399 19840406`을 끌어낼 수 없어 `¬ TriggerMet w`가 닫히지 않는다. 사업자등록을 하지 않았고 등록 예외에도 들지 않는다는 점은 옮겼고, 그 버전 조건 아래에서 중과되지 않는다는 것만 부분 증명했다.",
    "partial": {
     "goal": "¬ Off w 11399 19840406 → ¬ Heavy w",
-    "proof": "intro hoff\napply not_heavy_of_not_trigger w hf.f3\nsimp only [TriggerMet, hf.f4]\nintro ⟨_, _, h⟩\nrcases h with h | h | h\n· simp [hf.f5] at h\n· exact ha.a1 h\n· exact hoff h"
+    "proof": "intro hoff\napply not_heavy_of_not_trigger w hf.f3\nsimp only [TriggerMet, hf.f4]\nintro ⟨_, ⟨_, h⟩, _⟩\nrcases h with h | h | h\n· simp [hf.f5] at h\n· exact ha.a1 h\n· exact hoff h"
    },
    "model": "eventKind := .branch\nbranchRegistered := some false",
    "note": "원심은 주례영업소가 인적·물적 설비를 갖추고 계속하여 사무가 행하여지는 장소라고 인정했으나(s12) 대법원은 사업자등록 요건만으로 지점이 아니라고 보았으므로 `branchSubstance`는 옮기지 않았다. 파기환송 판결이다.",

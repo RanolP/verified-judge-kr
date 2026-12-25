@@ -46,14 +46,16 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "1996. 1. 13. 그 지점을 사업장으로 한 관광호텔업 사업자등록을 한 사실" -/
   f10 : w.branchRegistered = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "지점 설치를 한 이 사건 부동산에 비로소 인적·물적 영업설비를 갖추었다는 것이므로" -/
   a1 : w.branchSubstance
+  /-- [s8] 원문: "이는 사실상 본점을 이전한 경우에 해당한다고 할 수 없고" -/
+  a2 : w.branchIsMovedHq = some false
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
   simp only [TriggerMet, hf.f6]
-  refine ⟨⟨.capital, hf.f8, Or.inr ⟨?_, Or.inl ⟨19951025, ?_, by decide⟩⟩⟩, ha.a1, Or.inl hf.f10⟩
+  refine ⟨⟨.capital, hf.f8, Or.inr ⟨?_, Or.inl ⟨19951025, ?_, by decide⟩⟩⟩, ⟨ha.a1, Or.inl hf.f10⟩, by simp [ha.a2]⟩
   · simp [decreeHas, hf.f2]
   · simp [taxDate, hf.f5, hf.f9]
 
@@ -69,10 +71,11 @@ def model : World :=
     eventPlace := some .capital
     regDate := some 19951025
     branchRegistered := some true
-    branchSubstance := True }
+    branchSubstance := True
+    branchIsMovedHq := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
