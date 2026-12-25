@@ -80,6 +80,8 @@ structure World where
   receivedBp : Option Nat := none
   /-- 같은 출연자가 다른 공익법인등에 출연한 같은 내국법인 주식의 지분율(만분율). -/
   donorOtherBp : Option Nat := none
+  /-- [평가] 출연받은 법인이 성실공익법인등(한도 10%)이라는 사정이 인정되지 않았다. -/
+  higherLimitNotShown : Prop := False
   -- 평가적 원시 술어
   /-- [평가] 책임을 돌릴 수 없는 특별한 사정이 있다. -/
   specialCircumstance : Prop := False
@@ -178,8 +180,8 @@ theorem not_incomeShortfall_of_all {w : World}
 def SaleDutyApplies (w : World) : Prop := w.soldDirectlyDonated = some true
 
 /-- 법 제48조 제1항 단서(제2호): 출연받은 주식과 출연자가 다른 공익법인등에 출연한 주식을 합하면 5%를 넘는다.
-성실공익법인등의 10%는 보지 않는다. -/
+성실공익법인등은 한도가 10%라서 그에 해당한다는 사정이 인정되지 않아야 한다. 10% 초과와 단서의 다른 제외 사유는 옮기지 않았다. -/
 def OverFivePercent (w : World) : Prop :=
-  ∃ a b, w.receivedBp = some a ∧ w.donorOtherBp = some b ∧ 500 < a + b
+  ∃ a b, w.receivedBp = some a ∧ w.donorOtherBp = some b ∧ 500 < a + b ∧ w.higherLimitNotShown
 
 end VJK.Gift.PublicInterest

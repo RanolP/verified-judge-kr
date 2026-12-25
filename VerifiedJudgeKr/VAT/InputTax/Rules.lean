@@ -162,9 +162,6 @@ def LateIssueExcused (w : World) : Prop :=
 def SamePeriodConfirmed (w : World) : Prop :=
   (∃ p, w.supplyPeriod = some p ∧ w.issuedPeriod = some p) ∧ w.confirmed ∧ w.issuedAfterPeriod ≠ some true
 
-/-- 구 시행령 제60조 제2항의 단서 예외 가운데 하나가 있다. 작성일자가 다툼인 쟁점에서 단서까지 배척한다. -/
-def ProvisoExcused (w : World) : Prop := MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w
-
 /-- [법리] 2007두20744: 토지 소유자가 아닌 사업자의 지출은 토지 관련 매입세액이 아니다. `LandCost`의 예외로 따로 둔다. -/
 def NonOwnerLand (w : World) : Prop := w.spenderOwnsLand = some false ∧ w.landWork ≠ []
 
@@ -172,6 +169,13 @@ def NonOwnerLand (w : World) : Prop := w.spenderOwnsLand = some false ∧ w.land
 다음 달 10일까지 거래일자를 발행일자로 교부할 수 있다. [법리] 2008두5520: 과세기간이 지나 교부했어도 같다.
 `WrongPeriod`와 함께 성립하면 법 제16조 제1항 단서에 따라 이 특례가 앞선다. -/
 def IssueSpecialExcused (w : World) : Prop := w.issuedByNext10th = some true ∧ w.confirmed
+
+/-- 구 시행령 제60조 제2항의 단서 예외 가운데 하나가 있다. 작성일자가 다툼인 쟁점에서 단서까지 배척한다.
+대통령령 제23595호(2012. 2. 2. 시행, 그 뒤 최초 공급분부터)는 제3호·제5호에 제54조 제1항 발급분을 넣었다.
+공급 연도만으로 가를 수 있는 2013년 이후 공급분에만 교부특례를 더한다(2012년 공급분은 `ledger_gaps.txt`). -/
+def ProvisoExcused (w : World) : Prop :=
+  MistakeExcused w ∨ LateIssueExcused w ∨ SamePeriodConfirmed w ∨
+    ((∃ y, w.supplyYear = some y ∧ 2013 ≤ y) ∧ IssueSpecialExcused w)
 
 /-- [법리] 명의위장 사실을 몰랐고 모른 데 과실이 없다는 특별한 사정이 인정되면 공제한다(2002두2277 등). -/
 def GoodFaithSupplier (w : World) : Prop := Item.supplier ∈ w.differs ∧ w.noFaultRecognized

@@ -42,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.related
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ListingNewShare w := by
-  exact ⟨hf.f1, Or.inr hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide⟩
+  exact ⟨hf.f1, Or.inr hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩
 
 #assert_no_extra_axioms holding
 

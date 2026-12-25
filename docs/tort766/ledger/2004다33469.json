@@ -295,18 +295,32 @@
      "quote": "피고 국가가 원고들의 위 청구 부분에 대하여 소멸시효 완성을 주장하는 것이 현저히 부당하거나 불공평하게 되는 경우에 해당한다고 보기 어렵고",
      "prop": "¬ w.grosslyUnfair",
      "note": ""
+    },
+    {
+     "name": "a4",
+     "src": "s25",
+     "quote": "원고들의 국가배상법에 따른 배상청구권의 시효가 완성된 이후에 피고가 그 시효의 이익을 포기하거나 그 시효를 원용하지 아니할 것 같은 태도를 보인 것이라고 평가할 수 없으며",
+     "prop": "¬ w.waived",
+     "note": ""
+    },
+    {
+     "name": "a5",
+     "src": "s25",
+     "quote": "원고들의 국가배상법에 따른 배상청구권의 시효가 완성된 이후에 피고가 그 시효의 이익을 포기하거나 그 시효를 원용하지 아니할 것 같은 태도를 보인 것이라고 평가할 수 없으며",
+     "prop": "∀ d, ¬ w.trustGivenOn d",
+     "note": ""
     }
    ],
-   "goal": "Lapsed w ∧ ¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d",
+   "goal": "Lapsed w ∧ ¬ w.waived ∧ NoBarGround w",
    "doctrines_used": [
     "knew_concrete",
     "state_short"
    ],
    "status": "proved",
-   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다.",
-   "proof": "refine ⟨?_, ha.a2.1, ha.a3, ha.a2.2⟩\nobtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 20010217 hf.f1 hk hf.f3 (addYears_lt_of_le hle (by decide)))",
+   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다. [독립 검토 2026-12-25] s25가 시효이익 포기와 시효 불원용 신뢰도 배척했는데 전제와 목표에 없어, 그 둘을 뒤집은 세계에서도 전제가 모두 서고 DefenseBarred가 성립했다. a4·a5를 더하고 목표를 NoBarGround 꼴로 맞췄다.",
+   "proof": "refine ⟨?_, ha.a4, ha.a2.1, ha.a3, fun d => ⟨ha.a2.2 d, ha.a5 d⟩⟩\nobtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 20010217 hf.f1 hk hf.f3 (addYears_lt_of_le hle (by decide)))",
    "model": "debtor := .state\nclaimDate := some 20010217\nknewOn := fun d => d = 19511216",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19511216, rfl, by decide⟩, ⟨id, fun _ h => h⟩, id⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19511216, rfl, by decide⟩, ⟨id, fun _ h => h⟩, id, id, fun _ h => h⟩⟩",
    "same_case_doctrine": []
   },
   {

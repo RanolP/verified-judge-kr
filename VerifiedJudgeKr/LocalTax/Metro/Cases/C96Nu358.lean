@@ -48,7 +48,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "그가 취득한 이 사건 부동산이 당해 사업을 영위하기 위하여 창업일로부터 2년 이내에 취득한 사업용 재산이라고 하더라도" -/
+  /-- [s7] 원문: "원고가 당해 사업을 영위하기 위하여 창업일로부터 2년 이내에 취득한 사업용 재산인 이 사건 부동산" -/
   a1 : w.related
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
