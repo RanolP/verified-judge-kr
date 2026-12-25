@@ -514,7 +514,7 @@
    "status": "proved",
    "same_case_doctrine": [],
    "goal": "¬ AgentBodyExempt w",
-   "proof": "intro h\nobtain ⟨d, h1, h2⟩ := hf.f3\nobtain ⟨d2, h3, h4⟩ := h.2 hf.f1\nrw [h1] at h3\ninjection h3 with h5\nsubst h5\nexact Nat.not_lt.mpr h2 h4",
+   "proof": "intro h\nobtain ⟨d, h1, h2⟩ := hf.f3\nrcases h.2 hf.f1 with ⟨d2, h3, h4⟩ | ⟨h3, _⟩\n· rw [h1] at h3\n  injection h3 with h5\n  subst h5\n  exact Nat.not_lt.mpr h2 h4\n· rw [h1] at h3\n  cases h3",
    "note": "신뢰보호·형평 주장은 면세 규칙 밖이라 목표에 없다."
   }
  ],

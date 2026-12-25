@@ -82,7 +82,10 @@
   "transportPackagingOnly",
   "highTechApplied",
   "isAdvertisement",
-  "withinLiquidationPurpose"
+  "withinLiquidationPurpose",
+  "unknownStartBefore1999",
+  "unknownStartFrom2002",
+  "unknownSupplyBeforeJuly2006"
  ],
  "rule_predicates": [
   "CarFerry",
@@ -108,7 +111,8 @@
   "FoodExempt",
   "OccasionalService",
   "PerformancePayService",
-  "StartDate",
+  "StartedBefore1999",
+  "StartedFrom2002",
   "BookExempt",
   "PublicOrgExempt",
   "ListedGovAgent",
@@ -124,7 +128,10 @@
   "IndividualTechService",
   "QualifiedTechBusiness",
   "BroadcastExempt",
-  "DonatedImportExempt"
+  "DonatedImportExempt",
+  "unknownStartBefore1999",
+  "unknownStartFrom2002",
+  "unknownSupplyBeforeJuly2006"
  ],
  "doctrines": {
   "incidentalOwnMain": {

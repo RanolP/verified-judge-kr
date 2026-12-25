@@ -39,9 +39,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.suppliesMain = false → Exempt w := by
   intro h
-  have hs : ∃ d, StartDate w = some d ∧ d < 19990101 := by
-    obtain ⟨d, hd, hl⟩ := hf.f4
-    exact ⟨d, by simp [StartDate, hd], hl⟩
+  have hs : StartedBefore1999 w := Or.inr (Or.inl hf.f4)
   have ht : IndividualTechService w := ⟨hf.f1, hf.f2, h, Or.inl hf.f3, hs⟩
   simp [Exempt, MainExempt, ht]
 

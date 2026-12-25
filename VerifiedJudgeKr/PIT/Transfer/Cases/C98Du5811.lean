@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: void_contract
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 토지" -/
   f1 : w.asset = some .realEstate
   /-- [s9] 원문: "이 사건 토지를 매도한 뒤" -/
   f2 : w.form = some .sale
-  /-- [s9] 원문: "확정적으로 무효가 되었다고 할 것" -/
-  f3 : w.void = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ TransferPre2011 w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "확정적으로 무효가 되었다고 할 것" -/
+  a1 : w.void = true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ TransferPre2011 w := by
+  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +49,8 @@ def model : World :=
     form := some .sale
     void := true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

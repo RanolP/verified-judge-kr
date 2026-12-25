@@ -25,13 +25,13 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: void_contract
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "무효인 이 사건 임야의 양도행위" -/
-  f1 : w.void = true
+  a1 : w.void = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ TransferPre2011 w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+theorem holding (w : World) (ha : Assessments w) : ¬ TransferPre2011 w := by
+  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -40,7 +40,7 @@ def model : World :=
   { World.base with
     void := true }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

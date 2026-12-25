@@ -37,12 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : ∃ d, w.serviceStartDate = some d ∧ d < 20020101
 
 theorem holding (w : World) (hf : Findings w) : ¬ CoreFinance w ∧ ¬ Incidental w := by
-  have h : ¬ ∃ d, StartDate w = some d ∧ 20020101 ≤ d := by
+  have h : ¬ StartedFrom2002 w := by
     obtain ⟨d, hd, hlt⟩ := hf.f4
-    rintro ⟨e, he, hle⟩
-    simp [StartDate, hd] at he
-    subst he
-    exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)
+    rintro ⟨_, ⟨e, he, hle⟩ | ⟨hn, _⟩⟩
+    · rw [hd] at he; cases he; exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)
+    · rw [hd] at hn; cases hn
   simp [CoreFinance, Incidental, hf.f1, hf.f2, h]
 
 #assert_no_extra_axioms holding

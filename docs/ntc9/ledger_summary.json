@@ -31,7 +31,7 @@
   },
   "holdout": {
    "issues": 24,
-   "sentences_used": 39,
+   "sentences_used": 42,
    "lower_court_premises": 1,
    "unproved": 11,
    "unproved:rule_gap": 6,

@@ -54,7 +54,8 @@
   "canExercise",
   "corpPropertyRescinded",
   "decedentOwned",
-  "stateAcquirer"
+  "stateAcquirer",
+  "prescriptionDone"
  ],
  "rule_predicates": [
   "Liable",

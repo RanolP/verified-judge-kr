@@ -130,15 +130,17 @@
      "src": "s9",
      "quote": "이 사건 토지를 매도한 뒤",
      "prop": "w.form = some .sale"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "확정적으로 무효가 되었다고 할 것",
-     "prop": "w.void = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "확정적으로 무효가 되었다고 할 것",
+     "prop": "w.void = true",
+     "note": "원심의 판단(확정적 무효)을 이 법원이 s9에서 \"정당\"하다고 수긍. 법적 평가라 인정사실에서 옮김"
+    }
+   ],
    "doctrines_used": [
     "void_contract"
    ],
@@ -149,7 +151,7 @@
    },
    "status": "proved",
    "goal": "¬ TransferPre2011 w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1]",
    "same_case_doctrine": [
     "void_contract"
    ]

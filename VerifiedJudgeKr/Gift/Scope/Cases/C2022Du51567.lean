@@ -25,16 +25,19 @@ namespace I1
 **미증명** (no_facts): 전환이익 금액(시행령 기준 1억 원 이상인지)이 판결문에 없다. s34 "과세요건을 충족"은 결론이라 받지 않았다. 부분 증명은 자본거래와 §42③ 비해당만 말한다. §4의2 요건이 따로 필요 없다는 법리는 규칙의 §42①3에 그 요건이 없는 것으로만 반영했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "2015. 12. 10. 이를 ○○○ 주식으로 전환하였다" -/
   f1 : w.capitalChange
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s33] 원문: "전환 당시 ○○○와 특수관계에 있었다" -/
-  f2 : w.relatedToCounterparty
+  a1 : w.relatedToCounterparty
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.capitalChange ∧ ¬ PracticeException w := by
-  exact ⟨hf.f1, fun h => h.1 hf.f2⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.capitalChange ∧ ¬ PracticeException w := by
+  exact ⟨hf.f1, fun h => h.1 ha.a1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -43,8 +46,8 @@ def model : World :=
   { World.base with
     capitalChange := True, relatedToCounterparty := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

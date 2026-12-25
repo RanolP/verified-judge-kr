@@ -195,7 +195,10 @@
   "completedPartBenefitsOwner",
   "priorAuthorMeantOwnCompleteWork",
   "madeInfringingCopyHimself",
-  "fixedOnlyForStoreService"
+  "fixedOnlyForStoreService",
+  "obsceneContent",
+  "principalInfringementOngoing",
+  "similarPartsFromOriginal"
  ],
  "rule_predicates": [
   "AidingByLink",

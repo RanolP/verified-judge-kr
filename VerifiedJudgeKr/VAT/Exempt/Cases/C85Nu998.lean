@@ -25,19 +25,17 @@ namespace I1
 **미증명** (rule_gap): '고도의 과학기술을 응용한' 기술용역인지가 곧 다툼인데, 검사 내용 사실에서 그것을 끌어내는 기준이 없다. 그 판단 하나를 받으면 결론과 같다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "위 시험편 3개를 제작하고, 원고소속 기술자들과 공동으로 직접 원자로배관 및 용기부위에 초음파를 발사하여" -/
   f1 : w.activity = .facilityInspection
   /-- [s9] 원문: "1983.9.23 미화 241,892불" -/
   f2 : ∃ d, w.supplyDate = some d ∧ d < 19990101
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.serviceStartDate = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.highTechApplied → Exempt w := by
   intro h
-  have ht : TechServiceExempt w := ⟨hf.f1, h, by simpa [StartDate, hf.f3] using hf.f2⟩
+  have ht : TechServiceExempt w := ⟨hf.f1, h, Or.inl hf.f2⟩
   simp [Exempt, MainExempt, ht]
 
 #assert_no_extra_axioms partial_holding
@@ -49,7 +47,7 @@ def model : World :=
     supplyDate := some 19830923 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

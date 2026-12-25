@@ -70,7 +70,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ ClosureSupply w := by
   intro h
-  exact h.2.2.2.2 ⟨_, _, hf.f4, hf.f3, by decide⟩
+  exact h.2.2.2.2.2 ⟨_, _, hf.f4, hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 

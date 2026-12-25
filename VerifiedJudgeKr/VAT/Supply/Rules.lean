@@ -32,6 +32,13 @@ inductive Cause
   | trustForCreditor           -- 채무의 담보·변제를 위해 채권자를 수익자로 지정한 신탁 설정
   deriving DecidableEq, Repr
 
+/-- 경매·공매의 종류. 2006. 2. 9.~2008. 2. 21.의 거래는 종류에 따라 공급 여부가 갈린다. -/
+inductive AuctionKind
+  | taxPublicSale   -- 국세징수법에 따른 공매(수의계약 매각 포함)
+  | forced          -- 민사집행법에 따른 강제경매
+  | otherCivil      -- 담보권 실행 경매 등 그 밖의 민사집행법상 경매
+  deriving DecidableEq, Repr
+
 /-- 그 인도·양도(처분)를 한 사람. `supplier`는 쟁점에서 공급자로 지목된 사람이다(원고가 양수인일 수도 있다).
 `trustee`는 2017. 12. 31.까지의 신탁재산 처분에만 쓴다(`Transferred` 참조). -/
 inductive Actor
@@ -63,6 +70,8 @@ structure World where
   date : Date                       -- 거래(공급·사용) 시점
   object : Option Obj
   cause : Option Cause
+  auctionKind : Option AuctionKind  -- `cause = .auction`일 때의 종류
+  demolitionCompensation : Option Bool  -- `cause = .expropriation`일 때, 소유자가 철거하는 조건으로 대가를 받았는가
   actor : Option Actor
   business : Option Biz             -- 법원이 인정한, 공급자가 영위한 과세사업
   usedInBusiness : Option Bool      -- 목적물이 그 사업에 쓰이거나 그 사업의 거래 대상이었는가
@@ -80,6 +89,8 @@ structure World where
   sellingExpenseDeducted : Option Bool    -- 구입비를 판매부대비용으로 전액 손금산입
   vatCollectedAndPaid : Option Bool      -- 양도인이 세액을 거래징수해 신고·납부
   -- 평가적 원시 술어
+  exemptBeforeCompletion : Bool  -- 건물의 준공취득 전에 그 부분을 면세사업용으로 쓰기로 확정했다
+  leasedPendingSale : Prop          -- 분양 목적 건물을 분양될 때까지 일시적·잠정적으로 임대한 것이다
   businessPurpose : Prop            -- 사업상의 목적(시행규칙 제1조①)
   unrelatedToBusiness : Prop        -- 사업과 직접 관계없는 사용·소비
   priceInMainSupply : Prop          -- 증여 재화의 대가가 주된 공급대가에 포함
@@ -90,6 +101,8 @@ def World.base : World where
   date := 19900101
   object := none
   cause := none
+  auctionKind := none
+  demolitionCompensation := none
   actor := none
   business := none
   usedInBusiness := none
@@ -106,6 +119,8 @@ def World.base : World where
   transfereeSameBusiness := none
   sellingExpenseDeducted := none
   vatCollectedAndPaid := none
+  exemptBeforeCompletion := false
+  leasedPendingSale := False
   businessPurpose := True
   unrelatedToBusiness := True
   priceInMainSupply := False
@@ -142,11 +157,29 @@ def TransferCause : Cause → Prop
   | .sale | .transfer | .exchange | .inKind | .auction | .expropriation | .loanReturn | .processingOwnMaterial => True
   | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind | .trustForCreditor => False
 
+/-- 경매가 공급이 되는 때. 시행령 제14조③(대통령령 제19330호, 2006. 2. 9. 신설)이 국세징수법 공매와 강제경매를,
+대통령령 제20626호(2008. 2. 22.)가 담보권 실행 경매 등까지 공급에서 뺐다. 두 영 모두 부칙 제2조에 따라 시행 뒤 공급분부터 적용한다.
+그 사이의 거래는 `otherCivil`임이 인정되어야 공급으로 증명된다. -/
+def AuctionSupplies (w : World) : Prop :=
+  w.date < 20060209 ∨ (w.date < 20080222 ∧ w.auctionKind = some .otherCivil)
+
+/-- 수용이 공급이 되는 때. 시행령 제14조④(대통령령 제19892호, 2007. 2. 28. 신설, 부칙 제2조)는 수용절차에서 소유자가
+재화를 철거하는 조건으로 대가를 받는 경우를 공급에서 뺐다. 대통령령 제24359호(2013. 2. 15. 시행, 부칙 제2조: 시행 후
+공급분부터)가 "철거하는 조건"을 없애 그 뒤에는 대가를 받는 수용이 모두 공급이 아니다. -/
+def ExpropriationSupplies (w : World) : Prop :=
+  w.date < 20070228 ∨ (w.date < 20130215 ∧ w.demolitionCompensation = some false)
+
+/-- 원인 `c`에 의한 인도·양도가 그 거래 시점에 공급의 원인이 된다. -/
+def TransferredBy (w : World) : Cause → Prop
+  | .auction => AuctionSupplies w
+  | .expropriation => ExpropriationSupplies w
+  | c => TransferCause c
+
 /-- 지목된 공급자가 인도·양도했다. 수탁자가 처분한 신탁재산은 위탁자·수익자의 양도가 아니다
 ([법리] 신탁재산 처분의 공급자는 수탁자, 2012두22485). 이 법리는 2017. 12. 31.까지의 거래에만 맞다. 2018. 1. 1.부터는
 법 제10조⑧(법률 제15223호)이 원칙적으로 위탁자를 공급자로 본다. 그 뒤 거래는 이 어휘의 범위 밖이다. -/
 def Transferred (w : World) : Prop :=
-  w.actor = some .supplier ∧ ∃ c, w.cause = some c ∧ TransferCause c
+  w.actor = some .supplier ∧ ∃ c, w.cause = some c ∧ TransferredBy w c
 
 /-- 사업자의 재화 공급(법 제6조① 본문 요건). 제6조⑥의 제외는 `Excluded`로 따로 둔다. -/
 def Supplied (w : World) : Prop := Goods w ∧ AsBusiness w ∧ Transferred w
@@ -200,22 +233,32 @@ def Excluded (w : World) : Prop :=
 /-- 매입세액 불공제 재화를 빼는 요건. `since` 전에는 조문에 요건이 없다. -/
 def InputOk (since : Date) (w : World) : Prop := since ≤ w.date → w.inputDeducted = some true
 
-/-- 폐업 시 잔존재화(법 제6조④). 공제 요건은 2007. 1. 1.(법률 제8142호)부터.
+/-- 폐업 시 잔존재화(법 제6조④). 조문이 "잔존하는 재화"라 하므로 재화여야 한다(`Goods`). 공제 요건은 2007. 1. 1.(법률 제8142호)부터.
 폐업 전에 공급한 재화는 공급시기가 폐업 뒤여도 폐업일에 공급한 것이므로(법 제9조④, 시행령 제21조① 단서)
 잔존재화가 아니다([법리] 95누12132, 91누6221, 2005두10453). -/
 def ClosureSupply (w : World) : Prop :=
-  (∃ b, w.business = some b) ∧ (∃ d, w.closedOn = some d) ∧ w.heldAtClosure = some true ∧
+  Goods w ∧ (∃ b, w.business = some b) ∧ (∃ d, w.closedOn = some d) ∧ w.heldAtClosure = some true ∧
   InputOk 20070101 w ∧ ¬ CausedBeforeClosure w
 
 /-- 자기 사업과 관련하여 생산·취득한 재화(법 제6조②③). 자가·개인적 공급과 사업상 증여의 공통 요건. -/
 def OwnBusinessGoods (w : World) : Prop :=
   (∃ b, w.business = some b) ∧ w.usedInBusiness = some true
 
+/-- 건물(토지와 나누지 않은 '부동산'을 포함). -/
+def IsBuilding (w : World) : Prop := w.object = some .building ∨ w.object = some .realEstate
+
+/-- 면세사업 사용이어도 자가공급이 아닌 건물.
+* [법리] 분양될 때까지의 일시적·잠정적 임대(83누30, 90누2383).
+* [법리] 준공취득 전에 면세사업용으로 확정했으면 과세사업용으로 취득해 전용한 것이 아니다(86누422. 제도가 과세사업을
+  위해 취득한 재화의 전용을 겨냥한다는 점은 91누13229).
+두 법리 모두 건물 사안에서 나와 건물에만 건다. 다른 재화의 취득 목적은 이 규칙이 묻지 않는다. -/
+def NoConversion (w : World) : Prop := IsBuilding w ∧ (w.leasedPendingSale ∨ w.exemptBeforeCompletion = true)
+
 /-- 자가공급. 면세사업 사용(시행령 제15조① 제1호, 공제 요건 2008. 2. 22.부터), 비영업용 소형승용차
 (같은 항 제2호, 1979. 1. 1.부터 공제 요건), 판매목적 타사업장 반출(같은 조 ②). -/
 def SelfSupply (w : World) : Prop :=
   OwnBusinessGoods w ∧
-  ((w.use = some .exemptBusiness ∧ InputOk 20080222 w) ∨
+  ((w.use = some .exemptBusiness ∧ ¬ NoConversion w ∧ InputOk 20080222 w) ∨
    (w.use = some .nonBusinessCar ∧ InputOk 19790101 w) ∨
    w.use = some .otherSiteForSale)
 
@@ -237,7 +280,8 @@ theorem not_supplied_of_cause {w : World} {c : Cause} (h : w.cause = some c) (hc
   intro ⟨_, _, _, c', h', hc'⟩
   rw [h] at h'
   cases h'
-  exact hc hc'
+  apply hc
+  cases c <;> first | exact hc' | trivial
 
 /-- 수탁자 처분(`a = .trustee`)은 법 제10조⑧ 시행(2018. 1. 1.) 전이어야 한다. -/
 theorem not_supplied_of_actor {w : World} {a : Actor} (h : w.actor = some a) (ha : a ≠ .supplier)
@@ -245,5 +289,42 @@ theorem not_supplied_of_actor {w : World} {a : Actor} (h : w.actor = some a) (ha
   intro ⟨_, _, h', _⟩
   rw [h] at h'
   exact ha (Option.some.inj h')
+
+/-! ## 시기 조건의 경계 (전날과 시행일) -/
+
+private def auctionSale (d : Date) (k : AuctionKind) : World :=
+  { World.base with date := d, object := some .building, business := some .rental, usedInBusiness := some true,
+                    cause := some .auction, auctionKind := some k, actor := some .supplier }
+
+private def expropriated (d : Date) : World :=
+  { auctionSale d .otherCivil with cause := some .expropriation, demolitionCompensation := some true }
+
+private theorem sold_of (w : World) (ho : w.object = some .building) (hb : w.business = some .rental)
+    (hu : w.usedInBusiness = some true) (ha : w.actor = some .supplier) {c : Cause} (hc : w.cause = some c)
+    (h : TransferredBy w c) : Supplied w :=
+  ⟨Or.inl ho, Or.inl ⟨⟨_, hb⟩, hu⟩, ha, c, hc, h⟩
+
+example : Supplied (auctionSale 20060208 .forced) :=
+  sold_of _ rfl rfl rfl rfl rfl (Or.inl (show (20060208 : Nat) < 20060209 by decide))
+example : ¬ Supplied (auctionSale 20060209 .forced) := by
+  intro ⟨_, _, _, c, hc, h⟩; cases hc
+  simp [TransferredBy, AuctionSupplies, auctionSale, World.base] at h
+example : Supplied (auctionSale 20080221 .otherCivil) :=
+  sold_of _ rfl rfl rfl rfl rfl (Or.inr ⟨show (20080221 : Nat) < 20080222 by decide, rfl⟩)
+example : ¬ Supplied (auctionSale 20080222 .otherCivil) := by
+  intro ⟨_, _, _, c, hc, h⟩; cases hc
+  simp [TransferredBy, AuctionSupplies, auctionSale, World.base] at h
+example : Supplied (expropriated 20070227) :=
+  sold_of _ rfl rfl rfl rfl rfl (Or.inl (show (20070227 : Nat) < 20070228 by decide))
+example : ¬ Supplied (expropriated 20070228) := by
+  intro ⟨_, _, _, c, hc, h⟩; cases hc
+  simp [TransferredBy, ExpropriationSupplies, expropriated, auctionSale, World.base] at h
+example : Supplied { expropriated 20130214 with demolitionCompensation := some false } :=
+  sold_of _ rfl rfl rfl rfl rfl (Or.inr ⟨show (20130214 : Nat) < 20130215 by decide, rfl⟩)
+example : ¬ Supplied { expropriated 20130215 with demolitionCompensation := some false } := by
+  intro ⟨_, _, _, c, hc, h⟩; cases hc
+  rcases h with h | ⟨h, _⟩
+  · exact absurd h (show ¬ (20130215 : Nat) < 20070228 by decide)
+  · exact absurd h (show ¬ (20130215 : Nat) < 20130215 by decide)
 
 end VJK.VAT.Supply

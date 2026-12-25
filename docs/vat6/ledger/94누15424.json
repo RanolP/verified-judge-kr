@@ -83,7 +83,7 @@
    "old_expect": "supply",
    "old_note": "경락으로 비로소 사업을 계속하지 못하게 되었을 뿐 그 전에 사업을 폐지한 바 없다면 사업자로서 사업용 부동산을 양도한 것이고, 공급 목적이 사업 유지·확장이든 청산·정리든 과세대상이라며, 과세대상이 아니고 처분이 무효라고 한 원심의 피고 패소부분을 파기했다.",
    "goal": "Supplied w",
-   "proof": "exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩",
+   "proof": "exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, Or.inl (by rw [hf.f6]; decide)⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s9",
@@ -119,11 +119,17 @@
      "src": "s7",
      "quote": "원고들이 1990. 7. 9. 이 사건 토지와 그 지상의 건물 1동을 취득",
      "prop": "w.actor = some .supplier"
+    },
+    {
+     "name": "f6",
+     "src": "s7",
+     "quote": "1992. 12. 24. 이 사건 부동산이 소외 주식회사 신화에 경락되고",
+     "prop": "w.date = 19921224"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .auction\nactor := some .supplier",
+   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .auction\nactor := some .supplier\ndate := 19921224",
    "same_case_doctrine": []
   }
  ]
