@@ -175,8 +175,8 @@
     "rationality"
    ],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "판례내용에 원고와 한국뷔르만의 특수관계(출자관계 등)를 말하는 문장이 없다. 판시사항의 '자회사'는 편집자 요약이라 전제로 쓰지 않았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "판례내용 s10에 원고가 국내지점 영업을 한국뷔르만에게 넘긴 것이 '지점의 자회사승격'이라는 문장이 있어 원고의 자회사임은 읽힌다. 그러나 출자비율이 없고, 구 시행령 체계에서는 납세의무자 자신의 출자(investee의 byBase)를 TieQualifies가 받지 않아 Related w가 나오지 않는다.",
    "partial": {
     "goal": "TypeMet w ∧ ¬ w.rational",
     "proof": "refine ⟨?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a1"
