@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: writeOffLoss
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "채권이 법적으로 소멸된 것이 아님은 명백" -/
   f1 : w.item = Item.lossClaim
@@ -33,19 +33,17 @@ structure Findings (w : World) : Prop where
   f2 : w.yStart = some 19830701
   /-- [s15] 원문: "1983.7.1.부터 1984.6.30.까지의 이 사건 사업년도" -/
   f3 : w.yEnd = some 19840630
-  /-- [s15] 원문: "이 사건 사업년도의 손금으로 귀속될 것은 아니라고" -/
-  f4 : w.disp = false
-  /-- [s15] 원문: "원고법인이 이 사건 사업년도의 대손금으로 손금경리하고 있는" -/
-  f5 : ∃ d, w.writtenOff = some d ∧ 19830701 ≤ d ∧ d ≤ 19840630
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "사실상 회수불능이 명백하게 된 것" -/
   a1 : w.uncollectible
+  /-- [s15] 원문: "원고법인이 이 사건 사업년도의 대손금으로 손금경리하고 있는" -/
+  a2 : ∃ d, w.writtenOff = some d ∧ 19830701 ≤ d ∧ d ≤ 19840630
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w := by
-  obtain ⟨d, hd, h1, h2⟩ := hf.f5
-  exact Or.inr ⟨hf.f4, d, Ref.lossClaim d hf.f1 hd ha.a1, _, _, hf.f2, hf.f3, h1, h2⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Attributed w := by
+  obtain ⟨d, hd, h1, h2⟩ := ha.a2
+  exact ⟨d, Ref.lossClaim d hf.f1 hd ha.a1, _, _, hf.f2, hf.f3, h1, h2⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,11 +53,10 @@ def model : World :=
     item := Item.lossClaim
     yStart := some 19830701
     yEnd := some 19840630
-    disp := false
     writtenOff := some 19840630 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

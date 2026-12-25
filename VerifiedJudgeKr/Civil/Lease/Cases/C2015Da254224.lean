@@ -23,7 +23,7 @@ namespace I1
 [s14] 원문: "주택임대차의 대항력을 취득하였고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 아파트에 관하여 임대차기간 2009. 3. 23.부터 2011. 3. 22.까지, 임대차보증금 6억 원으로 정하여 임대차계약을 체결하고" -/
   f1 : w.leased = true
@@ -39,16 +39,12 @@ structure Findings (w : World) : Prop where
   f6 : w.rival = .transferee
   /-- [s13] 원문: "2013. 4. 10. 이 사건 아파트에 관하여 ‘2013. 3. 7. 매매’를 원인으로 한 소외 4 명의의 소유권이전등기가 마쳐졌고" -/
   f7 : w.rivalDate = some 20130410
+  /-- [s11] 원문: "2009. 3. 10. 이 사건 아파트를 국내거소로 신고하였다" -/
+  f8 : w.altReport = some 20090310
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "국내거소로 신고함으로써 주택임대차의 대항력을 취득하였고" -/
-  a1 : ∃ y : Nat, w.registered = some y
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w := by
+theorem holding (w : World) (hf : Findings w) : AltPerfected w := by
   obtain ⟨x, hx⟩ := hf.f5
-  obtain ⟨y, hy⟩ := ha.a1
-  exact ⟨max x y, x, y, hx, hy, by omega, by omega⟩
+  exact ⟨x, 20090310, hx, hf.f8⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,11 +53,11 @@ def model : World :=
   { World.base with
     deposit := some 700000000
     delivered := some 20090306
-    registered := some 20090310
+    altReport := some 20090310
     rivalDate := some 20130410 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

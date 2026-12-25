@@ -26,14 +26,17 @@
   "startShift",
   "disposedOn",
   "regime",
-  "rulingFinal"
+  "rulingFinal",
+  "permitValidYear",
+  "optionOn"
  ],
  "evaluative": [
   "fraudAct",
   "evaded",
   "awareRevenueLoss",
   "corpFraud",
-  "followsRuling"
+  "followsRuling",
+  "classBWage"
  ],
  "rule_predicates": [
   "ReturnTax",
@@ -56,6 +59,8 @@
   "RulingSpecial"
  ],
  "doctrines": {
+  "permit_zone_filing": {"text": "토지거래허가구역 안의 거래계약이 확정적으로 유효가 된 다음 해 5. 1.~5. 31.에 양도소득 확정신고를 해야 하고 부과제척기간은 그 다음 날부터 진행한다", "sources": ["2001두9776"]},
+  "option_gain_unfiled": {"text": "주식매수선택권 행사이익(을종근로소득)은 소득세 신고기간 안에 신고해야 하고, 신고하지 않으면 부과제척기간은 7년이다", "sources": ["2007두1415"]},
   "void_after_period": {
    "text": "부과제척기간이 지난 뒤에 한 부과처분은 무효다",
    "sources": [

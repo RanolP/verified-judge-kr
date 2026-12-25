@@ -42,7 +42,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Imposable w := by
   unfold Imposable; rw [hf.f1]
-  refine Or.inr (Or.inr ⟨_, hf.f2, _, _, hf.f3, hf.f4, by decide, by decide, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩)
+  refine Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, hf.f3, hf.f4, by decide, by decide, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩))
 
 #assert_no_extra_axioms holding
 

@@ -49,9 +49,10 @@ structure Assessments (w : World) : Prop where
   /-- [s27] 원문: "원고의 주민등록은 원고가 전입신고를 마친 2014. 1. 27.부터 임대차를 공시하는 기능을 수행하고 있었다" -/
   a2 : ∀ d : Nat, 20140127 ≤ d → w.regPublic d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w := by
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, 20140408, by simp [refDate, hf.f5, hf.f6],
-    effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide)⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ w.lessorAuthorized ∧ Noticed w := by
+  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20140408, by simp [refDate, hf.f5, hf.f6],
+    effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide)⟩, ha.a1,
+    20140408, by simp [refDate, hf.f5, hf.f6], 20140127, by decide, ha.a2 20140127 (by decide)⟩
 
 #assert_no_extra_axioms holding
 

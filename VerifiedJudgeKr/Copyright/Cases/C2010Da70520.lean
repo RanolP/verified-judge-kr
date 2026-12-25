@@ -25,17 +25,17 @@ namespace I1
 **미증명** (court_undetermined): 다투어진 부분별로 창작성·의거·유사성·비중을 심리하라고 파기환송하였다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "원고의 위 각 서적 이전에 저술된 기존 다른 저작물들의 해당 부분과 표현이 동일 또는 유사" -/
-  f1 : w.partsInEarlierWorks
+  a1 : w.partsInEarlierWorks
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     partsInEarlierWorks := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

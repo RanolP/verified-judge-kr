@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.familyRegisteredPct = some 95
   /-- [s9] 원문: "소외 1이 3,000주(5%" -/
   f2 : w.nomineeTitledPct = some 5
-  /-- [s9] 원문: "발행주식총수의 100%인 과점주주" -/
+  /-- [s13] 원문: "다시 ○○건설 주식을 취득하여 과점주주가 된 때의 주식 소유 비율은 모두 100%" -/
   f3 : w.reacquiredPct = some 100
   /-- [s9] 원문: "○○건설 설립 당시인 2004. 1. 6." -/
   f4 : w.earlierDate = some 20040106

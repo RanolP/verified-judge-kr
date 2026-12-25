@@ -25,19 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: actual_gift
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "소득세법 제55조 제2항" -/
   f1 : w.basis = .art55
   /-- [s9] 원문: "아들인 원고 3에게" -/
   f2 : w.kin = some .child
-  /-- [s9] 원문: "상속세법 제34조 제1항에 의하여 증여로 의제" -/
-  f3 : w.deal = .saleDeemedGift
 
-theorem holding (w : World) (hf : Findings w) : ¬ GiftDenied w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "원고 3에 대한 양도를 증여로 볼 수 없고" -/
+  a1 : w.deal = .saleDeemedGift
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ GiftDenied w := by
   intro h
   have hd := h.1
-  rw [hf.f3] at hd
+  rw [ha.a1] at hd
   cases hd
 
 #assert_no_extra_axioms holding
@@ -49,8 +52,8 @@ def model : World :=
     kin := some .child
     deal := .saleDeemedGift }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

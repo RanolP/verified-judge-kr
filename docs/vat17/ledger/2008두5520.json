@@ -114,12 +114,40 @@
      "src": "s10",
      "quote": "발행일자가 2005. 6. 21.과 2005. 6. 30.로 소급하여 작성된",
      "prop": "w.writtenPeriod = some 20051"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "이 사건 부동산의 공급시기인 2005. 6. 21.",
+     "prop": "w.supplyYear = some 2005"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "이 사건 부동산의 공급시기인 2005. 6. 21.",
+     "prop": "w.supplyPeriod = some 20051"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "2005. 7. 9. 작성·교부되었으므로",
+     "prop": "w.issuedPeriod = some 20052"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "그 공급시기가 속하는 과세기간이 경과한 후인 2005. 7. 9.",
+     "prop": "w.issuedAfterPeriod = some true",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "교부일이 과세기간 뒤라는 점은 다투어지지 않았고 대법원도 2005. 7. 9. 교부를 전제로 판단했다(s11)."
+     }
     }
    ],
-   "model": "issuedByNext10th := some true\nwrittenPeriod := some 20051",
+   "model": "issuedByNext10th := some true\nwrittenPeriod := some 20051\nsupplyYear := some 2005\nsupplyPeriod := some 20051\nissuedPeriod := some 20052\nissuedAfterPeriod := some true",
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "교부특례(시행령 제54조 제3호)의 \"관계 증빙서류 등에 의하여 실제거래사실이 확인되는 경우\"를 말하는 판단 구절이 없다. 법원은 교부 시점만 보고 특례 해당을 인정했다.",
+   "unproved_kind": "rule_conflict",
+   "unproved_reason": "법원은 교부특례(시행령 제54조 제3호)에 따라 교부한 세금계산서는 사실과 다른 것이 아니라고 보았다. 인정사실에 규칙을 적용하면 `WrongPeriod w ∧ ¬ ProvisoExcused w`(2013년 전 공급분은 교부특례가 단서에 없다)가 서서 반대 결론이 된다. 법원 방향(`Excused w`)에 필요한 \"거래사실이 확인\"된다는 판단 구절도 없다.",
    "same_case_doctrine": []
   }
  ]

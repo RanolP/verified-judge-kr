@@ -327,6 +327,9 @@ structure World where
   directCause : Clause → Prop
   -- [평가] 신호기 또는 경찰공무원등의 신호를 위반하여 운전했다(1호 전단).
   signalViolated : Prop
+  -- [평가][법리] ranRed의 그 신호기가 피고인 차의 진행 방향 통행에 대한 지시를 표시한다
+  -- (95도1928: 교차로에서 떨어진 횡단보도 위의 차량신호기가 교차로 통과 차량에도 지시하는지가 다투어졌다).
+  signalForPath : Prop
   -- [평가] 그 안전표지가 통행금지 또는 일시정지를 내용으로 한다(1호 후단).
   prohibitive : SignKind → Prop
   -- [평가][법리] 중앙선 침범에 부득이한 사유가 있다(운전자가 지배할 수 없는 외부적 여건).
@@ -448,7 +451,8 @@ def OverLimit (w : World) : Prop :=
 def ClauseAct (w : World) : Clause → Prop
   -- 1호 전단(법률 제3490호~). 적색 등화는 정지선·횡단보도·교차로 직전 정지를 뜻한다
   -- (도로교통법 시행규칙 별표 2, 구 별표 3. 2011도17117·2009도8222가 그 뜻을 적용했다). 그 밖의 신호위반은 평가로 받는다.
-  | .signal => w.signalViolated ∨ w.ranRed = true
+  -- [법리] 그 신호가 피고인의 진행에 대한 지시여야 한다(95도1928).
+  | .signal => w.signalViolated ∨ (w.ranRed = true ∧ w.signalForPath)
   -- 1호 후단
   | .sign => ∃ k, k ∈ w.disobeyedSigns ∧ SignCounts w k
   -- 2호 전단. 법률 제4872호(1995. 7. 1.) 전에는 "차선이 설치된 도로의 중앙선".
@@ -665,6 +669,7 @@ def World.base : World where
   seriousInjury := False
   directCause := fun _ => False
   signalViolated := False
+  signalForPath := False
   prohibitive := fun _ => False
   unavoidable := False
   overtakingViolated := False

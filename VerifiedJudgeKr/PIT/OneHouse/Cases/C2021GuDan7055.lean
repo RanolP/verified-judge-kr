@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 비과세하지 않는다(과세)
 [s48] 원문: "원고의 이 사건 청구는 이유 없으므로 이를 기각한다"
+
+**미증명** (rule_gap): 이 사건의 다툼은 상속개시 당시 피상속인과 동일세대인 상속인에게 상속주택·공동상속주택 특례(시행령 제155조 제2항·제3항)가 적용되는지 하나다. 그 요건을 옮긴 규칙이 없고, 판단 전제(a1·a2)는 그 다툼에 대한 답(특례 부적용) 그 자체라서 ¬ OneHouse w까지 올리지 않는다(상급심 2023두53799-1과 같은 기준). 공동상속주택이 주택 수에 들어간다는 것(¬ Alone w)만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -41,22 +43,15 @@ structure Assessments (w : World) : Prop where
   /-- [s36] 원문: "이 사건에서 원고와 피상속인은 동일세대인 경우이므로 위 제2항이 적용되지 아니한다" -/
   a2 : ¬ w.specialApplies { how := .inherited, acquired := some 20130223 }
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  apply not_oneHouse_of_not_single
-  apply not_single_of_only w { how := .inherited, acquired := some 20130223 }
-  · refine ⟨by simp [hf.f4], ?_, ?_⟩
-    · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f2]
-    · intro o' ho' hc
-      simp [hf.f4] at ho'
-      rcases ho' with h | h
-      · subst h
-        have := hc.2.2 20191115 hf.f2
-        simp [Holding.heldAt] at this
-      · exact h
-  · have hs := ha.a1
-    simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, hf.f1, hf.f2, hs]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Alone w := by
+  intro h
+  refine h { how := .inherited, acquired := some 20130223 } (by simp [hf.f4]) ⟨Or.inl rfl, by simp [IsHouse], fun t ht => ?_⟩
+  rw [hf.f2] at ht
+  cases ht
+  simp [Holding.heldAt]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

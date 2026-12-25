@@ -87,8 +87,8 @@
     {
      "name": "f1",
      "src": "m1",
-     "quote": "소득세법 제55조 제1항",
-     "prop": "w.basis = .art55"
+     "quote": "구 소득세법시행령 (1981.12.31. 대통령령 제10665호로 개정되기 전의것) 제111조 제1항",
+     "prop": "w.basis = .art55Pre1982"
     },
     {
      "name": "f2",
@@ -115,19 +115,23 @@
      "src": "s9",
      "quote": "결국 무상으로 임대한 셈",
      "prop": "w.price = 0",
-     "note": "임차보증금 1억 원을 받기로 한 임대차(s8)를 지급받을 때까지 무상으로 본 것은 이 법원의 평가다."
+     "note": "이 법원의 판단. 임차보증금 1억 원을 받기로 한 임대차([s8])를 지급받을 때까지는 무상 임대라고 평가했다."
     }
    ],
    "doctrines_used": [],
-   "model": "basis := .art55\ndeal := .provide\nprice := 0\nincome := .realEstateRent\nrelatedFound := True",
+   "model": "basis := .art55Pre1982\ndeal := .provide\nprice := 0\nincome := .realEstateRent\nrelatedFound := True",
    "conclusion": {
     "src": "s9",
     "quote": "조세의 부담을 부당하게 감소시킨 것이 되어"
    },
-   "status": "proved",
-   "goal": "Denied w",
-   "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1)), by simp [TypeMet, hf.f2, ha.a2]⟩",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "1979. 2. 18. 임대, 1980. 6. 30. 보증금 수령 사건이다. 당시 영 제111조에는 무상대부를 부당으로 정의하는 제2항(대통령령 제10665호, 1982. 1. 1. 시행, 부칙 제2조: 시행 후 발생 소득분부터)이 없어 부당성이 따로 요건이다. 부당성을 말하는 문장은 결론([s9])이고, [s8]의 '정당한 이유 없이'를 경제적 합리성 판단 전제로 받을지는 사람이 정한다. 대상 소득과 특수관계는 부분 증명한다.",
+   "partial": {
+    "goal": "IncomeCovered w ∧ Related w",
+    "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1))⟩"
+   }
   }
  ]
 }

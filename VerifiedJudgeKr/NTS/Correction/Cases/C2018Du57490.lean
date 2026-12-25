@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f7 : w.reductionAmount = some 2163309945
 
 theorem holding (w : World) (hf : Findings w) : ExcessOverNetBarred w := by
-  exact ⟨OriginalClosed.assessed 20101215 20120302 hf.f1 hf.f3 hf.f2 hf.f4 (by decide) hf.f5,
+  exact ⟨OriginalClosed.assessed 20101215 20120302 hf.f1 hf.f3 hf.f2 hf.f4 (by decide) hf.f5 (by decide),
     2431933071, 2163309945, hf.f6, hf.f7, by decide, by decide⟩
 
 #assert_no_extra_axioms holding

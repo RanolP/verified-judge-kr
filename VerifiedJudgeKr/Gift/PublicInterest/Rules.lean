@@ -80,6 +80,8 @@ structure World where
   receivedBp : Option Nat := none
   /-- 같은 출연자가 다른 공익법인등에 출연한 같은 내국법인 주식의 지분율(만분율). -/
   donorOtherBp : Option Nat := none
+  /-- [평가] 출연받은 법인이 성실공익법인등(한도 10%)이라는 사정이 인정되지 않았다. -/
+  higherLimitNotShown : Prop := False
   -- 평가적 원시 술어
   /-- [평가] 책임을 돌릴 수 없는 특별한 사정이 있다. -/
   specialCircumstance : Prop := False
@@ -87,6 +89,8 @@ structure World where
   knewObstacle : Prop := False
   /-- [평가] 그 장애가 장래에 해소될 가능성이 충분했다. -/
   obstacleResolvable : Prop := False
+  /-- [평가] 법령상·행정상의 정당한 사유로 출연의 이행이 지연되었다. -/
+  delayForLegalReason : Prop := False
 
 /-- 모든 필드가 기본값인 세계. -/
 def World.base : World := {}
@@ -102,9 +106,11 @@ def ListedBusiness (w : World) : Prop :=
     w.recipient = some .medical
 
 /-- 구법: 피상속인의 출연. 생전 약정을 상속인이 이행한 것도 피상속인의 출연이고 신고기한의 제한이 없다.
-출연은 약정만으로는 부족하고 현실적인 이행까지 있어야 한다. [법리: actual_performance] -/
+출연은 약정만으로는 부족하고 현실적인 이행까지 있어야 한다. [법리: actual_performance]
+다만 법령상·행정상의 정당한 사유로 이행이 지연된 것이면 이행이 없다는 것만으로 부정하지 않는다(90누1062에서 다투어
+배척됨. 구 상속세법의 해당 조문은 확인하지 못했다). -/
 def OldDecedentRoute (w : World) : Prop :=
-  OldLaw w ∧ w.decedentPledged = true ∧ w.performed = some true ∧ ListedBusiness w
+  OldLaw w ∧ w.decedentPledged = true ∧ (w.performed = some true ∨ w.delayForLegalReason) ∧ ListedBusiness w
 
 /-- 구법: 상속인의 출연(구 영 제3조의2 제13항). 신고기한 안에 출연하고, 출연한 상속인이 이사가 되지 않아야 한다.
 교육기관 운영 사업은 이사 요건을 보지 않는다. [법리: school_no_director_bar] 신고기한은 여기서 요구하지 않으므로
@@ -174,8 +180,8 @@ theorem not_incomeShortfall_of_all {w : World}
 def SaleDutyApplies (w : World) : Prop := w.soldDirectlyDonated = some true
 
 /-- 법 제48조 제1항 단서(제2호): 출연받은 주식과 출연자가 다른 공익법인등에 출연한 주식을 합하면 5%를 넘는다.
-성실공익법인등의 10%는 보지 않는다. -/
+성실공익법인등은 한도가 10%라서 그에 해당한다는 사정이 인정되지 않아야 한다. 10% 초과와 단서의 다른 제외 사유는 옮기지 않았다. -/
 def OverFivePercent (w : World) : Prop :=
-  ∃ a b, w.receivedBp = some a ∧ w.donorOtherBp = some b ∧ 500 < a + b
+  ∃ a b, w.receivedBp = some a ∧ w.donorOtherBp = some b ∧ 500 < a + b ∧ w.higherLimitNotShown
 
 end VJK.Gift.PublicInterest

@@ -342,16 +342,23 @@
      "src": "s21",
      "quote": "2008. 3. 5. 회생절차종결결정",
      "prop": "w.reorgClosedOn = some 20080305"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.goodFaithRaised = none",
+     "note": "당사자가 실권 주장이 신의칙에 반한다고 다툰 기록이 판결문에 없다(반대의견 s40의 신의칙 언급은 과세관청의 납부기한 지정에 관한 것)."
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "ClaimExtinguished w",
-   "proof": "exact ⟨PrePetitionClaim.vat 20070109 hf.f1 hf.f3 (by rw [hf.f2]; decide) (by rw [hf.f2]; decide),\n  hf.f4, Or.inr ⟨20080305, hf.f5⟩⟩",
+   "proof": "exact ⟨PrePetitionClaim.vat 20070109 hf.f1 hf.f3 (by rw [hf.f2]; decide) (by rw [hf.f2]; decide),\n  hf.f4, Or.inr ⟨20080305, hf.f5⟩,\n  fun h => by simp [hf.f6] at h⟩",
    "doctrines_used": [
     "prepetition"
    ],
-   "model": "tax := some .vat\nvatPeriods := [(2003, 2), (2004, 2), (2005, 1)]\nreorgStartedOn := some 20070109\nclaimReported := some false\nreorgClosedOn := some 20080305",
+   "model": "tax := some .vat\nvatPeriods := [(2003, 2), (2004, 2), (2005, 1)]\nreorgStartedOn := some 20070109\nclaimReported := some false\nreorgClosedOn := some 20080305\ngoodFaithRaised := none",
    "same_case_doctrine": [
     "prepetition"
    ]

@@ -138,26 +138,18 @@
      "note": "구절은 '매매계약서에 의하여 과세'라고만 한다. 제6항의 증서에 의한 과세는 그 증서로 입증되는 사실상의 취득가액을 과세표준으로 하는 것이어서(s14 '다른 문서 등에 의하여 사실상의 취득가액을 과세표준으로 하여 과세되는 경우') actual로 옮겼다. 검토 필요."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "법 제111조 제6항 소정의 기타 증서에 해당하는 매매계약서",
-     "prop": "w.oldDecreeDoc",
-     "note": "s10은 일반론의 꼴이지만 이 사건 매매계약서를 두고 한 말이고 s11이 같은 취지의 원심을 수긍했다."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "regardless_of_report"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "이 사건 매매계약서에 의하여 사실상의 취득가액이 입증된다(deedProves)는 법원의 판단 구절이 없다(s9는 '입증되면'이라는 일반론뿐이다). 제6항 증서 사유의 나머지 요건(법 버전, 계약서, 제6항 소정의 증서)과 처분이 삼은 가액의 종류만 부분 증명했다.",
+   "unproved_reason": "구 시행령 제82조의2 제2항 제3호의 '기타증서'는 국가·지방자치단체에 제출된 매매계약서 또는 법인이 서명날인한 계약서인데, 이 판결에는 이 사건 매매계약서가 제출되었거나 법인이 서명날인했다는 사실 문장이 없다(s10은 제출 시기를 한정하지 않는다는 일반론이다). 계약서에 의하여 사실상의 취득가액이 입증된다(deedProves)는 판단 구절도 없다(s9는 '입증되면'이라는 일반론뿐이다). 법 버전, 계약서, 처분이 삼은 가액의 종류만 부분 증명했다.",
    "partial": {
-    "goal": "OldRegime w ∧ w.basis = some .actual ∧ lawOn w 4028 19890101 ∧ lawOff w 4995 19960101 ∧ w.deed = some .contract ∧ w.oldDecreeDoc",
-    "proof": "exact ⟨by simp [OldRegime, lawOff, hf.f1], hf.f3, by simp [lawOn, hf.f1], by simp [lawOff, hf.f1], hf.f2, ha.a1⟩"
+    "goal": "OldRegime w ∧ w.basis = some .actual ∧ lawOn w 4028 19890101 ∧ lawOff w 4995 19960101 ∧ w.deed = some .contract",
+    "proof": "exact ⟨by simp [OldRegime, lawOff, hf.f1], hf.f3, by simp [lawOn, hf.f1], by simp [lawOff, hf.f1], hf.f2⟩"
    },
-   "model": "lawBefore := some 4995\ndeed := some .contract\nbasis := some .actual\noldDecreeDoc := True",
+   "model": "lawBefore := some 4995\ndeed := some .contract\nbasis := some .actual",
    "same_case_doctrine": [
     "regardless_of_report"
    ]

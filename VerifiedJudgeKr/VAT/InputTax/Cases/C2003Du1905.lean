@@ -25,16 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: wrong_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "그 과세기간이 경과한 후에 서울지방국세청장의 세무조사과정에서" -/
   f1 : w.issuedAfterPeriod = some true
   /-- [s15] 원문: "1998년 제1기에 세금계산서의 수수 없이 원교희로부터 경유를 공급받아" -/
   f2 : w.supplyPeriod = some 19981
+  /-- [s15] 원문: "1998년 제1기에 세금계산서의 수수 없이 원교희로부터 경유를 공급받아" -/
+  f3 : w.supplyYear = some 1998
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : WrongPeriod w := Or.inl hf.f1
-  simp [Barred, h]
+theorem holding (w : World) (hf : Findings w) : WrongPeriod w ∧ ¬ ProvisoExcused w := by
+  refine ⟨Or.inl hf.f1, ?_⟩
+  simp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : Barred w := by
 def model : World :=
   { World.base with
     issuedAfterPeriod := some true
-    supplyPeriod := some 19981 }
+    supplyPeriod := some 19981
+    supplyYear := some 1998 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

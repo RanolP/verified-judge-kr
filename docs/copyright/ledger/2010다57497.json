@@ -282,24 +282,25 @@
     "src": "s25",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s24",
-     "quote": "링크의 직접적인 행위 주체가 아니라 인터넷 이용자들이 개인 블로그 등에 걸어 놓은 링크의 대상 사이트의 운영자의 지위에 있을 뿐",
-     "prop": "w.onlyTargetOfUserLinks",
-     "note": "원심 판단 안의 지위 인정. [s25]에서 수긍."
-    }
-   ],
+   "findings": [],
    "model": "onlyTargetOfUserLinks := True",
    "status": "proved",
    "goal": "NotInfringes w",
-   "proof": "exact .noUse (.linkTarget hf.f1)",
+   "proof": "exact .noUse (.linkTarget ha.a1)",
    "doctrines_used": [
     "link_no_use"
    ],
    "note": "링크 법리는 이 판결문에 적혀 있지 않고(“관련 법리”) 앞선 2008다77405의 것이다. 엠파스의 검색 제공 부분([s20])은 같은 법리의 다른 당사자다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s24",
+     "quote": "링크의 직접적인 행위 주체가 아니라 인터넷 이용자들이 개인 블로그 등에 걸어 놓은 링크의 대상 사이트의 운영자의 지위에 있을 뿐",
+     "prop": "w.onlyTargetOfUserLinks",
+     "note": "원심이 링크의 행위 주체를 판단한 것([s25] 수긍). 이 판단 하나로 결론이 나오므로 판단 조건부."
+    }
+   ]
   },
   {
    "id": "2010다57497-6",

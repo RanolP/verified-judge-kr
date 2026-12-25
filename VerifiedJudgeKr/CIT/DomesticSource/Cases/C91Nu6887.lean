@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "필립스석유주식회사 (이하 필립스라 약칭한다)는 폴리프로필렌이라는 물질에 대한 특허권" -/
   f1 : w.object = .patent
-  /-- [s7] 원문: "미국법인" -/
+  /-- [s7] 원문: "대한민국과미합중국간의소득에관한조세의이중과세회피방지와탈세방지및국제무역과투자의증진을위한협약" -/
   f2 : w.claimed = some .us
   /-- [s7] 원문: "특허권의 사용료" -/
   f3 : w.asserted = .royalty

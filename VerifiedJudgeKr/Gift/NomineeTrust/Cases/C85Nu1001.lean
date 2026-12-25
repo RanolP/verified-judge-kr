@@ -43,15 +43,17 @@ structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "실질소유자와 명의자가 의사소통하에 그와 같은 등기를 한 이상" -/
   a1 : w.ownerDiffers
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  have _ := hf.f6
-  obtain ⟨d, hd, hlo, hhi⟩ := hf.f5
-  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-  · simp only [Has, hf.f1, hf.f2, hd]
-    exact Or.inr (Nat.le_trans (by decide) hlo)
-  · simp only [Target, hf.f3, Lacks, hf.f1, hd]
-    exact Nat.lt_of_le_of_lt hhi (by decide)
-  · simp [Recorded, hf.f4]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w := by
+  refine ⟨?_, ?_⟩
+  · have _ := hf.f6
+    obtain ⟨d, hd, hlo, hhi⟩ := hf.f5
+    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+    · simp only [Has, hf.f1, hf.f2, hd]
+      exact Or.inr (Nat.le_trans (by decide) hlo)
+    · simp only [Target, hf.f3, Lacks, hf.f1, hd]
+      exact Nat.lt_of_le_of_lt hhi (by decide)
+    · simp [Recorded, hf.f4]
+  · simp [Unilateral, hf.f6]
 
 #assert_no_extra_axioms holding
 
