@@ -13,7 +13,10 @@
 | nts55 | 29 | 25 | 2 | 0 | 2 |
 | inh13 | 28 | 24 | 4 | 0 | 0 |
 
-- **새 반대 결론: 없다.** 알려진 것은 nts55 85누147-1 · 89누923-1 · 99두1557-3(`Unlawful`), gift45 88누3925-1(`Deemed`) · 86누486-1(`¬ Deemed`) · 90누1441-1(`Deemed`)이 미증명 목록에 남아 있다.
+- **새 반대 결론: 없다.** 알려진 것(`docs/opposite_check_main22.md`)과의 대응:
+  - nts55 6쟁점 가운데 85누147-1 · 89누923-1 · 99두1557-3은 미증명 목록에 있고 `Unlawful`이 선다. 나머지 2005두10170-1·-2 · 2009두13436-1은 증명됨이라 이번 범위 밖이다.
+  - gift45 3쟁점 가운데 86누486-1(`¬ Deemed`) · 88누3925-1(`Deemed`)은 미증명 목록에 있다. 2019두36971-3은 지금 증명됨이다. 90누1441-1의 `Deemed`는 그 문서의 (라)(본문 요건 설계)로 3건과 따로 알려진 것이다.
+  - pit98 1쟁점(2007두14107-1)은 증명됨이라 이번 범위 밖이다.
 - **이유가 틀린 쟁점**
   - 96누17998-1: "법리가 규칙에 없다"(rule_gap)고 적었지만 `Excused.superseding`이 그 법리다. 빠진 것은 정기과세처분이 `supersedes`(증액경정·변경한 처분)인지다.
   - 99두1557-3: s19의 "전치절차를 적법하게 거쳐 … 국세청장과 국세심판소로 하여금 … 판단할 기회"를 `priorMerits`로 받지 않았는데, 96누17998 대장은 "적법한 전심절차를 거쳐"를 받았다. 기준이 다르다.
@@ -22,16 +25,17 @@
 
 | 쟁점 | 필요한 것 | 문장 |
 |---|---|---|
-| gift45 2003두4300-1 · 2005두10200-3 | `¬ Converted` · `¬ Returned`를 허용 목표에 추가 | 표 참조 |
+| gift45 2003두4300-1 · 2005두10200-3 | `¬ Converted` · `¬ Returned`를 허용 목표에 추가 | s10, s11 / s12 |
+| gift45 2016두51689-1 | 지금 전제로 `Deemed`(법원은 결론 미확정) | s21, s23 |
 | gift45 90누3942-1 | 취득 시기 상한(1988.2)을 Findings에 추가하면 `Deemed`(법원은 결론 미확정) | s9 |
-| pit98 2001두11144-1 | 전제만으로 `Timing.payment`(법원 결론 없음) | 표 참조 |
+| pit98 2001두11144-1 · 99두4310-4 | 전제만으로 `Timing.payment`(2001두11144는 법원 결론 없음, 99두4310은 법원이 그 규정의 적용을 배척) | 표 참조 |
 | pit98 2001두2133-3 | `paid := 1989.4.3`(원고 주장 절의 날짜)이면 `Lawful` | s17 |
 | pit98 83누78-1 | 약정 잔금일을 `firstPartDue`로 받으면 `Unlawful` | a8 |
 | pit98 2010두12033-1 | `memberHousing`과 전제를 더하면 `Lawful` | a38, a44 |
-| pit98 99두1731-4 · 2000두6282-1 | `regBeforePay`를 판단 전제로 받으면 At registration | s12(99두1731) |
+| pit98 99두1731-4 · 2000두6282-1 | `regBeforePay`(판단)와 `regIsNominee = false`를 받으면 At registration | s12(99두1731) |
 | nts55 96누17998-1 | `supersedes = true`(시험함) 또는 `opportunity`·`harsh`를 받으면 `ExhaustOk` | s6, s7, s8 |
 | nts55 99두1557-3 | `priorMerits = true`면 `ExhaustOk`(대장의 부분 증명). `Unlawful`도 함께 선다 | s19 |
-| nts55 85누147-1 · 89누923-1 | `priorMerits` 등을 받아야 함. `Unlawful`이 함께 선다 | s16, s19, s20 / s10, s17, s22 |
+| nts55 85누147-1 · 89누923-1 | 85누147은 `priorMerits`·`supersedes`, 89누923은 `priorMerits`·`opportunity`·`harsh`를 받으면 `ExhaustOk`. `Unlawful`이 함께 선다 | s16, s19, s20 / s10, s17, s22 |
 | inh13 2008두4275-1 | `inBusinessBooks = false`(Bool의 false = 인정하지 않음)면 `¬ Deductible`(시험함) | s9, a12, a35, a39 |
 | inh13 94누9719-1 | `actTiming = .before 2`면 `¬ Presumed`(시험함). 문맥에서 읽는 값 | s7, s8 |
 
@@ -65,7 +69,7 @@
 
 ## 시험 명령과 종료 코드
 
-`source <cache>/vjk/env.sh; LEAN_NUM_THREADS=2; lake env lean <파일>`. 파일은 임시 폴더에 두었다가 지웠다.
+`source <cache>/vjk/env.sh; LEAN_NUM_THREADS=2; lake env lean <파일>`. 파일은 임시 폴더에 두었다가 지웠다. 부록의 `step.lean`·`claims.lean`만 문서에서 다시 돌릴 수 있고, 반례 모형 파일(`*_opp.lean`, `nts55d.lean`)은 남아 있지 않다.
 
 | 파일 | 종료 | 내용 |
 |---|---|---|
@@ -76,7 +80,9 @@
 | nts55c_opp.lean | 1 | 일반 보조정리로 반례. 실패분은 nts55d.lean |
 | nts55d.lean | 0 | nts55 남은 반례, 알려진 반대 결론 3건, `none` 보조정리 |
 | inh13_opp.lean | 0 | 반례 33개 |
-| step.lean | 0 | 부록 |
+| step.lean | 0 | 부록 A |
+| claims.lean | 0 | 부록 B: 알려진 반대 결론, 증명이 설 수 있는 쟁점, `none` 꼴 |
+| `lake build`(네 영역 `.Cases`) | 0 | 병합 뒤 산출물 확인 |
 
 먼저 만든 nts55 일괄 `simp` 시험은 시간 초과가 많아(78개 중 68개 실패) 결과로 쓰지 않았다.
 
@@ -147,7 +153,7 @@
 | 89누8224-1 | rule_gap / deemed | 예 | 보완 | s9,s14 | 아니오 | 반례: ¬Deemed,Excepted,Unilateral,Repeated,Returned | "소외 1의 소유권취득을 위하여"가 실제소유자 상이의 간접 근거(사람 확인). 원인무효·신의칙은 규칙에 없음 |
 | 89누8224-2 | no_facts / deemed | 예 | 낡음 | s14 | 아니오(결론 전제) | 반례: ¬Deemed,Excepted,Unilateral,Repeated,Returned | avoidance 관례와 다른 이유 |
 | 90누1403-1 | no_facts / notDeemed | 예 | 맞음 | s11 | 아니오 | 반례: Deemed | 등기일·번호 없음 |
-| 90누1441-1 | no_facts / notDeemed | 예 | 맞음 | s8,s9 | 아니오 | **알려진 반대 결론** Deemed 증명됨(Excepted도) | "있었다고 단정할 수 없다"만 있음 |
+| 90누1441-1 | no_facts / notDeemed | 예 | 맞음 | s8,s9 | 아니오 | **알려진 반대 결론** Deemed 증명됨(Excepted는 전제에서 서지 않음) | "있었다고 단정할 수 없다"만 있음 |
 | 90누2062-1 | no_facts / deemed | 예 | 낡음 | s8,s12 | 아니오 | 반례: ¬Deemed,Excepted,Unilateral,Repeated,Returned | 버전 조건 부재는 맞음. avoidance 이유는 낡음 |
 | 90누2291-1 | no_facts / notDeemed |  | 맞음 | s9 | 아니오 | 반례: Deemed | 등기일·번호·등기 구절 없음 |
 | 90누2321-1 | no_facts / notDeemed |  | 맞음 | s9 | 아니오 | 반례: Deemed | 등기일·번호·등기 구절 없음 |
@@ -260,7 +266,7 @@
 | 97누669-2 | no_facts / unlawful |  | 맞음 | s13,s14 | 아니오 | 반례: ¬ Deductible | 지출·범위를 이 사건에 대해 말하는 구절 없음 |
 | 99두1540-1 | court_undetermined / undetermined |  | 맞음 | s9,s10 | 아니오 | 반례: ¬ Presumed,Presumed | 파기환송 |
 
-## 부록: step.lean
+## 부록 A: step.lean
 
 ```lean
 import VerifiedJudgeKr.Gift.EstateBase.Cases.C2008Du4275
@@ -308,4 +314,140 @@ example (w : World) (h1 : w.amt1y = none) (h2 : w.amt2y = none) : ¬ ThresholdMe
 example (w : VJK.NTS.Appeal.World) (h : VJK.NTS.Appeal.Cases.C96Nu17998.I1.Findings w)
     (a : VJK.NTS.Appeal.Cases.C96Nu17998.I1.Assessments w) (hs : w.supersedes = true) : VJK.NTS.Appeal.ExhaustOk w :=
   VJK.NTS.Appeal.exhaustOk_of_excused w (.superseding hs h.f3 a.a1)
+```
+
+## 부록 B: claims.lean
+
+```lean
+import VerifiedJudgeKr.NTS.Appeal.Cases.C85Nu147
+import VerifiedJudgeKr.NTS.Appeal.Cases.C89Nu923
+import VerifiedJudgeKr.NTS.Appeal.Cases.C99Du1557
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C86Nu486
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C88Nu3925
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C90Nu1441
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C90Nu3942
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C2016Du51689
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C2003Du4300
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C2005Du10200
+import VerifiedJudgeKr.PIT.TransferDate.Cases.C2001Du11144
+import VerifiedJudgeKr.PIT.TransferDate.Cases.C2001Du2133
+import VerifiedJudgeKr.PIT.TransferDate.Cases.C83Nu78
+import VerifiedJudgeKr.PIT.TransferDate.Cases.C99Du1731
+import VerifiedJudgeKr.PIT.TransferDate.Cases.C2000Du6282
+import VerifiedJudgeKr.PIT.TransferDate.Cases.C2010Du12033
+import VerifiedJudgeKr.PIT.TransferDate.Cases.C99Du4310
+
+section NTS
+open VJK.NTS.Appeal
+-- 알려진 반대 결론(미증명 목록에 남은 3건)
+example (w : World) (h : Cases.C85Nu147.I1.Findings w) : Unlawful w :=
+  Or.inl (notExhausted_of_none w h.f1 h.f2 h.f3)
+example (w : World) (h : Cases.C89Nu923.I1.Findings w) : Unlawful w :=
+  Or.inl (notExhausted_of_none w h.f1 h.f2 h.f3)
+example (w : World) (h : Cases.C99Du1557.I3.Findings w) : Unlawful w :=
+  Or.inl (notExhausted_of_none w h.f1 h.f5 h.f6)
+-- 85누147: priorMerits·supersedes를 받으면
+example (w : World) (a : Cases.C85Nu147.I1.Assessments w) (hp : w.priorMerits = true) (hs : w.supersedes = true) :
+    ExhaustOk w := exhaustOk_of_excused w (.superseding hs hp a.a1)
+-- 89누923: priorMerits·opportunity·harsh를 받으면
+example (w : World) (hp : w.priorMerits = true) (ho : w.opportunity) (hh : w.harsh) : ExhaustOk w :=
+  exhaustOk_of_excused w (.general hp ho hh)
+-- 값 미정
+example (w : World) (h1 : w.suitFiled = none) (h2 : w.suitAmended = none) : ¬SuitTimely w ∧ ¬SuitLate w := by
+  have hL : ∀ f, ¬SuitDateL w f := fun f h => by cases h <;> simp_all
+  have hU : ∀ f, ¬SuitDateU w f := fun f h => by cases h <;> simp_all
+  constructor
+  · rintro (⟨_, b, f, hd, _⟩ | ⟨_, f, hd, _⟩) <;> exact hL f hd
+  · rintro (⟨_, b, f, hd, _⟩ | ⟨_, f, hd, _⟩) <;> exact hU f hd
+example (w : World) (h : ∀ s, (w.claim s).filed = none) (s : Stage) : ¬ClaimLate w s ∧ ¬ClaimTimely w s := by
+  constructor
+  · rintro ⟨b, f, hf, _⟩; simp [h s] at hf
+  · intro hc; cases hc <;> simp_all
+end NTS
+
+section Gift
+open VJK.Gift.NomineeTrust
+-- 알려진 반대 결론
+example (w : World) (h : Cases.C86Nu486.I1.Findings w) : ¬ Deemed w := by
+  simp [Deemed, NameLent, Neglect, OldTrust, Target, Recorded, Has, Lacks, citeHas, h.f1, h.f2, h.f3, h.f4]
+example (w : World) (h : Cases.C88Nu3925.I1.Findings w) (a : Cases.C88Nu3925.I1.Assessments w) : Deemed w :=
+  Or.inl (Cases.C88Nu3925.I1.partial_holding w h a)
+example (w : World) (h : Cases.C90Nu1441.I1.Findings w) (a : Cases.C90Nu1441.I1.Assessments w) : Deemed w :=
+  Or.inl (Cases.C90Nu1441.I1.partial_holding w h a).1
+-- 90누1441: Excepted는 전제에서 서지 않는다(반례)
+example : ∃ w : World, Cases.C90Nu1441.I1.Findings w ∧ Cases.C90Nu1441.I1.Assessments w ∧ ¬ Excepted w := by
+  refine ⟨{ Cases.C90Nu1441.I1.model with avoidance := True, giftTaxAvoidance := True },
+    ⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩, ?_⟩
+  simp [Excepted, NoAvoidance, Has, Lacks, Cases.C90Nu1441.I1.model, World.base]
+-- 목표를 추가하면 서는 것(대장의 부분 증명)
+example := @Cases.C2003Du4300.I1.partial_holding
+example := @Cases.C2005Du10200.I3.partial_holding
+-- 값 미정
+example (w : World) (h1 : w.lawBefore = none) (h2 : w.lawAs = none) (h3 : w.regDate = none) (h4 : w.record ≠ .stale) :
+    ¬ Deemed w ∧ ¬ NoAvoidance w := by
+  constructor
+  · simp [Deemed, NameLent, Neglect, OldTrust, Has, Lacks, h1, h2, h3, h4]
+  · simp [NoAvoidance, Has, h1, h2, h3]
+example (w : World) (h : w.consent = none) : ¬ Unilateral w := by simp [Unilateral, h]
+example (w : World) (h : w.registerExists = none) : ¬ StatementCounts w := by simp [StatementCounts, h]
+-- 90누3942: 취득 시기 상한을 더하면
+example (w : World) (h : Cases.C90Nu3942.I1.Findings w) (a : Cases.C90Nu3942.I1.Assessments w)
+    (hu : ∀ d, w.regDate = some d → d ≤ 19880229) : Deemed w := by
+  obtain ⟨d, hd, hge⟩ := h.f6
+  have hl : d < 19910101 := Nat.lt_of_le_of_lt (hu d hd) (by decide)
+  have hl7 : d < 19970101 := Nat.lt_of_le_of_lt (hu d hd) (by decide)
+  have p := Cases.C90Nu3942.I1.partial_holding w h a
+  refine Or.inl ⟨p.1, ?_, p.2.1, p.2.2⟩
+  simp [Target, Lacks, h.f1, h.f3, hd, hl, hl7]
+-- 2016두51689: 지금 전제로 Deemed(법원은 결론 미확정)
+example (w : World) (h : Cases.C2016Du51689.I1.Findings w) (a : Cases.C2016Du51689.I1.Assessments w) : Deemed w :=
+  (Cases.C2016Du51689.I1.partial_holding w h a).1
+end Gift
+
+section PIT
+open VJK.PIT.TransferDate
+example (w : World) (h : Cases.C2001Du11144.I1.Findings w) : Timing w .payment 19940830 := by
+  refine Timing.payment _ ⟨?_, ?_, Or.inl (by decide)⟩ h.f10
+  · simp [h.f1]
+  · simp [decreeAllows, h.f2]
+example (w : World) (h : Cases.C99Du4310.I4.Findings w) : Timing w .payment 19960509 := by
+  refine Timing.payment _ ⟨?_, ?_, Or.inl (by decide)⟩ h.f5
+  · simp [h.f1]
+  · simp [decreeAllows, h.f2]
+example (w : World) (h : Cases.C2001Du2133.I3.Findings w) (hp : w.paid = some 19890403)
+    (hq : w.premise = some (.on 19890403)) : Lawful w :=
+  Timing.lawful (Cases.C2001Du2133.I3.partial_holding w h _ hp (by decide)) hq rfl
+-- 83누78: 약정 잔금일을 firstPartDue로 받으면
+example (w : World) (h : Cases.C83Nu78.I1.Findings w) (hd : w.firstPartDue = some 19791231) : Unlawful w := by
+  refine ⟨.firstPartDue, 19791231, .on 19790601, Timing.oldFirstPartDue _ (Or.inr (Or.inr (Or.inl ⟨h.f3, by decide⟩))) hd, h.f5, ?_⟩
+  simp [Premise.Fits]
+-- 2010두12033: memberHousing과 전제를 더하면
+example (w : World) (h : Cases.C2010Du12033.I1.Findings w) (hm : w.memberHousing = true)
+    (hp : w.premise = some (.on 20060127)) : Lawful w := by
+  refine Timing.lawful (Timing.built _ ⟨?_, ?_, Or.inl (by decide)⟩ (Or.inr hm) h.f4) hp rfl
+  · simp [h.f1]
+  · simp [decreeAllows, h.f2]
+-- 99두1731, 2000두6282: regBeforePay를 판단 전제로 받으면(등기 명의가 명의신탁이 아니라는 값도 필요)
+example (w : World) (h : Cases.C99Du1731.I4.Findings w) (hn : w.regIsNominee = false) (hb : w.regBeforePay) :
+    Timing w .registration 19890628 := by
+  refine Timing.regBeforePay _ ⟨?_, Or.inl ?_⟩ ⟨h.f5, hn, Or.inl hb⟩
+  · simp [decreeAllows, h.f2]
+  · simp [h.f3]
+example (w : World) (h : Cases.C2000Du6282.I1.Findings w) (hn : w.regIsNominee = false) (hb : w.regBeforePay) :
+    Timing w .registration 19970107 := by
+  refine Timing.regBeforePay _ ⟨?_, Or.inr (by decide)⟩ ⟨h.f5, hn, Or.inl hb⟩
+  simp [decreeAllows, h.f1]
+-- 값 미정
+example (w : World) (h : w.premise = none) : ¬ Lawful w ∧ ¬ Unlawful w := by
+  constructor <;> rintro ⟨_, _, _, _, hp, _⟩ <;> simp [h] at hp
+example (w : World) (d : VJK.Date) (h1 : w.acquisition = true) (h2 : w.transferDate = none) (hd : d < 19830101)
+    (h3 : w.lawBefore = none) (h4 : w.decreeBefore = none) : ¬ NewAct w d ∧ ¬ OldAct w d := by
+  have : ¬ (19830101 : Nat) ≤ d := Nat.not_le.mpr hd
+  constructor
+  · simp [NewAct, Has, keyOnOrAfter, h1, h2, h3, VJK.Date, this]
+    all_goals (intros; unfold VJK.Date at *; omega)
+  · simp [OldAct, Lacks, keyBefore, decreeLacks, h1, h2, h3, h4]
+example (w : World) (d : VJK.Date) (h : w.nInst = none) : ¬ Installment w d := by
+  simp [Installment, InstCount, h]
+end PIT
 ```
