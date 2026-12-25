@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s11] 원문: "위 명의신탁이 조세회피 목적이 아닌 다른 이유에 의하여 이루어졌음이 인정되지 않는 이 사건에 있어서 원심의 이러한 조치는 정당한 것으로 수긍이 가고"
 
-**미증명** (rule_gap): 법원은 조세회피 목적이 아닌 다른 이유가 '인정되지 않는'다고만 했고(증명책임) 목적이 있었다고 적극적으로 판단하지 않았다. 규칙은 추정·증명책임을 명제로 옮기지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. Deemed w도 안 된다: 주주명부 명의개서를 인정한 구절이 없다.
+**미증명** (rule_gap): 법원은 조세회피 목적이 아닌 다른 이유가 '인정되지 않는'다고만 했고(증명책임) 목적이 있었다고 적극적으로 판단하지 않았다. 규칙은 추정·증명책임을 명제로 옮기지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. Deemed w도 안 된다: 주주명부 명의개서를 인정한 구절이 없다. (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -107,10 +107,19 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 유상증자분 주식" -/
   f3 : w.asset = .share
 
-theorem holding (w : World) (hf : Findings w) : NewTrust w := by
-  have _ := hf.f1
-  have _ := hf.f3
-  exact Or.inr (Or.inl hf.f2)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "위 명의신탁이 조세회피 목적이 아닌 다른 이유에 의하여 이루어졌음이 인정되지 않는" -/
+  a1 : w.avoidance
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NewTrust w ∧ ¬ NoAvoidance w := by
+  refine ⟨?_, ?_⟩
+  · have _ := hf.f1
+    have _ := hf.f3
+    exact Or.inr (Or.inl hf.f2)
+  · intro h; rcases h with h | h
+    · exact h.2 ha.a1
+    · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
 
@@ -119,10 +128,11 @@ def model : World :=
   { World.base with
     lawBefore := some 5582
     origin := .paidInIncrease
-    asset := .share }
+    asset := .share
+    avoidance := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

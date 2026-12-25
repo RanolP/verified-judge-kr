@@ -160,7 +160,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 조세회피 목적이 아닌 다른 이유가 '인정되지 않는'다고만 했고(증명책임) 목적이 있었다고 적극적으로 판단하지 않았다. 규칙은 추정·증명책임을 명제로 옮기지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. Deemed w도 안 된다: 주주명부 명의개서를 인정한 구절이 없다.",
+   "unproved_reason": "법원은 조세회피 목적이 아닌 다른 이유가 '인정되지 않는'다고만 했고(증명책임) 목적이 있었다고 적극적으로 판단하지 않았다. 규칙은 추정·증명책임을 명제로 옮기지 않아 ¬ NoAvoidance w를 끌어낼 수 없다. Deemed w도 안 된다: 주주명부 명의개서를 인정한 구절이 없다. (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)",
    "partial": {
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"
@@ -226,15 +226,23 @@
      "prop": "w.asset = .share"
     }
    ],
-   "assessments": [],
-   "goal": "NewTrust w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "위 명의신탁이 조세회피 목적이 아닌 다른 이유에 의하여 이루어졌음이 인정되지 않는",
+     "prop": "w.avoidance",
+     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md)."
+    }
+   ],
+   "goal": "NewTrust w ∧ ¬ NoAvoidance w",
    "doctrines_used": [
     "new_trust"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nexact Or.inr (Or.inl hf.f2)",
-   "model": "lawBefore := some 5582\norigin := .paidInIncrease\nasset := .share",
-   "note": "법원이 이 쟁점에서 판단한 것은 유상증자분 주식이 (최초 명의신탁 주식과 별개로) 원고들에게 명의신탁된 것이고 그 증여가액은 유상증자분 주식가액이라는 점이다. 그래서 요건 하나만 말하는 목표 NewTrust w로 두었다. 증여가액 평가는 규칙이 다루지 않는다. Deemed w는 주주명부 명의개서 구절이 없어 증명할 수 없다.",
+   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f1\n  have _ := hf.f3\n  exact Or.inr (Or.inl hf.f2)\n· intro h; rcases h with h | h\n  · exact h.2 ha.a1\n  · simp [Lacks, hf.f1] at h",
+   "model": "lawBefore := some 5582\norigin := .paidInIncrease\nasset := .share\navoidance := True",
+   "note": "법원이 이 쟁점에서 판단한 것은 유상증자분 주식이 (최초 명의신탁 주식과 별개로) 원고들에게 명의신탁된 것이고 그 증여가액은 유상증자분 주식가액이라는 점이다. 그래서 요건 하나만 말하는 목표 NewTrust w로 두었다. 증여가액 평가는 규칙이 다루지 않는다. Deemed w는 주주명부 명의개서 구절이 없어 증명할 수 없다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다. 앞 note의 목표 설명은 이 변경 전의 것이다.",
    "same_case_doctrine": [
     "new_trust"
    ]
