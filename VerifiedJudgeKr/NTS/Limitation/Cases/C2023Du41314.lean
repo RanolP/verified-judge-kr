@@ -215,7 +215,7 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ d, Period w d 10 := by
   intro d
-  exact .listedPenalty hf.f2 hf.f5 ha.a1
+  exact .listedPenalty hf.f2 (by simp [hf.f3]) hf.f5 ha.a1
 
 #assert_no_extra_axioms partial_holding
 
