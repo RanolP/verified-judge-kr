@@ -58,23 +58,26 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: revalued_share
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "재평가적립금을 자본전입하면서 무상으로 교부한 엘지칼텍스 주식회사의 주식 67,489주를 보유하고 있던 원고가 1995. 1. 1. 자산재평가법에 의하여 이를 57억 9천만 원으로 재평가한 사실" -/
   f1 : w.bonusShareRevalued = true
+  /-- [s18] 원문: "1995. 1. 1. 자산재평가법에 의하여" -/
+  f2 : w.oldLaw = true
 
 theorem holding (w : World) (hf : Findings w) : OtherCorpShare w := by
-  exact hf.f1
+  exact ⟨hf.f1, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    bonusShareRevalued := true }
+    bonusShareRevalued := true
+    oldLaw := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

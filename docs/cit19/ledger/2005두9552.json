@@ -204,6 +204,12 @@
      "src": "s18",
      "quote": "재평가적립금을 자본전입하면서 무상으로 교부한 엘지칼텍스 주식회사의 주식 67,489주를 보유하고 있던 원고가 1995. 1. 1. 자산재평가법에 의하여 이를 57억 9천만 원으로 재평가한 사실",
      "prop": "w.bonusShareRevalued = true"
+    },
+    {
+     "name": "f2",
+     "src": "s18",
+     "quote": "1995. 1. 1. 자산재평가법에 의하여",
+     "prop": "w.oldLaw = true"
     }
    ],
    "assessments": [],
@@ -216,8 +222,8 @@
     "revalued_share"
    ],
    "goal": "OtherCorpShare w",
-   "proof": "exact hf.f1\n",
-   "model": "bonusShareRevalued := true",
+   "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩\n",
+   "model": "bonusShareRevalued := true\noldLaw := true",
    "same_case_doctrine": [
     "revalued_share"
    ]

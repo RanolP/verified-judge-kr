@@ -85,23 +85,26 @@ namespace I5
 [s19] 원문: "위와 같은 원고의 소외 주식회사 등에 대한 어음상의 채권은 대손금에 해당하여 손금에 산입할 수 있다고 봄이 상당하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "어음(이하 ‘이 사건 어음’이라 한다)상의 채권들은 모두 부도발생일부터 6월 이상 경과한" -/
   f1 : w.billDishonoredSixMonths = true
+  /-- [s19] 원문: "광고대금 명목으로 1998 사업연도에 어음 액면금 합계" -/
+  f2 : w.advanceOutstanding = false
 
 theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .dishonoredBill hf.f1
+  exact .dishonoredBill (fun h => Bool.false_ne_true (hf.f2.symm.trans h.1)) hf.f1
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    billDishonoredSixMonths := true }
+    billDishonoredSixMonths := true
+    advanceOutstanding := false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

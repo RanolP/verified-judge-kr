@@ -42,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.unrelatedGuarantee
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deductible w := by
-  exact .guaranteeLoss hf.f4 hf.f1 hf.f2 hf.f3 ha.a1
+  exact .guaranteeLoss (Or.inl hf.f4) hf.f1 hf.f2 hf.f3 ha.a1
 
 #assert_no_extra_axioms holding
 
