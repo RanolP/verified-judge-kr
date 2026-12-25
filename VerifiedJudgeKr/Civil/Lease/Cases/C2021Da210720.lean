@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : Opposable w := by
   obtain ⟨x, y, hx, hy, hxb, hyb⟩ := hf.f3
   obtain ⟨r, hr, hrb⟩ := hf.f5
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, r, by simp [refDate, hf.f4, hr], effective_intro w r x y hx hy (by omega) (by omega)⟩
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, r, by simp [refDate, hf.f4, hr], effective_intro w r x y hx hy (by omega) (by omega), Or.inr (Or.inr (by omega))⟩
 
 #assert_no_extra_axioms holding
 

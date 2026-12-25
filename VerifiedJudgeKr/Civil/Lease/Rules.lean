@@ -263,9 +263,11 @@ def refDate (w : World) : Option Date :=
   | .auctionBuyer => w.seniorDate
   | _ => w.rivalDate
 
-/-- 제3조 제1항의 본문 요건: 임차인이 그 상대방에게 임대차의 효력을 주장할 수 있다. -/
+/-- 제3조 제1항의 본문 요건: 임차인이 그 상대방에게 임대차의 효력을 주장할 수 있다.
+법률 제3379호 부칙 제2항 단서: 법 시행(1981. 3. 5.) 전에 물권을 취득한 제3자에게는 효력이 없다. -/
 def Opposable (w : World) : Prop :=
-  LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r
+  LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r ∧
+    (w.rival = .creditor ∨ w.rival = .unsecured ∨ 19810305 ≤ r)
 
 /-! ## 다툰 점을 드러내는 명제
 
@@ -582,7 +584,7 @@ theorem not_opposable_of_not_effective (w : World) (r : Nat) (hr : refDate w = s
   intro ⟨_, r', hr', he⟩
   rw [hr] at hr'
   cases hr'
-  exact h he
+  exact h he.1
 
 /-- 이 법이 적용되는 임대차가 아니면 대항할 수 없다. -/
 theorem not_opposable_of_not_covered (w : World) (h : ¬ LeaseCovered w) : ¬ Opposable w :=
