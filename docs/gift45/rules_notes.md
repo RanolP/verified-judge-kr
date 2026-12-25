@@ -46,7 +46,7 @@
 | `ownerDiffers : Option Bool` | `ownerDiffers : Prop` | 평가적 원시 술어 |
 | `agreement : Option Bool` | `consent : Option Bool`(법원이 인정한 승낙·일방성) → `Unilateral`(배제 사유) | 원자 사실 + 법리 규칙 |
 | `avoidance : Option Bool` | `avoidance`, `giftTaxAvoidance : Prop` → `NoAvoidance`(버전에 따라 가름), `Excepted` | 평가적 원시 술어 + 규칙 |
-| `sameTrustRelation : Bool` | `origin`(재산의 유래 10종), `priorTaxed`(사실), `priorDeemable`·`severed`(평가) → `Repeated`, `NewTrust` | 원자 사실 + 평가 + 법리 규칙 |
+| `sameTrustRelation : Bool` | `origin`(재산의 유래 11종), `priorTaxed`(사실), `priorDeemable`·`severed`(평가) → `Repeated`, `NewTrust` | 원자 사실 + 평가 + 법리 규칙 |
 | `returnedInTime : Bool` | `returnKind`, `returnDate`, `regDate` → `Returned`(석 달 계산) | 원자 사실 + 규칙 |
 | `realNameConverted : Bool` | `convertedToTrustor`(본인 명의로 되돌린 날) → `Converted` | 원자 사실 + 규칙 |
 | (없음) | `acquiredDate`, `acquiredHow`, `unregisteredUntil` → `Neglect`, `NeglectCovers` | 원자 사실 + 규칙 |

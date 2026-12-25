@@ -92,6 +92,8 @@ inductive Origin
   | bondConversion
   /-- 기존 명의신탁 주식을 담보로 빌린 돈으로 샀고, 명의개서 전에 기존 주식을 판 대금으로 그 대출금을 갚았다. -/
   | loanRepaidBeforeEntry
+  /-- 이미 증여의제 대상이 된 명의신탁 주식이 팔리지 않고 남아, 뒤의 주주명부 폐쇄일에도 같은 명의로 올라 있다. -/
+  | retained
   /-- 기존 명의신탁 주식을 담보로 빌린 돈으로 샀고, 위와 같은 변제가 없다. -/
   | pledgedLoan
   deriving Repr, DecidableEq
@@ -385,13 +387,14 @@ def PriorCovered (w : World) : Prop :=
 * 최초 명의신탁 주식의 매도대금으로 취득해 같은 사람 이름으로 명의개서한 주식(2011두10232, 2012두5848, 2014두2331).
 * 합병신주(2016두30644), 포괄적 교환으로 받은 신주(2012두27787), 전환사채를 전환한 주식(2016두1165).
 * 기존 주식 담보 대출금으로 취득했으나 명의개서 전에 기존 주식 매도대금으로 대출금을 갚은 경우(2018두37755).
+* 이미 증여의제 대상이 된 명의신탁 주식이 그대로 남아 있는 경우(2019두36971).
 * 명의신탁 증여의제로 과세되었거나 과세될 수 있는 주식에는 명의개서 해태 규정을 다시 적용하지 않는다(2020두53378).
 무상주 밖의 경우는 최초 명의신탁재산이 증여의제 대상이 되어 과세되었거나 과세될 수 있어야 한다.
 "특별한 사정"(시기상·성질상 단절, `World.severed`)이 없다는 것은 전제할 수 없으므로 여기에 넣지 않는다. -/
 def Repeated (w : World) : Prop :=
   (match w.origin with
    | .bonusIssue => True
-   | .saleProceeds | .merger | .shareExchange | .bondConversion | .loanRepaidBeforeEntry => PriorCovered w
+   | .saleProceeds | .merger | .shareExchange | .bondConversion | .loanRepaidBeforeEntry | .retained => PriorCovered w
    | .unspecified | .initial | .paidInIncrease | .pledgedLoan => False) ∨
   (w.record = .stale ∧ PriorCovered w)
 
