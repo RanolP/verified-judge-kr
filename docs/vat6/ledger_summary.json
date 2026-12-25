@@ -4,7 +4,7 @@
  "sets": {
   "calibration": {
    "issues": 29,
-   "sentences_used": 103,
+   "sentences_used": 105,
    "lower_court_premises": 0,
    "unproved": 22,
    "unproved:rule_gap": 18,
@@ -31,7 +31,7 @@
   },
   "holdout": {
    "issues": 77,
-   "sentences_used": 210,
+   "sentences_used": 212,
    "lower_court_premises": 0,
    "unproved": 60,
    "unproved:rule_gap": 41,
