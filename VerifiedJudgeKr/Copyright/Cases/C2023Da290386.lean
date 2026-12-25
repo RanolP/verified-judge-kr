@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "음악저작물을" -/
+  /-- [s12] 원문: "원고가 신탁관리하는 음악저작물" -/
   a1 : w.workUndisputed
   /-- [s44] 원문: "시중에 판매할 목적이 아니라 매장 배경음악으로 재생하여 공연하려는 자에게 웹캐스팅 방식으로 제공할 목적" -/
   a2 : w.fixedOnlyForStoreService

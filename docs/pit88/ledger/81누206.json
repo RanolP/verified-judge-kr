@@ -196,12 +196,6 @@
      "prop": "w.date = some 19771212"
     },
     {
-     "name": "f2",
-     "src": "s23",
-     "quote": "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태에서 이를 다시",
-     "prop": "w.asset = some .buyerPosition"
-    },
-    {
      "name": "f4",
      "src": "s8",
      "quote": "위 토지를 다시 소외 박성곤 외 2명에게 대금 53,531,000원에 매도",
@@ -214,6 +208,12 @@
      "src": "s23",
      "quote": "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태",
      "prop": "¬ w.paidNearlyAll"
+    },
+    {
+     "name": "a2",
+     "src": "s23",
+     "quote": "원고는 사실상의 소유권을 양도한 것이 아니라 매수인의 권리나 부동산을 취득할 수 있는 권리",
+     "prop": "w.asset = some .buyerPosition"
     }
    ],
    "doctrines_used": [
@@ -226,10 +226,11 @@
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, hf.f4]",
+   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, ha.a2, ha.a1, hf.f4]",
    "same_case_doctrine": [
     "buyer_position"
-   ]
+   ],
+   "note": "양도한 것이 토지의 사실상 소유권인지 매수인의 지위인지가 다툼이었다(원심 s14, 이 법원 s23). 그래서 자산 구분은 법원의 판단 전제로 받았다."
   }
  ]
 }

@@ -364,23 +364,22 @@
      "note": "구 시행령 제5조 제5항은 주식의 시가를 알기 어려울 때의 보충적 평가방법이다(s39)."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s39",
-     "quote": "당해 법인의 순자산가액을 평가하는 경우에까지 위에서 든 상속세법 제9조 제4항과 상속세법시행령 제5조의2를 적용하는 것은 아니라는 것이 당원의 견해",
-     "prop": "¬ w.suppApplied",
-     "note": "과세관청은 제5조 제5항으로 평가하면서 법 제9조 제4항과 시행령 제5조의2를 적용해 1주당 11,593원으로 산정했다(s37). 법원은 그 규정들이 순자산가액 평가에는 적용되지 않는다고 하고 피고의 상고이유를 배척했다(s40). 보충적 평가방법을 법령대로 적용하지 않았다는 판단으로 받았다. (검토) 이 구절은 일반 법리의 형태이나 이 쟁점에 관한 대법원 판단의 전부이고(s38 '당원의 판단'), 과세관청이 그 규정들을 적용했다는 사실(s37)과 합쳐 이 사건 평가가 법령대로가 아니라는 판단으로 읽었다. 사람 검토 때 다시 볼 곳이다."
-    }
+   "assessments": [],
+   "doctrines_used": [
+    "pledge_rule_not_for_net_asset"
    ],
-   "goal": "¬ Lawful w",
-   "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact not_lawful_supp_of_misapplied hf.f3 ha.a1",
+   "status": "unproved",
    "model": "act := some .old\nbaseDate := 19880531\nmethod := .supplementary",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨fun h => h⟩⟩",
    "note": "법인세 부당행위계산부인(저가양도) 사건에서 주식 시가를 구 상속세법시행령으로 평가한 쟁점이다. 현대엔진 주식이 비상장주식이라는 것은 법리 문장(s39)에만 나와 w.asset을 말하지 않았다. 양도가액 8,500원, 과세관청 평가액 11,593원은 World에 담을 필드가 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "pledge_rule_not_for_net_asset"
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "s39의 법리(담보재산 평가 규정은 주식 자체가 담보인 경우에만 적용하고 순자산가액 산정에는 적용하지 않는다)는 규칙(`Misapplied`)에 옮겼다. 그러나 s37은 과세관청이 1주당 가액을 산정하며 법 제9조 제4항·시행령 제5조의2를 적용했다고만 하고, 그 적용이 순자산가액 산정에 관한 것이며 주식 자체에는 담보가 없었다는 사실 문장이 없다(`netAssetPledgeRule`). 그 사실이 있으면 위법 사유가 된다는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "w.netAssetPledgeRule = true → Misapplied w",
+    "proof": "intro h\nexact ⟨hf.f3, Or.inr ⟨by simp [OldLaw, hf.f1], h⟩⟩"
+   }
   }
  ]
 }

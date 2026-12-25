@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "이 사건 기부행위가 경제적 합리성을 무시한 비정상적인 우회행위에 해당하여 부당행위계산부인 규정의 적용대상이 된다는 등의 잘못된 전제" -/
+  /-- [s16] 원문: "이 사건 기부행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 것으로서 부당행위계산 부인대상에 해당한다고 단정하기는 어렵다" -/
   a1 : ¬ ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by

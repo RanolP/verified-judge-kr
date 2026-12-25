@@ -30,8 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "법인의 수익과는 무관한 소외인으로부터의 가수금으로 계상하였으니" -/
   f1 : w.booking = some .insiderCredit
 
-theorem holding (w : World) (hf : Findings w) : Outflowed w := by
-  simp [Outflowed, hf.f1]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "이를 장차 반제할 채무를 부담하는 것으로서" -/
+  a1 : ¬ w.nominalDebt
+  /-- [s9] 원문: "이 사건 원천징수 갑종근로소득세 납부의무에 아무런 영향을 미칠 수 없는 것이라 할 것이다" -/
+  a2 : ¬ w.retained
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Outflowed w := by
+  exact Or.inl ⟨Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩)))), ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -40,8 +47,8 @@ def model : World :=
   { World.base with
     booking := some .insiderCredit }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -414,10 +414,10 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s50",
-     "quote": "이러한 종류의 도면을 작성하는 자가 통상적으로 사용하는 표현으로 보이므로",
+     "src": "s56",
+     "quote": "일반적인 도면 작성방법에 따라 작성된 것으로서",
      "prop": "w.restCommonplace",
-     "note": "통상적 표현과의 관계를 말한 한 단계 아래 판단. [s47]의 \"통상적으로 사용하는 블록 다이어그램의 작도법\"도 같다."
+     "note": "나머지 도면 전체에 관한 이 법원의 판단. 한 항([s50])이 아니라 남은 부분 전부를 말한다. 창작성 결론 한 단계 아래의 이유 구절이다."
     }
    ],
    "model": "partsInEarlierWorks := True\nstockShapesFromSoftware := True\nrestCommonplace := True",

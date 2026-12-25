@@ -178,10 +178,10 @@
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
    "status": "proved",
-   "goal": "RealtyBody w ∧ ¬ Restricted w",
-   "proof": "constructor\n· simp only [RealtyBody, hf.f4]\n  exact ⟨ha.a1, Or.inr ⟨19880302, 24, 1991, Or.inl hf.f1, hf.f2, hf.f3, by decide⟩⟩\n· rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f5, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)",
+   "goal": "RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w",
+   "proof": "refine ⟨?_, ?_, ?_⟩\n· simp only [RealtyBody, hf.f4]\n  exact ⟨ha.a1, Or.inr ⟨19880302, 24, 1991, Or.inl hf.f1, hf.f2, hf.f3, by decide⟩⟩\n· rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f5, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)\n· rintro ⟨_, _, y, hy, h⟩\n  rw [hf.f3, Option.some.injEq] at hy\n  omega",
    "model": "acquired := some 19880302\ngraceMonths := some 24\nfiscalYear := some 1991\nground := .unused\ndirectlyUsed := False\nrestrictedFrom := some 19860911",
-   "note": "착공하지 못한 채 협의양도된 토지라는 사실에서 직접 사용하지 않았다고 보았다. 다툼인 사용제한 예외는 취득(1988. 3. 2.) 전인 1986. 9. 11.의 승인 보류 공고로 배척된다(취득 후의 제한이 아니다). 유예기간은 뒤의 사업연도(1991) 기준. 판단 전제 a1(원심 s10)은 s15가 수긍했다.",
+   "note": "착공하지 못한 채 협의양도된 토지라는 사실에서 직접 사용하지 않았다고 보았다. 다툼인 사용제한 예외는 취득(1988. 3. 2.) 전인 1986. 9. 11.의 승인 보류 공고로 배척된다(취득 후의 제한이 아니다). 유예기간은 뒤의 사업연도(1991) 기준. 판단 전제 a1(원심 s10)은 s15가 수긍했다. 다툼인 '정당한 사유' 예외는 1994 사업연도 전이라 없다(사업연도 1991).",
    "same_case_doctrine": []
   }
  ]

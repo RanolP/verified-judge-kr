@@ -88,7 +88,7 @@
    "old_expect": "supply",
    "old_note": "사업폐지 시 잔존재화는 제6조 제4항에 의해 사업자에게 공급된 것으로 보아야 하고, 그 후의 경락은 사업자 지위 상실 이후의 일이라 사업상 공급이 아니며, 경매절차가 폐업 전 개시되었거나 경락대금이 세액을 초과해도 결론이 같다는 원심 판단을 지지했다. 다만 공시송달 쟁점에서 원심을 파기했다. 매입세액 공제 여부는 판결문에 나타나지 않는다.",
    "goal": "ClosureSupply w",
-   "proof": "exact ⟨⟨_, hf.f1⟩, ⟨_, hf.f2⟩, hf.f4, fun h => absurd h (by rw [hf.f3]; decide)⟩",
+   "proof": "exact ⟨by simp [Goods, hf.f5], ⟨_, hf.f1⟩, ⟨_, hf.f2⟩, hf.f4, fun h => absurd h (by rw [hf.f3]; decide), by simp [CausedBeforeClosure, hf.f6, hf.f2]⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s7",
@@ -124,12 +124,19 @@
      "src": "s7",
      "quote": "트랙타와 트레일러",
      "prop": "w.object = some .movable"
+    },
+    {
+     "name": "f6",
+     "src": "s7",
+     "quote": "1983.5.6. 및 5.24. 각 소외인에게 경락된 사실",
+     "prop": "w.contractedOn = some 19830506"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "business := some .otherTaxable\nclosedOn := some 19821231\ndate := 19821231\nheldAtClosure := some true\nobject := some .movable",
-   "same_case_doctrine": []
+   "model": "business := some .otherTaxable\nclosedOn := some 19821231\ndate := 19821231\nheldAtClosure := some true\nobject := some .movable\ncontractedOn := some 19830506",
+   "same_case_doctrine": [],
+   "note": "공급의 원인(경락)은 1983. 5. 6.로 폐업일(1982. 12. 31.) 뒤다. 두 경락일 가운데 이른 날을 옮겼다."
   }
  ]
 }

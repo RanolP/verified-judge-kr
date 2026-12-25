@@ -36,7 +36,9 @@ structure World where
   reacquiredPct : Option Nat := none        -- 다시 과점주주가 된 때의 지분율(%)
   earlierDate : Option Date := none          -- 먼저 과점주주가 된 날
   disposedWithoutConsent : Bool := false     -- 명의수탁자가 신탁자의 위임·승낙 없이 임의로 처분했다
-  recoveredByLitigationLater : Bool := false -- 신탁자가 수탁자 상대 소송을 거쳐 상당한 시간 뒤에야 대가 상당액을 받았다
+  recoveredByLitigation : Bool := false  -- 신탁자가 소송·강제집행 절차를 거쳐 대가 상당액을 받았다
+  recoveryDate : Option Date := none     -- 그 절차에서 돈을 받은 날(판결문에 적힌 것)
+  settlementDate : Option Date := none   -- 그 소송에서 조정이 성립한 날
   disposed : List Actor := []            -- 처분(매각·양도)을 실제 한 사람
   listedWithoutConsent : List Actor := [] -- 남이 승낙 없이 임의로 명부에 올린 사람
   noConsideration : Bool := false         -- 이전하면서 대가·이익을 받은 바 없다
@@ -62,10 +64,12 @@ structure World where
   sham : Prop                             -- 그 거래·계약이 가장행위다
   unfairBenefit : Prop                    -- 세법의 혜택을 부당하게 받기 위한 것이다
   recipientAtFault : Prop                 -- 공급받는 자가 명의상 공급자임을 알았거나 모른 데 과실이 있다
+  recoveryTookLong : Prop                 -- 그 회수가 상당한 시간이 지난 뒤였다
 
 def World.base : World :=
   { holderIncapable := False, behindControls := False, avoidanceGap := False, sham := False,
-    unfairBenefit := False, recipientAtFault := False }
+    unfairBenefit := False, recipientAtFault := False,
+    recoveryTookLong := False }
 
 /-- [법리] 2008두8499 전원합의체(2012. 1. 19.): 국세기본법 §14①의 귀속을 명의자 아닌 지배·관리자에게 돌리는 요건. -/
 def ControlDoctrine (w : World) : Prop := w.holderIncapable ∧ w.behindControls ∧ w.avoidanceGap
@@ -92,9 +96,10 @@ def NoOligopolyIncrease (w : World) : Prop :=
     w.reacquiredPct = some after ∧ w.earlierDate = some d0 ∧ w.date = some d1 ∧ d1 < d0 + 50000 ∧ after ≤ reg + nom
 
 /-- 소득세법(양도소득)·국세기본법 §14① · [법리] 98두7084, 2012두10710: 명의수탁자가 임의로 처분했고 대가가 환원되지 않았으면 신탁자는
-    사실상 소득을 얻은 자가 아니다. 신탁자가 소송을 거쳐 상당한 시간 뒤에 회수한 것은 환원이 아니다(특별한 사정의 예외는 넣지 않았다). -/
+    사실상 소득을 얻은 자가 아니다. [법리] 2012두10710: 신탁자가 소송을 거쳐 상당한 시간 뒤에 회수한 것은 환원이 아니다
+    (특별한 사정의 예외는 넣지 않았다). -/
 def TrusterNotTransferor (w : World) : Prop :=
-  w.nameAgreement = true ∧ w.disposedWithoutConsent = true ∧ w.recoveredByLitigationLater = true ∧ w.taxed = some .behind
+  w.nameAgreement = true ∧ w.disposedWithoutConsent = true ∧ w.recoveredByLitigation = true ∧ w.recoveryTookLong ∧ w.taxed = some .behind
 
 /-- [법리] 79누383: 주주의 세법상 부담은 진정한 주주이기 때문이므로, 남이 몰래 주주로 꾸민 사람은 그 부담을 지지 않는다. -/
 def ForgedShareholderNotLiable (w : World) : Prop :=

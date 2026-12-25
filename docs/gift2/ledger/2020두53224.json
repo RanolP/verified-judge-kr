@@ -227,21 +227,23 @@
      "prop": "w.directFromIssuer"
     },
     {
-     "name": "f4",
-     "src": "s26",
-     "quote": "발행 법인 최대주주의 특수관계인이 아닌 자가",
-     "prop": "¬ w.relatedToMajor"
-    },
-    {
      "name": "f5",
      "src": "s10",
      "quote": "소외 1은 ○○○의 사내이사이자 최대주주",
      "prop": "¬ w.isMajorShareholder"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s26",
+     "quote": "발행 법인 최대주주의 특수관계인이 아닌 자가",
+     "prop": "¬ w.relatedToMajor",
+     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
+    }
+   ],
    "goal": "NotChargeable w",
-   "proof": "refine Or.inr (Or.inr ⟨by simp [hf.f1], ?_⟩)\nintro g hg h\nsimp [hf.f1] at hg\nrcases hg with rfl | rfl\n· exact h.2 (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f5, hf.f4, hf.f3⟩))))\n· exact hf.f4 h.2.1",
+   "proof": "refine Or.inr (Or.inr ⟨by simp [hf.f1], ?_⟩)\nintro g hg h\nsimp [hf.f1] at hg\nrcases hg with rfl | rfl\n· exact h.2 (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f5, ha.a1, hf.f3⟩))))\n· exact ha.a1 h.2.1",
    "model": "grounds := [.similar, .cbOutsider], deal := .convertibleBond, directFromIssuer := True",
    "doctrines_used": [
     "limit_cb_unrelated"

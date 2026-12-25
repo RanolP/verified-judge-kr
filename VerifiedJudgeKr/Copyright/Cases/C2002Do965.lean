@@ -113,7 +113,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s50] 원문: "이러한 종류의 도면을 작성하는 자가 통상적으로 사용하는 표현으로 보이므로" -/
+  /-- [s56] 원문: "일반적인 도면 작성방법에 따라 작성된 것으로서" -/
   a1 : w.restCommonplace
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w := by

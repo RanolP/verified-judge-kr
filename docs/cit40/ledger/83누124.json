@@ -160,7 +160,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "수익이 확정된 날짜와 1975 사업연도의 기간이 판결문에 없다(1972~1974년도 수익이라고만 한다).",
+   "unproved_reason": "1975 사업연도 기간은 원심 81구284 a10(1975. 1. 1.~12. 31.)에 있다. 문제된 수익은 1972~1974년에 출판업으로 얻었다고만 하고, 거래 유형(상품 인도 등)과 귀속 기준일이 되는 날짜가 없다.",
    "model": "disp := true\nitem := Item.other",
    "same_case_doctrine": []
   }

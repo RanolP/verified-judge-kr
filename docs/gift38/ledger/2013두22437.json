@@ -143,8 +143,8 @@
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "신주 시가의 평가기준일(주금납입일 대 이사회결의일) 법률 쟁점이다. 과세관청의 기준일, 거래일, 금액 등 사실이 판결문에 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "과세관청의 평가 기준은 제1심 2012구합37210 b13·b15에 있다(주금납입일 전날까지의 종가 평균). 쟁점은 주금납입일과 이사회결의일 중 어느 날이 기준인지인데 이를 가르는 규칙이 없다. BeforeValueOk는 어느 쪽이 맞아도 성립해 목표로 삼지 않는다.",
    "model": "basis := some .capIncrease",
    "same_case_doctrine": []
   }

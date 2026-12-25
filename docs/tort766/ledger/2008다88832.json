@@ -294,17 +294,25 @@
      "quote": "적어도 위와 같이 수사기관에 이 사건 갈취사실을 밝힌 시점에는 그 불법행위의 손해 및 가해자를 알았다고 보아야 하고",
      "prop": "∃ k, w.knewOn k ∧ k ≤ 20031119",
      "note": "원심의 판단이고 대법원이 s17에서 수긍했다. 수사기관에 밝힌 날짜 2003. 11. 19.은 s14에 있다. '적어도 그 시점에는 알았다'를 그날까지는 알았다는 뜻으로 옮겼다."
+    },
+    {
+     "name": "a2",
+     "src": "s19",
+     "quote": "위 시효소멸에 관한 피고의 항변이 신의성실의 원칙에 반하여 권리남용에 해당한다고 볼 만한 사정이 인정되지 않으므로",
+     "prop": "¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d ∧ ¬ w.trustGivenOn d",
+     "note": "권리남용을 유형을 가리지 않고 배척한 이 법원의 판단이다."
     }
    ],
-   "goal": "Lapsed w",
+   "goal": "Lapsed w ∧ NoBarGround w",
    "doctrines_used": [
     "knew_concrete"
    ],
    "status": "proved",
-   "proof": "obtain ⟨c, hc, hlt⟩ := hf.f2\nobtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k c hf.f1 hk hc (addYears_lt_of_le hle (by simpa [addYears] using hlt)))",
+   "proof": "refine ⟨?_, ha.a2⟩\nobtain ⟨c, hc, hlt⟩ := hf.f2\nobtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k c hf.f1 hk hc (addYears_lt_of_le hle (by simpa [addYears] using hlt)))",
    "model": "claimDate := some 20070901\nknewOn := fun d => d = 20031119",
-   "consistent_proof": "exact ⟨⟨rfl, ⟨20070901, rfl, by decide⟩⟩, ⟨⟨20031119, rfl, by decide⟩⟩⟩",
-   "same_case_doctrine": []
+   "consistent_proof": "exact ⟨⟨rfl, ⟨20070901, rfl, by decide⟩⟩, ⟨⟨20031119, rfl, by decide⟩, ⟨id, id, fun _ => ⟨id, id⟩⟩⟩⟩",
+   "same_case_doctrine": [],
+   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다."
   }
  ]
 }

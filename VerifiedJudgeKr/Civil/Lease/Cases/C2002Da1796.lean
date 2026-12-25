@@ -47,9 +47,9 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "일반 사회통념상 그 주민등록으로 당해 임대차 건물에 임차인이 주소 또는 거소를 가진 자로 등록되어 있다는 것을 충분히 인식할 수 있다고 할 것이어서" -/
   a1 : w.regPublic 19970204
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w ∧ RegNotice w := by
   obtain ⟨x, hx, hle⟩ := hf.f4
-  exact ⟨19970204, x, 19970204, hx, hf.f5, hle, Nat.le_refl _⟩
+  exact ⟨⟨19970204, x, 19970204, hx, hf.f5, hle, Nat.le_refl _⟩, 19970204, hf.f5, ha.a1⟩
 
 #assert_no_extra_axioms holding
 

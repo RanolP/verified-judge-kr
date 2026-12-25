@@ -208,14 +208,20 @@
      "src": "s14",
      "quote": "이 사건 물품세 납세고지서에 세액의 산출근거가 기재되지 아니한 사실을 확정한 후",
      "prop": ".basis ∈ w.missing"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "이 사건 물품세 납세고지서",
+     "prop": "w.tax = some .commodity"
     }
    ],
    "status": "proved",
-   "goal": "Defective w",
-   "proof": "exact ⟨.basis, .core .basis (by decide), hf.f1⟩",
-   "model": "missing := [.basis]",
+   "goal": "Omitted w",
+   "proof": "exact ⟨.basis, .core .basis (by decide) (fun _ h => by simp [BasisOmissible, hf.f2] at h), hf.f1⟩",
+   "model": "missing := [.basis]\ntax := some .commodity",
    "doctrines_used": [],
-   "note": "원심판결 뒤의 보완통지(s28)는 가정형이라 옮기지 않았다.",
+   "note": "원심판결 뒤의 보완통지(s28)는 가정형이라 옮기지 않았다. 판결이 배척한 것은 원심 뒤의 보완통지(s28·s29)이고 사전 서면은 말하지 않아 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단.",
    "same_case_doctrine": []
   }
  ]

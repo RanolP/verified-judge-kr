@@ -124,7 +124,15 @@
      "prop": "w.billLimitationExpired = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "위 각 외상매출금과 약속어음은 1985.사업년도에 그 회수불능사실이 확정되었으므로",
+     "prop": "w.fixedThisYear",
+     "note": "원심 판단, s12에서 수긍"
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s12",
@@ -134,8 +142,8 @@
     "any_ground"
    ],
    "goal": "Deductible w",
-   "proof": "exact .executionLoss hf.f1 hf.f2 hf.f3\n",
-   "model": "executionFailed := true\ndebtorClosed := true\ndebtorNoAssets := true\nbillLimitationExpired := true",
+   "proof": "exact .executionLoss hf.f1 hf.f2 hf.f3 ha.a1\n",
+   "model": "executionFailed := true\ndebtorClosed := true\ndebtorNoAssets := true\nbillLimitationExpired := true\nfixedThisYear := True",
    "same_case_doctrine": [
     "any_ground"
    ]

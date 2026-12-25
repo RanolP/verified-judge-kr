@@ -298,8 +298,8 @@
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "공장 완공이 ‘개발사업의 시행’ 또는 그와 유사한 재산가치증가사유인지는 사유의 종류와 유사성에 관한 평가다. World에는 사유의 종류를 나타내는 원자 사실이 없고, 유사성 부정을 assessments로 받으면 결론을 그대로 받는 셈이다.",
+   "unproved_kind": "other",
+   "unproved_reason": "규칙은 재산가치증가사유(`valueIncreaseCause`)를 요구한다. 법원이 그 요건을 부정한 구절(s43·s45·s47)은 쟁점의 결론이거나 결론을 그대로 말하는 유사성 판단이어서 전제로 받지 않았다. 요건 판단 하나(s45·s46)를 전제로 받은 증명을 셀지는 사람이 정한다.",
    "model": "basis := some .valueIncrease",
    "same_case_doctrine": []
   }

@@ -25,13 +25,13 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: housingLotteryFinance
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "주택은행장은 단지 건교부장관의 위탁을 받아 주택복권의 발행업무를 대행하고 그에 따른 수수료를 받는" -/
-  f1 : w.activity = .lotteryIssueAgency
+  a1 : w.activity = .lotteryIssueAgency
 
-theorem holding (w : World) (hf : Findings w) : ¬ CoreFinance w := by
-  simp [CoreFinance, hf.f1]
+theorem holding (w : World) (ha : Assessments w) : ¬ CoreFinance w := by
+  simp [CoreFinance, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -40,7 +40,7 @@ def model : World :=
   { World.base with
     activity := .lotteryIssueAgency }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
@@ -56,13 +56,13 @@ namespace I3
 [s12] 원문: "면세대상인 ‘복권의 공급’에도 해당하지 아니한다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "주택은행장은 단지 건교부장관의 위탁을 받아 주택복권의 발행업무를 대행하고 그에 따른 수수료를 받는" -/
-  f1 : w.activity = .lotteryIssueAgency
+  a1 : w.activity = .lotteryIssueAgency
 
-theorem holding (w : World) (hf : Findings w) : ¬ LotterySupply w := by
-  simp [LotterySupply, hf.f1]
+theorem holding (w : World) (ha : Assessments w) : ¬ LotterySupply w := by
+  simp [LotterySupply, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -71,7 +71,7 @@ def model : World :=
   { World.base with
     activity := .lotteryIssueAgency }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

@@ -36,12 +36,12 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "피고가 입법을 통하여 망인의 명예회복과 피해보상 등을 위한 적절한 조치를 하리라고 원고들이 기대할 만한 사정이 있었음에도 피고가 아무런 적극적 조치를 하지 아니하자" -/
-  a1 : w.specialDelay
+  /-- [s17] 원문: "이 사건 진실규명결정일부터 상당한 기간 내에 권리행사를 한 것으로 보이고" -/
+  a1 : ∃ c, w.claimDate = some c ∧ Timely w 20090818 c
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
-  refine Or.inr (Or.inr ⟨20090818, 20120314, relief_of_truth_finding w _ hf.f2 hf.f1, hf.f3, ?_⟩)
-  exact .special ha.a1 (by decide)
+  obtain ⟨c, hc, ht⟩ := ha.a1
+  exact Or.inr (Or.inr ⟨20090818, c, relief_of_truth_finding w _ hf.f2 hf.f1, hc, ht⟩)
 
 #assert_no_extra_axioms holding
 
@@ -54,7 +54,7 @@ def model : World :=
     specialDelay := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨20120314, rfl, .special (by simp [model, World.base]) (by decide)⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 

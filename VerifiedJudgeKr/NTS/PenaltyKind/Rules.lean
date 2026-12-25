@@ -182,12 +182,16 @@ def addMonths (d : Date) (n : Nat) : Date :=
   let m := d / 100 % 100 - 1 + n
   (y + m / 12) * 10000 + (m % 12 + 1) * 100 + d % 100
 
+/-- 증여세 신고기한. 말일은 그 달의 31일로 적는다(날짜 비교에는 같다). -/
+def giftDeadline (g : Date) : Date := addMonths (if g < 20100101 then g else g / 100 * 100 + 31) 3
+
 /-- 무신고: 법정신고기한까지 신고하지 않았다. 신고일만 알면 증여세는 상속세및증여세법 제68조①
-(증여받은 날부터 3월 이내)로 기한을 계산한다. 기한 안에 낸 신고는 증여자·소득 종류를 잘못 적었어도 무신고가 아니다. -/
+(2009년까지 증여받은 날부터 3월,
+2010. 1. 1. 증여분부터 그 달의 말일부터 3개월, 법률 제9916호 부칙 제2조)로 기한을 계산한다. 기한 안에 낸 신고는 증여자·소득 종류를 잘못 적었어도 무신고가 아니다. -/
 def NoReturnBreach (w : World) : Prop :=
   match w.filing with
   | .missed => True
-  | .on f => ∃ g, w.giftOn = some g ∧ addMonths g 3 < f
+  | .on f => ∃ g, w.giftOn = some g ∧ giftDeadline g < f
   | .timely => False
   | .unknown => False
 
@@ -195,7 +199,7 @@ def NoReturnBreach (w : World) : Prop :=
 10년 안에 동일인에게서 받은 1천만원 이상은 이번 과세가액에 더한다. 더하지 않았으면 미달신고다. -/
 def PriorGiftOmitted (w : World) (current : Date) : Prop :=
   ∃ p r, w.priorGiftOn = some p ∧ w.priorGiftRescindedOn = some r ∧
-    addMonths p 3 < r ∧ current ≤ addMonths p 120 ∧ w.priorGiftAdded = some false ∧
+    giftDeadline p < r ∧ current ≤ addMonths p 120 ∧ w.priorGiftAdded = some false ∧
     -- 증여세율은 100% 미만이므로 증여가액은 그 증여세액보다 작을 수 없다.
     ((∃ v, w.priorGiftValue = some v ∧ 10000000 ≤ v) ∨ (∃ t, w.priorGiftTaxPaid = some t ∧ 10000000 ≤ t))
 

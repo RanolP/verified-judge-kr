@@ -319,12 +319,20 @@
      "prop": "w.paidInFull"
     }
    ],
-   "assessments": [],
-   "goal": "Acquired w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s22",
+     "quote": "원고가 이 사건 시설대여계약으로 국(철도청)의 지위를 승계하였다거나 원고에 대한 취득세 부과가 실질적으로 국에 대하여 취득세를 부과한 것과 같다고 볼 수는 없으므로",
+     "prop": "¬ w.stateAcquirer"
+    }
+   ],
+   "goal": "Acquired w ∧ ¬ w.stateAcquirer",
    "doctrines_used": [],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
    "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "원고는 국(철도청)의 지위를 승계해 비과세라고 다퉜다. a1은 그 다툼에 대한 대법원의 판단을 받은 것이다(표시)."
   }
  ]
 }

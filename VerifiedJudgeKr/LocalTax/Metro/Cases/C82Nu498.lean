@@ -53,7 +53,8 @@ structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "시장법에 의한 시장업종 법인의 부동산취득등기가 위 등록세중과세 대상에서 제외되는 것이라고 해석되지 아니하므로" -/
   a3 : ¬ w.exemptIndustry
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w ∧ ¬ Exempt w := by
+  refine ⟨?_, fun h => ha.a3 h.1.1⟩
   have hreg : taxDate w = some 19781229 := by simp [taxDate, hf.f4, hf.f5]
   simp only [Heavy, hf.f3]
   refine ⟨?_, ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩, ?_⟩

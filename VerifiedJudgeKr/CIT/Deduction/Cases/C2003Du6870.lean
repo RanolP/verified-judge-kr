@@ -32,8 +32,13 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "채권이 있는 것처럼 허위의 자산을 계상한" -/
   f2 : w.claimExisted = some false
 
-theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .noClaim hf.f1 hf.f2
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s13] 원문: "이를 전기오류수정손실로 처리하더라도 1998 사업년도의 손금에 산입할 것이 아니라" -/
+  a1 : ¬ w.accountingAllows
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDeductible w := by
+  exact .noClaim hf.f1 hf.f2 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +46,11 @@ theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
 def model : World :=
   { World.base with
     writeOff := true
-    claimExisted := some false }
+    claimExisted := some false
+    accountingAllows := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -169,15 +169,15 @@
      "note": "대법원이 원고회사(실질소유자)와 소외인들(명의자)이 다르다는 것을 전제로 삼은 구절. 원심 인정(s8: 원고회사가 간부사원들 명의로 매수해 그 명의로 등기)과 같다."
     }
    ],
-   "goal": "Deemed w",
+   "goal": "Deemed w ∧ ¬ Unilateral w",
    "doctrines_used": [
     "simple_trust_1982"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f6\nobtain ⟨d, hd, hlo, hhi⟩ := hf.f5\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp only [Has, hf.f1, hf.f2, hd]\n  exact Or.inr (Nat.le_trans (by decide) hlo)\n· simp only [Target, hf.f3, Lacks, hf.f1, hd]\n  exact Nat.lt_of_le_of_lt hhi (by decide)\n· simp [Recorded, hf.f4]",
+   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f6\n  obtain ⟨d, hd, hlo, hhi⟩ := hf.f5\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp only [Has, hf.f1, hf.f2, hd]\n    exact Or.inr (Nat.le_trans (by decide) hlo)\n  · simp only [Target, hf.f3, Lacks, hf.f1, hd]\n    exact Nat.lt_of_le_of_lt hhi (by decide)\n  · simp [Recorded, hf.f4]\n· simp [Unilateral, hf.f6]",
    "model": "regDate := some 19820308\nasset := .land\nrecord := .landRegistry\nconsent := some true\nownerDiffers := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨19820308, rfl, by decide, by decide⟩, rfl⟩, ⟨trivial⟩⟩",
-   "note": "s8은 원심 인정사실 소개다. 대법원은 그 사실인정을 문제 삼지 않고('원판시와 같은 사정이 있다고 하여도') 법률해석만 달리하여 파기환송했다. 원심의 적용 배제 판단(s11, s12)은 파기되었으므로 전제로 쓰지 않았다. 등기 후 2개월 안에 회사 명의로 환원한 사실은 구 상속세법 사건이라 Returned와 무관하고 옮기지 않았다.",
+   "note": "s8은 원심 인정사실 소개다. 대법원은 그 사실인정을 문제 삼지 않고('원판시와 같은 사정이 있다고 하여도') 법률해석만 달리하여 파기환송했다. 원심의 적용 배제 판단(s11, s12)은 파기되었으므로 전제로 쓰지 않았다. 등기 후 2개월 안에 회사 명의로 환원한 사실은 구 상속세법 사건이라 Returned와 무관하고 옮기지 않았다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "same_case_doctrine": []
   }
  ]

@@ -27,24 +27,30 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "재평가적립금을 자본에 전입함으로써 취득한" -/
-  f1 : w.bonusSource = some .revaluation
+  /-- [s14] 원문: "토지의 재평가차액에 상당하는 재평가적립금을 자본에 전입함으로써 취득한" -/
+  f1 : w.bonusSource = some .landRevaluation
   /-- [s14] 원문: "부분이 시행되기 전에 소외 주식회사가 토지의 재평가차액에 상당하는 재평가적립금을 자본에 전입함으로써 취득한 것" -/
   f2 : w.bonusBeforeLandClause = true
 
-theorem holding (w : World) (hf : Findings w) : BonusExcluded w := by
-  exact Or.inr ⟨hf.f1, Or.inr hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s14] 원문: "그 취득 당시에 의제배당의 대상에서 제외되었으므로" -/
+  a1 : w.bonusExcludedThen
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : BonusExcluded w := by
+  exact Or.inr (Or.inr ⟨hf.f1, hf.f2, ha.a1⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    bonusSource := some .revaluation
-    bonusBeforeLandClause := true }
+    bonusSource := some .landRevaluation
+    bonusBeforeLandClause := true
+    bonusExcludedThen := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

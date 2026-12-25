@@ -151,11 +151,15 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "폐지 전에 매매계약을 맺고 폐지 뒤 이전한 건물이 잔존재화인지가 다툼이다. ClosureSupply에는 폐업 전에 계약한 재화를 빼는 규칙이 없고, 폐업 때 보유하지 않았다고 적으면 그 판단이 곧 결론이다.",
+   "status": "proved",
    "model": "object := some .building\nbusiness := some .rental\nclosedOn := some 19870918\ncontractedOn := some 19870902",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "¬ ClosureSupply w",
+   "proof": "intro h\nexact h.2.2.2.2.2 ⟨_, _, hf.f4, hf.f3, by decide⟩",
+   "doctrines_used": [
+    "cause_before_closure"
+   ],
+   "note": "폐업일 전에 매매계약이 성립했다. 판결의 이유 설시는 \"폐업 후 곧 바로 양도\"이고, 계약일로 닫는 법리는 뒤의 판결(95누12132, 2005두10453)의 것이다."
   }
  ]
 }

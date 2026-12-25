@@ -4,6 +4,8 @@ import VerifiedJudgeKr.NTS.Limitation.Rules
 # 대법원 2008-10-23 선고 2006두11750 (제2차납세의무자지정처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2008-10-23_2006두11750.md` (sha256 `1c677ccadf02d51d…`).
+원심: 서울고등법원 2006-06-16 선고 2005누24591, precedent-kr `세무/하급심/서울고등법원_2006-06-16_2005누24591.md` (sha256 `045365ef9360fd15…`).
+제1심: 서울행정법원 2005-09-20 선고 2004구합34254, precedent-kr `세무/하급심/서울행정법원_2005-09-20_2004구합34254.md` (sha256 `817822bd225b9bc0…`).
 문장 대장: `docs/nts26/ledger/2006두11750.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -21,39 +23,47 @@ namespace I1
 
 법원의 결론: 부과제척기간 안의 처분이다(쟁송 특례에 따른 처분 포함)
 [s16] 원문: "피고의 소외 주식회사에 대한 부과처분이 부과제척기간 7년 내인 2003. 12. 2. 이루어졌으므로 결국, 이 사건 부과처분은 적법하다고 판단하였는바, 관계 법령 및 기록에 비추어 살펴보면, 원심의 판단은 정당하고"
-
-**미증명** (no_facts): 기산일을 정할 1996 사업연도 법인세 신고기한의 날짜를 말하는 구절이 없다(사업연도의 시작·종료일도 없다). '부과제척기간 7년 내인'은 결론 자체여서 전제로 받지 않았다. 무신고 요건만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "소외 주식회사의 1996 사업연도 법인세 및 특별부가세에 대한 부과제척기간" -/
   f1 : w.tax = .corporate
-  /-- [s16] 원문: "그 신고기한 내에 신고를 하였다고 볼 증거가 없어" -/
+  /-- [제1심 서울행정법원 2005-09-20 선고 2004구합34254 · b45] 원문: "위 과세연도에 대한 소외 회사의 법인세 및 특별부가세를 신고하지 않았다고 보는 것이 경험칙에 부합한다"
+  상급심이 수긍함: [s16] "원심의 판단은 정당하고" -/
   f2 : w.filedInTime = false
   /-- [s16] 원문: "피고의 소외 주식회사에 대한 부과처분이 부과제척기간 7년 내인 2003. 12. 2. 이루어졌으므로" -/
   f3 : w.assessed = 20031202
   /-- [s23] 원문: "주된 납세의무자인 소외 주식회사에 대한 부과처분" -/
   f4 : w.liable = .taxpayer
+  /-- [s23] 원문: "본세는 동액으로 하되" -/
+  f5 : w.levy = .principal
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.regime = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : NonFiling w := by
-  refine ⟨hf.f2, ?_⟩
-  intro ⟨h, _⟩
-  rw [hf.f1] at h
-  cases h
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [제1심 서울행정법원 2005-09-20 선고 2004구합34254 · b42] 원문: "부과할 수 있는 날인 1997. 4. 1."
+  상급심이 수긍함: [s16] "원심의 판단은 정당하고" -/
+  a1 : StartsOn w 19970401
 
-#assert_no_extra_axioms partial_holding
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Within w := by
+  exact within_of_seven w 19970401 ha.a1 hf.f4 (Or.inl hf.f5) (by simp [IG, hf.f1]) (by decide)
+    (by simp [Plain, hf.f6]) ⟨hf.f2, fun h => by simp [FilingExcused, hf.f1] at h⟩ (by rw [hf.f3]; decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     tax := .corporate
     filedInTime := false
-    assessed := 20031202 }
+    assessed := 20031202
+    filingDue := 19970331 }
 
-theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,
+    ⟨startsOn_filing model 19970331 19970401 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩
 
 #assert_no_extra_axioms consistent
 

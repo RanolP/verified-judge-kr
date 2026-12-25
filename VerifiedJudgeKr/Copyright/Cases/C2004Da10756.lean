@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고들이 제출한 증거만으로는 이를 인정하기 부족하고" -/
   a1 : ¬ w.specialGrantRecognized
-  /-- [s9] 원문: "이 사건 음악저작물" -/
+  /-- [s9] 원문: "이 사건 음악저작물에 대한 피고의 저작권" -/
   a2 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w := by
@@ -91,7 +91,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고들이 제출한 증거만으로는 이를 인정하기 부족하고" -/
   a1 : ¬ w.specialGrantRecognized
-  /-- [s9] 원문: "이 사건 음악저작물" -/
+  /-- [s9] 원문: "이 사건 음악저작물에 대한 피고의 저작권" -/
   a2 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w ∧ CanAssert w := by

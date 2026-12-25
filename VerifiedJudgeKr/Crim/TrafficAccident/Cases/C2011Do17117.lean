@@ -36,13 +36,15 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "차량 신호등이 적색 등화임에도 횡단보도 앞의 정지선 직전에 정지하지 아니한 채 계속하여 택시를 운전하여 횡단보도로 진입한 사실" -/
   f4 : w.ranRed = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "피고인의 신호위반행위는 이 사건 교통사고 발생의 직접적인 원인이 되었다고 보아야 할 것이다" -/
   a1 : w.directCause .signal
+  /-- [s11] 원문: "피고인 진행방향의 차량 신호등이 적색 등화에서 녹색 등화로 바뀐 사실" -/
+  a2 : w.signalForPath
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excluded3 w := by
-  exact excluded3_of_clause w .signal ⟨hf.f1, Or.inr hf.f4, ha.a1⟩
+  exact excluded3_of_clause w .signal ⟨hf.f1, Or.inr ⟨hf.f4, ha.a2⟩, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +54,11 @@ def model : World :=
     raised := some [.clause .signal]
     accidentDate := some 20110521
     ranRed := true
-    directCause := fun _ => True }
+    directCause := fun _ => True
+    signalForPath := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

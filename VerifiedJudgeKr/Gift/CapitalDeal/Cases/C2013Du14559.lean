@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "구 상증세법 제41조의3 제1항에서 정한 증여세 과세대상" -/
+  /-- [s12] 원문: "이 사건 유상신주의 상장에 따른 이익 105,000,000원에 대하여도 원고에게 증여세 29,647,800원(가산세 8,647,800원 포함)을 부과하는 이 사건 처분을 한 사실" -/
   f1 : w.basis = some .listing
   /-- [s13] 원문: "위 주식에 기초하여 취득한 이 사건 유상신주" -/
   f2 : w.shareOrigin = some .newOnAcquired
@@ -42,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.related
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ListingNewShare w := by
-  exact ⟨hf.f1, Or.inl hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide⟩
+  exact ⟨hf.f1, Or.inl hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩
 
 #assert_no_extra_axioms holding
 

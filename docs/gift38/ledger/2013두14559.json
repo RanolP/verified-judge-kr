@@ -133,8 +133,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "구 상증세법 제41조의3 제1항에서 정한 증여세 과세대상",
+     "src": "s12",
+     "quote": "이 사건 유상신주의 상장에 따른 이익 105,000,000원에 대하여도 원고에게 증여세 29,647,800원(가산세 8,647,800원 포함)을 부과하는 이 사건 처분을 한 사실",
      "prop": "w.basis = some .listing"
     },
     {
@@ -166,7 +166,7 @@
    ],
    "status": "proved",
    "goal": "ListingNewShare w",
-   "proof": "exact ⟨hf.f1, Or.inl hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide⟩",
+   "proof": "exact ⟨hf.f1, Or.inl hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩",
    "model": "basis := some .listing\nshareOrigin := some .newOnAcquired\nacquireDate := some 20041208\nlistDate := some 20080125\nrelated := True",
    "note": "파기 범위는 가산세 부분이다. 쟁점은 유상신주 상장차익의 과세대상 여부다.",
    "same_case_doctrine": [

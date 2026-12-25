@@ -32,16 +32,22 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 주식에 관하여 원고 명의로 명의개서가 이루어진 사실" -/
   f3 : w.record = .shareRegister
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "이 사건 주식은 소외 1이 원고에게 그 명의를 신탁한 것으로 보아야 한다" -/
   a1 : w.ownerDiffers
+  /-- [s16] 원문: "이 사건 명의신탁이 조세회피와 상관없는 다른 뚜렷한 목적에서 이루어졌음을 인정하기에 부족하다" -/
+  a2 : w.avoidance
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-  · simp [Has, hf.f1]
-  · simp [Target, hf.f2]
-  · simp [Recorded, hf.f3]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ NoAvoidance w := by
+  refine ⟨?_, ?_⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+    · simp [Has, hf.f1]
+    · simp [Target, hf.f2]
+    · simp [Recorded, hf.f3]
+  · intro h; rcases h with h | h
+    · exact h.2 ha.a2
+    · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +57,11 @@ def model : World :=
     lawBefore := some 9916
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerDiffers := True
+    avoidance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -68,7 +75,7 @@ namespace I2
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s17] 원문: "위와 같은 원심의 판단은 앞서 본 법리에 기초한 것으로서"
 
-**미증명** (rule_gap): 법원은 조세회피 목적의 추정(제45조의2 제2항)과 명의자의 증명책임에 따라, 다른 뚜렷한 목적이 있었음을 인정하기에 부족하다는 이유로 단서 적용을 부정했다(s16, s17). 조세회피 목적이 있었다고 적극적으로 판단한 구절은 없다. 규칙은 추정·증명책임을 명제로 옮기지 않았으므로 ¬ NoAvoidance w를 끌어낼 수 없다.
+**미증명** (rule_gap): 법원은 조세회피 목적의 추정(제45조의2 제2항)과 명의자의 증명책임에 따라, 다른 뚜렷한 목적이 있었음을 인정하기에 부족하다는 이유로 단서 적용을 부정했다(s16, s17). 조세회피 목적이 있었다고 적극적으로 판단한 구절은 없다. 규칙은 추정·증명책임을 명제로 옮기지 않았으므로 ¬ NoAvoidance w를 끌어낼 수 없다. (2026-12-25: 증명 부족 판단을 추정·증명책임에 따라 w.avoidance로 받기로 규칙 설명을 바꿨다. 이 쟁점은 그 방식으로 다시 옮길 후보이며 아직 옮기지 않았다.)
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/

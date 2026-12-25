@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "부가가치세법상의 과세대상이 된다 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "부동산임대업의 사업자등록까지 마친 후 임대업을 영위하다가" -/
   f1 : w.business = some .rental
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f4 : w.cause = some .auction
   /-- [s7] 원문: "원고들이 1990. 7. 9. 이 사건 토지와 그 지상의 건물 1동을 취득" -/
   f5 : w.actor = some .supplier
+  /-- [s7] 원문: "1992. 12. 24. 이 사건 부동산이 소외 주식회사 신화에 경락되고" -/
+  f6 : w.date = 19921224
 
 theorem holding (w : World) (hf : Findings w) : Supplied w := by
-  exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩
+  exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, Or.inl (by rw [hf.f6]; decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +50,11 @@ def model : World :=
     usedInBusiness := some true
     object := some .building
     cause := some .auction
-    actor := some .supplier }
+    actor := some .supplier
+    date := 19921224 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

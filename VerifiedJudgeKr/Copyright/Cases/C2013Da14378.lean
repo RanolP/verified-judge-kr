@@ -25,18 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: reliance_presumption
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "두 소설의 주제와 주변인물의 특성 및 일부 명칭 등의 표현에 유사성이 있는 점" -/
-  f1 : w.similarityShownForReliance
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "접하였을 구체적 가능성" -/
   a1 : w.accessOpportunity
+  /-- [s12] 원문: "두 소설의 주제와 주변인물의 특성 및 일부 명칭 등의 표현에 유사성이 있는 점" -/
+  a2 : w.similarityShownForReliance
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Reliance w := by
-  exact .presumed ha.a1 hf.f1
+theorem holding (w : World) (ha : Assessments w) : Reliance w := by
+  exact .presumed ha.a1 ha.a2
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +43,8 @@ def model : World :=
     similarityShownForReliance := True
     accessOpportunity := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

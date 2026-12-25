@@ -18,8 +18,11 @@ namespace VJK.PIT.Unfair
 
 /-- 판결이 적용한 부당행위계산 조문 체계. -/
 inductive Basis
-  /-- 구 소득세법 제55조(1995. 12. 31.까지). 시행령 제111조. -/
+  /-- 구 소득세법 제55조(1995. 12. 31.까지). 시행령 제111조. 1982. 1. 1. 이후 발생 소득. -/
   | art55
+  /-- 구 소득세법 제55조, 시행령 제111조가 대통령령 제10665호로 개정되기 전(1981. 12. 31.까지 발생 소득,
+  부칙 제2조). 영에 부당성으로 보는 거래 유형의 목록(제2항)이 없다. -/
+  | art55Pre1982
   /-- 소득세법 제41조(종합소득, 1996. 1. 1.부터). 시행령 제98조. -/
   | art41
   /-- 소득세법 제101조(양도소득, 1996. 1. 1.부터). 시행령 제98조, 제167조. -/
@@ -138,7 +141,8 @@ structure World where
   /-- 증여일부터 수증자의 양도일까지의 개월 수(판결문이 말하는 상한). -/
   resaleMonths : Option Nat
   -- 평가적 원시 술어
-  /-- [평가][법리] 거래에 경제적 합리성이 있다. 시행령 제111조 제2항·제98조 제2항 제5호(그 밖의 거래)에만 쓴다. -/
+  /-- [평가][법리] 거래에 경제적 합리성이 있다. 시행령 제111조 제2항·제98조 제2항 제5호(그 밖의 거래)와
+  거래 유형 목록이 없던 `art55Pre1982`에 쓴다. -/
   rational : Prop
   /-- [평가] 상대방이 특수관계 있는 자라고 법원이 인정했으나 그 관계를 이루는 사실은 적지 않았다. -/
   relatedFound : Prop
@@ -167,6 +171,9 @@ def IncomeCovered (w : World) : Prop :=
   -- 법 제55조 제1항(법률 제3175호 판으로 대조): 부동산·사업·기타·양도·산림소득
   | .art55, .realEstateRent | .art55, .business | .art55, .otherIncome | .art55, .superficiesRent
   | .art55, .delayDamages | .art55, .transfer | .art55, .forestry => True
+  | .art55Pre1982, .realEstateRent | .art55Pre1982, .business | .art55Pre1982, .otherIncome
+  | .art55Pre1982, .superficiesRent | .art55Pre1982, .delayDamages | .art55Pre1982, .transfer
+  | .art55Pre1982, .forestry => True
   -- 제41조 제1항: 사업·기타는 전 기간
   | .art41, .business | .art41, .otherIncome | .art41, .superficiesRent | .art41, .delayDamages => True
   -- 부동산임대소득은 2009. 12. 31.까지(법률 제9897호로 사업소득에 통합)
@@ -221,7 +228,7 @@ def Above (w : World) : Prop := ∃ m, Market w m ∧ m < w.price
 
 /-- 차액 기준이 없는 시기. 구 제55조, 종합소득은 2007 과세기간 전, 양도는 2007. 2. 28. 전. -/
 def NoThreshold (w : World) : Prop :=
-  w.basis = .art55 ∨ (w.basis = .art41 ∧ Before w 20070101) ∨ Before w 20070228
+  w.basis = .art55 ∨ w.basis = .art55Pre1982 ∨ (w.basis = .art41 ∧ Before w 20070101) ∨ Before w 20070228
 
 /-- 시가와 거래가액의 차액이 3억원 이상이거나 시가의 5% 이상이다. -/
 def GapOk (w : World) (m : Int) : Prop :=
@@ -230,22 +237,25 @@ def GapOk (w : World) (m : Int) : Prop :=
 /-! ## 거래 유형: 구 시행령 제111조 제2항, 시행령 제98조 제2항, 제167조 제3항 -/
 
 def TypeMet (w : World) : Prop :=
-  match w.deal with
-  | .sale => ∃ m, Market w m ∧ w.price < m ∧ GapOk w m
-  | .purchase => ∃ m, Market w m ∧ m < w.price ∧ GapOk w m
-  | .provide => w.price = 0 ∨ ∃ m, Market w m ∧ w.price < m ∧ GapOk w m
-  | .borrow => ∃ m, Market w m ∧ m < w.price ∧ GapOk w m
+  match w.basis, w.deal with
+  -- 거래 유형 목록이 없던 때에는 부당하게 감소시킨 것 자체가 요건이다.
+  | .art55Pre1982, _ => ¬ w.rational
+  | _, .sale => ∃ m, Market w m ∧ w.price < m ∧ GapOk w m
+  | _, .purchase => ∃ m, Market w m ∧ m < w.price ∧ GapOk w m
+  | _, .provide => w.price = 0 ∨ ∃ m, Market w m ∧ w.price < m ∧ GapOk w m
+  | _, .borrow => ∃ m, Market w m ∧ m < w.price ∧ GapOk w m
   -- 제5호(그 밖의 거래): 조세의 부담을 부당하게 감소시킨 것 자체가 요건이다.
-  | .otherDeal => ¬ w.rational
+  | _, .otherDeal => ¬ w.rational
   -- 증여 후 양도는 법 제101조 제2항(`GiftDenied`).
-  | .giftThenResale => False
+  | _, .giftThenResale => False
   -- 앞의 거래는 양도다. 저가양도 여부가 다툼이면 `.sale`로 적는다.
-  | .saleDeemedGift => False
+  | _, .saleDeemedGift => False
 
 /-- 부당행위계산 부인(법 제55조 제1항, 제41조 제1항, 제101조 제1항)의 요건.
 시행령(구 제111조 제2항, 제98조 제2항, 제167조 제3항)은 `TypeMet`의 거래에 해당하는 때를 곧
 "조세의 부담을 부당하게 감소시킨 것으로 인정되는 때"로 정의하므로 부당성을 따로 전제로 받지 않는다.
 조세회피 목적이나 경제적 손실은 요건이 아니다(91누7637, 2000두1799).
+`art55Pre1982`에는 이 정의가 없어 부당성(`¬ rational`)이 따로 필요하다.
 [법리] "경제적 합리성을 무시한 경우에 한한다"는 제한(95누8751, 2016두50686)은 담지 않는다. 합리성 자체가 다툼인
 쟁점은 이 목표로 증명하지 않는다(rules_notes.md). -/
 def Denied (w : World) : Prop := IncomeCovered w ∧ Related w ∧ TypeMet w
@@ -270,7 +280,7 @@ def Excepted (w : World) : Prop :=
 /-- 증여일부터 재양도까지의 기간 요건(개월). 구 제55조 제2항·제101조 제2항: 2년(법률 제5191호 전),
 3년(제5191호부터), 5년(제7837호, 2007. 1. 1. 이후 양도분). -/
 def Window (w : World) (months : Nat) : Prop :=
-  if w.basis = .art55 then months ≤ 24
+  if w.basis = .art55 ∨ w.basis = .art55Pre1982 then months ≤ 24
   else match w.lawBefore with
     | some n => (n ≤ 5191 ∧ months ≤ 24) ∨
         (5191 < n ∧ n ≤ 9897 ∧ Before w 20070101 ∧ months ≤ 36) ∨

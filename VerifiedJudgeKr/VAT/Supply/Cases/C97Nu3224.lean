@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 재화의 공급이 아니다
 [s9] 원문: "원심의 위 판단은 위와 같은 법리에 비추어 정당하다고 수긍이 가고"
 
-**미증명** (rule_gap): 다툼은 재고자산 일부를 뺀 현물출자가 사업의 양도인지다. 재고 제외는 규칙의 생략 가능 항목이 아니고, 법원은 8%에 불과해 동일성 유지에 지장이 없다고 평가했다. 그 평가를 일반화할 조문·법리가 없다.
+**미증명** (no_facts): 동일성 유지(`identityKept`, 다툼이 된 요건이라 순환 표시)를 받아도 거래일이 남는다. 현물출자한 날은 판결문에 없다. 다만 원심 선고(1997. 1. 23.) 전이라는 것은 알 수 있어 1999년 이후에 걸리는 단서 요건은 적용될 수 없다. 원심 선고일을 거래일 상한으로 옮길지는 사람이 정할 일이라 넣지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,16 +36,22 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "현물출자대상에서 제외한 쇄석" -/
   f4 : w.excluded = some [.stock]
 
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "사업의 동일성이 유지되면서 경영주체만이 승계된 경우에 해당" -/
+  a1 : w.identityKept
+
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .building
     cause := some .inKind
     transfereeSameBusiness := some true
-    excluded := some [.stock] }
+    excluded := some [.stock]
+    identityKept := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  constructor <;> (try constructor) <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

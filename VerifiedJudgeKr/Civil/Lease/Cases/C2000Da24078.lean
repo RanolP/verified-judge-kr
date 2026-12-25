@@ -76,7 +76,7 @@ namespace I2
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s16] 원문: "낙찰대금으로부터 우선변제를 받는 대신 낙찰자인 원고에 대하여 임차인으로서의 대항력을 행사하겠다는 것이므로, 이는 위의 법리에 따라 신의칙 위반으로 허용될 수 없다고 할 것이다"
 
-**미증명** (rule_gap): 법원은 대항요건이 빠졌다고 본 것이 아니라, 기간이 만료된 계약서로 배당요구를 한 임차인이 낙찰허가결정 확정 뒤 임대차가 끝나지 않았다고 주장하며 낙찰자에게 대항력을 행사하는 것이 금반언·신의칙에 어긋난다고 보았다. 신의칙·금반언은 OppDefeated의 사유에 없다. 인정사실에 규칙을 적용하면 제3조 제1항의 본문 요건은 오히려 채워진다(부분 증명).
+이 판결이 스스로 세운 법리로 증명함: demand_estoppel
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -98,12 +98,15 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1995. 8. 17. 자로 설정등기를 경료한 제1순위 근저당권자로서 1996. 8. 17. 인천지방법원 96타경61331호로 임의경매를 신청하여 이 사건 주택에 대한 경매절차가 개시되었다" -/
   f8 : w.seniorDate = some 19950817
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : LeaseCovered w ∧ EffectiveBefore w 19950817 := by
-  obtain ⟨x, y, hx, hy, hxd, hyd⟩ := hf.f3
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, 19950803, by decide, x, y, hx, hy, hxd, hyd⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s16] 원문: "낙찰허가결정이 확정된 후에 이르러 그 임대차가 아직 종료되지 아니하였다는 새로운 사유를 주장하면서 낙찰대금으로부터 우선변제를 받는 대신 낙찰자인 원고에 대하여 임차인으로서의 대항력을 행사하겠다는 것이므로" -/
+  a1 : w.buyerReliedOnDemand
 
-#assert_no_extra_axioms partial_holding
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, ha.a1⟩)))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -113,10 +116,11 @@ def model : World :=
     fixedDate := some 19950803
     deposit := some 40000000
     rival := .auctionBuyer
-    seniorDate := some 19950817 }
+    seniorDate := some 19950817
+    buyerReliedOnDemand := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -9,8 +9,8 @@
  "goals": {
   "lawful": [
    "Taxable w",
-   "LandCharge w",
-   "RightCharge w",
+   "LandItem w",
+   "RightItem w",
    "AccessoriesTaxable w",
    "ForeignCorpCharge w"
   ],
@@ -20,8 +20,8 @@
   "undetermined": []
  },
  "weak_goals": [
-  "LandCharge w",
-  "RightCharge w"
+  "LandItem w",
+  "RightItem w"
  ],
  "conclusion_ko": {
   "lawful": "과세대상 자산의 양도로 과세한 것이 적법하다",
@@ -41,9 +41,9 @@
  "rule_predicates": [
   "Since",
   "OldArticle",
-  "LandCharge",
+  "LandItem",
   "AccessoriesTaxable",
-  "RightCharge",
+  "RightItem",
   "RelocationCharge",
   "ShareItem",
   "LawOf2001To2010",

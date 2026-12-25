@@ -499,12 +499,16 @@
     "src": "s80",
     "quote": "법인세법 제18조의3이 정하는 부동산에 해당한다고 본 것은 옳고"
    },
-   "status": "proved",
-   "goal": "RealtyBody w",
-   "proof": "simp only [RealtyBody, hf.f1]\nexact ⟨ha.a1, Or.inl ha.a2⟩",
+   "status": "unproved",
    "model": "ground := .unused\ndirectlyUsed := False\ngracePassed := True",
    "note": "취득 전 도로 지적고시 주장 배척(s82-s83)은 원고 주장을 전제로 한 가정 판단이라 사실로 받지 않았고 목표에도 넣지 않았다. a1(s59, 원심 확정 사실)은 s59-s60에서 대법원이 그대로 받았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "원고가 다툰 사용제한 예외(구 규칙 제18조 제4항 제1호, 취득 전 도로 지적고시)를 배척할 사실이 없다. 취득일·지적고시일이 판결문에 없고, 취득 전 지적고시는 '원고의 주장 자체에 의하더라도'라고 원고 주장을 전제로 한 가정 판단(s82)뿐이다. 예외를 뺀 본문 요건만 부분 증명한다.",
+   "partial": {
+    "goal": "¬ w.directlyUsed ∧ GraceOver w",
+    "proof": "exact ⟨ha.a1, Or.inl ha.a2⟩"
+   }
   }
  ]
 }
