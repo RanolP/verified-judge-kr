@@ -317,3 +317,45 @@ theorem opp_2007Nu12851 (w : World) (hf : Cases.C2007Nu12851.I2.Findings w) : ¬
 못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `KosdaqOut`, `KospiOut`
 
 걸린 목표 없음. 대조군 23/79로 탐색이 약하다. `Liable39`는 제외 사유를 본문에서 뺀다(읽음).
+
+### gift45
+
+규칙 정의·생성자 18개 중 증명에 쓰여 시험 대상이 된 것 18개, 못 한 것 0개. 쟁점 138개(법원 결론 없음 18) 중 반대 목표를 시도한 쟁점 120개, 시도한 목표 638개, 걸린 목표 79개, 대조군 49/64.
+
+못 한 갈래(없음): —
+
+**반대 증명 1건(86누486), 원인 (마)/판례 충돌. 이미 알려짐(대장 `rule_conflict`).** 규칙 `Target`(`VerifiedJudgeKr/Gift/NomineeTrust/Rules.lean`).
+법원은 골프회원권의 회원명부 등재에 증여의제를 적용했으나, 규칙은 뒤의 판례(86누341, 88누2755)를 따라 계약상 장부 채권을 대상에서 빼므로 `¬ Deemed w`가 나온다.
+- 판결 원문: 회원명부에 부사장 명의로 등재한 이상 적용이 배제될 수 없다고 했다. 86누341·88누2755 원문은 읽지 않았다.
+- 조문: 구 상속세법 제32조의2는 확인 못 함(legalize-kr에 구 상속세법이 없다는 handoff 기록을 따름).
+- 고칠 방향: 사람이 어느 판례를 따를지 정한다. 규칙 `Target`을 쓰는 증명 25건 + 부분 30건.
+그 밖의 걸림: 증여의제 사건의 `¬ Neglect`(다른 유형), 비의제 사건의 `Recorded`·`NewTrust`(요건 하나)는 (마).
+
+#### 재현: gift45 86누486
+
+`gift45.lean`:
+
+```lean
+import VerifiedJudgeKr.Gift.NomineeTrust.Cases.C86Nu486
+open VJK.Gift.NomineeTrust
+
+/- 86누486. 법원: 증여의제 적용(deemed). 대장 전제에서 ¬ Deemed w 가 나온다. -/
+theorem opp_86Nu486 (w : World) (hf : Cases.C86Nu486.I1.Findings w) : ¬ Deemed w := by
+  intro d
+  rcases d with d | d | d
+  · have t := d.2.1
+    simp [Target, hf.f3] at t
+  · have r := d.2.2.1
+    simp [hf.f4] at r
+  · have l := d.1
+    simp [Lacks, hf.f1, hf.f2] at l
+
+#print axioms opp_86Nu486
+```
+
+명령 `lake env lean gift45.lean` 의 출력 원문:
+
+```
+'opp_86Nu486' depends on axioms: [propext]
+```
+
