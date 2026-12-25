@@ -146,6 +146,9 @@ structure World where
   substantivelyGratuitous : Prop
   /-- 평가: 다툼이 있는 합의해제가 가장행위다. -/
   shamRescission : Prop
+  /-- 미정: 1999년 전의 주식 양도가 당시 과세대상(비상장주식·특정주식)에 든다. 요건을 옮기지 않아
+  어느 쪽 결론도 내지 않으려고 둔 자리다. 판결의 전제(`Findings`, `Assessments`)에 쓰지 않는다. -/
+  shareTaxableBefore1999 : Prop
 
 /-! ## 법령 규칙 -/
 
@@ -156,14 +159,16 @@ structure World where
 과세대상으로 했다.
 점포임차인 지위는 시행령 제44조의2(대통령령 제10120호, 1981. 1. 1. 이후 양도분부터).
 과세대상 주식: 비상장주식은 1991. 1. 1.부터(법률 제4281호), 상장법인 대주주의 주식은 1999. 1. 1.부터
-(법률 제5580호). 두 가지를 한 자산으로 두었으므로 1999년 이후만 담는다. 1980년 영의 특정주식은 담지 않았다. -/
+(법률 제5580호). 1981. 1. 1. 이후 양도분부터는 시행령 제44조의2(대통령령 제10120호)의 특정주식도 기타자산이다.
+두 가지를 한 자산으로 두었으므로 1999년 이후만 요건으로 담는다. 그 전이거나 시기를 모르면 비상장·특정주식 요건을
+옮기지 않았으므로 범위 안인지 밖인지 정하지 않는다(`shareTaxableBefore1999`). -/
 def InScope (w : World) : Prop :=
   match w.asset with
   | some .realEstate => True
   | some .buyerPosition => w.paidNearlyAll ∨
       ∃ d, w.date = some d ∧ (19790101 ≤ d ∨ (w.unbuiltBuildingRight = true ∧ 19780424 ≤ d))
   | some .storeTenancy => ∃ d, w.date = some d ∧ 19810101 ≤ d
-  | some .taxableShare => ∃ d, w.date = some d ∧ 19990101 ≤ d
+  | some .taxableShare => (∃ d, w.date = some d ∧ 19990101 ≤ d) ∨ w.shareTaxableBefore1999
   | none => False
 
 /-- 부담부증여의 채무액 부분이 유상 이전으로 되는 요건.
@@ -250,5 +255,6 @@ def World.base : World where
   nameRecoveryOnly := False
   substantivelyGratuitous := False
   shamRescission := False
+  shareTaxableBefore1999 := False
 
 end VJK.PIT.Transfer
