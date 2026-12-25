@@ -167,17 +167,20 @@ def UnionTrusteeLiable (w : World) : Prop :=
 def TrusteeLiable (w : World) : Prop :=
   w.holding = some .trustee ∧ w.trustRegistered = some true ∧ TrusteePeriod w.taxDate
 
-/-- 연부 매수인 특칙: 사용권을 무상으로 받은 경우. [법리 installment_use] 정해진 목적에 한한 승낙은 사용권이 아니다. -/
+/-- 연부 매수인 특칙: 사용권을 무상으로 받은 경우. [법리 installment_use] 정해진 목적에 한한 승낙은 사용권이 아니다.
+공공단체 매수계약자를 납세의무자로 보는 문언은 1967. 11. 29. 개정(1968. 1. 1. 시행)부터다(docs/prop107/versions.md). -/
 def InstallmentBuyerLiable (w : World) : Prop :=
-  w.holding = some .installmentBuyer ∧ w.useGrant = some .independent ∧ w.useFree = some true
+  w.holding = some .installmentBuyer ∧ w.useGrant = some .independent ∧ w.useFree = some true ∧
+    19680101 ≤ w.taxDate
 
 /-- 1997. 10. 1.부터 체비지·보류지의 사업시행자(제234조의9 ② 6호, 제183조 ② 6호, 제107조 ② 6호). -/
 def OperatorLiable (w : World) : Prop :=
   w.holding = some .reservedLandOperator ∧ 19971001 ≤ w.taxDate
 
-/-- 사용자 납세의무. -/
+/-- 사용자 납세의무. 토지는 1968. 1. 1.부터(1967. 11. 29. 개정), 건축물은 1977. 1. 1.부터(제2945호). -/
 def UserLiable (w : World) : Prop :=
-  w.ownerUnascertainable = some true ∧ w.uses = some true
+  w.ownerUnascertainable = some true ∧ w.uses = some true ∧ 19680101 ≤ w.taxDate ∧
+    (19770101 ≤ w.taxDate ∨ w.kind = some .land)
 
 def Liable (w : World) : Prop :=
   ActualRoute w ∨ LedgerTaxable w ∨ TrusterLiable w ∨ TrusteeLiable w ∨ InstallmentBuyerLiable w ∨ OperatorLiable w ∨
