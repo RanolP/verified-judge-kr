@@ -42,13 +42,15 @@ inductive Method
   | deferredRent
   | gift
   | other
-  /-- 영 제15조 제1항 각 호의 요건을 갖춘 채무의 출자전환으로 취득한 주식등. -/
+  /-- 영 제15조 제1항 각 호(2019년 전에는 같은 조 제4항)의 요건을 갖춘 채무의 출자전환으로 취득한 주식등. -/
   | qualifiedDebtSwap
-  /-- 공익법인 등이 특수관계인 외의 자로부터 법정기부금으로 받은 금전 외의 자산. -/
+  /-- 공익법인 등이 특수관계인 외의 자로부터 지정기부금(2021년부터 법 제24조 제3항 제1호 기부금)으로 받은
+  금전 외의 자산. 증여세가 전액 부과되게 된 출연재산(단서: 시가)과 개인의 사업 무관 자산은 뺀다. -/
   | publicInterestDonation
   /-- 외국자회사를 인수하여 취득한 주식등으로서 수입배당금액 요건을 갖춘 것. -/
   | foreignSubsidiaryShare
-  /-- 정부로부터 무상으로 할당받은 배출권·배출허용총량. -/
+  /-- 「온실가스 배출권의 할당 및 거래에 관한 법률」에 따라 정부로부터 무상으로 할당받은 배출권.
+  대기관리권역 배출허용총량(영 제72조 제2항 제7호)은 옮기지 않았다. -/
   | emissionPermit
   deriving Repr, DecidableEq
 
@@ -67,6 +69,12 @@ inductive Measure
   | discountedExpiryValue
   | constructionCost
   | revaluedBook
+  /-- 출자전환된 채권의 장부가액(법 제19조의2 제2항 각 호의 채권은 제외). -/
+  | swappedClaimBook
+  /-- 기부한 자의 기부 당시 장부가액. -/
+  | donorBook
+  /-- 영(0)원. -/
+  | zeroCost
   deriving Repr, DecidableEq
 
 /-- 규칙이 정하지 못하는 때의 측정치 기본값. 속이 가려져 있어 어느 값과도 같다거나 다르다고 증명되지 않는다. -/
@@ -155,21 +163,6 @@ structure World where
 def eraOfDate (d : Date) : Era :=
   if d < 19990101 then .old else if d < 20100701 then .r1999 else .r2010
 
-/- 뒤에 생긴 예외 넷은 새 측정치를 옮기지 않고, 그 시점 전에 취득(또는 사업연도 개시)한 것이 알려진 때에만
-종전 측정치를 준다. 그 밖에는 `undeterminedMeasure`라 옳다고도 틀리다고도 증명되지 않는다. -/
-
-/-- 취득일이나 사업연도 개시일이 기준일 전이다(취득일이 전이면 그 사업연도 개시일도 전이다). -/
-def BeforeAmendment (w : World) (c : Date) : Prop :=
-  (∃ d, w.acqDate = some d ∧ d < c) ∨ (∃ f, w.fiscalYearStart = some f ∧ f < c)
-
-instance (w : World) (c : Date) : Decidable (BeforeAmendment w c) :=
-  decidable_of_iff
-    ((match w.acqDate with | some d => decide (d < c) | none => false) = true ∨
-      (match w.fiscalYearStart with | some f => decide (f < c) | none => false) = true)
-    (by
-      unfold BeforeAmendment
-      cases w.acqDate <;> cases w.fiscalYearStart <;> simp)
-
 /-- 법령이 정한 취득가액의 측정치. 정할 수 없으면 `none`. 방법별 근거:
 * 매입·제조: 법 제41조 제1항 제1호·제2호, 영 제72조 제1항(②) 제1호·제2호, 구 영 제37조 제1항 제1호·제2호.
 * 현물출자·합병·분할 자산: 1999~2010.6. 장부에 계상한 출자가액·승계가액(시가를 넘으면 초과분을 뺀 시가),
@@ -233,14 +226,24 @@ def basis (w : World) : Option Measure :=
   | .gift => some .marketValue
   | .other => some .marketValue
   | .deferredRent => some .expiryValue
-  -- 대통령령 제29529호(2019. 1. 1. 이후 개시 사업연도)
-  | .qualifiedDebtSwap => some (if BeforeAmendment w 20190101 then .marketValue else w.undeterminedMeasure)
-  -- 대통령령 제31443호(2021. 1. 1. 이후 개시 사업연도)
-  | .publicInterestDonation => some (if BeforeAmendment w 20210101 then .marketValue else w.undeterminedMeasure)
-  -- 법률 제19193호·대통령령 제33265호(2023년부터)
-  | .foreignSubsidiaryShare => some (if BeforeAmendment w 20230101 then .price else w.undeterminedMeasure)
-  -- 대통령령 제26068호(2015. 2. 3.). 적용례를 확인하지 못해 2015. 1. 1.을 상한으로 둔다.
-  | .emissionPermit => some (if BeforeAmendment w 20150101 then .marketValue else w.undeterminedMeasure)
+  -- 영 제19328호 부칙 제17조: 2006. 2. 9. 이후 취득분. 제29529호(2019)는 인용 조항만 바꿨다.
+  | .qualifiedDebtSwap =>
+    (match w.acqDate with
+     | some d => some (if d < 20060209 then .marketValue else .swappedClaimBook)
+     | none => some w.undeterminedMeasure)
+  -- 영 제22812호 부칙 제5조: 2011. 3. 31. 이후 기부받는 자산
+  | .publicInterestDonation =>
+    (match w.acqDate with
+     | some d => some (if d < 20110331 then .marketValue else .donorBook)
+     | none => some w.undeterminedMeasure)
+  -- 법 제19193호 부칙 제7조: 2023. 1. 1. 이후 인수분. 사업연도 개시일이 아니라 취득일로 본다.
+  -- 그 뒤의 금액(매입가액에서 수입배당금액을 뺀 금액)은 옮기지 않았다.
+  | .foreignSubsidiaryShare =>
+    (match w.acqDate with
+     | some d => some (if d < 20230101 then .price else w.undeterminedMeasure)
+     | none => some w.undeterminedMeasure)
+  -- 영 제26068호 부칙 제6조: 시행(2015. 2. 3.) 전에 할당받은 배출권에도 적용한다.
+  | .emissionPermit => some .zeroCost
 
 /-- 무상이전 약정은 임대의 대가일 때에만 후불 임대료로 익금을 잰다. -/
 def RentSettled (w : World) : Prop := w.method = .deferredRent → w.transferIsRent
