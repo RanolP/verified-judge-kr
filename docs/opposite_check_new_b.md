@@ -55,3 +55,18 @@
 
 - 합친 전제에서만 걸린 것(85누451, 98두16682 등)은 본세·가산세처럼 다른 처분의 사실이 섞인 것이다(마).
 
+## pit20
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 26 | 18 | 64 | 41 | 427 | 0 |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 24/24. 부정 목표 개선판(2차)은 돌리지 않았다.
+- 1차에서 시간·재귀 한도 오류: 0건. 합친 전제: 명령 22개, 오류 0개, 모순이라 버린 판결 1개.
+- 시험하지 못한 갈래(8): `PaidForLabor`, `BonusDisposed`, `DivertedByInsider`, `InServiceOption`, `CounterpartyIncentive`, `DividendIncome#2`, `ReturnedWithinPaid`, `RelatedPartyBenefit` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 23개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+**반대 증명: 시도한 방법으로는 안 나왔다.**
+
+- 걸린 것은 다른 화제의 술어 부정(`¬ RelatedPartyBenefit`, `¬ GamblingGain`, `¬ ContractDamages`, `¬ CapitalGain` 등)이거나 법원과 같은 방향(91누384-1 `BusinessIncome`, 2006두9535-1)이다(마).
+
