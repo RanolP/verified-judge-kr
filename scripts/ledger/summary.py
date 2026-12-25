@@ -17,8 +17,8 @@ from collections import Counter
 from common import *
 
 
-def main():
-    area = sys.argv[1]
+def summarize(area):
+    """영역의 (집계, rules.json, 옮긴 판결의 모듈 이름)."""
     rules = load_json(ROOT / 'docs' / area / 'rules.json')
     stats, mods, pending = {}, [], []
     for lp in sorted((ROOT / 'docs' / area / 'ledger').glob('*.json')):
@@ -48,6 +48,12 @@ def main():
                 if it.get('partial'):
                     s['partial'] += 1
     out = {'area': area, 'pending_cases': pending, 'sets': {k: dict(v) for k, v in stats.items()}}
+    return out, rules, mods
+
+
+def main():
+    area = sys.argv[1]
+    out, rules, mods = summarize(area)
     print(json.dumps(out, ensure_ascii=False, indent=1))
     if '--write' in sys.argv:
         dump_json(ROOT / 'docs' / area / 'ledger_summary.json', out)

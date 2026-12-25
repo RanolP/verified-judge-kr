@@ -5,7 +5,7 @@
 하급심 판결문이 있으면 같은 대장에 원심은 a1, a2, …, 제1심은 b1, b2, …로 담는다(`lower_sources`).
 문장 분리는 이 스크립트가 기계적으로 하고, 에이전트는 문장 글자를 고치지 못한다.
 """
-import hashlib, json, os, pathlib, re
+import hashlib, json, os, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 PK = pathlib.Path(os.environ.get('PRECEDENT_KR', '/home/user/legalize-kr/precedent-kr'))
@@ -106,7 +106,10 @@ def norm(t):
 
 
 def load_json(p):
-    return json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+    try:
+        return json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+    except json.JSONDecodeError as e:
+        sys.exit(f'{p}: JSON 오류: {e}')
 
 
 def dump_json(p, obj):
