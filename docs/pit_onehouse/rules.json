@@ -57,7 +57,8 @@
   "specialApplies",
   "supportMerge",
   "otherPurpose",
-  "appurtenant"
+  "appurtenant",
+  "coexistLease"
  ],
  "rule_predicates": [
   "plusYears",
