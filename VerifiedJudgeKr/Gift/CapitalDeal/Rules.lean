@@ -103,6 +103,8 @@ structure World where
   acquireDate : Option Date := none
   /-- 상장일(합병 상장이면 합병일). -/
   listDate : Option Date := none
+  /-- 합병(상장법인과의 합병, 법 제41조의5)으로 상장했다. 직접 상장이면 `some false`. -/
+  mergerListing : Option Bool := none
   -- 합병
   /-- 과세요건으로 삼은 영 제28조 제3항의 호(1: 가액 비율 30%, 2: 대주주 합병차익 3억원). -/
   mergerItem : Option Nat := none
@@ -115,6 +117,9 @@ structure World where
   valBase : Option ValBase := none
   /-- 증여일 당시 이월결손금이 있다. -/
   carriedLoss : Option Bool := none
+  /-- 증여일이 속하는 사업연도 전 2년 내의 사업연도부터 증여일이 속하는 사업연도까지 계속하여 결손금이 있다
+  (2002년까지의 영 제31조 제1항 제1호). -/
+  continuousLoss : Option Bool := none
   /-- 증여일이 속하는 사업연도에 결손금이 발생했다. -/
   yearLoss : Bool := false
   /-- 사업연도 개시일부터 증여일까지의 손금이 익금을 초과했다. -/
@@ -140,6 +145,11 @@ structure World where
   /-- 과세 근거가 법 제40조 제1항 제2호 (다)목(최대주주의 특수관계인인 비주주의 인수)을 준용한 것이다. -/
   cbItemDa : Bool := false
   -- 평가적 원시 술어
+  /-- [평가] 재산가치증가사유(구 법 제42조 제4항: 개발사업의 시행, 형질변경, 공유물 분할, 사업의 인허가, 상장·합병 등
+  시행령이 정하는 사유 또는 그와 유사한 것)가 있다. -/
+  valueIncreaseCause : Prop := False
+  /-- [평가] 제42조 제4항의 나머지 요건(대상자, 재산 취득 사유, 취득일부터 5년 이내, 기준 이상의 이익)을 갖추었다. -/
+  valueIncreaseOtherReqs : Prop := False
   /-- [평가] 신주인수권 등을 판 자가 증권거래법·자본시장법의 '인수인'이다. -/
   sellerUnderwriter : Prop := False
   /-- [평가] 결손금이 없거나, 있더라도 주주가 얻은 이익이 특정법인 과세대상에 이르지 않는다. -/
@@ -203,7 +213,7 @@ def GainExists (w : World) : Prop :=
 def BeforeValueOk (w : World) : Prop :=
   w.basis = some .capIncrease → w.valBase ≠ some .afterIncreaseTrade
 
-/-- 구 법 제41조·영 제31조 제1항 제1호의 '결손금이 있는 법인': 이월결손금이 있거나, 증여일이 속하는 사업연도의
+/-- 구 법 제41조·영 제31조 제1항 제1호의 '결손금이 있는 법인'(영 제17828호, 2003. 1. 1.부터): 이월결손금이 있거나, 증여일이 속하는 사업연도의
 결손금이 있다. [법리: year_loss] 증여일까지의 손익으로 따지는 배제([법리: loss_until_gift])는 `LossCorpOk`에 둔다. -/
 def LossCorp (w : World) : Prop :=
   w.carriedLoss = some true ∨ w.yearLoss = true
@@ -213,12 +223,16 @@ def LossCorpOk (w : World) : Prop :=
   w.basis = some .specificCorp → w.carriedLoss = some false → w.lossUntilGift ≠ some false
 
 /-- 특정법인(결손법인) 요건. -/
-def SpecificLossCorp (w : World) : Prop := w.basis = some .specificCorp ∧ LossCorp w
+-- 2002년까지는 여러 해 계속된 결손금(`continuousLoss`)을 요구했고, 2003. 1. 1. 이후 증여분은 `LossCorp`로 본다.
+def SpecificLossCorp (w : World) : Prop :=
+  w.basis = some .specificCorp ∧
+    ∃ d, w.giftDate = some d ∧ (if 20030101 ≤ d then LossCorp w else w.continuousLoss = some true)
 
-/-- 구 법 제38조·영 제28조 제3항 제2호(2000년~): 대주주 합병차익 3억원 이상. 요건은 주가가 과대평가된
-합병당사법인별로 판단한다. [법리: per_company] -/
+/-- 구 법 제38조·영 제28조 제3항 제2호(영 제16660호, 2000. 1. 1. 이후 합병등기분. 그 전은 1억원): 대주주 합병차익이
+기준 이상(2000년부터 3억원). 요건은 주가가 과대평가된 합병당사법인별로 판단한다. [법리: per_company] -/
 def MergerThresholdOk (w : World) : Prop :=
-  w.basis = some .merger → w.mergerItem = some 2 → ∀ g, w.mergerGain = some g → 300000000 ≤ g
+  w.basis = some .merger → w.mergerItem = some 2 → ∀ d, w.giftDate = some d →
+    ∀ g, w.mergerGain = some g → (if d < 20000101 then 100000000 else 300000000) ≤ g
 
 /-- 구 법 제42조 제1항 제2호 후단·영 제31조의9 제2항 제1호: 무상 용역의 이익은 용역의 시가로 산정한다. 대법원은 금전
 저리대부 규정의 유추적용을 배척한 원심을 수긍했다. [법리: service_market_value] -/
@@ -252,10 +266,12 @@ def ListingOriginOk (w : World) : Prop :=
 /-- 법 제41조의3 제6항의 신주: 최대주주등으로부터 취득한 주식에 기초한 유·무상신주는 과세대상이고, 취득일부터
 5년 이내에 상장(제41조의5는 상장법인과의 합병)되었다. 증여받은 재산으로 인수한 유상신주도 같다
 (2003. 1. 1. 이후 취득분, 법률 제6780호 부칙 제6조). 제6780호 판의 제41조의5는 기간이 3년이었고(제7010호부터 5년),
-이 술어는 5년만 보므로 2003년 취득분의 합병 상장에는 넓다. [법리: new_share_included] -/
+2003년 취득분의 3년 제한은 합병 상장(제41조의5)에만 둔다. 직접 상장(제41조의3)은 처음부터 5년이다.
+상장 종류를 모르면 2003년 취득분의 3년 뒤 상장은 어느 쪽도 증명되지 않는다. [법리: new_share_included] -/
 def ListingNewShare (w : World) : Prop :=
   w.basis = some .listing ∧ (w.shareOrigin = some .newOnAcquired ∨ w.shareOrigin = some .giftFunded) ∧ w.related ∧
-    ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ a ≤ l ∧ l ≤ a + 50000
+    ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ a ≤ l ∧ l ≤ a + 50000 ∧
+      (20040101 ≤ a ∨ l ≤ a + 30000 ∨ w.mergerListing = some false)
 
 /-- 구 법 제42조 제3항: 특수관계가 없는 자 사이에 거래의 관행상 정당한 사유가 있으면 적용하지 않는다. -/
 def CauseOk (w : World) : Prop :=
@@ -300,6 +316,10 @@ def DecreeOk (w : World) : Prop :=
 def DeemedDecreeOk (w : World) : Prop :=
   w.basis = some .specificCorpDeemed → ∀ d, w.giftDate = some d → 20160205 ≤ d
 
+/-- 구 법 제42조 제4항: 재산가치 증가 이익의 과세는 재산가치증가사유와 그 밖의 요건을 요구한다. -/
+def ValueIncreaseOk (w : World) : Prop :=
+  w.basis = some .valueIncrease → w.valueIncreaseCause ∧ w.valueIncreaseOtherReqs
+
 /-- 그 규정을 근거로 한 과세가 적법하다. -/
 structure Lawful (w : World) : Prop where
   calcOk : CalcOk w
@@ -318,5 +338,6 @@ structure Lawful (w : World) : Prop where
   listingOrigin : ListingOriginOk w
   mergerThreshold : MergerThresholdOk w
   serviceValuation : ServiceValuationOk w
+  valueIncrease : ValueIncreaseOk w
 
 end VJK.Gift.CapitalDeal
