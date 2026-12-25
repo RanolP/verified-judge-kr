@@ -70,7 +70,7 @@ def model : World :=
     tiesFromTaxpayer := [.investee (some 300)] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, by decide, rfl, rfl, ⟨some 300, 0, false, by simp [model]⟩, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies]⟩, ?_⟩⟩
+  refine ⟨⟨rfl, rfl, by decide, rfl, rfl, ⟨some 300, 0, false, by simp [model]⟩, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_⟩⟩
   simp [model, World.base]
 
 #assert_no_extra_axioms consistent

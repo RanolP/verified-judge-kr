@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   f2 : w.form = .nonCollection
   /-- [원심 대전고등법원 2007-02-08 선고 2004누2422 · a13] 원문: "원고 2가 100% 출자하여 설립한 회사"
   상급심에서 파기·배척되지 않음: 원심 '처분의 경위'의 다툼 없는 사실(a25)이다. 원고 다림비젼의 상고이유는 업무무관 가지급금 등에 관한 법리 오해였고(s13), 대법원은 미국 다림을 특수관계자로 본 원심의 사실인정과 판단을 수긍했다(s12~s13). 파기된 것은 원고 2의 증여세 부분 가운데 외국 비상장주식의 보충적 평가(s21~s22)뿐이고 출자관계 인정은 건드리지 않았다. -/
-  f3 : ∃ r b d, 300 ≤ r ∧ Tie.investee (some r) b d ∈ w.tiesFromTaxpayer
+  f3 : ∃ r b d, 350 ≤ r ∧ Tie.investee (some r) b d ∈ w.tiesFromTaxpayer
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ Below w := by
   obtain ⟨r, b, d, hr, hm⟩ := hf.f3
-  exact ⟨Or.inl ⟨_, hm, Or.inl hr⟩, ha.a2⟩
+  exact ⟨Or.inl ⟨_, hm, Or.inl (Or.inl ⟨hr, by simp [Investee35, hf.f1]⟩)⟩, ha.a2⟩
 
 #assert_no_extra_axioms partial_holding
 

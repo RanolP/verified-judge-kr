@@ -985,9 +985,13 @@
    "findings": [
     {
      "name": "f1",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.lawBefore = none"
+     "src": "b11",
+     "quote": "구 법인세법(1998. 12. 28. 법률 제5581호로 전면 개정되기 전의 것) 제20조",
+     "prop": "w.lawBefore = some 5581",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "신주 인수(1997. 6. 30.)에 적용된 법률 표기이고 다투어지지 않았다. 원심(a15)이 제1심 이유를 인용했고 대법원은 상고를 기각했다."
+     }
     },
     {
      "name": "f2",
@@ -1080,7 +1084,7 @@
     "new_share"
    ],
    "status": "proved",
-   "model": "decreeBefore := some 15970\nform := .newShare\nprice := 5000\nfyStart := 19970401\nactDate := 19970630\nqty := 700000\ntiesFromTaxpayer := [.officerOrEmployee]\nasset := .listedShare\nlistedClose := some 3000",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .newShare\nprice := 5000\nfyStart := 19970401\nactDate := 19970630\nqty := 700000\ntiesFromTaxpayer := [.officerOrEmployee]\nasset := .listedShare\nlistedClose := some 3000",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_, ?_⟩⟩\n· simp [model, World.base]\n· exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩\n· exact ⟨3000, .listedClose 3000 rfl rfl (Or.inl rfl), by simp [model, World.base]⟩",
    "goal": "Denied w",
    "proof": "refine ⟨ha.a2, ?_, ha.a1⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨ha.a3, Or.inl ?_⟩\nsimp [OldLaw, hf.f1, hf.f5]",

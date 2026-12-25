@@ -52,6 +52,8 @@ inductive Recipient
   deriving DecidableEq, Repr
 
 structure World where
+  /-- 행위일. -/
+  actDate : Nat
   reach : Option Reach
   medium : Option Medium
   victim : Option Victim
@@ -77,7 +79,7 @@ structure World where
   socialNormOk : Prop      -- 사회상규에 위배되지 않는 행위(형법 제20조)
 
 def World.base : World :=
-  { reach := none, medium := none, victim := none, toldTo := none, notReported := False,
+  { actDate := 20100101, reach := none, medium := none, victim := none, toldTo := none, notReported := False,
     spreadLikely := False, reportExpected := False, factStated := False, identified := False,
     defames := False, intent := False, falsityProven := False, mainPartTrue := False,
     knewFalse := False, beliefReason := False, publicInterest := False, slanderPurpose := False,
@@ -138,11 +140,13 @@ def G309Fact (w : World) : Prop := PressMedium w ∧ PressLink w ∧ Aim w ∧ C
 /-- 제309조 제2항. -/
 def G309False (w : World) : Prop := PressMedium w ∧ PressLink w ∧ Aim w ∧ Core w ∧ False_ w ∧ w.knewFalse
 
-/-- 정보통신망법 제70조 제1항(구 제61조 제1항). -/
-def G70Fact (w : World) : Prop := w.medium = some .internet ∧ Aim w ∧ Base w
+/-- 정보통신망법 제70조 제1항(구 제61조 제1항). 법률 제6360호(시행 2001. 7. 1.)부터이고, 그 부칙 제4조는 시행 전
+행위의 벌칙을 종전 규정에 맡긴다. -/
+def G70Fact (w : World) : Prop := 20010701 ≤ w.actDate ∧ w.medium = some .internet ∧ Aim w ∧ Base w
 
 /-- 정보통신망법 제70조 제2항(구 제61조 제2항). -/
-def G70False (w : World) : Prop := w.medium = some .internet ∧ Aim w ∧ Base w ∧ False_ w ∧ w.knewFalse
+def G70False (w : World) : Prop :=
+  20010701 ≤ w.actDate ∧ w.medium = some .internet ∧ Aim w ∧ Base w ∧ False_ w ∧ w.knewFalse
 
 /-- 제311조 모욕(제20조). 제310조는 적용하지 않는다. -/
 def G311 (w : World) : Prop :=

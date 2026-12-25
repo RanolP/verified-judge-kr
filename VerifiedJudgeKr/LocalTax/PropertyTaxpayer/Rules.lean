@@ -105,6 +105,9 @@ structure World where
   publicFacility : Prop
   /-- 주택조합이 조합원용 주택을 사실상 소유한다고 볼 특별한 사정. -/
   unionSpecialCircumstance : Prop
+  /-- [평가] 1964. 1. 1.~1966. 8. 2.의 가옥 조항 "공공단체의 재산을 매수한 자"(제1514호)에 대금 완납 전의
+  연부 매수인이 들어간다. 문언만으로 정해지지 않는다. -/
+  earlyBuyerClause : Prop
 
 /-- 신탁등기가 된 재산의 위탁자 과세 시기: 1994. 1. 1.~2013. 12. 31.(제4611호), 2021. 1. 1. 이후(제17769호). -/
 def TrusterPeriod (d : Date) : Prop := (19940101 ≤ d ∧ d < 20140101) ∨ 20210101 ≤ d
@@ -167,17 +170,26 @@ def UnionTrusteeLiable (w : World) : Prop :=
 def TrusteeLiable (w : World) : Prop :=
   w.holding = some .trustee ∧ w.trustRegistered = some true ∧ TrusteePeriod w.taxDate
 
-/-- 연부 매수인 특칙: 사용권을 무상으로 받은 경우. [법리 installment_use] 정해진 목적에 한한 승낙은 사용권이 아니다. -/
+/-- 공공단체 매각 재산의 매수계약자 조항이 있는 시기. 토지·가옥의 "매수계약자" 문언은 1966. 8. 3. 개정(제1803호)부터다.
+1964. 1. 1.(제1514호)에는 가옥에만 "매수한 자"가 있어 `earlyBuyerClause`에 맡기고, 토지와 그 전 시기에는 없다
+(docs/prop107/versions.md). -/
+def InstallmentClauseOn (w : World) : Prop :=
+  19660803 ≤ w.taxDate ∨ (19640101 ≤ w.taxDate ∧ w.kind ≠ some .land ∧ w.earlyBuyerClause)
+
+/-- 연부 매수인 특칙. 1987. 1. 1.(제3878호)부터는 사용권을 무상으로 받아야 한다. [법리 installment_use] 정해진 목적에
+한한 승낙은 사용권이 아니다. -/
 def InstallmentBuyerLiable (w : World) : Prop :=
-  w.holding = some .installmentBuyer ∧ w.useGrant = some .independent ∧ w.useFree = some true
+  w.holding = some .installmentBuyer ∧ InstallmentClauseOn w ∧
+    (w.taxDate < 19870101 ∨ (w.useGrant = some .independent ∧ w.useFree = some true))
 
 /-- 1997. 10. 1.부터 체비지·보류지의 사업시행자(제234조의9 ② 6호, 제183조 ② 6호, 제107조 ② 6호). -/
 def OperatorLiable (w : World) : Prop :=
   w.holding = some .reservedLandOperator ∧ 19971001 ≤ w.taxDate
 
-/-- 사용자 납세의무. -/
+/-- 사용자 납세의무. 토지는 1968. 1. 1.부터(1967. 11. 29. 개정), 건축물은 1977. 1. 1.부터(제2945호). -/
 def UserLiable (w : World) : Prop :=
-  w.ownerUnascertainable = some true ∧ w.uses = some true
+  w.ownerUnascertainable = some true ∧ w.uses = some true ∧ 19680101 ≤ w.taxDate ∧
+    (19770101 ≤ w.taxDate ∨ w.kind = some .land)
 
 def Liable (w : World) : Prop :=
   ActualRoute w ∨ LedgerTaxable w ∨ TrusterLiable w ∨ TrusteeLiable w ∨ InstallmentBuyerLiable w ∨ OperatorLiable w ∨
@@ -203,6 +215,7 @@ def World.base : World where
   buyerPaidInFull := False
   publicFacility := False
   unionSpecialCircumstance := False
+  earlyBuyerClause := False
 
 /-- [법리 installment_use] 연부 매수인은 대금 완납 전에는 사실상 소유자가 아니다(해당 관계에 소유자 갈래를 두지 않는다). -/
 theorem not_owner_of_installmentBuyer (w : World) (h : w.holding = some .installmentBuyer) : ¬ ActualOwner w := by

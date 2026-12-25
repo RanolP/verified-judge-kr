@@ -43,7 +43,7 @@ theorem partial_holding (w : World) (hf : Findings w) : ¬ Bidirectional w ∧ �
   refine ⟨?_, ?_⟩
   · simp [Bidirectional, decreeHas, hf.f2]
   · intro b d
-    simp [TieQualifies, NewControl, Art2, NewDecree, decreeHas, hf.f2]
+    simp [TieQualifies, Investee35, InvesteeNoRatio, NewControl, Art2, NewDecree, decreeHas, hf.f2]
 
 #assert_no_extra_axioms partial_holding
 

@@ -720,7 +720,7 @@
     "own_purpose"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr ⟨hf.f3, ha.a1⟩)",
+   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f3, ha.a1⟩))",
    "model": "lawBefore := some 10423\ndecreeBefore := some 21302\nnonprofit := true\nform := .lending\nprice := 0\ntiesFromTaxpayer := [.shareholder {}]\nownPurpose := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨{}, by simp [model]⟩⟩, ⟨?_⟩⟩\nsimp [model, World.base]",
    "same_case_doctrine": [

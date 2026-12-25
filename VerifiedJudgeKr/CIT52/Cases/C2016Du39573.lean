@@ -54,7 +54,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
   refine ⟨ha.a3, ?_, ha.a2⟩
   simp only [TypeMet, hf.f1]
-  refine ⟨w.overdraftRate, .rate _ (Or.inr (Or.inl hf.f1)) ha.a1, by simp [hf.f2, hf.f3], ?_⟩
+  refine ⟨w.overdraftRate, .rate _ (Or.inr (Or.inl ⟨hf.f1, Or.inr ⟨hf.f7, by rw [hf.f4]; decide⟩⟩)) ha.a1, by simp [hf.f2, hf.f3], ?_⟩
   unfold GapOk
   rw [hf.f2, hf.f3]
   right; right; right

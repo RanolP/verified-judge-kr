@@ -20,7 +20,7 @@
  "evaluative": ["rational", "ownPurpose", "noYield", "badAsset", "benefitToRelated", "benefitConferred",
   "comparableFit", "supplementaryLawful", "controller", "controllerRelative", "tiedToController", "deFacto"],
  "rule_predicates": ["decreeHas", "decreeLacks", "OldLaw", "NewLaw", "OldDecree", "NewDecree", "Art2", "Art2Off",
-  "NewControl", "AnyGroup", "UnlistedSmall", "UnlistedSmallOff", "Bidirectional", "ThresholdOn", "ThresholdOff",
+  "NewControl", "AnyGroup", "UnlistedSmall", "UnlistedSmallOff", "Bidirectional", "ThresholdOn", "ThresholdOff", "Investee30", "Investee35", "InvesteeNoRatio",
   "NotSmall", "TieQualifies", "Related", "ComparableOk", "AppraisalAllowed", "Rate2007On", "Rate2007Off",
   "Rate2009On", "Rate2009Off", "Rate2011On", "Rate2011Off", "Over5yOn", "Over5yOff", "Housing2004On",
   "OverdraftAgreed", "MarketRate", "Market", "GapOk", "Below", "Above", "AboveAny", "TypeMet", "Excepted", "Denied"],

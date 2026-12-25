@@ -39,10 +39,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "‘무주택 사용인’에 해당한다고 볼 수 없으며" -/
-  a1 : w.employeeHousing = false
+  a1 : w.housingLoan = false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ w.employeeHousing = false := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ w.housingLoan = false := by
   exact ⟨Or.inl ⟨.officerOrEmployee, hf.f4, trivial⟩, ha.a1⟩
 
 #assert_no_extra_axioms partial_holding

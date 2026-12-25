@@ -1195,7 +1195,7 @@
    "unproved_reason": "법원은 원심이 든 근거(소외인이 원고 주식 48.57%, 한독건설 주식 20% 보유)로는 한독건설이 제87조 제1항 제4호의 특수관계자가 될 수 없다는 법리 판단만 하고 파기환송했다. ¬ Related w를 끌어내려면 원고 기준으로 한독건설에 다른 관계가 없어야 하는데, 다른 관계가 없다거나 한독건설이 원고의 특수관계자가 아니라고 말하는 구절이 다수의견에 없다. 경제적 합리성이나 시가에 관한 판단도 없다. 원심이 든 20% 출자 관계가 제4호에 해당하지 않고 상대방 기준 관계(쌍방관계)는 이 시행령에서 쓰이지 않는다는 점은 부분 증명했다. 원심(2006누2747) 판결문도 소외인(제1심 공동원고)의 원고 주식 48.57%, 한독건설 주식 20%(40,000주) 보유만을 특수관계의 근거로 들었고(a80~a86), 원고 기준으로 한독건설에 다른 관계가 없다고 인정한 구절은 없다. 원심의 특수관계·저가양도·경제적 합리성 판단은 대법원이 파기한 판단이거나 판단하지 않은 부분이어서 쓰지 않았다. 이 쟁점은 주식양도와 금원대여를 함께 다루므로 원심 처분 경위의 주식 양도일·양도가액(a29)은 한 거래의 값으로 옮기지 않았다.",
    "partial": {
     "goal": "¬ Bidirectional w ∧ ∀ b d, ¬ TieQualifies w (.investee (some 200) b d)",
-    "proof": "have _ := hf.f3\nrefine ⟨?_, ?_⟩\n· simp [Bidirectional, decreeHas, hf.f2]\n· intro b d\n  simp [TieQualifies, NewControl, Art2, NewDecree, decreeHas, hf.f2]"
+    "proof": "have _ := hf.f3\nrefine ⟨?_, ?_⟩\n· simp [Bidirectional, decreeHas, hf.f2]\n· intro b d\n  simp [TieQualifies, Investee35, InvesteeNoRatio, NewControl, Art2, NewDecree, decreeHas, hf.f2]"
    },
    "model": "lawBefore := some 10423\ndecreeBefore := some 17826\ntiesFromTaxpayer := [.investee (some 200)]\ntiesFromCounterparty := [.investee (some 485)]",
    "consistent_proof": "exact ⟨rfl, rfl, ⟨0, false, by simp [model]⟩, ⟨485, 0, false, by omega, by omega, by simp [model]⟩⟩",
