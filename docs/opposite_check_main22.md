@@ -210,3 +210,11 @@ theorem longClash : LongExcluded wp ∧ Lapsed wp := by
 'longClash' depends on axioms: [propext]
 ```
 
+
+### wage36
+
+규칙 정의·생성자 18개 중 증명에 쓰여 시험 대상이 된 것 18개, 못 한 것 0개. 쟁점 81개(법원 결론 없음 10) 중 반대 목표를 시도한 쟁점 71개, 시도한 목표 420개, 걸린 목표 19개, 대조군 34/36.
+
+못 한 갈래(없음): —
+
+걸림 19건은 (마): `Employer w`, `Terminated w`는 구성요건 하나라서 무죄 사건에서도 참일 수 있다. `Offense`는 `Exempt`를 빼지 않는 구조다(읽기만).
