@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "1980.1.1.부터 같은해 12.31.까지" -/
+  /-- [s9] 원문: "1977년부터 1980년도 까지의 각 년도분" -/
   f1 : w.basis = .art55Pre1982
   /-- [s8] 원문: "무상으로 사용토록 승락" -/
   f2 : w.deal = .provide
