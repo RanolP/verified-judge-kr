@@ -100,3 +100,5 @@ legalize-kr에서 사건 시점에 **시행 중인** 버전(파일 머리의 시
   다투어졌으므로, 이 증명은 "실제 귀속을 묻지 않는다"(상고이유 2)만 말한다(사람이 볼 것).
 - 97누18462-1은 미증명(`no_facts`)으로 내렸다(ct_2bcce4ff, 증명 31→30). `lentToRelated`는 특수관계인에 대한 대여인데
   "특수관계"는 s8의 원고 주장 소개 안에만 있고 법원의 인정 문장이 없다. "관계회사 대여금"은 회계처리 사실이다.
+  영역 밖의 `docs/fulltext_review_cit25_cit34_pit17_nts14.md`, `docs/cross_area_consistency.md`, `docs/ledger_progress.md`는
+  강등 전 상태(증명)를 적고 있다. 현재 수치는 `docs/nts14/ledger_summary.json`이다.
