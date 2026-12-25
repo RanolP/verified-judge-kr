@@ -90,3 +90,142 @@ exit 0
 
 - 미기록 사실을 거짓으로 둔 모델(폐세계)에서는 2019두58766-1, 2022두33149-1(법원: 제외)에 `Included w`가 선다. 공급 날짜·`settlementDiscount`가 대장에 없어 `DiscountExcluded`가 거짓이 된 결과라 반대 증명으로 세지 않는다(마). 제3자 대납과 직접 깎음을 가르지 못하는 공백은 ledger_gaps.txt에 **이미 알려짐**.
 - 여러 쟁점 전제를 합친 `Included`/`¬ Included`(2022두49984-2 등)는 다른 금액의 사실이 섞인 것이다(마).
+
+## vat6 (VerifiedJudgeKr/VAT/Supply/Rules.lean)
+
+- 규칙 갈래 16개, 시험한 갈래 15개. 못 한 갈래: `DealerByCount` — 그 갈래가 읽는 `World` 필드를 전제로 가진 쟁점이 대장에 없다.
+- 시험한 쟁점 116개(전제가 1개 이상). 전제가 없어 못 한 쟁점 3개.
+- 양성 대조: 증명된 쟁점 27개 중 26개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 4 (나 3, 사람이 정할 것 1)
+
+**① `BusinessTransfer`의 부정이 증명된다** (Rules.lean:174, `Excluded` 192) — 2006두17895-1, 97누3224-1. 법원은 둘 다 사업의 양도(공급 아님)라고 했는데 대장 전제만으로 `¬ BusinessTransfer`가 나온다(97누3224는 `¬ Excluded`까지).
+- 원인 (나): 조문(당시 시행령 제17조 제2항. 1993·1997·2004년 판을 확인)은 빼고 승계해도 되는 것으로 미수금·미지급금(1999년부터 사업 무관 토지·건물)만 든다. 법원은 사업의 동일성이 유지되면 종업원·재고 일부를 빼도 인정했다. 그 법리가 규칙에 없는데 `def`라서 부정이 증명된다.
+- **이미 알려짐**: Rules.lean 주석과 rules_notes.md 14행이 "충분조건이며 `¬ BusinessTransfer`는 목표로 쓰지 않는다"고 적었다. 다만 Lean이 막지는 않는다.
+- 고칠 방향: `BusinessTransfer`를 생성자만 있는 `inductive`로 바꿔 부정이 규칙에서 나오지 않게 한다(또는 동일성 유지 평가 술어 갈래 추가).
+- 기댄 증명: `BusinessTransfer`/`NotBusinessTransfer`/`Excluded`를 이름으로 쓰는 증명 3개(2002두8800-1, 2004두10593-1, 85누517-1). 셋은 `NotBusinessTransfer` 방향이다.
+
+**② `ClosureSupply`와 폐업 전 공급이 함께 선다** (`ClosureSupply`, Rules.lean:202) — 95누12132-2. 법원은 잔존재화(법 제6조 제4항)가 아니라고 했다.
+- 원인 (나): 폐업 전에 계약해 공급 중인 재화를 빼는 예외가 규칙에 없다. 법 제6조 제4항 문언에는 예외가 없고, 판결은 법 제9조·시행령 제21조 제1항 단서(폐업 뒤 도래하는 공급시기는 폐업일)에서 끌어냈다. 1992년 말 판 시행령 제21조를 확인했다.
+- **조건부**: `heldAtClosure = true`는 대장에 없고 원문 s10(1992. 6. 13. 명도 > 폐업일 5. 29.)에서 더했다. "남아 있던 재화"를 물리적 보유로 읽은 것이다.
+- **이미 알려짐**(ledger_gaps.txt 95누12132-2). 91누6221-2는 폐업 전에 공급이 끝났다고 판결이 말하므로 같은 구성을 하지 않았다.
+- 고칠 방향: `ClosureSupply`에 `¬ CausedBeforeClosure w` 추가. 기댄 증명 1개(90누1960-1, rules_notes 56행).
+
+**③ 90누7104-1** `Supplied`(Rules.lean:150) — 대장 전제만으로 법원(과세 위법)과 반대. ledger_gaps.txt `rule_conflict`로 **이미 알려짐**. 원인은 (마)/사람이 정할 것: 법원은 매매업자 여부만 판단했고 임대업 자산의 양도라는 점은 판단하지 않았다. `Supplied`를 쓰는 증명 15개.
+
+반대가 아니라고 본 것: `¬ SelfSupply`/`¬ PersonalSupply`/`¬ BusinessGift`는 근거 하나의 부정(마). 2014두1956-4, 90누7104-2, 91누6221-2, 82누86-2의 `Supplied`/`SelfSupply`는 다른 쟁점 전제를 합친 것이다(마).
+
+#### 재현 R1
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.VAT.Supply.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R1.lean 으로 저장
+lake env lean "$d/R1.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.VAT.Supply.Rules
+set_option linter.unusedVariables false
+namespace VJK.VAT.Supply
+
+/-- 2006두17895-1: 대장 findings f2~f4. 법원: 사업의 양도(공급 아님). -/
+theorem c2006du17895_not_transfer (w : World)
+    (f2 : w.transfereeSameBusiness = some true) (f3 : w.excluded = some [.employees])
+    (f4 : w.date = 20040329) : ¬ BusinessTransfer w := by
+  simp [BusinessTransfer, Omissible, f3]
+
+/-- 97누3224-1: 대장 findings f2~f4. 법원: 사업의 양도(과세대상 아님). -/
+theorem c97nu3224_not_excluded (w : World)
+    (f2 : w.cause = some .inKind) (f3 : w.transfereeSameBusiness = some true)
+    (f4 : w.excluded = some [.stock]) : ¬ Excluded w := by
+  simp [Excluded, BusinessTransfer, Omissible, f2, f4]
+
+#print axioms c2006du17895_not_transfer
+#print axioms c97nu3224_not_excluded
+end VJK.VAT.Supply
+```
+
+출력 원문:
+
+```
+'VJK.VAT.Supply.c2006du17895_not_transfer' depends on axioms: [propext, Quot.sound]
+'VJK.VAT.Supply.c97nu3224_not_excluded' depends on axioms: [propext, Quot.sound]
+exit 0
+```
+
+#### 재현 R2
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.VAT.Supply.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R2.lean 으로 저장
+lake env lean "$d/R2.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.VAT.Supply.Rules
+set_option linter.unusedVariables false
+namespace VJK.VAT.Supply
+
+/-- 95누12132: -1의 findings(f1~f7)와 -2의 findings(f2, f3). `held`만 원문(s10)에서 더했다:
+폐업일 1992. 5. 29. 뒤인 1992. 6. 13.에 건물을 명도했다. 법원: 폐업 시 잔존재화(제6조 ④)가 아니다. -/
+theorem c95nu12132_both (w : World)
+    (biz : w.business = some .rental) (used : w.usedInBusiness = some true)
+    (obj : w.object = some .building) (cause : w.cause = some .sale)
+    (actor : w.actor = some .supplier) (date : w.date = 19910626)
+    (closed : w.closedOn = some 19920529) (contract : w.contractedOn = some 19910626)
+    (held : w.heldAtClosure = some true) :
+    (Supplied w ∧ CausedBeforeClosure w) ∧ ClosureSupply w := by
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · simp [Supplied, Goods, AsBusiness, Transferred, TransferCause, biz, used, obj, cause, actor]
+  · simp [CausedBeforeClosure, closed, contract]
+  · simp [ClosureSupply, InputOk, biz, closed, held, date]
+
+#print axioms c95nu12132_both
+end VJK.VAT.Supply
+```
+
+출력 원문:
+
+```
+'VJK.VAT.Supply.c95nu12132_both' depends on axioms: [propext, Quot.sound]
+exit 0
+```
+
+#### 재현 R6
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.VAT.Supply.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R6.lean 으로 저장
+lake env lean "$d/R6.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.VAT.Supply.Rules
+set_option linter.unusedVariables false
+namespace VJK.VAT.Supply
+
+/-- 90누7104-1: 대장 f1~f5. 법원: 부동산매매업자가 아니어서 과세가 위법하다. -/
+theorem c90nu7104_supplied (w : World)
+    (f1 : w.object = some .building) (f2 : w.cause = some .transfer)
+    (f3 : w.business = some .rental) (f4 : w.usedInBusiness = some true)
+    (f5 : w.actor = some .supplier) : Supplied w := by
+  simp [Supplied, Goods, AsBusiness, Transferred, TransferCause, f1, f2, f3, f4, f5]
+
+#print axioms c90nu7104_supplied
+end VJK.VAT.Supply
+```
+
+출력 원문:
+
+```
+'VJK.VAT.Supply.c90nu7104_supplied' depends on axioms: [propext, Quot.sound]
+exit 0
+```
