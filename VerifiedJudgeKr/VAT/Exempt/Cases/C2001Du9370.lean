@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 면세 대상이 아니다
 [s9] 원문: "원고는 같은법시행령 제33조 제2항의 면세대상에도 해당하지 않는다"
 
-이 판결이 스스로 세운 법리로 증명함: coreInsurance
+**미증명** (no_facts): 빠진 사실: 공급일. 대통령령 제17460호(2002. 1. 1. 이후 제공이 개시되는 분)부터 보험회사에 제공하는 보험조사용역은 보험업에 들어, 제공 개시나 공급이 그 전이라는 문장이 있어야 본래의 금융·보험업이 아니라고 할 수 있다. 판결문 본문에는 과세기간이 없고 참조조문 표시(meta)만 1998. 12. 개정 전 법령을 가리킨다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,10 +32,12 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고는 '보험업'의 부수적인 용역에 불과한 보험조사용역을 주된 사업으로 하고 있고" -/
   f2 : w.suppliesMain = false
 
-theorem holding (w : World) (hf : Findings w) : ¬ CoreFinance w ∧ ¬ Incidental w := by
-  simp [CoreFinance, Incidental, hf.f1, hf.f2]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : (¬ ∃ d, StartDate w = some d ∧ 20020101 ≤ d) → ¬ CoreFinance w ∧ ¬ Incidental w := by
+  intro h
+  simp [CoreFinance, Incidental, hf.f1, hf.f2, h]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

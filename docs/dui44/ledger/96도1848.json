@@ -212,6 +212,12 @@
      "quote": "이 사건 교통사고가 발생한 장소는 교육기관인 성균관대학 구내에 있는 길로서",
      "prop": "w.place = some .premises",
      "note": "사고 장소가 곧 운전한 곳이다. 법원은 피고인이 '위 장소에서 술에 취한 채 운전하였다고 하여도'라고 적어 대학 구내에서의 운전을 전제로 판단했다. 운전·차종·농도는 인정한 구절이 없어 옮기지 않았다."
+    },
+    {
+     "name": "f4",
+     "src": "m9",
+     "quote": "도로교통법 제41조 제1항",
+     "prop": "w.citesArt41 = true"
     }
    ],
    "assessments": [
@@ -226,8 +232,8 @@
    "goal": "¬ DrunkDriving w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine not_drunk_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f3, ha.a1]",
-   "model": "place := some .premises",
+   "proof": "refine not_drunk_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f4, hf.f3, ha.a1]",
+   "model": "place := some .premises\ncitesArt41 := true",
    "same_case_doctrine": []
   }
  ]

@@ -28,19 +28,19 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "자산재평가적립금을 자본전입함에 따라 위 회사로부터 무상주를 취득" -/
-  f1 : w.bonusSource = some .revaluation
+  f1 : w.bonusSource = some .revaluationUnspecified
   /-- [s7] 원문: "1985.12.23. 위 소외인으로부터 그 보유주식 전부를" -/
   f2 : w.date = some 19851223
 
 theorem holding (w : World) (hf : Findings w) : BonusExcluded w := by
-  exact Or.inr (Or.inl ⟨hf.f1, Or.inl ⟨_, hf.f2, by decide⟩⟩)
+  exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    bonusSource := some .revaluation
+    bonusSource := some .revaluationUnspecified
     date := some 19851223 }
 
 theorem consistent : Findings model := by

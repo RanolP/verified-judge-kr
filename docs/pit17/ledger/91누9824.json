@@ -227,15 +227,15 @@
      "name": "f1",
      "src": "s15",
      "quote": "재평가적립금의 자본전입에 따라 배정받은 무상주",
-     "prop": "w.bonusSource = some .revaluation"
+     "prop": "w.bonusSource = some .revaluationUnspecified"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "bonusSource := some .revaluation",
+   "model": "bonusSource := some .revaluationUnspecified",
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "무상주가 재평가적립금 전입분이라는 인정은 있으나(s15) 전입일·합병일 문장이 없다. 규칙의 재평가적립금 가지는 1999년 전임을 날짜로 확인한다.",
+   "unproved_reason": "무상주가 재평가적립금 전입분이라는 인정은 있으나(s15) 토지 재평가차액분인지와 전입일·합병일을 말하는 문장이 없다. 재원 미구분 적립금 갈래는 1999년 전임을 날짜로 확인하거나 토지분이 아니라는 판단이 있어야 한다.",
    "same_case_doctrine": []
   }
  ]

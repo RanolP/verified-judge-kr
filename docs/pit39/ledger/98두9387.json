@@ -125,6 +125,12 @@
      "src": "s9",
      "quote": "1991. 12. 5. 소외 회사의 위약을 이유로 위 매매계약을 해제",
      "prop": "w.breach = some 19911205"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "계약금 및 이미 지급된 중도금(약속어음 중 기결제된 금액)은 원고에게 위약금으로 귀속되는 것으로 약정",
+     "prop": "w.depositForfeited = true"
     }
    ],
    "assessments": [],
@@ -135,7 +141,7 @@
     "uncollectible",
     "penaltyConfirmed"
    ],
-   "model": "item := Item.penalty\nbreach := some 19911205",
+   "model": "item := Item.penalty\nbreach := some 19911205\ndepositForfeited := true",
    "same_case_doctrine": [
     "penaltyConfirmed"
    ]
