@@ -108,6 +108,10 @@ def World.base : World where
   settlorPaysUnderSec3 := False
   securityDisposal := False
 
+/-- 뒤 개정 때문에 이 규칙이 결론을 모르는 부분. 값이 감춰져 있어 긍정도 부정도 증명되지 않는다(공리가 아니다).
+`amendment`는 그 개정의 공포번호다. 사건의 가정으로 받지 않는다. -/
+opaque Undetermined (amendment : String) (w : World) : Prop
+
 /-! ## 단체 -/
 
 /-- 인가·등록 단체를 법인으로 보는 것은 1994. 1. 1. 이후의 소득·행위부터다(대통령령 제14076호 부칙 ②).
@@ -144,8 +148,12 @@ inductive Supplies (w : World) : Prop
   /-- 단체가 별개의 주체가 아니면 구성원의 공동사업이다. -/
   | joint : w.supplier = some .organization → ¬ SeparateEntity w → Supplies w
   /-- 구 제10조 제8항(법률 제15223호, 2018. 1. 1.~2021. 12. 31. 공급분): 위탁자. -/
-  | trust2018 (y : Nat) : w.supplier = some .trustee → w.xIsSettlor = true → w.supplyYear = some y → 2018 ≤ y → y < 2022 →
+  | trust2018 (y : Nat) : w.supplier = some .trustee → w.xIsSettlor = true → w.supplyYear = some y → 2018 ≤ y → y < 2020 →
       ¬ w.securityDisposal → Supplies w
+  /-- 2020. 1. 1. 이후 수탁자 명의 매매: 지정개발자 정비사업의 처분은 수탁자가 공급한다(법률 제16845호 부칙 제3조).
+  그 사업인지 말할 필드가 없어 2020·2021년은 결론을 모른다. -/
+  | trust2020 (y : Nat) : w.supplier = some .trustee → w.xIsSettlor = true → w.supplyYear = some y → 2020 ≤ y → y < 2022 →
+      ¬ w.securityDisposal → Undetermined "16845" w → Supplies w
   /-- 제3조 제2항·제3항(법률 제17653호, 2022. 1. 1. 이후): 위탁자가 납세의무자인 사유가 있는 경우. -/
   | trust2022 (y : Nat) : w.supplier = some .trustee → w.xIsSettlor = true → w.supplyYear = some y →
       2022 ≤ y →
