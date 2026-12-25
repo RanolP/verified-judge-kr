@@ -39,7 +39,8 @@ structure Assessments (w : World) : Prop where
   /-- [s207] 원문: "피고가 소멸시효가 완성된 후에도 시효를 원용하지 아니할 것 같은 태도를 보여 원고 등으로 하여금 이를 신뢰하게 하였다고 보기는 어렵고" -/
   a2 : ∀ d, ¬ w.trustGivenOn d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ ∀ d, ¬ w.trustGivenOn d := by
+  refine ⟨?_, ha.a2⟩
   obtain ⟨t, ht, hle⟩ := ha.a1
   exact lapsed_of_long w (long_lapsed_of_ten w t 20000501 hf.f1 ht hf.f2 (addYears_lt_of_le hle (by decide)))
 
