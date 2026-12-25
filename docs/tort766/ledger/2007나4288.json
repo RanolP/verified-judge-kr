@@ -1218,7 +1218,7 @@
    "goal": "Lapsed w ∧ ∀ d, ¬ w.trustGivenOn d",
    "doctrines_used": [],
    "status": "proved",
-   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다. 법률상 장애(s205)는 기산점 판단이라 tortOn에 담긴다. 반인도적 범죄라는 이유만으로는 권리남용이 아니라는 판단(s207 후단)은 옮기지 않았다.",
+   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다. 법률상 장애(s205)는 기산점 판단이라 tortOn에 담긴다. 반인도적 범죄라는 이유만으로는 권리남용이 아니라는 판단(s207 후단)은 옮기지 않았다. [독립 검토 2026-12-25] 이 판결은 상고심 2009다68620이 전부 파기했다(피고의 시효 주장은 객관적 장애 등으로 권리남용). a2는 대법원이 수긍한 판단이 아니다. 대법원이 신뢰 부여 유형을 따로 판단하지는 않아 남겼으나, 권리남용을 부정한 결론으로 읽으면 안 된다.",
    "proof": "refine ⟨?_, ha.a2⟩\nobtain ⟨t, ht, hle⟩ := ha.a1\nexact lapsed_of_long w (long_lapsed_of_ten w t 20000501 hf.f1 ht hf.f2 (addYears_lt_of_le hle (by decide)))",
    "model": "claimDate := some 20000501\ntortOn := fun d => d = 19650622",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19650622, rfl, by decide⟩, fun d h => h⟩⟩",
