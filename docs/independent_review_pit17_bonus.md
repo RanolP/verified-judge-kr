@@ -152,3 +152,106 @@ theorem v_excluded : BonusExcluded v :=
 
 - `BonusExcluded`에 초과배정분 예외를 둘지, `treasury`에 `revaluationUnspecified`(와 `landRevaluation`)를 넣을지.
 - 무상주 전입 시기를 규칙에 담을지(`rules_notes.md`의 둘째 물음과 같다).
+
+## 고친 결과 (2026-12-25, ct_93588933)
+
+**이 수정은 검토한 에이전트가 직접 고쳤고 독립 검토를 받지 않았다. 사람 검토도 아니다.** 비교 기준은 `c93ff198`.
+위 '반례' 절의 코드는 고치기 전 규칙에서만 컴파일된다.
+
+| 고칠 것 | 결과 |
+|---|---|
+| 1. 초과배정분의 '제외' — 재평가적립금 두 갈래(`revaluation`, `revaluationUnspecified`) | **고침** |
+| 1. 같은 문제 — 자본준비금 갈래 | **안 고침.** 92누4116-1이 내려간다 |
+| 1. 같은 문제 — 토지 재평가차액 갈래 | **안 고침.** 2007두10211-1이 내려간다 |
+| 2. `treasury`의 재원 | **고침** |
+
+### 조문 근거
+
+- 시기: 초과배정 의제배당(구 §26① 5호)은 법률 제4281호가 넣었고 부칙 §6①이 "이 법 시행후 최초로 자본 또는 출자에의
+  전입을 결정함으로써 발생하는 것부터"(1991. 1. 1.) 적용한다. §17② 5호(제4803, 5580호 판)도 같은 요건이다.
+- 재원: 조문은 "제2호 단서의 규정에 의한 자본전입"이라 한다. 단서의 재원은 자본준비금과 재평가적립금이다. 토지
+  재평가차액은 1999. 1. 1. 전(제5580호 전)에는 단서 안이라 넣었고, 뒤에는 본문 과세라 넣지 않았다
+  (`capitalization`이 받는다). 토지분 미구분은 토지분이면 본문, 아니면 제5호로 어느 쪽이든 의제배당이라 날짜 없이 넣었다.
+
+### 바꾼 것
+
+- `BonusExcluded`의 재평가적립금 두 갈래에 `Before w 1991. 1. 1. ∨ ¬(treasuryHeld ∧ OverAllotted)`를 붙였다.
+- `treasury`의 재원에 `revaluationUnspecified`, `landRevaluation`(1999. 1. 1. 전)을 넣었다.
+- 증명 항만 바꾼 사건 6건: 90누2154, 91누9886, 91누9916, 92누4116, 2007두10211, 2003두7224. 전제·목표·상태는 그대로다.
+- `rules.json`의 `statutes`에 위 두 근거를 넣었다. `repro/opposite_after.lean`, `bonus_excluded_after.lean`은 새 정의
+  모양에 맞게 증명 항만 고쳤다.
+
+### 남은 것과 되돌린 까닭
+
+모든 갈래에 조건을 붙인 시험 빌드에서 92누4116-1과 2007두10211-1의 조건이 인정사실에서 나오지 않았다. 둘 다 전제에
+날짜가 없다. 그래서 두 갈래는 되돌렸고, 아래 `c_both`, `l_both`처럼 '제외'와 의제배당이 함께 선다. `l`은 판단 전제
+`bonusExcludedThen`(그때 제외됐다)과 초과배정 사실이 서로 어긋나는 세계다.
+
+전입일 칸이 없어 사건 날짜로 본다. 1991년 전 전입분을 1991년 뒤 초과배정 사실과 함께 적으면 '제외'가 증명되지
+않는다(틀린 결론이 나는 것은 아니다).
+
+### 검증
+
+- 증명·부분 증명: 전 13·3, 후 13·3(미증명 12). 내려간 것 0.
+- `build.py`로 pit17 전 사건 재생성: 차이 없음. `lake build VerifiedJudgeKr.PIT.Dividend.Cases` 통과.
+- `opposite_after.lean` exit 0, 공리 `[propext]`. 미증명 쟁점에서 새로 서는 반대 결론 없음.
+- 고치기 전 `t_both`, `u_both`는 exit 0, 고친 뒤에는 exit 1. 아래 코드는 고친 뒤 exit 0이다.
+
+```lean
+import VerifiedJudgeKr.PIT.Dividend.Cases
+open VJK VJK.PIT.Dividend
+
+def t : World :=
+  { World.base with date := some 20050101, holder := true, bonusShares := true, treasuryHeld := true,
+                    overProRata := true, bonusSource := some .revaluation }
+def u : World := { t with date := some 19930101, bonusSource := some .revaluationUnspecified }
+
+theorem t_not_excluded : ¬ BonusExcluded t := by
+  rintro (h | ⟨_, h | h⟩ | ⟨h, _⟩)
+  · simp [t, World.base] at h
+  · rcases h with ⟨x, hx, hlt⟩ | ⟨y, hy, _⟩
+    · have e : (20050101 : Nat) = x := Option.some.inj hx
+      subst e; exact absurd hlt (by decide)
+    · simp [t, World.base] at hy
+  · exact h ⟨rfl, Or.inr rfl⟩
+  · simp [t, World.base] at h
+
+theorem u_deemed : DeemedDividend { u with event := some .capitalization, source := u.bonusSource } :=
+  .treasury .revaluationUnspecified rfl rfl rfl rfl (Or.inr (Or.inr (Or.inl rfl))) (Or.inr rfl)
+    (Or.inl ⟨_, rfl, by decide⟩)
+
+theorem u_not_excluded : ¬ BonusExcluded u := by
+  rintro (h | ⟨_, h | h⟩ | ⟨h, _⟩)
+  · simp [u, t, World.base] at h
+  · rcases h with ⟨x, hx, hlt⟩ | ⟨y, hy, _⟩
+    · have e : (19930101 : Nat) = x := Option.some.inj hx
+      subst e; exact absurd hlt (by decide)
+    · simp [u, t, World.base] at hy
+  · exact h ⟨rfl, Or.inr rfl⟩
+  · simp [u, t, World.base] at h
+
+-- 남은 것: 자본준비금·토지 재평가차액 갈래
+def c : World := { t with bonusSource := some .capitalReserve }
+theorem c_both : BonusExcluded c ∧ DeemedDividend { c with event := some .capitalization, source := c.bonusSource } :=
+  ⟨Or.inl rfl, .treasury .capitalReserve rfl rfl rfl rfl (Or.inl rfl) (Or.inr rfl) (Or.inl ⟨_, rfl, by decide⟩)⟩
+
+def l : World :=
+  { t with date := some 19950101, bonusSource := some .landRevaluation,
+           bonusBeforeLandClause := true, bonusExcludedThen := True }
+theorem l_both : BonusExcluded l ∧ DeemedDividend { l with event := some .capitalization, source := l.bonusSource } :=
+  ⟨Or.inr (Or.inr ⟨rfl, rfl, trivial⟩),
+    .treasury .landRevaluation rfl rfl rfl rfl (Or.inr (Or.inr (Or.inr ⟨rfl, Or.inl ⟨_, rfl, by decide⟩⟩)))
+      (Or.inr rfl) (Or.inl ⟨_, rfl, by decide⟩)⟩
+
+#print axioms t_not_excluded
+#print axioms u_deemed
+#print axioms u_not_excluded
+#print axioms c_both
+#print axioms l_both
+```
+
+### 사람이 정할 것
+
+- 92누4116-1과 2007두10211-1의 전제에 날짜를 더할지. 더하면 두 갈래에도 같은 조건을 붙일 수 있다. 92누4116의
+  합병일은 판결문에 있다(1986. 12. 31.). 2007두10211은 이번에 날짜 문장을 확인하지 않았다.
+- 무상주 전입 시기를 규칙에 담을지.

@@ -53,14 +53,15 @@ theorem u_2017Du31347 : ∃ w, Findings w ∧ DeemedDividend w := by
 theorem u_nofacts : DeemedDividend { World.base with holder := true, event := some .reduction, gain := True } ∧
     ¬ BonusExcluded World.base := by
   refine ⟨.reduction rfl (Or.inl rfl) (Or.inr trivial), ?_⟩
-  rintro (h | h | ⟨h, _⟩ | ⟨h, _⟩) <;> simp [World.base] at h
+  rintro (h | ⟨h | ⟨h, _⟩, _⟩ | ⟨h, _⟩) <;> simp [World.base] at h
 
 /-! 91누9824-1: 고친 뒤에도 인정사실만으로는 어느 쪽도 나오지 않는다. -/
 open VJK.PIT.Dividend.Cases.C91Nu9824.I1 in
 theorem u_91 : (∃ w, Findings w ∧ BonusExcluded w) ∧ (∃ w, Findings w ∧ ¬ BonusExcluded w) := by
   refine ⟨⟨{ model with revaluationNonLand := True }, by constructor <;> simp [model, World.base],
-    Or.inr (Or.inr (Or.inl ⟨by simp [model], Or.inr trivial⟩))⟩, model, consistent, ?_⟩
-  rintro (h | h | ⟨_, (h | h) | h⟩ | ⟨h, _⟩)
+    Or.inr (Or.inl ⟨Or.inr ⟨by simp [model], Or.inr trivial⟩, Or.inr (by simp [model, World.base])⟩)⟩,
+    model, consistent, ?_⟩
+  rintro (h | ⟨h | ⟨_, (h | h) | h⟩, _⟩ | ⟨h, _⟩)
   · simp [model, World.base] at h
   · simp [model, World.base] at h
   · obtain ⟨x, hx, _⟩ := h; simp [model, World.base] at hx
@@ -72,7 +73,7 @@ theorem u_91 : (∃ w, Findings w ∧ BonusExcluded w) ∧ (∃ w, Findings w �
 open VJK.PIT.Dividend.Cases.C2007Du10211.I1 in
 theorem a_2007 : ∃ w, Findings w ∧ ¬ BonusExcluded w := by
   refine ⟨{ World.base with bonusSource := some .landRevaluation, bonusBeforeLandClause := true }, ⟨rfl, rfl⟩, ?_⟩
-  rintro (h | h | ⟨h, _⟩ | ⟨_, _, h⟩)
+  rintro (h | ⟨h | ⟨h, _⟩, _⟩ | ⟨_, _, h⟩)
   · simp [World.base] at h
   · simp [World.base] at h
   · simp [World.base] at h

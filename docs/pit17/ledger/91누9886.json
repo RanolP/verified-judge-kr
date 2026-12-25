@@ -102,7 +102,7 @@
    ],
    "status": "proved",
    "goal": "BonusExcluded w",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩))",
+   "proof": "exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩)",
    "model": "bonusSource := some .revaluationUnspecified\ndate := some 19850330",
    "same_case_doctrine": [
     "actual_outlay"

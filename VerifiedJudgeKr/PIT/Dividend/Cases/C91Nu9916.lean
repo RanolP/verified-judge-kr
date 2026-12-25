@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.date = some 19880930
 
 theorem holding (w : World) (hf : Findings w) : BonusExcluded w := by
-  exact Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩))
+  exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩)
 
 #assert_no_extra_axioms holding
 

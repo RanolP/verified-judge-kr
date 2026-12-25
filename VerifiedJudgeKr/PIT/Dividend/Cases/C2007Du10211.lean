@@ -38,7 +38,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.bonusExcludedThen
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : BonusExcluded w := by
-  exact Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2, ha.a1⟩))
+  exact Or.inr (Or.inr ⟨hf.f1, hf.f2, ha.a1⟩)
 
 #assert_no_extra_axioms holding
 

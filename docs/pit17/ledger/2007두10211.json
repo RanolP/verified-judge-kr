@@ -159,7 +159,7 @@
    ],
    "status": "proved",
    "goal": "BonusExcluded w",
-   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2, ha.a1⟩))",
+   "proof": "exact Or.inr (Or.inr ⟨hf.f1, hf.f2, ha.a1⟩)",
    "model": "bonusSource := some .landRevaluation\nbonusBeforeLandClause := true\nbonusExcludedThen := True",
    "same_case_doctrine": [
     "land_clause"
