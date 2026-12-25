@@ -92,30 +92,35 @@
     {
      "name": "f1",
      "src": "s6",
-     "quote": "이 사건 토지",
-     "prop": "w.asset = some .realEstate"
+     "quote": "매도한다는 계약",
+     "prop": "w.form = some .sale"
     },
     {
      "name": "f2",
-     "src": "s6",
-     "quote": "매도한다는 계약",
-     "prop": "w.form = some .sale"
+     "src": "s9",
+     "quote": "1994. 11. 10. 제1차 계약을 합의해제",
+     "prop": "w.undo = .disputedRescission"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "새로운 매매계약을 체결한 것으로 보아야",
+     "prop": "¬ w.shamRescission",
+     "note": "원심은 합의해제를 매수인 지위 변경의 방편으로 봤고(s7) 대법원이 이를 배척했다. 2014두44076과 같은 구조."
+    }
+   ],
    "conclusion": {
     "src": "s11",
     "quote": "법리를 오해하여 판결 결과에 영향을 미친 위법"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 제1차 계약의 합의해제가 실제 해제인지 매수인 지위를 바꾸기 위한 방편인지, 그 계약이 허가 없이 무효인지였다(s7, s8, s10). undo = agreedRescission을 받으면 앞의 판단을 전제로 정한다.",
-   "model": "asset := some .realEstate\nform := some .sale",
-   "partial": {
-    "goal": "InScope w",
-    "proof": "simp [InScope, hf.f1]"
-   },
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "form := some .sale\nundo := .disputedRescission",
+   "same_case_doctrine": [],
+   "goal": "¬ Transfer w",
+   "proof": "intro h\nexact h.2.1 (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))",
+   "note": "약한 목표다. 다툰 점(합의해제가 매수인 지위를 바꾸기 위한 방편인가)이 평가 전제 a1(¬ shamRescission) 하나에 담겨 있고, 그 전제에서 결론까지는 `Undone` 규칙 한 걸음이다. 인정사실만으로는 닫히지 않는다(가장해제라면 양도가 선다)."
   }
  ]
 }
