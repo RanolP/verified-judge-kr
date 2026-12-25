@@ -39,8 +39,8 @@ structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "이 사건 토지와 일체화되어 토지로부터 분리복구가 불가능하고 만일 이를 토지로부터 분리하게 되면 그 경제적 가치가 소멸하여 거래상 독립한 권리의 객체로 볼 수 없게 될 것이 분명" -/
   a1 : w.integratedWithLand
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Taxable w := by
-  exact Or.inl ⟨Or.inl ⟨20070903, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3, ha.a1⟩))⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LandItem w := by
+  exact ⟨Or.inl ⟨20070903, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3, ha.a1⟩))⟩
 
 #assert_no_extra_axioms holding
 

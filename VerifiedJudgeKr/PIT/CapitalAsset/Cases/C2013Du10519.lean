@@ -37,7 +37,7 @@ structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "원고가 계속하여 제1 매매계약상 권리의무관계 내지 매수인의 지위를 그대로 유지하고 있었던" -/
   a1 : w.keptBuyerPosition
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LandCharge w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LandItem w := by
   exact ⟨Or.inr ⟨7006, hf.f1, by omega⟩, Or.inr (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))⟩
 
 #assert_no_extra_axioms holding

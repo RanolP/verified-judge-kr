@@ -159,14 +159,14 @@
     }
    ],
    "status": "proved",
-   "goal": "Defective w",
+   "goal": "Omitted w",
    "proof": "exact ⟨.separation, .separateSurtax hf.f1 hf.f2, hf.f3⟩",
    "model": "tax := some .corporate\nsurtaxTogether := true\nmissing := [.separation, .rate]",
    "doctrines_used": [
     "separate_surtax",
     "separate"
    ],
-   "note": "원심의 \"원고가 세율을 알고 있었다\"는 사정은 치유 사유가 아니라는 법리(s15)가 있어 규칙에 그 치유 경로가 없다. 법인세와 특별부가세가 별개의 과세처분인지가 다툼(원심은 부정)이었고, 이 판결이 s16에 일반 법리로 적었다. 세율 누락(f4)은 법인세에는 규칙의 요건이 아니어서 증명에 쓰지 않는다.",
+   "note": "원심의 \"원고가 세율을 알고 있었다\"는 사정은 치유 사유가 아니라는 법리(s15)가 있어 규칙에 그 치유 경로가 없다. 법인세와 특별부가세가 별개의 과세처분인지가 다툼(원심은 부정)이었고, 이 판결이 s16에 일반 법리로 적었다. 세율 누락(f4)은 법인세에는 규칙의 요건이 아니어서 증명에 쓰지 않는다. 치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단.",
    "same_case_doctrine": [
     "separate",
     "separate_surtax"

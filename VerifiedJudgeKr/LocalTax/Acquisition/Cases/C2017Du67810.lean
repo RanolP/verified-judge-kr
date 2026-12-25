@@ -32,8 +32,17 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2012. 12. 3. 이 사건 부동산 중" -/
   f2 : w.date = 20121203
 
-theorem holding (w : World) (hf : Findings w) : ¬ TrustorLiable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s22] 원문: "사회통념상 대금의 거의 전부가 지급되었다고 볼 만한 정도의 대금지급을 이행하였다고 보기 어려우므로" -/
+  a1 : ¬ w.almostAllPaid
+  /-- [s22] 원문: "사회통념상 대금의 거의 전부가 지급되었다고 볼 만한 정도의 대금지급을 이행하였다고 보기 어려우므로" -/
+  a2 : ¬ w.paidInFull
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ TrustorLiable w ∧ ¬ ByPayment w := by
+  refine ⟨?_, ?_⟩
+  · simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]
+  · simp [ByPayment, ha.a1, ha.a2]
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +52,8 @@ def model : World :=
     subject := .trustorChange
     date := 20121203 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

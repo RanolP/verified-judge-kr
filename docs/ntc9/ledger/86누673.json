@@ -228,13 +228,13 @@
     }
    ],
    "status": "proved",
-   "goal": "Defective w",
+   "goal": "Omitted w",
    "proof": "exact ⟨.perPerson, .heirs hf.f1 hf.f2, hf.f3⟩",
    "model": "tax := some .inheritance\ncoHeirs := true\nmissing := [.perPerson]",
    "doctrines_used": [
     "per_person_heirs"
    ],
-   "note": "대표 1인 송달 특칙(s20)은 송달에 관한 것이라 세액 특정을 면해 주지 않는다. 규칙에도 면제 경로가 없다.",
+   "note": "대표 1인 송달 특칙(s20)은 송달에 관한 것이라 세액 특정을 면해 주지 않는다. 규칙에도 면제 경로가 없다. 치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단.",
    "same_case_doctrine": [
     "per_person_heirs"
    ]

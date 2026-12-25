@@ -34,7 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "그 대금을 지급한 후" -/
   f4 : w.paidInFull
 
-theorem holding (w : World) (hf : Findings w) : Acquired w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s22] 원문: "원고가 이 사건 시설대여계약으로 국(철도청)의 지위를 승계하였다거나 원고에 대한 취득세 부과가 실질적으로 국에 대하여 취득세를 부과한 것과 같다고 볼 수는 없으므로" -/
+  a1 : ¬ w.stateAcquirer
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Acquired w ∧ ¬ w.stateAcquirer := by
+  refine ⟨?_, ha.a1⟩
   simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
@@ -47,8 +53,8 @@ def model : World :=
     buyerParty := True
     paidInFull := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
