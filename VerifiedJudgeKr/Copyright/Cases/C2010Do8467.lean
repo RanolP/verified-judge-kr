@@ -25,14 +25,14 @@ namespace I1
 **미증명** (rule_gap): 리습 파일의 창작성·실질적 유사성 판단이 필요하다. "유사도가 매우 높"다는 사정만으로 침해를 끌어내는 일반 법리가 판결문에 없다([s10]은 창작적 표현만 대비하라는 법리).
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
   /-- [s14] 원문: "그러한 리습 파일을 복제·배포함으로써" -/
-  a1 : w.copiedAndDistributed
+  f1 : w.copiedAndDistributed
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (ha : Assessments w) : Uses w := by
-  exact .copyDistribute ha.a1
+theorem partial_holding (w : World) (hf : Findings w) : Uses w := by
+  exact .copyDistribute hf.f1
 
 #assert_no_extra_axioms partial_holding
 
@@ -41,7 +41,7 @@ def model : World :=
   { World.base with
     copiedAndDistributed := True }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
@@ -59,17 +59,17 @@ namespace I2
 **미증명** (court_undetermined): 창작성 있는 부분을 가려 대비하라고 파기환송하였다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "엘콘플랜 프로그램의 심볼파일들 중 상당 부분은 그 전부터 시중에서 판매되던 다른 유사 프로그램의 심볼파일과 동일·유사" -/
-  f1 : w.partsInEarlierWorks
+  a1 : w.partsInEarlierWorks
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     partsInEarlierWorks := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

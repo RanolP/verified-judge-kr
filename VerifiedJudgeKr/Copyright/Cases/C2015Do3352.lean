@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.usedCircumventionDevice
   /-- [s23] 원문: "실제로 공연행위를 한 사람은 공소외 노래방 영업주들" -/
   f2 : w.karaokeRoomPlayed
-  /-- [s22] 원문: "음악저작권협회의 공연권" -/
+  /-- [s19] 원문: "음악저작권협회로부터 신곡의 판매 수량에 관계없이 정액제로 공연행위에 대하여 허락을 받은" -/
   f3 : w.managedByClaimant
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/

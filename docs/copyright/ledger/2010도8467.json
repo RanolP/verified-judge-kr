@@ -217,7 +217,14 @@
     "src": "s15",
     "quote": "프로그램저작권을 침해하였다고 판단한 것은 정당하므로"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "그러한 리습 파일을 복제·배포함으로써",
+     "prop": "w.copiedAndDistributed"
+    }
+   ],
    "model": "copiedAndDistributed := True",
    "status": "unproved",
    "unproved_kind": "rule_gap",
@@ -225,18 +232,10 @@
    "doctrines_used": [],
    "partial": {
     "goal": "Uses w",
-    "proof": "exact .copyDistribute ha.a1"
+    "proof": "exact .copyDistribute hf.f1"
    },
    "same_case_doctrine": [],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "quote": "그러한 리습 파일을 복제·배포함으로써",
-     "prop": "w.copiedAndDistributed",
-     "note": "다른 프로그램의 심볼파일과 견준 비교 판단([s19])."
-    }
-   ]
+   "assessments": []
   },
   {
    "id": "2010도8467-2",
@@ -248,20 +247,22 @@
     "src": "s21",
     "quote": "법리를 오해하여 판결에 영향을 미친 위법이 있다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s19",
-     "quote": "엘콘플랜 프로그램의 심볼파일들 중 상당 부분은 그 전부터 시중에서 판매되던 다른 유사 프로그램의 심볼파일과 동일·유사",
-     "prop": "w.partsInEarlierWorks"
-    }
-   ],
+   "findings": [],
    "model": "partsInEarlierWorks := True",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "창작성 있는 부분을 가려 대비하라고 파기환송하였다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s19",
+     "quote": "엘콘플랜 프로그램의 심볼파일들 중 상당 부분은 그 전부터 시중에서 판매되던 다른 유사 프로그램의 심볼파일과 동일·유사",
+     "prop": "w.partsInEarlierWorks",
+     "note": "다른 프로그램의 심볼파일과 견준 비교 판단([s19])."
+    }
+   ]
   },
   {
    "id": "2010도8467-3",
