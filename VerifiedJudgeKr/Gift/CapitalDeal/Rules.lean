@@ -78,6 +78,9 @@ inductive ShareOrigin
 /-- 상장 종류를 모를 때의 값. 속이 가려져 있어 참도 거짓도 증명되지 않는다. -/
 opaque unknownListing : Prop
 
+/-- 지배주주와 그 친족이 지배하는 영리법인인지 모를 때의 값. 속이 가려져 있어 참도 거짓도 증명되지 않는다. -/
+opaque unknownDominated : Prop
+
 /-- 한 쟁점의 세계. -/
 structure World where
   basis : Option Basis := none
@@ -173,6 +176,9 @@ structure World where
   majorHolderRelated : Prop := False
   /-- [평가] 과세하는 기간 전에 특수관계인의 특정법인에 대한 대여금 채권이 소멸시효 완성으로 소멸했다. -/
   claimExtinct : Prop := False
+  /-- [평가] 제45조의3 제1항의 지배주주와 그 친족이 지배하는 영리법인이다(법률 제12168호부터 구 법 제41조의
+  특정법인. 2014. 1. 1. 이후 증여분). 말하지 않으면 정해지지 않는다. -/
+  dominatedCorp : Prop := unknownDominated
 
 /-- 모든 필드가 기본값인 세계. -/
 def World.base : World := {}
@@ -225,14 +231,16 @@ def LossCorp (w : World) : Prop :=
 
 /-- 결손법인으로서의 과세: 이월결손금이 없는 법인은 증여일까지의 결손이 있어야 한다. -/
 def LossCorpOk (w : World) : Prop :=
-  w.basis = some .specificCorp → w.carriedLoss = some false → w.lossUntilGift ≠ some false
+  w.basis = some .specificCorp → w.carriedLoss = some false → w.lossUntilGift = some false →
+    w.dominatedCorp ∧ ¬ ∃ d, w.giftDate = some d ∧ d < 20140101
 
 /-- 특정법인(결손법인) 요건. -/
 -- 2002년까지는 여러 해 계속된 결손금(`continuousLoss`)을 요구했고, 2003. 1. 1. 이후 증여분은 `LossCorp`로 본다.
 -- 구 법 제41조는 법률 제13557호로 삭제되었다(2016. 1. 1. 시행, 부칙 제10조: 시행 전 거래만 종전 규정).
 def SpecificLossCorp (w : World) : Prop :=
   w.basis = some .specificCorp ∧
-    ∃ d, w.giftDate = some d ∧ d < 20160101 ∧ (if 20030101 ≤ d then LossCorp w else w.continuousLoss = some true)
+    ∃ d, w.giftDate = some d ∧ d < 20160101 ∧
+      (if 20030101 ≤ d then LossCorp w ∨ (20140101 ≤ d ∧ w.dominatedCorp) else w.continuousLoss = some true)
 
 /-- 구 법 제38조·영 제28조 제3항 제2호(영 제16660호, 2000. 1. 1. 이후 합병등기분. 그 전은 1억원): 대주주 합병차익이
 기준 이상(2000년부터 3억원). 요건은 주가가 과대평가된 합병당사법인별로 판단한다. [법리: per_company] -/
