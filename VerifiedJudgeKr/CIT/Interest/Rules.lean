@@ -148,9 +148,9 @@ structure World where
   titleValid : Prop
   /-- [평가] 그 자산에 대응하는 업종(임업·휴양시설업 등)이 법인의 주업이다. -/
   mainLine : Prop
-  /-- [평가] 골프장용 부동산의 연간 수입금액이 부동산가액의 7% 이상이다. -/
+  /-- [평가] 골프장용 부동산의 연간 수입금액이 부동산가액의 7%(일반·간이골프장은 4%) 이상이다. -/
   revenueMet : Prop
-  /-- [평가] 사업의 인가 등에 관한 법령에 따라 의무적으로 보유해야 하는 면적(의 1.1배) 안의 부동산이다. -/
+  /-- [평가] 사업의 인가 등에 관한 법령에 따라 의무적으로 보유해야 하는 면적(의 1.1배, 1995. 3. 30.부터 1.5배) 안의 부동산이다. -/
   mandatoryHolding : Prop
   /-- 요건을 옮기지 않은 열거 호(`Ground.otherListed`)의 요건을 갖춘다. 그 호의 결론 자체이므로 전제로 받지 않는다. 호마다
   요건이 달라(예: 구 규칙 제18조 제21항 제8호 임대전용은 직접 사용이 연면적의 10% 미만) 참·거짓 어느 쪽으로도 정하지 않는다. -/
@@ -211,7 +211,8 @@ def GraceOver (w : World) : Prop :=
 def MainDealer (w : World) : Prop :=
   ∃ t, w.totalRevenue3y = some t ∧ t < 2 * (w.landSales3y.getD 0 + w.buildingSales3y.getD 0)
 
-/-- 매매용 부동산의 제외(구 규칙 제18조 제3항 제12호 단서 가목): 주업 법인이 취득 후 2년이 지나지 않은 것. -/
+/-- 매매용 부동산의 제외(구 규칙 제18조 제3항 제12호 단서 가목): 주업 법인이 취득 후 2년이 지나지 않은 것.
+1995. 3. 30. 뒤에 목별로 다른 기간(3년, 1997. 12. 31.부터 일부 5년)은 담지 않았다. -/
 def TradingWithinTwoYears (w : World) : Prop :=
   MainDealer w ∧ ∃ a y, AcquiredOn w a ∧ w.fiscalYear = some y ∧ y * 10000 + 1231 ≤ addMonths a 24
 
@@ -260,11 +261,13 @@ def JustifiedExcuse (w : World) : Prop :=
 def MandatoryArea (w : World) : Prop := w.noMinimumAreaRule = false ∧ w.mandatoryHolding
 
 /-- 건축물이 멸실·철거된 토지의 제외(규칙 제26조 제5항 제16호): 철거한 날부터 5년이 지나지 않은 부분이 문제된 사업연도에 있다.
-2008. 3. 31. 조문(5년)만 확인했으므로 2008 사업연도부터 담는다. 그 전의 조문(1999년에는 3년)은 담지 않았다.
+5년은 2000. 12. 30.(재정경제부령 제173호)부터다. 같은 령 부칙 ③에 따라 그 사업연도 개시일에 종전 기간이 이미 지난
+부동산에는 종전 규정을 쓰는데, 종전 3년과 5년을 가르는 토지 종류는 담지 않았다. 2000 사업연도 전의 조문(1999년 3년·일부 5년,
+1998년까지 구 규칙 제18조 제4항의 1~3년)은 담지 않았으므로, 그 전 사업연도의 철거 제외는 이 술어로 배척할 수도 없다.
 [법리] '철거'는 건물을 쓰다가 예상하지 못한 사정으로 철거한 경우이고, 처음부터 철거를 예정한 취득은 아니다(2013두12324). -/
 def DemolitionExempt (w : World) : Prop :=
   w.ground = .unused ∧ ¬ w.demolitionForeseen ∧
-  ∃ d y, w.demolishedOn = some d ∧ w.fiscalYear = some y ∧ 2008 ≤ y ∧ y * 10000 + 101 ≤ d + 50000
+  ∃ d y, w.demolishedOn = some d ∧ w.fiscalYear = some y ∧ 2000 ≤ y ∧ y * 10000 + 101 ≤ d + 50000
 
 /-- 손금불산입 대상 부동산.
 [법리] 보험사업자가 보험업법령의 한도 안에서 보유한 부동산은 업무에 직접 사용하는 것이다(99두11738). 제1호(미사용)에만 미친다.
