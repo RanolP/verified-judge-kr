@@ -122,7 +122,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원이 판단한 것은 신탁을 원인으로 소유권이전등기를 받은 수탁자가 법 제3조 제2항의 양수인으로서 임대인의 지위를 승계하는지다. 양수인의 임대인 지위 승계와 수탁자가 양수인에 해당하는지는 규칙에 없다(Rival.transferee는 매매·증여·교환 등으로 소유권을 취득한 사람을 말하고, 수탁자가 여기에 드는지가 바로 이 판결의 판단이어서 사실로 옮기지 않았다). 또 인도일, 전입신고일, 신탁 소유권이전등기일이 판결문에 없어 Opposable w의 EffectiveBefore도 끌어낼 수 없다. 적용 범위와 대항요건 구비만 부분 증명했다.",
+   "unproved_reason": "법원이 판단한 것은 신탁을 원인으로 소유권이전등기를 받은 수탁자가 법 제3조 제2항의 양수인으로서 임대인의 지위를 승계하는지다. 양수인의 임대인 지위 승계와 수탁자가 양수인에 해당하는지는 규칙에 없다(Rival.transferee는 매매·증여·교환 등으로 소유권을 취득한 사람을 말하고, 수탁자가 여기에 드는지가 바로 이 판결의 판단이어서 사실로 옮기지 않았다). 또 인도일, 전입신고일, 신탁 소유권이전등기일이 판결문에 없어 OppRequisites w의 EffectiveBefore도 끌어낼 수 없다. 적용 범위와 대항요건 구비만 부분 증명했다.",
    "partial": {
     "goal": "LeaseCovered w ∧ Perfected w",
     "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨y, hy⟩ := hf.f4\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, max x y, x, y, hx, hy, Nat.le_max_left x y, Nat.le_max_right x y⟩"

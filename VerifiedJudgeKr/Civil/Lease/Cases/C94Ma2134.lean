@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : ∃ x : Nat, w.delivered = some x
 
 theorem holding (w : World) (hf : Findings w) : ¬ Opposable w := by
-  intro ⟨_, r, _, ⟨d, _, x, y, _, hy, _⟩, _⟩
+  intro ⟨⟨_, r, _, ⟨d, _, x, y, _, hy, _⟩, _⟩, _⟩
   rw [hf.f1] at hy
   cases hy
 

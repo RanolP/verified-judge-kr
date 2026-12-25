@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 주택을 보증금 8,000만 원" -/
   f7 : w.deposit = some 80000000
 
-theorem holding (w : World) (hf : Findings w) : Priority w := by
+theorem holding (w : World) (hf : Findings w) : PriRequisites w := by
   exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨hf.f6, ⟨20080910, 20080910, 20080910, hf.f3, hf.f4, Nat.le_refl _, Nat.le_refl _⟩, 20080910, hf.f5⟩⟩
 
 #assert_no_extra_axioms holding

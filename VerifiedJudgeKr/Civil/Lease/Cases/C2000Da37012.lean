@@ -51,7 +51,7 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "주민등록이 주택임차인의 의사에 의하지 않고 제3자에 의하여 임의로 이전되었고, 또 기록에 의하면 그와 같이 주민등록이 잘못 이전된 데 대하여 주택임차인에게 책임을 물을 만한 사유도 없다고 인정되므로" -/
   a2 : w.againstWill
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ MovedAgainstWill w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppRequisites w ∧ MovedAgainstWill w := by
   exact ⟨⟨⟨hf.f1, ha.a1⟩, 19950624, by simp [refDate, hf.f4, hf.f5],
     effective_intro w 19950624 19920930 19921123 hf.f2 hf.f3 (by decide) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f4⟩, ⟨19950718, hf.f9⟩, ha.a2⟩
 

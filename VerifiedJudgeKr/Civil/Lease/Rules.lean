@@ -14,16 +14,17 @@ import VerifiedJudgeKr.Basic
 3. **규칙**(이 파일의 `def`): 조문을 옮긴 명제. 판례 법리에서 온 것은 `[법리]`로 표시하고 출처 판결을
    `docs/lease3/rules.json`의 `doctrines`에 적는다.
 
-결론 술어는 권리마다 둘씩이다.
+결론 술어는 권리마다 셋씩이다.
 
-* 본문 요건: `Opposable`(제3조 제1항), `Priority`(제3조의2 제2항), `SmallPriority`(제8조 제1항).
-  조문 문언의 요건만 담는다.
+* 요건 충족: `OppRequisites`(제3조 제1항), `PriRequisites`(제3조의2 제2항), `SmallRequisites`(제8조 제1항).
+  조문 문언의 요건만 담는다. 막는 사유가 있어도 참일 수 있다.
+* 주장할 수 있음: `Opposable`, `Priority`, `SmallPriority`. 요건 충족에 더해 막는 사유가 없어야 한다.
 * 권리를 막는 사유: `OppDefeated`, `PriDefeated`, `SmallDefeated`. 법률의 단서와 판례 법리(통정허위표시,
-  공시방법으로서 효력이 없는 주민등록, 대항요건의 상실 등)를 담는다. 이런 사유가 "없다"는 것은 판결문에 문장이
-  없는 한 전제할 수 없으므로 본문 요건에 넣지 않는다.
+  공시방법으로서 효력이 없는 주민등록, 대항요건의 상실, 금반언 등)를 담는다.
 
-법원이 권리를 인정한 쟁점은 본문 요건을, 본문 요건이 빠져 부정한 쟁점은 그 부정을, 막는 사유로 부정한 쟁점은
-`…Defeated`를 증명한다. 사람 검토 전이다.
+이런 사유가 "없다"는 것은 판결문에 문장이 없는 한 전제할 수 없다. 그래서 법원이 권리를 인정했지만 막는 사유가
+없었다고 말하지 않은 쟁점은 요건 충족을 목표로 삼는다(법원의 결론보다 약한 목표, `rules.json`의 `weak_goals`).
+요건이 빠져 부정한 쟁점은 `¬ Opposable` 등을, 막는 사유로 부정한 쟁점은 `…Defeated`를 증명한다. 사람 검토 전이다.
 
 날짜를 묶는 변수는 `Nat`으로 적었다(`Date`는 `Nat`의 줄임이지만 `omega`가 `Date` 그대로는 읽지 못한다).
 날짜 비교는 `by decide`·`by omega`나 아래 보조 정리로 증명한다.
@@ -274,37 +275,6 @@ def NotPreActProvisional (w : World) : Prop :=
 theorem notPreAct_of_auctionBuyer (w : World) (h : w.rival = .auctionBuyer) : NotPreActProvisional w := by
   intro hk; rw [h] at hk; rcases hk with hk | hk <;> cases hk
 
-/-- 제3조 제1항의 본문 요건: 임차인이 그 상대방에게 임대차의 효력을 주장할 수 있다.
-법률 제3379호 부칙 제2항 단서: 법 시행(1981. 3. 5.) 전에 물권을 취득한 제3자에게는 효력이 없다. -/
-def Opposable (w : World) : Prop :=
-  LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r ∧
-    (w.rival = .creditor ∨ w.rival = .unsecured ∨ 19810305 ≤ r) ∧ NotPreActProvisional w
-
-/-! ## 다툰 점을 드러내는 명제
-
-`Perfected`·`Opposable`·`Priority`는 날짜 요건만 본다. 법원이 아래 점을 다툼 속에서 판단한 쟁점은
-목표에 그 명제를 함께 적는다. 다투지 않은 쟁점에는 요구하지 않는다. -/
-
-/-- [법리] 주민등록이 임대차의 공시방법으로 유효하다(2000다1549, 99다59306). -/
-def RegNotice (w : World) : Prop := ∃ y : Nat, w.registered = some y ∧ w.regPublic y
-
-/-- [법리] 상대방의 기준일 전에 주민등록에 공시 효력이 있었다. -/
-def Noticed (w : World) : Prop := ∃ r : Nat, refDate w = some r ∧ ∃ d : Nat, d < r ∧ w.regPublic d
-
-/-- [법리] 주민등록이 옮겨졌어도 임차인의 의사와 책임 없이 옮겨진 것이면 대항력이 유지된다(2000다37012). -/
-def MovedAgainstWill (w : World) : Prop := (∃ m : Nat, w.movedDate = some m) ∧ w.againstWill
-
-/-- [조문·법리] 외국인등록·체류지 변경신고(출입국관리법 제88조의2 제2항)와 국내거소신고·거소이전신고는,
-동거 가족이 한 것을 포함해, 제3조 제1항의 주민등록과 같은 효력이 있다(2014다218030, 2015다14136).
-* 제88조의2 제2항은 법률 제6745호(2002. 12. 5. 공포, 2003. 3. 6. 시행)가 신설했다. 부칙에는 시행일만 있다.
-  그래서 신고일이 2003. 3. 6. 이후인 경우만 말한다. 그 전에 한 신고가 시행일부터 효력을 갖는지는 정하지 않았다.
-* 외국국적동포의 국내거소신고는 재외동포법 제10조 제4항(법률 제6015호, 1999. 12. 3. 시행)이 외국인등록으로
-  보아 제88조의2 제2항에 닿는다.
-* 재외국민의 국내거소신고에는 이를 정한 조문이 없다(재외동포법 제9조는 증명서를 갈음할 뿐이고 제10조 제4항은
-  외국국적동포만 말한다). 같은 효력은 법원의 유추적용이다(2015다254507). -/
-def AltPerfected (w : World) : Prop :=
-  ∃ x y : Nat, w.delivered = some x ∧ w.altReport = some y ∧ 20030306 ≤ y
-
 /-! ## 권리를 막는 사유 (법리) -/
 
 /-- [법리] 통정허위표시인 임대차계약은 무효이고 이 법의 보호를 받지 못한다(2000다24184. 민법 제108조). -/
@@ -332,6 +302,44 @@ def DemandEstoppel (w : World) : Prop := w.rival = .auctionBuyer ∧ w.buyerReli
 def OppDefeated (w : World) : Prop :=
   Sham w ∨ NoTitle w ∨ (∃ r : Nat, refDate w = some r ∧ NoNoticeBefore w r) ∨ OppLost w ∨ DemandEstoppel w
 
+/-! ## 대항력의 요건과 주장 -/
+
+/-- 제3조 제1항의 요건 충족: 그 상대방의 기준일 전에 대항요건을 갖췄다. 막는 사유는 보지 않는다.
+법률 제3379호 부칙 제2항 단서: 법 시행(1981. 3. 5.) 전에 물권을 취득한 제3자에게는 효력이 없다. -/
+def OppRequisites (w : World) : Prop :=
+  LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r ∧
+    (w.rival = .creditor ∨ w.rival = .unsecured ∨ 19810305 ≤ r) ∧ NotPreActProvisional w
+
+/-- 임차인이 그 상대방에게 임대차의 효력을 주장할 수 있다: 요건을 갖췄고 대항력을 막는 사유가 없다.
+[법리] 신의칙·금반언 위반은 당사자의 주장이 없어도 법원이 직권으로 판단할 수 있다(88다카17181, 2023다214993).
+그래서 상대방이 주장했는지를 조건으로 두지 않는다. 막는 사유는 `OppDefeated`가 담은 것까지다. -/
+def Opposable (w : World) : Prop := OppRequisites w ∧ ¬ OppDefeated w
+
+/-! ## 다툰 점을 드러내는 명제
+
+`Perfected`·`OppRequisites`·`PriRequisites`는 날짜 요건만 본다. 법원이 아래 점을 다툼 속에서 판단한 쟁점은
+목표에 그 명제를 함께 적는다. 다투지 않은 쟁점에는 요구하지 않는다. -/
+
+/-- [법리] 주민등록이 임대차의 공시방법으로 유효하다(2000다1549, 99다59306). -/
+def RegNotice (w : World) : Prop := ∃ y : Nat, w.registered = some y ∧ w.regPublic y
+
+/-- [법리] 상대방의 기준일 전에 주민등록에 공시 효력이 있었다. -/
+def Noticed (w : World) : Prop := ∃ r : Nat, refDate w = some r ∧ ∃ d : Nat, d < r ∧ w.regPublic d
+
+/-- [법리] 주민등록이 옮겨졌어도 임차인의 의사와 책임 없이 옮겨진 것이면 대항력이 유지된다(2000다37012). -/
+def MovedAgainstWill (w : World) : Prop := (∃ m : Nat, w.movedDate = some m) ∧ w.againstWill
+
+/-- [조문·법리] 외국인등록·체류지 변경신고(출입국관리법 제88조의2 제2항)와 국내거소신고·거소이전신고는,
+동거 가족이 한 것을 포함해, 제3조 제1항의 주민등록과 같은 효력이 있다(2014다218030, 2015다14136).
+* 제88조의2 제2항은 법률 제6745호(2002. 12. 5. 공포, 2003. 3. 6. 시행)가 신설했다. 부칙에는 시행일만 있다.
+  그래서 신고일이 2003. 3. 6. 이후인 경우만 말한다. 그 전에 한 신고가 시행일부터 효력을 갖는지는 정하지 않았다.
+* 외국국적동포의 국내거소신고는 재외동포법 제10조 제4항(법률 제6015호, 1999. 12. 3. 시행)이 외국인등록으로
+  보아 제88조의2 제2항에 닿는다.
+* 재외국민의 국내거소신고에는 이를 정한 조문이 없다(재외동포법 제9조는 증명서를 갈음할 뿐이고 제10조 제4항은
+  외국국적동포만 말한다). 같은 효력은 법원의 유추적용이다(2015다254507). -/
+def AltPerfected (w : World) : Prop :=
+  ∃ x y : Nat, w.delivered = some x ∧ w.altReport = some y ∧ 20030306 ≤ y
+
 /-! ## 확정일자 우선변제권: 법 제3조의2 제2항 (법률 제4188호 1989. 12. 30. 신설 당시 제1항, 제5641호부터 제2항) -/
 
 /-- 임차인의 우선변제권이 `r`일에 취득된 권리보다 앞선다: `r` 전날까지 대항요건을 갖추고 `r` 전에 확정일자를 받았다.
@@ -339,15 +347,6 @@ def OppDefeated (w : World) : Prop :=
 생긴다(97다22393, 98다26002). 확정일자와 상대방 권리의 등기가 같은 날이면 앞선다고 보지 않는다. -/
 def PriorityBefore (w : World) (r : Nat) : Prop :=
   EffectiveBefore w r ∧ ∃ f : Nat, w.fixedDate = some f ∧ f < r
-
-/-- 제3조의2 제2항의 본문 요건: 대항요건과 확정일자를 갖춘 임차인이 환가대금에서 그 상대방(후순위권리자
-그 밖의 채권자)보다 우선하여 보증금을 변제받을 권리가 있다.
-법률 제4188호 부칙 제3항: 1989. 12. 30. 전에 담보물권을 취득한 자에게는 종전 규정(우선변제권 없음)에 의한다. -/
-def Priority (w : World) : Prop :=
-  LeaseCovered w ∧
-  ((w.rival = .unsecured ∧ Perfected w ∧ ∃ f : Nat, w.fixedDate = some f) ∨
-   ((w.rival = .secured ∨ w.rival = .creditor) ∧
-     ∃ r : Nat, w.rivalDate = some r ∧ PriorityBefore w r ∧ (w.rival = .secured → 19891230 ≤ r)))
 
 /-- [법리] 인도와 주민등록은 우선변제권 취득 때뿐 아니라 배당요구의 종기(구법: 경락기일)까지 계속 있어야 한다
 (2007다17475, 2000다61466). 그 종기가 되기 전에 임차인이 스스로 주민등록을 옮기거나 점유를 그만두었다.
@@ -368,6 +367,18 @@ def TermBar (w : World) : Prop :=
 /-- 확정일자 우선변제권을 막는 사유가 있다. -/
 def PriDefeated (w : World) : Prop :=
   Sham w ∨ NoTitle w ∨ (∃ r : Nat, w.rivalDate = some r ∧ NoNoticeBefore w r) ∨ PriLost w ∨ TermBar w
+
+/-- 제3조의2 제2항의 요건 충족: 대항요건과 확정일자를 그 상대방(후순위권리자 그 밖의 채권자)보다 앞서 갖췄다.
+막는 사유는 보지 않는다.
+법률 제4188호 부칙 제3항: 1989. 12. 30. 전에 담보물권을 취득한 자에게는 종전 규정(우선변제권 없음)에 의한다. -/
+def PriRequisites (w : World) : Prop :=
+  LeaseCovered w ∧
+  ((w.rival = .unsecured ∧ Perfected w ∧ ∃ f : Nat, w.fixedDate = some f) ∨
+   ((w.rival = .secured ∨ w.rival = .creditor) ∧
+     ∃ r : Nat, w.rivalDate = some r ∧ PriorityBefore w r ∧ (w.rival = .secured → 19891230 ≤ r)))
+
+/-- 임차인이 환가대금에서 그 상대방보다 우선하여 보증금을 변제받을 수 있다: 요건을 갖췄고 막는 사유가 없다. -/
+def Priority (w : World) : Prop := PriRequisites w ∧ ¬ PriDefeated w
 
 /-! ## 소액임차인: 법 제8조, 시행령 제11조 (구 제4조, 구 제3조 제1항)
 
@@ -536,11 +547,6 @@ def SmallTiming (w : World) : Prop :=
   AuctionTimely w ∨
   (w.rival = .secured ∧ (∃ r : Nat, w.rivalDate = some r ∧ r < 19891230) ∧ w.oldLawUntimed)
 
-/-- 제8조 제1항의 본문 요건: 임차인이 보증금 중 일정액을 그 상대방(조문은 "다른 담보물권자")보다 우선하여
-변제받을 권리가 있다. 상대방이 담보물권자가 아닌 경우는 `SmallTenant`가 법원의 판단에 맡긴다. -/
-def SmallPriority (w : World) : Prop :=
-  LeaseCovered w ∧ SmallTenant w ∧ SmallTiming w
-
 /-- [법리] 주된 목적이 주택의 사용·수익이 아니라 소액임차인으로 보호받아 부당한 이득을 얻는 데 있는 임대차의
 임차인은 소액임차인으로 보호하지 않는다(2001다14733, 2007다23203, 2013다62223). -/
 def Abuse (w : World) : Prop := w.leased = true ∧ w.abusive
@@ -548,6 +554,13 @@ def Abuse (w : World) : Prop := w.leased = true ∧ w.abusive
 /-- 소액임차인의 우선변제권을 막는 사유가 있다. -/
 def SmallDefeated (w : World) : Prop :=
   Sham w ∨ NoTitle w ∨ Abuse w ∨ (∃ a : Nat, w.auctionReg = some a ∧ NoNoticeBefore w a) ∨ PriLost w ∨ TermBar w
+
+/-- 제8조 제1항의 요건 충족: 소액임차인이고 시기 요건을 갖췄다. 상대방은 조문상 "다른 담보물권자"다. 막는 사유는 보지 않는다. 상대방이 담보물권자가 아닌 경우는 `SmallTenant`가 법원의 판단에 맡긴다. -/
+def SmallRequisites (w : World) : Prop :=
+  LeaseCovered w ∧ SmallTenant w ∧ SmallTiming w
+
+/-- 임차인이 보증금 중 일정액을 그 상대방보다 우선하여 변제받을 수 있다: 요건을 갖췄고 막는 사유가 없다. -/
+def SmallPriority (w : World) : Prop := SmallRequisites w ∧ ¬ SmallDefeated w
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -592,24 +605,24 @@ theorem effective_intro (w : World) (r x y : Nat) (hx : w.delivered = some x) (h
 /-- 기준일 전에 효력이 생기지 않았으면 대항할 수 없다. -/
 theorem not_opposable_of_not_effective (w : World) (r : Nat) (hr : refDate w = some r)
     (h : ¬ EffectiveBefore w r) : ¬ Opposable w := by
-  intro ⟨_, r', hr', he⟩
+  intro ⟨⟨_, r', hr', he⟩, _⟩
   rw [hr] at hr'
   cases hr'
   exact h he.1
 
 /-- 이 법이 적용되는 임대차가 아니면 대항할 수 없다. -/
 theorem not_opposable_of_not_covered (w : World) (h : ¬ LeaseCovered w) : ¬ Opposable w :=
-  fun o => h o.1
+  fun o => h o.1.1
 
 /-- 확정일자가 없으면 우선변제권이 없다. -/
 theorem not_priority_of_no_fixed_date (w : World) (h : w.fixedDate = none) : ¬ Priority w := by
-  intro ⟨_, hp⟩
+  intro ⟨⟨_, hp⟩, _⟩
   rcases hp with ⟨_, _, f, hf⟩ | ⟨_, r, _, ⟨_, f, hf, _⟩, _⟩ <;> (rw [h] at hf; cases hf)
 
 /-- 상대방(담보물권자·그 밖의 권리자)의 권리 취득일 전에 효력이 생기지 않았으면 그보다 우선하지 못한다. -/
 theorem not_priority_of_not_effective (w : World) (r : Nat) (hk : w.rival = .secured ∨ w.rival = .creditor)
     (hr : w.rivalDate = some r) (h : ¬ EffectiveBefore w r) : ¬ Priority w := by
-  intro ⟨_, hp⟩
+  intro ⟨⟨_, hp⟩, _⟩
   rcases hp with ⟨hu, _⟩ | ⟨_, r', hr', ⟨he, _⟩, _⟩
   · rcases hk with hk | hk <;> (rw [hk] at hu; cases hu)
   · rw [hr] at hr'
@@ -619,7 +632,7 @@ theorem not_priority_of_not_effective (w : World) (r : Nat) (hk : w.rival = .sec
 /-- 확정일자가 상대방의 권리 취득일 이후면 그보다 우선하지 못한다. -/
 theorem not_priority_of_fixed_late (w : World) (r f : Nat) (hk : w.rival = .secured ∨ w.rival = .creditor)
     (hr : w.rivalDate = some r) (hf : w.fixedDate = some f) (h : r ≤ f) : ¬ Priority w := by
-  intro ⟨_, hp⟩
+  intro ⟨⟨_, hp⟩, _⟩
   rcases hp with ⟨hu, _⟩ | ⟨_, r', hr', ⟨_, f', hf', hlt⟩, _⟩
   · rcases hk with hk | hk <;> (rw [hk] at hu; cases hu)
   · rw [hr] at hr'
@@ -718,13 +731,13 @@ theorem not_smallTenant_of_pre1984 (w : World) (r : Nat) (hk : w.rival = .secure
 
 /-- 소액임차인의 범위에 들지 않으면 제8조의 우선변제권이 없다. -/
 theorem not_smallPriority_of_not_small (w : World) (h : ¬ SmallTenant w) : ¬ SmallPriority w :=
-  fun s => h s.2.1
+  fun s => h s.1.2.1
 
 /-- 1989. 12. 30. 이후에 담보물권을 취득한 자에 대한 관계에서, 경매신청의 등기 전에 대항요건을 갖추지 못했으면
 제8조의 우선변제권이 없다. -/
 theorem not_smallPriority_of_not_timely (w : World) (r : Nat) (hr : w.rivalDate = some r) (h89 : 19891230 ≤ r)
     (h : ¬ AuctionTimely w) : ¬ SmallPriority w := by
-  intro ⟨_, _, ht⟩
+  intro ⟨⟨_, _, ht⟩, _⟩
   rcases ht with ht | ⟨_, ⟨r', hr', hlt⟩, _⟩
   · exact h ht
   · rw [hr] at hr'
@@ -734,9 +747,19 @@ theorem not_smallPriority_of_not_timely (w : World) (r : Nat) (hr : w.rivalDate 
 /-- 상대방이 담보물권자가 아니면 후문의 요건(경매신청 등기 전 대항요건)은 시기를 가리지 않고 필요하다. -/
 theorem not_smallPriority_of_not_timely_nonsecured (w : World) (hk : w.rival ≠ .secured)
     (h : ¬ AuctionTimely w) : ¬ SmallPriority w := by
-  intro ⟨_, _, ht⟩
+  intro ⟨⟨_, _, ht⟩, _⟩
   rcases ht with ht | ⟨hs, _, _⟩
   · exact h ht
   · exact hk hs
+
+/-- 대항력을 막는 사유가 있으면 주장할 수 없다. -/
+theorem not_opposable_of_defeated (w : World) (h : OppDefeated w) : ¬ Opposable w :=
+  fun o => o.2 h
+
+theorem not_priority_of_defeated (w : World) (h : PriDefeated w) : ¬ Priority w :=
+  fun o => o.2 h
+
+theorem not_smallPriority_of_defeated (w : World) (h : SmallDefeated w) : ¬ SmallPriority w :=
+  fun o => o.2 h
 
 end VJK.Civil.Lease

@@ -51,7 +51,7 @@ structure Assessments (w : World) : Prop where
   /-- [s34] 원문: "원고는 분양계약에 기초하여 적법한 임대권한을 가진 소외 1로부터" -/
   a1 : w.lessorAuthorized
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Opposable w ∧ w.lessorAuthorized := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppRequisites w ∧ w.lessorAuthorized := by
   obtain ⟨x, hx, hxb⟩ := hf.f5
   exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20190405, by simp [refDate, hf.f8, hf.f9], effective_intro w 20190405 x 20180302 hx hf.f6 (by omega) (by decide), Or.inr (Or.inr (by decide)), fun _ p hp => Nat.le_trans (by decide) (hf.f10 p hp)⟩, ha.a1⟩
 

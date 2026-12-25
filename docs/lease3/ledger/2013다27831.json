@@ -141,12 +141,12 @@
      "prop": "w.deposit = some 80000000"
     }
    ],
-   "goal": "Priority w",
+   "goal": "PriRequisites w",
    "doctrines_used": [],
    "status": "proved",
    "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨hf.f6, ⟨20080910, 20080910, 20080910, hf.f3, hf.f4, Nat.le_refl _, Nat.le_refl _⟩, 20080910, hf.f5⟩⟩",
    "model": "delivered := some 20080910\nregistered := some 20080910\nfixedDate := some 20080910\nrival := .unsecured\ndeposit := some 80000000",
-   "note": "대법원이 실제로 다룬 것은 스스로 강제경매를 신청한 임차인에게 별도의 배당요구가 필요한지다. 배당요구는 이 영역의 규칙에 없으므로, 여기서 증명한 것은 제3조의2 제2항의 본문 요건(대항요건 + 확정일자, 상대방은 일반채권자)뿐이다. 파기환송 판결이지만 대법원이 우선 배당했어야 한다고 판단했으므로 결론을 lawful로 두었다.",
+   "note": "대법원이 실제로 다룬 것은 스스로 강제경매를 신청한 임차인에게 별도의 배당요구가 필요한지다. 배당요구는 이 영역의 규칙에 없으므로, 여기서 증명한 것은 제3조의2 제2항의 본문 요건(대항요건 + 확정일자, 상대방은 일반채권자)뿐이다. 파기환송 판결이지만 대법원이 우선 배당했어야 한다고 판단했으므로 결론을 lawful로 두었다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(PriRequisites)이다. Priority는 막는 사유가 없을 것까지 요구하는데, 통정허위표시 등 우선변제권을 막는 사유가 없다는 것을 말하는 구절이 없다.",
    "same_case_doctrine": []
   }
  ]

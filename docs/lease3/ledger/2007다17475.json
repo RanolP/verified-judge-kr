@@ -118,7 +118,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "SmallPriority는 SmallTenant(보증금이 담보물권 취득일의 시행령 상한 이하)를 요구하는데, 판결문에 보증금 액수, 주택 소재지, 상대방(피고 은행)의 담보물권 종류와 취득일을 말하는 구절이 없다. 임대차계약 체결과 목적물이 주택인지('이 사건 부동산'으로만 적힘)도 구절이 없어 LeaseCovered도 증명되지 않는다. 경매신청 등기 전에 대항요건을 갖췄다는 요건(AuctionTimely)과 대항요건 구비(Perfected)만 부분 증명했다.",
+   "unproved_reason": "SmallRequisites는 SmallTenant(보증금이 담보물권 취득일의 시행령 상한 이하)를 요구하는데, 판결문에 보증금 액수, 주택 소재지, 상대방(피고 은행)의 담보물권 종류와 취득일을 말하는 구절이 없다. 임대차계약 체결과 목적물이 주택인지('이 사건 부동산'으로만 적힘)도 구절이 없어 LeaseCovered도 증명되지 않는다. 경매신청 등기 전에 대항요건을 갖췄다는 요건(AuctionTimely)과 대항요건 구비(Perfected)만 부분 증명했다.",
    "partial": {
     "goal": "AuctionTimely w ∧ Perfected w ∧ ¬ PriLost w",
     "proof": "obtain ⟨a, x, y, ha, hx, hy, hxa, hya⟩ := hf.f1\nrefine ⟨⟨a, max x y, ha, by omega, x, y, hx, hy, by omega, by omega⟩, ⟨max x y, x, y, hx, hy, by omega, by omega⟩, ?_⟩\nintro ⟨l, c, hl, hc, hlt⟩\nhave h1 := hf.f3 l hl\nrw [hf.f2] at hc\ncases hc\nomega"

@@ -174,7 +174,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "Opposable w에는 인도일·주민등록일과 양수인의 소유권 취득일(EffectiveBefore)이 필요한데, 판결문에는 원심이 '소외 1은 이 사건 아파트에 관하여 대항력 있는 임차인'이라고 본 결론만 있고 인도, 주민등록, 소외 2의 소유권 취득일을 말하는 구절이 없다. '대항력 있는 임차인'은 결론 자체여서 판단 전제로 받지 않았다.",
+   "unproved_reason": "OppRequisites w에는 인도일·주민등록일과 양수인의 소유권 취득일(EffectiveBefore)이 필요한데, 판결문에는 원심이 '소외 1은 이 사건 아파트에 관하여 대항력 있는 임차인'이라고 본 결론만 있고 인도, 주민등록, 소외 2의 소유권 취득일을 말하는 구절이 없다. '대항력 있는 임차인'은 결론 자체여서 판단 전제로 받지 않았다.",
    "partial": {
     "goal": "Housing w",
     "proof": "exact Or.inl hf.f2"

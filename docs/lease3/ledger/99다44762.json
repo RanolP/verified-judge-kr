@@ -139,7 +139,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "Opposable w에는 인도일(delivered)과 주거용 건물(Housing)이 필요하다. 판결문에는 임차와 전입신고(1995. 8. 23.)만 있고 임차인이 주택을 인도받은(입주한) 날을 말하는 구절이 없다. 또 임차 목적물이 든 건물이 '근린생활시설 및 다가구주택'으로 적혀 있는데 그것이 주거용 건물이라는 판단 구절(residentialUse)도 따로 없다. 법원이 '그 무렵 대항력을 취득하였다'고 한 것은 결론이어서 전제로 받지 않았다.",
+   "unproved_reason": "OppRequisites w에는 인도일(delivered)과 주거용 건물(Housing)이 필요하다. 판결문에는 임차와 전입신고(1995. 8. 23.)만 있고 임차인이 주택을 인도받은(입주한) 날을 말하는 구절이 없다. 또 임차 목적물이 든 건물이 '근린생활시설 및 다가구주택'으로 적혀 있는데 그것이 주거용 건물이라는 판단 구절(residentialUse)도 따로 없다. 법원이 '그 무렵 대항력을 취득하였다'고 한 것은 결론이어서 전제로 받지 않았다.",
    "partial": {
     "goal": "refDate w = some 19951006 ∧ (∃ y : Nat, w.registered = some y ∧ y < 19951006) ∧ ¬ NoNoticeBefore w 19951006",
     "proof": "exact ⟨by simp [refDate, hf.f5, hf.f6], ⟨19950823, hf.f4, by decide⟩, fun h => h 19950823 (by decide) ha.a1⟩"
