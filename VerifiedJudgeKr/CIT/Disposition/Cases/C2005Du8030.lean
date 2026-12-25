@@ -66,10 +66,12 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "원고에게 상여로 처분하였고" -/
   f3 : w.disposed = some .bonus
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s41] 원문: "위 특례규정 소정의 ‘주주 등인 임원’이 아니라고 할 것이고" -/
   a1 : ¬ w.otherDeemedRep
+  /-- [s45] 원문: "위 특례규정 소정의 인정상여 처분의 상대방이 되는 대표자에 해당되지 아니한다" -/
+  a2 : ¬ w.otherDeemedRep
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Chargeable w ∧ ¬ ReplacedRep w := by
   refine ⟨?_, fun h => ha.a1 h.2⟩
@@ -85,7 +87,7 @@ def model : World :=
     disposed := some .bonus }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

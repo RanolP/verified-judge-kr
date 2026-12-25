@@ -75,7 +75,7 @@ structure Findings (w : World) : Prop where
   f3 : w.gain = some .misappropriated
   /-- [s11] 원문: "소외인에게 상여로 귀속된 것으로 의제" -/
   f4 : w.disposed = some .bonus
-  /-- [s18] 원문: "1995년 귀속 각 갑종근로소득세 부분은 소득처분에 의한 것" -/
+  /-- [s11] 원문: "1995 사업연도에 2,946,130,718원을 각 실물거래 없이 가공경비로 계상하거나 수입을 누락하여" -/
   f5 : w.fiscalYear = some 1995
 
 theorem holding (w : World) (hf : Findings w) : Chargeable w ∧ ¬ Voided w := by

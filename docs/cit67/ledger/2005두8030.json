@@ -381,6 +381,12 @@
      "src": "s41",
      "quote": "위 특례규정 소정의 ‘주주 등인 임원’이 아니라고 할 것이고",
      "prop": "¬ w.otherDeemedRep"
+    },
+    {
+     "name": "a2",
+     "src": "s45",
+     "quote": "위 특례규정 소정의 인정상여 처분의 상대방이 되는 대표자에 해당되지 아니한다",
+     "prop": "¬ w.otherDeemedRep"
     }
    ],
    "goal": "Chargeable w ∧ ¬ ReplacedRep w",
@@ -389,7 +395,7 @@
    "proof": "refine ⟨?_, fun h => ha.a1 h.2⟩\nexact Or.inl ⟨hf.f1, Or.inl hf.f2, hf.f3⟩",
    "model": "estimated := some true\nposition := some .registeredRep\ndisposed := some .bonus",
    "same_case_doctrine": [],
-   "note": "다툰 항변(괄호 요건을 갖춘 다른 사람이 대표자다)을 목표에 넣었다. a1은 원고가 대표자라고 주장한 소외 2·3에 대한 대법원의 판단이다."
+   "note": "다툰 항변(괄호 요건을 갖춘 다른 사람이 대표자다)을 목표에 넣었다. 원고가 대표자라고 주장한 사람에 대한 대법원의 판단이 a1(소외 2·3)과 a2(소외 4·5)다. 특례규정 임원이 있으면 등기 대표이사가 대표자에서 빠지는지는 판결이 말하지 않으며, `Chargeable`의 간주 갈래는 `ReplacedRep`을 보지 않는다(사람이 정한다)."
   }
  ]
 }

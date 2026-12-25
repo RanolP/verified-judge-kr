@@ -112,7 +112,8 @@
      "name": "f1",
      "src": "s11",
      "quote": "이 사건 부외수입 중 위 시기까지 발생한 수입금이 회사채무변제에 사용된 것",
-     "prop": "w.fundUse = some .companyDebt"
+     "prop": "w.fundUse = some .companyDebt",
+     "note": "1984. 7.경까지 발생한 수입에 한정한다(s11). 1984. 8. 이후 수입(1984·1985 사업연도분)은 채무 변제 사용 인정이 파기되었다(s12~s15, 쟁점 2)."
     }
    ],
    "assessments": [],
