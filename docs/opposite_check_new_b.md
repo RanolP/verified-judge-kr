@@ -4,12 +4,31 @@
 
 ## 방법과 한계
 
-1. 쟁점마다 생성된 `Findings`·`Assessments`를 전제로, `rules.json`의 **반대 방향 목표**와 같은 방향 목표의 **부정**을 임시 Lean 탐색기(생성자·정의 펼치기·가정 적용을 되짚으며 시도, 찾은 증명은 `addDecl`로 커널 확인)에 넣었다. 탐색기는 저장소 밖 임시 파일이라 커밋하지 않았다. 적중은 손으로 분류했고, 반대 증명으로 판정한 것은 아래에 손으로 쓴 Lean 코드로 다시 확인했다.
+1. 쟁점마다 생성된 `Findings`·`Assessments`를 전제로, `rules.json`의 **반대 방향 목표**와 같은 방향 목표의 **부정**을 임시 Lean 탐색기(생성자·정의 펼치기·가정 적용을 되짚으며 시도, 찾은 증명은 `addDecl`로 커널 확인)에 넣었다. 탐색기는 저장소 밖 임시 파일이라 커밋하지 않았다. 적중은 술어·결론 방향별로 묶어 분류하고 의심되는 사건만 대장·판결 문장을 읽었다(전부 하나씩 읽지 않았다). 반대 증명으로 판정한 것은 아래에 손으로 쓴 Lean 코드로 다시 확인했다.
 2. 합친 전제: 한 판결의 모든 쟁점 전제를 합쳐 다시 시도했다. 합친 것에서 `False`가 나오는 판결은 버렸다.
 3. **못 찾은 것은 규칙이 맞다는 증거가 아니다.** 시도한 방법으로는 안 나왔다는 뜻뿐이다. 탐색기가 이미 있는 증명도 다 다시 찾지는 못한다(영역별 점검 수치).
 4. "갈래"는 `Prop` 정의의 최상위 `∨` 항·`match` 갈래·귀납 생성자 가운데 `World` 필드를 직접 쓰는 것을 스크립트로 센 것이다. "시험한 갈래"는 그 필드를 모두 채운 전제가 있는 쟁점이 하나 이상 있는 갈래다. 근사치다.
 5. 원인 갈래: (가) 규칙이 조문보다 넓다 (나) 조문의 예외가 규칙에 없다 (다) 대장 전제가 잘못 (라) 목표가 약해 양쪽 성립 (마) 반대가 아님.
 6. 이전에 영역 전체로 반대 결론을 시험한 기록은 docs와 커밋 제목에서 찾지 못했다. `rules_notes.md`·`ledger_gaps.txt`의 관련 항목은 "이미 알려짐"으로 표시했다.
+
+## 요약
+
+사건 전제에서 **법원과 반대되는 결론이 재현된 쟁점은 11개**다(5개 쟁점은 이미 적힌 공백). 원인이 (다) 대장 전제 오류로 갈린 것은 없다. 나머지 14개 영역은 시도한 방법으로는 안 나왔다.
+
+| # | 영역 | 규칙(행) | 쟁점 | 원인 | 그 술어에 기댄 증명 | 이미 알려짐 |
+|---|---|---|---|---|---:|---|
+| R2 | cit67 | `Chargeable`(234)·`ActualChargeable`(253) vs `EmployeeRetention`(190) | 2002두9254-1 | 나 | 5·5 | 반대 증명은 기록 없음 |
+| R1 | cit93 | `Source` `.other => True`(273) | 2019두47100-2, 2019두50946-3 | 가 | 0 (`Source` 목표 4) | 일부 |
+| R3 | cit67 | `Outflowed`(165) | 2010두7796-1, 82누239-1 | 나 | 2 | 일부 |
+| R4 | gift38 | `Lawful`(304) | 2019두31921-1 | 가 (양의 `Lawful`은 목표가 아님) | 0 (`¬ Lawful` 28) | 반대 증명은 기록 없음 |
+| R5 | cit28 | `RealtyBody` `.otherListed => False`(225) | 2007두18017-1, 97누4036-1, 98두2539-2, 99두3379-1 | 가 | 0 (`Realty` 목표 11) | 예 |
+| R6 | pit39 | `Ref.personalDone`(148) vs `Ref.disputed`(162) | 96누2200-2 | 나 | 2 | 예 |
+
+각 고칠 방향과 실행 코드는 영역 절에 있다. 문서 끝에 "서로 부딪치는 갈래"(합성 세계), 확인하지 못한 것, 사람이 정할 것이 있다.
+
+### 원인이 (다)인 것 (대장 전제를 고치는 작업과 견줄 것)
+
+반대 결론의 원인으로 가른 것은 없다. 참고로 cit93의 R1은 과세관청의 주장 구분을 담는 `asserted` 필드가 `Findings`에 들어가 생긴다. 대장 값 자체는 판결문의 주장과 맞아 (다)로 보지 않았다.
 
 ## pit17
 
@@ -83,7 +102,7 @@
 
 ### 반대 증명 R2: 지지 목표에 `EmployeeRetention` 예외가 없다 (원인 나, 규칙 갈래 충돌)
 
-- 규칙: `CIT/Disposition/Rules.lean`의 `Chargeable`, `ActualChargeable`(그리고 `Outflowed`), 예외 `EmployeeRetention`.
+- 규칙: `CIT/Disposition/Rules.lean`의 `Chargeable`(234행), `ActualChargeable`(253행), `Outflowed`(165행), 예외 `EmployeeRetention`(190행).
 - 사건: 2002두9254-1. 법원은 대표이사 직함이어도 실질상 피용자이고 추인하지 않았으므로 사외유출이 아니라고 보아 처분 위법을 수긍했다. 같은 전제(findings·assessments)에서 `Chargeable ∧ ActualChargeable ∧ EmployeeRetention`이 함께 나온다. `ActualChargeable`의 주석은 예외로 `EmployeeRetention`을 들지만 정의에는 없다.
 - 조문: 구 법인세법 시행령 제94조의2 제1항은 "사외에 유출된 것이 분명한 경우"에만 귀속자에 따라 처분하고, 아니면 사내유보다(1997. 11. 29. 개정판). 유보되는 경우를 지지 목표가 빼지 않는다.
 - 고칠 방향: `Chargeable`·`ActualChargeable`·`Outflowed`에 유보 예외(`¬ EmployeeRetention` 등)를 부정 조건으로 넣는다.
@@ -125,11 +144,12 @@ lake env lean "$D/R2_cit67_employee.lean"
 
 ### 반대 증명 R3: `Outflowed`에 '특별한 사정'(유보) 예외가 없다 (원인 나)
 
+- 규칙: `Outflowed`(`CIT/Disposition/Rules.lean` 165행).
 - 사건: 2010두7796-1(회수한 가공경비는 유보), 82누239-1(대표이사 가수금으로 되돌아온 매출누락은 유출 아님). 법원은 둘 다 처분 위법.
 - 조문: 위와 같다.
 - 고칠 방향: 유보 사정을 `Outflowed`의 부정 조건(전제로 채우는 것)으로 넣는다.
 - 기댄 증명: `Outflowed` 2건.
-- 이미 알려짐: 일부. `ledger_gaps.txt`가 85누556-1·86누897-1에 "Outflowed에는 특별한 사정 예외가 없다"고 적었고, 두 사건은 "일반 법리 문장이 없어 넣지 않았다"로 적었다.
+- 이미 알려짐: 일부. `ledger_gaps.txt`가 85누556-1·86누897-1에 "Outflowed에는 특별한 사정 예외가 없다"고 적었고, 2010두7796-1은 "일반 법리 문장이 없어 규칙에 넣지 않았다"고 적었다.
 
 ```lean
 import VerifiedJudgeKr.CIT.Disposition.Cases.C2010Du7796
@@ -184,7 +204,7 @@ lake env lean "$D/R3_cit67_retention.lean"
 
 ### 반대 증명 R1: `Source`의 `.other => True` (원인 가: 규칙이 조문보다 넓다)
 
-- 규칙: `VerifiedJudgeKr/CIT/DomesticSource/Rules.lean`의 `Source`, `| .other => True` 갈래.
+- 규칙: `VerifiedJudgeKr/CIT/DomesticSource/Rules.lean`의 `Source`(258행), `| .other => True` 갈래(273행).
 - 사건: 2019두47100-2, 2019두50946-3. 법원은 과세관청의 기타소득 주장을 배척했다(과세 위법). 전제는 `w.asserted = .other` 하나뿐인데, 이것은 **과세관청의 주장 구분**이다. 그것만으로 `Source`(과세 지지 목표)가 나온다.
 - 조문: 구 법인세법 제93조 제10호 (차)목은 "국내에서 하는 사업이나 국내에서 제공하는 인적용역 또는 국내에 있는 자산과 관련하여 제공받은 경제적 이익"을 요건으로 한다(2011. 12. 31. 개정판에서 확인). 규칙은 요건 없이 참이다.
 - 고칠 방향: `.other`를 `False`로 바꾸지 말고 (차)목 요건을 넣거나, `.other`를 목표로 못 쓰게 `Source`에서 뺀다.
@@ -261,7 +281,7 @@ lake env lean "$D/R1_cit93.lean"
 
 ### 반대 증명 R6: 96누2200-2에서 `Upheld`와 `Struck`이 함께 (원인 나, **이미 알려짐**)
 
-- 규칙: `PIT/TimingTransfer/Rules.lean`의 `Ref.personalDone`과 `Ref.disputed`.
+- 규칙: `PIT/TimingTransfer/Rules.lean`의 `Ref.personalDone`(148행)과 `Ref.disputed`(162행).
 - 법원: 과세 위법(분쟁 확정 연도 귀속). 같은 전제에서 용역 완료일로 `Upheld`도 선다.
 - `ledger_gaps.txt`에 같은 내용이 `rule_conflict`로 적혀 있다. 조문(구 시행령 제57조 제4항 제7호)은 이번에 다시 읽지 않았다.
 - 고칠 방향: `disputed`가 서면 조문상 날짜 갈래를 배제하는 우선순위.
@@ -311,7 +331,7 @@ lake env lean "$D/R6_pit39.lean"
 
 ### 반대 증명 R4: `Lawful`이 모르는 과세근거를 모두 통과시킨다 (원인 가)
 
-- 규칙: `Gift/CapitalDeal/Rules.lean`의 `Lawful`(부정 검사들의 연언).
+- 규칙: `Gift/CapitalDeal/Rules.lean`의 `Lawful`(304행, 부정 검사들의 연언).
 - 사건: 2019두31921-1. 법원은 공장 완공이 구 상증세법 제42조 제4항의 재산가치증가사유가 아니라며 과세 위법. `basis = .valueIncrease` 하나로 `Lawful w`가 선다.
 - 조문: 제42조 제4항(2008. 12. 26. 개정판)은 "개발사업의 시행, 형질변경, … 등 대통령령이 정하는 사유"를 요건으로 한다. `Lawful`에는 이 요건 검사가 없다.
 - 완화: 양의 `Lawful w`는 `rules.json`의 목표가 아니라서 지금 증명에는 쓰이지 않는다. `¬ Lawful`을 목표로 한 증명 28건은 이 누락으로 틀려지지는 않는다.
@@ -375,9 +395,9 @@ lake env lean "$D/R4_gift38.lean"
 
 ### 반대 증명 R5: `Ground.otherListed => False` (원인 가: 부정 목표가 조문보다 넓다, **이미 알려짐**)
 
-- 규칙: `CIT/Interest/Rules.lean`의 `RealtyBody`, `| .otherListed => False`.
+- 규칙: `CIT/Interest/Rules.lean`의 `RealtyBody`, `| .otherListed => False`(225행).
 - 사건: 2007두18017-1, 97누4036-1, 98두2539-2, 99두3379-1. 법원은 모두 손금불산입 지지인데 `¬ RealtyBody ∧ ¬ RealtyTarget`(불산입 부정 목표)이 선다.
-- 조문: 예컨대 구 법인세법 시행규칙(1997. 3. 29. 판) 제18조의 제8호 "임대전용 부동산"은 요건이 있는 과세 호다. 규칙은 그 호를 늘 불충족으로 둔다.
+- 조문: 예컨대 구 법인세법 시행규칙(1997. 3. 29. 판) 제18조 제21항 제8호 "임대전용 부동산"은 요건이 있는 과세 호다. 규칙은 그 호를 늘 불충족으로 둔다.
 - `rules_notes.md`가 "부정 목표가 공허하게 성립하므로 증명하지 않는다"고 적었다.
 - 고칠 방향: 그 호들의 요건을 넣거나, 미정(`Prop` 입력)으로 두어 부정도 증명되지 않게 한다.
 - 기댄 증명: 0건(`Realty` 목표 증명 11건, 그중 부정 7건은 다른 `ground`).
@@ -564,3 +584,174 @@ lake env lean "$D/R5_cit28.lean"
 - 합친 전제의 `¬ IncomeTaxBar`(2013두15224-4)는 다른 화제다(마).
 - `Charged`는 `NotTaxpayer`·`NoEffectiveGift`를 보지 않아 `Charged`와 `NotChargeable`이 합성 세계에서 함께 선다(S1).
 
+## 서로 부딪치는 규칙 갈래
+
+사건 전제에서 실제로 부딪친 것은 R2(2002두9254-1)와 R6(96누2200-2)이다. 아래는 **합성 세계**다. 어느 판결의 전제도 아니며, 규칙에 배타 조건이 없다는 것만 보인다. 조문상 가능한 사실 조합인지는 따지지 않았다(S5는 같은 `World`가 침해 요건과 면책 갈래를 함께 만족할 때의 일반 함의다).
+
+| 코드 | 영역 | 함께 서는 것 |
+|---|---|---|
+| S1 | gift2 | `Charged`(224행) ∧ `NotChargeable`(227행): `Charged`가 증여 무효·납세의무자 아님을 보지 않는다 |
+| S2 | cit19 | `Deductible.wages`(245행) ∧ `NotDeductible.fraudBonus`(195행) |
+| S3 | cit25 | `IsEntertainment`(79행) ∧ `NotEntertainment.performancePay`(86행), `IsStatutory`(125행) ∧ `NotStatutory.approvalCondition`(132행) |
+| S4 | cit40 | `Upheld`(259행) ∧ `Struck`(262행): `Ref`의 두 갈래가 다른 연도를 낸다 |
+| S5 | copyright | `Infringes`(722행) ∧ `NotInfringes.termsBreachOnly`(740행) |
+
+### S1_gift2
+
+```lean
+import VerifiedJudgeKr.Gift.Scope.Rules
+namespace VJK.Gift.ScopeLedger
+-- 합성 세계: 증여 원인 이전(freeTitle)인데 이해상반행위로 무효
+theorem gift2_conflict : ∃ w : World, Charged w ∧ NotChargeable w := by
+  refine ⟨{ World.base with grounds := [.civil], freeTitle := True, parentIsCounterparty := True },
+    ⟨.civil, by simp, Or.inl trivial⟩, Or.inr (Or.inl (Or.inl ⟨trivial, ?_⟩))⟩
+  simp [World.base]
+#print axioms gift2_conflict
+end VJK.Gift.ScopeLedger
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S1_gift2.lean 으로 저장
+lake build VerifiedJudgeKr.Gift.Scope.Rules
+lake env lean "$D/S1_gift2.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.Gift.ScopeLedger.gift2_conflict' depends on axioms: [propext]
+```
+
+### S2_cit19
+
+```lean
+import VerifiedJudgeKr.CIT.Deduction.Rules
+namespace VJK.CIT.Deduction
+-- 합성 세계: 분식회계를 주도한 대표의 배임 상여 = 임금 지급
+theorem cit19_conflict : ∃ w : World, Deductible w ∧ NotDeductible w :=
+  ⟨{ World.base with wages := true, accountingFraudByHead := true, bonusOnFraud := true, bonusBreachOfTrust := true }, .wages rfl, .fraudBonus rfl rfl rfl⟩
+#print axioms cit19_conflict
+end VJK.CIT.Deduction
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S2_cit19.lean 으로 저장
+lake build VerifiedJudgeKr.CIT.Deduction.Rules
+lake env lean "$D/S2_cit19.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.CIT.Deduction.cit19_conflict' does not depend on any axioms
+```
+
+### S3_cit25
+
+```lean
+import VerifiedJudgeKr.CIT.Donation.Rules
+namespace VJK.CIT.Donation
+theorem cit25_entertainment : ∃ w : World, IsEntertainment w ∧ NotEntertainment w :=
+  ⟨{ World.base with toBusinessContacts := true, aimGoodwill := True, paidByAgreedPerformance := true },
+    ⟨rfl, trivial⟩, .performancePay rfl⟩
+theorem cit25_statutory : ∃ w : World, IsStatutory w ∧ NotStatutory w :=
+  ⟨{ World.base with recipientIsGov := some true, gratuitous := true, contributionAsApprovalCondition := true, roadForSoldLots := True },
+    ⟨rfl, rfl⟩, .approvalCondition rfl trivial⟩
+#print axioms cit25_entertainment
+#print axioms cit25_statutory
+end VJK.CIT.Donation
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S3_cit25.lean 으로 저장
+lake build VerifiedJudgeKr.CIT.Donation.Rules
+lake env lean "$D/S3_cit25.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.CIT.Donation.cit25_entertainment' does not depend on any axioms
+'VJK.CIT.Donation.cit25_statutory' does not depend on any axioms
+```
+
+### S4_cit40
+
+```lean
+import VerifiedJudgeKr.CIT.Timing.Rules
+namespace VJK.CIT.Timing
+-- 합성 세계: 1990년 인도, 1992년 분쟁 판결 확정. 1990 사업연도 과세 처분
+theorem cit40_conflict : ∃ w : World, Upheld w ∧ Struck w := by
+  let w : World := { World.base with yStart := some 19900101, yEnd := some 19901231, item := .goods, delivered := some 19900601, litigationFinal := some 19921009, disputeReasonable := True }
+  refine ⟨w, Or.inl ⟨rfl, 19900601, .goods _ rfl rfl, 19900101, 19901231, rfl, rfl, by decide, by decide⟩,
+    Or.inl ⟨rfl, Or.inl ⟨19921009, .disputed _ rfl trivial, Or.inr ⟨19901231, rfl, by decide⟩⟩⟩⟩
+#print axioms cit40_conflict
+end VJK.CIT.Timing
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S4_cit40.lean 으로 저장
+lake build VerifiedJudgeKr.CIT.Timing.Rules
+lake env lean "$D/S4_cit40.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.CIT.Timing.cit40_conflict' does not depend on any axioms
+```
+
+### S5_copyright
+
+```lean
+import VerifiedJudgeKr.Copyright.Rules
+namespace VJK.Copyright.Ledger
+-- 일반 함의: 침해 요건이 모두 서도 면책 갈래 하나가 서면 둘 다 나온다
+theorem copyright_both (w : World) (h : Infringes w) (hc : w.copyMadeWithHolderPermission)
+    (hb : w.usedBeyondUseTerms) : Infringes w ∧ NotInfringes w := ⟨h, .termsBreachOnly hc hb⟩
+#print axioms copyright_both
+end VJK.Copyright.Ledger
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/S5_copyright.lean 으로 저장
+lake build VerifiedJudgeKr.Copyright.Rules
+lake env lean "$D/S5_copyright.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.Copyright.Ledger.copyright_both' does not depend on any axioms
+```
+
+
+## 확인하지 못한 것
+
+- pit39 R6의 구 시행령 제57조 제4항 제7호는 다시 읽지 않았다.
+- R1~R5의 조문은 위에 적은 판(버전)만 읽었다. 사건별 사업연도의 정확한 판과 부칙은 대조하지 않았다. R2·R3은 1997. 11. 29. 판 시행령 제94조의2이고 2010두7796의 사업연도(2003)의 판은 읽지 않았다.
+- 반대 증명이 안 나온 영역의 조문은 이번에 읽지 않았다. 규칙이 조문보다 넓어도 대장 전제에 걸리지 않으면 이 방법은 못 잡는다. 규칙과 조문을 갈래마다 대조한 것이 아니다.
+- 합친 전제 시험의 시간 초과(cit40 34, nts14 16, cit93 11, cit67 4, gift48·copyright 각 1)는 시험하지 못한 것이다.
+- "(마) 다른 화제"로 분류한 적중(특히 부정 목표와 합친 전제의 적중)은 묶음 단위 판단이다. 건마다 판결을 읽지 않았다.
+- copyright의 1개 명령은 한도를 올려도 오류였다.
+- `ledger_guide.md`와 지시가 어긋난 점: 가이드는 `/home/user/...` 경로와 "git 명령은 실행하지 않는다"(판결 이전 작업자용)를 적는다. 이번 작업 지시(영역별 커밋)를 따랐다.
+
+## 사람이 정할 것
+
+- cit67: 법원이 "유보"라고 본 사정을 지지 목표의 부정 조건으로 넣을지, 지지 목표를 "원칙" 술어로 두고 예외와 합친 것만 목표로 쓸지. 전자는 반대 증명이 사라지지만 판단 전제가 늘고, 후자는 `rules.json`의 목표를 바꿔야 한다.
+- gift38·cit28: 옮기지 않은 근거를 참(`Lawful`)이나 거짓(`otherListed`)으로 닫을지, 미정 입력으로 둘지. 닫으면 규칙이 짧지만 모르는 근거에서 결론이 나오고, 열면 해당 쟁점은 판단 전제 없이는 미증명이다.
