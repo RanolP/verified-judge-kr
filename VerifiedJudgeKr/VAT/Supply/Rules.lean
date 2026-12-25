@@ -32,6 +32,13 @@ inductive Cause
   | trustForCreditor           -- 채무의 담보·변제를 위해 채권자를 수익자로 지정한 신탁 설정
   deriving DecidableEq, Repr
 
+/-- 경매·공매의 종류. 2006. 2. 9.~2008. 2. 21.의 거래는 종류에 따라 공급 여부가 갈린다. -/
+inductive AuctionKind
+  | taxPublicSale   -- 국세징수법에 따른 공매(수의계약 매각 포함)
+  | forced          -- 민사집행법에 따른 강제경매
+  | otherCivil      -- 담보권 실행 경매 등 그 밖의 민사집행법상 경매
+  deriving DecidableEq, Repr
+
 /-- 그 인도·양도(처분)를 한 사람. `supplier`는 쟁점에서 공급자로 지목된 사람이다(원고가 양수인일 수도 있다).
 `trustee`는 2017. 12. 31.까지의 신탁재산 처분에만 쓴다(`Transferred` 참조). -/
 inductive Actor
@@ -63,6 +70,8 @@ structure World where
   date : Date                       -- 거래(공급·사용) 시점
   object : Option Obj
   cause : Option Cause
+  auctionKind : Option AuctionKind  -- `cause = .auction`일 때의 종류
+  demolitionCompensation : Option Bool  -- `cause = .expropriation`일 때, 소유자가 철거하는 조건으로 대가를 받았는가
   actor : Option Actor
   business : Option Biz             -- 법원이 인정한, 공급자가 영위한 과세사업
   usedInBusiness : Option Bool      -- 목적물이 그 사업에 쓰이거나 그 사업의 거래 대상이었는가
@@ -90,6 +99,8 @@ def World.base : World where
   date := 19900101
   object := none
   cause := none
+  auctionKind := none
+  demolitionCompensation := none
   actor := none
   business := none
   usedInBusiness := none
@@ -142,11 +153,28 @@ def TransferCause : Cause → Prop
   | .sale | .transfer | .exchange | .inKind | .auction | .expropriation | .loanReturn | .processingOwnMaterial => True
   | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind | .trustForCreditor => False
 
+/-- 경매가 공급이 되는 때. 시행령 제14조③(대통령령 제19330호, 2006. 2. 9. 신설)이 국세징수법 공매와 강제경매를,
+대통령령 제20626호(2008. 2. 22.)가 담보권 실행 경매 등까지 공급에서 뺐다. 두 영 모두 부칙 제2조에 따라 시행 뒤 공급분부터 적용한다.
+그 사이의 거래는 `otherCivil`임이 인정되어야 공급으로 증명된다. -/
+def AuctionSupplies (w : World) : Prop :=
+  w.date < 20060209 ∨ (w.date < 20080222 ∧ w.auctionKind = some .otherCivil)
+
+/-- 수용이 공급이 되는 때. 시행령 제14조④(대통령령 제19892호, 2007. 2. 28. 신설, 부칙 제2조)는 수용절차에서 소유자가
+재화를 철거하는 조건으로 대가를 받는 경우를 공급에서 뺐다. -/
+def ExpropriationSupplies (w : World) : Prop :=
+  w.date < 20070228 ∨ w.demolitionCompensation = some false
+
+/-- 원인 `c`에 의한 인도·양도가 그 거래 시점에 공급의 원인이 된다. -/
+def TransferredBy (w : World) : Cause → Prop
+  | .auction => AuctionSupplies w
+  | .expropriation => ExpropriationSupplies w
+  | c => TransferCause c
+
 /-- 지목된 공급자가 인도·양도했다. 수탁자가 처분한 신탁재산은 위탁자·수익자의 양도가 아니다
 ([법리] 신탁재산 처분의 공급자는 수탁자, 2012두22485). 이 법리는 2017. 12. 31.까지의 거래에만 맞다. 2018. 1. 1.부터는
 법 제10조⑧(법률 제15223호)이 원칙적으로 위탁자를 공급자로 본다. 그 뒤 거래는 이 어휘의 범위 밖이다. -/
 def Transferred (w : World) : Prop :=
-  w.actor = some .supplier ∧ ∃ c, w.cause = some c ∧ TransferCause c
+  w.actor = some .supplier ∧ ∃ c, w.cause = some c ∧ TransferredBy w c
 
 /-- 사업자의 재화 공급(법 제6조① 본문 요건). 제6조⑥의 제외는 `Excluded`로 따로 둔다. -/
 def Supplied (w : World) : Prop := Goods w ∧ AsBusiness w ∧ Transferred w
@@ -237,7 +265,8 @@ theorem not_supplied_of_cause {w : World} {c : Cause} (h : w.cause = some c) (hc
   intro ⟨_, _, _, c', h', hc'⟩
   rw [h] at h'
   cases h'
-  exact hc hc'
+  apply hc
+  cases c <;> first | exact hc' | trivial
 
 /-- 수탁자 처분(`a = .trustee`)은 법 제10조⑧ 시행(2018. 1. 1.) 전이어야 한다. -/
 theorem not_supplied_of_actor {w : World} {a : Actor} (h : w.actor = some a) (ha : a ≠ .supplier)
@@ -245,5 +274,35 @@ theorem not_supplied_of_actor {w : World} {a : Actor} (h : w.actor = some a) (ha
   intro ⟨_, _, h', _⟩
   rw [h] at h'
   exact ha (Option.some.inj h')
+
+/-! ## 시기 조건의 경계 (전날과 시행일) -/
+
+private def auctionSale (d : Date) (k : AuctionKind) : World :=
+  { World.base with date := d, object := some .building, business := some .rental, usedInBusiness := some true,
+                    cause := some .auction, auctionKind := some k, actor := some .supplier }
+
+private def expropriated (d : Date) : World :=
+  { auctionSale d .otherCivil with cause := some .expropriation, demolitionCompensation := some true }
+
+private theorem sold_of (w : World) (ho : w.object = some .building) (hb : w.business = some .rental)
+    (hu : w.usedInBusiness = some true) (ha : w.actor = some .supplier) {c : Cause} (hc : w.cause = some c)
+    (h : TransferredBy w c) : Supplied w :=
+  ⟨Or.inl ho, Or.inl ⟨⟨_, hb⟩, hu⟩, ha, c, hc, h⟩
+
+example : Supplied (auctionSale 20060208 .forced) :=
+  sold_of _ rfl rfl rfl rfl rfl (Or.inl (show (20060208 : Nat) < 20060209 by decide))
+example : ¬ Supplied (auctionSale 20060209 .forced) := by
+  intro ⟨_, _, _, c, hc, h⟩; cases hc
+  simp [TransferredBy, AuctionSupplies, auctionSale, World.base] at h
+example : Supplied (auctionSale 20080221 .otherCivil) :=
+  sold_of _ rfl rfl rfl rfl rfl (Or.inr ⟨show (20080221 : Nat) < 20080222 by decide, rfl⟩)
+example : ¬ Supplied (auctionSale 20080222 .otherCivil) := by
+  intro ⟨_, _, _, c, hc, h⟩; cases hc
+  simp [TransferredBy, AuctionSupplies, auctionSale, World.base] at h
+example : Supplied (expropriated 20070227) :=
+  sold_of _ rfl rfl rfl rfl rfl (Or.inl (show (20070227 : Nat) < 20070228 by decide))
+example : ¬ Supplied (expropriated 20070228) := by
+  intro ⟨_, _, _, c, hc, h⟩; cases hc
+  simp [TransferredBy, ExpropriationSupplies, expropriated, auctionSale, World.base] at h
 
 end VJK.VAT.Supply

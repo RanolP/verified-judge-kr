@@ -98,16 +98,22 @@
      "src": "s9",
      "quote": "이 사건 소송이 계류중인 1982.11.13 세액산출근거의 통지가 있었다고 하여",
      "prop": "w.suppliedDuringSuit = true"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "부과처분후인 1982.11.13 원고에게 세액산출근거를 통지한 사실",
+     "prop": "∃ d, w.noticeDate = some d ∧ d ≤ 19821113"
     }
    ],
    "conclusion": {
     "src": "s10",
     "quote": "과세처분의 하자의 치유에 관한 법리를 오해하여 판결의 결과에 영향을 미친 위법이 있다"
    },
-   "model": "suppliedDuringSuit := true\nmissing := [.basis]",
+   "model": "suppliedDuringSuit := true\nmissing := [.basis]\nnoticeDate := some 19821113",
    "partial": {
     "goal": "Required w .basis ∧ .basis ∈ w.missing",
-    "proof": "exact ⟨.core .basis (by decide), hf.f1⟩"
+    "proof": "refine ⟨.core .basis (by decide) (fun _ h => ?_), hf.f1⟩\nobtain ⟨_, d, _, hd, _, hlate, _⟩ := h\nobtain ⟨d', hd', hle⟩ := hf.f3\nrw [hd'] at hd\ncases hd\nexact absurd (Nat.le_trans hlate hle) (by decide)"
    },
    "same_case_doctrine": []
   }
