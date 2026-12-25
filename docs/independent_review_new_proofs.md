@@ -35,3 +35,7 @@
 | pit39 | 96누2200-2 | 표시 | s8, s13, s15 | 위와 같음 | a1이 유일한 다툼. 1990년 귀속(s8)·판결 확정(1992) 맞음. `item`·`completed`는 증명에 안 쓰임 |
 | vat26 | 2010두3527-1 | 표시 | s10, s12 | `GovernmentSupply`(`stateNameAccount`) | a1 `account = .own`(자기 명의·계산)이 유일한 다툼 |
 | vat26 | 2010두3527-2 | 맞음 | s12, s22, s23, b9, b25 | `AgentBodyExempt` | 판단 전제 없음. 2006. 7. 1. 시행은 대통령령 제19329호 부칙 제1조 단서로 확인(LEGALIZE_KR). `govAgentBody`(b25)는 다투어지지 않은 지위 |
+| vat6 | 90누4785-2 | 맞음 | s8, s9 | `ClosureSupply`(`cause_before_closure`) | 판단 전제 없음. 계약 1987. 9. 2. < 폐지 9. 18.(s8). 판결의 이유 설시는 "폐업 후 곧바로 양도"이고 계약일 기준은 뒤 판결의 법리다(대장 note에 적혀 있음) |
+| vat6 | 95누12132-2 | 맞음 | s9-s11 | 위와 같음 | 판단 전제 없음. 계약 1991. 6. 26. < 폐업일 1992. 5. 29.(s10) |
+| acq7 | 2015두52296-3 | 표시 | s19, s20 | `Liable`·`PropertyLiable` | a1 ¬`decedentOwned`(원심의 "교회 소유·명의신탁" 전제를 s20이 수긍)가 유일한 다툼. 대장에도 순환 표시 |
+| adm19 | 2007두18284-2 | 맞음 | s10, b18 | `Barred.refundDecision`(`refund_internal`) | 판단 전제 없음. 환급거부 행위(b18)라는 사실에 법리(기존 판결 2001두8780)를 적용 |
