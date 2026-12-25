@@ -32,8 +32,14 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고 명의의 소유권이전등기를 말소" -/
   f3 : w.registeredOwn
 
-theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ¬ Undone w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s14] 원문: "원인무효를 원인으로 한 소유권이전등기말소청구소송의 형식을 취하여" -/
+  a1 : ¬ w.contractVoid
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid := by
+  refine ⟨?_, ?_, ha.a1⟩ <;>
+    simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -44,8 +50,8 @@ def model : World :=
     cause := .paymentInKind
     registeredOwn := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

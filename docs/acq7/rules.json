@@ -15,12 +15,15 @@
    "ShareEvent w",
    "ShareEvent w ∧ w.canExercise",
    "w.valueIncreased ∧ w.ownsLand",
-   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable"
+   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable",
+   "Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid",
+   "Acquired w ∧ ¬ w.stateAcquirer"
   ],
   "notLiable": [
    "¬ Liable w",
    "¬ ByPayment w",
-   "¬ TrustorLiable w"
+   "¬ TrustorLiable w",
+   "¬ TrustorLiable w ∧ ¬ ByPayment w"
   ],
   "undetermined": []
  },
@@ -33,7 +36,10 @@
   "w.valueIncreased ∧ w.ownsLand",
   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable",
   "¬ ByPayment w",
-  "¬ TrustorLiable w"
+  "¬ TrustorLiable w",
+  "Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid",
+  "Acquired w ∧ ¬ w.stateAcquirer",
+  "¬ TrustorLiable w ∧ ¬ ByPayment w"
  ],
  "conclusion_ko": {
   "liable": "다툼이 된 행위로 취득세 납세의무가 성립한다",
@@ -47,7 +53,8 @@
   "nameRecoveryOnly",
   "canExercise",
   "corpPropertyRescinded",
-  "decedentOwned"
+  "decedentOwned",
+  "stateAcquirer"
  ],
  "rule_predicates": [
   "Liable",

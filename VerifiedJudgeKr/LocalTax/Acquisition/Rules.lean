@@ -159,6 +159,8 @@ structure World where
   nonMemberShare : Prop
   /-- 국가 등에 귀속 또는 기부채납을 조건으로 취득한 부동산이다 -/
   donationConditioned : Prop
+  /-- 국가·지방자치단체·외국정부 등 비과세 주체의 취득이거나 그와 같이 보아야 한다(제106조 제1항, 현행 제9조 제1항) -/
+  stateAcquirer : Prop
 
 /-! ## 물건의 취득 -/
 
@@ -217,9 +219,11 @@ def NonTaxed (w : World) : Prop :=
     ∨ (w.cause = .partition ∧ w.date < 20110101)
     ∨ (w.cause = .propertyDivision ∧ 20080101 ≤ w.date ∧ w.date < 20110101)
 
-/-- 주택조합의 조합원용 부동산은 조합원이 취득한 것으로 본다(제105조 제10항, 제7조 제8항). -/
+/-- 주택조합의 조합원용 부동산은 조합원이 취득한 것으로 본다(제105조 제10항, 제7조 제8항).
+    국가 등의 취득은 비과세다(제106조 제1항). -/
 def PropertyLiable (w : World) : Prop :=
-  ¬ AlreadyAcquired w ∧ Acquired w ∧ ¬ Void w ∧ ¬ Undone w ∧ ¬ NonTaxed w ∧ ¬ w.donationConditioned ∧ ¬ w.memberShare
+  ¬ AlreadyAcquired w ∧ Acquired w ∧ ¬ Void w ∧ ¬ Undone w ∧ ¬ NonTaxed w ∧ ¬ w.donationConditioned ∧ ¬ w.memberShare ∧
+  ¬ w.stateAcquirer
 
 /-! ## 건축·재개발 -/
 
@@ -336,5 +340,6 @@ def World.base : World where
   memberShare := False
   nonMemberShare := False
   donationConditioned := False
+  stateAcquirer := False
 
 end VJK.LocalTax.Acquisition
