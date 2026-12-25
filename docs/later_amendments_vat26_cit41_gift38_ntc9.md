@@ -308,3 +308,118 @@ end Gift
 'c5' depends on axioms: [propext]
 exit=0
 ```
+
+## 고친 결과
+
+`89d7181c`를 병합한 뒤 고쳤다. 위 판정 표와 반례는 고치기 전의 기록이다. 영역마다 `lake build …Cases`가 통과했고 내려간 증명은 없다.
+
+| 규칙 | 판정 | 경계 | 근거 조문·부칙 | 고친 방법 |
+|---|---|---|---|---|
+| gift38 `SpecificLossCorp` | 고침 | 2014. 1. 1. 증여분 | 법률 제12168호 구 §41①, 부칙 제2조 | 평가 술어 `dominatedCorp`(지배 영리법인). 결손 또는 2014년 뒤의 지배법인 |
+| gift38 `LossCorpOk` | 고침 | 같음 | 같음 | "증여일까지 흑자"로 위법이 되려면 2014년 전 증여가 아닌 지배법인이어야 막히지 않는다 |
+| vat26 `TransportExempt`(`CarFerry` 포함) | 고침 | 2004. 1. 1. | 영 §31, 제18175호 부칙 제1조·제2조 | 활동 `.highSpeedRail`. 2004년 전 공급만 면세 |
+| vat26 `MedicalExempt`(`MedicalAct` 포함) | 고침 | 2011. 7. 1. | 영 §29 1호, 제22578호 부칙 제1조 단서·제4조 | 활동 `.cosmeticSurgery` |
+| vat26 `EducationExempt` | 고침 | 2011. 7. 1. | 영 §30, 같은 부칙 | 활동 `.danceOrDrivingSchool` |
+| vat26 `GovernmentSupply` | 일부 고침 | 2004. 1. 1.(고속철도)·2005. 1. 1.(소포)·2007. 1. 1.(제3호) | 영 §38, 제18175호 부칙 제1조, 제19330호 부칙 제1조 | 업종별 상한. 제3호는 단서 예외를 `stateException`에 맡김 |
+| `GovernmentSupply`의 의료보건용역 제외(22932, 2011) | 안 고침 | - | 영 §38 4호 | 부칙과 동물 진료 범위를 읽지 않았다 |
+| cit41 `basis` 채무 출자전환 | 고침 | 2019. 1. 1. 이후 개시 사업연도 | 영 §72② 4의2, 제29529호 부칙 제2조 | 방법 `.qualifiedDebtSwap` |
+| cit41 `basis` 공익법인 기부자산 | 고침 | 2021. 1. 1. 이후 개시 사업연도 | 영 §72② 5의3, 제31443호 부칙 제2조 | 방법 `.publicInterestDonation` |
+| cit41 `basis` 외국자회사 주식 | 고침(상한) | 2023. 1. 1. | 법 §41① 1의2(19193), 영 §72② 1의2(33265). 영의 개별 적용례 미확인 | 방법 `.foreignSubsidiaryShare` |
+| cit41 `basis` 무상할당 배출권 | 고침(상한) | 2015. 1. 1. | 영 §72② 6호(26068). 적용례 미확인 | 방법 `.emissionPermit` |
+
+`OfficeRight`·`OfficeWrong`은 `basis`를 따른다. 새 측정치는 옮기지 않았고, 개정 뒤에는 옳다고도 틀리다고도 증명되지 않는다.
+
+**한계**: vat26과 cit41의 새 사실은 새 활동·방법 값으로 적어야 적용된다. 대장에서 일반 값(`.teaching`, `.gift` 등)으로 적으면 종전 결론이 그대로 선다. 위 반례 파일의 v1~v4·c1~c5가 지금도 컴파일되는 것이 그 때문이다. g1·g2는 컴파일되지 않는다. 공급일이 없는 vat26 사건은 `undatedBefore`에 맡긴다. `ListedGovAgent`는 "확인 못 함"이라 고치지 않았다.
+
+대장에서는 증명 세 곳의 증명문만 바꿨다(2008두6813, 2001두10011, 84누391: `Or.inl`). 전제와 날짜는 넣지 않았다. 증명 수는 전후가 같다.
+
+| 영역·묶음 | 증명 | 부분 | 미증명 |
+|---|---|---|---|
+| gift38 calibration / validation | 13 / 22 | - | 9 / 36 |
+| vat26 calibration / validation / holdout | 15 / 3 / 21 | 8 / - / 22 | 21 / 5 / 34 |
+| cit41 calibration / validation | 5 / 6 | 6 / 1 | 12 / 8 |
+
+### 고친 뒤 재현
+
+```lean
+import VerifiedJudgeKr.VAT.Exempt.Rules
+import VerifiedJudgeKr.CIT.AssetCost.Rules
+import VerifiedJudgeKr.Gift.CapitalDeal.Rules
+
+section VAT
+open VJK.VAT.Exempt
+def cosmetic : World := { activity := .cosmeticSurgery, medicalSupplier := some true, hazardousWithoutExpert := True, supplyDate := some 20120301 }
+theorem v1 : ¬ Exempt cosmetic := by
+  simp [Exempt, MainExempt, IncidentalExempt, Incidental, cosmetic, DonatedImportExempt, BroadcastExempt, QualifiedTechBusiness, IndividualTechService, HousingExempt, LandExempt, GratisToStateExempt, ForeignTechExempt, TechServiceExempt, QuasiLoanInterestExempt, BrinedFoodExempt, PublicPhoneExempt, ListedGovAgent, PublicOrgExempt, BookExempt, FoodExempt, FuneralExempt, AgentBodyExempt, GovernmentSupply, LeaseFinance, EducationExempt, MedicalExempt, PersonalService, OccasionalService, PerformancePayService, LotterySupply, TransportExempt, CoreFinance, WasteExempt, SuppliedBefore]
+def driving : World := { activity := .danceOrDrivingSchool, facilityLawApproval := some true, supplyDate := some 20120301 }
+theorem v2 : ¬ EducationExempt driving := by simp [EducationExempt, SuppliedBefore, driving]
+def ktx : World := { activity := .highSpeedRail, supplyDate := some 20050301 }
+theorem v3 : ¬ TransportExempt ktx := by simp [TransportExempt, SuppliedBefore, ktx]
+def stateGolf : World := { activity := .sportsFacilityOperation, account := some .state, supplyDate := some 20080301, stateException := False }
+theorem v4 : ¬ GovernmentSupply stateGolf := by simp [GovernmentSupply, SuppliedBefore, stateGolf]
+/- 공급일이 없으면 평가에 따라 갈려 어느 쪽도 사실만으로는 서지 않는다. -/
+theorem u1 : TransportExempt { ktx with supplyDate := none, undatedBefore := fun _ => True } := by simp [TransportExempt, SuppliedBefore, ktx]
+theorem u2 : ¬ TransportExempt { ktx with supplyDate := none, undatedBefore := fun _ => False } := by simp [TransportExempt, SuppliedBefore, ktx]
+end VAT
+
+section CIT
+open VJK.CIT.AssetCost
+def swap : World := { World.base with acqDate := some 20200301, era := some .r2010, method := .qualifiedDebtSwap, officeBasis := some .marketValue }
+def gift : World := { swap with acqDate := some 20220301, method := .publicInterestDonation }
+def sub : World := { swap with acqDate := some 20230301, method := .foreignSubsidiaryShare, officeBasis := some .price }
+def permit : World := { swap with acqDate := some 20160301, method := .emissionPermit }
+/- 개정 뒤: 정해지지 않은 측정치에 따라 옳음도 틀림도 갈린다. -/
+theorem c1 : OfficeRight { swap with undeterminedMeasure := .marketValue } ∧ OfficeWrong { swap with undeterminedMeasure := .priorBook } := by
+  refine ⟨⟨by simp [RentSettled, swap], .marketValue, rfl, by decide⟩, ⟨by simp [RentSettled, swap], .marketValue, .priorBook, rfl, by decide, by decide⟩⟩
+theorem c2 : OfficeRight { gift with undeterminedMeasure := .marketValue } ∧ OfficeWrong { gift with undeterminedMeasure := .priorBook } := by
+  refine ⟨⟨by simp [RentSettled, gift, swap], .marketValue, rfl, by decide⟩, ⟨by simp [RentSettled, gift, swap], .marketValue, .priorBook, rfl, by decide, by decide⟩⟩
+theorem c3 : OfficeRight { sub with undeterminedMeasure := .price } ∧ OfficeWrong { sub with undeterminedMeasure := .priorBook } := by
+  refine ⟨⟨by simp [RentSettled, sub, swap], .price, rfl, by decide⟩, ⟨by simp [RentSettled, sub, swap], .price, .priorBook, rfl, by decide, by decide⟩⟩
+theorem c4 : OfficeRight { permit with undeterminedMeasure := .marketValue } ∧ OfficeWrong { permit with undeterminedMeasure := .priorBook } := by
+  refine ⟨⟨by simp [RentSettled, permit, swap], .marketValue, rfl, by decide⟩, ⟨by simp [RentSettled, permit, swap], .marketValue, .priorBook, rfl, by decide, by decide⟩⟩
+/- 개정 전 취득은 종전 결론. -/
+theorem c0 : OfficeRight { swap with acqDate := some 20180301 } :=
+  ⟨by simp [RentSettled, swap], .marketValue, rfl, by decide⟩
+end CIT
+
+section Gift
+open VJK.Gift.CapitalDeal
+def family : World := { basis := some .specificCorp, giftDate := some 20140301, carriedLoss := some false, yearLoss := false, lossUntilGift := some false }
+theorem g1 : SpecificLossCorp { family with dominatedCorp := True } ∧ ¬ SpecificLossCorp { family with dominatedCorp := False } := by
+  simp [SpecificLossCorp, LossCorp, family]
+theorem g2 : LossCorpOk { family with dominatedCorp := True } ∧ ¬ LossCorpOk { family with dominatedCorp := False } := by
+  simp [LossCorpOk, family]
+end Gift
+
+#print axioms v1
+#print axioms v2
+#print axioms v3
+#print axioms v4
+#print axioms u1
+#print axioms u2
+#print axioms c0
+#print axioms c1
+#print axioms c2
+#print axioms c3
+#print axioms c4
+#print axioms g1
+#print axioms g2
+```
+
+`lake env lean` exit 0:
+
+```
+'v1' depends on axioms: [propext, Quot.sound]
+'v2' depends on axioms: [propext, Quot.sound]
+'v3' depends on axioms: [propext, Quot.sound]
+'v4' depends on axioms: [propext, Quot.sound]
+'u1' depends on axioms: [propext, Quot.sound]
+'u2' depends on axioms: [propext, Quot.sound]
+'c0' depends on axioms: [propext, Quot.sound]
+'c1' depends on axioms: [propext, Quot.sound]
+'c2' depends on axioms: [propext, Quot.sound]
+'c3' depends on axioms: [propext, Quot.sound]
+'c4' depends on axioms: [propext, Quot.sound]
+'g1' depends on axioms: [propext, Quot.sound]
+'g2' depends on axioms: [propext, Quot.sound]
+```
