@@ -123,8 +123,10 @@ structure Holding where
   decedentSameHousehold : Bool := false
   /-- 제155조 제8항: 부득이한 사유로 취득한 수도권 밖 주택. -/
   unavoidableHouse : Bool := false
-  /-- 제155조 제6항 제1호의 지정문화재(국가지정유산 등)·등록문화재 주택. -/
+  /-- 제155조 제6항 제1호의 지정문화재(국가지정유산 등) 주택. 등록문화재는 `registeredHeritage`다. -/
   heritage : Bool := false
+  /-- 제155조 제6항 제1호의 등록문화재 주택. -/
+  registeredHeritage : Bool := false
   /-- 제155조 장기임대주택(거주주택 특례의 다른 주택)이라고 판결문이 인정했다. -/
   longRental : Bool := false
   deriving Repr, DecidableEq
@@ -470,6 +472,8 @@ def SpecialOk (w : World) (o : Holding) : Prop :=
     (o.longRental = true ∧ On w 23218 20111014 ∧ (Res w 24 ∨ (On w 32830 20220802 ∧ w.coexistLease))) ∨
     -- 지정문화재 주택: 영 제14860호 판에서 확인(부칙 제8조 제1항: 1996. 1. 1. 이후 양도분). 그 전 판은 확인하지 않았다.
     (o.heritage = true ∧ On w 14860 19960101) ∨
+    -- 등록문화재 주택: 영 제17825호로 추가(부칙 제4조: 2003. 1. 1. 이후 양도분).
+    (o.registeredHeritage = true ∧ On w 17825 20030101) ∨
     -- 부득이한 사유의 수도권 밖 주택: 영 제21138호 신설(부칙 제2조: 2008. 11. 28. 이후 양도분). 해소 후 3년 등은 `specialApplies`.
     (o.unavoidableHouse = true ∧ On w 21138 20081128)) ∧ w.specialApplies o
 
