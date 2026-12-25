@@ -362,3 +362,77 @@ lake env lean "$D/R4_gift38.lean"
 
 **반대 증명: 시도한 방법으로는 안 나왔다.** 합친 전제 2019두56418은 모순이라 버렸다.
 
+## cit28
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 37 | 25 | 81 | 66 | 906 | 4 (이미 알려짐) |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 13/22. 부정 목표 개선판(2차)도 돌렸다.
+- 1차에서 시간·재귀 한도 오류: 0건. 합친 전제: 명령 151개, 오류 0개, 모순이라 버린 판결 4개.
+- 시험하지 못한 갈래(12): `LendingLike.deposit`, `LendingLike.other`, `MainDealer`, `RealtyBody.forest`, `RealtyBody.golf`, `Restricted`, `Held`, `NotYetAcquired`, `RealtyTarget`, `CountedShare`, `ShareTarget`, `CountedBorrowing#2` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 15개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+### 반대 증명 R5: `Ground.otherListed => False` (원인 가: 부정 목표가 조문보다 넓다, **이미 알려짐**)
+
+- 규칙: `CIT/Interest/Rules.lean`의 `RealtyBody`, `| .otherListed => False`.
+- 사건: 2007두18017-1, 97누4036-1, 98두2539-2, 99두3379-1. 법원은 모두 손금불산입 지지인데 `¬ RealtyBody ∧ ¬ RealtyTarget`(불산입 부정 목표)이 선다.
+- 조문: 예컨대 구 법인세법 시행규칙(1997. 3. 29. 판) 제18조의 제8호 "임대전용 부동산"은 요건이 있는 과세 호다. 규칙은 그 호를 늘 불충족으로 둔다.
+- `rules_notes.md`가 "부정 목표가 공허하게 성립하므로 증명하지 않는다"고 적었다.
+- 고칠 방향: 그 호들의 요건을 넣거나, 미정(`Prop` 입력)으로 두어 부정도 증명되지 않게 한다.
+- 기댄 증명: 0건(`Realty` 목표 증명 11건, 그중 부정 7건은 다른 `ground`).
+
+```lean
+import VerifiedJudgeKr.CIT.Interest.Cases.C2007Du18017
+import VerifiedJudgeKr.CIT.Interest.Cases.C97Nu4036
+import VerifiedJudgeKr.CIT.Interest.Cases.C98Du2539
+import VerifiedJudgeKr.CIT.Interest.Cases.C99Du3379
+namespace VJK.CIT.Interest
+
+-- 법원: 네 쟁점 모두 손금불산입 지지
+theorem other_listed (w : World) (h : w.ground = .otherListed) : ¬ RealtyBody w ∧ ¬ RealtyTarget w := by
+  have hb : ¬ RealtyBody w := by simp [RealtyBody, h]
+  exact ⟨hb, fun t => hb t.2.2.1⟩
+
+theorem opp_2007du18017 (w : World) (hf : Cases.C2007Du18017.I1.Findings w) :
+    ¬ RealtyBody w ∧ ¬ RealtyTarget w := other_listed w hf.f1
+theorem opp_97nu4036 (w : World) (hf : Cases.C97Nu4036.I1.Findings w) :
+    ¬ RealtyBody w ∧ ¬ RealtyTarget w := other_listed w hf.f1
+theorem opp_98du2539 (w : World) (hf : Cases.C98Du2539.I2.Findings w) :
+    ¬ RealtyBody w ∧ ¬ RealtyTarget w := other_listed w hf.f1
+theorem opp_99du3379 (w : World) (hf : Cases.C99Du3379.I1.Findings w) :
+    ¬ RealtyBody w ∧ ¬ RealtyTarget w := other_listed w hf.f1
+
+#print axioms opp_2007du18017
+#print axioms opp_97nu4036
+#print axioms opp_98du2539
+#print axioms opp_99du3379
+end VJK.CIT.Interest
+```
+
+명령:
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"
+D=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $D/R5_cit28.lean 으로 저장
+lake build VerifiedJudgeKr.CIT.Interest.Cases.C2007Du18017
+lake build VerifiedJudgeKr.CIT.Interest.Cases.C97Nu4036
+lake build VerifiedJudgeKr.CIT.Interest.Cases.C98Du2539
+lake build VerifiedJudgeKr.CIT.Interest.Cases.C99Du3379
+lake env lean "$D/R5_cit28.lean"
+```
+
+출력(원문, 종료 코드 0):
+
+```
+'VJK.CIT.Interest.opp_2007du18017' depends on axioms: [propext]
+'VJK.CIT.Interest.opp_97nu4036' depends on axioms: [propext]
+'VJK.CIT.Interest.opp_98du2539' depends on axioms: [propext]
+'VJK.CIT.Interest.opp_99du3379' depends on axioms: [propext]
+```
+
+
+### 반대로 보였지만 아닌 것
+
+- 합친 전제 4개 판결은 모순이라 버렸다. 그 밖의 합친 전제 적중은 부정 목표뿐이고 다른 자산·사업연도의 사실이 섞인 것이다.
+
