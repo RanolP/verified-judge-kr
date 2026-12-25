@@ -548,3 +548,19 @@ lake env lean "$D/R5_cit28.lean"
 - 처음 시간 초과한 16개 명령은 `maxHeartbeats 400000`으로 다시 돌려 적중 0, 1개는 여전히 오류(미확인)다.
 - `Infringes`와 `NotInfringes`는 배타 조건이 없다(S5).
 
+## gift2
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 26 | 18 | 65 | 39 | 399 | 0 |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 21/38. 부정 목표 개선판(2차)은 돌리지 않았다.
+- 1차에서 시간·재귀 한도 오류: 0건. 합친 전제: 명령 71개, 오류 0개, 모순이라 버린 판결 0개.
+- 시험하지 못한 갈래(8): `CivilGift#1`, `NoEffectiveGift#3`, `ReturnReliefPossible`, `IncomeTaxBar`, `CheapIssue`, `LoanLargeEnough`, `PracticeException`, `OverCharityLimit` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 26개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+**사건 전제로는 반대 증명이 시도한 방법으로는 안 나왔다.**
+
+- 합친 전제의 `¬ IncomeTaxBar`(2013두15224-4)는 다른 화제다(마).
+- `Charged`는 `NotTaxpayer`·`NoEffectiveGift`를 보지 않아 `Charged`와 `NotChargeable`이 합성 세계에서 함께 선다(S1).
+
