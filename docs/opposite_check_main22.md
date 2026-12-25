@@ -464,3 +464,11 @@ theorem opp_92Nu15352 (w : World) (h1 : Cases.C92Nu15352.I1.Findings w)
 
 걸림 2건은 (마): 2005두13148 `ResidentDeduction`(법원도 공제 대상이라 함), 97누5480 `Presumed`(금액 일부만 위법). 둘 다 대장에 `rule_gap`으로 이미 있다.
 `Presumed`는 `SmallShortfall`을, `GiftAdded`는 `GiftExcluded`를 빼지 않는다고 주석에 적혀 있다(읽기만, 증명 안 함).
+
+### gift35
+
+규칙 정의·생성자 34개 중 증명에 쓰여 시험 대상이 된 것 26개, 못 한 것 8개. 쟁점 27개(법원 결론 없음 4) 중 반대 목표를 시도한 쟁점 23개, 시도한 목표 98개, 걸린 목표 0개, 대조군 10/18.
+
+못 한 갈래(대장의 어떤 증명항도 쓰지 않아 짝지을 사건이 없음): `Amount1`, `Amount3`, `AmountGap`, `Art19`, `HighOnMarket`, `HighOnPrice`, `RatioGap`, `StakeOk`
+
+걸린 목표 없음. `Taxable`은 `Excepted`를 빼지 않는다(읽기만).
