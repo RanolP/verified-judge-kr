@@ -220,8 +220,8 @@ inductive StartsOn (w : World) : Date → Prop
       (w.tax = .income → w.permitValidYear = none) → StartsOn w (nextDay w.filingDue)
   /-- 제2항 제1호: 원천징수의무자·납세조합에 부과하는 국세는 법정 납부기한의 다음 날. -/
   | withholding : w.liable = .withholder → w.startShift = none → StartsOn w (nextDay w.withholdingDue)
-  /-- 제2항 제2호·제3호: 연장된 기한의 다음 날, 공제세액 등을 징수할 수 있는 사유가 발생한 날. -/
-  | shifted (d : Date) : w.startShift = some d → StartsOn w d
+  /-- 제2항 제2호·제3호: 연장된 기한의 다음 날, 공제세액 등을 징수할 수 있는 사유가 발생한 날. 제2차 납세의무는 `secondary`만 쓴다. -/
+  | shifted (d : Date) : w.startShift = some d → w.liable ≠ .secondary → StartsOn w d
   /-- [법리] 제2차 납세의무는 주된 납세의무와 별도로 그 성립일부터 기간이 진행한다(2006두11750, 2010두13234). -/
   | secondary : w.liable = .secondary → StartsOn w w.secondaryArose
   /-- [법리] 토지거래허가구역 안의 거래계약은 허가를 받지 않아 무효인 동안에는 양도소득이 없고, 지정 해제 등으로
