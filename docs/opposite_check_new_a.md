@@ -446,3 +446,52 @@ exit 0
 - 반대 증명: 0
 
 시도한 방법으로는 안 나왔다. 2017두65159-4의 `Imposable`은 무신고 사실이고 법원이 부정한 것은 부당한 방법의 높은 세율이다(마). 2016두35335-3의 `¬ HeavyLawful`, 2017두65159-2의 `¬ NoFilingAmount`는 다른 물음의 부정(마). 폐세계의 `MethodCorrect`는 정의가 "그 산식을 썼다는 사실이 없음"이라 당연히 선다(마).
+
+## pit94 (VerifiedJudgeKr/PIT/CapitalAsset/Rules.lean)
+
+- 규칙 갈래 18개, 시험한 갈래 18개. 못 한 갈래 없음.
+- 시험한 쟁점 17개(전제가 1개 이상). 전제가 없어 못 한 쟁점 1개.
+- 양성 대조: 증명된 쟁점 4개 중 4개의 법원 결론을 같은 자동 탐색이 다시 증명했다.
+- 반대 증명: 1 (나)
+
+**`Taxable`에 사업소득 예외가 걸려 있지 않다** (Rules.lean:215, 220) — 97누17674-1. 법원은 부동산매매업 소득이라 양도소득이 아니라고 했는데 대장 전제만으로 `Taxable`·`LandCharge`가 `BusinessExcluded`와 함께 선다.
+- 원인 (나): 예외 술어는 있으나 결론 술어가 빼지 않는다. 1987-05-30 판 소득세법에서 제20조(사업소득)와 제23조(양도소득)가 별개 소득인 것을 확인했다. 겹칠 때 사업소득으로 본다는 것은 판례 법리다.
+- **이미 알려짐**에 가깝다: ledger_gaps.txt가 "`¬ Taxable`도 성립하지 않는다"고 적었다.
+- 고칠 방향: `Taxable := (…) ∧ ¬ BusinessExcluded w`. 기댄 증명: 목표가 `Taxable`인 것 1개(2011두23016-1), `LandCharge` 1개(2013두10519-1).
+
+반대가 아니라고 본 것: 2011두18557-1의 `Taxable`은 법원이 국외자산을 전제로 한 처분을 위법이라 한 것이라 국내 주식 과세대상인 것과 모순되지 않는다(마).
+
+#### 재현 R3
+
+명령(레포 루트):
+
+```sh
+source "/Users/ranolp/Library/Application Support/rhobot/code/cache/vjk/env.sh"; export PYTHONDONTWRITEBYTECODE=1
+lake build VerifiedJudgeKr.PIT.CapitalAsset.Rules
+d=$(mktemp -d "$TMPDIR/vjk.XXXXXX")   # 아래 코드를 $d/R3.lean 으로 저장
+lake env lean "$d/R3.lean"; echo "exit $?"
+```
+
+```lean
+import VerifiedJudgeKr.PIT.CapitalAsset.Rules
+set_option linter.unusedVariables false
+namespace VJK.PIT.CapitalAsset
+
+/-- 97누17674-1: 대장 findings f1~f3, assessment a1. 법원: 부동산매매업 소득이라 양도소득이 아니다. -/
+theorem c97nu17674_taxable (w : World)
+    (f1 : w.lawBefore = some 4803) (f2 : w.transferDate = some 19881224)
+    (f3 : w.asset = some .land) (a1 : w.realEstateBusiness) :
+    Taxable w ∧ LandCharge w ∧ BusinessExcluded w := by
+  have h : LandCharge w := by simp [LandCharge, Since, f2, f3]
+  exact ⟨Or.inl h, h, a1⟩
+
+#print axioms c97nu17674_taxable
+end VJK.PIT.CapitalAsset
+```
+
+출력 원문:
+
+```
+'VJK.PIT.CapitalAsset.c97nu17674_taxable' depends on axioms: [propext, Quot.sound]
+exit 0
+```
