@@ -124,7 +124,14 @@
    ],
    "same_case_doctrine": [
     "retained_design_license"
-   ]
+   ],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s9",
+    "quote": "저작재산권(복제권)자"
+   }
   },
   {
    "id": "99마7466-2",

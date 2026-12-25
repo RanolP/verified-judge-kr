@@ -101,7 +101,15 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "편곡에 부가된 수정·증감의 구체 내용이 없다. s8의 \"차별성과 독창성이 인정\" \"고도의 창작적 노력\"은 2차적저작물성 판단 자체다. 빠진 사실: 원곡과 달라진 선율·화성·편성.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s8",
+    "quote": "복제한 그대로인 채로 다른 사람들에게 판매"
+   }
   }
  ]
 }

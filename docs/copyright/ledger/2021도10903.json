@@ -354,7 +354,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "법률의 착오의 정당한 이유는 진지한 노력을 다했는지의 판단(s41)이고, 어떤 사실이면 부정되는지의 규칙이 없다. s48은 일시적 판례만으로는 부족하다는 것이어서 다른 사정까지 배척하지 않는다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "link"
+    ],
+    "src": "s10",
+    "quote": "링크 글 게시"
+   }
   }
  ]
 }

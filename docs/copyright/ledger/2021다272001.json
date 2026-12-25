@@ -285,7 +285,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "시험 뒤 기간 제한 없는 게시가 제32조의 \"시험의 목적에 필요한 정당한 범위\"를 벗어난다는 일반 법리가 판결문에 없다. s15의 판단은 면책 배척 결론 자체다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "interactiveTransmission"
+    ],
+    "src": "s13",
+    "quote": "게시하여 누구든지 다운로드받을 수 있는 상태에 두었다"
+   }
   },
   {
    "id": "2021다272001-2",
@@ -333,7 +340,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "공정이용은 제35조의3 제2항 각 요소를 종합하는 판단이고(s24) 어떤 사실 조합이면 부정된다는 규칙이 없다. s36의 시장 대체 판단과 s41의 결론은 전제로 받지 않았다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "interactiveTransmission"
+    ],
+    "src": "s32",
+    "quote": "그대로 전송하는 것"
+   }
   },
   {
    "id": "2021다272001-4",
@@ -350,7 +364,14 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "과실을 뒷받침하는 사실이 판결문에 없다(s45는 결론). 빠진 사실: 피고가 권리관계를 알았거나 확인할 수 있었던 사정.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "interactiveTransmission"
+    ],
+    "src": "s13",
+    "quote": "게시하여 누구든지 다운로드받을 수 있는 상태에 두었다"
+   }
   }
  ]
 }

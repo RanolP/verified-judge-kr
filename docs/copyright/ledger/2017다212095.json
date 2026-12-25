@@ -287,7 +287,11 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "게임물의 창작성과 실질적 유사성이다. 구성요소·규칙·표현의 사실([s15]~[s45])은 풍부하나 \"선행 게임물과 확연히 구별되는 창작적 개성\"이라는 판단 없이 창작성을 끌어내는 일반 규칙이 없다([s12]의 법리 요건이 그 판단 자체다).",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

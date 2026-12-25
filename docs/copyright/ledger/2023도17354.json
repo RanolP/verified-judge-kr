@@ -136,7 +136,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "복제한 부분이 \"상당한 부분\"인지 판정하는 기준(s8)은 양과 질의 평가이고 임계값이 없다. s15의 유사도 수치를 상당성으로 바꾸는 규칙이 없으며 s16은 결론 자체다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s14",
+    "quote": "그대로 복제하여 사용"
+   }
   }
  ]
 }

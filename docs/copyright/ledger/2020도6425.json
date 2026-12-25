@@ -225,7 +225,15 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "부칙 제4조 제3항의 이용행위에서 빠지는지는 \"사회통념상 새로운 저작물로 볼 정도\"인지에 달려 있다(s19). 이를 아래 사실에서 판정하는 규칙이 없고, s30의 \"단정하기 어렵다\"는 그 하나로 결론이 정해지는 판단(증명 부족)이라 전제로 받지 않았다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s8",
+    "quote": "무단으로 복제·배포하는 방법"
+   }
   }
  ]
 }

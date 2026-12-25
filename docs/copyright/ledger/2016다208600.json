@@ -312,7 +312,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "기획안·체험전의 창작성과 2차적저작물성이다. 구성요소([s14]~[s17])는 사실이나 \"독자적인 표현\", \"구별되는 창작적 개성\", \"새로운 저작물이 될 수 있을 정도\"는 창작성 판단 그 자체다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s31",
+    "quote": "복제권 등의 저작재산권을 침해"
+   }
   },
   {
    "id": "2016다208600-2",
@@ -329,7 +336,14 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "선택·배열의 실질적 유사성이다. [s26]~[s29]의 사정(그대로 사용, 추가 요소 미미)에서 유사성을 끌어내려면 원고 선택·배열의 창작성이 먼저 서야 하고, 편집적 구성의 유사 규칙이 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction"
+    ],
+    "src": "s31",
+    "quote": "복제권 등의 저작재산권을 침해"
+   }
   }
  ]
 }

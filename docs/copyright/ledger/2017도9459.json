@@ -162,7 +162,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "원심의 무죄 근거가 판결문에 없다. 빠진 사실: 대상 저작물의 어느 표현에 누가 기여했는지, 공소사실에 적힌 표시·공표 행위의 내용.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   },
   {
    "id": "2017도9459-2",

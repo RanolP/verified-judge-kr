@@ -146,7 +146,11 @@
    ],
    "same_case_doctrine": [
     "retained_design_license"
-   ]
+   ],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   },
   {
    "id": "2020다240304-2",
@@ -163,7 +167,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "어떤 저작인격권이 문제였는지와 부정한 이유가 판결문에 없다. 빠진 사실: 침해되었다는 권리의 종류와 피고들의 행위.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

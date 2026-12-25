@@ -137,7 +137,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "원고 곡이 구전가요에 더한 수정·증감의 내용이 판결문에 없다. 빠진 사실: 가락·화성·리듬에서 달라진 점. s13의 \"실질적인 개변에 이르지 아니하여\"는 다툼이 된 판단 자체다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

@@ -362,7 +362,15 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "'누가 하더라도 같거나 비슷할 수밖에 없는 표현은 창작물이 아니다'는 법리는 s10에 일반 법리로 적혀 있으나 규칙에 없다. 이 사건 적용인 s16은 그 정의 문구 자체(논리구성상 달리 표현하기 어려워 같거나 비슷하게 표현될 수밖에 없다)이고 s15·s17도 창작성의 결론이어서 전제로 받지 않았다. 규칙을 더해도 전제로 받을 그 아래 단계의 사실이 없다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s42",
+    "quote": "소와당을 통하여 출판"
+   }
   },
   {
    "id": "2019다268061-2",
@@ -380,7 +388,15 @@
    "unproved_reason": "실질적 유사성을 부정한 원심의 구체적 대비가 판결문에 없다. 빠진 사실: 두 저작물의 창작적 표현 중 어느 부분이 어떻게 같고 다른지. s44의 번역 문구·오류 일치는 의거를 뒷받침할 뿐이다.",
    "doctrines_used": [],
    "note": "저작권 침해 손해배상청구 부분은 불법행위 청구와 함께 파기되었지만(s63) 침해 판단 자체는 배척되지 않았다(s23).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s42",
+    "quote": "소와당을 통하여 출판"
+   }
   }
  ]
 }

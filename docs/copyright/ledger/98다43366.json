@@ -120,7 +120,11 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "피사체를 충실하게 표현하려는 광고용 제품사진은 창작성이 없다는 것이 일반 법리로 적혀 있지 않다. s9는 고려 요소만 들고, s10의 \"창작적 노력 내지 개성을 인정하기 어렵다\"는 결론이다. 이 판결 뒤의 사진 판결들에도 이 판결을 법리로 끌어 쓰지 않았다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

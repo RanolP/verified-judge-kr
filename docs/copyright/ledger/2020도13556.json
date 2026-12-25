@@ -152,7 +152,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "편집저작물성·실질적 유사성·의거를 가르는 구체 사실이 없다. 빠진 사실: 소재의 선택·배열 가운데 어느 점이 기존 자료와 다른지, 두 교재의 어느 표현이 같은지. s14·s15·s17은 각 요건의 결론 문구다. s17의 \"참조하여 작성\"은 의거만 뒷받침한다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [],
+    "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   }
   }
  ]
 }

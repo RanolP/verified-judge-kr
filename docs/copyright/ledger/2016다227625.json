@@ -208,7 +208,15 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "의거관계만이라면 두 전제로 `Reliance w`가 나오지만 쟁점 결론은 침해다. 모형의 창작성(\"실제 건축물과 구별되는 특징이나 개성\")과 실질적 유사성(\"창작적 표현이 그대로 나타나\")은 판단 자체가 결론이라 받지 않았다. [s12]의 법리 요건 뒤 절반이 창작성 정의다.",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "act": {
+    "acts": [
+     "reproduction",
+     "distribution"
+    ],
+    "src": "s27",
+    "quote": "모형을 제작하여 판매하는 것"
+   }
   }
  ]
 }
