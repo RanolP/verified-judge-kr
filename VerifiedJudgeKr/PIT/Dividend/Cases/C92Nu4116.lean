@@ -25,23 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: actual_outlay
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이익잉여금, 자본준비금 또는 재평가적립금을 자본전입하여 무상증자" -/
   f1 : w.bonusSource = some .capitalReserve
+  /-- [s7] 원문: "1986. 12. 31. 소외 진흥요업 주식회사(이하 피합병회사라고 한다)를 흡수합병하면서" -/
+  f2 : w.date = some 19861231
 
 theorem holding (w : World) (hf : Findings w) : BonusExcluded w := by
-  exact Or.inl hf.f1
+  exact Or.inl ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    bonusSource := some .capitalReserve }
+    bonusSource := some .capitalReserve
+    date := some 19861231 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
