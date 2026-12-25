@@ -464,3 +464,18 @@ lake env lean "$D/R5_cit28.lean"
 
 - 걸린 것은 `¬ InterestIncluded`, `¬ (basis w = some .priorBookPlusDividend)`처럼 다른 화제의 부정이다(마).
 
+## cit19
+
+| 규칙 갈래 | 시험한 갈래 | 전체 쟁점 | 시험한 쟁점 | 반대 방향 시도(명령) | 반대 증명 쟁점 |
+|---:|---:|---:|---:|---:|---:|
+| 35 | 33 | 74 | 64 | 481 | 0 |
+
+- 탐색기 점검(이미 증명된 목표·부분 목표를 다시 찾는지): 45/45. 부정 목표 개선판(2차)도 돌렸다.
+- 1차에서 시간·재귀 한도 오류: 0건. 합친 전제: 명령 163개, 오류 0개, 모순이라 버린 판결 0개.
+- 시험하지 못한 갈래(2): `NotDeductible.capitalReturn`, `Deductible.publicCharge` — 이 갈래의 원자 필드를 모두 채우는 대장 전제를 가진 쟁점이 없다.
+- 시험하지 못한 쟁점 10개: 대장에 전제(findings·assessments)가 없거나 법원 결론이 방향 없음이다.
+
+**사건 전제로는 반대 증명이 시도한 방법으로는 안 나왔다.** 합친 전제에서 `Deductible`/`NotDeductible`/`Entertainment`/`InRevenueBase`가 반대 방향으로 걸린 12건은 같은 판결의 **다른 비용·거래** 쟁점 사실이 섞인 것이다(마).
+
+`Deductible`과 `NotDeductible`은 배타 조건이 없어 합성 세계에서 함께 선다(S2).
+
