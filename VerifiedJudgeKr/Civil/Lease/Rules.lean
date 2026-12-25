@@ -158,6 +158,8 @@ structure World where
   rival : Rival
   -- 상대방의 권리 취득일(`Rival`의 설명을 본다). 경매 매수인이면 소유권 취득일(대금 납부일).
   rivalDate : Option Date
+  -- 상대방의 취득이 가등기에 기한 본등기이면 그 가등기일.
+  provisionalDate : Option Date
   -- 그 경매·공매로 소멸하는 최선순위 권리(저당권, 가압류, 압류 등)의 등기일.
   seniorDate : Option Date
   -- 주택에 대한 경매신청의 등기(경매개시결정 기입등기)일(법 제8조 제1항 후단).
@@ -213,6 +215,7 @@ def World.base : World where
   fixedDate := none
   rival := .transferee
   rivalDate := none
+  provisionalDate := none
   seniorDate := none
   auctionReg := none
   demandCutoff := none
@@ -263,11 +266,19 @@ def refDate (w : World) : Option Date :=
   | .auctionBuyer => w.seniorDate
   | _ => w.rivalDate
 
+/-- 상대방의 물권 취득이 1981. 3. 5. 전 가등기에 기한 본등기가 아니다. 본등기의 순위는 가등기일이므로
+그런 상대방은 법 시행 전에 물권을 취득한 제3자다(83다카2131). 본등기로 취득할 수 있는 양수인·담보물권자에게만 묻는다. -/
+def NotPreActProvisional (w : World) : Prop :=
+  (w.rival = .transferee ∨ w.rival = .secured) → ∀ p : Nat, w.provisionalDate = some p → 19810305 ≤ p
+
+theorem notPreAct_of_auctionBuyer (w : World) (h : w.rival = .auctionBuyer) : NotPreActProvisional w := by
+  intro hk; rw [h] at hk; rcases hk with hk | hk <;> cases hk
+
 /-- 제3조 제1항의 본문 요건: 임차인이 그 상대방에게 임대차의 효력을 주장할 수 있다.
 법률 제3379호 부칙 제2항 단서: 법 시행(1981. 3. 5.) 전에 물권을 취득한 제3자에게는 효력이 없다. -/
 def Opposable (w : World) : Prop :=
   LeaseCovered w ∧ ∃ r : Nat, refDate w = some r ∧ EffectiveBefore w r ∧
-    (w.rival = .creditor ∨ w.rival = .unsecured ∨ 19810305 ≤ r)
+    (w.rival = .creditor ∨ w.rival = .unsecured ∨ 19810305 ≤ r) ∧ NotPreActProvisional w
 
 /-! ## 다툰 점을 드러내는 명제
 

@@ -256,7 +256,7 @@
     "auction_senior"
    ],
    "status": "proved",
-   "proof": "exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20140408, by simp [refDate, hf.f5, hf.f6],\n  effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide), Or.inr (Or.inr (by decide))⟩, ha.a1,\n  20140408, by simp [refDate, hf.f5, hf.f6], 20140127, by decide, ha.a2 20140127 (by decide)⟩",
+   "proof": "exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20140408, by simp [refDate, hf.f5, hf.f6],\n  effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f5⟩, ha.a1,\n  20140408, by simp [refDate, hf.f5, hf.f6], 20140127, by decide, ha.a2 20140127 (by decide)⟩",
    "model": "lessor := .nonOwner\ndelivered := some 20140127\nregistered := some 20140127\nrival := .auctionBuyer\nseniorDate := some 20140408\nrivalDate := some 20170217",
    "note": "증명은 본문 요건(인도·주민등록 2014. 1. 27. < 근저당권 등기일 2014. 4. 8.)만 쓴다. 법원의 실제 논증은 다르다: 임대인(위탁자)이 2014. 4. 8. 소유권을 회복해 임대권한을 얻은 즉시 대항력이 생겼고 같은 날의 근저당권설정등기는 그 뒤라는 것이다. 규칙은 임대권한을 얻은 시점과 같은 날 등기의 선후를 담지 못하므로(lessorAuthorized는 시점이 없다), 날짜 단위 비교로 증명된 것임을 검토자가 보아야 한다. a1·a2는 Opposable w의 증명에는 쓰이지 않고 막는 사유(NoTitle, NoNoticeBefore)가 없다는 법원 판단을 옮긴 것이며, 목표의 lessorAuthorized와 Noticed에 쓰인다. f6: 판결문은 포항서부신협의 근저당권을 '최선순위'나 '소멸'이라 부르지 않았으나, 그 근저당권자가 신청한 임의경매의 매수인에 대한 대항 여부를 이 등기와의 선후로 판단했다(s28). [다툰 점 검토 2026-12] 임대권한과 공시 효력의 취득 시점을 다퉜으므로 목표에 lessorAuthorized와 Noticed를 더했다.",
    "same_case_doctrine": []
