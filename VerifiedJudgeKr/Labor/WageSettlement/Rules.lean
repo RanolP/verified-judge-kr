@@ -105,7 +105,7 @@ structure World where
   /-- 합의로 연장한 지급기일까지 지급하지 않았는지. `some false`는 합의대로 지급되었다는 것이다. -/
   unpaidAtExtended : Option Bool
   /-- [평가] 1980. 12. 31. 전 퇴직에서, 합의한 날(`extAgreedOn`)의 합의가 청산 요구를 기준으로 하는 기한을
-  연장하기에 늦지 않았다. 언제까지 합의해야 하는지는 당시 조문에 없어 날짜로 계산하지 않는다. -/
+  연장하기에 늦지 않았다. 언제까지 합의해야 하는지는 당시 조문에 없다. 날짜로 서는 범위는 `AgreedInTime`에 있다. -/
   agreedInClaimRegime : Prop
   /-- [평가] 연장 단서가 없던 시기(1961. 12. 4. 전)의 퇴직에 관한 합의에 단서와 같은 효력을 인정한다. -/
   extensionBefore1961 : Prop
@@ -283,14 +283,17 @@ def Excused (w : World) : Prop := w.bestEfforts ∧ w.impossible
 /-- 기일 연장 합의가 기한 안에 있었다.
 [법리] 합의는 지급사유 발생일부터 14일 이내에 해야 한다. 그 뒤의 합의는 죄의 성립에 영향이 없다(97도1091).
 법원이 직접 인정했으면(`extAgreed`) 그에 따른다. 아니면 1980. 12. 31. 이후의 퇴직은 합의한 날(`extAgreedOn`)이
-14일의 말일 이전인지 계산한다. 그 전의 퇴직은 구 근로기준법 제30조의 기한이 청산 요구일부터 시작하므로
-발생일부터 세지 않고 `agreedInClaimRegime`을 받는다. -/
+14일의 말일 이전인지 계산한다. 그 전의 퇴직은 구 근로기준법 제30조의 기한이 청산 요구일부터 시작한다.
+1961. 12. 4.~1980. 12. 30. 퇴직은 요구가 퇴직보다 이를 수 없으므로, 퇴직일부터 14일 안의 합의는 요구 뒤
+14일의 말일보다 늦지 않아 날짜로 선다. 그 뒤의 합의와 1961. 12. 4. 전(기한 7일) 퇴직은
+`agreedInClaimRegime`을 받는다. -/
 def AgreedInTime (w : World) : Prop :=
   match w.extAgreed with
   | some b => b = true
   | none =>
     match w.extAgreedOn with
-    | some a => (¬ ClaimRegime w ∧ WithinPeriod w a) ∨ (ClaimRegime w ∧ w.agreedInClaimRegime)
+    | some a => (WithinPeriod w a ∧ (¬ ClaimRegime w ∨ ∀ r, w.endDate = some r → 19611204 ≤ r)) ∨
+      (ClaimRegime w ∧ w.agreedInClaimRegime)
     | none => False
 
 /-- 단서: 당사자 사이의 합의로 기일을 연장했다(근로기준법 제36조 단서, 구 근로기준법 제30조 단서,
