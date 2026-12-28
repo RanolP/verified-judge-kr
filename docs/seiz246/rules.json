@@ -73,7 +73,8 @@
   "undetermined": "결론을 내지 않았거나 이 영역의 결론이 아니다"
  },
  "whole_text_fields": [
-  "priority"
+  "priority",
+  "rectified"
  ],
  "evaluative": [
   "expected"
