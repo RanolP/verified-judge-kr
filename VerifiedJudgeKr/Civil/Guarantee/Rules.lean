@@ -14,7 +14,7 @@ import VerifiedJudgeKr.Basic
 3. **법령 규칙**(`def`). 판례에서 온 것은 `[법리]`로 표시하고 출처를 `rules.json`의 `doctrines`에 적는다.
 
 다루지 않는 것: 소멸시효 일반, 어음보증, 외국법이 준거법인 보증(규칙은 한국법이 준거법임을 전제한다), 독립적 은행보증,
-특별법 제8조 위반의 효력, 출자전환으로 받은 신주의 시가만큼 주채무가 변제된 것으로 보는 법리, 개인회생의 면책.
+특별법 제7조 제3항·제4항(고지, 변제기 연장의 통지)·제8조·제11조, 파산면책, 출자전환으로 받은 신주의 시가만큼 주채무가 변제된 것으로 보는 법리, 개인회생의 면책.
 사람 검토 전이다.
 -/
 
@@ -49,17 +49,21 @@ inductive Cut
 /-- 보증계약 하나와 그에 관한 청구 하나의 세계. -/
 structure World where
   -- 시기
-  /-- 보증계약을 체결한 날. 기간을 갱신했으면 마지막 갱신일. 부칙의 적용례가 이 날을 기준으로 한다. -/
+  /-- 보증계약을 체결한 날. -/
   madeOn : Date
-  /-- 보증기간을 갱신한 계약이다. -/
+  /-- 보증기간을 갱신했다. -/
   renewed : Bool
+  /-- 마지막으로 갱신한 날. 갱신했을 때만 뜻이 있다. -/
+  renewedOn : Date
   /-- 자기 재산의 한도에서만 책임지는 물상보증이 아니라 보증채무를 지는 약정이다. -/
   personal : Bool
   -- 방식
   /-- 보증에 관한 서면(종이 문서)이 있다. -/
   writing : Bool
-  /-- 보증의 의사가 전자적 형태로 표시되었다. -/
+  /-- 보증의 의사가 전자문서로 표시되었다. -/
   electronic : Bool
+  /-- [평가] 그 전자문서는 보증인이 자기의 영업 또는 사업으로 작성한 것이다(전자문서 및 전자거래 기본법 제4조 제2항). -/
+  eBusiness : Prop
   /-- 서면의 보증인 이름을 누가 자필로 썼는지. -/
   signMark : Mark
   /-- 서면의 보증인 기명날인을 누가 했는지. -/
@@ -70,12 +74,15 @@ structure World where
   expresses : Prop
   /-- [평가] 다른 사람이 한 기명날인이 보증인에게서 받은 권한에 따른 것이다. -/
   sealAuthorized : Prop
-  /-- [평가] 2016. 2. 4. 전의 특별법 제3조에서도 전자적 형태의 의사표시가 효력이 없다.
-  그때의 문언을 확인하지 못해 정하지 않는다. -/
-  electronicBarredBefore2016 : Prop
+  /-- [평가] 2016. 2. 4. 전의 특별법 제3조에서는 그 전자문서도 서면이다. 그때의 문언을 확인하지 못해 정하지 않는다. -/
+  electronicOkBefore2016 : Prop
+  /-- [평가] 2016. 2. 4. 전의 특별법에서도 이행한 한도에서는 방식의 하자를 주장할 수 없다. 옛 제3조 제3항을 확인하지 못했다. -/
+  invokeBarredBefore2016 : Prop
   -- 최고액
   /-- [평가] 불확정한 다수의 채무(계속적 거래 등에서 생기는 채무)에 대한 보증이다. -/
   openEnded : Prop
+  /-- [평가] 보증한 주채무가 액이 확정된 채무다. 근보증이 아니라는 것만으로 확정된 채무인 것은 아니다. -/
+  fixedDebt : Prop
   /-- 보증하는 채무의 최고액이 보증인이 기명날인·서명한 서면에 금액으로 적혀 있다. -/
   capStated : Bool
   /-- 그 서면에 주채무의 원본 금액이 적혀 있다. -/
@@ -98,8 +105,11 @@ structure World where
   periodAgreed : Bool
   /-- 약정한 보증기간의 말일. 약정이 있을 때만 뜻이 있다. -/
   periodEnd : Date
-  /-- 갱신한 계약에서, 처음 체결할 때의 보증기간(년). -/
+  /-- 갱신한 계약에서, 처음 체결할 때의 보증기간(년). 달 단위로 정한 기간은 나타내지 못한다. -/
   firstYears : Nat
+  /-- [평가] 2010. 6. 25. 전에 기간 약정 없이 갱신한 계약에서, 청구된 주채무가 간주 기간이 끝난 뒤에 발생했다.
+  그때의 제7조 제2항을 확인하지 못해 기간을 정하지 않는다. -/
+  overAfterOldRenewal : Prop
   /-- 청구된 주채무가 발생한 날. -/
   debtArose : Date
   -- 통지의무
@@ -158,8 +168,11 @@ def fundFrom : Date := 20130528
 /-- 민법 제428조의2 등의 시행일. -/
 def civilFrom : Date := 20160204
 
+/-- 날짜 `d` 이후 체결하거나 기간을 갱신한 계약이다. 갱신했는지 모르면 체결일만으로 아니라고 할 수 없다. -/
+def FromDate (w : World) (d : Date) : Prop := d ≤ w.madeOn ∨ (w.renewed = true ∧ d ≤ w.renewedOn)
+
 /-- 민법 제428조의2·제428조의3·제436조의2가 적용되는 보증계약이다. -/
-def CivilRegime (w : World) : Prop := civilFrom ≤ w.madeOn ∧ w.personal = true
+def CivilRegime (w : World) : Prop := FromDate w civilFrom ∧ w.personal = true
 
 /-- 특별법 제2조 제1호가 보증인에서 뺀 사람이다. -/
 def Excluded (w : World) : Prop :=
@@ -168,33 +181,37 @@ def Excluded (w : World) : Prop :=
 /-- 특별법이 적용되는 보증이다: 제2조 제1호·제2호와 법률 제8918호 부칙 제2항.
 물상보증은 제2조가 말하는 보증채무가 아니다([법리] 2014다83142). -/
 def SpecialRegime (w : World) : Prop :=
-  specialFrom ≤ w.madeOn ∧ w.personal = true ∧ w.moneyDebt = true ∧ ¬ Excluded w
+  FromDate w specialFrom ∧ w.personal = true ∧ w.moneyDebt = true ∧ ¬ Excluded w
 
 /-- 서면 방식이 효력 요건인 계약이다: 민법 제428조의2, 또는 옛 특별법 제3조(2016. 2. 4. 전 계약). -/
 def FormRegime (w : World) : Prop := CivilRegime w ∨ SpecialRegime w
 
 /-! ## 보증의 방식: 민법 제428조의2, 옛 특별법 제3조 -/
 
-/-- 보증인의 서명이 있다. [법리] 보증인이 직접 이름을 써야 하고 남이 대신 쓴 것은 서명이 아니다(2016다233576). -/
+/-- 보증인의 서명이 있다. [법리] 원칙적으로 보증인이 직접 이름을 써야 하고 남이 대신 쓴 것은 서명이 아니다(2016다233576). -/
 def Signed (w : World) : Prop := w.signMark = .self
 
 /-- 보증인의 기명날인이 있다. [법리] 권한을 받은 사람이 대행해도 된다(2018다282473). -/
 def Sealed (w : World) : Prop := w.sealMark = .self ∨ (w.sealMark = .other ∧ w.sealAuthorized)
 
-/-- 전자적 형태여서 효력이 없다(민법 제428조의2 제1항 단서). -/
-def ElectronicBar (w : World) : Prop :=
-  w.electronic = true ∧ (CivilRegime w ∨ w.electronicBarredBefore2016)
+/-- 서면이 있다: 종이 문서이거나, 서면으로 보는 전자문서다. 전자적 형태의 보증은 효력이 없으나(민법 제428조의2
+제1항 단서), 보증인이 자기의 영업·사업으로 작성한 전자문서는 서면으로 본다(전자문서 및 전자거래 기본법 제4조 제2항,
+법률 제13768호, 2016. 2. 4. 시행). 종이 서면을 따로 갖췄으면 전자문서가 더 있어도 상관없다. -/
+def InWriting (w : World) : Prop :=
+  w.writing = true ∨
+  (w.electronic = true ∧ ((CivilRegime w ∧ w.eBusiness) ∨ (¬ CivilRegime w ∧ w.electronicOkBefore2016)))
 
-/-- 방식을 갖췄다(제1항). 불리한 변경(제2항)은 변경의 서면을 놓고 같은 술어로 본다. -/
-def FormMet (w : World) : Prop :=
-  w.writing = true ∧ w.expresses ∧ (Signed w ∨ Sealed w) ∧ ¬ ElectronicBar w
+/-- 방식을 갖췄다(제1항). 불리한 변경(제2항)도 변경의 서면에 같은 요건을 요구하지만, 변경만 무효가 되므로 따로 옮기지 않았다. -/
+def FormMet (w : World) : Prop := InWriting w ∧ w.expresses ∧ (Signed w ∨ Sealed w)
 
 /-- 방식을 갖추지 못해 보증의 효력이 없다. 이행한 한도에서 무효를 주장할 수 없다는 제3항은 `InvokeBarred`가 본다.
 그래서 `FormVoid w`만 증명한 것은 약한 목표다. -/
 def FormVoid (w : World) : Prop := FormRegime w ∧ ¬ FormMet w
 
-/-- 방식의 하자가 있어도 이미 이행한 한도에서는 보증인이 무효를 주장할 수 없다(제3항). -/
-def InvokeBarred (w : World) : Prop := w.performed = true
+/-- 방식의 하자가 있다면, 이미 이행한 한도에서는 보증인이 무효를 주장할 수 없다(민법 제428조의2 제3항).
+방식의 하자가 있는지는 말하지 않는다. -/
+def InvokeBarred (w : World) : Prop :=
+  w.performed = true ∧ (CivilRegime w ∨ w.invokeBarredBefore2016)
 
 /-! ## 최고액: 민법 제428조의3, 특별법 제4조·제6조 -/
 
@@ -206,9 +223,10 @@ def CapVoid (w : World) : Prop :=
   (CivilRegime w ∨ SpecialRegime w) ∧ w.openEnded ∧ ¬ CapSpecified w
 
 /-- 특별법 제4조의 요건(보증채무의 최고액을 서면으로 특정)을 갖췄다. 어긴 때의 효력은 제4조에 없다.
-[법리] 확정된 주채무의 일반 보증이면 서면에 원본 금액이 적힌 것으로 되고 이자 등을 따로 특정하지 않아도 된다(2013다23372). -/
+[법리] 확정된 주채무의 일반 보증이면 서면에 원본 금액이 명확하게 적힌 것으로 되고 이자 등을 따로 특정하지 않아도 된다
+(2013다23372). 그 판결이 말한 "다른 특별한 사정"은 보지 않으므로 약한 목표다. -/
 def Article4Met (w : World) : Prop :=
-  CapSpecified w ∨ (¬ w.openEnded ∧ w.principalStated = true)
+  CapSpecified w ∨ (w.fixedDebt ∧ w.principalStated = true)
 
 /-! ## 보증기간: 특별법 제7조 -/
 
@@ -216,22 +234,34 @@ def Article4Met (w : World) : Prop :=
 제2항의 이 문언은 법률 제10186호(2010. 6. 25. 시행)의 것이다. -/
 def presumedYears (w : World) : Nat := if w.renewed then w.firstYears else 3
 
-/-- 간주되는 기간의 말일. 햇수를 더한 `YYYYMMDD`가 첫날을 빼고 센 기간의 말일이다(민법 제157조·제160조). -/
-def presumedEnd (w : World) : Date := w.madeOn + 10000 * presumedYears w
+/-- 윤년이다(그레고리력). -/
+def leap (y : Nat) : Bool := y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
 
-/-- 기간 약정이 없어 특별법 제7조가 기간을 정한다. 갱신한 계약은 개정 제7조 제2항이 적용되는 때만 다룬다. -/
+/-- 날짜 `d`에서 첫날을 빼고 센 `n`년의 말일(민법 제157조·제160조). 햇수를 더한 날과 같되, 평년 2월 28일에서
+윤년으로 가면 기산일이 3월 1일이므로 말일은 2월 29일이다. -/
+def yearsEnd (d : Date) (n : Nat) : Date :=
+  if d % 10000 = 228 ∧ leap d.year = false ∧ leap (d.year + n) = true then d + 10000 * n + 1 else d + 10000 * n
+
+/-- 간주되는 기간의 말일. 갱신한 기간은 갱신한 날부터 센다(조문에 기산점이 없다. 만료 전에 미리 갱신한 때는 다를 수 있다). -/
+def presumedEnd (w : World) : Date :=
+  yearsEnd (if w.renewed then w.renewedOn else w.madeOn) (presumedYears w)
+
+/-- 기간 약정이 없어 특별법 제7조가 기간을 정하고, 그 기간을 이 규칙으로 셀 수 있다. -/
 def Presumed (w : World) : Prop :=
-  SpecialRegime w ∧ w.periodAgreed = false ∧ (w.renewed = false ∨ reliefFrom ≤ w.madeOn)
+  SpecialRegime w ∧ w.periodAgreed = false ∧ (w.renewed = false ∨ reliefFrom ≤ w.renewedOn)
 
 /-- 청구된 주채무가 보증기간이 끝난 뒤에 발생해 보증책임이 미치지 않는다.
 [법리] 제7조 제1항의 보증기간은 보증책임을 지는 주채무의 발생기간이고 보증채무의 존속기간이 아니다(2018다42231).
 그래서 청구한 날이 아니라 주채무가 발생한 날을 본다. 기간 안에 이행기가 오거나 보증사고가 나야 책임지기로 한
-은행 지급보증 같은 약정은 다루지 않는다. -/
+은행 지급보증 같은 약정은 다루지 않는다. 판결이 말한 "특별한 사정"도 보지 않는다. -/
 def AfterPeriod (w : World) : Prop :=
-  (w.periodAgreed = true ∧ w.periodEnd < w.debtArose) ∨ (Presumed w ∧ presumedEnd w < w.debtArose)
+  (w.periodAgreed = true ∧ w.periodEnd < w.debtArose) ∨ (Presumed w ∧ presumedEnd w < w.debtArose) ∨
+  (SpecialRegime w ∧ w.periodAgreed = false ∧ w.renewed = true ∧ w.renewedOn < reliefFrom ∧ w.overAfterOldRenewal)
 
-/-- 기간 약정이 없다면(제7조가 기간을 정하더라도) 청구된 주채무는 보증기간 안의 것이다. 기간 약정의 유무는 말하지 않는다. -/
-def PresumedPeriodNoBar (w : World) : Prop := w.periodAgreed = false → ¬ AfterPeriod w
+/-- 기간 약정이 없고 갱신하지 않았다면(제7조 제1항이 3년을 정하더라도) 청구된 주채무는 보증기간 안의 것이다.
+약정과 갱신의 유무는 말하지 않으므로 약한 목표다. -/
+def PresumedPeriodNoBar (w : World) : Prop :=
+  w.periodAgreed = false → w.renewed = false → ¬ AfterPeriod w
 
 /-! ## 채권자의 통지의무: 특별법 제5조, 민법 제436조의2 -/
 
@@ -260,9 +290,10 @@ def MayReduce (w : World) : Prop := CivilBreach w ∧ w.loss
 
 /-- 주채무의 감면이 보증채무에 미치지 않는 법정 예외: 회사정리법(2006. 4. 1. 폐지) 제240조 제2항, 채무자 회생 및
 파산에 관한 법률 제250조 제2항. 신용보증기금·기술보증기금이 채권자이고 그 법의 특칙(신용보증기금법 제30조의3,
-기술보증기금법 제37조의3)이 적용되면 예외가 아니다. 특칙은 회생계획만 말하고, 시행(2013. 5. 28. 법률 제11844호·제11843호) 후
-처음 회생계획인가결정을 받은 때부터 적용한다(각 부칙 제2조).
-[법리] 그 특칙은 지역신용보증재단에 유추적용하지 않는다(2019다226135). -/
+기술보증기금법 제37조의3)이 적용되면 예외가 아니다. 특칙은 회생계획과 파산면책을 말하며, 시행(2013. 5. 28. 법률 제11844호·제11843호) 후
+처음 인가결정을 받은 회생계획부터 적용한다(각 부칙 제2조). 회사정리법의 정리계획에는 미치지 않는다. 파산면책은 옮기지 않았다.
+[법리] 그 특칙은 지역신용보증재단에 유추적용하지 않는다(2019다226135).
+[법리] 채권자와 주채무자의 합의(기업개선작업약정)에 따른 감면은 예외가 아니다(2004다46601). -/
 def PlanException (w : World) : Prop :=
   w.cut = .reorgPlan ∨
   (w.cut = .plan ∧ ¬ (w.nationalFund = true ∧ fundFrom ≤ w.planOn ∧ w.fundReduction))
@@ -271,23 +302,30 @@ def PlanException (w : World) : Prop :=
 보증인이 감면과 관계없이 책임지기로 한 따로의 약정이 없다는 것까지 말하지는 않으므로 약한 목표다. -/
 def CutReaches (w : World) : Prop := w.cut ≠ .absent ∧ ¬ PlanException w
 
-/-- 보증채무의 한도가 되는 주채무의 액. -/
+/-- 보증채무의 한도가 되는 액. 기금 특칙이 적용되면 연대보증채무도 주채무와 같은 비율로 줄어든다
+(나누어떨어지지 않는 액은 나타내지 못한다). -/
 def ceilingAmount (w : World) (n : Won) : Prop :=
-  (PlanException w ∧ n = w.uncutPrincipal) ∨ (¬ PlanException w ∧ n = w.principal)
+  (PlanException w ∧ n = w.uncutPrincipal) ∨
+  (¬ PlanException w ∧ w.cut ≠ .plan ∧ n = w.principal) ∨
+  (¬ PlanException w ∧ w.cut = .plan ∧ 0 < w.uncutPrincipal ∧ n * w.uncutPrincipal = w.burden * w.principal)
 
-/-- 보증인의 부담이 주채무보다 무거워 주채무의 한도로 줄어든다. -/
+/-- 보증인의 부담이 주채무보다 무거워 주채무의 한도로 줄어든다. 액만 보고 이행기·조건 같은 형태는 보지 않는다.
+따로의 약정이 없다는 것까지 말하지 않으므로 약한 목표다. -/
 def Reduced (w : World) : Prop := ∃ n, ceilingAmount w n ∧ n < w.burden
 
 /-- 주채무의 변경으로 보증채무가 소멸한다.
 [법리] 보증인의 동의 없이 주채무가 바뀌어 실질적 동일성을 잃으면 소멸하고, 동일성이 있으면 가중된 때는
-바뀌기 전 내용으로, 줄어든 때는 바뀐 내용으로 책임진다(97다1013, 2001다628). 줄어든 때는 `Reduced`가 본다.
+바뀌기 전 내용으로, 줄어든 때는 바뀐 내용으로 책임진다(97다1013. 줄어든 때는 2001다628도). 줄어든 때는 `Reduced`가 본다.
 가중된 부분에 책임이 없다는 결론은 옮기지 않았다. 보증인이 동의한 변경도 이 술어의 대상이 아니다. -/
 def Extinguished (w : World) : Prop := w.changed = true ∧ w.identityLost
 
 /-! ## 규칙에 관한 정리 -/
 
-theorem not_special_of_before (w : World) (h : w.madeOn < specialFrom) : ¬ SpecialRegime w :=
-  fun s => absurd s.1 (Nat.not_le.mpr h)
+theorem not_fromDate (w : World) {d : Date} (h : w.madeOn < d) (hr : w.renewed = false) : ¬ FromDate w d :=
+  fun f => f.elim (fun a => absurd a (Nat.not_le.mpr h)) fun a => by have := a.1; rw [hr] at this; cases this
+
+theorem not_special_of_before (w : World) (h : w.madeOn < specialFrom) (hr : w.renewed = false) :
+    ¬ SpecialRegime w := fun s => not_fromDate w h hr s.1
 
 theorem not_special_of_collateral (w : World) (h : w.personal = false) : ¬ SpecialRegime w :=
   fun s => by have := s.2.1; rw [h] at this; cases this
@@ -295,15 +333,15 @@ theorem not_special_of_collateral (w : World) (h : w.personal = false) : ¬ Spec
 theorem not_special_of_excluded (w : World) (h : Excluded w) : ¬ SpecialRegime w :=
   fun s => s.2.2.2 h
 
-theorem not_civil_of_before (w : World) (h : w.madeOn < civilFrom) : ¬ CivilRegime w :=
-  fun c => absurd c.1 (Nat.not_le.mpr h)
+theorem not_civil_of_before (w : World) (h : w.madeOn < civilFrom) (hr : w.renewed = false) :
+    ¬ CivilRegime w := fun c => not_fromDate w h hr c.1
 
 /-- 방식을 갖췄으면 어느 법이 적용되든 방식 때문에 무효가 되지 않는다. -/
 theorem not_formVoid_of_met (w : World) (h : FormMet w) : ¬ FormVoid w := fun v => v.2 h
 
-/-- 서면이 없으면 방식을 갖추지 못했다. -/
-theorem not_formMet_of_no_writing (w : World) (h : w.writing = false) : ¬ FormMet w :=
-  fun m => by have := m.1; rw [h] at this; cases this
+/-- 종이 서면도 전자문서도 없으면 방식을 갖추지 못했다. -/
+theorem not_formMet_of_no_writing (w : World) (h : w.writing = false) (he : w.electronic = false) : ¬ FormMet w :=
+  fun m => m.1.elim (fun a => by rw [h] at a; cases a) fun a => by have := a.1; rw [he] at this; cases this
 
 /-- 보증의 의사가 서면에 표시되지 않았으면 방식을 갖추지 못했다. -/
 theorem not_formMet_of_not_expressed (w : World) (h : ¬ w.expresses) : ¬ FormMet w := fun m => h m.2.1
@@ -326,16 +364,20 @@ theorem cutReaches_of_agreement (w : World) (h : w.cut = .agreement) : CutReache
 def World.base : World where
   madeOn := 20170101
   renewed := false
+  renewedOn := 20170101
   personal := true
   writing := false
   electronic := false
+  eBusiness := False
   signMark := .absent
   sealMark := .absent
   performed := false
   expresses := False
   sealAuthorized := False
-  electronicBarredBefore2016 := False
+  electronicOkBefore2016 := False
+  invokeBarredBefore2016 := False
   openEnded := False
+  fixedDebt := False
   capStated := false
   principalStated := false
   capFixed := False
@@ -346,6 +388,7 @@ def World.base : World where
   periodAgreed := false
   periodEnd := 20200101
   firstYears := 3
+  overAfterOldRenewal := False
   debtArose := 20170101
   bank := false
   arrearsMonths := 0

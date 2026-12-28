@@ -35,8 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.moneyDebt = true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : specialFrom ≤ w.madeOn ∧ w.personal = true ∧ w.moneyDebt = true := by
-  exact ⟨Nat.le_trans (by decide) hf.f1.1, hf.f2, hf.f3⟩
+theorem partial_holding (w : World) (hf : Findings w) : FromDate w specialFrom ∧ w.personal = true ∧ w.moneyDebt = true := by
+  exact ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -83,7 +83,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : FormRegime w ∧ ¬ Signed w := by
-  refine ⟨Or.inr ⟨Nat.le_trans (by decide) hf.f1.1, hf.f2, hf.f3, ha.a1⟩, ?_⟩
+  refine ⟨Or.inr ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), hf.f2, hf.f3, ha.a1⟩, ?_⟩
   intro h
   simp [Signed, hf.f5] at h
 
@@ -133,7 +133,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : SpecialRegime w ∧ w.openEnded ∧ w.capStated = false := by
-  exact ⟨⟨Nat.le_trans (by decide) hf.f1.1, hf.f2, hf.f3, ha.a1⟩, ha.a2, hf.f4⟩
+  exact ⟨⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), hf.f2, hf.f3, ha.a1⟩, ha.a2, hf.f4⟩
 
 #assert_no_extra_axioms partial_holding
 

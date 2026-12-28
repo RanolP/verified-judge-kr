@@ -269,15 +269,15 @@
      "name": "f3",
      "src": "s22",
      "quote": "강제조정결정(이하 ‘이 사건 강제조정결정’이라고만 한다)을 하였고, 그 결정은 그 무렵 확정되었다",
-     "prop": "w.cut = .agreement"
+     "prop": "w.cut ≠ .plan ∧ w.cut ≠ .reorgPlan"
     }
    ],
    "assessments": [],
    "goal": "Reduced w",
    "status": "proved",
-   "proof": "refine ⟨w.principal, Or.inr ⟨not_planException w (by rw [hf.f3]; decide) (by rw [hf.f3]; decide), rfl⟩, ?_⟩\nhave h1 := hf.f1\nhave h2 := hf.f2\nexact Int.lt_of_lt_of_le (by rw [h2]; decide) h1",
+   "proof": "refine ⟨w.principal, Or.inr (Or.inl ⟨not_planException w hf.f3.1 hf.f3.2, hf.f3.1, rfl⟩), ?_⟩\nhave h1 := hf.f1\nhave h2 := hf.f2\nexact Int.lt_of_lt_of_le (by rw [h2]; decide) h1",
    "model": "burden := 50000000\nprincipal := 48500000\ncut := .agreement",
-   "note": "원금만 견준다. 강제조정결정의 확정은 재판상 화해와 같은 효력이 있어 합의에 따른 감축으로 옮겼다. 지연손해금은 burden에 더해질 뿐이어서 부등식으로 적었다.",
+   "note": "약한 목표다. 액은 강제조정결정이 확정된 때의 원금으로 견준다(그 뒤의 변제는 넣지 않았다). 강제조정결정은 도산절차의 계획이 아니라는 것만 전제로 두었다. 연대보증인에 대한 판결이 이미 확정되었어도 감축이 미친다는 부분은 규칙이 다루지 않아 증명하지 않았다.",
    "same_case_doctrine": []
   }
  ]

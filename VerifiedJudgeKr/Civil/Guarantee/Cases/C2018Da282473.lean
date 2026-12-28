@@ -26,14 +26,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: seal_by_agent
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "2016. 10. 5.경 이 사건 계약서를 작성하였고" -/
   f1 : w.writing = true
   /-- [s8] 원문: "소외 2가 이 사건 계약서의 연대보증인란에 연대보증의 의사로 피고의 명판과 법인인감도장을 날인한" -/
   f2 : w.sealMark = .other
-  /-- [s21] 원문: "이 사건 계약서의 연대보증인란에 피고의 명판과 법인인감도장을 날인한" -/
-  f3 : w.electronic = false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -43,10 +41,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.sealAuthorized
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FormVoid w := by
-  refine not_formVoid_of_met w ⟨hf.f1, ha.a1, Or.inr (Or.inr ⟨hf.f2, ha.a2⟩), fun e => ?_⟩
-  have h := e.1
-  rw [hf.f3] at h
-  cases h
+  exact not_formVoid_of_met w ⟨Or.inl hf.f1, ha.a1, Or.inr (Or.inr ⟨hf.f2, ha.a2⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +54,7 @@ def model : World :=
     sealAuthorized := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -94,10 +89,8 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : CivilRegime w ∧ w.openEnded ∧ w.capStated = false := by
-  refine ⟨⟨?_, hf.f2⟩, ha.a1, hf.f3⟩
-  have h := hf.f1.1
-  simp only [civilFrom]
-  exact Nat.le_trans (by decide) h
+  refine ⟨⟨Or.inl ?_, hf.f2⟩, ha.a1, hf.f3⟩
+  exact Nat.le_trans (by decide) hf.f1.1
 
 #assert_no_extra_axioms partial_holding
 

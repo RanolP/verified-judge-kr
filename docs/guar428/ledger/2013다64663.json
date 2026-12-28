@@ -127,10 +127,6 @@
     }
    ],
    "unproved_reason": "법원이 피고가 사업을 영위하기 위해 건물을 신축했는지 심리하지 않았다는 이유로 파기환송해 특별법이 적용되는지 정하지 않았다. 피고의 사업과 관련된 채무일 '가능성이 있다'고만 했으므로 otherExcluded를 전제로 받지 않았다.",
-   "partial": {
-    "goal": "w.personal = true ∧ w.moneyDebt = true",
-    "proof": "exact ⟨hf.f1, hf.f2⟩"
-   },
    "model": "debtorEnterprise := true",
    "note": "연대보증을 한 사실은 대법원도 인정했다(s11). 2011. 3. 9.은 공급계약일로 적혀 있고 보증일은 따로 적혀 있지 않아 madeOn은 옮기지 않았다. 원심의 최고액 미기재 인정과 무효 판단은 파기된 부분이고 이 쟁점에 쓰이지 않아 옮기지 않았다.",
    "court_conclusion": "undetermined",

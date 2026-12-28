@@ -729,7 +729,7 @@
    "unproved_reason": "순환. 남은 다툼이 소외 7의 기명날인이 원고에게서 받은 권한에 따른 것인지이고, 위임을 인정하기 부족하다는 법원의 답은 평가 술어 sealAuthorized의 부정과 같다. 그 판단을 전제로 받지 않는다.",
    "partial": {
     "goal": "FormRegime w ∧ ¬ Signed w ∧ w.sealMark = .other",
-    "proof": "refine ⟨Or.inl ⟨Nat.le_trans (by decide) hf.f1.1, hf.f2⟩, ?_, hf.f5⟩\nintro h\nsimp [Signed, hf.f4] at h"
+    "proof": "refine ⟨Or.inl ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), hf.f2⟩, ?_, hf.f5⟩\nintro h\nsimp [Signed, hf.f4] at h"
    },
    "note": "민법 제428조의2가 적용되는 계약이고 보증인의 서명이 없다는 것(자필 간주 주장 배척)은 부분 증명했다. 대부업법의 자필 간주 규정, 표현대리, 추인은 규칙 밖이다.",
    "same_case_doctrine": []

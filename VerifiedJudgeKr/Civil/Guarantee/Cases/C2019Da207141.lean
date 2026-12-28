@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.renewed = false → presumedEnd w = 20120806 := by
   intro hr
-  simp [presumedEnd, presumedYears, hr, hf.f1]
+  simp [presumedEnd, presumedYears, yearsEnd, leap, Date.year, hr, hf.f1]
 
 #assert_no_extra_axioms partial_holding
 

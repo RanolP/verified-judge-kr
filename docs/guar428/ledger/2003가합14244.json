@@ -274,10 +274,6 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "출자전환으로 받은 신주의 시가 상당액만큼 변제된 것으로 본다는 법리가 규칙에 없다. 신주 수(307주)와 시가(1주 5,000원)는 인정사실에 있으나 w.uncutPrincipal과 잇는 규칙이 없고, 공제한 뒤의 잔액을 전제로 받으면 순환이다.",
-   "partial": {
-    "goal": "PlanException w",
-    "proof": "exact Or.inl hf.f1"
-   },
    "model": "cut := .reorgPlan\nburden := 170805853",
    "note": "부분 증명은 한도가 감면 전 주채무액(변제된 만큼만 줄어든 액)이라는 데까지다. f2는 출자전환 전에 남아 있던 대출원금이고 이자가 더해질 뿐이어서 부등식으로 적었다.",
    "same_case_doctrine": []

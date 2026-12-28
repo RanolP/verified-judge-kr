@@ -335,12 +335,6 @@
      "src": "s20",
      "quote": "자신의 이름을 직접 기재하여 서명하기에 이른 것이다",
      "prop": "w.signMark = .self"
-    },
-    {
-     "name": "f4",
-     "src": "s20",
-     "quote": "위 차용증 중 ‘채무자’란의 소외 회사 명판이 찍힌 자리 옆에 자신의 이름을 직접 기재하여 서명하기에",
-     "prop": "w.electronic = false"
     }
    ],
    "assessments": [],
@@ -351,8 +345,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환. 다툰 점이 차용증에 보증의 의사가 표시되었는지이고 법원의 답이 곧 평가 술어 expresses 하나다. 이를 판단 전제로 받으면 결론을 되풀이하게 되어 받지 않았다. 서면, 자필 서명, 전자적 형태가 아님은 사실에서 부분 증명했다.",
    "partial": {
-    "goal": "w.writing = true ∧ Signed w ∧ ¬ ElectronicBar w",
-    "proof": "refine ⟨hf.f2, hf.f3, fun e => ?_⟩\nhave h := e.1\nrw [hf.f4] at h\ncases h"
+    "goal": "InWriting w ∧ Signed w",
+    "proof": "exact ⟨Or.inl hf.f2, hf.f3⟩"
    },
    "model": "madeOn := 20100331\nwriting := true\nsignMark := .self",
    "note": "보증일은 피고가 500만 원 대여시(s20)에 서명했다는 인정과 대여일(s18)을 합쳐 옮겼다. 명판이 찍힌 차용증의 그 옆에 직접 이름을 썼다는 인정에서 종이 문서이고 전자적 형태가 아니라고 옮겼다. 원심(a15, a16)의 인정사실도 같다. 피고가 소외 회사의 이사 직함을 사용했다는 인정이 있으나 대법원은 특별법 적용 제외(제2조 제1호)를 판단하지 않았고, 직함 사용은 이사라는 인정이 아니어서 officer로 옮기지 않았다.",
@@ -383,7 +377,7 @@
      "name": "a1",
      "src": "s21",
      "quote": "위 차용금 등 합계 2,450만 원의 소외 회사 채무를 보증하는 의사로 위 차용증에 서명하였다고 봄이 상당하다",
-     "prop": "¬ w.openEnded"
+     "prop": "w.fixedDebt"
     }
    ],
    "goal": "Article4Met w",
@@ -392,7 +386,7 @@
    ],
    "status": "proved",
    "proof": "exact Or.inr ⟨ha.a1, hf.f1⟩",
-   "model": "principalStated := true",
+   "model": "principalStated := true\nfixedDebt := True",
    "note": "이 판결이 세운 법리(확정된 주채무의 일반 보증이면 원본 금액의 기재로 제4조 요건을 갖춘다)로 증명했다. a1은 액수와 변제기가 정해진 채무의 보증이라는 원심 판단을 대법원이 수긍한 것이고, 이 점은 다투어지지 않았다. a1만으로 센 목표 ¬ CapVoid w도 나오지만 그것은 제6조(근보증)에 관한 것이고 피고가 내세운 무효 사유는 제4조 위반이므로, 다툼에 맞는 Article4Met w를 목표로 했다.",
    "same_case_doctrine": [
     "principal_is_cap"

@@ -35,14 +35,17 @@ structure Findings (w : World) : Prop where
   f2 : w.debtArose ≤ 20090714
 
 theorem holding (w : World) (hf : Findings w) : PresumedPeriodNoBar w := by
-  intro hp h
-  rcases h with ⟨h1, _⟩ | ⟨_, h2⟩
+  intro hp hr h
+  rcases h with ⟨h1, _⟩ | ⟨_, h2⟩ | ⟨_, _, h3, _⟩
   · rw [hp] at h1
     cases h1
-  · have hm := hf.f1
-    have hd := hf.f2
-    simp only [presumedEnd, hm] at h2
-    exact absurd (Nat.lt_of_lt_of_le h2 hd) (Nat.not_lt.mpr (Nat.le_add_right _ _))
+  · have hd := hf.f2
+    have he : presumedEnd w = 20120714 := by
+      simp [presumedEnd, presumedYears, yearsEnd, leap, Date.year, hr, hf.f1]
+    rw [he] at h2
+    exact absurd (Nat.lt_of_lt_of_le h2 hd) (by decide)
+  · rw [hr] at h3
+    cases h3
 
 #assert_no_extra_axioms holding
 

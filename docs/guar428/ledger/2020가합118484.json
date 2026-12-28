@@ -349,16 +349,22 @@
      "src": "s17",
      "quote": "피고(당시 기술신용보증기금. 기술신용보증기금법이 2016. 3. 29. 기술보증기금법으로 개정되어 2016. 9. 30. 시행되면서 피고가 되었다. 명칭 변경 전후를 모두 피고라 한다)는 2015. 5. 12. 기보그린과, 기보그린이 피고에게 부담하는 구상채무의 일부 변제에 갈음하여 이 사건 사채채권 및 (회사명 생략)의 주식 142,410주(위 출자전환으로 인해 취득한 것으로 보인다)를 양도받는 내용의 대물변제계약을 체결하였고, 이에 따라 기보그린이 피고에게 (회사명 생략)에 대한 회생채권을 모두 양도한 후",
      "prop": "w.nationalFund = true"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "2014. 7. 21. 회생계획인가 결정을 각 받았는데",
+     "prop": "w.planOn = 20140721"
     }
    ],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환. 다툰 점이 곧 인가 뒤에 채권을 양수한 기술보증기금에도 특칙이 적용되는지(w.fundReduction)이다. 특칙이 인가 시점의 채권자가 기금일 것을 요구한다는 규칙과 채권을 양수한 시기를 말하는 값이 없어 ¬ w.fundReduction을 사실에서 끌어내지 못한다.",
    "partial": {
-    "goal": "w.cut = .plan",
-    "proof": "exact hf.f1"
+    "goal": "¬ w.fundReduction → ¬ CutReaches w",
+    "proof": "intro h c\nexact c.2 (Or.inr ⟨hf.f1, fun x => h x.2.2⟩)"
    },
-   "model": "cut := .plan\nnationalFund := true",
+   "model": "cut := .plan\nnationalFund := true\nplanOn := 20140721",
    "note": "f2는 청구 당시의 채권자를 말한다. 회생계획인가(2014. 7. 21.) 당시의 채권자는 유동화전문회사(기보그린)였다. w.nationalFund를 인가 당시의 채권자로 읽으면 거짓이 되어 ¬ CutReaches w가 나오지만, 그 읽기가 바로 다툰 점이어서 쓰지 않았다.",
    "same_case_doctrine": []
   }

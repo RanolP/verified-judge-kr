@@ -25,7 +25,7 @@ namespace I1
 **미증명** (other): 순환. 다툰 점이 곧 보증인의 회생절차가 먼저 개시된 때에도 신용보증기금법 제30조의3에 따라 감면이 연대보증채무에 미치는지(w.fundReduction)이다. 이 평가를 사실에서 끌어내는 규칙이 없고, 채무자회생법 제126조·제127조(현존액주의)와의 관계도 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "인가된 회생계획안에 따라 위 회생채권 중 원금 및 개시전이자의 85.5%에 해당하는 1,022,733,492원은 출자전환하고, 개시후이자는 면제하며, 14.5%에 해당하는 173,446,031원을 현금으로 변제하기로 하는 권리변경이 이루어졌다" -/
   f1 : w.cut = .plan
@@ -35,13 +35,17 @@ structure Findings (w : World) : Prop where
   f3 : w.principal = 173446031
   /-- [s16] 원문: "원고는 △스포츠를 대위하여 2021. 4. 7. 신한은행에 1,199,498,155원을 변제하였다" -/
   f4 : 1199498155 ≤ w.burden
+  /-- [s17] 원문: "2021. 7. 8. 회생계획 인가결정이 내려졌으며" -/
+  f5 : w.planOn = 20210708
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.cut ≠ .absent ∧ w.principal < w.burden := by
-  refine ⟨by rw [hf.f1]; decide, ?_⟩
-  have h1 := hf.f3
-  have h2 := hf.f4
-  exact Int.lt_of_lt_of_le (by rw [h1]; decide) h2
+theorem partial_holding (w : World) (hf : Findings w) : w.fundReduction → CutReaches w := by
+  intro h
+  refine ⟨by rw [hf.f1]; decide, fun p => ?_⟩
+  rcases p with p | p
+  · rw [hf.f1] at p
+    cases p
+  · exact p.2 ⟨hf.f2, by rw [hf.f5]; decide, h⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -51,10 +55,11 @@ def model : World :=
     cut := .plan
     nationalFund := true
     principal := 173446031
-    burden := 1199498155 }
+    burden := 1199498155
+    planOn := 20210708 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

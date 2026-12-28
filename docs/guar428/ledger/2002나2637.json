@@ -167,25 +167,14 @@
     "src": "s25",
     "quote": "주채무의 부담 내용이 사후적으로 확장 내지 가중되는 쪽으로 변경되어 주채무의 동일성이 실질적으로 상실되었거나 혹은 주계약의 내용이 중대하게 변경되어 효력을 상실하였다고 할 것이고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s25",
-     "quote": "수정계약을 체결한 후 피고 등의 동의도 없이",
-     "prop": "w.changed = true"
-    }
-   ],
+   "findings": [],
    "doctrines_used": [
     "change_without_consent"
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환. 다툰 점이 곧 바뀐 주채무가 실질적 동일성을 잃었는지(w.identityLost)이고, 이 평가를 사실에서 끌어내는 규칙이 없다. 법원의 평가를 전제로 받으면 결론을 되풀이하게 된다.",
-   "partial": {
-    "goal": "w.changed = true",
-    "proof": "exact hf.f1"
-   },
-   "model": "changed := true",
+   "unproved_reason": "순환. 다툰 점이 곧 바뀐 주채무가 실질적 동일성을 잃었는지(w.identityLost)이고, 이 평가를 사실에서 끌어내는 규칙이 없다. 법원의 평가를 전제로 받으면 결론을 되풀이하게 된다. 분양계약의 변경이 보증한 주채무의 변경인지도 다투어져 changed도 전제로 두지 않았다.",
+   "model": "",
    "note": "법원은 분양계약의 이전 조건 변경을 연대보증의 주채무(보증보험계약상 채무)가 가중된 것으로 보았다. 바뀐 것은 원고가 보증한 분양계약이다. 법원은 약정에 따른 효력 상실과, 원고의 과실로 구상권이 생기지 않았다는 이유도 함께 들었다.",
    "same_case_doctrine": []
   }

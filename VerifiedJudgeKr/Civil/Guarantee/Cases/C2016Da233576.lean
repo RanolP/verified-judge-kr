@@ -33,12 +33,6 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "소외인에게 800만 원을 대출이율 연 34.9%, 계약만료일 2020. 4. 10.로 정하여 대출하였다" -/
   f2 : w.moneyDebt = true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.writing = true ∧ w.moneyDebt = true := by
-  exact ⟨hf.f1, hf.f2⟩
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

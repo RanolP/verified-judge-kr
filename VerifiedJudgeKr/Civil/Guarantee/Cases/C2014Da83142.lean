@@ -22,28 +22,14 @@ namespace I1
 법원의 결론: 보증인 보호를 위한 특별법이 적용되지 않는다
 [s13] 원문: "원고의 주장을 배척한 것은 정당하고, 거기에 보증인보호법의 적용 대상에 관한 법리를 오해한 잘못이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: collateral_not_guarantee
+**미증명** (other): 순환: 다툰 점이 이 근저당권설정계약이 보증계약인지이고, 그 답이 곧 보증채무를 지는 약정인지(personal)다. 구절은 계약의 이름만 말하고, 담보물의 한도에서만 책임진다는 설명은 법리 문장에만 있다. 물상보증이면 특별법이 적용되지 않는다는 것까지만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "이 사건 근저당권설정계약은" -/
-  f1 : w.personal = false
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World)  : w.personal = false → ¬ SpecialRegime w := by
+  exact not_special_of_collateral w
 
-theorem holding (w : World) (hf : Findings w) : ¬ SpecialRegime w := by
-  exact not_special_of_collateral w hf.f1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    personal := false }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
+#assert_no_extra_axioms partial_holding
 
 end I1
 

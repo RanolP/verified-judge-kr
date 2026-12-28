@@ -36,7 +36,8 @@
   ],
   "special_not": [
    "¬ SpecialRegime w",
-   "Excluded w"
+   "Excluded w",
+   "w.renewed = false → ¬ SpecialRegime w"
   ],
   "period_over": [
    "AfterPeriod w"
@@ -79,7 +80,14 @@
   "¬ CapSpecified w",
   "¬ Excluded w",
   "PresumedPeriodNoBar w",
-  "CutReaches w"
+  "CutReaches w",
+  "w.renewed = false → ¬ SpecialRegime w",
+  "¬ Relieved w",
+  "¬ MayReduce w",
+  "MayReduce w",
+  "Reduced w",
+  "¬ Reduced w",
+  "InvokeBarred w"
  ],
  "conclusion_ko": {
   "form_void": "방식을 갖추지 못해 보증의 효력이 없다",
@@ -104,7 +112,6 @@
  "evaluative": [
   "expresses",
   "sealAuthorized",
-  "electronicBarredBefore2016",
   "openEnded",
   "capFixed",
   "otherExcluded",
@@ -113,7 +120,12 @@
   "creditChangeWithheld",
   "loss",
   "fundReduction",
-  "identityLost"
+  "identityLost",
+  "eBusiness",
+  "electronicOkBefore2016",
+  "invokeBarredBefore2016",
+  "fixedDebt",
+  "overAfterOldRenewal"
  ],
  "rule_predicates": [
   "CivilRegime",
@@ -122,7 +134,6 @@
   "FormRegime",
   "Signed",
   "Sealed",
-  "ElectronicBar",
   "FormMet",
   "FormVoid",
   "InvokeBarred",
@@ -146,7 +157,11 @@
   "specialFrom",
   "reliefFrom",
   "civilFrom",
-  "fundFrom"
+  "fundFrom",
+  "FromDate",
+  "InWriting",
+  "yearsEnd",
+  "leap"
  ],
  "doctrines": {
   "form_by_purpose": {
@@ -216,6 +231,12 @@
    "sources": [
     "2019다226135"
    ]
+  },
+  "workout_not_exception": {
+   "text": "기업개선작업약정에 따른 주채무의 감면에는 화의·파산의 부종성 예외를 유추적용하지 않는다",
+   "sources": [
+    "2004다46601"
+   ]
   }
  },
  "statutes": [
@@ -223,6 +244,12 @@
    "path": "legalize-kr kr/민법/법률.md",
    "article": "제428조의2, 제428조의3, 제436조의2",
    "note": "법률 제13125호(2015. 2. 3. 공포, 2016. 2. 4. 시행) 신설. 부칙 제3조: 시행 후 체결하거나 기간을 갱신하는 보증계약부터. 현행본에서 확인. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/전자문서및전자거래기본법/법률.md",
+   "article": "제4조 제2항",
+   "note": "법률 제13768호(2016. 1. 19. 공포, 2016. 2. 4. 시행) 신설. 보증인이 영업·사업으로 작성한 전자문서. data/statutes에 없음",
    "versions": []
   },
   {

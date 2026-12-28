@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : FormRegime w ∧ ¬ Signed w ∧ w.sealMark = .other := by
-  refine ⟨Or.inl ⟨Nat.le_trans (by decide) hf.f1.1, hf.f2⟩, ?_, hf.f5⟩
+  refine ⟨Or.inl ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), hf.f2⟩, ?_, hf.f5⟩
   intro h
   simp [Signed, hf.f4] at h
 

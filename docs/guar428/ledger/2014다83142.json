@@ -112,26 +112,23 @@
     "src": "s13",
     "quote": "원고의 주장을 배척한 것은 정당하고, 거기에 보증인보호법의 적용 대상에 관한 법리를 오해한 잘못이 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s13",
-     "quote": "이 사건 근저당권설정계약은",
-     "prop": "w.personal = false"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "goal": "¬ SpecialRegime w",
    "doctrines_used": [
     "collateral_not_guarantee"
    ],
-   "status": "proved",
-   "proof": "exact not_special_of_collateral w hf.f1",
-   "model": "personal := false",
+   "status": "unproved",
+   "model": "",
    "note": "이 판결이 세운 법리(물상보증에는 특별법이 적용되지 않는다)로 증명했다. 대법원 판결문은 다툰 계약이 근저당권설정계약이라는 것만 적었고, 담보물의 한도에서 책임진다는 설명은 법리 문장(s12)에 있다. f1은 계약의 종류가 근저당권설정계약이라는 사실을 옮긴 것이다.",
    "same_case_doctrine": [
     "collateral_not_guarantee"
-   ]
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 다툰 점이 이 근저당권설정계약이 보증계약인지이고, 그 답이 곧 보증채무를 지는 약정인지(personal)다. 구절은 계약의 이름만 말하고, 담보물의 한도에서만 책임진다는 설명은 법리 문장에만 있다. 물상보증이면 특별법이 적용되지 않는다는 것까지만 증명한다.",
+   "partial": {
+    "goal": "w.personal = false → ¬ SpecialRegime w",
+    "proof": "exact not_special_of_collateral w"
+   }
   }
  ]
 }

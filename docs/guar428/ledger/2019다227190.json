@@ -234,8 +234,8 @@
    "old_note": "보증인에 대한 회생계획인가 후 주채무자의 변제 등으로 줄어든 주채무가 보증인의 변제의무의 한도가 되는지",
    "court_conclusion": "cut_reaches",
    "conclusion": {
-    "src": "s36",
-    "quote": "주채무자의 변제 등으로 소멸하고 남은 주채무를 한도로 한 금액을 변제할 의무가 있다"
+    "src": "s38",
+    "quote": "주채무자의 변제 등으로 주채무가 일부 소멸하는 경우 보증인의 변제액 산정에 관한 법리를 오해하여"
    },
    "findings": [
     {
@@ -246,13 +246,17 @@
     }
    ],
    "assessments": [],
-   "goal": "CutReaches w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact ⟨by rw [hf.f1]; decide, not_planException w (by rw [hf.f1]; decide) (by rw [hf.f1]; decide)⟩",
+   "status": "unproved",
    "model": "cut := .satisfied",
-   "note": "약한 목표다. 주채무자 쪽 변제로 줄어든 주채무가 보증인의 책임 한도가 된다는 방향만 증명하고, 실제로 줄어드는 액수는 법원이 심리하도록 환송했다. 회생절차에서 채권자가 행사하는 채권액에는 그 변제가 반영되지 않는다는 앞 부분(채무자회생법 제126조)은 규칙이 다루지 않아 등록하지 않았다.",
-   "same_case_doctrine": []
+   "note": "법리(s36)는 보증인이 회생계획에 따른 변제금액 중 남은 주채무를 한도로 변제할 의무가 있다고 했다. 액은 환송되어 정해지지 않았다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툰 점은 보증인 자신의 회생계획으로 보증채무가 감면된 뒤에도 주채무자의 변제로 줄어든 주채무가 변제의무의 한도가 되는지다. 법원은 일부보증과 비슷하다는 법리로 답했는데 규칙은 보증인의 회생계획을 다루지 않는다. 주채무자 쪽의 변제가 회생계획의 예외에 들지 않는다는 것만 증명한다.",
+   "partial": {
+    "goal": "¬ PlanException w",
+    "proof": "exact not_planException w (by rw [hf.f1]; decide) (by rw [hf.f1]; decide)"
+   }
   }
  ]
 }

@@ -393,10 +393,6 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "법원이 피고가 직접 서명했는지 심리하지 않았다는 이유로 파기환송해 방식을 갖췄는지 정하지 않았다. 증명이 충분한지 '의문'이라고만 했으므로 signMark의 값을 전제로 두지 않았다.",
-   "partial": {
-    "goal": "w.writing = true ∧ w.moneyDebt = true",
-    "proof": "exact ⟨hf.f1, hf.f2⟩"
-   },
    "model": "writing := true",
    "note": "원심이 피고가 연대보증계약서에 서명했다고 추인한 부분(a32)은 파기되어 쓰지 않았다. 보증계약일은 판결문에 따로 적혀 있지 않아 madeOn은 옮기지 않았다(대출신청 2015. 4. 8., 대출 2015. 4. 10.). 피고 이름의 필체가 다르다는 인정(s19)은 남이 썼다는 인정이 아니어서 옮기지 않았다.",
    "same_case_doctrine": [

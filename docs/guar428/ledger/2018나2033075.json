@@ -533,8 +533,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환. 다툰 점이 배우자인 보증인이 주채무자와 경제적 이익을 공유하거나 경영에 영향을 미쳤는지이고, 법원의 답은 평가 술어 otherExcluded의 부정과 같다. 그 판단을 전제로 받지 않는다.",
    "partial": {
-    "goal": "specialFrom ≤ w.madeOn ∧ w.personal = true ∧ w.moneyDebt = true",
-    "proof": "exact ⟨Nat.le_trans (by decide) hf.f1.1, hf.f2, hf.f3⟩"
+    "goal": "FromDate w specialFrom ∧ w.personal = true ∧ w.moneyDebt = true",
+    "proof": "exact ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), hf.f2, hf.f3⟩"
    },
    "note": "계약일은 '2015. 3. 24.경'이어서 2015년 3월의 범위로 옮겼다. 적용 제외에 관한 요건 말고 나머지 적용 요건만 부분 증명했다.",
    "same_case_doctrine": []
@@ -596,7 +596,7 @@
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Excluded]",
    "partial": {
     "goal": "FormRegime w ∧ ¬ Signed w",
-    "proof": "refine ⟨Or.inr ⟨Nat.le_trans (by decide) hf.f1.1, hf.f2, hf.f3, ha.a1⟩, ?_⟩\nintro h\nsimp [Signed, hf.f5] at h"
+    "proof": "refine ⟨Or.inr ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), hf.f2, hf.f3, ha.a1⟩, ?_⟩\nintro h\nsimp [Signed, hf.f5] at h"
    },
    "note": "계약일은 '2015. 3. 24.경'이어서 2015년 3월의 범위로 옮겼다. a1은 이 쟁점이 아니라 쟁점 1에서 다툰 점에 관한 법원의 판단이다. 서면 방식이 효력 요건인 계약이라는 것과 서명이 없다는 것만 부분 증명했다.",
    "same_case_doctrine": []
@@ -658,7 +658,7 @@
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Excluded]",
    "partial": {
     "goal": "SpecialRegime w ∧ w.openEnded ∧ w.capStated = false",
-    "proof": "exact ⟨⟨Nat.le_trans (by decide) hf.f1.1, hf.f2, hf.f3, ha.a1⟩, ha.a2, hf.f4⟩"
+    "proof": "exact ⟨⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), hf.f2, hf.f3, ha.a1⟩, ha.a2, hf.f4⟩"
    },
    "note": "계약일은 '2015. 3. 24.경'이어서 2015년 3월의 범위로 옮겼다. a1은 이 쟁점이 아니라 쟁점 1에서 다툰 점에 관한 법원의 판단이다. 법원은 방식 위반과 별도로 판단했다('설령 보증의사가 유효하다고 할지라도').",
    "same_case_doctrine": []

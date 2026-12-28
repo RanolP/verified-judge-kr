@@ -28,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s56] 원문: "이 사건 연대보증계약은 위 법의 시행일 전인 2006. 9. 26. 체결되었으므로" -/
   f1 : w.madeOn = 20060926
 
-theorem holding (w : World) (hf : Findings w) : ¬ SpecialRegime w := by
+theorem holding (w : World) (hf : Findings w) : w.renewed = false → ¬ SpecialRegime w := by
   exact not_special_of_before w (by rw [hf.f1]; decide)
 
 #assert_no_extra_axioms holding

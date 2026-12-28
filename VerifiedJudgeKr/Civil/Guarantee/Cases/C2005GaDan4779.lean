@@ -30,10 +30,10 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고 전순화는 피고에게 48,500,000원을 지급하되" -/
   f2 : w.principal = 48500000
   /-- [s22] 원문: "강제조정결정(이하 ‘이 사건 강제조정결정’이라고만 한다)을 하였고, 그 결정은 그 무렵 확정되었다" -/
-  f3 : w.cut = .agreement
+  f3 : w.cut ≠ .plan ∧ w.cut ≠ .reorgPlan
 
 theorem holding (w : World) (hf : Findings w) : Reduced w := by
-  refine ⟨w.principal, Or.inr ⟨not_planException w (by rw [hf.f3]; decide) (by rw [hf.f3]; decide), rfl⟩, ?_⟩
+  refine ⟨w.principal, Or.inr (Or.inl ⟨not_planException w hf.f3.1 hf.f3.2, hf.f3.1, rfl⟩), ?_⟩
   have h1 := hf.f1
   have h2 := hf.f2
   exact Int.lt_of_lt_of_le (by rw [h2]; decide) h1

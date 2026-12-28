@@ -127,10 +127,6 @@
     }
    ],
    "unproved_reason": "법원이 피고가 사업을 영위하기 위해 건물을 신축했는지 심리하지 않았다는 이유로 파기환송해 특별법이 적용되는지 정하지 않았다. 피고의 사업과 관련된 채무일 '가능성이 있다'고만 했으므로 otherExcluded를 전제로 받지 않았다.",
-   "partial": {
-    "goal": "w.personal = true ∧ w.moneyDebt = true",
-    "proof": "exact ⟨hf.f1, hf.f2⟩"
-   },
    "model": "debtorEnterprise := true",
    "note": "연대보증을 한 사실은 대법원도 인정했다(s12). 공급계약을 맺은 주채무자가 원심 소개(s11)에는 소외 1, 대법원 인정(s12)에는 소외 2로 적혀 있다(비실명 처리의 차이로 보인다). f3은 대법원이 공급계약의 당사자로 인정한 사람(s12)에 관한 것이다. 공급계약일(2011. 3. 초순경)만 있고 보증일은 따로 없어 madeOn은 옮기지 않았다.",
    "court_conclusion": "undetermined",

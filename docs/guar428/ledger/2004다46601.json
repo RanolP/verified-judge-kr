@@ -107,12 +107,16 @@
    ],
    "assessments": [],
    "goal": "CutReaches w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "workout_not_exception"
+   ],
    "status": "proved",
    "proof": "exact cutReaches_of_agreement w hf.f1",
    "model": "cut := .agreement",
-   "note": "약한 목표다. 보증인이 원래의 채무 전액을 책임지기로 한 약정이 없다는 것까지는 말하지 않는다. 화의법 제61조·파산법 제298조 제2항을 유추적용하지 않는다는 판단은 규칙이 법정 예외를 정리·회생계획에만 둔 것으로 반영되어 있을 뿐 따로 증명하지 않았다. 남은 주채무액과 부종성을 따지기 전 보증인의 부담액을 직접 말하는 구절이 없어 Reduced는 쓰지 않았다.",
-   "same_case_doctrine": []
+   "note": "약한 목표다. 다툰 점은 기업개선작업약정의 감면에 화의·파산의 부종성 예외를 유추적용하는지이고, 이를 부정한 것은 이 판결이 스스로 세운 법리다. 규칙은 합의에 따른 감면을 예외(PlanException)에 넣지 않는 것으로 이 법리를 담고 있다.",
+   "same_case_doctrine": [
+    "workout_not_exception"
+   ]
   }
  ]
 }

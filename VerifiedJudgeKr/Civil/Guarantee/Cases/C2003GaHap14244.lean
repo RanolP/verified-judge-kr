@@ -63,12 +63,6 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "위 금 244,008,361원의 70%인 금 170,805,853원에 대하여 주당 750,000원씩 산정하여 주식 227주로 출자전환하고" -/
   f2 : 170805853 ≤ w.burden
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : PlanException w := by
-  exact Or.inl hf.f1
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

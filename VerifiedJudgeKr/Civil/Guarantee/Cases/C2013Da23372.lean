@@ -26,7 +26,7 @@ namespace I1
 **미증명** (other): 순환. 다툰 점이 차용증에 보증의 의사가 표시되었는지이고 법원의 답이 곧 평가 술어 expresses 하나다. 이를 판단 전제로 받으면 결론을 되풀이하게 되어 받지 않았다. 서면, 자필 서명, 전자적 형태가 아님은 사실에서 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "2010. 3. 31. 원고로부터 500만 원을 차용하면서" -/
   f1 : w.madeOn = 20100331
@@ -34,15 +34,10 @@ structure Findings (w : World) : Prop where
   f2 : w.writing = true
   /-- [s20] 원문: "자신의 이름을 직접 기재하여 서명하기에 이른 것이다" -/
   f3 : w.signMark = .self
-  /-- [s20] 원문: "위 차용증 중 ‘채무자’란의 소외 회사 명판이 찍힌 자리 옆에 자신의 이름을 직접 기재하여 서명하기에" -/
-  f4 : w.electronic = false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.writing = true ∧ Signed w ∧ ¬ ElectronicBar w := by
-  refine ⟨hf.f2, hf.f3, fun e => ?_⟩
-  have h := e.1
-  rw [hf.f4] at h
-  cases h
+theorem partial_holding (w : World) (hf : Findings w) : InWriting w ∧ Signed w := by
+  exact ⟨Or.inl hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -54,7 +49,7 @@ def model : World :=
     signMark := .self }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -79,7 +74,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "위 차용금 등 합계 2,450만 원의 소외 회사 채무를 보증하는 의사로 위 차용증에 서명하였다고 봄이 상당하다" -/
-  a1 : ¬ w.openEnded
+  a1 : w.fixedDebt
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Article4Met w := by
   exact Or.inr ⟨ha.a1, hf.f1⟩
@@ -89,7 +84,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Article4Met
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    principalStated := true }
+    principalStated := true
+    fixedDebt := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

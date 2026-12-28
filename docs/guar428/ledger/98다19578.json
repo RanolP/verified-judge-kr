@@ -146,14 +146,14 @@
      "name": "a1",
      "src": "s7",
      "quote": "채무가 특정되어 있는 이른바 확정채무",
-     "prop": "¬ w.openEnded"
+     "prop": "w.fixedDebt"
     }
    ],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "확정채무의 보증인은 동의 없이 이행기가 연장되어도 책임에 영향을 받지 않는다는 법리(s7)가 규칙에 없다. 규칙의 소멸은 실질적 동일성 상실로만 정해지는데 판결문에 동일성을 말하는 구절이 없고, 이 사건에서 이행기가 실제로 연장되었다는 인정도 없다.",
-   "model": "",
+   "model": "fixedDebt := True",
    "same_case_doctrine": []
   }
  ]

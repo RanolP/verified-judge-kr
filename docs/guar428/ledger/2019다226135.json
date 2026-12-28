@@ -235,8 +235,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s34",
-     "quote": "회생계획에 따른 주채무의 변경이나 감축이라는 사정",
+     "src": "s37",
+     "quote": "주채무자의 회생계획상 출자전환에 따라 주채무자가 신주를 발행하였더라도",
      "prop": "w.cut = .plan"
     },
     {
@@ -254,7 +254,7 @@
    "status": "proved",
    "proof": "exact not_cutReaches_of_plan w hf.f1 hf.f2",
    "model": "cut := .plan",
-   "note": "채권자가 지역신용보증재단이라는 사실만 전제로 두었다. 그때 기금법 특칙이 유추적용되지 않는다는 것은 이 판결이 스스로 세운 법리이고 규칙(PlanException)에 들어 있다. f1은 원심 판단을 소개한 문장이고 s35가 수긍했다.",
+   "note": "채권자가 지역신용보증재단이라는 사실만 전제로 두었다. 그때 기금법 특칙이 유추적용되지 않는다는 것은 이 판결이 스스로 세운 법리이고 규칙(PlanException)에 들어 있다. f1은 원심 판단을 소개한 문장의 사실 부분이고 s38이 수긍했다.",
    "same_case_doctrine": [
     "no_analogy_regional_fund"
    ]
@@ -278,7 +278,9 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "no_analogy_regional_fund"
+   ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툰 점은 출자전환이 채권자의 만족(변제)으로서 보증채무도 소멸시키는지다. 법원은 신주의 시가에 상응하는 이익을 얻었다는 증거가 없다고 보아 부정했는데, 규칙에는 출자전환 신주의 시가를 한도로 변제를 인정하는 법리가 없다. 출자전환을 계획에 따른 감면(w.cut = .plan)으로 옮기면 만족이 아니라는 다툰 결론을 전제로 넣는 것(순환)이어서 전제로 두지 않았다. 계획에 따른 감면이라면 미치지 않는다는 것까지만 증명한다.",
@@ -287,7 +289,9 @@
     "proof": "intro h\nexact not_cutReaches_of_plan w h hf.f1"
    },
    "model": "",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "no_analogy_regional_fund"
+   ]
   }
  ]
 }

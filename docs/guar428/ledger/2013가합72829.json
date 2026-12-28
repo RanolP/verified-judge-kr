@@ -441,11 +441,11 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ SpecialRegime w",
+   "goal": "w.renewed = false → ¬ SpecialRegime w",
    "status": "proved",
    "proof": "exact not_special_of_before w (by rw [hf.f1]; decide)",
    "model": "madeOn := 20060926",
-   "note": "항소심(서울고등법원 2017나2016790)이 이 판결을 바꾸어 청구를 기각했고 대법원(2019다232277)이 그 항소심 판결을 파기환송했다. 두 판결 모두 보증인보호법의 적용은 다루지 않았다.",
+   "note": "항소심(서울고등법원 2017나2016790)이 이 판결을 바꾸어 청구를 기각했고 대법원(2019다232277)이 그 항소심 판결을 파기환송했다. 두 판결 모두 보증인보호법의 적용은 다루지 않았다. 약한 목표다. 부칙은 시행 후 갱신한 계약에도 특별법을 적용하는데 판결문은 갱신 여부를 말하지 않는다.",
    "same_case_doctrine": []
   }
  ]

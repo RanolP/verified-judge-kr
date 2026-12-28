@@ -359,12 +359,6 @@
      "src": "s8",
      "quote": "소외 2가 이 사건 계약서의 연대보증인란에 연대보증의 의사로 피고의 명판과 법인인감도장을 날인한",
      "prop": "w.sealMark = .other"
-    },
-    {
-     "name": "f3",
-     "src": "s21",
-     "quote": "이 사건 계약서의 연대보증인란에 피고의 명판과 법인인감도장을 날인한",
-     "prop": "w.electronic = false"
     }
    ],
    "assessments": [
@@ -386,7 +380,7 @@
     "seal_by_agent"
    ],
    "status": "proved",
-   "proof": "refine not_formVoid_of_met w ⟨hf.f1, ha.a1, Or.inr (Or.inr ⟨hf.f2, ha.a2⟩), fun e => ?_⟩\nhave h := e.1\nrw [hf.f3] at h\ncases h",
+   "proof": "exact not_formVoid_of_met w ⟨Or.inl hf.f1, ha.a1, Or.inr (Or.inr ⟨hf.f2, ha.a2⟩)⟩",
    "model": "writing := true\nsealMark := .other\nexpresses := True\nsealAuthorized := True",
    "note": "이 판결이 세운 법리(보증인의 기명날인은 남이 대행해도 된다)로 증명했다. 다툰 점은 대표자가 직접 기명날인해야 하는지다. 대리권(a2)은 별도의 상고이유로 다투어졌고 대법원이 원심 판단을 받아들였다(s12). 날인한 사람은 소외 1 또는 소외 2로 인정되어 어느 쪽이든 보증인 아닌 다른 사람이다. 명판과 인감도장을 계약서에 날인했다는 인정에서 전자적 형태가 아니라고 옮겼다(원심 a21은 계약서를 건네주었다고도 인정했다).",
    "same_case_doctrine": [
@@ -445,7 +439,7 @@
    "unproved_reason": "순환. 다툰 점이 계약서에 최고액이 특정되었는지이고, 최고액이 명시되지 않았다는 사실에 평가 술어 ¬ capFixed(a2)를 더하면 곧 결론이 된다. 그래서 미증명으로 두고, 민법의 적용·불확정 채무의 보증·최고액이 명시되지 않음만 부분 증명했다(a2는 쓰지 않았다).",
    "partial": {
     "goal": "CivilRegime w ∧ w.openEnded ∧ w.capStated = false",
-    "proof": "refine ⟨⟨?_, hf.f2⟩, ha.a1, hf.f3⟩\nhave h := hf.f1.1\nsimp only [civilFrom]\nexact Nat.le_trans (by decide) h"
+    "proof": "refine ⟨⟨Or.inl ?_, hf.f2⟩, ha.a1, hf.f3⟩\nexact Nat.le_trans (by decide) hf.f1.1"
    },
    "model": "madeOn := 20161005\nopenEnded := True",
    "note": "날짜는 '2016. 10. 5.경' 계약서를 작성하고 '그 무렵' 날인했다는 인정을 그 달의 범위로 옮겼다. 원심이 최고액이 특정되었다고 본 부분은 파기되어 쓰지 않았다. 대법원은 특정되지 않았다고만 하고 무효라고까지 선언하지 않고 파기환송했으므로 결론을 cap_missing으로 적었다.",

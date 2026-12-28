@@ -22,29 +22,8 @@ namespace I1
 법원의 결론: 주채무의 변경으로 보증채무가 소멸했다
 [s25] 원문: "주채무의 부담 내용이 사후적으로 확장 내지 가중되는 쪽으로 변경되어 주채무의 동일성이 실질적으로 상실되었거나 혹은 주계약의 내용이 중대하게 변경되어 효력을 상실하였다고 할 것이고"
 
-**미증명** (other): 순환. 다툰 점이 곧 바뀐 주채무가 실질적 동일성을 잃었는지(w.identityLost)이고, 이 평가를 사실에서 끌어내는 규칙이 없다. 법원의 평가를 전제로 받으면 결론을 되풀이하게 된다.
+**미증명** (other): 순환. 다툰 점이 곧 바뀐 주채무가 실질적 동일성을 잃었는지(w.identityLost)이고, 이 평가를 사실에서 끌어내는 규칙이 없다. 법원의 평가를 전제로 받으면 결론을 되풀이하게 된다. 분양계약의 변경이 보증한 주채무의 변경인지도 다투어져 changed도 전제로 두지 않았다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s25] 원문: "수정계약을 체결한 후 피고 등의 동의도 없이" -/
-  f1 : w.changed = true
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.changed = true := by
-  exact hf.f1
-
-#assert_no_extra_axioms partial_holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    changed := true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 
