@@ -1,0 +1,275 @@
+{
+ "area": "parent847",
+ "title": "친생부인·인지청구·혼인취소·입양취소의 기간 (민법 제844조·제847조·제862~865조, 제816~823조, 제884~896조)",
+ "lean_ns": "VJK.Civil.Parentage",
+ "lean_dir": "VerifiedJudgeKr/Civil/Parentage",
+ "rules_module": "VerifiedJudgeKr.Civil.Parentage.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "timely": [
+   "Timely w",
+   "NoPeriod w"
+  ],
+  "untimely": [
+   "Untimely w"
+  ],
+  "barred": [
+   "WrongAction w",
+   "RecognitionOnly w",
+   "JudgmentRecognition w",
+   "NoStanding w",
+   "WrongDefendant w",
+   "NoInterest w",
+   "LostByPregnancy w",
+   "Presumed w"
+  ],
+  "allowed": [
+   "OpenAction w",
+   "PresumptionOff w"
+  ],
+  "cancel": [
+   "Cancellable w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Presumed w",
+  "PresumptionOff w",
+  "OpenAction w"
+ ],
+ "conclusion_ko": {
+  "timely": "제소기간을 지켰거나 기간 제한이 없다",
+  "untimely": "제소기간(제척기간)이 지났다",
+  "barred": "그 소(청구)는 허용되지 않는다",
+  "allowed": "친생부인의 소를 거치지 않고 다툴 수 있다",
+  "cancel": "혼인·입양을 취소한다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "interested",
+  "groundMet"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "isLeap",
+  "monthLen",
+  "nextDay",
+  "addMonths",
+  "limit",
+  "deathLimit",
+  "ground847Limit",
+  "limitDay",
+  "clockOf",
+  "StartNotBefore",
+  "StartNotAfter",
+  "OldDenialTimely",
+  "OldDenialUntimely",
+  "NoPeriod",
+  "Timely",
+  "Untimely",
+  "BornInWindow",
+  "ConceivedInMarriage",
+  "Apart",
+  "NotApart",
+  "Presumed",
+  "LiftedByPermit",
+  "PresumptionOff",
+  "WrongAction",
+  "OpenAction",
+  "RecognitionOnly",
+  "JudgmentRecognition",
+  "NoStanding",
+  "WrongDefendant",
+  "NoInterest",
+  "GroundMet",
+  "Cancellable",
+  "LostByPregnancy"
+ ],
+ "doctrines": {
+  "presumption_scope": {
+   "text": "동거의 결여로 처가 부의 자를 포태할 수 없음이 외관상 명백한 경우에는 친생추정이 미치지 않는다",
+   "sources": [
+    "82므59",
+    "88므85",
+    "87므73",
+    "2016므2510",
+    "2021므13293"
+   ]
+  },
+  "separation_not_enough": {
+   "text": "가끔이라도 만나는 단순한 별거로는 친생추정이 배제되지 않는다",
+   "sources": [
+    "90므637"
+   ]
+  },
+  "burden_apart": {
+   "text": "동거의 결여에 관한 주장·증명이 없으면 친생추정이 미친다",
+   "sources": [
+    "96므1663",
+    "2000므292"
+   ]
+  },
+  "genetics_irrelevant": {
+   "text": "혈연관계가 없다는 것만으로는 친생추정이 배제되지 않는다",
+   "sources": [
+    "2016므2510",
+    "2021므13293"
+   ]
+  },
+  "denial_only": {
+   "text": "친생추정은 친생부인의 소로만 깨뜨릴 수 있고 친생자관계부존재확인·다른 사람에 대한 인지청구는 부적법하다",
+   "sources": [
+    "84므84",
+    "84므109",
+    "96므1663",
+    "2000므292"
+   ]
+  },
+  "birth_known": {
+   "text": "개정 전 제847조의 기간은 출생을 안 날부터 세고 자기의 자가 아님을 알았는지는 묻지 않는다",
+   "sources": [
+    "87므73"
+   ]
+  },
+  "death_known": {
+   "text": "사망을 안 날은 사망이라는 객관적 사실을 안 날이고 친생자관계를 알았는지는 묻지 않는다",
+   "sources": [
+    "2014므4871"
+   ]
+  },
+  "capacity": {
+   "text": "자의 인지청구 기간은 신분행위를 할 의사능력이 있는 자가 사망을 안 때부터 센다",
+   "sources": [
+    "77므7"
+   ]
+  },
+  "adulthood": {
+   "text": "미성년인 동안 법정대리인이 인지청구를 하지 않았으면 자가 성년이 된 뒤 사망을 안 날부터 2년이다",
+   "sources": [
+    "2021므13279"
+   ]
+  },
+  "both_dead": {
+   "text": "제3자의 소는 친자 쌍방이 모두 사망한 사실을 안 날부터 기간을 세고, 생존자가 있으면 생존자가 피고다",
+   "sources": [
+    "87므7",
+    "2003므2503"
+   ]
+  },
+  "analogy": {
+   "text": "양친자관계·과거 사실혼관계의 존부확인도 검사를 상대로 하면 제864조·제865조 제2항의 기간을 유추적용한다",
+   "sources": [
+    "81므76",
+    "92므372",
+    "94므1447"
+   ]
+  },
+  "recognition_only": {
+   "text": "혼인 외 출생자와 부의 관계는 인지로만 생기므로 존재확인의 소는 허용되지 않는다",
+   "sources": [
+    "96므738",
+    "2017므14817",
+    "2018므11273"
+   ]
+  },
+  "judgment_recognition": {
+   "text": "재판으로 된 인지는 인지에 대한 이의의 소로 다툴 수 없다",
+   "sources": [
+    "80므109"
+   ]
+  },
+  "mother_only": {
+   "text": "친생부인의 소를 낼 수 있는 처는 자의 생모에 한한다",
+   "sources": [
+    "2013므4591"
+   ]
+  },
+  "interest_needed": {
+   "text": "제777조의 친족이라는 사정만으로 친생자관계존부확인의 소를 낼 수 없고 이해관계가 있어야 한다",
+   "sources": [
+    "2015므8351"
+   ]
+  },
+  "bigamy_no_period": {
+   "text": "중혼에는 취소권 소멸을 정한 조문이 없다",
+   "sources": [
+    "92므907"
+   ]
+  },
+  "bigamy_revived": {
+   "text": "전혼을 해소한 이혼심판이 재심 등으로 취소되면 그 사이의 새 혼인은 중혼이 된다",
+   "sources": [
+    "85므35",
+    "86므125"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "article": "제844조",
+   "note": "친생추정. 2018. 2. 1.부터 300일 부분을 제3항으로 나눔",
+   "versions": [
+    {
+     "promulgation": "00471",
+     "effective": "1960-01-01",
+     "sha256": null
+    },
+    {
+     "promulgation": "14965",
+     "effective": "2018-02-01",
+     "sha256": null
+    }
+   ]
+  },
+  {
+   "article": "제847조",
+   "note": "친생부인의 기간. 출생을 안 날 1년 → 사유를 안 날 2년",
+   "versions": [
+    {
+     "promulgation": "00471",
+     "effective": "1960-01-01",
+     "sha256": null
+    },
+    {
+     "promulgation": "07427",
+     "effective": "2005-03-31",
+     "sha256": null
+    }
+   ]
+  },
+  {
+   "article": "제864조",
+   "note": "사망을 안 날 1년 → 2년",
+   "versions": [
+    {
+     "promulgation": "00471",
+     "effective": "1960-01-01",
+     "sha256": null
+    },
+    {
+     "promulgation": "07427",
+     "effective": "2005-03-31",
+     "sha256": null
+    }
+   ]
+  },
+  {
+   "article": "제865조",
+   "note": "사망을 안 날 1년 → 2년",
+   "versions": [
+    {
+     "promulgation": "00471",
+     "effective": "1960-01-01",
+     "sha256": null
+    },
+    {
+     "promulgation": "07427",
+     "effective": "2005-03-31",
+     "sha256": null
+    }
+   ]
+  }
+ ]
+}
