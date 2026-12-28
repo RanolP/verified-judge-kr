@@ -360,6 +360,26 @@ def NotOrdinary (w : World) : Prop :=
 def MonthlyHours (w : World) (m : Nat) : Prop :=
   ∃ h, w.weeklyPaidHours = some h ∧ h * 365 < m * 84 + 42 ∧ m * 84 < h * 365 + 42
 
+/-! ## 적용의 제외: 제63조 (1997. 3. 13. 전 제49조, 2007. 4. 11. 전 제61조), 시행령 제34조 -/
+
+/-- 제3호: 감시·단속적 근로이고 승인(인가)을 받았다. -/
+def WatchExempt (w : World) : Prop := w.watchWork ∧ w.approval = some true
+
+/-- 제4호, 시행령 제34조의 관리·감독 업무.
+[법리] 경영자와 일체를 이루는 입장에 있고 근무시간에 대한 자유재량권을 가진 자다(88다카2974, 2019다223389). -/
+def SupervisorExempt (w : World) : Prop := w.unityWithManagement ∧ w.hoursDiscretion
+
+/-- 근로시간·휴게·휴일 규정이 적용되지 않는다. -/
+def Exempt63 (w : World) : Prop :=
+  w.industry = some .farming ∨ w.industry = some .livestockFishery ∨ WatchExempt w ∨ SupervisorExempt w ∨
+  w.confidentialWork
+
+/-- 적용 제외가 아님이 드러났다: 제1호·제2호의 사업이 아니고, 감시·단속적 근로가 아니거나 승인이 없었고, 관리·감독 업무도 기밀 취급
+업무도 아니다. 사업의 종류나 승인 여부를 모르면 서지 않는다. 그때는 `¬ Exempt63 w`를 말할 근거도 없으므로 가산임금과 한도 위반의
+결론을 열어 둔다. -/
+def NotExempt63 (w : World) : Prop :=
+  w.industry = some .other ∧ (¬ w.watchWork ∨ w.approval = some false) ∧ ¬ SupervisorExempt w ∧ ¬ w.confidentialWork
+
 /-! ## 기준근로시간: 제50조 (1997. 3. 13. 전 제42조, 2007. 4. 11. 전 제49조) -/
 
 /-- 주 40시간제(법률 제6974호)의 법정 시행일. 법률 제8372호 부칙 제4조, 시행령 부칙. 인원수를 모르면 `none`. -/
@@ -437,9 +457,10 @@ def WithinWeekLimit (w : World) : Prop :=
 def WithinStdWeek (w : World) : Prop :=
   w.shorterLimit ≠ some true ∧ ∃ d e m s, StdOver w d e s ∧ WeekMinutes w d m ∧ WeekMinutes w e m ∧ m ≤ s
 
-/-- 1주 연장근로가 제53조 제1항의 한도를 넘는다. 제51조~제53조 제4항·제59조의 특례가 없다는 것까지 말하지는 않는다. -/
+/-- 1주 연장근로가 제53조 제1항의 한도를 넘는다. 제63조의 적용 제외가 아니어야 한다. 제51조~제53조 제4항·제59조의 특례가 없다는
+것까지 말하지는 않는다. -/
 def OverWeekLimit (w : World) : Prop :=
-  Covered w ∧ ∃ d e m s, StdOver w d e s ∧ WeekMinutes w d m ∧ WeekMinutes w e m ∧
+  Covered w ∧ NotExempt63 w ∧ ∃ d e m s, StdOver w d e s ∧ WeekMinutes w d m ∧ WeekMinutes w e m ∧
     (s + 960 < m ∨ (d = e ∧ ∃ c, WeekCap w d c ∧ s + c < m))
 
 /-! ## 가산임금: 제56조 (1997. 3. 13. 전 제46조, 2007. 4. 11. 전 제55조) -/
@@ -452,8 +473,9 @@ def OverDay (w : World) : Prop := ∃ m, w.dayMin = some m ∧ 480 < m
 def OverWeek (w : World) : Prop :=
   ∃ d e m s, StdOver w d e s ∧ w.weekWorkdayMin = some m ∧ s < m
 
-/-- 연장근로 가산임금의 본문 요건을 갖췄다. 제63조의 적용 제외는 넣지 않았다. -/
-def OvertimePremium (w : World) : Prop := Covered w ∧ (OverDay w ∨ OverWeek w)
+/-- 연장근로 가산임금을 지급해야 한다. 제63조에 해당하면 근로시간 규정이 적용되지 않아 연장근로가 없으므로, 적용 제외가 아님이
+드러나야 한다. -/
+def OvertimePremium (w : World) : Prop := Covered w ∧ NotExempt63 w ∧ (OverDay w ∨ OverWeek w)
 
 /-- 연장근로가 아님이 드러났다: 하루 8시간 이내이고 휴일이 아닌 날의 근로가 1주 기준근로시간 이내다.
 기준근로시간이 더 짧은 근로자에게는 말하지 않는다. -/
@@ -485,10 +507,10 @@ def Holiday (w : World) : Prop :=
 def NotHolidayWork (w : World) : Prop :=
   w.dayKind = some .workday ∨ w.dayKind = some .off ∨ Substituted w
 
-/-- 휴일근로 가산임금의 본문 요건을 갖췄다. 휴일근로 가산은 1960년대에 도입되었으므로(2011다112391) 1970년 전의 근로에는
+/-- 휴일근로 가산임금을 지급해야 한다. 제63조에 해당하면 휴일 규정이 적용되지 않으므로 적용 제외가 아님이 드러나야 한다. 휴일근로 가산은 1960년대에 도입되었으므로(2011다112391) 1970년 전의 근로에는
 말하지 않는다(도입일의 원문을 보지 못했다). -/
 def HolidayPremium (w : World) : Prop :=
-  Covered w ∧ Holiday w ∧ ∀ d, w.workFirst = some d → 19700101 ≤ d
+  Covered w ∧ NotExempt63 w ∧ Holiday w ∧ ∀ d, w.workFirst = some d → 19700101 ≤ d
 
 /-- 휴일근로에 연장근로의 가산까지 더해(통상임금의 100%) 지급해야 한다. 그 휴일에 8시간을 넘겨 근로한 부분이다.
 2018. 3. 20. 법률 제15513호부터는 제56조 제2항 제2호가 정하고, 그 전에는 [법리] 휴일근로와 1일 8시간을 넘는 연장근로가
@@ -507,20 +529,6 @@ def NightPremium (w : World) : Prop := Covered w ∧ w.atNight = some true
 /-- 연장근로의 최저 가산율(%). 주 40시간제 시행일 `s`부터 3년은 1주의 처음 4시간이 25%다(법률 제8372호 부칙 제6조 제2항). -/
 def overtimeRate (s d : Date) (firstFour : Bool) : Nat :=
   if s ≤ d ∧ d < s + 30000 ∧ firstFour then 25 else 50
-
-/-! ## 적용의 제외: 제63조 (1997. 3. 13. 전 제49조, 2007. 4. 11. 전 제61조), 시행령 제34조 -/
-
-/-- 제3호: 감시·단속적 근로이고 승인(인가)을 받았다. -/
-def WatchExempt (w : World) : Prop := w.watchWork ∧ w.approval = some true
-
-/-- 제4호, 시행령 제34조의 관리·감독 업무.
-[법리] 경영자와 일체를 이루는 입장에 있고 근무시간에 대한 자유재량권을 가진 자다(88다카2974, 2019다223389). -/
-def SupervisorExempt (w : World) : Prop := w.unityWithManagement ∧ w.hoursDiscretion
-
-/-- 근로시간·휴게·휴일 규정이 적용되지 않는다. -/
-def Exempt63 (w : World) : Prop :=
-  w.industry = some .farming ∨ w.industry = some .livestockFishery ∨ WatchExempt w ∨ SupervisorExempt w ∨
-  w.confidentialWork
 
 /-! ## 연차 유급휴가: 제60조 (1997. 3. 13. 전 제48조, 2007. 4. 11. 전 제59조) -/
 
@@ -660,18 +668,36 @@ theorem not_double_of_within8 (w : World) {m : Nat} (h : w.dayMin = some m) (hm 
 theorem not_double_of (w : World) (h : NoDouble w) : ¬ DoublePremium w := by
   rcases h with ⟨_, n, hn, hle⟩ | h
   · exact not_double_of_within8 w hn hle
-  · rintro ⟨⟨_, ⟨hk, hs⟩, _⟩, _⟩
+  · rintro ⟨⟨_, _, ⟨hk, hs⟩, _⟩, _⟩
     rcases h with h | h | h
     · simp [h] at hk
     · simp [h] at hk
     · exact hs h
 
 /-- 적법하게 대체된 휴일의 근로는 휴일근로가 아니다. -/
-theorem not_holidayPremium_of_substituted (w : World) (h : Substituted w) : ¬ HolidayPremium w := fun p => p.2.1.2 h
+theorem not_holidayPremium_of_substituted (w : World) (h : Substituted w) : ¬ HolidayPremium w := fun p => p.2.2.1.2 h
 
 /-- 승인이 없으면 감시·단속적 근로의 적용 제외에 해당하지 않는다. -/
 theorem not_watchExempt_of_no_approval (w : World) (h : w.approval = some false) : ¬ WatchExempt w := by
   simp [WatchExempt, h]
+
+/-- 적용 제외가 아님이 드러났으면 적용 제외에 해당하지 않는다. -/
+theorem not_exempt_of (w : World) (h : NotExempt63 w) : ¬ Exempt63 w := by
+  obtain ⟨hi, hw, hs, hc⟩ := h
+  rintro (h | h | ⟨h, ha⟩ | h | h)
+  · simp [hi] at h
+  · simp [hi] at h
+  · rcases hw with hw | hw
+    · exact hw h
+    · simp [hw] at ha
+  · exact hs h
+  · exact hc h
+
+/-- 제63조에 해당하면 연장·휴일근로 가산도, 겹침 가산도, 한도 위반도 없다. -/
+theorem none_of_exempt (w : World) (h : Exempt63 w) :
+    ¬ OvertimePremium w ∧ ¬ HolidayPremium w ∧ ¬ DoublePremium w ∧ ¬ OverWeekLimit w :=
+  ⟨fun p => not_exempt_of w p.2.1 h, fun p => not_exempt_of w p.2.1 h, fun p => not_exempt_of w p.1.2.1 h,
+    fun p => not_exempt_of w p.2.1 h⟩
 
 /-- 근로관계가 끝났음이 드러났으면 이어진 것이 아니다. -/
 theorem not_after_of_ended (w : World) (h : EndedByYearEnd w) : ¬ RelationAfter w := by
@@ -815,22 +841,22 @@ example : ¬ MonthlyHours { World.base with weeklyPaidHours := some 48 } 226 := 
 
 /-- 휴일 8시간은 겹쳐 가산하지 않고, 8시간을 넘으면 겹쳐 가산한다. -/
 example (w : World) (h : w.dayMin = some 480) : ¬ DoublePremium w := not_double_of_within8 w h (by decide)
-example : DoublePremium { World.base with dayMin := some 481, dayKind := some .legalHoliday, workFirst := some 20180320 } :=
-  ⟨⟨by simp [Covered, World.base], ⟨Or.inl rfl, by simp [Substituted, World.base]⟩,
+example : DoublePremium { World.base with industry := some .other, dayMin := some 481, dayKind := some .legalHoliday, workFirst := some 20180320 } :=
+  ⟨⟨by simp [Covered, World.base], ⟨rfl, Or.inl id, fun h => h.1, id⟩, ⟨Or.inl rfl, by simp [Substituted, World.base]⟩,
     by intro d hd; cases hd; decide⟩, _, rfl, by decide⟩
 
 /-- 1주 52시간은 한도 안이고 1분이라도 넘으면 한도를 넘는다(2016년). -/
 example : WithinWeekLimit { World.base with workFirst := some 20160104, workLast := some 20160104, weekWorkdayMin := some 3120 } :=
   ⟨by simp [World.base], _, _, _, _, ⟨rfl, rfl, by decide, .h40all (by decide), .h40all (by decide)⟩, .before _ rfl (Or.inl (by decide)),
     .before _ rfl (Or.inl (by decide)), Or.inl (by decide)⟩
-example : OverWeekLimit { World.base with workFirst := some 20160104, workLast := some 20160104, weekWorkdayMin := some 3121 } :=
-  ⟨by simp [Covered, World.base], _, _, _, _, ⟨rfl, rfl, by decide, .h40all (by decide), .h40all (by decide)⟩,
+example : OverWeekLimit { World.base with industry := some .other, workFirst := some 20160104, workLast := some 20160104, weekWorkdayMin := some 3121 } :=
+  ⟨by simp [Covered, World.base], ⟨rfl, Or.inl id, fun h => h.1, id⟩, _, _, _, _, ⟨rfl, rfl, by decide, .h40all (by decide), .h40all (by decide)⟩,
     .before _ rfl (Or.inl (by decide)), .before _ rfl (Or.inl (by decide)),
     Or.inr ⟨rfl, _, .after3 (Or.inl (by decide)), by decide⟩⟩
 
 /-- 특례업종이 아닌 300명 사업장은 2018. 7. 1.부터 휴일근로 8시간을 1주에 넣는다. 그 전날까지는 넣지 않는다. -/
-example : OverWeekLimit { World.base with headcount := some 300, formerSpecial := some false, workFirst := some 20180701, workLast := some 20180701, weekWorkdayMin := some 3120, weekHolidayMin := some 480 } :=
-  ⟨by intro n h; cases h; exact ⟨by decide, fun _ _ => Or.inr (by decide)⟩, _, _, _, _,
+example : OverWeekLimit { World.base with industry := some .other, headcount := some 300, formerSpecial := some false, workFirst := some 20180701, workLast := some 20180701, weekWorkdayMin := some 3120, weekHolidayMin := some 480 } :=
+  ⟨by intro n h; cases h; exact ⟨by decide, fun _ _ => Or.inr (by decide)⟩, ⟨rfl, Or.inl id, fun h => h.1, id⟩, _, _, _, _,
     ⟨rfl, rfl, by decide, .h40all (by decide), .h40all (by decide)⟩,
     .after _ _ rfl rfl (Or.inr ⟨20180701, by decide, by decide⟩), .after _ _ rfl rfl (Or.inr ⟨20180701, by decide, by decide⟩),
     Or.inr ⟨rfl, _, .after3 (Or.inl (by decide)), by decide⟩⟩
@@ -913,6 +939,28 @@ example : ¬ NoOvertime { World.base with workFirst := some 20080107, workLast :
     · simp [start40, statutory40, World.base] at hs
   | h40 _ => exact absurd hle (by decide)
   | h40all h => exact absurd h (by decide)
+
+/-! ### 고치기 전에 틀린 결론이 서던 반례 -/
+
+/-- 지적 4(제63조): 관리·감독 업무 종사자가 휴일에 9시간, 한 주에 휴일 아닌 날만 53시간을 일했다. 고치기 전에는 연장·휴일·겹침
+가산과 한도 위반이 모두 섰다. -/
+private def manager : World :=
+  { World.base with headcount := some 20, industry := some .other, workFirst := some 20160104, workLast := some 20160104, dayMin := some 540, weekWorkdayMin := some 3180, dayKind := some .agreedHoliday, unityWithManagement := True, hoursDiscretion := True }
+example : ¬ OvertimePremium manager ∧ ¬ HolidayPremium manager ∧ ¬ DoublePremium manager ∧ ¬ OverWeekLimit manager :=
+  none_of_exempt _ (Or.inr (Or.inr (Or.inr (Or.inl ⟨trivial, trivial⟩))))
+
+/-- 지적 4: 농림 사업도 같다. -/
+example (w : World) (h : w.industry = some .farming) :
+    ¬ OvertimePremium w ∧ ¬ HolidayPremium w ∧ ¬ DoublePremium w ∧ ¬ OverWeekLimit w := none_of_exempt w (Or.inl h)
+
+/-- 지적 4: 사업의 종류를 모르면 가산임금의 결론도 적용 제외의 결론도 내지 않는다. -/
+example (w : World) (h : w.industry = none) : ¬ OvertimePremium w := fun p => by have := p.2.1.1; simp [h] at this
+example : ¬ Exempt63 { World.base with dayMin := some 540 } ∧ ¬ NotExempt63 { World.base with dayMin := some 540 } := by
+  simp [Exempt63, NotExempt63, WatchExempt, SupervisorExempt, World.base]
+
+/-- 지적 4: 감시적 근로로 보이는데 승인 여부를 모르면 적용 제외가 아니라고 하지 않는다. -/
+example : ¬ NotExempt63 { World.base with industry := some .other, watchWork := True } := by
+  simp [NotExempt63, World.base]
 
 end Tests
 

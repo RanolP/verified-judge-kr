@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 휴일근로와 연장근로의 가산을 겹쳐 지급해야 한다
 [s11] 원문: "휴일 근로나 시간외 근로가 중복되는 경우에 있어서는 각각 소정의 가산임금이 지급되어야 하는 것은 소론과 같지만"
 
-이 판결이 스스로 세운 법리로 증명함: overlap_over8
+**미증명** (no_facts): 제63조(당시 제49조)의 적용 제외가 아니라는 사실이 판결문에 없다. 규칙이 적용 제외를 보도록 고치면서 결론이 서지 않게 되어 내렸다. 하루 8시간을 넘겼다는 값(f3)과 휴일의 종류(f1)도 원문 그대로가 아니라 추론이다. 적용 제외가 아니라면 겹쳐 가산해야 한다는 조건부로만 부분 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -40,14 +40,16 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.substituteBasis = none
 
-theorem holding (w : World) (hf : Findings w) : DoublePremium w := by
-  refine ⟨⟨?_, ⟨?_, ?_⟩, ?_⟩, hf.f3⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : NotExempt63 w → DoublePremium w := by
+  intro hn
+  refine ⟨⟨?_, hn, ⟨?_, ?_⟩, ?_⟩, hf.f3⟩
   · intro n h; rw [hf.f4] at h; cases h
   · rcases hf.f1 with h | h <;> simp [h]
   · rcases hf.f1 with h | h <;> simp [Substituted, h, hf.f5]
   · intro d h; rw [hf.f2] at h; cases h; decide
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -22,15 +22,12 @@
    "MonthlyHours w 243"
   ],
   "overtime": [
-   "OvertimePremium w ∧ ¬ Exempt63 w",
    "OvertimePremium w"
   ],
   "holiday": [
-   "HolidayPremium w ∧ ¬ Exempt63 w",
    "HolidayPremium w"
   ],
   "double": [
-   "DoublePremium w ∧ ¬ Exempt63 w",
    "DoublePremium w"
   ],
   "night": [
@@ -49,7 +46,7 @@
    "Exempt63 w"
   ],
   "not_exempt": [
-   "¬ Exempt63 w",
+   "NotExempt63 w",
    "¬ WatchExempt w",
    "¬ SupervisorExempt w"
   ],
@@ -92,9 +89,6 @@
   "undetermined": []
  },
  "weak_goals": [
-  "OvertimePremium w",
-  "HolidayPremium w",
-  "DoublePremium w",
   "¬ WatchExempt w",
   "¬ SupervisorExempt w",
   "OverWeekLimit w",
@@ -180,6 +174,7 @@
   "NoDouble",
   "NoOvertime",
   "NotForWork",
+  "NotExempt63",
   "NotHolidayWork",
   "NotOrdinary",
   "OldDoctrine",
@@ -212,6 +207,8 @@
   "not_after_of_ended",
   "not_double_of",
   "not_double_of_within8",
+  "none_of_exempt",
+  "not_exempt_of",
   "not_holidayPremium_of_substituted",
   "not_mustGrant_of_no_request",
   "not_new_of_old",
