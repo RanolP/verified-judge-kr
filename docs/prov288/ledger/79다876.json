@@ -1,0 +1,134 @@
+{
+ "case": "79다876",
+ "area": "prov288",
+ "module": "C79Da876",
+ "source": "민사/대법원/대법원_1979-08-21_79다876.md",
+ "source_sha256": "5b46ebe675967f063fc570fbccb67e8c803d56e92b68a6857d195c5aae83d5c5",
+ "court": "대법원",
+ "date": "1979-08-21",
+ "title": "채권가압류결정에대한이의",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사소송법 제703조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신청인, 피상고인】 이상문",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인, 상고인】 배태임  소송대리인 변호사 임종옥",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 판 결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "대구고등법원 1979.4.4. 선고 78나104 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "이 상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 피신청인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  피신청인 소송대리인의 상고이유에 대하여 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "피신청인(채무자)의 제3채무자에 대하여 가지고 있던 채권이 소론과 같이 적법히 변제가 되어 가압류결정에 의한 피압류채권이 이미 소멸하였다하더라도 이는 그 가압류결정이 결과적으로 채권보전의 실효를 거둘 수 없게 됨에 그치고, 이로써 가압류결정을 취소할 사유는 되지 못한다 할 것이므로 같은 취지에서의 원심판단은 정당하여 원심이 이 점에 관하여 채증법칙을 위배하였다거나, 법리오해로 인하여 법률적용을 잘못한 것이라고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "논지는 위와 견해를 달리하는 입장에서 원심판결을 공격하고 있는데 지나지 않아 채용할 수가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그러므로 이 상고는 그 이유없다 하여 이를 기각하기로 하고, 상고 소송비용은 패소자인 피신청인의 부담으로 하기로 하여 관여 법관들의 일치한 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 한환진(재판장) 민문기 김윤행 김용철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "79다876-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "keep",
+   "conclusion": {
+    "src": "s9",
+    "quote": "이로써 가압류결정을 취소할 사유는 되지 못한다 할 것"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "가압류결정에 의한 피압류채권이 이미 소멸하였다하더라도",
+     "prop": "w.circumstance = some .targetAbsent",
+     "note": "소멸을 법원이 인정했다는 뜻이 아니라 채무자가 내세운 사정이라는 뜻이다(\"소론과 같이\")."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "가압류결정에 의한 피압류채권이 이미 소멸하였다하더라도",
+     "prop": "w.measure = some .attachment"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "가압류결정에 의한 피압류채권이 이미 소멸하였다하더라도",
+     "prop": "w.form = some .decision"
+    },
+    {
+     "name": "f4",
+     "src": "m1",
+     "quote": "민사소송법 제703조",
+     "prop": "w.citedAct = some .procedure"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "target_absent"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "채무자가 든 사유가 사정변경이라는 구절이 없어 ground를 적지 못한다. 사건명은 이의사건이나 사건명은 전제가 될 수 없다. 피압류채권의 소멸이 사정변경이 아니라는 부분만 증명된다.",
+   "model": "circumstance := some .targetAbsent\nmeasure := some .attachment\nform := some .decision\ncitedAct := some .procedure",
+   "partial": {
+    "goal": "¬ Changed w",
+    "proof": "simp [Changed, hf.f1]"
+   },
+   "same_case_doctrine": [
+    "target_absent"
+   ]
+  }
+ ]
+}

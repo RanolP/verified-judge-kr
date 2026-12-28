@@ -1,0 +1,102 @@
+{
+ "case": "99다37887",
+ "area": "prov288",
+ "module": "C99Da37887",
+ "source": "민사/대법원/대법원_1999-10-26_99다37887.md",
+ "source_sha256": "48a5f584dec197c8a997bbea776ecd6ec2b42c219abb514a2c3ec2907a60adba",
+ "court": "대법원",
+ "date": "1999-10-26",
+ "title": "가처분결정취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사소송법 제706조 제2항, 제715조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신청인, 피상고인】 신청인 1 외 2인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인, 상고인】 현풍곽씨세재공파종친회",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고법 1999. 6. 16. 선고 99나15032 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피신청인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】가압류·가처분채권자가 가압류·가처분집행 후 10년간 본안의 소를 제기하지 아니한 때에는 가압류·가처분채무자 또는 이해관계인은 그 취소를 신청할 수 있고, 위 기간이 경과되면 취소의 요건은 완성되며, 그 후에는 본안의 소가 제기되어도 가압류·가처분취소를 배제하는 효력이 생기지 아니한다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "같은 취지의 원심 판단은 정당하고, 거기에 상고이유의 주장과 같은 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "따라서 상고이유는 받아들이지 아니한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 지창권(재판장) 신성택 서성(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "99다37887-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "cancel",
+   "conclusion": {
+    "src": "s8",
+    "quote": "같은 취지의 원심 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "민사소송법 제706조 제2항",
+     "prop": "w.citedAct = some .procedure"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문에는 10년이 지난 뒤 본안의 소를 제기해도 취소를 막지 못한다는 법리와 원심 판단이 정당하다는 말뿐이다. 가처분을 집행한 날, 본안의 소를 제기한 날, 신청인이 든 취소사유를 말하는 사실 구절이 없다. 원심(서울고법 99나15032) 판결문은 자료에 없다.",
+   "model": "citedAct := some .procedure",
+   "same_case_doctrine": []
+  }
+ ]
+}
