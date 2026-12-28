@@ -208,13 +208,17 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ PriceRegulated w",
-   "status": "proved",
+   "status": "unproved",
    "doctrines_used": [],
-   "note": "법원이 직접 판단한 다툼은 감정평가 절차 규정의 적용(쟁점 2)이고, 가격 규율에서 제외된다는 이 결론은 그 이유로 말한 것이다.",
-   "proof": "exact not_regulated_of_large w hf.f1",
+   "note": "예전에는 ¬ PriceRegulated w를 목표로 증명됨으로 세었으나 다툰 점이 아니어서 부분 증명으로 내렸다. 다툰 점은 쟁점 2에 있다.",
    "model": "over85 := some true\npublicBuilt := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툰 점은 85㎡ 초과 주택의 분양전환에 감정평가법인 선정과 이의절차 규정이 적용되는가이고(s29, s30), 가격 산정기준의 규율에서 제외된다는 것은 법원이 그 이유로 말한 것이다(s28). 규칙에는 감정평가 절차가 없다. 가격 상한의 두 경로가 서지 않는다는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "¬ CapApplies w ∧ ¬ ThirdPriceRule w",
+    "proof": "have h := not_regulated_of_large w hf.f1\nexact ⟨fun k => h (Or.inl k), fun k => h (Or.inr k)⟩"
+   }
   },
   {
    "id": "2024다230251-2",
