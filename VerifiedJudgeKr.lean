@@ -123,3 +123,4 @@ import VerifiedJudgeKr.Gift.Scope.Rules
 import VerifiedJudgeKr.Gift.Scope.Cases
 import VerifiedJudgeKr.Admin.MedicalLicense.Rules
 import VerifiedJudgeKr.Admin.MedicalLicense.Tests
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases

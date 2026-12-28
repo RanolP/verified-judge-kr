@@ -1,0 +1,10 @@
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2000Gu4834
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2001Du274
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2001Du953
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2002Du4822
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2002GuHap10926
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2003Do256
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2004Du14106
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2004Du824
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2006Do4652
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2007Du10051
