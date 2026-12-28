@@ -1,0 +1,584 @@
+{
+ "case": "96고합1228",
+ "area": "agg3",
+ "module": "C96GoHap1228",
+ "source": "형사/하급심/서울지방법원_1997-02-24_96고합1228.md",
+ "source_sha256": "58f665911bcaac725d3ee6ec718340b6d5fa251132b5abdbf3b4a147fdc602f7",
+ "court": "서울지방법원",
+ "date": "1997-02-24",
+ "title": "특정경제범죄가중처벌등에관한법률위반(재산국외도피)·특정경제범죄가중처벌등에관한법률위반(횡령)·특정범죄가중처벌등에관한법률위반(조세)",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "특정경제범죄가중처벌등에관한법률 제3조 제1항 제1호, 제4조 제2항 제1호, 제8조 제1항 제1호, 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【변 호 인】 변호사 임성재 외 1인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【제2심판결】 서울고법 1997. 12. 17. 선고 97노554 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "피고인을 징역 5년 및 벌금 16,100,000,000원에 처한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "위 벌금을 납입하지 아니할 때에는 금 20,000,000원을 1일로 환산한 기간 피고인을 노역장에 유치한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "피고인으로부터 금 12,095,133,000원을 추징한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "위 벌금에 상당한 금액의 가납을 명한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "【이 유】  범죄사실",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "피고인은 공소외 10 주식회사 등 12개 계열사를 거느린 공소외 11 주식회사의 사주로서 위 회사 회장으로 있다가 1993. 9. 30. 회장직을 사임하고 현재 고문으로 있는 자인바,",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "1. 1989. 12. 하순 일자불상경 서울 중구 장충동 소재 위 회사 회장실에서 공소외 11 주식회사의 ○○○○○○지점 수익금 일부를 빼돌려 적립하여 비자금을 조성하여 두었다가 위 회사와 계열사의 자본금 증자시나 운영자금 부족시 피고인 개인의 출자금으로 납부하거나 주주 개인의 대여금으로 사용할 의도 아래 위 회사 부회장 공소외 1로부터 신년도 사업계획을 보고 받는 자리에서 동인에게 ○○○○○○지점의 신년도 예상영업수입금을 초과하는 수입금은 이를 빼돌려 비자금으로 조성하라고 지시하고, 공소외 1은 위 지시에 따라 ○○○○○○지점 사장 공소외 2에게 비자금 조성을 지시하고, 공소외 2는 그 무렵 다시 ○○○○○○지점 경리차장 공소외 3(1990. 1.부터 1992. 2. 28.까지 비자금 조성업무 담당), 회계부장 공소외 4(1992. 3. 1.부터 1992. 12. 22.까지 담당)에게 같은 내용으로 지시하여 동 공소외 3과 공소외 4는 위 △△△의 영업수입이 많은 날을 택하여 몰래 수납실에 들어가 수납직원이 수거하여 둔 드롭박스를 열고 수표 뭉치를 빼내어 비자금을 조성하는 방법으로 이를 횡령하는 한편, 나머지 현금과 수표만으로 그 날의 전표와 입금현황표를 작성하고 그에 맞추어 조세근거 서류인 회계관련 장부를 작성한 다음 소득액을 허위 신고하여 조세를 포탈하기로 결의하고,",
+   "class": "fact"
+  },
+  {
+   "id": "s12",
+   "text": "가. 공소외 1, 공소외 2, 공소외 3과 공모하여",
+   "class": "fact"
+  },
+  {
+   "id": "s13",
+   "text": "1990. 5. 중순경 서울 성동구 광장동 (지번 1 생략)○○○○○○지점 수납실에서 위 공소외 3은 피고인, 공소외 1, 공소외 2로부터 순차 지시받아 몰래 수납실에 들어가 드롭박스를 열고 100만 원권 수표 300매를 꺼낸 다음 그 달 15. 한일은행 본점 영업2부에 12개의 가명계좌를 개설하여 각 2,000만 원 또는 3,000만 원씩 나누어 합계 금 3억 원을 입금한 것을 비롯하여 그 때부터 1992. 2. 26.경까지 사이에 별지 1 횡령내역(1) 기재와 같이 업무상 보관중인 위 회사의 수입금 중 합계금 218억 4,800만 원을 빼돌려 피고인의 개인용도에 사용할 비자금을 조성함으로써 이를 횡령하고, 위와 같이 수입금을 빼돌린 다음 나머지 현금 및 수표만으로 전표와 입금현황표를 작성하고 이에 맞추어 조세근거서류인 회계관련 장부를 작성하여 이에 상당하는 법인소득을 탈루시킨 후 세무서에 해당 연도 수입소득액을 신고하며 위 금원 상당을 과소 신고하여 법정 납부기한이 경과함으로써 동 소득에 대한 법인세 등 조세를 포탈하는 방법으로 별지 2 조세포탈내역(1) 기재와 같이 1990년도, 1991년도, 1992년도 3회에 걸쳐 부정한 행위로써 조세 합계 금 77억 9,082만 원을 포탈하고,",
+   "class": "fact"
+  },
+  {
+   "id": "s14",
+   "text": "나. 공소외 1, 공소외 2, 공소외 4와 공모하여",
+   "class": "fact"
+  },
+  {
+   "id": "s15",
+   "text": "1992. 3. 초순경 위 ○○○○○○지점 수납실에서 공소외 4가 위와 같은 방법으로 드롭박스에서 100만 원권 수표 486매를 꺼내어 그 달 4. 한일은행 수송지점과 동 은행 장충남지점에 20개의 가명계좌를 개설하여 각 2,000만 원 또는 3,000만 원씩 나누어 합계금 4억 8,600만 원을 입금한 것을 비롯하여 그 때부터 1992. 12. 22.까지 사이에 별지 3 횡령내역(2) 기재와 같이 업무상 보관중인 위 회사의 수입금 중 합계금 132억 5,400만 원을 빼돌려 피고인의 개인용도에 사용할 비자금을 조성함으로써 이를 횡령하고, 위와 같이 수입금을 빼돌린 다음 나머지 현금 및 수표만으로 전표와 입금현황표를 작성하고 이에 맞추어 조세근거서류인 회계관련 장부를 작성하여 이에 상당하는 법인소득을 탈루시킨 후 1993. 3. 31. 남산세무서에 1992사업년도 수입소득액을 신고하며 동액 상당을 과소 신고하여 법정 납부기한인 동년 3. 31.을 경과함으로써 부정한 방법으로 위 탈루소득액에 대한 법인세를 포탈하는 등 그 때부터 1992. 12. 22.까지 사이 위와 같은 방법으로 부정한 행위로써 조세 45억 636만 원을 포탈하고,",
+   "class": "fact"
+  },
+  {
+   "id": "s16",
+   "text": "2. 공소외 5, 공소외 6과 위 1항과 같은 방법으로 공소외 10 주식회사의 수입금 중 일부를 빼돌려 비자금을 조성하고, 그에 대한 각종 조세를 포탈하기로 결의한 후 동인들과 공모하여",
+   "class": "fact"
+  },
+  {
+   "id": "s17",
+   "text": "1990. 3. 하순경 부산 해운대구 중 1동 (지번 2 생략) 부산 공소외 10 주식회사△△△ 계산실에서 공소외 6은 피고인, 공소외 5로부터 순차 지시받아 위 1항과 같은 방법으로 드롭박스에서 100만 원권 수표 340매를 꺼내는 등 그 무렵 수차에 걸쳐 합계금 5억 6,500만 원을 꺼내어 그 해 4. 10. 한일은행 부산지점에 가명계좌를 개설하여 위 금원을 입금한 것을 비롯하여 그 때부터 1992. 9. 14.경까지 사이에 별지 4 횡령내역(3) 기재와 같이 업무상 보관중인 위 회사의 수입금 중 합계금 104억 3,000만 원을 빼돌려 피고인의 개인용도에 사용할 비자금을 조성함으로써 이를 횡령하고, 위와 같이 수입금을 빼돌린 다음 나머지 현금 및 수표만으로 전표와 입금현황표를 작성하고 그에 맞추어 조세근거서류인 회계관련 장부를 작성하여 이에 상당하는 법인소득을 탈루시킨 후 세무서에 해당연도 수입소득액을 신고하며 위 금원 상당을 과소 신고하여 법정납부기한이 경과함으로써 동 소득에 대한 법인세 등 조세를 포탈하는 방법으로 별지 5 조세포탈내역(2) 기재와 같이 1990년도, 1991년도, 1992년도 3회에 걸쳐 부정한 행위로써 조세 합계 금 37억 2,074만 2,470원을 포탈하고,",
+   "class": "fact"
+  },
+  {
+   "id": "s18",
+   "text": "3. 1985. 3.경 케냐국에 소재한 위 공소외 11 주식회사의 투자법인 ◇◇◇◇◇ 호텔과 △△△ 드 파라다이스가 화재로 소실되어 재건축중 당국의 해외투자허가가 나지 아니하여 건축비 조달이 어렵게 되자 ○○○○○○의 외국인 고객이 도박차 입국하며 도박자금을 직접 휴대하지 아니하고 일본사무소에 입금시킨 경우 동 외화와 외국인 고객에게 국내에서 도박자금을 대여하였다가 일본사무소에서 변제받은 경우 등 외화 등을 국내로 반입하지 아니하고 이를 홍콩을 거쳐 케냐로 송금하여 호텔 재건축비로 사용하기로 하고",
+   "class": "fact"
+  },
+  {
+   "id": "s19",
+   "text": "가. 위 회사 동경사무소 책임자 공소외 7, 홍콩사무소 책임자 공소외 8, 위 회사 사장 공소외 2(다만, 1988. 4. 7.자 재산도피 범행부터 가담)와 공모하여 1986. 10. 초순경 일본국 동경도 미나또구 아까사까 2-2-14 소재 위 회사 동경사무소에서 피고인은 위와 같이 수금한 미화 50만 $ 상당의 엔화를 미화로 환전하여 케냐로 송금하라고 지시하고, 위 공소외 7은 이에 따라 미리 모의한 대로 위 금원을 위 공소외 8에게 건네고, 위 공소외 8은 이를 홍콩으로 운반하여 미화로 환전한 다음 그 달 7. 훠스트아메리칸뱅크를 통하여 미화 50만 $(당시 환율로 계산하면 한화 3억 7,170만 원)을 케냐국 현지 법인으로 송금한 것을 비롯하여 그 때부터 1990. 8. 11.까지 사이에 별지 6 재산도피내역(1)기재와 같이 합계금 미화 1,455만 $(한화 105억 8,568만 3,000원)은 케냐국으로 송금함으로써 국내에 반입하여야 할 재산을 국외에서 처분하고",
+   "class": "fact"
+  },
+  {
+   "id": "s20",
+   "text": "나. 위 공소외 2, 공소외 8, 일본사무소 책임자 공소외 9와 공모하여",
+   "class": "fact"
+  },
+  {
+   "id": "s21",
+   "text": "1990. 9.경 위 회사 동경사무소에서 위 가항과 같은 방법으로 미화 20만 $ 상당의 엔화를 홍콩으로 운반하여 미화로 환전한 다음 같은 달 27. 훠스트아메리칸뱅크를 통하여 미화 20만 $(당시 환율로 계산하면 한화 1억 4,270만 원)을 위 케냐국 현지 법인에 송금한 것을 비롯하여 그 때부터 1991. 4. 2.까지 별지 7 재산도피내역(2) 기재와 같이 합계금 미화 210만 $(한화 15억 945만 원)을 송금함으로써 국내에 반입하여야 할 재산을 국외에서 처분한 것이다.",
+   "class": "fact"
+  },
+  {
+   "id": "s22",
+   "text": "증거의 요지",
+   "class": "procedure"
+  },
+  {
+   "id": "s23",
+   "text": "1. 피고인이 이 법정에서 한 진술",
+   "class": "other"
+  },
+  {
+   "id": "s24",
+   "text": "1. 검사가 작성한 피고인, 공소외 2, 공소외 4, 공소외 5, 공소외 6, 공소외 1, 공소외 3, 공소외 7에 대한 각 피의자신문조서(또는 그 등본)의 각 진술기재",
+   "class": "other"
+  },
+  {
+   "id": "s25",
+   "text": "1. 검사가 작성한 공소외 12, 공소외 2, 공소외 13, 공소외 14, 공소외 15, 공소외 16, 공소외 17, 공소외 18, 공소외 19, 공소외 20, 공소외 21, 공소외 22, 공소외 23, 공소외 24, 공소외 25, 공소외 26, 공소외 27, 공소외 28, 공소외 29, 공소외 30, 공소외 31, 공소외 32, 공소외 3, 공소외 33, 공소외 34, 공소외 35, 공소외 36, 공소외 37, 공소외 7, 공소외 38에 대한 각 진술조서(또는 그 등본)의 각 진술기재",
+   "class": "other"
+  },
+  {
+   "id": "s26",
+   "text": "1. 공소외 39, 공소외 40, 공소외 41, 공소외 42, 공소외 43이 각 작성한 진술서의 각 기재",
+   "class": "other"
+  },
+  {
+   "id": "s27",
+   "text": "1. 서울지방검찰청 검찰주사 공소외 44 등이 작성한 수사보고(또는 그 등본, 수사기록 제1권 68, 88, 119, 558, 제2권 1362, 1603, 1628, 1727, 1748, 1758, 제5권 1378)및 이에 첨부된 문서 사본의 각 기재",
+   "class": "other"
+  },
+  {
+   "id": "s28",
+   "text": "법령의 적용",
+   "class": "procedure"
+  },
+  {
+   "id": "s29",
+   "text": "1. 범죄사실에 대한 해당 법조",
+   "class": "procedure"
+  },
+  {
+   "id": "s30",
+   "text": "특정경제범죄가중처벌등에관한법률 제3조 제1항 제1호, 형법 제356조, 제355조 제1항(판시 각 업무상횡령의 점, 피해자별로 구분하여 판시 제1항의 가, 나.항은 포괄하여 1개의 죄로 보고, 판시 제2항도 포괄하여 1개의 죄로 본다. 각 유기징역형 선택), 특정범죄가중처벌등에관한법를 제8조 제1항 제1호, 제2항, 조세범처벌법 제9조 제1항 제3호(판시 각 조세포탈의 점, 판시 제1의 가.항은 연도별로 각각 포괄하여 1개의 죄로 보되 판시 제1의 가.항 별지 2 조세포탈내역(1) 순번 3기재의 조세포탈 부분과 판시 제1의 나.항의 조세포탈 부분은 이를 포괄하여 1개의 죄로 보고, 판시 제2항은 이와 별개로 연도별로 각각 포괄하여 1개의 죄로 본다. 각 유기징역형 선택)",
+   "class": "judgment"
+  },
+  {
+   "id": "s31",
+   "text": "특정경제범죄가중처벌등에관한법률 제4조 제2항 제1호, 제1항(판시 재산국외도피의 점, 포괄하여, 유기징역형 선택)",
+   "class": "judgment"
+  },
+  {
+   "id": "s32",
+   "text": "각 형법 제30조",
+   "class": "judgment"
+  },
+  {
+   "id": "s33",
+   "text": "1. 경합범 가중",
+   "class": "procedure"
+  },
+  {
+   "id": "s34",
+   "text": "형법 제37조 전단, 제38조 제1항 제2호, 제3호, 제50조, 조세범처벌법 제4조{형이 가장 무거운 판시 특정경제범죄가중처벌등에관한법률위반(재산국외도피)죄에 정한 형에 경합범가중을 한 징역형과 판시 각 특정범죄가중처벌등에관한법률위반죄에 정한 각 벌금형을 병과}",
+   "class": "judgment"
+  },
+  {
+   "id": "s35",
+   "text": "1. 작량감경",
+   "class": "procedure"
+  },
+  {
+   "id": "s36",
+   "text": "형법 제53조, 제55조 제1항 제3호, 제6호(피고인은 전과 없고 69세의 노령으로 자신의 잘못을 뉘우치고 자수한 점 등 참작)",
+   "class": "judgment"
+  },
+  {
+   "id": "s37",
+   "text": "1. 노역장 유치",
+   "class": "procedure"
+  },
+  {
+   "id": "s38",
+   "text": "형법 제70조, 제69조 제2항",
+   "class": "judgment"
+  },
+  {
+   "id": "s39",
+   "text": "1. 미결구금일수산입",
+   "class": "procedure"
+  },
+  {
+   "id": "s40",
+   "text": "형법 제57조",
+   "class": "judgment"
+  },
+  {
+   "id": "s41",
+   "text": "1. 추 징",
+   "class": "procedure"
+  },
+  {
+   "id": "s42",
+   "text": "특정경제범죄가중처벌등에관한법률 제10조 제3항, 제1항",
+   "class": "judgment"
+  },
+  {
+   "id": "s43",
+   "text": "1. 가납명령",
+   "class": "procedure"
+  },
+  {
+   "id": "s44",
+   "text": "형사소송법 제334조 제1항",
+   "class": "judgment"
+  },
+  {
+   "id": "s45",
+   "text": "이상의 이유로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s46",
+   "text": "[별지 생략]",
+   "class": "procedure"
+  },
+  {
+   "id": "s47",
+   "text": "판사 최정수(재판장) 이인규 이흥구",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "96고합1228-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "aggravated",
+   "conclusion": {
+    "src": "s30",
+    "quote": "특정경제범죄가중처벌등에관한법률 제3조 제1항 제1호"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s30",
+     "quote": "특정경제범죄가중처벌등에관한법률 제3조 제1항",
+     "prop": "w.law = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s30",
+     "quote": "판시 각 업무상횡령의 점",
+     "prop": "w.base = some .embezzlement"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "합계금 218억 4,800만 원을 빼돌려",
+     "prop": "∃ x, w.acts = [⟨.cash 21848000000, .self, none, none, none⟩, x]"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "별지 3 횡령내역(2) 기재와 같이 업무상 보관중인 위 회사의 수입금 중 합계금 132억 5,400만 원을 빼돌려",
+     "prop": "w.exhaustive = true"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "입금한 것을 비롯하여 그 때부터 1992. 2. 26.경까지 사이에",
+     "prop": "w.multi = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "업무상 보관중인 위 회사의 수입금",
+     "prop": "w.victimsDiffer = some false"
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "quote": "1990. 5. 중순경",
+     "prop": "w.startedNotBefore = some 19900501"
+    },
+    {
+     "name": "f8",
+     "src": "s15",
+     "quote": "그 때부터 1992. 12. 22.까지",
+     "prop": "w.endedOn = some 19921222"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.lowerOn = none"
+    },
+    {
+     "name": "f10",
+     "src": "s15",
+     "quote": "합계금 132억 5,400만 원을 빼돌려",
+     "prop": "∃ x, w.acts = [x, ⟨.cash 13254000000, .self, none, none, none⟩]"
+    },
+    {
+     "name": "f11",
+     "src": "whole",
+     "prop": "w.citedOldBefore = none"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s30",
+     "quote": "판시 각 업무상횡령의 점",
+     "prop": "w.baseCrime"
+    },
+    {
+     "name": "a2",
+     "src": "s30",
+     "quote": "피해자별로 구분하여 판시 제1항의 가, 나.항은 포괄하여 1개의 죄로 보고",
+     "prop": "w.singleIntent"
+    },
+    {
+     "name": "a3",
+     "src": "s15",
+     "quote": "위와 같은 방법으로 드롭박스에서",
+     "prop": "w.sameMethod"
+    }
+   ],
+   "doctrines_used": [
+    "one_crime_sum",
+    "continuous"
+   ],
+   "status": "proved",
+   "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.cash 21848000000, .self, none, none, none⟩, ⟨.cash 13254000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nvictimsDiffer := some false\nstartedNotBefore := some 19900501\nendedOn := some 19921222\nbaseCrime := True\nsingleIntent := True\nsameMethod := True",
+   "note": "판시 제1의 가·나 업무상횡령(피해자는 같은 회사)에 대한 쟁점이다. 판결문에 드러난 다툼은 없다. 두 액수(f3, f10)를 합하면 351억 200만 원이다. 범의의 단일성은 법원이 포괄하여 1개의 죄로 본 구절에서 받았다. 다투지 않은 점이므로 순환은 아니지만, 죄수 판단을 사실에서 끌어낸 것은 아니다. 1990. 12. 31. 이후에 끝났고 그 뒤 기준액이 바뀌지 않아 재판일이 없어도 선다.",
+   "goal": "Aggravated w 1",
+   "proof": "have h3 : w.acts = [⟨.cash 21848000000, .self, none, none, none⟩, ⟨.cash 13254000000, .self, none, none, none⟩] := by\n  obtain ⟨x, hx⟩ := hf.f3\n  obtain ⟨y, hy⟩ := hf.f10\n  rw [hx] at hy ⊢\n  simp only [List.cons.injEq, and_true] at hy\n  rw [hy.2]\nrefine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 35102000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inr hf.f7, by simp [coveredFrom, hf.f1, hf.f2, created]⟩), by simp [countedActs, hf.f1, h3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f9, hf.f11]\n  exact ⟨by decide, by decide⟩",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "96고합1228-2",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "aggravated",
+   "conclusion": {
+    "src": "s30",
+    "quote": "특정경제범죄가중처벌등에관한법률 제3조 제1항 제1호"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s30",
+     "quote": "특정경제범죄가중처벌등에관한법률 제3조 제1항",
+     "prop": "w.law = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s30",
+     "quote": "판시 각 업무상횡령의 점",
+     "prop": "w.base = some .embezzlement"
+    },
+    {
+     "name": "f3",
+     "src": "s17",
+     "quote": "합계금 104억 3,000만 원을 빼돌려",
+     "prop": "w.acts = [⟨.cash 10430000000, .self, none, none, none⟩]"
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "별지 4 횡령내역(3) 기재와 같이 업무상 보관중인 위 회사의 수입금 중 합계금 104억 3,000만 원을 빼돌려",
+     "prop": "w.exhaustive = true"
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "그 무렵 수차에 걸쳐",
+     "prop": "w.multi = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "업무상 보관중인 위 회사의 수입금",
+     "prop": "w.victimsDiffer = some false"
+    },
+    {
+     "name": "f7",
+     "src": "s17",
+     "quote": "1990. 3. 하순경",
+     "prop": "w.startedNotBefore = some 19900301"
+    },
+    {
+     "name": "f8",
+     "src": "s17",
+     "quote": "그 때부터 1992. 9. 14.경까지",
+     "prop": "w.endedOn = some 19920914"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.lowerOn = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.citedOldBefore = none"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s30",
+     "quote": "판시 각 업무상횡령의 점",
+     "prop": "w.baseCrime"
+    },
+    {
+     "name": "a2",
+     "src": "s30",
+     "quote": "판시 제2항도 포괄하여 1개의 죄로 본다",
+     "prop": "w.singleIntent"
+    },
+    {
+     "name": "a3",
+     "src": "s17",
+     "quote": "위 1항과 같은 방법으로 드롭박스에서",
+     "prop": "w.sameMethod"
+    }
+   ],
+   "doctrines_used": [
+    "one_crime_sum",
+    "continuous"
+   ],
+   "status": "proved",
+   "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.cash 10430000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nvictimsDiffer := some false\nstartedNotBefore := some 19900301\nendedOn := some 19920914\nbaseCrime := True\nsingleIntent := True\nsameMethod := True",
+   "note": "판시 제2의 업무상횡령에 대한 쟁점이다. 판결문에 드러난 다툼은 없다. 범의의 단일성은 법원이 포괄하여 1개의 죄로 본 구절에서 받았다(다투지 않은 점). 끝난 날은 '1992. 9. 14.경'이다.",
+   "goal": "Aggravated w 1",
+   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 10430000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inr hf.f7, by simp [coveredFrom, hf.f1, hf.f2, created]⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f9, hf.f10]\n  exact ⟨by decide, by decide⟩",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "96고합1228-3",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "aggravated",
+   "conclusion": {
+    "src": "s30",
+    "quote": "특정범죄가중처벌등에관한법를 제8조 제1항 제1호"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s30",
+     "quote": "특정범죄가중처벌등에관한법를 제8조 제1항 제1호",
+     "prop": "w.law = .tax"
+    },
+    {
+     "name": "f2",
+     "src": "s30",
+     "quote": "조세범처벌법 제9조 제1항 제3호(판시 각 조세포탈의 점",
+     "prop": "w.base = some .taxEvasion"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s30",
+     "quote": "판시 각 조세포탈의 점",
+     "prop": "w.baseCrime"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "law := .tax\nbase := some .taxEvasion\nbaseCrime := True",
+   "note": "판시 제1의 가 별지 2 순번 3과 제1의 나를 포괄한 조세포탈에 대한 쟁점이다. 판결문에 드러난 다툼은 없다. 법원은 제1호를 적용했다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "그 연도에 포탈한 세액의 합계가 없다. 판시 제1의 나의 45억 636만 원은 있으나 함께 묶은 별지 2 순번 3의 세액이 판결문에 없고(별지 생략), '법인세를 포탈하는 등'이라고 해 세목별 액수와 기수일도 가를 수 없다.",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "96고합1228-4",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "aggravated",
+   "conclusion": {
+    "src": "s30",
+    "quote": "특정범죄가중처벌등에관한법를 제8조 제1항 제1호"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s30",
+     "quote": "특정범죄가중처벌등에관한법를 제8조 제1항 제1호",
+     "prop": "w.law = .tax"
+    },
+    {
+     "name": "f2",
+     "src": "s30",
+     "quote": "조세범처벌법 제9조 제1항 제3호(판시 각 조세포탈의 점",
+     "prop": "w.base = some .taxEvasion"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s30",
+     "quote": "판시 각 조세포탈의 점",
+     "prop": "w.baseCrime"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "law := .tax\nbase := some .taxEvasion\nbaseCrime := True",
+   "note": "판시 제1의 가 가운데 1990년도와 1991년도분 조세포탈(연도마다 한 죄)에 대한 쟁점이다. 판결문에 드러난 다툼은 없다. 두 연도의 죄는 모두 같은 이유로 미증명이라 한 항목으로 적었다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "연도별 포탈세액이 없다. 3개 연도 합계 77억 9,082만 원만 있고 별지는 생략되어 있다.",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "96고합1228-5",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "aggravated",
+   "conclusion": {
+    "src": "s30",
+    "quote": "특정범죄가중처벌등에관한법를 제8조 제1항 제1호"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s30",
+     "quote": "특정범죄가중처벌등에관한법를 제8조 제1항 제1호",
+     "prop": "w.law = .tax"
+    },
+    {
+     "name": "f2",
+     "src": "s30",
+     "quote": "조세범처벌법 제9조 제1항 제3호(판시 각 조세포탈의 점",
+     "prop": "w.base = some .taxEvasion"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s30",
+     "quote": "판시 각 조세포탈의 점",
+     "prop": "w.baseCrime"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "law := .tax\nbase := some .taxEvasion\nbaseCrime := True",
+   "note": "판시 제2의 조세포탈(1990·1991·1992년도, 연도마다 한 죄)에 대한 쟁점이다. 판결문에 드러난 다툼은 없다. 세 연도의 죄는 모두 같은 이유로 미증명이라 한 항목으로 적었다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "연도별 포탈세액이 없다. 3개 연도 합계 37억 2,074만 2,470원만 있고 별지는 생략되어 있다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
