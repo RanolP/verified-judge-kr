@@ -24,35 +24,23 @@ namespace I1
 [s11] 원문: "최저임금의 적용을 위한 비교대상 임금에 산입되지 않는다고 판단하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "야간근로 또는 일정 시간 이상의 근로를 전제로 지급하는 수당들" -/
   f1 : w.item = some ⟨.overtime, none, none⟩
-  /-- [원심 부산고등법원 2014-06-26 선고 2013나2422 · a46] 원문: "나머지 원고들을 비롯한 택시운전 기사들에게"
-  상급심에서 파기·배척되지 않음: 상고이유 제3점은 연장·야간근로수당의 산입 여부만 다투었다. 직종·사업장 지역·근무 기간은 다투어지지 않았고 이 법원의 파기 이유(통상임금 산정, 상여금의 평균임금 해석)와 관계없다. -/
-  f2 : w.taxi = some true
-  /-- [원심 부산고등법원 2014-06-26 선고 2013나2422 · a21] 원문: "시지역은 2010. 7. 1.부터 시행되는 것인데, 이러한 법률개정 내용과 시행시기가 알려진 상태에서 이 사건 단체협약이 체결되었으므로"
-  상급심에서 파기·배척되지 않음: 상고이유 제3점은 연장·야간근로수당의 산입 여부만 다투었다. 직종·사업장 지역·근무 기간은 다투어지지 않았고 이 법원의 파기 이유(통상임금 산정, 상여금의 평균임금 해석)와 관계없다. -/
-  f3 : w.region = some .city
-  /-- [원심 부산고등법원 2014-06-26 선고 2013나2422 · a14] 원문: "2010년 7월부터 2011년 10월까지"
-  상급심에서 파기·배척되지 않음: 상고이유 제3점은 연장·야간근로수당의 산입 여부만 다투었다. 직종·사업장 지역·근무 기간은 다투어지지 않았고 이 법원의 파기 이유(통상임금 산정, 상여금의 평균임금 해석)와 관계없다. -/
-  f4 : w.workFrom = some 20100701
 
 theorem holding (w : World) (hf : Findings w) : ItemExcluded w := by
-  exact ⟨_, hf.f1, Or.inl ⟨⟨hf.f2, _, _, hf.f3, hf.f4, by decide⟩, by decide⟩⟩
+  exact ⟨_, hf.f1, Or.inr (Or.inr ⟨Or.inr rfl, rfl, fun e => by cases e <;> rfl⟩)⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := some ⟨.overtime, none, none⟩
-    taxi := some true
-    region := some .city
-    workFrom := some 20100701 }
+    item := some ⟨.overtime, none, none⟩ }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

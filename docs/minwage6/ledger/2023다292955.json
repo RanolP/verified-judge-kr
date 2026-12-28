@@ -192,13 +192,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s18",
-     "quote": "2015년 단체협약에서도 소정근로시간은 6시간으로 변동이 없었다",
-     "prop": "w.priorDayMin = some 360",
-     "note": "2017년 단체협약 직전의 시간. 6×60=360"
-    },
-    {
      "name": "f2",
      "src": "s22",
      "quote": "2017년 및 그 이후에 체결된 단체협약에 따른 소정근로시간 단축합의",
@@ -208,7 +201,7 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "priorDayMin := some 360\nshortened := some true",
+   "model": "shortened := some true",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "2017년 이후의 합의에 대해서는 결론을 내지 않고 판단 기준만 제시하고 환송했다(s22, s23).",
    "same_case_doctrine": []

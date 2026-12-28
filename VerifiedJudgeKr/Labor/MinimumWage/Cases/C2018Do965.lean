@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 2018도965-1 — 보정용
 
 법원의 결론: 그 시간은 최저임금액 이상을 지급해야 하는 시간이 아니다
-[s25] 원문: "근로기준법 제50조에서 정한 기준근로시간을 초과한 근로에 대한 임금은 비교대상 임금에 포함될 수 없고, 그 시간은 소정근로시간 수에 포함될 수 없다"
+[s27] 원문: "원심은 소정근로가 아닌 연장·야간·휴일근로에 해당하는 시간에 대해서까지 최저임금을 그대로 적용하였다"
 
 이 판결이 스스로 세운 법리로 증명함: beyond_not_payable
 -/
@@ -64,7 +64,7 @@ structure Findings (w : World) : Prop where
   f2 : ∀ p, w.item = some p → p.monthly = some true
   /-- [s9] 원문: "경비원 공소외인의 업무 내용과 근무 형태" -/
   f3 : w.taxi = some false
-  /-- [m1] 원문: "구 최저임금법(2018. 6. 12. 법률 제15666호로 개정되기 전의 것) 제6조 제1항, 제4항" -/
+  /-- [s21] 원문: "구 「최저임금법 시행령」 제5조 제1항 제3호" -/
   f4 : w.statedEra = some .old
 
 theorem holding (w : World) (hf : Findings w) : ItemCounts w := by

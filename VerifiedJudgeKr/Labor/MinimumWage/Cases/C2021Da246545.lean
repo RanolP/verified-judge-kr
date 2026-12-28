@@ -85,22 +85,19 @@ namespace I3
 
 법원의 결론: 최저임금액에 미달한다(차액을 지급할 의무가 있다)
 [s18] 원문: "피고가 원고들에게 최저임금에 해당하는 주휴수당을 지급할 의무가 있다고 판단하였다"
+
+**미증명** (no_facts): 받은 것이 초과운송수입금뿐이라는 사실(s9)은 있으나, 특례조항의 적용(TaxiRule)에 필요한 사업장 소재지와 근로 기간이 대법원 판결문에 없다. "초과운송수입금을 제외하면 비교대상 임금이 전혀 없어"(s22)는 산입 제외 판단이 섞인 말이어서 전제로 받지 않았다. 같은 사건의 제1심(2017가단105902-3)에서는 증명된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "초과운송수입금을 제외하면 비교대상 임금이 전혀 없어" -/
-  f1 : w.wage = some (.parts [])
-
-theorem holding (w : World) (hf : Findings w) : BelowMin w := by
-  exact Or.inl hf.f1
-
-#assert_no_extra_axioms holding
+  /-- [s9] 원문: "나머지 운송수입금(이하 ‘초과운송수입금’이라 한다)은 원고들이 수령하며 피고로부터 별도의 급여를 받지 않는 내용의 이른바 ‘도급제’ 방식으로 임금을 지급받았다고 인정하였다" -/
+  f1 : w.onlyOutput = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    wage := some (.parts []) }
+    onlyOutput := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

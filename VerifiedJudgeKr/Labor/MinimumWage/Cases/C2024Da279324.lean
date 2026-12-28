@@ -62,7 +62,7 @@ namespace I2
 **미증명** (court_undetermined): 무효라고 본 원심을 파기했으나 "볼 여지가 크다"고만 하고 다시 심리하게 했다(s23, s27, s29). 유효하다고 확정하지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "소속 택시운전근로자들의 소정근로시간을" -/
   f1 : w.taxi = some true
@@ -70,19 +70,16 @@ structure Findings (w : World) : Prop where
   f2 : w.region = some .city
   /-- [s22] 원문: "피고는 2015년 임금협정을 통해 소정근로시간을 1일 4시간으로 단축하였다" -/
   f3 : w.shortened = some true
-  /-- [s20] 원문: "2010년 임금협정을 통해 소속 택시운전근로자들의 소정근로시간을 1일 6시간" -/
-  f4 : w.priorDayMin = some 360
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     taxi := some true
     region := some .city
-    shortened := some true
-    priorDayMin := some 360 }
+    shortened := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

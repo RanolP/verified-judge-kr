@@ -56,21 +56,18 @@ namespace I2
 **미증명** (court_undetermined): 2017년 이후의 합의에 대해서는 결론을 내지 않고 판단 기준만 제시하고 환송했다(s22, s23).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "2015년 단체협약에서도 소정근로시간은 6시간으로 변동이 없었다" -/
-  f1 : w.priorDayMin = some 360
   /-- [s22] 원문: "2017년 및 그 이후에 체결된 단체협약에 따른 소정근로시간 단축합의" -/
   f2 : w.shortened = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    priorDayMin := some 360
     shortened := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

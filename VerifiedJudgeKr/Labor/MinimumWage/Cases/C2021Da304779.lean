@@ -25,7 +25,7 @@ namespace I1
 **미증명** (other): 순환: 소정근로시간 단축 합의가 최저임금법 특례조항의 적용을 잠탈·회피하기 위한 탈법행위인지가 바로 다툰 점이다. 규칙이 요구하는 회피 목적(evadePurpose)과 불일치(mismatch)는 그 쟁점의 평가이고, 판결문은 원심의 "판시와 같은 이유"를 옮기지 않아 정액사납금제·실제 근무형태의 변경 여부를 말하는 사실 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "피고와 근로계약을 체결하고 1일 2교대제 택시운전근로자로 근무하다가 퇴직한 사람들이다" -/
   f1 : w.taxi = some true
@@ -33,19 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.region = some .city
   /-- [s8] 원문: "2010년 임금협정 이후에 체결된 각 변경 임금협정에 의한 소정근로시간 단축 합의" -/
   f3 : w.shortened = some true
-  /-- [s16] 원문: "근로시간을 1일 6시간 40분, 1주 40시간으로 정하였고" -/
-  f4 : w.priorDayMin = some 400
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     taxi := some true
     region := some .city
-    shortened := some true
-    priorDayMin := some 400 }
+    shortened := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -59,35 +56,21 @@ namespace I2
 법원의 결론: 합의가 무효일 때 적용할 소정근로시간을 정했다(원심의 시간을 받아들이거나 배척했다)
 [s8] 원문: "종전 단체협약인 2010년 임금협정에서 정한 소정근로시간을 기준으로 최저임금 미달액을 산정하여야 한다"
 
-**미증명** (no_facts): 법원이 적용한 시간을 수치로 적은 구절이 없다. 1일 6시간 40분은 공동 임금협정의 시간으로 적혀 있고(s16), 2010년 임금협정은 그 내용을 "반영하여" 체결했다고만 되어 있어(s17) assertedDayMin을 400분으로 적으면 구절보다 넓다. 규칙이 종전 시간에서 내는 값(400분)까지만 부분 증명한다.
+**미증명** (no_facts): 법원이 적용한 2010년 임금협정의 시간이 수치로 적힌 구절이 없다. 1일 6시간 40분은 공동 임금협정의 시간이고(s16), 회사의 2010년 임금협정은 그 내용을 "반영하여" 체결했다고만 한다(s17).
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "근로시간을 1일 6시간 40분, 1주 40시간으로 정하였고" -/
-  f1 : w.priorDayMin = some 400
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "탈법행위에 해당하여 무효이고" -/
   a1 : ClauseVoid w
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : fallbackDayMin w = some 400 := by
-  have _ := ha.a1
-  simp only [fallbackDayMin, hf.f1]
-  decide
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    priorDayMin := some 400
     sham := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]
+theorem consistent : Assessments model := by
+  refine ⟨?_⟩ <;> simp [model, World.base, ClauseVoid]
 
 #assert_no_extra_axioms consistent
 
@@ -104,12 +87,15 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: extra_day_not
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "월 소정의 근로일수에 관하여 교대제의 만근일수를 25일로 정하면서(제6조) 이를 초과한 경우" -/
   f1 : w.hourKind = some .extraDay
+  /-- [s17] 원문: "운전기사의 월 근로일수를 25일 만근(2월은 23일 또는 24일 만근)으로 정하면서" -/
+  f2 : w.hourKind = some .extraDay
 
 theorem holding (w : World) (hf : Findings w) : HourNotPayable w := by
+  have _ := hf.f2
   exact Or.inr (Or.inr (Or.inl hf.f1))
 
 #assert_no_extra_axioms holding
@@ -120,7 +106,7 @@ def model : World :=
     hourKind := some .extraDay }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

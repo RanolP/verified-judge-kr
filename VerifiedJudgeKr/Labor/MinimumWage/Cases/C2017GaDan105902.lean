@@ -106,10 +106,16 @@ namespace I3
 [s48] 원문: "비교대상임금액이 없어 최저임금액 전액이 부족액이 되므로, 피고는 원고들에게 각 최저임금액 전액 및 미지급한 연차수당을 지급하여야 할 것인바"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "나머지를 가져가는 외에, 유류비용을 지급받거나 별도로 정기급 또는 상여금, 수당 기타 명목의 임금을 피고로부터 지급받은 적은 없다" -/
-  f1 : w.wage = some (.parts [])
+  f1 : w.onlyOutput = some true
+  /-- [s10] 원문: "택시운전근로자들이다" -/
+  f2 : w.taxi = some true
+  /-- [s17] 원문: "피고가 소재한 아산시 지역에 시행되어" -/
+  f3 : w.region = some .city
+  /-- [s14] 원문: "2014. 4. ~ 2015. 3." -/
+  f4 : w.workFrom = some 20140401
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -117,18 +123,21 @@ structure Assessments (w : World) : Prop where
   a1 : w.worker
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OwesGap w := by
-  exact ⟨ha.a1, Or.inl hf.f1⟩
+  exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    wage := some (.parts [])
+    onlyOutput := some true
+    taxi := some true
+    region := some .city
+    workFrom := some 20140401
     worker := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

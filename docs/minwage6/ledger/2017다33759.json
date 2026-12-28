@@ -188,8 +188,8 @@
     "quote": "원심의 위와 같은 판단에 소정근로시간에 관한 법리를 오해한 잘못이 없다"
    },
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "판결이 정한 것은 1주 44시간에서 환산한 월 191.2시간인데 World에는 1일 시간만 있고 1주·1개월 소정근로시간 필드와 목표가 없다. 합의가 무효인 경우의 쟁점이 아니어서 HoursConfirmed도 맞지 않는다. 주휴시간을 더하지 않는다는 부분만 증명했다. (weekToMonth 2640 = 963600/84분 = 약 191.19시간으로 판결의 값과 맞는다.)",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "합의의 무효가 쟁점이 아니어서 HoursConfirmed가 서지 않는다. 또 규칙은 1주 40시간으로 제한하는데 이 법원은 1주 44시간(s8, s14)에서 낸 월 191.2시간을 받아들였다(한도는 다투지 않았다).",
    "findings": [
     {
      "name": "f1",

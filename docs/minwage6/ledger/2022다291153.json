@@ -499,8 +499,8 @@
    "doctrines_used": [],
    "status": "unproved",
    "model": "taxi := some true\nregion := some .city",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "월 만근일(13일) 또는 10일을 근무하면 주는 수당(s61)을 옮길 Nature가 없다. .base(소정근로에 대한 고정급)로 적으면 이 쟁점에서 다툰 소정근로 대가성을 되풀이하는 순환이 된다. 문제 된 근로 기간의 날짜도 대법원 판결문에 없어 TaxiRule도 서지 않는다.",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 월 만근일(13일) 또는 10일을 근무하면 주는 수당(s61)이 소정근로의 대가인지가 다툰 점이다. .base로 적으면 그 판단을 되풀이하고, 그런 조건부 수당을 담을 다른 Nature도 없다.",
    "note": "법원은 만근일이 월 소정근로일을 정한 것이라면 산입된다고 조건을 붙였으나, 제외한 원심에 법리오해가 있다고 했으므로 산입으로 적었다.",
    "same_case_doctrine": []
   },
@@ -511,8 +511,8 @@
    "old_note": "격일제 근로자의 유급 주휴시간은 1주 소정근로일 수를 5일로 보아 1주 평균 23.78시간을 5로 나눈 4.75시간이다. 8시간으로 본 원심은 잘못이다.",
    "court_conclusion": "holidayTime",
    "conclusion": {
-    "src": "s55",
-    "quote": "원고들의 유급 주휴시간은 4.75시간(= 23.78시간 ÷ 5일)이다"
+    "src": "s56",
+    "quote": "원고들의 유급 주휴시간이 8시간이라고 판단하였으니, 이러한 원심의 판단에는 유급 주휴시간의 산정 방법에 관한 법리를 오해하여"
    },
    "findings": [
     {
@@ -523,18 +523,19 @@
     },
     {
      "name": "f2",
-     "src": "s51",
-     "quote": "2009년 임금협정에서 만근일은 월 13일(다만 2월은 12일)로 정한 사실",
-     "prop": "w.yearShifts = some 155"
-    },
-    {
-     "name": "f3",
      "src": "s56",
      "quote": "원고들의 유급 주휴시간이 8시간이라고 판단하였으니",
      "prop": "w.assertedHolidayMin = some 480"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s53",
+     "quote": "2009년 임금협정에서의 월 만근일은 월 단위 소정근로일로도 볼 소지가 있어, 원고들의 1주 평균 소정근로시간은 23.78시간[= {(8시간 × 13일 × 11개월) + (8시간 × 12일 × 1개월)} ÷ 365일 × 7일]이다.",
+     "prop": "w.yearShifts = some 155"
+    }
+   ],
    "doctrines_used": [
     "holiday_time"
    ],
@@ -544,8 +545,8 @@
     "holiday_time"
    ],
    "goal": "HolidayTimeWrong w",
-   "proof": "exact ⟨480, 155, 480, hf.f1, hf.f2, hf.f3, by decide⟩",
-   "note": "155 = 13 × 11 + 12. 만근일을 월 소정근로일로 본 것은 s53(이 쟁점에서 다투지 않았다)에 따랐다. 규칙의 값은 약 4.75시간(s55와 같다). 이 판결 자신의 법리로 증명했다."
+   "proof": "exact ⟨480, 155, 480, hf.f1, ha.a1, hf.f2, by decide⟩",
+   "note": "155 = 13 × 11 + 12. 만근일을 월 소정근로일로 본 것(s53)은 이 쟁점에서 다투지 않은 이 법원의 판단이어서 판단 전제로 받았다. 규칙의 값은 약 4.75시간(s55와 같다). 이 판결 자신의 법리로 증명했다."
   }
  ]
 }

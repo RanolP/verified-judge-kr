@@ -322,34 +322,15 @@
     "src": "s48",
     "quote": "○○교통 노동조합이 이 사건 변경협약만으로 그에 관한 권리를 포기하는 처분행위를 할 수는 없다고 할 것이다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s18",
-     "quote": "‘이 사건 변경협약이 소급 적용됨에 따라 그동안 최저임금 이상의 임금이 지급되었음’을 노사가 합의한 것",
-     "prop": "w.waiver = some .unionWaivesAccrued",
-     "note": "노동조합이 2012. 10. 30.(s17) 맺은 협약이 2010. 7. 1.부터의 지난 기간에 대해 차액이 없는 것으로 정했다."
-    },
-    {
-     "name": "f2",
-     "src": "s48",
-     "quote": "위 원고들의 개별적인 동의나 수권을 받지 아니한 이상",
-     "prop": "w.waiver = some .unionWaivesAccrued",
-     "note": "f1에 없는 개별 동의·수권의 부존재를 뒷받침한다."
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "goal": "WaiverVoid w",
-   "proof": "have _ := hf.f1\nexact Or.inr (Or.inr (Or.inl hf.f2))",
-   "model": "waiver := some .unionWaivesAccrued",
-   "doctrines_used": [
-    "waiver_union"
-   ],
-   "note": "약정의 모양은 협약의 내용·체결일(s17, s18)과 개별 동의가 없었다는 사실(s48)로 골랐다. 변경협약이 청구권 발생 전의 이 사건 합의와 하나인지는 s44, s45에서 따로 판단이 끝났다. 노동조합이 처분할 수 없다는 결론은 받지 않았다. 다만 어휘가 약정의 모양에 바로 효력을 붙이므로 증명은 짧다.",
-   "status": "proved",
-   "same_case_doctrine": [
-    "waiver_union"
-   ]
+   "model": "",
+   "doctrines_used": [],
+   "note": "",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 변경협약(s17, s18)이 이미 생긴 차액 청구권을 노동조합이 처분한 것인지(청구권이 먼저 생겼는지, 개별 동의가 없었는지)가 다툰 점이고, 그것을 말하는 구절은 이 법원의 판단 문장(s44~s48)이다. w.waiver로 적으면 그 판단을 되풀이한다. 2017다2359-1과 같게 두었다."
   },
   {
    "id": "2016다32193-2",

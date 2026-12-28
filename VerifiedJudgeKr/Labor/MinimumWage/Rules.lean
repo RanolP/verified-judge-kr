@@ -178,6 +178,8 @@ structure World where
   -- 금액 비교
   /-- 비교에 쓰는 임금. 일부만 알면 `none`이다. -/
   wage : Option Wage
+  /-- 근로자가 받은 임금이 생산고에 따른 임금(사납금을 내고 남은 초과운송수입금)뿐이고 사용자에게서 따로 받은 임금이 없다. -/
+  onlyOutput : Option Bool
   /-- 문제 된 기간에 그 근로자에게 적용할 시간급 최저임금액으로 판결문이 적은 금액(감액이 있으면 감액한 뒤의 금액). -/
   statedRate : Option Nat
   -- 소정근로시간 합의
@@ -416,9 +418,13 @@ def hourly (e : Era) : Wage → Frac
   | .parts cs => hourlySum e cs
   | .lump l => hourlyLump e l
 
-/-- 비교대상 임금이 최저임금액에 미달한다(제6조 제1항). 비교대상 임금이 전혀 없으면 금액·시기를 몰라도 미달한다. -/
+/-- 비교대상 임금이 전혀 없다. 그렇게 인정되었거나, 받은 임금이 생산고 임금뿐인데 특례조항이 적용되어 그것을 산입하지 않는다. -/
+def NoCountable (w : World) : Prop :=
+  w.wage = some (.parts []) ∨ (w.onlyOutput = some true ∧ TaxiRule w)
+
+/-- 비교대상 임금이 최저임금액에 미달한다(제6조 제1항). 비교대상 임금이 전혀 없으면 최저임금액을 몰라도 미달한다. -/
 def BelowMin (w : World) : Prop :=
-  w.wage = some (.parts []) ∨
+  NoCountable w ∨
   ∃ g e r, w.wage = some g ∧ EraIs w e ∧ RateIs w r ∧ 0 < (hourly e g).den ∧ (hourly e g).num < r * (hourly e g).den
 
 /-- 비교대상 임금이 최저임금액 이상이다. -/
@@ -547,6 +553,7 @@ def World.base : World where
   region := none
   item := none
   wage := none
+  onlyOutput := none
   statedRate := none
   fixedQuota := none
   shortened := none
@@ -577,11 +584,13 @@ def World.base : World where
 
 /-- 시기와 금액이 하나로 정해지면 미달과 충족은 함께 서지 않는다. -/
 theorem not_below_and_meets (w : World)
-    (he : ∀ e e', EraIs w e → EraIs w e' → e = e') (hr : ∀ r r', RateIs w r → RateIs w r' → r = r') :
+    (he : ∀ e e', EraIs w e → EraIs w e' → e = e') (hr : ∀ r r', RateIs w r → RateIs w r' → r = r')
+    (ho : w.onlyOutput = some true → w.wage = none) :
     ¬ (BelowMin w ∧ MeetsMin w) := by
   rintro ⟨hb, hn, g, e, r, hg, h1, h2, _, hle⟩
-  rcases hb with hb | ⟨g', e', r', hg', h1', h2', _, hlt⟩
+  rcases hb with (hb | ⟨hb, _⟩) | ⟨g', e', r', hg', h1', h2', _, hlt⟩
   · exact hn hb
+  · rw [ho hb] at hg; cases hg
   · rw [hg] at hg'; cases hg'
     cases he _ _ h1 h1'; cases hr _ _ h2 h2'
     exact absurd hlt (Nat.not_lt.mpr hle)
@@ -604,7 +613,7 @@ theorem base_silent :
     ¬ ClauseVoid World.base ∧ ¬ TaxiRule World.base ∧ ¬ NoTaxiRule World.base ∧ ¬ ContractorLiable World.base ∧
     ¬ SupplementNeeded World.base ∧ ¬ HolidayTimeWrong World.base ∧ ¬ CompareAfterDeduction World.base ∧
     ¬ CompareBeforeDeduction World.base := by
-  simp [BelowMin, MeetsMin, ItemCounts, ItemExcluded, ItemTreated, OwesGap, HourPayable, HourNotPayable,
+  simp [BelowMin, NoCountable, MeetsMin, ItemCounts, ItemExcluded, ItemTreated, OwesGap, HourPayable, HourNotPayable,
     HoursConfirmed, HoursWrong, WaiverVoid, DeemedEnded, Offense, NoIntent, ClauseVoid, TaxiRule, NoTaxiRule, ContractorLiable, SupplementNeeded,
     HolidayTimeWrong, CompareAfterDeduction, CompareBeforeDeduction, World.base]
 
@@ -681,9 +690,18 @@ example : let h := hourlyLump .old ⟨2900000, 174 * 60, 35 * 60, 14250⟩
     h.num / h.den = 7801 ∧ 7530 * h.den ≤ h.num := by decide
 
 /-- 비교대상 임금이 전혀 없으면 금액·시기를 몰라도 미달하고, 임금을 모르면(`none`) 미달도 충족도 서지 않는다. -/
-example : BelowMin { World.base with wage := some (.parts []) } := Or.inl rfl
+example : BelowMin { World.base with wage := some (.parts []) } := Or.inl (Or.inl rfl)
 example : ¬ BelowMin { World.base with statedRate := some 7530, statedEra := some .old } := by
-  simp [BelowMin, World.base]
+  simp [BelowMin, NoCountable, World.base]
+
+/-- 초과운송수입금만 받은 시 지역 택시운전근로자는 특례조항 시행일부터 미달이고, 하루라도 앞서는 기간에는 서지 않는다. -/
+example : BelowMin { cityTaxi 20100701 20101231 .output with onlyOutput := some true } :=
+  Or.inl (Or.inr ⟨rfl, rfl, _, _, rfl, rfl, by decide⟩)
+example : ¬ BelowMin { cityTaxi 20100630 20101231 .output with onlyOutput := some true } := by
+  rintro ((h | ⟨_, _, r, f, hr, hf, h⟩) | ⟨g, _, _, h, _⟩)
+  · simp [cityTaxi, World.base] at h
+  · cases hr; cases hf; exact absurd h (by decide)
+  · simp [cityTaxi, World.base] at h
 
 /-- 종전 시간이 16시간이어도 8시간으로 제한되고, 7시간 20분이면 그대로다. 종전 정함이 없으면 값이 없다. -/
 example : fallbackDayMin { World.base with priorDayMin := some 960 } = some 480 ∧
@@ -733,8 +751,9 @@ example (a : Nat) (ha : a ≠ 0) :
     ¬ BelowMin w ∧ ¬ MeetsMin w := by
   have _ := ha
   constructor
-  · rintro (h | ⟨g, e, r, _, he, _⟩)
+  · rintro ((h | ⟨h, _⟩) | ⟨g, e, r, _, he, _⟩)
     · simp [monthly] at h
+    · simp [monthly, World.base] at h
     · cases e <;> simp [EraIs, monthly, World.base] at he
   · rintro ⟨_, g, e, r, _, he, _⟩
     cases e <;> simp [EraIs, monthly, World.base] at he

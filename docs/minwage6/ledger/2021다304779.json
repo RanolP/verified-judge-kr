@@ -217,20 +217,13 @@
      "src": "s8",
      "quote": "2010년 임금협정 이후에 체결된 각 변경 임금협정에 의한 소정근로시간 단축 합의",
      "prop": "w.shortened = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s16",
-     "quote": "근로시간을 1일 6시간 40분, 1주 40시간으로 정하였고",
-     "prop": "w.priorDayMin = some 400",
-     "note": "6×60+40=400분. 단축 전의 공동 임금협정이 정한 시간이다."
     }
    ],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환: 소정근로시간 단축 합의가 최저임금법 특례조항의 적용을 잠탈·회피하기 위한 탈법행위인지가 바로 다툰 점이다. 규칙이 요구하는 회피 목적(evadePurpose)과 불일치(mismatch)는 그 쟁점의 평가이고, 판결문은 원심의 \"판시와 같은 이유\"를 옮기지 않아 정액사납금제·실제 근무형태의 변경 여부를 말하는 사실 구절도 없다.",
-   "model": "taxi := some true\nregion := some .city\nshortened := some true\npriorDayMin := some 400",
+   "model": "taxi := some true\nregion := some .city\nshortened := some true",
    "doctrines_used": [],
    "note": "대법원이 s9에서 원심의 판단이 정당하다고 했다.",
    "same_case_doctrine": []
@@ -245,15 +238,7 @@
     "src": "s8",
     "quote": "종전 단체협약인 2010년 임금협정에서 정한 소정근로시간을 기준으로 최저임금 미달액을 산정하여야 한다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s16",
-     "quote": "근로시간을 1일 6시간 40분, 1주 40시간으로 정하였고",
-     "prop": "w.priorDayMin = some 400",
-     "note": "6×60+40=400분. 교대제 근로자에 관한 공동 임금협정이고 원고들은 1일 2교대제였다(s15)."
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -265,18 +250,11 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "법원이 적용한 시간을 수치로 적은 구절이 없다. 1일 6시간 40분은 공동 임금협정의 시간으로 적혀 있고(s16), 2010년 임금협정은 그 내용을 \"반영하여\" 체결했다고만 되어 있어(s17) assertedDayMin을 400분으로 적으면 구절보다 넓다. 규칙이 종전 시간에서 내는 값(400분)까지만 부분 증명한다.",
-   "model": "priorDayMin := some 400\nsham := True",
-   "doctrines_used": [
-    "fallback_prior",
-    "fallback_cap"
-   ],
-   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]",
-   "partial": {
-    "goal": "fallbackDayMin w = some 400",
-    "proof": "have _ := ha.a1\nsimp only [fallbackDayMin, hf.f1]\ndecide"
-   },
-   "same_case_doctrine": []
+   "unproved_reason": "법원이 적용한 2010년 임금협정의 시간이 수치로 적힌 구절이 없다. 1일 6시간 40분은 공동 임금협정의 시간이고(s16), 회사의 2010년 임금협정은 그 내용을 \"반영하여\" 체결했다고만 한다(s17).",
+   "model": "sham := True",
+   "doctrines_used": [],
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨?_⟩ <;> simp [model, World.base, ClauseVoid]"
   },
   {
    "id": "2021다304779-3",
@@ -294,17 +272,23 @@
      "src": "s16",
      "quote": "월 소정의 근로일수에 관하여 교대제의 만근일수를 25일로 정하면서(제6조) 이를 초과한 경우",
      "prop": "w.hourKind = some .extraDay"
+    },
+    {
+     "name": "f2",
+     "src": "s17",
+     "quote": "운전기사의 월 근로일수를 25일 만근(2월은 23일 또는 24일 만근)으로 정하면서",
+     "prop": "w.hourKind = some .extraDay"
     }
    ],
    "assessments": [],
    "goal": "HourNotPayable w",
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inl hf.f1))",
+   "proof": "have _ := hf.f2\nexact Or.inr (Or.inr (Or.inl hf.f1))",
    "model": "hourKind := some .extraDay",
    "doctrines_used": [
     "extra_day_not"
    ],
-   "note": "공동 임금협정이 만근일수를 '월 소정의 근로일수'로 정했다는 사실(s16)에서 옮겼다. 법원의 표현은 \"볼 여지가 크다\"이지만 그 시간을 포함한 원심을 법리오해로 파기했다(s22, s23). 이 판결이 세운 법리로 증명했다.",
+   "note": "공동 임금협정이 만근일수를 월 소정의 근로일수로 정했고(s16) 회사의 협정이 이를 반영했다는(s17) 사실에서 옮겼다. 법원의 표현은 \"볼 여지가 크다\"이지만 그 시간을 포함한 원심을 법리오해로 파기했다(s22, s23). 이 판결이 세운 법리로 증명했다.",
    "same_case_doctrine": [
     "extra_day_not"
    ]

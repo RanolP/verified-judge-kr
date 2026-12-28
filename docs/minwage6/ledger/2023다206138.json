@@ -277,7 +277,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "특례조항 시행 뒤 신설된 택시회사가 취업규칙·임금협정으로 정한 1일 3시간(2시간 30분)의 소정근로시간이 탈법행위로 무효인지. 유효로 본 원심을 파기하고 모두 무효로 볼 여지가 크다고 했다.",
-   "court_conclusion": "clauseVoid",
+   "court_conclusion": "undetermined",
    "conclusion": {
     "src": "s29",
     "quote": "이 사건 취업규칙 및 이 사건 각 임금협정에서 정한 소정근로시간은 모두 무효로 볼 여지가 크다"
@@ -302,15 +302,21 @@
      "src": "s47",
      "quote": "정액사납금제하에서 1일 2교대제 또는 1인 1차제 형태로",
      "prop": "w.fixedQuota = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s24",
+     "quote": "소정근로시간을 최초로 정하였다고 볼 수 있다",
+     "prop": "w.firstSetAfter = some true"
     }
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 소정근로시간 단축 합의가 최저임금법 특례조항의 적용을 잠탈·회피하기 위한 탈법행위인지가 바로 다툰 점이다. 규칙이 요구하는 회피 목적(evadePurpose)과 불일치(mismatch)는 그 쟁점의 평가이고, 이 판결이 추단한 \"상당한 불일치\"(s27)와 최저임금법 위반을 피하려는 사정(s26)도 그 평가의 일부다. 옮길 수 있는 사실만 적었다.",
-   "model": "taxi := some true\nregion := some .city\nfixedQuota := some true",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "무효라고 볼 여지(소지)가 크다고만 하고(s29) 필요한 심리를 다하지 않았다며 환송했다(s30). 합의의 효력을 확정하지 않았다. 회피 목적·불일치에 관한 설시는 다툰 평가라 받지 않았다.",
+   "model": "taxi := some true\nregion := some .city\nfixedQuota := some true\nfirstSetAfter := some true",
    "doctrines_used": [],
-   "note": "법원의 표현은 \"볼 여지가 크다\"이고 심리 미진을 함께 들었으나, 유효로 본 원심을 법리오해로 파기했으므로 무효 쪽 결론으로 잡았다. 취업규칙은 처음 정한 것이고(s24) 2017년 임금협정만 단축이어서(s20) shortened는 비워 두었다. 2014년 최저시급 5,210원(s26)은 규칙의 금액표와 맞는다.",
+   "note": "",
    "same_case_doctrine": []
   },
   {
@@ -343,13 +349,19 @@
      "src": "s47",
      "quote": "정액사납금제하에서 1일 2교대제 또는 1인 1차제 형태로",
      "prop": "w.fixedQuota = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s24",
+     "quote": "소정근로시간을 최초로 정하였다고 볼 수 있다",
+     "prop": "w.firstSetAfter = some true"
     }
    ],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "법원은 보충적 해석으로 시간을 확정하라고 환송했고 시간의 값을 정하지 않았다. 유효한 종전 정함이 없어 규칙(fallbackDayMin)도 값을 내지 않는다. 법원에 보충 해석의 의무가 있다는 법리 자체는 규칙에 없다.",
-   "model": "taxi := some true\nregion := some .city\nfixedQuota := some true",
+   "unproved_reason": "합의의 무효가 \"볼 여지가 크다\"(s29)에 그쳐 ClauseVoid를 전제로 받을 수 없고, 필요한 심리를 다하지 않았다며 환송했다(s48). 법리(SupplementNeeded)는 규칙에 있다.",
+   "model": "taxi := some true\nregion := some .city\nfixedQuota := some true\nfirstSetAfter := some true",
    "doctrines_used": [],
    "same_case_doctrine": []
   }

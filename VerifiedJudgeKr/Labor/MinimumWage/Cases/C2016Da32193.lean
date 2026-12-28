@@ -22,31 +22,8 @@ namespace I1
 법원의 결론: 차액 청구를 막는 약정으로서 효력이 없다
 [s48] 원문: "○○교통 노동조합이 이 사건 변경협약만으로 그에 관한 권리를 포기하는 처분행위를 할 수는 없다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: waiver_union
+**미증명** (other): 순환: 변경협약(s17, s18)이 이미 생긴 차액 청구권을 노동조합이 처분한 것인지(청구권이 먼저 생겼는지, 개별 동의가 없었는지)가 다툰 점이고, 그것을 말하는 구절은 이 법원의 판단 문장(s44~s48)이다. w.waiver로 적으면 그 판단을 되풀이한다. 2017다2359-1과 같게 두었다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "‘이 사건 변경협약이 소급 적용됨에 따라 그동안 최저임금 이상의 임금이 지급되었음’을 노사가 합의한 것" -/
-  f1 : w.waiver = some .unionWaivesAccrued
-  /-- [s48] 원문: "위 원고들의 개별적인 동의나 수권을 받지 아니한 이상" -/
-  f2 : w.waiver = some .unionWaivesAccrued
-
-theorem holding (w : World) (hf : Findings w) : WaiverVoid w := by
-  have _ := hf.f1
-  exact Or.inr (Or.inr (Or.inl hf.f2))
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    waiver := some .unionWaivesAccrued }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

@@ -490,12 +490,24 @@
      "src": "s12",
      "quote": "이른바 정액사납금제 형태로 임금을 지급받았다",
      "prop": "w.fixedQuota = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s39",
+     "quote": "1인 1차제 근무형태를 새로이 도입하였다",
+     "prop": "w.firstSetAfter = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s40",
+     "quote": "1인 1차제의 소정근로시간에 관하여 정하지 않았으므로",
+     "prop": "w.noPrior = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "taxi := some true\nregion := some .city\nfixedQuota := some true",
+   "model": "taxi := some true\nregion := some .city\nfixedQuota := some true\nfirstSetAfter := some true\nnoPrior := some true",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "무효로 볼 여지가 크다고만 하고 필요한 심리를 다하지 않았다며 환송했다(s38, s45). 회피 목적·불일치에 관한 설시(s35, s36)는 다툰 평가라 받지 않았다.",
    "same_case_doctrine": []
@@ -551,8 +563,8 @@
    "old_note": "격일제: 종전 2004년 임금협정의 16시간 중 1일 8시간을 넘는 부분은 지급 대상 시간이 아니다. 16시간으로 본 원심은 잘못이다.",
    "court_conclusion": "hours",
    "conclusion": {
-    "src": "s63",
-    "quote": "2004년 임금협정에서 정한 격일제 근로자의 근로시간 중 1일 8시간을 초과하는 부분과 만근일을 초과하는 근무일의 근로시간을 최저임금 지급 대상 시간에 포함한 부분은 그대로 받아들이기 어렵다"
+    "src": "s65",
+    "quote": "1일 8시간의 범위를 초과하는 부분은 특별한 사정이 없는 한 최저임금 지급 대상 시간인 소정근로시간에 포함되지 않는다고 보아야 한다"
    },
    "findings": [
     {
@@ -625,7 +637,7 @@
    "status": "unproved",
    "model": "taxi := some true\nregion := some .city\nfixedQuota := some true",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 다툰 점이 만근일 13일을 넘는 날이 소정의 근로일인지다(s72, s73). hourKind = .extraDay는 \"소정근로일이 아닌 날에 근로한 시간\"이라는 뜻이라, 적으면 그 판단을 되풀이한다. 만근일 초과 근로라는 사실(s60)만 따로 적을 필드가 없다.",
+   "unproved_reason": "순환: 만근일 13일이 월 소정근로일인지가 다툰 점이다(s72, s73). 사실로 인정된 것은 임금산정표가 월 13일 근무를 전제했다는 것(s70)과 근로계약이 \"월간 기준근무일수\"를 13일로 했다는 것(s71)이다. \"소정근로일수\"라고 정했다는 구절은 없고 그 해석이 곧 결론이어서 hourKind = .extraDay로 옮기지 않았다.",
    "note": "법원의 말은 \"볼 여지가 크다\"이지만, 포함한 원심에 법리오해의 잘못이 있다고 파기했으므로(s63, s75) 그 범위에서 결론으로 잡았다.",
    "same_case_doctrine": []
   }

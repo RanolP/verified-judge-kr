@@ -238,20 +238,19 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s22",
-     "quote": "초과운송수입금을 제외하면 비교대상 임금이 전혀 없어",
-     "prop": "w.wage = some (.parts [])",
-     "note": "도급제로 별도의 급여를 받지 않았다는 원심 인정(s9)을 이 법원이 수긍했다(s10)."
+     "src": "s9",
+     "quote": "나머지 운송수입금(이하 ‘초과운송수입금’이라 한다)은 원고들이 수령하며 피고로부터 별도의 급여를 받지 않는 내용의 이른바 ‘도급제’ 방식으로 임금을 지급받았다고 인정하였다",
+     "prop": "w.onlyOutput = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "model": "wage := some (.parts [])",
-   "goal": "BelowMin w",
-   "proof": "exact Or.inl hf.f1",
-   "note": "원고들이 근로자라는 점을 말한 구절이 없어 OwesGap이 아니라 BelowMin만 증명했다. 초과운송수입금의 산입 제외는 구절에 들어 있는 것을 받았고 규칙으로 끌어내지 않았다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "onlyOutput := some true",
+   "note": "",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "받은 것이 초과운송수입금뿐이라는 사실(s9)은 있으나, 특례조항의 적용(TaxiRule)에 필요한 사업장 소재지와 근로 기간이 대법원 판결문에 없다. \"초과운송수입금을 제외하면 비교대상 임금이 전혀 없어\"(s22)는 산입 제외 판단이 섞인 말이어서 전제로 받지 않았다. 같은 사건의 제1심(2017가단105902-3)에서는 증명된다."
   },
   {
    "id": "2021다246545-4",

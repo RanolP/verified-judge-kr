@@ -573,8 +573,25 @@
      "name": "f1",
      "src": "s15",
      "quote": "나머지를 가져가는 외에, 유류비용을 지급받거나 별도로 정기급 또는 상여금, 수당 기타 명목의 임금을 피고로부터 지급받은 적은 없다",
-     "prop": "w.wage = some (.parts [])",
-     "note": "원고들이 가져간 나머지 운송수입금은 생산고에 따른 임금이고, 아산시에는 2010. 7. 1.부터 특례조항이 시행되어(s17) 비교대상 임금이 아니다. 근로계약서의 월급 600,000원은 실제로 지급되지 않았다고 인정됐다(s62)."
+     "prop": "w.onlyOutput = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "택시운전근로자들이다",
+     "prop": "w.taxi = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s17",
+     "quote": "피고가 소재한 아산시 지역에 시행되어",
+     "prop": "w.region = some .city"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "2014. 4. ~ 2015. 3.",
+     "prop": "w.workFrom = some 20140401"
     }
    ],
    "assessments": [
@@ -589,9 +606,9 @@
    "goal": "OwesGap w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact ⟨ha.a1, Or.inl hf.f1⟩",
-   "model": "wage := some (.parts [])\nworker := True",
-   "note": "추석 무렵 퇴직금 명목으로 준 돈(s72)은 매월 1회 이상 정기 지급이 아니고, 법원도 비교대상 임금에서 제외되는 것으로 볼 여지가 있다고 했다(s82).",
+   "proof": "exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩",
+   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140401\nworker := True",
+   "note": "s14 표의 가장 이른 달이 2014. 4.이어서 그 달 1일을 첫날로 적었다. 추석 무렵 퇴직금 명목으로 준 돈(s72)은 매월 1회 이상 정기 지급이 아니고, 법원도 비교대상 임금에서 제외되는 것으로 볼 여지가 있다고 했다(s82).",
    "same_case_doctrine": []
   }
  ]

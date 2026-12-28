@@ -98,7 +98,7 @@ namespace I3
 법원의 결론: 그 임금은 비교대상 임금에 산입된다
 [s62] 원문: "위 각 수당들은 소정의 근로에 대하여 매월 1회 이상 지급하는 임금으로 비교대상 임금에 해당한다"
 
-**미증명** (vocab_gap): 월 만근일(13일) 또는 10일을 근무하면 주는 수당(s61)을 옮길 Nature가 없다. .base(소정근로에 대한 고정급)로 적으면 이 쟁점에서 다툰 소정근로 대가성을 되풀이하는 순환이 된다. 문제 된 근로 기간의 날짜도 대법원 판결문에 없어 TaxiRule도 서지 않는다.
+**미증명** (other): 순환: 월 만근일(13일) 또는 10일을 근무하면 주는 수당(s61)이 소정근로의 대가인지가 다툰 점이다. .base로 적으면 그 판단을 되풀이하고, 그런 조건부 수당을 담을 다른 Nature도 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -127,22 +127,25 @@ namespace I4
 ## 쟁점 2022다291153-4 — 보정용
 
 법원의 결론: 원심이 적용한 유급 주휴시간 수가 너무 길다
-[s55] 원문: "원고들의 유급 주휴시간은 4.75시간(= 23.78시간 ÷ 5일)이다"
+[s56] 원문: "원고들의 유급 주휴시간이 8시간이라고 판단하였으니, 이러한 원심의 판단에는 유급 주휴시간의 산정 방법에 관한 법리를 오해하여"
 
 이 판결이 스스로 세운 법리로 증명함: holiday_time
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s51] 원문: "2009년 임금협정에 따른 1일 소정근로시간은 8시간인 사실" -/
   f1 : w.shiftMin = some 480
-  /-- [s51] 원문: "2009년 임금협정에서 만근일은 월 13일(다만 2월은 12일)로 정한 사실" -/
-  f2 : w.yearShifts = some 155
   /-- [s56] 원문: "원고들의 유급 주휴시간이 8시간이라고 판단하였으니" -/
-  f3 : w.assertedHolidayMin = some 480
+  f2 : w.assertedHolidayMin = some 480
 
-theorem holding (w : World) (hf : Findings w) : HolidayTimeWrong w := by
-  exact ⟨480, 155, 480, hf.f1, hf.f2, hf.f3, by decide⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s53] 원문: "2009년 임금협정에서의 월 만근일은 월 단위 소정근로일로도 볼 소지가 있어, 원고들의 1주 평균 소정근로시간은 23.78시간[= {(8시간 × 13일 × 11개월) + (8시간 × 12일 × 1개월)} ÷ 365일 × 7일]이다." -/
+  a1 : w.yearShifts = some 155
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HolidayTimeWrong w := by
+  exact ⟨480, 155, 480, hf.f1, ha.a1, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -153,8 +156,8 @@ def model : World :=
     yearShifts := some 155
     assertedHolidayMin := some 480 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

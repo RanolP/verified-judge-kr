@@ -80,7 +80,8 @@
   "DeemedEnded w",
   "CompareAfterDeduction w",
   "CompareBeforeDeduction w",
-  "SupplementNeeded w"
+  "SupplementNeeded w",
+  "HoursWrong w"
  ],
  "conclusion_ko": {
   "below": "최저임금액에 미달한다(차액을 지급할 의무가 있다)",
@@ -159,7 +160,8 @@
   "holidayTime",
   "HolidayTimeWrong",
   "CompareAfterDeduction",
-  "CompareBeforeDeduction"
+  "CompareBeforeDeduction",
+  "NoCountable"
  ],
  "doctrines": {
   "tenure_counts": {
@@ -171,15 +173,13 @@
   "weekly_holiday_counts": {
    "text": "주급제·월급제의 주휴수당은 소정근로에 대해 매월 1회 이상 정기 지급되는 임금이어서 비교대상 임금에 산입된다",
    "sources": [
-    "2006다64245",
-    "2014다44673"
+    "2006다64245"
    ]
   },
   "old_divisor": {
    "text": "2018. 12. 31.까지 주급·월급을 시간급으로 환산할 때 나누는 소정근로시간 수에 주휴시간을 더하지 않는다",
    "sources": [
-    "2006다64245",
-    "2014다44673"
+    "2006다64245"
    ]
   },
   "lump_sum": {

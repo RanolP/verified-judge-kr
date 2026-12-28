@@ -599,44 +599,12 @@
      "quote": "야간근로 또는 일정 시간 이상의 근로를 전제로 지급하는 수당들",
      "prop": "w.item = some ⟨.overtime, none, none⟩",
      "note": "어떤 근로에 대해 주는지(지급 조건)만 옮겼다. 지급 주기는 구절에 없다."
-    },
-    {
-     "name": "f2",
-     "src": "a46",
-     "quote": "나머지 원고들을 비롯한 택시운전 기사들에게",
-     "prop": "w.taxi = some true",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "상고이유 제3점은 연장·야간근로수당의 산입 여부만 다투었다. 직종·사업장 지역·근무 기간은 다투어지지 않았고 이 법원의 파기 이유(통상임금 산정, 상여금의 평균임금 해석)와 관계없다."
-     }
-    },
-    {
-     "name": "f3",
-     "src": "a21",
-     "quote": "시지역은 2010. 7. 1.부터 시행되는 것인데, 이러한 법률개정 내용과 시행시기가 알려진 상태에서 이 사건 단체협약이 체결되었으므로",
-     "prop": "w.region = some .city",
-     "note": "원심은 이 사업장에 시 지역의 시행일을 적용했다. a30은 창원시라고 적었다.",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "상고이유 제3점은 연장·야간근로수당의 산입 여부만 다투었다. 직종·사업장 지역·근무 기간은 다투어지지 않았고 이 법원의 파기 이유(통상임금 산정, 상여금의 평균임금 해석)와 관계없다."
-     }
-    },
-    {
-     "name": "f4",
-     "src": "a14",
-     "quote": "2010년 7월부터 2011년 10월까지",
-     "prop": "w.workFrom = some 20100701",
-     "note": "월만 적혀 있어 7월의 첫날로 적었다.",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "상고이유 제3점은 연장·야간근로수당의 산입 여부만 다투었다. 직종·사업장 지역·근무 기간은 다투어지지 않았고 이 법원의 파기 이유(통상임금 산정, 상여금의 평균임금 해석)와 관계없다."
-     }
     }
    ],
    "assessments": [],
    "goal": "ItemExcluded w",
-   "proof": "exact ⟨_, hf.f1, Or.inl ⟨⟨hf.f2, _, _, hf.f3, hf.f4, by decide⟩, by decide⟩⟩",
-   "model": "item := some ⟨.overtime, none, none⟩\ntaxi := some true\nregion := some .city\nworkFrom := some 20100701",
+   "proof": "exact ⟨_, hf.f1, Or.inr (Or.inr ⟨Or.inr rfl, rfl, fun e => by cases e <;> rfl⟩)⟩",
+   "model": "item := some ⟨.overtime, none, none⟩",
    "note": "결론 문장은 원심의 판단이고 s12가 정당하다고 했다. 이 법원은 제6조 제4항으로 설명했으나 원심은 택시 특례조항(제6조 제5항)을 적용했다. 어느 쪽으로도 산입되지 않는다.",
    "status": "proved",
    "same_case_doctrine": []

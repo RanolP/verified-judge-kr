@@ -190,7 +190,7 @@
    "status": "unproved",
    "model": "",
    "doctrines_used": [],
-   "note": "대법원이 s17에서 원심의 판단에 최저임금 적용기준일에 관한 법리오해가 없다고 했다. 만근일을 넘는 날이라는 사실에서 규칙으로 끌어냈다.",
+   "note": "대법원은 원심의 판단에 법리오해가 없다고 했다(s17).",
    "same_case_doctrine": [],
    "unproved_kind": "other",
    "unproved_reason": "순환: 만근일이 월 소정근로일인지가 다툰 점이다. 판결문에는 만근일을 넘겨 근로했다는 말과 원심의 판단(s16)만 있고, 노사가 만근일을 월 소정근로일수로 정했다는 사실 구절이 없어 hourKind = .extraDay로 옮기지 않았다.",

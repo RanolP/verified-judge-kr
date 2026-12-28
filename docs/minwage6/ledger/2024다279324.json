@@ -241,19 +241,12 @@
      "src": "s22",
      "quote": "피고는 2015년 임금협정을 통해 소정근로시간을 1일 4시간으로 단축하였다",
      "prop": "w.shortened = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s20",
-     "quote": "2010년 임금협정을 통해 소속 택시운전근로자들의 소정근로시간을 1일 6시간",
-     "prop": "w.priorDayMin = some 360",
-     "note": "6시간 = 360분."
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "taxi := some true\nregion := some .city\nshortened := some true\npriorDayMin := some 360",
+   "model": "taxi := some true\nregion := some .city\nshortened := some true",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "무효라고 본 원심을 파기했으나 \"볼 여지가 크다\"고만 하고 다시 심리하게 했다(s23, s27, s29). 유효하다고 확정하지 않았다.",
    "note": "2018년 합의(1일 3시간 20분)는 상당한 불일치에 해당할 여지가 크다고 했으나(s24) 2010년·2015년 합의의 효력을 판단하면서 견준 사정이어서 쟁점으로 두지 않았다.",

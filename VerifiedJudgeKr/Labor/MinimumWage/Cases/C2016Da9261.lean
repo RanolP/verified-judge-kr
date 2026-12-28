@@ -28,7 +28,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "운송수입금에서 사납금을 회사에 납입하고 남은 초과운송수입금만을 가져가기로 하는" -/
   f1 : w.item = some ⟨.output, none, none⟩
-  /-- [s15] 원문: "피고는 소속 택시운전근로자들에게 생산고에 따른 임금을 제외한 고정급만으로 최저임금액 이상의 임금을 지급해야 했다" -/
+  /-- [s15] 원문: "소속 택시운전근로자들에게" -/
   f2 : w.taxi = some true
   /-- [원심 서울고등법원 2016-01-15 선고 2015나18857 · a27] 원문: "동두천시에 소재하는 피고는"
   상급심에서 파기·배척되지 않음: 원심 판결문의 이 부분은 상고이유로 다투어지지 않았고, 대법원은 신의칙 판단만 파기하였다. 대법원도 피고 사업장에 2010. 7. 1.부터 특례조항이 적용된다고 하였다(s15). -/
@@ -66,11 +66,18 @@ namespace I2
 [s19] 원문: "피고는 원고들에게 이를 제외한 최저임금액 이상의 고정급을 임금으로 지급할 의무가 있다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [원심 서울고등법원 2016-01-15 선고 2015나18857 · a26] 원문: "원고들과 같이 피고로부터 고정급을 전혀 받지 않는 경우"
-  상급심에서 파기·배척되지 않음: 원심 판결문의 이 부분은 상고이유로 다투어지지 않았고, 대법원은 신의칙 판단만 파기하였다. 대법원도 초과운송수입금만을 가져가기로 한 도급제 근로계약이라고 인정하였다(s17). -/
-  f1 : w.wage = some (.parts [])
+  /-- [s17] 원문: "운송수입금에서 사납금을 회사에 납입하고 남은 초과운송수입금만을 가져가기로 하는" -/
+  f1 : w.onlyOutput = some true
+  /-- [s15] 원문: "소속 택시운전근로자들에게" -/
+  f2 : w.taxi = some true
+  /-- [원심 서울고등법원 2016-01-15 선고 2015나18857 · a27] 원문: "동두천시에 소재하는 피고는"
+  상급심에서 파기·배척되지 않음: 원심 판결문의 이 부분은 상고이유로 다투어지지 않았고, 대법원은 신의칙 판단만 파기하였다. 대법원도 피고 사업장에 2010. 7. 1.부터 특례조항이 적용된다고 하였다(s15). -/
+  f3 : w.region = some .city
+  /-- [원심 서울고등법원 2016-01-15 선고 2015나18857 · a29] 원문: "원고들이 2011. 3.부터 2014. 5.까지 각 해당 월에 지급받을 수 있었던 최저임금"
+  상급심에서 파기·배척되지 않음: 원심 판결문의 이 부분은 상고이유로 다투어지지 않았고, 대법원은 신의칙 판단만 파기하였다. -/
+  f4 : w.workFrom = some 20110301
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -78,18 +85,21 @@ structure Assessments (w : World) : Prop where
   a1 : w.worker
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OwesGap w := by
-  exact ⟨ha.a1, Or.inl hf.f1⟩
+  exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    wage := some (.parts [])
+    onlyOutput := some true
+    taxi := some true
+    region := some .city
+    workFrom := some 20110301
     worker := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

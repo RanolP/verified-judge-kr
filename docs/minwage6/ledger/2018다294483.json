@@ -187,7 +187,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "2013. 12. 13. 자·2014. 12. 30. 자 임금협정의 소정근로시간 부분(1일 6시간 → 4시간 20분)이 탈법행위로 무효인지.",
-   "court_conclusion": "clauseVoid",
+   "court_conclusion": "undetermined",
    "conclusion": {
     "src": "s17",
     "quote": "강행법규인 이 사건 특례조항 등의 적용을 잠탈하기 위한 탈법행위로서 무효라고 볼 여지가 크다"
@@ -242,14 +242,14 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 단축 합의가 최저임금 미달을 회피할 의도의 탈법행위인지가 이 쟁점에서 다툰 점이다. 회피 목적(w.evadePurpose)은 s17의 결론 문장 안에만 있어 전제로 받지 않는다. 대법원의 표현도 ‘무효라고 볼 여지가 크다’이고 심리 미진으로 환송했다. 특례조항 적용과 단축·실제 변경 없음까지만 증명된다.",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "무효라고 볼 여지(소지)가 크다고만 하고(s17) 필요한 심리를 다하지 않았다며 환송했다(s19). 합의의 효력을 확정하지 않았다. 회피 목적·불일치에 관한 설시는 다툰 평가라 받지 않았다.",
    "model": "taxi := some true\nregion := some .metro\nworkFrom := some 20130301\nfixedQuota := some true\npriorDayMin := some 360\nshortened := some true\nnoRealChange := some true",
    "partial": {
     "goal": "TaxiRule w ∧ w.fixedQuota = some true ∧ w.shortened = some true ∧ w.noRealChange = some true",
     "proof": "exact ⟨⟨hf.f1, _, _, hf.f2, hf.f3, by decide⟩, hf.f4, hf.f6, hf.f7⟩"
    },
-   "note": "무효 요건 가운데 회피 목적만 빠져 있다. ‘볼 여지가 크다’를 clauseVoid로 적은 것은 원심의 유효 판단을 법리오해로 파기했기 때문이다.",
+   "note": "",
    "same_case_doctrine": []
   },
   {

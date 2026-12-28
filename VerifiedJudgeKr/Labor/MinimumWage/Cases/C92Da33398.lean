@@ -25,24 +25,21 @@ namespace I1
 **미증명** (rule_gap): 최저임금법이 아니라 최저임금을 보장한다는 취업규칙 조항의 해석(제 수당을 포함한 총급여액으로 견준다)이 쟁점이다. 원심 인정에 따르면 이 업종에는 1990. 1. 1.부터 최저임금법이 적용되어 문제 된 1988. 2.~1989. 4.에는 제6조가 적용되지 않았다. 규칙은 취업규칙상 보장 조항을 담고 있지 않고, 연장·야간·휴일분을 뺀 금액으로 견주는 규칙을 그대로 쓰면 이 판결의 기준과 다르다. 월 소정근로시간과 가산 시간 수도 판결문에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "고덕우성아파트 관리사무소의 아파트 경비원으로 일하다" -/
   f1 : w.taxi = some false
   /-- [s9] 원문: "원고가 1988.2.1. 공동주택의 관리를 영업으로 하는 피고 회사에 입사하여" -/
   f2 : w.workFrom = some 19880201
-  /-- [s10] 원문: "1988.2.1.부터 1989.4.까지 사이에 지급받은 급여" -/
-  f3 : w.workTo = some 19890430
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     taxi := some false
-    workFrom := some 19880201
-    workTo := some 19890430 }
+    workFrom := some 19880201 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
