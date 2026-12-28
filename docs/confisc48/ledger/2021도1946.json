@@ -1,0 +1,121 @@
+{
+ "case": "2021도1946",
+ "area": "confisc48",
+ "module": "C2021Do1946",
+ "source": "형사/대법원/대법원_2021-04-29_2021도1946.md",
+ "source_sha256": "9b35bd177df2445637611debcc3b7d8e35cbe518bf3a52b0e9612a59956794ac",
+ "court": "대법원",
+ "date": "2021-04-29",
+ "title": "마약류관리에관한법률위반(향정)",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "마약류 관리에 관한 법률 제67조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 송석은",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】 춘천지법 2021. 1. 20. 선고 2020노749 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "1.「마약류 관리에 관한 법률」제67조에 따른 추징에서 추징할 메트암페타민의 가액은 매매알선 범행에 대하여는 실제 거래된 가격을, 교부 범행에 대하여는 소매가격을, 투약 범행에 대하여는 1회 투약분 가격을 기준으로 삼아 산정하는 것이 타당하다(대법원 2013. 7. 25. 선고 2013도5971 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "2. 원심은, 피고인이 메트암페타민(일명 ‘필로폰’, 이하 ‘필로폰’이라고 한다) 13g을 무상으로 교부받아 수수한 후, 그중 일부는 투약하고, 일부는 매도하였으며, 일부는 무상으로 교부한 사실과 피고인이 체포 당시 소지하던 필로폰이 압수되었고 나머지 필로폰은 회수되지 않은 사실을 인정한 후, 압수된 필로폰 7.43g을 몰수하고 피고인이 투약, 매도, 무상 교부한 필로폰과 미회수된 필로폰의 가액을 그 판시와 같은 방법으로 산정한 후 이를 추징하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "3. 앞서 본 법리와 적법하게 채택한 증거에 비추어 살펴보면, 위와 같은 원심판단에 상고이유 주장과 같이 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어나거나 추징금 산정에 관한 법리를 오해한 잘못이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "4. 그러므로 상고를 기각하기로 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 노태악(재판장) 김재형 민유숙(주심) 이동원",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2021도1946-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "필로폰 가액 산정의 당부",
+   "court_conclusion": "amount_right",
+   "conclusion": {
+    "src": "s10",
+    "quote": "추징금 산정에 관한 법리를 오해한 잘못이 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "마약류 관리에 관한 법률 제67조",
+     "prop": "w.basis = .drug67",
+     "note": "적용 법조를 말하는 사실 문장이 없어 참조조문(편집자 표기)에서 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "13g을 무상으로 교부받아 수수한 후, 그중 일부는 투약하고",
+     "prop": "w.handled = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "그중 일부는 투약하고",
+     "prop": "w.state = some .gone",
+     "note": "이 몫은 피고인이 투약한 필로폰이다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "basis := .drug67\nhandled := some true\nstate := some .gone",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "쟁점은 필로폰의 가액을 어떤 가격으로 매기는지다. 매매알선은 실제 거래된 가격, 교부는 소매가격, 투약은 1회 투약분 가격을 기준으로 한다는 법리(s8)가 규칙에 없다. 판결문도 추징액과 산정 방법을 \"그 판시와 같은 방법\"(s9)이라고만 해서 금액(total, ordered)을 옮길 수 없다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
