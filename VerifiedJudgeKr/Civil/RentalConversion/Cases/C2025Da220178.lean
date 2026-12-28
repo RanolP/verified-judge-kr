@@ -20,19 +20,17 @@ namespace I1
 ## 쟁점 2025다220178-1 — 보정용
 
 법원의 결론: 우선 분양전환 대상자가 아니다
-[s30] 원문: "원고 678의 우선 분양전환 대상자의 자격이 회복된다고 할 수 없다"
+[s29] 원문: "자격 요건을 갖추지 못하였다고 볼 여지가 크다"
 
 이 판결이 스스로 세운 법리로 증명함: vacated_from_contract
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "피고에게 명도된 임대주택" -/
   f1 : w.route = some .vacated
   /-- [s28] 원문: "이 사건 다른 주택에 관하여 매매를 원인으로 한 이 사건 소유권이전등기를 경료한 상태에서 2007. 2. 22. 이 사건 임대차계약을 체결하였다" -/
   f2 : w.ownedAtStart = some true
-  /-- [s14] 원문: "원고 678은 2024. 1. 15. 피고와 이 사건 임대주택에 관하여 분양전환계약을 체결하였다" -/
-  f3 : w.convDate = some 20240115
 
 theorem holding (w : World) (hf : Findings w) : ¬ HomelessTrack w := by
   exact not_track_of_startOwned w hf.f1 (by decide) hf.f2
@@ -43,11 +41,10 @@ theorem holding (w : World) (hf : Findings w) : ¬ HomelessTrack w := by
 def model : World :=
   { World.base with
     route := some .vacated
-    ownedAtStart := some true
-    convDate := some 20240115 }
+    ownedAtStart := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

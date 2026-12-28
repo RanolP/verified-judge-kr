@@ -281,11 +281,11 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean \"다루지 않는 것\"). 가격 산정기준이 이 계약을 규율한다는 점도 분양전환일은 \"2009년 7월경\"라고만 적혀 날이 없으므로 `convDate`에 넣지 않았고, `CapApplies`의 1999. 1. 28. 이후 요건을 채우지 못한다. 그 요건을 가정한 부분만 증명했다.",
+   "unproved_reason": "규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean \"다루지 않는 것\"). 가격 산정기준이 이 계약을 규율한다는 점도 분양전환일은 \"2009년 7월경\"라고만 적혀 날이 없으므로 `convDoneDate`에 넣지 않았고, `CapApplies`의 1999. 1. 28. 이후 요건을 채우지 못한다. 그 요건을 가정한 부분만 증명했다.",
    "doctrines_used": [],
    "model": "publicBuilt := some true\nover85 := some false\npriorityBuyer := some true\ndutyYears := some 5",
    "partial": {
-    "goal": "(∀ d, w.convDate = some d → 19990128 ≤ d) → PriceRegulated w",
+    "goal": "PriceRuleInForce w → PriceRegulated w",
     "proof": "intro hd\nexact Or.inl ⟨hf.f1, hf.f2, hf.f3, hd⟩"
    },
    "same_case_doctrine": []

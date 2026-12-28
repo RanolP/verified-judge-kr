@@ -97,25 +97,24 @@
     "src": "s8",
     "quote": "위 법령에 위반하여 우선매각 대상자가 아닌 제3자에게 이를 매각하였다는 사정만으로는 그 사법상의 효력이 무효로 되는 것은 아니라고 할 것"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s8",
-     "quote": "임대주택법(1993. 12. 27. 법률 제4629호로 구 임대주택건설촉진법이 전문 개정된 것) 제15조 등 관계 법령의 규정에 의하면",
-     "prop": "Governs w .act1994",
-     "note": "적용 법은 이 쟁점에서 다투어지지 않았다. citedLaw만으로는 임의의 w에서 Governs가 나오지 않아(convDate·pending2021이 열려 있다) 법원의 적용 법 판단을 그대로 받았다."
+     "quote": "임대주택법(1993. 12. 27. 법률 제4629호로 구 임대주택건설촉진법이 전문 개정된 것) 제15조",
+     "prop": "w.basis = some (.cited .act1994)",
+     "note": "적용 법은 다투어지지 않았다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "breach_valid_1994"
    ],
    "status": "proved",
    "goal": "¬ BreachVoid w",
-   "proof": "exact not_breachVoid_1994 w ha.a1",
-   "model": "citedLaw := some .act1994",
-   "consistent_proof": "exact ⟨by simp [Governs, model, World.base]⟩",
-   "note": "이 판결이 세운 법리를 규칙으로 되돌린 것이라 독립한 확인이 아니다.",
+   "proof": "exact not_breachVoid_1994 w (by simp [Governs, basisLaw, hf.f1])",
+   "model": "basis := some (.cited .act1994)",
+   "note": "이 판결이 세운 법리(breach_valid_1994)를 적용한 것이라 독립한 확인이 아니다.",
    "same_case_doctrine": [
     "breach_valid_1994"
    ]

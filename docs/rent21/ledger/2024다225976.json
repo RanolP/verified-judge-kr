@@ -419,7 +419,7 @@
      "name": "f3",
      "src": "s61",
      "quote": "공공주택 특별법 제50조의3 제1항 제1호 (라)목이 정한 우선 분양전환 자격",
-     "prop": "w.citedLaw = some .pub2021",
+     "prop": "w.basis = some (.cited .pub2021)",
      "note": "이 판결의 \"공공주택 특별법\"은 2020. 12. 22. 법률 제17734호로 개정된 것이다(s21의 정의). 적용 법은 다투어지지 않았다."
     }
    ],
@@ -428,7 +428,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 입주 당시 입주자모집공고나 임대차계약이 정한 주택소유기준이 무엇인지 더 심리하라고 파기환송했다. 원고 1~6, 9가 그 기준을 갖추었는지 결론을 내지 않았다. 세대원 전원 무주택을 기준으로 본 원심 판단은 파기됐으므로 쓰지 않는다.",
-   "model": "publicBuilt := some true,\napprovalDate := some 20201218,\ncitedLaw := some .pub2021",
+   "model": "publicBuilt := some true,\napprovalDate := some 20201218,\nbasis := some (.cited .pub2021)",
    "same_case_doctrine": []
   },
   {
@@ -458,7 +458,7 @@
      "name": "f3",
      "src": "s61",
      "quote": "공공주택 특별법 제50조의3 제1항 제1호 (라)목이 정한 우선 분양전환 자격",
-     "prop": "w.citedLaw = some .pub2021"
+     "prop": "w.basis = some (.cited .pub2021)"
     }
    ],
    "assessments": [],
@@ -466,7 +466,7 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "원고 8의 계속 거주와 분양전환 시점의 주택 소유, 입주 당시의 주택소유기준에 관한 사실이 없고 자격이 있다는 결론만 있다. 선착순 선정에 해당하는지는 피고가 상고이유로 다툰 점이라 이를 전제로 받으면 순환이다. 잔여세대를 임의 분양했다는 사실(s48, s52)만으로 선착순 경로라고 적지 않았다.",
-   "model": "publicBuilt := some true,\napprovalDate := some 20201218,\ncitedLaw := some .pub2021",
+   "model": "publicBuilt := some true,\napprovalDate := some 20201218,\nbasis := some (.cited .pub2021)",
    "same_case_doctrine": []
   },
   {

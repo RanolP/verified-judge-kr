@@ -158,7 +158,7 @@
      "name": "f2",
      "src": "s19",
      "quote": "2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다",
-     "prop": "w.convDate = some 20151112"
+     "prop": "w.basis = some (.dated 20151112)"
     },
     {
      "name": "f3",
@@ -169,15 +169,13 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "거주하지 않은 사실로 제1호·제2호와 2008. 6. 22. 뒤의 선착순 경로는 부정된다. 그러나 규칙은 임대사업자가 2008. 6. 22. 전에 분양전환계획서를 냈으면(oldPlanFiled) 2005년 법을 적용하고, 그 법의 선착순 경로에는 거주 요건이 없다. 그런 계획서가 없었다는 구절도, 피고의 입주 경로를 말하는 구절도 없다. 판결은 구 임대주택법 제21조를 적용했지만 날짜가 있으면 규칙은 적용 조문(citedLaw)을 보지 않는다.",
-   "partial": {
-    "goal": "w.oldPlanFiled ≠ some true → ¬ HomelessTrack w",
-    "proof": "rintro ho ⟨L, hL, -, -, hc | hd | hf⟩\n· have := hc.1; simp [hf.f3] at this\n· have := hd.1; simp [hf.f3] at this\n· rename_i hx\n  have hr : L = .act2008 ∨ L = .pub2021 := by\n    unfold Governs at hL\n    split at hL\n    · exact Or.inr hL\n    · simp [hx.f2, lawAt, ho] at hL\n      exact Or.inl hL\n  rcases hr with h | h <;> subst h <;> simp [FirstComeOk, hx.f3] at hf"
-   },
-   "model": "publicBuilt := some true\nconvDate := some 20151112\nresided := some false",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "publicBuilt := some true\nbasis := some (.dated 20151112)\nresided := some false",
+   "same_case_doctrine": [],
+   "goal": "¬ HomelessTrack w",
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f2]\nrintro ⟨L, hL, -, -, hc | hd | hx⟩\n· have := hc.1; simp [hf.f3] at this\n· have := hd.1; simp [hf.f3] at this\n· cases governs_unique w hL hg\n  have := hx.2.1; simp [hf.f3] at this",
+   "note": "입주일 이후 계속 거주하지 않았다는 사실로 증명했다. 거주 여부는 상고이유로 다투어지지 않았다.",
+   "doctrines_used": []
   },
   {
    "id": "2017다250127-2",
@@ -194,7 +192,7 @@
      "name": "f1",
      "src": "s19",
      "quote": "2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다",
-     "prop": "w.convDate = some 20151112"
+     "prop": "w.basis = some (.dated 20151112)"
     },
     {
      "name": "f2",
@@ -221,16 +219,12 @@
     "price_priority_only",
     "lapse_from_notice"
    ],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "우선분양이 아닌 일반분양계약으로 샀고 승인 이틀 뒤의 매각이라 옛 법에서는 가격 규율을 받지 않는다. 그러나 규칙은 2021. 3. 23.까지 분양전환이 완료되지 않은 주택(pending2021)이면 제3자 매각에도 가격을 규율한다. 2015년에 계약했다는 구절은 있으나 분양전환이 완료됐다고 말하는 구절이 없다.",
-   "note": "법원은 피고에게 우선분양전환권이 없어 제21조 제7항이 적용되지 않는다고 했고, 규칙에서는 승인 이틀 뒤 매각이라 6개월 불응이 있을 수 없다는 점으로 같은 항을 배제한다.",
-   "partial": {
-    "goal": "w.pending2021 ≠ some true → ¬ PriceRegulated w",
-    "proof": "rintro hp (hc | ⟨-, -, ⟨hg, hl⟩ | hg⟩)\n· have := hc.2.2.1; simp [hf.f2] at this\n· refine not_lapsed_of_early w hg hf.f3 hf.f4 ?_ hl\n  intro n hn\n  have hn' : (20151110 : Nat) ≤ n := hn\n  show (20151112 : Nat) ≤ (n / 10000 + (n / 100 % 100 - 1 + 6) / 12) * 10000 + ((n / 100 % 100 - 1 + 6) % 12 + 1) * 100 + n % 100\n  clear hn hl hg\n  omega\n· by_cases ho : w.oldPlanFiled = some true <;>\n    simp [Governs, hf.f1, hp, lawAt, ho] at hg"
-   },
-   "model": "convDate := some 20151112\npriorityBuyer := some false\napprovalDate := some 20151110\nsaleDate := some 20151112",
-   "same_case_doctrine": []
+   "status": "proved",
+   "note": "법원은 피고에게 우선분양전환권이 없어 제21조 제7항이 적용되지 않는다고 했고, 여기서는 승인 이틀 뒤의 매각이라 6개월 불응이 있을 수 없다는 점으로 같은 항을 배제했다.",
+   "model": "basis := some (.dated 20151112)\npriorityBuyer := some false\napprovalDate := some 20151110\nsaleDate := some 20151112",
+   "same_case_doctrine": [],
+   "goal": "¬ ExcessVoid w",
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f1]\nhave hl : ¬ Lapsed w := by\n  refine not_lapsed_of_early w hg hf.f3 hf.f4 ?_\n  intro n hn\n  simp only [addMonths, Date] at *\n  omega\nhave hr := not_regulated_of_nonpriority w hf.f2 (fun h => hl h.2.2.2.2.1)\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)"
   }
  ]
 }

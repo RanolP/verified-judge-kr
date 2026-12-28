@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 우선 분양전환 대상자다
 [s34] 원문: "주택 소유 여부에 관계없이 법 제21조 제2항에 따라 해당 아파트를 우선 분양전환받을 권리가 있고"
 
-**미증명** (no_facts): 판결은 법률 제8966호 제21조를 적용했지만, 규칙에서 그 법이 정해지려면 임대사업자가 시행 전에 분양전환계획서를 낸 일이 없고(oldPlanFiled) 2021. 3. 23.까지 미완료인 주택이 아니어야(pending2021) 한다. 두 가지를 말하는 구절이 없다. 이 두 가지만 있으면 부도 경로로 자격이 증명된다.
+이 판결이 스스로 세운 법리로 증명함: default_owner_ok
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -36,17 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [s33] 원문: "일부 세대를 ‘주택공급에 관한 규칙’이 정한 선착순의 방법에 따라 유주택 임차인들로 충원한 사실" -/
   f4 : w.route = some .firstCome
   /-- [s33] 원문: "2009. 1. 30. 평창토건에 대하여 승인된 분양전환가격에 따라 해당 아파트를 매도할 것을 청구한 사실" -/
-  f5 : w.convDate = some 20090130
+  f5 : w.basis = some (.dated 20090130)
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.oldPlanFiled ≠ some true → w.pending2021 ≠ some true → Eligible w := by
-  intro ho hp
-  have hg : Governs w .act2008 := by simp [Governs, hf.f5, lawAt, ho, hp]
-  have he : Eligible w :=
-    ⟨hf.f1, Or.inr (Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩)⟩
-  exact he
+theorem holding (w : World) (hf : Findings w) : Eligible w := by
+  have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f5]
+  exact ⟨hf.f1, Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -55,7 +51,7 @@ def model : World :=
     landlordDefault := some true
     residesAtConv := some true
     route := some .firstCome
-    convDate := some 20090130 }
+    basis := some (.dated 20090130) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -72,7 +68,7 @@ namespace I2
 법원의 결론: 매도청구권이 있다
 [s34] 원문: "이러한 원고들이 법 제5항, 제8항이 정한 절차에 따라 직접 분양전환승인을 받아 매도청구권을 행사한 이상"
 
-**미증명** (no_facts): 승인 뒤 임대사업자가 4개월 이상 응하지 않았다(landlordDeclined4)는 구절이 없다. 분양전환 요구에 응하지 않았다는 구절(s33)은 승인 전의 일이다. 이 판결은 제8항의 기간을 6개월로 적었다(s23). 판결은 법률 제8966호 제21조를 적용했지만, 규칙에서 그 법이 정해지려면 임대사업자가 시행 전에 분양전환계획서를 낸 일이 없고(oldPlanFiled) 2021. 3. 23.까지 미완료인 주택이 아니어야(pending2021) 한다. 두 가지를 말하는 구절이 없다.
+**미증명** (no_facts): 승인 뒤 임대사업자가 정한 기간(이 판결이 인용한 제8항은 6개월, s23) 이상 응하지 않았다는 구절이 없다. 분양전환 요구에 응하지 않았다는 구절(s33)은 승인 전의 일이다. 그 사실이 있으면 매도청구권이 선다는 데까지 증명된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -86,17 +82,15 @@ structure Findings (w : World) : Prop where
   /-- [s33] 원문: "일부 세대를 ‘주택공급에 관한 규칙’이 정한 선착순의 방법에 따라 유주택 임차인들로 충원한 사실" -/
   f4 : w.route = some .firstCome
   /-- [s33] 원문: "2009. 1. 30. 평창토건에 대하여 승인된 분양전환가격에 따라 해당 아파트를 매도할 것을 청구한 사실" -/
-  f5 : w.convDate = some 20090130
+  f5 : w.basis = some (.dated 20090130)
   /-- [s33] 원문: "이 사건 아파트 임차인대표회의가 2008. 7. 4. 울산 북구청장으로부터 직접 분양전환승인을 받은 사실" -/
   f6 : w.approvalByTenant = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.oldPlanFiled ≠ some true → w.pending2021 ≠ some true → w.landlordDeclined4 = some true → SellClaim w := by
-  intro ho hp hd
-  have hg : Governs w .act2008 := by simp [Governs, hf.f5, lawAt, ho, hp]
-  have he : Eligible w :=
-    ⟨hf.f1, Or.inr (Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩)⟩
-  exact ⟨hg, he, hf.f6, hd⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.landlordDeclined = some true → SellClaim w := by
+  intro hd
+  have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f5]
+  exact ⟨Or.inl hg, ⟨hf.f1, Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩⟩, hf.f6, hd⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -107,7 +101,7 @@ def model : World :=
     landlordDefault := some true
     residesAtConv := some true
     route := some .firstCome
-    convDate := some 20090130
+    basis := some (.dated 20090130)
     approvalByTenant := some true }
 
 theorem consistent : Findings model := by

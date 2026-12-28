@@ -22,18 +22,18 @@ namespace I1
 법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
 [s27] 원문: "구 임대주택법 제21조 제2항, 제4항, 제5항 등의 규정을 적용하여 임차인 또는 임차인대표회의의 분양전환 승인신청에 대하여 분양전환 승인을 할 수 있다고 해석된다"
 
-**미증명** (vocab_gap): 법원은 개정 공공주택 특별법 제50조의3과 구 임대주택법 제21조 제2항이 함께 적용된다고 했다. 규칙의 Governs는 적용 법을 하나만 정하고, 이 법리는 임차인 자격(DefaultTrack) 안에만 들어 있어 승인 근거 조문을 말하는 목표가 없다. 법원은 임차인의 자격을 결론내지 않았다. 적용 법이 다툰 점이어서 citedLaw를 적으면 순환이고, 그 법리(default_survives)도 이 판결이 출처다.
+**미증명** (vocab_gap): 법원은 개정 공공주택 특별법 제50조의3과 구 임대주택법 제21조 제2항이 함께 적용된다고 했다. 규칙의 Governs는 적용 법을 하나만 정하고, 이 법리는 임차인 자격(DefaultTrack) 안에만 들어 있어 승인 근거 조문을 말하는 목표가 없다. 법원은 임차인의 자격을 결론내지 않았다. 적용 법이 다툰 점이어서 basis(.cited)를 적으면 순환이고, 그 법리(default_survives)도 이 판결이 출처다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "이 사건 아파트 중 분양전환이 완료되지 아니한 세대의 분양전환에 관하여" -/
-  f1 : w.pending2021 = some true
+  f1 : w.basis = some .pending2021
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    pending2021 := some true }
+    basis := some .pending2021 }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

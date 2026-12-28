@@ -397,20 +397,22 @@
      "name": "f5",
      "src": "s33",
      "quote": "2009. 1. 30. 평창토건에 대하여 승인된 분양전환가격에 따라 해당 아파트를 매도할 것을 청구한 사실",
-     "prop": "w.convDate = some 20090130",
+     "prop": "w.basis = some (.dated 20090130)",
      "note": "매도청구권 행사로 매매계약이 성립했다(s34, s40)."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "판결은 법률 제8966호 제21조를 적용했지만, 규칙에서 그 법이 정해지려면 임대사업자가 시행 전에 분양전환계획서를 낸 일이 없고(oldPlanFiled) 2021. 3. 23.까지 미완료인 주택이 아니어야(pending2021) 한다. 두 가지를 말하는 구절이 없다. 이 두 가지만 있으면 부도 경로로 자격이 증명된다.",
-   "partial": {
-    "goal": "w.oldPlanFiled ≠ some true → w.pending2021 ≠ some true → Eligible w",
-    "proof": "intro ho hp\nhave hg : Governs w .act2008 := by simp [Governs, hf.f5, lawAt, ho, hp]\nhave he : Eligible w :=\n  ⟨hf.f1, Or.inr (Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩)⟩\nexact he"
-   },
-   "model": "publicBuilt := some true\nlandlordDefault := some true\nresidesAtConv := some true\nroute := some .firstCome\nconvDate := some 20090130",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "publicBuilt := some true\nlandlordDefault := some true\nresidesAtConv := some true\nroute := some .firstCome\nbasis := some (.dated 20090130)",
+   "same_case_doctrine": [
+    "default_owner_ok"
+   ],
+   "goal": "Eligible w",
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f5]\nexact ⟨hf.f1, Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩⟩",
+   "note": "부도·파산, 거주, 입주 경로는 원심 인정사실이고 매도청구일(2009. 1. 30.)로 적용 법을 정했다. 다툰 점은 주택을 소유한 임차인도 포함하는지다.",
+   "doctrines_used": [
+    "default_owner_ok"
+   ]
   },
   {
    "id": "2011다84335-2",
@@ -452,7 +454,7 @@
      "name": "f5",
      "src": "s33",
      "quote": "2009. 1. 30. 평창토건에 대하여 승인된 분양전환가격에 따라 해당 아파트를 매도할 것을 청구한 사실",
-     "prop": "w.convDate = some 20090130",
+     "prop": "w.basis = some (.dated 20090130)",
      "note": "매도청구권 행사로 매매계약이 성립했다(s34, s40)."
     },
     {
@@ -465,13 +467,18 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "승인 뒤 임대사업자가 4개월 이상 응하지 않았다(landlordDeclined4)는 구절이 없다. 분양전환 요구에 응하지 않았다는 구절(s33)은 승인 전의 일이다. 이 판결은 제8항의 기간을 6개월로 적었다(s23). 판결은 법률 제8966호 제21조를 적용했지만, 규칙에서 그 법이 정해지려면 임대사업자가 시행 전에 분양전환계획서를 낸 일이 없고(oldPlanFiled) 2021. 3. 23.까지 미완료인 주택이 아니어야(pending2021) 한다. 두 가지를 말하는 구절이 없다.",
+   "unproved_reason": "승인 뒤 임대사업자가 정한 기간(이 판결이 인용한 제8항은 6개월, s23) 이상 응하지 않았다는 구절이 없다. 분양전환 요구에 응하지 않았다는 구절(s33)은 승인 전의 일이다. 그 사실이 있으면 매도청구권이 선다는 데까지 증명된다.",
    "partial": {
-    "goal": "w.oldPlanFiled ≠ some true → w.pending2021 ≠ some true → w.landlordDeclined4 = some true → SellClaim w",
-    "proof": "intro ho hp hd\nhave hg : Governs w .act2008 := by simp [Governs, hf.f5, lawAt, ho, hp]\nhave he : Eligible w :=\n  ⟨hf.f1, Or.inr (Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩)⟩\nexact ⟨hg, he, hf.f6, hd⟩"
+    "goal": "w.landlordDeclined = some true → SellClaim w",
+    "proof": "intro hd\nhave hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f5]\nexact ⟨Or.inl hg, ⟨hf.f1, Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩⟩, hf.f6, hd⟩"
    },
-   "model": "publicBuilt := some true\nlandlordDefault := some true\nresidesAtConv := some true\nroute := some .firstCome\nconvDate := some 20090130\napprovalByTenant := some true",
-   "same_case_doctrine": []
+   "model": "publicBuilt := some true\nlandlordDefault := some true\nresidesAtConv := some true\nroute := some .firstCome\nbasis := some (.dated 20090130)\napprovalByTenant := some true",
+   "same_case_doctrine": [
+    "default_owner_ok"
+   ],
+   "doctrines_used": [
+    "default_owner_ok"
+   ]
   }
  ]
 }

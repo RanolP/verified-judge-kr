@@ -281,7 +281,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환. 어느 법이 적용되는지가 다툰 점이라 법원이 적용한 법을 `citedLaw`로 받을 수 없다. 날짜로 정하려면 분양전환일이 있어야 하는데 이 판결문은 \"임대의무기간이 경과하자\"라고만 적고 날짜를 적지 않았다.",
+   "unproved_reason": "순환. 어느 법이 적용되는지가 다툰 점이라 법원이 적용한 법을 `basis`로 받을 수 없다. 날짜로 정하려면 분양전환일이 있어야 하는데 이 판결문은 \"임대의무기간이 경과하자\"라고만 적고 날짜를 적지 않았다.",
    "doctrines_used": [],
    "same_case_doctrine": []
   },
@@ -316,7 +316,7 @@
    "doctrines_used": [],
    "model": "publicBuilt := some true\npriorityBuyer := some true",
    "partial": {
-    "goal": "w.over85 = some false → (∀ d, w.convDate = some d → 19990128 ≤ d) → PriceRegulated w",
+    "goal": "w.over85 = some false → PriceRuleInForce w → PriceRegulated w",
     "proof": "intro h85 hd\nexact Or.inl ⟨hf.f1, h85, hf.f2, hd⟩"
    },
    "same_case_doctrine": []

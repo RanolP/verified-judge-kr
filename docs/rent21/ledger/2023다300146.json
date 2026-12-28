@@ -147,7 +147,7 @@
      "name": "f1",
      "src": "s16",
      "quote": "이 사건 아파트는 원고에게 우선 분양전환이 이루어지지 않은 채 피고가 소유하고 있으므로",
-     "prop": "w.pending2021 = some true",
+     "prop": "w.basis = some .pending2021",
      "note": "'「공공주택 특별법」이 시행된 현 시점에서'(s17)의 판단이다."
     },
     {
@@ -182,14 +182,14 @@
     }
    ],
    "assessments": [],
-   "goal": "Eligible w",
+   "goal": "HomelessTrack w",
    "doctrines_used": [
     "entry_standard"
    ],
    "status": "proved",
-   "proof": "refine ⟨hf.f2, Or.inl ⟨.pub2021, by simp [Governs, hf.f1], by simp [TenancyOk, hf.f3], by simp [HouseholderReq], ?_⟩⟩\nexact Or.inr (Or.inr ⟨hf.f3, hf.f4, Or.inl ⟨hf.f5, hf.f6⟩⟩)",
-   "model": "pending2021 := some true\npublicBuilt := some true\nroute := some .firstCome\nresided := some true\nentryStandard := some .tenantOnly\ntenantOwnsAtConv := some false",
-   "note": "원심 인정사실이고 대법원이 원심 판단을 수긍했다(s20). 다툰 점은 적용 법과 주택소유기준의 뜻이며, 전제로는 계약 내용과 본인의 소유 여부만 받았다.",
+   "proof": "refine ⟨.pub2021, by simp [Governs, basisLaw, hf.f1], by simp [TenancyOk, hf.f3], by simp [HouseholderReq], ?_⟩\nexact Or.inr (Or.inr ⟨hf.f3, hf.f4, Or.inl ⟨hf.f5, hf.f6⟩⟩)",
+   "model": "basis := some .pending2021\npublicBuilt := some true\nroute := some .firstCome\nresided := some true\nentryStandard := some .tenantOnly\ntenantOwnsAtConv := some false",
+   "note": "원심 인정사실이고 대법원이 원심 판단을 수긍했다(s20). 다툰 점은 적용 법과 주택소유기준의 뜻이며, 전제로는 계약 내용과 본인의 소유 여부만 받았다. 임대 후 분양전환을 할 목적으로 건설했다는 구절이 없어 Eligible 대신 무주택 임차인 경로의 자격(약한 목표)을 증명했다.",
    "same_case_doctrine": [
     "entry_standard"
    ]
@@ -209,7 +209,7 @@
      "name": "f1",
      "src": "s16",
      "quote": "이 사건 아파트는 원고에게 우선 분양전환이 이루어지지 않은 채 피고가 소유하고 있으므로",
-     "prop": "w.pending2021 = some true",
+     "prop": "w.basis = some .pending2021",
      "note": "'「공공주택 특별법」이 시행된 현 시점에서'(s17)의 판단이다."
     }
    ],
@@ -217,9 +217,9 @@
    "goal": "Governs w .pub2021",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "simp [Governs, hf.f1]",
-   "model": "pending2021 := some true",
-   "note": "적용 법이 다툰 점이라 citedLaw는 쓰지 않았다. 분양전환이 이루어지지 않았다는 사실에 규칙(부칙 제6조)을 적용했다.",
+   "proof": "simp [Governs, basisLaw, hf.f1]",
+   "model": "basis := some .pending2021",
+   "note": "적용 법이 다툰 점이라 basis(.cited)는 쓰지 않았다. 분양전환이 이루어지지 않았다는 사실에 규칙(부칙 제6조)을 적용했다.",
    "same_case_doctrine": []
   }
  ]

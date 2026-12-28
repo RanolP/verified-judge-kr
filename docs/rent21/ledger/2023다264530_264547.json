@@ -301,19 +301,12 @@
     "src": "s44",
     "quote": "사회질서에 반하는 법률행위로서 무효라고 볼 여지가 상당하다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s14",
-     "quote": "원고는 2021. 4. 13. 한국토지주택공사에 분양전환 가격에서 임대차보증금 등을 공제한 잔금을 납부하고, 같은 날 한국토지주택공사와 이 사건 아파트에 관한 분양전환계약을 체결하여",
-     "prop": "w.convDate = some 20210413"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "무효로 볼 여지가 상당하다고 하고 심리 미진으로 파기환송했다. 분양전환 뒤 전매 약정의 민법 제103조 위반은 규칙에도 없다.",
-   "model": "convDate := some 20210413",
+   "model": "",
    "same_case_doctrine": []
   }
  ]

@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "이 사건 아파트는 원고에게 우선 분양전환이 이루어지지 않은 채 피고가 소유하고 있으므로" -/
-  f1 : w.pending2021 = some true
+  f1 : w.basis = some .pending2021
   /-- [s15] 원문: "공공주택사업자가 아닌 자가 건설한 공공건설임대주택으로서" -/
   f2 : w.publicBuilt = some true
   /-- [s19] 원문: "선착순의 방법으로 입주자로 선정되어" -/
@@ -40,8 +40,8 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원고는 주택을 소유하고 있지 않으므로" -/
   f6 : w.tenantOwnsAtConv = some false
 
-theorem holding (w : World) (hf : Findings w) : Eligible w := by
-  refine ⟨hf.f2, Or.inl ⟨.pub2021, by simp [Governs, hf.f1], by simp [TenancyOk, hf.f3], by simp [HouseholderReq], ?_⟩⟩
+theorem holding (w : World) (hf : Findings w) : HomelessTrack w := by
+  refine ⟨.pub2021, by simp [Governs, basisLaw, hf.f1], by simp [TenancyOk, hf.f3], by simp [HouseholderReq], ?_⟩
   exact Or.inr (Or.inr ⟨hf.f3, hf.f4, Or.inl ⟨hf.f5, hf.f6⟩⟩)
 
 #assert_no_extra_axioms holding
@@ -49,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) : Eligible w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    pending2021 := some true
+    basis := some .pending2021
     publicBuilt := some true
     route := some .firstCome
     resided := some true
@@ -75,17 +75,17 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "이 사건 아파트는 원고에게 우선 분양전환이 이루어지지 않은 채 피고가 소유하고 있으므로" -/
-  f1 : w.pending2021 = some true
+  f1 : w.basis = some .pending2021
 
 theorem holding (w : World) (hf : Findings w) : Governs w .pub2021 := by
-  simp [Governs, hf.f1]
+  simp [Governs, basisLaw, hf.f1]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    pending2021 := some true }
+    basis := some .pending2021 }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

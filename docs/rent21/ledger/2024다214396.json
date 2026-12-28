@@ -381,14 +381,30 @@
      "src": "s17",
      "quote": "원고는 2017. 6. 30. 피고 1 회사와 ‘원고가 피고 1 회사에 이 사건 임대주택을 매도하는’ 매매계약(이하 ‘이 사건 매매계약’이라고 한다)을 체결하였다",
      "prop": "w.saleDate = some 20170630"
+    },
+    {
+     "name": "f4",
+     "src": "s52",
+     "quote": "국토교통부장관으로부터 위와 같은 지정을 받은 적이 없음을 알 수 있다",
+     "prop": "w.publicOperator = some false",
+     "note": "지정을 받은 적이 없다는 사실만 옮겼다. 지방공사이면 곧 공공주택사업자인지는 다툰 평가라 받지 않았다."
     }
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "원고가 공공주택사업자가 아니라는 것이 바로 다툰 점이어서 publicOperator = some false나 citedLaw를 받으면 순환이다. 법원이 근거로 든 사실(국토교통부장관의 지정을 받은 적이 없음, 사업계획승인 방식으로 건설)을 옮길 어휘가 없다. 또 이 매각은 분양전환이 아니어서 convDate로 옮길 날이 없고, 규칙의 적용 법은 매각일을 보지 않는다.",
-   "model": "publicBuilt := some true\ndutyYears := some 10\nsaleDate := some 20170630",
-   "same_case_doctrine": []
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 매각은 분양전환이 아니어서 basis에 적을 날이 없고, 적용 법이 다툰 점이라 적용 조문을 받으면 순환이다. 국토교통부장관의 지정을 받지 않았다는 사실에서 매각일(2017. 6. 30.)에 시행되던 규율이 옛 임대주택법(2008년 법)이라는 데까지만 증명했다.",
+   "model": "publicBuilt := some true\ndutyYears := some 10\nsaleDate := some 20170630\npublicOperator := some false",
+   "same_case_doctrine": [
+    "operator_designated"
+   ],
+   "doctrines_used": [
+    "operator_designated"
+   ],
+   "partial": {
+    "goal": "lawAt w 20170630 = some .act2008",
+    "proof": "simp [lawAt, hf.f4]"
+   }
   },
   {
    "id": "2024다214396-2",

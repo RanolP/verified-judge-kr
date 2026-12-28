@@ -43,13 +43,13 @@ structure Findings (w : World) : Prop where
   /-- [s39] 원문: "이 사건 임대아파트는 공공건설임대주택이므로" -/
   f1 : w.publicBuilt = some true
   /-- [s38] 원문: "구 임대주택법 제21조 제1항 제1호에서 정한" -/
-  f2 : w.citedLaw = some .act2008
+  f2 : w.basis = some (.cited .act2008)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     publicBuilt := some true,
-    citedLaw := some .act2008 }
+    basis := some (.cited .act2008) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
@@ -72,12 +72,12 @@ namespace I3
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s38] 원문: "구 임대주택법 제21조 제1항 제1호에서 정한" -/
-  f1 : w.citedLaw = some .act2008
+  f1 : w.basis = some (.cited .act2008)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    citedLaw := some .act2008 }
+    basis := some (.cited .act2008) }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

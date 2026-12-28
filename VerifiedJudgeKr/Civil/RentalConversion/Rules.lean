@@ -15,13 +15,13 @@ import VerifiedJudgeKr.Basic
 3. **규칙**(이 파일의 `def`): 조문을 옮긴 명제. 판례 법리는 `[법리]`로 표시하고 출처를 `rules.json`의 `doctrines`에 적는다.
 
 모든 부정 결론(`¬ …`)은 `some false`·`some true`로 인정된 사실에서만 나온다. `none`은 어느 쪽 결론도 주지 않는다
-(판례 파일의 정리는 모든 `w`에 대한 것이므로, 적지 않은 필드는 어떤 값이든 될 수 있다).
+(이것은 판례 파일의 정리에 관한 말이다. 구체 모델에서는 `¬ DutyException` 같은 부정이 `none`에서도 참일 수 있다. 판례 파일의 정리는 모든 `w`에 대한 것이므로, 적지 않은 필드는 어떤 값이든 될 수 있다).
 사람 검토 전이다.
 
 ## 다루지 않는 것
 
 주택임대차 대항력(lease3), 상가임대차, 제한물권 설정 금지와 부기등기(옛 제18조), 임대료 상한(옛 제20조),
-분양전환승인 처분의 절차, 하자담보, 택지비·건축비 항목별 산정, 증명책임, 신의칙, 형벌.
+분양전환승인 처분의 절차, 임대사업자 등록과 소유권 취득, 경매, 하자담보, 택지비·건축비 항목별 산정, 증명책임, 신의칙, 형벌.
 -/
 
 namespace VJK.Civil.RentalConversion
@@ -40,6 +40,19 @@ inductive Law
   | pub2015
   /-- 공공주택 특별법 제50조의3(2021. 3. 23. 시행 법률 제17734호). -/
   | pub2021
+  deriving Repr, DecidableEq
+
+/-- 적용 법을 정하는 근거(사실). 한 쟁점에 하나만 적는다. -/
+inductive Basis
+  /-- 판결문이 다툼 없이 적용한 조문. **적용 법이 다투어진 쟁점에는 쓸 수 없다**(그러면 순환이다). -/
+  | cited (L : Law)
+  /-- 판단의 기준이 되는 날: 자격은 분양전환 시기가 도래한 날, 가격은 분양전환이 이루어진 날. 아래 두 사정이 있으면 이것을 쓰지 않는다. -/
+  | dated (d : Date)
+  /-- 법률 제8966호 시행(2008. 6. 22.) 당시 이미 분양전환계획서를 냈거나 허가를 신청한 임대사업자의 분양전환이다.
+  2021. 3. 23.까지 완료되지 않았으면 `.pending2021`이 먼저다. -/
+  | planFiled
+  /-- 법률 제17734호 제50조의3 시행(2021. 3. 23.) 뒤에 판단하는데 그때까지 그 주택의 분양전환이 완료되지 않았다. -/
+  | pending2021
   deriving Repr, DecidableEq
 
 /-- 임차인이 그 임대주택에 들어온 경로(사실). -/
@@ -72,19 +85,18 @@ inductive Standard
 /-- 한 쟁점(임차인 한 사람과 주택 하나, 또는 계약 하나)의 세계. -/
 structure World where
   -- 적용 법
-  /-- 약정했거나 도래한 분양전환 시기, 또는 분양전환이 이루어진 날. -/
-  convDate : Option Date
-  /-- 법률 제8966호 시행(2008. 6. 22.) 당시 이미 분양전환계획서를 제출했거나 허가를 신청한 임대사업자다(취소하지 않았다). -/
-  oldPlanFiled : Option Bool
-  /-- 법률 제17734호 제50조의3 시행(2021. 3. 23.) 뒤에 판단하는데 그때까지 그 주택의 분양전환이 완료되지 않았다. -/
-  pending2021 : Option Bool
-  /-- 판결문이 그 쟁점에 적용한 조문. 어느 법이 적용되는지가 다투어진 쟁점에는 적지 않는다. 날짜가 있으면 쓰이지 않는다. -/
-  citedLaw : Option Law
-  /-- 임대사업자가 공공주택 특별법의 공공주택사업자다. -/
+  /-- 적용 법을 정하는 근거. -/
+  basis : Option Basis
+  /-- 분양전환이 이루어진 날(가격 산정기준이 있던 때인지 볼 때만 쓴다). -/
+  convDoneDate : Option Date
+  /-- 2015. 12. 29. 당시 그 주택을 건설했거나 건설하던 자가 국토교통부장관이 지정한 공공주택사업자다
+  (지방공사 등이라는 이유나 지금의 매수인을 보고 적지 않는다. 2024다214396). -/
   publicOperator : Option Bool
   -- 주택
   /-- 공공건설임대주택이다(국민주택기금 지원 또는 공공택지에 건설). -/
   publicBuilt : Option Bool
+  /-- 임대 후 분양전환을 할 목적으로 건설한 공공건설임대주택이다. -/
+  conversionPurpose : Option Bool
   /-- 전용면적이 85제곱미터를 초과한다. -/
   over85 : Option Bool
   /-- 임대의무기간(년). -/
@@ -143,13 +155,19 @@ structure World where
   tenantDeclined : Option Bool
   /-- 분양전환승인을 임차인(임차인대표회의)이 신청해 받았다. -/
   approvalByTenant : Option Bool
-  /-- 승인 뒤 임대사업자가 4개월 이상 분양전환에 응하지 않았다. -/
-  landlordDeclined4 : Option Bool
+  /-- 승인 뒤 임대사업자가 그때 조문이 정한 기간(2011다84335가 인용한 제8항은 6개월, 뒤의 판은 4개월) 이상 응하지 않았다. -/
+  landlordDeclined : Option Bool
+  /-- 국가·지방자치단체·공사 등 분양전환승인을 받지 않아도 되는 임대사업자다. -/
+  approvalExempt : Option Bool
+  /-- 위 안내·통보가 임대의무기간이 지난 뒤에 있었다. -/
+  noticeAfterDuty : Option Bool
   -- 가격
   /-- 매수인이 우선 분양전환을 받는 임차인으로서 매수했다. -/
   priorityBuyer : Option Bool
   /-- 실제 분양전환 계약 가격. -/
   contractPrice : Option Won
+  /-- 임차인에게 통보한 우선 분양전환 가격(2021. 3. 23. 뒤의 제3자 매각 상한). -/
+  noticedPrice : Option Won
   /-- 법원이 산정기준에 따라 계산해 인정한 정당한 분양전환가격. -/
   legalPrice : Option Won
   /-- 건설원가. -/
@@ -175,7 +193,12 @@ structure World where
   exceedsJudged : Prop
   /-- [평가] 매각일이 임대의무기간 말일과 같은 날일 때 기간이 지났다(초일 산입 여부에 달린다). -/
   boundaryElapsed : Prop
-  /-- 옛 임대주택법 제15조·제21조 제1항 가운데 원문을 확인하지 못한 호(국가기관·법인, 85제곱미터 초과 등)에 해당한다. -/
+  /-- [평가] 우선권자가 아닌 제3자에게 판 가격이 정해진 상한을 넘으면 그 범위에서 무효다. 제21조 제7항이 강행규정인지는
+  2017다221150이 판단하지 않고 남겼고, 공공주택 특별법에서도 판례를 확인하지 못했다. -/
+  thirdPriceMandatory : Prop
+  /-- 2021. 3. 23. 뒤에도 공공주택사업자가 아닌 자의 주택에 옛 제21조 제8항의 매도청구권이 남는다(판례 미확인). -/
+  unseenSellClaim2021 : Prop
+  /-- 2008. 6. 22. 전 제15조·시행령 제13조 제2항 가운데 원문을 확인하지 못한 호(국가기관·법인 등)에 해당한다. -/
   unseenOldClause : Prop
   /-- 2008. 6. 22. 전 법에 부도 등의 경우 주택 소유와 관계없이 우선 분양전환한다는 규정이 있어 그에 해당한다(원문 미확인). -/
   unseenOldDefault : Prop
@@ -203,12 +226,11 @@ def addYears (d : Date) (n : Nat) : Date := d + n * 10000
 * 법률 제17734호 부칙 제1조 단서·제6조·제8조: 제50조의3은 공포(2020. 12. 22.) 후 3개월이 경과한 날부터,
   분양전환이 완료되지 않은 주택에도 적용한다. 공공주택사업자가 아닌 자의 공공건설임대주택도 같다. -/
 
-/-- 날짜로 정해지는 법. 2015. 12. 29.~2021. 3. 22.은 임대사업자가 공공주택사업자인지에 따라 갈린다. -/
+/-- 날짜로 정해지는 법. 2015. 12. 29.~2021. 3. 22.은 공공주택사업자의 주택인지에 따라 갈린다. -/
 def lawAt (w : World) (d : Date) : Option Law :=
   if d < 19940401 then none
   else if d < 20050713 then some .act1994
   else if d < 20080622 then some .act2005
-  else if w.oldPlanFiled = some true then some .act2005
   else if d < 20151229 then some .act2008
   else if d < 20210323 then
     match w.publicOperator with
@@ -217,19 +239,21 @@ def lawAt (w : World) (d : Date) : Option Law :=
     | none => none
   else some .pub2021
 
-/-- 그 쟁점에 적용되는 법이 `L`이다. 날짜로 정해지면 판결문이 적은 조문은 보지 않는다. -/
-def Governs (w : World) (L : Law) : Prop :=
-  if w.pending2021 = some true then L = .pub2021
-  else match w.convDate.bind (lawAt w) with
-    | some L' => L = L'
-    | none => w.citedLaw = some L
+/-- 근거에서 정해지는 법. -/
+def basisLaw (w : World) : Option Law :=
+  match w.basis with
+  | some (.cited L) => some L
+  | some (.dated d) => lawAt w d
+  | some .planFiled => some .act2005
+  | some .pending2021 => some .pub2021
+  | none => none
+
+/-- 그 쟁점에 적용되는 법이 `L`이다. -/
+def Governs (w : World) (L : Law) : Prop := basisLaw w = some L
 
 /-- 적용되는 법은 하나다. -/
 theorem governs_unique (w : World) {L M : Law} (h : Governs w L) (k : Governs w M) : L = M := by
-  unfold Governs at h k
-  split at h
-  · simp_all
-  · split at h <;> simp_all
+  unfold Governs at h k; rw [h] at k; exact Option.some.inj k
 
 /-! ## 임차권 양도: 옛 임대주택법 제19조(2008. 6. 22. 전 제13조)·시행령 제18조, 공공주택 특별법 제49조의4·시행령 제48조 -/
 
@@ -288,16 +312,21 @@ def DefaultTrack (w : World) : Prop :=
   (Governs w .act2008 ∨ (Governs w .pub2021 ∧ w.publicOperator = some false) ∨
    ((Governs w .act1994 ∨ Governs w .act2005) ∧ w.unseenOldDefault))
 
-/-- 85제곱미터 초과 주택에 거주하는 임차인, 국가기관·법인인 임차인(공공주택 특별법 시행령 제55조 제1항 제5호·제6호,
-2021. 3. 23.부터 법 제50조의3 제1항 제1호 마목·제2호). 옛 임대주택법의 해당 호는 확인하지 못했다. -/
+/-- 85제곱미터 초과 주택에 거주하는 임차인(공공주택 특별법에만 있다), 국가기관·법인인 임차인(공공주택 특별법 시행령 제55조 제1항 제5호·제6호,
+2021. 3. 23.부터 법 제50조의3 제1항 제1호 마목·제2호, 2008년 법 제21조 제1항 제5호). -/
 def OtherTrack (w : World) : Prop :=
   ((Governs w .pub2015 ∨ Governs w .pub2021) ∧ TenancyOk w ∧
     ((w.over85 = some true ∧ w.residesAtConv = some true) ∨ w.entityTenant = some true)) ∨
-  ((Governs w .act1994 ∨ Governs w .act2005 ∨ Governs w .act2008) ∧ w.unseenOldClause)
+  (Governs w .act2008 ∧ TenancyOk w ∧ w.entityTenant = some true) ∨
+  ((Governs w .act1994 ∨ Governs w .act2005) ∧ w.unseenOldClause)
 
-/-- 공공건설임대주택의 우선 분양전환 대상자다(인적 자격만 본다. 분양전환을 할 의무가 언제 생기는지는 말하지 않는다). -/
+/-- 공공건설임대주택의 우선 분양전환 대상자다(인적 자격만 본다. 분양전환을 할 의무가 언제 생기는지는 말하지 않는다).
+공공주택 특별법 제50조의3은 임대 후 분양전환을 할 목적으로 건설한 주택에만 적용된다. 부도 등의 경로는 옛 제21조 제2항에서
+오므로 그 요건을 묻지 않는다. -/
 def Eligible (w : World) : Prop :=
-  w.publicBuilt = some true ∧ (HomelessTrack w ∨ DefaultTrack w ∨ OtherTrack w)
+  w.publicBuilt = some true ∧
+  (DefaultTrack w ∨
+    (((Governs w .pub2015 ∨ Governs w .pub2021) → w.conversionPurpose = some true) ∧ (HomelessTrack w ∨ OtherTrack w)))
 
 /-! ## 임대의무기간 안의 매각: 옛 임대주택법 제12조·제16조, 공공주택 특별법 제50조의2 -/
 
@@ -308,12 +337,15 @@ def WithinDuty (w : World) : Prop :=
   | none => ∃ s r n, w.saleDate = some s ∧ w.rentStart = some r ∧ w.dutyYears = some n ∧
       (s < addYears r n ∨ (s = addYears r n ∧ ¬ w.boundaryElapsed))
 
-/-- 기간 안에도 매각할 수 있는 경우: 신고하고 다른 임대사업자에게 매각, 허가를 받은 분양전환, 2분의 1이 지난 뒤 합의한 분양전환. -/
+/-- 기간 안에도 매각할 수 있는 경우: 신고하고 다른 임대사업자에게 매각, 허가를 받은 분양전환, 2분의 1이 지난 뒤 합의한 분양전환,
+부도 등이 있어 거주 임차인에게 하는 분양전환(옛 제21조 제2항, 2025다210805). -/
 def DutyException (w : World) : Prop :=
-  w.soldToOperator = some true ∨ w.permittedEarly = some true ∨ w.agreedEarly = some true
+  w.soldToOperator = some true ∨ w.permittedEarly = some true ∨ w.agreedEarly = some true ∨
+  (w.landlordDefault = some true ∧ w.priorityBuyer = some true)
 
-/-- [법리] 임대의무기간 안의 매각은 사법상 효력이 없다(2005다11046). -/
-def DutySaleVoid (w : World) : Prop := WithinDuty w ∧ ¬ DutyException w
+/-- [법리] 임대의무기간 안의 매각은 사법상 효력이 없다(2005다11046). 공공건설임대주택만 본다
+(공공매입임대주택에는 2023. 10. 24.부터 승인 매각이라는 다른 예외가 있다). -/
+def DutySaleVoid (w : World) : Prop := w.publicBuilt = some true ∧ WithinDuty w ∧ ¬ DutyException w
 
 /-! ## 제3자 매각과 우선 분양전환권 -/
 
@@ -321,49 +353,76 @@ def DutySaleVoid (w : World) : Prop := WithinDuty w ∧ ¬ DutyException w
 def declineMonths (w : World) (L : Law) : Nat :=
   if L = .pub2021 ∧ w.dutyYears = some 10 then 12 else 6
 
+/-- 분양전환승인이 통보보다 앞서 있다. 승인을 받지 않아도 되는 임대사업자는 승인일이 없으므로
+임대의무기간이 지난 뒤의 통보여야 한다. -/
+def ApprovedBefore (w : World) (n : Date) : Prop :=
+  match w.approvalDate with
+  | some a => a ≤ n
+  | none => w.approvalExempt = some true ∧ w.noticeAfterDuty = some true
+
+/-- 통보가 그 법의 요건을 갖췄다: 2008년 법은 승인 뒤, 공공주택 특별법은 임대의무기간이 지난 뒤.
+2021. 3. 23. 뒤 공공주택사업자가 아닌 자의 주택은 승인 뒤여야 한다(법률 제17734호 부칙 제6조 제1항). -/
+def NoticeOk (w : World) (L : Law) (n : Date) : Prop :=
+  match L with
+  | .act2008 => ApprovedBefore w n
+  | .pub2015 => w.noticeAfterDuty = some true
+  | .pub2021 => (w.publicOperator = some true ∧ w.noticeAfterDuty = some true) ∨
+      (w.publicOperator = some false ∧ ∃ a, w.approvalDate = some a ∧ a ≤ n)
+  | _ => False
+
 /-- 임차인이 기간 안에 응하지 않아 우선 분양전환권이 소멸했다(옛 임대주택법 제21조 제7항, 공공주택 특별법 제50조의3).
 [법리] 기간은 승인일 이후로서 임차인이 적법하게 안내·통보받은 날부터 센다(2014다4880, 2016다252560).
+2021. 3. 23. 전에 이미 승인을 받은 주택은 부칙 제6조 제2항에 따라 승인일부터 세는데 그 경우는 옮기지 않았다.
 2008. 6. 22. 전 법의 규정은 확인하지 못해 이 술어가 말하지 않는다. -/
 def Lapsed (w : World) : Prop :=
-  ∃ L n s, Governs w L ∧ (L = .act2008 ∨ L = .pub2015 ∨ L = .pub2021) ∧
-    w.noticeDate = some n ∧ w.saleDate = some s ∧ w.tenantDeclined = some true ∧
-    addMonths n (declineMonths w L) < s ∧
-    (L = .act2008 → ∃ a, w.approvalDate = some a ∧ a ≤ n)
+  ∃ L n s, Governs w L ∧ w.noticeDate = some n ∧ w.saleDate = some s ∧ w.tenantDeclined = some true ∧
+    addMonths n (declineMonths w L) < s ∧ NoticeOk w L n
 
 /-- [법리] 우선 분양전환권이 있는 임차인이 있는데도 제3자에게 분양전환한 계약은 무효다(2016다252560, 옛 임대주택법 제21조).
+다른 임대사업자에게 판 것은 분양전환이 아니어서 여기에 들지 않는다(2017다48218).
 1994년 법에서는 그 사정만으로 무효가 되지 않는다(97다3606). 2005년 법과 공공주택 특별법에서의 효력은 판례를 확인하지 못해
-`breachVoidOther`에 맡긴다(규칙만으로는 유효라고도 무효라고도 하지 않는다). -/
+`breachVoidOther`에 맡긴다. -/
 def BreachVoid (w : World) : Prop :=
-  Eligible w ∧ w.soldToThird = some true ∧ ¬ Lapsed w ∧
+  Eligible w ∧ w.soldToThird = some true ∧ w.soldToOperator = some false ∧ ¬ Lapsed w ∧
   (Governs w .act2008 ∨
     ((Governs w .act2005 ∨ Governs w .pub2015 ∨ Governs w .pub2021) ∧ w.breachVoidOther))
 
-/-- 임차인의 매도청구권(옛 임대주택법 제21조 제8항): 임차인이 승인을 받은 뒤 임대사업자가 4개월 이상 응하지 않았다.
-공공주택 특별법에는 없다. -/
+/-- 임차인의 매도청구권(옛 임대주택법 제21조 제8항): 임차인이 승인을 받은 뒤 임대사업자가 정한 기간 이상 응하지 않았다. -/
 def SellClaim (w : World) : Prop :=
-  Governs w .act2008 ∧ Eligible w ∧ w.approvalByTenant = some true ∧ w.landlordDeclined4 = some true
+  (Governs w .act2008 ∨ (Governs w .pub2021 ∧ w.publicOperator = some false ∧ w.unseenSellClaim2021)) ∧
+  Eligible w ∧ w.approvalByTenant = some true ∧ w.landlordDeclined = some true
 
 /-! ## 분양전환가격: 옛 임대주택법 시행규칙 제3조의3(2008. 6. 22.부터 제9조·제14조) 별표 1, 공공주택 특별법 시행규칙 제40조 별표 7 -/
 
+/-- 산정기준이 있던 때의 분양전환이다. 산정기준은 1999. 1. 28. 시행규칙에 들어왔다. -/
+def PriceRuleInForce (w : World) : Prop :=
+  (∃ L, Governs w L ∧ L ≠ .act1994) ∨ ∃ d, w.convDoneDate = some d ∧ 19990128 ≤ d
+
 /-- 가격 산정기준이 매매계약을 규율한다: 전용면적 85제곱미터 이하 공공건설임대주택을 우선 분양전환받는 임차인에게 판다.
-산정기준은 1999. 1. 28. 시행규칙에 들어왔으므로 그 전의 분양전환에는 서지 않는다.
-[법리] 우선 분양전환권이 없는 매수인은 이 기준을 들어 초과분을 돌려받지 못한다(2010다92919, 2017다221150). 다만 옛
-제21조 제7항(6개월 불응 뒤 제3자 매각)과 2021. 3. 23. 뒤의 제3자 매각 가격은 따로 정해져 있으므로 `ThirdPriceRule`로 뺀다. -/
+[법리] 우선 분양전환권이 없는 매수인은 이 기준을 들어 초과분을 돌려받지 못한다(2010다92919, 2017다221150). -/
 def CapApplies (w : World) : Prop :=
-  w.publicBuilt = some true ∧ w.over85 = some false ∧ w.priorityBuyer = some true ∧
-  ∀ d, w.convDate = some d → 19990128 ≤ d
+  w.publicBuilt = some true ∧ w.over85 = some false ∧ w.priorityBuyer = some true ∧ PriceRuleInForce w
 
-/-- 제3자에게 팔 때에도 분양전환가격(통보한 가격)을 지켜야 하는 경우다. -/
+/-- 우선권자가 응하지 않은 뒤 제3자에게 팔 때에도 분양전환가격을 지켜야 하는 경우다(옛 제21조 제7항,
+2015. 12. 29.부터 공공주택 특별법 시행규칙 제42조 제4항). 85제곱미터 이하만 산정기준이 있다. -/
 def ThirdPriceRule (w : World) : Prop :=
-  (Governs w .act2008 ∧ Lapsed w) ∨ Governs w .pub2021
+  w.publicBuilt = some true ∧ w.over85 = some false ∧ w.soldToThird = some true ∧ w.soldToOperator = some false ∧
+  Lapsed w ∧ Eligible w ∧ (Governs w .act2008 ∨ Governs w .pub2015)
 
-/-- 매매계약의 가격이 법령의 상한을 받는다. -/
-def PriceRegulated (w : World) : Prop :=
-  CapApplies w ∨ (w.publicBuilt = some true ∧ w.over85 = some false ∧ ThirdPriceRule w)
+/-- 매매계약의 가격이 산정기준의 규율을 받는다(2021. 3. 23. 뒤의 제3자 매각은 `NoticedCapExceeded`가 따로 본다). -/
+def PriceRegulated (w : World) : Prop := CapApplies w ∨ ThirdPriceRule w
+
+/-- 2021. 3. 23.부터 제3자에게 팔 때의 상한은 임차인에게 통보한 가격이다(제50조의3 제4항, 면적 제한 없음).
+감정평가 뒤 1년이 지나 가격을 다시 산정한 경우(제6항)는 다시 산정한 가격을 `noticedPrice`로 적는다.
+통보한 가격 자체가 산정기준을 넘는 경우는 잡지 못한다. `¬ ExcessVoid`를 "적법한 가격"으로 읽지 않는다. -/
+def NoticedCapExceeded (w : World) : Prop :=
+  Governs w .pub2021 ∧ w.publicBuilt = some true ∧ w.soldToThird = some true ∧ w.soldToOperator = some false ∧
+  ∃ c p, w.noticedPrice = some c ∧ w.contractPrice = some p ∧ c < p
 
 /-- 가격 `p`가 산정기준에 따른 금액을 초과한다. 법원이 정당한 가격을 계산해 인정했으면 그 금액과 비교한다. 아니면
 * 5년: 건설원가와 감정평가금액의 산술평균을 넘거나, 산정가격에서 감가상각비를 뺀 금액을 넘는다.
-* 10년: 감정평가금액을 넘는다. -/
+* 10년: 감정평가금액을 넘는다.
+그 밖의 유형(2022. 12. 29.부터의 6년형, 분납임대)은 옮기지 않았다. `¬ Over`를 "초과하지 않는다"로 읽지 않는다. -/
 def Over (w : World) (p : Won) : Prop :=
   match w.legalPrice with
   | some c => c < p
@@ -376,8 +435,11 @@ def Over (w : World) (p : Won) : Prop :=
 /-- 계약 가격이 산정기준에 따른 금액을 초과한다. -/
 def Exceeds (w : World) : Prop := (∃ p, w.contractPrice = some p ∧ Over w p) ∨ w.exceedsJudged
 
-/-- [법리] 산정기준은 강행법규여서 초과한 범위에서 분양계약이 무효다(2009다97079). 초과분은 부당이득이다. -/
-def ExcessVoid (w : World) : Prop := PriceRegulated w ∧ Exceeds w
+/-- [법리] 산정기준은 강행법규여서 초과한 범위에서 분양계약이 무효다(2009다97079). 초과분은 부당이득이다.
+제3자 매각 가격은 그 규정이 강행규정이어야 한다(`thirdPriceMandatory`). -/
+def ExcessVoid (w : World) : Prop :=
+  (CapApplies w ∧ Exceeds w) ∨
+  (((ThirdPriceRule w ∧ Exceeds w) ∨ NoticedCapExceeded w) ∧ w.thirdPriceMandatory)
 
 /-- [법리] 산정의 기초가 되는 건축비는 특별한 사정이 없으면 표준건축비의 범위 안에서 실제로 투입한 건축비다(2009다97079). -/
 def CostOk (w : World) : Prop :=
@@ -414,10 +476,9 @@ theorem not_assignment_of_owned (w : World) (h : w.assigneeOwned = some true) : 
 /-- 승인일부터 6개월이 되기 전에 제3자에게 팔았으면 우선 분양전환권은 소멸하지 않았다(2016다252560). -/
 theorem not_lapsed_of_early (w : World) {a s : Date} (hg : Governs w .act2008) (ha : w.approvalDate = some a)
     (hs : w.saleDate = some s) (h : ∀ n, a ≤ n → s ≤ addMonths n 6) : ¬ Lapsed w := by
-  rintro ⟨L, n, t, hL, -, -, ht, -, hlt, hap⟩
+  rintro ⟨L, n, t, hL, -, ht, -, hlt, hok⟩
   cases governs_unique w hL hg
-  obtain ⟨b, hb, hbn⟩ := hap rfl
-  rw [ha] at hb; cases hb
+  have hbn : a ≤ n := by simpa [NoticeOk, ApprovedBefore, ha] using hok
   rw [hs] at ht; cases ht
   have e : declineMonths w .act2008 = 6 := by simp [declineMonths]
   rw [e] at hlt
@@ -425,30 +486,33 @@ theorem not_lapsed_of_early (w : World) {a s : Date} (hg : Governs w .act2008) (
 
 /-- 1994년 법에서는 우선 매각 규정을 어겼다는 사정만으로 제3자 매각이 무효가 되지 않는다(97다3606). -/
 theorem not_breachVoid_1994 (w : World) (hg : Governs w .act1994) : ¬ BreachVoid w := by
-  rintro ⟨-, -, -, h | ⟨h | h | h, -⟩⟩ <;> exact absurd (governs_unique w hg h) (by decide)
+  rintro ⟨-, -, -, -, h | ⟨h | h | h, -⟩⟩ <;> exact absurd (governs_unique w hg h) (by decide)
 
-/-- 우선 분양전환권 없이 산 사람은 2021. 3. 23. 전 법에서, 불응으로 인한 제3자 매각이 아니면 가격 상한을 주장하지 못한다. -/
-theorem not_regulated_of_nonpriority (w : World) {L : Law} (hg : Governs w L) (hL : L ≠ .pub2021)
-    (h : w.priorityBuyer = some false) (hl : L = .act2008 → ¬ Lapsed w) : ¬ PriceRegulated w := by
-  rintro (hc | ⟨-, -, ⟨h1, h2⟩ | h1⟩)
+/-- 우선 분양전환권 없이 산 사람은, 우선권자의 불응 뒤 제3자 매각이 아니면 산정기준의 상한을 주장하지 못한다. -/
+theorem not_regulated_of_nonpriority (w : World) (h : w.priorityBuyer = some false) (hl : ¬ ThirdPriceRule w) :
+    ¬ PriceRegulated w := by
+  rintro (hc | ht)
   · have := hc.2.2.1; simp [h] at this
-  · exact hl (governs_unique w hg h1) h2
-  · exact hL (governs_unique w hg h1)
+  · exact hl ht
+
+/-- 옛 제21조 제7항은 2008년 법에만 있어, 1994년·2005년 법에서는 제3자 매각 가격의 규율이 없다. -/
+theorem not_thirdRule_of_before2008 (w : World) {L : Law} (hg : Governs w L) (hL : L = .act1994 ∨ L = .act2005) :
+    ¬ ThirdPriceRule w := by
+  rintro ⟨-, -, -, -, -, -, h | h⟩ <;> cases governs_unique w hg h <;> simp at hL
 
 /-- 85제곱미터를 초과하면 가격 산정기준이 없다. -/
 theorem not_regulated_of_large (w : World) (h : w.over85 = some true) : ¬ PriceRegulated w := by
-  rintro (hc | ⟨-, hc, -⟩)
+  rintro (hc | hc)
   · have := hc.2.1; simp [h] at this
-  · simp [h] at hc
+  · have := hc.2.1; simp [h] at this
 
 /-- 모델을 적을 때 쓰는 기본값. -/
 def World.base : World where
-  convDate := none
-  oldPlanFiled := none
-  pending2021 := none
-  citedLaw := none
+  basis := none
+  convDoneDate := none
   publicOperator := none
   publicBuilt := none
+  conversionPurpose := none
   over85 := none
   dutyYears := none
   rentStart := none
@@ -476,9 +540,12 @@ def World.base : World where
   noticeDate := none
   tenantDeclined := none
   approvalByTenant := none
-  landlordDeclined4 := none
+  landlordDeclined := none
+  approvalExempt := none
+  noticeAfterDuty := none
   priorityBuyer := none
   contractPrice := none
+  noticedPrice := none
   legalPrice := none
   constructionCost := none
   appraisal := none
@@ -491,6 +558,8 @@ def World.base : World where
   entryStandardOther := False
   exceedsJudged := False
   boundaryElapsed := False
+  thirdPriceMandatory := False
+  unseenSellClaim2021 := False
   unseenOldClause := False
   unseenOldDefault := False
   breachVoidOther := False
@@ -506,9 +575,6 @@ example : lawAt World.base 20151228 = some .act2008 ∧ lawAt World.base 2015122
 example : lawAt { World.base with publicOperator := some false } 20210322 = some .act2008 ∧
     lawAt { World.base with publicOperator := some true } 20210322 = some .pub2015 ∧
     lawAt { World.base with publicOperator := some false } 20210323 = some .pub2021 := by decide
-/-- 2008. 6. 22. 전에 계획서를 냈으면 옛 법이 남는다. -/
-example : lawAt { World.base with oldPlanFiled := some true } 20080901 = some .act2005 := by decide
-
 /-- 달 계산: 연말을 넘는 경우와 6개월의 말일. -/
 example : addMonths 20111202 6 = 20120602 ∧ addMonths 20110831 6 = 20120231 ∧ addMonths 20111231 12 = 20121231 := by
   decide
@@ -518,18 +584,38 @@ def spouseOwns : World :=
   { World.base with
     publicBuilt := some true, publicOperator := some false, route := some .firstCome, resided := some true,
     ownedAtConv := some true, entryStandard := some .tenantOnly, tenantOwnsAtConv := some false,
-    convDate := some 20190130 }
+    basis := some (.dated 20190130) }
 
 example : ¬ HomelessTrack spouseOwns :=
-  not_track_of_owned (L := .act2008) _ (by simp [Governs, spouseOwns, World.base, lawAt]) (by decide) rfl
+  not_track_of_owned (L := .act2008) _ (by simp [Governs, basisLaw, spouseOwns, World.base, lawAt]) (by decide) rfl
 
-example : Eligible { spouseOwns with pending2021 := some true } :=
-  ⟨rfl, Or.inl ⟨.pub2021, by simp [Governs], by simp [TenancyOk, spouseOwns], by simp [HouseholderReq],
-    Or.inr (Or.inr ⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩)⟩⟩
+example : Eligible { spouseOwns with basis := some .pending2021, conversionPurpose := some true } :=
+  ⟨rfl, Or.inr ⟨fun _ => rfl, Or.inl ⟨.pub2021, by simp [Governs, basisLaw], by simp [TenancyOk, spouseOwns], by simp [HouseholderReq],
+    Or.inr (Or.inr ⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩)⟩⟩⟩
 
 /-- 아무 사실도 없으면 임대의무기간 안의 매각도, 가격 초과도, 자격도 서지 않는다. -/
 example : ¬ DutySaleVoid World.base := by simp [DutySaleVoid, WithinDuty, World.base]
-example : ¬ ExcessVoid World.base := by simp [ExcessVoid, PriceRegulated, CapApplies, World.base]
+example : ¬ ExcessVoid World.base := by simp [ExcessVoid, CapApplies, World.base]
+
+/-- 다른 임대사업자에게 판 것은 우선권 침해로 무효가 되지 않는다. -/
+example (w : World) (h : w.soldToOperator = some true) : ¬ BreachVoid w := by
+  rintro ⟨-, -, k, -⟩; simp [h] at k
+
+/-- 6개월이 되는 날에 판 것은 아직 소멸 뒤가 아니고, 그다음 날부터 소멸 뒤다. -/
+def lapse (s : Date) : World :=
+  { World.base with
+    basis := some (.cited .act2008), approvalDate := some 20111202, noticeDate := some 20111202,
+    tenantDeclined := some true, saleDate := some s }
+example : Lapsed (lapse 20120603) :=
+  ⟨.act2008, 20111202, 20120603, rfl, rfl, rfl, rfl, by decide, by simp [NoticeOk, ApprovedBefore, lapse]⟩
+example : ¬ Lapsed (lapse 20120602) := by
+  rintro ⟨L, n, s, hL, hn, hs, -, hlt, -⟩
+  cases hL; cases hn; cases hs
+  exact absurd hlt (by decide)
+
+/-- 부도 등이 있어 우선권자인 임차인에게 분양전환했으면 임대의무기간 안이어도 무효가 아니다. -/
+example (w : World) (h : w.landlordDefault = some true) (k : w.priorityBuyer = some true) : ¬ DutySaleVoid w :=
+  fun d => d.2.2 (Or.inr (Or.inr (Or.inr ⟨h, k⟩)))
 
 /-- 임대의무기간 5년: 말일 전날은 기간 안, 말일 다음 날은 기간 밖, 말일은 평가에 달린다. -/
 def duty5 (s : Date) : World :=

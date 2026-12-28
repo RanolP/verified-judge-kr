@@ -219,7 +219,7 @@
      "name": "f3",
      "src": "s22",
      "quote": "구 임대주택법 제21조 제1항 제4호의 요건을 갖추면 이 사건 아파트를 우선 분양전환받을 수 있다",
-     "prop": "w.citedLaw = some .act2008"
+     "prop": "w.basis = some (.cited .act2008)"
     },
     {
      "name": "f4",
@@ -232,15 +232,12 @@
    "doctrines_used": [
     "owner_household"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "판결문은 구 임대주택법 제21조를 적용한다고만 하고 그 임차인의 분양전환 시기(convDate)를 날짜로 적지 않았다. 규칙의 Governs는 convDate = none일 때만 citedLaw를 쓰는데, 모든 w에 대한 정리에서는 적지 않은 convDate가 2021. 3. 23. 뒤의 날일 수 있어 citedLaw만으로 적용 법이 정해지지 않는다(pending2021도 같다). 그 필드가 비었다는 것은 전제로 받을 수 없다. 그 법이 적용된다는 가정 아래에서 자격이 없음만 부분 증명했다. 이 판결도 분양전환이 완료되지 않았으면 개정 공공주택 특별법이 적용된다고 하여(s32) 구법에 따른 결론만 냈다.",
-   "partial": {
-    "goal": "Governs w .act2008 → ¬ HomelessTrack w",
-    "proof": "intro hg\nexact not_track_of_owned w hg (by decide) hf.f2"
-   },
-   "model": "route := some .firstCome\nownedAtConv := some true\ncitedLaw := some .act2008\npublicBuilt := some true",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "route := some .firstCome\nownedAtConv := some true\nbasis := some (.cited .act2008)\npublicBuilt := some true",
+   "same_case_doctrine": [],
+   "goal": "¬ HomelessTrack w",
+   "proof": "exact not_track_of_owned w (L := .act2008) (by simp [Governs, basisLaw, hf.f3]) (by decide) hf.f2",
+   "note": "원심 판단 시점의 구 임대주택법에 따른 자격이다. 개정 공공주택 특별법에 따른 자격은 쟁점 2(환송)다. 계약으로 요건을 완화할 수 있는지에 관한 판단은 증명에 들어 있지 않다."
   },
   {
    "id": "2020다265129-2",

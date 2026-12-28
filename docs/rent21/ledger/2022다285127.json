@@ -234,7 +234,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "대법원은 \"우선 분양전환이 이루어지지 않은 채 피고의 소유로 있다면\"이라는 조건을 달아 개정법이 적용된다고 했다. 2021. 3. 23. 뒤까지 분양전환이 완료되지 않았다고 인정한 구절이 없고(원고와 분양계약을 체결하지 않았다는 s14는 시점이 없다) 분양전환 날짜도 월까지만 있다. 적용 법이 다툰 점이므로 citedLaw로 받으면 순환이다.",
+   "unproved_reason": "대법원은 \"우선 분양전환이 이루어지지 않은 채 피고의 소유로 있다면\"이라는 조건을 달아 개정법이 적용된다고 했다. 2021. 3. 23. 뒤까지 분양전환이 완료되지 않았다고 인정한 구절이 없고(원고와 분양계약을 체결하지 않았다는 s14는 시점이 없다) 분양전환 날짜도 월까지만 있다. 적용 법이 다툰 점이므로 basis(.cited)로 받으면 순환이다.",
    "model": "publicBuilt := some true",
    "same_case_doctrine": []
   },
@@ -254,13 +254,6 @@
      "src": "s9",
      "quote": "공공건설임대주택인 이 사건 아파트",
      "prop": "w.publicBuilt = some true"
-    },
-    {
-     "name": "f2",
-     "src": "s34",
-     "quote": "개정 공공주택특별법 제50조의3 제1항 제1호 (라)목에 따른",
-     "prop": "w.citedLaw = some .pub2021",
-     "note": "이 쟁점에서는 선착순 선정인지가 다툰 점이다. 적용 법은 쟁점 1에서 따로 다룬다."
     }
    ],
    "assessments": [],
@@ -268,7 +261,7 @@
    "status": "unproved",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "입주 전에 임대차계약이 해지된 주택에 새로 선정된 임차인이라는 사실을 Route의 어느 값으로도 그대로 옮길 수 없다. afterCancel은 당첨이 취소된 부적격자의 주택, vacated는 입주자가 퇴거해 명도된 주택이라 판결문의 사실(입주 전 해지)과 다르다. 선착순 입주자인지가 다툰 점이므로 선착순이 아니라는 대법원의 판단을 전제로 받으면 순환이다. 입주 당시 주택을 소유했다는 인정도 없어 다른 호의 자격도 부정할 수 없다.",
-   "model": "publicBuilt := some true,\ncitedLaw := some .pub2021",
+   "model": "publicBuilt := some true",
    "same_case_doctrine": []
   }
  ]

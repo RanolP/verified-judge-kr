@@ -302,7 +302,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "원고 10·12·33: 분양계약 없이 퇴거하고 제3자에게 매각된 뒤 우선분양전환권 상실(소의 이익)",
-   "court_conclusion": "lapsed",
+   "court_conclusion": "undetermined",
    "conclusion": {
     "src": "s38",
     "quote": "위 원고들이 자신들의 종전 임대주택에 관한 분양전환승인처분을 다툴 법률상 이익은 인정되지 않는다"
@@ -324,10 +324,10 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "적법한 안내·통보를 받은 날과 제3자 매각일이 없어 6개월이 지났는지 계산할 수 없다. 승인일(2013. 2. 6.)은 주문에만 있어 인정사실의 출처로 쓰지 않았다. 소의 이익 자체는 규칙이 다루지 않는다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원은 이 원고들이 승인처분을 다툴 법률상 이익이 없다고 했을 뿐, 이들의 우선 분양전환권이 소멸했다고 판단하지 않았다. 소의 이익은 규칙이 다루지 않는다. 통보일·매각일도 판결문에 없다.",
    "model": "tenantDeclined := some true\nsoldToThird := some true",
-   "note": "법원의 직접 결론은 소의 이익이 없다는 것이다. 우선분양전환권을 상실한다는 앞의 일반 법리(s34)를 적용한 결과로 보아 lapsed로 적었다. 이 원고들의 권리가 소멸했다고 따로 말한 문장은 없다.",
+   "note": "",
    "same_case_doctrine": []
   },
   {

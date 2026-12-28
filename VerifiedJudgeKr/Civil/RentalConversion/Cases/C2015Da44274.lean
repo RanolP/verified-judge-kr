@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
   /-- [s25] 원문: "2008. 7. 4. 울산 북구청장으로부터 직접 분양전환승인을 받았다" -/
   f5 : w.approvalDate = some 20080704
   /-- [s25] 원문: "‘2008. 3. 21. 법률 제8966호로 전부 개정된 임대주택법’의 신설 규정에 따라" -/
-  f6 : w.citedLaw = some .act2008
+  f6 : w.basis = some (.cited .act2008)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -48,7 +48,7 @@ def model : World :=
     landlordDefault := some true
     approvalByTenant := some true
     approvalDate := some 20080704
-    citedLaw := some .act2008 }
+    basis := some (.cited .act2008) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

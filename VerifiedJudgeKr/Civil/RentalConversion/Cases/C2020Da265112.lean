@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고의 배우자 소외 2는 2012. 8. 9.부터 2016. 8. 5.까지 세종시에 아파트를 소유하고 있었는데" -/
   f3 : w.ownedBetween = some true
   /-- [s28] 원문: "구 임대주택법 제21조 제1항 제4호에 따른" -/
-  f4 : w.citedLaw = some .act2008
+  f4 : w.basis = some (.cited .act2008)
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ Continuous w ∧ ¬ Disposed w := by
@@ -50,7 +50,7 @@ def model : World :=
     publicBuilt := some true,
     ownedAtStart := some true,
     ownedBetween := some true,
-    citedLaw := some .act2008 }
+    basis := some (.cited .act2008) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

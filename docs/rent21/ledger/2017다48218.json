@@ -380,8 +380,8 @@
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "임대의무기간 안의 매각이 아니라는 점은 증명된다. 그러나 다툰 점은 기간이 지난 뒤 임차인이 아닌 사람에게 판 것이 무효인지이고, 법원은 임대사업자 간 매매가 분양전환이 아니어서 허용된다고 했다. 규칙의 BreachVoid는 임대사업자에게 한 매각을 분양전환인 제3자 매각에서 빼지 않는다.",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "다툰 점은 임대의무기간이 지난 뒤 임대사업자가 되려는 사람에게 한 매각이 유효한지다. 법원은 매수인이 등록을 마치지 않았어도 임대사업을 하기 위하여 산 계약이면 유효하다고 했는데, 매수 목적을 적을 어휘가 없다. 매수인의 등록과 매각 신고를 인정한 사실이 없어 soldToOperator = some true를 적을 수도 없다. 임대의무기간 안의 매각이라서 무효인 것은 아니라는 데까지만 증명했다.",
    "partial": {
     "goal": "¬ WithinDuty w",
     "proof": "simp [WithinDuty, hf.f1]"

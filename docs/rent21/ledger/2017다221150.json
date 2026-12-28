@@ -237,10 +237,10 @@
    "model": "priorityBuyer := some false",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "제21조 제7항이 이 매각에 적용되는지가 다툰 점이고, 법원은 우선분양전환권자가 6개월 이상 응하지 않아 매각된 세대라는 주장·증명이 없었다는 이유로 적용을 부정했다. 증명책임은 규칙이 다루지 않으며, \"주장·증명이 없었다\"를 ¬ Lapsed로 옮기면 구절보다 더 말하는 것이고 순환이다. 2008년 법이 적용되고 불응 소멸 뒤의 매각이 아니면 가격 상한을 받지 않는다는 데까지 증명된다.",
+   "unproved_reason": "제21조 제7항이 이 매각에 적용되는지가 다툰 점이고, 법원은 우선분양전환권자가 6개월 이상 응하지 않아 매각된 세대라는 주장·증명이 없었다는 이유로 적용을 부정했다. 증명책임은 규칙이 다루지 않으며, \"주장·증명이 없었다\"를 ¬ Lapsed로 옮기면 구절보다 더 말하는 것이고 순환이다. 불응 소멸 뒤의 매각이 아니면 가격 상한을 받지 않는다는 데까지 증명된다.",
    "partial": {
-    "goal": "Governs w .act2008 → ¬ Lapsed w → ¬ PriceRegulated w",
-    "proof": "intro g hl\nexact not_regulated_of_nonpriority w g (by decide) hf.f1 (fun _ => hl)"
+    "goal": "¬ Lapsed w → ¬ PriceRegulated w",
+    "proof": "intro hl\nexact not_regulated_of_nonpriority w hf.f1 (fun h => hl h.2.2.2.2.1)"
    },
    "same_case_doctrine": [
     "price_priority_only"

@@ -32,14 +32,14 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "피고는 2020. 12. 18. 순천시장으로부터 이 사건 아파트에 관하여 분양전환승인을 받았는데" -/
   f2 : w.approvalDate = some 20201218
   /-- [s61] 원문: "공공주택 특별법 제50조의3 제1항 제1호 (라)목이 정한 우선 분양전환 자격" -/
-  f3 : w.citedLaw = some .pub2021
+  f3 : w.basis = some (.cited .pub2021)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     publicBuilt := some true,
     approvalDate := some 20201218,
-    citedLaw := some .pub2021 }
+    basis := some (.cited .pub2021) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -66,14 +66,14 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "피고는 2020. 12. 18. 순천시장으로부터 이 사건 아파트에 관하여 분양전환승인을 받았는데" -/
   f2 : w.approvalDate = some 20201218
   /-- [s61] 원문: "공공주택 특별법 제50조의3 제1항 제1호 (라)목이 정한 우선 분양전환 자격" -/
-  f3 : w.citedLaw = some .pub2021
+  f3 : w.basis = some (.cited .pub2021)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     publicBuilt := some true,
     approvalDate := some 20201218,
-    citedLaw := some .pub2021 }
+    basis := some (.cited .pub2021) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

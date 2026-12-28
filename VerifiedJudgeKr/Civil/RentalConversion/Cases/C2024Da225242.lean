@@ -29,12 +29,12 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "국민주택기금의 지원을 받아 순천시 (이하 생략) 일대에 공공건설임대주택인 ○○○ 아파트(이하 ‘이 사건 아파트’라 한다)를 건설하고" -/
   f1 : w.publicBuilt = some true
-  /-- [s18] 원문: "원고들과 분양전환 계약을 체결하지 않았다" -/
-  f2 : w.pending2021 = some true
+  /-- [s38] 원문: "공공주택특별법 제50조의3 제1항 제1호" -/
+  f2 : w.basis = some (.cited .pub2021)
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Governs w .pub2021 ∧ w.publicBuilt = some true := by
-  exact ⟨by simp [Governs, hf.f2], hf.f1⟩
+  exact ⟨by simp [Governs, basisLaw, hf.f2], hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -42,7 +42,7 @@ theorem partial_holding (w : World) (hf : Findings w) : Governs w .pub2021 ∧ w
 def model : World :=
   { World.base with
     publicBuilt := some true
-    pending2021 := some true }
+    basis := some (.cited .pub2021) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
@@ -66,12 +66,12 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "국민주택기금의 지원을 받아 순천시 (이하 생략) 일대에 공공건설임대주택인 ○○○ 아파트(이하 ‘이 사건 아파트’라 한다)를 건설하고" -/
   f1 : w.publicBuilt = some true
-  /-- [s18] 원문: "원고들과 분양전환 계약을 체결하지 않았다" -/
-  f2 : w.pending2021 = some true
+  /-- [s38] 원문: "공공주택특별법 제50조의3 제1항 제1호" -/
+  f2 : w.basis = some (.cited .pub2021)
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Governs w .pub2021 ∧ w.publicBuilt = some true := by
-  exact ⟨by simp [Governs, hf.f2], hf.f1⟩
+  exact ⟨by simp [Governs, basisLaw, hf.f2], hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -79,7 +79,7 @@ theorem partial_holding (w : World) (hf : Findings w) : Governs w .pub2021 ∧ w
 def model : World :=
   { World.base with
     publicBuilt := some true
-    pending2021 := some true }
+    basis := some (.cited .pub2021) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
@@ -103,14 +103,14 @@ namespace I3
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "국민주택기금의 지원을 받아 순천시 (이하 생략) 일대에 공공건설임대주택인 ○○○ 아파트(이하 ‘이 사건 아파트’라 한다)를 건설하고" -/
   f1 : w.publicBuilt = some true
-  /-- [s18] 원문: "원고들과 분양전환 계약을 체결하지 않았다" -/
-  f2 : w.pending2021 = some true
+  /-- [s38] 원문: "공공주택특별법 제50조의3 제1항 제1호" -/
+  f2 : w.basis = some (.cited .pub2021)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     publicBuilt := some true
-    pending2021 := some true }
+    basis := some (.cited .pub2021) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

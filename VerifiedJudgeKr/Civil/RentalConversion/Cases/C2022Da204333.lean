@@ -28,12 +28,12 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "제21조 제8항에서 정한 매도청구권을" -/
-  f1 : w.citedLaw = some .act2008
+  f1 : w.basis = some (.cited .act2008)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    citedLaw := some .act2008 }
+    basis := some (.cited .act2008) }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
@@ -50,29 +50,21 @@ namespace I2
 법원의 결론: 매도청구권이 있다
 [s44] 원문: "원고 2가 피고 4를 상대로 매도청구권을 행사할 수 있다고 판단한 원심의 결론은 수긍할 수 있다"
 
-**미증명** (no_facts): 임차인 쪽이 분양전환승인을 받았다는 사실(approvalByTenant)과 승인 뒤 임대사업자가 4개월 이상 응하지 않았다는 사실(landlordDeclined4)이 판결문에 없다. 다툰 점인 임대사업자 지위 승계인에 대한 행사는 규칙의 어휘에도 없다.
+**미증명** (no_facts): 임차인 쪽이 분양전환승인을 받았다는 사실(approvalByTenant)과 승인 뒤 임대사업자가 4개월 이상 응하지 않았다는 사실(landlordDeclined)이 판결문에 없다. 다툰 점인 임대사업자 지위 승계인에 대한 행사는 규칙의 어휘에도 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "제21조 제8항에서 정한 매도청구권을" -/
-  f1 : w.citedLaw = some .act2008
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s41] 원문: "원고 2는 우선 분양전환권자로서" -/
-  a1 : Eligible w
+  f1 : w.basis = some (.cited .act2008)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    publicBuilt := some true
-    residesAtConv := some true
-    landlordDefault := some true
-    citedLaw := some .act2008 }
+    basis := some (.cited .act2008) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨by simp [model, World.base]⟩, ⟨⟨by simp [model, World.base], Or.inr (Or.inl ⟨by simp [model, World.base], by simp [model, World.base], by simp [TenancyOk, model, World.base], Or.inl (by simp [Governs, model, World.base])⟩)⟩⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

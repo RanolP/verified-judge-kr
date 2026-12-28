@@ -56,21 +56,6 @@ namespace I2
 **미증명** (court_undetermined): 무효로 볼 여지가 상당하다고 하고 심리 미진으로 파기환송했다. 분양전환 뒤 전매 약정의 민법 제103조 위반은 규칙에도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "원고는 2021. 4. 13. 한국토지주택공사에 분양전환 가격에서 임대차보증금 등을 공제한 잔금을 납부하고, 같은 날 한국토지주택공사와 이 사건 아파트에 관한 분양전환계약을 체결하여" -/
-  f1 : w.convDate = some 20210413
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    convDate := some 20210413 }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I2
 
 end VJK.Civil.RentalConversion.Cases.C2023Da264530_264547

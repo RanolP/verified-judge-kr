@@ -157,7 +157,7 @@
      "name": "f1",
      "src": "s18",
      "quote": "2004. 11. 30. 이미 분양전환시기가 도래하였으므로",
-     "prop": "w.convDate = some 20041130"
+     "prop": "w.basis = some (.dated 20041130)"
     }
    ],
    "assessments": [],
@@ -167,12 +167,12 @@
    ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "법원은 원고가 세대주가 아니라고 인정한 것이 아니라 '세대주임을 인정할 증거가 없어' 자격이 없다고 했다(증명책임). householder = some false는 이 구절보다 더 말하고, 증명책임은 규칙의 어휘 밖이다. 2021년 개정법의 미완료 주택(pending2021)이 아니라는 조건 아래, 1994년 법이 적용되고 그 자격에 세대주 요건이 필요하다는 것만 부분 증명했다.",
+   "unproved_reason": "법원은 원고가 세대주가 아니라고 인정한 것이 아니라 '세대주임을 인정할 증거가 없어' 자격이 없다고 했다(증명책임). householder = some false는 이 구절보다 더 말하고, 증명책임은 규칙의 어휘 밖이다. 1994년 법이 적용되고 그 자격에 세대주 요건이 필요하다는 것만 부분 증명했다.",
    "partial": {
-    "goal": "w.pending2021 ≠ some true → Governs w .act1994 ∧ (HomelessTrack w → w.householder = some true)",
-    "proof": "intro hp\nhave hg : Governs w .act1994 := by\n  simp [Governs, hf.f1, lawAt, hp]\nrefine ⟨hg, ?_⟩\nrintro ⟨M, hM, -, hh, -⟩\nexact hh (governs_unique w hM hg)"
+    "goal": "Governs w .act1994 ∧ (HomelessTrack w → w.householder = some true)",
+    "proof": "have hg : Governs w .act1994 := by simp [Governs, basisLaw, lawAt, hf.f1]\nrefine ⟨hg, ?_⟩\nrintro ⟨M, hM, -, hh, -⟩\nexact hh (governs_unique w hM hg)"
    },
-   "model": "convDate := some 20041130",
+   "model": "basis := some (.dated 20041130)",
    "same_case_doctrine": [
     "first_come_householder",
     "law_by_due_date"
@@ -193,24 +193,21 @@
      "name": "f1",
      "src": "s18",
      "quote": "2004. 11. 30. 이미 분양전환시기가 도래하였으므로",
-     "prop": "w.convDate = some 20041130"
+     "prop": "w.basis = some (.dated 20041130)"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "law_by_due_date"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "분양전환 시기(2004. 11. 30.)는 인정됐지만, 규칙의 Governs는 pending2021 = some true이면 날짜와 관계없이 2021년 개정법을 고른다. 2008년 판결이라 pending2021이 참일 수 없으나 판결문에 그것을 말하는 구절이 없고, 선고일에서 미루어 전제로 넣을 수는 없다. pending2021이 참이 아니라는 조건 아래에서만 부분 증명했다.",
-   "partial": {
-    "goal": "w.pending2021 ≠ some true → Governs w .act1994",
-    "proof": "intro hp\nsimp [Governs, hf.f1, lawAt, hp]"
-   },
-   "model": "convDate := some 20041130",
+   "status": "proved",
+   "model": "basis := some (.dated 20041130)",
    "same_case_doctrine": [
     "law_by_due_date"
-   ]
+   ],
+   "goal": "Governs w .act1994",
+   "proof": "simp [Governs, basisLaw, lawAt, hf.f1]",
+   "note": "적용 법이 다툰 점이라 적용 조문을 전제로 받지 않고, 분양전환 시기(2004. 11. 30.)와 개정법 시행일(2005. 7. 13.)의 비교로 증명했다. 시기 도래를 기준으로 삼는 것은 이 판결이 세운 법리다."
   }
  ]
 }

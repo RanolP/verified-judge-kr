@@ -54,12 +54,12 @@ namespace I3
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "원고들과 피고 사이에 분양전환의 합의가 이루어진 2003. 8. 20. 무렵" -/
-  f1 : w.convDate = some 20030820
+  f1 : w.basis = some (.dated 20030820)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    convDate := some 20030820 }
+    basis := some (.dated 20030820) }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

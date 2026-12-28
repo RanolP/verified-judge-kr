@@ -182,7 +182,7 @@
      "name": "f1",
      "src": "s15",
      "quote": "분양전환 자격에 관한 다툼으로 임대사업자와 임차인 간의 분양전환이 완료되지 않은 상태이므로",
-     "prop": "w.pending2021 = some true",
+     "prop": "w.basis = some .pending2021",
      "note": "원심(2022. 2. 24. 선고)이 인정한 사실이다. 대법원은 이를 탓하지 않고 개정법 (라)목을 적용해 판단했다(s27, s28)."
     },
     {
@@ -196,9 +196,9 @@
    "doctrines_used": [],
    "status": "proved",
    "goal": "Governs w .pub2021",
-   "proof": "simp [Governs, hf.f1]",
+   "proof": "simp [Governs, basisLaw, hf.f1]",
    "note": "결론 문장은 원심의 판단이고, 대법원은 개정법이 적용된다는 전제에서 (라)목의 선착순 해석만 달리했다.",
-   "model": "pending2021 := some true,\npublicOperator := some false",
+   "model": "basis := some .pending2021,\npublicOperator := some false",
    "same_case_doctrine": []
   },
   {
@@ -222,7 +222,7 @@
      "name": "f2",
      "src": "s15",
      "quote": "임대사업자와 임차인 간의 분양전환이 완료되지 않은 상태이므로",
-     "prop": "w.pending2021 = some true"
+     "prop": "w.basis = some .pending2021"
     },
     {
      "name": "f3",
@@ -236,7 +236,7 @@
    "status": "unproved",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "입주 전에 임대차계약이 해지된 주택에 새로 선정된 임차인이라는 사실을 Route의 어느 값으로도 그대로 옮길 수 없다. afterCancel은 당첨이 취소된 부적격자의 주택, vacated는 입주자가 퇴거해 명도된 주택이라 판결문의 사실(입주 전 해지)과 다르다. 선착순 입주자인지가 다툰 점이므로 선착순이 아니라는 대법원의 판단을 전제로 받으면 순환이다. 또 부친의 주택소유와 무상전대는 피고가 자격이 없다고 본 이유로만 적혀 있어 인정사실로 쓸 수 없고, 입주 당시 주택 소유에 관한 인정도 없어 다른 호의 자격도 부정할 수 없다.",
-   "model": "publicBuilt := some true,\npending2021 := some true,\npublicOperator := some false",
+   "model": "publicBuilt := some true,\nbasis := some .pending2021,\npublicOperator := some false",
    "same_case_doctrine": []
   }
  ]

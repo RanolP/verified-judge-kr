@@ -239,7 +239,7 @@
      "name": "f3",
      "src": "s31",
      "quote": "구 임대주택법 제21조 제1항 제4호가 정한",
-     "prop": "w.citedLaw = some .act2008"
+     "prop": "w.basis = some (.cited .act2008)"
     }
    ],
    "assessments": [],
@@ -247,7 +247,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 원고 3 등이 구 주택공급규칙 제10조 제6항에 따라 선정됐는지를 심리하지 않았다고 파기환송했을 뿐 자격이 있는지 결론을 내지 않았다.",
-   "model": "publicBuilt := some true,\napprovalDate := some 20180326,\ncitedLaw := some .act2008",
+   "model": "publicBuilt := some true,\napprovalDate := some 20180326,\nbasis := some (.cited .act2008)",
    "same_case_doctrine": []
   },
   {
@@ -277,7 +277,7 @@
      "name": "f3",
      "src": "s34",
      "quote": "구 임대주택법 제21조 제1항 제1호에서 정한",
-     "prop": "w.citedLaw = some .act2008"
+     "prop": "w.basis = some (.cited .act2008)"
     }
    ],
    "assessments": [],
@@ -285,7 +285,7 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "원고 1, 2 등이 계속 거주했고 입주부터 분양전환까지 무주택이었다는 말은 \"거주한 무주택자인 임차인에 해당한다\"는 원심의 결론으로만 적혀 있다. 그 해당 여부가 다툰 점이므로 이를 거주·무주택 사실로 받으면 순환이다. 따로 적은 거주·주택 소유 사실이 없다.",
-   "model": "publicBuilt := some true,\napprovalDate := some 20180326,\ncitedLaw := some .act2008",
+   "model": "publicBuilt := some true,\napprovalDate := some 20180326,\nbasis := some (.cited .act2008)",
    "same_case_doctrine": []
   },
   {

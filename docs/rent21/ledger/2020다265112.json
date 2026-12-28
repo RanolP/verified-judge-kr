@@ -212,7 +212,7 @@
      "name": "f4",
      "src": "s28",
      "quote": "구 임대주택법 제21조 제1항 제4호에 따른",
-     "prop": "w.citedLaw = some .act2008"
+     "prop": "w.basis = some (.cited .act2008)"
     }
    ],
    "assessments": [],
@@ -226,7 +226,7 @@
     "goal": "¬ Continuous w ∧ ¬ Disposed w",
     "proof": "refine ⟨fun h => ?_, fun h => ?_⟩\n· have := h.2.1; simp [hf.f2] at this\n· have := h.2.1; simp [hf.f2] at this"
    },
-   "model": "publicBuilt := some true,\nownedAtStart := some true,\nownedBetween := some true,\ncitedLaw := some .act2008",
+   "model": "publicBuilt := some true,\nownedAtStart := some true,\nownedBetween := some true,\nbasis := some (.cited .act2008)",
    "same_case_doctrine": []
   }
  ]

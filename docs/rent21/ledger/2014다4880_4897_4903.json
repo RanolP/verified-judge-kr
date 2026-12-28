@@ -155,12 +155,12 @@
      "name": "f4",
      "src": "s14",
      "quote": "원고들은 임대주택법 제21조 제7항이 정한 6개월 이상",
-     "prop": "w.citedLaw = some .act2008"
+     "prop": "w.basis = some (.cited .act2008)"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "approvalDate := some 20101012\ntenantDeclined := some true\nsoldToThird := some true\ncitedLaw := some .act2008",
+   "model": "approvalDate := some 20101012\ntenantDeclined := some true\nsoldToThird := some true\nbasis := some (.cited .act2008)",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 \"소멸하였다고 볼 여지가 많다\"고 하여 파기환송했을 뿐 소멸을 확정하지 않았다. 짧은 신청기간을 정한 공고가 6개월을 세는 적법한 안내·통보인지가 다툰 점이라 noticeDate(2010. 10. 22.)를 받으면 순환이고, 매각일도 \"2012. 6.\"로만 적혀 있다. 실질적으로 6개월 이상 기회를 보장했다는 법리도 규칙에 따로 없다.",

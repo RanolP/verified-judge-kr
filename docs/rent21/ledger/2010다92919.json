@@ -347,21 +347,18 @@
      "name": "f1",
      "src": "s38",
      "quote": "분양전환계획서를 제출한 상태였으므로",
-     "prop": "w.oldPlanFiled = some true",
+     "prop": "w.basis = some .planFiled",
      "note": "앞 문장 \"신법 시행 당시 피고가\"에 이어진다. 문장 분리로 나뉘었다."
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "oldPlanFiled := some true",
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "원고들의 분양계약 시기가 \"2008. 4.경부터\"로만 적혀 있어 convDate를 채울 수 없고, 적용 법이 다툰 점이라 citedLaw나 Governs를 전제로 받으면 순환이다. 계획서 제출 사실만으로는 분양전환 시기가 2005. 7. 13. 이후이고 pending2021이 아니면 구법(act2005)이라는 데까지 증명된다.",
-   "partial": {
-    "goal": "w.pending2021 ≠ some true → ∀ d, w.convDate = some d → 20050713 ≤ d → Governs w .act2005",
-    "proof": "intro hp d hd h\nhave e : lawAt w d = some .act2005 := by\n  have h1 : ¬ d < 19940401 := by simp only [Date] at *; omega\n  have h2 : ¬ d < 20050713 := by simp only [Date] at *; omega\n  simp [lawAt, h1, h2, hf.f1]\nsimp [Governs, hp, hd, e]"
-   },
-   "same_case_doctrine": []
+   "model": "basis := some .planFiled",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "Governs w .act2005",
+   "proof": "simp [Governs, basisLaw, hf.f1]",
+   "note": "적용 법이 다툰 점이라 적용 조문을 받지 않고, 신법 시행 당시 분양전환계획서를 낸 사실과 부칙 제3조로 증명했다. 부칙 제3조 단서(시행 뒤 6개월 안에 취소)에 해당한다는 말은 판결문에 없다."
   },
   {
    "id": "2010다92919-2",
@@ -378,7 +375,7 @@
      "name": "f1",
      "src": "s38",
      "quote": "분양전환계획서를 제출한 상태였으므로",
-     "prop": "w.oldPlanFiled = some true",
+     "prop": "w.basis = some .planFiled",
      "note": "앞 문장 \"신법 시행 당시 피고가\"에 이어진다. 문장 분리로 나뉘었다."
     },
     {
@@ -405,17 +402,14 @@
    "doctrines_used": [
     "price_priority_only"
    ],
-   "model": "oldPlanFiled := some true\npublicBuilt := some true\ndutyYears := some 5\npriorityBuyer := some false",
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "신법 제21조가 적용되는지가 다툰 점이라 적용 법을 전제로 받을 수 없고, 계약 시기가 \"2008. 4.경부터\"로만 적혀 있어 날짜로도 정해지지 않는다. 분양전환 시기가 2005. 7. 13. 이후이고 pending2021이 아니면 가격 상한을 받지 않는다는 데까지 증명된다.",
-   "partial": {
-    "goal": "w.pending2021 ≠ some true → ∀ d, w.convDate = some d → 20050713 ≤ d → ¬ PriceRegulated w",
-    "proof": "intro hp d hd h\nhave e : lawAt w d = some .act2005 := by\n  have h1 : ¬ d < 19940401 := by simp only [Date] at *; omega\n  have h2 : ¬ d < 20050713 := by simp only [Date] at *; omega\n  simp [lawAt, h1, h2, hf.f1]\nhave g : Governs w .act2005 := by simp [Governs, hp, hd, e]\nexact not_regulated_of_nonpriority w g (by decide) hf.f4 (fun k => absurd k (by decide))"
-   },
+   "model": "basis := some .planFiled\npublicBuilt := some true\ndutyYears := some 5\npriorityBuyer := some false",
+   "status": "proved",
    "same_case_doctrine": [
     "price_priority_only"
-   ]
+   ],
+   "goal": "¬ ExcessVoid w",
+   "proof": "have hg : Governs w .act2005 := by simp [Governs, basisLaw, hf.f1]\nhave hr := not_regulated_of_nonpriority w hf.f4 (not_thirdRule_of_before2008 w hg (Or.inr rfl))\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)",
+   "note": "우선분양전환하고 남은 세대를 선착순으로 산 사람들이라는 사실과 부칙 제3조로 증명했다. 부칙 제3조 단서(시행 뒤 6개월 안에 취소)에 해당한다는 말은 판결문에 없다."
   }
  ]
 }

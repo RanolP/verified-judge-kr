@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 법이 적용된다
 [s13] 원문: "원심이 위와 같이 구 임대주택법 등 관련 법령을 적용한 것은 옳다"
 
-**미증명** (other): 순환. 어느 법이 적용되는지가 다툰 점이라 법원이 적용한 법을 `citedLaw`로 받을 수 없다. 날짜로 정하려면 분양전환일이 있어야 하는데 이 판결문은 "임대의무기간이 경과하자"라고만 적고 날짜를 적지 않았다.
+**미증명** (other): 순환. 어느 법이 적용되는지가 다툰 점이라 법원이 적용한 법을 `basis`로 받을 수 없다. 날짜로 정하려면 분양전환일이 있어야 하는데 이 판결문은 "임대의무기간이 경과하자"라고만 적고 날짜를 적지 않았다.
 -/
 
 end I1
@@ -46,7 +46,7 @@ structure Findings (w : World) : Prop where
   f2 : w.priorityBuyer = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.over85 = some false → (∀ d, w.convDate = some d → 19990128 ≤ d) → PriceRegulated w := by
+theorem partial_holding (w : World) (hf : Findings w) : w.over85 = some false → PriceRuleInForce w → PriceRegulated w := by
   intro h85 hd
   exact Or.inl ⟨hf.f1, h85, hf.f2, hd⟩
 

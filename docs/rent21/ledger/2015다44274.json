@@ -344,12 +344,12 @@
      "name": "f6",
      "src": "s25",
      "quote": "‘2008. 3. 21. 법률 제8966호로 전부 개정된 임대주택법’의 신설 규정에 따라",
-     "prop": "w.citedLaw = some .act2008"
+     "prop": "w.basis = some (.cited .act2008)"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "publicBuilt := some true\ndutyYears := some 5\nlandlordDefault := some true\napprovalByTenant := some true\napprovalDate := some 20080704\ncitedLaw := some .act2008",
+   "model": "publicBuilt := some true\ndutyYears := some 5\nlandlordDefault := some true\napprovalByTenant := some true\napprovalDate := some 20080704\nbasis := some (.cited .act2008)",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "전용면적이 85제곱미터 이하라는 사실(over85)과 승인가격·추가분담금의 금액이 판결문에 없다. 산정기준 위반과 그 효력이 상고이유 제1점에서 다툰 점이라 \"산정기준을 위반한 가격\"이라는 판단을 exceedsJudged로 받으면 순환이다.",

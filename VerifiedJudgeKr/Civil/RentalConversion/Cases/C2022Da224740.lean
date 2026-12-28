@@ -26,19 +26,19 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "분양전환 자격에 관한 다툼으로 임대사업자와 임차인 간의 분양전환이 완료되지 않은 상태이므로" -/
-  f1 : w.pending2021 = some true
+  f1 : w.basis = some .pending2021
   /-- [s13] 원문: "영무건설이나 피고가 「공공주택 특별법」상의 공공주택사업자에 해당하지 않으므로" -/
   f2 : w.publicOperator = some false
 
 theorem holding (w : World) (hf : Findings w) : Governs w .pub2021 := by
-  simp [Governs, hf.f1]
+  simp [Governs, basisLaw, hf.f1]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    pending2021 := some true,
+    basis := some .pending2021,
     publicOperator := some false }
 
 theorem consistent : Findings model := by
@@ -64,7 +64,7 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "공공건설임대주택인 이 사건 아파트" -/
   f1 : w.publicBuilt = some true
   /-- [s15] 원문: "임대사업자와 임차인 간의 분양전환이 완료되지 않은 상태이므로" -/
-  f2 : w.pending2021 = some true
+  f2 : w.basis = some .pending2021
   /-- [s13] 원문: "영무건설이나 피고가 「공공주택 특별법」상의 공공주택사업자에 해당하지 않으므로" -/
   f3 : w.publicOperator = some false
 
@@ -72,7 +72,7 @@ structure Findings (w : World) : Prop where
 def model : World :=
   { World.base with
     publicBuilt := some true,
-    pending2021 := some true,
+    basis := some .pending2021,
     publicOperator := some false }
 
 theorem consistent : Findings model := by

@@ -614,15 +614,13 @@
      "quote": "2011. 12. 28.과 같은 달 30일 위 원고들 임차 세대에 관하여 피고 4, 피고 8과 각각 분양전환계약을 체결하고",
      "prop": "w.saleDate = some 20111228",
      "note": "원고 3 임차 세대: 앞에 적힌 피고 4와의 2011. 12. 28. 계약."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s82",
-     "quote": "이 사건에는 위와 같이 개정된 법률이 적용되므로",
-     "prop": "Governs w .act2008",
-     "note": "적용 법은 이 쟁점에서 다투어지지 않았다. citedLaw만으로는 임의의 w에서 Governs가 나오지 않아(convDate·pending2021이 열려 있다) 법원의 적용 법 판단을 그대로 받았다. 앞의 문장들이 말하는 개정 법률은 분양전환승인제도를 들인 2008. 3. 21. 전부 개정 법이다."
+     "name": "f3",
+     "src": "s42",
+     "quote": "구 임대주택법 제21조 제7항",
+     "prop": "w.basis = some (.cited .act2008)",
+     "note": "적용 조문은 다투어지지 않았다. s24가 그 법을 2014. 5. 28. 개정 전의 것으로 정의한다."
     }
    ],
    "doctrines_used": [
@@ -630,13 +628,13 @@
    ],
    "status": "proved",
    "goal": "Governs w .act2008 ∧ ¬ Lapsed w",
-   "proof": "refine ⟨ha.a1, not_lapsed_of_early w ha.a1 hf.f1 hf.f2 ?_⟩\nintro n h\nsimp only [addMonths, Date] at *\nomega",
-   "model": "approvalDate := some 20111202\nsaleDate := some 20111228\ncitedLaw := some .act2008",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Governs]",
-   "note": "안내·통보일은 쓰지 않는다. 기산일은 승인일 이후이므로 승인일과 매각일만으로 6개월이 지나지 않았음이 나온다. 이 판결은 2014다4880의 법리를 되풀이해 적용했다.",
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f3]\nrefine ⟨hg, not_lapsed_of_early w hg hf.f1 hf.f2 ?_⟩\nintro n h\nsimp only [addMonths, Date] at *\nomega",
+   "model": "approvalDate := some 20111202\nsaleDate := some 20111228\nbasis := some (.cited .act2008)",
+   "note": "승인일과 매각일 사이가 한 달이 되지 않는다는 날짜 계산으로 증명했다. 6개월을 승인일 이후부터 세는 것은 lapse_from_notice 법리다.",
    "same_case_doctrine": [
     "lapse_from_notice"
-   ]
+   ],
+   "assessments": []
   },
   {
    "id": "2016다252560-4",
@@ -661,15 +659,13 @@
      "quote": "2011. 12. 28.과 같은 달 30일 위 원고들 임차 세대에 관하여 피고 4, 피고 8과 각각 분양전환계약을 체결하고",
      "prop": "w.saleDate = some 20111230",
      "note": "원고 법인 임차 세대: 뒤에 적힌 피고 8과의 \"같은 달 30일\", 곧 2011. 12. 30. 계약."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s82",
-     "quote": "이 사건에는 위와 같이 개정된 법률이 적용되므로",
-     "prop": "Governs w .act2008",
-     "note": "적용 법은 이 쟁점에서 다투어지지 않았다. citedLaw만으로는 임의의 w에서 Governs가 나오지 않아(convDate·pending2021이 열려 있다) 법원의 적용 법 판단을 그대로 받았다. 앞의 문장들이 말하는 개정 법률은 분양전환승인제도를 들인 2008. 3. 21. 전부 개정 법이다."
+     "name": "f3",
+     "src": "s42",
+     "quote": "구 임대주택법 제21조 제7항",
+     "prop": "w.basis = some (.cited .act2008)",
+     "note": "적용 조문은 다투어지지 않았다. s24가 그 법을 2014. 5. 28. 개정 전의 것으로 정의한다."
     }
    ],
    "doctrines_used": [
@@ -677,13 +673,13 @@
    ],
    "status": "proved",
    "goal": "Governs w .act2008 ∧ ¬ Lapsed w",
-   "proof": "refine ⟨ha.a1, not_lapsed_of_early w ha.a1 hf.f1 hf.f2 ?_⟩\nintro n h\nsimp only [addMonths, Date] at *\nomega",
-   "model": "approvalDate := some 20111202\nsaleDate := some 20111230\ncitedLaw := some .act2008",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Governs]",
-   "note": "안내·통보일은 쓰지 않는다. 기산일은 승인일 이후이므로 승인일과 매각일만으로 6개월이 지나지 않았음이 나온다. 이 판결은 2014다4880의 법리를 되풀이해 적용했다.",
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f3]\nrefine ⟨hg, not_lapsed_of_early w hg hf.f1 hf.f2 ?_⟩\nintro n h\nsimp only [addMonths, Date] at *\nomega",
+   "model": "approvalDate := some 20111202\nsaleDate := some 20111230\nbasis := some (.cited .act2008)",
+   "note": "승인일과 매각일 사이가 한 달이 되지 않는다는 날짜 계산으로 증명했다. 6개월을 승인일 이후부터 세는 것은 lapse_from_notice 법리다.",
    "same_case_doctrine": [
     "lapse_from_notice"
-   ]
+   ],
+   "assessments": []
   },
   {
    "id": "2016다252560-5",
@@ -698,47 +694,34 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s85",
-     "quote": "피고 반석주택이 피고 2 등과 분양계약을 체결한 세대에는 우선분양전환권이 있는 임차인들이 있으므로",
+     "src": "s16",
+     "quote": "에게 분양전환하는 계약을 체결한 뒤",
      "prop": "w.soldToThird = some true",
-     "note": "매수인(피고 2 등)이 임차인(원고들)과 다른 사람임"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s82",
-     "quote": "이 사건에는 위와 같이 개정된 법률이 적용되므로",
-     "prop": "Governs w .act2008",
-     "note": "적용 법은 이 쟁점에서 다투어지지 않았다. citedLaw만으로는 임의의 w에서 Governs가 나오지 않아(convDate·pending2021이 열려 있다) 법원의 적용 법 판단을 그대로 받았다. 앞의 문장들이 말하는 개정 법률은 분양전환승인제도를 들인 2008. 3. 21. 전부 개정 법이다."
+     "note": "매수인(피고 매수인들)은 임차인(원고들)이 아니다."
     },
     {
-     "name": "a2",
-     "src": "s85",
-     "quote": "우선분양전환권이 있는 임차인들이 있으므로",
-     "prop": "Eligible w",
-     "note": "판결이 2.에서 따로 판단한 결론을 받음. 이 쟁점에서 다툰 점은 계약의 효력이다."
-    },
-    {
-     "name": "a3",
-     "src": "s85",
-     "quote": "우선분양전환권이 있는 임차인들이 있으므로",
-     "prop": "¬ Lapsed w",
-     "note": "계약 당시 권리가 남아 있다는 판단"
+     "name": "f2",
+     "src": "s42",
+     "quote": "구 임대주택법 제21조 제7항",
+     "prop": "w.basis = some (.cited .act2008)"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "breach_void"
    ],
-   "status": "proved",
-   "goal": "BreachVoid w",
-   "proof": "exact ⟨ha.a2, hf.f1, ha.a3, Or.inl ha.a1⟩",
-   "model": "publicBuilt := some true\nresidesAtConv := some true\nlandlordDefault := some true\ncitedLaw := some .act2008\nsoldToThird := some true",
-   "consistent_proof": "refine ⟨⟨by simp [model, World.base]⟩, ⟨by simp [Governs, model, World.base], ⟨by simp [model, World.base], Or.inr (Or.inl ⟨by simp [model, World.base], by simp [model, World.base], by simp [TenancyOk, model, World.base], Or.inl (by simp [Governs, model, World.base])⟩)⟩, ?_⟩⟩\nrintro ⟨L, n, s, -, -, hn, -⟩\nsimp [model, World.base] at hn",
-   "note": "자격과 미소멸은 법원의 판단을 전제로 받았고, 이 판결이 세운 법리(breach_void)의 적용만 증명했다.",
+   "status": "unproved",
+   "model": "basis := some (.cited .act2008)\nsoldToThird := some true",
+   "note": "",
    "same_case_doctrine": [
     "breach_void"
-   ]
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "순환. 우선분양전환권이 있는 임차인이 있다는 점은 같은 상고심에서 다툰 점(피고 2 등 상고이유 제2점)이라 Eligible과 미소멸을 법원의 판단으로 받지 않았다. 매수인이 임대사업자가 아니라는 구절도 없다. 그것들이 있으면 계약이 무효라는 것(이 판결의 법리)만 부분 증명했다.",
+   "partial": {
+    "goal": "Eligible w → ¬ Lapsed w → w.soldToOperator = some false → BreachVoid w",
+    "proof": "intro he hl ho\nexact ⟨he, hf.f1, ho, hl, Or.inl (by simp [Governs, basisLaw, hf.f2])⟩"
+   }
   }
  ]
 }

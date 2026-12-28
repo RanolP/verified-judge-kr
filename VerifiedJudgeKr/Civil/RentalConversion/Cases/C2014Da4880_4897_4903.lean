@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "제3자에게 이 사건 임대아파트를 일반분양한 사실" -/
   f3 : w.soldToThird = some true
   /-- [s14] 원문: "원고들은 임대주택법 제21조 제7항이 정한 6개월 이상" -/
-  f4 : w.citedLaw = some .act2008
+  f4 : w.basis = some (.cited .act2008)
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,7 +42,7 @@ def model : World :=
     approvalDate := some 20101012
     tenantDeclined := some true
     soldToThird := some true
-    citedLaw := some .act2008 }
+    basis := some (.cited .act2008) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

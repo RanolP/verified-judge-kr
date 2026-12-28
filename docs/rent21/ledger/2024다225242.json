@@ -321,10 +321,10 @@
     },
     {
      "name": "f2",
-     "src": "s18",
-     "quote": "원고들과 분양전환 계약을 체결하지 않았다",
-     "prop": "w.pending2021 = some true",
-     "note": "2020. 12. 18. 승인 뒤에도 계약이 없었고, 판결은 법률 제17734호로 개정된 공공주택 특별법 제50조의3을 다툼 없이 적용했다(s21, s38)."
+     "src": "s38",
+     "quote": "공공주택특별법 제50조의3 제1항 제1호",
+     "prop": "w.basis = some (.cited .pub2021)",
+     "note": "적용 법은 다투어지지 않았다."
     }
    ],
    "assessments": [],
@@ -333,9 +333,9 @@
    "unproved_reason": "선착순의 방법으로 선정됐는지는 피고가 상고이유로 다툰 점이어서(s47, s48) route = .firstCome을 받으면 순환이다. 계속 거주와 입주 시 주택소유기준 충족을 말하는 구절도 없다(원심 판단의 결론만 수긍).",
    "partial": {
     "goal": "Governs w .pub2021 ∧ w.publicBuilt = some true",
-    "proof": "exact ⟨by simp [Governs, hf.f2], hf.f1⟩"
+    "proof": "exact ⟨by simp [Governs, basisLaw, hf.f2], hf.f1⟩"
    },
-   "model": "publicBuilt := some true\npending2021 := some true",
+   "model": "publicBuilt := some true\nbasis := some (.cited .pub2021)",
    "same_case_doctrine": []
   },
   {
@@ -357,10 +357,10 @@
     },
     {
      "name": "f2",
-     "src": "s18",
-     "quote": "원고들과 분양전환 계약을 체결하지 않았다",
-     "prop": "w.pending2021 = some true",
-     "note": "2020. 12. 18. 승인 뒤에도 계약이 없었고, 판결은 법률 제17734호로 개정된 공공주택 특별법 제50조의3을 다툼 없이 적용했다(s21, s38)."
+     "src": "s38",
+     "quote": "공공주택특별법 제50조의3 제1항 제1호",
+     "prop": "w.basis = some (.cited .pub2021)",
+     "note": "적용 법은 다투어지지 않았다."
     }
    ],
    "assessments": [],
@@ -369,9 +369,9 @@
    "unproved_reason": "어느 요건을 어떤 사실 때문에 갖추지 못했는지(주택 소유, 거주, 양도 등) 말하는 구절이 없다. 결론만 있으므로 이를 전제로 받으면 순환이다.",
    "partial": {
     "goal": "Governs w .pub2021 ∧ w.publicBuilt = some true",
-    "proof": "exact ⟨by simp [Governs, hf.f2], hf.f1⟩"
+    "proof": "exact ⟨by simp [Governs, basisLaw, hf.f2], hf.f1⟩"
    },
-   "model": "publicBuilt := some true\npending2021 := some true",
+   "model": "publicBuilt := some true\nbasis := some (.cited .pub2021)",
    "same_case_doctrine": []
   },
   {
@@ -393,17 +393,17 @@
     },
     {
      "name": "f2",
-     "src": "s18",
-     "quote": "원고들과 분양전환 계약을 체결하지 않았다",
-     "prop": "w.pending2021 = some true",
-     "note": "2020. 12. 18. 승인 뒤에도 계약이 없었고, 판결은 법률 제17734호로 개정된 공공주택 특별법 제50조의3을 다툼 없이 적용했다(s21, s38)."
+     "src": "s38",
+     "quote": "공공주택특별법 제50조의3 제1항 제1호",
+     "prop": "w.basis = some (.cited .pub2021)",
+     "note": "적용 법은 다투어지지 않았다."
     }
    ],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "피고의 안내가 청약이라고 했지만 합의 성립은 \"개연성이 크다\"고만 하고 파기환송했다. 계약의 성립은 규칙에도 없다.",
-   "model": "publicBuilt := some true\npending2021 := some true",
+   "model": "publicBuilt := some true\nbasis := some (.cited .pub2021)",
    "same_case_doctrine": []
   }
  ]

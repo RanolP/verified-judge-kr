@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 산정기준 초과를 이유로 무효가 되지 않는다
 [s24] 원문: "위 규정이 강행규정인지 여부를 불문하고 위 원고들이 위 조항에 근거하여 피고에게 부당이득반환청구를 할 수는 없다"
 
-**미증명** (rule_gap): 제21조 제7항이 이 매각에 적용되는지가 다툰 점이고, 법원은 우선분양전환권자가 6개월 이상 응하지 않아 매각된 세대라는 주장·증명이 없었다는 이유로 적용을 부정했다. 증명책임은 규칙이 다루지 않으며, "주장·증명이 없었다"를 ¬ Lapsed로 옮기면 구절보다 더 말하는 것이고 순환이다. 2008년 법이 적용되고 불응 소멸 뒤의 매각이 아니면 가격 상한을 받지 않는다는 데까지 증명된다.
+**미증명** (rule_gap): 제21조 제7항이 이 매각에 적용되는지가 다툰 점이고, 법원은 우선분양전환권자가 6개월 이상 응하지 않아 매각된 세대라는 주장·증명이 없었다는 이유로 적용을 부정했다. 증명책임은 규칙이 다루지 않으며, "주장·증명이 없었다"를 ¬ Lapsed로 옮기면 구절보다 더 말하는 것이고 순환이다. 불응 소멸 뒤의 매각이 아니면 가격 상한을 받지 않는다는 데까지 증명된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -31,9 +31,9 @@ structure Findings (w : World) : Prop where
   f1 : w.priorityBuyer = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Governs w .act2008 → ¬ Lapsed w → ¬ PriceRegulated w := by
-  intro g hl
-  exact not_regulated_of_nonpriority w g (by decide) hf.f1 (fun _ => hl)
+theorem partial_holding (w : World) (hf : Findings w) : ¬ Lapsed w → ¬ PriceRegulated w := by
+  intro hl
+  exact not_regulated_of_nonpriority w hf.f1 (fun h => hl h.2.2.2.2.1)
 
 #assert_no_extra_axioms partial_holding
 

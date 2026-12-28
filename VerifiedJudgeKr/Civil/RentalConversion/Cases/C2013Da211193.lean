@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
 [s18] 원문: "이 사건 아파트 부지의 조성원가가 그대로 적용되어야 한다고 본 원심의 판단은 정당하고"
 
-**미증명** (rule_gap): 규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean "다루지 않는 것"). 가격 산정기준이 이 계약을 규율한다는 점도 분양전환일은 "2009년 7월경"라고만 적혀 날이 없으므로 `convDate`에 넣지 않았고, `CapApplies`의 1999. 1. 28. 이후 요건을 채우지 못한다. 그 요건을 가정한 부분만 증명했다.
+**미증명** (rule_gap): 규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean "다루지 않는 것"). 가격 산정기준이 이 계약을 규율한다는 점도 분양전환일은 "2009년 7월경"라고만 적혀 날이 없으므로 `convDoneDate`에 넣지 않았고, `CapApplies`의 1999. 1. 28. 이후 요건을 채우지 못한다. 그 요건을 가정한 부분만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.dutyYears = some 5
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : (∀ d, w.convDate = some d → 19990128 ≤ d) → PriceRegulated w := by
+theorem partial_holding (w : World) (hf : Findings w) : PriceRuleInForce w → PriceRegulated w := by
   intro hd
   exact Or.inl ⟨hf.f1, hf.f2, hf.f3, hd⟩
 

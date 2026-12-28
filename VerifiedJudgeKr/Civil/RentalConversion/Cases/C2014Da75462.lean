@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 우선 분양전환 대상자가 아니다
 [s18] 원문: "구 임대주택법 제21조 제1항 제1호, 제4호에 따른 우선 분양전환 대상자가 될 수 없다고 판단한 것은 정당한 것으로 수긍이 가고"
 
-**미증명** (rule_gap): 판결문은 구 임대주택법 제21조를 적용한다고만 하고 그 임차인의 분양전환 시기(convDate)를 날짜로 적지 않았다. 규칙의 Governs는 convDate = none일 때만 citedLaw를 쓰는데, 모든 w에 대한 정리에서는 적지 않은 convDate가 2021. 3. 23. 뒤의 날일 수 있어 citedLaw만으로 적용 법이 정해지지 않는다(pending2021도 같다). 그 필드가 비었다는 것은 전제로 받을 수 없다. 그 법이 적용된다는 가정 아래에서 자격이 없음만 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: owner_household
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,20 +30,18 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "그 배우자가 분양전환 당시까지 주택을 소유하고 있었으므로" -/
   f1 : w.ownedAtConv = some true
   /-- [s18] 원문: "구 임대주택법 제21조 제1항 제1호, 제4호에 따른" -/
-  f2 : w.citedLaw = some .act2008
+  f2 : w.basis = some (.cited .act2008)
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Governs w .act2008 → ¬ HomelessTrack w := by
-  intro hg
-  exact not_track_of_owned w hg (by decide) hf.f1
+theorem holding (w : World) (hf : Findings w) : ¬ HomelessTrack w := by
+  exact not_track_of_owned w (L := .act2008) (by simp [Governs, basisLaw, hf.f2]) (by decide) hf.f1
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     ownedAtConv := some true
-    citedLaw := some .act2008 }
+    basis := some (.cited .act2008) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
