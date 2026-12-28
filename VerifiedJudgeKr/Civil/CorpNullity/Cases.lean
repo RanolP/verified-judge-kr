@@ -1,7 +1,13 @@
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2000Da37326
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2000Da42786
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2003Da20060
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2003Da25973
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2003Da9636
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2004Da17191
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2005Da77060
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2007Da64136
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2007Da73321
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2008Da37193
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2008Da50776
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2008Da65860
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2008Da74963
@@ -11,6 +17,7 @@ import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2011Da38516
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2012Da38780
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2014Da31806
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2015Da10868_10875
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2015Da202919
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2015Da71795
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2016Da34687
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2017Da213197
@@ -21,6 +28,7 @@ import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2021Da238711
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2022Da282746
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2024Da266113
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2025Da211120
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C87DaKa2316
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C91Da14093
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C94Da34579
 import VerifiedJudgeKr.Civil.CorpNullity.Cases.C94Da47728

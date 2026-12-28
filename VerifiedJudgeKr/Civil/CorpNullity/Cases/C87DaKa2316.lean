@@ -1,0 +1,85 @@
+import VerifiedJudgeKr.Civil.CorpNullity.Rules
+
+/-!
+# 대법원 1989-07-25 선고 87다카2316 (주주총회결의부존재확인)
+
+원문: precedent-kr `민사/대법원/대법원_1989-07-25_87다카2316.md` (sha256 `8a6cc059d3217442…`).
+문장 대장: `docs/corpnull429/ledger/87다카2316.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Civil.CorpNullity.Cases.C87DaKa2316
+
+namespace I1
+
+/-!
+## 쟁점 87다카2316-1 — 검증용(사후 검증)
+
+법원의 결론: 주식 양수인이 주주가 아니다
+[s26] 원문: "상법이 정하는 주식양도방법에 따라 주권을 교부받기 전까지는 양수주식의 주주가 될 수 없다고 할 것이어서"
+
+**미증명** (rule_conflict): 규칙은 법원과 반대로 양수인이 주주라고 본다. 회사 설립등기일(1972. 3. 7.)부터 6월이 지난 1973. 8. 30.에 주권 없이 양도했으므로 AfterSix가 서고 TransferOk와 HoldsShares가 나온다. 법원은 1984. 9. 1. 개정규정의 시행 전에 이미 주권이 발행되어 양수인 아닌 사람들에게 교부된 경우에는 부칙 제6조를 적용할 수 없다고 했다. 규칙에는 부칙 제6조의 이 한계가 없고, 개정 전 규정(6월이 지나도 회사에 효력이 없다)도 없다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "피고 회사는 1972.3.7 상호를 중앙내화공업주식회사(그 후 수차례 상호변경을 거쳐 현상호로 최종 변경되었다)로 하고 회사가 발행할 주식의 총수 및 설립시에 발행하는 주식의 총수를 각 20,000주(1주당 금액 금 500원)로 하여 그 설립등기를 마치고" -/
+  f1 : w.baseOn = some 19720307
+  /-- [s9] 원문: "1973.6.27. 원고 이대곤은 대표이사직에서 사임하고 소외 여달용이 그 후임 대표이사로 선임되면서 위 원고는 그 소유주식 6,000주(을제5호증의 1의 양도증에는 “본인의 지분주식”이라고 기재되어 있는데 당시 위 원고는 6,000주만을 소유하고 있었으므로 이를 양도한 것으로 보인다)를 주권미발행인 채로 같은 해 8.30. 위 여달용에게 대금 10,000,000원에 양도한 사실" -/
+  f2 : w.transferOn = some 19730830
+  /-- [s9] 원문: "1973.6.27. 원고 이대곤은 대표이사직에서 사임하고 소외 여달용이 그 후임 대표이사로 선임되면서 위 원고는 그 소유주식 6,000주(을제5호증의 1의 양도증에는 “본인의 지분주식”이라고 기재되어 있는데 당시 위 원고는 6,000주만을 소유하고 있었으므로 이를 양도한 것으로 보인다)를 주권미발행인 채로 같은 해 8.30. 위 여달용에게 대금 10,000,000원에 양도한 사실" -/
+  f3 : w.transferMade = some true
+  /-- [s9] 원문: "주권미발행인 채로 같은 해 8.30. 위 여달용에게 대금 10,000,000원에 양도한" -/
+  f4 : w.certIssued = some false
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    baseOn := some 19720307
+    transferOn := some 19730830
+    transferMade := some true
+    certIssued := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+namespace I2
+
+/-!
+## 쟁점 87다카2316-2 — 검증용(사후 검증)
+
+법원의 결론: 제소기간을 지켰다
+[s36] 원문: "신주발행무효의 소의 제기기간에 구애되거나 신주발행무효의 소에 의하지 아니하고 부존재확인의 소를 제기할 수 있으며"
+
+**미증명** (rule_gap): 원고들이 낸 것은 발행부존재 확인의 소가 아니라 신주발행을 정한 이사회 결의와 정관변경 결의의 부존재확인의 소다(indirect). 규칙의 Timely는 무효의 소와 발행부존재 확인의 소만 다루고, 발행이 존재하지 않을 때 결의 부존재확인의 소를 기간에 관계없이 낼 수 있다는 이 판결의 법리를 담지 않는다. 발행이 존재하지 않는다거나 그 방법으로 다툴 수 있다는 결론에 맞는 목표도 없다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s36] 원문: "같은 해 9.5.자 신주발행" -/
+  f1 : w.act = some .shares
+  /-- [s36] 원문: "위 신주발행에 관한 이사회 결의에 대하여" -/
+  f2 : w.form = some .indirect
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    act := some .shares
+    form := some .indirect }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
+
+end VJK.Civil.CorpNullity.Cases.C87DaKa2316
