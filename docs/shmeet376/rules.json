@@ -1,0 +1,661 @@
+{
+ "area": "shmeet376",
+ "title": "주주총회의 소집·결의와 하자, 이사의 해임·보수 (상법 제363조·제366조·제368조·제369조·제376조·제380조·제385조·제388조·제434조)",
+ "lean_ns": "VJK.Civil.ShareholderMeeting",
+ "lean_dir": "VerifiedJudgeKr/Civil/ShareholderMeeting",
+ "rules_module": "VerifiedJudgeKr.Civil.ShareholderMeeting.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "defect": [
+   "Cancelable w",
+   "CancelGround w ∧ ¬ Cured w",
+   "CancelGround w",
+   "Nonexistent w",
+   "NonexistGround w",
+   "Void w",
+   "NoticeLate w",
+   "QuorumFail w"
+  ],
+  "no_defect": [
+   "Cured w",
+   "¬ NonexistGround w",
+   "¬ CancelGround w",
+   "¬ Void w",
+   "¬ NoticeLate w",
+   "NoticeInTime w",
+   "QuorumMet w",
+   "¬ QuorumFail w"
+  ],
+  "suit_ok": [
+   "Timely w ∧ StandingOk w",
+   "Timely w",
+   "StandingOk w",
+   "¬ NoInterest w"
+  ],
+  "suit_barred": [
+   "¬ Timely w",
+   "FiledLate w",
+   "StandingBad w",
+   "¬ StandingOk w",
+   "NoInterest w",
+   "WrongDefendant w"
+  ],
+  "vote_blocked": [
+   "VoteBlocked w ∧ ¬ BlockWaived w",
+   "VoteBlocked w"
+  ],
+  "vote_allowed": [
+   "¬ VoteBlocked w",
+   "¬ CrossHeld w",
+   "BlockWaived w",
+   "¬ OverAuditorCap w"
+  ],
+  "convene_ok": [
+   "ConveneRequisites w ∧ ¬ ConveneRefused w",
+   "ConveneRequisites w",
+   "MinorityShare w"
+  ],
+  "convene_refused": [
+   "ConveneRefused w",
+   "¬ ConveneRequisites w",
+   "¬ MinorityShare w"
+  ],
+  "removal_liable": [
+   "RemovalDamages w",
+   "RemovedInTerm w"
+  ],
+  "removal_not_liable": [
+   "NoRemovalDamages w",
+   "¬ RemovedInTerm w"
+  ],
+  "removal_granted": [
+   "RemovalSuit w",
+   "Misconduct w"
+  ],
+  "removal_denied": [
+   "¬ RemovalSuit w"
+  ],
+  "pay_barred": [
+   "PayBarred w",
+   "Covered w ∧ NoStatutoryBasis w"
+  ],
+  "pay_ok": [
+   "PayFixed w",
+   "¬ PayBarred w",
+   "¬ Covered w"
+  ],
+  "outside": [],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "CancelGround w ∧ ¬ Cured w",
+  "CancelGround w",
+  "NonexistGround w",
+  "NoticeLate w",
+  "QuorumFail w",
+  "¬ NonexistGround w",
+  "¬ Void w",
+  "¬ NoticeLate w",
+  "QuorumMet w",
+  "¬ QuorumFail w",
+  "Timely w",
+  "StandingOk w",
+  "¬ NoInterest w",
+  "FiledLate w",
+  "VoteBlocked w",
+  "¬ CrossHeld w",
+  "¬ OverAuditorCap w",
+  "ConveneRequisites w",
+  "MinorityShare w",
+  "RemovedInTerm w",
+  "Misconduct w",
+  "Covered w ∧ NoStatutoryBasis w",
+  "NoticeInTime w"
+ ],
+ "conclusion_ko": {
+  "defect": "결의에 하자(취소·부존재·무효 사유)가 있다",
+  "no_defect": "결의에 그런 하자가 없거나 치유되었다",
+  "suit_ok": "결의를 다투는 소가 적법하다(기간·적격·이익)",
+  "suit_barred": "결의를 다투는 소가 부적법하거나 기간이 지났다",
+  "vote_blocked": "문제된 의결권은 행사할 수 없다",
+  "vote_allowed": "문제된 의결권을 행사할 수 있다",
+  "convene_ok": "소수주주의 총회 소집청구가 적법하다(허가)",
+  "convene_refused": "소수주주의 총회 소집을 허가할 수 없다",
+  "removal_liable": "회사가 해임으로 인한 손해를 배상해야 한다",
+  "removal_not_liable": "제385조 제1항 단서의 손해배상 책임이 없다",
+  "removal_granted": "이사(감사) 해임 청구를 받아들인다",
+  "removal_denied": "이사(감사) 해임 청구를 받아들이지 않는다",
+  "pay_barred": "제388조의 근거가 없어 보수를 청구(보유)할 수 없다",
+  "pay_ok": "보수 청구(보유)가 제388조로 막히지 않는다",
+  "outside": "이 영역의 조문이 아니라 다른 법리로 정해졌다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "unfair",
+  "contentCharter",
+  "unequal",
+  "holidayExtended",
+  "successorDefective",
+  "isSub",
+  "abuse",
+  "breach",
+  "incapable",
+  "competenceLost",
+  "graveMisconduct",
+  "payForOffice"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "weekday",
+  "monthDays",
+  "monthsAfter",
+  "weekendShift",
+  "WithinMonths",
+  "Within2Weeks",
+  "Within10Days",
+  "NoticeLate",
+  "NoticeInTime",
+  "Cured",
+  "ConveningDefect",
+  "level",
+  "Meets",
+  "CharterAttendMet",
+  "QuorumMet",
+  "QuorumFail",
+  "CrossHeld",
+  "SpecialInterest",
+  "OverAuditorCap",
+  "VoteBlocked",
+  "BlockWaived",
+  "VotingDefect",
+  "CancelGround",
+  "Timely",
+  "FiledLate",
+  "StandingOk",
+  "StandingBad",
+  "Cancelable",
+  "NonexistGround",
+  "Nonexistent",
+  "Void",
+  "NoInterest",
+  "WrongDefendant",
+  "MinorityShare",
+  "ConveneRequisites",
+  "ConveneRefused",
+  "JustCause",
+  "NoJustCause",
+  "RemovedInTerm",
+  "RemovalDamages",
+  "NoRemovalDamages",
+  "Misconduct",
+  "RemovalSuit",
+  "Covered",
+  "NoStatutoryBasis",
+  "PayFixed",
+  "PayBarred",
+  "base"
+ ],
+ "doctrines": {
+  "whole_meeting": {
+   "text": "주주 전원이 출석해 개최에 동의하고 이의 없이 결의했으면 이사회 결의나 소집절차가 없어도 유효하다",
+   "sources": [
+    "92다48727",
+    "96다24309"
+   ]
+  },
+  "one_person": {
+   "text": "1인회사에서는 소집절차가 필요 없고 총회를 열지 않았어도 1인 주주의 의결이 있었던 것으로 의사록이 작성되었으면 그 결의가 있었던 것으로 본다. 총 주식의 98%를 가진 주주가 있어도 1인회사가 아니다",
+   "sources": [
+    "93다8702",
+    "2004다25123",
+    "2005다73020"
+   ]
+  },
+  "no_meeting": {
+   "text": "총회를 열지 않고 의사록만 허위로 만든 결의는 부존재한다",
+   "sources": [
+    "2005다73020"
+   ]
+  },
+  "no_authority": {
+   "text": "소집권한 없는 사람이 이사회 결의 없이 소집한 총회의 결의는 부존재한다",
+   "sources": [
+    "2010다13541",
+    "92다28235"
+   ]
+  },
+  "director_with_board": {
+   "text": "이사회 결의가 있었으면 소집권한 없는 이사의 소집은 취소사유일 뿐이다",
+   "sources": [
+    "93도698"
+   ]
+  },
+  "most_unnotified": {
+   "text": "대부분의 주주에게 통지하지 않은 총회의 결의는 부존재한다",
+   "sources": [
+    "78다1269",
+    "2018다261322"
+   ]
+  },
+  "minor_defects": {
+   "text": "이사회 결의 없음, 구두통지, 기간 부족, 극히 일부 주주에 대한 통지 누락은 취소사유일 뿐이다",
+   "sources": [
+    "2011다41420"
+   ]
+  },
+  "agenda_limit": {
+   "text": "통지한 목적사항이 아닌 안건의 결의는 취소사유가 있다",
+   "sources": [
+    "79다19"
+   ]
+  },
+  "prior_suit": {
+   "text": "기간 안에 낸 부존재·무효확인의 소를 같은 하자의 취소의 소로 바꾸거나 더하면 기간을 지킨 것으로 본다",
+   "sources": [
+    "2001다45584",
+    "2007다40000"
+   ]
+  },
+  "lost_shares": {
+   "text": "소송 중 주주의 지위를 잃으면 원고적격을 잃는다",
+   "sources": [
+    "2015다66397"
+   ]
+  },
+  "interest_lost": {
+   "text": "그 결의로 뽑힌 임원이 모두 물러나고 후임이 새로 뽑혔으면 특별한 사정이 없는 한 소의 이익이 없다",
+   "sources": [
+    "94다50427",
+    "91다8715"
+   ]
+  },
+  "defendant_company": {
+   "text": "결의를 다투는 소의 피고는 회사로 한정된다",
+   "sources": [
+    "80다2425"
+   ]
+  },
+  "charter_quorum": {
+   "text": "정관으로 의사정족수를 둘 수 있고 집중투표에도 적용된다",
+   "sources": [
+    "2016다217741"
+   ]
+  },
+  "auditor_cap_total": {
+   "text": "감사 선임에서 3% 초과 주식은 제368조 제1항의 발행주식총수에도 넣지 않는다",
+   "sources": [
+    "2016다222996"
+   ]
+  },
+  "cross_actual": {
+   "text": "상호주인지는 총회일의 실제 소유로 판단하고 명의개서를 묻지 않는다",
+   "sources": [
+    "2006다31269"
+   ]
+  },
+  "special_interest": {
+   "text": "특별한 이해관계는 주주의 입장을 떠나 개인적으로 가지는 이해관계다. 책임을 추궁당하는 이사·감사인 주주가 그렇다",
+   "sources": [
+    "2007다40000"
+   ]
+  },
+  "own_pay": {
+   "text": "주주인 이사는 이사의 보수를 정하는 결의에서 의결권을 행사할 수 없다. 남는 주주가 없는 등의 사정이 있으면 다르다",
+   "sources": [
+    "2025다219931"
+   ]
+  },
+  "agenda_power": {
+   "text": "총회의 권한에 속하지 않는 사항은 소집청구의 목적사항이 될 수 없다",
+   "sources": [
+    "2022마5372"
+   ]
+  },
+  "just_cause": {
+   "text": "정당한 이유는 법령·정관 위반, 직무 감당 곤란, 능력에 대한 근본적 신뢰의 상실 등이고 주관적 신뢰관계의 상실만으로는 부족하다",
+   "sources": [
+    "2004다25611",
+    "2011다42348"
+   ]
+  },
+  "term_fixed": {
+   "text": "임기는 정관이나 총회 결의로 정한 것이어야 하고 상한 규정은 임기를 정한 것이 아니다",
+   "sources": [
+    "2001다23928"
+   ]
+  },
+  "sham_payment": {
+   "text": "납입가장은 제385조 제2항의 부정행위 또는 법령에 위반한 중대한 사실이다",
+   "sources": [
+    "2010다35985"
+   ]
+  },
+  "pay_scope": {
+   "text": "직무집행의 대가이면 이름과 관계없이 제388조가 미치고 해직보상금에도 유추된다",
+   "sources": [
+    "2004다49570"
+   ]
+  },
+  "pay_all_consent": {
+   "text": "1인 주주나 주주 전원의 동의·승인이 있으면 총회 결의가 있었던 것으로 본다",
+   "sources": [
+    "2004다25123"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/상법/법률/제363조/index.tsv",
+   "article": "제363조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "7b1ab6a98d59b55d7c4f1b385bfa7d46fb4f94acee94a8beddadd2f43628f073"
+    },
+    {
+     "promulgation": "05053",
+     "effective": "1996-10-01",
+     "sha256": "37ef8006886ec81da9eb502e0996f8295453caa1a46e76565eaaa4ab35e914a1"
+    },
+    {
+     "promulgation": "06488",
+     "effective": "2001-07-24",
+     "sha256": "03847513bf78e2403373bd31247b87eff0c6a1ae257a45620d44abad65f98558"
+    },
+    {
+     "promulgation": "09416",
+     "effective": "2010-02-07",
+     "sha256": "17f5a0e030b9e279a61e013b4d27c7399d539c8d480522d168c32ec765bb4c7b"
+    },
+    {
+     "promulgation": "12591",
+     "effective": "2014-05-20",
+     "sha256": "c5d7c82dc57dca0a3900194f78f93e7da483af78be1f3a8992db9239f5fc74db"
+    },
+    {
+     "promulgation": "13523",
+     "effective": "2016-03-02",
+     "sha256": "246af35749ce3d4ed4cb430d7a54b96ab7af476e4d137a4a231eba71eca20528"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제366조/index.tsv",
+   "article": "제366조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "3382590fe2e626b4bab82058935f68089eb4512035d1d9a35f6c663b94802f7d"
+    },
+    {
+     "promulgation": "05591",
+     "effective": "1998-12-28",
+     "sha256": "be984547c433de691208a934c2fccb8d55e0a806ffcf63b8695c46f430431744"
+    },
+    {
+     "promulgation": "06488",
+     "effective": "2001-07-24",
+     "sha256": "4531984c3cb244ed13c609192c27996a3c2c71673f1cc859db8fa58265d26921"
+    },
+    {
+     "promulgation": "09746",
+     "effective": "2010-05-29",
+     "sha256": "744e584aa958f4fd8d14866ea1b1c8b07488327e968bbee1e172d043f52dd06c"
+    },
+    {
+     "promulgation": "10600",
+     "effective": "2012-04-15",
+     "sha256": "4195c47291fa515f8dc9102c864e6d8c46991cc0caf93204f71775678c06b761"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제368조/index.tsv",
+   "article": "제368조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "34bedd8f166a1522f6daa9e59d54dd838af7b30b115f1481d61fcfffadc88d6a"
+    },
+    {
+     "promulgation": "05053",
+     "effective": "1996-10-01",
+     "sha256": "b44c31c60c1f3e974e8cbd488611d1e79feefd71da9b8ac6337eb20517fe26e6"
+    },
+    {
+     "promulgation": "06488",
+     "effective": "2001-07-24",
+     "sha256": "d853f1eccf3b2632bfb3f692d515566b14c8ab9028cbcdd7c200055c267ebc38"
+    },
+    {
+     "promulgation": "06545",
+     "effective": "2002-07-01",
+     "sha256": "dc0664047b81c83f4821085de8b37a5082f83ecfb1245f46a91b0189f6bcb5d0"
+    },
+    {
+     "promulgation": "12591",
+     "effective": "2014-05-20",
+     "sha256": "c255699142e8e3196c467adc614cb9e4c102b579cf2cab2a37a4d755a67b65e6"
+    },
+    {
+     "promulgation": "20991",
+     "effective": "2026-07-23",
+     "sha256": "570f88bb45c6dceedd962b1fdef7531c52364c33c91df8309fab1605eb1b6da8"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제369조/index.tsv",
+   "article": "제369조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "13e5745a1cd07e808e4ba62c263102e5085fb3a3b136512fee8d263d4777bb62"
+    },
+    {
+     "promulgation": "03724",
+     "effective": "1984-09-01",
+     "sha256": "b94d72d5b28a8eb21d1b4315bbed375710516276db3e9ec9e6d4d659a093efb2"
+    },
+    {
+     "promulgation": "06488",
+     "effective": "2001-07-24",
+     "sha256": "a948e6ed837325233d924ce98c48c21cf24a0421ed4d9a62dbeab97845e380fb"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제371조/index.tsv",
+   "article": "제371조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "bc10e46e948d819681917a7a9fe9c4ce98ea2b2eaeb983a72e869b6e6494c3b1"
+    },
+    {
+     "promulgation": "10600",
+     "effective": "2012-04-15",
+     "sha256": "909633fa678a9a8e5d068d04a9164b6c20af509f83a69778a867925ef39b5c1a"
+    },
+    {
+     "promulgation": "12591",
+     "effective": "2014-05-20",
+     "sha256": "2a38f3423d53fb16d8d2e78db8a681d71eabc12f9489abec3e20b6e879050e3e"
+    },
+    {
+     "promulgation": "17764",
+     "effective": "2020-12-29",
+     "sha256": "46431034cd92c74ec6bf940571cfd56f6b20527c69dbec5f33ba5192355f86c9"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제376조/index.tsv",
+   "article": "제376조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "d60f39ef87f657d4d48dc559a1dfac4dd535d3b64c677e696e9ae028dd247c9b"
+    },
+    {
+     "promulgation": "03724",
+     "effective": "1984-09-01",
+     "sha256": "0f9e5b2d4c7391286ecafe546a9be7d8fbb0469ce76c9429dcfb4c9b0533e475"
+    },
+    {
+     "promulgation": "05053",
+     "effective": "1996-10-01",
+     "sha256": "31a7cb921a76298c44d33fd0b065d2b13a0349ed17f366d8fe6dfc167e9883f6"
+    },
+    {
+     "promulgation": "06488",
+     "effective": "2001-07-24",
+     "sha256": "a7609e1a718fe0a32314e4daaec2ced3b77725f35e4ef9cfccf353b722798f82"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제380조/index.tsv",
+   "article": "제380조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "f56cbf58b623bb16f80f5c48bb5154a7303df491fd6d52fe64dfabe90d33e66d"
+    },
+    {
+     "promulgation": "03724",
+     "effective": "1984-09-01",
+     "sha256": "98ed4049344f1c3e2603eb38922e1b080b458a6427891453cea497d6ba2154b1"
+    },
+    {
+     "promulgation": "05053",
+     "effective": "1996-10-01",
+     "sha256": "ec68f64a4abaed2b3263bbfaca75adc093928ed712ba7cf6c84f47580e74c5e7"
+    },
+    {
+     "promulgation": "06488",
+     "effective": "2001-07-24",
+     "sha256": "f5142b2d5fbf5cd60035102aef6bbc06b613b44d0e8e2f51578ef49b12f53e79"
+    },
+    {
+     "promulgation": "10696",
+     "effective": "2011-11-24",
+     "sha256": "57558f43796b5a5c8dbbb434a025d6e9cffa7c9cbb09628cc190d5690f1b2209"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제385조/index.tsv",
+   "article": "제385조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "2cefcb6eacad7992e4a7cf1c2192e8c695fc54bc488593b7fb77d49e3725f6a9"
+    },
+    {
+     "promulgation": "05591",
+     "effective": "1998-12-28",
+     "sha256": "83fd1b757c643d1ab708c64de7a9bf25d89825c40a62fbc3e6b9bfc5ffb3fd12"
+    },
+    {
+     "promulgation": "06488",
+     "effective": "2001-07-24",
+     "sha256": "21931124f6977be47173bde9c4ea0809e9faf5c598b778a25ff0f731c0de195c"
+    },
+    {
+     "promulgation": "06545",
+     "effective": "2002-07-01",
+     "sha256": "2e9ac5e8cc493acaa91e8651243179573483904c3e295ee6483fa06683d07423"
+    },
+    {
+     "promulgation": "10696",
+     "effective": "2011-11-24",
+     "sha256": "55bdd49efdbaab2b5b04ac3d1e0633b461d8f43b1f40f279393a0db406f2f1b0"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제388조/index.tsv",
+   "article": "제388조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "f2ae44cfb7229ba008d56da2346a6cebf1d1b3d9df46b5fddedbb84cdd5346e1"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제409조/index.tsv",
+   "article": "제409조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "95e449af5527e2ba90862bf7d4873d183078ee360f063aff00ff2f9a3e97d567"
+    },
+    {
+     "promulgation": "03724",
+     "effective": "1984-09-01",
+     "sha256": "dead30df8b27fd63e26b8a04cb1d13de45025ea92635bac035c713f46f4bbaa5"
+    },
+    {
+     "promulgation": "06488",
+     "effective": "2001-07-24",
+     "sha256": "2f7b1265ba3bd0f783fed1f066fe2e8dfc42a190cff906944624088f02f9f5e6"
+    },
+    {
+     "promulgation": "09416",
+     "effective": "2010-02-07",
+     "sha256": "227969f6e72fd944a3583181c9713bb36a5917bc236d49917be50272aecf4af7"
+    },
+    {
+     "promulgation": "10600",
+     "effective": "2012-04-15",
+     "sha256": "09ce2ed5fc4f212f89496f45d1fcffc41e8ecac946dde479d7571bf81eada6ef"
+    },
+    {
+     "promulgation": "10696",
+     "effective": "2011-11-24",
+     "sha256": "78361b1363d5a7e449171afd7d31e38c27ecbcf86d08aa912d7b7266d9e0dad1"
+    },
+    {
+     "promulgation": "17764",
+     "effective": "2020-12-29",
+     "sha256": "9ca23192cb6c8223871ea5068ae0d4063c873bd5b1d67e6b298fe06f8515c6f0"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/상법/법률/제434조/index.tsv",
+   "article": "제434조",
+   "versions": [
+    {
+     "promulgation": "01000",
+     "effective": "1963-01-01",
+     "sha256": "032c58c2d07fc5088290521a0f3f577733f829063d925e0b36fa9e3b4f2670c1"
+    },
+    {
+     "promulgation": "05053",
+     "effective": "1996-10-01",
+     "sha256": "048d5d242c6a78a3a8ce9e8baf7371a4a9ad231deec9009608192f18d2837561"
+    },
+    {
+     "promulgation": "06545",
+     "effective": "2002-07-01",
+     "sha256": "8047bfd189e07839eca11b627710b96906cac73fa376186168fcf45fb3efe520"
+    }
+   ]
+  }
+ ]
+}

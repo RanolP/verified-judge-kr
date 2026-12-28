@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "shmeet376"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "shmeet376": {
+   "lean_dir": "VerifiedJudgeKr/Civil/ShareholderMeeting",
+   "rules_module": "VerifiedJudgeKr.Civil.ShareholderMeeting.Rules",
+   "lean_ns": "VJK.Civil.ShareholderMeeting",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/shmeet376",
+   "rows": 0,
+   "tsv": []
   }
  }
 }
