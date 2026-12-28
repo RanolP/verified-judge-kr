@@ -211,7 +211,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "대법원은 초단시간근로자라고 단정하기 어렵다고 하고 소정근로시간을 더 심리하라며 파기환송했다(s17, s31, s33). 또 규칙에는 1주 소정근로시간 15시간 미만인 근로자에게 주휴·연차 규정을 적용하지 않는 제18조 제3항이 없다.",
+   "unproved_reason": "대법원은 초단시간근로자라고 단정하기 어렵다고 하고 소정근로시간을 더 심리하라며 파기환송했다(s17, s31, s33). 규칙은 15시간 미만인지 모르면 연차의 결론을 내지 않는다(under15).",
    "same_case_doctrine": []
   }
  ]
