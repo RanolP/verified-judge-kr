@@ -329,6 +329,12 @@
      "src": "s50",
      "quote": "가압류결정(인천지방법원 2012카합1965)이 2012. 11. 12. 소외 1 회사에 송달된 사실",
      "prop": "w.rivalOn = some 20121112"
+    },
+    {
+     "name": "f3",
+     "src": "s50",
+     "quote": "소외 1 회사의 주권이 발생되지 않은 사실",
+     "prop": "w.certIssued = some false"
     }
    ],
    "assessments": [],
@@ -336,10 +342,10 @@
     "dated_certificate"
    ],
    "status": "proved",
-   "model": "perfectedOn := some 20101130\nrivalOn := some 20121112",
+   "model": "perfectedOn := some 20101130\nrivalOn := some 20121112\ncertIssued := some false",
    "goal": "Prior w",
-   "proof": "exact ⟨_, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩",
-   "note": "경합하는 사람은 먼저 송달된 가압류채권자(피고 2 회사)로 적었다. 압류채권자(피고 3)의 압류는 2012. 11. 26. 송달되어 그보다 늦으므로 결론이 같다. 날짜는 다툼 없는 사실이다. 상고심 2017다221501이 저장소에 있고 같은 결론으로 상고를 기각했다(2017다221501-2와 같은 다툼).",
+   "proof": "exact ⟨hf.f3, _, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩",
+   "note": "경합하는 사람은 먼저 송달된 가압류채권자(피고 2 회사)로 적었다. 압류채권자(피고 3)의 압류는 2012. 11. 26. 송달되어 그보다 늦으므로 결론이 같다. 날짜는 다툼 없는 사실이다. 상고심 2017다221501이 저장소에 있고 같은 결론으로 상고를 기각했다(2017다221501-2와 같은 다툼). s50의 \"발생되지\"는 \"발행되지\"의 오기로 보았다.",
    "same_case_doctrine": []
   },
   {

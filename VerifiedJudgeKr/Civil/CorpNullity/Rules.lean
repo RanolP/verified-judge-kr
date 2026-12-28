@@ -51,7 +51,7 @@ inductive Party
   | shareholder
   /-- 주식을 양수해 소송을 승계하거나 소를 낸 사람. 명의개서는 `onRegister`가 말한다. -/
   | transferee
-  /-- 주식을 모두 넘겨 더 이상 주주가 아닌 사람. -/
+  /-- 주식을 모두 넘긴 사람. 주주명부에 아직 남아 있는지는 `onRegister`가 말한다. -/
   | formerShareholder
   | director
   | auditor
@@ -110,6 +110,8 @@ structure World where
   plaintiff : Option Party
   /-- 신주·사채를 발행한 날, 합병·분할은 등기한 날. 전환권·신주인수권 행사로 낸 신주는 그 신주의 발행일. -/
   actOn : Option Date
+  /-- 전환권·신주인수권 행사로 낸 신주에서, 그 사채를 발행한 날. -/
+  bondOn : Option Date
   /-- 소를 낸 날. 승계참가는 원래의 소를 낸 날([법리] 2000다42786). -/
   filedOn : Option Date
   /-- 문제 된 무효사유를 처음 주장한 날. -/
@@ -228,7 +230,7 @@ structure World where
   rivalOn : Option Date
   /-- 경합하는 양수인이 우열을 따지는 때까지 확정일자 있는 통지·승낙을 갖추었다. -/
   rivalPerfected : Option Bool
-  /-- 경합하는 양수인이 확정일자 없는 통지·승낙으로 먼저 명의개서를 마쳤다. -/
+  /-- 경합하는 양수인이 먼저 명의개서를 마쳤다. -/
   rivalRegisteredFirst : Option Bool
 
 /-! ## 기간 계산: 민법 제157조·제159조·제160조·제161조 -/
@@ -313,18 +315,21 @@ def NoticeDue (w : World) : Prop :=
     (w.splitMerger = some true ∨ w.clause = some .contributed ∨ w.clause = some .designated ∨ w.clause = some .nothing))
 
 /-- 합병·분할을 승인하지 않은 채권자다. 이의기간 안에 이의를 냈거나, 공고나 필요한 개별 최고가 없어 승인한 것으로 볼 수
-없다(제527조의5 제3항, 제232조 제2항. 뒤의 갈래는 조문 구조에서 읽은 것이다). -/
+없다(제527조의5 제3항, 제232조 제2항. 뒤의 갈래는 조문 구조에서 읽은 것이고, 분할에
+관여해 미리 안 채권자는 뺀다). -/
 def NotApproved (w : World) : Prop :=
   w.objected = some true ∨
-  (NoticeDue w ∧ (w.publicNotice = some false ∨ (Known w ∧ w.individualNotice = some false)))
+  (NoticeDue w ∧ ¬ w.noSurprise ∧ (w.publicNotice = some false ∨ (Known w ∧ w.individualNotice = some false)))
 
 /-- 무효의 소의 원고적격. 신주발행은 주주·이사·감사(감사는 1984. 9. 1. 시행 법률 제3724호부터. 부칙 제2조가 시행 전에
 생긴 사항에도 적용하므로 제소일로 가른다), 합병·분할은 청산인·파산관재인·승인하지 않은 채권자를 더한다.
 [법리] 주식 양수인은 사실심 변론종결 전에 명의개서를 마쳐야 회사에 대항한다(2000다42786). 부당하게 거절당한 양수인은
-다르다(2015다248342). 적격이 없다는 결론은 `form = some .nullity`와 함께 적는다. 다른 소의 적격은 이 규칙이 말하지 않는다. -/
+다르다(2015다248342). 주식을 넘겼어도 주주명부에 남아 있는 사람은 회사에 대하여 주주권을 행사하므로 원고가 된다고 본다
+(같은 판결에서 끌어낸 해석). 적격이 없다는 결론은 `form = some .nullity`와 함께 적는다. 다른 소의 적격은 이 규칙이 말하지 않는다. -/
 def Standing (w : World) : Prop :=
   (IssuanceAct w ∨ ReorgSuit w) ∧
   (w.plaintiff = some .shareholder ∨ (w.plaintiff = some .transferee ∧ MayExercise w) ∨
+   (w.plaintiff = some .formerShareholder ∧ w.onRegister = some true) ∨
    w.plaintiff = some .director ∨
    (w.plaintiff = some .auditor ∧ ∃ f, w.filedOn = some f ∧ 19840901 ≤ f) ∨
    (ReorgSuit w ∧ (w.plaintiff = some .liquidator ∨ w.plaintiff = some .bankruptcyTrustee ∨
@@ -367,12 +372,14 @@ def ExistenceShown (w : World) : Prop :=
 def ThirdParty (w : World) : Prop := w.offeredProRata = some false
 
 /-- 주주의 신주인수권을 침해했다. 2001. 7. 24. 시행 법률 제6488호부터는 정관의 근거에 더해 경영상 목적이 필요하다.
-그 전 발행은 정관의 근거만 본다(부칙 제3항 단서: 종전 규정으로 생긴 효력은 그대로다). 행사로 낸 신주는 `actOn`이
-사채 발행일이 아니어서 경영상 목적의 갈래를 쓰지 않는다. -/
+그 전 발행은 정관의 근거만 본다(부칙 제3항 단서: 종전 규정으로 생긴 효력은 그대로다). [법리] 행사로 낸 신주는 대주주 등이
+양수해 행사했으면 회사가 경영상 목적 없이 신주를 발행한 것과 같다(2021다201054). 이때의 시기는 사채 발행일로 본다. -/
 def InfringesPreemption (w : World) : Prop :=
   ThirdParty w ∧
     (¬ w.articlesBasis ∨ (¬ w.businessNeed ∧ (w.act = some .shares ∨ w.act = some .bond) ∧
-      ∃ a, w.actOn = some a ∧ 20010724 ≤ a))
+      ∃ a, w.actOn = some a ∧ 20010724 ≤ a) ∨
+     (¬ w.businessNeed ∧ w.act = some .exercise ∧ w.exercisedByController = some true ∧
+      ∃ b, w.bondOn = some b ∧ 20010724 ≤ b))
 
 /-- 무효사유가 있다(본안만. 제소기간·적격·주장할 수 있는 사유인지는 따로 본다). 발행은 법령·정관 위반이나 현저한 불공정이 있고 그것이 묵과할 수 없는 정도여야 한다
 ([법리] 2008다65860, 2008다50776). 합병·분할은 현저하게 불공정한 비율([법리] 2007다64136)이나 절차의 흠이 있어야
@@ -415,7 +422,8 @@ def LimitedNoSurprise (w : World) : Prop :=
 /-- 회생계획에 따른 책임 제한. 채권자보호절차가 필요 없으나(채무자회생법 제272조 제1항·제4항), [법리] 공익채권자에게는
 동의가 없으면 미치지 않는다(2014다31806, 2015다10868). -/
 def LimitedByPlan (w : World) : Prop :=
-  w.route = some .rehabPlan ∧ (w.clause = some .contributed ∨ w.clause = some .designated) ∧
+  w.route = some .rehabPlan ∧
+    (w.clause = some .contributed ∨ w.clause = some .designated ∨ w.clause = some .nothing) ∧
     (w.claimPublic = some false ∨ w.publicConsent = some true)
 
 /-- 연대책임이 배제되었다(제530조의9 제2항·제3항). -/
@@ -468,18 +476,19 @@ def HoldsShares (w : World) : Prop := w.transferMade = some true ∧ TransferOk 
 
 /-! ## 경합하는 양수인·압류채권자 -/
 
-/-- [법리] 경합하는 사람보다 앞선다: 확정일자 있는 통지·승낙을 갖춘 날이 상대방의 그것이나 압류명령 송달일보다
+/-- [법리] 주권발행 전 주식에서 경합하는 사람보다 앞선다: 확정일자 있는 통지·승낙을 갖춘 날이 상대방의 그것이나 압류명령 송달일보다
 빠르거나, 상대방 양수인이 갖추지 못했다(94다36421, 2009다88631, 2017다221501). 같은 날이면 앞뒤를 말하지 않는다. -/
 def Prior (w : World) : Prop :=
-  ∃ a, w.perfectedOn = some a ∧
+  w.certIssued = some false ∧ ∃ a, w.perfectedOn = some a ∧
     ((w.rivalIsTransferee = some true ∧ w.rivalPerfected = some false) ∨ ∃ b, w.rivalOn = some b ∧ a < b)
 
-/-- 경합하는 사람이 앞선다. [법리] 둘 다 확정일자가 없으면 먼저 통지·승낙과 명의개서를 갖춘 양수인에게 앞선다고
+/-- 주권발행 전 주식에서 경합하는 사람이 앞선다. [법리] 둘 다 확정일자가 없으면 먼저 통지·승낙과 명의개서를 갖춘 양수인에게 앞선다고
 주장할 수 없다(2009다88631). -/
 def Loses (w : World) : Prop :=
-  (∃ a b, w.perfectedOn = some a ∧ w.rivalOn = some b ∧ b < a) ∨
-  (w.perfected = some false ∧ ((∃ b, w.rivalOn = some b) ∨ w.rivalPerfected = some true ∨
-    (w.rivalPerfected = some false ∧ w.rivalRegisteredFirst = some true)))
+  w.certIssued = some false ∧
+  ((∃ a b, w.perfectedOn = some a ∧ w.rivalOn = some b ∧ b < a) ∨
+   (w.perfected = some false ∧ ((∃ b, w.rivalOn = some b) ∨ w.rivalPerfected = some true ∨
+     (w.rivalPerfected = some false ∧ w.rivalRegisteredFirst = some true))))
 
 /-- 갖춘 날과 갖추지 못했다는 값이 서로 어긋나지 않는다. -/
 def Coherent (w : World) : Prop :=
@@ -487,7 +496,7 @@ def Coherent (w : World) : Prop :=
 
 /-- 어긋나지 않는 사실에서는 앞선다와 뒤진다가 함께 서지 않는다. -/
 theorem not_prior_and_loses (w : World) (hc : Coherent w) : ¬ (Prior w ∧ Loses w) := by
-  rintro ⟨⟨a, ha, h⟩, ⟨a', b', ha', hb', hlt⟩ | ⟨hp, _⟩⟩
+  rintro ⟨⟨_, a, ha, h⟩, _, ⟨a', b', ha', hb', hlt⟩ | ⟨hp, _⟩⟩
   · rw [ha] at ha'; cases ha'
     rcases h with ⟨_, hr⟩ | ⟨b, hb, h⟩
     · rw [hc.2 hr] at hb'; cases hb'
@@ -496,7 +505,8 @@ theorem not_prior_and_loses (w : World) (hc : Coherent w) : ¬ (Prior w ∧ Lose
 
 /-! ## 일반 정리 -/
 
-/-- 법률 제3724호 시행 전에 양도하고 주권도 시행 전에 다른 사람에게 발행되었으면 6월 경과 단서가 없다(87다카2316). -/
+/-- 법률 제3724호 시행 전에 양도하고 주권도 시행 전에 다른 사람에게 발행되었으면 6월 경과 단서가 없다(87다카2316).
+양수인이 뒤에 주권을 교부받으면 새 양도(`certIssued = some true`)로 적는다. -/
 theorem not_transferOk_of_era (w : World) {t : Date} (hc : w.certIssued = some false) (he : w.era = some .issuedBefore)
     (ht : w.transferOn = some t) (h : t < 19840901) : ¬ TransferOk w := by
   rintro (⟨_, ⟨t', ht', h'⟩ | h' | h', _⟩ | ⟨h', _⟩)
@@ -506,21 +516,21 @@ theorem not_transferOk_of_era (w : World) {t : Date} (hc : w.certIssued = some f
   · rw [hc] at h'; cases h'
 
 /-- 채무를 전혀 승계하지 않는다는 정함은 2016. 3. 2. 전 분할에서 연대책임을 배제하지 못한다. -/
-theorem not_limited_of_nothing (w : World) {s : Date} (h : w.clause = some .nothing) (hs : w.splitOn = some s)
-    (hlt : s < 20160302) : ¬ Limited w := by
+theorem not_limited_of_nothing (w : World) {s : Date} (hr : w.route = some .resolution) (h : w.clause = some .nothing)
+    (hs : w.splitOn = some s) (hlt : s < 20160302) : ¬ Limited w := by
   have hv : ¬ ClauseValid w := by
     rintro (h' | ⟨h', _⟩ | ⟨_, _, s', hs', h'⟩)
     · rw [h] at h'; cases h'
     · rw [h] at h'; cases h'
     · rw [hs] at hs'; cases hs'; exact absurd hlt (Nat.not_lt.mpr h')
-  rintro (h' | h' | ⟨_, h' | h', _⟩)
+  rintro (h' | h' | ⟨h', _⟩)
   · exact hv h'.2.1
   · exact hv h'.2.1
-  · rw [h] at h'; cases h'
-  · rw [h] at h'; cases h'
+  · rw [hr] at h'; cases h'
 
-theorem not_standing_of_former (w : World) (h : w.plaintiff = some .formerShareholder) : ¬ Standing w := by
-  simp [Standing, h]
+theorem not_standing_of_former (w : World) (h : w.plaintiff = some .formerShareholder)
+    (hr : w.onRegister = some false) : ¬ Standing w := by
+  simp [Standing, h, hr]
 
 theorem not_standing_of_outsider (w : World) (h : w.plaintiff = some .outsider) : ¬ Standing w := by
   simp [Standing, h]
@@ -566,6 +576,7 @@ def World.base : World where
   plaintiff := none
   actOn := none
   filedOn := none
+  bondOn := none
   groundOn := none
   bondGroundOnly := none
   exercisedByController := none
@@ -654,12 +665,13 @@ example : AfterSix { World.base with baseOn := some 20200110, transferOn := some
 /-- 2001. 7. 24. 전의 발행은 경영상 목적이 없다는 것만으로는 침해가 아니다. -/
 example : ¬ InfringesPreemption { World.base with
     act := some .shares, offeredProRata := some false, articlesBasis := True, actOn := some 20010723 } := by
-  rintro ⟨_, h | ⟨_, _, a, ha, h⟩⟩
+  rintro ⟨_, h | ⟨_, _, a, ha, h⟩ | ⟨_, h, _⟩⟩
   · exact h trivial
   · cases ha; exact absurd h (by decide)
+  · cases h
 example : InfringesPreemption { World.base with
     act := some .shares, offeredProRata := some false, articlesBasis := True, actOn := some 20010724 } :=
-  ⟨rfl, Or.inr ⟨id, Or.inl rfl, _, rfl, by decide⟩⟩
+  ⟨rfl, Or.inr (Or.inl ⟨id, Or.inl rfl, _, rfl, by decide⟩)⟩
 
 /-- 승계하기로 정한 채무만 부담한다는 조항은 2016. 3. 2. 분할부터 그것만으로 유효하다. -/
 example : ¬ ClauseValid { World.base with clause := some .designated, splitOn := some 20160301 } := by
@@ -682,7 +694,7 @@ example : ¬ Standing { World.base with act := some .shares, plaintiff := some .
   simp [Standing, World.base, ReorgSuit, ReorgAct]
 example : Standing { World.base with
     act := some .shares, plaintiff := some .auditor, actOn := some 19840801, filedOn := some 19840901 } :=
-  ⟨Or.inl (Or.inl rfl), Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, _, rfl, by decide⟩)))⟩
+  ⟨Or.inl (Or.inl rfl), Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, _, rfl, by decide⟩))))⟩
 
 /-- 재량기각 사유가 있으면 신주발행도 무효로 하지 않는다(제430조, 제189조). -/
 example : ¬ Void { World.base with act := some .shares, unfair := True, gross := True, discretion := True } := by
@@ -702,8 +714,8 @@ example : ¬ SplitLiable { World.base with
 
 /-- 압류가 먼저 송달되었으면 앞서지 않는다. -/
 example : ¬ Prior { World.base with
-    perfectedOn := some 20200102, rivalOn := some 20200101, rivalIsTransferee := some false } := by
-  rintro ⟨a, ha, ⟨h, _⟩ | ⟨b, hb, h⟩⟩
+    certIssued := some false, perfectedOn := some 20200102, rivalOn := some 20200101, rivalIsTransferee := some false } := by
+  rintro ⟨_, a, ha, ⟨h, _⟩ | ⟨b, hb, h⟩⟩
   · cases h
   · cases ha; cases hb; exact absurd h (by decide)
 
@@ -713,6 +725,12 @@ example : ¬ TransferOk { World.base with
   rintro (⟨_, ⟨t, ht, h⟩ | h | h, _⟩ | ⟨h, _⟩)
   · cases ht; exact absurd h (by decide)
   all_goals cases h
+
+/-- 대주주가 양수해 행사한 신주도 경영상 목적이 없으면 신주인수권을 침해한다. -/
+example : InfringesPreemption { World.base with
+    act := some .exercise, exercisedByController := some true, bondOn := some 20160630,
+    offeredProRata := some false, articlesBasis := True } :=
+  ⟨rfl, Or.inr (Or.inr ⟨id, rfl, rfl, _, rfl, by decide⟩)⟩
 
 /-- 아무 사실도 없는 세계에서는 어느 쪽 기간 결론도 서지 않는다. -/
 example : ¬ Timely World.base ∧ ¬ Late World.base ∧ ¬ GroundBarred World.base := by

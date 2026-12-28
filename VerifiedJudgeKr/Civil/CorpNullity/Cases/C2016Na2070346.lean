@@ -23,15 +23,17 @@ namespace I1
 [s51] 원문: "그 이후에 소외 1 회사에 송달된 피고 2 회사의 위 가압류결정, 피고 3 대한민국의 채권압류는 원고들에 대하여 이 사건 주식에 대하여는 그 효력을 주장할 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s50] 원문: "소외 1 회사는 2010. 11. 30. 원고들에게 확정일자 있는 증서에 의해 이 사건 주식의 양도담보설정을 승낙한 사실" -/
   f1 : w.perfectedOn = some 20101130
   /-- [s50] 원문: "가압류결정(인천지방법원 2012카합1965)이 2012. 11. 12. 소외 1 회사에 송달된 사실" -/
   f2 : w.rivalOn = some 20121112
+  /-- [s50] 원문: "소외 1 회사의 주권이 발생되지 않은 사실" -/
+  f3 : w.certIssued = some false
 
 theorem holding (w : World) (hf : Findings w) : Prior w := by
-  exact ⟨_, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩
+  exact ⟨hf.f3, _, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : Prior w := by
 def model : World :=
   { World.base with
     perfectedOn := some 20101130
-    rivalOn := some 20121112 }
+    rivalOn := some 20121112
+    certIssued := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

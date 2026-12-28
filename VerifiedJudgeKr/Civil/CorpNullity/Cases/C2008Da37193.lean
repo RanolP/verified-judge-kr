@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 원고적격이 없다
 [s20] 원문: "이 사건 분할합병무효의 소를 제기할 원고적격이 없다고 판단한 것은 정당하고"
+
+**미증명** (no_facts): 원고 1이 주식을 모두 넘겼다는 사실은 인정되었으나, 주주명부에서도 빠졌는지를 판결문이 말하지 않는다. 양수인이 명의개서를 요청했고 회사가 응하지 않았다고만 적혀 있다(s17). 2015다248342 뒤의 법리로는 주주명부에 남아 있는 사람이 회사에 대하여 주주권을 행사하므로, 명부에 없다면 적격이 없다는 조건부 명제만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,11 +34,12 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "분할합병무효의 소를 제기할" -/
   f3 : w.form = some .nullity
 
-theorem holding (w : World) (hf : Findings w) : w.form = some .nullity ∧ ¬ Standing w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.form = some .nullity ∧ (w.onRegister = some false → ¬ Standing w) := by
   have _ := hf.f1
-  exact ⟨hf.f3, not_standing_of_former w hf.f2⟩
+  exact ⟨hf.f3, fun h => not_standing_of_former w hf.f2 h⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

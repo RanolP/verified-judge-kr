@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 경합하는 양수인·압류채권자가 앞선다
 [s71] 원문: "소외 1보다 우선적 지위에 있음을 주장하지 못하는 것이어서"
 
-이 판결이 스스로 세운 법리로 증명함: order_at_time
+**미증명** (no_facts): 이 주식에 대하여 양도 당시 주권이 발행되지 않았다고 인정한 구절이 없다. "주권발행 전"은 제목과 법리 문장(s47~s53)에만 나온다. 주권이 발행되지 않았다면 경합하는 양수인이 앞선다는 조건부 명제만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -40,13 +40,14 @@ structure Findings (w : World) : Prop where
   /-- [s57] 원문: "외 3명으로부터 양수한 주식" -/
   f6 : w.rivalIsTransferee = some true
 
-theorem holding (w : World) (hf : Findings w) : Loses w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.certIssued = some false → Loses w := by
   have _ := hf.f1
   have _ := hf.f2
   have _ := hf.f6
-  exact Or.inr ⟨hf.f4, Or.inr (Or.inr ⟨hf.f3, hf.f5⟩)⟩
+  exact fun h => ⟨h, Or.inr ⟨hf.f4, Or.inr (Or.inr ⟨hf.f3, hf.f5⟩)⟩⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

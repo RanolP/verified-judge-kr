@@ -313,7 +313,7 @@
     {
      "name": "f3",
      "src": "s31",
-     "quote": "원고가 2019. 12. 31. 기준 피고 주식 100,000주를 보유했다고 회신한 사실",
+     "quote": "원고는 명의개서를 마친 주주로서",
      "prop": "w.onRegister = some true"
     }
    ],
@@ -326,7 +326,7 @@
    "status": "proved",
    "goal": "Standing w",
    "proof": "exact ⟨Or.inl (Or.inl hf.f1), Or.inr (Or.inl ⟨hf.f2, Or.inl hf.f3⟩)⟩",
-   "note": "명의개서가 되었다는 사실은 다투지 않았고(s32), 다툰 것은 매매예약의 약정이 주주권 행사를 막는지다. 명의개서대리인의 회신을 주주명부의 기재로 옮겼다.",
+   "note": "명의개서가 되었다는 사실은 다투지 않았고(s32), 다툰 것은 매매예약의 약정이 주주권 행사를 막는지다.",
    "same_case_doctrine": []
   },
   {

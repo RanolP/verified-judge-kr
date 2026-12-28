@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.act = some .shares
   /-- [s31] 원문: "원고는 명의개서를 마친" -/
   f2 : w.plaintiff = some .transferee
-  /-- [s31] 원문: "원고가 2019. 12. 31. 기준 피고 주식 100,000주를 보유했다고 회신한 사실" -/
+  /-- [s31] 원문: "원고는 명의개서를 마친 주주로서" -/
   f3 : w.onRegister = some true
 
 theorem holding (w : World) (hf : Findings w) : Standing w := by

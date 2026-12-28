@@ -402,7 +402,7 @@
    "set": "holdout",
    "old_expect": null,
    "old_note": "주권발행 전 주식의 매수인(명의개서 없음)이 회사에 대한 관계에서 주주인지",
-   "court_conclusion": "holds",
+   "court_conclusion": "effective",
    "conclusion": {
     "src": "s72",
     "quote": "원고는 2014. 6. 2.부터 이 사건 주식의 주주였다고 할 것이다"
@@ -425,23 +425,15 @@
      "src": "s15",
      "quote": "2014. 6. 2. 별지 목록 기재 주식",
      "prop": "w.transferOn = some 20140602"
-    },
-    {
-     "name": "f4",
-     "src": "s15",
-     "quote": "매매대금을 3억 원으로 정한 ‘주식매매계약서’가 작성되었고",
-     "prop": "w.transferMade = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "transfer_by_intent"
-   ],
+   "doctrines_used": [],
    "status": "proved",
-   "model": "baseOn := some 20090701\ncertIssued := some false\ntransferOn := some 20140602\ntransferMade := some true",
-   "goal": "HoldsShares w",
-   "proof": "exact ⟨hf.f4, Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f3, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f1, hf.f3, by decide⟩)⟩⟩",
-   "note": "주권 미발행은 2012. 10. 12.부터 2021. 1. 19.까지의 상태로 인정되어 양도일을 포함한다. 주식매매계약서의 작성은 다툼 없는 사실이고, 피고가 다툰 것은 그 계약의 목적(대여금의 담보)이다. 법원은 담보 목적이라도 양도담보로서 주식이 이전되므로 결론이 같다고 했다(s63, s66, s72). 매매인지 담보인지는 전제로 받지 않았다. 원고의 명의개서가 없었다는 점(s17)은 주주 지위를 바꾸지 않는다고 했다(s70~s71). 이 판결의 상고심은 저장소에서 찾지 못했다(2021다238711은 당사자와 사실이 다른 사건이다).",
+   "model": "baseOn := some 20090701\ncertIssued := some false\ntransferOn := some 20140602",
+   "goal": "TransferOk w",
+   "proof": "exact Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f3, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f1, hf.f3, by decide⟩)⟩",
+   "note": "주권 미발행은 2012. 10. 12.부터 2021. 1. 19.까지의 상태로 인정되어 양도일을 포함한다. 주식매매계약서의 작성은 다툼 없는 사실이고, 피고가 다툰 것은 그 계약의 목적(대여금의 담보)이다. 법원은 담보 목적이라도 양도담보로서 주식이 이전되므로 결론이 같다고 했다(s63, s66, s72). 매매인지 담보인지는 전제로 받지 않았다. 원고의 명의개서가 없었다는 점(s17)은 주주 지위를 바꾸지 않는다고 했다(s70~s71). 이 판결의 상고심은 저장소에서 찾지 못했다(2021다238711은 당사자와 사실이 다른 사건이다). 피고가 계약이 담보 목적이라 원고는 주주가 아니라고 다투었으므로, 양도의 합의와 주주 지위는 전제로도 목표로도 두지 않고 제335조의 제한에 걸리지 않는다는 점만 목표로 삼았다.",
    "same_case_doctrine": []
   }
  ]

@@ -620,13 +620,17 @@
     "order_at_time"
    ],
    "model": "transferOn := some 20071128\ntransferMade := some true\nrivalPerfected := some false\nperfected := some false\nrivalRegisteredFirst := some true\nrivalIsTransferee := some true",
-   "status": "proved",
+   "status": "unproved",
    "note": "우열을 따지는 때는 임시주주총회일(2007. 12. 24.)이다. 2008. 9. 24.의 확정일자 있는 통지는 그 뒤여서 perfectedOn에 적지 않았다. 제1양수인의 명의개서는 2002. 10.경(s57)이고 제2양수인의 양수는 2007. 11. 28.이다.",
    "same_case_doctrine": [
     "order_at_time"
    ],
-   "goal": "Loses w",
-   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f6\nexact Or.inr ⟨hf.f4, Or.inr (Or.inr ⟨hf.f3, hf.f5⟩)⟩"
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이 주식에 대하여 양도 당시 주권이 발행되지 않았다고 인정한 구절이 없다. \"주권발행 전\"은 제목과 법리 문장(s47~s53)에만 나온다. 주권이 발행되지 않았다면 경합하는 양수인이 앞선다는 조건부 명제만 부분 증명했다.",
+   "partial": {
+    "goal": "w.certIssued = some false → Loses w",
+    "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f6\nexact fun h => ⟨h, Or.inr ⟨hf.f4, Or.inr (Or.inr ⟨hf.f3, hf.f5⟩)⟩⟩"
+   }
   },
   {
    "id": "2009다88631-2",

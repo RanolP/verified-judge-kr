@@ -65,15 +65,17 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: dated_certificate
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "삼정하우징은 2010. 11. 30. 확정일자 있는 증서로 위 주식양도담보를 승낙하였다" -/
   f1 : w.perfectedOn = some 20101130
   /-- [s22] 원문: "피고를 채권자로 한 이 사건 주식 압류통지가 2012. 11. 26. 삼정하우징에 송달되었다" -/
   f2 : w.rivalOn = some 20121126
+  /-- [s24] 원문: "이 사건 주식의 주권은 발행된 적이 없고" -/
+  f3 : w.certIssued = some false
 
 theorem holding (w : World) (hf : Findings w) : Prior w := by
-  exact ⟨_, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩
+  exact ⟨hf.f3, _, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -81,10 +83,11 @@ theorem holding (w : World) (hf : Findings w) : Prior w := by
 def model : World :=
   { World.base with
     perfectedOn := some 20101130
-    rivalOn := some 20121126 }
+    rivalOn := some 20121126
+    certIssued := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

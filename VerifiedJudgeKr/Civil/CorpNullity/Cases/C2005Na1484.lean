@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : SplitLiable w := by
   have _ := hf.f4
   have _ := hf.f5
-  exact liable_of_not_limited w _ hf.f1 (Or.inr (Or.inr (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩))) (not_limited_of_nothing w hf.f6 hf.f3 (by decide))
+  exact liable_of_not_limited w _ hf.f1 (Or.inr (Or.inr (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩))) (not_limited_of_nothing w hf.f4 hf.f6 hf.f3 (by decide))
 
 #assert_no_extra_axioms holding
 
@@ -88,7 +88,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ Limited w := by
-  exact not_limited_of_nothing w hf.f5 hf.f2 (by decide)
+  exact not_limited_of_nothing w hf.f3 hf.f5 hf.f2 (by decide)
 
 #assert_no_extra_axioms partial_holding
 

@@ -770,7 +770,7 @@
    "note": "책임이 문제 된 회사는 분할로 설립된 소외 3 회사다(피고 책임의 앞 단계). f3의 날짜 뒤에는 s43 \"설립등기를 마쳤다\"가 이어진다. 공사대금채무가 분할 전에 생긴 것(계약 2001. 7. 25., 공사 완료 2002. 5. 16.)은 다투어지지 않았고 다툼은 승계 여부에 있었다. 법원은 채권자보호절차를 취했는지를 묻지 않고(s116) 연대책임을 인정했다. 상고심 판결은 저장소에서 확인하지 못했다. 계약일(2001. 7. 25.)은 s24, 계약 체결은 s26, 분할등기일(2003. 5. 1.)은 s42·s43에 나뉘어 있다.",
    "same_case_doctrine": [],
    "goal": "SplitLiable w",
-   "proof": "have _ := hf.f4\nhave _ := hf.f5\nexact liable_of_not_limited w _ hf.f1 (Or.inr (Or.inr (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩))) (not_limited_of_nothing w hf.f6 hf.f3 (by decide))"
+   "proof": "have _ := hf.f4\nhave _ := hf.f5\nexact liable_of_not_limited w _ hf.f1 (Or.inr (Or.inr (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩))) (not_limited_of_nothing w hf.f4 hf.f6 hf.f3 (by decide))"
   },
   {
    "id": "2005나1484-2",
@@ -826,7 +826,7 @@
    "same_case_doctrine": [],
    "partial": {
     "goal": "¬ Limited w",
-    "proof": "exact not_limited_of_nothing w hf.f5 hf.f2 (by decide)"
+    "proof": "exact not_limited_of_nothing w hf.f3 hf.f5 hf.f2 (by decide)"
    }
   }
  ]

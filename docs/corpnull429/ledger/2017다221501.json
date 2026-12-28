@@ -286,16 +286,22 @@
      "src": "s22",
      "quote": "피고를 채권자로 한 이 사건 주식 압류통지가 2012. 11. 26. 삼정하우징에 송달되었다",
      "prop": "w.rivalOn = some 20121126"
+    },
+    {
+     "name": "f3",
+     "src": "s24",
+     "quote": "이 사건 주식의 주권은 발행된 적이 없고",
+     "prop": "w.certIssued = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "dated_certificate"
    ],
-   "model": "perfectedOn := some 20101130\nrivalOn := some 20121126",
+   "model": "perfectedOn := some 20101130\nrivalOn := some 20121126\ncertIssued := some false",
    "status": "proved",
    "goal": "Prior w",
-   "proof": "exact ⟨_, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩",
+   "proof": "exact ⟨hf.f3, _, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩",
    "note": "경합하는 사람은 압류채권자인 피고다. 다른 채권자의 가압류결정이 송달된 2012. 11. 12.로 보아도 승낙이 앞선다.",
    "same_case_doctrine": [
     "dated_certificate"
