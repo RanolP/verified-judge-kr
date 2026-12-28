@@ -478,7 +478,8 @@
     }
    ],
    "doctrines_used": [
-    "straddle"
+    "straddle",
+    "habitual"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
@@ -490,6 +491,7 @@
    "note": "다툰 점(직권): 법 시행 전후에 걸친 상습사기 포괄일죄에 특정경제범죄법을 적용할 수 있는가(형법 부칙 제4조 제1항의 적용 여부). 상습성과 유죄는 이 점과 따로 인정되었다(s9, s17-s18). 결론은 적용을 거부한 원심을 파기한 취지를 aggravated로 읽었다. 부분 증명은 시행 후 금액이 1억 원 이상 10억 원 미만이면 제3호가 적용된다는 조건부 명제까지다. s33-s79는 반대의견이어서 other로 분류했다.",
    "model": "law := .property\nbase := some .habitual\nmulti := some true\nendedNotBefore := some 19840101\nlowerOn := some 19860410\nbaseCrime := True",
    "same_case_doctrine": [
+    "habitual",
     "straddle"
    ]
   }

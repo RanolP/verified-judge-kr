@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 수뢰액을 적은 구절이 없고('판시 명목으로 계속하여 금원을 교부받아'뿐) 적용한 호도 말하지 않았다. 죄수가 다툰 점이어서 s11의 '단일한 범의 아래 … 동종행위를 반복한 것이 분명'도 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "특정범죄가중처벌등에관한법률에 의율하여" -/
   f1 : w.law = .bribe
@@ -39,12 +39,14 @@ structure Findings (w : World) : Prop where
   f5 : w.endedOn = some 19881228
   /-- [s5] 원문: "서울고등법원 1990.5.17. 선고" -/
   f6 : w.lowerOn = some 19900517
+  /-- [s11] 원문: "동일한 납품업자로부터" -/
+  f7 : w.giversDiffer = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ DatesOk w ∧ (w.singleIntent → w.sameMethod → OneCrime w) := by
-  refine ⟨by simp [Covered, hf.f1, hf.f2], Or.inr (Or.inr ⟨19870715, Or.inl hf.f4, by simp only [hf.f1]; decide⟩), ?_⟩
+  refine ⟨by simp [Covered, hf.f1, hf.f2], Or.inr (Or.inr ⟨19870715, Or.inl hf.f4, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), ?_⟩
   intro hs hm
-  exact Or.inr ⟨hf.f3, Or.inr ⟨hs, hm, Or.inl hf.f1⟩⟩
+  exact Or.inr ⟨hf.f3, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, by rw [hf.f7]; decide⟩⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -56,10 +58,11 @@ def model : World :=
     multi := some true
     startedOn := some 19870715
     endedOn := some 19881228
-    lowerOn := some 19900517 }
+    lowerOn := some 19900517
+    giversDiffer := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

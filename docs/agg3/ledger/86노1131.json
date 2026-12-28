@@ -280,10 +280,6 @@
    "note": "직권으로 판단한 점: 피해자 9명에 대한 단순사기를 합산할 수 있는지(죄수). 이 쟁점은 이득액이 1억 원을 넘는 피해자 1명(별지 순번 1)에 대한 죄다. 사실오인 주장은 따로 판단하지 않았지만 s30이 원심 범죄사실을 그대로 인정했다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "그 피해자에 대한 이득액은 '1억원을 초과'한다는 하한만 있고 액수가 없다. 별지는 판결문에 없고 범행일도 적혀 있지 않다.",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "same_case_doctrine": []
   },
   {

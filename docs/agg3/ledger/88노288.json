@@ -425,10 +425,6 @@
    "unproved_reason": "범죄사실을 원심판결에서 그대로 인용해 환급세액의 합계, 환급일, 과세기간을 말하는 법원의 구절이 없다. 총액 35,681,000원은 항소이유를 소개한 s16에만 있고, s46은 한 항목의 오기를 고친 것뿐이다.",
    "note": "판시 제2의 가(부가가치세 부정환급). 다툰 점: 위장 부담했던 세액을 돌려받은 것이 부정환급인지, 정당하게 환급받을 수 있었던 세액을 빼는지, 6월마다 1죄인 부가가치세에 연간 포탈세액 규정을 적용할 수 있는지. 본죄의 유죄는 s31-s34에서 따로 인정했다.",
    "model": "law := .tax\nbase := some .taxEvasion\nbaseCrime := True",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "same_case_doctrine": []
   },
   {
@@ -474,10 +470,6 @@
    "unproved_reason": "범죄사실을 원심판결에서 그대로 인용해 대출금의 액수와 대출일을 말하는 법원의 구절이 없다. 530,000,000원은 항소이유를 소개한 s12에만 있다.",
    "note": "판시 제1의 가(시설자금 대출 사기). 조세 쟁점과 별개의 죄라 쟁점을 더했다. 다툰 점: 기망과 대출금 전액이 편취액인지. 본죄의 유죄는 s26에서 따로 인정했다. 법원은 분할 지급된 대출금 전부에 대하여 하나의 과정으로 사기죄가 성립한다고 보았다.",
    "model": "law := .property\nbase := some .fraud\nbaseCrime := True",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "same_case_doctrine": []
   }
  ]

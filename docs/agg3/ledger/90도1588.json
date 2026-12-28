@@ -133,6 +133,12 @@
      "src": "s5",
      "quote": "서울고등법원 1990.5.17. 선고",
      "prop": "w.lowerOn = some 19900517"
+    },
+    {
+     "name": "f7",
+     "src": "s11",
+     "quote": "동일한 납품업자로부터",
+     "prop": "w.giversDiffer = some false"
     }
    ],
    "assessments": [],
@@ -144,10 +150,10 @@
    "unproved_reason": "수뢰액을 적은 구절이 없고('판시 명목으로 계속하여 금원을 교부받아'뿐) 적용한 호도 말하지 않았다. 죄수가 다툰 점이어서 s11의 '단일한 범의 아래 … 동종행위를 반복한 것이 분명'도 전제로 받으면 순환이다.",
    "partial": {
     "goal": "Covered w ∧ DatesOk w ∧ (w.singleIntent → w.sameMethod → OneCrime w)",
-    "proof": "refine ⟨by simp [Covered, hf.f1, hf.f2], Or.inr (Or.inr ⟨19870715, Or.inl hf.f4, by simp only [hf.f1]; decide⟩), ?_⟩\nintro hs hm\nexact Or.inr ⟨hf.f3, Or.inr ⟨hs, hm, Or.inl hf.f1⟩⟩"
+    "proof": "refine ⟨by simp [Covered, hf.f1, hf.f2], Or.inr (Or.inr ⟨19870715, Or.inl hf.f4, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), ?_⟩\nintro hs hm\nexact Or.inr ⟨hf.f3, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, by rw [hf.f7]; decide⟩⟩⟩"
    },
    "note": "다툰 점: 공모·범행의 인정(채증법칙)과 뇌물죄의 죄수(17회의 수수가 포괄일죄인지).",
-   "model": "law := .bribe\nbase := some .bribery\nmulti := some true\nstartedOn := some 19870715\nendedOn := some 19881228\nlowerOn := some 19900517",
+   "model": "law := .bribe\nbase := some .bribery\nmulti := some true\nstartedOn := some 19870715\nendedOn := some 19881228\nlowerOn := some 19900517\ngiversDiffer := some false",
    "same_case_doctrine": [
     "continuous"
    ]
