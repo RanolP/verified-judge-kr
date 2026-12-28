@@ -198,20 +198,20 @@
      "src": "s28",
      "quote": "이 사건 처분서에 행정처분의 기준이 되는 근거 법령이 분명하게 제시되어 있는 점",
      "prop": "w.docLaw = true"
-    },
-    {
-     "name": "f2",
-     "src": "s28",
-     "quote": "그 처분사유로 ‘원고가 2010. 12. 1.부터 2011. 8. 30.까지 의료기기 판매촉진을 목적으로 28개 의료기관 등에 침대, 컴퓨터 등 병원사용비품의 경제적 이익 등을 제공함’이라고 기재되어 있는 점",
-     "prop": "w.docFacts = true"
     }
    ],
-   "goal": "¬ ReasonUnlawful w",
-   "status": "proved",
-   "proof": "exact not_reason_of_doc w hf.f1 hf.f2",
-   "note": "원심은 충분히 알 수 있었다는 법리로 판단했으나, 그 평가를 받지 않고 처분서에 적힌 내용만으로 증명했다.",
-   "model": "docLaw := true\ndocFacts := true",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "docLaw := true",
+   "same_case_doctrine": [],
+   "doctrines_used": [
+    "reason_knowable"
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 원심(s28)은 처분서의 기재에 수사·현장점검, 사전통지와 청문을 더해 원고가 근거와 이유를 충분히 알 수 있었다고 보았고 이 법원이 수긍했다(s30). 그 평가(knowable)가 바로 이 쟁점의 결론이라 전제로 받지 않는다. 처분사유가 어떻게 \"기재되어 있는 점\"은 처분서의 문구를 옮긴 말일 뿐 원인 사실이 특정되었다는 판단이 아니고, 이유 제시가 충분한지가 다툼이므로 docFacts = true로 받지 않았다. 근거 법령을 적은 처분서라는 사실만으로, 충분히 알 수 있었다면 위법이 아니라는 데까지만 증명했다.",
+   "partial": {
+    "goal": "w.knowable → ReasonOk w",
+    "proof": "intro h\nexact Or.inr ⟨Or.inl hf.f1, h⟩"
+   }
   }
  ]
 }
