@@ -19,14 +19,12 @@ namespace I1
 /-!
 ## 쟁점 78다695-1 — 보정용
 
-법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
+법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s10] 원문: "이 사건의 공유토지들에 대한 피고의 배타적인 사용수익을 합법화시킬 수는 없는 이치라고 보아야 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "공유자인 원고들과 피고와의 사이에" -/
-  f1 : w.claimantCoOwner = some true
   /-- [s10] 원문: "이 사건 공유자의 한사람인 피고" -/
   f2 : w.party = some .coOwner
   /-- [s7] 원문: "피고도 이 사건 토지들에 대한 5분의 1의 지분권자로서" -/
@@ -44,14 +42,13 @@ theorem holding (w : World) (hf : Findings w) : UnbackedExclusive w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claimantCoOwner := some true
     party := some .coOwner
     backingShare := some (.frac 1 5)
     exclusive := some true
     decidedForParty := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -130,7 +130,7 @@
    "model": "isLand := some true\ndividedByAgreement := some true\ndividedUse := some true\nshareRegOnly := some true",
    "goal": "SpecificOwnership w",
    "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
-   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 다툰 점인 상호명의신탁관계의 성립은 전제로 받지 않고 개별 사실에서 끌어냈다. 법리의 출처가 이 판결 자신이다."
+   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 다툰 점인 상호명의신탁관계의 성립은 전제로 받지 않고 개별 사실에서 끌어냈다. 법리의 출처가 이 판결 자신이다. 약한 목표. 구분소유적 공유의 성립까지만 말하고 분할청구가 배척된다는 결론은 말하지 않는다."
   },
   {
    "id": "91다44216-2",

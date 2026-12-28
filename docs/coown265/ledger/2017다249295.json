@@ -137,7 +137,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "변론종결 뒤 확정된 상속재산분할심판으로 망인의 지분을 단독 취득했다는 사정을 들어, 종전 공유관계를 기준으로 한 공유물분할 재판을 다툴 수 있는가",
-   "court_conclusion": "allowed",
+   "court_conclusion": "denied",
    "conclusion": {
     "src": "s16",
     "quote": "비록 상속재산분할의 효력이 상속이 개시된 때로 소급한다 하더라도, 이는 변론종결 후에 발생한 사유에 해당한다"
@@ -160,7 +160,8 @@
    "model": "claimantCoOwner := some true\nparty := some .coOwner",
    "unproved_kind": "rule_gap",
    "unproved_reason": "변론종결 뒤의 지분 변동(상속재산분할심판의 소급효)이 공유물분할 재판에 미치는 영향은 규칙에 없다. 결론은 기판력과 변론종결 후 승계인 법리(s9, s16, s17)로 정해졌다. '합의가 이루어지지 않았다'(s11)는 원고가 소를 낸 이유로 적힌 것이어서 agreementReached = some false로 옮기지 않는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "변론종결 뒤의 상속재산분할심판을 들어 다투는 피고 쪽 주장을 물리쳤다는 뜻의 denied다."
   }
  ]
 }

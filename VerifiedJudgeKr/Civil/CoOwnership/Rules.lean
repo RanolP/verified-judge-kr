@@ -156,7 +156,8 @@ structure World where
   -- 행위의 효력
   /-- 문제 된 행위. -/
   act : Option Act
-  /-- 그 행위에 찬성한 공유자들의 지분 합. -/
+  /-- 그 행위에 찬성한 공유자들 **전원**의 지분 합. 전원이 동의했으면 1이므로, 과반수에 못 미치는 값과
+  `allConsent = some true`를 함께 적으면 서로 모순인 입력이다. -/
   approving : Option Holding
   /-- 공유자 전원이 그 행위에 동의했다. `some false`는 동의하지 않은 공유자가 있다는 것이다. -/
   allConsent : Option Bool
@@ -314,13 +315,13 @@ def UnbackedExclusive (w : World) : Prop :=
 필요하므로(2005다1827) 특약이 있을 수 있는 채로는 강한 결론을 내지 않는다. 그때는 `MajorityDemand`까지만 말한다. -/
 def ByMajorityOwner (w : World) : Prop :=
   (w.party = some .coOwner ∨ w.party = some .licensee) ∧ ClaimantMajority w ∧ BackedByMinority w ∧
-  w.decidedForParty = some false
+  w.decidedForParty = some false ∧ w.exclusive = some true
 
 /-- 과반수 지분권자가 과반수에 못 미치는 공유자 쪽 점유자에게 관리행위로 인도를 구한다(약한 목표).
 상대방의 사용을 정한 종전 협의·특약이 없다는 것까지는 말하지 않는다. -/
 def MajorityDemand (w : World) : Prop :=
   w.claimantCoOwner = some true ∧ (w.party = some .coOwner ∨ w.party = some .licensee) ∧
-  ClaimantMajority w ∧ BackedByMinority w
+  ClaimantMajority w ∧ BackedByMinority w ∧ w.exclusive = some true
 
 /-- 2020. 5. 21. **전**의 해석에서 공유자의 인도청구.
 * 상대가 아무 권원 없는 제3자면 보존행위로 각자 전부의 인도를 구한다(제265조 단서).
@@ -350,8 +351,9 @@ def DeliveryAt (d : Date) (w : World) : Prop :=
 (제264조와 2000다33638의 방론에서 끌어낸 해석). -/
 def Exclusion (w : World) : Prop :=
   w.claimantCoOwner = some true ∧
-  ((w.party = some .stranger ∧ ¬ w.partyTitle) ∨ UnbackedExclusive w ∨ ByMajorityOwner w ∨
-   ((w.party = some .coOwner ∨ w.party = some .licensee) ∧ w.useExceedsManagement ∧ w.allConsent = some false))
+  ((w.party = some .stranger ∧ w.exclusive = some true ∧ ¬ w.partyTitle) ∨ UnbackedExclusive w ∨ ByMajorityOwner w ∨
+   ((w.party = some .coOwner ∨ w.party = some .licensee) ∧ w.exclusive = some true ∧
+     w.useExceedsManagement ∧ w.allConsent = some false))
 
 /-! ## 사용·수익과 부당이득: 제263조 -/
 
@@ -632,7 +634,7 @@ theorem not_exclusion_of_backed (w : World)
   · exact hs o.1
   · exact hb o.2.2.1
   · exact hb o.2.2.1
-  · exact hu o.2.1
+  · exact hu o.2.2.1
 
 /-- 새 해석: 소수지분권자는 공유자 쪽 점유자에게 인도를 구하지 못한다. -/
 theorem not_deliveryNew_of_minority (w : World) (hp : w.party = some .coOwner ∨ w.party = some .licensee)
@@ -739,10 +741,19 @@ example : ¬ DeliveryAt 20200521 { World.base with
 /-- 51/100 지분권자는 49/100 지분권자에게 선고일과 관계없이 인도를 구한다. -/
 example (d : Date) : DeliveryAt d { World.base with
     claimantCoOwner := some true, claimantShare := some (.frac 51 100)
-    party := some .coOwner, backingShare := some (.frac 49 100), decidedForParty := some false } := by
+    party := some .coOwner, backingShare := some (.frac 49 100), decidedForParty := some false, exclusive := some true } := by
   unfold DeliveryAt; split <;>
   simp [DeliveryOld, DeliveryNew, ByMajorityOwner, ClaimantMajority, BackedByMinority, World.base,
     Holding.Majority, Holding.Minority, Share.Majority, Share.Minority]
+
+/-- 상대방이 점유하지 않으면 과반수 지분권자라도 인도나 방해배제를 구할 것이 없다. -/
+example : ¬ DeliveryAt 20200521 { World.base with
+    claimantCoOwner := some true, claimantShare := some (.frac 51 100), party := some .coOwner
+    backingShare := some (.frac 49 100), decidedForParty := some false, exclusive := some false } := by
+  simp [DeliveryAt, DeliveryNew, ByMajorityOwner, World.base]
+example : ¬ Exclusion { World.base with
+    claimantCoOwner := some true, party := some .stranger, exclusive := some false } := by
+  simp [Exclusion, UnbackedExclusive, ByMajorityOwner, World.base]
 
 /-- 아무 사실도 없는 세계에서는 결론이 어느 쪽으로도 나오지 않는다. -/
 example : ¬ ActEffective .base ∧ ¬ ActIneffective .base := by

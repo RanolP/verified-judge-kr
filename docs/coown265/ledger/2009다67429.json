@@ -120,7 +120,9 @@
    "status": "proved",
    "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩",
    "model": "solo := some .cancelVoidReg\nregHitsClaimant := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "harmed_owner_only"
+   ]
   }
  ]
 }

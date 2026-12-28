@@ -93,26 +93,24 @@
      "src": "s9",
      "quote": "원고의 갱신거절의 의사표시가",
      "prop": "w.act = some .endLease"
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "원고는 이 사건 건물의 1/2 지분권자에 불과하고 위 갱신거절에 관하여 나머지 1/2 지분권자인 소외인이 동의하였음을 인정할 증거가 없으므로",
-     "prop": "w.approving = some (.frac 1 2)"
     }
    ],
    "assessments": [],
-   "goal": "ActIneffective w",
    "doctrines_used": [
     "lease_is_management"
    ],
-   "status": "proved",
-   "proof": "exact Or.inr ⟨Or.inr (Or.inl hf.f1), ⟨_, hf.f2, by simp [Holding.Minority, Share.Minority]⟩⟩",
-   "model": "act := some .endLease\napproving := some (.frac 1 2)",
-   "note": "f2: 법원은 나머지 1/2의 동의를 인정할 증거가 없다고 했다. 동의하지 않았다고 적극 인정한 것이 아니라, 찬성이 인정된 지분이 1/2뿐이라는 뜻으로 옮겼다.",
+   "status": "unproved",
+   "model": "act := some .endLease",
+   "note": "증명책임에 따른 불인정을 부정 사실로 받지 않는다는 기준(rules_notes.md)에 따랐다.",
    "same_case_doctrine": [
     "lease_is_management"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "나머지 1/2 지분권자가 \"동의하였음을 인정할 증거가 없으므로\"(s9)라는 것은 증명이 되지 않았다는 말이고, 찬성 지분이 1/2에 그친다고 적극적으로 인정한 구절이 아니다. 과반수의 동의가 있었는지가 다툰 점이기도 하다. 찬성 지분이 1/2이면 효력이 없다는 것만 부분 증명한다.",
+   "partial": {
+    "goal": "w.approving = some (.frac 1 2) → ActIneffective w",
+    "proof": "exact fun h => Or.inr ⟨Or.inr (Or.inl hf.f1), ⟨_, h, by simp [Holding.Minority, Share.Minority]⟩⟩"
+   }
   }
  ]
 }

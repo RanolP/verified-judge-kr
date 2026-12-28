@@ -204,8 +204,8 @@
    "old_note": "건물을 혼자 점유한 공유자가 다른 공유자에게 지분만큼 차임 상당 부당이득 등을 지급해야 하는지",
    "court_conclusion": "allowed",
    "conclusion": {
-    "src": "s15",
-    "quote": "원고에게 지급할 의무가 있다고 판단하였다"
+    "src": "s30",
+    "quote": "원심판결은 위에서 본 법리에 따른 것으로 정당하고"
    },
    "findings": [
     {
@@ -225,30 +225,17 @@
      "src": "s12",
      "quote": "망인의 사망 이후부터 위 건물 전부를 단독으로 점유하였다",
      "prop": "w.exclusive = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s15",
-     "quote": "건물을 무단으로 점유하였다고 인정한 다음",
-     "prop": "w.claimantConsented = some false"
-    },
-    {
-     "name": "f5",
-     "src": "s12",
-     "quote": "위 건물 전부를 단독으로 점유하였다",
-     "prop": "w.claimantUsesNone = some true",
-     "note": "건물 전부를 단독으로 점유했으므로 원고는 쓰지 못했다"
     }
    ],
    "assessments": [],
-   "goal": "UnjustGain w",
+   "goal": "GainElements w",
    "doctrines_used": [
     "coowner_gain"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f3, hf.f4, Or.inl ⟨hf.f2, hf.f5⟩⟩",
-   "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true\nclaimantConsented := some false\nclaimantUsesNone := some true",
-   "note": "원고가 건물 전부의 소유권을 취득한 2017. 7. 18. 전의 기간에 관한 것이다. f4: \"무단으로 점유\"를 원고의 동의가 없었다는 인정으로 옮겼다(원고의 주장은 s14에 \"원고의 동의 없이 … 무단으로\"로 적혀 있다). 확신이 낮다. 원심의 판단이고 대법원은 s32·s33에서 사실인정을 다투는 상고이유를 배척했다.",
+   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩",
+   "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true",
+   "note": "약한 목표. 원심의 \"무단으로 점유하였다\"(s15)는 평가이고 원고가 동의하지 않았다는 것은 원고 주장(s14)에만 있어, 동의가 없었다는 전제를 받지 않았다. UnjustGain은 증명하지 않는다.",
    "same_case_doctrine": []
   },
   {

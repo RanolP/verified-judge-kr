@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s18] 원문: "공유물의 보존행위로서 이 사건 여관을 배타적으로 점유하고 있는 위 원고에 대하여 그 명도를 청구할 수 있는 것이고"
 
-이 판결이 스스로 세운 법리로 증명함: old_minority_delivery
+**미증명** (no_facts): 원고 2가 단독으로 쓰기로 합의했다는 주장이 배척되었을 뿐(s12) 협의가 없었다고 인정한 구절은 없다. 협의가 없었으면 전원합의체 변경 전 해석으로 인도를 구할 수 있다는 것만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "이 사건 건물에 대한 1/4의 지분에 관하여 권리를 주장할 수 있는 피고" -/
   f1 : w.claimantCoOwner = some true
@@ -33,18 +33,18 @@ structure Findings (w : World) : Prop where
   f2 : w.claimantShare = some (.frac 1 4)
   /-- [s15] 원문: "피고와 원고들 3인의 각 지분의 비율을 확인하고 그들 공유자 사이에서는" -/
   f3 : w.party = some .coOwner
-  /-- [s15] 원문: ""을"이 1/4" -/
+  /-- [s15] 원문: "자신의 지분 1/2 중 1/2지분(전체의 1/4지분)을 원고 2에게 이전하여" -/
   f4 : w.backingShare = some (.frac 1 4)
   /-- [s18] 원문: "이 사건 여관을 배타적으로 점유하고 있는 위 원고" -/
   f5 : w.exclusive = some true
-  /-- [s12] 원문: "원고 2가 이 사건 여관을 단독으로 사용·수익하게 하기로 합의가 되었다는 위 원고의 주장이 배척된 점)에 관한 원심의 인정판단을 원심판결이 설시한 증거관계에 비추어 정당한 것으로 수긍이 되고" -/
-  f6 : w.decidedForParty = some false
 
-theorem holding (w : World) (hf : Findings w) : DeliveryAt 20200520 w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.decidedForParty = some false → DeliveryAt 20200520 w := by
+  intro h
   show DeliveryOld w
-  exact ⟨hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f3, hf.f5, ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩, hf.f6⟩)⟩
+  exact ⟨hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f3, hf.f5, ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩, h⟩)⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -53,11 +53,10 @@ def model : World :=
     claimantShare := some (.frac 1 4)
     party := some .coOwner
     backingShare := some (.frac 1 4)
-    exclusive := some true
-    decidedForParty := some false }
+    exclusive := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

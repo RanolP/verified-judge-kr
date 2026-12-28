@@ -182,12 +182,16 @@
    "doctrines_used": [
     "coowner_gain"
    ],
-   "goal": "GainElements w",
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f4, Or.inl hf.f2⟩",
+   "status": "unproved",
    "model": "claimantCoOwner := some true\nparty := some .coOwner\nbackingShare := some (.frac 66115 1266000)\nexclusive := some true",
    "note": "약한 목표. 원고들이 무상 사용에 동의하지 않았다는 인정이 없어 UnjustGain은 증명하지 않았다. 다툰 점은 피고의 지분비율 범위 안의 부분도 부당이득인지이고 배타적 사용 자체가 아니다. 반환 범위와 상계항변은 환송 후 심리할 사항이다(s22).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툰 점은 피고가 자기 지분비율에 상당하는 면적 범위 안에서 쓴 부분도 부당이득인지다(s17, s19). 그 법리(s16)를 말하는 목표가 없고, 공통 요건인 GainElements는 그 범위를 말하지 않는다.",
+   "partial": {
+    "goal": "w.exclusive = some true ∧ w.party = some .coOwner",
+    "proof": "exact ⟨hf.f4, hf.f2⟩"
+   }
   }
  ]
 }

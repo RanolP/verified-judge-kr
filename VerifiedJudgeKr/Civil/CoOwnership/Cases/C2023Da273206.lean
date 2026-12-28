@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.claimantCoOwner = some true
   /-- [s10] 원문: "262/280 지분에 관하여 소유권이전등기를 마친 원고" -/
   f2 : w.claimantShare = some (.frac 262 280)
-  /-- [s10] 원문: "나머지 지분에 관한 피고 명의 소유권보존등기의 원인무효를 이유로" -/
+  /-- [s10] 원문: "나머지 지분에 관한 피고 명의 소유권보존등기" -/
   f3 : w.regHitsClaimant = some false
   /-- [s10] 원문: "피고에 대하여 공유물의 보존행위로서 나머지 지분의 소유자인 소외인에게 진정명의회복을 원인으로 한 소유권이전등기절차의 이행을 구하는 주위적 청구" -/
   f4 : w.solo = some .cancelVoidReg

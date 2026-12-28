@@ -30,7 +30,8 @@
    "MethodLawful w",
    "SoleOwnership w",
    "MortgageRemains w",
-   "SpecificOwnership w"
+   "SpecificOwnership w",
+   "UnbackedExclusive w"
   ],
   "denied": [
    "¬ DeliveryAt 20200520 w",
@@ -38,7 +39,6 @@
    "¬ DeliveryAt 20200521 w ∧ Exclusion w",
    "¬ Exclusion w",
    "EntitledByManagement w",
-   "UnbackedExclusive w",
    "LawfulLicensee w",
    "¬ UnjustGain w",
    "ActIneffective w",
@@ -69,7 +69,8 @@
   "UnbackedExclusive w",
   "SoloOwnShareOnly w",
   "BuyOutRefused w",
-  "PartitionBarred w"
+  "PartitionBarred w",
+  "SpecificOwnership w"
  ],
  "conclusion_ko": {
   "allowed": "공유자(청구인)가 구하는 권리·행위의 효력이 인정된다",
@@ -320,7 +321,8 @@
   "harmed_owner_only": {
    "text": "원인무효 등기로 자신의 지분이 침해된 공유자에 한하여 보존행위로 말소를 구할 수 있다",
    "sources": [
-    "2023다273206"
+    "2023다273206",
+    "2009다67429"
    ]
   },
   "preservation_conflict": {

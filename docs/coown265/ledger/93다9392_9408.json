@@ -387,7 +387,7 @@
     {
      "name": "f4",
      "src": "s15",
-     "quote": "\"을\"이 1/4",
+     "quote": "자신의 지분 1/2 중 1/2지분(전체의 1/4지분)을 원고 2에게 이전하여",
      "prop": "w.backingShare = some (.frac 1 4)",
      "note": "\"을\"은 원고 2다. 등기 전이고 당사자 사이에서 확인된 지분이다"
     },
@@ -396,25 +396,23 @@
      "src": "s18",
      "quote": "이 사건 여관을 배타적으로 점유하고 있는 위 원고",
      "prop": "w.exclusive = some true"
-    },
-    {
-     "name": "f6",
-     "src": "s12",
-     "quote": "원고 2가 이 사건 여관을 단독으로 사용·수익하게 하기로 합의가 되었다는 위 원고의 주장이 배척된 점)에 관한 원심의 인정판단을 원심판결이 설시한 증거관계에 비추어 정당한 것으로 수긍이 되고",
-     "prop": "w.decidedForParty = some false",
-     "note": "합의가 있었다는 주장을 배척한 사실인정을 대법원이 수긍했다. 합의가 없었다고 직접 적은 문장은 아니다"
     }
    ],
-   "goal": "DeliveryAt 20200520 w",
    "doctrines_used": [
     "old_minority_delivery"
    ],
-   "status": "proved",
-   "proof": "show DeliveryOld w\nexact ⟨hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f3, hf.f5, ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩, hf.f6⟩)⟩",
-   "model": "claimantCoOwner := some true\nclaimantShare := some (.frac 1 4)\nparty := some .coOwner\nbackingShare := some (.frac 1 4)\nexclusive := some true\ndecidedForParty := some false",
+   "status": "unproved",
+   "model": "claimantCoOwner := some true\nclaimantShare := some (.frac 1 4)\nparty := some .coOwner\nbackingShare := some (.frac 1 4)\nexclusive := some true",
    "same_case_doctrine": [
     "old_minority_delivery"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "원고 2가 단독으로 쓰기로 합의했다는 주장이 배척되었을 뿐(s12) 협의가 없었다고 인정한 구절은 없다. 협의가 없었으면 전원합의체 변경 전 해석으로 인도를 구할 수 있다는 것만 부분 증명한다.",
+   "partial": {
+    "goal": "w.decidedForParty = some false → DeliveryAt 20200520 w",
+    "proof": "intro h\nshow DeliveryOld w\nexact ⟨hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f3, hf.f5, ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩, h⟩)⟩"
+   },
+   "note": "주장이 배척된 것을 부정 사실로 받지 않는다는 기준(rules_notes.md)에 따랐다."
   },
   {
    "id": "93다9392_9408-2",

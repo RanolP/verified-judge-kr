@@ -22,29 +22,27 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s9] 원문: "원고의 갱신거절의 의사표시가 유효하다고 볼 수 없다는 이유로 원고의 청구를 배척하였는바, 원심의 이러한 판단은 앞서 본 법리에 비추어 정당하여 수긍이 가고"
 
-이 판결이 스스로 세운 법리로 증명함: lease_is_management
+**미증명** (no_facts): 나머지 1/2 지분권자가 "동의하였음을 인정할 증거가 없으므로"(s9)라는 것은 증명이 되지 않았다는 말이고, 찬성 지분이 1/2에 그친다고 적극적으로 인정한 구절이 아니다. 과반수의 동의가 있었는지가 다툰 점이기도 하다. 찬성 지분이 1/2이면 효력이 없다는 것만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고의 갱신거절의 의사표시가" -/
   f1 : w.act = some .endLease
-  /-- [s9] 원문: "원고는 이 사건 건물의 1/2 지분권자에 불과하고 위 갱신거절에 관하여 나머지 1/2 지분권자인 소외인이 동의하였음을 인정할 증거가 없으므로" -/
-  f2 : w.approving = some (.frac 1 2)
 
-theorem holding (w : World) (hf : Findings w) : ActIneffective w := by
-  exact Or.inr ⟨Or.inr (Or.inl hf.f1), ⟨_, hf.f2, by simp [Holding.Minority, Share.Minority]⟩⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.approving = some (.frac 1 2) → ActIneffective w := by
+  exact fun h => Or.inr ⟨Or.inr (Or.inl hf.f1), ⟨_, h, by simp [Holding.Minority, Share.Minority]⟩⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    act := some .endLease
-    approving := some (.frac 1 2) }
+    act := some .endLease }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

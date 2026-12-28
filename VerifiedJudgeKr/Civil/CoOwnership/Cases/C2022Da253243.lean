@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s29] 원문: "소수 지분권자인 피고는 원고에게 이 사건 건물을 인도할 의무가 있다"
 
-이 판결이 스스로 세운 법리로 증명함: majority_delivery
+**미증명** (no_facts): 피고가 이 사건 건물을 점유한다고 인정한 구절이 없다(s21~s24는 지분과 주지 해임만 말한다). 피고의 사용을 정한 종전 협의가 없었다는 인정도 없다. 점유가 있으면 과반수 지분권자의 인도청구 요건이 선다는 것만 부분 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,11 +36,11 @@ structure Findings (w : World) : Prop where
   /-- [s21] 원문: "피고가 이 사건 건물 중 1/21 지분을 소유하고 있다" -/
   f4 : w.backingShare = some (.frac 1 21)
 
-theorem holding (w : World) (hf : Findings w) : MajorityDemand w := by
-  exact ⟨hf.f1, Or.inl hf.f3, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩,
-    ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.exclusive = some true → MajorityDemand w := by
+  exact fun he => ⟨hf.f1, Or.inl hf.f3, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩, ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩, he⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -127,7 +127,7 @@
    "same_case_doctrine": [],
    "goal": "SpecificOwnership w",
    "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
-   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 상대방 명의의 지분등기가 명의신탁등기라는 효과까지는 규칙에 목표가 없어 말하지 않는다."
+   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 상대방 명의의 지분등기가 명의신탁등기라는 효과까지는 규칙에 목표가 없어 말하지 않는다. 약한 목표."
   }
  ]
 }
