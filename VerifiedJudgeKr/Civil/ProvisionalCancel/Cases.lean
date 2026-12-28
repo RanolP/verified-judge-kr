@@ -28,6 +28,9 @@ import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2020Ma7039
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2020Ra10361
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2022Ma5873
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C4294MinSang1430
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C4294MinSang648
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C62Da309
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C62Da575
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C66Da2127
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C67Da267
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C71Da586

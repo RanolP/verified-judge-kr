@@ -1,0 +1,98 @@
+{
+ "case": "62다575",
+ "area": "prov288",
+ "module": "C62Da575",
+ "source": "민사/대법원/대법원_1962-11-01_62다575.md",
+ "source_sha256": "8c75a9dd42ad79b34de5d25202da83b0c502da94abc8c631b3fd3bcc40711969",
+ "court": "대법원",
+ "date": "1962-11-01",
+ "title": "가처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사소송법 제706조, 제715조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신청인, 상고인】 신청인 1 외 1인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인, 피상고인】 피신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1962. 6. 28. 선고 62나194 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "판결을 파기한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "사건을 서울고등법원에 환송 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  신청인들의 소송대리인의 상고 이유 제1, 2점에 대하여 판단한다.",
+   "class": "claim"
+  },
+  {
+   "id": "s8",
+   "text": "가처분 신청사건의 본안 소송이 가처분 신청인의 패소로 되었을 때에 있어서 법원은 자유로운 의사에 의하여 그 판결이 상급심에서 취소 파기될 염려가 없다고 인정하는 경우에는 가처분을 취소할 사정의 변경이 있다고 할 것이라 함이 본원의 판례이며 사정변경에 의한 가압류 취소에 관한 민사소송법 제706조의 규정은 같은 법 제715조에 의하여 가처분 취소에도 준용된다 할 것인바 원심판결 이유에 의하면 원심은 \"사정변경을 이유로 하여 가처분을 취소할 경우에 가처분에 의하여 보존되는 실체상 권리의 존부와 가처분 사유의 유무는 가처분 결정의 취소 자료는 될 수 있으나 특별 사정을 전제로 하지아니하는 한 가처분 사유가 되지 못하므로 신청인의 소명자료로써는 특별한 사정이 있다는 사실을 소명함에 부족하다\"는 이유로써 신청인들의 신청을 각하하였으나 앞에서 설명한 바와 같이 원심은 가처분 취소에 관한 법리를 오해한 위법이 있다 할 것이고 논지는 이유있다 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "그러므로 민사소송법 제406조 제1항을 적용하여 관여한 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "대법원판사 홍순엽(재판장) 사광욱 양회경 민복기 방순원 나항윤 이영섭",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "62다575-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "undetermined",
+   "conclusion": {
+    "src": "s8",
+    "quote": "원심은 가처분 취소에 관한 법리를 오해한 위법이 있다 할 것이고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "원심은 가처분 취소에 관한 법리를 오해한",
+     "prop": "w.measure = some .injunction"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "measure := some .injunction",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "대법원은 본안 패소 판결이 상급심에서 취소될 염려가 없으면 사정변경이라는 법리를 말하고, 원심이 이를 오해했다며 파기환송했을 뿐 이 사건에 취소사유가 있는지는 판단하지 않았다(s6·s8). 이 사건의 본안 패소 사실과 취소될 염려에 관한 인정 구절도 없다.",
+   "note": "신청인이 사정변경을 들었다는 점은 원심의 일반 법리 인용에서 짐작될 뿐이어서 ground를 옮기지 않았다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
