@@ -1,0 +1,245 @@
+{
+ "area": "jeop326",
+ "title": "면소·공소기각·일사부재리 (형사소송법 제326조~제329조, 범칙금 납부·약식명령·즉결심판의 효력)",
+ "lean_ns": "VJK.Crim.FinalJudgment",
+ "lean_dir": "VerifiedJudgeKr/Crim/FinalJudgment",
+ "rules_module": "VerifiedJudgeKr.Crim.FinalJudgment.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "barred": [
+   "FinalBar w",
+   "AmnestyBar w",
+   "RepealBar w"
+  ],
+  "not_barred": [
+   "¬ FinalBar w",
+   "¬ AmnestyBar w",
+   "¬ RepealBar w"
+  ],
+  "dismissed": [
+   "Dismiss327 w",
+   "Dismiss328 w"
+  ],
+  "not_dismissed": [
+   "¬ NoticeBar w",
+   "¬ ProtectionBar w",
+   "¬ SignatureVoid w",
+   "¬ Entrapment w",
+   "¬ DoubleCharge w",
+   "¬ ReindictBar w",
+   "¬ CorpGone w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "barred": "다툰 면소 사유(제326조 제1호·제2호·제4호)가 있다(면소)",
+  "not_barred": "다툰 면소 사유가 없다(확정판결의 효력이 미치지 않는다 등)",
+  "dismissed": "다툰 공소기각 사유(제327조·제328조·제329조)가 있다(공소기각)",
+  "not_dismissed": "다툰 공소기각 사유가 없다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "noticePaid",
+  "noticeObjected",
+  "quickClaimRejected",
+  "noticeAfterAccusation",
+  "savingClause",
+  "signatureCured",
+  "sameIndictment",
+  "laterCoversAll"
+ ],
+ "evaluative": [
+  "relation",
+  "Relation",
+  "sameFact",
+  "oneAct",
+  "continuing",
+  "habitual",
+  "separate",
+  "amnestyCovers",
+  "penalRelevance",
+  "inducedIntent",
+  "convincing",
+  "noCrimeOnFace",
+  "coherent"
+ ],
+ "rule_predicates": [
+  "cutoff",
+  "afterRef",
+  "AfterCutoffOf",
+  "AfterCutoff",
+  "BeforeCutoff",
+  "HasFinalForce",
+  "HabitualOk",
+  "Covered",
+  "FinalBar",
+  "AmnestyBar",
+  "RepealBar",
+  "NoticeBar",
+  "ProtectionBar",
+  "SignatureVoid",
+  "Entrapment",
+  "DoubleCharge",
+  "ReindictBar",
+  "Dismiss327",
+  "CorpGone",
+  "Dismiss328",
+  "itemNo"
+ ],
+ "doctrines": {
+  "cutoff_judgment": {
+   "text": "판결의 효력은 사실심리의 가능성이 있는 최후의 시점인 사실심 판결 선고시(항소심이 열렸으면 항소심 선고시)까지의 행위에 미친다",
+   "sources": [
+    "82도2829"
+   ]
+  },
+  "cutoff_order": {
+   "text": "약식명령의 효력은 고지가 아니라 발령시까지의 행위에 미친다",
+   "sources": [
+    "84도1129"
+   ]
+  },
+  "habitual_conviction": {
+   "text": "상습범인 포괄일죄에서는 상습범으로 기소되어 처단된 확정판결이어야 나머지 범행에 효력이 미친다",
+   "sources": [
+    "2001도3206"
+   ]
+  },
+  "retrial_cutoff": {
+   "text": "재심판결의 효력은 재심대상판결 뒤의 후행범죄에 미치지 않는다",
+   "sources": [
+    "2018도20698"
+   ]
+  },
+  "one_act": {
+   "text": "상상적 경합인 죄 하나의 확정판결의 효력은 다른 죄에도 미친다",
+   "sources": [
+    "2017도11687"
+   ]
+  },
+  "penalty_scope": {
+   "text": "범칙금 납부의 효력은 통고 이유에 적힌 범칙행위와 그와 동일성이 인정되는 행위에만 미친다",
+   "sources": [
+    "2009도12249"
+   ]
+  },
+  "penalty_after": {
+   "text": "통고처분 뒤의 행위는 시간·장소가 근접해도 별개의 행위다",
+   "sources": [
+    "2022도10024"
+   ]
+  },
+  "notice_blocks": {
+   "text": "통고처분을 한 범칙행위에는 즉결심판 청구 절차 없이 검사가 공소를 제기할 수 없다",
+   "sources": [
+    "2017도13409",
+    "2020도15194"
+   ]
+  },
+  "notice_objection": {
+   "text": "범칙자가 이의를 신청했으면 통고처분에 따른 제한이 없다",
+   "sources": [
+    "2021도15467"
+   ]
+  },
+  "tax_after_accusation": {
+   "text": "고발한 뒤의 통고처분은 효력이 없고 이행해도 일사부재리의 효력이 없다",
+   "sources": [
+    "2014도10748"
+   ]
+  },
+  "foreign": {
+   "text": "외국판결에는 우리나라에서 기판력이 없다",
+   "sources": [
+    "83도2366"
+   ]
+  },
+  "admin_fine": {
+   "text": "과태료 부과처분은 확정판결이 아니다",
+   "sources": [
+    "91도2536"
+   ]
+  },
+  "discipline": {
+   "text": "교정시설의 징벌은 형사책임과 목적·성격이 달라 확정판결이 아니다",
+   "sources": [
+    "2000도3874"
+   ]
+  },
+  "protection_dismissal": {
+   "text": "보호처분은 확정판결이 아니므로 다시 기소되면 면소가 아니라 공소기각이다",
+   "sources": [
+    "85도21"
+   ]
+  },
+  "no_disposition": {
+   "text": "가정폭력처벌법의 불처분결정에는 확정판결의 효력이 없다",
+   "sources": [
+    "2016도5423"
+   ]
+  },
+  "general_amnesty": {
+   "text": "제326조 제2호의 사면은 일반사면이다",
+   "sources": [
+    "99도2983"
+   ]
+  },
+  "repeal_no_motive": {
+   "text": "형벌법규나 그 위임 법령의 변경으로 형이 폐지되면 반성적 고려인지 따지지 않고 면소한다",
+   "sources": [
+    "2020도16420"
+   ]
+  },
+  "void_law": {
+   "text": "처벌 법령이 위헌·무효이면 면소가 아니라 무죄다",
+   "sources": [
+    "2010도5986"
+   ]
+  },
+  "separate_indictment": {
+   "text": "이중기소는 별개의 공소장으로 다시 기소한 경우다",
+   "sources": [
+    "82도1199"
+   ]
+  },
+  "addition_as_amendment": {
+   "text": "먼저 기소된 사실까지 합쳐 포괄일죄로 심판을 구하는 추가기소는 공소장변경으로 보아 실체판단한다",
+   "sources": [
+    "96도1698"
+   ]
+  },
+  "signature": {
+   "text": "검사의 기명날인 또는 서명이 없는 공소장에 의한 공소제기는 보완하지 않으면 무효다",
+   "sources": [
+    "2007도4961"
+   ]
+  },
+  "entrapment": {
+   "text": "수사기관이 범의를 일으킨 위법한 함정수사에 따른 공소제기는 무효다",
+   "sources": [
+    "2005도1247"
+   ]
+  },
+  "reindict_changed": {
+   "text": "제329조는 범죄사실을 변경해 재기소하는 경우에도 적용한다",
+   "sources": [
+    "2008도9634"
+   ]
+  },
+  "new_evidence": {
+   "text": "다른 중요한 증거는 공소취소 전에 가지고 있던 증거 밖의 증거로서 더하면 충분히 유죄의 확신을 가질 정도의 것이다",
+   "sources": [
+    "77도1308"
+   ]
+  },
+  "corp_liquidation": {
+   "text": "청산종결등기가 되었더라도 형사사건이 끝나지 않았으면 법인은 존속한다",
+   "sources": [
+    "84도693"
+   ]
+  }
+ },
+ "statutes": []
+}
