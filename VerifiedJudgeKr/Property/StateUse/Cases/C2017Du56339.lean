@@ -40,7 +40,7 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.roadNotice = some 20160621 → Excluded w := by
   intro hn
-  exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hn, Or.inl ⟨by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))
+  exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, Or.inl ⟨20160621, hn, by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))
 
 #assert_no_extra_axioms partial_holding
 

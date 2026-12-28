@@ -435,15 +435,17 @@ def LetForDisaster (w : World) : Prop :=
 * 2014. 7. 15. 시행 법률 제12248호. 부칙 제9조: 시행 뒤 초과점용등의 사실을 알리는 경우부터 적용한다.
   알리기 전의 점용 기간이면 시행 전 기간이라도 변상금을 징수하지 않는다([법리] 2017두56339).
 * 제3항: 통보받은 날부터 3개월 안에 허가를 받지 않으면 통보한 날부터의 변상금을 징수할 수 있다. 허가 여부를 모르면 정하지 않는다.
-* 그 전(옛 제94조 단서)에는 허가 면적을 넘은 점용만 빠졌다. 허가가 아예 없으면 과실이 없어도 대상이다.
-통보일에 걸친 기간은 통보 전후로 쟁점을 나눈다. -/
+* 옛 제94조 단서(2010. 9. 23. 시행 법률 제10156호가 넣음. 2014. 7. 14.까지): 허가 면적을 넘은 점용만 빠졌다. 허가가 아예
+  없으면 과실이 없어도 대상이다. 이 단서에는 통보 요건이 없으므로 통보와 상관없이 점용한 때로 적용한다. 법률 제10156호 부칙에는
+  이 단서의 적용례가 없어, 시행 전 점용분을 시행 뒤에 부과하는 경우는 빠지지 않는 것으로 두었다(점용한 때 기준).
+통보일이나 2010. 9. 23.·2014. 7. 15.에 걸친 기간은 그 날 전후로 쟁점을 나눈다. -/
 def RoadNoFault (w : World) : Prop :=
-  w.regime = .road ∧ w.noFault ∧ ∃ n, w.roadNotice = some n ∧
-    ((20140715 ≤ n ∧ ((∃ e, w.useTo = some e ∧ e < n) ∨
+  w.regime = .road ∧ w.noFault ∧
+    ((∃ n, w.roadNotice = some n ∧ 20140715 ≤ n ∧ ((∃ e, w.useTo = some e ∧ e < n) ∨
         (match w.permitAfterNotice with
          | some b => b = true
          | none => w.afterNoticeExempt))) ∨
-      (n < 20140715 ∧ w.permit = some .beyondArea))
+      (w.permit = some .beyondArea ∧ ∃ a z, w.useFrom = some a ∧ w.useTo = some z ∧ 20100923 ≤ a ∧ z < 20140715))
 
 /-- 변상금 부과 대상에서 빠진다. -/
 def Excluded (w : World) : Prop :=
@@ -824,6 +826,18 @@ example :
     ¬ RoadNoFault { World.base with regime := .road, permit := some .never, noFault := True, useTo := some 20110903, roadNotice := some 20140714 } ∧
     RoadNoFault { World.base with regime := .road, permit := some .never, noFault := True, useTo := some 20110903, roadNotice := some 20140715 } := by
   constructor <;> simp [RoadNoFault, World.base]
+
+/-- 옛 제94조 단서: 통보가 없어도 과실 없이 허가 면적을 넘은 점용은 빠진다(고치기 전에는 통보가 있어야 했다). 단서가 시행되기 전의
+점용과 허가가 전혀 없던 점용은 이 단서로 빠지지 않는다. -/
+example :
+    RoadNoFault { World.base with regime := .road, permit := some .beyondArea, noFault := True, useFrom := some 20110101, useTo := some 20111231 } ∧
+    ¬ RoadNoFault { World.base with regime := .road, permit := some .beyondArea, noFault := True, useFrom := some 20090101, useTo := some 20091231 } ∧
+    ¬ RoadNoFault { World.base with regime := .road, permit := some .never, noFault := True, useFrom := some 20110101, useTo := some 20111231 } := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [RoadNoFault, World.base]
+
+/-- 옛 법 때 통보했더라도 2014. 7. 15. 뒤의 점용에는 옛 단서가 없다(고치기 전에는 옛 단서로 빠졌다). -/
+example : ¬ RoadNoFault { World.base with regime := .road, permit := some .beyondArea, noFault := True, roadNotice := some 20140101, useFrom := some 20150101, useTo := some 20151231 } := by
+  simp [RoadNoFault, World.base]
 
 /-- 국유, 허가 기간이 끝난 점유: 1994. 2. 28.까지는 대상이 아니고 1994. 3. 1.부터는 대상이다. -/
 example :

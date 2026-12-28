@@ -237,7 +237,7 @@
    "unproved_reason": "순환: 도로법상 통보가 2016. 6. 21.에 처음 있었다는 것은 2012년 사전통지가 도로법상 통보가 아니라는 이 법원의 평가(s28·s29)를 담고 있고, 그것이 결론을 정한다. 그 날짜를 조건으로 남기고, 그때 규칙(부칙 제9조와 제72조 제2항)이 같은 결론을 낸다는 데까지 증명했다.",
    "partial": {
     "goal": "w.roadNotice = some 20160621 → Excluded w",
-    "proof": "intro hn\nexact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hn, Or.inl ⟨by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))"
+    "proof": "intro hn\nexact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, Or.inl ⟨20160621, hn, by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))"
    }
   }
  ]
