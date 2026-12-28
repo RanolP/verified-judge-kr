@@ -27,9 +27,9 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "중혼의 성립 및 그 취소에 관한 법리를 오해한 위법이 없다" -/
+  /-- [s22] 원문: "중혼의 성립 및 그 취소에 관한 법리를 오해한" -/
   f1 : w.suit = some .marriageCancel
-  /-- [m1] 원문: "민법 제810조" -/
+  /-- [s22] 원문: "중혼의 성립 및 그 취소에 관한 법리를 오해한" -/
   f2 : w.ground = some .bigamy
   /-- [s17] 원문: "위 83드1592호 이혼심판청구사건에 관하여 1983.10.18 선고한 심판을 취소하고" -/
   f3 : w.priorMarriageSubsisting = some true

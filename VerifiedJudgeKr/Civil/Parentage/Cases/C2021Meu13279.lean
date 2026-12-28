@@ -22,15 +22,13 @@ namespace I1
 법원의 결론: 제소기간을 지켰거나 기간 제한이 없다
 [s22] 원문: "원고의 이 사건 소가 제소기간 내에 제기된 것으로 적법하다고 본 결론은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: adulthood
+**미증명** (no_facts): 피고가 검사라는 것을 말하는 사실·판단 구절이 없다. 당사자 표시(s2)에만 있는데 절차 문장이라 출처로 쓸 수 없고, 제864조의 제소기간을 말한 구절은 피고가 누구인지 말하지 않는다. 성년이 된 날부터 세면 사망을 안 날부터의 2년이 지나기 전에 소를 냈다는 것까지만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2019. 8. 5. 이 사건 인지청구의 소를 제기하였다" -/
   f1 : w.suit = some .recognition
-  /-- [s22] 원문: "민법 제864조에서 정한 제소기간의 기산점" -/
-  f2 : w.defendant = some .prosecutor
   /-- [s11] 원문: "원고는 혼인관계가 아닌 소외 1과 망 소외 2(이하 ‘망인’이라 한다) 사이에서 출생한 자이고" -/
   f3 : w.plaintiff = some .child
   /-- [s12] 원문: "소외 1은 원고가 미성년자인 동안 원고의 법정대리인으로서 인지청구의 소를 제기하지 않았다" -/
@@ -42,20 +40,16 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "망인은 2012. 2. 5. 사망하였다" -/
   f7 : w.eventOn = some 20120205
 
-theorem holding (w : World) (hf : Findings w) : Timely w := by
-  refine Or.inr (Or.inr ⟨.death, 20171006, 20190805, _, ?_, Or.inr (Or.inr ⟨hf.f1, hf.f3, Or.inr ⟨hf.f4, hf.f5⟩⟩), hf.f6.2, rfl, ?_, ?_, ?_⟩)
-  · simp [clockOf, hf.f1, hf.f2]
-  · decide
-  · intro h; cases h
-  · intro h; simp [hf.f1] at h
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : StartNotBefore w 20171006 ∧ ∃ f, w.filedBy = some f ∧ dayNum f < dayNum (deathLimit 20171006 f) := by
+  exact ⟨Or.inr (Or.inr ⟨hf.f1, hf.f3, Or.inr ⟨hf.f4, hf.f5⟩⟩), 20190805, hf.f6.2, by decide⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     suit := some .recognition
-    defendant := some .prosecutor
     plaintiff := some .child
     repSued := some false
     adultOn := some 20171006
@@ -64,7 +58,7 @@ def model : World :=
     eventOn := some 20120205 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,9 +25,9 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "피청구인을 상대로 하여 혼인취소를 구할 수 있음은" -/
+  /-- [s20] 원문: "소론과 같은 중혼 및 혼인취소에 관한 법리오해" -/
   f1 : w.suit = some .marriageCancel
-  /-- [m2] 원문: "민법 제810조" -/
+  /-- [s20] 원문: "소론과 같은 중혼 및 혼인취소에 관한 법리오해" -/
   f2 : w.ground = some .bigamy
   /-- [s10] 원문: "청구외인은 청구인과 1956.6.30 혼인신고를 마친후 그 무렵 사실상 동거생활을 하고 있던 피청구인과 혼인을 하기 위하여 청구인을 상대로 이혼심판청구를 하였으나 이에 패소하자" -/
   f3 : w.priorMarriageSubsisting = some true

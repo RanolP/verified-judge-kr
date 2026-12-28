@@ -130,36 +130,19 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "m2",
-     "quote": "제816조",
-     "prop": "w.suit = some .marriageCancel"
-    },
-    {
-     "name": "f2",
-     "src": "m1",
-     "quote": "민법 제810조",
-     "prop": "w.ground = some .bigamy"
-    },
-    {
      "name": "f3",
      "src": "s12",
      "quote": "이혼취소 심판청구를 하여 1982.4.8 청구인 승소의 심판을 받고 대구고등법원과 대법원을 거쳐 1982.12.14 확정되었는데",
      "prop": "w.priorMarriageSubsisting = some true"
     }
    ],
-   "goal": "Cancellable w",
-   "doctrines_used": [
-    "bigamy_no_period",
-    "bigamy_revived"
-   ],
-   "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩",
-   "model": "suit := some .marriageCancel\nground := some .bigamy\npriorMarriageSubsisting := some true",
-   "note": "1971. 8. 5. 혼인, 1980. 8. 12. 협의이혼(s11)이 기망을 이유로 한 이혼취소심판의 확정으로 취소되었다(s12). 이혼심판이 아니라 협의이혼이 취소된 사안이나 전혼이 이어진 것으로 된다는 점은 같다. suit는 판단 문장에 결론과 떨어진 구절이 없어 참조조문 제816조(혼인취소의 사유)에서 옮겼다.",
-   "same_case_doctrine": [
-    "bigamy_revived"
-   ]
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "priorMarriageSubsisting := some true",
+   "note": "1971. 8. 5. 혼인, 1980. 8. 12. 협의이혼(s11)이 기망을 이유로 한 이혼취소심판의 확정으로 취소되었다(s12). 이혼심판이 아니라 협의이혼이 취소된 사안이나 전혼이 이어진 것으로 된다는 점은 같다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이 소가 혼인취소의 소이고 내세운 사유가 중혼이라는 것을 말하는 청구나 상고이유 구절이 없다. 판결문은 상고이유의 내용을 적지 않았고(s8, s18), 중혼과 취소는 결론 문장(s16)과 참조조문·사건명에만 나온다. 협의이혼이 취소되어 전혼이 이어진 것으로 되었다는 사실(s12)만 옮겼다."
   }
  ]
 }

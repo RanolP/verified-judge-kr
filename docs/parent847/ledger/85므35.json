@@ -157,14 +157,8 @@
     {
      "name": "f1",
      "src": "s21",
-     "quote": "이 사건 혼인의 취소청구를 인용한 제1심 심판",
+     "quote": "이 사건 혼인의 취소청구",
      "prop": "w.suit = some .marriageCancel"
-    },
-    {
-     "name": "f2",
-     "src": "m1",
-     "quote": "민법 제810조",
-     "prop": "w.ground = some .bigamy"
     },
     {
      "name": "f3",
@@ -173,18 +167,13 @@
      "prop": "w.priorMarriageSubsisting = some true"
     }
    ],
-   "goal": "Cancellable w",
-   "doctrines_used": [
-    "bigamy_no_period",
-    "bigamy_revived"
-   ],
-   "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩",
-   "model": "suit := some .marriageCancel\nground := some .bigamy\npriorMarriageSubsisting := some true",
-   "note": "82드198 사건은 청구인과 피청구인 1(1975. 11. 27. 혼인신고, s10)의 이혼심판이다(s12). 재심심판이 그 심판을 취소하고 이혼심판청구를 기각하여(s16, s17) 확정되었다(s18). 중혼에 해당한다는 s21의 구절은 전제로 쓰지 않았다.",
-   "same_case_doctrine": [
-    "bigamy_revived"
-   ]
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "suit := some .marriageCancel\npriorMarriageSubsisting := some true",
+   "note": "82드198 사건은 청구인과 피청구인 1(1975. 11. 27. 혼인신고, s10)의 이혼심판이다(s12). 재심심판이 그 심판을 취소하고 이혼심판청구를 기각하여(s16, s17) 확정되었다(s18).",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "청구인이 내세운 취소사유가 중혼이라는 것을 말하는 청구나 상고이유 구절이 없다. 중혼은 결론 구절(s21 \"중혼에 해당한다 할 것이므로\")과 참조조문에만 나오고, 상고이유의 소개(s22)는 재심판결이 잘못되었다는 것뿐이다. 혼인취소의 청구라는 것(s21)과 이혼심판이 재심으로 취소되었다는 사실(s16)만 옮겼다."
   }
  ]
 }

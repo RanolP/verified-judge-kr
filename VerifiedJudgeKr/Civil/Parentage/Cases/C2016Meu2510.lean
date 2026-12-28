@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.defendant = some .livingParty
   /-- [s101] 원문: "1985. 8. 2. 혼인신고를 마친" -/
   f4 : w.marriedOn = some 19850802
-  /-- [s117] 원문: "제3자의 정자를 제공받아 피고 1을 임신·출산하는 데에 동의하였다" -/
+  /-- [s114] 원문: "소외인이 원고와 혼인 중 인공수정으로 출생한 자녀인 피고 1" -/
   f5 : w.conception = some .inMarriage
   /-- [s103] 원문: "위 병원에서 피고 1을 출산하였다" -/
   f6 : w.bornByWife = true

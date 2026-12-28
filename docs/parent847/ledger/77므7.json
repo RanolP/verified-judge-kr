@@ -90,12 +90,6 @@
      "prop": "w.suit = some .recognition"
     },
     {
-     "name": "f2",
-     "src": "s10",
-     "quote": "민법 제864조의 제척기간",
-     "prop": "w.defendant = some .prosecutor"
-    },
-    {
      "name": "f3",
      "src": "s9",
      "quote": "소제기 당시인 1976.1.30",
@@ -117,15 +111,11 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "suit := some .recognition\ndefendant := some .prosecutor\nfiledFrom := some 19760130\nfiledBy := some 19760130\neventOn := some 19740330",
-   "note": "처음에는 알린 날로 증명했으나, 검토에서 법원의 이유와 다른 길이고 그 사실이 다른 청구인에 관한 것임이 드러나 내렸다.",
+   "model": "suit := some .recognition\nfiledFrom := some 19760130\nfiledBy := some 19760130\neventOn := some 19740330",
+   "note": "처음에는 알린 날로 증명했으나, 검토에서 법원의 이유와 다른 길이고 그 사실이 다른 청구인에 관한 것임이 드러나 내렸다. 피고가 검사라는 전제는 제864조를 말한 구절에서 옮긴 것이라 뺐고, 그 전제로 세운 부분 증명도 내렸다.",
    "same_case_doctrine": [],
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 청구인 3·4가 소를 낸 때에도 신분행위를 할 의사능력이 없어 기간이 지나지 않았다고 했다. 그 능력의 유무는 다툰 점에 대한 평가이고, 규칙에도 소를 낼 때까지 능력이 없으면 기간이 흐르지 않는다는 길이 없다. 사망을 1975년 9월에야 알렸다는 사실은 법원이 청구인 1·2에 관해 든 것이라 여기서는 결론의 근거로 쓰지 않았다.",
-   "partial": {
-    "goal": "clockOf w = some .death",
-    "proof": "simp [clockOf, hf.f1, hf.f2]"
-   }
+   "unproved_reason": "법원은 청구인 3·4가 소를 낸 때에도 신분행위를 할 의사능력이 없어 기간이 지나지 않았다고 했다. 그 능력의 유무는 다툰 점에 대한 평가이고, 규칙에도 소를 낼 때까지 능력이 없으면 기간이 흐르지 않는다는 길이 없다. 사망을 1975년 9월에야 알렸다는 사실은 법원이 청구인 1·2에 관해 든 것이라 여기서는 결론의 근거로 쓰지 않았다."
   },
   {
    "id": "77므7-2",
@@ -143,12 +133,6 @@
      "src": "s9",
      "quote": "이건 인지청구의 소제기 당시인 1976.1.30",
      "prop": "w.suit = some .recognition"
-    },
-    {
-     "name": "f2",
-     "src": "s10",
-     "quote": "민법 제864조의 제척기간",
-     "prop": "w.defendant = some .prosecutor"
     },
     {
      "name": "f3",
@@ -171,12 +155,16 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "Timely w",
-   "proof": "refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· decide\n· intro h; cases h\n· intro h; simp [hf.f1] at h",
-   "model": "suit := some .recognition\ndefendant := some .prosecutor\nfiledFrom := some 19760130\nfiledBy := some 19760130\nknownFrom := some 19750901\neventOn := some 19740330",
-   "note": "피고가 검사라는 것은 당사자 표시(s2 \"대구고등검찰청검사\")에서 확인된다. s2는 절차 문장이라 출처로 쓸 수 없어 검사를 상대로 하는 소의 기간인 제864조를 적용한 구절을 달았다. 사망을 알린 때는 \"1975.9월\"로만 적혀 있어 그 달 첫날을 안 날의 하한으로만 썼다. 원심은 이 사실을 배척했으나 대법원이 증거를 종합해 달리 보고 원심의 배척을 채증법칙 위배로 파기했다. 파기환송이지만 대법원이 1년 내에 제소되었음을 알 수 있다고 적었으므로 timely로 두었다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "suit := some .recognition\nfiledFrom := some 19760130\nfiledBy := some 19760130\nknownFrom := some 19750901\neventOn := some 19740330",
+   "note": "당사자 표시(s2)의 피청구인은 대구고등검찰청 검사다. 당사자 표시를 출처로 쓸지는 사람이 정한다. 사망을 알린 때는 \"1975.9월\"로만 적혀 있어 그 달 첫날을 안 날의 하한으로만 썼다. 원심은 이 사실을 배척했으나 대법원이 증거를 종합해 달리 보고 원심의 배척을 채증법칙 위배로 파기했다. 파기환송이지만 대법원이 1년 내에 제소되었음을 알 수 있다고 적었으므로 timely로 두었다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "피고가 검사라는 것을 말하는 사실·판단 구절이 없다. 당사자 표시(s2)에만 있는데 절차 문장이라 출처로 쓸 수 없고, 제864조의 제척기간을 말한 구절은 피고가 누구인지 말하지 않는다. 사망을 알린 때부터 1년이 지나기 전에 소를 냈다는 것까지만 부분 증명한다.",
+   "partial": {
+    "goal": "StartNotBefore w 19750901 ∧ ∃ f, w.filedBy = some f ∧ dayNum f < dayNum (deathLimit 19750901 f)",
+    "proof": "exact ⟨Or.inl hf.f4, 19760130, hf.f3.2, by decide⟩"
+   }
   }
  ]
 }

@@ -160,12 +160,6 @@
      "prop": "w.suit = some .recognition"
     },
     {
-     "name": "f2",
-     "src": "s22",
-     "quote": "민법 제864조에서 정한 제소기간의 기산점",
-     "prop": "w.defendant = some .prosecutor"
-    },
-    {
      "name": "f3",
      "src": "s11",
      "quote": "원고는 혼인관계가 아닌 소외 1과 망 소외 2(이하 ‘망인’이라 한다) 사이에서 출생한 자이고",
@@ -196,17 +190,21 @@
      "prop": "w.eventOn = some 20120205"
     }
    ],
-   "goal": "Timely w",
    "doctrines_used": [
     "adulthood"
    ],
-   "status": "proved",
-   "proof": "refine Or.inr (Or.inr ⟨.death, 20171006, 20190805, _, ?_, Or.inr (Or.inr ⟨hf.f1, hf.f3, Or.inr ⟨hf.f4, hf.f5⟩⟩), hf.f6.2, rfl, ?_, ?_, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· decide\n· intro h; cases h\n· intro h; simp [hf.f1] at h",
-   "model": "suit := some .recognition\ndefendant := some .prosecutor\nplaintiff := some .child\nrepSued := some false\nadultOn := some 20171006\nfiledFrom := some 20190805\nfiledBy := some 20190805\neventOn := some 20120205",
-   "note": "f2: 제864조는 부 또는 모가 사망하여 검사를 상대로 하는 인지청구의 기간이다. 당사자 표시 s2의 피고도 수원지방검찰청 검사다. 원고가 2019년경 사망을 알았다는 것(s13)과 소외 1이 안 때(s15)는 주장이라 옮기지 않았다.",
+   "status": "unproved",
+   "model": "suit := some .recognition\nplaintiff := some .child\nrepSued := some false\nadultOn := some 20171006\nfiledFrom := some 20190805\nfiledBy := some 20190805\neventOn := some 20120205",
+   "note": "원고가 2019년경 사망을 알았다는 것(s13)과 소외 1이 안 때(s15)는 주장이라 옮기지 않았다. 당사자 표시(s2)의 피고는 수원지방검찰청 검사다. 당사자 표시를 출처로 쓸지는 사람이 정한다.",
    "same_case_doctrine": [
     "adulthood"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "피고가 검사라는 것을 말하는 사실·판단 구절이 없다. 당사자 표시(s2)에만 있는데 절차 문장이라 출처로 쓸 수 없고, 제864조의 제소기간을 말한 구절은 피고가 누구인지 말하지 않는다. 성년이 된 날부터 세면 사망을 안 날부터의 2년이 지나기 전에 소를 냈다는 것까지만 부분 증명한다.",
+   "partial": {
+    "goal": "StartNotBefore w 20171006 ∧ ∃ f, w.filedBy = some f ∧ dayNum f < dayNum (deathLimit 20171006 f)",
+    "proof": "exact ⟨Or.inr (Or.inr ⟨hf.f1, hf.f3, Or.inr ⟨hf.f4, hf.f5⟩⟩), 20190805, hf.f6.2, by decide⟩"
+   }
   }
  ]
 }

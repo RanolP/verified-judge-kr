@@ -22,32 +22,21 @@ namespace I1
 법원의 결론: 혼인·입양을 취소한다
 [s16] 원문: "중혼의 금지규정에 위반한 것이 되어 혼인의 취소사유에 해당된다 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: bigamy_revived
+**미증명** (no_facts): 이 소가 혼인취소의 소이고 내세운 사유가 중혼이라는 것을 말하는 청구나 상고이유 구절이 없다. 판결문은 상고이유의 내용을 적지 않았고(s8, s18), 중혼과 취소는 결론 문장(s16)과 참조조문·사건명에만 나온다. 협의이혼이 취소되어 전혼이 이어진 것으로 되었다는 사실(s12)만 옮겼다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [m2] 원문: "제816조" -/
-  f1 : w.suit = some .marriageCancel
-  /-- [m1] 원문: "민법 제810조" -/
-  f2 : w.ground = some .bigamy
   /-- [s12] 원문: "이혼취소 심판청구를 하여 1982.4.8 청구인 승소의 심판을 받고 대구고등법원과 대법원을 거쳐 1982.12.14 확정되었는데" -/
   f3 : w.priorMarriageSubsisting = some true
-
-theorem holding (w : World) (hf : Findings w) : Cancellable w := by
-  exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    suit := some .marriageCancel
-    ground := some .bigamy
     priorMarriageSubsisting := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
