@@ -251,6 +251,9 @@ structure World where
   defendantDied : Option Bool
   /-- 피고인인 법인의 상태. -/
   corp : Option Corp
+  /-- 이 사건이 재심개시결정이 확정되어 다시 심판하는 사건(제438조)인지. 통상의 공판·상소이면 `some false`다.
+  먼저 있은 재판이 재심판결이라는 `Prior.retrial`과 다르다. -/
+  inRetrial : Option Bool
   -- 평가적 원시 술어
   /-- [평가] 공소사실의 죄가 그 사면령의 대상이다. -/
   amnestyCovers : Prop
@@ -444,9 +447,17 @@ def Dismiss327 (w : World) : Prop :=
 (84도693, 2018도14261). -/
 def CorpGone (w : World) : Prop := w.corp = some .merged
 
-/-- 공소기각결정의 사유가 있다: 공소취소(제1호), 사망·법인 소멸(제2호), 범죄가 될 사실이 없는 공소장(제4호). -/
+/-- 공소기각결정의 사유가 있다: 공소취소(제1호), 사망·법인 소멸(제2호), 범죄가 될 사실이 없는 공소장(제4호).
+제3호(제12조·제13조)는 다루지 않는다.
+* 제2호는 재심의 심판에 적용하지 않는다: 제438조 제2항. 사망자를 위한 재심청구(그 제1호)와 유죄의 선고를 받은 사람이
+  재심판결 전에 사망한 때(제2호)다. 재심 사건이 아니라는 사실(`inRetrial = some false`)이 있어야 제2호를 쓴다. 모르면
+  결론이 나오지 않는다.
+* 제438조 제2항은 사망과 심신장애만 말한다. 재심 중 법인이 소멸한 경우는 다룬 판결을 찾지 못해 사유가 있다고 하지
+  않았다(해석). 그래서 이 술어의 부정은 "사유가 없다"는 뜻으로 쓰지 않는다(허용 목표에도 없다). -/
 def Dismiss328 (w : World) : Prop :=
-  w.withdrawnNow = some true ∨ w.defendantDied = some true ∨ CorpGone w ∨ w.noCrimeOnFace
+  w.withdrawnNow = some true ∨
+  (w.inRetrial = some false ∧ (w.defendantDied = some true ∨ CorpGone w)) ∨
+  w.noCrimeOnFace
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -543,6 +554,7 @@ def World.base : World where
   withdrawnNow := none
   defendantDied := none
   corp := none
+  inRetrial := none
   amnestyCovers := False
   penalRelevance := False
   noLongerCrime := False
@@ -612,7 +624,8 @@ example : ¬ FinalBar (notice false) ∧ NoticeBar (notice false) := by
 /-- 아무것도 모르는 세계에서는 면소도 공소기각도 "아님"도 모든 `w`의 정리가 되지 않는다. -/
 example : ¬ (∀ w, ¬ FinalBar w) ∧ ¬ (∀ w, ¬ Dismiss327 w) ∧ ¬ (∀ w, ¬ Dismiss328 w) := by
   refine ⟨fun h => h (notice true) ?_, fun h => h (notice false) (Or.inl ?_),
-    fun h => h { World.base with defendantDied := some true } (Or.inr (Or.inl rfl))⟩ <;>
+    fun h => h { World.base with defendantDied := some true, inRetrial := some false }
+      (Or.inr (Or.inl ⟨rfl, Or.inl rfl⟩))⟩ <;>
   simp [notice, FinalBar, NoticeBar, HasFinalForce, Covered, EndsAfterOf, World.base]
 /-- 같은 사실이라도 판결 선고 뒤까지 이어진 범행 전부가 면소라는 결론은 나오지 않는다. -/
 example : ¬ (∀ u, FinalBar { World.base with
@@ -633,6 +646,17 @@ example : ¬ ProtectionBar { World.base with
 /-- 납부기간이 지나 즉결심판 청구를 거쳐 공판에 온 사건은 막히지 않는다. -/
 example : ¬ NoticeBar { notice false with prosecutorIndicted := some false } := by
   simp [NoticeBar]
+/-- 고치기 전의 `Dismiss328`. 재심을 가르지 않아 아래 반례에서 잘못된 결론이 섰다. -/
+private def oldDismiss328 (w : World) : Prop :=
+  w.withdrawnNow = some true ∨ w.defendantDied = some true ∨ CorpGone w ∨ w.noCrimeOnFace
+/-- 피고인이 사망한 사건. `r`은 재심의 심판인지다. -/
+private def died (r : Option Bool) : World := { World.base with defendantDied := some true, inRetrial := r }
+/-- 반례: 재심의 심판 중 피고인이 사망했다. 고치기 전에는 공소기각 사유가 섰다. 제438조 제2항에 따라 이제 서지 않는다. -/
+example : oldDismiss328 (died (some true)) ∧ ¬ Dismiss328 (died (some true)) := by
+  simp [oldDismiss328, Dismiss328, died, CorpGone, World.base]
+/-- 통상의 사건에서는 그대로 선다. 재심인지 모르면 서지 않는다. -/
+example : Dismiss328 (died (some false)) ∧ ¬ Dismiss328 (died none) := by
+  simp [Dismiss328, died, CorpGone, World.base]
 /-- 제327조의 호 번호는 2026. 10. 2.에 바뀐다. -/
 example : itemNo .procedureVoid 20261001 = 2 ∧ itemNo .procedureVoid 20261002 = 8 ∧
     itemNo .doubleCharge 20261001 = 3 ∧ itemNo .doubleCharge 20261002 = 4 ∧
