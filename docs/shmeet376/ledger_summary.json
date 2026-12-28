@@ -3,41 +3,46 @@
  "pending_cases": [],
  "sets": {
   "calibration": {
-   "issues": 5,
-   "sentences_used": 10,
+   "issues": 9,
+   "sentences_used": 22,
    "lower_court_premises": 0,
-   "proved": 2,
+   "proved": 3,
    "assessments": 0,
-   "proved_pure": 2,
-   "unproved": 3,
+   "proved_pure": 3,
+   "unproved": 6,
+   "unproved:other": 2,
+   "unproved:court_undetermined": 1,
    "unproved:rule_gap": 3
   },
   "validation": {
-   "issues": 4,
-   "sentences_used": 5,
+   "issues": 9,
+   "sentences_used": 13,
    "lower_court_premises": 0,
-   "unproved": 3,
-   "unproved:court_undetermined": 1,
-   "unproved:rule_gap": 1,
-   "unproved:vocab_gap": 1,
-   "proved": 1,
-   "assessments": 0,
-   "proved_pure": 1
-  },
-  "holdout": {
-   "issues": 13,
-   "sentences_used": 20,
-   "lower_court_premises": 0,
-   "unproved": 11,
-   "unproved:court_undetermined": 1,
-   "unproved:no_facts": 4,
-   "partial": 4,
+   "unproved": 7,
+   "unproved:court_undetermined": 2,
+   "unproved:vocab_gap": 2,
+   "unproved:rule_gap": 2,
+   "unproved:no_facts": 1,
+   "partial": 1,
    "proved": 2,
    "assessments": 0,
-   "proved_pure": 2,
-   "proved_weak": 1,
-   "unproved:rule_gap": 5,
-   "unproved:other": 1
+   "proved_pure": 2
+  },
+  "holdout": {
+   "issues": 18,
+   "sentences_used": 30,
+   "lower_court_premises": 0,
+   "unproved": 14,
+   "unproved:court_undetermined": 2,
+   "unproved:no_facts": 4,
+   "partial": 4,
+   "proved": 4,
+   "assessments": 0,
+   "proved_pure": 4,
+   "proved_weak": 2,
+   "same_case": 1,
+   "unproved:rule_gap": 6,
+   "unproved:other": 2
   }
  }
 }
