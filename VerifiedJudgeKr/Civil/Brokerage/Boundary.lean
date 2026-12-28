@@ -1,0 +1,105 @@
+import VerifiedJudgeKr.Civil.Brokerage.Rules
+
+/-!
+# 공인중개사 보수·책임 규칙의 경계와 반례
+
+금액·날짜의 경계와, 정해지지 않은 사실에서 결론이 나오지 않는다는 것을 확인한다. 판결이 아니라 지어낸 사실이다.
+-/
+
+namespace VJK.Civil.Brokerage.Boundary
+
+/-- 한도를 정하는 상가 매매: 거래금액 1억원, 2010. 1. 1. -/
+def shop (fee : Won) : World :=
+  { World.base with
+    object := some .building, nonHousing := some true, salePrice := some 100000000, actDate := some 20100101
+    feeReceived := some fee }
+
+/-- 1천분의 9 바로 그 금액(90만원)은 한도 안이다. -/
+example : ¬ ExcessVoid (shop 900000) := by
+  rintro ⟨_, f, hf, hc | ⟨_, a, t, ha, _, _, hlt⟩⟩
+  · obtain ⟨c, hc, _⟩ := hc; simp [shop, World.base] at hc
+  · simp [shop, World.base] at hf
+    rcases ha with ha | ⟨d, m, t, hd, _⟩
+    · simp [shop, World.base] at ha; subst ha; subst hf; revert hlt; decide
+    · simp [shop, World.base] at hd
+
+/-- 1원이라도 넘으면 넘는 부분이 무효다. -/
+example : ExcessVoid (shop 900001) :=
+  ⟨by simp [ObjectOk, shop, Obj.Covered], 900001, Or.inr rfl,
+    Or.inr ⟨rfl, 100000000, 20100101, Or.inl rfl, rfl, by decide, by decide⟩⟩
+
+/-- 권리금만의 거래에는 한도가 없다. -/
+example (f : Won) : ¬ ExcessVoid { shop f with object := some .goodwill } :=
+  not_excessVoid_of_object _ (not_objectOk_of _ rfl (by simp [Obj.Covered]))
+
+/-- 임대차 거래금액: 합이 5천만원이면 100배, 1원 모자라면 70배로 계산한다. -/
+example : leaseAmount 10000000 400000 = 50000000 := by decide
+example : leaseAmount 9999999 400000 = 37999999 := by decide
+
+/-- 확인·설명 사항에 더해진 것은 2024. 7. 10. 이후 의뢰받은 주택 임대차에만 든다. -/
+def lease2024 (d : Date) (h : Bool) : World :=
+  { World.base with item := some .leaseInfo2024, requestDate := some d, housingLease := some h }
+
+example : DutyItem (lease2024 20240710 true) := by simp [DutyItem, lease2024]
+example : ¬ DutyItem (lease2024 20240709 true) := by simp [DutyItem, lease2024]
+example : ¬ DutyItem (lease2024 20240710 false) := by simp [DutyItem, lease2024]
+
+/-- 공제금청구권의 시효: 2015. 3. 12.에 생긴 청구권부터 3년이다. -/
+example : poolYears 20150311 = 2 ∧ poolYears 20150312 = 3 := by decide
+
+def pool (accident sued : Date) : World :=
+  { World.base with accidentDate := some accident, knowableFrom := some accident, suedOn := some sued }
+
+/-- 기간의 끝날까지 청구하면 완성되지 않고, 그 다음 날이면 완성된다. -/
+example : ¬ PoolBarred (pool 20100401 20120401) := by
+  rintro ⟨a, s, c, ha, hs, hc, h⟩
+  simp [pool, World.base] at ha hs hc; subst ha; subst hs; subst hc; revert h; decide
+example : PoolBarred (pool 20100401 20120402) := ⟨_, _, _, rfl, rfl, rfl, by decide⟩
+example : ¬ PoolBarred (pool 20150312 20180312) := by
+  rintro ⟨a, s, c, ha, hs, hc, h⟩
+  simp [pool, World.base] at ha hs hc; subst ha; subst hs; subst hc; revert h; decide
+
+def suspension (g s : Date) : World :=
+  { World.base with sanction := some .suspend, groundDate := some g, sanctionDate := some s }
+
+/-- 업무정지의 제척기간: 사유 발생일부터 3년. 2006. 1. 30. 전의 사유는 그날부터 센다. -/
+example : SuspensionBarred (suspension 20100501 20130502) := ⟨rfl, _, _, rfl, rfl, by decide⟩
+example : ¬ SuspensionBarred (suspension 20100501 20130501) := by
+  rintro ⟨_, g, s, hg, hs, h⟩
+  simp [suspension, World.base] at hg hs; subst hg; subst hs; revert h; decide
+example : ¬ SuspensionBarred (suspension 20040101 20090130) := by
+  rintro ⟨_, g, s, hg, hs, h⟩
+  simp [suspension, World.base] at hg hs; subst hg; subst hs; revert h; decide
+example : SuspensionBarred (suspension 20040101 20090131) := ⟨rfl, _, _, rfl, rfl, by decide⟩
+
+/-- 결격사유가 되는 벌금: 300만원부터. -/
+def fined (a : Won) : World :=
+  { World.base with
+    fine := some a, finedVicariously := some false, finedOn := some 20200101, sanctionDate := some 20210101 }
+
+example : FinedUnderAct (fined 3000000) :=
+  ⟨rfl, ⟨_, rfl, Or.inl (by decide)⟩, _, _, rfl, rfl, by decide, by decide⟩
+example : ¬ FinedUnderAct (fined 2999999) := by
+  rintro ⟨_, ⟨a, ha, h | h⟩, _⟩
+  · simp [fined, World.base] at ha; subst ha; revert h; decide
+  · exact h
+
+/-- 말하지 않은 사실에서 결론이 나오지 않는다: 등록 여부만 아는 세계 가운데 약정이 무효인 것도 아닌 것도 있다. -/
+example : (∃ w, w.registered = some false ∧ AgreementVoid w) ∧ (∃ w, w.registered = some false ∧ ¬ AgreementVoid w) :=
+  ⟨⟨{ World.base with registered := some false, licensed := some false, object := some .land, pattern := some .repeated },
+      rfl, by simp [AgreementVoid, ObjectOk, Obj.Covered, Business]⟩,
+   ⟨{ World.base with registered := some false, pattern := some .casualOnce }, rfl, not_agreementVoid_of_once _ rfl⟩⟩
+
+/-- 고의로 횡령했더라도 자신이 당사자인 거래면 중개업자의 제30조 책임은 서지 않는다(경매 알선이 아니라고 인정된 경우). -/
+example (w : World) (h : w.dealRole = some .principal) (ha : w.auctionAid = some false) : ¬ BrokerLiable w :=
+  not_brokerLiable_of_act w (by
+    rintro (b | b)
+    · exact not_brokerageAct_of_principal w h b
+    · rw [ha] at b; cases b)
+
+/-- 고용했을 뿐인 중개업자에게는 과실상계가 되고, 고의로 저지른 본인에게는 안 된다. -/
+example (w : World) (h : w.victimCareless) (hd : w.defendantIsCulprit = some false) : Offset w := ⟨h, hd⟩
+example (w : World) (hd : w.defendantIsCulprit = some true) : ¬ Offset w := by
+  rintro ⟨_, h⟩; rw [hd] at h; cases h
+
+end VJK.Civil.Brokerage.Boundary

@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "broker33"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "broker33": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Brokerage",
+   "rules_module": "VerifiedJudgeKr.Civil.Brokerage.Rules",
+   "lean_ns": "VJK.Civil.Brokerage",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/broker33",
+   "rows": 0,
+   "tsv": []
   }
  }
 }

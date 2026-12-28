@@ -1,0 +1,377 @@
+{
+ "area": "broker33",
+ "title": "공인중개사 보수·책임 (공인중개사법 제2조·제3조·제9조·제25조·제30조·제32조·제33조·제38조·제39조, 옛 부동산중개업법)",
+ "lean_ns": "VJK.Civil.Brokerage",
+ "lean_dir": "VerifiedJudgeKr/Civil/Brokerage",
+ "rules_module": "VerifiedJudgeKr.Civil.Brokerage.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "fee_void": [
+   "ExcessVoid w",
+   "AgreementVoid w"
+  ],
+  "fee_ok": [
+   "¬ ExcessVoid w",
+   "¬ AgreementVoid w",
+   "Reducible w"
+  ],
+  "breach": [
+   "DutyBreach w",
+   "ExplanationBreach w",
+   "MisinformationBreach w"
+  ],
+  "no_breach": [
+   "¬ DutyBreach w"
+  ],
+  "liable": [
+   "BrokerLiable w",
+   "EmployeeLiable w",
+   "PoolLiable w",
+   "PoolLiable w ∧ ¬ PoolBarred w",
+   "PoolLiable w ∧ ¬ PoolVoid w",
+   "PoolLiable w ∧ ¬ RescissionBinds w",
+   "DutyBreach w",
+   "ExplanationBreach w",
+   "MisinformationBreach w",
+   "Art30Main w",
+   "Art30Place w",
+   "LiabilityAct w",
+   "BrokerageAct w"
+  ],
+  "not_liable": [
+   "¬ BrokerLiable w",
+   "¬ PoolLiable w",
+   "PoolBarred w",
+   "PoolVoid w"
+  ],
+  "defense_no": [
+   "¬ PoolVoid w",
+   "¬ RescissionBinds w",
+   "¬ PoolBarred w"
+  ],
+  "offset": [
+   "Offset w"
+  ],
+  "no_offset": [
+   "¬ Offset w"
+  ],
+  "guilty": [
+   "Violation w"
+  ],
+  "not_guilty": [
+   "¬ Violation w"
+  ],
+  "sanction_ok": [
+   "SanctionBase w",
+   "SanctionBase w ∧ ¬ w.abuse",
+   "GroundMet w"
+  ],
+  "sanction_no": [
+   "¬ SanctionBase w",
+   "SuspensionBarred w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "DutyBreach w",
+  "ExplanationBreach w",
+  "MisinformationBreach w",
+  "Art30Main w",
+  "Art30Place w",
+  "LiabilityAct w",
+  "BrokerageAct w",
+  "GroundMet w"
+ ],
+ "conclusion_ko": {
+  "fee_void": "보수 약정의 전부 또는 한도를 넘는 부분이 무효다",
+  "fee_ok": "보수 약정이 무효가 아니다",
+  "breach": "중개업자의 확인·설명의무 등 주의의무 위반이 있다",
+  "no_breach": "주의의무 위반이 없다",
+  "liable": "손해배상책임(공제금 지급책임)이 있다",
+  "not_liable": "손해배상책임(공제금 지급책임)이 없다",
+  "defense_no": "협회의 지급 거절 사유(무효·취소·시효)가 받아들여지지 않는다",
+  "offset": "과실상계를 한다",
+  "no_offset": "과실상계를 하지 않는다",
+  "guilty": "금지행위에 해당한다(죄가 성립한다)",
+  "not_guilty": "금지행위에 해당하지 않는다(죄가 성립하지 않는다)",
+  "sanction_ok": "등록취소·업무정지 처분이 적법하다",
+  "sanction_no": "등록취소·업무정지 처분이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "objectCovered",
+  "sociallyBrokerage",
+  "followThroughPlanned",
+  "asBusiness",
+  "voidThoughLicensed",
+  "unfairFee",
+  "dutyItem",
+  "otherBreach",
+  "negligent",
+  "onDuty",
+  "damage",
+  "causation",
+  "victimCareless",
+  "importantMatter",
+  "misled",
+  "paperBanned",
+  "oldFineRule",
+  "otherGround",
+  "abuse",
+  "capStated",
+  "knowableFrom"
+ ],
+ "rule_predicates": [
+  "Covered",
+  "ObjectOk",
+  "BrokerageAct",
+  "LiabilityAct",
+  "Business",
+  "leaseAmount",
+  "DealAmount",
+  "OverCap",
+  "ExcessVoid",
+  "AgreementVoid",
+  "Reducible",
+  "DutyItem",
+  "ExplanationBreach",
+  "MisinformationBreach",
+  "DutyBreach",
+  "Attributed",
+  "Fault",
+  "Art30Main",
+  "Art30Place",
+  "BrokerLiable",
+  "EmployeeLiable",
+  "PoolLiable",
+  "PoolVoid",
+  "RescissionBinds",
+  "poolYears",
+  "PoolBarred",
+  "PoolDefense",
+  "Offset",
+  "SecondOffice",
+  "Lending",
+  "Violation",
+  "FinedUnderAct",
+  "GroundMet",
+  "KindFits",
+  "SanctionBase",
+  "SuspensionBarred"
+ ],
+ "doctrines": {
+  "brokerage_objective": {
+   "text": "중개행위인지는 중개업자의 주관적 의사가 아니라 행위를 객관적으로 보아 사회통념상 거래의 알선·중개를 위한 행위로 인정되는지에 따른다",
+   "sources": [
+    "94다47261",
+    "2000다48098",
+    "2005다32197"
+   ]
+  },
+  "follow_through": {
+   "text": "계약 체결 뒤에도 이행이 원만하게 되도록 주선할 것이 예정되어 있으면 이행에 관여한 행위도 중개행위다",
+   "sources": [
+    "2005다55008",
+    "2012다102940",
+    "2012다42154"
+   ]
+  },
+  "principal_not_broker": {
+   "text": "직접 거래당사자가 된 것은 알선·중개가 아니다",
+   "sources": [
+    "2008다22276",
+    "2010다101486"
+   ]
+  },
+  "auction_aid": {
+   "text": "경매 대상 부동산의 권리분석·취득 알선은 제2조의 중개는 아니지만 손해배상책임의 중개행위에는 든다",
+   "sources": [
+    "2005다40853"
+   ]
+  },
+  "future_building": {
+   "text": "장차 건축될 특정 건물도 중개대상물이다. 당첨·공급될 수 있는 지위는 아니다",
+   "sources": [
+    "89도1885",
+    "2004도62",
+    "2010다16519",
+    "2011다23682",
+    "2011다77870",
+    "2013다14903"
+   ]
+  },
+  "goodwill": {
+   "text": "권리금의 대상인 유·무형의 재산적 가치는 중개대상물이 아니고 보수 한도도 적용되지 않는다",
+   "sources": [
+    "2005도6054",
+    "2008도9427"
+   ]
+  },
+  "real_estate_only": {
+   "text": "건축물은 민법상 부동산에 해당하는 것에 한정된다",
+   "sources": [
+    "2008도9427"
+   ]
+  },
+  "excess_void": {
+   "text": "보수 한도를 정한 규정은 강행법규이고 한도를 넘는 약정은 넘는 범위에서 무효다",
+   "sources": [
+    "2005다32159"
+   ]
+  },
+  "unlicensed_void": {
+   "text": "자격 없이 개설등록을 하지 않고 중개업을 하면서 한 보수 약정은 무효다",
+   "sources": [
+    "2008다75119"
+   ]
+  },
+  "casual_once": {
+   "text": "우연한 기회에 단 1회 중개한 것은 업으로 한 것이 아니어서 약정이 무효가 아니고, 과다하면 감액할 수 있다",
+   "sources": [
+    "2010다86525"
+   ]
+  },
+  "true_owner": {
+   "text": "처분하려는 사람이 진정한 권리자인지도 조사·확인할 의무가 있다",
+   "sources": [
+    "92다55350",
+    "2007다44156"
+   ]
+  },
+  "other_tenancies": {
+   "text": "다가구주택 임대차를 중개할 때 다른 임차인의 보증금, 임대차의 시기·종기 등을 확인·설명해야 한다",
+   "sources": [
+    "2011다63857"
+   ]
+  },
+  "misinformation": {
+   "text": "설명할 의무가 없는 사항이라도 그릇된 정보를 확인하지 않은 채 진실인 것처럼 전달하면 주의의무 위반이다",
+   "sources": [
+    "98다30667",
+    "2008다42836"
+   ]
+  },
+  "fee_irrelevant": {
+   "text": "보수를 받지 않았어도 확인·설명의무는 소멸하지 않는다",
+   "sources": [
+    "2001다71484"
+   ]
+  },
+  "paper_without_deal": {
+   "text": "중개하지 않은 거래의 계약서 등을 작성·교부해서는 안 된다",
+   "sources": [
+    "2009다78863"
+   ]
+  },
+  "broker_only": {
+   "text": "제30조의 책임을 지는 사람은 중개업자에 한정된다",
+   "sources": [
+    "2007다44156"
+   ]
+  },
+  "employee_own": {
+   "text": "중개보조원 자신도 불법행위책임을 진다",
+   "sources": [
+    "2006다29945",
+    "2011다77870"
+   ]
+  },
+  "pool_place": {
+   "text": "사무소 제공으로 인한 책임도 공제의 대상이다",
+   "sources": [
+    "2005다58069"
+   ]
+  },
+  "pool_void": {
+   "text": "공제계약 당시 사고의 발생 여부가 확정되어 있지 않아야 공제계약이 유효하다",
+   "sources": [
+    "2010다93035",
+    "2014다212926"
+   ]
+  },
+  "pool_rescission": {
+   "text": "협회는 기망을 이유로 한 취소를 가지고, 이를 알았거나 알 수 있었던 경우가 아닌 거래당사자에게 대항하지 못한다",
+   "sources": [
+    "2010다93035"
+   ]
+  },
+  "pool_limitation": {
+   "text": "공제금청구권의 시효는 공제사고의 발생을 알았거나 알 수 있었던 때부터 진행한다",
+   "sources": [
+    "2011다53249"
+   ]
+  },
+  "offset_employer": {
+   "text": "고의의 불법행위에 가담하지 않은 중개업자에 대한 청구에서는 피해자의 과실을 참작한다",
+   "sources": [
+    "2008다22276",
+    "2011다21143"
+   ]
+  },
+  "offset_client": {
+   "text": "거래관계의 조사·확인을 게을리한 의뢰인의 부주의도 과실상계의 사유다",
+   "sources": [
+    "2012다69654"
+   ]
+  },
+  "exploiter_no_offset": {
+   "text": "피해자의 부주의를 이용해 고의로 불법행위를 한 사람은 과실상계를 주장하지 못한다",
+   "sources": [
+    "2005다32197"
+   ]
+  },
+  "fee_must_be_paid": {
+   "text": "보수를 현실로 받지 않고 약속·요구에 그쳤으면 중개업이 아니다",
+   "sources": [
+    "2006도4842",
+    "2010도16970"
+   ]
+  },
+  "any_name": {
+   "text": "사례비 등 명목을 묻지 않고 한도를 넘으면 위반이고, 받은 때 기수가 된다",
+   "sources": [
+    "2004도4136"
+   ]
+  },
+  "price_important": {
+   "text": "가격에 관한 사항도 거래상의 중요사항일 수 있다",
+   "sources": [
+    "2007도9149"
+   ]
+  },
+  "self_deal": {
+   "text": "직접 거래의 금지는 중개의뢰를 받았고 의뢰받은 거래의 직접 상대방이 된 경우에 적용된다",
+   "sources": [
+    "2005도4494"
+   ]
+  },
+  "lending_substance": {
+   "text": "등록증·자격증의 대여는 무자격자가 실질적으로 그 명의로 중개업무를 하게 한 것이다",
+   "sources": [
+    "2006도9334",
+    "2012도4542"
+   ]
+  },
+  "second_office": {
+   "text": "다른 중개사무소는 표시·차단·집기를 갖춘 독립된 공간이어야 하고, 등록기준에 맞는 건물일 필요는 없다",
+   "sources": [
+    "2003도7508",
+    "2004도7264"
+   ]
+  },
+  "vicarious_fine": {
+   "text": "양벌규정으로 받은 벌금은 등록 결격사유가 아니다",
+   "sources": [
+    "2007두26568"
+   ]
+  },
+  "sign_and_seal": {
+   "text": "서명 및 날인은 둘 다 해야 한다",
+   "sources": [
+    "2008두16698"
+   ]
+  }
+ }
+}

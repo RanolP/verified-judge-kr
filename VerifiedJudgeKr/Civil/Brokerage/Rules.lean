@@ -1,0 +1,738 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 공인중개사 보수·책임: 공인중개사법 제2조·제3조·제9조·제25조·제30조·제32조·제33조·제38조·제39조와 옛 부동산중개업법 (명제 규칙)
+
+조문 원문은 싣지 않는다. 참조와 시행일은 `docs/broker33/rules.json`, `docs/broker33/versions.md`에 있다.
+
+법의 이름과 조 번호는 다음과 같이 바뀌었다.
+* 부동산중개업법(옛 법): 정의 제2조, 중개대상물 제3조, 개설등록 제4조, 고용인 제6조, 금지행위 제15조, 신의성실 제16조,
+  확인·설명 제17조, 손해배상 제19조, 수수료 제20조, 등록취소·업무정지 제22조·제23조, 공제 제35조의2, 벌칙 제38조.
+* 공인중개사의 업무 및 부동산 거래신고에 관한 법률: 2005. 7. 29. 법률 제7638호 전부개정, 2006. 1. 30. 시행.
+* 공인중개사법: 2014. 1. 28. 법률 제12374호, 2014. 7. 29. 시행. "중개업자"가 "개업공인중개사", "수수료"가 "보수"로 바뀌었다.
+
+이 파일은 세 가지를 구분한다.
+
+1. **원자 사실**(`World`의 값 필드): 판결문의 인정사실 문장이 직접 말하는 것.
+2. **평가적 원시 술어**(`World`의 `Prop` 필드와 `docs/broker33/rules.json`의 `evaluative` 목록).
+3. **규칙**(이 파일의 정의): 1·2에서 결론으로 가는 조문과 판례 법리. `[법리]`는 판례에서 온 것이다.
+
+값 필드가 `none`이면 "판결문이 말하지 않는다"는 뜻이다. 정리는 모든 `w : World`에 대한 것이므로, 말하지 않은 사실에서는
+부정 결론도 긍정 결론도 나오지 않는다.
+-/
+
+namespace VJK.Civil.Brokerage
+
+/-! ## 원자 사실의 어휘 -/
+
+/-- 중개한 거래의 목적물(사실). -/
+inductive Obj
+  /-- 토지. -/
+  | land
+  /-- 이미 있는 건축물(민법상 부동산인 것). -/
+  | building
+  /-- 특정 동·호수에 대해 피분양자가 선정되었거나 분양계약이 체결된 뒤의, 장차 건축될 건물(분양권). -/
+  | designatedUnit
+  /-- 동·호수 추첨 전이지만 분양받는 것 자체는 보장되어 있고 대상 아파트 전체의 건축이 완료된 세대. -/
+  | assuredUnit
+  /-- 추첨에 당첨되거나 일정한 요건을 갖추면 분양·공급받을 수 있는 지위(입주권, 대토권, 조합원으로 충원될 지위). -/
+  | chance
+  /-- 토지에 정착하지 않아 민법상 부동산이 아닌 구조물. -/
+  | movableStructure
+  /-- 영업시설·비품, 거래처·신용·노하우·점포 위치의 이점 등 유·무형의 재산적 가치(권리금). -/
+  | goodwill
+  deriving Repr, DecidableEq
+
+/-- 행위자가 그 거래에서 한 구실(사실). -/
+inductive DealRole
+  /-- 다른 사람들 사이의 거래를 알선했다. -/
+  | intermediary
+  /-- 자신이 거래의 직접 당사자(매도인·매수인·임대인·임차인)가 되었다. -/
+  | principal
+  deriving Repr, DecidableEq
+
+/-- 문제 된 행위의 단계(사실). -/
+inductive Stage
+  /-- 계약의 체결을 알선하는 단계. -/
+  | forming
+  /-- 계약 체결 뒤 대금 지급·인도·등기 등 이행에 관여한 단계. -/
+  | performance
+  deriving Repr, DecidableEq
+
+/-- 거래를 알선한 횟수·모습(사실). -/
+inductive Pattern
+  /-- 우연한 기회에 단 한 번 했다. -/
+  | casualOnce
+  /-- 여러 번 계속·반복해서 했다. -/
+  | repeated
+  deriving Repr, DecidableEq
+
+/-- 책임을 지는지 문제 된 사람(사실). -/
+inductive Defendant
+  /-- 개업공인중개사(중개업자). -/
+  | broker
+  /-- 행위를 한 소속공인중개사·중개보조원 자신. -/
+  | employee
+  /-- 개업공인중개사도 그 고용인도 아닌 사람. -/
+  | nonBroker
+  /-- 공제사업을 하는 협회. -/
+  | association
+  deriving Repr, DecidableEq
+
+/-- 손해를 일으킨 행위를 한 사람(사실). -/
+inductive Actor
+  /-- 개업공인중개사 자신. -/
+  | broker
+  /-- 그가 고용한 소속공인중개사·중개보조원. -/
+  | employee
+  /-- 그 밖의 사람(등록증을 빌린 사람, 사무소를 쓴 사람 등). -/
+  | outsider
+  deriving Repr, DecidableEq
+
+/-- 손해를 입은 사람(사실). -/
+inductive Victim
+  /-- 중개된 거래의 당사자. -/
+  | party
+  /-- 거래당사자가 아닌 제3자. -/
+  | third
+  deriving Repr, DecidableEq
+
+/-- 중개의뢰인의 쪽(사실). -/
+inductive Side
+  /-- 권리를 취득하려는 의뢰인(매수인·임차인 등). -/
+  | acquirer
+  /-- 권리를 이전하려는 의뢰인(매도인·임대인 등). -/
+  | transferor
+  deriving Repr, DecidableEq
+
+/-- 확인·설명이 문제 된 사항(사실: 무엇에 관한 것인가). -/
+inductive Item
+  /-- 소재지·면적·용도·구조 등 기본 사항, 목적물의 상태. -/
+  | condition
+  /-- 입지. -/
+  | location
+  /-- 권리관계: 소유권·저당권·전세권·임차권·신탁·소송 등. 처분하려는 사람이 진정한 권리자(대리인)인지도 든다. -/
+  | rights
+  /-- 다가구주택에 이미 살고 있는 다른 임차인의 보증금과 임대차의 시기·종기. -/
+  | otherTenancies
+  /-- 토지이용계획, 공법상 거래규제·이용제한. -/
+  | restriction
+  /-- 주택 임대차의 관리비, 임대인의 정보 제시 의무·최우선변제, 전입세대확인서, 임대보증금 보증(2024년에 더한 사항). -/
+  | leaseInfo2024
+  /-- 그 밖의 사항. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 공소가 제기된 죄 또는 문제 된 금지행위. 괄호는 옛 부동산중개업법의 조항이다. -/
+inductive Charge
+  /-- 등록 없이 중개업을 한 죄: 제48조 제1호·제9조(옛 제38조 제1항 제1호·제4조). -/
+  | unregistered
+  /-- 보수·실비를 초과하여 금품을 받는 행위: 제33조 제1항 제3호(옛 제15조 제2호). -/
+  | overFee
+  /-- 거래상의 중요사항에 관한 거짓된 언행: 제33조 제1항 제4호(옛 제15조 제1호). -/
+  | falseWords
+  /-- 양도·알선이 금지된 부동산의 분양·임대와 관련 있는 증서의 매매 중개 등: 제33조 제1항 제5호(옛 제15조 제4호). -/
+  | bannedPaper
+  /-- 중개의뢰인과 직접 거래하거나 쌍방을 대리하는 행위: 제33조 제1항 제6호(옛 제15조 제5호). -/
+  | selfDeal
+  /-- 등록증·성명·상호를 빌려주는 행위: 제19조 제1항, 제49조 제1항 제7호. -/
+  | lending
+  /-- 둘 이상의 중개사무소를 두는 행위: 제13조 제1항, 제49조 제1항 제4호(옛 제11조 제1항). -/
+  | secondOffice
+  deriving Repr, DecidableEq
+
+/-- 처분의 종류(사실). -/
+inductive Sanction
+  /-- 반드시 하여야 하는 등록취소: 제38조 제1항. -/
+  | mustRevoke
+  /-- 할 수 있는 등록취소: 제38조 제2항. -/
+  | mayRevoke
+  /-- 업무정지: 제39조 제1항. -/
+  | suspend
+  deriving Repr, DecidableEq
+
+/-- 처분사유로 든 것(사실: 처분청이 무엇을 사유로 들었는가). -/
+inductive Ground
+  /-- 이 법을 위반하여 벌금형을 받은 결격사유: 제38조 제1항 제3호, 제10조 제1항 제11호. -/
+  | finedUnderAct
+  /-- 등록증 대여 등: 제38조 제1항 제6호. -/
+  | lending
+  /-- 업무정지기간 중의 중개업무: 제38조 제1항 제7호. -/
+  | workedWhileSuspended
+  /-- 둘 이상의 중개사무소: 제38조 제2항 제2호. -/
+  | secondOffice
+  /-- 제33조 제1항의 금지행위(`charge`가 어느 것인지 말한다): 제38조 제2항 제9호. -/
+  | prohibitedAct
+  /-- 확인·설명서의 미교부·미보존: 제39조 제1항 제6호. -/
+  | noStatement
+  /-- 확인·설명서나 거래계약서에 서명 및 날인을 하지 않음: 제39조 제1항 제7호·제9호. -/
+  | noSignature
+  /-- 그 밖의 사유. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
+structure World where
+  -- 목적물과 행위
+  /-- 거래의 목적물. -/
+  object : Option Obj
+  /-- 경매 대상 부동산에 대한 권리분석 및 취득의 알선이었는지. -/
+  auctionAid : Option Bool
+  /-- 행위자의 구실. -/
+  dealRole : Option DealRole
+  /-- 행위의 단계. -/
+  stage : Option Stage
+  /-- 다른 사람의 의뢰를 받았는지. -/
+  requested : Option Bool
+  /-- 거래를 알선한 횟수·모습. -/
+  pattern : Option Pattern
+  /-- 행위한 날(중개·계약·손해를 일으킨 행위). -/
+  actDate : Option Date
+  -- 지위
+  /-- 중개사무소 개설등록을 했는지. -/
+  registered : Option Bool
+  /-- 공인중개사 자격이 있는지. -/
+  licensed : Option Bool
+  /-- 개업공인중개사·소속공인중개사·중개보조원·법인의 사원이나 임원(개업공인중개사등)인지. -/
+  isBrokerEtc : Option Bool
+  -- 보수
+  /-- 중개대상물의 중개에 대한 보수로 약정한 금액(의뢰인 한쪽). -/
+  feeAgreed : Option Won
+  /-- 중개대상물의 중개에 대한 보수·사례 등 명목으로 현실로 받은 금액(의뢰인 한쪽). 권리금의 대가가 섞여 얼마인지 가를
+  수 없으면 `none`이다. -/
+  feeReceived : Option Won
+  /-- 보수를 현실로 받았는지. 약속·요구에 그쳤으면 `some false`. -/
+  feeActuallyReceived : Option Bool
+  /-- [평가] 법원이 말한 법정 한도액(조례 등으로 계산한 값). -/
+  capStated : Option Won
+  /-- 목적물이 주택도, 시행규칙 제20조 제4항 제1호의 오피스텔도 아닌지. -/
+  nonHousing : Option Bool
+  /-- 매매대금 등 거래금액(임대차가 아닌 거래). -/
+  salePrice : Option Won
+  /-- 임대차 보증금. -/
+  deposit : Option Won
+  /-- 월 차임. -/
+  monthlyRent : Option Won
+  -- 확인·설명
+  /-- 문제 된 사항. -/
+  item : Option Item
+  /-- 의뢰인의 쪽. -/
+  clientSide : Option Side
+  /-- 그 사항(또는 자료 요구에 불응한 사실)을 설명했는지. -/
+  explained : Option Bool
+  /-- 중개를 의뢰받은 날. -/
+  requestDate : Option Date
+  /-- 주택 임대차의 중개인지. -/
+  housingLease : Option Bool
+  /-- 사실과 다른 정보를 의뢰인에게 전달했는지. -/
+  wrongInfo : Option Bool
+  /-- 전달한 정보가 맞는지 확인했는지. -/
+  verified : Option Bool
+  /-- 의뢰인이 그 정보를 믿고 계약했는지. -/
+  reliedOn : Option Bool
+  /-- 자기가 중개하지 않은 계약인데 거래계약서 등을 작성·교부했는지. -/
+  paperedWithoutDeal : Option Bool
+  /-- 의뢰인이 중개보수를 지급했는지(결론에 쓰이지 않는다). -/
+  feePaid : Option Bool
+  -- 손해배상·공제
+  /-- 책임이 문제 된 사람. -/
+  defendant : Option Defendant
+  /-- 손해를 일으킨 행위를 한 사람. -/
+  actor : Option Actor
+  /-- 손해를 입은 사람. -/
+  victim : Option Victim
+  /-- 거래당사자의 돈을 횡령·편취하는 등 고의로 손해를 입혔는지. -/
+  misappropriated : Option Bool
+  /-- 자기의 중개사무소를 그 행위의 장소로 제공했는지. -/
+  placeProvided : Option Bool
+  /-- 개업공인중개사가 협회의 공제에 가입했고 공제기간 안의 사고인지. -/
+  poolCovered : Option Bool
+  /-- 공제계약 당시 공제사고의 발생 여부가 이미 확정되어 있었는지. -/
+  accidentSettled : Option Bool
+  /-- 협회가 개업공인중개사의 기망을 이유로 공제계약을 취소했는지. -/
+  poolRescinded : Option Bool
+  /-- 거래당사자가 그 기망을 알았거나 알 수 있었는지. -/
+  partyKnewFraud : Option Bool
+  /-- 공제사고가 발생한 날. -/
+  accidentDate : Option Date
+  /-- [평가] 청구권자가 공제사고의 발생을 알았거나 알 수 있었던 날. -/
+  knowableFrom : Option Date
+  /-- 공제금을 재판상 청구한 날. -/
+  suedOn : Option Date
+  /-- 책임이 문제 된 사람이 고의의 불법행위를 스스로 저질렀거나 가담했는지. -/
+  defendantIsCulprit : Option Bool
+  -- 형사·금지행위
+  /-- 문제 된 죄·금지행위. -/
+  charge : Option Charge
+  /-- 거짓된 말이나 행동을 했는지. -/
+  falseStatement : Option Bool
+  /-- 거래당사자 쌍방을 대리했는지. -/
+  dualAgent : Option Bool
+  /-- 자격이나 등록이 없는 사람이 그 명의로 중개업무를 실제로 수행했는지. -/
+  outsiderWorked : Option Bool
+  /-- 중개업자가 그것을 알고 있었는지. -/
+  knewOutsider : Option Bool
+  /-- 등록한 사무소 밖에 따로 둔 곳에 중개사무소임을 알 수 있는 표시가 있었는지. -/
+  signShown : Option Bool
+  /-- 그곳이 외부와 차단된 공간이었는지. -/
+  enclosed : Option Bool
+  /-- 그곳에 사무집기가 있었는지. -/
+  furnished : Option Bool
+  -- 행정처분
+  /-- 처분의 종류. -/
+  sanction : Option Sanction
+  /-- 처분사유. -/
+  ground : Option Ground
+  /-- 처분사유가 생긴 날. -/
+  groundDate : Option Date
+  /-- 처분한 날. -/
+  sanctionDate : Option Date
+  /-- 업무정지 기간(개월). -/
+  suspendMonths : Option Nat
+  /-- 받은 벌금액. -/
+  fine : Option Won
+  /-- 그 벌금이 고용인의 위반행위 때문에 양벌규정으로 받은 것인지. -/
+  finedVicariously : Option Bool
+  /-- 벌금형을 받은 날. -/
+  finedOn : Option Date
+  /-- 업무정지기간의 첫날과 끝날. -/
+  suspendedFromTo : Option (Date × Date)
+  /-- 업무정지기간에 했다는 중개업무의 날. -/
+  workDate : Option Date
+  /-- 서류에 서명했는지. -/
+  signed : Option Bool
+  /-- 서류에 날인했는지. -/
+  sealed : Option Bool
+  /-- 확인·설명서를 교부했는지. -/
+  statementGiven : Option Bool
+  -- 평가적 원시 술어
+  /-- [평가] 목적물이 제3조의 중개대상물이다(`object`로 정해지지 않을 때). -/
+  objectCovered : Prop
+  /-- [평가][법리] 행위를 객관적으로 보아 사회통념상 거래의 알선·중개를 위한 행위로 인정된다(94다47261, 2005다32197). -/
+  sociallyBrokerage : Prop
+  /-- [평가][법리] 계약상 의무가 원만하게 이행되도록 주선할 것이 예정되어 있었다(2005다55008). -/
+  followThroughPlanned : Prop
+  /-- [평가] 알선을 업으로 했다(`pattern`으로 정해지지 않을 때). -/
+  asBusiness : Prop
+  /-- [평가] 자격은 있으나 등록하지 않은 사람의 보수 약정도 무효다(확인한 판결이 없어 열어 둔다). -/
+  voidThoughLicensed : Prop
+  /-- [평가] 보수가 부당하게 과다하여 신의성실·형평의 원칙에 반한다. -/
+  unfairFee : Prop
+  /-- [평가] 그 사항이 확인·설명할 사항이다(`item`으로 정해지지 않을 때). -/
+  dutyItem : Prop
+  /-- [평가] 아래 규칙이 담지 않은 다른 모습의 주의의무 위반이 있다. 결론 자체이므로 긍정하는 증명의 전제로 쓰지 않는다. -/
+  otherBreach : Prop
+  /-- [평가] 행위자에게 고의 또는 과실이 있다. -/
+  negligent : Prop
+  /-- [평가] 소속공인중개사·중개보조원의 행위가 업무상 행위다. -/
+  onDuty : Prop
+  /-- [평가] 재산상 손해가 생겼다. -/
+  damage : Prop
+  /-- [평가] 그 행위와 손해 사이에 인과관계가 있다. -/
+  causation : Prop
+  /-- [평가] 피해자에게 손해의 발생·확대에 관한 과실이 있다. -/
+  victimCareless : Prop
+  /-- [평가] 거짓된 언행의 대상이 거래상의 중요사항이다. -/
+  importantMatter : Prop
+  /-- [평가] 그 언행으로 중개의뢰인의 판단을 그르치게 했다. -/
+  misled : Prop
+  /-- [평가] 관계 법령에서 양도·알선이 금지된 부동산의 분양·임대 등과 관련 있는 증서다. -/
+  paperBanned : Prop
+  /-- [평가] 벌금액의 하한이 없던 때의 결격사유 조항이 적용된다. -/
+  oldFineRule : Prop
+  /-- [평가] `Ground.other`로 든 처분사유가 있다. -/
+  otherGround : Prop
+  /-- [평가] 재량권을 일탈·남용했다. -/
+  abuse : Prop
+
+/-! ## 중개대상물: 제3조, 시행령 제2조 -/
+
+/-- 목적물의 종류만으로 중개대상물인지 정해지는 범위.
+* 토지, 건축물 그 밖의 토지의 정착물.
+* [법리] 장차 건축될 건물도 동·호수가 특정되어 피분양자가 선정되거나 분양계약이 체결된 뒤에는 든다(2004도62, 2011다77870).
+  추첨 전이라도 분양이 보장되고 건축이 완료되었으면 든다(2010다16519).
+* [법리] 당첨·공급될 수 있는 지위는 들지 않는다(89도1885, 2011다23682, 2013다14903).
+* [법리] 민법상 부동산이 아닌 구조물과 권리금의 대상인 재산적 가치는 들지 않는다(2008도9427, 2005도6054). -/
+def Obj.Covered : Obj → Prop
+  | .land | .building | .designatedUnit | .assuredUnit => True
+  | .chance | .movableStructure | .goodwill => False
+
+/-- 거래의 목적물이 중개대상물이다. -/
+def ObjectOk (w : World) : Prop :=
+  match w.object with
+  | some o => o.Covered
+  | none => w.objectCovered
+
+/-! ## 중개행위: 제2조 제1호, 제30조 제1항 -/
+
+/-- 중개행위다(제2조 제1호의 "중개").
+* 목적물이 중개대상물이고, 다른 사람 사이의 거래를 알선했다. 자신이 직접 당사자가 된 거래는 알선이 아니다
+  ([법리] 2010다101486, 2008다22276).
+* [법리] 계약 체결의 알선이거나, 체결 뒤의 행위라도 이행의 주선이 예정되어 있었으면 든다(2005다55008, 2012다102940,
+  2012다42154). 그 밖의 경우는 객관적으로 보아 사회통념상 알선·중개를 위한 행위인지에 따른다(2005다32197).
+  중개업자의 주관적 의사는 묻지 않는다. -/
+def BrokerageAct (w : World) : Prop :=
+  ObjectOk w ∧ w.dealRole = some .intermediary ∧
+    (w.stage = some .forming ∨ (w.stage = some .performance ∧ w.followThroughPlanned) ∨ w.sociallyBrokerage)
+
+/-- 손해배상책임(제30조, 옛 제19조)에서 말하는 중개행위다.
+[법리] 경매 대상 부동산의 권리분석 및 취득의 알선은 제2조의 "중개"는 아니지만(2001도790) 여기에는 든다(2005다40853). -/
+def LiabilityAct (w : World) : Prop := BrokerageAct w ∨ w.auctionAid = some true
+
+/-- 업으로 했다. [법리] 우연한 기회에 단 한 번 한 것은 업으로 한 것이 아니다(2010다86525). -/
+def Business (w : World) : Prop :=
+  match w.pattern with
+  | some .casualOnce => False
+  | some .repeated => True
+  | none => w.asBusiness
+
+/-! ## 보수: 제32조, 시행규칙 제20조(옛 제20조) -/
+
+/-- 임대차의 거래금액: 시행규칙 제20조 제5항 제1호.
+보증금에 월 차임의 100배를 더하고, 그 합이 5천만원 미만이면 월 차임의 70배를 더한다(2006. 6. 15. 건설교통부령 제521호,
+같은 날 이후 체결한 임대차부터. 부칙 ②). -/
+def leaseAmount (deposit monthly : Won) : Won :=
+  if deposit + monthly * 100 < 50000000 then deposit + monthly * 70 else deposit + monthly * 100
+
+/-- 거래금액이 `a`다. 임대차는 2006. 6. 15. 이후의 것만 계산한다. -/
+def DealAmount (w : World) (a : Won) : Prop :=
+  w.salePrice = some a ∨
+  ∃ d m t, w.deposit = some d ∧ w.monthlyRent = some m ∧ w.actDate = some t ∧ 20060615 ≤ t ∧ a = leaseAmount d m
+
+/-- 금액 `f`가 법정 한도를 넘는다.
+* 법원이 말한 한도액보다 크다(주택은 시·도 조례가 정하므로 여기서 계산하지 않는다).
+* 주택 외의 중개대상물은 거래금액의 1천분의 9를 넘는다(시행규칙 제20조 제4항 제2호. 2006. 1. 30. 시행 뒤의 거래만 계산한다). -/
+def OverCap (w : World) (f : Won) : Prop :=
+  (∃ c, w.capStated = some c ∧ c < f) ∨
+  (w.nonHousing = some true ∧ ∃ a t, DealAmount w a ∧ w.actDate = some t ∧ 20060130 ≤ t ∧ 9 * a < 1000 * f)
+
+/-- 보수 약정 가운데 한도를 넘는 부분이 무효다.
+[법리] 한도를 정한 규정은 강행법규여서 한도를 넘는 약정은 그 넘는 범위에서 무효다(2005다32159).
+[법리] 중개대상물이 아닌 권리금 등의 거래에는 한도가 적용되지 않는다(2005도6054). -/
+def ExcessVoid (w : World) : Prop :=
+  ObjectOk w ∧ ∃ f, (w.feeAgreed = some f ∨ w.feeReceived = some f) ∧ OverCap w f
+
+/-- 등록 없이 한 중개의 보수 약정이 전부 무효다.
+[법리] 공인중개사 자격이 없는 사람이 개설등록 없이 중개업을 하면서 한 보수 약정은 강행법규 위반으로 무효다(2008다75119).
+업으로 한 것이 아니면 무효가 아니다(2010다86525). -/
+def AgreementVoid (w : World) : Prop :=
+  ObjectOk w ∧ w.registered = some false ∧ (w.licensed = some false ∨ w.voidThoughLicensed) ∧ Business w
+
+/-- [법리] 무효가 아닌 약정도 보수가 부당하게 과다하면 상당한 범위로 감액된다(2010다86525). -/
+def Reducible (w : World) : Prop := ¬ AgreementVoid w ∧ w.unfairFee
+
+/-! ## 확인·설명의무: 제25조, 제29조 제1항, 시행령 제21조(옛 제16조·제17조) -/
+
+/-- 확인·설명할 사항이다.
+* 상태·입지·권리관계, 법령에 따른 거래·이용제한은 법률이 직접 든다(제25조 제1항 제1호·제2호, 옛 제17조 제1항).
+  [법리] 권리관계에는 처분하려는 사람이 진정한 권리자인지도 든다(92다55350, 2007다44156).
+* [법리] 다가구주택의 일부를 임차할 때 다른 임차인의 보증금과 임대차의 시기·종기도 든다(2011다63857).
+* 관리비, 정보 제시 의무 등은 주택 임대차에만, 2024. 7. 10. 이후 의뢰받은 것부터 든다(대통령령 제34401호 부칙 제1조·제2조).
+* 그 밖의 사항과 목적이 적히지 않은 사항은 `dutyItem` 판단을 받는다. -/
+def DutyItem (w : World) : Prop :=
+  match w.item with
+  | some .condition | some .location | some .rights | some .otherTenancies | some .restriction => True
+  | some .leaseInfo2024 => w.housingLease = some true ∧ ∃ d, w.requestDate = some d ∧ 20240710 ≤ d
+  | some .other | none => w.dutyItem
+
+/-- 확인·설명의무를 위반했다: 권리를 취득하려는 의뢰인에게 그 사항을 설명하지 않았다. -/
+def ExplanationBreach (w : World) : Prop :=
+  DutyItem w ∧ w.clientSide = some .acquirer ∧ w.explained = some false
+
+/-- [법리] 설명할 의무가 없는 사항이라도, 그릇된 정보를 제대로 확인하지 않은 채 진실인 것처럼 전달해 의뢰인이 믿고 계약했으면
+선량한 관리자의 주의의무 위반이다(98다30667, 2008다42836). -/
+def MisinformationBreach (w : World) : Prop :=
+  w.wrongInfo = some true ∧ w.verified = some false ∧ w.reliedOn = some true
+
+/-- 중개업자의 의무 위반이 있다.
+[법리] 중개하지 않은 거래의 계약서 등을 작성·교부한 것도 위반이다(2009다78863).
+보수를 받았는지는 묻지 않는다([법리] 2001다71484). -/
+def DutyBreach (w : World) : Prop :=
+  ExplanationBreach w ∨ MisinformationBreach w ∨ w.paperedWithoutDeal = some true ∨ w.otherBreach
+
+/-! ## 손해배상책임: 제30조 제1항·제2항, 제15조 제2항(옛 제19조, 제6조 제5항) -/
+
+/-- 행위가 개업공인중개사의 행위로 귀속된다: 스스로 했거나, 고용한 사람이 업무상 했다(제15조 제2항). -/
+def Attributed (w : World) : Prop :=
+  w.actor = some .broker ∨ (w.actor = some .employee ∧ w.onDuty)
+
+/-- 고의 또는 과실이 있다. 의무 위반이 인정되면 과실도 있는 것으로 둔다. -/
+def Fault (w : World) : Prop := w.misappropriated = some true ∨ DutyBreach w ∨ w.negligent
+
+/-- 개업공인중개사에게 제30조 제1항의 책임을 물을 요건: 중개행위를 하면서 고의·과실로 거래당사자에게 재산상 손해를 입혔다. -/
+def Art30Main (w : World) : Prop :=
+  Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party ∧ w.damage ∧ w.causation
+
+/-- 제30조 제2항의 요건: 자기의 중개사무소를 다른 사람의 중개행위의 장소로 제공해 거래당사자에게 손해를 입혔다.
+고의·과실은 문언에 없다. 1993. 12. 27. 법률 제4628호가 새로 두었다(2005다58069). 그 법의 시행일은 원문을 보지 못해
+공포일을 하한으로 둔다. -/
+def Art30Place (w : World) : Prop :=
+  w.placeProvided = some true ∧ w.actor = some .outsider ∧ LiabilityAct w ∧ w.victim = some .party ∧
+  w.damage ∧ w.causation ∧ ∃ d, w.actDate = some d ∧ 19931227 ≤ d
+
+/-- 개업공인중개사가 제30조에 따라 손해배상책임을 진다.
+[법리] 책임을 지는 사람은 개업공인중개사에 한정된다(2007다44156). -/
+def BrokerLiable (w : World) : Prop :=
+  w.defendant = some .broker ∧ (Art30Main w ∨ Art30Place w)
+
+/-- [법리] 소속공인중개사·중개보조원 자신도 불법행위자로서 책임을 진다. 제15조 제2항은 그 책임을 면하게 하지 않는다
+(2006다29945, 2011다77870). -/
+def EmployeeLiable (w : World) : Prop :=
+  w.defendant = some .employee ∧ w.actor = some .employee ∧ Fault w ∧ w.damage ∧ w.causation
+
+/-! ## 공제: 제30조 제3항, 제42조(옛 제19조 제3항, 제35조의2) -/
+
+/-- 협회가 공제금을 지급할 본문 요건: 공제에 가입한 개업공인중개사가 제30조 제1항 또는 제2항의 책임을 진다.
+[법리] 제2항의 책임도 공제의 대상이다(2005다58069). 공제계약의 무효·취소와 시효는 `PoolDefense`에 따로 둔다. -/
+def PoolLiable (w : World) : Prop :=
+  w.defendant = some .association ∧ w.poolCovered = some true ∧ (Art30Main w ∨ Art30Place w)
+
+/-- [법리] 공제계약 당시 공제사고의 발생 여부가 확정되어 있었으면 공제계약은 무효다. 장래 사고를 일으킬 의도가 있었다는
+것만으로는 무효가 아니다(2010다93035, 2014다212926). -/
+def PoolVoid (w : World) : Prop := w.accidentSettled = some true
+
+/-- [법리] 협회가 기망을 이유로 공제계약을 취소해도, 거래당사자가 그 기망을 알았거나 알 수 있었던 경우가 아니면
+대항하지 못한다(2010다93035). -/
+def RescissionBinds (w : World) : Prop := w.poolRescinded = some true ∧ w.partyKnewFraud = some true
+
+/-- 공제금청구권의 시효 햇수: 상법 제662조(제664조로 공제에 준용). 2015. 3. 12. 전에 생긴 청구권은 2년, 그 뒤는 3년
+(법률 제12397호 부칙 제1조·제2조 제1항·제4항). -/
+def poolYears (accident : Date) : Nat := if 20150312 ≤ accident then 3 else 2
+
+/-- 공제금청구권의 시효가 완성된 뒤에 청구했다.
+[법리] 시효는 청구권자가 공제사고의 발생을 알았거나 알 수 있었던 때부터 진행한다(2011다53249). 중단 사유는 옮기지 않았다. -/
+def PoolBarred (w : World) : Prop :=
+  ∃ a s c, w.accidentDate = some a ∧ w.knowableFrom = some s ∧ w.suedOn = some c ∧ s + poolYears a * 10000 < c
+
+/-- 협회가 지급을 거절할 사유가 있다. -/
+def PoolDefense (w : World) : Prop := PoolVoid w ∨ RescissionBinds w ∨ PoolBarred w
+
+/-! ## 과실상계: 민법 제763조·제396조 -/
+
+/-- 과실상계를 한다.
+[법리] 중개의뢰인에게 거래관계를 조사·확인할 책임을 게을리한 부주의가 있으면 참작한다(2012다69654).
+[법리] 피해자의 부주의를 이용해 고의로 불법행위를 한 바로 그 사람은 과실상계를 주장하지 못하지만(2005다32197),
+고용했을 뿐 가담하지 않은 중개업자에 대한 청구에서는 참작한다(2008다22276, 2011다21143). -/
+def Offset (w : World) : Prop := w.victimCareless ∧ w.defendantIsCulprit = some false
+
+/-! ## 금지행위와 벌칙: 제33조, 제48조, 제49조(옛 제15조, 제38조) -/
+
+/-- 등록한 사무소 밖의 다른 중개사무소를 두었다: 제13조 제1항.
+[법리] 등록기준에 맞는 건물일 필요는 없지만, 중개사무소임을 알 수 있는 표시와 함께 외부와 차단되고 사무집기를 갖춘 독립된
+공간이어야 한다(2003도7508, 2004도7264). -/
+def SecondOffice (w : World) : Prop :=
+  w.signShown = some true ∧ w.enclosed = some true ∧ w.furnished = some true
+
+/-- 등록증(성명·상호)을 빌려주었다: 제19조 제1항.
+[법리] 무자격자가 실질적으로 그 명의로 중개업무를 수행하게 한 것이어야 하고, 경영 관여나 투자·이익분배만으로는 안 된다.
+외관이 아니라 실질로 본다(2006도9334, 2012도4542). 무자격자가 한 일이 중개행위여야 한다(2012도4542). -/
+def Lending (w : World) : Prop :=
+  w.outsiderWorked = some true ∧ w.knewOutsider = some true ∧ BrokerageAct w
+
+/-- 죄 또는 금지행위의 요건을 갖췄다. 고의와 위법성·책임 조각사유는 따로 보지 않는다.
+* 무등록 중개업: 의뢰를 받아 보수를 받고 중개를 업으로 했다. [법리] 보수를 현실로 받지 않고 약속·요구에 그쳤으면 중개업이
+  아니다(2006도4842, 2010도16970).
+* 초과 보수: [법리] 사례비·수고비 등 명목을 묻지 않고, 받은 때에 기수가 되며 뒤에 돌려주어도 같다(2004도4136).
+* 거짓된 언행: [법리] 중요사항에는 가격에 관한 사항도 든다(2007도9149).
+* 직접 거래: [법리] 중개의뢰를 받았어야 하고, 의뢰받은 거래의 직접 상대방이 되어야 한다(2005도4494). -/
+def Violation (w : World) : Prop :=
+  match w.charge with
+  | some .unregistered =>
+      w.registered = some false ∧ w.requested = some true ∧ BrokerageAct w ∧ Business w ∧ w.feeActuallyReceived = some true
+  | some .overFee =>
+      w.isBrokerEtc = some true ∧ ObjectOk w ∧ ∃ f, w.feeReceived = some f ∧ OverCap w f
+  | some .falseWords =>
+      w.isBrokerEtc = some true ∧ w.falseStatement = some true ∧ w.importantMatter ∧ w.misled
+  | some .bannedPaper => w.isBrokerEtc = some true ∧ w.paperBanned ∧ w.dealRole = some .intermediary
+  | some .selfDeal =>
+      w.isBrokerEtc = some true ∧ w.requested = some true ∧ (w.dealRole = some .principal ∨ w.dualAgent = some true)
+  | some .lending => Lending w
+  | some .secondOffice => SecondOffice w
+  | none => False
+
+/-! ## 등록취소·업무정지: 제38조, 제39조(옛 제22조, 제23조) -/
+
+/-- 이 법을 위반하여 벌금형을 받은 결격사유가 있다: 제10조 제1항 제11호(제38조 제1항 제3호).
+300만원 이상의 벌금이고(하한이 없던 때의 조항이 적용되면 액수를 묻지 않는다) 선고받고 3년이 지나지 않았다.
+[법리] 고용인의 위반행위로 양벌규정에 따라 받은 벌금은 들지 않는다(2007두26568). -/
+def FinedUnderAct (w : World) : Prop :=
+  w.finedVicariously = some false ∧ (∃ a, w.fine = some a ∧ (3000000 ≤ a ∨ w.oldFineRule)) ∧
+  ∃ f s, w.finedOn = some f ∧ w.sanctionDate = some s ∧ f ≤ s ∧ s ≤ f + 30000
+
+/-- 처분사유가 있다.
+[법리] "서명 및 날인"은 둘 다 해야 하므로 어느 하나라도 빠지면 사유가 된다(2008두16698). -/
+def GroundMet (w : World) : Prop :=
+  match w.ground with
+  | some .finedUnderAct => FinedUnderAct w
+  | some .lending => Lending w
+  | some .workedWhileSuspended =>
+      BrokerageAct w ∧ ∃ p d, w.suspendedFromTo = some p ∧ w.workDate = some d ∧ p.1 ≤ d ∧ d ≤ p.2
+  | some .secondOffice => SecondOffice w
+  | some .prohibitedAct =>
+      Violation w ∧ (w.charge = some .overFee ∨ w.charge = some .falseWords ∨ w.charge = some .bannedPaper ∨
+        w.charge = some .selfDeal)
+  | some .noStatement => w.statementGiven = some false
+  | some .noSignature => w.signed = some false ∨ w.sealed = some false
+  | some .other => w.otherGround
+  | none => False
+
+/-- 그 사유로 그 종류의 처분을 할 수 있다. 제38조 제2항의 사유는 업무정지 사유이기도 하다(제39조 제1항 제11호).
+업무정지는 6개월을 넘지 못한다(제39조 제1항). -/
+def KindFits (w : World) : Prop :=
+  match w.sanction, w.ground with
+  | some .mustRevoke, some g => g = .finedUnderAct ∨ g = .lending ∨ g = .workedWhileSuspended ∨ g = .other
+  | some .mayRevoke, some g => g = .secondOffice ∨ g = .prohibitedAct ∨ g = .other
+  | some .suspend, some g =>
+      (g = .secondOffice ∨ g = .prohibitedAct ∨ g = .noStatement ∨ g = .noSignature ∨ g = .other) ∧
+      ∃ m, w.suspendMonths = some m ∧ m ≤ 6
+  | _, _ => False
+
+/-- 처분의 본문 요건을 갖췄다. 재량권 일탈·남용과 제척기간은 따로 본다. -/
+def SanctionBase (w : World) : Prop := GroundMet w ∧ KindFits w
+
+/-- 업무정지를 할 수 있는 기간이 지났다: 제39조 제3항(2005. 12. 7. 법률 제7710호, 2006. 1. 30. 시행).
+사유가 생긴 날부터 3년이다. 시행 전에 생긴 사유는 시행일부터 3년이다(부칙 ②·③). -/
+def SuspensionBarred (w : World) : Prop :=
+  w.sanction = some .suspend ∧ ∃ g s, w.groundDate = some g ∧ w.sanctionDate = some s ∧
+    (if 20060130 ≤ g then g else 20060130) + 30000 < s
+
+/-! ## 규칙에 관한 일반 정리 -/
+
+theorem objectOk_of (w : World) {o : Obj} (h : w.object = some o) (hc : o.Covered) : ObjectOk w := by
+  simpa [ObjectOk, h] using hc
+
+theorem not_objectOk_of (w : World) {o : Obj} (h : w.object = some o) (hc : ¬ o.Covered) : ¬ ObjectOk w := by
+  simpa [ObjectOk, h] using hc
+
+/-- 계약 체결의 알선은 중개행위다. -/
+theorem brokerageAct_of_forming (w : World) (ho : ObjectOk w) (hr : w.dealRole = some .intermediary)
+    (hs : w.stage = some .forming) : BrokerageAct w := ⟨ho, hr, Or.inl hs⟩
+
+/-- 자신이 직접 당사자가 된 거래는 중개행위가 아니다. -/
+theorem not_brokerageAct_of_principal (w : World) (h : w.dealRole = some .principal) : ¬ BrokerageAct w := by
+  intro b; have := b.2.1; rw [h] at this; cases this
+
+/-- 중개대상물이 아니면 중개행위가 아니다. -/
+theorem not_brokerageAct_of_object (w : World) (h : ¬ ObjectOk w) : ¬ BrokerageAct w := fun b => h b.1
+
+/-- 우연한 한 번의 중개는 업으로 한 것이 아니어서 보수 약정이 전부 무효가 되지는 않는다. -/
+theorem not_agreementVoid_of_once (w : World) (h : w.pattern = some .casualOnce) : ¬ AgreementVoid w := by
+  intro v; have := v.2.2.2; simp [Business, h] at this
+
+/-- 중개대상물이 아닌 것의 거래에는 보수 한도가 적용되지 않는다. -/
+theorem not_excessVoid_of_object (w : World) (h : ¬ ObjectOk w) : ¬ ExcessVoid w := fun v => h v.1
+
+/-- 개업공인중개사가 아닌 사람은 제30조의 책임을 지지 않는다. -/
+theorem not_brokerLiable_of (w : World) {d : Defendant} (h : w.defendant = some d) (hd : d ≠ .broker) :
+    ¬ BrokerLiable w := by
+  intro b; have := b.1; rw [h] at this; cases this; exact hd rfl
+
+/-- 손해배상책임의 중개행위가 아니면 제30조의 책임도 공제금 지급의무도 없다. -/
+theorem not_brokerLiable_of_act (w : World) (h : ¬ LiabilityAct w) : ¬ BrokerLiable w := by
+  rintro ⟨_, h1 | h2⟩
+  · exact h h1.2.1
+  · exact h h2.2.2.1
+
+theorem not_poolLiable_of_act (w : World) (h : ¬ LiabilityAct w) : ¬ PoolLiable w := by
+  rintro ⟨_, _, h1 | h2⟩
+  · exact h h1.2.1
+  · exact h h2.2.2.1
+
+/-- 보수를 현실로 받지 않았으면 무등록 중개업의 죄가 되지 않는다. -/
+theorem not_violation_of_unpaid (w : World) (hc : w.charge = some .unregistered)
+    (h : w.feeActuallyReceived = some false) : ¬ Violation w := by
+  simp [Violation, hc, h]
+
+/-- 양벌규정으로 받은 벌금은 결격사유가 아니다. -/
+theorem not_fined_of_vicarious (w : World) (h : w.finedVicariously = some true) : ¬ FinedUnderAct w := by
+  intro f; have := f.1; rw [h] at this; cases this
+
+/-- 보수를 지급했는지는 확인·설명의무에 영향이 없다. -/
+theorem dutyBreach_feePaid (w : World) (b : Option Bool) :
+    DutyBreach { w with feePaid := b } ↔ DutyBreach w := Iff.rfl
+
+/-- 서로 어긋나지 않는 빈 세계. 판례 파일의 모델은 여기서 필드를 바꿔 만든다. -/
+def World.base : World where
+  object := none
+  auctionAid := none
+  dealRole := none
+  stage := none
+  requested := none
+  pattern := none
+  actDate := none
+  registered := none
+  licensed := none
+  isBrokerEtc := none
+  feeAgreed := none
+  feeReceived := none
+  feeActuallyReceived := none
+  capStated := none
+  nonHousing := none
+  salePrice := none
+  deposit := none
+  monthlyRent := none
+  item := none
+  clientSide := none
+  explained := none
+  requestDate := none
+  housingLease := none
+  wrongInfo := none
+  verified := none
+  reliedOn := none
+  paperedWithoutDeal := none
+  feePaid := none
+  defendant := none
+  actor := none
+  victim := none
+  misappropriated := none
+  placeProvided := none
+  poolCovered := none
+  accidentSettled := none
+  poolRescinded := none
+  partyKnewFraud := none
+  accidentDate := none
+  knowableFrom := none
+  suedOn := none
+  defendantIsCulprit := none
+  charge := none
+  falseStatement := none
+  dualAgent := none
+  outsiderWorked := none
+  knewOutsider := none
+  signShown := none
+  enclosed := none
+  furnished := none
+  sanction := none
+  ground := none
+  groundDate := none
+  sanctionDate := none
+  suspendMonths := none
+  fine := none
+  finedVicariously := none
+  finedOn := none
+  suspendedFromTo := none
+  workDate := none
+  signed := none
+  sealed := none
+  statementGiven := none
+  objectCovered := False
+  sociallyBrokerage := False
+  followThroughPlanned := False
+  asBusiness := False
+  voidThoughLicensed := False
+  unfairFee := False
+  dutyItem := False
+  otherBreach := False
+  negligent := False
+  onDuty := False
+  damage := False
+  causation := False
+  victimCareless := False
+  importantMatter := False
+  misled := False
+  paperBanned := False
+  oldFineRule := False
+  otherGround := False
+  abuse := False
+
+end VJK.Civil.Brokerage
