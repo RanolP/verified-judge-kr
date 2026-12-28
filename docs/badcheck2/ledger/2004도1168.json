@@ -1,0 +1,144 @@
+{
+ "case": "2004도1168",
+ "area": "badcheck2",
+ "module": "C2004Do1168",
+ "source": "형사/대법원/대법원_2004-07-22_2004도1168.md",
+ "source_sha256": "c44413f8b3d44a01ed6ca9087d88226c456767219ba4d6547b08f5bba5a2c4cb",
+ "court": "대법원",
+ "date": "2004-07-22",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1] 부정수표단속법 제4조 / [2] 부정수표단속법 제4조 / [3] 부정수표단속법 제4조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 김홍엽",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】 서울중앙지법 2004. 2. 11. 선고 2003노8731 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】부정수표단속법(이하 '법'이라 한다) 제4조는 수표의 유통기능을 보장하기 위하여 수표금액의 지급 또는 거래정지처분을 면탈할 목적으로 금융기관에 허위신고를 한 자를 처벌하는 규정으로서, 금융기관에 허위신고를 한 때에 기수가 되는바(대법원 1972. 5. 9. 선고 72도570 판결 참조), 그 규정의 취지나 내용에 비추어 보면 법 제4조 위반죄의 성립에 있어, 반드시 수표가 적법하게 지급제시되어 허위신고를 한 발행인이 수표금의 지급의무를 실제로 부담하게 되는 것을 전제로 하는 것은 아니라고 해석함이 상당하다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "그러므로 피고인이 2000. 11. 4. 공소외 1에 대하여 부담하고 있는 7억 원의 채무의 지급 또는 담보를 위하여 이 사건 수표를 발행하였고, 공소외 1은 2003. 1. 15. 공소외 2에게 채무의 담보를 위하여 이 사건 수표를 양도하여 공소외 2가 이 사건 수표를 2003. 4. 1. 지급제시함에 따라 한미은행 ○○○지점 당좌담당 행원인 공소외 3이 같은 해 4. 2. 피고인의 예금잔액 부족을 확인하고 피고인에게 통보하자 피고인이 조신원을 찾아가서 수표금액의 지급 또는 거래정지 처분을 면탈할 목적으로 '이 사건 수표를 수령한 사실도 이를 발행한 사실도 없다'고 허위신고를 한 이상, 이 사건 수표의 발행일이 보충되지 아니한 채 제시되었다고 하더라도 법 제4조 위반죄가 성립한다고 보아야 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "같은 취지의 원심의 판단은 정당하고, 거기에 상고이유의 주장과 같은 법 제4조 위반죄의 법리를 오해하거나, 심리를 다하지 아니하여 판결에 영향을 미친 위법이 있다 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 이강국(재판장) 유지담(주심) 배기원 김용담",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2004도1168-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "발행일이 보충되지 않은 채 제시된 수표에 관한 허위신고가 제4조의 죄가 되는지",
+   "court_conclusion": "guilty",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "부정수표단속법 제4조",
+     "prop": "w.charge = .falseReport"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "같은 해 4. 2. 피고인의 예금잔액 부족을 확인하고 피고인에게 통보하자 피고인이 조신원을 찾아가서",
+     "prop": "∃ d, w.actDate = some d ∧ 20030402 ≤ d"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "피고인이 2000. 11. 4. 공소외 1에 대하여 부담하고 있는 7억 원의 채무의 지급 또는 담보를 위하여 이 사건 수표를 발행하였고",
+     "prop": "w.reporter = some .drawer"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "한미은행 ○○○지점 당좌담당 행원인 공소외 3이 같은 해 4. 2. 피고인의 예금잔액 부족을 확인하고 피고인에게 통보하자 피고인이 조신원을 찾아가서",
+     "prop": "w.reportedToBank = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "'이 사건 수표를 수령한 사실도 이를 발행한 사실도 없다'고 허위신고를 한 이상",
+     "prop": "w.reportFalse = some true"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "'이 사건 수표를 수령한 사실도 이를 발행한 사실도 없다'고 허위신고를 한 이상",
+     "prop": "w.knewFalse"
+    },
+    {
+     "name": "a2",
+     "src": "s8",
+     "quote": "수표금액의 지급 또는 거래정지 처분을 면탈할 목적으로",
+     "prop": "w.evadePurpose"
+    }
+   ],
+   "doctrines_used": [
+    "false_report_no_valid_presentment"
+   ],
+   "model": "charge := .falseReport\nactDate := some 20030402\nreporter := some .drawer\nreportedToBank := some true\nreportFalse := some true\nknewFalse := True\nevadePurpose := True",
+   "conclusion": {
+    "src": "s8",
+    "quote": "법 제4조 위반죄가 성립한다고 보아야 할 것이다"
+   },
+   "status": "proved",
+   "goal": "Offense w",
+   "proof": "obtain ⟨d, hd, hle⟩ := hf.f2\nsimp only [Offense, InForce, ActSince, hf.f1, hd]\nexact ⟨Nat.le_trans (by decide) hle, Or.inl hf.f3, hf.f4, hf.f5, ha.a1, ha.a2⟩",
+   "note": "다툰 점은 발행일이 보충되지 않은 채 제시된 것이 제4조의 죄를 막는지이다. 신고일은 적혀 있지 않아 통보일(2003. 4. 2.) 이후라고만 옮겼다. \"조신원\"은 앞의 당좌담당 행원을 가리키는 것으로 읽었다. 발행명의인인지는 피고인이 발행했고 피고인의 예금잔액 부족을 확인해 피고인에게 통보했다는 구절에서 읽었다. a1은 스스로 발행한 수표를 발행한 사실이 없다고 \"허위신고\"했다는 판단에서 받았고 다투어지지 않았다.",
+   "same_case_doctrine": [
+    "false_report_no_valid_presentment"
+   ]
+  }
+ ]
+}

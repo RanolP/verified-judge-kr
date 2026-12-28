@@ -1,0 +1,156 @@
+{
+ "case": "2006도8738",
+ "area": "badcheck2",
+ "module": "C2006Do8738",
+ "source": "형사/대법원/대법원_2007-05-10_2006도8738.md",
+ "source_sha256": "bc532ff2c8e5ca69411714794c5081aef5c8bebbf1fe02d38eb6f6728edf653f",
+ "court": "대법원",
+ "date": "2007-05-10",
+ "title": "사기·부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인 및 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 인천지법 2006. 11. 17. 선고 2006노964 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "1. 피고인의 상고이유에 대하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "기록에 비추어 살펴보면, 원심이 그 채택 증거에 의하여 그 판시와 같이 인정한 사실을 근거로 들어 피고인이 2004. 3. 5.부터 2004. 9. 14.까지 사이에 수회에 걸쳐 피해자로부터 합계 3,530만 원을 편취한 사실을 인정하여, 이를 다투는 피고인의 주장을 배척한 것은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 사실오인의 위법은 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "2. 검사의 상고이유에 대하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "부정수표단속법이 규정하는 수표의 발행이라 함은 수표용지에 수표의 기본요건을 작성하여 상대방에 교부하는 행위를 일컫는다 할 것이고, 이미 적법하게 발행된 수표의 발행일자 등을 수표 소지인의 양해 아래 정정하는 수표문언의 사후 정정행위는 수표의 발행행위와는 서로 구별되는 것으로서 수표 발행일의 사후 정정행위는 부정수표단속법에서 규정하는 수표의 발행이라고 할 수 없다(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "대법원 1995. 12. 22. 선고 95도1263 판결,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "2000. 9. 5. 선고 2000도2840 판결 등 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s13",
+   "text": "이러한 법리에 비추어 기록을 살펴보면, 피고인이 이 사건 수표를 발행한 이후 거래정지처분을 받았음에도",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "공소외인으로부터 금원을 차용하면서 이에 대한 담보를 추가로 제공하기 위하여",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "공소외인이 소지하고 있던 이 사건 수표를 건네받아 그 액면금을 증액함과 아울러 발행일자를 고쳤다고 할지라도 이는 단순한 수표문언의 사후 정정행위에 불과하여",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "부정수표단속법 제2조 제1항이 규정하는 수표의 발행에 해당되지 아니한다고 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "따라서 원심이 같은 취지로 이 부분 공소사실을 무죄로 판단한 것은 정당하고, 거기에 상고이유의 주장과 같이 부정수표단속법에 관한 법리를 오해한 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "3. 결 론",
+   "class": "procedure"
+  },
+  {
+   "id": "s19",
+   "text": "그러므로 상고를 모두 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s20",
+   "text": "대법관 안대희(재판장) 김영란 김황식(주심) 이홍훈",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2006도8738-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "거래정지처분 뒤 이미 발행된 수표의 액면금·발행일을 고친 것이 제2조 제1항의 발행인지",
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s17",
+    "quote": "이 부분 공소사실을 무죄로 판단한 것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s16",
+     "quote": "부정수표단속법 제2조 제1항",
+     "prop": "w.charge = .illegal"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "이 사건 수표를 건네받아 그 액면금을 증액함과 아울러 발행일자를 고쳤다",
+     "prop": "w.act = some .corrected",
+     "note": "구절은 \"고쳤다고 할지라도\"로 이어지지만 기록에 비추어 본 이 사건 행위를 말한다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "issue_is_delivery"
+   ],
+   "model": "charge := .illegal\nact := some .corrected",
+   "goal": "¬ Offense w",
+   "status": "proved",
+   "proof": "exact not_offense_of_not_issued w (Or.inr hf.f1) (by simp [Issued, hf.f2])",
+   "same_case_doctrine": []
+  }
+ ]
+}
