@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "rehab152"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "rehab152": {
+   "lean_dir": "VerifiedJudgeKr/Civil/RehabFiling",
+   "rules_module": "VerifiedJudgeKr.Civil.RehabFiling.Rules",
+   "lean_ns": "VJK.Civil.RehabFiling",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/rehab152",
+   "rows": 63,
+   "tsv": []
   }
  }
 }

@@ -1,0 +1,498 @@
+{
+ "area": "rehab152",
+ "title": "회생채권 신고·실권 (채무자회생법 제118조·제148조·제152조·제170조~제174조·제179조·제251조, 옛 회사정리법)",
+ "lean_ns": "VJK.Civil.RehabFiling",
+ "lean_dir": "VerifiedJudgeKr/Civil/RehabFiling",
+ "rules_module": "VerifiedJudgeKr.Civil.RehabFiling.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "common": [
+   "CommonClaim w"
+  ],
+  "rehab": [
+   "RehabClaim w",
+   "Rehab118 w",
+   "Rehab118 w ∧ ¬ TaxCommon w",
+   "Rehab118 w ∧ ¬ Bilateral w"
+  ],
+  "not_rehab": [
+   "¬ Rehab118 w"
+  ],
+  "forfeited": [
+   "Forfeited w",
+   "ForfeitBase w",
+   "ForfeitBase w ∧ ¬ TaxCommon w",
+   "ForfeitBase w ∧ ¬ DueProcess w"
+  ],
+  "survives": [
+   "¬ Forfeited w"
+  ],
+  "supplement_ok": [
+   "SupplementOK w"
+  ],
+  "supplement_bad": [
+   "¬ SupplementOK w"
+  ],
+  "route_ok": [
+   "RouteOK w",
+   "RouteBase w"
+  ],
+  "route_bad": [
+   "¬ RouteBase w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Rehab118 w",
+  "Rehab118 w ∧ ¬ TaxCommon w",
+  "Rehab118 w ∧ ¬ Bilateral w",
+  "ForfeitBase w",
+  "ForfeitBase w ∧ ¬ TaxCommon w",
+  "ForfeitBase w ∧ ¬ DueProcess w",
+  "RouteBase w"
+ ],
+ "conclusion_ko": {
+  "common": "공익채권이다",
+  "rehab": "회생채권(정리채권)이다",
+  "not_rehab": "개시 전의 원인으로 생긴 회생채권(정리채권)이 아니다",
+  "forfeited": "인가결정으로 실권(면책)되었다",
+  "survives": "실권되지 않았다",
+  "supplement_ok": "추후 보완신고를 받아들여야 한다",
+  "supplement_bad": "추후 보완신고가 허용되지 않는다",
+  "route_ok": "채권 확정 절차가 적법하다",
+  "route_bad": "채권 확정 절차(소·수계)가 부적법하거나 이익이 없다",
+  "undetermined": "이 쟁점의 결론을 내지 않았다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "mainCause",
+  "fromTrusteeAct",
+  "reciprocal",
+  "indispensable",
+  "adminCost",
+  "noFault",
+  "trusteeKnew",
+  "noExpect",
+  "harsh",
+  "openPoint"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "lastDay",
+  "monthEnd",
+  "WithinMonth",
+  "Before",
+  "CauseBefore",
+  "Rehab118",
+  "TrusteeAct",
+  "Bilateral",
+  "Restitution",
+  "UnjustAfter",
+  "SupplyGap",
+  "Supply20",
+  "NotDue",
+  "ListedTax",
+  "TaxCommon",
+  "WageCommon",
+  "WageDelayCommon",
+  "CommonClaim",
+  "RehabClaim",
+  "FiledBeforeHearing",
+  "NotFiled",
+  "Timely",
+  "FiledInMonth",
+  "Late152",
+  "Late153",
+  "DueProcess",
+  "Contingent",
+  "LateSettled",
+  "SupplementOK",
+  "Absent",
+  "ForfeitBase",
+  "Forfeited",
+  "Neglected",
+  "InWindow",
+  "Cured",
+  "RouteBase",
+  "RouteOK"
+ ],
+ "doctrines": {
+  "main_cause": {
+   "text": "회생채권은 내용이 확정되지 않았거나 변제기가 개시 뒤여도 주요한 발생 원인이 개시 전에 갖추어져 있으면 된다",
+   "sources": [
+    "2012다114851",
+    "2011다109388"
+   ]
+  },
+  "defect_accrual": {
+   "text": "하자보수에 갈음하는 손해배상청구권은 하자가 발생하여 보수가 필요하게 된 때 성립한다",
+   "sources": [
+    "99다55632"
+   ]
+  },
+  "joint_tort_reimburse": {
+   "text": "공동불법행위자 사이의 구상금채권은 공동 면책이 개시 뒤여도 공동불법행위가 개시 전이면 회생채권이다",
+   "sources": [
+    "2014다82439"
+   ]
+  },
+  "tax_accrual": {
+   "text": "조세채권이 정리채권인지는 개시결정 전에 과세요건이 충족되어 성립했는지로 정한다",
+   "sources": [
+    "81누6"
+   ]
+  },
+  "tax_filing_limit": {
+   "text": "조세채권은 신고기간의 제한이 없고 늦어도 심리를 위한 관계인집회가 끝나기 전까지 신고하면 된다",
+   "sources": [
+    "80누232"
+   ]
+  },
+  "due_process": {
+   "text": "절차를 알지 못해 신고하지 못했고 관리인이 채권을 알거나 쉽게 알 수 있었는데 목록에 적지 않았으면 인가로 실권되지 않고, 절차를 안 날부터 1월 안에 보완할 수 있다",
+   "sources": [
+    "2011그256"
+   ]
+  },
+  "due_process_tax": {
+   "text": "위 법리는 조세채권에도 같다",
+   "sources": [
+    "2023두63079"
+   ]
+  },
+  "contingent_reimburse": {
+   "text": "구상금채권이 관계인집회 뒤 생겼고 신고를 기대할 수 없었으면 사유가 끝난 뒤 1월 안에 보완할 수 있다",
+   "sources": [
+    "2014다82439"
+   ]
+  },
+  "late_no_objection": {
+   "text": "일반조사기일에서 함께 조사하는 데 이의가 없으면 추완신고의 흠이 치유된다",
+   "sources": [
+    "99마2081"
+   ]
+  },
+  "late_examined": {
+   "text": "법원이 추완신고를 받아들여 특별조사기일에서 조사했으면 확정 절차에서 추완 요건을 다툴 수 없다",
+   "sources": [
+    "90다카19906"
+   ]
+  },
+  "no_fault_broad": {
+   "text": "실권이 가혹하면 책임질 수 없는 사유를 넓게 해석한다",
+   "sources": [
+    "99마2081"
+   ]
+  },
+  "neglect_window": {
+   "text": "안 날부터 1월이 지나기 전에 절차가 종결되면 보완신고를 게을리했다고 할 수 없다",
+   "sources": [
+    "2023다249685"
+   ]
+  },
+  "unconfirmed_no_forfeit": {
+   "text": "인가 전에 절차가 폐지되면 신고하지 않은 채권도 실권되지 않는다",
+   "sources": [
+    "98다20202"
+   ]
+  },
+  "penalty_not_140": {
+   "text": "과징금은 제140조 제1항의 청구권이 아니어서 실권 대상이다",
+   "sources": [
+    "2013두5159"
+   ]
+  },
+  "supply_20_days": {
+   "text": "신청 전 20일은 신청일을 산입하지 않고 역산한다",
+   "sources": [
+    "2019다243420"
+   ]
+  },
+  "statutory_due": {
+   "text": "제9호의 납부기한은 법정납부기한이다",
+   "sources": [
+    "2010두27523"
+   ]
+  },
+  "extended_due": {
+   "text": "납부기한이 적법하게 연장되었으면 연장된 기한으로 본다",
+   "sources": [
+    "2005다32418"
+   ]
+  },
+  "wage_delay": {
+   "text": "관리인이 개시 후 임금·퇴직금 지급을 지체하여 생긴 손해배상청구권은 공익채권이고, 개시 전 지체로 생긴 것은 회생채권이다",
+   "sources": [
+    "2013다64908"
+   ]
+  },
+  "wage_delay_same_day": {
+   "text": "개시결정 당일부터 생긴 지연손해금은 공익채권이다",
+   "sources": [
+    "2026마6750"
+   ]
+  },
+  "wage_converted": {
+   "text": "임금·퇴직금을 분할지급 약정금으로 바꾸었어도 임금·퇴직금의 성질을 가진다",
+   "sources": [
+    "2026마6750"
+   ]
+  },
+  "reciprocal_contract": {
+   "text": "쌍무계약은 양쪽 채무가 대가관계에 있고 성립·이행·존속상 견련성을 갖는 것이다",
+   "sources": [
+    "2013다16305",
+    "2013다204140"
+   ]
+  },
+  "deemed_election": {
+   "text": "심리를 위한 관계인집회가 끝날 때까지 해제·해지하지 않으면 이행을 선택한 것으로 본다",
+   "sources": [
+    "2010마122"
+   ]
+  },
+  "no_early_takeover": {
+   "text": "이의채권이 되기 전에 미리 한 수계신청은 부적법하다",
+   "sources": [
+    "2012다31789"
+   ]
+  },
+  "early_takeover_cured": {
+   "text": "미리 한 수계신청의 흠은 그 뒤 요건이 갖추어지고 상대방이 이의하지 않는 등이며 실권이 가혹하면 치유된다",
+   "sources": [
+    "2025다215725"
+   ]
+  },
+  "late_takeover_bad": {
+   "text": "1월이 지난 뒤의 수계신청으로는 소가 부적법하다",
+   "sources": [
+    "99다52312"
+   ]
+  },
+  "no_new_suit": {
+   "text": "이의채권에 관하여 조사확정재판을 거치지 않고 새로 이행의 소나 확정의 소를 내는 것은 부적법하다",
+   "sources": [
+    "2011다10310"
+   ]
+  },
+  "settled_moot": {
+   "text": "이의 없이 확정되어 회생채권자표에 적히면 계속 중이던 소송은 소의 이익이 없다",
+   "sources": [
+    "2013다17971"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제118조",
+   "note": "회생채권",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "ab75320cb3db7ab2a6d3f3343d067b9c79a96306d3c3dfaff3665b914baf400f"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제121조",
+   "note": "쌍방미이행 쌍무계약의 해제·해지(제2항 공익채권)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "0c432d1cf3ee2e379ebbbbb59e72f3d44f252feae2feac849412227b8cd34079"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제147조",
+   "note": "목록",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "eb05a4997a6dffd5f9eabc98480222f4db41fd000f1d8fc402607a37efb06172"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제148조",
+   "note": "회생채권의 신고",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "2bd7c27af2f6896cf350cc0d936bcbbd7d14af26f4cb9a8bb53a09ce997276c1"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제151조",
+   "note": "신고의 의제",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "c776e7849adf5c6819ae5aba4dfb98a6440c20f43a1a0be6521491695592ed2d"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제152조",
+   "note": "신고의 추후 보완",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "3a3994f097362b28f70e65272496e784cce2e25cff3d44c8f59540c7f318e3d1"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제153조",
+   "note": "신고기간 경과 후 생긴 회생채권의 신고",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "fdb3d57ee02b7b87113a15075e118105114f76b927b6c01deaf3d9a063f7e26e"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제156조",
+   "note": "벌금·조세 등의 신고",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "182364c3a770031b511e39cab26603fa2853a22c6cf6879392995f2ae630e9e8"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제166조",
+   "note": "이의 없는 채권의 확정",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "ebb737bccad87ff07986c4a6e267766761ebc4d308d0ecaafdd3e7fc4c4ad187"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제168조",
+   "note": "기재의 효력",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "b66acff86ef762a056ad91046d971df634b226d214d5cbcd0ec6d14591c4caee"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제170조",
+   "note": "조사확정재판(제2항 1월)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "84462dd2d5da0517b2d97f1645ece3d937fd129742be03f2065f94b526d74441"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제171조",
+   "note": "이의의 소",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "abb5a4c25119cc3173e5c386d73f212b7cab57db3b72c74552de7f5318459a93"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제172조",
+   "note": "소송의 수계",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "3ee3df2666bec22572c4b9ac5c5e0de5e840ee7101ed6c8d3763cd21e6908060"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제173조",
+   "note": "주장의 제한(규칙으로 옮기지 않음)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "c394818ee91f9041bfafed7a658aaf76a0a35871e80603865335e70a0195bde8"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제174조",
+   "note": "집행권원 있는 채권(이의자가 다툼. titled로만 표시)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "55d6b64c4a823c7624b21996dff453f5e1639306ab360a0aa9d4301d8881276d"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제179조",
+   "note": "공익채권",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "5e3d106c7485a9ea14d6127ba348fb962e506a542c810c6aef0b8b2f50c9f83f"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제251조",
+   "note": "회생채권 등의 면책",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "0187ef69519b4d0d26b7e7107bd182c69c2b0d959f3d9345af5d7f4e07f3b485"
+    }
+   ]
+  },
+  {
+   "path": null,
+   "article": "옛 회사정리법 제102조·제103조·제125조·제127조·제138조·제147조·제149조·제157조·제208조·제241조",
+   "note": "legalize-kr에 법령 파일이 없다. 판결문이 적은 내용으로만 옮겼다.",
+   "versions": []
+  }
+ ]
+}
