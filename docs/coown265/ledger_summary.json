@@ -17,14 +17,18 @@
    "proved_weak": 1
   },
   "validation": {
-   "issues": 14,
-   "sentences_used": 22,
+   "issues": 25,
+   "sentences_used": 41,
    "lower_court_premises": 0,
-   "unproved": 14,
+   "unproved": 23,
    "unproved:other": 4,
-   "unproved:rule_gap": 6,
-   "unproved:court_undetermined": 3,
-   "unproved:no_facts": 1
+   "unproved:rule_gap": 12,
+   "unproved:court_undetermined": 5,
+   "unproved:no_facts": 2,
+   "partial": 2,
+   "proved": 2,
+   "assessments": 0,
+   "proved_pure": 2
   }
  }
 }
