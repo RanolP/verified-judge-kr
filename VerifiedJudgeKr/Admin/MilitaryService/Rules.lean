@@ -154,7 +154,8 @@ structure World where
   blocked : Option Bool
   /-- 담당자가 지연입영할 수 있는 마지막 날이라고 알려 준 날. -/
   toldLastDay : Option Date
-  /-- 그 안내 때문에 입영을 포기하거나 연기신청을 하지 못했다. -/
+  /-- 그 안내 때문에 입영을 포기하거나 연기신청을 하지 못했다. 인과에 관한 법원의 평가라 대장은 이것을 인정사실로 받지 않고
+  판단 전제(`Assessments`)로만 받는다. -/
   gaveUpByTold : Option Bool
   /-- 통지서를 기일 직전에 받아, 연기신청에 필요한 서류를 기일 전에 발급받지 못했다. -/
   postponeImpossible : Option Bool
@@ -365,7 +366,8 @@ def BlockedCause (w : World) : Prop :=
       ∃ o e l, w.offeredOn = some o ∧ w.enlistOn = some e ∧ lastDay w = some l ∧ e ≤ o ∧ dayNum o ≤ l))
 
 /-- 통지가 늦어 연기신청을 준비할 수 없었고, 담당자가 지연입영 마지막 날을 실제보다 이르게 알렸다.
-[법리] 두 사정이 함께 있으면 정당한 사유가 있다(2016도21545). -/
+[법리] 두 사정이 함께 있으면 정당한 사유가 있다(2016도21545). 안내 때문에 포기했다는 인과는 사실에서 끌어내지 않으므로,
+법원의 그 판단이 없으면 서지 않는다. -/
 def MisledCause (w : World) : Prop :=
   w.postponeImpossible = some true ∧ w.gaveUpByTold = some true ∧
   ∃ t l, w.toldLastDay = some t ∧ lastDay w = some l ∧ dayNum t < l
@@ -773,6 +775,10 @@ example : IllnessCause { World.base with illness := some .needsRest, illnessRepo
     ∧ ExcusedMistake { World.base with postponeGround := some true, postponeFiled := some true, toldPostponed := some true, postponeDenied := some false }
     ∧ ¬ ExcusedMistake { World.base with postponeGround := some true, postponeFiled := some true, toldPostponed := some true } := by
   simp [IllnessCause, ExcusedMistake, World.base]
+
+/-- 늦은 통지와 잘못된 안내가 있어도, 그 때문에 포기했다는 판단이 없으면 정당한 사유가 서지 않는다. -/
+example : ¬ MisledCause { World.base with service := some .social, enlistOn := some 20140113, toldLastDay := some 20140115, postponeImpossible := some true } := by
+  simp [MisledCause, World.base]
 
 /-- 소집처분이거나 1998년 전의 처분이거나 예외를 모르면 절차 누락만으로 위법이 되지 않는다. -/
 example : ¬ HearingMissing { World.base with priorHearing := some false, isCancellation := some false, hearingException := some false, disposedOn := some 20010101 }

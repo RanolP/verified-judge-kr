@@ -46,6 +46,7 @@
  },
  "whole_text_fields": [],
  "evaluative": [
+  "gaveUpByTold",
   "undeterminedReceipt",
   "undeterminedMissed",
   "undeterminedCause",

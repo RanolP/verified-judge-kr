@@ -127,15 +127,16 @@
      "src": "s10",
      "quote": "소집기일 연기신청에 필요한 병사용 진단서를 발급받지 못한 사실",
      "prop": "w.postponeImpossible = some true"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f6",
+     "name": "a1",
      "src": "s11",
-     "quote": "입영을 포기하거나 소집기일 연기신청을 하지 못하게 되었다고 보이므로",
+     "quote": "지연입영이 가능한 마지막 날을 2014. 1. 15. 13:00경으로 정하여 안내함으로써, 피고인이 병역법 제88조 제1항 제2호에 따라 2014. 1. 16.까지 지연입영이 가능함에도 입영을 포기하거나 소집기일 연기신청을 하지 못하게 되었다고 보이므로",
      "prop": "w.gaveUpByTold = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "misled",
     "civil_period"
@@ -143,10 +144,11 @@
    "model": "service := some .social\nnoticeOn := some 20140111\nenlistOn := some 20140113\ntoldLastDay := some 20140115\npostponeImpossible := some true\ngaveUpByTold := some true",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "refine not_evasion_of_cause w ?_\nrefine Or.inr (Or.inr (Or.inl ⟨hf.f5, hf.f6, 20140115, dayNum 20140116, hf.f4, ?_, by decide⟩))\nsimp [lastDay, graceDays, hf.f1, hf.f3, dayNum, weekday]",
+   "proof": "refine not_evasion_of_cause w ?_\nrefine Or.inr (Or.inr (Or.inl ⟨hf.f5, ha.a1, 20140115, dayNum 20140116, hf.f4, ?_, by decide⟩))\nsimp [lastDay, graceDays, hf.f1, hf.f3, dayNum, weekday]",
    "same_case_doctrine": [
     "misled"
-   ]
+   ],
+   "note": "a1은 결론 문단에서 법원이 내린 인과의 평가다. 결론(정당한 이유가 있다)보다 낮은 단계의 판단이라 판단 전제로 받고 센다."
   }
  ]
 }
