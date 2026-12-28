@@ -23,7 +23,7 @@ namespace I1
 [s47] 원문: "특정경제범죄가중처벌등에관한법률 제3조 제1항 제2호, 형법 제356조, 제355조 제1항, 제30조"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s47] 원문: "특정경제범죄가중처벌등에관한법률 제3조 제1항 제2호" -/
   f1 : w.law = .property
@@ -39,6 +39,10 @@ structure Findings (w : World) : Prop where
   f6 : w.endedOn = some 20011025
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.lowerOn = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.citedOldBefore = none
+  /-- [s15] 원문: "진흥기업을 위하여 업무상 보관하고 있었다" -/
+  f9 : w.victimsDiffer = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -46,11 +50,11 @@ structure Assessments (w : World) : Prop where
   a1 : w.baseCrime
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 2 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 1837627398, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1837627398, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5),
+    exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f9] at h; cases h⟩, Or.inr (Or.inl hf.f5),
       by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩
-  · simp only [Applies, hf.f1, hf.f6, hf.f7]
+  · simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]
     exact ⟨by decide, by decide⟩
 
 #assert_no_extra_axioms holding
@@ -65,10 +69,12 @@ def model : World :=
     multi := some false
     endedOn := some 20011025
     lowerOn := none
+    citedOldBefore := none
+    victimsDiffer := some false
     baseCrime := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -85,7 +91,7 @@ namespace I2
 **미증명** (no_facts): 순환: 다툰 점이 본죄의 성립뿐이라 baseCrime을 전제로 받지 않았다. 액수와 호(Meets)는 인정사실에서 증명된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s45] 원문: "특정경제범죄가중처벌등에관한법률 제3조 제1항 제2호" -/
   f1 : w.law = .property
@@ -101,14 +107,18 @@ structure Findings (w : World) : Prop where
   f6 : w.endedOn = some 20020316
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.lowerOn = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.citedOldBefore = none
+  /-- [s20] 원문: "진흥기업 예금" -/
+  f9 : w.victimsDiffer = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Meets w 2 := by
-  refine ⟨by simp [Covered, hf.f1, hf.f2], 1720000000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1720000000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5),
+    exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f9] at h; cases h⟩, Or.inr (Or.inl hf.f5),
       by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩
-  · simp only [Applies, hf.f1, hf.f6, hf.f7]
+  · simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]
     exact ⟨by decide, by decide⟩
 
 #assert_no_extra_axioms partial_holding
@@ -122,10 +132,12 @@ def model : World :=
     exhaustive := true
     multi := some false
     endedOn := some 20020316
-    lowerOn := none }
+    lowerOn := none
+    citedOldBefore := none
+    victimsDiffer := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

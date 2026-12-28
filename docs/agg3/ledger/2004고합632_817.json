@@ -320,6 +320,11 @@
      "name": "f9",
      "src": "whole",
      "prop": "w.lowerOn = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.citedOldBefore = none"
     }
    ],
    "assessments": [
@@ -330,7 +335,10 @@
      "prop": "w.baseCrime"
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "no_deduction",
+    "continuous"
+   ],
    "status": "unproved",
    "model": "law := .property\nbase := some .fraud\nacts := [⟨.cash 1692162000, .self, none, some 1088331000, none⟩]\nexhaustive := true\nmulti := some true\nvictimsDiffer := some false\nstartedOn := some 20020806\nendedOn := some 20020826\nbaseCrime := True",
    "note": "다툰 점: 범죄일람표 (1)과 (2)가 포괄일죄인지(검사는 범의와 방법이 다르다고 보아 따로 기소), 갚은 돈을 이득액에서 빼는지. 법원은 갚은 전액을 빼 603,831,000원으로 보았다. 규칙(2006도1614)은 갚은 돈을 빼지 않아 1,692,162,000원이 되지만 어느 쪽이든 제2호다. 부분 증명은 단일한 범의와 같은 방법을 가정하면 제2호가 된다는 조건문이고, 법원의 계산이 아니라 규칙의 합산액으로 선다. 날짜는 '2002. 8. 6.경', '2002. 8. 26.경'이다.",
@@ -338,7 +346,7 @@
    "unproved_reason": "순환: 범의의 단일성과 방법의 동일성(포괄일죄)이 검사와 법원의 견해가 갈린 점이라 s40의 평가를 전제로 받을 수 없다. 그것이 없으면 하나의 죄(OneCrime)가 서지 않는다. 이득액도 법원은 갚은 돈을 뺐지만 규칙은 빼지 않아 산정 방법이 다르다.",
    "partial": {
     "goal": "w.singleIntent ∧ w.sameMethod → Aggravated w 2",
-    "proof": "intro ⟨h1, h2⟩\nrefine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 1692162000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨h1, h2, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inl hf.f7, by rw [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f9]\n  exact ⟨by decide, by decide⟩"
+    "proof": "intro ⟨h1, h2⟩\nrefine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1692162000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨h1, h2, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inl hf.f7, by simp [coveredFrom, hf.f1, hf.f2, created]⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f9, hf.f10]\n  exact ⟨by decide, by decide⟩"
    },
    "same_case_doctrine": []
   }

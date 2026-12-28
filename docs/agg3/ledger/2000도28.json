@@ -147,10 +147,6 @@
    "unproved_reason": "대출금 액수(\"판시 금원\"이라고만 함)와 대출일을 말하는 구절이 없고 제3조의 몇 호를 적용했는지도 적지 않아 AmountIs와 Applies를 세울 수 없다. 포괄일죄 여부도 다툰 점이라 singleIntent·sameMethod를 전제로 받지 않았다(받으면 순환).",
    "note": "다툰 점: (1) 이득액이 대출금 전액인지, (2) 부실대출행위들이 포괄일죄인지, (3) 배임의 범의. 범의는 s9에서 따로 확정해 baseCrime으로 받았다. multi는 포괄일죄라는 말이 여러 행위를 전제한다는 뜻으로만 옮겼고 죄수 판단은 옮기지 않았다. 일부 상환액은 적혀 있지 않다.",
    "model": "law := .property\nbase := some .breach\nlowerOn := some 19991214\nmulti := some true\nbaseCrime := True",
-   "partial": {
-    "goal": "Covered w",
-    "proof": "simp [Covered, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": []
   }
  ]

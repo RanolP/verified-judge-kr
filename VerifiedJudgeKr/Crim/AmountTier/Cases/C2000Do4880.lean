@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: annual_sum
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "특정범죄가중처벌등에관한법률 제8조 제1항 제1호 위반" -/
   f1 : w.law = .tax
@@ -41,6 +41,8 @@ structure Findings (w : World) : Prop where
   f6 : w.endedOn = some 19970725
   /-- [s4] 원문: "서울고법 2000. 10. 10. 선고" -/
   f7 : w.lowerOn = some 20001010
+  /-- [s7] 원문: "피고인은 공소외 주식회사의 실질적 경영자로서" -/
+  f8 : w.outsider = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -48,9 +50,9 @@ structure Assessments (w : World) : Prop where
   a1 : w.baseCrime
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 1168428655, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1168428655, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨1997, hf.f5, by rw [hf.f3]; decide⟩
+    exact ⟨by rw [hf.f8]; decide, 1997, hf.f5, by rw [hf.f3]; decide, by decide⟩
   · simp only [Applies, hf.f1, hf.f6, hf.f7]
     exact ⟨by decide, by decide⟩
 
@@ -66,10 +68,11 @@ def model : World :=
     year := some 1997
     endedOn := some 19970725
     lowerOn := some 20001010
-    baseCrime := True }
+    baseCrime := True
+    outsider := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -86,7 +89,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: annual_sum
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "특정범죄가중처벌등에관한법률 제8조 제1항 제1호 위반" -/
   f1 : w.law = .tax
@@ -102,6 +105,8 @@ structure Findings (w : World) : Prop where
   f6 : w.endedOn = some 19980331
   /-- [s4] 원문: "서울고법 2000. 10. 10. 선고" -/
   f7 : w.lowerOn = some 20001010
+  /-- [s7] 원문: "피고인은 공소외 주식회사의 실질적 경영자로서" -/
+  f8 : w.outsider = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -109,9 +114,9 @@ structure Assessments (w : World) : Prop where
   a1 : w.baseCrime
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 3107046186, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 3107046186, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨1998, hf.f5, by rw [hf.f3]; decide⟩
+    exact ⟨by rw [hf.f8]; decide, 1998, hf.f5, by rw [hf.f3]; decide, by decide⟩
   · simp only [Applies, hf.f1, hf.f6, hf.f7]
     exact ⟨by decide, by decide⟩
 
@@ -127,10 +132,11 @@ def model : World :=
     year := some 1998
     endedOn := some 19980331
     lowerOn := some 20001010
-    baseCrime := True }
+    baseCrime := True
+    outsider := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

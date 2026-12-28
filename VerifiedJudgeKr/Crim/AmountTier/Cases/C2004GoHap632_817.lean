@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 순환: 범의의 단일성과 방법의 동일성(포괄일죄)이 검사와 법원의 견해가 갈린 점이라 s40의 평가를 전제로 받을 수 없다. 그것이 없으면 하나의 죄(OneCrime)가 서지 않는다. 이득액도 법원은 갚은 돈을 뺐지만 규칙은 빼지 않아 산정 방법이 다르다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "특정경제범죄가중처벌등에관한법률(이하 '특경법'이라 한다) 제3조 제1항" -/
   f1 : w.law = .property
@@ -45,6 +45,8 @@ structure Findings (w : World) : Prop where
   f8 : w.endedOn = some 20020826
   /-- [판결문 전체] 해당 표기가 없다. -/
   f9 : w.lowerOn = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f10 : w.citedOldBefore = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -54,10 +56,10 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.singleIntent ∧ w.sameMethod → Aggravated w 2 := by
   intro ⟨h1, h2⟩
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 1692162000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1692162000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨h1, h2, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inl hf.f7, by rw [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
-  · simp only [Applies, hf.f1, hf.f8, hf.f9]
+    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨h1, h2, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inl hf.f7, by simp [coveredFrom, hf.f1, hf.f2, created]⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
+  · simp only [Applies, hf.f1, hf.f8, hf.f9, hf.f10]
     exact ⟨by decide, by decide⟩
 
 #assert_no_extra_axioms partial_holding
@@ -76,7 +78,7 @@ def model : World :=
     baseCrime := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

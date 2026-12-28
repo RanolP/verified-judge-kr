@@ -48,9 +48,9 @@ structure Assessments (w : World) : Prop where
   a1 : w.baseCrime
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 50000000, ⟨1, 50000000, 2, 10⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], fun _ _ _ => Or.inr (Or.inr (Or.inl ⟨20020701, hf.f6, by decide⟩)), 50000000, ⟨1, 50000000, 2, 10⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
+    exact ⟨Or.inl ⟨hf.f5, by rw [hf.f1]; intro h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
   · simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]
     exact ⟨by decide, by decide, by decide⟩
 

@@ -206,8 +206,8 @@
    "note": "다툰 점: 건물 고가 매입 배임의 이득액이 매입가액 상당인지(산정할 수 있는지), 배임의 범의. 배임 성립은 s10에서 따로 확정했다. 이 쟁점은 1994. 8. 1. 매입(매매대금 9억 5,000만 원)이다. 매매대금은 법원이 이득액이 아니라고 했으므로 acts로 옮기지 않았다. 부분 증명은 산정 불능을 조건으로 남긴 것이고 결론을 증명한 것이 아니다. 두 매입을 \"각 업무상 배임행위\"라 하고 피고인 2에게 \"각\" 특정경제범죄법 위반죄라고 하여(s24) 매입마다 쟁점을 나누었다.",
    "model": "law := .property\nbase := some .breach\nlowerOn := some 20010622\nendedOn := some 19940801\nvictimsDiffer := some false\nbaseCrime := True",
    "partial": {
-    "goal": "w.unascertainable → Excluded w",
-    "proof": "intro h\nexact ⟨by intro hl; simp [hf.f1] at hl, Or.inr (Or.inr h)⟩"
+    "goal": "(w.exhaustive = false ∧ w.unascertainable) → Excluded w",
+    "proof": "intro h\nexact ⟨by intro hl; simp [hf.f1] at hl, Or.inr (Or.inr (Or.inl h))⟩"
    },
    "same_case_doctrine": [
     "unascertainable"
@@ -272,8 +272,8 @@
    "note": "다툰 점: 건물 고가 매입 배임의 이득액이 매입가액 상당인지(산정할 수 있는지), 배임의 범의. 배임 성립은 s10에서 따로 확정했다. 이 쟁점은 1996. 3. 30. 매입(매매대금 957,127,000원)이다. 매매대금은 법원이 이득액이 아니라고 했으므로 acts로 옮기지 않았다. 부분 증명은 산정 불능을 조건으로 남긴 것이고 결론을 증명한 것이 아니다. 두 매입을 \"각 업무상 배임행위\"라 하고 피고인 2에게 \"각\" 특정경제범죄법 위반죄라고 하여(s24) 매입마다 쟁점을 나누었다.",
    "model": "law := .property\nbase := some .breach\nlowerOn := some 20010622\nendedOn := some 19960330\nvictimsDiffer := some false\nbaseCrime := True",
    "partial": {
-    "goal": "w.unascertainable → Excluded w",
-    "proof": "intro h\nexact ⟨by intro hl; simp [hf.f1] at hl, Or.inr (Or.inr h)⟩"
+    "goal": "(w.exhaustive = false ∧ w.unascertainable) → Excluded w",
+    "proof": "intro h\nexact ⟨by intro hl; simp [hf.f1] at hl, Or.inr (Or.inr (Or.inl h))⟩"
    },
    "same_case_doctrine": [
     "unascertainable"

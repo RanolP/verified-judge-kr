@@ -197,7 +197,9 @@
      "prop": "w.baseCrime"
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "habitual"
+   ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "범행일도, 적용 법률이 '개정되기 전의 것'이라는 표기도 판결문에 없어 적용할 시행본(Applies)을 정할 수 없다. 편취액('판시 금액')과 적용한 호도 판결문에 없어 이득액을 정할 수 없다. 여러 피해자에 대한 상습사기가 하나의 죄라는 것까지는 부분 증명했다.",

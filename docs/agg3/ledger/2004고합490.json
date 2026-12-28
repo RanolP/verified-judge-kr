@@ -568,6 +568,17 @@
      "name": "f7",
      "src": "whole",
      "prop": "w.lowerOn = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.citedOldBefore = none"
+    },
+    {
+     "name": "f9",
+     "src": "s15",
+     "prop": "w.victimsDiffer = some false",
+     "quote": "진흥기업을 위하여 업무상 보관하고 있었다"
     }
    ],
    "assessments": [
@@ -580,10 +591,10 @@
    ],
    "doctrines_used": [],
    "note": "피고인 4의 횡령(범죄사실 제1항). 피고인 4가 다툰 점은 적혀 있지 않다. 같은 날 보관금 전액을 두 용도에 쓴 것을 하나의 횡령으로 적었으므로 행위를 하나로 옮겼다. 날짜에 \"경\"이 붙어 있으나 1990. 12. 31. 뒤 기준액이 바뀐 적이 없어 결론에 영향이 없다.",
-   "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.cash 1837627398, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedOn := some 20011025\nlowerOn := none\nbaseCrime := True",
+   "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.cash 1837627398, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedOn := some 20011025\nlowerOn := none\ncitedOldBefore := none\nvictimsDiffer := some false\nbaseCrime := True",
    "status": "proved",
    "goal": "Aggravated w 2",
-   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 1837627398, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5),\n    by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
+   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1837627398, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f9] at h; cases h⟩, Or.inr (Or.inl hf.f5),\n    by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\n  exact ⟨by decide, by decide⟩",
    "same_case_doctrine": []
   },
   {
@@ -637,18 +648,29 @@
      "name": "f7",
      "src": "whole",
      "prop": "w.lowerOn = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.citedOldBefore = none"
+    },
+    {
+     "name": "f9",
+     "src": "s20",
+     "prop": "w.victimsDiffer = some false",
+     "quote": "진흥기업 예금"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "note": "피고인 1, 2, 3의 횡령(범죄사실 제2항). 다툰 점: 공모와 불법영득의사. 날짜에 \"경\"이 붙어 있으나 1990. 12. 31. 뒤 기준액이 바뀐 적이 없어 결론에 영향이 없다.",
-   "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.cash 1720000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedOn := some 20020316\nlowerOn := none",
+   "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.cash 1720000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedOn := some 20020316\nlowerOn := none\ncitedOldBefore := none\nvictimsDiffer := some false",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 다툰 점이 본죄의 성립뿐이라 baseCrime을 전제로 받지 않았다. 액수와 호(Meets)는 인정사실에서 증명된다.",
    "partial": {
     "goal": "Meets w 2",
-    "proof": "refine ⟨by simp [Covered, hf.f1, hf.f2], 1720000000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5),\n    by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩"
+    "proof": "refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1720000000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f9] at h; cases h⟩, Or.inr (Or.inl hf.f5),\n    by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\n  exact ⟨by decide, by decide⟩"
    },
    "same_case_doctrine": []
   },

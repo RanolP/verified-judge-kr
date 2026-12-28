@@ -127,10 +127,6 @@
    "unproved_reason": "판결문이 포탈세액을 전혀 적지 않았고 적용한 호와 각 세목의 기수일도 적지 않았다. 액수(AmountIs)와 호(Applies)를 세울 구절이 없다.",
    "note": "다툰 점: 포탈세액의 추정계산, 다른 공동사업자에게 귀속될 소득세까지 피고인들의 포탈세액에 합산하는지, 제8조 제1항 위반죄의 죄수. 합산 결과를 전제로 받지 않았다. 대리인으로서 공동사업자 소득세 전액의 책임을 지는지가 다툰 점이어서 baseCrime도 받지 않았다. s11의 \"2003년도\"가 과세연도인지 기수 연도인지 갈릴 수 있어 w.year로 옮기지 않았다.",
    "model": "law := .tax\nbase := some .taxEvasion\nlowerOn := some 20041008",
-   "partial": {
-    "goal": "Covered w",
-    "proof": "simp [Covered, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": [
     "taxpayer_sum"
    ]

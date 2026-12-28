@@ -25,7 +25,7 @@ namespace I1
 **미증명** (rule_gap): 순환: 상가를 할인받아 분양받게 한 것이 할인금 상당액의 뇌물인지가 다툰 점이다(s41). 인정사실은 2억 3,100만 원짜리 2구좌를 6,300만 원씩 할인했다는 것이고(s44), 할인액 1억 2,600만 원을 이익의 가액으로 본 것은 법원의 평가다(s45). 할인액을 가액으로 정하는 규칙이 Gain에 없어 재료만으로는 액수가 서지 않는다. 부정한 청탁과 직무관련성도 다툰 점이어서 baseCrime을 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "특정범죄가중처벌등에관한법률 제2조 제1항 제1호" -/
   f1 : w.law = .bribe
@@ -35,12 +35,14 @@ structure Findings (w : World) : Prop where
   f3 : w.endedOn = some 20010907
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.lowerOn = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.citedOldBefore = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : AmountIs w 126000000 → Meets w 1 := by
   intro hA
-  refine ⟨by simp [Covered, hf.f1, hf.f2], 126000000, ⟨1, 50000000, 2, 10⟩, hA, ?_, rfl⟩
-  simp only [Applies, hf.f1, hf.f3, hf.f4]
+  refine ⟨by simp [Covered, hf.f1, hf.f2], fun _ _ _ => Or.inr (Or.inl ⟨20010907, hf.f3, by decide⟩), 126000000, ⟨1, 50000000, 2, 10⟩, hA, ?_, rfl⟩
+  simp only [Applies, hf.f1, hf.f3, hf.f4, hf.f5]
   decide
 
 #assert_no_extra_axioms partial_holding
@@ -53,7 +55,7 @@ def model : World :=
     endedOn := some 20010907 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -96,9 +98,9 @@ structure Assessments (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ j, w.lowerOn = some j → 20020401 ≤ j → j < 20060330 → Aggravated w 2 := by
   intro j hj h1 h2
   have k0 : ¬ (20060330 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 10000000, ⟨2, 10000000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], fun _ _ _ => Or.inr (Or.inr (Or.inl ⟨20020401, hf.f6, by decide⟩)), 10000000, ⟨2, 10000000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
+    exact ⟨Or.inl ⟨hf.f5, by rw [hf.f1]; intro h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
   · simp only [Applies, hf.f1, hf.f7, hf.f6, hj]
     exact ⟨h1, by simp [lightest, versionAt, versions, List.filter, k0, Version.bracket, List.find?], by simp [versions, List.filter, k0]⟩
 

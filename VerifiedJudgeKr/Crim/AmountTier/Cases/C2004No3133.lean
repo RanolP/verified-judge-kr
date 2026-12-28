@@ -25,7 +25,7 @@ namespace I1
 **미증명** (rule_gap): 순환: 주식의 가액이 직권판단의 대상이고 4억 원은 그에 대한 법원의 평가(s24)이므로 acts로 받지 않았다. 규칙에는 당사자가 정한 양도가액을 특별한 사정이 없는 한 주식의 객관적 가치로 본다는 법리(s22)가 없어, 양도가액 4억 원이라는 사실(s18)에서 시가를 끌어낼 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "특정경제범죄가중처벌등에관한법률위반(사기)죄로 의율한" -/
   f1 : w.law = .property
@@ -37,6 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.endedOn = some 20040626
   /-- [s5] 원문: "2004. 11. 12. 선고" -/
   f5 : w.lowerOn = some 20041112
+  /-- [s18] 원문: "피해자 공소외 4로부터" -/
+  f6 : w.victimsDiffer = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -48,7 +50,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : (w.
   rintro ⟨h1, h2⟩
   refine ⟨by intro hl; simp [hf.f1] at hl, Or.inl ⟨400000000, ⟨h1, ?_⟩, ?_⟩⟩
   · simp only [hf.f1]
-    exact ⟨Or.inl hf.f3, Or.inr (Or.inl hf.f3), by simp [countedActs, hf.f1, h2, sumActs, Gain.value]⟩
+    exact ⟨Or.inl ⟨hf.f3, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f3), by simp [countedActs, hf.f1, h2, sumActs, Gain.value]⟩
   · simp only [Applies, hf.f1, hf.f4, hf.f5]
     exact ⟨by decide, by decide⟩
 
@@ -62,10 +64,11 @@ def model : World :=
     multi := some false
     endedOn := some 20040626
     lowerOn := some 20041112
+    victimsDiffer := some false
     baseCrime := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

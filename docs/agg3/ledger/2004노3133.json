@@ -252,6 +252,12 @@
      "src": "s5",
      "prop": "w.lowerOn = some 20041112",
      "quote": "2004.  11. 12. 선고"
+    },
+    {
+     "name": "f6",
+     "src": "s18",
+     "prop": "w.victimsDiffer = some false",
+     "quote": "피해자 공소외 4로부터"
     }
    ],
    "assessments": [
@@ -264,13 +270,13 @@
    ],
    "doctrines_used": [],
    "note": "판단 대상(직권): 편취한 비상장주식의 가액이 자본가치 32억 원인지 양도가액 4억 원인지. 공모는 s19에서 따로 확정했다. 부분 증명은 취득한 주식의 시가가 4억 원이라는 것을 조건으로 남긴 것이다. 항소심이 다시 판결했으나 원심 선고일을 lowerOn으로 적었고, 그 사이 기준액이 바뀌지 않았다.",
-   "model": "law := .property\nbase := some .fraud\nmulti := some false\nendedOn := some 20040626\nlowerOn := some 20041112\nbaseCrime := True",
+   "model": "law := .property\nbase := some .fraud\nmulti := some false\nendedOn := some 20040626\nlowerOn := some 20041112\nvictimsDiffer := some false\nbaseCrime := True",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "순환: 주식의 가액이 직권판단의 대상이고 4억 원은 그에 대한 법원의 평가(s24)이므로 acts로 받지 않았다. 규칙에는 당사자가 정한 양도가액을 특별한 사정이 없는 한 주식의 객관적 가치로 본다는 법리(s22)가 없어, 양도가액 4억 원이라는 사실(s18)에서 시가를 끌어낼 수 없다.",
    "partial": {
     "goal": "(w.exhaustive = true ∧ w.acts = [⟨.asset 400000000, .self, none, none, none⟩]) → Excluded w",
-    "proof": "rintro ⟨h1, h2⟩\nrefine ⟨by intro hl; simp [hf.f1] at hl, Or.inl ⟨400000000, ⟨h1, ?_⟩, ?_⟩⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl hf.f3, Or.inr (Or.inl hf.f3), by simp [countedActs, hf.f1, h2, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f4, hf.f5]\n  exact ⟨by decide, by decide⟩"
+    "proof": "rintro ⟨h1, h2⟩\nrefine ⟨by intro hl; simp [hf.f1] at hl, Or.inl ⟨400000000, ⟨h1, ?_⟩, ?_⟩⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f3, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f3), by simp [countedActs, hf.f1, h2, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f4, hf.f5]\n  exact ⟨by decide, by decide⟩"
    },
    "same_case_doctrine": []
   }
