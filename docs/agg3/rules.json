@@ -16,7 +16,8 @@
    "Excluded w"
   ],
   "fine_basis": [
-   "FineBasis w 6500000"
+   "FineBasis w 4500000 ∧ ∀ f, FineInRange w f → f ≤ 22500000",
+   "FineBasis w 2000000 ∧ ∀ f, FineInRange w f → f ≤ 10000000"
   ],
   "undetermined": [],
   "other": []
@@ -33,7 +34,8 @@
   "endedOn",
   "endedNotBefore",
   "lowerOn",
-  "citedOldBefore"
+  "citedOldBefore",
+  "startedOn"
  ],
  "evaluative": [
   "baseCrime",
@@ -68,7 +70,9 @@
   "EachUnder",
   "Excluded",
   "FineBasis",
-  "FineInRange"
+  "FineInRange",
+  "AllUnder",
+  "coveredFrom"
  ],
  "doctrines": {
   "later_law_equal": {
@@ -117,7 +121,7 @@
    ]
   },
   "straddle": {
-   "text": "조항 시행 전후에 걸친 포괄일죄는 시행 뒤의 액수를 기준으로 한다",
+   "text": "조항 시행 전후에 걸친 포괄일죄는 시행 뒤의 액수를 기준으로 한다(86도1012는 가중 요건, 2011도4260은 벌금 기준)",
    "sources": [
     "86도1012",
     "2011도4260"
@@ -132,7 +136,7 @@
    ]
   },
   "face_value": {
-   "text": "유가증권을 취득하면 액면가액이 이득액이다",
+   "text": "유가증권을 편취하거나 갈취하면 액면가액이 이득액이다. 할인받아 돈을 받은 경우는 받은 돈이다",
    "sources": [
     "92도1983",
     "94도2032"
@@ -181,7 +185,7 @@
    ]
   },
   "tax_completion": {
-   "text": "신고·납부기한이 지난 때 포탈의 기수가 된다",
+   "text": "신고납세 세목은 신고·납부기한이, 부과과세 세목은 정부의 결정 뒤 그 납부기한이 지난 때 포탈의 기수가 된다",
    "sources": [
     "2000도746",
     "83도362"
@@ -192,7 +196,48 @@
    "sources": [
     "2001도3531",
     "2012도5220",
-    "2012도3840"
+    "2022도3771",
+    "2023도18971",
+    "2025도6356"
+   ]
+  },
+  "pledge": {
+   "text": "보관하던 타인의 재물을 담보로 내놓은 횡령의 이득액은 재물의 시가가 아니라 담보한 피담보채무액(채권최고액)이다",
+   "sources": [
+    "2013도2857",
+    "2009노86"
+   ]
+  },
+  "one_act_many_victims": {
+   "text": "한 행위로 여러 피해자를 해쳐도 피해자별로 죄가 서고 상상적 경합이 된다",
+   "sources": [
+    "2014도16980",
+    "2009노86"
+   ]
+  },
+  "outsider_per_taxpayer": {
+   "text": "납세의무자도 행위자도 아닌 공범은 납세의무자별로 연간 포탈세액을 나누어 본다",
+   "sources": [
+    "97도2429"
+   ]
+  },
+  "habitual": {
+   "text": "상습범은 전체가 포괄일죄다",
+   "sources": [
+    "86도1012",
+    "2001도3206"
+   ]
+  },
+  "partly_unascertainable": {
+   "text": "가액을 산정할 수 없는 일부 이익은 이득액 합계에서 뺀다",
+   "sources": [
+    "98도3282"
+   ]
+  },
+  "local_tax": {
+   "text": "지방세 포탈은 2012. 4. 1. 전에는 특정범죄가중법 제8조의 조세포탈에 들지 않는다",
+   "sources": [
+    "2007도7561"
    ]
   }
  },
