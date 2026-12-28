@@ -39,8 +39,8 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Past 19880804 20030601 120 ∧ NotExercisedBefore w 20030601 ∧ (w.delivered.by_ = some 19880816 → Prescribed w) := by
   have _ := hf.f2
-  have hn : NotExercisedBefore w 20030601 := ⟨20030601, 20030601, hf.f3, hf.f4, by decide, by decide⟩
-  exact ⟨by decide, hn, fun hd => ⟨Or.inl hf.f1, 19880816, 20030601, hd, by decide, hn, by decide⟩⟩
+  have hn : NotExercisedBefore w 20030601 := ⟨20030601, 20030601, hf.f3, hf.f4, by decide, by decide, Or.inl rfl⟩
+  exact ⟨by decide, hn, fun hd => ⟨Or.inl hf.f1, 19880816, hd, by decide, Or.inr ⟨20030601, hn, by decide⟩⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

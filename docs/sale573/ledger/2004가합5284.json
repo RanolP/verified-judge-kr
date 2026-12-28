@@ -273,7 +273,7 @@
    "unproved_reason": "목적물을 인도받은 날의 인정이 없다(1988. 8. 16. 소유권이전등기만 있다). 규칙(Prescribed)은 대법원 2011다10266의 법리대로 인도받은 때부터 세는데, 이 판결은 매매계약이 체결된 1988. 8. 4.경부터 세었다.",
    "partial": {
     "goal": "Past 19880804 20030601 120 ∧ NotExercisedBefore w 20030601 ∧ (w.delivered.by_ = some 19880816 → Prescribed w)",
-    "proof": "have _ := hf.f2\nhave hn : NotExercisedBefore w 20030601 := ⟨20030601, 20030601, hf.f3, hf.f4, by decide, by decide⟩\nexact ⟨by decide, hn, fun hd => ⟨Or.inl hf.f1, 19880816, 20030601, hd, by decide, hn, by decide⟩⟩"
+    "proof": "have _ := hf.f2\nhave hn : NotExercisedBefore w 20030601 := ⟨20030601, 20030601, hf.f3, hf.f4, by decide, by decide, Or.inl rfl⟩\nexact ⟨by decide, hn, fun hd => ⟨Or.inl hf.f1, 19880816, hd, by decide, Or.inr ⟨20030601, hn, by decide⟩⟩⟩"
    },
    "note": "\"2003. 6.경에서야\"는 2003. 6. 1. 전에는 재판상·재판 외 행사가 모두 없었다는 뜻으로 읽었다(s15의 내용증명은 2003. 6. 10.경, 소 제기는 같은 달 19.). 제582조의 6월은 판단하지 않았다. 채무불이행책임의 시효 판단(s24)은 담보책임이 아니어서 쟁점으로 두지 않았다. 부분 증명은 이전등기일까지 인도받았다면 시효가 완성됐다는 조건부 명제를 포함한다.",
    "same_case_doctrine": []
