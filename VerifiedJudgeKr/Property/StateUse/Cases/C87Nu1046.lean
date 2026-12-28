@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "국유재산법 제51조에 근거하여 국유재산사용 변상금부과처분을 한 이 사건" -/
+  /-- [s14] 원문: "이 사건 변상금부과처분" -/
   f1 : w.act = some .levySurcharge
 
 theorem holding (w : World) (hf : Findings w) : AdminAct w := by

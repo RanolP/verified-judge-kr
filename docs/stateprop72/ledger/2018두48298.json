@@ -484,7 +484,7 @@
    "model": "regime := .localGov\nact := some .levySurcharge\nproperty := some .localOwned\nuse := some .contested\npermit := some .never",
    "note": "법원은 집회·시위의 자유와 공익 목적이 점유를 정당화하지 않는다고도 판단해(s33~s35) target_no_exclusion으로 적었다. 서울광장 부분을 옮겼고 청사 부지의 텐트 취침도 같은 결론이다.",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 다툰 점이 시위용품과 텐트를 두고 한 1인 시위·취침이 유형적·고정적 사용(점유)인지이다. fixedUse를 법원 판단으로 받으면 그 답을 전제로 받는 것이 된다. 바탕 사실(상당한 기간 특정 공간을 물리적으로 차지했고 그 공간을 남이 쓰거나 지나갈 수 없었음)에서 fixedUse를 끌어내는 규칙이 없다. 집회의 자유나 공익 목적이 점유를 정당화하지 않는다는 판단(¬ otherJustified)도 다툰 점이다.",
+   "unproved_reason": "순환: 다툰 점이 시위용품과 텐트를 두고 한 1인 시위·취침이 유형적·고정적 사용(점유)인지이다. fixedUse를 법원 판단으로 받으면 그 답을 전제로 받는 것이 된다. 바탕 사실(상당한 기간 특정 공간을 물리적으로 차지했고 그 공간을 남이 쓰거나 지나갈 수 없었음)에서 fixedUse를 끌어내는 규칙이 없다. 집회의 자유나 공익 목적이 점유를 정당화하지 않는다는 판단(¬ otherJustified)도 다툰 점이다. 부분 증명은 서울광장이 공유재산이고 허가가 없었다는, 다투지 않은 부분만 말한다. 다툰 점(1인 시위·취침이 점유·사용인지, 정당화되는지)은 증명하지 않았다.",
    "partial": {
     "goal": "Covered w ∧ Unpermitted w",
     "proof": "exact ⟨by simp [Covered, hf.f1.1, hf.f2], by simp [Unpermitted, hf.f4]⟩"
