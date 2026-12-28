@@ -197,7 +197,7 @@ structure World where
   ownSecond : Option Bool
   /-- 둘 이상의 의료인 면허를 가진 사람이 한 장소에 면허 종별에 따른 의원급 의료기관을 함께 연 것이다(제33조 제8항 단서). -/
   dualSamePlace : Option Bool
-  /-- 지배·관리했다는 의료기관 가운데 의료법인 이름으로 개설된 것이 있다. `some false`는 모두 자기나 다른 의료인 이름이라는
+  /-- 그 다른 의료기관이나 지배·관리했다는 의료기관 가운데 의료법인 이름으로 개설된 것이 있다. `some false`는 모두 자기나 다른 의료인 이름이라는
   것이다. 사단법인 등 다른 법인 이름이면 적지 않는다(판례가 말하지 않았다). -/
   secondCorp : Option Bool
   /-- 그 다른 의료기관에서 자신이 직접 의료행위를 했다. -/
@@ -379,9 +379,14 @@ def Breach17 (w : World) : Prop :=
 2012. 8. 2. 시행 법률 제11252호가 "개설"에 "운영"을 더했다. 그 전에는 하나의 의료기관만 개설할 수 있다는 규정이었다. -/
 
 /-- [법리] 중복 개설: 자기 이름으로 의료기관을 연 의료인이 다른 사람 이름으로 연 의료기관에서 직접 의료행위를 하거나
-자기 주관 아래 무자격자에게 의료행위를 하게 했다(2003도256, 2018도3672. 약국은 98도2119). 경영 관여만으로는 아니다. -/
+자기 주관 아래 무자격자에게 의료행위를 하게 했다(2003도256, 2018도3672. 약국은 98도2119). 경영 관여만으로는 아니다.
+다른 의료기관이 의료인 이름으로 열린 경우에만 선다(`secondCorp = some false`). 2003도256은 다른 의사 이름의 의원이었다.
+2020도949는 중복 개설을 "다른 의료인 등의 명의"로 연 의료기관의 일로 풀이하면서, 의료법인 이름의 의료기관이 끼면 그 법인을
+탈법 수단으로 악용한 사정이 더 있어야 제33조 제8항 위반이라고 했다. 의료법인 이름의 의료기관에서 직접 의료행위를 한 경우를
+판단한 판결을 보지 못해, `corpAbused`가 있어도 중복 개설로는 세우지 않는다(중복 운영은 `DupOperate`). -/
 def DupOpen (w : World) : Prop :=
-  w.ownClinic = some true ∧ w.secondClinic = some true ∧ (w.practicedSecond = some true ∨ w.laySecond = some true)
+  w.ownClinic = some true ∧ w.secondClinic = some true ∧ w.secondCorp = some false ∧
+    (w.practicedSecond = some true ∨ w.laySecond = some true)
 
 /-- [법리] 중복 운영: 둘 이상의 의료기관의 운영을 실질적으로 지배·관리했다(2016도11407, 2018도3672). 2012. 8. 2.부터.
 다른 의료기관이 의료법인 이름이면 그 법인을 탈법 수단으로 악용했다는 사정이 더 있어야 한다(2020도949).
@@ -555,7 +560,7 @@ theorem no_ground_of_employee (w : World) (ha : w.actor = some .employee) (ho : 
 theorem not_dup_before2012 (w : World) {c : Date} (hc : w.clinicDate = some c) (h : c < 20120802)
     (hp : w.practicedSecond = some false) (hl : w.laySecond = some false) (ho : w.ownSecond = some false) :
     ¬ DupClinic w := by
-  rintro (⟨_, _, h1⟩ | ⟨_, h1, _⟩ | ⟨⟨c', hc', h1⟩, _⟩)
+  rintro (⟨_, _, _, h1⟩ | ⟨_, h1, _⟩ | ⟨⟨c', hc', h1⟩, _⟩)
   · simp [hp, hl] at h1
   · simp [ho] at h1
   · rw [hc] at hc'; cases hc'; exact absurd h1 (Nat.not_le.mpr h)

@@ -182,6 +182,13 @@ example : DupClinic (dom 20120802) := Or.inr (Or.inr ⟨⟨_, rfl, by decide⟩,
 /-- 의료법인 명의면 지배·관리만으로는 안 된다. -/
 example : ¬ DupClinic { dom 20200101 with secondCorp := some true } := by
   simp [DupClinic, DupOpen, DupOwn, DupOperate, dom, World.base]
+/-- 다른 의사 이름으로 연 의료기관에서 직접 의료행위를 하면 중복 개설이다(2003도256). 의료법인 이름이거나 누구 이름인지
+모르면 서지 않는다(2020도949). 고치기 전에는 이름을 묻지 않고 섰다. -/
+def opn (c : Option Bool) : World :=
+  { World.base with ownClinic := some true, secondClinic := some true, practicedSecond := some true, secondCorp := c }
+example : DupClinic (opn (some false)) := Or.inl ⟨rfl, rfl, rfl, Or.inl rfl⟩
+example : ¬ DupClinic (opn (some true)) := by simp [DupClinic, DupOpen, DupOwn, DupOperate, Known, opn, World.base]
+example : ¬ DupClinic (opn none) := by simp [DupClinic, DupOpen, DupOwn, DupOperate, Known, opn, World.base]
 /-- 복수면허자가 한 장소에 함께 연 것은 2009. 1. 30.부터 위반이 아니다. -/
 def dual (d : Date) : World :=
   { World.base with clinicDate := some d, ownClinic := some true, ownSecond := some true, dualSamePlace := some true }

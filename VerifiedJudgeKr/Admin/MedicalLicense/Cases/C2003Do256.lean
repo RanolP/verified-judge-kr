@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: dup_open
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "제1심 공동피고인 1은 이미 자신의 명의로 위 내과정신과의원을 개설하였음에도" -/
   f1 : w.ownClinic = some true
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.practicedSecond = some true
   /-- [s20] 원문: "1999. 5. 12. 피고인 1의 면허로 강남구 논현동에 ☆정신과의원을 개설한" -/
   f4 : w.clinicDate = some 19990512
+  /-- [s20] 원문: "피고인 1의 명의로 ☆정신과의원을 개설한" -/
+  f5 : w.secondCorp = some false
 
 theorem holding (w : World) (hf : Findings w) : DupClinic w := by
-  exact Or.inl ⟨hf.f1, hf.f2, Or.inl hf.f3⟩
+  exact Or.inl ⟨hf.f1, hf.f2, hf.f5, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
     ownClinic := some true
     secondClinic := some true
     practicedSecond := some true
-    clinicDate := some 19990512 }
+    clinicDate := some 19990512
+    secondCorp := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -78,7 +81,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : DupClinic w → w.practicedSecond = some true ∨ w.ownSecond = some true := by
-  rintro (⟨_, _, h | h⟩ | ⟨_, h, _⟩ | ⟨⟨c, hc, h⟩, _⟩)
+  rintro (⟨_, _, _, h | h⟩ | ⟨_, h, _⟩ | ⟨⟨c, hc, h⟩, _⟩)
   · exact Or.inl h
   · rw [hf.f3] at h; cases h
   · exact Or.inr h

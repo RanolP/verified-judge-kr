@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.secondCorp = some false
 
 theorem holding (w : World) (hf : Findings w) : DupClinic w := by
-  exact Or.inl ⟨hf.f1, hf.f2, Or.inl hf.f3⟩
+  exact Or.inl ⟨hf.f1, hf.f2, hf.f4, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 
