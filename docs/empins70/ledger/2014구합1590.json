@@ -227,12 +227,6 @@
      "prop": "w.recipient = some .self"
     },
     {
-     "name": "f4",
-     "src": "s15",
-     "quote": "원고의 근로자 지위 회복을 위하여 사회보험 자격상실 신고를 철회하고 급여를 감액 없이 전액지급한",
-     "prop": "w.reqFact = some .reinstated"
-    },
-    {
      "name": "f5",
      "src": "s16",
      "quote": "구직급여 3,920,000원을 회수한다는 내용의 통보",
@@ -246,12 +240,16 @@
     }
    ],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "Ground w",
-   "proof": "simp only [Ground, hf.f2]\nrefine ⟨⟨Or.inl hf.f1, Or.inl hf.f3, by simp [Unqualified, hf.f4, hf.f1]⟩, 3920000, 3920000, hf.f5, ?_, by decide⟩\nsimp only [MistakeCap, hf.f4]\nexact hf.f6",
+   "status": "unproved",
    "model": "program := .jobseek\nmeasure := .refundMistake\nrecipient := some .self\nreqFact := some .reinstated\nordered := some 3920000\ngrossPaid := some 3920000",
-   "note": "원고가 다툰 것은 원래 자리로 복직했는지다. f4는 법원의 결론(s31 ② 소급 복직으로 처음부터 요건을 갖추지 못했다)이 아니라 다툼 없는 사실로 인정된 s15(자격상실 신고 철회와 급여 전액 지급)에서 옮겼고, 해고가 부당해고라는 판정은 s12, 복직조치는 s13에 있다. 급여를 해고 때로 소급해 주었다는 것은 s31 ①의 \"그 동안의 급여를 감액 없이 전액 지급\"과 같은 말로 읽었다. 재량권 남용 등은 판결이 말하지 않아 약한 목표(처분사유)만 증명했다.",
-   "same_case_doctrine": []
+   "note": "재량권 남용 등은 판결이 말하지 않는다. 처음에는 s15에서 reinstated를 옮겨 증명했으나, 검토에서 다툰 답을 받은 것으로 보아 내렸다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 다툰 점은 원직에 복직했는지다(s23, s24). 해고한 때로 소급해 복직했다는 것(reqFact의 reinstated)은 법원의 판단(s31 ②)에만 있고, 인정사실(s15)은 자격상실 신고 철회와 급여 전액 지급까지만 말한다. 이 사실을 그대로 담을 어휘가 없다. 소급해 복직했다면 처분사유가 선다는 조건부 명제만 증명했다.",
+   "partial": {
+    "goal": "w.reqFact = some .reinstated → Ground w",
+    "proof": "intro h\nsimp only [Ground, hf.f2]\nrefine ⟨⟨Or.inl hf.f1, Or.inl hf.f3, by simp [Unqualified, h, hf.f1]⟩, 3920000, 3920000, hf.f5, ?_, by decide⟩\nsimp only [MistakeCap, h]\nexact hf.f6"
+   }
   }
  ]
 }

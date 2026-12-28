@@ -288,12 +288,16 @@
    ],
    "assessments": [],
    "goal": "FiledLate w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "leave_until_one"
+   ],
    "status": "proved",
    "proof": "have he : leaveEnd w (20050913, 20060912) = some 20051116 := by\n  simp only [leaveEnd, hf.f4]; decide\nhave hr : reach30 w 0 [(20050913, 20060912)] = some (20050913, 20060912) := by\n  simp only [reach30, spanDays, he]; decide\nexact ⟨(20050913, 20060912), 20051116, 20060926, hf.f6,\n  ⟨_, _, _, _, _, hf.f5, hf.f6, by simp, hr, he, he, by decide⟩, he, hf.f7, by unfold OverMonths; decide⟩",
    "model": "program := .childcare\nmeasure := .denyChildcare\ndenyReason := some .filingPeriod\nchildBornOn := some 20041117\nleaves := some [(20050913, 20060912)]\nclaimedLeave := some (20050913, 20060912)\nbenefitClaimOn := some 20060926",
    "note": "약한 목표다. 다툰 점은 사업주가 부여한 휴직 가운데 생후 1년이 지난 부분도 급여의 휴직기간에 드는지이고, 신청기간 경과(FiledLate)가 그 답이다. 영 제94조의 연장 사유와 일부 기간의 기지급에 관한 구절이 없어 TimeBarred(Ground)는 증명하지 못한다. 생후 1년이 되는 날은 법원과 규칙 모두 2005. 11. 16.이다. 신청기한을 법원은 2006. 5. 15., 규칙은 민법대로 2006. 5. 16.로 세어 하루 다르나 결론에는 영향이 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "leave_until_one"
+   ]
   }
  ]
 }

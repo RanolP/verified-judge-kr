@@ -365,7 +365,7 @@
     "guideline"
    ],
    "status": "unproved",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "순환: 다툰 점은 반환명령의 절차상 하자와 재량권 일탈·남용이다(s15). 규칙은 이 둘을 평가적 술어(procDefect, abuse)로만 받으므로, 적법(¬ Overridden)에 이르려면 법원의 답(s18, s42)을 그대로 전제로 받아야 한다. 처분기준에 맞는다는 것(GuidelineMatched)만으로는 적법하다고 할 수 없다고 이 판결이 말했으므로(s23) 약한 목표도 다툰 점의 답이 아니다. 신뢰보호·정당한 사유(reliance, excusable)에 관한 구절도 없다. 처분사유와 반환 범위, 처분기준 부합까지만 부분 증명했다.",
    "partial": {
     "goal": "Ground w ∧ GuidelineMatched w",

@@ -881,49 +881,25 @@
     },
     {
      "name": "f3",
-     "src": "a121",
-     "quote": "신청 당시 그 지급대상이 아니거나 실제로 근로한 사실이 없어서",
-     "prop": "w.reqFact = some .other",
+     "src": "a60",
+     "quote": "원고의 명의를 빌려 달라’는 부탁을 받고 이를 승낙하여, 2005. 3. 15. 원고 명의의로 사업자등록이 이루어졌다",
+     "prop": "w.recipient ≠ some .stolenName",
      "accepted": {
       "how": "undisturbed",
-      "note": "원심이 다툼 없는 사실로 적었고, 상고심은 원고가 '지원을 받은 자'인지 등 반환요건의 법리만 판단해 상고를 기각했다."
+      "note": "처분의 내용이다. 원심이 다툼 없는 사실로 적었고, 상고심은 원고가 '지원을 받은 자'인지 등 반환요건의 법리만 판단해 상고를 기각했다."
      }
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "a121",
-     "quote": "모두 수급자격이 없었던 사실은 당사자 사이에 다툼이 없으므로",
-     "prop": "¬ w.eligible",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "원심이 다툼 없는 사실로 적었고, 상고심은 원고가 '지원을 받은 자'인지 등 반환요건의 법리만 판단해 상고를 기각했다."
-     }
-    },
-    {
-     "name": "a2",
-     "src": "a149",
-     "quote": "지급대상자들이 수급자격이 없는 등 그 신청이 부정한 방법에 의한 것임을 전혀 확인한 바 없고",
-     "prop": "Deceptive w",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "원고는 부정한 신청이 있었다는 점이 아니라 자신이 책임질 사람인지를 다투었다(a121이 쟁점을 그렇게 한정). 상고심도 그 판단을 정당하다고 했다."
-     }
-    }
-   ],
-   "goal": "Fraud w",
+   "assessments": [],
+   "goal": "Addressee w",
    "doctrines_used": [
-    "fraud_def",
     "lent_name"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_, ha.a2⟩\n· simp [Addressee, hf.f2]\n· simpa [Unqualified, hf.f3] using ha.a1",
-   "model": "measure := .refundFraud\nrecipient := some .lentName\nreqFact := some .other\nact := some .falseEntry",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Deceptive]",
-   "note": "반환명령과 추가징수를 같은 이유로 한꺼번에 판단해 쟁점 하나로 두고 반환 쪽으로 옮겼다. 다툰 점은 명의를 빌려준 원고가 '지원을 받은 자'인지이고, 명의대여와 자기 계좌로 받은 사실에서 이 판결의 법리로 끌어냈다. 수급자격 없음과 부정한 신청은 다투지 않은 점이어서 판단 전제로 받았다. 지급액 45,928,490원 가운데 정당한 금액이 얼마인지 적은 구절이 없어 반환 범위(RefundWithin)는 증명하지 못한다(약한 목표). 원심은 의무 해태를 탓할 수 없는 정당한 사유도 없다고 했으나(a151) Overridden의 다른 요소에 관한 구절은 없다.",
+   "proof": "simp [Addressee, hf.f2]",
+   "model": "measure := .refundFraud\nrecipient := some .lentName",
+   "note": "약한 목표다. 반환명령과 추가징수를 같은 이유로 한꺼번에 판단해 쟁점 하나로 두고 반환 쪽으로 옮겼다. 다툰 점은 명의를 빌려준 원고가 \"지원을 받은 자\"인지이고(a121), 그 답만 증명했다. 부정한 신청이었다는 점과 반환 범위는 목표에 넣지 않았다.",
    "same_case_doctrine": [
-    "fraud_def",
     "lent_name"
    ]
   }

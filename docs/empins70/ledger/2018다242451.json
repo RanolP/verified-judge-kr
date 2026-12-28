@@ -242,13 +242,6 @@
      "prop": "w.act = some .falseEntry"
     },
     {
-     "name": "f4",
-     "src": "s34",
-     "quote": "거짓 기타 부정한 방법이 개입되었음을 확인한 경우에는 해당 신청에 대해서도 지원금을 일부라도 지급하지 않아야 한다(Ⅷ. 3-4항)",
-     "prop": "w.reqFact = some .inflatedAllBarred",
-     "note": "임금을 부풀린 사실은 s15에 있다. 이 구절은 협약에 편입된 지침 조항의 내용이다."
-    },
-    {
      "name": "f5",
      "src": "s17",
      "quote": "이 사건 지원금 중 3년의 소멸시효가 완성되지 아니한 47,654,210원의 지급을 구하는",
@@ -270,10 +263,10 @@
    ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "대법원은 이 반환 요구가 공권력 행사인 반환명령이 아니라 협약에 근거한 대등한 당사자의 의사표시라고 했다(s27, s28). Measure에는 협약에 따른 민사 반환청구가 없어 처분의 종류를 옮길 수 없고 Ground를 쓸 수 없다. 다툰 반환 범위(받은 금액 전액)는 부분 명제로 증명했다.",
+   "unproved_reason": "대법원은 이 반환 요구가 공권력 행사인 반환명령이 아니라 협약에 근거한 대등한 당사자의 의사표시라고 했다(s27, s28). Measure에는 협약에 따른 민사 반환청구가 없어 처분의 종류를 옮길 수 없고 Ground를 쓸 수 없다. 지침이 거짓 신청에 일부도 지급하지 않도록 정했다는 것은 다툰 반환 범위의 답에 가까워 전제로 받지 않고, 그렇다면 전액이 반환 대상이라는 조건부 명제만 증명했다.",
    "partial": {
-    "goal": "Fraud w ∧ RefundWithin w",
-    "proof": "refine ⟨⟨by simp [Addressee, hf.f2], by simp [Unqualified, hf.f4, hf.f1], Or.inl hf.f3⟩, _, _, hf.f5, ?_, Int.le_refl _⟩\nsimp only [RefundCap, hf.f1, hf.f4]\nexact hf.f6"
+    "goal": "w.reqFact = some .inflatedAllBarred → Fraud w ∧ RefundWithin w",
+    "proof": "intro h\nrefine ⟨⟨by simp [Addressee, hf.f2], by simp [Unqualified, h, hf.f1], Or.inl hf.f3⟩, _, _, hf.f5, ?_, Int.le_refl _⟩\nsimp only [RefundCap, hf.f1, h]\nexact hf.f6"
    },
    "model": "recipient := some .self\nreqFact := some .inflatedAllBarred\nact := some .falseEntry\nordered := some 47654210\ngrossPaid := some 47654210",
    "note": "상고이유 제2점(반환 범위)만 쟁점으로 했다. 제1점(민사소송의 대상인지)은 이 영역의 규칙 밖이다. 모델의 measure는 기본값이며 전제로 받지 않았다.",

@@ -104,26 +104,24 @@
      "src": "s9",
      "quote": "반환을 명한 이 사건 처분",
      "prop": "w.measure = .refundFraud"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "1998. 8. 말경부터는 원고가 인터넷싸이트를 운영한다든지 또는 제3자가 위 인터넷싸이트로 접속하는 것은 불가능해졌지만, 원고는 자신의 이름으로 등록한 위 도메인(healthfood.co.kr)은 등록된 상태를 계속 유지한 사실, 이에 따라 건강식품 관련 사업을 하던 소외 회사의 고객은 소외 회사의 승낙을 받아 원고 명의로 등록된 위 도메인명을 일시 사용하여 자신의 인터넷싸이트로 포워딩(forwarding) 시키는 수단으로 이용하기도 한 사실, 그 후 성남세무서는 1999. 6. 30. 원고가 부가가치세나 소득세 신고를 전혀 하지 않는 등 사업실적이 없자 원고 명의의 사업자등록을 직권으로 말소시킨 사실",
-     "prop": "w.reqFact = some .dormantBusiness"
     }
    ],
    "assessments": [],
-   "goal": "NoGround w",
    "doctrines_used": [
     "dormant_business"
    ],
-   "status": "proved",
-   "proof": "have h : NoFraud w := Or.inl (by simp [Entitled, hf.f3, hf.f1])\nsimp only [NoGround, hf.f2]\nexact Or.inl h",
+   "status": "unproved",
    "model": "program := .jobseek\nmeasure := .refundFraud\nreqFact := some .dormantBusiness",
-   "note": "지급중지와 반환을 같은 이유로 한꺼번에 판단해 쟁점 하나로 두고 반환 쪽으로 옮겼다. 다툰 점은 사업을 계속했는지다. '사실상 폐업 상태에 있었음이 명백'이라는 판단 구절은 전제로 쓰지 않고, 사이트 폐쇄로 운영이 불가능해졌고 사업실적이 없어 사업자등록이 직권 말소되었다는 인정사실에서 reqFact를 옮겼다. 구직급여 수급기간의 날짜는 판결문에 없다(그 기간이 폐쇄 뒤라는 것은 원심 판단 구절에만 드러난다).",
+   "note": "지급중지와 반환을 같은 이유로 한꺼번에 판단해 쟁점 하나로 두고 반환 쪽으로 옮겼다. 부분 증명은 이 판결 자신의 법리를 쓴다.",
    "same_case_doctrine": [
     "dormant_business"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 다툰 점은 사업을 계속했는지, 사실상 폐업 상태였는지다. reqFact의 dormantBusiness 값에 그 판단이 들어 있고, 수급기간 동안 사실상 폐업 상태였다는 말은 원심의 판단 구절(s9 뒷부분)에만 있다. 인정사실(사이트 폐쇄, 도메인 유지, 신고 실적이 없어 직권말소)을 그대로 담을 어휘가 없다. 사실상 폐업이면 부정이 아니라는 조건부 명제만 증명했다.",
+   "partial": {
+    "goal": "w.reqFact = some .dormantBusiness → NoGround w",
+    "proof": "intro h\nhave h : NoFraud w := Or.inl (by simp [Entitled, h, hf.f1])\nsimp only [NoGround, hf.f2]\nexact Or.inl h"
+   }
   }
  ]
 }

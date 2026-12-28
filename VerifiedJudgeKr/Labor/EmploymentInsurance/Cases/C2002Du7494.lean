@@ -22,24 +22,24 @@ namespace I1
 법원의 결론: 처분이 위법하다(반환청구가 이유 없다)
 [s10] 원문: "원심의 위와 같은 인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: dormant_business
+**미증명** (vocab_gap): 순환: 다툰 점은 사업을 계속했는지, 사실상 폐업 상태였는지다. reqFact의 dormantBusiness 값에 그 판단이 들어 있고, 수급기간 동안 사실상 폐업 상태였다는 말은 원심의 판단 구절(s9 뒷부분)에만 있다. 인정사실(사이트 폐쇄, 도메인 유지, 신고 실적이 없어 직권말소)을 그대로 담을 어휘가 없다. 사실상 폐업이면 부정이 아니라는 조건부 명제만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "구직급여의 지급중지 및 반환을 명한 이 사건 처분" -/
   f1 : w.program = .jobseek
   /-- [s9] 원문: "반환을 명한 이 사건 처분" -/
   f2 : w.measure = .refundFraud
-  /-- [s9] 원문: "1998. 8. 말경부터는 원고가 인터넷싸이트를 운영한다든지 또는 제3자가 위 인터넷싸이트로 접속하는 것은 불가능해졌지만, 원고는 자신의 이름으로 등록한 위 도메인(healthfood.co.kr)은 등록된 상태를 계속 유지한 사실, 이에 따라 건강식품 관련 사업을 하던 소외 회사의 고객은 소외 회사의 승낙을 받아 원고 명의로 등록된 위 도메인명을 일시 사용하여 자신의 인터넷싸이트로 포워딩(forwarding) 시키는 수단으로 이용하기도 한 사실, 그 후 성남세무서는 1999. 6. 30. 원고가 부가가치세나 소득세 신고를 전혀 하지 않는 등 사업실적이 없자 원고 명의의 사업자등록을 직권으로 말소시킨 사실" -/
-  f3 : w.reqFact = some .dormantBusiness
 
-theorem holding (w : World) (hf : Findings w) : NoGround w := by
-  have h : NoFraud w := Or.inl (by simp [Entitled, hf.f3, hf.f1])
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.reqFact = some .dormantBusiness → NoGround w := by
+  intro h
+  have h : NoFraud w := Or.inl (by simp [Entitled, h, hf.f1])
   simp only [NoGround, hf.f2]
   exact Or.inl h
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -49,7 +49,7 @@ def model : World :=
     reqFact := some .dormantBusiness }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

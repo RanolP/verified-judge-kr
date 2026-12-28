@@ -374,8 +374,8 @@
    "old_note": null,
    "court_conclusion": "lawful",
    "conclusion": {
-    "src": "s15",
-    "quote": "원심판단 중 위 부정수급액 상당 반환명령 부분은 구 고용보험법 시행령 제56조 제2항의 해석 또는 모법 위반 여부에 관한 법리를 오해하여 위법하고"
+    "src": "s16",
+    "quote": "위 파기 부분에 해당하는 원고의 청구는 이유 없어 이를 기각하여야 할 것인데"
    },
    "findings": [
     {
@@ -453,7 +453,7 @@
    ],
    "status": "proved",
    "model": "measure := .refundInBan\ntiedToFraud := some true\nreceivedTo := some 20090206\nrecipient := some .self\nreqFact := some .hireDecidedFirst\nact := some .falseEntry",
-   "note": "반환명령 29,040,280원 가운데 부정수급액 1,233,870원 부분. 이 돈이 부정수급액이라는 점은 원고가 다투지 않았다(원고 주장은 b18~b20의 시행령 효력·비례원칙뿐). 처분은 시행령 제56조 제2항을 적용한 것이어서 refundInBan으로 옮겼다. 부정행위(알선 전에 이미 근무했는데 새로 채용한 것처럼 서류를 만듦)는 다투지 않은 제1심 인정사실에서 옮겼다.",
+   "note": "약한 목표다(원고가 주장한 신뢰보호·비례원칙에 관한 판단은 대법원 판결문에 없다). 반환명령 29,040,280원 가운데 부정수급액 1,233,870원 부분. 이 돈이 부정수급액이라는 점은 원고가 다투지 않았다(원고 주장은 b18~b20의 시행령 효력·비례원칙뿐). 처분은 시행령 제56조 제2항을 적용한 것이어서 refundInBan으로 옮겼다. 부정행위(알선 전에 이미 근무했는데 새로 채용한 것처럼 서류를 만듦)는 다투지 않은 제1심 인정사실에서 옮겼다. hireDecidedFirst는 알선 전인 2008. 5.경부터 이미 일하고 있었다는 사실에서 읽었다.",
    "same_case_doctrine": [
     "ban_refund_2008"
    ],

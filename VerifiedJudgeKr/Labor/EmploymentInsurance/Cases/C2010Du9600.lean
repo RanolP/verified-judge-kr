@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분(부지급·불인정·제한·반환·추가징수, 반환청구)이 적법하다(이유 있다)
 [s23] 원문: "소외인에 관하여 지급된 장려금 전부에 대하여 지급처분을 취소하고 반환하도록 한 부분은 적법하지만"
 
-이 판결이 스스로 세운 법리로 증명함: own_share
+**미증명** (vocab_gap): 순환: 상고이유 제1점은 감원방지기간 중에 고용조정으로 이직시켰는지(근로계약의 존속과 소멸)다(s11). laidOffOn은 고용조정으로 이직시킨 날이어서 다툰 답이 들어 있고, 근로계약이 끝났다거나 고용조정에 해당한다는 말은 원심의 판단(s10)이다. 2007. 3. 31. 고용조정으로 이직시켰다면 감원방지기간 안이고 처분사유가 선다는 조건부 명제만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "피고로부터 같은 해 11.부터 2007. 7.까지 장려금으로 합계 48,199,310원을 지급받았는데" -/
   f1 : w.program = .subsidy
@@ -33,16 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.measure = .revokeLayoff
   /-- [s10] 원문: "소외인은 2006. 10. 13.부터 이 사건 작업현장에서 청소작업을 시작하였으므로" -/
   f3 : w.hiredOn = some 20061013
-  /-- [s10] 원문: "소외인이 2007. 3. 31. 업무량 감축 등을 이유로 이 사건 작업현장에서 해고통보를 받음으로써 원고와의 근로계약이 종료되었고" -/
-  f4 : w.laidOffOn = some 20070331
   /-- [s23] 원문: "소외인에 관하여 지급된 장려금 전부에 대하여 지급처분을 취소하고 반환하도록 한 부분" -/
   f5 : w.ownShareOnly = some true
 
-theorem holding (w : World) (hf : Findings w) : Ground w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.laidOffOn = some 20070331 → Ground w := by
+  intro h
   simp only [Ground, hf.f2]
-  exact ⟨⟨20061013, 20070331, hf.f3, hf.f4, by decide, by decide⟩, Or.inl hf.f5⟩
+  exact ⟨⟨20061013, 20070331, hf.f3, h, by decide, by decide⟩, Or.inl hf.f5⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -53,7 +53,7 @@ def model : World :=
     ownShareOnly := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

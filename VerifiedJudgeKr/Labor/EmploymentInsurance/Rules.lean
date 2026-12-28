@@ -124,7 +124,9 @@ inductive Recipient
   | applicant
   deriving Repr, DecidableEq
 
-/-- 지급요건에 관하여 법원이 인정한 사실. 요건을 갖췄는지는 `Unqualified`·`Entitled`가 정한다. -/
+/-- 지급요건에 관하여 법원이 인정한 사실. 요건을 갖췄는지는 `Unqualified`·`Entitled`가 정한다.
+`dormantBusiness`·`reinstated`·`interviewOnly`·`hireDecidedFirst`는 판단이 섞인 값이다. 그 점을 다툰 사건에서 법원의 결론을 보고 이 값을
+적으면 순환이므로 전제로 쓰지 않는다. `laidOffOn`(고용조정인지)과 `dailyCapped`도 같다. -/
 inductive ReqFact
   /-- 고용유지지원금(휴직): 대상 근로자가 실제로 휴직한 기간이 연속 1개월이 되지 않는다. -/
   | leaveUnderMonth
@@ -310,6 +312,7 @@ structure World where
 * 고용촉진 지원금은 실업자를 고용해야 한다(구 영 제26조 제1항, 2018두63143).
 * 신규고용촉진 장려금과 무관하게 즉시 고용하기로 확정한 사람을 형식적으로 알선받으면 대상이 아니다(2010두28373).
 * 실업인정을 받은 날에 실업 상태여야 하고(제44조 제1항), 신고는 본인이 해야 한다(제44조 제2항, 구 규칙 제89조 제6항).
+* 실제보다 부풀린 비용을 적어 받았으면 부풀린 만큼 자격이 없다(2004두6105).
 * 해고가 소급해 취소되면 이직이 없어 처음부터 수급 요건이 없다(제2조 제2호·제3호, 제40조 제1항). -/
 def Unqualified (w : World) : Prop :=
   match w.reqFact with

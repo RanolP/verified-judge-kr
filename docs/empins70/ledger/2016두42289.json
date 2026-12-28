@@ -646,39 +646,6 @@
      }
     },
     {
-     "name": "f6",
-     "src": "a30",
-     "quote": "3개월 동안 매월 기본급, 근속수당, 상여금 등의 명목으로 2,766,160원을 지급받고",
-     "prop": "w.basePay = some 2766160",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s21",
-      "quote": "원심의 판단에 상고이유 주장과 같이 논리와 경험의 법칙에 반하여 자유심증주의의 한계를 벗어나거나 평균임금의 산정 기간 또는 방법 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
-     }
-    },
-    {
-     "name": "f7",
-     "src": "a30",
-     "quote": "하루 운송수입금에서 사납금을 공제한 나머지를 개인수입으로 3,582,800원을 지급받아",
-     "prop": "w.keptFare = some 3582800",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s21",
-      "quote": "원심의 판단에 상고이유 주장과 같이 논리와 경험의 법칙에 반하여 자유심증주의의 한계를 벗어나거나 평균임금의 산정 기간 또는 방법 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
-     }
-    },
-    {
-     "name": "f8",
-     "src": "a30",
-     "quote": "69,010원(=6,348,960원÷92일)",
-     "prop": "w.payDays = some 92",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s21",
-      "quote": "원심의 판단에 상고이유 주장과 같이 논리와 경험의 법칙에 반하여 자유심증주의의 한계를 벗어나거나 평균임금의 산정 기간 또는 방법 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
-     }
-    },
-    {
      "name": "f9",
      "src": "a44",
      "quote": "(34,992원-34,505원)×111일",
@@ -687,25 +654,23 @@
       "how": "undisturbed",
       "note": "지급일수는 상고이유로 다투어지지 않았고, 대법원은 이를 곱해 얻은 원심의 과오급금 계산(s17)을 그대로 두고 상고를 기각했다."
      }
-    },
-    {
-     "name": "f10",
-     "src": "s17",
-     "quote": "평균임금의 50%를 34,505원으로 인정하였고, 이를 기초로 원고가 피고에게 반환하여야 할 과오급금을 계산하였다",
-     "prop": "w.dailyCapped = some false"
     }
    ],
    "doctrines_used": [
     "kept_fare_wage"
    ],
-   "status": "proved",
-   "goal": "NoGround w",
-   "proof": "simp only [NoGround, hf.f2]\nrefine Or.inr (Or.inl ⟨hf.f3, hf.f10, 1469640, 34992, 34505, 111, hf.f4, hf.f5, ?_, hf.f9, by decide, by decide⟩)\nexact ⟨2766160, 3582800, 92, hf.f6, hf.f7, hf.f8, by decide, by decide⟩",
+   "status": "unproved",
    "model": "program := .jobseek\nmeasure := .refundMistake\nreqFact := some .miscounted\nordered := some 1469640\ndailyPaid := some 34992\nbasePay := some 2766160\nkeptFare := some 3582800\npayDays := some 92\npaidDays := some 111\ndailyCapped := some false",
    "note": "다툰 점(사납금 초과 수입금이 평균임금에 드는지)의 답은 전제가 아니라 규칙의 법리(kept_fare_wage)에서 나온다. 그 법리의 출처가 이 판결이다. 계산: (2,766,160+3,582,800)÷92÷2 = 34,505원, (34,992-34,505)×111 = 54,057원 < 1,469,640원. 원심은 이직 약 6개월 전 3개월(2013. 3.-5.)의 금액을 이직 직전 3개월의 금액과 큰 차이가 없다고 보아 계산에 썼고(a30) 대법원이 수긍했다(s21). 그래서 그 금액을 basePay·keptFare로 옮겼다. 원심이 확정한 것은 54,057원을 넘는 부분의 취소이고 그 이하의 반환은 적법하다. 제1심은 135일분을 지급했다고 적었으나(b9) 원심은 111일로 계산했다. 135일로 세어도 65,745원이어서 결론은 같다.",
    "same_case_doctrine": [
     "kept_fare_wage"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "평균임금은 이직 직전 3개월의 임금으로 세는데, 판결문에 있는 금액(기본급 등 2,766,160원, 초과운송수입금 3,582,800원, 92일)은 이직 약 6개월 전인 2013. 3.~5.의 것이고(a30) 직전 3개월은 큰 차이가 없을 것이라는 추론만 있다. 구직급여일액의 상한액에 걸리지 않는다는 구절도 없다. 그 금액이 직전 3개월분이고 상한에 걸리지 않으면 반환명령이 과오급을 넘는다는 조건부 명제만 증명했다.",
+   "partial": {
+    "goal": "w.basePay = some 2766160 → w.keptFare = some 3582800 → w.payDays = some 92 → w.dailyCapped = some false → NoGround w",
+    "proof": "intro h6 h7 h8 h10\nsimp only [NoGround, hf.f2]\nrefine Or.inr (Or.inl ⟨hf.f3, h10, 1469640, 34992, 34505, 111, hf.f4, hf.f5, ?_, hf.f9, by decide, by decide⟩)\nexact ⟨2766160, 3582800, 92, h6, h7, h8, by decide, by decide⟩"
+   }
   }
  ],
  "lower_sources": [

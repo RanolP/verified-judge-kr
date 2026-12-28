@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분(부지급·불인정·제한·반환·추가징수, 반환청구)이 적법하다(이유 있다)
 [s34] 원문: "실시기업이 해당 신청으로 수령한 지원금액 전액이 거짓 기타 부정한 방법으로 지원받은 금액으로서 운영기관에게 반환하여야 할 대상이라고 보아야 한다"
 
-**미증명** (vocab_gap): 대법원은 이 반환 요구가 공권력 행사인 반환명령이 아니라 협약에 근거한 대등한 당사자의 의사표시라고 했다(s27, s28). Measure에는 협약에 따른 민사 반환청구가 없어 처분의 종류를 옮길 수 없고 Ground를 쓸 수 없다. 다툰 반환 범위(받은 금액 전액)는 부분 명제로 증명했다.
+**미증명** (vocab_gap): 대법원은 이 반환 요구가 공권력 행사인 반환명령이 아니라 협약에 근거한 대등한 당사자의 의사표시라고 했다(s27, s28). Measure에는 협약에 따른 민사 반환청구가 없어 처분의 종류를 옮길 수 없고 Ground를 쓸 수 없다. 지침이 거짓 신청에 일부도 지급하지 않도록 정했다는 것은 다툰 반환 범위의 답에 가까워 전제로 받지 않고, 그렇다면 전액이 반환 대상이라는 조건부 명제만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "고용보험법 제25조 제1항에 근거하여 청년 미취업자들에게 중소기업체에서 인턴으로 근무할 경험을 제공하는 ‘청년취업인턴제’ 사업" -/
   f1 : w.program = .subsidy
@@ -33,17 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.recipient = some .self
   /-- [s15] 원문: "실제 약정 임금이 130만 원임에도 마치 150만 원을 지급한 것처럼 꾸며" -/
   f3 : w.act = some .falseEntry
-  /-- [s34] 원문: "거짓 기타 부정한 방법이 개입되었음을 확인한 경우에는 해당 신청에 대해서도 지원금을 일부라도 지급하지 않아야 한다(Ⅷ. 3-4항)" -/
-  f4 : w.reqFact = some .inflatedAllBarred
   /-- [s17] 원문: "이 사건 지원금 중 3년의 소멸시효가 완성되지 아니한 47,654,210원의 지급을 구하는" -/
   f5 : w.ordered = some 47654210
   /-- [s17] 원문: "이 사건 지원금 중 3년의 소멸시효가 완성되지 아니한 47,654,210원" -/
   f6 : w.grossPaid = some 47654210
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Fraud w ∧ RefundWithin w := by
-  refine ⟨⟨by simp [Addressee, hf.f2], by simp [Unqualified, hf.f4, hf.f1], Or.inl hf.f3⟩, _, _, hf.f5, ?_, Int.le_refl _⟩
-  simp only [RefundCap, hf.f1, hf.f4]
+theorem partial_holding (w : World) (hf : Findings w) : w.reqFact = some .inflatedAllBarred → Fraud w ∧ RefundWithin w := by
+  intro h
+  refine ⟨⟨by simp [Addressee, hf.f2], by simp [Unqualified, h, hf.f1], Or.inl hf.f3⟩, _, _, hf.f5, ?_, Int.le_refl _⟩
+  simp only [RefundCap, hf.f1, h]
   exact hf.f6
 
 #assert_no_extra_axioms partial_holding
@@ -58,7 +57,7 @@ def model : World :=
     grossPaid := some 47654210 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

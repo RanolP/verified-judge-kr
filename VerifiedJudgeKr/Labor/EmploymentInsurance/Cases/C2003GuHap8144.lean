@@ -36,13 +36,16 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "합계 37,199,030원(그 중 소외 1에 대한 지원금은 3,139,633원, 소외 2에 대한 지원금은 2,543,112원)을 고용유지지원금으로 지급받았다" -/
   f5 : w.grossPaid = some 37199030
   /-- [s29] 원문: "합계 37,199,030원(그 중 소외 1에 대한 지원금은 3,139,633원, 소외 2에 대한 지원금은 2,543,112원)을 고용유지지원금으로 지급받았다" -/
-  f6 : w.legitPaid = some 31516285
+  f6 : ∃ l, w.legitPaid = some l ∧ 31516285 ≤ l
 
 theorem holding (w : World) (hf : Findings w) : NoGround w := by
+  obtain ⟨l, h6, hl⟩ := hf.f6
   simp only [NoGround, hf.f2]
-  refine Or.inr ⟨37199030, 37199030 - 31516285, hf.f4, ?_, by decide⟩
-  simp only [RefundCap, hf.f1, hf.f3]
-  exact ⟨_, _, hf.f5, hf.f6, rfl⟩
+  refine Or.inr ⟨37199030, 37199030 - l, hf.f4, ?_, ?_⟩
+  · simp only [RefundCap, hf.f1, hf.f3]
+    exact ⟨_, _, hf.f5, h6, rfl⟩
+  · have h : (0 : Int) < l := Int.lt_of_lt_of_le (by decide) hl
+    exact Int.sub_lt_self _ h
 
 #assert_no_extra_axioms holding
 
