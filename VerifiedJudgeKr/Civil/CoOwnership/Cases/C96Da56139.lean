@@ -1,0 +1,45 @@
+import VerifiedJudgeKr.Civil.CoOwnership.Rules
+
+/-!
+# 대법원 1997-03-28 선고 96다56139 (공유물분할)
+
+원문: precedent-kr `민사/대법원/대법원_1997-03-28_96다56139.md` (sha256 `a3fdeb90b8862d7a…`).
+문장 대장: `docs/coown265/ledger/96다56139.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Civil.CoOwnership.Cases.C96Da56139
+
+namespace I1
+
+/-!
+## 쟁점 96다56139-1 — 검증용(사후 검증)
+
+법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
+[s9] 원문: "구분소유적 공유관계라 할 것이어서, 원고가 특정하여 소유하고 있는 위 (다) 부분 중 판시 지분에 관한 피고 명의의 소유권이전등기는 명의신탁등기라고 판단하였는바, 기록에 비추어 보면 원심의 이러한 인정과 판단은 옳다고 여겨지고"
+
+**미증명** (rule_gap): 규칙은 구분소유적 공유를 분할청구를 막는 사유(w.specificOwned)로만 쓰고, 어떤 사실에서 구분소유적 공유가 성립하는지와 그때 상대방 명의 지분등기가 명의신탁등기라는 효과를 담은 목표가 없다. 분할청구가 막히는지는 이 판결의 쟁점이 아니므로 PartitionBarred로 증명하지 않는다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "피고의 소유로 각 분할하기로 약정하고" -/
+  f1 : w.agreementReached = some true
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    agreementReached := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Civil.CoOwnership.Cases.C96Da56139
