@@ -1,0 +1,82 @@
+import VerifiedJudgeKr.Civil.RentalConversion.Rules
+
+/-!
+# 대법원 2024-07-25 선고 2024다230251 (소유권이전등기[전용면적 85㎡ 초과 공공건설임대주택 분양전환 시 분양전환가격 산정 절차])
+
+원문: precedent-kr `민사/대법원/대법원_2024-07-25_2024다230251.md` (sha256 `9340169b8ce71b87…`).
+문장 대장: `docs/rent21/ledger/2024다230251.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Civil.RentalConversion.Cases.C2024Da230251
+
+namespace I1
+
+/-!
+## 쟁점 2024다230251-1 — 검증용(사후 검증)
+
+법원의 결론: 산정기준 초과를 이유로 무효가 되지 않는다
+[s28] 원문: "규율에서 제외되어 그 분양전환가격을 공공주택사업자가 자율적으로 정할 수 있고"
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s29] 원문: "전용면적 85㎡를 초과하는 공공건설임대주택인 이 사건 각 부동산" -/
+  f1 : w.over85 = some true
+  /-- [s29] 원문: "공공건설임대주택인 이 사건 각 부동산" -/
+  f2 : w.publicBuilt = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ PriceRegulated w := by
+  exact not_regulated_of_large w hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    over85 := some true
+    publicBuilt := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+namespace I2
+
+/-!
+## 쟁점 2024다230251-2 — 검증용(사후 검증)
+
+법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+[s29] 원문: "구 「공공주택 특별법」 제50조의3 제3항 및 구 「공공주택 특별법 시행령」 제56조 제1항, 제4항, 제5항, 제6항이 적용되지 않는다고 판단하였다"
+
+**미증명** (rule_gap): 법원은 85㎡ 초과 주택에 감정평가법인 선정과 이의절차 규정이 적용되지 않는다고 결론을 냈다. 규칙에는 가격 상한만 있고 감정평가 절차가 없다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s29] 원문: "전용면적 85㎡를 초과하는 공공건설임대주택인 이 사건 각 부동산" -/
+  f1 : w.over85 = some true
+  /-- [s29] 원문: "공공건설임대주택인 이 사건 각 부동산" -/
+  f2 : w.publicBuilt = some true
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    over85 := some true
+    publicBuilt := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
+
+end VJK.Civil.RentalConversion.Cases.C2024Da230251
