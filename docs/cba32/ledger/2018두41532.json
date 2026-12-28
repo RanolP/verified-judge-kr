@@ -218,20 +218,12 @@
     "quote": "단체협약 중 대학학자보조금 삭감 합의의 효력이 소멸하였다고 판단하였다"
    },
    "findings": [],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s34",
-     "quote": "원고가 회생절차 종결을 통해 워크아웃을 졸업함으로써",
-     "prop": "w.after = some .expiredByTerms",
-     "note": "협약은 '워크아웃 졸업 시'까지 삭감하기로 했다(s11). '졸업'의 뜻(상고이유 제1점)과 그 도래(제2점)는 원심의 판단을 대법원이 수긍한 것(s26, s30, s35)이라 assessments로 받았다."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 노사가 정한 조건이 성취되어 그 조항에 따른 합의 자체가 효력을 잃는다고 했을 뿐(s33), 단체협약이 실효되었다고 인정하지 않았다. 규칙 NotPersists는 조건·기한이 찬 경우에도 단체협약의 실효(AfterLapse)를 따로 요구하므로, 조건 성취만으로 조항이 효력을 잃는 이 판결의 법리를 담지 못한다. 실효를 말하는 문장이 없어 lapseUndisputed도 쓰지 않았다.",
-   "model": "after := some .expiredByTerms",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 규칙은 노사가 정한 기한이 찼으면(after = expiredByTerms) 조항이 더는 규율하지 않는다고 한다. '워크아웃 졸업 시'의 뜻과 그때가 왔는지가 바로 상고이유로 다툰 점이어서(s26, s30, s34, s35) 전제로 받지 않았다.",
+   "model": "",
    "note": "결론 문장 s34는 원심 판단이고 s35에서 대법원이 수긍했다.",
    "same_case_doctrine": []
   }

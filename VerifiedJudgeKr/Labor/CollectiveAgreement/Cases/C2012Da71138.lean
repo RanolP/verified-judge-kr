@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : InForce w := by
   exact ⟨hf.f3, Or.inr ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩,
-    Or.inr (Or.inl ⟨hf.f2, Or.inr ⟨_, 6, hf.f4, by decide, by decide⟩⟩)⟩⟩
+    Or.inr (Or.inl ⟨hf.f2, Or.inr (Or.inl ⟨_, 6, hf.f4, by decide, by decide⟩)⟩)⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -85,7 +85,7 @@ structure Findings (w : World) : Prop where
   f5 : w.atDate = some 20100801
 
 theorem holding (w : World) (hf : Findings w) : Lapsed w := by
-  exact lapsed_of_notice w _ _ hf.f5 (Or.inl ⟨_, hf.f1, by decide⟩) hf.f2 hf.f4 (by decide) (by decide)
+  exact ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inl ⟨hf.f2, Or.inl ⟨_, 6, hf.f4, by decide, Or.inl (by decide)⟩⟩)⟩
 
 #assert_no_extra_axioms holding
 

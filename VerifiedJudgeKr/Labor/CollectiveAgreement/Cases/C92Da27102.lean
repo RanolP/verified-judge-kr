@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 문제 된 날에 단체협약이 효력이 있다
 [s32] 원문: "위 단체협약은 피고 법인이 원고들을 징계할 때까지 그 효력이 지속되고 있었다고 보는 것이 상당하다"
 
-**미증명** (rule_gap): 규칙의 InForce는 불확정기한부 자동연장(openEnded)에서 해지 통고가 없었다는 사실(noticeGiven = some false)이나 6월이 지나지 않은 통고(NoticePending)를 요구한다. 판결문에는 해지 통고의 유무를 말하는 구절이 없다. 법원은 해지를 문제 삼지 않고 갱신 교섭이 결렬되거나 거부되지 않고 정상적으로 진행 중이었다고 보아 효력을 인정했다. 해지 통고 6월 규정(1998. 5. 1. 시행)이 없던 때의 협약이어서 규칙의 이 요건이 당시 법원의 판단 구조에 맞지 않는다. 통고가 없었다고 짐작해 전제로 넣지 않았다. 본래 유효기간의 경과, 자동연장 약정, 새 협약의 미체결까지만 부분 증명했다.
+**미증명** (other): 순환: 1997. 3. 13. 전에는 해지 통고의 단서가 없어, 규칙은 약정대로 갱신 교섭이 문제 된 날에 진행 중이었는지(talksOngoing)를 본다. 이 사건에서는 징계 무렵 협상이 더 진행되지 않은 상태(s28)를 교섭이 진행 중인 것으로 볼지가 바로 다툰 점이라 전제로 받지 않았다. 본래 유효기간의 경과, 자동연장 약정, 새 협약의 미체결까지만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -44,7 +44,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : TermOver w 19900929 ∧ w.ext = some .openEnded ∧ w.newAgreement = some false := by
-  exact ⟨Or.inr (Or.inl ⟨_, ⟨_, _, 24, hf.f2, hf.f1, by simp [capMonths, hf.f3], rfl⟩, by decide⟩), hf.f5, hf.f7⟩
+  exact ⟨Or.inr (Or.inl ⟨_, _, 24, hf.f2, hf.f1, by simp [capMonths, hf.f3], Or.inr (Or.inl hf.f3), by decide⟩), hf.f5, hf.f7⟩
 
 #assert_no_extra_axioms partial_holding
 

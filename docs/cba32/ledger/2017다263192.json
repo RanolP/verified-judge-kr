@@ -408,16 +408,23 @@
      "src": "s26",
      "quote": "잠정합의안에 대한 조합원 찬반투표에 원고 지회 조합원의 참여가 배제된 것",
      "prop": "w.treatment = some .ratificationVote"
+    },
+    {
+     "name": "f9",
+     "src": "s26",
+     "quote": "잠정합의안에 대한 조합원 찬반투표에 원고 지회 조합원의 참여가 배제된 것",
+     "prop": "w.differed = some true",
+     "note": "교섭대표노동조합 조합원만 참여시켰다는 같은 구절"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "ratification_vote"
    ],
-   "model": "treatment := some .ratificationVote",
+   "model": "treatment := some .ratificationVote\ndiffered := some true",
    "status": "proved",
-   "goal": "FairKept w",
-   "proof": "exact Or.inr (Or.inr hf.f1)",
+   "goal": "RatificationOnly w",
+   "proof": "exact ⟨hf.f1, hf.f9⟩",
    "note": "피고 두산모트롤 노동조합 등 4개 노동조합의 잠정합의안 찬반투표 부분. 원심은 이를 공정대표의무 위반이라고 보았으나 대법원이 그 평가를 배척했다. 참여가 배제된 사실만 옮겼고 원심의 평가는 옮기지 않았다. 규칙은 이 판결이 세운 법리다. 콘티넨탈 노동조합의 찬반투표 부분(s68-s69)은 적법한 상고이유가 아니라고 하여 판단하지 않았다.",
    "same_case_doctrine": [
     "ratification_vote"

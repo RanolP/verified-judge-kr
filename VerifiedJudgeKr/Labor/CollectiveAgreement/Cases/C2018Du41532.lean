@@ -19,26 +19,11 @@ namespace I1
 /-!
 ## 쟁점 2018두41532-1 — 보정용
 
-법원의 결론: 실효된 뒤에는 그 조항이 규율하지 않는다
+법원의 결론: 그 조항이 더는 근로관계를 규율하지 않는다
 [s34] 원문: "단체협약 중 대학학자보조금 삭감 합의의 효력이 소멸하였다고 판단하였다"
 
-**미증명** (rule_gap): 법원은 노사가 정한 조건이 성취되어 그 조항에 따른 합의 자체가 효력을 잃는다고 했을 뿐(s33), 단체협약이 실효되었다고 인정하지 않았다. 규칙 NotPersists는 조건·기한이 찬 경우에도 단체협약의 실효(AfterLapse)를 따로 요구하므로, 조건 성취만으로 조항이 효력을 잃는 이 판결의 법리를 담지 못한다. 실효를 말하는 문장이 없어 lapseUndisputed도 쓰지 않았다.
+**미증명** (other): 순환: 규칙은 노사가 정한 기한이 찼으면(after = expiredByTerms) 조항이 더는 규율하지 않는다고 한다. '워크아웃 졸업 시'의 뜻과 그때가 왔는지가 바로 상고이유로 다툰 점이어서(s26, s30, s34, s35) 전제로 받지 않았다.
 -/
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s34] 원문: "원고가 회생절차 종결을 통해 워크아웃을 졸업함으로써" -/
-  a1 : w.after = some .expiredByTerms
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    after := some .expiredByTerms }
-
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

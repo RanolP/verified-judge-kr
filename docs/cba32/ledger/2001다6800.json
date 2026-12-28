@@ -244,7 +244,9 @@
    "proof": "exact Or.inr hf.f1",
    "model": "eligible := some false",
    "note": "결론 문장은 단체협약의 적용을 받을 수 없다는 것이고, 바로 이어 일반적 구속력에 관한 법리오해도 없다고 했다. 조합원 범위 조항의 효력과 가입한 조합원에 대한 직접 적용 여부는 규칙에 없다. 징계절차와 징계재량은 이 영역 밖이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "same_kind"
+   ]
   }
  ]
 }

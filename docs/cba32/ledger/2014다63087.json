@@ -363,17 +363,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "NotPersists는 종전 협약이 실효된 뒤일 것(AfterLapse)을 요구하는데, 1995년도·1996년도 임금협정의 유효기간이나 실효를 인정한 문장이 없고 실효가 다툼 없다는 구절도 없다. 새 노사합의로 바뀌었다는 점(after = replaced)과 임금 조항이라는 점까지만 옮겼다.",
+   "doctrines_used": [
+    "after_effect"
+   ],
+   "status": "proved",
    "model": "clause := some .wage\nafter := some .replaced",
-   "partial": {
-    "goal": "w.after = some .replaced ∧ ∃ c, w.clause = some c ∧ Individual c",
-    "proof": "exact ⟨hf.f2, _, hf.f1, by simp [Individual]⟩"
-   },
-   "note": "2004년 2기 확정분~2008년 2기 확정분 부분(파기)의 결론이다. 2009년 1기 예정분~2010년 2기 확정분(상고기각)은 새 노사합의에서 생긴 권리의 내용 문제라 따로 쟁점을 만들지 않았다. 새 협약의 체결이 종전 조항을 바꾼 경우에도 규칙이 별도의 실효 사실을 요구하는 점은 규칙 쪽에서 볼 일이다.",
-   "same_case_doctrine": []
+   "note": "새 노사합의의 내용(사실)에서 종전 임금 조항이 바뀌었다는 것을 읽었다. 협약의 실효는 판결문에 없어 쓰지 않았다.",
+   "same_case_doctrine": [
+    "after_effect"
+   ],
+   "goal": "NotPersists w",
+   "proof": "exact Or.inr (Or.inl hf.f2)"
   }
  ]
 }

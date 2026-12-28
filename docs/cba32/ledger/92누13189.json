@@ -121,17 +121,13 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "same_kind_all"
-   ],
+   "doctrines_used": [],
    "status": "unproved",
    "model": "covered := some 758",
    "note": "단체협약의 적용을 받는 근로자를 조합원으로 센 것은 원심·대법원의 계산과 같다. 결정적인 수는 1703명(가입자격 있는 사원)과 758명이다. 구 노동조합법 제37조(현행 제35조) 사건이다.",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "다툰 점이 바로 반수를 셀 때의 분모, 곧 촉탁사원이 상시 사용되는 동종의 근로자에 드는지다. World에는 결과값인 sameKindTotal만 있고, 그것을 끌어낼 사실(촉탁사원 약 500명, 1년 이하의 고용기간, 만료와 동시에 갱신, 통상 업무 수행)을 옮길 필드와 반복갱신 법리의 규칙이 없다. 법원이 인정한 사실은 가입자격 있는 사원이 1703명이라는 것이고, 그들이 상시 사용되는 동종의 근로자라는 것은 다툼에 대한 법원의 판단이어서 sameKindTotal = some 1703을 전제로 받으면 순환이다(받으면 2 × 758 = 1516 < 1703으로 HalfFail이 선다). 반수 미달이라는 구절도 같은 판단이어서 halfFound로 받지 않았다.",
-   "same_case_doctrine": [
-    "same_kind_all"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

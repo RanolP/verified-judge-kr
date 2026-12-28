@@ -138,7 +138,7 @@
      "name": "f6",
      "src": "s9",
      "quote": "위 해고 무렵에도 단체교섭이 계속되고 있던 사실",
-     "prop": "w.bargaining = some true"
+     "prop": "w.talksOngoing = some true"
     },
     {
      "name": "f7",
@@ -152,17 +152,14 @@
    "doctrines_used": [
     "ext_not_3m"
    ],
-   "model": "concludedOn := some 19890126\ntermStart := some 19890126\nagreedEnd := some 19900125\natDate := some 19900727\next := some .openEnded\nbargaining := some true\nnewAgreement := some false",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙의 InForce는 불확정기한부 자동연장(openEnded)에서 해지 통고가 없었다는 사실(noticeGiven = some false)이나 6월이 지나지 않은 통고(NoticePending)를 요구한다. 판결문에는 해지 통고의 유무를 말하는 구절이 없다. 법원은 해지를 문제 삼지 않고 자동연장 약정이 있으면 3월로 제한되지 않으며 해고 무렵에도 갱신 교섭이 계속되었다고 보아 효력을 인정했다. 해지 통고 6월 규정(1998. 5. 1. 시행)이 없던 때의 협약이어서 규칙의 이 요건이 당시 법원의 판단 구조에 맞지 않는다. 통고가 없었다고 짐작해 전제로 넣지 않았다. 본래 유효기간의 경과, 자동연장 약정, 새 협약의 미체결까지만 부분 증명했다.",
-   "partial": {
-    "goal": "TermOver w 19900727 ∧ w.ext = some .openEnded ∧ w.newAgreement = some false",
-    "proof": "exact ⟨Or.inl ⟨_, hf.f3, by decide⟩, hf.f5, hf.f7⟩"
-   },
+   "model": "concludedOn := some 19890126\ntermStart := some 19890126\nagreedEnd := some 19900125\natDate := some 19900727\next := some .openEnded\ntalksOngoing := some true\nnewAgreement := some false",
+   "status": "proved",
    "same_case_doctrine": [
     "ext_not_3m"
-   ]
+   ],
+   "goal": "InForce w",
+   "proof": "exact ⟨hf.f7, Or.inr ⟨_, hf.f4, Or.inl ⟨_, hf.f3, by decide⟩, Or.inr (Or.inl ⟨hf.f5, Or.inr (Or.inr ⟨by decide, hf.f6⟩)⟩)⟩⟩",
+   "note": "규칙을 처음 쓸 때는 1997. 3. 13. 전에도 해지 통고 여부를 요구해 미증명이었다. 구 노동조합법 제35조 제3항에 그 단서가 없다는 것을 판결 인용으로 확인해 규칙을 고친 뒤 증명되었다(판결을 본 뒤의 수정)."
   }
  ]
 }

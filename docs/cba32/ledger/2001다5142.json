@@ -124,7 +124,9 @@
    "proof": "exact Or.inr hf.f1",
    "model": "eligible := some false",
    "note": "파기환송이지만 단체협약이 피고에게 적용되지 않는다는 결론은 대법원이 직접 냈다. 피고는 노동조합에 가입해 있었으나 단체협약의 조합원 범위 조항이 과장급 이상을 제외한다. 그 조항이 규약과 어긋나도 유효한지와 가입한 사람에게 협약이 직접 적용되는지는 규칙에 없어 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "same_kind"
+   ]
   }
  ]
 }

@@ -88,3 +88,9 @@ import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C95Da4056
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C96GaHap1807
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C96Nu17738
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C96Nu5421
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C97Da58750
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C98Da13747
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C98Da34331
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C98No1147
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C99Da72422
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C99Do4837

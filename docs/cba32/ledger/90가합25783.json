@@ -290,7 +290,7 @@
    "doctrines_used": [],
    "model": "agreedEnd := some 19900518\next := some (.fixedUntil 19900818)\natDate := some 19900825\nclause := some .dismissal",
    "status": "unproved",
-   "unproved_kind": "rule_conflict",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "법원은 징계절차 조항이 근로조건에 관한 규정이 아니어서 실효 뒤 적용되지 않는다고 보았다. 규칙은 해고절차 조항(.dismissal)을 개별적 노동조건(Individual)으로 분류해 실효 뒤에도 남는 쪽으로 보므로 조항의 성격에서 법원과 반대다. 새 규범·동의로 바뀌었거나 기한이 찼다는 사정도 없어 NotPersists가 서지 않는다. 다만 개별 동의가 없었다는 인정이 없어 규칙에서 Persists가 끝까지 나오지는 않는다. 같은 쟁점에서 92가합3355는 규칙과 같은 쪽이다.",
    "partial": {
     "goal": "AfterLapse w ∧ ∃ c, w.clause = some c ∧ Individual c",

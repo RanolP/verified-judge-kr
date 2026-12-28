@@ -25,23 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: ratification_vote
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "잠정합의안에 대한 조합원 찬반투표에 원고 지회 조합원의 참여가 배제된 것" -/
   f1 : w.treatment = some .ratificationVote
+  /-- [s26] 원문: "잠정합의안에 대한 조합원 찬반투표에 원고 지회 조합원의 참여가 배제된 것" -/
+  f9 : w.differed = some true
 
-theorem holding (w : World) (hf : Findings w) : FairKept w := by
-  exact Or.inr (Or.inr hf.f1)
+theorem holding (w : World) (hf : Findings w) : RatificationOnly w := by
+  exact ⟨hf.f1, hf.f9⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    treatment := some .ratificationVote }
+    treatment := some .ratificationVote
+    differed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -157,50 +157,10 @@
    "goal": "NotPersists w",
    "note": "원심의 판단이고 s12가 수긍했다. 구두 복귀 요구(1994. 10. 중순경)는 날이 특정되지 않아 정식 복귀명령일로 묻는다.",
    "status": "proved",
-   "proof": "exact ⟨Or.inl ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inl ⟨hf.f2, Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)⟩⟩, Or.inl hf.f4⟩",
+   "proof": "exact Or.inl ⟨Or.inl ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inl ⟨hf.f2, Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)⟩⟩, hf.f4⟩",
    "same_case_doctrine": [
     "collective_clause_ends"
    ]
-  },
-  {
-   "id": "96누17738-2",
-   "set": "calibration",
-   "old_expect": null,
-   "old_note": null,
-   "court_conclusion": "lapsed",
-   "conclusion": {
-    "src": "s11",
-    "quote": "위 단체협약은 1994. 7. 5. 그 유효기간이 만료되어 그로부터 3개월이 지나서는 그 효력이 상실되었고"
-   },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
-     "quote": "위 단체협약은 1994. 7. 5.로서 약정 유효기간의 만료로 종료된 사실",
-     "prop": "w.agreedEnd = some 19940705"
-    },
-    {
-     "name": "f2",
-     "src": "s11",
-     "quote": "노조대표의 전임규정은 새로운 단체협약 체결시까지 효력을 지속시키기로 약정한 규범적 부분도 아니어서",
-     "prop": "w.ext = some .noClause",
-     "note": "문제 된 전임규정에 관하여 연장 약정이 없다는 뜻으로 읽었다. 규범적 부분에 관한 연장 약정이 따로 있었을 수는 있다."
-    },
-    {
-     "name": "f3",
-     "src": "s10",
-     "quote": "참가인은 1995. 1. 18. 원고에게 정식으로 원직 복귀명령을 하자",
-     "prop": "w.atDate = some 19950118"
-    }
-   ],
-   "assessments": [],
-   "doctrines_used": [],
-   "model": "agreedEnd := some 19940705\next := some .noClause\natDate := some 19950118",
-   "goal": "Lapsed w",
-   "note": "연장 약정이 없다는 전제(f2)는 전임규정에 관한 구절에서 왔다. 그 조항에 관한 실효로 읽는다.",
-   "status": "proved",
-   "proof": "exact ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inl ⟨hf.f2, Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)⟩⟩",
-   "same_case_doctrine": []
   }
  ]
 }

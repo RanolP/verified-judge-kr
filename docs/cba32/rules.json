@@ -89,7 +89,8 @@
    "FairBreach w"
   ],
   "fairKept": [
-   "FairKept w"
+   "FairKept w",
+   "RatificationOnly w"
   ],
   "remedyTimely": [
    "RemedyTimely w"
@@ -104,7 +105,8 @@
   "HalfMet w",
   "VoteOk w",
   "MediationDone w",
-  "VoteDefect w"
+  "VoteDefect w",
+  "RatificationOnly w"
  ],
  "conclusion_ko": {
   "formed": "단체협약의 방식과 체결권한 요건을 갖췄다",
@@ -112,7 +114,7 @@
   "inForce": "문제 된 날에 단체협약이 효력이 있다",
   "lapsed": "문제 된 날에 단체협약이 실효되어 있다",
   "persists": "실효된 뒤에도 그 조항이 근로계약의 내용으로 남아 있다",
-  "notPersists": "실효된 뒤에는 그 조항이 규율하지 않는다",
+  "notPersists": "그 조항이 더는 근로관계를 규율하지 않는다",
   "extended": "단체협약이 비조합원에게도 적용된다(일반적 구속력)",
   "notExtended": "단체협약이 비조합원에게 적용되지 않는다",
   "procedureOk": "쟁의행위가 찬반투표·조정 절차에서 정당성을 잃지 않는다",
@@ -128,7 +130,7 @@
   "individualTalks": "개별교섭 동의가 유효하다",
   "consentLate": "개별교섭 동의가 기한을 넘겼다",
   "talksKept": "단일화 절차 없이 기존의 단체교섭을 계속할 수 있다",
-  "repStatus": "교섭대표노동조합의 지위가 있다",
+  "repStatus": "교섭대표노동조합의 지위를 얻었다",
   "noRepStatus": "교섭대표노동조합의 지위가 없다",
   "unitSplit": "교섭단위를 분리할 필요가 있다",
   "unitWhole": "교섭단위를 분리할 필요가 없다",
@@ -144,19 +146,22 @@
   "undueHarm",
   "defensive",
   "genuineReturn",
-  "aggressive",
   "occupationRisk",
   "justified"
  ],
  "rule_predicates": [
   "dayNum",
   "addMonths",
+  "lastDay",
+  "endAfterMonths",
   "SignOk",
   "SignerOk",
   "FormMet",
   "FormDefect",
   "capMonths",
-  "CapEnd",
+  "CapApplies",
+  "InCap",
+  "CapOver",
   "TermOver",
   "InTerm",
   "noticeMonths",
@@ -188,9 +193,9 @@
   "ArbitrationBan",
   "StrikeFirst",
   "Preemptive",
-  "Turned",
   "LockoutLawful",
   "LockoutUnlawful",
+  "Turned",
   "WageExempt",
   "WageDue",
   "MustLeave",
@@ -205,8 +210,10 @@
   "OfficeDenied",
   "FairBreach",
   "FairKept",
+  "RatificationOnly",
   "RemedyTimely",
-  "RemedyLate"
+  "RemedyLate",
+  "World"
  ],
  "doctrines": {
   "seal_equiv": {
@@ -252,13 +259,13 @@
    ]
   },
   "after_effect_limit": {
-   "text": "노사가 정한 조건·기한이 찼으면 실효 뒤에는 남지 않는다",
+   "text": "노사가 정한 조건·기한이 찼으면 그 조항에 따른 합의는 남지 않는다",
    "sources": [
     "2018두41532"
    ]
   },
   "collective_clause_ends": {
-   "text": "전임자 등 집단적 노사관계 조항은 협약의 실효로 효력을 잃는다",
+   "text": "노동조합 전임자에 관한 조항은 단체협약의 실효로 효력을 잃는다",
    "sources": [
     "96누17738"
    ]
@@ -266,17 +273,13 @@
   "same_kind": {
    "text": "동종의 근로자는 단체협약의 적용이 예상되는 사람이다. 조합원 자격이 없는 사람은 들지 않는다",
    "sources": [
-    "2003다52456",
     "2001두10264",
     "2001다63599",
+    "2001다5142",
+    "2001다6800",
+    "95다4056",
     "2020다278064",
     "2020다294486"
-   ]
-  },
-  "same_kind_all": {
-   "text": "적용범위가 특정되지 않았거나 조항이 모든 직종에 공통이면 사업장의 모든 근로자가 동종이다",
-   "sources": [
-    "92누13189"
    ]
   },
   "vote_required": {
@@ -309,8 +312,7 @@
   "mediation_not_fatal": {
    "text": "조정절차(냉각기간)를 거치지 않은 것만으로는 정당성을 잃지 않고 부당한 결과의 우려를 구체적으로 살핀다",
    "sources": [
-    "98노1147",
-    "2019두40345"
+    "98노1147"
    ]
   },
   "lockout_defensive": {
