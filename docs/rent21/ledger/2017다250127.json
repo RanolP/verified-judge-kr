@@ -204,27 +204,21 @@
     {
      "name": "f3",
      "src": "s19",
-     "quote": "원고는 2015. 11. 10. 이 사건 아파트에 관하여 관할관청으로부터 분양전환승인을 받은 다음",
-     "prop": "w.approvalDate = some 20151110"
-    },
-    {
-     "name": "f4",
-     "src": "s19",
-     "quote": "2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다",
-     "prop": "w.saleDate = some 20151112"
+     "quote": "피고가 우선분양전환권이 있는 임차인이 아니라는 이유로 2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다",
+     "prop": "w.soldToThird = some false",
+     "note": "매수인인 피고가 이 아파트의 임차인이다. 피고는 2010. 4. 29. 임대차계약을 체결했다(s15)."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "price_priority_only",
-    "lapse_from_notice"
+    "price_priority_only"
    ],
    "status": "proved",
-   "note": "법원은 피고에게 우선분양전환권이 없어 제21조 제7항이 적용되지 않는다고 했고, 여기서는 승인 이틀 뒤의 매각이라 6개월 불응이 있을 수 없다는 점으로 같은 항을 배제했다.",
-   "model": "basis := some (.dated 20151112)\npriorityBuyer := some false\napprovalDate := some 20151110\nsaleDate := some 20151112",
+   "note": "매수인이 제3자가 아니라 임차인 자신이라는 사실로 제3자 매각 규정(제21조 제7항)을 배제했다. 우선분양전환권을 가지지 못한 임차인이 매입하는 경우 제7항이 적용되지 않는다는 법원의 이유(s12, s21)와 같다. 예전 증명은 승인 이틀 뒤의 매각이라 6개월 불응이 있을 수 없다는 점에 기댔다.",
+   "model": "basis := some (.dated 20151112)\npriorityBuyer := some false\nsoldToThird := some false",
    "same_case_doctrine": [],
    "goal": "¬ ExcessVoid w",
-   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f1]\nhave hl : ¬ Lapsed w := by\n  refine not_lapsed_of_early w hg hf.f3 hf.f4 ?_\n  intro n hn\n  simp only [addMonths, Date] at *\n  omega\nhave hr := not_regulated_of_nonpriority w hf.f2 (fun h => hl h.2.2.2.2.1)\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)"
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f1]\nhave hr := not_regulated_of_nonpriority w hf.f2 (fun h => by have := h.2.2.1; simp [hf.f3] at this)\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)"
   }
  ]
 }

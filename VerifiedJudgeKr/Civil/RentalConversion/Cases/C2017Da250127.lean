@@ -65,25 +65,18 @@ namespace I2
 [s22] 원문: "피고는 원고에 대하여 구 임대주택법에서 정한 분양전환가격 산정기준의 준수를 요구할 수 없다는 이유로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다" -/
   f1 : w.basis = some (.dated 20151112)
   /-- [s19] 원문: "피고가 우선분양전환권이 있는 임차인이 아니라는 이유로 2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다" -/
   f2 : w.priorityBuyer = some false
-  /-- [s19] 원문: "원고는 2015. 11. 10. 이 사건 아파트에 관하여 관할관청으로부터 분양전환승인을 받은 다음" -/
-  f3 : w.approvalDate = some 20151110
-  /-- [s19] 원문: "2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다" -/
-  f4 : w.saleDate = some 20151112
+  /-- [s19] 원문: "피고가 우선분양전환권이 있는 임차인이 아니라는 이유로 2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다" -/
+  f3 : w.soldToThird = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ ExcessVoid w := by
   have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f1]
-  have hl : ¬ Lapsed w := by
-    refine not_lapsed_of_early w hg hf.f3 hf.f4 ?_
-    intro n hn
-    simp only [addMonths, Date] at *
-    omega
-  have hr := not_regulated_of_nonpriority w hf.f2 (fun h => hl h.2.2.2.2.1)
+  have hr := not_regulated_of_nonpriority w hf.f2 (fun h => by have := h.2.2.1; simp [hf.f3] at this)
   rintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)
   · exact hr (Or.inl hc)
   · exact hr (Or.inr ht)
@@ -96,11 +89,10 @@ def model : World :=
   { World.base with
     basis := some (.dated 20151112)
     priorityBuyer := some false
-    approvalDate := some 20151110
-    saleDate := some 20151112 }
+    soldToThird := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
