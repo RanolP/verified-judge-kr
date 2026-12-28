@@ -203,10 +203,6 @@
    ],
    "unproved_kind": "no_facts",
    "unproved_reason": "물품대금과 매입대금, 그 차액(이득액)의 액수, 행위일, 행위의 수와 죄수, 적용한 호를 말하는 구절이 없다. s19의 1,145,639,000원은 범죄수익은닉 공소사실의 액수이고 배임의 이득액이라고 한 구절이 없다.",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "note": "다툰 점: 배임의 성립(업무상 임무)과 이득액의 산정(부가가치세를 포함한 물품대금에서 매입대금을 뺀 차액 전부인지). 본죄의 유죄는 s10에서 따로 수긍했고 쟁점은 액수다. 횡령의 점(s17)은 액수와 무관한 무죄여서 쟁점으로 만들지 않았다.",
    "model": "base := some .breach\nlowerOn := some 20140814\nbaseCrime := True",
    "doctrines_used": [],

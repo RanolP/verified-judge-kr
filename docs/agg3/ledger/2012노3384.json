@@ -1800,6 +1800,12 @@
      "src": "s5",
      "quote": "서울중앙지법 2012. 10. 5. 선고",
      "prop": "w.lowerOn = some 20121005"
+    },
+    {
+     "name": "f9",
+     "src": "s55",
+     "quote": "피고인 2로부터",
+     "prop": "w.giversDiffer = some false"
     }
    ],
    "assessments": [],
@@ -1811,10 +1817,10 @@
    "unproved_reason": "순환: 피고인 1이 범의의 단일성을 부정하며 경합범이라고 다퉜으므로(s231-s232) s237·s239의 '단일한 범의', '동종의 범행'을 전제로 받을 수 없다. 직무관련성(알선에 관한 대가인지)과 고의도 다툰 점이어서 baseCrime을 받지 않았다.",
    "partial": {
     "goal": "w.singleIntent → w.sameMethod → Meets w 3",
-    "proof": "intro hs hm\nrefine ⟨by simp [Covered, hf.f1, hf.f2], 41886371, ⟨3, 30000000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl hf.f1⟩⟩, Or.inr (Or.inr ⟨20061101, Or.inr hf.f6, by simp only [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f7, hf.f8]\n  exact ⟨by decide, by decide⟩"
+    "proof": "intro hs hm\nrefine ⟨by simp [Covered, hf.f1, hf.f2], fun _ _ _ => Or.inr (Or.inl ⟨20111104, hf.f7, by decide⟩), 41886371, ⟨3, 30000000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, by rw [hf.f9]; decide⟩⟩⟩, Or.inr (Or.inr ⟨20061101, Or.inr hf.f6, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f7, hf.f8]\n  exact ⟨by decide, by decide⟩"
    },
    "note": "피고인 1의 쟁점(피고인 2는 뇌물공여다). 다툰 점: 알선의 대가인지, 여러 해에 걸친 수수가 포괄일죄인지(공소시효). s45-s59는 공소사실의 요지지만 s259가 범죄사실로 그대로 인용했다. 마지막 향응일을 s55·s63은 2011. 11. 4.경, s236은 2011. 1. 4.경이라고 달리 적었다. 범죄사실 쪽을 적었고 어느 쪽이든 시행본은 같다. 액수는 향응 2,693,690원(피고인 부담 부분), 현금 26,000,000원, 법인카드 사용액 13,192,681원이다. 벌금 병과(s306)의 기준 수뢰액을 10,777,440원으로 따로 정했으나 허용된 fine_basis 목표에 없어 쟁점으로 두지 않았다.",
-   "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 2693690, .self, none, none, none⟩, ⟨.cash 26000000, .self, none, none, none⟩, ⟨.cash 13192681, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nstartedNotBefore := some 20061101\nendedOn := some 20111104\nlowerOn := some 20121005",
+   "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 2693690, .self, none, none, none⟩, ⟨.cash 26000000, .self, none, none, none⟩, ⟨.cash 13192681, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nstartedNotBefore := some 20061101\nendedOn := some 20111104\nlowerOn := some 20121005\ngiversDiffer := some false",
    "same_case_doctrine": []
   }
  ]
