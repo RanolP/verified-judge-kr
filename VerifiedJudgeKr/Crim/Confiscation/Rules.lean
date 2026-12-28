@@ -483,14 +483,19 @@ def TakerKeeps (w : World) : Prop :=
   | some .neverReceived => False
   | none => False
 
+/-- 피고인이 스스로 취득한 몫이다. 취득한 뒤 쓰거나, 취득하는 데 비용을 들였거나, 처분한 뒤 같은 금액을 돌려주었어도 같다. -/
+def OwnGain (w : World) : Prop :=
+  w.flow = some .toDefendant ∨ w.flow = some .spentOwn ∨ w.flow = some .cost ∨ w.flow = some .returnedEquivalent
+
 /-- 그 몫을 이 피고인으로부터 추징할 근거가 있다.
+형법 제48조에서도 취득한 뒤 처분한 몫과 취득의 대가로 치른 몫은 피고인의 것이다. [법리] (2003도4293) 처분한 뒤 같은 금액을
+돌려준 몫(`returnedEquivalent`)을 형법 제48조에서 정면으로 말한 판결은 찾지 못했고, 뇌물의 법리(69도2461)를 넓힌 것이다.
 준 사람은 형법 제134조에서만 대상이다: 제공하려 한 금품이거나, 준 것을 그대로 돌려받았을 때. -/
 def Attributed (w : World) : Prop :=
   match w.basis with
   | .drug67 => (w.link = some .drugItem ∧ w.handled = some true) ∨
-      (w.link = some .drugProceeds ∧ (w.flow = some .toDefendant ∨ w.flow = some .spentOwn ∨ w.flow = some .cost ∨
-        w.flow = some .returnedEquivalent ∨ w.proceedsWhole))
-  | .code48 => w.flow = some .toDefendant ∨ w.attributed48
+      (w.link = some .drugProceeds ∧ (OwnGain w ∨ w.proceedsWhole))
+  | .code48 => OwnGain w ∨ w.attributed48
   | _ =>
     (match w.side with
      | some .taker => TakerKeeps w
@@ -713,6 +718,30 @@ example : Collectible spentThenRepaid := by
     Attributed, TakerKeeps, VictimBar, SpecialExcludes]
 example : ¬ Collectible { spentThenRepaid with flow := some .returnedSame } := by
   simp [Collectible, spentThenRepaid, World.base, Attributed, TakerKeeps]
+
+/-- 범죄행위로 취득한 물건을 피고인이 처분해 써 버렸다(형법 제48조). 전에는 `toDefendant`만 보아 이 몫을 추징할 수 없다고 나왔다. -/
+private def spent48 : World :=
+  { World.base with
+      asset := some .tangible
+      link := some .acquired
+      specified := some true
+      owner := some .defendant
+      crimeFact := some .convicted
+      state := some .gone
+      flow := some .spentOwn
+      quantifiable := some true }
+example : Collectible spent48 := by
+  simp [Collectible, spent48, World.base, InForce, ObjectOk, IsThing, Obtained, OwnerOk, NexusOk, CannotConfiscate,
+    Attributed, OwnGain, VictimBar, SpecialExcludes]
+example : Collectible { spent48 with flow := some .cost } := by
+  simp [Collectible, spent48, World.base, InForce, ObjectOk, IsThing, Obtained, OwnerOk, NexusOk, CannotConfiscate,
+    Attributed, OwnGain, VictimBar, SpecialExcludes]
+example : Collectible { spent48 with flow := some .returnedEquivalent } := by
+  simp [Collectible, spent48, World.base, InForce, ObjectOk, IsThing, Obtained, OwnerOk, NexusOk, CannotConfiscate,
+    Attributed, OwnGain, VictimBar, SpecialExcludes]
+/-- 공범이 가져가 피고인이 취득하지 않은 몫은 그대로 `attributed48` 판단이 있어야 한다. -/
+example : ¬ Collectible { spent48 with flow := some .toAccomplice } := by
+  simp [Collectible, spent48, World.base, Attributed, OwnGain]
 
 /-- 계좌로 받은 돈은 형법 제48조로는 안 되지만 범죄수익은닉규제법으로는 된다. -/
 example : ¬ ObjectOk { World.base with asset := some .account, link := some .acquired } := by

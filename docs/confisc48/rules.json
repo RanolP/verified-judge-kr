@@ -92,6 +92,7 @@
   "Punitive",
   "Recovery",
   "TakerKeeps",
+  "OwnGain",
   "Attributed",
   "Collectible",
   "Net",
@@ -229,6 +230,12 @@
    "text": "(뇌물) 뇌물을 받는 데 지출한 부수적 비용은 몰수·추징에서 빼지 않는다",
    "sources": [
     "99도1638"
+   ]
+  },
+  "cost48": {
+   "text": "형법 제48조의 물건을 취득하면서 대가를 치렀거나 취득한 뒤 처분했어도 그 가액을 피고인으로부터 추징하고, 치른 대가는 빼지 않는다",
+   "sources": [
+    "2003도4293"
    ]
   },
   "spent_own": {
