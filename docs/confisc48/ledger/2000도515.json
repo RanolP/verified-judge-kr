@@ -155,16 +155,12 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "doctrines_used": [
-    "48_2_discretion"
-   ],
-   "goal": "Discretionary w",
-   "proof": "exact Or.inl hf.f1",
+   "status": "unproved",
+   "doctrines_used": [],
    "model": "basis := .code48",
-   "same_case_doctrine": [
-    "48_2_discretion"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "전제가 곧 결론이다. 근거 조항이 형법 제48조라는 것 하나로 Discretionary가 정의에서 바로 나오고, 그 전제의 구절(s9)이 추징은 임의적이라는 판단 자체다. 제48조 제2항의 추징도 재량이라고 볼 이유는 규칙에 결론으로만 들어 있어 증명으로 세지 않는다."
   }
  ]
 }

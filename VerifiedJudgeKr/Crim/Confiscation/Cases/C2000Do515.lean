@@ -68,18 +68,13 @@ namespace I2
 법원의 결론: 몰수·추징이 임의적이다(법원의 재량)
 [s9] 원문: "그 추징의 요건에 해당되는 물건이라도 이를 추징할 것인지의 여부는 법원의 재량에 맡겨져 있다고 할 것인데"
 
-이 판결이 스스로 세운 법리로 증명함: 48_2_discretion
+**미증명** (other): 전제가 곧 결론이다. 근거 조항이 형법 제48조라는 것 하나로 Discretionary가 정의에서 바로 나오고, 그 전제의 구절(s9)이 추징은 임의적이라는 판단 자체다. 제48조 제2항의 추징도 재량이라고 볼 이유는 규칙에 결론으로만 들어 있어 증명으로 세지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "형법 제48조 제1항 제1호, 제2항에 의한 추징은 임의적인 것이므로" -/
   f1 : w.basis = .code48
-
-theorem holding (w : World) (hf : Findings w) : Discretionary w := by
-  exact Or.inl hf.f1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

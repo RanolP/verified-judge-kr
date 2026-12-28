@@ -163,13 +163,13 @@
     }
    ],
    "assessments": [],
-   "goal": "Discretionary w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact Or.inl hf.f1",
+   "status": "unproved",
    "model": "basis := .code48",
-   "note": "재산은 몰수하지 않은 휴대전화기다. 제48조 제1항의 \"할 수 있다\"는 문언만으로 증명되므로 기댄 법리가 없다.",
-   "same_case_doctrine": []
+   "note": "재산은 몰수하지 않은 휴대전화기다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "전제가 곧 결론이다. 근거 조항이 형법 제48조라는 것 하나로 Discretionary가 정의에서 바로 나온다. 실제로 다툰 것은 휴대전화기를 몰수하지 않고 동영상만 몰수한 것이 위법한지인데(s10, s11), 이를 적는 목표가 없다."
   }
  ]
 }

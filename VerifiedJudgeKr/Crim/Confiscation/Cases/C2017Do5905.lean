@@ -67,17 +67,14 @@ namespace I2
 
 법원의 결론: 몰수·추징이 임의적이다(법원의 재량)
 [s10] 원문: "이 사건 휴대전화기와 이 사건 동영상의 몰수 여부는 법원의 재량이므로"
+
+**미증명** (other): 전제가 곧 결론이다. 근거 조항이 형법 제48조라는 것 하나로 Discretionary가 정의에서 바로 나온다. 실제로 다툰 것은 휴대전화기를 몰수하지 않고 동영상만 몰수한 것이 위법한지인데(s10, s11), 이를 적는 목표가 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "형법 제48조 제1항 제1호가 정하는" -/
   f1 : w.basis = .code48
-
-theorem holding (w : World) (hf : Findings w) : Discretionary w := by
-  exact Or.inl hf.f1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
