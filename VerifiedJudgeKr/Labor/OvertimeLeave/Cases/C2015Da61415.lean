@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 임금은 통상임금에 해당한다
 [s20] 원문: "이 사건 캐빈어학수당은 통상임금에 해당한다"
 
-**미증명** (other): 순환: 다툼은 어학자격 등급이 소정근로의 가치 평가와 관련된 기준인지(basisTiedToWork)와 소정근로의 대가인지(forWork)이고, 이를 말하는 구절(s22~s24)은 그 다툼에 대한 법원의 평가다. 고정성을 따로 판단한 구절도 근로 기간의 날짜도 없다.
+**미증명** (other): 순환: 다툼은 어학자격 등급이 소정근로의 가치 평가와 관련된 기준인지(basisTiedToWork)와 소정근로의 대가인지(forWork)이고, 이를 말하는 구절(s22~s24)은 그 다툼에 대한 법원의 평가다. 고정성을 따로 판단한 구절도 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,6 +31,12 @@ structure Findings (w : World) : Prop where
   f1 : w.schedule = some .periodic
   /-- [s21] 원문: "어학자격을 1급에서 5급까지 부여한 후 1급 소지자에게 30,000원, 2급 소지자에게 20,000원, 3급 소지자에게 10,000원을" -/
   f2 : w.recipients = some .byOther
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Regular w := by
+  exact hf.f1
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -66,23 +72,8 @@ namespace I3
 법원의 결론: 휴일근로 가산임금을 지급할 의무가 없다
 [s33] 원문: "피고는 원고들에게 휴일근로수당을 지급할 의무가 없다고 판단하였다"
 
-**미증명** (no_facts): 미리 교체할 휴일을 특정해 고지했다는 사실(substituteNotice)을 말하는 구절이 없다. 일반 법리(s32)에만 있고, 적법하게 휴일대체가 이루어졌다는 구절은 다툼에 대한 결론이다.
+**미증명** (no_facts): 동의를 얻었다는 말(s33)은 적법한 휴일대체라는 결론과 한 구절에 있고 다투어졌는지 알 수 없어 옮기지 않았다. 미리 교체할 휴일을 특정해 고지했다는 사실(substituteNotice)을 말하는 구절이 없다. 일반 법리(s32)에만 있고, 적법하게 휴일대체가 이루어졌다는 구절은 다툼에 대한 결론이다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s33] 원문: "근로자들의 동의를 얻어" -/
-  f1 : w.substituteBasis = some true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    substituteBasis := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I3
 

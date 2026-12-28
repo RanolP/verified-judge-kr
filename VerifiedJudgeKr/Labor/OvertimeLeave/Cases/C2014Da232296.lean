@@ -55,21 +55,24 @@ namespace I2
 법원의 결론: 1년 근로에 따른 연차휴가권(또는 그 수당 청구권)이 생겼다
 [s22] 원문: "원고가 전혀 출근하지 않았다고 하여 연차휴가수당을 청구할 수 없게 되는 것도 아니므로"
 
-**미증명** (no_facts): 휴가를 쓰지 않았다는 말은 원고의 주장(s19)에만 있고, 퇴직일이나 휴가권이 소멸한 사실을 인정한 구절이 없다. 출근율은 몇 %인지 적지 않고 충족함이 명백하다고만 했다(s22). 휴가를 쓸 해당 연도에 출근하지 않으면 수당을 주지 않는다는 단체협약·취업규칙이 무효라는 법리(s17)도 규칙에 없다.
+**미증명** (no_facts): 휴가를 쓰지 않았다는 말은 원고의 주장(s19)에만 있고, 2009년부터 2011년까지 휴가를 쓸 수 있었고(s22) 2012. 7.경까지 출근하지 못했다는 인정(s18)은 있으나, 휴가를 쓰지 않은 채 1년이 지나 소멸했다고 직접 인정한 구절은 없다. 출근율은 몇 %인지 적지 않고 충족함이 명백하다고만 했다(s22). 휴가를 쓸 해당 연도에 출근하지 않으면 수당을 주지 않는다는 단체협약·취업규칙이 무효라는 법리(s17)도 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제60조 제1항, 제6항 제1호" -/
   f1 : w.leaveLaw = some .act6974
+  /-- [s18] 원문: "원고가 2000. 12.경부터 2012. 7.경까지 업무상 재해로 전혀 출근하지 못한 사실" -/
+  f9 : w.absence = some .occupationalInjury
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    leaveLaw := some .act6974 }
+    leaveLaw := some .act6974
+    absence := some .occupationalInjury }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

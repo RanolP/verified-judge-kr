@@ -472,28 +472,20 @@
      "quote": "2020. 2. 7. 선고",
      "prop": "w.parallel = some true",
      "note": "원심이 이 날짜에 통상임금 여부를 판단했고(s28), 대법원은 2024. 12. 19. 선고 판결을 참조하면서(s25) 그 원심판결을 심판했다. 따라서 2024. 12. 19. 당시 이 사건은 통상임금 여부가 다투어져 상고심에 계속 중이었다. 원심판결 표시 문장은 lower로 분류했다."
-    },
-    {
-     "name": "f6",
-     "src": "s30",
-     "quote": "지급기준액의 100%씩 합계 400%를 지급하되",
-     "prop": "w.basePayShare = some true",
-     "note": "지급기준액을 상여금 산정의 기준급여로 읽었다. 그 구성은 판결문에 없다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "regular_any_interval",
-    "regular_bonus",
     "no_fixity_2024"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "소정근로일수의 수치가 판결문에 없다. 근무일수 15일이 소정근로일수를 넘지 않는다는 것은 대법원의 판단으로만 있고, 그 구절을 전제로 두면 배제 사유가 없다는 규칙의 결론을 돌려 말하는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 구절이 없어 일률성도 서지 않는다(지급 제외자만 적혀 있다). 기준급여의 일정 비율을 주기로 나누어 주는 상여금(소정근로의 대가)이라는 점과 새 법리의 적용은 부분 증명했다.",
-   "model": "schedule := some .periodic\ncondDays := some 15\nparallel := some true\nbasePayShare := some true",
+   "unproved_reason": "소정근로일수의 수치가 판결문에 없다. 근무일수 15일이 소정근로일수를 넘지 않는다는 것은 대법원의 판단으로만 있고, 그 구절을 전제로 두면 배제 사유가 없다는 규칙의 결론을 돌려 말하는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 구절이 없어 일률성도 서지 않는다(지급 제외자만 적혀 있다). \"지급기준액\"의 구성이 판결문에 없어 기준급여의 일정 비율이라고 옮기지도 않았다. 정기성과 새 법리의 적용은 부분 증명했다.",
+   "model": "schedule := some .periodic\ncondDays := some 15\nparallel := some true",
    "partial": {
-    "goal": "RegularBonus w ∧ NewDoctrine w",
-    "proof": "exact ⟨⟨hf.f6, hf.f1⟩, Or.inr hf.f3⟩"
+    "goal": "Regular w ∧ NewDoctrine w",
+    "proof": "exact ⟨hf.f1, Or.inr hf.f3⟩"
    },
    "same_case_doctrine": []
   },
