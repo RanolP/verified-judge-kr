@@ -128,8 +128,8 @@
     {
      "name": "f3",
      "src": "s12",
-     "quote": "위 전화 통화 이전에 공소외인을 대면하여 진찰한 적이 단 한 번도 없고",
-     "prop": "w.seenBefore = some false"
+     "quote": "위 전화 통화 이전에 공소외인을 대면하여 진찰한 적이 단 한 번도 없고, 전화 통화 당시 공소외인의 특성 등에 대해 알고 있지도 않았던 사실",
+     "prop": "w.seenBefore = some false ∧ w.knewPatient = some false"
     },
     {
      "name": "f4",
@@ -144,8 +144,8 @@
     "phone_exam"
    ],
    "status": "proved",
-   "proof": "exact breach17_of_prescription w hf.f1 hf.f4 (by decide) (Or.inr (Or.inr ⟨⟨_, hf.f4, by decide⟩, hf.f2, hf.f3⟩))",
-   "model": "docKind := some .prescription\nphoneOnly := some true\nseenBefore := some false\nactDate := some 20110208",
+   "proof": "exact breach17_of_prescription w hf.f1 hf.f4 (by decide) (Or.inr (Or.inr ⟨⟨_, hf.f4, by decide⟩, hf.f2, hf.f3.1, hf.f3.2⟩))",
+   "model": "docKind := some .prescription\nphoneOnly := some true\nseenBefore := some false\nactDate := some 20110208\nknewPatient := some false",
    "assessments": [],
    "same_case_doctrine": [
     "phone_exam"

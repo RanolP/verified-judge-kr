@@ -31,13 +31,13 @@ structure Findings (w : World) : Prop where
   f1 : w.docKind = some .prescription
   /-- [s12] 원문: "전화 통화만으로 공소외인에게" -/
   f2 : w.phoneOnly = some true
-  /-- [s12] 원문: "위 전화 통화 이전에 공소외인을 대면하여 진찰한 적이 단 한 번도 없고" -/
-  f3 : w.seenBefore = some false
+  /-- [s12] 원문: "위 전화 통화 이전에 공소외인을 대면하여 진찰한 적이 단 한 번도 없고, 전화 통화 당시 공소외인의 특성 등에 대해 알고 있지도 않았던 사실" -/
+  f3 : w.seenBefore = some false ∧ w.knewPatient = some false
   /-- [s12] 원문: "피고인은 2011. 2. 8.경" -/
   f4 : w.actDate = some 20110208
 
 theorem holding (w : World) (hf : Findings w) : Breach17 w := by
-  exact breach17_of_prescription w hf.f1 hf.f4 (by decide) (Or.inr (Or.inr ⟨⟨_, hf.f4, by decide⟩, hf.f2, hf.f3⟩))
+  exact breach17_of_prescription w hf.f1 hf.f4 (by decide) (Or.inr (Or.inr ⟨⟨_, hf.f4, by decide⟩, hf.f2, hf.f3.1, hf.f3.2⟩))
 
 #assert_no_extra_axioms holding
 
@@ -47,7 +47,8 @@ def model : World :=
     docKind := some .prescription
     phoneOnly := some true
     seenBefore := some false
-    actDate := some 20110208 }
+    actDate := some 20110208
+    knewPatient := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

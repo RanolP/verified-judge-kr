@@ -151,6 +151,8 @@ structure World where
   phoneOnly : Option Bool
   /-- 그 전에 그 의사가 환자를 대면하여 진찰한 적이 있다. -/
   seenBefore : Option Bool
+  /-- 전화 통화 때 그 의사가 환자의 특성·상태를 알고 있었다. `some false`는 알고 있지 않았다는 인정이다. -/
+  knewPatient : Option Bool
   /-- 문서의 작성명의(의사의 성명·면허)가 실제로 진찰하고 작성한 의사다. -/
   signerTrue : Option Bool
   /-- `some false`는 병명·진단일·치료 내용 등을 사실이 아닌 줄 알면서 적은 것이다. 오기·오진은 들지 않는다. -/
@@ -250,6 +252,7 @@ def World.base : World where
   fictitious := none
   phoneOnly := none
   seenBefore := none
+  knewPatient := none
   signerTrue := none
   contentTrue := none
   within48h := none
@@ -348,11 +351,13 @@ def PhoneRuleEra (w : World) : Prop := Known w.actDate (· < 20200224)
 
 /-- 진찰하지 않은 사람을 대상 환자로 적었거나, 전화만으로 진찰한 것이 진찰이라고 할 수 없다. 단서가 미치지 않는 갈래다.
 * [법리] 다른 사람 이름(2011도14690)이나 허무인 이름(2020도13899)을 대상자로 적었다.
-* [법리] 전화 통화만으로 진찰했고 그 전에 대면하여 진찰한 적이 없다(2014도9607). 전화라는 사정만으로는 진찰하지 않은
+* [법리] 전화 통화만으로 진찰했고, 그 전에 대면하여 진찰한 적이 없으며, 환자의 상태를 알고 있지도 않았다(2014도9607).
+  그 판결은 "대면하고 진찰하여 환자의 특성이나 상태 등에 대해 이미 알고 있다는 사정 등"이 전제되어야 한다고 하고, 두 사실이
+  모두 없는 사안을 판단했다. 하나만 없는 경우는 판단하지 않아 세우지 않는다. 전화라는 사정만으로는 진찰하지 않은
   것이 아니다(2010도1388). 전에 본 적이 있다는 것은 필요조건일 뿐이어서, 그것으로 "진찰했다"를 끌어내지 않는다. -/
 def NotThatPatient (w : World) : Prop :=
   w.otherName = some true ∨ w.fictitious = some true ∨
-    (PhoneRuleEra w ∧ w.phoneOnly = some true ∧ w.seenBefore = some false)
+    (PhoneRuleEra w ∧ w.phoneOnly = some true ∧ w.seenBefore = some false ∧ w.knewPatient = some false)
 
 /-- 문서를 내준 의사가 대상 환자를 스스로 진찰하지 않았다. -/
 def NotExamined (w : World) : Prop := w.examined = some false ∨ NotThatPatient w

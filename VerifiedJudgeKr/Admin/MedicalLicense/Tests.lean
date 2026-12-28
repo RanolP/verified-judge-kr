@@ -118,12 +118,19 @@ example : MayRevoke { World.base with dispDate := some 20180101, suspensionCount
 
 /-- 전화만으로 진찰하고 전에 본 적이 있는지 모르면 위반이라고 하지 않는다. -/
 def phone (a : Date) : World :=
-  { World.base with docKind := some .prescription, phoneOnly := some true, actDate := some a, seenBefore := some false }
+  { World.base with docKind := some .prescription, phoneOnly := some true, actDate := some a, seenBefore := some false,
+                    knewPatient := some false }
 example : ¬ Breach17 { phone 20110208 with seenBefore := none } := by
+  simp [Breach17, NotThatPatient, phone, World.base]
+/-- 대면한 적은 없어도 환자의 상태를 알고 있었거나, 알고 있었는지 모르면 위반이라고 하지 않는다(2014도9607은 둘 다 없는
+사안이다). 고치기 전에는 대면한 적이 없다는 것만으로 섰다. -/
+example : ¬ Breach17 { phone 20110208 with knewPatient := some true } := by
+  simp [Breach17, NotThatPatient, phone, World.base]
+example : ¬ Breach17 { phone 20110208 with knewPatient := none } := by
   simp [Breach17, NotThatPatient, phone, World.base]
 /-- 한시적 비대면진료와 제34조의2 시행 뒤의 전화 처방은 위반이라고 하지 않는다. -/
 example : Breach17 (phone 20200223) :=
-  breach17_of_prescription _ rfl rfl (by decide) (Or.inr (Or.inr ⟨⟨_, rfl, by decide⟩, rfl, rfl⟩))
+  breach17_of_prescription _ rfl rfl (by decide) (Or.inr (Or.inr ⟨⟨_, rfl, by decide⟩, rfl, rfl, rfl⟩))
 example : ¬ Breach17 (phone 20200224) := by
   simp [Breach17, NotThatPatient, PhoneRuleEra, Known, phone, World.base]
 example : ¬ Breach17 (phone 20261228) := by
