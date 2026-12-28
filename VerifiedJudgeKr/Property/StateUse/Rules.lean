@@ -278,7 +278,9 @@ structure World where
   valuedOn : Option Condition
   /-- 재산가액을 결정한 때(그 사용료·대부료가 대응하는 기간의 첫날). -/
   valuedDate : Option Date
-  /-- 점유가 시작된 뒤 다른 국가·지방자치단체 등이 바뀐 상태의 땅을 취득해 새로 대부 등을 했는지. -/
+  /-- 점유가 시작된 뒤 소유자가 바뀌었는지. `some true`: 다른 국가·지방자치단체 등이 바뀐 상태의 땅을 취득해 새로 대부 등을 했다.
+  `some false`: 점유자가 점유를 시작하거나 땅을 바꿀 때의 소유자와 재산가액을 정할 때의 소유자가 같다고 판결문이 적었다.
+  소유자가 바뀌었다는 말이 없다는 것만으로 `some false`로 적지 않는다. -/
   ownerChanged : Option Bool
   /-- 도로점용료 기준 토지에 관한 규칙. -/
   refRule : Option RefRule
@@ -519,6 +521,8 @@ def AmountOver (w : World) : Prop :=
 * 국유: 2009. 7. 31. 전에는 [법리] 점유를 시작할 당시의 상태(94누2510, 97누4098). 그날 시행된 시행령(대통령령 제21641호)
   제29조 제2항 제1호의 "재산가액 결정 당시의 개별공시지가"부터는 현재 이용 상태([법리] 2011다83431). 이 판결은 대부료
   사건이다. 변상금에는 시행령 제71조 제1항이 제29조 제1항부터 제4항까지를 쓰게 하므로 같다고 보았다(추론).
+  2009. 7. 31. 전의 해석은 개발 전후에 소유자가 같은 경우에 관한 것이고(2012다23818 "국·공유재산을 대부받은"), 소유자가
+  바뀌었거나 모르면 정하지 않는다. 그날부터는 소유자와 상관없이 현재 상태다.
 * 공유: [법리] 점유를 시작할 당시의 상태(96누3951, 2012다23818). 소유자가 바뀌고 새 대부계약을 맺었으면 그때의 상태다(2012다23818).
   소유자가 그대로라는 사실이 있을 때만 정한다. 시행령 제31조 제2항도 지금은 국유와 같은 꼴이다. 산출방법을
   바꾼 부칙이 2013. 6. 21. 대통령령 제24631호로 보이지만 그 영이 이 문언을 넣었는지 확인하지 못해, 그날부터는 정하지 않는다.
@@ -526,7 +530,8 @@ def AmountOver (w : World) : Prop :=
 "특별한 사정"은 옮기지 않았다. -/
 def properCondition (w : World) : Option Condition :=
   match w.regime, w.valuedDate with
-  | .state, some d => if d < 20090731 then some .atStart else some .altered
+  | .state, some d =>
+    if 20090731 ≤ d then some .altered else if w.ownerChanged = some false then some .atStart else none
   | .localGov, some d => if d < 20130621 ∧ w.ownerChanged = some false then some .atStart else none
   | _, _ => none
 
@@ -802,9 +807,16 @@ example : ¬ Liable World.base ∧ ¬ Excluded World.base ∧ ¬ Extinct World.b
   · rintro ⟨_, _, _, h, _⟩; simp [World.base] at h
 
 /-- 국유: 재산가액을 2009. 7. 30.에 정했으면 점유를 시작할 당시, 7. 31.부터는 현재 상태다. -/
-example : properCondition { World.base with valuedDate := some 20090730 } = some .atStart ∧
-    properCondition { World.base with valuedDate := some 20090731 } = some .altered := by
+example : properCondition { World.base with ownerChanged := some false, valuedDate := some 20090730 } = some .atStart ∧
+    properCondition { World.base with ownerChanged := some false, valuedDate := some 20090731 } = some .altered := by
   constructor <;> rfl
+
+/-- 국유: 소유자가 바뀌었거나 바뀌었는지 모르면, 현재 상태로 평가한 2009. 7. 30. 대부료를 그르다고 하지 않는다
+(고치기 전에는 그르다고 했다. 새 소유자는 새 대부계약 때의 상태로 평가한다). -/
+example (o : Option Bool) (h : o ≠ some false) :
+    ¬ ValuationWrong { World.base with ownerChanged := o, valuedDate := some 20090730, valuedOn := some .altered } := by
+  rintro ⟨c, p, _, hp, _⟩
+  simp [properCondition, World.base, h] at hp
 
 /-- 공유: 2009. 7. 31. 뒤에도 점유를 시작할 당시의 상태다. 2013. 6. 21.부터는 정하지 않는다. -/
 example : properCondition { World.base with regime := .localGov, ownerChanged := some false, valuedDate := some 20090731 } = some .atStart ∧

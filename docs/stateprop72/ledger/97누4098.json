@@ -158,7 +158,7 @@
    "note": "점유 개시 당시의 상태를 기준으로 해야 한다는 원심을 수긍하고 피고의 상고를 기각했다. 부과처분의 평가가 그르다는 말은 직접 없고, 피고의 상고이유를 배척한 데서 valuation_wrong으로 보았다.",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "피고가 부과할 때 재산가액을 어느 상태로 평가했는지(valuedOn)와 재산가액을 정한 때(valuedDate)를 말하는 구절이 대법원 판결문에 없다.",
+   "unproved_reason": "피고가 부과할 때 재산가액을 어느 상태로 평가했는지(valuedOn)와 재산가액을 정한 때(valuedDate)를 말하는 구절이 대법원 판결문에 없다. 점유를 시작한 뒤 소유자가 그대로인지(ownerChanged)를 말하는 구절도 없다.",
    "same_case_doctrine": []
   }
  ]
