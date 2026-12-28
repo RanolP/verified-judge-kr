@@ -1,0 +1,121 @@
+{
+ "case": "2018므11273",
+ "area": "parent847",
+ "module": "C2018Meu11273",
+ "source": "가사/대법원/대법원_2022-01-27_2018므11273.md",
+ "source_sha256": "a72e1ed7284660d0129e492b578bf17966b5806fd47ad676021d96418d2af528",
+ "court": "대법원",
+ "date": "2022-01-27",
+ "title": "친생자관계존재확인",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제863조, 제864조, 제865조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 원고 1 외 2인 (소송대리인 변호사 박종욱 외 2인)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 피고",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울가법 2018. 1. 23. 선고 2017르31754 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고들이 부담한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유(상고이유서 제출기간이 지난 후에 제출된 상고이유보충서의 기재는 상고이유를 보충하는 범위 내에서)를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "혼인외 출생자의 경우에 있어서 모자관계는 인지를 요하지 아니하고 법률상의 친자관계가 인정될 수 있지만, 부자관계는 부의 인지에 의하여서만 발생하는 것이므로, 부가 사망한 경우에는 그 사망을 안 날로부터 2년 이내에 검사를 상대로 인지청구의 소를 제기하여야 하고, 생모나 친족 등 이해관계인이 혼인외 출생자를 상대로 혼인외 출생자와 사망한 부 사이의 친생자관계존재확인을 구하는 소는 허용될 수 없다(대법원 1997. 2. 14. 선고 96므738 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "원심은, 피고가 망 소외인의 혼인외 출생자이므로 피고와 망 소외인 사이에 친생자관계가 존재한다는 확인을 구하는 이 사건 소는 부적법하다고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "앞서 본 법리 및 기록에 비추어 살펴보면, 원심의 위와 같은 판단에 상고이유 주장과 같이 민법 제865조에 따른 친생자관계존재확인의 소에 관한 법리를 오해하는 등으로 판결에 영향을 미친 잘못이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그러므로 상고를 모두 기각하고, 상고비용은 패소자가 부담하도록 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 조재연(재판장) 민유숙 이동원(주심) 천대엽",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2018므11273-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "혼인 외 출생자와 사망한 부의 관계 존재확인이 허용되는지",
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s10",
+    "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이 민법 제865조에 따른 친생자관계존재확인의 소에 관한 법리를 오해하는 등으로 판결에 영향을 미친 잘못이 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "피고와 망 소외인 사이에 친생자관계가 존재한다는 확인을 구하는 이 사건 소",
+     "prop": "w.suit = some .parentage"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "피고가 망 소외인의 혼인외 출생자이므로",
+     "prop": "w.outOfWedlockFather = true"
+    }
+   ],
+   "doctrines_used": [
+    "recognition_only"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "망 소외인이 피고를 인지한 적이 없다는 사실(w.recognized = some false)을 말하는 구절이 없다. 판결은 피고가 혼인외 출생자라는 것만 들어 부적법하다고 했다.",
+   "partial": {
+    "goal": "w.suit = some .parentage ∧ w.outOfWedlockFather = true",
+    "proof": "exact ⟨hf.f1, hf.f2⟩"
+   },
+   "model": "suit := some .parentage\noutOfWedlockFather := true",
+   "note": "부분 증명은 RecognitionOnly의 세 요건 가운데 인지가 없었다는 것을 뺀 둘이다. 망 소외인이 부(父)라는 말은 s9에 직접 없고, s10이 s8의 사망한 부에 관한 법리를 적용한 데서 읽었다.",
+   "same_case_doctrine": [
+    "recognition_only"
+   ]
+  }
+ ]
+}
