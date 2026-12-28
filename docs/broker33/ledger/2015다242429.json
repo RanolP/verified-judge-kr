@@ -219,11 +219,11 @@
     "offset_employer"
    ],
    "model": "defendant := some .broker\ndefendantIsCulprit := some false\nvictimCareless := True",
-   "status": "proved",
-   "goal": "Offset w",
-   "proof": "exact offset_of_innocent w ha.a1 hf.f2 hf.f1 (by decide)",
-   "note": "고용한 개업공인중개사(피고 2)에 대한 과실상계.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "note": "고용한 개업공인중개사(피고 2)에 대한 과실상계. 옮긴 전제에서 \"과실상계를 한다\"는 나오지만 다투지 않은 점이어서 증명으로 세지 않는다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "과실상계를 한다는 것은 상고한 피고들이 다투지 않았다. 다툰 것은 피고들의 책임범위를 개별적으로 판단한 것이 위법한지(s16)와 책임의 정도가 지나치게 무거운지(s23)다. 규칙은 과실상계를 하는지만 정하고, 고용했을 뿐 가담하지 않은 개업공인중개사의 책임을 그 사정까지 고려해 따로 60%로 제한할 수 있는지와 그 비율이 적정한지는 담고 있지 않다."
   },
   {
    "id": "2015다242429-2",
@@ -262,12 +262,13 @@
     "offset_employee"
    ],
    "model": "defendant := some .employee\ndefendantIsCulprit := some false\nvictimCareless := True",
-   "status": "proved",
-   "goal": "Offset w",
-   "proof": "exact offset_of_innocent w ha.a1 hf.f2 hf.f1 (by decide)",
+   "status": "unproved",
    "same_case_doctrine": [
     "offset_employee"
-   ]
+   ],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "과실상계를 한다는 것은 상고한 피고들이 다투지 않았다. 다툰 것은 피고들의 책임범위를 개별적으로 판단한 것이 위법한지(s16)와 책임의 정도가 지나치게 무거운지(s23)다. 규칙은 과실상계를 하는지만 정하고, 과실로 가담한 중개보조원의 책임범위를 다른 공동불법행위자와 따로 70%로 정할 수 있는지와 그 비율이 적정한지는 담고 있지 않다.",
+   "note": "옮긴 전제에서 \"과실상계를 한다\"는 나오지만 다투지 않은 점이어서 증명으로 세지 않는다."
   },
   {
    "id": "2015다242429-3",

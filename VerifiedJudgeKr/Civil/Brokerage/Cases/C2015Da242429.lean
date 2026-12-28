@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과실상계를 한다
 [s22] 원문: "원심의 위와 같은 판단에 상고이유 주장과 같은 법리오해 등의 잘못이 없다"
+
+**미증명** (rule_gap): 과실상계를 한다는 것은 상고한 피고들이 다투지 않았다. 다툰 것은 피고들의 책임범위를 개별적으로 판단한 것이 위법한지(s16)와 책임의 정도가 지나치게 무거운지(s23)다. 규칙은 과실상계를 하는지만 정하고, 고용했을 뿐 가담하지 않은 개업공인중개사의 책임을 그 사정까지 고려해 따로 60%로 제한할 수 있는지와 그 비율이 적정한지는 담고 있지 않다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,11 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "피해자인 원고에게도 과실이 있다는 이유로" -/
   a1 : w.victimCareless
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offset w := by
-  exact offset_of_innocent w ha.a1 hf.f2 hf.f1 (by decide)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -62,7 +59,7 @@ namespace I2
 법원의 결론: 과실상계를 한다
 [s22] 원문: "원심의 위와 같은 판단에 상고이유 주장과 같은 법리오해 등의 잘못이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: offset_employee
+**미증명** (rule_gap): 과실상계를 한다는 것은 상고한 피고들이 다투지 않았다. 다툰 것은 피고들의 책임범위를 개별적으로 판단한 것이 위법한지(s16)와 책임의 정도가 지나치게 무거운지(s23)다. 규칙은 과실상계를 하는지만 정하고, 과실로 가담한 중개보조원의 책임범위를 다른 공동불법행위자와 따로 70%로 정할 수 있는지와 그 비율이 적정한지는 담고 있지 않다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -76,11 +73,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "피해자인 원고에게도 과실이 있다는 이유로" -/
   a1 : w.victimCareless
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offset w := by
-  exact offset_of_innocent w ha.a1 hf.f2 hf.f1 (by decide)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
