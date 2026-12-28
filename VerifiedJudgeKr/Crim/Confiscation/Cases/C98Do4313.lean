@@ -31,19 +31,11 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = .attorney116
   /-- [s16] 원문: "위 금 150,000,000원은 공소외 1이 피고인을 거치지 아니하고, 또한 피고인의 이름이 아니라 공소외 1 자신의 이름으로 직접 ○○○○교회에 교부한 것임이 뚜렷하고" -/
   f2 : w.flow = some .neverReceived
-  /-- [s16] 원문: "공소외 1이 피고인을 거치지 아니하고" -/
-  f3 : w.side ≠ some .giver
+  /-- [s11] 원문: "공소외 1이 ○○○○교회 또는 피고인에게 제1심이 인정한 금 203,000,000원을 교부한 것은 피고인이 공보처 고위직 공무원들이 취급하는 공소외 1의 사건에 대하여 청탁한다는 명목으로 이루어진 것이라고 인정할 수 있다" -/
+  f3 : w.side = some .taker
 
 theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
-  have h6 := hf.f3
-  intro c
-  have h := c.2.2.2.2.1
-  cases hs : w.side with
-  | none => simp [Attributed, hf.f1, hs] at h
-  | some s =>
-    cases s with
-    | giver => exact h6 hs
-    | taker => simp [Attributed, TakerKeeps, hf.f1, hs, hf.f2] at h
+  simp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 

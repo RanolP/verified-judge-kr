@@ -143,10 +143,10 @@
     },
     {
      "name": "f3",
-     "src": "s16",
-     "quote": "공소외 1이 피고인을 거치지 아니하고",
-     "prop": "w.side ≠ some .giver",
-     "note": "준 사람은 공소외 1이다."
+     "src": "s11",
+     "quote": "공소외 1이 ○○○○교회 또는 피고인에게 제1심이 인정한 금 203,000,000원을 교부한 것은 피고인이 공보처 고위직 공무원들이 취급하는 공소외 1의 사건에 대하여 청탁한다는 명목으로 이루어진 것이라고 인정할 수 있다",
+     "prop": "w.side = some .taker",
+     "note": "준 사람은 공소외 1이고 피고인은 청탁 명목의 금품을 받은 죄를 범한 쪽이다. side는 범죄에서의 지위이고, 이 몫(150,000,000원)을 피고인이 받지 않았다는 것은 flow(f2)가 말한다."
     }
    ],
    "assessments": [],
@@ -155,7 +155,7 @@
     "never_received"
    ],
    "status": "proved",
-   "proof": "have h6 := hf.f3\nintro c\nhave h := c.2.2.2.2.1\ncases hs : w.side with\n| none => simp [Attributed, hf.f1, hs] at h\n| some s =>\n  cases s with\n  | giver => exact h6 hs\n  | taker => simp [Attributed, TakerKeeps, hf.f1, hs, hf.f2] at h",
+   "proof": "simp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, hf.f3]",
    "model": "basis := .attorney116\nside := some .taker\nflow := some .neverReceived",
    "note": "World의 몫은 교회에 헌금 형식으로 교부된 150,000,000원이다. 피고인이 직접 받은 53,000,000원은 추징했다.",
    "same_case_doctrine": [
