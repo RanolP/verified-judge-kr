@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: max_deduct
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "공동근저당권자인 피고들" -/
   f1 : w.kind = some .keun
@@ -35,15 +35,18 @@ structure Findings (w : World) : Prop where
   f3 : w.receipt = some .voluntarySale
   /-- [s17] 원문: "소외인 소유의 부동산에 관하여 개시된 임의경매절차에서 피고들이 근저당권에 기한 우선변제권을 행사하여 배당을 받는 것" -/
   f4 : w.ownerB = some .debtor
+  /-- [s10] 원문: "공동근저당권자인 피고들이 채무자 겸 근저당권설정자인" -/
+  f5 : w.ownerA = some .debtor
 
 theorem holding (w : World) (hf : Findings w) : ¬ ReducesMax w := by
   rintro ⟨_, _, r, hr, h⟩
   rw [hf.f3] at hr
   cases hr
-  rcases h with h | ⟨_, _, hb⟩
+  rcases h with h | ⟨_, _, hb⟩ | ⟨_, hn⟩
   · simp [ByPriority] at h
   · rw [hf.f4] at hb
     cases hb
+  · exact hn ⟨hf.f5, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +56,11 @@ def model : World :=
     kind := some .keun
     jointLien := some true
     receipt := some .voluntarySale
-    ownerB := some .debtor }
+    ownerB := some .debtor
+    ownerA := some .debtor }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

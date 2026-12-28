@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: subro_deadline
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "배당요구의 종기가 지난 같은 해 12.2에야 비로소 물상대위에 기한 채권압류 및 전부명령을 받고" -/
   f1 : w.orderedOn = some 19921202
   /-- [s10] 원문: "배당요구의 종기, 즉 대한민국이 사유신고를 한 1992.11.17." -/
   f2 : w.demandDeadline = some 19921117
+  /-- [s10] 원문: "물상대위에 기한 채권압류 및 전부명령을 받고" -/
+  f3 : w.exercise = some .attachment
 
 theorem holding (w : World) (hf : Findings w) : SubrogationLost w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19921202, 19921117, hf.f1, hf.f2, by decide⟩))))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f3, 19921202, 19921117, hf.f1, hf.f2, by decide⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : SubrogationLost w := by
 def model : World :=
   { World.base with
     orderedOn := some 19921202
-    demandDeadline := some 19921117 }
+    demandDeadline := some 19921117
+    exercise := some .attachment }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -61,7 +64,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: no_restitution, subro_deadline
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "배당요구의 종기가 지난 같은 해 12.2에야 비로소 물상대위에 기한 채권압류 및 전부명령을 받고" -/
   f1 : w.orderedOn = some 19921202
@@ -69,10 +72,12 @@ structure Findings (w : World) : Prop where
   f2 : w.demandDeadline = some 19921117
   /-- [s9] 원문: "피고의 위 가압류의 피보전채권액인 금 2,145,000,000원의 비율에 따라 원고에게 금 289,000원을, 피고에게 금 24,766,100원을 각 배당하여 피고는 그 배당금을 수령하였음" -/
   f3 : w.recipient = some .otherCreditor
+  /-- [s10] 원문: "물상대위에 기한 채권압류 및 전부명령을 받고" -/
+  f4 : w.exercise = some .attachment
 
 theorem holding (w : World) (hf : Findings w) : NoRestitution w := by
   refine ⟨?_, hf.f3⟩
-  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19921202, 19921117, hf.f1, hf.f2, by decide⟩))))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f4, 19921202, 19921117, hf.f1, hf.f2, by decide⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -81,10 +86,11 @@ def model : World :=
   { World.base with
     orderedOn := some 19921202
     demandDeadline := some 19921117
-    recipient := some .otherCreditor }
+    recipient := some .otherCreditor
+    exercise := some .attachment }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

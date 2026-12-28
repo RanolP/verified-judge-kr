@@ -99,6 +99,12 @@
      "src": "s10",
      "quote": "배당요구의 종기, 즉 대한민국이 사유신고를 한 1992.11.17.",
      "prop": "w.demandDeadline = some 19921117"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "물상대위에 기한 채권압류 및 전부명령을 받고",
+     "prop": "w.exercise = some .attachment"
     }
    ],
    "assessments": [],
@@ -107,8 +113,8 @@
     "subro_deadline"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19921202, 19921117, hf.f1, hf.f2, by decide⟩))))",
-   "model": "orderedOn := some 19921202\ndemandDeadline := some 19921117",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f3, 19921202, 19921117, hf.f1, hf.f2, by decide⟩))))",
+   "model": "orderedOn := some 19921202\ndemandDeadline := some 19921117\nexercise := some .attachment",
    "note": "\"같은 해 12.2\"의 해는 s10의 앞 날짜 1992.11.17.에서 온다(s9도 같은 순서).",
    "same_case_doctrine": [
     "subro_deadline"
@@ -142,6 +148,12 @@
      "src": "s9",
      "quote": "피고의 위 가압류의 피보전채권액인 금 2,145,000,000원의 비율에 따라 원고에게 금 289,000원을, 피고에게 금 24,766,100원을 각 배당하여 피고는 그 배당금을 수령하였음",
      "prop": "w.recipient = some .otherCreditor"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "물상대위에 기한 채권압류 및 전부명령을 받고",
+     "prop": "w.exercise = some .attachment"
     }
    ],
    "assessments": [],
@@ -151,8 +163,8 @@
     "no_restitution"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, hf.f3⟩\nexact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19921202, 19921117, hf.f1, hf.f2, by decide⟩))))",
-   "model": "orderedOn := some 19921202\ndemandDeadline := some 19921117\nrecipient := some .otherCreditor",
+   "proof": "refine ⟨?_, hf.f3⟩\nexact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f4, 19921202, 19921117, hf.f1, hf.f2, by decide⟩))))",
+   "model": "orderedOn := some 19921202\ndemandDeadline := some 19921117\nrecipient := some .otherCreditor\nexercise := some .attachment",
    "note": "\"같은 해 12.2\"의 해는 s10의 앞 날짜 1992.11.17.에서 온다(s9도 같은 순서).",
    "same_case_doctrine": [
     "no_restitution",

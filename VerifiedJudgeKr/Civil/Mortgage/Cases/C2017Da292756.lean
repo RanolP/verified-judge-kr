@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f6 : w.maxAmount = some 3900000000
 
 theorem holding (w : World) (hf : Findings w) : ReducesMax w := by
-  exact ⟨hf.f1, hf.f2, _, hf.f3, Or.inr ⟨rfl, hf.f4, hf.f5⟩⟩
+  exact ⟨hf.f1, hf.f2, _, hf.f3, Or.inr (Or.inl ⟨rfl, hf.f4, hf.f5⟩)⟩
 
 #assert_no_extra_axioms holding
 

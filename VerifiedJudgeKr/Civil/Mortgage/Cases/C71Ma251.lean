@@ -45,7 +45,7 @@ structure Findings (w : World) : Prop where
   f8 : w.paidBy = some .claimant
 
 theorem holding (w : World) (hf : Findings w) : Discharged w := by
-  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, .acquirer, hf.f5, trivial, ?_⟩⟩
+  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, hf.f8, .acquirer, hf.f5, trivial, ?_⟩⟩
   exact Or.inr ⟨3965000, 3900000, 65000, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩
 
 #assert_no_extra_axioms holding

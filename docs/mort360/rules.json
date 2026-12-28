@@ -197,6 +197,7 @@
   "lossByFault",
   "dealingsOver",
   "otherOwnersApply",
+  "otherSaleReduces",
   "overShare",
   "noRecourse",
   "otherFundCovered"

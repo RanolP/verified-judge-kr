@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "이 사건 부동산에 대한 소외 회사의 1순위 근저당권" -/
+  /-- [s11] 원문: "자기의 책임분담액을 초과하여 소외 회사에 대위변제를 한 이상" -/
   f1 : w.jointLien = some true
   /-- [s11] 원문: "자기 소유인 ○○아파트가 먼저 경매됨으로써" -/
   f2 : w.dist = some .sequential

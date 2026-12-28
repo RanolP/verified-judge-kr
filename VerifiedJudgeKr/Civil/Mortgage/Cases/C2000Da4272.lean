@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: subro_deadline
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "배당요구의 종기가 지난 1998. 11. 27.에야 비로소 물상대위에 기한 채권압류 및 전부명령을 받고" -/
   f1 : w.orderedOn = some 19981127
   /-- [s9] 원문: "이 사건 배당요구의 종기 즉, 제3채무자인 대한민국이 공탁의 사유신고를 한 1998. 10. 19." -/
   f2 : w.demandDeadline = some 19981019
+  /-- [s9] 원문: "물상대위에 기한 채권압류 및 전부명령을 받고" -/
+  f3 : w.exercise = some .attachment
 
 theorem holding (w : World) (hf : Findings w) : SubrogationLost w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19981127, 19981019, hf.f1, hf.f2, by decide⟩))))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f3, 19981127, 19981019, hf.f1, hf.f2, by decide⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : SubrogationLost w := by
 def model : World :=
   { World.base with
     orderedOn := some 19981127
-    demandDeadline := some 19981019 }
+    demandDeadline := some 19981019
+    exercise := some .attachment }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

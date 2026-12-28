@@ -225,6 +225,9 @@ structure World where
   transferRegistered : Option Bool
   /-- 채권 하나가 아니라 근저당권설정계약의 지위를 통째로 넘겼는지. -/
   contractAssigned : Option Bool
+  /-- 채권양도가 피담보채권의 확정 뒤였는지, 또는 양도일. -/
+  assignedAfterFix : Option Bool
+  assignedOn : Option Date
   /-- 채무자가 채권양도의 대항요건이 없다고 다투었는지. -/
   debtorObjects : Option Bool
 
@@ -252,7 +255,7 @@ structure World where
   seniorPaidOn : Option Date
   /-- (평가) 고의나 과실로 담보를 잃게 해 물상보증인이 상환받을 수 없게 했다(제485조). -/
   lossByFault : Prop
-  /-- 공동근저당권자가 다른 목적물 쪽에서 먼저 받은 금액과 그 절차. -/
+  /-- 공동근저당권자가 다른 목적물 쪽에서 먼저 받아 이 근저당권의 피담보채권에 충당된 금액과 그 절차. -/
   received : Option Won
   receipt : Option Receipt
   /-- (평가) 먼저 팔린 물상보증인이 자기 책임분담액을 넘어 부담했다. -/
@@ -265,6 +268,8 @@ structure World where
   thirdAcquiredOn : Option Date
   /-- (평가) 규칙이 정하지 않은 소유자 조합에서 제368조가 적용된다. -/
   otherOwnersApply : Prop
+  /-- (평가) 판례가 정하지 않은 조합(채무자 소유끼리나 채무자·물상보증인이 아닌 경우)에서 임의변제도 최고액을 줄인다. -/
+  otherSaleReduces : Prop
 
   -- 제370조·제342조
   fund : Option Fund
@@ -375,10 +380,12 @@ def PaidMax (w : World) : Prop :=
     ∃ p m c, w.paid = some (.amount p) ∧ w.maxAmount = some m ∧ CostIs w c ∧ m + c ≤ p
 
 /-- 변제로 저당권의 소멸(말소)을 구할 수 있다. 근저당권이면 피담보채권이 확정되어야 한다.
-다른 물상보증인의 부담으로 갚았으면 저당권은 변제자대위로 그에게 옮겨 가 말소되지 않는다([법리]). 그에게 구상권이 없으면 그렇지 않다. -/
+다른 물상보증인의 부담으로 갚았으면 저당권은 변제자대위로 그에게 옮겨 가 말소되지 않는다([법리]). 그에게 구상권이 없으면 그렇지 않다.
+최고액만 갚아도 되는 것은 물상보증인·제3취득자가 스스로 갚은 때다. 채무자의 일부 변제는 나머지 채무를 최고액까지 그대로 남긴다. -/
 def Discharged (w : World) : Prop :=
   (w.kind = some .ordinary ∨ Fixed w) ∧ (∃ q, w.paidBy = some q ∧ (q = .otherSurety → w.noRecourse)) ∧
-    (PaidWhole w ∨ (w.kind = some .keun ∧ ∃ p, w.party = some p ∧ LimitedToMax p ∧ PaidMax w))
+    (PaidWhole w ∨ (w.kind = some .keun ∧ w.paidBy = some .claimant ∧
+      ∃ p, w.party = some p ∧ LimitedToMax p ∧ PaidMax w))
 
 /-- 제364조로 소멸을 청구할 수 있는 지위: 압류 뒤에 소유권 등을 얻은 사람도 들고, 후순위 저당권자는 들지 않는다([법리]). -/
 def AcquirerStanding (w : World) : Prop := w.party = some .acquirer ∧ w.debtAssumed = some false
@@ -429,10 +436,11 @@ def DelayUnsecured (w : World) (day : Date) : Prop :=
 /-! ## 처분의 제한(제361조) -/
 
 /-- 저당권이 채권과 함께 넘어갔다. 물권적 합의와 이전등기가 필요하고, 설정자(채무자·물상보증인)의 동의는 요건이 아니다([법리]).
-근저당권은 확정 전에 채권 일부만 넘겨서는 따라가지 않으므로([법리]), 확정되었거나 계약상 지위를 넘겼어야 한다. -/
+근저당권은 확정 전에 채권 일부만 넘겨서는 따라가지 않으므로([법리]), 확정된 뒤에 양도했거나 계약상 지위를 넘겼어야 한다. -/
 def MortgageTransferred (w : World) : Prop :=
   w.claimAssigned = some true ∧ w.mortgageAssigned = some true ∧ w.transferRegistered = some true ∧
-    (w.kind = some .ordinary ∨ Fixed w ∨ w.contractAssigned = some true)
+    (w.kind = some .ordinary ∨ (Fixed w ∧ w.assignedAfterFix = some true) ∨
+      (∃ d a, FixedOn w d ∧ w.assignedOn = some a ∧ d < a) ∨ w.contractAssigned = some true)
 
 /-- 채권과 분리한 저당권만의 양도는 효력이 없다. -/
 def SplitTransfer (w : World) : Prop :=
@@ -483,11 +491,11 @@ def Shares (w : World) (sa sb : Won) : Prop :=
 def JuniorSubrogates (w : World) : Prop :=
   w.jointLien = some true ∧ w.dist = some .sequential ∧ SameSide w
 
-/-- 후순위자가 대위할 수 있는 금액: 그의 채권액, `A`가 자기 분담액을 넘어 부담한 금액, `B`의 분담액 가운데 가장 작은 것. -/
+/-- 후순위자가 대위할 수 있는 금액: `A`의 남은 대가에서도 배당받지 못한 그의 채권액, `A`가 자기 분담액을 넘어 부담한 금액, `B`의 분담액 가운데 가장 작은 것. -/
 def SubrogationAmount (w : World) (s : Won) : Prop :=
   JuniorSubrogates w ∧ ∃ c a b j, w.jointClaim = some c ∧ w.netA = some a ∧ w.netB = some b ∧
     w.juniorClaim = some j ∧
-    s = min j (min (proRataShare c b a) (max 0 (min c a - proRataShare c a b)))
+    s = min (max 0 (j - max 0 (a - c))) (min (proRataShare c b a) (max 0 (min c a - proRataShare c a b)))
 
 /-- [법리] 물상보증인 소유 `A`가 먼저 팔리면 물상보증인이 변제자대위로 `B`의 저당권을 얻고, `A`의 후순위저당권자는
 물상대위처럼 그 저당권에서 우선변제를 받는다. `B`가 다른 물상보증인 소유이면 책임분담액을 넘은 때에 한한다.
@@ -530,7 +538,8 @@ def ByPriority : Receipt → Prop
 채무자 소유 `A`를 임의로 팔아 갚은 돈을 물상보증인 소유 `B`에 대해 따지는 경우다. -/
 def ReducesMax (w : World) : Prop :=
   w.kind = some .keun ∧ w.jointLien = some true ∧ ∃ r, w.receipt = some r ∧
-    (ByPriority r ∨ (r = .voluntarySale ∧ w.ownerA = some .debtor ∧ w.ownerB = some .surety))
+    (ByPriority r ∨ (r = .voluntarySale ∧ w.ownerA = some .debtor ∧ w.ownerB = some .surety) ∨
+      (w.otherSaleReduces ∧ ¬ (w.ownerA = some .debtor ∧ w.ownerB = some .debtor)))
 
 /-- 나머지 목적물에서 우선변제받을 수 있는 최고액의 잔액. -/
 def RemainingMax (w : World) (m : Won) : Prop :=
@@ -568,7 +577,7 @@ def SubrogationLost (w : World) : Prop :=
   (w.exercise = some .notExercised ∧ ∃ r, w.recipient = some r) ∨
     w.byDeadline = some false ∨ w.beforePayout = some false ∨
     (∃ e d, w.exercisedOn = some e ∧ w.demandDeadline = some d ∧ d < e) ∨
-    (∃ e d, w.orderedOn = some e ∧ w.demandDeadline = some d ∧ d < e) ∨
+    (w.exercise = some .attachment ∧ ∃ e d, w.orderedOn = some e ∧ w.demandDeadline = some d ∧ d < e) ∨
     (∃ e p, w.exercisedOn = some e ∧ w.paidOutOn = some p ∧ p < e)
 
 /-- [법리] 저당권자가 행사하기 전에 대위물을 목적물 소유자가 받아 갔으면 저당권자는 그에게 부당이득을 구할 수 있다
@@ -621,6 +630,8 @@ def World.base : World where
   mortgageAssigned := none
   transferRegistered := none
   contractAssigned := none
+  assignedAfterFix := none
+  assignedOn := none
   debtorObjects := none
   jointLien := none
   dist := none
@@ -644,6 +655,7 @@ def World.base : World where
   erasedOn := none
   thirdAcquiredOn := none
   otherOwnersApply := False
+  otherSaleReduces := False
   fund := none
   exercise := none
   jeonseExpired := none
@@ -663,7 +675,7 @@ def World.base : World where
 theorem not_discharged_of_short {w : World} {q : Party} {p d : Won}
     (hq : w.party = some q) (hl : ¬ LimitedToMax q)
     (hp : w.paid = some (.amount p)) (hd : w.debt = some d) (hlt : p < d) : ¬ Discharged w := by
-  rintro ⟨_, _, h | ⟨_, q', hq', hl', _⟩⟩
+  rintro ⟨_, _, h | ⟨_, _, q', hq', hl', _⟩⟩
   · rcases h with h | ⟨p', d', c, hp', hd', hc, hle⟩
     · rw [hp] at h; cases h
     · rw [hp] at hp'; rw [hd] at hd'
@@ -679,7 +691,7 @@ theorem not_discharged_of_short {w : World} {q : Party} {p d : Won}
 /-- 전액을 갚아야 하는 사람이 최고액만 갚았으면 말소를 구하지 못한다. -/
 theorem not_discharged_of_maxOnly {w : World} {q : Party}
     (hq : w.party = some q) (hl : ¬ LimitedToMax q) (hs : w.paid = some .maxOnly) : ¬ Discharged w := by
-  rintro ⟨_, _, h | ⟨_, q', hq', hl', _⟩⟩
+  rintro ⟨_, _, h | ⟨_, _, q', hq', hl', _⟩⟩
   · rcases h with h | ⟨p', d', c, hp', _⟩
     · rw [hs] at h; cases h
     · rw [hs] at hp'; cases hp'
@@ -769,7 +781,7 @@ private def pay (p : Party) : World :=
     kind := some .keun, party := some p, happened := fun c => if c = .termEnd then some true else none,
     maxAmount := some 100, debt := some 130, auctionFiled := some false, paid := some (.amount 100), paidBy := some .claimant }
 example : Discharged (pay .surety) :=
-  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by intro h; cases h⟩, Or.inr ⟨rfl, .surety, rfl, trivial,
+  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by intro h; cases h⟩, Or.inr ⟨rfl, rfl, .surety, rfl, trivial,
     Or.inr ⟨100, 100, 0, rfl, rfl, Or.inr ⟨rfl, rfl⟩, by decide⟩⟩⟩
 example : ¬ Discharged (pay .debtorSettlor) :=
   not_discharged_of_short (q := .debtorSettlor) (p := 100) (d := 130) rfl (by simp [LimitedToMax]) rfl rfl (by decide)
@@ -797,7 +809,7 @@ example : ¬ ByDeadline (fire 20200510) ∧ ¬ SubrogationLost (fire 20200510) :
   · rintro (h | ⟨e, d, h1, h2, h3⟩)
     · simp [fire, World.base] at h
     · simp [fire] at h1 h2; subst h1; subst h2; exact absurd h3 (by decide)
-  · rintro (⟨h, _⟩ | h | h | ⟨e, d, h1, h2, h3⟩ | ⟨_, _, h, _⟩ | ⟨e, d, h1, h2, h3⟩)
+  · rintro (⟨h, _⟩ | h | h | ⟨e, d, h1, h2, h3⟩ | ⟨_, _, _, h, _⟩ | ⟨e, d, h1, h2, h3⟩)
     · simp [fire] at h
     · simp [fire, World.base] at h
     · simp [fire, World.base] at h
@@ -814,16 +826,59 @@ private def sold (b : Owner) : World :=
     kind := some .keun, jointLien := some true, ownerA := some .debtor, ownerB := some b,
     maxAmount := some 100, received := some 30, receipt := some .voluntarySale }
 example : RemainingMax (sold .surety) 70 :=
-  ⟨⟨rfl, rfl, _, rfl, Or.inr ⟨rfl, rfl, rfl⟩⟩, 100, 30, rfl, rfl, by decide⟩
+  ⟨⟨rfl, rfl, _, rfl, Or.inr (Or.inl ⟨rfl, rfl, rfl⟩)⟩, 100, 30, rfl, rfl, by decide⟩
 example : ¬ ReducesMax (sold .debtor) := by
-  rintro ⟨_, _, r, h, hp⟩; simp [sold] at h; subst h; rcases hp with hp | ⟨_, _, hp⟩
+  rintro ⟨_, _, r, h, hp⟩; simp [sold] at h; subst h; rcases hp with hp | ⟨_, _, hp⟩ | ⟨hp, _⟩
   · exact hp
   · simp [sold] at hp
+  · exact hp
+
+/-- 채무자가 최고액만큼 일부 변제한 것으로는 물상보증인이 말소를 구하지 못한다. -/
+example : ¬ Discharged { pay .surety with paidBy := some .debtor } := by
+  rintro ⟨_, _, (h | ⟨p, d, c, h1, h2, h3, h4⟩) | ⟨_, h, _⟩⟩
+  · simp [pay] at h
+  · simp [pay] at h1 h2; subst h1; subst h2
+    have h0 : (0 : Int) ≤ c := by
+      rcases h3 with ⟨_, h⟩ | ⟨_, h⟩
+      · exact h
+      · exact h ▸ Int.le_refl 0
+    unfold Won at *
+    omega
+  · simp at h
+
+/-- 대위액: 대가 300·300, 선순위 200, 후순위 150이면 후순위자는 `A`에서 100을 받고 50만 대위한다. -/
+example : min (max 0 (150 - max 0 (300 - 200)))
+    (min (proRataShare 200 300 300) (max 0 (min 200 300 - proRataShare 200 300 300))) = 50 := by decide
+
+/-- 종기 전에 배당요구를 했으면 뒤늦은 압류명령이 있어도 우선변제권을 잃지 않는다. -/
+example : ¬ SubrogationLost { fire 20200501 with exercise := some .dividendDemand, orderedOn := some 20200520 } := by
+  rintro (⟨h, _⟩ | h | h | ⟨e, d, h1, h2, h3⟩ | ⟨h, _⟩ | ⟨e, d, h1, h2, h3⟩)
+  · simp at h
+  · simp [fire, World.base] at h
+  · simp [fire, World.base] at h
+  · simp [fire] at h1 h2; subst h1; subst h2; exact absurd h3 (by decide)
+  · simp at h
+  · simp [fire] at h1 h2; subst h1; subst h2; exact absurd h3 (by decide)
+
+/-- 확정 전에 한 채권양도는 나중에 확정되어도 근저당권을 옮기지 않는다. -/
+example : ¬ MortgageTransferred
+    { World.base with
+      kind := some .keun, claimAssigned := some true, mortgageAssigned := some true, transferRegistered := some true,
+      event := fun c => if c = .otherAuctionPaid then some 20300101 else none, assignedOn := some 20200101 } := by
+  rintro ⟨_, _, _, h | ⟨_, h⟩ | ⟨d, a, h1, h2, h3⟩ | h⟩
+  · simp at h
+  · simp [World.base] at h
+  · simp at h2; subst h2
+    rcases h1 with ⟨c, _, hc⟩ | ⟨h, _⟩
+    · cases c <;> simp at hc
+      subst hc; exact absurd h3 (by decide)
+    · exact h
+  · simp [World.base] at h
 
 /-- 아무것도 모르면 어느 결론도 나오지 않는다(두 값 모두 가능한 세계가 있다). -/
 example : ¬ SubrogationLost World.base ∧ ¬ SubrogationPriority World.base := by
   constructor
-  · rintro (⟨h, _⟩ | h | h | ⟨_, _, h, _⟩ | ⟨_, _, h, _⟩ | ⟨_, _, h, _⟩) <;> simp [World.base] at h
+  · rintro (⟨h, _⟩ | h | h | ⟨_, _, h, _⟩ | ⟨h, _⟩ | ⟨_, _, h, _⟩) <;> simp [World.base] at h
   · rintro ⟨⟨_, h, _⟩, _⟩; simp [World.base] at h
 
 end Checks

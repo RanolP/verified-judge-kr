@@ -287,7 +287,7 @@
    ],
    "court_conclusion": "max_reduced",
    "goal": "ReducesMax w",
-   "proof": "exact ⟨hf.f1, hf.f2, _, hf.f3, Or.inr ⟨rfl, hf.f4, hf.f5⟩⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, _, hf.f3, Or.inr (Or.inl ⟨rfl, hf.f4, hf.f5⟩)⟩",
    "status": "proved",
    "note": "A는 채무자 우양주택 소유 부동산, B는 물상보증인 소외인 소유 부동산이다. 피고 부림은 선행경매 배당금 2,349,438,592원과 임의환가 변제금 817,570,996원을 받았고 법원은 둘을 모두 공제해 잔액을 732,990,412원으로 보았다. receipt와 received는 한 가지 수령만 담으므로 다툰 임의환가만 옮겼고, 합계액을 임의환가로 받은 것처럼 적지 않으려고 received와 잔액(RemainingMax)은 옮기지 않았다.",
    "same_case_doctrine": [

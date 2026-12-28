@@ -104,6 +104,12 @@
      "src": "s9",
      "quote": "이 사건 배당요구의 종기 즉, 제3채무자인 대한민국이 공탁의 사유신고를 한 1998. 10. 19.",
      "prop": "w.demandDeadline = some 19981019"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "물상대위에 기한 채권압류 및 전부명령을 받고",
+     "prop": "w.exercise = some .attachment"
     }
    ],
    "assessments": [],
@@ -112,8 +118,8 @@
     "subro_deadline"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19981127, 19981019, hf.f1, hf.f2, by decide⟩))))",
-   "model": "orderedOn := some 19981127\ndemandDeadline := some 19981019",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f3, 19981127, 19981019, hf.f1, hf.f2, by decide⟩))))",
+   "model": "orderedOn := some 19981127\ndemandDeadline := some 19981019\nexercise := some .attachment",
    "note": "s9는 \"…뿐이라면\"으로 이어지지만 \"원심도 인정하는 바와 같이\"로 원심의 인정사실(s7 ⑥⑦, 같은 날짜)을 받은 것이다. 대법원은 그 사실이 아니라 물상대위 행사의 종기에 관한 원심의 법리만 파기했다.",
    "same_case_doctrine": [
     "subro_deadline"

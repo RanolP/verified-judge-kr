@@ -175,11 +175,18 @@
      "quote": "소외인 소유의 부동산에 관하여 개시된 임의경매절차에서 피고들이 근저당권에 기한 우선변제권을 행사하여 배당을 받는 것",
      "prop": "w.ownerB = some .debtor",
      "note": "소외인은 채무자 겸 근저당권설정자다(s10 끝 \"채무자 겸 근저당권설정자인\" + s11 \"소외인으로부터\")"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "공동근저당권자인 피고들이 채무자 겸 근저당권설정자인",
+     "prop": "w.ownerA = some .debtor",
+     "note": "문장이 잘려 있어 s11의 \"소외인으로부터 이 사건 공동근저당 목적물 등의 매매대금으로\"와 이어 읽는다. 판 목적물의 소유자가 채무자 겸 설정자다"
     }
    ],
    "assessments": [],
-   "proof": "rintro ⟨_, _, r, hr, h⟩\nrw [hf.f3] at hr\ncases hr\nrcases h with h | ⟨_, _, hb⟩\n· simp [ByPriority] at h\n· rw [hf.f4] at hb\n  cases hb",
-   "model": "kind := some .keun\njointLien := some true\nreceipt := some .voluntarySale\nownerB := some .debtor",
+   "proof": "rintro ⟨_, _, r, hr, h⟩\nrw [hf.f3] at hr\ncases hr\nrcases h with h | ⟨_, _, hb⟩ | ⟨_, hn⟩\n· simp [ByPriority] at h\n· rw [hf.f4] at hb\n  cases hb\n· exact hn ⟨hf.f5, hf.f4⟩",
+   "model": "kind := some .keun\njointLien := some true\nreceipt := some .voluntarySale\nownerB := some .debtor\nownerA := some .debtor",
    "doctrines_used": [
     "max_deduct"
    ],
