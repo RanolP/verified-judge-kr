@@ -28,107 +28,107 @@
   {
    "id": "s1",
    "text": "【피 고 인】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s2",
    "text": "【상 고 인】 피고인들 변호인 변호사 장영하변호사  신형조(국선)",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1995.2.28.  선고 94노3249  판결",
-   "class": null
+   "class": "lower"
   },
   {
    "id": "s4",
    "text": "【주 문】",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s5",
    "text": "상고를 모두 기각한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s6",
    "text": "피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s7",
    "text": "1에 대하여는 상고 후 구금일수 중 60일을 본형에 산입한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s8",
    "text": "【이 유】  피고인",
-   "class": null
+   "class": "claim"
   },
   {
    "id": "s9",
    "text": "1의 상고이유와 피고인들의 국선 및 사선 변호인들의 상고이유를 함께 본다.",
-   "class": null
+   "class": "claim"
   },
   {
    "id": "s10",
    "text": "기록에 의하여 관계 증거들을 살펴보면, 피고인들의 판시 각 범죄사실을 인정한 원심의 조치에 수긍이 가고 거기에 소론 주장과 같이 채증법칙 위반이나 심리미진으로 판결에  영향을 미친 위법을 찾아볼 수 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s11",
    "text": "특정경제범죄가중처벌등에관한법률 제3조 제1항의 이득액은 단순1죄 또는 포괄1죄가 성립하는 경우의 이득액의 합산액을  의미한다고 할 것이지만, 위 법조항의 입법취지에 비추어 그 이득액은 실질적인 이득액을 말한다",
-   "class": null
+   "class": "doctrine"
   },
   {
    "id": "s12",
    "text": "고 할 것이므로, 이 사건에서 원심이 유지한 제1심판결이 인정하는 바와 같이",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s13",
    "text": "피고인",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s14",
    "text": "문우식이 피해자로부터 피해자가 발행하고 소외  공증인가 중도법인 사무실에서 공증을 받은 약속어음 3억 원권 2매 액면금 합계금 6억 원의 약속어음을 갈취한 후, 위 공정증서를 채무명의로 하여 피해자 소유 부동산에 대한 강제경매신청을 하였다가 그 강제경매를 취하하는 조건으로 그 부동산에 관하여 근저당권자를 피고인",
-   "class": null
+   "class": "fact"
   },
   {
    "id": "s15",
    "text": "문우식으로 하는 채권최고액 금 3억원의  근저당권을 설정 받았다면, 위  근저당권은 동 피고인이 갈취한 기존의 위 약속어음채권 금 6억원을 확보·강화하는 것에 불과하여 동 피고인의 실질적 이득액은 금 6억 원을 넘어설 수 없다",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s16",
    "text": "고 할 것이므로, 이와는 달리 원심이 위 근저당권의 채권최고액 금 3억 원을 이득액에 합산한 조치는 부당하고 따라서 이를 탓하는 논지는 이유 있으나, 이를 제외하더라도 동 피고인이 피해자로부터 갈취한 이득액 합계가 금 7억 2천만원으로서 이득액이 5억 이상 50억 이하이어서",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s17",
    "text": "위 법 제3조 제1항 제2호에 해당되는 점은 다름이 없고, 이와 같이 동일한  법정형 범위 내에서 이득액에 대한 법률상의 해석을 잘못한 것에 지나지 않는 원심의 법리오해는 판결 결과에는 영향을 미친 것이라고 할 수 없다고 할 것이다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s18",
    "text": "논지는 모두 이유 없다.",
-   "class": null
+   "class": "judgment"
   },
   {
    "id": "s19",
    "text": "그러므로 피고인들의 상고를 모두 기각하고 피고인",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s20",
    "text": "1에 대하여는 상고 후  구금일수 중 60일을 본형에 산입키로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
-   "class": null
+   "class": "procedure"
   },
   {
    "id": "s21",
    "text": "대법관 지창권(재판장) 천경송(주심) 안용득 신성택",
-   "class": null
+   "class": "procedure"
   }
  ],
  "issues": [
@@ -136,8 +136,57 @@
    "id": "95도825-1",
    "set": "holdout",
    "old_expect": null,
-   "old_facts": null,
-   "old_note": null
+   "old_note": null,
+   "court_conclusion": "aggravated",
+   "conclusion": {
+    "src": "s17",
+    "quote": "위 법 제3조 제1항 제2호에 해당되는 점은 다름이 없고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s17",
+     "quote": "위 법 제3조 제1항 제2호",
+     "prop": "w.law = .property"
+    },
+    {
+     "name": "f2",
+     "src": "m3",
+     "quote": "형법 제350조",
+     "prop": "w.base = some .extortion"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "액면금 합계금 6억 원의 약속어음을 갈취한 후",
+     "prop": "⟨.note 600000000, .self, none, none, none⟩ ∈ w.acts"
+    },
+    {
+     "name": "f4",
+     "src": "s3",
+     "quote": "1995.2.28.  선고",
+     "prop": "w.lowerOn = some 19950228"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "피고인들의 판시 각 범죄사실을 인정한 원심의 조치에 수긍이 가고",
+     "prop": "w.baseCrime"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 다툰 점이 이득액이고, 근저당권을 뺀 합계 7억 2천만 원은 그 판단의 결론이다. 약속어음 6억 원을 뺀 나머지 갈취 내역은 판결문에 없어 재료에서 계산할 수 없다. 이미 갈취한 채권을 담보하는 근저당권은 이득액에 더하지 않는다는 법리(s14~s16)도 규칙에 없다. 또 범행일도, 적용 법률이 '개정되기 전의 것'이라는 표기도 판결문에 없어 적용할 시행본(Applies)을 정할 수 없다.",
+   "partial": {
+    "goal": "w.baseCrime ∧ Covered w ∧ ∃ a ∈ w.acts, a.gain.value = 600000000",
+    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], _, hf.f3, rfl⟩"
+   },
+   "model": "law := .property\nbase := some .extortion\nacts := [⟨.note 600000000, .self, none, none, none⟩]\nlowerOn := some 19950228\nbaseCrime := True",
+   "note": "다툰 점: 갈취한 약속어음채권 6억 원을 담보하려고 설정받은 근저당권(채권최고액 3억 원)을 이득액에 더하는지. 대법원은 더하지 않는다고 하면서도 합계 7억 2천만 원으로 같은 제2호라고 했다. 본죄의 유죄는 s10에서 따로 수긍했다. 약속어음은 여러 행위 가운데 하나로만 적었다(acts 전체와 exhaustive는 적지 않음).",
+   "same_case_doctrine": []
   }
  ]
 }
