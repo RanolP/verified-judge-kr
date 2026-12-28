@@ -18,16 +18,18 @@
    "unproved:vocab_gap": 2
   },
   "validation": {
-   "issues": 3,
-   "sentences_used": 7,
+   "issues": 20,
+   "sentences_used": 59,
    "lower_court_premises": 0,
-   "unproved": 2,
-   "unproved:vocab_gap": 1,
-   "partial": 1,
-   "unproved:rule_gap": 1,
+   "unproved": 19,
+   "unproved:vocab_gap": 7,
+   "partial": 8,
+   "unproved:rule_gap": 10,
    "proved": 1,
    "assessments": 0,
-   "proved_pure": 1
+   "proved_pure": 1,
+   "unproved:no_facts": 1,
+   "unproved:rule_conflict": 1
   }
  }
 }

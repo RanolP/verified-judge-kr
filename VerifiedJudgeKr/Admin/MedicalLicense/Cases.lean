@@ -8,3 +8,13 @@ import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2004Du14106
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2004Du824
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2006Do4652
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2007Du10051
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2008GuHap11945
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2008GuHap22938
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2008GuHap45726
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2008GuHap48374
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2009Du21345
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2009GuHap28766
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2009GuHap32833
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2009GuHap9260
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2010Nu26249
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2010Nu37775
