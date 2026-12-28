@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고의 피고에 대한 부당이득반환청구권" -/
   f1 : w.claim = some .ownerUnjust
   /-- [s17] 원문: "원고가 2007. 2. 28.과 2007. 5. 18.에 피고에게 이 사건 각 부동산을 무단으로 점유·사용하고 있음을 이유로 국유재산법에 근거하여 변상금 부과처분을 하였더라도" -/
-  f2 : w.interrupts = [⟨.paymentNotice, .surcharge, 20070228, 20070228⟩, ⟨.paymentNotice, .surcharge, 20070518, 20070518⟩]
+  f2 : w.interrupts = [⟨.paymentNotice, .surcharge, 20070228, none⟩, ⟨.paymentNotice, .surcharge, 20070518, none⟩]
 
 theorem holding (w : World) (hf : Findings w) : NoInterruption w := by
   refine ⟨by simp [hf.f2], ?_⟩
@@ -45,7 +45,7 @@ theorem holding (w : World) (hf : Findings w) : NoInterruption w := by
 def model : World :=
   { World.base with
     claim := some .ownerUnjust
-    interrupts := [⟨.paymentNotice, .surcharge, 20070228, 20070228⟩, ⟨.paymentNotice, .surcharge, 20070518, 20070518⟩] }
+    interrupts := [⟨.paymentNotice, .surcharge, 20070228, none⟩, ⟨.paymentNotice, .surcharge, 20070518, none⟩] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

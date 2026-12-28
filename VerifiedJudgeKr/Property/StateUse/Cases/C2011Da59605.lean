@@ -21,22 +21,30 @@ namespace I1
 
 법원의 결론: 부당이득액을 법령의 대부료 산출 방법이 아닌 방법으로 정한 것이 그르다
 [s12] 원문: "이러한 원심판결에는 국유재산의 무단점유자가 반환하여야 하는 부당이득의 범위에 관한 대법원의 판례에 상반되는 판단을 한 잘못이 있다"
-
-**미증명** (vocab_gap): 원심이 쓴 산정 방법은 조정대부료(1년을 넘는 사용에 대한 감액 조정을 한 대부료)다. Measure에는 법령의 방법으로 산출한 대부료(statutoryFee)와 시가 임료(marketRent)만 있고, 조정대부료는 시가 임료가 아니며 이를 statutoryFee로 적으면 법원과 반대로 MeasureRight가 나온다. World의 adjusted는 변상금에 조정을 했는지를 말하는 필드라 쓸 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "피고가 반환하여야 하는 부당이득" -/
+  /-- [s12] 원문: "국유재산의 무단점유자가 반환하여야 하는 부당이득" -/
   f1 : w.claim = some .ownerUnjust
+  /-- [s12] 원문: "국유재산의 무단점유자가 반환하여야 하는 부당이득" -/
+  f2 : w.regime = .state
+  /-- [s12] 원문: "원심은 피고가 반환하여야 하는 부당이득이 조정대부료 상당액이라고 판단" -/
+  f3 : w.measure = some .adjustedFee
+
+theorem holding (w : World) (hf : Findings w) : MeasureWrong w := by
+  exact ⟨Or.inl hf.f2, hf.f1, Or.inl hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claim := some .ownerUnjust }
+    claim := some .ownerUnjust
+    measure := some .adjustedFee }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

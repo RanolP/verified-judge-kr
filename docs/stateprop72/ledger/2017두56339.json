@@ -243,7 +243,7 @@
    "model": "regime := .road\nroadNotice := some 20160621\nuseFrom := some 20110701\nuseTo := some 20110903\npermit := some .never\nnoFault := True",
    "note": "다툰 점은 시행 전 점용 기간에 개정 도로법 제72조 제2항이 적용되는지(부칙 제9조의 해석)다. 고의·과실이 없다는 점은 이 법원이 다툼 없이 전제했으므로 판단 전제로 받았다. f2: 2012. 5. 16.경 공유재산법에 근거한 사전통지도 있었으나, 법원은 공유재산관리청으로서 한 것이어서 도로 점용 사실의 통보가 아니라고 보았다(s28, s29). 그 평가가 f2에 들어 있다. 날짜는 원문에 \"2016. 6. 21.경\"이다.",
    "goal": "Excluded w",
-   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hf.f2, Or.inl ⟨by decide, 20110903, hf.f3.2, by decide⟩⟩))",
+   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hf.f2, Or.inl ⟨by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))",
    "same_case_doctrine": [
     "road_no_fault_retro"
    ]

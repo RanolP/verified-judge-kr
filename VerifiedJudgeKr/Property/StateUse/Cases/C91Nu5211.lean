@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: building_split, justified_status
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소외 ○○○(이하 소외인이라고 한다)은 1974. 11. 6. 부터 이 사건 대지를 소유하여 오다가 1980. 4. 10. 건축허가를 얻어 그 지상에 지하 1층 지상 7층의 철근콘크리트 슬래브지붕 건물 신축공사를 시작하여, 같은 해 10. 초순경 위 건물을 완공하였는데, 소외인은 이 사건 대지를 국가에 증여하여 같은 해 10. 14. 그 이전등기를 하였고, 한편 위 건물에 대하여는 같은 해 12. 17. 준공검사를 마치고 1981. 4. 30. 자신의 명의로소유권보존등기를 한 다음 이를 원고에게 양도하여 1986. 10. 4. 원고 앞으로의 소유권이전등기를 마친 사실" -/
   f1 : w.ground = some .buildingSplit
   /-- [s9] 원문: "1986. 10. 4. 원고 앞으로의 소유권이전등기를 마친 사실" -/
   f2 : w.use = some .ownsStructure
+  /-- [m1] 원문: "국유재산법 제51조 제1항" -/
+  f3 : w.regime = .state
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  exact excluded_of_ground w hf.f1
+  exact excluded_of_ground w hf.f1 (by decide) (Or.inl hf.f3)
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +46,7 @@ def model : World :=
     use := some .ownsStructure }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

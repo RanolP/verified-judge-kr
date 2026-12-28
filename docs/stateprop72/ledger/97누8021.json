@@ -100,20 +100,30 @@
      "src": "s7",
      "quote": "원고들은 최초 이재민 등으로부터 이 사건 토지 상에 건축된 무허가 건물 및 그 부지를 양수하거나 전전 양수한 사람들로서",
      "prop": "w.use = some .ownsStructure"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "원고들은 최초 이재민 등으로부터 이 사건 토지 상에 건축된 무허가 건물 및 그 부지를 양수하거나 전전 양수한 사람들",
+     "prop": "w.letToOccupant = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "property := some .stateOwned\nuse := some .ownsStructure",
+   "doctrines_used": [
+    "let_not_transferee"
+   ],
+   "model": "property := some .stateOwned\nuse := some .ownsStructure\nletToOccupant := some false",
    "note": "국유 부분(주소 4)과 공유 부분(주소 2)이 섞여 있고 World는 근거 법을 하나만 담으므로 국유 부분을 옮겼다. 공유 부분도 구 지방재정법 제87조 제1항으로 같은 판단이다. 양수에 관리청의 승인이 없었다는 구절이 따로 없어 permit은 적지 않았다. 지상권 주장도 배척했다(새 주장이고 이유도 없음).",
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 이재민에게서 무허가 건물과 부지를 양수한 사람의 점유가 단서 제2호(재해대책으로 점유하게 한 경우)에 드는지가 다툰 점이다. \"점유하게 한 것이 아니다\"를 letByGov = some false로 받으면 결론을 전제로 받는 것이다. 판결문은 일정 기간이 끝났다고 하지 않고 이재민과 양수인을 나누었는데, letByGov·letPeriodOver에는 누구에게 쓰게 했는지를 담을 자리가 없다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "양수한 사람에게는 단서 제2호가 미치지 않는다는 데까지는 양수 사실에서 증명했다(이 판결 자신의 법리). 관리청의 승인이나 허가·대부가 없었다는 인정 구절이 따로 없어 무단점유(Unpermitted)는 끌어내지 못했다. 국유 부분만 옮겼다. 공유 부분도 구 지방재정법 제87조 제1항으로 같은 판단이다.",
    "partial": {
-    "goal": "Covered w ∧ Occupies w",
-    "proof": "refine ⟨?_, ?_⟩\n· simp [Covered, hf.f1, hf.f2]\n· simp [Occupies, hf.f3]"
+    "goal": "Covered w ∧ Occupies w ∧ ¬ LetForDisaster w",
+    "proof": "refine ⟨?_, ?_, not_let_of_transferee w hf.f4⟩\n· simp [Covered, hf.f1, hf.f2]\n· simp [Occupies, hf.f3]"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "let_not_transferee"
+   ]
   }
  ]
 }

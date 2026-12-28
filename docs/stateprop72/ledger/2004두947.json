@@ -228,7 +228,7 @@
      "name": "f2",
      "src": "s15",
      "quote": "이에 터잡은 위 징수조례 시행규칙 제2조에서 이를 시장 또는 군수에게 위임하고 있으므로",
-     "prop": "w.levier = some .entrusted"
+     "prop": "w.levier = some .delegated"
     },
     {
      "name": "f3",
@@ -244,13 +244,17 @@
     }
    ],
    "assessments": [],
-   "model": "regime := .river\nlevier := some .entrusted\nlevyDate := some 19990206\nlevied := some 20979280",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "Authorized는 하천법에서 하천관리청(riverAuthority)만 부과권자로 본다. 점용료·부당이득금 징수 사무를 조례·규칙으로 위임받은 시장(entrusted)은 규칙대로면 권한이 없다는 결론이 되어 법원과 반대다. 권한이 있다는 답을 맞추려고 피고를 하천관리청으로 적지 않았다(판결문은 하천의 관리청을 원칙적으로 건설교통부장관이라고 한다).",
-   "note": "쟁점이 여럿이다: 하자의 승계, 부과권한의 위임, 포괄위임 여부, 신뢰보호, 고지 불비(무효사유가 아님), 제소기간·전심절차. 어휘에 있는 부과권한을 주된 쟁점으로 잡았다. 고지 불비는 산출근거를 적지 않았다는 사실의 인정 없이 가정으로만 판단했다(s28). 파기된 것은 예비적 청구(제소기간·전심절차)뿐이다. 구 하천법의 부당이득금은 변상금에 해당한다.",
-   "status": "unproved",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "model": "regime := .river\nlevier := some .delegated\nlevyDate := some 19990206\nlevied := some 20979280",
+   "note": "징수조례 제7조 제1항과 그 시행규칙 제2조가 시장·군수에게 위임했다는 사실을 받았다. 그 위임이 허용된다는 것은 이 판결이 세운 법리다.",
+   "status": "proved",
+   "doctrines_used": [
+    "delegated_levy"
+   ],
+   "same_case_doctrine": [
+    "delegated_levy"
+   ],
+   "goal": "Authorized w",
+   "proof": "simp [Authorized, hf.f1, hf.f2]"
   }
  ]
 }

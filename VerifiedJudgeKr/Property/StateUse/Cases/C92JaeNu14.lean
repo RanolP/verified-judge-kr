@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.use = some .direct
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  exact not_liable_of_expired_old w (Or.inl hf.f1) hf.f2 hf.f3
+  exact not_liable_of_expired_old w hf.f2 hf.f3
 
 #assert_no_extra_axioms holding
 

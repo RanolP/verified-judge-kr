@@ -124,6 +124,12 @@
      "src": "s9",
      "quote": "1986. 10. 4. 원고 앞으로의 소유권이전등기를 마친 사실",
      "prop": "w.use = some .ownsStructure"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "국유재산법 제51조 제1항",
+     "prop": "w.regime = .state"
     }
    ],
    "assessments": [],
@@ -133,7 +139,7 @@
     "justified_status"
    ],
    "status": "proved",
-   "proof": "exact excluded_of_ground w hf.f1",
+   "proof": "exact excluded_of_ground w hf.f1 (by decide) (Or.inl hf.f3)",
    "model": "ground := some .buildingSplit\nuse := some .ownsStructure",
    "note": "원심의 사실인정은 이 법원이 그대로 받아 판단했다(s10 \"사실이 원심이 인정한 바와 같다면\", s14). 원고가 법정지상권자라는 원심의 법률판단은 부적절하다고 했으므로 쓰지 않았다. 다툰 것은 이 사실의 법적 효과다.",
    "same_case_doctrine": [

@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "이 사건 토지에 대한 변상금을 부과하는 이 사건 처분을 하였다" -/
   f1 : w.claim = some .surcharge
   /-- [s16] 원문: "그 부과처분의 1991.11.23.자 납입고지" -/
-  f2 : (⟨.paymentNotice, .surcharge, 19911123, 19911123⟩ : Interrupt) ∈ w.interrupts
+  f2 : (⟨.paymentNotice, .surcharge, 19911123, none⟩ : Interrupt) ∈ w.interrupts
   /-- [s16] 원문: "피고는 다시 원고에 대하여 1993.8.28.자로" -/
   f3 : w.exercised = some 19930828
   /-- [s16] 원문: "1986.11.11.부터 1990.12.31.까지의 이 사건 토지에 대한 변상금" -/
@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : InTime w := by
   obtain ⟨d, hd, h1, h2⟩ := (by obtain ⟨d, hd, _, h⟩ := hf.f4; exact ⟨d, hd, hf.f5 d hd, h⟩ : ∃ d, w.accrued = some d ∧ 19861124 ≤ d ∧ d ≤ 19901231)
-  refine ⟨19911123, 19930828, .again d ⟨.paymentNotice, .surcharge, 19911123, 19911123⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => Or.inl rfl⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩
+  refine ⟨19911123, 19930828, .again d ⟨.paymentNotice, .surcharge, 19911123, none⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => by decide⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩
   · show d ≤ 19911123
     exact Nat.le_trans h2 (by decide)
   · show 19911123 ≤ d + 50000
@@ -54,7 +54,7 @@ def model : World :=
     claim := some .surcharge
     accrued := some 19880101
     exercised := some 19930828
-    interrupts := [⟨.paymentNotice, .surcharge, 19911123, 19911123⟩] }
+    interrupts := [⟨.paymentNotice, .surcharge, 19911123, none⟩] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

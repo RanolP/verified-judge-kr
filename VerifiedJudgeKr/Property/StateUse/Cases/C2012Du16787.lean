@@ -28,9 +28,9 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "변상금에 대한 연체료를 부과한" -/
-  f1 : w.claim = some .surcharge
+  f1 : w.claim = some .overdue
   /-- [s12] 원문: "피고가 2008. 7. 3. 원고에게 대법원판결에 의하여 확정된 변상금 314,055,082원에 대하여 그 납부기한인 2002. 12. 9.부터 2,033일의 연체일수에 해당하는 연체료 235,405,060원을 부과한 사실" -/
-  f2 : (⟨.paymentNotice, .surcharge, 20080703, 20080703⟩ : Interrupt) ∈ w.interrupts
+  f2 : (⟨.paymentNotice, .overdue, 20080703, some 20080703⟩ : Interrupt) ∈ w.interrupts
   /-- [s12] 원문: "2010. 3. 18. 원고에게 변상금 314,055,082원에 대하여" -/
   f3 : w.exercised = some 20100318
   /-- [s12] 원문: "2003. 7. 3. 이후부터 구 국유재산법 시행령이 정한 바에 따라 연체료를 부과할 수 있는 최종기한인 2007. 12. 9.까지의 기간에 대한 연체료 부분" -/
@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : InTime w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f4
-  refine ⟨20080703, 20100318, .again d ⟨.paymentNotice, .surcharge, 20080703, 20080703⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => Or.inl rfl⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩
+  refine ⟨20080703, 20100318, .again d ⟨.paymentNotice, .overdue, 20080703, some 20080703⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => by decide⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩
   · show d ≤ 20080703
     exact Nat.le_trans h2 (by decide)
   · show 20080703 ≤ d + 50000
@@ -49,10 +49,10 @@ theorem holding (w : World) (hf : Findings w) : InTime w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claim := some .surcharge
+    claim := some .overdue
     accrued := some 20050101
     exercised := some 20100318
-    interrupts := [⟨.paymentNotice, .surcharge, 20080703, 20080703⟩] }
+    interrupts := [⟨.paymentNotice, .overdue, 20080703, some 20080703⟩] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -73,7 +73,7 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "변상금에 대한 연체료를 부과한" -/
-  f1 : w.claim = some .surcharge
+  f1 : w.claim = some .overdue
   /-- [s12] 원문: "2003. 7. 3. 이후의 기간에 대한 연체료 부과권은 위 부과처분에 의하여 소멸시효가 중단되었으며" -/
   f2 : ∀ i ∈ w.interrupts, i.on = 20080703
   /-- [s12] 원문: "2010. 3. 18. 원고에게 변상금 314,055,082원에 대하여" -/
@@ -93,19 +93,22 @@ theorem holding (w : World) (hf : Findings w) : Extinct w := by
     | again x i _ hi _ _ hon _ ih =>
       rw [ih, hf.f2 i hi] at hon
       exact absurd hlt (Nat.not_lt.mpr hon)
-  refine ⟨hf.f5, ⟨d, .start d hd⟩, 20100318, hf.f3, fun s hs => ?_⟩
-  rw [key s hs]
-  exact Nat.lt_trans hlt (by decide)
+  refine ⟨hf.f5, ⟨d, .start d hd⟩, ?_, 20100318, hf.f3, fun s hs => ?_⟩
+  · rintro i hi _ ⟨s, hs, hle'⟩
+    rw [key s hs, hf.f2 i hi] at hle'
+    exact absurd hlt (Nat.not_lt.mpr hle')
+  · rw [key s hs]
+    exact Nat.lt_trans hlt (by decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claim := some .surcharge
+    claim := some .overdue
     accrued := some 20030101
     exercised := some 20100318
-    interrupts := [⟨.paymentNotice, .surcharge, 20080703, 20080703⟩]
+    interrupts := [⟨.paymentNotice, .overdue, 20080703, some 20080703⟩]
     interruptsComplete := true }
 
 theorem consistent : Findings model := by

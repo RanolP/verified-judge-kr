@@ -75,9 +75,11 @@ inductive Permit
   | expired
   /-- 관리청의 승인 없이 권한 없는 사람 또는 사용권자에게서 점유만 넘겨받거나 빌렸다. -/
   | fromThirdParty
-  /-- 허가받은 범위(면적·내용)를 넘어 점용한 부분이다. -/
+  /-- 허가받은 면적을 넘어 점용한 부분이다. -/
+  | beyondArea
+  /-- 면적 밖의 허가 내용을 넘어 점용했다. -/
   | beyondScope
-  /-- 문제 된 기간에 유효한 허가·대부계약이 있다. -/
+  /-- 점유자 본인이 문제 된 기간에 관하여 허가·대부계약을 받았고 그 효력은 다투어지지 않았다. -/
   | valid
   deriving Repr, DecidableEq
 
@@ -86,20 +88,29 @@ inductive Ground
   /-- 국가·지방자치단체와 그 땅을 공유하는 공유자다. -/
   | coOwner
   /-- 한 사람이 갖던 땅과 지상 건물 가운데 땅만 국가·지방자치단체로 넘어갔고, 점유자는 그때의 건물 소유자이거나
-  그에게서 건물을 양수했다. -/
+  그에게서 건물을 양수했다. 그 뒤 땅에 관하여 대부계약을 맺은 일이 있으면(지상권의 포기로 볼 수 있어) 여기에 들지 않는다. -/
   | buildingSplit
-  /-- 국·공유지 위 무허가 건물이 특정건축물 정리에 관한 특별조치법에 따라 준공검사필증을 받았다. -/
+  /-- 국·공유지 위 무허가 건물이 특정건축물 정리에 관한 특별조치법에 따라 준공검사필증을 받았고, 그 부지를
+  필증을 받을 때의 면적 안에서 점유한다. -/
   | legalizedBuilding
-  /-- 사업시행 인가·승인에 땅의 점용·사용 허가가 의제되었고, 사업시행자가 그 땅의 소유권을 넘겨받는 것이 예정되어 있다. -/
-  | projectAcquirer
+  /-- 점유자가 사업시행의 인가·승인을 받은 사업시행자이고, 그로써 땅의 점용·사용 허가가 의제되었으며, 그 땅의 소유권을
+  넘겨받기로 되어 있다. -/
+  | permitDeemed
+  /-- 점유자가 사업시행인가를 받은 사업시행자이고, 사업시행계획에 그 일반재산이 사업시행자에게 양도되는 것으로 예정되어 있으며,
+  사용관계를 달리 정한 것이 없고, 그 뒤 소유권을 넘겨받았다(또는 넘겨받는 데 상당한 기간이 지나지 않았다). -/
+  | plannedTransferee
   deriving Repr, DecidableEq
 
 /-- 부과·징수를 한 자(사실). -/
 inductive Levier
   /-- 그 재산의 관리청(중앙관서의 장, 지방자치단체의 장). -/
   | manager
-  /-- 관리·처분 사무를 법령에 따라 위임·위탁받은 자. -/
+  /-- 부과·징수나 관리 사무를 위임받은 행정청(조례·규칙에 따른 내부 위임 포함). -/
+  | delegated
+  /-- 일반재산의 관리·처분 사무를 위탁받은 자(한국자산관리공사 등). -/
   | entrusted
+  /-- 행정재산의 관리를 위탁받은 자. -/
+  | entrustedAdmin
   /-- 도로관리청. -/
   | roadAuthority
   /-- 하천관리청. -/
@@ -116,8 +127,10 @@ inductive Condition
 
 /-- 행사된 권리의 종류(사실). -/
 inductive Claim
-  /-- 변상금(그 연체료 포함)의 부과·징수권. -/
+  /-- 변상금의 부과·징수권. -/
   | surcharge
+  /-- 변상금 연체료의 부과·징수권. 날마다 따로 발생한다([법리] 2012두16787). -/
+  | overdue
   /-- 국유·공유 일반재산의 대부료(연체료 포함) 채권. -/
   | rent
   /-- 국가·지방자치단체가 무단점유자에게 갖는 민사상 부당이득반환채권. -/
@@ -134,6 +147,12 @@ inductive InterruptKind
   | suit
   /-- 압류. -/
   | seizure
+  /-- 독촉. -/
+  | demand
+  /-- 교부청구. -/
+  | distributionClaim
+  /-- 채무의 승인. -/
+  | acknowledgment
   deriving Repr, DecidableEq
 
 /-- 시효중단 사유 하나. -/
@@ -143,8 +162,8 @@ structure Interrupt where
   right : Claim
   /-- 중단된 날. -/
   on : Date
-  /-- 다시 진행을 시작한 날. 판결문이 적은 날이 없으면 `on`과 같게 둔다. -/
-  restart : Date
+  /-- 다시 진행을 시작한 날. 판결문이 말하지 않으면 `none`이다. 그때는 시효가 완성되었다는 결론을 낼 수 없다. -/
+  restart : Option Date
   deriving Repr, DecidableEq
 
 /-- 처분·행위의 종류(사실). -/
@@ -167,7 +186,7 @@ inductive LevyState
   | void
   /-- 취소되었다. -/
   | revoked
-  /-- 취소되지도 않았고 당연무효도 아니다. -/
+  /-- 취소되지 않았고, 당연무효가 아니라는 점은 다투어지지 않았다. -/
   | standing
   deriving Repr, DecidableEq
 
@@ -175,6 +194,8 @@ inductive LevyState
 inductive Measure
   /-- 법령이 정한 방법으로 산출한 대부료·사용료. -/
   | statutoryFee
+  /-- 조정대부료: 법령대로 산출한 대부료를 증가율 상한 규정으로 감액 조정한 것. -/
+  | adjustedFee
   /-- 법령의 산출 방법을 떠난 시가 임료(감정액 등). -/
   | marketRent
   deriving Repr, DecidableEq
@@ -206,21 +227,30 @@ structure World where
   /-- 적용된 법조가 "기간이 만료된 뒤 다시 허가 등을 받지 않고 계속 점유한 자"를 대상으로 적고 있는지.
   판결문이 적용 법조를 적은 경우만 `some`. -/
   expiryClause : Option Bool
-  /-- 점유자(또는 피상속인·전주)가 등기부 등 공부의 명의인에게서 그 재산의 권리를 취득했는지. -/
+  /-- 점유자(국유는 피상속인·전주 포함, 공유는 피상속인·포괄승계의 전주만 포함)가 등기부 등 공부의 명의인에게서 그 재산의
+  권리를 취득했는지. -/
   boughtFromRegistered : Option Bool
+  /-- 그 재산이 취득한 뒤에 국·공유재산으로 밝혀져 귀속되었는지. -/
+  foundPublicLater : Option Bool
   /-- 국가·지방자치단체가 그 재산을 일정 기간 점유하거나 쓰게 했는지. -/
   letByGov : Option Bool
-  /-- 위 일정 기간이 끝나는 사정이 생겼는지(이미 끝났으면 `some true`). -/
-  letPeriodOver : Option Bool
-  /-- 도로관리청이 초과점용등의 사실을 점용자에게 알린 날. -/
+  /-- 쓰게 한 상대방이 점유자 본인(또는 그 포괄승계인)인지. 상대방에게서 건물 등을 산 사람이면 `some false`. -/
+  letToOccupant : Option Bool
+  /-- 쓰게 한 일정 기간의 끝날. -/
+  letUntil : Option Date
+  /-- 관리청이 그 점유자(점유 부분)에게 변상금을 처음 부과한 날. -/
+  firstLevy : Option Date
+  /-- 도로관리청이 도로관리청으로서 도로법상 초과점용등의 사실을 점용자에게 알린 날(다른 법에 근거한 통지는 아니다). -/
   roadNotice : Option Date
+  /-- 위 통보를 받은 날부터 3개월 안에 도로점용허가를 받았는지. -/
+  permitAfterNotice : Option Bool
   /-- 부과한 자. -/
   levier : Option Levier
   /-- 부과한 날. -/
   levyDate : Option Date
   /-- 납부고지서나 사전통지서에 산출 근거를 적었는지. -/
   basisShown : Option Bool
-  /-- 그 기간의 정당한 사용료·대부료·점용료 합계. -/
+  /-- 그 기간의 정당한 사용료·대부료·점용료 합계(그 액수가 다투어지지 않은 때만 적는다). -/
   properFee : Option Won
   /-- 부과한 변상금. -/
   levied : Option Won
@@ -228,12 +258,14 @@ structure World where
   valuedOn : Option Condition
   /-- 재산가액을 결정한 때(그 사용료·대부료가 대응하는 기간의 첫날). -/
   valuedDate : Option Date
-  /-- 변상금에 사용료·대부료 조정(증가율 상한)을 적용했는지. -/
-  adjusted : Option Bool
+  /-- 점유가 시작된 뒤 다른 국가·지방자치단체 등이 바뀐 상태의 땅을 취득해 새로 대부 등을 했는지. -/
+  ownerChanged : Option Bool
   /-- 도로점용료 기준 토지에 관한 규칙. -/
   refRule : Option RefRule
   /-- 기준으로 삼은 토지가 점용 부분과 닿아 있는지. -/
   refTouches : Option Bool
+  /-- 점용 부분에 닿은 도로부지 아닌 토지가 있는지. -/
+  touchingExists : Option Bool
   /-- 기준으로 삼은 토지가 도로부지인지. -/
   refIsRoad : Option Bool
   /-- 행사된 권리. -/
@@ -257,6 +289,12 @@ structure World where
   /-- 행정재산의 용도가 폐지되어 일반재산이 된 날. -/
   converted : Option Date
   -- 평가적 원시 술어
+  /-- [평가] `property`의 값만으로 정해지지 않는 경우에(`Covered`), 그 재산이 그 법의 대상이다. -/
+  otherwiseCovered : Prop
+  /-- [평가] 조문이 바로 정하지 않은 자에게(`Authorized`) 부과 권한이 있다. -/
+  levierEmpowered : Prop
+  /-- [평가] 도로 점용 사실을 알린 뒤 3개월 안의 허가 여부를 모르는 기간에도 변상금을 징수하지 않는다. -/
+  afterNoticeExempt : Prop
   /-- [평가][법리] 재산의 특정 부분을 유형적·고정적으로 특정한 목적을 위해 쓴다. -/
   fixedUse : Prop
   /-- [평가][법리] `ground`에 없는 사정으로 점유나 사용·수익을 정당화할 법적 지위에 있다. -/
@@ -267,7 +305,7 @@ structure World where
   unavoidableCause : Prop
   /-- [평가] 초과점용등이 측량기관 등의 오류로 인한 것이거나 그 밖에 점용자의 고의·과실로 인한 것이 아니다. -/
   noFault : Prop
-  /-- [평가] 도로·하천의 점용허가 기간이 끝난 뒤의 계속 점용을 "허가를 받지 아니한" 점용으로 본다. -/
+  /-- [평가] 날짜와 조문으로 정해지지 않는 경우에(`ExpiryCovered`), 기간이 끝난 뒤의 계속 점유를 허가 없는 점유로 본다. -/
   expiredAsUnpermitted : Prop
   /-- [평가] 기준으로 삼은 토지의 용도가 점용의 주된 사용 목적과 같거나 비슷하다. -/
   refSimilarUse : Prop
@@ -280,15 +318,19 @@ def fiveYearsAfter (d : Date) : Date := d + 50000
 
 /-! ## 대상 재산과 점유 -/
 
-/-- 그 법의 적용을 받는 재산이다.
+/-- 그 법의 적용을 받는 재산이다. 소유와 도로·하천 지정은 다른 축이다. 사실상 도로인 땅도 국유재산일 수 있다. 그래서
+그 법이 묻는 축의 값이 아니면 부정하지 않고 `otherwiseCovered`로 받는다.
 [법리] 도로는 노선 지정·도로구역 결정 등 절차를 거쳐야 도로법의 도로다(2010두28106). -/
 def Covered (w : World) : Prop :=
   match w.regime, w.property with
   | .state, some .stateOwned => True
+  | .state, some .localOwned => False
   | .localGov, some .localOwned => True
+  | .localGov, some .stateOwned => False
   | .road, some .designatedRoad => True
+  | .road, some .factualRoad => False
   | .river, some .riverArea => True
-  | _, _ => False
+  | _, _ => w.otherwiseCovered
 
 /-- 그 재산을 점유하거나 사용·수익한다.
 [법리] 건물 부지는 건물 소유자가 점유한다. 건물 소유자가 아닌 사람은 건물을 빌려 쓰더라도 부지를 점유하는 것이 아니다
@@ -304,24 +346,22 @@ def Occupies (w : World) : Prop :=
 /-! ## 허가·대부가 없음 -/
 
 /-- 기간이 끝난 뒤의 계속 점유도 대상으로 적은 법이 적용된다.
-* 국유재산법: 1994. 1. 5. 법률 제4698호로 개정된 옛 제51조 제1항이 이를 대상에 넣었다(98두7602의 법률 인용으로 확인).
-  그 전에는 대상이 아니다([법리] 87다카809, 92재누14). 2009. 7. 31. 시행 전부개정 법률은 제2조 제9호.
+* 국유재산법: 1994. 1. 5. 법률 제4698호로 개정된 옛 제51조 제1항이 이를 대상에 넣었다(98두7602의 법률 인용).
+  개정 전 법은 1994. 2. 28.까지의 기간에 적용되었다(2005두8375의 기간 셈, 98두7831도 1994. 3. 1.을 경계로 나눈다.
+  부칙은 보지 못했다). 그 전 기간은 대상이 아니다([법리] 87다카809, 92재누14).
 * 공유재산: 옛 지방재정법 제87조 제1항 괄호(2007다51536의 인용으로 확인, 개정 시행일은 확인하지 못함)
   → 2006. 1. 1. 시행 공유재산 및 물품 관리법.
-개정법의 시행일을 부칙으로 확인하지 못했다. 그래서 판결문이 적은 적용 법조(`expiryClause`)를 먼저 보고,
-없으면 현행 체계의 시행일 뒤에 시작한 점유만 대상으로 본다. -/
+판결문이 적용 법조를 적었으면(`expiryClause`) 그에 따르고, 없으면 점유 기간의 날짜로 정한다. 기간이 경계에 걸치거나 날짜가
+없거나 시행일을 확인하지 못한 때는 `expiredAsUnpermitted`를 받는다. -/
 def ExpiryCovered (w : World) : Prop :=
-  match w.regime with
-  | .state =>
-    match w.expiryClause with
-    | some b => b = true
-    | none => ∃ d, w.useFrom = some d ∧ 20090731 ≤ d
-  | .localGov =>
-    match w.expiryClause with
-    | some b => b = true
-    | none => ∃ d, w.useFrom = some d ∧ 20060101 ≤ d
-  | .road => w.expiredAsUnpermitted
-  | .river => w.expiredAsUnpermitted
+  match w.expiryClause with
+  | some b => b = true
+  | none =>
+    match w.regime, w.useFrom, w.useTo with
+    | .state, some a, some z =>
+      if 19940301 ≤ a then True else if z < 19940301 then False else w.expiredAsUnpermitted
+    | .localGov, some a, _ => if 20060101 ≤ a then True else w.expiredAsUnpermitted
+    | _, _, _ => w.expiredAsUnpermitted
 
 /-- 이 법이나 다른 법률의 허가·대부계약 등을 받지 않은 점유다(국유 제72조·제2조 제9호, 공유 제81조·제2조 제9호,
 도로 제72조 제1항, 하천 제37조 제3항). 허가 범위를 넘은 부분도 허가 없는 점유다(도로법 제72조 제1항은 명문).
@@ -330,6 +370,7 @@ def Unpermitted (w : World) : Prop :=
   match w.permit with
   | some .never => True
   | some .fromThirdParty => True
+  | some .beyondArea => True
   | some .beyondScope => True
   | some .expired => ExpiryCovered w
   | some .valid => False
@@ -344,29 +385,45 @@ def Liable (w : World) : Prop := Covered w ∧ Occupies w ∧ Unpermitted w
 /-- [법리] 점유나 사용·수익을 정당화할 법적 지위가 있으면 변상금 조항이 적용되지 않는다(91누5211, 92누18412, 2007다51536).
 * 공유자의 점유는 지분권에 기한 것이다(98두7732).
 * 땅만 국가에 넘어간 건물의 소유자·양수인은 법정지상권의 부담 때문에 철거·명도를 청구받지 않는다(91누5211).
-* 특정건축물 정리에 관한 특별조치법의 준공검사필증을 받은 건물의 부지는 사용이 승낙된 것이다(2005두8375).
-* 점용이 의제된 사업시행자의 지위는 소유권을 취득할 때까지 유지된다(2007다51536, 2023다210991). -/
+* 특정건축물 정리에 관한 특별조치법의 준공검사필증을 받은 건물의 부지는 사용이 승낙된 것이지만, 그 승낙은 변상금을 처음
+  부과한 때 철회된다(2005두8375). 그래서 처음 부과한 날까지의 기간만 빠진다.
+* 점용이 의제된 사업시행자의 지위는 용도가 폐지되어도 소유권을 취득할 때까지 유지된다(2007다51536).
+* 양도가 예정된 일반재산은 사업시행인가 때부터 취득에 상당한 기간 동안 사용할 지위가 있다(2023다210991).
+공유자·건물 소유자의 사정은 땅의 소유에 관한 것이라 국유·공유재산에만 둔다. 도로·하천의 점용허가를 대신한다는 근거가 없다. -/
 def Justified (w : World) : Prop :=
-  (∃ g, w.ground = some g) ∨ w.otherJustified
+  (match w.ground with
+   | some .coOwner => w.regime = .state ∨ w.regime = .localGov
+   | some .buildingSplit => w.regime = .state ∨ w.regime = .localGov
+   | some .permitDeemed => True
+   | some .plannedTransferee => True
+   | some .legalizedBuilding => ∃ z l, w.useTo = some z ∧ w.firstLevy = some l ∧ z ≤ l
+   | none => False) ∨ w.otherJustified
 
 /-- 공부의 명의인을 정당한 소유자로 믿고 상당한 대가로 권리를 취득했는데 뒤에 국·공유재산으로 밝혀졌다
 (국유 제72조 제1항 제1호, 공유 제81조 제1항 제1호). 도로·하천에는 이 예외가 없다. -/
 def BonaFideBuyer (w : World) : Prop :=
-  (w.regime = .state ∨ w.regime = .localGov) ∧ w.boughtFromRegistered = some true ∧ w.goodFaithPurchase
+  (w.regime = .state ∨ w.regime = .localGov) ∧ w.boughtFromRegistered = some true ∧
+    w.foundPublicLater = some true ∧ w.goodFaithPurchase
 
-/-- 국가나 지방자치단체가 재해대책 등 불가피한 사유로 일정 기간 점유하게 했고 그 기간이 끝나지 않았다
-(국유 제72조 제1항 제2호, 공유 제81조 제1항 제2호). -/
+/-- 국가나 지방자치단체가 재해대책 등 불가피한 사유로 일정 기간 점유하게 했고, 문제 된 기간이 그 안이다
+(국유 제72조 제1항 제2호, 공유 제81조 제1항 제2호). [법리] 쓰게 한 상대방에게서 양수한 사람에게는 미치지 않는다(97누8021). -/
 def LetForDisaster (w : World) : Prop :=
-  (w.regime = .state ∨ w.regime = .localGov) ∧ w.letByGov = some true ∧ w.letPeriodOver = some false ∧
-    w.unavoidableCause
+  (w.regime = .state ∨ w.regime = .localGov) ∧ w.letByGov = some true ∧ w.letToOccupant = some true ∧
+    w.unavoidableCause ∧ ∃ z u, w.useTo = some z ∧ w.letUntil = some u ∧ z ≤ u
 
-/-- 고의·과실 없는 초과점용등(도로법 제72조 제2항).
+/-- 고의·과실 없는 초과점용등(도로법 제72조 제2항·제3항).
 * 2014. 7. 15. 시행 법률 제12248호. 부칙 제9조: 시행 뒤 초과점용등의 사실을 알리는 경우부터 적용한다.
   알리기 전의 점용 기간이면 시행 전 기간이라도 변상금을 징수하지 않는다([법리] 2017두56339).
-* 그 전(옛 제94조 단서)에는 허가 면적을 넘은 점용만 빠졌다. 허가가 아예 없으면 과실이 없어도 대상이다. -/
+* 제3항: 통보받은 날부터 3개월 안에 허가를 받지 않으면 통보한 날부터의 변상금을 징수할 수 있다. 허가 여부를 모르면 정하지 않는다.
+* 그 전(옛 제94조 단서)에는 허가 면적을 넘은 점용만 빠졌다. 허가가 아예 없으면 과실이 없어도 대상이다.
+통보일에 걸친 기간은 통보 전후로 쟁점을 나눈다. -/
 def RoadNoFault (w : World) : Prop :=
   w.regime = .road ∧ w.noFault ∧ ∃ n, w.roadNotice = some n ∧
-    ((20140715 ≤ n ∧ ∃ e, w.useTo = some e ∧ e ≤ n) ∨ (n < 20140715 ∧ w.permit = some .beyondScope))
+    ((20140715 ≤ n ∧ ((∃ e, w.useTo = some e ∧ e < n) ∨
+        (match w.permitAfterNotice with
+         | some b => b = true
+         | none => w.afterNoticeExempt))) ∨
+      (n < 20140715 ∧ w.permit = some .beyondArea))
 
 /-- 변상금 부과 대상에서 빠진다. -/
 def Excluded (w : World) : Prop :=
@@ -374,16 +431,23 @@ def Excluded (w : World) : Prop :=
 
 /-! ## 부과권자와 절차 -/
 
-/-- 부과한 자에게 그 법의 부과 권한이 있다. [법리] 도로의 변상금은 도로 관리의 권한이라 부지의 소유와 무관하다(2003두7194). -/
+/-- 부과한 자에게 그 법의 부과 권한이 있다.
+* 국유: 중앙관서의 장과 일반재산의 사무를 위임·위탁받은 자(제2조 제11호, 제42조 제1항).
+* 공유: 지방자치단체의 장. 일반재산의 사무를 위탁받은 자는 법률 제18086호(부칙 제1조: 2021. 4. 20. 공포 뒤 1년이 지난 날 시행,
+  제8조: 그 뒤 위탁받은 자가 징수하는 경우부터)로 들어왔다.
+* 위임받은 행정청은 위임한 관리청과 같다([법리] 하천의 조례·규칙 위임: 2004두947).
+* [법리] 도로의 변상금은 도로 관리의 권한이라 부지의 소유와 무관하다(2003두7194).
+* 행정재산의 관리수탁자 등 조문이 정하지 않은 경우는 `levierEmpowered`로 받는다. -/
 def Authorized (w : World) : Prop :=
   match w.regime, w.levier with
   | .state, some .manager => True
   | .state, some .entrusted => True
   | .localGov, some .manager => True
-  | .localGov, some .entrusted => True
+  | .localGov, some .entrusted => (∃ d, w.levyDate = some d ∧ 20220421 ≤ d) ∨ w.levierEmpowered
   | .road, some .roadAuthority => True
   | .river, some .riverAuthority => True
-  | _, _ => False
+  | _, some .delegated => True
+  | _, _ => w.levierEmpowered
 
 /-- 산출 근거를 적지 않은 변상금 고지. 국유: 옛 시행령 제56조 제4항·제31조 제2항, 현행 시행령 제71조 제5항·제36조 제3항.
 공유: 시행령 제81조 제2항. [법리] 고지서나 사전통지서에 산출 근거가 없으면 위법하다(99두2239, 2000두86). -/
@@ -402,15 +466,17 @@ def AmountOver (w : World) : Prop :=
 
 /-- 재산가액을 평가할 때 바탕으로 삼아야 할 상태.
 * 국유: 2009. 7. 31. 전에는 [법리] 점유를 시작할 당시의 상태(94누2510, 97누4098). 그날 시행된 시행령(대통령령 제21641호)
-  제29조 제2항 제1호의 "재산가액 결정 당시의 개별공시지가"부터는 현재 이용 상태([법리] 2011다83431).
-* 공유: [법리] 점유를 시작할 당시의 상태(96누3951, 2012다23818). 시행령 제31조 제2항도 지금은 국유와 같은 꼴이다. 산출방법을
+  제29조 제2항 제1호의 "재산가액 결정 당시의 개별공시지가"부터는 현재 이용 상태([법리] 2011다83431). 이 판결은 대부료
+  사건이다. 변상금에는 시행령 제71조 제1항이 제29조 제1항부터 제4항까지를 쓰게 하므로 같다고 보았다(추론).
+* 공유: [법리] 점유를 시작할 당시의 상태(96누3951, 2012다23818). 소유자가 바뀌고 새 대부계약을 맺었으면 그때의 상태다(2012다23818).
+  소유자가 그대로라는 사실이 있을 때만 정한다. 시행령 제31조 제2항도 지금은 국유와 같은 꼴이다. 산출방법을
   바꾼 부칙이 2013. 6. 21. 대통령령 제24631호로 보이지만 그 영이 이 문언을 넣었는지 확인하지 못해, 그날부터는 정하지 않는다.
 * 도로·하천: 정하지 않는다(기준 토지는 `RefProper`).
 "특별한 사정"은 옮기지 않았다. -/
 def properCondition (w : World) : Option Condition :=
   match w.regime, w.valuedDate with
   | .state, some d => if d < 20090731 then some .atStart else some .altered
-  | .localGov, some d => if d < 20130621 then some .atStart else none
+  | .localGov, some d => if d < 20130621 ∧ w.ownerChanged = some false then some .atStart else none
   | _, _ => none
 
 /-- 재산가액을 올바른 상태로 평가했다. -/
@@ -431,7 +497,7 @@ def AdjustmentBarred (w : World) : Prop :=
   | _ => False
 
 /-- 도로점용료의 기준 토지를 바르게 골랐다.
-* `touching`(시행령 별표와 그에 맞춘 조례): [법리] 점용 부분과 물리적으로 닿은 토지 가운데 도로부지를 뺀 것이고,
+* `touching`(시행령 별표와 그에 맞춘 조례. 닿은 토지가 있는 경우만 다룬다. 여러 필지일 때 고르는 법은 옮기지 않았다): [법리] 점용 부분과 물리적으로 닿은 토지 가운데 도로부지를 뺀 것이고,
   사용 목적이 비슷할 필요는 없다(2012두10833).
 * `nearby`(옛 조례): [법리] 인근의 도로 아닌 토지로서 점용의 주된 사용 목적과 용도가 같거나 비슷한 것(92누14021, 2009두12730). -/
 def RefProper (w : World) : Prop :=
@@ -443,33 +509,40 @@ def RefProper (w : World) : Prop :=
 /-- 도로점용료의 기준 토지를 잘못 골랐다. -/
 def RefWrong (w : World) : Prop :=
   match w.refRule with
-  | some .touching => w.refTouches = some false ∨ w.refIsRoad = some true
+  | some .touching => (w.refTouches = some false ∧ w.touchingExists = some true) ∨ w.refIsRoad = some true
   | some .nearby => w.refIsRoad = some true ∨ ¬ w.refSimilarUse
   | none => False
 
 /-! ## 소멸시효 5년 -/
 
-/-- 중단 사유 `i`가 행사된 권리의 시효를 끊는다. 납입고지는 법령에 따라 하는 고지여서 변상금·대부료에만 있다.
-[법리] 변상금 부과는 민사상 부당이득반환채권의 시효를 끊지 못한다(2013다3576, 2014다44932).
+/-- 중단 사유 `i`가 행사된 권리의 시효를 끊는다. 국가·지방자치단체의 납입고지는 채권이 공법상의 것이든 사법상의 것이든 그 채권의
+시효를 끊는다([법리] 2001다45539). 과오납금 채권은 납부자의 권리여서 납입고지로 끊기지 않는다.
+[법리] 변상금 부과는 다른 권리인 민사상 부당이득반환채권의 시효를 끊지 못한다(2013다3576, 2014다44932).
 [법리] 납입고지에 의한 중단은 그 부과처분이 취소되어도 사라지지 않는다(95누12804, 2012두16787). -/
 def Interrupts (w : World) (i : Interrupt) : Prop :=
-  w.claim = some i.right ∧
-    (i.kind = .paymentNotice → i.right = .surcharge ∨ i.right = .rent)
+  w.claim = some i.right ∧ (i.kind = .paymentNotice → i.right ≠ .refund)
 
-/-- 날짜 `s`는 시효가 (다시) 진행하기 시작한 날이다. 중단은 그때까지의 시효가 차기 전에 있어야 한다. -/
+/-- 날짜 `s`는 시효가 (다시) 진행하기 시작한 날이다. 중단은 그때까지의 시효가 차기 전에 있어야 한다.
+다시 진행한 날을 모르면 가장 이른 날인 중단된 날로 센다(기간 안이라는 결론에는 안전하다. `Extinct`는 그 경우를 뺀다). -/
 inductive RunsFrom (w : World) : Date → Prop
   | start (d : Date) : w.accrued = some d → RunsFrom w d
   | again (s : Date) (i : Interrupt) : RunsFrom w s → i ∈ w.interrupts → Interrupts w i →
-      s ≤ i.on → i.on ≤ fiveYearsAfter s → i.on ≤ i.restart → RunsFrom w i.restart
+      s ≤ i.on → i.on ≤ fiveYearsAfter s → i.on ≤ i.restart.getD i.on → RunsFrom w (i.restart.getD i.on)
 
 /-- 권리가 시효 기간 안에 행사되었다. -/
 def InTime (w : World) : Prop :=
   ∃ s e, RunsFrom w s ∧ w.exercised = some e ∧ s ≤ e ∧ e ≤ fiveYearsAfter s
 
 /-- 권리가 행사되기 전에 시효가 완성되었다: 어느 기산일로 보아도 5년이 지났다.
-법원이 인정한 중단 사유가 `interrupts`에 모두 들어 있어야 한다. 취소소송이 계속 중이라는 사정은 진행을 막지 않는다([법리] 2003두5686). -/
+* 법원이 인정한 중단 사유가 `interrupts`에 모두 들어 있어야 한다.
+* 이미 완성된 뒤의 것이 아닌 중단마다 다시 진행한 날을 알아야 하고, 재판상 청구가 있으면 정하지 않는다(확정판결의 시효는 5년이 아니다).
+* 기간의 말일이 공휴일인 경우(민법 제161조)는 옮기지 않았다.
+취소소송이 계속 중이라는 사정은 진행을 막지 않는다([법리] 2003두5686).
+기산일이 여러 날에 걸친 권리는 날짜(기간)마다 쟁점을 나눈다. -/
 def Extinct (w : World) : Prop :=
   w.interruptsComplete = true ∧ (∃ s, RunsFrom w s) ∧
+    (∀ i ∈ w.interrupts, Interrupts w i → (∃ s, RunsFrom w s ∧ i.on ≤ fiveYearsAfter s) →
+      i.restart.isSome ∧ i.kind ≠ .suit) ∧
     ∃ e, w.exercised = some e ∧ ∀ s, RunsFrom w s → fiveYearsAfter s < e
 
 /-- 중단 사유로 적힌 행위가 행사된 권리의 시효를 끊지 못한다. -/
@@ -479,7 +552,8 @@ def NoInterruption (w : World) : Prop :=
 /-! ## 권리 실현의 길 -/
 
 /-- [법리] 강제징수의 특별 절차가 있는 채권(변상금, 일반재산의 대부료)은 민사소송으로 이행을 구할 수 없다
-(2000다28568, 2014다203588, 2013다207941). 국유 제73조 제2항, 공유 제97조 제2항. -/
+(2000다28568, 2014다203588, 2013다207941). 국유 제73조 제2항, 공유 제97조 제2항(사용료·대부료)·제3항(변상금).
+판결은 "특별한 사정이 없는 한"이라고 한다. 그 사정은 옮기지 않았다. 도로·하천의 징수 규정도 옮기지 않았다. -/
 def CivilBarred (w : World) : Prop :=
   (w.regime = .state ∨ w.regime = .localGov) ∧ w.civilSuit = some true ∧
     (w.claim = some .surcharge ∨ w.claim = some .rent)
@@ -496,11 +570,14 @@ def RefundBarred (w : World) : Prop :=
 def RefundAllowed (w : World) : Prop :=
   w.claim = some .refund ∧ (w.levyState = some .void ∨ w.levyState = some .revoked)
 
-/-- [법리] 무단점유자가 돌려줄 부당이득은 법령이 정한 방법으로 산출한 대부료다(2011다59605, 2014다44932). -/
-def MeasureRight (w : World) : Prop := w.claim = some .ownerUnjust ∧ w.measure = some .statutoryFee
+/-- [법리] 무단점유자가 돌려줄 부당이득은 법령이 정한 방법으로 산출한 대부료다. 대부계약의 조정 규정을 적용한
+조정대부료가 아니다(2011다76402, 2011다59605, 2014다44932: 국유 일반재산). 공유재산에 쓰는 것은 유추다. -/
+def MeasureRight (w : World) : Prop :=
+  (w.regime = .state ∨ w.regime = .localGov) ∧ w.claim = some .ownerUnjust ∧ w.measure = some .statutoryFee
 
-/-- 부당이득을 법령의 산출 방법을 떠난 시가 임료로 산정했다. -/
-def MeasureWrong (w : World) : Prop := w.claim = some .ownerUnjust ∧ w.measure = some .marketRent
+/-- 부당이득을 조정대부료나 시가 임료로 산정했다. -/
+def MeasureWrong (w : World) : Prop :=
+  (w.regime = .state ∨ w.regime = .localGov) ∧ w.claim = some .ownerUnjust ∧ (w.measure = some .adjustedFee ∨ w.measure = some .marketRent)
 
 /-! ## 처분의 성질과 사용료 부과 -/
 
@@ -512,7 +589,7 @@ def AdminAct (w : World) : Prop :=
 def PrivateAct (w : World) : Prop :=
   w.act = some .leaseDecision ∨ w.act = some .rentNotice
 
-/-- 부과 여부에 재량이 없다. 국유·공유는 "징수한다"고 적는다([법리] 97누4098, 98두7602). 도로·하천은 "징수할 수 있다"고 적는다. -/
+/-- 부과 여부에 재량이 없다. 국유·공유는 "징수한다"고 적는다([법리] 97누4098, 98두7602, 지방재정법은 99두9735, 공유재산법은 2012추152). 도로·하천은 "징수할 수 있다"고 적는다. -/
 def Mandatory (w : World) : Prop :=
   (w.regime = .state ∨ w.regime = .localGov) ∧ w.act = some .levySurcharge
 
@@ -521,10 +598,10 @@ def Mandatory (w : World) : Prop :=
 def FeeWithoutPermit (w : World) : Prop :=
   w.act = some .levyFee ∧ ∃ c d, w.converted = some c ∧ w.useFrom = some d ∧ c ≤ d
 
-/-- 유효한 허가를 가진 사람에게 사용료·점용료를 부과했다. [법리] 실제로 점용하지 않아도 허가를 받아 점용할 권리가 있으면
-점용료를 낸다(2011두8901). -/
+/-- 도로점용허가를 가진 사람에게 점용료를 부과했고, 용도폐지 뒤의 부과가 아니다. [법리] 실제로 점용하지 않아도 허가를 받아
+점용할 권리가 있으면 점용료를 낸다(2011두8901: 도로법). -/
 def FeeFromHolder (w : World) : Prop :=
-  w.act = some .levyFee ∧ w.permit = some .valid
+  w.regime = .road ∧ w.act = some .levyFee ∧ w.permit = some .valid ∧ ¬ FeeWithoutPermit w
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -537,32 +614,45 @@ theorem not_liable_of_tenant (w : World) (h : w.use = some .buildingTenant) : ¬
   simp [Liable, Occupies, h]
 
 /-- 만료 뒤 계속 점유를 대상으로 적지 않은 법에서는 기간이 끝난 점유자가 대상이 아니다. -/
-theorem not_liable_of_expired_old (w : World) (hr : w.regime = .state ∨ w.regime = .localGov)
+theorem not_liable_of_expired_old (w : World) 
     (hp : w.permit = some .expired) (hc : w.expiryClause = some false) : ¬ Liable w := by
   intro ⟨_, _, hu⟩
-  rcases hr with hr | hr <;> simp [Unpermitted, hp, ExpiryCovered, hr, hc] at hu
+  simp [Unpermitted, hp, ExpiryCovered, hc] at hu
+
+/-- 국유재산: 1994. 2. 28.까지의 기간에는 기간이 끝난 점유자가 대상이 아니다. -/
+theorem not_liable_of_expired_before1994 (w : World) (hr : w.regime = .state)
+    (hp : w.permit = some .expired) (hc : w.expiryClause ≠ some true) {a z : Date}
+    (ha : w.useFrom = some a) (hz : w.useTo = some z) (h : a ≤ z) (hlt : z < 19940301) : ¬ Liable w := by
+  intro ⟨_, _, hu⟩
+  have h1 : ¬ 19940301 ≤ a := fun h2 => absurd (Nat.le_trans h2 h) (Nat.not_le.mpr hlt)
+  match hb : w.expiryClause with
+  | none => simp [Unpermitted, hp, ExpiryCovered, hb, hr, ha, hz, h1, hlt] at hu
+  | some true => exact hc hb
+  | some false => simp [Unpermitted, hp, ExpiryCovered, hb] at hu
 
 /-- 절차를 거치지 않은 사실상의 도로에는 도로법의 변상금을 매길 수 없다. -/
 theorem not_liable_of_factual_road (w : World) (hr : w.regime = .road)
     (h : w.property = some .factualRoad) : ¬ Liable w := by
   simp [Liable, Covered, hr, h]
 
-theorem excluded_of_ground (w : World) {g : Ground} (h : w.ground = some g) : Excluded w :=
-  Or.inl (Or.inl ⟨g, h⟩)
+theorem excluded_of_ground (w : World) {g : Ground} (h : w.ground = some g) (hg : g ≠ .legalizedBuilding)
+    (hr : w.regime = .state ∨ w.regime = .localGov) : Excluded w := by
+  refine Or.inl (Or.inl ?_)
+  cases g <;> simp_all
 
 /-- 명의인에게서 권리를 취득한 일이 없으면 제1호 예외가 아니다(2002두1465). -/
 theorem not_bonaFide_of_no_purchase (w : World) (h : w.boughtFromRegistered = some false) :
     ¬ BonaFideBuyer w := by
   simp [BonaFideBuyer, h]
 
-/-- 국가 등이 쓰게 한 일정 기간이 끝났으면 제2호 예외가 아니다(97누8021). -/
-theorem not_let_of_over (w : World) (h : w.letPeriodOver = some true) : ¬ LetForDisaster w := by
+/-- 쓰게 한 상대방에게서 양수한 사람은 제2호 예외가 아니다(97누8021). -/
+theorem not_let_of_transferee (w : World) (h : w.letToOccupant = some false) : ¬ LetForDisaster w := by
   simp [LetForDisaster, h]
 
 /-- 시효 기간 안의 행사와 시효 완성은 함께 서지 않는다. -/
 theorem not_extinct_of_inTime (w : World) (h : InTime w) : ¬ Extinct w := by
   obtain ⟨s, e, hs, he, _, hle⟩ := h
-  rintro ⟨_, _, e', he', hall⟩
+  rintro ⟨_, _, _, e', he', hall⟩
   have : e = e' := by rw [he] at he'; exact Option.some.inj he'
   subst this
   exact absurd (hall s hs) (Nat.not_lt.mpr hle)
@@ -576,7 +666,7 @@ theorem runsFrom_nil (w : World) (h : w.interrupts = []) {s : Date} (hs : RunsFr
 
 /-- 중단 사유가 하나뿐이면 기산일은 처음의 것이거나 그 중단 뒤의 것이다. -/
 theorem runsFrom_single (w : World) {i : Interrupt} (h : w.interrupts = [i]) {s : Date}
-    (hs : RunsFrom w s) : w.accrued = some s ∨ s = i.restart := by
+    (hs : RunsFrom w s) : w.accrued = some s ∨ s = i.restart.getD i.on := by
   cases hs with
   | start _ h' => exact Or.inl h'
   | again _ j _ hj _ _ _ _ =>
@@ -609,9 +699,13 @@ def World.base : World where
   useTo := none
   expiryClause := none
   boughtFromRegistered := none
+  foundPublicLater := none
   letByGov := none
-  letPeriodOver := none
+  letToOccupant := none
+  letUntil := none
+  firstLevy := none
   roadNotice := none
+  permitAfterNotice := none
   levier := none
   levyDate := none
   basisShown := none
@@ -619,9 +713,10 @@ def World.base : World where
   levied := none
   valuedOn := none
   valuedDate := none
-  adjusted := none
+  ownerChanged := none
   refRule := none
   refTouches := none
+  touchingExists := none
   refIsRoad := none
   claim := none
   accrued := none
@@ -633,6 +728,9 @@ def World.base : World where
   measure := none
   act := none
   converted := none
+  otherwiseCovered := False
+  levierEmpowered := False
+  afterNoticeExempt := False
   fixedUse := False
   otherJustified := False
   goodFaithPurchase := False
@@ -655,8 +753,8 @@ example : properCondition { World.base with valuedDate := some 20090730 } = some
   constructor <;> rfl
 
 /-- 공유: 2009. 7. 31. 뒤에도 점유를 시작할 당시의 상태다. 2013. 6. 21.부터는 정하지 않는다. -/
-example : properCondition { World.base with regime := .localGov, valuedDate := some 20090731 } = some .atStart ∧
-    properCondition { World.base with regime := .localGov, valuedDate := some 20130621 } = none := by
+example : properCondition { World.base with regime := .localGov, ownerChanged := some false, valuedDate := some 20090731 } = some .atStart ∧
+    properCondition { World.base with regime := .localGov, ownerChanged := some false, valuedDate := some 20130621 } = none := by
   constructor <;> rfl
 
 /-- 조정 배제(국유)는 2009. 7. 31. 시작한 기간분부터다. -/
@@ -675,20 +773,46 @@ example :
     RoadNoFault { World.base with regime := .road, permit := some .never, noFault := True, useTo := some 20110903, roadNotice := some 20140715 } := by
   constructor <;> simp [RoadNoFault, World.base]
 
+/-- 국유, 허가 기간이 끝난 점유: 1994. 2. 28.까지는 대상이 아니고 1994. 3. 1.부터는 대상이다. -/
+example :
+    ¬ Liable { World.base with property := some .stateOwned, use := some .direct, permit := some .expired, useFrom := some 19930101, useTo := some 19940228 } ∧
+    Liable { World.base with property := some .stateOwned, use := some .direct, permit := some .expired, useFrom := some 19940301, useTo := some 19941231 } := by
+  constructor <;> simp [Liable, Covered, Occupies, Unpermitted, ExpiryCovered, World.base]
+
+/-- 특정건축물의 부지: 처음 부과한 날까지는 빠지고 그 뒤의 기간은 빠지지 않는다. -/
+example :
+    Justified { World.base with ground := some .legalizedBuilding, useTo := some 19931120, firstLevy := some 19931120 } ∧
+    ¬ Justified { World.base with ground := some .legalizedBuilding, useTo := some 19931121, firstLevy := some 19931120 } := by
+  constructor <;> simp [Justified, World.base]
+
 /-- 5년째 되는 날의 행사는 기간 안이고 다음 날은 시효가 완성된 뒤다. -/
 example :
     InTime { World.base with claim := some .surcharge, accrued := some 19970213, exercised := some 20020213 } ∧
     Extinct { World.base with claim := some .surcharge, accrued := some 19970213, exercised := some 20020214, interruptsComplete := true } := by
   constructor
   · exact ⟨19970213, 20020213, .start _ rfl, rfl, by decide, by decide⟩
-  · refine ⟨rfl, ⟨_, .start _ rfl⟩, 20020214, rfl, fun s hs => ?_⟩
+  · refine ⟨rfl, ⟨_, .start _ rfl⟩, by simp [World.base], 20020214, rfl, fun s hs => ?_⟩
     have := runsFrom_nil _ rfl hs
     simp at this; subst this; decide
 
 /-- 변상금 납입고지는 민사상 부당이득반환채권의 시효를 끊지 못한다. -/
-example : NoInterruption { World.base with claim := some .ownerUnjust, interrupts := [⟨.paymentNotice, .surcharge, 20000101, 20000101⟩] } := by
+example : NoInterruption { World.base with claim := some .ownerUnjust, interrupts := [⟨.paymentNotice, .surcharge, 20000101, none⟩] } := by
   refine ⟨by simp, ?_⟩
   simp [Interrupts]
+
+/-- 국가가 민사채권 자체를 납입고지했으면 그 시효는 끊긴다. -/
+example : Interrupts { World.base with claim := some .ownerUnjust } ⟨.paymentNotice, .ownerUnjust, 20000101, none⟩ := by
+  simp [Interrupts]
+
+/-- 다시 진행한 날을 모르거나 확정판결이 있었을 수 있으면 시효 완성이 나오지 않는다. -/
+example (k : InterruptKind) : ¬ Extinct { World.base with claim := some .surcharge, accrued := some 20000101, interrupts := [⟨k, .surcharge, 20010101, none⟩], interruptsComplete := true, exercised := some 20200101 } := by
+  rintro ⟨_, _, h, _⟩
+  have := h _ (List.mem_singleton.mpr rfl) ⟨rfl, by simp⟩ ⟨20000101, .start _ rfl, (by decide : 20010101 ≤ 20000101 + 50000)⟩
+  simp at this
+
+/-- 국유재산법에서 사실상 도로라는 사정만으로 대상이 아니라고 하지 않는다. -/
+example : Covered { World.base with property := some .factualRoad, otherwiseCovered := True } := by
+  simp [Covered, World.base]
 
 /-- 100원의 사용료에는 120원까지다. -/
 example : AmountWithin { World.base with properFee := some 100, levied := some 120 } ∧

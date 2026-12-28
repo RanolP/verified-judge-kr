@@ -143,7 +143,7 @@
      "name": "f2",
      "src": "s17",
      "quote": "원고가 2007. 2. 28.과 2007. 5. 18.에 피고에게 이 사건 각 부동산을 무단으로 점유·사용하고 있음을 이유로 국유재산법에 근거하여 변상금 부과처분을 하였더라도",
-     "prop": "w.interrupts = [⟨.paymentNotice, .surcharge, 20070228, 20070228⟩, ⟨.paymentNotice, .surcharge, 20070518, 20070518⟩]"
+     "prop": "w.interrupts = [⟨.paymentNotice, .surcharge, 20070228, none⟩, ⟨.paymentNotice, .surcharge, 20070518, none⟩]"
     }
    ],
    "assessments": [],
@@ -153,7 +153,7 @@
    ],
    "status": "proved",
    "proof": "refine ⟨by simp [hf.f2], ?_⟩\nintro i hi\nrw [hf.f2] at hi\nsimp at hi\nrcases hi with rfl | rfl <;> simp [Interrupts, hf.f1]",
-   "model": "claim := some .ownerUnjust\ninterrupts := [⟨.paymentNotice, .surcharge, 20070228, 20070228⟩, ⟨.paymentNotice, .surcharge, 20070518, 20070518⟩]",
+   "model": "claim := some .ownerUnjust\ninterrupts := [⟨.paymentNotice, .surcharge, 20070228, none⟩, ⟨.paymentNotice, .surcharge, 20070518, none⟩]",
    "note": "주된 쟁점은 변상금 부과가 민사상 부당이득반환청구권의 시효를 끊는지다(상고이유 제2점). interrupts에는 원고가 중단 사유로 내세운 두 부과처분을 적었고, 중단의 효력은 규칙이 부정한다. 재진행일은 효력이 없어 뜻이 없고 어휘의 약속대로 같은 날로 두었다. 상고이유 제1점(12.6㎡ 점유의 증명)은 이 쟁점에 넣지 않았다.",
    "same_case_doctrine": [
     "surcharge_no_interrupt_civil"

@@ -137,13 +137,13 @@
      "name": "f1",
      "src": "s12",
      "quote": "변상금에 대한 연체료를 부과한",
-     "prop": "w.claim = some .surcharge"
+     "prop": "w.claim = some .overdue"
     },
     {
      "name": "f2",
      "src": "s12",
      "quote": "피고가 2008. 7. 3. 원고에게 대법원판결에 의하여 확정된 변상금 314,055,082원에 대하여 그 납부기한인 2002. 12. 9.부터 2,033일의 연체일수에 해당하는 연체료 235,405,060원을 부과한 사실",
-     "prop": "(⟨.paymentNotice, .surcharge, 20080703, 20080703⟩ : Interrupt) ∈ w.interrupts"
+     "prop": "(⟨.paymentNotice, .overdue, 20080703, some 20080703⟩ : Interrupt) ∈ w.interrupts"
     },
     {
      "name": "f3",
@@ -164,8 +164,8 @@
     "notice_interrupts"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f4\nrefine ⟨20080703, 20100318, .again d ⟨.paymentNotice, .surcharge, 20080703, 20080703⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => Or.inl rfl⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩\n· show d ≤ 20080703\n  exact Nat.le_trans h2 (by decide)\n· show 20080703 ≤ d + 50000\n  exact Nat.le_trans (by decide) (Nat.add_le_add_right h1 50000)",
-   "model": "claim := some .surcharge\naccrued := some 20050101\nexercised := some 20100318\ninterrupts := [⟨.paymentNotice, .surcharge, 20080703, 20080703⟩]",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f4\nrefine ⟨20080703, 20100318, .again d ⟨.paymentNotice, .overdue, 20080703, some 20080703⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => by decide⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩\n· show d ≤ 20080703\n  exact Nat.le_trans h2 (by decide)\n· show 20080703 ≤ d + 50000\n  exact Nat.le_trans (by decide) (Nat.add_le_add_right h1 50000)",
+   "model": "claim := some .overdue\naccrued := some 20050101\nexercised := some 20100318\ninterrupts := [⟨.paymentNotice, .overdue, 20080703, some 20080703⟩]",
    "note": "사실은 원심이 인정했고 이 법원이 s13에서 정당하다고 했다. 다툰 점은 취소된 연체료 부과의 중단 효력이고 규칙으로 끌어냈다. 이 세계의 권리는 2003. 7. 3.~2007. 12. 9. 기간의 어느 하루분 연체료 부과권이다. 연체료 부과권이 날마다 발생해 각 발생일부터 진행한다는 것은 s10의 법리이고, 기산일은 그에 따라 원심이 나눈 기간의 날짜로 읽었다. 연체료 부과권은 어휘의 surcharge(연체료 포함)다. 재진행일은 따로 적혀 있지 않아 중단일과 같게 두었다.",
    "same_case_doctrine": [
     "notice_interrupts"
@@ -186,7 +186,7 @@
      "name": "f1",
      "src": "s12",
      "quote": "변상금에 대한 연체료를 부과한",
-     "prop": "w.claim = some .surcharge"
+     "prop": "w.claim = some .overdue"
     },
     {
      "name": "f2",
@@ -217,8 +217,8 @@
    "goal": "Extinct w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, hle⟩ := hf.f4\nhave hlt : d + 50000 < 20080703 := Nat.lt_of_le_of_lt (Nat.add_le_add_right hle 50000) (by decide)\nhave key : ∀ s, RunsFrom w s → s = d := by\n  intro s hs\n  induction hs with\n  | start x hx => rw [hd] at hx; exact (Option.some.inj hx).symm\n  | again x i _ hi _ _ hon _ ih =>\n    rw [ih, hf.f2 i hi] at hon\n    exact absurd hlt (Nat.not_lt.mpr hon)\nrefine ⟨hf.f5, ⟨d, .start d hd⟩, 20100318, hf.f3, fun s hs => ?_⟩\nrw [key s hs]\nexact Nat.lt_trans hlt (by decide)",
-   "model": "claim := some .surcharge\naccrued := some 20030101\nexercised := some 20100318\ninterrupts := [⟨.paymentNotice, .surcharge, 20080703, 20080703⟩]\ninterruptsComplete := true",
+   "proof": "obtain ⟨d, hd, hle⟩ := hf.f4\nhave hlt : d + 50000 < 20080703 := Nat.lt_of_le_of_lt (Nat.add_le_add_right hle 50000) (by decide)\nhave key : ∀ s, RunsFrom w s → s = d := by\n  intro s hs\n  induction hs with\n  | start x hx => rw [hd] at hx; exact (Option.some.inj hx).symm\n  | again x i _ hi _ _ hon _ ih =>\n    rw [ih, hf.f2 i hi] at hon\n    exact absurd hlt (Nat.not_lt.mpr hon)\nrefine ⟨hf.f5, ⟨d, .start d hd⟩, ?_, 20100318, hf.f3, fun s hs => ?_⟩\n· rintro i hi _ ⟨s, hs, hle'⟩\n  rw [key s hs, hf.f2 i hi] at hle'\n  exact absurd hlt (Nat.not_lt.mpr hle')\n· rw [key s hs]\n  exact Nat.lt_trans hlt (by decide)",
+   "model": "claim := some .overdue\naccrued := some 20030101\nexercised := some 20100318\ninterrupts := [⟨.paymentNotice, .overdue, 20080703, some 20080703⟩]\ninterruptsComplete := true",
    "note": "결론은 원심의 판단이고 이 법원이 s13에서 정당하다고 했다. 이 부분의 시효 완성은 원고에게 유리하여 상고이유로 다투어지지 않았다. interruptsComplete는 법원이 시효 완성을 셈한 구절에서 받았다. 완성 자체는 날짜 셈으로 끌어냈다: 2008. 7. 3.의 부과는 각 기산일부터 5년이 이미 지난 뒤여서 이 부분의 시효를 끊지 못한다.",
    "same_case_doctrine": []
   }

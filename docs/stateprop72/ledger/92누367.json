@@ -149,17 +149,16 @@
     "expired_not_covered"
    ],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "적용된 국유재산법 제51조 제1항의 문언(만료 뒤 계속 점유한 자를 대상으로 적었는지)을 적은 구절이 없다. s10은 조항의 취지를 해석한 것이고 그것이 바로 다툰 점의 답이어서 expiryClause = some false의 출처로 쓰지 않았다.",
-   "partial": {
-    "goal": "w.expiryClause ≠ some true → ¬ Liable w",
-    "proof": "intro hne ⟨_, _, hu⟩\nsimp only [Unpermitted, hf.f2, ExpiryCovered, hf.f1] at hu\ncases hc : w.expiryClause with\n| none =>\n  simp only [hc, hf.f3] at hu\n  obtain ⟨d, hd, hle⟩ := hu\n  cases hd\n  exact absurd hle (by decide)\n| some b =>\n  simp only [hc] at hu\n  subst hu\n  exact hne hc"
-   },
    "model": "permit := some .expired\nuseFrom := some 19880101\nuseTo := some 19891116\nuse := some .direct",
-   "note": "원심의 사실인정(s7)은 이 법원이 그대로 전제로 삼았고 법리만 파기했다. 부분 증명: 적용 법조가 만료 뒤 계속 점유를 대상으로 적고 있지 않다면 대상이 아니다.",
    "same_case_doctrine": [
     "expired_not_covered"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "기간(1988. 1. 1.~1989. 11. 16.)이 개정법 시행 전이어서 규칙은 대상이 아니라고 한다. 다만 판결문이 적용 법조에 만료 뒤 계속 점유한 자가 들어 있는지를 옮겨 적지 않아, 그런 조항을 적용한 것이 아니라는 조건을 남겼다.",
+   "partial": {
+    "goal": "w.expiryClause ≠ some true → ¬ Liable w",
+    "proof": "intro hne\nexact not_liable_of_expired_before1994 w hf.f1 hf.f2 hne hf.f3 hf.f4 (by decide) (by decide)"
+   }
   }
  ]
 }

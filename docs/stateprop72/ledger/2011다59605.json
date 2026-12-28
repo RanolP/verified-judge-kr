@@ -116,18 +116,32 @@
     {
      "name": "f1",
      "src": "s12",
-     "quote": "피고가 반환하여야 하는 부당이득",
+     "quote": "국유재산의 무단점유자가 반환하여야 하는 부당이득",
      "prop": "w.claim = some .ownerUnjust"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "국유재산의 무단점유자가 반환하여야 하는 부당이득",
+     "prop": "w.regime = .state"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "원심은 피고가 반환하여야 하는 부당이득이 조정대부료 상당액이라고 판단",
+     "prop": "w.measure = some .adjustedFee"
     }
    ],
    "assessments": [],
-   "model": "claim := some .ownerUnjust",
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "원심이 쓴 산정 방법은 조정대부료(1년을 넘는 사용에 대한 감액 조정을 한 대부료)다. Measure에는 법령의 방법으로 산출한 대부료(statutoryFee)와 시가 임료(marketRent)만 있고, 조정대부료는 시가 임료가 아니며 이를 statutoryFee로 적으면 법원과 반대로 MeasureRight가 나온다. World의 adjusted는 변상금에 조정을 했는지를 말하는 필드라 쓸 수 없다.",
-   "note": "이 법원은 부당이득 산정의 기초가 조정대부료가 아니라 구 국유재산법 제38조 제1항, 제25조 제1항의 방법으로 산출되는 대부료라고 보아, 조정대부료로 산정한 원심을 파기했다. 시가 임료와의 우열은 다투지 않았다.",
-   "same_case_doctrine": []
+   "model": "claim := some .ownerUnjust\nmeasure := some .adjustedFee",
+   "doctrines_used": [
+    "unjust_measure"
+   ],
+   "status": "proved",
+   "note": "원심이 쓴 산정 방법(조정대부료)은 다툼 없는 사실이고, 그것이 그르다는 법리는 전원합의체 2011다76402에서 왔다.",
+   "same_case_doctrine": [],
+   "goal": "MeasureWrong w",
+   "proof": "exact ⟨Or.inl hf.f2, hf.f1, Or.inl hf.f3⟩"
   }
  ]
 }

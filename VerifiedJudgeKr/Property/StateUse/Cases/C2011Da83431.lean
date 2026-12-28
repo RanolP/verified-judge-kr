@@ -109,9 +109,9 @@ structure Findings (w : World) : Prop where
   f2 : w.valuedOn = some .altered
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∀ d, w.valuedDate = some d → d < 20130621 → ValuationWrong w := by
-  intro d hd hlt
-  exact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt], by decide⟩
+theorem partial_holding (w : World) (hf : Findings w) : ∀ d, w.valuedDate = some d → d < 20130621 → w.ownerChanged = some false → ValuationWrong w := by
+  intro d hd hlt hc
+  exact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt, hc], by decide⟩
 
 #assert_no_extra_axioms partial_holding
 

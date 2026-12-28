@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ∃ i ∈ w.interrupts, Interrupts w i ∧ i.on = 19970213 ∧ ∃ e, w.exercised = some e ∧ fiveYearsAfter i.on < e := by
   obtain ⟨i, hi, hk, hr, ho⟩ := hf.f2
-  refine ⟨i, hi, ⟨by rw [hf.f1, hr], fun _ => Or.inl hr⟩, ho, 20020305, hf.f3, ?_⟩
+  refine ⟨i, hi, ⟨by rw [hf.f1, hr], fun _ => by rw [hr]; decide⟩, ho, 20020305, hf.f3, ?_⟩
   rw [ho]; decide
 
 #assert_no_extra_axioms partial_holding
@@ -47,7 +47,7 @@ def model : World :=
   { World.base with
     claim := some .surcharge
     exercised := some 20020305
-    interrupts := [⟨.paymentNotice, .surcharge, 19970213, 19970213⟩] }
+    interrupts := [⟨.paymentNotice, .surcharge, 19970213, some 19970213⟩] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

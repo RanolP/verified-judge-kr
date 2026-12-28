@@ -97,7 +97,7 @@
      "name": "f1",
      "src": "s9",
      "quote": "2003. 6. 21. 서초구청장으로부터 구 주택건설촉진법 제33조 제1항에 의한 사업계획승인을 받았고, 이로 인하여 원고는 구 주택건설촉진법 제33조 제4항 제3호에 따라 이 사건 도로부지에 대한 점용허가를 얻은 것으로 간주되게 된 점, 위 사업계획승인조건에 의하면 원고는 위 사업계획승인 당시 서초구청장과 사이에 원고가 이 사건 도로부지를 용도폐지받아 취득하기로 하는 협의가 이루어진 것으로 보이는데",
-     "prop": "w.ground = some .projectAcquirer"
+     "prop": "w.ground = some .permitDeemed"
     },
     {
      "name": "f2",
@@ -113,8 +113,8 @@
     "justified_status"
    ],
    "status": "proved",
-   "proof": "exact excluded_of_ground w hf.f1",
-   "model": "ground := some .projectAcquirer\nregime := .localGov",
+   "proof": "exact excluded_of_ground w hf.f1 (by decide) (Or.inr hf.f2)",
+   "model": "ground := some .permitDeemed\nregime := .localGov",
    "note": "점용허가 의제는 원심도 인정했고(s7) 다툰 것은 용도폐지로 그 권원이 없어지는지다. 부과처분의 하자가 명백해 당연무효라는 판단(s10)은 규칙에 없어 증명에 들어 있지 않다.",
    "same_case_doctrine": [
     "justified_status",

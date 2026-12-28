@@ -246,9 +246,7 @@
    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f3\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt], by decide⟩",
    "model": "valuedOn := some .altered\nvaluedDate := some 20090730",
    "note": "국유지(제1토지)의 2009. 7. 31. 전 대부료 부분이다. 골프장으로 바뀐 산정 당시 상태로 평가한 사실에서 점유 개시 당시 기준 법리로 끌어냈다. 시행일이 2009. 7. 31.이라는 것은 s19에 적혀 있다. 교환으로 경기도가 취득한 공유지(제2토지)에서는 새 대부계약 당시의 상태를 기준으로 한다고 했는데(s25, s32) 쟁점 목록에 없어 옮기지 않았다.",
-   "same_case_doctrine": [
-    "value_at_start"
-   ]
+   "same_case_doctrine": []
   },
   {
    "id": "2012다23818-2",

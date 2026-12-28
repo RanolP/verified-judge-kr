@@ -42,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.noFault
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excluded w := by
-  exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hf.f2, Or.inl ⟨by decide, 20110903, hf.f3.2, by decide⟩⟩))
+  exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hf.f2, Or.inl ⟨by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))
 
 #assert_no_extra_axioms holding
 

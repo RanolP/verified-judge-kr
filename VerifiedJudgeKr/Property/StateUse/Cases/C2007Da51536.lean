@@ -28,19 +28,19 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "2003. 6. 21. 서초구청장으로부터 구 주택건설촉진법 제33조 제1항에 의한 사업계획승인을 받았고, 이로 인하여 원고는 구 주택건설촉진법 제33조 제4항 제3호에 따라 이 사건 도로부지에 대한 점용허가를 얻은 것으로 간주되게 된 점, 위 사업계획승인조건에 의하면 원고는 위 사업계획승인 당시 서초구청장과 사이에 원고가 이 사건 도로부지를 용도폐지받아 취득하기로 하는 협의가 이루어진 것으로 보이는데" -/
-  f1 : w.ground = some .projectAcquirer
+  f1 : w.ground = some .permitDeemed
   /-- [s11] 원문: "구 지방재정법 제87조 제1항" -/
   f2 : w.regime = .localGov
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  exact excluded_of_ground w hf.f1
+  exact excluded_of_ground w hf.f1 (by decide) (Or.inr hf.f2)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := some .projectAcquirer
+    ground := some .permitDeemed
     regime := .localGov }
 
 theorem consistent : Findings model := by

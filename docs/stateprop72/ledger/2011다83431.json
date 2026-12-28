@@ -263,8 +263,8 @@
    "assessments": [],
    "model": "regime := .localGov\nvaluedOn := some .altered",
    "partial": {
-    "goal": "∀ d, w.valuedDate = some d → d < 20130621 → ValuationWrong w",
-    "proof": "intro d hd hlt\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt], by decide⟩"
+    "goal": "∀ d, w.valuedDate = some d → d < 20130621 → w.ownerChanged = some false → ValuationWrong w",
+    "proof": "intro d hd hlt hc\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt, hc], by decide⟩"
    },
    "doctrines_used": [
     "value_at_start"

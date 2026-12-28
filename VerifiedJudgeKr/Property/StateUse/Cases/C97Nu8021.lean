@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 부과 대상이고, 다툰 제외 사유에 해당하지 않는다
 [s8] 원문: "원심의 위와 같은 판단은 정당하고"
 
-**미증명** (vocab_gap): 순환: 이재민에게서 무허가 건물과 부지를 양수한 사람의 점유가 단서 제2호(재해대책으로 점유하게 한 경우)에 드는지가 다툰 점이다. "점유하게 한 것이 아니다"를 letByGov = some false로 받으면 결론을 전제로 받는 것이다. 판결문은 일정 기간이 끝났다고 하지 않고 이재민과 양수인을 나누었는데, letByGov·letPeriodOver에는 누구에게 쓰게 했는지를 담을 자리가 없다.
+**미증명** (no_facts): 양수한 사람에게는 단서 제2호가 미치지 않는다는 데까지는 양수 사실에서 증명했다(이 판결 자신의 법리). 관리청의 승인이나 허가·대부가 없었다는 인정 구절이 따로 없어 무단점유(Unpermitted)는 끌어내지 못했다. 국유 부분만 옮겼다. 공유 부분도 구 지방재정법 제87조 제1항으로 같은 판단이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 국유재산법(1994. 1. 5. 법률 제4698호로 개정되기 전의 것) 제51조 제1항 제2호" -/
   f1 : w.regime = .state
@@ -33,10 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.property = some .stateOwned
   /-- [s7] 원문: "원고들은 최초 이재민 등으로부터 이 사건 토지 상에 건축된 무허가 건물 및 그 부지를 양수하거나 전전 양수한 사람들로서" -/
   f3 : w.use = some .ownsStructure
+  /-- [s7] 원문: "원고들은 최초 이재민 등으로부터 이 사건 토지 상에 건축된 무허가 건물 및 그 부지를 양수하거나 전전 양수한 사람들" -/
+  f4 : w.letToOccupant = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ Occupies w := by
-  refine ⟨?_, ?_⟩
+theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ Occupies w ∧ ¬ LetForDisaster w := by
+  refine ⟨?_, ?_, not_let_of_transferee w hf.f4⟩
   · simp [Covered, hf.f1, hf.f2]
   · simp [Occupies, hf.f3]
 
@@ -46,10 +48,11 @@ theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ Occupies w
 def model : World :=
   { World.base with
     property := some .stateOwned
-    use := some .ownsStructure }
+    use := some .ownsStructure
+    letToOccupant := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
