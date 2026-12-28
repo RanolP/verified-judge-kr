@@ -230,10 +230,6 @@
    ],
    "unproved_kind": "no_facts",
    "unproved_reason": "편취한 유류의 가액(시중가격), 행위일, 행위의 수와 죄수, 적용한 호를 말하는 구절이 없다. 판결문은 이득액을 정하는 방법만 판단했다.",
-   "partial": {
-    "goal": "Covered w",
-    "proof": "simp [Covered, hf.f1, hf.f2]"
-   },
    "note": "다툰 점: 이득액이 처분 이윤인지, 실제로 지급한 면세유 가격과 일반 시중가격 가운데 무엇으로 평가하는지, 공모. 특경법 위반(사기)의 유죄를 유지하고 상고를 기각했으므로(s6, s17) aggravated로 두었으나 몇 호인지는 적혀 있지 않다. s19는 공모 인정만 수긍하므로 본죄 성립 판단으로 넓혀 받지 않았다. 개정 전 법 표기(s22, m5)는 변호사법에 관한 것이라 citedOldBefore로 옮기지 않았다.",
    "model": "base := some .fraud\nlowerOn := some 20051110",
    "assessments": [],

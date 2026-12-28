@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 송금받은 3,500만 원과 향응 132만 원을 하나의 죄로 묶는 데 필요한 범의의 단일성과 방법의 동일성을 말한 구절이 없다. 법원은 합계액을 적고 제2호 하나만 적용했을 뿐 죄수를 설명하지 않았다. 직무관련성과 차용금인지가 다툰 점이어서 baseCrime도 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [s55] 원문: "구 특정범죄가중처벌 등에 관한 법률" -/
   f1 : w.law = .bribe
@@ -48,7 +48,9 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f10 : w.lowerOn = none
   /-- [s55] 원문: "2005. 12. 29. 법률 제7767호로 개정되기 전의 것" -/
-  f11 : w.citedOldBefore = some 20051229
+  f11 : w.citedOldBefore = some 20060330
+  /-- [s204] 원문: "공소외 1로부터 이 사건 금원 및 향응을 제공받아" -/
+  f12 : w.giversDiffer = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.singleIntent → w.sameMethod → Meets w 2 := by
@@ -59,10 +61,10 @@ theorem partial_holding (w : World) (hf : Findings w) : w.singleIntent → w.sam
       match l, h3 with
       | [a, b], _ => simp at h0 h1; simp [h0, h1]
     exact aux _ _ _ hf.f4 hf.f3 hf.f5
-  refine ⟨by simp [Covered, hf.f1, hf.f2], 36320000, ⟨2, 10000000, 1, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩
+  refine ⟨by simp [Covered, hf.f1, hf.f2], fun _ _ _ => Or.inr (Or.inl ⟨20050529, hf.f9, by decide⟩), 36320000, ⟨2, 10000000, 1, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inr ⟨hf.f7, Or.inr ⟨hs, hm, Or.inl hf.f1⟩⟩, Or.inr (Or.inr ⟨20050501, Or.inr hf.f8, by simp only [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hacts, sumActs, Gain.value]⟩
-  · simp only [Applies, hf.f1, hf.f9, hf.f10]
+    exact ⟨Or.inr ⟨hf.f7, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, by rw [hf.f12]; decide⟩⟩⟩, Or.inr (Or.inr ⟨20050501, Or.inr hf.f8, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f1, hacts, sumActs, Gain.value]⟩
+  · simp only [Applies, hf.f1, hf.f9, hf.f10, hf.f11]
     exact ⟨by decide, by decide⟩
 
 #assert_no_extra_axioms partial_holding
@@ -77,10 +79,11 @@ def model : World :=
     multi := some true
     startedNotBefore := some 20050501
     endedOn := some 20050529
-    citedOldBefore := some 20051229 }
+    citedOldBefore := some 20060330
+    giversDiffer := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

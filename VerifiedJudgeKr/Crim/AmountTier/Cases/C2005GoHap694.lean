@@ -33,18 +33,19 @@ structure Findings (w : World) : Prop where
   f3 : w.acts = [⟨.encumbered 523980000 230000000, .self, none, none, none⟩]
   /-- [s118] 원문: "이 사건 사기 범죄로 피고인들이 취득한 부동산" -/
   f4 : w.exhaustive = true
-  /-- [s22] 원문: "매매계약을 체결한 다음, 2004. 6. 15.경 피해자에게 계약금 등 명목으로 1억 원을 교부함과 동시에" -/
-  f5 : w.multi = some false
   /-- [s23] 원문: "2004. 6. 16. 위 회사 법인등기부에 대표이사를" -/
-  f6 : w.endedOn = some 20040616
+  f5 : w.endedOn = some 20040616
   /-- [판결문 전체] 해당 표기가 없다. -/
-  f7 : w.lowerOn = none
+  f6 : w.lowerOn = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.citedOldBefore = none
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  refine ⟨by simp [DomesticOk, hf.f1], Or.inl ⟨293980000, ⟨hf.f4, ?_⟩, ?_⟩⟩
-  · simp only [hf.f1]
-    exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5), by simp only [countedActs, hf.f1, hf.f3]; decide⟩
-  · simp only [Applies, hf.f1, hf.f6, hf.f7]
+  refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩))⟩
+  · simp only [hf.f3]; decide
+  · have hs : sumActs (countedActs w) = 293980000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, hf.f3]; decide
+    rw [hs]
+    simp only [Applies, hf.f1, hf.f5, hf.f6, hf.f7]
     exact ⟨by decide, by decide⟩
 
 #assert_no_extra_axioms holding
@@ -56,7 +57,6 @@ def model : World :=
     base := some .fraud
     acts := [⟨.encumbered 523980000 230000000, .self, none, none, none⟩]
     exhaustive := true
-    multi := some false
     endedOn := some 20040616 }
 
 theorem consistent : Findings model := by

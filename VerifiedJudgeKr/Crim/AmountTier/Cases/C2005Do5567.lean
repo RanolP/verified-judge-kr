@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Crim.AmountTier.Rules
 # 대법원 2006-11-24 선고 2005도5567 (특정범죄가중처벌등에관한법률위반(조세)·제3자뇌물교부·제3자뇌물취득(일부인정된죄명:변호사법위반)·위증·위증교사·사기·특정경제범죄가중처벌등에관한법률위반(사기)·근로기준법위반·사문서위조·위조사문서행사)
 
 원문: precedent-kr `형사/대법원/대법원_2006-11-24_2005도5567.md` (sha256 `455e5502d8dcbd33…`).
+원심: 서울고등법원 2005-07-15 선고 2002노2570, precedent-kr `형사/하급심/서울고등법원_2005-07-15_2002노2570_2003노207_병합_2005노429_병합.md` (sha256 `f3037f3473f347e0…`).
 문장 대장: `docs/agg3/ledger/2005도5567.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,10 +23,10 @@ namespace I1
 법원의 결론: 가중처벌 조항에 해당한다
 [s16] 원문: "선급금 반환채무 보증한도액인 30억 8천만 원 상당의 재산상 이익에 대한 사기죄는 이미 기수에 이르렀다고 보아"
 
-**미증명** (no_facts): 선급금보증서를 발급받은 날이나 선급금을 받은 날을 말하는 구절이 없어 적용할 시행본을 정할 수 없다(s20의 1996. 9.는 피고인 2의 변호사법 위반에 관한 날짜다). 판결문은 적용한 호도 적지 않았다.
+이 판결이 스스로 세운 법리로 증명함: guarantee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "특정경제범죄 가중처벌 등에 관한 법률 제3조 제1항, 형법 제347조" -/
   f1 : w.law = .property
@@ -37,33 +38,31 @@ structure Findings (w : World) : Prop where
   f4 : w.exhaustive = true
   /-- [s13] 원문: "건설공제조합 담당자를 기망한 다음, 공소외 1 주식회사가 건설공제조합과 사이에 공소외 1 주식회사의 ○○교회에 대한 선급금 반환채무를 30억 8천만 원까지 보증한다는 선급금보증계약을 체결하고" -/
   f5 : w.multi = some false
+  /-- [s16] 원문: "공소외 1 주식회사가 건설공제조합으로부터 보증한도액을 30억 8천만 원으로 하는 선급금 보증서를 발급받아" -/
+  f6 : w.victimsDiffer = some false
+  /-- [원심 서울고등법원 2005-07-15 선고 2002노2570 · a106] 원문: "1997. 7. 22.자 원계약서에는 1997. 7. 30.자 표준계약서와 달리"
+  상급심이 수긍함: [s13] "허위의 건축공사표준계약서를 작성·제출하는 방법으로 건설공제조합 담당자를 기망한 다음" -/
+  f7 : w.endedNotBefore = some 19970730
   /-- [s4] 원문: "서울고법 2005. 7. 15. 선고" -/
-  f6 : w.lowerOn = some 20050715
+  f8 : w.lowerOn = some 20050715
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.endedOn = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "피고인 1의 기망에 의한 편취행위를 인정한 원심은 정당하고" -/
   a1 : w.baseCrime
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : AmountIs w 3080000000 ∧ ∀ e, w.endedOn = some e → 19901231 ≤ e → e ≤ 20050715 → Aggravated w 2 := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 2 := by
   have hA : AmountIs w 3080000000 := by
     refine ⟨hf.f4, ?_⟩
     simp only [hf.f1]
-    exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩
-  refine ⟨hA, ?_⟩
-  intro e he h1 h2
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 3080000000, ⟨2, 500000000, 1, 3⟩, hA, ?_, rfl⟩
-  revert e
-  intro e he h1 h2
-  have h3 : ¬ e < 19840101 := by unfold Date at *; omega
-  have h4 : (19840101 : Nat) ≤ e := by unfold Date at *; omega
-  have h5 : ¬ e < 19901231 := by unfold Date at *; omega
-  simp only [Applies, he, hf.f1, hf.f6]
-  refine ⟨h2, ?_⟩
-  simp [lightest, versionAt, versions, Version.bracket, weight, List.filter, List.find?, h1, h3, h4, h5]
+    exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f5), by simp only [countedActs, coveredFrom, hf.f1, hf.f2, hf.f3]; decide⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 3080000000, ⟨2, 500000000, 1, 3⟩, hA, ?_, rfl⟩
+  simp only [Applies, hf.f1, hf.f7, hf.f8, hf.f9]
+  exact ⟨by decide, by decide, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -73,11 +72,13 @@ def model : World :=
     acts := [⟨.guarantee 3080000000, .self, none, none, none⟩]
     exhaustive := true
     multi := some false
+    victimsDiffer := some false
+    endedNotBefore := some 19970730
     lowerOn := some 20050715
     baseCrime := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

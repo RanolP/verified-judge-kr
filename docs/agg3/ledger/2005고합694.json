@@ -719,20 +719,19 @@
     },
     {
      "name": "f5",
-     "src": "s22",
-     "quote": "매매계약을 체결한 다음, 2004. 6. 15.경 피해자에게 계약금 등 명목으로 1억 원을 교부함과 동시에",
-     "prop": "w.multi = some false"
-    },
-    {
-     "name": "f6",
      "src": "s23",
      "quote": "2004. 6. 16. 위 회사 법인등기부에 대표이사를",
      "prop": "w.endedOn = some 20040616"
     },
     {
-     "name": "f7",
+     "name": "f6",
      "src": "whole",
      "prop": "w.lowerOn = none"
+    },
+    {
+     "src": "whole",
+     "prop": "w.citedOldBefore = none",
+     "name": "f7"
     }
    ],
    "doctrines_used": [
@@ -740,9 +739,9 @@
    ],
    "goal": "Excluded w",
    "status": "proved",
-   "proof": "refine ⟨by simp [DomesticOk, hf.f1], Or.inl ⟨293980000, ⟨hf.f4, ?_⟩, ?_⟩⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl hf.f5, Or.inr (Or.inl hf.f5), by simp only [countedActs, hf.f1, hf.f3]; decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
-   "note": "다툰 점: 토지의 가액이 매매대금 8억 원인지(검사), 근저당권의 피담보채무액을 빼는지, 지급한 계약금 1억 원을 빼는지. 결론 액수는 사실로 적지 않고 감정가와 피담보채무액에서 계산했다. 채권최고액은 3억 2,200만 원이고 실제 피담보채무 2억 3,000만 원이 그보다 적어 피담보채무액을 부담으로 적었다(s113, s117). 감정가의 기준일은 범행 뒤인 2005. 6. 21.이지만 법원이 그사이 급락 사정이 없다며 범행 때 가액의 상한으로 받아들였고, 범죄사실(s24)도 공제 뒤 시가를 293,980,000원으로 적었다. 계약금 1억 원은 법원이 빼지 않았고 규칙도 빼지 않는다. 제1심 판결이라 원심이 없다. 피고인 2명에게 같은 결론이다.",
-   "model": "law := .property\nbase := some .fraud\nacts := [⟨.encumbered 523980000 230000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedOn := some 20040616",
+   "proof": "refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩))⟩\n· simp only [hf.f3]; decide\n· have hs : sumActs (countedActs w) = 293980000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, hf.f3]; decide\n  rw [hs]\n  simp only [Applies, hf.f1, hf.f5, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
+   "note": "다툰 점: 토지의 가액이 매매대금 8억 원인지(검사), 근저당권의 피담보채무액을 빼는지, 지급한 계약금 1억 원을 빼는지. 결론 액수는 사실로 적지 않고 감정가와 피담보채무액에서 계산했다. 채권최고액은 3억 2,200만 원이고 실제 피담보채무 2억 3,000만 원이 그보다 적어 피담보채무액을 부담으로 적었다(s113, s117). 감정가의 기준일은 범행 뒤인 2005. 6. 21.이지만 법원이 그사이 급락 사정이 없다며 범행 때 가액의 상한으로 받아들였고, 범죄사실(s24)도 공제 뒤 시가를 293,980,000원으로 적었다. 계약금 1억 원은 법원이 빼지 않았고 규칙도 빼지 않는다. 제1심 판결이라 원심이 없다. 피고인 2명에게 같은 결론이다. 죄수와 상관없이 전부 합해도 기준액에 못 미치는 갈래(AllUnder)로 증명해 죄수에 관한 전제는 두지 않았다.",
+   "model": "law := .property\nbase := some .fraud\nacts := [⟨.encumbered 523980000 230000000, .self, none, none, none⟩]\nexhaustive := true\nendedOn := some 20040616",
    "same_case_doctrine": []
   }
  ]

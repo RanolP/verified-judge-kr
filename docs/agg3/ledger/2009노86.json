@@ -276,51 +276,51 @@
     {
      "name": "f1",
      "src": "m2",
-     "quote": "특정경제범죄 가중처벌 등에 관한 법률 제3조 제1항",
-     "prop": "w.law = .property"
+     "prop": "w.law = .property",
+     "quote": "특정경제범죄 가중처벌 등에 관한 법률 제3조 제1항"
     },
     {
      "name": "f2",
      "src": "m3",
-     "quote": "형법 제355조 제1항",
-     "prop": "w.base = some .embezzlement"
+     "prop": "w.base = some .embezzlement",
+     "quote": "형법 제355조 제1항"
     },
     {
      "name": "f3",
      "src": "s29",
-     "quote": "위 기계들에 의하여 담보되는 피담보채권액인 미화 380,000불(위 공소 사실 기재 대출일인 2005. 11. 8.경 1달러 당 외국환매매기준율인 1050.10원으로 환산하면 399,038,000원이다)",
-     "prop": "∃ m p, w.acts = [⟨.mortgage m p 399038000, .self, none, none, none⟩]"
+     "prop": "w.acts = [⟨.pledge 399038000, .self, none, none, none⟩]",
+     "quote": "위 기계들에 의하여 담보되는 피담보채권액인 미화 380,000불(위 공소 사실 기재 대출일인 2005. 11. 8.경 1달러 당 외국환매매기준율인 1050.10원으로 환산하면 399,038,000원이다)"
     },
     {
      "name": "f4",
      "src": "s38",
-     "quote": "피해자 회사들의 기계들에 의하여 담보되는",
-     "prop": "w.victimsDiffer = some true"
+     "prop": "w.exhaustive = true",
+     "quote": "피해자 회사들의 기계들에 의하여 담보되는 피담보채권액은 미화 380,000불로써"
     },
     {
      "name": "f5",
      "src": "s29",
-     "quote": "대출일인 2005. 11. 8.경",
-     "prop": "w.endedOn = some 20051108"
+     "prop": "w.endedOn = some 20051108",
+     "quote": "대출일인 2005. 11. 8.경"
     },
     {
      "name": "f6",
      "src": "s5",
-     "quote": "서울남부지법 2008. 12. 19. 선고 2008고합424 판결",
-     "prop": "w.lowerOn = some 20081219"
+     "prop": "w.lowerOn = some 20081219",
+     "quote": "서울남부지법 2008. 12. 19. 선고 2008고합424 판결"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "한 번의 담보제공으로 두 피해자 회사에 대한 횡령죄가 각각 성립하고 상상적 경합이 되는 사안이다. Separate는 피해자마다 따로 한 행위(separateActs = some true)를 요구하고 AmountIs는 하나의 죄를 요구해, 한 행위로 여러 피해자를 해친 상상적 경합이 어느 쪽에도 들지 않는다. 피해자별 이득액의 상한을 전체 피담보채권액에서 끌어내는 규칙도 없다. \"각각 5억 원에 이르지 못\"한다는 것은 다툰 액수에 대한 결론이라 eachBelow로 받지 않았다(받으면 순환).",
-   "partial": {
-    "goal": "sumActs w.acts ≤ 399038000 ∧ ∀ a, a ≤ 399038000 → Applies w a none",
-    "proof": "obtain ⟨m, p, h3⟩ := hf.f3\nhave key : ∀ x : Int, max 0 (min x 399038000) + 0 ≤ 399038000 := by intro x; omega\nrefine ⟨by rw [h3]; exact key (m - p), ?_⟩\nintro a hle\nsimp only [Applies, hf.f1, hf.f5, hf.f6]\nrefine ⟨by decide, ?_⟩\nhave h1 : ¬ ((5000000000 : Int) ≤ a) := by unfold Won at *; omega\nhave h2 : ¬ ((500000000 : Int) ≤ a) := by unfold Won at *; omega\nhave hv : lightest .property 20051108 20081219 a = Version.bracket ⟨19901231, [⟨1, 5000000000, 2, 5⟩, ⟨2, 500000000, 1, 3⟩]⟩ a := rfl\nrw [hv]\nsimp [Version.bracket, List.find?, h1, h2]"
-   },
-   "doctrines_used": [],
-   "note": "다툰 점(검사 항소): 담보로 제공한 횡령의 이득액이 기계의 시가인지 피담보채권액인지. 기계의 시가는 값을 정하지 않았다. 피해자들을 합쳐도 이득액은 피담보채권액 399,038,000원을 넘지 않고, 그 이하의 액수는 가중 조항에 들지 않는다는 데까지 부분 증명했다. 환산액은 원심 판단 문장에 있고 이 법원이 원심 판단을 수긍했다. 기계(동산)의 담보를 근저당권 항목으로 옮겼다(동산 담보를 말하는 항목이 없다). 항소심 판결이라 lowerOn에는 【원심판결】 줄의 제1심 선고일을 적었다. 이 판결 선고일까지 기준액은 바뀌지 않았다.",
-   "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.mortgage 690800000 0 399038000, .self, none, none, none⟩]\nvictimsDiffer := some true\nendedOn := some 20051108\nlowerOn := some 20081219",
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "pledge"
+   ],
+   "note": "다툰 점(검사 항소): 담보로 제공한 횡령의 이득액이 기계의 시가인지 피담보채권액인지. 이 판결의 법리(pledge)로 증명했다. 결론인 \"각각 5억 원에 이르지 못하고\"는 전제로 받지 않고, 재료인 피담보채권액만 옮겼다. 두 피해자 회사에 대한 죄는 상상적 경합이지만, 합쳐도 기준액에 못 미치므로 죄수에 관한 전제는 두지 않았다(AllUnder 갈래). 환산액은 원심 판단 문장(s29)에 있고 이 법원이 s38에서 원심 판단을 수긍했다. 항소심 판결이라 lowerOn에는 【원심판결】 줄의 제1심 선고일을 적었다. 이 판결 선고일까지 기준액은 바뀌지 않았다.",
+   "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.pledge 399038000, .self, none, none, none⟩]\nexhaustive := true\nendedOn := some 20051108\nlowerOn := some 20081219",
+   "goal": "Excluded w",
+   "proof": "refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩))⟩\n· simp only [hf.f3]; decide\n· have hs : sumActs (countedActs w) = 399038000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, hf.f3]; decide\n  rw [hs]\n  simp only [Applies, hf.f1, hf.f5, hf.f6]\n  exact ⟨by decide, by decide⟩",
+   "same_case_doctrine": [
+    "pledge"
+   ]
   }
  ]
 }
