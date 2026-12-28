@@ -1,0 +1,95 @@
+{
+ "case": "98다43137",
+ "area": "coown265",
+ "module": "C98Da43137",
+ "source": "민사/대법원/대법원_1998-12-08_98다43137.md",
+ "source_sha256": "ca78f269a11fbe12713ea88df432585a4d3d42859932f4454ce50036614c7471",
+ "court": "대법원",
+ "date": "1998-12-08",
+ "title": "임대보증금반환",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제263조, 제265조, 제411조, 제618조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 원고",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 주식회사 천일개발 (소송대리인 변호사 조열래)",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 부산지법 1998. 7. 24. 선고 97나13310 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "건물의 공유자가 공동으로 건물을 임대하고 보증금을 수령한 경우 특별한 사정이 없는 한 그 임대는 각자 공유지분을 임대한 것이 아니고 임대목적물을 다수의 당사자로서 공동으로 임대한 것이고 그 보증금 반환채무는 성질상 불가분채무에 해당된다고 보아야 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "같은 취지의 원심 판단은 정당하고, 거기에 논지와 같은 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 이임수(재판장) 박준서(주심) 이돈희 서성",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "98다43137-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "건물 공유자들이 공동으로 임대하고 받은 보증금의 반환채무가 불가분채무인지",
+   "court_conclusion": "allowed",
+   "conclusion": {
+    "src": "s9",
+    "quote": "같은 취지의 원심 판단은 정당하고"
+   },
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "공유자들이 공동으로 임대하고 받은 보증금의 반환채무가 불가분채무라는 법리(s8)가 규칙에 없다. OuterLiable은 관리비용에 관한 계약 당사자의 책임을 말할 뿐 채무가 불가분인지를 말하지 않는다. 판결문에는 개별 인정사실도 없다.",
+   "model": "",
+   "same_case_doctrine": []
+  }
+ ]
+}
