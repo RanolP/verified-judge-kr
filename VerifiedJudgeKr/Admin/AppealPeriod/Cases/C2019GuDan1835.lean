@@ -21,28 +21,16 @@ namespace I1
 
 법원의 결론: 심판청구가 청구기간을 지나 부적법하다
 [s22] 원문: "원고는 그때로부터 180일 이내에 행정심판을 청구하거나 1년 이내에 취소소송을 제기하지 않았으므로"
+
+**미증명** (rule_gap): 원고가 낸 것은 산업재해보상보험법 제103조의 심사청구다. 그 기간은 보험급여 결정등이 있음을 안 날부터 90일이고(제3항), 보험급여 결정등에는 행정심판법에 따른 행정심판을 제기할 수 없다(제5항). 처분일(2018. 6. 5.)과 청구일(2019. 7. 8.)에 시행되던 두 항의 문언은 지금과 같다. 규칙에는 이 절차의 기간도, 행정심판법의 180일이 이 절차에 보충하여 적용되는지(제111조 제3항)도 없다. 그래서 있은 날부터 180일을 세는 규칙으로 증명하지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 2019. 7. 8. 이 사건 처분의 취소를 구하는 심사청구를 하였으나" -/
   f1 : w.filed = some 20190708
   /-- [s22] 원문: "이 사건 처분은 2018. 6. 5.경에 있었다고" -/
   f2 : ∃ a, w.acted = some a ∧ 20180501 ≤ a ∧ a ≤ 20180731
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.actedMonths = none
-
-theorem holding (w : World) (hf : Findings w) : PastPeriod w := by
-  obtain ⟨a, ha, h1, h2⟩ := hf.f2
-  refine ⟨20190708, Or.inl hf.f1, Or.inr ⟨a, ha, Or.inl ⟨hf.f3, not_within_of w ?_⟩⟩⟩
-  have key : ∀ x : Nat, 20180501 ≤ x → x ≤ 20180731 → dayNum x + 180 + 10 < dayNum 20190708 := by
-    intro x h1 h2
-    have a1 : x / 10000 = 2018 := by omega
-    have a2 : x / 100 = 201805 ∨ x / 100 = 201806 ∨ x / 100 = 201807 := by omega
-    rcases a2 with a2 | a2 | a2 <;> simp only [dayNum, a1, a2] <;> omega
-  exact key a h1 h2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,7 +39,7 @@ def model : World :=
     acted := some 20180605 }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩, rfl⟩
+  exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 
