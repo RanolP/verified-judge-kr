@@ -20,7 +20,7 @@ example : ¬ ExcessVoid (shop 900000) := by
   rintro ⟨_, _, f, hf, hc | ⟨_, a, t, ha, _, _, hlt⟩⟩
   · obtain ⟨c, hc, _⟩ := hc; simp [shop, World.base] at hc
   · simp [shop, World.base] at hf
-    rcases ha with ha | ⟨d, m, t, hd, _⟩
+    rcases ha with ha | ⟨_, d, m, t, hd, _⟩
     · simp [shop, World.base] at ha; subst ha; subst hf; revert hlt; decide
     · simp [shop, World.base] at hd
 
@@ -129,5 +129,11 @@ example (w : World) (hc : w.charge = some .overFee) (h : ¬ BrokerageAct w) (ha 
   rintro ⟨_, _, b | b, _⟩
   · exact h b
   · rw [ha] at b; cases b
+
+/-- 자격증만 빌려준 것은 죄가 되지만 등록취소 사유인 등록증 대여는 아니다. -/
+def onlyLicense : World :=
+  { World.base with knewOutsider := some true, licenseHandedOver := some true, charge := some .lending, ground := some .lending }
+example : Violation onlyLicense := Or.inr ⟨rfl, rfl⟩
+example : ¬ GroundMet onlyLicense := by simp [GroundMet, RegistrationLending, onlyLicense, World.base]
 
 end VJK.Civil.Brokerage.Boundary

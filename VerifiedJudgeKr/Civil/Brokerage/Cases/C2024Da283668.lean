@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: refusal_not_enough
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "선순위 임대차보증금채권이 얼마나 있을 수 있는지 조사·확인하여 원고에게 설명하지 않았다" -/
   f1 : w.item = some .otherTenancies
@@ -33,6 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.clientSide = some .acquirer
   /-- [s25] 원문: ""임대인의 자료 제출 불응으로 선순위 다수 있음을 원고에게 구두로 설명하였다."라는 내용이 전부이고, 이 사건 다가구주택 임차인들의 임대차보증금이 얼마인지, 그중 소액보증금이 얼마인지 전혀 알 수 없게 되어 있다" -/
   f3 : w.toldOnlyRefusal = some true
+  /-- [s27] 원문: "위와 같이 기재하였을 뿐 선순위 임대차보증금채권이 얼마나 있을 수 있는지 조사·확인하여 원고에게 설명하지 않았다" -/
+  f9 : w.toldOnlyRefusal = some true
 
 theorem holding (w : World) (hf : Findings w) : DutyBreach w := by
   exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inr (Or.inr ⟨hf.f1, hf.f3⟩)⟩
@@ -47,7 +49,7 @@ def model : World :=
     toldOnlyRefusal := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

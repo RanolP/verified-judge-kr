@@ -42,7 +42,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w → Violation w := by
   intro o
   simp only [Violation, hf.f1]
-  exact ⟨hf.f3, Or.inl ⟨hf.f2, brokerageAct_of_forming w o hf.f4 hf.f5⟩⟩
+  exact Or.inl ⟨hf.f3, Or.inl ⟨hf.f2, brokerageAct_of_forming w o hf.f4 hf.f5⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

@@ -176,7 +176,8 @@
   "GroundMet",
   "KindFits",
   "SanctionBase",
-  "SuspensionBarred"
+  "SuspensionBarred",
+  "RegistrationLending"
  ],
  "doctrines": {
   "brokerage_objective": {

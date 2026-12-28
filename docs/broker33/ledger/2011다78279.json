@@ -130,27 +130,6 @@
      "quote": "피고와 위 원심공동피고 2는 적극적으로 위 분양계약의 중개업무를 수행하였고",
      "prop": "w.actor = some .employee",
      "note": "중개보조원인 피고 자신의 행위다"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "소외 1 회사가 이 사건 아파트에 대한 처분권한을 가지고 있는지 여부",
-     "prop": "w.item = some .rights",
-     "note": "처분하려는 사람이 진정한 권리자인지에 관한 사항이다"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "원고가 이 사건 아파트에 관한 분양계약서를 작성하고 분양대금을 지급하는 자리에 동석하였으며",
-     "prop": "w.clientSide = some .acquirer",
-     "note": "원고는 분양받은 쪽이다"
-    },
-    {
-     "name": "f5",
-     "src": "s11",
-     "quote": "처분권한을 가지고 있는지 여부를 제대로 확인하지 아니한 채 위 분양계약을 중개한",
-     "prop": "w.investigated = some false",
-     "note": "확인하지 않은 사실만 옮겼다. 대법원이 원심의 사실인정을 수긍했고(s12), 확인했다는 주장은 판결문에 보이지 않는다"
     }
    ],
    "assessments": [
@@ -167,17 +146,23 @@
      "quote": "이러한 잘못으로 말미암아 원고가 입은 재산상 손해를",
      "prop": "w.causation",
      "note": "상고이유(s12)에 인과관계를 다툰 흔적이 없다"
+    },
+    {
+     "name": "a3",
+     "src": "s11",
+     "quote": "중개한 잘못이 있으며",
+     "prop": "w.negligent",
+     "note": "이 쟁점은 중개보조원 자신도 책임을 지는지다"
     }
    ],
    "doctrines_used": [
-    "employee_own",
-    "true_owner"
+    "employee_own"
    ],
-   "model": "defendant := some .employee\nactor := some .employee\ndamage := True\ncausation := True\nitem := some .rights\nclientSide := some .acquirer\ninvestigated := some false",
+   "model": "defendant := some .employee\nactor := some .employee\ndamage := True\ncausation := True\nnegligent := True",
    "status": "proved",
-   "note": "원심의 사실인정과 판단을 대법원이 수긍했다(s12). 상고이유의 자세한 내용은 판결문에 없다",
+   "note": "쟁점은 중개업자가 아니라 중개보조원 자신도 책임을 지는지로 한정한다. 조사의 정도는 법원의 평가라 과실을 판단 전제로 받았다.",
    "goal": "EmployeeLiable w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr (Or.inl hf.f5)⟩)), ha.a1, ha.a2⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inr ha.a3), ha.a1, ha.a2⟩",
    "same_case_doctrine": []
   },
   {

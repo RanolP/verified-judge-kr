@@ -133,7 +133,7 @@
    "unproved_reason": "무자격자가 실제로 중개업무를 했다는 사실은 인정되었지만, 그가 중개한 거래의 목적물을 말하는 구절이 없어 중개행위라는 요건이 나오지 않는다.",
    "partial": {
     "goal": "ObjectOk w → Violation w",
-    "proof": "intro o\nsimp only [Violation, hf.f1]\nexact ⟨hf.f3, Or.inl ⟨hf.f2, brokerageAct_of_forming w o hf.f4 hf.f5⟩⟩"
+    "proof": "intro o\nsimp only [Violation, hf.f1]\nexact Or.inl ⟨hf.f3, Or.inl ⟨hf.f2, brokerageAct_of_forming w o hf.f4 hf.f5⟩⟩"
    },
    "same_case_doctrine": [
     "lending_substance"

@@ -198,7 +198,7 @@ structure World where
   dealRole : Option DealRole
   /-- 행위의 단계. -/
   stage : Option Stage
-  /-- 다른 사람의 의뢰를 받았는지. -/
+  /-- 다른 사람의 의뢰를 받았는지. 직접 거래가 문제 된 사건에서는 그 거래의 상대방(그 대리인·수임인 포함)에게서 의뢰를 받았는지. -/
   requested : Option Bool
   /-- 거래를 알선한 횟수·모습. -/
   pattern : Option Pattern
@@ -296,8 +296,10 @@ structure World where
   dualAgent : Option Bool
   /-- 자격이나 등록이 없는 사람이 그 명의로 중개업무를 실제로 수행했는지. -/
   outsiderWorked : Option Bool
-  /-- 등록증·자격증을 다른 사람에게 넘겨주거나 빌려주었는지. -/
+  /-- 중개사무소등록증을 다른 사람에게 넘겨주거나 빌려주었는지. -/
   certHandedOver : Option Bool
+  /-- 공인중개사 자격증을 다른 사람에게 넘겨주거나 빌려주었는지. -/
+  licenseHandedOver : Option Bool
   /-- 중개업자가 그 사람이 그 명의로 중개업무를 하거나 하려는 것을 알고 있었는지. -/
   knewOutsider : Option Bool
   /-- 등록한 사무소 밖에 따로 둔 곳에 중개사무소임을 알 수 있는 표시가 있었는지. -/
@@ -434,7 +436,7 @@ def leaseAmount (deposit monthly : Won) : Won :=
 /-- 거래금액이 `a`다. 임대차는 2006. 6. 15. 이후의 것만 계산한다. -/
 def DealAmount (w : World) (a : Won) : Prop :=
   w.salePrice = some a ∨
-  ∃ d m t, w.deposit = some d ∧ w.monthlyRent = some m ∧ w.actDate = some t ∧ 20060615 ≤ t ∧ a = leaseAmount d m
+  w.salePrice = none ∧ ∃ d m t, w.deposit = some d ∧ w.monthlyRent = some m ∧ w.actDate = some t ∧ 20060615 ≤ t ∧ a = leaseAmount d m
 
 /-- 금액 `f`가 법정 한도를 넘는다.
 * 법원이 말한 한도액보다 크다(주택은 시·도 조례가 정하므로 여기서 계산하지 않는다).
@@ -609,14 +611,19 @@ def Offset (w : World) : Prop := w.victimCareless ∧ ¬ IntentionalExploiter w
 def SecondOffice (w : World) : Prop :=
   w.registered = some true ∧ w.signShown = some true ∧ w.enclosed = some true ∧ w.furnished = some true
 
-/-- 등록증·자격증(성명·상호)을 빌려주었다: 제19조 제1항, 제7조 제1항.
+/-- 등록증(성명·상호)을 빌려주었다: 제19조 제1항. 등록취소 사유다(제38조 제1항 제6호).
 조문은 성명·상호를 사용하여 중개업무를 하게 하는 것과 등록증을 양도·대여하는 것을 나란히 든다.
 [법리] 대여는 다른 사람이 공인중개사로 행세하며 업무를 하려는 것을 알면서 빌려주는 것이다(2006도9334, 2012도4542).
 [법리] 무자격자가 실질적으로 그 명의로 중개업무를 수행하게 한 것이어야 하고, 경영 관여나 투자·이익분배만으로는 안 된다.
 외관이 아니라 실질로 본다(2006도9334, 2012도4542). 무자격자가 한 일이 중개행위여야 한다(2012도4542). -/
-def Lending (w : World) : Prop :=
+def RegistrationLending (w : World) : Prop :=
   w.knewOutsider = some true ∧
     ((w.outsiderWorked = some true ∧ BrokerageAct w) ∨ w.certHandedOver = some true)
+
+/-- 등록증이나 공인중개사 자격증을 빌려준 죄: 제19조 제1항 또는 제7조 제1항. 자격증만 빌려준 것은 등록취소 사유(제38조 제1항
+제6호)가 아니므로 `GroundMet`은 `RegistrationLending`을 쓴다. -/
+def Lending (w : World) : Prop :=
+  RegistrationLending w ∨ (w.knewOutsider = some true ∧ w.licenseHandedOver = some true)
 
 /-- 죄 또는 금지행위의 요건을 갖췄다. 고의와 위법성·책임 조각사유는 따로 보지 않는다.
 * 무등록 중개업: 의뢰를 받아 보수를 받고 중개를 업으로 했다. [법리] 보수를 현실로 받지 않고 약속·요구에 그쳤으면 중개업이
@@ -624,7 +631,7 @@ def Lending (w : World) : Prop :=
 * 초과 보수: [법리] 사례비·수고비 등 명목을 묻지 않고, 받은 때에 기수가 되며 뒤에 돌려주어도 같다(2004도4136).
 * 거짓된 언행: [법리] 중요사항에는 가격에 관한 사항도 든다(2007도9149).
 * 증서: 그 매매·교환을 중개하거나 매매를 업으로 했다. [법리] 분양권이나 당첨권 자체의 거래는
-  증서의 거래가 아니다(89도1885, 89도1886, 2021도17722).
+  증서의 거래가 아니다(89도1885, 89도1886, 2021도17722). 공급받을 지위를 나타내는 증서(이른바 딱지 등)는 `paperBanned`로 본다.
 * 초과 보수에서 중개행위의 대가가 아닌 돈은 보수가 아니다([법리] 2004도5271).
 * 직접 거래: [법리] 중개의뢰를 받았어야 하고, 의뢰받은 거래의 직접 상대방이 되어야 한다(2005도4494). -/
 def Violation (w : World) : Prop :=
@@ -638,7 +645,7 @@ def Violation (w : World) : Prop :=
   | some .bannedPaper =>
       w.isBrokerEtc = some true ∧ (w.dealRole = some .intermediary ∨ w.tradesPaper = some true) ∧
       (match w.object with
-       | some .designatedUnit | some .assuredUnit | some .chance | some .allotmentRight => False
+       | some .designatedUnit | some .assuredUnit | some .allotmentRight => False
        | _ => w.paperBanned)
   | some .selfDeal =>
       w.isBrokerEtc = some true ∧ w.requested = some true ∧ w.dealRole = some .principal
@@ -662,7 +669,7 @@ def FinedUnderAct (w : World) : Prop :=
 def GroundMet (w : World) : Prop :=
   match w.ground with
   | some .finedUnderAct => FinedUnderAct w
-  | some .lending => Lending w
+  | some .lending => RegistrationLending w
   | some .workedWhileSuspended =>
       BrokerageAct w ∧ ∃ p d, w.suspendedFromTo = some p ∧ w.workDate = some d ∧ p.1 ≤ d ∧ d ≤ p.2
   | some .secondOffice => SecondOffice w
@@ -825,6 +832,7 @@ def World.base : World where
   dualAgent := none
   outsiderWorked := none
   certHandedOver := none
+  licenseHandedOver := none
   knewOutsider := none
   signShown := none
   enclosed := none

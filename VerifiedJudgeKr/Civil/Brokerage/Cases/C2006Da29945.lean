@@ -25,28 +25,24 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: employee_own
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "중개보조원인 피고 2" -/
   f1 : w.defendant = some .employee
   /-- [s9] 원문: "이 사건 매매계약을 직접 중개한 피고 2" -/
   f2 : w.actor = some .employee
-  /-- [s9] 원문: "소외인이 이 사건 각 부동산의 진정한 소유자인지 여부를 면밀히 조사하여야" -/
-  f3 : w.item = some .rights
-  /-- [s11] 원문: "이 사건 각 부동산을 매수 취득하기 위하여" -/
-  f4 : w.clientSide = some .acquirer
-  /-- [s9] 원문: "소외인이 이 사건 각 부동산의 진정한 소유자인지 여부를 면밀히 조사하여야 할 주의의무가 있다 할 것임에도, 이를 게을리 한 채 피고 1은 중개보조원인 피고 2에게 이 사건 매매계약의 중개 업무를 맡긴 채 퇴근하여 버리고, 피고 2는 소외인의 이름이 등기부등본에 기재된 소유자의 이름과 동일한 상황에서 소외인이 과거에 위 등기부등본에 기재된 ‘서울 동대문구 묵동’에서 살았었다고 말하는 것을 듣고는 섣불리 소외인을 이 사건 각 부동산의 소유자라고 믿고" -/
-  f5 : w.investigated = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이러한 잘못으로 말미암아 원고들이 입은 재산상 손해" -/
   a1 : w.damage
   /-- [s9] 원문: "이러한 잘못으로 말미암아 원고들이 입은 재산상 손해" -/
   a2 : w.causation
+  /-- [s9] 원문: "중개행위를 한 잘못이 있고" -/
+  a3 : w.negligent
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EmployeeLiable w := by
-  exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr (Or.inl hf.f5)⟩)), ha.a1, ha.a2⟩
+  exact ⟨hf.f1, hf.f2, Or.inr (Or.inr ha.a3), ha.a1, ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,14 +51,12 @@ def model : World :=
   { World.base with
     defendant := some .employee
     actor := some .employee
-    item := some .rights
-    clientSide := some .acquirer
-    investigated := some false
     damage := True
-    causation := True }
+    causation := True
+    negligent := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
