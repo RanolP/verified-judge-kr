@@ -31,6 +31,7 @@
  },
  "weak_goals": [
   "Cut w",
+  "¬ Lapsed w",
   "¬ ClauseLapsed w",
   "AtLeast w 60",
   "AtLeast w 120"
