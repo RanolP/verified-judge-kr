@@ -204,7 +204,7 @@
    "status": "proved",
    "proof": "refine ⟨19920220, Or.inl hf.f1, Or.inl ⟨19910908, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\nsimp [hf.f2]",
    "model": "filed := some 19920220\nknown := some (.general 19910908)",
-   "note": "고시일 1991. 9. 2.에 5일을 더하고(첫날 불산입, 9. 7. 만료) 그 경과한 날을 9. 8.로 계산했다. 9. 7.로 보아도 결론은 같다. 불고지 등 예외를 판결문이 말하지 않아 약한 목표로 둔다.",
+   "note": "고시일 1991. 9. 2.에 5일을 더하고(첫날 불산입, 9. 7. 만료) 그 경과한 날을 9. 8.로 계산했다. 9. 7.로 보아도 결론은 같다. 불고지 등 예외를 판결문이 말하지 않아 약한 목표로 둔다. 고시일을 그대로 기산일로 삼은 96누13927과 처리가 다르다. 이 판결은 효력이 생긴 날을 안 날로 본다고 말했으므로(s27) 그날을 넣었다.",
    "same_case_doctrine": [
     "general_notice"
    ]
