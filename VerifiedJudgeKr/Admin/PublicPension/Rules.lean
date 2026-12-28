@@ -277,9 +277,10 @@ structure World where
   nonOfficial : Option Bool
   /-- 문제된 기간이 당연퇴직사유가 생긴 뒤의 사실상 근무기간이다. -/
   afterForfeiture : Option Bool
-  /-- 임기 만료·당연퇴직 등으로 신분을 잃은 날. -/
+  /-- 임기 만료·당연퇴직 등으로 신분을 잃은 날. 파면·해임·면직으로 떠났다가 그 처분이 취소되거나 무효로 되어 복직한
+  사람은 신분을 잃은 것이 아니므로 그 처분일을 여기에 적지 않는다. -/
   statusLostOn : Option Date
-  /-- 신분을 잃은 뒤 다시 임용된 날. -/
+  /-- 신분을 잃은 뒤 다시 임용된 날. 해임 등이 취소되어 복직한 날은 적지 않는다. -/
   rehiredOn : Option Date
   /-- 합산·산입을 신청한 날. -/
   appliedOn : Option Date
@@ -585,7 +586,10 @@ def AbusivelyRaised (w : World) : Prop := Expired w ∧ w.abuse
 
 /-- 문제된 기간에 적법한 신분이 없었다.
 [법리] 당연퇴직 뒤의 사실상 근무기간은 기여금을 냈어도 재직기간이 아니다(95누6496, 2001두205, 2001다61012).
-임용기간이 끝나 신분을 잃은 뒤 다시 임용될 때까지의 기간도 같다(2009두416). -/
+임용기간이 끝나 신분을 잃은 뒤 다시 임용될 때까지의 기간도 같다(2009두416).
+해임 뒤 그 처분이 취소되어 복직한 사람의 해임기간은 여기서 제외한다(이 술어로 신분이 없었다고 하지 않는다).
+2005두3646은 그 기간의 범행이 재직 중의 사유가 아니라고 했을 뿐이고(`CrimeTime.whileRemoved`), 재직기간에 들지 않는다고
+한 것이 아니다. -/
 def NoStatus (w : World) : Prop :=
   w.nonOfficial = some true ∨ w.afterForfeiture = some true ∨
   (∃ f t l r, w.periodFrom = some f ∧ w.periodTo = some t ∧ w.statusLostOn = some l ∧ w.rehiredOn = some r ∧
