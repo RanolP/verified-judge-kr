@@ -150,8 +150,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s18",
-     "quote": "현역입영통지서 수령을 거절하였을 뿐",
+     "src": "s9",
+     "quote": "현역입영통지서의 수령을 거부하였다고 인정",
      "prop": "w.receiver = some .refused"
     }
    ],
@@ -163,6 +163,7 @@
    "status": "proved",
    "goal": "¬ Evasion w",
    "proof": "refine not_evasion_of_not_received w ?_\nsimp [Received, hf.f1]",
+   "note": "수령 거부의 인정은 예비적 공소사실(제85조)에 관한 사실인정에서 가져왔다. \"받지 않은 것\"은 법리로 끌어낸다.",
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
    "same_case_doctrine": [
     "actual_receipt"

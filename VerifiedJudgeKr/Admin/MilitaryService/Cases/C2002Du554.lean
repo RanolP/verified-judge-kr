@@ -22,26 +22,24 @@ namespace I1
 법원의 결론: 처분이 위법하다
 [s9] 원문: "위와 같은 원심의 사실인정과 판단은 정당한 것으로 수긍이 가고"
 
-이 판결이 스스로 세운 법리로 증명함: hearing
+**미증명** (no_facts): 편입취소에 사전통지·의견제출 절차가 필요하고 거쳤다는 증거가 없다는 것까지는 옮겼다. 처분한 날과 절차를 생략할 예외 사유가 없었다는 것이 판결문에 없어 위법까지는 증명하지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
+  /-- [s8] 원문: "원고들에 대하여 한 산업기능요원 편입취소처분" -/
+  f1 : w.isCancellation = some true
   /-- [s8] 원문: "그와 같은 절차를 거쳤음을 인정할 증거가 없다" -/
-  f1 : w.priorHearing = some false
-
-theorem holding (w : World) (hf : Findings w) : ¬ CancelLawful w := by
-  exact not_lawful_of_hearing w hf.f1
-
-#assert_no_extra_axioms holding
+  f2 : w.priorHearing = some false
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    isCancellation := some true
     priorHearing := some false }
 
 theorem consistent : Findings model := by
-  exact ⟨by simp [model, World.base]⟩
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -87,7 +87,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "guard_complete72"
+    "guard_complete"
    ],
    "model": "guardAbsentFrom := some 19701026",
    "status": "proved",

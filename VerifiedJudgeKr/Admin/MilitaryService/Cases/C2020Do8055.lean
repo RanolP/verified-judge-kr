@@ -25,21 +25,6 @@ namespace I1
 **미증명** (rule_gap): 이 쟁점에서 다툰 것이 바로 정당한 사유의 유무다. 그에 대한 법원의 평가를 전제로 받으면 순환이므로 받지 않았다. 진정한 양심이 아니라는 결론은 여러 간접사실을 종합한 평가이고, 간접사실에서 이를 끌어내는 규칙은 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s26] 원문: "종교적 신념에 따라 입영을 거부하기로 마음을 먹고 입영을 거부한" -/
-  f1 : w.reason = some .conscience
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    reason := some .conscience }
-
-theorem consistent : Findings model := by
-  exact ⟨by simp [model, World.base]⟩
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 end VJK.Admin.MilitaryService.Cases.C2020Do8055

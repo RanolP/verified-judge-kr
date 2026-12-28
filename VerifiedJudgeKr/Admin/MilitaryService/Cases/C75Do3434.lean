@@ -21,19 +21,25 @@ namespace I1
 
 법원의 결론: (그 부분) 죄가 성립하지 않거나 처벌할 수 없다
 [s14] 원문: "피고인에게 무죄를 선고한 1심판결을 유지하였음은 정당하며"
+
+이 판결이 스스로 세운 법리로 증명함: served_sentence
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "징역 단기 2년 6월 장기 3년의 형을 선고받고" -/
   f1 : w.sentenceMonths = some 36
   /-- [s12] 원문: "그 가석방처분이 실효 또는 취소된 바 없이 위 잔여 형기기간이 경과한 사실" -/
   f2 : w.paroleCompleted = some true
+  /-- [s12] 원문: "1970.6.20 가석방으로 출소된 바 있어" -/
+  f3 : w.paroledOn = some 19700620
+  /-- [s12] 원문: "형기만료 3개월을 앞두고" -/
+  f4 : w.monthsLeft = some 3
   /-- [s12] 원문: "피고인은 1974.5.30.14:00경 현역병입영명령서를 받았으나" -/
-  f3 : w.noticeOn = some 19740530
+  f5 : w.noticeOn = some 19740530
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  exact not_evasion_of_void w (Or.inr (Or.inr (Or.inr ⟨36, 19740530, hf.f1, by decide, hf.f2, hf.f3, by decide, by decide⟩)))
+  refine not_evasion_of_void w (Or.inr (Or.inr ⟨36, 19700620, 3, 19740530, hf.f1, by decide, hf.f2, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩))
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +48,12 @@ def model : World :=
   { World.base with
     sentenceMonths := some 36
     paroleCompleted := some true
+    paroledOn := some 19700620
+    monthsLeft := some 3
     noticeOn := some 19740530 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

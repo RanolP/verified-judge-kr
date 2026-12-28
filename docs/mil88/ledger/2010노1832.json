@@ -237,7 +237,7 @@
      "name": "f1",
      "src": "s26",
      "quote": "2009. 9. 17.부터 2009. 9. 21.까지 3일간, 2009. 9. 23.부터 2009. 9. 24.까지 2일간 등 통산 5일간의 복무이탈 범행(2009. 1. 13.부터 2009. 1. 15.까지 3일간의 복무이탈 범행을 제외한 나머지 부분)만으로는",
-     "prop": "w.absences = some [(20090917, 3), (20090923, 2), (20090113, 3)]"
+     "prop": "w.absences = some [(20090917, 20090921, 3), (20090923, 20090924, 2), (20090113, 20090115, 3)]"
     },
     {
      "name": "f2",
@@ -250,7 +250,7 @@
    "doctrines_used": [
     "split_final"
    ],
-   "model": "absences := some [(20090917, 3), (20090923, 2), (20090113, 3)]\npriorFinalOn := some 20090516",
+   "model": "absences := some [(20090917, 20090921, 3), (20090923, 20090924, 2), (20090113, 20090115, 3)]\npriorFinalOn := some 20090516",
    "status": "proved",
    "goal": "¬ Absence w",
    "proof": "intro h\nhave h8 := h.1\nsimp [EightDays, hf.f1, hf.f2, totalDays] at h8",
@@ -272,7 +272,7 @@
      "name": "f1",
      "src": "s24",
      "quote": "2009. 1. 13.부터 2009. 1. 15.까지 3일간 복무이탈하였다는 부분은",
-     "prop": "w.absences = some [(20090113, 3)]"
+     "prop": "w.absences = some [(20090113, 20090115, 3)]"
     },
     {
      "name": "f2",
@@ -291,10 +291,10 @@
    "doctrines_used": [
     "split_final"
    ],
-   "model": "absences := some [(20090113, 3)]\npriorRuledOn := some 20090508\npriorFinalOn := some 20090516",
+   "model": "absences := some [(20090113, 20090115, 3)]\npriorRuledOn := some 20090508\npriorFinalOn := some 20090516",
    "status": "proved",
    "goal": "CoveredByFinal w",
-   "proof": "refine ⟨[(20090113, 3)], 20090508, 20090516, hf.f1, by simp, hf.f2, hf.f3, by decide, ?_⟩\nintro p hp\nsimp at hp\nsubst hp\ndecide",
+   "proof": "refine ⟨[(20090113, 20090115, 3)], 20090508, 20090516, hf.f1, by simp, hf.f2, hf.f3, by decide, ?_⟩\nintro p hp\nsimp at hp\nsubst hp\ndecide",
    "same_case_doctrine": []
   }
  ]

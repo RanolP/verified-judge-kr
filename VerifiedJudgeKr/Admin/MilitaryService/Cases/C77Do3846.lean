@@ -25,23 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: policy
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "당국의 1976년도 근무연습소집 방침상 전투중대 편성자는 근무연습대상에서 제외되었음을 알 수 있으므로" -/
-  f1 : w.policyExcluded = some true
+  f1 : w.policyExcludes = some true
+  /-- [s8] 원문: "전투중대 6소대 3분대에 편성되어 있던 자로서" -/
+  f2 : w.inExcludedGroup = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  exact not_evasion_of_cause w (Or.inr (Or.inr (Or.inr (Or.inr hf.f1))))
+  exact not_evasion_of_cause w (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    policyExcluded := some true }
+    policyExcludes := some true
+    inExcludedGroup := some true }
 
 theorem consistent : Findings model := by
-  exact ⟨by simp [model, World.base]⟩
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

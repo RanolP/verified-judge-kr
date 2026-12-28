@@ -94,16 +94,22 @@
      "src": "s8",
      "quote": "같은해 11.29 당국에 입영연기원을 제출했었다는 사실",
      "prop": "w.illnessReported = some true"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.postponeDenied = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "illness67"
+    "illness"
    ],
-   "model": "illness := some .needsRest\nillnessReported := some true",
+   "model": "illness := some .needsRest\nillnessReported := some true\npostponeDenied := none",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2⟩)",
+   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2, hf.f3⟩)",
    "same_case_doctrine": []
   }
  ]

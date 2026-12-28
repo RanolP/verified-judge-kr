@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2009. 1. 13.부터 2009. 1. 15.까지 3일간의 복무이탈 범행은 확정판결이 있는 때에 해당하여 형사소송법 제326조 제1호에 의하여 면소를 선고하여야 할 것이고, 이 사건 공소사실 중 2009. 9. 17.부터 2009. 9. 21.까지 3일간, 2009. 9. 23.부터 2009. 9. 24.까지 2일간 등 통산 5일간의 복무이탈 범행" -/
-  f1 : w.absences = some [(20090113, 3), (20090917, 3), (20090923, 2)]
+  f1 : w.absences = some [(20090113, 20090115, 3), (20090917, 20090921, 3), (20090923, 20090924, 2)]
   /-- [s10] 원문: "그 판결이 2009. 5. 16. 확정된 사실" -/
   f2 : w.priorFinalOn = some 20090516
 
@@ -42,7 +42,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Absence w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    absences := some [(20090113, 3), (20090917, 3), (20090923, 2)]
+    absences := some [(20090113, 20090115, 3), (20090917, 20090921, 3), (20090923, 20090924, 2)]
     priorFinalOn := some 20090516 }
 
 theorem consistent : Findings model := by
@@ -66,14 +66,14 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2009. 1. 13.부터 2009. 1. 15.까지 3일간의 복무이탈 범행" -/
-  f1 : w.absences = some [(20090113, 3)]
+  f1 : w.absences = some [(20090113, 20090115, 3)]
   /-- [s10] 원문: "피고인은 2009. 5. 8. 수원지방법원 안산지원에서" -/
   f2 : w.priorRuledOn = some 20090508
   /-- [s10] 원문: "그 판결이 2009. 5. 16. 확정된 사실" -/
   f3 : w.priorFinalOn = some 20090516
 
 theorem holding (w : World) (hf : Findings w) : CoveredByFinal w := by
-  refine ⟨[(20090113, 3)], 20090508, 20090516, hf.f1, by simp, hf.f2, hf.f3, by decide, ?_⟩
+  refine ⟨[(20090113, 20090115, 3)], 20090508, 20090516, hf.f1, by simp, hf.f2, hf.f3, by decide, ?_⟩
   intro p hp
   simp at hp
   subst hp
@@ -84,7 +84,7 @@ theorem holding (w : World) (hf : Findings w) : CoveredByFinal w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    absences := some [(20090113, 3)]
+    absences := some [(20090113, 20090115, 3)]
     priorRuledOn := some 20090508
     priorFinalOn := some 20090516 }
 

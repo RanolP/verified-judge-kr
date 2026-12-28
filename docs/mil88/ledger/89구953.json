@@ -134,16 +134,22 @@
      "src": "s16",
      "quote": "위 해고가 무효임을 확인한다는 판결이 선고되었고 위 판결은 대법원의 상고허가신청 기각 결정에 의하여 그대로 확정된 사실",
      "prop": "w.dismissalVoided = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "위 해고처분이 있었던 것에 관계없이 여전히 근로관계가 유지되고 있어서",
+     "prop": "w.stillEmployed = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "void_dismissal"
    ],
-   "model": "basis := some .retired\ndismissalVoided := some true",
+   "model": "basis := some .retired\ndismissalVoided := some true\nstillEmployed := some true",
    "status": "proved",
    "goal": "¬ CancelLawful w",
-   "proof": "refine not_lawful_of_basis w ?_\nsimp [BasisMet, hf.f1, hf.f2]",
+   "proof": "refine not_lawful_of_basis w ?_\nsimp [BasisMet, RetiredGround, hf.f1, hf.f2, hf.f3]",
    "note": "대법원 90누1342의 원심이다.",
    "same_case_doctrine": []
   }

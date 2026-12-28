@@ -132,37 +132,14 @@
     "src": "s18",
     "quote": "원심의 이러한 판단에 구 병역법 제41조 제1항 제1호에서 정한 ‘부정한 방법’의 해석ㆍ적용에 관한 법리를 오해한 잘못이 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s17",
-     "quote": "자신의 아버지 소외 1이 주식회사 아이네캅의 실질적 경영자라는 사실",
-     "prop": "w.kinOfActualManager = some true"
-    },
-    {
-     "name": "f2",
-     "src": "s17",
-     "quote": "알면서도 전직 과정에서 피고에게 제출한 확인서에 주식회사 아이네캅의 대표이사를 소외 2로 기재한 것",
-     "prop": "w.falsePaper = some true"
-    },
-    {
-     "name": "f3",
-     "src": "s17",
-     "quote": "구 병역법 제41조 제1항 제1호의 ‘거짓 진술’로서 ‘부정한 방법’",
-     "prop": "w.basis = some .fraud"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "doctrines_used": [
-    "actual_manager"
-   ],
-   "model": "kinOfActualManager := some true\nfalsePaper := some true\nbasis := some .fraud",
-   "status": "proved",
-   "goal": "BasisMet w",
-   "proof": "simp [BasisMet, hf.f1, hf.f2, hf.f3]",
-   "same_case_doctrine": [
-    "actual_manager"
-   ]
+   "doctrines_used": [],
+   "model": "",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "확인서의 기재가 거짓 진술로서 부정한 방법인지가 다툰 평가 그 자체다. 이 판결의 결론을 규칙으로 넣으면 순환이므로 두지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }

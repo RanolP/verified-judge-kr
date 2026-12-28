@@ -131,6 +131,7 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "처분 뒤의 소 제기와 복직만으로는 하자가 중대·명백하지 않다는 무효 판단이다. 중대·명백한지는 다툰 평가이고 무효와 취소를 가르는 규칙을 두지 않았다.",
+   "note": "판결은 처분이 무효가 아니라고 했을 뿐 적법하다고 하지는 않았다. 목표 이름의 \"맞다\"는 청구기각이라는 뜻으로만 읽는다.",
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
    "same_case_doctrine": []
   }

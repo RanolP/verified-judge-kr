@@ -123,17 +123,33 @@
     {
      "name": "f3",
      "src": "s12",
+     "quote": "1970.6.20 가석방으로 출소된 바 있어",
+     "prop": "w.paroledOn = some 19700620"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "형기만료 3개월을 앞두고",
+     "prop": "w.monthsLeft = some 3"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
      "quote": "피고인은 1974.5.30.14:00경 현역병입영명령서를 받았으나",
      "prop": "w.noticeOn = some 19740530"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "sentenceMonths := some 36\nparoleCompleted := some true\nnoticeOn := some 19740530",
+   "doctrines_used": [
+    "served_sentence"
+   ],
+   "model": "sentenceMonths := some 36\nparoleCompleted := some true\nparoledOn := some 19700620\nmonthsLeft := some 3\nnoticeOn := some 19740530",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_void w (Or.inr (Or.inr (Or.inr ⟨36, 19740530, hf.f1, by decide, hf.f2, hf.f3, by decide, by decide⟩)))",
-   "same_case_doctrine": []
+   "proof": "refine not_evasion_of_void w (Or.inr (Or.inr ⟨36, 19700620, 3, 19740530, hf.f1, by decide, hf.f2, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩))",
+   "same_case_doctrine": [
+    "served_sentence"
+   ]
   }
  ]
 }

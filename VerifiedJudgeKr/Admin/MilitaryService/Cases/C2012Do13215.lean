@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: blocked, civil_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "피고인은 소집기일인 2011. 8. 4.(목요일)" -/
   f1 : w.enlistOn = some 20110804
@@ -35,10 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.blocked = some true
   /-- [m1] 원문: "병역법 제88조 제1항 제2호" -/
   f4 : w.service = some .social
+  /-- [s12] 원문: "2011. 8. 8.(월요일) 오전에 퇴원한 후 같은 날 10:49경 병무청으로 전화를 걸어 담당직원에게 지금이라도 입영하게 해 달라고 말하며 입영할 의사를 밝혔으나" -/
+  f5 : w.willing = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
   refine not_evasion_of_cause w ?_
-  refine Or.inr (Or.inl ⟨hf.f3, Or.inr ⟨20110808, 20110804, dayNum 20110808, hf.f2, hf.f1, ?_, by decide, by decide⟩⟩)
+  refine Or.inr (Or.inl ⟨hf.f3, Or.inr ⟨hf.f5, 20110808, 20110804, dayNum 20110808, hf.f2, hf.f1, ?_, by decide, by decide⟩⟩)
   simp [lastDay, graceDays, hf.f1, hf.f4, dayNum, weekday]
 
 #assert_no_extra_axioms holding
@@ -49,10 +51,11 @@ def model : World :=
     enlistOn := some 20110804
     offeredOn := some 20110808
     blocked := some true
-    service := some .social }
+    service := some .social
+    willing := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

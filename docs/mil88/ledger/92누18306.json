@@ -113,7 +113,7 @@
    "model": "basis := some .outOfField\nunionOfficer := some true",
    "status": "proved",
    "goal": "¬ CancelLawful w",
-   "proof": "refine not_lawful_of_basis w ?_\nsimp [BasisMet, hf.f1, hf.f2]",
+   "proof": "refine not_lawful_of_basis w ?_\nsimp [BasisMet, OutOfFieldGround, hf.f1, hf.f2]",
    "same_case_doctrine": [
     "union"
    ]

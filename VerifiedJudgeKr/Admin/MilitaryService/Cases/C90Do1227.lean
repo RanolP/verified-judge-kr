@@ -25,21 +25,6 @@ namespace I1
 **미증명** (no_facts): 해고의 효력이 아직 생기지 않았다는 것은 다툰 점에 대한 법원의 평가("그 효력이 발생하지 않은 피고인에 대한 해고")뿐이고, 해고통지가 언제 닿았는지 같은 사실이 판결문에 없다. 평가를 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "특례보충역 편입취소처분" -/
-  f1 : w.specialReserve = some true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    specialReserve := some true }
-
-theorem consistent : Findings model := by
-  exact ⟨by simp [model, World.base]⟩
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 end VJK.Admin.MilitaryService.Cases.C90Do1227

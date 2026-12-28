@@ -129,16 +129,22 @@
      "src": "s10",
      "quote": "1966.1.5 진단서를 첨부하여 입영불능신고서를 포천군 이동면에 제출하였던 사실이 인정된다",
      "prop": "w.illnessReported = some true"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.postponeDenied = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "illness"
    ],
-   "model": "illness := some .needsRest\nillnessReported := some true",
+   "model": "illness := some .needsRest\nillnessReported := some true\npostponeDenied := none",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2⟩)",
+   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2, hf.f3⟩)",
    "same_case_doctrine": [
     "illness"
    ]

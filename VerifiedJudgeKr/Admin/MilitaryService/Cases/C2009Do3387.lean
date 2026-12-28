@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "현역입영통지서 수령을 거절하였을 뿐" -/
+  /-- [s9] 원문: "현역입영통지서의 수령을 거부하였다고 인정" -/
   f1 : w.receiver = some .refused
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by

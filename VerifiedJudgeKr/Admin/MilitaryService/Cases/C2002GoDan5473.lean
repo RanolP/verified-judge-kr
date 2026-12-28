@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: (그 부분) 죄가 성립하지 않거나 처벌할 수 없다
 [s46] 원문: "피고인의 입영기피에 대하여는 병역법 제88조 제1항 정당한 사유가 있다고 할 것이다"
+
+**미증명** (rule_gap): 유예 기간 5일 안에 의사를 밝힌 것까지는 증명된다. 이 판결은 진정한 입영 의사가 있었는지는 상관없다고 했으나, 규칙은 의사를 가려야 한다는 대법원 2012도13318을 따르고, 이 판결은 의사를 인정하지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "35사단에 입영하라는 현역병 입영통지서" -/
   f1 : w.service = some .active
@@ -33,15 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.enlistOn = some 20020923
   /-- [s43] 원문: "2002. 9. 26. 병무청을 방문하여 입영의사를 밝혔는데" -/
   f4 : w.offeredOn = some 20020926
-  /-- [s43] 원문: "지연입영이 불가능하다는 말을 듣고 입영을 포기하였다고 보인다" -/
-  f5 : w.blocked = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  refine not_evasion_of_cause w ?_
-  refine Or.inr (Or.inl ⟨hf.f5, Or.inr ⟨20020926, 20020923, dayNum 20020928, hf.f4, hf.f3, ?_, by decide, by decide⟩⟩)
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∃ o l, w.offeredOn = some o ∧ lastDay w = some l ∧ dayNum o ≤ l := by
+  refine ⟨20020926, dayNum 20020928, hf.f4, ?_, by decide⟩
   simp [lastDay, graceDays, hf.f1, hf.f2, hf.f3, dayNum, weekday]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -49,11 +49,10 @@ def model : World :=
     service := some .active
     noticeOn := some 20020906
     enlistOn := some 20020923
-    offeredOn := some 20020926
-    blocked := some true }
+    offeredOn := some 20020926 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

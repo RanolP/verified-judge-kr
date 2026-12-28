@@ -73,17 +73,22 @@
      "src": "s7",
      "quote": "공군병적에 편입되지 못한 사실",
      "prop": "w.volunteerNotEnrolled = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "제2차 시험에 응시하기 위한 1969.9.1 08:00까지 기술교육단에 입교하라는 공군현역 복무채용 통지서를 받았으나",
+     "prop": "w.examCallOnly = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "volunteer"
    ],
-   "model": "volunteerNotEnrolled := some true",
+   "model": "volunteerNotEnrolled := some true\nexamCallOnly := some true",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_void w (Or.inr (Or.inr (Or.inl hf.f1)))",
-   "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
+   "proof": "exact not_evasion_of_void w (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
    "same_case_doctrine": [
     "volunteer"
    ]

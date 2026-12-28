@@ -81,13 +81,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "responded"
+   ],
    "model": "responded := some true",
    "status": "proved",
    "goal": "¬ Evasion w",
    "proof": "exact not_evasion_of_responded w hf.f1",
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "responded"
+   ]
   },
   {
    "id": "72도1965-2",
@@ -108,13 +112,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "guard_no_penalty"
+   ],
    "model": "guardAbsentEnded := some 19700419",
    "status": "proved",
    "goal": "¬ GuardAbsence w",
    "proof": "exact fun g => g.1 (Or.inl ⟨19700419, hf.f1, by decide⟩)",
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "guard_no_penalty"
+   ]
   }
  ]
 }

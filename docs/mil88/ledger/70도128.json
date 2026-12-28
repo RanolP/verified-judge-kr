@@ -124,18 +124,30 @@
      "src": "s11",
      "quote": "응소할 수 없다는 취지의 신고서를 제출한 사실이 있었음",
      "prop": "w.illnessReported = some true"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.postponeDenied = none"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "1968.3.16 경 그해 5.19에 제33사단에서 실시하는 근무소집의 영장을 수령하였다는 사실",
+     "prop": "w.noticeOn = some 19680316"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "illness"
+    "illness_report"
    ],
-   "model": "illness := some .certified\nillnessReported := some true",
+   "model": "illness := some .certified\nillnessReported := some true\npostponeDenied := none\nnoticeOn := some 19680316",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inr hf.f1, hf.f2⟩)",
+   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inr ⟨hf.f1, 19680316, hf.f4, by decide⟩, hf.f2, hf.f3⟩)",
    "same_case_doctrine": [
-    "illness"
+    "illness_report"
    ]
   }
  ]

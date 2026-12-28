@@ -22,31 +22,8 @@ namespace I1
 법원의 결론: (그 부분) 죄가 성립하지 않거나 처벌할 수 없다
 [s9] 원문: "피고인에게 무죄의 선고를 한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: dismissal_arrival
+**미증명** (no_facts): 해고통지가 닿기 전에 입영통지서가 송달된 사실은 있으나, 피고인이 특례보충역에 편입되었다는 인정 문장이 없고 조문 설명에만 나온다. 하자가 중대·명백하다는 것은 다툰 평가다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "특례보충역에 편입된 자에 대하여는" -/
-  f1 : w.specialReserve = some true
-  /-- [s8] 원문: "해고통지가 송달되기 전에 대구지방병무청장이 발행한 입영통지서가 송달되었다면" -/
-  f2 : w.noticeBeforeDismissal = some true
-
-theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  exact not_evasion_of_void w (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    specialReserve := some true
-    noticeBeforeDismissal := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

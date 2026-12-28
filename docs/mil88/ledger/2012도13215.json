@@ -126,6 +126,12 @@
      "src": "m1",
      "quote": "병역법 제88조 제1항 제2호",
      "prop": "w.service = some .social"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "2011. 8. 8.(월요일) 오전에 퇴원한 후 같은 날 10:49경 병무청으로 전화를 걸어 담당직원에게 지금이라도 입영하게 해 달라고 말하며 입영할 의사를 밝혔으나",
+     "prop": "w.willing = some true"
     }
    ],
    "assessments": [],
@@ -133,10 +139,11 @@
     "blocked",
     "civil_period"
    ],
-   "model": "enlistOn := some 20110804\nofferedOn := some 20110808\nblocked := some true\nservice := some .social",
+   "model": "enlistOn := some 20110804\nofferedOn := some 20110808\nblocked := some true\nservice := some .social\nwilling := some true",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "refine not_evasion_of_cause w ?_\nrefine Or.inr (Or.inl ⟨hf.f3, Or.inr ⟨20110808, 20110804, dayNum 20110808, hf.f2, hf.f1, ?_, by decide, by decide⟩⟩)\nsimp [lastDay, graceDays, hf.f1, hf.f4, dayNum, weekday]",
+   "proof": "refine not_evasion_of_cause w ?_\nrefine Or.inr (Or.inl ⟨hf.f3, Or.inr ⟨hf.f5, 20110808, 20110804, dayNum 20110808, hf.f2, hf.f1, ?_, by decide, by decide⟩⟩)\nsimp [lastDay, graceDays, hf.f1, hf.f4, dayNum, weekday]",
+   "note": "소집의 종류는 이 법원의 인정 문장에 없어 참조조문(제88조 제1항 제2호)에서 가져왔다.",
    "same_case_doctrine": [
     "blocked",
     "civil_period"

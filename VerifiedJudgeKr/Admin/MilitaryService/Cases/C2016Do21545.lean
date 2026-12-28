@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: misled
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "사회복무요원 소집 통지서" -/
   f1 : w.service = some .social
@@ -33,14 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.noticeOn = some 20140111
   /-- [s10] 원문: "소집일시는 2일 뒤인 2014. 1. 13. 14:00 월요일" -/
   f3 : w.enlistOn = some 20140113
-  /-- [s10] 원문: "소집기일 연기신청에 필요한 병사용 진단서를 발급받지 못한 사실" -/
-  f4 : w.postponeImpossible = some true
   /-- [s10] 원문: "지연입영이 가능한 마지막 날을 2014. 1. 15. 13:00경으로 안내하면서" -/
-  f5 : w.toldLastDay = some 20140115
+  f4 : w.toldLastDay = some 20140115
+  /-- [s11] 원문: "소집기일 이전에 소집기일 연기신청에 필요한 병사용 진단서를 발급받을 수 없었고" -/
+  f5 : w.postponeImpossible = some true
+  /-- [s11] 원문: "입영을 포기하거나 소집기일 연기신청을 하지 못하게 되었다고 보이므로" -/
+  f6 : w.gaveUpByTold = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
   refine not_evasion_of_cause w ?_
-  refine Or.inr (Or.inr (Or.inl ⟨hf.f4, 20140115, dayNum 20140116, hf.f5, ?_, by decide⟩))
+  refine Or.inr (Or.inr (Or.inl ⟨hf.f5, hf.f6, 20140115, dayNum 20140116, hf.f4, ?_, by decide⟩))
   simp [lastDay, graceDays, hf.f1, hf.f3, dayNum, weekday]
 
 #assert_no_extra_axioms holding
@@ -51,11 +53,12 @@ def model : World :=
     service := some .social
     noticeOn := some 20140111
     enlistOn := some 20140113
+    toldLastDay := some 20140115
     postponeImpossible := some true
-    toldLastDay := some 20140115 }
+    gaveUpByTold := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

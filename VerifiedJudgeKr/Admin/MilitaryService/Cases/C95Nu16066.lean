@@ -27,33 +27,30 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "귀국지연이라는 사유가 발생하지 아니한 이상 원고에 대한 특례보충역편입처분을 취소할 수 있는" -/
-  f1 : w.basis = some .lateReturn
   /-- [s11] 원문: "1991. 10. 16. 미국 영주권을 취득하고 1년 이상 미국에서 거주하다가" -/
-  f2 : w.residencyOn = some 19911016
+  f1 : w.residencyOn = some 19911016
   /-- [s11] 원문: "과태료납부통지서가 발부(1992. 12. 29.)" -/
-  f3 : w.bondFineOn = some 19921229
+  f2 : w.bondFineOn = some 19921229
   /-- [s11] 원문: "1993. 3. 5. 귀국하여" -/
-  f4 : w.returnedOn = some 19930305
+  f3 : w.returnedOn = some 19930305
   /-- [s11] 원문: "국내에서 영주할 목적으로 1993. 3. 5. 귀국하여" -/
-  f5 : w.returnedForGood = some true
+  f4 : w.returnedForGood = some true
+  /-- [s11] 원문: "1년 이상 미국에서 거주하다가" -/
+  f5 : w.livedYear = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ CancelLawful w := by
-  refine not_lawful_of_basis w ?_
-  have hd : DeemedPermit w :=
-    ⟨19911016, 19921229, 19930305, hf.f2, hf.f3, hf.f4, by decide, by decide, by decide, hf.f5⟩
-  simp [BasisMet, hf.f1, hd]
+theorem holding (w : World) (hf : Findings w) : ¬ LateReturnGround w := by
+  exact fun g => g.1 ⟨19911016, 19921229, 19930305, hf.f1, hf.f2, hf.f3, by decide, by decide, hf.f5, by decide, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := some .lateReturn
     residencyOn := some 19911016
     bondFineOn := some 19921229
     returnedOn := some 19930305
-    returnedForGood := some true }
+    returnedForGood := some true
+    livedYear := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

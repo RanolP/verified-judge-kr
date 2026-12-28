@@ -23,7 +23,7 @@ namespace I1
 [s68] 원문: "피고인이 입영하지 못하게 된 것으로 봄이 상당한바, 피고인이 입영하지 아니한 데에는"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s33] 원문: "공익근무요원소집 통지서를 수령하였다" -/
   f1 : w.service = some .social
@@ -33,10 +33,12 @@ structure Findings (w : World) : Prop where
   f3 : w.offeredOn = some 20110808
   /-- [s39] 원문: "고발할 것임을 안내하였을 뿐 다른 조치를 취하지 아니하였고, 이에 피고인은 입영을 하지 못하였다" -/
   f4 : w.blocked = some true
+  /-- [s68] 원문: "지금이라도 당장 입영을 할 의사를 밝힌 점" -/
+  f5 : w.willing = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
   refine not_evasion_of_cause w ?_
-  refine Or.inr (Or.inl ⟨hf.f4, Or.inr ⟨20110808, 20110804, dayNum 20110808, hf.f3, hf.f2, ?_, by decide, by decide⟩⟩)
+  refine Or.inr (Or.inl ⟨hf.f4, Or.inr ⟨hf.f5, 20110808, 20110804, dayNum 20110808, hf.f3, hf.f2, ?_, by decide, by decide⟩⟩)
   simp [lastDay, graceDays, hf.f1, hf.f2, dayNum, weekday]
 
 #assert_no_extra_axioms holding
@@ -47,10 +49,11 @@ def model : World :=
     service := some .social
     enlistOn := some 20110804
     offeredOn := some 20110808
-    blocked := some true }
+    blocked := some true
+    willing := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

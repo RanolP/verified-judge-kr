@@ -101,42 +101,43 @@
     {
      "name": "f1",
      "src": "s11",
-     "quote": "귀국지연이라는 사유가 발생하지 아니한 이상 원고에 대한 특례보충역편입처분을 취소할 수 있는",
-     "prop": "w.basis = some .lateReturn"
-    },
-    {
-     "name": "f2",
-     "src": "s11",
      "quote": "1991. 10. 16. 미국 영주권을 취득하고 1년 이상 미국에서 거주하다가",
      "prop": "w.residencyOn = some 19911016"
     },
     {
-     "name": "f3",
+     "name": "f2",
      "src": "s11",
      "quote": "과태료납부통지서가 발부(1992. 12. 29.)",
      "prop": "w.bondFineOn = some 19921229"
     },
     {
-     "name": "f4",
+     "name": "f3",
      "src": "s11",
      "quote": "1993. 3. 5. 귀국하여",
      "prop": "w.returnedOn = some 19930305"
     },
     {
-     "name": "f5",
+     "name": "f4",
      "src": "s11",
      "quote": "국내에서 영주할 목적으로 1993. 3. 5. 귀국하여",
      "prop": "w.returnedForGood = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "1년 이상 미국에서 거주하다가",
+     "prop": "w.livedYear = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "deemed_permit"
    ],
-   "model": "basis := some .lateReturn\nresidencyOn := some 19911016\nbondFineOn := some 19921229\nreturnedOn := some 19930305\nreturnedForGood := some true",
+   "model": "residencyOn := some 19911016\nbondFineOn := some 19921229\nreturnedOn := some 19930305\nreturnedForGood := some true\nlivedYear := some true",
    "status": "proved",
-   "goal": "¬ CancelLawful w",
-   "proof": "refine not_lawful_of_basis w ?_\nhave hd : DeemedPermit w :=\n  ⟨19911016, 19921229, 19930305, hf.f2, hf.f3, hf.f4, by decide, by decide, by decide, hf.f5⟩\nsimp [BasisMet, hf.f1, hd]",
+   "goal": "¬ LateReturnGround w",
+   "proof": "exact fun g => g.1 ⟨19911016, 19921229, 19930305, hf.f1, hf.f2, hf.f3, by decide, by decide, hf.f5, by decide, hf.f4⟩",
+   "note": "처분청이 든 사유를 인정한 문장이 없어, 그 사유(귀국 지연)가 없다는 약한 목표로 두었다.",
    "same_case_doctrine": [
     "deemed_permit"
    ]

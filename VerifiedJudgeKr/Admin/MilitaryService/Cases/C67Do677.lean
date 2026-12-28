@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: illness
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고인은 치핵, 내라는 병으로 1966.1.4부터 약1주일의 안정가료를 요한다고 되어 있다" -/
   f1 : w.illness = some .needsRest
   /-- [s10] 원문: "1966.1.5 진단서를 첨부하여 입영불능신고서를 포천군 이동면에 제출하였던 사실이 인정된다" -/
   f2 : w.illnessReported = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.postponeDenied = none
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2⟩)
+  exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2, hf.f3⟩)
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
 def model : World :=
   { World.base with
     illness := some .needsRest
-    illnessReported := some true }
+    illnessReported := some true
+    postponeDenied := none }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -19,12 +19,13 @@
    "¬ DayAbsent w"
   ],
   "lawful": [
-   "BasisMet w",
    "exemptAge w = some 36",
    "exemptAge w = some 36 ∧ ¬ AgeExempt w"
   ],
   "unlawful": [
-   "¬ CancelLawful w"
+   "¬ CancelLawful w",
+   "¬ RetiredGround w",
+   "¬ LateReturnGround w"
   ],
   "undetermined": []
  },
@@ -32,7 +33,9 @@
   "NotCause w",
   "EightDays w ∧ ¬ TimeBarred w",
   "¬ DayAbsent w",
-  "BasisMet w"
+  "¬ RetiredGround w",
+  "¬ LateReturnGround w",
+  "exemptAge w = some 36"
  ],
  "conclusion_ko": {
   "guilty": "죄가 성립한다고 보았거나 내세운 사정을 정당한 사유로 받아들이지 않았다",
@@ -42,7 +45,8 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [
-  "priorFinalOn"
+  "priorFinalOn",
+  "postponeDenied"
  ],
  "evaluative": [
   "undeterminedReceipt",
@@ -80,7 +84,11 @@
   "GuardDone",
   "GuardAbsence",
   "DeemedPermit",
+  "RetiredGround",
+  "LateReturnGround",
+  "OutOfFieldGround",
   "BasisMet",
+  "HearingMissing",
   "CancelLawful",
   "exemptAges",
   "extended",
@@ -125,21 +133,8 @@
     "89도2399"
    ]
   },
-  "dismissal_arrival": {
-   "text": "해고통지가 닿기 전에 송달된 특례보충역 입영통지는 당연무효다",
-   "sources": [
-    "90도966"
-   ]
-  },
   "illness": {
-   "text": "질병을 진단서와 함께 신고했으면 연기 결정을 받지 않았어도 정당한 사유가 된다(신고서만 인정된 경우 포함)",
-   "sources": [
-    "67도677",
-    "70도128"
-   ]
-  },
-  "illness67": {
-   "text": "안정을 요하는 질병을 입영일까지 신고했으면 연기 결정을 받지 않았어도 정당한 사유가 된다",
+   "text": "안정을 요하는 질병을 기일까지 신고했으면 연기 결정을 받지 않았어도 정당한 사유가 된다",
    "sources": [
     "67도677"
    ]
@@ -175,19 +170,13 @@
    ]
   },
   "volunteer": {
-   "text": "지원자는 병적에 편입된 뒤의 입영명령에 응하지 않아야 처벌된다",
+   "text": "병적에 편입되기 전의 선발시험 응시 통지에 응하지 않은 것은 입영 기피가 아니다",
    "sources": [
     "71도2379"
    ]
   },
   "guard_complete": {
    "text": "방위 복무이탈은 3일이 되는 때 완성되고 그 뒤의 계속은 새 이탈이 아니다",
-   "sources": [
-    "72도42"
-   ]
-  },
-  "guard_complete72": {
-   "text": "위와 같다(72도42의 법리를 73도331에 적용)",
    "sources": [
     "72도42"
    ]
@@ -234,18 +223,6 @@
     "2010도9317"
    ]
   },
-  "hearing": {
-   "text": "산업기능요원 편입취소는 행정절차법의 사전통지·의견제출 절차를 거쳐야 한다",
-   "sources": [
-    "2002두554"
-   ]
-  },
-  "actual_manager": {
-   "text": "제38조의2의 대표이사에는 실질적 경영자도 든다",
-   "sources": [
-    "2020두40846"
-   ]
-  },
   "deemed_permit": {
    "text": "영주권을 얻은 사람의 국외여행허가 간주 규정은 의무종사를 시작하기 전의 특례보충역에도 적용된다",
    "sources": [
@@ -274,6 +251,42 @@
    "text": "병적에서 제적된 사람의 면제 연령은 제적된 때의 법에 따른다",
    "sources": [
     "2001두5125"
+   ]
+  },
+  "hearing": {
+   "text": "산업기능요원 편입취소는 행정절차법이 빼 둔 소집에 관한 사항이 아니어서 사전통지·의견제출 절차가 필요하다",
+   "sources": [
+    "2002두554"
+   ]
+  },
+  "illness_report": {
+   "text": "1971년 전의 법에서 진단서를 붙여 응할 수 없다고 신고했으면 정당한 사유가 된다",
+   "sources": [
+    "70도128"
+   ]
+  },
+  "served_sentence": {
+   "text": "가석방된 뒤 남은 형기가 지난 사람은 형의 집행을 마친 것으로 보아 징역 3년 이상의 징집 제외에 든다",
+   "sources": [
+    "75도3434"
+   ]
+  },
+  "responded": {
+   "text": "소집 자체에 응한 뒤 복무를 이탈한 것은 소집에 응하지 않은 죄가 아니다",
+   "sources": [
+    "72도1965"
+   ]
+  },
+  "guard_no_penalty": {
+   "text": "1971. 1. 1. 전에는 방위소집된 사람의 복무이탈을 처벌하는 조문이 없었다",
+   "sources": [
+    "72도1965"
+   ]
+  },
+  "willing": {
+   "text": "담당자가 구제조치를 하지 않았다는 것만으로는 안 되고 입영할 의사가 있었는지를 가려야 한다",
+   "sources": [
+    "2012도13318"
    ]
   }
  },

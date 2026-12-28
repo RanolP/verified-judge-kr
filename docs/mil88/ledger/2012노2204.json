@@ -431,6 +431,12 @@
      "src": "s39",
      "quote": "고발할 것임을 안내하였을 뿐 다른 조치를 취하지 아니하였고, 이에 피고인은 입영을 하지 못하였다",
      "prop": "w.blocked = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s68",
+     "quote": "지금이라도 당장 입영을 할 의사를 밝힌 점",
+     "prop": "w.willing = some true"
     }
    ],
    "assessments": [],
@@ -438,10 +444,10 @@
     "blocked",
     "civil_period"
    ],
-   "model": "service := some .social\nenlistOn := some 20110804\nofferedOn := some 20110808\nblocked := some true",
+   "model": "service := some .social\nenlistOn := some 20110804\nofferedOn := some 20110808\nblocked := some true\nwilling := some true",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "refine not_evasion_of_cause w ?_\nrefine Or.inr (Or.inl ⟨hf.f4, Or.inr ⟨20110808, 20110804, dayNum 20110808, hf.f3, hf.f2, ?_, by decide, by decide⟩⟩)\nsimp [lastDay, graceDays, hf.f1, hf.f2, dayNum, weekday]",
+   "proof": "refine not_evasion_of_cause w ?_\nrefine Or.inr (Or.inl ⟨hf.f4, Or.inr ⟨hf.f5, 20110808, 20110804, dayNum 20110808, hf.f3, hf.f2, ?_, by decide, by decide⟩⟩)\nsimp [lastDay, graceDays, hf.f1, hf.f2, dayNum, weekday]",
    "note": "대법원 2012도13215의 원심이다. 쓴 법리는 그 상고심이 확인한 것이다.",
    "same_case_doctrine": []
   }

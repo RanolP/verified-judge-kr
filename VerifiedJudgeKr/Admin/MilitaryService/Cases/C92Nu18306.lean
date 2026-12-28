@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ CancelLawful w := by
   refine not_lawful_of_basis w ?_
-  simp [BasisMet, hf.f1, hf.f2]
+  simp [BasisMet, OutOfFieldGround, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

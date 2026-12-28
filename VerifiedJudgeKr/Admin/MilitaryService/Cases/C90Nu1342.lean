@@ -27,22 +27,21 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "의무종사기간 중에 '퇴직하거나 해당 전문분야에 종사하지 아니한 자'에 해당하는 것은 아님" -/
-  f1 : w.basis = some .retired
   /-- [s16] 원문: "해고무효의 확인을 구하는 소를 제기하여 승소판결이 확정되었다" -/
-  f2 : w.dismissalVoided = some true
+  f1 : w.dismissalVoided = some true
+  /-- [s16] 원문: "위 해고처분과는 관계없이 여전히 근로관계가 유지되고 있어서" -/
+  f2 : w.stillEmployed = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ CancelLawful w := by
-  refine not_lawful_of_basis w ?_
-  simp [BasisMet, hf.f1, hf.f2]
+theorem holding (w : World) (hf : Findings w) : ¬ RetiredGround w := by
+  simp [RetiredGround, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := some .retired
-    dismissalVoided := some true }
+    dismissalVoided := some true
+    stillEmployed := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

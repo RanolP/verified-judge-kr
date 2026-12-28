@@ -102,18 +102,23 @@
      "name": "f1",
      "src": "s9",
      "quote": "당국의 1976년도 근무연습소집 방침상 전투중대 편성자는 근무연습대상에서 제외되었음을 알 수 있으므로",
-     "prop": "w.policyExcluded = some true"
+     "prop": "w.policyExcludes = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "전투중대 6소대 3분대에 편성되어 있던 자로서",
+     "prop": "w.inExcludedGroup = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "policy"
    ],
-   "model": "policyExcluded := some true",
+   "model": "policyExcludes := some true\ninExcludedGroup := some true",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_cause w (Or.inr (Or.inr (Or.inr (Or.inr hf.f1))))",
-   "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
+   "proof": "exact not_evasion_of_cause w (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))))",
    "same_case_doctrine": [
     "policy"
    ]

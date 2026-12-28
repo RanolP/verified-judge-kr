@@ -182,21 +182,13 @@
     "src": "s29",
     "quote": "자유심증주의의 한계를 벗어나거나 병역법 제88조 제1항에서 정한 ‘정당한 사유’에 관한 법리를 오해한 잘못이 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s26",
-     "quote": "종교적 신념에 따라 입영을 거부하기로 마음을 먹고 입영을 거부한",
-     "prop": "w.reason = some .conscience"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [],
-   "model": "reason := some .conscience",
+   "model": "",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "이 쟁점에서 다툰 것이 바로 정당한 사유의 유무다. 그에 대한 법원의 평가를 전제로 받으면 순환이므로 받지 않았다. 진정한 양심이 아니라는 결론은 여러 간접사실을 종합한 평가이고, 간접사실에서 이를 끌어내는 규칙은 없다.",
-   "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
    "same_case_doctrine": []
   }
  ]
