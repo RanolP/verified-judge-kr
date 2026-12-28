@@ -1,0 +1,146 @@
+{
+ "case": "91도485",
+ "area": "broker33",
+ "module": "C91Do485",
+ "source": "형사/대법원/대법원_1991-06-25_91도485.md",
+ "source_sha256": "9e05e4f2b9d7461ef960507aa75ef528ff61112566fa8dcc09932c58ebc1cfd3",
+ "court": "대법원",
+ "date": "1991-06-25",
+ "title": "부동산중개업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부동산중개업법 제2조 제1호,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제3조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "부동산중개업법시행령 제2조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인들",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 윤전",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "서울형사지방법원 1991.1.22. 선고, 90노6964 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  피고인들의 변호인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "부동산중개업법 제2조 제1호는 \"중개업\"이라 함은 일정한 수수료를 받고",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "제3조의 규정에 의한 중개대상물에 대하여 거래당사자 간의 매매·교환·임대차 기타 권리의 득실변경에 관한 행위의 알선, 중개를 업으로 하는 것을 말한다고 규정하고 있고,",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "같은 법 제3조는 같은 법에 의한 중개대상물로 1. 토지 2. 건물 기타 토지의 정착물",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "3. 기타 대통령령이 정하는 재산권 및 물건을 열거하고 있으며,",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "같은법시행령 제2조는",
+   "class": "law"
+  },
+  {
+   "id": "s14",
+   "text": "위 제3조 제3호에 의한 중개대상물로1. 입목에관한법률에 의한 입목 2. 광업재단저당법에 의한 광업재단 3. 공장저당법에 의한 공장재단을 열거하고 있는 바, 위 각 규정들을 종합하면",
+   "class": "law"
+  },
+  {
+   "id": "s15",
+   "text": "위 법 제2조 제1호에서 말하는 기타 권리 가운데에는 저당권 등 담보물권이 포함된다 할 것이므로",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "같은 취지의 원심판단은 정당하고 위에서 본 기타의 권리가 소유권 기타 용익물권에 한하여야 한다는 것은 독자적 견해에 불과하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "그러므로 상고를 모두 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s19",
+   "text": "대법관 김용준(재판장) 최재호 김주한",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "91도485-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s15",
+    "quote": "위 법 제2조 제1호에서 말하는 기타 권리 가운데에는 저당권 등 담보물권이 포함된다"
+   },
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "",
+   "note": "상고기각으로 유죄가 유지됨. 죄명은 부동산중개업법위반이나 어느 조항인지는 판결문에 없음",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "중개의 대상인 \"기타 권리의 득실변경\"에 저당권 등 담보물권의 설정이 든다는 법리가 규칙에 없다(규칙은 목적물의 종류만 보고 권리의 종류를 보지 않는다). 피고인들이 한 행위의 인정사실도 판결문에 없다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

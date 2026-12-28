@@ -1,0 +1,118 @@
+{
+ "case": "90도1054",
+ "area": "broker33",
+ "module": "C90Do1054",
+ "source": "형사/대법원/대법원_1990-11-13_90도1054.md",
+ "source_sha256": "113fd650d61a8a1af73bbb4a5d8f3ef522705cac793418252703e1ecbe6fe78f",
+ "court": "대법원",
+ "date": "1990-11-13",
+ "title": "부동산중개업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부동산중개업법 제15조 제2호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울형사지방법원 1990.4.26. 선고 90노647 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  상고이유에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "원심이 피고인이 소정의 수수료를 초과하여 사례금명목으로 금원을 교부받은 행위도 부동산 중개업법상 유죄라고 판단한 것은 옳고 여기에 잘못이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s8",
+   "text": "그리고 피고인에게 벌금형이 선고되고 있는 이 사건에 있어서는 그것이 과중부당하다는 사유는 적법한 상고이유가 되지 못한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "논지는 이유없어 이 상고를 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "대법관 김주한(재판장) 이회창 배석 김상원",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "90도1054-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s7",
+    "quote": "사례금명목으로 금원을 교부받은 행위도 부동산 중개업법상 유죄라고 판단한 것은 옳고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s7",
+     "quote": "소정의 수수료를 초과하여 사례금명목으로 금원을 교부받은 행위",
+     "prop": "w.charge = some .overFee"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "금원을 교부받은 행위",
+     "prop": "w.feeActuallyReceived = some true"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s7",
+     "quote": "소정의 수수료를 초과하여 사례금명목으로 금원을 교부받은 행위",
+     "prop": "∃ f, w.feeReceived = some f ∧ OverCap w f",
+     "note": "법원이 답한 점은 사례금 명목이어도 되는지다. 금액이 한도를 넘었다는 점을 다투었다는 기재는 없다"
+    }
+   ],
+   "doctrines_used": [
+    "any_name"
+   ],
+   "model": "charge := some .overFee\nfeeActuallyReceived := some true\nfeeReceived := some 2\ncapStated := some 1",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "피고인이 중개업자 등인지, 목적물이 중개대상물인지를 말하는 구절이 없다. 그 두 요건이 갖추어지면 사례금 명목이어도 금지행위가 된다는 점은 부분 증명한다.",
+   "partial": {
+    "goal": "w.isBrokerEtc = some true → ObjectOk w → Violation w",
+    "proof": "intro hb ho\nsimp only [Violation, hf.f1]\nexact ⟨hb, ho, ha.a1⟩"
+   },
+   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨⟨2, rfl, Or.inl ⟨1, rfl, by decide⟩⟩⟩⟩",
+   "same_case_doctrine": []
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "case": "88도998",
+ "area": "broker33",
+ "module": "C88Do998",
+ "source": "형사/대법원/대법원_1988-08-09_88도998.md",
+ "source_sha256": "513fd8bfe274a094d2450d7e924438772daae11a77fd2f72fab9d09f0da2c01b",
+ "court": "대법원",
+ "date": "1988-08-09",
+ "title": "변호사법위반(예비적으로 사기·사기미수),사문서위조,동행사,부동산중개업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부동산중개업법 제38조 제2항 제1호,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "부동산중개업법 제4조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "부동산중개업법 제2조 제1호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인 및 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 대전지방법원 1988.4.14. 선고 88노82 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  1. 피고인의 상고이유에 대한 판단",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "원심판결이 채택한 증거를 기록과 대조하여 검토하여 보면 변호사법위반, 사문서위조, 동행사 등의 범죄사실을 충분히 인정할 수 있고 증거의 취사과정에 위법이 있다고 볼 수 없으므로 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s8",
+   "text": "2. 검사의 상고이유에 대한 판단",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "부동산중개업법 제4조 제1항 소정의\"중개업\"이라 함은 일정한 수수료를 받고",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "제3조의 규정에 의한 중개대상물에 대하여 거래당사자간의 매매·교환·임대차 기타 권리의 득실·변경에 관한 행위의 알선·중개를 업으로 하는 것을 말하는 바",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "(",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "같은법 제2조 제1호), \"...의 알선·중개를 업으로 한다\" 함은 반복 계속하여 영업으로 알선·중개를 하는 것을 의미한다고 해석하여야 할 것이므로, 알선·중개를 업으로 하였는지의 여부는 알선·중개행위의 반복계속성, 영업성 등의 유무와 그 행위의 목적이나 규모, 회수, 기간, 태양 등 여러사정을 종합적으로 고려하여 사회통념에 따라 판단하여야 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s13",
+   "text": "그런데 원심판결 이유에 의하면 원심은 피고인이 우연한 기회에 단 1회 건물전세계약의 중개를 하고 수수료를 받은 사실은 인정되지만, 반복 계속하여 알선·중개를 하였음을 인정할 만한 증거가 없으므로 피고인의 행위는 알선·중개를 업으로 한 것으로 볼 수 없다고 판단하여부동산중개업법 제4조 위반의 공소사실에 대하여 무죄를 선고한 제1심판결을 그대로 유지하고 있는바, 기록과 대조하여 검토하여 보면 원심의 위와 같은 사실인정과 판단은 정당하고 원심판결에 채증법칙을 위반하였거나 부동산중개업법에 관한 법리를 오해한 위법이 있다고 볼 수 없으므로 논지도 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "3. 그러므로 피고인과 검사의 상고를 모두 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 윤관(재판장) 김상원 김용준",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "88도998-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s13",
+    "quote": "피고인의 행위는 알선·중개를 업으로 한 것으로 볼 수 없다고 판단하여"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "부동산중개업법 제4조 위반의 공소사실",
+     "prop": "w.charge = some .unregistered"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "피고인이 우연한 기회에 단 1회 건물전세계약의 중개를 하고",
+     "prop": "w.pattern = some .casualOnce"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "건물전세계약의 중개를 하고",
+     "prop": "w.object = some .building"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "수수료를 받은 사실은 인정되지만",
+     "prop": "w.feeActuallyReceived = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "casual_once"
+   ],
+   "model": "charge := some .unregistered\npattern := some .casualOnce\nobject := some .building\nfeeActuallyReceived := some true",
+   "status": "proved",
+   "goal": "¬ Violation w",
+   "proof": "simp only [Violation, hf.f1]\nintro h\nhave hb := h.2.2.2.1\nsimp [Business, hf.f2] at hb",
+   "note": "우연한 단 1회 중개는 업이 아니라는 법리를 이 판결 자신도 적용했다(sources에는 2010다86525만 있다)",
+   "same_case_doctrine": []
+  }
+ ]
+}

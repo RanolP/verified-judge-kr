@@ -1,0 +1,181 @@
+{
+ "case": "93도773",
+ "area": "broker33",
+ "module": "C93Do773",
+ "source": "형사/대법원/대법원_1993-05-25_93도773.md",
+ "source_sha256": "1a669cd806302791295f474ef421fa63a485c7879cd3c953d990be707a57ea80",
+ "court": "대법원",
+ "date": "1993-05-25",
+ "title": "부동산중개업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부동산중개업법 제15조 제4호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사  박일흠",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "서울형사지방법원 1993.2.17. 선고 92노1560 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "공소사실 제1에 관하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "원심이 확정한 바와 같이",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "피고인이 공소외 장봉진으로부터 그가 공소외 성업공사와 가계약한 판시 상가 117개 중 1층 128호를 매수함에 있어서 위 장봉진이 위 상가 전부를 매도할 때 사용하려고 미리 매각조건 등을 기재하여 인쇄해 놓은 양식에 매매대금과 그 지급기일 등 해당 사항을 기재한 분양계약서를 교부받았다면 그 분양계약서는 위 상가의 매매계약서 일 뿐",
+   "class": "fact"
+  },
+  {
+   "id": "s12",
+   "text": "부동산중개업법 제15조 제4호 소정의 부동산 임대, 분양 등과 관련이 있는 증서라고 볼 수 없다",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "할 것이므로 같은 취지의 원심판결은 정당하고 거기에 지적하는 바와 같은 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "공소사실 제2에 관하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "원심판결은 판시와 같은 사실에 터잡아 피고인은 부동산중개업자이기는 하지만 판시 상가의 전매는 피고인이 중개인으로서가 아니라 매도인으로서 한 것이고 그 계약의 중개는 소외 이용규가 한 것이므로 이는 탈세의 목적으로 미등기부동산을 전매함으로써 부동산투기를 한 것임은 별론으로 하고 이를 들어 피고인이 부동산투기를 조장한 것이라고 할 수 없고 달리 이 부분 공소사실을 인정할 만한 증명이 없는때에 해당한다고 판단하였는바 기록에 비추어 원심의 판단은 수긍이 되고 거기에 지적하는 바와 같은 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "주장은 모두 이유 없다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "그러므로 상고를 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s18",
+   "text": "대법관 김용준(재판장) 윤관(주심) 김주한 천경송",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "93도773-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s12",
+    "quote": "부동산중개업법 제15조 제4호 소정의 부동산 임대, 분양 등과 관련이 있는 증서라고 볼 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "부동산중개업법 제15조 제4호 소정의",
+     "prop": "w.charge = some .bannedPaper"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "charge := some .bannedPaper",
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 분양계약서가 금지된 증서인지가 쟁점이고 규칙은 그 평가(paperBanned)를 그대로 요구한다. 개별 상가의 매매계약서일 뿐이라는 사실(s11)을 옮길 값 필드가 없다. 피고인이 상가를 매수한 당사자라는 사실로 중개가 아니라고 해 결론에 이를 수도 있으나, 그것은 법원의 이유가 아니어서 쓰지 않았다",
+   "partial": {
+    "goal": "¬ w.paperBanned → ¬ Violation w",
+    "proof": "intro h v\nsimp only [Violation, hf.f1] at v\nexact h v.2.1"
+   },
+   "note": "공소사실 제1. 부분 명제는 다투어진 평가를 조건으로 남긴 조건문이다",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "93도773-2",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s15",
+    "quote": "이를 들어 피고인이 부동산투기를 조장한 것이라고 할 수 없고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "판시 상가의 전매는 피고인이 중개인으로서가 아니라 매도인으로서 한 것이고",
+     "prop": "w.dealRole = some .principal"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "피고인은 부동산중개업자이기는 하지만",
+     "prop": "w.isBrokerEtc = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "principal_not_broker"
+   ],
+   "model": "dealRole := some .principal\nisBrokerEtc := some true",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "부동산투기를 조장하는 행위의 금지는 규칙의 죄·금지행위(Charge) 목록에 없다. 직접 당사자가 된 거래여서 중개행위가 아니라는 점만 끌어낼 수 있다",
+   "partial": {
+    "goal": "¬ BrokerageAct w",
+    "proof": "exact not_brokerageAct_of_principal w hf.f1"
+   },
+   "note": "공소사실 제2. 원심의 판단을 대법원이 수긍했다",
+   "same_case_doctrine": []
+  }
+ ]
+}
