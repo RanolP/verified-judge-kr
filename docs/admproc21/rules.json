@@ -56,8 +56,8 @@
  "conclusion_ko": {
   "notice_unlawful": "사전통지(제21조) 절차를 어겼다",
   "notice_lawful": "사전통지(제21조) 절차를 어기지 않았다",
-  "opinion_unlawful": "의견제출(제22조 제3항) 절차를 어겼다",
-  "opinion_lawful": "의견제출(제22조 제3항) 절차를 어기지 않았다",
+  "opinion_unlawful": "의견청취 의무(제22조)를 어겼다",
+  "opinion_lawful": "의견청취 의무(제22조)를 어기지 않았다",
   "hearing_unlawful": "청문(제22조 제1항, 제21조 제2항) 절차를 어겼다",
   "hearing_lawful": "청문(제22조 제1항, 제21조 제2항) 절차를 어기지 않았다",
   "reason_unlawful": "이유 제시(제23조) 절차를 어겼다",

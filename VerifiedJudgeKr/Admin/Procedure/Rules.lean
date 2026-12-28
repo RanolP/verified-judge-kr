@@ -165,7 +165,7 @@ structure World where
   -- 사전통지·의견제출
   /-- 그 사람에게 제21조의 통지(제1항의 사전통지 또는 이를 갈음하는 제2항의 청문 통지)를 했다. -/
   noticed : Bool
-  /-- 한 통지가 제2항의 청문 통지다. 그 기간은 청문 절차(`HearingNoticeTimely`)에서 본다. -/
+  /-- 한 통지가 제2항의 청문 통지다. 그 기간은 `HearingNoticeTimely`로 본다. -/
   noticeForHearing : Bool
   /-- 사전통지를 한 날(`noticed = true`일 때만 뜻이 있다). -/
   noticeDate : Date
@@ -232,7 +232,8 @@ structure World where
   wasPending : Prop
   /-- [평가] 다른 법률의 규정이 그 절차를 갈음하는 특별한 규정이다. -/
   isSpecialLaw : Prop
-  /-- [평가] 긴급히 처분할 필요가 있다. -/
+  /-- [평가] 긴급히 처분할 필요가 있다. 제21조 제4항 제1호와 제24조 제2항에서는 공공의 안전 또는 복리를 위한 것이어야
+  하므로(제23조 제1항 제3호에는 그 말이 없다), 그 쟁점에서는 판결문이 그렇게 말할 때만 받는다. -/
   isUrgent : Prop
   /-- [평가] 해당 처분의 성질상 의견청취가 현저히 곤란하거나 명백히 불필요하다. -/
   natureUseless : Prop
@@ -359,9 +360,22 @@ def HearingExcused (w : World) : Prop :=
 def OpinionPeriodOk (w : World) : Prop :=
   w.noticeForHearing = false → 20200611 ≤ w.noticeDate → dayNum w.noticeDate + 10 ≤ dayNum w.opinionDue
 
-/-- 사전통지를 제대로 했다. -/
+/-- 청문 통지기간의 일수: 행정절차법이 적용되면 10일(제21조 제2항), 아니면 청문을 정한 법령의 기간. -/
+def LeadDays (w : World) (n : Nat) : Prop := (Covered w ∧ n = 10) ∨ (¬ Covered w ∧ n = w.otherLeadDays)
+
+/-- 청문 통지가 "청문이 시작되는 날부터 10일 전까지"다. 청문일의 바로 열흘(그 기간) 앞 날의 통지는 역산 방법에 따라
+달라져 `tenthDayOk`를 받는다. -/
+def HearingNoticeTimely (w : World) : Prop :=
+  ∃ n, LeadDays w n ∧ (dayNum w.hearingNoticeDate + n + 1 ≤ dayNum w.hearingDate ∨
+    (dayNum w.hearingNoticeDate + n = dayNum w.hearingDate ∧ w.tenthDayOk))
+
+/-- [법리] 통지기간을 어겼어도 당사자가 이의하지 않고 나와 충분히 변명할 기회를 가졌으면 하자가 치유된다(92누2844). -/
+def HearingNoticeCured (w : World) : Prop := w.attendedNoObjection = true ∧ w.defended
+
+/-- 제21조의 통지를 제대로 했다. 청문 통지면 제2항의 기간을 지켰거나 그 하자가 치유되었어야 한다. -/
 def NoticeDone (w : World) : Prop :=
-  w.noticed = true ∧ ¬ w.noticeFlaw ∧ OpinionPeriodOk w
+  w.noticed = true ∧ ¬ w.noticeFlaw ∧ OpinionPeriodOk w ∧
+    (w.noticeForHearing = true → HearingNoticeTimely w ∨ HearingNoticeCured w)
 
 /-- 본문 위반: 권익을 제한하는 처분을 하면서 당사자등에게 사전통지를 제대로 하지 않았다.
 적용 제외와 예외 사유는 묻지 않으므로 이것만으로는 위법이 아니다(판례 파일에서는 부분 증명의 목표다). -/
@@ -396,18 +410,6 @@ def HearingByOther (w : World) : Prop := w.hearingByLaw = true ∨ HearingStatut
 def HearingRequired (w : World) : Prop :=
   HearingByOther w ∨ w.hearingByAgency = true ∨
     (HearingClass w ∧ (Regime2022 w ∨ (StartedFrom w 20140301 ∧ w.hearingRequested = true)))
-
-/-- 청문 통지기간의 일수: 행정절차법이 적용되면 10일(제21조 제2항), 아니면 청문을 정한 법령의 기간. -/
-def LeadDays (w : World) (n : Nat) : Prop := (Covered w ∧ n = 10) ∨ (¬ Covered w ∧ n = w.otherLeadDays)
-
-/-- 청문 통지가 "청문이 시작되는 날부터 10일 전까지"다. 청문일의 바로 열흘(그 기간) 앞 날의 통지는 역산 방법에 따라
-달라져 `tenthDayOk`를 받는다. -/
-def HearingNoticeTimely (w : World) : Prop :=
-  ∃ n, LeadDays w n ∧ (dayNum w.hearingNoticeDate + n + 1 ≤ dayNum w.hearingDate ∨
-    (dayNum w.hearingNoticeDate + n = dayNum w.hearingDate ∧ w.tenthDayOk))
-
-/-- [법리] 통지기간을 어겼어도 당사자가 이의하지 않고 나와 충분히 변명할 기회를 가졌으면 하자가 치유된다(92누2844). -/
-def HearingNoticeCured (w : World) : Prop := w.attendedNoObjection = true ∧ w.defended
 
 /-- 청문을 제대로 했다. -/
 def HearingDone (w : World) : Prop :=
@@ -629,6 +631,17 @@ example (w : World) (h : ¬ Covered w) (h0 : w.otherLeadDays = 7) (h1 : w.hearin
   have g := gaps
   refine ⟨7, Or.inr ⟨h, h0.symm⟩, Or.inl ?_⟩
   rw [h1, h2]; omega
+
+/-- 청문 하루 전에 한 청문 통지는 치유되지 않는 한 제21조의 통지를 제대로 한 것이 아니다. -/
+example (w : World) (h : Covered w) (hh : w.noticeForHearing = true) (hc : ¬ HearingNoticeCured w)
+    (h1 : w.hearingNoticeDate = 20100309) (h2 : w.hearingDate = 20100310) : ¬ NoticeDone w := by
+  have g : dayNum 20100309 + 1 = dayNum 20100310 := by decide
+  rintro ⟨_, _, _, k⟩
+  rcases k hh with ⟨n, hn, k⟩ | k
+  · have e := lead w h n hn
+    rw [h1, h2] at k
+    rcases k with k | k <;> omega
+  · exact hc k
 
 /-- 전제사실이 모두 재판으로 증명되어도 "할 수 있다"는 규정에 따른 처분이면 생략 사유가 되지 않고,
 반드시 해야 하는 처분이면 된다. -/
