@@ -21,31 +21,25 @@ namespace I1
 
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s8] 원문: "이 사건 제1결의는 법률적으로 부존재하다고 판단하고"
+
+**미증명** (vocab_gap): 소집된 총회가 개회선언도 없이 산회된 뒤 일부 주주만 별도의 장소에 모여 결의하고 그 내용의 의사록을 만들었다는 사실(s8)을 적을 어휘가 없다. held = false는 총회 없이 의사록만 만든 것인데 이 사건에서는 일부 주주가 실제로 모여 결의했다. 소집통지는 모든 주주에게 했으므로 통지 누락으로 옮길 수도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "개회선언 조차 하지 못하고 산회되었으므로 결국 피고 회사 주주총회회의록에 기재되고" -/
-  f1 : w.held = some false
   /-- [s8] 원문: "나머지 일부 소수주주들에게는 그 회의의 참석과 토의, 의결권행사의 기회를 전혀 배제하고" -/
   f2 : w.allAgreed = some false
   /-- [s8] 원문: "나머지 일부 소수주주들에게는 그 회의의 참석과 토의, 의결권행사의 기회를 전혀 배제하고" -/
   f3 : w.soleShareholder = some false
 
-theorem holding (w : World) (hf : Findings w) : Nonexistent w := by
-  exact nonexistent_of_not_held w hf.f1 (uncured w hf.f2 hf.f3)
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    held := some false
     allAgreed := some false
     soleShareholder := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

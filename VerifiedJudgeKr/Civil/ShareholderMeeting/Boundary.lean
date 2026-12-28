@@ -163,6 +163,11 @@ example : let w := { World.base with
     ¬ PayFixed w ∧ ¬ PayBarred w := by
   simp [PayFixed, PayBarred, SetBy, SoleOwner, World.base]
 
+/-- 산회된 뒤 일부 주주만 모여 한 결의(92다28235)처럼 `held`를 적지 못하면, 전원출석도 1인회사도 아니라는 것만으로는 부존재가 나오지 않는다. -/
+example : let w := { World.base with allAgreed := some false, soleShareholder := some false }
+    Uncured w ∧ ¬ Nonexistent w := by
+  simp [Uncured, Nonexistent, NonexistGround, World.base]
+
 /-! ## 소의 종류와 보수의 한도 -/
 
 /-- 채권자가 낸 것이 부존재확인의 소이면 제소권자의 제한에 걸리지 않는다. -/
