@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: no_new_suit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "채무자 회생 및 파산에 관한 법률" -/
   f1 : w.act = .drba
@@ -37,10 +37,22 @@ structure Findings (w : World) : Prop where
   f4 : w.objected = some true
   /-- [s9] 원문: "회생채권이 있음을 확정한다는 청구로 변경한 사실" -/
   f5 : w.route = some .confirmSuit
+  /-- [s9] 원문: "회생절차개시 전에 생긴 물품대금" -/
+  f6 : w.cause = some .contract
+  /-- [s9] 원문: "회생절차개시 전에 생긴 물품대금" -/
+  f7 : w.causeBefore = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.causeOn = none
+  /-- [s9] 원문: "물품대금 채권" -/
+  f9 : w.tax = false
+  /-- [s9] 원문: "원고가 회생채권으로 신고한 위 물품대금 채권" -/
+  f10 : w.filed = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ RouteBase w := by
-  rintro ⟨_, h⟩
-  simp [hf.f1, hf.f5] at h
+theorem holding (w : World) (hf : Findings w) : RouteBad w := by
+  refine ⟨Or.inl hf.f10, ?_, hf.f9, ?_⟩
+  · simp [Rehab118, CauseBefore, hf.f6, hf.f7, hf.f8]
+  · rintro ⟨_, h⟩
+    simp [hf.f1, hf.f5] at h
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +63,15 @@ def model : World :=
     commence := some 20090116
     examEnd := some 20090824
     objected := some true
-    route := some .confirmSuit }
+    route := some .confirmSuit
+    cause := some .contract
+    causeBefore := some true
+    causeOn := none
+    tax := false
+    filed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

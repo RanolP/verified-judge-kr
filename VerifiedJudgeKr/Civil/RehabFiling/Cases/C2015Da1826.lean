@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 채권 확정 절차(소·수계)가 부적법하거나 이익이 없다
 [s22] 원문: "특별조사기일 이전에 미리 한 이 사건 소송수계신청은 부적법하다고 할 것이다"
 
-**미증명** (vocab_gap): 신청할 때까지 특별조사기일이 열리지 않아 이의채권이 되지 않았다는 사실을 담을 어휘가 없다. objected = some false는 조사에서 이의가 없어 확정되었다는 뜻이어서 쓸 수 없고, 특별조사기일의 날짜도 없어 routeInWindow = some false만으로는 InWindow를 부정하지 못한다. 치유(Cured)를 부정할 구절(상대방의 태도, 가혹함)도 없다.
+**미증명** (no_facts): 기간 안의 수계신청이 아니라는 것(¬ InWindow)까지는 나온다. 신청할 때 이의채권이 되지 않았다는 것은 objected로 옮길 수 없고(some false는 이의 없이 확정되었다는 뜻이다), 치유(Cured)를 부정할 구절(상대방의 태도, 가혹함)이 판결문에 없어 RouteBase 전체를 부정하지 못한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "채무자 회생 및 파산에 관한 법률" -/
   f1 : w.act = .drba
@@ -43,6 +43,16 @@ structure Findings (w : World) : Prop where
   f7 : w.routeOn = some 20150217
   /-- [s21] 원문: "이 사건 소송수계신청을 할 때까지 추후보완 신고된 원고의 위 채권을 조사하기 위한 특별조사기일이 열리지 아니한 사실" -/
   f8 : w.routeInWindow = some false
+  /-- [s21] 원문: "이 사건 소송수계신청을 할 때까지 추후보완 신고된 원고의 위 채권을 조사하기 위한 특별조사기일이 열리지 아니한 사실" -/
+  f9 : w.routeBeforeExam = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f10 : w.examEnd = none
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ InWindow w := by
+  simp [InWindow, hf.f8, hf.f10]
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -54,10 +64,12 @@ def model : World :=
     filedOn := some 20150120
     route := some .takeover
     routeOn := some 20150217
-    routeInWindow := some false }
+    routeInWindow := some false
+    routeBeforeExam := some true
+    examEnd := none }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -46,10 +46,9 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ForfeitBase w ∧ ¬ TaxCommon w := by
   obtain ⟨d, hd, _, hle⟩ := hf.f3
-  refine ⟨⟨hf.f7, ⟨?_, ?_⟩, Or.inl hf.f1, Or.inl ?_⟩, ?_⟩
-  · simp only [CauseBefore, hd, hf.f4]
+  refine ⟨⟨hf.f7, ?_, Or.inl hf.f1, Or.inl ?_⟩, ?_⟩
+  · simp only [Rehab118, hf.f2, CauseBefore, hd, hf.f4]
     exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))
-  · simp only [hf.f2]
   · simp only [NotFiled, hf.f6, hf.f5]
   · rintro ⟨_, hn⟩
     simp [NotDue, hf.f9, hf.f8] at hn

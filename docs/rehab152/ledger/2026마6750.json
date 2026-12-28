@@ -203,6 +203,7 @@
    "model": "commence := some 20240524\nwageDelayFrom := some 20240524",
    "note": "f2는 판단 문장에서 채권의 범위(개시 당일부터 생긴 지연손해금)를 말하는 구절만 집었다. 원금이 미지급 연차수당·퇴직금이라는 사실은 s18에 있다.",
    "same_case_doctrine": [
+    "wage_delay",
     "wage_delay_same_day"
    ]
   }

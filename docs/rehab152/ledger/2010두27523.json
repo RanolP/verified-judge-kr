@@ -352,7 +352,7 @@
    ],
    "goal": "Rehab118 w ∧ ¬ TaxCommon w",
    "status": "proved",
-   "proof": "refine ⟨⟨?_, ?_⟩, ?_⟩\n· simp only [CauseBefore, hf.f4, hf.f1, Before]\n  exact Or.inl (by decide)\n· simp only [hf.f3]\n· rintro ⟨_, h⟩\n  simp only [NotDue, hf.f5, hf.f1] at h\n  rcases h with h | ⟨h, _⟩ <;> revert h <;> decide",
+   "proof": "refine ⟨?_, ?_⟩\n· simp only [Rehab118, hf.f3, CauseBefore, hf.f4, hf.f1, Before]\n  exact Or.inl (by decide)\n· rintro ⟨_, h⟩\n  simp only [NotDue, hf.f5, hf.f1] at h\n  rcases h with h | ⟨h, _⟩ <;> revert h <;> decide",
    "model": "commence := some 20070109\ncause := some .taxPeriod\ncauseOn := some 20050630\ntaxItem := some .vat\ndueOn := some 20050725",
    "note": "결론은 원심 판단(s22)이고 s23에서 이 법원이 정당하다고 했다. 세 과세기간의 채권 가운데 가장 늦은 2005년 제1기분의 날짜로 옮겼다. 2003년 제2기분과 2004년 제2기분은 과세기간 종료일과 법정납부기한이 더 이르므로 같은 결론이다. 약한 목표를 쓴 까닭: RehabClaim은 공익채권의 다른 사유(관리인의 행위, 관리비용 등)가 모두 없다는 것까지 요구하는데 판결문에 그런 인정사실이 없다. 반대의견(s26-s56)은 other로 분류했다.",
    "same_case_doctrine": [

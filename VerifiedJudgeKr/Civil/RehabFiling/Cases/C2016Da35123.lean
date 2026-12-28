@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 인가결정으로 실권(면책)되었다
 [s27] 원문: "이 사건 채권은 채무자회생법 제251조에 따라 피고에 대한 회생계획인가의 결정이 있은 때에 실권되었다고 봄이 타당하므로"
-
-**미증명** (rule_gap): 신고일(2016. 2. 17.)은 판결문에 있으나 심리 관계인집회가 끝난 날이 없다. NotFiled는 두 날짜가 모두 값이면 날짜로만 정하므로, "관계인집회가 끝날 때까지 신고된 사실이 없다"(s23, filed = false)는 인정만으로는 신고하지 않았다는 결론이 나오지 않는다(hearingEnd = none은 whole로 적을 수 없는 필드다). 또 보증·대여일(2010. 8. 23.)은 원고의 주장(s14)으로만 나와 causeOn의 값으로도, 판결문에 날짜가 없다는 것으로도 적을 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고의 피고에 대한 위 보증채권" -/
   f1 : w.cause = some .contract
@@ -41,15 +39,17 @@ structure Findings (w : World) : Prop where
   f6 : w.filed = some false
   /-- [s24] 원문: "2016. 2. 17. 회생법원에 이 사건 채권을 추후 보완 신고하였으나 각하되었고" -/
   f7 : w.filedOn = some 20160217
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.causeOn = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.hearingEnd = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.causeOn = none → w.hearingEnd = none → ForfeitBase w := by
-  intro hc hh
+theorem holding (w : World) (hf : Findings w) : ForfeitBase w := by
   refine ⟨hf.f4, ?_, Or.inr hf.f5, Or.inl ?_⟩
-  · simp [Rehab118, CauseBefore, hf.f1, hf.f2, hc]
-  · simp [NotFiled, hf.f6, hh]
+  · simp [Rehab118, CauseBefore, hf.f1, hf.f2, hf.f8]
+  · simp [NotFiled, hf.f6, hf.f9]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -63,7 +63,7 @@ def model : World :=
     filedOn := some 20160217 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

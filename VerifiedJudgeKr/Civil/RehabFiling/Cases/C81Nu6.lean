@@ -36,8 +36,8 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Rehab118 w := by
   obtain ⟨d, hd, hlt⟩ := hf.f3
-  rintro ⟨hb, _⟩
-  simp only [CauseBefore, hd, hf.f2] at hb
+  intro hb
+  simp only [Rehab118, hf.f1, CauseBefore, hd, hf.f2] at hb
   rcases hb with h | ⟨h, _⟩
   · exact Nat.lt_asymm h hlt
   · exact Nat.lt_irrefl _ (h ▸ hlt)

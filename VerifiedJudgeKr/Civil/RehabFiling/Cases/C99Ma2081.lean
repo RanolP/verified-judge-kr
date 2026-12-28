@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.noObjectionToLate = some true
 
 theorem holding (w : World) (hf : Findings w) : SupplementOK w := by
-  exact Or.inl (Or.inl hf.f3)
+  exact Or.inl (Or.inl ⟨hf.f1, hf.f3⟩)
 
 #assert_no_extra_axioms holding
 

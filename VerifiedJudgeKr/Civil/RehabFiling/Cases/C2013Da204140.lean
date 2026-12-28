@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.causeOn = none
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
-  exact ⟨by simp [CauseBefore, hf.f4, hf.f3], by simp [hf.f2]⟩
+  simp [Rehab118, CauseBefore, hf.f2, hf.f4, hf.f3]
 
 #assert_no_extra_axioms holding
 

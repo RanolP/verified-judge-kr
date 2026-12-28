@@ -107,9 +107,9 @@
     {
      "name": "f2",
      "src": "s10",
-     "quote": "이 사건 가집행선고부 제1심판결에 따라",
-     "prop": "w.cause = some .other",
-     "note": "원인이 된 사건은 가집행선고에 따른 가지급물의 지급이다. Cause에 이 종류가 없다."
+     "quote": "피고가 이 사건 가집행선고부 제1심판결에 따라 2011. 6. 29. 및 2011. 7. 1. 소외 회사에 가지급금 합계 5,265,277,506원을 지급한 사실",
+     "prop": "w.cause = some .provisional",
+     "note": "그 가지급금의 반환을 구하는 채권이다(같은 문장)."
     },
     {
      "name": "f3",
@@ -119,15 +119,17 @@
      "note": "두 지급일 가운데 늦은 날을 적었다. 앞선 날로 해도 결과는 같다."
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "가지급물의 지급이 개시 전이라는 부분만 증명된다(부분 증명). 규칙은 가집행 실효를 조건으로 하는 가지급물반환채권의 주요한 원인이 가지급물의 지급이라는 법리([s8])를 담지 않고 .other는 mainCause 판단을 요구한다. 회생채권인지가 바로 이 쟁점이어서 mainCause를 전제로 받으면 순환이다.",
-   "partial": {
-    "goal": "CauseBefore w",
-    "proof": "simp only [CauseBefore, hf.f3, hf.f1.2]\nexact Or.inl (by decide)"
-   },
-   "model": "commence := some 20120510\ncause := some .other\ncauseOn := some 20110701",
-   "same_case_doctrine": []
+   "goal": "Rehab118 w",
+   "doctrines_used": [
+    "provisional_payment"
+   ],
+   "status": "proved",
+   "proof": "simp only [Rehab118, hf.f2, CauseBefore, hf.f3, hf.f1.2]\nexact Or.inl (by decide)",
+   "model": "commence := some 20120510\ncause := some .provisional\ncauseOn := some 20110701",
+   "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. 이 판결은 그래서 새로 낸 가지급물반환신청이 부적법하다고 했으나([s11]) 이 쟁점은 채권의 성질만 묻는다.",
+   "same_case_doctrine": [
+    "provisional_payment"
+   ]
   }
  ]
 }

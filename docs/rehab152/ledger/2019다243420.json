@@ -215,17 +215,37 @@
      "src": "s22",
      "quote": "회생채권으로 신고하였고 피고가 이를 그대로 시인함에 따라 그 내용이 신고한 내용대로 확정되어 회생채권자표에 기재된 사실",
      "prop": "w.objected = some false"
+    },
+    {
+     "name": "f2",
+     "src": "s22",
+     "quote": "원고는 피고에 대한 회생절차에서 2017. 5. 22.자 464,200원의 물품대금채권을 회생채권으로 신고하였고",
+     "prop": "w.filed = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s22",
+     "quote": "2017. 5. 22.자 464,200원의 물품대금채권",
+     "prop": "w.tax = false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s24",
+     "quote": "회생채권인 2017. 5. 22.자 464,200원의 물품대금채권",
+     "prop": "Rehab118 w"
+    }
+   ],
    "doctrines_used": [
     "settled_moot"
    ],
-   "goal": "¬ RouteBase w",
+   "goal": "RouteBad w",
    "status": "proved",
-   "proof": "exact not_route_of_no_objection w hf.f1",
-   "model": "objected := some false",
-   "note": "이의는 상대방의 시인과 신고한 내용대로의 확정(제166조 제1호)에서 없었다고 옮겼다. 계속 중이던 물품대금 소송이 회생채권 확정 뒤 소의 이익을 잃었다는 결론이다.",
+   "proof": "exact ⟨Or.inl hf.f2, ha.a1, hf.f3, not_route_of_no_objection w hf.f1⟩",
+   "model": "objected := some false\nfiled := some true\ncause := some .contract\ncauseBefore := some true",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Rehab118, CauseBefore]",
+   "note": "이의는 상대방의 시인과 신고한 내용대로의 확정(제166조 제1호)에서 없었다고 옮겼다. 계속 중이던 물품대금 소송이 회생채권 확정 뒤 소의 이익을 잃었다는 결론이다. a1은 회생절차개시결정일이 판결문에 없어 날짜로 풀지 못해 법원의 판단으로 받았다. 이 채권이 회생채권이라는 점은 신고와 시인으로 확정되어 다투어지지 않았고, 결론(소의 이익)은 이의가 없었다는 사실에서 나오므로 순환이 아니다.",
    "same_case_doctrine": []
   }
  ]

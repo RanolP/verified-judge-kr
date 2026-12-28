@@ -164,13 +164,45 @@
      "quote": "1997. 5. 19. 주식회사 건영에 대하여 회사정리절차개시결정이 내려지고 종전의 보전관리인이던 소외 2가 다시 관리인으로 선임됨에 따라 원고가 이 사건 소로써 청구하고 있던 공사잔대금채권(금 303,431,885원)을 정리채권으로 신고하였다가 같은 해 7월 16일 실시된 정리채권 등의 조사기일에서 관리인 소외 2로부터 이의를 당하자 그로부터 1개월이 경과한 같은 해 8월 29일 이 사건 소송의 상대방을 정리회사 관리인 소외 2로 하는 피고경정신청을 하였으며",
      "prop": "w.routeOn = some 19970829",
      "note": "같은 해는 1997년이다. 관리인을 상대방으로 한 첫 신청의 날이다"
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "prop": "w.cause = some .contract",
+     "quote": "공사잔대금채권"
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "prop": "w.causeBefore = some true",
+     "quote": "이 사건 공사잔대금 청구의 소가 법원에 계속중인 1996. 8. 26.",
+     "note": "개시결정(1997. 5. 19.) 전에 이미 그 공사잔대금을 청구하는 소가 계속 중이었다"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.causeOn = none",
+     "note": "도급계약일·완공일이 판결문에 없다"
+    },
+    {
+     "name": "f10",
+     "src": "s13",
+     "prop": "w.tax = false",
+     "quote": "공사잔대금채권"
+    },
+    {
+     "name": "f11",
+     "src": "s9",
+     "prop": "w.filed = some true",
+     "quote": "원고가 정리채권으로 신고한 이 사건 공사잔대금채권",
+     "note": "조사기일에서 이의의 대상이 된 신고이므로 심리를 위한 관계인집회가 끝나기 전의 신고다"
     }
    ],
    "assessments": [],
-   "model": "act := .cra\ncommence := some 19970519\nsuitPending := some true\nobjected := some true\nexamEnd := some 19970716\nrouteOn := some 19970829",
+   "model": "act := .cra\ncommence := some 19970519\nsuitPending := some true\nobjected := some true\nexamEnd := some 19970716\nrouteOn := some 19970829\ncause := some .contract\ncauseBefore := some true\ncauseOn := none\ntax := false\nfiled := some true",
    "status": "proved",
-   "goal": "¬ RouteBase w",
-   "proof": "have hI : ¬ InWindow w := by\n  simp only [InWindow, hf.f5, hf.f6, WithinMonth]\n  rintro ⟨_, h | ⟨h, _⟩⟩ <;> revert h <;> decide\nhave hC : ¬ Cured w := by\n  simp only [Cured, hf.f5, hf.f6]\n  rintro ⟨h, _⟩\n  revert h\n  decide\nrintro ⟨_, h⟩\ncases hr : w.route with\n| none => simp [hr] at h\n| some r => cases r <;> simp [hr, hf.f1, hI, hC] at h",
+   "goal": "RouteBad w",
+   "proof": "refine ⟨Or.inl hf.f11, by simp [Rehab118, CauseBefore, hf.f7, hf.f8, hf.f9], hf.f10, ?_⟩\nhave hI : ¬ InWindow w := by\n  simp only [InWindow, hf.f5, hf.f6, WithinMonth]\n  rintro ⟨_, h | ⟨h, _⟩⟩ <;> revert h <;> decide\nhave hC : ¬ Cured w := by\n  simp only [Cured, hf.f5, hf.f6]\n  rintro ⟨h, _⟩\n  revert h\n  decide\nrintro ⟨_, h⟩\ncases hr : w.route with\n| none => simp [hr] at h\n| some r => cases r <;> simp [hr, hf.f1, hI, hC] at h",
    "doctrines_used": [
     "late_takeover_bad"
    ],

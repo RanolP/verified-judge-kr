@@ -156,7 +156,7 @@
    "unproved_reason": "정리계획인가의 결정이 있었다는 구절이 없다(confirmed). 정리채권이고 신고가 없었다는 것까지만 증명된다.",
    "partial": {
     "goal": "Rehab118 w ∧ Absent w",
-    "proof": "obtain ⟨d, hd, hle⟩ := hf.f5\nrefine ⟨⟨?_, ?_⟩, Or.inl hf.f1, Or.inl ?_⟩\n· simp only [CauseBefore, hd, hf.f2]\n  exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))\n· simp only [hf.f4]\n· simp only [NotFiled, hf.f7, hf.f6]"
+    "proof": "obtain ⟨d, hd, hle⟩ := hf.f5\nrefine ⟨?_, Or.inl hf.f1, Or.inl ?_⟩\n· simp only [Rehab118, hf.f4, CauseBefore, hd, hf.f2]\n  exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))\n· simp only [NotFiled, hf.f7, hf.f6]"
    },
    "model": "act := .cra\ncommence := some 19880519\ntax := true\ncause := some .taxPeriod\ncauseOn := some 19870630\nfiled := some false",
    "same_case_doctrine": []

@@ -45,10 +45,9 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Rehab118 w ∧ Absent w := by
   obtain ⟨d, hd, hle⟩ := hf.f5
-  refine ⟨⟨?_, ?_⟩, Or.inl hf.f1, Or.inl ?_⟩
-  · simp only [CauseBefore, hd, hf.f2]
+  refine ⟨?_, Or.inl hf.f1, Or.inl ?_⟩
+  · simp only [Rehab118, hf.f4, CauseBefore, hd, hf.f2]
     exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))
-  · simp only [hf.f4]
   · simp only [NotFiled, hf.f7, hf.f6]
 
 #assert_no_extra_axioms partial_holding

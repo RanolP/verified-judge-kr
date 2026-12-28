@@ -284,8 +284,13 @@
      "name": "f2",
      "src": "s37",
      "quote": "이 사건 회생절차개시 당시에는 사용승인 전 하자와 하자담보책임기간이 1, 2, 3, 5년인 하자가 이미 발생한 상황이었고",
-     "prop": "w.causeOn = none ∧ w.causeBefore = some true",
-     "note": "날짜를 적지 않은 구절이다. `none`은 \"판결문이 날짜를 말하지 않았다\"는 이 영역의 약속이며, 날짜 대신 법원이 인정한 선후로 정한다. 하자담보책임기간이 10년인 하자는 상당 부분 발생하였을 것으로 보인다고만 하였다."
+     "prop": "w.causeBefore = some true",
+     "note": "하자담보책임기간이 10년인 하자는 상당 부분 발생하였을 것으로 보인다고만 하였다."
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.causeOn = none"
     },
     {
      "name": "f3",
@@ -295,10 +300,14 @@
     },
     {
      "name": "f4",
-     "src": "s15",
-     "quote": "신일과 원고도 이 사건 아파트의 하자와 관련한 장래의 구상권을 신고하지 않았다",
-     "prop": "w.filedOn = none",
-     "note": "신고가 없었으므로 신고한 날도 없다."
+     "src": "whole",
+     "prop": "w.filedOn = none"
+    },
+    {
+     "name": "f10",
+     "src": "s41",
+     "quote": "채권자인 한국토지주택공사는 이 사건 회생절차에 참가하지 않았다",
+     "prop": "w.creditorFiledFull = some false"
     },
     {
      "name": "f5",
@@ -338,12 +347,12 @@
     "main_cause"
    ],
    "status": "unproved",
-   "model": "cause := some .other\ncauseBefore := some true\nmainCause := True\nfiled := some false\nlisted := some false\ncommence := some 20150107\nconfirmed := some true\nterminatedOn := some 20161027",
+   "model": "cause := some .other\ncauseBefore := some true\nmainCause := True\nfiled := some false\nlisted := some false\ncommence := some 20150107\nconfirmed := some true\nterminatedOn := some 20161027\ncreditorFiledFull := some false",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "법원은 특별한 사정이 없는 한 실권된다고 하고(s32), 실권이 재산권을 침해하는 정도에 이르지 않았다고 볼 여지가 많다고만 한 뒤 필요한 심리를 다하지 않았다고 파기환송하였다. 실권의 예외가 없다는 최종 결론은 내지 않았다. 실권의 본문 요건은 부분 증명했다. 신고를 기대할 수 없었는지(noExpect)는 이 사건의 유일한 다툼이라 전제로 받으면 순환이다. 규칙의 Contingent는 공동불법행위자의 구상금에만 적용되고, 이 판결이 밝힌 일반적인 예외(s29)와 제126조 제3항·제4항은 규칙에 없다.",
+   "unproved_reason": "법원은 특별한 사정이 없는 한 실권된다고 하고(s32), 실권이 재산권을 침해하는 정도에 이르지 않았다고 볼 여지가 많다고만 한 뒤 필요한 심리를 다하지 않았다고 파기환송하였다. 실권의 예외가 없다는 최종 결론은 내지 않았다. 실권의 본문 요건은 부분 증명했다. 신고를 기대할 수 없었는지(noExpect)는 이 사건의 유일한 다툼이라 전제로 받으면 순환이다. 절차를 알지 못했는지와 관리인이 채권을 알았는지(DueProcess)를 부정하는 구절도, 공익채권이 아니라는 구절도 없어 규칙의 Forfeited 전체는 나오지 않는다.",
    "partial": {
     "goal": "w.confirmed = some true ∧ Rehab118 w ∧ Absent w",
-    "proof": "refine ⟨hf.f7, ?_, Or.inr hf.f5, Or.inl ?_⟩\n· simp [Rehab118, CauseBefore, hf.f1, hf.f2.1, hf.f2.2, ha.a1]\n· simp [NotFiled, hf.f3, hf.f4]"
+    "proof": "refine ⟨hf.f7, ?_, Or.inr hf.f5, Or.inl ?_⟩\n· simp [Rehab118, CauseBefore, hf.f1, hf.f2, hf.f9, ha.a1]\n· simp [NotFiled, hf.f3, hf.f4]"
    },
    "same_case_doctrine": []
   }

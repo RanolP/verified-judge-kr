@@ -174,7 +174,7 @@
     "tax_accrual"
    ],
    "status": "proved",
-   "proof": "intro h\nhave h1 := h.1\nsimp only [CauseBefore, hf.f2, hf.f3, Before] at h1\nrcases h1 with h1 | ⟨h1, _⟩ <;> revert h1 <;> decide",
+   "proof": "intro h1\nsimp only [Rehab118, hf.f1, CauseBefore, hf.f2, hf.f3, Before] at h1\nrcases h1 with h1 | ⟨h1, _⟩ <;> revert h1 <;> decide",
    "model": "cause := some .taxWithheld\ncommence := some 19990108\ncauseOn := some 20050404",
    "note": "이 법원이 s15에서 원심의 사실인정과 판단을 정당하다고 하였다. 파기환송은 부과제척기간에 관한 다른 상고이유 때문이다.",
    "same_case_doctrine": []

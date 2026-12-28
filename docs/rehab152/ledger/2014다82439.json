@@ -230,11 +230,12 @@
     "joint_tort_reimburse"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, hle⟩ := hf.f3\nrefine ⟨?_, by simp [hf.f2]⟩\nsimp only [CauseBefore, hd, hf.f1.2]\nexact Or.inl (Nat.lt_of_le_of_lt hle (by decide))",
+   "proof": "obtain ⟨d, hd, hle⟩ := hf.f3\nsimp only [Rehab118, hf.f2, CauseBefore, hd, hf.f1.2]\nexact Or.inl (Nat.lt_of_le_of_lt hle (by decide))",
    "model": "commence := some 20090506\ncause := some .jointTort\ncauseOn := some 20040830",
    "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. 법원은 \"회생채권에 해당한다고 볼 사유가 있다\"고 하고 환송했으나 주요한 발생원인은 개시 전에 갖추어졌다고 판단했다([s25]). 추후 보완이 허용되는지(Contingent)는 이 쟁점이 묻지 않는다.",
    "same_case_doctrine": [
-    "joint_tort_reimburse"
+    "joint_tort_reimburse",
+    "main_cause"
    ]
   }
  ]

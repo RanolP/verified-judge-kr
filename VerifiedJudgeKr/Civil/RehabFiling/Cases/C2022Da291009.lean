@@ -36,7 +36,11 @@ theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
   have hb : CauseBefore w := by
     simp only [CauseBefore, hf.f2, hf.f3]
     exact Or.inl (by decide)
-  rcases hf.f1 with h | h <;> exact ⟨hb, by simp [h]⟩
+  rcases hf.f1 with h | h
+  · simp only [Rehab118, h]
+    exact hb
+  · simp only [Rehab118, h]
+    exact Or.inl hb
 
 #assert_no_extra_axioms holding
 

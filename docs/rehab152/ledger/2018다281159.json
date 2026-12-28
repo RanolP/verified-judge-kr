@@ -162,9 +162,10 @@
     },
     {
      "name": "f3",
-     "src": "s17",
-     "quote": "하자보수에 갈음하는 손해배상채권 및 하자로 인한 손해배상채권",
-     "prop": "w.cause = some .defect"
+     "src": "s14",
+     "quote": "원고는 2013. 6. 30.경 이 사건 공사를 완료하였는데",
+     "prop": "w.cause = some .finishedWork",
+     "note": "수급인(하도급)인 원고가 채무자이고, 채권은 그 공사의 하자로 인한 손해배상채권이다(s13, s17). 인도는 따로 적혀 있지 않고 공사를 완료했다고만 한다."
     },
     {
      "name": "f4",
@@ -183,17 +184,28 @@
      "src": "s16",
      "quote": "2018. 5. 24. 회생절차가 종결되었다",
      "prop": "w.terminatedOn = some 20180524"
+    },
+    {
+     "name": "f7",
+     "src": "s14",
+     "quote": "원고는 2013. 6. 30.경 이 사건 공사를 완료하였는데",
+     "prop": "∃ d, w.causeOn = some d ∧ d < 20170126",
+     "note": "\"2013. 6. 30.경\"이라 개시일(2017. 1. 26.) 전이라는 것만 옮겼다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "defect_accrual"
+    "finished_work"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "하자가 개시 전에 발생했다는 인정이 없다. 2013. 11. 22.경부터 하자보수를 요청했다는 사실(s14)뿐이고, 원심은 채무가 존재하지 않더라도 결론이 같다고 했다(s18). 신고도 신고기간 안에 하지 않았다고만 하여(s17) 그 뒤 심리 관계인집회 전까지 신고가 없었다는 구절이 없다.",
-   "model": "commence := some 20170126\nconfirmed := some true\ncause := some .defect\nfiledInPeriod := some false\nlisted := some false\nterminatedOn := some 20180524",
-   "note": "이 판결의 다툼은 면책된 채무의 부존재확인을 구할 확인의 이익이다. 면책은 원심 판단(s18)을 전제로 삼았고 \"면책된 회생채권\"이라고만 말한다. 회생채권이라는 원심 판단을 전제로 받으면 결론의 일부를 그대로 받는 것이어서 넣지 않았다.",
+   "unproved_reason": "신고기간 안에 신고하지 않았다고만 하여(s17) 그 뒤 심리 관계인집회가 끝나기 전까지 추완신고도 없었다는 구절이 없다. 인가결정이 있었고, 개시 전에 완료한 공사의 하자로 인한 채권이어서 회생채권이라는 것까지만 증명된다.",
+   "partial": {
+    "goal": "w.confirmed = some true ∧ Rehab118 w ∧ w.listed = some false",
+    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f7\nrefine ⟨hf.f2, ?_, hf.f5⟩\nsimp only [Rehab118, hf.f3, CauseBefore, hd, hf.f1]\nexact Or.inl hlt"
+   },
+   "model": "commence := some 20170126\nconfirmed := some true\ncause := some .finishedWork\ncauseOn := some 20130630\nfiledInPeriod := some false\nlisted := some false\nterminatedOn := some 20180524",
+   "note": "이 판결의 다툼은 면책된 채무의 부존재확인을 구할 확인의 이익이다. 면책은 원심 판단(s18)을 전제로 삼았고 \"면책된 회생채권\"이라고만 말한다. 회생채권이라는 원심 판단을 전제로 받지 않고 공사를 완료한 사실에서 끌어냈다. 채무가 실제로 있는지는 법원이 정하지 않았다(s18).",
    "same_case_doctrine": []
   }
  ]

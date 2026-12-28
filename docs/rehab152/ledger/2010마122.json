@@ -200,7 +200,7 @@
    ],
    "goal": "CommonClaim w",
    "status": "proved",
-   "proof": "exact common_of_bilateral w ⟨ha.a1, hf.f1, Or.inr hf.f2⟩",
+   "proof": "exact common_of_bilateral w ⟨ha.a1, hf.f1, Or.inr (Or.inl hf.f2)⟩",
    "model": "bothOpen := some true\nnoRescission := some true\nreciprocal := True",
    "note": "a1은 순환이 아니라고 보았다. 운송계약이 쌍무계약이라는 점 자체는 다툼의 중심이 아니고(다툼은 회생담보권인지, 계약당사자가 누구인지였다) a1만으로는 결론이 나오지 않는다. 결론은 쌍방 미이행과 해제 없이 집회가 끝난 사실에서 나온다. f2는 \"해제하였다고 볼 자료가 없다\"를 해제하지 않은 것으로 옮겼다. 법원도 이를 바탕으로 기한이 지났다고 했다.",
    "same_case_doctrine": [

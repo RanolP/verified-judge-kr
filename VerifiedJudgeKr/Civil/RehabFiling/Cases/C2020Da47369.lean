@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 인가결정으로 실권(면책)되었다
 [s20] 원문: "회생계획인가결정에 따라 실권되었다고 봄이 옳다"
+
+이 판결이 스스로 세운 법리로 증명함: main_cause
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -43,9 +45,8 @@ structure Findings (w : World) : Prop where
   f8 : w.filedOn = none
 
 theorem holding (w : World) (hf : Findings w) : ForfeitBase w := by
-  refine ⟨hf.f5, ⟨?_, ?_⟩, Or.inr hf.f6, Or.inl ?_⟩
-  · simp only [CauseBefore, hf.f4, hf.f3]
-  · simp only [hf.f1]
+  refine ⟨hf.f5, ?_, Or.inr hf.f6, Or.inl ?_⟩
+  · simp only [Rehab118, hf.f1, CauseBefore, hf.f4, hf.f3]
   · simp only [NotFiled, hf.f8, hf.f7]
 
 #assert_no_extra_axioms holding

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 채권 확정 절차가 적법하다
 [s19] 원문: "원심의 위와 같은 판단은 정당하고"
 
-**미증명** (vocab_gap): (1) 순환: 유일한 다툼이 흠의 치유 여부인데 그 핵심인 harsh는 이 법원의 결론을 그대로 받은 평가다. (2) 신청일과 특별조사기일의 날짜가 없고 "특별조사기일 전에 미리" 했다는 사실을 날짜 없이 담을 필드가 없다. routeInWindow = some false는 이른 신청과 늦은 신청을 가르지 못해 Cured가 openPoint를 요구한다. (3) 개시 당시 소송이 계속 중이었다는 구절도 없다("소송 계속 중 개최된 특별조사기일"뿐이다).
+**미증명** (no_facts): (1) 순환: 유일한 다툼이 흠의 치유 여부인데 그 핵심인 harsh(절차에 지장이 없고 실권이 가혹함)는 이 법원의 결론을 그대로 받은 평가이고, 이를 뒷받침하는 사실을 판결문이 따로 적지 않았다. (2) 회생절차 개시 당시 소송이 계속 중이었다(suitPending)는 구절이 없다("소송 계속 중 개최된 특별조사기일"뿐이다). 치유의 다른 요건(미리 한 신청, 상대방이 적법을 전제로 변론)은 사실로 옮겼다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "채무자 회생 및 파산에 관한 법률" -/
   f1 : w.act = .drba
@@ -39,6 +39,10 @@ structure Findings (w : World) : Prop where
   f5 : w.opponentRelied = some true
   /-- [판결문 전체] 해당 표기가 없다. -/
   f6 : w.routeOn = none
+  /-- [s18] 원문: "특별조사기일 전에 미리 한 소송수계신청" -/
+  f7 : w.routeBeforeExam = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.examEnd = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -60,10 +64,12 @@ def model : World :=
     routeInWindow := some false
     opponentRelied := some true
     harsh := True
-    routeOn := none }
+    routeOn := none
+    routeBeforeExam := some true
+    examEnd := none }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

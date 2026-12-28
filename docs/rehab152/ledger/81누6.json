@@ -150,7 +150,7 @@
     "tax_accrual"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f3\nrintro ⟨hb, _⟩\nsimp only [CauseBefore, hd, hf.f2] at hb\nrcases hb with h | ⟨h, _⟩\n· exact Nat.lt_asymm h hlt\n· exact Nat.lt_irrefl _ (h ▸ hlt)",
+   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f3\nintro hb\nsimp only [Rehab118, hf.f1, CauseBefore, hd, hf.f2] at hb\nrcases hb with h | ⟨h, _⟩\n· exact Nat.lt_asymm h hlt\n· exact Nat.lt_irrefl _ (h ▸ hlt)",
    "model": "cause := some .taxWithheld\ncommence := some 19770429\ncauseOn := some 19770816",
    "same_case_doctrine": [
     "tax_accrual"

@@ -23,15 +23,17 @@ namespace I1
 [s14] 원문: "이 사건 공동행위 중 원고에 대한 회생절차개시결정 전까지 부분에 대한 피고의 과징금 청구권은 채무자회생법 제118조 제1호에 따른 회생채권임에도"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 공동행위 중 원고에 대한 회생절차개시결정 전까지 부분에 대한 피고의 과징금 청구권" -/
   f1 : w.cause = some .violation
   /-- [s14] 원문: "원고에 대한 회생절차개시결정 전까지 부분" -/
-  f2 : w.causeOn = none ∧ w.causeBefore = some true
+  f2 : w.causeBefore = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.causeOn = none
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
-  simp [Rehab118, CauseBefore, hf.f1, hf.f2.1, hf.f2.2]
+  simp [Rehab118, CauseBefore, hf.f1, hf.f2, hf.f9]
 
 #assert_no_extra_axioms holding
 
@@ -42,7 +44,7 @@ def model : World :=
     causeBefore := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

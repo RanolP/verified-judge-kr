@@ -231,17 +231,23 @@
      "src": "s24",
      "quote": "2016. 2. 17. 회생법원에 이 사건 채권을 추후 보완 신고하였으나 각하되었고",
      "prop": "w.filedOn = some 20160217"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.causeOn = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.hearingEnd = none"
     }
    ],
    "model": "cause := some .contract\ncauseBefore := some true\ncommence := some 20141220\nconfirmed := some true\nlisted := some false\nfiled := some false\nfiledOn := some 20160217",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "신고일(2016. 2. 17.)은 판결문에 있으나 심리 관계인집회가 끝난 날이 없다. NotFiled는 두 날짜가 모두 값이면 날짜로만 정하므로, \"관계인집회가 끝날 때까지 신고된 사실이 없다\"(s23, filed = false)는 인정만으로는 신고하지 않았다는 결론이 나오지 않는다(hearingEnd = none은 whole로 적을 수 없는 필드다). 또 보증·대여일(2010. 8. 23.)은 원고의 주장(s14)으로만 나와 causeOn의 값으로도, 판결문에 날짜가 없다는 것으로도 적을 수 없다.",
-   "partial": {
-    "goal": "w.causeOn = none → w.hearingEnd = none → ForfeitBase w",
-    "proof": "intro hc hh\nrefine ⟨hf.f4, ?_, Or.inr hf.f5, Or.inl ?_⟩\n· simp [Rehab118, CauseBefore, hf.f1, hf.f2, hc]\n· simp [NotFiled, hf.f6, hh]"
-   },
-   "note": "날짜 필드가 비어 있을 때 약한 목표(ForfeitBase)의 요건이 갖추어지는 것까지 부분 증명했다. 원고가 절차를 알았는지, 공익채권 등 다른 예외가 없는지를 말하는 구절이 없어 Forfeited는 어차피 증명하지 못한다. 실권 판단은 재심대상판결이 확정되었는지를 정하는 이유로 나온다.",
+   "status": "proved",
+   "note": "약한 목표다: 원고가 절차를 알았는지, 공익채권 등 다른 예외가 없는지를 말하는 구절이 없어 Forfeited는 증명하지 못한다. causeOn: 2010. 8. 23. 연대보증·대여는 원고의 주장(s14)으로만 나오고 법원이 인정한 날짜는 없다. hearingEnd: 관계인집회가 끝난 날은 판결문에 없다. 실권 판단은 재심대상판결이 확정되었는지를 정하는 이유로 나온다.",
+   "goal": "ForfeitBase w",
+   "proof": "refine ⟨hf.f4, ?_, Or.inr hf.f5, Or.inl ?_⟩\n· simp [Rehab118, CauseBefore, hf.f1, hf.f2, hf.f8]\n· simp [NotFiled, hf.f6, hf.f9]",
    "same_case_doctrine": []
   }
  ]

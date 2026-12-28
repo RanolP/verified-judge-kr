@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 회생채권(정리채권)이다
 [s26] 원문: "원고의 삼능건설에 대한 위 구상금채권은 회생채권에 해당한다고 볼 사유가 있다"
 
-이 판결이 스스로 세운 법리로 증명함: joint_tort_reimburse
+이 판결이 스스로 세운 법리로 증명함: joint_tort_reimburse, main_cause
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,8 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
   obtain ⟨d, hd, hle⟩ := hf.f3
-  refine ⟨?_, by simp [hf.f2]⟩
-  simp only [CauseBefore, hd, hf.f1.2]
+  simp only [Rehab118, hf.f2, CauseBefore, hd, hf.f1.2]
   exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))
 
 #assert_no_extra_axioms holding

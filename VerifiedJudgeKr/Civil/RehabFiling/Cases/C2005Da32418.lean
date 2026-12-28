@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 공익채권이다
 [s12] 원문: "이 사건 교통세가 구 회사정리법 제208조 제9호의 공익채권에 해당한다고 본 원심 판단은 정당하고"
 
-**미증명** (no_facts): 정리절차개시 당시 (연장된) 납부기한이 지나지 않았다는 인정사실이 없다. 판결문은 연장승인의 효력과 제208조 제9호의 법리만 말하고 이 사건의 개시일, 납부기한, 연장된 기한을 적지 않았다.
+**미증명** (no_facts): 정리절차개시 당시 (연장된) 납부기한이 지나지 않았다는 인정사실이 없다. 판결문은 연장승인의 효력과 제208조 제9호의 법리만 말하고 이 사건의 개시일, 납부기한, 연장된 기한을 적지 않았다. 연장된 기한이 개시 당시 지나지 않았으면 공익채권이 된다는 것만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -35,9 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.tax = true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ListedTax w := by
-  simp only [ListedTax, hf.f2]
-  exact Or.inl hf.f1
+theorem partial_holding (w : World) (hf : Findings w) : w.duePassed = some false → w.dueOn = none → TaxCommon w := by
+  intro hp hd
+  refine ⟨?_, ?_⟩
+  · simp only [ListedTax, hf.f2]
+    exact Or.inl hf.f1
+  · simp only [NotDue, hd, hp]
 
 #assert_no_extra_axioms partial_holding
 

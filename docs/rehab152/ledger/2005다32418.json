@@ -163,10 +163,10 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "정리절차개시 당시 (연장된) 납부기한이 지나지 않았다는 인정사실이 없다. 판결문은 연장승인의 효력과 제208조 제9호의 법리만 말하고 이 사건의 개시일, 납부기한, 연장된 기한을 적지 않았다.",
+   "unproved_reason": "정리절차개시 당시 (연장된) 납부기한이 지나지 않았다는 인정사실이 없다. 판결문은 연장승인의 효력과 제208조 제9호의 법리만 말하고 이 사건의 개시일, 납부기한, 연장된 기한을 적지 않았다. 연장된 기한이 개시 당시 지나지 않았으면 공익채권이 된다는 것만 부분 증명했다.",
    "partial": {
-    "goal": "ListedTax w",
-    "proof": "simp only [ListedTax, hf.f2]\nexact Or.inl hf.f1"
+    "goal": "w.duePassed = some false → w.dueOn = none → TaxCommon w",
+    "proof": "intro hp hd\nrefine ⟨?_, ?_⟩\n· simp only [ListedTax, hf.f2]\n  exact Or.inl hf.f1\n· simp only [NotDue, hd, hp]"
    },
    "model": "act := .cra\ntax := true\ntaxItem := some .transport",
    "same_case_doctrine": [

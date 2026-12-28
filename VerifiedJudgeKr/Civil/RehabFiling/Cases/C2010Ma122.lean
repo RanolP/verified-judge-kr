@@ -38,7 +38,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.reciprocal
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CommonClaim w := by
-  exact common_of_bilateral w ⟨ha.a1, hf.f1, Or.inr hf.f2⟩
+  exact common_of_bilateral w ⟨ha.a1, hf.f1, Or.inr (Or.inl hf.f2)⟩
 
 #assert_no_extra_axioms holding
 

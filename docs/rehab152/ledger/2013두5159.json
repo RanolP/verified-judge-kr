@@ -153,15 +153,23 @@
      "name": "f2",
      "src": "s13",
      "quote": "원고에 대한 회생절차개시 전에 이 사건 토지에 관한 명의신탁등기가 마쳐졌으나",
-     "prop": "w.causeOn = none ∧ w.causeBefore = some true",
-     "note": "날짜를 적지 않은 구절이다. `none`은 \"판결문이 날짜를 말하지 않았다\"는 이 영역의 약속이며, 날짜 대신 법원이 인정한 선후로 정한다."
+     "prop": "w.causeBefore = some true"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.causeOn = none"
     },
     {
      "name": "f3",
      "src": "s13",
      "quote": "피고는 그 명의신탁에 대한 과징금 청구권을 회생채권으로 신고하지 않았으므로",
-     "prop": "w.filedOn = none ∧ w.filed = some false",
-     "note": "신고가 없었으므로 신고한 날도 없다."
+     "prop": "w.filed = some false"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.filedOn = none"
     },
     {
      "name": "f4",
@@ -180,7 +188,7 @@
    "unproved_reason": "관리인이 낸 회생채권자 목록에 이 과징금 청구권이 없었다는 구절이 없다. 채무자회생법에서 실권(Absent)은 신고도 없고 목록 기재도 없어야 나온다. 법원은 신고가 없었다는 것만 말하였다. 인가, 개시 전 원인, 미신고까지는 부분 증명했다.",
    "partial": {
     "goal": "w.confirmed = some true ∧ Rehab118 w ∧ NotFiled w",
-    "proof": "refine ⟨hf.f4, ?_, ?_⟩\n· simp [Rehab118, CauseBefore, hf.f1, hf.f2.1, hf.f2.2]\n· simp [NotFiled, hf.f3.1, hf.f3.2]"
+    "proof": "refine ⟨hf.f4, ?_, ?_⟩\n· simp [Rehab118, CauseBefore, hf.f1, hf.f2, hf.f9]\n· simp [NotFiled, hf.f3, hf.f10]"
    },
    "same_case_doctrine": [
     "penalty_not_140"

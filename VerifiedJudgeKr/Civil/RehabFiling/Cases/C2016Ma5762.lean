@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 공익채권이다
 [s22] 원문: "이 사건 본안소송 제1심의 소송비용 상환청구권은 공익채권으로 보아야 한다"
 
-**미증명** (rule_gap): 근거가 제59조 제2항 후문(관리인이 회생채권과 관계없는 중단된 소송을 수계하면 채무자에 대한 소송비용청구권은 공익채권)인데 규칙의 CommonClaim에는 제179조 제1항과 제121조 제2항만 있다. 관리인이 소송을 수계한 사실(s14)과 그 소송이 회생채권과 관계없다는 점(s19)을 적을 어휘도 없다.
+이 판결이 스스로 세운 법리로 증명함: taken_over_costs
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "채무자회생법 제59조 제2항 전문에 따라" -/
   f1 : w.act = .drba
@@ -33,15 +33,23 @@ structure Findings (w : World) : Prop where
   f2 : w.petition = some 20141030
   /-- [s13] 원문: "2014. 11. 19. 회생절차개시결정을 받아" -/
   f3 : w.commence = some 20141119
+  /-- [s20] 원문: "회생채무자 유니온앤이씨의 관리인인 피신청인이 이 사건 본안소송의 소송절차를 수계하였으므로, 이 사건 본안소송의 상대방인 신청인이 이 사건 본안소송에서 승소한 경우에 회생채무자 유니온앤이씨에 대하여 가지는 소송비용 상환청구권" -/
+  f4 : w.takenOverCosts = some true
+
+theorem holding (w : World) (hf : Findings w) : CommonClaim w := by
+  exact common_of_takenOverCosts w hf.f4
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     petition := some 20141030
-    commence := some 20141119 }
+    commence := some 20141119
+    takenOverCosts := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

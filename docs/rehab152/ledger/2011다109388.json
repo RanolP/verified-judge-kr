@@ -183,7 +183,7 @@
     "main_cause"
    ],
    "status": "proved",
-   "proof": "exact ⟨by simp [CauseBefore, hf.f3, hf.f2], by simp [hf.f1]⟩",
+   "proof": "simp [Rehab118, CauseBefore, hf.f1, hf.f3, hf.f2]",
    "model": "cause := some .guaranty\ncauseBefore := some true",
    "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. 공익채권이 아니라는 원심 판단은 다툰 쟁점이라 전제로 받지 않았다(순환). 회생절차개시일은 판결문에 없다. [s23]의 2014. 8. 25. 개시결정은 상고이유서 제출기간 뒤의 다른 개시결정이라 쓰지 않았다.",
    "same_case_doctrine": [

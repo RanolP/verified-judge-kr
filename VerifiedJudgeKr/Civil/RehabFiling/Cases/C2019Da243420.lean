@@ -64,23 +64,35 @@ namespace I2
 [s23] 원문: "회생절차에서 신고한 내용대로 확정되어 회생채권자표에 기재됨으로써 소의 이익이 없어 부적법하게 되었다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "회생채권으로 신고하였고 피고가 이를 그대로 시인함에 따라 그 내용이 신고한 내용대로 확정되어 회생채권자표에 기재된 사실" -/
   f1 : w.objected = some false
+  /-- [s22] 원문: "원고는 피고에 대한 회생절차에서 2017. 5. 22.자 464,200원의 물품대금채권을 회생채권으로 신고하였고" -/
+  f2 : w.filed = some true
+  /-- [s22] 원문: "2017. 5. 22.자 464,200원의 물품대금채권" -/
+  f3 : w.tax = false
 
-theorem holding (w : World) (hf : Findings w) : ¬ RouteBase w := by
-  exact not_route_of_no_objection w hf.f1
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s24] 원문: "회생채권인 2017. 5. 22.자 464,200원의 물품대금채권" -/
+  a1 : Rehab118 w
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RouteBad w := by
+  exact ⟨Or.inl hf.f2, ha.a1, hf.f3, not_route_of_no_objection w hf.f1⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    objected := some false }
+    objected := some false
+    filed := some true
+    cause := some .contract
+    causeBefore := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Rehab118, CauseBefore]
 
 #assert_no_extra_axioms consistent
 

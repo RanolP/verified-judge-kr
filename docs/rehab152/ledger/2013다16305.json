@@ -140,10 +140,10 @@
    ],
    "goal": "Rehab118 w",
    "doctrines_used": [
-    "main_cause"
+    "content_unfixed"
    ],
    "status": "proved",
-   "proof": "exact ⟨by simp [CauseBefore, hf.f3, hf.f2], by simp [hf.f1]⟩",
+   "proof": "simp [Rehab118, CauseBefore, hf.f1, hf.f3, hf.f2]",
    "model": "cause := some .contract\ncauseBefore := some true",
    "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. ¬ Bilateral까지 말하려면 쌍방 미이행 쌍무계약이 아니라는 판단([s12])을 ¬ reciprocal로 받아야 하는데 그것이 다툰 쟁점이라 순환이다. 공익채권이 아니라는 부분은 증명하지 않았다. 정리절차 개시일은 판결문에 없다.",
    "same_case_doctrine": []

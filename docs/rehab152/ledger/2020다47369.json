@@ -218,10 +218,12 @@
     "main_cause"
    ],
    "status": "proved",
-   "proof": "refine ⟨hf.f5, ⟨?_, ?_⟩, Or.inr hf.f6, Or.inl ?_⟩\n· simp only [CauseBefore, hf.f4, hf.f3]\n· simp only [hf.f1]\n· simp only [NotFiled, hf.f8, hf.f7]",
+   "proof": "refine ⟨hf.f5, ?_, Or.inr hf.f6, Or.inl ?_⟩\n· simp only [Rehab118, hf.f1, CauseBefore, hf.f4, hf.f3]\n· simp only [NotFiled, hf.f8, hf.f7]",
    "model": "cause := some .tort\ncommence := some 20110927\ncauseBefore := some true\nconfirmed := some true\nlisted := some false\nfiled := some false",
-   "note": "약한 목표. Forfeited w는 공익채권이 아니라는 것까지 필요한데 판결문이 각 호의 사실을 말하지 않는다. 원고가 2012. 2. 26. 절차를 알게 되었으나(s15) 심리 관계인집회가 끝난 날이 적혀 있지 않고, s20의 \"특별한 사정도 보이지 않으므로\"는 평가여서 ¬ DueProcess w를 더하지 않았다.",
-   "same_case_doctrine": []
+   "note": "약한 목표. Forfeited w는 공익채권이 아니라는 것 등 예외가 모두 없다는 것까지 필요한데 판결문이 그 사실을 말하지 않는다. 원고가 2012. 2. 26. 절차를 알게 되었으나(s15) 심리 관계인집회가 끝난 날이 적혀 있지 않고, s20의 \"특별한 사정도 보이지 않으므로\"는 평가여서 ¬ DueProcess w를 더하지 않았다.",
+   "same_case_doctrine": [
+    "main_cause"
+   ]
   }
  ]
 }

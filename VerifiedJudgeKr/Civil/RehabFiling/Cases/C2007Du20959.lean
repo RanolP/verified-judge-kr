@@ -33,9 +33,8 @@ structure Findings (w : World) : Prop where
   f3 : w.causeOn = some 20050404
 
 theorem holding (w : World) (hf : Findings w) : ¬ Rehab118 w := by
-  intro h
-  have h1 := h.1
-  simp only [CauseBefore, hf.f2, hf.f3, Before] at h1
+  intro h1
+  simp only [Rehab118, hf.f1, CauseBefore, hf.f2, hf.f3, Before] at h1
   rcases h1 with h1 | ⟨h1, _⟩ <;> revert h1 <;> decide
 
 #assert_no_extra_axioms holding

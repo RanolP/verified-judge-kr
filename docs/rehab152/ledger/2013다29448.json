@@ -184,11 +184,11 @@
    "model": "cause := some .defect\ncauseBefore := some true\nfiled := some false\nlisted := some false\nconfirmed := some true\nunaware := some false\nawareOn := some 20100104",
    "status": "proved",
    "doctrines_used": [
-    "main_cause",
+    "content_unfixed",
     "defect_accrual",
     "due_process"
    ],
-   "note": "원심의 사실인정과 판단을 s12·s17이 수긍했다. 하자가 발생한 날은 판결문 어디에도 없고, 신고는 하지 않아 신고일도 없다. 약한 목표다: 공익채권 등 다른 예외가 없다는 구절이 없어 Forfeited는 증명하지 못한다.",
+   "note": "원심의 사실인정과 판단을 s12·s17이 수긍했다. 하자가 발생한 날은 판결문 어디에도 없고, 신고는 하지 않아 신고일도 없다. 약한 목표다: 공익채권, 회생계획에 따른 존속 등 다른 예외가 없다는 구절이 없어 Forfeited는 증명하지 못한다.",
    "goal": "ForfeitBase w ∧ ¬ DueProcess w",
    "proof": "refine ⟨⟨hf.f5, ?_, Or.inr hf.f4, Or.inl ?_⟩, ?_⟩\n· simp [Rehab118, CauseBefore, hf.f1, hf.f2, hf.f8]\n· simp [NotFiled, hf.f3, hf.f9]\n· intro h\n  have := h.2.1\n  simp [hf.f6] at this",
    "same_case_doctrine": []

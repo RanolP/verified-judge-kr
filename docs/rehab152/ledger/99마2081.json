@@ -126,7 +126,7 @@
    "model": "act := .cra\nfiledOn := some 19981117\nnoObjectionToLate := some true",
    "goal": "SupplementOK w",
    "status": "proved",
-   "proof": "exact Or.inl (Or.inl hf.f3)",
+   "proof": "exact Or.inl (Or.inl ⟨hf.f1, hf.f3⟩)",
    "doctrines_used": [
     "late_no_objection"
    ],

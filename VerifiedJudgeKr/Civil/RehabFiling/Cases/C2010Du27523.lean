@@ -39,10 +39,9 @@ structure Findings (w : World) : Prop where
   f5 : w.dueOn = some 20050725
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w ∧ ¬ TaxCommon w := by
-  refine ⟨⟨?_, ?_⟩, ?_⟩
-  · simp only [CauseBefore, hf.f4, hf.f1, Before]
+  refine ⟨?_, ?_⟩
+  · simp only [Rehab118, hf.f3, CauseBefore, hf.f4, hf.f1, Before]
     exact Or.inl (by decide)
-  · simp only [hf.f3]
   · rintro ⟨_, h⟩
     simp only [NotDue, hf.f5, hf.f1] at h
     rcases h with h | ⟨h, _⟩ <;> revert h <;> decide

@@ -266,9 +266,9 @@
     "statutory_due"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, _, hle⟩ := hf.f3\nrefine ⟨⟨hf.f7, ⟨?_, ?_⟩, Or.inl hf.f1, Or.inl ?_⟩, ?_⟩\n· simp only [CauseBefore, hd, hf.f4]\n  exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))\n· simp only [hf.f2]\n· simp only [NotFiled, hf.f6, hf.f5]\n· rintro ⟨_, hn⟩\n  simp [NotDue, hf.f9, hf.f8] at hn",
+   "proof": "obtain ⟨d, hd, _, hle⟩ := hf.f3\nrefine ⟨⟨hf.f7, ?_, Or.inl hf.f1, Or.inl ?_⟩, ?_⟩\n· simp only [Rehab118, hf.f2, CauseBefore, hd, hf.f4]\n  exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))\n· simp only [NotFiled, hf.f6, hf.f5]\n· rintro ⟨_, hn⟩\n  simp [NotDue, hf.f9, hf.f8] at hn",
    "model": "act := .cra\ncause := some .taxWithheld\ncauseOn := some 19970630\ncommence := some 19980218\nfiled := some false\nconfirmed := some true\nduePassed := some true",
-   "note": "약한 목표. 제208조 제9호가 아니라는 것까지 증명했다. Forfeited w는 다른 공익채권 사유가 없다는 것까지 필요한데 판결문이 말하지 않는다. 원심 인정사실(s14)은 s15가 수긍했다. 신의칙 주장(s21, s22)은 옮기지 않았다.",
+   "note": "약한 목표. 제208조 제9호가 아니라는 것까지 증명했다. Forfeited w는 다른 공익채권 사유 등 예외가 없다는 것까지 필요한데 판결문이 말하지 않는다. 원심 인정사실(s14)은 s15가 수긍했다. 신의칙 주장(s21, s22)은 옮기지 않았다.",
    "same_case_doctrine": []
   }
  ]
