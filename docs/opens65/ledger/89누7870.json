@@ -89,13 +89,13 @@
    },
    "findings": [
     {
-     "name": "f2",
+     "name": "f1",
      "src": "s7",
      "quote": "원고가 1977.8.10.부터",
      "prop": "w.periodFrom = some 19770810"
     },
     {
-     "name": "f3",
+     "name": "f2",
      "src": "s7",
      "quote": "1980.6.30.까지 법제처 소속 구 법제조사위원회의 참사 및 전문위원으로 근무한 기간",
      "prop": "w.periodTo = some 19800630"
@@ -103,11 +103,12 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "note": "파기환송 판결이지만 소급통산 대상이 아니라고 판단했다. 이 판결이 세운 법리로 증명된다.",
+   "note": "파기환송 판결이지만 소급통산 대상이 아니라고 판단했다.",
    "status": "unproved",
    "same_case_doctrine": [],
    "unproved_kind": "other",
-   "unproved_reason": "순환: 참사·전문위원이 대통령령으로 정하는 임시직원인지, 그래서 부칙의 잡급직원·전문직원에서 빠지는지가 다툰 점이다. 규칙의 `temporaryByDecree`를 고르는 것은 그 점에 대한 법원의 판단(s9)을 사실로 받는 것이어서 전제로 쓰지 않았다."
+   "unproved_reason": "순환: 참사·전문위원이 대통령령으로 정하는 임시직원인지, 그래서 부칙의 잡급직원·전문직원에서 빠지는지가 다툰 점이다. 규칙의 `temporaryByDecree`를 고르는 것은 그 점에 대한 법원의 판단(s9)을 사실로 받는 것이어서 전제로 쓰지 않았다.",
+   "model": "periodFrom := some 19770810\nperiodTo := some 19800630"
   }
  ]
 }

@@ -28,13 +28,15 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "원고가 1977.8.10.부터" -/
-  f2 : w.periodFrom = some 19770810
+  f1 : w.periodFrom = some 19770810
   /-- [s7] 원문: "1980.6.30.까지 법제처 소속 구 법제조사위원회의 참사 및 전문위원으로 근무한 기간" -/
-  f3 : w.periodTo = some 19800630
+  f2 : w.periodTo = some 19800630
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    periodFrom := some 19770810
+    periodTo := some 19800630 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
