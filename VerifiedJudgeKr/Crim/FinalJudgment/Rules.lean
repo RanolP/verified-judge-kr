@@ -404,7 +404,8 @@ def ProtectionBar (w : World) : Prop :=
       BeforeCutoff w))
 
 /-- [법리] 검사의 기명날인 또는 서명이 없는 공소장으로 한 공소제기는, 뒤에 보완하지 않으면 무효다
-(2019도17150, 2007도4961). 형사소송법 제57조 제1항, 제254조 제1항. -/
+(2019도17150, 2007도4961). 형사소송법 제57조 제1항, 제254조 제1항. 제57조 제1항은 2008. 1. 1. 시행 법률 제8496호
+(2007. 6. 1. 공포) 전에는 서명날인을 요구하고 기명날인으로 갈음하게 했다(`docs/jeop326/versions.md`). -/
 def SignatureVoid (w : World) : Prop :=
   w.prosecutorSigned = some false ∧ w.signatureCured ≠ some true
 
