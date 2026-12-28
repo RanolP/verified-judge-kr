@@ -239,22 +239,30 @@
      "src": "s31",
      "quote": "공인중개사인 피고로부터 공매 대상 토지에 대해서 취득의 알선 등을 받고",
      "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f3",
+     "src": "s31",
+     "quote": "공매 대상 토지에 대해서 취득의 알선 등을 받고",
+     "prop": "w.auctionAid = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "excess_void"
+    "auction_aid"
    ],
-   "model": "object := some .land\ndealRole := some .intermediary",
+   "model": "object := some .land\ndealRole := some .intermediary\nauctionAid := some true",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "보수 한도가 공매 부동산 취득의 알선에도 적용된다고 했으나, 실제로 준 보수가 한도를 넘는지는 심리하라고 환송했다.",
    "partial": {
-    "goal": "ObjectOk w ∧ ∀ f, w.feeReceived = some f → OverCap w f → ExcessVoid w",
-    "proof": "have ho := objectOk_of w hf.f1 (by simp [Obj.Covered])\nexact ⟨ho, fun f h1 h2 => ⟨ho, f, Or.inr h1, h2⟩⟩"
+    "goal": "ObjectOk w ∧ LiabilityAct w",
+    "proof": "exact ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), Or.inr hf.f3⟩"
    },
-   "note": "공매 알선에 한도가 적용된다는 이 판결의 법리는 규칙에 따로 없다. 규칙의 ExcessVoid는 중개행위인지를 묻지 않고 목적물만 보므로 같은 결과가 난다.",
-   "same_case_doctrine": []
+   "note": "보수 한도가 적용되는 목적물과 행위라는 점까지 증명한다. 한도를 넘었는지는 법원이 정하지 않았다.",
+   "same_case_doctrine": [
+    "auction_aid"
+   ]
   }
  ]
 }

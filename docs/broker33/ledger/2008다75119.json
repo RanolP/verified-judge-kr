@@ -166,27 +166,24 @@
      "src": "s19",
      "quote": "부동산매매계약을 중개하면서",
      "prop": "w.stage = some .forming"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s19",
      "quote": "부동산매매계약을 중개하면서",
-     "prop": "ObjectOk w",
-     "note": "목적물이 중개대상물인지는 다투지 않았다. 토지인지 건물인지는 나오지 않는다"
+     "prop": "w.object = some .realEstate"
     }
    ],
+   "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "규칙(AgreementVoid)은 중개를 업으로 했을 것을 요구한다. 판결문은 원고가 부동산매매계약을 중개했다고만 하고, 원고가 중개업을 했다거나 되풀이했다고 인정한 구절이 없다(법리 문장에만 \"부동산중개업을 하면서\"가 있다).",
    "partial": {
     "goal": "BrokerageAct w ∧ w.registered = some false ∧ w.licensed = some false",
-    "proof": "exact ⟨brokerageAct_of_forming w ha.a1 hf.f3 hf.f4, hf.f2, hf.f1⟩"
+    "proof": "exact ⟨brokerageAct_of_forming w (objectOk_of w hf.f5 (by simp [Obj.Covered])) hf.f3 hf.f4, hf.f2, hf.f1⟩"
    },
-   "model": "licensed := some false\nregistered := some false\ndealRole := some .intermediary\nstage := some .forming\nobject := some .building",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ObjectOk, Obj.Covered]",
+   "model": "licensed := some false\nregistered := some false\ndealRole := some .intermediary\nstage := some .forming\nobject := some .realEstate",
    "same_case_doctrine": []
   }
  ]

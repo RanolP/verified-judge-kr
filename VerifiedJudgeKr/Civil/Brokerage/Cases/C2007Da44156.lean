@@ -55,20 +55,29 @@ namespace I2
 법원의 결론: 주의의무 위반이 없다
 [s51] 원문: "중개업자로서의 선량한 관리자의 주의와 신의성실 의무를 다하였다고 봄이 상당하고, 거기서 더 나아가 위 피고들에게 이 사건 매도증서가 위조되었을 가능성이 높다는 취지의 문서감정서와 위 탄원서의 제출 사실 및 독립당사자참가신청 사실까지 확인·설명할 의무가 있다거나 그와 같은 의무 위반으로 인하여 원고에게 손해를 발생하게 하였다고 보기는 어렵다"
 
-**미증명** (rule_conflict): 규칙은 권리관계(소송을 포함한다)에 관한 사항이면 언제나 확인·설명할 사항으로 두고, 취득하려는 의뢰인에게 설명하지 않았으면 위반으로 본다. 피고들은 문서감정서·탄원서의 제출 사실 등을 몰랐다고 인정되어(s41) 이를 설명하지 않은 셈이므로 규칙대로면 위반이 된다. 법원은 소송 관계인의 도움 없이 쉽게 확인할 수 없는 사항까지 설명할 의무는 없고 변호사의 설명을 듣고 판결문·감정서를 보게 한 것으로 의무를 다했다고 보았는데, 규칙에 이 한계가 없다
+**미증명** (vocab_gap): 순환: 소송자료의 제출 사실까지 확인·설명할 의무가 있는지가 바로 다투어진 점인데, 규칙은 그 사항이 설명할 사항인지에 관한 평가(dutyItem)를 그대로 요구한다. 의무 위반이 없다는 결론에는 다른 모습의 위반이 없다는 평가(otherBreach의 부정)도 필요한데 그것도 결론 자체다
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s41] 원문: "토지소송에서 이 사건 매도증서가 위조되었을 가능성이 높다는 취지의 문서감정서가 제출된 점" -/
-  f1 : w.item = some .rights
+  /-- [s49] 원문: "이를 쉽게 확인할 수도 없다는 점" -/
+  f1 : w.item = some .other
   /-- [s34] 원문: "토지소송이 토지사기단에 의한 소송사기라는 내용의 탄원서가 제출된 사실을 매수인인 원고에게" -/
   f2 : w.clientSide = some .acquirer
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ w.dutyItem → ¬ ExplanationBreach w := by
+  intro h b
+  have d := b.1
+  simp only [DutyItem, hf.f1] at d
+  exact h d
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := some .rights
+    item := some .other
     clientSide := some .acquirer }
 
 theorem consistent : Findings model := by

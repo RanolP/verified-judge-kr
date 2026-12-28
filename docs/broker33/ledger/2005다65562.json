@@ -156,8 +156,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "중개를 한 날이 판결문에 없어, 사무소 제공 책임 조항이 생긴 뒤의 행위라는 요건(actDate)을 채울 수 없다.",
    "partial": {
-    "goal": "(∃ d, w.actDate = some d ∧ 19931227 ≤ d) → BrokerLiable w",
-    "proof": "exact fun h => ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6), hf.f7, ha.a1, ha.a2, h⟩⟩"
+    "goal": "w.defendant = some .broker ∧ w.placeProvided = some true ∧ w.actor = some .outsider ∧ LiabilityAct w ∧ w.victim = some .party ∧ w.damage ∧ w.causation",
+    "proof": "exact ⟨hf.f1, hf.f2, hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6), hf.f7, ha.a1, ha.a2⟩"
    },
    "note": "효성아파트에 관한 사용자책임(민법 제756조)은 영역 밖이라 쟁점으로 두지 않았다. 분양권을 동·호수가 정해진 것으로 옮긴 것은 해석의 여지가 있다.",
    "same_case_doctrine": []

@@ -91,6 +91,25 @@
      "quote": "부동산의 매매중개에 따른 사례금으로 액면금 1억 원인 당좌수표 1장을 교부받은",
      "prop": "w.feeReceived = some 100000000",
      "note": "당좌수표를 받은 때에 금품을 받은 것이 된다는 이 판결의 법리(s7)에 따라 액면금으로 적었다. 뒤에 부도·반환되었다고 받은 사실이 없어지지는 않는다"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "그 소유 부동산의 매매중개에 따른 사례금으로",
+     "prop": "w.object = some .realEstate"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "그 소유 부동산의 매매중개에 따른 사례금으로",
+     "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "그 소유 부동산의 매매중개에 따른 사례금으로",
+     "prop": "w.stage = some .forming",
+     "note": "매매의 중개다"
     }
    ],
    "assessments": [
@@ -105,15 +124,15 @@
    "doctrines_used": [
     "any_name"
    ],
-   "model": "charge := some .overFee\nfeeReceived := some 100000000\ncapStated := some 1",
+   "model": "charge := some .overFee\nfeeReceived := some 100000000\ncapStated := some 1\nobject := some .realEstate\ndealRole := some .intermediary\nstage := some .forming",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "피고인이 중개업자 등의 지위에 있다는 구절이 없고, 목적물도 “그 소유 부동산”이라고만 해 토지인지 건축물인지 말하지 않는다. 중개업자 지위와 중개대상물 요건을 채울 수 없다",
+   "unproved_reason": "피고인이 중개업자 등의 지위에 있다는 구절(isBrokerEtc)이 없다. 나머지 요건은 끌어낼 수 있다",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨1, rfl, by decide⟩⟩⟩",
    "partial": {
-    "goal": "∃ f, w.feeReceived = some f ∧ OverCap w f",
-    "proof": "exact ⟨100000000, hf.f2, ha.a1⟩"
+    "goal": "ObjectOk w ∧ LiabilityAct w ∧ ∃ f, w.feeReceived = some f ∧ OverCap w f",
+    "proof": "have ho : ObjectOk w := objectOk_of w hf.f3 (by simp [Obj.Covered])\nexact ⟨ho, Or.inl (brokerageAct_of_forming w ho hf.f4 hf.f5), 100000000, hf.f2, ha.a1⟩"
    },
-   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨Or.inl ⟨1, rfl, by decide⟩⟩⟩",
    "same_case_doctrine": [
     "any_name"
    ]

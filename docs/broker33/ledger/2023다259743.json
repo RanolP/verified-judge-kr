@@ -186,9 +186,11 @@
    "model": "item := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false",
    "status": "proved",
    "goal": "ExplanationBreach w",
-   "proof": "exact ⟨by simp [DutyItem, hf.f1], hf.f2, hf.f3⟩",
+   "proof": "exact ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩",
    "note": "의무 위반 여부만을 쟁점으로 함(책임 전체는 -2)",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "other_tenancies"
+   ]
   },
   {
    "id": "2023다259743-2",

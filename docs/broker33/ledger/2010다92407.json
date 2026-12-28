@@ -278,15 +278,26 @@
      "src": "s15",
      "quote": "원고들로부터 각 전세보증금을 지급받아 이를 편취한 사실",
      "prop": "w.misappropriated = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s30",
+     "quote": "소외 1의 고의의 불법행위를 원인으로 하여",
+     "prop": "w.defendantIsCulprit = some true",
+     "note": "공제계약을 체결한 중개업자 쪽(소외 3 회사의 대표이사 소외 1)을 기준으로 적었다. 편취 사실은 s15에 있다"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "defendant := some .association\nmisappropriated := some true",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 청구받은 사람이 스스로 고의의 불법행위를 했거나 가담했는지로 가른다. 이 판결은 가담하지 않은 협회가 청구받았어도 중개업자의 고의의 불법행위를 원인으로 한 공제금 청구이면 과실상계를 하지 않는다고 했는데, 그 법리가 규칙에 없다.",
-   "same_case_doctrine": []
+   "goal": "¬ Offset w",
+   "doctrines_used": [
+    "offset_pool"
+   ],
+   "status": "proved",
+   "model": "defendant := some .association\nmisappropriated := some true\ndefendantIsCulprit := some true",
+   "proof": "intro h\nhave h2 := h.2\nrw [hf.f3] at h2\ncases h2",
+   "same_case_doctrine": [
+    "offset_pool"
+   ]
   }
  ]
 }

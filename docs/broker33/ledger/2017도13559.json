@@ -184,17 +184,11 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "goodwill"
-   ],
+   "doctrines_used": [],
    "model": "charge := some .overFee\ndealRole := some .intermediary\nfeeActuallyReceived := some true",
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "금전채권을 가리키는 목적물 값이 없고, 포괄해서 받은 돈 가운데 중개수수료가 얼마인지 특정할 수 없다는 사실을 전제로 적을 방법이 없다(feeReceived = none은 전제로 받을 수 없다).",
-   "partial": {
-    "goal": "(∀ f, w.feeReceived ≠ some f) → ¬ Violation w",
-    "proof": "intro h\nsimp only [Violation, hf.f1]\nrintro ⟨_, _, f, h1, _⟩\nexact h f h1"
-   },
+   "unproved_reason": "이 거래는 금전채권의 매매와 근저당권의 이전이 함께 이루어진 것이고, 법원은 근저당권 이전 부분의 수수료는 규율대상으로 보면서 그 금액을 특정할 수 없다고 했다. 목적물 전체를 monetaryClaim으로 적으면 이 부분을 빠뜨리게 되고, 금액을 특정할 수 없다는 사실은 전제로 적을 방법이 없다(feeReceived = none은 받을 수 없다).",
    "note": "심리미진도 함께 지적한 파기환송이지만 유죄로 본 원심이 법리오해라고 분명히 말했으므로 그 결론을 적었다.",
    "same_case_doctrine": []
   }

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 중개업자의 확인·설명의무 등 주의의무 위반이 있다
 [s28] 원문: "참가인이 개업공인중개사로서 준수하여야 할 선량한 관리자의 주의의무를 다하였다고 볼 수 없고"
+
+이 판결이 스스로 세운 법리로 증명함: refusal_not_enough
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.explained = some false
 
 theorem holding (w : World) (hf : Findings w) : DutyBreach w := by
-  exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, hf.f3⟩
+  exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -87,7 +89,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : w.defendant = some .association ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party := by
   exact ⟨hf.f9, Or.inl hf.f4,
     Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f5 (by simp [Obj.Covered])) hf.f6 hf.f7),
-    Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, hf.f3⟩)), hf.f8⟩
+    Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩)), hf.f8⟩
 
 #assert_no_extra_axioms partial_holding
 

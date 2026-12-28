@@ -177,21 +177,20 @@
     {
      "name": "f6",
      "src": "s13",
-     "quote": "소외 2가 위 아파트 1001호의 소유자이니 아무 걱정하지 말라고 안심시킨 다음",
-     "prop": "w.wrongInfo = some true",
-     "note": "분양받은 사람은 소외 1이고(s10) 소외 2는 진정한 소유자가 아니었다(s19)"
+     "quote": "소외 2의 권리를 확인해 보지 않은 채",
+     "prop": "w.item = some .rights"
     },
     {
      "name": "f7",
-     "src": "s13",
-     "quote": "소외 2의 권리를 확인해 보지 않은 채 소외 2의 말만 믿고",
-     "prop": "w.verified = some false"
+     "src": "s14",
+     "quote": "위 아파트 1001호의 가액을 1억 8,000만 원으로 평가하여 소외 2로부터 양도받는 대신",
+     "prop": "w.clientSide = some .acquirer"
     },
     {
      "name": "f8",
-     "src": "s19",
-     "quote": "만연히 피고의 말만을 믿고 섣불리 계약을 체결한",
-     "prop": "w.reliedOn = some true"
+     "src": "s13",
+     "quote": "피고는 소외 2의 권리를 확인해 보지 않은 채 소외 2의 말만 믿고",
+     "prop": "w.investigated = some false"
     },
     {
      "name": "f9",
@@ -209,17 +208,17 @@
      "note": "피고의 상고이유는 상당인과관계뿐이고 손해의 발생은 다투지 않았다"
     }
    ],
-   "model": "defendant := some .broker\nactor := some .broker\nobject := some .designatedUnit\ndealRole := some .intermediary\nstage := some .forming\nwrongInfo := some true\nverified := some false\nreliedOn := some true\nvictim := some .party\ndamage := True",
+   "model": "defendant := some .broker\nactor := some .broker\nobject := some .designatedUnit\ndealRole := some .intermediary\nstage := some .forming\nitem := some .rights\nclientSide := some .acquirer\ninvestigated := some false\nvictim := some .party\ndamage := True",
    "doctrines_used": [
     "future_building",
-    "misinformation"
+    "true_owner"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 피고가 상고심에서 다툰 것이 상당인과관계인데, 인과관계는 법원의 결론으로만 나오고 규칙에 이를 사실에서 끌어내는 길이 없다. 인과관계를 뺀 나머지 요건은 모두 증명했다.",
    "partial": {
-    "goal": "w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party ∧ w.damage",
-    "proof": "exact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f3 (by simp [Obj.Covered])) hf.f4 hf.f5), Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f6, hf.f7, hf.f8⟩))), hf.f9, ha.a1⟩"
+    "goal": "w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ ExplanationBreach w ∧ Fault w ∧ w.victim = some .party ∧ w.damage",
+    "proof": "have hb : ExplanationBreach w := ⟨by simp [DutyItem, hf.f6], hf.f7, Or.inr hf.f8⟩\nexact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f3 (by simp [Obj.Covered])) hf.f4 hf.f5), hb, Or.inr (Or.inl (Or.inl hb)), hf.f9, ha.a1⟩"
    },
    "same_case_doctrine": []
   },

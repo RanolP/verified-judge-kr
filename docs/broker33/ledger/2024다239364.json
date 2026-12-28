@@ -221,22 +221,32 @@
      "src": "s10",
      "quote": "원고는 공인중개사인 피고 1의 중개로 2020. 5. 16. 소외 1과 이 사건 부동산에 관하여 매매대금 2억 8,000만 원의 매매계약",
      "prop": "w.actDate = some 20200516"
+    },
+    {
+     "name": "f4",
+     "src": "s23",
+     "quote": "이 사건 약정의 법적 성격",
+     "prop": "w.item = some .legalNature",
+     "note": "설명하지 않았다고 문제 된 사항이 무엇인지만 옮겼다(매수인이 임대차보증금 반환채무를 인수하는 약정, s10)"
     }
    ],
    "assessments": [],
    "doctrines_used": [
+    "legal_nature",
     "misinformation"
    ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: ¬ DutyBreach에는 규칙이 담지 않은 다른 위반(otherBreach)이 없다는 전제가 필요한데, 그 말은 다투어진 결론(제29조 제1항 위반이 아니다)뿐이다. 채무인수의 법적 성격을 가리는 일은 법률사무여서 설명할 의무가 없다는 이 판결의 법리도 규칙에 없다.",
+   "unproved_reason": "순환: ¬ DutyBreach에는 규칙이 담지 않은 다른 위반(otherBreach)과 중개하지 않은 계약서의 작성이 없다는 전제가 필요한데, 그 말은 다투어진 결론(제29조 제1항 위반이 아니다)뿐이다.",
    "partial": {
-    "goal": "¬ ExplanationBreach w ∧ ¬ MisinformationBreach w",
-    "proof": "refine ⟨fun h => ?_, fun h => ?_⟩\n· have := h.2.1; simp [hf.f1] at this\n· have := h.1; simp [hf.f2] at this"
+    "goal": "¬ DutyItem w ∧ ¬ ExplanationBreach w ∧ ¬ MisinformationBreach w",
+    "proof": "have hd : ¬ DutyItem w := by simp [DutyItem, hf.f4]\nrefine ⟨hd, fun h => hd h.1, fun h => ?_⟩\nhave := h.1\nsimp [hf.f2] at this"
    },
-   "model": "clientSide := some .transferor\nwrongInfo := some false\nactDate := some 20200516",
-   "note": "부분 증명에서 설명의무 위반이 아닌 이유는 의뢰인이 매도인이기 때문이다. 법원이 든 이유(설명할 사항이 아님)와 다르다.",
-   "same_case_doctrine": []
+   "model": "clientSide := some .transferor\nwrongInfo := some false\nactDate := some 20200516\nitem := some .legalNature",
+   "note": "부분 증명은 법원이 든 두 이유(설명할 사항이 아님, 그릇된 정보를 제공하지 않음)를 따른다. 앞의 것은 이 판결 자신의 법리다.",
+   "same_case_doctrine": [
+    "legal_nature"
+   ]
   }
  ]
 }

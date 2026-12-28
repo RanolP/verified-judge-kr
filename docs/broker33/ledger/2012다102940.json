@@ -206,7 +206,7 @@
     "goal": "w.followThroughPlanned → BrokerageAct w",
     "proof": "exact fun h => ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), hf.f2, Or.inr (Or.inl ⟨hf.f3, h⟩)⟩"
    },
-   "note": "부분 명제는 다투어진 평가를 조건으로 남긴 조건문이다",
+   "note": "부분 명제는 다투어진 평가를 조건으로 남긴 조건부 명제다",
    "same_case_doctrine": [
     "follow_through"
    ]
@@ -290,7 +290,7 @@
     "goal": "w.followThroughPlanned → w.negligent → BrokerLiable w",
     "proof": "exact fun h n => ⟨hf.f4, Or.inl ⟨Or.inl hf.f5, Or.inl ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), hf.f2, Or.inr (Or.inl ⟨hf.f3, h⟩)⟩,\n  Or.inr (Or.inr n), hf.f6, ha.a1, ha.a2⟩⟩"
    },
-   "note": "부분 명제는 다투어진 두 평가를 조건으로 남긴 조건문이다. 지연손해금 기산일과 손해액 산정방식은 영역 밖이라 뺐다",
+   "note": "부분 명제는 다투어진 두 평가를 조건으로 남긴 조건부 명제다. 지연손해금 기산일과 손해액 산정방식은 영역 밖이라 뺐다",
    "same_case_doctrine": [
     "follow_through"
    ]

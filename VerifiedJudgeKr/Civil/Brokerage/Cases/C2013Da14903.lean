@@ -75,7 +75,7 @@ structure Findings (w : World) : Prop where
   f3 : w.explained = some false
 
 theorem holding (w : World) (hf : Findings w) : DutyBreach w := by
-  exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, hf.f3⟩
+  exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 

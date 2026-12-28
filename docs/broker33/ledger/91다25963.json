@@ -99,11 +99,17 @@
      "src": "s9",
      "quote": "원고에게 매도하는 매매계약을 체결하고",
      "prop": "w.victim = some .party"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "이 사건 각 부동산에 관하여 평당 금 7,000원씩에 매도의뢰받은 부동산",
+     "prop": "w.object = some .realEstate"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "requested := some true\nvictim := some .party",
+   "model": "object := some .realEstate\nrequested := some true\nvictim := some .party",
    "note": "파기환송이지만 불법행위가 된다고 분명히 말함. 매도의뢰가액을 숨긴 사실을 거짓말(falseStatement)로 옮기지 않음",
    "status": "unproved",
    "unproved_kind": "rule_gap",

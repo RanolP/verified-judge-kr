@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 손해배상책임(공제금 지급책임)이 있다
 [s8] 원문: "중개행위에 포함된다고 판단한 것은 정당하고"
-
-**미증명** (no_facts): 목적물이 "이 사건 부동산"으로만 적혀 있어 토지인지 건축물인지 알 수 없고, 중개대상물이라는 별도의 판단 구절도 없다. 사회통념상 중개행위라는 판단은 쟁점의 결론이라 전제로 받지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "스타부동산중개컨설팅의 중개로 소외 1, 2에게 이 사건 부동산을" -/
   f1 : w.dealRole = some .intermediary
@@ -37,13 +35,13 @@ structure Findings (w : World) : Prop where
   f4 : w.salePrice = some 285000000
   /-- [s15] 원문: "소외 1, 2에게 이 사건 부동산을 285,000,000원에 매도하기로 하는" -/
   f5 : w.clientSide = some .transferor
+  /-- [s15] 원문: "이 사건 부동산을 285,000,000원에 매도하기로 하는" -/
+  f6 : w.object = some .realEstate
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w → BrokerageAct w := by
-  intro h
-  exact brokerageAct_of_forming w h hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : BrokerageAct w := by
+  exact brokerageAct_of_forming w (objectOk_of w hf.f6 (by simp [Obj.Covered])) hf.f1 hf.f2
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -52,10 +50,11 @@ def model : World :=
     stage := some .forming
     actDate := some 20100913
     salePrice := some 285000000
-    clientSide := some .transferor }
+    clientSide := some .transferor
+    object := some .realEstate }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

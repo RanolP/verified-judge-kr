@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 규칙(AgreementVoid)은 중개를 업으로 했을 것을 요구한다. 판결문은 원고가 부동산매매계약을 중개했다고만 하고, 원고가 중개업을 했다거나 되풀이했다고 인정한 구절이 없다(법리 문장에만 "부동산중개업을 하면서"가 있다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "공인중개사 자격이 없는 원고" -/
   f1 : w.licensed = some false
@@ -35,15 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.dealRole = some .intermediary
   /-- [s19] 원문: "부동산매매계약을 중개하면서" -/
   f4 : w.stage = some .forming
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "부동산매매계약을 중개하면서" -/
-  a1 : ObjectOk w
+  f5 : w.object = some .realEstate
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : BrokerageAct w ∧ w.registered = some false ∧ w.licensed = some false := by
-  exact ⟨brokerageAct_of_forming w ha.a1 hf.f3 hf.f4, hf.f2, hf.f1⟩
+theorem partial_holding (w : World) (hf : Findings w) : BrokerageAct w ∧ w.registered = some false ∧ w.licensed = some false := by
+  exact ⟨brokerageAct_of_forming w (objectOk_of w hf.f5 (by simp [Obj.Covered])) hf.f3 hf.f4, hf.f2, hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -54,10 +51,10 @@ def model : World :=
     registered := some false
     dealRole := some .intermediary
     stage := some .forming
-    object := some .building }
+    object := some .realEstate }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ObjectOk, Obj.Covered]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

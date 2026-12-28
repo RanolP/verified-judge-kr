@@ -25,21 +25,24 @@ namespace I1
 **미증명** (rule_gap): 매도의뢰가액을 숨기고 훨씬 높은 값에 팔아 차액을 나누어 가진 행위가 금지행위 규정에 비추어 민법 제750조의 불법행위가 된다는 법리가 규칙에 없다(규칙의 책임은 제30조와 고용인 책임뿐). 피고가 중개업자인지 보조원인지도 판결문에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "매도의뢰받은 부동산을 평당 금 15,000원에" -/
   f1 : w.requested = some true
   /-- [s9] 원문: "원고에게 매도하는 매매계약을 체결하고" -/
   f2 : w.victim = some .party
+  /-- [s9] 원문: "이 사건 각 부동산에 관하여 평당 금 7,000원씩에 매도의뢰받은 부동산" -/
+  f3 : w.object = some .realEstate
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    object := some .realEstate
     requested := some true
     victim := some .party }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

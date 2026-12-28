@@ -160,19 +160,26 @@
      "src": "s14",
      "quote": "아파트의 당첨권에 대한 매매를 알선하는 행위는",
      "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f3",
+     "src": "s19",
+     "quote": "이 사건과 같은 분양권의 매매규제",
+     "prop": "w.object = some .designatedUnit",
+     "note": "법원이 거래한 것을 당첨권·분양권이라고 불렀다. 동·호수가 정해졌다는 말은 원심의 설시(s11)에만 있다. 증서인지에 대한 결론은 옮기지 않았다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "charge := some .bannedPaper\ndealRole := some .intermediary",
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 분양권이 제15조 제4호의 증서에 드는지가 바로 다투어진 점인데, 규칙은 이를 paperBanned 판단으로만 받고 목적물의 사실(분양권)에서 정하지 않는다.",
-   "partial": {
-    "goal": "¬ w.paperBanned → ¬ Violation w",
-    "proof": "intro h\nsimp only [Violation, hf.f1]\nexact fun v => h v.2.1"
-   },
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "future_building"
+   ],
+   "model": "charge := some .bannedPaper\ndealRole := some .intermediary\nobject := some .designatedUnit",
+   "status": "proved",
+   "goal": "¬ Violation w",
+   "proof": "simp [Violation, hf.f1, hf.f3]",
+   "same_case_doctrine": [
+    "future_building"
+   ]
   }
  ]
 }

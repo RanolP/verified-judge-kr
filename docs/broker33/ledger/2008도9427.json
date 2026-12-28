@@ -111,8 +111,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "공소가 제기된 죄가 무등록 중개업인지 초과 보수인지 판결문에 나오지 않아 charge를 정할 수 없다. 목적물이 중개대상물이 아니라는 점은 증명된다.",
    "partial": {
-    "goal": "¬ BrokerageAct w ∧ (w.charge = some .unregistered ∨ w.charge = some .overFee → ¬ Violation w)",
-    "proof": "have ho := not_objectOk_of w hf.f1 (by simp [Obj.Covered])\nhave hb := not_brokerageAct_of_object w ho\nrefine ⟨hb, ?_⟩\nrintro (hc | hc) <;> simp only [Violation, hc]\n· exact fun v => hb v.2.2.1\n· exact fun v => ho v.2.1"
+    "goal": "¬ ObjectOk w ∧ ¬ BrokerageAct w",
+    "proof": "have ho := not_objectOk_of w hf.f1 (by simp [Obj.Covered])\nexact ⟨ho, not_brokerageAct_of_object w ho⟩"
    },
    "same_case_doctrine": [
     "real_estate_only"

@@ -228,9 +228,7 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "brokerage_objective"
-   ],
+   "doctrines_used": [],
    "model": "object := some .building\nstage := some .forming",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
@@ -239,6 +237,7 @@
     "goal": "w.dealRole = some .intermediary → BrokerageAct w",
     "proof": "intro h\nexact brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) h hf.f2"
    },
+   "note": "부분 증명은 조건부다. 알선했는지(dealRole)가 다투어진 점이다.",
    "same_case_doctrine": []
   }
  ]

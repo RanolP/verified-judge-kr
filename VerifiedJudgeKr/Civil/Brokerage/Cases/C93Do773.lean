@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금지행위에 해당하지 않는다(죄가 성립하지 않는다)
 [s12] 원문: "부동산중개업법 제15조 제4호 소정의 부동산 임대, 분양 등과 관련이 있는 증서라고 볼 수 없다"
 
-**미증명** (vocab_gap): 순환: 분양계약서가 금지된 증서인지가 쟁점이고 규칙은 그 평가(paperBanned)를 그대로 요구한다. 개별 상가의 매매계약서일 뿐이라는 사실(s11)을 옮길 값 필드가 없다. 피고인이 상가를 매수한 당사자라는 사실로 중개가 아니라고 해 결론에 이를 수도 있으나, 그것은 법원의 이유가 아니어서 쓰지 않았다
+**미증명** (vocab_gap): 순환: 분양계약서가 금지된 증서인지가 쟁점이고 규칙은 그 평가(paperBanned)를 그대로 요구한다. 개별 상가의 매매계약서일 뿐이라는 사실(s11)을 옮길 값 필드가 없다
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,7 +34,10 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : ¬ w.paperBanned → ¬ Violation w := by
   intro h v
   simp only [Violation, hf.f1] at v
-  exact h v.2.1
+  have p := v.2.2
+  split at p
+  · exact p
+  · exact h p
 
 #assert_no_extra_axioms partial_holding
 

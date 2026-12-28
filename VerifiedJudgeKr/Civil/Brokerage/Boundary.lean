@@ -12,11 +12,12 @@ namespace VJK.Civil.Brokerage.Boundary
 def shop (fee : Won) : World :=
   { World.base with
     object := some .building, nonHousing := some true, salePrice := some 100000000, actDate := some 20100101
+    dealRole := some .intermediary, stage := some .forming
     feeReceived := some fee }
 
 /-- 1천분의 9 바로 그 금액(90만원)은 한도 안이다. -/
 example : ¬ ExcessVoid (shop 900000) := by
-  rintro ⟨_, f, hf, hc | ⟨_, a, t, ha, _, _, hlt⟩⟩
+  rintro ⟨_, _, f, hf, hc | ⟨_, a, t, ha, _, _, hlt⟩⟩
   · obtain ⟨c, hc, _⟩ := hc; simp [shop, World.base] at hc
   · simp [shop, World.base] at hf
     rcases ha with ha | ⟨d, m, t, hd, _⟩
@@ -25,7 +26,8 @@ example : ¬ ExcessVoid (shop 900000) := by
 
 /-- 1원이라도 넘으면 넘는 부분이 무효다. -/
 example : ExcessVoid (shop 900001) :=
-  ⟨by simp [ObjectOk, shop, Obj.Covered], 900001, Or.inr rfl,
+  ⟨by simp [ObjectOk, shop, Obj.Covered],
+    Or.inl (brokerageAct_of_forming _ (by simp [ObjectOk, shop, Obj.Covered]) rfl rfl), 900001, Or.inr rfl,
     Or.inr ⟨rfl, 100000000, 20100101, Or.inl rfl, rfl, by decide, by decide⟩⟩
 
 /-- 권리금만의 거래에는 한도가 없다. -/
@@ -86,8 +88,9 @@ example : ¬ FinedUnderAct (fined 2999999) := by
 
 /-- 말하지 않은 사실에서 결론이 나오지 않는다: 등록 여부만 아는 세계 가운데 약정이 무효인 것도 아닌 것도 있다. -/
 example : (∃ w, w.registered = some false ∧ AgreementVoid w) ∧ (∃ w, w.registered = some false ∧ ¬ AgreementVoid w) :=
-  ⟨⟨{ World.base with registered := some false, licensed := some false, object := some .land, pattern := some .repeated },
-      rfl, by simp [AgreementVoid, ObjectOk, Obj.Covered, Business]⟩,
+  ⟨⟨{ World.base with registered := some false, licensed := some false, object := some .land, pattern := some .repeated,
+                          dealRole := some .intermediary, stage := some .forming },
+      rfl, by simp [AgreementVoid, BrokerageAct, ObjectOk, Obj.Covered, Business]⟩,
    ⟨{ World.base with registered := some false, pattern := some .casualOnce }, rfl, not_agreementVoid_of_once _ rfl⟩⟩
 
 /-- 고의로 횡령했더라도 자신이 당사자인 거래면 중개업자의 제30조 책임은 서지 않는다(경매 알선이 아니라고 인정된 경우). -/
@@ -101,5 +104,20 @@ example (w : World) (h : w.dealRole = some .principal) (ha : w.auctionAid = some
 example (w : World) (h : w.victimCareless) (hd : w.defendantIsCulprit = some false) : Offset w := ⟨h, hd⟩
 example (w : World) (hd : w.defendantIsCulprit = some true) : ¬ Offset w := by
   rintro ⟨_, h⟩; rw [hd] at h; cases h
+
+/-- 채무인수의 법적 성격은 설명할 사항이 아니다. 조사하지 않은 것만으로도 의무 위반이 된다. -/
+example (w : World) (h : w.item = some .legalNature) : ¬ ExplanationBreach w := by
+  rintro ⟨d, _⟩; simp [DutyItem, h] at d
+example (w : World) (h : w.item = some .rights) (hs : w.clientSide = some .acquirer)
+    (hi : w.investigated = some false) : ExplanationBreach w :=
+  ⟨by simp [DutyItem, h], hs, Or.inr hi⟩
+
+/-- 분양대행처럼 중개행위가 아닌 일의 대가는 한도를 넘어도 초과 보수가 아니다(경매 알선도 아니라고 인정된 경우). -/
+example (w : World) (hc : w.charge = some .overFee) (h : ¬ BrokerageAct w) (ha : w.auctionAid = some false) :
+    ¬ Violation w := by
+  simp only [Violation, hc]
+  rintro ⟨_, _, b | b, _⟩
+  · exact h b
+  · rw [ha] at b; cases b
 
 end VJK.Civil.Brokerage.Boundary

@@ -158,12 +158,12 @@
    "model": "item := some .rights\nclientSide := some .acquirer",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "법원은 신탁의 법적 의미와 효과를 \"성실하고 정확하게 설명하였다고 볼 자료는 없다\"고만 했고, 설명하지 않았다고 인정하지는 않았다(결론도 \"볼 여지가 있다\"이고 심리미진으로 파기환송). explained = some false는 구절보다 더 말하는 것이다. 신탁관계가 설명할 사항이고, 설명하지 않았으면 의무 위반이라는 점은 부분 증명한다.",
+   "unproved_reason": "법원은 신탁의 법적 의미와 효과를 \"성실하고 정확하게 설명하였다고 볼 자료는 없다\"고만 했고, 설명하지 않았다고 인정하지는 않았다(결론도 \"볼 여지가 있다\"이고 심리미진으로 파기환송). explained = some false나 investigated = some false는 구절보다 더 말하는 것이고, 그 점이 바로 다툼이다. 신탁관계가 설명할 사항이고, 조사·설명하지 않았으면 의무 위반이라는 점은 부분 증명한다.",
    "partial": {
-    "goal": "DutyItem w ∧ (w.explained = some false → ExplanationBreach w)",
+    "goal": "DutyItem w ∧ (w.explained = some false ∨ w.investigated = some false → ExplanationBreach w)",
     "proof": "have h : DutyItem w := by simp [DutyItem, hf.f1]\nexact ⟨h, fun e => ⟨h, hf.f2, e⟩⟩"
    },
-   "note": "결론은 \"볼 여지가 있다\"로 유보되어 있으나, 원심의 주의의무 판단을 법리로 배척했으므로 breach로 적었다(해석 확신 낮음)",
+   "note": "결론은 \"볼 여지가 있다\"로 유보되어 있으나, 원심의 주의의무 판단을 법리로 배척했으므로 breach로 적었다(해석 확신 낮음). 부분 명제는 조건부",
    "same_case_doctrine": []
   },
   {

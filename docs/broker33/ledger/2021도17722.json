@@ -309,14 +309,12 @@
    "doctrines_used": [
     "future_building"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "동·호수가 특정된 분양권의 매매 알선은 건축물의 중개이고 제33조 제5호의 증서 매매 중개가 아니라는 법리가 규칙에 없다. 규칙은 증서 해당 여부를 paperBanned 판단으로만 받는데, 그것이 바로 다투어진 점이어서 전제로 받으면 순환이다. 건축물의 중개에 해당한다는 부분만 증명했다.",
-   "partial": {
-    "goal": "BrokerageAct w ∧ w.object = some .designatedUnit",
-    "proof": "exact ⟨brokerageAct_of_forming w (objectOk_of w hf.f2 (by simp [Obj.Covered])) hf.f3 hf.f4, hf.f2⟩"
-   },
-   "same_case_doctrine": []
+   "status": "proved",
+   "goal": "¬ Violation w",
+   "proof": "simp [Violation, hf.f1, hf.f2]",
+   "same_case_doctrine": [
+    "future_building"
+   ]
   }
  ]
 }

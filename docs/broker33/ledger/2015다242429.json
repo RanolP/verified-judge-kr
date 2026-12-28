@@ -259,14 +259,15 @@
     }
    ],
    "doctrines_used": [
-    "exploiter_no_offset"
+    "offset_employee"
    ],
    "model": "defendant := some .employee\ndefendantIsCulprit := some false\nvictimCareless := True",
    "status": "proved",
    "goal": "Offset w",
    "proof": "exact ⟨ha.a1, hf.f2⟩",
-   "note": "이 판결 자신의 법리: 과실로 공동불법행위를 한 중개보조원은 고의의 공동불법행위자가 있어도 과실상계를 받을 수 있다. rules.json의 sources에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "offset_employee"
+   ]
   },
   {
    "id": "2015다242429-3",

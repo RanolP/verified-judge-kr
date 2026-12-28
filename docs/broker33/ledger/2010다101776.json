@@ -296,16 +296,21 @@
      "name": "f2",
      "src": "s38",
      "quote": "소외 1의 고의의 불법행위를 원인으로 하여",
-     "prop": "w.misappropriated = some true"
+     "prop": "w.defendantIsCulprit = some true",
+     "note": "소외 1은 공제에 가입한 중개업자다(s11, s17). 협회가 아니라 중개업자를 기준으로 적는다"
     }
    ],
    "assessments": [],
-   "model": "defendant := some .association\nmisappropriated := some true",
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 고의로 불법행위를 한 중개업자가 과실상계를 주장할 수 없다는 법리를 그 책임을 보증하는 협회에 대한 공제금 청구에도 적용했다. 규칙(Offset)은 책임이 문제 된 사람 자신이 가담했는지만 보므로 협회의 경우를 담지 않는다. 협회를 가담하지 않은 사람으로 보면 원고의 과실이 있을 때 규칙은 반대로 과실상계를 인정한다.",
-   "same_case_doctrine": []
+   "model": "defendant := some .association\ndefendantIsCulprit := some true",
+   "doctrines_used": [
+    "offset_pool"
+   ],
+   "status": "proved",
+   "goal": "¬ Offset w",
+   "proof": "intro h\nhave h2 := h.2\nrw [hf.f2] at h2\ncases h2",
+   "same_case_doctrine": [
+    "offset_pool"
+   ]
   }
  ]
 }

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 중개업자의 확인·설명의무 등 주의의무 위반이 있다
 [s17] 원문: "공인중개사로서의 주의의무를 다하지 않은 과실이 있고"
 
-**미증명** (no_facts): 법원은 신탁의 법적 의미와 효과를 "성실하고 정확하게 설명하였다고 볼 자료는 없다"고만 했고, 설명하지 않았다고 인정하지는 않았다(결론도 "볼 여지가 있다"이고 심리미진으로 파기환송). explained = some false는 구절보다 더 말하는 것이다. 신탁관계가 설명할 사항이고, 설명하지 않았으면 의무 위반이라는 점은 부분 증명한다.
+**미증명** (no_facts): 법원은 신탁의 법적 의미와 효과를 "성실하고 정확하게 설명하였다고 볼 자료는 없다"고만 했고, 설명하지 않았다고 인정하지는 않았다(결론도 "볼 여지가 있다"이고 심리미진으로 파기환송). explained = some false나 investigated = some false는 구절보다 더 말하는 것이고, 그 점이 바로 다툼이다. 신탁관계가 설명할 사항이고, 조사·설명하지 않았으면 의무 위반이라는 점은 부분 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.clientSide = some .acquirer
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : DutyItem w ∧ (w.explained = some false → ExplanationBreach w) := by
+theorem partial_holding (w : World) (hf : Findings w) : DutyItem w ∧ (w.explained = some false ∨ w.investigated = some false → ExplanationBreach w) := by
   have h : DutyItem w := by simp [DutyItem, hf.f1]
   exact ⟨h, fun e => ⟨h, hf.f2, e⟩⟩
 

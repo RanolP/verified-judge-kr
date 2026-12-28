@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금지행위에 해당한다(죄가 성립한다)
 [s7] 원문: "사례금명목으로 금원을 교부받은 행위도 부동산 중개업법상 유죄라고 판단한 것은 옳고"
 
-**미증명** (no_facts): 피고인이 중개업자 등인지, 목적물이 중개대상물인지를 말하는 구절이 없다. 그 두 요건이 갖추어지면 사례금 명목이어도 금지행위가 된다는 점은 부분 증명한다.
+**미증명** (no_facts): 피고인이 중개업자 등인지, 목적물이 중개대상물인지, 중개행위의 대가인지를 말하는 구절이 없다. 한도를 넘는 금액을 받았다는 점만 판단으로 받았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -36,14 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s7] 원문: "소정의 수수료를 초과하여 사례금명목으로 금원을 교부받은 행위" -/
   a1 : ∃ f, w.feeReceived = some f ∧ OverCap w f
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.isBrokerEtc = some true → ObjectOk w → Violation w := by
-  intro hb ho
-  simp only [Violation, hf.f1]
-  exact ⟨hb, ho, ha.a1⟩
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

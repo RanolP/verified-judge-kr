@@ -104,25 +104,38 @@
      "src": "s9",
      "quote": "이 사건 매매계약을 직접 중개한 피고 2",
      "prop": "w.actor = some .employee"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "소외인이 이 사건 각 부동산의 진정한 소유자인지 여부를 면밀히 조사하여야",
+     "prop": "w.item = some .rights",
+     "note": "문제 된 사항이 무엇인지만 옮겼다"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "이 사건 각 부동산을 매수 취득하기 위하여",
+     "prop": "w.clientSide = some .acquirer"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "소외인이 이 사건 각 부동산의 진정한 소유자인지 여부를 면밀히 조사하여야 할 주의의무가 있다 할 것임에도, 이를 게을리 한 채 피고 1은 중개보조원인 피고 2에게 이 사건 매매계약의 중개 업무를 맡긴 채 퇴근하여 버리고, 피고 2는 소외인의 이름이 등기부등본에 기재된 소유자의 이름과 동일한 상황에서 소외인이 과거에 위 등기부등본에 기재된 ‘서울 동대문구 묵동’에서 살았었다고 말하는 것을 듣고는 섣불리 소외인을 이 사건 각 부동산의 소유자라고 믿고",
+     "prop": "w.investigated = some false",
+     "note": "조사하지 않고 말만 듣고 믿었다는 사실만 옮겼다. 조사할 의무가 있는지는 규칙(DutyItem)이 정한다"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s9",
-     "quote": "섣불리 소외인을 이 사건 각 부동산의 소유자라고 믿고 이 사건 매매계약에 관한 중개행위를 한 잘못이 있고",
-     "prop": "w.negligent",
-     "note": "이 쟁점에서 다툰 것은 중개보조원이 면책되는지다. 과실은 상고이유 제2점에서 따로 다투었고 -2에서 다룬다"
-    },
-    {
-     "name": "a2",
-     "src": "s9",
      "quote": "이러한 잘못으로 말미암아 원고들이 입은 재산상 손해",
      "prop": "w.damage",
      "note": "손해의 발생은 다투지 않았고 범위만 다투었다(s11)"
     },
     {
-     "name": "a3",
+     "name": "a2",
      "src": "s9",
      "quote": "이러한 잘못으로 말미암아 원고들이 입은 재산상 손해",
      "prop": "w.causation",
@@ -131,11 +144,12 @@
    ],
    "goal": "EmployeeLiable w",
    "doctrines_used": [
-    "employee_own"
+    "employee_own",
+    "true_owner"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inr ha.a1), ha.a2, ha.a3⟩",
-   "model": "defendant := some .employee\nactor := some .employee\nnegligent := True\ndamage := True\ncausation := True",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr hf.f5⟩)), ha.a1, ha.a2⟩",
+   "model": "defendant := some .employee\nactor := some .employee\nitem := some .rights\nclientSide := some .acquirer\ninvestigated := some false\ndamage := True\ncausation := True",
    "note": "쟁점: 중개보조원의 행위를 중개업자의 행위로 보는 규정이 있어도 중개보조원(피고 2) 자신이 책임을 지는가.",
    "same_case_doctrine": [
     "employee_own"
@@ -194,32 +208,38 @@
      "quote": "소외인이 이 사건 각 부동산의 진정한 소유자인지 여부를 면밀히 조사하여야",
      "prop": "w.item = some .rights",
      "note": "문제 된 사항이 무엇인지만 옮겼다"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "소외인이 이 사건 각 부동산의 진정한 소유자인지 여부를 면밀히 조사하여야 할 주의의무가 있다 할 것임에도, 이를 게을리 한 채 피고 1은 중개보조원인 피고 2에게 이 사건 매매계약의 중개 업무를 맡긴 채 퇴근하여 버리고, 피고 2는 소외인의 이름이 등기부등본에 기재된 소유자의 이름과 동일한 상황에서 소외인이 과거에 위 등기부등본에 기재된 ‘서울 동대문구 묵동’에서 살았었다고 말하는 것을 듣고는 섣불리 소외인을 이 사건 각 부동산의 소유자라고 믿고",
+     "prop": "w.investigated = some false",
+     "note": "조사하지 않고 말만 듣고 믿었다는 사실만 옮겼다. 조사할 의무가 있는지는 규칙(DutyItem)이 정한다"
+    },
+    {
+     "name": "f9",
+     "src": "s9",
+     "quote": "이 사건 각 부동산 매매계약의 중개를 의뢰받은",
+     "prop": "w.object = some .realEstate"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s9",
-     "quote": "이 사건 각 부동산 매매계약의 중개를 의뢰받은",
-     "prop": "ObjectOk w",
-     "note": "목적물이 중개대상물인지는 다투지 않았다. 토지인지 건물인지는 나오지 않는다"
-    },
-    {
-     "name": "a2",
-     "src": "s9",
      "quote": "중개보조원으로서 이 사건 매매계약의 중개 업무를 수행함에 있어",
      "prop": "w.onDuty",
      "note": "업무상 행위인지는 다투지 않았다"
     },
     {
-     "name": "a3",
+     "name": "a2",
      "src": "s9",
      "quote": "이러한 잘못으로 말미암아 원고들이 입은 재산상 손해",
      "prop": "w.damage",
      "note": "손해의 발생은 다투지 않았고 범위만 다투었다(s11)"
     },
     {
-     "name": "a4",
+     "name": "a3",
      "src": "s9",
      "quote": "이러한 잘못으로 말미암아 원고들이 입은 재산상 손해",
      "prop": "w.causation",
@@ -229,16 +249,12 @@
    "doctrines_used": [
     "true_owner"
    ],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 다투어진 주의의무 위반·과실은 법원의 결론(잘못이 있다)으로만 받을 수 있다. 인정사실은 진정한 소유자인지 조사하지 않았다는 것인데, 규칙의 위반은 설명하지 않은 경우와 틀린 정보를 전달한 경우뿐이어서 조사·확인만 게을리한 것을 옮길 어휘가 없다.",
-   "partial": {
-    "goal": "Attributed w ∧ LiabilityAct w ∧ w.victim = some .party ∧ DutyItem w",
-    "proof": "exact ⟨Or.inr ⟨hf.f2, ha.a2⟩, Or.inl (brokerageAct_of_forming w ha.a1 hf.f3 hf.f4), hf.f5, by simp [DutyItem, hf.f7]⟩"
-   },
-   "model": "defendant := some .broker\nactor := some .employee\ndealRole := some .intermediary\nstage := some .forming\nvictim := some .party\nclientSide := some .acquirer\nitem := some .rights\nobject := some .building\nonDuty := True\ndamage := True\ncausation := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base, ObjectOk, Obj.Covered]",
+   "status": "proved",
+   "model": "defendant := some .broker\nactor := some .employee\ndealRole := some .intermediary\nstage := some .forming\nvictim := some .party\nclientSide := some .acquirer\nitem := some .rights\nobject := some .realEstate\nonDuty := True\ndamage := True\ncausation := True\ninvestigated := some false",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]",
    "note": "쟁점: 진정한 소유자인지 조사하지 않은 데 대한 중개업자(피고 1)의 책임.",
+   "goal": "BrokerLiable w",
+   "proof": "have ho := objectOk_of w hf.f9 (by simp [Obj.Covered])\nexact ⟨hf.f1, Or.inl ⟨Or.inr ⟨hf.f2, ha.a1⟩, Or.inl (brokerageAct_of_forming w ho hf.f3 hf.f4),\n  Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f7], hf.f6, Or.inr hf.f8⟩)), hf.f5, ha.a2, ha.a3⟩⟩",
    "same_case_doctrine": []
   },
   {
@@ -276,6 +292,12 @@
      "quote": "소외인이 이 사건 각 부동산의 진정한 소유자인지 여부를 확인하지 아니한 채",
      "prop": "w.item = some .rights",
      "note": "문제 된 사항이 무엇인지만 옮겼다"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "진정한 소유자인지 여부를 확인하지 아니한 채",
+     "prop": "w.investigated = some false"
     }
    ],
    "assessments": [],
@@ -283,7 +305,7 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "중개업자가 아닌 사람이 중개를 의뢰받은 경우 민법 제681조의 선관주의의무로 책임을 진다는 법리가 규칙에 없다. 규칙은 제30조의 책임을 중개업자에 한정할 뿐이다.",
-   "model": "defendant := some .nonBroker\nrequested := some true\nfeePaid := some true\nitem := some .rights",
+   "model": "defendant := some .nonBroker\nrequested := some true\nfeePaid := some true\nitem := some .rights\ninvestigated := some false",
    "same_case_doctrine": []
   }
  ]

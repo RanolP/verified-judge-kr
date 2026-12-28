@@ -136,14 +136,17 @@
    ],
    "goal": "Violation w",
    "doctrines_used": [
-    "self_deal"
+    "self_deal",
+    "agent_is_client"
    ],
    "status": "proved",
    "proof": "simp only [Violation, hf.f4]\nexact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩",
    "model": "isBrokerEtc := some true\nrequested := some true\ndealRole := some .principal\ncharge := some .selfDeal",
-   "note": "다투어진 점은 소유자의 대리인·수임인도 중개의뢰인인지다. 규칙은 의뢰인을 소유자로 한정하지 않아 그대로 증명된다. 대리인·수임인도 포함된다는 것은 이 판결 자신의 법리이고 rules.json의 출처에 없다.",
+   "note": "다투어진 점은 소유자의 대리인·수임인도 중개의뢰인인지다. 규칙은 이 판결의 법리에 따라 의뢰인을 소유자로 한정하지 않는다.",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "agent_is_client"
+   ]
   }
  ]
 }

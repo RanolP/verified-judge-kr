@@ -133,12 +133,21 @@
     }
    ],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 소유자에게 확정액을 주고 손익을 자기에게 돌리는 약정에 따라 토지를 조성·매도한 것은 중개행위가 아니어서 받은 돈도 수수료가 아니라고 했다. 규칙의 초과 보수 요건에는 중개행위일 것이 없어 이 이유로 죄를 부정할 수 없고, 대리인으로서 손익을 떠안고 매도한 구실을 나타낼 어휘도 없다.",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 다투어진 점이 중개행위인지이므로 중개행위가 아니라는 판단을 전제로 받을 수 없다. 소유자에게 확정액을 주고 손익을 떠안으며 소유자를 대리해 토지를 조성·매도한 사실은 알선한 사람도 거래당사자도 아닌 구실이어서 옮길 어휘가 없다.",
    "model": "object := some .land\ncharge := some .overFee",
    "assessments": [],
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "fee_needs_brokerage"
+   ],
+   "partial": {
+    "goal": "¬ LiabilityAct w → ¬ Violation w",
+    "proof": "intro h v\nsimp only [Violation, hf.f2] at v\nexact h v.2.2.1"
+   },
+   "note": "부분 증명은 조건부다. 다투어진 평가인 중개행위가 아니라는 점을 가정하면 초과 보수의 죄가 되지 않는다는 것뿐이다.",
+   "same_case_doctrine": [
+    "fee_needs_brokerage"
+   ]
   }
  ]
 }

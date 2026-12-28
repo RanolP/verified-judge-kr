@@ -30,10 +30,10 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 부동산중개업자인 피고의 중개로 소외인으로부터 이 사건 아파트를 보증금 5,200만 원에 임차하기로 하는" -/
   f2 : w.clientSide = some .acquirer
   /-- [s8] 원문: "이러한 조치를 취하지 않은 채 소외인의 말만 듣고 계약체결 후에 근저당권이 새로이 설정된 사실을 알지 못하고 원고로 하여금 그대로 잔금을 지급하게 하여" -/
-  f3 : w.explained = some false
+  f3 : w.investigated = some false
 
 theorem holding (w : World) (hf : Findings w) : ExplanationBreach w := by
-  exact ⟨by simp only [DutyItem, hf.f1], hf.f2, hf.f3⟩
+  exact ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inr hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,7 +42,7 @@ def model : World :=
   { World.base with
     item := some .rights
     clientSide := some .acquirer
-    explained := some false }
+    investigated := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -69,7 +69,7 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 부동산중개업자인 피고의 중개로 소외인으로부터 이 사건 아파트를 보증금 5,200만 원에 임차하기로 하는" -/
   f2 : w.clientSide = some .acquirer
   /-- [s8] 원문: "이러한 조치를 취하지 않은 채 소외인의 말만 듣고 계약체결 후에 근저당권이 새로이 설정된 사실을 알지 못하고 원고로 하여금 그대로 잔금을 지급하게 하여" -/
-  f3 : w.explained = some false
+  f3 : w.investigated = some false
   /-- [s8] 원문: "부동산중개업자인 피고" -/
   f4 : w.defendant = some .broker
   /-- [s8] 원문: "중개인인 피고로서는 잔금지급일에 계약서를 재작성함에 있어" -/
@@ -88,7 +88,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.defendant = some .broker ∧ Attributed w ∧ Fault w ∧ w.victim = some .party ∧ w.damage ∧ w.causation := by
-  exact ⟨hf.f4, Or.inl hf.f5, Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f1], hf.f2, hf.f3⟩)), hf.f6, ha.a1, ha.a2⟩
+  exact ⟨hf.f4, Or.inl hf.f5, Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inr hf.f3⟩)), hf.f6, ha.a1, ha.a2⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -97,7 +97,7 @@ def model : World :=
   { World.base with
     item := some .rights
     clientSide := some .acquirer
-    explained := some false
+    investigated := some false
     defendant := some .broker
     actor := some .broker
     victim := some .party

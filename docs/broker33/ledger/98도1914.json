@@ -99,11 +99,20 @@
    ],
    "assessments": [],
    "model": "charge := some .overFee\nrequested := some true",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "fee_needs_brokerage"
+   ],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "위험을 부담하면서 이득을 취하는 분양대행은 중개와 구별되고 그 대가는 보수 한도의 대상이 아니라는 법리가 규칙에 없다. 규칙의 초과 보수 위반은 받은 돈이 중개행위의 대가인지를 요건으로 따로 묻지 않고, 미분양분 인수·비용 부담·차액 취득 같은 약정 사실을 옮길 어휘도 없다.",
-   "same_case_doctrine": []
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 규칙은 중개행위의 대가가 아닌 돈을 초과 보수에서 빼지만, 이 사건의 분양대행이 중개행위가 아니라는 점이 바로 다투어진 결론이다. 이를 사실에서 끌어낼 미분양분 인수·비용 부담·차액 취득 같은 약정을 옮길 어휘가 없다. 중개행위가 아니면 위반이 아니라는 조건부 명제만 증명했다.",
+   "note": "부분 증명은 조건부다. 조건(중개행위가 아니다)이 바로 다투어진 점이다.",
+   "partial": {
+    "goal": "¬ LiabilityAct w → ¬ Violation w",
+    "proof": "intro hn hv\nsimp only [Violation, hf.f1] at hv\nexact hn hv.2.2.1"
+   },
+   "same_case_doctrine": [
+    "fee_needs_brokerage"
+   ]
   }
  ]
 }

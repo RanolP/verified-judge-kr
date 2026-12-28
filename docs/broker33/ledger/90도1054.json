@@ -100,17 +100,11 @@
      "note": "법원이 답한 점은 사례금 명목이어도 되는지다. 금액이 한도를 넘었다는 점을 다투었다는 기재는 없다"
     }
    ],
-   "doctrines_used": [
-    "any_name"
-   ],
+   "doctrines_used": [],
    "model": "charge := some .overFee\nfeeActuallyReceived := some true\nfeeReceived := some 2\ncapStated := some 1",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "피고인이 중개업자 등인지, 목적물이 중개대상물인지를 말하는 구절이 없다. 그 두 요건이 갖추어지면 사례금 명목이어도 금지행위가 된다는 점은 부분 증명한다.",
-   "partial": {
-    "goal": "w.isBrokerEtc = some true → ObjectOk w → Violation w",
-    "proof": "intro hb ho\nsimp only [Violation, hf.f1]\nexact ⟨hb, ho, ha.a1⟩"
-   },
+   "unproved_reason": "피고인이 중개업자 등인지, 목적물이 중개대상물인지, 중개행위의 대가인지를 말하는 구절이 없다. 한도를 넘는 금액을 받았다는 점만 판단으로 받았다.",
    "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨⟨2, rfl, Or.inl ⟨1, rfl, by decide⟩⟩⟩⟩",
    "same_case_doctrine": []
   }

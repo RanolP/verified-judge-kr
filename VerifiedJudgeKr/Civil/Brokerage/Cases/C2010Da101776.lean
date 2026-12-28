@@ -78,7 +78,7 @@ namespace I3
 법원의 결론: 과실상계를 하지 않는다
 [s38] 원문: "피고의 과실상계 주장을 배척한 원심의 조치에 상고이유에서 주장하는 바와 같이 과실상계에 관한 법리를 오해한 위법이 없다"
 
-**미증명** (rule_gap): 법원은 고의로 불법행위를 한 중개업자가 과실상계를 주장할 수 없다는 법리를 그 책임을 보증하는 협회에 대한 공제금 청구에도 적용했다. 규칙(Offset)은 책임이 문제 된 사람 자신이 가담했는지만 보므로 협회의 경우를 담지 않는다. 협회를 가담하지 않은 사람으로 보면 원고의 과실이 있을 때 규칙은 반대로 과실상계를 인정한다.
+이 판결이 스스로 세운 법리로 증명함: offset_pool
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -86,13 +86,21 @@ structure Findings (w : World) : Prop where
   /-- [s38] 원문: "피고에게 이 사건 공제계약에 따른 공제금을 구하는 이 사건" -/
   f1 : w.defendant = some .association
   /-- [s38] 원문: "소외 1의 고의의 불법행위를 원인으로 하여" -/
-  f2 : w.misappropriated = some true
+  f2 : w.defendantIsCulprit = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ Offset w := by
+  intro h
+  have h2 := h.2
+  rw [hf.f2] at h2
+  cases h2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     defendant := some .association
-    misappropriated := some true }
+    defendantIsCulprit := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

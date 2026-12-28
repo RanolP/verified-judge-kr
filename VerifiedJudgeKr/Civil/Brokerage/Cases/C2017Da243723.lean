@@ -25,17 +25,18 @@ namespace I1
 **미증명** (court_undetermined): 보수 한도가 공매 부동산 취득의 알선에도 적용된다고 했으나, 실제로 준 보수가 한도를 넘는지는 심리하라고 환송했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s31] 원문: "공매 대상 토지에 대해서 취득의 알선 등을 받고" -/
   f1 : w.object = some .land
   /-- [s31] 원문: "공인중개사인 피고로부터 공매 대상 토지에 대해서 취득의 알선 등을 받고" -/
   f2 : w.dealRole = some .intermediary
+  /-- [s31] 원문: "공매 대상 토지에 대해서 취득의 알선 등을 받고" -/
+  f3 : w.auctionAid = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ ∀ f, w.feeReceived = some f → OverCap w f → ExcessVoid w := by
-  have ho := objectOk_of w hf.f1 (by simp [Obj.Covered])
-  exact ⟨ho, fun f h1 h2 => ⟨ho, f, Or.inr h1, h2⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ LiabilityAct w := by
+  exact ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), Or.inr hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -43,10 +44,11 @@ theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ ∀ f, w.
 def model : World :=
   { World.base with
     object := some .land
-    dealRole := some .intermediary }
+    dealRole := some .intermediary
+    auctionAid := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

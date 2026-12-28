@@ -130,12 +130,12 @@
    "model": "charge := some .bannedPaper",
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 분양계약서가 금지된 증서인지가 쟁점이고 규칙은 그 평가(paperBanned)를 그대로 요구한다. 개별 상가의 매매계약서일 뿐이라는 사실(s11)을 옮길 값 필드가 없다. 피고인이 상가를 매수한 당사자라는 사실로 중개가 아니라고 해 결론에 이를 수도 있으나, 그것은 법원의 이유가 아니어서 쓰지 않았다",
+   "unproved_reason": "순환: 분양계약서가 금지된 증서인지가 쟁점이고 규칙은 그 평가(paperBanned)를 그대로 요구한다. 개별 상가의 매매계약서일 뿐이라는 사실(s11)을 옮길 값 필드가 없다",
+   "note": "공소사실 제1. 부분 명제는 다투어진 평가를 조건으로 남긴 조건부 명제다",
    "partial": {
     "goal": "¬ w.paperBanned → ¬ Violation w",
-    "proof": "intro h v\nsimp only [Violation, hf.f1] at v\nexact h v.2.1"
+    "proof": "intro h v\nsimp only [Violation, hf.f1] at v\nhave p := v.2.2\nsplit at p\n· exact p\n· exact h p"
    },
-   "note": "공소사실 제1. 부분 명제는 다투어진 평가를 조건으로 남긴 조건문이다",
    "same_case_doctrine": []
   },
   {

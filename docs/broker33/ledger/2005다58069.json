@@ -708,7 +708,7 @@
    "note": "중개행위를 한 날이 판결문에 없어 Art30Place도 만들지 않았다.",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "법률이 공제의 대상에서 사무소 제공 책임을 뺀 근거가 되지는 않는다고 했으나, 이 공제계약이 그 책임도 보장하는지는 공제 운영의 실제와 당사자의 의사 등을 더 심리하라며 파기환송했다.",
+   "unproved_reason": "법률이 공제의 대상에서 사무소 제공 책임을 뺀 근거가 되지는 않는다고 했으나, 이 공제계약이 그 책임도 보장하는지(placePooled)는 공제 운영의 실제와 당사자의 의사 등을 더 심리하라며 파기환송했다.",
    "partial": {
     "goal": "w.placeProvided = some true ∧ w.actor = some .outsider ∧ w.victim = some .party ∧ w.damage",
     "proof": "exact ⟨hf.f1, hf.f2, hf.f3, ha.a1⟩"

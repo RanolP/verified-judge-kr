@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금지행위에 해당하지 않는다(죄가 성립하지 않는다)
 [s44] 원문: "‘관계 법령에서 양도·알선 등이 금지된 부동산의 분양·임대 등과 관련 있는 증서 등의 매매’를 중개한 것으로 보아서는 안 된다"
 
-**미증명** (rule_gap): 동·호수가 특정된 분양권의 매매 알선은 건축물의 중개이고 제33조 제5호의 증서 매매 중개가 아니라는 법리가 규칙에 없다. 규칙은 증서 해당 여부를 paperBanned 판단으로만 받는데, 그것이 바로 다투어진 점이어서 전제로 받으면 순환이다. 건축물의 중개에 해당한다는 부분만 증명했다.
+이 판결이 스스로 세운 법리로 증명함: future_building
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,11 +36,10 @@ structure Findings (w : World) : Prop where
   /-- [s41] 원문: "이 사건 분양권 매매 계약을 알선하였으며" -/
   f4 : w.stage = some .forming
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BrokerageAct w ∧ w.object = some .designatedUnit := by
-  exact ⟨brokerageAct_of_forming w (objectOk_of w hf.f2 (by simp [Obj.Covered])) hf.f3 hf.f4, hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Violation w := by
+  simp [Violation, hf.f1, hf.f2]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

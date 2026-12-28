@@ -22,33 +22,30 @@ namespace I1
 법원의 결론: 등록취소·업무정지 처분이 위법하다
 [s26] 원문: "이러한 원심판단에는 구 공인중개사법 제25조 제4항에 규정된 개업공인중개사 서명·날인의 대상이 되는 중개대상물 확인·설명서에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
 
-**미증명** (rule_conflict): 법원은 서명·날인의 대상이 거래당사자에게 교부하는 확인·설명서에 한정되고 보관본은 들지 않는다고 했다. 규칙은 서류를 구분하지 않아 보관본의 서명 누락만으로 처분사유(GroundMet)가 있다고 본다.
+**미증명** (no_facts): 규칙은 교부한 서류의 서명·날인만 처분사유로 본다. 인정된 서명 누락은 보관본에 관한 것이어서 옮길 수 없고, 교부본에 서명과 날인이 있었다고 인정한 구절도 없다(증거가 없는 것으로 보인다고만 하고 환송했다). 말하지 않은 사실에서는 처분사유가 없다는 결론이 나오지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "업무정지 1개월 15일을 명하는 이 사건 처분을 하였다" -/
   f1 : w.sanction = some .suspend
   /-- [s13] 원문: "‘중개대상물 확인·설명서에 서명 또는 날인을 누락하여 공인중개사법 제25조 제4항을 위반하였다.’라는 이유로" -/
   f2 : w.ground = some .noSignature
-  /-- [s12] 원문: "원고가 보관 중인 중개대상물 확인·설명서(이하 ‘이 사건 확인·설명서’라 한다)에 원고의 서명이 누락되어 있는" -/
-  f3 : w.signed = some false
   /-- [s13] 원문: "2021. 5. 26. 원고에게" -/
-  f4 : w.sanctionDate = some 20210526
+  f3 : w.sanctionDate = some 20210526
   /-- [s17] 원문: "2018. 8. 22. 전세계약서 작성 당시 위반행위" -/
-  f5 : w.groundDate = some 20180822
+  f4 : w.groundDate = some 20180822
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     sanction := some .suspend
     ground := some .noSignature
-    signed := some false
     sanctionDate := some 20210526
     groundDate := some 20180822 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

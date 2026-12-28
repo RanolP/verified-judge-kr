@@ -59,24 +59,31 @@ namespace I2
 **미증명** (no_facts): 지급한 수수료의 금액과 한도액이 판결문에 없다. 법원도 실제로 지급한 금액과 반환의무자에 관하여 심리가 더 필요하다고 했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "교환 대상인 판시 금곡리 임야" -/
   f1 : w.object = some .land
+  /-- [s15] 원문: "이 사건 교환계약을 중개함에 있어서 고의 또는 과실이 없다" -/
+  f2 : w.dealRole = some .intermediary
+  /-- [s15] 원문: "이 사건 교환계약을 중개함에 있어서" -/
+  f3 : w.stage = some .forming
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w := by
-  exact objectOk_of w hf.f1 (by simp [Obj.Covered])
+theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ LiabilityAct w := by
+  have h : ObjectOk w := objectOk_of w hf.f1 (by simp [Obj.Covered])
+  exact ⟨h, Or.inl (brokerageAct_of_forming w h hf.f2 hf.f3)⟩
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    object := some .land }
+    object := some .land
+    dealRole := some .intermediary
+    stage := some .forming }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

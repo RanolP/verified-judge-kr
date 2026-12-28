@@ -166,7 +166,7 @@
     "goal": "LiabilityAct w → BrokerLiable w",
     "proof": "exact fun h => ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3, h, hf.f7, ha.a1, ha.a2, 19980616, hf.f8, by decide⟩⟩"
    },
-   "note": "부분 증명은 중개행위라는 점만 채워지면 나머지 요건이 모두 갖추어진다는 것이다.",
+   "note": "조건부 부분 증명이다. 다투어진 중개행위라는 점만 채워지면 나머지 요건이 모두 갖추어진다.",
    "same_case_doctrine": []
   }
  ]

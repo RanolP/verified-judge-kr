@@ -108,28 +108,20 @@
     {
      "name": "f2",
      "src": "s11",
-     "quote": "특정아파트에 대한 매매를 중개하는 행위",
-     "prop": "w.dealRole = some .intermediary"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "특정아파트에 대한 매매를 중개하는 행위",
-     "prop": "w.stage = some .forming"
+     "quote": "부동산의 분양과 관련있는 증서 등의 매매를 중개한 것으로 보아서는 아니된다고 판단한 것",
+     "prop": "w.charge = some .bannedPaper",
+     "note": "어느 금지행위가 문제 되었는지만 옮겼다. 해당한다는 뜻이 아니다"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "future_building"
    ],
-   "model": "object := some .designatedUnit\ndealRole := some .intermediary\nstage := some .forming",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "중개대상물인 건물의 중개이면 금지된 증서의 매매 중개가 아니라는 이 판결의 법리가 규칙에 없다(Violation의 증서 부분은 목적물을 보지 않는다). 금지된 증서가 아니라는 판단을 받으면 다투어진 점을 그대로 받는 순환이다.",
-   "partial": {
-    "goal": "BrokerageAct w ∧ w.object = some .designatedUnit",
-    "proof": "exact ⟨brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3, hf.f1⟩"
-   },
+   "model": "object := some .designatedUnit\ncharge := some .bannedPaper",
+   "status": "proved",
+   "goal": "¬ Violation w",
+   "proof": "simp [Violation, hf.f1, hf.f2]",
+   "note": "건물의 거래이지 증서의 거래가 아니라는 규칙은 이 판결 자신의 법리다.",
    "same_case_doctrine": [
     "future_building"
    ]

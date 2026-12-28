@@ -48,7 +48,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ ExplanationBreach w ∧ w.victim = some .party := by
-  exact ⟨hf.f4, Or.inl hf.f5, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), ⟨by simp [DutyItem, hf.f6], hf.f7, hf.f8⟩, hf.f9⟩
+  exact ⟨hf.f4, Or.inl hf.f5, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), ⟨by simp [DutyItem, hf.f6], hf.f7, Or.inl hf.f8⟩, hf.f9⟩
 
 #assert_no_extra_axioms partial_holding
 

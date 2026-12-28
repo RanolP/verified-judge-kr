@@ -25,7 +25,7 @@ namespace I1
 **미증명** (rule_gap): 탈세를 목적으로 이전등기를 하지 않은 부동산의 매매를 중개하여 투기를 조장하는 행위(옛 부동산중개업법 제15조 제6호)가 규칙의 Charge에 없다. 전매차익을 얻지 못했어도 해당한다는 법리도 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고의 중개보조원인 소외 3에게" -/
   f1 : w.actor = some .employee
@@ -35,6 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.dealRole = some .intermediary
   /-- [s8] 원문: "금 34,300,000원에 이 사건 부동산을 전매하고" -/
   f4 : w.salePrice = some 34300000
+  /-- [s8] 원문: "금 34,300,000원에 이 사건 부동산을 전매하고" -/
+  f5 : w.object = some .realEstate
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,10 +44,11 @@ def model : World :=
     actor := some .employee
     requested := some true
     dealRole := some .intermediary
-    salePrice := some 34300000 }
+    salePrice := some 34300000
+    object := some .realEstate }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 주의의무 위반이 없다
 [s23] 원문: "이 사건 특약사항에 따른 소외 1 회사의 임대차보증금 반환채무 인수의 법적 성격까지 조사ㆍ확인하여 이를 원고에게 설명해야 할 의무가 있다거나"
 
-**미증명** (rule_gap): 채무인수의 법적 성격을 가리는 것은 법률사무여서 공인중개사의 확인·설명사항이 아니라는 법리가 규칙에 없다. 규칙은 그 밖의 사항을 dutyItem 판단으로만 받고, 그것이 바로 다투어진 점이다. 원고가 매도인이어서 규칙의 확인·설명의무 위반은 성립하지 않는다는 부분만 증명했으나 법원이 든 이유와는 다르다.
+**미증명** (no_facts): 채무인수의 법적 성격은 설명할 사항이 아니라는 결론은 규칙에서 나온다. 그러나 주의의무 위반이 전혀 없다는 결론에는 그릇된 정보를 전달하지 않았다는 것 등이 더 필요한데, 법원은 그 점을 심리하라며 파기환송했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고는 대구 동구 소재 아파트 (동호수 생략)(이하 ‘이 사건 부동산’이라 한다)의 소유자로서" -/
   f1 : w.object = some .building
@@ -33,13 +33,13 @@ structure Findings (w : World) : Prop where
   f2 : w.dealRole = some .intermediary
   /-- [s12] 원문: "소외 1 회사에 이 사건 부동산에 관한 소유권이전등기를 마쳐주었다" -/
   f3 : w.clientSide = some .transferor
+  /-- [s23] 원문: "이 사건 특약사항에 따른 소외 1 회사의 임대차보증금 반환채무 인수의 법적 성격" -/
+  f4 : w.item = some .legalNature
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ ExplanationBreach w := by
-  intro h
-  have h2 := h.2.1
-  rw [hf.f3] at h2
-  cases h2
+theorem partial_holding (w : World) (hf : Findings w) : ¬ DutyItem w ∧ ¬ ExplanationBreach w := by
+  have hd : ¬ DutyItem w := by simp [DutyItem, hf.f4]
+  exact ⟨hd, fun h => hd h.1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -48,10 +48,11 @@ def model : World :=
   { World.base with
     object := some .building
     dealRole := some .intermediary
-    clientSide := some .transferor }
+    clientSide := some .transferor
+    item := some .legalNature }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

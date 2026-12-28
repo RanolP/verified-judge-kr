@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 금지행위에 해당한다(죄가 성립한다)
 [s14] 원문: "수고비 명목으로 금 100만 원을 받았다고 하더라도 그 금액이 부동산중개업법 소정의 수수료액 30만 원을 초과하기는 마찬가지이므로 위 법 제15조 제2호가 금지하고 있는 행위에 해당한다"
 
-**미증명** (no_facts): 받은 금액 100만 원은 "설사 … 받았다고 하더라도"라는 가정으로만 나와 인정사실이 아니다. 피고인이 중개업자등이라는 사실을 말하는 인정 구절도 없다. 두 가지를 조건으로 둔 명제만 증명했다.
+**미증명** (no_facts): 받은 금액 100만 원은 "설사 … 받았다고 하더라도"라는 가정으로만 나와 인정사실이 아니다. 피고인이 중개업자등이라는 사실을 말하는 인정 구절도 없다. 임야 매매의 중개행위이고 100만 원이라는 금액이 한도를 넘는다는 부분만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "위 법 제15조 제2호가 금지하고 있는 행위" -/
   f1 : w.charge = some .overFee
@@ -33,6 +33,10 @@ structure Findings (w : World) : Prop where
   f2 : w.object = some .land
   /-- [s9] 원문: "공소외 1로부터 매도의뢰를 받은" -/
   f3 : w.requested = some true
+  /-- [s9] 원문: "이 사건 임야라 한다)의 매매를 중개함에 있어" -/
+  f4 : w.dealRole = some .intermediary
+  /-- [s9] 원문: "이 사건 매매계약을 체결하게 한 사실을 인정하고" -/
+  f5 : w.stage = some .forming
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -40,11 +44,9 @@ structure Assessments (w : World) : Prop where
   a1 : w.capStated = some 300000
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ObjectOk w ∧ (w.isBrokerEtc = some true → w.feeReceived = some 1000000 → Violation w) := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ObjectOk w ∧ LiabilityAct w ∧ OverCap w 1000000 := by
   have ho : ObjectOk w := objectOk_of w hf.f2 (by simp [Obj.Covered])
-  refine ⟨ho, fun hb hr => ?_⟩
-  simp only [Violation, hf.f1]
-  exact ⟨hb, ho, 1000000, hr, Or.inl ⟨300000, ha.a1, by decide⟩⟩
+  exact ⟨ho, Or.inl (brokerageAct_of_forming w ho hf.f4 hf.f5), Or.inl ⟨300000, ha.a1, by decide⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -54,10 +56,12 @@ def model : World :=
     charge := some .overFee
     object := some .land
     requested := some true
-    capStated := some 300000 }
+    capStated := some 300000
+    dealRole := some .intermediary
+    stage := some .forming }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

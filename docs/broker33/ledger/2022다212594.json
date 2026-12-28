@@ -215,7 +215,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "의뢰인이 그 정보를 믿고 계약했다는 사실(reliedOn)을 직접 말하는 구절이 없다. 법원은 실제 보증금 합계액을 알았다면 임차하지 않았을 개연성이 충분하다고만 했고, 이는 의무 위반을 인정하는 평가의 일부다. 임대인의 자료 제공 거부는 설명서에 적혀 있어 규칙의 설명 불이행으로도 옮길 수 없다.",
+   "unproved_reason": "의뢰인이 그 정보를 믿고 계약했다는 사실(reliedOn)을 직접 말하는 구절이 없다. 법원은 실제 보증금 합계액을 알았다면 임차하지 않았을 개연성이 충분하다고만 했고, 이는 의무 위반을 인정하는 평가의 일부다. 설명서에는 불응 사실만이 아니라 보증금 합계액도 적혀 있어 설명 불이행이나 조사 불이행의 사실로 바로 옮기지 않았다.",
    "partial": {
     "goal": "DutyItem w ∧ w.clientSide = some .acquirer ∧ w.wrongInfo = some true ∧ w.verified = some false",
     "proof": "exact ⟨by simp [DutyItem, hf.f1], hf.f2, hf.f3, hf.f4⟩"

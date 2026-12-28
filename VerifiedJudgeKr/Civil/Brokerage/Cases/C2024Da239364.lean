@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 주의의무 위반이 없다
 [s25] 원문: "피고 1이 공인중개사법 제29조 제1항의 주의의무를 위반하여 중개행위를 하였다고 볼 수 없다"
 
-**미증명** (vocab_gap): 순환: ¬ DutyBreach에는 규칙이 담지 않은 다른 위반(otherBreach)이 없다는 전제가 필요한데, 그 말은 다투어진 결론(제29조 제1항 위반이 아니다)뿐이다. 채무인수의 법적 성격을 가리는 일은 법률사무여서 설명할 의무가 없다는 이 판결의 법리도 규칙에 없다.
+**미증명** (vocab_gap): 순환: ¬ DutyBreach에는 규칙이 담지 않은 다른 위반(otherBreach)과 중개하지 않은 계약서의 작성이 없다는 전제가 필요한데, 그 말은 다투어진 결론(제29조 제1항 위반이 아니다)뿐이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소외 1에게 이 사건 부동산에 관하여 소유권이전등기를 마쳐 주었다" -/
   f1 : w.clientSide = some .transferor
@@ -33,12 +33,15 @@ structure Findings (w : World) : Prop where
   f2 : w.wrongInfo = some false
   /-- [s10] 원문: "원고는 공인중개사인 피고 1의 중개로 2020. 5. 16. 소외 1과 이 사건 부동산에 관하여 매매대금 2억 8,000만 원의 매매계약" -/
   f3 : w.actDate = some 20200516
+  /-- [s23] 원문: "이 사건 약정의 법적 성격" -/
+  f4 : w.item = some .legalNature
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ ExplanationBreach w ∧ ¬ MisinformationBreach w := by
-  refine ⟨fun h => ?_, fun h => ?_⟩
-  · have := h.2.1; simp [hf.f1] at this
-  · have := h.1; simp [hf.f2] at this
+theorem partial_holding (w : World) (hf : Findings w) : ¬ DutyItem w ∧ ¬ ExplanationBreach w ∧ ¬ MisinformationBreach w := by
+  have hd : ¬ DutyItem w := by simp [DutyItem, hf.f4]
+  refine ⟨hd, fun h => hd h.1, fun h => ?_⟩
+  have := h.1
+  simp [hf.f2] at this
 
 #assert_no_extra_axioms partial_holding
 
@@ -47,10 +50,11 @@ def model : World :=
   { World.base with
     clientSide := some .transferor
     wrongInfo := some false
-    actDate := some 20200516 }
+    actDate := some 20200516
+    item := some .legalNature }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

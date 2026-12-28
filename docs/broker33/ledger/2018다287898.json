@@ -189,8 +189,9 @@
    "unproved_reason": "순환: 확인·설명의무 위반과 손해 사이의 상당인과관계가 바로 쟁점이라 ¬ causation을 전제로 받을 수 없고, 매각가·선순위 채권액 등 여러 사정에서 인과관계를 끌어내는 규칙이 없다. 중개행위라는 점과, 인과관계가 없으면 공제금 지급책임이 없다는 점은 부분 증명한다.",
    "partial": {
     "goal": "BrokerageAct w ∧ (¬ w.causation → ¬ PoolLiable w)",
-    "proof": "refine ⟨brokerageAct_of_forming w (objectOk_of w hf.f2 (by simp [Obj.Covered])) hf.f3 hf.f4, ?_⟩\nrintro hc ⟨_, _, h1 | h2⟩\n· exact hc h1.2.2.2.2.2\n· exact hc h2.2.2.2.2.2.1"
+    "proof": "refine ⟨brokerageAct_of_forming w (objectOk_of w hf.f2 (by simp [Obj.Covered])) hf.f3 hf.f4, ?_⟩\nrintro hc ⟨_, _, h1 | h2⟩\n· exact hc h1.2.2.2.2.2\n· exact hc h2.1.2.2.2.2.2.1"
    },
+   "note": "조건부: 다투어진 인과관계의 부정을 조건으로 둔 부분 명제가 들어 있다",
    "same_case_doctrine": []
   }
  ]

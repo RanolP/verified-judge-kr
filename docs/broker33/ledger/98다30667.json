@@ -123,6 +123,13 @@
      "src": "s9",
      "quote": "이 사건 임대차계약을 중개함에 있어서 피고가 저지른",
      "prop": "w.actor = some .broker"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "중개대상물인 이 사건 부동산에",
+     "prop": "w.object = some .realEstate",
+     "note": "부동산이라는 사실만 옮긴다"
     }
    ],
    "assessments": [
@@ -139,12 +146,12 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "전달한 피담보채무액(1,200만 원 정도)이 실제와 달랐다고 인정한 구절이 없다. 그릇된 정보라는 말은 일반 법리 문장에만 있어 그릇된 정보의 전달이라는 요건을 사실로 옮길 수 없다. 부동산의 종류도 적혀 있지 않다.",
+   "unproved_reason": "전달한 피담보채무액(1,200만 원 정도)이 실제와 달랐다고 인정한 구절이 없다. 그릇된 정보라는 말은 일반 법리 문장에만 있어 그릇된 정보의 전달이라는 요건을 사실로 옮길 수 없다.",
    "partial": {
-    "goal": "Attributed w ∧ w.verified = some false ∧ w.reliedOn = some true ∧ w.victim = some .party ∧ w.damage",
-    "proof": "exact ⟨Or.inl hf.f6, hf.f3, hf.f4, hf.f5, ha.a1⟩"
+    "goal": "Attributed w ∧ LiabilityAct w ∧ w.verified = some false ∧ w.reliedOn = some true ∧ w.victim = some .party ∧ w.damage",
+    "proof": "exact ⟨Or.inl hf.f6, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f7 (by simp [Obj.Covered])) hf.f1 hf.f2), hf.f3, hf.f4, hf.f5, ha.a1⟩"
    },
-   "model": "dealRole := some .intermediary\nstage := some .forming\nverified := some false\nreliedOn := some true\nvictim := some .party\nactor := some .broker\ndamage := True",
+   "model": "dealRole := some .intermediary\nstage := some .forming\nverified := some false\nreliedOn := some true\nvictim := some .party\nactor := some .broker\ndamage := True\nobject := some .realEstate",
    "same_case_doctrine": [
     "misinformation"
    ]

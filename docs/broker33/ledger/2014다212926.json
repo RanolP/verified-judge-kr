@@ -177,18 +177,21 @@
      "src": "s15",
      "quote": "소외 1, 2에게 이 사건 부동산을 285,000,000원에 매도하기로 하는",
      "prop": "w.clientSide = some .transferor"
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "이 사건 부동산을 285,000,000원에 매도하기로 하는",
+     "prop": "w.object = some .realEstate"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "dealRole := some .intermediary\nstage := some .forming\nactDate := some 20100913\nsalePrice := some 285000000\nclientSide := some .transferor",
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "목적물이 \"이 사건 부동산\"으로만 적혀 있어 토지인지 건축물인지 알 수 없고, 중개대상물이라는 별도의 판단 구절도 없다. 사회통념상 중개행위라는 판단은 쟁점의 결론이라 전제로 받지 않는다.",
-   "partial": {
-    "goal": "ObjectOk w → BrokerageAct w",
-    "proof": "intro h\nexact brokerageAct_of_forming w h hf.f1 hf.f2"
-   },
+   "model": "dealRole := some .intermediary\nstage := some .forming\nactDate := some 20100913\nsalePrice := some 285000000\nclientSide := some .transferor\nobject := some .realEstate",
+   "status": "proved",
+   "goal": "BrokerageAct w",
+   "proof": "exact brokerageAct_of_forming w (objectOk_of w hf.f6 (by simp [Obj.Covered])) hf.f1 hf.f2",
+   "note": "쟁점은 중개행위인지뿐이다. 사회통념상 중개행위라는 판단은 받지 않고 매매계약의 체결을 중개한 사실로 증명했다. 판결문은 다투어진 행위가 매매의 중개인지 잔대금 회수 책임 등 용역인지 밝히지 않는다(해석 확신 낮음)",
    "same_case_doctrine": []
   },
   {

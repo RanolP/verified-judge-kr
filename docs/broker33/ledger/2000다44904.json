@@ -104,17 +104,17 @@
      "name": "f3",
      "src": "s8",
      "quote": "이러한 조치를 취하지 않은 채 소외인의 말만 듣고 계약체결 후에 근저당권이 새로이 설정된 사실을 알지 못하고 원고로 하여금 그대로 잔금을 지급하게 하여",
-     "prop": "w.explained = some false",
-     "note": "새 근저당권을 피고 자신이 알지 못했고 원고에게 주의도 환기시키지 않았으므로 설명하지 않은 것이다"
+     "prop": "w.investigated = some false",
+     "note": "권리관계를 다시 확인하는 조치를 하지 않고 임대인의 말만 들었다"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "item := some .rights\nclientSide := some .acquirer\nexplained := some false\n",
+   "model": "item := some .rights\nclientSide := some .acquirer\ninvestigated := some false\n",
    "note": "계약 체결 뒤 잔금지급일에 계약서를 재작성하면서 권리관계를 다시 확인할 의무가 있는지가 쟁점이다. 규칙은 설명의 시점을 묻지 않으므로 이 점은 증명에 드러나지 않는다.",
    "status": "proved",
    "goal": "ExplanationBreach w",
-   "proof": "exact ⟨by simp only [DutyItem, hf.f1], hf.f2, hf.f3⟩",
+   "proof": "exact ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inr hf.f3⟩",
    "same_case_doctrine": []
   },
   {
@@ -144,8 +144,8 @@
      "name": "f3",
      "src": "s8",
      "quote": "이러한 조치를 취하지 않은 채 소외인의 말만 듣고 계약체결 후에 근저당권이 새로이 설정된 사실을 알지 못하고 원고로 하여금 그대로 잔금을 지급하게 하여",
-     "prop": "w.explained = some false",
-     "note": "새 근저당권을 피고 자신이 알지 못했고 원고에게 주의도 환기시키지 않았으므로 설명하지 않은 것이다"
+     "prop": "w.investigated = some false",
+     "note": "권리관계를 다시 확인하는 조치를 하지 않고 임대인의 말만 들었다"
     },
     {
      "name": "f4",
@@ -189,14 +189,14 @@
     }
    ],
    "doctrines_used": [],
-   "model": "item := some .rights\nclientSide := some .acquirer\nexplained := some false\ndefendant := some .broker\nactor := some .broker\nvictim := some .party\nstage := some .performance\ndamage := True\ncausation := True",
+   "model": "item := some .rights\nclientSide := some .acquirer\ninvestigated := some false\ndefendant := some .broker\nactor := some .broker\nvictim := some .party\nstage := some .performance\ndamage := True\ncausation := True",
    "note": "결론 문장은 원심의 판단이고 s9에서 위법이 없다고 했다.",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "계약 체결 뒤의 행위인데, 이행의 주선이 예정되어 있었다거나 계약서 재작성이 사회통념상 중개행위라는 판단을 직접 말하는 구절이 없다.",
    "partial": {
     "goal": "w.defendant = some .broker ∧ Attributed w ∧ Fault w ∧ w.victim = some .party ∧ w.damage ∧ w.causation",
-    "proof": "exact ⟨hf.f4, Or.inl hf.f5, Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f1], hf.f2, hf.f3⟩)), hf.f6, ha.a1, ha.a2⟩"
+    "proof": "exact ⟨hf.f4, Or.inl hf.f5, Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inr hf.f3⟩)), hf.f6, ha.a1, ha.a2⟩"
    },
    "same_case_doctrine": []
   }

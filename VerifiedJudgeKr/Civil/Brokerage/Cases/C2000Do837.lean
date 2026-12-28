@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 의뢰를 받은 사실과 수수료를 현실로 받은 사실을 말하는 구절이 없다(s7은 일반 법리다). 업으로 했다는 구절도 금원대여의 중개에 관한 것이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "제4조 제1항에 의한 당국의 허가를 받지 아니하고" -/
   f1 : w.registered = some false
@@ -35,15 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.stage = some .forming
   /-- [s8] 원문: "제4조 제1항에 의한 당국의 허가를 받지 아니하고 금원대여에 수반되는 부동산의 담보설정 등 권리의 득실, 변경에 관한 행위를 함께 중개한 사실을 유죄로 인정하고" -/
   f4 : w.charge = some .unregistered
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "부동산의 담보설정" -/
-  a1 : ObjectOk w
+  f5 : w.object = some .realEstate
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.charge = some .unregistered ∧ w.registered = some false ∧ BrokerageAct w := by
-  exact ⟨hf.f4, hf.f1, brokerageAct_of_forming w ha.a1 hf.f2 hf.f3⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.charge = some .unregistered ∧ w.registered = some false ∧ BrokerageAct w := by
+  exact ⟨hf.f4, hf.f1, brokerageAct_of_forming w (objectOk_of w hf.f5 (by simp [Obj.Covered])) hf.f2 hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -54,10 +51,10 @@ def model : World :=
     dealRole := some .intermediary
     stage := some .forming
     charge := some .unregistered
-    objectCovered := True }
+    object := some .realEstate }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨by simp [ObjectOk, model, World.base]⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

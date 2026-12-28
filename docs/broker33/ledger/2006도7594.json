@@ -141,14 +141,20 @@
      "src": "s10",
      "quote": "부동산 컨설팅행위에 수반하여 부동산을 중개한 사실",
      "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "부동산을 중개한 사실",
+     "prop": "w.object = some .realEstate"
     }
    ],
    "assessments": [],
-   "model": "charge := some .unregistered\nregistered := some false\ndealRole := some .intermediary",
+   "model": "charge := some .unregistered\nregistered := some false\ndealRole := some .intermediary\nobject := some .realEstate",
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "의뢰를 받은 사실, 보수를 현실로 받은 사실, 여러 번 또는 업으로 한 사실, 목적물의 종류와 알선의 단계를 말하는 구절이 없다. 컨설팅에 부수한 중개도 중개업에 해당할 수 있다는 법리도 규칙에 따로 없다.",
+   "unproved_reason": "의뢰를 받은 사실, 보수를 현실로 받은 사실, 여러 번 또는 업으로 한 사실, 알선의 단계를 말하는 구절이 없다. 컨설팅에 부수한 중개도 중개업에 해당할 수 있다는 법리도 규칙에 따로 없다.",
    "same_case_doctrine": []
   }
  ]

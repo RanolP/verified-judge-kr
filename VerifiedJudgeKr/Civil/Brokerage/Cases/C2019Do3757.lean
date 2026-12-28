@@ -65,21 +65,30 @@ namespace I2
 법원의 결론: 금지행위에 해당하지 않는다(죄가 성립하지 않는다)
 [s33] 원문: "‘관계 법령에서 양도·알선 등이 금지된 부동산의 분양·임대 등과 관련 있는 증서 등’의 의미에 관한 법리를 오해한 위법이 없다"
 
-**미증명** (no_facts): 순환: 이 사건 분양권이 양도 금지 증서인지, 피고인 1·3이 개업공인중개사등인지가 검사의 상고로 다투어진 점이고, 판결문은 그 결론만 적는다. 결론 말고 이를 끌어낼 사실이 없다.
+이 판결이 스스로 세운 법리로 증명함: future_building
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s25] 원문: "순차 중개로 2015. 10. 17. 공소외 4에게 이 사건 분양권을 매도하였다" -/
-  f1 : w.dealRole = some .intermediary
+  /-- [s32] 원문: "공인중개사법 제33조 제5호의 ‘관계 법령에서 양도 등이 금지된 부동산의 분양과 관련 있는 증서 등’" -/
+  f1 : w.charge = some .bannedPaper
+  /-- [s24] 원문: "피분양자로 당첨되었고, 2015. 10. 2. (단지명 생략)(동·호수 생략)를 배정받았다" -/
+  f2 : w.object = some .designatedUnit
+
+theorem holding (w : World) (hf : Findings w) : ¬ Violation w := by
+  simp only [Violation, hf.f1, hf.f2]
+  exact fun h => h.2.2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    dealRole := some .intermediary }
+    charge := some .bannedPaper
+    object := some .designatedUnit }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

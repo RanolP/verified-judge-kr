@@ -130,6 +130,27 @@
      "quote": "피고와 위 원심공동피고 2는 적극적으로 위 분양계약의 중개업무를 수행하였고",
      "prop": "w.actor = some .employee",
      "note": "중개보조원인 피고 자신의 행위다"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "소외 1 회사가 이 사건 아파트에 대한 처분권한을 가지고 있는지 여부",
+     "prop": "w.item = some .rights",
+     "note": "처분하려는 사람이 진정한 권리자인지에 관한 사항이다"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "원고가 이 사건 아파트에 관한 분양계약서를 작성하고 분양대금을 지급하는 자리에 동석하였으며",
+     "prop": "w.clientSide = some .acquirer",
+     "note": "원고는 분양받은 쪽이다"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "처분권한을 가지고 있는지 여부를 제대로 확인하지 아니한 채 위 분양계약을 중개한",
+     "prop": "w.investigated = some false",
+     "note": "확인하지 않은 사실만 옮겼다. 대법원이 원심의 사실인정을 수긍했고(s12), 확인했다는 주장은 판결문에 보이지 않는다"
     }
    ],
    "assessments": [
@@ -149,17 +170,14 @@
     }
    ],
    "doctrines_used": [
-    "employee_own"
+    "employee_own",
+    "true_owner"
    ],
-   "model": "defendant := some .employee\nactor := some .employee\ndamage := True\ncausation := True",
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 상고이유가 책임의 발생에 관한 사실인정과 중개행위를 다투므로 과실이 있다는 평가(negligent)를 전제로 받지 않았다. 처분권한이 있는지 제대로 확인하지 않은 채 중개했다는 사실은 있으나, 규칙의 explained는 설명하지 않은 것을, verified는 전달한 정보의 확인을 뜻해 그대로 옮길 값 필드가 없다",
-   "partial": {
-    "goal": "w.negligent → EmployeeLiable w",
-    "proof": "exact fun n => ⟨hf.f1, hf.f2, Or.inr (Or.inr n), ha.a1, ha.a2⟩"
-   },
-   "note": "원심의 판단을 대법원이 수긍했다(s12). 부분 명제는 과실을 조건으로 남긴 조건문이다. 중개보조원도 스스로 책임을 진다는 법리는 여기서 쓰인다",
+   "model": "defendant := some .employee\nactor := some .employee\ndamage := True\ncausation := True\nitem := some .rights\nclientSide := some .acquirer\ninvestigated := some false",
+   "status": "proved",
+   "note": "원심의 사실인정과 판단을 대법원이 수긍했다(s12). 상고이유의 자세한 내용은 판결문에 없다",
+   "goal": "EmployeeLiable w",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr hf.f5⟩)), ha.a1, ha.a2⟩",
    "same_case_doctrine": []
   },
   {

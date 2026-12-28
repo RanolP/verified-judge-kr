@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 중개업자의 확인·설명의무 등 주의의무 위반이 있다
 [s21] 원문: "다가구주택의 중개업자로서 준수하여야 할 선량한 관리자의 주의의무를 다하지 않았고"
+
+이 판결이 스스로 세운 법리로 증명함: other_tenancies
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.explained = some false
 
 theorem holding (w : World) (hf : Findings w) : ExplanationBreach w := by
-  exact ⟨by simp [DutyItem, hf.f1], hf.f2, hf.f3⟩
+  exact ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 

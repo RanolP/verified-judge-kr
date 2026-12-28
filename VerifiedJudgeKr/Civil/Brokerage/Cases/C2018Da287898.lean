@@ -47,7 +47,7 @@ theorem partial_holding (w : World) (hf : Findings w) : BrokerageAct w ∧ (¬ w
   refine ⟨brokerageAct_of_forming w (objectOk_of w hf.f2 (by simp [Obj.Covered])) hf.f3 hf.f4, ?_⟩
   rintro hc ⟨_, _, h1 | h2⟩
   · exact hc h1.2.2.2.2.2
-  · exact hc h2.2.2.2.2.2.1
+  · exact hc h2.1.2.2.2.2.2.1
 
 #assert_no_extra_axioms partial_holding
 

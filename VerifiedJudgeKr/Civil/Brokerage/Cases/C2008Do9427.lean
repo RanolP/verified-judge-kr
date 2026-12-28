@@ -33,13 +33,9 @@ structure Findings (w : World) : Prop where
   f2 : w.dealRole = some .intermediary
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ BrokerageAct w ∧ (w.charge = some .unregistered ∨ w.charge = some .overFee → ¬ Violation w) := by
+theorem partial_holding (w : World) (hf : Findings w) : ¬ ObjectOk w ∧ ¬ BrokerageAct w := by
   have ho := not_objectOk_of w hf.f1 (by simp [Obj.Covered])
-  have hb := not_brokerageAct_of_object w ho
-  refine ⟨hb, ?_⟩
-  rintro (hc | hc) <;> simp only [Violation, hc]
-  · exact fun v => hb v.2.2.1
-  · exact fun v => ho v.2.1
+  exact ⟨ho, not_brokerageAct_of_object w ho⟩
 
 #assert_no_extra_axioms partial_holding
 

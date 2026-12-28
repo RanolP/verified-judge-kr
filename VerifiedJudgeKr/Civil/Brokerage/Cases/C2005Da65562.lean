@@ -50,8 +50,8 @@ structure Assessments (w : World) : Prop where
   a2 : w.causation
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : (∃ d, w.actDate = some d ∧ 19931227 ≤ d) → BrokerLiable w := by
-  exact fun h => ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6), hf.f7, ha.a1, ha.a2, h⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.defendant = some .broker ∧ w.placeProvided = some true ∧ w.actor = some .outsider ∧ LiabilityAct w ∧ w.victim = some .party ∧ w.damage ∧ w.causation := by
+  exact ⟨hf.f1, hf.f2, hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6), hf.f7, ha.a1, ha.a2⟩
 
 #assert_no_extra_axioms partial_holding
 

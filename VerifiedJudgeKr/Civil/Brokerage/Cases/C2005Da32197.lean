@@ -86,7 +86,7 @@ namespace I2
 법원의 결론: 과실상계를 하지 않는다
 [s17] 원문: "피해자인 원고의 과실을 들어 과실상계를 하는 것은 허용되지 아니한다"
 
-**미증명** (vocab_gap): 피고는 협회이고 고의의 불법행위를 한 사람은 공제가입자인 중개업자다. defendantIsCulprit은 "책임이 문제 된 사람" 자신이 저질렀는지만 말하므로, 가담하지 않은 협회도 중개업자의 고의 때문에 과실상계를 주장하지 못한다는 이 판결의 점을 옮길 수 없다. 원고의 과실은 가정으로만 말했다.
+이 판결이 스스로 세운 법리로 증명함: offset_pool
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -96,14 +96,22 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "제1심 공동피고 소외 1은 천안시 (주소 1 생략)에 있는 ‘○○공인중개사사무소’를 운영하는 자" -/
   f2 : w.actor = some .broker
   /-- [s13] 원문: "이를 매도인에게 지급하여 주지 않고 도피하여 이를 횡령함으로써" -/
-  f3 : w.misappropriated = some true
+  f3 : w.defendantIsCulprit = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ Offset w := by
+  intro h
+  have h2 := h.2
+  rw [hf.f3] at h2
+  cases h2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     defendant := some .association
     actor := some .broker
-    misappropriated := some true }
+    defendantIsCulprit := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

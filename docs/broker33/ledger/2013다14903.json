@@ -207,7 +207,7 @@
    ],
    "status": "proved",
    "model": "item := some .rights\nclientSide := some .acquirer\nexplained := some false",
-   "proof": "exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, hf.f3⟩",
+   "proof": "exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩",
    "note": "파기환송이지만 의무 위반은 분명히 판단했다. 상대방의 권한·능력을 권리관계로 옮긴 것은 해석의 여지가 있다. 책임 전체(손해·인과관계)는 판단하지 않았다.",
    "same_case_doctrine": []
   }

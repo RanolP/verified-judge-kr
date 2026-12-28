@@ -106,11 +106,17 @@
      "src": "s8",
      "quote": "금 34,300,000원에 이 사건 부동산을 전매하고",
      "prop": "w.salePrice = some 34300000"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "금 34,300,000원에 이 사건 부동산을 전매하고",
+     "prop": "w.object = some .realEstate"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "actor := some .employee\nrequested := some true\ndealRole := some .intermediary\nsalePrice := some 34300000",
+   "model": "actor := some .employee\nrequested := some true\ndealRole := some .intermediary\nsalePrice := some 34300000\nobject := some .realEstate",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "탈세를 목적으로 이전등기를 하지 않은 부동산의 매매를 중개하여 투기를 조장하는 행위(옛 부동산중개업법 제15조 제6호)가 규칙의 Charge에 없다. 전매차익을 얻지 못했어도 해당한다는 법리도 규칙에 없다.",

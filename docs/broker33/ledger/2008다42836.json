@@ -199,6 +199,24 @@
      "src": "s11",
      "quote": "원고로 하여금 임대차계약을 체결하도록 함으로써",
      "prop": "w.victim = some .party"
+    },
+    {
+     "name": "f7",
+     "src": "s11",
+     "quote": "이 사건 임대차계약을 중개함에 있어 목적부동산에 관한",
+     "prop": "w.object = some .realEstate"
+    },
+    {
+     "name": "f8",
+     "src": "s11",
+     "quote": "피고 1이 이 사건 임대차계약을 중개함에 있어",
+     "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f9",
+     "src": "s11",
+     "quote": "원고로 하여금 임대차계약을 체결하도록 함으로써",
+     "prop": "w.stage = some .forming"
     }
    ],
    "assessments": [
@@ -210,16 +228,16 @@
      "note": "상고이유는 의무와 인과관계이고 손해의 발생은 다투지 않았다"
     }
    ],
-   "model": "defendant := some .broker\nactor := some .broker\nwrongInfo := some true\nverified := some false\nreliedOn := some true\nvictim := some .party\ndamage := True",
+   "model": "defendant := some .broker\nactor := some .broker\nwrongInfo := some true\nverified := some false\nreliedOn := some true\nvictim := some .party\ndamage := True\nobject := some .realEstate\ndealRole := some .intermediary\nstage := some .forming",
    "doctrines_used": [
     "misinformation"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 피고들이 상고심에서 인과관계를 다투었는데, 인과관계는 법원의 결론으로만 나온다. 목적부동산이 무엇인지(토지, 건물)도 적혀 있지 않아 중개행위의 요건도 채우지 못한다. 나머지 요건만 증명했다.",
+   "unproved_reason": "순환: 피고들이 상고심에서 인과관계를 다투었는데, 인과관계는 법원의 결론으로만 나온다. 인과관계를 뺀 나머지 요건은 모두 증명했다.",
    "partial": {
-    "goal": "w.defendant = some .broker ∧ Attributed w ∧ Fault w ∧ w.victim = some .party ∧ w.damage",
-    "proof": "exact ⟨hf.f1, Or.inl hf.f2, Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩))), hf.f6, ha.a1⟩"
+    "goal": "w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party ∧ w.damage",
+    "proof": "exact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f7 (by simp [Obj.Covered])) hf.f8 hf.f9), Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩))), hf.f6, ha.a1⟩"
    },
    "same_case_doctrine": [
     "misinformation"

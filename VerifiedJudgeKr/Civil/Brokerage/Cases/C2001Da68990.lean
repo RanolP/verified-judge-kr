@@ -37,12 +37,12 @@ structure Findings (w : World) : Prop where
   f4 : w.dealRole = some .intermediary
   /-- [s13] 원문: "원고 경영의 커피전문점을 교환할 것을 소개하였다" -/
   f5 : w.stage = some .forming
-  /-- [s13] 원문: "소외 2가 위 아파트 1001호의 소유자이니 아무 걱정하지 말라고 안심시킨 다음" -/
-  f6 : w.wrongInfo = some true
-  /-- [s13] 원문: "소외 2의 권리를 확인해 보지 않은 채 소외 2의 말만 믿고" -/
-  f7 : w.verified = some false
-  /-- [s19] 원문: "만연히 피고의 말만을 믿고 섣불리 계약을 체결한" -/
-  f8 : w.reliedOn = some true
+  /-- [s13] 원문: "소외 2의 권리를 확인해 보지 않은 채" -/
+  f6 : w.item = some .rights
+  /-- [s14] 원문: "위 아파트 1001호의 가액을 1억 8,000만 원으로 평가하여 소외 2로부터 양도받는 대신" -/
+  f7 : w.clientSide = some .acquirer
+  /-- [s13] 원문: "피고는 소외 2의 권리를 확인해 보지 않은 채 소외 2의 말만 믿고" -/
+  f8 : w.investigated = some false
   /-- [s14] 원문: "원고는 1996. 6. 28. 피고의 소개로 소외 2와 사이에" -/
   f9 : w.victim = some .party
 
@@ -52,8 +52,9 @@ structure Assessments (w : World) : Prop where
   a1 : w.damage
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party ∧ w.damage := by
-  exact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f3 (by simp [Obj.Covered])) hf.f4 hf.f5), Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f6, hf.f7, hf.f8⟩))), hf.f9, ha.a1⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ ExplanationBreach w ∧ Fault w ∧ w.victim = some .party ∧ w.damage := by
+  have hb : ExplanationBreach w := ⟨by simp [DutyItem, hf.f6], hf.f7, Or.inr hf.f8⟩
+  exact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f3 (by simp [Obj.Covered])) hf.f4 hf.f5), hb, Or.inr (Or.inl (Or.inl hb)), hf.f9, ha.a1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -65,9 +66,9 @@ def model : World :=
     object := some .designatedUnit
     dealRole := some .intermediary
     stage := some .forming
-    wrongInfo := some true
-    verified := some false
-    reliedOn := some true
+    item := some .rights
+    clientSide := some .acquirer
+    investigated := some false
     victim := some .party
     damage := True }
 

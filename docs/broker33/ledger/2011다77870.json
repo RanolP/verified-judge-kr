@@ -234,6 +234,7 @@
     "goal": "Fault w → EmployeeLiable w",
     "proof": "intro h\nexact ⟨hf.f1, hf.f2, h, ha.a1, ha.a2⟩"
    },
+   "note": "조건부: 다투어진 과실(의무 위반)을 조건으로 둔 부분 명제다",
    "same_case_doctrine": [
     "employee_own"
    ]
@@ -278,6 +279,7 @@
     "goal": "ObjectOk w → BrokerageAct w",
     "proof": "intro h\nexact brokerageAct_of_forming w h hf.f1 hf.f2"
    },
+   "note": "조건부: 다투어진 중개대상물 해당을 조건으로 둔 부분 명제다",
    "same_case_doctrine": []
   },
   {

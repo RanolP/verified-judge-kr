@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.explained = some false
 
 theorem holding (w : World) (hf : Findings w) : ExplanationBreach w := by
-  exact ⟨by simp only [DutyItem, hf.f1], hf.f2, hf.f3⟩
+  exact ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -92,7 +92,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party ∧ w.damage := by
-  exact ⟨hf.f7, Or.inl hf.f8, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f4], hf.f5, hf.f6⟩)), hf.f9, ha.a1⟩
+  exact ⟨hf.f7, Or.inl hf.f8, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f4], hf.f5, Or.inl hf.f6⟩)), hf.f9, ha.a1⟩
 
 #assert_no_extra_axioms partial_holding
 

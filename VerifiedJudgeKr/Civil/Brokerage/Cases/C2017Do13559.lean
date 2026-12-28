@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금지행위에 해당하지 않는다(죄가 성립하지 않는다)
 [s23] 원문: "피고인이 구 공인중개사법에서 정한 한도를 초과하여 중개수수료를 받았다고 단정할 수 없다"
 
-**미증명** (vocab_gap): 금전채권을 가리키는 목적물 값이 없고, 포괄해서 받은 돈 가운데 중개수수료가 얼마인지 특정할 수 없다는 사실을 전제로 적을 방법이 없다(feeReceived = none은 전제로 받을 수 없다).
+**미증명** (vocab_gap): 이 거래는 금전채권의 매매와 근저당권의 이전이 함께 이루어진 것이고, 법원은 근저당권 이전 부분의 수수료는 규율대상으로 보면서 그 금액을 특정할 수 없다고 했다. 목적물 전체를 monetaryClaim으로 적으면 이 부분을 빠뜨리게 되고, 금액을 특정할 수 없다는 사실은 전제로 적을 방법이 없다(feeReceived = none은 받을 수 없다).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,15 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.dealRole = some .intermediary
   /-- [s20] 원문: "사례비로 5,000만 원을 받았다" -/
   f3 : w.feeActuallyReceived = some true
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : (∀ f, w.feeReceived ≠ some f) → ¬ Violation w := by
-  intro h
-  simp only [Violation, hf.f1]
-  rintro ⟨_, _, f, h1, _⟩
-  exact h f h1
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

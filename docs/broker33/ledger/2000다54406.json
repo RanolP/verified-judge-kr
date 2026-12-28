@@ -172,20 +172,37 @@
      "src": "s10",
      "quote": "교환 대상인 판시 금곡리 임야",
      "prop": "w.object = some .land"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "이 사건 교환계약을 중개함에 있어서 고의 또는 과실이 없다",
+     "prop": "w.dealRole = some .intermediary",
+     "note": "중개했다는 사실 부분만 옮긴다"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "이 사건 교환계약을 중개함에 있어서",
+     "prop": "w.stage = some .forming"
     }
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "지급한 수수료의 금액과 한도액이 판결문에 없다. 법원도 실제로 지급한 금액과 반환의무자에 관하여 심리가 더 필요하다고 했다.",
    "partial": {
-    "goal": "ObjectOk w",
-    "proof": "exact objectOk_of w hf.f1 (by simp [Obj.Covered])"
+    "goal": "ObjectOk w ∧ LiabilityAct w",
+    "proof": "have h : ObjectOk w := objectOk_of w hf.f1 (by simp [Obj.Covered])\nexact ⟨h, Or.inl (brokerageAct_of_forming w h hf.f2 hf.f3)⟩"
    },
-   "model": "object := some .land",
-   "note": "이 판결은 한도 초과 약정이 무효라는 법리를 직접 밝혔다. rules.json의 excess_void 출처에는 없다.",
+   "model": "object := some .land\ndealRole := some .intermediary\nstage := some .forming",
+   "note": "한도 초과 약정이 무효라는 법리는 이 판결이 직접 밝혔다. 금액이 없어 이 사건에 적용한 결론은 증명하지 못했다.",
    "assessments": [],
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "excess_void"
+   ],
+   "same_case_doctrine": [
+    "excess_void"
+   ]
   }
  ]
 }

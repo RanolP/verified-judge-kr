@@ -22,33 +22,29 @@ namespace I1
 법원의 결론: 금지행위에 해당하지 않는다(죄가 성립하지 않는다)
 [s11] 원문: "이를 부동산의 분양과 관련있는 증서 등의 매매를 중개한 것으로 보아서는 아니된다고 판단한 것은 옳고"
 
-**미증명** (rule_gap): 중개대상물인 건물의 중개이면 금지된 증서의 매매 중개가 아니라는 이 판결의 법리가 규칙에 없다(Violation의 증서 부분은 목적물을 보지 않는다). 금지된 증서가 아니라는 판단을 받으면 다투어진 점을 그대로 받는 순환이다.
+이 판결이 스스로 세운 법리로 증명함: future_building
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "아파트의 특정 동, 호수에 대한 피분양자로 선정되거나 분양계약이 체결된 후에 특정아파트에 대한 매매를 중개하는 행위" -/
   f1 : w.object = some .designatedUnit
-  /-- [s11] 원문: "특정아파트에 대한 매매를 중개하는 행위" -/
-  f2 : w.dealRole = some .intermediary
-  /-- [s11] 원문: "특정아파트에 대한 매매를 중개하는 행위" -/
-  f3 : w.stage = some .forming
+  /-- [s11] 원문: "부동산의 분양과 관련있는 증서 등의 매매를 중개한 것으로 보아서는 아니된다고 판단한 것" -/
+  f2 : w.charge = some .bannedPaper
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BrokerageAct w ∧ w.object = some .designatedUnit := by
-  exact ⟨brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3, hf.f1⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Violation w := by
+  simp [Violation, hf.f1, hf.f2]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .designatedUnit
-    dealRole := some .intermediary
-    stage := some .forming }
+    charge := some .bannedPaper }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

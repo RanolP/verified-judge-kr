@@ -84,10 +84,10 @@ namespace I3
 법원의 결론: 과실상계를 하지 않는다
 [s28] 원문: "피고의 과실상계 주장을 배척한 원심의 조치는 정당하고"
 
-**미증명** (rule_gap): 규칙의 defendantIsCulprit는 책임이 문제 된 사람(여기서는 협회) 자신의 고의·가담을 묻는다. 고의의 불법행위자는 공제가입자 쪽(소외 1)이므로, 협회에 대한 공제금 청구에서 그 고의 때문에 과실상계를 배척한다는 법리가 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: offset_pool
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2007. 8. 21. 원고들과 ○○○빌리지 3층 301호에 관하여 이 사건 전세계약을 체결하고" -/
   f1 : w.actDate = some 20070821
@@ -95,16 +95,27 @@ structure Findings (w : World) : Prop where
   f2 : w.misappropriated = some true
   /-- [s28] 원문: "피고에게 이 사건 공제계약에 따른 공제금을 구하는 이 사건" -/
   f3 : w.defendant = some .association
+  /-- [s28] 원문: "소외 1의 고의의 불법행위를 원인으로 하여" -/
+  f4 : w.defendantIsCulprit = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ Offset w := by
+  intro h
+  have h2 := h.2
+  rw [hf.f4] at h2
+  cases h2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     actDate := some 20070821
     misappropriated := some true
-    defendant := some .association }
+    defendant := some .association
+    defendantIsCulprit := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

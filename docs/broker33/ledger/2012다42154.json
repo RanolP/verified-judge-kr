@@ -291,24 +291,21 @@
      "src": "s32",
      "quote": "이 사건 매매계약의 해제로 계약금을 잃게 되는 손해를 입게 하였다",
      "prop": "w.damage",
-     "note": "파기 사유는 중개행위의 범위와 주의의무이고 계약금을 잃은 것 자체는 다투어지지 않았다"
-    },
-    {
-     "name": "a2",
-     "src": "s32",
-     "quote": "그 결과 계약금 외의 나머지 대금을 마련하지 못한 원고로 하여금 위와 같은 이 사건 매매계약의 해제로 계약금을 잃게 되는 손해를 입게 하였다",
-     "prop": "w.causation",
-     "note": "파기 사유(s35)는 중개행위의 범위와 주의의무에 관한 법리오해이고 인과관계는 따로 다투어지지 않았다"
+     "note": "다투어진 것은 중개행위의 범위, 주의의무와 손해의 귀속이고 계약금을 잃은 것 자체는 다투어지지 않았다"
     }
    ],
    "doctrines_used": [
     "misinformation"
    ],
-   "model": "defendant := some .association\npoolCovered := some true\nactor := some .broker\nobject := some .land\ndealRole := some .intermediary\nstage := some .forming\nwrongInfo := some true\nverified := some false\nreliedOn := some true\nvictim := some .party\ndamage := True\ncausation := True",
-   "status": "proved",
-   "goal": "PoolLiable w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl ⟨Or.inl hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6),\n  Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f7, hf.f8, hf.f9⟩))), hf.f10, ha.a1, ha.a2⟩⟩",
-   "note": "파기환송이지만 제30조 제1항에 해당한다고 분명히 말했다. 공제금 액수 등은 환송 뒤에 정한다",
+   "model": "defendant := some .association\npoolCovered := some true\nactor := some .broker\nobject := some .land\ndealRole := some .intermediary\nstage := some .forming\nwrongInfo := some true\nverified := some false\nreliedOn := some true\nvictim := some .party\ndamage := True",
+   "status": "unproved",
+   "note": "파기환송이지만 제30조 제1항에 해당한다고 분명히 말했다. 공제금 액수 등은 환송 뒤에 정한다. 부분 명제는 다투어진 평가를 조건으로 남긴 조건부 명제다",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 원심은 계약금 손해가 고의 또는 과실로 인하여 발생한 손해로 보기 어렵다고 해 인과관계까지 부정했고(s34) 대법원이 그 점을 뒤집었다(s32·s33). 규칙은 인과관계의 평가(causation)를 그대로 요구하고 이를 끌어낼 값 필드가 없다",
+   "partial": {
+    "goal": "w.causation → PoolLiable w",
+    "proof": "exact fun c => ⟨hf.f1, hf.f2, Or.inl ⟨Or.inl hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6),\n  Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f7, hf.f8, hf.f9⟩))), hf.f10, ha.a1, c⟩⟩"
+   },
    "same_case_doctrine": []
   },
   {
@@ -354,7 +351,7 @@
     "goal": "w.followThroughPlanned → BrokerageAct w",
     "proof": "exact fun h => ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), hf.f2, Or.inr (Or.inl ⟨hf.f3, h⟩)⟩"
    },
-   "note": "부분 명제는 다투어진 평가를 조건으로 남긴 조건문이다",
+   "note": "부분 명제는 다투어진 평가를 조건으로 남긴 조건부 명제다",
    "same_case_doctrine": [
     "follow_through"
    ]

@@ -144,15 +144,17 @@
     "true_owner"
    ],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 다투어진 점이 피고의 과실이라 과실 판단을 전제로 받을 수 없다. 인정된 사실은 주민등록표등본만 보고 사칭자를 소유자로 믿고 알선했다는 것인데, 진정한 권리자인지의 조사·확인을 게을리한 사실을 나타낼 어휘가 없고 권리관계를 설명하지 않았다는 구절도 없다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 다투어진 점이 피고의 과실이라 과실 판단을 전제로 받을 수 없다. 인정된 사실은 사칭자가 제시한 주민등록표등본을 보고 소유자로 믿고 알선했다는 것이고, 진정한 권리자인지를 조사·확인하지 않았다거나 설명하지 않았다는 사실 구절은 없다.",
    "partial": {
     "goal": "LiabilityAct w ∧ DutyItem w ∧ w.clientSide = some .acquirer",
     "proof": "refine ⟨Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), ?_, hf.f5⟩\nsimp only [DutyItem, hf.f4]"
    },
    "model": "object := some .land\ndealRole := some .intermediary\nstage := some .forming\nitem := some .rights\nclientSide := some .acquirer\nvictim := some .party\ndamage := True",
    "note": "원고 과실 20%의 과실상계는 원심 판단으로 소개될 뿐 대법원이 따로 판단하지 않아 쟁점으로 두지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "true_owner"
+   ]
   }
  ]
 }

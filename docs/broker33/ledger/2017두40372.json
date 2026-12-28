@@ -206,6 +206,12 @@
      "src": "s12",
      "quote": "부동산 매매 등을 의뢰받아",
      "prop": "w.requested = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "부동산 매매 등을 의뢰받아 인터넷 포털사이트에 부동산 매물 광고를 한 것",
+     "prop": "w.object = some .realEstate"
     }
    ],
    "assessments": [],
@@ -214,10 +220,10 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 의뢰받아 매물 광고를 한 것이 알선(중개업무)인지가 바로 쟁점이어서 dealRole·stage·sociallyBrokerage를 법원의 결론에서 받을 수 없다. 업무정지기간의 첫날·끝날과 광고한 날도 판결문에 없다.",
    "partial": {
-    "goal": "KindFits w",
-    "proof": "simp [KindFits, hf.f1, hf.f2]"
+    "goal": "KindFits w ∧ ObjectOk w",
+    "proof": "exact ⟨by simp [KindFits, hf.f1, hf.f2], objectOk_of w hf.f4 (by simp [Obj.Covered])⟩"
    },
-   "model": "ground := some .workedWhileSuspended\nsanction := some .mustRevoke\nrequested := some true",
+   "model": "ground := some .workedWhileSuspended\nsanction := some .mustRevoke\nrequested := some true\nobject := some .realEstate",
    "note": "상고이유 제2점(하자의 승계)은 행정법 일반 법리여서 쟁점으로 두지 않았다.",
    "same_case_doctrine": []
   }

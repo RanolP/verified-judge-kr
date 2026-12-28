@@ -67,10 +67,10 @@ namespace I2
 법원의 결론: 손해배상책임(공제금 지급책임)이 있다
 [s11] 원문: "피고들은 원고에게 그 판시와 같은 손해금을 지급할 의무가 있다고 판단하였는바, 원심의 이러한 판단은 앞서 본 법리와 기록에 비추어 정당하고"
 
-**미증명** (no_facts): 순환: 피고들이 상고심에서 인과관계를 다투었는데, 인과관계는 법원의 결론으로만 나온다. 목적부동산이 무엇인지(토지, 건물)도 적혀 있지 않아 중개행위의 요건도 채우지 못한다. 나머지 요건만 증명했다.
+**미증명** (no_facts): 순환: 피고들이 상고심에서 인과관계를 다투었는데, 인과관계는 법원의 결론으로만 나온다. 인과관계를 뺀 나머지 요건은 모두 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "부동산중개업자인" -/
   f1 : w.defendant = some .broker
@@ -84,6 +84,12 @@ structure Findings (w : World) : Prop where
   f5 : w.reliedOn = some true
   /-- [s11] 원문: "원고로 하여금 임대차계약을 체결하도록 함으로써" -/
   f6 : w.victim = some .party
+  /-- [s11] 원문: "이 사건 임대차계약을 중개함에 있어 목적부동산에 관한" -/
+  f7 : w.object = some .realEstate
+  /-- [s11] 원문: "피고 1이 이 사건 임대차계약을 중개함에 있어" -/
+  f8 : w.dealRole = some .intermediary
+  /-- [s11] 원문: "원고로 하여금 임대차계약을 체결하도록 함으로써" -/
+  f9 : w.stage = some .forming
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -91,8 +97,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.damage
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.defendant = some .broker ∧ Attributed w ∧ Fault w ∧ w.victim = some .party ∧ w.damage := by
-  exact ⟨hf.f1, Or.inl hf.f2, Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩))), hf.f6, ha.a1⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party ∧ w.damage := by
+  exact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f7 (by simp [Obj.Covered])) hf.f8 hf.f9), Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩))), hf.f6, ha.a1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -105,10 +111,13 @@ def model : World :=
     verified := some false
     reliedOn := some true
     victim := some .party
-    damage := True }
+    damage := True
+    object := some .realEstate
+    dealRole := some .intermediary
+    stage := some .forming }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

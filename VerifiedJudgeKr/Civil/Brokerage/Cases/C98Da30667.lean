@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 손해배상책임(공제금 지급책임)이 있다
 [s9] 원문: "피고가 저지른 위와 같은 과실에 기인한 것이라고 판단하여 원고의 이 사건 청구 일부를 인용한 조치는 수긍이 가고"
 
-**미증명** (no_facts): 전달한 피담보채무액(1,200만 원 정도)이 실제와 달랐다고 인정한 구절이 없다. 그릇된 정보라는 말은 일반 법리 문장에만 있어 그릇된 정보의 전달이라는 요건을 사실로 옮길 수 없다. 부동산의 종류도 적혀 있지 않다.
+**미증명** (no_facts): 전달한 피담보채무액(1,200만 원 정도)이 실제와 달랐다고 인정한 구절이 없다. 그릇된 정보라는 말은 일반 법리 문장에만 있어 그릇된 정보의 전달이라는 요건을 사실로 옮길 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고가 원고와 소외인 사이의 원심 판시 임대차계약을 중개함에 있어" -/
   f1 : w.dealRole = some .intermediary
@@ -39,6 +39,8 @@ structure Findings (w : World) : Prop where
   f5 : w.victim = some .party
   /-- [s9] 원문: "이 사건 임대차계약을 중개함에 있어서 피고가 저지른" -/
   f6 : w.actor = some .broker
+  /-- [s9] 원문: "중개대상물인 이 사건 부동산에" -/
+  f7 : w.object = some .realEstate
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -46,8 +48,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.damage
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Attributed w ∧ w.verified = some false ∧ w.reliedOn = some true ∧ w.victim = some .party ∧ w.damage := by
-  exact ⟨Or.inl hf.f6, hf.f3, hf.f4, hf.f5, ha.a1⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Attributed w ∧ LiabilityAct w ∧ w.verified = some false ∧ w.reliedOn = some true ∧ w.victim = some .party ∧ w.damage := by
+  exact ⟨Or.inl hf.f6, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f7 (by simp [Obj.Covered])) hf.f1 hf.f2), hf.f3, hf.f4, hf.f5, ha.a1⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -60,10 +62,11 @@ def model : World :=
     reliedOn := some true
     victim := some .party
     actor := some .broker
-    damage := True }
+    damage := True
+    object := some .realEstate }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

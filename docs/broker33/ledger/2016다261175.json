@@ -350,7 +350,7 @@
    "unproved_reason": "순환: 의무 위반과 손해 사이의 인과관계가 상고이유로 다투어졌으므로 이를 인정한 법원의 판단을 전제로 받을 수 없고, 사실에서 인과관계를 끌어내는 규칙도 없다. 의무 위반까지만 증명된다.",
    "partial": {
     "goal": "w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ ExplanationBreach w ∧ w.victim = some .party",
-    "proof": "exact ⟨hf.f4, Or.inl hf.f5, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), ⟨by simp [DutyItem, hf.f6], hf.f7, hf.f8⟩, hf.f9⟩"
+    "proof": "exact ⟨hf.f4, Or.inl hf.f5, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), ⟨by simp [DutyItem, hf.f6], hf.f7, Or.inl hf.f8⟩, hf.f9⟩"
    },
    "note": "임차권이 상가임대차법의 보호대상인지를 권리관계(임차권의 내용)로 옮겼다. 해석의 여지가 있다.",
    "same_case_doctrine": []

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 손해배상책임(공제금 지급책임)이 있다
 [s33] 원문: "이 사건 매매계약의 알선 및 그 체결 이후 과정에서의 소외 1의 행위는 공인중개사법 제30조 제1항에서 정한 “중개업자가 중개행위를 함에 있어서 고의 또는 과실로 인하여 거래당사자에게 재산상의 손해를 발생하게 한 때”에 해당한다고 봄이 타당하다"
+
+**미증명** (vocab_gap): 순환: 원심은 계약금 손해가 고의 또는 과실로 인하여 발생한 손해로 보기 어렵다고 해 인과관계까지 부정했고(s34) 대법원이 그 점을 뒤집었다(s32·s33). 규칙은 인과관계의 평가(causation)를 그대로 요구하고 이를 끌어낼 값 필드가 없다
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
@@ -46,18 +48,17 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고는 2010. 3. 10. 소외 1의 중개로 소외 2와 사이에 이 사건 부동산을 12억 5,000만 원에 매수하되" -/
   f10 : w.victim = some .party
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s32] 원문: "이 사건 매매계약의 해제로 계약금을 잃게 되는 손해를 입게 하였다" -/
   a1 : w.damage
-  /-- [s32] 원문: "그 결과 계약금 외의 나머지 대금을 마련하지 못한 원고로 하여금 위와 같은 이 사건 매매계약의 해제로 계약금을 잃게 되는 손해를 입게 하였다" -/
-  a2 : w.causation
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PoolLiable w := by
-  exact ⟨hf.f1, hf.f2, Or.inl ⟨Or.inl hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6),
-    Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f7, hf.f8, hf.f9⟩))), hf.f10, ha.a1, ha.a2⟩⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.causation → PoolLiable w := by
+  exact fun c => ⟨hf.f1, hf.f2, Or.inl ⟨Or.inl hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6),
+    Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f7, hf.f8, hf.f9⟩))), hf.f10, ha.a1, c⟩⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -72,11 +73,10 @@ def model : World :=
     verified := some false
     reliedOn := some true
     victim := some .party
-    damage := True
-    causation := True }
+    damage := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
