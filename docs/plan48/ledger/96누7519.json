@@ -104,16 +104,26 @@
      "src": "s9",
      "quote": "위 확정판결에 따라 그 점유토지를 분할한 다음 소유권이전등기를 경료하기 위하여",
      "prop": "w.act = some .split"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "위 확정판결에 따라 그 점유토지를 분할한",
+     "prop": "w.byJudgment = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "law := some .old\nact := some .split",
+   "doctrines_used": [
+    "judgment_split"
+   ],
+   "status": "proved",
+   "model": "law := some .old\nact := some .split\nbyJudgment := some true",
    "note": "확정판결에 따른 토지분할은 대지면적 최소한도 등 기준에 미달해도 별도의 허가가 필요 없으므로 분할신청 거부가 위법하다고 보았다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "옛 도시계획법의 토지분할 허가 범위와 확정판결에 의한 분할의 예외가 규칙에 없다. InPermitScope는 옛 법의 분할을 옮기지 않아 무조건 거짓이 되므로 ¬ InPermitScope w가 형식상 증명되지만, 법원의 이유와 무관한 증명이라 쓰지 않았다. 예외의 근거는 개정된 지적법시행령과 시행규칙(s8, s9)이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "judgment_split"
+   ],
+   "goal": "PermitExempt w",
+   "proof": "simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3]"
   }
  ]
 }

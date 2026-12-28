@@ -34,7 +34,8 @@
    "DesignationVoid w"
   ],
   "implementer_yes": [
-   "Implementer w"
+   "Implementer w",
+   "Designated w"
   ],
   "implementer_no": [
    "¬ Implementer w"
@@ -53,9 +54,7 @@
   ],
   "taking_ok": [
    "TakingReqMet w ∧ ¬ TakingBarred w",
-   "TakingReqMet w",
-   "PlanInPlace w",
-   "AppliedInTime w"
+   "TakingReqMet w"
   ],
   "taking_barred": [
    "TakingBarred w"
@@ -70,7 +69,14 @@
    "PermitExempt w",
    "¬ InPermitScope w"
   ],
-  "undetermined": []
+  "undetermined": [],
+  "plan_expired": [
+   "PlanExpired w"
+  ],
+  "plan_lawful": [],
+  "desig_not_void": [
+   "¬ DesignationVoid w"
+  ]
  },
  "weak_goals": [
   "RightAddressee w",
@@ -78,10 +84,9 @@
   "ConsentOk w",
   "ShareOk w",
   "TakingReqMet w",
-  "PlanInPlace w",
-  "AppliedInTime w",
   "InPermitScope w",
-  "Unpermitted w"
+  "Unpermitted w",
+  "Designated w"
  ],
  "conclusion_ko": {
   "lapse_yes": "도시계획시설결정이 효력을 잃었다",
@@ -101,7 +106,10 @@
   "taking_barred": "수용할 수 없다",
   "permit_needed": "개발행위(형질변경 등) 허가를 받아야 하는 행위다",
   "permit_not_needed": "허가를 받아야 하는 행위가 아니다",
-  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "plan_expired": "시행기간 안에 재결신청이 없어 당초 실시계획 인가가 실효했다",
+  "plan_lawful": "실시계획 인가가 위법하지 않다",
+  "desig_not_void": "시행자 지정 처분이 당연무효는 아니다"
  },
  "whole_text_fields": [],
  "evaluative": [
@@ -113,12 +121,14 @@
   "decisionVoid",
   "decisionUnlawful",
   "needed",
+  "reapprovalMeets",
+  "oldStackCovered",
   "hardToRestore",
   "farmingProper"
  ],
  "rule_predicates": [
-  "YearsPassed",
   "addYears",
+  "YearsPassed",
   "LapseDue",
   "LapsedIdle",
   "PlanLapsedAt",
@@ -137,10 +147,13 @@
   "DesignationDefect",
   "DesignationVoid",
   "Implementer",
+  "Designated",
   "PlanUnlawful",
   "PlanVoid",
   "DefectCarries",
   "PlanInPlace",
+  "PlanExpired",
+  "Renewed",
   "AppliedLate",
   "AppliedInTime",
   "TakingBarred",
@@ -151,9 +164,11 @@
   "InPermitScope",
   "FarmingExempt",
   "MinorCut",
+  "LotExempt",
+  "Grandfathered",
+  "JudgmentSplit",
   "PermitExempt",
-  "Unpermitted",
-  "World"
+  "Unpermitted"
  ],
  "doctrines": {
   "duty_fixed": {
@@ -222,7 +237,50 @@
    "text": "형질변경은 토지의 형상을 사실상 변경하고 그 변경으로 원상회복이 어려운 상태에 있어야 한다",
    "sources": [
     "93도403",
-    "94도3209"
+    "94도3209",
+    "2012두28926"
+   ]
+  },
+  "expiry": {
+   "text": "시행기간 안에 협의취득이나 재결신청이 없으면 실시계획 인가는 만료일 다음 날 그 토지에 대하여 실효한다",
+   "sources": [
+    "90누9971",
+    "95누15551",
+    "97누2191"
+   ]
+  },
+  "renewal": {
+   "text": "기간이 끝난 뒤의 변경인가는 실효한 인가를 소급해 살리지 못하나 새 인가의 요건을 갖추면 새 인가로 효력이 있다",
+   "sources": [
+    "90누9971",
+    "93누24230",
+    "2003두9312"
+   ]
+  },
+  "void_not_implementer": {
+   "text": "시행자 지정이 당연무효면 시행자가 아니다",
+   "sources": [
+    "2020다280890"
+   ]
+  },
+  "lot_excavation": {
+   "text": "별도의 절토·성토·정지가 필요하면 조성이 완료된 기존 대지의 굴착이 아니다",
+   "sources": [
+    "98두14112",
+    "2022두31143"
+   ]
+  },
+  "grandfather": {
+   "text": "부칙 제18조 제1항의 개발행위를 하고 있는 자에는 시행 당시 이미 관계 법령의 인허가를 받은 사람도 포함된다",
+   "sources": [
+    "2012두28926"
+   ]
+  },
+  "judgment_split": {
+   "text": "옛 도시계획법에서 확정판결에 따른 토지분할은 분할 기준에 미달해도 허가가 필요 없다",
+   "sources": [
+    "92누15949",
+    "96누7519"
    ]
   }
  },

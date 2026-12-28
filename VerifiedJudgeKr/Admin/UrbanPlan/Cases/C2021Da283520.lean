@@ -28,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "시행자를 김해시장에서 원고로 변경하여 지정하는 내용의" -/
   f1 : w.designated = some true
 
-theorem holding (w : World) (hf : Findings w) : Implementer w := by
+theorem holding (w : World) (hf : Findings w) : Designated w := by
   exact Or.inr hf.f1
 
 #assert_no_extra_axioms holding

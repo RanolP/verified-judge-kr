@@ -22,21 +22,24 @@ namespace I1
 법원의 결론: 허가를 받아야 하는 행위가 아니다
 [s13] 원문: "원심의 이러한 판단은 정당하고"
 
-**미증명** (rule_gap): 법률 제6655호 부칙 제18조 제1항(시행 당시 도시계획구역 외의 지역에서 개발행위를 하고 있는 자에 대한 적용 제외)이 규칙에 없다. 시행 전 2002. 12. 31. 농지전용허가를 받은 사실(s12)을 적을 어휘도 없다.
+**미증명** (no_facts): 이 토지가 2003. 1. 1. 당시 옛 도시계획구역 밖이었다는 구절이 없다(부칙 제18조 제1항의 요건). 농업진흥지역 안이라는 인정(s12)에서 미루어 짐작하지 않았다. 시행 전에 농지전용허가를 받은 사실만 옮겼다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 토지의 형질을 변경한 사실" -/
   f1 : w.act = some .landform
+  /-- [s12] 원문: "제36조에 의한 농지전용허가를 받은 사실" -/
+  f2 : w.licensedBy2003 = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    act := some .landform }
+    act := some .landform
+    licensedBy2003 := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 시설결정의 흠을 실시계획 인가의 위법 사유로 삼을 수 없다
 [s11] 원문: "이 사건 도시계획시설사업 실시계획 변경인가처분에 어떠한 영향을 미친다고 볼 수 없다"
+
+**미증명** (rule_gap): 순환: 시설결정의 흠이 실시계획 인가에 승계되는지를 다툰 사건이고, 시설결정이 당연무효가 아니라는 법원의 판단(assessments)을 받으면 바로 결론이 된다. 무효 여부를 가르는 사실이 없어 그 판단을 풀지 못했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -32,11 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "위 선행처분이 당연무효가 아닌 이상" -/
   a1 : ¬ w.decisionVoid
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DefectCarries w := by
-  exact fun h => ha.a1 h.2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -222,12 +222,41 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "model": "law := some .old\nselfExecuting := some true\nplanApproved := some true\nplanNoticed := some true",
-   "unproved_reason": "당초 시행기간 안에 재결신청이 없으면 실시계획인가가 실효하고, 뒤의 변경인가는 새 인가의 요건을 갖추면 새 인가로서 효력이 있다는 법리(s19)가 규칙에 없다. 재결신청이 변경인가된 시행기간 안에 있었다는 인정은 있으나 날짜가 없어 AppliedInTime으로 옮길 수 없다.",
+   "unproved_reason": "순환: 기간이 끝난 뒤의 변경인가가 새 인가의 요건을 갖췄는지가 다툰 점이라 reapprovalMeets를 전제로 받지 않았다. 재결신청일과 변경된 기간의 날짜도 없다.",
    "partial": {
     "goal": "Implementer w ∧ PlanInPlace w",
     "proof": "exact ⟨Or.inl hf.f2, Or.inl hf.f3, hf.f4⟩"
    },
    "note": "당초 인가는 시행기간 안에 수용신청이 없어 실효했으나, 변경인가가 새 인가로서 효력이 있고 그 시행기간 안의 신청에 따른 수용재결은 유효하다.",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "93누24230-3",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "",
+   "court_conclusion": "plan_expired",
+   "conclusion": {
+    "src": "s20",
+    "quote": "그 실시계획인가는 실효되었다고 할 것이나"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s20",
+     "quote": "당초의 도시계획사업 실시계획인가상의 사업시행기간 내에 수용신청을 하지 아니하였으므로",
+     "prop": "w.appliedInPeriod = some false"
+    }
+   ],
+   "assessments": [],
+   "model": "appliedInPeriod := some false",
+   "note": "당초 인가는 시행기간 안에 수용신청이 없어 실효했다. 변경인가와 재결의 결론은 -2다.",
+   "status": "proved",
+   "goal": "PlanExpired w",
+   "proof": "exact Or.inl hf.f1",
+   "doctrines_used": [
+    "expiry"
+   ],
    "same_case_doctrine": []
   }
  ]

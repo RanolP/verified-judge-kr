@@ -22,24 +22,32 @@ namespace I1
 법원의 결론: 허가를 받아야 하는 행위가 아니다
 [s10] 원문: "시장,군수의 허가를 받을 필요없이 그 분할이 가능하다 할 것이다"
 
-**미증명** (rule_gap): 옛 도시계획법의 토지분할 허가 범위와 확정판결에 의한 분할의 예외가 규칙에 없다. InPermitScope는 옛 법의 분할을 옮기지 않아 무조건 거짓이 되므로 ¬ InPermitScope w가 형식상 증명되지만, 법원의 이유와 무관한 증명이라 쓰지 않았다. 확정판결에 의한 분할인지, 건폐율·대지 안의 공지 기준에 미달하는지(s11)를 적을 어휘도 없다.
+이 판결이 스스로 세운 법리로 증명함: judgment_split
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "도시계획법 제4조 제1항 제3호 및 동법시행령 제5조 제3항에서 규정하고 있는" -/
   f1 : w.law = some .old
   /-- [s11] 원문: "이 사건 토지를 분할할 경우" -/
   f2 : w.act = some .split
+  /-- [s11] 원문: "그러한 분할신청은 비록 확정판결에 기한 것일지라도" -/
+  f3 : w.byJudgment = some true
+
+theorem holding (w : World) (hf : Findings w) : PermitExempt w := by
+  simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     law := some .old
-    act := some .split }
+    act := some .split
+    byJudgment := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -327,7 +327,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "시행자 지정을 위한 토지소유자 동의가 유효한지(동의 목적·시행자·대상 사업의 특정, 시설결정 전의 동의): 유효하고 지정 결정에 그 흠이 없다. 법원은 당연무효가 아니라는 원심의 결론을 수긍했다(s33).",
-   "court_conclusion": "desig_ok",
+   "court_conclusion": "desig_not_void",
    "conclusion": {
     "src": "s32",
     "quote": "이 사건 사업시행자 지정에 대한 동의가 도시계획시설결정 이전에 이루어졌다는 이유만으로 그 동의가 무효가 됨으로써 이 사건 사업시행자 지정 결정에 하자가 인정된다고 볼 수 없다"
