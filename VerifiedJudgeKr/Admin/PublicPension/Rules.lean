@@ -409,12 +409,19 @@ def Covered (w : World) : Misconduct → Prop
   | .breach => w.breachIsMisuse
   | .other => False
 
-/-- 제3호(2005. 5. 31. 법률 제7543호로 신설, 2005. 7. 1. 시행. 그 전에 급여사유가 생긴 사람은 종전 규정에 따른다)의
-감액사유다.
+/-- 날 `d`의 해임에 제3호가 적용된다. 도입일은 연금법마다 다르고, 시행 전에 급여사유가 생긴 사람은 종전 규정에 따른다.
+* 공무원연금법: 2005. 5. 31. 법률 제7543호로 신설, 2005. 7. 1. 시행(그 부칙). 사립학교는 이 조문을 준용한다.
+* 군인연금법: 2006. 10. 4. 법률 제8023호로 제33조 제1항 제3호를 신설, 그날 시행(그 부칙 제1항·제2항, 현행 부칙의
+  급여사유 발생 경과조치 제9항).
+어느 연금법의 급여분인지 모르면 적용된다는 결론이 나오지 않는다. -/
+def RemovalClauseApplies (w : World) (d : Date) : Prop :=
+  ((Governs w .civil ∨ Governs w .school) ∧ 20050701 ≤ d) ∨ (Governs w .military ∧ 20061004 ≤ d)
+
+/-- 제3호의 감액사유다.
 [법리] 여러 징계사유가 겹칠 때 금품·공금 사유가 주된 사유도 아니고 그것만으로 해임할 정도도 아니면
 제3호에 해당하지 않는다(2011두11488). -/
 def RemovalGround (w : World) : Prop :=
-  (∃ d, w.removedOn = some d ∧ 20050701 ≤ d) ∧
+  (∃ d, w.removedOn = some d ∧ RemovalClauseApplies w d) ∧
   ∃ ms, w.misconducts = some ms ∧ (∃ m ∈ ms, Covered w m) ∧
     ((∀ m ∈ ms, Covered w m) ∨ w.mainReason ∨ w.sufficientAlone)
 

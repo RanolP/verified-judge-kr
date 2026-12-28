@@ -120,12 +120,24 @@ example : ¬ Ground { civilWithPrior .military with scheme := some .school, scho
 /-- 급여분이 어느 기간의 것인지 모르면 공무원이라는 것만으로 감액사유가 나오지 않는다. -/
 example : ¬ RoleOk { World.base with scheme := some .civil } := by simp [RoleOk, Governs, World.base]
 
-/-- 제3호는 2005. 7. 1.부터의 해임에 적용한다. -/
-def removed (d : Date) (m : Misconduct) : World :=
-  { World.base with reason := some .removal, removedOn := some d, misconducts := some [m] }
-example : RemovalGround (removed 20050701 .publicFunds) := by simp [RemovalGround, Covered, removed]
-example : ¬ RemovalGround (removed 20050630 .publicFunds) := by simp [RemovalGround, Covered, removed]
-example : ¬ RemovalGround (removed 20081224 (.received .private_)) := by simp [RemovalGround, Covered, removed]
+/-- 제3호는 공무원·사립학교 급여에는 2005. 7. 1.부터의 해임에 적용한다. -/
+def removed (s : Scheme) (d : Date) (m : Misconduct) : World :=
+  { World.base with
+    scheme := some s, part := some .whole, reason := some .removal, removedOn := some d, misconducts := some [m] }
+example : RemovalGround (removed .civil 20050701 .publicFunds) := by
+  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+example : ¬ RemovalGround (removed .civil 20050630 .publicFunds) := by
+  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+example : ¬ RemovalGround (removed .civil 20081224 (.received .private_)) := by
+  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+/-- 검토에서 나온 반례: 군인연금법에 해임 감액이 없던 2006. 1. 3. 해임도 공무원연금법의 날짜로 감액사유가 됐다.
+군인은 2006. 10. 4.부터의 해임에 적용한다. -/
+example : ¬ RemovalGround (removed .military 20060103 .publicFunds) := by
+  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+example : ¬ RemovalGround (removed .military 20061003 .publicFunds) := by
+  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+example : RemovalGround (removed .military 20061004 .publicFunds) := by
+  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
 
 /-- 연금수급자는 합산해도 받은 연금을 반납하지 않는다. -/
 example : ¬ RepaymentDuty { World.base with merged := some true, priorBenefit := some .paidPension } := by

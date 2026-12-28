@@ -91,6 +91,7 @@
   "ExpulsionGround",
   "Covered",
   "RemovalGround",
+  "RemovalClauseApplies",
   "Ground",
   "StruckReaches",
   "StruckLimited",

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 급여 감액사유에 해당한다
 [s23] 원문: "이 사건 조항의 ‘금품 수수로 인하여 징계 해임된 경우’에 해당한다"
 
-**미증명** (no_facts): 해임일이 판결문에 없어 제3호 시행(2005. 7. 1.) 뒤의 해임인지 사실로 확인할 수 없다. 해임일이 그 뒤이면 감액사유에 해당한다는 것만 부분증명했다. 다툰 점인 금품을 준 행위는 부분증명에 들어 있다.
+**미증명** (no_facts): 해임일이 판결문에 없어 제3호 시행(2005. 7. 1.) 뒤의 해임인지 사실로 확인할 수 없고, 감액한 급여분이 급여 전체인지 말하는 문장도 없다. 급여 전체이고 해임일이 그 뒤이면 감액사유에 해당한다는 것만 부분증명했다. 다툰 점인 금품을 준 행위는 부분증명에 들어 있다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s24] 원문: "원고가 금품 수수로 인하여 징계 해임된 경우에 해당한다고 본" -/
   f1 : w.reason = some .removal
@@ -33,12 +33,14 @@ structure Findings (w : World) : Prop where
   f2 : ∃ d, w.removedOn = some d
   /-- [s21] 원문: "‘원고 배우자의 금품 교부행위’는 원고에 대한 징계사유로 삼을 수 없지만 ‘원고의 금품 교부행위’가 지방공무원법 제55조 및 제주특별자치도 공무원 행동강령 제9조 위반에는 해당하고, 그 사유만으로도 해임이 적법하게 유지될 수 있다는 이유로" -/
   f3 : w.misconducts = some [.gave .dutyOrPost]
+  /-- [s20] 원문: "지방공무원인 원고는" -/
+  f4 : w.scheme = some .civil
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : (∀ d, w.removedOn = some d → 20050701 ≤ d) → Ground w .amended := by
-  intro h
+theorem partial_holding (w : World) (hf : Findings w) : w.part = some .whole → (∀ d, w.removedOn = some d → 20050701 ≤ d) → Ground w .amended := by
+  intro hp h
   obtain ⟨d, hd⟩ := hf.f2
-  exact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, h d hd⟩, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)
+  exact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, Or.inl ⟨Or.inl (Or.inl ⟨hp, hf.f4⟩), h d hd⟩⟩, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)
 
 #assert_no_extra_axioms partial_holding
 
@@ -47,10 +49,11 @@ def model : World :=
   { World.base with
     reason := some .removal
     removedOn := some 20150101
-    misconducts := some [.gave .dutyOrPost] }
+    misconducts := some [.gave .dutyOrPost]
+    scheme := some .civil }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

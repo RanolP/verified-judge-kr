@@ -188,6 +188,13 @@
      "quote": "‘원고 배우자의 금품 교부행위’는 원고에 대한 징계사유로 삼을 수 없지만 ‘원고의 금품 교부행위’가 지방공무원법 제55조 및 제주특별자치도 공무원 행동강령 제9조 위반에는 해당하고, 그 사유만으로도 해임이 적법하게 유지될 수 있다는 이유로",
      "prop": "w.misconducts = some [.gave .dutyOrPost]",
      "note": "확정판결에서 해임을 유지하는 사유로 남은 것은 원고가 자신의 승진을 부탁하며 700만 원을 준 행위(s20의 ①) 하나다."
+    },
+    {
+     "name": "f4",
+     "src": "s20",
+     "quote": "지방공무원인 원고는",
+     "prop": "w.scheme = some .civil",
+     "note": "피고는 공무원연금공단이다(s2)."
     }
    ],
    "doctrines_used": [
@@ -195,12 +202,12 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "해임일이 판결문에 없어 제3호 시행(2005. 7. 1.) 뒤의 해임인지 사실로 확인할 수 없다. 해임일이 그 뒤이면 감액사유에 해당한다는 것만 부분증명했다. 다툰 점인 금품을 준 행위는 부분증명에 들어 있다.",
+   "unproved_reason": "해임일이 판결문에 없어 제3호 시행(2005. 7. 1.) 뒤의 해임인지 사실로 확인할 수 없고, 감액한 급여분이 급여 전체인지 말하는 문장도 없다. 급여 전체이고 해임일이 그 뒤이면 감액사유에 해당한다는 것만 부분증명했다. 다툰 점인 금품을 준 행위는 부분증명에 들어 있다.",
    "partial": {
-    "goal": "(∀ d, w.removedOn = some d → 20050701 ≤ d) → Ground w .amended",
-    "proof": "intro h\nobtain ⟨d, hd⟩ := hf.f2\nexact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, h d hd⟩, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)"
+    "goal": "w.part = some .whole → (∀ d, w.removedOn = some d → 20050701 ≤ d) → Ground w .amended",
+    "proof": "intro hp h\nobtain ⟨d, hd⟩ := hf.f2\nexact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, Or.inl ⟨Or.inl (Or.inl ⟨hp, hf.f4⟩), h d hd⟩⟩, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)"
    },
-   "model": "reason := some .removal\nremovedOn := some 20150101\nmisconducts := some [.gave .dutyOrPost]",
+   "model": "reason := some .removal\nremovedOn := some 20150101\nmisconducts := some [.gave .dutyOrPost]\nscheme := some .civil",
    "same_case_doctrine": [
     "giving_counts"
    ]
