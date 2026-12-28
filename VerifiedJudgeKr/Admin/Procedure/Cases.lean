@@ -58,3 +58,13 @@ import VerifiedJudgeKr.Admin.Procedure.Cases.C2019Du39659
 import VerifiedJudgeKr.Admin.Procedure.Cases.C2019Du49359
 import VerifiedJudgeKr.Admin.Procedure.Cases.C2020Do2564
 import VerifiedJudgeKr.Admin.Procedure.Cases.C2021Du34732
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2021Du49888
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2021Du62171
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2022Du35008
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2022Du52522
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2023Do12793
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2023Do3914
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2023Du36800
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2023Du39724
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2024Du45788
+import VerifiedJudgeKr.Admin.Procedure.Cases.C2025Do13381
