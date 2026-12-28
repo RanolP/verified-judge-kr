@@ -245,7 +245,8 @@ structure World where
   jointMortgage : Option Bool
   /-- 의뢰인의 쪽. -/
   clientSide : Option Side
-  /-- 그 사항을 설명했는지. -/
+  /-- 그 사항을 설명했는지. 신탁관계가 설정된 부동산의 임대차에서는, 신탁사실을 알린 것만으로는 설명한 것이 아니고 신탁의 법적 의미와 효과
+  (소유자가 수탁자이고, 수탁자의 승낙이 없으면 임대차로 대항할 수 없다는 것)까지 설명한 것이어야 `some true`다(2023다224327). -/
   explained : Option Bool
   /-- 임대인이 자료 요구에 불응했다거나 선순위 임차인이 있다는 것만 알리고, 보증금의 규모는 조사해 설명하지 않았는지. -/
   toldOnlyRefusal : Option Bool
