@@ -2906,21 +2906,25 @@
     }
    ],
    "assessments": [],
-   "goal": "Presumed w",
    "doctrines_used": [
     "donor_insemination",
     "genetics_irrelevant",
     "presumption_scope"
    ],
-   "status": "proved",
-   "proof": "exact presumed_of w hf.f5 (Or.inl hf.f7)",
+   "status": "unproved",
    "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19850802,\nconception := some .inMarriage,\nbornByWife := true,\nliving := some .together,\ngeneticallyUnrelated := true",
-   "note": "피고 1에 대한 친생부인 판결이 없다는 구절이 없어 WrongAction w까지 가지 않고 Presumed w로 두었다. 동의·승인으로 친생부인을 구할 수 없다는 판단(s115)은 규칙에 없어 옮기지 않았다.",
+   "note": "동의·승인으로 친생부인을 구할 수 없다는 판단(s115)은 규칙에 없어 옮기지 않았다.",
    "same_case_doctrine": [
     "donor_insemination",
     "genetics_irrelevant",
     "presumption_scope"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문에 피고 1에 관해 그런 재판·허가가 없다는 구절이 없다.",
+   "partial": {
+    "goal": "Presumed w",
+    "proof": "exact presumed_of w hf.f5 (Or.inl hf.f7)"
+   }
   },
   {
    "id": "2016므2510-2",
@@ -2992,19 +2996,22 @@
     }
    ],
    "assessments": [],
-   "goal": "Presumed w",
    "doctrines_used": [
     "presumption_scope",
     "genetics_irrelevant"
    ],
-   "status": "proved",
-   "proof": "exact presumed_of w hf.f6 (Or.inl hf.f8)",
+   "status": "unproved",
    "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19850802,\nmarriageEnded := some 20151030,\nconception := some .inMarriage,\nbornByWife := true,\nliving := some .together,\ngeneticallyUnrelated := true",
    "same_case_doctrine": [
     "genetics_irrelevant",
     "presumption_scope"
    ],
-   "note": " [규칙 수정 뒤] 판결문은 친생부인의 소에 의하지 않았다고만 적어, 추정을 깨뜨린 다른 확정심판·허가까지 없다는 전제(broken = some false)는 두지 않고 약한 목표로 낮췄다."
+   "unproved_kind": "no_facts",
+   "unproved_reason": "추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문은 친생부인의 판결을 받지 않은 이상 부적법하다고 했을 뿐(s204) 확정된 부존재확인 심판이나 허가가 없다고 적지 않았다.",
+   "partial": {
+    "goal": "Presumed w",
+    "proof": "exact presumed_of w hf.f6 (Or.inl hf.f8)"
+   }
   }
  ]
 }

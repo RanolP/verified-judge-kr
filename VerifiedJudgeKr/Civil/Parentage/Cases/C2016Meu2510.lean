@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 소(청구)는 허용되지 않는다
 [s126] 원문: "친생자관계의 부존재확인을 구하는 것은 부적법하다는 원심판단은 위에서 본 법리에 기초한 것으로 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: donor_insemination, genetics_irrelevant, presumption_scope
+**미증명** (no_facts): 추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문에 피고 1에 관해 그런 재판·허가가 없다는 구절이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -44,10 +44,11 @@ structure Findings (w : World) : Prop where
   /-- [s103] 원문: "제3자로부터 정자를 제공받아" -/
   f8 : w.geneticallyUnrelated = true
 
-theorem holding (w : World) (hf : Findings w) : Presumed w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Presumed w := by
   exact presumed_of w hf.f5 (Or.inl hf.f7)
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -76,7 +77,7 @@ namespace I2
 법원의 결론: 그 소(청구)는 허용되지 않는다
 [s204] 원문: "친생자관계존부확인의 소로써 친생자관계의 부존재확인을 구하는 것은 부적법하다"
 
-이 판결이 스스로 세운 법리로 증명함: genetics_irrelevant, presumption_scope
+**미증명** (no_facts): 추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문은 친생부인의 판결을 받지 않은 이상 부적법하다고 했을 뿐(s204) 확정된 부존재확인 심판이나 허가가 없다고 적지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -100,10 +101,11 @@ structure Findings (w : World) : Prop where
   /-- [s189] 원문: "소외인은 혼외 관계를 통해 피고 2를 임신하여" -/
   f9 : w.geneticallyUnrelated = true
 
-theorem holding (w : World) (hf : Findings w) : Presumed w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Presumed w := by
   exact presumed_of w hf.f6 (Or.inl hf.f8)
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

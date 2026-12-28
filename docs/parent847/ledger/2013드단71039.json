@@ -380,12 +380,16 @@
     "genetics_irrelevant",
     "presumption_scope"
    ],
-   "status": "proved",
-   "goal": "Presumed w",
-   "proof": "exact presumed_of w hf.f3 (Or.inl hf.f4)",
-   "note": "두 피고에게 똑같이 맞는 사실만 옮겼다. 무정자증 진단만으로는 외관상 명백한 사정이 되지 않는다는 판단(s54)은 전제로 쓰지 않았다. 친생부인의 소로 보더라도 안 날부터 2년이 지났다는 예비적 판단(s58)은 이 증명이 다루지 않는다. [규칙 수정 뒤] 판결문은 친생부인의 소에 의하지 않았다고만 적어, 추정을 깨뜨린 다른 확정심판·허가까지 없다는 전제(broken = some false)는 두지 않고 약한 목표로 낮췄다.",
+   "status": "unproved",
+   "note": "두 피고에게 똑같이 맞는 사실만 옮겼다. 무정자증 진단만으로는 외관상 명백한 사정이 되지 않는다는 판단(s54)은 전제로 쓰지 않았다. 친생부인의 소로 보더라도 안 날부터 2년이 지났다는 예비적 판단(s58)은 이 증명이 다루지 않는다.",
    "model": "suit := some .nonParentage\nplaintiff := some .husband\nmarriedOn := some 19850802\nconception := some .inMarriage\nliving := some .together\nfiledFrom := some 20130926\nfiledBy := some 20130926\ngeneticallyUnrelated := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문은 친생부인의 소에 의하지 않았다고만 적었고(s56) 그런 재판·허가가 없다는 구절은 없다.",
+   "partial": {
+    "goal": "Presumed w",
+    "proof": "exact presumed_of w hf.f3 (Or.inl hf.f4)"
+   }
   }
  ]
 }

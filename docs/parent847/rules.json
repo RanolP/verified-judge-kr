@@ -21,8 +21,7 @@
    "NoStanding w",
    "WrongDefendant w",
    "NoInterest w",
-   "LostByPregnancy w",
-   "Presumed w"
+   "LostByPregnancy w"
   ],
   "allowed": [
    "OpenAction w",
@@ -34,7 +33,6 @@
   "undetermined": []
  },
  "weak_goals": [
-  "Presumed w",
   "PresumptionOff w",
   "OpenAction w"
  ],
@@ -75,6 +73,7 @@
   "NotApart",
   "Presumed",
   "LiftedByPermit",
+  "NotLifted",
   "PresumptionOff",
   "WrongAction",
   "OpenAction",
@@ -119,7 +118,7 @@
    ]
   },
   "denial_only": {
-   "text": "친생추정은 친생부인의 소로만 깨뜨릴 수 있고 친생자관계부존재확인의 소는 부적법하다",
+   "text": "친생추정을 받고 이를 깨뜨린 재판·허가가 없으면 친생자관계부존재확인의 소는 부적법하다",
    "sources": [
     "84므84",
     "84므109",

@@ -180,11 +180,13 @@ structure World where
   living : Option Living
   /-- 부와 자 사이에 혈연관계가 없다고 인정되었다(추정의 요건이 아니다). -/
   geneticallyUnrelated : Bool
-  /-- 친생추정을 깨뜨린 것이 있는지: 친생부인의 확정판결, [법리] 잘못 받아들였더라도 확정된
-  친생자관계부존재확인 심판(91므566), 제854조의2·제855조의2의 허가. `some false`는 그런 것이 없다고 인정된 것이다. -/
+  /-- 친생추정을 깨뜨린 재판이 있는지: 친생부인의 확정판결, [법리] 잘못 받아들였더라도 확정된
+  친생자관계부존재확인 심판(91므566). `some false`는 그런 것이 없다고 인정된 것이고, 적히지 않았으면 `none`이다.
+  친생부인의 소에 의하지 않았다는 말만으로는 `some false`가 아니다(확정된 부존재확인 심판은 말하지 않는다). -/
   broken : Option Bool
-  /-- 제854조의2 친생부인 허가, 또는 제855조의2 인지 허가와 그에 따른 신고가 있은 날. -/
-  permitOn : Option Date
+  /-- 제854조의2 친생부인 허가, 또는 제855조의2 인지 허가와 그에 따른 신고. `none`은 적히지 않은 것,
+  `some none`은 없다고 인정된 것, `some (some d)`는 날짜 `d`에 있은 것이다. -/
+  permit : Option (Option Date)
   /-- 혼인 중의 자녀로 출생신고가 된 상태에서 위 허가를 청구했는지. -/
   registeredAsMarital : Option Bool
   -- 그 밖의 소송요건
@@ -432,7 +434,8 @@ def Apart (w : World) : Prop :=
 def NotApart (w : World) : Prop :=
   w.living = some .together ∨ w.living = some .apartMeeting ∨ w.living = some .noneShown
 
-/-- 부의 친생자로 추정된다. 친생부인 판결이나 허가로 추정이 깨졌는지는 말하지 않는다. -/
+/-- 부의 친생자로 추정된다. 친생부인 판결이나 허가로 추정이 깨졌는지는 말하지 않는다. 그래서 이것만으로는
+소가 허용되지 않는다는 결론이 나오지 않는다(91므566은 추정의 요건을 갖추고도 인지청구를 허용했다). 불허는 `WrongAction`이다. -/
 def Presumed (w : World) : Prop := ConceivedInMarriage w ∧ NotApart w
 
 /-- 제854조의2·제855조의2의 허가(와 신고)로 추정이 미치지 않게 되었다. 혼인 종료일부터 300일 이내에 출생한 자이고
@@ -440,8 +443,14 @@ def Presumed (w : World) : Prop := ConceivedInMarriage w ∧ NotApart w
 부모와 자녀의 관계에도 적용한다. -/
 def LiftedByPermit (w : World) : Prop :=
   w.registeredAsMarital = some false ∧
-  (∃ p, w.permitOn = some p ∧ 20180201 ≤ p) ∧
+  (∃ p, w.permit = some (some p) ∧ 20180201 ≤ p) ∧
   ∃ e b, w.marriageEnded = some e ∧ w.childBorn = some b ∧ dayNum e < dayNum b ∧ dayNum b ≤ dayNum e + 300
+
+/-- 허가로 추정이 풀린 경우가 아님이 적힌 사실에서 드러난다: 허가가 없다고 인정되었거나, 혼인 중의 자녀로 출생신고가 된
+상태였거나, 출생일이 혼인 종료 뒤 300일 이내가 아니다. 허가에 관해 아무것도 적히지 않았으면 서지 않는다. -/
+def NotLifted (w : World) : Prop :=
+  w.permit = some none ∨ w.registeredAsMarital = some true ∨
+  ∃ e b, w.marriageEnded = some e ∧ w.childBorn = some b ∧ (dayNum b ≤ dayNum e ∨ dayNum e + 300 < dayNum b)
 
 /-- 친생추정이 미치지 않는다. -/
 def PresumptionOff (w : World) : Prop :=
@@ -451,9 +460,10 @@ def PresumptionOff (w : World) : Prop :=
 /-! ## 소송요건 -/
 
 /-- [법리] 친생추정이 미치고 이를 깨뜨린 것이 없는데 친생자관계부존재확인이나 다른 사람을 상대로 한 인지청구를 했다.
-이런 소는 부적법하다(부존재확인: 84므84, 84므109, 96므1663, 2000므292. 인지청구: 91므566, 99므1817). -/
+이런 소는 부적법하다(부존재확인: 84므84, 84므109, 96므1663, 2000므292. 인지청구: 91므566, 99므1817).
+추정을 깨뜨린 재판이 없다는 것과 허가로 풀리지 않았다는 것은 모두 적힌 사실에서 나와야 한다. -/
 def WrongAction (w : World) : Prop :=
-  (w.suit = some .nonParentage ∨ w.suit = some .recognition) ∧ Presumed w ∧ w.broken = some false
+  (w.suit = some .nonParentage ∨ w.suit = some .recognition) ∧ Presumed w ∧ w.broken = some false ∧ NotLifted w
 
 /-- 친생추정이 미치지 않아 친생부인의 소를 거치지 않고 다툴 수 있다. 다른 소송요건은 말하지 않는다. -/
 def OpenAction (w : World) : Prop :=
@@ -523,6 +533,27 @@ theorem presumed_ignores_genetics (w : World) (b : Bool) :
 theorem presumed_of (w : World) (h : w.conception = some .inMarriage) (n : NotApart w) : Presumed w :=
   ⟨Or.inl h, n⟩
 
+/-- `NotLifted`가 서면 허가로 추정이 풀린 경우가 아니다. -/
+theorem not_lifted_of (w : World) (h : NotLifted w) : ¬ LiftedByPermit w := by
+  rintro ⟨hr, ⟨p, hp, _⟩, e, b, he, hb, h1, h2⟩
+  rcases h with h | h | ⟨e', b', he', hb', h⟩
+  · rw [hp] at h; cases h
+  · rw [hr] at h; cases h
+  · rw [he] at he'; rw [hb] at hb'; cases he'; cases hb'
+    rcases h with h | h <;> omega
+
+/-- 불허(`WrongAction`)와 허용(`OpenAction`)은 함께 서지 않는다. 처가 낳지 않았다거나 혼인 밖에서 포태했다고 적힌 사건은
+추정의 요건과 어긋나므로 뺀다. -/
+theorem wrongAction_not_open (w : World) (h1 : w.conception ≠ some .notByWife) (h2 : w.conception ≠ some .outOfWedlock)
+    (h : WrongAction w) : ¬ OpenAction w := by
+  obtain ⟨_, hp, hb, hl⟩ := h
+  rintro ⟨_, h | h | h | h | h⟩
+  · exact h1 h
+  · exact h2 h
+  · exact not_apart_of_notApart w hp.2 h
+  · rw [hb] at h; cases h
+  · exact not_lifted_of w hl h
+
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
   suit := none
@@ -552,7 +583,7 @@ def World.base : World where
   living := none
   geneticallyUnrelated := false
   broken := none
-  permitOn := none
+  permit := none
   registeredAsMarital := none
   parentAlive := none
   childAlive := none
@@ -612,6 +643,34 @@ example : ¬ Untimely { World.base with
     subst hc; subst hu; subst hf
     rcases hd with hd | hd <;> subst hd <;> simp [limitDay] at hL <;> subst hL <;> revert h <;> decide
   · simp [clockOf, World.base] at hc
+
+/-- 91므566의 모습: 혼인 중 동거하며 포태했으나 확정된 부존재확인 심판이 있다. 추정의 요건(`Presumed`)과 허용(`OpenAction`)이
+함께 서므로 `Presumed`는 불허의 목표가 될 수 없다. 고치기 전에는 `Presumed`만으로 불허라고 했다. -/
+example : let w := { World.base with
+    suit := some .recognition, conception := some .inMarriage, living := some .together, broken := some true }
+    Presumed w ∧ OpenAction w ∧ ¬ WrongAction w := by
+  simp [Presumed, ConceivedInMarriage, NotApart, OpenAction, PresumptionOff, WrongAction]
+
+/-- 혼인 종료 뒤 300일 안에 태어난 자에 대해 인지 허가와 신고가 있었다. 추정의 요건은 갖추었으나 불허가 아니다. -/
+example : let w := { World.base with
+    suit := some .recognition, conception := some .inMarriage, living := some .noneShown, broken := some false,
+    marriageEnded := some 20190101, childBorn := some 20190601, permit := some (some 20190901),
+    registeredAsMarital := some false }
+    Presumed w ∧ OpenAction w ∧ ¬ WrongAction w := by
+  have hl : LiftedByPermit { World.base with
+      suit := some .recognition, conception := some .inMarriage, living := some .noneShown, broken := some false,
+      marriageEnded := some 20190101, childBorn := some 20190601, permit := some (some 20190901),
+      registeredAsMarital := some false } :=
+    ⟨rfl, ⟨20190901, rfl, by decide⟩, 20190101, 20190601, rfl, rfl, by decide, by decide⟩
+  exact ⟨⟨Or.inl rfl, Or.inr (Or.inr rfl)⟩, ⟨Or.inr rfl, Or.inr (Or.inr (Or.inr (Or.inr hl)))⟩,
+    fun h => not_lifted_of _ h.2.2.2 hl⟩
+
+/-- 추정을 깨뜨린 재판이나 허가에 관해 적힌 것이 없으면 불허라고 단정하지 않는다. -/
+example : ¬ WrongAction { World.base with
+    suit := some .nonParentage, conception := some .inMarriage, living := some .together } ∧
+    ¬ WrongAction { World.base with
+    suit := some .nonParentage, conception := some .inMarriage, living := some .together, broken := some false } := by
+  simp [WrongAction, NotLifted, World.base]
 
 /-- 살아 있는 부를 상대로 한 인지청구에는 기간 경과가 서지 않는다. -/
 theorem not_untimely_living (w : World) (hs : w.suit = some .recognition) (hd : w.defendant = some .livingParty) : ¬ Untimely w := by

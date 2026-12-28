@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: burden_apart, denial_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "친생자관계부존재확인을 구하는 이 사건 소" -/
   f1 : w.suit = some .nonParentage
@@ -39,9 +39,11 @@ structure Findings (w : World) : Prop where
   f6 : w.marriedOn = some 19530825
   /-- [s10] 원문: "1957. 7. 21. 출생한 자" -/
   f7 : w.childBorn = some 19570721
+  /-- [s10] 원문: "달리 친생추정을 깨뜨릴 아무런 사정도 없음을 알 수 있다" -/
+  f8 : w.permit = some none
 
 theorem holding (w : World) (hf : Findings w) : WrongAction w := by
-  exact ⟨Or.inl hf.f1, ⟨Or.inl hf.f2, Or.inr (Or.inr hf.f3)⟩, hf.f4⟩
+  exact ⟨Or.inl hf.f1, ⟨Or.inl hf.f2, Or.inr (Or.inr hf.f3)⟩, hf.f4, Or.inl hf.f8⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +55,11 @@ def model : World :=
     living := some .noneShown
     broken := some false
     marriedOn := some 19530825
-    childBorn := some 19570721 }
+    childBorn := some 19570721
+    permit := some none }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

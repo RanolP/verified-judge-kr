@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 소(청구)는 허용되지 않는다
 [s56] 원문: "친생추정을 받는 피고들에 대하여 친생부인의 소에 의하지 아니하고 친생자 관계 존부 확인을 구하는 이 사건 소는 부적법하다"
+
+**미증명** (no_facts): 추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문은 친생부인의 소에 의하지 않았다고만 적었고(s56) 그런 재판·허가가 없다는 구절은 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -38,10 +40,11 @@ structure Findings (w : World) : Prop where
   /-- [s25] 원문: "원고와 피고 1은 유전학적으로 부녀관계에 있다고 볼 수 없고, 원고와 피고 2도 유전학적으로 부자관계에 있다고 볼 수 없다는 결과가 나왔다" -/
   f7 : w.geneticallyUnrelated = true
 
-theorem holding (w : World) (hf : Findings w) : Presumed w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Presumed w := by
   exact presumed_of w hf.f3 (Or.inl hf.f4)
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

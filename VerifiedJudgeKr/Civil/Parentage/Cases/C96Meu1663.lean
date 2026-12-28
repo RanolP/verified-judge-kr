@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f7 : w.childBorn = some 19901225
 
 theorem holding (w : World) (hf : Findings w) : WrongAction w := by
-  exact ⟨Or.inl hf.f1, ⟨Or.inl hf.f2, Or.inr (Or.inr hf.f3)⟩, hf.f4⟩
+  exact ⟨Or.inl hf.f1, ⟨Or.inl hf.f2, Or.inr (Or.inr hf.f3)⟩, hf.f4, Or.inr (Or.inr ⟨19940620, 19901225, hf.f6, hf.f7, Or.inl (by decide)⟩)⟩
 
 #assert_no_extra_axioms holding
 
