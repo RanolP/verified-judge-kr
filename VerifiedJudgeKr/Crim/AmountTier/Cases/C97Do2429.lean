@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.outsider = some true → Excluded w := by
   intro ho
-  refine ⟨(by unfold DomesticOk; rw [hf.f1]; intro h; cases h), Or.inr (Or.inl ⟨Or.inr (Or.inr ⟨hf.f1, ho⟩), 200000000, hf.f4, ?_⟩)⟩
+  refine ⟨(by unfold DomesticOk; rw [hf.f1]; intro h; cases h), Or.inr (Or.inl ⟨Or.inr (Or.inr (Or.inl ⟨hf.f1, ho⟩)), 200000000, hf.f4, ?_⟩)⟩
   simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]
   exact ⟨by decide, by decide, by decide⟩
 

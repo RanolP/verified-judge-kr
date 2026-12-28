@@ -121,3 +121,5 @@ import VerifiedJudgeKr.Copyright.Rules
 import VerifiedJudgeKr.Copyright.Cases
 import VerifiedJudgeKr.Gift.Scope.Rules
 import VerifiedJudgeKr.Gift.Scope.Cases
+import VerifiedJudgeKr.Crim.AmountTier.Rules
+import VerifiedJudgeKr.Crim.AmountTier.Cases

@@ -107,7 +107,7 @@ theorem partial_holding (w : World) (hf : Findings w) : DomesticOk w → Exclude
       match l, h3 with
       | [a, b, c], _ => simp at h0 h1 h2; simp [h0, h1, h2]
     exact aux _ _ _ _ hf.f3 hf.f4 hf.f5 hf.f6
-  refine ⟨hd, Or.inr (Or.inr (Or.inr ⟨by rw [hf.f1]; decide, hf.f7, by rw [hacts]; decide, ?_⟩))⟩
+  refine ⟨hd, Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hf.f1]; decide, hf.f7, by rw [hacts]; decide, ?_⟩)))⟩
   have hs : sumActs (countedActs w) = 73000 := by simp [countedActs, hacts, sumActs, Gain.value]
   simp only [hs, Applies, hf.f1, hf.f8, hf.f9, hf.f10]
   decide

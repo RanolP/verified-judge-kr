@@ -301,17 +301,21 @@ def OneCrime (w : World) : Prop :=
   (89도582, 93도743). 다만 피해법익이 동일하다고 볼 사정이 없어야 한다(2011도769, 2023도13514).
 * [법리] 한 행위로 여러 피해자를 해쳐도 피해자별로 죄가 서고 상상적 경합이 된다(2014도16980).
 * 범의가 단일하지 않거나 범행방법이 같지 않으면 별개의 죄다.
+* 공여자가 여럿인 뇌물은 피해법익이 같다고 볼 사정이 없으면 공여자별로 죄가 선다(하급심 71노176, 74노205).
 * [법리] 조세포탈의 신분이 없는 공범은 납세의무자별로 죄가 선다(97도2429). 행위자로서 포탈한 경우와 다르다(2004도7141, 2017도21429). -/
 def Separate (w : World) : Prop :=
   (w.law = .property ∧ (∃ b, w.base = some b ∧ b ≠ .habitual) ∧ w.victimsDiffer = some true ∧
     (w.separateActs = some true ∨ w.multi = some false) ∧ ¬ w.sharedInterest) ∨
   (w.law ≠ .tax ∧ (∃ b, w.base = some b ∧ b ≠ .habitual) ∧ w.multi = some true ∧ (¬ w.singleIntent ∨ ¬ w.sameMethod)) ∨
-  (w.law = .tax ∧ w.outsider = some true)
+  (w.law = .tax ∧ w.outsider = some true) ∨
+  (w.law = .bribe ∧ w.base = some .bribery ∧ w.multi = some true ∧ w.giversDiffer = some true ∧
+    w.victimsDiffer ≠ some false ∧ ¬ w.sharedInterest)
 
 theorem not_oneCrime_of_separate (w : World) (hl : w.law ≠ .tax) (h : Separate w) : ¬ OneCrime w := by
   have hh : ∀ {b}, w.base = some b → b ≠ .habitual → w.base ≠ some .habitual := by
     intro b hb hne h2; rw [hb] at h2; exact hne (Option.some.inj h2)
-  rcases h with ⟨hp, ⟨b, hb, hne⟩, hv, _, hn⟩ | ⟨_, ⟨b, hb, hne⟩, hm, hs⟩ | ⟨ht, _⟩
+  rcases h with ⟨hp, ⟨b, hb, hne⟩, hv, _, hn⟩ | ⟨_, ⟨b, hb, hne⟩, hm, hs⟩ | ⟨ht, _⟩ |
+    ⟨_, hb, hm, hg, hv, hn⟩
   · rintro (⟨_, h1⟩ | ⟨_, h2 | ⟨_, _, ⟨h5, _⟩ | h5 | h5⟩⟩)
     · rcases h1 hp hv with h | h
       · exact hn h
@@ -327,6 +331,12 @@ theorem not_oneCrime_of_separate (w : World) (hl : w.law ≠ .tax) (h : Separate
       · exact hs h3
       · exact hs h4
   · exact absurd ht hl
+  · rintro (⟨h1, _⟩ | ⟨_, h2 | ⟨_, _, ⟨_, h5⟩ | h5 | h5⟩⟩)
+    · rw [hm] at h1; cases h1
+    · exact hh hb (by decide) h2
+    · exact h5 hg
+    · exact hv h5
+    · exact hn h5
 
 /-! ## 액수의 합산 -/
 
@@ -374,6 +384,7 @@ def AmountIs (w : World) (a : Won) : Prop :=
 * 원심 선고일을 모르고 판결문이 `d`에 개정되기 전의 것을 적용했다고 적었으면, 행위시부터 그 개정 직전까지에서 고른다.
 * 그런 표기도 없으면 뒤의 어느 시행본도 더 가볍지 않을 때에만 행위시법으로 선다.
 * 끝난 날의 하한만 알면, 하한부터 원심 선고일까지 어느 날에 끝났더라도 같은 호일 때에만 선다(시행본이 바뀌는 날마다 확인한다).
+* 끝난 날의 하한만 알고 원심 선고일도 모르면, 하한 뒤 어느 날에 끝나 언제 재판받았어도 같은 호일 때에만 선다.
 * 날짜가 없고 판결문이 "~ 개정되기 전의 것"을 적용했다고 적었으면 그 직전 시행본이다.
 원심 선고 뒤 상고심 선고 전의 개정은 보지 않는다(이 영역의 판결에 그런 것이 있는지는 `docs/agg3/rules_notes.md`). -/
 def Applies (w : World) (a : Won) (r : Option Bracket) : Prop :=
@@ -385,6 +396,8 @@ def Applies (w : World) (a : Won) (r : Option Bracket) : Prop :=
       ∀ v ∈ (versions w.law).filter (fun v => decide (n < v.from_) && decide (v.from_ ≤ j)),
         lightest w.law v.from_ j a = r
   | none, _, _, some d => r = lightest w.law (d - 1) (d - 1) a
+  | none, some n, none, none => r = lightest w.law n 99991231 a ∧
+      ∀ v ∈ (versions w.law).filter (fun v => decide (n < v.from_)), lightest w.law v.from_ 99991231 a = r
   | _, _, _, _ => False
 
 /-- 외국인 공여자의 낮은 기준액(1990. 12. 31. 전 특정범죄가중법 제2조 제2항)이 걸리지 않는다. -/
@@ -410,15 +423,22 @@ def EachUnder (w : World) : Prop :=
 def AllUnder (w : World) : Prop :=
   w.law ≠ .tax ∧ w.exhaustive = true ∧ (∀ x ∈ w.acts, 0 ≤ x.gain.value) ∧ Applies w (sumActs (countedActs w)) none
 
+/-- 그 본죄가 조항에 들기 전에 원심판결이 선고됐거나 범행이 끝났다(2007도7561). 형벌 규정은 소급하지 않는다(형법 제1조 제1항). -/
+def BeforeCoverage (w : World) : Prop :=
+  ((w.law = .property ∧ (w.base = some .computerFraud ∨ w.base = some .specialExtortion)) ∨
+    (w.law = .tax ∧ w.base = some .localTax)) ∧
+  ((∃ e, w.endedOn = some e ∧ e < coveredFrom w) ∨ (∃ j, w.lowerOn = some j ∧ j < coveredFrom w))
+
 /-- 가중처벌 조항에 해당하지 않는다(본죄로만 처벌할 수 있다). 다음 가운데 하나가 알려진 경우다.
 1. 하나의 죄의 액수가 정해졌고 어느 호의 기준액에도 못 미친다.
 2. 별개의 죄들이고 각 액수가 모두 기준액에 못 미친다. [법리] 경합범의 액수는 합하지 않는다(89도582, 93도743).
 3. [법리] 문제된 이익 전부의 가액을 구체적으로 산정할 수 없다(2001도3531, 2012도5220, 2022도3771). 일부만 산정할 수 없으면
    그 부분을 합계에서 뺄 뿐이다(98도3282).
-4. 죄수가 어떻든 모두 합한 액수가 기준액에 못 미친다. -/
+4. 죄수가 어떻든 모두 합한 액수가 기준액에 못 미친다.
+5. 그 본죄가 조항에 들기 전의 행위다(2012. 4. 1. 전 지방세 포탈 등). -/
 def Excluded (w : World) : Prop :=
   DomesticOk w ∧
-  ((∃ a, AmountIs w a ∧ Applies w a none) ∨ (Separate w ∧ EachUnder w) ∨ (w.exhaustive = false ∧ w.unascertainable) ∨ AllUnder w)
+  ((∃ a, AmountIs w a ∧ Applies w a none) ∨ (Separate w ∧ EachUnder w) ∨ (w.exhaustive = false ∧ w.unascertainable) ∨ AllUnder w ∨ BeforeCoverage w)
 
 /-- 특정범죄가중법 제2조 제2항(2008. 12. 26. 시행 법률 제9169호) 벌금의 기준 수뢰액.
 [법리] 시행 전후에 걸친 포괄일죄는 시행 뒤에 받은 액수만 기준이 된다(2011도4260). 벌금은 그 2배 이상 5배 이하다. -/
@@ -448,24 +468,36 @@ theorem applies_unique (w : World) {a : Won} {r s : Option Bracket} (hr : Applie
 
 /-- 적극 결론과 소극 결론은 함께 서지 않는다. -/
 theorem excluded_sound (w : World) (n : Nat) (h : Excluded w) : ¬ Aggravated w n := by
-  rintro ⟨_, _, _, a, b, ha, hb, _⟩
-  obtain ⟨_, ⟨a', ha', h0⟩ | ⟨hs, _⟩ | ⟨h, _⟩ | ⟨hl, _, _, h0⟩⟩ := h
+  rintro ⟨_, hcov, _, a, b, ha, hb, _⟩
+  obtain ⟨_, ⟨a', ha', h0⟩ | ⟨hs, _⟩ | ⟨h, _⟩ | ⟨hl, _, _, h0⟩ | hbc⟩ := h
   · cases amountIs_unique w ha ha'
     cases applies_unique w hb h0
   · obtain ⟨_, ha⟩ := ha
     cases h : w.law <;> simp only [h] at ha
     · exact not_oneCrime_of_separate w (by rw [h]; decide) hs ha.1
     · exact not_oneCrime_of_separate w (by rw [h]; decide) hs ha.1
-    · rcases hs with ⟨h', _⟩ | ⟨h', _⟩ | ⟨_, h'⟩
+    · rcases hs with ⟨h', _⟩ | ⟨h', _⟩ | ⟨_, h'⟩ | ⟨h', _⟩
       · rw [h] at h'; cases h'
       · exact h' h
       · exact ha.1 h'
+      · rw [h] at h'; cases h'
   · rw [ha.1] at h; cases h
   · obtain ⟨_, ha⟩ := ha
     cases h : w.law <;> simp only [h] at ha
     · rw [ha.2.2] at h0; cases applies_unique w hb h0
     · rw [ha.2.2] at h0; cases applies_unique w hb h0
     · exact hl h
+  · obtain ⟨hk, hd⟩ := hbc
+    have key : ∃ e, w.endedOn = some e ∧ coveredFrom w ≤ e := by
+      rcases hk with ⟨hl, hs | hs⟩ | ⟨hl, hs⟩ <;> simp only [Covered, hl, hs] at hcov
+      · obtain ⟨e, he, h1⟩ := hcov; exact ⟨e, he, by simpa [coveredFrom, hl, hs] using h1⟩
+      · obtain ⟨e, he, h1⟩ := hcov; exact ⟨e, he, by simpa [coveredFrom, hl, hs] using h1⟩
+      · obtain ⟨e, he, h1, _⟩ := hcov; exact ⟨e, he, by simpa [coveredFrom, hl, hs] using h1⟩
+    obtain ⟨e, he, h1⟩ := key
+    rcases hd with ⟨e', he', h2⟩ | ⟨j, hj, h2⟩
+    · rw [he] at he'; cases he'; exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h2 h1)
+    · simp only [Applies, he, hj] at hb
+      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h2 (Nat.le_trans h1 hb.1))
 
 /-- 돌려준 액수나 누가 받았는지는 합계에 영향이 없다. -/
 theorem sumActs_ignores (a : Act) (t : Taker) (r : Option Won) (as : List Act) :
@@ -501,11 +533,12 @@ def World.base0 : World where
 /-- 아무것도 모르는 세계에서는 어느 결론도 서지 않는다. -/
 theorem base0_silent : ¬ Excluded World.base0 ∧ ∀ n, ¬ Aggravated World.base0 n := by
   refine ⟨?_, fun n h => h.1⟩
-  rintro ⟨_, ⟨a, ⟨h, _⟩, _⟩ | ⟨_, b, hb, _⟩ | ⟨_, h⟩ | ⟨_, h, _⟩⟩
+  rintro ⟨_, ⟨a, ⟨h, _⟩, _⟩ | ⟨_, b, hb, _⟩ | ⟨_, h⟩ | ⟨_, h, _⟩ | ⟨h, _⟩⟩
   · exact absurd h (by decide)
   · cases hb
   · exact h
   · exact absurd h (by decide)
+  · simp [World.base0] at h
 
 #assert_no_extra_axioms excluded_sound
 #assert_no_extra_axioms base0_silent

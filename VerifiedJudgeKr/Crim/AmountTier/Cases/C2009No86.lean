@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f6 : w.lowerOn = some 20081219
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩))⟩
+  refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩
   · simp only [hf.f3]; decide
   · have hs : sumActs (countedActs w) = 399038000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, hf.f3]; decide
     rw [hs]

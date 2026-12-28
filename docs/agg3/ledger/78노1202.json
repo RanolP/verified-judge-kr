@@ -1610,7 +1610,7 @@
    "model": "law := .tax\nbase := some .taxEvasion\neachBelow := some 5000000",
    "partial": {
     "goal": "w.outsider = some true → Separate w ∧ ∃ b, w.eachBelow = some b ∧ lightest w.law 19741231 19741231 (b - 1) = none",
-    "proof": "intro ho\nrefine ⟨Or.inr (Or.inr ⟨hf.f1, ho⟩), 5000000, hf.f3, ?_⟩\nrw [hf.f1]\ndecide"
+    "proof": "intro ho\nrefine ⟨Or.inr (Or.inr (Or.inl ⟨hf.f1, ho⟩)), 5000000, hf.f3, ?_⟩\nrw [hf.f1]\ndecide"
    },
    "same_case_doctrine": []
   }

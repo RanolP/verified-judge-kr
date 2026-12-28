@@ -44,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : Excluded w := by
   obtain ⟨s, h0, hle, h3⟩ := hf.f3
   have hs : sumActs (countedActs w) = s + 0 := by simp only [countedActs, h3]; rfl
   have e0 : s + 0 = s := by unfold Won at *; omega
-  refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩))⟩
+  refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩
   · intro x hx
     rw [h3] at hx
     simp at hx

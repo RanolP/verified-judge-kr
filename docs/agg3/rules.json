@@ -72,7 +72,8 @@
   "FineBasis",
   "FineInRange",
   "AllUnder",
-  "coveredFrom"
+  "coveredFrom",
+  "BeforeCoverage"
  ],
  "doctrines": {
   "later_law_equal": {
@@ -238,6 +239,13 @@
    "text": "지방세 포탈은 2012. 4. 1. 전에는 특정범죄가중법 제8조의 조세포탈에 들지 않는다",
    "sources": [
     "2007도7561"
+   ]
+  },
+  "per_giver": {
+   "text": "공여자가 다른 뇌물수수는 특별한 사정이 없으면 공여자별로 죄가 선다",
+   "sources": [
+    "71노176",
+    "74노205"
    ]
   }
  },

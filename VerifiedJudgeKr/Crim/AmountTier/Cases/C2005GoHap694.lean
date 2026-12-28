@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f7 : w.citedOldBefore = none
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩))⟩
+  refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩
   · simp only [hf.f3]; decide
   · have hs : sumActs (countedActs w) = 293980000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, hf.f3]; decide
     rw [hs]

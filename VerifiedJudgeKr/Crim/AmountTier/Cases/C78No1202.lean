@@ -257,7 +257,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.outsider = some true → Separate w ∧ ∃ b, w.eachBelow = some b ∧ lightest w.law 19741231 19741231 (b - 1) = none := by
   intro ho
-  refine ⟨Or.inr (Or.inr ⟨hf.f1, ho⟩), 5000000, hf.f3, ?_⟩
+  refine ⟨Or.inr (Or.inr (Or.inl ⟨hf.f1, ho⟩)), 5000000, hf.f3, ?_⟩
   rw [hf.f1]
   decide
 
