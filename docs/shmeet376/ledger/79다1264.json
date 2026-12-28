@@ -179,7 +179,7 @@
    "status": "proved",
    "proof": "exact Or.inl (Or.inl hf.f1)",
    "model": "boardDecided := some false",
-   "note": "취소사유가 있다는 것만 증명했다. 제소기간이나 전원출석 여부는 판결문에 없다.",
+   "note": "취소사유가 있다는 것만 증명했다. 제소기간이나 전원출석 여부는 판결문에 없다. 결론 표시의 기준(rules_notes.md): 쟁점이 묻는 종류의 하자가 있으면 defect, 없으면 no_defect. 부존재사유가 없다는 판단은 79다1264-1(no_defect)로 따로 두었고, 이 쟁점은 취소사유가 있는지를 묻고 법원이 있다고 했으므로 defect다.",
    "same_case_doctrine": []
   }
  ]
