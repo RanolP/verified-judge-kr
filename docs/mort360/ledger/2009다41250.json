@@ -190,45 +190,43 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s23",
-     "quote": "피담보채권을 변제받지도 않은 상태에서 이 사건 20세대에 설정한 1순위 근저당권을 말소함으로써",
-     "prop": "w.released = some true"
-    },
-    {
-     "name": "f2",
      "src": "s9",
      "quote": "이 사건 아파트 496세대에 관하여 추가로 1순위 공동근저당권(이하 ‘1순위 근저당권’이라고 한다)을 설정해 준 사실",
      "prop": "w.jointLien = some true"
     },
     {
-     "name": "f3",
+     "name": "f2",
      "src": "s9",
      "quote": "이 사건 아파트 중 283세대에 관하여 그 판시와 같은 임의경매절차 개시결정이 내려지고, 그 경매절차에서 2007. 12. 28. 그 판시와 같은 내용의 배당표들이 작성된 사실",
      "prop": "w.dist = some .sequential"
     },
     {
-     "name": "f4",
+     "name": "f3",
      "src": "s9",
      "quote": "소외 주식회사가 이 사건 아파트 496세대를 신축함에 있어, 피고로부터 국민주택기금 203억 3,600만 원을 대출받고",
      "prop": "w.ownerA = some .debtor"
     },
     {
-     "name": "f5",
+     "name": "f4",
      "src": "s9",
      "quote": "소외 주식회사가 이 사건 아파트 496세대를 신축함에 있어, 피고로부터 국민주택기금 203억 3,600만 원을 대출받고",
      "prop": "w.ownerB = some .debtor"
     }
    ],
    "assessments": [],
-   "model": "released := some true\njointLien := some true\ndist := some .sequential\nownerA := some .debtor\nownerB := some .debtor",
+   "model": "jointLien := some true\ndist := some .sequential\nownerA := some .debtor\nownerB := some .debtor",
    "doctrines_used": [
     "release"
    ],
    "court_conclusion": "priority_lost",
-   "goal": "PriorityLostByRelease w",
-   "proof": "exact ⟨hf.f1, Or.inl ⟨hf.f2, hf.f3, Or.inl ⟨hf.f4, hf.f5⟩⟩⟩",
-   "status": "proved",
-   "note": "A는 경매된 세대, B는 근저당권이 말소된 20세대다. 채무자인 소외 주식회사가 아파트를 신축하고 스스로 공동근저당권을 설정해 주었다. 말소가 \"포기\"인지가 다투어졌으므로 released에는 변제 전의 말소라는 사실만 옮겼다.",
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 원심과 대법원이 갈린 점이 바로 20세대의 1순위 근저당권 말소가 저당권의 포기인지다. released는 포기했는지를 적는 필드이고 말소 사실만으로는 적지 않는다. 포기로 볼 수 있다는 구절(s23)은 다툰 점에 대한 법원의 판단이라 전제로 받지 않았다. 변제받지 않은 채 스스로 말소한 사실에서 포기를 끌어내는 규칙은 없다.",
+   "partial": {
+    "goal": "w.jointLien = some true ∧ w.dist = some .sequential ∧ SameSide w",
+    "proof": "exact ⟨hf.f1, hf.f2, Or.inl ⟨hf.f3, hf.f4⟩⟩"
+   },
+   "note": "A는 경매된 세대, B는 근저당권이 말소된 20세대다. 채무자인 소외 주식회사가 아파트를 신축하고 스스로 공동근저당권을 설정해 주었다.",
    "same_case_doctrine": [
     "release"
    ]

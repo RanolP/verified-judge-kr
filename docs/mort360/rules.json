@@ -8,6 +8,7 @@
  "base": "World.base",
  "goals": {
   "secured": [
+   "Secured w",
    "SecuredAt w .ownAuction",
    "SecuredAt w .otherAuctionPaid",
    "SecuredAt w .publicSalePaid",
@@ -33,7 +34,9 @@
    "Discharged w"
   ],
   "not_discharged": [
-   "¬ Discharged w"
+   "¬ Discharged w",
+   "¬ w.noRecourse → ¬ Discharged w",
+   "OverMax w ∧ ¬ ∃ p, w.party = some p ∧ LimitedToMax p"
   ],
   "standing": [
    "AcquirerStanding w"
@@ -68,6 +71,7 @@
   "survives": [
    "MortgageSurvives w"
   ],
+  "not_transferred": [],
   "split_void": [
    "SplitTransfer w"
   ],
@@ -84,10 +88,9 @@
    "DebtorFirst w ∧ ¬ ProRata w"
   ],
   "subrogates": [
+   "SubrogationAmount w 230000000",
    "JuniorSubrogates w",
-   "ViaSurety w",
-   "SubrogationLimit w 386850152",
-   "SubrogationLimit w 163149847"
+   "¬ w.noRecourse → ViaSurety w"
   ],
   "no_subrogation": [
    "¬ JuniorReachesOther w",
@@ -131,6 +134,14 @@
   "SecuredAt w .bankruptcy",
   "SecuredAt w .dealingsEnd",
   "ScopeChanged w",
+  "¬ w.noRecourse → ¬ Discharged w",
+  "Fixed w",
+  "JuniorSubrogates w",
+  "AssignorLostShare w",
+  "SplitTransfer w",
+  "¬ FundCovered w",
+  "OverMax w ∧ ¬ ∃ p, w.party = some p ∧ LimitedToMax p",
+  "¬ w.noRecourse → ViaSurety w",
   "Occurred w .otherAuctionFiled ∧ ¬ Fixes w .otherAuctionFiled",
   "Occurred w .coPropertySale ∧ ¬ Fixes w .coPropertySale",
   "AcquirerStanding w",
@@ -140,12 +151,11 @@
   "¬ YearCap w",
   "MortgageSurvives w",
   "AssigneeMustProveNotice w",
-  "ViaSurety w",
   "JeonseLienEnded w",
   "FundCovered w"
  ],
  "conclusion_ko": {
-  "secured": "그 채권은 근저당권으로 담보된다",
+  "secured": "그 채권은 (판결이 든 확정 시점을 기준으로) 근저당권으로 담보된다",
   "not_secured": "그 채권은 근저당권으로 담보되지 않는다",
   "fixed": "피담보채권이 확정되었다",
   "not_fixed": "그 사건으로는 피담보채권이 확정되지 않는다",
@@ -158,12 +168,13 @@
   "capped": "우선변제가 최고액에서 막힌다",
   "excess": "최고액을 넘는 채권도 근저당권자가 배당받는다",
   "year_cap": "지연배상은 1년분으로 제한된다",
-  "no_year_cap": "지연배상 1년분 제한을 주장할 수 없다",
+  "no_year_cap": "지연배상 1년분 제한이 걸리지 않는다",
   "transferred": "근저당권이 채권과 함께 이전되었다",
   "survives": "근저당권이 소멸하지 않는다",
+  "not_transferred": "근저당권이 채권과 함께 이전되지 않는다",
   "split_void": "채권과 분리한 저당권 양도는 효력이 없다",
   "assignor_lost": "채권을 양도한 근저당권 명의인은 배당받을 수 없다",
-  "must_prove_notice": "양수인이 대항요건을 증명해야 한다",
+  "must_prove_notice": "실행절차에서 채무자가 다투면 양수인이 대항요건을 증명해야 한다",
   "pro_rata": "경매대가에 비례해 분담한다",
   "debtor_first": "채무자 소유 부동산의 대가에서 먼저 배당한다",
   "subrogates": "후순위저당권자가 다른 부동산의 저당권에서 변제받을 수 있다",
@@ -182,6 +193,8 @@
  "evaluative": [
   "covered",
   "settleNoticeValid",
+  "yearCapBorrowed",
+  "lossByFault",
   "dealingsOver",
   "otherOwnersApply",
   "overShare",
@@ -200,6 +213,10 @@
   "AroseBefore",
   "ExcludedByFixing",
   "SecuredAt",
+  "Secured",
+  "nextDay",
+  "monthDays",
+  "ReleasedUnpaid",
   "ScopeChanged",
   "LimitedToMax",
   "CostIs",
@@ -224,7 +241,7 @@
   "proRataShare",
   "Shares",
   "JuniorSubrogates",
-  "SubrogationLimit",
+  "SubrogationAmount",
   "SubrogationCutOff",
   "ViaSurety",
   "ViaSuretyBarred",
@@ -259,6 +276,12 @@
     "2001두7329"
    ]
   },
+  "fix_bankruptcy": {
+   "text": "채무자나 물상보증인의 파산선고도 확정사유다(방론)",
+   "sources": [
+    "2015다50637"
+   ]
+  },
   "fix_reorg": {
    "text": "회사정리·회생절차 개시결정으로 확정된다",
    "sources": [
@@ -267,10 +290,11 @@
    ]
   },
   "fix_settle": {
-   "text": "존속기간·결산기를 정하지 않은 근저당은 언제든 해지할 수 있고, 약정에 따른 결산기 지정으로 확정된다. 제3취득자도 원용할 수 있다",
+   "text": "존속기간·결산기와 확정방법을 정하지 않은 근저당은 언제든 해지할 수 있고, 확정방법의 약정이 있으면 그에 따른 결산기 지정으로 확정된다. 제3취득자도 원용할 수 있다",
    "sources": [
     "2001다47528",
-    "2002다7176"
+    "2002다7176",
+    "2015다65042"
    ]
   },
   "fix_dealings_end": {
@@ -314,6 +338,25 @@
     "71마251"
    ]
   },
+  "subrogee_paid": {
+   "text": "구상권이 있는 다른 물상보증인의 부담으로 채무가 변제되면 근저당권은 그에게 옮겨 가 말소를 구할 수 없다",
+   "sources": [
+    "93다25417",
+    "2001다21854"
+   ]
+  },
+  "excess": {
+   "text": "채무자 겸 설정자의 목적물에서는 배당받을 다른 채권자나 제3취득자가 없으면 최고액을 넘는 채무의 변제에도 충당한다",
+   "sources": [
+    "2008다4001"
+   ]
+  },
+  "year_keun": {
+   "text": "제360조 단서는 근저당권에 적용되지 않는다",
+   "sources": [
+    "2021다240851"
+   ]
+  },
   "acquirer": {
    "text": "압류 뒤에 소유권을 얻은 사람도 제3취득자이고, 후순위근저당권자는 제3취득자가 아니다",
    "sources": [
@@ -328,9 +371,10 @@
    ]
   },
   "transfer": {
-   "text": "저당권 양도의 물권적 합의는 양도인과 양수인 사이에 있으면 되고 채무자·물상보증인의 합의는 필요 없다",
+   "text": "저당권 양도의 물권적 합의는 양도인과 양수인 사이에 있으면 되고 채무자·물상보증인의 합의는 필요 없다. 확정 전 근저당에서 채권 일부만 넘기면 근저당권은 따라가지 않는다",
    "sources": [
-    "2002다15412"
+    "2002다15412",
+    "95다53812"
    ]
   },
   "assignor": {
@@ -374,10 +418,11 @@
    ]
   },
   "release": {
-   "text": "선순위자가 다른 목적물의 저당권을 포기하면 후순위자가 대위할 수 있었던 한도에서 우선하지 못한다",
+   "text": "선순위자가 다른 목적물의 저당권을 포기하면 후순위자가 대위할 수 있었던 한도에서 우선하지 못한다. 물상보증인 소유 목적물에서는 제485조 면책의 한도에서 그렇다",
    "sources": [
     "2009다41250",
-    "2010다99132"
+    "2010다99132",
+    "2017다292756"
    ]
   },
   "cut_off": {
@@ -387,17 +432,18 @@
    ]
   },
   "max_deduct": {
-   "text": "공동근저당권자가 우선변제권을 행사해 받은 만큼 나머지 목적물의 최고액이 준다. 임의변제는 공제하지 않는다",
+   "text": "공동근저당권자가 우선변제권을 행사해 받은 만큼 나머지 목적물의 최고액이 준다. 채무자의 임의변제는 공제하지 않는다. 다만 채무자 소유 목적물의 임의환가 대금은 물상보증인 소유 목적물에서 공제한다",
    "sources": [
     "2013다16992",
     "2015다50637",
     "2011다68012",
     "2005다14502",
-    "2010다3681"
+    "2010다3681",
+    "2017다292756"
    ]
   },
   "fund_kinds": {
-   "text": "화재보험금·전세금반환채권은 물상대위의 대상이고 협의취득 대금은 아니다",
+   "text": "화재보험금·전세금반환채권은 물상대위의 대상이고 협의취득 대금은 아니다(매매대금이 아니라는 것은 제342조 열거의 해석)",
    "sources": [
     "80다2109",
     "2004다52798",

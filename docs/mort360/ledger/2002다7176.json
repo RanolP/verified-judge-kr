@@ -184,10 +184,16 @@
      "src": "s16",
      "quote": "도달한 날로부터 45일이 경과하면 해지의 효력이 발생하며 이 때 피담보채무가 확정된다고 약정",
      "prop": "w.settleDays = some 45"
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "해지의 효력이 발생하며 이 때 피담보채무가 확정된다고 약정(위 계약 제1조 제4호)한 사실을 인정할 수 있으므로",
+     "prop": "w.settleAgreed = some true"
     }
    ],
    "assessments": [],
-   "model": "maxAmount := some 36000000\nparty := some .acquirer\ntermSet := some false\nsettleDays := some 45",
+   "model": "maxAmount := some 36000000\nparty := some .acquirer\ntermSet := some false\nsettleDays := some 45\nsettleAgreed := some true",
    "doctrines_used": [
     "pay_max",
     "fix_settle"
@@ -211,11 +217,18 @@
    },
    "court_conclusion": "standing",
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "다툰 점은 매매대금에서 최고액을 공제한 것이 채무인수여서 제3취득자 지위를 잃는지이다. 채무인수와 대금 공제를 담는 어휘가 없고, party = acquirer를 전제로 두면 다툰 지위를 그대로 받는 순환이 된다.",
-   "findings": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "소유권 취득은 인정되나 다툰 점은 매매대금에서 최고액을 공제한 것이 채무인수인지이다. 공제만으로는 채무인수가 아니라는 법리가 규칙에 없고, debtAssumed = false를 전제로 두면 다툰 결론을 그대로 받는 순환이 된다.",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "같은 해 8. 13. 소유권이전등기를 경료한 사실",
+     "prop": "w.party = some .acquirer"
+    }
+   ],
    "assessments": [],
-   "model": "",
+   "model": "party := some .acquirer",
    "doctrines_used": [],
    "same_case_doctrine": []
   }

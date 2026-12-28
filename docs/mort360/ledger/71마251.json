@@ -153,7 +153,8 @@
      "name": "f5",
      "src": "s10",
      "quote": "1968.9.24. 본건 부동산을 취득하여 그 소유권 이전등기를 하고",
-     "prop": "w.party = some .acquirer"
+     "prop": "w.party = some .acquirer",
+     "note": "소유권 취득이 압류 뒤인 사람도 제3취득자로 보는 법리(acquirer)에 기대어 옮겼다. s16도 \"제3취득자인 항고인\"이라 한다"
     },
     {
      "name": "f6",
@@ -167,11 +168,17 @@
      "src": "s10",
      "quote": "합계금 3,965,000원을 변제공탁을 하였으며",
      "prop": "w.paid = some (.amount 3965000)"
+    },
+    {
+     "name": "f8",
+     "src": "s16",
+     "quote": "제3취득자인 항고인이 변제공탁 하였다는 사실",
+     "prop": "w.paidBy = some .claimant"
     }
    ],
    "assessments": [],
-   "proof": "refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), Or.inr ⟨.acquirer, hf.f5, trivial, ?_⟩⟩\nexact Or.inr ⟨3965000, 3900000, 65000, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩",
-   "model": "kind := some .keun\nmaxAmount := some 3900000\nevent := fun c => if c = .ownAuction then some 19650809 else none\ncommenced := some true\nparty := some .acquirer\ncosts := some 65000\npaid := some (.amount 3965000)",
+   "proof": "refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, .acquirer, hf.f5, trivial, ?_⟩⟩\nexact Or.inr ⟨3965000, 3900000, 65000, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩",
+   "model": "kind := some .keun\nmaxAmount := some 3900000\nevent := fun c => if c = .ownAuction then some 19650809 else none\ncommenced := some true\nparty := some .acquirer\ncosts := some 65000\npaid := some (.amount 3965000)\npaidBy := some .claimant",
    "doctrines_used": [
     "pay_max",
     "fix_own",

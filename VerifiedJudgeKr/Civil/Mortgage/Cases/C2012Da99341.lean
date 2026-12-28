@@ -89,7 +89,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : SubrogationCutOff w := by
   obtain ⟨e, he, hlt⟩ := hf.f7
-  exact ⟨⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, hf.f6, e, 20120224, he, hf.f8, hlt⟩
+  exact ⟨Or.inl ⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, hf.f6, e, 20120224, he, hf.f8, hlt⟩
 
 #assert_no_extra_axioms holding
 

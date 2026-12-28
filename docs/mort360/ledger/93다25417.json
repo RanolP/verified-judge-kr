@@ -141,19 +141,26 @@
      "src": "s9",
      "quote": "각 그 배당절차에서 피담보채권을 전부 변제받고",
      "prop": "w.paid = some .whole"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "이 사건 제2 내지 5부동산에 대한 경매절차가 먼저 종료되어 각 그 배당절차에서 피담보채권을 전부 변제받고",
+     "prop": "w.paidBy = some .otherSurety"
     }
    ],
    "assessments": [],
-   "model": "kind := some .keun\nhappened := fun c => if c = .ownAuction then some true else none\ncommenced := some true\npaid := some .whole",
+   "model": "kind := some .keun\nhappened := fun c => if c = .ownAuction then some true else none\ncommenced := some true\npaid := some .whole\npaidBy := some .otherSurety",
    "doctrines_used": [
-    "via_surety"
+    "subrogee_paid"
    ],
    "court_conclusion": "not_discharged",
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "인정사실(근저당권자의 경매신청과 절차 진행, 피담보채권 전부 변제)을 그대로 옮기면 규칙은 Discharged w(말소를 구할 수 있다)를 낸다. 법원은 다른 물상보증인들이 변제자대위로 근저당권을 취득했으므로 피담보채무 소멸만으로는 말소를 구할 수 없다고 했다. Discharged에는 누가 변제했는지(다른 공동담보물의 경매대가)와 변제자대위로 등기가 유지되는 경우의 예외가 없다.",
+   "goal": "¬ w.noRecourse → ¬ Discharged w",
+   "proof": "exact not_discharged_of_otherSurety hf.f5",
+   "status": "proved",
+   "note": "말소를 구하는 원고는 제1부동산의 소유자다. 변제 재원은 제2·3·4·5부동산의 경매대가다. 제2·4·5부동산은 소외 1·2·3(물상보증인, s9·s14) 소유지만 제3부동산은 채무자 소외 회사 소유여서 재원의 일부는 채무자 소유 부동산에서 나왔다. 부동산별 배당액은 판결문에 없다. paidBy에는 한 사람만 적을 수 있어, 물상보증인 소유 부동산의 대가가 들어 있다는 뜻으로 .subrogee로 옮겼다.",
    "same_case_doctrine": [
-    "via_surety"
+    "subrogee_paid"
    ]
   },
   {
@@ -202,7 +209,7 @@
     {
      "name": "a1",
      "src": "s14",
-     "quote": "각 자기의 책임분담액을 초과하는 금액(그 구체적인 액수는 이 사건 제1부동산이 경매되어야 확정될 것이다)의 한도에서 변제자대위에 의하여",
+     "quote": "각 자기의 책임분담액을 초과하는 금액(그 구체적인 액수는 이 사건 제1부동산이 경매되어야 확정될 것이다)의 한도에서",
      "prop": "w.overShare"
     }
    ],
@@ -211,10 +218,10 @@
     "via_surety"
    ],
    "court_conclusion": "subrogates",
-   "goal": "ViaSurety w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, Or.inr ⟨hf.f4, hf.f5, ha.a1⟩⟩",
+   "goal": "¬ w.noRecourse → ViaSurety w",
+   "proof": "exact fun hn => ⟨hf.f1, hf.f2, hf.f3, hn, Or.inr ⟨hf.f4, hf.f5, ha.a1⟩⟩",
    "status": "proved",
-   "note": "A는 먼저 팔린 물상보증인 소유 부동산(제2·4·5부동산), B는 원고 소유의 제1부동산이다. 채무자는 소외 회사다. 초과액은 미확정이나 법원은 초과액 한도의 대위취득을 판단했다.",
+   "note": "A는 먼저 팔린 물상보증인 소유 부동산(제2·4·5부동산), B는 원고 소유의 제1부동산이다. 채무자는 소외 회사다. 초과액은 미확정이나 법원은 초과액 한도의 대위취득을 판단했다. 구상권이 있는지(noRecourse)는 판결문이 말하지 않아 goal의 조건으로 남겼다.",
    "same_case_doctrine": [
     "via_surety"
    ]

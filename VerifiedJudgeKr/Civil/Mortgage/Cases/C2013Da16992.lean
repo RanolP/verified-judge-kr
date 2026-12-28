@@ -35,11 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.receipt = some .reorganizationPlan
   /-- [s29] 원문: "채권최고액이 71억 5,000만 원" -/
   f4 : w.maxAmount = some 7150000000
-  /-- [s29] 원문: "4,109,272,480원을 우선변제받았다" -/
+  /-- [s9] 원문: "합계 4,109,272,480원을 받았다" -/
   f5 : w.received = some 4109272480
 
 theorem holding (w : World) (hf : Findings w) : RemainingMax w 3040727520 := by
-  refine ⟨⟨hf.f1, hf.f2, _, hf.f3, trivial⟩, _, _, hf.f4, hf.f5, by decide⟩
+  refine ⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, _, _, hf.f4, hf.f5, by decide⟩
 
 #assert_no_extra_axioms holding
 

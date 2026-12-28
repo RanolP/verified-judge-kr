@@ -14,6 +14,7 @@ import VerifiedJudgeKr.Civil.Mortgage.Cases.C2005Da17341
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2005Da38300
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2005Da74108
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2008Da17656
+import VerifiedJudgeKr.Civil.Mortgage.Cases.C2008Da4001
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2008Da41475
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2008Da72318
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2009Da41250
@@ -31,8 +32,10 @@ import VerifiedJudgeKr.Civil.Mortgage.Cases.C2014Da231965
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2015Da50637
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2017Da256668
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2017Da276631
+import VerifiedJudgeKr.Civil.Mortgage.Cases.C2017Da292756
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2018Da286994
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2020Da258893
+import VerifiedJudgeKr.Civil.Mortgage.Cases.C2021Da240851
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2021Da247258
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2021Da255648
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C2021Da264161
@@ -51,6 +54,7 @@ import VerifiedJudgeKr.Civil.Mortgage.Cases.C90Da8855
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C91Da17979
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C93Da25417
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C94Da25728
+import VerifiedJudgeKr.Civil.Mortgage.Cases.C95Da53812
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C95Ma500
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C95Ma684
 import VerifiedJudgeKr.Civil.Mortgage.Cases.C96Da21058

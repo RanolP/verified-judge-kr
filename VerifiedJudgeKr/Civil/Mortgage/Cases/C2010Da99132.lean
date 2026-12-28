@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: release
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "소외 1 및 소외 2가 공동채무자로서 피고로부터 차용한 대출금의 담보를 위하여 소외 1 및 소외 2의 공유인 이 사건 각 부동산에 근저당권을 설정한 것" -/
   f1 : w.jointLien = some true
@@ -37,9 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.ownerB = some .debtor
   /-- [s14] 원문: "피고는 2009. 7. 8. 제1순위 근저당권 중 소외 2 지분에 관한 근저당권을 포기하는 내용(등기원인 : 2009. 7. 8. 자 지분포기)의 근저당권변경등기를 마친 사실" -/
   f5 : w.released = some true
+  /-- [s14] 원문: "피고는 2009. 7. 8. 제1순위 근저당권 중 소외 2 지분에 관한 근저당권을 포기하는 내용" -/
+  f6 : w.releasedOn = some 20090708
+  /-- [s14] 원문: "법원은 2009. 8. 4. 이 사건 경매절차의 배당기일에 소외 1 지분의 매각대금에서 실제 배당할 금액 1,284,340,463원 중 4,259,470원을 조세채권자인 부산광역시 수영구에, 나머지 1,280,080,993원을 피고에게 각 배당하였고" -/
+  f7 : w.seniorPaidOn = some 20090804
 
 theorem holding (w : World) (hf : Findings w) : PriorityLostByRelease w := by
-  exact ⟨hf.f5, Or.inl ⟨hf.f1, hf.f2, Or.inl ⟨hf.f3, hf.f4⟩⟩⟩
+  exact ⟨⟨hf.f5, Or.inr ⟨_, _, hf.f6, hf.f7, by decide⟩⟩, Or.inl ⟨hf.f1, hf.f2, Or.inl ⟨hf.f3, hf.f4⟩⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +54,12 @@ def model : World :=
     dist := some .sequential
     ownerA := some .debtor
     ownerB := some .debtor
-    released := some true }
+    released := some true
+    releasedOn := some 20090708
+    seniorPaidOn := some 20090804 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -166,13 +166,20 @@
      "name": "f3",
      "src": "s11",
      "quote": "이 사건 공동근저당 목적물 등의 매매대금으로 피담보채권을 일부 임의변제 받았다",
-     "prop": "w.receipt = some .voluntary",
+     "prop": "w.receipt = some .voluntarySale",
      "note": "\"받았다 하더라도\"로 이어지지만 s13이 \"소외인이 변제한 금액\"의 충당을 판단하므로 가정이 아니라 인정된 사실이다"
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "소외인 소유의 부동산에 관하여 개시된 임의경매절차에서 피고들이 근저당권에 기한 우선변제권을 행사하여 배당을 받는 것",
+     "prop": "w.ownerB = some .debtor",
+     "note": "소외인은 채무자 겸 근저당권설정자다(s10 끝 \"채무자 겸 근저당권설정자인\" + s11 \"소외인으로부터\")"
     }
    ],
    "assessments": [],
-   "proof": "rintro ⟨_, _, r, h, hp⟩\nrw [hf.f3] at h\ncases h\nexact hp",
-   "model": "kind := some .keun\njointLien := some true\nreceipt := some .voluntary",
+   "proof": "rintro ⟨_, _, r, hr, h⟩\nrw [hf.f3] at hr\ncases hr\nrcases h with h | ⟨_, _, hb⟩\n· simp [ByPriority] at h\n· rw [hf.f4] at hb\n  cases hb",
+   "model": "kind := some .keun\njointLien := some true\nreceipt := some .voluntarySale\nownerB := some .debtor",
    "doctrines_used": [
     "max_deduct"
    ],

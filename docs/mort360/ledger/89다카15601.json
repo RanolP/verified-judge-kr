@@ -104,7 +104,7 @@
    "court_conclusion": "not_secured",
    "status": "proved",
    "goal": "ExcludedByFixing w",
-   "proof": "exact ⟨.ownAuction, ⟨Or.inl ⟨_, hf.f1⟩, hf.f2⟩, Or.inr ⟨_, _, hf.f1, hf.f3, by decide⟩⟩",
+   "proof": "exact Or.inl ⟨.ownAuction, ⟨Or.inl ⟨_, hf.f1⟩, hf.f2⟩, Or.inr ⟨_, _, hf.f1, hf.f3, by decide⟩⟩",
    "findings": [
     {
      "name": "f1",

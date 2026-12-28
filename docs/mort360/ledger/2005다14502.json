@@ -187,7 +187,7 @@
    "model": "kind := some .keun,\njointLien := some true,\nreceipt := some .compensationDividend,\nmaxAmount := some 360000000,\nreceived := some 360000000",
    "status": "proved",
    "goal": "RemainingMax w 0",
-   "proof": "refine ⟨⟨hf.f1, hf.f2, _, hf.f3, trivial⟩, _, _, hf.f4, hf.f5, by decide⟩",
+   "proof": "refine ⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, _, _, hf.f4, hf.f5, by decide⟩",
    "same_case_doctrine": [
     "max_deduct"
    ]

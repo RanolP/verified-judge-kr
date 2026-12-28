@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 포기한 한도에서 후순위자에게 우선하지 못한다
 [s40] 원문: "피고는 위 금액의 범위에서는 원고보다 우선하여 배당받을 수 없으므로"
 
-**미증명** (rule_gap): 법원은 채무를 대위변제한 제3취득자의 변제자대위가 후순위자의 대위 지위에 영향을 주지 않는 범위에서만 성립한다는 이유로 우선배당을 부정했다. 규칙에는 변제자대위를 하는 제3취득자와 후순위자의 순위를 정하는 법리가 없다. 제2부동산의 근저당권 포기·말소 사실로 PriorityLostByRelease를 증명할 수는 있으나, 그 법리는 변제 전 포기에 관한 것이고 여기서는 5억 5,000만 원을 대위변제한 날 말소되었으며 법원의 이유도 아니어서 쓰지 않았다.
+**미증명** (rule_gap): 법원은 채무를 대위변제한 제3취득자의 변제자대위가 후순위자의 대위 지위에 영향을 주지 않는 범위에서만 성립한다는 이유로 우선배당을 부정했다. 규칙에는 변제자대위를 하는 제3취득자와 후순위자의 순위를 정하는 법리가 없다. PriorityLostByRelease는 변제받기 전의 포기를 요구하는데, 제2부동산의 근저당권은 피고가 5억 5,000만 원을 대위변제한 날(2016. 3. 23.) 포기로 말소되어 그 요건의 사실이 없고 법원의 이유도 아니다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -74,7 +74,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: same_surety
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "이 사건 상가 전체에 관하여 채무자 소외 2, 근저당권자 도림신협, 채권최고액 715,000,000원인 근저당권" -/
   f1 : w.jointLien = some true
@@ -92,9 +92,11 @@ structure Findings (w : World) : Prop where
   f7 : w.netA = some 485000000
   /-- [s36] 원문: "제2 부동산 1,150,000,000원" -/
   f8 : w.netB = some 1150000000
+  /-- [s23] 원문: "제1 부동산’이라 한다)에 관하여 전세금 230,000,000원인 전세권" -/
+  f9 : w.juniorClaim = some 230000000
 
-theorem holding (w : World) (hf : Findings w) : SubrogationLimit w 386850152 := by
-  exact ⟨⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, _, _, _, hf.f6, hf.f7, hf.f8, by decide⟩
+theorem holding (w : World) (hf : Findings w) : SubrogationAmount w 230000000 := by
+  exact ⟨⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, _, _, _, _, hf.f6, hf.f7, hf.f8, hf.f9, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -108,10 +110,11 @@ def model : World :=
     sameSurety := some true
     jointClaim := some 550000000
     netA := some 485000000
-    netB := some 1150000000 }
+    netB := some 1150000000
+    juniorClaim := some 230000000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

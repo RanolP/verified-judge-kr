@@ -86,8 +86,8 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "2000. 12. 5. 위 명령이 제3채무자인 대한민국에 송달된 사실",
-     "prop": "w.exercisedOn = some 20001205"
+     "quote": "2000. 12. 1.에야 비로소 물상대위에 기한 채권압류 및 전부명령을 받고",
+     "prop": "w.orderedOn = some 20001201"
     },
     {
      "name": "f2",
@@ -102,9 +102,9 @@
     "subro_deadline"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨20001205, 20001130, hf.f1, hf.f2, by decide⟩)))",
-   "model": "exercisedOn := some 20001205\ndemandDeadline := some 20001130",
-   "note": "행사한 날은 제3채무자 송달일로 적었다(신청일이 아니라 송달일이 기준이라는 것은 이 판결 자신의 법리). 명령일 2000. 12. 1.도 종기보다 늦다. 원심의 사실인정은 s9 끝에서 수긍되었다.",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨20001201, 20001130, hf.f1, hf.f2, by decide⟩))))",
+   "model": "orderedOn := some 20001201\ndemandDeadline := some 20001130",
+   "note": "종기 전에 신청했다는 다툼은 법리 subro_deadline이 맡는다. 송달일 2000. 12. 5.도 종기보다 늦다. 원심의 사실인정은 s9 끝에서 수긍되었다.",
    "same_case_doctrine": [
     "subro_deadline"
    ]

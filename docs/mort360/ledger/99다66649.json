@@ -104,7 +104,7 @@
    "court_conclusion": "not_secured",
    "status": "proved",
    "goal": "ExcludedByFixing w",
-   "proof": "exact ⟨.reorganization, Or.inr hf.f1, Or.inl hf.f2⟩",
+   "proof": "exact Or.inl ⟨.reorganization, Or.inr hf.f1, Or.inl hf.f2⟩",
    "findings": [
     {
      "name": "f1",
@@ -116,7 +116,8 @@
      "name": "f2",
      "src": "s10",
      "quote": "이 사건 회사정리절차개시결정 이후에 취득한 채권",
-     "prop": "w.arisenAfter .reorganization = some true"
+     "prop": "w.arisenAfter .reorganization = some true",
+     "note": "원본인지 부대채권인지 다툰 흔적이 없다(2022다300248과 다름)."
     }
    ],
    "assessments": [],

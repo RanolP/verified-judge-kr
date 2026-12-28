@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 근저당권의 소멸(말소)을 구할 수 없다
 [s14] 원문: "원고로서는 피고에 대한 피담보채무가 소멸하였다는 사정만으로는 그 말소등기를 청구할 수 없다"
 
-**미증명** (rule_conflict): 인정사실(근저당권자의 경매신청과 절차 진행, 피담보채권 전부 변제)을 그대로 옮기면 규칙은 Discharged w(말소를 구할 수 있다)를 낸다. 법원은 다른 물상보증인들이 변제자대위로 근저당권을 취득했으므로 피담보채무 소멸만으로는 말소를 구할 수 없다고 했다. Discharged에는 누가 변제했는지(다른 공동담보물의 경매대가)와 변제자대위로 등기가 유지되는 경우의 예외가 없다.
+이 판결이 스스로 세운 법리로 증명함: subrogee_paid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "각 1, 2, 3번공동근저당권설정등기를 경료하고" -/
   f1 : w.kind = some .keun
@@ -35,6 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.commenced = some true
   /-- [s9] 원문: "각 그 배당절차에서 피담보채권을 전부 변제받고" -/
   f4 : w.paid = some .whole
+  /-- [s9] 원문: "이 사건 제2 내지 5부동산에 대한 경매절차가 먼저 종료되어 각 그 배당절차에서 피담보채권을 전부 변제받고" -/
+  f5 : w.paidBy = some .otherSurety
+
+theorem holding (w : World) (hf : Findings w) : ¬ w.noRecourse → ¬ Discharged w := by
+  exact not_discharged_of_otherSurety hf.f5
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,10 +49,11 @@ def model : World :=
     kind := some .keun
     happened := fun c => if c = .ownAuction then some true else none
     commenced := some true
-    paid := some .whole }
+    paid := some .whole
+    paidBy := some .otherSurety }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -77,11 +85,11 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "각 자기의 책임분담액을 초과하는 금액(그 구체적인 액수는 이 사건 제1부동산이 경매되어야 확정될 것이다)의 한도에서 변제자대위에 의하여" -/
+  /-- [s14] 원문: "각 자기의 책임분담액을 초과하는 금액(그 구체적인 액수는 이 사건 제1부동산이 경매되어야 확정될 것이다)의 한도에서" -/
   a1 : w.overShare
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ViaSurety w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, Or.inr ⟨hf.f4, hf.f5, ha.a1⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.noRecourse → ViaSurety w := by
+  exact fun hn => ⟨hf.f1, hf.f2, hf.f3, hn, Or.inr ⟨hf.f4, hf.f5, ha.a1⟩⟩
 
 #assert_no_extra_axioms holding
 

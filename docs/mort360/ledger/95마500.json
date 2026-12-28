@@ -117,6 +117,7 @@
    "goal": "¬ JuniorReachesOther w",
    "proof": "exact not_reaches_of_debtor_surety hf.f1 hf.f2",
    "status": "proved",
+   "note": "f2: 201호의 소유자를 물상보증인이라고 직접 부르는 구절은 없다. s7은 301호를 \"채무자 소유\"라고 하고 201호는 그와 대비해 채무자가 아닌 \"신청외 1 소유\"로서 같은 채권의 공동담보로 제공되었다고 하므로 물상보증인 소유로 읽었다. 소유권이 뒤에 신청외 2에게 이전된 사실도 있으나 언제인지는 적혀 있지 않다.",
    "same_case_doctrine": [
     "mixed_owner"
    ]

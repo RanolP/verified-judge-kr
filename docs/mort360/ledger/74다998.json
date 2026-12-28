@@ -128,11 +128,17 @@
      "quote": "위 채권최고액 금 1,000,000원과 그때까지의 경매비용 금 35,120원을 변제공탁한 사실",
      "prop": "w.paid = some (.amount 1035120)",
      "note": "1,000,000 + 35,120 = 1,035,120"
+    },
+    {
+     "name": "f8",
+     "src": "s7",
+     "quote": "원고는 위 채권최고액 금 1,000,000원과 그때까지의 경매비용 금 35,120원을 변제공탁한 사실",
+     "prop": "w.paidBy = some .claimant"
     }
    ],
    "assessments": [],
-   "proof": "refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inr hf.f4, hf.f5⟩), Or.inr ⟨.surety, hf.f3, trivial, ?_⟩⟩\nexact Or.inr ⟨1035120, 1000000, 35120, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩",
-   "model": "kind := some .keun\nmaxAmount := some 1000000\nparty := some .surety\nhappened := fun c => if c = .ownAuction then some true else none\ncommenced := some true\ncosts := some 35120\npaid := some (.amount 1035120)",
+   "proof": "refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inr hf.f4, hf.f5⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, .surety, hf.f3, trivial, ?_⟩⟩\nexact Or.inr ⟨1035120, 1000000, 35120, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩",
+   "model": "kind := some .keun\nmaxAmount := some 1000000\nparty := some .surety\nhappened := fun c => if c = .ownAuction then some true else none\ncommenced := some true\ncosts := some 35120\npaid := some (.amount 1035120)\npaidBy := some .claimant",
    "doctrines_used": [
     "pay_max",
     "fix_own"

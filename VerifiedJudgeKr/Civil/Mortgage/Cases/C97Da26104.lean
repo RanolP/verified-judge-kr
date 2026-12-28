@@ -25,12 +25,14 @@ namespace I1
 **미증명** (no_facts): 자신의 경매신청과 개시결정으로 확정된 점은 증명된다. 그러나 규칙은 실행비용까지 갚을 것을 요구하는데, 판결문은 경매 진행 중 대출금을 전부 변제하였다고만 하고 실행비용은 말하지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소외 조합이 이 사건 토지에 관하여 인천지방법원에 임의경매신청을 하여" -/
   f1 : w.happened .ownAuction = some true
   /-- [s12] 원문: "1989. 10. 31. 그 경매개시결정을 얻어" -/
   f2 : w.commenced = some true
+  /-- [s12] 원문: "소외인들이 위에서 본 바와 같이 위 각 대출금을 전부 변제한 것임을 알 수 있는바" -/
+  f3 : w.paidBy = some .debtor
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Fixes w .ownAuction := by
@@ -42,10 +44,11 @@ theorem partial_holding (w : World) (hf : Findings w) : Fixes w .ownAuction := b
 def model : World :=
   { World.base with
     happened := fun c => if c = .ownAuction then some true else none
-    commenced := some true }
+    commenced := some true
+    paidBy := some .debtor }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

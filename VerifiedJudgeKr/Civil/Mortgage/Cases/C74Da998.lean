@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: pay_max
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "최고액 금 1,000,000원의 근저당권설정등기를 한 사실" -/
   f1 : w.kind = some .keun
@@ -41,9 +41,11 @@ structure Findings (w : World) : Prop where
   f6 : w.costs = some 35120
   /-- [s7] 원문: "위 채권최고액 금 1,000,000원과 그때까지의 경매비용 금 35,120원을 변제공탁한 사실" -/
   f7 : w.paid = some (.amount 1035120)
+  /-- [s7] 원문: "원고는 위 채권최고액 금 1,000,000원과 그때까지의 경매비용 금 35,120원을 변제공탁한 사실" -/
+  f8 : w.paidBy = some .claimant
 
 theorem holding (w : World) (hf : Findings w) : Discharged w := by
-  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inr hf.f4, hf.f5⟩), Or.inr ⟨.surety, hf.f3, trivial, ?_⟩⟩
+  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inr hf.f4, hf.f5⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, .surety, hf.f3, trivial, ?_⟩⟩
   exact Or.inr ⟨1035120, 1000000, 35120, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩
 
 #assert_no_extra_axioms holding
@@ -57,10 +59,11 @@ def model : World :=
     happened := fun c => if c = .ownAuction then some true else none
     commenced := some true
     costs := some 35120
-    paid := some (.amount 1035120) }
+    paid := some (.amount 1035120)
+    paidBy := some .claimant }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

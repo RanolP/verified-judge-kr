@@ -187,18 +187,31 @@
      "src": "s14",
      "quote": "피고는 2009. 7. 8. 제1순위 근저당권 중 소외 2 지분에 관한 근저당권을 포기하는 내용(등기원인 : 2009. 7. 8. 자 지분포기)의 근저당권변경등기를 마친 사실",
      "prop": "w.released = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "피고는 2009. 7. 8. 제1순위 근저당권 중 소외 2 지분에 관한 근저당권을 포기하는 내용",
+     "prop": "w.releasedOn = some 20090708"
+    },
+    {
+     "name": "f7",
+     "src": "s14",
+     "quote": "법원은 2009. 8. 4. 이 사건 경매절차의 배당기일에 소외 1 지분의 매각대금에서 실제 배당할 금액 1,284,340,463원 중 4,259,470원을 조세채권자인 부산광역시 수영구에, 나머지 1,280,080,993원을 피고에게 각 배당하였고",
+     "prop": "w.seniorPaidOn = some 20090804"
     }
    ],
    "assessments": [],
-   "model": "jointLien := some true\ndist := some .sequential\nownerA := some .debtor\nownerB := some .debtor\nreleased := some true",
+   "model": "jointLien := some true\ndist := some .sequential\nownerA := some .debtor\nownerB := some .debtor\nreleased := some true\nreleasedOn := some 20090708\nseniorPaidOn := some 20090804",
    "doctrines_used": [
-    "release"
+    "release",
+    "same_surety"
    ],
    "court_conclusion": "priority_lost",
    "goal": "PriorityLostByRelease w",
-   "proof": "exact ⟨hf.f5, Or.inl ⟨hf.f1, hf.f2, Or.inl ⟨hf.f3, hf.f4⟩⟩⟩",
+   "proof": "exact ⟨⟨hf.f5, Or.inr ⟨_, _, hf.f6, hf.f7, by decide⟩⟩, Or.inl ⟨hf.f1, hf.f2, Or.inl ⟨hf.f3, hf.f4⟩⟩⟩",
    "status": "proved",
-   "note": "A는 소외 1 지분, B는 소외 2 지분이다. ownerB는 후순위권 설정(2008. 3. 17.) 당시의 지위다. 공동저당의 성립이 다투어졌으므로 법원의 평가(\"공동저당의 관계가 성립\")가 아니라 같은 대출금의 담보로 두 지분에 설정했다는 사실을 옮겼다.",
+   "note": "A는 소외 1 지분, B는 소외 2 지분이다. ownerB는 후순위권 설정(2008. 3. 17.) 당시의 지위다. 공동저당의 성립이 다투어졌으므로 법원의 평가(\"공동저당의 관계가 성립\")가 아니라 같은 대출금의 담보로 두 지분에 설정했다는 사실을 옮겼다. 소외 2 지분이 2008. 10. 9. 제3자에게 양도된 것이 영향을 주는지는 여기서 다루지 않고 쟁점 2로 남는다(소유자의 지위를 후순위권 설정 당시로 보는 same_surety 법리에 기댄다).",
    "same_case_doctrine": [
     "release"
    ]

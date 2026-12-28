@@ -255,25 +255,21 @@
      "prop": "w.changeAgreed = some true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s35",
-     "quote": "당시 온렌딩시설자금 대출채무가 확정되었다고 볼 자료가 없다",
-     "prop": "w.changeBeforeFix = some true",
-     "note": "확정 전이라는 점은 다투어지지 않았고 법원이 확정 전 변경으로 다룸(s34)"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "scope_change"
    ],
-   "model": "changeAgreed := some true,\nchangeBeforeFix := some true",
-   "status": "proved",
-   "goal": "ScopeChanged w",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
+   "model": "changeAgreed := some true",
+   "status": "unproved",
    "same_case_doctrine": [
     "scope_change"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "변경계약이 피담보채권 확정 전에 있었다는 인정사실 구절이 없다. 판결문은 \"당시 온렌딩시설자금 대출채무가 확정되었다고 볼 자료가 없다\"(s35)고만 하므로 이를 확정 전 변경이라는 사실로 옮기면 구절보다 더 말하게 된다. 변경 합의(s12)만 옮기고, 확정 전이면 범위가 바뀐다는 조건부 명제만 증명했다.",
+   "partial": {
+    "goal": "w.changeBeforeFix = some true → ScopeChanged w",
+    "proof": "exact fun h => ⟨hf.f1, h⟩"
+   }
   },
   {
    "id": "2021다255648-2",

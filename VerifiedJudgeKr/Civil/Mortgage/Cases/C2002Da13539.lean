@@ -27,20 +27,20 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "2000. 12. 5. 위 명령이 제3채무자인 대한민국에 송달된 사실" -/
-  f1 : w.exercisedOn = some 20001205
+  /-- [s9] 원문: "2000. 12. 1.에야 비로소 물상대위에 기한 채권압류 및 전부명령을 받고" -/
+  f1 : w.orderedOn = some 20001201
   /-- [s9] 원문: "이 사건 배당요구의 종기 즉, 피고 부산광역시 해운대구가 위 수용보상금을 공탁하고 사유신고를 한 2000. 11. 30." -/
   f2 : w.demandDeadline = some 20001130
 
 theorem holding (w : World) (hf : Findings w) : SubrogationLost w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inl ⟨20001205, 20001130, hf.f1, hf.f2, by decide⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨20001201, 20001130, hf.f1, hf.f2, by decide⟩))))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    exercisedOn := some 20001205
+    orderedOn := some 20001201
     demandDeadline := some 20001130 }
 
 theorem consistent : Findings model := by

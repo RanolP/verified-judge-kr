@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.arisenAfter .reorganization = some true
 
 theorem holding (w : World) (hf : Findings w) : ExcludedByFixing w := by
-  exact ⟨.reorganization, Or.inr hf.f1, Or.inl hf.f2⟩
+  exact Or.inl ⟨.reorganization, Or.inr hf.f1, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms holding
 

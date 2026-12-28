@@ -678,5 +678,45 @@
   "old_expect": null,
   "old_facts": null,
   "old_note": "회사정리절차개시결정 이후 취득한 채권이 근저당권에 의하여 담보되어 배당받을 수 있는가"
+ },
+ {
+  "id": "2021다240851-1",
+  "case": "2021다240851",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "근저당권에 제360조 단서(지연배상 1년분)가 적용되는가"
+ },
+ {
+  "id": "2017다292756-1",
+  "case": "2017다292756",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 소유 부동산의 배당금과 임의환가 변제금만큼 물상보증인 소유 부동산의 최고액이 줄어드는가"
+ },
+ {
+  "id": "2017다292756-2",
+  "case": "2017다292756",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 소유 부동산의 담보를 잃게 한 공동근저당권자가 물상보증인 소유 부동산의 후순위자에게 우선할 수 있는가"
+ },
+ {
+  "id": "2008다4001-1",
+  "case": "2008다4001",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채권최고액을 넘는 채무에도 매각대금 잔여금을 충당하는가"
+ },
+ {
+  "id": "95다53812-1",
+  "case": "95다53812",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "확정 전 근저당의 채권 일부 대위변제로 근저당권이 이전되는가"
  }
 ]

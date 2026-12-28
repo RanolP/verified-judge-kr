@@ -22,28 +22,8 @@ namespace I1
 법원의 결론: 제364조의 제3취득자로서 소멸을 청구할 지위가 있다
 [s7] 원문: "재항고인은 그 소유권을 취득한 제3자로서 본건 저당권자에게 대하여 담보된 채권을 변제하고 저당권의 소멸을 청구할 수 있는 자라 할 것이며"
 
-이 판결이 스스로 세운 법리로 증명함: acquirer
+**미증명** (vocab_gap): 순환. 다툰 점은 압류 효력이 생긴 뒤에 소유권을 취득한 사람도 제364조의 제3취득자인가인데, 어휘에는 취득이 압류 뒤라는 사실을 담을 필드가 없고 party = acquirer가 곧 그 지위의 판단이라 전제로 받으면 순환이다. 채무를 인수하지 않았다는(debtAssumed) 인정사실 구절도 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "본건 부동산에 대한 소유권이전등기를 경유하여 그 소유권을 취득한 재항고인" -/
-  f1 : w.party = some .acquirer
-
-theorem holding (w : World) (hf : Findings w) : AcquirerStanding w := by
-  exact hf.f1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    party := some .acquirer }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

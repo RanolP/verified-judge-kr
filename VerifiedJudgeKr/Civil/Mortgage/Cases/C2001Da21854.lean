@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "자기의 책임분담액을 초과하여 소외 회사에 대위변제를 한 이상, 그 초과하는 금액의 한도에서 변제자대위에 의하여 역시 물상보증인인 피고 소유의 이 사건 부동산에 대한 소외 회사의 1순위 근저당권" -/
+  /-- [s11] 원문: "이 사건 부동산에 대한 소외 회사의 1순위 근저당권" -/
   f1 : w.jointLien = some true
   /-- [s11] 원문: "자기 소유인 ○○아파트가 먼저 경매됨으로써" -/
   f2 : w.dist = some .sequential
@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.ownerA = some .surety
   /-- [s11] 원문: "역시 물상보증인인 피고 소유의 이 사건 부동산" -/
   f4 : w.ownerB = some .surety
-  /-- [s11] 원문: "역시 물상보증인인 피고 소유의 이 사건 부동산" -/
+  /-- [s11] 원문: "소외인이 주채무자인 주식회사 록키기업의 물상보증인으로서 자기 소유인 ○○아파트가 먼저 경매됨으로써 자기의 책임분담액을 초과하여 소외 회사에 대위변제를 한 이상, 그 초과하는 금액의 한도에서 변제자대위에 의하여 역시 물상보증인인 피고 소유의 이 사건 부동산" -/
   f5 : w.sameSurety = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
@@ -43,8 +43,8 @@ structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "자기의 책임분담액을 초과하여 소외 회사에 대위변제를 한 이상" -/
   a1 : w.overShare
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ViaSurety w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, Or.inr ⟨hf.f4, hf.f5, ha.a1⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.noRecourse → ViaSurety w := by
+  exact fun hn => ⟨hf.f1, hf.f2, hf.f3, hn, Or.inr ⟨hf.f4, hf.f5, ha.a1⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -73,39 +73,26 @@ namespace I2
 법원의 결론: 근저당권의 소멸(말소)을 구할 수 없다
 [s11] 원문: "이 사건 부동산에 대한 1순위 근저당권설정등기의 말소등기는 아무런 권원 없이 경료된 것으로서 무효"
 
-**미증명** (rule_gap): 물상보증인이 변제자대위로 취득한 근저당권의 등기는 피담보채무가 소멸했어도 말소할 수 없고 말소되면 회복을 구할 수 있다는 법리가 규칙에 없다. 피담보채무 소멸도 "소멸하였다 하더라도"라는 가정으로만 적혀 있다.
+이 판결이 스스로 세운 법리로 증명함: subrogee_paid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "자기의 책임분담액을 초과하여 소외 회사에 대위변제를 한 이상, 그 초과하는 금액의 한도에서 변제자대위에 의하여 역시 물상보증인인 피고 소유의 이 사건 부동산에 대한 소외 회사의 1순위 근저당권" -/
-  f1 : w.jointLien = some true
-  /-- [s11] 원문: "자기 소유인 ○○아파트가 먼저 경매됨으로써" -/
-  f2 : w.dist = some .sequential
-  /-- [s11] 원문: "소외인이 주채무자인 주식회사 록키기업의 물상보증인으로서 자기 소유인 ○○아파트" -/
-  f3 : w.ownerA = some .surety
-  /-- [s11] 원문: "역시 물상보증인인 피고 소유의 이 사건 부동산" -/
-  f4 : w.ownerB = some .surety
-  /-- [s11] 원문: "역시 물상보증인인 피고 소유의 이 사건 부동산" -/
-  f5 : w.sameSurety = some false
+  /-- [s11] 원문: "자기 소유인 ○○아파트가 먼저 경매됨으로써 자기의 책임분담액을 초과하여 소외 회사에 대위변제를 한 이상" -/
+  f1 : w.paidBy = some .otherSurety
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "자기의 책임분담액을 초과하여 소외 회사에 대위변제를 한 이상" -/
-  a1 : w.overShare
+theorem holding (w : World) (hf : Findings w) : ¬ w.noRecourse → ¬ Discharged w := by
+  exact not_discharged_of_otherSurety hf.f1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    jointLien := some true
-    dist := some .sequential
-    ownerA := some .surety
-    ownerB := some .surety
-    sameSurety := some false
-    overShare := True }
+    paidBy := some .otherSurety }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

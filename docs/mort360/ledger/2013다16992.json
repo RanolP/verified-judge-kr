@@ -240,8 +240,8 @@
     },
     {
      "name": "f5",
-     "src": "s29",
-     "quote": "4,109,272,480원을 우선변제받았다",
+     "src": "s9",
+     "quote": "합계 4,109,272,480원을 받았다",
      "prop": "w.received = some 4109272480"
     }
    ],
@@ -252,7 +252,7 @@
    "model": "kind := some .keun,\njointLien := some true,\nreceipt := some .reorganizationPlan,\nmaxAmount := some 7150000000,\nreceived := some 4109272480",
    "status": "proved",
    "goal": "RemainingMax w 3040727520",
-   "proof": "refine ⟨⟨hf.f1, hf.f2, _, hf.f3, trivial⟩, _, _, hf.f4, hf.f5, by decide⟩",
+   "proof": "refine ⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, _, _, hf.f4, hf.f5, by decide⟩",
    "note": "7,150,000,000 − 4,109,272,480 = 3,040,727,520",
    "same_case_doctrine": [
     "max_deduct"

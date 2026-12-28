@@ -19,10 +19,10 @@ namespace I1
 /-!
 ## 쟁점 2021다255648-1 — 검증용(사후 검증)
 
-법원의 결론: 그 채권은 근저당권으로 담보된다
+법원의 결론: 그 채권은 (판결이 든 확정 시점을 기준으로) 근저당권으로 담보된다
 [s37] 원문: "이 사건 근저당권의 피담보채무는 온렌딩시설자금과 중소기업자금 대출채무라고 봄이 타당하다"
 
-이 판결이 스스로 세운 법리로 증명함: scope_change
+**미증명** (no_facts): 변경계약이 피담보채권 확정 전에 있었다는 인정사실 구절이 없다. 판결문은 "당시 온렌딩시설자금 대출채무가 확정되었다고 볼 자료가 없다"(s35)고만 하므로 이를 확정 전 변경이라는 사실로 옮기면 구절보다 더 말하게 된다. 변경 합의(s12)만 옮기고, 확정 전이면 범위가 바뀐다는 조건부 명제만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,24 +30,19 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2015. 11. 12. 이 사건 근저당권의 피담보채무 범위를 변경하기로 합의하는 근저당권설정 변경계약을 체결하였다" -/
   f1 : w.changeAgreed = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s35] 원문: "당시 온렌딩시설자금 대출채무가 확정되었다고 볼 자료가 없다" -/
-  a1 : w.changeBeforeFix = some true
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.changeBeforeFix = some true → ScopeChanged w := by
+  exact fun h => ⟨hf.f1, h⟩
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ScopeChanged w := by
-  exact ⟨hf.f1, ha.a1⟩
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    changeAgreed := some true,
-    changeBeforeFix := some true }
+    changeAgreed := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

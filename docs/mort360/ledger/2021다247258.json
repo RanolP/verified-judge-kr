@@ -303,12 +303,12 @@
    "court_conclusion": "priority_lost",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 채무를 대위변제한 제3취득자의 변제자대위가 후순위자의 대위 지위에 영향을 주지 않는 범위에서만 성립한다는 이유로 우선배당을 부정했다. 규칙에는 변제자대위를 하는 제3취득자와 후순위자의 순위를 정하는 법리가 없다. 제2부동산의 근저당권 포기·말소 사실로 PriorityLostByRelease를 증명할 수는 있으나, 그 법리는 변제 전 포기에 관한 것이고 여기서는 5억 5,000만 원을 대위변제한 날 말소되었으며 법원의 이유도 아니어서 쓰지 않았다.",
+   "unproved_reason": "법원은 채무를 대위변제한 제3취득자의 변제자대위가 후순위자의 대위 지위에 영향을 주지 않는 범위에서만 성립한다는 이유로 우선배당을 부정했다. 규칙에는 변제자대위를 하는 제3취득자와 후순위자의 순위를 정하는 법리가 없다. PriorityLostByRelease는 변제받기 전의 포기를 요구하는데, 제2부동산의 근저당권은 피고가 5억 5,000만 원을 대위변제한 날(2016. 3. 23.) 포기로 말소되어 그 요건의 사실이 없고 법원의 이유도 아니다.",
    "partial": {
     "goal": "SameSide w",
     "proof": "exact Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)"
    },
-   "note": "A는 제1부동산, B는 제2부동산이다. 후순위 전세권 설정(2013. 4. 23.) 당시 소유자는 모두 소외 1이고 채무자는 소외 2(s22)이므로 물상보증인이다.",
+   "note": "A는 제1부동산, B는 제2부동산이다. 후순위 전세권 설정(2013. 4. 23.) 당시 소유자는 모두 소외 1(s20)이고 근저당권의 채무자는 소외 2(s22 \"채무자 소외 2\")이므로 소외 1은 물상보증인이다.",
    "same_case_doctrine": [
     "same_surety"
    ]
@@ -371,18 +371,24 @@
      "src": "s36",
      "quote": "제2 부동산 1,150,000,000원",
      "prop": "w.netB = some 1150000000"
+    },
+    {
+     "name": "f9",
+     "src": "s23",
+     "quote": "제1 부동산’이라 한다)에 관하여 전세금 230,000,000원인 전세권",
+     "prop": "w.juniorClaim = some 230000000"
     }
    ],
    "assessments": [],
-   "model": "jointLien := some true\ndist := some .sequential\nownerA := some .surety\nownerB := some .surety\nsameSurety := some true\njointClaim := some 550000000\nnetA := some 485000000\nnetB := some 1150000000",
+   "model": "jointLien := some true\ndist := some .sequential\nownerA := some .surety\nownerB := some .surety\nsameSurety := some true\njointClaim := some 550000000\nnetA := some 485000000\nnetB := some 1150000000\njuniorClaim := some 230000000",
    "doctrines_used": [
     "same_surety"
    ],
    "court_conclusion": "subrogates",
-   "goal": "SubrogationLimit w 386850152",
-   "proof": "exact ⟨⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, _, _, _, hf.f6, hf.f7, hf.f8, by decide⟩",
+   "goal": "SubrogationAmount w 230000000",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, _, _, _, _, hf.f6, hf.f7, hf.f8, hf.f9, by decide⟩",
    "status": "proved",
-   "note": "A는 제1부동산, B는 제2부동산이다. 후순위 전세권 설정(2013. 4. 23.) 당시 소유자는 모두 소외 1이고 채무자는 소외 2(s22)이므로 물상보증인이다. 법원은 매각대금 4억 8,500만 원과 신고 거래가액 11억 5,000만 원을 각 부동산의 가액으로 써서 분담액을 계산했다. 한도 386,850,152원이 전세금 230,000,000원보다 많으므로 전액에 대위할 지위가 있다. 후순위자는 저당권자가 아니라 전세권자이고, 법원은 같은 법리를 적용했다(s17).",
+   "note": "A는 제1부동산, B는 제2부동산이다. 후순위 전세권 설정(2013. 4. 23.) 당시 소유자는 모두 소외 1(s20)이고 근저당권의 채무자는 소외 2(s22 \"채무자 소외 2\")이므로 소외 1은 물상보증인이다. 법원은 매각대금 4억 8,500만 원과 신고 거래가액 11억 5,000만 원을 각 부동산의 가액으로 써서 분담액을 계산했다. 제1부동산이 분담액 163,149,847원을 넘어 부담한 321,850,153원과 제2부동산의 분담액 386,850,152원이 모두 전세금 230,000,000원보다 많으므로 전세금 전액이 대위할 금액이다. 후순위자는 저당권자가 아니라 전세권자이고, 법원은 같은 법리를 적용했다(s17).",
    "same_case_doctrine": [
     "same_surety"
    ]
@@ -442,7 +448,7 @@
     "goal": "SameSide w",
     "proof": "exact Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)"
    },
-   "note": "A는 제1부동산, B는 제2부동산이다. 후순위 전세권 설정(2013. 4. 23.) 당시 소유자는 모두 소외 1이고 채무자는 소외 2(s22)이므로 물상보증인이다.",
+   "note": "A는 제1부동산, B는 제2부동산이다. 후순위 전세권 설정(2013. 4. 23.) 당시 소유자는 모두 소외 1(s20)이고 근저당권의 채무자는 소외 2(s22 \"채무자 소외 2\")이므로 소외 1은 물상보증인이다.",
    "same_case_doctrine": [
     "same_surety"
    ]

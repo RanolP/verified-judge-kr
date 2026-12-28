@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: pay_max
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "채권담보 극도액 금 390만원으로 하는 근저당권설정계약을 하고" -/
   f1 : w.kind = some .keun
@@ -41,9 +41,11 @@ structure Findings (w : World) : Prop where
   f6 : w.costs = some 65000
   /-- [s10] 원문: "합계금 3,965,000원을 변제공탁을 하였으며" -/
   f7 : w.paid = some (.amount 3965000)
+  /-- [s16] 원문: "제3취득자인 항고인이 변제공탁 하였다는 사실" -/
+  f8 : w.paidBy = some .claimant
 
 theorem holding (w : World) (hf : Findings w) : Discharged w := by
-  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), Or.inr ⟨.acquirer, hf.f5, trivial, ?_⟩⟩
+  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, .acquirer, hf.f5, trivial, ?_⟩⟩
   exact Or.inr ⟨3965000, 3900000, 65000, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩
 
 #assert_no_extra_axioms holding
@@ -57,10 +59,11 @@ def model : World :=
     commenced := some true
     party := some .acquirer
     costs := some 65000
-    paid := some (.amount 3965000) }
+    paid := some (.amount 3965000)
+    paidBy := some .claimant }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

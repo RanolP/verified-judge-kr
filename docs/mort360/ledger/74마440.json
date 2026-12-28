@@ -72,26 +72,14 @@
     "quote": "재항고인은 그 소유권을 취득한 제3자로서 본건 저당권자에게 대하여 담보된 채권을 변제하고 저당권의 소멸을 청구할 수 있는 자라 할 것이며"
    },
    "court_conclusion": "standing",
-   "goal": "AcquirerStanding w",
-   "status": "proved",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s7",
-     "quote": "본건 부동산에 대한 소유권이전등기를 경유하여 그 소유권을 취득한 재항고인",
-     "prop": "w.party = some .acquirer",
-     "note": "소유권 취득이 압류 뒤라는 사정(s6)은 규칙이 지위를 막는 사유로 보지 않는다"
-    }
-   ],
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환. 다툰 점은 압류 효력이 생긴 뒤에 소유권을 취득한 사람도 제364조의 제3취득자인가인데, 어휘에는 취득이 압류 뒤라는 사실을 담을 필드가 없고 party = acquirer가 곧 그 지위의 판단이라 전제로 받으면 순환이다. 채무를 인수하지 않았다는(debtAssumed) 인정사실 구절도 없다.",
+   "findings": [],
    "assessments": [],
-   "proof": "exact hf.f1",
-   "model": "party := some .acquirer",
-   "doctrines_used": [
-    "acquirer"
-   ],
-   "same_case_doctrine": [
-    "acquirer"
-   ]
+   "model": "",
+   "doctrines_used": [],
+   "same_case_doctrine": []
   }
  ]
 }

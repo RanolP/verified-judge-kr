@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.principalOn = some 19840609
 
 theorem holding (w : World) (hf : Findings w) : ExcludedByFixing w := by
-  exact ⟨.ownAuction, ⟨Or.inl ⟨_, hf.f1⟩, hf.f2⟩, Or.inr ⟨_, _, hf.f1, hf.f3, by decide⟩⟩
+  exact Or.inl ⟨.ownAuction, ⟨Or.inl ⟨_, hf.f1⟩, hf.f2⟩, Or.inr ⟨_, _, hf.f1, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 

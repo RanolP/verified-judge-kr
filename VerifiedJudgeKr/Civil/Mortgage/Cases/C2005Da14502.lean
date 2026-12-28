@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f5 : w.received = some 360000000
 
 theorem holding (w : World) (hf : Findings w) : RemainingMax w 0 := by
-  refine ⟨⟨hf.f1, hf.f2, _, hf.f3, trivial⟩, _, _, hf.f4, hf.f5, by decide⟩
+  refine ⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, _, _, hf.f4, hf.f5, by decide⟩
 
 #assert_no_extra_axioms holding
 

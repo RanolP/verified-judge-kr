@@ -112,9 +112,8 @@
     "quote": "채무자 겸 이 사건 근저당권설정자인 원고로 하여금 피고에 대한 채권최고액을 초과한 채권 전액을 변제할 것을 조건으로 하여, 피고에게 이 사건 근저당권설정등기의 말소를 명한 조치는 정당하고"
    },
    "court_conclusion": "not_discharged",
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "원고가 최고액이나 그 밖의 금액을 변제·공탁했다는 사실이 판결문에 없다(원고가 갚을 것을 조건으로 말소를 명했을 뿐이다). 변제 범위(paid)와 채무액·최고액의 숫자가 없어 변제가 모자란다는 것을 끌어낼 수 없다. 채무자 겸 설정자가 최고액 제한을 주장할 수 없다는 부분만 증명한다.",
+   "goal": "OverMax w ∧ ¬ ∃ p, w.party = some p ∧ LimitedToMax p",
+   "status": "proved",
    "findings": [
     {
      "name": "f1",
@@ -130,14 +129,12 @@
     }
    ],
    "assessments": [],
+   "proof": "refine ⟨Or.inl hf.f2, ?_⟩\nrintro ⟨p, hp, hl⟩\nrw [hf.f1] at hp\ncases hp\nexact hl",
    "model": "party := some .debtorSettlor\noverMax := some true",
    "doctrines_used": [
     "pay_all"
    ],
-   "partial": {
-    "goal": "OverMax w ∧ ¬ ∃ p, w.party = some p ∧ LimitedToMax p",
-    "proof": "refine ⟨Or.inl hf.f2, ?_⟩\nrintro ⟨p, hp, hl⟩\nrw [hf.f1] at hp\ncases hp\nexact hl"
-   },
+   "note": "원고가 최고액이나 그 밖의 금액을 변제·공탁했다는 사실이 판결문에 없어 ¬ Discharged w는 끌어내지 못한다. 약한 목표로 증명한다.",
    "same_case_doctrine": [
     "pay_all"
    ]

@@ -248,7 +248,7 @@
    "model": "jointLien := some true,\ndist := some .sequential,\nownerA := some .surety,\nownerB := some .surety,\nsameSurety := some true,\nsubrogationNoted := some false,\nerasedOn := some 20080829,\nthirdAcquiredOn := some 20120224",
    "status": "proved",
    "goal": "SubrogationCutOff w",
-   "proof": "obtain ⟨e, he, hlt⟩ := hf.f7\nexact ⟨⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, hf.f6, e, 20120224, he, hf.f8, hlt⟩",
+   "proof": "obtain ⟨e, he, hlt⟩ := hf.f7\nexact ⟨Or.inl ⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, hf.f6, e, 20120224, he, hf.f8, hlt⟩",
    "note": "①과 ③만 A·B로 옮겼다. 채무자 소유 ②부동산도 공동저당물이고 ①과 함께 먼저 경매되었으나 World는 목적물을 둘만 담는다.",
    "same_case_doctrine": [
     "cut_off"

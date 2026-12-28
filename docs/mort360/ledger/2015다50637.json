@@ -184,7 +184,7 @@
     {
      "name": "f3",
      "src": "s12",
-     "quote": "이 사건 근저당권에 기하여 소외 1에 대한 2005. 12. 23.자 대출원리금 합계 367,501,969원을 전액 우선배당받았다",
+     "quote": "경매절차(이하 ‘이 사건 경매절차’라 한다)에서, 북삼농협은 2007. 3. 26. 이 사건 근저당권에 기하여 소외 1에 대한 2005. 12. 23.자 대출원리금 합계 367,501,969원을 전액 우선배당받았다",
      "prop": "w.receipt = some .auctionDividend"
     },
     {
@@ -207,7 +207,7 @@
    "model": "kind := some .keun,\njointLien := some true,\nreceipt := some .auctionDividend,\nmaxAmount := some 490000000,\nreceived := some 367501969",
    "status": "proved",
    "goal": "RemainingMax w 122498031",
-   "proof": "refine ⟨⟨hf.f1, hf.f2, _, hf.f3, trivial⟩, _, _, hf.f4, hf.f5, by decide⟩",
+   "proof": "refine ⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, _, _, hf.f4, hf.f5, by decide⟩",
    "note": "490,000,000 − 367,501,969 = 122,498,031",
    "same_case_doctrine": [
     "max_deduct"
