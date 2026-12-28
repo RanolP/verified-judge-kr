@@ -357,7 +357,7 @@
    "doctrines_used": [
     "mortgage"
    ],
-   "note": "판단 대상: 이득액이 채권최고액 52억 원인지 부동산 시가인지(s48). 결론 액수를 적지 않고 시가·순위·채권최고액을 적어 규칙이 계산하게 했다. 선순위 부담 0은 \"제1순위\"에서 옮겼다. 날짜의 \"같은 달\"은 같은 문장의 1995. 4.이다. 제1심이라 원심 선고일이 없다. 판시 제3의 사기는 형법만 적용되어 쟁점으로 두지 않았다.",
+   "note": "판단 대상: 이득액이 채권최고액 52억 원인지 부동산 시가인지(s48). 결론 액수를 적지 않고 시가·순위·채권최고액을 적어 규칙이 계산하게 했다. 선순위 부담 0은 \"제1순위\"에서 옮겼다. 날짜의 \"같은 달\"은 같은 문장의 1995. 4.이다. 제1심이라 원심 선고일이 없다. 판시 제3의 사기는 형법만 적용되어 쟁점으로 두지 않았다. 전체 설정은 \"받고도\" 구절(f4)이 말한다. s39의 \"개정되기 전의 것\"은 구 형법에 관한 표기다.",
    "model": "law := .property\nbase := some .fraud\nacts := [⟨.mortgage 2220000000 0 5200000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedOn := some 19950411\nlowerOn := none\ncitedOldBefore := none\nvictimsDiffer := some false\nbaseCrime := True",
    "status": "proved",
    "goal": "Aggravated w 2",

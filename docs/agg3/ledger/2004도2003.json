@@ -319,8 +319,8 @@
    "old_note": null,
    "court_conclusion": "aggravated",
    "conclusion": {
-    "src": "s24",
-    "quote": "유죄로 처단한 제1심판결을 유지하였는바, 기록에 비추어 살펴보면, 원심의 인정과 판단은 정당하고"
+    "src": "s23",
+    "quote": "특정범죄가중처벌등에관한법률 제2조 제1항 제1호"
    },
    "findings": [
     {
@@ -383,7 +383,7 @@
    "doctrines_used": [],
    "status": "proved",
    "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], fun _ _ _ => Or.inr (Or.inr (Or.inl ⟨20020701, hf.f6, by decide⟩)), 50000000, ⟨1, 50000000, 2, 10⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by rw [hf.f1]; intro h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\n  exact ⟨by decide, by decide, by decide⟩",
-   "note": "다툰 점: 주로 3,000만 원만 받았다고 신고한 것이 제1호 위반죄의 자수인지이고, 그 밖에 법률적용과 뇌물죄 법리를 다퉜다. 5,000만 원을 받은 사실은 원심이 인정했고 피고인도 원심 변론종결 기일에 시인했으며(s42) 이 법원이 '원심의 인정과 판단은 정당'하다고 했다. s10-s22는 공소사실 꼴로 적힌 원심의 유죄 인정이다. baseCrime은 자수·호와 별도로 유죄를 확정한 s24에서 받았다. 정확한 날은 없고 '2002. 7. 중순경'뿐이어서 그달 1일을 하한으로 적었다.",
+   "note": "다툰 점: 주로 3,000만 원만 받았다고 신고한 것이 제1호 위반죄의 자수인지이고, 그 밖에 법률적용과 뇌물죄 법리를 다퉜다. 5,000만 원을 받은 사실은 원심이 인정했고 피고인도 원심 변론종결 기일에 시인했으며(s42) 이 법원이 '원심의 인정과 판단은 정당'하다고 했다. s10-s22는 공소사실 꼴로 적힌 원심의 유죄 인정이다. baseCrime은 자수·호와 별도로 유죄를 확정한 s24에서 받았다. 정확한 날은 없고 '2002. 7. 중순경'뿐이어서 그달 1일을 하한으로 적었다. 자수의 성립이 제1호와 제2호의 차이에 걸려 있고 법률적용도 다퉈, 본죄의 성립만 다툰 판결은 아니다.",
    "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 50000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedNotBefore := some 20020701\nlowerOn := some 20040323\nbaseCrime := True",
    "same_case_doctrine": []
   }

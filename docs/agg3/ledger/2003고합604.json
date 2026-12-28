@@ -664,23 +664,16 @@
      "prop": "w.citedOldBefore = none"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s84",
-     "quote": "기망행위에 의하여 대출 등이 이루어진 이상 그로써 사기죄는 성립하는 것이고",
-     "prop": "w.baseCrime"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "이 피해자에게서 대출받은 횟수와 날짜가 별지 1에만 있어, 하나의 죄인지와 마지막 행위일을 정할 수 없다. 1996. 3. 18.경은 두 은행 대출을 통틀어 적은 끝 날이다. 여러 대출을 하나로 묶을 단일한 범의를 말한 구절도 없다.",
-   "note": "피고인 A, C, D 공통. 다툰 점: 회계분식을 지시·공모했는지, 분식과 대출·보증 사이의 인과관계, 담보를 제공했으니 편취가 아닌지. 액수와 호는 다투지 않았고 사기죄의 유죄는 s80-s84, s110에서 따로 판단했다. 서울은행 신용대출. 부분 증명은 합계액이 제1호의 액수라는 데까지다.",
-   "model": "base := some .fraud\nacts := [⟨.cash 21696000000, .self, none, none, none⟩]\nexhaustive := true\nvictimsDiffer := some false\nbaseCrime := True",
+   "note": "피고인 A, C, D 공통. 다툰 점: 회계분식을 지시·공모했는지, 분식과 대출·보증 사이의 인과관계, 담보를 제공했으니 편취가 아닌지. 액수와 호는 다투지 않았고 사기죄의 유죄는 s80-s84, s110에서 따로 판단했다. 서울은행 신용대출. 부분 증명은 합계액이 제1호의 액수라는 데까지다. 본죄의 성립만 다퉜으므로 유죄 판단(s84)은 전제로 받지 않았다.",
+   "model": "base := some .fraud\nacts := [⟨.cash 21696000000, .self, none, none, none⟩]\nexhaustive := true\nvictimsDiffer := some false",
    "partial": {
-    "goal": "w.baseCrime ∧ Covered w ∧ (lightest w.law 19950413 19950413 (sumActs w.acts)).map (·.num) = some 1",
-    "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], ?_⟩\nrw [hf.f1, hf.f3]\ndecide"
+    "goal": "(lightest w.law 19950413 19950413 (sumActs w.acts)).map (·.num) = some 1",
+    "proof": "rw [hf.f1, hf.f3]\ndecide"
    },
    "same_case_doctrine": []
   },
@@ -736,23 +729,16 @@
      "prop": "w.citedOldBefore = none"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s84",
-     "quote": "기망행위에 의하여 대출 등이 이루어진 이상 그로써 사기죄는 성립하는 것이고",
-     "prop": "w.baseCrime"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "이 피해자에게서 대출받은 횟수와 날짜가 별지 1에만 있어, 하나의 죄인지와 마지막 행위일을 정할 수 없다. 1996. 3. 18.경은 두 은행 대출을 통틀어 적은 끝 날이다. ",
-   "note": "피고인 A, C, D 공통. 다툰 점: 회계분식을 지시·공모했는지, 분식과 대출·보증 사이의 인과관계, 담보를 제공했으니 편취가 아닌지. 액수와 호는 다투지 않았고 사기죄의 유죄는 s80-s84, s110에서 따로 판단했다. 대동은행 신용대출. 액수가 제1호의 하한과 같다.",
-   "model": "base := some .fraud\nacts := [⟨.cash 5000000000, .self, none, none, none⟩]\nexhaustive := true\nvictimsDiffer := some false\nbaseCrime := True",
+   "note": "피고인 A, C, D 공통. 다툰 점: 회계분식을 지시·공모했는지, 분식과 대출·보증 사이의 인과관계, 담보를 제공했으니 편취가 아닌지. 액수와 호는 다투지 않았고 사기죄의 유죄는 s80-s84, s110에서 따로 판단했다. 대동은행 신용대출. 액수가 제1호의 하한과 같다. 본죄의 성립만 다퉜으므로 유죄 판단(s84)은 전제로 받지 않았다.",
+   "model": "base := some .fraud\nacts := [⟨.cash 5000000000, .self, none, none, none⟩]\nexhaustive := true\nvictimsDiffer := some false",
    "partial": {
-    "goal": "w.baseCrime ∧ Covered w ∧ (lightest w.law 19950413 19950413 (sumActs w.acts)).map (·.num) = some 1",
-    "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], ?_⟩\nrw [hf.f1, hf.f3]\ndecide"
+    "goal": "(lightest w.law 19950413 19950413 (sumActs w.acts)).map (·.num) = some 1",
+    "proof": "rw [hf.f1, hf.f3]\ndecide"
    },
    "same_case_doctrine": []
   },
@@ -820,23 +806,20 @@
      "prop": "w.citedOldBefore = none"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s84",
-     "quote": "기망행위에 의하여 대출 등이 이루어진 이상 그로써 사기죄는 성립하는 것이고",
-     "prop": "w.baseCrime"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "guarantee"
    ],
-   "status": "proved",
+   "status": "unproved",
    "note": "피고인 A, C, D 공통. 다툰 점: 회계분식을 지시·공모했는지, 분식과 대출·보증 사이의 인과관계, 담보를 제공했으니 편취가 아닌지. 액수와 호는 다투지 않았고 사기죄의 유죄는 s80-s84, s110에서 따로 판단했다. 대한보증보험의 회사채 지급보증. 이득액은 회사채 액면 40억 원이 아니라 보증채무액 55억 6,000만 원이다.",
-   "model": "base := some .fraud\nacts := [⟨.guarantee 5560000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nvictimsDiffer := some false\nendedOn := some 19950805\nbaseCrime := True",
-   "goal": "Aggravated w 1",
-   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 5560000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f7, hf.f8, hf.f9]\n  decide",
-   "same_case_doctrine": []
+   "model": "base := some .fraud\nacts := [⟨.guarantee 5560000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nvictimsDiffer := some false\nendedOn := some 19950805",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 다툰 점이 본죄의 성립(분식 지시·공모, 인과관계, 편취의 범의)뿐이고 액수와 호는 다투지 않았다. 유죄 판단(s84)은 그 다툼에 대한 답이라 전제로 받지 않았다. 액수가 제1호에 든다는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "Meets w 1",
+    "proof": "refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 5560000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f7, hf.f8, hf.f9]\n  decide"
+   }
   },
   {
    "id": "2003고합604-4",
@@ -902,21 +885,18 @@
      "prop": "w.citedOldBefore = none"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s84",
-     "quote": "기망행위에 의하여 대출 등이 이루어진 이상 그로써 사기죄는 성립하는 것이고",
-     "prop": "w.baseCrime"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
+   "status": "unproved",
    "note": "피고인 A, C, D 공통. 다툰 점: 회계분식을 지시·공모했는지, 분식과 대출·보증 사이의 인과관계, 담보를 제공했으니 편취가 아닌지. 액수와 호는 다투지 않았고 사기죄의 유죄는 s80-s84, s110에서 따로 판단했다. 한국생명보험의 사모회사채 인수대금.",
-   "model": "base := some .fraud\nacts := [⟨.cash 6000000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nvictimsDiffer := some false\nendedOn := some 19951222\nbaseCrime := True",
-   "goal": "Aggravated w 1",
-   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 6000000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f7, hf.f8, hf.f9]\n  decide",
-   "same_case_doctrine": []
+   "model": "base := some .fraud\nacts := [⟨.cash 6000000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nvictimsDiffer := some false\nendedOn := some 19951222",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 다툰 점이 본죄의 성립(분식 지시·공모, 인과관계, 편취의 범의)뿐이고 액수와 호는 다투지 않았다. 유죄 판단(s84)은 그 다툼에 대한 답이라 전제로 받지 않았다. 액수가 제1호에 든다는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "Meets w 1",
+    "proof": "refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 6000000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f7, hf.f8, hf.f9]\n  decide"
+   }
   },
   {
    "id": "2003고합604-5",
@@ -982,25 +962,18 @@
      "prop": "w.citedOldBefore = none"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s90",
-     "quote": "이 사건 계열사 자금지원 행위는 법률상 당연히 배임죄를 구성한다",
-     "prop": "w.baseCrime"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "loan_full"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "\"포괄하여\"라는 결론만 있고 범의의 단일성·방법의 동일성을 말한 구절이 없다. 또 마지막 행위가 \"1996. 8. 일자불상경\"이고 제1심이라 원심 선고일이 없는데, 규칙은 끝난 날의 하한만 알고 lowerOn이 비면 시행본을 정하지 않는다.",
-   "note": "피고인 A, C, D 공통. 다툰 점: 계열사 지원이 임무위배인지, 배임의 고의. 배임죄의 성립은 s89-s90, s115에서 따로 판단했다. 계열사별 대여금의 합은 104,314,825,105원으로 판결문의 합계와 같다.",
-   "model": "base := some .breach\nacts := [⟨.cash 31078685407, .self, none, none, none⟩, ⟨.cash 10007522400, .self, none, none, none⟩, ⟨.cash 16124455110, .self, none, none, none⟩, ⟨.cash 31704162188, .self, none, none, none⟩, ⟨.cash 15400000000, .self, none, none, none⟩]\nexhaustive := true\nvictimsDiffer := some false\nstartedOn := some 19950831\nendedNotBefore := some 19960801\nbaseCrime := True",
+   "note": "피고인 A, C, D 공통. 다툰 점: 계열사 지원이 임무위배인지, 배임의 고의. 배임죄의 성립은 s89-s90, s115에서 따로 판단했다. 계열사별 대여금의 합은 104,314,825,105원으로 판결문의 합계와 같다. 본죄의 성립만 다퉜으므로 유죄 판단(s90)은 전제로 받지 않았다.",
+   "model": "base := some .breach\nacts := [⟨.cash 31078685407, .self, none, none, none⟩, ⟨.cash 10007522400, .self, none, none, none⟩, ⟨.cash 16124455110, .self, none, none, none⟩, ⟨.cash 31704162188, .self, none, none, none⟩, ⟨.cash 15400000000, .self, none, none, none⟩]\nexhaustive := true\nvictimsDiffer := some false\nstartedOn := some 19950831\nendedNotBefore := some 19960801",
    "partial": {
-    "goal": "w.baseCrime ∧ Covered w ∧ (OneCrime w → AmountIs w 104314825105) ∧ (lightest w.law 19950831 19950831 104314825105).map (·.num) = some 1",
-    "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], ?_, by rw [hf.f1]; decide⟩\nintro h\nrefine ⟨hf.f4, ?_⟩\nsimp only [hf.f1]\nexact ⟨h, Or.inr (Or.inr ⟨19950831, Or.inl hf.f6, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩"
+    "goal": "(OneCrime w → AmountIs w 104314825105) ∧ (lightest w.law 19950831 19950831 104314825105).map (·.num) = some 1",
+    "proof": "refine ⟨?_, by rw [hf.f1]; decide⟩\nintro h\nrefine ⟨hf.f4, ?_⟩\nsimp only [hf.f1]\nexact ⟨h, Or.inr (Or.inr ⟨19950831, Or.inl hf.f6, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩"
    },
    "same_case_doctrine": []
   },

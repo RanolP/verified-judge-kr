@@ -637,14 +637,14 @@
     },
     {
      "name": "a2",
-     "src": "s59",
-     "quote": "업무상횡령의 점, 포괄하여",
+     "src": "s12",
+     "quote": "위 정산금을 개인적인 용도로 사용하기로 마음먹고",
      "prop": "w.singleIntent"
     },
     {
      "name": "a3",
-     "src": "s59",
-     "quote": "업무상횡령의 점, 포괄하여",
+     "src": "s12",
+     "quote": "마음대로 개인적인 용도에 사용하여",
      "prop": "w.sameMethod"
     }
    ],

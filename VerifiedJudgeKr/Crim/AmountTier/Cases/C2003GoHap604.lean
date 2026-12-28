@@ -42,14 +42,8 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.citedOldBefore = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s84] 원문: "기망행위에 의하여 대출 등이 이루어진 이상 그로써 사기죄는 성립하는 것이고" -/
-  a1 : w.baseCrime
-
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.baseCrime ∧ Covered w ∧ (lightest w.law 19950413 19950413 (sumActs w.acts)).map (·.num) = some 1 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], ?_⟩
+theorem partial_holding (w : World) (hf : Findings w) : (lightest w.law 19950413 19950413 (sumActs w.acts)).map (·.num) = some 1 := by
   rw [hf.f1, hf.f3]
   decide
 
@@ -61,11 +55,10 @@ def model : World :=
     base := some .fraud
     acts := [⟨.cash 21696000000, .self, none, none, none⟩]
     exhaustive := true
-    victimsDiffer := some false
-    baseCrime := True }
+    victimsDiffer := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -99,14 +92,8 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.citedOldBefore = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s84] 원문: "기망행위에 의하여 대출 등이 이루어진 이상 그로써 사기죄는 성립하는 것이고" -/
-  a1 : w.baseCrime
-
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.baseCrime ∧ Covered w ∧ (lightest w.law 19950413 19950413 (sumActs w.acts)).map (·.num) = some 1 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], ?_⟩
+theorem partial_holding (w : World) (hf : Findings w) : (lightest w.law 19950413 19950413 (sumActs w.acts)).map (·.num) = some 1 := by
   rw [hf.f1, hf.f3]
   decide
 
@@ -118,11 +105,10 @@ def model : World :=
     base := some .fraud
     acts := [⟨.cash 5000000000, .self, none, none, none⟩]
     exhaustive := true
-    victimsDiffer := some false
-    baseCrime := True }
+    victimsDiffer := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -135,6 +121,8 @@ namespace I3
 
 법원의 결론: 가중처벌 조항에 해당한다
 [s62] 원문: "각 특정경제범죄가중처벌등에관한법률 제3조 제1항 제1호, 형법 제347조 제1항"
+
+**미증명** (no_facts): 순환: 다툰 점이 본죄의 성립(분식 지시·공모, 인과관계, 편취의 범의)뿐이고 액수와 호는 다투지 않았다. 유죄 판단(s84)은 그 다툼에 대한 답이라 전제로 받지 않았다. 액수가 제1호에 든다는 것만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -158,19 +146,15 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f9 : w.citedOldBefore = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s84] 원문: "기망행위에 의하여 대출 등이 이루어진 이상 그로써 사기죄는 성립하는 것이고" -/
-  a1 : w.baseCrime
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 5560000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Meets w 1 := by
+  refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 5560000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
     exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩
   · simp only [Applies, hf.f1, hf.f7, hf.f8, hf.f9]
     decide
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -180,11 +164,10 @@ def model : World :=
     exhaustive := true
     multi := some false
     victimsDiffer := some false
-    endedOn := some 19950805
-    baseCrime := True }
+    endedOn := some 19950805 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -197,6 +180,8 @@ namespace I4
 
 법원의 결론: 가중처벌 조항에 해당한다
 [s62] 원문: "각 특정경제범죄가중처벌등에관한법률 제3조 제1항 제1호, 형법 제347조 제1항"
+
+**미증명** (no_facts): 순환: 다툰 점이 본죄의 성립(분식 지시·공모, 인과관계, 편취의 범의)뿐이고 액수와 호는 다투지 않았다. 유죄 판단(s84)은 그 다툼에 대한 답이라 전제로 받지 않았다. 액수가 제1호에 든다는 것만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -220,19 +205,15 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f9 : w.citedOldBefore = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s84] 원문: "기망행위에 의하여 대출 등이 이루어진 이상 그로써 사기죄는 성립하는 것이고" -/
-  a1 : w.baseCrime
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 6000000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Meets w 1 := by
+  refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 6000000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
     exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f6] at h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f3, sumActs, Gain.value]⟩
   · simp only [Applies, hf.f1, hf.f7, hf.f8, hf.f9]
     decide
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -242,11 +223,10 @@ def model : World :=
     exhaustive := true
     multi := some false
     victimsDiffer := some false
-    endedOn := some 19951222
-    baseCrime := True }
+    endedOn := some 19951222 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -284,14 +264,9 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f9 : w.citedOldBefore = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s90] 원문: "이 사건 계열사 자금지원 행위는 법률상 당연히 배임죄를 구성한다" -/
-  a1 : w.baseCrime
-
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.baseCrime ∧ Covered w ∧ (OneCrime w → AmountIs w 104314825105) ∧ (lightest w.law 19950831 19950831 104314825105).map (·.num) = some 1 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], ?_, by rw [hf.f1]; decide⟩
+theorem partial_holding (w : World) (hf : Findings w) : (OneCrime w → AmountIs w 104314825105) ∧ (lightest w.law 19950831 19950831 104314825105).map (·.num) = some 1 := by
+  refine ⟨?_, by rw [hf.f1]; decide⟩
   intro h
   refine ⟨hf.f4, ?_⟩
   simp only [hf.f1]
@@ -307,11 +282,10 @@ def model : World :=
     exhaustive := true
     victimsDiffer := some false
     startedOn := some 19950831
-    endedNotBefore := some 19960801
-    baseCrime := True }
+    endedNotBefore := some 19960801 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

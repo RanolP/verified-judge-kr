@@ -52,9 +52,9 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "이를 횡령하였다" -/
   a1 : w.baseCrime
-  /-- [s59] 원문: "업무상횡령의 점, 포괄하여" -/
+  /-- [s12] 원문: "위 정산금을 개인적인 용도로 사용하기로 마음먹고" -/
   a2 : w.singleIntent
-  /-- [s59] 원문: "업무상횡령의 점, 포괄하여" -/
+  /-- [s12] 원문: "마음대로 개인적인 용도에 사용하여" -/
   a3 : w.sameMethod
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 2 := by

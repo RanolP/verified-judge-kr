@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s50] 원문: "형법 제347조 제1항, 제30조(계약금 등 10,650,000,000원 편취" -/
   f2 : w.base = some .fraud
   /-- [s25] 원문: "원심 판시의 합계 금 106억 5천만원이 지급되었고" -/
-  f3 : w.acts = [⟨.cash 10650000000, .self, none, none, none⟩]
+  f3 : ∃ t r, w.acts = [⟨.cash 10650000000, t, none, r, none⟩]
   /-- [s25] 원문: "원심 판시의 합계 금 106억 5천만원이 지급되었고" -/
   f4 : w.exhaustive = true
   /-- [s25] 원문: "원심 판시의 계약이 체결되고 그 약정에 따라" -/
@@ -48,10 +48,11 @@ structure Assessments (w : World) : Prop where
   a1 : w.baseCrime
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
+  obtain ⟨t, r, h3⟩ := hf.f3
   refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 10650000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
     exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f8] at h; cases h⟩, Or.inr (Or.inl hf.f5),
-      by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩
+      by simp [countedActs, hf.f1, h3, sumActs, Gain.value] <;> decide⟩
   · simp only [Applies, hf.f1, hf.f6, hf.f7]
     exact ⟨by decide, by decide⟩
 
@@ -71,7 +72,7 @@ def model : World :=
     baseCrime := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  exact ⟨⟨rfl, rfl, ⟨_, _, rfl⟩, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

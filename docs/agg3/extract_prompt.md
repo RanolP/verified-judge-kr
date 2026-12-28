@@ -30,7 +30,7 @@
 
 - `endedOn`은 마지막 행위일, `startedOn`은 첫 행위일이다. 구절이 월까지만 말하면 정확한 날을 지어내지 않고 `endedNotBefore`에 그 달 1일을 적는다. `endedNotBefore := some d`는 "마지막 행위가 d 이후"라는 뜻이다.
 - `lowerOn`은 【원심판결】 줄의 원심 선고일이다. 그 줄은 `lower`로 분류하고 출처로 쓴다. 제1심 판결이라 원심이 없으면 `none`이다.
-- `citedOldBefore`는 참조조문(m…)이나 본문이 "구 …법(YYYY. M. D. 법률 제N호로 개정되기 전의 것)"이라고 적었을 때 그 **개정법의 시행일이 아니라 적힌 날짜**를 적는다. 그 날짜가 기준액이 바뀐 시행본(1980. 12. 18., 1990. 12. 31., 2006. 3. 30. 시행 = 2005. 12. 29. 공포)의 공포일이면 그 직전 시행본이 나오는지 확인한다.
+- `citedOldBefore`는 참조조문(m…)이나 본문이 "구 …법(YYYY. M. D. 법률 제N호로 개정되기 전의 것)"이라고 적었을 때 그 **개정법의 시행일**을 적는다. 판결문은 공포일을 적으므로 `index.tsv`에서 시행일을 찾는다(2005. 12. 29. 공포 제7767호는 2006. 3. 30. 시행).
 - 선고일·사건번호로 행위일을 짐작하지 않는다. 날짜가 하나도 없으면 미증명 `no_facts`다.
 
 - 날짜 칸이 비었다는 사실(`w.endedOn = none`, `w.endedNotBefore = none`, `w.lowerOn = none`, `w.citedOldBefore = none`)은 판결문 전체에 그 표기가 정말 없을 때 `"src": "whole"`(quote 없음)로 적을 수 있다. `Applies`가 앞 칸이 비었음을 요구하는 갈래에서 쓴다.
@@ -45,7 +45,11 @@
 
 ## 증명의 모양
 
-끝까지 통과한 예: `docs/agg3/ledger/91도1911.json`(공범 합산, `citedOldBefore` 갈래). `endedOn`·`lowerOn`을 아는 경우 마지막 전술은
-`simp only [Applies, hf.f1, …]; exact ⟨by decide, by decide⟩`다. `Excluded w`는
-`refine ⟨by simp [DomesticOk, hf.f1], Or.inl ⟨액수, ⟨hf.f4, ?_⟩, ?_⟩⟩`로 시작한다. 조세는 `AmountIs`가
-`⟨연도, hf.fy, by simp [hf.f3, yearSum, TaxPeriod.due, Gain.value, Date.year]⟩` 꼴이다(막히면 `by rw [hf.f3]; decide`).
+통과한 예: `docs/agg3/ledger/2004고합490.json`(적극), `2005고합694.json`(소극, `AllUnder`), `2000도4880.json`(조세 연간 합산).
+규칙을 고칠 때마다 증명의 꼴이 바뀌었으므로 가장 가까운 대장을 보고 쓴다.
+
+- 하나의 죄(`OneCrime`)에는 재산범죄면 피해자가 하나라는 구절(`victimsDiffer = some false`), 뇌물이면 공여자가 하나라는 구절
+  (`giversDiffer = some false`)이 필요하다. 구절이 없으면 증명을 내린다.
+- 조세는 피고인이 납세의무자이거나 행위자라는 구절(`outsider = some false`)이 필요하다.
+- 1990. 12. 31. 전 뇌물은 공여자가 외국인이 아니라는 구절이 필요하다.
+- 내용 없는 부분 증명(`Covered w`, `baseCrime ∧ Covered w`)은 두지 않는다.

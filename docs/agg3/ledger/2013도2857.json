@@ -246,16 +246,10 @@
      "quote": "형법 제355조 제1항을 적용하여 특경가법 위반(횡령)의 죄책을 인정하였고, 원심도 제1심의 위와 같은 판단을 유지하였다"
     },
     {
-     "name": "f3",
-     "src": "s12",
-     "prop": "∃ s, 0 ≤ s ∧ s ≤ 266000000 ∧ w.acts = [⟨.pledge s, .self, none, none, none⟩]",
-     "quote": "임의로 위 각 부동산에 관하여 각 채권최고액 266,000,000원, 근저당권자 와부농업협동조합으로 하는 근저당권설정등기를 각 마쳤는데"
-    },
-    {
      "name": "f4",
-     "src": "s22",
+     "src": "s12",
      "prop": "w.exhaustive = true",
-     "quote": "위 각 부동산을 담보로 제공한 피담보채무액 내지 그 채권최고액"
+     "quote": "위 각 부동산에 관하여 각 채권최고액 266,000,000원, 근저당권자 와부농업협동조합으로 하는 근저당권설정등기를 각 마쳤는데"
     },
     {
      "name": "f5",
@@ -273,15 +267,19 @@
    "doctrines_used": [
     "pledge"
    ],
-   "goal": "Excluded w",
-   "status": "proved",
-   "proof": "obtain ⟨s, h0, hle, h3⟩ := hf.f3\nhave hs : sumActs (countedActs w) = s + 0 := by simp only [countedActs, h3]; rfl\nhave e0 : s + 0 = s := by unfold Won at *; omega\nrefine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩\n· intro x hx\n  rw [h3] at hx\n  simp at hx\n  subst hx\n  exact h0\n· rw [hs, e0]\n  simp only [Applies, hf.f1, hf.f5, hf.f6]\n  refine ⟨by decide, ?_⟩\n  have h1 : ¬ ((5000000000 : Int) ≤ s) := by unfold Won at *; omega\n  have h2 : ¬ ((500000000 : Int) ≤ s) := by unfold Won at *; omega\n  have hv : lightest .property 20050610 20130208 s = Version.bracket ⟨19901231, [⟨1, 5000000000, 2, 5⟩, ⟨2, 500000000, 1, 3⟩]⟩ s := rfl\n  rw [hv]\n  simp [Version.bracket, List.find?, h1, h2]",
+   "status": "unproved",
    "note": "다툰 점(직권판단): 담보 제공에 의한 횡령의 이득액이 부동산 시가에서 앞선 피담보채무를 뺀 잔액인지, 담보로 제공한 피담보채무액 내지 채권최고액인지. 이 판결의 법리(pledge)로 증명했다. 실제 피담보채무액은 판결문에 없어 채권최고액 2억 6,600만 원 이하라고만 옮겼다. \"각 채권최고액 266,000,000원\"은 여러 부동산이 한 채무를 공동으로 담보한 것으로 읽었다(s22가 \"위 각 부동산을 담보로 제공한 피담보채무액\"을 하나로 말한다). s10-s13은 공소사실의 요지지만 제1심과 원심이 유죄로 인정했고 대법원은 이득액 산정만 달리 보았다. 죄수에 관한 전제는 두지 않았다(AllUnder 갈래).",
    "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.pledge 266000000, .self, none, none, none⟩]\nexhaustive := true\nendedOn := some 20050610\nlowerOn := some 20130208",
-   "consistent_proof": "exact ⟨rfl, rfl, ⟨266000000, by decide, by decide, rfl⟩, rfl, rfl, rfl⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
     "pledge"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "여러 부동산에 \"각 채권최고액 266,000,000원\"을 설정했다는 구절뿐이고, 한 채무의 공동담보라는 구절이 없다. 부동산마다 따로인 채무로 읽으면 5억 원을 넘어 결론이 바뀐다. 5억 원 미만이라는 s23은 다툰 액수의 결론이라 근거로 쓰면 순환이다. 한 채무의 공동담보이면 가중처벌에 해당하지 않는다는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "(∃ s, 0 ≤ s ∧ s ≤ 266000000 ∧ w.acts = [⟨.pledge s, .self, none, none, none⟩]) → Excluded w",
+    "proof": "rintro ⟨s, h0, hle, h3⟩\nhave hs : sumActs (countedActs w) = s + 0 := by simp only [countedActs, h3]; rfl\nhave e0 : s + 0 = s := by unfold Won at *; omega\nrefine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩\n· intro x hx\n  rw [h3] at hx\n  simp at hx\n  subst hx\n  exact h0\n· rw [hs, e0]\n  simp only [Applies, hf.f1, hf.f5, hf.f6]\n  refine ⟨by decide, ?_⟩\n  have h1 : ¬ ((5000000000 : Int) ≤ s) := by unfold Won at *; omega\n  have h2 : ¬ ((500000000 : Int) ≤ s) := by unfold Won at *; omega\n  have hv : lightest .property 20050610 20130208 s = Version.bracket ⟨19901231, [⟨1, 5000000000, 2, 5⟩, ⟨2, 500000000, 1, 3⟩]⟩ s := rfl\n  rw [hv]\n  simp [Version.bracket, List.find?, h1, h2]"
+   }
   }
  ]
 }

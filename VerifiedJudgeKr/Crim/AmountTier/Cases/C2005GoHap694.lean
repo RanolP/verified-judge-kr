@@ -23,14 +23,14 @@ namespace I1
 [s121] 원문: "그렇다면 피고인들의 이 사건 사기범행으로 취득한 이득액이 5억 이상에 해당되지 않아 피고인들에게는"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s122] 원문: "특경법 제3조 제1항을" -/
   f1 : w.law = .property
   /-- [s123] 원문: "이와 단일죄의 관계에 있는 사기죄를 유죄로 인정한 이상" -/
   f2 : w.base = some .fraud
-  /-- [s118] 원문: "2005. 6. 21. 기준 감정가가 523,980,000원이므로(매매계약 체결 이후 위 감정시점에 이르기까지 이 사건 토지의 시세가 급락하였다는 볼 만한 사정은 없다), 이 사건 사기 범죄로 피고인들이 취득한 부동산의 재산상 가액은 많아도 293,980,000(523,980,000-230,000,000)원" -/
-  f3 : w.acts = [⟨.encumbered 523980000 230000000, .self, none, none, none⟩]
+  /-- [s118] 원문: "2005. 6. 21. 기준 감정가가 523,980,000원이므로" -/
+  f3 : ∃ b, w.acts = [⟨.encumbered 523980000 b, .self, none, none, none⟩]
   /-- [s118] 원문: "이 사건 사기 범죄로 피고인들이 취득한 부동산" -/
   f4 : w.exhaustive = true
   /-- [s23] 원문: "2004. 6. 16. 위 회사 법인등기부에 대표이사를" -/
@@ -39,11 +39,19 @@ structure Findings (w : World) : Prop where
   f6 : w.lowerOn = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.citedOldBefore = none
+  /-- [s117] 원문: "이미 북대구농협의 대출채무 230,000,000원이 제1순위 근저당권(채권최고액은 322,000,000원이었다)에 의하여 담보되어 있었고" -/
+  f8 : ∃ m, w.acts = [⟨.encumbered m 230000000, .self, none, none, none⟩]
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
+  have h3 : w.acts = [⟨.encumbered 523980000 230000000, .self, none, none, none⟩] := by
+    obtain ⟨b, hb⟩ := hf.f3
+    obtain ⟨m, hm⟩ := hf.f8
+    rw [hb] at hm ⊢
+    simp at hm
+    rw [hm.2]
   refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩
-  · simp only [hf.f3]; decide
-  · have hs : sumActs (countedActs w) = 293980000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, hf.f3]; decide
+  · simp only [h3]; decide
+  · have hs : sumActs (countedActs w) = 293980000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, h3]; decide
     rw [hs]
     simp only [Applies, hf.f1, hf.f5, hf.f6, hf.f7]
     exact ⟨by decide, by decide⟩
@@ -60,7 +68,7 @@ def model : World :=
     endedOn := some 20040616 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
+  exact ⟨rfl, rfl, ⟨_, rfl⟩, rfl, rfl, rfl, rfl, ⟨_, rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

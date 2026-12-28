@@ -1697,16 +1697,15 @@
     },
     {
      "name": "a3",
-     "src": "s106",
-     "quote": "사기의 점에 대하여 피고인별로 포괄하여",
+     "src": "s34",
+     "quote": "위 1.항과 같은 방법으로",
      "prop": "w.sameMethod"
     }
    ],
    "doctrines_used": [
-    "continuous",
-    "no_deduction"
+    "continuous"
    ],
-   "note": "피고인 2. 다툰 점: 편취액에서 78,275,573원을 빼야 하는지(빼면 5억 원 미만), 범의, 재생정비가 기망인지. 범의와 기망은 액수와 별개로 s164-s179, s185-s193에서 확정해 baseCrime으로 받았다. 순번 1~12는 증명이 없다고 했다(s239). 판결문은 계약에 없던 부품을 교체한 비용 78,275,573원을 양형 사유로만 보았다. 행위별 액수를 적은 별지는 생략되어 합계를 한 줄로 적었다. 죄수는 다투지 않았으므로 \"포괄하여\"라는 판단을 singleIntent·sameMethod로 나누어 받았다. 날짜에 \"경\"이 붙어 있으나 1990. 12. 31. 뒤 기준액이 바뀐 적이 없어 결론에 영향이 없다.",
+   "note": "피고인 2. 다툰 점: 편취액에서 78,275,573원을 빼야 하는지(빼면 5억 원 미만), 범의, 재생정비가 기망인지. 범의와 기망은 액수와 별개로 s164-s179, s185-s193에서 확정해 baseCrime으로 받았다. 순번 1~12는 증명이 없다고 했다(s239). 판결문은 계약에 없던 부품을 교체한 비용 78,275,573원을 양형 사유로만 보았다. 행위별 액수를 적은 별지는 생략되어 합계를 한 줄로 적었다. 죄수는 다투지 않았으므로 \"포괄하여\"라는 판단을 singleIntent·sameMethod로 나누어 받았다. 날짜에 \"경\"이 붙어 있으나 1990. 12. 31. 뒤 기준액이 바뀐 적이 없어 결론에 영향이 없다. 다툰 부품 교체비 78,275,573원은 s203이 공제하지 않았다. 규칙은 받은 돈 전액을 보므로 그 액수를 옮기지 않았다.",
    "model": "law := .property\nbase := some .fraud\nacts := [⟨.cash 530088500, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nvictimsDiffer := some false\nstartedOn := some 20080404\nendedOn := some 20091226\nlowerOn := none\ncitedOldBefore := none\nbaseCrime := True\nsingleIntent := True\nsameMethod := True",
    "status": "proved",
    "goal": "Aggravated w 2",

@@ -127,7 +127,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.baseCrime
   /-- [s106] 원문: "사기의 점에 대하여 피고인별로 포괄하여" -/
   a2 : w.singleIntent
-  /-- [s106] 원문: "사기의 점에 대하여 피고인별로 포괄하여" -/
+  /-- [s34] 원문: "위 1.항과 같은 방법으로" -/
   a3 : w.sameMethod
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 2 := by

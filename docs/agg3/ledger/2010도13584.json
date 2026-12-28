@@ -829,13 +829,17 @@
      "prop": "w.baseCrime"
     }
    ],
-   "doctrines_used": [],
-   "note": "다툰 점: 조합장이 의제공무원인지, 의제공무원의 수뢰에도 특가법 제2조가 적용되는지(s18-s21), 수수 사실과 직무관련성. 의제공무원의 죄도 드는 것은 규칙의 Base.bribery가 이미 정하고 있다. 본죄의 유죄는 가중처벌 조항의 적용과 따로 판단해 확정했으므로 baseCrime을 받았다. 가중처벌된다는 말은 s19에 있고 s20이 원심을 수긍했다. 피고인 1·3의 변호사법 위반 등은 이 영역의 쟁점이 아니다. 적용한 호: 원심이 피고인에게 선고한 징역 3년 6월은 \"작량감경을 하여 정하여진 처단형의 최하한에 해당하는 형\"이다(a84). 하한 7년의 절반이므로 가장 무거운 죄에 제2호(7년 이상)를 적용한 것이고, 5,000만 원 수수는 3,800만 원 수수와 별개의 죄이든 합쳐 8,800만 원의 한 죄이든 제2호에 든다. 이 쟁점은 5,000만 원 수수 하나만 본 것이고 multi = some false는 그 수수가 한 번이라는 뜻이다. 원심의 피고인 1·2·3·4는 대법원의 공소외 1·피고인 1·2·3이다. 받은 날은 적혀 있지 않다. 전달자가 통장과 카드를 받은 2008. 7. 7.(a66, 원심이 신빙성을 인정한 진술)보다 앞설 수 없으므로 하한으로만 적었다.",
+   "doctrines_used": [
+    "deemed_official"
+   ],
+   "note": "다툰 점: 조합장이 의제공무원인지, 의제공무원의 수뢰에도 특가법 제2조가 적용되는지(s18-s21), 수수 사실과 직무관련성. 의제공무원의 죄도 드는 것은 규칙의 Base.bribery가 이미 정하고 있다. 본죄의 유죄는 가중처벌 조항의 적용과 따로 판단해 확정했으므로 baseCrime을 받았다. 가중처벌된다는 말은 s19에 있고 s20이 원심을 수긍했다. 피고인 1·3의 변호사법 위반 등은 이 영역의 쟁점이 아니다. 적용한 호: 원심이 피고인에게 선고한 징역 3년 6월은 \"작량감경을 하여 정하여진 처단형의 최하한에 해당하는 형\"이다(a84). 하한 7년의 절반이므로 가장 무거운 죄에 제2호(7년 이상)를 적용한 것이고, 5,000만 원 수수는 3,800만 원 수수와 별개의 죄이든 합쳐 8,800만 원의 한 죄이든 제2호에 든다. 이 쟁점은 5,000만 원 수수 하나만 본 것이고 multi = some false는 그 수수가 한 번이라는 뜻이다. 원심의 피고인 1·2·3·4는 대법원의 공소외 1·피고인 1·2·3이다. 받은 날은 적혀 있지 않다. 전달자가 통장과 카드를 받은 2008. 7. 7.(a66, 원심이 신빙성을 인정한 진술)보다 앞설 수 없으므로 하한으로만 적었다. 의제공무원의 수뢰에 제2조가 적용된다는 것(s19)이 이 판결의 다툰 점이고, 규칙의 Base.bribery가 그 답을 담고 있어 자기 법리로 표시한다. 의제공무원 지위는 s16~s17, 수수와 직무관련성은 s26~s27에서 따로 확정했다.",
    "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 50000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedNotBefore := some 20080707\nlowerOn := some 20100929\nbaseCrime := True",
    "status": "proved",
    "goal": "Aggravated w 2",
    "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], fun _ _ _ => ?_, 50000000, ⟨2, 50000000, 1, 7⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· exact Or.inr (Or.inr (Or.inl ⟨20080707, hf.f6, by decide⟩))\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by rw [hf.f1]; intro h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\n  decide",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "deemed_official"
+   ]
   },
   {
    "id": "2010도13584-2",
@@ -904,7 +908,9 @@
      "prop": "w.baseCrime"
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "deemed_official"
+   ],
    "note": "다툰 점: 조합장이 의제공무원인지, 의제공무원의 수뢰에도 특가법 제2조가 적용되는지(s18-s21), 수수 사실과 직무관련성. 의제공무원의 죄도 드는 것은 규칙의 Base.bribery가 이미 정하고 있다. 본죄의 유죄는 가중처벌 조항의 적용과 따로 판단해 확정했으므로 baseCrime을 받았다. 가중처벌된다는 말은 s19에 있고 s20이 원심을 수긍했다. 피고인 1·3의 변호사법 위반 등은 이 영역의 쟁점이 아니다. 이 쟁점은 3,800만 원 수수 하나만 본 것이고 multi = some false는 그 수수가 한 번이라는 뜻이다. 날짜는 월까지만 특정되어 그 달 1일을 하한으로 적었다.",
    "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 38000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedNotBefore := some 20080701\nlowerOn := some 20100929\nbaseCrime := True",
    "status": "unproved",
@@ -914,7 +920,9 @@
     "goal": "∃ n, Aggravated w n",
     "proof": "refine ⟨3, ha.a1, by simp [Covered, hf.f1, hf.f2], fun _ _ _ => ?_, 38000000, ⟨3, 30000000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· exact Or.inr (Or.inr (Or.inl ⟨20080701, hf.f6, by decide⟩))\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by rw [hf.f1]; intro h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\n  decide"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "deemed_official"
+   ]
   }
  ],
  "lower_sources": [

@@ -310,25 +310,28 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "one_crime_sum"
+    "one_crime_sum",
+    "per_giver"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 직권판단의 대상이 여러 차례의 수뢰를 하나의 죄로 볼지인데, 법원은 범행시기와 공여자가 다르다는 것만 들고 범의가 단일하지 않다거나 방법이 다르다고 하지 않았다('범행동기나 범행방법이 동일하다 하여도'). 공여자가 여럿임은 사실로 적었으나, 이것만으로 Separate가 서는 갈래가 규칙에 없다. 합계 1,400,000원과 1인당 1,000원 내지 20,000원은 공소사실일 뿐 이 법원이 인정한 사실이 아니다. 공여자가 외국인이 아니라는 구절도 없다.",
+   "unproved_reason": "순환: 시기와 공여자가 다른 수뢰를 합할 수 있는지가 다툰 점(직권)이고, 별개의 죄라는 평가를 전제로 받을 수 없다. 공여자별 갈래(Separate)도 피해법익이 같다고 볼 사정이 없다는 구절(¬ sharedInterest)을 요구하는데 판결문에 없다.",
    "partial": {
     "goal": "w.victimsDiffer ≠ some false → ¬ w.sharedInterest → ¬ OneCrime w",
     "proof": "intro hV hS\nexact by\n  rintro (⟨h1, _⟩ | ⟨_, h2 | ⟨_, _, ⟨_, h5⟩ | h5 | h5⟩⟩)\n  · rw [hf.f3] at h1; cases h1\n  · rw [hf.f2] at h2; cases h2\n  · exact h5 hf.f4\n  · exact hV h5\n  · exact hS h5"
    },
    "note": "원심이 인정한 주위적 공소사실(수백 명한테서 받은 총액)에 대한 쟁점. 다툰 점(직권): 범행시기와 공여자가 다른 여러 수뢰를 합해 50만 원 이상인지 볼 수 있는지. 법원은 단순일죄나 포괄일죄의 합산액만 수뢰액이라고 했다.",
    "model": "law := .bribe\nbase := some .bribery\nmulti := some true\ngiversDiffer := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "per_giver"
+   ]
   },
   {
    "id": "74노205-2",
    "set": "holdout",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "not_aggravated",
+   "court_conclusion": "other",
    "conclusion": {
     "src": "s13",
     "quote": "피고인들의 원판시 소위는 위 법조에 해당되지 않는 것이라고 아니할 수 없다"
@@ -396,8 +399,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "공여자가 외국인이 아니라는 구절이 없다(1990. 12. 31. 전 특정범죄가중법 제2조 제2항, DomesticOk). '관내업자들'이라고만 했다. 액수 쪽 요건은 모두 합해도 73,000원이어서 죄수와 관계없이 선다.",
+   "unproved_kind": "other",
+   "unproved_reason": "다시 인정한 73,000원에 대해서는 형법 제129조만 적용했을 뿐 특정범죄가중법에 해당하지 않는다고 말한 문장이 없다. 공여자가 외국인이 아니라는 구절이 없다(1990. 12. 31. 전 특정범죄가중법 제2조 제2항, DomesticOk). '관내업자들'이라고만 했다. 액수 쪽 요건은 모두 합해도 73,000원이어서 죄수와 관계없이 선다.",
    "partial": {
     "goal": "DomesticOk w → Excluded w",
     "proof": "intro hd\nhave hacts : w.acts = [⟨.cash 13000, .self, none, none, none⟩, ⟨.cash 30000, .self, none, none, none⟩, ⟨.cash 30000, .self, none, none, none⟩] := by\n  have aux : ∀ l : List Act, ∀ x y z : Act, l[0]? = some x → l[1]? = some y → l[2]? = some z → l.length = 3 → l = [x, y, z] := by\n    intro l x y z h0 h1 h2 h3\n    match l, h3 with\n    | [a, b, c], _ => simp at h0 h1 h2; simp [h0, h1, h2]\n  exact aux _ _ _ _ hf.f3 hf.f4 hf.f5 hf.f6\nrefine ⟨hd, Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hf.f1]; decide, hf.f7, by rw [hacts]; decide, ?_⟩)))⟩\nhave hs : sumActs (countedActs w) = 73000 := by simp [countedActs, hacts, sumActs, Gain.value]\nsimp only [hs, Applies, hf.f1, hf.f8, hf.f9, hf.f10]\ndecide"

@@ -438,7 +438,7 @@
     {
      "name": "f3",
      "src": "s25",
-     "prop": "w.acts = [⟨.cash 10650000000, .self, none, none, none⟩]",
+     "prop": "∃ t r, w.acts = [⟨.cash 10650000000, t, none, r, none⟩]",
      "quote": "원심 판시의 합계 금 106억 5천만원이 지급되었고"
     },
     {
@@ -484,12 +484,13 @@
     "accomplice_sum",
     "no_deduction"
    ],
-   "note": "피고인 1, 7, 8, 9의 정보사 부지 사기. 다툰 점: 이득액이 피고인 1이 받은 81억 5천만 원인지 공범이 받은 총액인지, 공모·범의. 공모와 범의는 s25 (1)에서 액수와 따로 확정해 baseCrime으로 받았다. 액수는 법원의 \"피해액\" 판단이 아니라 지급된 돈의 합계를 적었다. 하나의 계약에 따라 지급된 돈이라 행위를 하나로 보았다. 돈을 낸 사람은 피고인 10 한 명으로 적혀 있다(피고인 2의 위임을 받음). 날짜는 유죄 부분을 가리키는 s77의 구절이다. 추가 30억 원 부분은 무죄다. 항소심이 다시 판결했으나 원심 선고일을 lowerOn으로 적었고, 그 사이 기준액이 바뀌지 않았다.",
+   "note": "피고인 1, 7, 8, 9의 정보사 부지 사기. 다툰 점: 이득액이 피고인 1이 받은 81억 5천만 원인지 공범이 받은 총액인지, 공모·범의. 공모와 범의는 s25 (1)에서 액수와 따로 확정해 baseCrime으로 받았다. 액수는 법원의 \"피해액\" 판단이 아니라 지급된 돈의 합계를 적었다. 하나의 계약에 따라 지급된 돈이라 행위를 하나로 보았다. 돈을 낸 사람은 피고인 10 한 명으로 적혀 있다(피고인 2의 위임을 받음). 날짜는 유죄 부분을 가리키는 s77의 구절이다. 추가 30억 원 부분은 무죄다. 항소심이 다시 판결했으나 원심 선고일을 lowerOn으로 적었고, 그 사이 기준액이 바뀌지 않았다. 누가 얼마를 받았는지와 돌려준 액수는 값을 정하지 않았다(f3). 규칙은 어느 값이든 총액을 이득액으로 본다.",
    "model": "law := .property\nbase := some .fraud\nacts := [⟨.cash 10650000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nendedOn := some 19920121\nlowerOn := some 19921228\nvictimsDiffer := some false\nbaseCrime := True",
    "status": "proved",
    "goal": "Aggravated w 1",
-   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 10650000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f8] at h; cases h⟩, Or.inr (Or.inl hf.f5),\n    by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨t, r, h3⟩ := hf.f3\nrefine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 10650000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f8] at h; cases h⟩, Or.inr (Or.inl hf.f5),\n    by simp [countedActs, hf.f1, h3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
+   "same_case_doctrine": [],
+   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨_, _, rfl⟩, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩"
   },
   {
    "id": "93노467-2",
