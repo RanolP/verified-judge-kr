@@ -80,9 +80,9 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "부정수표단속법 제2조",
-     "prop": "w.charge = .illegal ∨ w.charge = .dishonor ∨ w.charge = .negligent"
+     "src": "s8",
+     "quote": "예금부족으로 제시기일에 지급되지 아니한",
+     "prop": "w.charge = .dishonor"
     },
     {
      "name": "f2",

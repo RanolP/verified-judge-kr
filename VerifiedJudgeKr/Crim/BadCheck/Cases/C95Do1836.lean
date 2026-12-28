@@ -25,7 +25,7 @@ namespace I1
 **미증명** (court_undetermined): 확인서를 낸 사람이 환수받아 소지하다 분실한 소지인인지 심리하라며 파기환송했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "부정수표단속법 제2조 제2항 위반죄를 유죄로 인정한 제1심" -/
   f1 : w.charge = .dishonor
@@ -33,15 +33,24 @@ structure Findings (w : World) : Prop where
   f2 : w.wishedOn = some 19950410
   /-- [s13] 원문: "1심선고일 전인" -/
   f3 : w.wishTiming = some .beforeFirstJudgment
+  /-- [s15] 원문: "같은 법 제2조 제4항에 관한 법리를 오해하여" -/
+  f4 : w.barInForceAtRuling = some true
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : BarApplies w ∧ InTime w w.wishTiming w.wishedOn := by
+  exact ⟨⟨Or.inl hf.f1, Or.inl hf.f4⟩, by simp [InTime, hf.f3]⟩
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     wishedOn := some 19950410
-    wishTiming := some .beforeFirstJudgment }
+    wishTiming := some .beforeFirstJudgment
+    barInForceAtRuling := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -190,8 +190,8 @@
    ],
    "model": "amountBlank := some true\nauthorityMax := some 100000000",
    "conclusion": {
-    "src": "s12",
-    "quote": "소정의 \"수표를 발행한 자\"에 해당한다고 할 것이고"
+    "src": "s14",
+    "quote": "피고인의 부정수표단속법위반죄의 죄책은 위 보충권의 범위 내로 한정되는 것으로 보아야 할 것이다"
    },
    "status": "unproved",
    "unproved_kind": "no_facts",

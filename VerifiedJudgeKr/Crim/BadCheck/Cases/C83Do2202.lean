@@ -27,8 +27,8 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "부정수표단속법 제2조" -/
-  f1 : w.charge = .illegal ∨ w.charge = .dishonor ∨ w.charge = .negligent
+  /-- [s8] 원문: "예금부족으로 제시기일에 지급되지 아니한" -/
+  f1 : w.charge = .dishonor
   /-- [s8] 원문: "피고인이 발행한 이 사건 수표" -/
   f2 : w.role = some .issuer
   /-- [s8] 원문: "피고인이 발행한 이 사건 수표" -/

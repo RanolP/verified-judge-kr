@@ -119,6 +119,12 @@
      "src": "s10",
      "prop": "w.refusal = some .shortFunds",
      "quote": "(가)의 수표가 먼저 정시되었다가 예금부족으로 지급이 거절되고"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "각 수표를 발행하였던 것이라는 사실을 확정한",
+     "prop": "w.act = some .delivered"
     }
    ],
    "assessments": [],
@@ -126,13 +132,17 @@
     "foresight"
    ],
    "note": "원심 판시 1의 (가) 수표를 본다. 발행일은 \"1964.5월 말경\"이라고만 되어 있어 날짜로 옮기지 않았다.",
-   "model": "charge := .oldShort\nrefusal := some .shortFunds",
+   "model": "charge := .oldShort\nrefusal := some .shortFunds\nact := some .delivered",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "결과의 예견이 있었는지를 원심이 심리·판시하지 않았다고 하여 파기환송했다. 죄의 성립 여부는 결론을 내지 않았다.",
    "same_case_doctrine": [
     "foresight"
-   ]
+   ],
+   "partial": {
+    "goal": "Issued w ∧ w.refusal = some .shortFunds",
+    "proof": "exact ⟨hf.f3, hf.f2⟩"
+   }
   }
  ]
 }

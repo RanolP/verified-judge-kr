@@ -101,6 +101,12 @@
      "src": "s7",
      "quote": "액면과 발행일이 백지로 된 그 판시의 수표",
      "prop": "w.amountBlank = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "피고인이 ○○상호신용금고에 대한 피고인 개인의 어음할인거래에 따른 채무를 담보하기 위하여 위 상호신용금고에게 액면과 발행일이 백지로 된 그 판시의 수표를 발행·교부한",
+     "prop": "w.role = some .issuer"
     }
    ],
    "assessments": [],
@@ -108,7 +114,7 @@
     "foresight",
     "trust_excuse"
    ],
-   "model": "act := some .delivered\namountBlank := some true",
+   "model": "act := some .delivered\namountBlank := some true\nrole := some .issuer",
    "conclusion": {
     "src": "s7",
     "quote": "피고인에 대하여 위 수표가 지급되지 아니한 데에 따른 부정수표단속법 제2조 제2항 위반의 책임을 물을 수 없다고 판단한 것은 옳고"
@@ -120,7 +126,11 @@
    "same_case_doctrine": [
     "foresight",
     "trust_excuse"
-   ]
+   ],
+   "partial": {
+    "goal": "Drawer w ∧ Issued w",
+    "proof": "exact ⟨by simp [Drawer, hf.f4], hf.f2⟩"
+   }
   }
  ]
 }

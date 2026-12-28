@@ -130,8 +130,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "같은법 제2조 제2항의 적용대상에 포함된다",
+     "src": "m2",
+     "quote": "제2조 제2항",
      "prop": "w.charge = .dishonor"
     },
     {

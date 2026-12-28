@@ -102,7 +102,7 @@
    "set": "holdout",
    "old_expect": null,
    "old_note": "지입차주 할부대금조로 발행한 수표에 대한 부도 예견(범의)",
-   "court_conclusion": "guilty",
+   "court_conclusion": "undetermined",
    "conclusion": {
     "src": "s13",
     "quote": "지급되지 아니하는 결과가 발생할지도 모른다는 것을 알고도 이를 발행한 것이라고 보여진다"
@@ -133,10 +133,14 @@
    ],
    "status": "unproved",
    "model": "role := some .corpSigner\nact := some .delivered",
-   "note": "무죄를 선고한 원심을 파기환송하였으나 범의를 인정하는 판단을 하여 성립으로 옮겼다(죄가 성립한다고 직접 말한 문장은 아니다).",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 범의(예견)가 쟁점이고, 이를 말하는 구절은 법원의 결론뿐이다. 수표금액에 상당한 예금과 확보책이 없었다는 사실(s13)을 예견으로 잇는 규칙이 없다. 제시기간 안의 제시를 인정한 구절도 없다.",
-   "same_case_doctrine": []
+   "note": "범의가 있어 보인다는 취지의 말(s13)이 있으나 죄책을 정한 문장은 없다.",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "무죄를 선고한 원심을 범의에 관한 법리오해나 사실오인을 이유로 파기환송했다. 성립한다고 직접 말하지는 않았다. 범의를 말하는 구절은 다툰 점에 대한 법원의 평가뿐이다.",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "Drawer w ∧ Issued w",
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3⟩"
+   }
   }
  ]
 }

@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "제2조 제1항, 제2항" -/
   f1 : w.charge = .dishonor
-  /-- [s32] 원문: "속아 수표를 발행하였다" -/
+  /-- [s32] 원문: "이 사건 수표 발행에 있어" -/
   f2 : w.act = some .delivered
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/

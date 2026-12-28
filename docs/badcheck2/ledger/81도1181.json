@@ -112,7 +112,11 @@
    "note": "",
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 고의가 쟁점이고, 예견했다는 말은 이 쟁점에 대한 법원의 결론이다. 제시기간 안의 제시와 지급거절 사유를 말하는 구절도 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "Drawer w ∧ Issued w",
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3⟩"
+   }
   }
  ]
 }

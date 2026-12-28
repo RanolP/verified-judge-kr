@@ -39,8 +39,8 @@ structure Findings (w : World) : Prop where
   f5 : w.faceDate = some (.on 19740531)
   /-- [s8] 원문: "수표소지인이 1974.2.19 위 은행에 지급제시 하였으나" -/
   f6 : w.presentDate = some 19740219
-  /-- [s8] 원문: "무거래로 지급되지 아니하게 한 사실" -/
-  f7 : w.refusal = some .suspended
+  /-- [s10] 원문: "예금부족으로 수표 계약이 해지되어 그 지급제시기일에 지급이 되지 아니하였을" -/
+  f7 : w.refusal = some .terminated
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.filledOn = none
   /-- [판결문 전체] 해당 표기가 없다. -/
@@ -48,7 +48,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : UnpaidCheck w ∧ RefusedForListedCause w := by
-  refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7)⟩
+  refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inr hf.f7)⟩
   simp [PresentedInTime, hf.f5, hf.f6, dayNum]
 
 #assert_no_extra_axioms partial_holding
@@ -61,7 +61,7 @@ def model : World :=
     actDate := some 19730907
     faceDate := some (.on 19740531)
     presentDate := some 19740219
-    refusal := some .suspended }
+    refusal := some .terminated }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -95,8 +95,8 @@ structure Findings (w : World) : Prop where
   f5 : w.faceDate = some (.on 19740531)
   /-- [s8] 원문: "수표소지인이 1974.2.19 위 은행에 지급제시 하였으나" -/
   f6 : w.presentDate = some 19740219
-  /-- [s8] 원문: "무거래로 지급되지 아니하게 한 사실" -/
-  f7 : w.refusal = some .suspended
+  /-- [s10] 원문: "예금부족으로 수표 계약이 해지되어 그 지급제시기일에 지급이 되지 아니하였을" -/
+  f7 : w.refusal = some .terminated
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.filledOn = none
   /-- [판결문 전체] 해당 표기가 없다. -/
@@ -104,7 +104,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : UnpaidCheck w ∧ RefusedForListedCause w := by
-  refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7)⟩
+  refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inr hf.f7)⟩
   simp [PresentedInTime, hf.f5, hf.f6, dayNum]
 
 #assert_no_extra_axioms partial_holding
@@ -117,7 +117,7 @@ def model : World :=
     actDate := some 19730907
     faceDate := some (.on 19740531)
     presentDate := some 19740219
-    refusal := some .suspended }
+    refusal := some .terminated }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

@@ -109,6 +109,12 @@
      "src": "s11",
      "prop": "w.refusal = some .shortFunds",
      "quote": "본건 수표가 예금부족으로 지급되지 아니하고"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "수표를 작성 발행케 하였던 것이라는 사실",
+     "prop": "w.act = some .delivered"
     }
    ],
    "assessments": [],
@@ -116,13 +122,13 @@
     "foresight"
    ],
    "note": "주문은 채증법칙 위배로 인한 파기환송이다. 무죄 판단을 배척하고 예견을 인정하는 취지여서 성립 쪽 결론으로 적었다. \"발행일자가 대개 1969.5부터 동년 6월\"은 수표에 적힌 날짜인지 실제 발행일인지 구별되지 않아 옮기지 않았다.",
-   "model": "role := some .corpSigner\nrefusal := some .shortFunds",
+   "model": "role := some .corpSigner\nrefusal := some .shortFunds\nact := some .delivered",
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환: 부도의 예견이 다툰 점인데, 예견했다는 것은 이 법원의 결론 구절로만 받을 수 있다. 회사 부채 등의 사정에서 예견을 끌어내는 규칙은 없다.",
    "partial": {
-    "goal": "Drawer w ∧ RefusedForListedCause w",
-    "proof": "exact ⟨by simp [Drawer, hf.f1], Or.inl hf.f2⟩"
+    "goal": "Drawer w ∧ Issued w ∧ RefusedForListedCause w",
+    "proof": "exact ⟨by simp [Drawer, hf.f1], hf.f3, Or.inl hf.f2⟩"
    },
    "same_case_doctrine": []
   }

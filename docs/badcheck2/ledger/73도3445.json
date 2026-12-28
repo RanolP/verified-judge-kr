@@ -106,6 +106,12 @@
      "prop": "w.groundFound = some true",
      "quote": "무거래상태가 된 뒤에 발행된 수표",
      "note": "무거래를 거래정지처분으로 읽었다(규칙의 지급거절 사유 설명과 같다)"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.suspendedOn = none",
+     "note": "거래정지처분을 받은 날이 판결문에 없다."
     }
    ],
    "assessments": [],
@@ -117,7 +123,7 @@
    "unproved_reason": "발행 주체와 거래정지 사정을 알면서 발행했다는 점, 적용 항(제2조 제1항)을 말하는 구절이 없다.",
    "partial": {
     "goal": "IllegalGround w",
-    "proof": "simp [IllegalGround, hf.f1, hf.f2]"
+    "proof": "simp [IllegalGround, hf.f1, hf.f2, hf.f3]"
    },
    "same_case_doctrine": []
   }

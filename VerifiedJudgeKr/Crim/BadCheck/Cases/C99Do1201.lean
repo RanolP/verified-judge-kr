@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
-  /-- [s8] 원문: "피고인이 공소외인에게" -/
+  /-- [s8] 원문: "피고인이 공소외인에게 같은 범죄일람표(1) 순번 2. 기재 액면 금 35,290,000원으로 된 수표를 발행하면서 그 이자 상당액을 담보하기 위하여 금액란을 백지로 하여 교부한 수표" -/
   f2 : w.role = some .issuer
   /-- [s8] 원문: "금액란을 백지로 하여 교부한 수표인데" -/
   f3 : w.act = some .delivered

@@ -189,8 +189,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환: 신고 내용이 허위인지가 다툰 점이다. 신고 내용이 사실과 다르다는 것을 따로 인정한 구절이 없고, 허위신고가 아니라는 원심 판단을 배척한 결론 구절뿐이다.",
    "partial": {
-    "goal": "ReportSubject w ∧ InForce w",
-    "proof": "exact ⟨Or.inl hf.f2, by simp [InForce, ActSince, hf.f1, hf.f4]⟩"
+    "goal": "ReportSubject w ∧ w.reportedToBank = some true ∧ w.evadePurpose ∧ InForce w",
+    "proof": "exact ⟨Or.inl hf.f2, hf.f3, ha.a1, by simp [InForce, ActSince, hf.f1, hf.f4]⟩"
    },
    "same_case_doctrine": []
   }

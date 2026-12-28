@@ -116,7 +116,11 @@
    "note": "가계종합예금에 기한 가계수표. 판결문은 제2조의 어느 항인지 적지 않았다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 고의가 쟁점이고, 고의가 있다는 말은 법원의 결론뿐이다. 은행의 거절 사유는 차월약정의 조건 불이행과 거래 단절로 적혀 있어 예금부족·거래정지처분·해지 가운데 하나로 옮길 수 없고, 제시기간의 구절도 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "Drawer w ∧ Issued w",
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3⟩"
+   }
   }
  ]
 }

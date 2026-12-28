@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 순환: 다툰 점인 미제시 신뢰의 정당한 이유 유무와 보충권 범위 안이라는 평가(overPart의 부정)를 전제로 받지 않았다. 그 밖에 제시기간 준수, 지급거절 사유, 예견에 관한 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
@@ -33,22 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.act = some .delivered
   /-- [s12] 원문: "이 사건 백지수표의 금액란에 보충권을 행사할 때" -/
   f3 : w.amountBlank = some true
-  /-- [s12] 원문: "백지보충 당시 이 사건 각 소비대차계약상의 채무원리금의 합계액인 금 2억 1,880만 원" -/
-  f4 : w.authorityMax = some 218800000
-  /-- [s12] 원문: "금 2억 1,880만 원에 대하여 피고인들을 유죄로 인정한" -/
-  f5 : w.amount = some 218800000
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     charge := .dishonor
     act := some .delivered
-    amountBlank := some true
-    authorityMax := some 218800000
-    amount := some 218800000 }
+    amountBlank := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

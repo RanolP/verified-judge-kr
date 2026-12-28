@@ -19,10 +19,10 @@ namespace I1
 /-!
 ## 쟁점 82도3239-1 — hold-out(사후 검증)
 
-법원의 결론: 그 조항의 죄가 성립한다(제2조 제4항의 소추조건은 따로 본다)
+법원의 결론: 결론을 내지 않았다(심리 미진 등으로 파기환송)
 [s13] 원문: "지급되지 아니하는 결과가 발생할지도 모른다는 것을 알고도 이를 발행한 것이라고 보여진다"
 
-**미증명** (no_facts): 순환: 범의(예견)가 쟁점이고, 이를 말하는 구절은 법원의 결론뿐이다. 수표금액에 상당한 예금과 확보책이 없었다는 사실(s13)을 예견으로 잇는 규칙이 없다. 제시기간 안의 제시를 인정한 구절도 없다.
+**미증명** (court_undetermined): 무죄를 선고한 원심을 범의에 관한 법리오해나 사실오인을 이유로 파기환송했다. 성립한다고 직접 말하지는 않았다. 범의를 말하는 구절은 다툰 점에 대한 법원의 평가뿐이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,6 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.role = some .corpSigner
   /-- [s13] 원문: "피고인이 이건 수표를 발행할 당시" -/
   f3 : w.act = some .delivered
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w := by
+  exact ⟨by simp [Drawer, hf.f2], hf.f3⟩
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

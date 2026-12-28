@@ -189,6 +189,12 @@
      "src": "s15",
      "quote": "피고인이 이 사건 수표(수표번호 마가10155380호. 액면금액 4억 원)를 발행할 때에",
      "prop": "w.act = some .delivered"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "피고인이 이 사건 수표(수표번호 마가10155380호. 액면금액 4억 원)를 발행할 때에",
+     "prop": "w.role = some .issuer"
     }
    ],
    "assessments": [],
@@ -196,13 +202,13 @@
     "foresight",
     "trust_excuse"
    ],
-   "model": "act := some .delivered",
+   "model": "act := some .delivered\nrole := some .issuer",
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환: 미필적 예견과 신뢰의 정당한 이유가 다툰 점인데, 판결문에는 그에 대한 원심의 결론만 있고 근거 사실이 없다. 제시기간과 지급거절 사유를 말하는 구절도 없다.",
    "partial": {
-    "goal": "Issued w",
-    "proof": "exact hf.f2"
+    "goal": "Drawer w ∧ Issued w",
+    "proof": "exact ⟨by simp [Drawer, hf.f3], hf.f2⟩"
    },
    "note": "액면금액 4억 원 수표 1장이다.",
    "same_case_doctrine": []

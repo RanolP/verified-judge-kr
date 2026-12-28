@@ -38,16 +38,18 @@ namespace I2
 **미증명** (no_facts): 발행 주체와 거래정지 사정을 알면서 발행했다는 점, 적용 항(제2조 제1항)을 말하는 구절이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "무거래상태가 된 뒤에 발행된 수표" -/
   f1 : w.illegalKind = some .afterSuspension
   /-- [s6] 원문: "무거래상태가 된 뒤에 발행된 수표" -/
   f2 : w.groundFound = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.suspendedOn = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : IllegalGround w := by
-  simp [IllegalGround, hf.f1, hf.f2]
+  simp [IllegalGround, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms partial_holding
 
@@ -58,7 +60,7 @@ def model : World :=
     groundFound := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

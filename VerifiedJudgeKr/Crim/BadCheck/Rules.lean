@@ -19,7 +19,8 @@ import VerifiedJudgeKr.Basic
 세계 하나는 피고인 한 사람과 수표 한 장(또는 같은 사정의 수표 묶음)이다.
 
 ## 다루지 않는 것
-1966. 3. 29. 전 행위 가운데 구 제2조 제3호(`oldIllegal`은 제1호·제2호만 본다), 사면·공소시효, 어음·수표의 민사 시효와 소구, 친고죄 일반, 형량·죄수·몰수, 금융기관의 고발의무(제7조), 위조수표 행사.
+제2조 제1항의 과실범(제3항 가운데 `negligent`는 제2항의 과실범만 본다. 제1항의 과실범을 여기에 옮기지 않는다),
+작성만 하고 교부하지 않은 경우, 사면·공소시효, 어음·수표의 민사 시효와 소구, 친고죄 일반, 형량·죄수·몰수, 금융기관의 고발의무(제7조), 위조수표 행사.
 -/
 
 namespace VJK.Crim.BadCheck
@@ -30,7 +31,7 @@ namespace VJK.Crim.BadCheck
 inductive Charge
   /-- 1966. 3. 29. 전 법률의 예금부족 수표(구 제2조 제4호·제4조). -/
   | oldShort
-  /-- 1966. 3. 29. 전 법률의 가설인 명의 수표와 약정 없는·거래정지처분 뒤의 수표(구 제2조 제1호·제2호, 제4조). -/
+  /-- 1966. 3. 29. 전 법률의 가설인 명의 수표, 약정 없는·거래정지처분 뒤의 수표, 등록과 다른 서명의 수표(구 제2조 제1호~제3호, 제4조). -/
   | oldIllegal
   /-- 제2조 제1항(가공인물 명의, 계약 없음·거래정지 뒤 발행, 등록과 다른 서명). -/
   | illegal
@@ -167,7 +168,7 @@ inductive ForgeAct
   | alterWithoutAuthority
   /-- 백지수표를 보충권의 범위를 넘어 보충했다. -/
   | overfill
-  /-- 발행인의 날인이 없어 유효한 수표의 외관을 갖추지 못한 채로 두었다. -/
+  /-- 만든 수표에 발행인의 날인이 없다. -/
   | unsealed
   /-- 발행 관계는 그대로 두고 배서만 위조했다. -/
   | endorsementOnly
@@ -311,7 +312,8 @@ def Drawer (w : World) : Prop :=
    | some .impersonated | some .outsider | none => False) ∨ w.conspired
 
 /-- [법리] 발행은 수표용지에 기본요건을 작성해 상대방에게 교부하는 것이다. 이미 발행된 수표의 정정(2000도2840)과
-백지보충(2002도4464, 2003도6631)은 발행이 아니다. -/
+백지보충(2002도4464, 2003도6631, 67도1429)은 발행도 작성도 아니다.
+작성만 하고 교부하지 않은 수표를 "작성한 자"로 볼지는 옮기지 않았다. -/
 def Issued (w : World) : Prop := w.act = some .delivered
 
 /-- 제3조 제1항 단서가 적용된다: 2010. 3. 24. 이후의 행위이거나, 그 전 행위에 법원이 단서를 적용했다. -/
@@ -384,7 +386,9 @@ def IllegalGround (w : World) : Prop :=
   match w.illegalKind with
   | none => False
   | some .afterSuspension =>
-    w.groundFound = some true ∨ ∃ s a, w.suspendedOn = some s ∧ w.actDate = some a ∧ s < a
+    (match w.suspendedOn, w.actDate with
+     | some s, some a => s < a ∨ (s = a ∧ w.groundFound = some true)
+     | _, _ => w.groundFound = some true)
   | some _ => w.groundFound = some true
 
 /-- 제4조의 주체다.
@@ -406,7 +410,7 @@ def Offense (w : World) : Prop :=
   InForce w ∧
   match w.charge with
   | .oldShort => UnpaidCheck w ∧ w.refusal = some .shortFunds ∧ Mens w
-  | .oldIllegal => Drawer w ∧ Issued w ∧ IllegalGround w ∧ w.illegalKind ≠ some .signatureMismatch ∧ w.knewIllegal
+  | .oldIllegal => Drawer w ∧ Issued w ∧ IllegalGround w ∧ w.knewIllegal
   | .illegal => Drawer w ∧ Issued w ∧ IllegalGround w ∧ w.knewIllegal ∧ ¬ CorpExcused w
   | .dishonor => UnpaidCheck w ∧ RefusedForListedCause w ∧ Mens w ∧ ¬ CorpExcused w ∧ ¬ LegalRestraint w
   | .negligent => UnpaidCheck w ∧ RefusedForListedCause w ∧ w.careless ∧ ¬ TrustExcuse w ∧ ¬ CorpExcused w ∧ ¬ LegalRestraint w

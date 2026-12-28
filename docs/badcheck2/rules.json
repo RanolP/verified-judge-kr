@@ -39,7 +39,8 @@
   "faceDate",
   "amountBlank",
   "filledOn",
-  "trustedNoPresent"
+  "trustedNoPresent",
+  "suspendedOn"
  ],
  "evaluative": [
   "conspired",
@@ -85,13 +86,14 @@
  ],
  "doctrines": {
   "issue_is_delivery": {
-   "text": "발행은 수표용지에 기본요건을 작성해 상대방에게 교부하는 것이고, 이미 발행된 수표의 정정이나 백지보충은 발행이 아니다",
+   "text": "발행은 수표용지에 기본요건을 작성해 상대방에게 교부하는 것이고, 이미 발행된 수표의 정정이나 백지보충은 발행도 작성도 아니다",
    "sources": [
     "2000도2840",
     "2002도4464",
     "2003도6631",
     "67도1429",
-    "87도2555"
+    "87도2555",
+    "81도1495"
    ]
   },
   "date_needed": {

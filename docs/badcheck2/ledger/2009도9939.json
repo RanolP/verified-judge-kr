@@ -260,9 +260,9 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m4",
-     "quote": "부정수표단속법 제2조 제2항",
-     "prop": "w.charge = .dishonor"
+     "src": "s20",
+     "quote": "각 수표를 발행하여 지급되지 아니하게 하였다는",
+     "prop": "w.charge = .dishonor ∨ w.charge = .negligent"
     },
     {
      "name": "f2",
@@ -294,7 +294,7 @@
    "model": "barInForceAtRuling := some true\nrecovery := some .byAccomplice\nrecoveryTiming := some .beforeFirstJudgment",
    "goal": "Barred w",
    "status": "proved",
-   "proof": "refine ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f3], ?_⟩⟩\nrcases hf.f4 with h | h <;> simp [InTime, h]",
+   "proof": "refine ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f3], ?_⟩⟩\nrcases hf.f4 with h | h <;> simp [InTime, h]",
    "note": "범죄일람표(1) 순번 1, 3, 6, 7, 9, 21, 22와 범죄일람표(2) 순번 2, 4의 수표 9장이다.",
    "same_case_doctrine": []
   }

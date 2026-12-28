@@ -197,13 +197,19 @@
      "src": "s12",
      "quote": "2010. 4. 2. 전북은행에 지급제시하였으나",
      "prop": "w.presentDate = some 20100402"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "액면금액 및 발행일이 백지인 이 사건 백지수표",
+     "prop": "w.amountBlank = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "blank_within_authority"
    ],
-   "model": "role := some .corpSigner\nact := some .delivered\nrefusal := some .suspended\npresentDate := some 20100402",
+   "model": "role := some .corpSigner\nact := some .delivered\nrefusal := some .suspended\npresentDate := some 20100402\namountBlank := some true",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 유통 가능성이 배제된 증거증권이어서 처벌할 수 없다고 \"볼 여지가 충분하다\"고만 하고, 그 특별한 사정과 정당한 보충권의 범위를 심리하라며 파기환송했다. 유통증권성이 없는 백지수표에 관한 s10의 법리는 규칙에도 없다.",

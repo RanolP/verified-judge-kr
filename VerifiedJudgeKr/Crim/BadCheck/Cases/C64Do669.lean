@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: suspension_after_issue
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "부정수표법제4조제1항, 제3항, 제2조제2호 위반" -/
   f1 : w.charge = .oldIllegal
@@ -35,14 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.actDate = some 19630930 ∨ w.actDate = some 19631012 ∨ w.actDate = some 19631020 ∨ w.actDate = some 19631110
   /-- [s6] 원문: "1963.11.22에 예금부족으로 거래은행이던 중소기업은행 광주지점으로부터 거래정지당한 사실" -/
   f4 : w.suspendedOn = some 19631122
-  /-- [s7] 원문: "본건수표가 그 발행된후 인 1963.11.22에 거래은행으로부터 거래 정지됨으로서" -/
-  f5 : w.groundFound = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
   intro ⟨_, o⟩
   simp only [hf.f1] at o
   have g := o.2.2.1
-  rcases hf.f3 with h | h | h | h <;> simp [IllegalGround, hf.f2, hf.f4, hf.f5, h] at g
+  rcases hf.f3 with h | h | h | h <;> simp [IllegalGround, hf.f2, hf.f4, h] at g
 
 #assert_no_extra_axioms holding
 
@@ -52,11 +50,10 @@ def model : World :=
     charge := .oldIllegal
     illegalKind := some .afterSuspension
     actDate := some 19630930
-    suspendedOn := some 19631122
-    groundFound := some false }
+    suspendedOn := some 19631122 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

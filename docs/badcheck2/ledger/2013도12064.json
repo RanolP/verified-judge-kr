@@ -239,13 +239,19 @@
      "src": "s26",
      "quote": "위 백지 당좌수표의 액면금 5,500만 원이",
      "prop": "w.amount = some 55000000"
+    },
+    {
+     "name": "f3",
+     "src": "s26",
+     "quote": "위 백지 당좌수표의 액면금",
+     "prop": "w.amountBlank = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "blank_within_authority"
    ],
-   "model": "amount := some 55000000",
+   "model": "amount := some 55000000\namountBlank := some true",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 정당한 액면금 보충권의 범위를 심리하여 그 범위에서 책임을 물었어야 한다며 파기환송했다. 보충권의 범위는 정하지 않았다(500만 원 이하라는 것은 관련자의 주장과 변경된 공소사실이다).",

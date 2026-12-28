@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 조항의 죄가 성립한다(제2조 제4항의 소추조건은 따로 본다)
 [s18] 원문: "이에 대하여 위 법조항을 적용하여 처단한 것은 정당하고"
 
-**미증명** (no_facts): 제시기간 준수와 결과의 예견을 말하는 인정 구절이 없다. 공모에 의한 주체성과 발행만 부분 증명했다.
+**미증명** (no_facts): 제시기간 준수와 결과의 예견을 말하는 인정 구절이 없다. 공모에 의한 주체성은 다툰 점이어서 부분 증명으로도 적지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -38,8 +38,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.conspired
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Drawer w ∧ Issued w := by
-  exact ⟨Or.inr ha.a1, hf.f2⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Issued w := by
+  exact hf.f2
 
 #assert_no_extra_axioms partial_holding
 

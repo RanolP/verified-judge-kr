@@ -197,7 +197,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "분실신고가 거짓 신고인지(수표 발행을 알면서 신고했는지)와 제4조 위반죄",
-   "court_conclusion": "not_guilty",
+   "court_conclusion": "undetermined",
    "conclusion": {
     "src": "s26",
     "quote": "객관적 사실에 반하는 허위임이 합리적 의심 없이 증명되었다고 단정하기 어렵다"
@@ -221,8 +221,8 @@
    "doctrines_used": [],
    "model": "charge := .falseReport\nreporter := some .drawerCorpRep",
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 신고가 허위인지가 다툰 점이고, 판결문은 허위임이 증명되지 않았다고만 한다. 증명 부족을 신고가 진실이었다는 사실로 옮기면 구절보다 더 말하게 되고 결론을 되풀이한다.",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "순환을 피해 신고의 허위성은 받지 않았다. 대법원은 허위신고임이 증명되었다고 단정하기 어렵다며 유죄 원심을 파기환송했고, 성립 여부를 스스로 정하지는 않았다.",
    "partial": {
     "goal": "ReportSubject w",
     "proof": "exact Or.inr (Or.inl hf.f2)"

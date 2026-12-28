@@ -102,7 +102,7 @@
      "name": "f1",
      "src": "s8",
      "prop": "w.act = some .delivered",
-     "quote": "선일자수표를 발행하여 왔는데"
+     "quote": "4월중에 발행한 선일자수표"
     },
     {
      "name": "f2",
@@ -120,7 +120,11 @@
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환: 부도의 미필적 고의가 다툰 점인데, 예견했다는 것은 법원의 결론 구절로만 받을 수 있다. 규칙에는 자금 사정에서 예견을 끌어내는 부분이 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "Issued w ∧ w.refusal = some .shortFunds",
+    "proof": "exact ⟨hf.f1, hf.f2⟩"
+   }
   }
  ]
 }

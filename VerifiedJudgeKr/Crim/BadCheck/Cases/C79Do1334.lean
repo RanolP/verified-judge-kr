@@ -50,8 +50,30 @@ namespace I2
 법원의 결론: 그 조항의 죄가 성립하지 않는다
 [s12] 원문: "피고인에게는 무관한 것이라는 취지로 판단하였는 바"
 
-**미증명** (other): 순환: 피고인이 발행 주체인지가 다툰 점이다. 다른 사람이 함부로 발행했다는 사실은 있으나, 피고인과의 공모가 없었다는 것까지 말하는 구절은 "피고인에게는 무관한 것"이라는 결론뿐이다.
+**미증명** (no_facts): 다른 사람이 함부로 피고인 명의로 발행했다는 사실은 있으나 공모가 없다는 구절이 없다. 피고인과 무관하다는 말은 다툰 점에 대한 결론이어서 받지 않았다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "함부로 피고인 명의로 작성 발행한 사실" -/
+  f1 : w.role = some .impersonated
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Drawer w → w.conspired := by
+  intro h
+  simpa [Drawer, hf.f1] using h
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    role := some .impersonated }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

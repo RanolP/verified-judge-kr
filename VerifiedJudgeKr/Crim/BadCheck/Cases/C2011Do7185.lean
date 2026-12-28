@@ -25,7 +25,7 @@ namespace I1
 **미증명** (court_undetermined): 대법원은 유통 가능성이 배제된 증거증권이어서 처벌할 수 없다고 "볼 여지가 충분하다"고만 하고, 그 특별한 사정과 정당한 보충권의 범위를 심리하라며 파기환송했다. 유통증권성이 없는 백지수표에 관한 s10의 법리는 규칙에도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표 단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
@@ -37,6 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.refusal = some .suspended
   /-- [s12] 원문: "2010. 4. 2. 전북은행에 지급제시하였으나" -/
   f5 : w.presentDate = some 20100402
+  /-- [s12] 원문: "액면금액 및 발행일이 백지인 이 사건 백지수표" -/
+  f6 : w.amountBlank = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w ∧ RefusedForListedCause w := by
@@ -50,10 +52,11 @@ def model : World :=
     role := some .corpSigner
     act := some .delivered
     refusal := some .suspended
-    presentDate := some 20100402 }
+    presentDate := some 20100402
+    amountBlank := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

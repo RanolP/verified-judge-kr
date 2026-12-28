@@ -120,10 +120,14 @@
    "doctrines_used": [],
    "note": "수표번호 C, D, E, F의 네 장을 본다. 제시되지 않은 사실은 공소사실 자체에서 명백하다고 법원이 받아들인 것이고, 다툰 점은 공소기각과 무죄 가운데 어느 재판을 할 것인가였다. 이 정리는 그 사실로는 죄가 되지 않는다는 부분만 보이고, 재판의 형식은 다루지 않는다.",
    "model": "withinPeriod := some false",
-   "status": "proved",
-   "goal": "¬ Offense w",
-   "proof": "exact not_offense_of_not_presented w hf.f1 (by simp [PresentedInTime, hf.f2, hf.f3])",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툰 점은 공소사실에 범죄가 될 만한 사실이 없을 때 공소기각을 할지 무죄를 선고할지라는 재판의 형식이다. 규칙은 죄의 성립까지만 다룬다.",
+   "partial": {
+    "goal": "¬ PresentedInTime w",
+    "proof": "simp [PresentedInTime, hf.f2, hf.f3]"
+   }
   }
  ]
 }

@@ -150,11 +150,15 @@
     "issue_is_delivery"
    ],
    "model": "act := some .corrected",
-   "goal": "¬ Offense w",
-   "status": "proved",
-   "proof": "exact not_offense_of_not_issued w (Or.inl hf.f1) (by simp [Issued, hf.f2])",
+   "status": "unproved",
    "note": "수표목록Ⅱ 순번 4 수표다. 정정 행위에 대해서만 본다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "정정한 사람이 누구인지와 그 수표에 대한 결론을 말하는 구절이 없다. 법원은 정정이 발행이 아니라는 데까지만 말했다.",
+   "partial": {
+    "goal": "¬ Issued w",
+    "proof": "simp [Issued, hf.f2]"
+   }
   }
  ]
 }

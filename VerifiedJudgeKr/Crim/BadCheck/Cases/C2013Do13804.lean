@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 피고인이 발행명의인이나 그 대표자가 아닌 것은 나오지만, 발행명의인 쪽과 공모하지 않았다는 구절이 없다. 규칙은 공모한 사람도 주체로 보고, 대법원도 거짓 신고를 했다는 "사정만으로는" 주체가 될 수 없다고 했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표 단속법 제4조" -/
   f1 : w.charge = .falseReport
@@ -33,6 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.reporter = some .borrower ∨ w.reporter = some .other
   /-- [s12] 원문: "금융기관에 이 사건 당좌수표에 관하여 거짓 신고를 하였다는 사정" -/
   f3 : w.reportedToBank = some true
+  /-- [s11] 원문: "변조되었다는 취지의 거짓 신고를 하면서" -/
+  f4 : w.reportFalse = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ (w.reporter = some .drawer ∨ w.reporter = some .drawerCorpRep) := by
@@ -45,10 +47,11 @@ def model : World :=
   { World.base with
     charge := .falseReport
     reporter := some .borrower
-    reportedToBank := some true }
+    reportedToBank := some true
+    reportFalse := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -108,8 +108,8 @@
    "status": "unproved",
    "model": "",
    "note": "제3조 제2항의 본인으로 기소된 사안이다. 제2조의 어느 항인지는 적혀 있지 않다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "대리인에 의한 발행은 수표에 본인 표시, 대리관계 표시, 대리인의 기명날인이 모두 적힌 경우라는 법리(s9)가 규칙에 없다. World에도 대리관계 표시를 적을 필드가 없어 role이 principal이 아니라는 점을 끌어낼 수 없고, role을 결론에 맞춰 고르면 순환이다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "대리인 발행에 대리관계 표시가 필요하다는 법리는 규칙에 있다. 그러나 법원은 대리인으로 기재되어 있음을 인정할 증거가 없다고만 했고(s11), 적용 항과 공모가 없다는 점의 구절도 없다.",
    "same_case_doctrine": []
   }
  ]

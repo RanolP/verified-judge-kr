@@ -25,21 +25,30 @@ namespace I1
 **미증명** (other): 순환: 다툰 점이 발행 당시의 예견(당좌예금의 확보책 유무)인데, 자금사정이 파탄상태였다는 사정에서 예견을 끌어내는 규칙이 없고 법원의 판단을 받으면 결론을 되풀이한다. 제시일·지급거절 사유의 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
   /-- [s29] 원문: "피고인 1이 이 사건 당좌수표를 발행함에 있어" -/
   f2 : w.act = some .delivered
+  /-- [s29] 원문: "피고인 1이 이 사건 당좌수표를 발행함에 있어" -/
+  f3 : w.role = some .issuer
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w := by
+  exact ⟨by simp [Drawer, hf.f3], hf.f2⟩
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     charge := .dishonor
-    act := some .delivered }
+    act := some .delivered
+    role := some .issuer }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

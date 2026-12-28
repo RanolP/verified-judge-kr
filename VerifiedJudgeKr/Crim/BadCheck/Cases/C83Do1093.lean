@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "같은법 제2조 제2항의 적용대상에 포함된다" -/
+  /-- [m2] 원문: "제2조 제2항" -/
   f1 : w.charge = .dishonor
   /-- [s12] 원문: "무거래를 이유로 지급거절이 되었음을 알 수 있다" -/
   f2 : w.refusal = some .suspended

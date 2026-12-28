@@ -42,8 +42,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.evadePurpose
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ReportSubject w ∧ InForce w := by
-  exact ⟨Or.inl hf.f2, by simp [InForce, ActSince, hf.f1, hf.f4]⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ReportSubject w ∧ w.reportedToBank = some true ∧ w.evadePurpose ∧ InForce w := by
+  exact ⟨Or.inl hf.f2, hf.f3, ha.a1, by simp [InForce, ActSince, hf.f1, hf.f4]⟩
 
 #assert_no_extra_axioms partial_holding
 

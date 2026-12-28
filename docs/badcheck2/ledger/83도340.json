@@ -336,9 +336,9 @@
     },
     {
      "name": "f2",
-     "src": "s20",
-     "quote": "발행일란의 발행 연월일 중 월의 기재가 없어 결국 발행일의 기재가 없는 수표",
-     "prop": "w.faceDate = some .blank"
+     "src": "s10",
+     "quote": "각 발행일란을 \" 1982년 월 4일\" 로 기재하고",
+     "prop": "w.faceDate = some .notADate"
     }
    ],
    "assessments": [],
@@ -347,8 +347,8 @@
     "date_needed"
    ],
    "status": "proved",
-   "model": "faceDate := some .blank",
-   "note": "수표번호 1486711, 1486712의 수표 2매. 발행일란에는 연도와 일만 있고 월이 없다(s10). 월이 빠진 것을 따로 적는 값이 없어 법원의 말대로 발행일의 기재가 없는 것(blank)으로 옮겼다.",
+   "model": "faceDate := some .notADate",
+   "note": "수표번호 1486711, 1486712의 수표 2매. 월이 없어 어느 날인지 정할 수 없는 기재라는 사실만 받았고, 적법한 제시가 아니라는 판단은 규칙(이 판결의 법리이기도 하다)에서 끌어냈다.",
    "proof": "exact not_offense_of_not_presented w hf.f1 (by simp [PresentedInTime, hf.f2])",
    "same_case_doctrine": [
     "date_needed"

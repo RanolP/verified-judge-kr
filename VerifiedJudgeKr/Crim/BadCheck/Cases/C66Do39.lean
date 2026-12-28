@@ -27,10 +27,16 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "선일자수표를 발행하여 왔는데" -/
+  /-- [s8] 원문: "4월중에 발행한 선일자수표" -/
   f1 : w.act = some .delivered
   /-- [s8] 원문: "제시하여 자금부족으로 부도된것도 있고" -/
   f2 : w.refusal = some .shortFunds
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Issued w ∧ w.refusal = some .shortFunds := by
+  exact ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

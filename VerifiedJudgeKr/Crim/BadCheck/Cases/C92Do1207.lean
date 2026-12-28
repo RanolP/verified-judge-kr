@@ -29,9 +29,9 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
-  /-- [s7] 원문: "위 수표들을 발행 교부한 사실" -/
+  /-- [s11] 원문: "피고인은 위 B로부터 돈을 빌리고 그 채무를 담보하기 위하여 소위 견질용으로 이를 발행한 것이나" -/
   f2 : w.role = some .issuer
-  /-- [s7] 원문: "위 수표들을 발행 교부한 사실" -/
+  /-- [s11] 원문: "소위 견질용으로 이를 발행한 것이나" -/
   f3 : w.act = some .delivered
   /-- [s11] 원문: "이 사건 수표상의 발행일은 1989.5.19.이고" -/
   f4 : w.faceDate = some (.on 19890519)

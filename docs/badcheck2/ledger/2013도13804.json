@@ -121,13 +121,19 @@
      "src": "s12",
      "quote": "금융기관에 이 사건 당좌수표에 관하여 거짓 신고를 하였다는 사정",
      "prop": "w.reportedToBank = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "변조되었다는 취지의 거짓 신고를 하면서",
+     "prop": "w.reportFalse = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "false_report_subject"
    ],
-   "model": "charge := .falseReport\nreporter := some .borrower\nreportedToBank := some true",
+   "model": "charge := .falseReport\nreporter := some .borrower\nreportedToBank := some true\nreportFalse := some true",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "피고인이 발행명의인이나 그 대표자가 아닌 것은 나오지만, 발행명의인 쪽과 공모하지 않았다는 구절이 없다. 규칙은 공모한 사람도 주체로 보고, 대법원도 거짓 신고를 했다는 \"사정만으로는\" 주체가 될 수 없다고 했다.",

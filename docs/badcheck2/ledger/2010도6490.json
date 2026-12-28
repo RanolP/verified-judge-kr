@@ -263,7 +263,7 @@
     {
      "name": "f2",
      "src": "s32",
-     "quote": "속아 수표를 발행하였다",
+     "quote": "이 사건 수표 발행에 있어",
      "prop": "w.act = some .delivered"
     }
    ],

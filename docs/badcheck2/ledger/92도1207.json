@@ -126,14 +126,14 @@
     },
     {
      "name": "f2",
-     "src": "s7",
-     "quote": "위 수표들을 발행 교부한 사실",
+     "src": "s11",
+     "quote": "피고인은 위 B로부터 돈을 빌리고 그 채무를 담보하기 위하여 소위 견질용으로 이를 발행한 것이나",
      "prop": "w.role = some .issuer"
     },
     {
      "name": "f3",
-     "src": "s7",
-     "quote": "위 수표들을 발행 교부한 사실",
+     "src": "s11",
+     "quote": "소위 견질용으로 이를 발행한 것이나",
      "prop": "w.act = some .delivered"
     },
     {
@@ -156,7 +156,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "제시되지 않으리라고 믿었는지와 그 믿음이 정당한지를 심리하라고 파기환송했다(s12, s16). 예견을 인정한 원심의 판단은 파기되어 전제로 쓰지 않았다.",
-   "note": "수표상의 발행일은 1989.5.19.이고 실제 발행일은 1985.8.27., 같은 해 10.25., 1986.5.26., 같은 해 6.30.이다(s11). 수표마다 실제 발행일이 달라 actDate는 옮기지 않았다. 발행일을 소지인이 무단 기재했다는 점은 피고인의 변소다. f2·f3 구절의 주어는 같은 문장의 피고인이고, 같은 문장의 예견 인정은 쓰지 않았다.",
+   "note": "수표상의 발행일은 1989.5.19.이고 실제 발행일은 1985.8.27., 같은 해 10.25., 1986.5.26., 같은 해 6.30.이다(s11). 수표마다 실제 발행일이 달라 actDate는 옮기지 않았다. 발행일을 소지인이 무단 기재했다는 점은 피고인의 변소다.",
    "model": "role := some .issuer\nact := some .delivered\nfaceDate := some (.on 19890519)\npresentDate := some 19890520",
    "partial": {
     "goal": "Drawer w ∧ Issued w ∧ PresentedInTime w",

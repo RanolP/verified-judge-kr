@@ -121,6 +121,12 @@
      "src": "s9",
      "prop": "w.groundFound = some true",
      "quote": "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "prop": "w.suspendedOn = none",
+     "note": "거래정지처분을 받은 날이 판결문에 없다."
     }
    ],
    "assessments": [],
@@ -132,7 +138,7 @@
    "unproved_reason": "거래정지처분을 받은 사정을 알면서 발행했다고 인정한 구절이 없다. 제1항의 죄책을 진다는 결론에서 거꾸로 읽어 넣으면 순환이 된다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w ∧ IllegalGround w ∧ ¬ CorpExcused w",
-    "proof": "exact ⟨by simp [Drawer, hf.f1], hf.f2, by simp [IllegalGround, hf.f3, hf.f4], by simp [CorpExcused, hf.f1]⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f1], hf.f2, by simp [IllegalGround, hf.f3, hf.f4, hf.f5], by simp [CorpExcused, hf.f1]⟩"
    },
    "same_case_doctrine": []
   },

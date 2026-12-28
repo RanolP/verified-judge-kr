@@ -25,16 +25,18 @@ namespace I1
 **미증명** (other): 순환: 부도의 예견이 다툰 점인데, 예견했다는 것은 이 법원의 결론 구절로만 받을 수 있다. 회사 부채 등의 사정에서 예견을 끌어내는 규칙은 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "그 각 수표상 그것을 발행한 위 회사의 대표자로 기재되어 있었다" -/
   f1 : w.role = some .corpSigner
   /-- [s11] 원문: "본건 수표가 예금부족으로 지급되지 아니하고" -/
   f2 : w.refusal = some .shortFunds
+  /-- [s11] 원문: "수표를 작성 발행케 하였던 것이라는 사실" -/
+  f3 : w.act = some .delivered
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ RefusedForListedCause w := by
-  exact ⟨by simp [Drawer, hf.f1], Or.inl hf.f2⟩
+theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w ∧ RefusedForListedCause w := by
+  exact ⟨by simp [Drawer, hf.f1], hf.f3, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -42,10 +44,11 @@ theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ RefusedForL
 def model : World :=
   { World.base with
     role := some .corpSigner
-    refusal := some .shortFunds }
+    refusal := some .shortFunds
+    act := some .delivered }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

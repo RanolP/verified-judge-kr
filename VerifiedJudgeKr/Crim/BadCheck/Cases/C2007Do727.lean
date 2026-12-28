@@ -51,6 +51,8 @@ namespace I2
 
 법원의 결론: 그 조항의 죄가 성립하지 않는다
 [s11] 원문: "발행으로 보지 아니한 원심의 조치는 정당하고"
+
+**미증명** (no_facts): 정정한 사람이 누구인지와 그 수표에 대한 결론을 말하는 구절이 없다. 법원은 정정이 발행이 아니라는 데까지만 말했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -60,10 +62,11 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "액면금액 및 발행일자 정정" -/
   f2 : w.act = some .corrected
 
-theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
-  exact not_offense_of_not_issued w (Or.inl hf.f1) (by simp [Issued, hf.f2])
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ Issued w := by
+  simp [Issued, hf.f2]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

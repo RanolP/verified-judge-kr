@@ -29,8 +29,8 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
-  /-- [s20] 원문: "발행일란의 발행 연월일 중 월의 기재가 없어 결국 발행일의 기재가 없는 수표" -/
-  f2 : w.faceDate = some .blank
+  /-- [s10] 원문: "각 발행일란을 " 1982년 월 4일" 로 기재하고" -/
+  f2 : w.faceDate = some .notADate
 
 theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
   exact not_offense_of_not_presented w hf.f1 (by simp [PresentedInTime, hf.f2])
@@ -40,7 +40,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    faceDate := some .blank }
+    faceDate := some .notADate }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

@@ -98,13 +98,6 @@
      "src": "s6",
      "quote": "1963.11.22에 예금부족으로 거래은행이던 중소기업은행 광주지점으로부터 거래정지당한 사실",
      "prop": "w.suspendedOn = some 19631122"
-    },
-    {
-     "name": "f5",
-     "src": "s7",
-     "quote": "본건수표가 그 발행된후 인 1963.11.22에 거래은행으로부터 거래 정지됨으로서",
-     "prop": "w.groundFound = some false",
-     "note": "거래정지가 발행 뒤라는 사실이다. 다툰 것은 그런 수표가 제2조 제2호에 드는지라는 해석이다."
     }
    ],
    "assessments": [],
@@ -112,13 +105,13 @@
     "suspension_after_issue"
    ],
    "note": "거래정지처분이 발행보다 뒤라는 것은 날짜로 계산했다. 법원은 일반사면으로 면소된다고도 했는데 사면은 다루지 않았다.",
-   "model": "charge := .oldIllegal\nillegalKind := some .afterSuspension\nactDate := some 19630930\nsuspendedOn := some 19631122\ngroundFound := some false",
+   "model": "charge := .oldIllegal\nillegalKind := some .afterSuspension\nactDate := some 19630930\nsuspendedOn := some 19631122",
    "status": "proved",
    "same_case_doctrine": [
     "suspension_after_issue"
    ],
    "goal": "¬ Offense w",
-   "proof": "intro ⟨_, o⟩\nsimp only [hf.f1] at o\nhave g := o.2.2.1\nrcases hf.f3 with h | h | h | h <;> simp [IllegalGround, hf.f2, hf.f4, hf.f5, h] at g"
+   "proof": "intro ⟨_, o⟩\nsimp only [hf.f1] at o\nhave g := o.2.2.1\nrcases hf.f3 with h | h | h | h <;> simp [IllegalGround, hf.f2, hf.f4, h] at g"
   }
  ]
 }

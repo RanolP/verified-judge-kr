@@ -25,26 +25,29 @@ namespace I1
 **미증명** (other): 순환: 미필적 예견과 신뢰의 정당한 이유가 다툰 점인데, 판결문에는 그에 대한 원심의 결론만 있고 근거 사실이 없다. 제시기간과 지급거절 사유를 말하는 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
   /-- [s15] 원문: "피고인이 이 사건 수표(수표번호 마가10155380호. 액면금액 4억 원)를 발행할 때에" -/
   f2 : w.act = some .delivered
+  /-- [s15] 원문: "피고인이 이 사건 수표(수표번호 마가10155380호. 액면금액 4억 원)를 발행할 때에" -/
+  f3 : w.role = some .issuer
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Issued w := by
-  exact hf.f2
+theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w := by
+  exact ⟨by simp [Drawer, hf.f3], hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    act := some .delivered }
+    act := some .delivered
+    role := some .issuer }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

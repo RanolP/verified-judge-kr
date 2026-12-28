@@ -244,16 +244,26 @@
      "src": "s29",
      "quote": "피고인 1이 이 사건 당좌수표를 발행함에 있어",
      "prop": "w.act = some .delivered"
+    },
+    {
+     "name": "f3",
+     "src": "s29",
+     "quote": "피고인 1이 이 사건 당좌수표를 발행함에 있어",
+     "prop": "w.role = some .issuer"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "charge := .dishonor\nact := some .delivered",
+   "model": "charge := .dishonor\nact := some .delivered\nrole := some .issuer",
    "note": "피고인 1에 관한 쟁점이다.",
    "unproved_kind": "other",
    "unproved_reason": "순환: 다툰 점이 발행 당시의 예견(당좌예금의 확보책 유무)인데, 자금사정이 파탄상태였다는 사정에서 예견을 끌어내는 규칙이 없고 법원의 판단을 받으면 결론을 되풀이한다. 제시일·지급거절 사유의 구절도 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "Drawer w ∧ Issued w",
+    "proof": "exact ⟨by simp [Drawer, hf.f3], hf.f2⟩"
+   }
   }
  ]
 }
