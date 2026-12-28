@@ -44,7 +44,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ ExcludedUnits w ∧ w.schoolPayer = some .seller ∧ ∃ n, w.households = some n ∧ 300 ≤ n := by
-  exact ⟨by simp [ExcludedUnits, hf.f4, hf.f6], hf.f5, 748, hf.f2, by decide⟩
+  exact ⟨by simp [ExcludedUnits, NoIncreaseRenewal, hf.f4, hf.f6], hf.f5, 748, hf.f2, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 

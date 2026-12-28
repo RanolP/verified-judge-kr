@@ -19,11 +19,11 @@ namespace I1
 /-!
 ## 쟁점 96누12337-1 — 검증용(사후 검증)
 
-법원의 결론: 개발부담금 부과 대상이다(또는 다툰 요건을 갖췄다)
+법원의 결론: 개발부담금 부과 대상 사업의 요건을 갖췄다(또는 다툰 요건을 갖췄다)
 [s9] 원문: "원고가 시행한 이 사건 개발사업은 부담금의 부과대상인 개발사업에 해당하는 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "농가용 창고건립을 위한 부지조성을 목적으로 하는 토지형질변경허가" -/
   f1 : w.kind = some .landForming
@@ -39,11 +39,9 @@ structure Findings (w : World) : Prop where
   f6 : w.landWork = some true
   /-- [s8] 원문: "1994. 12. 12. 피고로부터 준공검사를 받은 사실" -/
   f7 : w.doneBeforeAct ≠ some true
-  /-- [s8] 원문: "농가용 창고건립을 위한 부지조성을 목적으로" -/
-  f8 : w.rentalPart ≠ some true
 
 theorem holding (w : World) (hf : Findings w) : Covered w := by
-  refine ⟨?_, ⟨99000, 99200, ⟨19940516, hf.f2, Or.inr ⟨.otherUrban, hf.f4, by simp [threshold, ordinaryThreshold]⟩⟩, ?_, Or.inl (by decide)⟩, Or.inr ⟨19940516, hf.f2, by decide⟩, hf.f7, hf.f8⟩
+  refine ⟨?_, ⟨99000, 99200, ⟨19940516, hf.f2, Or.inr ⟨.otherUrban, hf.f4, by simp [threshold, ordinaryThreshold]⟩⟩, ?_, Or.inl (by decide)⟩, Or.inr ⟨19940516, hf.f2, by decide⟩, hf.f7, by simp [hf.f1]⟩
   · simp [KindMet, hf.f1, hf.f5, hf.f6]
   · simp [baseArea, hf.f1, hf.f3]
 
@@ -60,7 +58,7 @@ def model : World :=
     landWork := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

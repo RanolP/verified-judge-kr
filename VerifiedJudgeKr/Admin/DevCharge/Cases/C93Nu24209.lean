@@ -19,11 +19,11 @@ namespace I1
 /-!
 ## 쟁점 93누24209-1 — 검증용(사후 검증)
 
-법원의 결론: 처분이 삼은 부과 종료 시점이 옳다
+법원의 결론: 처분(또는 원심)이 삼은 부과 종료 시점이 옳다
 [s10] 원문: "이때를 개발사업완료시점으로 보아야 한다고 판단한 것은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "1993.6.11. 법률 제4563호로 개정되기 전의 것" -/
   f1 : w.oldActApplied = some true
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f3 : w.buyer = some .outsiders
   /-- [s10] 원문: "준공검사를 받기 전인 1990.10.25.에 공동주택의 분양이 완료되었으므로" -/
   f4 : w.saleEarlier = some true
+  /-- [s10] 원문: "공동주택의 분양이 완료되었으므로" -/
+  f5 : w.works = some .landAndBuilding
 
 theorem holding (w : World) (hf : Findings w) : EndSupported w := by
-  exact ⟨.sale, hf.f2, hf.f3, hf.f4, Or.inl (Or.inl hf.f1)⟩
+  exact ⟨.sale, hf.f2, hf.f3, hf.f4, Or.inl ⟨Or.inl hf.f1, hf.f5⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
     oldActApplied := some true
     assumedEnd := some .sale
     buyer := some .outsiders
-    saleEarlier := some true }
+    saleEarlier := some true
+    works := some .landAndBuilding }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

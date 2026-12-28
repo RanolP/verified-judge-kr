@@ -27,20 +27,20 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s36] 원문: "주택법에 따른 개발사업분과 같이 각호에 규정되지 않은 개발사업분" -/
-  f1 : w.renewalOrUrbanDev = some false
+  /-- [s10] 원문: "2020. 6. 12. 주택법 제15조 제1항에 따라" -/
+  f1 : w.schoolAct = some .original
   /-- [s10] 원문: "총 384세대의 아파트 5동을 건축하는 내용" -/
   f2 : w.households = some 384
 
 theorem holding (w : World) (hf : Findings w) : ¬ MustSubtractExisting w := by
-  simp [MustSubtractExisting, hf.f1]
+  simp [MustSubtractExisting, NoIncreaseRenewal, hf.f1]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    renewalOrUrbanDev := some false
+    schoolAct := some .original
     households := some 384 }
 
 theorem consistent : Findings model := by
@@ -75,8 +75,8 @@ structure Findings (w : World) : Prop where
   f5 : w.schoolImposed = some 20210616
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ListedProject w ∧ ∃ n, w.households = some n ∧ 300 ≤ n := by
-  refine ⟨?_, 384, hf.f4, by decide⟩
+theorem partial_holding (w : World) (hf : Findings w) : ListedProject w ∧ HouseholdsMet w := by
+  refine ⟨?_, 384, 20200612, 20200917, hf.f4, hf.f2, hf.f3, by decide⟩
   simp only [ListedProject, hf.f1]
   exact ⟨_, hf.f2, by decide⟩
 

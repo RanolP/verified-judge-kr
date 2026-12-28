@@ -232,10 +232,10 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "쟁점: 기존 가구 수를 어떤 기준으로 세는가",
-   "court_conclusion": "count_actual",
+   "court_conclusion": "count_wrong",
    "conclusion": {
-    "src": "s26",
-    "quote": "정비구역 내에 실제 거주하였던 가구 수를 기준으로 가구 수가 증가하였는지 여부를 산정하여야 한다"
+    "src": "s29",
+    "quote": "정비사업 전의 기존 가구 수에 세입자 가구를 일부 제외한 결과에 따라 원고에게 학교용지부담금을 부과한 것이다"
    },
    "findings": [
     {
@@ -266,14 +266,10 @@
    "doctrines_used": [
     "actual_residents"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 처분은 세입자 일부를 뺀 수로 셌고 법원은 그것이 틀렸다고 했다. CountRight는 처분이 실제 거주 가구 수로 셌을 때만 서므로, 증명하려면 countBasis를 법원의 해석 구절(s26)에서 받아야 한다. 센 기준이 잘못됐다는 목표가 규칙에 없어 그 부분만 부분 증명했다.",
-   "partial": {
-    "goal": "¬ CountRight w",
-    "proof": "simp [CountRight, hf.f2]"
-   },
+   "status": "proved",
    "model": "renewalOrUrbanDev := some true\ncountBasis := some .otherBasis\nhouseholds := some 1531\nschoolImposed := some 20180706",
+   "goal": "CountWrong w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
    "same_case_doctrine": [
     "actual_residents"
    ]

@@ -285,10 +285,9 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s36",
-     "quote": "주택법에 따른 개발사업분과 같이 각호에 규정되지 않은 개발사업분",
-     "prop": "w.renewalOrUrbanDev = some false",
-     "note": "이 사건 사업이 주택법에 따른 개발사업이라는 점(s9·s10·s23)은 다툼이 없고, 이 구절은 그 사업이 제3호·제5호의 도시개발사업·정비사업이 아니라고 말한다."
+     "src": "s10",
+     "quote": "2020. 6. 12. 주택법 제15조 제1항에 따라",
+     "prop": "w.schoolAct = some .original"
     },
     {
      "name": "f2",
@@ -302,8 +301,8 @@
     "exhaustive_exclusions"
    ],
    "status": "proved",
-   "proof": "simp [MustSubtractExisting, hf.f1]",
-   "model": "renewalOrUrbanDev := some false\nhouseholds := some 384",
+   "proof": "simp [MustSubtractExisting, NoIncreaseRenewal, hf.f1]",
+   "model": "schoolAct := some .original\nhouseholds := some 384",
    "same_case_doctrine": [
     "exhaustive_exclusions"
    ]
@@ -356,8 +355,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 단서가 주택법 사업분에 적용되지 않는다는 것(¬ ExcludedUnits)이 다툰 결론이라 전제로 받지 않았다. 조합원 분양분이 있다는 사실은 이 판결문에 없고(판결은 조합원 분양분을 따로 말하지 않고 주택법 사업분 전체에 단서가 적용되지 않는다고 했다), 기부채납 여부를 말한 구절도 없다.",
    "partial": {
-    "goal": "ListedProject w ∧ ∃ n, w.households = some n ∧ 300 ≤ n",
-    "proof": "refine ⟨?_, 384, hf.f4, by decide⟩\nsimp only [ListedProject, hf.f1]\nexact ⟨_, hf.f2, by decide⟩"
+    "goal": "ListedProject w ∧ HouseholdsMet w",
+    "proof": "refine ⟨?_, 384, 20200612, 20200917, hf.f4, hf.f2, hf.f3, by decide⟩\nsimp only [ListedProject, hf.f1]\nexact ⟨_, hf.f2, by decide⟩"
    },
    "model": "schoolAct := some .original\nschoolApproval := some 20200612\nsaleNotice := some 20200917\nhouseholds := some 384\nschoolImposed := some 20210616",
    "same_case_doctrine": []

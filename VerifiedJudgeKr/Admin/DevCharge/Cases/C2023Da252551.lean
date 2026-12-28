@@ -19,10 +19,10 @@ namespace I1
 /-!
 ## 쟁점 2023다252551-1 — 보정용
 
-법원의 결론: 정비구역에 실제 거주하던 가구 수로 센다
-[s26] 원문: "정비구역 내에 실제 거주하였던 가구 수를 기준으로 가구 수가 증가하였는지 여부를 산정하여야 한다"
+법원의 결론: 기존 가구 수를 실제 거주와 다른 기준으로 센 처분은 잘못됐다
+[s29] 원문: "정비사업 전의 기존 가구 수에 세입자 가구를 일부 제외한 결과에 따라 원고에게 학교용지부담금을 부과한 것이다"
 
-**미증명** (rule_gap): 순환: 처분은 세입자 일부를 뺀 수로 셌고 법원은 그것이 틀렸다고 했다. CountRight는 처분이 실제 거주 가구 수로 셌을 때만 서므로, 증명하려면 countBasis를 법원의 해석 구절(s26)에서 받아야 한다. 센 기준이 잘못됐다는 목표가 규칙에 없어 그 부분만 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: actual_residents
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,11 +36,10 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2018. 7. 6. 원고에게" -/
   f4 : w.schoolImposed = some 20180706
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ CountRight w := by
-  simp [CountRight, hf.f2]
+theorem holding (w : World) (hf : Findings w) : CountWrong w := by
+  exact ⟨hf.f1, hf.f2⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

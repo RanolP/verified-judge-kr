@@ -247,7 +247,7 @@
    ],
    "status": "proved",
    "goal": "DirectoryBreachOnly w",
-   "proof": "refine ⟨Or.inl hf.f1, fun b => ?_⟩\nhave h := b.2.2\nrw [hf.f2] at h\ncases h",
+   "proof": "refine ⟨Or.inl hf.f1, fun b => ?_⟩\nhave h := b.2.2.1\nrw [hf.f2] at h\ncases h",
    "model": "lateUnder14 := some true\nover5Years := some false",
    "same_case_doctrine": [
     "directory_period"

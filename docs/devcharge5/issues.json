@@ -9,7 +9,7 @@
  {
   "id": "97누3873-1",
   "case": "97누3873",
-  "set": "calibration",
+  "set": "validation",
   "old_expect": null,
   "old_note": "쟁점: 부과 대상 사업에 해당하는가"
  },
@@ -205,14 +205,14 @@
  {
   "id": "2015두37815-1",
   "case": "2015두37815",
-  "set": "validation",
+  "set": "calibration",
   "old_expect": null,
   "old_note": "쟁점: 부과 대상 사업에 해당하는가"
  },
  {
   "id": "2014두40531-1",
   "case": "2014두40531",
-  "set": "validation",
+  "set": "calibration",
   "old_expect": null,
   "old_note": "쟁점: 부과 대상 사업에 해당하는가"
  },
@@ -527,9 +527,9 @@
  {
   "id": "2016두40863-1",
   "case": "2016두40863",
-  "set": "validation",
+  "set": "calibration",
   "old_expect": null,
-  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+  "old_note": "쟁점: 기부채납한 시설의 가액을 개발비용으로 공제하는가"
  },
  {
   "id": "94누4981-1",

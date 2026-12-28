@@ -184,6 +184,13 @@
      "src": "s10",
      "quote": "준공검사를 받기 전인 1990.10.25.에 공동주택의 분양이 완료되었으므로",
      "prop": "w.saleEarlier = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "공동주택의 분양이 완료되었으므로",
+     "prop": "w.works = some .landAndBuilding",
+     "note": "공동주택(아파트)을 지어 분양한 사업이다."
     }
    ],
    "goal": "EndSupported w",
@@ -191,8 +198,8 @@
     "sale_no_transfer"
    ],
    "status": "proved",
-   "proof": "exact ⟨.sale, hf.f2, hf.f3, hf.f4, Or.inl (Or.inl hf.f1)⟩",
-   "model": "oldActApplied := some true\nassumedEnd := some .sale\nbuyer := some .outsiders\nsaleEarlier := some true",
+   "proof": "exact ⟨.sale, hf.f2, hf.f3, hf.f4, Or.inl ⟨Or.inl hf.f1, hf.f5⟩⟩",
+   "model": "oldActApplied := some true\nassumedEnd := some .sale\nbuyer := some .outsiders\nsaleEarlier := some true\nworks := some .landAndBuilding",
    "same_case_doctrine": []
   }
  ]

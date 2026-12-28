@@ -111,14 +111,14 @@
      "name": "f4",
      "src": "s8",
      "quote": "개정 전 시행령 제4조 제1항 제2호에서 규정하는",
-     "prop": "∃ z, w.zone = some z ∧ z ≠ .metroUrban",
-     "note": "다투지 않은 지역 구분이다. 제2호를 적용했으므로 제1호의 대도시 지역이 아니라는 것만 옮겼다. 다툰 것은 개정 전후 어느 시행령을 적용하는가다."
+     "prop": "w.zone = some .otherUrban ∨ w.zone = some .nonUrban",
+     "note": "제2호 지역이라는 것만 옮겼다(대도시·개발제한구역의 별도 호가 아니다)."
     }
    ],
    "assessments": [],
    "model": "kind := some .landForming\npermitDate := some 19930729\npermitArea := some 300800\nzone := some .nonUrban",
    "goal": "BelowAlone w",
-   "proof": "obtain ⟨z, hz, hne⟩ := hf.f4\nrefine ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨z, hz, ?_⟩⟩, by simp [baseArea, hf.f1, hf.f3], by decide⟩\ncases z <;> simp_all [threshold]",
+   "proof": "have hb : baseArea w = some 300800 := by simp [baseArea, hf.f1, hf.f3]\nrcases hf.f4 with hz | hz\n· exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩\n· exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩",
    "doctrines_used": [
     "permit_area"
    ],

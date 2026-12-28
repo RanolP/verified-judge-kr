@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 97누17902-1 — 검증용(사후 검증)
 
-법원의 결론: 개발부담금 부과 대상이 아니다
+법원의 결론: 개발부담금 부과 대상 사업의 요건을 갖추지 못했다
 [s8] 원문: "개발부담금 부과대상 규모인 3,300㎡에 미달하여 개발부담금 부과대상이 아니라는 취지로 판단한 것은 정당하고"
 -/
 
@@ -32,12 +32,13 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "공장부지로 조성될 토지 3,008㎡" -/
   f3 : w.permitArea = some 300800
   /-- [s8] 원문: "개정 전 시행령 제4조 제1항 제2호에서 규정하는" -/
-  f4 : ∃ z, w.zone = some z ∧ z ≠ .metroUrban
+  f4 : w.zone = some .otherUrban ∨ w.zone = some .nonUrban
 
 theorem holding (w : World) (hf : Findings w) : BelowAlone w := by
-  obtain ⟨z, hz, hne⟩ := hf.f4
-  refine ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨z, hz, ?_⟩⟩, by simp [baseArea, hf.f1, hf.f3], by decide⟩
-  cases z <;> simp_all [threshold]
+  have hb : baseArea w = some 300800 := by simp [baseArea, hf.f1, hf.f3]
+  rcases hf.f4 with hz | hz
+  · exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩
+  · exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩
 
 #assert_no_extra_axioms holding
 

@@ -53,7 +53,7 @@ def model : World :=
     schoolPayer := some .seller }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ExcludedUnits]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ExcludedUnits, NoIncreaseRenewal]
 
 #assert_no_extra_axioms consistent
 

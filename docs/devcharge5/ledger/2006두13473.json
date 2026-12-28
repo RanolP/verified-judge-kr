@@ -90,12 +90,6 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s8",
-     "quote": "농협법이 새로이 제정되어 2000. 7. 1.부터 시행되고 있는",
-     "prop": "w.coopExemptionLaw = some 20000701"
-    },
-    {
-     "name": "f2",
      "src": "m1",
      "quote": "구 개발이익환수에 관한 법률 시행령(1994. 9. 1. 대통령령 제14373호로 개정되기 전의 것) 제5조",
      "prop": "∃ l, w.levyReliefLaw = some l ∧ l < 19940901",
@@ -106,10 +100,10 @@
    "doctrines_used": [
     "later_law_first"
    ],
-   "status": "proved",
-   "goal": "CoopExempt w",
-   "proof": "obtain ⟨l, hl, hlt⟩ := hf.f2\nexact ⟨20000701, l, hf.f1, hl, Nat.lt_trans hlt (by decide)⟩",
-   "model": "coopExemptionLaw := some 20000701\nlevyReliefLaw := some 19930812",
+   "status": "unproved",
+   "model": "levyReliefLaw := some 19930812",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 다툰 것이 바로 어느 면제 조항이 신법인지다. 원심은 면제 규정이 1961년부터 있었다고 보았고 대법원은 새로 제정된 농협법의 시행일(2000. 7. 1.)을 기준으로 삼았다. 그 날짜를 면제 조항의 시행일로 받으면 다툰 판단을 전제로 받는 것이 된다.",
    "same_case_doctrine": [
     "later_law_first"
    ]

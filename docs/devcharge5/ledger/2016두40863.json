@@ -296,7 +296,7 @@
    "id": "2016두40863-1",
    "set": "validation",
    "old_expect": null,
-   "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가",
+   "old_note": "쟁점: 기부채납한 시설의 가액을 개발비용으로 공제하는가",
    "court_conclusion": "cost_no",
    "conclusion": {
     "src": "s48",
@@ -326,16 +326,42 @@
      "src": "s9",
      "quote": "2008. 5. 16. 피고로부터 울산 북구 (주소 1 생략) 외 16필지 합계 34,054㎡에 430세대 규모의 아파트를 신축하는 내용의 주택건설사업계획승인을 받았고",
      "prop": "w.permitDate = some 20080516"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "피고는 2011. 6. 15. 이러한 분양가격으로 원고의 입주자모집 승인을 하였다",
+     "prop": "w.approvedSalePrice = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "개별공시지가를 기준으로 종료시점지가 및 개시시점지가를 산정한 후",
+     "prop": "w.valuedBySalePrice = some false"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "2013. 11. 25. 사용검사를 받은",
+     "prop": "w.projectEnd = some 20131125"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "donation_in_price"
+   ],
    "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "규칙의 Deductible은 기부채납을 마쳤고 인가 조건에 따른 것이면 공제한다고 하므로 이 사실들(f1~f3)에서 법원과 반대인 공제가 나온다. 구 시행령 제12조 제1항 제6호 괄호 규정(분양 등 처분가격에 시설 가액이 포함된 사업은 처분가격을 종료시점지가로 산정하는 경우에만 공제)이 규칙에 없다.",
-   "model": "costKind := some .donation\nspent := some true\nbyLawOrCondition := some true\npermitDate := some 20080516",
+   "model": "costKind := some .donation\nspent := some true\nbyLawOrCondition := some true\npermitDate := some 20080516\napprovedSalePrice := some true\nvaluedBySalePrice := some false\nprojectEnd := some 20131125",
    "note": "쟁점 목록의 이름은 \"실제 매입가액으로 개시시점 지가를 산정하는가\"지만 판결이 스스로 밝힌 쟁점은 기부채납시설 가액을 개발비용에서 제외하는지다(s13). 개시시점지가를 개별공시지가로 산정한 것은 다투지 않은 전제였다(s10, s47). 그래서 결론은 판결문의 실제 쟁점에 따라 cost_no로 적었다.",
-   "same_case_doctrine": []
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 분양가격에 기부채납시설 가액이 모두 들어 있는지가 다툰 점이다(원심은 일부가 빠졌다고 보았다). 이례적인 사정이 없다는 평가(s46)를 전제로 받아야 결론이 나오므로, 그 평가를 조건으로 한 부분만 증명했다.",
+   "partial": {
+    "goal": "¬ w.notPassedOn → w.oldActApplied ≠ some true → ¬ Deductible w",
+    "proof": "intro h1 h2\nsimp [Deductible, OldAct, hf.f1, hf.f2, hf.f3, hf.f5, hf.f6, hf.f7, h1, h2]"
+   },
+   "same_case_doctrine": [
+    "donation_in_price"
+   ]
   }
  ]
 }

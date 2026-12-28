@@ -309,7 +309,7 @@
     "proof": "exact ⟨ha.a1, hf.f3, 384, hf.f2, by decide⟩"
    },
    "model": "schoolAct := some .original\nhouseholds := some 384\nschoolPayer := some .seller",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ExcludedUnits]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ExcludedUnits, NoIncreaseRenewal]",
    "note": "기존 세대 162세대를 빼야 한다는 부분은 상고심 2023두48445가 파기했다. 여기서는 부과할 수 있다는 결론만 옮겼다.",
    "same_case_doctrine": []
   }

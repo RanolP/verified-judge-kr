@@ -105,19 +105,11 @@
    ],
    "assessments": [],
    "model": "kind := some .landCategory\nbuilt := some true\nlandWork := some false",
-   "doctrines_used": [
-    "building_alone"
-   ],
+   "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 지목변경 사업(구 제10호)에도 절토·성토·정지 등 토지에 대한 개발행위가 있어야 한다고 보아 대상이 아니라고 했다. 규칙의 지목변경 사업은 98두18619에 따라 물리적 개발행위를 묻지 않으므로 landWork가 없다는 사실로는 ¬ KindMet이 나오지 않는다. \"이미 대지로 사용되어 오던\" 토지라는 인정은 있으나 주유소 건축으로 지목이 바뀌지 않았다고는 말하지 않아 categoryChanged도 옮길 수 없다. 형질변경 사업으로 보더라도 요건을 갖추지 못한다는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "¬ KindMet { w with kind := some .landForming }",
-    "proof": "simp [KindMet, hf.f3]"
-   },
-   "same_case_doctrine": [
-    "building_alone"
-   ]
+   "unproved_reason": "법원은 토지 개발행위가 없는 건축은 지목변경 사업(구 제10호)이 아니라고 했다. 이 법리는 98두18619 전원합의체 판결로 폐기됐다. 규칙은 폐기된 법리를 담지 않으므로 이 결론은 증명하지 않는다.",
+   "same_case_doctrine": []
   }
  ]
 }

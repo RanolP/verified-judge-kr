@@ -144,10 +144,10 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "규칙(제5호)은 매입가격이 취득세·등록세의 과세표준이 됐을 것(taxBase)과 사인에게서 샀을 것(acquisition), 매입가액이 인정됐을 것(priceShown)을 함께 요구하는데, 판결문에 나머지 토지들에 관한 그 구절이 없다. 다툰 요건인 \"부과개시시점 이전에 매입\"만 사실에서 부분 증명했다.",
+   "unproved_reason": "규칙(제5호)은 매입가격이 취득세·등록세의 과세표준이 됐을 것(taxBase)과 매입가액이 인정됐을 것(priceShown)을 함께 요구하는데, 판결문에 나머지 토지들에 관한 그 구절이 없다. 다툰 요건인 \"부과개시시점 이전에 매입\"만 사실에서 부분 증명했다.",
    "partial": {
     "goal": "BoughtBefore w ∧ w.normalPrice",
-    "proof": "exact ⟨Or.inr ⟨hf.f1, hf.f2⟩, ha.a1⟩"
+    "proof": "exact ⟨Or.inr ⟨hf.f1, Or.inl hf.f2⟩, ha.a1⟩"
    },
    "model": "contractBefore := some true\npaidAsAgreed := some true\nnormalPrice := True",
    "note": "이 쟁점의 세계는 피고의 상고가 기각되어 결론이 확정된 \"나머지 토지들\"이다. (지번 1)·(지번 2) 토지는 계약이 개시시점 이전이면 \"매입한 경우\"에 해당하지 않는다고 할 수 없다며 파기환송되어(s15) 매입가액으로 산정할지의 결론이 나지 않았다.",

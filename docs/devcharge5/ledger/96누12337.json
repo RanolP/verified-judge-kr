@@ -142,13 +142,6 @@
      "quote": "1994. 12. 12. 피고로부터 준공검사를 받은 사실",
      "prop": "w.doneBeforeAct ≠ some true",
      "note": "1994. 12. 12. 준공된 사업이므로 1990. 1. 1. 전에 끝난 사업이 아니다."
-    },
-    {
-     "name": "f8",
-     "src": "s8",
-     "quote": "농가용 창고건립을 위한 부지조성을 목적으로",
-     "prop": "w.rentalPart ≠ some true",
-     "note": "창고 부지를 조성한 사업이므로 임대주택 부분이 아니다."
     }
    ],
    "assessments": [],
@@ -158,7 +151,7 @@
     "permit_area"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ⟨99000, 99200, ⟨19940516, hf.f2, Or.inr ⟨.otherUrban, hf.f4, by simp [threshold, ordinaryThreshold]⟩⟩, ?_, Or.inl (by decide)⟩, Or.inr ⟨19940516, hf.f2, by decide⟩, hf.f7, hf.f8⟩\n· simp [KindMet, hf.f1, hf.f5, hf.f6]\n· simp [baseArea, hf.f1, hf.f3]",
+   "proof": "refine ⟨?_, ⟨99000, 99200, ⟨19940516, hf.f2, Or.inr ⟨.otherUrban, hf.f4, by simp [threshold, ordinaryThreshold]⟩⟩, ?_, Or.inl (by decide)⟩, Or.inr ⟨19940516, hf.f2, by decide⟩, hf.f7, by simp [hf.f1]⟩\n· simp [KindMet, hf.f1, hf.f5, hf.f6]\n· simp [baseArea, hf.f1, hf.f3]",
    "same_case_doctrine": []
   }
  ]

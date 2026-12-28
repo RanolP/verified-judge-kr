@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : DirectoryBreachOnly w := by
   refine ⟨Or.inl hf.f1, fun b => ?_⟩
-  have h := b.2.2
+  have h := b.2.2.1
   rw [hf.f2] at h
   cases h
 

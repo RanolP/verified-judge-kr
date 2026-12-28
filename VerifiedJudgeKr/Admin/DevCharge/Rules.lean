@@ -12,8 +12,10 @@ import VerifiedJudgeKr.Basic
 2. **평가적 원시 술어**(`World`의 `Prop` 필드): 원자 사실로 풀지 못한 판단. 판례 파일의 `Assessments`에만 쓴다.
 3. **법령 규칙**(이 파일의 `def`). 판례 법리에서 온 것은 `[법리]`로 표시하고 출처를 `rules.json`에 적는다.
 
-부정 결론은 그 결론을 막는 사실이 인정된 때에만 끌어낼 수 있게 했다. 판결문이 침묵한 필드(`none` 또는 전제 없음)에서는
-`Covered`도 `¬ Covered`도 나오지 않는다. 요건 하나만 판단한 쟁점은 약한 목표로 따로 센다.
+판례 정리는 `Findings w`를 만족하는 모든 `w`에 관한 것이라, 판결문이 말하지 않은 필드는 `none`이 아니라 임의의 값이다.
+그래서 침묵에서는 `Covered`도 `¬ Covered`도 나오지 않는다. 다만 `필드 = none`을 전제로 적으면 `¬ Covered` 같은 부정이
+저절로 서므로 그런 전제는 쓰지 않는다(`rules.json`의 `whole_text_fields`가 비어 있다). 요건 하나만 판단한 쟁점은
+약한 목표로 따로 센다.
 
 다루지 않는 것: 토지보상·환매, 재건축 조합의 설립·운영, 양도소득세·취득세, 가산금·체납처분, 처분의 당연무효,
 표준지 선정과 비준율(지가 산정의 당부), 부담금 액수의 계산. 사람 검토 전이다.
@@ -120,7 +122,7 @@ inductive Acquisition
   | auction
   /-- 지방자치단체나 공공기관이 매입. -/
   | byPublicBody
-  /-- 공익사업법(토지수용법)에 따른 수용재결로 취득. -/
+  /-- 공익사업법(토지수용법)에 따른 협의 또는 수용으로 취득(그 법의 절차를 거친 것. 임의 매수는 아니다). -/
   | expropriation
   deriving Repr, DecidableEq
 
@@ -169,6 +171,10 @@ inductive UnitKind
   | renewalCashOut
   /-- 주택법상 지역·직장주택조합의 조합원 분양분. -/
   | housingUnionMember
+  /-- 주거환경개선사업분(제4호). -/
+  | improvement
+  /-- 리모델링주택조합 구성원 분양분(제6호). -/
+  | remodelingMember
   deriving Repr, DecidableEq
 
 /-- 정비사업 전 가구(세대) 수를 세는 기준. -/
@@ -204,6 +210,8 @@ structure World where
   changedArea : Option Nat
   /-- 함께 셈할지 문제 된 다른 사업(연접한 토지나 공동시행자 몫)의 면적. -/
   otherArea : Option Nat
+  /-- 그 다른 사업이 법 시행 전에 끝났거나 징수하지 않는 기간에 인가받아 합산할 수 없는 것인지. -/
+  otherExcluded : Option Bool
   /-- 다른 사업과 사업시행자가 동일인인지(1993. 8. 12. 이후는 배우자·직계존비속 포함). -/
   sameEntity : Option Bool
   /-- 두 사업구역이 물리적으로 맞닿아 있는지. -/
@@ -258,14 +266,16 @@ structure World where
   /-- 실제 매입가액이 얼마인지 인정됐는지. -/
   priceShown : Option Bool
   acquisition : Option Acquisition
-  /-- 매매계약을 부과 개시 시점 전에 맺었는지. -/
+  /-- 매매계약을 부과 개시 시점 이전(같은 날 포함)에 맺었는지. -/
   contractBefore : Option Bool
-  /-- 매매대금을 모두 부과 개시 시점 전에 치렀는지. -/
+  /-- 매매대금을 모두 부과 개시 시점 이전에 치렀는지. -/
   paidBefore : Option Bool
   /-- 계약에서 약정한 금액대로 대금이 지급됐는지. -/
   paidAsAgreed : Option Bool
   /-- 그 매입가격이 취득세(또는 등록세)의 과세표준이 됐는지. -/
   taxBase : Option Bool
+  /-- 시행령이 열거한 법인 등의 장부에 기록된 매입가격인지(시행령 제11조 제5항 제2호). -/
+  bookPrice : Option Bool
   /-- [평가] 그 매입가액이 개발이익이 들어 있지 않은 정상적인 거래가격이다. -/
   normalPrice : Prop
   -- 개발비용
@@ -276,6 +286,12 @@ structure World where
   byLawOrCondition : Option Bool
   /-- 행정청의 요구로 부담한 것인지. -/
   demanded : Option Bool
+  /-- 국가·지방자치단체의 인가 등을 받은 분양가격으로 처분하는 사업인지(시행령 제11조 제1항 각 호). -/
+  approvedSalePrice : Option Bool
+  /-- 처분가격을 종료시점 지가로(매입가격을 개시시점 지가로) 산정했는지. -/
+  valuedBySalePrice : Option Bool
+  /-- [평가] 분양가격이 조성원가에도 못 미치는 등 기부한 시설의 가액이 분양가격에 들어 있지 않은 이례적인 사정이 있다. -/
+  notPassedOn : Prop
   /-- [평가] 원래 지방자치단체 등이 설치하거나 비용을 부담할 사항이다. -/
   publicDuty : Prop
   /-- [평가] 그 개발사업의 시행과 관련하여 지출된 비용이다. -/
@@ -287,6 +303,8 @@ structure World where
   preNoticeDefect : Option Bool
   /-- 부과 고지할 수 있는 날부터 5년이 지난 뒤 부과했는지(제15조 제2항). -/
   over5Years : Option Bool
+  /-- 재결이나 판결이 확정된 날부터 1년 안에 한 정정 부과인지(제15조 제2항 후문). -/
+  correctionAfterRuling : Option Bool
   -- 다른 법률의 부과금 면제
   /-- 조합의 부과금 면제를 정한 법률 조항의 (개정) 시행일. -/
   coopExemptionLaw : Option Date
@@ -345,15 +363,16 @@ def specialThreshold : Zone → Nat
 
 /-- 인가일과 지역에 따른 최소 면적. 확인하지 못한 경우는 `none`이다.
 * 1992. 8. 25. 전: 3,300㎡(93누20337, 95누10464).
-* 1992. 8. 25.~1993. 8. 11.: 제2호의 3,300㎡만 확인했다(97누17902). 제1호로 보이는 대도시는 `none`.
+* 1992. 8. 25.~1993. 8. 11.: 제2호의 3,300㎡만 확인했다(97누17902). 다른 호일 수 있는 대도시와 개발제한구역은 `none`.
 * 2017. 1. 1.~2019. 12. 31.: 제4조의2.
 * 2023. 9. 1.~2024. 12. 31.: 제4조의3. 수도권 밖에만 적용하므로 지역을 모르면 `none`. -/
 def threshold (permit : Date) (z : Zone) (capital : Option Bool) : Option Nat :=
   if permit < 19920825 then some 330000
   else if permit < 19930812 then
     match z with
-    | .metroUrban => none
-    | _ => some 330000
+    | .otherUrban => some 330000
+    | .nonUrban => some 330000
+    | _ => none
   else if 20170101 ≤ permit ∧ permit ≤ 20191231 then some (specialThreshold z)
   else if 20230901 ≤ permit ∧ permit ≤ 20241231 then
     match capital with
@@ -378,27 +397,30 @@ def baseArea (w : World) : Option Nat :=
 def Adjoining (w : World) : Prop := w.touching = some true ∨ w.oneLandSocially
 
 /-- 연접한 토지에 사실상 분할하여 시행한 하나의 사업이다(법 제5조 제2항, 시행령 제4조 제1항 후단).
-"5년 이내" 요건은 1993. 8. 12. 이후 인가에만 묻는다. [법리] 형식이 아니라 실질로 본다(94누2459, 2000두2167). -/
+동일인과 "5년 이내" 요건은 1993. 8. 12. 이후 인가에만 묻는다. [법리] 형식이 아니라 실질로 보고, 옛 시행령에서는 사업주체가
+같은지만으로 정하지 않는다(94누2459, 2000두2167). -/
 def SplitProject (w : World) : Prop :=
-  w.sameEntity = some true ∧ Adjoining w ∧ w.splitInSubstance ∧
-    (∀ d, w.permitDate = some d → 19930812 ≤ d → w.within5Years = some true)
+  Adjoining w ∧ w.splitInSubstance ∧
+    (∀ d, w.permitDate = some d → 19930812 ≤ d → w.sameEntity = some true ∧ w.within5Years = some true)
 
 /-- 다른 면적과 합산한다: 분할 시행이거나, [법리] 여럿이 하나의 사업을 공동으로 시행했다(93누20337, 95누10464). -/
 def Combined (w : World) : Prop := SplitProject w ∨ w.jointOperation
 
-/-- 규모 요건을 갖췄다. -/
+/-- 규모 요건을 갖췄다. [법리] 법 시행 전에 끝난 연접 사업의 면적은 합산하지 않는다(94누2459). 징수하지 않는 기간에
+인가받은 사업도 같다(대통령령 제20878호 부칙 제4조). -/
 def SizeMet (w : World) : Prop :=
   ∃ t a, MinArea w t ∧ baseArea w = some a ∧
-    (t ≤ a ∨ (Combined w ∧ ∃ b, w.otherArea = some b ∧ t ≤ a + b))
+    (t ≤ a ∨ (Combined w ∧ w.otherExcluded ≠ some true ∧ ∃ b, w.otherArea = some b ∧ t ≤ a + b))
 
 /-- 그 사업만의 면적이 최소 면적에 못 미친다(합산할 사업이 있는지는 말하지 않는다). -/
 def BelowAlone (w : World) : Prop :=
   ∃ t a, MinArea w t ∧ baseArea w = some a ∧ a < t
 
 /-- 사업의 종류 요건을 갖췄다.
-* 형질변경: 허가를 받아 형질을 바꾸는 공사를 했다. [법리] 별도 허가가 필요 없는 건축만으로는 아니다(97누3873).
+* 형질변경: 허가를 받아 형질을 바꾸는 공사를 했다(별표 1).
 * 주택건설: [법리] 사업계획승인 대상이어도 대지조성을 수반해야 한다(99두8770, 2008두3968, 2014두43349).
-* 지목변경: 건축으로 지목이 바뀌면 된다. 1993. 8. 12. 신설. [법리] 물리적 개발행위는 필요 없다(98두18619). -/
+* 지목변경: 건축으로 지목이 바뀌면 된다. 1993. 8. 12. 신설. [법리] 물리적 개발행위는 필요 없다(98두18619 전원합의체.
+  반대로 본 97누3873은 이 판결로 폐기됐다). -/
 def KindMet (w : World) : Prop :=
   match w.kind with
   | some .landForming => w.landPermit = some true ∧ w.landWork = some true
@@ -412,9 +434,11 @@ def KindMet (w : World) : Prop :=
 def AfterAct (w : World) : Prop :=
   w.doneBeforeAct = some false ∨ ∃ d, w.permitDate = some d ∧ 19900101 ≤ d
 
-/-- 개발부담금 부과 대상 사업이다. -/
+/-- 개발부담금 부과 대상 사업의 요건을 갖췄다(종류·규모·시행 시기, 임대주택 제외).
+국가·지방자치단체 시행 사업의 부과 제외(제7조 제1항), 감면, 징수하지 않는 기간(`Waived`)은 여기서 말하지 않는다. -/
 def Covered (w : World) : Prop :=
-  KindMet w ∧ SizeMet w ∧ AfterAct w ∧ w.doneBeforeAct ≠ some true ∧ w.rentalPart ≠ some true
+  KindMet w ∧ SizeMet w ∧ AfterAct w ∧ w.doneBeforeAct ≠ some true ∧
+    (w.kind = some .housing → w.rentalPart ≠ some true)
 
 /-- 인가 시기에 따라 징수하지 않는 사업이다(법률 제9045호 부칙 제4조: 수도권 밖 2002. 1. 1.~2005. 12. 31.,
 수도권 2004. 1. 1.~2005. 12. 31. 인가). 같은 부칙 제3조(1999. 12. 31. 이전 인가의 면제)는 제5572호 시행 당시
@@ -467,7 +491,8 @@ def NotLiableByPosition (w : World) : Prop := ∃ p, w.position = some p ∧ def
 개정규정을 적용한다(97누19328). -/
 
 /-- 사건 `e`가 준공인가보다 앞서 부과 종료 시점이 된다.
-* 분양: 옛 법률은 타인에게 분양하면 된다. [법리] 소유권 이전을 요구한 옛 시행령 제8조 제2항은 무효이고(92누12841),
+* 분양: 옛 법률은 타인에게 분양하면 되지만, [법리] 토지만을 개발하는 사업이면 그때 개발이 사실상 끝나 있어야 한다
+  (99두8923이 옛 법률에도 같다고 했다). [법리] 소유권 이전을 요구한 옛 시행령 제8조 제2항은 무효이고(92누12841),
   준공 뒤의 분양은 해당하지 않으며(93누4069), 조합원에 대한 공급은 타인에 대한 분양이 아니다(97누9147).
   개정 법률은 토지만을 개발하고 사실상 개발이 끝난 토지를 양도한 경우다.
 * 착공: 사실상 조성이 끝난 토지에서 건축을 시작한 경우다. [법리] 옛 법률에서는 주택건설을 위한 대지조성에도
@@ -477,7 +502,7 @@ def NotLiableByPosition (w : World) : Prop := ∃ p, w.position = some p ∧ def
 def EndsEarlyBy (w : World) : EndEvent → Prop
   | .approval => False
   | .sale => w.buyer = some .outsiders ∧ w.saleEarlier = some true ∧
-      (OldAct w ∨ (NewAct w ∧ w.works = some .landOnly ∧ w.developedThen))
+      ((OldAct w ∧ w.works = some .landAndBuilding) ∨ (w.works = some .landOnly ∧ w.developedThen))
   | .buildStart => w.startEarlier = some true ∧ w.developedThen ∧
       (OldAct w ∨ (NewAct w ∧ w.works = some .landOnly))
   | .tempUse => NewAct w ∧ w.works = some .landAndBuilding ∧ w.tempUseEarlier = some true
@@ -494,15 +519,16 @@ def EndWrong (w : World) : Prop :=
 
 /-! ## 개시시점 지가의 매입가액 기준: 법 제10조 제3항 단서, 시행령 제11조 제5항(구 제9조 제5항) -/
 
-/-- 부과 개시 시점 전에 매입했다. [법리] 계약이 먼저면 대금 지급이 나중이어도 된다(2007두22382). 2008. 6. 29. 이후
-시행령은 약정한 금액대로 지급된 경우를 포함한다고 적는다. 약정대로 지급되지 않았다고 인정되면 계약만으로는 부족하다. -/
+/-- 부과 개시 시점 이전에 매입했다. [법리] 계약이 먼저면 대금 지급이 나중이어도 된다(2007두22382). 2008. 6. 29. 시행된
+시행령부터는 약정한 금액대로 지급된 경우를 포함한다고 적으므로, 그 뒤 끝난 사업에는 약정대로 지급됐을 것을 묻는다. -/
 def BoughtBefore (w : World) : Prop :=
-  w.paidBefore = some true ∨ (w.contractBefore = some true ∧ w.paidAsAgreed = some true)
+  w.paidBefore = some true ∨ (w.contractBefore = some true ∧
+    (w.paidAsAgreed = some true ∨ ∃ d, w.projectEnd = some d ∧ d < 20080629))
 
-/-- 제5호: 개시 시점 전에 매입했고, 매입가격이 취득세 과세표준이 됐으며,
+/-- 제5호: 개시 시점 이전에 매입해 매입가격이 취득세 과세표준이 됐거나, 열거된 법인 등의 장부에 기록된 매입가격이며,
 [법리] 개발이익이 들어 있지 않은 정상적인 거래가격이다(2010두23774, 2012두18783). -/
 def NormalPurchase (w : World) : Prop :=
-  w.acquisition = some .privateSale ∧ BoughtBefore w ∧ w.taxBase = some true ∧ w.normalPrice
+  ((BoughtBefore w ∧ w.taxBase = some true) ∨ w.bookPrice = some true) ∧ w.normalPrice
 
 /-- 실제 매입가액을 기준으로 개시시점 지가를 산정한다.
 * 1993. 8. 12. 전: 매입가격이 소명되면 된다. [법리] 제한한 옛 시행령 제9조 제5항은 무효다(93누7518, 93누10996).
@@ -523,20 +549,27 @@ def ActualPriceBase (w : World) : Prop :=
 
 /-- 개발비용으로 공제한다.
 * 부담금·기부채납은 관계 법령이나 인가 등의 조건에 따른 것이어야 한다. [법리] 원래 지방자치단체 등이 부담할 사항을
-  행정청의 요구로 부담했으면 같다(2002두8411). -/
+  행정청의 요구로 부담했으면 같다(2002두8411).
+* 기부채납 가액은, 인가 등을 받은 분양가격으로 처분하는 사업이면 처분가격을 종료시점 지가로 산정한 때만 공제한다
+  (1993. 8. 12. 이후 시행령, 현행 제12조 제1항 제5호 단서). [법리] 그런 사업의 분양가격에는 이례적인 사정이 없는 한 기부한 시설의
+  가액이 모두 들어 있다고 본다(2016두40863).
+취득·보유 세금, 벌과금, 3년이 넘은 개량비의 제외는 `related` 판단에 들어 있다. -/
 def Deductible (w : World) : Prop :=
   w.spent = some true ∧
   match w.costKind with
   | some .works => w.related
   | some .other => w.related
-  | some .donation => w.byLawOrCondition = some true
+  | some .donation => w.byLawOrCondition = some true ∧
+      (OldAct w ∨ w.approvedSalePrice = some false ∨ w.valuedBySalePrice = some true ∨ w.notPassedOn)
   | some .levy => w.byLawOrCondition = some true ∨ (w.demanded = some true ∧ w.publicDuty)
   | none => False
 
 /-! ## 결정·부과의 시기와 예정통지: 법 제14조, 제15조 제2항 -/
 
-/-- 부과권의 제척기간이 지났다(제15조 제2항. 1993. 8. 12. 신설. [법리] 2004두9982). -/
-def PeriodBar (w : World) : Prop := NewAct w ∧ ¬ OldAct w ∧ w.over5Years = some true
+/-- 부과권의 제척기간이 지났다(제15조 제2항. 1993. 8. 12. 신설. [법리] 2004두9982). 재결·판결 확정 뒤 1년 안의 정정 부과를
+허용한 후문은 뒤에 더해졌는데 시행일을 확인하지 못해, 그런 부과라고 인정되면 결론을 내지 않는다. -/
+def PeriodBar (w : World) : Prop :=
+  NewAct w ∧ ¬ OldAct w ∧ w.over5Years = some true ∧ w.correctionAfterRuling ≠ some true
 
 /-- 제14조의 기간이나 예정통지 위반이 있지만 그것만으로 처분이 위법하지 않다.
 [법리] 두 규정은 훈시규정이다(92누10562, 97누1211, 97누6636). 부과권의 제척기간이 지난 경우는 뺀다. -/
@@ -566,34 +599,55 @@ def ListedProject (w : World) : Prop :=
   | some .unseen => w.actListedThen
   | none => False
 
+/-- 세대 수가 늘지 않은 정비사업·도시개발사업이다(제5조 제1항 제3호·제5호). 근거 법률이 주택법뿐인 사업은 아니다. -/
+def NoIncreaseRenewal (w : World) : Prop :=
+  (w.schoolAct = some .added2002 ∨ w.schoolAct = some .unseen) ∧ w.renewalOrUrbanDev = some true ∧
+    w.householdsIncreased = some false
+
 /-- 부과 대상에서 빠지는 개발사업분이다(제5조 제1항 단서).
 * 이주용·임대주택: 제1호·제2호.
 * 정비사업 조합원분과 [법리] 현금청산분: 새로 공급되는 주택이 아니다(2017두30122).
-* 정비사업·도시개발사업의 결과 세대 수가 늘지 않은 경우: 제3호·제5호.
-[법리] 단서는 열거 규정이다. 주택법상 주택조합의 조합원분은 빠지지 않는다(2023두48445). -/
+* 정비사업·도시개발사업의 결과 세대 수가 늘지 않은 경우: 제3호·제5호. 주택법만에 따른 사업에는 적용되지 않는다.
+* 주거환경개선사업, 리모델링주택조합 구성원분: 제4호·제6호(신설된 때는 확인하지 못했다).
+[법리] 단서는 열거 규정이라 주택법에 따른 개발사업분에는 적용되지 않는다(2023두48445). -/
 def ExcludedUnits (w : World) : Prop :=
   w.unitKind = some .relocation ∨ w.unitKind = some .rental ∨ w.unitKind = some .renewalMember ∨
-  w.unitKind = some .renewalCashOut ∨
-  (w.renewalOrUrbanDev = some true ∧ w.householdsIncreased = some false)
+  w.unitKind = some .renewalCashOut ∨ w.unitKind = some .improvement ∨ w.unitKind = some .remodelingMember ∨
+  NoIncreaseRenewal w
 
 /-- 분양하는 자에게 부과했다. 2005. 3. 24. 법률 제7397호 전에는 분양받은 자가 의무자였고 그 규정은 위헌으로 결정됐다
 (헌법재판소 2005. 3. 31. 선고 2003헌가20). 개정규정은 시행 뒤 분양공고가 승인된 사업분부터 적용한다. -/
 def SellerCharged (w : World) : Prop :=
-  w.schoolPayer = some .seller ∧ ∀ d, w.saleNotice = some d → 20050324 ≤ d
+  w.schoolPayer = some .seller ∧ ∃ d, w.saleNotice = some d ∧ 20050324 ≤ d
 
-/-- 학교용지부담금을 부과할 수 있다. 300세대 기준은 2005. 3. 24. 법률 제7397호 부칙 제4항 전후의 100세대 규모
-기준을 조문으로 보지 못해 그 뒤의 것만 옮겼다. -/
+/-- 분양공고 승인일과 사업 승인일에 따른 최소 세대 수.
+* 2005. 3. 24. 전 승인된 사업: 300(법률 제7397호 부칙 제4항의 "종전의 규정").
+* 그 뒤 승인되고 2025. 6. 20.까지 분양공고 승인: 100(2014두47686, 2023두48445가 인용한 조문).
+* 2025. 6. 21. 이후 분양공고 승인: 300(현행 제2조 제2호, 법률 제20568호 부칙 제1조·제2조). -/
+def minHouseholds (approval notice : Date) : Nat :=
+  if approval < 20050324 then 300 else if notice < 20250621 then 100 else 300
+
+/-- 세대 수 요건을 갖췄다. 승인일이나 분양공고 승인일을 모르면 서지 않는다. -/
+def HouseholdsMet (w : World) : Prop :=
+  ∃ n a d, w.households = some n ∧ w.schoolApproval = some a ∧ w.saleNotice = some d ∧ minHouseholds a d ≤ n
+
+/-- 학교용지부담금의 부과 요건을 갖췄다. 부과는 재량이라([법리] 2023두48445) 처분이 적법하다는 뜻은 아니다.
+취학 인구 감소 지역, 노인복지주택, 무상공급, 현금 납부에 따른 면제(제5조 제5항 제2호~제5호)는 옮기지 않았다. -/
 def SchoolLevy (w : World) : Prop :=
-  ListedProject w ∧ (∃ n, w.households = some n ∧ 300 ≤ n) ∧ SellerCharged w ∧ ¬ ExcludedUnits w ∧
+  ListedProject w ∧ HouseholdsMet w ∧ SellerCharged w ∧ ¬ ExcludedUnits w ∧
     w.schoolSiteDonated ≠ some true
 
-/-- 증가한 세대만을 기준으로 산정해야 하는 사업이다(제5조 제1항 제3호·제5호).
-[법리] 그 밖의 사업에서는 기존 세대를 반드시 빼야 하는 것은 아니다(2023두48445). -/
-def MustSubtractExisting (w : World) : Prop := w.renewalOrUrbanDev = some true
+/-- 기존 세대 수를 이유로 부담금을 매기지 못하는 사업이다. 조문에서 기존 세대를 고려하도록 한 것은 세대 수가 늘지 않은
+정비사업·도시개발사업(제3호·제5호)뿐이다. [법리] 그 밖에는 기존 세대를 반드시 빼야 하는 것은 아니다(2023두48445). -/
+def MustSubtractExisting (w : World) : Prop := NoIncreaseRenewal w
 
 /-- 정비사업에서 기존 가구 수를 센 기준이 옳다. [법리] 실제 거주하던 가구 수로 센다(2020두49041, 2023다252551). -/
 def CountRight (w : World) : Prop :=
   w.renewalOrUrbanDev = some true ∧ w.countBasis = some .actualResidents
+
+/-- 정비사업에서 기존 가구 수를 실제 거주와 다른 기준으로 세었다. -/
+def CountWrong (w : World) : Prop :=
+  w.renewalOrUrbanDev = some true ∧ w.countBasis = some .otherBasis
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -629,6 +683,16 @@ theorem not_size_of_below (w : World) (hb : BelowAlone w) (hc : ¬ Combined w) :
   rcases h with h | h
   · omega
   · exact hc h.1
+
+/-- 그 사업만으로 면적이 모자라고 다른 사업이 합산할 수 없는 것이면 규모 요건을 갖추지 못한다. -/
+theorem not_size_of_excluded (w : World) (hb : BelowAlone w) (hx : w.otherExcluded = some true) : ¬ SizeMet w := by
+  obtain ⟨t, a, ht, ha, hlt⟩ := hb
+  intro ⟨t', a', ht', ha', h⟩
+  have := minArea_unique w ht ht'
+  rw [ha] at ha'; cases ha'
+  rcases h with h | h
+  · omega
+  · exact h.2.1 hx
 
 /-- 지위에 따른 원칙으로 의무자가 아니고 특별한 사정도 없으면 납부 의무자가 아니다. -/
 theorem not_liable_of_position (w : World) (h : NotLiableByPosition w) (hs : ¬ w.specialCircumstance) :
@@ -682,6 +746,7 @@ def World.base : World where
   categoryChanged := none
   changedArea := none
   otherArea := none
+  otherExcluded := none
   sameEntity := none
   touching := none
   within5Years := none
@@ -713,16 +778,21 @@ def World.base : World where
   paidBefore := none
   paidAsAgreed := none
   taxBase := none
+  bookPrice := none
   normalPrice := False
   costKind := none
   spent := none
   byLawOrCondition := none
   demanded := none
+  approvedSalePrice := none
+  valuedBySalePrice := none
+  notPassedOn := False
   publicDuty := False
   related := False
   lateUnder14 := none
   preNoticeDefect := none
   over5Years := none
+  correctionAfterRuling := none
   coopExemptionLaw := none
   levyReliefLaw := none
   schoolAct := none
@@ -761,7 +831,7 @@ example : ¬ OldAct { World.base with projectEnd := some 19930812 } := by simp [
 /-- 아무 사실도 모르면 부정의 사유(`BelowAlone`, `Waived`, `ExcludedUnits`, `EndWrong`, `PeriodBar`)도 서지 않는다. -/
 example : ¬ BelowAlone World.base := by simp [BelowAlone, MinArea, World.base]
 example : ¬ Waived World.base := by simp [Waived, World.base]
-example : ¬ ExcludedUnits World.base := by simp [ExcludedUnits, World.base]
+example : ¬ ExcludedUnits World.base := by simp [ExcludedUnits, NoIncreaseRenewal, World.base]
 example : ¬ EndWrong World.base := by simp [EndWrong, World.base]
 example : ¬ NotLiableByPosition World.base := by simp [NotLiableByPosition, World.base]
 
@@ -772,7 +842,7 @@ example : ∃ w : World, BelowAlone w ∧ Covered w := by
     landPermit := some true, otherArea := some 200000, jointOperation := True }, ?_, ?_⟩
   · exact ⟨330000, 200000, ⟨19910301, rfl, Or.inl ⟨by decide, rfl⟩⟩, rfl, by decide⟩
   · exact ⟨⟨rfl, rfl⟩, ⟨330000, 200000, ⟨19910301, rfl, Or.inl ⟨by decide, rfl⟩⟩, rfl,
-      Or.inr ⟨Or.inr trivial, 200000, rfl, by decide⟩⟩, Or.inr ⟨19910301, rfl, by decide⟩, by simp [World.base],
+      Or.inr ⟨Or.inr trivial, by simp [World.base], 200000, rfl, by decide⟩⟩, Or.inr ⟨19910301, rfl, by decide⟩, by simp [World.base],
       by simp [World.base]⟩
 
 /-- 징수하지 않는 기간의 경계(부칙 제4조). -/
@@ -782,6 +852,21 @@ example : Waived { World.base with permitDate := some 20040101, capitalRegion :=
   ⟨_, rfl, by decide, Or.inr ⟨rfl, by decide⟩⟩
 example : ¬ Waived { World.base with permitDate := some 20060101, capitalRegion := some false } := by
   simp [Waived, World.base]
+
+/-- 세대 수 기준의 경계. -/
+example : minHouseholds 20050323 20060101 = 300 := by decide
+example : minHouseholds 20050324 20060101 = 100 := by decide
+example : minHouseholds 20200101 20250620 = 100 := by decide
+example : minHouseholds 20200101 20250621 = 300 := by decide
+
+/-- 요건을 갖춘 사업이라도 징수하지 않는 기간에 인가받았을 수 있다. 그래서 `Covered`는 부과의 적법을 뜻하지 않는다. -/
+example : ∃ w : World, Covered w ∧ Waived w := by
+  refine ⟨{ World.base with
+    kind := some .landForming, permitDate := some 20050101, permitArea := some 200000, landWork := some true,
+    landPermit := some true, zone := some .nonUrban, capitalRegion := some false }, ?_, ?_⟩
+  · exact ⟨⟨rfl, rfl⟩, ⟨165000, 200000, ⟨20050101, rfl, Or.inr ⟨.nonUrban, rfl, by decide⟩⟩,
+      rfl, Or.inl (by decide)⟩, Or.inr ⟨20050101, rfl, by decide⟩, by simp [World.base], by simp⟩
+  · exact ⟨20050101, rfl, by decide, Or.inl ⟨rfl, by decide⟩⟩
 
 /-- 건축법·정비사업의 경계(2002. 12. 5.). -/
 example : ¬ ListedProject { World.base with schoolAct := some .added2002, schoolApproval := some 20021204 } := by

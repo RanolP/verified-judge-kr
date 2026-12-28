@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2006두8020-1 — 보정용
 
-법원의 결론: 개발부담금 부과 대상이 아니다
+법원의 결론: 개발부담금 부과 대상 사업의 요건을 갖추지 못했다
 [s8] 원문: "각 개발사업의 대상 토지 면적 전체를 합한 면적을 기준으로 개발부담금 부과대상에 해당하는지 여부를 판단할 수는 없다"
 
 **미증명** (no_facts): 순환: 다툰 것이 하나의 사업으로 합산할지인데 공동시행이 아니라는 전제는 "각자 개별적으로 개발사업을 시행한 것"이라는 법원의 평가뿐이다. 또 각 사업의 면적, 허가일, 지역을 말하는 구절이 없어 규모 미달을 끌어낼 수 없다.
@@ -31,9 +31,9 @@ structure Findings (w : World) : Prop where
   f1 : w.sameEntity = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ SplitProject w := by
-  intro h
-  have := h.1
+theorem partial_holding (w : World) (hf : Findings w) : ∀ d, w.permitDate = some d → 19930812 ≤ d → ¬ SplitProject w := by
+  intro d hd h h2
+  have := (h2.2.2 d hd h).1
   rw [hf.f1] at this
   cases this
 

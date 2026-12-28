@@ -22,30 +22,21 @@ namespace I1
 법원의 결론: 다른 법률의 부과금 면제가 적용된다
 [s8] 원문: "신법인 농협법 제8조의 규정이 개발이익법 제7조 및 개발이익법 시행령 제5조의 규정보다 우선 적용된다고 해석하여야 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: later_law_first
+**미증명** (rule_gap): 순환: 다툰 것이 바로 어느 면제 조항이 신법인지다. 원심은 면제 규정이 1961년부터 있었다고 보았고 대법원은 새로 제정된 농협법의 시행일(2000. 7. 1.)을 기준으로 삼았다. 그 날짜를 면제 조항의 시행일로 받으면 다툰 판단을 전제로 받는 것이 된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "농협법이 새로이 제정되어 2000. 7. 1.부터 시행되고 있는" -/
-  f1 : w.coopExemptionLaw = some 20000701
   /-- [m1] 원문: "구 개발이익환수에 관한 법률 시행령(1994. 9. 1. 대통령령 제14373호로 개정되기 전의 것) 제5조" -/
-  f2 : ∃ l, w.levyReliefLaw = some l ∧ l < 19940901
-
-theorem holding (w : World) (hf : Findings w) : CoopExempt w := by
-  obtain ⟨l, hl, hlt⟩ := hf.f2
-  exact ⟨20000701, l, hf.f1, hl, Nat.lt_trans hlt (by decide)⟩
-
-#assert_no_extra_axioms holding
+  f1 : ∃ l, w.levyReliefLaw = some l ∧ l < 19940901
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    coopExemptionLaw := some 20000701
     levyReliefLaw := some 19930812 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

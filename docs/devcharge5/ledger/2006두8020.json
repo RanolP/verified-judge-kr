@@ -127,8 +127,8 @@
    "unproved_reason": "순환: 다툰 것이 하나의 사업으로 합산할지인데 공동시행이 아니라는 전제는 \"각자 개별적으로 개발사업을 시행한 것\"이라는 법원의 평가뿐이다. 또 각 사업의 면적, 허가일, 지역을 말하는 구절이 없어 규모 미달을 끌어낼 수 없다.",
    "model": "sameEntity := some false",
    "partial": {
-    "goal": "¬ SplitProject w",
-    "proof": "intro h\nhave := h.1\nrw [hf.f1] at this\ncases this"
+    "goal": "∀ d, w.permitDate = some d → 19930812 ≤ d → ¬ SplitProject w",
+    "proof": "intro d hd h h2\nhave := (h2.2.2 d hd h).1\nrw [hf.f1] at this\ncases this"
    },
    "same_case_doctrine": []
   },

@@ -138,21 +138,12 @@
     "quote": "임대주택 건설사업은 개발부담금 부과 대상에서 제외되고"
    },
    "findings": [],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "이 사건 조항에 따르면 이 사건 택지개발사업 중 임대주택 건설사업은",
-     "prop": "w.rentalPart = some true",
-     "note": "이 부분이 조항이 말하는 임대주택 건설사업이라는 점은 상고심에서 다투어지지 않았다. 다툰 것은 택지개발사업에 포함된 임대주택용지의 지가를 개발이익 산정에 넣을지다."
-    }
-   ],
-   "goal": "¬ Covered w",
+   "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact fun c => c.2.2.2.2 ha.a1",
-   "model": "rentalPart := some true",
+   "status": "unproved",
    "note": "5년 이상 임대, 임대주택법에 따른 건설이라는 구체적 사실은 판결문에 따로 적혀 있지 않아 판단 전제로 받았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 임대주택 건설사업 부분이라는 구절이 \"부과 대상에서 제외되고\"라는 결론 문장에만 있다. 5년 이상 임대할 목적이고 임대주택법에 따른 것이라는 인정사실은 따로 없다. 실제로 다툰 것은 임대주택용지의 지가를 개발이익 산정에 넣는지인데 그 법리는 규칙에 없다.",
    "same_case_doctrine": []
   }
  ]

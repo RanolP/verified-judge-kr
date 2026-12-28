@@ -150,6 +150,13 @@
      "src": "s8",
      "quote": "아파트 등을 준공인가가 있기 전 사전분양하였음을 인정하고",
      "prop": "w.saleEarlier = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "아파트 등을 준공인가가 있기 전 사전분양하였음을 인정하고",
+     "prop": "w.works = some .landAndBuilding",
+     "note": "공동주택(아파트)을 지어 분양한 사업이다."
     }
    ],
    "goal": "EndSupported w",
@@ -157,8 +164,8 @@
     "sale_no_transfer"
    ],
    "status": "proved",
-   "proof": "exact ⟨.sale, hf.f2, hf.f3, hf.f4, Or.inl (Or.inl hf.f1)⟩",
-   "model": "oldActApplied := some true\nassumedEnd := some .sale\nbuyer := some .outsiders\nsaleEarlier := some true",
+   "proof": "exact ⟨.sale, hf.f2, hf.f3, hf.f4, Or.inl ⟨Or.inl hf.f1, hf.f5⟩⟩",
+   "model": "oldActApplied := some true\nassumedEnd := some .sale\nbuyer := some .outsiders\nsaleEarlier := some true\nworks := some .landAndBuilding",
    "same_case_doctrine": []
   },
   {

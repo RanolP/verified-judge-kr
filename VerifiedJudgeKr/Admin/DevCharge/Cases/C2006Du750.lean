@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 실제 매입가액으로 개시시점 지가를 산정한다
 [s15] 원문: "실제 매입가액이 아닌 개별공시지가를 기준으로 개시시점지가를 산정하여 원고에게 개발부담금을 부과한 이 사건 처분은 위법하다고 하여 이를 취소한 것은 정당하고"
 
-**미증명** (no_facts): 규칙(제5호)은 정상적인 거래가격일 것(normalPrice)과 사인에게서 샀을 것(acquisition)을 요구하는데, 판결문은 이 사건 매입가격이 정상적인 거래가격인지, 누구에게서 샀는지를 말하지 않고 시행령 제9조 제5항 제1호에 해당한다는 것만으로 결론을 냈다. 매입 시기와 과세표준 요건만 부분 증명했다.
+**미증명** (no_facts): 규칙(제5호)은 정상적인 거래가격일 것(normalPrice)을 요구하는데, 판결문은 이 사건 매입가격이 정상적인 거래가격인지 말하지 않고 시행령 제9조 제5항 제1호에 해당한다는 것만으로 결론을 냈다. 매입 시기와 과세표준 요건만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : BoughtBefore w ∧ w.taxBase = some true := by
-  exact ⟨Or.inr ⟨hf.f2, hf.f3⟩, hf.f4⟩
+  exact ⟨Or.inr ⟨hf.f2, Or.inl hf.f3⟩, hf.f4⟩
 
 #assert_no_extra_axioms partial_holding
 

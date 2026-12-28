@@ -507,7 +507,7 @@
    "unproved_reason": "다툰 것은 취학 인구 감소에 따른 면제(제5조 제5항 제2호)와 재량권 일탈·남용인데 규칙에 없다. 사업시행인가일과 분양공고 승인일, 기부채납 여부를 말한 구절도 없어 SchoolLevy를 채우지 못한다(2019. 9. 23.은 변경인가일이라 쓰지 않았다).",
    "partial": {
     "goal": "¬ ExcludedUnits w ∧ w.schoolPayer = some .seller ∧ ∃ n, w.households = some n ∧ 300 ≤ n",
-    "proof": "exact ⟨by simp [ExcludedUnits, hf.f4, hf.f6], hf.f5, 748, hf.f2, by decide⟩"
+    "proof": "exact ⟨by simp [ExcludedUnits, NoIncreaseRenewal, hf.f4, hf.f6], hf.f5, 748, hf.f2, by decide⟩"
    },
    "model": "schoolAct := some .added2002\nhouseholds := some 748\nrenewalOrUrbanDev := some true\nhouseholdsIncreased := some true\nschoolPayer := some .seller\nunitKind := some .general\nschoolImposed := some 20200626",
    "same_case_doctrine": []
