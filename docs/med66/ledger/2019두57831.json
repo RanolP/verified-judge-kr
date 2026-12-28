@@ -322,8 +322,8 @@
      "name": "f1",
      "src": "s11",
      "quote": "‘원고의 대표자로서 이 사건 병원을 운영하면서 피해자 국민건강보험공단을 기망하여 2013. 10. 1.경부터 2015. 3. 23.경까지 요양급여비용으로 총 63,842,330원을 편취하였다.’는 범죄사실로 사기죄가 인정되어",
-     "prop": "w.convicted = some .corpRep",
-     "note": "원고는 이 병원을 개설한 의료법인이다(s10). 소외인은 범행 기간 대부분 대표자였고 유죄판결 때는 물러난 뒤였다."
+     "prop": "w.convicted = some .corpRep ∧ w.billedHere = some true",
+     "note": "원고는 이 병원을 개설한 의료법인이다(s10). 소외인은 범행 기간 대부분 대표자였고 유죄판결 때는 물러난 뒤였다. \"이 사건 병원을 운영하면서\"가 거짓 청구를 한 곳이고, 처분도 그 병원의 개설 허가를 취소한 것이다(s12)."
     },
     {
      "name": "f2",
@@ -344,6 +344,13 @@
      "src": "s12",
      "quote": "피고는 2018. 8. 9. 원고에 대하여",
      "prop": "w.dispDate = some 20180809"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "2013. 10. 1.경부터 2015. 3. 23.경까지 요양급여비용으로 총 63,842,330원을 편취하였다.’는 범죄사실로",
+     "prop": "w.actDate = some 20131001",
+     "note": "청구 기간의 첫날을 골랐다. 판결문은 \"2013. 10. 1.경\"이라고 했다."
     }
    ],
    "assessments": [],
@@ -352,9 +359,9 @@
     "corp_rep",
     "suspended_sentence"
    ],
-   "model": "convicted := some .corpRep\nsentence := some .suspended\nsentenceFinal := some 20170623\ndispDate := some 20180809",
+   "model": "convicted := some .corpRep\nbilledHere := some true\nactDate := some 20131001\nsentence := some .suspended\nsentenceFinal := some 20170623\ndispDate := some 20180809",
    "goal": "MustClose w",
-   "proof": "exact ⟨⟨_, hf.f1⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩",
+   "proof": "exact ⟨⟨_, hf.f1.1⟩, hf.f1.2, ⟨_, hf.f5, by decide⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩",
    "note": "결론 구절은 원심 판단을 소개한 문장이다. 대법원이 \"같은 취지에서\"라고 하고 s55에서 잘못이 없다고 했다.",
    "same_case_doctrine": [
     "corp_rep"
@@ -375,8 +382,8 @@
      "name": "f1",
      "src": "s11",
      "quote": "‘원고의 대표자로서 이 사건 병원을 운영하면서 피해자 국민건강보험공단을 기망하여 2013. 10. 1.경부터 2015. 3. 23.경까지 요양급여비용으로 총 63,842,330원을 편취하였다.’는 범죄사실로 사기죄가 인정되어",
-     "prop": "w.convicted = some .corpRep",
-     "note": "원고는 이 병원을 개설한 의료법인이다(s10). 소외인은 범행 기간 대부분 대표자였고 유죄판결 때는 물러난 뒤였다."
+     "prop": "w.convicted = some .corpRep ∧ w.billedHere = some true",
+     "note": "원고는 이 병원을 개설한 의료법인이다(s10). 소외인은 범행 기간 대부분 대표자였고 유죄판결 때는 물러난 뒤였다. \"이 사건 병원을 운영하면서\"가 거짓 청구를 한 곳이고, 처분도 그 병원의 개설 허가를 취소한 것이다(s12)."
     },
     {
      "name": "f2",
@@ -397,6 +404,13 @@
      "src": "s12",
      "quote": "피고는 2018. 8. 9. 원고에 대하여",
      "prop": "w.dispDate = some 20180809"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "2013. 10. 1.경부터 2015. 3. 23.경까지 요양급여비용으로 총 63,842,330원을 편취하였다.’는 범죄사실로",
+     "prop": "w.actDate = some 20131001",
+     "note": "청구 기간의 첫날을 골랐다. 판결문은 \"2013. 10. 1.경\"이라고 했다."
     }
    ],
    "assessments": [],
@@ -406,13 +420,13 @@
     "must_close",
     "suspended_sentence"
    ],
-   "model": "convicted := some .corpRep\nsentence := some .suspended\nsentenceFinal := some 20170623\ndispDate := some 20180809",
+   "model": "convicted := some .corpRep\nbilledHere := some true\nactDate := some 20131001\nsentence := some .suspended\nsentenceFinal := some 20170623\ndispDate := some 20180809",
    "same_case_doctrine": [
     "corp_rep",
     "must_close"
    ],
    "goal": "NoDiscretion w",
-   "proof": "exact Or.inr (⟨⟨_, hf.f1⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩)",
+   "proof": "exact Or.inr (⟨⟨_, hf.f1.1⟩, hf.f1.2, ⟨_, hf.f5, by decide⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩)",
    "note": "선택재량이 없다는 결론만 증명했다."
   }
  ]

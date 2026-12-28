@@ -198,6 +198,17 @@ example : ClinicBarred (bar 20181031) := ⟨_, _, _, rfl, rfl, rfl, by decide, b
 example : ¬ ClinicBarred (bar 20181101) := by
   rintro ⟨_, _, _, ⟨⟩, ⟨⟩, ⟨⟩, _, h, _⟩; revert h; decide
 
+/-- 개설 허가 취소·폐쇄는 거짓 청구를 한 그 의료기관에만, 2002. 3. 30.부터의 청구에만 한다(법률 제6686호 부칙 제1조·제5조).
+고치기 전에는 어느 의료기관에서 언제 한 청구인지 묻지 않고 섰다. -/
+def shut (h : Option Bool) (a : Date) : World :=
+  { World.base with convicted := some .opener, sentence := some .served, sentenceFinal := some 20170623,
+                    dispDate := some 20180809, billedHere := h, actDate := some a }
+example : MustClose (shut (some true) 20020330) :=
+  ⟨⟨_, rfl⟩, rfl, ⟨_, rfl, by decide⟩, Or.inr rfl, _, rfl, _, rfl, by decide⟩
+example : ¬ MustClose (shut (some false) 20131001) := by simp [MustClose, shut]
+example : ¬ MustClose (shut none 20131001) := by simp [MustClose, shut]
+example : ¬ MustClose (shut (some true) 20020329) := by simp [MustClose, Known, shut]
+
 /-! ## 아무것도 말하지 않은 세계에서는 어떤 제재 사유도 나오지 않는다 -/
 
 example : ¬ SuspGroundMet World.base := by simp [SuspGroundMet, World.base]

@@ -207,6 +207,8 @@ structure World where
   -- 의료기관에 대한 제재(제64조 제1항 제8호, 제66조 제3항)
   /-- 거짓 진료비 청구가 범죄사실에 들어 있는 유죄판결을 받은 사람. -/
   convicted : Option Convicted
+  /-- 그 범죄사실의 거짓 청구가 처분을 받은 바로 그 의료기관을 운영하며 한 것이다. 그 청구를 한 날은 `actDate`에 적는다. -/
+  billedHere : Option Bool
   /-- 의료기관 개설자(공동개설자 포함) 한 사람이 제66조 제1항 제7호로 받은 자격정지 기간의 첫날. -/
   openerSuspFrom : Option Date
   /-- 그 기간의 끝날. -/
@@ -274,6 +276,7 @@ def World.base : World where
   practicedSecond := none
   laySecond := none
   convicted := none
+  billedHere := none
   openerSuspFrom := none
   openerSuspTo := none
   stillOpener := none
@@ -509,9 +512,14 @@ def RevokeGround (w : World) : Prop := MustRevoke w ∨ MayRevoke w
 /-! ## 의료기관에 대한 제재 -/
 
 /-- 제64조 제1항 제8호와 단서: 개설 허가를 취소하거나 폐쇄를 명하여야 한다.
-개설자가 거짓 진료비 청구로 금고 이상의 형을 받아 확정되었다. [법리] 개설자가 법인이면 대표자의 형으로 본다(2019두57831). -/
+개설자가 거짓 진료비 청구로 금고 이상의 형을 받아 확정되었다. [법리] 개설자가 법인이면 대표자의 형으로 보고, 거짓 청구가
+이루어진 해당 의료기관에만 한다(2019두57831). 다른 의료기관에서 한 청구이거나 어디서 했는지 모르면 서지 않는다.
+
+이 호와 단서는 2002. 3. 30. 법률 제6686호가 구 제51조 제1항에 넣었고 공포한 날 시행했다(부칙 제1조 단서). 시행 전의 행위에
+대한 처분은 종전 규정에 따르므로(부칙 제5조) 그날부터의 청구에만 선다. 2007. 4. 11. 법률 제8366호로 제64조가 되었다. -/
 def MustClose (w : World) : Prop :=
-  (∃ c, w.convicted = some c) ∧ ImprisonmentGiven w ∧ ∃ d, w.dispDate = some d ∧ FinalBy w d
+  (∃ c, w.convicted = some c) ∧ w.billedHere = some true ∧ Known w.actDate (20020330 ≤ ·) ∧
+    ImprisonmentGiven w ∧ ∃ d, w.dispDate = some d ∧ FinalBy w d
 
 /-- 처분청에 재량이 없다: 법이 "하여야 한다"고 한 처분이다(제65조 제1항 단서, 제64조 제1항 단서).
 [법리] 그러면 재량권 일탈·남용은 문제되지 않는다(2001두274, 2019두57831). -/

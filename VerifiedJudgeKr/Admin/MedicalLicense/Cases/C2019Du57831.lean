@@ -25,19 +25,21 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: corp_rep
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "‘원고의 대표자로서 이 사건 병원을 운영하면서 피해자 국민건강보험공단을 기망하여 2013. 10. 1.경부터 2015. 3. 23.경까지 요양급여비용으로 총 63,842,330원을 편취하였다.’는 범죄사실로 사기죄가 인정되어" -/
-  f1 : w.convicted = some .corpRep
+  f1 : w.convicted = some .corpRep ∧ w.billedHere = some true
   /-- [s11] 원문: "소외인은 두 죄에 대하여 징역 1년 6개월, 집행유예 2년 등을 선고받았고" -/
   f2 : w.sentence = some .suspended
   /-- [s11] 원문: "이 항소심 판결은 상고가 기각되어 그대로 확정되었다(대법원 2017. 6. 23.자 2017도6887 결정)" -/
   f3 : w.sentenceFinal = some 20170623
   /-- [s12] 원문: "피고는 2018. 8. 9. 원고에 대하여" -/
   f4 : w.dispDate = some 20180809
+  /-- [s11] 원문: "2013. 10. 1.경부터 2015. 3. 23.경까지 요양급여비용으로 총 63,842,330원을 편취하였다.’는 범죄사실로" -/
+  f5 : w.actDate = some 20131001
 
 theorem holding (w : World) (hf : Findings w) : MustClose w := by
-  exact ⟨⟨_, hf.f1⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩
+  exact ⟨⟨_, hf.f1.1⟩, hf.f1.2, ⟨_, hf.f5, by decide⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,12 +47,14 @@ theorem holding (w : World) (hf : Findings w) : MustClose w := by
 def model : World :=
   { World.base with
     convicted := some .corpRep
+    billedHere := some true
+    actDate := some 20131001
     sentence := some .suspended
     sentenceFinal := some 20170623
     dispDate := some 20180809 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -67,19 +71,21 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: corp_rep, must_close
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "‘원고의 대표자로서 이 사건 병원을 운영하면서 피해자 국민건강보험공단을 기망하여 2013. 10. 1.경부터 2015. 3. 23.경까지 요양급여비용으로 총 63,842,330원을 편취하였다.’는 범죄사실로 사기죄가 인정되어" -/
-  f1 : w.convicted = some .corpRep
+  f1 : w.convicted = some .corpRep ∧ w.billedHere = some true
   /-- [s11] 원문: "소외인은 두 죄에 대하여 징역 1년 6개월, 집행유예 2년 등을 선고받았고" -/
   f2 : w.sentence = some .suspended
   /-- [s11] 원문: "이 항소심 판결은 상고가 기각되어 그대로 확정되었다(대법원 2017. 6. 23.자 2017도6887 결정)" -/
   f3 : w.sentenceFinal = some 20170623
   /-- [s12] 원문: "피고는 2018. 8. 9. 원고에 대하여" -/
   f4 : w.dispDate = some 20180809
+  /-- [s11] 원문: "2013. 10. 1.경부터 2015. 3. 23.경까지 요양급여비용으로 총 63,842,330원을 편취하였다.’는 범죄사실로" -/
+  f5 : w.actDate = some 20131001
 
 theorem holding (w : World) (hf : Findings w) : NoDiscretion w := by
-  exact Or.inr (⟨⟨_, hf.f1⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩)
+  exact Or.inr (⟨⟨_, hf.f1.1⟩, hf.f1.2, ⟨_, hf.f5, by decide⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩)
 
 #assert_no_extra_axioms holding
 
@@ -87,12 +93,14 @@ theorem holding (w : World) (hf : Findings w) : NoDiscretion w := by
 def model : World :=
   { World.base with
     convicted := some .corpRep
+    billedHere := some true
+    actDate := some 20131001
     sentence := some .suspended
     sentenceFinal := some 20170623
     dispDate := some 20180809 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
