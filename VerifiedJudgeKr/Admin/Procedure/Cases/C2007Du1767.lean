@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s21] 원문: "도로구역을 변경한 이 사건 처분" -/
+  /-- [s21] 원문: "도로구역을 결정하거나 변경할 경우 이를 고시에 의하도록 하면서, 그 도면을 일반인이 열람할 수 있도록 한 점 등을 종합하여 보면, 도로구역을 변경한 이 사건 처분" -/
   f1 : w.act = .generalNotice
 
 theorem holding (w : World) (hf : Findings w) : ¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w := by

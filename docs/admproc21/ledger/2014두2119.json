@@ -180,7 +180,7 @@
      "name": "f4",
      "src": "s18",
      "quote": "원고들을 조사하며 위반행위에 관하여 의견을 진술할 수 있는 기회를 부여한 후 상당한 기간이 지나고 나서 이 사건 처분을 하였으므로",
-     "prop": "w.grounds = [.admitted]"
+     "prop": ".admitted ∈ w.grounds"
     }
    ],
    "assessments": [],
@@ -188,12 +188,12 @@
     "admitted_no_exception"
    ],
    "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "원심은 조사 과정에서 의견을 말할 기회를 준 뒤 처분했으므로 사전통지를 생략할 수 있고 그 하자도 경미해 취소사유가 아니라고 했고, 대법원이 수긍했다. 규칙은 사전통지 이전의 진술 기회를 예외로 보지 않으므로(2016두63224의 법리) 생략 사유가 없고 통지가 없었다는 쪽을 증명한다. 처분이 권익을 제한하는지와 처분일은 본문에 없어 위법까지 증명되지는 않는다. 경미한 하자는 취소사유가 아니라는 부분은 하자의 효과여서 규칙이 다루지 않는다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "원심은 조사 과정에서 의견을 말할 기회를 준 뒤 처분했으므로 사전통지를 생략할 수 있고 그 하자도 경미해 취소사유가 아니라고 했고, 대법원이 수긍했다. 규칙은 사전통지 이전의 진술 기회를 예외로 보지 않아(2016두63224의 법리) 이 판결의 방향과 어긋난다. 경미한 하자의 효과는 다루지 않는다. 통지가 없었고 진술 기회는 생략 사유가 되지 않는다는 데까지만 증명한다. 다른 사정이 더 있었는지(\"등\"), 처분의 종류와 처분일은 본문에 없다.",
    "model": "grounds := [.admitted]",
    "partial": {
-    "goal": "¬ NoticeExcused w ∧ ¬ NoticeDone w",
-    "proof": "constructor\n· rintro ⟨g, hg, h⟩\n  simp [hf.f4] at hg\n  subst hg\n  exact h\n· intro h\n  simp [NoticeDone, hf.f3] at h"
+    "goal": "¬ NoticeDone w ∧ ¬ NoticeGround w .admitted",
+    "proof": "refine ⟨?_, fun h => h⟩\nintro h\nsimp [NoticeDone, hf.f3] at h"
    },
    "note": "본문에는 처분의 이름과 처분일이 없다(경고처분이라는 말은 사건명에만 있다). 부분 증명은 법원의 결론과 반대쪽을 향한다.",
    "same_case_doctrine": []

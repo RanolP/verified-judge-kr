@@ -191,16 +191,22 @@
      "src": "s14",
      "quote": "2001. 3. 19. 안동지청장에게 원고에 대한 처리결과를 회보하여 줄 것을 요청하였다가 같은 달 23. 안동지청장으로부터 원고의 위 진정에 대하여 안동지청이 2000. 3. 31.자로 공람종결처리하였다는 내용의 회보를 받게 되자 같은 해 4. 28. 이 사건 처분을 하게 된 사실",
      "prop": "w.dispDate = 20010428"
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "법원의 판결 등에 의하여 처분의 전제가 되는 사실이 객관적으로 증명되어 처분에 따른 의견청취가 불필요하다고 판단되는 경우",
+     "prop": ".factsProven ∈ w.grounds"
     }
    ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "1999. 12. 15.에 사전통지를 했으나 행정청이 이를 스스로 철회했다는 사정을 옮길 어휘가 없다. 철회되었다는 판단은 이 판결의 다툼에 대한 결론이므로 noticed = false나 noticeFlaw로 받으면 순환이다. 이 법원이 배척한 시행령 제13조 제3호(재판 등으로 처분의 전제사실이 증명된 경우)도 Ground에 없어 grounds = []로 적을 수 없다. 권익을 제한하는 처분이고 원고가 당사자라는 점만 부분 증명한다.",
+   "unproved_reason": "1999. 12. 15.에 사전통지를 했으나 행정청이 이를 스스로 철회했다는 사정을 옮길 어휘가 없다. 철회되었다는 판단은 이 판결의 다툼에 대한 결론이므로 noticed = false나 noticeFlaw로 받으면 순환이다. 재판 등으로 전제사실이 증명된 경우가 아니라는 것도 다툰 결론이다. 권익을 제한하는 처분이고 원고가 당사자라는 점만 부분 증명한다.",
    "partial": {
     "goal": "Adverse w ∧ Party w",
     "proof": "exact ⟨by simp [Adverse, hf.f1], Or.inl hf.f2⟩"
    },
-   "model": "act := .suspension\ndispDate := 20010428",
+   "model": "act := .suspension\ndispDate := 20010428\ngrounds := [.factsProven]",
    "note": "원문의 \"의사면허자격정치처분\"은 \"의사면허자격정지처분\"의 오기다.",
    "same_case_doctrine": []
   }

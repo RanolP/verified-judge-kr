@@ -196,7 +196,7 @@
     {
      "name": "f1",
      "src": "s21",
-     "quote": "도로구역을 변경한 이 사건 처분",
+     "quote": "도로구역을 결정하거나 변경할 경우 이를 고시에 의하도록 하면서, 그 도면을 일반인이 열람할 수 있도록 한 점 등을 종합하여 보면, 도로구역을 변경한 이 사건 처분",
      "prop": "w.act = .generalNotice"
     }
    ],
@@ -207,7 +207,7 @@
    ],
    "proof": "have h : ¬ Adverse w := by simp [Adverse, hf.f1]\nexact ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩",
    "model": "act := .generalNotice",
-   "note": "도로구역 변경은 도로법 제25조 제3항에 따라 고시로 한다(s21). 사전통지·의견청취의 대상이 아니라는 결론은 전제로 쓰지 않았다.",
+   "note": "도로구역 변경은 도로법 제25조 제3항에 따라 고시로 한다(s21). 사전통지·의견청취의 대상이 아니라는 결론은 전제로 쓰지 않았다. \"불특정 다수인\"이라는 말은 판결문에 없다. 도로구역의 결정·변경 고시를 generalNotice로 보는 것은 규칙의 분류다.",
    "same_case_doctrine": [
     "general_notice"
    ]

@@ -126,12 +126,6 @@
      "prop": "w.person = .addressee"
     },
     {
-     "name": "f3",
-     "src": "s11",
-     "quote": "관련 법령에 따라 당연히 환수금액이 정하여지는 것이므로",
-     "prop": "w.amountByLaw = true"
-    },
-    {
      "name": "f4",
      "src": "s11",
      "quote": "관련 법령에 따라 당연히 환수금액이 정하여지는 것이므로",
@@ -139,15 +133,24 @@
     }
    ],
    "status": "proved",
-   "model": "act := .moneyOrder\namountByLaw := true\ngrounds := [.amountFixed]",
+   "model": "act := .moneyOrder\namountByLaw := True\ngrounds := [.amountFixed]",
    "same_case_doctrine": [
     "amount_fixed"
    ],
    "goal": "¬ OpinionUnlawful w",
-   "proof": "exact not_opinion_of_excused w ⟨.amountFixed, hf.f4, hf.f1, hf.f3⟩",
+   "proof": "exact not_opinion_of_excused w ⟨.amountFixed, hf.f4, hf.f1, ha.a1⟩",
    "doctrines_used": [
     "amount_fixed"
-   ]
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "관련 법령에 따라 당연히 환수금액이 정하여지는 것이므로",
+     "prop": "w.amountByLaw"
+    }
+   ],
+   "note": "금액이 법령으로 당연히 정해진다는 것은 결론을 떠받치는 법원의 평가라 판단 전제로 받았다. 자기 법리의 재진술에 가까운 증명이다."
   }
  ]
 }

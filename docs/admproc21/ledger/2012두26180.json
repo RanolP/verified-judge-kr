@@ -137,7 +137,7 @@
      "name": "f1",
      "src": "s11",
      "quote": "직위해제처분(이하 ‘이 사건 처분’이라 한다)을 한 사실",
-     "prop": "w.act = .benefitWithdrawal"
+     "prop": "w.act = .postSuspension"
     },
     {
      "name": "f2",
@@ -160,7 +160,7 @@
     {
      "name": "f5",
      "src": "s15",
-     "quote": "직위해제처분을 받은 공무원은 사후적으로 소청이나 행정소송을 통하여 충분한 의견진술 및 자료제출의 기회를 보장하고 있다",
+     "quote": "그 설명서를 받은 날부터 30일 이내에 소청심사청구를 할 수 있도록 함",
      "prop": "w.statuteReview = true"
     }
    ],
@@ -169,9 +169,9 @@
    "doctrines_used": [
     "service_equivalent"
    ],
-   "proof": "intro c\nexact c.2.2.1 (by simp [ExcludedSubject, hf.f2, hf.f4, hf.f5])",
-   "model": "act := .benefitWithdrawal\nsubject := .civilService\ndispDate := 20110106\nstatuteReasonDoc := true\nstatuteReview := true",
-   "note": "f4·f5는 이 법원이 판단 문장(s15)에서 확인한 국가공무원법의 내용이다. 적용이 제외된다는 결론(s17)은 전제로 쓰지 않았다.",
+   "proof": "intro c\nexact c.2.2.1 (by simp [ExcludedSubject, hf.f1, hf.f2, hf.f4, hf.f5])",
+   "model": "act := .postSuspension\nsubject := .civilService\ndispDate := 20110106\nstatuteReasonDoc := true\nstatuteReview := true",
+   "note": "f4·f5는 이 법원이 판단 문장(s15)에서 확인한 국가공무원법의 내용이다. 적용이 제외된다는 결론(s17)은 전제로 쓰지 않았다. 설명서와 소청은 법률 내용을 말한 구절이다. 준하는 절차라는 평가(equivalent)는 받지 않았고, 직위해제에 한한 자기 법리로 끌어낸다.",
    "same_case_doctrine": [
     "service_equivalent"
    ]

@@ -25,19 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: amount_fixed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "퇴직연금의 반환을 명한 이 사건 처분" -/
   f1 : w.act = .moneyOrder
   /-- [s9] 원문: "피고가 원고에게 그 지급정지 사유가 발생한 날 이후 수령한 퇴직연금의 반환을 명한" -/
   f2 : w.person = .addressee
   /-- [s11] 원문: "관련 법령에 따라 당연히 환수금액이 정하여지는 것이므로" -/
-  f3 : w.amountByLaw = true
-  /-- [s11] 원문: "관련 법령에 따라 당연히 환수금액이 정하여지는 것이므로" -/
   f4 : .amountFixed ∈ w.grounds
 
-theorem holding (w : World) (hf : Findings w) : ¬ OpinionUnlawful w := by
-  exact not_opinion_of_excused w ⟨.amountFixed, hf.f4, hf.f1, hf.f3⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "관련 법령에 따라 당연히 환수금액이 정하여지는 것이므로" -/
+  a1 : w.amountByLaw
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OpinionUnlawful w := by
+  exact not_opinion_of_excused w ⟨.amountFixed, hf.f4, hf.f1, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,11 +48,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ OpinionUnlawful w := by
 def model : World :=
   { World.base with
     act := .moneyOrder
-    amountByLaw := true
+    amountByLaw := True
     grounds := [.amountFixed] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -249,6 +249,13 @@
      "src": "s34",
      "quote": "원고가 그 처분의 내용을 사전에 통지받거나 그에 대한 의견제출의 기회 등을 받지 못했고",
      "prop": "w.opinionChance = false"
+    },
+    {
+     "name": "f6",
+     "src": "s24",
+     "quote": "원고가 한국방송공사 사장으로 재직한 2004년부터 2007년까지",
+     "prop": "20040101 ≤ w.dispDate",
+     "note": "해임은 재직한 뒤의 일이다"
     }
    ],
    "assessments": [],
@@ -256,7 +263,7 @@
    "status": "unproved",
    "model": "act := .statusLoss",
    "unproved_kind": "no_facts",
-   "unproved_reason": "처분일을 말하는 구절이 없고, 사전통지·의견청취의 예외 사유가 들어졌는지에 관한 구절도 없다. 행정절차법이 적용된다는 s32의 결론은 다툰 점이라 전제로 받지 않았다. 의견제출 쪽은 청문도 하지 않았다는 구절이 없어 OpinionLacking도 나오지 않는다.",
+   "unproved_reason": "정확한 처분일은 없으나 1998. 1. 1. 뒤의 처분이다. 남은 것은 사전통지·의견청취의 예외 사유가 들어졌는지에 관한 구절이 없다는 점이다. 행정절차법이 적용된다는 s32의 결론은 다툰 점이라 전제로 받지 않았다. 의견제출 쪽은 청문도 하지 않았다는 구절이 없어 OpinionLacking도 나오지 않는다.",
    "partial": {
     "goal": "¬ ExcludedSubject w ∧ NoticeLacking w",
     "proof": "refine ⟨by simp [ExcludedSubject, hf.f3], by simp [Adverse, hf.f1], Or.inl hf.f2, ?_⟩\nintro h\nsimp [NoticeDone, hf.f4] at h"
@@ -305,6 +312,13 @@
      "src": "s34",
      "quote": "해임처분 시 그 법적 근거 및 구체적 해임 사유를 제시받지 못해",
      "prop": "w.docFacts = false"
+    },
+    {
+     "name": "f6",
+     "src": "s24",
+     "quote": "원고가 한국방송공사 사장으로 재직한 2004년부터 2007년까지",
+     "prop": "20040101 ≤ w.dispDate",
+     "note": "해임은 재직한 뒤의 일이다"
     }
    ],
    "assessments": [],
@@ -312,7 +326,7 @@
    "status": "unproved",
    "model": "act := .statusLoss",
    "unproved_kind": "no_facts",
-   "unproved_reason": "처분일과 이유 제시의 면제 사유 유무를 말하는 구절이 없다. 처분에 이른 과정에서 사유를 알렸는지, 원고가 근거와 이유를 알 수 있었는지에 관한 구절도 없어 ReasonOk의 둘째 갈래를 부정하지 못한다.",
+   "unproved_reason": "이유 제시의 면제 사유가 들어졌는지에 관한 구절이 없다. 처분 내용을 사전에 통지받지 못했다는 구절(s34)은 있지만 감사·조사 과정까지 말한 것은 아니어서 toldBefore = false로 받지 않았고, 그래서 ReasonOk의 둘째 갈래를 부정하지 못한다.",
    "partial": {
     "goal": "¬ ExcludedSubject w ∧ ¬ (w.docLaw = true ∧ w.docFacts = true)",
     "proof": "refine ⟨by simp [ExcludedSubject, hf.f3], ?_⟩\nintro h\nsimp [hf.f4] at h"

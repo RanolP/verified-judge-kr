@@ -528,13 +528,6 @@
      "prop": "w.dispDate = 20160229"
     },
     {
-     "name": "f4",
-     "src": "s64",
-     "quote": "공유재산법이나 피고가 마련한 이 사건 지침에는 우선협상대상자 선정결정을 직권으로 취소·철회하여 우선협상대상자 지위를 박탈하는 처분을 하는 경우에 반드시 청문을 실시하여야 한다는 규정이 없다",
-     "prop": "w.hearingByLaw = false",
-     "note": "민간투자법은 이 사업에 적용되지 않고(s28) 근거 법률은 공유재산법이라고 따로 정리되었다"
-    },
-    {
      "name": "f5",
      "src": "s16",
      "quote": "원고를 우선협상대상자 지위에서 배제하겠다는 내용의 결정",
@@ -546,10 +539,10 @@
    "status": "unproved",
    "model": "act := .benefitWithdrawal\ndispDate := 20160229",
    "unproved_kind": "no_facts",
-   "unproved_reason": "청문 의무가 없다고 하려면 행정청이 청문이 필요하다고 인정하지 않았다는 사실(제22조 제1항 제2호, hearingByAgency = false)이 있어야 하는데, 판결문은 그 경우를 법리로만 들고(s63) 이 사건에서 그런 인정이 없었다는 구절을 적지 않았다. 남은 길이 그것뿐이라는 것까지만 증명했다.",
+   "unproved_reason": "공유재산법과 지침에 청문 규정이 없다는 구절(s64)은 있으나 모든 다른 법령에 없다는 말은 아니고, 민간투자법이 적용되지 않는다는 것(s28, s57)은 다툰 결론이다. 행정청이 청문이 필요하다고 인정하지 않았다는 구절도 없다. 청문 의무가 있다면 그 둘 가운데 하나여야 한다는 것까지만 증명했다.",
    "partial": {
-    "goal": "HearingRequired w → w.hearingByAgency = true",
-    "proof": "intro h\nrcases h with (h | h) | h | ⟨h, _⟩\n· simp [hf.f4] at h\n· simp [HearingStatute, hf.f5] at h\n· exact h\n· simp [HearingClass, hf.f1] at h"
+    "goal": "HearingRequired w → w.hearingByLaw = true ∨ w.hearingByAgency = true",
+    "proof": "intro h\nrcases h with (h | h) | h | ⟨h, _⟩\n· exact Or.inl h\n· simp [HearingStatute, hf.f5] at h\n· exact Or.inr h\n· simp [HearingClass, hf.f1] at h"
    },
    "note": "원심의 청문 하자 판단을 대법원이 스스로 뒤집었다. 사전통지·의견제출은 거쳤다고 적었고(s89) 다투지 않아 쟁점으로 만들지 않았다.",
    "same_case_doctrine": []

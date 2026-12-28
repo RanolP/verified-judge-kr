@@ -117,22 +117,14 @@
     "src": "s9",
     "quote": "행정처분과 같이 행정절차법에 의하여 근거와 이유를 제시하여야 하는 것은 아니다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s14",
-     "quote": "이 사건 채용계약 해지의 의사표시",
-     "prop": "w.act = .contractual"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "doctrines_used": [],
-   "goal": "¬ ReasonUnlawful w",
-   "status": "proved",
-   "proof": "exact not_reason_of_not_covered w (not_covered_of_contractual w hf.f1)",
-   "model": "act := .contractual",
+   "status": "unproved",
+   "model": "",
    "note": "계약직공무원 채용계약의 해지다. 처분이 아니라는 법원의 결론 문구(s9) 대신 행위의 이름을 적은 구절만 썼다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 채용계약 해지가 처분이 아니라 대등한 당사자의 의사표시인지가 이 판결의 다툼이다(s9). 어휘의 contractual은 그 결론을 담고 있어 전제로 받지 않았다. 인정사실은 계약을 해지한다는 의사표시를 했다는 것뿐이다."
   }
  ]
 }

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 청문(제22조 제1항, 제21조 제2항) 절차를 어겼다
 [s22] 원문: "적법한 청문을 실시하였다고 볼 수 없고, 결국 그러한 절차를 결여한 이 사건 처분은 위법하다"
 
-**미증명** (other): 순환: 법원이 살핀 사정에는 의견을 말할 기회(.admitted)뿐 아니라 청문 제의에 응하지 않은 것이 의견진술의 포기인지(.waived)도 있고, 명백한 포기가 아니라는 것은 이 판결에서 다툰 점의 결론이라 전제로 받지 않았다. 그래서 든 사정의 전부가 .admitted 하나라고 적지 못해 HearingExcused를 부정하지 못한다. 위반사실의 시인·사전 진술 기회가 예외가 아니라는 것은 이 판결이 출처인 법리다.
+**미증명** (other): 순환: 청문서 제출과 방문 때의 설명을 청문 실시로 볼 수 있는지(s20, s22), 청문 제의에 응하지 않은 것이 명백한 포기인지가 모두 이 판결에서 다툰 점이라 hearingHeld = false도 ¬ clearlyWaived도 받지 않았다. s21은 2015. 6. 16. 방문 때의 일만 말한다. 청문을 해야 했고, 사전 진술 기회는 예외가 아니라는 데까지 증명한다(뒤의 것은 이 판결이 출처인 법리다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고의 개인택시 운송사업면허를 취소" -/
   f1 : w.act = .licenseRevocation
@@ -37,16 +37,12 @@ structure Findings (w : World) : Prop where
   f4 : w.dispDate = 20151209
   /-- [s20] 원문: "여객자동차 운수사업법과 행정절차법이 필요적으로 실시하도록 규정하고 있는 청문" -/
   f5 : w.hearingByLaw = true
-  /-- [s21] 원문: "그 자리에서 청문절차를 진행하고자 하였음에도 원고가 이에 응하지 않았다" -/
-  f6 : w.hearingHeld = false
   /-- [s21] 원문: "원고의 방문 당시 담당공무원이 원고에게 관련 법규와 행정처분 절차에 대하여 설명을 하였다거나 그 자리에서 청문절차를 진행하고자 하였음" -/
   f7 : .admitted ∈ w.grounds
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : (Covered w ∨ HearingByOther w) ∧ HearingLacking w := by
-  refine ⟨Or.inr (Or.inl hf.f5), Or.inl hf.f2, Or.inl (Or.inl hf.f5), ?_⟩
-  intro h
-  simp [HearingDone, hf.f6] at h
+theorem partial_holding (w : World) (hf : Findings w) : HearingByOther w ∧ Party w ∧ HearingRequired w ∧ ¬ NoticeGround w .admitted := by
+  exact ⟨Or.inl hf.f5, Or.inl hf.f2, Or.inl (Or.inl hf.f5), fun h => h⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -59,7 +55,7 @@ def model : World :=
     grounds := [.admitted] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

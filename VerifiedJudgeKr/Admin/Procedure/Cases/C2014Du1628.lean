@@ -25,7 +25,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "피고 포항시장에게 이 사건 대지에 관한 항만시설 사용허가신청을 하였다" -/
+  /-- [s19] 원문: "원고의 항만시설 사용을 불허하는 처분" -/
   f1 : w.person = .addressee
   /-- [s19] 원문: "원고의 항만시설 사용을 불허하는 처분" -/
   f2 : w.act = .refusal

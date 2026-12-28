@@ -180,7 +180,8 @@
    "model": "act := .generalNotice\ndispDate := 20100528",
    "same_case_doctrine": [
     "general_notice"
-   ]
+   ],
+   "note": "불특정 다수를 상대로 한다는 것은 원심이 말하고(s21) 대법원이 수긍했다."
   }
  ]
 }

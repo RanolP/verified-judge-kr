@@ -1,0 +1,698 @@
+[
+ {
+  "id": "2000두10212-1",
+  "case": "2000두10212",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2000두3337-1",
+  "case": "2000두3337",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2000두4323-1",
+  "case": "2000두4323",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2000두8912-1",
+  "case": "2000두8912",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2001두7015-1",
+  "case": "2001두7015",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2001두7138-1",
+  "case": "2001두7138",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2001두7138-2",
+  "case": "2001두7138",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2002두554-1",
+  "case": "2002두554",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2002두5948-1",
+  "case": "2002두5948",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2002두7517-1",
+  "case": "2002두7517",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2002두8350-1",
+  "case": "2002두8350",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2003두674-1",
+  "case": "2003두674",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2003두9770-1",
+  "case": "2003두9770",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2004두1254-1",
+  "case": "2004두1254",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2005두13315-1",
+  "case": "2005두13315",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2005두15700-1",
+  "case": "2005두15700",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2005두5390-1",
+  "case": "2005두5390",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2006두20631-1",
+  "case": "2006두20631",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2007두1767-1",
+  "case": "2007두1767",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2008두16155-1",
+  "case": "2008두16155",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2009두6681-1",
+  "case": "2009두6681",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011도11109-1",
+  "case": "2011도11109",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두18571-1",
+  "case": "2011두18571",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두25555-1",
+  "case": "2011두25555",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두29144-1",
+  "case": "2011두29144",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두30687-1",
+  "case": "2011두30687",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두5001-1",
+  "case": "2011두5001",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두5001-2",
+  "case": "2011두5001",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두12570-1",
+  "case": "2012두12570",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두12570-2",
+  "case": "2012두12570",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두17384-1",
+  "case": "2012두17384",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두26180-1",
+  "case": "2012두26180",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두5756-1",
+  "case": "2012두5756",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두7745-1",
+  "case": "2012두7745",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2013두13631-1",
+  "case": "2013두13631",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014도12230-1",
+  "case": "2014도12230",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014두1260-1",
+  "case": "2014두1260",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014두1260-2",
+  "case": "2014두1260",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014두1628-1",
+  "case": "2014두1628",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014두2119-1",
+  "case": "2014두2119",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014두40258-1",
+  "case": "2014두40258",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014두41343-1",
+  "case": "2014두41343",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2015두2024-1",
+  "case": "2015두2024",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2015두295-1",
+  "case": "2015두295",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두33339-1",
+  "case": "2016두33339",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두41811-1",
+  "case": "2016두41811",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두44186-1",
+  "case": "2016두44186",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두45158-1",
+  "case": "2016두45158",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두45578-1",
+  "case": "2016두45578",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두49808-1",
+  "case": "2016두49808",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두57564-1",
+  "case": "2016두57564",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두63224-1",
+  "case": "2016두63224",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두64975-1",
+  "case": "2016두64975",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두64975-2",
+  "case": "2016두64975",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두65718-1",
+  "case": "2016두65718",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두65718-2",
+  "case": "2016두65718",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두65718-3",
+  "case": "2016두65718",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017도7321-1",
+  "case": "2017도7321",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017두31064-1",
+  "case": "2017두31064",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017두38874-1",
+  "case": "2017두38874",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017두48123-1",
+  "case": "2017두48123",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017두48123-2",
+  "case": "2017두48123",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017두66602-1",
+  "case": "2017두66602",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017두66602-2",
+  "case": "2017두66602",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2018두41907-1",
+  "case": "2018두41907",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2019두39659-1",
+  "case": "2019두39659",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2019두49359-1",
+  "case": "2019두49359",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2020도2564-1",
+  "case": "2020도2564",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2021두34732-1",
+  "case": "2021두34732",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2021두49888-1",
+  "case": "2021두49888",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2021두62171-1",
+  "case": "2021두62171",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2022두35008-1",
+  "case": "2022두35008",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2022두52522-1",
+  "case": "2022두52522",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2023도12793-1",
+  "case": "2023도12793",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2023도3914-1",
+  "case": "2023도3914",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2023두36800-1",
+  "case": "2023두36800",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2023두39724-1",
+  "case": "2023두39724",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2023두39724-2",
+  "case": "2023두39724",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2023두39724-3",
+  "case": "2023두39724",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2024두45788-1",
+  "case": "2024두45788",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2025도13381-1",
+  "case": "2025도13381",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2025도13381-2",
+  "case": "2025도13381",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2025두35466-1",
+  "case": "2025두35466",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "92누2844-1",
+  "case": "92누2844",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "99두5443-1",
+  "case": "99두5443",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "99두5870-1",
+  "case": "99두5870",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "99두5870-2",
+  "case": "99두5870",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ }
+]

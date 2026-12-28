@@ -199,13 +199,6 @@
      "prop": "w.hearingByLaw = true"
     },
     {
-     "name": "f6",
-     "src": "s21",
-     "quote": "그 자리에서 청문절차를 진행하고자 하였음에도 원고가 이에 응하지 않았다",
-     "prop": "w.hearingHeld = false",
-     "note": "청문절차가 진행되지 않은 사실만 옮겼다. 서류 제출을 청문으로 볼 수 없다는 결론(s20)은 쓰지 않았다"
-    },
-    {
      "name": "f7",
      "src": "s21",
      "quote": "원고의 방문 당시 담당공무원이 원고에게 관련 법규와 행정처분 절차에 대하여 설명을 하였다거나 그 자리에서 청문절차를 진행하고자 하였음",
@@ -218,10 +211,10 @@
    "status": "unproved",
    "model": "act := .licenseRevocation\ndispDate := 20151209\nhearingByLaw := true\ngrounds := [.admitted]",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 법원이 살핀 사정에는 의견을 말할 기회(.admitted)뿐 아니라 청문 제의에 응하지 않은 것이 의견진술의 포기인지(.waived)도 있고, 명백한 포기가 아니라는 것은 이 판결에서 다툰 점의 결론이라 전제로 받지 않았다. 그래서 든 사정의 전부가 .admitted 하나라고 적지 못해 HearingExcused를 부정하지 못한다. 위반사실의 시인·사전 진술 기회가 예외가 아니라는 것은 이 판결이 출처인 법리다.",
+   "unproved_reason": "순환: 청문서 제출과 방문 때의 설명을 청문 실시로 볼 수 있는지(s20, s22), 청문 제의에 응하지 않은 것이 명백한 포기인지가 모두 이 판결에서 다툰 점이라 hearingHeld = false도 ¬ clearlyWaived도 받지 않았다. s21은 2015. 6. 16. 방문 때의 일만 말한다. 청문을 해야 했고, 사전 진술 기회는 예외가 아니라는 데까지 증명한다(뒤의 것은 이 판결이 출처인 법리다).",
    "partial": {
-    "goal": "(Covered w ∨ HearingByOther w) ∧ HearingLacking w",
-    "proof": "refine ⟨Or.inr (Or.inl hf.f5), Or.inl hf.f2, Or.inl (Or.inl hf.f5), ?_⟩\nintro h\nsimp [HearingDone, hf.f6] at h"
+    "goal": "HearingByOther w ∧ Party w ∧ HearingRequired w ∧ ¬ NoticeGround w .admitted",
+    "proof": "exact ⟨Or.inl hf.f5, Or.inl hf.f2, Or.inl (Or.inl hf.f5), fun h => h⟩"
    },
    "same_case_doctrine": []
   }

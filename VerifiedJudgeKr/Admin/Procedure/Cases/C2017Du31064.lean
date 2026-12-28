@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 청문(제22조 제1항, 제21조 제2항) 절차를 어기지 않았다
 [s58] 원문: "반드시 청문을 실시할 의무가 있다고 볼 수는 없다"
 
-**미증명** (no_facts): 청문 의무가 없다고 하려면 행정청이 청문이 필요하다고 인정하지 않았다는 사실(제22조 제1항 제2호, hearingByAgency = false)이 있어야 하는데, 판결문은 그 경우를 법리로만 들고(s63) 이 사건에서 그런 인정이 없었다는 구절을 적지 않았다. 남은 길이 그것뿐이라는 것까지만 증명했다.
+**미증명** (no_facts): 공유재산법과 지침에 청문 규정이 없다는 구절(s64)은 있으나 모든 다른 법령에 없다는 말은 아니고, 민간투자법이 적용되지 않는다는 것(s28, s57)은 다툰 결론이다. 행정청이 청문이 필요하다고 인정하지 않았다는 구절도 없다. 청문 의무가 있다면 그 둘 가운데 하나여야 한다는 것까지만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고를 우선협상대상자 지위에서 배제하겠다는 내용의 결정" -/
   f1 : w.act = .benefitWithdrawal
@@ -33,18 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.person = .addressee
   /-- [s16] 원문: "2016. 2. 29." -/
   f3 : w.dispDate = 20160229
-  /-- [s64] 원문: "공유재산법이나 피고가 마련한 이 사건 지침에는 우선협상대상자 선정결정을 직권으로 취소·철회하여 우선협상대상자 지위를 박탈하는 처분을 하는 경우에 반드시 청문을 실시하여야 한다는 규정이 없다" -/
-  f4 : w.hearingByLaw = false
   /-- [s16] 원문: "원고를 우선협상대상자 지위에서 배제하겠다는 내용의 결정" -/
   f5 : w.basis = .unlisted
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : HearingRequired w → w.hearingByAgency = true := by
+theorem partial_holding (w : World) (hf : Findings w) : HearingRequired w → w.hearingByLaw = true ∨ w.hearingByAgency = true := by
   intro h
   rcases h with (h | h) | h | ⟨h, _⟩
-  · simp [hf.f4] at h
+  · exact Or.inl h
   · simp [HearingStatute, hf.f5] at h
-  · exact h
+  · exact Or.inr h
   · simp [HearingClass, hf.f1] at h
 
 #assert_no_extra_axioms partial_holding
@@ -56,7 +54,7 @@ def model : World :=
     dispDate := 20160229 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

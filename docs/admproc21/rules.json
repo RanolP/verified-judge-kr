@@ -89,7 +89,10 @@
   "knowable",
   "isTrivialReason",
   "isSwift",
-  "isSpecialForm"
+  "isSpecialForm",
+  "hearingNoInfluence",
+  "isMinor",
+  "amountByLaw"
  ],
  "rule_predicates": [
   "dayNum",
@@ -123,7 +126,8 @@
   "FormUnlawful",
   "LeadDays",
   "HearingStatute",
-  "HearingByOther"
+  "HearingByOther",
+  "StartedFrom"
  ],
  "doctrines": {
   "item9_partial": {
@@ -133,7 +137,7 @@
    ]
   },
   "service_equivalent": {
-   "text": "공무원 인사 처분에 처분사유 설명서와 의견진술이 보장된 소청 심사가 법령에 있으면 준하는 절차가 있다",
+   "text": "공무원의 직위해제에는 처분사유 설명서와 의견진술이 보장된 소청 심사가 있어 준하는 절차가 있다",
    "sources": [
     "2012두26180"
    ]
@@ -151,7 +155,7 @@
    ]
   },
   "general_notice": {
-   "text": "불특정 다수인을 상대로 고시로 하는 처분은 의견제출의 상대방을 특정할 수 없어 사전통지·의견제출의 대상이 아니다",
+   "text": "불특정 다수인을 상대로 고시로 하는 처분(도로구역 결정 등)은 사전통지·의견제출의 대상이 아니다",
    "sources": [
     "2007두1767",
     "2012두7745"

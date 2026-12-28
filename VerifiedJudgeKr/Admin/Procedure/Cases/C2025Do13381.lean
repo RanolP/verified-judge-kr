@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.act = .command
   /-- [s31] 원문: "위 조치명령은 2023. 4. 7. 피고인에게 송달되었다" -/
   f2 : w.person = .addressee
-  /-- [s27] 원문: "서산시청 소속 가축분뇨 지도점검 담당공무원" -/
+  /-- [s31] 원문: "이 사건 가축분뇨 등을 적법한 시설로 이동하고, 관내 농경지 등에 살포하지 말 것" -/
   f3 : w.subject = .general
   /-- [s31] 원문: "서산시장은 2023. 4. 5. 피고인에게" -/
   f4 : w.dispDate = 20230405
@@ -74,7 +74,7 @@ structure Findings (w : World) : Prop where
   f1 : w.act = .command
   /-- [s33] 원문: "위 조치명령은 그 무렵 피고인에게 송달되었다" -/
   f2 : w.person = .addressee
-  /-- [s27] 원문: "서산시청 소속 가축분뇨 지도점검 담당공무원" -/
+  /-- [s33] 원문: "이 사건 가축분뇨 등을 적법한 시설로 이동하고, 관내 농경지 등에 살포하지 말 것" -/
   f3 : w.subject = .general
   /-- [s33] 원문: "2023. 5. 16. 피고인에게" -/
   f4 : 20230516 ≤ w.dispDate

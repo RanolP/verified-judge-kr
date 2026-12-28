@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 의견제출(제22조 제3항) 절차를 어겼다
 [s10] 원문: "피고가 이 사건 처분을 함에 있어 원고에게 의견제출의 기회를 부여하지 아니한 이상, 이 사건 처분은 절차상 하자가 있어 위법하다"
 
-**미증명** (other): 순환: 군인 인사 처분이 제3조 제2항 제9호의 적용 제외에 드는지가 이 판결의 다툼이다. 성질상 곤란·불필요하지 않고 준하는 절차를 정한 규정도 없다는 s10의 판단은 그 결론이어서 전제로 받지 않았다. 본문 위반과 예외 사유의 부재는 증명된다.
+**미증명** (other): 순환: 군인 인사 처분이 제3조 제2항 제9호의 적용 제외에 드는지가 이 판결의 다툼이다. 성질상 곤란·불필요하지 않고 준하는 절차를 정한 규정도 없다는 s10의 판단은 그 결론이어서 전제로 받지 않았다. 본문 위반과, 수사·징계 과정의 해명 기회가 예외가 되지 않는다는 데까지 증명한다(다른 사정이 없었다는 구절은 없다).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -40,12 +40,11 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "따로 의견제출 기회나 소명기회 등을 전혀 부여받지 못한 사실" -/
   f6 : w.hearingHeld = false
   /-- [s10] 원문: "원고가 수사과정 및 징계과정에서 자신의 비위행위에 대한 해명기회를 가졌다" -/
-  f7 : w.grounds = [.admitted]
+  f7 : .admitted ∈ w.grounds
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : OpinionLacking w ∧ ¬ HearingExcused w := by
-  refine ⟨⟨by simp [Adverse, hf.f1], Or.inl hf.f2, hf.f5, hf.f6⟩, ?_⟩
-  simp [HearingExcused, NoticeExcused, hf.f7, NoticeGround]
+theorem partial_holding (w : World) (hf : Findings w) : OpinionLacking w ∧ ¬ NoticeGround w .admitted := by
+  exact ⟨⟨by simp [Adverse, hf.f1], Or.inl hf.f2, hf.f5, hf.f6⟩, fun h => h⟩
 
 #assert_no_extra_axioms partial_holding
 

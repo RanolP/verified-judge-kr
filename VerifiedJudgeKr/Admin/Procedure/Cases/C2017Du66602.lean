@@ -21,33 +21,33 @@ namespace I1
 
 법원의 결론: 이유 제시(제23조) 절차를 어기지 않았다
 [s27] 원문: "처분의 이유제시에 관한 법리를 오해한 잘못이 없다"
+
+**미증명** (other): 순환: 처분서의 토지 표시("일원")로 처분 대상이 특정되는지가 다툼이고, 원심은 원고도 알 수 있다고 하여 풀었다(s26). 원인 사실을 특정되게 적었다는 것(docFacts)과 충분히 알 수 있었다는 것(knowable)이 모두 그 결론이다. 근거 법령을 적었다는 것까지만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "폐기물을 적정하게 처리할 것’을 명령하는 내용의 3차 조치명령" -/
   f1 : w.act = .command
   /-- [s15] 원문: "2015. 6. 26. 원고에게" -/
   f2 : w.dispDate = 20150626
-  /-- [s25] 원문: "처분의 근거 법령이 모두 명시되어 있다" -/
+  /-- [s25] 원문: "처분사유와 처분의 근거 법령이 모두 명시되어 있다" -/
   f3 : w.docLaw = true
-  /-- [s25] 원문: "이 사건 처분서에는 처분사유와" -/
-  f4 : w.docFacts = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ ReasonUnlawful w := by
-  exact not_reason_of_doc w hf.f3 hf.f4
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Disposition w ∧ w.docLaw = true := by
+  exact ⟨by simp [Disposition, hf.f1], hf.f3⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     dispDate := 20150626
-    docLaw := true
-    docFacts := true }
+    docLaw := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

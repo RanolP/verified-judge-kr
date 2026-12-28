@@ -308,22 +308,20 @@
     {
      "name": "f3",
      "src": "s25",
-     "quote": "처분의 근거 법령이 모두 명시되어 있다",
+     "quote": "처분사유와 처분의 근거 법령이 모두 명시되어 있다",
      "prop": "w.docLaw = true"
-    },
-    {
-     "name": "f4",
-     "src": "s25",
-     "quote": "이 사건 처분서에는 처분사유와",
-     "prop": "w.docFacts = true"
     }
    ],
-   "goal": "¬ ReasonUnlawful w",
-   "status": "proved",
-   "proof": "exact not_reason_of_doc w hf.f3 hf.f4",
-   "model": "dispDate := 20150626\ndocLaw := true\ndocFacts := true",
+   "status": "unproved",
+   "model": "dispDate := 20150626\ndocLaw := true",
    "note": "s25는 원심 인정이고 s27에서 이 법원이 받아들였다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 처분서의 토지 표시(\"일원\")로 처분 대상이 특정되는지가 다툼이고, 원심은 원고도 알 수 있다고 하여 풀었다(s26). 원인 사실을 특정되게 적었다는 것(docFacts)과 충분히 알 수 있었다는 것(knowable)이 모두 그 결론이다. 근거 법령을 적었다는 것까지만 증명한다.",
+   "partial": {
+    "goal": "Disposition w ∧ w.docLaw = true",
+    "proof": "exact ⟨by simp [Disposition, hf.f1], hf.f3⟩"
+   }
   },
   {
    "id": "2017두66602-2",
@@ -393,7 +391,7 @@
    ],
    "status": "proved",
    "model": "dispDate := 20150626\ngrounds := [.factsProven]\nmayClause := true",
-   "note": "법원은 절차 위반을 인정하면서도 무효는 아니라고 보아 상고를 기각했다. 여기서는 절차 조항 위반 여부만 본다.",
+   "note": "법원은 절차 위반을 인정하면서도 무효는 아니라고 보아 상고를 기각했다. 여기서는 절차 조항 위반 여부만 본다. 법원은 예외 사유에 해당한다는 원심이 잘못이라고 했고(s46), 예외가 아니면 위법이라는 법리를 말했다(s32). 청구가 무효확인이라 상고는 기각했다. 원심이 든 사유가 이것 하나라는 것은 법원이 이 하나만 살핀 데서(s38-s46) 읽었다.",
    "same_case_doctrine": [
     "facts_proven_scope"
    ],

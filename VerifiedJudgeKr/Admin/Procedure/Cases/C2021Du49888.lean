@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 이유 제시(제23조) 절차를 어기지 않았다
 [s51] 원문: "행정절차법 제23조 제1항의 규정을 위반한 절차상 위법이 있다고 할 수 없다"
+
+**미증명** (other): 순환: 처분서에 무엇이 왜 위반인지 특정되게 적혔는지가 다툼 자체다(원심 s17). 대법원은 감사와 재심의 경과, 처분서의 유형별 기재(s52-s55)를 종합해 원고들이 충분히 알 수 있었다고 했다(s51). 특정되었다는 s55를 docFacts로 받거나 knowable을 받으면 결론을 받는 것이다. 근거 법령을 적었다는 것까지만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "환불조치처분, 반환조치처분, 회수조치처분" -/
   f1 : w.act = .command
@@ -31,23 +33,21 @@ structure Findings (w : World) : Prop where
   f2 : w.dispDate = 20170315
   /-- [s55] 원문: "처분서에는 처분의 근거 법령이 기재되어 있을 뿐만 아니라" -/
   f3 : w.docLaw = true
-  /-- [s55] 원문: "처분사유와 관련하여 2014년부터 2016년까지 3년간이라는 위반일시와 그 기간의 위반행위가 유형별로 특정되어 있다" -/
-  f4 : w.docFacts = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ ReasonUnlawful w := by
-  exact not_reason_of_doc w hf.f3 hf.f4
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Disposition w ∧ w.docLaw = true := by
+  exact ⟨by simp [Disposition, hf.f1], hf.f3⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     dispDate := 20170315
-    docLaw := true
-    docFacts := true }
+    docLaw := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

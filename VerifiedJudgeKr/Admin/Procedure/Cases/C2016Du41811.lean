@@ -21,42 +21,26 @@ namespace I1
 
 법원의 결론: 사전통지와 의견제출 기회 부여를 모두 어겼다
 [s34] 원문: "원고에게 행정절차법에 따른 적법한 사전통지를 하거나 의견제출의 기회를 부여하였다고 볼 수 없다"
+
+**미증명** (other): 순환: 전화 통지와 현장조사의 문답이 사전통지·의견제출의 기회였는지가 원심과 갈린 다툼이다(s31, s32, s35). s28은 "별도의" 절차를 거치지 않았다고만 하므로 noticed = false, opinionChance = false로 받으면 그 결론을 받는 것이다. 시인·진술 사정이 전부라는 구절도 없다. 권익을 제한하는 처분이고 시인은 예외 사유가 아니라는 데까지 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 건축법 위반행위에 대한 시정명령" -/
   f1 : w.act = .command
-  /-- [s8] 원문: "원고가 이 사건 각 건물의 관리자로서 이 사건 각 건물의 위법상태를 직접 초래하거나 또는 그에 관여하였으므로, 이 사건 건축법 위반행위에 대한 시정명령의 상대방" -/
-  f2 : w.person = .addressee
   /-- [s27] 원문: "건축법 제14조 또는 제19조를 위반한 것이어서 시정명령이 나갈 것" -/
   f3 : w.subject = .general
   /-- [s28] 원문: "2014. 5. 15. 이 사건 처분을 하였다" -/
   f4 : w.dispDate = 20140515
-  /-- [s28] 원문: "별도의 사전통지나 의견진술기회 부여 절차를 거치지 아니한 채" -/
-  f5 : w.noticed = false
-  /-- [s28] 원문: "의견진술기회 부여 절차를 거치지 아니한 채" -/
-  f6 : w.opinionChance = false
-  /-- [s28] 원문: "의견진술기회 부여 절차를 거치지 아니한 채" -/
-  f7 : w.hearingHeld = false
   /-- [s33] 원문: "현장조사에서 원고가 위반사실을 시인하였다거나 위반경위를 진술하였다는 사정만으로는" -/
-  f8 : w.grounds = [.admitted]
+  f8 : .admitted ∈ w.grounds
 
-theorem holding (w : World) (hf : Findings w) : NoticeUnlawful w ∧ OpinionUnlawful w := by
-  have hc : Covered w := ⟨by simp [Disposition, hf.f1], ⟨by simp [hf.f4], by simp [hf.f8]⟩, by simp [ExcludedSubject, hf.f3], by simp [hf.f8]⟩
-  have ha : Adverse w := by simp [Adverse, hf.f1]
-  have he : ¬ NoticeExcused w := by
-    rintro ⟨g, hg, h⟩
-    simp [hf.f8] at hg
-    subst hg
-    exact h
-  refine ⟨⟨hc, ⟨ha, Or.inl hf.f2, ?_⟩, he⟩, ⟨hc, ⟨ha, Or.inl hf.f2, hf.f6, hf.f7⟩, ?_⟩⟩
-  · intro h; simp [NoticeDone, hf.f5] at h
-  · rintro (h | ⟨h, _⟩)
-    · exact he h
-    · simp [hf.f8] at h
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Adverse w ∧ ¬ NoticeGround w .admitted := by
+  exact ⟨by simp [Adverse, hf.f1], fun h => h⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -65,7 +49,7 @@ def model : World :=
     grounds := [.admitted] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

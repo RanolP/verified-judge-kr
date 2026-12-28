@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f5 : w.medium = .oral
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : FormOk w → (.swiftForm ∈ w.grounds ∧ w.isSwift) ∨ (.specialForm ∈ w.grounds ∧ w.isSpecialForm) := by
+theorem partial_holding (w : World) (hf : Findings w) : FormOk w → (.swiftForm ∈ w.grounds ∧ ((w.dispDate < 20220712 ∧ w.isSwift) ∨ w.isUrgent ∨ w.isMinor)) ∨ (.specialForm ∈ w.grounds ∧ w.isSpecialForm) := by
   intro h
   simpa [FormOk, hf.f5] using h
 

@@ -445,20 +445,17 @@
      "src": "s55",
      "quote": "처분서에는 처분의 근거 법령이 기재되어 있을 뿐만 아니라",
      "prop": "w.docLaw = true"
-    },
-    {
-     "name": "f4",
-     "src": "s55",
-     "quote": "처분사유와 관련하여 2014년부터 2016년까지 3년간이라는 위반일시와 그 기간의 위반행위가 유형별로 특정되어 있다",
-     "prop": "w.docFacts = true"
     }
    ],
-   "goal": "¬ ReasonUnlawful w",
-   "status": "proved",
-   "proof": "exact not_reason_of_doc w hf.f3 hf.f4",
-   "model": "dispDate := 20170315\ndocLaw := true\ndocFacts := true",
-   "note": "학부모 환불조치·부당수령금 회수조치·교육청지원금 반환조치 세 부분을 법원이 함께 판단했다. 법원은 처분서의 기재와 처분 경과를 종합해 당사자가 충분히 알 수 있었다고 했고, 여기서는 그 평가(knowable)를 받지 않고 처분서의 기재 사실만 썼다. 원심은 처분서에 설명이 없다고 보았으나 이 법원이 받아들이지 않았다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "dispDate := 20170315\ndocLaw := true",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 처분서에 무엇이 왜 위반인지 특정되게 적혔는지가 다툼 자체다(원심 s17). 대법원은 감사와 재심의 경과, 처분서의 유형별 기재(s52-s55)를 종합해 원고들이 충분히 알 수 있었다고 했다(s51). 특정되었다는 s55를 docFacts로 받거나 knowable을 받으면 결론을 받는 것이다. 근거 법령을 적었다는 것까지만 증명한다.",
+   "partial": {
+    "goal": "Disposition w ∧ w.docLaw = true",
+    "proof": "exact ⟨by simp [Disposition, hf.f1], hf.f3⟩"
+   }
   }
  ]
 }

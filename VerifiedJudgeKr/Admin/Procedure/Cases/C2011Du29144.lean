@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
   /-- [s23] 원문: "의견제출의 기회를 제공하였다는 점을 인정할 증거가 없다" -/
   f5 : w.opinionChance = false
   /-- [s23] 원문: "이 사건 신고수리가 행정절차법 제21조 제4항 제3호 및 제22조 제4항에서 정하는 ‘당해 행정처분의 성질상 의견청취가 명백히 불필요하다고 인정될 만한 상당한 이유가 있는 경우’에 해당한다는 피고와 피고보조참가인의 주장" -/
-  f6 : w.grounds = [.nature]
+  f6 : .nature ∈ w.grounds
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : NoticeLacking w := by

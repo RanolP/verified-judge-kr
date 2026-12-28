@@ -21,27 +21,9 @@ namespace I1
 
 법원의 결론: 이유 제시(제23조) 절차를 어기지 않았다
 [s9] 원문: "행정처분과 같이 행정절차법에 의하여 근거와 이유를 제시하여야 하는 것은 아니다"
+
+**미증명** (other): 순환: 채용계약 해지가 처분이 아니라 대등한 당사자의 의사표시인지가 이 판결의 다툼이다(s9). 어휘의 contractual은 그 결론을 담고 있어 전제로 받지 않았다. 인정사실은 계약을 해지한다는 의사표시를 했다는 것뿐이다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "이 사건 채용계약 해지의 의사표시" -/
-  f1 : w.act = .contractual
-
-theorem holding (w : World) (hf : Findings w) : ¬ ReasonUnlawful w := by
-  exact not_reason_of_not_covered w (not_covered_of_contractual w hf.f1)
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    act := .contractual }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

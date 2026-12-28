@@ -138,7 +138,7 @@
      "name": "f7",
      "src": "s10",
      "quote": "원고가 수사과정 및 징계과정에서 자신의 비위행위에 대한 해명기회를 가졌다",
-     "prop": "w.grounds = [.admitted]",
+     "prop": ".admitted ∈ w.grounds",
      "note": "법원이 예외 사유로 검토한 사정은 이것뿐이다"
     }
    ],
@@ -148,11 +148,11 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 군인 인사 처분이 제3조 제2항 제9호의 적용 제외에 드는지가 이 판결의 다툼이다. 성질상 곤란·불필요하지 않고 준하는 절차를 정한 규정도 없다는 s10의 판단은 그 결론이어서 전제로 받지 않았다. 본문 위반과 예외 사유의 부재는 증명된다.",
+   "unproved_reason": "순환: 군인 인사 처분이 제3조 제2항 제9호의 적용 제외에 드는지가 이 판결의 다툼이다. 성질상 곤란·불필요하지 않고 준하는 절차를 정한 규정도 없다는 s10의 판단은 그 결론이어서 전제로 받지 않았다. 본문 위반과, 수사·징계 과정의 해명 기회가 예외가 되지 않는다는 데까지 증명한다(다른 사정이 없었다는 구절은 없다).",
    "note": "판결은 의견제출 기회를 주지 않은 것만 위법 사유로 들었고 사전통지를 했는지는 인정하지 않아 의견제출만 쟁점으로 삼았다.",
    "partial": {
-    "goal": "OpinionLacking w ∧ ¬ HearingExcused w",
-    "proof": "refine ⟨⟨by simp [Adverse, hf.f1], Or.inl hf.f2, hf.f5, hf.f6⟩, ?_⟩\nsimp [HearingExcused, NoticeExcused, hf.f7, NoticeGround]"
+    "goal": "OpinionLacking w ∧ ¬ NoticeGround w .admitted",
+    "proof": "exact ⟨⟨by simp [Adverse, hf.f1], Or.inl hf.f2, hf.f5, hf.f6⟩, fun h => h⟩"
    },
    "model": "act := .benefitWithdrawal\nsubject := .civilService\ndispDate := 20041130\ngrounds := [.admitted]",
    "same_case_doctrine": []

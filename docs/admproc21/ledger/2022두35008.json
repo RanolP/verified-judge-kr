@@ -234,7 +234,8 @@
     "goal": "w.noticed = true ∧ ¬ OpinionLacking w",
     "proof": "refine ⟨hf.f3, ?_⟩\nrintro ⟨_, _, h, _⟩\nsimp [hf.f4] at h"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "사전통지가 송달되었다는 것은 채증을 다툰 사실의 인정이라 받았다. 2021두62171은 공시송달 요건이라는 법적 평가라 받지 않았다. \"적법하게\"라는 평가는 옮기지 않았다."
   }
  ]
 }

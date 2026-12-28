@@ -230,7 +230,7 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 사전통지·의견제출 안내 공문이 공시송달로 적법하게 송달되었는지가 다툼이고, w.noticed = true나 w.opinionChance = true는 그 결론이다. 규칙은 송달(제14조)을 다루지 않아 공시송달 요건에서 이를 끌어낼 수 없다.",
    "partial": {
     "goal": "Adverse w ∧ Party w",

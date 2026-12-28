@@ -142,7 +142,7 @@
    ],
    "status": "proved",
    "model": "act := .licenseRevocation\ndispDate := 19990125\ngrounds := [.absent]\nbasis := .hygieneRevocation",
-   "note": "파기환송이지만 통지서 반송·불출석을 이유로 청문 없이 한 처분은 위법하다고 스스로 판단했다(s9-s10). 이 판결이 exception_by_nature 법리의 출처다. 유기장업허가 취소에 청문을 정한 구 공중위생법 제24조 제1호는 규칙(HearingStatute)에 두고, 여기서는 처분의 이름만 받는다.",
+   "note": "파기환송이지만 통지서 반송·불출석을 이유로 청문 없이 한 처분은 위법하다고 스스로 판단했다(s9-s10). 이 판결이 exception_by_nature 법리의 출처다. 유기장업허가 취소에 청문을 정한 구 공중위생법 제24조 제1호는 규칙(HearingStatute)에 두고, 여기서는 처분의 이름만 받는다. 원심이 든 \"제3호 해당\"은 평가라 옮기지 않고 그 바탕 사정(반송·불출석)만 옮겼다. 그것이 전부라는 것은 s10이 원심의 이유를 이 둘로 특정한 데서 읽었다. 청문을 정한 구 공중위생법 조항은 이 판결의 인용으로만 확인했다.",
    "same_case_doctrine": [
     "exception_by_nature"
    ],
