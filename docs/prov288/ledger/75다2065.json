@@ -1,0 +1,90 @@
+{
+ "case": "75다2065",
+ "area": "prov288",
+ "module": "C75Da2065",
+ "source": "민사/대법원/대법원_1976-01-27_75다2065.md",
+ "source_sha256": "2b5abaabb2357fa617614186767c014a345c15138c470bcde5da80a5bb1a7e78",
+ "court": "대법원",
+ "date": "1976-01-27",
+ "title": "부동산가압류집행취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "s1",
+   "text": "【신청인, 피상고인】 신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인, 상고인】 피신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 판 결】 서울고등법원 1975.9.19. 선고 75나657 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "원판결을 파기하고 사건을 서울고등법원에 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  피고의 상고이유에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "원판결은 본건 부동산에 대한 가압류집행을 취소하였는 바 당사자간 성립에 다툼없는 소 갑 제1호증 및 소 을 제1호증의 각 기재에 의하면 본건 부동산에 대한 채권자 피신청인 채무자 신청인 제3취득자 신청외인으로 된 강제경매개시결정에 의하여 본건 압류는 본압류로 이행된 것으로 인정될 수 있어 채무자는 가압류집행취소를 구할 수 없는 법리임에도 불구하고 이의 취소청구를 인용한 원판결에는 가압류의 본압류로의 이행에 관한 법리를 오해한 위법이 있다 할 것으로서 논지는 결국 이유있음에 귀착되어 원판결은 파기를 면치 못할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s8",
+   "text": "따라서 민사소송법 제406조에 의하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "대법관 강안희(재판장) 홍순엽 양병호 이일규",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "75다2065-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "moot",
+   "conclusion": {
+    "src": "s7",
+    "quote": "채무자는 가압류집행취소를 구할 수 없는 법리임에도 불구하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s7",
+     "quote": "강제경매개시결정에 의하여 본건 압류는 본압류로 이행된 것으로 인정될 수 있어",
+     "prop": "w.stage = some .merged",
+     "note": "법원이 다툼 없는 서증으로 인정한 사실이다. 본집행이 유효하게 진행 중이라는 말은 구절에 없으나, 취소·취하를 말하는 문장도 없고 법원은 이행 사실만으로 결론을 냈다."
+    }
+   ],
+   "assessments": [],
+   "model": "stage := some .merged",
+   "doctrines_used": [
+    "merged"
+   ],
+   "status": "proved",
+   "goal": "NoInterest w",
+   "proof": "simp [NoInterest, hf.f1]",
+   "same_case_doctrine": []
+  }
+ ]
+}
