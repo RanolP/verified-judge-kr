@@ -7,4 +7,14 @@ import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2001Do1863
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2001Du10264
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2002Do2243
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2003Da27429
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2003Da52456
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2003Du1097
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2003Na3033
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2004Do1108
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2004Do4641
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2004Do7218
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2004Do746
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2005Do7517
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2005Do8005
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2006Do9307
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2006Na2343
