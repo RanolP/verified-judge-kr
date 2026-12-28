@@ -1,0 +1,216 @@
+{
+ "case": "87므73",
+ "area": "parent847",
+ "module": "C87Meu73",
+ "source": "가사/대법원/대법원_1988-04-25_87므73.md",
+ "source_sha256": "0bba5a79464576eb269c74d9a060b1a34ce440bb6b06193efc6e27d69caf78dc",
+ "court": "대법원",
+ "date": "1988-04-25",
+ "title": "친생자관계부존재확인",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "가.나.",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "민법 제844조 / 나.",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "민법 제846조,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "제865조 제1항 / 나.다.",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "민법 제847조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【청구인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피청구인, 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1987.7.20. 선고 87르214 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "부부의 한쪽이 장기간에 걸쳐 해외에 나가 있거나 사실상의 이혼으로 부부가 별거하고 있는 경우 등 동서의 결여로 처가 부의 자를 포태할 수 없는 외관상 명백한 사정이 있는 경우를 제외하고는 처가 혼인중에 포태한 자는 부의자로 추정된다고 해석할 것인바(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "당원 1983.7.12. 선고 82므59 판결 참조), 이 사건에 있어서 기록에 의하여 살펴보면 청구인과 청구외",
+   "class": "fact"
+  },
+  {
+   "id": "s10",
+   "text": "인은 법률상 부부인 신분관계를 가지고 동서하던 중 피청구인을 포태하여 출산한 사실을 인정하기에 충분하므로",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "피청구인은 청구인의 친생자로 추정된다 할 것이고, 이러한 경우 청구인이 그 친생을 부인하려면",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "민법 제846조,",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "제847조에 규정한친생부인의 소에 의하여야 하고,",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "민법 제865조 제1항에 규정한 친생자관계 부존재확인심판을 구할 수는 없다 할 것이며",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s16",
+   "text": "당원 1985.1.29. 선고 84므109 판결참조) 또한",
+   "class": "doctrine"
+  },
+  {
+   "id": "s17",
+   "text": "이와 같은 친생부인의 소의 출소기간 1년이라 함은 자의 출생을 안 날로부터 기산하는 것이고 그 자가 자기의 아들이 아님을 안 여부와는 관계가 없다 할 것이다(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s18",
+   "text": "당원 1979.5.22. 선고 79므4 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s19",
+   "text": "원심이 이와 같은 취지에서 심판청구인의 이 사건 청구를 제소기간이 경과된 후의 친생부인의 소로 보아 이 사건 심판청구를 각하하였음은 정당하고 거기에 소론과 같은 친생자의 추정에 관한 법리오해 또는 친생부인의 소의 제소기간에 대한 법리오해 등의 위법이 있다 할 수 없으므로 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s21",
+   "text": "대법관 최재호(재판장) 정기승 김달식",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "87므73-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "친생추정이 미치는지, 부존재확인을 구할 수 있는지",
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s14",
+    "quote": "친생자관계 부존재확인심판을 구할 수는 없다 할 것이며"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "법률상 부부인 신분관계를 가지고 동서하던 중 피청구인을 포태하여 출산한 사실",
+     "prop": "w.conception = some .inMarriage"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "동서하던 중 피청구인을 포태하여",
+     "prop": "w.living = some .together"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "presumption_scope"
+   ],
+   "status": "proved",
+   "goal": "Presumed w",
+   "proof": "exact presumed_of w hf.f1 (Or.inl hf.f2)",
+   "model": "conception := some .inMarriage\nliving := some .together",
+   "note": "WrongAction w를 쓰지 않은 것은 친생부인의 판결이 확정되지 않았다는 사실(denialFinal = some false)을 적은 구절이 없어서다.",
+   "same_case_doctrine": [
+    "presumption_scope"
+   ]
+  },
+  {
+   "id": "87므73-2",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "친생부인의 소가 기간 안인지",
+   "court_conclusion": "untimely",
+   "conclusion": {
+    "src": "s19",
+    "quote": "이 사건 청구를 제소기간이 경과된 후의 친생부인의 소로 보아 이 사건 심판청구를 각하하였음은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s19",
+     "quote": "친생부인의 소로 보아",
+     "prop": "w.suit = some .denial"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "법률상 부부인 신분관계를 가지고 동서하던 중 피청구인을 포태하여 출산한 사실",
+     "prop": "w.plaintiff = some .husband"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "청구인이 피청구인의 출생을 안 날과 소를 낸 날이 판결문에 없다. 법원은 제소기간이 경과되었다는 결론만 적었다.",
+   "model": "suit := some .denial\nplaintiff := some .husband",
+   "note": "청구인이 부(夫)라는 것은 s9-s11을 이어 읽은 것이다(청구인과 청구외인이 법률상 부부이고 피청구인은 청구인의 친생자로 추정). 법원이 출생을 안 날부터 1년인 개정 전 제847조를 적용한 것은 법리 문장(s17)에만 있어 전제로 옮기지 않았다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
