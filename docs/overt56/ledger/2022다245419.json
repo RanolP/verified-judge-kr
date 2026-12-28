@@ -200,7 +200,7 @@
    "model": "leaveLaw := some .act6974\nyearNo := some 1\nyearEnd := some 20190917\noutlasted := some true",
    "goal": "MaxFirstLeave w 26",
    "proof": "refine ⟨by simp [Covered, hf.f5], hf.f1, hf.f2, by simp [hf.f6], Or.inr ⟨Or.inl hf.f4, _, hf.f3, Or.inl ⟨by decide, rfl⟩⟩⟩",
-   "note": "증명한 것은 최대 일수(11일과 15일)다. 출근율을 인정한 구절이 없어 LeaveAccrued(그 근로자의 휴가권 발생)는 증명하지 않았다. 이 판결이 스스로 세운 법리로 증명한다.",
+   "note": "약한 목표다. 법원은 그 근로자에게 15일의 휴가권이 실제로 생겼다고 했지만(s20), 증명한 것은 줄 수 있는 최대 일수(11일과 15일)뿐이다. 출근율을 인정한 구절이 없어 LeaveAccrued(그 근로자의 휴가권 발생)는 증명하지 않았다. 이 판결이 스스로 세운 법리로 증명한다.",
    "status": "proved",
    "same_case_doctrine": [
     "first_two_years"

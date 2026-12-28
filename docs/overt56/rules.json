@@ -97,7 +97,9 @@
   "DoublePremium w",
   "¬ WatchExempt w",
   "¬ SupervisorExempt w",
-  "OverWeekLimit w"
+  "OverWeekLimit w",
+  "MaxFirstLeave w 26",
+  "MustGrant w"
  ],
  "conclusion_ko": {
   "ordinary": "그 임금은 통상임금에 해당한다",
