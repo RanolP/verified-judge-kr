@@ -221,7 +221,8 @@ def StartBy (w : World) (d : Date) : Prop :=
   ((w.basis = some .encumbered ∨ w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧ w.knew.by_ = some d) ∨
   (w.basis = some .work ∧ (w.delivered.by_ = some d ∨ (w.deliveryNeeded = some false ∧ w.finished.by_ = some d)))
 
-/-- 기산점이 `d` 전에는 오지 않았다. -/
+/-- 기산점이 `d` 전에는 오지 않았다. 도급에서 완성된 목적물의 인도는 일의 완성보다 이를 수 없으므로, 인도를 요하는지
+모르더라도 일이 끝난 날 전에는 기산점이 오지 않는다(`StartBy`에는 이런 추론을 쓰지 않는다). -/
 def StartFrom (w : World) (d : Date) : Prop :=
   (w.basis = some .partialRight ∧
     ((w.goodFaith = some true ∧ w.certain.notBefore = some d) ∨
@@ -230,7 +231,7 @@ def StartFrom (w : World) (d : Date) : Prop :=
   ((w.basis = some .encumbered ∨ w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧
     w.knew.notBefore = some d) ∨
   (w.basis = some .work ∧
-    (w.delivered.notBefore = some d ∨ (w.deliveryNeeded = some false ∧ w.finished.notBefore = some d)))
+    (w.delivered.notBefore = some d ∨ w.finished.notBefore = some d))
 
 /-- [법리] 시운전·성능검사를 마쳐야 일이 끝나는 기계 제작·설치 도급에서 그 검사를 마치지 못했으면
 제670조의 기간은 진행하지 않는다(93다60632). -/
