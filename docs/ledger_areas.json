@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "agg3"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "agg3": {
+   "lean_dir": "VerifiedJudgeKr/Crim/AmountTier",
+   "rules_module": "VerifiedJudgeKr.Crim.AmountTier.Rules",
+   "lean_ns": "VJK.Crim.AmountTier",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/agg3",
+   "rows": 0,
+   "tsv": []
   }
  }
 }

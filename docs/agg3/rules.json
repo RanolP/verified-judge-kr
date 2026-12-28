@@ -1,0 +1,393 @@
+{
+ "area": "agg3",
+ "title": "이득액·수뢰액·연간 포탈세액 가중처벌 (특정경제범죄법 제3조, 특정범죄가중법 제2조·제8조)",
+ "lean_ns": "VJK.Crim.AmountTier",
+ "lean_dir": "VerifiedJudgeKr/Crim/AmountTier",
+ "rules_module": "VerifiedJudgeKr.Crim.AmountTier.Rules",
+ "world": "World",
+ "base": "World.base0",
+ "goals": {
+  "aggravated": [
+   "Aggravated w 1",
+   "Aggravated w 2",
+   "Aggravated w 3"
+  ],
+  "not_aggravated": [
+   "Excluded w"
+  ],
+  "fine_basis": [
+   "FineBasis w 6500000"
+  ],
+  "undetermined": [],
+  "other": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "aggravated": "가중처벌 조항에 해당한다",
+  "not_aggravated": "가중처벌 조항에 해당하지 않는다",
+  "fine_basis": "벌금 병과의 기준 수뢰액을 정했다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "other": "액수나 죄수에 관한 그 밖의 판단만 했다"
+ },
+ "whole_text_fields": [
+  "endedOn",
+  "endedNotBefore",
+  "lowerOn",
+  "citedOldBefore"
+ ],
+ "evaluative": [
+  "baseCrime",
+  "singleIntent",
+  "sameMethod",
+  "sharedInterest",
+  "unascertainable"
+ ],
+ "rule_predicates": [
+  "versions",
+  "created",
+  "versionAt",
+  "bracket",
+  "weight",
+  "lightest",
+  "value",
+  "due",
+  "Covered",
+  "SameInterest",
+  "Merged",
+  "OneCrime",
+  "Separate",
+  "sumActs",
+  "countedActs",
+  "DatesOk",
+  "yearSum",
+  "AmountIs",
+  "Applies",
+  "DomesticOk",
+  "Meets",
+  "Aggravated",
+  "EachUnder",
+  "Excluded",
+  "FineBasis",
+  "FineInRange"
+ ],
+ "doctrines": {
+  "later_law_equal": {
+   "text": "형의 경중이 개정 전후로 같으면 행위시법을 적용한다",
+   "sources": [
+    "91도1911"
+   ]
+  },
+  "accomplice_sum": {
+   "text": "이득액·수뢰액은 공범 전원이 받은 것을 합한 금액으로 정한다",
+   "sources": [
+    "91도1911",
+    "99도1557",
+    "93도1341"
+   ]
+  },
+  "one_crime_sum": {
+   "text": "이득액은 단순일죄의 이득액 또는 포괄일죄의 이득액 합산액이고 경합범의 이득액을 합한 금액이 아니다",
+   "sources": [
+    "89도582",
+    "93도743",
+    "2000도28",
+    "2009도8265",
+    "2011도769",
+    "2014도16980"
+   ]
+  },
+  "per_victim": {
+   "text": "여러 피해자에게 따로 기망하거나 피해자마다 임무가 있으면 범의가 단일하고 방법이 같아도 피해자별로 죄가 성립한다. 피해법익이 동일하다고 볼 사정이 있으면 포괄일죄로 볼 수 있다",
+   "sources": [
+    "89도582",
+    "93도743",
+    "2011도769",
+    "2014도16980",
+    "2023도13514"
+   ]
+  },
+  "continuous": {
+   "text": "단일하고 계속된 범의 아래 동종의 범행을 일정 기간 되풀이하고 피해법익도 같으면 포괄일죄다",
+   "sources": [
+    "90도1588",
+    "90도466",
+    "2009도8265",
+    "2004도927",
+    "73도2497"
+   ]
+  },
+  "straddle": {
+   "text": "조항 시행 전후에 걸친 포괄일죄는 시행 뒤의 액수를 기준으로 한다",
+   "sources": [
+    "86도1012",
+    "2011도4260"
+   ]
+  },
+  "no_deduction": {
+   "text": "돌려준 돈이나 지급한 대가를 이득액에서 빼지 않는다",
+   "sources": [
+    "2006도1614",
+    "2000도1899",
+    "2023도18971"
+   ]
+  },
+  "face_value": {
+   "text": "유가증권을 취득하면 액면가액이 이득액이다",
+   "sources": [
+    "92도1983",
+    "94도2032"
+   ]
+  },
+  "encumbered": {
+   "text": "부담이 있는 부동산을 편취하면 시가에서 부담을 뺀 금액이 이득액이다",
+   "sources": [
+    "2005도7288"
+   ]
+  },
+  "mortgage": {
+   "text": "근저당권을 설정하게 하면 부동산 시가에서 선순위 부담을 뺀 범위 안의 채권최고액이 이득액이다",
+   "sources": [
+    "2000도137",
+    "2010도12928"
+   ]
+  },
+  "guarantee": {
+   "text": "보증서를 발급받으면 보증한도액이 이득액이다",
+   "sources": [
+    "2005도5567"
+   ]
+  },
+  "loan_full": {
+   "text": "부당 대출·외상거래의 배임은 대출금·거래대금 전액이 이득액이다",
+   "sources": [
+    "95도1043",
+    "2000도28",
+    "99도334"
+   ]
+  },
+  "annual_sum": {
+   "text": "연간 포탈세액은 1. 1.부터 12. 31.까지 기수에 이른 모든 세목의 포탈세액을 합한 금액이고 연도마다 한 죄가 성립한다",
+   "sources": [
+    "99도3822",
+    "2000도4880",
+    "2000도746"
+   ]
+  },
+  "taxpayer_sum": {
+   "text": "납세의무자로서 포탈한 세액과 행위자로서 포탈한 세액을 합산한다",
+   "sources": [
+    "2004도7141",
+    "2017도21429"
+   ]
+  },
+  "tax_completion": {
+   "text": "신고·납부기한이 지난 때 포탈의 기수가 된다",
+   "sources": [
+    "2000도746",
+    "83도362"
+   ]
+  },
+  "unascertainable": {
+   "text": "이익은 있으나 가액을 구체적으로 산정할 수 없으면 가중처벌 조항을 적용할 수 없다",
+   "sources": [
+    "2001도3531",
+    "2012도5220",
+    "2012도3840"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/특정경제범죄가중처벌등에관한법률/법률/제3조/index.tsv",
+   "article": "제3조",
+   "note": "특정경제범죄가중처벌등에관한법률 특정재산범죄의 가중처벌(이득액)",
+   "versions": [
+    {
+     "promulgation": "03693",
+     "effective": "1984-01-01",
+     "sha256": "5b2b9c9951ce528c952a07d0163e1db4d356385c260e792999cbae2d35a9ae36"
+    },
+    {
+     "promulgation": "04292",
+     "effective": "1990-12-31",
+     "sha256": "a2a46aad3c03ba0ce66440c102a26639656f1392079c63929f3b02be152e241d"
+    },
+    {
+     "promulgation": "06746",
+     "effective": "2003-03-06",
+     "sha256": "ad11289b526df4202e8f98fff947987b5cd81e0c6ccfd12e7b462ed209b3a6ec"
+    },
+    {
+     "promulgation": "07311",
+     "effective": "2005-07-01",
+     "sha256": "3e8819c07989fe6f4e0c85be9b19d79d68db09aaa24eebd37ef573b799306ea5"
+    },
+    {
+     "promulgation": "08444",
+     "effective": "2007-08-18",
+     "sha256": "ad11289b526df4202e8f98fff947987b5cd81e0c6ccfd12e7b462ed209b3a6ec"
+    },
+    {
+     "promulgation": "09170",
+     "effective": "2008-12-26",
+     "sha256": "3e8819c07989fe6f4e0c85be9b19d79d68db09aaa24eebd37ef573b799306ea5"
+    },
+    {
+     "promulgation": "09646",
+     "effective": "2009-08-09",
+     "sha256": "ad11289b526df4202e8f98fff947987b5cd81e0c6ccfd12e7b462ed209b3a6ec"
+    },
+    {
+     "promulgation": "11304",
+     "effective": "2012-02-10",
+     "sha256": "a2bd5cc215fa5643ac9beb7bdf311a3f9237d6f42462cd9c5819f65b12eedbbc"
+    },
+    {
+     "promulgation": "13719",
+     "effective": "2016-01-06",
+     "sha256": "ca561d5ccf5b6f291d74d8619f4040ce2cd3e20314fbd36ff3b95b771d8862a6"
+    },
+    {
+     "promulgation": "14242",
+     "effective": "2016-12-01",
+     "sha256": "26f1f9802095407a1dc52718d4c6a0cc3f0e12879fe7d23e107fb1eb5abfb977"
+    },
+    {
+     "promulgation": "15256",
+     "effective": "2018-03-20",
+     "sha256": "d1c9d9b5aa70fd6bc7d19766826d57397fc6301596c5b5e02454e77f88bcbdf0"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/특정범죄가중처벌등에관한법률/법률/제2조/index.tsv",
+   "article": "제2조",
+   "note": "특정범죄가중처벌등에관한법률 뇌물죄의 가중처벌(수뢰액)·벌금 병과(제2항)",
+   "versions": [
+    {
+     "promulgation": "01744",
+     "effective": "1966-03-26",
+     "sha256": "57cd7070c4f0904a4bb54c573817185578251f0e670753b542ecc48bd6d263b2"
+    },
+    {
+     "promulgation": "03280",
+     "effective": "1980-12-18",
+     "sha256": "f6b60af7d4d4091f810405728569d7b2a5a30750bcfab8bd93c3de56ee3a10d6"
+    },
+    {
+     "promulgation": "04291",
+     "effective": "1990-12-31",
+     "sha256": "34e5be6013c7a2df88f91b8de92efe830f1ead4b4866edfa44c2730a60849df5"
+    },
+    {
+     "promulgation": "06305",
+     "effective": "2001-01-01",
+     "sha256": "101a6f8ed2723740665f7fea418100ebd7e84b30c2616667aac0cbc113a02471"
+    },
+    {
+     "promulgation": "07767",
+     "effective": "2006-03-30",
+     "sha256": "42063024291e62af6d9b20a828f22683c02e973b82fc22fef1ab8d1c6be442cf"
+    },
+    {
+     "promulgation": "09169",
+     "effective": "2008-12-26",
+     "sha256": "e90296ea53a6ea5ee4552e930526ab2e9277d7ac2e62775b293553437e5f6b32"
+    },
+    {
+     "promulgation": "10210",
+     "effective": "2010-03-31",
+     "sha256": "ff6d833cf30c9d65252160198e4d5783b75dd262b78cbf109bfc195232c13987"
+    },
+    {
+     "promulgation": "16829",
+     "effective": "2020-03-25",
+     "sha256": "7b4416e923c1b3639a9ba0dbde0b8c08af1d0d7ef33bbe54d7c0e081a419521e"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/특정범죄가중처벌등에관한법률/법률/제8조/index.tsv",
+   "article": "제8조",
+   "note": "특정범죄가중처벌등에관한법률 조세 포탈의 가중처벌(연간 포탈세액등)",
+   "versions": [
+    {
+     "promulgation": "01744",
+     "effective": "1966-03-26",
+     "sha256": "0d17af4af1b42ad66ecccb3c1345b9eedee757597c441c22fc33e0f215a391fb"
+    },
+    {
+     "promulgation": "02032",
+     "effective": "1968-07-15",
+     "sha256": "8d4c39c90e4de75b0df0d042e518ea6de941d7656b92305cc2005ed3d19a4e92"
+    },
+    {
+     "promulgation": "03280",
+     "effective": "1980-12-18",
+     "sha256": "e7ba514f06a476351818d7ef5591abe38582f6384dc552c587d6b08a490c8a20"
+    },
+    {
+     "promulgation": "03717",
+     "effective": "1983-12-31",
+     "sha256": "95fa8f46aa264a7b778a6a97e8cfc372698c9da912419600c78e960e7c99f2d4"
+    },
+    {
+     "promulgation": "04291",
+     "effective": "1990-12-31",
+     "sha256": "4323fbbb1dbb507755883f06ca5d240e7cf3781baa04350ffe7b76661d3a4679"
+    },
+    {
+     "promulgation": "05056",
+     "effective": "1995-12-29",
+     "sha256": "594ec3b1e8a3bbd378c801328008f030defd0b6a09124b35f8ceb168500782cc"
+    },
+    {
+     "promulgation": "05341",
+     "effective": "1997-08-22",
+     "sha256": "4323fbbb1dbb507755883f06ca5d240e7cf3781baa04350ffe7b76661d3a4679"
+    },
+    {
+     "promulgation": "06305",
+     "effective": "2001-01-01",
+     "sha256": "a840dc143f332086012b7c60a1bd0df1a5974bd47b8485348ed3da406877511a"
+    },
+    {
+     "promulgation": "07767",
+     "effective": "2006-03-30",
+     "sha256": "c545a95c6d97f8b387768ecec0c8f2ebf4fbc2988e3b9ef1fa5da66b423639ec"
+    },
+    {
+     "promulgation": "09919",
+     "effective": "2010-01-01",
+     "sha256": "274b91d37083cdac7cf753f1f749160ec37b64ffd6e1c1166795951e83f8625c"
+    },
+    {
+     "promulgation": "10210",
+     "effective": "2010-03-31",
+     "sha256": "be51c3d660879c10484868a8f35e92ee35b1a4397a02575b8a51c71145942adf"
+    },
+    {
+     "promulgation": "11136",
+     "effective": "2012-04-01",
+     "sha256": "052870e129ffcc2d0a0855d5895c49d37a849ee157cbfe114a3d07552704f9fa"
+    },
+    {
+     "promulgation": "14474",
+     "effective": "2017-03-28",
+     "sha256": "699184342ad8d4c9950e0b5d84c1991d133bafec21e14ff3943c55aa92ff0e1b"
+    },
+    {
+     "promulgation": "16829",
+     "effective": "2020-03-25",
+     "sha256": "34d6f63b5c54e59d5d2d3654157cf5bdb62b8a0b0d531c7a2e86c88116480f97"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/형법/법률.md",
+   "article": "제1조, 제50조",
+   "note": "행위시법·신법 적용, 형의 경중. data/statutes에 이 영역용으로 추가하지 않음",
+   "versions": []
+  }
+ ]
+}
