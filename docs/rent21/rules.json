@@ -14,7 +14,8 @@
   ],
   "not_eligible": [
    "¬ Eligible w",
-   "¬ HomelessTrack w"
+   "¬ HomelessTrack w",
+   "Governs w .act2008 ∧ ¬ HomelessTrack w"
   ],
   "assign_ok": [
    "AssignmentOk w"
@@ -70,6 +71,7 @@
   "HomelessTrack w",
   "DefaultTrack w",
   "¬ HomelessTrack w",
+  "Governs w .act2008 ∧ ¬ HomelessTrack w",
   "WithinDuty w",
   "PriceRegulated w"
  ],

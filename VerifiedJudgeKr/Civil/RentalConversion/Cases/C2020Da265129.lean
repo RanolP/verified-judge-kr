@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "공공건설임대주택인 이 사건 아파트" -/
   f4 : w.publicBuilt = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ HomelessTrack w := by
-  exact not_track_of_owned w (L := .act2008) (by simp [Governs, basisLaw, hf.f3]) (by decide) hf.f2
+theorem holding (w : World) (hf : Findings w) : Governs w .act2008 ∧ ¬ HomelessTrack w := by
+  have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f3]
+  exact ⟨hg, not_track_of_owned w (L := .act2008) hg (by decide) hf.f2⟩
 
 #assert_no_extra_axioms holding
 
