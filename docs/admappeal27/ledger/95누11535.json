@@ -102,8 +102,8 @@
     {
      "name": "f2",
      "src": "s9",
-     "prop": "w.known = some (.received 19930910 .self)",
-     "quote": "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가 같은 해 9. 10. 아들 집에 갔다가 돌아온 원고에게 이를 전달하였다"
+     "prop": "w.known = some (.actual 19930910)",
+     "quote": "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가 같은 해 9. 10. 아들 집에 갔다가 돌아온 원고에게 이를 전달하였다는 것으로, 이는 원고가 위 소외인으로부터 위 납부고지서를 전달받을 때까지는 이 사건 부과처분이 있음을 현실적으로 알지는 못하였다고 인정한 취지라 할 것이므로, 결국 원고는 위 소외인으로부터 위 납부고지서를 전달받은 때에 비로소 이 사건 부과처분이 있음을 현실적으로 알았고"
     },
     {
      "name": "f3",
@@ -115,32 +115,18 @@
      "name": "f4",
      "src": "whole",
      "prop": "w.special = none"
-    },
-    {
-     "name": "f5",
-     "src": "s9",
-     "prop": "w.receivedBy = some .guard",
-     "quote": "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가"
-    },
-    {
-     "name": "f6",
-     "src": "s9",
-     "prop": "w.receivedOn = some 19930906",
-     "quote": "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가"
     }
    ],
    "goal": "TimelyKnown w",
    "status": "proved",
-   "proof": "have _ := hf.f5\nhave _ := hf.f6\nrefine ⟨19931106, Or.inl hf.f1, Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr\n  ⟨19930910, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩))⟩\nsimp [NotBefore, hf.f2]",
+   "proof": "refine ⟨19931106, Or.inl hf.f1, Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr\n  ⟨19930910, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩))⟩\nsimp [NotBefore, hf.f2]",
    "doctrines_used": [
-    "known_means_actual",
-    "guard_receipt"
+    "known_means_actual"
    ],
-   "note": "청구일의 연도는 s7의 앞부분(1993. 9. 6.)에서 이어진다. 안 날이 언제인지가 다툰 점이어서 원고가 고지서를 전달받은 사실로 두었다. 경비원이 1993. 9. 6. 받은 날을 기산점으로 삼지 않는 것은 이 판결의 법리다. 처분이 있은 날이 따로 적혀 있지 않아 안 날부터의 기간만 증명했다. 경비원이 9. 6. 받은 사실(f5, f6)은 불리한 사실로 함께 적었고 증명에는 쓰이지 않는다. 규칙은 경비원의 수령을 안 날로 보지 않는다.",
+   "note": "청구일의 연도는 s7의 앞부분(1993. 9. 6.)에서 이어진다. 안 날은 이 법원이 s9에서 \"전달받은 때에 비로소 … 현실적으로 알았고\"라고 한 날이고, 그 날짜(1993. 9. 10.)도 같은 구절에 있다. 다툰 점은 경비원이 고지서를 받은 1993. 9. 6.이 기산점인가인데, 안 날을 9. 10.로 받은 이상 이 증명은 그 점에 답하지 않고 9. 10.부터 60일 안이라는 계산만 보인다. 경비원의 수령(9. 6.)은 증명에 쓰이지 않고, 전에 인용한 s9에는 경비원이라는 말도 없어(경비원이라는 인정은 s7에 있다) 뺐다. 처분이 있은 날이 따로 적혀 있지 않아 안 날부터의 기간만 증명했다.",
    "assessments": [],
-   "model": "filed := some 19931106\nknown := some (.received 19930910 .self)\nthirdParty := some false\nspecial := none\nreceivedBy := some .guard\nreceivedOn := some 19930906",
+   "model": "filed := some 19931106\nknown := some (.actual 19930910)\nthirdParty := some false\nspecial := none",
    "same_case_doctrine": [
-    "guard_receipt",
     "known_means_actual"
    ]
   }
