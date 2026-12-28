@@ -600,7 +600,7 @@ def Counted (w : World) : Prop :=
   | some .socialService => SocialServiceCounted w
   /- [법리] 무관후보생은 군인연금법 제2조의 복무하는 군인이 아니고 산입 규정도 없다(2004두14748). -/
   | some .cadet => False
-  /- 군인연금법 제2조는 병에게 복무기간 계산 규정을 적용하지 않는다(97누6032). -/
+  /- [법리] 군인연금법 제2조는 병에게 복무기간 계산 규정을 적용하지 않는다(97누6032). -/
   | some .enlistedCombatBonus => False
   /- 부칙 제7조 제2항은 잡급직원·전문직원만 정하고 대통령령으로 정하는 임시직원은 정하지 않는다([법리] 89누7870). -/
   | some .temporaryByDecree => False
