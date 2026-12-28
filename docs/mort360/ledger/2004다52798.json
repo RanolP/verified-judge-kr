@@ -1,0 +1,134 @@
+{
+ "case": "2004다52798",
+ "area": "mort360",
+ "module": "C2004Da52798",
+ "source": "민사/대법원/대법원_2004-12-24_2004다52798.md",
+ "source_sha256": "70f5cf10aef34b2539b3e99454ed33478eda5d20e421705c7a36209b0947869d",
+ "court": "대법원",
+ "date": "2004-12-24",
+ "title": "배당이의",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1]",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "민법 제342조",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": ",",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "제370조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고,상고인】 황정희",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고,피상고인】 주식회사 부산은행 (소송대리인 변호사 이철원)",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "부산고법 2004. 9. 8. 선고 2004나7118 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "저당목적물이 소실되어 저당권설정자가 보험회사에 대하여 화재보험계약에 따른 보험금청구권을 취득한 경우 그 보험금청구권은 저당목적물이 가지는 가치의 변형물이라 할 것이므로 저당권자는",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "민법 제370조,",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "제342조에 의하여 저당권설정자의 보험회사에 대한 보험금청구권에 대하여 물상대위권을 행사할 수 있다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "고 봄이 상당하다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s13",
+   "text": "같은 취지의 원심판단은 정당하고, 원심판결에 상고이유에서 주장하는 바와 같이 필요한 심리를 다하지 아니하고 석명권을 행사하지 아니하였거나, 어떠한 판단을 누락하고, 보험금청구권 및 저당권자의 물상대위에 관한 법리를 오해한 위법이 있다고 볼 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 박재윤(재판장) 변재승(주심) 강신욱 고현철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2004다52798-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "저당목적물이 소실된 경우 저당권자가 저당권설정자의 화재보험금청구권에 물상대위할 수 있는가",
+   "conclusion": {
+    "src": "s11",
+    "quote": "저당권설정자의 보험회사에 대한 보험금청구권에 대하여 물상대위권을 행사할 수 있다"
+   },
+   "court_conclusion": "fund_covered",
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [
+    "fund_kinds"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "목적물이 소실되어 설정자가 화재보험금청구권을 얻었다는 말이 법리 문장(s9)의 가정으로만 나오고, 이 사건의 인정사실 구절이 없다(fund).",
+   "model": "",
+   "same_case_doctrine": [
+    "fund_kinds"
+   ]
+  }
+ ]
+}
