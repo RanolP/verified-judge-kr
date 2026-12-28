@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f7 : w.basis = .hygieneRevocation
 
 theorem holding (w : World) (hf : Findings w) : HearingUnlawful w := by
-  have hb : HearingByOther w := Or.inr (Or.inl hf.f7)
+  have hb : HearingByOther w := Or.inr hf.f7
   refine ⟨by simp [Disposition, hf.f1], Or.inr hb, ⟨Or.inl hf.f2, Or.inl hb, ?_⟩, ?_⟩
   · intro h
     simp [HearingDone, hf.f5] at h

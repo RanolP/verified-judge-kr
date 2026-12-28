@@ -147,7 +147,7 @@
     "exception_by_nature"
    ],
    "goal": "HearingUnlawful w",
-   "proof": "have hb : HearingByOther w := Or.inr (Or.inl hf.f7)\nrefine ⟨by simp [Disposition, hf.f1], Or.inr hb, ⟨Or.inl hf.f2, Or.inl hb, ?_⟩, ?_⟩\n· intro h\n  simp [HearingDone, hf.f5] at h\n· rintro (⟨g, hg, h⟩ | ⟨hg, _⟩)\n  · simp [hf.f6] at hg\n    subst hg\n    exact h\n  · simp [hf.f6] at hg"
+   "proof": "have hb : HearingByOther w := Or.inr hf.f7\nrefine ⟨by simp [Disposition, hf.f1], Or.inr hb, ⟨Or.inl hf.f2, Or.inl hb, ?_⟩, ?_⟩\n· intro h\n  simp [HearingDone, hf.f5] at h\n· rintro (⟨g, hg, h⟩ | ⟨hg, _⟩)\n  · simp [hf.f6] at hg\n    subst hg\n    exact h\n  · simp [hf.f6] at hg"
   }
  ]
 }

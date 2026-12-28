@@ -90,8 +90,8 @@ structure Findings (w : World) : Prop where
   f6 : w.hearingHeld = false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Disposition w ∧ (Covered w ∨ w.hearingByLaw = true) ∧ HearingLacking w := by
-  refine ⟨by simp [Disposition, hf.f1], Or.inr hf.f5, Or.inl hf.f2, Or.inl hf.f5, ?_⟩
+theorem partial_holding (w : World) (hf : Findings w) : Disposition w ∧ (Covered w ∨ HearingByOther w) ∧ HearingLacking w := by
+  refine ⟨by simp [Disposition, hf.f1], Or.inr (Or.inl hf.f5), Or.inl hf.f2, Or.inl (Or.inl hf.f5), ?_⟩
   intro h
   simp [HearingDone, hf.f6] at h
 

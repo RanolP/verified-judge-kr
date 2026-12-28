@@ -220,8 +220,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환: 법원이 살핀 사정에는 의견을 말할 기회(.admitted)뿐 아니라 청문 제의에 응하지 않은 것이 의견진술의 포기인지(.waived)도 있고, 명백한 포기가 아니라는 것은 이 판결에서 다툰 점의 결론이라 전제로 받지 않았다. 그래서 든 사정의 전부가 .admitted 하나라고 적지 못해 HearingExcused를 부정하지 못한다. 위반사실의 시인·사전 진술 기회가 예외가 아니라는 것은 이 판결이 출처인 법리다.",
    "partial": {
-    "goal": "(Covered w ∨ w.hearingByLaw = true) ∧ HearingLacking w",
-    "proof": "refine ⟨Or.inr hf.f5, Or.inl hf.f2, Or.inl hf.f5, ?_⟩\nintro h\nsimp [HearingDone, hf.f6] at h"
+    "goal": "(Covered w ∨ HearingByOther w) ∧ HearingLacking w",
+    "proof": "refine ⟨Or.inr (Or.inl hf.f5), Or.inl hf.f2, Or.inl (Or.inl hf.f5), ?_⟩\nintro h\nsimp [HearingDone, hf.f6] at h"
    },
    "same_case_doctrine": []
   }

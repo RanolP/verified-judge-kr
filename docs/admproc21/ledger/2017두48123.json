@@ -389,8 +389,8 @@
    "unproved_reason": "순환: 원심은 제21조 제4항 제1호·제3호에 따라 청문을 하지 않을 수 있는 경우가 아니라고 판단했고 대법원은 절차적 위법을 다툰 상고이유에 답하며 이를 수긍했다. 이 예외가 다툰 점인지 덧붙인 말인지 분명하지 않아 w.grounds = []로도 ¬ w.isUrgent, ¬ w.natureUseless로도 받지 않았다. 청문 의무와 그 불이행까지 부분 증명했다.",
    "model": "act := .licenseRevocation\ndispDate := 20160202\nhearingByLaw := true",
    "partial": {
-    "goal": "Disposition w ∧ (Covered w ∨ w.hearingByLaw = true) ∧ HearingLacking w",
-    "proof": "refine ⟨by simp [Disposition, hf.f1], Or.inr hf.f5, Or.inl hf.f2, Or.inl hf.f5, ?_⟩\nintro h\nsimp [HearingDone, hf.f6] at h"
+    "goal": "Disposition w ∧ (Covered w ∨ HearingByOther w) ∧ HearingLacking w",
+    "proof": "refine ⟨by simp [Disposition, hf.f1], Or.inr (Or.inl hf.f5), Or.inl hf.f2, Or.inl (Or.inl hf.f5), ?_⟩\nintro h\nsimp [HearingDone, hf.f6] at h"
    },
    "note": "용도변경 허가 취소처분. 원심의 인정사실은 대법원이 수긍했다(s47).",
    "same_case_doctrine": []
