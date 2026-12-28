@@ -167,16 +167,13 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "항목의 내용(야간근로 가산임금)은 사실로 옮겼으나, 목표 ItemExcluded가 요구하는 특례조항의 적용 여부(TaxiRule 또는 NoTaxiRule)를 정할 사업장 소재지와 근로 기간의 구절이 없다. 원고들이 택시운전근로자라는 말도 인정사실 문장에는 없고 판시사항과 법령 문장에만 있다. 특례조항이 적용되든 안 되든, 2019. 1. 1. 전이든 뒤든 산입되지 않는다는 것까지는 부분 증명한다.",
+   "status": "proved",
    "model": "item := some ⟨.overtime, none, none⟩",
    "doctrines_used": [],
-   "partial": {
-    "goal": "∃ p, w.item = some p ∧ treatTaxi p = .excluded ∧ ∀ e, treatGeneral e p = .excluded",
-    "proof": "exact ⟨_, hf.f1, rfl, fun e => by cases e <;> rfl⟩"
-   },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "ItemExcluded w",
+   "proof": "exact ⟨_, hf.f1, Or.inr (Or.inr ⟨Or.inr rfl, rfl, fun e => by cases e <;> rfl⟩)⟩",
+   "note": "사업장 소재지와 근로 기간이 없어 특례조항의 적용 여부는 모르지만, 어느 규정으로든 연장·야간근로수당은 산입하지 않는다. 항목은 지급 조건(사실)으로 골랐다."
   },
   {
    "id": "2024다280850-2",
@@ -188,25 +185,16 @@
     "src": "s16",
     "quote": "원고들의 근로일수가 만근일을 초과하더라도 만근일의 범위 내에서 근로일수를 인정하는 것이 타당하다고 판단하였다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s16",
-     "quote": "원고들의 근로일수가 만근일을 초과하더라도",
-     "prop": "w.hourKind = some .extraDay",
-     "note": "문제 된 시간은 만근일을 넘겨 근로한 날의 시간이다."
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "goal": "HourNotPayable w",
-   "status": "proved",
-   "proof": "exact Or.inr (Or.inr hf.f1)",
-   "model": "hourKind := some .extraDay",
-   "doctrines_used": [
-    "extra_day_not"
-   ],
+   "status": "unproved",
+   "model": "",
+   "doctrines_used": [],
    "note": "대법원이 s17에서 원심의 판단에 최저임금 적용기준일에 관한 법리오해가 없다고 했다. 만근일을 넘는 날이라는 사실에서 규칙으로 끌어냈다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 만근일이 월 소정근로일인지가 다툰 점이다. 판결문에는 만근일을 넘겨 근로했다는 말과 원심의 판단(s16)만 있고, 노사가 만근일을 월 소정근로일수로 정했다는 사실 구절이 없어 hourKind = .extraDay로 옮기지 않았다.",
+   "consistent_proof": null
   }
  ]
 }

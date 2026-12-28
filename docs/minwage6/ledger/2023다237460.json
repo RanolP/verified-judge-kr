@@ -1089,31 +1089,22 @@
      "quote": "‘운전기사 임금 기준표’에 기재된 합계액 949,110원을 직전 단체협약에 따른 월 소정근로시간(주휴시간 제외)으로 나눈 임금액",
      "prop": "w.wage = some (.parts [⟨.month, 949110, 10000, 2000⟩])",
      "note": "월 소정근로시간: 직전(2011년) 단체협약의 1일 6시간 40분 × 만근 25일 = 400분 × 25 = 10,000분(원심 a117의 166.6시간과 같다). 주휴시간: 400분 × 5일 = 2,000분(원심 a57 ‘각 25일 만근에 주휴일이 5일인 경우’). 합하면 12,000분 = 200시간으로 원심 a36·a58의 2011년 산정시간 200시간과 같다. 949,110원이 비교대상 임금이라는 것은 a57의 ‘월 비교대상 임금액’이고 대법원도 원심의 계산방식대로 썼다."
-    },
-    {
-     "name": "f2",
-     "src": "s18",
-     "quote": "2013년부터 2015년까지의 법정 시간당 최저임금",
-     "prop": "w.workFrom = some 20150101",
-     "note": "세 해 가운데 최저임금액이 가장 높은 2015년(5,580원, a39)을 골랐다. 2013년(4,860원)·2014년(5,210원)은 더 낮으므로 같은 결론이다."
-    },
-    {
-     "name": "f3",
-     "src": "s18",
-     "quote": "2013년부터 2015년까지의 법정 시간당 최저임금",
-     "prop": "w.workTo = some 20151231"
     }
    ],
    "assessments": [],
-   "goal": "MeetsMin w",
    "doctrines_used": [
     "old_divisor"
    ],
-   "status": "proved",
-   "proof": "exact ⟨by simp [hf.f1], _, .old, _, hf.f1, Or.inl ⟨_, hf.f3, by decide⟩, Or.inl ⟨_, _, hf.f2, hf.f3, by decide, by decide, rfl, rfl⟩, by decide, by decide⟩",
-   "model": "wage := some (.parts [⟨.month, 949110, 10000, 2000⟩])\nworkFrom := some 20150101\nworkTo := some 20151231",
+   "status": "unproved",
+   "model": "wage := some (.parts [⟨.month, 949110, 10000, 2000⟩])",
    "note": "949,110 ÷ (10,000/60)시간 ≈ 5,694원 ≥ 5,580원. 원심처럼 주휴시간을 더해 200시간으로 나누면 약 4,745원으로 2013년 4,860원에도 못 미친다. 원고들이 실제로 청구한 기간(2017. 1.~2019. 12., a93)의 미달 여부가 아니라, 단축합의의 효력을 판단하려고 한 가정적 환산이다. 청구 기간의 미달 여부는 대법원이 정하지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "법원이 견준 것은 청구 기간의 임금이 아니라, 단축 합의가 회피 목적이었는지를 보려고 종전 월 소정근로시간으로 나누어 본 가정적 시간급이다. World의 근로 기간을 2015년으로 적으면 구절보다 넓은 말이 되어 MeetsMin을 목표로 할 수 없다. 환산한 값이 2015년 최저임금액 이상이라는 계산만 부분 증명했다.",
+   "partial": {
+    "goal": "∃ g, w.wage = some g ∧ ∀ r, minRate 20150101 = some r → r * (hourly .old g).den ≤ (hourly .old g).num",
+    "proof": "refine ⟨_, hf.f1, fun r h => ?_⟩\ncases h\ndecide"
+   }
   },
   {
    "id": "2023다237460-4",

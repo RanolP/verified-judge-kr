@@ -18,7 +18,10 @@ import VerifiedJudgeKr.Basic
 ## 다루지 않는 것
 
 통상임금·연장근로수당의 산정, 임금 미지급의 처벌(근로기준법 제36조·제43조), 최저임금의 결정·고시 절차(제8조~제10조),
-적용 제외 인가(제7조), 취업규칙 변경 특례(제6조의2), 과태료(제31조), 법률 제7563호 부칙 제3항(주 40시간제 전환 보전).
+적용 제외 인가(제7조), 취업규칙 변경 특례(제6조의2), 과태료(제31조), 법률 제7563호 부칙 제3항(주 40시간제 전환 보전),
+도급제 등의 최저임금액을 따로 정하는 경우(제5조 제3항, 시행령 제4조; 2004다48836), 종전 임금 저하(제6조 제2항)와 그 벌칙,
+제28조 제2항·제3항, 양벌규정, 직상 수급인(제6조 제9항), 연소자·유해작업의 다른 기준근로시간.
+수습·감시단속 감액은 비율을 계산하지 않는다(`RateIs`).
 -/
 
 namespace VJK.Labor.MinimumWage
@@ -27,11 +30,11 @@ namespace VJK.Labor.MinimumWage
 
 /-- 택시 특례조항(제6조 제5항)의 시행일이 다른 지역 구분(법률 제8818호 부칙, 법률 제8964호 부칙 제1항 단서). -/
 inductive Region
-  /-- 특별시·광역시. -/
+  /-- 특별시·광역시(광역시 안의 군을 포함한다). -/
   | metro
   /-- 제주특별자치도와 시 지역. -/
   | city
-  /-- 그 밖의 지역(군). -/
+  /-- 그 밖의 지역(도의 군). -/
   | county
   deriving Repr, DecidableEq
 
@@ -89,13 +92,15 @@ structure Counted where
   unit : PayUnit
   /-- 그 단위기간의 비교대상 임금액(원). -/
   amount : Nat
-  /-- 그 단위기간의 소정근로시간(분). `output`이면 총근로시간. -/
+  /-- 그 단위기간의 소정근로시간(분). 기준근로시간(1일 8시간·1주 40시간)을 넘는 약정 시간은 넣지 않는다([법리] 2018도965).
+  `output`이면 총근로시간. -/
   schedMin : Nat
   /-- 그 단위기간의 유급 주휴시간(분). 일급·시급이면 0. -/
   holidayMin : Nat
   deriving Repr, DecidableEq
 
-/-- 기본임금을 정하지 않고 법정수당까지 합쳐 월급여액을 정한 정액급 포괄임금(사실). 시간은 분, 1개월 기준. -/
+/-- 기본임금을 정하지 않고 법정수당까지 합쳐 월급여액을 정하면서 그 대상이 된 근로시간 수를 정한 정액급 포괄임금(사실).
+기본임금을 따로 정한 정액수당 포괄임금은 여기 들지 않고 `Wage.parts`로 적는다(2020다300299). 시간은 분, 1개월 기준. -/
 structure LumpSum where
   /-- 월급여액. -/
   amount : Nat
@@ -117,18 +122,20 @@ inductive Wage
 
 /-- 어떤 시간이 문제 되는지(사실). 최저임금액 이상을 지급해야 하는 시간인지는 규칙이 정한다. -/
 inductive HourKind
-  /-- 1일 8시간·1주 40시간 안에서 노사가 정한 근로시간. -/
+  /-- 1일 8시간·1주 40시간 안에서 노사가 정한 근로시간 가운데 실제로 근로한 시간. -/
   | scheduled
-  /-- 노사가 정한 근로시간 가운데 1일 8시간 또는 1주 40시간을 넘는 부분. -/
+  /-- 노사가 정했거나 실제로 근로한 시간 가운데 1일 8시간 또는 1주 40시간을 넘는 부분. -/
   | beyondStatutory
   /-- 유급 주휴시간. -/
   | weeklyHoliday
-  /-- 소정근로시간에 드는 시간 중 근로하지 않았으나 법령에 따라 임금을 지급해야 하는 시간(연차 유급휴가 등). -/
+  /-- 근로기준법에 따른 연차 유급휴가 등 법령이 유급으로 정한 휴가로 근로하지 않은 소정근로시간. -/
   | statutoryPaid
-  /-- 소정근로일이 아니거나 임금을 줄 필요가 없는 날(약정 유급휴일, 휴가, 결근일)인데 약정으로 유급 처리한 시간. -/
+  /-- 약정 유급휴일, 또는 휴가일·결근일을 근로계약·취업규칙·단체협약으로 유급 처리한 시간. -/
   | contractualPaid
-  /-- 소정근로일이 아닌 날(만근일을 넘는 날 등)에 근로한 시간. -/
+  /-- 노사가 월 소정근로일수로 정한 날수(만근일)를 넘겨 근로한 날의 시간. -/
   | extraDay
+  /-- 근로자 사정이나 사용자의 정당한 이유로 근로하지 않은 소정근로시간(제6조 제6항). -/
+  | absent
   deriving Repr, DecidableEq
 
 /-- 최저임금 차액을 받지 않기로 한 약정의 모양(사실). -/
@@ -139,6 +146,16 @@ inductive Waiver
   | coverByExcluded
   /-- 이미 생긴 차액 청구권을 노동조합이 개별 동의·수권 없이 포기·유예한 단체협약·노사합의. -/
   | unionWaivesAccrued
+  /-- 아직 생기지 않은 차액 채권을 근로자가 미리 포기하거나 그에 관해 소를 제기하지 않기로 한 약정. -/
+  | advanceWaiver
+  deriving Repr, DecidableEq
+
+/-- 단체협약에 따라 임금에서 공제한 것(사실). -/
+inductive Deduction
+  /-- 운송수입금 전액관리제에서 기준 운송수입금에 못 미친 금액. -/
+  | quotaShortfall
+  /-- 그 밖의 공제. -/
+  | other
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
@@ -168,23 +185,43 @@ structure World where
   fixedQuota : Option Bool
   /-- 문제 된 합의가 기존 소정근로시간을 줄였다. -/
   shortened : Option Bool
+  /-- 택시 특례조항이 시행된 뒤에 (신설 회사나 새 근무형태의) 소정근로시간을 처음 정했다. -/
+  firstSetAfter : Option Bool
   /-- 실제 근무형태나 운행시간의 변경이 없었다. -/
   noRealChange : Option Bool
-  /-- 효력이 문제 된 합의 전의 단체협약·취업규칙이 **그 근무형태에 관하여** 정한 1일 근로시간(분). -/
+  /-- 효력이 문제 된 합의 전의 마지막 **유효한** 단체협약·취업규칙이 **그 근무형태에 관하여** 정한 1일 근로시간(분).
+  종전 정함도 무효라고 했거나 그 효력을 다퉜으면 적지 않는다. -/
   priorDayMin : Option Nat
+  /-- 위 단체협약·취업규칙이 정한 1주 근로시간(분). -/
+  priorWeekMin : Option Nat
   /-- 종전 단체협약에 일정 시간을 연장근로로 간주하는 합의가 있었다. -/
   deemedPrior : Option Bool
-  /-- 새 단체협약이 그 간주 합의를 유지했다. -/
+  /-- 새 단체협약이 연장근로시간에 관한 종전 간주 합의를 유지했다. 연장근로시간을 약정하지 않았으면 `some false`. -/
   deemedKept : Option Bool
   /-- 법원(또는 원심)이 적용된다고 한 1일 소정근로시간(분). 규칙이 낸 값과 맞는지 견주는 데만 쓴다. -/
   assertedDayMin : Option Nat
+  /-- 같은 뜻의 1주 소정근로시간(분). -/
+  assertedWeekMin : Option Nat
   /-- 문제 된 시간의 종류. -/
   hourKind : Option HourKind
   -- 약정
   /-- 차액을 받지 않기로 한 약정의 모양. -/
   waiver : Option Waiver
+  /-- 단체협약에 따른 공제의 종류. -/
+  deduction : Option Deduction
+  -- 주휴시간
+  /-- 1일 소정근로시간(분). -/
+  shiftMin : Option Nat
+  /-- 1년의 소정근로일 수. -/
+  yearShifts : Option Nat
+  /-- (원심이) 적용한 유급 주휴시간(분). -/
+  assertedHolidayMin : Option Nat
+  /-- 문제 된 근무형태에 관해 소정근로시간을 정한 유효한 종전 단체협약·취업규칙이 없다. 정한 적이 없으면 사실이고,
+  있던 정함이 무효여서 없는 것이면 다른 쟁점에서 끝난 판단이므로 `Assessments`로 받는다. -/
+  noPrior : Option Bool
   -- 도급인
-  /-- 도급인이 도급계약 체결 때 인건비 단가를 최저임금액보다 낮게 정했거나 기간 중에 그보다 낮췄다(제6조 제8항). -/
+  /-- 도급인이 도급계약 체결 때 인건비 단가를 최저임금액보다 낮게 정했거나 기간 중에 그보다 낮췄고(제6조 제8항),
+  그 때문에 수급인이 최저임금액에 미치지 못하는 임금을 지급했다. -/
   lowUnitPrice : Option Bool
   -- 평가적 원시 술어
   /-- [평가] 근로기준법의 근로자다(최저임금법 제2조). -/
@@ -258,12 +295,17 @@ def ifMonthly (p : Pay) (yes : Treat) : Treat :=
   구 시행규칙 제2조 별표 1. 별표 원문은 자료에 없어 판결문의 인용으로 확인했다.
 * 2019. 1. 1.부터: 제6조 제4항, 시행규칙 제2조.
 * 주휴수당은 두 시기 모두 산입한다. [법리] 구법 아래에서 2006다64245. 2019년부터는 시행규칙 제2조 제1항 제3호의 괄호.
+* 주휴일이 아닌 유급휴일의 임금은 2019년부터 산입하지 않는다(시행규칙 제2조 제1항 제3호). 구 별표 1의 문언은 확인하지 못해 답을 내지 않는다.
+* `.partly`는 2023년까지다. 2024년부터는 비율이 0이라 전부 산입한다(`Settled`).
 * 생산고에 따른 임금은 특례조항이 없는 한 산입한다(시행령 제5조 제2항이 환산을 정한다). -/
 def treatGeneral (e : Era) (p : Pay) : Treat :=
   match p.nature with
   | .base | .tenure | .weeklyHoliday => ifMonthly p .full
   | .output => ifMonthly p .full
-  | .overtime | .otherHoliday | .unusedLeave => .excluded
+  | .overtime | .unusedLeave => .excluded
+  | .otherHoliday => match e with
+    | .old => .unknown
+    | .new => .excluded
   | .longBonus => match e with
     | .old => .excluded
     | .new => ifMonthly p .partly
@@ -286,10 +328,18 @@ def treatTaxi (p : Pay) : Treat :=
       | some false => .excluded
       | _ => .unknown
 
-/-- 문제 된 항목의 산입 여부가 `t`다. -/
+/-- 일부 산입(`.partly`)은 비율이 0이 되는 2024. 1. 1.(법률 제15666호 부칙 제2조)부터 전부 산입으로 바뀐다. -/
+def Settled (w : World) (raw t : Treat) : Prop :=
+  match raw with
+  | .partly => (t = .partly ∧ ∃ d, w.workTo = some d ∧ d < 20240101) ∨
+      (t = .full ∧ ∃ d, w.workFrom = some d ∧ 20240101 ≤ d)
+  | x => x = t
+
+/-- 문제 된 항목의 산입 여부가 `t`다. 특례조항의 적용 여부나 시기를 몰라도 어느 규정으로든 답이 같으면 그 답이다. -/
 def ItemTreated (w : World) (t : Treat) : Prop :=
   ∃ p, w.item = some p ∧
-    ((TaxiRule w ∧ treatTaxi p = t) ∨ (NoTaxiRule w ∧ ∃ e, EraIs w e ∧ treatGeneral e p = t))
+    ((TaxiRule w ∧ treatTaxi p = t) ∨ (NoTaxiRule w ∧ ∃ e, EraIs w e ∧ Settled w (treatGeneral e p) t) ∨
+     ((t = .full ∨ t = .excluded) ∧ treatTaxi p = t ∧ ∀ e, treatGeneral e p = t))
 
 /-- 문제 된 항목은 비교대상 임금에 전부 산입된다. -/
 def ItemCounts (w : World) : Prop := ItemTreated w .full
@@ -354,7 +404,9 @@ def minRate (d : Date) : Option Nat :=
     | _ => none
 
 /-- 적용할 시간급 최저임금액이 `r`이다. 근로 기간이 한 해 안에 있으면(2006. 12. 31.까지는 같은 고시 기간 안에)
-고시 금액, 아니면 판결문이 적은 금액. 수습·감시단속 감액은 계산하지 않고 판결문이 감액한 금액을 적은 때만 `statedRate`로 받는다. -/
+고시 금액, 아니면 판결문이 적은 금액. 수습·감시단속 감액은 계산하지 않는다. 판결문이 감액 대상이라고 하거나 감액한 금액을
+적었으면 그 금액만 `statedRate`로 받고 고시 금액은 쓰지 않는다(판례 파일을 옮길 때 지킬 조건이다. 이 정의가 막지는 않는다).
+그래서 `BelowMin`은 감액 사유가 없다는 것까지 말하지 않는다. -/
 def RateIs (w : World) (r : Nat) : Prop :=
   (∃ f t, w.workFrom = some f ∧ w.workTo = some t ∧ f ≤ t ∧
     (f.year = t.year ∨ t < 20070101) ∧ minRate f = some r ∧ minRate t = some r) ∨ w.statedRate = some r
@@ -390,44 +442,85 @@ def HourPayable (w : World) : Prop :=
 /-- 그 시간은 최저임금액 이상의 임금을 지급해야 하는 시간이 아니다.
 [법리] 1일 8시간·1주 40시간을 넘는 부분은 소정근로시간이 아니다(2023다223744, 2022다257238; 근로기준법 제2조 제1항
 제8호·제50조). 약정으로만 유급 처리한 시간(2023다223744)과 소정근로일이 아닌 날의 근로시간(2021다304779)도 같다.
-판결들이 단서로 둔 "특별한 사정"은 옮기지 않았다. -/
+근로자 사정 등으로 근로하지 않은 시간은 제6조 제6항에 따른다.
+판결들은 "특별한 사정이 없는 한"이라는 단서를 두므로 약한 목표로 센다. -/
 def HourNotPayable (w : World) : Prop :=
-  w.hourKind = some .beyondStatutory ∨ w.hourKind = some .contractualPaid ∨ w.hourKind = some .extraDay
+  w.hourKind = some .beyondStatutory ∨ w.hourKind = some .contractualPaid ∨ w.hourKind = some .extraDay ∨
+    w.hourKind = some .absent
 
 /-! ## 소정근로시간 합의의 효력 -/
 
 /-- 소정근로시간 합의가 무효다.
 [법리] 정함이 형식에 불과하거나(2016다2451), 정액사납금제에서 주된 목적이 최저임금법 적용의 회피이고
 ① 실제 근무형태·운행시간의 변경 없이 소정근로시간만 줄였거나(2016다2451)
-② 소정근로시간과 실제 근로시간 사이에 상당한 불일치가 있다(2023다279402; 처음 정한 경우는 2023다206138). -/
+② 단축했거나 특례조항 시행 뒤 처음 정한 소정근로시간과 실제 근로시간 사이에 상당한 불일치가 있다
+(2023다279402; 처음 정한 경우는 2023다206138).
+2016다2451은 노동관계 강행법규를 잠탈할 의도로 정한 경우 일반을 무효로 하지만, 정액사납금제의 경우만 옮겼다.
+`¬ ClauseVoid`는 목표로 쓰지 않는다. 판결문이 말하지 않은 세계에서도 서기 때문이다. -/
 def ClauseVoid (w : World) : Prop :=
   w.sham ∨ (w.fixedQuota = some true ∧ w.evadePurpose ∧
-    ((w.shortened = some true ∧ w.noRealChange = some true) ∨ w.mismatch))
+    ((w.shortened = some true ∧ w.noRealChange = some true) ∨
+     ((w.shortened = some true ∨ w.firstSetAfter = some true) ∧ w.mismatch)))
 
-/-- 합의가 무효일 때 적용할 1일 소정근로시간(분).
-[법리] 종전 단체협약·취업규칙이 그 근무형태에 관하여 정한 시간이 적용되고, 1일 8시간을 넘으면 8시간으로 제한된다
-(2021다225074). 종전 정함이 없으면 법원이 당사자의 의사를 보충해 정하므로 규칙은 값을 내지 않는다. -/
+/-- 합의가 무효일 때 적용할 1일 소정근로시간(분)의 상한이자 원칙.
+[법리] 종전의 유효한 단체협약·취업규칙이 그 근무형태에 관하여 정한 시간이 적용되고, 1일 8시간을 넘으면 8시간으로 제한된다
+(2021다225074). 종전 정함이 없으면 법원이 당사자의 의사를 보충해 정하므로(2023다206138) 규칙은 값을 내지 않는다. -/
 def fallbackDayMin (w : World) : Option Nat := w.priorDayMin.map (min 480)
 
-/-- 법원이 적용한 1일 소정근로시간이 규칙의 값과 같다. -/
+/-- 같은 법리의 1주 시간. 40시간으로 제한된다(2021다225074, 2023다223744). -/
+def fallbackWeekMin (w : World) : Option Nat := w.priorWeekMin.map (min 2400)
+
+/-- 법원이 적용한 소정근로시간이 규칙의 값과 같다(1일 또는 1주). -/
 def HoursConfirmed (w : World) : Prop :=
-  ClauseVoid w ∧ ∃ m, fallbackDayMin w = some m ∧ w.assertedDayMin = some m
+  ClauseVoid w ∧ ((∃ m, fallbackDayMin w = some m ∧ w.assertedDayMin = some m) ∨
+    (∃ m, fallbackWeekMin w = some m ∧ w.assertedWeekMin = some m))
 
-/-- (원심이) 적용한 1일 소정근로시간이 규칙의 값과 다르다. -/
+/-- (원심이) 적용한 소정근로시간이 규칙의 값보다 길다. 1일 시간이 규칙의 값보다 짧은 것은 1주 40시간의 제한 때문일 수
+있으므로 틀렸다고 보지 않는다. -/
 def HoursWrong (w : World) : Prop :=
-  ClauseVoid w ∧ ∃ m a, fallbackDayMin w = some m ∧ w.assertedDayMin = some a ∧ a ≠ m
+  ClauseVoid w ∧ ((∃ m a, fallbackDayMin w = some m ∧ w.assertedDayMin = some a ∧ m < a) ∨
+    (∃ m a, fallbackWeekMin w = some m ∧ w.assertedWeekMin = some a ∧ m < a))
 
-/-- 종전 단체협약의 간주근로시간 합의가 그대로 적용되지 않는다.
-[법리] 새 단체협약이 간주 합의를 유지하지 않았으면, 단축 합의가 무효여도 종전 간주 합의가 되살아나지 않는다(2022다291153). -/
-def DeemedEnded (w : World) : Prop := w.deemedPrior = some true ∧ w.deemedKept = some false
+/-- 종전 단체협약의 간주근로시간 합의(있었더라도)가 그대로 적용되지 않는다.
+[법리] 새 단체협약이 간주 합의를 유지하지 않았으면, 단축 합의가 무효여도 종전 간주 합의가 되살아나지 않는다(2022다291153).
+판결은 "그러한 사정만으로는"이라고 하므로 약한 목표로 센다. -/
+def DeemedEnded (w : World) : Prop := w.deemedKept = some false
+
+/-- 법원이 근로관계 당사자들의 의사를 보충해 유효한 소정근로시간을 확정해야 한다.
+[법리] 합의가 무효이고 그 근무형태에 관한 유효한 종전 정함이 없다(2023다206138). 시간의 값은 규칙이 내지 않는다. -/
+def SupplementNeeded (w : World) : Prop := ClauseVoid w ∧ w.noPrior = some true
+
+/-! ## 유급 주휴시간 수 -/
+
+/-- 유급 주휴시간(분)의 분수.
+[법리] 1일 평균 소정근로시간(1주 소정근로시간 ÷ 1주 소정근로일)이 원칙이고, 1주 소정근로일이 5일 미만이면
+1주 소정근로시간을 5일로 나눈다(2022다291153). 1주 소정근로일은 1년 소정근로일 × 7 ÷ 365로 센다. -/
+def holidayTime (shiftMin yearShifts : Nat) : Frac :=
+  if yearShifts * 7 < 5 * 365 then ⟨shiftMin * yearShifts * 7, 365 * 5⟩ else ⟨shiftMin, 1⟩
+
+/-- (원심이) 적용한 유급 주휴시간이 규칙의 값보다 길다. -/
+def HolidayTimeWrong (w : World) : Prop :=
+  ∃ s y a, w.shiftMin = some s ∧ w.yearShifts = some y ∧ w.assertedHolidayMin = some a ∧
+    (holidayTime s y).num < a * (holidayTime s y).den
+
+/-! ## 공제가 있을 때 비교하는 급여 -/
+
+/-- 공제한 뒤의 급여로 비교대상 임금을 계산한다.
+[법리] 전액관리제에서 기준 운송수입금 미달액을 공제한 경우(2017다242928). 근로자가 운송수입금을 내지 않아 생기거나 늘어난
+공제액이라는 특별한 사정은 옮기지 않았으므로 약한 목표로 센다. -/
+def CompareAfterDeduction (w : World) : Prop := w.deduction = some .quotaShortfall
+
+/-- 공제하기 전의 급여로 비교대상 임금을 계산한다. [법리] 단체협약에 따른 그 밖의 공제(2017다242928, 원칙). -/
+def CompareBeforeDeduction (w : World) : Prop := w.deduction = some .other
 
 /-! ## 약정의 효력 -/
 
 /-- 차액 청구를 막는 약정으로서 효력이 없다.
-제6조 제3항; [법리] 산입 제외 임금으로 메우기로 한 약정(2006다64245), 개별 동의·수권 없는 노동조합의 포기·유예(2016다32193). -/
+제6조 제3항; [법리] 산입 제외 임금으로 메우기로 한 약정(2006다64245), 개별 동의·수권 없는 노동조합의 포기·유예(2016다32193),
+생기지 않은 차액 채권의 사전 포기·부제소 약정(2024다235027; "특별한 사정이 없는 한"). -/
 def WaiverVoid (w : World) : Prop :=
-  (w.waiver = some .contractBelow ∧ BelowMin w) ∨ w.waiver = some .coverByExcluded ∨
-    w.waiver = some .unionWaivesAccrued
+  (w.waiver = some .contractBelow ∧ OwesGap w) ∨ w.waiver = some .coverByExcluded ∨
+    w.waiver = some .unionWaivesAccrued ∨ w.waiver = some .advanceWaiver
 
 /-! ## 도급인의 연대책임: 제6조 제7항·제8항 -/
 
@@ -439,8 +532,9 @@ def ContractorLiable (w : World) : Prop := w.lowUnitPrice = some true ∧ OwesGa
 /-- 고의를 인정하기 어렵다. [법리] 차액 지급의무의 존부·범위에 관하여 다툴 만한 근거가 있다(2015도676). -/
 def NoIntent (w : World) : Prop := w.disputable
 
-/-- 최저임금액보다 적은 임금을 지급한 죄가 성립한다. -/
-def Offense (w : World) : Prop := OwesGap w ∧ w.knew ∧ ¬ NoIntent w
+/-- 제28조 제1항 가운데 최저임금액보다 적은 임금을 지급한 죄가 성립한다. 고의(`knew`)는 법원이 인정한 구절이 있어야 한다.
+`¬ NoIntent`를 요건으로 두면 판결문이 말하지 않은 세계에서 저절로 서므로 두지 않았다. -/
+def Offense (w : World) : Prop := OwesGap w ∧ w.knew
 
 /-! ## 기본 세계 -/
 
@@ -456,13 +550,21 @@ def World.base : World where
   statedRate := none
   fixedQuota := none
   shortened := none
+  firstSetAfter := none
   noRealChange := none
   priorDayMin := none
+  priorWeekMin := none
   deemedPrior := none
   deemedKept := none
   assertedDayMin := none
+  assertedWeekMin := none
   hourKind := none
   waiver := none
+  deduction := none
+  shiftMin := none
+  yearShifts := none
+  assertedHolidayMin := none
+  noPrior := none
   lowUnitPrice := none
   worker := False
   evadePurpose := False
@@ -498,9 +600,13 @@ theorem not_taxi_and_no_taxi (w : World)
 theorem base_silent :
     ¬ BelowMin World.base ∧ ¬ MeetsMin World.base ∧ ¬ ItemCounts World.base ∧ ¬ ItemExcluded World.base ∧
     ¬ OwesGap World.base ∧ ¬ HourPayable World.base ∧ ¬ HourNotPayable World.base ∧ ¬ HoursConfirmed World.base ∧
-    ¬ HoursWrong World.base ∧ ¬ WaiverVoid World.base ∧ ¬ DeemedEnded World.base ∧ ¬ Offense World.base := by
+    ¬ HoursWrong World.base ∧ ¬ WaiverVoid World.base ∧ ¬ DeemedEnded World.base ∧ ¬ Offense World.base ∧ ¬ NoIntent World.base ∧
+    ¬ ClauseVoid World.base ∧ ¬ TaxiRule World.base ∧ ¬ NoTaxiRule World.base ∧ ¬ ContractorLiable World.base ∧
+    ¬ SupplementNeeded World.base ∧ ¬ HolidayTimeWrong World.base ∧ ¬ CompareAfterDeduction World.base ∧
+    ¬ CompareBeforeDeduction World.base := by
   simp [BelowMin, MeetsMin, ItemCounts, ItemExcluded, ItemTreated, OwesGap, HourPayable, HourNotPayable,
-    HoursConfirmed, HoursWrong, WaiverVoid, DeemedEnded, Offense, ClauseVoid, World.base]
+    HoursConfirmed, HoursWrong, WaiverVoid, DeemedEnded, Offense, NoIntent, ClauseVoid, TaxiRule, NoTaxiRule, ContractorLiable, SupplementNeeded,
+    HolidayTimeWrong, CompareAfterDeduction, CompareBeforeDeduction, World.base]
 
 /-! ## 경계와 반례의 시험 -/
 
@@ -516,7 +622,7 @@ example : ItemExcluded (cityTaxi 20100701 20101231 .output) :=
 
 /-- 시행일 전날까지는 산입한다. -/
 example : ItemCounts (cityTaxi 20100101 20100630 .output) :=
-  ⟨_, rfl, Or.inr ⟨Or.inr ⟨_, _, rfl, rfl, by decide⟩, .old, Or.inl ⟨_, rfl, by decide⟩, rfl⟩⟩
+  ⟨_, rfl, Or.inr (Or.inl ⟨Or.inr ⟨_, _, rfl, rfl, by decide⟩, .old, Or.inl ⟨_, rfl, by decide⟩, rfl⟩)⟩
 
 /-- 시행일을 하루라도 걸치면 어느 쪽도 서지 않는다. -/
 example : ¬ TaxiRule (cityTaxi 20100630 20101231 .output) ∧ ¬ NoTaxiRule (cityTaxi 20100630 20101231 .output) := by
@@ -530,7 +636,7 @@ example : ¬ TaxiRule (cityTaxi 20100630 20101231 .output) ∧ ¬ NoTaxiRule (ci
 /-- 택시가 아닌 근로자의 생산고 임금은 특례조항과 관계없이 산입한다. -/
 example : ItemCounts { World.base with taxi := some false, statedEra := some .old,
                                        item := some ⟨.output, some true, none⟩ } :=
-  ⟨_, rfl, Or.inr ⟨Or.inl rfl, .old, Or.inr rfl, rfl⟩⟩
+  ⟨_, rfl, Or.inr (Or.inl ⟨Or.inl rfl, .old, Or.inr rfl, rfl⟩)⟩
 
 private def monthly (d amount : Nat) : World :=
   { World.base with workFrom := some d, workTo := some d,
@@ -594,6 +700,67 @@ example : treatGeneral .new ⟨.overtime, some true, none⟩ = .excluded ∧
     treatGeneral .new ⟨.welfareCash, some true, none⟩ = .partly ∧
     treatGeneral .old ⟨.welfareCash, some true, none⟩ = .excluded ∧
     treatGeneral .old ⟨.base, none, none⟩ = .unknown := by decide
+
+/-- 격일제 1일 8시간, 월 13일(2월 12일)이면 주휴시간은 4.75시간(285분)이고 8시간은 틀리다(2022다291153). 주 5일이면 8시간이다. -/
+example : let h := holidayTime 480 (13 * 11 + 12)
+    h.num / h.den = 285 ∧ h.num < 480 * h.den := by decide
+example : holidayTime 480 261 = ⟨480, 1⟩ ∧ holidayTime 480 260 = ⟨480 * 260 * 7, 1825⟩ := by decide
+
+/-- 지역별 시행일의 경계. -/
+example : TaxiRule { cityTaxi 20090701 20091231 .output with region := some .metro } :=
+  ⟨rfl, _, _, rfl, rfl, by decide⟩
+example : NoTaxiRule { cityTaxi 20090101 20090630 .output with region := some .metro } :=
+  Or.inr ⟨_, _, rfl, rfl, by decide⟩
+example : TaxiRule { cityTaxi 20120701 20121231 .output with region := some .county } :=
+  ⟨rfl, _, _, rfl, rfl, by decide⟩
+example : NoTaxiRule { cityTaxi 20120101 20120630 .output with region := some .county } :=
+  Or.inr ⟨_, _, rfl, rfl, by decide⟩
+
+private def meal (f t : Date) : World :=
+  { World.base with taxi := some false, workFrom := some f, workTo := some t, item := some ⟨.welfareCash, some true, none⟩ }
+
+/-- 식대: 2023. 12. 31.까지는 일부 산입, 2024. 1. 1.부터 전부 산입, 2018. 12. 31.까지는 불산입. -/
+example : ItemTreated (meal 20230101 20231231) .partly :=
+  ⟨_, rfl, Or.inr (Or.inl ⟨Or.inl rfl, .new, Or.inl ⟨_, rfl, by decide⟩, Or.inl ⟨rfl, _, rfl, by decide⟩⟩)⟩
+example : ItemCounts (meal 20240101 20241231) :=
+  ⟨_, rfl, Or.inr (Or.inl ⟨Or.inl rfl, .new, Or.inl ⟨_, rfl, by decide⟩, Or.inr ⟨rfl, _, rfl, by decide⟩⟩)⟩
+example : ItemExcluded (meal 20180101 20181231) :=
+  ⟨_, rfl, Or.inr (Or.inl ⟨Or.inl rfl, .old, Or.inl ⟨_, rfl, by decide⟩, rfl⟩)⟩
+
+/-- 2019. 1. 1.을 걸치는 기간은 시기가 정해지지 않아 미달도 충족도 서지 않는다. -/
+example (a : Nat) (ha : a ≠ 0) :
+    let w := { monthly 20181201 a with workTo := some 20190131 }
+    ¬ BelowMin w ∧ ¬ MeetsMin w := by
+  have _ := ha
+  constructor
+  · rintro (h | ⟨g, e, r, _, he, _⟩)
+    · simp [monthly] at h
+    · cases e <;> simp [EraIs, monthly, World.base] at he
+  · rintro ⟨_, g, e, r, _, he, _⟩
+    cases e <;> simp [EraIs, monthly, World.base] at he
+
+/-- 주 44시간은 40시간으로 제한된다. 원심이 44시간을 적용했으면 틀렸고, 1일 시간이 더 짧은 것은 틀렸다고 하지 않는다. -/
+example : HoursWrong { World.base with sham := True, priorWeekMin := some 2640, assertedWeekMin := some 2640 } :=
+  ⟨Or.inl trivial, Or.inr ⟨2400, 2640, by decide, rfl, by decide⟩⟩
+example : ¬ HoursWrong { World.base with sham := True, priorDayMin := some 440, assertedDayMin := some 400 } := by
+  simp only [HoursWrong, fallbackDayMin, fallbackWeekMin, World.base]
+  rintro ⟨_, ⟨m, a, hm, ha, h⟩ | ⟨m, a, hm, _, _⟩⟩
+  · cases hm; cases ha; exact absurd h (by decide)
+  · cases hm
+
+/-- 무효의 긍정과 반례: 회피 목적이 있어도 불일치도 "변경 없는 단축"도 없으면 서지 않는다. -/
+example : ClauseVoid { World.base with fixedQuota := some true, firstSetAfter := some true, evadePurpose := True, mismatch := True } :=
+  Or.inr ⟨rfl, trivial, Or.inr ⟨Or.inr rfl, trivial⟩⟩
+example : ¬ ClauseVoid { World.base with fixedQuota := some true, shortened := some true, evadePurpose := True } := by
+  simp [ClauseVoid, World.base]
+
+/-- 둘 이상의 임금은 따로 환산해 더한다: 일급 40,000원/8시간 + 월 348,000원/174시간 = 7,000원. -/
+example : let h := hourlySum .old [⟨.day, 40000, 480, 0⟩, ⟨.month, 348000, 174 * 60, 35 * 60⟩]
+    h.num = 7000 * h.den := by decide
+
+/-- 미달해도 고의를 인정한 구절이 없으면 죄가 서지 않는다. -/
+example : ¬ Offense { World.base with worker := True, wage := some (.parts []) } := by
+  simp [Offense, World.base]
 
 end Tests
 

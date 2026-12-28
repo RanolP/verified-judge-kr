@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 그 임금은 비교대상 임금에 산입되지 않는다
 [s11] 원문: "최저임금의 적용을 위한 비교대상 임금에 산입되지 않는다고 판단하였다"
-
-**미증명** (no_facts): 원고들이 택시운전근로자인지, 사업장 지역, 근로 기간을 말하는 구절이 없어 TaxiRule도 NoTaxiRule도 세울 수 없다(원심 2015나49 판결문은 자료에 없다). 같은 회사의 2014다49074 사건 인정사실은 다른 사건의 것이라 쓰지 않았다. 특례조항과 일반 규정 어느 쪽으로도, 어느 시기에도 산입되지 않는다는 것까지는 증명된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,11 +28,10 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "야간근로 또는 일정 시간 이상의 근로를 전제로 지급하는 수당들" -/
   f1 : w.item = some ⟨.overtime, none, none⟩
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∃ p, w.item = some p ∧ treatTaxi p = .excluded ∧ ∀ e, treatGeneral e p = .excluded := by
-  exact ⟨_, hf.f1, rfl, fun _ => rfl⟩
+theorem holding (w : World) (hf : Findings w) : ItemExcluded w := by
+  exact ⟨_, hf.f1, Or.inr (Or.inr ⟨Or.inr rfl, rfl, fun e => by cases e <;> rfl⟩)⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

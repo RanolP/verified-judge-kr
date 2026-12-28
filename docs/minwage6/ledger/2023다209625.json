@@ -237,25 +237,16 @@
     "src": "s21",
     "quote": "원고들의 월 근로일수 중 26일을 초과하는 부분에 대한 최저임금 미달액 청구를 받아들이지 않았다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s21",
-     "quote": "원고들의 월 근로일수 중 26일을 초과하는 부분",
-     "prop": "w.hourKind = some .extraDay",
-     "note": "같은 문장: \"피고와 이 사건 노동조합이 정한 월 만근일 26일\". 만근일을 넘겨 근로한 날이라는 사실만 옮겼다."
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "goal": "HourNotPayable w",
-   "status": "proved",
-   "proof": "exact Or.inr (Or.inr hf.f1)",
-   "model": "hourKind := some .extraDay",
-   "doctrines_used": [
-    "extra_day_not"
-   ],
+   "status": "unproved",
+   "model": "",
+   "doctrines_used": [],
    "note": "대법원이 s22에서 원심의 판단에 법리오해가 없다고 했다. 검토할 점: 만근일이 월 소정근로일이라는 것은 원심이 판단한 것이다(s21). extraDay의 어휘가 \"만근일을 넘는 날\"을 포함하므로 전제는 노사가 정한 만근일 26일을 넘겨 근로했다는 사실로 받았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 만근일이 월 소정근로일인지가 다툰 점이다. 판결문에는 만근일을 넘겨 근로했다는 말과 원심의 판단(s21)만 있고, 노사가 만근일을 월 소정근로일수로 정했다는 사실 구절이 없어 hourKind = .extraDay로 옮기지 않았다.",
+   "consistent_proof": null
   },
   {
    "id": "2023다209625-4",

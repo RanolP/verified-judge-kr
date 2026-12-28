@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f3 : w.workTo = some 20050520
 
 theorem holding (w : World) (hf : Findings w) : ItemCounts w := by
-  exact ⟨_, hf.f1, Or.inr ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, by decide⟩⟩
+  exact ⟨_, hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -87,7 +87,7 @@ theorem holding (w : World) (hf : Findings w) : ItemCounts w := by
   obtain ⟨m, p, h⟩ := hf.f1
   have hm : m = some true := hf.f4 _ h
   subst hm
-  exact ⟨_, h, Or.inr ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩⟩
+  exact ⟨_, h, Or.inr (Or.inl ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩)⟩
 
 #assert_no_extra_axioms holding
 

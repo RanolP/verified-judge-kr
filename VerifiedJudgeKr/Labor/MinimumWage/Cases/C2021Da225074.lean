@@ -75,7 +75,7 @@ structure Assessments (w : World) : Prop where
   a1 : ClauseVoid w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HoursWrong w := by
-  exact ⟨ha.a1, 480, 600, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩
+  exact ⟨ha.a1, Or.inl ⟨480, 600, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -98,27 +98,30 @@ namespace I3
 /-!
 ## 쟁점 2021다225074-3 — 보정용
 
-법원의 결론: 합의가 무효일 때 적용할 소정근로시간을 정했다(원심의 시간을 받아들이거나 배척했다)
-[s99] 원문: "이 부분 원심판단에는 소정근로시간의 확정과 최저임금 산정 방법 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
-
-**미증명** (rule_gap): 종전 협약은 1인 1차제의 시간을 정하지 않았다(s86). 규칙은 이때 값을 내지 않는다. 실제 근로시간이 줄지 않았으면 기존 근무형태(1일 2교대제 8시간)의 조항을 우선 고려하고 1주 40시간으로 제한한다는 법리(s81, s101)가 규칙에 없다. 법원도 최종 시간은 환송심에 맡겼다. 2교대제의 8시간을 priorDayMin으로 적으면 그 근무형태에 관한 정함이라는 필드의 뜻에 어긋나 적지 않았다.
+법원의 결론: 유효한 종전 정함이 없어 법원이 당사자의 의사를 보충해 소정근로시간을 확정해야 한다
+[s86] 원문: "근로관계 당사자들의 의사를 보충하는 방법으로 1인 1차제의 유효한 소정근로시간을 확정하여야 한다"
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s98] 원문: "1인 1차제 근무형태의 1일 소정근로시간을 5시간으로 확정하여" -/
-  f1 : w.assertedDayMin = some 300
+  /-- [s86] 원문: "종전의 2004년 임금협정과 2007년 단체협약은 1인 1차제의 소정근로시간에 관하여 정하지 않았으므로" -/
+  f1 : w.noPrior = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s33] 원문: "이 사건 소정근로시간 합의가 이 사건 특례조항 등의 적용을 잠탈하기 위한 탈법행위에 해당하여 무효" -/
   a1 : ClauseVoid w
 
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SupplementNeeded w := by
+  exact ⟨ha.a1, hf.f1⟩
+
+#assert_no_extra_axioms holding
+
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    assertedDayMin := some 300
-    sham := True }
+    sham := True
+    noPrior := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]

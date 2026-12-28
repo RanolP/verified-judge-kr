@@ -587,7 +587,7 @@
    "model": "priorDayMin := some 960\nassertedDayMin := some 960\nsham := True",
    "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]",
    "goal": "HoursWrong w",
-   "proof": "exact ⟨ha.a1, 480, 960, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩",
+   "proof": "exact ⟨ha.a1, Or.inl ⟨480, 960, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩⟩",
    "same_case_doctrine": []
   },
   {

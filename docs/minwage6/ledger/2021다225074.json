@@ -789,7 +789,7 @@
    "model": "priorDayMin := some 960\nassertedDayMin := some 600\nsham := True",
    "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]",
    "goal": "HoursWrong w",
-   "proof": "exact ⟨ha.a1, 480, 600, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩",
+   "proof": "exact ⟨ha.a1, Or.inl ⟨480, 600, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩⟩",
    "same_case_doctrine": [
     "fallback_cap",
     "fallback_prior"
@@ -800,18 +800,17 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "1인 1차제: 종전 정함이 없어 의사를 보충해 정하되 종전 1일 2교대제의 8시간을 우선 고려하고 1주 40시간을 한도로 한다. 5시간으로 확정한 원심은 잘못이다.",
-   "court_conclusion": "hours",
+   "court_conclusion": "supplement",
    "conclusion": {
-    "src": "s99",
-    "quote": "이 부분 원심판단에는 소정근로시간의 확정과 최저임금 산정 방법 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
+    "src": "s86",
+    "quote": "근로관계 당사자들의 의사를 보충하는 방법으로 1인 1차제의 유효한 소정근로시간을 확정하여야 한다"
    },
    "findings": [
     {
      "name": "f1",
-     "src": "s98",
-     "quote": "1인 1차제 근무형태의 1일 소정근로시간을 5시간으로 확정하여",
-     "prop": "w.assertedDayMin = some 300",
-     "note": "원심이 적용한 시간. 5×60=300"
+     "src": "s86",
+     "quote": "종전의 2004년 임금협정과 2007년 단체협약은 1인 1차제의 소정근로시간에 관하여 정하지 않았으므로",
+     "prop": "w.noPrior = some true"
     }
    ],
    "assessments": [
@@ -823,13 +822,16 @@
      "note": "효력은 쟁점 1에서 따로 판단이 끝났다."
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "assertedDayMin := some 300\nsham := True",
+   "doctrines_used": [
+    "supplement"
+   ],
+   "status": "proved",
+   "model": "sham := True\nnoPrior := some true",
    "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "종전 협약은 1인 1차제의 시간을 정하지 않았다(s86). 규칙은 이때 값을 내지 않는다. 실제 근로시간이 줄지 않았으면 기존 근무형태(1일 2교대제 8시간)의 조항을 우선 고려하고 1주 40시간으로 제한한다는 법리(s81, s101)가 규칙에 없다. 법원도 최종 시간은 환송심에 맡겼다. 2교대제의 8시간을 priorDayMin으로 적으면 그 근무형태에 관한 정함이라는 필드의 뜻에 어긋나 적지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "SupplementNeeded w",
+   "proof": "exact ⟨ha.a1, hf.f1⟩",
+   "note": "합의의 무효는 쟁점 1에서 따로 판단이 끝났다. 1일 2교대제의 8시간을 우선 고려하고 1주 40시간을 한도로 한다는 부분(s92, s101)은 옮기지 않아 약한 목표로 센다."
   },
   {
    "id": "2021다225074-4",

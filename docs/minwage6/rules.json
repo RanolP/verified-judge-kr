@@ -38,9 +38,7 @@
   "clauseVoid": [
    "ClauseVoid w"
   ],
-  "clauseValid": [
-   "¬ ClauseVoid w"
-  ],
+  "clauseValid": [],
   "hours": [
    "HoursConfirmed w",
    "HoursWrong w"
@@ -57,15 +55,32 @@
    "Offense w"
   ],
   "notGuilty": [
-   "¬ Offense w",
+   "MeetsMin w",
    "NoIntent w"
   ],
   "other": [],
-  "undetermined": []
+  "undetermined": [],
+  "supplement": [
+   "SupplementNeeded w"
+  ],
+  "holidayTime": [
+   "HolidayTimeWrong w"
+  ],
+  "afterDeduction": [
+   "CompareAfterDeduction w"
+  ],
+  "beforeDeduction": [
+   "CompareBeforeDeduction w"
+  ]
  },
  "weak_goals": [
   "BelowMin w",
-  "NoIntent w"
+  "NoIntent w",
+  "HourNotPayable w",
+  "DeemedEnded w",
+  "CompareAfterDeduction w",
+  "CompareBeforeDeduction w",
+  "SupplementNeeded w"
  ],
  "conclusion_ko": {
   "below": "최저임금액에 미달한다(차액을 지급할 의무가 있다)",
@@ -84,10 +99,14 @@
   "waiverVoid": "차액 청구를 막는 약정으로서 효력이 없다",
   "claimAllowed": "차액 청구가 신의칙 위반·권리남용이 아니다",
   "claimBarred": "차액 청구가 신의칙 등으로 허용되지 않는다",
-  "guilty": "최저임금법 제28조 위반죄가 성립한다",
-  "notGuilty": "최저임금법 제28조 위반죄가 성립하지 않는다(고의를 인정하기 어렵다)",
+  "guilty": "최저임금법 제28조 제1항(미달 지급) 위반죄가 성립한다",
+  "notGuilty": "최저임금법 제28조 제1항(미달 지급) 위반죄가 성립하지 않는다",
   "other": "그 밖의 결론(규칙에 목표가 없다)",
-  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "supplement": "유효한 종전 정함이 없어 법원이 당사자의 의사를 보충해 소정근로시간을 확정해야 한다",
+  "holidayTime": "원심이 적용한 유급 주휴시간 수가 너무 길다",
+  "afterDeduction": "공제한 뒤의 급여로 비교대상 임금을 계산한다",
+  "beforeDeduction": "공제하기 전의 급여로 비교대상 임금을 계산한다"
  },
  "whole_text_fields": [],
  "evaluative": [
@@ -133,7 +152,14 @@
   "NoIntent",
   "Offense",
   "EraIs",
-  "RateIs"
+  "RateIs",
+  "fallbackWeekMin",
+  "Settled",
+  "SupplementNeeded",
+  "holidayTime",
+  "HolidayTimeWrong",
+  "CompareAfterDeduction",
+  "CompareBeforeDeduction"
  ],
  "doctrines": {
   "tenure_counts": {
@@ -182,7 +208,7 @@
    ]
   },
   "fallback_prior": {
-   "text": "단축 합의가 무효이면 종전 단체협약·취업규칙의 소정근로시간 조항이 적용됨이 원칙이다",
+   "text": "단축 합의가 무효이면 종전의 유효한 단체협약·취업규칙의 소정근로시간 조항이 적용됨이 원칙이다",
    "sources": [
     "2021다225074"
    ]
@@ -190,14 +216,16 @@
   "fallback_cap": {
    "text": "종전 조항의 시간이 기준근로시간을 넘으면 소정근로시간은 기준근로시간으로 제한된다",
    "sources": [
-    "2021다225074"
+    "2021다225074",
+    "2023다223744"
    ]
   },
   "beyond_not_payable": {
-   "text": "기준근로시간을 넘는 근로시간은 최저임금 지급 대상 시간이 아니다",
+   "text": "기준근로시간을 넘는 근로시간은 특별한 사정이 없는 한 최저임금 지급 대상 시간이 아니다",
    "sources": [
     "2023다223744",
-    "2022다257238"
+    "2022다257238",
+    "2018도965"
    ]
   },
   "holiday_payable": {
@@ -221,13 +249,15 @@
   "waiver_union": {
    "text": "이미 생긴 임금 청구권은 개별 동의·수권 없이 노동조합의 단체협약만으로 포기·유예할 수 없다",
    "sources": [
-    "99다67536"
+    "99다67536",
+    "2016다32193"
    ]
   },
   "no_intent": {
    "text": "차액 지급의무의 존부·범위에 관하여 다툴 만한 근거가 있으면 고의를 인정하기 어렵다",
    "sources": [
-    "2010도14693"
+    "2010도14693",
+    "2015도676"
    ]
   },
   "contractual_paid_not": {
@@ -246,6 +276,30 @@
    "text": "소정근로일이 아닌 날에 근로한 시간은 원칙적으로 최저임금 지급 대상 시간이 아니다",
    "sources": [
     "2021다304779"
+   ]
+  },
+  "supplement": {
+   "text": "합의가 무효이고 유효한 종전 정함이 없으면 법원이 당사자의 의사를 보충해 소정근로시간을 확정한다",
+   "sources": [
+    "2023다206138"
+   ]
+  },
+  "holiday_time": {
+   "text": "유급 주휴시간은 1일 평균 소정근로시간이 원칙이고, 1주 소정근로일이 5일 미만이면 1주 소정근로시간을 5일로 나눈다",
+   "sources": [
+    "2022다291153"
+   ]
+  },
+  "deduction_after": {
+   "text": "전액관리제에서 기준 운송수입금 미달액을 공제했으면 특별한 사정이 없는 한 공제한 뒤의 급여로 비교한다",
+   "sources": [
+    "2017다242928"
+   ]
+  },
+  "waiver_advance": {
+   "text": "생기지 않은 최저임금 차액 채권의 사전 포기·부제소 약정은 특별한 사정이 없는 한 무효다",
+   "sources": [
+    "2024다235027"
    ]
   }
  }

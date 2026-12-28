@@ -124,36 +124,30 @@ namespace I4
 /-!
 ## 쟁점 2025다202901-4 — 검증용(사후 검증)
 
-법원의 결론: 그 밖의 결론(규칙에 목표가 없다)
+법원의 결론: 유효한 종전 정함이 없어 법원이 당사자의 의사를 보충해 소정근로시간을 확정해야 한다
 [s76] 원문: "근로관계 당사자들의 의사를 보충하는 방법으로 1인 1차제의 유효한 소정근로시간을 확정하였어야 한다"
-
-**미증명** (rule_conflict): 규칙의 fallbackDayMin은 종전 협정이 정한 시간을 그 조항의 효력과 관계없이 적용하므로 1일 120분(2시간)을 낸다. 이 법원은 종전 2006년 조항도 효력이 없으므로 그 시간을 적용하지 않고 당사자의 의사를 보충해 정해야 한다고 했다(s36, s76). 규칙과 priorDayMin 필드에 "종전 정함이 유효할 때"라는 요건이 빠져 있다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "각각 택시운전근로자로 근무하다가 퇴직하였다" -/
-  f1 : w.taxi = some true
-  /-- [s12] 원문: "2009. 7. 1.부터 피고들이 소재한 울산광역시 지역에 시행되어" -/
-  f2 : w.region = some .metro
-  /-- [s61] 원문: "2006년 임금협정에서 1인 1차제 근무형태의 1일 소정근로시간을 2시간, 만근일을 25일로 정하였고" -/
-  f3 : w.priorDayMin = some 120
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s76] 원문: "종전의 2006년 임금협정상의 소정근로시간에 관한 정함 역시 효력이 없고" -/
+  /-- [s79] 원문: "이 사건 각 소정근로시간 합의는 무효라고 볼 소지가 크다" -/
   a1 : ClauseVoid w
+  /-- [s76] 원문: "종전의 2006년 임금협정상의 소정근로시간에 관한 정함 역시 효력이 없고, 그 밖에 달리 단체협약, 취업규칙 등에서 유효한 소정근로시간의 정함이 없으므로" -/
+  a2 : w.noPrior = some true
+
+theorem holding (w : World) (ha : Assessments w) : SupplementNeeded w := by
+  exact ⟨ha.a1, ha.a2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxi := some true
-    region := some .metro
-    priorDayMin := some 120
-    sham := True }
+    sham := True
+    noPrior := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]
+theorem consistent : Assessments model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base, ClauseVoid]
 
 #assert_no_extra_axioms consistent
 

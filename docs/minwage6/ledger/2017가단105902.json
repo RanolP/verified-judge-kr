@@ -553,7 +553,7 @@
     "fallback_prior"
    ],
    "status": "proved",
-   "proof": "exact ⟨ha.a1, 360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩",
+   "proof": "exact ⟨ha.a1, Or.inl ⟨360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩",
    "model": "priorDayMin := some 360\nassertedDayMin := some 360\nsham := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨Or.inl trivial⟩⟩",
    "same_case_doctrine": []

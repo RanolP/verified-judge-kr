@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 차액 청구를 막는 약정으로서 효력이 없다
 [s48] 원문: "○○교통 노동조합이 이 사건 변경협약만으로 그에 관한 권리를 포기하는 처분행위를 할 수는 없다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: waiver_union
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : WaiverVoid w := by
   have _ := hf.f1
-  exact Or.inr (Or.inr hf.f2)
+  exact Or.inr (Or.inr (Or.inl hf.f2))
 
 #assert_no_extra_axioms holding
 

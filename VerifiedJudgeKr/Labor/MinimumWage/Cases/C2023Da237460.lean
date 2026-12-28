@@ -105,31 +105,30 @@ namespace I3
 
 법원의 결론: 최저임금액에 미달하지 않는다
 [s18] 원문: "합계액 949,110원을 직전 단체협약에 따른 월 소정근로시간(주휴시간 제외)으로 나눈 임금액이 2013년부터 2015년까지의 법정 시간당 최저임금보다도 현저히 높은 점"
+
+**미증명** (vocab_gap): 법원이 견준 것은 청구 기간의 임금이 아니라, 단축 합의가 회피 목적이었는지를 보려고 종전 월 소정근로시간으로 나누어 본 가정적 시간급이다. World의 근로 기간을 2015년으로 적으면 구절보다 넓은 말이 되어 MeetsMin을 목표로 할 수 없다. 환산한 값이 2015년 최저임금액 이상이라는 계산만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "‘운전기사 임금 기준표’에 기재된 합계액 949,110원을 직전 단체협약에 따른 월 소정근로시간(주휴시간 제외)으로 나눈 임금액" -/
   f1 : w.wage = some (.parts [⟨.month, 949110, 10000, 2000⟩])
-  /-- [s18] 원문: "2013년부터 2015년까지의 법정 시간당 최저임금" -/
-  f2 : w.workFrom = some 20150101
-  /-- [s18] 원문: "2013년부터 2015년까지의 법정 시간당 최저임금" -/
-  f3 : w.workTo = some 20151231
 
-theorem holding (w : World) (hf : Findings w) : MeetsMin w := by
-  exact ⟨by simp [hf.f1], _, .old, _, hf.f1, Or.inl ⟨_, hf.f3, by decide⟩, Or.inl ⟨_, _, hf.f2, hf.f3, by decide, by decide, rfl, rfl⟩, by decide, by decide⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∃ g, w.wage = some g ∧ ∀ r, minRate 20150101 = some r → r * (hourly .old g).den ≤ (hourly .old g).num := by
+  refine ⟨_, hf.f1, fun r h => ?_⟩
+  cases h
+  decide
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    wage := some (.parts [⟨.month, 949110, 10000, 2000⟩])
-    workFrom := some 20150101
-    workTo := some 20151231 }
+    wage := some (.parts [⟨.month, 949110, 10000, 2000⟩]) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -50,18 +50,23 @@ namespace I2
 법원의 결론: 차액 청구를 막는 약정으로서 효력이 없다
 [s28] 원문: "그 부제소합의는 특별한 사정이 없는 한 무효이다"
 
-**미증명** (rule_gap): 아직 생기지 않은 차액 채권을 근로자 개인이 미리 포기하거나 부제소로 약정한 모양이 Waiver에 없고, WaiverVoid에도 그 갈래가 없다. contractBelow는 최저임금 미만의 금액을 임금으로 정한 근로계약이어서 다르다.
+이 판결이 스스로 세운 법리로 증명함: waiver_advance
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "피고의 촉탁직 택시운전근로자로 근무하여 왔고" -/
-  f1 : w.taxi = some true
+  /-- [s28] 원문: "아직 구체적으로 발생하지 않는 최저임금 미달액 채권에 대하여 사전에 포기하거나 그에 관한 민사상 소송을 제기하지 않겠다는 것" -/
+  f1 : w.waiver = some .advanceWaiver
+
+theorem holding (w : World) (hf : Findings w) : WaiverVoid w := by
+  exact Or.inr (Or.inr (Or.inr hf.f1))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxi := some true }
+    waiver := some .advanceWaiver }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

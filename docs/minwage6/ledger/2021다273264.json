@@ -217,7 +217,7 @@
    "goal": "ItemExcluded w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact ⟨_, hf.f1, Or.inr ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, by decide⟩⟩",
+   "proof": "exact ⟨_, hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩)⟩",
    "model": "item := some ⟨.overtime, none, none⟩\ntaxi := some false\nworkTo := some 20180520",
    "note": "급여에 든 연장·야간근로수당 부분에 관한 결론이다. 주휴수당 부분과 뺀 뒤의 금액이 최저임금에 미달하는지는 판결이 정하지 않고 환송했으므로 쟁점으로 만들지 않았다.",
    "same_case_doctrine": []

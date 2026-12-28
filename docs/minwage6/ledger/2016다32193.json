@@ -340,14 +340,16 @@
    ],
    "assessments": [],
    "goal": "WaiverVoid w",
-   "proof": "have _ := hf.f1\nexact Or.inr (Or.inr hf.f2)",
+   "proof": "have _ := hf.f1\nexact Or.inr (Or.inr (Or.inl hf.f2))",
    "model": "waiver := some .unionWaivesAccrued",
    "doctrines_used": [
     "waiver_union"
    ],
    "note": "약정의 모양은 협약의 내용·체결일(s17, s18)과 개별 동의가 없었다는 사실(s48)로 골랐다. 변경협약이 청구권 발생 전의 이 사건 합의와 하나인지는 s44, s45에서 따로 판단이 끝났다. 노동조합이 처분할 수 없다는 결론은 받지 않았다. 다만 어휘가 약정의 모양에 바로 효력을 붙이므로 증명은 짧다.",
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "waiver_union"
+   ]
   },
   {
    "id": "2016다32193-2",

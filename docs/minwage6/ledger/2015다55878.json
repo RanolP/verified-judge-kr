@@ -233,14 +233,11 @@
    ],
    "assessments": [],
    "model": "item := some ⟨.overtime, none, none⟩",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "원고들이 택시운전근로자인지, 사업장 지역, 근로 기간을 말하는 구절이 없어 TaxiRule도 NoTaxiRule도 세울 수 없다(원심 2015나49 판결문은 자료에 없다). 같은 회사의 2014다49074 사건 인정사실은 다른 사건의 것이라 쓰지 않았다. 특례조항과 일반 규정 어느 쪽으로도, 어느 시기에도 산입되지 않는다는 것까지는 증명된다.",
-   "partial": {
-    "goal": "∃ p, w.item = some p ∧ treatTaxi p = .excluded ∧ ∀ e, treatGeneral e p = .excluded",
-    "proof": "exact ⟨_, hf.f1, rfl, fun _ => rfl⟩"
-   },
-   "status": "unproved",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "ItemExcluded w",
+   "proof": "exact ⟨_, hf.f1, Or.inr (Or.inr ⟨Or.inr rfl, rfl, fun e => by cases e <;> rfl⟩)⟩",
+   "note": "사업장 소재지와 근로 기간이 없어 특례조항의 적용 여부는 모르지만, 어느 규정으로든 연장·야간근로수당은 산입하지 않는다. 항목은 지급 조건(사실)으로 골랐다."
   },
   {
    "id": "2015다55878-2",

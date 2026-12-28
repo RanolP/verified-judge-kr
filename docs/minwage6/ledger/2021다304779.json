@@ -291,21 +291,20 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s22",
-     "quote": "원고들이 월 만근일을 초과하여 근로한 날의 근로시간",
-     "prop": "w.hourKind = some .extraDay",
-     "note": "s16이 \"월 소정의 근로일수에 관하여 교대제의 만근일수를 25일로 정하면서\"라고 사실로 적었으므로 만근일을 넘는 날은 소정근로일이 아닌 날이다."
+     "src": "s16",
+     "quote": "월 소정의 근로일수에 관하여 교대제의 만근일수를 25일로 정하면서(제6조) 이를 초과한 경우",
+     "prop": "w.hourKind = some .extraDay"
     }
    ],
    "assessments": [],
    "goal": "HourNotPayable w",
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr hf.f1)",
+   "proof": "exact Or.inr (Or.inr (Or.inl hf.f1))",
    "model": "hourKind := some .extraDay",
    "doctrines_used": [
     "extra_day_not"
    ],
-   "note": "법원의 표현은 \"볼 여지가 크다\"이지만, 그 시간을 포함시켜 계산한 원심에 법리오해가 있다고 했다(s22, s23). 만근일을 넘는 날에 근로한 시간이라는 사실에서 규칙으로 끌어냈다. 이 판결이 세운 법리로 증명한 것이다. \"특별한 사정\" 단서는 규칙에 없다.",
+   "note": "공동 임금협정이 만근일수를 '월 소정의 근로일수'로 정했다는 사실(s16)에서 옮겼다. 법원의 표현은 \"볼 여지가 크다\"이지만 그 시간을 포함한 원심을 법리오해로 파기했다(s22, s23). 이 판결이 세운 법리로 증명했다.",
    "same_case_doctrine": [
     "extra_day_not"
    ]

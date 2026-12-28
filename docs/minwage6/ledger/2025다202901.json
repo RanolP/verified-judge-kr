@@ -565,49 +565,36 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "2009년 이후 합의와 종전 2006년 합의가 모두 무효일 때 피고 ☆☆교통 근로자에게 적용할 소정근로시간을 어떻게 정하는지. 원심이 당사자의 의사를 보충해 확정했어야 한다고 했다.",
-   "court_conclusion": "other",
+   "court_conclusion": "supplement",
    "conclusion": {
     "src": "s76",
     "quote": "근로관계 당사자들의 의사를 보충하는 방법으로 1인 1차제의 유효한 소정근로시간을 확정하였어야 한다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s9",
-     "quote": "각각 택시운전근로자로 근무하다가 퇴직하였다",
-     "prop": "w.taxi = some true"
-    },
-    {
-     "name": "f2",
-     "src": "s12",
-     "quote": "2009. 7. 1.부터 피고들이 소재한 울산광역시 지역에 시행되어",
-     "prop": "w.region = some .metro"
-    },
-    {
-     "name": "f3",
-     "src": "s61",
-     "quote": "2006년 임금협정에서 1인 1차제 근무형태의 1일 소정근로시간을 2시간, 만근일을 25일로 정하였고",
-     "prop": "w.priorDayMin = some 120",
-     "note": "2009년 이후 합의 전의 단체협약이 그 근무형태에 관하여 정한 시간. 2시간 = 120분."
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
+     "src": "s79",
+     "quote": "이 사건 각 소정근로시간 합의는 무효라고 볼 소지가 크다",
+     "prop": "ClauseVoid w"
+    },
+    {
+     "name": "a2",
      "src": "s76",
-     "quote": "종전의 2006년 임금협정상의 소정근로시간에 관한 정함 역시 효력이 없고",
-     "prop": "ClauseVoid w",
-     "note": "2009년 이후 합의가 무효라는 판단(\"역시\")을 받았다. 그 무효는 쟁점 2에서 따로 판단했고, 여기서 다툰 점은 그다음에 적용할 시간이므로 순환이 아니다."
+     "quote": "종전의 2006년 임금협정상의 소정근로시간에 관한 정함 역시 효력이 없고, 그 밖에 달리 단체협약, 취업규칙 등에서 유효한 소정근로시간의 정함이 없으므로",
+     "prop": "w.noPrior = some true"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "taxi := some true\nregion := some .metro\npriorDayMin := some 120\nsham := True",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "규칙의 fallbackDayMin은 종전 협정이 정한 시간을 그 조항의 효력과 관계없이 적용하므로 1일 120분(2시간)을 낸다. 이 법원은 종전 2006년 조항도 효력이 없으므로 그 시간을 적용하지 않고 당사자의 의사를 보충해 정해야 한다고 했다(s36, s76). 규칙과 priorDayMin 필드에 \"종전 정함이 유효할 때\"라는 요건이 빠져 있다.",
-   "note": "이 법원은 보충할 시간의 값을 정하지 않고 원심에 맡겼다. 규칙이 내는 값이 법원의 결론과 어긋나므로 부분 증명은 적지 않았다.",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "supplement"
+   ],
+   "status": "proved",
+   "model": "sham := True\nnoPrior := some true",
+   "note": "두 전제는 쟁점 1~3에서 따로 판단이 끝난 것이다. 이 쟁점은 그때 시간을 어떻게 정하는가다. 원심이 정할 시간의 값은 다루지 않아 약한 목표로 센다.",
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> simp [model, World.base, ClauseVoid]",
+   "same_case_doctrine": [],
+   "goal": "SupplementNeeded w",
+   "proof": "exact ⟨ha.a1, ha.a2⟩"
   }
  ]
 }

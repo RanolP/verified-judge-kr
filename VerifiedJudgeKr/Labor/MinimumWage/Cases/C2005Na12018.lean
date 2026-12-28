@@ -61,7 +61,7 @@ structure Findings (w : World) : Prop where
   f3 : w.workTo = some 20030930
 
 theorem holding (w : World) (hf : Findings w) : ItemExcluded w := by
-  exact ⟨_, hf.f1, Or.inr ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, by decide⟩⟩
+  exact ⟨_, hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩)⟩
 
 #assert_no_extra_axioms holding
 

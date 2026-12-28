@@ -79,7 +79,7 @@ structure Assessments (w : World) : Prop where
   a1 : ClauseVoid w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HoursConfirmed w := by
-  exact ⟨ha.a1, 360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩
+  exact ⟨ha.a1, Or.inl ⟨360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩
 
 #assert_no_extra_axioms holding
 

@@ -609,7 +609,7 @@
    ],
    "assessments": [],
    "goal": "ItemCounts w",
-   "proof": "exact ⟨_, hf.f1, Or.inr ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, by decide⟩⟩",
+   "proof": "exact ⟨_, hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩)⟩",
    "model": "item := some ⟨.tenure, some true, none⟩\ntaxi := some false\nworkTo := some 20050520",
    "doctrines_used": [
     "tenure_counts"
@@ -677,7 +677,7 @@
    ],
    "assessments": [],
    "goal": "ItemCounts w",
-   "proof": "obtain ⟨m, p, h⟩ := hf.f1\nhave hm : m = some true := hf.f4 _ h\nsubst hm\nexact ⟨_, h, Or.inr ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩⟩",
+   "proof": "obtain ⟨m, p, h⟩ := hf.f1\nhave hm : m = some true := hf.f4 _ h\nsubst hm\nexact ⟨_, h, Or.inr (Or.inl ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩)⟩",
    "model": "item := some ⟨.weeklyHoliday, some true, none⟩\ntaxi := some false\nworkTo := some 20050520",
    "doctrines_used": [
     "weekly_holiday_counts"

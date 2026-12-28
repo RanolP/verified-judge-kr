@@ -439,7 +439,7 @@
    "goal": "ItemExcluded w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact ⟨_, hf.f1, Or.inr ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, by decide⟩⟩",
+   "proof": "exact ⟨_, hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩)⟩",
    "model": "item := some ⟨.overtime, none, none⟩\ntaxi := some false\nworkTo := some 20030930",
    "note": "대법원 2006다53627(상고기각)의 판결문은 이 산입 판단을 따로 다루지 않는다.",
    "same_case_doctrine": []

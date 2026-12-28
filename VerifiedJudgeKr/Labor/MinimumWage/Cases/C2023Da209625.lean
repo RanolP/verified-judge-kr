@@ -77,27 +77,9 @@ namespace I3
 
 법원의 결론: 그 시간은 최저임금액 이상을 지급해야 하는 시간이 아니다
 [s21] 원문: "원고들의 월 근로일수 중 26일을 초과하는 부분에 대한 최저임금 미달액 청구를 받아들이지 않았다"
+
+**미증명** (other): 순환: 만근일이 월 소정근로일인지가 다툰 점이다. 판결문에는 만근일을 넘겨 근로했다는 말과 원심의 판단(s21)만 있고, 노사가 만근일을 월 소정근로일수로 정했다는 사실 구절이 없어 hourKind = .extraDay로 옮기지 않았다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s21] 원문: "원고들의 월 근로일수 중 26일을 초과하는 부분" -/
-  f1 : w.hourKind = some .extraDay
-
-theorem holding (w : World) (hf : Findings w) : HourNotPayable w := by
-  exact Or.inr (Or.inr hf.f1)
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    hourKind := some .extraDay }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I3
 

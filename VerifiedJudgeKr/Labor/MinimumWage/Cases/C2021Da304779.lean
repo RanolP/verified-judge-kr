@@ -106,11 +106,11 @@ namespace I3
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "원고들이 월 만근일을 초과하여 근로한 날의 근로시간" -/
+  /-- [s16] 원문: "월 소정의 근로일수에 관하여 교대제의 만근일수를 25일로 정하면서(제6조) 이를 초과한 경우" -/
   f1 : w.hourKind = some .extraDay
 
 theorem holding (w : World) (hf : Findings w) : HourNotPayable w := by
-  exact Or.inr (Or.inr hf.f1)
+  exact Or.inr (Or.inr (Or.inl hf.f1))
 
 #assert_no_extra_axioms holding
 

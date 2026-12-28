@@ -65,13 +65,18 @@ namespace I2
 법원의 결론: 종전 간주근로시간 합의가 그대로 적용되지 않는다
 [s33] 원문: "그러한 사정만으로 기준근로시간 초과 부분에 대한 이 사건 약정근로시간 합의가 그대로 적용되는 것은 아니어서 2010년 이후에는 간주근로시간 합의가 존재하지 않는다고 보아야 하므로"
 
-**미증명** (no_facts): DeemedEnded의 앞 요건(종전에 간주 합의가 있었다, deemedPrior = some true)을 법원이 확정하지 않았다. s31은 "간주한다는 합의에 해당한다고 볼 여지가 있다"고만 했고, s12의 사실은 1일 근무시간을 12시간으로 정했다는 것이다. 새 협정이 유지하지 않았다는 것만 옮겼다.
+이 판결이 스스로 세운 법리로 증명함: deemed_not_revived
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "소정근로시간 단축에 관하여만 합의하였을 뿐, 연장근로시간, 야간근로시간에 관하여는 약정하지 않았다" -/
   f1 : w.deemedKept = some false
+
+theorem holding (w : World) (hf : Findings w) : DeemedEnded w := by
+  exact hf.f1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -121,24 +126,35 @@ namespace I4
 /-!
 ## 쟁점 2022다291153-4 — 보정용
 
-법원의 결론: 그 밖의 결론(규칙에 목표가 없다)
+법원의 결론: 원심이 적용한 유급 주휴시간 수가 너무 길다
 [s55] 원문: "원고들의 유급 주휴시간은 4.75시간(= 23.78시간 ÷ 5일)이다"
 
-**미증명** (rule_gap): 유급 주휴시간 수를 정하는 규칙이 없다(1주 소정근로일이 5일 미만이면 1주 소정근로시간을 5일로 나눈다, s50). 규칙은 주휴시간(holidayMin)을 사실로 받을 뿐이다. 월 만근일(13일, 2월 12일)을 담을 필드도 없다.
+이 판결이 스스로 세운 법리로 증명함: holiday_time
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s51] 원문: "2009년 임금협정에 따른 1일 소정근로시간은 8시간인 사실" -/
-  f1 : w.assertedDayMin = some 480
+  f1 : w.shiftMin = some 480
+  /-- [s51] 원문: "2009년 임금협정에서 만근일은 월 13일(다만 2월은 12일)로 정한 사실" -/
+  f2 : w.yearShifts = some 155
+  /-- [s56] 원문: "원고들의 유급 주휴시간이 8시간이라고 판단하였으니" -/
+  f3 : w.assertedHolidayMin = some 480
+
+theorem holding (w : World) (hf : Findings w) : HolidayTimeWrong w := by
+  exact ⟨480, 155, 480, hf.f1, hf.f2, hf.f3, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    assertedDayMin := some 480 }
+    shiftMin := some 480
+    yearShifts := some 155
+    assertedHolidayMin := some 480 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

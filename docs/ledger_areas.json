@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "minwage6"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "minwage6": {
+   "lean_dir": "VerifiedJudgeKr/Labor/MinimumWage",
+   "rules_module": "VerifiedJudgeKr.Labor.MinimumWage.Rules",
+   "lean_ns": "VJK.Labor.MinimumWage",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/minwage6",
+   "rows": 124,
+   "tsv": []
   }
  }
 }

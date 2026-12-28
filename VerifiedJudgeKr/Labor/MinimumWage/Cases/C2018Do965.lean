@@ -22,24 +22,26 @@ namespace I1
 법원의 결론: 그 시간은 최저임금액 이상을 지급해야 하는 시간이 아니다
 [s25] 원문: "근로기준법 제50조에서 정한 기준근로시간을 초과한 근로에 대한 임금은 비교대상 임금에 포함될 수 없고, 그 시간은 소정근로시간 수에 포함될 수 없다"
 
-**미증명** (vocab_gap): 판결문이 인정한 것은 실제로 격일 1일 20시간(월 304시간) 근로했다는 사실이다(s9, s21). HourKind.beyondStatutory는 "노사가 정한 근로시간 가운데" 기준근로시간을 넘는 부분이고, 노사가 그 시간을 정했다는 구절이 없어 옮기지 않았다. 실제 근로시간 가운데 기준근로시간을 넘는 부분을 나타내는 종류가 없다.
+이 판결이 스스로 세운 법리로 증명함: beyond_not_payable
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "경비원 공소외인의 업무 내용과 근무 형태" -/
-  f1 : w.taxi = some false
-  /-- [m1] 원문: "구 최저임금법(2018. 6. 12. 법률 제15666호로 개정되기 전의 것) 제6조 제1항, 제4항" -/
-  f2 : w.statedEra = some .old
+  /-- [s9] 원문: "실근로시간이 격일로 1일 20시간이라고 인정하였다" -/
+  f1 : w.hourKind = some .beyondStatutory
+
+theorem holding (w : World) (hf : Findings w) : HourNotPayable w := by
+  exact Or.inl hf.f1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxi := some false
-    statedEra := some .old }
+    hourKind := some .beyondStatutory }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -68,7 +70,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ItemCounts w := by
   obtain ⟨m, p, h⟩ := hf.f1
   have hm := hf.f2 _ h
-  refine ⟨_, h, Or.inr ⟨Or.inl hf.f3, .old, Or.inr hf.f4, ?_⟩⟩
+  refine ⟨_, h, Or.inr (Or.inl ⟨Or.inl hf.f3, .old, Or.inr hf.f4, ?_⟩)⟩
   simp only at hm
   subst hm
   rfl
