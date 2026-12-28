@@ -283,7 +283,7 @@
      "name": "f1",
      "src": "s8",
      "quote": "신청외인 등에 대한 국세 채권자인 신청인",
-     "prop": "w.applicant = some .outsider",
+     "prop": "w.applicant = some .transfereeCreditor",
      "note": "대위하여 신청했다는 구절은 없다."
     },
     {
@@ -308,16 +308,16 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 가압류 목적물 양수인에 대한 채권자가 제288조 제1항 제3호의 이해관계인에 해당한다고 했다(s7, s9). 규칙에는 어떤 사람이 이해관계인인지 정하는 법리가 없어 w.interested로만 받는데, 그 점이 바로 다툼이므로 전제로 받으면 순환이다. 신청인이 양수인을 대위하여 신청했다고 말한 구절은 없어 subrogee로 적지 않았다.",
-   "partial": {
-    "goal": "Standing w ↔ w.interested",
-    "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]"
-   },
-   "model": "applicant := some .outsider\nremedy := some .cancel\nground := some .noSuit",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "transferee_creditor"
+   ],
+   "status": "proved",
+   "model": "applicant := some .transfereeCreditor\nremedy := some .cancel\nground := some .noSuit",
+   "goal": "Standing w",
+   "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]",
+   "same_case_doctrine": [
+    "transferee_creditor"
+   ]
   }
  ]
 }

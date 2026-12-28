@@ -251,8 +251,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 등기 미비, 채무자의 사망, 상속포기가 본집행을 하지 못할 장애인지(obstacle)가 바로 다툰 점이라 s29의 \"장애가 있었다고 볼 수 없다\"를 전제로 받지 않았다. 등기가 보완된 1999년 5월 이후 집행을 개시할 수 있었다는 사실과 승계집행문으로 집행할 수 있다는 법리를 옮길 어휘가 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 등기 미비, 채무자의 사망, 상속포기가 본집행을 하지 못할 장애인지(obstacle)가 바로 다툰 점이라 s29의 \"장애가 있었다고 볼 수 없다\"를 전제로 받지 않았다. 등기가 보완된 1999년 5월 이후 집행을 개시할 수 있었다는 사실과 승계집행문으로 집행할 수 있다는 법리를 옮길 어휘가 없다.",
    "model": "ground := some .changed\ncircumstance := some .titleUnused\nmeasure := some .attachment\nform := some .decision",
    "same_case_doctrine": []
   }

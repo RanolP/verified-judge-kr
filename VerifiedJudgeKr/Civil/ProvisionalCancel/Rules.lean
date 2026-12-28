@@ -55,7 +55,7 @@ inductive Remedy
   | objection
   deriving Repr, DecidableEq
 
-/-- 판결문이 그 보전처분에 적용된 법으로 인용한 법률(사실: 인용 표기). 신청일을 모를 때만 쓴다. -/
+/-- 판결문이 제소명령·취소에 적용한 법률의 이름(사실: 인용 표기). 신법이면 `NewOrderRegime`이 명령의 날짜와 맞는지 다시 본다. -/
 inductive Act
   /-- 구 민사소송법. -/
   | procedure
@@ -71,23 +71,28 @@ inductive Applicant
   | heir
   /-- 보전처분 집행 뒤 목적물의 소유권 등 물권을 취득한 사람. -/
   | transferee
-  /-- 채무자나 위 양수인의 채권자가 그를 대위하여 신청했다. -/
+  /-- 채무자, 목적물의 소유자 등 다른 사람의 권리를 대위하여 신청했다. -/
   | subrogee
+  /-- 위 양수인에 대한 채권자가 자기 이름으로 신청했다. -/
+  | transfereeCreditor
   /-- 물권 없이 채권만 가진 사람 그 밖의 제3자가 자기 이름으로 신청했다. -/
   | outsider
   deriving Repr, DecidableEq
 
-/-- 기준시(심리종결 당시)의 본안의 소의 상태. -/
+/-- 기준시(심리종결 당시)의 본안의 소의 상태. 제소명령에 응해 제기하고 증명한 그 소의 상태를 적는다
+(그 뒤 따로 낸 별소가 아니다). -/
 inductive SuitState
   /-- 제기한 적이 없다. -/
   | absent
   /-- 제기되어 있고, 취하·취하간주·각하로 끝나지 않았다. -/
   | live
+  /-- 사실심 심리종결 전에 제기되었다. 그 뒤의 경과는 판결문에 없다. -/
+  | filed
   /-- 취하되었다. -/
   | withdrawn
   /-- 취하된 것으로 간주되었다. -/
   | deemedWithdrawn
-  /-- 소송요건 흠결로 각하되었다. -/
+  /-- 소송요건 흠결로 각하한 판결이 확정되었다. -/
   | dismissed
   deriving Repr, DecidableEq
 
@@ -113,12 +118,14 @@ inductive Start
 inductive Action
   /-- 피보전권리에 관한 민사 본안의 소를 처음 제기한 날(집행 전이면 그 날짜 그대로). -/
   | suit (d : Date)
-  /-- 본안의 소 없이 집행증서·조정·화해 등 집행권원을 얻은 날. -/
+  /-- 본안 판결이 아니라 집행증서·조정·화해 등으로 집행권원을 얻은 날. -/
   | title (d : Date)
-  /-- 법원이 "그날까지 본안의 소를 제기하지 않았다"고 인정한 날. -/
+  /-- 법원이 "그날까지 본안의 소를 제기하지 않았다"고 인정한 심리종결일. -/
   | noneThrough (d : Date)
-  /-- 법원이 "집행 뒤 n년 동안 본안의 소를 제기하지 않았다"고 인정한 햇수. -/
+  /-- 법원이 "집행 뒤 적어도 n년 동안 본안의 소를 제기하지 않았다"고 인정한 햇수. -/
   | noneFor (n : Nat)
+  /-- 전 채권자가 피보전채권에 관하여 `judged`에 확정판결을 받았고, 보전처분 채권자는 `succeeded`에 그 채권을 승계했다. -/
+  | predecessorFinal (judged succeeded : Date)
   deriving Repr, DecidableEq
 
 /-- 신청인이 사정변경으로 내세운 사정. 한 쟁점에 하나만 적는다. -/
@@ -129,8 +136,10 @@ inductive Circumstance
   | lostPending
   /-- 본안의 소가 소송법상 이유로 각하되었다. -/
   | suitDismissed
-  /-- 본안의 소가 취하되었거나 취하간주되었다. -/
+  /-- 본안의 소가 본안에 관한 종국판결 전에 취하되었거나 취하간주되었다. -/
   | suitWithdrawn
+  /-- 본안에서 패소판결을 받은 뒤 소를 취하했다(재소금지: 민사소송법 제267조 제2항, 옛 제240조 제2항). -/
+  | withdrawnAfterLoss
   /-- 채권자가 확정판결 등 집행권원을 얻어 본집행을 할 수 있는데 하지 않고 있다. -/
   | titleUnused
   /-- 가압류할 채권(채무자의 제3채무자에 대한 채권)이 존재하지 않는다. -/
@@ -163,6 +172,8 @@ inductive Basis
   | order
   /-- 보전처분 절차에서 확정된 화해권고결정. -/
   | settlement
+  /-- 가처분결정과 동시에 한 간접강제결정(배상금을 집행한다). -/
+  | jointCompulsion
   deriving Repr, DecidableEq
 
 /-- 보전처분이 명한 것과 집행 필요가 생긴 모습. -/
@@ -173,7 +184,7 @@ inductive Duty
   | inactionOngoing
   /-- 부작위를 명했고, 채무자가 고지 뒤에 비로소 위반했다. -/
   | inactionLater
-  /-- 일정 기간 계속되는 작위를 명했고, 채무자가 이행하다가 이행하지 않게 되었다. -/
+  /-- 일정 기간 계속되는 작위를 명했고, 채무자의 불이행으로 집행이 필요하게 되었다. -/
   | continuing
   deriving Repr, DecidableEq
 
@@ -190,6 +201,8 @@ structure World where
   -- 제소명령
   /-- 제소명령이 채권자에게 송달된 날. -/
   orderServed : Option Date
+  /-- 법원이 제소명령을 한 날. -/
+  orderMade : Option Date
   /-- 제소명령이 정한 기간(송달된 날부터 며칠). -/
   orderDays : Option Nat
   suitState : Option SuitState
@@ -200,6 +213,10 @@ structure World where
   proofOn : Option Date
   /-- 법원이 날짜 계산 없이 "그 서류를 기간 안에 냈다/내지 않았다"고 직접 인정했는지. -/
   proofInTime : Option Bool
+  /-- 기준시가 그날보다 앞설 수 없는 날(취소신청 사건의 심리종결일, 본안의 소가 끝난 날 등). -/
+  asOf : Option Date
+  /-- 법원이 날짜 계산 없이 "제소명령의 기간이 지났다"고 인정했는지. -/
+  periodOver : Option Bool
   -- 본안 미제소
   start : Option Start
   action : Option Action
@@ -237,8 +254,14 @@ structure World where
   grossHarm : Prop
   /-- [평가] 제288조 제1항 후문의 이해관계인에 해당한다. -/
   interested : Prop
-  /-- [평가] 특별사정에 의한 가처분취소도 채권자대위로 신청할 수 있다(규칙이 정하지 않은 점). -/
-  specialBySubrogation : Prop
+  /-- [평가] 규칙이 정하지 않은 경우에 신청할 자격이 있다(`Standing`에 적은 경우). -/
+  standingOpen : Prop
+  /-- [평가] 취소를 구할 이익이 없다고 볼 다른 특별한 사정이 있다. -/
+  otherMoot : Prop
+  /-- [평가] 제소기간 전체에 걸쳐 본안의 소 등을 제기하지 않았다(햇수나 날짜의 인정만으로 정해지지 않을 때). -/
+  noSuitThroughout : Prop
+  /-- [평가][법리] 각하된 본안의 소를 흠을 보정해 다시 제기할 수 없다(2017라10116). -/
+  cannotRefile : Prop
   /-- [평가] 1990. 9. 1. 전에 집행한 보전처분에도 그날 생긴 본안 미제소 취소사유가 적용된다(규칙이 정하지 않은 점). -/
   coversBefore1990 : Prop
 
@@ -266,11 +289,18 @@ def rollOver (n : Nat) : Nat :=
   else if weekday n = 5 ∧ dayNum 20080322 ≤ n then n + 2
   else n
 
-/-- 해를 더한다. 2월 29일에서 시작해 그날이 없으면 2월 28일이다(민법 제160조 제3항). -/
+/-- 윤년이다. -/
+def Leap (y : Nat) : Prop := y % 4 = 0 ∧ (y % 100 ≠ 0 ∨ y % 400 = 0)
+
+instance (y) : Decidable (Leap y) := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- `d`의 다음 날부터 세는 `n`년 기간의 말일(기산일에 해당한 날의 전일, 민법 제160조 제2항).
+2월 말일에 시작하면 기산일이 3월 1일이라 말일은 도착한 해의 2월 말일이다. -/
 def addYears (d : Date) (n : Nat) : Date :=
   let r := d + n * 10000
-  let y := r / 10000
-  if r % 10000 = 229 ∧ ¬ (y % 4 = 0 ∧ (y % 100 ≠ 0 ∨ y % 400 = 0)) then r - 1 else r
+  if r % 10000 = 229 ∧ ¬ Leap (r / 10000) then r - 1
+  else if r % 10000 = 228 ∧ ¬ Leap (d / 10000) ∧ Leap (r / 10000) then r + 1
+  else r
 
 /-- 날짜 `d`부터 `n`일 기간의 말일보다 `x`가 뒤다. -/
 def AfterDays (d : Date) (n : Nat) (x : Date) : Prop := rollOver (dayNum d + n) < dayNum x
@@ -279,32 +309,26 @@ def AfterDays (d : Date) (n : Nat) (x : Date) : Prop := rollOver (dayNum d + n) 
 def AfterYears (d : Date) (n : Nat) (x : Date) : Prop := rollOver (dayNum (addYears d n)) < dayNum x
 
 instance (d n x) : Decidable (AfterDays d n x) := inferInstanceAs (Decidable (_ < _))
+/-- 날짜 `d`부터 `n`년 기간이 `x`가 끝날 때까지 다 지났다. -/
+def FullYears (d : Date) (n : Nat) (x : Date) : Prop := rollOver (dayNum (addYears d n)) ≤ dayNum x
+
+instance (d n x) : Decidable (FullYears d n x) := inferInstanceAs (Decidable (_ ≤ _))
 instance (d n x) : Decidable (AfterYears d n x) := inferInstanceAs (Decidable (_ < _))
 
 /-! ## 제소명령 불이행: 민사집행법 제287조, 구 민사소송법 제705조
 
 2002. 7. 1. 시행 민사집행법은 기간 안에 소제기 증명서류를 내지 않으면 취소하도록 바꿨다(제287조 제1항·제3항).
-부칙(법률 제6627호) 제2조 제1항은 시행 전에 신청된 집행사건에 종전 규정을 적용한다. 여기서는 취소신청일로 가른다.
-신청일을 모르면 제소명령 송달일이 시행 뒤인지 보고(취소신청은 그 뒤일 수밖에 없다), 그것도 없으면 인용한 법률을 본다. -/
+부칙(법률 제6627호) 제2조 제1항은 시행 전에 신청된 집행사건에 종전 규정을 적용한다. 여기서는 판결문이 적용한 법률의
+인용으로 가르고, 신법은 제소명령을 한 날이나 송달된 날이 시행 뒤일 것을 함께 요구한다. 시행 전에 한 명령을 시행 뒤에
+신법으로 다룰 수 있는지는 정하지 않는다(신법 불이행이 증명되지 않는다). -/
 
 /-- 민사집행법 제287조가 적용된다. -/
 def NewOrderRegime (w : World) : Prop :=
-  match w.cancelAppliedOn with
-  | some d => 20020701 ≤ d
-  | none =>
-    match w.orderServed with
-    | some s => 20020701 ≤ s
-    | none => w.citedAct = some .execution
+  w.citedAct = some .execution ∧ ∃ s, (w.orderServed = some s ∨ w.orderMade = some s) ∧ 20020701 ≤ s
 
-/-- 구 민사소송법 제705조가 적용된다. 명령 송달이 시행 전인데 신청일을 모르면 인용한 법률이 구 민사소송법이어야 한다. -/
+/-- 구 민사소송법 제705조가 적용된다. -/
 def OldOrderRegime (w : World) : Prop :=
-  match w.cancelAppliedOn with
-  | some d => d < 20020701
-  | none =>
-    w.citedAct = some .procedure ∧
-      (match w.orderServed with
-       | some s => s < 20020701
-       | none => True)
+  w.citedAct = some .procedure
 
 /-- 기준시에 살아 있는 본안의 소가 없다. 취하·각하는 서류를 내지 않은 것으로 본다(제287조 제4항).
 [법리] 취하간주와 소각하 확정은 구법에서도 소를 제기하지 않은 것과 같다(99다50064).
@@ -312,6 +336,7 @@ def OldOrderRegime (w : World) : Prop :=
 def NoLiveSuit (w : World) : Prop :=
   match w.suitState with
   | some .live => False
+  | some .filed => False
   | some _ => True
   | none => False
 
@@ -321,19 +346,16 @@ def PastOrder (w : World) (x : Date) : Prop :=
   | some s, some n => AfterDays s n x
   | _, _ => False
 
+/-- 제소명령의 기간이 지났다. 심리종결일, 소제기일, 서류 제출일 가운데 하나가 말일보다 뒤이거나, 법원이 그렇게 인정했다. -/
+def PeriodOver (w : World) : Prop :=
+  w.periodOver = some true ∨ (∃ d, w.asOf = some d ∧ PastOrder w d) ∨
+  (∃ d, w.suitOn = some d ∧ PastOrder w d) ∨ (∃ d, w.proofOn = some d ∧ PastOrder w d)
+
 /-- 기간 안에 증명서류를 내지 않았다(제287조 제3항).
 [법리] 기간 안에 소를 제기했어도 서류를 기간 뒤에 냈으면 불이행이다(2003마793).
 소를 기간 뒤에 제기했으면 서류도 기간 안에 낼 수 없다. 일부 청구 뒤 기간이 지나 확장한 부분도 같다(2008마260). -/
 def ProofMissed (w : World) : Prop :=
-  match w.proofInTime with
-  | some b => b = false
-  | none =>
-    match w.proofOn with
-    | some p => PastOrder w p
-    | none =>
-      match w.suitOn with
-      | some s => PastOrder w s
-      | none => False
+  w.proofInTime = some false ∨ (∃ d, w.suitOn = some d ∧ PastOrder w d) ∨ (∃ d, w.proofOn = some d ∧ PastOrder w d)
 
 /-- 제소명령의 기간이 2주 이상이다(제287조 제2항). [법리] 2주보다 짧으면 그 명령은 무효다(부산고법 2007라298). -/
 def ValidOrder (w : World) : Prop :=
@@ -348,8 +370,8 @@ def WrongSuer (w : World) : Prop := w.suer = some .stranger
 /-- 제소명령 불이행으로 취소할 사유가 있다.
 구법에서는 기간이 지났어도 사실심 변론종결 때까지 본안의 소를 제기하면 취소를 면한다([법리] 90다8541). -/
 def OrderDefault (w : World) : Prop :=
-  (NewOrderRegime w ∧ ValidOrder w ∧ (NoLiveSuit w ∨ ProofMissed w ∨ WrongSuer w)) ∨
-  (OldOrderRegime w ∧ (NoLiveSuit w ∨ WrongSuer w))
+  (NewOrderRegime w ∧ ValidOrder w ∧ PeriodOver w ∧ (NoLiveSuit w ∨ ProofMissed w ∨ WrongSuer w)) ∨
+  (OldOrderRegime w ∧ PeriodOver w ∧ (NoLiveSuit w ∨ WrongSuer w))
 
 /-! ## 본안 미제소: 제288조 제1항 제3호
 
@@ -392,14 +414,18 @@ def StartsOn (w : World) (e : Date) : Prop :=
 /-- 집행 뒤 정해진 기간 동안 본안의 소를 제기하지 않았다.
 * [법리] 기간이 지난 뒤에 소를 제기해도 취소를 막지 못한다(99다37887).
 * [법리] 집행 전에 이미 본안의 소를 제기했으면 해당하지 않는다(2020마7039).
-* [법리] 기간 안에 청구기초가 같은 집행권원을 얻었으면 해당하지 않는다(2013마1412). -/
+* [법리] 채권자가 채권의 실현·회수의사를 분명히 갖고 기간 안에 청구기초가 같은 집행권원을 얻었으면 해당하지 않는다
+  (2013마1412). 회수의사는 `sameBasis`와 따로 묻지 않는다(판결보다 넓을 수 있다).
+* [법리] 채권자가 집행 전에 확정된 전 채권자의 판결을 승계했으면 해당하지 않는다(2020마7039).
+* `suit d`는 그 소가 나중에 취하·각하됐는지 묻지 않는다. 그렇게 끝난 소면 `suit`로 적지 않는다. -/
 def NoSuit (w : World) : Prop :=
   ∃ e, StartsOn w e ∧ (19900901 ≤ e ∨ w.coversBefore1990) ∧
     match w.action with
     | some (.suit d) => AfterYears e (suitYears w e) d
-    | some (.title d) => AfterYears e (suitYears w e) d ∨ ¬ w.sameBasis
-    | some (.noneThrough d) => AfterYears e (suitYears w e) d
-    | some (.noneFor n) => suitYears w e ≤ n
+    | some (.title d) => AfterYears e (suitYears w e) d ∨ (¬ w.sameBasis ∧ w.noSuitThroughout)
+    | some (.noneThrough d) => FullYears e (suitYears w e) d
+    | some (.noneFor n) => suitYears w e ≤ n ∨ w.noSuitThroughout
+    | some (.predecessorFinal j s) => ¬ (j ≤ s ∧ j < e) ∧ w.noSuitThroughout
     | none => False
 
 /-! ## 사정변경: 제288조 제1항 제1호, 구 민사소송법 제706조 제1항 -/
@@ -407,7 +433,9 @@ def NoSuit (w : World) : Prop :=
 /-- 내세운 사정이 사정변경에 해당한다.
 * 본안 패소 확정은 해당한다(63다354, 2004다53715). 장래 청구권이 아직 발생하지 않았다는 이유뿐이면 아니다(2003다18005).
 * 확정 전 패소는 상급심에서 취소될 염려가 없어야 한다(4294민상648, 62다575).
-* 소각하·취하·취하간주만으로는 안 되고 보전의사를 포기했다고 볼 사정이 있어야 한다(2004다53715, 97다47637).
+* 종국판결 전의 취하·취하간주만으로는 안 되고 보전의사를 포기했다고 볼 사정이 있어야 한다(97다47637).
+* 소각하만으로는 안 된다(2004다53715, 94다42211). 흠을 보정해 다시 제기할 수 없거나 보전의사를 포기했으면 해당한다.
+* 패소판결 뒤 소를 취하해 다시 제소할 수 없게 되면 해당한다(98다12287).
 * 집행권원을 얻고도 본집행을 하지 않으면 다른 사정이 없는 한 보전의 필요성이 없어진다(90다카25246, 2007마340, 2006다24568).
 * 가압류할 채권이 없다는 것은 취소사유가 아니다(98다63100).
 * 보전처분 전에 있던 제3자들의 확정판결만으로는 사정변경이 아니다(2011마1258). -/
@@ -415,8 +443,9 @@ def Changed (w : World) : Prop :=
   match w.circumstance with
   | some .lostFinal => ¬ w.notYetAccrued
   | some .lostPending => w.reversalUnlikely
-  | some .suitDismissed => w.abandoned
+  | some .suitDismissed => w.cannotRefile ∨ w.abandoned
   | some .suitWithdrawn => w.abandoned
+  | some .withdrawnAfterLoss => True
   | some .titleUnused => ¬ w.obstacle
   | some .targetAbsent => False
   | some .earlierJudgment => False
@@ -443,20 +472,25 @@ def CancelGround (w : World) : Prop :=
 
 /-- 신청할 자격이 있다.
 * 채무자와 일반승계인은 할 수 있다.
-* [법리] 목적물의 물권을 취득한 양수인은 취소를 신청할 수 있다(2014마1413). 특별사정에 의한 취소는 채무자와
-  일반승계인만 신청할 수 있다(4294민상1430).
-* [법리] 채권자대위로 제소명령과 취소는 신청할 수 있으나 이의신청은 할 수 없다(93마1655, 2011마1258).
-  특별사정에 의한 취소를 대위할 수 있는지는 말한 판결이 없어 `specialBySubrogation`으로 받는다.
-* 그 밖의 제3자는 본안 미제소를 이유로 할 때 이해관계인이어야 한다(제288조 제1항 후문). -/
+* [법리] 목적물의 물권을 취득한 양수인은 제288조의 취소를 신청할 수 있다(2014마1413, 2010마818). 특별사정에 의한 취소는
+  채무자와 일반승계인만 신청할 수 있다(4294민상1430).
+* [법리] 양수인에 대한 채권자는 제288조 제1항 후문의 이해관계인이다(2014마1413).
+* [법리] 제소명령과 취소는 대위하여 신청할 수 있으나 이의신청은 대위할 수 없다(93마1655, 2011마1258, 67다267).
+* 그 밖의 제3자는 본안 미제소를 이유로 할 때 이해관계인이어야 하고, 사정변경을 직접 주장할 수 없다(2011마1258).
+* 말한 판결을 찾지 못한 경우는 `standingOpen`으로 받는다: 양수인의 제소명령 취소신청과 이의신청(소송참가),
+  특별사정 취소의 대위, 양수인의 채권자가 다른 사유를 드는 경우. -/
 def Standing (w : World) : Prop :=
   match w.applicant with
   | some .debtor => True
   | some .heir => True
   | some .transferee =>
-    w.remedy = some .cancel ∧ (w.ground = some .order ∨ w.ground = some .noSuit ∨ w.ground = some .changed)
+    (w.remedy = some .cancel ∧ (w.ground = some .noSuit ∨ w.ground = some .changed)) ∨
+    ((w.remedy = some .objection ∨ w.ground = some .order) ∧ w.standingOpen)
+  | some .transfereeCreditor =>
+    w.remedy = some .cancel ∧ (w.ground = some .noSuit ∨ w.standingOpen)
   | some .subrogee =>
     w.remedy = some .cancel ∧ (w.ground = some .order ∨ w.ground = some .noSuit ∨ w.ground = some .changed ∨
-      w.specialBySubrogation)
+      w.standingOpen)
   | some .outsider => w.remedy = some .cancel ∧ w.ground = some .noSuit ∧ w.interested
   | none => False
 
@@ -464,21 +498,26 @@ def Standing (w : World) : Prop :=
 
 /-- 취소를 구할 이익이 없다.
 * [법리] 본압류로 이행되어 본집행이 유효하게 진행 중이거나 끝났다(2004다54725, 2008마950).
-  배당요구 종기 뒤의 이중경매신청으로 이행된 때는 이익이 있다(2013마1412).
+  배당요구 종기 뒤의 이중경매신청으로 이행된 때는 선행 경매가 취하·취소되는 등 특별한 사정이 없으면 이익이 있다(2013마1412).
 * [법리] 피보전권리에 기한 등기까지 마쳐 가처분의 목적을 달성했다(2005다14779).
-* [법리] 다른 경매절차의 매각으로 등기가 말소돼도 가압류결정의 효력은 남아 이익이 있다(2018마1006). -/
+* [법리] 다른 경매절차의 매각으로 등기가 말소돼도 가압류결정의 효력은 남아 특별한 사정이 없으면 이익이 있다(2018마1006).
+* 이 사정들만으로는 "이익이 있다"가 확정되지 않는다. 다른 사정(`otherMoot`)이 없다는 구절이 있어야 한다. -/
 def NoInterest (w : World) : Prop :=
   match w.stage with
   | some .merged => True
   | some .finished => True
   | some .achieved => True
-  | _ => False
+  | some .standing => w.otherMoot
+  | some .mergedTooLate => w.otherMoot
+  | some .erasedBySale => w.otherMoot
+  | none => False
 
 /-! ## 집행기간: 제292조 제2항, 구 민사소송법 제708조 제2항 -/
 
 /-- 2주의 집행기간이 `d`에 시작한다.
 [법리] 부작위 가처분은 위반한 때부터, 고지 전부터 위반이 계속되면 고지된 날부터 센다. 계속되는 작위는
-불이행으로 간접강제가 필요하게 된 때부터 센다(2010마985). -/
+불이행으로 간접강제가 필요하게 된 때부터 센다(2010마985, 99마6107).
+82마카50은 단순한 부작위 가처분에 이 규정이 준용되지 않는다고 했다. 더 나중의 2010마985를 따랐다. -/
 def ExecStarts (w : World) (d : Date) : Prop :=
   match w.duty with
   | some .immediate => w.notified = some d
@@ -487,7 +526,8 @@ def ExecStarts (w : World) (d : Date) : Prop :=
   | some .continuing => w.needFrom = some d
   | none => False
 
-/-- 2주를 넘겨 집행했다. [법리] 보전처분 절차의 화해권고결정에는 이 제한이 없다(2022마5873). -/
+/-- 2주를 넘겨 집행했다. [법리] 보전처분 절차의 화해권고결정에는 이 제한이 없다(2022마5873).
+가처분결정과 동시에 한 간접강제결정으로 배상금을 집행하는 데에도 없다(2008마1608). -/
 def ExecLate (w : World) : Prop :=
   w.basis = some .order ∧ ∃ d x, ExecStarts w d ∧ w.execOn = some x ∧ AfterDays d 14 x
 
@@ -503,12 +543,15 @@ def World.base : World where
   cancelAppliedOn := none
   citedAct := none
   orderServed := none
+  orderMade := none
   orderDays := none
   suitState := none
   suer := none
   suitOn := none
   proofOn := none
   proofInTime := none
+  asOf := none
+  periodOver := none
   start := none
   action := none
   circumstance := none
@@ -528,7 +571,10 @@ def World.base : World where
   moneySuffices := False
   grossHarm := False
   interested := False
-  specialBySubrogation := False
+  standingOpen := False
+  otherMoot := False
+  noSuitThroughout := False
+  cannotRefile := False
   coversBefore1990 := False
 
 /-! ## 경계와 반례 -/
@@ -548,8 +594,9 @@ example : ¬ AfterDays 20090924 14 20091008 ∧ AfterDays 20090924 14 20091009 :
 example : AfterDays 20080301 14 20080316 ∧ ¬ AfterDays 20080308 14 20080324 ∧
     AfterDays 20080308 14 20080325 := by decide
 
-/-- 2월 29일 집행: 3년의 말일은 2월 28일이다. -/
-example : addYears 20080229 3 = 20110228 ∧ addYears 20080229 4 = 20120229 := by decide
+/-- 2월 말일 집행: 말일은 도착한 해의 2월 말일이다. -/
+example : addYears 20080229 3 = 20110228 ∧ addYears 20080229 4 = 20120229 ∧ addYears 20090228 3 = 20120229 ∧
+    addYears 20080228 3 = 20110228 ∧ addYears 19940228 10 = 20040229 := by decide
 
 /-- 제소기간 햇수의 경계(결정으로 한 보전처분). -/
 example : suitYears World.base 20020630 = 10 ∧ suitYears World.base 20020701 = 5 ∧
@@ -561,12 +608,31 @@ example : ¬ AfterYears 20060703 3 20090703 ∧ AfterYears 20060703 3 20090704 :
 /-- 반례: 사유만 알고 나머지를 모르면 취소사유의 부정은 증명되지 않는다(부정되지 않는 세계가 있다). -/
 example : ¬ ∀ w : World, w.ground = some .noSuit → ¬ CancelGround w := fun h =>
   h { World.base with ground := some .noSuit, start := some (.executed 20060703), action := some (.noneFor 3) } rfl
-    ⟨20060703, rfl, Or.inl (by decide), by decide⟩
+    ⟨20060703, rfl, Or.inl (by decide), Or.inl (by decide)⟩
 
 /-- 반례: 집행일만 알면 취소사유도 증명되지 않는다. -/
 example : ¬ ∀ w : World, w.ground = some .noSuit → w.start = some (.executed 20060703) → CancelGround w := fun h => by
   obtain ⟨_, _, _, h2⟩ := h { World.base with ground := some .noSuit, start := some (.executed 20060703) } rfl rfl
   exact h2
+
+/-- 반례: 소가 없다는 것만으로는 제소명령 불이행이 아니다(기간이 아직 남은 세계). -/
+example : ¬ ∀ w : World, NewOrderRegime w → ValidOrder w → w.suitState = some .absent → OrderDefault w := fun h => by
+  have := h { World.base with citedAct := some .execution, orderServed := some 20240102, orderDays := some 30,
+                              suitState := some .absent, asOf := some 20240110 }
+    ⟨rfl, _, Or.inl rfl, by decide⟩ (by simp [ValidOrder]) rfl
+  simp [OrderDefault, OldOrderRegime, PeriodOver, PastOrder, World.base] at this
+  exact absurd this.2.2.1 (by decide)
+
+/-- 반례: 5년 동안 제소하지 않았다는 인정만으로는 10년 기간의 미제소도, 그 부정도 나오지 않는다. -/
+example : (¬ ∀ w : World, w.start = some (.executed 19960816) → w.action = some (.noneFor 5) → NoSuit w) ∧
+    (¬ ∀ w : World, w.start = some (.executed 19960816) → w.action = some (.noneFor 5) → ¬ NoSuit w) := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · obtain ⟨e, he, _, h2⟩ := h { World.base with start := some (.executed 19960816), action := some (.noneFor 5) } rfl rfl
+    simp only [StartsOn] at he
+    subst he
+    revert h2; simp [suitYears, World.base]
+  · exact h { World.base with start := some (.executed 19960816), action := some (.noneFor 5), noSuitThroughout := True }
+      rfl rfl ⟨19960816, rfl, Or.inl (by decide), Or.inr trivial⟩
 
 /-- 반례: 본안 패소가 확정됐다는 사실만으로는 모든 세계에서 사정변경이 서지 않는다. -/
 example : ¬ ∀ w : World, w.circumstance = some .lostFinal → Changed w := fun h =>

@@ -144,19 +144,26 @@
      "src": "s10",
      "quote": "채권가압류에 있어",
      "prop": "w.measure = some .attachment"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "지원용을 대신(대위 한다는 뜻으로 보임)하여 이의 신청을 한다는",
+     "prop": "w.applicant = some .subrogee",
+     "note": "신청의 내용(누구를 대위했는지)이고, 그 자격이 있다는 뜻이 아니다."
     }
    ],
    "assessments": [],
-   "model": "remedy := some .objection\nmeasure := some .attachment",
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "applicant의 subrogee는 채무자나 양수인을 대위한 사람으로 정의되어 있다. 여기서는 피신청인(가압류 채무자)이 예금채권의 진짜 채권자라는 신청외 지원용을 대위한다고 했고, 지원용은 채무자도 양수인도 아니다(s10). 피신청인을 debtor로 적으면 규칙은 자격이 있다고 하므로 대위 자격만 따로 적을 어휘가 필요하다.",
-   "partial": {
-    "goal": "w.applicant = some .subrogee → ¬ Standing w",
-    "proof": "intro h\nsimp [Standing, h, hf.f1]"
-   },
-   "same_case_doctrine": []
+   "model": "remedy := some .objection\nmeasure := some .attachment\napplicant := some .subrogee",
+   "doctrines_used": [
+    "subrogation"
+   ],
+   "status": "proved",
+   "goal": "¬ Standing w",
+   "proof": "simp [Standing, hf.f1, hf.f3]",
+   "same_case_doctrine": [
+    "subrogation"
+   ]
   }
  ]
 }

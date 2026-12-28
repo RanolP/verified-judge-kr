@@ -155,7 +155,7 @@
    ],
    "status": "unproved",
    "model": "ground := some .changed\ncircumstance := some .lostPending\nmeasure := some .attachment\nform := some .decision",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "[순환] 다툼은 피신청인 패소의 제1심 판결이 상급심에서 취소될 염려가 없는지이다(s15). ¬reversalUnlikely는 그 판단 자체이므로 전제로 받지 않았다.",
    "partial": {
     "goal": "¬ CancelGround w ↔ ¬ w.reversalUnlikely",

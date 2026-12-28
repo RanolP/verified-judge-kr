@@ -57,20 +57,26 @@
   "moneySuffices",
   "grossHarm",
   "interested",
-  "specialBySubrogation",
+  "standingOpen",
+  "otherMoot",
+  "noSuitThroughout",
+  "cannotRefile",
   "coversBefore1990"
  ],
  "rule_predicates": [
   "dayNum",
   "weekday",
   "rollOver",
+  "Leap",
   "addYears",
   "AfterDays",
   "AfterYears",
+  "FullYears",
   "NewOrderRegime",
   "OldOrderRegime",
   "NoLiveSuit",
   "PastOrder",
+  "PeriodOver",
   "ProofMissed",
   "ValidOrder",
   "WrongSuer",
@@ -157,7 +163,7 @@
    ]
   },
   "other_title": {
-   "text": "기간 안에 청구기초가 같은 집행권원을 얻었으면 본안 미제소 사유에 해당하지 않는다",
+   "text": "채권의 실현·회수의사가 분명하고 기간 안에 청구기초가 같은 집행권원을 얻었으면 본안 미제소 사유에 해당하지 않는다",
    "sources": [
     "2013마1412"
    ]
@@ -215,7 +221,7 @@
    ]
   },
   "earlier_judgment": {
-   "text": "가압류 전에 제3자들 사이에 확정판결이 있었다는 사정만으로는 사정변경이 아니다",
+   "text": "가압류 전에 제3자들 사이나 제3자와 채무자 사이에 확정판결이 있었다는 사정만으로는 사정변경이 아니다",
    "sources": [
     "2011마1258"
    ]
@@ -243,7 +249,7 @@
    ]
   },
   "transferee": {
-   "text": "집행 뒤 목적물의 물권을 취득한 양수인은 취소를 신청할 수 있다",
+   "text": "집행 뒤 목적물의 물권을 취득한 양수인은 제288조의 취소를 신청할 수 있다",
    "sources": [
     "2014마1413",
     "2010마818"
@@ -263,7 +269,7 @@
    ]
   },
   "merged_too_late": {
-   "text": "배당요구 종기 뒤의 이중경매신청으로 이행된 때에는 취소를 구할 이익이 있다",
+   "text": "배당요구 종기 뒤의 이중경매신청으로 이행된 때에는 특별한 사정이 없으면 취소를 구할 이익이 있다",
    "sources": [
     "2013마1412"
    ]
@@ -275,7 +281,7 @@
    ]
   },
   "erased_by_sale": {
-   "text": "다른 경매절차에서 매각되어 가압류등기가 말소돼도 가압류결정의 취소를 구할 이익이 있다",
+   "text": "다른 경매절차에서 매각되어 가압류등기가 말소돼도 특별한 사정이 없으면 가압류결정의 취소를 구할 이익이 있다",
    "sources": [
     "2018마1006"
    ]
@@ -284,8 +290,56 @@
    "text": "집행기간은 부작위 위반이 고지 전부터 계속되면 고지된 날부터, 고지 뒤 위반이면 위반한 때부터, 계속되는 작위는 간접강제가 필요하게 된 때부터 센다",
    "sources": [
     "2010마985",
-    "99마6107",
+    "99마6107"
+   ]
+  },
+  "joint_compulsion": {
+   "text": "가처분결정과 동시에 한 간접강제결정으로 배상금을 집행하는 데에는 2주의 집행기간이 적용되지 않는다",
+   "sources": [
+    "2008마1608"
+   ]
+  },
+  "judgment_pronounced": {
+   "text": "변론을 거쳐 선고한 보전처분 판결의 집행기간은 송달일이 아니라 선고일부터 센다",
+   "sources": [
     "82마카50"
+   ]
+  },
+  "transferee_creditor": {
+   "text": "보전처분 목적물 양수인에 대한 채권자는 제288조 제1항 후문의 이해관계인이다",
+   "sources": [
+    "2014마1413"
+   ]
+  },
+  "predecessor_judgment": {
+   "text": "집행 전에 전 채권자가 받은 확정판결을 변론종결 뒤 승계한 채권자에게는 본안 미제소 사유가 없다",
+   "sources": [
+    "2020마7039"
+   ]
+  },
+  "withdrawn_after_loss": {
+   "text": "본안에서 패소한 뒤 소를 취하해 재소금지로 다시 제소할 수 없으면 사정변경이다",
+   "sources": [
+    "98다12287"
+   ]
+  },
+  "cannot_refile": {
+   "text": "본안의 소가 각하되고 흠을 보정해 다시 제소할 수 없으면 사정변경이다(하급심)",
+   "sources": [
+    "2017라10116"
+   ]
+  },
+  "admin_suit_not_main": {
+   "text": "행정소송은 민사 보전처분의 본안의 소가 아니다",
+   "sources": [
+    "2010마1987",
+    "2009카합11"
+   ]
+  },
+  "outsider_changed": {
+   "text": "물권 없이 채권만 가진 제3자는 사정변경을 이유로 직접 취소를 신청할 수 없다",
+   "sources": [
+    "2011마1258"
    ]
   },
   "settlement_no_limit": {

@@ -143,7 +143,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 채권자가 보전의 의사를 포기했는지(abandoned)가 결론을 가르는 다툰 점이라 s12의 \"포기하였다고 볼 수는 없으므로\"를 전제로 받지 않았다. 취하간주 뒤 같은 소를 다시 제기했다는 사실에서 포기가 아니라는 결론을 끌어내는 규칙이 없다.",
+   "unproved_reason": "[순환] 채권자가 보전의 의사를 포기했는지(abandoned)가 결론을 가르는 다툰 점이라 s12의 \"포기하였다고 볼 수는 없으므로\"를 전제로 받지 않았다. 취하간주 뒤 같은 소를 다시 제기했다는 사실에서 포기가 아니라는 결론을 끌어내는 규칙이 없다.",
    "model": "ground := some .changed\ncircumstance := some .suitWithdrawn\nsuitState := some .live\nmeasure := some .attachment\nform := some .decision",
    "same_case_doctrine": []
   }

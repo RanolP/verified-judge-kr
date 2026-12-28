@@ -259,11 +259,15 @@
    ],
    "assessments": [],
    "model": "applicant := some .outsider\nground := some .changed",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "outsider_changed"
+   ],
    "status": "proved",
    "goal": "¬ Standing w",
    "proof": "simp [Standing, hf.f1, hf.f2]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "outsider_changed"
+   ]
   },
   {
    "id": "2011마1258-2",
@@ -287,19 +291,25 @@
      "src": "s29",
      "quote": "이 사건 가압류의 취소를 구할",
      "prop": "w.remedy = some .cancel"
+    },
+    {
+     "name": "f3",
+     "src": "s29",
+     "quote": "신청외 1을 대위하여 사정변경을 이유로",
+     "prop": "w.applicant = some .subrogee"
     }
    ],
    "assessments": [],
-   "model": "ground := some .changed\nremedy := some .cancel",
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "applicant의 subrogee는 채무자나 양수인을 대위한 사람으로 정의되어 있다. 재항고인이 대위한 신청외 1은 가압류 채무자(신청외 2, s25)도 양수인도 아니고, 신청외 2에 대한 이전등기말소 확정판결을 가진 전 소유자다(s19-s24). 그래서 신청인의 지위를 정의대로 옮길 수 없다.",
-   "partial": {
-    "goal": "w.applicant = some .subrogee → Standing w",
-    "proof": "intro h\nsimp [Standing, h, hf.f1, hf.f2]"
-   },
-   "same_case_doctrine": []
+   "model": "ground := some .changed\nremedy := some .cancel\napplicant := some .subrogee",
+   "doctrines_used": [
+    "subrogation"
+   ],
+   "status": "proved",
+   "goal": "Standing w",
+   "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]",
+   "same_case_doctrine": [
+    "subrogation"
+   ]
   },
   {
    "id": "2011마1258-3",

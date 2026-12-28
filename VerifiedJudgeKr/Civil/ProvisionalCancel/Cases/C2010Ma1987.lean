@@ -23,7 +23,7 @@ namespace I1
 법원의 결론: 신청인이 든 취소사유가 있다
 [s12] 원문: "이 사건 가처분결정이 채무자의 신청에 따라 취소되어야 한다고 본 것은 결국 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: inaction_notice, period_by_start
+이 판결이 스스로 세운 법리로 증명함: admin_suit_not_main, inaction_notice, period_by_start
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/

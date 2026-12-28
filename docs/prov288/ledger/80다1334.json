@@ -148,7 +148,7 @@
    "doctrines_used": [
     "special_two"
    ],
-   "unproved_reason": "순환: 의장권의 금전보상 가능성(moneySuffices)과 신청인의 현저한 손해(grossHarm)가 모두 상고이유(제3점)로 다툰 점이다. 인정사실에서 이를 끌어내는 규칙은 없다. 두 사정의 유무가 정해지면 결론이 따른다는 것만 증명된다.",
+   "unproved_reason": "[순환] 의장권의 금전보상 가능성(moneySuffices)과 신청인의 현저한 손해(grossHarm)가 모두 상고이유(제3점)로 다툰 점이다. 인정사실에서 이를 끌어내는 규칙은 없다. 두 사정의 유무가 정해지면 결론이 따른다는 것만 증명된다.",
    "partial": {
     "goal": "¬ w.moneySuffices → ¬ w.grossHarm → ¬ CancelGround w",
     "proof": "intro h1 h2\nsimp only [CancelGround, hf.f1]\nintro ⟨_, h⟩\nexact h.elim h1 h2"

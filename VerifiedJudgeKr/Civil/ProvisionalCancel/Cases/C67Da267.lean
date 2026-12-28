@@ -22,31 +22,32 @@ namespace I1
 법원의 결론: 신청할 자격이 없다
 [s10] 원문: "채권자의 대위에 의하여 행사될 수 없는 권리라 할 것이므로"
 
-**미증명** (vocab_gap): applicant의 subrogee는 채무자나 양수인을 대위한 사람으로 정의되어 있다. 여기서는 피신청인(가압류 채무자)이 예금채권의 진짜 채권자라는 신청외 지원용을 대위한다고 했고, 지원용은 채무자도 양수인도 아니다(s10). 피신청인을 debtor로 적으면 규칙은 자격이 있다고 하므로 대위 자격만 따로 적을 어휘가 필요하다.
+이 판결이 스스로 세운 법리로 증명함: subrogation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이의 신청을 한다는" -/
   f1 : w.remedy = some .objection
   /-- [s10] 원문: "채권가압류에 있어" -/
   f2 : w.measure = some .attachment
+  /-- [s10] 원문: "지원용을 대신(대위 한다는 뜻으로 보임)하여 이의 신청을 한다는" -/
+  f3 : w.applicant = some .subrogee
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.applicant = some .subrogee → ¬ Standing w := by
-  intro h
-  simp [Standing, h, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ Standing w := by
+  simp [Standing, hf.f1, hf.f3]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     remedy := some .objection
-    measure := some .attachment }
+    measure := some .attachment
+    applicant := some .subrogee }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

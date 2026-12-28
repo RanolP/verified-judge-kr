@@ -200,8 +200,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 본집행을 하지 못할 장애 등 다른 사정이 있는지(obstacle)가 바로 다툰 점이라 s21의 \"사실상 장애가 존재하고\"를 전제로 받지 않았다. 토지지분이 아파트와 상가의 부지라 낙찰될 가능성이 희박하다는 사정과 채권 회수의사를 옮길 어휘가 없다. 신청인이 든 사유가 사정변경이라는 구절도 일반 법리 문장(s19)에만 있어 ground를 적지 않았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 본집행을 하지 못할 장애 등 다른 사정이 있는지(obstacle)가 바로 다툰 점이라 s21의 \"사실상 장애가 존재하고\"를 전제로 받지 않았다. 토지지분이 아파트와 상가의 부지라 낙찰될 가능성이 희박하다는 사정과 채권 회수의사를 옮길 어휘가 없다. 신청인이 든 사유가 사정변경이라는 구절도 일반 법리 문장(s19)에만 있어 ground를 적지 않았다.",
    "model": "circumstance := some .titleUnused\nmeasure := some .attachment\nform := some .decision",
    "same_case_doctrine": []
   },

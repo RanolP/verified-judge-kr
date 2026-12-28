@@ -170,8 +170,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 피보전권리의 부존재가 분명해졌는지(claimExtinguished)가 바로 다툰 점이라 s20의 판단을 전제로 받지 않았다. 법원이 근거로 든 사실(신청외인이 실제 임차인임을 전제로 한 판결, 신청외인의 별도 가압류, 상대방이 임차인으로서 권리를 행사하지 않은 점)을 옮길 어휘가 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 피보전권리의 부존재가 분명해졌는지(claimExtinguished)가 바로 다툰 점이라 s20의 판단을 전제로 받지 않았다. 법원이 근거로 든 사실(신청외인이 실제 임차인임을 전제로 한 판결, 신청외인의 별도 가압류, 상대방이 임차인으로서 권리를 행사하지 않은 점)을 옮길 어휘가 없다.",
    "model": "ground := some .changed\nmeasure := some .attachment\nform := some .decision",
    "same_case_doctrine": []
   }

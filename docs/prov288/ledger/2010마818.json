@@ -209,8 +209,8 @@
    "model": "ground := some .changed\ncircumstance := some .claimGone",
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환. 피보전권리가 없음이 분명한지(허가 전 매매계약에 기한 청구권인지, 나중에 받은 허가로 보완되는지)가 다툼이라 s20의 판단을 claimExtinguished로 받으면 결론을 받는 셈이다. 가처분 당시 토지거래허가가 없었고 2008. 11. 28.에야 받았다는 사실(s9, s13)에서 끌어낼 어휘와 규칙이 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 피보전권리가 없음이 분명한지(허가 전 매매계약에 기한 청구권인지, 나중에 받은 허가로 보완되는지)가 다툼이라 s20의 판단을 claimExtinguished로 받으면 결론을 받는 셈이다. 가처분 당시 토지거래허가가 없었고 2008. 11. 28.에야 받았다는 사실(s9, s13)에서 끌어낼 어휘와 규칙이 없다.",
    "partial": {
     "goal": "w.claimExtinguished → CancelGround w",
     "proof": "intro h\nsimpa [CancelGround, Changed, hf.f1, hf.f2] using h"

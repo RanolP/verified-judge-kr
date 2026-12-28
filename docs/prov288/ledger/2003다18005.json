@@ -126,8 +126,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 본안 패소가 장래 청구권의 발생이 아직 확정되지 않았다는 이유뿐인지(notYetAccrued)가 원심과 대법원의 결론을 가른 점이라 s10의 판단을 전제로 받지 않았다. 매매계약이 유효하게 존속해 이행이 아직 불가능하지 않다는 기각 이유(s6)를 옮길 어휘가 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 본안 패소가 장래 청구권의 발생이 아직 확정되지 않았다는 이유뿐인지(notYetAccrued)가 원심과 대법원의 결론을 가른 점이라 s10의 판단을 전제로 받지 않았다. 매매계약이 유효하게 존속해 이행이 아직 불가능하지 않다는 기각 이유(s6)를 옮길 어휘가 없다.",
    "model": "ground := some .changed\ncircumstance := some .lostFinal\nmeasure := some .attachment\nform := some .decision",
    "note": "파기환송이나 대법원이 확정판결만으로 사정변경이 있었다고 보아서는 안 된다고 했으므로 keep으로 적었다. 환송 뒤 다른 사정이 새로 인정될 수 있는지는 별개다.",
    "same_case_doctrine": []

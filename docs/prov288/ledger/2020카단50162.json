@@ -277,8 +277,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "가등기에 기한 본등기로 가압류등기가 직권말소되었다는 사실(s15)을 옮길 단계가 `Stage`에 없다. `erasedBySale`은 경매 매각으로 말소된 때이다. 보전처분의 효력에 영향이 없다는 판단은 이 쟁점에서 다툰 결론이므로 `stage = standing`으로 받으면 순환이다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 가등기에 기한 본등기로 가압류등기가 직권말소되었다는 사실(s15)을 옮길 단계가 `Stage`에 없다. `erasedBySale`은 경매 매각으로 말소된 때이다. 보전처분의 효력에 영향이 없다는 판단은 이 쟁점에서 다툰 결론이므로 `stage = standing`으로 받으면 순환이다.",
    "same_case_doctrine": []
   }
  ]

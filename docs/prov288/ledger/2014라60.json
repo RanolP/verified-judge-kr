@@ -212,7 +212,7 @@
      "name": "f1",
      "src": "s18",
      "quote": "신청인은 2012. 2. 7. 신청외 1, 4, 5, 6, 7(이하 ‘신청외 1 등’이라고 한다)에 대한 국세 채권으로 이 사건 부동산 중 신청외 1 등의 각 지분에 관하여 압류 등기를 마쳤다",
-     "prop": "w.applicant = some .outsider",
+     "prop": "w.applicant = some .transfereeCreditor",
      "note": "양수인들의 국세 채권자로서 자기 이름으로 신청했다(s20)."
     },
     {
@@ -229,15 +229,14 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 가압류 목적물 양수인에 대한 채권자가 제288조 제1항 제3호의 이해관계인에 해당한다고 했다(s28). 규칙에는 어떤 사람이 이해관계인인지 정하는 법리가 없어 w.interested로만 받는데, 그 점이 바로 다툼이므로 전제로 받으면 순환이다. 신청인이 양수인을 대위하여 신청했다고 말한 구절은 없어 subrogee로 적지 않았다.",
-   "partial": {
-    "goal": "Standing w ↔ w.interested",
-    "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]"
-   },
-   "model": "applicant := some .outsider\nremedy := some .cancel\nground := some .noSuit",
+   "doctrines_used": [
+    "transferee_creditor"
+   ],
+   "status": "proved",
+   "model": "applicant := some .transfereeCreditor\nremedy := some .cancel\nground := some .noSuit",
+   "goal": "Standing w",
+   "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]",
+   "note": " 이 결정의 재항고심인 2014마1413이 말한 법리로 증명했다(같은 사건의 법리). 신청외 1 등이 가압류 뒤 지분을 취득한 양수인이라는 사실은 s28의 특별승계인 구절에도 있다.",
    "same_case_doctrine": []
   },
   {

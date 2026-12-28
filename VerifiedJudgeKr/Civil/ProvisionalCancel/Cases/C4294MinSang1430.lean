@@ -31,9 +31,9 @@ structure Findings (w : World) : Prop where
   f1 : w.remedy = some .cancel
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.ground = some .special → (w.applicant = some .outsider ∨ w.applicant = some .transferee) → ¬ Standing w := by
-  intro hg ha
-  rcases ha with h | h <;> simp [Standing, h, hg]
+theorem partial_holding (w : World) (hf : Findings w) : w.ground = some .special → w.applicant = some .outsider → ¬ Standing w := by
+  intro hg h
+  simp [Standing, h, hg]
 
 #assert_no_extra_axioms partial_holding
 

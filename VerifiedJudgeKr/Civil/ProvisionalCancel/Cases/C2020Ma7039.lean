@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 신청인이 든 취소사유가 없다
 [s21] 원문: "제3호 사유를 들어 가압류취소를 신청할 수는 없고"
 
-**미증명** (vocab_gap): 한아름금고가 낸 소와 확정판결(2001. 3. 29. 확정)이 가압류 집행(2005. 8. 29.) 전에 있었다는 날짜는 있다. 그러나 소를 낸 사람은 피신청인이 아니라 채권양도인 한아름금고이고, 그 소를 가압류채권자인 피신청인의 본안의 소로 볼 수 있는지가 이 사건의 다툼이었다(원심은 당사자가 다르다는 것도 이유로 들었고, 대법원은 변론종결 후 승계인이라 기판력이 미친다고 보았다). `World`에는 전 채권자가 낸 소와 승계를 적을 필드가 없어, `action = suit`로 적으면 다툰 결론을 사실로 받는 순환이 된다. 그 소를 본안의 소로 본다는 가정 아래에서만 취소사유가 없다는 것을 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: predecessor_judgment
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "원심은 이 사건 가압류결정을 제3호 사유로 취소하였는바" -/
   f1 : w.ground = some .noSuit
@@ -33,29 +33,29 @@ structure Findings (w : World) : Prop where
   f2 : w.start = some (.executed 20050829)
   /-- [s10] 원문: "가압류결정(이하 ‘이 사건 가압류결정’이라 한다)을 받았고" -/
   f3 : w.form = some .decision
+  /-- [s8] 원문: "2001. 3. 29. 위 판결이 확정되었다" -/
+  f4 : w.action = some (.predecessorFinal 20010329 20011231)
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.action = some (.suit 20001107) → ¬ CancelGround w := by
-  intro hact
+theorem holding (w : World) (hf : Findings w) : ¬ CancelGround w := by
   simp only [CancelGround, hf.f1]
   intro ⟨e, he, _, hp⟩
   simp only [StartsOn, hf.f2] at he
   subst he
-  simp only [hact] at hp
-  rw [suitYears_three w (by decide) hf.f3] at hp
-  revert hp; decide
+  simp only [hf.f4] at hp
+  exact hp.1 (by decide)
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     ground := some .noSuit
     start := some (.executed 20050829)
-    form := some .decision }
+    form := some .decision
+    action := some (.predecessorFinal 20010329 20011231) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

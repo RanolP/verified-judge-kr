@@ -165,24 +165,26 @@
      "src": "s10",
      "quote": "가압류결정(이하 ‘이 사건 가압류결정’이라 한다)을 받았고",
      "prop": "w.form = some .decision"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "2001. 3. 29. 위 판결이 확정되었다",
+     "prop": "w.action = some (.predecessorFinal 20010329 20011231)",
+     "note": "승계한 날은 다음 문장 s9 \"피신청인은 2001. 12. 31. 한아름금고와 합병하여 … 채권을 양수받았다\"에 있다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "earlier_suit",
-    "period_by_start"
+    "predecessor_judgment"
    ],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "한아름금고가 낸 소와 확정판결(2001. 3. 29. 확정)이 가압류 집행(2005. 8. 29.) 전에 있었다는 날짜는 있다. 그러나 소를 낸 사람은 피신청인이 아니라 채권양도인 한아름금고이고, 그 소를 가압류채권자인 피신청인의 본안의 소로 볼 수 있는지가 이 사건의 다툼이었다(원심은 당사자가 다르다는 것도 이유로 들었고, 대법원은 변론종결 후 승계인이라 기판력이 미친다고 보았다). `World`에는 전 채권자가 낸 소와 승계를 적을 필드가 없어, `action = suit`로 적으면 다툰 결론을 사실로 받는 순환이 된다. 그 소를 본안의 소로 본다는 가정 아래에서만 취소사유가 없다는 것을 부분 증명했다.",
-   "partial": {
-    "goal": "w.action = some (.suit 20001107) → ¬ CancelGround w",
-    "proof": "intro hact\nsimp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hact] at hp\nrw [suitYears_three w (by decide) hf.f3] at hp\nrevert hp; decide"
-   },
-   "model": "ground := some .noSuit\nstart := some (.executed 20050829)\nform := some .decision",
+   "status": "proved",
+   "model": "ground := some .noSuit\nstart := some (.executed 20050829)\nform := some .decision\naction := some (.predecessorFinal 20010329 20011231)",
    "note": "부분 증명의 가정에 쓴 2000. 11. 7.은 제1심 결정(2020카단50162) s11이 인정한 한아름금고의 소 제기일이다. 대법원 결정문에는 확정일만 있다.",
+   "goal": "¬ CancelGround w",
+   "proof": "simp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f4] at hp\nexact hp.1 (by decide)",
    "same_case_doctrine": [
-    "earlier_suit"
+    "predecessor_judgment"
    ]
   }
  ]

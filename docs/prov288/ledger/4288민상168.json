@@ -124,7 +124,7 @@
    ],
    "status": "unproved",
    "model": "ground := some .changed\ncircumstance := some .lostPending\nmeasure := some .injunction",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "[순환] 상고이유 제3점이 다툰 것이 바로 본안 공소심 판결이 상고심에서 취소될 염려가 없는지이다(s11·s12). reversalUnlikely는 그 판단 자체이고 그것 하나로 결론이 정해지므로 전제로 받지 않았다.",
    "partial": {
     "goal": "CancelGround w ↔ w.reversalUnlikely",

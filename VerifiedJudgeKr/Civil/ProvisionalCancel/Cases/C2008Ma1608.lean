@@ -17,26 +17,34 @@ namespace VJK.Civil.ProvisionalCancel.Cases.C2008Ma1608
 namespace I1
 
 /-!
-## 쟁점 2008마1608-1 — 검증용(사후 검증)
+## 쟁점 2008마1608-1 — 보정용
 
 법원의 결론: 집행기간 2주를 넘기지 않았거나 그 제한이 적용되지 않는다
 [s6] 원문: "그 간접강제결정에 기한 강제집행을 반드시 가처분결정이 송달된 날로부터 2주 이내에 할 필요는 없다"
 
-**미증명** (rule_gap): 가처분결정과 동시에 한 간접강제결정은 독립된 집행권원이라 배상금 집행에 2주의 집행기간이 적용되지 않는다는 이 판결의 법리가 규칙에 없다. Basis에는 보전처분 재판(order)과 화해권고결정(settlement)뿐이어서 옮길 값이 없고, order로 적으면 법원과 반대 결론이 난다.
+이 판결이 스스로 세운 법리로 증명함: joint_compulsion
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "부대체적 작위채무의 이행을 명하는 가처분결정과 함께" -/
   f1 : w.measure = some .injunction
+  /-- [s7] 원문: "가처분결정과 함께 그 의무위반에 대한 간접강제결정이 동시에 이루어진 경우에도 가처분에 대한 재판의 집행기간이 있고 이 사건 가처분의 집행기간이 도과한 후 이 사건 간접강제결정에 기하여 강제집행을 신청하는 것" -/
+  f2 : w.basis = some .jointCompulsion
+
+theorem holding (w : World) (hf : Findings w) : ¬ ExecLate w := by
+  simp [ExecLate, hf.f2]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    measure := some .injunction }
+    measure := some .injunction
+    basis := some .jointCompulsion }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

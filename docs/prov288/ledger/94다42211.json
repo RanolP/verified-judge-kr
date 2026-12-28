@@ -190,8 +190,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 피보전권리가 이행불능으로 소멸했는지(claimExtinguished)가 바로 다툰 점이라 \"피보전권리가 존재한다고 본 원심의 판단은 정당\"(s16)을 전제로 받지 않았다. 추심판결의 확정, 그 집행에 따른 등기가 실행되었다는 사정이 기록에 없는 점을 옮길 어휘가 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 피보전권리가 이행불능으로 소멸했는지(claimExtinguished)가 바로 다툰 점이라 \"피보전권리가 존재한다고 본 원심의 판단은 정당\"(s16)을 전제로 받지 않았다. 추심판결의 확정, 그 집행에 따른 등기가 실행되었다는 사정이 기록에 없는 점을 옮길 어휘가 없다.",
    "model": "ground := some .changed\ncircumstance := some .claimGone\nmeasure := some .injunction\nform := some .decision",
    "same_case_doctrine": []
   }

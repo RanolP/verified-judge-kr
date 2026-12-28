@@ -113,8 +113,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "신청인이 목적물의 양수인인지 그 밖의 제3자인지 말하는 구절이 없고, 신청인이 특별사정을 이유로 들었다고 직접 말하는 사실 구절도 없다. 특별사정과 제3자를 말하는 부분은 일반 법리다(s10). 대위할 지위에 있지 않다는 판단만 있다.",
    "partial": {
-    "goal": "w.ground = some .special → (w.applicant = some .outsider ∨ w.applicant = some .transferee) → ¬ Standing w",
-    "proof": "intro hg ha\nrcases ha with h | h <;> simp [Standing, h, hg]"
+    "goal": "w.ground = some .special → w.applicant = some .outsider → ¬ Standing w",
+    "proof": "intro hg h\nsimp [Standing, h, hg]"
    },
    "same_case_doctrine": []
   }

@@ -513,7 +513,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 가처분 당시 피보전권리가 없었다거나 신청인에게 대항할 수 없다는 주장은 그 자체로 취소사유가 아니라고 했다(s73). 규칙의 claimGone은 처음부터 없었던 경우도 부존재가 분명하면 사정변경으로 보므로 이 법리를 담지 않는다. 피보전권리가 있다는 판단(s76)은 다툰 점이어서 ¬ w.claimExtinguished를 전제로 받으면 순환이다.",
+   "unproved_reason": "[순환] 법원은 가처분 당시 피보전권리가 없었다거나 신청인에게 대항할 수 없다는 주장은 그 자체로 취소사유가 아니라고 했다(s73). 규칙의 claimGone은 처음부터 없었던 경우도 부존재가 분명하면 사정변경으로 보므로 이 법리를 담지 않는다. 피보전권리가 있다는 판단(s76)은 다툰 점이어서 ¬ w.claimExtinguished를 전제로 받으면 순환이다.",
    "partial": {
     "goal": "CancelGround w ↔ w.claimExtinguished",
     "proof": "simp only [CancelGround, Changed, hf.f1, hf.f2]"
@@ -544,7 +544,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 재소금지로 피보전권리가 소멸했는지가 다툼이고 법원은 권리보호의 이익이 달라 재소금지가 적용되지 않는다고 했다(s80). ¬ w.claimExtinguished를 전제로 받을 수 없고, 재소금지의 법리는 규칙에 없다. 신청인이 내세운 사정(피보전권리 소멸)은 주장 문장(s51-s53)과 제목(s78)에만 있어 옮기지 않았다.",
+   "unproved_reason": "[순환] 재소금지로 피보전권리가 소멸했는지가 다툼이고 법원은 권리보호의 이익이 달라 재소금지가 적용되지 않는다고 했다(s80). ¬ w.claimExtinguished를 전제로 받을 수 없고, 재소금지의 법리는 규칙에 없다. 신청인이 내세운 사정(피보전권리 소멸)은 주장 문장(s51-s53)과 제목(s78)에만 있어 옮기지 않았다.",
    "model": "ground := some .changed",
    "same_case_doctrine": []
   }

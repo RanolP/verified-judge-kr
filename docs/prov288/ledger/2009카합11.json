@@ -609,13 +609,16 @@
    "goal": "CancelGround w",
    "doctrines_used": [
     "period_by_start",
-    "no_cure"
+    "no_cure",
+    "admin_suit_not_main"
    ],
    "status": "proved",
    "proof": "simp only [CancelGround, hf.f1]\nrefine ⟨20060703, ?_, Or.inl (by decide), ?_⟩\n· simp [StartsOn, hf.f2]\n· simp only [hf.f3]\n  rw [suitYears_three w (by decide) hf.f4]\n  decide",
    "model": "ground := some .noSuit\nstart := some (.executed 20060703)\naction := some (.suit 20100504)\nform := some .decision",
    "note": "이 법원은 취소신청일(2009. 9. 28.)이 개정법 시행 뒤라는 이유로 3년을 적용했다. 규칙은 재항고심(2010마1987)에 따라 기간이 시작한 날로 정한다. 재항고심은 이 법원의 설시가 다소 부적절하나 결론은 정당하다고 했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "admin_suit_not_main"
+   ]
   }
  ]
 }

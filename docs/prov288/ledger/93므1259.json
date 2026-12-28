@@ -149,7 +149,7 @@
    ],
    "status": "unproved",
    "model": "ground := some .changed\ncircumstance := some .claimGone\nmeasure := some .attachment\nform := some .decision",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "[순환] 다툼은 피보전권리에 재산분할청구권이 들어가거나 가압류를 그 권리에 유용할 수 있어 변제 뒤에도 피보전권리가 남는지이다(s8·s11). claimExtinguished는 그 결론이고 그것 하나로 취소사유가 정해진다. 피보전권리가 위자료청구권뿐이고 그 채권이 모두 변제됐다는 사실에서 소멸을 끌어낼 어휘(피보전권리의 범위, 변제, 유용 금지)가 규칙에 없다.",
    "partial": {
     "goal": "CancelGround w ↔ w.claimExtinguished",

@@ -139,9 +139,7 @@
     "goal": "w.duty = some .immediate → ExecStarts w 19820125",
     "proof": "intro h\nsimp only [ExecStarts, h]\nexact hf.f2"
    },
-   "same_case_doctrine": [
-    "exec_start"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

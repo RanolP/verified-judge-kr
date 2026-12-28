@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 신청할 자격이 없다
 [s28] 원문: "재항고인이 독립한 지위에서 사정변경 등을 이유로 직접 피신청인에 대하여 이 사건 가압류의 취소를 구할 수는 없다"
+
+이 판결이 스스로 세운 법리로 증명함: outsider_changed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -56,31 +58,32 @@ namespace I2
 법원의 결론: 신청할 자격이 있다
 [s29] 원문: "이 사건 가압류의 취소를 구할 당사자적격은 있다"
 
-**미증명** (vocab_gap): applicant의 subrogee는 채무자나 양수인을 대위한 사람으로 정의되어 있다. 재항고인이 대위한 신청외 1은 가압류 채무자(신청외 2, s25)도 양수인도 아니고, 신청외 2에 대한 이전등기말소 확정판결을 가진 전 소유자다(s19-s24). 그래서 신청인의 지위를 정의대로 옮길 수 없다.
+이 판결이 스스로 세운 법리로 증명함: subrogation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "사정변경을 이유로 이 사건 가압류의" -/
   f1 : w.ground = some .changed
   /-- [s29] 원문: "이 사건 가압류의 취소를 구할" -/
   f2 : w.remedy = some .cancel
+  /-- [s29] 원문: "신청외 1을 대위하여 사정변경을 이유로" -/
+  f3 : w.applicant = some .subrogee
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.applicant = some .subrogee → Standing w := by
-  intro h
-  simp [Standing, h, hf.f1, hf.f2]
+theorem holding (w : World) (hf : Findings w) : Standing w := by
+  simp [Standing, hf.f1, hf.f2, hf.f3]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     ground := some .changed
-    remedy := some .cancel }
+    remedy := some .cancel
+    applicant := some .subrogee }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

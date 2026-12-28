@@ -156,7 +156,7 @@
    ],
    "status": "unproved",
    "model": "ground := some .changed\ncircumstance := some .claimGone\nmeasure := some .attachment\nform := some .decision",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "[순환] 다툼은 본안 판결이 금전지급이 아니라 채권양도를 명한 것이 피보전권리의 소멸·변경인지이다(s15). ¬claimExtinguished는 그 판단 자체이므로 전제로 받지 않았다. 채권양도를 명한 판결도 부당이득반환의무를 전제로 한다는 이유는 규칙의 어휘로 옮길 수 없다.",
    "partial": {
     "goal": "¬ CancelGround w ↔ ¬ w.claimExtinguished",

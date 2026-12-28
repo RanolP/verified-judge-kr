@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 취소를 구할 이익이 있다
 [s11] 원문: "이 사건 가압류결정에 대한 취소를 구할 이익이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: merged_too_late
+**미증명** (no_facts): 규칙은 이 단계의 취소신청에 다른 특별한 사정(선행 경매신청의 취하 등, otherMoot)이 없으면 이익이 있다고 보는데, 그런 사정이 없다고 인정한 구절이 판결문에 없다. 침묵에서 끌어내지 않고 미증명으로 두었다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,10 +30,12 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 가압류가 위 법원 2013타경67268호 및 2014타경39703호 강제경매개시결정으로 인하여 본압류로 이행되었으나, 그 강제경매개시결정은 위 법원 2008타경31050호로 이미 강제경매가 개시된 이 사건 각 부동산에 대한 것이고 배당요구의 종기 이후의 이중경매신청에 의한 것" -/
   f1 : w.stage = some .mergedTooLate
 
-theorem holding (w : World) (hf : Findings w) : ¬ NoInterest w := by
-  simp [NoInterest, hf.f1]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ w.otherMoot → ¬ NoInterest w := by
+  intro h
+  simpa [NoInterest, hf.f1] using h
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -83,7 +85,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ CancelGr
   rw [suitYears_three w (by decide) hf.f4] at hp
   rcases hp with h | h
   · revert h; decide
-  · exact h ha.a1
+  · exact h.1 ha.a1
 
 #assert_no_extra_axioms holding
 

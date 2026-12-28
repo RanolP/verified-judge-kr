@@ -142,13 +142,17 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ NoInterest w",
    "doctrines_used": [
     "erased_by_sale"
    ],
-   "status": "proved",
-   "proof": "simp [NoInterest, hf.f1]",
+   "status": "unproved",
    "model": "stage := some .erasedBySale",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "규칙은 이 단계의 취소신청에 다른 특별한 사정(otherMoot)이 없으면 이익이 있다고 보는데, 그런 사정이 없다고 인정한 구절이 판결문에 없다. 침묵에서 끌어내지 않고 미증명으로 두었다.",
+   "partial": {
+    "goal": "¬ w.otherMoot → ¬ NoInterest w",
+    "proof": "intro h\nsimpa [NoInterest, hf.f1] using h"
+   },
    "same_case_doctrine": [
     "erased_by_sale"
    ]

@@ -157,8 +157,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 판결이 잔대금 변제와 상환으로 이행을 명한 것이어서 집행에 착수하지 못할 사정이 있는지(obstacle)가 바로 다툰 점이라, 대위변제를 하고 집행할 수 있었다는 s13의 판단을 전제로 받지 않았다. 집행채권에 붙은 조건, 반대의무의 이행 가능성, 이행 거절 사실을 옮길 어휘가 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 판결이 잔대금 변제와 상환으로 이행을 명한 것이어서 집행에 착수하지 못할 사정이 있는지(obstacle)가 바로 다툰 점이라, 대위변제를 하고 집행할 수 있었다는 s13의 판단을 전제로 받지 않았다. 집행채권에 붙은 조건, 반대의무의 이행 가능성, 이행 거절 사실을 옮길 어휘가 없다.",
    "model": "ground := some .changed\ncircumstance := some .titleUnused\nmeasure := some .injunction\nform := some .decision\ncitedAct := some .procedure",
    "note": "파기환송이나 대법원이 보전의 필요성이 소멸됐다고 볼 수밖에 없다고 단정했으므로 cancel로 적었다.",
    "same_case_doctrine": []

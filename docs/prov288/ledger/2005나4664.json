@@ -319,7 +319,7 @@
    ],
    "status": "unproved",
    "model": "ground := some .changed\ncircumstance := some .suitWithdrawn\nmeasure := some .attachment\nform := some .decision",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "[순환] 취하한 부분 가운데 새 본안소송에서 청구하지 않은 부분의 결론은 피신청인이 보전의사를 포기했다고 볼 것인지로 정해진다(s26). abandoned는 그 판단 자체라 전제로 받지 않았다. 취하 뒤 일부만 다시 청구한 사실에서 나머지의 포기를 끌어내는 규칙도 없다.",
    "partial": {
     "goal": "CancelGround w ↔ w.abandoned",
@@ -370,7 +370,7 @@
    ],
    "status": "unproved",
    "model": "ground := some .changed\ncircumstance := some .suitWithdrawn\nmeasure := some .attachment\nform := some .decision",
-   "unproved_kind": "other",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "[순환] 다툼은 별개의 본안소송으로 구하는 225,105,756원에 관하여 피보전권리와 보전의 필요성이 남아 있는지이다(s23·s26). 보전의사를 포기하지 않았다는 판단(¬abandoned)이 곧 결론이고, 그 말도 \"달리 볼 만한 사정이 없는 한\"이라는 유보로만 나온다.",
    "partial": {
     "goal": "¬ CancelGround w ↔ ¬ w.abandoned",

@@ -712,13 +712,15 @@
    "doctrines_used": [
     "period_by_start",
     "inaction_notice",
-    "no_cure"
+    "no_cure",
+    "admin_suit_not_main"
    ],
    "status": "proved",
    "proof": "simp only [CancelGround, hf.f1]\nrefine ⟨20060703, ?_, Or.inl (by decide), ?_⟩\n· simp [StartsOn, hf.f2, ha.a1]\n· simp only [hf.f3]\n  rw [suitYears_three w (by decide) hf.f4]\n  decide",
    "model": "ground := some .noSuit\nstart := some (.inactionNotice 20060703)\naction := some (.suit 20100504)\nform := some .decision\nexecAtNotice := True",
    "note": "3년이라는 결론과 '3년 안에 본안의 소가 없었다'는 결론을 전제로 받지 않고 날짜에서 끌어냈다.",
    "same_case_doctrine": [
+    "admin_suit_not_main",
     "inaction_notice",
     "period_by_start"
    ]
