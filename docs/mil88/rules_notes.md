@@ -21,7 +21,7 @@
 예외는 없다. `whole_text_fields`는 비워 두었고, "판결문 전체에 표기가 없다"를 출처로 한 전제는 쓰지 않는다. 어떤 일이 없었다는 것은 법원이 그렇게 인정한 구절이 있을 때만 `some false`로 적는다.
 
 - 앞선 확정판결: `priorFinalOn = none`은 모른다는 뜻이다. 없다는 인정은 `priorFinalExists = some false`로 따로 적고, 그것이 없으면 8일 이상이라도 `EightDays`를 정하지 않는다.
-- 연기 불허 통지: `postponeDenied = none`은 모른다는 뜻이다.
+- 연기 불허 통지: `postponeDenied = none`은 모른다는 뜻이다. `IllnessCause`와 `ExcusedMistake`는 통지를 받지 않았다는 인정(`some false`)을 요구한다.
 - 이 때문에 67도677, 70도128, 75도1232, 77도1680은 미증명으로, 2005도7032는 공소시효만 부분 증명으로 내렸다.
 
 ## 독립 검토에서 고친 것

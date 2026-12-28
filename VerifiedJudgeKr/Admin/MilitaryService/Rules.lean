@@ -345,13 +345,14 @@ def VoidOrder (w : World) : Prop :=
 
 /-! ## 정당한 사유: 제88조 제1항, 옛 제104조 제1항 -/
 
-/-- 응할 수 없는 질병을 기일까지 신고했고, 연기신청이 거절되었다는 통지를 받지 않았다.
+/-- 응할 수 없는 질병을 기일까지 신고했고, 연기신청이 거절되었다는 통지를 받지 않았다고 인정되었다.
+통지를 받았는지 판결문이 말하지 않으면 서지 않는다(`JustCause`는 정해지지 않는다).
 * [법리] 안정이 필요한 상태면 연기 결정을 받지 않았어도 정당한 사유가 된다(67도677).
 * [법리] 1971. 1. 1. 전의 법에서는 당시 시행령 제225조의 사유로 응할 수 없다는 진단서를 붙인 신고도 같다(70도128). -/
 def IllnessCause (w : World) : Prop :=
   (w.illness = some .needsRest ∨
     (w.illness = some .certified ∧ ∃ n, w.noticeOn = some n ∧ n < 19710101)) ∧
-  w.illnessReported = some true ∧ w.postponeDenied = none
+  w.illnessReported = some true ∧ w.postponeDenied = some false
 
 /-- 입영하러 갔거나 유예 기간 안에 입영 의사를 밝혔는데, 담당자가 입영할 수 없다고 해 입영하지 못했다.
 * [법리] 권한 없는 사람이라도 외관상 입영 실무를 맡은 사람의 지시에 따라 돌아갔으면 정당한 사유가 있다(69도998).
@@ -400,10 +401,11 @@ def NotCause (w : World) : Prop :=
   (w.illness = some .dayPain ∧ w.illnessReported = some false)
 
 /-- 연기된다고 잘못 믿은 데 정당한 이유가 있다(형법 제16조).
-[법리] 법정 연기 사유가 있는 사람이 연기원을 냈고 담당 직원에게서 당연히 연기된다는 말을 들었으면 벌할 수 없다(77도1680). -/
+[법리] 법정 연기 사유가 있는 사람이 연기원을 냈고 담당 직원에게서 당연히 연기된다는 말을 들었으면 벌할 수 없다(77도1680).
+연기신청이 거절되었다는 통지를 받지 않았다고 인정되어야 하고, 판결문이 말하지 않으면 서지 않는다. -/
 def ExcusedMistake (w : World) : Prop :=
   w.postponeGround = some true ∧ w.postponeFiled = some true ∧ w.toldPostponed = some true ∧
-  w.postponeDenied = none
+  w.postponeDenied = some false
 
 /-- 입영의 기피(제88조 제1항 본문, 1994년 전의 제84조·제77조·제104조 제1항). 고의는 따로 두지 않았다. -/
 def Evasion (w : World) : Prop :=
@@ -764,6 +766,13 @@ example : ¬ VoidOrder { World.base with service := some .active, sentenceMonths
     ∧ ¬ IllnessCause { World.base with illness := some .needsRest, illnessReported := some true, postponeDenied := some true }
     ∧ ¬ BlockedCause { World.base with service := some .social, enlistOn := some 20110804, offeredOn := some 20110808, blocked := some true } := by
   simp [VoidOrder, IllnessCause, BlockedCause, World.base, dayNum]
+
+/-- 거절 통지를 받지 않았다고 인정되면 정당한 사유와 착오가 서고, 판결문이 말하지 않으면 서지 않는다(세 번째 검토의 반례). -/
+example : IllnessCause { World.base with illness := some .needsRest, illnessReported := some true, postponeDenied := some false }
+    ∧ ¬ IllnessCause { World.base with illness := some .needsRest, illnessReported := some true }
+    ∧ ExcusedMistake { World.base with postponeGround := some true, postponeFiled := some true, toldPostponed := some true, postponeDenied := some false }
+    ∧ ¬ ExcusedMistake { World.base with postponeGround := some true, postponeFiled := some true, toldPostponed := some true } := by
+  simp [IllnessCause, ExcusedMistake, World.base]
 
 /-- 소집처분이거나 1998년 전의 처분이거나 예외를 모르면 절차 누락만으로 위법이 되지 않는다. -/
 example : ¬ HearingMissing { World.base with priorHearing := some false, isCancellation := some false, hearingException := some false, disposedOn := some 20010101 }
