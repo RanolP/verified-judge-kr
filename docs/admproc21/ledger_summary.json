@@ -3,19 +3,33 @@
  "pending_cases": [],
  "sets": {
   "calibration": {
-   "issues": 21,
-   "sentences_used": 80,
+   "issues": 22,
+   "sentences_used": 85,
    "lower_court_premises": 0,
    "proved": 5,
    "assessments": 0,
    "proved_pure": 5,
    "same_case": 4,
-   "unproved": 16,
-   "unproved:no_facts": 5,
-   "partial": 14,
+   "unproved": 17,
+   "unproved:no_facts": 6,
+   "partial": 15,
    "unproved:other": 9,
    "unproved:vocab_gap": 1,
    "unproved:court_undetermined": 1
+  },
+  "validation": {
+   "issues": 11,
+   "sentences_used": 46,
+   "lower_court_premises": 0,
+   "proved": 2,
+   "assessments": 0,
+   "proved_pure": 2,
+   "unproved": 9,
+   "unproved:no_facts": 3,
+   "partial": 8,
+   "unproved:other": 5,
+   "same_case": 1,
+   "unproved:rule_gap": 1
   }
  }
 }
