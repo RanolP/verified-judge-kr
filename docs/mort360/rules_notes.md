@@ -65,6 +65,7 @@
 9. 전세금반환채권은 기간 만료로 끝난 전세권만 넣었다. 합의해지는 정하지 않았다.
 10. 피담보채무를 인수한 제3취득자는 채무자의 지위에 선다(2002다7176의 방론). `LimitedToMax`·`YearCap`·`AcquirerStanding`은 인수하지 않았다는 사실(`debtAssumed = some false`)을 요구한다. `CappedAtMax`는 아직 이를 보지 않는다(`followup.md`).
 11. 배당절차가 없는 직접 추심(`noDistribution`)에 배당요구의 종기를 함께 적으면 `SubrogationPriority`와 `SubrogationLost`가 함께 설 수 있다. 두 사실은 함께 있을 수 없다고 보았다.
+12. 전액을 스스로 갚은 후순위 저당권자·그 밖의 채권자가 말소를 구할 수 있는지는 `otherPayerDischarges`로 열어 두었다. 2005다17341은 제364조만 부정하고 제469조의 효력은 정하지 않았다.
 
 ## 사람이 정할 것
 
