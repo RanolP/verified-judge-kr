@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문에 피고 1에 관해 그런 재판·허가가 없다는 구절이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s126] 원문: "민법 제865조에서 정하는 친생자관계부존재확인의 소로써 친생자관계의 부존재확인을 구하는 것" -/
   f1 : w.suit = some .nonParentage
@@ -36,7 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s101] 원문: "1985. 8. 2. 혼인신고를 마친" -/
   f4 : w.marriedOn = some 19850802
   /-- [s114] 원문: "소외인이 원고와 혼인 중 인공수정으로 출생한 자녀인 피고 1" -/
-  f5 : w.conception = some .inMarriage
+  f5 : w.conception = some .donorInMarriage
+  /-- [s103] 원문: "소외인은 원고의 동의를 얻어 제3자로부터 정자를 제공받아 시험관시술을 통한 인공수정 방법으로 임신한 다음" -/
+  f9 : w.donorConsent = some true
   /-- [s103] 원문: "위 병원에서 피고 1을 출산하였다" -/
   f6 : w.bornByWife = true
   /-- [s108] 원문: "원고와 소외인은 혼인 이후 이 사건 소 제기 무렵까지 피고 1과 함께 동거해 왔다" -/
@@ -46,7 +48,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Presumed w := by
-  exact presumed_of w hf.f5 (Or.inl hf.f7)
+  exact presumed_of_donor w hf.f5 (Or.inl hf.f7) hf.f9
 
 #assert_no_extra_axioms partial_holding
 
@@ -57,13 +59,14 @@ def model : World :=
     plaintiff := some .husband,
     defendant := some .livingParty,
     marriedOn := some 19850802,
-    conception := some .inMarriage,
+    conception := some .donorInMarriage,
+    donorConsent := some true,
     bornByWife := true,
     living := some .together,
     geneticallyUnrelated := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

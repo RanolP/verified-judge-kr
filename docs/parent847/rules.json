@@ -69,6 +69,7 @@
   "Untimely",
   "BornInWindow",
   "ConceivedInMarriage",
+  "DonorConsented",
   "Apart",
   "NotApart",
   "Presumed",
@@ -226,9 +227,10 @@
    ]
   },
   "donor_insemination": {
-   "text": "아내가 혼인 중 제3자의 정자로 인공수정하여 낳은 자에게도 친생추정이 미친다",
+   "text": "아내가 혼인 중 남편의 동의를 얻어 제3자의 정자로 인공수정하여 낳은 자에게도 친생추정이 미친다",
    "sources": [
-    "2016므2510"
+    "2016므2510",
+    "2015르1490"
    ]
   }
  },

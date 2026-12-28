@@ -2882,8 +2882,15 @@
      "name": "f5",
      "src": "s114",
      "quote": "소외인이 원고와 혼인 중 인공수정으로 출생한 자녀인 피고 1",
-     "prop": "w.conception = some .inMarriage",
+     "prop": "w.conception = some .donorInMarriage",
      "note": "판단 문장 안의 사실 구절이다. 혼인 중에 인공수정으로 포태했다는 것만 옮겼고 추정된다는 결론은 옮기지 않았다. s101~s103과 s108도 혼인한 뒤의 임신을 적었다."
+    },
+    {
+     "name": "f9",
+     "src": "s103",
+     "quote": "소외인은 원고의 동의를 얻어 제3자로부터 정자를 제공받아 시험관시술을 통한 인공수정 방법으로 임신한 다음",
+     "prop": "w.donorConsent = some true",
+     "note": "같은 인정이 s117·s118에도 있다."
     },
     {
      "name": "f6",
@@ -2912,8 +2919,8 @@
     "presumption_scope"
    ],
    "status": "unproved",
-   "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19850802,\nconception := some .inMarriage,\nbornByWife := true,\nliving := some .together,\ngeneticallyUnrelated := true",
-   "note": "동의·승인으로 친생부인을 구할 수 없다는 판단(s115)은 규칙에 없어 옮기지 않았다.",
+   "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19850802,\nconception := some .donorInMarriage,\ndonorConsent := some true,\nbornByWife := true,\nliving := some .together,\ngeneticallyUnrelated := true",
+   "note": "동의·승인으로 친생부인을 구할 수 없다는 판단(s115)은 규칙에 없어 옮기지 않았다. 남편의 동의는 법원이 인정한 사실로 받았다. 의사가 친자관계를 설정하려는 것이었다는 평가(s119)는 옮기지 않았다.",
    "same_case_doctrine": [
     "donor_insemination",
     "genetics_irrelevant",
@@ -2923,7 +2930,7 @@
    "unproved_reason": "추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문에 피고 1에 관해 그런 재판·허가가 없다는 구절이 없다.",
    "partial": {
     "goal": "Presumed w",
-    "proof": "exact presumed_of w hf.f5 (Or.inl hf.f7)"
+    "proof": "exact presumed_of_donor w hf.f5 (Or.inl hf.f7) hf.f9"
    }
   },
   {

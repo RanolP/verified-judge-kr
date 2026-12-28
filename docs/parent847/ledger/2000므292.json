@@ -148,7 +148,7 @@
     "burden_apart"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, ⟨Or.inl hf.f2, Or.inr (Or.inr hf.f3)⟩, hf.f4, Or.inl hf.f8⟩",
+   "proof": "exact ⟨Or.inl hf.f1, presumed_of w hf.f2 (Or.inr (Or.inr hf.f3)), hf.f4, Or.inl hf.f8⟩",
    "model": "suit := some .nonParentage\nconception := some .inMarriage\nliving := some .noneShown\nbroken := some false\nmarriedOn := some 19530825\nchildBorn := some 19570721\npermit := some none",
    "note": "f4: 친생부인 판결이 확정되었다면 추정을 깨뜨리는 사정이므로, 그런 사정이 아무것도 없다는 인정에서 옮겼다. s11도 친생부인의 소에 의하지 아니한 소라고 적었다.",
    "same_case_doctrine": [

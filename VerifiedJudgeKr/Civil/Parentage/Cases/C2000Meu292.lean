@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f8 : w.permit = some none
 
 theorem holding (w : World) (hf : Findings w) : WrongAction w := by
-  exact ⟨Or.inl hf.f1, ⟨Or.inl hf.f2, Or.inr (Or.inr hf.f3)⟩, hf.f4, Or.inl hf.f8⟩
+  exact ⟨Or.inl hf.f1, presumed_of w hf.f2 (Or.inr (Or.inr hf.f3)), hf.f4, Or.inl hf.f8⟩
 
 #assert_no_extra_axioms holding
 

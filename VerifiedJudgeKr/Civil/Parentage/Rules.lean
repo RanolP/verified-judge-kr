@@ -83,8 +83,10 @@ inductive Defendant
 
 /-- 자의 포태에 관한 사실. -/
 inductive Conception
-  /-- 처가 혼인 중에 포태했다. -/
+  /-- 처가 혼인 중에 포태했다. 제3자의 정자로 인공수정했다고 적혔으면 `donorInMarriage`로 옮긴다. -/
   | inMarriage
+  /-- 처가 혼인 중에 제3자의 정자로 인공수정(시험관시술 포함)하여 포태했다. -/
+  | donorInMarriage
   /-- 호적·등록부상 처가 낳은 자가 아니다(다른 여자가 낳았다). -/
   | notByWife
   /-- 모가 혼인하지 않은 때 포태했고, 제844조 제2항(혼인 성립 200일 후)·제3항(종료 뒤 300일 이내)의 출생도 아니다. -/
@@ -177,6 +179,8 @@ structure World where
   /-- 자를 낳은 사람이 그 처다. -/
   bornByWife : Bool
   conception : Option Conception
+  /-- 처가 제3자의 정자로 인공수정하는 데 남편이 동의했는지. 적히지 않았으면 `none`이다. -/
+  donorConsent : Option Bool
   living : Option Living
   /-- 부와 자 사이에 혈연관계가 없다고 인정되었다(추정의 요건이 아니다). -/
   geneticallyUnrelated : Bool
@@ -420,7 +424,15 @@ def BornInWindow (w : World) : Prop :=
 
 /-- 처가 혼인 중에 포태한 자다(제844조 제1항). 직접 인정된 사실이거나 출생일로 추정된다(제2항·제3항). -/
 def ConceivedInMarriage (w : World) : Prop :=
-  w.conception = some .inMarriage ∨ BornInWindow w
+  (w.conception = some .inMarriage ∨ w.conception = some .donorInMarriage) ∨ BornInWindow w
+
+/-- [법리] 제3자의 정자로 인공수정하여 포태했으면 남편이 동의했다(2016므2510 전원합의체, 2015르1490).
+2016므2510은 남편이 동의로 임신·출산에 참여한 것을 친생추정을 적용하는 근거로 들고, 2015르1490은 동의한 경우에 한한다고 한다.
+동의가 없거나 적히지 않은 때 추정이 미치는지는 정하지 않는다(추정도, 추정의 배제도 끌어내지 않는다). 2016므2510은 다른 명확한
+증명이 없으면 동의가 있었던 것으로 볼 수 있고, 인공수정 자녀임을 알면서 친생자로 출생신고하는 등 친자관계를 공시·용인했으면
+동의와 같이 취급한다고 했으나 그 길은 옮기지 않았다. -/
+def DonorConsented (w : World) : Prop :=
+  w.conception = some .donorInMarriage → w.donorConsent = some true
 
 /-- [법리] 동거의 결여로 처가 부의 자를 포태할 수 없음이 외관상 명백하다: 장기간 해외 체류, 사실상 이혼에 따른 별거,
 왕래 없는 별거(82므59 전원합의체, 88므85, 2016므2510 전원합의체, 2021므13293).
@@ -434,7 +446,7 @@ def NotApart (w : World) : Prop :=
 
 /-- 부의 친생자로 추정된다. 친생부인 판결이나 허가로 추정이 깨졌는지는 말하지 않는다. 그래서 이것만으로는
 소가 허용되지 않는다는 결론이 나오지 않는다(91므566은 추정의 요건을 갖추고도 인지청구를 허용했다). 불허는 `WrongAction`이다. -/
-def Presumed (w : World) : Prop := ConceivedInMarriage w ∧ NotApart w
+def Presumed (w : World) : Prop := ConceivedInMarriage w ∧ NotApart w ∧ DonorConsented w
 
 /-- 제854조의2·제855조의2의 허가(와 신고)로 추정이 미치지 않게 되었다. 혼인 종료일부터 300일 이내에 출생한 자이고
 (제844조 제3항) 혼인 중의 자녀로 출생신고가 되어 있지 않아야 한다. 2018. 2. 1. 시행이며 부칙 제2조에 따라 그 전에 생긴
@@ -529,9 +541,14 @@ theorem not_apart_of_notApart (w : World) (h : NotApart w) : ¬ Apart w := by
 theorem presumed_ignores_genetics (w : World) (b : Bool) :
     Presumed { w with geneticallyUnrelated := b } ↔ Presumed w := Iff.rfl
 
-/-- 포태를 직접 인정한 사실에서 추정이 선다. -/
+/-- 포태를 직접 인정한 사실에서 추정이 선다(제3자 정자 인공수정이 아닌 경우). -/
 theorem presumed_of (w : World) (h : w.conception = some .inMarriage) (n : NotApart w) : Presumed w :=
-  ⟨Or.inl h, n⟩
+  ⟨Or.inl (Or.inl h), n, fun hd => by rw [h] at hd; cases hd⟩
+
+/-- 제3자 정자 인공수정이면 남편의 동의까지 있어야 추정이 선다. -/
+theorem presumed_of_donor (w : World) (h : w.conception = some .donorInMarriage) (n : NotApart w)
+    (c : w.donorConsent = some true) : Presumed w :=
+  ⟨Or.inl (Or.inr h), n, fun _ => c⟩
 
 /-- `NotLifted`가 서면 허가로 추정이 풀린 경우가 아니다. -/
 theorem not_lifted_of (w : World) (h : NotLifted w) : ¬ LiftedByPermit w := by
@@ -550,7 +567,7 @@ theorem wrongAction_not_open (w : World) (h1 : w.conception ≠ some .notByWife)
   rintro ⟨_, h | h | h | h | h⟩
   · exact h1 h
   · exact h2 h
-  · exact not_apart_of_notApart w hp.2 h
+  · exact not_apart_of_notApart w hp.2.1 h
   · rw [hb] at h; cases h
   · exact not_lifted_of w hl h
 
@@ -580,6 +597,7 @@ def World.base : World where
   childBorn := none
   bornByWife := false
   conception := none
+  donorConsent := none
   living := none
   geneticallyUnrelated := false
   broken := none
@@ -648,7 +666,7 @@ example : ¬ Untimely { World.base with
 example : let w := { World.base with
     suit := some .recognition, conception := some .inMarriage, living := some .together, broken := some true }
     Presumed w ∧ OpenAction w ∧ ¬ WrongAction w := by
-  simp [Presumed, ConceivedInMarriage, NotApart, OpenAction, PresumptionOff, WrongAction]
+  simp [Presumed, ConceivedInMarriage, NotApart, DonorConsented, OpenAction, PresumptionOff, WrongAction]
 
 /-- 혼인 종료 뒤 300일 안에 태어난 자에 대해 인지 허가와 신고가 있었다. 추정의 요건은 갖추었으나 불허가 아니다. -/
 example : let w := { World.base with
@@ -661,7 +679,7 @@ example : let w := { World.base with
       marriageEnded := some 20190101, childBorn := some 20190601, permit := some (some 20190901),
       registeredAsMarital := some false } :=
     ⟨rfl, ⟨20190901, rfl, by decide⟩, 20190101, 20190601, rfl, rfl, by decide, by decide⟩
-  exact ⟨⟨Or.inl rfl, Or.inr (Or.inr rfl)⟩, ⟨Or.inr rfl, Or.inr (Or.inr (Or.inr (Or.inr hl)))⟩,
+  exact ⟨presumed_of _ rfl (Or.inr (Or.inr rfl)), ⟨Or.inr rfl, Or.inr (Or.inr (Or.inr (Or.inr hl)))⟩,
     fun h => not_lifted_of _ h.2.2.2 hl⟩
 
 /-- 추정을 깨뜨린 재판이나 허가에 관해 적힌 것이 없으면 불허라고 단정하지 않는다. -/
@@ -670,6 +688,20 @@ example : ¬ WrongAction { World.base with
     ¬ WrongAction { World.base with
     suit := some .nonParentage, conception := some .inMarriage, living := some .together, broken := some false } := by
   simp [WrongAction, NotLifted, World.base]
+
+/-- 남편이 동의하지 않은 제3자 정자 인공수정이면 동거했어도 추정된다고 하지 않는다. 혼인 중 출생의 날짜만 넣어도 같다.
+추정이 배제된다고도 하지 않는다. 고치기 전에는 동의를 묻지 않아 추정이 섰다. -/
+example : let w := { World.base with
+    conception := some .donorInMarriage, donorConsent := some false, living := some .together,
+    bornByWife := true, marriedOn := some 19850802, childBorn := some 19930320, marriedAtBirth := true }
+    ConceivedInMarriage w ∧ ¬ Presumed w ∧ ¬ PresumptionOff w := by
+  simp [Presumed, ConceivedInMarriage, DonorConsented, PresumptionOff, Apart, LiftedByPermit, World.base]
+
+/-- 동의했는지 적히지 않았으면 추정된다고 하지 않고, 동의했으면 추정된다. -/
+example : ¬ Presumed { World.base with conception := some .donorInMarriage, living := some .together } ∧
+    Presumed { World.base with
+      conception := some .donorInMarriage, donorConsent := some true, living := some .together } := by
+  simp [Presumed, ConceivedInMarriage, DonorConsented, NotApart, World.base]
 
 /-- 혼인 전에 포태한 자를 2010년에 출생했다. 출생이 개정 뒤라 옛 제820조로 소멸하지 않는다. 고치기 전에는 날짜를 보지 않고
 법원이 옛 조문을 적용했다는 표시만으로 소멸이 섰다. -/
