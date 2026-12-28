@@ -220,6 +220,13 @@
      "src": "s12",
      "quote": "피고인이 법정이자율을 초과하여 받은 1억 8,747만 원의 이자",
      "prop": "w.side = some .taker"
+    },
+    {
+     "name": "f6",
+     "src": "s21",
+     "quote": "법정이자율을 초과하는 이자를 수령함으로써 해당 금전의 소유권은 피고인에게 귀속되는 것이고",
+     "prop": "w.asset = some .tangible ∨ w.asset = some .account",
+     "note": "금전으로 받았다는 것만 옮겼다. 현금인지 송금인지는 적혀 있지 않다. 소유권 귀속은 다툼이라 받지 않았다."
     }
    ],
    "assessments": [],
@@ -231,9 +238,9 @@
    "unproved_reason": "이자를 몰수할 수 없는 때라는 구절이 없다. 또 원심은 초과 이자가 민사상 반환 대상이라 실질적으로 귀속되지 않았다고 보았고 이 법원이 소유권 귀속을 들어 달리 판단했으므로(s21, s26), w.flow = some .toDefendant를 받으면 그 다툼을 전제로 받는 셈이어서 넣지 않았다. 범죄행위에 의하여 생긴 재산으로서 대상에 든다는 부분만 증명한다.",
    "partial": {
     "goal": "ObjectOk w ∧ NexusOk w",
-    "proof": "refine ⟨?_, Or.inl hf.f3⟩\nsimp [ObjectOk, hf.f1, PocaObject, MajorCrime, hf.f2, hf.f4]"
+    "proof": "have hp : PocaProperty w := by rcases hf.f6 with h | h <;> exact ⟨_, h, by simp⟩\nrefine ⟨?_, Or.inl hf.f3⟩\nsimp [ObjectOk, hf.f1, PocaObject, hp, MajorCrime, hf.f2, hf.f4]"
    },
-   "model": "basis := .poca\npredicate := some .listed\ncrimeFact := some .convicted\nlink := some .acquired\nside := some .taker",
+   "model": "basis := .poca\npredicate := some .listed\ncrimeFact := some .convicted\nlink := some .acquired\nside := some .taker\nasset := some .tangible",
    "note": "추징을 명할지는 환송심이 정한다(s25).",
    "same_case_doctrine": []
   }

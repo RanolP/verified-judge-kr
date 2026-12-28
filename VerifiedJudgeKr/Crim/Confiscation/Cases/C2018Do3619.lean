@@ -46,8 +46,14 @@ structure Findings (w : World) : Prop where
   /-- [s26] 원문: "피고인으로부터 임의제출받아 압수한" -/
   f9 : w.state = some .present
 
-theorem holding (w : World) (hf : Findings w) : Confiscable w := by
-  simp [Confiscable, InForce, ObjectOk, PocaObject, MajorCrime, OwnerOk, NexusOk, VictimBar, SpecialExcludes,
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s16] 원문: "취득한 비트코인은 재산적 가치가 있는 무형의 재산이라고 보아야 한다" -/
+  a1 : w.hasValue
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Confiscable w := by
+  have hp : PocaProperty w := ⟨.virtual, hf.f3, fun _ => ha.a1⟩
+  simp [Confiscable, InForce, ObjectOk, PocaObject, hp, MajorCrime, OwnerOk, NexusOk, VictimBar, SpecialExcludes,
     hf.f1, hf.f2, hf.f4, hf.f5, hf.f6, hf.f7, hf.f8, hf.f9]
 
 #assert_no_extra_axioms holding
@@ -62,10 +68,11 @@ def model : World :=
     link := some .acquired
     sourceCrime := some .other
     owner := some .defendant
-    state := some .present }
+    state := some .present
+    hasValue := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

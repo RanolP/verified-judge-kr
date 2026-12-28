@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 이자를 몰수할 수 없는 때라는 구절이 없다. 또 원심은 초과 이자가 민사상 반환 대상이라 실질적으로 귀속되지 않았다고 보았고 이 법원이 소유권 귀속을 들어 달리 판단했으므로(s21, s26), w.flow = some .toDefendant를 받으면 그 다툼을 전제로 받는 셈이어서 넣지 않았다. 범죄행위에 의하여 생긴 재산으로서 대상에 든다는 부분만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "구 범죄수익은닉규제법에 정한 중대범죄" -/
   f1 : w.basis = .poca
@@ -37,11 +37,14 @@ structure Findings (w : World) : Prop where
   f4 : w.link = some .acquired
   /-- [s12] 원문: "피고인이 법정이자율을 초과하여 받은 1억 8,747만 원의 이자" -/
   f5 : w.side = some .taker
+  /-- [s21] 원문: "법정이자율을 초과하는 이자를 수령함으로써 해당 금전의 소유권은 피고인에게 귀속되는 것이고" -/
+  f6 : w.asset = some .tangible ∨ w.asset = some .account
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ NexusOk w := by
+  have hp : PocaProperty w := by rcases hf.f6 with h | h <;> exact ⟨_, h, by simp⟩
   refine ⟨?_, Or.inl hf.f3⟩
-  simp [ObjectOk, hf.f1, PocaObject, MajorCrime, hf.f2, hf.f4]
+  simp [ObjectOk, hf.f1, PocaObject, hp, MajorCrime, hf.f2, hf.f4]
 
 #assert_no_extra_axioms partial_holding
 
@@ -52,10 +55,11 @@ def model : World :=
     predicate := some .listed
     crimeFact := some .convicted
     link := some .acquired
-    side := some .taker }
+    side := some .taker
+    asset := some .tangible }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -479,6 +479,12 @@
      "src": "s25",
      "quote": "피해자들로부터 자신 또는 공범들의 계좌와 전혀 무관한 제3자 명의의 계좌로 송금받는",
      "prop": "w.fromVictim = some true"
+    },
+    {
+     "name": "f7",
+     "src": "s25",
+     "quote": "피해자들로부터 자신 또는 공범들의 계좌와 전혀 무관한 제3자 명의의 계좌로 송금받는",
+     "prop": "w.asset = some .account"
     }
    ],
    "assessments": [],
@@ -491,9 +497,9 @@
    "unproved_reason": "피고인별로 얼마가 귀속됐는지(각 판시 금액이라고만 했다)와 몰수할 수 없는 때라는 구절이 없다. 대상에 들고 피해자로부터 취득했어도 막히지 않는다는 부분만 증명한다.",
    "partial": {
     "goal": "ObjectOk w ∧ NexusOk w ∧ ¬ VictimBar w",
-    "proof": "refine ⟨?_, Or.inl hf.f2, ?_⟩\n· simp [ObjectOk, hf.f1, PocaObject, MajorCrime, hf.f3, hf.f4]\n· simp [VictimBar, hf.f5]"
+    "proof": "have hp : PocaProperty w := ⟨_, hf.f7, by simp⟩\nrefine ⟨?_, Or.inl hf.f2, ?_⟩\n· simp [ObjectOk, hf.f1, PocaObject, hp, MajorCrime, hf.f3, hf.f4]\n· simp [VictimBar, hf.f5]"
    },
-   "model": "basis := .poca\ncrimeFact := some .convicted\npredicate := some .listed\nlink := some .acquired\nsourceCrime := some .organization\nfromVictim := some true",
+   "model": "basis := .poca\ncrimeFact := some .convicted\npredicate := some .listed\nlink := some .acquired\nsourceCrime := some .organization\nfromVictim := some true\nasset := some .account",
    "note": "피고인 3처럼 범죄단체 가입·활동죄가 인정되고 추징이 선고된 피고인을 두고 옮겼다. 결론은 원심 판단을 소개한 문장이고 이 법원이 s53에서 수긍했다.",
    "same_case_doctrine": [
     "organization_not_barred"

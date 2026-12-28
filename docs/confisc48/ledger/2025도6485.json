@@ -201,7 +201,7 @@
    "unproved_reason": "현금이 누구의 소유인지(피고인·공범자의 것인지, 제3자의 것인지)를 말하는 구절이 없어 OwnerOk를 끌어낼 수 없다. 사위와 공모했다는 말은 공소사실 요지(s9)에만 있다. 소유를 뺀 나머지 핵심 요건만 증명한다.",
    "partial": {
     "goal": "ObjectOk w ∧ NexusOk w ∧ w.state = some .present ∧ ¬ VictimBar w",
-    "proof": "refine ⟨?_, Or.inl hf.f2, hf.f4, ?_⟩\n· simp [ObjectOk, hf.f1, PocaObject, hf.f5]\n· simp [VictimBar, hf.f6]"
+    "proof": "have hp : PocaProperty w := ⟨_, hf.f3, by simp⟩\nrefine ⟨?_, Or.inl hf.f2, hf.f4, ?_⟩\n· simp [ObjectOk, hf.f1, PocaObject, hp, hf.f5]\n· simp [VictimBar, hf.f6]"
    },
    "model": "basis := .poca\ncrimeFact := some .convicted\nasset := some .tangible\nstate := some .present\nlink := some .concealed\nsourceCrime := some .organization",
    "note": "추징이 아니라 압수된 현금의 몰수가 쟁점이다. 몰수를 명할지는 환송심이 정한다(s18).",

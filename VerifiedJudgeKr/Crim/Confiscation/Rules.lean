@@ -51,7 +51,7 @@ inductive Asset
   | record
   /-- 계좌로 송금·이체받은 돈(예금채권). -/
   | account
-  /-- 가상자산 등 재산적 가치가 있는 무형의 재산. -/
+  /-- 가상자산 등 무형의 재산. 재산적 가치가 있는지는 `hasValue`로 따로 받는다. -/
   | virtual
   /-- 빌려 받은 돈의 원금. -/
   | loanPrincipal
@@ -296,6 +296,8 @@ structure World where
   proceedsWhole : Prop
   /-- [평가] 행위일을 판결문이 적지 않았으나 장기 3년 이상 기준이 적용되는 범죄다. -/
   heavyApplies : Prop
+  /-- [평가] 물건도 예금도 아닌 재산(가상자산, 이익)에 재산적 가치가 인정된다. -/
+  hasValue : Prop
   /-- [평가] 몰수가 비례의 원칙에 어긋난다. -/
   disproportionate : Prop
 
@@ -366,15 +368,19 @@ def MajorCrime (w : World) : Prop :=
   | some .neither => False
   | none => False
 
-/-- 범죄수익은닉규제법 제8조 제1항 각 호.
+/-- 범죄수익은닉규제법의 재산이다. 유체물에 한하지 않는다.
+[법리] 재산적 가치가 인정되면 무형재산도 든다(2018도3619). 재산의 종류를 판결문에서 옮기지 못했으면 서지 않는다. -/
+def PocaProperty (w : World) : Prop :=
+  ∃ a, w.asset = some a ∧ (a = .virtual ∨ a = .benefit → w.hasValue)
+
+/-- 범죄수익은닉규제법 제8조 제1항 각 호의 재산(`PocaProperty`)이다.
 [법리] 범죄행위에 의하여 생긴 재산에는 그 범죄행위로 취득한 재산도 든다(2004도5652).
-[법리] 재산적 가치가 인정되면 무형재산도 든다(2018도3619).
 제2조 제2호 나목의 죄에 관계된 자금·재산과 제3호·제4호의 은닉·수수 범죄에 관계된 재산은 중대범죄를 다시 묻지 않는다.
 제2조 제1호의 "재산상의 부정한 이익을 취득할 목적"은 따로 요건으로 두지 않았다(한계). -/
 def PocaObject (w : World) : Prop :=
-  (MajorCrime w ∧ (w.link = some .generated ∨ w.link = some .acquired ∨ w.link = some .reward ∨
+  PocaProperty w ∧ ((MajorCrime w ∧ (w.link = some .generated ∨ w.link = some .acquired ∨ w.link = some .reward ∨
     w.link = some .derived ∨ w.link = some .exchanged ∨ w.link = some .bribeTaken ∨ w.link = some .fee ∨
-    w.link = some .drugProceeds)) ∨ w.link = some .listedFund ∨ w.link = some .concealed
+    w.link = some .drugProceeds)) ∨ w.link = some .listedFund ∨ w.link = some .concealed)
 
 /-- 빌려 받은 돈의 원금이 아니다.
 [법리] 금품을 무상으로 빌려 받은 것이 이익이면 몰수·추징의 대상은 원금이 아니라 금융이익 상당액이다
@@ -683,6 +689,7 @@ def World.base : World where
   nothingPassed := False
   proceedsWhole := False
   heavyApplies := False
+  hasValue := False
   disproportionate := False
 
 /-! ## 날짜 경계와 반례 -/
@@ -691,10 +698,10 @@ section Checks
 
 /-- 범죄수익은닉규제법: 별표에 없는 장기 3년 이상의 죄로 취득한 재산. 날짜만 바꾼다. -/
 private def heavyOn (d : Date) : World :=
-  { World.base with basis := .poca, crimeDate := some d, predicate := some .heavy, link := some .acquired }
+  { World.base with basis := .poca, crimeDate := some d, asset := some .tangible, predicate := some .heavy, link := some .acquired }
 
 /-- 2022. 1. 4.의 행위는 들고 2022. 1. 3.의 행위는 들지 않는다. -/
-example : ObjectOk (heavyOn 20220104) := by simp [ObjectOk, PocaObject, MajorCrime, heavyOn]
+example : ObjectOk (heavyOn 20220104) := by simp [ObjectOk, PocaObject, PocaProperty, MajorCrime, heavyOn]
 example : ¬ ObjectOk (heavyOn 20220103) := by simp [ObjectOk, PocaObject, MajorCrime, heavyOn]
 
 /-- 행위일을 모르면 어느 쪽도 정해지지 않는다(규칙이 침묵을 부정으로 읽지 않는다). -/
@@ -764,7 +771,27 @@ example : ObjectOk { World.base with
       predicate := some .listed
       asset := some .account
       link := some .acquired } := by
-  simp [ObjectOk, PocaObject, MajorCrime]
+  simp [ObjectOk, PocaObject, PocaProperty, MajorCrime]
+
+/-- 범죄로 취득해 압수된 무형의 재산. 재산적 가치가 인정되지 않거나 무엇인지 모르면 몰수할 수 있다고 나오지 않는다.
+전에는 재산의 종류를 묻지 않아 둘 다 몰수할 수 있다고 나왔다. -/
+private def intangible (a : Option Asset) (v : Prop) : World :=
+  { World.base with
+      basis := .poca
+      asset := a
+      hasValue := v
+      predicate := some .listed
+      link := some .acquired
+      owner := some .defendant
+      crimeFact := some .convicted
+      state := some .present }
+example : Confiscable (intangible (some .virtual) True) := by
+  simp [Confiscable, intangible, World.base, InForce, ObjectOk, PocaObject, PocaProperty, MajorCrime, OwnerOk, NexusOk,
+    VictimBar, SpecialExcludes]
+example : ¬ Confiscable (intangible (some .virtual) False) := by
+  simp [Confiscable, intangible, ObjectOk, PocaObject, PocaProperty]
+example : ¬ Confiscable (intangible none True) := by
+  simp [Confiscable, intangible, ObjectOk, PocaObject, PocaProperty]
 
 /-- 세 사람이 함께 100만 원을 받고 몫을 모르면 333,333원씩이다(원 미만 버림). 마약류의 가액은 나누지 않는다. -/
 private def three (b : Basis) (o : Won) : World :=

@@ -68,6 +68,7 @@
   "salePriceFits",
   "nothingPassed",
   "heavyApplies",
+  "hasValue",
   "disproportionate"
  ],
  "rule_predicates": [
@@ -79,6 +80,7 @@
   "Provided",
   "Obtained",
   "MajorCrime",
+  "PocaProperty",
   "PocaObject",
   "NotPrincipal",
   "ObjectOk",

@@ -257,16 +257,24 @@
      "prop": "w.state = some .present"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "취득한 비트코인은 재산적 가치가 있는 무형의 재산이라고 보아야 한다",
+     "prop": "w.hasValue",
+     "note": "비트코인에 재산적 가치가 있다는 판단만 받았다. 무형재산이 몰수 대상에 든다는 것은 규칙(PocaProperty)이 정한다. 법원은 s18·s19의 사실을 이유로 들었으나 그 사실에서 재산적 가치를 끌어내는 규칙은 없다."
+    }
+   ],
    "doctrines_used": [
     "intangible",
     "acquired_included"
    ],
    "status": "proved",
    "goal": "Confiscable w",
-   "proof": "simp [Confiscable, InForce, ObjectOk, PocaObject, MajorCrime, OwnerOk, NexusOk, VictimBar, SpecialExcludes,\n  hf.f1, hf.f2, hf.f4, hf.f5, hf.f6, hf.f7, hf.f8, hf.f9]",
-   "model": "basis := .poca\nasset := some .virtual\ncrimeFact := some .convicted\npredicate := some .listed\nlink := some .acquired\nsourceCrime := some .other\nowner := some .defendant\nstate := some .present",
-   "note": "몫은 몰수된 191.32333418비트코인이다. 압수한 나머지 비트코인과 추징한 현금은 다른 몫이다. 무형이라는 다툼은 규칙이 재산의 종류를 묻지 않는다는 것으로만 들어 있다. 범행일이 판결문에 없어 시행일은 확인하지 못했다.",
+   "proof": "have hp : PocaProperty w := ⟨.virtual, hf.f3, fun _ => ha.a1⟩\nsimp [Confiscable, InForce, ObjectOk, PocaObject, hp, MajorCrime, OwnerOk, NexusOk, VictimBar, SpecialExcludes,\n  hf.f1, hf.f2, hf.f4, hf.f5, hf.f6, hf.f7, hf.f8, hf.f9]",
+   "model": "basis := .poca\nasset := some .virtual\ncrimeFact := some .convicted\npredicate := some .listed\nlink := some .acquired\nsourceCrime := some .other\nowner := some .defendant\nstate := some .present\nhasValue := True",
+   "note": "몫은 몰수된 191.32333418비트코인이다. 압수한 나머지 비트코인과 추징한 현금은 다른 몫이다. 다툰 점(무형의 비트코인이 몰수 대상인가)은 가상자산이라는 사실(f3), 재산적 가치가 있다는 판단(a1), 무형재산도 든다는 규칙으로 들어 있다. 그 규칙은 이 판결이 세운 법리다. 범행일이 판결문에 없어 시행일은 확인하지 못했다.",
    "same_case_doctrine": [
     "intangible"
    ]

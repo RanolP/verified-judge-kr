@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 피고인별로 얼마가 귀속됐는지(각 판시 금액이라고만 했다)와 몰수할 수 없는 때라는 구절이 없다. 대상에 들고 피해자로부터 취득했어도 막히지 않는다는 부분만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s52] 원문: "제2호 (가)목, 제8조 제1항, 제10조 제1항에 의하여" -/
   f1 : w.basis = .poca
@@ -39,11 +39,14 @@ structure Findings (w : World) : Prop where
   f5 : w.sourceCrime = some .organization
   /-- [s25] 원문: "피해자들로부터 자신 또는 공범들의 계좌와 전혀 무관한 제3자 명의의 계좌로 송금받는" -/
   f6 : w.fromVictim = some true
+  /-- [s25] 원문: "피해자들로부터 자신 또는 공범들의 계좌와 전혀 무관한 제3자 명의의 계좌로 송금받는" -/
+  f7 : w.asset = some .account
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ NexusOk w ∧ ¬ VictimBar w := by
+  have hp : PocaProperty w := ⟨_, hf.f7, by simp⟩
   refine ⟨?_, Or.inl hf.f2, ?_⟩
-  · simp [ObjectOk, hf.f1, PocaObject, MajorCrime, hf.f3, hf.f4]
+  · simp [ObjectOk, hf.f1, PocaObject, hp, MajorCrime, hf.f3, hf.f4]
   · simp [VictimBar, hf.f5]
 
 #assert_no_extra_axioms partial_holding
@@ -56,10 +59,11 @@ def model : World :=
     predicate := some .listed
     link := some .acquired
     sourceCrime := some .organization
-    fromVictim := some true }
+    fromVictim := some true
+    asset := some .account }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

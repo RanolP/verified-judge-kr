@@ -42,8 +42,9 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ NexusOk w ∧ w.state = some .present ∧ ¬ VictimBar w := by
+  have hp : PocaProperty w := ⟨_, hf.f3, by simp⟩
   refine ⟨?_, Or.inl hf.f2, hf.f4, ?_⟩
-  · simp [ObjectOk, hf.f1, PocaObject, hf.f5]
+  · simp [ObjectOk, hf.f1, PocaObject, hp, hf.f5]
   · simp [VictimBar, hf.f6]
 
 #assert_no_extra_axioms partial_holding
