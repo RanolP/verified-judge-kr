@@ -28,7 +28,7 @@
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2019. 4. 5. 선고 2018나2050216 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s4",
@@ -176,14 +176,34 @@
     "src": "s9",
     "quote": "명절 휴가비는 통상임금에 포함되지 않는다고 판단하였다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f8",
+     "src": "s3",
+     "quote": "서울고법 2019. 4. 5. 선고",
+     "prop": "w.lowerRuling = some 20190405"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.parallel = none"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "old_until_2024"
+   ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "명절 휴가비의 지급 조건과 근로 기간의 날짜를 말하는 구절이 없고 결론만 있다.",
+   "unproved_reason": "명절 휴가비의 지급 조건을 말하는 구절이 없고 결론만 있다.",
    "note": "원심 판단이고 s10에서 수긍했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "model": "lowerRuling := some 20190405",
+   "partial": {
+    "goal": "OldDoctrine w",
+    "proof": "exact ⟨Or.inr ⟨_, hf.f8, by decide⟩, by simp [hf.f9]⟩"
+   }
   },
   {
    "id": "2019다230899-3",

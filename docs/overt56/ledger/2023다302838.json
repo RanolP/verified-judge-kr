@@ -432,33 +432,24 @@
      "src": "s63",
      "quote": "통상임금의 750%를 격월, 설·추석, 하기휴가에 분할 지급하도록",
      "prop": "w.basePayShare = some true"
-    },
-    {
-     "name": "f7",
-     "src": "s66",
-     "quote": "이 사건 상여금이 요구하는 근무일수 15일은 각 기준기간에 해당하는 소정근로일수에 미치지 아니하므로",
-     "prop": "∃ s, w.schedDays = some s ∧ 15 < s",
-     "note": "소정근로일수의 수치는 없고 15일보다 많다는 것만 적혀 있다. 원심이 든 이유는 조건 성취가 불확실하다는 것이어서(s61) 이 대소는 다툰 점이 아니다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "regular_any_interval",
     "regular_bonus",
-    "no_fixity_2024",
-    "over_sched_days"
+    "no_fixity_2024"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "지급 대상이 근로자 전부라는 구절이 없어 일률성이 서지 않는다. 지급률과 시기(s63), 제외되는 사람(s65)만 적혀 있고 \"일률적으로\"는 결론 문장(s68)에만 있다. 소정근로의 대가인 정기상여금이라는 점, 근무일수 조건이 소정근로일수 이내라는 점, 새 법리의 적용은 부분 증명했다.",
-   "model": "schedule := some .periodic\nparallel := some true\ncondDays := some 15\nbasePayShare := some true\nschedDays := some 40",
+   "unproved_reason": "지급 대상이 근로자 전부라는 구절이 없어 일률성이 서지 않는다. 지급률과 시기(s63), 제외되는 사람(s65)만 적혀 있고 \"일률적으로\"는 결론 문장(s68)에만 있다. 소정근로의 대가인 정기상여금이라는 점, 새 법리의 적용은 부분 증명했다. 15일이 소정근로일수에 미치지 않는다는 것은 대법원의 판단(s66)으로만 있고 소정근로일수의 수치가 없어 받지 않았다.",
+   "model": "schedule := some .periodic\nparallel := some true\ncondDays := some 15\nbasePayShare := some true",
    "partial": {
-    "goal": "RegularBonus w ∧ ¬ OverSchedDays w ∧ NewDoctrine w",
-    "proof": "refine ⟨⟨hf.f6, hf.f1⟩, ?_, Or.inr hf.f2⟩\nrintro ⟨c, s, hc, hs, h⟩\nobtain ⟨s', hs', h'⟩ := hf.f7\nrw [hf.f3] at hc; cases hc\nrw [hs] at hs'; cases hs'\nexact absurd h (Nat.not_lt.mpr (Nat.le_of_lt h'))"
+    "goal": "RegularBonus w ∧ NewDoctrine w",
+    "proof": "exact ⟨⟨hf.f6, hf.f1⟩, Or.inr hf.f2⟩"
    },
    "same_case_doctrine": [
     "no_fixity_2024",
-    "over_sched_days",
     "regular_bonus"
    ]
   }

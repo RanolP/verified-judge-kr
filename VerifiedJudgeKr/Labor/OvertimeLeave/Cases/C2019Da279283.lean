@@ -22,33 +22,24 @@ namespace I1
 법원의 결론: 1년 근로에 따른 연차휴가권(또는 그 수당 청구권)이 생겼다
 [s30] 원문: "피고는 원고에게 연차휴가수당을 지급할 의무가 있다"
 
-**미증명** (no_facts): 휴가권 발생(LeaveAccrued)에 필요한 출근율을 말하는 구절이 없다. 판결은 연차휴가 21일이 있었다는 것을 전제로 하고 출근일수나 비율을 적지 않았다.
+**미증명** (no_facts): 휴가권 발생(LeaveAccrued)에 필요한 출근율을 말하는 구절이 없다. 판결은 연차휴가 21일이 있었다는 것을 전제로 하고 출근일수나 비율을 적지 않았다. 서면 통보를 하였다는 사정이 보이지 않는다는 사실(s32)은 있으나 이를 담는 원자 필드가 없다. promoted61은 조치를 다 했는지라는 다툰 점 자체여서 옮기지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "미사용 연차휴가 중 10일" -/
   f1 : w.unused = some true
   /-- [s24] 원문: "2016년도 연차휴가 사용 기간의 말일인 2016. 12. 31." -/
   f2 : w.lapsed = some true
-  /-- [s32] 원문: "피고가 휴가 사용 가능 기간이 끝나기 2개월 전까지 휴가의 사용 시기를 정하여 원고에게 서면으로 통보하였다는 사정이 보이지 아니한다" -/
-  f3 : w.promoted61 = some false
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.unused = some true ∧ w.lapsed = some true ∧ w.promoted61 ≠ some true := by
-  exact ⟨hf.f1, hf.f2, by simp [hf.f3]⟩
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     unused := some true
-    lapsed := some true
-    promoted61 := some false }
+    lapsed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

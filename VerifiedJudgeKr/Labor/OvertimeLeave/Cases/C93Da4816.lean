@@ -59,33 +59,8 @@ namespace I2
 법원의 결론: 연장근로 가산임금을 지급할 의무가 없다
 [s9] 원문: "원고들의 시간외근로에 관한 주장을 배척하고 있다"
 
-**미증명** (no_facts): 연장근로가 아니라고 하려면 1주의 근로시간도 있어야 하는데 판결문에 1주의 근로시간이나 근무일수가 없다. 갱내 근로여서 기준근로시간이 더 짧은 근로자(shorterLimit)인지도 문제인데, 판결문은 단체협약의 1일 6시간만 말하고 구 근로기준법 제43조는 참조조문에만 있다. 1일 8시간을 넘지 않는다는 부분만 증명했다.
+**미증명** (other): 순환: 다툼은 입출갱·휴식시간을 뺀 하루 실근로시간이 얼마인지다(s9, s10). 6시간에 미달한다는 인정을 받으면 다툰 점이 전제에 들어간다. 1주의 근로시간도 판결문에 없고, 갱내 근로여서 기준근로시간이 더 짧은 근로자인지도 적혀 있지 않다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "위 취업회에 소요되는 약 10분을 근로시간에 포함하더라도 단체협약 소정의 1일 근로시간인 6시간에 미달한다" -/
-  f1 : ∃ m, w.dayMin = some m ∧ m < 360
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ OverDay w := by
-  rintro ⟨m, hm, hlt⟩
-  obtain ⟨n, hn, hle⟩ := hf.f1
-  rw [hm] at hn
-  cases hn
-  exact absurd (Nat.lt_trans hlt hle) (by decide)
-
-#assert_no_extra_axioms partial_holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    dayMin := some 350 }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

@@ -165,25 +165,13 @@
     "src": "s9",
     "quote": "원고들의 시간외근로에 관한 주장을 배척하고 있다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s9",
-     "prop": "∃ m, w.dayMin = some m ∧ m < 360",
-     "quote": "위 취업회에 소요되는 약 10분을 근로시간에 포함하더라도 단체협약 소정의 1일 근로시간인 6시간에 미달한다",
-     "note": "6시간 = 360분. 실제 작업시간에 관한 원심의 인정을 대법원이 정당하다고 했다(s10)."
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "연장근로가 아니라고 하려면 1주의 근로시간도 있어야 하는데 판결문에 1주의 근로시간이나 근무일수가 없다. 갱내 근로여서 기준근로시간이 더 짧은 근로자(shorterLimit)인지도 문제인데, 판결문은 단체협약의 1일 6시간만 말하고 구 근로기준법 제43조는 참조조문에만 있다. 1일 8시간을 넘지 않는다는 부분만 증명했다.",
-   "model": "dayMin := some 350",
-   "partial": {
-    "goal": "¬ OverDay w",
-    "proof": "rintro ⟨m, hm, hlt⟩\nobtain ⟨n, hn, hle⟩ := hf.f1\nrw [hm] at hn\ncases hn\nexact absurd (Nat.lt_trans hlt hle) (by decide)"
-   },
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 다툼은 입출갱·휴식시간을 뺀 하루 실근로시간이 얼마인지다(s9, s10). 6시간에 미달한다는 인정을 받으면 다툰 점이 전제에 들어간다. 1주의 근로시간도 판결문에 없고, 갱내 근로여서 기준근로시간이 더 짧은 근로자인지도 적혀 있지 않다.",
+   "model": "",
    "same_case_doctrine": []
   }
  ]

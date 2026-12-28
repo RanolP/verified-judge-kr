@@ -618,13 +618,6 @@
      "note": "휴직자, 근속 3개월 미만자, 지급기간의 2분의 1 미만을 근무하고 퇴직한 자에 관한 규정이다. 입사 1개월 미만자에게는 지급하지 않는다."
     },
     {
-     "name": "f3",
-     "src": "s17",
-     "prop": "w.basePayShare = some true",
-     "quote": "상여금 지급일 현재 기본급의 100%를 지급하는 것이나",
-     "note": "기본급의 100%를 연 4회 지급한다는 규정이다. 휴직자 등에 대한 일할 지급은 실제 근로의 양에 따른 변동으로 보지 않는 규칙의 어휘(variesWithActual 주석)를 따랐다."
-    },
-    {
      "name": "f4",
      "src": "s4",
      "prop": "w.lowerRuling = some 19940204",
@@ -643,9 +636,9 @@
     "old_until_2024"
    ],
    "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "옛 법리다. 이 판결은 휴직자 등에게 근무일수에 따라 일할 지급한다는 규정을 고정성을 부정하는 근거로 들었으나, 규칙(Fixed)은 기준급여의 일정 비율로 정한 상여금을 퇴직자 등에게도 근무일수에 비례해 지급하면 고정성이 있다고 한 2012다89399를 따른다. 옮긴 사실에 규칙을 적용하면 소정근로 대가성, 정기성, 고정성이 모두 선다. 실제 근무성적에 따라 달라진다는 구절(variesWithActual)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다. 종래 법리가 적용되는 때라는 부분만 증명했다.",
-   "model": "schedule := some .periodic\nproRata := some true\nbasePayShare := some true\nlowerRuling := some 19940204",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "옛 법리다. 이 판결은 휴직자 등에게 근무일수에 따라 일할 지급한다는 규정을 고정성을 부정하는 근거로 들었으나, 규칙(Fixed)은 기준급여의 일정 비율로 정한 상여금을 퇴직자 등에게도 근무일수에 비례해 지급하면 고정성이 있다고 한 2012다89399를 따른다. 일할 지급(s17)은 규칙에서 고정성을 깨는 사유가 아니어서 부정 결론이 서지 않는다. 실제 근무성적에 따라 달라진다는 구절(variesWithActual)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다. 종래 법리가 적용되는 때라는 부분만 증명했다. 기본급의 100%라는 정함(s17)은 있으나, basePayShare는 실제 근로의 양에 따라 달라지지 않는다는 뜻까지 담고 그 점이 다툼이어서 옮기지 않았다.",
+   "model": "schedule := some .periodic\nproRata := some true\nlowerRuling := some 19940204",
    "partial": {
     "goal": "OldDoctrine w",
     "proof": "exact ⟨Or.inr ⟨_, hf.f4, by decide⟩, by simp [hf.f5]⟩"

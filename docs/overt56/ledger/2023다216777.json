@@ -425,6 +425,13 @@
      "quote": "2023. 1. 13. 선고",
      "prop": "w.parallel = some true",
      "note": "원심이 이 날짜에 통상임금 여부를 판단했고(s24), 대법원은 2024. 12. 19. 선고 판결을 참조하면서(s19) 그 원심판결을 심판했다. 따라서 2024. 12. 19. 당시 이 사건은 통상임금 여부가 다투어져 상고심에 계속 중이었다. 원심판결 표시 문장은 lower로 분류했다."
+    },
+    {
+     "name": "f8",
+     "src": "s39",
+     "quote": "기관 내부평가를 통해 업적·성과 등에 따라 차등 지급하는 성과급",
+     "prop": "w.performance = some true",
+     "note": "이 자체성과급을 기본성과급이라는 이름으로 도입했다(s40)."
     }
    ],
    "assessments": [],
@@ -432,7 +439,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 최소지급분이 기준임금의 200%라고 볼 수 없다고 했을 뿐이고, 최소지급분이 있는지와 그 범위는 환송 후 심리하게 했다.",
-   "model": "schedule := some .periodic\nemployedCond := some true\nparallel := some true",
+   "model": "schedule := some .periodic\nemployedCond := some true\nparallel := some true\nperformance := some true",
    "note": "전년도 임금인 성과급의 최소지급분은 전년도를 기준으로 판단하고 전년도의 통상임금에 넣는다는 법리(s20)를 담을 어휘가 없다.",
    "same_case_doctrine": []
   },

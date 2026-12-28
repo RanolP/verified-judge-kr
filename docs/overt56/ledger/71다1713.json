@@ -168,23 +168,14 @@
      "prop": "w.atNight = some true",
      "quote": "원심이 원고에 대한 야간근로수당으로서 47.97불을 인정한 것",
      "note": "야간근로수당을 인정했으므로 야간근로가 있었다. 야간근로를 했는지는 다투지 않았다."
-    },
-    {
-     "name": "f2",
-     "src": "whole",
-     "prop": "w.headcount = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 야간근로수당을 줄 의무가 있는지가 아니라 그 금액(기본임금을 뺀 가산금만 산정한 것이 맞는지)이다. 규칙에는 야간근로수당의 금액이나 가산율이 없다. NightPremium은 이 다툼의 결론이 아니므로 증명한 것으로 세지 않고 그 요건만 부분으로 증명했다.",
+   "unproved_reason": "다툼은 야간근로수당을 줄 의무가 있는지가 아니라 그 금액(기본임금을 뺀 가산금만 산정한 것이 맞는지)이다. 규칙에는 야간근로수당의 금액이나 가산율이 없다. NightPremium은 이 다툼의 결론이 아니므로 증명하지 않았다.",
    "model": "atNight := some true",
-   "partial": {
-    "goal": "Covered w ∧ w.atNight = some true",
-    "proof": "exact ⟨by intro n h; simp [hf.f2] at h, hf.f1⟩"
-   },
    "same_case_doctrine": []
   },
   {

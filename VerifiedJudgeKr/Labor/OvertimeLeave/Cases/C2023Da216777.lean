@@ -68,7 +68,7 @@ namespace I2
 **미증명** (court_undetermined): 대법원은 최소지급분이 기준임금의 200%라고 볼 수 없다고 했을 뿐이고, 최소지급분이 있는지와 그 범위는 환송 후 심리하게 했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s41] 원문: "기본성과급의 연간지급률은 200%로 전·하반기 각각 100%씩 지급함을 원칙으로 하며" -/
   f1 : w.schedule = some .periodic
@@ -76,16 +76,19 @@ structure Findings (w : World) : Prop where
   f2 : w.employedCond = some true
   /-- [s4] 원문: "2023. 1. 13. 선고" -/
   f3 : w.parallel = some true
+  /-- [s39] 원문: "기관 내부평가를 통해 업적·성과 등에 따라 차등 지급하는 성과급" -/
+  f8 : w.performance = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     schedule := some .periodic
     employedCond := some true
-    parallel := some true }
+    parallel := some true
+    performance := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -128,8 +128,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "옛 법리다. 이 판결은 근속수당이 장기근속자를 우대하는 은혜적 성격이어서 근로의 질과 관계없다고 했으나, 규칙(Recipients.byJob)은 근속기간을 근로와 관련된 기준으로 보아 일률성을 인정한 2012다89399를 따른다. 은혜적 성격이라는 부분은 다툰 점에 대한 법원의 평가여서 전제로 받지 않았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "옛 법리다. 이 판결은 근속수당이 장기근속자를 우대하는 은혜적 성격이어서 근로의 질과 관계없다고 했으나, 규칙(Recipients.byJob)은 근속기간을 근로와 관련된 기준으로 보아 일률성을 인정한 2012다89399를 따른다. 은혜적 성격이라는 부분은 다툰 점에 대한 법원의 평가여서 전제로 받지 않았다. 지급 주기와 소정근로 대가성을 말하는 구절이 없어 규칙이 통상임금이라는 결론까지 내지는 않는다.",
    "model": "recipients := some .byJob",
    "same_case_doctrine": []
   }

@@ -250,13 +250,6 @@
      "prop": "w.lapsed = some true",
      "quote": "2016년도 연차휴가 사용 기간의 말일인 2016. 12. 31.",
      "note": "근로관계는 2017. 5. 31.까지의 근로 인정(s38)으로 보아 그 뒤에도 이어졌고, 사용 기간의 말일이 지났다."
-    },
-    {
-     "name": "f3",
-     "src": "s32",
-     "prop": "w.promoted61 = some false",
-     "quote": "피고가 휴가 사용 가능 기간이 끝나기 2개월 전까지 휴가의 사용 시기를 정하여 원고에게 서면으로 통보하였다는 사정이 보이지 아니한다",
-     "note": "\"조치를 제대로 이행하지 않았다\"는 결론(s29)이 아니라 제61조 제2호의 서면 통보가 없었다는 사실 구절에서 옮겼다."
     }
    ],
    "doctrines_used": [
@@ -264,12 +257,8 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "model": "unused := some true\nlapsed := some true\npromoted61 := some false",
-   "unproved_reason": "휴가권 발생(LeaveAccrued)에 필요한 출근율을 말하는 구절이 없다. 판결은 연차휴가 21일이 있었다는 것을 전제로 하고 출근일수나 비율을 적지 않았다.",
-   "partial": {
-    "goal": "w.unused = some true ∧ w.lapsed = some true ∧ w.promoted61 ≠ some true",
-    "proof": "exact ⟨hf.f1, hf.f2, by simp [hf.f3]⟩"
-   },
+   "model": "unused := some true\nlapsed := some true",
+   "unproved_reason": "휴가권 발생(LeaveAccrued)에 필요한 출근율을 말하는 구절이 없다. 판결은 연차휴가 21일이 있었다는 것을 전제로 하고 출근일수나 비율을 적지 않았다. 서면 통보를 하였다는 사정이 보이지 않는다는 사실(s32)은 있으나 이를 담는 원자 필드가 없다. promoted61은 조치를 다 했는지라는 다툰 점 자체여서 옮기지 않았다.",
    "same_case_doctrine": []
   },
   {
