@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 제재·처분의 사유(위반)가 있다
 [s10] 원문: "개정된 의료법 제52조 제1항 단서에 따라 그 면허를 반드시 취소하여야 할 것이고"
 
-이 판결이 스스로 세운 법리로 증명함: bankrupt_state, law_at_disposition
+이 판결이 스스로 세운 법리로 증명함: bankrupt_state, law_at_disposition, no_discretion
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/

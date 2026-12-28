@@ -66,9 +66,40 @@ namespace I2
 
 법원의 결론: 재량권을 일탈·남용하지 않았다
 [s36] 원문: "제1심판결의 해당 부분 이유 기재와 같으므로 행정소송법 제8조 제2항, 민사소송법 제420조 본문에 의하여 이를 그대로 인용한다"
-
-**미증명** (rule_gap): 재량권 일탈·남용(재량행위인지 포함)은 규칙이 다루지 않는다. 제1심의 이유(기속행위라 일탈·남용 주장은 이유 없다)를 인용했을 뿐 이 판결문에 적은 사실이 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [제1심 서울행정법원 2019-07-11 선고 2019구합54382 · b16] 원문: "피고는 2018. 11. 2. 아래와 같은 처분사유로 원고에 대하여 의사면허 취소처분을 하였다"
+  상급심에서 파기·배척되지 않음: 항소심이 처분의 경위를 제1심판결 이유의 인용으로 대신했다(s16). -/
+  f1 : w.dispDate = some 20181102
+  /-- [제1심 서울행정법원 2019-07-11 선고 2019구합54382 · b11] 원문: "위 판결은 2018. 9. 14. 확정되었다"
+  상급심에서 파기·배척되지 않음: 항소심이 처분의 경위를 제1심판결 이유의 인용으로 대신했다(s16). -/
+  f2 : w.sentenceFinal = some 20180914
+  /-- [제1심 서울행정법원 2019-07-11 선고 2019구합54382 · b10] 원문: "배임수재죄 및 의료법위반죄의 범죄사실로"
+  상급심에서 파기·배척되지 않음: 항소심이 처분의 경위를 제1심판결 이유의 인용으로 대신했다(s16). -/
+  f3 : w.medLawCrime = some true
+  /-- [제1심 서울행정법원 2019-07-11 선고 2019구합54382 · b10] 원문: "징역 1년에 집행유예 2년의 유죄판결을 선고받았다"
+  상급심에서 파기·배척되지 않음: 항소심이 처분의 경위를 제1심판결 이유의 인용으로 대신했다(s16). -/
+  f4 : w.sentence = some .suspended
+
+theorem holding (w : World) (hf : Findings w) : NoDiscretion w := by
+  exact Or.inl (mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4))
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    dispDate := some 20181102
+    sentenceFinal := some 20180914
+    medLawCrime := some true
+    sentence := some .suspended }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

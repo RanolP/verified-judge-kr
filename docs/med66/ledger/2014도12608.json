@@ -201,7 +201,7 @@
     {
      "name": "f1",
      "src": "s13",
-     "quote": "직접 진찰하지 않고, 교도관들이 수용자를 대신하여 피고인의 병원에 찾아오면 종전의 처방전이나 진료기록만 보고",
+     "quote": "교도관들이 수용자를 대신하여 피고인의 병원에 찾아오면 종전의 처방전이나 진료기록만 보고",
      "prop": "w.examined = some false",
      "note": "수용자 본인은 오지 않았고 기록만 보았다는 밑사실에서 옮겼다. '직접 진찰하였다고 볼 수 없다'는 결론 구절(s19)은 쓰지 않았다."
     },
@@ -212,7 +212,9 @@
      "prop": "w.seenBefore = some false"
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "named_patient"
+   ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "순환: 수용자를 진찰하지 않았다는 것은 사실에서 증명되지만, 교도관에게 준 '환자보관용 처방전'이 제17조 제1항의 '증명서'인지가 다투어졌다. docKind := some .certificate는 그 다툼의 결론이고, 문서의 용도·기재로 종류를 정하는 규칙이 없다. 증명서로 보더라도 단서(48시간 안 사망, 같은 의료기관 다른 의사의 대신 교부)에 해당하지 않는다는 사실을 판결문이 말하지 않아 Breach17이 서지 않는다.",
@@ -222,7 +224,9 @@
    },
    "model": "examined := some false\nseenBefore := some false",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "named_patient"
+   ]
   },
   {
    "id": "2014도12608-2",

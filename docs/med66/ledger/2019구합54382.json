@@ -297,7 +297,11 @@
    "proof": "exact mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4)",
    "model": "dispDate := some 20181102\nsentenceFinal := some 20180914\nmedLawCrime := some true\nsentence := some .suspended",
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "same_litigation_doctrine": [
+    "ideal_concurrence"
+   ],
+   "note": "같은 사건의 상고심(2020두32364)이 세운 법리로 증명했으므로 독립한 검증이 아니다."
   },
   {
    "id": "2019구합54382-2",
@@ -346,7 +350,10 @@
    "same_case_doctrine": [],
    "goal": "NoDiscretion w",
    "proof": "exact Or.inl (mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4))",
-   "note": "법원의 이유는 기속행위라 일탈·남용 주장이 이유 없다는 것이다(s42)."
+   "note": "법원의 이유는 기속행위라 일탈·남용 주장이 이유 없다는 것이다(s42). 같은 사건의 상고심(2020두32364)이 세운 법리로 증명했으므로 독립한 검증이 아니다.",
+   "same_litigation_doctrine": [
+    "ideal_concurrence"
+   ]
   }
  ]
 }

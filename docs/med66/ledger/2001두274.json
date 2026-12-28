@@ -115,7 +115,8 @@
    "assessments": [],
    "doctrines_used": [
     "bankrupt_state",
-    "law_at_disposition"
+    "law_at_disposition",
+    "no_discretion"
    ],
    "goal": "MustRevoke w",
    "proof": "exact ⟨20000202, hf.f1, Or.inl ⟨by decide, Or.inr ⟨by decide, ⟨19990904, hf.f2, by decide⟩, hf.f3⟩⟩⟩",
@@ -124,7 +125,8 @@
    "status": "proved",
    "same_case_doctrine": [
     "bankrupt_state",
-    "law_at_disposition"
+    "law_at_disposition",
+    "no_discretion"
    ]
   },
   {

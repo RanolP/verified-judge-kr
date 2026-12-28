@@ -43,7 +43,7 @@ theorem partial_holding (w : World) (hf : Findings w) : SuspGroundMet w → w.me
   rintro ⟨_, g, hg, h⟩
   rw [hf.f2] at hg
   cases hg
-  exact h.2.2
+  exact h.2.2.2
 
 #assert_no_extra_axioms partial_holding
 

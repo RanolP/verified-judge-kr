@@ -99,7 +99,8 @@
     "goal": "OwnAct w",
     "proof": "exact Or.inl hf.f1"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": []
   },
   {
    "id": "91누5044-2",
@@ -124,7 +125,8 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "재량권 일탈·남용은 제반 사정의 종합 판단이라 규칙이 없다. 미숙에서 비롯된 조치라는 점과 불이익의 크기를 견준 판단이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": []
   }
  ]
 }

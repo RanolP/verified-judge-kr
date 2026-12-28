@@ -256,8 +256,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "법원은 그 의사가 이 의원에서 의료행위를 하였다는 점을 인정할 증거가 없다고 했을 뿐(s23) 하지 않았다고 인정하지 않았다. 증거가 없다는 말을 하지 않았다는 사실로 받으면 구절보다 더 말하게 된다. 직접 의료행위를 한 경우가 아니면 중복 개설이 아니라는 데까지만 증명했다.",
    "partial": {
-    "goal": "DupClinic w → w.practicedSecond = some true",
-    "proof": "rintro (⟨_, _, h | h⟩ | ⟨⟨c, hc, h⟩, _⟩)\n· exact h\n· rw [hf.f3] at h; cases h\n· rw [hf.f1] at hc; cases hc; exact absurd h (by decide)"
+    "goal": "DupClinic w → w.practicedSecond = some true ∨ w.ownSecond = some true",
+    "proof": "rintro (⟨_, _, h | h⟩ | ⟨_, h, _⟩ | ⟨⟨c, hc, h⟩, _⟩)\n· exact Or.inl h\n· rw [hf.f3] at h; cases h\n· exact Or.inr h\n· rw [hf.f1] at hc; cases hc; exact absurd h (by decide)"
    }
   }
  ]

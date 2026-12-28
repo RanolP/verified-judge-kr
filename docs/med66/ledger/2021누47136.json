@@ -591,9 +591,12 @@
    "goal": "MustRevoke w",
    "proof": "exact mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4)",
    "model": "dispDate := some 20200728\nsentenceFinal := some 20160512\nmedLawCrime := some true\nsentence := some .suspended",
-   "note": "유예기간이 처분 전에 지난 것(disqEnded)은 법원이 따로 사실로 적은 문장이 없어 옮기지 않았다. 규칙은 이를 묻지 않는다. 명확성·과잉금지 원칙 위반 주장은 규칙 밖이다.",
+   "note": "유예기간이 처분 전에 지난 것(disqEnded)은 법원이 따로 사실로 적은 문장이 없어 옮기지 않았다. 규칙은 이를 묻지 않는다. 명확성·과잉금지 원칙 위반 주장은 규칙 밖이다. 같은 사건의 상고심(2021두62171)이 세운 법리로 증명했으므로 독립한 검증이 아니다.",
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "same_litigation_doctrine": [
+    "occurred_once"
+   ]
   },
   {
    "id": "2021누47136-2",
@@ -645,7 +648,11 @@
    "partial": {
     "goal": "MustRevoke w ∧ NoDiscretion w",
     "proof": "have h : MustRevoke w := mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4)\nexact ⟨h, Or.inl h⟩"
-   }
+   },
+   "same_litigation_doctrine": [
+    "occurred_once"
+   ],
+   "note": "같은 사건의 상고심(2021두62171)이 세운 법리로 증명했으므로 독립한 검증이 아니다."
   },
   {
    "id": "2021누47136-3",

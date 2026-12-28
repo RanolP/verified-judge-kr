@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: fictitious_patient
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "7회에 걸쳐 처방전을 작성하여 공소외 2에게 교부한 행위" -/
   f1 : w.docKind = some .prescription
   /-- [s11] 원문: "허무인 공소외 1 등의 명의로 7회에 걸쳐 처방전을 작성" -/
   f2 : w.fictitious = some true
+  /-- [s11] 원문: "2016. 4. 30.경부터 2016. 7. 22.경까지" -/
+  f3 : w.actDate = some 20160722
 
 theorem holding (w : World) (hf : Findings w) : Breach17 w := by
-  exact breach17_of_prescription w hf.f1 (Or.inr (Or.inr (Or.inl hf.f2)))
+  exact breach17_of_prescription w hf.f1 hf.f3 (by decide) (Or.inr (Or.inl hf.f2))
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : Breach17 w := by
 def model : World :=
   { World.base with
     docKind := some .prescription
-    fictitious := some true }
+    fictitious := some true
+    actDate := some 20160722 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

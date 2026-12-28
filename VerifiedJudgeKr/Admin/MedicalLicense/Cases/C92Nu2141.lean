@@ -61,32 +61,30 @@ namespace I2
 법원의 결론: 제재·처분의 사유(위반)가 있다
 [s11] 원문: "위에 지적한 사항 외에는그 사실인정과 법률판단에 잘못이 있음을 발견할 수 없고"
 
-이 판결이 스스로 세운 법리로 증명함: excess_billing
+**미증명** (vocab_gap): 순환: 하지 않은 물리치료비를 청구한 사실은 옮겼지만, 그것이 품위를 심하게 손상시키는 행위(제1호, 시행령 제21조 제1항 제4호)인지가 이 쟁점의 결론이고 원자 사실로 풀 규칙이 없다. 처분이 제1호를 들었다는 구절도 원심의 평가 문장에만 있다. 의료인 자신의 행위라는 데까지만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 개업의사로서" -/
   f1 : w.actor = some .self
-  /-- [s8] 원문: "이는 의료법 제53조 제1항 제1호, 같은법시행령 제21조 제1항 제4호에 해당하여 자격정지처분의 대상이 되나" -/
-  f2 : w.ground = some .dignity
   /-- [s8] 원문: "그 사고운전자에게 청구하면서 실제 하지도 아니한 물리치료비를 청구하는 등" -/
   f3 : w.billedUnperformed = some true
 
-theorem holding (w : World) (hf : Findings w) : SuspGroundMet w := by
-  exact ⟨Or.inl hf.f1, _, hf.f2, by simp [GroundMet, hf.f3]⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : OwnAct w ∧ w.billedUnperformed = some true := by
+  exact ⟨Or.inl hf.f1, hf.f3⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     actor := some .self
-    ground := some .dignity
     billedUnperformed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -305,7 +305,7 @@
    "unproved_reason": "순환: 이 사건 검사가 의료행위인지가 유일한 다툼이고, ¬ medicalAct를 전제로 받으면 법원의 결론을 그대로 받는 것이다. 비접촉 측정이라 위해 우려가 없고 측정이 기계적이라는 밑사실을 담을 원자 필드가 없다. 처분사유가 서려면 의료행위여야 한다는 것까지만 증명했다.",
    "partial": {
     "goal": "SuspGroundMet w → w.medicalAct",
-    "proof": "rintro ⟨_, g, hg, h⟩\nrw [hf.f2] at hg\ncases hg\nexact h.2.2"
+    "proof": "rintro ⟨_, g, hg, h⟩\nrw [hf.f2] at hg\ncases hg\nexact h.2.2.2"
    },
    "model": "dispDate := some 20080519\nground := some .delegate\nactDate := some 20061201\nordered := some true\nhelper := some .layperson",
    "same_case_doctrine": []

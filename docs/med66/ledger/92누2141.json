@@ -149,29 +149,26 @@
      "note": "같은 문장이 진료비를 과다하게 청구한 사람을 원고로 적는다"
     },
     {
-     "name": "f2",
-     "src": "s8",
-     "quote": "이는 의료법 제53조 제1항 제1호, 같은법시행령 제21조 제1항 제4호에 해당하여 자격정지처분의 대상이 되나",
-     "prop": "w.ground = some .dignity",
-     "note": "둘째 처분사유의 근거 조문이다"
-    },
-    {
      "name": "f3",
      "src": "s8",
      "quote": "그 사고운전자에게 청구하면서 실제 하지도 아니한 물리치료비를 청구하는 등",
      "prop": "w.billedUnperformed = some true"
     }
    ],
-   "model": "actor := some .self\nground := some .dignity\nbilledUnperformed := some true",
-   "status": "proved",
-   "goal": "SuspGroundMet w",
-   "proof": "exact ⟨Or.inl hf.f1, _, hf.f2, by simp [GroundMet, hf.f3]⟩",
+   "model": "actor := some .self\nbilledUnperformed := some true",
+   "status": "unproved",
    "doctrines_used": [
     "excess_billing"
    ],
    "same_case_doctrine": [
     "excess_billing"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 하지 않은 물리치료비를 청구한 사실은 옮겼지만, 그것이 품위를 심하게 손상시키는 행위(제1호, 시행령 제21조 제1항 제4호)인지가 이 쟁점의 결론이고 원자 사실로 풀 규칙이 없다. 처분이 제1호를 들었다는 구절도 원심의 평가 문장에만 있다. 의료인 자신의 행위라는 데까지만 증명했다.",
+   "partial": {
+    "goal": "OwnAct w ∧ w.billedUnperformed = some true",
+    "proof": "exact ⟨Or.inl hf.f1, hf.f3⟩"
+   }
   },
   {
    "id": "92누2141-3",

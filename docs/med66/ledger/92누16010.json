@@ -111,7 +111,8 @@
     "goal": "OwnAct w ∧ Breach17Body w",
     "proof": "exact ⟨Or.inl hf.f1, ⟨_, hf.f2⟩, Or.inl hf.f3⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": []
   },
   {
    "id": "92누16010-2",
@@ -142,7 +143,8 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "원고가 환자를 진찰했다는 사실은 있다. 그러나 규칙에서 ¬ Breach17은 그 진찰이 전화 통화만이 아니었다는 사실(phoneOnly = some false)이나 전에 대면 진찰한 사실까지 요구하고, 판결문은 이를 따로 말하지 않는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": []
   },
   {
    "id": "92누16010-3",
@@ -166,7 +168,8 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "재량권 일탈·남용은 제반 사정의 종합 판단이라 규칙이 없다. 병원 업무가 사실상 정지되는 등의 불이익을 견준 판단이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": []
   }
  ]
 }

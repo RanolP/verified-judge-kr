@@ -77,10 +77,11 @@ structure Findings (w : World) : Prop where
   f4 : w.secondClinic = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : DupClinic w → w.practicedSecond = some true := by
-  rintro (⟨_, _, h | h⟩ | ⟨⟨c, hc, h⟩, _⟩)
-  · exact h
+theorem partial_holding (w : World) (hf : Findings w) : DupClinic w → w.practicedSecond = some true ∨ w.ownSecond = some true := by
+  rintro (⟨_, _, h | h⟩ | ⟨_, h, _⟩ | ⟨⟨c, hc, h⟩, _⟩)
+  · exact Or.inl h
   · rw [hf.f3] at h; cases h
+  · exact Or.inr h
   · rw [hf.f1] at hc; cases hc; exact absurd h (by decide)
 
 #assert_no_extra_axioms partial_holding

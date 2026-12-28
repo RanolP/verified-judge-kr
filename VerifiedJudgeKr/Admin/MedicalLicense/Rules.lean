@@ -18,7 +18,8 @@ import VerifiedJudgeKr.Basic
 
 ## 다루지 않는 것
 
-재량처분의 일탈·남용(판례가 제반 사정의 종합이라고 한다), 절차 하자, 벌칙의 형량·고의, 면허 재교부 기간,
+제8조 제1호~제3호와 제65조 제1항 제2호의2·제3호·제6호·제7호(재교부자의 재위반, 면허 조건, 일회용 의료기기, 무자격자 수술 등),
+비대면진료(제34조의2), 재량처분의 일탈·남용(판례가 제반 사정의 종합이라고 한다), 절차 하자, 벌칙의 형량·고의, 면허 재교부 기간,
 건강보험 부당이득 환수(nhi57), 의료과실 손해배상. 사람 검토 전이다.
 -/
 
@@ -37,6 +38,8 @@ inductive SuspGround
   /-- 구 제5호(2007. 4. 11. 전 제53조 제1항 제4호): 의료인 아닌 자에게 의료행위를 하게 하거나 의료인에게 면허 밖 의료행위를
   하게 함. 2020. 12. 29. 법률 제17787호로 삭제(2021. 3. 30. 시행). -/
   | delegate
+  /-- 제4호: 제20조(태아 성 감별 금지) 위반. 2009. 12. 31. 법률 제9906호부터. -/
+  | fetal
   /-- 제6호: 의료기사 아닌 자에게 의료기사 업무를 하게 하거나 의료기사에게 업무 범위를 벗어나게 함. -/
   | technician
   /-- 제7호: 관련 서류 위조·변조나 속임수 등 부정한 방법으로 진료비 거짓 청구. -/
@@ -121,16 +124,19 @@ structure World where
   ordered : Option Bool
   /-- 시킨 상대. -/
   helper : Option Helper
-  /-- 하지 않은 진료·검사·투약·내원을 한 것으로 하여 진료비(요양급여비용 포함)를 청구했다. -/
+  /-- 하지 않은 진료·검사·투약·내원을 한 것처럼 거짓으로 꾸며 진료비(요양급여비용 포함)를 청구했다. 착오로 잘못 청구한 것은
+  여기에 들지 않는다. -/
   billedUnperformed : Option Bool
-  /-- 진료기록부등에 사실과 다른 내용을 적었다. -/
+  /-- 진료기록부등에 사실이 아닌 내용을 알면서 적었다. 오기·오진은 들지 않는다. -/
   chartFalse : Option Bool
   /-- 진료기록부에 적어야 할 의료행위·소견을 적지 않았다. -/
   chartOmitted : Option Bool
   /-- 의료기관 개설자가 될 수 없는 자에게 고용되어 의료행위를 했다. -/
   hiredByUnqualified : Option Bool
-  /-- 태아의 성을 감별하거나 알려 주었다. -/
+  /-- 태아의 성 감별을 목적으로 진찰·검사했다(성감별행위). -/
   fetalSex : Option Bool
+  /-- 태아의 성별을 임신부나 가족 등에게 알려 주었다. -/
+  fetalTold : Option Bool
   -- 문서(제17조, 제17조의2, 2007. 4. 28. 전 제18조 제1항)
   /-- 작성해 내준 문서의 종류. -/
   docKind : Option DocKind
@@ -147,12 +153,14 @@ structure World where
   seenBefore : Option Bool
   /-- 문서의 작성명의(의사의 성명·면허)가 실제로 진찰하고 작성한 의사다. -/
   signerTrue : Option Bool
-  /-- 병명·진단일·치료 내용 등 기재 내용이 사실대로다. -/
+  /-- `some false`는 병명·진단일·치료 내용 등을 사실이 아닌 줄 알면서 적은 것이다. 오기·오진은 들지 않는다. -/
   contentTrue : Option Bool
-  /-- 진료 중이던 환자가 최종 진료 때부터 48시간 안에 사망하여 내준 문서다. -/
+  /-- 진료 중이던 환자가 최종 진료 때부터 48시간 안에 사망하여 내준 진단서나 증명서다(검안서는 들지 않는다). -/
   within48h : Option Bool
   /-- 진찰한 의사가 부득이한 사유로 내줄 수 없어 같은 의료기관의 다른 의사가 진료기록부에 따라 내준 문서다. -/
   chartSubstitute : Option Bool
+  /-- 제17조의2 제2항(2020. 2. 28.부터)의 대리수령 사유가 있는 처방전이다. -/
+  proxyCase : Option Bool
   -- 결격·면허취소
   /-- 유죄로 인정된 죄 가운데 당시 제8조가 열거한 의료 관련 법령 위반죄가 있다. -/
   medLawCrime : Option Bool
@@ -185,6 +193,10 @@ structure World where
   ownClinic : Option Bool
   /-- 같은 의료인이 다른 사람 이름으로 또 다른 의료기관을 열게 하거나 그 경영에 관여했다. -/
   secondClinic : Option Bool
+  /-- 같은 의료인이 자기 이름으로 둘째 의료기관을 또 개설했다. -/
+  ownSecond : Option Bool
+  /-- 둘 이상의 의료인 면허를 가진 사람이 한 장소에 면허 종별에 따른 의원급 의료기관을 함께 연 것이다(제33조 제8항 단서). -/
+  dualSamePlace : Option Bool
   /-- 지배·관리했다는 의료기관 가운데 의료법인 이름으로 개설된 것이 있다. `some false`는 모두 자기나 다른 의료인 이름이라는
   것이다. 사단법인 등 다른 법인 이름이면 적지 않는다(판례가 말하지 않았다). -/
   secondCorp : Option Bool
@@ -229,6 +241,7 @@ def World.base : World where
   chartOmitted := none
   hiredByUnqualified := none
   fetalSex := none
+  fetalTold := none
   docKind := none
   examined := none
   otherName := none
@@ -239,6 +252,7 @@ def World.base : World where
   contentTrue := none
   within48h := none
   chartSubstitute := none
+  proxyCase := none
   medLawCrime := none
   sentence := none
   sentenceFinal := none
@@ -254,6 +268,8 @@ def World.base : World where
   clinicDate := none
   ownClinic := none
   secondClinic := none
+  ownSecond := none
+  dualSamePlace := none
   secondCorp := none
   practicedSecond := none
   laySecond := none
@@ -323,26 +339,37 @@ def WithinLimit (w : World) : Prop :=
 
 /-! ## 직접 진찰: 제17조 제1항, 제17조의2 제1항 (2007. 4. 28. 전 제18조 제1항 "자신이 진찰") -/
 
-/-- 문서를 내준 의사가 환자를 스스로 진찰하지 않았다.
-* 진찰한 일이 없다.
-* [법리] 진찰하지 않은 사람을 대상자로 적었다: 다른 사람 이름(2011도14690)이나 허무인 이름(2020도13899).
+/-- 전화 통화만의 처방을 따지는 시기. 2020. 2. 24. 무렵 시작된 한시적 비대면진료 허용(감염병예방법 등, 원문 확인하지 못함)과
+2026. 12. 24. 시행된 비대면진료 규정(제34조의2, 법률 제21238호) 아래의 전화 진찰은 다루지 않는다. -/
+def PhoneRuleEra (w : World) : Prop := Known w.actDate (· < 20200224)
+
+/-- 진찰하지 않은 사람을 대상 환자로 적었거나, 전화만으로 진찰한 것이 진찰이라고 할 수 없다. 단서가 미치지 않는 갈래다.
+* [법리] 다른 사람 이름(2011도14690)이나 허무인 이름(2020도13899)을 대상자로 적었다.
 * [법리] 전화 통화만으로 진찰했고 그 전에 대면하여 진찰한 적이 없다(2014도9607). 전화라는 사정만으로는 진찰하지 않은
-  것이 아니다(2010도1388). -/
-def NotExamined (w : World) : Prop :=
-  w.examined = some false ∨ w.otherName = some true ∨ w.fictitious = some true ∨
-    (w.phoneOnly = some true ∧ w.seenBefore = some false)
+  것이 아니다(2010도1388). 전에 본 적이 있다는 것은 필요조건일 뿐이어서, 그것으로 "진찰했다"를 끌어내지 않는다. -/
+def NotThatPatient (w : World) : Prop :=
+  w.otherName = some true ∨ w.fictitious = some true ∨
+    (PhoneRuleEra w ∧ w.phoneOnly = some true ∧ w.seenBefore = some false)
+
+/-- 문서를 내준 의사가 대상 환자를 스스로 진찰하지 않았다. -/
+def NotExamined (w : World) : Prop := w.examined = some false ∨ NotThatPatient w
 
 /-- 제17조 제1항 단서. 진단서·검안서·증명서에만 있다. 처방전에는 없다. -/
 def Proviso17 (w : World) : Prop :=
   w.docKind = some .certificate ∧ (w.within48h = some true ∨ w.chartSubstitute = some true)
 
-/-- 본문 위반: 직접 진찰하지 않고 문서를 작성해 내주었다. 단서는 여기서 보지 않는다. -/
+/-- 본문 위반: 직접 진찰하지 않고 문서를 작성해 내주었다. 예외는 여기서 보지 않는다. -/
 def Breach17Body (w : World) : Prop := (∃ k, w.docKind = some k) ∧ NotExamined w
 
-/-- 직접 진찰 의무를 위반했다(단서에도 해당하지 않는다).
-처방전은 단서가 없어 본문 위반이면 위반이다. 2020. 2. 28.부터의 대리수령(제17조의2 제2항)은 받는 사람에 관한
-특례로 보아 진찰 없는 처방을 허용하는 것으로 읽지 않았다. -/
-def Breach17 (w : World) : Prop := Breach17Body w ∧ ¬ Proviso17 w
+/-- 제17조의2 제2항의 대리수령 특례가 걸리지 않는다: 진단서 등이거나, 2020. 2. 28. 전의 처방전이거나, 특례 사유가 없다고
+인정되었다. 특례가 진찰까지 면하는지는 조문에서 분명하지 않아("제1항에도 불구하고") 위반을 세우지 않는 쪽으로 두었다. -/
+def NoProxy (w : World) : Prop :=
+  w.docKind = some .certificate ∨ Known w.actDate (· < 20200228) ∨ w.proxyCase = some false
+
+/-- 직접 진찰 의무를 위반했다. 단서는 진찰하지 않은 갈래에만 미치고, 판결문이 단서 사정을 말하지 않으면
+진단서 등의 위반은 서지 않는다(본문 위반까지만 선다). -/
+def Breach17 (w : World) : Prop :=
+  (∃ k, w.docKind = some k) ∧ NoProxy w ∧ (NotThatPatient w ∨ (w.examined = some false ∧ ¬ Proviso17 w))
 
 /-! ## 의료기관의 중복 개설·운영: 제33조 제8항
 
@@ -355,13 +382,20 @@ def DupOpen (w : World) : Prop :=
 
 /-- [법리] 중복 운영: 둘 이상의 의료기관의 운영을 실질적으로 지배·관리했다(2016도11407, 2018도3672). 2012. 8. 2.부터.
 다른 의료기관이 의료법인 이름이면 그 법인을 탈법 수단으로 악용했다는 사정이 더 있어야 한다(2020도949).
-누구 이름인지 모르면 서지 않는다. 자기 이름의 의료기관이 있을 것은 요건이 아니다. -/
+누구 이름인지 모르면 서지 않는다. 자기 이름의 의료기관이 있을 것은 요건이 아니다.
+단서(복수면허자의 한 장소 개설)에 해당하지 않는다는 인정도 있어야 한다. -/
 def DupOperate (w : World) : Prop :=
-  Known w.clinicDate (20120802 ≤ ·) ∧ w.dominates ∧
+  Known w.clinicDate (20120802 ≤ ·) ∧ w.dominates ∧ w.dualSamePlace = some false ∧
     (w.secondCorp = some false ∨ (w.secondCorp = some true ∧ w.corpAbused))
 
+/-- 중복 개설: 자기 이름으로 의료기관을 둘 열었다. 복수면허자가 한 장소에 의원급을 함께 여는 것은 2009. 1. 30.부터
+허용된다(제33조 제8항 단서, 법률 제9386호 부칙 제1조 단서). -/
+def DupOwn (w : World) : Prop :=
+  w.ownClinic = some true ∧ w.ownSecond = some true ∧
+    (Known w.clinicDate (· < 20090130) ∨ w.dualSamePlace = some false)
+
 /-- 제33조 제8항(구 제30조 제2항) 위반. -/
-def DupClinic (w : World) : Prop := DupOpen w ∨ DupOperate w
+def DupClinic (w : World) : Prop := DupOpen w ∨ DupOwn w ∨ DupOperate w
 
 /-! ## 자격정지 사유: 제66조 제1항 (2007. 4. 11. 전 제53조 제1항) -/
 
@@ -371,8 +405,8 @@ def OwnAct (w : World) : Prop :=
   w.actor = some .self ∨ (w.actor = some .employee ∧ w.ordered = some true)
 
 /-- 제3호: 진단서·검안서·증명서를 거짓으로 작성해 내주었거나 진료기록부등을 거짓으로 작성했다.
-진찰하지 않고 쓴 진단서, 내용이 사실과 다른 진단서, [법리] 작성명의가 거짓인 진단서(2011두4794, 2006두20570).
-처방전은 이 호의 문서가 아니다. -/
+내용이 거짓인 진단서와 [법리] 작성명의가 거짓인 진단서(2011두4794, 2006두20570)가 든다. 진찰하지 않았다는 것만으로는
+여기에 넣지 않았다(제17조 위반이다). 처방전은 이 호의 문서가 아니다. -/
 def FalseDoc (w : World) : Prop :=
   (w.docKind = some .certificate ∧ w.contentTrue = some false) ∨
   (w.docKind = some .certificate ∧ w.signerTrue = some false) ∨
@@ -386,16 +420,24 @@ def Delegated (w : World) : Prop :=
 /-- 처분이 든 사유에 해당하는 행위가 있다.
 * 제9호는 2010. 11. 28. 시행 법률 제10325호의 금지 뒤 행위에만 선다.
 * 제6호(의료기사)는 이 영역의 판결에 쟁점이 없어 `otherBreach`로 받는다.
-* 제1호는 거짓 청구로도 선다: 시행령의 "부당하게 많은 진료비를 요구하는 행위"(92누2141). -/
+* 제1호는 "심하게" 손상시켰다는 평가를 받는다. 시행령의 유형에 든다고 곧바로 심한 손상은 아니다(2026두30919). 거짓 청구를
+  품위손상으로 본 판결(92누2141)이 있지만 사실에서 끌어내지 않는다.
+* 구 제5호는 2021. 3. 30. 전의 행위에만, 그 뒤에는 제27조 제5항 위반으로 제10호가 선다.
+* 태아 성감별은 2009. 12. 31.부터 제4호이고 그 전에는 [법리] "이 법 위반"으로도 정지할 수 있었다(2001두953). 성별 고지는
+  2009. 12. 31. 전의 것만 옮겼다. 그 뒤의 주수 제한을 보지 못했고, 2024. 12. 20. 고지 금지가 없어졌다(법률 제20593호). -/
 def GroundMet (w : World) : SuspGround → Prop
-  | .dignity => w.dignityHarm ∨ w.billedUnperformed = some true
+  | .dignity => w.dignityHarm
   | .hired => w.hiredByUnqualified = some true
   | .falseDoc => FalseDoc w
-  | .delegate => Delegated w
+  | .fetal => Known w.actDate (20091231 ≤ ·) ∧ w.fetalSex = some true
+  | .delegate => Known w.actDate (· < 20210330) ∧ Delegated w
   | .technician => w.otherBreach
   | .falseClaim => w.billedUnperformed = some true
   | .kickback => Known w.actDate (20101128 ≤ ·) ∧ w.otherBreach
-  | .other => Breach17 w ∨ DupClinic w ∨ w.beyondLicense ∨ w.chartOmitted = some true ∨ w.fetalSex = some true ∨
+  | .other => Breach17 w ∨ DupClinic w ∨ w.beyondLicense ∨ w.chartOmitted = some true ∨
+      (Known w.actDate (20210330 ≤ ·) ∧ Delegated w) ∨
+      ((Known w.actDate (· < 20091231) ∨ Known w.dispDate (· < 20091231)) ∧
+        (w.fetalSex = some true ∨ w.fetalTold = some true)) ∨
       w.otherBreach
 
 /-- 자격정지 사유가 있다. 재량권 일탈·남용과 시효는 여기에 넣지 않는다. -/
@@ -451,11 +493,12 @@ def MustRevoke (w : World) : Prop :=
 * [법리] 응시자격을 부정하게 인정받아 얻은 면허는 하자 있는 처분이어서 취소할 수 있다(75누123). -/
 def MayRevoke (w : World) : Prop :=
   (∃ d, w.dispDate = some d ∧
-    ((d < 20000112 ∧ Disqualified w d) ∨ (d < 20091231 ∧ w.fetalSex = some true))) ∨
+    ((d < 20000112 ∧ Disqualified w d) ∨ (d < 20091231 ∧ (w.fetalSex = some true ∨ w.fetalTold = some true)))) ∨
   w.practicedSuspended = some true ∨ Known w.suspensionCount (3 ≤ ·) ∨ w.lentLicense = some true ∨
   w.examFraud = some true
 
-/-- 면허취소 사유가 있다. -/
+/-- 면허취소 사유가 있다. 옮기지 않은 사유가 있어(제8조 제1호~제3호, 제65조 제1항 제2호의2·제3호·제6호·제7호) 이것의 부정은
+"취소 사유가 없다"가 아니다. 그래서 판례의 목표로 쓰지 않는다. -/
 def RevokeGround (w : World) : Prop := MustRevoke w ∨ MayRevoke w
 
 /-! ## 의료기관에 대한 제재 -/
@@ -477,22 +520,16 @@ def ClinicBarred (w : World) : Prop :=
 
 /-! ## 규칙에 관한 일반 정리 -/
 
-/-- 처방전에는 단서가 없다. -/
-theorem breach17_of_prescription (w : World) (hk : w.docKind = some .prescription) (h : NotExamined w) :
-    Breach17 w :=
-  ⟨⟨⟨_, hk⟩, h⟩, fun p => by simp [Proviso17, hk] at p⟩
+/-- 진찰하지 않은 사람을 대상으로 적은 처방전은 (대리수령 특례 전이면) 위반이다. -/
+theorem breach17_of_prescription (w : World) {a : Date} (hk : w.docKind = some .prescription)
+    (ha : w.actDate = some a) (hd : a < 20200228) (h : NotThatPatient w) : Breach17 w :=
+  ⟨⟨_, hk⟩, Or.inr (Or.inl ⟨a, ha, hd⟩), Or.inl h⟩
 
-/-- 대면하여 진찰했으면(통화만이 아니면) 위반이 아니다. -/
+/-- 대면하여 그 환자를 진찰했으면(통화만이 아니면) 위반이 아니다. -/
 theorem not_breach17_of_examined (w : World) (he : w.examined = some true) (hp : w.phoneOnly = some false)
     (ho : w.otherName = some false) (hf : w.fictitious = some false) : ¬ Breach17 w := by
-  rintro ⟨⟨_, h⟩, _⟩
-  simp [NotExamined, he, hp, ho, hf] at h
-
-/-- 전에 대면하여 진찰한 환자를 전화로 진찰했으면 위반이 아니다(2010도1388, 2014도9607). -/
-theorem not_breach17_of_seen (w : World) (he : w.examined = some true) (hs : w.seenBefore = some true)
-    (ho : w.otherName = some false) (hf : w.fictitious = some false) : ¬ Breach17 w := by
-  rintro ⟨⟨_, h⟩, _⟩
-  simp [NotExamined, he, hs, ho, hf] at h
+  rintro ⟨_, _, h⟩
+  simp [NotThatPatient, he, hp, ho, hf] at h
 
 /-- 다른 사람의 행위이고 시킨 일도 없으면 자격정지 사유가 없다(2004두824). -/
 theorem no_ground_of_employee (w : World) (ha : w.actor = some .employee) (ho : w.ordered = some false) :
@@ -503,9 +540,11 @@ theorem no_ground_of_employee (w : World) (ha : w.actor = some .employee) (ho : 
 /-- 2012. 8. 2. 전에는 다른 의료기관에서 직접 의료행위를 하지도, 무자격자에게 하게 하지도 않았으면
 경영에 관여했어도 중복 개설이 아니다(2003도256). -/
 theorem not_dup_before2012 (w : World) {c : Date} (hc : w.clinicDate = some c) (h : c < 20120802)
-    (hp : w.practicedSecond = some false) (hl : w.laySecond = some false) : ¬ DupClinic w := by
-  rintro (⟨_, _, h1⟩ | ⟨⟨c', hc', h1⟩, _⟩)
+    (hp : w.practicedSecond = some false) (hl : w.laySecond = some false) (ho : w.ownSecond = some false) :
+    ¬ DupClinic w := by
+  rintro (⟨_, _, h1⟩ | ⟨_, h1, _⟩ | ⟨⟨c', hc', h1⟩, _⟩)
   · simp [hp, hl] at h1
+  · simp [ho] at h1
   · rw [hc] at hc'; cases hc'; exact absurd h1 (Nat.not_le.mpr h)
 
 /-- 의료 관련 법령 위반죄로 금고 이상의 형이 확정된 뒤의 취소(2000. 1. 12.부터)는 기속행위다. -/

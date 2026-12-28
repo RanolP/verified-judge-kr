@@ -117,25 +117,61 @@ example : MayRevoke { World.base with dispDate := some 20180101, suspensionCount
 /-! ## 직접 진찰 -/
 
 /-- 전화만으로 진찰하고 전에 본 적이 있는지 모르면 위반이라고 하지 않는다. -/
-example : ¬ Breach17 { World.base with docKind := some .prescription, phoneOnly := some true } := by
-  simp [Breach17, Breach17Body, NotExamined, World.base]
-/-- 단서는 진단서에만 있다. -/
+def phone (a : Date) : World :=
+  { World.base with docKind := some .prescription, phoneOnly := some true, actDate := some a, seenBefore := some false }
+example : ¬ Breach17 { phone 20110208 with seenBefore := none } := by
+  simp [Breach17, NotThatPatient, phone, World.base]
+/-- 한시적 비대면진료와 제34조의2 시행 뒤의 전화 처방은 위반이라고 하지 않는다. -/
+example : Breach17 (phone 20200223) :=
+  breach17_of_prescription _ rfl rfl (by decide) (Or.inr (Or.inr ⟨⟨_, rfl, by decide⟩, rfl, rfl⟩))
+example : ¬ Breach17 (phone 20200224) := by
+  simp [Breach17, NotThatPatient, PhoneRuleEra, Known, phone, World.base]
+example : ¬ Breach17 (phone 20261228) := by
+  simp [Breach17, NotThatPatient, PhoneRuleEra, Known, phone, World.base]
+/-- 단서는 진단서에만 있고, 남의 이름을 적은 문서에는 미치지 않는다. -/
 example : ¬ Breach17 { World.base with docKind := some .certificate, examined := some false, chartSubstitute := some true } := by
-  simp [Breach17, Proviso17, World.base]
-example : Breach17 { World.base with docKind := some .prescription, examined := some false, chartSubstitute := some true } :=
-  breach17_of_prescription _ rfl (Or.inl rfl)
+  simp [Breach17, NotThatPatient, Proviso17, World.base]
+example : Breach17 { World.base with docKind := some .certificate, otherName := some true, chartSubstitute := some true } :=
+  ⟨⟨_, rfl⟩, Or.inl rfl, Or.inl (Or.inl rfl)⟩
+/-- 2020. 2. 28.부터의 처방전은 대리수령 사유가 없다는 인정이 있어야 한다. -/
+def rx (a : Date) : World := { World.base with docKind := some .prescription, examined := some false, actDate := some a }
+example : Breach17 (rx 20200227) :=
+  ⟨⟨_, rfl⟩, Or.inr (Or.inl ⟨_, rfl, by decide⟩), Or.inr ⟨rfl, by simp [Proviso17, rx]⟩⟩
+example : ¬ Breach17 (rx 20200228) := by simp [Breach17, NoProxy, Known, rx, World.base]
+
+/-! ## 자격정지 사유의 시기 -/
+
+/-- 구 제5호는 2021. 3. 29. 행위까지, 그 뒤는 제10호. -/
+def del (g : SuspGround) (a : Date) : World :=
+  { World.base with actor := some .self, ordered := some true, helper := some .layperson, medicalAct := True,
+                    ground := some g, actDate := some a }
+example : SuspGroundMet (del .delegate 20210329) :=
+  ⟨Or.inl rfl, _, rfl, ⟨_, rfl, by decide⟩, rfl, Or.inl rfl, trivial⟩
+example : ¬ SuspGroundMet (del .delegate 20210330) := by simp [SuspGroundMet, GroundMet, Known, del]
+example : SuspGroundMet (del .other 20210330) := by simp [SuspGroundMet, OwnAct, GroundMet, Known, Delegated, del]
+/-- 2024. 12. 20. 뒤에 성별을 알려 준 것은 사유가 아니다. -/
+example : ¬ SuspGroundMet { World.base with actor := some .self, ground := some .fetal, fetalTold := some true, actDate := some 20250601 } := by simp [SuspGroundMet, GroundMet, World.base]
+/-- 거짓 청구만으로 품위를 "심하게" 손상했다고 하지 않는다. -/
+example : ¬ SuspGroundMet { World.base with actor := some .self, ground := some .dignity, billedUnperformed := some true } := by
+  simp [SuspGroundMet, GroundMet, World.base]
 
 /-! ## 중복 개설·운영 -/
 
 /-- 지배·관리만 한 경우는 2012. 8. 2.부터 위반이다. -/
 def dom (d : Date) : World :=
   { World.base with clinicDate := some d, ownClinic := some true, secondClinic := some true, secondCorp := some false,
+                    ownSecond := some false, dualSamePlace := some false,
                     practicedSecond := some false, laySecond := some false, dominates := True }
-example : ¬ DupClinic (dom 20120801) := not_dup_before2012 _ rfl (by decide) rfl rfl
-example : DupClinic (dom 20120802) := Or.inr ⟨⟨_, rfl, by decide⟩, trivial, Or.inl rfl⟩
+example : ¬ DupClinic (dom 20120801) := not_dup_before2012 _ rfl (by decide) rfl rfl rfl
+example : DupClinic (dom 20120802) := Or.inr (Or.inr ⟨⟨_, rfl, by decide⟩, trivial, rfl, Or.inl rfl⟩)
 /-- 의료법인 명의면 지배·관리만으로는 안 된다. -/
 example : ¬ DupClinic { dom 20200101 with secondCorp := some true } := by
-  simp [DupClinic, DupOpen, DupOperate, dom, World.base]
+  simp [DupClinic, DupOpen, DupOwn, DupOperate, dom, World.base]
+/-- 복수면허자가 한 장소에 함께 연 것은 2009. 1. 30.부터 위반이 아니다. -/
+def dual (d : Date) : World :=
+  { World.base with clinicDate := some d, ownClinic := some true, ownSecond := some true, dualSamePlace := some true }
+example : DupClinic (dual 20090129) := Or.inr (Or.inl ⟨rfl, rfl, Or.inl ⟨_, rfl, by decide⟩⟩)
+example : ¬ DupClinic (dual 20090130) := by simp [DupClinic, DupOpen, DupOwn, DupOperate, Known, dual, World.base]
 
 /-! ## 의료기관 제재 -/
 

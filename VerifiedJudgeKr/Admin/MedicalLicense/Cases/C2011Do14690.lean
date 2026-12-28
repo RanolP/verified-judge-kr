@@ -35,8 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.actDate = some 20100601
 
 theorem holding (w : World) (hf : Findings w) : Breach17 w := by
-  have _ := hf.f3
-  exact breach17_of_prescription w hf.f1 (Or.inr (Or.inl hf.f2))
+  exact breach17_of_prescription w hf.f1 hf.f3 (by decide) (Or.inl hf.f2)
 
 #assert_no_extra_axioms holding
 

@@ -159,7 +159,8 @@
     "goal": "OwnAct w ∧ Breach17Body w ∧ FalseDoc w",
     "proof": "exact ⟨Or.inl hf.f1, ⟨⟨_, hf.f2⟩, Or.inl hf.f3⟩, Or.inl ⟨hf.f2, hf.f4⟩⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": []
   },
   {
    "id": "95누16318-2",
@@ -183,7 +184,8 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "처분기준을 정한 부령의 법적 성질(행정청 안의 사무처리준칙)과 부령이 없는 상태의 처분의 효력은 규칙이 다루지 않는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": []
   }
  ]
 }

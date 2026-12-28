@@ -144,7 +144,7 @@
     "phone_exam"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f4\nexact breach17_of_prescription w hf.f1 (Or.inr (Or.inr (Or.inr ⟨hf.f2, hf.f3⟩)))",
+   "proof": "exact breach17_of_prescription w hf.f1 hf.f4 (by decide) (Or.inr (Or.inr ⟨⟨_, hf.f4, by decide⟩, hf.f2, hf.f3⟩))",
    "model": "docKind := some .prescription\nphoneOnly := some true\nseenBefore := some false\nactDate := some 20110208",
    "assessments": [],
    "same_case_doctrine": [

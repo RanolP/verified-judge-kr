@@ -811,18 +811,62 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s28",
-     "quote": "유예기간이 지난 다음에",
-     "prop": "w.disqEnded = some true"
+     "src": "a15",
+     "quote": "피고는 2020. 7. 28. 원고에 대하여",
+     "prop": "w.dispDate = some 20200728",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분일·확정일·죄명·형은 상고이유로 다투어지지 않았고, 대법원이 같은 사실을 원심 인정사실로 적었다(s28)."
+     }
+    },
+    {
+     "name": "f2",
+     "src": "a13",
+     "quote": "위 판결이 2016. 5. 12. 그대로 확정되었다",
+     "prop": "w.sentenceFinal = some 20160512",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분일·확정일·죄명·형은 상고이유로 다투어지지 않았고, 대법원이 같은 사실을 원심 인정사실로 적었다(s28)."
+     }
+    },
+    {
+     "name": "f3",
+     "src": "a13",
+     "quote": "인천지방법원에서 의료법위반죄로",
+     "prop": "w.medLawCrime = some true",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분일·확정일·죄명·형은 상고이유로 다투어지지 않았고, 대법원이 같은 사실을 원심 인정사실로 적었다(s28)."
+     }
+    },
+    {
+     "name": "f4",
+     "src": "a13",
+     "quote": "징역 6월에 집행유예 2년을 선고받았고",
+     "prop": "w.sentence = some .suspended",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분일·확정일·죄명·형은 상고이유로 다투어지지 않았고, 대법원이 같은 사실을 원심 인정사실로 적었다(s28)."
+     }
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "disqEnded := some true",
+   "doctrines_used": [
+    "occurred_once",
+    "suspended_sentence",
+    "no_discretion"
+   ],
+   "model": "dispDate := some 20200728\nsentenceFinal := some 20160512\nmedLawCrime := some true\nsentence := some .suspended",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "재량권 일탈·남용(재량행위인지 포함)은 규칙이 다루지 않는다. 실효의 원칙도 규칙에 없다.",
+   "unproved_reason": "기속행위여서 재량이 없다는 데까지 증명했다. 나머지인 실효의 원칙은 규칙에 없다.",
    "status": "unproved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "occurred_once"
+   ],
+   "partial": {
+    "goal": "MustRevoke w ∧ NoDiscretion w",
+    "proof": "have h : MustRevoke w := mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4)\nexact ⟨h, Or.inl h⟩"
+   }
   },
   {
    "id": "2021두62171-3",

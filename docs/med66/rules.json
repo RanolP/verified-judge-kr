@@ -18,10 +18,8 @@
   ],
   "no_ground": [
    "¬ SuspGroundMet w",
-   "¬ RevokeGround w",
    "¬ Breach17 w",
    "¬ DupClinic w",
-   "¬ MustClose w",
    "¬ ClinicBarred w"
   ],
   "within_limit": [
@@ -66,12 +64,16 @@
   "Lapsed",
   "TimeBarred",
   "WithinLimit",
+  "PhoneRuleEra",
+  "NotThatPatient",
   "NotExamined",
   "Proviso17",
   "Breach17Body",
+  "NoProxy",
   "Breach17",
   "DupOpen",
   "DupOperate",
+  "DupOwn",
   "DupClinic",
   "OwnAct",
   "FalseDoc",
@@ -87,8 +89,8 @@
   "MayRevoke",
   "RevokeGround",
   "MustClose",
-  "ClinicBarred",
-  "NoDiscretion"
+  "NoDiscretion",
+  "ClinicBarred"
  ],
  "doctrines": {
   "own_exam": {
@@ -229,6 +231,12 @@
    "text": "필요적 취소사유이면 재량판단을 할 것이 아니라 반드시 취소하여야 한다",
    "sources": [
     "2001두274"
+   ]
+  },
+  "dignity_severe": {
+   "text": "시행령의 품위손상 유형에 든다고 곧바로 심한 손상은 아니고 여러 사정을 종합한다",
+   "sources": [
+    "2026두30919"
    ]
   }
  },

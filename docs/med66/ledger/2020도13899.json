@@ -105,6 +105,13 @@
      "quote": "허무인 공소외 1 등의 명의로 7회에 걸쳐 처방전을 작성",
      "prop": "w.fictitious = some true",
      "note": "이 사실은 다투지 않았고, 다툰 것은 이것이 위반인지(해석)다."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "2016. 4. 30.경부터 2016. 7. 22.경까지",
+     "prop": "w.actDate = some 20160722",
+     "note": "기간의 끝날을 골랐다."
     }
    ],
    "goal": "Breach17 w",
@@ -112,8 +119,8 @@
     "fictitious_patient"
    ],
    "status": "proved",
-   "proof": "exact breach17_of_prescription w hf.f1 (Or.inr (Or.inr (Or.inl hf.f2)))",
-   "model": "docKind := some .prescription\nfictitious := some true",
+   "proof": "exact breach17_of_prescription w hf.f1 hf.f3 (by decide) (Or.inr (Or.inl hf.f2))",
+   "model": "docKind := some .prescription\nfictitious := some true\nactDate := some 20160722",
    "assessments": [],
    "same_case_doctrine": [
     "fictitious_patient"

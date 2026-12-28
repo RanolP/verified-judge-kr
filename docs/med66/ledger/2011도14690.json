@@ -128,7 +128,7 @@
     "named_patient"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f3\nexact breach17_of_prescription w hf.f1 (Or.inr (Or.inl hf.f2))",
+   "proof": "exact breach17_of_prescription w hf.f1 hf.f3 (by decide) (Or.inl hf.f2)",
    "model": "docKind := some .prescription\notherName := some true\nactDate := some 20100601",
    "assessments": [],
    "same_case_doctrine": [
