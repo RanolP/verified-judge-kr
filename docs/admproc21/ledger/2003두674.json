@@ -195,7 +195,8 @@
    "model": "act := .refusal\ndispDate := 19980831",
    "same_case_doctrine": [
     "refusal_not_adverse"
-   ]
+   ],
+   "note": "생략: 법원의 법리는 \"특별한 사정이 없는 한\"이라는 단서를 단다(s24). 판결문에 이 거부에 관한 특별한 사정은 적혀 있지 않지만, 그런 사정이 없다고 말한 구절도 없다. act = .refusal은 적혀 있지 않다는 뜻으로만 받았다."
   }
  ]
 }

@@ -45,8 +45,11 @@ inductive Act
   | command
   /-- 영업자 지위승계 신고의 수리. -/
   | successionAccept
-  /-- 신청에 대한 거부·반려. -/
+  /-- 신청에 대한 거부·반려로, 그 거부가 신청인의 권익을 직접 제한한다고 볼 "특별한 사정"이 판결문에 적혀 있지 않은 것.
+  적혀 있지 않다는 뜻일 뿐 그런 사정이 없다고 법원이 인정했다는 뜻이 아니다. 이 값으로 증명하면 그 생략을 `note`에 적는다. -/
   | refusal
+  /-- 신청에 대한 거부·반려로, 그런 "특별한 사정"이 판결문에 적혀 있는 것(누가 주장했든 법원이 살핀 것이면 든다). -/
+  | refusalSpecial
   /-- 고시·공고의 방법으로 하는 처분 가운데 (1) 불특정 다수인을 상대로 하는 것, 또는 (2) 도로구역의 결정·변경처럼 법령이
   고시로 하고 그 도면을 일반인이 열람하게 한 것. (2)를 (1)과 한 값으로 묶은 것은 이 규칙의 분류다: 2007두1767은
   "불특정 다수인"이라고 말하지 않고, 당사자는 처분의 직접 상대방이라는 것과 고시·열람을 들어 같은 결론을 냈다.
@@ -223,7 +226,7 @@ structure World where
   /-- 법령이 **그 처분**을 다투며 의견을 진술할 수 있는 별도 심사 절차(소청 등)를 정한다. -/
   statuteReview : Bool
   -- 평가적 원시 술어
-  /-- [평가] `act = .other`인 처분이 당사자에게 의무를 부과하거나 권익을 제한한다. -/
+  /-- [평가] `act = .other`인 처분이나 `act = .refusalSpecial`인 거부가 당사자에게 의무를 부과하거나 권익을 제한한다. -/
   otherAdverse : Prop
   /-- [평가] 제3조 제2항 제7호: 절차를 거치면 국가의 중대한 이익을 현저히 해칠 우려가 있다. -/
   stateInterest : Prop
@@ -313,7 +316,7 @@ def Covered (w : World) : Prop :=
 
 /-- 제21조 제1항·제22조 제3항의 "의무를 부과하거나 권익을 제한하는 처분"이다.
 * [법리] 신청에 대한 거부는 특별한 사정이 없는 한 아직 권익이 주어지지 않은 상태여서 들지 않는다(2003두674).
-  "특별한 사정"은 옮기지 않았다.
+  특별한 사정이 적힌 거부(`refusalSpecial`)는 어느 쪽인지 규칙이 정하지 않고 법원의 평가(`otherAdverse`)를 받는다.
 * [법리] 불특정 다수인을 상대로 고시로 하는 처분은 의견제출의 상대방을 특정할 수 없어 들지 않는다(2012두7745).
   도로구역의 결정·변경 고시도 그 대상이 아니다(2007두1767. 이 판결의 이유는 행정절차법의 당사자가 처분의 직접
   상대방이라는 것과, 고시로 하고 도면을 일반인이 열람하게 한 것이다).
@@ -323,7 +326,7 @@ def Adverse (w : World) : Prop :=
   | .licenseRevocation | .statusLoss | .postSuspension | .benefitWithdrawal | .suspension | .moneyOrder | .command => True
   | .successionAccept => w.person = .formerOperator
   | .refusal | .generalNotice | .grant | .contractual => False
-  | .other => w.otherAdverse
+  | .refusalSpecial | .other => w.otherAdverse
 
 /-- 당사자등이다(제2조 제4호): 직접 상대방과 참여하게 한 이해관계인. [법리] 지위승계 수리의 종전 영업자는
 직접 상대방이다(2001두7015). -/
@@ -684,6 +687,17 @@ example : ¬ (∀ w : World, w.act = .command → w.noticed = false → NoticeUn
   intro h
   have := h { World.base with grounds := [.urgent], isUrgent := True } rfl rfl
   exact this.2.2 ⟨.urgent, by simp, trivial⟩
+
+/-- 거부처분: 특별한 사정이 적힌 거부에서는 권익 제한인지가 정해지지 않는다. 고치기 전 규칙에는 거부가 한 가지뿐이어서
+첫째 예의 처분도 언제나 사전통지 위반이 아니었다. 특별한 사정이 적히지 않은 거부는 전처럼 권익 제한이 아니다. -/
+example : NoticeUnlawful { World.base with act := .refusalSpecial, otherAdverse := True } := by
+  refine ⟨covered_general _ (by simp) rfl (by simp [World.base]) rfl, ⟨trivial, Or.inl rfl, ?_⟩, ?_⟩
+  · intro d; exact absurd d.1 (by simp [World.base])
+  · rintro ⟨g, hg, _⟩; exact absurd hg (List.not_mem_nil g)
+example : ¬ NoticeUnlawful { World.base with act := .refusalSpecial } :=
+  not_notice_of_not_adverse _ (by simp [Adverse, World.base])
+example (w : World) (h : w.act = .refusal) : ¬ NoticeUnlawful w :=
+  not_notice_of_not_adverse w (by simp [Adverse, h])
 
 /-- 제9호의 분야라는 것만으로는 적용이 제외되지 않는다. -/
 example : ¬ (∀ w : World, w.subject = .foreigner → ¬ Covered w) := by
