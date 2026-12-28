@@ -109,23 +109,29 @@
      "name": "f3",
      "src": "s9",
      "quote": "1995. 8. 23. 의사 자격을 취득하지 못하였다는 이유로 위 병적에서 제적된",
-     "prop": "w.extensionOn = some 19950823"
+     "prop": "w.extensionYear = some 1995"
     },
     {
      "name": "f4",
      "src": "s9",
      "quote": "1999. 5. 27. 14:00에 서울지방병무청 제2징병검사장에서 신체검사를 받을 것을 통지한 사실",
      "prop": "w.asOf = some 19990527"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "신체검사를 받을 것을 통지한 사실",
+     "prop": "w.service = some .exam"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "law_at_removal"
    ],
-   "model": "birthOn := some 19670512\nextKind := some .cadetRemoved\nextensionOn := some 19950823\nasOf := some 19990527",
+   "model": "birthOn := some 19670512\nextKind := some .cadetRemoved\nextensionYear := some 1995\nasOf := some 19990527\nservice := some .exam",
    "status": "proved",
    "goal": "exemptAge w = some 36 ∧ ¬ AgeExempt w",
-   "proof": "constructor\n· simp [exemptAge, extended, hf.f1, hf.f2, hf.f3, exemptAges, Date.year]\n· simp [AgeExempt, extended, hf.f1, hf.f2, hf.f3, hf.f4, exemptAges, Date.year]",
+   "proof": "constructor\n· simp [exemptAge, extended, hf.f1, hf.f2, hf.f3, exemptAges, Date.year]\n· simp [AgeExempt, extended, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, exemptAges, Date.year]",
    "same_case_doctrine": [
     "law_at_removal"
    ]

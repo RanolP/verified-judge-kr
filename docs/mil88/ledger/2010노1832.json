@@ -244,16 +244,22 @@
      "src": "s24",
      "quote": "그 판결이 2009. 5. 16. 확정된 사실",
      "prop": "w.priorFinalOn = some 20090516"
+    },
+    {
+     "name": "f3",
+     "src": "s24",
+     "quote": "피고인은 2009. 5. 8. 수원지방법원 안산지원에서",
+     "prop": "w.priorRuledOn = some 20090508"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "split_final"
    ],
-   "model": "absences := some [(20090917, 20090921, 3), (20090923, 20090924, 2), (20090113, 20090115, 3)]\npriorFinalOn := some 20090516",
+   "model": "absences := some [(20090917, 20090921, 3), (20090923, 20090924, 2), (20090113, 20090115, 3)]\npriorFinalOn := some 20090516\npriorRuledOn := some 20090508",
    "status": "proved",
    "goal": "¬ Absence w",
-   "proof": "intro h\nhave h8 := h.1\nsimp [EightDays, hf.f1, hf.f2, totalDays] at h8",
+   "proof": "intro h\nhave h8 := h.1\nsimp [EightDays, hf.f1, hf.f2, hf.f3, totalDays] at h8",
    "note": "대법원 2010도9317의 원심이다. 쓴 법리는 그 상고심의 것이다.",
    "same_case_doctrine": []
   },

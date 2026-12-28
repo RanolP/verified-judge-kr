@@ -299,7 +299,9 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "civil_period"
+   ],
    "model": "service := some .active\nnoticeOn := some 20020906\nenlistOn := some 20020923\nofferedOn := some 20020926",
    "status": "unproved",
    "unproved_kind": "rule_gap",

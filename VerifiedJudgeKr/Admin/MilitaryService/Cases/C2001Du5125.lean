@@ -25,21 +25,23 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: law_at_removal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고는 1967. 5. 12.생으로서" -/
   f1 : w.birthOn = some 19670512
   /-- [s9] 원문: "의사 자격을 취득하지 못하였다는 이유로 위 병적에서 제적된 사실" -/
   f2 : w.extKind = some .cadetRemoved
   /-- [s9] 원문: "1995. 8. 23. 의사 자격을 취득하지 못하였다는 이유로 위 병적에서 제적된" -/
-  f3 : w.extensionOn = some 19950823
+  f3 : w.extensionYear = some 1995
   /-- [s9] 원문: "1999. 5. 27. 14:00에 서울지방병무청 제2징병검사장에서 신체검사를 받을 것을 통지한 사실" -/
   f4 : w.asOf = some 19990527
+  /-- [s9] 원문: "신체검사를 받을 것을 통지한 사실" -/
+  f5 : w.service = some .exam
 
 theorem holding (w : World) (hf : Findings w) : exemptAge w = some 36 ∧ ¬ AgeExempt w := by
   constructor
   · simp [exemptAge, extended, hf.f1, hf.f2, hf.f3, exemptAges, Date.year]
-  · simp [AgeExempt, extended, hf.f1, hf.f2, hf.f3, hf.f4, exemptAges, Date.year]
+  · simp [AgeExempt, extended, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, exemptAges, Date.year]
 
 #assert_no_extra_axioms holding
 
@@ -48,11 +50,12 @@ def model : World :=
   { World.base with
     birthOn := some 19670512
     extKind := some .cadetRemoved
-    extensionOn := some 19950823
-    asOf := some 19990527 }
+    extensionYear := some 1995
+    asOf := some 19990527
+    service := some .exam }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

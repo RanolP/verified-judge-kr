@@ -23,17 +23,19 @@ namespace I1
 [s35] 원문: "범죄로 되지 아니하는 경우에 해당하므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "2009. 9. 17.부터 2009. 9. 21.까지 3일간, 2009. 9. 23.부터 2009. 9. 24.까지 2일간 등 통산 5일간의 복무이탈 범행(2009. 1. 13.부터 2009. 1. 15.까지 3일간의 복무이탈 범행을 제외한 나머지 부분)만으로는" -/
   f1 : w.absences = some [(20090917, 20090921, 3), (20090923, 20090924, 2), (20090113, 20090115, 3)]
   /-- [s24] 원문: "그 판결이 2009. 5. 16. 확정된 사실" -/
   f2 : w.priorFinalOn = some 20090516
+  /-- [s24] 원문: "피고인은 2009. 5. 8. 수원지방법원 안산지원에서" -/
+  f3 : w.priorRuledOn = some 20090508
 
 theorem holding (w : World) (hf : Findings w) : ¬ Absence w := by
   intro h
   have h8 := h.1
-  simp [EightDays, hf.f1, hf.f2, totalDays] at h8
+  simp [EightDays, hf.f1, hf.f2, hf.f3, totalDays] at h8
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Absence w := by
 def model : World :=
   { World.base with
     absences := some [(20090917, 20090921, 3), (20090923, 20090924, 2), (20090113, 20090115, 3)]
-    priorFinalOn := some 20090516 }
+    priorFinalOn := some 20090516
+    priorRuledOn := some 20090508 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

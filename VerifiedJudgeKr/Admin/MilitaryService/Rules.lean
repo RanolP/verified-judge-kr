@@ -27,6 +27,8 @@ inductive Service
   | education
   /-- 병력동원소집·전시근로소집(제4호). -/
   | mobilization
+  /-- 징병검사·병역판정검사·신체검사. 제88조의 의무는 아니고 제71조의 면제 대상이다. -/
+  | exam
   deriving Repr, DecidableEq
 
 /-- 통지서가 간 곳(사실). -/
@@ -154,7 +156,7 @@ structure World where
   toldLastDay : Option Date
   /-- 그 안내 때문에 입영을 포기하거나 연기신청을 하지 못했다. -/
   gaveUpByTold : Option Bool
-  /-- 통지가 늦어 연기신청에 필요한 서류를 기일 전에 받을 수 없었다. -/
+  /-- 통지서를 기일 직전에 받아, 연기신청에 필요한 서류를 기일 전에 발급받지 못했다. -/
   postponeImpossible : Option Bool
   /-- 필요한 서류를 갖춰 연기를 신청했다. -/
   postponeFiled : Option Bool
@@ -199,16 +201,14 @@ structure World where
   hearingException : Option Bool
   /-- 처분의 사전통지와 의견제출 기회를 주었는지. -/
   priorHearing : Option Bool
-  /-- 단체협약에 따라 노동조합 전임자로 근무했다. -/
+  /-- 처분이 문제 삼은 미종사가 오로지 단체협약에 따라 노동조합 전임자로 근무한 것이다. -/
   unionOfficer : Option Bool
-  /-- 해당 분야에 실제로 종사했는지. -/
+  /-- 처분이 문제 삼은 기간 내내 해당 분야에 실제로 종사했는지. -/
   workedInField : Option Bool
   /-- 종사하지 않은 것이 지정업체의 장의 지시에 따른 부득이한 일인지(제41조 제1항 단서). -/
   orderedByCompany : Option Bool
-  /-- 해고가 무효라는 판결이 확정되었다. -/
+  /-- 처분이 퇴직으로 본 그 해고가 무효라는 판결이 확정되었다. -/
   dismissalVoided : Option Bool
-  /-- 해고와 관계없이 업체와의 근로관계가 계속되고 있다. -/
-  stillEmployed : Option Bool
   /-- 국외여행 허가기간의 끝. -/
   permitUntil : Option Date
   /-- 귀국일. -/
@@ -226,8 +226,8 @@ structure World where
   /-- 면제 연령을 따지는 날(처분일·의무이행일). -/
   asOf : Option Date
   extKind : Option Extension
-  /-- 단서의 사유가 생긴 날(병적 제적일, 편입취소일, 연기된 때). -/
-  extensionOn : Option Date
+  /-- 단서의 사유가 생긴 해(병적 제적, 편입취소, 연기). -/
+  extensionYear : Option Nat
   -- 모르는 값
   undeterminedReceipt : Prop
   undeterminedMissed : Prop
@@ -265,6 +265,7 @@ def graceDays (w : World) : Option Nat :=
     | .social => some 3
     | .education => some 3
     | .mobilization => some 2
+    | .exam => none
   | _, _ => none
 
 /-- 유예 기간의 말일(일련번호). 민법 제157조(초일 불산입)와 제161조(말일이 휴일이면 그다음 날)를 따른다.
@@ -323,14 +324,14 @@ def RefusedReceipt (w : World) : Prop := w.receiver = some .refused
 /-- 입영명령·소집명령이 효력이 없거나 처음부터 입영의무가 없다.
 * [법리] 입영일 전에 전제인 편입처분이 취소되면 입영명령이 없는 것이 된다(71도1521).
 * [법리] 지원자가 병적에 편입되기 전에 받은 선발시험 응시 통지에 응하지 않은 것은 입영 기피가 아니다(71도2379).
-* 3년 이상의 징역을 받은 사람은 징집에서 제외된다(1971. 1. 1. 시행 법률 제2259호 제33조. 75도3434의 인용으로만 확인).
+* 3년 이상의 징역을 받은 사람은 현역병 징집에서 제외된다(1971. 1. 1. 시행 법률 제2259호 제33조. 75도3434의 인용으로만 확인).
   [법리] 가석방된 사람도 그 처분이 실효·취소되지 않고 남은 형기가 지나면 형의 집행을 마친 것으로 보아
   제외된다(75도3434, 형법 제76조 제1항). 남은 형기가 통지 전에 지났어야 하고(한 달을 31일로 넉넉히 셈),
   그 법이 시행된 때의 통지로 제한한다. -/
 def VoidOrder (w : World) : Prop :=
   (∃ c e, w.orderCancelledOn = some c ∧ w.enlistOn = some e ∧ c < e) ∨
   (w.volunteerNotEnrolled = some true ∧ w.examCallOnly = some true) ∨
-  (∃ m p k n, w.sentenceMonths = some m ∧ 36 ≤ m ∧ w.paroleCompleted = some true ∧
+  (w.service = some .active ∧ ∃ m p k n, w.sentenceMonths = some m ∧ 36 ≤ m ∧ w.paroleCompleted = some true ∧
     w.paroledOn = some p ∧ w.monthsLeft = some k ∧ w.noticeOn = some n ∧
     dayNum p + 31 * k < dayNum n ∧ 19710101 ≤ n ∧ n < 19840101)
 
@@ -407,7 +408,7 @@ def totalDays (l : List (Date × Date × Nat)) : Nat := l.foldl (fun n p => n + 
 
 /-- 통산 8일 이상 이탈했다.
 [법리] 계속되었든 띄엄띄엄이든 전체가 하나의 죄다(2005도7032). 중간에 같은 종류의 확정판결이 있으면 그 전후로 나뉜다(2010도9317).
-확정일에 걸친 구간이 있으면 뒤의 일수를 모르므로 정하지 않는다. -/
+빼는 것은 앞선 판결의 사실심 선고일까지 끝난 구간뿐이다. 선고와 확정 사이의 이탈이나 확정일에 걸친 이탈이 있으면 정하지 않는다. -/
 def EightDays (w : World) : Prop :=
   match w.absences with
   | none => w.undeterminedAbsence
@@ -415,8 +416,10 @@ def EightDays (w : World) : Prop :=
     match w.priorFinalOn with
     | none => 8 ≤ totalDays l
     | some f =>
-      if l.any (fun p => decide (p.1 ≤ f) && decide (f < p.2.1)) then w.undeterminedAbsence
-      else 8 ≤ totalDays (l.filter (fun p => f < p.1))
+      if l.all (fun p => decide (f < p.1) ||
+          (match w.priorRuledOn with | some r => decide (p.2.1 ≤ r) && decide (r ≤ f) | none => false)) then
+        8 ≤ totalDays (l.filter (fun p => f < p.1))
+      else w.undeterminedAbsence
 
 /-- 앞선 확정판결의 효력이 미쳐 면소할 이탈이다: 모든 구간이 그 판결의 사실심 선고일까지 끝났다.
 앞선 판결이 같은 종류의 이탈에 관한 유죄판결이라는 것은 `priorRuledOn`·`priorFinalOn`의 뜻에 들어 있다.
@@ -467,9 +470,9 @@ def DeemedPermit (w : World) : Prop :=
     19900401 ≤ p ∧ p < b ∧ w.livedYear = some true ∧ r < 19941006 ∧ w.returnedForGood = some true
 
 /-- 해고·퇴직이라는 사유가 있다.
-[법리] 해고가 무효로 확정되어 근로관계가 계속되면 퇴직한 사람이 아니다(90누1342). -/
+[법리] 처분이 퇴직으로 본 그 해고가 무효로 확정되면 퇴직한 사람이 아니다(90누1342). -/
 def RetiredGround (w : World) : Prop :=
-  if w.dismissalVoided = some true ∧ w.stillEmployed = some true then False else w.undeterminedCancel
+  if w.dismissalVoided = some true then False else w.undeterminedCancel
 
 /-- 귀국 지연이라는 사유가 있다. 허가를 받은 것으로 보면 지연이 아니다. -/
 def LateReturnGround (w : World) : Prop := ¬ DeemedPermit w ∧ w.undeterminedCancel
@@ -518,13 +521,13 @@ def extended (w : World) : Option Bool :=
   match w.extKind, w.birthOn with
   | some .noneOf, _ => some false
   | some .industryCancelled, some b | some .cadetRemoved, some b =>
-    match w.extensionOn with
-    | some d => if 19940101 ≤ d ∧ d.year < b.year + (exemptAges b.year).1 then some true else none
+    match w.extensionYear with
+    | some d => if 1994 ≤ d ∧ d < b.year + (exemptAges b.year).1 then some true else none
     | none => none
   | some .abroadPostponed, some b =>
-    match w.extensionOn with
+    match w.extensionYear with
     | some d =>
-      if 19690101 ≤ b ∧ d.year < b.year + 31 then some true else none
+      if 19690101 ≤ b ∧ d < b.year + 31 then some true else none
     | none => none
   | _, _ => none
 
@@ -535,12 +538,13 @@ def exemptAge (w : World) : Option Nat :=
   | some b, some false => some (exemptAges b.year).1
   | _, _ => none
 
-/-- 그날 입영·소집 의무가 연령으로 면제된 상태다. "○세부터"는 그 연령이 되는 해의 1월 1일부터다(제2조 제2항).
+/-- 그날 현역병입영·사회복무요원소집·징병검사 의무가 연령으로 면제된 상태다.
+병력동원소집과 교육소집은 제71조 제1항이 들지 않으므로 정하지 않는다. "○세부터"는 그 연령이 되는 해의 1월 1일부터다(제2조 제2항).
 단서에 해당하는지 몰라도 원칙 연령 전이면 면제가 아니고 단서 연령이 되면 면제다. -/
 def AgeExempt (w : World) : Prop :=
   match w.birthOn, w.asOf with
   | some b, some d =>
-    if d < 19940101 then w.undeterminedAge
+    if d < 19940101 ∨ w.service = some .mobilization ∨ w.service = some .education then w.undeterminedAge
     else if d.year < b.year + (exemptAges b.year).1 then False
     else if b.year + (exemptAges b.year).2 ≤ d.year then True
     else match extended w with
@@ -626,7 +630,6 @@ def World.base : World where
   workedInField := none
   orderedByCompany := none
   dismissalVoided := none
-  stillEmployed := none
   permitUntil := none
   returnedOn := none
   returnedForGood := none
@@ -636,7 +639,7 @@ def World.base : World where
   birthOn := none
   asOf := none
   extKind := none
-  extensionOn := none
+  extensionYear := none
   undeterminedReceipt := False
   undeterminedMissed := False
   undeterminedCause := False
@@ -698,7 +701,7 @@ theorem conscience_free (p : Prop) :
 /-- 7일은 이탈죄가 아니고 8일은 요건을 채운다. 확정판결이 사이에 있으면 뒤의 것만 센다. -/
 example : ¬ EightDays { World.base with absences := some [(20200106, 20200110, 5), (20200113, 20200114, 2)] }
     ∧ EightDays { World.base with absences := some [(20200106, 20200110, 5), (20200113, 20200115, 3)] }
-    ∧ ¬ EightDays { World.base with absences := some [(20200106, 20200110, 5), (20200113, 20200115, 3)], priorFinalOn := some 20200110 } := by
+    ∧ ¬ EightDays { World.base with absences := some [(20200106, 20200108, 5), (20200113, 20200115, 3)], priorRuledOn := some 20200108, priorFinalOn := some 20200110 } := by
   simp [EightDays, World.base, totalDays]
 
 /-- 확정일에 걸친 긴 이탈은 정하지 않고, 앞선 판결의 효력이 미치지도 않는다(독립 검토의 반례). -/
@@ -706,6 +709,17 @@ theorem straddle_free (p : Prop) :
     (EightDays { World.base with absences := some [(20090501, 20090630, 60)], priorRuledOn := some 20090508, priorFinalOn := some 20090516, undeterminedAbsence := p } ↔ p) ∧
     ¬ CoveredByFinal { World.base with absences := some [(20090501, 20090630, 60)], priorRuledOn := some 20090508, priorFinalOn := some 20090516, undeterminedAbsence := p } := by
   simp [EightDays, CoveredByFinal, World.base]
+
+/-- 선고 뒤 확정 전의 이탈은 죄가 안 된다고도 면소라고도 정하지 않는다(두 번째 검토의 반례). -/
+theorem between_free (p : Prop) :
+    (EightDays { World.base with absences := some [(20090601, 20090612, 10)], priorRuledOn := some 20090508, priorFinalOn := some 20090916, undeterminedAbsence := p } ↔ p) := by
+  simp [EightDays, World.base]
+
+/-- 병력동원소집에는 면제 연령도 3년 징역의 징집 제외도 적용하지 않는다(두 번째 검토의 반례). -/
+theorem mobilization_free (p : Prop) :
+    (AgeExempt { World.base with service := some .mobilization, birthOn := some 19800101, asOf := some 20190101, undeterminedAge := p } ↔ p) ∧
+    ¬ VoidOrder { World.base with service := some .mobilization, sentenceMonths := some 36, paroleCompleted := some true, paroledOn := some 19700620, monthsLeft := some 3, noticeOn := some 19740530 } := by
+  simp [AgeExempt, VoidOrder, World.base]
 
 /-- 공소시효: 3년이 되는 날의 전날까지는 완성되지 않고, 지난 뒤에도 정지 사유를 모르면 정하지 않는다. -/
 theorem time_free (p : Prop) :
@@ -716,7 +730,7 @@ theorem time_free (p : Prop) :
   simp [TimeBarred, World.base]
 
 /-- 통지 뒤에 형을 받은 사람, 모집병, 연기가 거절된 사람, 입영할 뜻을 모르는 사람에게는 면책 사유가 서지 않는다(독립 검토의 반례). -/
-example : ¬ VoidOrder { World.base with sentenceMonths := some 48, paroleCompleted := some true, paroledOn := some 19780101, monthsLeft := some 3, noticeOn := some 19720501 }
+example : ¬ VoidOrder { World.base with service := some .active, sentenceMonths := some 48, paroleCompleted := some true, paroledOn := some 19780101, monthsLeft := some 3, noticeOn := some 19720501 }
     ∧ ¬ VoidOrder { World.base with volunteerNotEnrolled := some true, noticeOn := some 20200301 }
     ∧ ¬ IllnessCause { World.base with illness := some .needsRest, illnessReported := some true, postponeDenied := some true }
     ∧ ¬ BlockedCause { World.base with service := some .social, enlistOn := some 20110804, offeredOn := some 20110808, blocked := some true } := by
@@ -749,9 +763,9 @@ theorem age_free (p : Prop) :
   simp [AgeExempt, World.base, extended, exemptAges, Date.year]
 
 /-- 1968년생에게는 국외 연기를 이유로 단서를 적용하지 않는다(정하지 않음). 제적은 1994. 1. 1.부터다. -/
-example : extended { World.base with birthOn := some 19681231, extKind := some .abroadPostponed, extensionOn := some 19900101 } = none
-    ∧ extended { World.base with birthOn := some 19690101, extKind := some .abroadPostponed, extensionOn := some 19900101 } = some true
-    ∧ extended { World.base with birthOn := some 19670101, extKind := some .cadetRemoved, extensionOn := some 19931231 } = none := by
+example : extended { World.base with birthOn := some 19681231, extKind := some .abroadPostponed, extensionYear := some 1990 } = none
+    ∧ extended { World.base with birthOn := some 19690101, extKind := some .abroadPostponed, extensionYear := some 1990 } = some true
+    ∧ extended { World.base with birthOn := some 19670101, extKind := some .cadetRemoved, extensionYear := some 1993 } = none := by
   decide
 
 /-- 아무 사실도 없으면 기피·이탈·취소 적법 여부가 어느 쪽으로도 정해지지 않는다. -/

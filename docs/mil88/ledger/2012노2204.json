@@ -442,7 +442,8 @@
    "assessments": [],
    "doctrines_used": [
     "blocked",
-    "civil_period"
+    "civil_period",
+    "willing"
    ],
    "model": "service := some .social\nenlistOn := some 20110804\nofferedOn := some 20110808\nblocked := some true\nwilling := some true",
    "status": "proved",

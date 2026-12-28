@@ -168,23 +168,18 @@
      "src": "s16",
      "quote": "해고무효의 확인을 구하는 소를 제기하여 승소판결이 확정되었다",
      "prop": "w.dismissalVoided = some true"
-    },
-    {
-     "name": "f2",
-     "src": "s16",
-     "quote": "위 해고처분과는 관계없이 여전히 근로관계가 유지되고 있어서",
-     "prop": "w.stillEmployed = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "void_dismissal"
    ],
-   "model": "dismissalVoided := some true\nstillEmployed := some true",
+   "model": "dismissalVoided := some true",
    "status": "proved",
    "goal": "¬ RetiredGround w",
-   "proof": "simp [RetiredGround, hf.f1, hf.f2]",
+   "proof": "simp [RetiredGround, hf.f1]",
    "note": "처분청이 든 사유를 인정한 문장이 없어, 퇴직이라는 사유가 없다는 약한 목표로 두었다.",
+   "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
    "same_case_doctrine": [
     "void_dismissal"
    ]

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: served_sentence
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "징역 단기 2년 6월 장기 3년의 형을 선고받고" -/
   f1 : w.sentenceMonths = some 36
@@ -37,9 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.monthsLeft = some 3
   /-- [s12] 원문: "피고인은 1974.5.30.14:00경 현역병입영명령서를 받았으나" -/
   f5 : w.noticeOn = some 19740530
+  /-- [s12] 원문: "현역병입영명령서를 받았으나" -/
+  f6 : w.service = some .active
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  refine not_evasion_of_void w (Or.inr (Or.inr ⟨36, 19700620, 3, 19740530, hf.f1, by decide, hf.f2, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩))
+  refine not_evasion_of_void w (Or.inr (Or.inr ⟨hf.f6, 36, 19700620, 3, 19740530, hf.f1, by decide, hf.f2, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩))
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +52,11 @@ def model : World :=
     paroleCompleted := some true
     paroledOn := some 19700620
     monthsLeft := some 3
-    noticeOn := some 19740530 }
+    noticeOn := some 19740530
+    service := some .active }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -104,18 +104,18 @@
      "name": "f3",
      "src": "s10",
      "quote": "1989년부터 1996년까지 사이에",
-     "prop": "w.extensionOn = some 19890101"
+     "prop": "w.extensionYear = some 1989"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "postponed_history"
    ],
-   "model": "birthOn := some 19690411\nextKind := some .abroadPostponed\nextensionOn := some 19890101",
+   "model": "birthOn := some 19690411\nextKind := some .abroadPostponed\nextensionYear := some 1989",
    "status": "proved",
    "goal": "exemptAge w = some 36",
    "proof": "simp [exemptAge, extended, hf.f1, hf.f2, hf.f3, exemptAges, Date.year]",
-   "note": "연기가 시작된 해만 있어 extensionOn에는 그 해의 1월 1일을 적었다. 31세가 되는 2000년 전이라는 것만 쓰인다.",
+   "note": "연기는 1989년부터 1996년까지다. 시작한 해를 적었고 31세가 되는 2000년 전이라는 것만 쓰인다.",
    "same_case_doctrine": [
     "postponed_history"
    ]

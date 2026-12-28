@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "국외 체재 또는 거주의 사유로 현역병입영 의무가 연기되었던" -/
   f2 : w.extKind = some .abroadPostponed
   /-- [s10] 원문: "1989년부터 1996년까지 사이에" -/
-  f3 : w.extensionOn = some 19890101
+  f3 : w.extensionYear = some 1989
 
 theorem holding (w : World) (hf : Findings w) : exemptAge w = some 36 := by
   simp [exemptAge, extended, hf.f1, hf.f2, hf.f3, exemptAges, Date.year]
@@ -44,7 +44,7 @@ def model : World :=
   { World.base with
     birthOn := some 19690411
     extKind := some .abroadPostponed
-    extensionOn := some 19890101 }
+    extensionYear := some 1989 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

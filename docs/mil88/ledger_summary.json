@@ -4,7 +4,7 @@
  "sets": {
   "validation": {
    "issues": 19,
-   "sentences_used": 27,
+   "sentences_used": 26,
    "lower_court_premises": 0,
    "unproved": 13,
    "unproved:rule_gap": 8,
@@ -14,12 +14,12 @@
    "assessments": 0,
    "proved_pure": 6,
    "unproved:no_facts": 3,
-   "proved_weak": 2
+   "proved_weak": 3
   },
   "calibration": {
    "issues": 61,
-   "sentences_used": 98,
-   "lower_court_premises": 0,
+   "sentences_used": 100,
+   "lower_court_premises": 1,
    "unproved": 30,
    "unproved:no_facts": 9,
    "proved": 31,

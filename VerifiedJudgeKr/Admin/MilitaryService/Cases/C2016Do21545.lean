@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.enlistOn = some 20140113
   /-- [s10] 원문: "지연입영이 가능한 마지막 날을 2014. 1. 15. 13:00경으로 안내하면서" -/
   f4 : w.toldLastDay = some 20140115
-  /-- [s11] 원문: "소집기일 이전에 소집기일 연기신청에 필요한 병사용 진단서를 발급받을 수 없었고" -/
+  /-- [s10] 원문: "소집기일 연기신청에 필요한 병사용 진단서를 발급받지 못한 사실" -/
   f5 : w.postponeImpossible = some true
   /-- [s11] 원문: "입영을 포기하거나 소집기일 연기신청을 하지 못하게 되었다고 보이므로" -/
   f6 : w.gaveUpByTold = some true

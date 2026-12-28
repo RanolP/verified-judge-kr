@@ -137,16 +137,22 @@
      "src": "s12",
      "quote": "피고인은 1974.5.30.14:00경 현역병입영명령서를 받았으나",
      "prop": "w.noticeOn = some 19740530"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "현역병입영명령서를 받았으나",
+     "prop": "w.service = some .active"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "served_sentence"
    ],
-   "model": "sentenceMonths := some 36\nparoleCompleted := some true\nparoledOn := some 19700620\nmonthsLeft := some 3\nnoticeOn := some 19740530",
+   "model": "sentenceMonths := some 36\nparoleCompleted := some true\nparoledOn := some 19700620\nmonthsLeft := some 3\nnoticeOn := some 19740530\nservice := some .active",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "refine not_evasion_of_void w (Or.inr (Or.inr ⟨36, 19700620, 3, 19740530, hf.f1, by decide, hf.f2, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩))",
+   "proof": "refine not_evasion_of_void w (Or.inr (Or.inr ⟨hf.f6, 36, 19700620, 3, 19740530, hf.f1, by decide, hf.f2, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩))",
    "same_case_doctrine": [
     "served_sentence"
    ]
