@@ -1,0 +1,177 @@
+{
+ "case": "69도271",
+ "area": "badcheck2",
+ "module": "C69Do271",
+ "source": "형사/대법원/대법원_1969-04-29_69도271.md",
+ "source_sha256": "40c5d82f97e8710785c9ff9c09ddc8c21a531d227dd45a960fb652dca9fa7876",
+ "court": "대법원",
+ "date": "1969-04-29",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "제1심 부산지방, 제2심",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "부산지방 1969. 2. 5. 선고 68노1998 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고이후의 구금일수 중 60일을 본형에 산입한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  피고인의 상고이유를 보건대,",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "원심이 지지한 1심 판결에 적시된 증거를 검토하면, 그 판시와 같이 피고인은 1968.5.24 중소기업은 행 부산지점과 당좌예금계정을 설정하고 수표거래를 하여오던 중, 예금이 없고, 또 거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여 각 그 지급기일에 부도를 낸 사실이 역력하므로, 소론과 같이 위 수표를 아무 채무없이 발행하였느니, 둘려서 발행하였느니, 들어올 돈이 안들어와서 부도가 났느니, 얼마가 회수되었느니, 담보가 넉넉하니 재산이 많다느니, 제3자와 어떠한 관련이 있다느니 하는 그 발행동기, 제3자와의 대내적 관계, 사후조처등에 관한 장황한 해명은 위 범죄의 성부에 영향이 없고, 따라서 피고인은",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "부정수표 단속법2조의 3항이 아니라",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "1.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "2항의 죄책을 면치못한다 할 것이며, 또 기록에 의하면 피고인에대한 구속갱신 조처에 잘못된 점이 있음을 발견할 수 없고, 또 허치윤동 증언은 법원에서 증거로 채택한바 없으므로 이를들어 왈가 왈부 할 것이 못되며, 그밖에 원판결에는 아무런 위법이 없고, 또 양형이 과중하다는 것은 적법한 상고이유가 되지 않으므로, 논지는 모두 채용할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "그러므로 상고를 기각하고, 당심 미결구금일수중 60일을 본형에 산입하기로 하여, 관여법관 일치의 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법원판사 사광욱(재판장) 김치걸 주운화 홍남표",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "69도271-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "거래정지처분을 받고도 발행한 수표에 제2조 제1항의 죄가 성립하는지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s12",
+    "quote": "2항의 죄책을 면치못한다 할 것이며"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "prop": "w.role = some .issuer",
+     "quote": "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "prop": "w.act = some .delivered",
+     "quote": "본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "prop": "w.illegalKind = some .afterSuspension",
+     "quote": "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "note": "수표 열여섯 장 묶음을 본다. 결론 구절 \"1. 2항\"은 원문에서 두 문장(s11·s12)으로 잘렸고, 적용 항의 표기도 그렇게 잘려 있어 제1항이라는 적용 법조를 한 구절로 뒷받침하지 못했다.",
+   "model": "role := some .issuer\nact := some .delivered\nillegalKind := some .afterSuspension",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "거래정지처분을 받은 사정을 알면서 발행했다고 인정한 구절이 없다. 제1항의 죄책을 진다는 결론에서 거꾸로 읽어 넣으면 순환이 된다.",
+   "partial": {
+    "goal": "Drawer w ∧ Issued w ∧ IllegalGround w ∧ ¬ CorpExcused w",
+    "proof": "exact ⟨Or.inl ⟨_, hf.f1, by simp⟩, hf.f2, Or.inl ⟨_, hf.f3⟩, by simp [CorpExcused, hf.f1]⟩"
+   },
+   "same_case_doctrine": []
+  },
+  {
+   "id": "69도271-2",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "같은 수표의 부도에 제3항(과실)이 아니라 제2조 제2항의 죄가 성립하는지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s12",
+    "quote": "2항의 죄책을 면치못한다 할 것이며"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "prop": "w.charge = .dishonor",
+     "quote": "2항의 죄책"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "prop": "w.role = some .issuer",
+     "quote": "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "prop": "w.act = some .delivered",
+     "quote": "본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "note": "수표 열여섯 장 묶음을 본다.",
+   "model": "role := some .issuer\nact := some .delivered",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "지급되지 않으리라고 예견했다는 구절이 없다(제3항이 아니라 제2항이라는 결론 구절뿐이어서 이를 받으면 순환이 된다). 은행이 적은 지급거절 사유도 \"부도\"라고만 되어 있다.",
+   "partial": {
+    "goal": "Drawer w ∧ Issued w",
+    "proof": "exact ⟨Or.inl ⟨_, hf.f2, by simp⟩, hf.f3⟩"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}
