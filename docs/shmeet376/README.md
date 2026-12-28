@@ -11,10 +11,14 @@ Lean 4로 옮기고 대법원 민사 판결로 검증한다. 처음부터 "판�
 | `VerifiedJudgeKr/Civil/ShareholderMeeting/Cases/C*.lean` | 판결 하나에 파일 하나(109개). `scripts/ledger/build.py`가 만든다 |
 | `docs/shmeet376/ledger/<사건번호>.json` | 문장 대장과 쟁점별 명제 |
 | `docs/shmeet376/rules.json`, `rules_notes.md`, `versions.md` | 목표·법리, 설계 기록, 조문 버전 |
+| `docs/shmeet376/followup.md` | 뒤이은 검토의 지적별 처리 |
 | `docs/shmeet376/independent_review.md` | 독립 검토에서 고친 것 |
 | `docs/shmeet376/ledger_gaps.txt` | 어휘·규칙 공백 |
 
 **명제는 에이전트가 옮겼고 사람 검토 전이다.**
+
+**판례 변경.** 84다카319, 97다50619, 2001다12973, 96다45818은 2015다248342 전원합의체(2017. 3. 23.)가 그 견해에 배치되는 범위에서
+변경한 판결이다. 93다8702-1(명의를 빌린 1인회사)은 변경 목록에 없으나 그 전의 결의에 한정한 증명이다. `rules_notes.md` 참조.
 
 ## 선별
 

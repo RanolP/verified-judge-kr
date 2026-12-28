@@ -154,7 +154,7 @@ inductive Act
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
 structure World where
   -- 총회의 소집
-  /-- 총회일(결의일). -/
+  /-- 총회일(결의일). 총회 없이 1인 주주의 의사로 정한 것이면 그렇게 정한(승인한) 날이나 의사록의 날. -/
   meetingDate : Option Date
   /-- 소집통지를 발송한 날. 연기·속행된 총회(제372조 제2항)에는 적지 않는다. -/
   noticeSent : Option Date
@@ -175,8 +175,10 @@ structure World where
   회사에서 전원이 서면으로 동의한 것(제363조 제4항)도 참이다. `some false`는 어느 쪽도 아니라는 것이다. -/
   allAgreed : Option Bool
   /-- 주주가 한 사람이다. 다른 사람의 이름을 빌려 총 주식을 실질적으로 한 사람이 가진 경우도 참이다.
-  주식이 실질적으로 나뉘어 있으면 한 사람이 대부분을 가져도 거짓이다. -/
+  주식이 실질적으로 나뉘어 있으면 한 사람이 대부분을 가져도 거짓이다. 주주명부상으로도 한 사람인지는 `registeredSole`이다. -/
   soleShareholder : Option Bool
+  /-- 주주명부에도 그 한 사람만 주주로 올라 있다. `some false`는 다른 사람의 이름을 빌린 주식이 있다는 것이다. -/
+  registeredSole : Option Bool
   /-- 그 1인 주주의 의사로 결의했거나 그렇게 의사록이 작성되었다. -/
   soleDecided : Option Bool
   -- 결의
@@ -358,6 +360,17 @@ def NoticeInTime (w : World) : Prop :=
     (¬ Within2Weeks s m ∨
      (¬ Within10Days s m ∧ 20090528 ≤ m ∧ ∃ c, w.capital = some c ∧ c < 1000000000))
 
+/-- [법리] 1인회사의 법리를 쓸 수 있는 1인 주주다. 실질적으로 한 사람이 총 주식을 가졌고, 주주명부에도 그 한 사람뿐이거나
+결의일이 2017. 3. 23. 전이다.
+* 명의를 빌린 경우에도 1인회사로 보는 것은 93다8702, 2004다25123, 2005다73020의 법리다.
+* 2015다248342 전원합의체(2017. 3. 23.)는 회사에 대한 관계에서 주주명부상 주주만 주주권을 행사할 수 있다고 했다. 위 판결들을
+  변경한다고 적지는 않았고, 2024다271931은 명의를 빌린 1인회사의 법리를 (방론으로) 다시 적었다. 둘의 관계를 정한 판결을 찾지 못해,
+  그날 이후의 결의에서 명의를 빌렸거나 주주명부의 기재를 모르면 이 규칙은 치유된다고도(`Cured`) 치유되지 않는다고도(`Uncured`) 하지 않는다.
+* 결의일로 나눈 것은 해석이다. 판례의 변경은 그 전의 결의를 다투는 사건에도 미칠 수 있다. -/
+def SoleOwner (w : World) : Prop :=
+  w.soleShareholder = some true ∧
+  (w.registeredSole = some true ∨ ∃ d, w.meetingDate = some d ∧ d < 20170323)
+
 /-- 주주 전원의 동의가 있거나 1인 주주의 의사로 결의해 소집절차(와 총회를 열지 않은 것)의 하자를 묻지 않는다.
 내용이나 결의방법의 하자까지 고치지는 않으므로 이것만 증명하면 약한 목표다.
 * [법리] 전원출석총회: 이사회 결의나 소집절차가 없어도 유효하다(92다48727, 96다24309).
@@ -366,7 +379,12 @@ def NoticeInTime (w : World) : Prop :=
   98%를 가진 주주가 있어도 1인회사가 아니다(2005다73020): `soleShareholder`는 총 주식일 때만 참이다.
 "특별한 사정이 없는 한"은 옮기지 않았다. -/
 def Cured (w : World) : Prop :=
-  w.allAgreed = some true ∨ (w.soleShareholder = some true ∧ w.soleDecided = some true)
+  w.allAgreed = some true ∨ (SoleOwner w ∧ w.soleDecided = some true)
+
+/-- 전원출석도 아니고 1인 주주(명의를 빌린 경우 포함)의 의사로 결의한 것도 아니다. `¬ Cured`보다 강하다: 2017. 3. 23. 이후의
+명의를 빌린 1인회사는 `Cured`도 `Uncured`도 아니다(`SoleOwner`). 하자가 남는다는 결론에는 이것을 쓴다. -/
+def Uncured (w : World) : Prop :=
+  w.allAgreed ≠ some true ∧ ¬ (w.soleShareholder = some true ∧ w.soleDecided = some true)
 
 /-- 소집절차가 법령에 위반했다(제362조·제363조). -/
 def ConveningDefect (w : World) : Prop :=
@@ -503,7 +521,7 @@ def StandingBad (w : World) : Prop :=
 /-- 결의취소의 소의 요건을 갖추었다. 재량기각(제379조)과 소의 이익(`NoInterest`)은 보지 않으므로 약한 목표다. -/
 def Cancelable (w : World) : Prop :=
   w.suitKind = some .cancel ∧ (∃ f, w.suitFiled = some f) ∧
-  ((ConveningDefect w ∧ ¬ Cured w) ∨ VotingDefect w ∨ w.unfair ∨
+  ((ConveningDefect w ∧ Uncured w) ∨ VotingDefect w ∨ w.unfair ∨
     (w.contentCharter ∧ ∃ d, w.meetingDate = some d ∧ 19961001 ≤ d)) ∧
   Timely w ∧ StandingOk w ∧ ¬ (w.plaintiff = some .shareholder ∧ w.lostShares = some true)
 
@@ -519,7 +537,7 @@ def NonexistGround (w : World) : Prop :=
   w.noticeScope = some .mostOmitted ∨ w.noticeScope = some .noneNotified
 
 /-- 결의가 존재하지 않는다: 부존재사유가 있고 전원출석·1인회사의 사정이 없다. -/
-def Nonexistent (w : World) : Prop := NonexistGround w ∧ ¬ Cured w
+def Nonexistent (w : World) : Prop := NonexistGround w ∧ Uncured w
 
 /-- 결의가 무효다: 내용이 법령에 위반했다. 주식평등 위반, 1996. 10. 1. 전의 정관 위반만 옮겼다. -/
 def Void (w : World) : Prop :=
@@ -598,10 +616,10 @@ def NotSetBy (w : World) (b : Option PayBasis) : Prop :=
 /-- 정관으로도 주주총회 결의로도 정해지지 않았다. -/
 def NoStatutoryBasis (w : World) : Prop := NotSetBy w w.charterPay ∧ NotSetBy w w.meetingPay
 
-/-- 보수의 근거가 있다. [법리] 1인회사(실질적으로 1인회사인 경우 포함)에서는 그 주주의 승인을 총회 결의로 본다(2004다25123).
+/-- 보수의 근거가 있다. [법리] 1인회사에서는 그 주주의 승인을 총회 결의로 본다(2004다25123). 명의를 빌린 경우는 `SoleOwner`.
 청구액이 정한 범위 안인지, 그 결의가 배임적이어서 효력이 없는지는 보지 않는다(약한 목표). -/
 def PayFixed (w : World) : Prop :=
-  SetBy w w.charterPay ∨ SetBy w w.meetingPay ∨ (w.soleShareholder = some true ∧ w.soleApproved = some true)
+  SetBy w w.charterPay ∨ SetBy w w.meetingPay ∨ (SoleOwner w ∧ w.soleApproved = some true)
 
 /-- 근거 없는 보수여서 청구할 수 없다(받았으면 부당이득이다).
 [법리] 1인회사가 아니면 주주들의 동의로 총회 결의를 갈음하지 못한다(2022다217513, 2023다269818). "특별한 사정"은 옮기지 않았다. -/
@@ -610,17 +628,22 @@ def PayBarred (w : World) : Prop :=
 
 /-! ## 일반 정리 -/
 
-theorem nonexistent_of_not_held (w : World) (h : w.held = some false) (hc : ¬ Cured w) : Nonexistent w :=
+theorem nonexistent_of_not_held (w : World) (h : w.held = some false) (hc : Uncured w) : Nonexistent w :=
   ⟨Or.inl h, hc⟩
 
 /-- 전원출석도 아니고 1인회사도 아니면 하자가 치유되지 않는다. -/
-theorem not_cured (w : World) (h1 : w.allAgreed = some false) (h2 : w.soleShareholder = some false) :
-    ¬ Cured w := by simp [Cured, h1, h2]
+theorem uncured (w : World) (h1 : w.allAgreed = some false) (h2 : w.soleShareholder = some false) :
+    Uncured w := by simp [Uncured, h1, h2]
+
+theorem not_cured_of_uncured (w : World) (h : Uncured w) : ¬ Cured w := by
+  rintro (h1 | ⟨⟨h1, _⟩, h2⟩)
+  · exact h.1 h1
+  · exact h.2 ⟨h1, h2⟩
 
 /-- 근거가 있으면 보수 청구가 막히지 않는다. -/
 theorem not_barred_of_fixed (w : World) (h : PayFixed w) : ¬ PayBarred w := by
   rintro ⟨_, ⟨hc, hm⟩, ha⟩
-  rcases h with (h | h) | (h | h) | h <;> rcases hc with hc | hc | hc <;> rcases hm with hm | hm | hm <;>
+  rcases h with (h | h) | (h | h) | ⟨⟨h, _⟩, h'⟩ <;> rcases hc with hc | hc | hc <;> rcases hm with hm | hm | hm <;>
     rcases ha with ha | ha <;> simp_all
 
 /-- 통지기간을 지킨 것과 어긴 것은 함께 설 수 없다. -/
@@ -659,6 +682,7 @@ def World.base : World where
   held := none
   allAgreed := none
   soleShareholder := none
+  registeredSole := none
   soleDecided := none
   matter := none
   total := none

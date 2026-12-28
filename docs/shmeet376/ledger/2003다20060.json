@@ -458,7 +458,7 @@
    ],
    "status": "proved",
    "model": "held := some false\nallAgreed := some false\nmatter := some .charterAmend",
-   "note": "원심의 인정을 대법원이 s55에서 수긍했다. 1인회사가 아니라고 바로 말하는 구절이 없어(각 주주, 주주인 피고 보조참가인이라는 표현만 있다) ¬ Cured까지는 증명하지 않았다. 통지는 서면통지와 소집공고가 없었다고만 했으므로 noticeScope로 옮기지 않았다. 전환사채, 이사회결의, 신의칙 쟁점은 영역 밖이다.",
+   "note": "원심의 인정을 대법원이 s55에서 수긍했다. 1인회사가 아니라고 바로 말하는 구절이 없어(각 주주, 주주인 피고 보조참가인이라는 표현만 있다) Uncured까지는 증명하지 않았다. 통지는 서면통지와 소집공고가 없었다고만 했으므로 noticeScope로 옮기지 않았다. 전환사채, 이사회결의, 신의칙 쟁점은 영역 밖이다.",
    "goal": "NonexistGround w",
    "proof": "exact Or.inl hf.f1",
    "same_case_doctrine": []

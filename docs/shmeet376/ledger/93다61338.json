@@ -231,8 +231,8 @@
     }
    ],
    "partial": {
-    "goal": "VotingDefect w ∧ ¬ Cured w",
-    "proof": "exact ⟨Or.inr (Or.inl hf.f3), not_cured w hf.f4 hf.f5⟩"
+    "goal": "VotingDefect w ∧ Uncured w",
+    "proof": "exact ⟨Or.inr (Or.inl hf.f3), uncured w hf.f4 hf.f5⟩"
    },
    "assessments": [],
    "doctrines_used": [

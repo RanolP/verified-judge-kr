@@ -9,7 +9,7 @@
  "goals": {
   "defect": [
    "Cancelable w",
-   "CancelGround w ∧ ¬ Cured w",
+   "CancelGround w ∧ Uncured w",
    "CancelGround w",
    "Nonexistent w",
    "NonexistGround w",
@@ -89,7 +89,7 @@
   "undetermined": []
  },
  "weak_goals": [
-  "CancelGround w ∧ ¬ Cured w",
+  "CancelGround w ∧ Uncured w",
   "CancelGround w",
   "NonexistGround w",
   "NoticeLate w",
@@ -170,7 +170,9 @@
   "Within10Days",
   "NoticeLate",
   "NoticeInTime",
+  "SoleOwner",
   "Cured",
+  "Uncured",
   "ConveningDefect",
   "level",
   "Meets",
@@ -224,7 +226,7 @@
    ]
   },
   "one_person": {
-   "text": "1인회사(총 주식을 실질적으로 한 사람이 가진 경우 포함)에서는 소집절차가 필요 없고 총회를 열지 않았어도 1인 주주의 의결이 있었던 것으로 의사록이 작성되었으면 그 결의가 있었던 것으로 본다. 주식이 실질적으로 나뉘어 있으면 대부분을 가진 주주가 있어도 1인회사가 아니다",
+   "text": "1인회사(총 주식을 실질적으로 한 사람이 가진 경우 포함. 다만 2017. 3. 23. 이후의 결의이면 주주명부에도 그 한 사람뿐인 경우로 한정한다: 2015다248342 전원합의체와의 관계가 정해지지 않았다)에서는 소집절차가 필요 없고 총회를 열지 않았어도 1인 주주의 의결이 있었던 것으로 의사록이 작성되었으면 그 결의가 있었던 것으로 본다. 주식이 실질적으로 나뉘어 있으면 대부분을 가진 주주가 있어도 1인회사가 아니다",
    "sources": [
     "93다8702",
     "2004다25123",

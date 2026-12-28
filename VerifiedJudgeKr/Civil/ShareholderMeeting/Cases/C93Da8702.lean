@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.soleShareholder = some true
 
 theorem holding (w : World) (hf : Findings w) : Cured w := by
-  exact Or.inr ⟨hf.f4, hf.f3⟩
+  exact Or.inr ⟨⟨hf.f4, Or.inr ⟨_, hf.f1, by decide⟩⟩, hf.f3⟩
 
 #assert_no_extra_axioms holding
 

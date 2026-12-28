@@ -169,8 +169,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환: 소집한 사람의 이사 임기가 끝나 소집권한이 없는지가 다툰 점이다. 이사회의 소집결정이 없었다는 사실만으로는 취소사유에 그치고, 법원의 결론은 부존재다.",
    "partial": {
-    "goal": "ConveningDefect w ∧ ¬ Cured w",
-    "proof": "exact ⟨Or.inl hf.f1, not_cured w hf.f2 hf.f3⟩"
+    "goal": "ConveningDefect w ∧ Uncured w",
+    "proof": "exact ⟨Or.inl hf.f1, uncured w hf.f2 hf.f3⟩"
    }
   }
  ]

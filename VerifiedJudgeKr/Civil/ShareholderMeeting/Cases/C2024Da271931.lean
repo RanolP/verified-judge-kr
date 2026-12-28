@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.soleShareholder = some false
 
 theorem holding (w : World) (hf : Findings w) : Nonexistent w := by
-  exact nonexistent_of_not_held w hf.f1 (not_cured w hf.f2 hf.f3)
+  exact nonexistent_of_not_held w hf.f1 (uncured w hf.f2 hf.f3)
 
 #assert_no_extra_axioms holding
 

@@ -149,6 +149,12 @@
      "src": "s14",
      "quote": "피고의 1인주주인 소외 1에 의하여 결의가 있었던 것으로 주주총회 의사록이 작성되었으므로",
      "prop": "w.soleDecided = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "소외 1은 2000. 6. 21. 임시주주총회에서",
+     "prop": "w.meetingDate = some 20000621"
     }
    ],
    "assessments": [],
@@ -156,14 +162,14 @@
     "one_person"
    ],
    "status": "unproved",
-   "model": "soleShareholder := some true\nsoleDecided := some true",
-   "note": "1인회사인 것은 원심이 인정했고 다투어지지 않았다. 다툰 점은 1인 주주가 7년간 주주권을 포기하고 의결권을 위임하기로 약정해 직접 의결할 수 없는지였다. 법원은 약정만으로 의결권 행사가 제한되지 않는다고 했다. 규칙에는 이 약정을 적을 자리가 없어 증명은 그 점을 말하지 않는다. 회의가 열리지 않았다는 것은 \"하더라도\"라는 가정으로만 나와 옮기지 않았다. 법원은 부존재라는 판단이 잘못이라고 했을 뿐 결의가 유효하다고 선언하지는 않았다.",
+   "model": "soleShareholder := some true\nsoleDecided := some true\nmeetingDate := some 20000621",
+   "note": "1인회사인 것은 원심이 인정했고 다투어지지 않았다. 다툰 점은 1인 주주가 7년간 주주권을 포기하고 의결권을 위임하기로 약정해 직접 의결할 수 없는지였다. 법원은 약정만으로 의결권 행사가 제한되지 않는다고 했다. 규칙에는 이 약정을 적을 자리가 없어 증명은 그 점을 말하지 않는다. 회의가 열리지 않았다는 것은 \"하더라도\"라는 가정으로만 나와 옮기지 않았다. 법원은 부존재라는 판단이 잘못이라고 했을 뿐 결의가 유효하다고 선언하지는 않았다. 날짜는 두 결의 가운데 앞의 것(의사록의 날)이고 2001. 3. 2.의 결의도 같다. \"실질적인 주주\"가 한 사람이라고만 했으므로 2017. 3. 23. 전의 결의라는 것으로 1인회사의 법리를 썼다(SoleOwner).",
    "same_case_doctrine": [],
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툰 점은 1인 주주가 주주권을 포기하고 의결권을 위임하기로 약정한 뒤에도 직접 의결할 수 있는지인데, 규칙은 \"특별한 사정\"을 옮기지 않았다.",
    "partial": {
     "goal": "w.soleShareholder = some true ∧ Cured w",
-    "proof": "exact ⟨hf.f1, Or.inr ⟨hf.f1, hf.f2⟩⟩"
+    "proof": "exact ⟨hf.f1, Or.inr ⟨⟨hf.f1, Or.inr ⟨_, hf.f3, by decide⟩⟩, hf.f2⟩⟩"
    }
   }
  ]

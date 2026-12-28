@@ -25,16 +25,18 @@ namespace I1
 **미증명** (rule_gap): 다툰 점은 1인 주주가 주주권을 포기하고 의결권을 위임하기로 약정한 뒤에도 직접 의결할 수 있는지인데, 규칙은 "특별한 사정"을 옮기지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고는 실질적인 주주가 소외 1 한 사람인 이른바 1인회사" -/
   f1 : w.soleShareholder = some true
   /-- [s14] 원문: "피고의 1인주주인 소외 1에 의하여 결의가 있었던 것으로 주주총회 의사록이 작성되었으므로" -/
   f2 : w.soleDecided = some true
+  /-- [s12] 원문: "소외 1은 2000. 6. 21. 임시주주총회에서" -/
+  f3 : w.meetingDate = some 20000621
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.soleShareholder = some true ∧ Cured w := by
-  exact ⟨hf.f1, Or.inr ⟨hf.f1, hf.f2⟩⟩
+  exact ⟨hf.f1, Or.inr ⟨⟨hf.f1, Or.inr ⟨_, hf.f3, by decide⟩⟩, hf.f2⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -42,10 +44,11 @@ theorem partial_holding (w : World) (hf : Findings w) : w.soleShareholder = some
 def model : World :=
   { World.base with
     soleShareholder := some true
-    soleDecided := some true }
+    soleDecided := some true
+    meetingDate := some 20000621 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

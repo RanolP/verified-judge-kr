@@ -173,8 +173,8 @@
    "model": "agendaNotified := some false\nallAgreed := some false\nsoleShareholder := some false\nplaintiff := some .shareholder\nmeetingDate := some 19780225",
    "note": "s16·s17이 원심의 인정과 판단을 정당하다고 했다. f1은 s9의 사실(영업보고서 등 승인, 감사 선임, 임원보수 승인으로 한정해 소집했는데 이사 해임·선임을 결의함)로 뒷받침되고, 피고는 이를 다투지 않고 출석주주 전원의 동의를 주장했다. f2는 주주 15명 중 3명이 불참해 전원출석이 아니라는 뜻이다. 소를 낸 날이 판결문에 없어 Timely와 Cancelable은 증명하지 못한다. 신의칙 주장은 이 영역이 아니다.",
    "status": "proved",
-   "goal": "CancelGround w ∧ ¬ Cured w",
-   "proof": "exact ⟨Or.inl (by simp [ConveningDefect, hf.f1]), not_cured w hf.f2 hf.f3⟩",
+   "goal": "CancelGround w ∧ Uncured w",
+   "proof": "exact ⟨Or.inl (by simp [ConveningDefect, hf.f1]), uncured w hf.f2 hf.f3⟩",
    "same_case_doctrine": [
     "agenda_limit"
    ]

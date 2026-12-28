@@ -148,8 +148,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환: 입장 지체와 안건 진행이 현저하게 불공정했는지가 다툰 점이고, \"의결권 행사를 불가능하게 하였다\"는 구절은 원심을 뒤집은 법원의 평가다.",
    "partial": {
-    "goal": "¬ Cured w ∧ w.allAgreed = some false",
-    "proof": "exact ⟨not_cured w hf.f2 hf.f3, hf.f2⟩"
+    "goal": "Uncured w ∧ w.allAgreed = some false",
+    "proof": "exact ⟨uncured w hf.f2 hf.f3, hf.f2⟩"
    }
   }
  ]

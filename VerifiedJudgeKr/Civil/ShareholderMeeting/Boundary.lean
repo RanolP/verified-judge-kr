@@ -109,7 +109,7 @@ example : ¬ CancelGround World.base ∧ ¬ NonexistGround World.base ∧ ¬ Cur
     ¬ PayBarred World.base ∧ ¬ NoRemovalDamages World.base ∧ ¬ StandingBad World.base ∧
     ¬ ConveneRefused World.base ∧ ¬ VoteBlocked World.base := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [CancelGround, ConveningDefect, NoticeLate, VotingDefect, QuorumFail, NonexistGround, Cured, PayBarred,
+    simp [CancelGround, ConveningDefect, NoticeLate, VotingDefect, QuorumFail, NonexistGround, Cured, SoleOwner, PayBarred,
       Covered, NoRemovalDamages, JustCause, StandingBad, ConveneRefused, VoteBlocked, VoteBarred, CrossHeld,
       SpecialInterest, OverAuditorCap, World.base]
 
@@ -127,7 +127,41 @@ example : ∃ w : World, Covered w ∧ NoStatutoryBasis w ∧ ¬ PayBarred w :=
 /-- 총회를 열지 않았어도 1인회사면 부존재가 아닐 수 있다. -/
 example : ∃ w : World, NonexistGround w ∧ ¬ Nonexistent w :=
   ⟨{ World.base with held := some false, soleShareholder := some true, soleDecided := some true },
-    Or.inl rfl, fun h => h.2 (Or.inr ⟨rfl, rfl⟩)⟩
+    Or.inl rfl, fun h => h.2.2 ⟨rfl, rfl⟩⟩
+
+/-! ## 명의를 빌린 1인회사와 2015다248342 전원합의체 -/
+
+/-- 총회를 열지 않고 1인 주주의 의사로 의사록을 만든 회사. `r`은 주주명부에도 그 한 사람뿐인지, `d`는 결의일. -/
+def sole (r : Option Bool) (d : Date) : World :=
+  { World.base with
+    held := some false
+    soleShareholder := some true
+    soleDecided := some true
+    registeredSole := r
+    meetingDate := some d }
+
+/-- 고치기 전의 `Cured`. -/
+def OldCured (w : World) : Prop :=
+  w.allAgreed = some true ∨ (w.soleShareholder = some true ∧ w.soleDecided = some true)
+
+/-- 반례: 명의를 빌린 1인회사의 2017. 3. 23. 결의. 고치기 전에는 치유된다고 했다. 이제는 치유된다고도, 부존재라고도 하지 않는다. -/
+example : OldCured (sole (some false) 20170323) ∧ ¬ Cured (sole (some false) 20170323) ∧
+    ¬ Uncured (sole (some false) 20170323) ∧ ¬ Nonexistent (sole (some false) 20170323) := by
+  simp [OldCured, Cured, SoleOwner, Uncured, Nonexistent, sole, World.base]
+/-- 주주명부의 기재를 모르는 때도 같다. -/
+example : OldCured (sole none 20170323) ∧ ¬ Cured (sole none 20170323) ∧ ¬ Uncured (sole none 20170323) := by
+  simp [OldCured, Cured, SoleOwner, Uncured, sole, World.base]
+/-- 전날의 결의이거나 주주명부에도 한 사람뿐이면 치유된다. -/
+example : Cured (sole (some false) 20170322) ∧ Cured (sole (some true) 20170323) := by
+  simp [Cured, SoleOwner, sole, World.base]
+/-- 명의를 빌린 1인 주주의 보수 승인도 그날 이후면 근거가 있다고 하지 않는다. -/
+example : let w := { World.base with
+      soleShareholder := some true
+      registeredSole := some false
+      soleApproved := some true
+      meetingDate := some 20170323 }
+    ¬ PayFixed w ∧ ¬ PayBarred w := by
+  simp [PayFixed, PayBarred, SetBy, SoleOwner, World.base]
 
 /-! ## 소의 종류와 보수의 한도 -/
 

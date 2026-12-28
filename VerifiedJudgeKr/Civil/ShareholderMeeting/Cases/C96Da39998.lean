@@ -33,8 +33,8 @@ structure Findings (w : World) : Prop where
   f3 : w.soleShareholder = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ Cured w ∧ w.allAgreed = some false := by
-  exact ⟨not_cured w hf.f2 hf.f3, hf.f2⟩
+theorem partial_holding (w : World) (hf : Findings w) : Uncured w ∧ w.allAgreed = some false := by
+  exact ⟨uncured w hf.f2 hf.f3, hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
