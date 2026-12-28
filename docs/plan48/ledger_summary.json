@@ -1,5 +1,30 @@
 {
  "area": "plan48",
  "pending_cases": [],
- "sets": {}
+ "sets": {
+  "validation": {
+   "issues": 15,
+   "sentences_used": 37,
+   "lower_court_premises": 0,
+   "unproved": 13,
+   "unproved:no_facts": 6,
+   "unproved:rule_gap": 5,
+   "unproved:vocab_gap": 1,
+   "proved": 2,
+   "assessments": 1,
+   "with_assess": 1,
+   "proved_pure": 1,
+   "partial": 1,
+   "unproved:court_undetermined": 1
+  },
+  "calibration": {
+   "issues": 3,
+   "sentences_used": 7,
+   "lower_court_premises": 0,
+   "unproved": 3,
+   "unproved:court_undetermined": 1,
+   "unproved:no_facts": 1,
+   "unproved:rule_gap": 1
+  }
+ }
 }

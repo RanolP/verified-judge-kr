@@ -1,0 +1,153 @@
+{
+ "case": "96도1414",
+ "area": "plan48",
+ "module": "C96Do1414",
+ "source": "형사/대법원/대법원_1996-09-20_96도1414.md",
+ "source_sha256": "e5e2eda55e24cfeadf6a47d81d14ddf84d398dca1786dd7e3f77f61bc95c1412",
+ "court": "대법원",
+ "date": "1996-09-20",
+ "title": "도시계획법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "도시계획법 제4조 제1항 제2호,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제92조 제1호,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "도시계획법시행령 제5조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": ",",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "제3항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상고인】 피고인들",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울지법 1996. 5. 14. 선고 96노1054 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이유】  피고인들의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "도시계획법 제92조 제1호,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "제4조 제1항 제2호 및",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "같은법시행령 제5조 제2,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "3항의 규정 내용을 종합 검토하여 보면,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "위",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "법 제92조 제1호,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s13",
+   "text": "제4조 제1항 제2호 위반죄는 도시계획구역 내에서 단순히 허가 없이 한 적치행위 자체를 처벌하는 것이 아니라 일정한 기간(1월) 이상 허가 없는 상태에서 일정한 부피(50㎥) 이상인 모래, 자갈, 토석, 석재 등을 쌓아 놓는 행위를 처벌하는 취지임이 법문상 명백하므로, 일단 허가를 받아 모래·자갈을 쌓아 놓았더라도 그 정해진 허가기간이 만료된 이후 이를 치우지 않고 위 일정한 기간 이상 쌓아 놓고 있는 경우라면 이는 위 조항에 위반되는 것",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": "이라고 보아야 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s15",
+   "text": "같은 취지로 피고인들의 판시 범죄사실을 인정한 원심의 조치에 수긍이 가고 거기에 소론과 같이 위 도시계획법상의 법령해석을 잘못하여 판결에 영향을 미친 위법이 없으므로 논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "그러므로 상고를 모두 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 안용득(재판장) 천경송(주심) 신성택",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "96도1414-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "허가받아 쌓은 모래·자갈을 허가기간이 끝난 뒤에도 1월 이상 치우지 않은 것이 옛 도시계획법 제4조 제1항 제2호 위반인지. 위반이라고 보았다.",
+   "court_conclusion": "permit_needed",
+   "conclusion": {
+    "src": "s15",
+    "quote": "같은 취지로 피고인들의 판시 범죄사실을 인정한 원심의 조치에 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "위 도시계획법상의 법령해석을 잘못하여 판결에 영향을 미친 위법이 없으므로",
+     "prop": "w.law = some .old"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "law := some .old",
+   "note": "허가받아 쌓은 모래·자갈을 허가기간이 끝난 뒤에도 1월 이상 치우지 않은 것이 옛 도시계획법 제4조 제1항 제2호 위반인지. 위반이라고 보았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "옛 도시계획법 제4조 제1항 제2호의 적치 기준(1월 이상, 50㎥ 이상)과 허가기간이 끝난 뒤 계속 쌓아 둔 것도 허가 없는 적치라는 법리가 규칙에 없다. InPermitScope는 적치를 국토계획법에서만 인정하므로 옛 법의 적치를 전제로 넣으면 법원과 반대로 ¬ InPermitScope가 나온다. 구체적 행위 사실도 \"판시 범죄사실\"로만 적혀 act를 옮기지 못했다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
