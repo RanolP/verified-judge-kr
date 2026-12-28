@@ -8,6 +8,7 @@
   "dui44",
   "tort766",
   "wage36",
+  "seiz246",
   "lease3",
   "traffic3",
   "metro13",
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "seiz246": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Seizure",
+   "rules_module": "VerifiedJudgeKr.Civil.Seizure.Rules",
+   "lean_ns": "VJK.Civil.Seizure",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/seiz246",
+   "rows": 0,
+   "tsv": []
   }
  }
 }
