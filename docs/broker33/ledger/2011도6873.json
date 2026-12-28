@@ -1,0 +1,160 @@
+{
+ "case": "2011도6873",
+ "area": "broker33",
+ "module": "C2011Do6873",
+ "source": "형사/대법원/대법원_2012-10-11_2011도6873.md",
+ "source_sha256": "7bd3e19141ba0ed080f5e8d8cd991cafd41b524c7faef12fb1184e2fbeb02fd0",
+ "court": "대법원",
+ "date": "2012-10-11",
+ "title": "공인중개사의 업무 및 부동산거래신고에 관한 법률 위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "공인중개사의 업무 및 부동산 거래신고에 관한 법률 제2조 제1호,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제33조 제5호,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제48조 제3호,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "형사소송법 제252조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울중앙지법 2011. 5. 13. 선고 2011노826 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "공소시효는 범죄행위를 종료한 때로부터 진행하는 것인데(",
+   "class": "law"
+  },
+  {
+   "id": "s8",
+   "text": "형사소송법 제252조 제1항),",
+   "class": "law"
+  },
+  {
+   "id": "s9",
+   "text": "공인중개사의 업무 및 부동산 거래신고에 관한 법률 제33조 제5호는 중개업자등이 관계 법령에서 양도·알선 등이 금지된 부동산의 분양·임대 등과 관련 있는 증서 등의 매매·교환을 중개하는 행위를 금지하고 있고, 이를 위반한 행위는",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "같은 법 제48조 제3호에 의하여 처벌의 대상이 되며,",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "같은 법 제2조 제1호는 ‘중개’라 함은",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "제3조의 규정에 의한 중개대상물에 대하여 거래당사자 간의 매매·교환·임대차 그 밖의 권리의 득실변경에 관한 행위를 알선하는 것을 말한다고 규정하고 있으므로, 위와 같은 증서 등의 매매·교환을 중개하는 행위를 함으로써",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "같은 법 제48조 제3호를 위반한 경우 그 공소시효는 중개업자등이 거래당사자 간의 매매·교환을 알선하는 행위를 종료한 때로부터 진행한다고 보아야 한다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": ".",
+   "class": "doctrine"
+  },
+  {
+   "id": "s15",
+   "text": "원심이 같은 취지에서, 피고인들에 대한 이 사건 공소가 피고인들의 중개행위가 종료된 2007. 3.경으로부터 3년의 공소시효가 지난 2010. 4. 23. 제기되었음을 이유로 면소를 선고한 제1심판결을 그대로 유지한 조치는 정당하고, 거기에 상고이유의 주장과 같이",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "공인중개사의 업무 및 부동산 거래신고에 관한 법률 제48조 제3호 위반죄의 공소시효에 관한 법리를 오해한 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "그러므로 상고를 모두 기각하기로 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s18",
+   "text": "대법관 김신(재판장) 민일영 박보영(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2011도6873-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "undetermined",
+   "conclusion": {
+    "src": "s13",
+    "quote": "그 공소시효는 중개업자등이 거래당사자 간의 매매·교환을 알선하는 행위를 종료한 때로부터 진행한다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "피고인들의 중개행위가 종료된 2007. 3.경",
+     "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "제48조 제3호 위반죄의 공소시효에 관한 법리를",
+     "prop": "w.charge = some .bannedPaper",
+     "note": "제48조 제3호 가운데 증서 매매 중개임은 s9·s12·s13"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "dealRole := some .intermediary\ncharge := some .bannedPaper",
+   "note": "면소 판결을 유지한 것이라 죄의 성립 여부는 판단하지 않음. 그래서 undetermined로 둠",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "금지행위 위반죄의 공소시효가 알선행위를 종료한 때부터 진행한다는 법리와 공소시효가 규칙에 없다. 면소여서 죄의 성립 여부에 관한 결론도 없다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
