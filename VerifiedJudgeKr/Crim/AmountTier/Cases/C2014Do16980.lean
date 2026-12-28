@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 가중처벌 조항에 해당하지 않는다
 [s16] 원문: "특정경제범죄 가중처벌 등에 관한 법률 제3조 소정의 이득액과 사기죄의 죄수에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
 
-**미증명** (rule_gap): 순환: 피해법익이 독립한지가 다툰 점이어서 s15의 평가를 전제로 받지 않았다. 그것을 받아도 규칙이 모자란다. 법원은 1개의 행위로 여러 피해자를 기망한 상상적 경합으로 보았는데(s15), Separate는 separateActs = some true(피해자마다 따로 기망)나 범의·방법이 다를 것을 요구해 이 경우를 담지 못한다. 피해자별 이득액이 5억 원에 못 미친다는 구절도 없다(채권최고액 7억 원과 지분 3분의 1만 있다).
+**미증명** (no_facts): 순환: 피해자들의 피해법익이 독립한지가 다툰 점이어서 s15의 평가(¬ sharedInterest)를 전제로 받지 않았다. 또 피해자별 이득액이 5억 원에 못 미친다는 구절이 없어(채권최고액 7억 원과 지분 3분의 1만 있다) 그 평가를 받아도 Excluded가 서지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "특정경제범죄 가중처벌 등에 관한 법률위반(사기)죄로 의율하였으니" -/
   f1 : w.law = .property
@@ -37,14 +37,15 @@ structure Findings (w : World) : Prop where
   f4 : w.endedNotBefore = some 20110905
   /-- [s4] 원문: "2014. 11. 20. 선고" -/
   f5 : w.lowerOn = some 20141120
+  /-- [s15] 원문: "같은 일시, 장소에서 피해자들로부터 각 재산상 이익을 편취한 행위는 사회관념상 1개의 행위로 평가할 수 있으므로" -/
+  f6 : w.multi = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Merged w → w.sharedInterest := by
-  rintro (h | ⟨_, _, h | h | h⟩)
-  · rw [hf.f2] at h; cases h
-  · rw [hf.f1] at h; cases h
-  · rw [hf.f3] at h; cases h
-  · exact h
+theorem partial_holding (w : World) (hf : Findings w) : w.sharedInterest ∨ (Separate w ∧ ¬ OneCrime w) := by
+  by_cases hs : w.sharedInterest
+  · exact Or.inl hs
+  · have h : Separate w := Or.inl ⟨hf.f1, ⟨_, hf.f2, by decide⟩, hf.f3, Or.inr hf.f6, hs⟩
+    exact Or.inr ⟨h, not_oneCrime_of_separate w (by rw [hf.f1]; decide) h⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -55,10 +56,11 @@ def model : World :=
     base := some .fraud
     victimsDiffer := some true
     endedNotBefore := some 20110905
-    lowerOn := some 20141120 }
+    lowerOn := some 20141120
+    multi := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

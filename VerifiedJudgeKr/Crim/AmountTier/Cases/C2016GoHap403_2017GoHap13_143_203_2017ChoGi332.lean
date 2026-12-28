@@ -58,9 +58,9 @@ structure Assessments (w : World) : Prop where
   a3 : w.sameMethod
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 2 := by
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 1408552953, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1408552953, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inr hf.f7, by simp only [hf.f1]; decide⟩),
+    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inr hf.f7, by simp only [coveredFrom, hf.f1, hf.f2, created]; decide⟩),
       by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩
   · simp only [Applies, hf.f1, hf.f9, hf.f8, hf.f10, hf.f11]
     decide

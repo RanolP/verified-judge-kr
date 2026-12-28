@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 순환: 부부인 두 피해자의 피해법익이 동일한지(포괄일죄인지)가 상고이유다. s31의 평가(sharedInterest)와 범의의 단일성·방법의 동일성을 전제로 받지 않았고, 규칙에는 인정사실에서 피해법익의 동일성을 끌어내는 길이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 특정경제범죄 가중처벌 등에 관한 법률(2012. 2. 10. 법률 제11304호로 개정되기 전의 것) 제3조 제1항" -/
   f1 : w.law = .property
@@ -45,6 +45,8 @@ structure Findings (w : World) : Prop where
   f8 : w.endedOn = some 20110526
   /-- [s4] 원문: "2023. 9. 6. 선고" -/
   f9 : w.lowerOn = some 20230906
+  /-- [m1] 원문: "2012. 2. 10. 법률 제11304호로 개정되기 전의 것" -/
+  f10 : w.citedOldBefore = some 20120210
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -54,9 +56,9 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.singleIntent → w.sameMethod → w.sharedInterest → Aggravated w 2 := by
   intro h1 h2 h3
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 575000000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 575000000, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨h1, h2, Or.inr (Or.inr h3)⟩⟩, Or.inr (Or.inr ⟨20101115, Or.inl hf.f7, by rw [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
+    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨h1, h2, Or.inr (Or.inr h3)⟩⟩, Or.inr (Or.inr ⟨20101115, Or.inl hf.f7, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
   · simp only [Applies, hf.f1, hf.f8, hf.f9]
     exact ⟨by decide, by decide⟩
 
@@ -74,10 +76,11 @@ def model : World :=
     startedOn := some 20101115
     endedOn := some 20110526
     lowerOn := some 20230906
-    baseCrime := True }
+    baseCrime := True
+    citedOldBefore := some 20120210 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

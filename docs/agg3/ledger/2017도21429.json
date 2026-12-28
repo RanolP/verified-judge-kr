@@ -166,10 +166,6 @@
    "unproved_reason": "판결문이 각 부가가치세의 포탈세액과 적용한 호를 적지 않았다. 행위의 날짜와 연도는 있으나 액수가 없어 AmountIs가 서지 않는다.",
    "note": "다툰 점(검사 상고): 납세의무자가 다르면 연간 포탈세액을 나누어 각 1죄로 보는지. 법원은 납세의무자별로 나누지 않고 합산해 1개의 제8조 제1항 위반죄로 본 원심을 수긍했다(s11). 결론은 유죄가 아니라 확정판결의 기판력에 따른 면소다. 그래도 제8조 제1항 위반죄를 구성한다고 본 판단을 받아들였으므로 aggravated로 적었다(other로 볼 여지가 있다). 이 부분 공소사실의 유죄를 말한 구절이 없어 baseCrime은 받지 않았다.",
    "model": "law := .tax\nbase := some .taxEvasion\nmulti := some true\nyear := some 2013\nstartedOn := some 20130125\nendedOn := some 20130725\nlowerOn := some 20171207",
-   "partial": {
-    "goal": "Covered w",
-    "proof": "simp [Covered, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": [
     "taxpayer_sum"
    ]
