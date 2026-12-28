@@ -155,6 +155,21 @@ example : ¬ SuspGroundMet { World.base with actor := some .self, ground := some
 example : ¬ SuspGroundMet { World.base with actor := some .self, ground := some .dignity, billedUnperformed := some true } := by
   simp [SuspGroundMet, GroundMet, World.base]
 
+/-- 진료기록부에 없는 병명을 넣은 진단서를 내주었으면 이 법 위반이다(92누2141). 병명이 기록에 없었다는 것만으로는, 또는
+진단서가 아닌 처방전이면 서지 않는다. 고치기 전에는 "적어야 할 것을 적지 않았다"는 필드 하나로 섰다. -/
+def unch (k : Option DocKind) (u : Option Bool) : World :=
+  { World.base with actor := some .self, ground := some .other, docKind := k, certUncharted := u }
+example : SuspGroundMet (unch (some .certificate) (some true)) :=
+  ⟨Or.inl rfl, _, rfl, by simp [GroundMet, ChartDutyBreach, unch]⟩
+example : ¬ SuspGroundMet (unch none (some true)) := by
+  simp [SuspGroundMet, GroundMet, ChartDutyBreach, Breach17, DupClinic, DupOpen, DupOwn, DupOperate, Known, unch, World.base]
+example : ¬ SuspGroundMet (unch (some .prescription) (some true)) := by
+  simp [SuspGroundMet, GroundMet, ChartDutyBreach, Breach17, NotThatPatient, DupClinic, DupOpen, DupOwn, DupOperate, Known,
+    unch, World.base]
+example : ¬ SuspGroundMet (unch (some .certificate) none) := by
+  simp [SuspGroundMet, GroundMet, ChartDutyBreach, Breach17, NotThatPatient, DupClinic, DupOpen, DupOwn, DupOperate, Known,
+    unch, World.base]
+
 /-! ## 중복 개설·운영 -/
 
 /-- 지배·관리만 한 경우는 2012. 8. 2.부터 위반이다. -/

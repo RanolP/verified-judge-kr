@@ -129,8 +129,8 @@ structure World where
   billedUnperformed : Option Bool
   /-- 진료기록부등에 사실이 아닌 내용을 알면서 적었다. 오기·오진은 들지 않는다. -/
   chartFalse : Option Bool
-  /-- 진료기록부에 적어야 할 의료행위·소견을 적지 않았다. -/
-  chartOmitted : Option Bool
+  /-- 내준 문서에 넣은 병명이 그때 진료기록부에 적혀 있지 않았다. 적을 의무가 있었는지는 말하지 않는다. -/
+  certUncharted : Option Bool
   /-- 의료기관 개설자가 될 수 없는 자에게 고용되어 의료행위를 했다. -/
   hiredByUnqualified : Option Bool
   /-- 태아의 성 감별을 목적으로 진찰·검사했다(성감별행위). -/
@@ -238,7 +238,7 @@ def World.base : World where
   helper := none
   billedUnperformed := none
   chartFalse := none
-  chartOmitted := none
+  certUncharted := none
   hiredByUnqualified := none
   fetalSex := none
   fetalTold := none
@@ -417,6 +417,11 @@ def FalseDoc (w : World) : Prop :=
 def Delegated (w : World) : Prop :=
   w.ordered = some true ∧ (w.helper = some .layperson ∨ w.helper = some .technician) ∧ w.medicalAct
 
+/-- [법리] 진료기록부 기재 의무 위반: 진료기록부에 적혀 있지 않은 병명을 넣어 진단서를 내주었다(92누2141, 구 제21조 제1항).
+새 병명을 알았으면 진단서를 내주기 전에 진료기록부에 적어야 한다는 것이 그 판결의 법리다. 진단서를 내준 경우에만 선다.
+그 밖의 기재 누락은 사실에서 끌어내지 않는다(`otherBreach`). -/
+def ChartDutyBreach (w : World) : Prop := w.docKind = some .certificate ∧ w.certUncharted = some true
+
 /-- 처분이 든 사유에 해당하는 행위가 있다.
 * 제9호는 2010. 11. 28. 시행 법률 제10325호의 금지 뒤 행위에만 선다.
 * 제6호(의료기사)는 이 영역의 판결에 쟁점이 없어 `otherBreach`로 받는다.
@@ -434,7 +439,7 @@ def GroundMet (w : World) : SuspGround → Prop
   | .technician => w.otherBreach
   | .falseClaim => w.billedUnperformed = some true
   | .kickback => Known w.actDate (20101128 ≤ ·) ∧ w.otherBreach
-  | .other => Breach17 w ∨ DupClinic w ∨ w.beyondLicense ∨ w.chartOmitted = some true ∨
+  | .other => Breach17 w ∨ DupClinic w ∨ w.beyondLicense ∨ ChartDutyBreach w ∨
       (Known w.actDate (20210330 ≤ ·) ∧ Delegated w) ∨
       ((Known w.actDate (· < 20091231) ∨ Known w.dispDate (· < 20091231)) ∧
         (w.fetalSex = some true ∨ w.fetalTold = some true)) ∨

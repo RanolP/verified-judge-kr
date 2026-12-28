@@ -25,17 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: chart_duty
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 이에 이르지 아니하고 진료기록부에 기재하지 않은 병명을 추가하여 진단서를 발급한" -/
   f1 : w.actor = some .self
-  /-- [s8] 원문: "의료법 제53조 제1항 제3호의 “기타 이 법 또는 이 법에 의한 명령에 위반한 때”에 해당한다고 하기 어려워 피고가 이를 의사면허자격정지처분의 사유로 삼은 것" -/
+  /-- [s8] 원문: "피고가 이를 의사면허자격정지처분의 사유로 삼은 것" -/
   f2 : w.ground = some .other
   /-- [s8] 원문: "당초 진료기록부에 기재하지 아니한 병명이 발견되자 진료기록부를 정리하지 아니한 채 거기에 기록된 병명에 새로 발견된 병명을 추가하여 진단서를 발급한" -/
-  f3 : w.chartOmitted = some true
+  f3 : w.certUncharted = some true
+  /-- [s8] 원문: "새로 발견된 병명을 추가하여 진단서를 발급한" -/
+  f4 : w.docKind = some .certificate
 
 theorem holding (w : World) (hf : Findings w) : SuspGroundMet w := by
-  exact ⟨Or.inl hf.f1, _, hf.f2, by simp [GroundMet, hf.f3]⟩
+  exact ⟨Or.inl hf.f1, _, hf.f2, by simp [GroundMet, ChartDutyBreach, hf.f3, hf.f4]⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     actor := some .self
     ground := some .other
-    chartOmitted := some true }
+    certUncharted := some true
+    docKind := some .certificate }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -104,14 +107,14 @@ namespace I3
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "당초 진료기록부에 기재하지 아니한 병명이 발견되자 진료기록부를 정리하지 아니한 채 거기에 기록된 병명에 새로 발견된 병명을 추가하여 진단서를 발급한" -/
-  f1 : w.chartOmitted = some true
+  f1 : w.certUncharted = some true
   /-- [s8] 원문: "그 사고운전자에게 청구하면서 실제 하지도 아니한 물리치료비를 청구하는 등" -/
   f2 : w.billedUnperformed = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    chartOmitted := some true
+    certUncharted := some true
     billedUnperformed := some true }
 
 theorem consistent : Findings model := by

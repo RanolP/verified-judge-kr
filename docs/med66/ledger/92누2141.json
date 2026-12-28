@@ -107,22 +107,28 @@
     {
      "name": "f2",
      "src": "s8",
-     "quote": "의료법 제53조 제1항 제3호의 “기타 이 법 또는 이 법에 의한 명령에 위반한 때”에 해당한다고 하기 어려워 피고가 이를 의사면허자격정지처분의 사유로 삼은 것",
+     "quote": "피고가 이를 의사면허자격정지처분의 사유로 삼은 것",
      "prop": "w.ground = some .other",
-     "note": "처분이 든 사유만 옮겼다. 해당하지 않는다는 원심 판단은 대법원이 물리쳤다"
+     "note": "처분이 든 사유만 옮겼다. \"이를\"은 병명을 추가한 진단서 발급이고, 그 호가 제3호(이 법 위반)라는 것은 같은 문장의 앞부분에서 읽는다. 해당하지 않는다는 원심 평가는 대법원이 물리쳐 인용에서 뺐다"
     },
     {
      "name": "f3",
      "src": "s8",
      "quote": "당초 진료기록부에 기재하지 아니한 병명이 발견되자 진료기록부를 정리하지 아니한 채 거기에 기록된 병명에 새로 발견된 병명을 추가하여 진단서를 발급한",
-     "prop": "w.chartOmitted = some true",
-     "note": "새로 발견된 병명(소견)을 진료기록부에 적지 않았다는 사실이다. 그것이 이 법 위반인지는 규칙(법리 chart_duty)으로 끌어낸다"
+     "prop": "w.certUncharted = some true",
+     "note": "추가한 병명이 진료기록부에 없었다는 사실만 옮겼다. 적을 의무가 있었는지와 이 법 위반인지는 규칙(법리 chart_duty)으로 끌어낸다"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "새로 발견된 병명을 추가하여 진단서를 발급한",
+     "prop": "w.docKind = some .certificate"
     }
    ],
-   "model": "actor := some .self\nground := some .other\nchartOmitted := some true",
+   "model": "actor := some .self\nground := some .other\ncertUncharted := some true\ndocKind := some .certificate",
    "status": "proved",
    "goal": "SuspGroundMet w",
-   "proof": "exact ⟨Or.inl hf.f1, _, hf.f2, by simp [GroundMet, hf.f3]⟩",
+   "proof": "exact ⟨Or.inl hf.f1, _, hf.f2, by simp [GroundMet, ChartDutyBreach, hf.f3, hf.f4]⟩",
    "doctrines_used": [
     "chart_duty"
    ],
@@ -185,7 +191,7 @@
      "name": "f1",
      "src": "s8",
      "quote": "당초 진료기록부에 기재하지 아니한 병명이 발견되자 진료기록부를 정리하지 아니한 채 거기에 기록된 병명에 새로 발견된 병명을 추가하여 진단서를 발급한",
-     "prop": "w.chartOmitted = some true"
+     "prop": "w.certUncharted = some true"
     },
     {
      "name": "f2",
@@ -194,7 +200,7 @@
      "prop": "w.billedUnperformed = some true"
     }
    ],
-   "model": "chartOmitted := some true\nbilledUnperformed := some true",
+   "model": "certUncharted := some true\nbilledUnperformed := some true",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "재량권 일탈·남용은 제반 사정의 종합 판단이라 규칙이 없다. 위반의 경미함과 공익·손실을 견준 판단이다.",
