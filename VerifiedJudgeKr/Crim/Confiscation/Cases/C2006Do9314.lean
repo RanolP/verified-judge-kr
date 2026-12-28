@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: punitive_drug
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "마약류 관리에 관한 법률 제67조" -/
   f1 : w.basis = .drug67
@@ -33,10 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.total = some 4000000
   /-- [s23] 원문: "원심이 861,500원만 추징한 것" -/
   f3 : w.ordered = some 861500
+  /-- [s22] 원문: "매매를 알선하였다는 범죄사실을 유죄로 인정하였는바, 위 법리에 비추어 보면 원심으로서는 피고인이 매매를 알선한 필로폰을" -/
+  f4 : w.link = some .drugItem
 
 theorem holding (w : World) (hf : Findings w) : ¬ AmountRight w := by
   apply not_right_of_mismatch
-  simp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3]
+  simp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
   { World.base with
     basis := .drug67
     total := some 4000000
-    ordered := some 861500 }
+    ordered := some 861500
+    link := some .drugItem }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

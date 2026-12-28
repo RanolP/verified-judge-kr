@@ -522,13 +522,15 @@ def Net (w : World) (t x : Won) : Prop :=
 
 /-- 이 피고인으로부터 추징할 금액이 `a`다. `total`에서 받은 취지에 따라 건넨 금액을 빼고 나눈다.
 * 징벌적 추징은 나누지 않고 가액 전부를 각자에게서 추징한다. [법리] (2006도9314) 그 법리는 마약류의 가액에 관한
-  것이라, 공범이 나눈 수익금에는 `proceedsWhole`을 받는다.
+  것이라, 공범이 나눈 수익금 전액을 추징하려면 `proceedsWhole`을 받는다. 그 판단이 아니고 피고인의 몫이 밝혀졌으면 그 몫이다
+  (수익금을 나눈 사건을 정면으로 다룬 판결은 찾지 못한 해석이다). 몫을 모르는 수익금의 금액은 정하지 않았다(한계).
 * 이익을 빼앗는 추징은 혼자 받았으면 전부, 나누었으면 분배받은 금액이다. [법리] (93도2056)
 * [법리] 각자의 몫을 알 수 없으면 똑같이 나눈다(73도1963, 2007도170). 원 미만은 버린다. -/
 def DueAmount (w : World) (a : Won) : Prop :=
   ∃ t, w.total = some t ∧
   (match w.basis, w.split with
-   | .drug67, _ => a = t ∧ (w.link = some .drugProceeds → w.split = some .sole ∨ w.proceedsWhole)
+   | .drug67, _ => (a = t ∧ (w.link = some .drugProceeds → w.split = some .sole ∨ w.proceedsWhole)) ∨
+       (w.link = some .drugProceeds ∧ ¬ w.proceedsWhole ∧ w.split = some (.known a))
    | _, some .sole => Net w t a
    | .code48, _ => w.share48 a
    | _, some (.known own) => a = own
@@ -607,6 +609,17 @@ theorem due_unique (w : World) {a b : Won} (hb : w.basis ≠ .code48) (ha : DueA
   obtain ⟨t, ht, ha⟩ := ha
   obtain ⟨t', ht', hc⟩ := hc
   rw [ht] at ht'; cases ht'
+  by_cases hD : w.basis = .drug67
+  · simp only [hD] at ha hc
+    rcases ha with ⟨rfl, ha⟩ | ⟨la, pa, sa⟩ <;> rcases hc with ⟨rfl, hc⟩ | ⟨lc, pc, sc⟩
+    · rfl
+    · rcases ha lc with h | h
+      · rw [h] at sc; cases sc
+      · exact absurd h pc
+    · rcases hc la with h | h
+      · rw [h] at sa; cases sa
+      · exact absurd h pa
+    · rw [sa] at sc; cases sc; rfl
   cases hB : w.basis <;> cases hS : w.split with
   | none => simp_all
   | some s =>
@@ -615,14 +628,14 @@ theorem due_unique (w : World) {a b : Won} (hb : w.basis ≠ .code48) (ha : DueA
       simp only [hB, hS] at ha hc
       first
         | exact absurd hB hb
-        | exact ha.1.trans hc.1.symm
+        | exact absurd hB hD
         | exact net_unique ha hc
     | known own => simp_all
     | unknown n =>
       simp only [hB, hS] at ha hc
       first
         | exact absurd hB hb
-        | exact ha.1.trans hc.1.symm
+        | exact absurd hB hD
         | (obtain ⟨hn, x, hx, h1, h2⟩ := ha
            obtain ⟨_, y, hy, h3, h4⟩ := hc
            cases net_unique hx hy
@@ -765,6 +778,22 @@ example : AmountMatches (three .attorney116 333333) :=
   ⟨333333, 333333, rfl, ⟨1000000, rfl, by decide, 1000000, Or.inl ⟨0, rfl, by decide⟩, by decide, by decide⟩, Or.inl rfl⟩
 example : ¬ AmountMatches (three .drug67 333333) := by
   simp [AmountMatches, DueAmount, three, World.base, Discretionary]
+
+/-- 공범이 나눈 마약류 수익금 100 가운데 피고인의 몫이 30으로 밝혀졌다. 전에는 맞는 금액이 하나도 없어 30을 명해도 틀렸다고 나왔다. -/
+private def drugShare (l : Link) (o : Won) : World :=
+  { World.base with
+      basis := .drug67
+      link := some l
+      total := some 100
+      split := some (.known 30)
+      ordered := some o }
+example : AmountMatches (drugShare .drugProceeds 30) :=
+  ⟨30, 30, rfl, ⟨100, rfl, Or.inr ⟨rfl, id, rfl⟩⟩, Or.inl rfl⟩
+example : ¬ AmountMatches (drugShare .drugProceeds 100) := by
+  simp [AmountMatches, DueAmount, drugShare, World.base, Discretionary]
+/-- 마약류 자체의 가액은 나누지 않는다. -/
+example : ¬ AmountMatches (drugShare .drugItem 30) := by
+  simp [AmountMatches, DueAmount, drugShare, World.base, Discretionary]
 
 /-- 임의적 추징은 일부만 명해도 되고, 필요적 추징은 안 된다. -/
 private def soleGot (b : Basis) (o : Won) : World :=

@@ -221,6 +221,13 @@
      "src": "s23",
      "quote": "원심이 861,500원만 추징한 것",
      "prop": "w.ordered = some 861500"
+    },
+    {
+     "name": "f4",
+     "src": "s22",
+     "quote": "매매를 알선하였다는 범죄사실을 유죄로 인정하였는바, 위 법리에 비추어 보면 원심으로서는 피고인이 매매를 알선한 필로폰을",
+     "prop": "w.link = some .drugItem",
+     "note": "이 몫은 매매 알선의 대상인 필로폰 자체다. 알선으로 받은 수익금이 아니다."
     }
    ],
    "assessments": [],
@@ -228,9 +235,9 @@
     "punitive_drug"
    ],
    "status": "proved",
-   "model": "basis := .drug67\ntotal := some 4000000\nordered := some 861500",
+   "model": "basis := .drug67\ntotal := some 4000000\nordered := some 861500\nlink := some .drugItem",
    "goal": "¬ AmountRight w",
-   "proof": "apply not_right_of_mismatch\nsimp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3]",
+   "proof": "apply not_right_of_mismatch\nsimp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]",
    "note": "이 몫은 매매를 알선한 필로폰(400만 원 상당)이다. 861,500원은 원심이 피고인에게 명한 추징 전액이므로 이 몫에 대한 금액은 그보다 많을 수 없다. 원심의 금액이 틀렸다고 보면서도 피고인만 상고해 불이익하게 바꿀 수 없다는 이유로 상고를 기각했다. 불이익변경금지는 규칙이 다루지 않는다.",
    "same_case_doctrine": [
     "punitive_drug"
