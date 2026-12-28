@@ -1,0 +1,298 @@
+{
+ "area": "prov288",
+ "title": "가압류·가처분의 취소와 집행기간 (민사집행법 제287조·제288조·제292조·제301조·제307조, 구 민사소송법 대응 조문)",
+ "lean_ns": "VJK.Civil.ProvisionalCancel",
+ "lean_dir": "VerifiedJudgeKr/Civil/ProvisionalCancel",
+ "rules_module": "VerifiedJudgeKr.Civil.ProvisionalCancel.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "cancel": [
+   "CancelGround w"
+  ],
+  "keep": [
+   "¬ CancelGround w"
+  ],
+  "standing": [
+   "Standing w"
+  ],
+  "no_standing": [
+   "¬ Standing w"
+  ],
+  "moot": [
+   "NoInterest w"
+  ],
+  "not_moot": [
+   "¬ NoInterest w"
+  ],
+  "exec_late": [
+   "ExecLate w"
+  ],
+  "exec_ok": [
+   "¬ ExecLate w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "cancel": "신청인이 든 취소사유가 있다",
+  "keep": "신청인이 든 취소사유가 없다",
+  "standing": "신청할 자격이 있다",
+  "no_standing": "신청할 자격이 없다",
+  "moot": "취소를 구할 이익이 없다",
+  "not_moot": "취소를 구할 이익이 있다",
+  "exec_late": "집행기간 2주를 넘겼다",
+  "exec_ok": "집행기간 2주를 넘기지 않았거나 그 제한이 적용되지 않는다",
+  "undetermined": "결론을 내지 않았다(심리 미진 파기환송, 규칙 밖의 이유 등)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "execAtNotice",
+  "sameBasis",
+  "notYetAccrued",
+  "reversalUnlikely",
+  "abandoned",
+  "obstacle",
+  "claimExtinguished",
+  "moneySuffices",
+  "grossHarm",
+  "interested",
+  "specialBySubrogation"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "weekday",
+  "rollOver",
+  "addYears",
+  "AfterDays",
+  "AfterYears",
+  "NewOrderRegime",
+  "OldOrderRegime",
+  "NoLiveSuit",
+  "PastOrder",
+  "ProofMissed",
+  "ValidOrder",
+  "WrongSuer",
+  "OrderDefault",
+  "suitYears",
+  "StartsOn",
+  "NoSuit",
+  "Changed",
+  "SpecialReason",
+  "CancelGround",
+  "Standing",
+  "NoInterest",
+  "ExecStarts",
+  "ExecLate",
+  "World"
+ ],
+ "doctrines": {
+  "proof_in_period": {
+   "text": "제소명령의 기간 안에 소를 제기했어도 증명서류를 기간 안에 내지 않으면 취소하고, 그 뒤에 내도 같다",
+   "sources": [
+    "2003마793",
+    "2003마1209"
+   ]
+  },
+  "withdrawal_refile": {
+   "text": "기간이 지난 뒤 본안의 소를 취하하면 그 전에 청구기초가 같은 별소를 냈어도 제소명령 불이행이다",
+   "sources": [
+    "2008마332"
+   ]
+  },
+  "partial_claim": {
+   "text": "일부만 기간 안에 청구하고 나머지를 기간 뒤에 확장하면 나머지 부분은 제소명령 불이행이다",
+   "sources": [
+    "2008마260"
+   ]
+  },
+  "assignee_suit": {
+   "text": "피보전채권 양수인은 대항요건을 갖추지 못했어도 제소명령을 받은 지위를 승계한다",
+   "sources": [
+    "2014마1284"
+   ]
+  },
+  "short_order_void": {
+   "text": "2주보다 짧은 제소기간을 정한 제소명령은 특별한 사정이 없는 한 무효다(하급심)",
+   "sources": [
+    "2007라298"
+   ]
+  },
+  "late_suit_old_law": {
+   "text": "구 민사소송법에서는 제소기간이 지났어도 취소소송의 사실심 변론종결까지 본안의 소를 제기하면 취소를 면한다",
+   "sources": [
+    "90다8541",
+    "85다카1668"
+   ]
+  },
+  "deemed_no_suit": {
+   "text": "취하·취하간주·소각하로 끝난 소는 제소명령에 관하여 제기하지 않은 것과 같다",
+   "sources": [
+    "99다50064"
+   ]
+  },
+  "period_by_start": {
+   "text": "제소기간의 길이는 기간이 진행되기 시작한 때의 법으로 정한다",
+   "sources": [
+    "2010마1987",
+    "2006카합44"
+   ]
+  },
+  "inaction_notice": {
+   "text": "부작위를 명하는 가처분은 고지로 집행된 것과 같은 상태에 이르러 그때부터 제소기간이 진행된다",
+   "sources": [
+    "2010마1987"
+   ]
+  },
+  "no_cure": {
+   "text": "기간이 지나면 취소 요건이 완성되고 그 뒤 본안의 소를 제기해도 취소를 막지 못한다",
+   "sources": [
+    "99다37887"
+   ]
+  },
+  "earlier_suit": {
+   "text": "집행 전에 본안의 소가 제기되어 확정판결까지 있었으면 본안 미제소 사유에 해당하지 않는다",
+   "sources": [
+    "2020마7039"
+   ]
+  },
+  "other_title": {
+   "text": "기간 안에 청구기초가 같은 집행권원을 얻었으면 본안 미제소 사유에 해당하지 않는다",
+   "sources": [
+    "2013마1412"
+   ]
+  },
+  "lost_final": {
+   "text": "본안에서 실체법상 이유로 패소가 확정되면 사정변경이다",
+   "sources": [
+    "63다354",
+    "2004다53715"
+   ]
+  },
+  "lost_pending": {
+   "text": "본안 패소가 확정되기 전이라도 상급심에서 취소될 염려가 없으면 사정변경이다",
+   "sources": [
+    "4288민상168",
+    "4294민상648",
+    "62다575",
+    "62다309"
+   ]
+  },
+  "future_claim": {
+   "text": "장래 청구권이 아직 발생하지 않았다는 이유로 기각이 확정된 것만으로는 사정변경이 아니다",
+   "sources": [
+    "2003다18005"
+   ]
+  },
+  "dismissal_not_change": {
+   "text": "본안의 소가 소송법상 이유로 각하된 것만으로는 사정변경이 아니다",
+   "sources": [
+    "2004다53715",
+    "94다42211"
+   ]
+  },
+  "will_abandoned": {
+   "text": "보전의사를 포기했다고 볼 사정이 있으면 사정변경이고, 취하간주만으로는 아니다",
+   "sources": [
+    "97다47637"
+   ]
+  },
+  "title_unused": {
+   "text": "집행권원을 얻고도 본집행을 하지 않으면 장애 등 다른 사정이 없는 한 보전의 필요성이 소멸해 사정변경이다",
+   "sources": [
+    "84다카935",
+    "84다카2331",
+    "90다카25246",
+    "2007마340",
+    "2006다24568"
+   ]
+  },
+  "target_absent": {
+   "text": "가압류할 채권이 없다는 것은 가압류결정의 취소사유가 아니다",
+   "sources": [
+    "79다876",
+    "98다63100"
+   ]
+  },
+  "earlier_judgment": {
+   "text": "가압류 전에 제3자들 사이에 확정판결이 있었다는 사정만으로는 사정변경이 아니다",
+   "sources": [
+    "2011마1258"
+   ]
+  },
+  "claim_gone": {
+   "text": "피보전권리의 부존재가 분명하게 된 것도 사정변경이다",
+   "sources": [
+    "2014마1379"
+   ]
+  },
+  "special_two": {
+   "text": "특별사정은 금전 보상으로 목적을 달할 수 있거나 채무자가 특히 현저한 손해를 받는 것이고, 하나면 된다",
+   "sources": [
+    "66다2127",
+    "2010마459",
+    "97다58316"
+   ]
+  },
+  "subrogation": {
+   "text": "제소명령 신청권과 취소신청권은 채권자대위의 목적이 되고, 이의신청권은 되지 않는다",
+   "sources": [
+    "93마1655",
+    "2011마1258",
+    "67다267"
+   ]
+  },
+  "transferee": {
+   "text": "집행 뒤 목적물의 물권을 취득한 양수인은 취소를 신청할 수 있다",
+   "sources": [
+    "2014마1413",
+    "2010마818"
+   ]
+  },
+  "special_applicant": {
+   "text": "특별사정에 의한 가처분취소는 채무자와 일반승계인만 신청할 수 있다",
+   "sources": [
+    "4294민상1430"
+   ]
+  },
+  "merged": {
+   "text": "본압류로 이행되어 본집행이 유효하게 진행되거나 끝나면 가압류 취소를 구할 이익이 없다",
+   "sources": [
+    "2004다54725",
+    "2008마950"
+   ]
+  },
+  "merged_too_late": {
+   "text": "배당요구 종기 뒤의 이중경매신청으로 이행된 때에는 취소를 구할 이익이 있다",
+   "sources": [
+    "2013마1412"
+   ]
+  },
+  "achieved": {
+   "text": "피보전권리에 기한 등기까지 마쳐 목적을 달성한 가처분은 취소를 구할 이익이 없다",
+   "sources": [
+    "2005다14779"
+   ]
+  },
+  "erased_by_sale": {
+   "text": "다른 경매절차에서 매각되어 가압류등기가 말소돼도 가압류결정의 취소를 구할 이익이 있다",
+   "sources": [
+    "2018마1006"
+   ]
+  },
+  "exec_start": {
+   "text": "집행기간은 부작위 위반이 고지 전부터 계속되면 고지된 날부터, 고지 뒤 위반이면 위반한 때부터, 계속되는 작위는 간접강제가 필요하게 된 때부터 센다",
+   "sources": [
+    "2010마985",
+    "99마6107",
+    "82마카50"
+   ]
+  },
+  "settlement_no_limit": {
+   "text": "보전처분 절차의 화해권고결정에는 2주의 집행기간이 적용되지 않는다",
+   "sources": [
+    "2022마5873"
+   ]
+  }
+ }
+}
