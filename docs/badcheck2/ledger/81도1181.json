@@ -1,0 +1,118 @@
+{
+ "case": "81도1181",
+ "area": "badcheck2",
+ "module": "C81Do1181",
+ "source": "형사/대법원/대법원_1981-09-22_81도1181.md",
+ "source_sha256": "f027b742e5b9bedf11f22c0b232d8584b81763f0f79c21de20a6ea94396bb5a9",
+ "court": "대법원",
+ "date": "1981-09-22",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【변 호 인】  변호사 김중권",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "대구지방법원 1981.3.5. 선고 81노23 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  피고인 및 변호인의 상고이유를 함께 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "부정수표단속법 제2조 제2항 위반의 범죄에 있어서도 고의를 필요로 하는 것임은 소론과 같으나, 원심판결이 들고 있는 증거들에 의하면 피고인이 이 사건 수표를 발행할 때에 제시일에 지급되지 아니할 것을 예견하였었음을 엿볼 수 있고, 또한 소론과 같이",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "이 사건 수표가 채무의 담보로서 발행되었고 당사자 사이에 지급은행에 제시하지 아니하기로 특약하였는데 소지인이 그 특약을 어기고 제삼자에게 교부하였기 때문에 지급거절됨에 이르렀다는 사정만으로는 부정수표 발행의 죄책을 면하거나 그 고의가 없다고 할 수 없을 것이므로, 원심판결에 소론과 같은 부정수표 발행의 고의에 관한 법리를 오해하였거나 심리를 다하지 아니한 위법이 있다고 할 수 없으며, 또한 이 사건에 있어서와 같이 징역 8월에 2년간 집행유예의 형이 선고된 판결에 대하여는 양형부당을 들어 상고이유로 삼을 수 없는 것이므로 원심의 형량이 너무나 무거워 부당하다는 논지도 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "따라서 상고는 이유없으므로 이를 기각하기로 하고, 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 김중서(재판장) 정태균 윤일영 김덕주",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "81도1181-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "담보로 발행하고 제시하지 않기로 특약한 수표에 대한 고의",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s9",
+    "quote": "부정수표 발행의 죄책을 면하거나 그 고의가 없다고 할 수 없을 것이므로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "부정수표단속법 제2조 제2항 위반의 범죄",
+     "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고인이 이 사건 수표를 발행할 때에",
+     "prop": "w.role = some .issuer"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "이 사건 수표를 발행할 때에",
+     "prop": "w.act = some .delivered"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "foresight",
+    "trust_excuse"
+   ],
+   "status": "unproved",
+   "model": "role := some .issuer\nact := some .delivered",
+   "note": "",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 고의가 쟁점이고, 예견했다는 말은 이 쟁점에 대한 법원의 결론이다. 제시기간 안의 제시와 지급거절 사유를 말하는 구절도 없다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
