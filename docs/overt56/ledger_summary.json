@@ -18,18 +18,33 @@
    "unproved:other": 1
   },
   "validation": {
-   "issues": 10,
-   "sentences_used": 29,
+   "issues": 11,
+   "sentences_used": 30,
    "lower_court_premises": 0,
    "proved": 5,
    "assessments": 0,
    "proved_pure": 5,
    "same_case": 4,
-   "unproved": 5,
+   "unproved": 6,
    "unproved:no_facts": 3,
-   "unproved:court_undetermined": 1,
+   "unproved:court_undetermined": 2,
    "unproved:other": 1,
-   "partial": 1
+   "partial": 2
+  },
+  "holdout": {
+   "issues": 10,
+   "sentences_used": 21,
+   "lower_court_premises": 0,
+   "unproved": 9,
+   "unproved:rule_gap": 1,
+   "partial": 7,
+   "unproved:other": 5,
+   "unproved:vocab_gap": 1,
+   "unproved:no_facts": 2,
+   "proved": 1,
+   "assessments": 0,
+   "proved_pure": 1,
+   "proved_weak": 1
   }
  }
 }
