@@ -31,6 +31,8 @@ structure Findings (w : World) : Prop where
   f2 : w.enBanc = some .y2004
 
 theorem holding (w : World) (hf : Findings w) : NotCause w := by
+  -- 파기된 판결: 이 유죄판결은 대법원 2018. 11. 1. 선고 2016도10912 판결에서 파기환송되었다.
+  -- 2018. 11. 1. 전의 견해(2004도2965)를 옮긴 것이고, 지금의 법리를 뒷받침하지 않는다.
   exact Or.inl ⟨hf.f1, hf.f2⟩
 
 #assert_no_extra_axioms holding

@@ -133,9 +133,10 @@
    "model": "reason := some .conscience\nenBanc := some .y2004",
    "status": "proved",
    "goal": "NotCause w",
-   "proof": "exact Or.inl ⟨hf.f1, hf.f2⟩",
-   "note": "2018. 11. 1. 전의 견해를 따른 증명이다. \"대법원 판결\"은 앞 문장들이 든 2004도2965 등이다.",
-   "same_case_doctrine": []
+   "proof": "-- 파기된 판결: 이 유죄판결은 대법원 2018. 11. 29. 선고 2016도11841 판결에서 파기환송되었다.\n-- 2018. 11. 1. 전의 견해(2004도2965)를 옮긴 것이고, 지금의 법리를 뒷받침하지 않는다.\nexact Or.inl ⟨hf.f1, hf.f2⟩",
+   "note": "2018. 11. 1. 전의 견해를 따른 증명이다. \"대법원 판결\"은 앞 문장들이 든 2004도2965 등이다. 이 판결은 대법원 2016도11841에서 파기되었다.",
+   "same_case_doctrine": [],
+   "reversed_by": "2016도11841"
   }
  ]
 }
