@@ -21,17 +21,14 @@ namespace I1
 
 법원의 결론: 다툰 공소기각 사유(제327조·제328조·제329조)가 있다(공소기각)
 [s10] 원문: "형사소송법 제382조, 제328조 제1항 제2호에 의하여 공소를 기각하기로 하여"
+
+**미증명** (rule_gap): 이 판결이 판단한 점은 피고인이 죽은 뒤 원심 변호인이 공소기각 결정을 구하며 낸 상고가 적법한지다(s7, s9). 규칙에는 상소권과 그 대리 행사의 법리가 없다. 피고인이 사망했다는 사실(s8)만으로 제328조 제1항 제2호의 사유를 끌어낸 종전 증명은 다툰 점을 다루지 않아 내렸다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고인이 2023. 4. 26. 사망하였음에도" -/
   f1 : w.defendantDied = some true
-
-theorem holding (w : World) (hf : Findings w) : Dismiss328 w := by
-  exact Or.inr (Or.inl hf.f1)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

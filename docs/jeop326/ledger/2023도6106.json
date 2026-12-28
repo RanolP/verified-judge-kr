@@ -92,12 +92,12 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "Dismiss328 w",
-   "proof": "exact Or.inr (Or.inl hf.f1)",
+   "status": "unproved",
    "model": "defendantDied := some true",
-   "note": "판결문의 주된 법리는 피고인 사망 뒤 원심 변호인의 상고가 적법한지다. 그 점은 규칙이 다루지 않고, 여기서는 공소기각 사유만 증명한다.",
-   "same_case_doctrine": []
+   "note": "공소기각의 결론(s10)은 상고가 적법하다는 판단(s9)을 거쳐 나온다. 사망 사실은 다투지 않았다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 판결이 판단한 점은 피고인이 죽은 뒤 원심 변호인이 공소기각 결정을 구하며 낸 상고가 적법한지다(s7, s9). 규칙에는 상소권과 그 대리 행사의 법리가 없다. 피고인이 사망했다는 사실(s8)만으로 제328조 제1항 제2호의 사유를 끌어낸 종전 증명은 다툰 점을 다루지 않아 내렸다."
   }
  ]
 }
