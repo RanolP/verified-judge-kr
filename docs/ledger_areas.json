@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "med66"
  ],
  "areas": {
   "acq10": {
@@ -546,6 +547,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "med66": {
+   "lean_dir": "VerifiedJudgeKr/Admin/MedicalLicense",
+   "rules_module": "VerifiedJudgeKr.Admin.MedicalLicense.Rules",
+   "lean_ns": "VJK.Admin.MedicalLicense",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/med66",
+   "rows": 0,
+   "tsv": []
   },
   "metro13": {
    "lean_dir": "VerifiedJudgeKr/LocalTax/Metro",

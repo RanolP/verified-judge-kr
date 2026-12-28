@@ -1,0 +1,366 @@
+{
+ "area": "med66",
+ "title": "의료인 자격정지·면허취소 (의료법 제8조·제17조·제27조·제33조·제64조~제66조)",
+ "lean_ns": "VJK.Admin.MedicalLicense",
+ "lean_dir": "VerifiedJudgeKr/Admin/MedicalLicense",
+ "rules_module": "VerifiedJudgeKr.Admin.MedicalLicense.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "ground": [
+   "SuspGroundMet w",
+   "MustRevoke w",
+   "MayRevoke w",
+   "Breach17 w",
+   "DupClinic w",
+   "MustClose w",
+   "ClinicBarred w"
+  ],
+  "no_ground": [
+   "¬ SuspGroundMet w",
+   "¬ RevokeGround w",
+   "¬ Breach17 w",
+   "¬ DupClinic w",
+   "¬ MustClose w",
+   "¬ ClinicBarred w"
+  ],
+  "within_limit": [
+   "WithinLimit w"
+  ],
+  "time_barred": [
+   "TimeBarred w"
+  ],
+  "discretion_ok": [],
+  "discretion_abuse": [],
+  "other_issue": [],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "ground": "제재·처분의 사유(위반)가 있다",
+  "no_ground": "제재·처분의 사유(위반)가 없다",
+  "within_limit": "처분시효 안의 처분이다",
+  "time_barred": "처분시효가 지났다",
+  "discretion_ok": "재량권을 일탈·남용하지 않았다",
+  "discretion_abuse": "재량권을 일탈·남용했다",
+  "other_issue": "규칙 밖의 쟁점에 대한 결론(처분 권한, 소의 이익, 절차 등)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "dignityHarm",
+  "medicalAct",
+  "beyondLicense",
+  "dominates",
+  "otherBreach",
+  "corpAbused"
+ ],
+ "rule_predicates": [
+  "Known",
+  "dayNum",
+  "leapYear",
+  "addYears",
+  "limitYears",
+  "Lapsed",
+  "TimeBarred",
+  "WithinLimit",
+  "NotExamined",
+  "Proviso17",
+  "Breach17Body",
+  "Breach17",
+  "DupOpen",
+  "DupOperate",
+  "DupClinic",
+  "OwnAct",
+  "FalseDoc",
+  "Delegated",
+  "GroundMet",
+  "SuspGroundMet",
+  "ImprisonmentGiven",
+  "FinalBy",
+  "DisqByCrime",
+  "DisqByBankruptcy",
+  "Disqualified",
+  "MustRevoke",
+  "MayRevoke",
+  "RevokeGround",
+  "MustClose",
+  "ClinicBarred"
+ ],
+ "doctrines": {
+  "own_exam": {
+   "text": "'직접'은 '스스로'다. 전화 통화로 스스로 진찰해도 직접 진찰이고, 진찰 방식의 한계를 정한 규정이 아니다",
+   "sources": [
+    "2010도1388"
+   ]
+  },
+  "phone_exam": {
+   "text": "전화 통화만으로 진찰이 되려면 적어도 그 전에 대면하여 진찰해 환자의 상태를 알고 있어야 한다",
+   "sources": [
+    "2014도9607"
+   ]
+  },
+  "named_patient": {
+   "text": "진찰하지 않은 사람을 대상자로 적어 처방전 등을 내주면 위반이다",
+   "sources": [
+    "2011도14690",
+    "2014도12608"
+   ]
+  },
+  "fictitious_patient": {
+   "text": "대상자가 존재하지 않는 허무인이어도 위반이다",
+   "sources": [
+    "2020도13899"
+   ]
+  },
+  "false_signer": {
+   "text": "거짓 진단서에는 진단한 의사의 성명·면허 등 작성명의를 거짓으로 적은 것도 들어간다",
+   "sources": [
+    "2011두4794"
+   ]
+  },
+  "employee_act": {
+   "text": "종업원의 위반으로 양벌규정에 따라 처벌받은 것은 의료인 자신의 자격정지 사유가 아니다",
+   "sources": [
+    "2004두824"
+   ]
+  },
+  "suspended_sentence": {
+   "text": "금고 이상의 형의 선고에는 집행유예가 들어간다",
+   "sources": [
+    "97누18042"
+   ]
+  },
+  "real_concurrence": {
+   "text": "의료 관련 범죄와 그 밖의 범죄의 경합범으로 금고 이상의 형을 받아도 면허취소 사유다",
+   "sources": [
+    "2007두10051"
+   ]
+  },
+  "ideal_concurrence": {
+   "text": "의료 관련 범죄와 그 밖의 범죄의 상상적 경합으로 하나의 금고 이상의 형을 받아도 면허취소 사유다",
+   "sources": [
+    "2020두32364"
+   ]
+  },
+  "occurred_once": {
+   "text": "결격사유에 해당하게 된 경우란 결격사유가 생긴 사실이 있는 경우이고, 처분 때까지 이어질 필요가 없다",
+   "sources": [
+    "2021두62171"
+   ]
+  },
+  "bankrupt_state": {
+   "text": "파산선고를 받고 복권되지 않은 자는 복권될 때까지 파산자의 상태에 있는 자다. 면책이 안 되는 것으로 확정될 필요는 없다",
+   "sources": [
+    "2001두274"
+   ]
+  },
+  "law_at_disposition": {
+   "text": "결격 상태가 이어지면 처분 때의 법을 적용한다",
+   "sources": [
+    "2001두274"
+   ]
+  },
+  "fraudulent_license": {
+   "text": "응시자격을 부정하게 인정받아 얻은 면허는 하자가 있어 취소할 수 있다",
+   "sources": [
+    "75누123"
+   ]
+  },
+  "fetal_sex_choice": {
+   "text": "태아 성감별이 면허취소 사유여도 '이 법 위반'으로 보아 자격정지를 할 수 있다",
+   "sources": [
+    "2001두953"
+   ]
+  },
+  "excess_billing": {
+   "text": "하지 않은 치료비를 더해 청구한 것은 품위손상(부당하게 많은 진료비 요구)이다",
+   "sources": [
+    "92누2141"
+   ]
+  },
+  "chart_duty": {
+   "text": "진료기록부에 적지 않은 병명을 더해 진단서를 낸 것은 진료기록부 기재 의무 위반으로 '이 법 위반'이다",
+   "sources": [
+    "92누2141"
+   ]
+  },
+  "dup_open": {
+   "text": "자기 명의 의료기관이 있는 의사가 다른 의사 명의 의료기관에서 직접 의료행위를 하거나 주관 아래 무자격자에게 하게 하면 중복 개설이고, 경영 관여만으로는 아니다",
+   "sources": [
+    "2003도256"
+   ]
+  },
+  "dup_operate": {
+   "text": "둘 이상의 의료기관의 운영을 실질적으로 지배·관리하면 중복 운영이다",
+   "sources": [
+    "2016도11407",
+    "2018도3672"
+   ]
+  },
+  "corp_rep": {
+   "text": "개설자가 법인이면 대표자가 거짓 청구로 금고 이상의 형을 받아 확정된 때에 개설 허가를 취소하여야 한다",
+   "sources": [
+    "2019두57831"
+   ]
+  },
+  "co_opener": {
+   "text": "공동개설자 한 사람이 거짓 청구로 자격정지를 받아도 그 기간 의료기관은 의료업을 할 수 없다",
+   "sources": [
+    "2021두58202"
+   ]
+  },
+  "corp_clinic": {
+   "text": "다른 의료기관이 의료법인 명의이면 지배·관리만으로는 안 되고, 외형만 갖춘 의료법인을 탈법 수단으로 악용한 사정이 더 있어야 중복 운영이다",
+   "sources": [
+    "2020도949"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제4조",
+   "note": "의료인 명의 대여 개설 금지(제2항). 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "eb4f81d9adba414cccd3403bb0ee4cba8fcdfb6eb93bd0d229b93943ea75598f"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제8조",
+   "note": "결격사유. 2023. 11. 20. 시행 법률 제19421호가 제4호~제6호를 모든 죄로 넓혔다(부칙 제2조: 시행 전 범행은 종전 규정). 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "5618dec6a42410e1491bf5e4598b528ec548595bda0261dbfd8db8c12e5373c3"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제17조",
+   "note": "진단서 등. 2007. 4. 28. 전 제18조 제1항. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "79ed1e39604cf1873ef2f1993fc723fcc591971ea97de210cfe0f65ee6b4e3b7"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제17조의2",
+   "note": "처방전. 2020. 2. 28. 시행 법률 제16555호가 제17조에서 나누었다. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "de5cfc024a8836b4d0a7e4ca802f01b6f6c5be3136b1bc220465717f81aa8ae8"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제27조",
+   "note": "무면허 의료행위 금지. 2007. 4. 11. 전 제25조. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "e49f7eab3cbd9b4e29fcdcbc187c2f6c7ccac118926c62ef279f505116a83a34"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제33조",
+   "note": "개설. 제8항은 2012. 8. 2. 시행 법률 제11252호가 운영까지 금지. 2007. 4. 11. 전 제30조. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "c053912a6f7ccb17d1964efd9ebaca4a2b7f36268c11dfe64be15ba77c1cf3e9"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제64조",
+   "note": "개설 허가 취소·폐쇄(제1항 제8호와 단서). 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "e1049ab0b1a13b3ecd4910fa2198d00bdeda969790ab86c32ead333ed47e18e4"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제65조",
+   "note": "면허 취소. 2007. 4. 11. 전 제52조. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "292dfb777239b912545afdb9fbbc216bbfd7dbbf38b37a84eceadf899df93530"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/법률.md",
+   "article": "제66조",
+   "note": "자격정지와 처분시효(제6항, 2016. 5. 29. 법률 제14220호). 2007. 4. 11. 전 제53조. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "87ea6e155d2619764e98d5d12f127f5e2f60ef606ab02e4afa85bd94926fa142"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/의료법/시행령.md",
+   "article": "제32조",
+   "note": "품위 손상 행위의 범위. 2007. 9. 28. 전 시행령 제21조. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "312167fa49823754137f64cc538224e9ae625784cc97ddf42f10aacf1b417aa0"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/민법/법률.md",
+   "article": "제157조",
+   "note": "기간의 기산점. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "0cb109b1ee9228b1cc663684ff9cfc6f342f5b3448b8bf6433f55489385b3968"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/민법/법률.md",
+   "article": "제160조",
+   "note": "역에 의한 계산. 옛 판의 본문은 보지 못했다",
+   "versions": [
+    {
+     "promulgation": "현행 판(shallow clone)",
+     "effective": null,
+     "sha256": "9da970bb3301776dcaab4adca95ab7c5b255c640b3ea48e598a0f27c7eb61629"
+    }
+   ]
+  }
+ ]
+}

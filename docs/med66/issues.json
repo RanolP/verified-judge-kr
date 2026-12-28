@@ -1,0 +1,450 @@
+[
+ {
+  "id": "75누123-1",
+  "case": "75누123",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "80누514-1",
+  "case": "80누514",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "97누18042-1",
+  "case": "97누18042",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2001두274-1",
+  "case": "2001두274",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2007두10051-1",
+  "case": "2007두10051",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2020두32364-1",
+  "case": "2020두32364",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2021두62171-1",
+  "case": "2021두62171",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2000구4834-1",
+  "case": "2000구4834",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2019누53565-1",
+  "case": "2019누53565",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2021누47136-1",
+  "case": "2021누47136",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2019구합54382-1",
+  "case": "2019구합54382",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2020구합73594-1",
+  "case": "2020구합73594",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "83누509-1",
+  "case": "83누509",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "89누1902-1",
+  "case": "89누1902",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "91누5044-1",
+  "case": "91누5044",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "91누12455-1",
+  "case": "91누12455",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "92누8972-1",
+  "case": "92누8972",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "92누2141-1",
+  "case": "92누2141",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "92누16010-1",
+  "case": "92누16010",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "95누16318-1",
+  "case": "95누16318",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "98두11779-1",
+  "case": "98두11779",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2001두953-1",
+  "case": "2001두953",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2002두4822-1",
+  "case": "2002두4822",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2004두824-1",
+  "case": "2004두824",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2004두14106-1",
+  "case": "2004두14106",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2009두21345-1",
+  "case": "2009두21345",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2010두26506-1",
+  "case": "2010두26506",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2011두4794-1",
+  "case": "2011두4794",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2012두28865-1",
+  "case": "2012두28865",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2019두50014-1",
+  "case": "2019두50014",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2016두51405-1",
+  "case": "2016두51405",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2026두30919-1",
+  "case": "2026두30919",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2018누12136-1",
+  "case": "2018누12136",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2018구합250-1",
+  "case": "2018구합250",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2010누26249-1",
+  "case": "2010누26249",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2018구합82144-1",
+  "case": "2018구합82144",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2010누37775-1",
+  "case": "2010누37775",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "98구21171-1",
+  "case": "98구21171",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2002구합10926-1",
+  "case": "2002구합10926",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2008구합11945-1",
+  "case": "2008구합11945",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2008구합22938-1",
+  "case": "2008구합22938",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2008구합45726-1",
+  "case": "2008구합45726",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2008구합48374-1",
+  "case": "2008구합48374",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2009구합28766-1",
+  "case": "2009구합28766",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2009구합32833-1",
+  "case": "2009구합32833",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2009구합9260-1",
+  "case": "2009구합9260",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2015구합68789-1",
+  "case": "2015구합68789",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2021구합63495-1",
+  "case": "2021구합63495",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2010도1388-1",
+  "case": "2010도1388",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2011도14690-1",
+  "case": "2011도14690",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2014도9607-1",
+  "case": "2014도9607",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2020도13899-1",
+  "case": "2020도13899",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2014도12608-1",
+  "case": "2014도12608",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2017도10007-1",
+  "case": "2017도10007",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2003도256-1",
+  "case": "2003도256",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2006도4652-1",
+  "case": "2006도4652",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2016도11407-1",
+  "case": "2016도11407",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2018도3672-1",
+  "case": "2018도3672",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2019도1839-1",
+  "case": "2019도1839",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2020도949-1",
+  "case": "2020도949",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2016노2573-1",
+  "case": "2016노2573",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2017노9-1",
+  "case": "2017노9",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2019두57831-1",
+  "case": "2019두57831",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ },
+ {
+  "id": "2021두58202-1",
+  "case": "2021두58202",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분사유(위반) 존부"
+ }
+]
