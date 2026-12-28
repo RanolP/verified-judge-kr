@@ -205,7 +205,9 @@
    },
    "model": "basis := .poca\ncrimeFact := some .convicted\nasset := some .tangible\nstate := some .present\nlink := some .concealed\nsourceCrime := some .organization",
    "note": "추징이 아니라 압수된 현금의 몰수가 쟁점이다. 몰수를 명할지는 환송심이 정한다(s18).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "organization_not_barred"
+   ]
   }
  ]
 }

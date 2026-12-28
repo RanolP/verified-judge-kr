@@ -180,7 +180,7 @@
    "assessments": [],
    "goal": "¬ Collectible w",
    "doctrines_used": [
-    "thing"
+    "account_not_thing"
    ],
    "status": "proved",
    "proof": "exact not_collectible_of_object w (not_object48_of_asset w hf.f1 hf.f2 (by decide) (by decide))",

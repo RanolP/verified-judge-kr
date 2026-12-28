@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.state = some .gone
 
 theorem holding (w : World) (hf : Findings w) : TimeRight w := by
-  exact Or.inr hf.f1
+  exact Or.inr (Or.inr hf.f1)
 
 #assert_no_extra_axioms holding
 

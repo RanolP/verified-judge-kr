@@ -52,9 +52,11 @@ namespace I2
 
 법원의 결론: 명한 추징액이 옳다
 [s9] 원문: "원심의 위와 같은 판단은 앞서 본 법리 및 기록에 비추어 정당하고"
+
+**미증명** (no_facts): 징벌적 추징이 나누지 않는다는 법리(s8)는 의약품 가액에 관한 것이다. 이 몫은 매도로 받은 수익금이라, 혼자 받았는지 공범과 나누었는지를 알아야 금액이 정해지는데 판결문에 그 구절이 없다. 명한 금액이 수익금 전액과 같다는 사실만 옮겼다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "마약류관리에 관한 법률 제67조" -/
   f1 : w.basis = .drug67
@@ -62,21 +64,19 @@ structure Findings (w : World) : Prop where
   f2 : w.total = some 3600000
   /-- [s9] 원문: "3,600,000원의 추징을 명한" -/
   f3 : w.ordered = some 3600000
-
-theorem holding (w : World) (hf : Findings w) : AmountRight w := by
-  exact ⟨3600000, hf.f3, 3600000, hf.f2, by simp [hf.f1]⟩
-
-#assert_no_extra_axioms holding
+  /-- [s9] 원문: "그로 인한 수익금 전액인 3,600,000원" -/
+  f4 : w.link = some .drugProceeds
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := .drug67
     total := some 3600000
-    ordered := some 3600000 }
+    ordered := some 3600000
+    link := some .drugProceeds }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

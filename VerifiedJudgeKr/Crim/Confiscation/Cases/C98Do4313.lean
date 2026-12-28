@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 없다
 [s17] 원문: "헌금 형식으로 교부한 금 150,000,000원 상당액은 이를 추징할 수 없다 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: never_received
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -28,24 +30,20 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "변호사법 제94조의 몰수와 추징에 대한 법리를 오해하여" -/
   f1 : w.basis = .attorney116
   /-- [s16] 원문: "위 금 150,000,000원은 공소외 1이 피고인을 거치지 아니하고, 또한 피고인의 이름이 아니라 공소외 1 자신의 이름으로 직접 ○○○○교회에 교부한 것임이 뚜렷하고" -/
-  f2 : w.flow ≠ some .toDefendant ∧ w.flow ≠ some .spentOwn ∧ w.flow ≠ some .cost ∧ w.flow ≠ some .returnedEquivalent ∧ w.flow ≠ some .wage
+  f2 : w.flow = some .neverReceived
   /-- [s16] 원문: "공소외 1이 피고인을 거치지 아니하고" -/
   f3 : w.side ≠ some .giver
 
 theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
+  have h6 := hf.f3
   intro c
   have h := c.2.2.2.2.1
-  obtain ⟨h1, h2, h3, h4, h5⟩ := hf.f2
-  have h6 := hf.f3
   cases hs : w.side with
   | none => simp [Attributed, hf.f1, hs] at h
   | some s =>
     cases s with
     | giver => exact h6 hs
-    | taker =>
-      cases hF : w.flow with
-      | none => simp [Attributed, TakerKeeps, hf.f1, hs, hF] at h
-      | some x => cases x <;> simp [Attributed, TakerKeeps, hf.f1, hs, hF] at h <;> simp_all
+    | taker => simp [Attributed, TakerKeeps, hf.f1, hs, hf.f2] at h
 
 #assert_no_extra_axioms holding
 
@@ -53,7 +51,8 @@ theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
 def model : World :=
   { World.base with
     basis := .attorney116
-    side := some .taker }
+    side := some .taker
+    flow := some .neverReceived }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

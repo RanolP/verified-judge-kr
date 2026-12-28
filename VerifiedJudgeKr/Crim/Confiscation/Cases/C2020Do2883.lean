@@ -59,7 +59,7 @@ namespace I2
 법원의 결론: 가액 산정의 시점이 옳다
 [s11] 원문: "추징의 상대방 및 추징액 산정기준 시기에 관한 법리를 오해한 잘못이 없다"
 
-**미증명** (rule_conflict): 원심은 선고일이 아니라 "원심 판결선고일에 가까운 2020. 2. 10." 환율로 환산했고(s10) 이 법원은 산정기준 시기에 잘못이 없다고 했다(s11). 규칙의 TimeRight는 선고시(.ruling)와 가장 낮은 때의 시가(.lowestUnknownSale)만 옳다고 하므로, 문언대로 .otherTime으로 옮기면 반대 결론이 난다. 이를 .ruling으로 받으면 구절보다 더 말하고 법원의 결론을 전제로 삼는 것이 된다.
+이 판결이 스스로 세운 법리로 증명함: value_near_ruling
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -67,13 +67,18 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "형법 제134조" -/
   f1 : w.basis = .bribe134
   /-- [s10] 원문: "원심 판결선고일에 가까운 2020. 2. 10. 기준 원/유로 환율" -/
-  f2 : w.valuedAt = some .otherTime
+  f2 : w.valuedAt = some .nearRuling
+
+theorem holding (w : World) (hf : Findings w) : TimeRight w := by
+  exact Or.inr (Or.inl hf.f2)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := .bribe134
-    valuedAt := some .otherTime }
+    valuedAt := some .nearRuling }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

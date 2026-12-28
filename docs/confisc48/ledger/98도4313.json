@@ -138,8 +138,8 @@
      "name": "f2",
      "src": "s16",
      "quote": "위 금 150,000,000원은 공소외 1이 피고인을 거치지 아니하고, 또한 피고인의 이름이 아니라 공소외 1 자신의 이름으로 직접 ○○○○교회에 교부한 것임이 뚜렷하고",
-     "prop": "w.flow ≠ some .toDefendant ∧ w.flow ≠ some .spentOwn ∧ w.flow ≠ some .cost ∧ w.flow ≠ some .returnedEquivalent ∧ w.flow ≠ some .wage",
-     "note": "`Flow`에 \"처음부터 제3자에게 직접 교부되었다\"는 값이 없어, 피고인이 받았거나 받아서 썼음을 뜻하는 값들이 아니라는 것으로 옮겼다."
+     "prop": "w.flow = some .neverReceived",
+     "note": "공소외 1이 교회에 직접 건넸고 피고인이 받은 적이 없다."
     },
     {
      "name": "f3",
@@ -152,13 +152,15 @@
    "assessments": [],
    "goal": "¬ Collectible w",
    "doctrines_used": [
-    "share_only"
+    "never_received"
    ],
    "status": "proved",
-   "proof": "intro c\nhave h := c.2.2.2.2.1\nobtain ⟨h1, h2, h3, h4, h5⟩ := hf.f2\nhave h6 := hf.f3\ncases hs : w.side with\n| none => simp [Attributed, hf.f1, hs] at h\n| some s =>\n  cases s with\n  | giver => exact h6 hs\n  | taker =>\n    cases hF : w.flow with\n    | none => simp [Attributed, TakerKeeps, hf.f1, hs, hF] at h\n    | some x => cases x <;> simp [Attributed, TakerKeeps, hf.f1, hs, hF] at h <;> simp_all",
-   "model": "basis := .attorney116\nside := some .taker",
+   "proof": "have h6 := hf.f3\nintro c\nhave h := c.2.2.2.2.1\ncases hs : w.side with\n| none => simp [Attributed, hf.f1, hs] at h\n| some s =>\n  cases s with\n  | giver => exact h6 hs\n  | taker => simp [Attributed, TakerKeeps, hf.f1, hs, hf.f2] at h",
+   "model": "basis := .attorney116\nside := some .taker\nflow := some .neverReceived",
    "note": "World의 몫은 교회에 헌금 형식으로 교부된 150,000,000원이다. 피고인이 직접 받은 53,000,000원은 추징했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "never_received"
+   ]
   }
  ]
 }

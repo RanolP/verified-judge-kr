@@ -159,7 +159,9 @@
    },
    "model": "basis := .poca\ncrimeFact := some .convicted\nlink := some .acquired\nsourceCrime := some .other",
    "note": "재산에 관한 죄와 별개의 죄로도 생긴 재산이면 막히지 않는다는 법리를 범죄단체가 아닌 죄에 적용한 판결이다. rules.json의 organization_not_barred는 범죄단체만 적는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "organization_not_barred"
+   ]
   }
  ]
 }

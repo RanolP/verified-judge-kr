@@ -175,13 +175,15 @@
    "assessments": [],
    "goal": "¬ Collectible w",
    "doctrines_used": [
-    "thing"
+    "account_not_thing"
    ],
    "status": "proved",
    "proof": "exact not_collectible_of_object w (not_object48_of_asset w hf.f1 hf.f2 (by decide) (by decide))",
    "model": "basis := .code48\nasset := some .account",
    "note": "\"물건에 해당한다고 보기는 어렵다\"는 판단(s19)은 전제로 받지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "account_not_thing"
+   ]
   }
  ]
 }
